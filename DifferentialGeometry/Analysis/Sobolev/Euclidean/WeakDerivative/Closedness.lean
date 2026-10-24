@@ -244,6 +244,39 @@ theorem hasWeakPartialDeriv_of_tendsto_eLpNorm
   simpa [dφ] using h_unique
 
 omit [NeZero d] in
+theorem hasWeakPartialDeriv_of_tendsto_eLpNorm_of_measure_le
+    {Ω : Set E} {μ : Measure E} {C : ℝ}
+    (hC : ∀ f : E → ℝ,
+      eLpNorm f 2 (volume.restrict Ω) ≤ ENNReal.ofReal C * eLpNorm f 2 μ)
+    (i : Fin d)
+    {u_n g_n : ℕ → E → ℝ}
+    {u g : E → ℝ}
+    (hu_n : ∀ n, MemLp (u_n n) 2 μ) (hg_n : ∀ n, MemLp (g_n n) 2 μ)
+    (hu : MemLp u 2 μ) (hg : MemLp g 2 μ)
+    (hweak : ∀ n, DeGiorgi.HasWeakPartialDeriv i (g_n n) (u_n n) Ω)
+    (hu_lim : Tendsto (fun n => eLpNorm (fun y => u_n n y - u y) 2 μ)
+      atTop (𝓝 0))
+    (hg_lim : Tendsto (fun n => eLpNorm (fun y => g_n n y - g y) 2 μ)
+      atTop (𝓝 0)) :
+    DeGiorgi.HasWeakPartialDeriv i g u Ω := by
+  have hmem : ∀ {f : E → ℝ}, MemLp f 2 μ → MemLp f 2 (volume.restrict Ω) :=
+    fun {f} hf =>
+      lt_of_le_of_lt (hC f) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
+  have hlim : ∀ (f : ℕ → E → ℝ),
+      Tendsto (fun n => eLpNorm (f n) 2 μ) atTop (𝓝 0) →
+      Tendsto (fun n => eLpNorm (f n) 2 (volume.restrict Ω)) atTop (𝓝 0) := by
+    intro f hf
+    have hscaled := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C)
+      (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
+    rw [mul_zero] at hscaled
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+      tendsto_const_nhds hscaled (fun _ => zero_le) (fun n => hC (f n))
+  exact hasWeakPartialDeriv_of_tendsto_eLpNorm
+    (d := d) (p := 2) (by norm_num) i
+    (fun n => hmem (hu_n n)) (fun n => hmem (hg_n n)) (hmem hu) (hmem hg)
+    hweak (hlim _ hu_lim) (hlim _ hg_lim)
+
+omit [NeZero d] in
 private theorem memW1p_and_chosenWeakPartial_ae_of_tendsto
     {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω : Set E} (hΩ : IsOpen Ω)

@@ -5,13 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConcurrentRicciEvolution
 import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciJetOperators
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactPointedChartControl
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
@@ -19,12 +14,24 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.LocallyUniformConvergence
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureJets
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
+import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 set_option autoImplicit false
 noncomputable section

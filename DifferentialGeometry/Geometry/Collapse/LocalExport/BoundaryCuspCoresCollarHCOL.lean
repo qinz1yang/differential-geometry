@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
@@ -27,8 +27,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,34 +37,34 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspPieceEmb_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspPieceEmb_of_same_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count)
-    (hE : ∃ cs : ChartedSpace (EuclideanHalfSpace 3) (C.toChain.cuspCore_BIF i),
+    (hE : ∃ cs : ChartedSpace (EuclideanHalfSpace 3) (C.toChain.cuspCore i),
       letI := cs
-      IsManifold (𝓡∂ 3) ∞ (C.toChain.cuspCore_BIF i) ∧
-      ContMDiff (𝓡∂ 3) W.model ∞ (fun y : C.toChain.cuspCore_BIF i => (y : W.Carrier)) ∧
-      (∀ y : C.toChain.cuspCore_BIF i, (𝓡∂ 3).IsBoundaryPoint y ↔
+      IsManifold (𝓡∂ 3) ∞ (C.toChain.cuspCore i) ∧
+      ContMDiff (𝓡∂ 3) W.model ∞ (fun y : C.toChain.cuspCore i => (y : W.Carrier)) ∧
+      (∀ y : C.toChain.cuspCore i, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ S.packet.cusp.component i ∨
-          (y : W.Carrier) ∈ C.toChain.cuspFront_BIF i)) ∧
+          (y : W.Carrier) ∈ C.toChain.cuspFront i)) ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
-          (C.toChain.cuspCore_BIF i) ∞,
+          (C.toChain.cuspCore i) ∞,
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
-        (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront_BIF i ↔ (p.2 : ℝ) = 1) ∧
+        (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier))) :
     ∃ (P : PieceEmbedding W)
       (prod : (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
-      range P.map = C.toChain.cuspCore_BIF i ∧
+      range P.map = C.toChain.cuspCore i ∧
       (range fun t : Torus => P.map (prod (t, iccEnd false))) = S.packet.cusp.component i ∧
-      (range fun t : Torus => P.map (prod (t, iccEnd true))) = C.toChain.cuspFront_BIF i ∧
+      (range fun t : Torus => P.map (prod (t, iccEnd true))) = C.toChain.cuspFront i ∧
       IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => P.map (prod p)) ∧
       ∃ F0 F1 : ModelBoundaryFace P,
         F1.1 = range (fun t : Torus => prod (t, iccEnd true)) ∧
@@ -72,49 +72,49 @@ theorem cuspPieceEmb_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd <
         ∀ F : ModelBoundaryFace P, F = F1 ∨ F = F0 := by
   obtain ⟨cs, hman, hval, hbd, D, h0, h1, hemb⟩ := hE
   let _ := cs
-  have hcomp := (C.bcg06_on_boundary_chain_BGR hrd hrd4 hrdc hprem hθ).1 i
-  have hX : IsCompact (C.toChain.cuspCore_BIF i) := hcomp.compact_core
-  obtain ⟨F0, F1, hF1, hF0, hall⟩ := exists_modelFaces_of_product_BGR hX D hval hemb hbd h0 h1
-  have hcompSub : S.packet.cusp.component i ⊆ C.toChain.cuspCore_BIF i := by
+  have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1 i
+  have hX : IsCompact (C.toChain.cuspCore i) := hcomp.compact_core
+  obtain ⟨F0, F1, hF1, hF0, hall⟩ := exists_modelFaces_of_product hX D hval hemb hbd h0 h1
+  have hcompSub : S.packet.cusp.component i ⊆ C.toChain.cuspCore i := by
     intro x hx
     rw [← hcomp.boundary_label] at hx
     exact hx.1
-  have hfrontSub : C.toChain.cuspFront_BIF i ⊆ C.toChain.cuspCore_BIF i := by
+  have hfrontSub : C.toChain.cuspFront i ⊆ C.toChain.cuspCore i := by
     have h := hX.isClosed.frontier_subset
-    have hf : frontier (C.toChain.cuspCore_BIF i) = C.toChain.cuspFront_BIF i :=
+    have hf : frontier (C.toChain.cuspCore i) = C.toChain.cuspFront i :=
       hcomp.relative_frontier_eq
     rw [hf] at h
     exact h
-  refine ⟨pieceOfProduct_BGR hX D hval hemb, D, ?_, ?_, ?_, hemb, F0, F1, hF1, hF0, hall⟩
+  refine ⟨pieceOfProduct hX D hval hemb, D, ?_, ?_, ?_, hemb, F0, F1, hF1, hF0, hall⟩
   · exact Subtype.range_coe
-  · exact range_end_of_product_BGR D _ hcompSub (fun p => by rw [h0 p, iccEnd_false_val_BGR])
-  · exact range_end_of_product_BGR D _ hfrontSub (fun p => by rw [h1 p, iccEnd_true_val_BGR])
+  · exact range_end_of_product D _ hcompSub (fun p => by rw [h0 p, iccEnd_false_val])
+  · exact range_end_of_product D _ hfrontSub (fun p => by rw [h1 p, iccEnd_true_val])
 
-theorem cuspCoresCollar_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspCoresCollar_of_same_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100)
     (hE : ∀ i : Fin S.packet.cusp.count,
-      ∃ cs : ChartedSpace (EuclideanHalfSpace 3) (C.toChain.cuspCore_BIF i),
+      ∃ cs : ChartedSpace (EuclideanHalfSpace 3) (C.toChain.cuspCore i),
       letI := cs
-      IsManifold (𝓡∂ 3) ∞ (C.toChain.cuspCore_BIF i) ∧
-      ContMDiff (𝓡∂ 3) W.model ∞ (fun y : C.toChain.cuspCore_BIF i => (y : W.Carrier)) ∧
-      (∀ y : C.toChain.cuspCore_BIF i, (𝓡∂ 3).IsBoundaryPoint y ↔
+      IsManifold (𝓡∂ 3) ∞ (C.toChain.cuspCore i) ∧
+      ContMDiff (𝓡∂ 3) W.model ∞ (fun y : C.toChain.cuspCore i => (y : W.Carrier)) ∧
+      (∀ y : C.toChain.cuspCore i, (𝓡∂ 3).IsBoundaryPoint y ↔
         ((y : W.Carrier) ∈ S.packet.cusp.component i ∨
-          (y : W.Carrier) ∈ C.toChain.cuspFront_BIF i)) ∧
+          (y : W.Carrier) ∈ C.toChain.cuspFront i)) ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1)
-          (C.toChain.cuspCore_BIF i) ∞,
+          (C.toChain.cuspCore i) ∞,
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
-        (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront_BIF i ↔ (p.2 : ℝ) = 1) ∧
+        (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)))  :
     ∃ Et : BoundaryTori W S.packet.cusp.count, Nonempty (CuspCores W Et) ∧
       ∀ i, range (Et.torusMap i) = S.packet.cusp.component i := by
-  have hpt := fun i => C.cuspPieceEmb_of_same_product_HCOL hrd hrd4 hrdc hprem hθ i (hE i)
+  have hpt := fun i => C.cuspPieceEmb_of_same_product hrd hrd4 hrdc hprem hθ i (hE i)
   choose piece product hrange hend0 hend1 hemb hfaces using hpt
   choose F0 F1 hF1 hF0 hFall using hfaces
-  have hfn := fun i => C.cuspFnData_BGR hrd hrd4 hrdc hprem hθ i
+  have hfn := fun i => C.cuspFnData hrd hrd4 hrdc hprem hθ i
   choose near fn hnear hsm hreg hfront hcore using hfn
-  have hspec := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
+  have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
   have hdisj : Pairwise fun i j => Disjoint (range (piece i).map) (range (piece j).map) :=
     fun i j hij => by
       change Disjoint (range (piece i).map) (range (piece j).map)
@@ -129,7 +129,7 @@ theorem cuspCoresCollar_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
       rw [← S.packet.cusp.covers]
       exact mem_iUnion.mpr ⟨i, hmem⟩
     exact hb
-  obtain ⟨Et, hext, hown, hclos⟩ := boundaryTori_of_pieces_HCOL W piece product hemb hbd hdisj
+  obtain ⟨Et, hext, hown, hclos⟩ := boundaryTori_of_pieces W piece product hemb hbd hdisj
   refine ⟨Et, ⟨{ ports := ?_
                  piece := piece
                  product := product
@@ -171,14 +171,14 @@ theorem cuspCoresCollar_of_same_product_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
       exact ⟨t, (hext i t).symm⟩
 
 include C in
-theorem cuspCoresCollar_of_chain_HCOL {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspCoresCollar_of_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ Et : BoundaryTori W S.packet.cusp.count, Nonempty (CuspCores W Et) ∧
       ∀ i, range (Et.torusMap i) = S.packet.cusp.component i :=
-  C.cuspCoresCollar_of_same_product_HCOL hrd hrd4 hrdc hprem hθ
-    (C.bcg06_labelled_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ)
+  C.cuspCoresCollar_of_same_product hrd hrd4 hrdc hprem hθ
+    (C.labelled_product_embedding_on_chain hrd hrd4 hrdc hprem hθ)
 
 end BoundaryGaf02ChainE
 

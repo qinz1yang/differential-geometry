@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BufferedTransferP6ST2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarDerivativeBounds
 import DifferentialGeometry.Topology.Manifold.CurveTransversality
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
 
 set_option autoImplicit false
 
@@ -20,7 +23,7 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem scalar_differential_restrictOpen_P6ST3 (G : P.IncomingSlab a s) (g : P.Metric)
+theorem scalar_differential_restrictOpen (G : P.IncomingSlab a s) (g : P.Metric)
     (x : G.terminalRegularOpen) (v : TangentSpace ThreeModel x) :
     (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
       (metricScalarAt (g.restrictOpen G.terminalRegularOpen)) x v) =
@@ -41,11 +44,11 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem tendsto_nhdsLT_of_slab_P6ST3 {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
+theorem tendsto_nhdsLT_of_slab {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) : Tendsto v atTop (𝓝[<] s) :=
   tendsto_nhdsWithin_iff.mpr ⟨hvt, Eventually.of_forall fun n => (hv n).2⟩
 
-theorem eventually_comparison_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
+theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞)
     (U : Opens P.Carrier) {K : Set P.Carrier} (hK : IsCompact K)
     (hUK : (U : Set P.Carrier) ⊆ K) (hKJ : K ⊆ J.source)
@@ -124,7 +127,7 @@ theorem eventually_comparison_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 
-theorem comparison_seq_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
+theorem comparison_seq_of_terminal (E : MetricCutCapEvent P Q a s)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞)
     (U : Opens P.Carrier) {K : Set P.Carrier} (hK : IsCompact K)
     (hUK : (U : Set P.Carrier) ⊆ K) (hKJ : K ⊆ J.source)
@@ -137,10 +140,10 @@ theorem comparison_seq_of_terminal_P6ST3 (E : MetricCutCapEvent P Q a s)
     ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop,
       Nonempty (MetricComparisonOn (fun _ => E.incoming.flow.base.metric (v n))
         (fun _ => E.outputMetric) J U {0} k δ) := fun _ hδ =>
-  (tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually
-    (E.eventually_comparison_of_terminal_P6ST3 J U hK hUK hKJ hKΩ hiso k hδ)
+  (tendsto_nhdsLT_of_slab hv hvt).eventually
+    (E.eventually_comparison_of_terminal J U hK hUK hKJ hKΩ hiso k hδ)
 
-theorem scalar_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
+theorem scalar_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
     Tendsto (fun n => metricScalarAt (E.incoming.flow.base.metric (v n)) p) atTop
@@ -148,9 +151,9 @@ theorem scalar_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
   have hp : p ∈ E.incoming.terminalRegularOpen := hcross.mem_terminalRegularRegion E
   have h := E.terminal.tendsto_metricScalarAt ⟨p, hp⟩
   rw [RegularCrossing.scalar_eq E (p := ⟨p, hp⟩) hcross] at h
-  exact h.comp (tendsto_nhdsLT_of_slab_P6ST3 hv hvt)
+  exact h.comp (tendsto_nhdsLT_of_slab hv hvt)
 
-theorem gradient_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s)
+theorem gradient_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
     ∀ w : TangentSpace ThreeModel q, ∃ u : TangentSpace ThreeModel p,
@@ -194,13 +197,13 @@ theorem gradient_tendsto_of_regularCrossing_P6ST3 (E : MetricCutCapEvent P Q a s
   refine ⟨u, ?_, ?_⟩
   · have h1 := E.terminal.tendsto_scalar_differential p' u
     rw [hdiff] at h1
-    refine (h1.comp (tendsto_nhdsLT_of_slab_P6ST3 hv hvt)).congr fun n => ?_
-    exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen_P6ST3 E.incoming _ p' u
+    refine (h1.comp (tendsto_nhdsLT_of_slab hv hvt)).congr fun n => ?_
+    exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen E.incoming _ p' u
   · have h2 := E.terminal.tendsto_inner p' u u
     rw [hinner] at h2
-    exact h2.comp (tendsto_nhdsLT_of_slab_P6ST3 hv hvt)
+    exact h2.comp (tendsto_nhdsLT_of_slab hv hvt)
 
-def BufferedFootprintData_P6ST2.ofTerminal_P6ST3 {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
+def BufferedFootprintData.ofTerminal {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
     (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (hk : max 2 ⌈ηout⁻¹⌉₊ ≤ k) (hcross : E.RegularCrossing p q)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞) (hJ : J p = q)
@@ -217,7 +220,7 @@ def BufferedFootprintData_P6ST2.ofTerminal_P6ST3 {E : MetricCutCapEvent P Q a s}
       riemannianClosedBallOf (I := I3) (E.incoming.flow.base.metric (v n)) p
         ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
           Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p)) ⊆ U) :
-    E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k where
+    E.BufferedFootprintData p q ηout C1 C2 m k where
   ηout_lt := hη
   one_le_C1 := hC1
   one_le_C2 := hC2
@@ -232,10 +235,10 @@ def BufferedFootprintData_P6ST2.ofTerminal_P6ST3 {E : MetricCutCapEvent P Q a s}
   v_mem := hv
   v_tendsto := hvt
   Q_pos := hQ
-  scalar_tendsto := E.scalar_tendsto_of_regularCrossing_P6ST3 hcross hv hvt
+  scalar_tendsto := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   footprint := hfoot
-  comparison := E.comparison_seq_of_terminal_P6ST3 J U hK hUK hKJ hKΩ hiso k hv hvt
-  gradient_tendsto := E.gradient_tendsto_of_regularCrossing_P6ST3 hcross hv hvt
+  comparison := E.comparison_seq_of_terminal J U hK hUK hKJ hKΩ hiso k hv hvt
+  gradient_tendsto := E.gradient_tendsto_of_regularCrossing hcross hv hvt
 
 end MetricCutCapEvent
 

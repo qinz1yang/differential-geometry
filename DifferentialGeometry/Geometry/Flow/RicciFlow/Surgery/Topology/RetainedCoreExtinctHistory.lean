@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -34,11 +35,11 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreHistory
     (fun i => hctrl i)
     hempty
 
-theorem RetainedCoreHistory.eventCount_pos_of_final_empty {P : OrientedThreeStage.{u}}
+theorem RetainedCoreHistory.eventCount_pos_of_empty {P : OrientedThreeStage.{u}}
     {g : P.Metric} [Nonempty P.Carrier] (H : RetainedCoreHistory.{u})
     (A : InitialIdentification P g H.toHistory)
     (hempty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) : 0 < H.eventCount :=
-  @ObservedHistory.eventCount_pos_of_final_empty H.toHistory A.initial_nonempty hempty
+  @ObservedHistory.eventCount_pos_of_empty H.toHistory A.initial_nonempty hempty
 
 namespace ObservedHistory
 

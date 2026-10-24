@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -551,7 +553,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
           ((t : ℝ) - H.toHistory.time j.succ))) * r) := hz''
     rw [hexp] at h3
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     exact h3.le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * r) <

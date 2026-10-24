@@ -28,11 +28,11 @@ theorem continuousAt_comparisonAngleNegCurvature_one_dist {q a b : X}
   · exact (mul_pos (sinh_pos_iff.mpr (dist_pos.mpr ha))
       (sinh_pos_iff.mpr (dist_pos.mpr hb))).ne'
 
-theorem PairedComparisonPacket.exists_uniform_nhds [Finite ι]
+theorem PairedAngleComparison.exists_uniform_nhds [Finite ι]
     {δ : ℝ} {q : X} {Ω : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket (δ / 2) {q} a b) (hδ : 0 < δ)
+    (hpacket : PairedAngleComparison (δ / 2) {q} a b) (hδ : 0 < δ)
     (hne : q ∉ range a ∪ range b) (hΩ : Ω ∈ 𝓝 q) :
-    ∃ V : Set X, IsOpen V ∧ q ∈ V ∧ V ⊆ Ω ∧ PairedComparisonPacket δ V a b ∧
+    ∃ V : Set X, IsOpen V ∧ q ∈ V ∧ V ⊆ Ω ∧ PairedAngleComparison δ V a b ∧
       ∃ a₀ A : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧
         ∀ z ∈ V, ∀ c ∈ range a ∪ range b, dist z c ∈ Icc a₀ A := by
   let := Fintype.ofFinite ι
@@ -78,7 +78,7 @@ theorem PairedComparisonPacket.exists_uniform_nhds [Finite ι]
     filter_upwards [hh] with z hz
     exact fun _ => hz
   have hgood : {z | z ∈ Ω ∧ dist z q < ε / 2 ∧ dist z q < 1 ∧
-      PairedComparisonPacket δ {z} a b} ∈ 𝓝 q := by
+      PairedAngleComparison δ {z} a b} ∈ 𝓝 q := by
     filter_upwards [hΩ, ball_mem_nhds q (half_pos hε), ball_mem_nhds q zero_lt_one,
       hopp, hcross] with z hzΩ hzε hz1 hzo hzc
     refine ⟨hzΩ, hzε, hz1, ?_⟩
@@ -109,8 +109,8 @@ theorem PairedComparisonPacket.exists_uniform_nhds [Finite ι]
     · apply le_trans _ (le_max_right _ _)
       linarith [dist_triangle z q c, hdisthi c hc]
 
-theorem PairedComparisonPacket.not_mem_anchors {δ : ℝ} {V : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket δ V a b) {q : X} (hq : q ∈ V)
+theorem PairedAngleComparison.not_mem_anchors {δ : ℝ} {V : Set X} {a b : ι → X}
+    (hpacket : PairedAngleComparison δ V a b) {q : X} (hq : q ∈ V)
     (hδ : δ < Real.pi / 2) : q ∉ range a ∪ range b := by
   rintro (⟨i, hi⟩ | ⟨i, hi⟩)
   · have h := hpacket.opposite q hq i

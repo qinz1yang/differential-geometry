@@ -9,7 +9,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance diskCharts_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -21,7 +21,7 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y] [SigmaCompactSpace Y]
 
-theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
+theorem exists_flowHandle (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
     (hreg : ∀ y, P y ∈ Ioo a b → 0 ≤ B y → Surjective (mfderiv I 𝓘(ℝ, ℝ) P y))
     (hregb : ∀ y, P y ∈ Ioo a b → B y = 0 →
@@ -76,8 +76,7 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
     contMDiff_subtype_val.comp (hFl.comp hG)
   refine ⟨Hm, hHm, ?_, ?_, fun p => ⟨hPHm p, hBHm p⟩, ?_, ?_, r', hr', ?_, U', Fl, hFl, hFl0,
     hFlgrp, hDU, fun p => ⟨hDU p.1, rfl⟩, hFlP, hFlB⟩
-  ·
-    intro p p' h
+  · intro p p' h
     have ht : p.2 = p'.2 := Subtype.ext (by rw [← hPHm p, ← hPHm p', h])
     have h' : Fl (p.2 : ℝ) (D' p.1) = Fl (p.2 : ℝ) (D' p'.1) := by
       apply Subtype.ext
@@ -85,8 +84,7 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       rw [h, ht]
     have h'' := congrArg Subtype.val ((Fl (p.2 : ℝ)).injective h')
     exact Prod.ext (hDinj h'') ht
-  ·
-    intro p
+  · intro p
     have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
     have hHmd : MDifferentiableAt ((𝓡∂ 2).prod (𝓡∂ 1)) I Hm p := (hHm p).mdifferentiableAt hn
     rw [injective_iff_map_eq_zero]
@@ -157,8 +155,7 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       exact h3
     have hv1 : v.1 = 0 := hDimm p.1 (h4.trans (map_zero _).symm)
     exact Prod.ext hv1 hv2
-  ·
-    ext y
+  · ext y
     constructor
     · rintro ⟨p, rfl⟩
       exact ⟨by rw [hPHm]; exact p.2.2, hBHm p⟩
@@ -171,14 +168,12 @@ theorem exists_flowHandle_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.fin
       refine Eq.trans ?_ hΘy
       congr 1
       exact Prod.ext (Subtype.ext hw) rfl
-  ·
-    intro w
+  · intro w
     change (Fl ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) (D' w) : Y) = D w
     have h0' : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := by simp [iccEnd]
     rw [h0', hFl0]
     rfl
-  ·
-    intro p hp
+  · intro p hp
     exact hFlB (D' p.1) p.2 (abs_lt.mpr ⟨by linarith [(hF0 p.1).2], hp⟩)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

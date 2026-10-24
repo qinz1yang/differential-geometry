@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionIntegrability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.DomainContinuation
 import DifferentialGeometry.Topology.FirstExit
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

@@ -111,7 +111,7 @@ private lemma eigenvectorComp_wkpNorm_le_weight (g : SmoothRiemannianMetric I M)
   have h_norm_one : ‖tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i‖ = 1 :=
     eigenbasisVec_norm_eq_one (I := I) (M := M) g r s i
-  rw [h_norm_one, ENNReal.ofReal_one, mul_one] at h
+  rw [h_norm_one, _root_.ENNReal.ofReal_one, mul_one] at h
   refine h.trans (le_of_eq ?_)
   congr 1
   rw [show (2 * k) + 1 = 2 * k + 1 from rfl]

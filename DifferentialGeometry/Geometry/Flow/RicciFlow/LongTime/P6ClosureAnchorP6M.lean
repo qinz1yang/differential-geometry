@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorKappaP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureSliceP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_anchor_P6M :
+theorem false_of_selection_eventSlab_anchor :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -85,7 +87,7 @@ theorem false_of_selection_eventSlab_anchor_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -171,7 +173,7 @@ theorem false_of_selection_eventSlab_anchor_P6M :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_slice_P6M.{u}
+    false_of_selection_eventSlab_slice.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, fun ε hε hsmall hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -179,15 +181,15 @@ theorem false_of_selection_eventSlab_anchor_P6M :
     hscale hθcap hpinch hslab hderG hqR hnot hRt εA C1A C2A Cgrad hεA hWA hgradA Kh hKh σ y R hσ
     hyG hRn r₀ hr₀ hRpos d hctrl Phi hPhi hpinchK Tn aSeed haT hsT has pT seedTrace L hL hgood hwin
     hdist hslice hsel
-  have hk := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
+  have hk := exists_tracedKappa_of_kseq d.volume_ge
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   subst hKh
-  have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
+  have hnc := hnc_window_of_tracedKappa hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
     hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window_P6M
+  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) (ρ := ρnc) hεA d.kappa_pos hphi

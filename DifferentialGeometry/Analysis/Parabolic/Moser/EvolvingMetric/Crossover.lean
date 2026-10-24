@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogTail
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
 
 noncomputable section
 
@@ -69,15 +70,25 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
       exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) (g t)
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
+    let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (I := I) (M := M) q
+    have hS : MeasurableSet S :=
+      measurableSet_lt measurable_const
+        (hu.continuous.comp (continuous_const.prodMk continuous_id)).measurable
     have hf_int : Integrable f (C • μ) :=
       cutoff.smooth.continuous.pow 2 |>.integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
-    have hmono := integral_mono_measure
-      (Measure.restrict_mono_measure (hvolume t ht) S)
-      (ae_of_all _ fun x => sq_nonneg (cutoff.toFun x)) hf_int.restrict
-    rw [Measure.restrict_smul, integral_smul_measure] at hmono
-    simpa only [fixed, moving, evolvingLocalizedSuperlevelMass, μ, S, f,
-      smul_eq_mul] using hmono
+    have hmono := MeasureTheory.integral_le_mul_integral_of_measure_le
+      (μ := μ) (ν := riemannianVolumeMeasure (I := I) (M := M) q)
+        (C := C) (hvolume t ht) (f := S.indicator f)
+        (hf_int.indicator hS) (ae_of_all _ fun x => by
+          by_cases hx : x ∈ S
+          · simp only [Set.indicator_of_mem hx]
+            exact sq_nonneg (cutoff.toFun x)
+          · simp [hx])
+    rw [integral_indicator hS, integral_indicator hS] at hmono
+    simpa only [fixed, moving, evolvingLocalizedSuperlevelMass, μ, S, f] using hmono
   have hmono : (∫ t in a..b, fixed t) ≤
       ∫ t in a..b, C.toReal * moving t :=
     intervalIntegral.integral_mono_on hab hfixed_int

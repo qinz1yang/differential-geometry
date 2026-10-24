@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalPullTerminalBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvature
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_P6L
+theorem curvDerivNorm_scaleMetric_terminal_le_of_backward_point_trace
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
@@ -72,7 +73,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_P6L
     have heq : 6 * C * (s - (s - θ / Q)) * Q = 6 * C * θ := by field_simp; ring
     rwa [heq]
   obtain ⟨hrange, gflow, _, _, hterminal, hsol, hRm⟩ :=
-    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L first last hle G L hinit K
+    H.exists_survivor_footprint_flow_curvature_bound first last hle G L hinit K
       U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime'
   let S : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K)

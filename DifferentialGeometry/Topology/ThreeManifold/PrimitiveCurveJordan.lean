@@ -7,7 +7,7 @@ noncomputable section
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem addcomm_aux_CPP2 {A : Type*} [AddCommGroup A] (x y : A) (a b p q : ℤ)
+theorem addcomm_aux {A : Type*} [AddCommGroup A] (x y : A) (a b p q : ℤ)
     (hab : a * p + b * q = 1) :
     x = p • (a • x + b • y) + (-b) • ((-q) • x + p • y) ∧
     y = q • (a • x + b • y) + a • ((-q) • x + p • y) := by
@@ -15,12 +15,12 @@ theorem addcomm_aux_CPP2 {A : Type*} [AddCommGroup A] (x y : A) (a b p q : ℤ)
   · linear_combination (norm := module) (-hab) • x
   · linear_combination (norm := module) (-hab) • y
 
-theorem circle_aux_CPP2 (z1 z2 : Circle) (a b p q : ℤ) (hab : a * p + b * q = 1) :
+theorem circle_aux (z1 z2 : Circle) (a b p q : ℤ) (hab : a * p + b * q = 1) :
     z1 = (z1 ^ a * z2 ^ b) ^ p * (z1 ^ (-q) * z2 ^ p) ^ (-b) ∧
     z2 = (z1 ^ a * z2 ^ b) ^ q * (z1 ^ (-q) * z2 ^ p) ^ a :=
-  addcomm_aux_CPP2 (Additive.ofMul z1) (Additive.ofMul z2) a b p q hab
+  addcomm_aux (Additive.ofMul z1) (Additive.ofMul z2) a b p q hab
 
-theorem nullhomotopic_of_periodic_lifts_CPP2 (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
+theorem nullhomotopic_of_periodic_lifts (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
     (hF₁ : Continuous F₁) (hF₂ : Continuous F₂)
     (hl₁ : ∀ t : ℝ, (γ (t : loopCircle)).1 = Circle.exp (2 * Real.pi * F₁ t))
     (hl₂ : ∀ t : ℝ, (γ (t : loopCircle)).2 = Circle.exp (2 * Real.pi * F₂ t))
@@ -52,7 +52,7 @@ theorem nullhomotopic_of_periodic_lifts_CPP2 (γ : freeLoop DifferentialGeometry
       intro θ
       refine Prod.ext ?_ ?_ <;> simp }⟩⟩
 
-theorem hcop_CPP2 :
+theorem hcop :
     ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
       ∀ β : Path ((1 : Circle), (1 : Circle)) (γ 0),
         IsCoprime
@@ -61,17 +61,16 @@ theorem hcop_CPP2 :
           (torusFundamentalGroup
             (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1))).2.toAdd := by
   intro γ hemb hnn β
-  obtain ⟨F₁, p, hF₁, hl₁, hs₁⟩ := exists_lift_CPP2 ((ContinuousMap.fst : C(Circle × Circle, Circle)).comp γ)
-  obtain ⟨F₂, q, hF₂, hl₂, hs₂⟩ := exists_lift_CPP2 ((ContinuousMap.snd : C(Circle × Circle, Circle)).comp γ)
-  rw [torusClass_of_lifts_CPP2 γ F₁ F₂ hF₁ hF₂ p q hl₁ hl₂ hs₁ hs₂ β]
+  obtain ⟨F₁, p, hF₁, hl₁, hs₁⟩ := exists_lift_with_integer_shift ((ContinuousMap.fst : C(Circle × Circle, Circle)).comp γ)
+  obtain ⟨F₂, q, hF₂, hl₂, hs₂⟩ := exists_lift_with_integer_shift ((ContinuousMap.snd : C(Circle × Circle, Circle)).comp γ)
+  rw [torusClass_of_lifts γ F₁ F₂ hF₁ hF₂ p q hl₁ hl₂ hs₁ hs₂ β]
   change IsCoprime p q
   by_contra hnc
   by_cases h00 : p = 0 ∧ q = 0
   · obtain ⟨rfl, rfl⟩ := h00
-    exact hnn (nullhomotopic_of_periodic_lifts_CPP2 γ F₁ F₂ hF₁ hF₂ hl₁ hl₂
+    exact hnn (nullhomotopic_of_periodic_lifts γ F₁ F₂ hF₁ hF₂ hl₁ hl₂
       (fun t => by simpa using hs₁ t) (fun t => by simpa using hs₂ t))
-  ·
-    have hg0 : 0 < Int.gcd p q := Nat.pos_of_ne_zero (fun h => h00 (Int.gcd_eq_zero_iff.mp h))
+  · have hg0 : 0 < Int.gcd p q := Nat.pos_of_ne_zero (fun h => h00 (Int.gcd_eq_zero_iff.mp h))
     have hg1 : Int.gcd p q ≠ 1 := fun h => hnc (Int.isCoprime_iff_gcd_eq_one.mpr h)
     set g : ℤ := (Int.gcd p q : ℤ) with hg
     have hg2 : 2 ≤ g := by
@@ -147,21 +146,21 @@ theorem hcop_CPP2 :
         rw [hlift_v, hlift_v, hh]
       have hu' : (γ (t : loopCircle)).1 ^ a * (γ (t : loopCircle)).2 ^ b =
           (γ (t' : loopCircle)).1 ^ a * (γ (t' : loopCircle)).2 ^ b := hu
-      have c1 := circle_aux_CPP2 (γ (t : loopCircle)).1 (γ (t : loopCircle)).2 a b p' q' hab
-      have c2 := circle_aux_CPP2 (γ (t' : loopCircle)).1 (γ (t' : loopCircle)).2 a b p' q' hab
+      have c1 := circle_aux (γ (t : loopCircle)).1 (γ (t : loopCircle)).2 a b p' q' hab
+      have c2 := circle_aux (γ (t' : loopCircle)).1 (γ (t' : loopCircle)).2 a b p' q' hab
       have hγ : γ (t : loopCircle) = γ (t' : loopCircle) := by
         refine Prod.ext ?_ ?_
         · rw [c1.1, c2.1, hu', hv]
         · rw [c1.2, c2.2, hu', hv]
       exact hemb.injective hγ
-    have hcases := degree_cases_of_embedded_annulus_CPP2 u h hinj Fu hFuc g hlift_u
+    have hcases := degree_cases_of_embedded_annulus u h hinj Fu hFuc g hlift_u
       (fun t => by rw [hFu_shift])
     omega
 
-theorem exists_primitive_of_embedded_CPP2 :
+theorem exists_primitive_of_embedded :
     ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
       ∃ e : FundamentalGroup DifferentialGeometry.Topology.Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1) :=
-  primitive_of_coprime_CPP hcop_CPP2
+  primitive_of_coprime hcop
 
 end DifferentialGeometry.RicciFlow.LongTime

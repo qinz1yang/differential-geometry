@@ -2,8 +2,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Geometry.Metric.Cylinder.TangentFraming
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientDiffeomorph
-import DifferentialGeometry.Tensor.Alternating.Determinant
-import DifferentialGeometry.Tensor.Exterior.Descent
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Determinant
+import DifferentialGeometry.Geometry.DifferentialForm.Descent
 
 set_option autoImplicit false
 noncomputable section

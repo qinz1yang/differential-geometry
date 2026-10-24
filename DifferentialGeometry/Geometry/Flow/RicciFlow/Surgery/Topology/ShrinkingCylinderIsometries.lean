@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Sh
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Neck.BufferedRotation
 import DifferentialGeometry.Geometry.Neck.Orientation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 

@@ -96,16 +96,16 @@ section Frontier
 variable {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem frontier_iUnion_inter_eq_faceTorus_inter
-    {tgtV : Section34CompactVertexIndex K K' → Set E3} (s : Section34CompactSimplexIndex K 3)
+    {tgtV : CompactVertexIndex K K' → Set E3} (s : CompactSimplexIndex K 3)
     {O : Set E3} (hO : IsOpen O)
-    (hOV : ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 s.1 →
+    (hOV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint O (tgtV w)) :
     frontier (⋃ w, tgtV w) ∩ O = frontier (section34CompactFaceTorus tgtV s) ∩ O := by
   have heq : (⋃ w, tgtV w) ∩ O = section34CompactFaceTorus tgtV s ∩ O := by
     apply Subset.antisymm
     · rintro x ⟨hx, hxO⟩
       obtain ⟨w, hxw⟩ := mem_iUnion.mp hx
-      by_cases hw : Section34Incident w.1 s.1
+      by_cases hw : Incident w.1 s.1
       · exact ⟨mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hxw⟩, hxO⟩
       · exact absurd hxw (Set.disjoint_left.mp (hOV w hw) hxO)
     · rintro x ⟨hx, hxO⟩
@@ -114,9 +114,9 @@ theorem frontier_iUnion_inter_eq_faceTorus_inter
   rw [← frontier_inter_open_inter hO, heq, frontier_inter_open_inter hO]
 
 theorem frontier_iUnion_inter_eq_vertexBall_inter
-    {tgtV : Section34CompactVertexIndex K K' → Set E3} (w : Section34CompactVertexIndex K K')
+    {tgtV : CompactVertexIndex K K' → Set E3} (w : CompactVertexIndex K K')
     {O : Set E3} (hO : IsOpen O)
-    (hOV : ∀ w' : Section34CompactVertexIndex K K', w' ≠ w → Disjoint O (tgtV w')) :
+    (hOV : ∀ w' : CompactVertexIndex K K', w' ≠ w → Disjoint O (tgtV w')) :
     frontier (⋃ w', tgtV w') ∩ O = frontier (tgtV w) ∩ O := by
   have heq : (⋃ w', tgtV w') ∩ O = tgtV w ∩ O := by
     apply Subset.antisymm
@@ -128,17 +128,17 @@ theorem frontier_iUnion_inter_eq_vertexBall_inter
     · exact inter_subset_inter_left _ (subset_iUnion tgtV w)
   rw [← frontier_inter_open_inter hO, heq, frontier_inter_open_inter hO]
 
-variable {C : Set E3} {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+variable {C : Set E3} {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.interior_vertexBallImage_inter
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.interior_vertexBallImage_inter
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    {w w' : Section34CompactVertexIndex K K'} (hww : w ≠ w') :
+    {w w' : CompactVertexIndex K K'} (hww : w ≠ w') :
     interior (section34CompactVertexBallImage src f₁ w) ∩
       section34CompactVertexBallImage src f₁ w' = ∅ := by
   obtain ⟨-, -, -, -, -, -, hcell, hbd, -⟩ := id hcut
-  have hN : ∀ v : Section34CompactVertexIndex K K',
+  have hN : ∀ v : CompactVertexIndex K K',
       src (.vertexBall v) ⊆ section34CompactCutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (.vertexBall v)) v
   have hG := isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
@@ -169,9 +169,9 @@ variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3}
 
 open Classical in
 theorem section34CompactTetraObstacle_update_subset
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {fbl : Section34CompactSimplexIndex K 3 → Set E3} {s : Section34CompactSimplexIndex K 3}
-    {F Z : Set E3} (hFZ : F ⊆ fbl s ∪ Z) (t : Section34CompactSimplexIndex K 4) :
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {fbl : CompactSimplexIndex K 3 → Set E3} {s : CompactSimplexIndex K 3}
+    {F Z : Set E3} (hFZ : F ⊆ fbl s ∪ Z) (t : CompactSimplexIndex K 4) :
     section34CompactTetraObstacle tgtV (Function.update fbl s F) t ⊆
       section34CompactTetraObstacle tgtV fbl t ∪ Z := by
   rintro x (hx | hx)
@@ -187,9 +187,9 @@ theorem section34CompactTetraObstacle_update_subset
 
 open Classical in
 theorem section34CompactTetraObstacle_update_of_not_incident
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {fbl : Section34CompactSimplexIndex K 3 → Set E3} {s : Section34CompactSimplexIndex K 3}
-    (F : Set E3) {t : Section34CompactSimplexIndex K 4} (hst : ¬ Section34Incident s.1 t.1) :
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {fbl : CompactSimplexIndex K 3 → Set E3} {s : CompactSimplexIndex K 3}
+    (F : Set E3) {t : CompactSimplexIndex K 4} (hst : ¬ Incident s.1 t.1) :
     section34CompactTetraObstacle tgtV (Function.update fbl s F) t =
       section34CompactTetraObstacle tgtV fbl t := by
   simp only [section34CompactTetraObstacle]
@@ -201,24 +201,24 @@ theorem section34CompactTetraObstacle_update_of_not_incident
   rw [Function.update_of_ne hne]
 
 open Classical in
-theorem Section34CompactExterior.update_of_subset_union
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {fbl : Section34CompactSimplexIndex K 3 → Set E3}
-    (hext : Section34CompactExterior K K' h tgtV fbl) {s : Section34CompactSimplexIndex K 3}
+theorem CompactExterior.update_of_subset_union
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {fbl : CompactSimplexIndex K 3 → Set E3}
+    (hext : CompactExterior K K' h tgtV fbl) {s : CompactSimplexIndex K 3}
     {F Z : Set E3} (hFZ : F ⊆ fbl s ∪ Z)
-    (hr : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
         ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
         MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
           (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
-        ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 t.1 →
+        ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y) :
-    Section34CompactExterior K K' h tgtV (Function.update fbl s F) := by
+    CompactExterior K K' h tgtV (Function.update fbl s F) := by
   intro t w hw y hy
   have hunb := hext t w hw y hy
-  by_cases hst : Section34Incident s.1 t.1
+  by_cases hst : Incident s.1 t.1
   · obtain ⟨r, Y, B, hY, hB, hYfr, hrc, hrm, hrB, hrw⟩ := hr t hst
     have hyO : y ∈ (section34CompactTetraObstacle tgtV fbl t)ᶜ := by
       by_contra hyO
@@ -265,36 +265,36 @@ variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3} {H : Finset 
 
 open Classical in
 theorem section34CompactFaceBallInvariants_update_of_overlap
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {tgtEBd : Section34CompactEdgeIndex K K' → Set E3}
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    {s : Section34CompactSimplexIndex K 3} {F Fb Z : Set E3} (hF : IsPLCellOn 3 F Fb)
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {tgtEBd : CompactEdgeIndex K K' → Set E3}
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    {s : CompactSimplexIndex K 3} {F Fb Z : Set E3} (hF : IsPLCellOn 3 F Fb)
     (hrim : h '' section34CompactSimplexRim s.1 ⊆ interior F) (hFZ : F ⊆ fbl s ∪ Z)
-    (hZV : ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 s.1 →
+    (hZV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint Z (tgtV w))
     (hZs : ∀ s', s' ≠ s → Z ∩ fbl s' ⊆ interior (⋃ w, tgtV w))
-    (hZH : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hZH : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       Z ⊆ interior (H t.1))
-    (hr : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
         ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
         MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
           (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
-        ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 t.1 →
+        ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y)
     (h5 : ∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), HasPLCrossingAt Fb (frontier (⋃ w, tgtV w)) y)
-    (h6 : ∀ (e : Section34CompactEdgeIndex K K'), ∀ y ∈ Fb ∩ tgtEBd e,
+    (h6 : ∀ (e : CompactEdgeIndex K K'), ∀ y ∈ Fb ∩ tgtEBd e,
       HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y)
     (h7 : CarriesIntegralFirstHomologyOnto (Fb ∩ frontier (section34CompactFaceTorus tgtV s))
       (section34CompactFaceTorus tgtV s))
-    (h8 : (Fb ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e).Finite)
+    (h8 : (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
-    Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd (Function.update fbl s F)
+    CompactFaceBallInvariants K K' h H tgtV tgtEBd (Function.update fbl s F)
       (Function.update fblBd s Fb) := by
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10, hc11⟩ := hinv
   have hFs : ∀ s', s' ≠ s → F ∩ fbl s' ⊆ interior (⋃ w, tgtV w) := by
@@ -312,7 +312,7 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
     · simpa only [Function.update_self] using hrim
     · simpa only [Function.update_of_ne hs] using hc2 s'
   · by_cases hs : s' = s
-    · have hw' : ¬ Section34Incident w.1 s.1 := by rwa [hs] at hw
+    · have hw' : ¬ Incident w.1 s.1 := by rwa [hs] at hw
       rw [hs, Function.update_self]
       refine eq_empty_iff_forall_notMem.mpr fun x ⟨hxF, hxw⟩ => ?_
       rcases hFZ hxF with hx | hx
@@ -356,28 +356,28 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
       exact hc10 s' t hst
 
 theorem section34CompactFaceBall_fields_of_inter_eq
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {tgtEBd : Section34CompactEdgeIndex K K' → Set E3}
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    {s : Section34CompactSimplexIndex K 3} {F Fb OM : Set E3} (hOM : IsOpen OM)
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {tgtEBd : CompactEdgeIndex K K' → Set E3}
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    {s : CompactSimplexIndex K 3} {F Fb OM : Set E3} (hOM : IsOpen OM)
     (hF : IsClosed F) (hFbO : Fb ∩ OM = fblBd s ∩ OM)
     (hZO : Fb ∩ frontier (⋃ w, tgtV w) ⊆ OM) (hEO : ∀ e, Fb ∩ tgtEBd e ⊆ OM)
     (hZF : Fb ∩ frontier (⋃ w, tgtV w) = fblBd s ∩ frontier (⋃ w, tgtV w) ∩ F)
     {y₀ : E3} (hy₀ : y₀ ∈ fblBd s ∩ frontier (⋃ w, tgtV w)) (hy₀F : y₀ ∉ F) :
     (∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), HasPLCrossingAt Fb (frontier (⋃ w, tgtV w)) y) ∧
-    (∀ e : Section34CompactEdgeIndex K K', ∀ y ∈ Fb ∩ tgtEBd e,
+    (∀ e : CompactEdgeIndex K K', ∀ y ∈ Fb ∩ tgtEBd e,
       HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y) ∧
-    (Fb ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e).Finite ∧
+    (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite ∧
     ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite ∧
     ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).ncard + 1 ≤
       ((fun y => connectedComponentIn (fblBd s ∩ frontier (⋃ w, tgtV w)) y) ''
         (fblBd s ∩ frontier (⋃ w, tgtV w))).ncard ∧
-    (Fb ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e).ncard ≤
-      (fblBd s ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e).ncard := by
+    (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).ncard ≤
+      (fblBd s ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).ncard := by
   obtain ⟨-, -, -, -, hf5, hf6, -, hf8, hf9, -, -⟩ := hinv
   have hloc : ∀ z ∈ OM, z ∈ fblBd s ↔ z ∈ Fb := by
     intro z hz
@@ -401,8 +401,8 @@ theorem section34CompactFaceBall_fields_of_inter_eq
     rw [hZF] at hy
     exact hy₀F hy.2
   have hsub := image_connectedComponentIn_subset_diff hOM hF hZ'O hZF hy₀ hy₀'
-  have h8sub : Fb ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e ⊆
-      fblBd s ∩ ⋃ e : Section34CompactEdgeIndex K K', tgtEBd e := by
+  have h8sub : Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e ⊆
+      fblBd s ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e := by
     rintro y ⟨hy, hyE⟩
     obtain ⟨e, hye⟩ := mem_iUnion.mp hyE
     exact ⟨(hloc y (hEO e ⟨hy, hye⟩)).mpr hy, hyE⟩
@@ -425,31 +425,31 @@ theorem section34CompactFaceBall_fields_of_inter_eq
     exact and_congr (hloc z hz) Iff.rfl
 
 theorem exists_compactCompression_of_ball
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {tgtEBd : Section34CompactEdgeIndex K K' → Set E3}
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    (s : Section34CompactSimplexIndex K 3) {O₀ : Set E3} (hfO₀ : fbl s ⊆ O₀)
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {tgtEBd : CompactEdgeIndex K K' → Set E3}
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    (s : CompactSimplexIndex K 3) {O₀ : Set E3} (hfO₀ : fbl s ⊆ O₀)
     (hSgO₀ : frontier (⋃ w, tgtV w) ∩ O₀ = frontier (section34CompactFaceTorus tgtV s) ∩ O₀)
     {G Z Oc Sel : Set E3} (hG : IsPLBall 3 G) (hGO₀ : G ⊆ O₀)
     (hrim : h '' section34CompactSimplexRim s.1 ⊆ interior G) (hGZ : G ⊆ fbl s ∪ Z)
-    (hZV : ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 s.1 →
+    (hZV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint Z (tgtV w))
     (hZs : ∀ s', s' ≠ s → Z ∩ fbl s' ⊆ interior (⋃ w, tgtV w))
-    (hZH : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hZH : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       Z ⊆ interior (H t.1))
-    (hr : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
         ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
         MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
           (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
-        ∀ w : Section34CompactVertexIndex K K', ¬ Section34Incident w.1 t.1 →
+        ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y)
     (hOc : IsOpen Oc) (hfrO : frontier G ∩ Oc = fblBd s ∩ Oc)
     (hk2 : frontier G ∩ frontier (section34CompactFaceTorus tgtV s) ⊆ Oc)
-    (hk4 : ∀ e : Section34CompactEdgeIndex K K', frontier G ∩ tgtEBd e ⊆ Oc)
+    (hk4 : ∀ e : CompactEdgeIndex K K', frontier G ∩ tgtEBd e ⊆ Oc)
     (hk3 : frontier G ∩ frontier (section34CompactFaceTorus tgtV s) =
       fblBd s ∩ frontier (section34CompactFaceTorus tgtV s) ∩ Sel)
     (hSel : IsClosed Sel) {y₀ : E3} (hy₀ : y₀ ∈ fblBd s ∩ frontier (⋃ w, tgtV w))
@@ -457,8 +457,8 @@ theorem exists_compactCompression_of_ball
     (h7 : CarriesIntegralFirstHomologyOnto
       (frontier G ∩ frontier (section34CompactFaceTorus tgtV s))
       (section34CompactFaceTorus tgtV s)) :
-    ∃ fbl' fblBd' : Section34CompactSimplexIndex K 3 → Set E3,
-      Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
+    ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
+      CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34CompactTraceCount tgtV fblBd' s + 1 ≤ section34CompactTraceCount tgtV fblBd s ∧
       section34CompactCrossingCount tgtEBd fblBd' s ≤

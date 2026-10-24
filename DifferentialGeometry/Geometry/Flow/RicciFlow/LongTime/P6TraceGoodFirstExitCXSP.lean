@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-theorem exists_pair_firstExit_of_good_ricci_CXSP :
+theorem exists_pair_firstExit_of_good_ricci :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p q : (H.stageAt t).Carrier}
@@ -34,11 +34,11 @@ theorem exists_pair_firstExit_of_good_ricci_CXSP :
         (_hscale : ∀ (e : Fin H.eventCount), H.activeStage a ≤ e.castSucc →
           e.succ ≤ H.activeStage t → ∀ b, 4 * M < ((records e).static b).neck.scale)
         {ℓ : ℝ} (_hℓ : 0 < ℓ) {X : ℝ≥0∞}
-        (_hmargin : A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        (_hmargin : A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < X)
         (_hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → ∀ z : (H.stageAt w).Carrier,
             (z = A.point (H.activeStage w) (H.activeStage_mono haw)
@@ -49,7 +49,7 @@ theorem exists_pair_firstExit_of_good_ricci_CXSP :
             H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime w z)
         (_hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (j : Fin (H.eventCount + 1)) (hf : H.activeStage a ≤ j)
             (hl : j ≤ H.activeStage t) (s : ℝ),
             (v : ℝ) < s → H.time j < s → s < t →
@@ -60,17 +60,17 @@ theorem exists_pair_firstExit_of_good_ricci_CXSP :
             ricciTensor (H.stageMetric j s) z ξ ξ ≤
               (3 / ℓ ^ 2) * (H.stageMetric j s).inner z ξ ξ),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-          A.pairEDist_CXSP (hat := hat) B v hav hvt < X ∧
-            A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-              A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          A.pairEDist (hat := hat) B v hav hvt < X ∧
+            A.pairEDist (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B t hat le_rfl +
                 ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨εcap, hεcap, hprotect⟩ := exists_trace_protection_of_good_suffix_CXSP.{u}
+  obtain ⟨εcap, hεcap, hprotect⟩ := exists_trace_protection_of_good_suffix.{u}
   refine ⟨min εcap (1 / 2), lt_min hεcap (by norm_num), ?_⟩
   intro H a t hat p q A B params records hOld hcan hacc hm hD ε C1 C2 qcan M Ctime
     hM hqM hscalarA hscalarB htime hscale ℓ hℓ X hmargin hgood hRic
   have haccCap : params.modelAccuracy ≤ εcap := hacc.trans (min_le_left _ _)
   have haccHalf : params.modelAccuracy ≤ 1 / 2 := hacc.trans (min_le_right _ _)
-  refine A.pair_firstExit_of_window_ricci_CXSP hat B records hOld hcan haccHalf hD hℓ
+  refine A.pair_firstExit_of_window_ricci hat B records hOld hcan haccHalf hD hℓ
     hmargin ?_ hRic
   intro v hav hvt hstay e hf hl hve b
   have htimeV : Ctime * M * ((t : ℝ) - v) ≤ 1 / 2 :=

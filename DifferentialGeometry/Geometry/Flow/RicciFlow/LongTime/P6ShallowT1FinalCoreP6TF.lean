@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowT1FinalKernelP6TF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyP6M2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
+theorem ObservedHistory.hsliceR_lateHI_core_short
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -231,7 +232,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  have hseed := RetainedCoreHistory.slice_dichotomy_short_both_P6TF hθ₀ hθ₀2 hεle κ C1
+  have hseed := RetainedCoreHistory.slice_dichotomy_short_both hθ₀ hθ₀2 hεle κ C1
     C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
   choose Cbirth hCbirth hP using hseed
   have hseedA := hP A Dd hA hDd
@@ -314,8 +315,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     rw [← add_div]
     exact div_le_div_of_nonneg_right hLadd (Real.sqrt_nonneg _)
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  ·
-    have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
+  · have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
       exact h
@@ -326,12 +326,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
-    have hs := point_heq_of_eq_P6M2 (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
+    have hs := point_heq_of_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
       ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
     have hfn : (K n).toHistory.activeStage v ≤ Fin.last (K n).eventCount := le_of_eq hlastF
     have hjσ : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (σ n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
-    have hzj := point_heq_of_eq_P6M2 tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
+    have hzj := point_heq_of_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
@@ -373,12 +373,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)

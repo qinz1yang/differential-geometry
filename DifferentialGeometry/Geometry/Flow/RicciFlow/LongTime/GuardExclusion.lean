@@ -69,10 +69,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -94,17 +96,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem guard_flowAtConePoints_C11SP
+theorem guard_flowAtConePoints
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hG4a : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ A : ℝ, 0 < A → ∀ Hbase : ℝ, 4 ≤ Hbase → ∀ rho : ℝ, 0 < rho →
           rho + 2 ≤ A * Real.sqrt Hbase + 3 →
         ∀ (idx : ℕ → ℕ)
@@ -173,10 +175,10 @@ theorem guard_flowAtConePoints_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -247,7 +249,7 @@ theorem guard_flowAtConePoints_C11SP
                           (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                           (C n a) (C n b)).toReal -
                         (riemannianEDistOf (g 0) a b).toReal| < eta := by
-  obtain ⟨ε₀, hε₀, hguardEscape⟩ := exists_guard_scalar_escape_CXSP P g
+  obtain ⟨ε₀, hε₀, hguardEscape⟩ := exists_guard_scalar_escape P g
   obtain ⟨ε₂, hε₂, hG4⟩ := hG4a
   refine ⟨min ε₀ ε₂, lt_min hε₀ hε₂, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hradM hord hb hε A hA
@@ -295,7 +297,7 @@ theorem guard_flowAtConePoints_C11SP
   have htlim' : Tendsto (fun i => (t' i : ℝ)) atTop atTop := htlim.comp hmono.tendsto_atTop
   have hratio' : Tendsto (fun i => r' i / Real.sqrt (t' i : ℝ)) atTop (𝓝 0) :=
     hratio.comp hmono.tendsto_atTop
-  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
+  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit
     S F hTower Hbase hHb idx' t' anchor' r' Q' ht' (fun i => (hsmall' i).1)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
@@ -303,7 +305,7 @@ theorem guard_flowAtConePoints_C11SP
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
-    seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
+    seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
   have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
@@ -323,7 +325,7 @@ theorem guard_flowAtConePoints_C11SP
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
     ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
-    exists_stage_escape_scalar_ray_CXSP hb Awork hAwork idx' t' p' anchor' r'
+    exists_stage_escape_scalar_ray hb Awork hAwork idx' t' p' anchor' r'
       htime' hsmall' hvol' htlim' Hbase hHb Q' hQ' hscaleMul A hA.le
       (fun i => hanchorDist (ind i)) rho hrho hfit f hf Pl maps0 M hcanonical
       rad (fun n => (hrad n).1) hradlim htarget hlower hcompact hradial
@@ -339,7 +341,7 @@ theorem guard_flowAtConePoints_C11SP
     convert hhigh using 1
     funext n
     rw [(hends n).2.1]
-  have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
+  have hnecks := eventually_stage_ray_necks_of_timeCore hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho
     (f ∘ ψ) (hf.comp hψ) Pl maps1 (M.compSubseq ψ hψ) hcanonical1 hcompact
@@ -356,17 +358,17 @@ theorem guard_flowAtConePoints_C11SP
     Q' hQ' (fun i => hscale (ind i)) f hf Pl maps0 M hcanonical hradial
     W xW R₀ hR₀ hQW hQWlim hcompactW
 
-theorem guard_regime_false_of_secondFlow_C11SP
+theorem guard_regime_false_of_secondFlow
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hG4a : ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ A : ℝ, 0 < A → ∀ Hbase : ℝ, 4 ≤ Hbase → ∀ rho : ℝ, 0 < rho →
           rho + 2 ≤ A * Real.sqrt Hbase + 3 →
         ∀ (idx : ℕ → ℕ)
@@ -435,10 +437,10 @@ theorem guard_regime_false_of_secondFlow_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -457,6 +459,6 @@ theorem guard_regime_false_of_secondFlow_C11SP
           (∀ i, q.neckRadius (t i) ≤ r i) →
           Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
-  guard_regime_false_of_flow_C11SP P g (guard_flowAtConePoints_C11SP P g hG4a)
+  guard_regime_false_of_flow P g (guard_flowAtConePoints P g hG4a)
 
 end DifferentialGeometry.RicciFlow.LongTime

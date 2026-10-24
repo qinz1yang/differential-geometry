@@ -11,7 +11,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

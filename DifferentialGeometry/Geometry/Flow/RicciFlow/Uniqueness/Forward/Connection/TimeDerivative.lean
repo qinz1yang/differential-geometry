@@ -17,7 +17,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connectio
 import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.RSTensor.OutputLowering
+import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 set_option autoImplicit false
 

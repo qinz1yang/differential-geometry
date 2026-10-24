@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

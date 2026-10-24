@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
 import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinear
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocal
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem frame_orientation_isLocallyConstant_WS2 (hdim : Module.finrank ℝ E = 3)
+theorem frame_orientation_isLocallyConstant (hdim : Module.finrank ℝ E = 3)
     (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) M 3) {X : Type*} [TopologicalSpace X]
     (γ : X → M) (hγ : Continuous γ)
     (b : ∀ x, Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) (γ x)))
@@ -25,15 +25,15 @@ theorem frame_orientation_isLocallyConstant_WS2 (hdim : Module.finrank ℝ E = 3
     (tangentBundleCore 𝓘(ℝ, E) M) hdim γ hγ o.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation o) b hb
 
-def innerLM_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) :
+def innerLM (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) :
     TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] ℝ :=
   (ContinuousLinearMap.coeLM ℝ).comp (g.inner x).toLinearMap
 
 omit [FiniteDimensional ℝ E] in
-theorem innerLM_apply_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
-    (u v : TangentSpace 𝓘(ℝ, E) x) : innerLM_WS2 g x u v = g.inner x u v := rfl
+theorem innerLM_apply (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
+    (u v : TangentSpace 𝓘(ℝ, E) x) : innerLM g x u v = g.inner x u v := rfl
 
-theorem linearIndependent_partials_WS2 {T : Type*} [AddCommGroup T] [Module ℝ T]
+theorem linearIndependent_partials {T : Type*} [AddCommGroup T] [Module ℝ T]
     [TopologicalSpace T]
     (L : ℂ →L[ℝ] T) (hL : Function.Injective L) :
     LinearIndependent ℝ ![L (1 : ℂ), L Complex.I] := by
@@ -44,7 +44,7 @@ theorem linearIndependent_partials_WS2 {T : Type*} [AddCommGroup T] [Module ℝ 
   exact ⟨by simpa [Complex.real_smul] using congrArg Complex.re h3,
     by simpa [Complex.real_smul] using congrArg Complex.im h3⟩
 
-theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
+theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) M 3) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
@@ -58,7 +58,7 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
       ∀ (q : N) (v : ℂ), g.inner (U q) (ν q)
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q v) = 0 := by
   classical
-  have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := contMDiffOn_of_subtype_WS2 N hUN
+  have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := contMDiffOn_of_subtype N hUN
   have hdf : ∀ q : N, mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q =
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
     fun q => DifferentialGeometry.mfderiv_restrict_open (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) U N q
@@ -68,26 +68,26 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
     rwa [hdf] at h
   have hpart : ∀ z ∈ (N : Set ℂ), LinearIndependent ℝ
       ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (1 : ℂ), mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z Complex.I] :=
-    fun z hz => linearIndependent_partials_WS2
+    fun z hz => linearIndependent_partials
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z : ℂ →L[ℝ] TangentSpace 𝓘(ℝ, E) (U z)) (hinj z hz)
   have hsym : ∀ (x : M) (u v : TangentSpace 𝓘(ℝ, E) x),
-      innerLM_WS2 g x u v = innerLM_WS2 g x v u := fun x u v => g.symm x u v
-  have hpos : ∀ (x : M) (u : TangentSpace 𝓘(ℝ, E) x), u ≠ 0 → 0 < innerLM_WS2 g x u u :=
+      innerLM g x u v = innerLM g x v u := fun x u v => g.symm x u v
+  have hpos : ∀ (x : M) (u : TangentSpace 𝓘(ℝ, E) x), u ≠ 0 → 0 < innerLM g x u u :=
     fun x u hu => g.pos x u hu
   let Pos : ∀ z : ℂ, TangentSpace 𝓘(ℝ, E) (U z) → Prop := fun z n =>
     g.inner (U z) n n = 1 ∧
       (∀ v : ℂ, g.inner (U z) n (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) = 0) ∧
       ∃ h : LinearIndependent ℝ ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (1 : ℂ),
           mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z Complex.I, n],
-        (frameBasis_WS2 hdim h).orientation = o.orientation (U z)
+        (frameBasis hdim h).orientation = o.orientation (U z)
   have hex : ∀ z : ℂ, ∃ n : TangentSpace 𝓘(ℝ, E) (U z), z ∈ (N : Set ℂ) → Pos z n := by
     intro z
     by_cases hz : z ∈ (N : Set ℂ)
     · obtain ⟨s₀, -, hz₀, -, νl, -, hνunit, hνnor⟩ :=
-        exists_local_unit_normal_WS2 hdim g N.isOpen hUon hinj hz
+        exists_local_unit_normal hdim g N.isOpen hUon hinj hz
       have hn1 := hνunit z hz₀
       have hn2 := hνnor z hz₀
-      rcases posNormal_or_neg_WS2 hdim (innerLM_WS2 g (U z)) (o.orientation (U z)) (hpart z hz)
+      rcases posNormal_or_neg hdim (innerLM g (U z)) (o.orientation (U z)) (hpart z hz)
         (hn2 1) (hn2 Complex.I) hn1 with h | h
       · exact ⟨νl z, fun _ => ⟨hn1, hn2, h⟩⟩
       · exact ⟨-νl z, fun _ => ⟨by simpa using hn1, fun v => by simpa using hn2 v, h⟩⟩
@@ -98,13 +98,13 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
       (fun z : ℂ => (⟨U z, νℂ z⟩ : TangentBundle 𝓘(ℝ, E) M)) z₀ := by
     intro z₀ hz₀
     obtain ⟨s₀, hs₀, hz₀', hss, νl, hνsm, hνunit, hνnor⟩ :=
-      exists_local_unit_normal_WS2 hdim g N.isOpen hUon hinj hz₀
+      exists_local_unit_normal hdim g N.isOpen hUon hinj hz₀
     have hfr : ∀ x : s₀, LinearIndependent ℝ ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x (1 : ℂ),
         mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x Complex.I, νl x] := fun x =>
-      linearIndependent_frame_WS2 (innerLM_WS2 g (U x)) (hpart x (hss x.2))
+      linearIndependent_frame (innerLM g (U x)) (hpart x (hss x.2))
         (hνnor x x.2 1) (hνnor x x.2 Complex.I) (hνunit x x.2)
     let bb : ∀ x : s₀, Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) (U x)) :=
-      fun x => frameBasis_WS2 hdim (hfr x)
+      fun x => frameBasis hdim (hfr x)
     have hUs₀ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s₀ := hUon.mono hss
     have hγ : Continuous (fun x : s₀ => U x) := hUs₀.continuousOn.domRestrict
     have hpartc : ∀ v : ℂ, Continuous (fun x : s₀ =>
@@ -119,14 +119,14 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
       fin_cases i
       · refine (hpartc 1).congr fun x => ?_
         exact congrArg (Bundle.TotalSpace.mk' E (U x))
-          (frameBasis_apply_WS2 hdim (hfr x) 0).symm
+          (frameBasis_apply hdim (hfr x) 0).symm
       · refine (hpartc Complex.I).congr fun x => ?_
         exact congrArg (Bundle.TotalSpace.mk' E (U x))
-          (frameBasis_apply_WS2 hdim (hfr x) 1).symm
+          (frameBasis_apply hdim (hfr x) 1).symm
       · refine hνc.congr fun x => ?_
         exact congrArg (Bundle.TotalSpace.mk' E (U x))
-          (frameBasis_apply_WS2 hdim (hfr x) 2).symm
-    have hlc := frame_orientation_isLocallyConstant_WS2 hdim o (fun x : s₀ => U x) hγ bb hbc
+          (frameBasis_apply hdim (hfr x) 2).symm
+    have hlc := frame_orientation_isLocallyConstant hdim o (fun x : s₀ => U x) hγ bb hbc
     let x₀ : s₀ := ⟨z₀, hz₀'⟩
     have hopen : IsOpen {x : s₀ | ((bb x).orientation = o.orientation (U x)) =
         ((bb x₀).orientation = o.orientation (U x₀))} :=
@@ -146,7 +146,7 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
           exact hP₀
         obtain ⟨hu1, hu2, hu3⟩ := hν x (hss x.2)
         rw [one_smul]
-        exact posNormal_unique_WS2 hdim (innerLM_WS2 g (U x)) (hsym (U x)) (hpos (U x))
+        exact posNormal_unique hdim (innerLM g (U x)) (hsym (U x)) (hpos (U x))
           (o.orientation (U x)) (hpart x (hss x.2)) (hνnor x x.2 1) (hνnor x x.2 Complex.I)
           (hνunit x x.2) (hu2 1) (hu2 Complex.I) hu1 ⟨hfr x, hPx⟩ hu3
       · refine ⟨-1, fun z hz => ?_⟩
@@ -163,14 +163,14 @@ theorem exists_unit_normal_WS2 (hdim : Module.finrank ℝ E = 3)
             (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x v) = 0 := fun v => by simpa using hνnor x x.2 v
         have hfr' : LinearIndependent ℝ ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x (1 : ℂ),
             mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x Complex.I, -νl x] :=
-          linearIndependent_frame_WS2 (innerLM_WS2 g (U x)) (hpart x (hss x.2))
+          linearIndependent_frame (innerLM g (U x)) (hpart x (hss x.2))
             (hn2 1) (hn2 Complex.I) hn1
         obtain ⟨hu1, hu2, hu3⟩ := hν x (hss x.2)
         rw [neg_one_smul]
-        exact posNormal_unique_WS2 hdim (innerLM_WS2 g (U x)) (hsym (U x)) (hpos (U x))
+        exact posNormal_unique hdim (innerLM g (U x)) (hsym (U x)) (hpos (U x))
           (o.orientation (U x)) (hpart x (hss x.2)) (hn2 1) (hn2 Complex.I) hn1
           (hu2 1) (hu2 Complex.I) hu1
-          ⟨hfr', (frameBasis_neg_orientation_WS2 hdim (hfr x) hfr').trans hneg.symm⟩ hu3
+          ⟨hfr', (frameBasis_neg_orientation hdim (hfr x) hfr').trans hneg.symm⟩ hu3
     obtain ⟨ε, hε⟩ := hsign
     have hG : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
         (fun z : ℂ => (⟨U z, ε • νl z⟩ : TangentBundle 𝓘(ℝ, E) M)) W :=
@@ -198,7 +198,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 
 variable [T3Space M]
 
-theorem IsMorreyDisk.stability_inequality_conformal_nu_free_WS2
+theorem IsMorreyDisk.stability_inequality_conformal_nu_free
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -216,13 +216,13 @@ theorem IsMorreyDisk.stability_inequality_conformal_nu_free_WS2
           diskMapConformalCoefficient g U x * VJ x * ψ x ^ 2) ∧
         0 ≤ ∫ x, (‖fderiv ℝ ψ x‖ ^ 2 + diskMapConformalCoefficient g U x * VJ x * ψ x ^ 2) := by
   intro gN
-  obtain ⟨ν, hν, hunit, hnormal⟩ := exists_unit_normal_WS2 hdim g o N hUN hiN
+  obtain ⟨ν, hν, hunit, hnormal⟩ := exists_unit_normal hdim g o N hUN hiN
   obtain ⟨VJ, hC, -, hb, hs⟩ :=
-    IsMorreyDisk.stability_inequality_conformal_WS2 hdim hγ hu hExt W hW N hNball hUN hiN hint
+    Geometry.IsMorreyDisk.stability_inequality_conformal hdim hγ hu hExt W hW N hNball hUN hiN hint
       ν hν hunit hnormal
   exact ⟨VJ, hC, hb, hs⟩
 
-theorem IsMorreyDisk.planar_stability_nu_free_WS2
+theorem IsMorreyDisk.planar_stability_nu_free
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -239,9 +239,9 @@ theorem IsMorreyDisk.planar_stability_nu_free_WS2
         tsupport ψ ⊆ Ω → 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + Wt x * ψ x ^ 2) := by
   have hconf : ∀ z ∈ N, DiskMapConformalAt g U z :=
     fun z hz => hu.conformal_of_extension hExt z (hNball hz)
-  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data_WS2 g N hUN hiN hconf
+  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data g N hUN hiN hconf
   obtain ⟨VJ, hVJC, -, hstab⟩ :=
-    IsMorreyDisk.stability_inequality_conformal_nu_free_WS2 hdim hγ hu hExt W hW o N hNball hUN
+    Geometry.IsMorreyDisk.stability_inequality_conformal_nu_free hdim hγ hu hExt W hW o N hNball hUN
       hiN hint
   refine ⟨fun x => diskMapConformalCoefficient g U x * VJ x, hlamC, hlamC.mul hVJC, hlamP, ?_⟩
   intro Ω hΩ ψ hψ hψc hψΩ
@@ -251,10 +251,10 @@ theorem IsMorreyDisk.planar_stability_nu_free_WS2
     simp only [mul_assoc]
   · intro x hx
     have hx' : x ∉ tsupport ψ := fun hh => hx (hψΩ hh)
-    obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
+    obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
     simp [h1, h2]
 
-theorem IsMorreyDisk.stability_inequality_regular_nu_free_WS2
+theorem IsMorreyDisk.stability_inequality_regular_nu_free
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -286,9 +286,9 @@ theorem IsMorreyDisk.stability_inequality_regular_nu_free_WS2
                 ∑ i : Fin 2, ∑ j : Fin 2,
                   g.inner (U q) (II (b q i) (b q j)) (II (b q i) (b q j)))
           Integrable J μ ∧ 0 ≤ ∫ q : N, J q ∂μ := by
-  obtain ⟨ν, hν, hunit, hnormal⟩ := exists_unit_normal_WS2 hdim g o N hUN hiN
+  obtain ⟨ν, hν, hunit, hnormal⟩ := exists_unit_normal hdim g o N hUN hiN
   exact ⟨ν, hν, hunit, hnormal, fun φ hφ hφc b hb =>
-    IsMorreyDisk.stability_inequality_regular_WS hdim hγ hu hExt W hW N hNball hUN hiN hint
+    Geometry.IsMorreyDisk.stability_inequality_regular hdim hγ hu hExt W hW N hNball hUN hiN hint
       ν hν hunit hnormal φ hφ hφc b hb⟩
 
 end MorreyNuFree

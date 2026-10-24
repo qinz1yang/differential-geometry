@@ -8,6 +8,8 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Tactic.Ext
 import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology
@@ -70,6 +72,7 @@ theorem exists_ne_index {m : ℕ} (hm2 : 2 ≤ m) (k : Fin m) : ∃ a : Fin m, a
   · exact ⟨a₁, h⟩
 
 theorem sum_coord_stdBasis (v : ES m) : ∑ i, (v i) • stdBasis m i = v := coord_expand v
+
 
 theorem clm2_eq_zero_of_stdBasis (B : ES m →L[ℝ] (ES m →L[ℝ] ES m))
     (h : ∀ i j : Fin m, B (stdBasis m j) (stdBasis m i) = 0) (v w : ES m) :
@@ -186,8 +189,91 @@ theorem inner_eq_sum_coord (v w : ES m) : ⟪v, w⟫_ℝ = ∑ l, ⟪v, stdBasis
   intro l _
   rw [(stdBasis m).repr_apply_apply, real_inner_comm]
 
+private theorem bilin_stdBasis_eq_smul_inner
+    {H : ES m →L[ℝ] ES m →L[ℝ] ℝ} {A : ℝ}
+    (hdiag : ∀ i, H (stdBasis m i) (stdBasis m i) = A)
+    (hoff : ∀ i j, i ≠ j → H (stdBasis m i) (stdBasis m j) = 0)
+    (v w : ES m) : H v w = A * inner ℝ v w := by
+  have hexp : H v w =
+      ∑ j, ∑ i, v i * (w j * H (stdBasis m i) (stdBasis m j)) := by
+    conv_lhs => rw [← sum_coord_stdBasis v]
+    rw [map_sum]
+    rw [sum_apply]
+    simp_rw [map_smul, smul_apply, smul_eq_mul]
+    conv_lhs => rw [← sum_coord_stdBasis w]
+    simp_rw [map_sum, map_smul, smul_eq_mul]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+  rw [hexp]
+  have hinner : (∑ j, v j * w j) = inner ℝ v w := by
+    rw [inner_eq_sum_coord]
+    simp_rw [inner_stdBasis_right]
+  rw [← hinner, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Finset.sum_eq_single j]
+  · rw [hdiag j]
+    ring
+  · intro i _ hij
+    rw [hoff i j hij]
+    ring
+  · intro hj
+    exact absurd (Finset.mem_univ j) hj
+
+
 variable (hm : 3 ≤ m) (F : ES m → ES m) (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
   (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (hU : IsOpen U)
+
+private theorem contDiffAt_recipConfFactor
+    (hF : ContDiff ℝ 3 F)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
+    {x : ES m} (hx : x ∈ U) :
+    ContDiffAt ℝ 2 (recipConfFactor hm F) x := by
+  have hsq : ContDiffAt ℝ 2 (confFactorSq hm F) x :=
+    (contDiff_confFactorSq hm F hF).contDiffAt
+  exact (Real.contDiffAt_rpow_const_of_ne (x := confFactorSq hm F x)
+    (p := -(1 / 2 : ℝ)) (n := (2 : WithTop ℕ∞))
+    (confFactorSq_pos hm F hconf hx).ne').comp x hsq
+
+private theorem recipConfFactor_hessian_eq_smul
+    (hF : ContDiff ℝ 3 F)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
+    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) :
+    ∃ A : ℝ, ∀ v w : ES m,
+      fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x v w = A * inner ℝ v w := by
+  classical
+  have hcd := contDiffAt_recipConfFactor (hm := hm) (F := F) (hF := hF) (hconf := hconf) (hx := hx)
+  have hdf : ContDiffAt ℝ 1 (fderiv ℝ (recipConfFactor hm F)) x :=
+    hcd.fderiv_right (m := 1) (by norm_num)
+  have hdiff : DifferentiableAt ℝ (fderiv ℝ (recipConfFactor hm F)) x :=
+    hdf.differentiableAt (by norm_num)
+  let e := stdBasis m
+  let j0 : Fin m := ⟨0, by omega⟩
+  refine ⟨fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (e j0)) x
+    (e j0), ?_⟩
+  have hdiag : ∀ i, fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x (e i) (e i) =
+      fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (e j0)) x (e j0) := by
+    intro i
+    calc fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x (e i) (e i)
+        = fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (e i)) x
+            (e i) :=
+          (DifferentialGeometry.Analysis.Calculus.fderiv_clm_apply_const hdiff
+            (e i) (e i)).symm
+      _ = fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (e j0)) x
+            (e j0) := recipConfFactor_diag hm F hF hconf hU hx i j0
+  have hoff : ∀ i j, i ≠ j →
+      fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x (e i) (e j) = 0 := by
+    intro i j hij
+    calc fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x (e i) (e j)
+        = fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (e j)) x
+            (e i) :=
+          (DifferentialGeometry.Analysis.Calculus.fderiv_clm_apply_const hdiff
+            (e j) (e i)).symm
+      _ = 0 := recipConfFactor_offdiag hm F hF hconf hU hx hij
+  intro v w
+  exact bilin_stdBasis_eq_smul_inner hdiag hoff v w
+
+
 
 include hF hconf hU
 
@@ -285,89 +371,65 @@ theorem recipConfFactor_quadratic {c : ES m} {r : ℝ} (hr : 0 < r)
       (∀ z ∈ Metric.ball c r, recipConfFactor hm F z = (A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ + a₀)
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, dρ hm F j z = A * (z j) + ⟪Bv, stdBasis m j⟫_ℝ)
       ∧ (∀ z ∈ Metric.ball c r, ∀ j, ddρ hm F j z = A) := by
-  have hc : c ∈ Metric.ball c r := Metric.mem_ball_self hr
-  let j₀ : Fin m := ⟨0, by omega⟩
-  set A := ddρ hm F j₀ c with hAdef
-  have hddc : ∀ j, ddρ hm F j c = A := fun j => by
-    change fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m j)) c (stdBasis m j) = A
-    rw [recipConfFactor_diag hm F hF hconf hU (hball hc) j j₀]
-  set Bv : ES m := ∑ j, (dρ hm F j c - A * (c j)) • stdBasis m j with hBvdef
-  have hd : ∀ z ∈ Metric.ball c r, ∀ j, dρ hm F j z = A * (z j) + ⟪Bv, stdBasis m j⟫_ℝ := by
-    intro w hw j
-    rw [hBvdef, inner_sum_smul_stdBasis]
-    have h2 := dρ_affine hm F hF hconf hU hr hball j hw
-    rw [hddc j] at h2
-    exact h2
-  have hdd : ∀ z ∈ Metric.ball c r, ∀ j, ddρ hm F j z = A := by
-    intro w hw j
-    rw [ddρ_const hm F hF hconf hU hr hball hw j, hddc j]
-  have hQ0 : ∀ z ∈ Metric.ball c r, ∀ j, fderiv ℝ
-      (fun z => recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)) z (stdBasis m j)
-      = 0 := by
-    intro w hw j
-    have hρd : DifferentiableAt ℝ (recipConfFactor hm F) w :=
-      (hasFDerivAt_recipConfFactor hm F hF hconf (hball hw)).differentiableAt
-    have hns : DifferentiableAt ℝ (fun z => ‖z‖^2) w :=
-      (hasStrictFDerivAt_norm_sq w).hasFDerivAt.differentiableAt
-    have hinnd : DifferentiableAt ℝ (fun z => ⟪Bv, z⟫_ℝ) w :=
-      (differentiableAt_const (c := Bv)).inner ℝ differentiableAt_id
-    have hPd : DifferentiableAt ℝ (fun z => (A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ) w :=
-      (hns.const_mul (A / 2)).add hinnd
-    rw [show (fun z => recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ))
-        = recipConfFactor hm F - (fun z => (A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ) from rfl]
-    rw [fderiv_sub hρd hPd, sub_apply]
-    rw [show fderiv ℝ (recipConfFactor hm F) w (stdBasis m j) = dρ hm F j w from rfl,
-      hd w hw j]
-    rw [show (fun z => (A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)
-        = (fun z => (A / 2) * ‖z‖^2) + (fun z => ⟪Bv, z⟫_ℝ) from rfl]
-    rw [fderiv_add (hns.const_mul (A / 2)) hinnd, add_apply]
-    have hns2 : fderiv ℝ (fun z => (A / 2) * ‖z‖^2) w (stdBasis m j) = A * (w j) := by
-      have h1 : HasFDerivAt (fun z => ‖z‖^2) (2 • innerSL ℝ w) w :=
-        (hasStrictFDerivAt_norm_sq w).hasFDerivAt
-      have h2 := h1.const_mul (A / 2)
-      rw [h2.fderiv]
-      simp only [smul_apply, smul_eq_mul]
-      rw [show (innerSL ℝ w) (stdBasis m j) = w j from by
-        rw [show (innerSL ℝ w) (stdBasis m j) = ⟪w, stdBasis m j⟫_ℝ from
-          congrFun (coe_innerSL_apply (𝕜 := ℝ) w) (stdBasis m j)]
-        exact inner_stdBasis_right j w]
-      ring
-    rw [hns2]
-    have hinn : fderiv ℝ (fun z => ⟪Bv, z⟫_ℝ) w (stdBasis m j) = ⟪Bv, stdBasis m j⟫_ℝ := by
-      rw [show (fun z => ⟪Bv, z⟫_ℝ) = ⇑(innerSL ℝ Bv) from
-        (coe_innerSL_apply (𝕜 := ℝ) Bv).symm]
-      rw [(innerSL ℝ Bv).hasFDerivAt.fderiv]
-      exact congrFun (coe_innerSL_apply (𝕜 := ℝ) Bv) (stdBasis m j)
-    rw [hinn]
-    ring
-  have hQ0' : ∀ z ∈ Metric.ball c r,
-      fderiv ℝ (fun z => recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)) z = 0 := by
-    intro w hw
-    ext v
-    conv_lhs => rw [← sum_coord_stdBasis v]
-    rw [map_sum]
-    simp_rw [map_smul, smul_eq_mul, hQ0 w hw, mul_zero]
-    simp
-  have hdiffQ : DifferentiableOn ℝ
-      (fun z => recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)) (Metric.ball c r) := by
-    intro w hw
-    have hρd : DifferentiableAt ℝ (recipConfFactor hm F) w :=
-      (hasFDerivAt_recipConfFactor hm F hF hconf (hball hw)).differentiableAt
-    have hns : DifferentiableAt ℝ (fun z => ‖z‖^2) w :=
-      (hasStrictFDerivAt_norm_sq w).hasFDerivAt.differentiableAt
-    have hinnd : DifferentiableAt ℝ (fun z => ⟪Bv, z⟫_ℝ) w :=
-      (differentiableAt_const (c := Bv)).inner ℝ differentiableAt_id
-    have h1 := hρd.sub ((hns.const_mul (A / 2)).add hinnd)
-    rw [show (recipConfFactor hm F - ((fun z => (A / 2) * ‖z‖^2) + fun z => ⟪Bv, z⟫_ℝ))
-        = (fun z => recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)) from rfl] at h1
-    exact h1.differentiableWithinAt
-  refine ⟨A, recipConfFactor hm F c - ((A / 2) * ‖c‖^2 + ⟪Bv, c⟫_ℝ), Bv, ?_, hd, hdd⟩
-  intro z hz
-  have hconst := Metric.isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball c r).isPreconnected
-    hdiffQ (fun w hw => hQ0' w hw) hz hc
-  have hconst' : recipConfFactor hm F z - ((A / 2) * ‖z‖^2 + ⟪Bv, z⟫_ℝ)
-      = recipConfFactor hm F c - ((A / 2) * ‖c‖^2 + ⟪Bv, c⟫_ℝ) := hconst
-  linarith [hconst']
+  have _ : 0 < r := hr
+  have hρcd : ContDiffOn ℝ 2 (recipConfFactor hm F) (Metric.ball c r) :=
+    fun x hx => (contDiffAt_recipConfFactor (hm := hm) (F := F) (hF := hF) (hconf := hconf) (hx := hball hx)).contDiffWithinAt
+  have hH : ∀ x ∈ Metric.ball c r, ∃ A : ℝ, ∀ v w : ES m,
+      fderiv ℝ (fderiv ℝ (recipConfFactor hm F)) x v w = A * inner ℝ v w :=
+    fun x hx => recipConfFactor_hessian_eq_smul (hm := hm) (F := F) (hF := hF) (hconf := hconf) (hU := hU) (hx := hball hx)
+  have hdim : 2 ≤ Module.finrank ℝ (ES m) := by
+    rw [finrank_euclideanSpace_fin]
+    omega
+  obtain ⟨A, Bv, a₀, hquad⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_quadratic_of_hessian_eq_smul_inner
+      Metric.isOpen_ball (convex_ball c r).isPreconnected hdim hρcd hH
+  refine ⟨A, a₀, Bv, hquad, ?_, ?_⟩
+  · intro z hz j
+    have heq : recipConfFactor hm F =ᶠ[𝓝 z]
+        fun y => A / 2 * ‖y‖ ^ 2 + inner ℝ Bv y + a₀ :=
+      Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hz) hquad
+    calc dρ hm F j z
+        = fderiv ℝ (recipConfFactor hm F) z (stdBasis m j) := rfl
+      _ = fderiv ℝ (fun y => A / 2 * ‖y‖ ^ 2 + inner ℝ Bv y + a₀) z
+            (stdBasis m j) := by rw [heq.fderiv_eq]
+      _ = (A • innerSL ℝ z + innerSL ℝ Bv) (stdBasis m j) := by
+            rw [DifferentialGeometry.Analysis.Calculus.fderiv_quadratic]
+      _ = A * z j + inner ℝ Bv (stdBasis m j) := by
+            simp only [add_apply, smul_apply, smul_eq_mul, innerSL_apply_apply]
+            rw [inner_stdBasis_right]
+  · intro z hz j
+    have hfun : (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m j))
+        =ᶠ[𝓝 z] fun y => fderiv ℝ
+          (fun x => A / 2 * ‖x‖ ^ 2 + inner ℝ Bv x + a₀) y (stdBasis m j) := by
+      filter_upwards [Metric.isOpen_ball.mem_nhds hz] with y hy
+      have hyeq : recipConfFactor hm F =ᶠ[𝓝 y]
+          fun x => A / 2 * ‖x‖ ^ 2 + inner ℝ Bv x + a₀ :=
+        Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hy) hquad
+      rw [hyeq.fderiv_eq]
+    calc ddρ hm F j z
+        = fderiv ℝ
+            (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m j)) z
+              (stdBasis m j) := rfl
+      _ = fderiv ℝ
+            (fun y => fderiv ℝ
+              (fun x => A / 2 * ‖x‖ ^ 2 + inner ℝ Bv x + a₀) y
+                (stdBasis m j)) z (stdBasis m j) := by rw [hfun.fderiv_eq]
+      _ = A := by
+            have hcd : DifferentiableAt ℝ
+                (fderiv ℝ (fun y : ES m =>
+                  A / 2 * ‖y‖ ^ 2 + inner ℝ Bv y + a₀)) z := by
+              have hfun2 : (fderiv ℝ (fun y : ES m =>
+                    A / 2 * ‖y‖ ^ 2 + inner ℝ Bv y + a₀)) =
+                  fun y => A • innerSL ℝ y + innerSL ℝ Bv := by
+                funext y
+                rw [DifferentialGeometry.Analysis.Calculus.fderiv_quadratic]
+              rw [hfun2]
+              exact (((innerSL ℝ).differentiableAt.const_smul A).add
+                (differentiableAt_const (innerSL ℝ Bv)))
+            rw [DifferentialGeometry.Analysis.Calculus.fderiv_clm_apply_const hcd
+              (stdBasis m j) (stdBasis m j)]
+            rw [DifferentialGeometry.Analysis.Calculus.fderiv_fderiv_quadratic_apply]
+            simp
 
 theorem recipConfFactor_scalar_flat {z : ES m} (hz : z ∈ U) {a b : Fin m} (hab : a ≠ b) :
     recipConfFactor hm F z * (ddρ hm F a z + ddρ hm F b z)

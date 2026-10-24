@@ -447,7 +447,7 @@ lemma norm_lt_exp_div
 
 section GaussVariation
 
-open Topology
+open _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
@@ -1108,7 +1108,7 @@ end GaussVariation
 
 section GaussAssembly
 
-open Topology
+open _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve

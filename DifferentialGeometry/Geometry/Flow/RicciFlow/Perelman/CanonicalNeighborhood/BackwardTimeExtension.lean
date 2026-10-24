@@ -7,6 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCommonExtraction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalBackwardFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalSliceScalarTransfer
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 noncomputable section

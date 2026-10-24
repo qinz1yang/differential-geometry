@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
+theorem ObservedHistory.firstExit_distance_of_window_ricci
     (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time e.castSucc < a)
     (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier) {X : ℝ≥0∞}
@@ -36,7 +36,7 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
         riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
-    exact H.edist_le_add_of_slab_ricci_P6M4 e hℓ hst (ha.trans_le has) ht p q
+    exact H.edist_le_add_of_slab_ricci e hℓ hst (ha.trans_le has) ht p q
       (hRic s ⟨has, hst⟩ hgood)
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X}
@@ -68,7 +68,7 @@ theorem ObservedHistory.firstExit_distance_of_window_ricci_CXSP
   have hstar_eq : sInf S = a := by
     by_contra hne'
     have hlt : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
-    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.event e).incoming.flow
+    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
       (H.event e).incoming.equation hlt
       (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hstart) ht⟩) p q hstar_lt
     have hs₁S : s₁ ∈ S := by

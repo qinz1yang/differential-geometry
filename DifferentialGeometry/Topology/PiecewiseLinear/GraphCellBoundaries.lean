@@ -39,8 +39,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 theorem exists_section34GraphSplitCell_boundary_endpoints
     [FiniteDimensional ℝ Ea] [T2Space M]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hK : IsCombinatorialManifold 3 𝒦'.complex) (e : Section34EdgeIndex 𝒦 𝒦') :
-    ∃ w w' : Section34VertexIndex 𝒦 𝒦', w ≠ w' ∧
+    (hK : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
+    ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
       section34GraphSplitCell 𝒦 𝒦' e =
         section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphVertexCell 𝒦 𝒦' w' ∧
@@ -58,7 +58,7 @@ theorem section34GraphSplitCell_subset_vertex_boundary
     [FiniteDimensional ℝ Ea] [T2Space M]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifold 3 𝒦'.complex)
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
     section34GraphSplitCell 𝒦 𝒦' e ⊆ section34GraphVertexBoundary 𝒦 𝒦' w := by
   classical
   obtain ⟨v, z, -, hunion, -, hbd⟩ :=
@@ -90,9 +90,9 @@ theorem section34GraphSplitCell_subset_vertex_boundary
 
 theorem exists_section34GraphSplitCell_of_vertex_inter_nonempty
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w z : Section34VertexIndex 𝒦 𝒦') (hwz : w ≠ z)
+    (w z : VertexIndex 𝒦 𝒦') (hwz : w ≠ z)
     (hne : (section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphVertexCell 𝒦 𝒦' z).Nonempty) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦',
+    ∃ e : EdgeIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (z.1 : Set Ea) ∧
       section34GraphSplitCell 𝒦 𝒦' e =
         section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphVertexCell 𝒦 𝒦' z := by
@@ -116,7 +116,7 @@ theorem exists_section34GraphSplitCell_of_vertex_inter_nonempty
     by_contra he
     have hdis := 𝒦'.disjoint_image_graphDualCell L (restrict_faces_subset _ _) hcard hv hu hvu he
     exact hne.ne_empty (disjoint_iff_inter_eq_empty.mp hdis)
-  let e : Section34EdgeIndex 𝒦 𝒦' :=
+  let e : EdgeIndex 𝒦 𝒦' :=
     ⟨{v, u}, heL.1, Finset.card_pair hvu, by
       rintro _ ⟨x, hx, rfl⟩
       exact heL.2 hx⟩
@@ -130,7 +130,7 @@ theorem pairwise_disjoint_interior_section34GraphVertexCell
     [FiniteDimensional ℝ Ea] [T2Space M]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifold 3 𝒦'.complex) :
-    Pairwise (Disjoint on fun w : Section34VertexIndex 𝒦 𝒦' =>
+    Pairwise (Disjoint on fun w : VertexIndex 𝒦 𝒦' =>
       interior (section34GraphVertexCell 𝒦 𝒦' w)) := by
   intro w z hwz
   change Disjoint (interior (section34GraphVertexCell 𝒦 𝒦' w))

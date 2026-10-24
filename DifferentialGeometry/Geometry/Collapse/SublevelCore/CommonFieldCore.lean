@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
 import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
+import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Topology.Order.Crossing
 
 set_option autoImplicit false
 
@@ -10,92 +13,6 @@ open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-theorem exists_unique_crossing_of_transverse {T : Set ℝ} {a b : ℝ} (hab : a < b)
-    (hT : IsClosed T) (haT : ∃ δ > 0, Icc a (a + δ) ⊆ T) (hbT : b ∉ T)
-    (htrans : ∀ s ∈ Icc a b, s ∈ T → (∀ ε > 0, ∃ s' ∈ Ioo (s - ε) (s + ε), s' ∉ T) →
-      ∃ δ > 0, (∀ s' ∈ Ioo (s - δ) s, s' ∈ T) ∧ (∀ s' ∈ Ioo s (s + δ), s' ∉ T)) :
-    ∃ h ∈ Ioo a b, (∀ s ∈ Icc a b, s ∈ T ↔ s ≤ h) ∧
-      ∀ s ∈ Icc a b, (s ∈ T ∧ ∀ ε > 0, ∃ s' ∈ Ioo (s - ε) (s + ε), s' ∉ T) ↔ s = h := by
-  obtain ⟨δ₀, hδ₀, hδ₀T⟩ := haT
-  set C : Set ℝ := T ∩ Icc a b with hCdef
-  have hC : IsCompact C := isCompact_Icc.inter_left hT
-  have hCne : C.Nonempty := ⟨a, hδ₀T ⟨le_rfl, by linarith⟩, le_rfl, hab.le⟩
-  set h : ℝ := sSup C with hhdef
-  have hhC : h ∈ C := hC.sSup_mem hCne
-  have hle : ∀ s ∈ C, s ≤ h := fun s hs => le_csSup hC.bddAbove hs
-  have hhb : h < b := lt_of_le_of_ne hhC.2.2 (fun hhb => hbT (hhb ▸ hhC.1))
-  have hah : a < h := by
-    have hmem : min (a + δ₀) b ∈ C :=
-      ⟨hδ₀T ⟨le_min (by linarith) hab.le, min_le_left _ _⟩,
-        le_min (by linarith) hab.le, min_le_right _ _⟩
-    have := hle _ hmem
-    rcases min_choice (a + δ₀) b with hm | hm <;> rw [hm] at this <;> linarith
-  have hbdry : ∀ ε > 0, ∃ s' ∈ Ioo (h - ε) (h + ε), s' ∉ T := by
-    intro ε hε
-    refine ⟨min (h + ε / 2) b, ⟨?_, ?_⟩, fun hs' => ?_⟩
-    · rcases min_choice (h + ε / 2) b with hm | hm <;> rw [hm] <;> linarith
-    · exact (min_le_left _ _).trans_lt (by linarith)
-    · have hmem : min (h + ε / 2) b ∈ C :=
-        ⟨hs', by rcases min_choice (h + ε / 2) b with hm | hm <;> rw [hm] <;> linarith,
-          min_le_right _ _⟩
-      have := hle _ hmem
-      rcases min_choice (h + ε / 2) b with hm | hm <;> rw [hm] at this <;> linarith
-  have hfill : ∀ s ∈ Icc a h, s ∈ T := by
-    intro s hs
-    by_contra hsT
-    set C' : Set ℝ := T ∩ Icc s b with hC'def
-    have hC' : IsCompact C' := isCompact_Icc.inter_left hT
-    have hC'ne : C'.Nonempty := ⟨h, hhC.1, hs.2, hhC.2.2⟩
-    set s₂ : ℝ := sInf C' with hs₂def
-    have hs₂C : s₂ ∈ C' := hC'.sInf_mem hC'ne
-    have hge : ∀ u ∈ C', s₂ ≤ u := fun u hu => csInf_le hC'.bddBelow hu
-    have hss₂ : s < s₂ := lt_of_le_of_ne hs₂C.2.1 (fun he => hsT (he ▸ hs₂C.1))
-    have hs₂ab : s₂ ∈ Icc a b := ⟨hs.1.trans hs₂C.2.1, hs₂C.2.2⟩
-    have hleft : ∀ u ∈ Ioo s s₂, u ∉ T := fun u hu huT =>
-      (not_le.mpr hu.2) (hge u ⟨huT, hu.1.le, hu.2.le.trans hs₂C.2.2⟩)
-    have hmid : ∀ ε > 0, (max s (s₂ - ε) + s₂) / 2 ∈ Ioo s s₂ ∧
-        (max s (s₂ - ε) + s₂) / 2 ∈ Ioo (s₂ - ε) (s₂ + ε) := by
-      intro ε hε
-      have h1 := le_max_left s (s₂ - ε)
-      have h2 := le_max_right s (s₂ - ε)
-      have h3 : max s (s₂ - ε) < s₂ := max_lt hss₂ (by linarith)
-      exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-    obtain ⟨δ, hδ, hδT, -⟩ := htrans s₂ hs₂ab hs₂C.1 (fun ε hε =>
-      ⟨_, (hmid ε hε).2, hleft _ (hmid ε hε).1⟩)
-    have hu := hmid δ hδ
-    exact hleft _ hu.1 (hδT _ ⟨hu.2.1, hu.1.2⟩)
-  have hiff : ∀ s ∈ Icc a b, s ∈ T ↔ s ≤ h := fun s hs =>
-    ⟨fun hsT => hle s ⟨hsT, hs⟩, fun hsh => hfill s ⟨hs.1, hsh⟩⟩
-  refine ⟨h, ⟨hah, hhb⟩, hiff, fun s hs => ⟨fun ⟨hsT, hsb⟩ => ?_, fun hsh => hsh ▸ ⟨hhC.1, hbdry⟩⟩⟩
-  have hsh : s ≤ h := (hiff s hs).1 hsT
-  by_contra hne
-  have hslt : s < h := lt_of_le_of_ne hsh hne
-  obtain ⟨δ, hδ, -, hδout⟩ := htrans s hs hsT hsb
-  have hu : min (s + δ / 2) h ∈ Ioo s (s + δ) := by
-    constructor
-    · rcases min_choice (s + δ / 2) h with hm | hm <;> rw [hm] <;> linarith
-    · exact (min_le_left _ _).trans_lt (by linarith)
-  exact hδout _ hu ((hiff _ ⟨by linarith [hu.1, hs.1], (min_le_right _ _).trans hhb.le⟩).2
-    (min_le_right _ _))
-
-theorem exists_sign_pattern_of_hasDerivAt {φ : ℝ → ℝ} {d s : ℝ} (hφ : HasDerivAt φ d s)
-    (hd : 0 < d) (hs : φ s = 0) :
-    ∃ δ > 0, (∀ s' ∈ Ioo (s - δ) s, φ s' < 0) ∧ (∀ s' ∈ Ioo s (s + δ), 0 < φ s') := by
-  have hslope := (hasDerivAt_iff_tendsto_slope.mp hφ).eventually (lt_mem_nhds hd)
-  rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at hslope
-  obtain ⟨δ, hδ, hδs⟩ := hslope
-  refine ⟨δ, hδ, fun s' hs' => ?_, fun s' hs' => ?_⟩
-  · have hne : s' ≠ s := hs'.2.ne
-    have hpos := hδs (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hs'.1, hs'.2]) hne
-    rw [slope_def_field, hs, sub_zero] at hpos
-    have hneg : s' - s < 0 := by linarith [hs'.2]
-    exact (div_pos_iff.mp hpos).elim (fun h => absurd h.2 (not_lt.mpr hneg.le)) (fun h => h.1)
-  · have hne : s' ≠ s := hs'.1.ne'
-    have hpos := hδs (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hs'.1, hs'.2]) hne
-    rw [slope_def_field, hs, sub_zero] at hpos
-    have hposd : 0 < s' - s := by linarith [hs'.1]
-    exact (div_pos_iff.mp hpos).elim (fun h => h.1) (fun h => absurd h.2 (not_lt.mpr hposd.le))
 
 section Manifold
 
@@ -109,16 +26,20 @@ theorem hasDerivAt_comp_of_hasMFDerivAt {γ : ℝ → M} {f : M → ℝ} {t : �
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight w))
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t)) :
     HasDerivAt (fun s => f (γ s)) (mvfderiv (I := I) f (γ t) w) t := by
-  have h := hf.hasMFDerivAt.comp t hγ
-  rw [hasMFDerivAt_iff_hasFDerivAt] at h
-  have h2 : HasFDerivAt (fun s => f (γ s))
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (mvfderiv (I := I) f (γ t) w)) t :=
-    h.congr_fderiv (ContinuousLinearMap.ext_ring (by
-      change (mfderiv I 𝓘(ℝ, ℝ) f (γ t)) ((1 : ℝ →L[ℝ] ℝ).smulRight w 1) =
-        (1 : ℝ →L[ℝ] ℝ).smulRight (mvfderiv (I := I) f (γ t) w) 1
-      simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
-      rfl))
-  simpa using h2.hasDerivAt
+  have h := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
+    I f γ t hf hγ.mdifferentiableAt
+  have htangent :
+      mfderiv 𝓘(ℝ, ℝ) I γ t (DifferentialGeometry.Analysis.Calculus.realTangentOne t) = w := by
+    rw [hγ.mfderiv]
+    change (1 : ℝ →L[ℝ] ℝ)
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) t
+        (DifferentialGeometry.Analysis.Calculus.realTangentOne t)) • w = w
+    rw [DifferentialGeometry.Analysis.Calculus.fromTangentSpace_realTangentOne]
+    simp
+  change HasDerivAt (fun s => f (γ s))
+    (NormedSpace.fromTangentSpace (f (γ t))
+      ((mfderiv I 𝓘(ℝ, ℝ) f (γ t)) w)) t
+  simpa [htangent] using h
 
 end Manifold
 
@@ -188,7 +109,7 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
     have hd := (hasDerivAt_comp_of_hasMFDerivAt hv hfd).comp_sub_const s (η x)
     rw [map_smul, smul_eq_mul] at hd
     obtain ⟨δ₁, hδ₁, hneg, hposs⟩ :=
-      exists_sign_pattern_of_hasDerivAt hd (mul_pos (inv_pos.mpr hdη) hfY) hfq
+      DifferentialGeometry.Analysis.HasDerivAt.exists_forall_neg_left_pos_right hd (mul_pos (inv_pos.mpr hdη) hfY) hfq
     obtain ⟨δ₂, hδ₂, hδ₂U⟩ := Metric.eventually_nhds_iff.mp
       ((hγc x).continuousAt.preimage_mem_nhds (hU.mem_nhds hqU))
     have hin : ∀ s' : ℝ, |s' - s| < min δ₁ δ₂ → Φ (s' - η x) x ∈ U := fun s' hs' =>
@@ -239,7 +160,7 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
       have hq := hfront x s hsT hout
       obtain ⟨U, hU, hqU, f, hf, hDU, hfq⟩ := hdef _ hq
       exact hpattern x hx s hs U f hU hqU hf hDU (hf0 _ hq U f hU hqU hf hDU) hfq
-    obtain ⟨h, hh, hiff, hbd⟩ := exists_unique_crossing_of_transverse hab hT haT hbT htrans
+    obtain ⟨h, hh, hiff, hbd⟩ := DifferentialGeometry.Topology.exists_eq_Icc_of_isClosed_transverse hab hT haT hbT htrans
     refine ⟨h, hh, hiff, fun s hs => ⟨fun hq => (hbd s hs).1 ⟨hfrD hq, ?_⟩,
       fun hsh => hfront x s ((hiff s hs).2 hsh.le) (fun ε hε => ?_)⟩⟩
     · obtain ⟨U, hU, hqU, f, hf, hDU, hfq⟩ := hdef _ hq
@@ -451,8 +372,7 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
   have hGj : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => G p.1 p.2) := by
     intro p
     by_cases hp : p.2 ∈ O
-    ·
-      have hηO : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η O := hηW.mono (fun x hx => hKW (hOK hx))
+    · have hηO : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η O := hηW.mono (fun x hx => hKW (hOK hx))
       have hO' : IsOpen (univ ×ˢ O : Set (ℝ × M)) := isOpen_univ.prod hO
       have hηp : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => η q.2)
           (univ ×ˢ O) := hηO.comp contMDiff_snd.contMDiffOn (fun q hq => hq.2)
@@ -475,8 +395,7 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
       refine (hF.contMDiffAt (hO'.mem_nhds hpO)).congr_of_eventuallyEq ?_
       filter_upwards [hO'.mem_nhds hpO] with q hq
       exact hGband q.1 q.2 (hOK hq.2)
-    ·
-      have hout : η p.2 ≤ a ∨ b ≤ η p.2 := by
+    · have hout : η p.2 ≤ a ∨ b ≤ η p.2 := by
         by_contra hcon
         push Not at hcon
         exact hp hcon

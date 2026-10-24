@@ -39,8 +39,6 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
@@ -55,6 +53,13 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 

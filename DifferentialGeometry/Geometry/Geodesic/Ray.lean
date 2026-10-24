@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Curve.Reparametrization
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness

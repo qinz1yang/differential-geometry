@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
@@ -106,6 +106,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -119,7 +121,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {X : Type*} [TopologicalSpace X] {I : ModelWithCorners ℝ E X}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold I ∞ M]
 
-theorem riemannianClosedBallOf_subset_riemannianBallOf_P6L (g : SmoothRiemannianMetric I M)
+theorem riemannianClosedBallOf_subset_riemannianBallOf (g : SmoothRiemannianMetric I M)
     (x : M) {c ρ : ℝ} (hc : c < ρ) (hρ : 0 < ρ) :
     riemannianClosedBallOf (I := I) g x c ⊆ riemannianBallOf (I := I) g x ρ :=
   fun _ hy => hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr hc)
@@ -203,7 +205,7 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
   have hKUL : ∀ y ∈ riemannianClosedBallOf L.metric x
       ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)), y.val ∈ U := by
     rw [houter, ← hball]; exact hKU
-  have hbound := H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_P6L
+  have hbound := H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backward_point_trace
     first last hle G L hinit x (mul_nonneg ha (Real.sqrt_nonneg _))
     (mul_pos hr (Real.sqrt_pos.mpr hAp)) hq hqAQ hAQ (mul_pos hAp hθ)
     (by rw [houter, ← hball]; exact hcompact) U hKUL hPhi hderiv
@@ -229,7 +231,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_P6L
+theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_on_region
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -295,11 +297,11 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)
     (fun y hy => hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hRr (hR.trans hRrho) hy))
+      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy))
     (fun j hf hl => hderiv n j first hle hf hl) (hfinal n)
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
 
-theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
+theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_on_region
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -396,7 +398,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
         (Geometry.Riemannian.continuous_riemannianEDist (X.obj n).metric (X.obj n).basepoint)
         continuous_const) (riemannianClosedBallOf_mono _ _ (by linarith))
   have hjets :=
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_P6L
+    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_on_region
     Phi hPhi H last s G L hinit x q Q hq hqQ hQ U hderiv hfinal hpinch hpinchFinal hU hbuffer
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧

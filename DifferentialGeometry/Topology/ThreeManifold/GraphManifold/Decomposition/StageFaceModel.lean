@@ -15,30 +15,30 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem mem_relInt_iff_exists_open_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X} {x : X} :
+theorem mem_relInt_iff_exists_open {X : Type*} [TopologicalSpace X] {A S : Set X} {x : X} :
     x ∈ relInt A S ↔ x ∈ A ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ A ⊆ S :=
   DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff
 
-theorem isClosed_M₂_JN74 {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A) :
+theorem isClosed_M₂ {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A) :
     IsClosed D.M₂ :=
-  isClosed_diff_relInt_GSAFE (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isClosed_regionM1 A.zero A.cusp) _
+  isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM1 A.zero A.cusp) _
 
-theorem isClosed_slimSet_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
+theorem isClosed_slimSet {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     (R : StageCutRows74 A D) : IsClosed D.slimSet := by
   rw [← R.slim.union_eq]
   exact isClosed_iUnion_of_finite fun j => (R.slimPieces.piece j).isClosed_range
 
-theorem regionM1_eq_of_isEmpty_JN74 [IsEmpty (Fin n)] (Z : ZeroDomains W) (C : CuspCores W E) :
+theorem regionM1_eq_of_isEmpty [IsEmpty (Fin n)] (Z : ZeroDomains W) (C : CuspCores W E) :
     regionM1 Z C = (interior (⋃ i, range (Z.piece i).map))ᶜ := by
   have h : (⋃ b, range (C.piece b).map) = ∅ := iUnion_of_empty _
   unfold regionM1
   rw [h, union_empty]
 
-theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
+theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -68,11 +68,11 @@ theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 h
     obtain ⟨p, -, rfl⟩ := hx₀
     exact disjoint_left.1 (A.zero.disjoint (Ne.symm hj)) ⟨p, rfl⟩ hxj
-  obtain ⟨Of, hOf, hOfeq⟩ := exists_open_inter_pieceBoundary_eq_JN74 (A.zero.piece i) Fm
+  obtain ⟨Of, hOf, hOfeq⟩ := exists_open_inter_pieceBoundary_eq (A.zero.piece i) Fm
   have hx₀Of : x₀ ∈ Of := (Set.ext_iff.1 hOfeq x₀).2 hx₀ |>.1
   have hnear : x₀ ∈ A.zero.near i := A.zero.zero_subset_near i hr0
   refine ⟨(D.slimSet)ᶜ ∩ Zoᶜ ∩ (A.zero.near i : Set W.Carrier) ∩ Of,
-    (((isClosed_slimSet_JN74 R).isOpen_compl.inter hZo.isOpen_compl).inter
+    (((isClosed_slimSet R).isOpen_compl.inter hZo.isOpen_compl).inter
       (A.zero.near i).isOpen).inter hOf, ⟨⟨⟨hnosl, hnoZo⟩, hnear⟩, hx₀Of⟩,
     fun x hx => hx.1.2, ?_, ?_⟩
   · intro x hx
@@ -85,11 +85,11 @@ theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     have hM2 : x ∈ D.M₂ ↔ x ∈ regionM1 A.zero A.cusp := by
       change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
-    rw [hM2, regionM1_eq_of_isEmpty_JN74]
+    rw [hM2, regionM1_eq_of_isEmpty]
     have hint : x ∈ interior (⋃ j, range (A.zero.piece j).map) ↔ A.zero.ratio i x < 0 := by
       constructor
       · intro h
-        refine lt_of_mem_interior_sublevel_JN74 hxint hrd
+        refine lt_of_mem_interior_sublevel hxint hrd
           (fun h0 => A.zero.ratio_regular i x h0) ?_
         refine mem_interior.2 ⟨interior (⋃ j, range (A.zero.piece j).map) ∩ Zoᶜ,
           ?_, isOpen_interior.inter hZo.isOpen_compl, ⟨h, hxZo⟩⟩
@@ -116,7 +116,7 @@ theorem faceModel_zero_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
+theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -140,7 +140,7 @@ theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     rw [← hunion]
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
   have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
-  have hM1 := regionM1_eq_of_isEmpty_JN74 A.zero A.cusp
+  have hM1 := regionM1_eq_of_isEmpty A.zero A.cusp
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map := by
     intro h
     obtain ⟨i, hi⟩ := mem_iUnion.1 h
@@ -181,8 +181,8 @@ theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     have hrel : x ∈ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
       constructor
       · intro h
-        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open_JN74.1 h
-        refine lt_of_mem_interior_sublevel_JN74 hxint
+        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open.1 h
+        refine lt_of_mem_interior_sublevel hxint
           (((R.slimPieces.endFn_smooth e).contMDiffAt
             ((R.slimPieces.endNear e).isOpen.mem_nhds hxn')).mdifferentiableAt (by simp))
           (fun h0 => R.slimPieces.endFn_regular e x hxn' h0) ?_
@@ -205,7 +205,7 @@ theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
         have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
         exact this.2
       · intro hlt
-        refine mem_relInt_iff_exists_open_JN74.2 ⟨hxM1, ?_⟩
+        refine mem_relInt_iff_exists_open.2 ⟨hxM1, ?_⟩
         refine ⟨(R.slimPieces.endNear e : Set W.Carrier) ∩ R.slimPieces.endFn e ⁻¹' Iio 0,
           (R.slimPieces.endFn_smooth e).continuousOn.isOpen_inter_preimage
             (R.slimPieces.endNear e).isOpen isOpen_Iio, ⟨hxn', hlt⟩, ?_⟩
@@ -222,11 +222,11 @@ theorem faceModel_newEnd_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     rw [hlevel]
     exact ⟨hx.2, h0⟩
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
-variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
 
-theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
+theorem residualFn_mfderiv_ne_zero (Fl : S.ResidualFace) {x : W.Carrier}
     (hx : x ∈ S.residualSet Fl) : mfderiv W.model 𝓘(ℝ, ℝ) (S.residualFn Fl) x ≠ 0 := by
   rcases Fl with ⟨F | F, hF⟩ | e
   · obtain ⟨p, hp, rfl⟩ := hx
@@ -235,7 +235,7 @@ theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
     rw [Z.boundary_eq F.1] at hb
     exact Z.ratio_regular F.1 _ hb
   · obtain ⟨b, F', hF'⟩ := F
-    have hn := S.residualSet_subset_residualNear_JN74 (.inl ⟨.inr ⟨b, F', hF'⟩, hF⟩) hx
+    have hn := S.residualSet_subset_residualNear (.inl ⟨.inr ⟨b, F', hF'⟩, hF⟩) hx
     subst hF'
     have h0 : C.cuspFn b x = 0 := by
       obtain ⟨p, hp, rfl⟩ := hx
@@ -246,7 +246,7 @@ theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
       rw [C.internal_eq b] at h2
       exact h2.2
     exact C.fn_regular b x hn h0
-  · have hn := S.residualSet_subset_residualNear_JN74 (.inr e) hx
+  · have hn := S.residualSet_subset_residualNear (.inr e) hx
     have h0 : S.endFn e x = 0 := by
       have h := S.endFn_level e
       have hx' : x ∈ (S.piece e.1.1.1).map '' slimModelEnd (S.model e.1.1.1) e.1.1.2 := hx
@@ -254,9 +254,9 @@ theorem residualFn_mfderiv_ne_zero_JN74 (Fl : S.ResidualFace) {x : W.Carrier}
       exact hx'.2
     exact S.endFn_regular e x hn h0
 
-end SlimPiecesV2
+end SlimPieces
 
-theorem exists_faceModel_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
+theorem exists_faceModel [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -267,11 +267,11 @@ theorem exists_faceModel_JN74 [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
   have hfr : x₀ ∈ frontier D.M₂ := by
     rw [F.frontier_M2]
     exact mem_iUnion.2 ⟨Fl, hx₀⟩
-  have hM : x₀ ∈ D.M₂ := (isClosed_M₂_JN74 D).frontier_subset hfr
+  have hM : x₀ ∈ D.M₂ := (isClosed_M₂ D).frontier_subset hfr
   rcases Fl with ⟨F' | F', hF'⟩ | e
-  · exact faceModel_zero_JN74 R hKR F'.1 F'.2 hx₀ hM
+  · exact faceModel_zero R hKR F'.1 F'.2 hx₀ hM
   · obtain ⟨b, -⟩ := F'
     exact (IsEmpty.false b).elim
-  · exact faceModel_newEnd_JN74 R hKR e hx₀ hM
+  · exact faceModel_newEnd R hKR e hx₀ hM
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

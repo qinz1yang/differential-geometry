@@ -10,7 +10,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem local_curve_S136 {M D : Type u} [TopologicalSpace M]
+theorem local_curve {M D : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
     [TopologicalSpace D] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) D] [IsManifold (𝓡 3) ∞ D]
     (Θ : ℝ × M → D) (U : Opens (ℝ × M)) (hΘ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ Θ U)
@@ -23,7 +23,7 @@ theorem local_curve_S136 {M D : Type u} [TopologicalSpace M]
   have hΘh : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓘(ℝ, ℝ).prod (𝓡 3)) ∞ Θh U :=
     contMDiffOn_fst.prodMk hΘ
   let z0 : U := ⟨(σ1, x1), hx⟩
-  have hsm := contMDiff_restrict_C4 Θh U hΘh
+  have hsm := contMDiff_restrict Θh U hΘh
   have hΘd : ∀ p ∈ (U : Set (ℝ × M)), MDifferentiableAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) Θ p :=
     fun p hp => (hΘ.contMDiffAt (U.isOpen.mem_nhds hp)).mdifferentiableAt (by simp)
   have hder : ∀ p ∈ (U : Set (ℝ × M)), mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓘(ℝ, ℝ).prod (𝓡 3)) Θh p =
@@ -35,7 +35,7 @@ theorem local_curve_S136 {M D : Type u} [TopologicalSpace M]
     have hz0 : (z0 : ℝ × M) ∈ (U : Set (ℝ × M)) := z0.2
     have hT : ∀ v, mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun z : U => Θh z) z0 v =
         mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓘(ℝ, ℝ).prod (𝓡 3)) Θh (z0 : ℝ × M) v :=
-      fun v => mfderiv_comp_val_C4 Θh U hΘh z0 v
+      fun v => mfderiv_comp_val Θh U hΘh z0 v
     rw [injective_iff_map_eq_zero]
     intro v hv
     rw [hT, hder _ hz0] at hv

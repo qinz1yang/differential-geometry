@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,14 +18,14 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem linkedCanonicalWindow_restrictCanonicalWindow_C12X
+theorem linkedCanonicalWindow_restrictCanonicalWindow
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε')
     (hcap : StandardCap.transitionEnd < D' + 1)
-    (hlink : linkedCanonicalWindow_C11E S) :
-    linkedCanonicalWindow_C11E (S.restrictCanonicalWindow hS hD' hD'D hm hε) := by
+    (hlink : linkedCanonicalWindow S) :
+    linkedCanonicalWindow (S.restrictCanonicalWindow hS hD' hD'D hm hε) := by
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcover, hδ, hk⟩ := hlink
   let w' := (w.weakenOrderAccuracy hm hε).restrictWindow hD' hD'D
   have heq : w.windowMetric = S.witness.windowMetric :=
@@ -66,7 +67,7 @@ private theorem p5l_datum_transport {P P' : OrientedThreeStage.{u}} (hP : P = P'
   cases hh
   exact ⟨x₀, d, w, rfl, rfl⟩
 
-theorem linkedCanonicalWindow_of_terminal_heq_C12X
+theorem linkedCanonicalWindow_of_terminal_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P = P')
@@ -78,7 +79,7 @@ theorem linkedCanonicalWindow_of_terminal_heq_C12X
     (hS' : S'.hasCanonicalWindow) (hdelta : S'.delta = S.delta)
     (hscale : S'.neck.scale = S.neck.scale)
     (hwin : S'.witness.windowMetric = S.witness.windowMetric)
-    (hlink : linkedCanonicalWindow_C11E S) : linkedCanonicalWindow_C11E S' := by
+    (hlink : linkedCanonicalWindow S) : linkedCanonicalWindow S' := by
   subst hfixed
   obtain ⟨x₀, δ, k, d, w, hscale0, hmetric, -, hδ, hk⟩ := hlink
   obtain ⟨-, -, -, -, -, -, -, hcover⟩ := hS'

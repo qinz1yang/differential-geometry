@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
 import DifferentialGeometry.Topology.Compactness.MapLimits
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

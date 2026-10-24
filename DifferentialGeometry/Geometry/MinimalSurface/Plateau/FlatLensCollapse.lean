@@ -11,128 +11,128 @@ open scoped Topology ContDiff NNReal Manifold unitInterval
 
 namespace DifferentialGeometry.Geometry
 
-theorem flatDisk_relRegularNbhd_R10 :
-    ∃ (Nb : Set E3_FIX) (R : E3_FIX → E3_FIX), IsRelRegularNbhd_R10 flatDisk_FIX Nb R ∧
-      Nb ⊆ bipyramidRealization_FIX '' bipyramid_FIX.space :=
-  relative_regular_nbhd_spine_R10 flatDisk_prepared_FIX
+theorem flatDisk_relRegularNbhd :
+    ∃ (Nb : Set Euclidean3) (R : Euclidean3 → Euclidean3), IsRelRegularNbhd flatDisk Nb R ∧
+      Nb ⊆ bipyramidRealization '' bipyramid.space :=
+  relative_regular_nbhd_spine flatDisk_prepared
 
-abbrev e3_R10 : E3_FIX := mk3_FIX 0 0 1
+abbrev e3_R10 : Euclidean3 := mk3 0 0 1
 
-theorem proj12_e3_R10 : proj12_FIX e3_R10 = 0 := by
+theorem proj12_e3_R10 : proj12 e3_R10 = 0 := by
   rw [proj12_mk3_FIX]
   exact Complex.ext rfl rfl
 
-theorem pz_e3_R10 : pzCLM_FIX e3_R10 = 1 := pz_mk3_FIX 0 0 1
+theorem pz_e3 : pzCLM e3_R10 = 1 := pz_mk3 0 0 1
 
-theorem decomp_R10 (q : E3_FIX) : flatCLM_FIX (proj12_FIX q) + pzCLM_FIX q • e3_R10 = q := by
-  rw [flat_eq_mk3_FIX, mk3_add_smul_FIX, pzCLM_apply_FIX]
-  exact (mk3_coord_FIX q).symm
+theorem decomp (q : Euclidean3) : flatCLM (proj12 q) + pzCLM q • e3_R10 = q := by
+  rw [flat_eq_mk3, mk3_add_smul, pzCLM_apply]
+  exact (mk3_coord q).symm
 
-theorem proj12_add_e3_R10 (q : E3_FIX) (c : ℝ) : proj12_FIX (q + c • e3_R10) = proj12_FIX q := by
-  rw [proj12_add_FIX, proj12_smul_FIX, proj12_e3_R10, smul_zero, add_zero]
+theorem add_e3 (q : Euclidean3) (c : ℝ) : proj12 (q + c • e3_R10) = proj12 q := by
+  rw [add, smul, proj12_e3_R10, smul_zero, add_zero]
 
-theorem pz_add_e3_R10 (q : E3_FIX) (c : ℝ) : pzCLM_FIX (q + c • e3_R10) = pzCLM_FIX q + c := by
-  rw [map_add, map_smul, pz_e3_R10, smul_eq_mul, mul_one]
+theorem pz_add_e3 (q : Euclidean3) (c : ℝ) : pzCLM (q + c • e3_R10) = pzCLM q + c := by
+  rw [map_add, map_smul, pz_e3, smul_eq_mul, mul_one]
 
-def lensGauge_R10 (q : E3_FIX) : ℝ := ‖proj12_FIX q‖ + |pzCLM_FIX q|
+def lensGauge (q : Euclidean3) : ℝ := ‖proj12 q‖ + |pzCLM q|
 
-theorem continuous_lensGauge_R10 : Continuous lensGauge_R10 := continuous_realizationGauge_FIX
+theorem continuous_lensGauge : Continuous lensGauge := continuous_realizationGauge
 
-theorem lensGauge_smul_R10 {t : ℝ} (ht : 0 ≤ t) (q : E3_FIX) :
-    lensGauge_R10 (t • q) = t * lensGauge_R10 q := by
-  simp only [lensGauge_R10, proj12_smul_FIX, map_smul, smul_eq_mul, norm_smul, abs_mul,
+theorem lensGauge_smul {t : ℝ} (ht : 0 ≤ t) (q : Euclidean3) :
+    lensGauge (t • q) = t * lensGauge q := by
+  simp only [lensGauge, smul, map_smul, smul_eq_mul, norm_smul, abs_mul,
     Real.norm_eq_abs, abs_of_nonneg ht]
   ring
 
-theorem mem_W_iff_R10 {q : E3_FIX} : q ∈ realizationImage_FIX ↔ lensGauge_R10 q ≤ 1 := Iff.rfl
+theorem mem_W_iff_R10 {q : Euclidean3} : q ∈ realizationImage ↔ lensGauge q ≤ 1 := Iff.rfl
 
-theorem frontier_W_R10 : frontier realizationImage_FIX = {q | lensGauge_R10 q = 1} :=
-  Subset.antisymm (frontier_le_subset_eq continuous_lensGauge_R10 continuous_const) fun _ hq =>
-    mem_frontier_sublevel_FIX continuous_lensGauge_R10 (fun _ q ht => lensGauge_smul_R10 ht q) hq
+theorem frontier_W : frontier realizationImage = {q | lensGauge q = 1} :=
+  Subset.antisymm (frontier_le_subset_eq continuous_lensGauge continuous_const) fun _ hq =>
+    mem_frontier_sublevel continuous_lensGauge (fun _ q ht => lensGauge_smul ht q) hq
 
-def lensProj_R10 (q : E3_FIX) : E3_FIX := flatCLM_FIX (proj12_FIX q)
+def lensProj (q : Euclidean3) : Euclidean3 := flatCLM (proj12 q)
 
-theorem continuous_lensProj_R10 : Continuous lensProj_R10 :=
-  flatCLM_FIX.continuous.comp continuous_proj12_FIX
+theorem continuous_lensProj : Continuous lensProj :=
+  flatCLM.continuous.comp continuous_proj12
 
-def lensHom_R10 (p : unitInterval × E3_FIX) : E3_FIX :=
-  p.2 + (-((p.1 : ℝ) * pzCLM_FIX p.2)) • e3_R10
+def lensHom (p : unitInterval × Euclidean3) : Euclidean3 :=
+  p.2 + (-((p.1 : ℝ) * pzCLM p.2)) • e3_R10
 
-theorem continuous_lensHom_R10 : Continuous lensHom_R10 := by
-  unfold lensHom_R10
+theorem continuous_lensHom : Continuous lensHom := by
+  unfold lensHom
   fun_prop
 
-theorem norm_proj12_lt_R10 {q : E3_FIX} (hq : lensProj_R10 q ∈ flatCLM_FIX '' ball (0 : ℂ) 1) :
-    ‖proj12_FIX q‖ < 1 := by
+theorem norm_proj12_lt_R10 {q : Euclidean3} (hq : lensProj q ∈ flatCLM '' ball (0 : ℂ) 1) :
+    ‖proj12 q‖ < 1 := by
   obtain ⟨w, hw, hwq⟩ := hq
-  rw [← flatCLM_injective_FIX hwq]
+  rw [← flatCLM_injective hwq]
   rwa [mem_ball, dist_zero_right] at hw
 
-def bsgn_R10 (b : Bool) : ℝ := if b then 1 else -1
+def bsgn (b : Bool) : ℝ := if b then 1 else -1
 
-theorem bsgn_mul_self_R10 (b : Bool) : bsgn_R10 b * bsgn_R10 b = 1 := by
-  cases b <;> norm_num [bsgn_R10]
+theorem bsgn_mul_self (b : Bool) : bsgn b * bsgn b = 1 := by
+  cases b <;> norm_num [bsgn]
 
-theorem abs_bsgn_mul_R10 (b : Bool) (x : ℝ) : |bsgn_R10 b * x| = |x| := by
-  cases b <;> simp [bsgn_R10]
+theorem abs_bsgn_mul (b : Bool) (x : ℝ) : |bsgn b * x| = |x| := by
+  cases b <;> simp [bsgn]
 
-def lensSec_R10 (b : Bool) (y : E3_FIX) : E3_FIX :=
-  flatCLM_FIX (proj12_FIX y) + (bsgn_R10 b * (1 - ‖proj12_FIX y‖)) • e3_R10
+def lensSec (b : Bool) (y : Euclidean3) : Euclidean3 :=
+  flatCLM (proj12 y) + (bsgn b * (1 - ‖proj12 y‖)) • e3_R10
 
-theorem continuous_lensSec_R10 (b : Bool) : Continuous (lensSec_R10 b) := by
-  unfold lensSec_R10
-  have := continuous_proj12_FIX
+theorem continuous_lensSec (b : Bool) : Continuous (lensSec b) := by
+  unfold lensSec
+  have := continuous_proj12
   fun_prop
 
-def lensSide_R10 (O : Set E3_FIX) (b : Bool) : Set E3_FIX :=
-  {q | q ∈ frontier realizationImage_FIX ∧ lensProj_R10 q ∈ O ∧ 0 < bsgn_R10 b * pzCLM_FIX q}
+def lensSide (O : Set Euclidean3) (b : Bool) : Set Euclidean3 :=
+  {q | q ∈ frontier realizationImage ∧ lensProj q ∈ O ∧ 0 < bsgn b * pzCLM q}
 
-theorem lensSec_mem_R10 {O : Set E3_FIX} (hOD : O ⊆ flatCLM_FIX '' ball (0 : ℂ) 1) (b : Bool)
-    {y : E3_FIX} (hy : y ∈ O) :
-    lensSec_R10 b y ∈ lensSide_R10 O b ∧ lensProj_R10 (lensSec_R10 b y) = y := by
+theorem lensSec_mem {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) (b : Bool)
+    {y : Euclidean3} (hy : y ∈ O) :
+    lensSec b y ∈ lensSide O b ∧ lensProj (lensSec b y) = y := by
   obtain ⟨w, hw, rfl⟩ := hOD hy
   have hw1 : ‖w‖ < 1 := by rwa [mem_ball, dist_zero_right] at hw
-  have hp : proj12_FIX (lensSec_R10 b (flatCLM_FIX w)) = w := by
-    rw [lensSec_R10, proj12_add_e3_R10, proj12_flat_FIX, proj12_flat_FIX]
-  have hz : pzCLM_FIX (lensSec_R10 b (flatCLM_FIX w)) = bsgn_R10 b * (1 - ‖w‖) := by
-    rw [lensSec_R10, pz_add_e3_R10, pz_flat_FIX, proj12_flat_FIX, zero_add]
-  have hR : lensProj_R10 (lensSec_R10 b (flatCLM_FIX w)) = flatCLM_FIX w := by
-    rw [lensProj_R10, hp]
+  have hp : proj12 (lensSec b (flatCLM w)) = w := by
+    rw [lensSec, add_e3, flat, flat]
+  have hz : pzCLM (lensSec b (flatCLM w)) = bsgn b * (1 - ‖w‖) := by
+    rw [lensSec, pz_add_e3, pz_flat, flat, zero_add]
+  have hR : lensProj (lensSec b (flatCLM w)) = flatCLM w := by
+    rw [lensProj, hp]
   refine ⟨⟨?_, by rw [hR]; exact hy, ?_⟩, hR⟩
-  · rw [frontier_W_R10, mem_ofPred_eq, lensGauge_R10, hp, hz, abs_bsgn_mul_R10,
+  · rw [frontier_W, mem_ofPred_eq, lensGauge, hp, hz, abs_bsgn_mul,
       abs_of_pos (by linarith)]
     ring
-  · rw [hz, ← mul_assoc, bsgn_mul_self_R10, one_mul]
+  · rw [hz, ← mul_assoc, bsgn_mul_self, one_mul]
     linarith
 
-theorem eq_lensSec_R10 {O : Set E3_FIX} (hOD : O ⊆ flatCLM_FIX '' ball (0 : ℂ) 1) {b : Bool}
-    {q : E3_FIX} (hq : q ∈ lensSide_R10 O b) : q = lensSec_R10 b (lensProj_R10 q) := by
+theorem eq_lensSec {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) {b : Bool}
+    {q : Euclidean3} (hq : q ∈ lensSide O b) : q = lensSec b (lensProj q) := by
   obtain ⟨hfr, hO, hpos⟩ := hq
   have hlt := norm_proj12_lt_R10 (hOD hO)
-  rw [frontier_W_R10, mem_ofPred_eq, lensGauge_R10] at hfr
-  have habs : |pzCLM_FIX q| = bsgn_R10 b * pzCLM_FIX q := by
-    rw [← abs_bsgn_mul_R10 b, abs_of_pos hpos]
-  have hz : pzCLM_FIX q = bsgn_R10 b * (1 - ‖proj12_FIX q‖) := by
-    have h1 : bsgn_R10 b * pzCLM_FIX q = 1 - ‖proj12_FIX q‖ := by linarith
-    rw [← h1, ← mul_assoc, bsgn_mul_self_R10, one_mul]
-  rw [lensSec_R10, lensProj_R10, proj12_flat_FIX, ← hz, decomp_R10]
+  rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
+  have habs : |pzCLM q| = bsgn b * pzCLM q := by
+    rw [← abs_bsgn_mul b, abs_of_pos hpos]
+  have hz : pzCLM q = bsgn b * (1 - ‖proj12 q‖) := by
+    have h1 : bsgn b * pzCLM q = 1 - ‖proj12 q‖ := by linarith
+    rw [← h1, ← mul_assoc, bsgn_mul_self, one_mul]
+  rw [lensSec, lensProj, flat, ← hz, decomp]
 
-theorem lens_isTwoSided_R10 {O : Set E3_FIX} (hO : IsPreconnected O)
-    (hOD : O ⊆ flatCLM_FIX '' ball (0 : ℂ) 1) :
-    IsTwoSidedFace_R10 realizationImage_FIX lensProj_R10 O (lensSide_R10 O) := by
-  have himg : ∀ b, lensSide_R10 O b = lensSec_R10 b '' O := by
+theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)
+    (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) :
+    IsTwoSidedFace realizationImage lensProj O (lensSide O) := by
+  have himg : ∀ b, lensSide O b = lensSec b '' O := by
     intro b
     ext q
     constructor
     · intro hq
-      exact ⟨_, hq.2.1, (eq_lensSec_R10 hOD hq).symm⟩
+      exact ⟨_, hq.2.1, (eq_lensSec hOD hq).symm⟩
     · rintro ⟨y, hy, rfl⟩
-      exact (lensSec_mem_R10 hOD b hy).1
-  refine ⟨?_, ?_, fun b => ⟨?_, ?_, ?_, lensSec_R10 b, (continuous_lensSec_R10 b).continuousOn,
-    fun y hy => lensSec_mem_R10 hOD b hy⟩⟩
+      exact (lensSec_mem hOD b hy).1
+  refine ⟨?_, ?_, fun b => ⟨?_, ?_, ?_, lensSec b, (continuous_lensSec b).continuousOn,
+    fun y hy => lensSec_mem hOD b hy⟩⟩
   · rw [Set.disjoint_left]
     rintro q ⟨-, -, h1⟩ ⟨-, -, h2⟩
-    simp only [bsgn_R10, ite_true, one_mul, Bool.false_eq_true, ite_false] at h1 h2
+    simp only [bsgn, ite_true, one_mul, Bool.false_eq_true, ite_false] at h1 h2
     linarith
   · ext q
     constructor
@@ -140,66 +140,66 @@ theorem lens_isTwoSided_R10 {O : Set E3_FIX} (hO : IsPreconnected O)
     · rintro ⟨hfr, hO'⟩
       have hlt := norm_proj12_lt_R10 (hOD hO')
       have hfr' := hfr
-      rw [frontier_W_R10, mem_ofPred_eq, lensGauge_R10] at hfr'
-      rcases lt_trichotomy (pzCLM_FIX q) 0 with hneg | hzero | hpos
+      rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr'
+      rcases lt_trichotomy (pzCLM q) 0 with hneg | hzero | hpos
       · right
         refine ⟨hfr, hO', ?_⟩
-        simp only [bsgn_R10, Bool.false_eq_true, ite_false]
+        simp only [bsgn, Bool.false_eq_true, ite_false]
         linarith
       · rw [hzero, abs_zero] at hfr'
         linarith
       · left
         refine ⟨hfr, hO', ?_⟩
-        simp only [bsgn_R10, ite_true, one_mul]
+        simp only [bsgn, ite_true, one_mul]
         exact hpos
   · rw [himg b]
-    exact hO.image _ (continuous_lensSec_R10 b).continuousOn
+    exact hO.image _ (continuous_lensSec b).continuousOn
   · intro q hq q' hq' hqq
-    rw [eq_lensSec_R10 hOD hq, eq_lensSec_R10 hOD hq', hqq]
+    rw [eq_lensSec hOD hq, eq_lensSec hOD hq', hqq]
   · ext y
     constructor
     · rintro ⟨q, hq, rfl⟩
       exact hq.2.1
     · intro hy
-      exact ⟨_, (lensSec_mem_R10 hOD b hy).1, (lensSec_mem_R10 hOD b hy).2⟩
+      exact ⟨_, (lensSec_mem hOD b hy).1, (lensSec_mem hOD b hy).2⟩
 
-theorem closure_lensSide_inter_R10 {O O' : Set E3_FIX}
-    (hO'D : O' ⊆ flatCLM_FIX '' ball (0 : ℂ) 1) (b : Bool) :
-    closure (lensSide_R10 O b) ∩ lensProj_R10 ⁻¹' O' ⊆ lensSide_R10 O' b := by
-  have hC : lensSide_R10 O b ⊆ {q | bsgn_R10 b * pzCLM_FIX q = 1 - ‖proj12_FIX q‖} := by
+theorem closure_lensSide_inter {O O' : Set Euclidean3}
+    (hO'D : O' ⊆ flatCLM '' ball (0 : ℂ) 1) (b : Bool) :
+    closure (lensSide O b) ∩ lensProj ⁻¹' O' ⊆ lensSide O' b := by
+  have hC : lensSide O b ⊆ {q | bsgn b * pzCLM q = 1 - ‖proj12 q‖} := by
     rintro q ⟨hfr, -, hpos⟩
-    rw [frontier_W_R10, mem_ofPred_eq, lensGauge_R10] at hfr
-    rw [mem_ofPred_eq, ← abs_of_pos hpos, abs_bsgn_mul_R10]
+    rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
+    rw [mem_ofPred_eq, ← abs_of_pos hpos, abs_bsgn_mul]
     linarith
-  have hCc : IsClosed {q : E3_FIX | bsgn_R10 b * pzCLM_FIX q = 1 - ‖proj12_FIX q‖} :=
-    isClosed_eq (continuous_const.mul pzCLM_FIX.continuous)
-      (continuous_const.sub continuous_proj12_FIX.norm)
+  have hCc : IsClosed {q : Euclidean3 | bsgn b * pzCLM q = 1 - ‖proj12 q‖} :=
+    isClosed_eq (continuous_const.mul pzCLM.continuous)
+      (continuous_const.sub continuous_proj12.norm)
   rintro q ⟨hq, hqO'⟩
-  have hq' : bsgn_R10 b * pzCLM_FIX q = 1 - ‖proj12_FIX q‖ := closure_minimal hC hCc hq
+  have hq' : bsgn b * pzCLM q = 1 - ‖proj12 q‖ := closure_minimal hC hCc hq
   have hlt := norm_proj12_lt_R10 (hO'D hqO')
   refine ⟨?_, hqO', by linarith⟩
-  rw [frontier_W_R10, mem_ofPred_eq, lensGauge_R10, ← abs_bsgn_mul_R10 b, hq',
+  rw [frontier_W, mem_ofPred_eq, lensGauge, ← abs_bsgn_mul b, hq',
     abs_of_pos (by linarith)]
   ring
 
-theorem closure_lensSide_inter_nonempty_R10 {O O' : Set E3_FIX}
-    (hOD : O ⊆ flatCLM_FIX '' ball (0 : ℂ) 1) (hO'D : O' ⊆ flatCLM_FIX '' ball (0 : ℂ) 1)
-    (b : Bool) {y : E3_FIX} (hyO' : y ∈ O') (hyO : y ∈ closure O) :
-    (closure (lensSide_R10 O b) ∩ lensSide_R10 O' b).Nonempty := by
-  refine ⟨lensSec_R10 b y, ?_, (lensSec_mem_R10 hO'D b hyO').1⟩
-  refine closure_mono ?_ (mem_closure_image (continuous_lensSec_R10 b).continuousAt hyO)
+theorem closure_lensSide_inter_nonempty {O O' : Set Euclidean3}
+    (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) (hO'D : O' ⊆ flatCLM '' ball (0 : ℂ) 1)
+    (b : Bool) {y : Euclidean3} (hyO' : y ∈ O') (hyO : y ∈ closure O) :
+    (closure (lensSide O b) ∩ lensSide O' b).Nonempty := by
+  refine ⟨lensSec b y, ?_, (lensSec_mem hO'D b hyO').1⟩
+  refine closure_mono ?_ (mem_closure_image (continuous_lensSec b).continuousAt hyO)
   rintro _ ⟨y', hy', rfl⟩
-  exact (lensSec_mem_R10 hOD b hy').1
+  exact (lensSec_mem hOD b hy').1
 
-theorem lensHom_proj12_R10 (p : unitInterval × E3_FIX) :
-    proj12_FIX (lensHom_R10 p) = proj12_FIX p.2 := proj12_add_e3_R10 _ _
+theorem lensHom_proj12 (p : unitInterval × Euclidean3) :
+    proj12 (lensHom p) = proj12 p.2 := add_e3 _ _
 
-theorem lensHom_pz_R10 (p : unitInterval × E3_FIX) :
-    pzCLM_FIX (lensHom_R10 p) = (1 - (p.1 : ℝ)) * pzCLM_FIX p.2 := by
-  rw [lensHom_R10, pz_add_e3_R10]
+theorem lensHom_pz (p : unitInterval × Euclidean3) :
+    pzCLM (lensHom p) = (1 - (p.1 : ℝ)) * pzCLM p.2 := by
+  rw [lensHom, pz_add_e3]
   ring
 
-theorem range_flatDisk_R10 : Set.range flatDisk_FIX = flatCLM_FIX '' closedBall (0 : ℂ) 1 := by
+theorem range_flatDisk : Set.range flatDisk = flatCLM '' closedBall (0 : ℂ) 1 := by
   ext y
   constructor
   · rintro ⟨z, rfl⟩
@@ -207,37 +207,37 @@ theorem range_flatDisk_R10 : Set.range flatDisk_FIX = flatCLM_FIX '' closedBall 
   · rintro ⟨z, hz, rfl⟩
     exact ⟨⟨z, hz⟩, rfl⟩
 
-def collarCoeff_R10 (p : unitInterval × E3_FIX) : ℝ :=
-  1 - (p.1 : ℝ) + (p.1 : ℝ) * (max 1 (lensGauge_R10 p.2))⁻¹
+def collarCoeff (p : unitInterval × Euclidean3) : ℝ :=
+  1 - (p.1 : ℝ) + (p.1 : ℝ) * (max 1 (lensGauge p.2))⁻¹
 
-theorem continuous_collarCoeff_R10 : Continuous collarCoeff_R10 := by
-  have ht : Continuous fun p : unitInterval × E3_FIX => (p.1 : ℝ) :=
+theorem continuous_collarCoeff : Continuous collarCoeff := by
+  have ht : Continuous fun p : unitInterval × Euclidean3 => (p.1 : ℝ) :=
     continuous_subtype_val.comp continuous_fst
-  have hm : Continuous fun p : unitInterval × E3_FIX => max 1 (lensGauge_R10 p.2) :=
-    continuous_const.max (continuous_lensGauge_R10.comp continuous_snd)
+  have hm : Continuous fun p : unitInterval × Euclidean3 => max 1 (lensGauge p.2) :=
+    continuous_const.max (continuous_lensGauge.comp continuous_snd)
   exact (continuous_const.sub ht).add
     (ht.mul (hm.inv₀ fun p => (lt_of_lt_of_le one_pos (le_max_left _ _)).ne'))
 
-theorem flatDisk_ambientCollar_R10 :
-    HasAmbientCollar_R10 (bipyramidRealization_FIX '' bipyramid_FIX.space) := by
-  rw [realization_image_FIX]
-  refine ⟨univ, fun p => collarCoeff_R10 p • p.2, isOpen_univ, subset_univ _,
-    (continuous_collarCoeff_R10.smul continuous_snd).continuousOn, ?_, ?_, ?_, fun _ _ _ => trivial⟩
+theorem flatDisk_ambientCollar :
+    HasAmbientCollar (bipyramidRealization '' bipyramid.space) := by
+  rw [realization_image]
+  refine ⟨univ, fun p => collarCoeff p • p.2, isOpen_univ, subset_univ _,
+    (continuous_collarCoeff.smul continuous_snd).continuousOn, ?_, ?_, ?_, fun _ _ _ => trivial⟩
   · intro x _
-    simp [collarCoeff_R10]
+    simp [collarCoeff]
   · intro x _
-    have hm : 0 < max 1 (lensGauge_R10 x) := lt_of_lt_of_le one_pos (le_max_left _ _)
-    have hc : collarCoeff_R10 (1, x) = (max 1 (lensGauge_R10 x))⁻¹ := by
-      simp [collarCoeff_R10]
-    change lensGauge_R10 (collarCoeff_R10 (1, x) • x) ≤ 1
-    rw [hc, lensGauge_smul_R10 (inv_nonneg.mpr hm.le), inv_mul_le_iff₀ hm, mul_one]
+    have hm : 0 < max 1 (lensGauge x) := lt_of_lt_of_le one_pos (le_max_left _ _)
+    have hc : collarCoeff (1, x) = (max 1 (lensGauge x))⁻¹ := by
+      simp [collarCoeff]
+    change lensGauge (collarCoeff (1, x) • x) ≤ 1
+    rw [hc, lensGauge_smul (inv_nonneg.mpr hm.le), inv_mul_le_iff₀ hm, mul_one]
     exact le_max_right _ _
   · intro t x hx
-    have hx' : lensGauge_R10 x ≤ 1 := hx
-    change collarCoeff_R10 (t, x) • x = x
-    rw [collarCoeff_R10, max_eq_left hx', inv_one, mul_one, sub_add_cancel, one_smul]
+    have hx' : lensGauge x ≤ 1 := hx
+    change collarCoeff (t, x) • x = x
+    rw [collarCoeff, max_eq_left hx', inv_one, mul_one, sub_add_cancel, one_smul]
 
-theorem convex_openSimplex_R10 (s : Finset ℂ) : Convex ℝ (openSimplex s) := by
+theorem convex_openSimplex (s : Finset ℂ) : Convex ℝ (openSimplex s) := by
   rintro x ⟨w, hw, hw1, rfl⟩ y ⟨w', hw', hw'1, rfl⟩ a b ha hb hab
   refine ⟨fun v => a * w v + b * w' v, fun v hv => ?_, ?_, ?_⟩
   · rcases ha.lt_or_eq with ha' | ha'
@@ -250,97 +250,97 @@ theorem convex_openSimplex_R10 (s : Finset ℂ) : Convex ℝ (openSimplex s) := 
       hab]
   · simp only [add_smul, mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum]
 
-theorem zero_notMem_triVerts_R10 : (0 : ℂ) ∉ triVerts_FIX := by
+theorem zero_notMem_triVerts : (0 : ℂ) ∉ triVerts := by
   intro h
-  simp only [triVerts_FIX, Finset.mem_insert, Finset.mem_singleton] at h
+  simp only [triVerts, Finset.mem_insert, Finset.mem_singleton] at h
   rcases h with h | h | h <;>
-    simp [Complex.ext_iff, triV1_FIX, triV2_FIX, triV3_FIX] at h
+    simp [Complex.ext_iff, tri, triangleVertexTwo, triangleVertexThree] at h
 
-theorem openSimplex_nonempty_R10 {s : Finset ℂ} (hs : s.Nonempty) : (openSimplex s).Nonempty :=
+theorem openSimplex_nonempty {s : Finset ℂ} (hs : s.Nonempty) : (openSimplex s).Nonempty :=
   ⟨_, centroid_mem_openSimplex hs⟩
 
-abbrev flatFace_R10 (s : Finset ℂ) : Set E3_FIX :=
-  openImageFace_R10 (⇑flatCLM_FIX) radialGrid_FIX s
+abbrev flatFace (s : Finset ℂ) : Set Euclidean3 :=
+  openImageFace (⇑flatCLM) radialGrid s
 
-theorem flatFace_preconnected_R10 (s : Finset ℂ) : IsPreconnected (flatFace_R10 s) :=
-  ((convex_openSimplex_R10 s).isPreconnected.image _
-    radialGrid_continuous_FIX.continuousOn).image _ flatCLM_FIX.continuous.continuousOn
+theorem flatFace_preconnected (s : Finset ℂ) : IsPreconnected (flatFace s) :=
+  ((convex_openSimplex s).isPreconnected.image _
+    radialGrid_continuous.continuousOn).image _ flatCLM.continuous.continuousOn
 
-theorem flatFace_subset_R10 {s : Finset ℂ} (hs : radialGrid_FIX '' openSimplex s ⊆ ball 0 1) :
-    flatFace_R10 s ⊆ flatCLM_FIX '' ball (0 : ℂ) 1 :=
+theorem flatFace_subset {s : Finset ℂ} (hs : radialGrid '' openSimplex s ⊆ ball 0 1) :
+    flatFace s ⊆ flatCLM '' ball (0 : ℂ) 1 :=
   image_mono hs
 
-theorem flatFace_two_subset_R10 {s2 : Finset ℂ} (hs2 : s2 ∈ triComplex_FIX.faces)
-    (hc : s2.card = 3) : flatFace_R10 s2 ⊆ flatCLM_FIX '' ball (0 : ℂ) 1 :=
-  flatFace_subset_R10 (flatDisk_prepared_FIX.image_openSimplex_subset_ball_R10 hs2 hc)
+theorem flatFace_two_subset {s2 : Finset ℂ} (hs2 : s2 ∈ triComplex.faces)
+    (hc : s2.card = 3) : flatFace s2 ⊆ flatCLM '' ball (0 : ℂ) 1 :=
+  flatFace_subset (flatDisk_prepared.image_openSimplex_subset_ball hs2 hc)
 
-theorem not_interior_boundary_edge_R10 {e : Finset ℂ} (he : e ∈ triBoundary_FIX.faces) :
-    ¬ radialGrid_FIX '' openSimplex e ⊆ ball 0 1 := by
+theorem not_interior_boundary_edge {e : Finset ℂ} (he : e ∈ triBoundary.faces) :
+    ¬ radialGrid '' openSimplex e ⊆ ball 0 1 := by
   intro hball
   have hne : e.Nonempty := he.2.1
   have hz := centroid_mem_openSimplex hne
-  have hmem : e.centroid ℝ id ∈ frontier {z : ℂ | triGauge_FIX z ≤ 1} := by
-    rw [← convexHull_triVerts_FIX, frontier_triSet_FIX]
-    exact triBoundary_FIX.convexHull_subset_space he (openSimplex_subset_convexHull e hz)
-  rw [frontier_triSet_eq_FIX, mem_ofPred_eq] at hmem
+  have hmem : e.centroid ℝ id ∈ frontier {z : ℂ | triGauge z ≤ 1} := by
+    rw [← convexHull_triVerts, frontier_triSet]
+    exact triBoundary.convexHull_subset_space he (openSimplex_subset_convexHull e hz)
+  rw [frontier_triSet_eq, mem_ofPred_eq] at hmem
   have h1 := hball (mem_image_of_mem _ hz)
-  rw [mem_ball, dist_zero_right, norm_radialGrid_FIX, hmem] at h1
+  rw [mem_ball, dist_zero_right, norm_radialGrid, hmem] at h1
   exact lt_irrefl _ h1
 
-theorem interior_edge_eq_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc : e.card = 2)
-    (hball : radialGrid_FIX '' openSimplex e ⊆ ball 0 1) :
-    ∃ v ∈ triVerts_FIX, e = {0, v} := by
-  rcases (mem_coneComplex_faces_iff isConeBase_tri_FIX).mp he with h | h | ⟨τ, hτ, rfl⟩
-  · exact absurd hball (not_interior_boundary_edge_R10 h)
+theorem interior_edge_eq {e : Finset ℂ} (he : e ∈ triComplex.faces) (hc : e.card = 2)
+    (hball : radialGrid '' openSimplex e ⊆ ball 0 1) :
+    ∃ v ∈ triVerts, e = {0, v} := by
+  rcases (mem_coneComplex_faces_iff isConeBase_tri).mp he with h | h | ⟨τ, hτ, rfl⟩
+  · exact absurd hball (not_interior_boundary_edge h)
   · rw [h] at hc
     simp at hc
-  · have h0 : (0 : ℂ) ∉ τ := fun h0 => zero_notMem_triVerts_R10 (hτ.1 h0)
+  · have h0 : (0 : ℂ) ∉ τ := fun h0 => zero_notMem_triVerts (hτ.1 h0)
     rw [Finset.card_insert_of_notMem h0] at hc
     obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp (by omega : τ.card = 1)
     exact ⟨v, hτ.1 (Finset.mem_singleton_self v), rfl⟩
 
-theorem face_eq_of_flatFace_eq_R10 {e e' : Finset ℂ} (he : e ∈ triComplex_FIX.faces)
-    (he' : e' ∈ triComplex_FIX.faces) (hEq : flatFace_R10 e' = flatFace_R10 e) : e' = e := by
-  have hinj : Function.Injective (⇑flatCLM_FIX ∘ radialGrid_FIX) :=
-    flatCLM_injective_FIX.comp radialGrid_injective_FIX
+theorem face_eq_of_flatFace_eq {e e' : Finset ℂ} (he : e ∈ triComplex.faces)
+    (he' : e' ∈ triComplex.faces) (hEq : flatFace e' = flatFace e) : e' = e := by
+  have hinj : Function.Injective (⇑flatCLM ∘ radialGrid) :=
+    flatCLM_injective.comp radialGrid_injective
   have hEq' : openSimplex e' = openSimplex e := by
-    have h2 : (⇑flatCLM_FIX ∘ radialGrid_FIX) '' openSimplex e' =
-        (⇑flatCLM_FIX ∘ radialGrid_FIX) '' openSimplex e := by
+    have h2 : (⇑flatCLM ∘ radialGrid) '' openSimplex e' =
+        (⇑flatCLM ∘ radialGrid) '' openSimplex e := by
       rw [image_comp, image_comp]
       exact hEq
     exact hinj.image_injective h2
-  have hz := centroid_mem_openSimplex (triComplex_FIX.nonempty_of_mem_faces he)
-  exact face_eq_of_mem_openSimplex triComplex_FIX he' he (hEq' ▸ hz) hz
+  have hz := centroid_mem_openSimplex (triComplex.nonempty_of_mem_faces he)
+  exact face_eq_of_mem_openSimplex triComplex he' he (hEq' ▸ hz) hz
 
-theorem germ_face_R10 {v x : ℂ} (hv : v ∈ triVerts_FIX) (hx : x ∈ triVerts_FIX) (hxv : x ≠ v) :
-    ({0, v, x} : Finset ℂ) ∈ triComplex_FIX.faces ∧ ({0, v, x} : Finset ℂ).card = 3 := by
-  have hv0 : v ≠ 0 := fun h => zero_notMem_triVerts_R10 (h ▸ hv)
-  have hx0 : x ≠ 0 := fun h => zero_notMem_triVerts_R10 (h ▸ hx)
-  have hτ : ({v, x} : Finset ℂ) ∈ triBoundary_FIX.faces := by
+theorem germ_face {v x : ℂ} (hv : v ∈ triVerts) (hx : x ∈ triVerts) (hxv : x ≠ v) :
+    ({0, v, x} : Finset ℂ) ∈ triComplex.faces ∧ ({0, v, x} : Finset ℂ).card = 3 := by
+  have hv0 : v ≠ 0 := fun h => zero_notMem_triVerts (h ▸ hv)
+  have hx0 : x ≠ 0 := fun h => zero_notMem_triVerts (h ▸ hx)
+  have hτ : ({v, x} : Finset ℂ) ∈ triBoundary.faces := by
     refine ⟨Finset.insert_subset hv (Finset.singleton_subset_iff.mpr hx), by simp, fun h => ?_⟩
     have h2 : ({v, x} : Finset ℂ).card = 2 := Finset.card_pair (Ne.symm hxv)
-    rw [h, triVerts_card_FIX] at h2
+    rw [h, triVerts_card] at h2
     omega
-  refine ⟨(mem_coneComplex_faces_iff isConeBase_tri_FIX).mpr (Or.inr (Or.inr ⟨_, hτ, rfl⟩)), ?_⟩
+  refine ⟨(mem_coneComplex_faces_iff isConeBase_tri).mpr (Or.inr (Or.inr ⟨_, hτ, rfl⟩)), ?_⟩
   rw [Finset.card_insert_of_notMem (by simp [Ne.symm hv0, Ne.symm hx0]),
     Finset.card_pair (Ne.symm hxv)]
 
-theorem half_point_R10 {v x : ℂ} (hv0 : v ≠ 0) (hx0 : x ≠ 0) (hxv : x ≠ v) :
-    flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v)) ∈ flatFace_R10 {0, v} ∧
-      flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v)) ∈ closure (flatFace_R10 {0, v, x}) := by
+theorem half_point {v x : ℂ} (hv0 : v ≠ 0) (hx0 : x ≠ 0) (hxv : x ≠ v) :
+    flatCLM (radialGrid ((1 / 2 : ℝ) • v)) ∈ flatFace {0, v} ∧
+      flatCLM (radialGrid ((1 / 2 : ℝ) • v)) ∈ closure (flatFace {0, v, x}) := by
   refine ⟨mem_image_of_mem _ (mem_image_of_mem _ ?_), ?_⟩
   · refine ⟨fun _ => 1 / 2, fun _ _ => by norm_num, ?_, ?_⟩
     · rw [Finset.sum_pair (Ne.symm hv0)]
       norm_num
     · rw [Finset.sum_pair (Ne.symm hv0), smul_zero, zero_add]
   · have hcont : Continuous fun ε : ℝ =>
-        flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v + ε • x)) :=
-      flatCLM_FIX.continuous.comp (radialGrid_continuous_FIX.comp
+        flatCLM (radialGrid ((1 / 2 : ℝ) • v + ε • x)) :=
+      flatCLM.continuous.comp (radialGrid_continuous.comp
         (continuous_const.add (continuous_id.smul continuous_const)))
-    have ht : Tendsto (fun ε : ℝ => flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v + ε • x)))
-        (𝓝[>] 0) (𝓝 (flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v)))) := by
-      have h0 : Tendsto (fun ε : ℝ => flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v + ε • x)))
-          (𝓝[>] 0) (𝓝 (flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v + (0 : ℝ) • x)))) :=
+    have ht : Tendsto (fun ε : ℝ => flatCLM (radialGrid ((1 / 2 : ℝ) • v + ε • x)))
+        (𝓝[>] 0) (𝓝 (flatCLM (radialGrid ((1 / 2 : ℝ) • v)))) := by
+      have h0 : Tendsto (fun ε : ℝ => flatCLM (radialGrid ((1 / 2 : ℝ) • v + ε • x)))
+          (𝓝[>] 0) (𝓝 (flatCLM (radialGrid ((1 / 2 : ℝ) • v + (0 : ℝ) • x)))) :=
         (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
       simpa only [zero_smul, add_zero] using h0
     refine mem_closure_of_tendsto ht (Filter.eventually_of_mem
@@ -350,42 +350,42 @@ theorem half_point_R10 {v x : ℂ} (hv0 : v ≠ 0) (hx0 : x ≠ 0) (hxv : x ≠ 
       (Ne.symm hx0) (Ne.symm hxv) (by linarith [hε.2]) (by norm_num) hε.1 (by ring)
       (by rw [smul_zero, zero_add])
 
-theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc : e.card = 2)
-    (hball : radialGrid_FIX '' openSimplex e ⊆ ball 0 1) :
-    HasRealizedRotationSystem_R10 (E := E3_FIX) (⇑flatCLM_FIX) triComplex_FIX radialGrid_FIX
-      realizationImage_FIX lensProj_R10 (fun s b => lensSide_R10 (flatFace_R10 s) b) e := by
-  obtain ⟨v, hv, rfl⟩ := interior_edge_eq_R10 he hc hball
-  have hv0 : v ≠ 0 := fun h => zero_notMem_triVerts_R10 (h ▸ hv)
-  have hcard : (triVerts_FIX.erase v).card = 2 := by
-    rw [Finset.card_erase_of_mem hv, triVerts_card_FIX]
+theorem flat_rotation {e : Finset ℂ} (he : e ∈ triComplex.faces) (hc : e.card = 2)
+    (hball : radialGrid '' openSimplex e ⊆ ball 0 1) :
+    HasRealizedRotationSystem (E := Euclidean3) (⇑flatCLM) triComplex radialGrid
+      realizationImage lensProj (fun s b => lensSide (flatFace s) b) e := by
+  obtain ⟨v, hv, rfl⟩ := interior_edge_eq he hc hball
+  have hv0 : v ≠ 0 := fun h => zero_notMem_triVerts (h ▸ hv)
+  have hcard : (triVerts.erase v).card = 2 := by
+    rw [Finset.card_erase_of_mem hv, triVerts_card]
   obtain ⟨a, b, hab, hEr⟩ := Finset.card_eq_two.mp hcard
-  have ha : a ∈ triVerts_FIX.erase v := by rw [hEr]; simp
-  have hb : b ∈ triVerts_FIX.erase v := by rw [hEr]; simp
+  have ha : a ∈ triVerts.erase v := by rw [hEr]; simp
+  have hb : b ∈ triVerts.erase v := by rw [hEr]; simp
   obtain ⟨hav, haT⟩ := Finset.mem_erase.mp ha
   obtain ⟨hbv, hbT⟩ := Finset.mem_erase.mp hb
-  have ha0 : a ≠ 0 := fun h => zero_notMem_triVerts_R10 (h ▸ haT)
-  have hb0 : b ≠ 0 := fun h => zero_notMem_triVerts_R10 (h ▸ hbT)
-  set Oe := flatFace_R10 {0, v} with hOe
-  have hOeD : Oe ⊆ flatCLM_FIX '' ball (0 : ℂ) 1 := flatFace_subset_R10 hball
-  have hTS := lens_isTwoSided_R10 (flatFace_preconnected_R10 {0, v}) hOeD
+  have ha0 : a ≠ 0 := fun h => zero_notMem_triVerts (h ▸ haT)
+  have hb0 : b ≠ 0 := fun h => zero_notMem_triVerts (h ▸ hbT)
+  set Oe := flatFace {0, v} with hOe
+  have hOeD : Oe ⊆ flatCLM '' ball (0 : ℂ) 1 := flatFace_subset hball
+  have hTS := lens_isTwoSided (flatFace_preconnected {0, v}) hOeD
   let germ : Fin (2 * 1) → Finset ℂ := fun j => if j.val = 0 then {0, v, a} else {0, v, b}
   let out : Fin (2 * 1) → Bool := fun j => decide (j.val = 0)
-  have hgerm : ∀ k, ∃ x, x ∈ triVerts_FIX ∧ x ≠ v ∧ x ≠ 0 ∧ germ k = {0, v, x} := by
+  have hgerm : ∀ k, ∃ x, x ∈ triVerts ∧ x ≠ v ∧ x ≠ 0 ∧ germ k = {0, v, x} := by
     intro k
     by_cases hk : k.val = 0
     · exact ⟨a, haT, hav, ha0, by simp only [germ, hk, ↓reduceIte]⟩
     · exact ⟨b, hbT, hbv, hb0, by simp only [germ, hk, ↓reduceIte]⟩
-  have hgD : ∀ k, flatFace_R10 (germ k) ⊆ flatCLM_FIX '' ball (0 : ℂ) 1 := by
+  have hgD : ∀ k, flatFace (germ k) ⊆ flatCLM '' ball (0 : ℂ) 1 := by
     intro k
     obtain ⟨x, hxT, hxv, -, hk⟩ := hgerm k
     rw [hk]
-    exact flatFace_two_subset_R10 (germ_face_R10 hv hxT hxv).1 (germ_face_R10 hv hxT hxv).2
-  have hy0 : ∀ k, flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v)) ∈ Oe ∧
-      flatCLM_FIX (radialGrid_FIX ((1 / 2 : ℝ) • v)) ∈ closure (flatFace_R10 (germ k)) := by
+    exact flatFace_two_subset (germ_face hv hxT hxv).1 (germ_face hv hxT hxv).2
+  have hy0 : ∀ k, flatCLM (radialGrid ((1 / 2 : ℝ) • v)) ∈ Oe ∧
+      flatCLM (radialGrid ((1 / 2 : ℝ) • v)) ∈ closure (flatFace (germ k)) := by
     intro k
     obtain ⟨x, -, hxv, hx0, hk⟩ := hgerm k
     rw [hk]
-    exact half_point_R10 hv0 hx0 hxv
+    exact half_point hv0 hx0 hxv
   have hrot : ∀ j : Fin (2 * 1), (!out (finRotate (2 * 1) j)) = out j := by decide
   have hopp : ∀ j : Fin (2 * 1), finRotate (2 * 1) (finRotate (2 * 1) j) = j ∧
       finRotate (2 * 1) j ≠ j := by decide
@@ -397,9 +397,8 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
     rcases this with h1 | h1 | h1
     exacts [ha0 h1, hav h1, hab h1]
   refine ⟨1, germ, fun _ => {0, v}, finRotate (2 * 1), out,
-    fun j => lensSide_R10 Oe (out j), one_pos, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro i j hij
+    fun j => lensSide Oe (out j), one_pos, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hij
     by_contra hne
     have hd := hdist i j hne
     by_cases hi : i.val = 0
@@ -409,13 +408,12 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
     · have hj : j.val = 0 := by omega
       simp only [germ, hi, hj, ↓reduceIte] at hij
       exact hab' hij.symm
-  ·
-    intro s2
+  · intro s2
     constructor
     · rintro ⟨hs2, hs2c, e', he', -, he's2, hEq⟩
-      have he'e : e' = {0, v} := face_eq_of_flatFace_eq_R10 he he' hEq
-      obtain ⟨τ, hτ, rfl⟩ := triComplex_face_card_three_FIX hs2 hs2c
-      have h0τ : (0 : ℂ) ∉ τ := fun h0 => zero_notMem_triVerts_R10 (hτ.1 h0)
+      have he'e : e' = {0, v} := face_eq_of_flatFace_eq he he' hEq
+      obtain ⟨τ, hτ, rfl⟩ := triComplex_face_card_three hs2 hs2c
+      have h0τ : (0 : ℂ) ∉ τ := fun h0 => zero_notMem_triVerts (hτ.1 h0)
       have hvτ : v ∈ τ := by
         have : v ∈ insert (0 : ℂ) τ := he's2 (he'e ▸ by simp)
         rcases Finset.mem_insert.mp this with h | h
@@ -429,7 +427,7 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
       obtain ⟨hxv, hxτ'⟩ := Finset.mem_erase.mp hxτ
       have hτeq : τ = {v, x} := by
         rw [← Finset.insert_erase hvτ, hx]
-      have hxE : x ∈ triVerts_FIX.erase v := Finset.mem_erase.mpr ⟨hxv, hτ.1 hxτ'⟩
+      have hxE : x ∈ triVerts.erase v := Finset.mem_erase.mpr ⟨hxv, hτ.1 hxτ'⟩
       rw [hEr] at hxE
       rcases Finset.mem_insert.mp hxE with rfl | hxb
       · exact ⟨⟨0, by norm_num⟩, by simp [germ, hτeq]⟩
@@ -437,15 +435,14 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
         exact ⟨⟨1, by norm_num⟩, by simp [germ, hτeq]⟩
     · rintro ⟨j, rfl⟩
       obtain ⟨x, hxT, hxv, -, hj⟩ := hgerm j
-      refine ⟨by rw [hj]; exact (germ_face_R10 hv hxT hxv).1,
-        by rw [hj]; exact (germ_face_R10 hv hxT hxv).2, {0, v}, he, hc, ?_, rfl⟩
+      refine ⟨by rw [hj]; exact (germ_face hv hxT hxv).1,
+        by rw [hj]; exact (germ_face hv hxT hxv).2, {0, v}, he, hc, ?_, rfl⟩
       rw [hj]
       intro u hu
       simp only [Finset.mem_insert, Finset.mem_singleton] at hu ⊢
       rcases hu with hu | hu
       exacts [Or.inl hu, Or.inr (Or.inl hu)]
-  ·
-    intro j
+  · intro j
     obtain ⟨x, -, -, -, hj⟩ := hgerm j
     refine ⟨he, hc, ?_, rfl⟩
     rw [hj]
@@ -453,19 +450,16 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
     simp only [Finset.mem_insert, Finset.mem_singleton] at hu ⊢
     rcases hu with hu | hu
     exacts [Or.inl hu, Or.inr (Or.inl hu)]
-  ·
-    intro j
+  · intro j
     exact ⟨(hopp j).1, (hopp j).2, rfl⟩
-  ·
-    intro ht
+  · intro ht
     exfalso
     obtain ⟨-, ⟨w, -, hwz, hFw⟩, -⟩ :=
       ht.2 _ (mem_image_of_mem _ (show (1 / 2 : ℝ) • v ∈ openSimplex ({0, v} : Finset ℂ) from
         ⟨fun _ => 1 / 2, fun _ _ => by norm_num, by rw [Finset.sum_pair (Ne.symm hv0)]; norm_num,
           by rw [Finset.sum_pair (Ne.symm hv0), smul_zero, zero_add]⟩))
-    exact hwz (flatCLM_injective_FIX hFw)
-  ·
-    rw [← hTS.2.1]
+    exact hwz (flatCLM_injective hFw)
+  · rw [← hTS.2.1]
     ext q
     simp only [mem_iUnion]
     constructor
@@ -478,76 +472,75 @@ theorem flat_rotation_R10 {e : Finset ℂ} (he : e ∈ triComplex_FIX.faces) (hc
     · rintro (hq | hq)
       · exact ⟨⟨0, by norm_num⟩, hq⟩
       · exact ⟨⟨1, by norm_num⟩, hq⟩
-  ·
-    intro j k hjk
-    change Disjoint (lensSide_R10 Oe (out j)) (lensSide_R10 Oe (out k))
+  · intro j k hjk
+    change Disjoint (lensSide Oe (out j)) (lensSide Oe (out k))
     rw [hdist j k hjk]
     cases out k
     · exact hTS.1
     · exact hTS.1.symm
   · intro j
     refine ⟨(hTS.2.2 (out j)).1, (hTS.2.2 (out j)).2.2.1,
-      closure_lensSide_inter_R10 hOeD (out j), ?_,
-      closure_lensSide_inter_nonempty_R10 (hgD j) hOeD (out j) (hy0 j).1 (hy0 j).2, ?_⟩
-    · change closure (lensSide_R10 (flatFace_R10 (germ (finRotate (2 * 1) j)))
+      closure_lensSide_inter hOeD (out j), ?_,
+      closure_lensSide_inter_nonempty (hgD j) hOeD (out j) (hy0 j).1 (hy0 j).2, ?_⟩
+    · change closure (lensSide (flatFace (germ (finRotate (2 * 1) j)))
         (!out (finRotate (2 * 1) j))) ∩ _ ⊆ _
       rw [hrot j]
-      exact closure_lensSide_inter_R10 hOeD (out j)
-    · change (closure (lensSide_R10 (flatFace_R10 (germ (finRotate (2 * 1) j)))
+      exact closure_lensSide_inter hOeD (out j)
+    · change (closure (lensSide (flatFace (germ (finRotate (2 * 1) j)))
         (!out (finRotate (2 * 1) j))) ∩ _).Nonempty
       rw [hrot j]
-      exact closure_lensSide_inter_nonempty_R10 (hgD (finRotate (2 * 1) j)) hOeD (out j)
+      exact closure_lensSide_inter_nonempty (hgD (finRotate (2 * 1) j)) hOeD (out j)
         (hy0 (finRotate (2 * 1) j)).1 (hy0 (finRotate (2 * 1) j)).2
 
-theorem flatDisk_localProduct_R10 :
-    HasLocalProductCollapse_R10 (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX
-      radialGrid_FIX (bipyramidRealization_FIX '' bipyramid_FIX.space) := by
-  rw [realization_image_FIX]
-  refine ⟨lensProj_R10, lensHom_R10, continuous_lensProj_R10.continuousOn, ?_, ?_,
-    continuous_lensHom_R10.continuousOn, ?_, ?_, ?_, ?_,
-    fun s b => lensSide_R10 (flatFace_R10 s) b,
-    fun s2 hs2 hc => lens_isTwoSided_R10 (flatFace_preconnected_R10 s2)
-      (flatFace_two_subset_R10 hs2 hc),
-    fun e he hc hball => flat_rotation_R10 he hc hball⟩
+theorem flatDisk_localProduct :
+    HasLocalProductCollapse (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
+      radialGrid (bipyramidRealization '' bipyramid.space) := by
+  rw [realization_image]
+  refine ⟨lensProj, lensHom, continuous_lensProj.continuousOn, ?_, ?_,
+    continuous_lensHom.continuousOn, ?_, ?_, ?_, ?_,
+    fun s b => lensSide (flatFace s) b,
+    fun s2 hs2 hc => lens_isTwoSided (flatFace_preconnected s2)
+      (flatFace_two_subset hs2 hc),
+    fun e he hc hball => flat_rotation he hc hball⟩
   · intro q hq
-    have hq' : lensGauge_R10 q ≤ 1 := hq
-    rw [range_flatDisk_R10]
-    refine ⟨proj12_FIX q, ?_, rfl⟩
+    have hq' : lensGauge q ≤ 1 := hq
+    rw [range_flatDisk]
+    refine ⟨proj12 q, ?_, rfl⟩
     rw [mem_closedBall, dist_zero_right]
-    have := abs_nonneg (pzCLM_FIX q)
-    rw [lensGauge_R10] at hq'
+    have := abs_nonneg (pzCLM q)
+    rw [lensGauge] at hq'
     linarith
   · rintro _ ⟨z, rfl⟩
-    change flatCLM_FIX (proj12_FIX (flatCLM_FIX z)) = flatCLM_FIX z
-    rw [proj12_flat_FIX]
+    change flatCLM (proj12 (flatCLM z)) = flatCLM z
+    rw [flat]
   · intro x _
-    simp [lensHom_R10]
+    simp [lensHom]
   · intro x _
-    have hx := decomp_R10 x
-    change x + (-((1 : ℝ) * pzCLM_FIX x)) • e3_R10 = flatCLM_FIX (proj12_FIX x)
+    have hx := decomp x
+    change x + (-((1 : ℝ) * pzCLM x)) • e3_R10 = flatCLM (proj12 x)
     rw [one_mul, neg_smul, ← sub_eq_add_neg, sub_eq_iff_eq_add]
     exact hx.symm
   · rintro t _ ⟨z, rfl⟩
-    change flatCLM_FIX z + (-((t : ℝ) * pzCLM_FIX (flatCLM_FIX z))) • e3_R10 = flatCLM_FIX z
-    rw [pz_flat_FIX, mul_zero, neg_zero, zero_smul, add_zero]
+    change flatCLM z + (-((t : ℝ) * pzCLM (flatCLM z))) • e3_R10 = flatCLM z
+    rw [pz_flat, mul_zero, neg_zero, zero_smul, add_zero]
   · intro t q hq
-    have hq' : lensGauge_R10 q ≤ 1 := hq
-    change lensGauge_R10 (lensHom_R10 (t, q)) ≤ 1
-    rw [lensGauge_R10, lensHom_proj12_R10, lensHom_pz_R10, abs_mul,
+    have hq' : lensGauge q ≤ 1 := hq
+    change lensGauge (lensHom (t, q)) ≤ 1
+    rw [lensGauge, lensHom_proj12, lensHom_pz, abs_mul,
       abs_of_nonneg (sub_nonneg.mpr t.2.2)]
-    rw [lensGauge_R10] at hq'
-    have h1 : (1 - (t : ℝ)) * |pzCLM_FIX q| ≤ |pzCLM_FIX q| := by
-      have := abs_nonneg (pzCLM_FIX q)
+    rw [lensGauge] at hq'
+    have h1 : (1 - (t : ℝ)) * |pzCLM q| ≤ |pzCLM q| := by
+      have := abs_nonneg (pzCLM q)
       nlinarith [t.2.1]
-    change ‖proj12_FIX q‖ + (1 - (t : ℝ)) * |pzCLM_FIX q| ≤ 1
+    change ‖proj12 q‖ + (1 - (t : ℝ)) * |pzCLM q| ≤ 1
     linarith
 
-theorem flatDisk_sectorControlled_R10 :
-    ∃ (Nb : Set E3_FIX) (R : E3_FIX → E3_FIX), IsRelRegularNbhd_R10 flatDisk_FIX Nb R ∧
-      IsSectorControlledCollapse_R10 (E := E3_FIX) (⇑flatCLM_FIX) triComplex_FIX radialGrid_FIX
-        Nb R ∧ HasAmbientCollar_R10 Nb ∧
-      Nb = bipyramidRealization_FIX '' bipyramid_FIX.space :=
-  relative_regular_nbhd_sector_collar_R10 flatDisk_prepared_FIX flatDisk_localProduct_R10
-    flatDisk_ambientCollar_R10
+theorem flatDisk_sectorControlled :
+    ∃ (Nb : Set Euclidean3) (R : Euclidean3 → Euclidean3), IsRelRegularNbhd flatDisk Nb R ∧
+      IsSectorControlledCollapse (E := Euclidean3) (⇑flatCLM) triComplex radialGrid
+        Nb R ∧ HasAmbientCollar Nb ∧
+      Nb = bipyramidRealization '' bipyramid.space :=
+  relative_regular_nbhd_sector_collar flatDisk_prepared flatDisk_localProduct
+    flatDisk_ambientCollar
 
 end DifferentialGeometry.Geometry

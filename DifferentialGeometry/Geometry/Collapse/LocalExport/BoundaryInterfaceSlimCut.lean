@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -30,35 +30,35 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-namespace BoundaryGaf02BasesV2
+namespace Bases
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} (Bs : BoundaryGaf02BasesV2 C)
+variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} (Bs : Bases C)
 
-def slimPieceOf_BIFc (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
+def slimPieceOf (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
     Set W.Carrier :=
-  Bs.source 2 ∩ C.stageMap 2 ⁻¹' (Kset ∩ Bs.slimBaseDomain_BIFc)
+  Bs.source 2 ∩ C.stageMap 2 ⁻¹' (Kset ∩ Bs.slimBaseDomain)
 
-def M₂Of_BIFc (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
+def M₂Of (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
     Set W.Carrier :=
-  C.M₁_BIFc \ relInterior_BIF C.M₁_BIFc (Bs.slimPieceOf_BIFc Kset)
+  C.M₁_BIFc \ relInterior C.M₁_BIFc (Bs.slimPieceOf Kset)
 
-end BoundaryGaf02BasesV2
+end Bases
 
-structure BoundarySlimCut_BIFc {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    (Bs : BoundaryGaf02BasesV2 C)
-    (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) : Prop where
+structure BoundarySlimCut {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+    (Bs : Bases C)
+    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) : Prop where
   subset_base : Kset ⊆ Bs.base 2
   isCompact : IsCompact Kset
-  slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs_BIF) ⊆ relInterior_BIF (Bs.base 2) Kset
+  slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs) ⊆ relInterior (Bs.base 2) Kset
   faces_subset : C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) ⊆
-    relInterior_BIF (Bs.base 2) Kset
-  piece_regular : closure (interior (Bs.slimPieceOf_BIFc Kset)) = Bs.slimPieceOf_BIFc Kset
+    relInterior (Bs.base 2) Kset
+  piece_regular : closure (interior (Bs.slimPieceOf Kset)) = Bs.slimPieceOf Kset
 
-structure BoundarySlimChartIntervals_BIFc {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    (Bs : BoundaryGaf02BasesV2 C) {ι : Type*} (At : GraphAtlas1_BCF ι (Bs.base 2)) : Type _ where
+structure BoundarySlimChartIntervals {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+    (Bs : Bases C) {ι : Type*} (At : GraphAtlas1 ι (Bs.base 2)) : Type _ where
   count : ℕ
   chart : Fin count → ι
   lo : Fin count → ℝ
@@ -67,69 +67,69 @@ structure BoundarySlimChartIntervals_BIFc {C : BoundaryGaf02Chain D Kj Ξ Sg eg 
   Icc_subset : ∀ r, Icc (lo r) (hi r) ⊆ At.dom (chart r)
   ends_distinct : Injective fun e : Fin count × Bool =>
     At.param (chart e.1) (if e.2 then hi e.1 else lo e.1)
-  slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs_BIF) ⊆
-    relInterior_BIF (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
+  slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs) ⊆
+    relInterior (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
   faces_subset : C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) ⊆
-    relInterior_BIF (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
-  piece_regular : closure (interior (Bs.slimPieceOf_BIFc
+    relInterior (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
+  piece_regular : closure (interior (Bs.slimPieceOf
       (⋃ r, At.param (chart r) '' Icc (lo r) (hi r)))) =
-    Bs.slimPieceOf_BIFc (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
+    Bs.slimPieceOf (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
 
-namespace BoundarySlimChartIntervals_BIFc
+namespace BoundarySlimChartIntervals
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-  {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)} (Ki : BoundarySlimChartIntervals_BIFc Bs At)
+variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)} (Ki : Collapse.BoundarySlimChartIntervals Bs At)
 
-def K₃ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
   ⋃ r, At.param (Ki.chart r) '' Icc (Ki.lo r) (Ki.hi r)
 
-theorem slimCut_BIFc : BoundarySlimCut_BIFc Bs Ki.K₃ where
+theorem slimCut : BoundarySlimCut Bs Ki.K₃ where
   subset_base := iUnion_subset fun r => by
     rintro _ ⟨t, ht, rfl⟩
-    exact At.param_mem_BCF (Ki.Icc_subset r ht)
+    exact At.param_mem (Ki.Icc_subset r ht)
   isCompact := isCompact_iUnion fun r => isCompact_Icc.image_of_continuousOn
     ((At.param_smooth (Ki.chart r)).continuousOn.mono (Ki.Icc_subset r))
   slabs_subset := Ki.slabs_subset
   faces_subset := Ki.faces_subset
   piece_regular := Ki.piece_regular
 
-end BoundarySlimChartIntervals_BIFc
+end BoundarySlimChartIntervals
 
-namespace BoundaryCompactSlimChoiceV2
+namespace CompactSlimChoice
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-  (Kc : BoundaryCompactSlimChoiceV2 Bs)
+variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  (Kc : CompactSlimChoice Bs)
 
-theorem piece_eq_slimPieceOf_BIFc : Kc.piece = Bs.slimPieceOf_BIFc Kc.K₃ :=
+theorem piece_eq_slimPieceOf : Kc.piece = Bs.slimPieceOf Kc.K₃ :=
   rfl
 
-theorem M₂_eq_M₂Of_BIFc : Kc.M₂ = Bs.M₂Of_BIFc Kc.K₃ :=
+theorem M₂_eq_M₂Of : Kc.M₂ = Bs.M₂Of Kc.K₃ :=
   rfl
 
-theorem slimCut_BIFc : BoundarySlimCut_BIFc Bs Kc.K₃ where
+theorem slimCut : BoundarySlimCut Bs Kc.K₃ where
   subset_base := iUnion_subset fun k => Kc.arc_subset_base k
-  isCompact := Kc.isCompact_K₃_BIFc
+  isCompact := Kc.isCompact_K₃
   slabs_subset := Kc.slabs_subset
   faces_subset := Kc.faces_subset
   piece_regular := Kc.piece_regular
 
-end BoundaryCompactSlimChoiceV2
+end CompactSlimChoice
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
+variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-theorem emptySlimCut_BIFc : BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF) ∅ := by
-  have hK : (C.emptySlimChoiceV2_BIFc hc hF).K₃ = ∅ := by
+theorem emptySlimCut : BoundarySlimCut (C.emptyBases hc hF) ∅ := by
+  have hK : (C.emptySlimChoice hc hF).K₃ = ∅ := by
     change (⋃ k : Fin 0, _) = ∅
     exact iUnion_of_empty _
-  exact hK ▸ (C.emptySlimChoiceV2_BIFc hc hF).slimCut_BIFc
+  exact hK ▸ (C.emptySlimChoice hc hF).slimCut
 
-def emptySlimChartIntervals_BIFc {ι : Type*}
-    (At : GraphAtlas1_BCF ι ((C.emptyBasesV2_BIFc hc hF).base 2)) :
-    BoundarySlimChartIntervals_BIFc (C.emptyBasesV2_BIFc hc hF) At where
+def emptySlimChartIntervals {ι : Type*}
+    (At : GraphAtlas1 ι ((C.emptyBases hc hF).base 2)) :
+    BoundarySlimChartIntervals (C.emptyBases hc hF) At where
   count := 0
   chart := fun r => r.elim0
   lo := fun r => r.elim0
@@ -138,7 +138,7 @@ def emptySlimChartIntervals_BIFc {ι : Type*}
   Icc_subset := fun r => r.elim0
   ends_distinct := fun x => x.1.elim0
   slabs_subset := by
-    rw [S.slimSlabs_eq_empty_BIF (hc 2)]
+    rw [S.slimSlabs_eq_empty (hc 2)]
     simp only [image_empty, empty_subset]
   faces_subset := by
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
@@ -147,7 +147,7 @@ def emptySlimChartIntervals_BIFc {ι : Type*}
     change closure (interior ((∅ : Set W.Carrier) ∩ _)) = (∅ : Set W.Carrier) ∩ _
     simp only [empty_inter, interior_empty, closure_empty]
 
-def emptySlimAtlas_BIFc : GraphAtlas1_BCF Empty ((C.emptyBasesV2_BIFc hc hF).base 2) where
+def emptySlimAtlas : GraphAtlas1 Empty ((C.emptyBases hc hF).base 2) where
   coord := fun j => j.elim
   param := fun j => j.elim
   dom := fun j => j.elim
@@ -159,22 +159,22 @@ def emptySlimAtlas_BIFc : GraphAtlas1_BCF Empty ((C.emptyBasesV2_BIFc hc hF).bas
     change (∅ : Set _) = _
     simp only [iUnion_of_empty]
 
-theorem emptyDecomposition_slimCut_BIFc :
-    BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF) (C.emptySlimChoiceV2_BIFc hc hF).K₃ ∧
-      BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF)
-        (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).K₃ ∧
-      (C.emptySlimChoiceV2_BIFc hc hF).K₃ = ∅ ∧
-      (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).K₃ = ∅ ∧
-      (C.emptySlimChoiceV2_BIFc hc hF).M₂ = (C.emptyBasesV2_BIFc hc hF).M₂Of_BIFc ∅ := by
-  have h1 : (C.emptySlimChoiceV2_BIFc hc hF).K₃ = ∅ := by
+theorem emptyDecomposition_slimCut :
+    BoundarySlimCut (C.emptyBases hc hF) (C.emptySlimChoice hc hF).K₃ ∧
+      BoundarySlimCut (C.emptyBases hc hF)
+        (C.emptySlimChartIntervals hc hF (C.emptySlimAtlas hc hF)).K₃ ∧
+      (C.emptySlimChoice hc hF).K₃ = ∅ ∧
+      (C.emptySlimChartIntervals hc hF (C.emptySlimAtlas hc hF)).K₃ = ∅ ∧
+      (C.emptySlimChoice hc hF).M₂ = (C.emptyBases hc hF).M₂Of ∅ := by
+  have h1 : (C.emptySlimChoice hc hF).K₃ = ∅ := by
     change (⋃ k : Fin 0, _) = ∅
     exact iUnion_of_empty _
-  have h2 : (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).K₃ = ∅ := by
+  have h2 : (C.emptySlimChartIntervals hc hF (C.emptySlimAtlas hc hF)).K₃ = ∅ := by
     change (⋃ k : Fin 0, _) = ∅
     exact iUnion_of_empty _
-  refine ⟨(C.emptySlimChoiceV2_BIFc hc hF).slimCut_BIFc,
-    (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).slimCut_BIFc, h1, h2, ?_⟩
-  rw [BoundaryCompactSlimChoiceV2.M₂_eq_M₂Of_BIFc, h1]
+  refine ⟨(C.emptySlimChoice hc hF).slimCut,
+    (C.emptySlimChartIntervals hc hF (C.emptySlimAtlas hc hF)).slimCut, h1, h2, ?_⟩
+  rw [CompactSlimChoice.M₂_eq_M₂Of, h1]
 
 end BoundaryGaf02Chain
 

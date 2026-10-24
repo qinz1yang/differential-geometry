@@ -161,14 +161,14 @@ end SimplicialComplex
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
-theorem Section34CutFrame.mem_segment_of_mem_segment_of_ne_of_incident
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.mem_segment_of_mem_segment_of_ne_of_incident
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {u v p q : Ea} (hu : u ∈ t) (hv : v ∈ t)
-    (hp : p ∈ segment ℝ u v) (hpu : p ≠ u) (hpv : p ≠ v) (e : Section34EdgeIndex 𝒦 𝒦')
-    (hpe : p ∈ e.1) (hqe : q ∈ e.1) (het : Section34Incident e.1 t) : q ∈ segment ℝ u v := by
+    (hp : p ∈ segment ℝ u v) (hpu : p ≠ u) (hpv : p ≠ v) (e : EdgeIndex 𝒦 𝒦')
+    (hpe : p ∈ e.1) (hqe : q ∈ e.1) (het : Incident e.1 t) : q ∈ segment ℝ u v := by
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
   obtain ⟨u', hu', v', hv', -, hconv⟩ :=

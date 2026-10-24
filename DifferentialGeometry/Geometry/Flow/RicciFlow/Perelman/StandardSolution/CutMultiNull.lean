@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchUpper
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostChartLipComplete
 import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

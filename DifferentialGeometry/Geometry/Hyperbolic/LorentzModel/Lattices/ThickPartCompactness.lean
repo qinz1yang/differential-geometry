@@ -27,7 +27,7 @@ theorem exists_compact_cover_thick_frames (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)
     ∃ C : Set (PO n 1), IsCompact C ∧
       ∀ g ∈ thickSet Γ U, ∃ γ : Γ, (γ : PO n 1) * g ∈ C := by
   let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
-  let : T2Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_PO hn
+  let : T2Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space hn
   let : InnerRegularCompactLTTop (volume : Measure (PO n 1)) := by
     change InnerRegularCompactLTTop (Measure.haar : Measure (PO n 1))
     infer_instance

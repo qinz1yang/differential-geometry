@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNeckCanonicalLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedPositiveCanonicalLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedRoundCanonicalLimit
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

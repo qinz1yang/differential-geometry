@@ -3,6 +3,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+import Mathlib.Analysis.InnerProductSpace.NormDet
 
 noncomputable section
 open Set Metric Filter Topology

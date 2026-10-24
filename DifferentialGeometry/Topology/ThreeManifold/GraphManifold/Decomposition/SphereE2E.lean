@@ -9,12 +9,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem connectedSpace_sphereW_E2E : ConnectedSpace sphereW.Carrier :=
+theorem connectedSpace_sphereW : ConnectedSpace sphereW.Carrier :=
   inferInstance
 
-theorem sphere_fc42_E2E :
+theorem sphere_fc42 :
     Nonempty (RawGraphPresentation sphereW) ∨
       (sphereW.model.boundary sphereW.Carrier = ∅ ∧
         ∃ g' : SmoothRiemannianMetric sphereW.model sphereW.Carrier,
@@ -22,21 +22,21 @@ theorem sphere_fc42_E2E :
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct sphereW
     sphereJointCertificate sphereJointCertificate_rimProduct
 
-theorem sphereStrongCertificate_raw_or_aux_nonneg_E2E :
+theorem sphereStrongCertificate_raw_or_aux_nonneg :
     Nonempty (RawGraphPresentation sphereW) ∨
       (sphereW.model.boundary sphereW.Carrier = ∅ ∧
         ∃ g' : SmoothRiemannianMetric sphereW.model sphereW.Carrier,
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) :=
   StrongCertificate.raw_or_aux_nonneg sphereW sphereStrongCertificate
 
-theorem sphereStrongCertificate_vertex_ne_closedZero_E2E
+theorem sphereStrongCertificate_vertex_ne_closedZero
     (k : Fin sphereStrongCertificate.1.vertexCount) (C : ClosedZeroPiece sphereW) :
     sphereStrongCertificate.1.vertex k ≠ .closedZero C := by
   intro h
   change Fin 3 at k
   fin_cases k <;> cases h
 
-theorem sphereStrongCertificate_not_slimOverCircle_E2E :
+theorem sphereStrongCertificate_not_slimOverCircle :
     ¬ ∃ (k : Fin sphereStrongCertificate.1.vertexCount) (P : PieceEmbedding sphereW)
       (p : P.Piece → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
       (hsub : ∀ q, Surjective (mfderiv (𝓡∂ 3) (𝓡 1) p q))
@@ -46,12 +46,12 @@ theorem sphereStrongCertificate_not_slimOverCircle_E2E :
   change Fin 3 at k
   fin_cases k <;> cases h
 
-theorem sphereStrongCertificate_sphereMeasure_pos_E2E :
+theorem sphereStrongCertificate_sphereMeasure_pos :
     0 < sphereStrongCertificate.1.sphereMeasure := by
   change 0 < 1 + _
   omega
 
-theorem sphereStrongCertificate_raw_E2E : Nonempty (RawGraphPresentation sphereW) :=
+theorem sphereStrongCertificate_raw : Nonempty (RawGraphPresentation sphereW) :=
   nonempty_rawGraphPresentation_of_rimProduct_of_steps
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
     DecompositionCertificate.exists_sphereRecursionStep
@@ -59,28 +59,16 @@ theorem sphereStrongCertificate_raw_E2E : Nonempty (RawGraphPresentation sphereW
     DecompositionCertificate.exists_internalSphereCut_sphereInterval
     exists_rawGraphPresentation_of_sphereCut_separating
     (fun W _ => exists_rawGraphPresentation_of_sphereCut_nonseparating W) sphereW
-    sphereStrongCertificate.1 sphereStrongCertificate_vertex_ne_closedZero_E2E
+    sphereStrongCertificate.1 sphereStrongCertificate_vertex_ne_closedZero
     sphereStrongCertificate.2
 
 theorem sphereStrongCertificate_fc42_route_E2E :
     (¬ ∃ k C, sphereStrongCertificate.1.vertex k = .closedZero C) ∧
       0 < sphereStrongCertificate.1.sphereMeasure ∧ Nonempty (RawGraphPresentation sphereW) :=
-  ⟨fun ⟨k, C, h⟩ => sphereStrongCertificate_vertex_ne_closedZero_E2E k C h,
-    sphereStrongCertificate_sphereMeasure_pos_E2E, sphereStrongCertificate_raw_E2E⟩
+  ⟨fun ⟨k, C, h⟩ => sphereStrongCertificate_vertex_ne_closedZero k C h,
+    sphereStrongCertificate_sphereMeasure_pos, sphereStrongCertificate_raw⟩
 
-theorem sphere_raw_or_closedGeometric_E2E :
-    Nonempty (RawGraphPresentation sphereW) ∨
-      (sphereW.model.boundary sphereW.Carrier = ∅ ∧
-        ∃ G : DifferentialGeometry.Geometry.GeometricStructure sphereW.model sphereW.Carrier,
-          G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  DifferentialGeometry.Geometry.Collapse.raw_or_closedGeometric_of_raw_or_aux_nonneg sphereW
-    sphereStrongCertificate_raw_or_aux_nonneg_E2E
-
-theorem sphere_geometrizes_E2E : Geometrizes standardThreeSphereLift.{0} := by
-  obtain ⟨G⟩ := sphereStrongCertificate_raw_E2E
-  exact geometrizes_of_rawGraphPresentation standardThreeSphereLift.{0} G
-
-theorem sphere_raw_clifford_E2E : Nonempty (RawGraphPresentation sphereW) :=
+theorem sphere_raw_clifford : Nonempty (RawGraphPresentation sphereW) :=
   ⟨standardThreeSphereLiftRawGraphPresentation.{0}⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

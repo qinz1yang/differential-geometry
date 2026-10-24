@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 set_option autoImplicit false
 
@@ -31,13 +32,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-theorem slim_far_of_relint_EFC
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem slim_far_of_relint
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (C : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     {Kb : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))}
-    (hK : C.toChain.slimSlabImage_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs_ZSP35))
-    {M₁ Msl : Set X} (hsl : ∀ p ∈ M₁, C.slimMap_ZSP35 p ∈ Kb → p ∈ Msl) {q : X}
+    (hK : C.toChain.slimSlabImage ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs))
+    {M₁ Msl : Set X} (hsl : ∀ p ∈ M₁, C.slimMap p ∈ Kb → p ∈ Msl) {q : X}
     (hq : q ∈ M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Msl : Set M₁)) {k : X}
     (hk : k ∈ L.slim.centres) (hd : dist q k < 9 * Δ * ρ k) :
     10 * Δ ≤ |(L.slim.centre k hk).coord q| := by
@@ -51,7 +52,7 @@ theorem slim_far_of_relint_EFC
   have hRo : IsOpen R := isOpen_ball.inter
     (((L.slim.centre k hk).contMDiffOn_coord.continuousOn.abs).isOpen_inter_preimage isOpen_ball
       isOpen_Iio)
-  have hRslab : R ⊆ zsp04SlimSlabs_ZSP35 L.toLocalChartPackets := by
+  have hRslab : R ⊆ zsp04SlimSlabs L.toLocalChartPackets := by
     intro x hx
     refine mem_iUnion.mpr ⟨⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩, ?_, ?_⟩
     · exact hx.2.1
@@ -61,36 +62,33 @@ theorem slim_far_of_relint_EFC
   have hqR : q ∈ R := by
     refine ⟨mem_ball.mpr hd, mem_ball.mpr (by nlinarith), ?_⟩
     exact hlt
-  have hfq : C.slimMap_ZSP35 q ∈ C.toChain.slimSlabImage_ZSP35 := ⟨q, hRslab hqR, rfl⟩
-  obtain ⟨-, O₁, hO₁, hqO₁, hO₁K⟩ :=
-    DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp (hK hfq)
-  rw [DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff]
-  refine ⟨hq.1, R ∩ C.slimMap_ZSP35 ⁻¹' O₁,
-    hRo.inter (hO₁.preimage C.continuous_slimMap_ZSP35), ⟨hqR, hqO₁⟩, ?_⟩
-  rintro p ⟨⟨hpR, hpO⟩, hpM⟩
-  have hpB : C.slimMap_ZSP35 p ∈ C.slimBs_ZSP35 :=
-    C.slimSlabImage_subset_slimBs_ZSP35 ⟨p, hRslab hpR, rfl⟩
-  exact hsl p hpM (hO₁K ⟨hpO, hpB⟩)
+  have hRK : C.slimMap '' R ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs) := by
+    rintro w ⟨x, hxR, rfl⟩
+    exact hK ⟨x, hRslab hxR, rfl⟩
+  exact DifferentialGeometry.Topology.subset_interior_of_mapsTo_relInterior
+    C.continuous_slimMap hRo hRK (fun p hp => hsl p hp.1 hp.2)
+    ⟨hqR, hq.1⟩
 
 end Gaf02ChainE
 
-theorem exists_slimPiece_hS_C14Z_EFC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem exists_slimPiece_hS {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF Ĉ.slimBs_ZSP35,
-      Ĉ.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs_ZSP35) ∧
-      Ĉ.slimPiece_ZSP35 K₃.carrier =
-        (interior Ĉ.zeroUnion_ZSP35)ᶜ ∩ Ĉ.slimMap_ZSP35 ⁻¹' K₃.carrier ∧
-      ∀ q ∈ (interior Ĉ.zeroUnion_ZSP35)ᶜ \ Subtype.val '' interior
-          (Subtype.val ⁻¹' Ĉ.slimPiece_ZSP35 K₃.carrier : Set ↥(interior Ĉ.zeroUnion_ZSP35)ᶜ),
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain Ĉ.slimBs,
+      Ĉ.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs) ∧
+      Ĉ.slimPiece K₃.carrier =
+        (interior Ĉ.zeroUnion)ᶜ ∩ Ĉ.slimMap ⁻¹' K₃.carrier ∧
+      ∀ q ∈ (interior Ĉ.zeroUnion)ᶜ \ Subtype.val '' interior
+          (Subtype.val ⁻¹' Ĉ.slimPiece K₃.carrier : Set ↥(interior Ĉ.zeroUnion)ᶜ),
         ∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρ k →
           10 * Δ ≤ |(P.slim.centre k hk).coord q| := by
-  obtain ⟨K₃, hKs, -, -, -, hSeq, -⟩ := Ĉ.zsp04_row_ZSP35 hεr
+  obtain ⟨K₃, hKs, -, -, -, hSeq, -⟩ := Ĉ.exists_slim_piece hεr
   refine ⟨K₃, fun w hw => hKs (Or.inl hw), hSeq, fun q hq k hk hd => ?_⟩
-  exact Ĉ.toGaf02ChainE.slim_far_of_relint_EFC (fun w hw => hKs (Or.inl hw))
-    (M₁ := (interior Ĉ.zeroUnion_ZSP35)ᶜ) (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) hq hk hd
+  exact Ĉ.toGaf02ChainE.slim_far_of_relint (fun w hw => hKs (Or.inl hw))
+    (M₁ := (interior Ĉ.zeroUnion)ᶜ) (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) hq hk hd
 
 end DifferentialGeometry.Geometry.Collapse

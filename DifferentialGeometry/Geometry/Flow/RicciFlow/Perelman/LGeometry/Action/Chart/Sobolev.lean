@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Sobolev
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNecksOfCutoffClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Neck.Cutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafC12X
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def StrongNecksFullOfCutoffClass_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
-  ∀ (B ε : ℝ), 0 < B → 0 < ε → ε ≤ εStrong_C12X.{u} →
+def StrongNecksFullOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+  ∀ (B ε : ℝ), 0 < B → 0 < ε → ε ≤ εStrong.{u} →
   ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
     Perelman.AdmissiblePinchingFunction phi →
@@ -34,7 +36,7 @@ def StrongNecksFullOfCutoffClass_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     H.EventSlabsGradient Cgrad qcan (Fin.last H.eventCount) →
     H.EventSlabsSpatiallyCanonical ε C1s C2s qcan (Fin.last H.eventCount) →
     H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
-    H.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last H.eventCount) ∧
+    H.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last H.eventCount) ∧
     ∀ (s : ℝ)
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (hG : H.IsContinuationSlab B (Fin.last H.eventCount) G),
@@ -43,18 +45,18 @@ def StrongNecksFullOfCutoffClass_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P�
       G.GradientBoundBefore Cgrad qcan s → G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
       (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
         H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀) →
-      H.StronglyCanonicalBeforeFull_C12X (Fin.last H.eventCount) G ε ε C1h C2h qh s
+      H.StronglyCanonicalBeforeFull (Fin.last H.eventCount) G ε ε C1h C2h qh s
 
-theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    StrongNecksFullOfCutoffClass_C12X P₀ g₀ := by
+theorem strong_necks_full_of_cutoff_class (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    StrongNecksFullOfCutoffClass P₀ g₀ := by
   intro B ε hB hε hεb
   have hε' : ε < 1 / 11 := (hεb.trans_lt εStrong_C12X_lt).trans (by norm_num)
-  obtain ⟨Cx, hCx, hXB⟩ := strongSpatialCrossingContinuationFull_holds_C12X P₀ g₀ ε hε hεb
+  obtain ⟨Cx, hCx, hXB⟩ := strongSpatialCrossingContinuationFull_holds P₀ g₀ ε hε hεb
   intro C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
   obtain ⟨Dcap, θcap, q₀, mcap, hDcap, hθcap, -, hXq⟩ :=
     hXB B hB C1 C2 τmin Ctime Cgrad hC1 hC2 hτ C1s C2s 1 hC1s hC2s le_rfl κ phi τmin hκ hphi hτ
   obtain ⟨Cs, Rcap, mw, hCs, hRcap, hW⟩ :=
-    RetainedCoreHistory.exists_capWindow_stronglyCanonicalWhereFull_C12X P₀ g₀ hε hε' Ctime Cgrad
+    RetainedCoreHistory.exists_capWindow_stronglyCanonicalWhereFull P₀ g₀ hε hε' Ctime Cgrad
       Dcap θcap hDcap hθcap
   set qh := max qcan q₀ with hqhdef
   have hqh : qcan ≤ qh := le_max_left _ _
@@ -92,12 +94,12 @@ theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (
       G.flow.base.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
-      H.StronglyCanonicalWhereFull_C12X k G ε ε Cx Cx qh
+      H.StronglyCanonicalWhereFull k G ε ε Cx Cx qh
         (fun y t => G.flow.scalar t y * (t - H.time k) < τmin ∧
           ¬ H.CapWindowPoint records k y t Dcap θcap) →
-      H.StronglyCanonicalBeforeFull_C12X k G ε ε C1h C2h qh s := by
+      H.StronglyCanonicalBeforeFull k G ε ε C1h C2h qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore_C12X (H := H) k G
+    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
       le_rfl hε' hcanG).mono_constants
       (le_max_left C1 (max Cs Cx)) (le_max_left C2 (max (max Cs (Cgrad : ℝ)) Cx))
     have h₂ := (hWH k s G hinit (fun j _ => hderq j) hderG hgradG ε).mono_constants
@@ -105,7 +107,7 @@ theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (
       ((le_max_left (max Cs (Cgrad : ℝ)) Cx).trans (le_max_right C2 _))
     have h₃ := hyoung.mono_constants ((le_max_right Cs Cx).trans (le_max_right C1 _))
       ((le_max_right (max Cs (Cgrad : ℝ)) Cx).trans (le_max_right C2 _))
-    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover_C12X h₁ h₂ h₃
+    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ h₂ h₃
       fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold
@@ -149,7 +151,6 @@ theorem strong_necks_full_of_cutoff_class_C12X (P₀ : OrientedThreeStage.{u}) (
       (fun y' t' ha _ _ hts hR' => hgradG' y' t' ⟨ha, hts⟩ hR')
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
     exact hwin y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
-
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

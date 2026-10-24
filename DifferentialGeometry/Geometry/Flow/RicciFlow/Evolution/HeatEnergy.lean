@@ -7,6 +7,23 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperat
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 
@@ -271,10 +288,10 @@ theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
       HasDerivAt (fun s => u s x) (L x + V t x * u t x) t :=
     hu.equation t ht x
   have hLL : Integrable (fun x => (L x) ^ 2) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (S.family.metric t) (hL.continuous.pow 2) (HasCompactSupport.of_compactSpace _)
   have hVuL : Integrable (fun x => V t x * u t x * L x) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (S.family.metric t) ((hV.continuous.mul husmooth.continuous).mul hL.continuous)
       (HasCompactSupport.of_compactSpace _)
   have hsplit : (∫ x, (L x + V t x * u t x) * L x ∂μ) =

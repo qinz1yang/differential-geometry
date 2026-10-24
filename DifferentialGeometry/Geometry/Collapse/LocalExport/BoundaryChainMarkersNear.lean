@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,13 +32,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryAugmentedDataPV3
+namespace BoundaryAugmentedPlaneModel
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
 
-theorem radius_mcb_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
-    ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+theorem radius_mcb (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
     (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
     ∀ L' : ℝ, 0 ≤ L' → L' * Sg st ≤ 1 / 5 →
     ∀ x ∈ Φ.stageCloudEnlarged st, ∀ y ∈ Φ.stageCloudEnlarged st,
@@ -50,69 +50,69 @@ theorem radius_mcb_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin
   · exact DP.edge_spec.radius_mcb
   · exact DP.slim_spec.radius_mcb
 
-theorem small_pp_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
+theorem small_pp (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, ∀ q : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
-      ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 5 →
-        DP.stagePlane st x ≤ LinearMap.ker ((S.markerCLM_BAUGC m :
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+      ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
+        DP.stagePlane st x ≤ LinearMap.ker ((S.markerCLM m :
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
   fin_cases st
   · exact DP.circle_spec.small_pp
   · exact DP.edge_spec.small_pp
   · exact DP.slim_spec.small_pp
 
-end BoundaryAugmentedDataPV3
+end BoundaryAugmentedPlaneModel
 
 section Near
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem contributor_rho_ge (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     {st : Fin 3} {ε : ℝ} (hε : 0 < ε) (hsg : 0 < Sg st) (hsgε : Sg st ≤ ε / 10000)
     {q qi : W.pieceInterior ⊤}
-    (hxE : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloudEnlarged st)
-    (hiE : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloudEnlarged st)
-    (hd : dist ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val))
-        ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) <
+    (hxE : (actualSlots S).stageProj st (S.boundaryOriginalMap q.val) ∈
+      (actualSlots S).stageCloudEnlarged st)
+    (hiE : (actualSlots S).stageProj st (S.boundaryOriginalMap qi.val) ∈
+      (actualSlots S).stageCloudEnlarged st)
+    (hd : dist ((actualSlots S).stageProj st (S.boundaryOriginalMap qi.val))
+        ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val)) <
       80 * ε⁻¹ * DP.stageRadius st (Sg st)
-          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val)) +
+          ((actualSlots S).stageProj st (S.boundaryOriginalMap qi.val)) +
         8 * ε⁻¹ * DP.stageRadius st (Sg st)
-          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val))) :
+          ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val))) :
     3 / 5 * S.rho q ≤ S.rho qi := by
-  set x := (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val) with hxdef
-  set i := (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val) with hidef
+  set x := (actualSlots S).stageProj st (S.boundaryOriginalMap q.val) with hxdef
+  set i := (actualSlots S).stageProj st (S.boundaryOriginalMap qi.val) with hidef
   have hρq := S.rho_pos q.val
   have hρqi := S.rho_pos qi.val
   by_cases hix : i = x
-  · have h := DP.preimage_comparable_BAUGD st x hxE q qi rfl (hix ▸ rfl)
+  · have h := DP.preimage_comparable st x hxE q qi rfl (hix ▸ rfl)
     linarith
-  · have hsel := stageSel_spec_BAUGD DP.toBoundaryAugmentedData st
-    let sel' : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤ :=
+  · have hsel := stageSel_spec DP.toBoundaryAugmentedData st
+    let sel' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤ :=
       fun y => if y = x then q else if y = i then qi else DP.stageSel st y
     have hsx : sel' x = q := ite_eq_left rfl
     have hsi : sel' i = qi := by
       change (if i = x then q else if i = i then qi else DP.stageSel st i) = qi
       rw [ite_eq_right hix, ite_eq_left rfl]
-    have hsel' : ∀ y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged st,
-        (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap (sel' y).val) = y := by
+    have hsel' : ∀ y ∈ (actualSlots S).stageCloudEnlarged st,
+        (actualSlots S).stageProj st (S.boundaryOriginalMap (sel' y).val) = y := by
       intro y hy
       by_cases h1 : y = x
       · rw [h1, hsx]
       · by_cases h2 : y = i
         · rw [h2, hsi]
-        · change (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap
+        · change (actualSlots S).stageProj st (S.boundaryOriginalMap
             (if y = x then q else if y = i then qi else DP.stageSel st y).val) = y
           rw [ite_eq_right h1, ite_eq_right h2]
           exact hsel y hy
     have hri : DP.stageRadius st (Sg st) i ≤ 5 / 3 * (Sg st * S.rho qi) := by
-      have h := DP.preimage_comparable_BAUGD st i hiE (DP.stageSel st i) qi (hsel i hiE) rfl
+      have h := DP.preimage_comparable st i hiE (DP.stageSel st i) qi (hsel i hiE) rfl
       change Sg st * S.rho (DP.stageSel st i) ≤ 5 / 3 * (Sg st * S.rho qi)
       nlinarith
     have hrx : DP.stageRadius st (Sg st) x ≤ 5 / 3 * (Sg st * S.rho q) := by
-      have h := DP.preimage_comparable_BAUGD st x hxE (DP.stageSel st x) q (hsel x hxE) rfl
+      have h := DP.preimage_comparable st x hxE (DP.stageSel st x) q (hsel x hxE) rfl
       change Sg st * S.rho (DP.stageSel st x) ≤ 5 / 3 * (Sg st * S.rho q)
       nlinarith
     have hεi : 0 < ε⁻¹ := inv_pos.mpr hε
@@ -134,7 +134,7 @@ theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2
       have h1 : ε⁻¹ * Sg st ≤ ε⁻¹ * (ε / 10000) := mul_le_mul_of_nonneg_left hsgε hεi.le
       have h2 : ε⁻¹ * (ε / 10000) = 1 / 10000 := by field_simp
       nlinarith
-    have h := (DP.radius_mcb_BAUGD st sel' hsel' (440 / 3 * ε⁻¹) (by positivity) hL x hxE i hiE
+    have h := (DP.radius_mcb st sel' hsel' (440 / 3 * ε⁻¹) (by positivity) hL x hxE i hiE
       hdist).1
     rw [hsx, hsi] at h
     have h' : Sg st * (3 / 5 * S.rho q) ≤ Sg st * S.rho qi := by
@@ -142,31 +142,31 @@ theorem contributor_rho_ge_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2
       linarith
     exact le_of_mul_le_mul_left h' hsg
 
-theorem stage_marker_near_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem stage_marker_near (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {st : Fin 3} {Kj : ℕ} {Ξ cw : ℝ}
-    (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξ (Sg st) cw)
+    (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξ (Sg st) cw)
     (hsg : 0 < Sg st) (hsgΞ : Sg st ≤ Ξ / 10000) :
-    ∀ x ∈ (actualSlotsV2_BAUGD S).stageCloud st,
+    ∀ x ∈ (actualSlots S).stageCloud st,
       ∀ z ∈ ball x (Sg st * S.rho (DP.stageSel st x).val), ∀ q : W.Carrier,
-        ((actualSlotsV2_BAUGD S).stageQ st).starProjection (S.boundaryOriginalMap q) = x →
-        ∀ m : S.MarkerIdx_BAUGC, S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-          S.markerCLM_BAUGC m
-            (((actualSlotsV2_BAUGD S).stageQ st).starProjection (σ.map z)) = 0 := by
+        ((actualSlots S).stageQ st).starProjection (S.boundaryOriginalMap q) = x →
+        ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 16 →
+          S.markerCLM m
+            (((actualSlots S).stageQ st).starProjection (σ.map z)) = 0 := by
   intro x hx z hz q hq m hm
   have hΔ : 0 < Δ := by linarith
-  have hqx : ((actualSlotsV2_BAUGD S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
-      (actualSlotsV2_BAUGD S).stageCloud st := by
+  have hqx : ((actualSlots S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
+      (actualSlots S).stageCloud st := by
     rw [hq]; exact hx
-  have hint := interior_of_stageCloud_BAUGD hΔ st q hqx
+  have hint := interior_of_stageCloud hΔ st q hqx
   rcases hint with ⟨q', hq'⟩
-  have hm' : S.rho (S.markerCentre_BAUGC m) < S.rho q'.val / 16 := by rw [hq']; exact hm
-  have hq2 : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val) = x := by
-    have h1 : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val) =
-        (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q) :=
-      congrArg (fun p => (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap p)) hq'
-    exact h1.trans ((DFunLike.congr_fun (stageQ_starProjection_BAUGD
-      (Φ := actualSlotsV2_BAUGD S) st) _).symm.trans hq)
+  have hm' : S.rho (S.markerCentre m) < S.rho q'.val / 16 := by rw [hq']; exact hm
+  have hq2 : (actualSlots S).stageProj st (S.boundaryOriginalMap q'.val) = x := by
+    have h1 : (actualSlots S).stageProj st (S.boundaryOriginalMap q'.val) =
+        (actualSlots S).stageProj st (S.boundaryOriginalMap q) :=
+      congrArg (fun p => (actualSlots S).stageProj st (S.boundaryOriginalMap p)) hq'
+    exact h1.trans ((DFunLike.congr_fun (stageQ_starProjection
+      (Φ := actualSlots S) st) _).symm.trans hq)
   clear hm hq hqx hq'
   cases σ with
   | inactive hcore _ =>
@@ -176,117 +176,117 @@ theorem stage_marker_near_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
   | active O =>
     have hε := O.eps_pos
     have hρq := S.rho_pos q'.val
-    have hxE : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val) ∈
-        (actualSlotsV2_BAUGD S).stageCloudEnlarged st := by
+    have hxE : (actualSlots S).stageProj st (S.boundaryOriginalMap q'.val) ∈
+        (actualSlots S).stageCloudEnlarged st := by
       obtain ⟨q₀, hq₀, hx₀⟩ := hx
       rw [hq2]
-      exact ⟨q₀, DP.cloud_subset_BAUGD st hq₀, hx₀⟩
-    have hcontrib : ∀ i ∈ (actualSlotsV2_BAUGD S).stageCloud st,
+      exact ⟨q₀, DP.cloud_subset st hq₀, hx₀⟩
+    have hcontrib : ∀ i ∈ (actualSlots S).stageCloud st,
         (closedBall i (80 * Ξ⁻¹ * DP.stageRadius st (Sg st) i) ∩
           ball x (8 * Ξ⁻¹ * DP.stageRadius st (Sg st) x)).Nonempty →
-        S.markerCLM_BAUGC m i = 0 ∧
-          DP.stagePlane st i ≤ LinearMap.ker ((S.markerCLM_BAUGC m :
-            BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+        S.markerCLM m i = 0 ∧
+          DP.stagePlane st i ≤ LinearMap.ker ((S.markerCLM m :
+            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
       intro i hi hwin
       obtain ⟨qi, hqi, rfl⟩ := hi
       have hρqi := S.rho_pos qi.val
       obtain ⟨w, hw1, hw2⟩ := hwin
-      have hd : dist ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val))
-          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val)) <
+      have hd : dist ((actualSlots S).stageProj st (S.boundaryOriginalMap qi.val))
+          ((actualSlots S).stageProj st (S.boundaryOriginalMap q'.val)) <
           80 * Ξ⁻¹ * DP.stageRadius st (Sg st)
-              ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap qi.val)) +
+              ((actualSlots S).stageProj st (S.boundaryOriginalMap qi.val)) +
             8 * Ξ⁻¹ * DP.stageRadius st (Sg st)
-              ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val)) := by
+              ((actualSlots S).stageProj st (S.boundaryOriginalMap q'.val)) := by
         rw [hq2]
         have h1 := mem_closedBall.mp hw1
         have h2 := mem_ball.mp hw2
         calc _ ≤ dist w _ + dist w x := dist_triangle_left _ _ _
           _ < _ := by linarith
-      have hcmp := contributor_rho_ge_BAUGD DP hε hsg hsgΞ hxE
-        ⟨qi, DP.cloud_subset_BAUGD st hqi, rfl⟩ hd
-      have hR := S.rho_pos (S.markerCentre_BAUGC m)
-      refine ⟨?_, DP.small_pp_BAUGD st _ ⟨qi, hqi, rfl⟩ qi rfl m (by linarith [hm'])⟩
-      rw [markerCLM_stageProj_BAUGD]
+      have hcmp := contributor_rho_ge DP hε hsg hsgΞ hxE
+        ⟨qi, DP.cloud_subset st hqi, rfl⟩ hd
+      have hR := S.rho_pos (S.markerCentre m)
+      refine ⟨?_, DP.small_pp st _ ⟨qi, hqi, rfl⟩ qi rfl m (by linarith [hm'])⟩
+      rw [markerCLM_stageProj]
       split_ifs with htag
-      · rw [S.markerCLM_boundaryOriginalMap_BAUGD]
-        have hζ0 := S.markerCutoffW_nonneg_BAUGD hΔ m qi.val
+      · rw [S.markerCLM_boundaryOriginalMap]
+        have hζ0 := S.markerCutoffW_nonneg hΔ m qi.val
         rcases hζ0.lt_or_eq with hpos | hzero
-        · have hc := S.marker_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb m qi.val hpos
+        · have hc := S.marker_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb m qi.val hpos
           linarith [hc.2]
         · rw [← hzero, mul_zero]
       · rfl
-    have hker := (O.linear_kernel_of_cloud_BLOC hx (S.markerCLM_BAUGC m) hcontrib).2.2.1 z hz
-    change S.markerCLM_BAUGC m (((actualSlotsV2_BAUGD S).stageQ st).starProjection (O.ambient z)) = 0
-    rw [stageQ_starProjection_BAUGD, markerCLM_stageProj_BAUGD]
+    have hker := (O.linear_kernel_of_cloud hx (S.markerCLM m) hcontrib).2.2.1 z hz
+    change S.markerCLM m (((actualSlots S).stageQ st).starProjection (O.ambient z)) = 0
+    rw [stageQ_starProjection, markerCLM_stageProj]
     split_ifs
     · exact hker
     · rfl
 
-theorem stage_marker_sel_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem stage_marker_sel (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (st : Fin 3) :
-    ∀ x ∈ (actualSlotsV2_BAUGD S).stageCloud st,
-      ((actualSlotsV2_BAUGD S).stageQ st).starProjection
+    ∀ x ∈ (actualSlots S).stageCloud st,
+      ((actualSlots S).stageQ st).starProjection
         (S.boundaryOriginalMap (DP.stageSel st x).val) = x := by
   intro x hx
   obtain ⟨q₀, hq₀, hx₀⟩ := hx
-  have hxE : x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged st :=
-    ⟨q₀, DP.cloud_subset_BAUGD st hq₀, hx₀⟩
-  rw [stageQ_starProjection_BAUGD]
-  exact stageSel_spec_BAUGD DP.toBoundaryAugmentedData st x hxE
+  have hxE : x ∈ (actualSlots S).stageCloudEnlarged st :=
+    ⟨q₀, DP.cloud_subset st hq₀, hx₀⟩
+  rw [stageQ_starProjection]
+  exact stageSel_spec DP.toBoundaryAugmentedData st x hxE
 
-theorem stage_marker_loc_BAUGD (st : Fin 3)
-    (y : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (hloc : ∀ p : W.Carrier, y p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore st) :
-    ∀ q : W.Carrier, (actualSlotsV2_BAUGD S).cutoff st (y q) ≠ 0 →
-      ((actualSlotsV2_BAUGD S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
-        (actualSlotsV2_BAUGD S).stageCloud st := by
+theorem stage_marker_loc (st : Fin 3)
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (hloc : ∀ p : W.Carrier, y p ∈ tsupport ((actualSlots S).cutoff st) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore st) :
+    ∀ q : W.Carrier, (actualSlots S).cutoff st (y q) ≠ 0 →
+      ((actualSlots S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
+        (actualSlots S).stageCloud st := by
   intro q hq
   obtain ⟨q', hq', hcore⟩ := hloc q (subset_tsupport _ (Function.mem_support.mpr hq))
-  have h1 : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q'.val) =
-      (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q) :=
-    congrArg (fun p => (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap p)) hq'
+  have h1 : (actualSlots S).stageProj st (S.boundaryOriginalMap q'.val) =
+      (actualSlots S).stageProj st (S.boundaryOriginalMap q) :=
+    congrArg (fun p => (actualSlots S).stageProj st (S.boundaryOriginalMap p)) hq'
   refine ⟨q', hcore, h1.trans ?_⟩
-  exact (DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _).symm
+  exact (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _).symm
 
-theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem markers_stage_one (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ : ℝ}
-    (σ₀ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
+    (σ₀ : BoundaryStageSlot DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
     (hsg₀ : 0 < Sg 0) (hsgΞ₀ : Sg 0 ≤ Ξ₀ / 10000)
     (hloc₀ : ∀ p : W.Carrier,
-      S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 0)
+      S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 0)
     {E : ℝ} (hE : 0 ≤ E) (hE512 : E ≤ 1 / 512)
-    (hcum : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
+    (hcum : ∀ p : W.Carrier, ‖(actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
       S.boundaryOriginalMap p‖ ≤ E * S.rho p) :
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
         0) ∧
-    ∀ (m : S.MarkerIdx_BAUGC) (p : W.Carrier), S.markerCutoffW_BAUGD m p = 0 →
+    ∀ (m : S.MarkerIdx) (p : W.Carrier), S.markerCutoffW m p = 0 →
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p)
-          ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)),
-        |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
+          ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)),
+        |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
-  let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
-  have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
+  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  have hadj (Φ : BoundaryInteriorSlots S) (st : Fin 3) (f : H → H) (y : H) :
       Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
         (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
-  have hadj₀ := hadj (actualSlotsV2_BAUGD S) 0 σ₀.map
-  have key := stage_markers_one_GAF7 (H := H)
-    (fun m => S.markerCLM_BAUGC m) (fun _ => norm_blockMarkerCLM_le _)
-    (fun m => S.rho (S.markerCentre_BAUGC m)) (fun m => S.rho_pos _) S.rho
-    S.markerCutoffW_BAUGD (S.markerCutoffW_nonneg_BAUGD hΔ) S.boundaryOriginalMap
-    S.markerCLM_boundaryOriginalMap_BAUGD (S.marker_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb)
-    ((actualSlotsV2_BAUGD S).stageQ 0)
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map y))
-    (fun _ => Submodule.coe_mem _) ((actualSlotsV2_BAUGD S).cutoff 0)
-    (stage_marker_retained_BAUGD 0) ((actualSlotsV2_BAUGD S).stageCloud 0)
+  have hadj₀ := hadj (actualSlots S) 0 σ₀.map
+  have key := stage_markers_one (H := H)
+    (fun m => S.markerCLM m) (fun _ => norm_blockMarkerCLM_le _)
+    (fun m => S.rho (S.markerCentre m)) (fun m => S.rho_pos _) S.rho
+    S.markerCutoffW (S.markerCutoffW_nonneg hΔ) S.boundaryOriginalMap
+    S.markerCLM_boundaryOriginalMap (S.marker_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb)
+    ((actualSlots S).stageQ 0)
+    (fun y => ((actualSlots S).stageQ 0).starProjection (σ₀.map y))
+    (fun _ => Submodule.coe_mem _) ((actualSlots S).cutoff 0)
+    (stage_marker_retained 0) ((actualSlots S).stageCloud 0)
     (fun x => (DP.stageSel 0 x).val)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 0) (stage_marker_full_BAUGD hΔ 0)
-    (stage_marker_sel_BAUGD DP 0) hsg₀
-    (stage_marker_loc_BAUGD 0 S.boundaryOriginalMap hloc₀)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀) hE hE512
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 0) (stage_marker_full hΔ 0)
+    (stage_marker_sel DP 0) hsg₀
+    (stage_marker_loc 0 S.boundaryOriginalMap hloc₀)
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀) hE hE512
     (fun q => by rw [← hadj₀]; exact hcum q)
   refine ⟨fun q m hm => ?_, fun m p hp z hz => ?_⟩
   · rw [hadj₀]
@@ -294,73 +294,73 @@ theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
   · rw [hadj₀] at hz
     exact key.2 m p hp z hz
 
-theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem markers_stage_two (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ : ℝ}
-    (σ₀ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
-    (σ₁ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 1 Kj Ξ₁ (Sg 1) cw₁)
+    (σ₀ : BoundaryStageSlot DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
+    (σ₁ : BoundaryStageSlot DP.toBoundaryAugmentedData 1 Kj Ξ₁ (Sg 1) cw₁)
     (hsg₀ : 0 < Sg 0) (hsgΞ₀ : Sg 0 ≤ Ξ₀ / 10000) (hsg₁ : 0 < Sg 1) (hsgΞ₁ : Sg 1 ≤ Ξ₁ / 10000)
     (hloc₀ : ∀ p : W.Carrier,
-      S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 0)
+      S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 0)
     (hloc₁ : ∀ p : W.Carrier,
-      (actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p) ∈
-        tsupport ((actualSlotsV2_BAUGD S).cutoff 1) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 1)
+      (actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p) ∈
+        tsupport ((actualSlots S).cutoff 1) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 1)
     {e₁ : ℝ} (he₁ : e₁ ≤ 3 * Sg 1 / 10)
-    (herr₁ : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
+    (herr₁ : ∀ p : W.Carrier, ‖(actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
       S.boundaryOriginalMap p‖ ≤ e₁ * S.rho p)
     {E : ℝ} (hE : 0 ≤ E) (hE512 : E ≤ 1 / 512)
-    (hcum : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-      ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) -
+    (hcum : ∀ p : W.Carrier, ‖(actualSlots S).adjust 1 σ₁.map
+      ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) -
         S.boundaryOriginalMap p‖ ≤ E * S.rho p) :
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
         0) ∧
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q))) = 0) ∧
-    ∀ (m : S.MarkerIdx_BAUGC) (p : W.Carrier), S.markerCutoffW_BAUGD m p = 0 →
-      ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-          ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p))),
-        |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 1 σ₁.map
+        ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q))) = 0) ∧
+    ∀ (m : S.MarkerIdx) (p : W.Carrier), S.markerCutoffW m p = 0 →
+      ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) ((actualSlots S).adjust 1 σ₁.map
+          ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p))),
+        |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := by linarith only [hΔ1]
-  let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
-  have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
+  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  have hadj (Φ : BoundaryInteriorSlots S) (st : Fin 3) (f : H → H) (y : H) :
       Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
         (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
-  have hadj₀ := hadj (actualSlotsV2_BAUGD S) 0 σ₀.map
-  have hadj₁ := hadj (actualSlotsV2_BAUGD S) 1 σ₁.map
+  have hadj₀ := hadj (actualSlots S) 0 σ₀.map
+  have hadj₁ := hadj (actualSlots S) 1 σ₁.map
   have hadj₂ (y : H) :=
-    (hadj₁ ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y)).trans
+    (hadj₁ ((actualSlots S).adjust 0 σ₀.map y)).trans
       (congrArg
-        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
-          (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
-          ((actualSlotsV2_BAUGD S).cutoff 1)) (hadj₀ y))
-  have hl₁ := stage_marker_loc_BAUGD 1 (fun p => (actualSlotsV2_BAUGD S).adjust 0 σ₀.map
+        (adjustmentMap ((actualSlots S).stageQ 1)
+          (fun z => ((actualSlots S).stageQ 1).starProjection (σ₁.map z))
+          ((actualSlots S).cutoff 1)) (hadj₀ y))
+  have hl₁ := stage_marker_loc 1 (fun p => (actualSlots S).adjust 0 σ₀.map
     (S.boundaryOriginalMap p)) hloc₁
-  have key := stage_markers_two_GAF7 (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (fun m => S.markerCLM_BAUGC m) (fun _ => norm_blockMarkerCLM_le _)
-    (fun m => S.rho (S.markerCentre_BAUGC m)) (fun m => S.rho_pos _) S.rho
-    S.markerCutoffW_BAUGD (S.markerCutoffW_nonneg_BAUGD hΔ) S.boundaryOriginalMap
-    S.markerCLM_boundaryOriginalMap_BAUGD (S.marker_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb)
-    ((actualSlotsV2_BAUGD S).stageQ 0) ((actualSlotsV2_BAUGD S).stageQ 1)
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map y))
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map y))
+  have key := stage_markers_two (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (fun m => S.markerCLM m) (fun _ => norm_blockMarkerCLM_le _)
+    (fun m => S.rho (S.markerCentre m)) (fun m => S.rho_pos _) S.rho
+    S.markerCutoffW (S.markerCutoffW_nonneg hΔ) S.boundaryOriginalMap
+    S.markerCLM_boundaryOriginalMap (S.marker_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb)
+    ((actualSlots S).stageQ 0) ((actualSlots S).stageQ 1)
+    (fun y => ((actualSlots S).stageQ 0).starProjection (σ₀.map y))
+    (fun y => ((actualSlots S).stageQ 1).starProjection (σ₁.map y))
     (fun _ => Submodule.coe_mem _) (fun _ => Submodule.coe_mem _)
-    ((actualSlotsV2_BAUGD S).cutoff 0) ((actualSlotsV2_BAUGD S).cutoff 1)
-    (stage_marker_retained_BAUGD 0) (stage_marker_retained_BAUGD 1)
-    ((actualSlotsV2_BAUGD S).stageCloud 0) ((actualSlotsV2_BAUGD S).stageCloud 1)
+    ((actualSlots S).cutoff 0) ((actualSlots S).cutoff 1)
+    (stage_marker_retained 0) (stage_marker_retained 1)
+    ((actualSlots S).stageCloud 0) ((actualSlots S).stageCloud 1)
     (fun x => (DP.stageSel 0 x).val) (fun x => (DP.stageSel 1 x).val)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 0)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 1)
-    (stage_marker_full_BAUGD hΔ 0) (stage_marker_full_BAUGD hΔ 1)
-    (stage_marker_sel_BAUGD DP 0) (stage_marker_sel_BAUGD DP 1) hsg₀ hsg₁ he₁
-    (stage_marker_loc_BAUGD 0 S.boundaryOriginalMap hloc₀)
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 0)
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 1)
+    (stage_marker_full hΔ 0) (stage_marker_full hΔ 1)
+    (stage_marker_sel DP 0) (stage_marker_sel DP 1) hsg₀ hsg₁ he₁
+    (stage_marker_loc 0 S.boundaryOriginalMap hloc₀)
     (fun q hq => hl₁ q (by rw [hadj₀]; exact hq))
     (fun q => by rw [← hadj₀]; exact herr₁ q)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁) hE hE512
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀)
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁) hE hE512
     (fun q => by rw [← hadj₂]; exact hcum q)
   refine ⟨fun q a ha => ?_, fun q a ha => ?_, fun a p hp z hz => ?_⟩
   · rw [hadj₀]
@@ -370,125 +370,125 @@ theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
   · rw [hadj₂] at hz
     exact key.2.2 a p hp z hz
 
-theorem adjust_three_eq_BAUGD {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}
-    {D : BoundaryAugmentedData S (actualSlotsV2_BAUGD S)}
-    (σ₀ : BoundaryStageSlot_BIF D 0 Kj Ξ₀ (Sg 0) cw₀)
-    (σ₁ : BoundaryStageSlot_BIF D 1 Kj Ξ₁ (Sg 1) cw₁)
-    (σ₂ : BoundaryStageSlot_BIF D 2 Kj Ξ₂ (Sg 2) cw₂)
-    (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    (actualSlotsV2_BAUGD S).adjust 2 σ₂.map ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y)) =
-      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 2)
-        (fun z => ((actualSlotsV2_BAUGD S).stageQ 2).starProjection (σ₂.map z))
-        ((actualSlotsV2_BAUGD S).cutoff 2)
-        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
-          (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
-          ((actualSlotsV2_BAUGD S).cutoff 1)
-          (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 0)
-            (fun z => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map z))
-            ((actualSlotsV2_BAUGD S).cutoff 0) y)) :=
+theorem adjust_three_eq {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}
+    {D : BoundaryAugmentedData S (actualSlots S)}
+    (σ₀ : BoundaryStageSlot D 0 Kj Ξ₀ (Sg 0) cw₀)
+    (σ₁ : BoundaryStageSlot D 1 Kj Ξ₁ (Sg 1) cw₁)
+    (σ₂ : BoundaryStageSlot D 2 Kj Ξ₂ (Sg 2) cw₂)
+    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (actualSlots S).adjust 2 σ₂.map ((actualSlots S).adjust 1 σ₁.map
+        ((actualSlots S).adjust 0 σ₀.map y)) =
+      adjustmentMap ((actualSlots S).stageQ 2)
+        (fun z => ((actualSlots S).stageQ 2).starProjection (σ₂.map z))
+        ((actualSlots S).cutoff 2)
+        (adjustmentMap ((actualSlots S).stageQ 1)
+          (fun z => ((actualSlots S).stageQ 1).starProjection (σ₁.map z))
+          ((actualSlots S).cutoff 1)
+          (adjustmentMap ((actualSlots S).stageQ 0)
+            (fun z => ((actualSlots S).stageQ 0).starProjection (σ₀.map z))
+            ((actualSlots S).cutoff 0) y)) :=
   rfl
 
-theorem markers_stage_three_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem markers_stage_three (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
     (hb : 0 < b) {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}
-    (σ₀ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
-    (σ₁ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 1 Kj Ξ₁ (Sg 1) cw₁)
-    (σ₂ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData 2 Kj Ξ₂ (Sg 2) cw₂)
+    (σ₀ : BoundaryStageSlot DP.toBoundaryAugmentedData 0 Kj Ξ₀ (Sg 0) cw₀)
+    (σ₁ : BoundaryStageSlot DP.toBoundaryAugmentedData 1 Kj Ξ₁ (Sg 1) cw₁)
+    (σ₂ : BoundaryStageSlot DP.toBoundaryAugmentedData 2 Kj Ξ₂ (Sg 2) cw₂)
     (hsg₀ : 0 < Sg 0) (hsgΞ₀ : Sg 0 ≤ Ξ₀ / 10000) (hsg₁ : 0 < Sg 1) (hsgΞ₁ : Sg 1 ≤ Ξ₁ / 10000)
     (hsg₂ : 0 < Sg 2) (hsgΞ₂ : Sg 2 ≤ Ξ₂ / 10000)
     (hloc₀ : ∀ p : W.Carrier,
-      S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 0)
+      S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 0)
     (hloc₁ : ∀ p : W.Carrier,
-      (actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p) ∈
-        tsupport ((actualSlotsV2_BAUGD S).cutoff 1) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 1)
+      (actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p) ∈
+        tsupport ((actualSlots S).cutoff 1) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 1)
     (hloc₂ : ∀ p : W.Carrier,
-      (actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-          ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) ∈
-        tsupport ((actualSlotsV2_BAUGD S).cutoff 2) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore 2)
+      (actualSlots S).adjust 1 σ₁.map
+          ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) ∈
+        tsupport ((actualSlots S).cutoff 2) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore 2)
     {e₁ e₂ : ℝ} (he₁ : e₁ ≤ 3 * Sg 1 / 10) (he₂ : e₂ ≤ 3 * Sg 2 / 10)
-    (herr₁ : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
+    (herr₁ : ∀ p : W.Carrier, ‖(actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p) -
       S.boundaryOriginalMap p‖ ≤ e₁ * S.rho p)
-    (herr₂ : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-      ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) -
+    (herr₂ : ∀ p : W.Carrier, ‖(actualSlots S).adjust 1 σ₁.map
+      ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)) -
         S.boundaryOriginalMap p‖ ≤ e₂ * S.rho p)
     {E : ℝ} (hE : 0 ≤ E) (hE512 : E ≤ 1 / 512)
-    (hcum : ∀ p : W.Carrier, ‖(actualSlotsV2_BAUGD S).adjust 2 σ₂.map
-      ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p))) -
+    (hcum : ∀ p : W.Carrier, ‖(actualSlots S).adjust 2 σ₂.map
+      ((actualSlots S).adjust 1 σ₁.map
+        ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p))) -
         S.boundaryOriginalMap p‖ ≤ E * S.rho p) :
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) =
         0) ∧
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q))) = 0) ∧
-    (∀ (q : W.Carrier) (m : S.MarkerIdx_BAUGC), S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
-      S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).adjust 2 σ₂.map
-        ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-          ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q)))) = 0) ∧
-    ∀ (m : S.MarkerIdx_BAUGC) (p : W.Carrier), S.markerCutoffW_BAUGD m p = 0 →
-      ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) ((actualSlotsV2_BAUGD S).adjust 2 σ₂.map
-          ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-            ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)))),
-        |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 1 σ₁.map
+        ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q))) = 0) ∧
+    (∀ (q : W.Carrier) (m : S.MarkerIdx), S.rho (S.markerCentre m) < S.rho q / 16 →
+      S.markerCLM m ((actualSlots S).adjust 2 σ₂.map
+        ((actualSlots S).adjust 1 σ₁.map
+          ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap q)))) = 0) ∧
+    ∀ (m : S.MarkerIdx) (p : W.Carrier), S.markerCutoffW m p = 0 →
+      ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) ((actualSlots S).adjust 2 σ₂.map
+          ((actualSlots S).adjust 1 σ₁.map
+            ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)))),
+        |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
-  let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
-  have hall : ∀ st : Fin 3, ((actualSlotsV2_BAUGD S).stageQ st).HasOrthogonalProjection :=
+  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  have hall : ∀ st : Fin 3, ((actualSlots S).stageQ st).HasOrthogonalProjection :=
     fun st => inferInstance
-  haveI hQ₀ : ((actualSlotsV2_BAUGD S).stageQ 0).HasOrthogonalProjection := hall 0
-  haveI hQ₁ : ((actualSlotsV2_BAUGD S).stageQ 1).HasOrthogonalProjection := hall 1
-  haveI hQ₂ : ((actualSlotsV2_BAUGD S).stageQ 2).HasOrthogonalProjection := hall 2
-  have hadj₀ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 0 σ₀.map y =
-      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 0)
-        (fun z => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map z))
-        ((actualSlotsV2_BAUGD S).cutoff 0) y := fun y => rfl
-  have hadj₁ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 1 σ₁.map y =
-      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
-        (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
-        ((actualSlotsV2_BAUGD S).cutoff 1) y := fun y => rfl
-  have hadj₂ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y) =
-      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
-        (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
-        ((actualSlotsV2_BAUGD S).cutoff 1)
-        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 0)
-          (fun z => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map z))
-          ((actualSlotsV2_BAUGD S).cutoff 0) y) := fun y => (hadj₁ _).trans (congrArg _ (hadj₀ y))
-  have hl₁ := stage_marker_loc_BAUGD 1 (fun p => (actualSlotsV2_BAUGD S).adjust 0 σ₀.map
+  haveI hQ₀ : ((actualSlots S).stageQ 0).HasOrthogonalProjection := hall 0
+  haveI hQ₁ : ((actualSlots S).stageQ 1).HasOrthogonalProjection := hall 1
+  haveI hQ₂ : ((actualSlots S).stageQ 2).HasOrthogonalProjection := hall 2
+  have hadj₀ : ∀ y : H, (actualSlots S).adjust 0 σ₀.map y =
+      adjustmentMap ((actualSlots S).stageQ 0)
+        (fun z => ((actualSlots S).stageQ 0).starProjection (σ₀.map z))
+        ((actualSlots S).cutoff 0) y := fun y => rfl
+  have hadj₁ : ∀ y : H, (actualSlots S).adjust 1 σ₁.map y =
+      adjustmentMap ((actualSlots S).stageQ 1)
+        (fun z => ((actualSlots S).stageQ 1).starProjection (σ₁.map z))
+        ((actualSlots S).cutoff 1) y := fun y => rfl
+  have hadj₂ : ∀ y : H, (actualSlots S).adjust 1 σ₁.map
+        ((actualSlots S).adjust 0 σ₀.map y) =
+      adjustmentMap ((actualSlots S).stageQ 1)
+        (fun z => ((actualSlots S).stageQ 1).starProjection (σ₁.map z))
+        ((actualSlots S).cutoff 1)
+        (adjustmentMap ((actualSlots S).stageQ 0)
+          (fun z => ((actualSlots S).stageQ 0).starProjection (σ₀.map z))
+          ((actualSlots S).cutoff 0) y) := fun y => (hadj₁ _).trans (congrArg _ (hadj₀ y))
+  have hl₁ := stage_marker_loc 1 (fun p => (actualSlots S).adjust 0 σ₀.map
     (S.boundaryOriginalMap p)) hloc₁
-  have hl₂ := stage_marker_loc_BAUGD 2 (fun p => (actualSlotsV2_BAUGD S).adjust 1 σ₁.map
-    ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p))) hloc₂
-  have key := stage_markers_three_GAF7
-    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (fun m => S.markerCLM_BAUGC m) (fun _ => norm_blockMarkerCLM_le _)
-    (fun m => S.rho (S.markerCentre_BAUGC m)) (fun m => S.rho_pos _) S.rho
-    S.markerCutoffW_BAUGD (S.markerCutoffW_nonneg_BAUGD hΔ) S.boundaryOriginalMap
-    S.markerCLM_boundaryOriginalMap_BAUGD (S.marker_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb)
-    ((actualSlotsV2_BAUGD S).stageQ 0) ((actualSlotsV2_BAUGD S).stageQ 1)
-    ((actualSlotsV2_BAUGD S).stageQ 2)
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map y))
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map y))
-    (fun y => ((actualSlotsV2_BAUGD S).stageQ 2).starProjection (σ₂.map y))
+  have hl₂ := stage_marker_loc 2 (fun p => (actualSlots S).adjust 1 σ₁.map
+    ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p))) hloc₂
+  have key := stage_markers_three
+    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (fun m => S.markerCLM m) (fun _ => norm_blockMarkerCLM_le _)
+    (fun m => S.rho (S.markerCentre m)) (fun m => S.rho_pos _) S.rho
+    S.markerCutoffW (S.markerCutoffW_nonneg hΔ) S.boundaryOriginalMap
+    S.markerCLM_boundaryOriginalMap (S.marker_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb)
+    ((actualSlots S).stageQ 0) ((actualSlots S).stageQ 1)
+    ((actualSlots S).stageQ 2)
+    (fun y => ((actualSlots S).stageQ 0).starProjection (σ₀.map y))
+    (fun y => ((actualSlots S).stageQ 1).starProjection (σ₁.map y))
+    (fun y => ((actualSlots S).stageQ 2).starProjection (σ₂.map y))
     (fun _ => Submodule.coe_mem _) (fun _ => Submodule.coe_mem _) (fun _ => Submodule.coe_mem _)
-    ((actualSlotsV2_BAUGD S).cutoff 0) ((actualSlotsV2_BAUGD S).cutoff 1)
-    ((actualSlotsV2_BAUGD S).cutoff 2)
-    (stage_marker_retained_BAUGD 0) (stage_marker_retained_BAUGD 1)
-    (stage_marker_retained_BAUGD 2)
-    ((actualSlotsV2_BAUGD S).stageCloud 0) ((actualSlotsV2_BAUGD S).stageCloud 1)
-    ((actualSlotsV2_BAUGD S).stageCloud 2)
+    ((actualSlots S).cutoff 0) ((actualSlots S).cutoff 1)
+    ((actualSlots S).cutoff 2)
+    (stage_marker_retained 0) (stage_marker_retained 1)
+    (stage_marker_retained 2)
+    ((actualSlots S).stageCloud 0) ((actualSlots S).stageCloud 1)
+    ((actualSlots S).stageCloud 2)
     (fun x => (DP.stageSel 0 x).val) (fun x => (DP.stageSel 1 x).val)
     (fun x => (DP.stageSel 2 x).val)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 0)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 1)
-    (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 2)
-    (stage_marker_full_BAUGD hΔ 0) (stage_marker_full_BAUGD hΔ 1) (stage_marker_full_BAUGD hΔ 2)
-    (stage_marker_sel_BAUGD DP 0) (stage_marker_sel_BAUGD DP 1) (stage_marker_sel_BAUGD DP 2)
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 0)
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 1)
+    (stage_marker_support hΛ hΔ1 hΛΔ hV hβ1 hb 2)
+    (stage_marker_full hΔ 0) (stage_marker_full hΔ 1) (stage_marker_full hΔ 2)
+    (stage_marker_sel DP 0) (stage_marker_sel DP 1) (stage_marker_sel DP 2)
     hsg₀ hsg₁ hsg₂ he₁ he₂
-    (stage_marker_loc_BAUGD 0 S.boundaryOriginalMap hloc₀)
+    (stage_marker_loc 0 S.boundaryOriginalMap hloc₀)
     (fun q hq => hl₁ q (by
       rw [hadj₀]
       exact hq))
@@ -501,14 +501,14 @@ theorem markers_stage_three_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV
     (fun q => by
       rw [← hadj₂]
       exact herr₂ q)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₂ hsg₂ hsgΞ₂) hE hE512
-    (fun q => by rw [← adjust_three_eq_BAUGD σ₀ σ₁ σ₂]; exact hcum q)
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀)
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁)
+    (stage_marker_near DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₂ hsg₂ hsgΞ₂) hE hE512
+    (fun q => by rw [← adjust_three_eq σ₀ σ₁ σ₂]; exact hcum q)
   exact ⟨fun q a ha => by rw [hadj₀]; exact key.1 q a ha,
     fun q a ha => by rw [hadj₂]; exact key.2.1 q a ha,
-    fun q a ha => by rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂]; exact key.2.2.1 q a ha,
-    fun a p hp z hz => by rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂] at hz; exact key.2.2.2 a p hp z hz⟩
+    fun q a ha => by rw [adjust_three_eq σ₀ σ₁ σ₂]; exact key.2.2.1 q a ha,
+    fun a p hp z hz => by rw [adjust_three_eq σ₀ σ₁ σ₂] at hz; exact key.2.2.2 a p hp z hz⟩
 
 end Near
 

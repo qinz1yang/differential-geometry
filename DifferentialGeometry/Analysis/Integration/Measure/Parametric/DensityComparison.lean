@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.LinearAlgebra.Matrix.LoewnerDeterminant
+import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 
 set_option autoImplicit false
 

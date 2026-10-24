@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomySepRhoP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceGuardedCoreP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Integration.ENNRealBounds
 
 set_option autoImplicit false
 
@@ -19,27 +21,27 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem pa_q_ge_P6HK {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
+theorem pa_q_ge {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
     Rn ≤ max (Cg * Rn) X / Cg := by
   rw [le_div_iff₀ hCg, mul_comm]
   exact le_max_left _ _
 
-theorem pa_CgL_P6HK {Cg Rn X : ℝ} (hCg : 0 < Cg) : Cg * Rn ≤ Cg * (max (Cg * Rn) X / Cg) := by
+theorem pa_CgL {Cg Rn X : ℝ} (hCg : 0 < Cg) : Cg * Rn ≤ Cg * (max (Cg * Rn) X / Cg) := by
   rw [mul_div_cancel₀ _ hCg.ne']
   exact le_max_left _ _
 
-theorem pa_xv_P6HK {Cg Rn X : ℝ} (hCg : 0 < Cg) : X ≤ Cg * (max (Cg * Rn) X / Cg) := by
+theorem pa_xv {Cg Rn X : ℝ} (hCg : 0 < Cg) : X ≤ Cg * (max (Cg * Rn) X / Cg) := by
   rw [mul_div_cancel₀ _ hCg.ne']
   exact le_max_right _ _
 
-theorem pa_window_P6HK {Cg M v τ cs : ℝ} (hCg : 0 < Cg) (hM : 0 < M) (hg : (v - τ) * M ≤ cs) :
+theorem pa_window {Cg M v τ cs : ℝ} (hCg : 0 < Cg) (hM : 0 < M) (hg : (v - τ) * M ≤ cs) :
     v - cs / Cg / (M / Cg) ≤ τ := by
   have e : cs / Cg / (M / Cg) = cs / M := by field_simp
   rw [e]
   have h : v - τ ≤ cs / M := by rw [le_div_iff₀ hM]; exact hg
   linarith only [h]
 
-theorem pa_lower_P6HK {Rn q β σ σ₁ v X : ℝ} (hRn : 0 < Rn) (hq : Rn ≤ q) (hβ0 : 0 ≤ β)
+theorem pa_lower {Rn q β σ σ₁ v X : ℝ} (hRn : 0 < Rn) (hq : Rn ≤ q) (hβ0 : 0 ≤ β)
     (hβ1 : β ≤ 1) (hv : σ + σ₁ / Rn ≤ v) (hX : 0 ≤ X) :
     σ - (X - σ₁ + 1) / Rn ≤ v - β / q := by
   have h1 : β / q ≤ β / Rn := div_le_div_of_nonneg_left hβ0 hRn hq
@@ -48,32 +50,30 @@ theorem pa_lower_P6HK {Rn q β σ σ₁ v X : ℝ} (hRn : 0 < Rn) (hq : Rn ≤ q
   have h4 : 0 ≤ X / Rn := div_nonneg hX hRn.le
   linarith only [h1, h2, h3, h4, hv]
 
-theorem pa_L_P6HK {Rn L σ X σ₁ : ℝ} (hRn : 0 < Rn) (hL : X - σ₁ + 1 ≤ L)
+theorem pa_L {Rn L σ X σ₁ : ℝ} (hRn : 0 < Rn) (hL : X - σ₁ + 1 ≤ L)
     (hL1 : 1 ≤ X - σ₁ + 1) : σ - L ^ 2 / Rn ≤ σ - (X - σ₁ + 1) / Rn := by
   have e : X - σ₁ + 1 ≤ L ^ 2 := by nlinarith only [hL, hL1]
   have h := div_le_div_of_nonneg_right e hRn.le
   linarith only [h]
 
-theorem pa_bud_P6HK {Ct Cg : ℝ} (_hCt : 0 ≤ Ct) (hCg : 0 < Cg) :
+theorem pa_bud {Ct Cg : ℝ} (_hCt : 0 ≤ Ct) (hCg : 0 < Cg) :
     Ct * Cg * (1 / (2 * max Ct 1) / Cg) ≤ 1 / 2 := by
   have hm : 0 < max Ct 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have e : Ct * Cg * (1 / (2 * max Ct 1) / Cg) = Ct / (2 * max Ct 1) := by field_simp
   rw [e, div_le_div_iff₀ (by positivity) (by norm_num)]
   linarith only [le_max_left Ct 1]
 
-theorem budget_mono_P6HK {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
+theorem budget_mono {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
     (hx : x ≤ e + ENNReal.ofReal (a / s)) (hs : 0 ≤ s) : x ≤ e + ENNReal.ofReal (c / s) :=
   hx.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hac hs)))
 
-theorem budget_add_P6HK {x y e : ℝ≥0∞} {a b c s : ℝ} (hs : 0 ≤ s) (ha : 0 ≤ a / s)
+theorem budget_add {x y e : ℝ≥0∞} {a b c s : ℝ} (hs : 0 ≤ s) (ha : 0 ≤ a / s)
     (hb : 0 ≤ b / s) (habc : a + b ≤ c) (hx : x ≤ e + ENNReal.ofReal (a / s))
     (hy : y ≤ ENNReal.ofReal (b / s)) : x + y ≤ e + ENNReal.ofReal (c / s) := by
-  calc x + y ≤ e + ENNReal.ofReal (a / s) + ENNReal.ofReal (b / s) := add_le_add hx hy
-    _ = e + ENNReal.ofReal (a / s + b / s) := by rw [add_assoc, ENNReal.ofReal_add ha hb]
-    _ ≤ e + ENNReal.ofReal (c / s) := add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-      (by rw [← add_div]; exact div_le_div_of_nonneg_right habc hs))
+  exact DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le
+    hs ha hb habc hx hy
 
-theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -227,7 +227,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
                 (Btr.point i.castSucc hf hij.le) ^ 2) := by
   let stageReg : (H : ObservedHistory.{u}) → (k : Fin (H.eventCount + 1)) →
       IsManifold ThreeModel 1 (H.stage k).Carrier := fun H k => inferInstance
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records_P6SB2.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
   obtain ⟨κs, hκdef⟩ : ∃ κs : ℝ, κs = min (min (rX / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -280,13 +280,13 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     linarith only [hdiv, hvσ2]
   have hwinB : ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
-    obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
+    obtain ⟨e1, e2⟩ := window hRn hRw hvσ1 hτ le_rfl hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
       linarith only [le_max_right B 0]
-    obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
+    obtain ⟨e1, e2⟩ := window (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hCg0 : 0 < Cg := lt_of_lt_of_le one_pos hCg
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -315,7 +315,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud_P6HK (Ctime'.coe_nonneg) hCg0
+  have hbudP := pa_bud (Ctime'.coe_nonneg) hCg0
   have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
       ((seedTrace n).point j'.castSucc h1 h2) w ≤
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
@@ -325,7 +325,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     have e1 := le_max_right Rad 0
     have e2 := Real.sqrt_nonneg MC
     have e3 : L n / 4 + Dd ≤ L n / 2 := by linarith only [hLbig, hρg0, e1, hMC1, e2]
-    budget_mono_P6HK e3 hwseed hsR.le
+    budget_mono e3 hwseed hsR.le
   have hrrx : Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w) ≤
       max Rad 0 / Real.sqrt (R n) :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
@@ -342,11 +342,11 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     intro x τ hg
     have hMpos : 0 < max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) :=
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
-    have hlow := pa_lower_P6HK (σ := (σ n : ℝ)) hRn (pa_q_ge_P6HK
+    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (pa_q_ge
       (X := ((Kh n).event j').incoming.flow.scalar v x) hCg0 hRn) hβ0 hβ1 hvσ1
       (le_max_right B 0)
     have hX1 : 1 ≤ max B 0 - σ₁ + 1 := hX1
-    exact ⟨hwn.trans hlow, (pa_L_P6HK hRn hLX hX1).trans hlow, pa_window_P6HK hCg0 hMpos hg⟩
+    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, pa_window hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
       (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)), ∀ τ : ℝ,
       (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) ≤
@@ -371,32 +371,32 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       linarith only [hLbig, hρg0, hDd, e1, hMC1, e2]
     have e5 : 0 ≤ L n / 4 + Dd := by linarith only [hL0, hDd]
     have e4 : 0 ≤ (L n / 4 + Dd) / Real.sqrt (R n) := div_nonneg e5 hsR.le
-    have hxG := budget_add_P6HK hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
-    exact ObservedHistory.windowSeed_pointAnchor_C11WB hC2 (Kh n) (haT n) (hsT n) (has n)
+    have hxG := budget_add hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
+    exact Topology.ObservedHistory.windowSeed_pointAnchor hC2 (Kh n) (haT n) (hsT n) (has n)
       (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) j' h1 h2 hv2
-      (pa_q_ge_P6HK hCg0 hRn) hCg0 (pa_CgL_P6HK hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
-      hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv_P6HK hCg0) τ hwτ hτv
+      (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
+      hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv hCg0) τ hwτ hτv
       hτ1
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x hx hRx
-    exact (Kh n).witness_of_hgood_slab_Cg_P6LS3 (haT n) (hsT n) (has n) (seedTrace n) (y n) (R n)
+    exact (Kh n).witness_of_hgood_slab_Cg (haT n) (hsT n) (has n) (seedTrace n) (y n) (R n)
       (L n) (hgood n) j' v hv1 hv2 hwin0.1 hvσ hwin0.2 h1 h2 x
-      (seed_triangle_P6L3 (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed2 hx) hRx.le
+      (seed_triangle (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed2 hx) hRx.le
   · intro x hx v' hv' hBv' hRx hg ξ
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (Kh n).gradient_of_hgood_slab_Cg_P6LS3 hC2 (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).gradient_of_hgood_slab_Cg hC2 (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le ξ
   · intro τ _ hτv hτ1 hτ2 z hz hg
     obtain ⟨-, hσL, hwτ⟩ := hwlow z τ hg
-    exact regionalKappa_of_closure_P6L3 (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
+    exact regionalKappa_of_closure (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
       hκn hdσ j' {x | x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)) ∧
         (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) ≤
           1 / (2 * max (Ctime' : ℝ) 1)} τ v ((hroom n).trans (hσL.trans hwτ))
       (hvσ.trans (hsT n)) h1 h2
       (fun τ' haτ hτv' hτ1' _ x hx => hcl' x hx.1 τ'
-        (cstar_guard_mono_P6HK (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
+        (cstar_guard_mono (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
@@ -405,7 +405,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    obtain ⟨e1, -⟩ := window_P6L3 hRn hRw hvσ1 hBv' le_rfl hX1 hLX
+    obtain ⟨e1, -⟩ := window hRn hRw hvσ1 hBv' le_rfl hX1 hLX
     have hT₀v' : T₀ n ≤ v' := hT₀n.trans e1
     have hsj : i.succ ≤ j'.castSucc := Fin.le_def.mpr (by
       have := Fin.lt_def.mp hij
@@ -455,8 +455,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       fun e he y' t' ht hR' => hslabK n e he y' t' ht ((le_max_right _ _).trans_lt hR')
     by_cases hA : max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le)
-    ·
-      exact hslabQ i (Fin.castSucc_lt_last i) _ v' hv' hA
+    · exact hslabQ i (Fin.castSucc_lt_last i) _ v' hv' hA
     push Not at hA
     let vJ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, h0v, hvσ.trans (σ n).2.2⟩
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
@@ -467,7 +466,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
     have hvIJ : vI ≤ vJ := hv'v.le
     have hvIa : aSeed n ≤ vI := ha
     have hactJ : (K n).toHistory.activeStage vJ = j'.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab_P6L3 j' vJ hv1.le hv2
+      (K n).toHistory.activeStage_eq_of_slab j' vJ hv1.le hv2
     have hik : i.val < ((K n).prefixAt j'.castSucc).eventCount := by
       have := Fin.lt_def.mp hij
       simp only [Fin.val_castSucc] at this
@@ -479,11 +478,10 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       omega
     let fp : Fin (((K n).prefixAt j'.castSucc).eventCount + 1) := ⟨first.val, hfi⟩
     have hfp : fp ≤ ip.castSucc := Fin.le_def.mpr (Fin.le_def.mp hf)
-    let Btrp := (K n).prefixTraceOfHistory_P6SD j'.castSucc (first := fp) Btr
+    let Btrp := (K n).prefixTraceOfHistory j'.castSucc (first := fp) Btr
     by_cases hB : 2 * max ((n : ℝ) + 1) (Q n) <
         ((K n).toHistory.event j').incoming.flow.scalar v z
-    ·
-      exfalso
+    · exfalso
       have hRz : (v - v') * ((K n).toHistory.event j').incoming.flow.scalar v z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
         (mul_le_mul_of_nonneg_left (le_max_right _ _) htv0).trans hg
@@ -496,7 +494,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
             = (Ctime' : ℝ) * ((v - v') *
               ((K n).toHistory.event j').incoming.flow.scalar v z) := by ring
           _ ≤ 1 / 2 := h1'.trans hCc
-      have hgt := (K n).scalar_gt_of_slabs_prefix_P6SB2 hQ0 hslabQ j' vJ hactJ ip fp hfp z Btrp vI
+      have hgt := (K n).scalar_gt_of_slabs_prefix hQ0 hslabQ j' vJ hactJ ip fp hfp z Btrp vI
         hv'.1 hv'.2 hvIJ hB htime
       exact absurd hgt (not_lt.mpr hA)
     push Not at hB
@@ -565,9 +563,9 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
               ((K n).toHistory.activeStage_mono (has n))
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) := by
-      have hs := point_heq_of_eq_P6M2 (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
+      have hs := point_heq_of_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
-      exact (edist_stage_eq_P6L2 j' hactJ v _ w' _ w hs hww).trans_le hwseed2
+      exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed2
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=
       div_nonneg (div_nonneg hL0 (by norm_num)) (Real.sqrt_nonneg _)
     have hbud : riemannianEDistOf
@@ -585,24 +583,24 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
       congr 2
       ring
     have hdw := ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hdfin n, ENNReal.ofReal_ne_top⟩) hwJ
-    obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP (Qb := Qb) (R := R n)
+    obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (Qb := Qb) (R := R n)
       (Rad := max Rad 0) (L := L n / 2) hrX hρ hc0 hQb1 hR1 hκdef (by linarith only [hLρ])
       (by linarith only [hLc])
     have hTeq : Tt / R n = 1 / (2 * max (Ctime' : ℝ) 1) / Qb / R n := by rw [hTdef]
     rw [← hTeq] at hnum
-    have hstay := stay_cstar_prefix_sepRho_P6SB2 hC2 hCg (K n) j' hv1 hv2 (σ := vJ) rfl (haT n)
+    have hstay := stay_cstar_prefix_sepRho hC2 hCg (K n) j' hv1 hv2 (σ := vJ) rfl (haT n)
       (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) hvJT hvJa w' w hww (L n / 2) hRn
       (fun v'' hav'' hvs'' hw'' z'' hd'' hR'' => hgood n v'' hav'' (hvs''.trans hvJσ)
         (hwinJ _ hw'') z'' (hd''.trans hbud) hR'')
       ip fp hfp z hz' Btrp vI hv'.1 hv'.2 hvIa hvIJ haL hRa' hQbdef hTdef hg hℓ hKℓ hℓr hKr hKC
       hℓρ hρL ((hT₀X n).trans ha) (hOldX n) (recordsK n) hT₀v' (hcanK n)
       (hacc1.trans (min_le_right _ _)) hDm' hncK hscale' (by linarith only [hL0]) hdw hnum
-    exact ObservedHistory.slabDeriv_prefix_of_hgood_stay_P6SP (K n) j'.castSucc (haT n) (hsT n)
+    exact Topology.ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) j'.castSucc (haT n) (hsT n)
       (has n) (seedTrace n) (y n) (R n) (L n) (hgood n) ip
       (Btrp.point ip.castSucc hfp (Fin.le_last _)) vI hvIa (hvIJ.trans hvJσ) hv'.1 hv'.2 hLτ
       (fun x hx => (hstay x hx).trans hbud) hRx
 
-theorem ObservedHistory.hbcadC_of_guarded_P6HK
+theorem ObservedHistory.scalar_le_of_traced_pair
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -736,11 +734,11 @@ theorem ObservedHistory.hbcadC_of_guarded_P6HK
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.has_spatial_canonical_time_control_of_guarded_window (Ctime' := Ctime') (Cg := Cg) hC2
     Kh Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
     hKh hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock aP haP hpin hRa T₀X
     hT₀X hOldX hdfin
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK hεle hκ hphi hCg htj recordsF hHI
+  exact Topology.ObservedHistory.scalar_comparison_at_distance_event_slab hεle hκ hphi hCg htj recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 

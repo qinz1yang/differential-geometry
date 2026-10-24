@@ -28,9 +28,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 private theorem subsingleton_split_inter_triangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦') :
     (section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' s.1).Subsingleton := by
-  by_cases hes : Section34Incident e.1 s.1
+  by_cases hes : Incident e.1 s.1
   · obtain ⟨p, hp⟩ := exists_singleton_section34GraphSplitCell_inter_residualTriangle
       hsub hmap s e hes
     rw [hp]
@@ -41,7 +41,7 @@ private theorem subsingleton_split_inter_triangle
 
 private theorem subsingleton_split_inter_distinct_tetrahedra
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦') (hst : s ≠ t) :
+    (s t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦') (hst : s ≠ t) :
     (section34GraphSplitCell 𝒦 𝒦' e ∩
       (section34GraphResidualCell 𝒦 𝒦' s.1 ∩
         section34GraphResidualCell 𝒦 𝒦' t.1)).Subsingleton := by
@@ -71,15 +71,15 @@ theorem section34GraphCutFamily_subset_strict_on_arcs
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map) :
     let src := section34GraphCutFamily 𝒦 𝒦'
     (∀ a l, src (.faceArc a) ⊆ src l →
-      (.faceArc a : Section34CutLabelOf 𝒦 𝒦') = l ∨ 1 < section34Dim l) ∧
+      (.faceArc a : CutLabelOf 𝒦 𝒦') = l ∨ 1 < section34Dim l) ∧
     ∀ i l, src (.edgeArc i) ⊆ src l →
-      (.edgeArc i : Section34CutLabelOf 𝒦 𝒦') = l ∨ 1 < section34Dim l := by
+      (.edgeArc i : CutLabelOf 𝒦 𝒦') = l ∨ 1 < section34Dim l := by
   classical
   let C := section34GraphVertexCell 𝒦 𝒦'
   let E := section34GraphSplitCell 𝒦 𝒦'
   let R := section34GraphResidualCell 𝒦 𝒦'
-  let A := fun a : Section34ArcIndex 𝒦 𝒦' => C a.1.2 ∩ R a.1.1.1
-  let I := fun i : Section34EdgeArcIndex 𝒦 𝒦' => R i.1.1.1 ∩ E i.1.2
+  let A := fun a : ArcIndex 𝒦 𝒦' => C a.1.2 ∩ R a.1.1.1
+  let I := fun i : EdgeArcIndex 𝒦 𝒦' => R i.1.1.1 ∩ E i.1.2
   have hA : ∀ a, (A a).Nontrivial := by
     intro a
     obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphVertexCell_inter_residualTriangle
@@ -94,7 +94,7 @@ theorem section34GraphCutFamily_subset_strict_on_arcs
     intro a e h
     exact (hA a).not_subsingleton ((subsingleton_split_inter_triangle hsub hmap a.1.1 e).anti
       (subset_inter h inter_subset_right))
-  have hIR : ∀ i (s : Section34SimplexIndex 𝒦 3), ¬ I i ⊆ R s.1 := by
+  have hIR : ∀ i (s : SimplexIndex 𝒦 3), ¬ I i ⊆ R s.1 := by
     intro i s h
     exact (hI i).not_subsingleton ((subsingleton_split_inter_triangle hsub hmap s i.1.2).anti
       (subset_inter inter_subset_right h))
@@ -127,14 +127,14 @@ theorem section34GraphCutFamily_subset_strict_on_arcs
   constructor
   · intro a l h
     cases l with
-    | faceArc b => exact Or.inl (congrArg Section34Label.faceArc (hAA a b h))
+    | faceArc b => exact Or.inl (congrArg Label.faceArc (hAA a b h))
     | edgeArc i => exact (hAE a i.1.2 (h.trans inter_subset_right)).elim
     | markedPoint p => exact (hAE a p.1.2 (h.trans inter_subset_left)).elim
     | _ => exact Or.inr (by simp only [section34Dim]; omega)
   · intro i l h
     cases l with
     | faceArc a => exact (hIR i a.1.1 (h.trans inter_subset_right)).elim
-    | edgeArc j => exact Or.inl (congrArg Section34Label.edgeArc (hII i j h))
+    | edgeArc j => exact Or.inl (congrArg Label.edgeArc (hII i j h))
     | markedPoint p => exact (hIR i p.1.1 (h.trans inter_subset_right)).elim
     | _ => exact Or.inr (by simp only [section34Dim]; omega)
 

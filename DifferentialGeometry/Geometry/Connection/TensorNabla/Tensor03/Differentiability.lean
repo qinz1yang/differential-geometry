@@ -29,8 +29,8 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Bundle.Frame
+import DifferentialGeometry.Geometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Frame
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor

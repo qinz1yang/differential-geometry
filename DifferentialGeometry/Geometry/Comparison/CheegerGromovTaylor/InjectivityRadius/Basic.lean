@@ -371,7 +371,7 @@ private theorem flatLoop_ge_cheeger_gromov_taylor_on
         IsLocalHomeomorphOn
           (intrinsicFramedExp (I := I) g hEnorm p) U :=
       hloc.isLocalHomeomorphOn.mono
-        (Metric.ball_subset_ball has.le)
+        (_root_.Metric.ball_subset_ball has.le)
     have hcount :
         ∀ y ∈ S, (N : ENat) ≤
           {w : E | w ∈ U ∧

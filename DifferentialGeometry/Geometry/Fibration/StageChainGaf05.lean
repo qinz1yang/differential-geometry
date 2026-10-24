@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
 
 open Classical in
-theorem marker_stageQ_G47 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem marker_stageQ (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3} {t : CGPTag L Z}
     (ht : t ∈ gafStageTags L Z st) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) t ((gafStageQ L Z st).starProjection y) =
@@ -41,11 +41,11 @@ theorem marker_stageQ_G47 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs 
 
 namespace Gaf02Chain
 
-theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem first_plateau {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0)) (x₀ : X) (hsel : C.sel 0 = A.rsel x₀)
+    (A : FirstStagePlanes P (Γ 0) (S 0) (eg 0)) (x₀ : X) (hsel : C.sel 0 = A.rsel x₀)
     (hplane : C.plane 0 = A.plane) (hSΞ : S 0 ≤ Ξ 0 / 10000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -78,17 +78,17 @@ theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
     have h6 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 :=
       hη.le.trans (by norm_num)
     exact h6
-  have hslot := (C.gaf04_first_G47 A x₀ hsel hplane hSΞ i hpi h7).2
+  have hslot := (C.marker_eq_on_tube_circle A x₀ hsel hplane hSΞ i hpi h7).2
   have hv := hslot _ hxb'
   have hJQ : ∀ y, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) ((gafStageQ P.toLocalChartFamily P.zero
             0).starProjection y) = blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero
                 => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) y :=
-    marker_stageQ_G47 P.toLocalChartFamily P.zero (Finset.mem_univ _)
+    marker_stageQ P.toLocalChartFamily P.zero (Finset.mem_univ _)
   have h1 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) (C.g₁ p) = ρ i.1 :=
-    adjustmentMap_apply_eq_GAF2 (gafStageQ P.toLocalChartFamily P.zero 0)
+    adjustmentMap_apply_eq (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection ((C.slot 0).map y)) _ _ hJQ
       (by rw [hJQ]; exact hv) (Or.inl hψ)
   refine ⟨hψ, hxb', h1, ?_⟩
@@ -98,11 +98,11 @@ theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
   rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
   exact h1
 
-theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem edge_plateau {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1)) (x₀ : X) (hsel : C.sel 1 = A.rsel x₀)
+    (A : EdgeStagePlanes P (Γ 1) (S 1) (eg 1)) (x₀ : X) (hsel : C.sel 1 = A.rsel x₀)
     (hplane : C.plane 1 = A.plane) (hSΞ : S 1 ≤ Ξ 1 / 10000)
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |P.edge.coord i.1 p| < 6 * Δ)
@@ -142,18 +142,18 @@ theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
   dsimp only [proj, g1p, x, r] at hxb'
   have hv : v ((C.slot 1).map (proj g1p)) = ρ i.1 := by
     dsimp only [v, tag, proj, g1p]
-    exact (C.gaf04_edge_G47 (P := P) (Kj := Kj) (Ξ := Ξ) (Γ := Γ) (S := S) (eg := eg)
+    exact (C.edge (P := P) (Kj := Kj) (Ξ := Ξ) (Γ := Γ) (S := S) (eg := eg)
         (c := c) (cw := cw) A x₀ hsel hplane hSΞ i hpi
         (by linarith only [hη, abs_nonneg (P.edge.coord i.1 p)])
         (by linarith only [hη, ht, abs_nonneg (P.edge.coord i.1 p)])).2 _ hxb'
   have hJQx : v (proj g1p) = v g1p := by
     dsimp only [v, tag, proj, g1p]
-    exact marker_stageQ_G47 P.toLocalChartFamily P.zero
+    exact marker_stageQ P.toLocalChartFamily P.zero
       (st := 1) (t := cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
       (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i) (C.g₁ p)
   have hJQy : v (proj ((C.slot 1).map (proj g1p))) = v ((C.slot 1).map (proj g1p)) := by
     dsimp only [v, tag, proj, g1p]
-    exact marker_stageQ_G47 P.toLocalChartFamily P.zero
+    exact marker_stageQ P.toLocalChartFamily P.zero
       (st := 1) (t := cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
       (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)
       ((C.slot 1).map ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p)))
@@ -175,11 +175,11 @@ theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
     rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
     exact h1
 
-theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem slim_plateau {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2)) (x₀ : X) (hsel : C.sel 2 = A.rsel x₀)
+    (A : SlimStagePlanes P (Γ 2) (S 2) (eg 2)) (x₀ : X) (hsel : C.sel 2 = A.rsel x₀)
     (hplane : C.plane 2 = A.plane) (hSΞ : S 2 ≤ Ξ 2 / 10000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
@@ -202,7 +202,7 @@ theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
               P.toLocalChartFamily P.zero 2) p))) := by
     rw [← gafStageQ_starProjection_globalMap]
     exact hxb
-  have hslot := (C.gaf04_slim_G47 A x₀ hsel hplane hSΞ i (by convert hpi using 2; norm_num)
+  have hslot := (C.slim A x₀ hsel hplane hSΞ i (by convert hpi using 2; norm_num)
       (by linarith only [hη, abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
           p)])).2
   have hv := hslot _ hxb'
@@ -211,23 +211,23 @@ theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
             P.zero 2).starProjection y) = blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily
                 P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) y :=
-    marker_stageQ_G47 P.toLocalChartFamily P.zero (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i)
+    marker_stageQ P.toLocalChartFamily P.zero (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i)
   have h1 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) (C.E p) = ρ i.1 :=
-    adjustmentMap_apply_eq_GAF2 (gafStageQ P.toLocalChartFamily P.zero 2)
+    adjustmentMap_apply_eq (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y)) _ _ hJQ
       (by rw [hJQ]; exact hv) (Or.inl hψ)
   refine ⟨hψ, hxb', h1⟩
 
 end Gaf02Chain
 
-theorem gaf05_final_family_plateau_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem family_plateau {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (x₀ : X)
-    (A₀ : FirstStagePlanes_PLN P.toLocalChartPacketsC14 (Γ 0) (S 0) (eg 0))
-    (A₁ : EdgeStagePlanes_PLN P.toLocalChartPacketsC14 (Γ 1) (S 1) (eg 1))
-    (A₂ : SlimStagePlanes_PLN P.toLocalChartPacketsC14 (Γ 2) (S 2) (eg 2))
+    (A₀ : FirstStagePlanes P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections (Γ 2) (S 2) (eg 2))
     (hsel : ∀ j, C.sel j = ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀] j)
     (hplane : ∀ j, C.plane j = ![A₀.plane, A₁.plane, A₂.plane] j)
     (hSΞ : ∀ j, S j ≤ Ξ j / 10000) (p : X) :
@@ -243,11 +243,11 @@ theorem gaf05_final_family_plateau_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientati
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| < 6 * (10 ^ 5 * Δ) →
       blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) (C.E
           p) = ρ i.1 :=
-  ⟨fun i hpi hη => (Gaf02Chain.gaf05_first_plateau_G47 (P := P.toLocalChartPacketsC14) C A₀ x₀
+  ⟨fun i hpi hη => (Gaf02Chain.first_plateau (P := P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C A₀ x₀
       (hsel 0) (hplane 0) (hSΞ 0) i hpi hη).2.2.2,
-    fun i hpi hη ht => (Gaf02Chain.gaf05_edge_plateau_G47 (P := P.toLocalChartPacketsC14) C A₁ x₀
+    fun i hpi hη ht => (Gaf02Chain.edge_plateau (P := P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C A₁ x₀
       (hsel 1) (hplane 1) (hSΞ 1) i hpi hη ht).2.2.2,
-    fun i hpi hη => (Gaf02Chain.gaf05_slim_plateau_G47 (P := P.toLocalChartPacketsC14) C A₂ x₀
+    fun i hpi hη => (Gaf02Chain.slim_plateau (P := P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C A₂ x₀
       (hsel 2) (hplane 2) (hSΞ 2) i hpi hη).2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -10,12 +10,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
-theorem zeroLink_configuration_LND74 (b : Bool) :
+theorem zeroLink_configuration (b : Bool) :
     ∃ (ι : Type) (dom inner outer : ι → Set (configurationW b).Carrier)
       (uv : ι → (configurationW b).Carrier → ℝ),
-      ZeroLink_LND74 (Equiv.refl _) (configurationRows b).zero dom inner outer uv := by
+      ZeroLink (Equiv.refl _) (configurationRows b).zero dom inner outer uv := by
   cases b
   · refine ⟨Fin 1, fun _ => univ, fun _ => ∅, fun _ => univ,
       fun _ => wholeFunction standardThreeSphere, finCongr rfl, fun i => ?_⟩
@@ -33,10 +33,10 @@ theorem zeroLink_configuration_LND74 (b : Bool) :
   · exact ⟨Fin 0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
       finCongr rfl, fun i => i.elim0⟩
 
-theorem slimLink_configuration_LND74 (b : Bool) :
+theorem slimLink_configuration (b : Bool) :
     ∃ (κ : Type) (comp : κ → Set (configurationW b).Carrier)
       (slimSet : Set (configurationW b).Carrier),
-      SlimLink_LND74 (Equiv.refl _) (configurationRows b).slim comp slimSet := by
+      SlimLink (Equiv.refl _) (configurationRows b).slim comp slimSet := by
   cases b
   · refine ⟨Fin 0, fun k => k.elim0, ∅, ?_, finCongr rfl, fun j => j.elim0⟩
     rw [image_empty]
@@ -53,8 +53,8 @@ theorem slimLink_configuration_LND74 (b : Bool) :
       refine ⟨fun _ => ⟨x, mem_univ x, rfl⟩, fun _ => ?_⟩
       exact (h x).2 (mem_univ x)
 
-theorem edgeLink_configuration_LND74 (b : Bool) :
-    EdgeLink_LND74 (Equiv.refl (configurationW b).Carrier) (configurationRows b).edge
+theorem edgeLink_configuration (b : Bool) :
+    EdgeLink (Equiv.refl (configurationW b).Carrier) (configurationRows b).edge
       (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) 0 ∅ ∅ ∅ ∅ := by
   have : IsEmpty (configurationRows b).edge.Base := ⟨fun c => c.elim⟩
   have hcb : (configurationRows b).edge.cbase = ∅ := rfl
@@ -70,8 +70,8 @@ theorem edgeLink_configuration_LND74 (b : Bool) :
     rw [emptyEdgePiece, image_empty]
     rfl
 
-theorem circleLink_configuration_LND74 (b : Bool) :
-    CircleLink_LND74 (Equiv.refl (configurationW b).Carrier) (configurationRows b).circle
+theorem circleLink_configuration (b : Bool) :
+    CircleLink (Equiv.refl (configurationW b).Carrier) (configurationRows b).circle
       (fun _ => (0 : ℝ)) ∅ ∅ ∅ ∅ := by
   have : IsEmpty (configurationRows b).circle.Base := ⟨fun c => PEmpty.elim c⟩
   have hcb : (configurationRows b).circle.cbase = ∅ := rfl
@@ -87,9 +87,9 @@ theorem circleLink_configuration_LND74 (b : Bool) :
     rw [emptyCircleRegion, image_empty]
     rfl
 
-theorem regionsLink_configuration_LND74 (b : Bool) :
+theorem regionsLink_configuration (b : Bool) :
     ∃ M₁ M₂ M₃ : Set (configurationW b).Carrier,
-      RegionsLink_LND74 (Equiv.refl _) (configurationRows b) M₁ M₂ M₃ := by
+      RegionsLink (Equiv.refl _) (configurationRows b) M₁ M₂ M₃ := by
   cases b
   · refine ⟨∅, ∅, ∅, ?_, ?_, ?_⟩
     · rw [image_empty]
@@ -106,4 +106,4 @@ theorem regionsLink_configuration_LND74 (b : Bool) :
     · rw [image_empty]
       exact configurationRegionM3 true
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

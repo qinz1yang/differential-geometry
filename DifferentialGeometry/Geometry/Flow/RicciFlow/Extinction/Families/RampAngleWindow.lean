@@ -161,8 +161,9 @@ theorem exists_lambda_ramp_angle_window
     fun z => hcurv t ht z
   have hb : c.angle B.family.metric lambda x t ≤
       2 * lambda / ell + 2 * Real.sqrt (K * lambda) :=
-    rfs_ramp_small_angle (B.family.metric t) c lambda t ell K hlambda hell hK hdeg
-      hsmooth hramp' hlen' hcurv' x
+    DifferentialGeometry.Geometry.CurveShortening.angle_le_of_curvature_le
+      (g := B.family.metric t) (c := c) (lam := lambda) (t := t) (ell := ell) (K := K)
+      hlambda hell hK hdeg hsmooth hramp' hlen' hcurv' x
   linarith [hb, hsmall lambda hlambda hle]
 
 end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
+import DifferentialGeometry.Geometry.Coordinates.Spherical
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +23,33 @@ private local instance spherePartitionCharts :
 private local instance spherePartitionSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-theorem loopBallWholeFace_chart : loopBallWholeFace = loopActualBallChart ''
+private theorem ballCoord_northVec : ballCoord northVec = (0, 1) := by
+  apply Prod.ext
+  · rw [ballCoord_fst]
+    change ballPlaneIso ((ℝ ∙ northVec)ᗮ.orthogonalProjectionOnto northVec) = (0 : ModelPlane)
+    have hproj :
+        ((ℝ ∙ northVec)ᗮ.orthogonalProjectionOnto northVec : (ℝ ∙ northVec)ᗮ) = 0 := by
+      rw [Submodule.orthogonalProjectionOnto_eq_zero_iff]
+      rw [Submodule.orthogonal_orthogonal]
+      exact Submodule.mem_span_singleton_self northVec
+    rw [hproj, map_zero]
+  · rw [ballCoord_snd]
+    simp
+
+private theorem sphere_middle_decomposition (x : ClosedCell 3) (hx : ‖x.val‖ = 1) :
+    x.val =
+      Real.sqrt (1 - (ballCoord x.val).2 ^ 2) •
+        (‖x.val - (ballCoord x.val).2 • northVec‖⁻¹ •
+          (x.val - (ballCoord x.val).2 • northVec)) +
+      (ballCoord x.val).2 • northVec := by
+  have hinner : ⟪x.val, northVec⟫_ℝ = (ballCoord x.val).2 := by
+    rw [ballCoord_snd]
+    exact (real_inner_comm x.val northVec).symm
+  simpa [hinner] using
+    DifferentialGeometry.Geometry.eq_sqrt_one_sub_sq_smul_add_inner_smul_of_norm_eq_one
+      (E := EuclideanSpace ℝ (Fin 3)) (e := northVec) (x := x.val) norm_northVec hx
+
+theorem loopBallWholeFace_chart : loopBallWholeFace = loopBallChart ''
     {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ = 1} := by
   ext p
   constructor
@@ -30,14 +57,14 @@ theorem loopBallWholeFace_chart : loopBallWholeFace = loopActualBallChart ''
     change x ∈ (𝓡∂ 3).boundary (ClosedCell 3) at hx
     rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2] at hx
     refine ⟨x.val,hx,?_⟩
-    exact loopActualBallChart_ball x
+    exact loopBallChart_ball x
   · rintro ⟨x,hx,rfl⟩
     let xb : ClosedCell 3 := ⟨x,hx.le⟩
     refine ⟨xb,?_,?_⟩
     · change xb ∈ (𝓡∂ 3).boundary (ClosedCell 3)
       rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
       exact hx
-    · exact (loopActualBallChart_ball xb).symm
+    · exact (loopBallChart_ball xb).symm
 
 private theorem spherePartition_capNorm (b : Bool) (x : ClosedCell 3) (hx : ‖x.val‖ = 1)
     (hs : if b then 3 / 5 ≤ (ballCoord x.val).2 else (ballCoord x.val).2 ≤ -3 / 5) :
@@ -130,14 +157,51 @@ theorem loopBallSphere_middle (x : ClosedCell 3) (hx : ‖x.val‖ = 1)
   have hr : Real.sqrt (1-h^2) = ‖ξ‖ := by
     have he : 1-h^2 = ‖ξ‖^2 := by dsimp [h,ξ]; nlinarith [hsq]
     rw [he,Real.sqrt_sq (norm_nonneg ξ)]
-  rw [hr]
-  apply Prod.ext
-  · change ‖ξ‖ • planeOfCircle θ = ξ
+  let u : EuclideanSpace ℝ (Fin 3) := x.val - h • northVec
+  have hbc : ballCoord x.val =
+      Real.sqrt (1-h^2) • (‖u‖⁻¹ • ballCoord u) + h • ballCoord northVec := by
+    have hdec := sphere_middle_decomposition x hx
+    simpa [u, h, map_add, map_smul] using congrArg ballCoord hdec
+  have hu : ballCoord u = (ξ, 0) := by
+    dsimp only [u]
+    rw [map_sub, map_smul, ballCoord_northVec]
+    change (ξ, h) - h • (0, 1) = (ξ, 0)
+    simp
+  have hu_norm : ‖u‖ = ‖ξ‖ := by
+    have h := norm_sq_ballCoord u
+    rw [hu] at h
+    dsimp only [Prod.fst, Prod.snd] at h
+    nlinarith [norm_nonneg u, norm_nonneg ξ]
+  have hplane : ‖ξ‖ • planeOfCircle θ = ξ := by
     apply modelPlaneComplex.injective
     rw [map_smul,modelPlaneComplex,planeOfCircle,LinearIsometryEquiv.symm_apply_apply]
     rw [← modelPlaneComplex.norm_map]
     exact norm_smul_unitOf (modelPlaneComplex ξ)
-  · rfl
+  have hξne : ξ ≠ 0 := by
+    intro hzero
+    have hzero' : ‖ξ‖ = 0 := by rw [hzero, norm_zero]
+    have hpos : 0 < Real.sqrt (1-h^2) := by
+      apply Real.sqrt_pos.mpr
+      nlinarith [hm.1, hm.2]
+    rw [← hr] at hzero'
+    exact hpos.ne' hzero'
+  have hscalar : Real.sqrt (1-h^2) * ‖u‖⁻¹ * ‖ξ‖ = Real.sqrt (1-h^2) := by
+    rw [hr, hu_norm, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hξne), one_mul]
+  rw [hbc, hu, ballCoord_northVec]
+  apply Prod.ext
+  · have hproj :
+        (Real.sqrt (1-h^2) • ‖u‖⁻¹ • (ξ, (0 : ℝ)) +
+            h • ((0 : ModelPlane), (1 : ℝ))).1 =
+          (Real.sqrt (1-h^2) * ‖u‖⁻¹) • ξ := by
+      simp only [Prod.smul_mk, smul_eq_mul, mul_zero, smul_zero, mul_one,
+        Prod.mk_add_mk, add_zero, zero_add]
+      rw [smul_smul]
+    rw [hproj]
+    change Real.sqrt (1-h^2) • planeOfCircle θ =
+      (Real.sqrt (1-h^2) * ‖u‖⁻¹) • ξ
+    rw [← hplane, smul_smul, hscalar]
+  · dsimp only
+    simp [h]
 
 theorem loopBallWholeFace_partition : loopBallWholeFace =
     (standardLoopBallHandleCycle.handle ⟨0,standardLoopBallHandleCycle.len_pos⟩).endDisk false ∪

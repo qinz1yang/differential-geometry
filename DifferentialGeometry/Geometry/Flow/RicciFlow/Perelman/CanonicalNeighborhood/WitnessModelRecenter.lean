@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
 
 set_option autoImplicit false
 
@@ -28,32 +30,9 @@ theorem eventually_scaled_closedBall_subset
     (hsub : riemannianClosedBallOf g p R ⊆ U)
     (c : M → ℝ) (hc : ContinuousAt c p) (hcone : c p = 1) :
     ∀ᶠ z in 𝓝 p, ∃ hcz : 0 < c z,
-      riemannianClosedBallOf (scaleMetric (c z) hcz g) z R ⊆ U := by
-  obtain ⟨eta, heta, hroom⟩ :=
-    exists_moving_riemannianClosedBall_subset g hcomplete p hR hU hsub
-  have hcenter : ∀ᶠ z in 𝓝 p, z ∈ riemannianBallOf g p eta := by
-    apply (isOpen_lt (continuous_riemannianEDist g p) continuous_const).mem_nhds
-    change riemannianEDistOf g p p < ENNReal.ofReal eta
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr heta
-  have hpositive : ∀ᶠ z in 𝓝 p, 0 < c z :=
-    hc.eventually (Ioi_mem_nhds (by rw [hcone]; exact zero_lt_one))
-  have hcontinuous : ContinuousAt (fun z => R / Real.sqrt (c z)) p :=
-    continuousAt_const.div hc.sqrt (by rw [hcone, Real.sqrt_one]; exact one_ne_zero)
-  have hradius : ∀ᶠ z in 𝓝 p, R / Real.sqrt (c z) < R + eta :=
-    hcontinuous.eventually (Iio_mem_nhds (by
-      change R / Real.sqrt (c p) < R + eta
-      rw [hcone, Real.sqrt_one, div_one]
-      linarith))
-  filter_upwards [hcenter, hpositive, hradius] with z hz hcz hr
-  refine ⟨hcz, ?_⟩
-  have hscale := riemannianClosedBallOf_scaleMetric (c z) hcz g z
-    (R / Real.sqrt (c z))
-  have hcancel : Real.sqrt (c z) * (R / Real.sqrt (c z)) = R := by
-    field_simp [ne_of_gt (Real.sqrt_pos.mpr hcz)]
-  rw [hcancel] at hscale
-  rw [hscale]
-  exact hroom z hz _ hr.le
+      riemannianClosedBallOf (scaleMetric (c z) hcz g) z R ⊆ U :=
+  DifferentialGeometry.Geometry.Metric.eventually_scaled_closedBall_subset
+    g hcomplete p hR hU hsub c hc hcone
 
 end Metric
 

@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Manifold.CornerRounding
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -142,7 +142,6 @@ theorem mem_sphereCircleCbase_iff_band {c : sphereCircleBaseOpens} :
 def circRounding (c : sphereCircleBaseOpens) : ℝ :=
   -(1 / 16 * roundedMin rimRoundingWidth (circBand false c) (circBand true c))
 
-
 theorem contMDiff_circRounding : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ circRounding :=
   (contMDiff_const.mul (contMDiff_roundedMin (contMDiff_circBand false) (contMDiff_circBand true)
     rimRoundingWidth)).neg
@@ -254,4 +253,4 @@ theorem isCompact_circRounding : IsCompact {c | circRounding c ≤ 0} :=
   isCompact_sphereCircleCbase.of_isClosed_subset
     (isClosed_le contMDiff_circRounding.continuous continuous_const) circRounding_nonpos_subset
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

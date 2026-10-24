@@ -9,7 +9,7 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -22,7 +22,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
+open scoped _root_.Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -302,7 +302,7 @@ theorem hUx_of_sigma (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
       Metric.ball (0 : E) (σ gamma) ⊆
         Metric.ball (0 : E) (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (x gamma k)) := by
   intro gamma k
-  exact Metric.ball_subset_ball (hσ gamma k)
+  exact _root_.Metric.ball_subset_ball (hσ gamma k)
 
 def SigmaScaleAt (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -410,7 +410,7 @@ theorem SigmaScaleField.metricCoerciveExpRadius {hd : InjectivityRadiusDecay (I 
     letI : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
     letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) := (X.obj (L.φ k)).t2TangentBundle
     4 * L.lamInf (gamma : Nat) <
-      metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric (x gamma k) := by
+      Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric (x gamma k) := by
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
   let : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
   let : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth

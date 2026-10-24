@@ -4,6 +4,7 @@ import Mathlib.Analysis.Matrix.Normed
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,17 +17,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-def retainedPts_S14 : Set P.Carrier := Subtype.val '' E.transition.trace.retainedCore
+def retainedPts : Set P.Carrier := Subtype.val '' E.transition.trace.retainedCore
 
-def tubeClosure_S14 : Set P.Carrier := ⋃ α, Set.range (E.transition.trace.tubes.tube α)
+def tubeClosure : Set P.Carrier := ⋃ α, Set.range (E.transition.trace.tubes.tube α)
 
-theorem isClosed_tubeClosure_S14 : IsClosed (tubeClosure_S14 E) := by
+theorem isClosed_tubeClosure : IsClosed (tubeClosure E) := by
   have : Finite E.transition.trace.tubes.Index := inferInstance
   exact isClosed_iUnion_of_finite fun α =>
     (isCompact_range (E.transition.trace.tubes.tube α).continuous).isClosed
 
-theorem tubeClosure_compl_subset_core_S14 :
-    (tubeClosure_S14 E)ᶜ ⊆ E.transition.trace.tubes.core := by
+theorem tubeClosure_compl_subset_core :
+    (tubeClosure E)ᶜ ⊆ E.transition.trace.tubes.core := by
   intro p hp hpb
   apply hp
   simp only [mem_iUnion] at hpb
@@ -34,9 +35,9 @@ theorem tubeClosure_compl_subset_core_S14 :
   obtain ⟨z, _, rfl⟩ := hα
   exact mem_iUnion.mpr ⟨α, mem_range_self z⟩
 
-theorem conn_retained_S14 {T : Set P.Carrier} (hT : IsPreconnected T)
+theorem conn_retained {T : Set P.Carrier} (hT : IsPreconnected T)
     (hTc : T ⊆ E.transition.trace.tubes.core) {x y : P.Carrier} (hx : x ∈ T) (hy : y ∈ T)
-    (hxr : x ∈ retainedPts_S14 E) : y ∈ retainedPts_S14 E := by
+    (hxr : x ∈ retainedPts E) : y ∈ retainedPts E := by
   have hpc : PreconnectedSpace T := isPreconnected_iff_preconnectedSpace.mp hT
   let g : T → Q.Carrier ⊕ E.discarded.Carrier := fun p =>
     E.transition.trace.presentation (E.transition.trace.capping.coreInclusion ⟨p.1, hTc p.2⟩)
@@ -61,21 +62,21 @@ theorem conn_retained_S14 {T : Set P.Carrier} (hT : IsPreconnected T)
   obtain ⟨q', hq'⟩ := hleft (mem_range_self (⟨y, hy⟩ : T))
   exact ⟨⟨y, hTc hy⟩, ⟨q', hq'.symm⟩, rfl⟩
 
-def offTubeRetained_S14 : Set P.Carrier := (tubeClosure_S14 E)ᶜ ∩ retainedPts_S14 E
+def offTubeRetained : Set P.Carrier := (tubeClosure E)ᶜ ∩ retainedPts E
 
-theorem isOpen_offTubeRetained_S14 [LocallyConnectedSpace P.Carrier] :
-    IsOpen (offTubeRetained_S14 E) := by
+theorem isOpen_offTubeRetained [LocallyConnectedSpace P.Carrier] :
+    IsOpen (offTubeRetained E) := by
   rw [isOpen_iff_mem_nhds]
   rintro p ⟨hpU, hpR⟩
-  have hU : (tubeClosure_S14 E)ᶜ ∈ 𝓝 p :=
-    (isClosed_tubeClosure_S14 E).isOpen_compl.mem_nhds hpU
+  have hU : (tubeClosure E)ᶜ ∈ 𝓝 p :=
+    (isClosed_tubeClosure E).isOpen_compl.mem_nhds hpU
   obtain ⟨V, ⟨hVo, hpV, hVc⟩, hVU⟩ := (LocallyConnectedSpace.open_connected_basis p).mem_iff.mp hU
   refine Filter.mem_of_superset (hVo.mem_nhds hpV) fun y hy => ?_
-  exact ⟨hVU hy, conn_retained_S14 E hVc.isPreconnected
-    (hVU.trans (tubeClosure_compl_subset_core_S14 E)) hpV hy hpR⟩
+  exact ⟨hVU hy, conn_retained E hVc.isPreconnected
+    (hVU.trans (tubeClosure_compl_subset_core E)) hpV hy hpR⟩
 
-theorem offTubeRetained_subset_old_S14 :
-    offTubeRetained_S14 E ⊆ Subtype.val '' E.old := by
+theorem offTubeRetained_subset_old :
+    offTubeRetained E ⊆ Subtype.val '' E.old := by
   rintro p ⟨hpU, xx, hxx, rfl⟩
   refine ⟨xx, E.old_contains_outside xx hxx fun α hα => hpU ?_, rfl⟩
   exact mem_iUnion.mpr ⟨α, hα.choose, by rw [hα.choose_spec.2]⟩
@@ -86,24 +87,24 @@ private local instance sigmaCompactTRO3_S14 {a s : ℝ} (G : P.IncomingSlab a s)
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem offTube_image_S14 [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
+theorem offTube_image [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
     riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric T ≤
       riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
-        {y | y.1 ∈ offTubeRetained_S14 E} ∧
-    ∀ z : E.old, z.1.1 ∉ tubeClosure_S14 E → E.oldOutput z ∈ T := by
+        {y | y.1 ∈ offTubeRetained E} ∧
+    ∀ z : E.old, z.1.1 ∉ tubeClosure E → E.oldOutput z ∈ T := by
   let W : TopologicalSpace.Opens E.incoming.terminalRegularOpen :=
-    ⟨{y | y.1 ∈ offTubeRetained_S14 E},
-      (isOpen_offTubeRetained_S14 E).preimage continuous_subtype_val⟩
-  have hzW : ∀ z : E.old, z.1.1 ∉ tubeClosure_S14 E → E.oldTerminal z ∈ W := by
+    ⟨{y | y.1 ∈ offTubeRetained E},
+      (isOpen_offTubeRetained E).preimage continuous_subtype_val⟩
+  have hzW : ∀ z : E.old, z.1.1 ∉ tubeClosure E → E.oldTerminal z ∈ W := by
     intro z hz
-    change (E.oldTerminal z).1 ∈ offTubeRetained_S14 E
+    change (E.oldTerminal z).1 ∈ offTubeRetained E
     rw [E.oldTerminal_eq]
     exact ⟨hz, z.1, E.old_retained z.2, rfl⟩
   by_cases hne : Nonempty W
   · obtain ⟨x₀⟩ := hne
     have hW : ∀ x ∈ W, x.val ∈ interior (Subtype.val '' E.old) := by
       intro x hx
-      exact interior_maximal (offTubeRetained_subset_old_S14 E) (isOpen_offTubeRetained_S14 E) hx
+      exact interior_maximal (offTubeRetained_subset_old E) (isOpen_offTubeRetained E) hx
     obtain ⟨F, hsource, _, hold, hmetric⟩ := E.exists_survivor_partialDiffeomorph W x₀ hW
     let F₁ : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier 1 :=
       { F.toPartialEquiv with

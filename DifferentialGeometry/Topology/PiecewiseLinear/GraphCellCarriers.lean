@@ -20,27 +20,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 theorem exists_section34_graph_cell_carrier_neighborhoods
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
-    (hH : ∀ t ∈ 𝒦.complex.faces, h '' Section34CarrierSupport 𝒦 t ⊆ interior (H t))
-    (C : Section34VertexIndex 𝒦 𝒦' → Set M₁)
+    (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))
+    (C : VertexIndex 𝒦 𝒦' → Set M₁)
     (hCc : ∀ w, IsCompact (C w)) (hCU : ∀ w, C w ⊆ U)
-    (hCinc : ∀ w (s : Section34SimplexIndex 𝒦 3),
-      (C w ∩ simplexBody 𝒦 s.1).Nonempty ↔ Section34Incident w.1 s.1)
-    (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea)
+    (hCinc : ∀ w (s : SimplexIndex 𝒦 3),
+      (C w ∩ simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1)
+    (car : VertexIndex 𝒦 𝒦' → Finset Ea)
     (hcar : ∀ w, car w ∈ 𝒦.complex.faces)
-    (hCcar : ∀ w, C w ⊆ Section34CarrierSupport 𝒦 (car w))
-    (hCtri : ∀ w (s : Section34SimplexIndex 𝒦 3), Section34Incident w.1 s.1 →
-      C w ⊆ Section34CarrierSupport 𝒦 s.1)
-    (V : Section34VertexIndex 𝒦 𝒦' → Set M₂) (hV : ∀ w, IsOpen (V w))
+    (hCcar : ∀ w, C w ⊆ CarrierSupport 𝒦 (car w))
+    (hCtri : ∀ w (s : SimplexIndex 𝒦 3), Incident w.1 s.1 →
+      C w ⊆ CarrierSupport 𝒦 s.1)
+    (V : VertexIndex 𝒦 𝒦' → Set M₂) (hV : ∀ w, IsOpen (V w))
     (hCV : ∀ w, h '' C w ⊆ V w)
     (ψ : M₁ → ℝ) (hψc : ContinuousOn ψ U)
     (hsmall : ∀ w, ∀ x ∈ C w, ∀ y ∈ C w, ∀ z ∈ C w, dist (h y) (h z) < ψ x) :
-    ∃ Q : Section34VertexIndex 𝒦 𝒦' → Set M₂, ∀ w,
+    ∃ Q : VertexIndex 𝒦 𝒦' → Set M₂, ∀ w,
       IsOpen (Q w) ∧ h '' C w ⊆ Q w ∧ Q w ⊆ V w ∧ Q w ⊆ H (car w) ∧
       (∀ x ∈ C w, ∀ y ∈ Q w, ∀ z ∈ Q w, dist y z < ψ x) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3,
-        (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Section34Incident w.1 s.1) ∧
-      ∀ s : Section34SimplexIndex 𝒦 3,
-        Section34Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
+      (∀ s : SimplexIndex 𝒦 3,
+        (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1) ∧
+      ∀ s : SimplexIndex 𝒦 3,
+        Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
   classical
   have hhc : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hhi : InjOn h U := by
@@ -51,30 +51,30 @@ theorem exists_section34_graph_cell_carrier_neighborhoods
     intro s hs x hx
     obtain ⟨p, hp, rfl⟩ := hx
     exact 𝒦.bijOn.mapsTo (𝒦.complex.convexHull_subset_space hs hp)
-  have hlf : LocallyFinite fun s : Section34SimplexIndex 𝒦 3 =>
+  have hlf : LocallyFinite fun s : SimplexIndex 𝒦 3 =>
       (Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1 := by
-    let f : Section34SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
+    let f : SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
     have hf : Function.Injective f := by
       intro s t hst
       exact Subtype.ext (congrArg (fun r : 𝒦.complex.faces => r.1) hst)
     exact (locallyFinite_simplexBody_subtype 𝒦).comp_injective (g := f) hf
-  have hclosed : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hclosed : ∀ s : SimplexIndex 𝒦 3,
       IsClosed ((Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1) := by
     intro s
     exact ((s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
       (𝒦.continuousOn.mono (𝒦.complex.convexHull_subset_space s.2.1))).isClosed.preimage
         continuous_subtype_val
-  suffices hlocal : ∀ w : Section34VertexIndex 𝒦 𝒦', ∃ Q : Set M₂,
+  suffices hlocal : ∀ w : VertexIndex 𝒦 𝒦', ∃ Q : Set M₂,
       IsOpen Q ∧ h '' C w ⊆ Q ∧ Q ⊆ V w ∧ Q ⊆ H (car w) ∧
       (∀ x ∈ C w, ∀ y ∈ Q, ∀ z ∈ Q, dist y z < ψ x) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3,
-        (Q ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Section34Incident w.1 s.1) ∧
-      ∀ s : Section34SimplexIndex 𝒦 3,
-        Section34Incident w.1 s.1 → Q ⊆ interior (H s.1) by
+      (∀ s : SimplexIndex 𝒦 3,
+        (Q ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1) ∧
+      ∀ s : SimplexIndex 𝒦 3,
+        Incident w.1 s.1 → Q ⊆ interior (H s.1) by
     choose Q hQ using hlocal
     exact ⟨Q, hQ⟩
   intro w
-  let I : Set (Section34SimplexIndex 𝒦 3) := {s | Section34Incident w.1 s.1}
+  let I : Set (SimplexIndex 𝒦 3) := {s | Incident w.1 s.1}
   have hcompact : IsCompact ((Subtype.val : U → M₁) ⁻¹' C w) := by
     rw [Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_right.mpr (hCU w)]
     exact hCc w
@@ -83,7 +83,7 @@ theorem exists_section34_graph_cell_carrier_neighborhoods
     intro s hs
     obtain ⟨x, hxC, hxs⟩ := (hCinc w s).mpr hs
     exact ⟨⟨x, hCU w hxC⟩, hxs, hxC⟩
-  let F := {s : Section34SimplexIndex 𝒦 3 // ¬ Section34Incident w.1 s.1}
+  let F := {s : SimplexIndex 𝒦 3 // ¬ Incident w.1 s.1}
   let B : Set M₁ := U \ ⋃ s : F, simplexBody 𝒦 s.1.1
   have hB : IsOpen B := by
     apply hU.inter_preimage_val_iff.mp

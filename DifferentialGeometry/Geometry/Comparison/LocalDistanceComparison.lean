@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Alternating.DomCoprod
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

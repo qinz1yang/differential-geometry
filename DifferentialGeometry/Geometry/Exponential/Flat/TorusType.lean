@@ -183,7 +183,7 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
     obtain ⟨n, hn⟩ := exists_nat_gt ‖y‖
     exact mem_iUnion.mpr ⟨n, y, mem_ball_zero_iff.mpr hn, rfl⟩
   have hmono : Monotone fun n : ℕ => F '' Metric.ball (0 : E) n := fun a c hac =>
-    image_mono (Metric.ball_subset_ball (by exact_mod_cast hac))
+    image_mono (_root_.Metric.ball_subset_ball (by exact_mod_cast hac))
   obtain ⟨n, hn⟩ := isCompact_univ.elim_directed_cover _ hopen hcover hmono.directed_le
   have hcocpt : ∀ y : E, ∃ l ∈ Λ.toIntSubmodule, ‖y - l‖ ≤ n := by
     intro y

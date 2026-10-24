@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section

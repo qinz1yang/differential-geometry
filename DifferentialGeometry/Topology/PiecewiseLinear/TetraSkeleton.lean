@@ -87,7 +87,7 @@ theorem map_mem_graphSkeletonSpace_of_mem_segment {x y p : Ea}
 
 theorem exists_section34VertexIndex_eq_singleton (hmap : 𝒦'.map = 𝒦.map) {p : Ea}
     (hp : ({p} : Finset Ea) ∈ 𝒦'.complex.faces) (hpg : 𝒦.map p ∈ graphSkeletonSpace 𝒦) :
-    ∃ w : Section34VertexIndex 𝒦 𝒦', w.1 = {p} := by
+    ∃ w : VertexIndex 𝒦 𝒦', w.1 = {p} := by
   refine ⟨⟨{p}, hp, Finset.card_singleton p, ?_⟩, rfl⟩
   simpa only [simplexBody, Finset.coe_singleton, convexHull_singleton, image_singleton,
     singleton_subset_iff, hmap] using hpg
@@ -96,7 +96,7 @@ open Classical in
 theorem exists_section34EdgeIndex_eq_pair (hmap : 𝒦'.map = 𝒦.map) {p q : Ea}
     (hpq : p ≠ q) (h : ({p, q} : Finset Ea) ∈ 𝒦'.complex.faces)
     (hg : ∀ z ∈ segment ℝ p q, 𝒦.map z ∈ graphSkeletonSpace 𝒦) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦', e.1 = {p, q} := by
+    ∃ e : EdgeIndex 𝒦 𝒦', e.1 = {p, q} := by
   refine ⟨⟨{p, q}, h, Finset.card_pair hpq, ?_⟩, rfl⟩
   rintro _ ⟨z, hz, rfl⟩
   rw [hmap]
@@ -104,8 +104,8 @@ theorem exists_section34EdgeIndex_eq_pair (hmap : 𝒦'.map = 𝒦.map) {p q : E
 
 theorem exists_segment_of_incident_section34EdgeIndex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (e : Section34EdgeIndex 𝒦 𝒦')
-    (he : Section34Incident e.1 t) :
+    {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (e : EdgeIndex 𝒦 𝒦')
+    (he : Incident e.1 t) :
     ∃ x ∈ t, ∃ y ∈ t, x ≠ y ∧ convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ x y := by
   classical
   have hne : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.2.1]; norm_num)

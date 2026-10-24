@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Pole
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMetricNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointParabolicComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Fields.Open.HalfLineComparison
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 section
 set_option autoImplicit false

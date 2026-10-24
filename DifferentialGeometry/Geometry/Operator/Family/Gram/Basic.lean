@@ -11,7 +11,7 @@ import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-import DifferentialGeometry.Bundle.TangentCoordChange
+import DifferentialGeometry.Geometry.Bundle.TangentCoordChange
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
@@ -29,10 +29,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 set_option autoImplicit false
 

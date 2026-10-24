@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.BasepointBounds
 import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open Set Filter MeasureTheory

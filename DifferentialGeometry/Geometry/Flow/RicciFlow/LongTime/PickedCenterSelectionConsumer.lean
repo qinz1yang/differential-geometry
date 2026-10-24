@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -28,8 +29,8 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-theorem hPC_filter_of_hgood_fresh_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem hPC_filter_of_hgood_fresh
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     {θ₀ κ : ℝ} (hθ₀ : 0 < θ₀) (hκ : 0 ≤ κ) {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ))
     (hRpos : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
@@ -40,7 +41,7 @@ theorem hPC_filter_of_hgood_fresh_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O n j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (ρV r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
@@ -79,7 +80,7 @@ theorem hPC_filter_of_hgood_fresh_P6PS
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     (hWS : ∀ᶠ n in l,
-      PickedCenterWindowSeed_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
+      PickedCenterWindowSeed Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
         (O n) (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
              (σ n))
            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -106,7 +107,7 @@ theorem hPC_filter_of_hgood_fresh_P6PS
             ENNReal.ofReal (ℓ n)) →
         ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
           (3 / (ℓ n) ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
-    ∀ᶠ n in l, PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ
+    ∀ᶠ n in l, PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ
       eps C1 C2 Cgrad (K n) (σ n) (y n) := by
   have hT : 0 < -σ₁ + θ₀ := by linarith
   have hLev : ∀ᶠ n in l, max 1 (max (-σ₁ + θ₀) (2 * (Dd + Rad))) ≤ L n :=
@@ -114,7 +115,7 @@ theorem hPC_filter_of_hgood_fresh_P6PS
   filter_upwards [hdl, hWS, hRic, hLev, hl (hwin _ hT), hl hTκ, hl (hwinF _ hT), hl hρr, hl hdσ,
     hl hℓL] with n hdln hWSn hRicn hLn haSn hTκn hwinFn hρn hdσn hℓLn
   rcases le_or_gt (Dd + Rad) 0 with hDc | hDc
-  · exact pickedCenterNeighborhood_of_nonpos_P6PS (K n) (σ n) (y n) hDc
+  · exact pickedCenterNeighborhood_of_nonpos (K n) (σ n) (y n) hDc
   have hRn := hRpos n
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have hℓs : 0 < ℓ n * Real.sqrt (R n) := mul_pos (hℓ n) hs
@@ -126,15 +127,15 @@ theorem hPC_filter_of_hgood_fresh_P6PS
     nlinarith [hℓLn]
   have hLR : 4 * ((Dd + Rad) + 8 * θ₀ / (ℓ n * Real.sqrt (R n))) ≤ 3 * L n := by linarith
   have hTL : -σ₁ + θ₀ ≤ L n ^ 2 := by nlinarith [hL1, hL2]
-  refine pickedCenterNeighborhood_of_hgood_fresh_P6PS (haT := haT) (hsT := hsT) (has := has)
+  refine pickedCenterNeighborhood_of_hgood_fresh (haT := haT) (hsT := hsT) (has := has)
     hgood n hRn hDc.le hθ₀.le (hℓ n) hLR hTL haSn le_rfl hC2 ?_ (O n) (hO n) hWSn (hWK n) hTκn
     (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (hclock n) hwinFn hρn hκ hdσn hRicn
   intro x hx v hav hvs hv tr
   refine hdln x hx v hav hvs ?_ tr
   rwa [neg_div, sub_neg_eq_add] at hv
 
-theorem hPC_of_hgood_fresh_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem hPC_of_hgood_fresh
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     {θ₀ κ : ℝ} (hθ₀ : 0 < θ₀) (hκ : 0 ≤ κ) {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ))
     (hRpos : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
@@ -145,7 +146,7 @@ theorem hPC_of_hgood_fresh_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O n j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (ρV r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
@@ -189,7 +190,7 @@ theorem hPC_of_hgood_fresh_P6PS
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      PickedCenterWindowSeed_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
+      PickedCenterWindowSeed Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
         (O n) (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
              (σ n))
            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -223,10 +224,10 @@ theorem hPC_of_hgood_fresh_P6PS
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ eps C1 C2
+      PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ eps C1 C2
         Cgrad (K n) (σ n) (y n) := by
   intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
-  refine hPC_filter_of_hgood_fresh_P6PS hgood hθ₀ hκ hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ htimeS
+  refine hPC_filter_of_hgood_fresh hgood hθ₀ hκ hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ htimeS
     hsmallS hvolS hnrS hclock hwinF hρr hdσ hℓ hℓL hφ.tendsto_atTop (by linarith) ?_
     (hWSF Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
     (hRicF Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
@@ -241,7 +242,7 @@ end Consumer
 
 section Core
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
+theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -284,7 +285,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
     (ρV : ℕ → ℝ) (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop)
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) {nr : ℝ → ℝ} {Aκ Tκ : ℝ}
     (O : ∀ n (j' : Fin (K n).eventCount), ((K n).stage j'.castSucc).Carrier)
@@ -292,7 +293,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O n j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
@@ -334,7 +335,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) →
       (∀ᶠ n in l,
-      PickedCenterWindowSeed_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
+      PickedCenterWindowSeed Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
         (O n) (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
              (σ n))
            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -404,16 +405,16 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_P6PS
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.hsliceR_lateHI_core_pickedCenter (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
       hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV
       A Dd hA hDd
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hWS hRic => ?_⟩
   exact hcore l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl
-    (hPC_filter_of_hgood_fresh_P6PS hgood hθ₀ hκ.le hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ
+    (hPC_filter_of_hgood_fresh hgood hθ₀ hκ.le hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ
       htimeS hsmallS hvolS hnrS hclock hwinF hρr hdσ hℓ hℓL hl (by linarith) hdl hWS hRic)
 
-theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
+theorem ObservedHistory.shallowSliceRC_of_hgood_fresh
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -478,7 +479,7 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) {nr : ℝ → ℝ} {Aκ Tκ : ℝ}
     (O : ∀ n (j' : Fin (K n).eventCount), ((K n).stage j'.castSucc).Carrier)
@@ -486,7 +487,7 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O n j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (r ℓ : ℕ → ℝ) (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ))
     (htimeS : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ))
     (hsmallS : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) (r n))
@@ -508,7 +509,7 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      PickedCenterWindowSeed_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
+      PickedCenterWindowSeed Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (K n) (σ n) (y n)
         (O n) (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
              (σ n))
            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -538,12 +539,12 @@ theorem ObservedHistory.shallowSliceRC_of_hgood_fresh_P6PS
             ENNReal.ofReal (ℓ n)) →
         ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
           (3 / (ℓ n) ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  exact ObservedHistory.shallowSliceRC_of_pickedCenter_C11PT (C1 := C1) (C2 := C2)
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  exact Topology.ObservedHistory.shallowSliceRC_of_pickedCenter (C1 := C1) (C2 := C2)
     (Cgrad := Cgrad) hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
     hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL
     hwin ρV hρV hdistQC
-    (hPC_of_hgood_fresh_P6PS hgood hθ₀ hκ.le hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ htimeS hsmallS
+    (hPC_of_hgood_fresh hgood hθ₀ hκ.le hC2 hRpos hL hwin O hO hWK ρV r ℓ hTκ htimeS hsmallS
       hvolS hnrS hclock hwinF hρr hdσ hℓ hℓL hdistQC hWSF hRicF)
 
 end Core

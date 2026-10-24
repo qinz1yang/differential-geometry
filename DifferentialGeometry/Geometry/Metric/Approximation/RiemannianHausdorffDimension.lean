@@ -1,6 +1,7 @@
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

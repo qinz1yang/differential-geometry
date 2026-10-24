@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Laplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -9,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

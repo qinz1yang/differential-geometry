@@ -17,7 +17,7 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem disjoint_referenceDomain_of_disjoint_enlargedCollar_BCG1
+theorem disjoint_referenceDomain_of_disjoint_enlargedCollar
     (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
@@ -32,10 +32,10 @@ theorem disjoint_referenceDomain_of_disjoint_enlargedCollar_BCG1
   rw [Set.disjoint_left]
   intro y hy hyZ
   obtain ⟨q, -, hqy, -, hq91, -⟩ :=
-    (P.bcg01_reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr hmeet).2 y hy
+    (P.reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr hmeet).2 y hy
   exact Set.disjoint_left.mp hZ hyZ ⟨q, show q.2.val 0 < 92 by linarith, hqy⟩
 
-theorem bcg01_zero_exclusion_BCG1 (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem zero_exclusion (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -50,14 +50,14 @@ theorem bcg01_zero_exclusion_BCG1 (P : BoundaryCollarPacket W g K A w₀ ε) (h�
       (∀ y ∈ riemannianBallOf g p (C * ρ p), ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧
         19 < q.2.val 0 ∧ q.2.val 0 < 91 ∧ 19 < P.height b y ∧ P.height b y < 91) ∧
       ∀ k, Disjoint (riemannianBallOf g p (C * ρ p)) (riemannianBallOf g (c k) (R k)) := by
-  obtain ⟨h1, h2⟩ := P.bcg01_reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr hmeet
+  obtain ⟨h1, h2⟩ := P.reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr hmeet
   exact ⟨h1, fun y hy => h2 y hy, fun k =>
-    P.disjoint_referenceDomain_of_disjoint_enlargedCollar_BCG1 hε hρ hΛ hlip hsmall hL hC hΛC hr
+    P.disjoint_referenceDomain_of_disjoint_enlargedCollar hε hρ hΛ hlip hsmall hL hC hΛC hr
       hmeet (hsep k)⟩
 
 end BoundaryCollarPacket
 
-theorem bcg01_parameters_BCG1 {Λ Δ β₁ C ρc : ℝ} (hΛ : 0 < Λ) (hΔ : 0 < Δ) (hβ₁ : 0 < β₁)
+theorem parameters_of_cusp_scale {Λ Δ β₁ C ρc : ℝ} (hΛ : 0 < Λ) (hΔ : 0 < Δ) (hβ₁ : 0 < β₁)
     (hΛΔ : 100 * Δ * Λ ≤ 1 / 1000000) (hC : C ≤ 95 / 100 * (1000000 * Δ))
     (hreq : β₁ ^ 3 * (1000000 * Δ) < 1) (hρc : ρc ≤ β₁ ^ 3 / 2000) :
     0 < 1000000 * Δ ∧ Λ * C ≤ 1 / 2 ∧ β₁ ^ 3 / 1000 * (1000 * (1000000 * Δ)) < 1 ∧

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalJetLimits
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalMetricTimeControl
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.TerminalJointSpatialJets
 
 set_option autoImplicit false
 noncomputable section
@@ -10,26 +11,6 @@ open scoped Topology Manifold ContDiff BigOperators NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
-
-private theorem continuousWithinAt_terminal_of_uniform
-    {Y Z : Type*} [TopologicalSpace Y] [PseudoMetricSpace Z]
-    {F : ℝ → Y → Z} {W : Set Y} {b : ℝ} {y : Y}
-    (hF : TendstoUniformlyOn F (F b) (𝓝[<] b) W)
-    (hcont : ContinuousWithinAt (F b) W y) :
-    ContinuousWithinAt (fun q : ℝ × Y => F q.1 q.2) (Iic b ×ˢ W) (b, y) := by
-  rw [ContinuousWithinAt, nhdsWithin_prod_eq, Metric.tendsto_nhds]
-  intro ε hε
-  have hclose : ∀ᶠ t in 𝓝[<] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    have h := Metric.tendstoUniformlyOn_iff.mp hF (ε / 2) (half_pos hε)
-    exact h.mono fun t ht z hz => by simpa only [dist_comm] using ht z hz
-  have hcloseLE : ∀ᶠ t in 𝓝[≤] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
-    exact ⟨fun z _ => by simpa only [dist_self] using half_pos hε, hclose⟩
-  have hsmall : ∀ᶠ z in 𝓝[W] y, dist (F b z) (F b y) < ε / 2 :=
-    Metric.tendsto_nhds.mp hcont (ε / 2) (half_pos hε)
-  filter_upwards [hcloseLE.prod_mk (hsmall.and self_mem_nhdsWithin)] with q hq
-  exact (dist_triangle (F q.1 q.2) (F b q.2) (F b y)).trans_lt
-    ((add_lt_add (hq.1 q.2 hq.2.2) hq.2.1).trans_eq (add_halves ε))
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator

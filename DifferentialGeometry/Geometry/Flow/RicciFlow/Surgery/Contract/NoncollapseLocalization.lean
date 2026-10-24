@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 import DifferentialGeometry.Geometry.Measure.MetricComparison
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -150,25 +153,11 @@ theorem riemannianVolumeMeasure_congr_of_inner_eqOn (g g' : SmoothRiemannianMetr
   · have h := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
       (I := I) (M := M) g g' (C := 1) one_pos hK fun x hx v => by
         rw [heq x hx v v, one_mul]
-    simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
   · have h := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
       (I := I) (M := M) g' g (C := 1) one_pos hK fun x hx v => by
         rw [← heq x hx v v, one_mul]
-    simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isOpen_riemannianBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : Real) :
-    IsOpen (riemannianBallOf (I := I) g p r) := by
-  let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
-  have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I
-  have : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
-  have hcont : Continuous (fun y : M => riemannianEDistOf (I := I) g p y) :=
-    continuous_const.edist continuous_id
-  exact isOpen_lt hcont continuous_const
+    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
 
 omit [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
 theorem riemannianBallOf_subset_of_inner_le (g g' : SmoothRiemannianMetric I M)
@@ -292,7 +281,7 @@ def isSurgeryNoncollapsingStep (S S' : SolutionOn (I := I) (M := M) D) (rho : Re
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem isSurgeryNoncollapsingStep.metricDomination {S S' : SolutionOn (I := I) (M := M) D}
-    {rho : Real} (h : isSurgeryNoncollapsingStep S S' rho) : metricDomination S S' rho :=
+    {rho : Real} (h : isSurgeryNoncollapsingStep S S' rho) : Surgery.metricDomination S S' rho :=
   h.1
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in

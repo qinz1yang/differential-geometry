@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -37,20 +37,20 @@ section EdgeFaces
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-theorem exists_disk_below_OBDf (c' : R.edge.Base) :
+theorem exists_disk_below (c' : R.edge.Base) :
     ∃ z : R.edge.source, R.edge.proj z = c' ∧ R.edge.height z < R.edge.level := by
   have hy : P.ιedge c'.1 ∈ dec.bases.base 1 := P.edge_range ⟨c'.1, rfl⟩
-  obtain ⟨ed, hed⟩ := dec.fibres.edge_fibre_OWF _ hy
+  obtain ⟨ed, hed⟩ := dec.fibres.edge_fibre _ hy
   obtain ⟨q, hq⟩ : ∃ q : dec.bases.fibre 1 (P.ιedge c'.1), ed q = closedCellCenter 2 :=
     ⟨ed.symm (closedCellCenter 2), ed.apply_symm_apply _⟩
   have hqf : (q : W.Carrier) ∈ dec.bases.source 1 ∩
@@ -83,15 +83,15 @@ theorem exists_disk_below_OBDf (c' : R.edge.Base) :
   exact lt_of_le_of_ne hq1.2 hT1
 
 include C in
-theorem frontier_of_proj_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem frontier_of_proj_eq {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) {x z : R.edge.source} (hxT : R.edge.height x ≤ R.edge.level)
     (hzT : R.edge.height z ≤ R.edge.level) (hproj : R.edge.proj z = R.edge.proj x)
     (hx : (x : W.Carrier) ∈ frontier P.cut.M₂) : (z : W.Carrier) ∈ frontier P.cut.M₂ := by
-  have hx1 : (x : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge_OBDe P R x hxT
-  have hz1 : (z : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge_OBDe P R z hzT
-  have hM2 : P.cut.M₂ = dec.slim.M₂ := (C.cut_M₂_M₃_eq_OBD P).1
+  have hx1 : (x : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge P R x hxT
+  have hz1 : (z : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge P R z hzT
+  have hM2 : P.cut.M₂ = dec.slim.M₂ := (C.cut_M₂_M₃_eq P).1
   have hH : (x : W.Carrier) ∈ dec.slim.horizontalFace := by
     rw [hM2] at hx
     exact ⟨hx, hx1⟩
@@ -109,7 +109,7 @@ theorem frontier_of_proj_eq_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
   exact hHz.1
 
 include C in
-theorem edgeSet_frontier_subset_disks_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem edgeSet_frontier_subset_disks {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (cov : CutCoverFacts74 P.stageGeometry P.cut) :
@@ -124,7 +124,7 @@ theorem edgeSet_frontier_subset_disks_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
     have hint : R.edge.proj z0 ∈ interior R.edge.cbase := by
       by_contra hni
       exact hfr ⟨subset_closure hz0c, hni⟩
-    obtain ⟨z1, hz1p, hz1h⟩ := C.exists_disk_below_OBDf P R (R.edge.proj z0)
+    obtain ⟨z1, hz1p, hz1h⟩ := C.exists_disk_below P R (R.edge.proj z0)
     have hO : IsOpen {u : R.edge.source | R.edge.proj u ∈ interior R.edge.cbase ∧
         R.edge.height u < R.edge.level} :=
       (isOpen_interior.preimage R.edge.proj.continuous).inter
@@ -140,7 +140,7 @@ theorem edgeSet_frontier_subset_disks_OBDf {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
       exact ⟨u, ⟨interior_subset hu1, hu2.le⟩, rfl⟩
     have hz1int : (z1 : W.Carrier) ∈ interior P.cut.M₂ :=
       interior_maximal hsub hOpen ⟨z1, ⟨hz1p ▸ hint, hz1h⟩, rfl⟩
-    have hz1fr := C.frontier_of_proj_eq_OBDf P R hrd hrd4 hrdc hprem hθ hz0T hz1h.le hz1p hxfr
+    have hz1fr := C.frontier_of_proj_eq P R hrd hrd4 hrdc hprem hθ hz0T hz1h.le hz1p hxfr
     exact hz1fr.2 hz1int
 
 end BoundaryGaf02ChainE

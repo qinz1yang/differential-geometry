@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuationCases
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuation
 import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

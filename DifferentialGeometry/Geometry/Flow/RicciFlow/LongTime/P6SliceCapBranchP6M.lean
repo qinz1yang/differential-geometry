@@ -13,7 +13,7 @@ universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
-theorem RetainedCoreHistory.capWindow_branch_of_records_P6M (C : ℝ≥0) :
+theorem RetainedCoreHistory.capWindow_branch_of_records (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
     ∃ Rr : ℝ, D₂ + 1 < Rr ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧

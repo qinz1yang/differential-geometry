@@ -1586,7 +1586,7 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-theorem seifertFactor_of_centre_selfSeam_proved {Q : ConnectedClosedOrientedManifold.{u} 3}
+theorem seifertFactor_of_centre_selfSeam {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q)) (hE : E.IsMoveFree)
     (hR : ∀ j, E.kind (E.toTorus.rightPiece j) ≠ 1) {c : Fin E.toTorus.components.count}
     (hc : 0 < E.armCount c) {k : Fin E.toTorus.pairing.count}

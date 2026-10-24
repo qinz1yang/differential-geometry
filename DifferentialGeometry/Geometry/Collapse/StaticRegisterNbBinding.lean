@@ -21,78 +21,78 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem cfs11_relaxed_constant_V4C : (2 * (5 / 3) * 165 : ℝ) = 550 := by norm_num
+theorem relaxed_constant : (2 * (5 / 3) * 165 : ℝ) = 550 := by norm_num
 
-theorem cfs11_relaxed_radius_V4C : (80 * (5 / 3) + 31 : ℝ) < 165 := by norm_num
+theorem relaxed_radius : (80 * (5 / 3) + 31 : ℝ) < 165 := by norm_num
 
-theorem cfs11_sharp_le_relaxed_V4C {b : ℝ} (hb : 0 ≤ b) (k : ℕ) :
+theorem sharp_le_relaxed {b : ℝ} (hb : 0 ≤ b) (k : ℕ) :
     (1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * b) ^ k ≤ (1 + 2 * (5 / 3) * 165 * b) ^ k := by
   apply pow_le_pow_left₀ (by positivity)
   nlinarith
 
-def stageBufferAt_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
+def stageBufferAt {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
   (D.Ξ j (st.Γ j))⁻¹
 
-theorem ClosedStage.one_le_stageBufferAt_V4C {D : ClosedEarlyData} (st : ClosedStage D)
-    (j : Fin 3) : 1 ≤ stageBufferAt_V4C st j := by
+theorem ClosedStage.one_le_stageBufferAt {D : ClosedEarlyData} (st : ClosedStage D)
+    (j : Fin 3) : 1 ≤ stageBufferAt st j := by
   have hpos := D.Ξ_pos j (st.Γ j) (st.Γ_pos j)
   have hlt : D.Ξ j (st.Γ j) < 1 / 10 := (st.Ξ_lt j).trans_le (min_le_left _ _)
   exact one_le_inv₀ hpos |>.mpr (by linarith)
 
-def stageNbAt_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
-  (⌈(1 + 2 * (5 / 3) * 165 * stageBufferAt_V4C st j) ^ gafStageDim j⌉₊ : ℝ)
+def stageNbAt {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
+  (⌈(1 + 2 * (5 / 3) * 165 * stageBufferAt st j) ^ gafStageDim j⌉₊ : ℝ)
 
-def stageCwAt_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
-  Classical.choose nb_cw_stage_selection_GAFS3 j (stageBufferAt_V4C st j)
+def stageCwAt {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
+  Classical.choose nb_cw_stage_selection j (stageBufferAt st j)
 
-theorem stageCwAt_nonneg_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
-    0 ≤ stageCwAt_V4C st j :=
-  (Classical.choose_spec nb_cw_stage_selection_GAFS3 j (stageBufferAt_V4C st j)
-    (st.one_le_stageBufferAt_V4C j)).1
+theorem stageCwAt_nonneg {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
+    0 ≤ stageCwAt st j :=
+  (Classical.choose_spec nb_cw_stage_selection j (stageBufferAt st j)
+    (st.one_le_stageBufferAt j)).1
 
-def maxNb_V4C {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
-  max (stageNbAt_V4C st 0) (max (stageNbAt_V4C st 1) (stageNbAt_V4C st 2))
+def maxNb {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
+  max (stageNbAt st 0) (max (stageNbAt st 1) (stageNbAt st 2))
 
-def maxCw_V4C {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
-  max (stageCwAt_V4C st 0) (max (stageCwAt_V4C st 1) (stageCwAt_V4C st 2))
+def maxCw {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
+  max (stageCwAt st 0) (max (stageCwAt st 1) (stageCwAt st 2))
 
-theorem stageNbAt_le_max_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
-    stageNbAt_V4C st j ≤ maxNb_V4C st := by
-  unfold maxNb_V4C
+theorem stageNbAt_le_max {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
+    stageNbAt st j ≤ maxNb st := by
+  unfold maxNb
   fin_cases j
   · exact le_max_left _ _
   · exact (le_max_left _ _).trans (le_max_right _ _)
   · exact (le_max_right _ _).trans (le_max_right _ _)
 
-theorem stageCwAt_le_max_V4C {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
-    stageCwAt_V4C st j ≤ maxCw_V4C st := by
-  unfold maxCw_V4C
+theorem stageCwAt_le_max {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) :
+    stageCwAt st j ≤ maxCw st := by
+  unfold maxCw
   fin_cases j
   · exact le_max_left _ _
   · exact (le_max_left _ _).trans (le_max_right _ _)
   · exact (le_max_right _ _).trans (le_max_right _ _)
 
-theorem maxNb_nonneg_V4C {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxNb_V4C st :=
-  (Nat.cast_nonneg _).trans (stageNbAt_le_max_V4C st 0)
+theorem maxNb_nonneg {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxNb st :=
+  (Nat.cast_nonneg _).trans (stageNbAt_le_max st 0)
 
-theorem maxCw_nonneg_V4C {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxCw_V4C st :=
-  (stageCwAt_nonneg_V4C st 0).trans (stageCwAt_le_max_V4C st 0)
+theorem maxCw_nonneg {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxCw st :=
+  (stageCwAt_nonneg st 0).trans (stageCwAt_le_max st 0)
 
-theorem stageNbAt_zero_V4C {D : ClosedEarlyData} (st : ClosedStage D) :
-    stageNbAt_V4C st 0 = sharedNb_VAL6 st ∧ stageCwAt_V4C st 0 = sharedCw_VAL6 st :=
+theorem stageNbAt_zero {D : ClosedEarlyData} (st : ClosedStage D) :
+    stageNbAt st 0 = sharedNb st ∧ stageCwAt st 0 = sharedCw st :=
   ⟨rfl, rfl⟩
 
-theorem ClosedStage.interior_stageBufferAt_V4C {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
-    (j : Fin 3) : st.Γ j * ((80 * (5 / 3) + 31) * stageBufferAt_V4C st j + 2) < 1 :=
-  (earlyDataSharedV4_stage_mean_VAL6 st j).1
+theorem ClosedStage.interior_stageBufferAt {K : ℕ} (st : ClosedStage (earlyDataShared K))
+    (j : Fin 3) : st.Γ j * ((80 * (5 / 3) + 31) * stageBufferAt st j + 2) < 1 :=
+  (earlyDataShared_stage_mean st j).1
 
-theorem nb_cw_slots_max_V4C {D : ClosedEarlyData} (S : ClosedStage D) (j : Fin 3) :
+theorem nb_cw_slots_max {D : ClosedEarlyData} (S : ClosedStage D) (j : Fin 3) :
     ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
       (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
       (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
         εr e T V vs ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
       1000000 * Δ * Λ < 1 / 100000 →
@@ -100,8 +100,8 @@ theorem nb_cw_slots_max_V4C {D : ClosedEarlyData} (S : ClosedStage D) (j : Fin 3
       (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero j,
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero j)
           (sel x) = x) →
-      ∀ sg : ℝ, 0 < sg → 128 * stageBufferAt_V4C S j * sg ≤ 1 / 5 →
-      ∀ Γ : ℝ, 0 < Γ → Γ * ((80 * (5 / 3) + 31) * stageBufferAt_V4C S j + 2) < 1 →
+      ∀ sg : ℝ, 0 < sg → 128 * stageBufferAt S j * sg ≤ 1 / 5 →
+      ∀ Γ : ℝ, 0 < Γ → Γ * ((80 * (5 / 3) + 31) * stageBufferAt S j + 2) < 1 →
       ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
         Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
       (∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
@@ -116,47 +116,47 @@ theorem nb_cw_slots_max_V4C {D : ClosedEarlyData} (S : ClosedStage D) (j : Fin 3
         (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero j →
         I.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) →
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
-          ((I ∩ {i | (closedBall i (80 * stageBufferAt_V4C S j * (sg * ρ (sel i))) ∩
-              ball x (30 * stageBufferAt_V4C S j * (sg * ρ (sel x)))).Nonempty}).ncard : ℝ) ≤
-            maxNb_V4C S ∧
-          ∀ i ∈ I, (closedBall i (80 * stageBufferAt_V4C S j * (sg * ρ (sel i))) ∩
-              ball x (30 * stageBufferAt_V4C S j * (sg * ρ (sel x)))).Nonempty →
+          ((I ∩ {i | (closedBall i (80 * stageBufferAt S j * (sg * ρ (sel i))) ∩
+              ball x (30 * stageBufferAt S j * (sg * ρ (sel x)))).Nonempty}).ncard : ℝ) ≤
+            maxNb S ∧
+          ∀ i ∈ I, (closedBall i (80 * stageBufferAt S j * (sg * ρ (sel i))) ∩
+              ball x (30 * stageBufferAt S j * (sg * ρ (sel x)))).Nonempty →
             sg * ρ (sel x) / (5 / 3) ≤ sg * ρ (sel i) ∧
             sg * ρ (sel i) ≤ (5 / 3) * (sg * ρ (sel x)) ∧
-            dist i x < 165 * stageBufferAt_V4C S j * (sg * ρ (sel x))) ∧
+            dist i x < 165 * stageBufferAt S j * (sg * ρ (sel x))) ∧
         ((⋃ x ∈ gafCloud P.toLocalChartFamily P.zero j,
-            ball x (8 * stageBufferAt_V4C S j * (sg * ρ (sel x)))) ⊆
-          ⋃ i ∈ I, ball i (20 * stageBufferAt_V4C S j * (sg * ρ (sel i))) →
+            ball x (8 * stageBufferAt S j * (sg * ρ (sel x)))) ⊆
+          ⋃ i ∈ I, ball i (20 * stageBufferAt S j * (sg * ρ (sel i))) →
           ∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
-          ∀ y ∈ ball x (8 * stageBufferAt_V4C S j * (sg * ρ (sel x))),
+          ∀ y ∈ ball x (8 * stageBufferAt S j * (sg * ρ (sel x))),
             (∑ i ∈ hI.toFinset, ‖fderiv ℝ (fun y' => ballCutoff i
-                (40 * stageBufferAt_V4C S j * (sg * ρ (sel i)))
-                (2 * (40 * stageBufferAt_V4C S j * (sg * ρ (sel i)))) y' /
-                (∑ a ∈ hI.toFinset, ballCutoff a (40 * stageBufferAt_V4C S j * (sg * ρ (sel a)))
-                  (2 * (40 * stageBufferAt_V4C S j * (sg * ρ (sel a)))) y')) y‖) ≤
-              maxCw_V4C S / (sg * ρ (sel x))) := by
+                (40 * stageBufferAt S j * (sg * ρ (sel i)))
+                (2 * (40 * stageBufferAt S j * (sg * ρ (sel i)))) y' /
+                (∑ a ∈ hI.toFinset, ballCutoff a (40 * stageBufferAt S j * (sg * ρ (sel a)))
+                  (2 * (40 * stageBufferAt S j * (sg * ρ (sel a)))) y')) y‖) ≤
+              maxCw S / (sg * ρ (sel x))) := by
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg Γ hΓ hint plane hdim hcloud I hI hIc hId
-  have h := (Classical.choose_spec nb_cw_stage_selection_GAFS3 j (stageBufferAt_V4C S j)
-    (S.one_le_stageBufferAt_V4C j)).2 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+  have h := (Classical.choose_spec nb_cw_stage_selection j (stageBufferAt S j)
+    (S.one_le_stageBufferAt j)).2 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs ζ Λz P hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg Γ hΓ hint plane hdim hcloud I hI
     hIc hId
   refine ⟨fun x hx => ?_, fun hcov x hx y hy => ?_⟩
   · obtain ⟨h1, h2⟩ := h.1 x hx
-    exact ⟨h1.trans (stageNbAt_le_max_V4C S j), h2⟩
+    exact ⟨h1.trans (stageNbAt_le_max S j), h2⟩
   · refine (h.2 hcov x hx y hy).trans ?_
     have hr : 0 < sg * ρ (sel x) := mul_pos hsg (hρ (sel x))
-    exact div_le_div_of_nonneg_right (stageCwAt_le_max_V4C S j) hr.le
+    exact div_le_div_of_nonneg_right (stageCwAt_le_max S j) hr.le
 
-def rowsStrategyNbMaxV4C (D : ClosedEarlyData) : ClosedThresholdsV4 D :=
-  { rowsStrategyV4 D with
-    Nb := maxNb_V4C
-    Nb_nonneg := maxNb_nonneg_V4C
-    cw := maxCw_V4C
-    cw_nonneg := maxCw_nonneg_V4C }
+def rowsStrategyNbMaxC (D : ClosedEarlyData) : ClosedStaticThresholds D :=
+  { rowsStrategy D with
+    Nb := maxNb
+    Nb_nonneg := maxNb_nonneg
+    cw := maxCw
+    cw_nonneg := maxCw_nonneg }
 
-theorem rowsStrategyNbMaxV4C_below_V4C (D : ClosedEarlyData) :
-    ClosedStrategyBelowV4 (rowsStrategyNbMaxV4C D) (rowsStrategyV4 D) where
+theorem rowsStrategyNbMaxC_below (D : ClosedEarlyData) :
+    ClosedStrategyBelow (rowsStrategyNbMaxC D) (rowsStrategy D) where
   lc18_le := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => le_rfl
@@ -174,28 +174,28 @@ theorem rowsStrategyNbMaxV4C_below_V4C (D : ClosedEarlyData) :
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedRegisterV4.scaleConstant_maxNb_V4C {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) (R : ClosedRegisterV4 D T) :
+theorem ClosedStaticRegister.scaleConstant_maxNb {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (R : ClosedStaticRegister D T) :
     closedScaleConstantV4 D T R.stage = 100 * (D.L₀ + 1) *
-      (1 + D.bcut + maxNb_V4C R.stage * maxCw_V4C R.stage / R.stage.Sig 0) ∧
-    (∀ j, stageNbAt_V4C R.stage j ≤ T.Nb R.stage ∧ stageCwAt_V4C R.stage j ≤ T.cw R.stage) ∧
-    100 * (D.L₀ + 1) * (1 + D.bcut + maxNb_V4C R.stage * maxCw_V4C R.stage / R.stage.Sig 0) *
+      (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) ∧
+    (∀ j, stageNbAt R.stage j ≤ T.Nb R.stage ∧ stageCwAt R.stage j ≤ T.cw R.stage) ∧
+    100 * (D.L₀ + 1) * (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) *
       R.later.excl.Δ * R.later.scale.Λ < 1 / 10 ^ 6 := by
   have hC : closedScaleConstantV4 D T R.stage = 100 * (D.L₀ + 1) *
-      (1 + D.bcut + maxNb_V4C R.stage * maxCw_V4C R.stage / R.stage.Sig 0) := by
+      (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) := by
     unfold closedScaleConstantV4
     rw [hNb, hcw]
-  refine ⟨hC, fun j => ⟨hNb ▸ stageNbAt_le_max_V4C R.stage j,
-    hcw ▸ stageCwAt_le_max_V4C R.stage j⟩, ?_⟩
+  refine ⟨hC, fun j => ⟨hNb ▸ stageNbAt_le_max R.stage j,
+    hcw ▸ stageCwAt_le_max R.stage j⟩, ?_⟩
   rw [← hC]
   exact R.later.regScale_Cρ
 
-theorem ClosedThresholdsV4.inf_constants_V4C {D : ClosedEarlyData} (U₁ U₂ : ClosedThresholdsV4 D) :
+theorem ClosedStaticThresholds.inf_constants {D : ClosedEarlyData} (U₁ U₂ : ClosedStaticThresholds D) :
     (U₁.inf U₂).Nb = U₁.Nb ∧ (U₁.inf U₂).cw = U₁.cw ∧ (U₁.inf U₂).I₁ = U₁.I₁ ∧
       (U₁.inf U₂).lpa02V = U₁.lpa02V ∧ (U₁.inf U₂).H = U₁.H :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-theorem closedScaleConstantV4_inf_ge_right_V4C {D : ClosedEarlyData} {U₁ U₂ : ClosedThresholdsV4 D}
+theorem closedScaleConstant_inf_ge_right {D : ClosedEarlyData} {U₁ U₂ : ClosedStaticThresholds D}
     (hNb : ∀ st, U₂.Nb st ≤ U₁.Nb st) (hcw : ∀ st, U₂.cw st ≤ U₁.cw st) (st : ClosedStage D) :
     closedScaleConstantV4 D U₂ st ≤ closedScaleConstantV4 D (U₁.inf U₂) st := by
   unfold closedScaleConstantV4
@@ -207,11 +207,11 @@ theorem closedScaleConstantV4_inf_ge_right_V4C {D : ClosedEarlyData} {U₁ U₂ 
   have := div_le_div_of_nonneg_right hm hS.le
   linarith
 
-theorem regScale_Cρ_of_le_V4C {D : ClosedEarlyData} {T U : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) (h : closedScaleConstantV4 D U R.stage ≤
+theorem regScale_Cρ_of_le {D : ClosedEarlyData} {T U : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) (h : closedScaleConstantV4 D U R.stage ≤
       closedScaleConstantV4 D T R.stage) :
     closedScaleConstantV4 D U R.stage * R.later.excl.Δ * R.later.scale.Λ < 1 / 10 ^ 6 := by
-  have hΔ := R.later.Δ_pos_VAL6
+  have hΔ := R.later.Δ_pos
   have hΛ := R.later.Λ_pos
   have hDL : 0 < R.later.excl.Δ * R.later.scale.Λ := mul_pos hΔ hΛ
   have h1 := mul_le_mul_of_nonneg_right h hDL.le
@@ -219,53 +219,18 @@ theorem regScale_Cρ_of_le_V4C {D : ClosedEarlyData} {T U : ClosedThresholdsV4 D
   rw [mul_assoc] at h2 ⊢
   linarith
 
-theorem rowsStrategyV4_constants_V4C (D : ClosedEarlyData) :
-    (rowsStrategyV4 D).Nb = (scaleStrategyV4 D).Nb ∧
-      (rowsStrategyV4 D).Nb = (partialRowsStrategyV4 D).Nb ∧
-      (rowsStrategyV4 D).Nb = (circleRowsStrategyV4 D).Nb ∧
-      (rowsStrategyV4 D).cw = (partialRowsStrategyV4 D).cw ∧
-      (rowsStrategyV4 D).cw = (circleRowsStrategyV4 D).cw ∧
-      (rowsStrategyV4 D).lpa02V = (partialRowsStrategyV4 D).lpa02V ∧
-      (rowsStrategyV4 D).lpa02V = (circleRowsStrategyV4 D).lpa02V ∧
-      (rowsStrategyV4 D).H = (partialRowsStrategyV4 D).H ∧
-      (rowsStrategyV4 D).H = (circleRowsStrategyV4 D).H ∧
-      (rowsStrategyV4 D).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
-      (partialRowsStrategyV4 D).I₁ = 1 ∧ (circleRowsStrategyV4 D).I₁ = 1 :=
+theorem rowsStrategy_constants (D : ClosedEarlyData) :
+    (rowsStrategy D).Nb = (scaleStrategy D).Nb ∧
+      (rowsStrategy D).Nb = (partialRowsStrategyV4 D).Nb ∧
+      (rowsStrategy D).Nb = (circleRowsStrategy D).Nb ∧
+      (rowsStrategy D).cw = (partialRowsStrategyV4 D).cw ∧
+      (rowsStrategy D).cw = (circleRowsStrategy D).cw ∧
+      (rowsStrategy D).lpa02V = (partialRowsStrategyV4 D).lpa02V ∧
+      (rowsStrategy D).lpa02V = (circleRowsStrategy D).lpa02V ∧
+      (rowsStrategy D).H = (partialRowsStrategyV4 D).H ∧
+      (rowsStrategy D).H = (circleRowsStrategy D).H ∧
+      (rowsStrategy D).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
+      (partialRowsStrategyV4 D).I₁ = 1 ∧ (circleRowsStrategy D).I₁ = 1 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-theorem exists_partialClosedThresholdValidityV4Rows_nbmax_V4C (K : ℕ) (hK : 10 ≤ K)
-    (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
-    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ T : ClosedThresholdsV4 (earlyDataSharedV4 K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataSharedV4 K) T ∧
-      T.Nb = maxNb_V4C ∧ T.cw = maxCw_V4C ∧
-      ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T,
-        closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage =
-          100 * ((earlyDataSharedV4 K).L₀ + 1) * (1 + (earlyDataSharedV4 K).bcut +
-            maxNb_V4C R.stage * maxCw_V4C R.stage / R.stage.Sig 0) ∧
-        (∀ j, stageNbAt_V4C R.stage j ≤ T.Nb R.stage ∧ stageCwAt_V4C R.stage j ≤ T.cw R.stage) ∧
-        closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.excl.Δ *
-          R.later.scale.Λ < 1 / 10 ^ 6 := by
-  obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataSharedV4_fields_VAL6 K
-  obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
-    exists_closed_realization_VAL6 K hK A hA Wseq gseq hf hg
-      (rowsStrategyNbMaxV4C (earlyDataSharedV4 K))
-  have hb : ClosedStrategyBelowV4 T (rowsStrategyV4 (earlyDataSharedV4 K)) :=
-    hTU.below_VAL6.trans_VAL6 (rowsStrategyNbMaxV4C_below_V4C _)
-  have hsc : ClosedStrategyBelowV4 T (scaleStrategyV4 (earlyDataSharedV4 K)) :=
-    hb.trans_VAL6 ((ClosedThresholdsV4.inf_below_left_VAL6 _ _).trans_VAL6
-      (ClosedThresholdsV4.inf_below_left_VAL6 _ _))
-  refine ⟨T, ⟨⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hlc, hTU.I₁_eq, fun m p => ?_, fun _ => hfam⟩,
-    hC, closedScaleBudgetV4_of_below_VAL6 hsc,
-    fun _ _ _ _ hεr hΛz _ _ F => closedRowOuts_of_below_VAL6 hC hb F hεr hΛz⟩,
-    hTU.Nb_eq, hTU.cw_eq, fun R => ?_⟩
-  · rw [hH m]
-    exact closed_standing_clauses_VAL K A Wseq gseq hg m p
-  · obtain ⟨h1, h2, h3⟩ := R.scaleConstant_maxNb_V4C hTU.Nb_eq hTU.cw_eq
-    refine ⟨h1, h2, ?_⟩
-    rw [h1]
-    exact h3
 
 end DifferentialGeometry.Geometry.Collapse

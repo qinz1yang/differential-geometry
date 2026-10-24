@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
   {γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem edge_coord_sub_Qn_fst_BAUGP
+theorem edge_coord_sub_Qn_fst
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) {j : X} (hj : j ∈ L.edgeB.centres) :

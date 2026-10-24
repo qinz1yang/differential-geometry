@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,17 +16,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem largeCap_crossing_count_of_nonResurgery_SupFn_P6XS (P : OrientedThreeStage.{u}) (g :
+theorem largeCap_crossing_count_of_nonResurgery_SupFn (P : OrientedThreeStage.{u}) (g :
     P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNR : ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -74,10 +76,10 @@ theorem largeCap_crossing_count_of_nonResurgery_SupFn_P6XS (P : OrientedThreeSta
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)

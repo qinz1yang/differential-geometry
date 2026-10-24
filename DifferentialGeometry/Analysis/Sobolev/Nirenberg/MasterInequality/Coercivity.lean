@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
+import DifferentialGeometry.Analysis.Elliptic.Coercivity
 
 noncomputable section
 
@@ -14,92 +15,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private def shiftedPrincipal
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    (u : E → ℝ) (k : Fin d) (h : ℝ) (x : E) : ℝ :=
-  ∑ i : Fin d, ∑ j : Fin d,
-    DifferentialGeometry.Analysis.Sobolev.translate k h
-      (fun y : E => B.a y i j) x *
-      DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-      DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x
-
-private def diffQuotGradient
-    (u : E → ℝ) (k : Fin d) (h : ℝ) (x : E) : E :=
-  WithLp.toLp 2 (fun i : Fin d =>
-    DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-
-omit [NeZero d] in
-private lemma diffQuotGradient_norm_sq
-    (u : E → ℝ) (k : Fin d) (h : ℝ) (x : E) :
-    ‖diffQuotGradient u k h x‖ ^ 2 =
-      ∑ i : Fin d,
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2 := by
-  unfold diffQuotGradient
-  rw [EuclideanSpace.norm_sq_eq]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  change ‖DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x‖ ^ 2 = _
-  rw [Real.norm_eq_abs, sq_abs]
-
-private theorem shiftedPrincipal_ge
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    (u : E → ℝ) (k : Fin d) (h : ℝ) {x : E}
-    (hx_translate : x + h • EuclideanSpace.single k 1 ∈ Ω) :
-    B.lam * ‖diffQuotGradient u k h x‖ ^ 2 ≤
-      shiftedPrincipal B u k h x := by
-  classical
-  set y : E := x + h • EuclideanSpace.single k 1 with hy_def
-  set ξ : E := diffQuotGradient u k h x with hξ_def
-  set V : Fin d → ℝ := fun i =>
-    DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-      (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) x with hV_def
-  have hξofLp : ξ.ofLp = V := by simp [hξ_def, hV_def, diffQuotGradient]
-  have hcoer : B.lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (B.a y) ξ⟫_ℝ :=
-    B.coercive y hx_translate ξ
-  have h_inner :
-      ⟪ξ, DeGiorgi.matMulE (B.a y) ξ⟫_ℝ =
-        ∑ i : Fin d, ∑ j : Fin d,
-          B.a y i j * V i * V j := by
-    have hmatofLp : (DeGiorgi.matMulE (B.a y) ξ).ofLp = (B.a y).mulVec V := by
-      rw [DeGiorgi.matMulE_ofLp, hξofLp]
-    change (DeGiorgi.matMulE (B.a y) ξ).ofLp ⬝ᵥ star ξ.ofLp = _
-    rw [hmatofLp, hξofLp]
-    have hstarV : (star V : Fin d → ℝ) = V := by
-      funext i; simp
-    rw [hstarV]
-    change ∑ i : Fin d, (B.a y).mulVec V i * V i = _
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    change (∑ j : Fin d, B.a y i j * V j) * V i = ∑ j : Fin d, B.a y i j * V i * V j
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    ring
-  have h_target :
-      shiftedPrincipal B u k h x =
-        ∑ i : Fin d, ∑ j : Fin d, B.a y i j * V i * V j := by
-    unfold shiftedPrincipal
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    change DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun z : E => B.a z i j) x *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) x *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single j 1)) x =
-          B.a y i j * V i * V j
-    rfl
-  rw [h_target]
-  rw [h_inner] at hcoer
-  exact hcoer
 
 private theorem principal_integrand_pointwise_decomposition
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -559,54 +474,6 @@ theorem nirenberg_principal_decomposition
     intro j _
     exact h_pair_int i j
 
-private theorem principal_pointwise_bound
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    (u : E → ℝ)
-    {η : E → ℝ}
-    (k : Fin d) {h : ℝ}
-    (hh_support : Metric.cthickening |h| (tsupport η) ⊆ Ω) (x : E) :
-    B.lam * (η x)^2 *
-      ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2 ≤
-      (η x)^2 * shiftedPrincipal B u k h x := by
-  by_cases hx : x ∈ tsupport η
-  · have hx_translate : x + h • EuclideanSpace.single k 1 ∈ Ω := by
-      apply hh_support
-      refine Metric.mem_cthickening_of_dist_le _ x |h| (tsupport η) hx ?_
-      have hsing_norm :
-          ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
-      have hdist_eq :
-          dist (x + h • EuclideanSpace.single k 1) x =
-            ‖h • EuclideanSpace.single k (1 : ℝ)‖ := by
-        rw [dist_eq_norm]
-        have hsub :
-            (x + h • EuclideanSpace.single k 1) - x =
-              h • EuclideanSpace.single k (1 : ℝ) := by
-          rw [add_sub_cancel_left]
-        rw [hsub]
-      rw [hdist_eq]
-      rw [norm_smul, hsing_norm, mul_one, Real.norm_eq_abs]
-    have h_bound :=
-      shiftedPrincipal_ge (d := d) B u k h hx_translate
-    have h_eta_nn : 0 ≤ (η x)^2 := sq_nonneg _
-    have h_grad_norm_sq :
-        ‖diffQuotGradient u k h x‖ ^ 2 =
-          ∑ i : Fin d,
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2 :=
-      diffQuotGradient_norm_sq (d := d) u k h x
-    rw [← h_grad_norm_sq]
-    have h_mul := mul_le_mul_of_nonneg_left h_bound h_eta_nn
-    have h_lhs_eq :
-        B.lam * (η x)^2 * ‖diffQuotGradient u k h x‖ ^ 2 =
-          (η x)^2 * (B.lam * ‖diffQuotGradient u k h x‖ ^ 2) := by
-      ring
-    rw [h_lhs_eq]
-    exact h_mul
-  · have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-    rw [hη_zero]
-    simp
-
 theorem principal_term_ge_lambda_norm_sq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -626,220 +493,66 @@ theorem principal_term_ge_lambda_norm_sq
             (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x
         ∂(volume : Measure E) := by
   classical
-  have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
+  let g : Fin d → E → ℝ := fun i x =>
+    DifferentialGeometry.Analysis.Sobolev.diffQuot k h
+      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x
+  have h_smooth : ∀ i : Fin d,
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) := by
+    intro i
+    have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
+      hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
+    have h_apply_smooth :
+        ContDiff ℝ (⊤ : ℕ∞)
+          (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
+      (ContinuousLinearMap.apply ℝ ℝ
+        (EuclideanSpace.single i (1 : ℝ))).contDiff
+    exact h_apply_smooth.comp h_fderiv_smooth
+  have hg_cont : ∀ i : Fin d, Continuous (g i) := by
+    intro i
+    exact continuous_diffQuot_of_contDiff (h_smooth i) k h
+  have hA_cont : ∀ i j : Fin d,
+      Continuous (fun x : E =>
+        DifferentialGeometry.Analysis.Sobolev.translate k h
+          (fun y : E => B.a y i j) x) := by
+    intro i j
+    exact continuous_translate_of_continuous (B.continuous_a i j) k h
   have h_eta_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
       funext y; ring
     rw [heq]
     exact hη_support.mul_right
-  have h_diffQuot_partial_u_cont : ∀ i : Fin d,
-      Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1))) := by
-    intro i
-    have h_smooth :
-        ContDiff ℝ (⊤ : ℕ∞)
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) := by
-      have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-        hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-      have h_apply_smooth :
-          ContDiff ℝ (⊤ : ℕ∞)
-            (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
-        (ContinuousLinearMap.apply ℝ ℝ
-          (EuclideanSpace.single i (1 : ℝ))).contDiff
-      exact h_apply_smooth.comp h_fderiv_smooth
-    exact continuous_diffQuot_of_contDiff (d := d) h_smooth k h
-  have h_a_cont : ∀ i j : Fin d, Continuous (fun y : E => B.a y i j) :=
-    fun i j => B.continuous_a i j
-  have h_translate_a_cont : ∀ i j : Fin d,
-      Continuous (DifferentialGeometry.Analysis.Sobolev.translate k h
-        (fun y : E => B.a y i j)) :=
-    fun i j => continuous_translate_of_continuous (d := d)
-      (h_a_cont i j) k h
-  have h_LHS_cont : Continuous (fun x : E =>
-      (η x)^2 * ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2) := by
-    refine (hη.continuous.pow 2).mul ?_
-    exact continuous_finsetSum _ (fun i _ => (h_diffQuot_partial_u_cont i).pow 2)
-  have h_LHS_support : HasCompactSupport (fun x : E =>
-      (η x)^2 * ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2) :=
-    h_eta_sq_support.mul_right
-  have h_LHS_int : Integrable (fun x : E =>
-      (η x)^2 * ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2)
-        volume :=
-    h_LHS_cont.integrable_of_hasCompactSupport h_LHS_support
-  have hT1_cont : ∀ i j : Fin d, Continuous (fun x : E =>
+  have hint : ∀ i j, Integrable (fun x =>
       DifferentialGeometry.Analysis.Sobolev.translate k h
-          (fun y : E => B.a y i j) x * (η x)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) := by
+          (fun y : E => B.a y i j) x *
+        η x ^ 2 * g i x * g j x) volume := by
     intro i j
-    refine ((((h_translate_a_cont i j).mul (hη.continuous.pow 2)).mul
-      (h_diffQuot_partial_u_cont i)).mul (h_diffQuot_partial_u_cont j))
-  have hT1_support : ∀ i j : Fin d, HasCompactSupport (fun x : E =>
+    have hcont : Continuous (fun x : E =>
+        DifferentialGeometry.Analysis.Sobolev.translate k h
+            (fun y : E => B.a y i j) x *
+          η x ^ 2 * g i x * g j x) :=
+      (((hA_cont i j).mul (hη.continuous.pow 2)).mul (hg_cont i)).mul (hg_cont j)
+    have hsupp : HasCompactSupport (fun x : E =>
+        DifferentialGeometry.Analysis.Sobolev.translate k h
+            (fun y : E => B.a y i j) x *
+          η x ^ 2 * g i x * g j x) :=
+      h_eta_sq_support.mul_left.mul_right.mul_right
+    exact hcont.integrable_of_hasCompactSupport hsupp
+  refine DifferentialGeometry.Analysis.Elliptic.integral_sq_mul_le_integral_matrix_quadratic_of_coercive
+    (Ω := tsupport η) (η := η)
+    (A := fun x i j =>
       DifferentialGeometry.Analysis.Sobolev.translate k h
-          (fun y : E => B.a y i j) x * (η x)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) := by
-    intro i j
-    have h_step1 : HasCompactSupport (fun x : E =>
-        DifferentialGeometry.Analysis.Sobolev.translate k h
-            (fun y : E => B.a y i j) x * (η x)^2) :=
-      h_eta_sq_support.mul_left
-    have h_step2 : HasCompactSupport (fun x : E =>
-        DifferentialGeometry.Analysis.Sobolev.translate k h
-            (fun y : E => B.a y i j) x * (η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x) :=
-      h_step1.mul_right
-    exact h_step2.mul_right
-  have hT1_int : ∀ i j : Fin d, Integrable (fun x : E =>
-      DifferentialGeometry.Analysis.Sobolev.translate k h
-          (fun y : E => B.a y i j) x * (η x)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)
-        volume := fun i j =>
-    (hT1_cont i j).integrable_of_hasCompactSupport (hT1_support i j)
-  have h_shiftedPrincipal_cont :
-      Continuous (fun x : E => (η x)^2 * shiftedPrincipal B u k h x) := by
-    refine (hη.continuous.pow 2).mul ?_
-    unfold shiftedPrincipal
-    refine continuous_finsetSum _ ?_
-    intro i _
-    refine continuous_finsetSum _ ?_
-    intro j _
-    refine ((h_translate_a_cont i j).mul (h_diffQuot_partial_u_cont i)).mul
-      (h_diffQuot_partial_u_cont j)
-  have h_shiftedPrincipal_support :
-      HasCompactSupport (fun x : E => (η x)^2 * shiftedPrincipal B u k h x) :=
-    h_eta_sq_support.mul_right
-  have h_shiftedPrincipal_int :
-      Integrable (fun x : E => (η x)^2 * shiftedPrincipal B u k h x) volume :=
-    h_shiftedPrincipal_cont.integrable_of_hasCompactSupport
-      h_shiftedPrincipal_support
-  have h_pointwise_ineq : ∀ x : E,
-      B.lam * ((η x)^2 * (∑ i : Fin d,
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2)) ≤
-        (η x)^2 * shiftedPrincipal B u k h x := by
-    intro x
-    have hpw := principal_pointwise_bound (d := d) B u (η := η) k hh_support x
-    have h_lhs_eq :
-        B.lam * ((η x)^2 * (∑ i : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2)) =
-          B.lam * (η x)^2 * (∑ i : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2) := by
-      ring
-    rw [h_lhs_eq]
-    exact hpw
-  have h_lhs_factor :
-      B.lam * ∫ x, (η x)^2 *
-          (∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2)
-        ∂(volume : Measure E) =
-      ∫ x, B.lam * ((η x)^2 *
-          (∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2))
-        ∂(volume : Measure E) := by
-    rw [integral_const_mul]
-  rw [h_lhs_factor]
-  have h_LHS_int_mul :
-      Integrable (fun x : E => B.lam * ((η x)^2 *
-          (∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2)))
-        volume := h_LHS_int.const_mul B.lam
-  have h_int_le :
-      ∫ x, B.lam * ((η x)^2 *
-          (∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2))
-        ∂(volume : Measure E) ≤
-      ∫ x, (η x)^2 * shiftedPrincipal B u k h x ∂(volume : Measure E) :=
-    integral_mono h_LHS_int_mul h_shiftedPrincipal_int h_pointwise_ineq
-  refine h_int_le.trans ?_
-  have h_pointwise_eq : ∀ x : E,
-      (η x)^2 * shiftedPrincipal B u k h x =
-        ∑ i : Fin d, ∑ j : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun y : E => B.a y i j) x * (η x)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x := by
-    intro x
-    unfold shiftedPrincipal
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    ring
-  have h_eq_fun :
-      (fun x : E => (η x)^2 * shiftedPrincipal B u k h x) =
-        (fun x : E => ∑ i : Fin d, ∑ j : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun y : E => B.a y i j) x * (η x)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) := by
-    funext x
-    exact h_pointwise_eq x
-  rw [h_eq_fun]
-  have h_inner_int : ∀ i : Fin d,
-      Integrable (fun x : E => ∑ j : Fin d,
-        DifferentialGeometry.Analysis.Sobolev.translate k h
-            (fun y : E => B.a y i j) x * (η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)
-      volume :=
-    fun i => integrable_finsetSum _ (fun j _ => hT1_int i j)
-  rw [show (fun x : E => ∑ i : Fin d, ∑ j : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun y : E => B.a y i j) x * (η x)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) =
-      (fun x : E => ∑ i : Fin d, (fun y : E => ∑ j : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun z : E => B.a z i j) y * (η y)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single j 1)) y) x)
-      from rfl]
-  rw [integral_finsetSum _ (fun i _ => h_inner_int i)]
-  refine le_of_eq ?_
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  rw [show (fun y : E => ∑ j : Fin d,
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun z : E => B.a z i j) y * (η y)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single j 1)) y) =
-      (fun y : E => ∑ j : Fin d, (fun z : E =>
-          DifferentialGeometry.Analysis.Sobolev.translate k h
-              (fun w : E => B.a w i j) z * (η z)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun w : E => (fderiv ℝ u w) (EuclideanSpace.single i 1)) z *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-              (fun w : E => (fderiv ℝ u w) (EuclideanSpace.single j 1)) z) y)
-      from rfl]
-  rw [integral_finsetSum _ (fun j _ => hT1_int i j)]
+        (fun y : E => B.a y i j) x)
+    (g := g) (hlam := B.ellipticity_pos) (hA := ?_)
+    (hη_supp := fun x hx => hx) (hint := ?_)
+  · intro x hx ξ
+    have hx_translate : x + h • EuclideanSpace.single k 1 ∈ Ω := by
+      apply hh_support
+      apply closedBall_subset_cthickening hx |h|
+      rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
+      simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
+    exact B.coercive (x + h • EuclideanSpace.single k 1) hx_translate ξ
+  · exact hint
 
 theorem nirenberg_master_inequality
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

@@ -104,7 +104,7 @@ theorem pullback_energy_closedBall_le_of_attachThinAnnulus
   have hsplit := DifferentialGeometry.Analysis.integral_quadratic_fderiv_attachThinAnnulus_closedBall
     A u v T hh hhR hR1 hwe
   have hsplitu := setIntegral_sdiff measurableSet_closedBall hue
-    (Metric.closedBall_subset_closedBall hR1)
+    (_root_.Metric.closedBall_subset_closedBall hR1)
   change (∫ z in Metric.closedBall (0 : ℂ) 1 \ Metric.closedBall (0 : ℂ) R, e u z) =
     (∫ z in Metric.closedBall (0 : ℂ) 1, e u z) -
       ∫ z in Metric.closedBall (0 : ℂ) R, e u z at hsplitu

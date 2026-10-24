@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientKappaLimit
 import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 

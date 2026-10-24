@@ -8,7 +8,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
-theorem exists_nearby_endpoint_of_no_bounded_factor
+theorem exists_interval_or_ray_of_no_bounded_factor
     {X : Type u} {Z : Type v} {Y : Type w}
     [MetricSpace X] [MetricSpace Z] [MetricSpace Y] [CompleteSpace Y]
     {p : X} {z : Z} {y : Y} {β η e β₂ Δ : ℝ}
@@ -42,7 +42,7 @@ theorem exists_nearby_endpoint_of_no_bounded_factor
     obtain ⟨f, _, _, hb, hd⟩ :=
       exists_factor_approximation_of_bounded_target F G hsegments hY hdiam hΔone hη
     exact hnobounded (ball z (600 * Δ)) ⟨z, mem_ball_self (by linarith)⟩ hb hd ⟨f⟩
-  exact exists_nearby_endpoint_of_no_plane_approximation H hβ₂ hβ₂small hΔ he hnoplane
+  exact exists_interval_or_ray_of_no_plane_approximation H hβ₂ hβ₂small hΔ he hnoplane
     (arbitrarily_short_curves_of_metric_segments hYsegments) hcomp hdim hlarge
 
 end DifferentialGeometry.MetricGeometry

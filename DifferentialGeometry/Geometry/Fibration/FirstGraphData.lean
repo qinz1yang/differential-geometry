@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.HeightComparison
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Card
 
-theorem card_filter_toFinset_eq_ncard_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite)
+theorem card_filter_toFinset_eq_ncard {Y : Type*} {s : Set Y} (hs : s.Finite)
     (p : (y : Y) → y ∈ s → Prop) [∀ y h, Decidable (p y h)] :
     ((Finset.univ : Finset hs.toFinset).filter
         (fun j => p j.1 ((Set.Finite.mem_toFinset _).mp j.2))).card =
@@ -42,11 +43,11 @@ theorem card_filter_toFinset_eq_ncard_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite
       exact ⟨_, hp⟩
   rw [hset, Set.ncard_coe_finset, Finset.card_map]
 
-theorem card_filter_toFinset_eq_ncard'_KA7 {Y : Type*} {s : Set Y} (hs : s.Finite)
+theorem card_filter_toFinset_eq_ncard' {Y : Type*} {s : Set Y} (hs : s.Finite)
     (p : Y → Prop) [DecidablePred p] :
     ((Finset.univ : Finset hs.toFinset).filter (fun j => p j.1)).card =
       {y | y ∈ s ∧ p y}.ncard := by
-  have h := card_filter_toFinset_eq_ncard_KA7 hs (fun y _ => p y)
+  have h := card_filter_toFinset_eq_ncard hs (fun y _ => p y)
   have hset : {y | ∃ _ : y ∈ s, p y} = {y | y ∈ s ∧ p y} := by
     ext y
     simp only [Set.mem_ofPred_eq, exists_prop]
@@ -84,14 +85,14 @@ def tcpListedEdges (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
     (i : X) : Finset L.edge.finite_centres.toFinset :=
   Finset.univ.filter fun j => (tsupport (L.edge.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
 
-theorem mem_tcpListedTags_KA7
+theorem mem_tcpListedTags
     {L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc}
     {Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V} {i : X} {t : CGPTag L Z} :
     t ∈ tcpListedTags L Z i ↔ tcpListedPred L Z i t := by
   classical
   simp [tcpListedTags]
 
-theorem mem_tcpListedEdges_KA7
+theorem mem_tcpListedEdges
     {L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc} {i : X}
     {j : L.edge.finite_centres.toFinset} :
     j ∈ tcpListedEdges L i ↔ (tsupport (L.edge.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty := by
@@ -99,7 +100,7 @@ theorem mem_tcpListedEdges_KA7
   simp [tcpListedEdges]
 
 open Classical in
-theorem tcpListed_card_KA7
+theorem tcpListed_card
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (hcount : ({j | j ∈ L.circle.centres ∧
@@ -125,18 +126,18 @@ theorem tcpListed_card_KA7
     Subtype.ext ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
   have hcSc : (Sc.card : ℝ) = {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSc, card_filter_toFinset_eq_ncard'_KA7 L.circle.finite_centres
+    rw [hSc, card_filter_toFinset_eq_ncard' L.circle.finite_centres
       (fun j => (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSs : (Ss.card : ℝ) = {j | j ∈ L.slim.centres ∧
       (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSs, card_filter_toFinset_eq_ncard'_KA7 L.slim.finite_centres
+    rw [hSs, card_filter_toFinset_eq_ncard' L.slim.finite_centres
       (fun j => (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSe : ((tcpListedEdges L i).card : ℝ) = {j | j ∈ L.edge.centres ∧
       (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [tcpListedEdges, card_filter_toFinset_eq_ncard'_KA7 L.edge.finite_centres
+    rw [tcpListedEdges, card_filter_toFinset_eq_ncard' L.edge.finite_centres
       (fun j => (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSz : (Sz.card : ℝ) = (zeroMeetingList Z i 10).ncard := by
-    rw [hSz, card_filter_toFinset_eq_ncard_KA7 Z.finite_centres
+    rw [hSz, card_filter_toFinset_eq_ncard Z.finite_centres
       (fun k hk => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
     rfl
@@ -145,7 +146,7 @@ theorem tcpListed_card_KA7
         Ss.image (fun j => (.inr (.inl j) : CGPTag L Z))) ∪
         Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : CGPTag L Z)) := by
     intro t ht
-    rw [mem_tcpListedTags_KA7] at ht
+    rw [mem_tcpListedTags] at ht
     simp only [Finset.mem_union, Finset.mem_image]
     rcases t with j | j | j | k | q
     · rcases ht with h | h
@@ -221,7 +222,7 @@ def tcpAcOf (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
 def tcpCcOf
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (i : X) : CGPTag P.toLocalChartFamily P.zero → ℝ²
-  | .inl j => (ρ j.1 / ρ i) • circleRaw_KA3 P j.1 i
+  | .inl j => (ρ j.1 / ρ i) • circleRaw P j.1 i
   | .inr _ => 0
 
 def tcpA1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
@@ -242,13 +243,13 @@ def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
     (i : X) : CGPTag L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRaw_KA3 L j.1 i
-  | .inr (.inr (.inl j)) => edgeRaw_KA3 L j.1 i
+  | .inr (.inr (.inl j)) => edgeRaw L j.1 i
   | .inr (.inr (.inr (.inl k))) =>
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i *
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
   | .inr (.inr (.inr (.inr _))) => 0
 
-theorem norm_smul_single_sub_KA7 (s a r : ℝ) (v : ℝ¹) :
+theorem norm_smul_single_sub (s a r : ℝ) (v : ℝ¹) :
     ‖s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r‖ =
       |s * a - v 0 - s * r| := by
   have h : s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r =
@@ -257,22 +258,22 @@ theorem norm_smul_single_sub_KA7 (s a r : ℝ) (v : ℝ¹) :
     fin_cases m
     simp
     ring
-  rw [h, norm_single_sub_eq_KA5]
+  rw [h, DifferentialGeometry.Geometry.Collapse.norm_single_sub]
   congr 1
   ring
 
-theorem norm_smul_single_sub'_KA7 (s d : ℝ) (v : ℝ¹) :
+theorem norm_smul_single_sub' (s d : ℝ) (v : ℝ¹) :
     ‖s • EuclideanSpace.single (0 : Fin 1) d - v‖ = |s * d - v 0| := by
   have h : s • EuclideanSpace.single (0 : Fin 1) d = EuclideanSpace.single (0 : Fin 1) (s * d) := by
     ext m
     fin_cases m
     simp
-  rw [h, norm_single_sub_eq_KA5]
+  rw [h, DifferentialGeometry.Geometry.Collapse.norm_single_sub]
 
-theorem norm_proj_comp_le_KA7 (A : ℝ² →L[ℝ] ℝ¹) (hA : ‖A‖ ≤ 1) :
+theorem norm_proj_comp_le (A : ℝ² →L[ℝ] ℝ¹) (hA : ‖A‖ ≤ 1) :
     ‖(EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 1 := by
   refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-  have h := norm_euclideanProj_le_KA6 (0 : Fin 1)
+  have h := norm_euclideanProj_le (0 : Fin 1)
   nlinarith [norm_nonneg A, norm_nonneg (EuclideanSpace.proj (0 : Fin 1) : ℝ¹ →L[ℝ] ℝ)]
 
 end Rows
@@ -285,7 +286,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem tcp05_height_data_KA7
+theorem height_data
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
     (hball : ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
@@ -340,7 +341,7 @@ theorem tcp05_height_data_KA7
   · rcases hH.2 hex with hlow | ⟨B, hB, hhigh⟩
     · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
       · intro y hy k hk
-        have hkl := (mem_tcpListedEdges_KA7 (i := i)).mp hk
+        have hkl := (mem_tcpListedEdges (i := i)).mp hk
         have hkc := (Set.Finite.mem_toFinset _).mp k.2
         rw [(hlow y hy).2 k.1 hkc (hball k.1 hkc hkl hy), zero_div, hg0, mul_one]
       · intro y hy
@@ -353,17 +354,17 @@ theorem tcp05_height_data_KA7
     · refine ⟨fun y => P.edge.smoothing y / ρ y, (EuclideanSpace.proj (0 : Fin 1)).comp B,
         P.edge.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (cgpCircleCoord P.toLocalChartFamily i hi i),
-        norm_proj_comp_le_KA7 B
+        norm_proj_comp_le B
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
-        have hkl := (mem_tcpListedEdges_KA7 (i := i)).mp hk
+        have hkl := (mem_tcpListedEdges (i := i)).mp hk
         have hkc := (Set.Finite.mem_toFinset _).mp k.2
         exact P.edge.cutoff_eq_formula hkc (hball k.1 hkc hkl hy)
       · obtain ⟨-, -, hsm, hval, hder⟩ := hhigh x hx
         refine ⟨hsm, ?_, fun w => ?_⟩
         · have h := hval
-          rw [norm_single_sub_eq_KA5, map_sub] at h
+          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub] at h
           have he : P.edge.smoothing x / ρ x -
               ((EuclideanSpace.proj (0 : Fin 1)).comp B
                   (cgpCircleCoord P.toLocalChartFamily i hi x) +
@@ -379,11 +380,11 @@ theorem tcp05_height_data_KA7
           rw [he]
           exact h
         · have h := (hder w).1
-          rw [norm_single_sub_eq_KA5] at h
+          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
           exact h
   · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
     · intro y _ k hk
-      have hkl := (mem_tcpListedEdges_KA7 (i := i)).mp hk
+      have hkl := (mem_tcpListedEdges (i := i)).mp hk
       exact (hex ⟨k.1, (Set.Finite.mem_toFinset _).mp k.2, hkl⟩).elim
     · intro y hy
       right

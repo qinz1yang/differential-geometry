@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-theorem exists_connectedComponentComplex_space_eq_of_closed_partition_LTP3
+theorem exists_connectedComponentComplex_space_eq_of_closed_partition
     (K : Geometry.SimplicialComplex ℝ E) {S T : Set E}
     (hS : IsClosed S) (hT : IsClosed T) (hconn : IsConnected S)
     (hdis : Disjoint S T) (hcover : K.space = S ∪ T) :
@@ -32,7 +32,7 @@ theorem exists_connectedComponentComplex_space_eq_of_closed_partition_LTP3
     (hsdiff.symm ▸ hconn.isPreconnected) ⟨hx, disjoint_left.mp hdis hx⟩
   simpa only [hdis.inter_eq, sdiff_empty, hsdiff] using h
 
-theorem isClosed_component_and_rest_LTP3 (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
+theorem isClosed_component_and_rest (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
     (x : E) :
     IsClosed (connectedComponentIn L.space x) ∧
       IsClosed (L.space \ connectedComponentIn L.space x) := by
@@ -63,7 +63,7 @@ theorem isClosed_component_and_rest_LTP3 (L : Geometry.SimplicialComplex ℝ E) 
     · rintro ⟨hy, hyc⟩; exact ⟨hy, hyc⟩
 
 open Classical in
-theorem exists_boundary_component_of_oneSided_LTP3
+theorem exists_boundary_component_of_oneSided
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
     (hLK : L.space ⊆ K.space) (hB : Disjoint L.space (boundaryComplex 3 K).space)
@@ -77,29 +77,29 @@ theorem exists_boundary_component_of_oneSided_LTP3
       (connectedComponentComplex (boundaryComplex 3 R) c).space = connectedComponentIn L.space x := by
   have hRc : IsClosed R.space := (isPolyhedron_space R).isClosed
   have hLc : IsClosed L.space := (isPolyhedron_space L).isClosed
-  obtain ⟨-, hbd⟩ := isCombinatorialManifoldWithBoundary_of_oneSided_LTP3 hK hL hLK hB hRK
+  obtain ⟨-, hbd⟩ := isCombinatorialManifoldWithBoundary_of_oneSided hK hL hLK hB hRK
     hopen hdense hone
   set T := connectedComponentIn L.space x with hTdef
-  obtain ⟨hTc, hrestc⟩ := isClosed_component_and_rest_LTP3 L x
+  obtain ⟨hTc, hrestc⟩ := isClosed_component_and_rest L x
   have hTL : T ⊆ L.space := connectedComponentIn_subset _ _
   have hTconn : IsConnected T := isConnected_connectedComponentIn_iff.mpr hxL
   have hLRopen : ∀ p ∈ L.space ∩ R.space, L.space ∩ R.space ∈ 𝓝[L.space] p := by
     intro p hp
     obtain ⟨C, D, -, -, hsub, -, -, -, -, N, hN, hNC⟩ :=
-      exists_side_ball_pair_LTP3 hK hL hLK hB hRK hopen hdense hone hp
+      exists_side_ball_pair hK hL hLK hB hRK hopen hdense hone hp
     have hN' : N ∈ 𝓝[L.space] p := nhdsWithin_mono p hLK hN
     refine Filter.mem_of_superset (Filter.inter_mem hN' self_mem_nhdsWithin) ?_
     rintro z ⟨hzN, hzL⟩
     exact ⟨hzL, hsub (hNC ⟨hzL, hzN⟩)⟩
   have hTR : T ⊆ R.space := by
-    have h := subset_or_disjoint_LTP3 (K := L.space) (L := ∅) (R := L.space ∩ R.space)
+    have h := subset_or_disjoint (K := L.space) (L := ∅) (R := L.space ∩ R.space)
       (hLc.inter hRc) (fun y hy => hLRopen y hy.1) hTconn.isPreconnected hTL
       (disjoint_empty _)
     rcases h with h | h
     · exact fun y hy => (h hy).2
     · exact (disjoint_left.mp h (mem_connectedComponentIn hxL) ⟨hxL, hxR⟩).elim
   refine ⟨hTR, ?_⟩
-  refine exists_connectedComponentComplex_space_eq_of_closed_partition_LTP3 (boundaryComplex 3 R)
+  refine exists_connectedComponentComplex_space_eq_of_closed_partition (boundaryComplex 3 R)
     hTc (T := ((L.space \ T) ∩ R.space) ∪ (R.space ∩ (boundaryComplex 3 K).space))
     ((hrestc.inter hRc).union (hRc.inter (isPolyhedron_space (boundaryComplex 3 K)).isClosed))
     hTconn ?_ ?_

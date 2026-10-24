@@ -493,7 +493,7 @@ theorem exists_isSubdivision_section34CarrierSupport_subset [T2Space M₁]
     (O : ι → Set M₁) (hO : ∀ i, IsOpen (O i)) (hcover : U ⊆ ⋃ i, O i) :
     ∃ 𝒦₁ : LocallyFinitePLPieceIn Ea 3 M₁ U, IsSubdivision 𝒦₁.complex 𝒦.complex ∧
       𝒦₁.map = 𝒦.map ∧ IsCombinatorialManifold 3 𝒦₁.complex ∧
-      ∀ t ∈ 𝒦₁.complex.faces, ∃ i, Section34CarrierSupport 𝒦₁ t ⊆ O i := by
+      ∀ t ∈ 𝒦₁.complex.faces, ∃ i, CarrierSupport 𝒦₁ t ⊆ O i := by
   classical
   have hN : ∀ s ∈ 𝒦.complex.faces, s.card ≤ 3 + 1 := by
     intro s hs

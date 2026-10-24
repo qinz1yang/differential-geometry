@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.TimeSupremumTrace
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.FiniteProduct
+import DifferentialGeometry.Analysis.Normed.Lp.PiLpLipschitz
 
 section
 
@@ -12,33 +13,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {ι : Type*} [Fintype ι]
 variable {X Y : ι → Type*} [∀ i, SeminormedAddCommGroup (X i)] [∀ i, SeminormedAddCommGroup (Y i)]
-
-private theorem piLp_two_dist_le_of_componentwise {C : ℝ} (hC : 0 ≤ C)
-    (Φ : PiLp 2 X → PiLp 2 Y) {x x' : PiLp 2 X}
-    (hΦ : ∀ i, dist (Φ x i) (Φ x' i) ≤ C * dist (x i) (x' i)) :
-    dist (Φ x) (Φ x') ≤ C * dist x x' := by
-  rw [PiLp.dist_eq_of_L2 (β := Y) (Φ x) (Φ x'), PiLp.dist_eq_of_L2 (β := X) x x']
-  have hsum : (∑ i, dist (Φ x i) (Φ x' i) ^ 2) ≤
-      C ^ 2 * (∑ i, dist (x i) (x' i) ^ 2) := by
-    calc
-      (∑ i, dist (Φ x i) (Φ x' i) ^ 2) ≤
-          ∑ i, (C * dist (x i) (x' i)) ^ 2 :=
-        Finset.sum_le_sum (fun i _ => by
-          have hi := hΦ i
-          nlinarith [(show 0 ≤ dist (Φ x i) (Φ x' i) from dist_nonneg),
-            (show 0 ≤ dist (x i) (x' i) from dist_nonneg)])
-      _ = C ^ 2 * (∑ i, dist (x i) (x' i) ^ 2) := by
-        rw [Finset.mul_sum]
-        simp_rw [mul_pow]
-  have hleft : 0 ≤ Real.sqrt (∑ i, dist (Φ x i) (Φ x' i) ^ 2) := Real.sqrt_nonneg _
-  have hright : 0 ≤ C * Real.sqrt (∑ i, dist (x i) (x' i) ^ 2) :=
-    mul_nonneg hC (Real.sqrt_nonneg _)
-  have hsqrt : Real.sqrt (∑ i, dist (Φ x i) (Φ x' i) ^ 2) ^ 2 ≤
-      (C * Real.sqrt (∑ i, dist (x i) (x' i) ^ 2)) ^ 2 := by
-    rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _)),
-      mul_pow, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
-    exact hsum
-  nlinarith
 
 end DifferentialGeometry.Analysis
 
@@ -83,12 +57,17 @@ theorem maximalRegularityDuhamelSolutionFieldPi_dist_le (hT : 0 < T)
     (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
     dist (maximalRegularityDuhamelSolutionFieldPi hT u₀ F)
         (maximalRegularityDuhamelSolutionFieldPi hT u₀ F') ≤ (1 + T) * dist F F' := by
-  apply piLp_two_dist_le_of_componentwise (by linarith : 0 ≤ 1 + T)
-  intro i
-  change dist (maximalRegularityDuhamelSolutionField a hT (u₀ i) (F i))
-      (maximalRegularityDuhamelSolutionField a hT (u₀ i) (F' i)) ≤ _
-  simpa only [dist_eq_norm] using
-    maximalRegularityDuhamelSolutionField_dist_le hT h_compact (u₀ i) (F i) (F' i)
+  have hLip := PiLp.lipschitzWith_of_componentwise
+    (C := ⟨1 + T, by linarith⟩)
+    (Phi := maximalRegularityDuhamelSolutionFieldPi (ι := ι) hT u₀)
+    (by
+      intro i x x'
+      change dist (maximalRegularityDuhamelSolutionField a hT (u₀ i) (x i))
+        (maximalRegularityDuhamelSolutionField a hT (u₀ i) (x' i)) ≤
+        (⟨1 + T, by linarith⟩ : NNReal) * dist (x i) (x' i)
+      simpa only [dist_eq_norm] using
+        maximalRegularityDuhamelSolutionField_dist_le hT h_compact (u₀ i) (x i) (x' i))
+  exact hLip.dist_le_mul F F' 
 
 theorem maximalRegularityDuhamelSolutionFieldHa1Pi_dist_le (hT : 0 < T) (hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -97,12 +76,17 @@ theorem maximalRegularityDuhamelSolutionFieldHa1Pi_dist_le (hT : 0 < T) (hT1 : T
     dist (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ F)
         (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ F') ≤
       (2 * Real.sqrt T) * dist F F' := by
-  apply piLp_two_dist_le_of_componentwise (by positivity : 0 ≤ 2 * Real.sqrt T)
-  intro i
-  change dist (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (F i))
-      (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (F' i)) ≤ _
-  simpa only [dist_eq_norm] using
-    maximalRegularityDuhamelSolutionFieldHa1_dist_le hT hT1 h_compact (u₀ i) (F i) (F' i)
+  have hLip := PiLp.lipschitzWith_of_componentwise
+    (C := ⟨2 * Real.sqrt T, by positivity⟩)
+    (Phi := maximalRegularityDuhamelSolutionFieldHa1Pi (ι := ι) hT u₀)
+    (by
+      intro i x x'
+      change dist (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (x i))
+        (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (x' i)) ≤
+        (⟨2 * Real.sqrt T, by positivity⟩ : NNReal) * dist (x i) (x' i)
+      simpa only [dist_eq_norm] using
+        maximalRegularityDuhamelSolutionFieldHa1_dist_le hT hT1 h_compact (u₀ i) (x i) (x' i))
+  exact hLip.dist_le_mul F F' 
 
 def maximalRegularityDuhamelMapPi (hT : 0 < T)
     (u₀ : ι → TensorHs (I := I) (M := M) g r s (a + 2))
@@ -135,12 +119,17 @@ theorem maximalRegularityDuhamelMapPi_dist_le (hT : 0 < T)
     (F F' : PiLp 2 (fun _ : ι => timeL2 (TensorHs (I := I) (M := M) g r s a) T)) :
     dist (maximalRegularityDuhamelMapPi hT u₀ F)
         (maximalRegularityDuhamelMapPi hT u₀ F') ≤ 2 * dist F F' := by
-  apply piLp_two_dist_le_of_componentwise (by norm_num : (0 : ℝ) ≤ 2)
-  intro i
-  change dist (maximalRegularityDuhamelMap a hT (u₀ i) (F i))
-      (maximalRegularityDuhamelMap a hT (u₀ i) (F' i)) ≤ _
-  simpa only [dist_eq_norm] using
-    maximalRegularityDuhamelMap_dist_le hT h_compact (u₀ i) (F i) (F' i)
+  have hLip := PiLp.lipschitzWith_of_componentwise
+    (C := ⟨2, by norm_num⟩)
+    (Phi := maximalRegularityDuhamelMapPi (ι := ι) hT u₀)
+    (by
+      intro i x x'
+      change dist (maximalRegularityDuhamelMap a hT (u₀ i) (x i))
+        (maximalRegularityDuhamelMap a hT (u₀ i) (x' i)) ≤
+        (⟨2, by norm_num⟩ : NNReal) * dist (x i) (x' i)
+      simpa only [dist_eq_norm] using
+        maximalRegularityDuhamelMap_dist_le hT h_compact (u₀ i) (x i) (x' i))
+  exact hLip.dist_le_mul F F' 
 
 omit [Fintype ι] in
 theorem timeL2Inclusion_maximalRegularityDuhamelSolutionFieldPi

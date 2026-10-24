@@ -12,17 +12,17 @@ open scoped Topology ENNReal NNReal Nat ContDiff
 
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
-def risingF_F3C (s : ℝ) : ℕ → ℝ
+def risingF (s : ℝ) : ℕ → ℝ
   | 0 => 1
-  | n + 1 => risingF_F3C s n * (s + n)
+  | n + 1 => HarmonicMap.risingF s n * (s + n)
 
-@[simp] theorem risingF_F3C_zero (s : ℝ) : risingF_F3C s 0 = 1 := rfl
+@[simp] theorem risingF_F3C_zero (s : ℝ) : risingF s 0 = 1 := rfl
 
 theorem risingF_F3C_succ (s : ℝ) (n : ℕ) :
-    risingF_F3C s (n + 1) = risingF_F3C s n * (s + n) := rfl
+    risingF s (n + 1) = risingF s n * (s + n) := rfl
 
 theorem risingF_F3C_succ_left (s : ℝ) (n : ℕ) :
-    risingF_F3C s (n + 1) = s * risingF_F3C (s + 1) n := by
+    risingF s (n + 1) = s * risingF (s + 1) n := by
   induction n with
   | zero => simp [risingF_F3C_succ]
   | succ n ih =>
@@ -30,7 +30,7 @@ theorem risingF_F3C_succ_left (s : ℝ) (n : ℕ) :
       push_cast
       ring
 
-theorem risingF_F3C_nonneg {s : ℝ} (hs : 0 ≤ s) (n : ℕ) : 0 ≤ risingF_F3C s n := by
+theorem risingF_F3C_nonneg {s : ℝ} (hs : 0 ≤ s) (n : ℕ) : 0 ≤ risingF s n := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -38,14 +38,14 @@ theorem risingF_F3C_nonneg {s : ℝ} (hs : 0 ≤ s) (n : ℕ) : 0 ≤ risingF_F3
       exact mul_nonneg ih (by positivity)
 
 theorem risingF_F3C_mono {s s' : ℝ} (hs : 0 ≤ s) (hss' : s ≤ s') (n : ℕ) :
-    risingF_F3C s n ≤ risingF_F3C s' n := by
+    risingF s n ≤ risingF s' n := by
   induction n with
   | zero => simp
   | succ n ih =>
       rw [risingF_F3C_succ, risingF_F3C_succ]
       exact mul_le_mul ih (by linarith) (by positivity) (risingF_F3C_nonneg (hs.trans hss') n)
 
-theorem risingF_F3C_one (n : ℕ) : risingF_F3C 1 n = n ! := by
+theorem risingF_F3C_one (n : ℕ) : risingF 1 n = n ! := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -53,24 +53,24 @@ theorem risingF_F3C_one (n : ℕ) : risingF_F3C 1 n = n ! := by
       push_cast
       ring
 
-theorem risingF_F3C_half_le_factorial (n : ℕ) : risingF_F3C (1 / 2) n ≤ n ! := by
+theorem risingF_F3C_half_le_factorial (n : ℕ) : risingF (1 / 2) n ≤ n ! := by
   rw [← risingF_F3C_one]
   exact risingF_F3C_mono (by norm_num) (by norm_num) n
 
 theorem risingF_F3C_three_halves (k : ℕ) :
-    risingF_F3C (3 / 2) k = (2 * k + 1) * risingF_F3C (1 / 2) k := by
+    risingF (3 / 2) k = (2 * k + 1) * risingF (1 / 2) k := by
   have h1 := risingF_F3C_succ_left (1 / 2) k
   have h2 := risingF_F3C_succ (1 / 2) k
   rw [show (1 / 2 : ℝ) + 1 = 3 / 2 by norm_num] at h1
   linarith
 
 theorem risingF_F3C_add_antidiagonal (a b : ℝ) (n : ℕ) :
-    risingF_F3C (a + b) n =
-      ∑ ij ∈ antidiagonal n, (n.choose ij.1 : ℝ) * (risingF_F3C a ij.1 * risingF_F3C b ij.2) := by
+    risingF (a + b) n =
+      ∑ ij ∈ antidiagonal n, (n.choose ij.1 : ℝ) * (risingF a ij.1 * risingF b ij.2) := by
   induction n with
   | zero => simp
   | succ n ih =>
-      rw [sum_antidiagonal_choose_succ_mul (fun i j => risingF_F3C a i * risingF_F3C b j) n,
+      rw [sum_antidiagonal_choose_succ_mul (fun i j => risingF a i * risingF b j) n,
         ← sum_add_distrib, risingF_F3C_succ, ih, sum_mul]
       refine sum_congr rfl fun ij hij => ?_
       have hij' : ij.1 + ij.2 = n := mem_antidiagonal.mp hij
@@ -81,27 +81,27 @@ theorem risingF_F3C_add_antidiagonal (a b : ℝ) (n : ℕ) :
       ring
 
 theorem risingF_F3C_add (a b : ℝ) (n : ℕ) :
-    risingF_F3C (a + b) n =
-      ∑ i ∈ range (n + 1), (n.choose i : ℝ) * risingF_F3C a i * risingF_F3C b (n - i) := by
+    risingF (a + b) n =
+      ∑ i ∈ range (n + 1), (n.choose i : ℝ) * risingF a i * risingF b (n - i) := by
   rw [risingF_F3C_add_antidiagonal, Nat.sum_antidiagonal_eq_sum_range_succ
-    (fun i j => (n.choose i : ℝ) * (risingF_F3C a i * risingF_F3C b j)) n]
+    (fun i j => (n.choose i : ℝ) * (risingF a i * risingF b j)) n]
   refine sum_congr rfl fun i _ => ?_
   ring
 
-theorem sum_majorant_eq_F3C (A S H lam : ℝ) (ℓ n : ℕ) :
+theorem sum_majorant_eq (A S H lam : ℝ) (ℓ n : ℕ) :
     ∑ i ∈ range (n + 1), (n.choose i : ℝ) *
         (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
-          risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
-        (lam * H ^ (n - i + 1) * risingF_F3C (1 / 2) (n - i) / 2) =
+          risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
+        (lam * H ^ (n - i + 1) * risingF (1 / 2) (n - i) / 2) =
       (lam * S) * (A * (ℓ ! : ℝ) * S ^ ℓ * H ^ (n + 1) *
-        risingF_F3C (((ℓ : ℝ) + 1) / 2) (n + 1)) := by
+        risingF (((ℓ : ℝ) + 1) / 2) (n + 1)) := by
   have hterm : ∀ i ∈ range (n + 1), (n.choose i : ℝ) *
         (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
-          risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
-        (lam * H ^ (n - i + 1) * risingF_F3C (1 / 2) (n - i) / 2) =
+          risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
+        (lam * H ^ (n - i + 1) * risingF (1 / 2) (n - i) / 2) =
       (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ (n + 1) * lam / 2) *
-        ((n.choose i : ℝ) * risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i *
-          risingF_F3C (1 / 2) (n - i)) := by
+        ((n.choose i : ℝ) * risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i *
+          risingF (1 / 2) (n - i)) := by
     intro i hi
     have hin : i ≤ n := Nat.lt_succ_iff.mp (mem_range.mp hi)
     have hp : H ^ i * H ^ (n - i + 1) = H ^ (n + 1) := by
@@ -110,11 +110,11 @@ theorem sum_majorant_eq_F3C (A S H lam : ℝ) (ℓ n : ℕ) :
       omega
     calc (n.choose i : ℝ) *
           (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
-            risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
-          (lam * H ^ (n - i + 1) * risingF_F3C (1 / 2) (n - i) / 2)
+            risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
+          (lam * H ^ (n - i + 1) * risingF (1 / 2) (n - i) / 2)
         = (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * (H ^ i * H ^ (n - i + 1)) * lam / 2) *
-          ((n.choose i : ℝ) * risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i *
-            risingF_F3C (1 / 2) (n - i)) := by ring
+          ((n.choose i : ℝ) * risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i *
+            risingF (1 / 2) (n - i)) := by ring
       _ = _ := by rw [hp]
   rw [sum_congr rfl hterm, ← mul_sum, ← risingF_F3C_add, risingF_F3C_succ_left,
     Nat.factorial_succ]
@@ -125,7 +125,7 @@ theorem sum_majorant_eq_F3C (A S H lam : ℝ) (ℓ n : ℕ) :
   push_cast
   ring
 
-theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
+theorem norm_iteratedFDerivWithin_comp_le_risingF_aux.{u} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Fu Gu : Type u} [NormedAddCommGroup Fu]
     [NormedSpace ℝ Fu] [NormedAddCommGroup Gu] [NormedSpace ℝ Gu] {g : Fu → Gu} {f : E → Fu}
     {n : ℕ} {s : Set E} {t : Set Fu} {x : E} (hg : ContDiffOn ℝ n g t) (hf : ContDiffOn ℝ n f s)
@@ -134,9 +134,9 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
     (ℓ : ℕ)
     (hC : ∀ m, m ≤ n → ‖iteratedFDerivWithin ℝ m g t (f x)‖ ≤ A * ((ℓ + m)! : ℝ) * S ^ (ℓ + m))
     (hD : ∀ j, 1 ≤ j → j ≤ n →
-      ‖iteratedFDerivWithin ℝ j f s x‖ ≤ lam * H ^ j * risingF_F3C (1 / 2) (j - 1) / 2) :
+      ‖iteratedFDerivWithin ℝ j f s x‖ ≤ lam * H ^ j * risingF (1 / 2) (j - 1) / 2) :
     ‖iteratedFDerivWithin ℝ n (g ∘ f) s x‖ ≤
-      A * (ℓ ! : ℝ) * S ^ ℓ * H ^ n * risingF_F3C (((ℓ : ℝ) + 1) / 2) n := by
+      A * (ℓ ! : ℝ) * S ^ ℓ * H ^ n * risingF (((ℓ : ℝ) + 1) / 2) n := by
   induction n using Nat.case_strong_induction_on generalizing Gu ℓ with
   | hz =>
     have h := hC 0 le_rfl
@@ -147,7 +147,7 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
   have I : ∀ i ∈ Finset.range (n + 1),
       ‖iteratedFDerivWithin ℝ i (fderivWithin ℝ g t ∘ f) s x‖ ≤
         A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
-          risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i := by
+          risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i := by
     intro i hi
     simp only [Finset.mem_range_succ_iff] at hi
     apply IH i hi
@@ -165,13 +165,13 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
     · intro j hj h'j
       exact hD j hj (h'j.trans (hi.trans n.le_succ))
   have J : ∀ i, ‖iteratedFDerivWithin ℝ (n - i) (fderivWithin ℝ f s) s x‖ ≤
-      lam * H ^ (n - i + 1) * risingF_F3C (1 / 2) (n - i) / 2 := by
+      lam * H ^ (n - i + 1) * risingF (1 / 2) (n - i) / 2 := by
     intro i
     have h := hD (n - i + 1) (by simp) (Nat.succ_le_succ tsub_le_self)
     simp only [Nat.add_sub_cancel] at h
     simpa [iteratedFDerivWithin_succ_eq_comp_right hs hx] using h
   have hP : 0 ≤ A * (ℓ ! : ℝ) * S ^ ℓ * H ^ (n + 1) *
-      risingF_F3C (((ℓ : ℝ) + 1) / 2) (n + 1) := by
+      risingF (((ℓ : ℝ) + 1) / 2) (n + 1) := by
     have := risingF_F3C_nonneg (s := ((ℓ : ℝ) + 1) / 2) (by positivity) (n + 1)
     positivity
   calc
@@ -194,20 +194,20 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
         hs hx le_rfl (ContinuousLinearMap.norm_compL_le ℝ E Fu Gu)
     _ ≤ ∑ i ∈ Finset.range (n + 1), (n.choose i : ℝ) *
         (A * ((ℓ + 1 : ℕ)! : ℝ) * S ^ (ℓ + 1) * H ^ i *
-          risingF_F3C ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
-        (lam * H ^ (n - i + 1) * risingF_F3C (1 / 2) (n - i) / 2) := by
+          risingF ((((ℓ + 1 : ℕ) : ℝ) + 1) / 2) i) *
+        (lam * H ^ (n - i + 1) * risingF (1 / 2) (n - i) / 2) := by
       gcongr with i hi
       · have := risingF_F3C_nonneg (s := (((ℓ + 1 : ℕ) : ℝ) + 1) / 2) (by positivity) i
         positivity
       · exact I i hi
       · exact J i
     _ = (lam * S) * (A * (ℓ ! : ℝ) * S ^ ℓ * H ^ (n + 1) *
-        risingF_F3C (((ℓ : ℝ) + 1) / 2) (n + 1)) := sum_majorant_eq_F3C A S H lam ℓ n
+        risingF (((ℓ : ℝ) + 1) / 2) (n + 1)) := sum_majorant_eq A S H lam ℓ n
     _ ≤ 1 * (A * (ℓ ! : ℝ) * S ^ ℓ * H ^ (n + 1) *
-        risingF_F3C (((ℓ : ℝ) + 1) / 2) (n + 1)) := mul_le_mul_of_nonneg_right hlamS hP
+        risingF (((ℓ : ℝ) + 1) / 2) (n + 1)) := mul_le_mul_of_nonneg_right hlamS hP
     _ = _ := one_mul _
 
-theorem norm_iteratedFDeriv_comp_le_risingF_F3C.{u} {E : Type*}
+theorem norm_iteratedFDeriv_comp_le_risingF.{u} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Fu Gu : Type u} [NormedAddCommGroup Fu]
     [NormedSpace ℝ Fu] [NormedAddCommGroup Gu] [NormedSpace ℝ Gu] {g : Fu → Gu} {f : E → Fu}
     {n : ℕ} {s : Set E} {t : Set Fu} {x : E} (hg : ContDiffOn ℝ n g t) (hf : ContDiffOn ℝ n f s)
@@ -215,9 +215,9 @@ theorem norm_iteratedFDeriv_comp_le_risingF_F3C.{u} {E : Type*}
     {A S H lam : ℝ} (hA : 0 ≤ A) (hS : 0 ≤ S) (hH : 0 ≤ H) (hlamS : lam * S ≤ 1)
     (hC : ∀ m, m ≤ n → ‖iteratedFDeriv ℝ m g (f x)‖ ≤ A * (m ! : ℝ) * S ^ m)
     (hD : ∀ j, 1 ≤ j → j ≤ n →
-      ‖iteratedFDeriv ℝ j f x‖ ≤ lam * H ^ j * risingF_F3C (1 / 2) (j - 1) / 2) :
-    ‖iteratedFDeriv ℝ n (g ∘ f) x‖ ≤ A * H ^ n * risingF_F3C (1 / 2) n := by
-  have h := norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C hg hf ht.uniqueDiffOn
+      ‖iteratedFDeriv ℝ j f x‖ ≤ lam * H ^ j * risingF (1 / 2) (j - 1) / 2) :
+    ‖iteratedFDeriv ℝ n (g ∘ f) x‖ ≤ A * H ^ n * risingF (1 / 2) n := by
+  have h := norm_iteratedFDerivWithin_comp_le_risingF_aux hg hf ht.uniqueDiffOn
     hs.uniqueDiffOn hst hx hA hS hH hlamS 0
     (fun m hm => by
       rw [iteratedFDerivWithin_of_isOpen m ht (hst hx), zero_add]
@@ -233,7 +233,7 @@ section Cauchy
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-theorem norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall_F3C {Γ : F → G}
+theorem norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall {Γ : F → G}
     {p : FormalMultilinearSeries ℝ F G} {y : F} {r : ℝ≥0∞} (h : HasFPowerSeriesOnBall Γ p y r)
     (m : ℕ) : ‖iteratedFDeriv ℝ m Γ y‖ ≤ (m ! : ℝ) * ‖p m‖ := by
   refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun v => ?_
@@ -247,7 +247,7 @@ theorem norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall_F3C {Γ : F → G}
         rw [sum_const, card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-theorem exists_local_cauchy_bound_F3C {Γ : F → G} {y₀ : F} (h : AnalyticAt ℝ Γ y₀) :
+theorem exists_local_cauchy_bound {Γ : F → G} {y₀ : F} (h : AnalyticAt ℝ Γ y₀) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ A S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧
       ∀ y ∈ ball y₀ ρ, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ y‖ ≤ A * (m ! : ℝ) * S ^ m := by
   obtain ⟨p, r, hp⟩ := h
@@ -278,7 +278,7 @@ theorem exists_local_cauchy_bound_F3C {Γ : F → G} {y₀ : F} (h : AnalyticAt 
   have hxr : (‖x‖₊ : ℝ≥0∞) < r := (ENNReal.coe_lt_coe.mpr hx).trans hr₀r
   have hq := hp.changeOrigin hxr
   rw [show y₀ + x = y by rw [hxdef]; abel] at hq
-  have h1 := norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall_F3C hq m
+  have h1 := norm_iteratedFDeriv_le_of_hasFPowerSeriesOnBall hq m
   have hxrad : (‖x‖₊ : ℝ≥0∞) < p.radius := hxr.trans_le hp.r_le
   have hco := p.nnnorm_changeOrigin_le m hxrad
   have hsm : Summable fun s : Σ l : ℕ, { s : Finset (Fin (m + l)) // s.card = l } =>
@@ -311,13 +311,13 @@ theorem exists_local_cauchy_bound_F3C {Γ : F → G} {y₀ : F} (h : AnalyticAt 
     _ ≤ (m ! : ℝ) * ((T : ℝ) * ((r₀ : ℝ)⁻¹) ^ m) := by gcongr
     _ = (T : ℝ) * (m ! : ℝ) * ((r₀ : ℝ)⁻¹) ^ m := by ring
 
-theorem exists_cauchy_bound_F3C {Γ : F → G} {K : Set F} (hK : IsCompact K)
+theorem exists_cauchy_bound {Γ : F → G} {K : Set F} (hK : IsCompact K)
     (hΓ : ∀ y ∈ K, AnalyticAt ℝ Γ y) :
     ∃ A S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧
       ∀ y ∈ K, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ y‖ ≤ A * (m ! : ℝ) * S ^ m := by
   have hloc : ∀ y₀ ∈ K, ∃ ρ : ℝ, 0 < ρ ∧ ∃ A : ℝ, ∃ S : ℝ, 0 ≤ A ∧ 0 ≤ S ∧
       ∀ y ∈ ball y₀ ρ, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ y‖ ≤ A * (m ! : ℝ) * S ^ m :=
-    fun y₀ hy₀ => exists_local_cauchy_bound_F3C (hΓ y₀ hy₀)
+    fun y₀ hy₀ => exists_local_cauchy_bound (hΓ y₀ hy₀)
   choose! ρ hρ A S hA hS hb using hloc
   obtain ⟨t, htK, hcover⟩ := hK.elim_nhds_subcover (fun y₀ => ball y₀ (ρ y₀))
     (fun y₀ hy₀ => ball_mem_nhds y₀ (hρ y₀ hy₀))

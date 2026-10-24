@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-import DifferentialGeometry.Bundle.HomNorm
+import DifferentialGeometry.Topology.VectorBundle.HomNorm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 

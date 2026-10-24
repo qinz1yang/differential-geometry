@@ -23,27 +23,27 @@ namespace BoundaryCollarPacket
 
 structure BoundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (u v : Fin P.cusp.count → W.Carrier → ℝ) {ζ : Type*} (Zb : ζ → Set W.Carrier) : Prop
-    extends BoundaryCuspCoreSpec_BCG6K P u v Zb where
+    extends BoundaryCuspCoreSpec P u v Zb where
   relative_move : ∀ b,
-    letI := interiorCharted_BDRY1 W
+    letI := interiorCharted W
     ∃ (K' : Set (W.pieceInterior ⊤))
       (Φ : Diffeomorph (𝓡 3) (𝓡 3) (W.pieceInterior ⊤) (W.pieceInterior ⊤) ∞),
       IsCompact K' ∧
-      (∀ x ∈ K', (x : W.Carrier) ∈ P.collarBand_BAUGA b ∧ 38 < P.height b x ∧
+      (∀ x ∈ K', (x : W.Carrier) ∈ P.collarBand b ∧ 38 < P.height b x ∧
         P.height b x < 42) ∧
       (∀ x, x ∉ K' → Φ x = x) ∧
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x ≤ 40} =
-        P.cuspCore_BCG6K b u v ∩
+        P.cuspCore b u v ∩
           ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) ∧
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x = 40} =
-        P.cuspFront_BCG6K b u v
+        P.cuspFront b u v
 
 theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
     (hBI : ∀ b x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
-    (hBFM : ∀ b, ∀ x ∈ P.safeBand_BAUGA b, v b x = 1)
-    (hBD : ∀ b, ∀ x ∈ P.collarBand_BAUGA b, 38 ≤ P.height b x → P.height b x ≤ 42 →
+    (hBFM : ∀ b, ∀ x ∈ P.safeBand b, v b x = 1)
+    (hBD : ∀ b, ∀ x ∈ P.collarBand b, 38 ≤ P.height b x → P.height b x ≤ 42 →
       ∀ w : TangentSpace W.model x, |mvfderiv W.model (fun y => u b y - P.height b y) x w| ≤
         c₃ * Real.sqrt (g.inner x w w))
     (hsep : ∀ i j : Fin P.cusp.count, i ≠ j →
@@ -53,30 +53,30 @@ theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (
     (hZ : ∀ j (i : Fin P.cusp.count),
       Disjoint (Zb j) ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) :
     BoundaryCuspCoreSpecM_BCG6K P u v Zb :=
-  { toBoundaryCuspCoreSpec_BCG6K :=
-      boundaryCuspCoreSpec_BCG6K P hε hu hεd hc₃0 hc₃ hBI hBFM hBD hsep Zb hZ
+  { toBoundaryCuspCoreSpec :=
+      boundaryCuspCoreSpec P hε hu hεd hc₃0 hc₃ hBI hBFM hBD hsep Zb hZ
     relative_move := fun b =>
-      cuspCore_relative_move_BCG6K hε (hu b) hεd hc₃0 (register_R_BCG6K hεd hc₃) (hBI b)
+      cuspCore_relative_move hε (hu b) hεd hc₃0 (register_R hεd hc₃) (hBI b)
         (hBFM b) (hBD b) }
 
 theorem original_cuspCore_relative_move_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
-    letI := interiorCharted_BDRY1 W
+    letI := interiorCharted W
     ∃ (K' : Set (W.pieceInterior ⊤))
       (Φ : Diffeomorph (𝓡 3) (𝓡 3) (W.pieceInterior ⊤) (W.pieceInterior ⊤) ∞),
       IsCompact K' ∧
-      (∀ x ∈ K', (x : W.Carrier) ∈ P.collarBand_BAUGA b ∧ 38 < P.height b x ∧
+      (∀ x ∈ K', (x : W.Carrier) ∈ P.collarBand b ∧ 38 < P.height b x ∧
         P.height b x < 42) ∧
       (∀ x, x ∉ K' → Φ x = x) ∧
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x ≤ 40} =
-        P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K ∩
+        P.cuspCore b P.originalBoundaryU P.originalBoundaryV ∩
           ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) ∧
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x = 40} =
-        P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K :=
-  cuspCore_relative_move_BCG6K hε (P.contMDiff_originalBoundaryU_BCG6K b)
+        P.cuspFront b P.originalBoundaryU P.originalBoundaryV :=
+  cuspCore_relative_move hε (P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
     (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
-    (P.original_BD_BCG6K (by norm_num) b)
+    (P.original (by norm_num) b)
 
 end BoundaryCollarPacket
 
@@ -89,14 +89,14 @@ theorem doubleCusp_cuspCore_relative_move_BCG6K (K : ℕ) (hK : 2 ≤ K) :
       ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
           (1 / 6408) (1 / 1000),
         P.cusp.count = 2 ∧ ∀ b,
-          letI := interiorCharted_BDRY1 annulusCircleCarrier.{u}
+          letI := interiorCharted annulusCircleCarrier.{u}
           ∃ (K' : Set (annulusCircleCarrier.{u}.pieceInterior ⊤))
             (Φ : Diffeomorph (𝓡 3) (𝓡 3) (annulusCircleCarrier.{u}.pieceInterior ⊤)
               (annulusCircleCarrier.{u}.pieceInterior ⊤) ∞),
             IsCompact K' ∧ (∀ x, x ∉ K' → Φ x = x) ∧
             (fun x => (Φ x : annulusCircleCarrier.{u}.Carrier)) ''
                 {x : annulusCircleCarrier.{u}.pieceInterior ⊤ | P.level b x = 40} =
-              P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K := by
+              P.cuspFront b P.originalBoundaryU P.originalBoundaryV := by
   obtain ⟨a, ha, A, hA, P, hc⟩ := exists_doubleCuspBoundaryExport.{u} K hK (1 / 6408) (1 / 1000)
     (by norm_num) le_rfl (by norm_num) le_rfl
   refine ⟨a, ha, A, hA, P, hc, fun b => ?_⟩

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Equiv.Continuity
-import DifferentialGeometry.Bundle.Principal.Defs
+import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity
+import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
 

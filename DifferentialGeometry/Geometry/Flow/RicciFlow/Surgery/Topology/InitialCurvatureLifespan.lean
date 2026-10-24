@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingCurvatureLifespan
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set DifferentialGeometry
@@ -36,7 +37,7 @@ theorem exists_pos_le_singular_incoming_time_of_initialIdentification
         (G : (H.stage last).IncomingSlab (H.time last) s),
       G.flow.base.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → a ≤ s := by
-  obtain ⟨K, hK, hbound⟩ := exists_rm04_bound g
+  obtain ⟨K, hK, hbound⟩ := exists_normSq_metricRm04_bound g
   let Q := Real.sqrt K + 1
   have hQ : 0 < Q := by dsimp [Q]; positivity
   refine ⟨1/(2592*Q), by positivity, ?_⟩

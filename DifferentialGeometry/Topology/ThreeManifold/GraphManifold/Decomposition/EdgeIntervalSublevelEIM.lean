@@ -12,7 +12,7 @@ open Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Manifold.RegularLevel
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 section Sublevel
 
@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {d : ℕ}
 
-theorem regularSublevel_isImmersionAt_of_chart_EIM
+theorem regularSublevel_isImmersionAt_of_chart
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
     {B : M → ℝ} (hB : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ B)
@@ -47,13 +47,13 @@ theorem regularSublevel_isImmersionAt_of_chart_EIM
   let Φ' := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ
     (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) hopen
   have hsrc : Φ'.source = Φ.source ∩ (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) := rfl
-  exact slice_isImmersionAtOfComplement_val_GARC (fun x => Ψ x = 0 ∧ 0 ≤ B x) (fun x => B x = 0)
+  exact slice_isImmersionAtOfComplement_val (fun x => Ψ x = 0 ∧ 0 ≤ B x) (fun x => B x = 0)
     (regularSublevel_sliceCharts hdim hΨ hB hreg hregb) L x Φ' hc
     (fun y hy => hΦ y (by rw [hsrc] at hy; exact hy.1))
     (by rw [hsrc]; exact ⟨hx, hx, hxpos⟩)
     (fun y hy => by rw [hsrc] at hy; exact hy.2.2)
 
-theorem regularSublevel_isSmoothEmbedding_val_EIM
+theorem regularSublevel_isSmoothEmbedding_val
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
     {B : M → ℝ} (hB : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ B)
@@ -70,14 +70,14 @@ theorem regularSublevel_isSmoothEmbedding_val_EIM
   rcases x.2.2.eq_or_lt with h0 | hpos
   · obtain ⟨Φ, hxΦ, hΦ1, hΦ⟩ := exists_sliceChart_of_zero hdim hΨ hB hint h0.symm
       (hregb x.1 x.2.1 h0.symm)
-    exact regularSublevel_isImmersionAt_of_chart_EIM hdim hΨ hB hreg hregb x Φ zero_le_one hΦ
+    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ zero_le_one hΦ
       hxΦ (by rw [hΦ1]; exact one_pos)
   · obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos hdim hΨ hB hint hpos
       (hreg x.1 x.2.1 x.2.2)
-    exact regularSublevel_isImmersionAt_of_chart_EIM hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
+    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
       (hΦpos x.1 hxΦ)
 
-theorem isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM
+theorem isBoundaryPoint_iff_of_range_eq_regularSublevel
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ Ψ)
     {B : M → ℝ} (hB : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ B)
@@ -91,7 +91,7 @@ theorem isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM
     (𝓡∂ (d + 1)).IsBoundaryPoint x ↔ B (D x) = 0 := by
   let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
   have _ := regularSublevel_isManifold hdim hΨ hB hreg hregb
-  have hs := regularSublevel_isSmoothEmbedding_val_EIM hdim hΨ hB hreg hregb
+  have hs := regularSublevel_isSmoothEmbedding_val hdim hΨ hB hreg hregb
   have hr : range D = range (Subtype.val : {x : M // Ψ x = 0 ∧ 0 ≤ B x} → M) := by
     rw [hDr, Subtype.range_coe_subtype]
   let e := hD.diffeomorphOfRangeEq hs hr
@@ -101,4 +101,4 @@ theorem isBoundaryPoint_iff_of_range_eq_regularSublevel_EIM
 
 end Sublevel
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

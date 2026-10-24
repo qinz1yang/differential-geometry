@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem exists_productEndEquiv {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
@@ -35,14 +36,6 @@ theorem exists_productEndEquiv {W : CompactCarrier.{u}}
   rw [h1, Diffeomorph.image_boundary (by simp) e]
   exact B.covers
 
-theorem count_eq_two_of_productDiffeomorph {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
-    (B : NearlyCuspidalBoundary W g K δ)
-    (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    B.count = 2 := by
-  obtain ⟨σ, -⟩ := exists_productEndEquiv B e
-  simpa only [Fintype.card_fin] using Fintype.card_congr σ
-
 variable {W : CompactCarrier.{u}}
 
 theorem rimProduct_of_handleCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
@@ -57,4 +50,4 @@ theorem strongOfHandleCount_val {n : ℕ} {E : BoundaryTori W n} (D : Decomposit
     (h : D.handleCount = 0) : (strongOfHandleCount D h).1 = D :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

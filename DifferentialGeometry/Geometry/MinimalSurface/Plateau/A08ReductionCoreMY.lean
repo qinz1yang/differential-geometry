@@ -14,7 +14,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ X] [T3Space X]
 
 omit [IsManifold (𝓡 3) ∞ X] in
-theorem isExteriorSpanningDisk_comp_of_open_target_MY
+theorem isExteriorSpanningDisk_comp_of_open_target
     {W : Set X} {γ : freeLoop X} (U : TopologicalSpace.Opens X) {q : C(closedDisk, U)}
     {σ : C(loopCircle, loopCircle)}
     (htrace : diskTrace ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) = γ.comp σ)
@@ -40,7 +40,7 @@ theorem isExteriorSpanningDisk_comp_of_open_target_MY
     rw [DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℂ)) (J := 𝓡 3) U Q z]
     exact hrank z hz
 
-theorem exists_attaining_exteriorDisk_of_open_target_MY
+theorem exists_attaining_exteriorDisk_of_open_target
     (g : SmoothRiemannianMetric (𝓡 3) X) (U : TopologicalSpace.Opens X)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set X} (hWU : W ⊆ (U : Set X))
     (hmetric : ∀ x : U, (x : X) ∈ W → G.inner x = (g.restrictOpen U).inner x)
@@ -61,7 +61,7 @@ theorem exists_attaining_exteriorDisk_of_open_target_MY
       riemannianDiskArea g e = leastExteriorDiskArea g W γ ∧
       0 < leastExteriorDiskArea g W γ := by
   obtain ⟨σ, hσ, htr⟩ := hweak
-  have hu := isExteriorSpanningDisk_comp_of_open_target_MY U htr hfront hrange hint hinj hQ hrank
+  have hu := isExteriorSpanningDisk_comp_of_open_target U htr hfront hrange hint hinj hQ hrank
   obtain ⟨_, _, φ, _, _, _, _, hexact, _, harea⟩ :=
     hu.exists_exact_trace_of_weakly_monotone_phase hγ hσ
   have huW : ∀ z : closedDisk, (q z : X) ∈ W := fun z => hrange (mem_range_self z)

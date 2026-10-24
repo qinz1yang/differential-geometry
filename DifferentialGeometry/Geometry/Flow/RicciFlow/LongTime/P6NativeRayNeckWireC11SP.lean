@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckBridgeC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckSegC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,13 +25,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem rayNeck_of_segment_slices_C11SP
+theorem rayNeck_of_segment_slices
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
-    (hC1 : C1ceil_C11SC.{u} Γf ≤ C1) (hC2 : C2ceil_C11SC.{u} Γf ≤ C2)
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
+    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2)
     (idx : ℕ → ℕ) (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
     (anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
@@ -78,20 +80,20 @@ theorem rayNeck_of_segment_slices_C11SP
           (1200 * metricScalarAt ((F.tower.history (idx (f i))).toHistory.stageMetric
               ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
             (Phi.map i (ray (times m)))) :=
-  rayNeck_of_segment_C11SP S F hTower q hdiag hC1 hC2 idx t anchor htlim Q hQ hQnr sl hsl
-    (sliceTowerTraceAt_seq_C11SP F idx t sl hsl) f hf Pl Phi M hcanonical hrho ray hblow ell γ hell
+  rayNeck_of_segment S F hTower q hdiag hC1 hC2 idx t anchor htlim Q hQ hQnr sl hsl
+    (sliceTowerTraceAt_seq F idx t sl hsl) f hf Pl Phi M hcanonical hrho ray hblow ell γ hell
     hmin hstay hconv hhigh
 
-theorem hneckRaySeg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hneckRaySeg (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ A : ℝ, 0 < A → ∀ Hbase : ℝ, 4 ≤ Hbase → ∀ rho : ℝ, 0 < rho →
           rho + 2 ≤ A * Real.sqrt Hbase + 3 →
         ∀ (idx : ℕ → ℕ)
@@ -170,11 +172,11 @@ theorem hneckRaySeg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have h2 : (r i ^ 2)⁻¹ ≤ Hbase * (r i ^ 2)⁻¹ :=
       le_mul_of_one_le_left (by positivity) (by linarith)
     exact h1.trans h2
-  exact rayNeck_of_segment_slices_C11SP S F hTower q (fun t ht => (hdiag t ht).2)
-    (le_refl (C1ceil_C11SC.{u} Γf)) (le_refl (C2ceil_C11SC.{u} Γf)) idx t anchor htlim Q hQ hQnr
+  exact rayNeck_of_segment_slices S F hTower q (fun t ht => (hdiag t ht).2)
+    (le_refl (C1ceil.{u} Γf)) (le_refl (C2ceil.{u} Γf)) idx t anchor htlim Q hQ hQnr
     s hs f hf Pl Phi M hcan hrho ray hblow ell γ hell hmin hstay hconv hhigh
 
-theorem hPlN'_of_PlSegSlices_C11SP
+theorem hPlN'_of_PlSegSlices
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -182,12 +184,12 @@ theorem hPlN'_of_PlSegSlices_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -274,12 +276,12 @@ theorem hPlN'_of_PlSegSlices_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -358,7 +360,7 @@ theorem hPlN'_of_PlSegSlices_C11SP
                     (1200 * metricScalarAt ((F.tower.history (idx' (f i))).toHistory.stageMetric
                         ((F.tower.history (idx' (f i))).toHistory.activeStage (t' (f i)))
                         (t' (f i))) (Phi.map i (ray (times m)))) := by
-  apply hPlN'_of_PlSeg_C11SP P g
+  apply hPlN'_of_PlSeg P g
   obtain ⟨ε₀, hε₀, h⟩ := hPlSeg
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hcore hε hC1 hC2 A hA idx H t s hs
@@ -373,9 +375,9 @@ theorem hPlN'_of_PlSegSlices_C11SP
   rcases hdata with ⟨Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr', hsl, hseg⟩
   refine ⟨Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr', ?_, hseg⟩
   rcases hsl with ⟨sl, hsl⟩
-  exact ⟨sl, hsl, sliceTowerTraceAt_seq_C11SP F idx' t' sl hsl⟩
+  exact ⟨sl, hsl, sliceTowerTraceAt_seq F idx' t' sl hsl⟩
 
-theorem native_hnzero_of_PlSegSlices_C11SP
+theorem native_hnzero_of_PlSegSlices
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -383,12 +385,12 @@ theorem native_hnzero_of_PlSegSlices_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -475,12 +477,12 @@ theorem native_hnzero_of_PlSegSlices_C11SP
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -500,7 +502,7 @@ theorem native_hnzero_of_PlSegSlices_C11SP
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
-  native_hnzero_of_PlData_C11SP P g (hPlN'_of_PlSegSlices_C11SP P g hPlSeg)
+  native_hnzero_of_PlData P g (hPlN'_of_PlSegSlices P g hPlSeg)
 
 end DifferentialGeometry.RicciFlow.LongTime
 

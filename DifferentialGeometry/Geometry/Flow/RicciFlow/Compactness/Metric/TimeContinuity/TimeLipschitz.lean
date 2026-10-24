@@ -2,6 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeConti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalMetricTimeControl
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.CompactBounds
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 
 noncomputable section
 

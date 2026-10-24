@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 
 open DifferentialGeometry.Geometry.Connection.Realization

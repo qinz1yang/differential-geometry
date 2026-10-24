@@ -4,6 +4,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVaryingChartConvergence
 import DifferentialGeometry.Geometry.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.NormalizedPullback
 
 noncomputable section
 
@@ -179,68 +184,33 @@ theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_differe
         (scaleMetric (Q' n) (hQ' n)
           (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))) gRef < ε := by
   intro gSource hclose ε hε
-  obtain ⟨C, B, hC, hB, hcontrol⟩ :=
-    exists_uniform_reference_bounds_of_scaled_metric_jets (I := I) (M := X)
-      (qmax := qmax) p hqmin
-  have hequiv : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ v : TangentSpace I x,
-      C⁻¹ * (gSource n).inner x v v ≤ gRef.inner x v v ∧
-        gRef.inner x v v ≤ C * (gSource n).inner x v v := by
-    filter_upwards [hrange, hclose] with n hn hc
-    exact (hcontrol (U n) (hU n) (gSource n) gRef (Q n) (hQ n) hn.1 hn.2 hc).1
-  have hjets : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-      Real.sqrt (normSq0S gRef x (2 + j)
-        (iterCov (gSource n) 2 (metricTensorField gRef) j x)) ≤ B := by
-    filter_upwards [hrange, hclose] with n hn hc
-    exact (hcontrol (U n) (hU n) (gSource n) gRef (Q n) (hQ n) hn.1 hn.2 hc).2
-  have hterminal := L.eventually_metricDerivNormSupOn_varying_pullbacks hK hτ V Φ T U hU hTU
-    himage gRef p hC hB hQ (hrange.mono fun _ hn => hn.2) hequiv hjets
-  let Z := (2 + Real.sqrt (Module.finrank ℝ E : ℝ)) / qmin
-  have hZ : 0 ≤ Z := by dsimp [Z]; positivity
-  have hweight : Tendsto (fun n => |Q n - Q' n| * Z) atTop (𝓝 0) := by
-    simpa only [abs_sub_comm (Q' _) (Q _), abs_zero, zero_mul] using hscale.abs.mul_const Z
-  have hsmall : ∀ᶠ n in atTop, |Q n - Q' n| * Z < ε / 4 :=
-    hweight.eventually_lt_const (by positivity)
-  filter_upwards [hterminal (ε / 4) (by positivity), hterminal 1 (by norm_num),
-    hclose, hrange, hsmall] with n ht htone hc hr hs
-  let gTerm := Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n)
-  have hcov : ∀ j ≤ p, ∀ x ∈ T, metricCovDerivNorm j gTerm gRef x ≤ Z := by
-    intro j hj x hx
-    have hb := covNorm_le_add j (scaleMetric (Q n) (hQ n) (gSource n)) gRef gRef x
-    have hself : metricCovDerivNorm j gRef gRef x ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
-      cases j with
-      | zero => rw [metricCovDerivNorm_self_zero]
-      | succ j => rw [covNorm_self_succ]; positivity
-    have hscaled : metricCovDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n)) gRef x ≤
-        1 + Real.sqrt (Module.finrank ℝ E : ℝ) := by
-      have hpoint := hc x (hTU n hx) j hj
-      linarith
-    have hdiff : metricDerivNorm j (scaleMetric (Q n) (hQ n) gTerm)
-        (scaleMetric (Q n) (hQ n) (gSource n)) gRef x < 1 := by
-      rw [metricDerivNorm_symm]
-      exact (derivNorm_le_sup hT hj _ _ _ hx).trans_lt htone
-    have hbound := covNorm_le_add j (scaleMetric (Q n) (hQ n) gTerm)
-      (scaleMetric (Q n) (hQ n) (gSource n)) gRef x
-    rw [metricCovDerivNorm_scaleMetric_left] at hbound
-    have hterm : Q n * metricCovDerivNorm j gTerm gRef x ≤
-        2 + Real.sqrt (Module.finrank ℝ E : ℝ) := by linarith
-    have hn : 0 ≤ metricCovDerivNorm j gTerm gRef x := Real.sqrt_nonneg _
-    apply (le_div_iff₀ hqmin).mpr
-    have hlow := mul_le_mul_of_nonneg_right hr.1 hn
-    nlinarith
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2)
-    (half_pos hε).le ?_) (by linarith)
-  intro j hj x hx
-  have hchange : metricDerivNorm j (scaleMetric (Q n) (hQ n) gTerm)
-      (scaleMetric (Q' n) (hQ' n) gTerm) gRef x < ε / 4 := by
-    rw [metricDerivNorm_scaleMetric_same_metric]
-    exact (mul_le_mul_of_nonneg_left (hcov j hj x hx) (abs_nonneg _)).trans_lt hs
-  have hlim : metricDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n))
-      (scaleMetric (Q n) (hQ n) gTerm) gRef x < ε / 4 :=
-    (derivNorm_le_sup hT hj _ _ _ hx).trans_lt ht
-  have htri := metricDerivNorm_triangle j
-    (scaleMetric (Q n) (hQ n) (gSource n)) (scaleMetric (Q n) (hQ n) gTerm)
-    (scaleMetric (Q' n) (hQ' n) gTerm) gRef x
-  linarith
+  let : SigmaCompactSpace X := (Φ 0).toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+  let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
+  let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+    fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+  let : LocallyCompactSpace G.terminalRegularOpen :=
+    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+  obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
+  have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
+      metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by
+    intro δ hδ
+    have hpoint (j : Fin (p + 1)) : ∀ᶠ n in atTop, ∀ y ∈ K',
+        metricDerivNorm j.val (gSeq n) L.metric L.metric y < δ := by
+      obtain ⟨d, hd, hb⟩ := L.converges K' hK' j.val δ hδ
+      filter_upwards [hτ.eventually (Ioo_mem_nhdsLT hd.2)] with n hn
+      intro y hy
+      exact hb (τ n) hn y hy
+    filter_upwards [eventually_all.mpr hpoint] with n hn
+    intro j hj y hy
+    exact hn ⟨j, Nat.lt_succ_of_le hj⟩ y hy
+  have himage' : ∀ᶠ n in atTop, ∀ x ∈ T, (Φ n x).1 ∈ interior K' := by
+    filter_upwards [himage] with n hn x hx
+    exact hKK' (hn x hx)
+  exact eventually_metricDerivNormSupOn_scale_pullback_lt
+    (I := I) hK' p gSeq L.metric hconv V Φ T hT U hU hTU himage'
+    gSource (fun n => Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))
+    (fun n => rfl) (fun n => rfl) gRef hQ hQ' hqmin hrange hscale hclose ε hε
 
 theorem TerminalLimitMetric.eventually_scalar_normalized_pullback_difference
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ}

@@ -30,8 +30,8 @@ theorem IsMetricCompatible.alternating_mvfderiv_inner
     (X : TangentSpace I x) :
     mfderiv I 𝓘(ℝ, ℝ)
         (fun y => (alternatingRiemannianMetric (F := F) V k).inner y (a y) (b y)) x X =
-      (alternatingRiemannianMetric (F := F) V k).inner x (alternating cov k a x X) (b x) +
-      (alternatingRiemannianMetric (F := F) V k).inner x (a x) (alternating cov k b x X) := by
+      (alternatingRiemannianMetric (F := F) V k).inner x (CovariantDerivative.alternating cov k a x X) (b x) +
+      (alternatingRiemannianMetric (F := F) V k).inner x (a x) (CovariantDerivative.alternating cov k b x X) := by
   simp only [alternatingRiemannianMetric_inner, alternating_toMultilinear cov k ha X,
     alternating_toMultilinear cov k hb X]
   exact hcov.multilinear_mvfderiv_inner k ha.alternating_bundle_toMultilinear
@@ -58,7 +58,7 @@ theorem IsMetricCompatible.alternating {cov : CovariantDerivative I F V}
     let _ : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
         (Module.finBasis ℝ F)).finiteDimensional_of_finite
-    (alternating cov k).IsMetricCompatible := by
+    (CovariantDerivative.alternating cov k).IsMetricCompatible := by
   let _ : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
       (Module.finBasis ℝ F)).finiteDimensional_of_finite

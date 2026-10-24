@@ -12,57 +12,57 @@ open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-def homCLE_R12 (c : ℝ) (hc : c ≠ 0) : ℂ ≃L[ℝ] ℂ :=
+def homCLE (c : ℝ) (hc : c ≠ 0) : ℂ ≃L[ℝ] ℂ :=
   ContinuousLinearEquiv.equivOfInverse (c • ContinuousLinearMap.id ℝ ℂ)
     (c⁻¹ • ContinuousLinearMap.id ℝ ℂ)
     (fun z => by simp [hc]) (fun z => by simp [hc])
 
-theorem homCLE_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : homCLE_R12 c hc z = (c : ℂ) * z := by
-  simp [homCLE_R12, Complex.real_smul]
+theorem homCLE_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : homCLE c hc z = (c : ℂ) * z := by
+  simp [homCLE, Complex.real_smul]
 
-def homPD_R12 (c : ℝ) (hc : c ≠ 0) : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
-  (homCLE_R12 c hc).toDiffeomorph.toPartialDiffeomorph
+def homPD (c : ℝ) (hc : c ≠ 0) : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
+  (homCLE c hc).toDiffeomorph.toPartialDiffeomorph
 
-theorem homPD_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : (homPD_R12 c hc : ℂ → ℂ) z = (c : ℂ) * z :=
+theorem homPD_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : (homPD c hc : ℂ → ℂ) z = (c : ℂ) * z :=
   homCLE_R12_apply c hc z
 
-theorem homPD_R12_source (c : ℝ) (hc : c ≠ 0) : (homPD_R12 c hc).source = univ := rfl
+theorem homPD_R12_source (c : ℝ) (hc : c ≠ 0) : (homPD c hc).source = univ := rfl
 
 section Deriv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem mfderiv_homPD_R12 (c : ℝ) (hc : c ≠ 0) (z v : ℂ) :
-    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z v = (c : ℂ) * v := by
-  have h : (homPD_R12 c hc : ℂ → ℂ) = (homCLE_R12 c hc : ℂ →L[ℝ] ℂ) := rfl
+theorem mfderiv_homPD (c : ℝ) (hc : c ≠ 0) (z v : ℂ) :
+    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z v = (c : ℂ) * v := by
+  have h : (homPD c hc : ℂ → ℂ) = (homCLE c hc : ℂ →L[ℝ] ℂ) := rfl
   rw [h, mfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
   exact homCLE_R12_apply c hc v
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem partialWithin_comp_homPD_R12 {F : ℂ → M} {H H' : Set ℂ} (c : ℝ) (hc : c ≠ 0) {z : ℂ}
-    (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc z))
-    (hmaps : MapsTo (homPD_R12 c hc : ℂ → ℂ) H' H) (hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H' z)
+theorem partialWithin_comp_homPD {F : ℂ → M} {H H' : Set ℂ} (c : ℝ) (hc : c ≠ 0) {z : ℂ}
+    (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc z))
+    (hmaps : MapsTo (homPD c hc : ℂ → ℂ) H' H) (hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H' z)
     (v : ℂ) :
-    (partialWithin (E := E) (F ∘ (homPD_R12 c hc : ℂ → ℂ)) H' z v : E) =
-      c • (partialWithin (E := E) F H (homPD_R12 c hc z) v : E) := by
-  have hχ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z :=
-    ((homPD_R12 c hc).contMDiffOn_toFun.contMDiffAt (by simp [homPD_R12_source])).mdifferentiableAt
+    (partialWithin (E := E) (F ∘ (homPD c hc : ℂ → ℂ)) H' z v : E) =
+      c • (partialWithin (E := E) F H (homPD c hc z) v : E) := by
+  have hχ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z :=
+    ((homPD c hc).contMDiffOn_toFun.contMDiffAt (by simp [homPD_R12_source])).mdifferentiableAt
       (by simp)
-  have hχw : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) H' z :=
+  have hχw : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) H' z :=
     hχ.mdifferentiableWithinAt
   unfold partialWithin
   rw [mfderivWithin_comp z hF hχw hmaps hU, mfderivWithin_eq_mfderiv hU hχ]
-  have hv : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z v = (c : ℂ) * v :=
-    mfderiv_homPD_R12 c hc z v
+  have hv : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z v = (c : ℂ) * v :=
+    mfderiv_homPD c hc z v
   have hv' : ((c : ℂ) * v) = c • v := (Complex.real_smul).symm
-  change (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc z))
-    ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z) v) =
-      c • (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc z)) v
+  change (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc z))
+    ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z) v) =
+      c • (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc z)) v
   rw [hv, hv']
-  exact map_smul (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc z)) c v
+  exact map_smul (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc z)) c v
 
-theorem conormal_formula_smul_R12
+theorem conormal_formula_smul
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (T N : TangentSpace 𝓘(ℝ, E) x) {c : ℝ}
     (hc : 0 < c) :
     (Real.sqrt (g.inner x (c • T) (c • T)) * tangentTwoJacobian g (c • T) (c • N))⁻¹ •
@@ -95,44 +95,44 @@ theorem conormal_formula_smul_R12
   rw [this, mul_inv]
   field_simp
 
-theorem inwardConormalWithin_comp_homPD_R12
+theorem inwardConormalWithin_comp_homPD
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c)
     {z : ℂ}
-    (h1 : (partialWithin (E := E) (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) H' z 1 : E) =
-      c • (partialWithin (E := E) F H (homPD_R12 c hc.ne' z) 1 : E))
-    (hI : (partialWithin (E := E) (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) H' z Complex.I : E) =
-      c • (partialWithin (E := E) F H (homPD_R12 c hc.ne' z) Complex.I : E)) :
-    (inwardConormalWithin g (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) H' z : E) =
-      (inwardConormalWithin g F H (homPD_R12 c hc.ne' z) : E) := by
+    (h1 : (partialWithin (E := E) (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z 1 : E) =
+      c • (partialWithin (E := E) F H (homPD c hc.ne' z) 1 : E))
+    (hI : (partialWithin (E := E) (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z Complex.I : E) =
+      c • (partialWithin (E := E) F H (homPD c hc.ne' z) Complex.I : E)) :
+    (inwardConormalWithin g (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z : E) =
+      (inwardConormalWithin g F H (homPD c hc.ne' z) : E) := by
   unfold inwardConormalWithin gramWithin densityWithin
   rw [h1, hI]
-  exact conormal_formula_smul_R12 g _ _ _ hc
+  exact conormal_formula_smul g _ _ _ hc
 
-theorem inwardConormalWithin_comp_homPD_of_mdiff_R12
+theorem inwardConormalWithin_comp_homPD_of_mdiff
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c)
-    {z : ℂ} (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc.ne' z))
-    (hmaps : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) H' H)
+    {z : ℂ} (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc.ne' z))
+    (hmaps : MapsTo (homPD c hc.ne' : ℂ → ℂ) H' H)
     (hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H' z) :
-    (inwardConormalWithin g (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) H' z : E) =
-      (inwardConormalWithin g F H (homPD_R12 c hc.ne' z) : E) :=
-  inwardConormalWithin_comp_homPD_R12 g hc (partialWithin_comp_homPD_R12 c hc.ne' hF hmaps hU 1)
-    (partialWithin_comp_homPD_R12 c hc.ne' hF hmaps hU Complex.I)
+    (inwardConormalWithin g (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z : E) =
+      (inwardConormalWithin g F H (homPD c hc.ne' z) : E) :=
+  inwardConormalWithin_comp_homPD g hc (partialWithin_comp_homPD c hc.ne' hF hmaps hU 1)
+    (partialWithin_comp_homPD c hc.ne' hF hmaps hU Complex.I)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderivWithin_comp_homPD_R12 {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c) {z : ℂ}
-    (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc.ne' z))
-    (hmaps : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) H' H)
+theorem mfderivWithin_comp_homPD {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c) {z : ℂ}
+    (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc.ne' z))
+    (hmaps : MapsTo (homPD c hc.ne' : ℂ → ℂ) H' H)
     (hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H' z) (v : ℂ) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) H' z) v =
+    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z) v =
       c • (show ℂ →L[ℝ] E from
-        mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD_R12 c hc.ne' z)) v :=
-  partialWithin_comp_homPD_R12 c hc.ne' hF hmaps hU v
+        mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc.ne' z)) v :=
+  partialWithin_comp_homPD c hc.ne' hF hmaps hU v
 
 end Deriv
 
 section HalfDisk
 
-theorem hom_mem_closedHalfDisk_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
+theorem hom_mem_closedHalfDisk {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
     (hz : z ∈ closedHalfDisk (p / c) (R / c)) : (c : ℂ) * z ∈ closedHalfDisk p R := by
   obtain ⟨him, hd⟩ := hz
   have him' : 0 ≤ z.im := him
@@ -151,7 +151,7 @@ theorem hom_mem_closedHalfDisk_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
     calc c * ‖z - ((p / c : ℝ) : ℂ)‖ ≤ c * (R / c) := mul_le_mul_of_nonneg_left this hc.le
       _ = R := by field_simp
 
-theorem hom_mem_openHalfDisk_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
+theorem hom_mem_openHalfDisk {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
     (hz : z ∈ (openHalfDisk (p / c) (R / c) : Set ℂ)) :
     (c : ℂ) * z ∈ (openHalfDisk p R : Set ℂ) := by
   obtain ⟨him, hd⟩ := hz
@@ -170,7 +170,7 @@ theorem hom_mem_openHalfDisk_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
     calc c * ‖z - ((p / c : ℝ) : ℂ)‖ < c * (R / c) := mul_lt_mul_of_pos_left this hc
       _ = R := by field_simp
 
-theorem uniqueMDiffOn_closedHalfDisk_R12 (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk p r) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
@@ -198,32 +198,32 @@ section Main
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem contMDiff_homPD_R12 (c : ℝ) (hc : c ≠ 0) :
-    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (homPD_R12 c hc : ℂ → ℂ) :=
-  (homCLE_R12 c hc).contDiff.contMDiff
+theorem contMDiff_homPD (c : ℝ) (hc : c ≠ 0) :
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (homPD c hc : ℂ → ℂ) :=
+  (homCLE c hc).contDiff.contMDiff
 
-theorem bijective_mfderiv_homPD_R12 (c : ℝ) (hc : c ≠ 0) (z : ℂ) :
-    Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z) := by
-  have h : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc : ℂ → ℂ) z : ℂ → ℂ) =
-      (homCLE_R12 c hc : ℂ → ℂ) := by
+theorem bijective_mfderiv_homPD (c : ℝ) (hc : c ≠ 0) (z : ℂ) :
+    Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z) := by
+  have h : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc : ℂ → ℂ) z : ℂ → ℂ) =
+      (homCLE c hc : ℂ → ℂ) := by
     funext v
-    exact (mfderiv_homPD_R12 c hc z v).trans (homCLE_R12_apply c hc v).symm
-  have hb : Function.Bijective (homCLE_R12 c hc : ℂ → ℂ) := (homCLE_R12 c hc).bijective
+    exact (mfderiv_homPD c hc z v).trans (homCLE_R12_apply c hc v).symm
+  have hb : Function.Bijective (homCLE c hc : ℂ → ℂ) := (homCLE c hc).bijective
   rw [← h] at hb
   exact hb
 
-theorem homPD_conj_R12 (c : ℝ) (hc : c ≠ 0) (z : ℂ) :
-    (homPD_R12 c hc : ℂ → ℂ) (conj z) = conj ((homPD_R12 c hc : ℂ → ℂ) z) := by
+theorem homPD_conj (c : ℝ) (hc : c ≠ 0) (z : ℂ) :
+    (homPD c hc : ℂ → ℂ) (conj z) = conj ((homPD c hc : ℂ → ℂ) z) := by
   rw [homPD_R12_apply, homPD_R12_apply, map_mul, Complex.conj_ofReal]
 
-theorem inwardConormalWithin_congr_fun_R12
+theorem inwardConormalWithin_congr_fun
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U V : ℂ → M}
     (S : Set ℂ) (z : ℂ) (h : U = V) :
     (inwardConormalWithin g U S z : E) = (inwardConormalWithin g V S z : E) := by
   subst h
   rfl
 
-theorem inwardConormalWithin_congr_pt_R12
+theorem inwardConormalWithin_congr_pt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (S : Set ℂ) {z w : ℂ} (h : z = w) :
     (inwardConormalWithin g U S z : E) = (inwardConormalWithin g U S w : E) := by
@@ -239,52 +239,52 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-theorem injective_mfderivWithin_comp_homPD_R12 {F : ℂ → M} {c : ℝ} (hc : 0 < c) {p R : ℝ}
+theorem injective_mfderivWithin_comp_homPD {F : ℂ → M} {c : ℝ} (hc : 0 < c) {p R : ℝ}
     (hR : 0 < R) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F (closedHalfDisk p R))
     (hiF : ∀ z ∈ closedHalfDisk p R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (closedHalfDisk p R) z)) :
     ∀ z ∈ closedHalfDisk (p / c) (R / c), Function.Injective
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (F ∘ (homPD c hc.ne' : ℂ → ℂ))
         (closedHalfDisk (p / c) (R / c)) z) := by
-  have hmapsC : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
+  have hmapsC : MapsTo (homPD c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
       (closedHalfDisk p R) := fun z hz => by
     rw [homPD_R12_apply]
-    exact hom_mem_closedHalfDisk_R12 hc hz
+    exact hom_mem_closedHalfDisk hc hz
   intro z hz v w hvw
   have hFd : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (closedHalfDisk p R)
-      (homPD_R12 c hc.ne' z) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hz)
-  have hU := uniqueMDiffOn_closedHalfDisk_R12 (p / c) (div_pos hR hc) z hz
-  have e1 := mfderivWithin_comp_homPD_R12 (F := F) hc hFd hmapsC hU v
-  have e2 := mfderivWithin_comp_homPD_R12 (F := F) hc hFd hmapsC hU w
+      (homPD c hc.ne' z) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hz)
+  have hU := uniqueMDiffOn_closedHalfDisk (p / c) (div_pos hR hc) z hz
+  have e1 := mfderivWithin_comp_homPD (F := F) hc hFd hmapsC hU v
+  have e2 := mfderivWithin_comp_homPD (F := F) hc hFd hmapsC hU w
   have hvw' : (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
-      (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) v =
+      (F ∘ (homPD c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) v =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
-      (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) w := hvw
+      (F ∘ (homPD c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) w := hvw
   rw [e1, e2] at hvw'
   exact hiF _ (hmapsC hz) (smul_right_injective E hc.ne' hvw')
 
 omit [ChartedSpace E M] in
-theorem bijective_mfderiv_comp_homPD_R12 {c : ℝ} (hc : 0 < c) {p R : ℝ} {ψ : ℂ → ℂ}
+theorem bijective_mfderiv_comp_homPD {c : ℝ} (hc : 0 < c) {p R : ℝ} {ψ : ℂ → ℂ}
     (hψ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψ (openHalfDisk p R))
     (hbψ : ∀ z ∈ (openHalfDisk p R : Set ℂ),
       Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z)) :
     ∀ z ∈ (openHalfDisk (p / c) (R / c) : Set ℂ), Function.Bijective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) z) := by
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψ ∘ (homPD c hc.ne' : ℂ → ℂ)) z) := by
   intro z hz
-  have hmem : (homPD_R12 c hc.ne' : ℂ → ℂ) z ∈ (openHalfDisk p R : Set ℂ) := by
+  have hmem : (homPD c hc.ne' : ℂ → ℂ) z ∈ (openHalfDisk p R : Set ℂ) := by
     rw [homPD_R12_apply]
-    exact hom_mem_openHalfDisk_R12 hc hz
-  have hdψ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ (homPD_R12 c hc.ne' z) :=
+    exact hom_mem_openHalfDisk hc hz
+  have hdψ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ (homPD c hc.ne' z) :=
     (hψ.contMDiffAt ((openHalfDisk p R).isOpen.mem_nhds hmem)).mdifferentiableAt (by simp)
-  have hdχ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD_R12 c hc.ne' : ℂ → ℂ) z :=
-    (contMDiff_homPD_R12 c hc.ne').contMDiffAt.mdifferentiableAt (by simp)
+  have hdχ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (homPD c hc.ne' : ℂ → ℂ) z :=
+    (contMDiff_homPD c hc.ne').contMDiffAt.mdifferentiableAt (by simp)
   rw [mfderiv_comp z hdψ hdχ]
-  exact (hbψ _ hmem).comp (bijective_mfderiv_homPD_R12 c hc.ne' z)
+  exact (hbψ _ hmem).comp (bijective_mfderiv_homPD c hc.ne' z)
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem fold_sum_ne_zero_of_eq_R12 {x y x' y' : M} (u : TangentSpace 𝓘(ℝ, E) x)
+theorem fold_sum_ne_zero_of_eq {x y x' y' : M} (u : TangentSpace 𝓘(ℝ, E) x)
     (v : TangentSpace 𝓘(ℝ, E) y) (u' : TangentSpace 𝓘(ℝ, E) x') (v' : TangentSpace 𝓘(ℝ, E) y')
     (hu : (u' : E) = (u : E)) (hv : (v' : E) = (v : E))
     (h : u + tangentSpaceCast 𝓘(ℝ, E) y x v ≠ 0) :
@@ -297,55 +297,55 @@ theorem fold_sum_ne_zero_of_eq_R12 {x y x' y' : M} (u : TangentSpace 𝓘(ℝ, E
     exact h1
   exact h2
 
-theorem conormal_comp_homPD_one_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {c : ℝ}
+theorem conormal_comp_homPD_one (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {c : ℝ}
     (hc : 0 < c) {p R : ℝ}
     (hR : 0 < R) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F (closedHalfDisk p R)) :
-    (inwardConormalWithin g (F ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+    (inwardConormalWithin g (F ∘ (homPD c hc.ne' : ℂ → ℂ))
       (closedHalfDisk (p / c) (R / c)) ((p / c : ℝ) : ℂ) : E) =
       (inwardConormalWithin g F (closedHalfDisk p R) (p : ℂ) : E) := by
   have hRc : 0 < R / c := div_pos hR hc
   have hcC : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
-  have hmapsC : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
+  have hmapsC : MapsTo (homPD c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
       (closedHalfDisk p R) := fun z hz => by
     rw [homPD_R12_apply]
-    exact hom_mem_closedHalfDisk_R12 hc hz
+    exact hom_mem_closedHalfDisk hc hz
   have hp'H : ((p / c : ℝ) : ℂ) ∈ closedHalfDisk (p / c) (R / c) :=
     ⟨by simp, by simpa using hRc.le⟩
-  have hU := uniqueMDiffOn_closedHalfDisk_R12 (p / c) hRc _ hp'H
-  have hχp' : (homPD_R12 c hc.ne' : ℂ → ℂ) ((p / c : ℝ) : ℂ) = (p : ℂ) := by
+  have hU := uniqueMDiffOn_closedHalfDisk (p / c) hRc _ hp'H
+  have hχp' : (homPD c hc.ne' : ℂ → ℂ) ((p / c : ℝ) : ℂ) = (p : ℂ) := by
     rw [homPD_R12_apply]
     push_cast
     field_simp
   have hFd : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (closedHalfDisk p R)
-      (homPD_R12 c hc.ne' ((p / c : ℝ) : ℂ)) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hp'H)
-  exact (inwardConormalWithin_comp_homPD_of_mdiff_R12 g hc hFd hmapsC hU).trans
-    (inwardConormalWithin_congr_pt_R12 g F (closedHalfDisk p R) hχp')
+      (homPD c hc.ne' ((p / c : ℝ) : ℂ)) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hp'H)
+  exact (inwardConormalWithin_comp_homPD_of_mdiff g hc hFd hmapsC hU).trans
+    (inwardConormalWithin_congr_pt g F (closedHalfDisk p R) hχp')
 
-theorem fold_ne_zero_comp_homPD_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : C(closedDisk, M)}
+theorem fold_ne_zero_comp_homPD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : C(closedDisk, M)}
     {c : ℝ} (hc : 0 < c) {p R : ℝ} (hR : 0 < R)
     (hs1 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a) (closedHalfDisk p R))
     (hs2 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a ∘ conj) (closedHalfDisk p R))
     (hfd : inwardConormalWithin g (diskExtension a) (closedHalfDisk p R) (p : ℂ) +
       tangentSpaceCast 𝓘(ℝ, E) ((diskExtension a ∘ conj) (p : ℂ)) (diskExtension a (p : ℂ))
         (inwardConormalWithin g (diskExtension a ∘ conj) (closedHalfDisk p R) (p : ℂ)) ≠ 0) :
-    inwardConormalWithin g (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+    inwardConormalWithin g (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ))
         (closedHalfDisk (p / c) (R / c)) ((p / c : ℝ) : ℂ) +
       tangentSpaceCast 𝓘(ℝ, E)
-        ((diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj) ((p / c : ℝ) : ℂ))
-        ((diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) ((p / c : ℝ) : ℂ))
-        (inwardConormalWithin g (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj)
+        ((diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj) ((p / c : ℝ) : ℂ))
+        ((diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ)) ((p / c : ℝ) : ℂ))
+        (inwardConormalWithin g (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj)
           (closedHalfDisk (p / c) (R / c)) ((p / c : ℝ) : ℂ)) ≠ 0 := by
-  have hfun : diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj =
-      (diskExtension a ∘ conj) ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) := by
+  have hfun : diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj =
+      (diskExtension a ∘ conj) ∘ (homPD c hc.ne' : ℂ → ℂ) := by
     funext z
-    simp only [Function.comp_apply, homPD_conj_R12]
-  have h1 := conormal_comp_homPD_one_R12 g hc hR hs1
-  have h2 := inwardConormalWithin_congr_fun_R12 g (closedHalfDisk (p / c) (R / c))
+    simp only [Function.comp_apply, homPD_conj]
+  have h1 := conormal_comp_homPD_one g hc hR hs1
+  have h2 := inwardConormalWithin_congr_fun g (closedHalfDisk (p / c) (R / c))
     ((p / c : ℝ) : ℂ) hfun
-  have h3 := conormal_comp_homPD_one_R12 g hc hR hs2
-  exact fold_sum_ne_zero_of_eq_R12 _ _ _ _ h1 (h2.trans h3) hfd
+  have h3 := conormal_comp_homPD_one g hc hR hs2
+  exact fold_sum_ne_zero_of_eq _ _ _ _ h1 (h2.trans h3) hfd
 
-theorem reparametrized_fold_competitor_R12 [FiniteDimensional ℝ E] [T2Space M]
+theorem reparametrized_fold_competitor [FiniteDimensional ℝ E] [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U₀ : ℂ → M} (hU₀ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₀ (Metric.ball (0 : ℂ) 1))
     (hconf₀ : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U₀ z)
@@ -353,7 +353,7 @@ theorem reparametrized_fold_competitor_R12 [FiniteDimensional ℝ E] [T2Space M]
     (a : C(closedDisk, M))
     (haLip : ∃ L : ℝ≥0, ∀ z w : closedDisk,
       riemannianEDistOf g (a z) (a w) ≤ (L : ℝ≥0∞) * edist z w)
-    (hfold : HasReparametrizedFold_R12 g a U₀) :
+    (hfold : HasReparametrizedFold g a U₀) :
     ∃ v : C(closedDisk, M),
       (∃ K : ℝ≥0, ∀ z w : closedDisk, riemannianEDistOf g (v z) (v w) ≤ (K : ℝ≥0∞) * edist z w) ∧
       diskTrace v = diskTrace a ∧ riemannianDiskArea g v < riemannianDiskArea g a := by
@@ -366,52 +366,52 @@ theorem reparametrized_fold_competitor_R12 [FiniteDimensional ℝ E] [T2Space M]
   obtain ⟨c, hsc, hc1⟩ : ∃ c : ℝ, ‖(p : ℂ)‖ + R < c ∧ c < 1 :=
     ⟨(‖(p : ℂ)‖ + R + 1) / 2, by linarith, by linarith⟩
   have hc : 0 < c := hs0.trans hsc
-  have hmapsC : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
+  have hmapsC : MapsTo (homPD c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
       (closedHalfDisk p R) := fun z hz => by
     rw [homPD_R12_apply]
-    exact hom_mem_closedHalfDisk_R12 hc hz
-  have hmapsO : MapsTo (homPD_R12 c hc.ne' : ℂ → ℂ) (openHalfDisk (p / c) (R / c))
+    exact hom_mem_closedHalfDisk hc hz
+  have hmapsO : MapsTo (homPD c hc.ne' : ℂ → ℂ) (openHalfDisk (p / c) (R / c))
       (openHalfDisk p R) := fun z hz => by
     rw [homPD_R12_apply]
-    exact hom_mem_openHalfDisk_R12 hc hz
-  have hχsm := contMDiff_homPD_R12 c hc.ne'
-  have hχsm1 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) 1 (homPD_R12 c hc.ne' : ℂ → ℂ) Set.univ :=
+    exact hom_mem_openHalfDisk hc hz
+  have hχsm := contMDiff_homPD c hc.ne'
+  have hχsm1 : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) 1 (homPD c hc.ne' : ℂ → ℂ) Set.univ :=
     (hχsm.of_le (by simp)).contMDiffOn
-  have hfun : diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj =
-      (diskExtension a ∘ conj) ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) := by
+  have hfun : diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj =
+      (diskExtension a ∘ conj) ∘ (homPD c hc.ne' : ℂ → ℂ) := by
     funext z
-    simp only [Function.comp_apply, homPD_conj_R12]
-  have hU' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+    simp only [Function.comp_apply, homPD_conj]
+  have hU' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ))
       (closedHalfDisk (p / c) (R / c)) := hs1.comp (hχsm1.mono (subset_univ _)) hmapsC
   have hUr' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1
-      (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj) (closedHalfDisk (p / c) (R / c)) := by
+      (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj) (closedHalfDisk (p / c) (R / c)) := by
     rw [hfun]
     exact hs2.comp (hχsm1.mono (subset_univ _)) hmapsC
-  have hi' := injective_mfderivWithin_comp_homPD_R12 hc hR hs1 hi1
+  have hi' := injective_mfderivWithin_comp_homPD hc hR hs1 hi1
   have hir' : ∀ z ∈ closedHalfDisk (p / c) (R / c), Function.Injective
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj)
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj)
         (closedHalfDisk (p / c) (R / c)) z) := by
     rw [hfun]
-    exact injective_mfderivWithin_comp_homPD_R12 hc hR hs2 hi2
-  have hψ₁' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ψ₁ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+    exact injective_mfderivWithin_comp_homPD hc hR hs2 hi2
+  have hψ₁' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ψ₁ ∘ (homPD c hc.ne' : ℂ → ℂ))
       (openHalfDisk (p / c) (R / c)) := hψ₁.comp hχsm.contMDiffOn hmapsO
-  have hψ₂' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ψ₂ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
+  have hψ₂' : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ψ₂ ∘ (homPD c hc.ne' : ℂ → ℂ))
       (openHalfDisk (p / c) (R / c)) := hψ₂.comp hχsm.contMDiffOn hmapsO
-  have he₁' : EqOn (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
-      (U₀ ∘ (ψ₁ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))) (openHalfDisk (p / c) (R / c)) :=
+  have he₁' : EqOn (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ))
+      (U₀ ∘ (ψ₁ ∘ (homPD c hc.ne' : ℂ → ℂ))) (openHalfDisk (p / c) (R / c)) :=
     fun z hz => he₁ (hmapsO hz)
-  have he₂' : EqOn (diskExtension a ∘ (homPD_R12 c hc.ne' : ℂ → ℂ) ∘ conj)
-      (U₀ ∘ (ψ₂ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))) (openHalfDisk (p / c) (R / c)) := by
+  have he₂' : EqOn (diskExtension a ∘ (homPD c hc.ne' : ℂ → ℂ) ∘ conj)
+      (U₀ ∘ (ψ₂ ∘ (homPD c hc.ne' : ℂ → ℂ))) (openHalfDisk (p / c) (R / c)) := by
     intro z hz
     have h := he₂ (hmapsO hz)
-    change diskExtension a (conj ((homPD_R12 c hc.ne' : ℂ → ℂ) z)) = _ at h
-    change diskExtension a ((homPD_R12 c hc.ne' : ℂ → ℂ) (conj z)) = _
-    rw [homPD_conj_R12]
+    change diskExtension a (conj ((homPD c hc.ne' : ℂ → ℂ) z)) = _ at h
+    change diskExtension a ((homPD c hc.ne' : ℂ → ℂ) (conj z)) = _
+    rw [homPD_conj]
     exact h
-  have hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ (homPD_R12 c hc.ne').source := fun z _ => by
+  have hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ (homPD c hc.ne').source := fun z _ => by
     rw [homPD_R12_source]
     exact mem_univ z
-  have hinside : (homPD_R12 c hc.ne' : ℂ → ℂ) '' Metric.closedBall (0 : ℂ) 1 ⊆
+  have hinside : (homPD c hc.ne' : ℂ → ℂ) '' Metric.closedBall (0 : ℂ) 1 ⊆
       Metric.ball (0 : ℂ) 1 := by
     rintro _ ⟨z, hz, rfl⟩
     rw [homPD_R12_apply, Metric.mem_ball, dist_zero_right, norm_mul, Complex.norm_real,
@@ -423,13 +423,13 @@ theorem reparametrized_fold_competitor_R12 [FiniteDimensional ℝ E] [T2Space M]
       div_lt_one hc]
     simpa only [Complex.norm_real, Real.norm_eq_abs] using hsc
   obtain ⟨v, K, -, -, -, -, -, -, hvL, hvtr, -, hvA⟩ :=
-    exists_better_competitor_of_fold_seam_R4C g a hL (W := Set.univ) (Set.subset_univ _)
-      (homPD_R12 c hc.ne') hsrc hinside U₀ (ψ₁ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ))
-      (ψ₂ ∘ (homPD_R12 c hc.ne' : ℂ → ℂ)) hU₀ hconf₀ htension₀ (div_pos hR hc) hpR' hU' hUr'
+    exists_better_competitor_of_fold_seam g a hL (W := Set.univ) (Set.subset_univ _)
+      (homPD c hc.ne') hsrc hinside U₀ (ψ₁ ∘ (homPD c hc.ne' : ℂ → ℂ))
+      (ψ₂ ∘ (homPD c hc.ne' : ℂ → ℂ)) hU₀ hconf₀ htension₀ (div_pos hR hc) hpR' hU' hUr'
       hi' hir' hψ₁' hψ₂' (hm₁.comp hmapsO) (hm₂.comp hmapsO)
-      (bijective_mfderiv_comp_homPD_R12 hc hψ₁ hb₁) (bijective_mfderiv_comp_homPD_R12 hc hψ₂ hb₂)
+      (bijective_mfderiv_comp_homPD hc hψ₁ hb₁) (bijective_mfderiv_comp_homPD hc hψ₂ hb₂)
       he₁' he₂' (by rw [interior_univ]; exact Set.mem_univ _)
-      (fold_ne_zero_comp_homPD_R12 g hc hR hs1 hs2 hfd)
+      (fold_ne_zero_comp_homPD g hc hR hs1 hs2 hfd)
   exact ⟨v, ⟨K, hvL⟩, hvtr, hvA⟩
 
 end Adapter

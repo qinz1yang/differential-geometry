@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,10 +21,10 @@ namespace RetainedCoreHistory
 variable {H : RetainedCoreHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s}
 
-theorem stronglyCanonicalBeforeFull_mono_C12X {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ}
+theorem stronglyCanonicalBeforeFull_mono {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ}
     (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') (hq : q ≤ q')
-    (h : H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 q t₀) :
-    H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1' C2' q' t₀ := by
+    (h : H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 q t₀) :
+    H.StronglyCanonicalBeforeFull k G ε ε₁ C1' C2' q' t₀ := by
   intro y t ht hR
   obtain ⟨W, hW, hn⟩ := h y t ht (hq.trans_lt hR)
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
@@ -41,17 +42,17 @@ theorem stronglyCanonicalBeforeFull_mono_C12X {ε ε₁ C1 C2 C1' C2' q q' t₀ 
     rw [halt] at hn'
     cases hn'
 
-theorem stronglyCanonicalBeforeFull_of_prefixAt_C12X {ε ε₁ C1 C2 q t₀ : ℝ}
-    (h : (H.prefixAt k).StronglyCanonicalBeforeFull_C12X (Fin.last (H.prefixAt k).eventCount) G
+theorem stronglyCanonicalBeforeFull_of_prefixAt {ε ε₁ C1 C2 q t₀ : ℝ}
+    (h : (H.prefixAt k).StronglyCanonicalBeforeFull (Fin.last (H.prefixAt k).eventCount) G
       ε ε₁ C1 C2 q t₀) :
-    H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 q t₀ :=
+    H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 q t₀ :=
   fun y t ht hR => (h y t ht hR).imp fun _ hW =>
-    ⟨hW.1, fun hn => H.historyStrongNeckFull_of_prefixAt_C12X k G (hW.2 hn)⟩
+    ⟨hW.1, fun hn => H.historyStrongNeckFull_of_prefixAt k G (hW.2 hn)⟩
 
 end RetainedCoreHistory
 
-theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
-    (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) (hεs : ε ≤ εStrong_C12X.{u})
+theorem native_strongFull_of_classFull (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) (hεs : ε ≤ εStrong.{u})
     (C1 C2 C1s C2s qcan qs τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ)
     (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hC1s : 1 ≤ C1s) (hC2s : 1 ≤ C2s) (hqcan : 0 < qcan)
     (hqs : qcan ≤ qs) (hτ : 0 < τmin) (hκ : 0 < κ) :
@@ -66,15 +67,15 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ ε K.horizon →
         DifferentialGeometry.RicciFlow.Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
-        K.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last K.eventCount) ∧
+        K.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last K.eventCount) ∧
         ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
-          K.StronglyCanonicalBeforeFull_C12X (Fin.last K.eventCount)
+          K.StronglyCanonicalBeforeFull (Fin.last K.eventCount)
             ((K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
             K.horizon := by
   obtain ⟨phi, hphi, hpin⟩ :=
     Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
   obtain ⟨C1h, C2h, qh, δmax, ρmax, εcap, Dcap, mcap, hC1h, hC2h, hqh, hδ, hρ, hεc, hD, hX⟩ :=
-    strong_necks_full_of_cutoff_class_C12X P₀ g₀ B ε hB hε hεs C1 C2 C1s C2s qs τmin Ctime Cgrad
+    strong_necks_full_of_cutoff_class P₀ g₀ B ε hB hε hεs C1 C2 C1s C2s qs τmin Ctime Cgrad
       κ phi hC1 hC2 hC1s hC2s (hqcan.trans_le hqs) hτ hκ hphi
   refine ⟨C1h, C2h, qh, δmax, ρmax, εcap, Dcap, mcap, hC1h, hC2h, hqh, hδ, hρ, hεc, hD, ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb hΛ K IK pK records hKB hfam hnc hest
@@ -94,7 +95,7 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
       G.CanonicalBefore ε C1 C2 qs τmin s → G.DerivativeBoundBefore Ctime qs s →
       G.GradientBoundBefore Cgrad qs s → G.SpatiallyCanonicalBefore ε C1s C2s qs s →
       (∀ t₀ ∈ Ioo (K.time k) s, (K.prefixAt k).TerminalNoncollapsedBefore rfl G hG0 κ ε t₀) →
-      K.StronglyCanonicalBeforeFull_C12X k G ε ε C1h C2h qh s := by
+      K.StronglyCanonicalBeforeFull k G ε ε C1h C2h qh s := by
     intro k s G hG0 hks hsK hcanG hderG hgradG hspatG hterm
     have hH : (K.prefixAt k).InCutoffClass g₀ B p₀ δbound ρbound := by
       have hc : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt))
@@ -110,7 +111,7 @@ theorem native_strongFull_of_classFull_C12X (P₀ : OrientedThreeStage.{u}) (g�
       (K.eventSlabsSpatiallyCanonical_prefixAt k (hspatK k))
       (K.noncollapsedBefore_prefixAt k hnc (hks.le.trans hsK))).2 s G ⟨hsK.trans hKB, hG0⟩
       (hpin K.toHistory IK pK records k s G hG0) hcanG hderG hgradG hspatG hterm
-    exact RetainedCoreHistory.stronglyCanonicalBeforeFull_of_prefixAt_C12X hres
+    exact RetainedCoreHistory.stronglyCanonicalBeforeFull_of_prefixAt hres
   refine ⟨fun j _ => ?_, fun hfinal => ?_⟩
   · have hsK : K.time j.succ ≤ K.horizon :=
       (K.time_strictMono.monotone (Fin.le_last _)).trans K.time_le_horizon

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem affineSubspace_mk'_coe_of_mem_C15 {H : Type*} [NormedAddCommGroup H] [Module ℝ H]
+theorem affineSubspace_mk'_coe_of_mem {H : Type*} [NormedAddCommGroup H] [Module ℝ H]
     (L : Submodule ℝ H) {x : H} (hx : x ∈ L) :
     (AffineSubspace.mk' x L : Set H) = L := by
   ext y
@@ -19,23 +19,23 @@ theorem affineSubspace_mk'_coe_of_mem_C15 {H : Type*} [NormedAddCommGroup H] [Mo
   rw [AffineSubspace.mem_mk', vsub_eq_sub]
   exact L.sub_mem_iff_left hx
 
-theorem exists_cfs15StageOutput_flat_C15 (k K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
+theorem exists_cfs15StageOutput_flat (k K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 10) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
         (L : Submodule ℝ H), Module.finrank ℝ L = k →
         Nonempty (Cfs15StageOutput k K ε cw ((L : Set H) ∩ closedBall 0 1) (L : Set H)
           (fun _ => 1) (fun _ => L)) := by
-  obtain ⟨cw, hcw, δ₀, hδ₀, h⟩ := exists_cfs15StageOutput_C15.{u} k K 1 ε le_rfl hε hεsmall
+  obtain ⟨cw, hcw, δ₀, hδ₀, h⟩ := exists_cfs15StageOutput.{u} k K 1 ε le_rfl hε hεsmall
   refine ⟨cw, hcw, fun H _ _ _ L hL => ?_⟩
   refine h H _ _ inter_subset_left
     ((isCompact_closedBall (0 : H) 1).totallyBounded.subset inter_subset_right) (fun _ => 1)
     (fun _ => L) (fun _ _ => hL) 1 1 δ₀ one_pos (fun _ _ => le_rfl) (fun _ _ => le_rfl) hδ₀
     le_rfl (fun _ _ _ _ _ => by norm_num) ?_
   intro x hx
-  rw [affineSubspace_mk'_coe_of_mem_C15 L hx.1, hausdorffEDist_self]
+  rw [affineSubspace_mk'_coe_of_mem L hx.1, hausdorffEDist_self]
   exact zero_le
 
-theorem flat_zeroSet_subset_C15 {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem flat_zeroSet_subset {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} (L : Submodule ℝ H)
     (O : Cfs15StageOutput k K ε cw ((L : Set H) ∩ closedBall 0 1) (L : Set H) (fun _ => 1)
       (fun _ => L)) : O.Z ⊆ L :=

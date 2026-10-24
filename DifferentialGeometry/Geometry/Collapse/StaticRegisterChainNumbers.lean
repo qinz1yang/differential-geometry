@@ -10,29 +10,29 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem earlyDataSharedV4_bcut_ge_RGC (K : ℕ) :
-    gafCutoffConstant ≤ (earlyDataSharedV4 K).bcut := by
+theorem earlyDataShared_bcut_ge (K : ℕ) :
+    gafCutoffConstant ≤ (earlyDataShared K).bcut := by
   have hP1 : 1 ≤ cgpProfileBound := cgpProfileBound_spec.1
-  have hPP : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
+  have hPP : cgpProfileBound ≤ (earlyDataShared K).P :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have h4 : cgpProfileBound ^ 4 ≤ (earlyDataSharedV4 K).P ^ 4 :=
+  have h4 : cgpProfileBound ^ 4 ≤ (earlyDataShared K).P ^ 4 :=
     pow_le_pow_left₀ (by linarith only [hP1]) hPP 4
-  have hN : (earlyDataSharedV4 K).N = gafMultiplicity := rfl
+  have hN : (earlyDataShared K).N = gafMultiplicity := rfl
   rw [gafCutoffConstant, ClosedEarlyData.bcut, hN]
   have hpos : (0 : ℝ) ≤ 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 := by positivity
   have := mul_le_mul_of_nonneg_left h4 hpos
   linarith only [this]
 
-theorem earlyDataSharedV4_L₀_ge_RGC (K : ℕ) : gafDerivativeBound ≤ (earlyDataSharedV4 K).L₀ :=
+theorem earlyDataShared_L₀_ge (K : ℕ) : gafDerivativeBound ≤ (earlyDataShared K).L₀ :=
   le_max_right _ _
 
-theorem earlyDataSharedV4_κ_le_RGC (K : ℕ) : (earlyDataSharedV4 K).κ ≤ gafKappa := by
+theorem earlyDataShared_κ_le (K : ℕ) : (earlyDataShared K).κ ≤ gafKappa := by
   have hP1 : 1 ≤ cgpProfileBound := cgpProfileBound_spec.1
-  have hPP : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
+  have hPP : cgpProfileBound ≤ (earlyDataShared K).P :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have h2 : cgpProfileBound ^ 2 ≤ (earlyDataSharedV4 K).P ^ 2 :=
+  have h2 : cgpProfileBound ^ 2 ≤ (earlyDataShared K).P ^ 2 :=
     pow_le_pow_left₀ (by linarith only [hP1]) hPP 2
-  have hN : (earlyDataSharedV4 K).N = gafMultiplicity := rfl
+  have hN : (earlyDataShared K).N = gafMultiplicity := rfl
   rw [gafKappa, ClosedEarlyData.κ, hN]
   have hpos : (0 : ℝ) < 1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2 := by
     positivity
@@ -40,7 +40,7 @@ theorem earlyDataSharedV4_κ_le_RGC (K : ℕ) : (earlyDataSharedV4 K).κ ≤ gaf
   have hm : (0 : ℝ) ≤ 1000 * ((gafMultiplicity : ℝ) + 1) := by positivity
   exact mul_le_mul_of_nonneg_left h2 hm
 
-theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
+theorem chain_stage_step {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
     (hgc : 0 ≤ gc) (hgcb : gc ≤ bc) (hL : 0 ≤ L) (hLL : L ≤ L₀) (hc₀ : 0 ≤ c₀) (hc₀1 : c₀ ≤ 1)
     (hc₀c : c₀ ≤ c₁ / (16 * (1 + bc) * (1 + L₀))) (hΞ : 0 ≤ Ξ)
     (hΞc : Ξ < c₁ / (16 * (1 + bc) * (1 + L₀))) (hΞ1 : Ξ ≤ 1 / 10) (hS : 0 ≤ S) (hS1 : S ≤ 1 / 2)
@@ -87,7 +87,7 @@ theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 �
   refine ⟨by linarith only [hc₀c, hX, hy16, hc₁pos],
     by linarith only [hXg, hbL, hΞL, hyL, he, hΓS, hc₀c, hy16, hc₁pos]⟩
 
-theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
+theorem chain_stage_zero {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
     (hgc : 0 ≤ gc) (hgcb : gc ≤ bc) (hL : 0 ≤ L) (hLL : L ≤ L₀) (hΞ : 0 ≤ Ξ)
     (hΞc : Ξ < c / (16 * (1 + bc) * (1 + L₀))) (hS : 0 ≤ S) (hS1 : S ≤ 1 / 2) (hΓ : 0 ≤ Γ)
     (hΓc : Γ ≤ c / 16) (he : e < Γ * S / 100) :
@@ -128,13 +128,13 @@ theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (
 
 namespace ClosedStage
 
-variable {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
+variable {K : ℕ} (st : ClosedStage (earlyDataShared K))
 
-theorem stage_bounds_RGC (j : Fin 3) :
-    0 < (earlyDataSharedV4 K).Ξ j (st.Γ j) ∧ (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / 10 ∧
-      (earlyDataSharedV4 K).Ξ j (st.Γ j) < st.c j / (16 * (1 + (earlyDataSharedV4 K).bcut) *
-        (1 + (earlyDataSharedV4 K).L₀)) ∧
-      0 < st.Sig j ∧ st.Sig j < 1 / 2 ∧ st.Sig j < (earlyDataSharedV4 K).Ξ j (st.Γ j) / 10000 ∧
+theorem stage_bounds (j : Fin 3) :
+    0 < (earlyDataShared K).Ξ j (st.Γ j) ∧ (earlyDataShared K).Ξ j (st.Γ j) < 1 / 10 ∧
+      (earlyDataShared K).Ξ j (st.Γ j) < st.c j / (16 * (1 + (earlyDataShared K).bcut) *
+        (1 + (earlyDataShared K).L₀)) ∧
+      0 < st.Sig j ∧ st.Sig j < 1 / 2 ∧ st.Sig j < (earlyDataShared K).Ξ j (st.Γ j) / 10000 ∧
       st.Sig j < st.Γ j / 200 ∧ st.Sig j < st.Γ j ^ 3 / (100 * gafGraphConst j) ∧
       0 < st.e j ∧ st.e j < 1 / 100 ∧ st.e j < st.Γ j * st.Sig j / 100 ∧
       st.e j < st.Sig j / 1000 ∧ 0 < st.Γ j ∧ st.Γ j ≤ st.c j / 16 ∧ 0 < st.c j := by
@@ -145,17 +145,17 @@ theorem stage_bounds_RGC (j : Fin 3) :
   unfold closedSigmaBound at hS
   unfold closedErrorBound at he
   simp only [lt_min_iff] at hΞ hS he
-  exact ⟨(earlyDataSharedV4 K).Ξ_pos j (st.Γ j) (st.Γ_pos j), hΞ.1, hΞ.2.1.1, st.Sig_pos j,
+  exact ⟨(earlyDataShared K).Ξ_pos j (st.Γ j) (st.Γ_pos j), hΞ.1, hΞ.2.1.1, st.Sig_pos j,
     hS.1, hS.2.1, hS.2.2.1, hS.2.2.2, st.e_pos j, he.1, he.2.1, he.2.2.1, st.Γ_pos j, st.Γ_le j,
     st.c_pos j⟩
 
-theorem target_bounds_RGC :
-    st.c 0 ≤ st.c 1 / (16 * (1 + (earlyDataSharedV4 K).bcut) * (1 + (earlyDataSharedV4 K).L₀)) ∧
-      st.c 0 ≤ 3 * st.Sig 1 / 10 ∧ st.c 0 ≤ 4 * (earlyDataSharedV4 K).κ / 5 ∧
+theorem target_bounds :
+    st.c 0 ≤ st.c 1 / (16 * (1 + (earlyDataShared K).bcut) * (1 + (earlyDataShared K).L₀)) ∧
+      st.c 0 ≤ 3 * st.Sig 1 / 10 ∧ st.c 0 ≤ 4 * (earlyDataShared K).κ / 5 ∧
       st.c 0 ≤ 1 / 512 ∧
-      st.c 1 ≤ st.c 2 / (16 * (1 + (earlyDataSharedV4 K).bcut) *
-        (1 + (earlyDataSharedV4 K).L₀)) ∧
-      st.c 1 ≤ 3 * st.Sig 2 / 10 ∧ st.c 1 ≤ 4 * (earlyDataSharedV4 K).κ / 5 ∧
+      st.c 1 ≤ st.c 2 / (16 * (1 + (earlyDataShared K).bcut) *
+        (1 + (earlyDataShared K).L₀)) ∧
+      st.c 1 ≤ 3 * st.Sig 2 / 10 ∧ st.c 1 ≤ 4 * (earlyDataShared K).κ / 5 ∧
       st.c 1 ≤ 1 / 512 ∧ st.c 2 < 1 / 512 := by
   have h1 := st.c₁_le
   have h2 := st.c₂_le
@@ -167,184 +167,184 @@ theorem target_bounds_RGC :
   exact ⟨h1.2.1.2.1.1, h1.2.1.1, h1.2.2.1, h1.2.2.2.2, h2.2.1.2.1.1, h2.2.1.1, h2.2.2.1,
     h2.2.2.2.2, h3.1.2.2⟩
 
-theorem chain_numbers_RGC :
-    (∀ j, 0 < (earlyDataSharedV4 K).Ξ j (st.Γ j) ∧ 0 < st.Sig j ∧
-        128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 ∧ 0 ≤ st.e j) ∧
-      5 / 3 * (earlyDataSharedV4 K).Ξ 0 (st.Γ 0) * st.Sig 0 < st.c 0 ∧ st.c 0 ≤ 1 / 512 ∧
-      (5 / 3 * (earlyDataSharedV4 K).Ξ 0 (st.Γ 0) * st.Sig 0 * gafCutoffConstant *
-          gafDerivativeBound + (earlyDataSharedV4 K).Ξ 0 (st.Γ 0) * gafDerivativeBound +
+theorem chain_numbers :
+    (∀ j, 0 < (earlyDataShared K).Ξ j (st.Γ j) ∧ 0 < st.Sig j ∧
+        128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 ∧ 0 ≤ st.e j) ∧
+      5 / 3 * (earlyDataShared K).Ξ 0 (st.Γ 0) * st.Sig 0 < st.c 0 ∧ st.c 0 ≤ 1 / 512 ∧
+      (5 / 3 * (earlyDataShared K).Ξ 0 (st.Γ 0) * st.Sig 0 * gafCutoffConstant *
+          gafDerivativeBound + (earlyDataShared K).Ξ 0 (st.Γ 0) * gafDerivativeBound +
           st.e 0) < st.c 0 ∧
       st.c 0 ≤ 4 * gafKappa / 5 ∧ st.c 0 ≤ 3 * st.Sig 1 / 10 ∧
-      (st.c 0 + (5 / 3 * (earlyDataSharedV4 K).Ξ 1 (st.Γ 1) * st.Sig 1 +
-          (1 + (earlyDataSharedV4 K).Ξ 1 (st.Γ 1)) * st.c 0)) < st.c 1 ∧ st.c 1 ≤ 1 / 512 ∧
-      ((5 / 3 * (earlyDataSharedV4 K).Ξ 1 (st.Γ 1) * st.Sig 1 +
-          (1 + (earlyDataSharedV4 K).Ξ 1 (st.Γ 1)) * st.c 0) * gafCutoffConstant *
+      (st.c 0 + (5 / 3 * (earlyDataShared K).Ξ 1 (st.Γ 1) * st.Sig 1 +
+          (1 + (earlyDataShared K).Ξ 1 (st.Γ 1)) * st.c 0)) < st.c 1 ∧ st.c 1 ≤ 1 / 512 ∧
+      ((5 / 3 * (earlyDataShared K).Ξ 1 (st.Γ 1) * st.Sig 1 +
+          (1 + (earlyDataShared K).Ξ 1 (st.Γ 1)) * st.c 0) * gafCutoffConstant *
           (gafDerivativeBound + st.c 0) +
-          (earlyDataSharedV4 K).Ξ 1 (st.Γ 1) * (gafDerivativeBound + st.c 0) + st.e 1 +
+          (earlyDataShared K).Ξ 1 (st.Γ 1) * (gafDerivativeBound + st.c 0) + st.e 1 +
           2 * st.c 0) < st.c 1 ∧
       st.c 1 ≤ 4 * gafKappa / 5 ∧ st.c 1 ≤ 3 * st.Sig 2 / 10 ∧
-      (st.c 1 + (5 / 3 * (earlyDataSharedV4 K).Ξ 2 (st.Γ 2) * st.Sig 2 +
-          (1 + (earlyDataSharedV4 K).Ξ 2 (st.Γ 2)) * st.c 1)) < st.c 2 ∧ st.c 2 ≤ 1 / 512 ∧
-      ((5 / 3 * (earlyDataSharedV4 K).Ξ 2 (st.Γ 2) * st.Sig 2 +
-          (1 + (earlyDataSharedV4 K).Ξ 2 (st.Γ 2)) * st.c 1) * gafCutoffConstant *
+      (st.c 1 + (5 / 3 * (earlyDataShared K).Ξ 2 (st.Γ 2) * st.Sig 2 +
+          (1 + (earlyDataShared K).Ξ 2 (st.Γ 2)) * st.c 1)) < st.c 2 ∧ st.c 2 ≤ 1 / 512 ∧
+      ((5 / 3 * (earlyDataShared K).Ξ 2 (st.Γ 2) * st.Sig 2 +
+          (1 + (earlyDataShared K).Ξ 2 (st.Γ 2)) * st.c 1) * gafCutoffConstant *
           (gafDerivativeBound + st.c 1) +
-          (earlyDataSharedV4 K).Ξ 2 (st.Γ 2) * (gafDerivativeBound + st.c 1) + st.e 2 +
+          (earlyDataShared K).Ξ 2 (st.Γ 2) * (gafDerivativeBound + st.c 1) + st.e 2 +
           2 * st.c 1) < st.c 2 := by
-  have hb := earlyDataSharedV4_bcut_ge_RGC K
-  have hL := earlyDataSharedV4_L₀_ge_RGC K
-  have hκ := earlyDataSharedV4_κ_le_RGC K
+  have hb := earlyDataShared_bcut_ge K
+  have hL := earlyDataShared_L₀_ge K
+  have hκ := earlyDataShared_κ_le K
   have hgc := gafCutoffConstant_nonneg
   have hLg : 0 ≤ gafDerivativeBound := by linarith only [one_le_gafDerivativeBound]
-  have hbc : 0 ≤ (earlyDataSharedV4 K).bcut := hgc.trans hb
-  have hL₀ : 0 ≤ (earlyDataSharedV4 K).L₀ := hLg.trans hL
-  obtain ⟨hc01, hc0S, hc0κ, hc0, hc12, hc1S, hc1κ, hc1, hc2⟩ := st.target_bounds_RGC
+  have hbc : 0 ≤ (earlyDataShared K).bcut := hgc.trans hb
+  have hL₀ : 0 ≤ (earlyDataShared K).L₀ := hLg.trans hL
+  obtain ⟨hc01, hc0S, hc0κ, hc0, hc12, hc1S, hc1κ, hc1, hc2⟩ := st.target_bounds
   obtain ⟨hΞ0p, hΞ01, hΞ0c, hS0p, hS01, -, -, -, -, -, he0, -, hΓ0p, hΓ0c, -⟩ :=
-    st.stage_bounds_RGC 0
+    st.stage_bounds 0
   obtain ⟨hΞ1p, hΞ11, hΞ1c, hS1p, hS11, -, -, -, -, -, he1, -, hΓ1p, hΓ1c, -⟩ :=
-    st.stage_bounds_RGC 1
+    st.stage_bounds 1
   obtain ⟨hΞ2p, hΞ21, hΞ2c, hS2p, hS21, -, -, -, -, -, he2, -, hΓ2p, hΓ2c, -⟩ :=
-    st.stage_bounds_RGC 2
+    st.stage_bounds 2
   have hc0p := st.c_pos 0
   have hc1p := st.c_pos 1
-  have k0 := chain_stage_zero_RGC hbc hL₀ hgc hb hLg hL hΞ0p.le hΞ0c hS0p.le hS01.le hΓ0p.le
+  have k0 := chain_stage_zero hbc hL₀ hgc hb hLg hL hΞ0p.le hΞ0c hS0p.le hS01.le hΓ0p.le
     hΓ0c he0
-  have k1 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc0p.le (by linarith only [hc0]) hc01 hΞ1p.le hΞ1c
+  have k1 := chain_stage_step hbc hL₀ hgc hb hLg hL hc0p.le (by linarith only [hc0]) hc01 hΞ1p.le hΞ1c
     hΞ11.le hS1p.le hS11.le hΓ1c he1
-  have k2 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc1p.le (by linarith only [hc1]) hc12 hΞ2p.le hΞ2c
+  have k2 := chain_stage_step hbc hL₀ hgc hb hLg hL hc1p.le (by linarith only [hc1]) hc12 hΞ2p.le hΞ2c
     hΞ21.le hS2p.le hS21.le hΓ2c he2
-  have hmo : ∀ j, 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 := fun j => by
-    obtain ⟨hΞp, -, -, -, -, hSΞ, -⟩ := st.stage_bounds_RGC j
-    have h1 : 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤
-        128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * ((earlyDataSharedV4 K).Ξ j (st.Γ j) /
+  have hmo : ∀ j, 128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 := fun j => by
+    obtain ⟨hΞp, -, -, -, -, hSΞ, -⟩ := st.stage_bounds j
+    have h1 : 128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤
+        128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * ((earlyDataShared K).Ξ j (st.Γ j) /
           10000) :=
       mul_le_mul_of_nonneg_left hSΞ.le (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞp.le))
-    have h2 : 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ *
-        ((earlyDataSharedV4 K).Ξ j (st.Γ j) / 10000) = 128 / 10000 := by
+    have h2 : 128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ *
+        ((earlyDataShared K).Ξ j (st.Γ j) / 10000) = 128 / 10000 := by
       field_simp
     linarith only [h1, h2]
-  exact ⟨fun j => ⟨(st.stage_bounds_RGC j).1, st.Sig_pos j, hmo j, (st.e_pos j).le⟩, k0.1, hc0,
+  exact ⟨fun j => ⟨(st.stage_bounds j).1, st.Sig_pos j, hmo j, (st.e_pos j).le⟩, k0.1, hc0,
     k0.2, hc0κ.trans (by linarith only [hκ]), hc0S, k1.1, hc1, k1.2,
     hc1κ.trans (by linarith only [hκ]), hc1S, k2.1,
     hc2.le, k2.2⟩
 
-theorem chain_ranges_RGC (j : Fin 3) :
+theorem chain_ranges (j : Fin 3) :
     0 < st.Γ j ∧ st.Γ j < 1 ∧ 0 < st.Sig j ∧ st.Sig j < st.Γ j / 200 ∧
       st.Sig j < st.Γ j ^ 3 / (100 * gafGraphConst j) ∧ 0 < st.e j ∧ st.e j < 1 / 100 ∧
       st.e j < st.Γ j * st.Sig j / 100 ∧ st.e j < st.Sig j / 1000 ∧
-      Cfs15ModulusAtV2 (gafStageDim j) K (5 / 3) ((earlyDataSharedV4 K).Ξ j) (st.Γ j) ∧
-      st.Γ j * ((80 * (5 / 3) + 31) * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ + 2) < 1 := by
-  obtain ⟨-, -, -, hSp, -, -, hSΓ, hSC, hep, he1, heΓ, heS, hΓp, hΓc, -⟩ := st.stage_bounds_RGC j
-  obtain ⟨-, -, -, hc0, -, -, -, hc1, hc2⟩ := st.target_bounds_RGC
+      Cfs15ModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j) ∧
+      st.Γ j * ((80 * (5 / 3) + 31) * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ + 2) < 1 := by
+  obtain ⟨-, -, -, hSp, -, -, hSΓ, hSC, hep, he1, heΓ, heS, hΓp, hΓc, -⟩ := st.stage_bounds j
+  obtain ⟨-, -, -, hc0, -, -, -, hc1, hc2⟩ := st.target_bounds
   have hcj : st.c j ≤ 1 / 512 := by
     fin_cases j
     · exact hc0
     · exact hc1
     · exact hc2.le
   exact ⟨hΓp, by linarith only [hΓc, hcj], hSp, hSΓ, hSC, hep, he1, heΓ, heS,
-    (earlyDataSharedV4_fields_VAL6 K).2.2.2.2.2.2.1 st j,
-    (earlyDataSharedV4_stage_mean_VAL6 st j).1⟩
+    (earlyDataShared_fields K).2.2.2.2.2.2.1 st j,
+    (earlyDataShared_stage_mean st j).1⟩
 
-theorem sig_zero_le_RGC : st.Sig 0 ≤ (earlyDataSharedV4 K).Ξ 0 (st.Γ 0) / 10000 :=
-  (st.stage_bounds_RGC 0).2.2.2.2.2.1.le
+theorem sig_zero_le : st.Sig 0 ≤ (earlyDataShared K).Ξ 0 (st.Γ 0) / 10000 :=
+  (st.stage_bounds 0).2.2.2.2.2.1.le
 
 end ClosedStage
 
-theorem one_le_stageNbAt_zero_RGC {D : ClosedEarlyData} (st : ClosedStage D) :
-    1 ≤ stageNbAt_V4C st 0 := by
-  unfold stageNbAt_V4C
-  have hb := st.one_le_stageBufferAt_V4C 0
-  have h1 : (1 : ℝ) ≤ (1 + 2 * (5 / 3) * 165 * stageBufferAt_V4C st 0) ^ gafStageDim 0 :=
+theorem one_le_stageNbAt_zero {D : ClosedEarlyData} (st : ClosedStage D) :
+    1 ≤ stageNbAt st 0 := by
+  unfold stageNbAt
+  have hb := st.one_le_stageBufferAt 0
+  have h1 : (1 : ℝ) ≤ (1 + 2 * (5 / 3) * 165 * stageBufferAt st 0) ^ gafStageDim 0 :=
     one_le_pow₀ (by linarith only [hb])
   exact h1.trans (Nat.le_ceil _)
 
-theorem ClosedStage.chain_scaleConstant_le_RGC {K : ℕ}
-    {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} (hNb : T.Nb = maxNb_V4C)
-    (hcw : T.cw = maxCw_V4C) (st : ClosedStage (earlyDataSharedV4 K)) :
+theorem ClosedStage.chain_scaleConstant_le {K : ℕ}
+    {T : ClosedStaticThresholds (earlyDataShared K)} (hNb : T.Nb = maxNb)
+    (hcw : T.cw = maxCw) (st : ClosedStage (earlyDataShared K)) :
     100 * (gafDerivativeBound + 1) *
-        (1 + gafCutoffConstant + 1 * stageCwAt_V4C st 0 / st.Sig 0) ≤
-      closedScaleConstantV4 (earlyDataSharedV4 K) T st := by
+        (1 + gafCutoffConstant + 1 * stageCwAt st 0 / st.Sig 0) ≤
+      closedScaleConstantV4 (earlyDataShared K) T st := by
   unfold closedScaleConstantV4
   rw [hNb, hcw]
   have hS := st.Sig_pos 0
-  have hcw0 := stageCwAt_nonneg_V4C st 0
-  have hcm := stageCwAt_le_max_V4C st 0
-  have hnm := stageNbAt_le_max_V4C st 0
-  have hn1 := one_le_stageNbAt_zero_RGC st
-  have hmc : 0 ≤ maxCw_V4C st := maxCw_nonneg_V4C st
-  have hprod : 1 * stageCwAt_V4C st 0 ≤ maxNb_V4C st * maxCw_V4C st :=
+  have hcw0 := stageCwAt_nonneg st 0
+  have hcm := stageCwAt_le_max st 0
+  have hnm := stageNbAt_le_max st 0
+  have hn1 := one_le_stageNbAt_zero st
+  have hmc : 0 ≤ maxCw st := maxCw_nonneg st
+  have hprod : 1 * stageCwAt st 0 ≤ maxNb st * maxCw st :=
     mul_le_mul (hn1.trans hnm) hcm hcw0 (by linarith only [hn1, hnm])
-  have hdiv : 1 * stageCwAt_V4C st 0 / st.Sig 0 ≤ maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
+  have hdiv : 1 * stageCwAt st 0 / st.Sig 0 ≤ maxNb st * maxCw st / st.Sig 0 :=
     div_le_div_of_nonneg_right hprod hS.le
-  have hb := earlyDataSharedV4_bcut_ge_RGC K
-  have hL := earlyDataSharedV4_L₀_ge_RGC K
+  have hb := earlyDataShared_bcut_ge K
+  have hL := earlyDataShared_L₀_ge K
   have hLg := one_le_gafDerivativeBound
   have hgc := gafCutoffConstant_nonneg
-  have h1 : 1 + gafCutoffConstant + 1 * stageCwAt_V4C st 0 / st.Sig 0 ≤
-      1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
+  have h1 : 1 + gafCutoffConstant + 1 * stageCwAt st 0 / st.Sig 0 ≤
+      1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0 :=
     by linarith only [hb, hdiv]
-  have h0 : 0 ≤ 1 + gafCutoffConstant + 1 * stageCwAt_V4C st 0 / st.Sig 0 := by
-    have : 0 ≤ 1 * stageCwAt_V4C st 0 / st.Sig 0 :=
+  have h0 : 0 ≤ 1 + gafCutoffConstant + 1 * stageCwAt st 0 / st.Sig 0 := by
+    have : 0 ≤ 1 * stageCwAt st 0 / st.Sig 0 :=
       div_nonneg (by linarith only [hcw0]) hS.le
     linarith only [hgc, this]
-  have h2 : 100 * (gafDerivativeBound + 1) ≤ 100 * ((earlyDataSharedV4 K).L₀ + 1) :=
+  have h2 : 100 * (gafDerivativeBound + 1) ≤ 100 * ((earlyDataShared K).L₀ + 1) :=
     by linarith only [hL]
   exact mul_le_mul h2 h1 h0 (by linarith only [hLg, hL])
 
-theorem ClosedStage.sig_lt_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) :
+theorem ClosedStage.sig_lt {K : ℕ} (st : ClosedStage (earlyDataShared K)) :
     st.Sig 0 < st.Sig 1 ∧ st.Sig 1 < st.Sig 2 := by
-  obtain ⟨-, hc0S, -, -, -, hc1S, -, -, -⟩ := st.target_bounds_RGC
-  obtain ⟨-, -, -, -, -, -, hS0, -, -, -, -, -, -, hΓ0, -⟩ := st.stage_bounds_RGC 0
-  obtain ⟨-, -, -, -, -, -, hS1, -, -, -, -, -, -, hΓ1, -⟩ := st.stage_bounds_RGC 1
+  obtain ⟨-, hc0S, -, -, -, hc1S, -, -, -⟩ := st.target_bounds
+  obtain ⟨-, -, -, -, -, -, hS0, -, -, -, -, -, -, hΓ0, -⟩ := st.stage_bounds 0
+  obtain ⟨-, -, -, -, -, -, hS1, -, -, -, -, -, -, hΓ1, -⟩ := st.stage_bounds 1
   have h1 := st.Sig_pos 1
   have h2 := st.Sig_pos 2
   constructor
   · linarith only [hS0, hΓ0, hc0S, h1]
   · linarith only [hS1, hΓ1, hc1S, h2]
 
-theorem ClosedStage.smv_le_scaleConstant_RGC {K : ℕ}
-    {T : ClosedThresholdsV4 (earlyDataSharedV4 K)} (hNb : T.Nb = maxNb_V4C)
-    (hcw : T.cw = maxCw_V4C) (st : ClosedStage (earlyDataSharedV4 K)) (j : Fin 3) :
-    2 * stageCwAt_V4C st j / st.Sig j ≤ closedScaleConstantV4 (earlyDataSharedV4 K) T st / 100 := by
+theorem ClosedStage.smv_le_scaleConstant {K : ℕ}
+    {T : ClosedStaticThresholds (earlyDataShared K)} (hNb : T.Nb = maxNb)
+    (hcw : T.cw = maxCw) (st : ClosedStage (earlyDataShared K)) (j : Fin 3) :
+    2 * stageCwAt st j / st.Sig j ≤ closedScaleConstantV4 (earlyDataShared K) T st / 100 := by
   unfold closedScaleConstantV4
   rw [hNb, hcw]
   have hS0 := st.Sig_pos 0
   have hSj := st.Sig_pos j
   have hS0j : st.Sig 0 ≤ st.Sig j := by
-    obtain ⟨h01, h12⟩ := st.sig_lt_RGC
+    obtain ⟨h01, h12⟩ := st.sig_lt
     fin_cases j
     · exact le_rfl
     · exact h01.le
     · exact (h01.trans h12).le
-  have hcwj := stageCwAt_nonneg_V4C st j
-  have hcm := stageCwAt_le_max_V4C st j
-  have hnm := stageNbAt_le_max_V4C st 0
-  have hn1 := one_le_stageNbAt_zero_RGC st
-  have hmc : 0 ≤ maxCw_V4C st := maxCw_nonneg_V4C st
-  have hprod : stageCwAt_V4C st j ≤ maxNb_V4C st * maxCw_V4C st := by
+  have hcwj := stageCwAt_nonneg st j
+  have hcm := stageCwAt_le_max st j
+  have hnm := stageNbAt_le_max st 0
+  have hn1 := one_le_stageNbAt_zero st
+  have hmc : 0 ≤ maxCw st := maxCw_nonneg st
+  have hprod : stageCwAt st j ≤ maxNb st * maxCw st := by
     have := mul_le_mul (hn1.trans hnm) hcm hcwj (by linarith only [hn1, hnm])
     linarith only [this]
-  have hd1 : stageCwAt_V4C st j / st.Sig j ≤ stageCwAt_V4C st j / st.Sig 0 :=
+  have hd1 : stageCwAt st j / st.Sig j ≤ stageCwAt st j / st.Sig 0 :=
     div_le_div_of_nonneg_left hcwj hS0 hS0j
-  have hd2 : stageCwAt_V4C st j / st.Sig 0 ≤ maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
+  have hd2 : stageCwAt st j / st.Sig 0 ≤ maxNb st * maxCw st / st.Sig 0 :=
     div_le_div_of_nonneg_right hprod hS0.le
-  have hb : 0 ≤ (earlyDataSharedV4 K).bcut :=
-    gafCutoffConstant_nonneg.trans (earlyDataSharedV4_bcut_ge_RGC K)
-  have hL : 1 ≤ (earlyDataSharedV4 K).L₀ := (earlyDataSharedV4 K).one_le_L₀
-  have hq : 0 ≤ maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
-    div_nonneg (mul_nonneg (maxNb_nonneg_V4C st) hmc) hS0.le
-  have h2 : 2 * stageCwAt_V4C st j / st.Sig j = 2 * (stageCwAt_V4C st j / st.Sig j) := by ring
+  have hb : 0 ≤ (earlyDataShared K).bcut :=
+    gafCutoffConstant_nonneg.trans (earlyDataShared_bcut_ge K)
+  have hL : 1 ≤ (earlyDataShared K).L₀ := (earlyDataShared K).one_le_L₀
+  have hq : 0 ≤ maxNb st * maxCw st / st.Sig 0 :=
+    div_nonneg (mul_nonneg (maxNb_nonneg st) hmc) hS0.le
+  have h2 : 2 * stageCwAt st j / st.Sig j = 2 * (stageCwAt st j / st.Sig j) := by ring
   rw [h2]
-  have hX : 2 * (maxNb_V4C st * maxCw_V4C st / st.Sig 0) ≤
-      100 * ((earlyDataSharedV4 K).L₀ + 1) *
-        (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) / 100 := by
-    have : 2 * (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) ≤
-        ((earlyDataSharedV4 K).L₀ + 1) *
-          (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) :=
+  have hX : 2 * (maxNb st * maxCw st / st.Sig 0) ≤
+      100 * ((earlyDataShared K).L₀ + 1) *
+        (1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0) / 100 := by
+    have : 2 * (1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0) ≤
+        ((earlyDataShared K).L₀ + 1) *
+          (1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0) :=
       mul_le_mul_of_nonneg_right (by linarith only [hL]) (by linarith only [hb, hq])
-    have e : 100 * ((earlyDataSharedV4 K).L₀ + 1) *
-        (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) / 100 =
-        ((earlyDataSharedV4 K).L₀ + 1) *
-          (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) := by ring
+    have e : 100 * ((earlyDataShared K).L₀ + 1) *
+        (1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0) / 100 =
+        ((earlyDataShared K).L₀ + 1) *
+          (1 + (earlyDataShared K).bcut + maxNb st * maxCw st / st.Sig 0) := by ring
     rw [e]
     linarith only [this, hb]
   linarith only [hd1, hd2, hX]

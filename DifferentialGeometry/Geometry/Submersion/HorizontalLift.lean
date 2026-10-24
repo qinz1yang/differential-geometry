@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Bundle.OrthogonalRightInverse
+import DifferentialGeometry.Geometry.Bundle.OrthogonalRightInverse
 import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section

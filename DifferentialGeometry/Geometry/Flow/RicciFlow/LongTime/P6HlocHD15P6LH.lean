@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilingDomC11CL2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HlocHProducerP6LH
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,32 +19,32 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
-theorem hlocH_dom_ceiling_P6LH (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
-    2 * (max (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 Γ.epsilon)) 9 +
-        Real.sqrt (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 Γ.epsilon))) ≤
-      DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ ∧
-    1200000 * p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 Γ.epsilon) ≤
-      DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ := by
-  have hc := DifferentialGeometry.RicciFlow.LongTime.coarseFine_le_fineC_C11CL3.{u} Γ.epsilon
+theorem hlocH_dom_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
+    2 * (max (LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon)) 9 +
+        Real.sqrt (LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon))) ≤
+      DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ ∧
+    1200000 * LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon) ≤
+      DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ := by
+  have hc := DifferentialGeometry.RicciFlow.LongTime.coarseFine_le_fineC.{u} Γ.epsilon
   have hm := max_le_max hc (le_refl (9 : ℝ))
   have hs := Real.sqrt_le_sqrt hc
-  refine ⟨le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.two_mul_fineCX_le_C1P6_C11CL3.{u} Γ),
-    le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.mul1200k_fineC_le_C2P6_C11CL3.{u} Γ)⟩
+  refine ⟨le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.two_mul_fineCX_le.{u} Γ),
+    le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.mul1200k_fineC_le.{u} Γ)⟩
   · linarith
   · linarith
 
-theorem hlocH_D15_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocH {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} (hε0 : 0 < ε)
     (hε : ε < 1 / 11)
-    (hdomL : 2 * (max (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)) 9 +
-        Real.sqrt (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))) ≤ C1 ∧
-      1200000 * p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε) ≤ C2) :
-    let ηf : ℝ := p6FineEta_C11GT6 ε
-    let Cf : ℝ := p6CoarseC_C11GT6.{u} ηf
+    (hdomL : 2 * (max (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) 9 +
+        Real.sqrt (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))) ≤ C1 ∧
+      1200000 * LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε) ≤ C2) :
+    let ηf : ℝ := LongTime.p6FineEta ε
+    let Cf : ℝ := LongTime.p6CoarseC.{u} ηf
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -53,7 +54,7 @@ theorem hlocH_D15_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             ηf Cf Cf z, W.capTubeHasNeckChart ηf)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -67,18 +68,18 @@ theorem hlocH_D15_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y) := by
   intro ηf Cf
-  exact hlocH_of_transfers_P6LH F hε0 hε (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le_C11CL3 ε)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS_C11CL3 ε) hdomL.1 hdomL.2
+  exact hlocH_of_transfers F hε0 hε (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
+    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hdomL.1 hdomL.2
 
-theorem hlocH_ceiling_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocH_ceiling {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {Ctime : ℝ≥0} :
     let ε : ℝ := Γ.epsilon
-    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ
-    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ
-    let ηf : ℝ := p6FineEta_C11GT6 ε
-    let Cf : ℝ := p6CoarseC_C11GT6.{u} ηf
+    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ
+    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ
+    let ηf : ℝ := LongTime.p6FineEta ε
+    let Cf : ℝ := LongTime.p6CoarseC.{u} ηf
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -88,7 +89,7 @@ theorem hlocH_ceiling_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             ηf Cf Cf z, W.capTubeHasNeckChart ηf)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -102,7 +103,7 @@ theorem hlocH_ceiling_P6LH {P : OrientedThreeStage.{u}} {g : P.Metric}
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y) := by
   intro ε C1 C2 ηf Cf
-  exact hlocH_D15_P6LH (Ctime := Ctime) F (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem_C11GT6 Γ).1
-    (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem_C11GT6 Γ).2 (hlocH_dom_ceiling_P6LH.{u} Γ)
+  exact hlocH (Ctime := Ctime) F (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem Γ).1
+    (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem Γ).2 (hlocH_dom_ceiling.{u} Γ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

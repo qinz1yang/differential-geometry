@@ -69,11 +69,11 @@ theorem fc23_zero_radial_row_SRF {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
               dist k x ≤ 10 * (P.zero.zero k hk).radius ∧
             ∀ ξ : ℝ², ‖ξ‖ = 1 →
             ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-              ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+              ScaledGeodesicReaches g hmetric x w₀ y ∧
               397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
-              ‖circleRaw_KA3
+              ‖circleRaw
                   P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i y -
-                circleRaw_KA3
+                circleRaw
                   P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x -
                 (400 : ℝ) • ξ‖ < 2 * β 2 ∧
               x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧ 201 * ρ i < dist x y ∧
@@ -82,7 +82,7 @@ theorem fc23_zero_radial_row_SRF {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
           A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRaw_KA3
+              A₀ (circleRaw
                 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
@@ -113,7 +113,7 @@ theorem fc23_zero_edgebase_row_SRF {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-        (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz oM),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -135,14 +135,14 @@ theorem fc23_zero_edgebase_row_SRF {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
               dist k x ≤ 10 * (P.zero.zero k hk).radius ∧
               Λz ≤ (P.zero.zero k hk).radius / ρ x) ∧
             ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-              ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+              ScaledGeodesicReaches g hmetric x w₀ y ∧
               |egpRaw P.edge i y - egpRaw P.edge i x - 400 * Δ * a₀| < 2 * b ∧
               (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
               x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧
               100 * Δ * ρ i < dist x y ∧
               x ∈ ball i (600 * Δ * ρ i) ∧ y ∈ ball i (600 * Δ * ρ i) ∧
               ρ x < dist x y ∧ dist x y < ζ⁻¹ * ρ x := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := egp04_zero_row hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := zero_row hΔ hβ₂ hβ₂1 hθ hθ1
   have hΔ0 : 0 < Δ := by linarith
   refine ⟨Lc, min η₀ (1 / (1000 * (1000000 * Δ))), hLc, lt_min hη₀ (by positivity), ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM P
@@ -165,7 +165,7 @@ theorem fc23_zero_slimbase_row_SRF {Δ β₂ θ E δr : ℝ} (hΔ : 1 ≤ Δ) (h
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-        (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz oM),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -193,14 +193,14 @@ theorem fc23_zero_slimbase_row_SRF {Δ β₂ θ E δr : ℝ} (hΔ : 1 ≤ Δ) (h
                 dist k x ≤ 10 * (P.zero.zero k hk).radius ∧
                 Λz ≤ (P.zero.zero k hk).radius / ρ x) ∧
               ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-                ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+                ScaledGeodesicReaches g hmetric x w₀ y ∧
                 |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δr ∧
                 10 * (1000000 * Δ) - δr < a₀ * (sgpRaw P.slim i y - sgpRaw P.slim i x) ∧
                 x ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) ∧
                 10 ^ 6 * Δ * ρ i < dist x y ∧
                 x ∈ ball i (30 * (1000000 * Δ) * ρ i) ∧ y ∈ ball i (30 * (1000000 * Δ) * ρ i) ∧
                 ρ x < dist x y ∧ dist x y < ζ⁻¹ * ρ x := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := sgp03_zero_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := zero_derivative_value_comparison_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   have hΔ0 : 0 < Δ := by linarith
   refine ⟨Lc, min η₀ (min (1 / (1000 * (1000000 * Δ))) (δr / 100)), hLc,
     lt_min hη₀ (lt_min (by positivity) (by positivity)), ?_⟩
@@ -236,7 +236,7 @@ theorem fc23_zero_radial_row_far_SRF {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
           ∃ A₀ : ℝ² →L[ℝ] ℝ¹,
             A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRaw_KA3
+              A₀ (circleRaw
                 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x)‖ <
               θ ^ 2 / 2000 := by
   obtain ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, η₁, hη₁, hrow⟩ := fc23_zero_radial_row_SRF hθ hθ1 hν hν1

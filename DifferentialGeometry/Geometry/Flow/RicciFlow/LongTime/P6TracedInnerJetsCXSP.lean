@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_inner_jets_of_traced_region_CXSP
+theorem exists_inner_jets_of_traced_region
     (R Rwide θ K0 : ℝ) (hR : 0 ≤ R) (hRR : R < Rwide)
     (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧

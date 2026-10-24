@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2ERegionalCXSK
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,10 +17,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_sameKappa_base_regional_of_retention_CXSK
+theorem exists_sameKappa_base_regional_of_retention
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -30,7 +31,7 @@ theorem exists_sameKappa_base_regional_of_retention_CXSK
           (2 * (F.tower.history n).toHistory.time j.succ),
         rad (m + 1) ≤ N.params.neckRadius T) ∧
       (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
+        diagonalAccuracy N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
           (Df m) (mf m) (εf m) b',
@@ -38,32 +39,32 @@ theorem exists_sameKappa_base_regional_of_retention_CXSK
         ∀ z, raw.inclusion (raw.witness.cap z) =
           ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z))
     (hdomK3 : ∀ m : ℕ,
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
-      εf m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
+      εf m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+      cap m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
         Df (m + 1) ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
         mf (m + 1) ∧
       εf (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
       cap (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
     (hdomE : ∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
+        (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
     (hdomU : ∀ m : ℕ,
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
-    {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply_C11E.{u} N.params)
-    (hprof : ModelConstraintsSupply_C11E N.params εProf_C11E.{u})
+        (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
+    {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply.{u} N.params)
+    (hprof : ModelConstraintsSupply N.params εProf.{u})
     (hacc₀ : N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P)
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -144,8 +145,8 @@ theorem exists_sameKappa_base_regional_of_retention_CXSK
               ((F.tower.history (ind n)).toHistory.activeStage_mono hav)
               ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) cc +
               ENNReal.ofReal ρU ≤ ENNReal.ofReal (A * r n)) →
-      RegionalKappa_C11Q3 (F.tower.history (ind n)) j U a v (r n / 200) κ := by
-  obtain ⟨d, hregion⟩ := exists_pre841Data_regional_of_retention_seedWindow_CXSK N rad Df εf cap
+      RegionalKappa (F.tower.history (ind n)) j U a v (r n / 200) κ := by
+  obtain ⟨d, hregion⟩ := exists_pre841Data_regional_of_retention_seedWindow N rad Df εf cap
     mf hrad hnr1 hev hdomK3 hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hseedWin
   exact ⟨d.kappa, d.kappa_pos, fun D => d.eventually_localKappa_base D, hregion⟩

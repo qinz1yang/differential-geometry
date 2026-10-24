@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhoo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecksLongSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord

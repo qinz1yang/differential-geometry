@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 import DifferentialGeometry.Geometry.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedCone3C11KX
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,18 +17,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem mul_max_le_cstar_of_guard_P6WA2 {Rz q C t v : ℝ} (hC : 0 < C)
+theorem mul_max_le_cstar_of_guard {Rz q C t v : ℝ} (hC : 0 < C)
     (h : 2 * C * max Rz q * (t - v) ≤ 1) : (t - v) * max q Rz ≤ 1 / (2 * C) := by
   rw [le_div_iff₀ (by positivity), max_comm]
   have e : (t - v) * max Rz q * (2 * C) = 2 * C * max Rz q * (t - v) := by ring
   rw [e]
   exact h
 
-theorem abs_le_maxOne_mul_sq_P6WA2 {d R : ℝ} {C : ℝ≥0} (h : |d| ≤ C * R ^ 2) :
+theorem abs_le_maxOne_mul_sq {d R : ℝ} {C : ℝ≥0} (h : |d| ≤ C * R ^ 2) :
     |d| ≤ ((max C 1 : ℝ≥0) : ℝ) * R ^ 2 :=
   h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left C 1) (sq_nonneg R))
 
-theorem hWBloc_of_shortSLT_guarded_P6WA2 :
+theorem hWBloc_of_shortSLT_guarded :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -101,7 +102,7 @@ theorem hWBloc_of_shortSLT_guarded_P6WA2 :
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
   have hC1 : (1 : ℝ) ≤ ((max Ctime 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Ctime 1
   have hC0 : (0 : ℝ) < ((max Ctime 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
-  have hS : ShortSLTGuarded_C11KX.{u} θ := shortSLT_guarded_C11KX hθ
+  have hS : ShortSLTGuarded.{u} θ := shortSLT_guarded hθ
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
     hS hεle κ C1 C2 hκ (max Ctime 1) Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, θ, 1 / (2 * ((max Ctime 1 : ℝ≥0) : ℝ)), hQ, hΛ, hD, hDR, hζ,
@@ -111,10 +112,10 @@ theorem hWBloc_of_shortSLT_guarded_P6WA2 :
   refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
-    exact abs_le_maxOne_mul_sq_P6WA2
-      (hslabs j first hf z hz B v hv hvw (mul_max_le_cstar_of_guard_P6WA2 hC0 hg) hqv)
+    exact abs_le_maxOne_mul_sq
+      (hslabs j first hf z hz B v hv hvw (mul_max_le_cstar_of_guard hC0 hg) hqv)
   · intro x hx v hv hvw hqv _
-    exact abs_le_maxOne_mul_sq_P6WA2 (hder x hx v hv hvw hqv)
+    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv)
   · intro x hx v hv hvw hqv _
     exact hgrad x hx v hv hvw hqv
   · intro T hT hTs hTt hTw _ _ z hz _

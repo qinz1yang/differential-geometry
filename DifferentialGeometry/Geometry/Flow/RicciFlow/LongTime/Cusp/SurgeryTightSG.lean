@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +11,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_left_const_activeStage_SG (H : ObservedHistory.{u}) {τ : ℝ} (hτ : 0 < τ)
+theorem exists_left_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (hτ : 0 < τ)
     (h1 : τ ≤ H.horizon) :
     ∃ ρ > 0, ∃ F' : Fin (H.eventCount + 1), ∀ t (h0' : 0 ≤ t) (h1' : t ≤ H.horizon),
       τ - ρ < t → t < τ → H.activeStage ⟨t, h0', h1'⟩ = F' := by
@@ -49,7 +50,7 @@ section Tight
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
+theorem exists_tight_window (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier)
     (hS : ∀ i, IsCompact (S i)) (hdom : ∀ i, S i ⊆ cores.domain i τ₀) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
@@ -65,19 +66,19 @@ theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : 
       (∀ i, ∀ t ∈ J, cores.start ≤ t → U i ⊆ cores.domain i t) ∧
       (∀ i, ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (z i) (J ×ˢ U i)) ∧
       (∀ i (t : ℝ) (ht : t ∈ J) (hts : cores.start ≤ t) (y : (cores.model i).Carrier),
-        y ∈ U i → windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
+        y ∈ U i → windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
           cores.map i t hts y) ∧
       (∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J → t < τ₀ →
         (F.observation.history N).activeStage ⟨t, h0, h1⟩ = Fs) ∧
       (∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J → τ₀ ≤ t →
         (F.observation.history N).activeStage ⟨t, h0, h1⟩ = Ls) := by
   obtain ⟨N, Fs, Ls, hFL, J, U, D, hτJ, hJo, hJstart, -, hUo, hSU, hUd, hJh, hst⟩ :=
-    exists_smoothWindow_CPD7 cores hτ₀ S hS hdom
+    exists_smoothWindow cores hτ₀ S hS hdom
   have hτ0 : 0 < τ₀ := cores.start_pos.trans hτ₀
   have h0 := (hJh τ₀ hτJ).1
   have h1 := (hJh τ₀ hτJ).2
-  obtain ⟨ρ, hρ, F', hF'⟩ := exists_left_const_activeStage_SG (F.observation.history N) hτ0 h1
-  obtain ⟨δR, hδR, hR⟩ := exists_right_const_activeStage_CPD7 (F.observation.history N) h0 h1
+  obtain ⟨ρ, hρ, F', hF'⟩ := exists_left_const_activeStage (F.observation.history N) hτ0 h1
+  obtain ⟨δR, hδR, hR⟩ := exists_right_const_activeStage (F.observation.history N) h0 h1
   let J' : Set ℝ := J ∩ Ioo (τ₀ - ρ) (τ₀ + δR)
   have hJ'o : IsOpen J' := hJo.inter isOpen_Ioo
   have hτJ' : τ₀ ∈ J' := ⟨hτJ, by constructor <;> linarith⟩
@@ -116,7 +117,7 @@ theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : 
     rcases lt_or_ge t τ₀ with hlt | hge
     · rw [hleft t h0' h1' ht hlt]; exact ⟨le_rfl, hF'L⟩
     · rw [hright t h0' h1' ht hge]; exact ⟨hF'L, le_rfl⟩
-  let D' : ∀ i, SmoothDatum_CPD7 F.observation cores.start (cores.map i) N J' (U i) F'
+  let D' : ∀ i, SmoothDatum F.observation cores.start (cores.map i) N J' (U i) F'
       ((F.observation.history N).activeStage ⟨τ₀, h0, h1⟩) hF'L := fun i =>
     ((D i).mono hJ'sub hJ'o subset_rfl).restrictRange hF'L hFs hLs
       (fun t ht => hst' t (hJh t (hJ'sub ht)).1 (hJh t (hJ'sub ht)).2 ht)
@@ -126,9 +127,9 @@ theorem exists_tight_window_SG (cores : PersistentHyperbolicCores F K) {τ₀ : 
     fun i => (D' i).z, hJh', hst', hτJ', hJ'o, fun t ht => hJstart (hJ'sub ht), hUo, hSU,
     fun i t ht hts => hUd i t (hJ'sub ht) hts, fun i => (D' i).smooth, ?_, hleft, hright⟩
   intro i t ht hts y hy
-  exact windowEmbed_agrees_SG F.observation N F'
+  exact windowEmbed_agrees F.observation N F'
     ((F.observation.history N).activeStage ⟨τ₀, h0, h1⟩) hF'L J' hJh' hst' (cores.map i)
-    (D' i).toLocalDatum_CPD6 t ht y hy
+    (D' i).toLocalDatum t ht y hy
 
 end Tight
 

@@ -100,8 +100,7 @@ theorem exists_smooth_seq_rel_chart_tendsto_normedSpace
     rw [I.isInteriorPoint_iff_not_isBoundaryPoint]
     exact fun hb => hC₁O₂ x (hO'O₂' (hbO' hb)) hx
   rcases (tsupport u₁).eq_empty_or_nonempty with hempty | hne
-  ·
-    have hu₁0 : ∀ x, u₁ x = 0 := fun x =>
+  · have hu₁0 : ∀ x, u₁ x = 0 := fun x =>
       image_eq_zero_of_notMem_tsupport (by rw [hempty]; exact notMem_empty x)
     have huu₀ : u = u₀ := funext fun x => by rw [← hsum x, hu₁0 x, add_zero]
     refine ⟨fun _ => u, fun _ => huu₀ ▸ hu₀, fun _ => eqOn_refl _ _, ?_, ?_⟩

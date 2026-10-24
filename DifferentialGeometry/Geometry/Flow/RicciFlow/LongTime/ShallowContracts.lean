@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AlphaSecondScaleC11AL
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-def ShallowBcadC_C11SH (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+def ShallowBcadC (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) : Prop :=
   ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T K : ℝ, -σ' < T → 0 ≤ K →
@@ -46,7 +47,7 @@ def ShallowBcadC_C11SH (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : 
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n
 
-theorem depthExtendable_of_shallowBcadC_C11SH
+theorem depthExtendable_of_shallowBcadC
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -145,12 +146,12 @@ theorem depthExtendable_of_shallowBcadC_C11SH
             (Iic (v : ℝ)) v| ≤
             Ctime * metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ^ 2)
-    (hS : ShallowBcadC_C11SH Hs ts ys R) :
+    (hS : ShallowBcadC Hs ts ys R) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T :=
-  exists_subseq_forall_depthExtendable_bcadC_P6L2 Hs ts ys R hR hRlim hsurvive hanchor0 hextend
+  exists_subseq_forall_depthExtendable_bcadC Hs ts ys R hR hRlim hsurvive hanchor0 hextend
     hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hS
 
-def SecondScaleSurvival_C11SH (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
+def SecondScaleSurvival (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
     (R : ℕ → ℝ)
     (capAlt : ∀ n (v : Icc (0 : ℝ) (Hs n).horizon), ((Hs n).stageAt v).Carrier → Prop) :
@@ -178,13 +179,13 @@ def SecondScaleSurvival_C11SH (Cg θ : ℝ) (Hs : ℕ → ObservedHistory.{u})
             ((Hs n).activeStage_mono hav) w)) ∨
         capAlt n v w
 
-theorem SecondScaleSurvival_C11SH.mono {Cg θ θ' : ℝ} {Hs : ℕ → ObservedHistory.{u}}
+theorem SecondScaleSurvival.mono {Cg θ θ' : ℝ} {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ}
     {capAlt : ∀ n (v : Icc (0 : ℝ) (Hs n).horizon), ((Hs n).stageAt v).Carrier → Prop}
     (hCg : 0 < Cg) (hR : ∀ n, 0 < R n) (hθ : θ ≤ θ')
-    (h : SecondScaleSurvival_C11SH Cg θ' Hs ts ys R capAlt) :
-    SecondScaleSurvival_C11SH Cg θ Hs ts ys R capAlt := by
+    (h : SecondScaleSurvival Cg θ' Hs ts ys R capAlt) :
+    SecondScaleSurvival Cg θ Hs ts ys R capAlt := by
   intro A Dd hA hDd φ hφ σ' hσ' Dw hDw T K hT hK htr
   filter_upwards [h A Dd hA hDd φ hφ σ' hσ' Dw hDw T K hT hK htr] with n hn
   intro x₁ hx₁ v hvt hv tr₁ hA₁ w hw hq
@@ -200,7 +201,7 @@ section SliceSlot
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
-def ShallowSliceRC_C11SH (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
+def ShallowSliceRC (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) : Prop :=
   ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
@@ -241,14 +242,14 @@ def ShallowSliceRC_C11SH (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem shallowBcadC_of_sliceRC_C11SH :
+theorem shallowBcadC_of_sliceRC :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
       (∀ᶠ n in atTop, 1 ≤ R n) →
       (∀ n, (σ n : ℝ) < (Kh n).time (Fin.last (Kh n).eventCount)) →
-      ShallowSliceRC_C11SH η₃ Lc Kh σ y R → ShallowBcadC_C11SH Kh σ y R :=
-  hbcadC_of_slice_dichotomy_open_P6L3.{u}
+      ShallowSliceRC η₃ Lc Kh σ y R → ShallowBcadC Kh σ y R :=
+  hbcadC_of_slice_dichotomy_open.{u}
 
 end SliceSlot
 
@@ -258,7 +259,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-def HgoodCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
+def HgoodCg (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -279,7 +280,7 @@ def HgoodCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
       Cg * R n ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
       (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z
 
-def SecondScaleCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
+def SecondScaleCg (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -312,7 +313,7 @@ def SecondScaleCg_C11SH (Cg : ℝ) (Kh : ℕ → ObservedHistory.{u})
       η * q ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
       (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z
 
-def SliceLocalization_C11SH (Kh : ℕ → ObservedHistory.{u})
+def SliceLocalization (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -349,21 +350,21 @@ variable {Kh : ℕ → ObservedHistory.{u}} {Tn aSeed σ : ∀ n, Icc (0 : ℝ) 
     ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)}
   {y : ∀ n, ((Kh n).stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
 
-theorem HgoodCg_C11SH.mono {Cg Cg' : ℝ} (hCg : Cg ≤ Cg') (hR : ∀ n, 0 ≤ R n)
-    (h : HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
-    HgoodCg_C11SH Cg' Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
+theorem HgoodCg.mono {Cg Cg' : ℝ} (hCg : Cg ≤ Cg') (hR : ∀ n, 0 ≤ R n)
+    (h : HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
+    HgoodCg Cg' Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
   fun n v hav hvs hvL z hz hRz =>
     h n v hav hvs hvL z hz ((mul_le_mul_of_nonneg_right hCg (hR n)).trans hRz)
 
-theorem secondScaleCg_four_C11SH (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
-    (h : HgoodCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
-    SecondScaleCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
-  hgood_secondScale_C11AL Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL h
+theorem secondScaleCg_four (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
+    (h : HgoodCg 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
+    SecondScaleCg 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
+  hgood_secondScale Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL h
 
-theorem hgoodCg_eight_of_four_C11SH (hR : ∀ n, 0 ≤ R n)
-    (h : HgoodCg_C11SH 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
-    HgoodCg_C11SH 8 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
-  HgoodCg_C11SH.mono (by norm_num) hR h
+theorem hgoodCg_eight_of_four (hR : ∀ n, 0 ≤ R n)
+    (h : HgoodCg 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
+    HgoodCg 8 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
+  HgoodCg.mono (by norm_num) hR h
 
 end HgoodSlot
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.WholeBallRecentring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -17,27 +18,6 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topol
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
 section Bridges
-
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-
-theorem curvDerivNormSq_zero_eq_normSq0S_metricRm04At
-    (g : SmoothRiemannianMetric ThreeModel M) (z : M) :
-    curvDerivNormSq 0 g z = normSq0S g z 4 (metricRm04At g z) := by
-  have h0 : curvCovDeriv (I := ThreeModel) (M := M) g 0 = metricRm04 g := rfl
-  rw [curvDerivNormSq, h0, metricRm04_apply]
-
-theorem isCompact_riemannianClosedBallOf_restrictOpen_of_subset [CompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) (p : U) (r : ℝ)
-    (hsub : riemannianClosedBallOf g (p : M) r ⊆ U) :
-    IsCompact (riemannianClosedBallOf (g.restrictOpen U) p r) := by
-  have hK : IsCompact (Subtype.val ⁻¹' riemannianClosedBallOf g (p : M) r : Set U) :=
-    U.isOpenEmbedding'.isEmbedding.isInducing.isCompact_preimage'
-      (Geometry.Metric.isClosed_riemannianClosedBallOf g _ r).isCompact
-      (by rw [Subtype.range_coe]; exact hsub)
-  refine hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ p r) ?_
-  intro x hx
-  exact (riemannianEDistOf_le_restrictOpen g U p x).trans hx
 
 end Bridges
 

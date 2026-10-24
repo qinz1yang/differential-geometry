@@ -7,8 +7,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

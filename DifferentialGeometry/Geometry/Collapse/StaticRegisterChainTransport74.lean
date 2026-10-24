@@ -9,7 +9,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,25 +39,25 @@ theorem PieceEmbedding.ofModel74_range {W : CompactCarrier.{u}}
         M.ψ '' (j '' (𝓡∂ 3).boundary Q) :=
   PieceEmbedding.ofComp74_range Q j hj hjb hji M.ψ
 
-theorem ClosedCutChoice74.transport_R74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-    {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
+theorem ClosedCutChoice74.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B : ClosedBases74 S}
+    {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     (D : ClosedCutChoice74 S B) :
     M.ψ '' D.M₃ = M.ψ '' D.M₂ \ relInt (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧
       M.ψ '' frontier D.slimSet = frontier (M.ψ '' D.slimSet) ∧
-      (∀ j (T : Set (BlockSpace (fun _ : CGPTag S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-          S.F.family.toLocalChartPacketsC14.zero => EuclideanSpace ℝ (Fin 2)))),
-        (S.chain.toGaf02ChainE.cutQ_R74 j ∘ M.ψ.symm) ⁻¹' T =
-          M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 j ⁻¹' T)) ∧
-      M.ψ '' D.edgeSource = (S.chain.toGaf02ChainE.cutQ_R74 1 ∘ M.ψ.symm) ⁻¹' D.edgeBaseOpen ∧
+      (∀ j (T : Set (BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+          S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2)))),
+        (S.chain.toGaf02ChainE.cutQ j ∘ M.ψ.symm) ⁻¹' T =
+          M.ψ '' (S.chain.toGaf02ChainE.cutQ j ⁻¹' T)) ∧
+      M.ψ '' D.edgeSource = (S.chain.toGaf02ChainE.cutQ 1 ∘ M.ψ.symm) ⁻¹' D.edgeBaseOpen ∧
       M.ψ '' D.circleSource =
-        (S.chain.toGaf02ChainE.cutQ_R74 0 ∘ M.ψ.symm) ⁻¹' D.circleBaseOpen := by
-  refine ⟨?_, ?_, fun j T => preimage_symm_R74 M.ψ _ T, ?_, ?_⟩
-  · rw [relInt_image_R74, ← image_sdiff (f := M.ψ) M.ψ.injective]
+        (S.chain.toGaf02ChainE.cutQ 0 ∘ M.ψ.symm) ⁻¹' D.circleBaseOpen := by
+  refine ⟨?_, ?_, fun j T => preimage_symm M.ψ _ T, ?_, ?_⟩
+  · rw [relInt_image, ← image_sdiff (f := M.ψ) M.ψ.injective]
     rfl
-  · exact image_frontier_R74 M.ψ D.slimSet
-  · exact (preimage_symm_R74 M.ψ _ D.edgeBaseOpen).symm
-  · exact (preimage_symm_R74 M.ψ _ D.circleBaseOpen).symm
+  · exact image_frontier M.ψ D.slimSet
+  · exact (preimage_symm M.ψ _ D.edgeBaseOpen).symm
+  · exact (preimage_symm M.ψ _ D.circleBaseOpen).symm
 
 end DifferentialGeometry.Geometry.Collapse

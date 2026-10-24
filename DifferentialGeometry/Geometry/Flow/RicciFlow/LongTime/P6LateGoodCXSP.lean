@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,11 +15,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem lateGoodAt_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateGoodAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     {A : ℝ} (hA : 1 < A)
     (hP6 : ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
@@ -116,11 +117,11 @@ theorem lateGoodAt_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
       atTop atTop :=
     tendsto_atTop_mono (fun k : ℕ => (by linarith [hRx k] : (k : ℝ) ≤ _))
       tendsto_natCast_atTop_atTop
-  have hsel := ObservedHistory.selection_of_bad_sequence_P6X
+  have hsel := ObservedHistory.selection_of_bad_sequence
     (Kh := fun k => (F.tower.history (ind k)).toHistory) (fun _ => q) le_rfl le_rfl le_rfl
     (fun _ => hanti) (fun k => hcan (ind k))
     (fun k v z hlo hhi hR =>
-      stageDerivative_of_timeDerivativeSupply_P6X hder (ind k) v z hlo hhi hR)
+      stageDerivative_of_timeDerivativeSupply hder (ind k) v z hlo hhi hR)
     Tn pT r A hr (zero_lt_one.trans hA) aSeed haT hclock (fun k => (hst k).some) x hx hRpos0
     hbad0 hdiv
   obtain ⟨σ, y, R, hsT, has, L, hRdef, hRpos, hRle, -, hL, hbad, hgood, hwin, hwin', hroom,

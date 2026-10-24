@@ -23,22 +23,22 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def imageMeetingList_BCNT {X M : Type*} (f : X → M) (J : Set X) (S : X → Set X) (D : Set M) :
+def imageMeetingList {X M : Type*} (f : X → M) (J : Set X) (S : X → Set X) (D : Set M) :
     Set X :=
   {k | k ∈ J ∧ (f '' S k ∩ D).Nonempty}
 
-theorem imageMeetingList_eq_BCNT {X M : Type*} {f : X → M} (hf : Injective f) (J : Set X)
+theorem imageMeetingList_eq {X M : Type*} {f : X → M} (hf : Injective f) (J : Set X)
     (S : X → Set X) {B : Set X} {D : Set M} (hD : f '' B = D) :
-    imageMeetingList_BCNT f J S D = {k | k ∈ J ∧ (S k ∩ B).Nonempty} := by
+    imageMeetingList f J S D = {k | k ∈ J ∧ (S k ∩ B).Nonempty} := by
   ext k
-  simp only [imageMeetingList_BCNT, ← hD, ← image_inter hf, image_nonempty, mem_ofPred_eq]
+  simp only [imageMeetingList, ← hD, ← image_inter hf, image_nonempty, mem_ofPred_eq]
 
-theorem imageMeetingList_finite_BCNT {X M : Type*} (f : X → M) {J : Set X} (hJ : J.Finite)
-    (S : X → Set X) (D : Set M) : (imageMeetingList_BCNT f J S D).Finite :=
+theorem imageMeetingList_finite {X M : Type*} (f : X → M) {J : Set X} (hJ : J.Finite)
+    (S : X → Set X) (D : Set M) : (imageMeetingList f J S D).Finite :=
   hJ.subset fun _ hk => hk.1
 
-theorem augmentedSupportList_finite_BCNT {α β : Type*} {A : Set α} {B : Set β} (hA : A.Finite)
-    (hB : B.Finite) : (augmentedSupportList_BCG8b A B).Finite :=
+theorem augmentedSupportList_finite {α β : Type*} {A : Set α} {B : Set β} (hA : A.Finite)
+    (hB : B.Finite) : (augmentedSupportList A B).Finite :=
   (hA.image _).union (hB.image _)
 
 section ZeroImage
@@ -48,26 +48,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-def zeroImageMeetingList_BCNT (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+def zeroImageMeetingList (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     {M : Type*} (f : X → M) (D : Set M) : Set X :=
   {k | ∃ hk : k ∈ Z.centres, (f '' tsupport (fun y => Calculus.annularCutoff
     Calculus.cutoffProfile ((Z.zero k hk).radial y)) ∩ D).Nonempty}
 
-theorem zeroImageMeetingList_eq_BCNT
+theorem zeroImageMeetingList_eq
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {M : Type*} {f : X → M}
     (hf : Injective f) {p : X} {ℓ : ℝ} {D : Set M} (hD : f '' ball p (ℓ * ρ p) = D) :
-    zeroImageMeetingList_BCNT Z f D = zeroMeetingListOn_BCNT Z p ℓ := by
+    zeroImageMeetingList Z f D = zeroMeetingListOn Z p ℓ := by
   ext k
-  simp only [zeroImageMeetingList_BCNT, zeroMeetingListOn_BCNT, ← hD, ← image_inter hf,
+  simp only [zeroImageMeetingList, zeroMeetingListOn, ← hD, ← image_inter hf,
     image_nonempty, mem_ofPred_eq]
 
-theorem zero_tsupport_subset_ball_BCNT
+theorem zero_tsupport_subset_ball
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (he : e < 1 / 40)
     {k : X} (hk : k ∈ Z.centres) :
     tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile ((Z.zero k hk).radial y)) ⊆
       ball k (Z.zero k hk).radius := by
   intro x hx
-  have h := (zero_cutoff_tsupport_band_BCNT Z he hk hx).2
+  have h := (zero_cutoff_tsupport_subset_annulus Z he hk hx).2
   have hR := (Z.zero k hk).radius_pos
   rw [mem_ball, dist_comm]
   linarith
@@ -82,89 +82,89 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def tcp01AugInteriorList_BCNT
+def tcp01AugInteriorList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set (X ⊕ (X ⊕ X)) :=
-  augmentedSupportList_BCG8b
-    (imageMeetingList_BCNT f F.circle.centres (fun k => tsupport (F.circle.cutoff k)) D)
-    (augmentedSupportList_BCG8b
-      (imageMeetingList_BCNT f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff_BAUGA k)) D)
-      (imageMeetingList_BCNT f F.slim.centres (fun k => tsupport (F.slim.cutoff_BCNT k)) D))
+  augmentedSupportList
+    (imageMeetingList f F.circle.centres (fun k => tsupport (F.circle.cutoff k)) D)
+    (augmentedSupportList
+      (imageMeetingList f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff k)) D)
+      (imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D))
 
-def egp02AugInteriorList_BCNT
+def egp02AugInteriorList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set (X ⊕ X) :=
-  augmentedSupportList_BCG8b
-    (imageMeetingList_BCNT f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff_BAUGA k)) D)
-    (imageMeetingList_BCNT f F.slim.centres (fun k => tsupport (F.slim.cutoff_BCNT k)) D)
+  augmentedSupportList
+    (imageMeetingList f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff k)) D)
+    (imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D)
 
-def sgp01AugInteriorList_BCNT
+def sgp01AugInteriorList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set X :=
-  imageMeetingList_BCNT f F.slim.centres (fun k => tsupport (F.slim.cutoff_BCNT k)) D
+  imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D
 
 namespace LocalPacketsOnB
 
 variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
-theorem ncard_tcp01AugInteriorList_BCNT {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem ncard_tcp01AugInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    (tcp01AugInteriorList_BCNT F f D).ncard = (bdCircleList_BCNT F p r).ncard +
-      (bdEdgeBList_BCNT F p r).ncard + (bdSlimList_BCNT F p r).ncard := by
-  have hc := imageMeetingList_eq_BCNT hf F.circle.centres (fun k => tsupport (F.circle.cutoff k)) hD
-  have he := imageMeetingList_eq_BCNT hf F.edgeB.centres
-    (fun k => tsupport (F.edgeB.cutoff_BAUGA k)) hD
-  have hs := imageMeetingList_eq_BCNT hf F.slim.centres
-    (fun k => tsupport (F.slim.cutoff_BCNT k)) hD
-  unfold tcp01AugInteriorList_BCNT
+    (tcp01AugInteriorList F f D).ncard = (bdCircleList F p r).ncard +
+      (bdEdgeBList F p r).ncard + (bdSlimList F p r).ncard := by
+  have hc := imageMeetingList_eq hf F.circle.centres (fun k => tsupport (F.circle.cutoff k)) hD
+  have he := imageMeetingList_eq hf F.edgeB.centres
+    (fun k => tsupport (F.edgeB.cutoff k)) hD
+  have hs := imageMeetingList_eq hf F.slim.centres
+    (fun k => tsupport (F.slim.cutoff k)) hD
+  unfold tcp01AugInteriorList
   rw [hc, he, hs]
-  change (augmentedSupportList_BCG8b (bdCircleList_BCNT F p r)
-    (augmentedSupportList_BCG8b (bdEdgeBList_BCNT F p r) (bdSlimList_BCNT F p r))).ncard = _
-  rw [ncard_augmentedSupportList_BCG8b (F.bdCircleList_finite_BCNT p r)
-      (augmentedSupportList_finite_BCNT (F.bdEdgeBList_finite_BCNT p r)
-        (F.bdSlimList_finite_BCNT p r)),
-    ncard_augmentedSupportList_BCG8b (F.bdEdgeBList_finite_BCNT p r)
-      (F.bdSlimList_finite_BCNT p r)]
+  change (augmentedSupportList (bdCircleList F p r)
+    (augmentedSupportList (bdEdgeBList F p r) (bdSlimList F p r))).ncard = _
+  rw [ncard_augmentedSupportList (F.bdCircleList_finite p r)
+      (augmentedSupportList_finite (F.bdEdgeBList_finite p r)
+        (F.bdSlimList_finite p r)),
+    ncard_augmentedSupportList (F.bdEdgeBList_finite p r)
+      (F.bdSlimList_finite p r)]
   ring
 
-theorem ncard_egp02AugInteriorList_BCNT {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem ncard_egp02AugInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    (egp02AugInteriorList_BCNT F f D).ncard =
-      (bdEdgeBList_BCNT F p r).ncard + (bdSlimList_BCNT F p r).ncard := by
-  have he := imageMeetingList_eq_BCNT hf F.edgeB.centres
-    (fun k => tsupport (F.edgeB.cutoff_BAUGA k)) hD
-  have hs := imageMeetingList_eq_BCNT hf F.slim.centres
-    (fun k => tsupport (F.slim.cutoff_BCNT k)) hD
-  unfold egp02AugInteriorList_BCNT
+    (egp02AugInteriorList F f D).ncard =
+      (bdEdgeBList F p r).ncard + (bdSlimList F p r).ncard := by
+  have he := imageMeetingList_eq hf F.edgeB.centres
+    (fun k => tsupport (F.edgeB.cutoff k)) hD
+  have hs := imageMeetingList_eq hf F.slim.centres
+    (fun k => tsupport (F.slim.cutoff k)) hD
+  unfold egp02AugInteriorList
   rw [he, hs]
-  exact ncard_augmentedSupportList_BCG8b (F.bdEdgeBList_finite_BCNT p r)
-    (F.bdSlimList_finite_BCNT p r)
+  exact ncard_augmentedSupportList (F.bdEdgeBList_finite p r)
+    (F.bdSlimList_finite p r)
 
-theorem sgp01AugInteriorList_eq_BCNT {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem sgp01AugInteriorList_eq {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    sgp01AugInteriorList_BCNT F f D = bdSlimList_BCNT F p r :=
-  imageMeetingList_eq_BCNT hf F.slim.centres (fun k => tsupport (F.slim.cutoff_BCNT k)) hD
+    sgp01AugInteriorList F f D = bdSlimList F p r :=
+  imageMeetingList_eq hf F.slim.centres (fun k => tsupport (F.slim.cutoff k)) hD
 
 end LocalPacketsOnB
 
 end RowLists
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
   LocalPacketsOn.instMetricC
 
-theorem ncard_augmented_zero_slot_le_BCNT {α γ κ : Type*} {S : Set α} {Z : Set γ} {Jb : Set κ}
+theorem ncard_augmented_zero_slot_le {α γ κ : Type*} {S : Set α} {Z : Set γ} {Jb : Set κ}
     {N : ℕ} (hS : S.Finite) (hSN : S.ncard ≤ N) (hZ : Z.Finite) (hZ1 : Z.ncard ≤ 1)
     (hB : Jb.Subsingleton) (hZB : Jb.Nonempty → Z = ∅) :
-    (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b S Z) Jb).ncard ≤ N + 1 := by
-  have h := ncard_augmentedSupportList_zero_le_BCG8b hS hZ hB hZB
+    (augmentedSupportList (augmentedSupportList S Z) Jb).ncard ≤ N + 1 := by
+  have h := ncard_augmentedSupportList_zero_le hS hZ hB hZB
   have hm : max Z.ncard 1 = 1 := max_eq_right hZ1
   omega
 
-theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {Kc : ℕ} {Ac : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollarPacket W g Kc Ac w₀ εB) (hεB : εB ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
@@ -202,25 +202,25 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
         Disjoint (riemannianBallOf g z.val (F.zero.zero z hz).radius)
           ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) →
       (∀ j ∈ F.circle.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (tcp01AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (tcp01AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (10 * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (10 * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
+            (zeroImageMeetingList F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
+          (P.boundarySupportList j.val (10 * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
       (∀ j ∈ F.edgeB.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (egp02AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (egp02AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val
+            (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (20 * Δ * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
+          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
       ∀ j ∈ F.slim.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (sgp01AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (sgp01AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val
+            (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (950000 * Δ * ρ j))).ncard ≤
+          (P.boundarySupportList j.val (950000 * Δ * ρ j))).ncard ≤
             tcp01SupportBound + 1 := by
   intro _ oM F hzball hsep
   let instM_BCNT : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
@@ -236,73 +236,73 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
     intro Ca hCa hCaΔ j hj
     have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j :=
       lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) hj
-    have h := (consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := Ca / 4) (by positivity) hbcp
+    have h := (consumer_domain_completion W g ĝ heq ρ hρ (C := Ca / 4) (by positivity) hbcp
       (by linarith only [hCaΔ, hn]) j hj5).1
     rwa [show 4 * (Ca / 4) * ρ j = Ca * ρ j by ring] at h
   have hzero : ∀ (Ca : ℝ), Ca ≤ 95 / 100 * (1000000 * Δ) → ∀ j : W.pieceInterior ⊤,
-      (P.boundarySupportList_BCG8b j.val (Ca * ρ j)).Nonempty →
-      zeroImageMeetingList_BCNT F.zero Subtype.val (riemannianBallOf g j.val (Ca * ρ j)) = ∅ := by
+      (P.boundarySupportList j.val (Ca * ρ j)).Nonempty →
+      zeroImageMeetingList F.zero Subtype.val (riemannianBallOf g j.val (Ca * ρ j)) = ∅ := by
     rintro Ca hCa j ⟨bb, hbb⟩
-    have hD := (P.bcg03_mem_boundarySupportList_BCG8b hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ hreq hCa
+    have hD := (P.mem_boundarySupportList hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ hreq hCa
       (fun z : {z // z ∈ F.zero.centres} => z.1.val) (fun z => (F.zero.zero z.1 z.2).radius)
       (fun z i => hsep z.1 z.2 i) hbb).2.2
     rw [Set.eq_empty_iff_forall_notMem]
     rintro k ⟨hk, y, ⟨x, hx, rfl⟩, hyD⟩
     have hxb : x ∈ Metric.ball k (F.zero.zero k hk).radius :=
-      zero_tsupport_subset_ball_BCNT F.zero he hk hx
+      zero_tsupport_subset_ball F.zero he hk hx
     have hxg : x.val ∈ riemannianBallOf g k.val (F.zero.zero k hk).radius := by
       rw [← hzball k hk]
       exact ⟨x, hxb, rfl⟩
     exact Set.disjoint_left.mp (hD ⟨k, hk⟩) hyD hxg
   have hzone : ∀ (ℓ : ℝ), 0 < ℓ → ℓ ≤ 950000 * Δ → ∀ j : W.pieceInterior ⊤,
       j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} →
-      (zeroImageMeetingList_BCNT F.zero Subtype.val
+      (zeroImageMeetingList F.zero Subtype.val
           (riemannianBallOf g j.val (ℓ * ρ j))).ncard ≤ 1 ∧
-        (zeroImageMeetingList_BCNT F.zero Subtype.val
+        (zeroImageMeetingList F.zero Subtype.val
           (riemannianBallOf g j.val (ℓ * ρ j))).Finite := by
     intro ℓ hℓ hℓΔ j hj
-    rw [zeroImageMeetingList_eq_BCNT F.zero Subtype.val_injective (hball ℓ hℓ.le hℓΔ j hj)]
-    exact ⟨zero_list_le_one_BFRZ F hΛ.le hΔ hLΛ he hT j hℓ hℓΔ,
+    rw [zeroImageMeetingList_eq F.zero Subtype.val_injective (hball ℓ hℓ.le hℓΔ j hj)]
+    exact ⟨zero_list_le_one F hΛ.le hΔ hLΛ he hT j hℓ hℓΔ,
       F.zero.finite_centres.subset fun k hk => hk.choose⟩
   have hsub : ∀ (Ca : ℝ), Ca ≤ 95 / 100 * (1000000 * Δ) → ∀ j : W.pieceInterior ⊤,
-      (P.boundarySupportList_BCG8b j.val (Ca * ρ j)).Subsingleton := fun Ca hCa j =>
-    P.boundarySupportList_subsingleton_BCG8b hεB hdisj hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ hreq hCa j.val
+      (P.boundarySupportList j.val (Ca * ρ j)).Subsingleton := fun Ca hCa j =>
+    P.boundarySupportList_subsingleton hεB hdisj hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ hreq hCa j.val
   refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj => ?_⟩
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
       (F.circle.centres_subset hj).1
     have hD := hball 10 (by norm_num) h10Δ j hjU
-    have hS := F.toLocalPacketsOnB.ncard_tcp01AugInteriorList_BCNT Subtype.val_injective hD
-    have hcount := (tcp01_support_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
+    have hS := F.toLocalPacketsOnB.ncard_tcp01AugInteriorList Subtype.val_injective hD
+    have hcount := (support_count F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone 10 (by norm_num) h10Δ j hjU
-    refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
+    refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
       (hsub 10 (h10Δ.trans h95Δ.le) j) (hzero 10 (h10Δ.trans h95Δ.le) j)
-    exact augmentedSupportList_finite_BCNT
-      (imageMeetingList_finite_BCNT _ F.circle.finite_centres _ _)
-      (augmentedSupportList_finite_BCNT (imageMeetingList_finite_BCNT _ F.edgeB.finite_centres _ _)
-        (imageMeetingList_finite_BCNT _ F.slim.finite_centres _ _))
+    exact augmentedSupportList_finite
+      (imageMeetingList_finite _ F.circle.finite_centres _ _)
+      (augmentedSupportList_finite (imageMeetingList_finite _ F.edgeB.finite_centres _ _)
+        (imageMeetingList_finite _ F.slim.finite_centres _ _))
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := by
       have h20 := F.edgeB.centres_subset hj
       exact lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) h20
     have hD := hball (20 * Δ) (by positivity) h20Δ j hjU
-    have hS := F.toLocalPacketsOnB.ncard_egp02AugInteriorList_BCNT Subtype.val_injective hD
-    have hcount := (egp02_whole_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
+    have hS := F.toLocalPacketsOnB.ncard_egp02AugInteriorList Subtype.val_injective hD
+    have hcount := (whole_count F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone (20 * Δ) (by positivity) h20Δ j hjU
-    refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
+    refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
       (hsub (20 * Δ) (h20Δ.trans h95Δ.le) j) (hzero (20 * Δ) (h20Δ.trans h95Δ.le) j)
-    exact augmentedSupportList_finite_BCNT
-      (imageMeetingList_finite_BCNT _ F.edgeB.finite_centres _ _)
-      (imageMeetingList_finite_BCNT _ F.slim.finite_centres _ _)
+    exact augmentedSupportList_finite
+      (imageMeetingList_finite _ F.edgeB.finite_centres _ _)
+      (imageMeetingList_finite _ F.slim.finite_centres _ _)
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
       (F.slim.centres_subset hj).1
     have hD := hball (950000 * Δ) (by positivity) le_rfl j hjU
-    have hS := F.toLocalPacketsOnB.sgp01AugInteriorList_eq_BCNT Subtype.val_injective hD
-    have hcount := (sgp01_whole_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
+    have hS := F.toLocalPacketsOnB.sgp01AugInteriorList_eq Subtype.val_injective hD
+    have hcount := (slim_count_le F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone (950000 * Δ) (by positivity) le_rfl j hjU
-    refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
+    refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
       (hsub (950000 * Δ) h95Δ.le j) (hzero (950000 * Δ) h95Δ.le j)
-    exact imageMeetingList_finite_BCNT _ F.slim.finite_centres _ _
+    exact imageMeetingList_finite _ F.slim.finite_centres _ _
 
-theorem bcg03_actual_augmented_count_le_N_BCNT {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyData}
+theorem augmented_count_le_N {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyData}
     {Tr : BoundaryThresholds Dr} (hv : BoundaryThresholdValidity.{u} Kv Av Dr Tr)
     (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {Kc : ℕ} {Ac : ℝ → ℝ} {w₀ εB : ℝ}
@@ -342,28 +342,28 @@ theorem bcg03_actual_augmented_count_le_N_BCNT {Kv : ℕ} {Av : ℝ → ℝ} {Dr
         Disjoint (riemannianBallOf g z.val (F.zero.zero z hz).radius)
           ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) →
       (∀ j ∈ F.circle.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (tcp01AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (tcp01AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (10 * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (10 * ρ j))).ncard ≤ Dr.N) ∧
+            (zeroImageMeetingList F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
+          (P.boundarySupportList j.val (10 * ρ j))).ncard ≤ Dr.N) ∧
       (∀ j ∈ F.edgeB.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (egp02AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (egp02AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val
+            (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (20 * Δ * ρ j))).ncard ≤ Dr.N) ∧
+          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ Dr.N) ∧
       ∀ j ∈ F.slim.centres,
-        (augmentedSupportList_BCG8b (augmentedSupportList_BCG8b
-            (sgp01AugInteriorList_BCNT F.toLocalPacketsOnB Subtype.val
+        (augmentedSupportList (augmentedSupportList
+            (sgp01AugInteriorList F.toLocalPacketsOnB Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j)))
-            (zeroImageMeetingList_BCNT F.zero Subtype.val
+            (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j))))
-          (P.boundarySupportList_BCG8b j.val (950000 * Δ * ρ j))).ncard ≤ Dr.N := by
+          (P.boundarySupportList j.val (950000 * Δ * ρ j))).ncard ≤ Dr.N := by
   intro hc oM F hzball hsep
-  have hN : tcp01SupportBound + 1 ≤ Dr.N := tcp01SupportBound_add_one_CNT ▸ hv.N_ge
-  obtain ⟨h1, h2, h3⟩ := bcg03_actual_augmented_count_BFRZ W g P hεB hdisj ρ hρ hΛ hΔ hβ₁ hlip
+  have hN : tcp01SupportBound + 1 ≤ Dr.N := tcp01SupportBound_add_one ▸ hv.N_ge
+  obtain ⟨h1, h2, h3⟩ := augmented_count W g P hεB hdisj ρ hρ hΛ hΔ hβ₁ hlip
     hcol hΛΔ hreq hLΛ hLmax he hT hbcp hn ĝ O hO4 hOeq hc oM F hzball hsep
   exact ⟨fun j hj => (h1 j hj).trans hN, fun j hj => (h2 j hj).trans hN,
     fun j hj => (h3 j hj).trans hN⟩

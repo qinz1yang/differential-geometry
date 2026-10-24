@@ -15,7 +15,7 @@ universe u
 
 section ProducerContracts
 
-def PickedCenterStepOne_C11PT (Dw Dc Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
+def PickedCenterStepOne (Dw Dc Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
@@ -32,7 +32,7 @@ def PickedCenterStepOne_C11PT (Dw Dc Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ�
     Λ * Rn ≤ metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage v') v') z →
     K.toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z
 
-def PickedCenterWindowSeed_C11PT (Dw Dc Tc θ Rn qthr : ℝ) (K : RetainedCoreHistory.{u})
+def PickedCenterWindowSeed (Dw Dc Tc θ Rn qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
@@ -47,10 +47,10 @@ def PickedCenterWindowSeed_C11PT (Dw Dc Tc θ Rn qthr : ℝ) (K : RetainedCoreHi
     qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
     riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v') (O j') x ≤ D
 
-theorem pickedCenterStepOne_zero_C11PT (Dw Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
+theorem pickedCenterStepOne_zero (Dw Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) :
-    PickedCenterStepOne_C11PT Dw 0 Tc θ Rn Λ eps C1 C2 Ctime K σ y := by
+    PickedCenterStepOne Dw 0 Tc θ Rn Λ eps C1 C2 Ctime K σ y := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
   have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
@@ -58,10 +58,10 @@ theorem pickedCenterStepOne_zero_C11PT (Dw Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime :
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
 
-theorem pickedCenterWindowSeed_zero_C11PT (Dw Tc θ Rn qthr : ℝ) (K : RetainedCoreHistory.{u})
+theorem pickedCenterWindowSeed_zero (Dw Tc θ Rn qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) :
-    PickedCenterWindowSeed_C11PT Dw 0 Tc θ Rn qthr K σ y O D := by
+    PickedCenterWindowSeed Dw 0 Tc θ Rn qthr K σ y O D := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
   have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)

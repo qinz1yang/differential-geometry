@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,18 +31,18 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem boundary_labelled_graph_of_rowsLink_LND74 {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
+theorem boundary_labelled_graph_of_rowsLink {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
-    {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2 C}
-    {Et : BoundaryTori W S.packet.cusp.count} {Rw : FC39P0.FC39RowsV2 W Et}
+    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : Decomposition C}
+    {Et : BoundaryTori W S.packet.cusp.count} {Rw : Decomposition.Rows W Et}
     (L : BoundaryRowsLink C dec Et Rw)
     (hEt : ∀ i, range (Et.torusMap i) = S.packet.cusp.component i) :
     Rw.circle.region = dec.slim.remainder ∧
       ∃ G : RawGraphPresentation W, ∃ σ : Fin S.packet.cusp.count ≃ Fin G.externalCount,
         ∀ i, range (G.external.torusMap (σ i)) = S.packet.cusp.component i := by
   obtain ⟨ι, -, -, -, -, -, hreg⟩ := L.circle
-  exact ⟨hreg, exists_rawGraphPresentation_of_rows_BCF04 S Rw hEt⟩
+  exact ⟨hreg, exists_rawGraphPresentation_of_rows S Rw hEt⟩
 
 end DifferentialGeometry.Geometry.Collapse

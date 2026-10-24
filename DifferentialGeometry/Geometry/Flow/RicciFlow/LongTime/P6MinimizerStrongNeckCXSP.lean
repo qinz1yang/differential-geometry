@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -80,7 +82,7 @@ private theorem cone_accuracy_lt_twenty_thousandth_CXSP :
 
 variable [SigmaCompactSpace M] {C1 C2 : ℝ} {x : M}
 
-theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps_CXSP
+theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hW : W.capTubeHasNeckChart eps) (heps : eps ≤ coneAccuracy)
     {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)

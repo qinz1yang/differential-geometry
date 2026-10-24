@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 noncomputable section

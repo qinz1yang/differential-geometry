@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.DifferenceTimeDerivative
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open MeasureTheory Filter Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -94,7 +95,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open MeasureTheory Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

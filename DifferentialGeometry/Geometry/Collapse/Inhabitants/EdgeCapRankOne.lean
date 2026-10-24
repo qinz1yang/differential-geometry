@@ -40,33 +40,33 @@ noncomputable def oneSplittingEquiv (p : E3) :
     E3 ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × E2) :=
   physicalProductIsometry.trans
     (((realShift (capThreeCoord p)).withLpProdCongr 2 (IsometryEquiv.refl E2)).trans
-      (realProdIso_SGP E2))
+      (realProdIso E2))
 
 theorem oneSplittingEquiv_base (p : E3) : oneSplittingEquiv p p =
     WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), (capProductCoordinates.symm p).2) := by
   apply (WithLp.equiv 2 _).injective
-  change (realFinOneIso_SGP ((capProductCoordinates.symm p).1 - capThreeCoord p),
+  change (realFinOneIso ((capProductCoordinates.symm p).1 - capThreeCoord p),
     (capProductCoordinates.symm p).2) = (0, (capProductCoordinates.symm p).2)
   rw [capThreeCoord, sub_self, map_zero]
 
-theorem actual_one_splitting (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
+theorem one_splitting (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
     HasEuclideanSplitting.{0, 0} p 1 β := by
   exact ⟨E2, capSurfaceMetricSpace, (capProductCoordinates.symm p).2,
     ⟨(oneSplittingEquiv p).toKleinerLottApprox (oneSplittingEquiv_base p) hβ hβone⟩⟩
 
 theorem oneSplittingEquiv_fst (p x : E3) : (oneSplittingEquiv p x).fst =
-    realFinOneIso_SGP (capThreeCoord x - capThreeCoord p) := rfl
+    realFinOneIso (capThreeCoord x - capThreeCoord p) := rfl
 
-theorem actual_one_splitting_native (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
+theorem one_splitting_native (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
     @HasEuclideanSplitting.{0, 0} E3
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) p 1 β := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by simp
   rw [hm]
-  exact actual_one_splitting p β hβ hβone
+  exact one_splitting p β hβ hβone
 
 theorem realCollarPoint_one_splitting : @HasEuclideanSplitting.{0, 0} E3
     (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) realCollarPoint 1 (1 / 100) :=
-  actual_one_splitting_native realCollarPoint (1 / 100) (by norm_num) (by norm_num)
+  one_splitting_native realCollarPoint (1 / 100) (by norm_num) (by norm_num)
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne

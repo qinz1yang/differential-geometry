@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+import DifferentialGeometry.Analysis.Order.Approximation
 
 noncomputable section
 
@@ -46,9 +47,22 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_density
         (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
           Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
     ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map := by
-  intro v
-  obtain ⟨w, htracew, hlim⟩ := hdensity v
-  exact ge_of_tendsto' hlim (fun j => hmin (w j) (htracew j))
+  classical
+  refine DifferentialGeometry.Analysis.Order.le_of_forall_epsilon_le_of_dense
+    (fun v : DiskCompetitor g γ.toContinuousLoop => diskArea g v.1.map)
+    (fun w : SmoothDisk (I := I) (Q := Q) => diskArea g w.map)
+    {w | ∀ theta, w.map (diskBoundary theta) = γ theta} (diskArea g u.map) ?_ ?_
+  · intro w hw
+    exact hmin w hw
+  · intro v ε hε
+    obtain ⟨w, htracew, hlim⟩ := hdensity v
+    have hball : ∀ᶠ j in atTop,
+        dist (diskArea g (w j).map) (diskArea g v.1.map) < ε :=
+      hlim.eventually (Metric.ball_mem_nhds _ hε)
+    obtain ⟨j, hj⟩ := hball.exists
+    refine ⟨w j, htracew j, ?_⟩
+    rw [Real.dist_eq] at hj
+    linarith [(abs_le.mp hj.le).2]
 
 omit hSigma in
 theorem diskArea_eq_leastArea_of_minimizingDiskCompetitor

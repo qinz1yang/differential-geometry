@@ -74,10 +74,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeTimeEscapeC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeTimeEscapePBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -108,7 +110,7 @@ private theorem escape_scaled_ball_eq_NJ_C11SP
   have h := riemannianBallOf_scaleMetric Q hQ g x (R / Real.sqrt Q)
   rwa [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne'] at h
 
-theorem native_scalarEscape_of_NJ_SupFn_P6XS
+theorem native_scalarEscape_of_NJ_SupFn
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNJ :
@@ -117,12 +119,12 @@ theorem native_scalarEscape_of_NJ_SupFn_P6XS
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-          CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ Afac : ℝ, 1 < Afac →
         ∃ (Haux : ℝ) (hHaux : 4 ≤ Haux),
           ∀ d0 Δ gamma : ℝ, 0 ≤ d0 → 0 < Δ → 0 < gamma → d0 + Δ + gamma ≤ Afac →
@@ -165,12 +167,12 @@ theorem native_scalarEscape_of_NJ_SupFn_P6XS
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac →
       ∃ (Haux m0 Kb Tb : ℝ) (hHaux : 4 ≤ Haux),
         1 / 2 ≤ m0 ∧ 0 < Kb ∧ 0 < Tb ∧
@@ -277,7 +279,7 @@ theorem native_scalarEscape_of_NJ_SupFn_P6XS
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
-    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP
+    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base
       (hsmall i) (hanchorBall i) (hhigh i)
       (fun y hy hyR =>
         (hcanonical (idx i) (time i) (p i) (r i) hi (htime i) (hsmall i)
@@ -318,7 +320,7 @@ theorem native_scalarEscape_of_NJ_SupFn_P6XS
     obtain ⟨B, hB⟩ := hinner Rwide hRwiderho
     exact hnjD chi hchi Rad dAnchor hdAnchor hfit idx time p anchor r htime hsmall hvol hnat
       htlim hanchorR hanchorDist R Rwide hR hRRwide (by linarith only [hRwiderho, hrhoRad]) B hB k
-  have hconv := exists_stage_pointed_convergence_of_jets_CXSP
+  have hconv := exists_stage_pointed_convergence_of_jets
     (fun i => stage (ind i)) (fun i => metric (ind i)) (fun i => Qbase (ind i))
     (fun i => hQbase (ind i)) (fun i => anchor (ind i)) ε C1 C2 hrho
     (hind.tendsto_atTop.eventually hbase) (fun R hR hRrho k => by

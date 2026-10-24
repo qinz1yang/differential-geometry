@@ -27,6 +27,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

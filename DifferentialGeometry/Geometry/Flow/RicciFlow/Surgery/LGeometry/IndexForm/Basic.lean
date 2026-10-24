@@ -8,8 +8,8 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness
@@ -108,6 +108,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
 
 set_option autoImplicit false
 
@@ -598,8 +600,8 @@ theorem sum_range_lRegularizedIndex_eq_half_boundary {J X : ch.Field} {m : ℕ} 
       change (1 / 2) * (_ - _) = (1 / 2) * (ch.boundaryForm J (j + 1) (ch.c (j + 1 + 1))
         (X (j + 1) (ch.c (j + 1 + 1))) - ch.boundaryForm J j (ch.c (j + 1)) (X j (ch.c (j + 1))))
       rw [this]
-  rw [Finset.sum_congr rfl fun k hk => hstep k (Finset.mem_range.1 hk), ← Finset.mul_sum,
-    Finset.sum_range_sub F]
+  simpa only [F] using
+    DifferentialGeometry.Analysis.ODE.sum_range_eq_half_sub_of_piece (B := F) hstep
 
 theorem historyLIndex_eq_half_boundary {J X : ch.Field}
     (hJ : ch.IsHistoryLJacobi J) (hX : ch.IsRegularField X) (hXg : ch.IsGlued X)

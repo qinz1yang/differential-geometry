@@ -249,14 +249,12 @@ theorem exists_comparison_maps_of_stage_data
     filter_upwards [htail, hs.eventually_ge_atTop k₀] with i hi hik
     exact ⟨hi.2.2.2, by exact_mod_cast hik⟩
   refine ⟨ψ, fun i => ?_, hexh, ?_, ?_, ?_⟩
-  ·
-    refine ⟨?_, ?_⟩
+  · refine ⟨?_, ?_⟩
     · rw [hψsrc i]
       exact ⟨(hstpt (s i) i).1, hqO (s i)⟩
     · rw [hψf i]
       exact (hstpt (s i) i).2
-  ·
-    intro a S hS hSs
+  · intro a S hS hSs
     obtain ⟨m, hm⟩ := hTex a S hS hSs
     have hSm : S ⊆ T a m := (hm m le_rfl).trans interior_subset
     obtain ⟨t₁, rfl⟩ := he a
@@ -290,8 +288,7 @@ theorem exists_comparison_maps_of_stage_data
       (b (e t₁)) u ≤ η
     rw [hψf i, hf]
     exact hb.trans hη'
-  ·
-    intro r η hη
+  · intro r η hη
     obtain ⟨k₀, hk₀⟩ := exists_nat_gt (max r (1 / η))
     filter_upwards [hsi k₀] with i hi x hx y hy
     obtain ⟨⟨hf, hd, -, -⟩, hk⟩ := hi
@@ -304,8 +301,7 @@ theorem exists_comparison_maps_of_stage_data
       exact (one_div_lt (by positivity) hη).mpr h1
     rw [hψf i, hf]
     exact (hd x (hball hx) y (hball hy)).trans hη'
-  ·
-    filter_upwards [htail] with i hi x hx
+  · filter_upwards [htail] with i hi x hx
     obtain ⟨hsrc, -, -, hf, -, -, hdt⟩ := hi
     rw [hsrc] at hx
     obtain ⟨a, u, hu, hσu, ht, hdet⟩ := hdt x hx

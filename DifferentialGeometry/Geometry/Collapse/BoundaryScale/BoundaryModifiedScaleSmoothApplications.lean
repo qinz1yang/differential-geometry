@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem H_bsa05_eventually :
+theorem eventually_exists_smooth_firstVolumeScale_between :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)

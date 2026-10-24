@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeComparison
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open Set Filter

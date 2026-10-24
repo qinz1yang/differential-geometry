@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hclosG_of_cover_uniformK_P6HC (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosG_of_cover_uniformK (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -71,7 +71,7 @@ theorem ObservedHistory.hclosG_of_cover_uniformK_P6HC (Kh : ℕ → ObservedHist
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  have hC := ObservedHistory.hclosC_of_cover_P6M3 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
+  have hC := Topology.ObservedHistory.hclosC_of_cover Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
     hwin (fun φ hφ D T K hD hT hK htr => by
       filter_upwards [hdistC φ hφ D T K hD hT hK htr,
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0

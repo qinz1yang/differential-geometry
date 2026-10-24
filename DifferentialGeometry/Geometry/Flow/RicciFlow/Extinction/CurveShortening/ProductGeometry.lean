@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set

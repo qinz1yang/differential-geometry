@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnSpecCH2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResEngineSupplyT0K
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,13 +17,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hnotPackExF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
+theorem hnotPackExF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ Rn n) ∧
       (∀ n, 0 < δ₀ n) ∧ (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C1' →
-      DifferentialGeometry.RicciFlow.LongTime.csHN_CH2.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctHN_CH2.{u} ε ≤ Ctime' →
+    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1' →
+      DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime' →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {Tn : ℕ → ℝ}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier),
@@ -58,7 +59,7 @@ theorem hnotPackExF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) := by
-  obtain ⟨-, -, hall⟩ := RetainedCoreHistory.hnotK_final_cww_at_CH2.{u} hε hε'
+  obtain ⟨-, -, hall⟩ := RetainedCoreHistory.no_spatial_canonical_time_control_at_witness_ceiling.{u} hε hε'
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hζ0, hδ0, hRn0, hm0, hprod⟩ := hall Ctd
   have hte : (0 : ℝ) < StandardCap.transitionEnd + 11 := by
     have := StandardCap.transitionEnd_pos
@@ -73,39 +74,39 @@ theorem hnotPackExF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ
     (fun n => (le_max_left _ _).trans (hrad n)) hord hQ hD1 hDF
     (fun n i hi b => (inv_mul_le_iff₀ (hCb n).1).mp (hbirth n i hi b)) hbirthA hsel
 
-def hnotNfF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (hnotPackExF_FS.{u} hε hε' Ctd)
+def hnotNfF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (hnotPackExF.{u} hε hε' Ctd)
 
-def hnotζF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd))
+def hnotζF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (Classical.choose_spec (hnotPackExF.{u} hε hε' Ctd))
 
-def hnotRnF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd)))
+def hnotRnF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackExF.{u} hε hε' Ctd)))
 
-def hnotδF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+def hnotδF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (hnotPackExF_FS.{u} hε hε' Ctd))))
+    (hnotPackExF.{u} hε hε' Ctd))))
 
-def hnotmF_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
+def hnotmF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd)))))
+    (Classical.choose_spec (hnotPackExF.{u} hε hε' Ctd)))))
 
-theorem hnotPackF_spec_FS {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
-    (∀ n, 0 < hnotNfF_FS.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζF_FS.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, hnotζF_FS.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
-      (∀ n : ℕ, (n : ℝ) + 1 ≤ hnotRnF_FS.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ hnotRnF_FS.{u} hε hε' Ctd n) ∧
-      (∀ n, 0 < hnotδF_FS.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, hnotδF_FS.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
-      (∀ n : ℕ, n + 2 ≤ hnotmF_FS.{u} hε hε' Ctd n) := by
+theorem hnotPackF_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
+    (∀ n, 0 < hnotNfF.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζF.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, hnotζF.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
+      (∀ n : ℕ, (n : ℝ) + 1 ≤ hnotRnF.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ hnotRnF.{u} hε hε' Ctd n) ∧
+      (∀ n, 0 < hnotδF.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, hnotδF.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
+      (∀ n : ℕ, n + 2 ≤ hnotmF.{u} hε hε' Ctd n) := by
   have hs := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (Classical.choose_spec (hnotPackExF_FS.{u} hε hε' Ctd)))))
+    (Classical.choose_spec (Classical.choose_spec (hnotPackExF.{u} hε hε' Ctd)))))
   exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1, hs.2.2.2.2.2.1, hs.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.1⟩
 
-def thetaF_FS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {q : CutoffParameters} (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
-    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
+def thetaF {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {q : CutoffParameters} (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -118,9 +119,9 @@ def thetaF_FS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (drvResE_records_of_engine_T0K records hrcs hanti hδq hfine ha₀ hHI
-    (hnotNfF_FS.{u} hε hε' Ctd) (hnotζF_FS.{u} hε hε' Ctd) (hnotRnF_FS.{u} hε hε' Ctd)
-    (hnotδF_FS.{u} hε hε' Ctd) (hnotmF_FS.{u} hε hε' Ctd)
-    (hnotPackF_spec_FS.{u} hε hε' Ctd).2.1 (hnotPackF_spec_FS.{u} hε hε' Ctd).2.2.2.2.2.1)
+  Classical.choose (exists_cutoff_records_of_seed_threshold records hrcs hanti hδq hfine ha₀ hHI
+    (hnotNfF.{u} hε hε' Ctd) (hnotζF.{u} hε hε' Ctd) (hnotRnF.{u} hε hε' Ctd)
+    (hnotδF.{u} hε hε' Ctd) (hnotmF.{u} hε hε' Ctd)
+    (hnotPackF_spec.{u} hε hε' Ctd).2.1 (hnotPackF_spec.{u} hε hε' Ctd).2.2.2.2.2.1)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

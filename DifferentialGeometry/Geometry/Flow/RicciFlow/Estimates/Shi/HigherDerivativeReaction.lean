@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
+import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -136,22 +137,6 @@ theorem shi_higher_product_le
   linarith [hLF, hstep1, hstep2, hsplit1.le, hsplit1.ge, hsplit2.le, hsplit2.ge,
     hi, hvi, hvii, hviii, hix, hcr, hlead, hleadeq.le, hleadeq.ge, hleadeq2.le,
     hleadeq2.ge, hextra]
-
-theorem sqrt_mul_pow_triple {t : Real} (ht : 0 ≤ t) {i j k e : ℕ}
-    (hsum : i + j + k = 2 * e) (p q r : Real) :
-    Real.sqrt (t ^ i * p) * Real.sqrt (t ^ j * q) * Real.sqrt (t ^ k * r) =
-      t ^ e * (Real.sqrt p * Real.sqrt q * Real.sqrt r) := by
-  have h1 : Real.sqrt (t ^ i) * Real.sqrt (t ^ j) = Real.sqrt (t ^ (i + j)) := by
-    rw [← Real.sqrt_mul (pow_nonneg ht i), ← pow_add]
-  have h2 : Real.sqrt (t ^ (i + j)) * Real.sqrt (t ^ k) = Real.sqrt (t ^ (i + j + k)) := by
-    rw [← Real.sqrt_mul (pow_nonneg ht (i + j)), ← pow_add]
-  have h3 : Real.sqrt (t ^ (i + j + k)) = t ^ e := by
-    rw [hsum, two_mul, pow_add, Real.sqrt_mul_self (pow_nonneg ht e)]
-  have hpow : Real.sqrt (t ^ i) * Real.sqrt (t ^ j) * Real.sqrt (t ^ k) = t ^ e := by
-    rw [h1, h2, h3]
-  rw [Real.sqrt_mul (pow_nonneg ht i), Real.sqrt_mul (pow_nonneg ht j),
-    Real.sqrt_mul (pow_nonneg ht k), ← hpow]
-  ring
 
 end ScalarAbsorption
 

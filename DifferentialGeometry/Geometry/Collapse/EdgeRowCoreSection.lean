@@ -21,14 +21,8 @@ import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
 import DifferentialGeometry.Geometry.Connection.ModelNorm
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
@@ -36,7 +30,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialO
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 import DifferentialGeometry.Topology.Manifold.AffineBallTransport
@@ -57,6 +51,19 @@ import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 
@@ -309,8 +316,7 @@ theorem eventually_edgeSourceSlab_core_section
   refine ⟨fun a => j i (γ (hinv a)), ?_, fun a => ⟨(hinvp a).2, ?_, ?_⟩⟩
   · refine (j i).contMDiffOn_toFun.continuousOn.comp_continuous (hγc.comp hinvc) ?_
     exact fun a => hsrc (hγC _ (hseg a))
-  ·
-    set y := j i (γ (hinv a)) with hydef
+  · set y := j i (γ (hinv a)) with hydef
     have hx := hγC _ (hseg a)
     have hxq : γ (hinv a) ∈ ball q (100 * Δ) :=
       mem_ball.mpr (by linarith only [hCq _ hx, hΔ0])

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Sh
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 noncomputable section

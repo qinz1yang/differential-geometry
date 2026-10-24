@@ -19,7 +19,7 @@ structure ClosedCircleRequestsV2 where
   γc : ℝ
   βc : ℝ
 
-structure ClosedCoordErrorsV2 where
+structure ClosedCoordErrors where
   qe : ℝ
   qs : ℝ
   ve : ℝ
@@ -28,18 +28,18 @@ structure ClosedCoordErrorsV2 where
   e₀ : ℝ
   ε₀ : ℝ
 
-structure ClosedBorderV2 where
+structure ClosedBorder where
   τ : ℝ
   μ : ℝ
 
-structure ClosedWeakV2 where
+structure ClosedWeak where
   b' : ℝ
   s' : ℝ
 
 structure ClosedErrorsV2 where
-  co : ClosedCoordErrorsV2
-  bd : ClosedBorderV2
-  wk : ClosedWeakV2
+  co : ClosedCoordErrors
+  bd : ClosedBorder
+  wk : ClosedWeak
   s : ℝ
   σcol : ℝ
 
@@ -57,16 +57,16 @@ structure ClosedThresholdsV2 (D : ClosedEarlyData) where
   ΔLow : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ → ℝ
   errorsUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ℝ
   errorsUp_pos : ∀ st ci ex, 0 < errorsUp st ci ex
-  sectionUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 → ℝ
+  sectionUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors → ℝ
   sectionUp_pos : ∀ st ci ex co, 0 < sectionUp st ci ex co
-  lfr29W : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ℝ
+  lfr29W : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ℝ
   lfr29W_pos : ∀ st ci ex co bd, 0 < lfr29W st ci ex co bd
-  endpointUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ClosedWeakV2 → ℝ
+  endpointUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ClosedWeak → ℝ
   endpointUp_pos : ∀ st ci ex co bd wk, 0 < endpointUp st ci ex co bd wk
-  σcolUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ClosedWeakV2 → ℝ → ℝ
+  σcolUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ClosedWeak → ℝ → ℝ
   σcolUp_pos : ∀ st ci ex co bd wk s, 0 < σcolUp st ci ex co bd wk s
   I₁ : ℝ
   I₁_pos : 0 < I₁
@@ -232,20 +232,20 @@ theorem exists_closedLaterV2 (D : ClosedEarlyData) (T : ClosedThresholdsV2 D)
   obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_VAL2
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
   obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt_VAL2 (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
-  let co : ClosedCoordErrorsV2 := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
+  let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
   obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_VAL2
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_VAL2
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
-  let bd : ClosedBorderV2 := ⟨τ, μ⟩
+  let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.lfr29W_pos st ci ex co bd
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt_VAL2
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt_VAL2
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  let wk : ClosedWeakV2 := ⟨b', s'⟩
+  let wk : ClosedWeak := ⟨b', s'⟩
   obtain ⟨s, hs, hsl⟩ := exists_pos_lt_VAL2
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex co bd wk))
@@ -340,11 +340,11 @@ def β (n : ℕ) : ℝ :=
   if n = 1 then R.later.split.β₁ else if n = 2 then R.later.excl.β₂
     else if n = 3 then R.later.excl.β₃ else 0
 
-@[simp] theorem β_one_VAL2 : R.β 1 = R.later.split.β₁ := by simp [β]
+@[simp] theorem β_one : R.β 1 = R.later.split.β₁ := by simp [β]
 
-@[simp] theorem β_two_VAL2 : R.β 2 = R.later.excl.β₂ := by simp [β]
+@[simp] theorem β_two : R.β 2 = R.later.excl.β₂ := by simp [β]
 
-@[simp] theorem β_three_VAL2 : R.β 3 = R.later.excl.β₃ := by simp [β]
+@[simp] theorem β_three : R.β 3 = R.later.excl.β₃ := by simp [β]
 
 end ClosedRegisterV2
 
@@ -352,27 +352,27 @@ namespace ClosedLaterV2
 
 variable {D : ClosedEarlyData} {T : ClosedThresholdsV2 D} {st : ClosedStage D}
 
-theorem Δ_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < la.excl.Δ :=
+theorem Δ_pos (la : ClosedLaterV2 D T st) : 0 < la.excl.Δ :=
   lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans la.Δ_gt.le)
 
-theorem hundred_lt_Δ_VAL2 (la : ClosedLaterV2 D T st) : 100 < la.excl.Δ :=
+theorem hundred_lt_Δ (la : ClosedLaterV2 D T st) : 100 < la.excl.Δ :=
   lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans la.Δ_gt.le)
 
-theorem hundred_div_β₂_lt_Δ_VAL2 (la : ClosedLaterV2 D T st) : 100 / la.excl.β₂ < la.excl.Δ :=
+theorem hundred_div_β₂_lt_Δ (la : ClosedLaterV2 D T st) : 100 / la.excl.β₂ < la.excl.Δ :=
   ((le_max_left _ _).trans (le_max_right _ _)).trans_lt la.Δ_gt
 
-theorem longLength_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < closedLongLength la.excl := by
-  have := la.Δ_pos_VAL2
+theorem longLength_pos (la : ClosedLaterV2 D T st) : 0 < closedLongLength la.excl := by
+  have := la.Δ_pos
   unfold closedLongLength
   positivity
 
-theorem θe_lt_hundredth_VAL2 (la : ClosedLaterV2 D T st) : la.circle.θe < 1 / 100 :=
+theorem θe_lt_hundredth (la : ClosedLaterV2 D T st) : la.circle.θe < 1 / 100 :=
   la.θe_lt.trans_le (min_le_right _ _)
 
-theorem β₂_lt_audit_VAL2 (la : ClosedLaterV2 D T st) : la.excl.β₂ < 1 / 10 ^ 6 :=
+theorem β₂_lt_audit (la : ClosedLaterV2 D T st) : la.excl.β₂ < 1 / 10 ^ 6 :=
   la.β₂_lt.trans_le (min_le_right _ _)
 
-theorem b_lt_audit_VAL2 (la : ClosedLaterV2 D T st) : la.split.b < 1 / 10 ^ 6 :=
+theorem b_lt_audit (la : ClosedLaterV2 D T st) : la.split.b < 1 / 10 ^ 6 :=
   la.b_lt.trans_le (min_le_right _ _)
 
 theorem τ_lt_VAL2 (la : ClosedLaterV2 D T st) : la.err.bd.τ < 1 / 10 ^ 8 :=
@@ -387,80 +387,80 @@ theorem b'_lt_VAL2 (la : ClosedLaterV2 D T st) : la.err.wk.b' < 1 / 10 ^ 8 :=
 theorem s'_lt_VAL2 (la : ClosedLaterV2 D T st) : la.err.wk.s' < 1 / 10 ^ 8 :=
   la.s'_lt.trans_le (min_le_right _ _)
 
-theorem s_lt_b'_VAL2 (la : ClosedLaterV2 D T st) : la.err.s < la.err.wk.b' / 100000 := by
+theorem s_lt_b' (la : ClosedLaterV2 D T st) : la.err.s < la.err.wk.b' / 100000 := by
   have hs : la.err.s < 1 / 10 ^ 5 * min la.err.wk.b' la.err.wk.s' :=
     la.s_lt.trans_le (min_le_left _ _)
   have hm : min la.err.wk.b' la.err.wk.s' ≤ la.err.wk.b' := min_le_left _ _
   linarith
 
-theorem s_lt_s'_VAL2 (la : ClosedLaterV2 D T st) : la.err.s < la.err.wk.s' / 100000 := by
+theorem s_lt_s' (la : ClosedLaterV2 D T st) : la.err.s < la.err.wk.s' / 100000 := by
   have hs : la.err.s < 1 / 10 ^ 5 * min la.err.wk.b' la.err.wk.s' :=
     la.s_lt.trans_le (min_le_left _ _)
   have hm : min la.err.wk.b' la.err.wk.s' ≤ la.err.wk.s' := min_le_right _ _
   linarith
 
-theorem s_lt_audit_VAL2 (la : ClosedLaterV2 D T st) : la.err.s < 1 / 10 ^ 6 := by
-  have := la.s_lt_b'_VAL2
+theorem s_lt_audit (la : ClosedLaterV2 D T st) : la.err.s < 1 / 10 ^ 6 := by
+  have := la.s_lt_b'
   have := la.b'_lt_VAL2
   linarith
 
-theorem edgeError_lt_VAL2 (la : ClosedLaterV2 D T st) :
+theorem edgeError_lt (la : ClosedLaterV2 D T st) :
     5 * la.excl.β₂ + la.split.b + la.err.s < 7 / 10 ^ 6 := by
-  have := la.β₂_lt_audit_VAL2
-  have := la.b_lt_audit_VAL2
-  have := la.s_lt_audit_VAL2
+  have := la.β₂_lt_audit
+  have := la.b_lt_audit
+  have := la.s_lt_audit
   linarith
 
-theorem edgeError_lt_obstruction_VAL2 (la : ClosedLaterV2 D T st) :
+theorem edgeError_lt_obstruction (la : ClosedLaterV2 D T st) :
     5 * la.excl.β₂ + la.split.b + la.err.s < 1 / 1000 :=
-  la.edgeError_lt_VAL2.trans (by norm_num)
+  la.edgeError_lt.trans (by norm_num)
 
-theorem σcol_lt_one_VAL2 (la : ClosedLaterV2 D T st) : la.err.σcol < 1 :=
+theorem σcol_lt_one (la : ClosedLaterV2 D T st) : la.err.σcol < 1 :=
   la.σcol_lt.trans_le (min_le_right _ _)
 
-theorem σcol_lt_up_VAL2 (la : ClosedLaterV2 D T st) :
+theorem σcol_lt_up (la : ClosedLaterV2 D T st) :
     la.err.σcol < T.σcolUp st la.circle la.excl la.err.co la.err.bd la.err.wk la.err.s :=
   la.σcol_lt.trans_le (min_le_left _ _)
 
-theorem β₁_lt_β₂_VAL2 (la : ClosedLaterV2 D T st) : la.split.β₁ < la.excl.β₂ :=
+theorem β₁_lt_β₂ (la : ClosedLaterV2 D T st) : la.split.β₁ < la.excl.β₂ :=
   la.β₁_lt.trans_le ((min_le_right _ _).trans (min_le_left _ _))
 
-theorem β₁_lt_ζ_VAL2 (la : ClosedLaterV2 D T st) : la.split.β₁ < la.err.co.ζ :=
+theorem β₁_lt_ζ (la : ClosedLaterV2 D T st) : la.split.β₁ < la.err.co.ζ :=
   la.β₁_lt.trans_le ((min_le_right _ _).trans (min_le_right _ _))
 
-theorem longLength_le_T₀_VAL2 (la : ClosedLaterV2 D T st) :
+theorem longLength_le_T₀ (la : ClosedLaterV2 D T st) :
     1600 * closedLongLength la.excl ≤ la.split.T₀ :=
   (le_max_left _ _).trans la.T₀_ge
 
-theorem T₀_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < la.split.T₀ := by
-  have := la.longLength_pos_VAL2
-  have := la.longLength_le_T₀_VAL2
+theorem T₀_pos (la : ClosedLaterV2 D T st) : 0 < la.split.T₀ := by
+  have := la.longLength_pos
+  have := la.longLength_le_T₀
   linarith
 
-theorem T₀_le_V_VAL2 (la : ClosedLaterV2 D T st) : la.split.T₀ ≤ la.split.V := by
+theorem T₀_le_V (la : ClosedLaterV2 D T st) : la.split.T₀ ≤ la.split.V := by
   rw [la.V_eq]
   exact T.T₀_le_lpa02V _ _ _ _ _ _ _ _
 
 theorem Lmax_gt_VAL2 (la : ClosedLaterV2 D T st) : 400 * la.split.V < la.Lmax :=
   (le_max_left _ _).trans_lt la.Lmax_gt
 
-theorem Lmax_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < la.Lmax := by
-  have := la.T₀_pos_VAL2
-  have := la.T₀_le_V_VAL2
+theorem Lmax_pos (la : ClosedLaterV2 D T st) : 0 < la.Lmax := by
+  have := la.T₀_pos
+  have := la.T₀_le_V
   have := la.Lmax_gt_VAL2
   linarith
 
-theorem w_lt_volume_VAL2 (la : ClosedLaterV2 D T st) :
+theorem w_lt_volume (la : ClosedLaterV2 D T st) :
     la.scale.w < euclideanThreeUnitBallVolume :=
   la.w_lt.trans_le (min_le_right _ _)
 
-theorem wPrime_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < closedWPrime la.scale := by
+theorem wPrime_pos (la : ClosedLaterV2 D T st) : 0 < closedWPrime la.scale := by
   have := la.w_pos
   have := la.Λ_pos
   unfold closedWPrime
   positivity
 
-theorem wPrime_lt_w_VAL2 (la : ClosedLaterV2 D T st) : closedWPrime la.scale < la.scale.w := by
+theorem wPrime_lt_w (la : ClosedLaterV2 D T st) : closedWPrime la.scale < la.scale.w := by
   have hw := la.w_pos
   have hΛ := la.Λ_pos
   have hd : 1 < 2 * (1 + 2 * la.scale.Λ⁻¹) ^ 3 := by
@@ -470,26 +470,26 @@ theorem wPrime_lt_w_VAL2 (la : ClosedLaterV2 D T st) : closedWPrime la.scale < l
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
-theorem vStar_pos_VAL2 (la : ClosedLaterV2 D T st) : 0 < closedVStarV2 T la.scale := by
-  have := la.wPrime_pos_VAL2
+theorem vStar_pos (la : ClosedLaterV2 D T st) : 0 < closedVStarV2 T la.scale := by
+  have := la.wPrime_pos
   have := T.I₁_pos
   unfold closedVStarV2
   positivity
 
-theorem qs_le_hundredth_VAL2 (la : ClosedLaterV2 D T st) : la.err.co.qs ≤ 1 / 100 := by
+theorem qs_le_hundredth (la : ClosedLaterV2 D T st) : la.err.co.qs ≤ 1 / 100 := by
   have h1 : la.err.co.qs < la.circle.θe ^ 2 / 10 ^ 8 :=
     la.qs_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
-  have h2 := la.θe_lt_hundredth_VAL2
+  have h2 := la.θe_lt_hundredth
   have h3 := la.θe_pos
   have : la.circle.θe ^ 2 / 10 ^ 8 < 1 / 100 := by
     rw [div_lt_div_iff₀ (by norm_num) (by norm_num)]
     nlinarith
   linarith
 
-theorem qe_lt_one_VAL2 (la : ClosedLaterV2 D T st) : la.err.co.qe < 1 := by
+theorem qe_lt_one (la : ClosedLaterV2 D T st) : la.err.co.qe < 1 := by
   have h1 : la.err.co.qe < la.circle.θe ^ 2 / 10 ^ 8 :=
     la.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
-  have h2 := la.θe_lt_hundredth_VAL2
+  have h2 := la.θe_lt_hundredth
   have h3 := la.θe_pos
   have : la.circle.θe ^ 2 / 10 ^ 8 < 1 := by
     rw [div_lt_one (by norm_num)]
@@ -499,7 +499,7 @@ theorem qe_lt_one_VAL2 (la : ClosedLaterV2 D T st) : la.err.co.qe < 1 := by
 theorem e₀_lt_VAL2 (la : ClosedLaterV2 D T st) : la.err.co.e₀ < 1 / 40 :=
   (la.e₀_lt.trans_le (min_le_left _ _)).trans (by norm_num)
 
-theorem βc_lt_γc_VAL2 (la : ClosedLaterV2 D T st) : la.circle.βc < la.circle.γc / 1000 :=
+theorem βc_lt_γc (la : ClosedLaterV2 D T st) : la.circle.βc < la.circle.γc / 1000 :=
   la.βc_lt.trans_le (min_le_left _ _)
 
 end ClosedLaterV2

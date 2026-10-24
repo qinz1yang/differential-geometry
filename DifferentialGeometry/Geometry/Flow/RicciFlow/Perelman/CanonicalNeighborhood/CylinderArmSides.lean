@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 noncomputable section
 open Set Filter

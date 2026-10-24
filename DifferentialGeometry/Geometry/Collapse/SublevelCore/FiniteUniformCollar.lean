@@ -210,7 +210,7 @@ theorem exists_uniform_collar_of_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
   have hnD : n ∉ frontier D := fun h =>
     h.2 (hin (mem_closedBall_self (by norm_num)))
   have hC₀n : frontier D ⊆ ball n 3 \ {n} := fun x hx =>
-    ⟨ball_subset_ball (by norm_num) (hout (hfrD hx)),
+    ⟨_root_.Metric.ball_subset_ball (by norm_num) (hout (hfrD hx)),
       fun h => hnD (by rw [mem_singleton_iff] at h; rwa [← h])⟩
   exact exists_uniform_collar_of_strict_point_directions_finite hr G hGnorm n
     (hDc.of_isClosed_subset isClosed_frontier hfrD) hC₀n hO hDO V hV hneg

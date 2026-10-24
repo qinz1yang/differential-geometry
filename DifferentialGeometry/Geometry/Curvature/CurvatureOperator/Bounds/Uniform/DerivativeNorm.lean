@@ -437,7 +437,6 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
   let K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
   have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -736,11 +735,9 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
   classical
   let bi : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i p
     => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr (B i x) p
-
   let ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
                                                       (Ba x) r
   let du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u s
-
   let R : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin
     (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)

@@ -1,13 +1,13 @@
 import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Bundle.Hom.InjectiveRegularity
+import DifferentialGeometry.Geometry.Bundle.Hom.InjectiveRegularity
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphismBundle
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 
 set_option autoImplicit false
 

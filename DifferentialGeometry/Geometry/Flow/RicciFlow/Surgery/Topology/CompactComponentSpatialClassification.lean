@@ -4,12 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareSta
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
-import DifferentialGeometry.Geometry.Neck.CompactCapClassification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapClassification
+import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private positive_component_restrictOpen from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
-open private diffeomorphOfPartialDiffeomorphUniv from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
+open DifferentialGeometry.RicciFlow.Surgery.Topology (diffeomorphOfPartialDiffeomorphUniv)
 
 set_option autoImplicit false
 noncomputable section

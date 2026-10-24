@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-theorem seed_triangle_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
+theorem seed_triangle (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
     (O w x : (H.stage j.castSucc).Carrier) (dσ : ℝ≥0∞) {L Rad R Rw : ℝ} (hR : 0 < R)
     (hRw : R ≤ Rw) (hL0 : 0 ≤ L) (hRad : 2 * max Rad 0 ≤ L)
     (hw : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) O w ≤
@@ -45,7 +45,7 @@ theorem seed_triangle_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v :
     _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) :=
         add_le_add le_rfl (ENNReal.ofReal_le_ofReal h2)
 
-theorem window_P6L3 {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ Rw)
+theorem window {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ Rw)
     (hv : σ + σ₁ / R ≤ v) (hτ : v - B / Rw ≤ τ) (hX : max B 0 - σ₁ + 1 ≤ X) (hX1 : 1 ≤ X)
     (hL : X ≤ L) : σ - X / R ≤ τ ∧ σ - L ^ 2 / R ≤ τ := by
   have hRw0 : 0 < Rw := hR.trans_le hRw
@@ -62,7 +62,7 @@ theorem window_P6L3 {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ R
   have : X / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right hL2 hR.le
   linarith
 
-theorem regionalKappa_of_closure_P6L3 (H : ObservedHistory.{u})
+theorem regionalKappa_of_closure (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -130,12 +130,12 @@ theorem regionalKappa_of_closure_P6L3 (H : ObservedHistory.{u})
   refine hκR j (seedTrace.point j.castSucc h1 h2) U a t (dσ.toReal + (L + 1) / Real.sqrt R) ha ht
     ?_ ?_
   · intro τ haτ hτt hτ1 hτ2 z hz zz cc hzz hcc
-    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τ hτ1.le hτ2
-    rw [edist_stage_eq_P6L2 j hact τ cc zz _ z hcc hzz]
+    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab j τ hτ1.le hτ2
+    rw [edist_stage_eq j hact τ cc zz _ z hcc hzz]
     exact (hcl τ haτ hτt hτ1 hτ2 z hz).trans_lt hlt
   · intro τ haτ hτt hτ1 hτ2 hav hvt cc hcc
-    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τ hτ1.le hτ2
-    have hO := eq_of_heq ((point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab j τ hτ1.le hτ2
+    have hO := eq_of_heq ((point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
       (H.activeStage_mono hvt) h1 h2).trans hcc.symm)
     rw [hO, riemannianEDistOf_self, zero_add, hρU]
     exact hdσ

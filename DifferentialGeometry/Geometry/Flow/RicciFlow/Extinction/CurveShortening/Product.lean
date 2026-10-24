@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.Quotient
 import DifferentialGeometry.Topology.Covering.AddCircleLift
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

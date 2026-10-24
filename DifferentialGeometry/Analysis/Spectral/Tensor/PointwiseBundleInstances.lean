@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

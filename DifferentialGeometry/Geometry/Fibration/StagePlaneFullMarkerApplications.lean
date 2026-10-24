@@ -24,7 +24,7 @@ local instance instMetricNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -33,7 +33,7 @@ local instance instChartedNC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -42,7 +42,7 @@ local instance instMetricCC14_PLNg {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -54,9 +54,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem FirstStagePlanes_PLN.gaf03_input
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem FirstStagePlanes.marker_contributor_input
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
@@ -86,18 +86,18 @@ theorem FirstStagePlanes_PLN.gaf03_input
   intro y hy hmeet
   obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   have hcutp : P.circle.cutoff i.1 p = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero i hpi
+    circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero i hpi
       (le_trans hηp (by norm_num))
   have hvx : cgpMarker P.toLocalChartFamily P.zero (.inl i) x = ρ i.1 := by
     rw [← hpx, cgpMarker_projMap P.toLocalChartFamily P.zero
       (t := gafStageTags P.toLocalChartFamily P.zero 0) (Finset.mem_univ _)]
     change ρ i.1 * P.circle.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input_PLN _ _ (hvy.trans hvx.symm) hpl
+  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
 
-theorem EdgeStagePlanes_PLN.gaf03_input
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem EdgeStagePlanes.marker_contributor_input
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
@@ -136,11 +136,11 @@ theorem EdgeStagePlanes_PLN.gaf03_input
       (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.edge.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input_PLN _ _ (hvy.trans hvx.symm) hpl
+  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
 
-theorem SlimStagePlanes_PLN.gaf03_input
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem SlimStagePlanes.marker_contributor_input
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
@@ -171,7 +171,7 @@ theorem SlimStagePlanes_PLN.gaf03_input
   obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hcutp : P.slim.cutoff i.1 p = 1 := by
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hi]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpi (by linarith)
   have hvx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inl i)) x = ρ i.1 := by
     rw [← hpx, cgpMarker_projMap P.toLocalChartFamily P.zero
@@ -179,7 +179,7 @@ theorem SlimStagePlanes_PLN.gaf03_input
       (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.slim.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input_PLN _ _ (hvy.trans hvx.symm) hpl
+  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
 
 end C14
 

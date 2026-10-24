@@ -287,7 +287,7 @@ theorem gamma1_four_free {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 4) {z : ℍ} (h 
     have hhi : γ 0 0 + γ 1 1 < 2 := by nlinarith
     omega
 
-instance properlyDiscontinuousSMul_SL2Z : ProperlyDiscontinuousSMul SL(2, ℤ) ℍ := by
+instance properlyDiscontinuousSMul : ProperlyDiscontinuousSMul SL(2, ℤ) ℍ := by
   refine ⟨fun {K L} hK hL => ?_⟩
   have h := ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := 𝒮ℒ) hK hL
   let f : SL(2, ℤ) → 𝒮ℒ := fun γ => ⟨Matrix.SpecialLinearGroup.mapGL ℝ γ, γ, rfl⟩

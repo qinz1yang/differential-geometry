@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Nonexpanding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {η : ℝ} {b : E.RetainedBoundaryIndex}
 
-theorem inclusion_edist_le_S14 (S : E.PresentedStaticCap fixed D m η b)
+theorem inclusion_edist_le (S : E.PresentedStaticCap fixed D m η b)
     (u v : S.witness.Output) :
     riemannianEDistOf E.outputMetric (S.inclusion u) (S.inclusion v) ≤
       riemannianEDistOf S.witness.metric u v := by
@@ -31,32 +32,32 @@ theorem inclusion_edist_le_S14 (S : E.PresentedStaticCap fixed D m η b)
       simpa only [one_mul] using (S.inclusion_metric x v v).ge) u v
   simpa using h
 
-def capBandBuf_S14 (S : E.PresentedStaticCap fixed D m η b) : Set (neckBuffer S.delta) :=
+def capBandBuf (S : E.PresentedStaticCap fixed D m η b) : Set (neckBuffer S.delta) :=
   {x | S.witness.tipCoordinate ≤ x.1.2 ∧ x.1.2 ≤ 1}
 
-theorem one_lt_inv_delta_S14 (S : E.PresentedStaticCap fixed D m η b) : 1 < S.delta⁻¹ := by
+theorem one_lt_inv_delta (S : E.PresentedStaticCap fixed D m η b) : 1 < S.delta⁻¹ := by
   have h0 := S.neck.delta_pos
   have h1 := S.neck.delta_lt_one
   rw [lt_inv_comm₀ one_pos h0]
   simpa using h1
 
-theorem capBandBuf_subset_central_S14 (S : E.PresentedStaticCap fixed D m η b) :
-    capBandBuf_S14 S ⊆ neckCentralDomain S.delta := by
+theorem capBandBuf_subset_central (S : E.PresentedStaticCap fixed D m η b) :
+    capBandBuf S ⊆ neckCentralDomain S.delta := by
   intro x hx
   exact ⟨lt_of_lt_of_le S.witness.tipCoordinate_lower hx.1,
-    lt_of_le_of_lt hx.2 (one_lt_inv_delta_S14 S)⟩
+    lt_of_le_of_lt hx.2 (one_lt_inv_delta S)⟩
 
-theorem isCompact_capBandBuf_S14 (S : E.PresentedStaticCap fixed D m η b) :
-    IsCompact (capBandBuf_S14 S) := by
+theorem isCompact_capBandBuf (S : E.PresentedStaticCap fixed D m η b) :
+    IsCompact (capBandBuf S) := by
   have hT : IsCompact ((univ : Set (Sphere 2)) ×ˢ Icc S.witness.tipCoordinate 1) :=
     isCompact_univ.prod isCompact_Icc
   have hsub : ((univ : Set (Sphere 2)) ×ˢ Icc S.witness.tipCoordinate 1) ⊆
       (neckBuffer S.delta : Set NeckCylinder) := by
     intro x hx
     have h1 := S.witness.tipCoordinate_lower
-    have h2 := one_lt_inv_delta_S14 S
+    have h2 := one_lt_inv_delta S
     exact ⟨by have := hx.2.1; linarith, by have := hx.2.2; linarith⟩
-  have himg : (Subtype.val : neckBuffer S.delta → NeckCylinder) '' capBandBuf_S14 S =
+  have himg : (Subtype.val : neckBuffer S.delta → NeckCylinder) '' capBandBuf S =
       (univ : Set (Sphere 2)) ×ˢ Icc S.witness.tipCoordinate 1 := by
     ext x
     constructor
@@ -66,24 +67,24 @@ theorem isCompact_capBandBuf_S14 (S : E.PresentedStaticCap fixed D m η b) :
       exact ⟨⟨x, hsub hx⟩, ⟨hx.2.1, hx.2.2⟩, rfl⟩
   exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr (himg ▸ hT)
 
-def capBandDom_S14 (S : E.PresentedStaticCap fixed D m η b) :
+def capBandDom (S : E.PresentedStaticCap fixed D m η b) :
     Set (neckCentralDomain S.delta) :=
-  {x | x.1 ∈ capBandBuf_S14 S}
+  {x | x.1 ∈ capBandBuf S}
 
-def centralPt_S14 {δ : ℝ} (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (h1 : -δ⁻¹ < z) (h2 : z < δ⁻¹) :
+def centralPt {δ : ℝ} (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (h1 : -δ⁻¹ < z) (h2 : z < δ⁻¹) :
     neckCentralDomain δ :=
   ⟨⟨(y, z), by
     have := inv_pos.mpr hδ
     exact ⟨by linarith, by linarith⟩⟩, h1, h2⟩
 
-theorem retained_mem_collapse_image_S14 (S : E.PresentedStaticCap fixed D m η b)
+theorem retained_mem_collapse_image (S : E.PresentedStaticCap fixed D m η b)
     (x : neckRetainedCollar S.delta) (hx : x.1.2 ≤ 1) :
-    S.witness.retained x ∈ S.witness.collapse '' capBandDom_S14 S := by
+    S.witness.retained x ∈ S.witness.collapse '' capBandDom S := by
   have hδ := S.neck.delta_pos
   have hpos := inv_pos.mpr hδ
   have h1 : -S.delta⁻¹ < x.1.2 := by have := x.2.1; linarith
-  let y := centralPt_S14 hδ x.1.1 x.1.2 h1 x.2.2
-  have hy : y ∈ capBandDom_S14 S := ⟨by
+  let y := centralPt hδ x.1.1 x.1.2 h1 x.2.2
+  have hy : y ∈ capBandDom S := ⟨by
     have := S.witness.tipCoordinate_lower
     have := x.2.1
     change S.witness.tipCoordinate ≤ x.1.2
@@ -93,8 +94,8 @@ theorem retained_mem_collapse_image_S14 (S : E.PresentedStaticCap fixed D m η b
   rw [S.witness.collapse_retained y x.2.1]
   rfl
 
-theorem range_cap_subset_collapse_image_S14 (S : E.PresentedStaticCap fixed D m η b) :
-    range S.witness.cap ⊆ S.witness.collapse '' capBandDom_S14 S := by
+theorem range_cap_subset_collapse_image (S : E.PresentedStaticCap fixed D m η b) :
+    range S.witness.cap ⊆ S.witness.collapse '' capBandDom S := by
   have hδ := S.neck.delta_pos
   have hpos := inv_pos.mpr hδ
   have hL := standardCapL_pos
@@ -110,7 +111,7 @@ theorem range_cap_subset_collapse_image_S14 (S : E.PresentedStaticCap fixed D m 
   by_cases hp0 : p.1 = 0
   · obtain ⟨y⟩ : Nonempty (Sphere 2) := ⟨S.neck.sphereMark⟩
     have hz := hbandOK _ le_rfl htip0
-    let x := centralPt_S14 hδ y S.witness.tipCoordinate hz.1 hz.2
+    let x := centralPt hδ y S.witness.tipCoordinate hz.1 hz.2
     refine ⟨x, ⟨le_rfl, (htip0.trans zero_le_one : S.witness.tipCoordinate ≤ 1)⟩, ?_⟩
     rw [S.witness.collapse_tip x le_rfl]
     have hmem : (0 : ThreeSpace) ∈ standardCapClosedCore := by
@@ -137,7 +138,7 @@ theorem range_cap_subset_collapse_image_S14 (S : E.PresentedStaticCap fixed D m 
     have hy : ‖‖p.1‖⁻¹ • p.1‖ = 1 := by
       rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hr.ne']
     let yS : Sphere 2 := ⟨‖p.1‖⁻¹ • p.1, by simpa using hy⟩
-    let x := centralPt_S14 hδ yS z hz'.1 hz'.2
+    let x := centralPt hδ yS z hz'.1 hz'.2
     refine ⟨x, ⟨hzI.1, hzI.2.trans (by linarith)⟩, ?_⟩
     have hxmem : S.witness.radial z • yS.1 ∈ standardCapClosedCore := by
       have : S.witness.radial z • yS.1 = p.1 := by
@@ -161,7 +162,7 @@ private local instance secondCountableTRO_S14 {a s : ℝ} (G : P.IncomingSlab a 
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
   inferInstance
 
-theorem isOpenEmbedding_neckChartCentral_S14 (S : E.PresentedStaticCap fixed D m η b) :
+theorem isOpenEmbedding_neckChartCentral (S : E.PresentedStaticCap fixed D m η b) :
     _root_.Topology.IsOpenEmbedding
       (fun x : neckCentralDomain S.delta => S.neck.chart x.1) := by
   have hchart : _root_.Topology.IsOpenEmbedding (S.neck.chart : neckBuffer S.delta →
@@ -173,38 +174,38 @@ theorem isOpenEmbedding_neckChartCentral_S14 (S : E.PresentedStaticCap fixed D m
       (by simp [Module.finrank_prod, ThreeSpace])
   exact hchart.comp (isOpen_neckCentralDomain S.delta).isOpenEmbedding_subtypeVal
 
-theorem collapse_volume_le_band_S14 (S : E.PresentedStaticCap fixed D m η b) :
+theorem collapse_volume_le_band (S : E.PresentedStaticCap fixed D m η b) :
     riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
-        (S.inclusion '' (S.witness.collapse '' capBandDom_S14 S)) ≤
+        (S.inclusion '' (S.witness.collapse '' capBandDom S)) ≤
       riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
-        (S.neck.chart '' capBandBuf_S14 S) := by
+        (S.neck.chart '' capBandBuf S) := by
   have hδ := S.neck.delta_pos
   let Φ : neckCentralDomain S.delta → E.incoming.terminalRegularOpen :=
     fun x => S.neck.chart x.1
-  have hΦ : _root_.Topology.IsOpenEmbedding Φ := isOpenEmbedding_neckChartCentral_S14 S
+  have hΦ : _root_.Topology.IsOpenEmbedding Φ := isOpenEmbedding_neckChartCentral S
   have hne : Nonempty (neckCentralDomain S.delta) :=
-    ⟨centralPt_S14 hδ S.neck.sphereMark 0 (by simpa using inv_pos.mpr hδ)
+    ⟨centralPt hδ S.neck.sphereMark 0 (by simpa using inv_pos.mpr hδ)
       (by simpa using inv_pos.mpr hδ)⟩
   let f : E.incoming.terminalRegularOpen → Q.Carrier :=
     fun x => S.inclusion (S.witness.collapse (Function.invFun Φ x))
-  have himg : S.inclusion '' (S.witness.collapse '' capBandDom_S14 S) = f '' (Φ '' capBandDom_S14 S) := by
+  have himg : S.inclusion '' (S.witness.collapse '' capBandDom S) = f '' (Φ '' capBandDom S) := by
     rw [image_image, image_image]
     apply image_congr
     intro x _
     simp only [f, Function.leftInverse_invFun hΦ.injective x]
-  have hcomp : IsCompact (S.neck.chart '' capBandBuf_S14 S) :=
-    (isCompact_capBandBuf_S14 S).image S.neck.chart.continuous
-  have hset : S.neck.chart '' capBandBuf_S14 S = Φ '' capBandDom_S14 S := by
+  have hcomp : IsCompact (S.neck.chart '' capBandBuf S) :=
+    (isCompact_capBandBuf S).image S.neck.chart.continuous
+  have hset : S.neck.chart '' capBandBuf S = Φ '' capBandDom S := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨⟨y, capBandBuf_subset_central_S14 S hy⟩, hy, rfl⟩
+      exact ⟨⟨y, capBandBuf_subset_central S hy⟩, hy, rfl⟩
     · rintro ⟨y, hy, rfl⟩
       exact ⟨y.1, hy, rfl⟩
   rw [himg, ← hset]
   let : MeasurableSpace E.incoming.terminalRegularOpen := borel _
   have : BorelSpace E.incoming.terminalRegularOpen := ⟨rfl⟩
-  refine riemannianVolumeMeasure_image_le_of_local_edist_le_S14 (I := ThreeModel) (J := ThreeModel)
+  refine riemannianVolumeMeasure_image_le_of_local_edist_le (I := ThreeModel) (J := ThreeModel)
     (by simp [ThreeSpace]) (by simp [ThreeSpace]) E.terminal.metric E.outputMetric f
     (hcomp.isClosed.measurableSet) ?_
   intro x hx
@@ -214,6 +215,6 @@ theorem collapse_volume_le_band_S14 (S : E.PresentedStaticCap fixed D m η b) :
   refine ⟨Φ '' U, hΦ.isOpenMap.image_mem_nhds hU, ?_⟩
   rintro _ ⟨y1, hy1, rfl⟩ _ ⟨y2, hy2, rfl⟩
   simp only [f, Function.leftInverse_invFun hΦ.injective y1, Function.leftInverse_invFun hΦ.injective y2]
-  exact (inclusion_edist_le_S14 S _ _).trans (hUle y1 hy1 y2 hy2)
+  exact (inclusion_edist_le S _ _).trans (hUle y1 hy1 y2 hy2)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -281,22 +281,22 @@ private theorem preservesOrientation_of_eqOn_closedBall_chart
     rw [← hchain, Filter.EventuallyEq.mfderiv_eq hEq,
       hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
     rfl
-  have h3 : (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv.trans
+  have h3 : (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv.trans
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      = (OrientationAssembly.chartTangentEquiv c' h0c').toLinearEquiv := by
+      = (SeamOrientation.chartTangentEquiv c' h0c').toLinearEquiv := by
     refine LinearEquiv.ext fun v => ?_
     simp only [LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
     exact DFunLike.congr_fun hkey v
   refine Diffeomorph.preservesOrientation_of_eq_at Φ M.orientation M.orientation
     (c.toBallChart.chart 0) ?_
   rw [hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
-  erw [OrientationAssembly.orientation_eq_map_chartTangentEquiv c h0c,
-    OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv
+  erw [ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c h0c,
+    ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+      (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      (OrientationAssembly.stdOrientation 0),
+      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation 0),
     h3]
-  exact (OrientationAssembly.orientation_eq_map_chartTangentEquiv c' h0c').symm
+  exact (ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' h0c').symm
 
 theorem selfTransport_of_connectedBallMarkingIsotopy (h : connectedBallMarkingIsotopy.{u}) :
     SelfTransport.{u} := by

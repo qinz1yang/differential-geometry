@@ -1,9 +1,12 @@
 import DifferentialGeometry.Geometry.Curvature.ProjectiveSpace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
+import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
-open private diffeomorphOfPartialDiffeomorphUniv from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
+open DifferentialGeometry.RicciFlow.Surgery.Topology (diffeomorphOfPartialDiffeomorphUniv)
 
 noncomputable section
 

@@ -10,7 +10,7 @@ open Set Function Filter Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem eqOn_of_isPreconnected_of_locInjOn_OWF {α Y Z : Type*} [TopologicalSpace α]
+theorem eqOn_of_isPreconnected_of_locInjOn {α Y Z : Type*} [TopologicalSpace α]
     [TopologicalSpace Y] {L : Set α} (hL : IsPreconnected L) {h : α → Y} (hh : ContinuousOn h L)
     {Zs : Set Y} (hZ : ∀ x ∈ L, h x ∈ Zs) (κ : Y → Z) {c : Z} (hκ : ∀ x ∈ L, κ (h x) = c)
     (hloc : ∀ x ∈ L, ∃ V : Set Y, IsOpen V ∧ h x ∈ V ∧ InjOn κ (Zs ∩ V)) :
@@ -28,7 +28,7 @@ theorem eqOn_of_isPreconnected_of_locInjOn_OWF {α Y Z : Type*} [TopologicalSpac
   intro x hx x' hx'
   exact hlc.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨x', hx'⟩
 
-theorem isEmbedding_of_proper_factor_OWF {M Y' Y : Type*} [TopologicalSpace M]
+theorem isEmbedding_of_proper_factor {M Y' Y : Type*} [TopologicalSpace M]
     [TopologicalSpace Y'] [MetricSpace Y] {X : Set M} {f₀ : M → Y'} {Θ : Y' → Y}
     (hf₀ : ContinuousOn f₀ X) (hΘ : ContinuousOn Θ (f₀ '' X))
     (hprop : ∀ K ⊆ Θ '' (f₀ '' X), IsCompact K →

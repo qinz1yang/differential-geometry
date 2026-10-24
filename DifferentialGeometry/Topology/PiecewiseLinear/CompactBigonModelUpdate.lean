@@ -18,20 +18,20 @@ variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3}
   {H : Finset E3 → Set E3}
 
 theorem exists_compactBigonSlide_of_model_move
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {tgtEBd : Section34CompactEdgeIndex K K' → Set E3}
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    (hmarkers : ∀ z : Section34CompactVertexIndex K K', h '' (z.1 : Set E3) ⊆ tgtV z)
-    (s : Section34CompactSimplexIndex K 3) {w v : Section34CompactVertexIndex K K'}
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {tgtEBd : CompactEdgeIndex K K' → Set E3}
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    (hmarkers : ∀ z : CompactVertexIndex K K', h '' (z.1 : Set E3) ⊆ tgtV z)
+    (s : CompactSimplexIndex K 3) {w v : CompactVertexIndex K K'}
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     {O : Set E3} (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
     (hOT : O ∩ section34CompactFaceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
-    (hOH : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+    (hOH : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s'))
     (hOrim : Disjoint O (h '' section34CompactSimplexRim s.1))
-    (hforeign : ∀ z : Section34CompactVertexIndex K K', ¬ Section34Incident z.1 s.1 →
+    (hforeign : ∀ z : CompactVertexIndex K K', ¬ Incident z.1 s.1 →
       Disjoint O (tgtV z))
     (Φ : E3 ≃ₜ E3) (hΦ : IsPLHomeomorphOn Φ univ univ)
     {L : Set E3} (hL : IsCompact L) (hLO : L ⊆ O) (hfix : EqOn Φ id Lᶜ)
@@ -44,8 +44,8 @@ theorem exists_compactBigonSlide_of_model_move
     (hdelete : (Φ '' fblBd s) ∩ (⋃ e, tgtEBd e) = ((fblBd s) ∩ (⋃ e, tgtEBd e)) \ L)
     (hdrop : ((Φ '' fblBd s) ∩ (⋃ e, tgtEBd e)).ncard + 2 =
       ((fblBd s) ∩ (⋃ e, tgtEBd e)).ncard) :
-    ∃ fbl' fblBd' : Section34CompactSimplexIndex K 3 → Set E3,
-      Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
+    ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
+      CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34CompactTraceCount tgtV fblBd' s = section34CompactTraceCount tgtV fblBd s ∧
       section34CompactCrossingCount tgtEBd fblBd' s + 2 =
@@ -102,7 +102,7 @@ theorem exists_compactBigonSlide_of_model_move
     change HasPLCrossingAt (Φ '' (univ ∩ fblBd s))
       (Φ '' (univ ∩ frontier (⋃ z, tgtV z))) (Φ x) at hc
     simpa only [univ_inter, hSf] using hc
-  have h6 : ∀ e : Section34CompactEdgeIndex K K', ∀ y ∈ (Φ '' fblBd s) ∩ tgtEBd e,
+  have h6 : ∀ e : CompactEdgeIndex K K', ∀ y ∈ (Φ '' fblBd s) ∩ tgtEBd e,
       HasPLSurfaceCurveCrossingAt (frontier (⋃ z, tgtV z))
         ((Φ '' fblBd s) ∩ frontier (⋃ z, tgtV z)) (tgtEBd e) y := by
     intro e y hy

@@ -149,11 +149,11 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
       rw [tangentSectionAction_def, heq.mfderiv_eq, mfderiv_const]
       rfl
     have hmul_int : Integrable (fun x : M => chi n x * ΔG (I := I) g f x) mu :=
-      Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hmul_cont hmul_cs
     have hact_int : Integrable
         (tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) mu :=
-      Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hact_cont hact_cs
     have hsum :
         (∫ x, chi n x * ΔG (I := I) g f x ∂mu) +

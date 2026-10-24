@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem cfs19_row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
+theorem row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
     (F : M → H) (hF : Continuous F) (ρ : M → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p)
     (A : Set M) (hA : IsOpen A) (G ψ : H → ℝ) (hG : Continuous G) (hψ : ContDiff ℝ ∞ ψ)
@@ -22,10 +22,10 @@ theorem cfs19_row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
       ∀ p, f p ∈ tsupport ψ → p ∈ A ∧ π (f p) ∈ ball (π (F p)) (σ * ρ (sel p)) := by
   let hdec_C14KA : ∀ z, Decidable (z ∈ cfsProjectedTube π F A (fun p => σ * ρ (sel p))) :=
     fun _ => Classical.propDecidable _
-  have hgate' : closure (support ψ ∩ univ) ∩ univ ⊆ {z | (1 / 2 : ℝ) ≤ G z} := by
+  have hgate' : closure (_root_.Function.support ψ ∩ univ) ∩ univ ⊆ {z | (1 / 2 : ℝ) ≤ G z} := by
     rw [inter_univ, inter_univ]
     exact hgate
-  obtain ⟨κ, hκ, hκc, hrow⟩ := cfs19_row univ isOpen_univ F (fun _ => mem_univ _) hF ρ hρ hρpos
+  obtain ⟨κ, hκ, hκc, hrow⟩ := cutoff_gate_tube univ isOpen_univ F (fun _ => mem_univ _) hF ρ hρ hρpos
     A hA G ψ hG.continuousOn hψ.contDiffOn hgate' houtside π hπ marker R hR hsupport hfull sel
     hsel hσ
   refine ⟨κ, hκ, hκc, fun f hf p hp => ?_⟩

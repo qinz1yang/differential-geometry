@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem cfs08_smallness_of_ds_KA3 {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
+theorem smallness_of_ds {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
     (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :
     δc < min (1 / (4 * (5 / 3)))
@@ -37,22 +37,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricN'_KA3
+local instance instMetricN'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN'_KA3
+local instance instChartedN'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC'_KA3
+local instance instMetricC'
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs08_first_cloud_ds_packets
+theorem first_cloud_ds_packets
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg) (hbsg : 128 * bb * sg ≤ 1 / 5)
     (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
@@ -79,8 +79,8 @@ theorem cfs08_first_cloud_ds_packets
           δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x ∧
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 16 * δc := by
   intro x hx y hy hd
-  have h := cfs08_first_cloud P.toLocalChartFamily P.zero (L' := 128 * bb) (by linarith) hsg
-    hbsg plane hdim hδ (cfs08_smallness_of_ds_KA3 hbb hδ hds) hcloud x hx y hy hd
+  have h := first_cloud P.toLocalChartFamily P.zero (L' := 128 * bb) (by linarith) hsg
+    hbsg plane hdim hδ (smallness_of_ds hbb hδ hds) hcloud x hx y hy hd
   refine ⟨h.1, h.2.trans (le_of_eq ?_)⟩
   ring
 

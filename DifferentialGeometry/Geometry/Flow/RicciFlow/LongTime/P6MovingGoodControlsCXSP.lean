@@ -28,12 +28,12 @@ private theorem incoming_control_of_good_CXSP (H : ObservedHistory.{u})
   have hbound := hgood.2 (by simpa only [hact] using hleft) htop
   have hfun : (fun v => metricScalarAt (H.stageMetric (H.activeStage τ) v) x) =
       fun v => (H.event j).incoming.flow.scalar v y :=
-    funext (fun v => scalar_stage_eq_P6L2 j hact v x y hxy)
-  rw [hfun, scalar_stage_eq_P6L2 j hact τ x y hxy] at hbound
-  obtain ⟨W, -⟩ := H.witness_of_stage_P6L3 j hact τ x y hxy hgood.1
+    funext (fun v => scalar_stage_eq j hact v x y hxy)
+  rw [hfun, scalar_stage_eq j hact τ x y hxy] at hbound
+  obtain ⟨W, -⟩ := H.witness_of_stage j hact τ x y hxy hgood.1
   exact ⟨hbound, fun ξ => W.gradient ξ⟩
 
-theorem ObservedHistory.incoming_controls_of_moving_good_CXSP (H : ObservedHistory.{u})
+theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -66,22 +66,22 @@ theorem ObservedHistory.incoming_controls_of_moving_good_CXSP (H : ObservedHisto
   have hwT : w ≤ Tn := hw.2.le.trans htT
   let τ : Icc (0 : ℝ) H.horizon := ⟨w, hw0, hwT.trans Tn.2.2⟩
   have hact : H.activeStage τ = j.castSucc :=
-    H.activeStage_eq_of_slab_P6L3 j τ (hja.trans hw.1).le (hw.2.trans htj)
+    H.activeStage_eq_of_slab j τ (hja.trans hw.1).le (hw.2.trans htj)
   let x : (H.stageAt τ).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) y
   have hxy : HEq x y := cast_heq _ _
   have hav : aSeed ≤ τ := hseedA.trans hw.1.le
   have hvT : τ ≤ Tn := hwT
-  have hseed := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  have hseed := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono hvT) h1 h2
   have hball : x ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ)
       (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
         (H.activeStage_mono hvT)) ρ := by
     change riemannianEDistOf _ _ _ < _
-    rw [edist_stage_eq_P6L2 j hact w _ x _ y hseed hxy]
+    rw [edist_stage_eq j hact w _ x _ y hseed hxy]
     exact hy
   have hR' : q ≤ metricScalarAt (H.stageMetric (H.activeStage τ) τ) x :=
-    hR.le.trans_eq (scalar_stage_eq_P6L2 j hact w x y hxy).symm
+    hR.le.trans_eq (scalar_stage_eq j hact w x y hxy).symm
   have hG := hgood τ hav hvT hw.1.le hw.2.le x hball hR'
   exact incoming_control_of_good_CXSP H j τ hact (hja.trans hw.1)
     (hw.2.trans_le (htT.trans Tn.2.2)) x y hxy hG

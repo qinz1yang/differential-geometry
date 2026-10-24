@@ -7,10 +7,10 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def halfSegment_CPA2 (b : ℝ) : Set (EuclideanHalfSpace 1) := {u | u.val 0 ≤ b}
+def halfSegment (b : ℝ) : Set (EuclideanHalfSpace 1) := {u | u.val 0 ≤ b}
 
-theorem halfSegment_eq_image_CPA2 (b : ℝ) :
-    halfSegment_CPA2 b = DifferentialGeometry.Topology.Manifold.halfSpaceOneLift '' Icc 0 b := by
+theorem halfSegment_eq_image (b : ℝ) :
+    halfSegment b = DifferentialGeometry.Topology.Manifold.halfSpaceOneLift '' Icc 0 b := by
   ext u
   constructor
   · intro hu
@@ -25,37 +25,37 @@ theorem halfSegment_eq_image_CPA2 (b : ℝ) :
     rw [max_eq_left ht.1]
     exact ht.2
 
-theorem isCompact_halfSegment_CPA2 {b : ℝ} (hb : 0 ≤ b) : IsCompact (halfSegment_CPA2 b) := by
-  rw [halfSegment_eq_image_CPA2 b]
+theorem isCompact_halfSegment {b : ℝ} (hb : 0 ≤ b) : IsCompact (halfSegment b) := by
+  rw [halfSegment_eq_image b]
   exact isCompact_Icc.image_of_continuousOn
     (DifferentialGeometry.Topology.Manifold.contMDiffOn_halfSpaceOneLift.continuousOn.mono
       Icc_subset_Ici_self)
 
-theorem isConnected_halfSegment_CPA2 {b : ℝ} (hb : 0 ≤ b) : IsConnected (halfSegment_CPA2 b) := by
-  rw [halfSegment_eq_image_CPA2 b]
+theorem isConnected_halfSegment {b : ℝ} (hb : 0 ≤ b) : IsConnected (halfSegment b) := by
+  rw [halfSegment_eq_image b]
   exact isConnected_Icc hb |>.image _
     (DifferentialGeometry.Topology.Manifold.contMDiffOn_halfSpaceOneLift.continuousOn.mono
       Icc_subset_Ici_self)
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-def cuspCollar_CPA2 (i : Fin T.count) (b : ℝ) : Set H.Carrier :=
-  T.cuspMap i '' (univ ×ˢ halfSegment_CPA2 b)
+def cuspCollar (i : Fin T.count) (b : ℝ) : Set H.Carrier :=
+  T.cuspMap i '' (univ ×ˢ halfSegment b)
 
-def deepSet_CPA2 (b : ℝ) : Set H.Carrier := {p | deepHeight_CPA2 T b p ≤ 0}
+def deepSet (b : ℝ) : Set H.Carrier := {p | deepHeight T b p ≤ 0}
 
-theorem isCompact_cuspCollar_CPA2 (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
-    IsCompact (cuspCollar_CPA2 T i b) :=
-  (isCompact_univ.prod (isCompact_halfSegment_CPA2 hb)).image
+theorem isCompact_cuspCollar (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
+    IsCompact (cuspCollar T i b) :=
+  (isCompact_univ.prod (isCompact_halfSegment hb)).image
     (T.cuspEmbedding i).contMDiff.continuous
 
-theorem isConnected_cuspCollar_CPA2 (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
-    IsConnected (cuspCollar_CPA2 T i b) :=
-  (isConnected_univ.prod (isConnected_halfSegment_CPA2 hb)).image _
+theorem isConnected_cuspCollar (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
+    IsConnected (cuspCollar T i b) :=
+  (isConnected_univ.prod (isConnected_halfSegment hb)).image _
     (T.cuspEmbedding i).contMDiff.continuous.continuousOn
 
-theorem deepSet_eq_CPA2 {b : ℝ} (hb : 1 ≤ b) :
-    deepSet_CPA2 T b = range T.inclusion ∪ ⋃ i, cuspCollar_CPA2 T i b := by
+theorem deepSet_eq {b : ℝ} (hb : 1 ≤ b) :
+    deepSet T b = range T.inclusion ∪ ⋃ i, cuspCollar T i b := by
   ext p
   constructor
   · intro hp
@@ -72,7 +72,7 @@ theorem deepSet_eq_CPA2 {b : ℝ} (hb : 1 ≤ b) :
       · rw [← h0]; linarith
       · exact hp' i q hpos rfl
   · intro hp
-    change deepHeight_CPA2 T b p ≤ 0
+    change deepHeight T b p ≤ 0
     rw [deepHeight_le_zero_iff_CPA2 T hb]
     intro j q hq hqp
     rcases hp with ⟨c, rfl⟩ | hc
@@ -92,25 +92,25 @@ theorem deepSet_eq_CPA2 {b : ℝ} (hb : 1 ≤ b) :
       · exfalso
         exact Set.disjoint_left.mp (T.cusp_disjoint hij) ⟨q', rfl⟩ ⟨q, hqp⟩
 
-theorem isCompact_deepSet_CPA2 {b : ℝ} (hb : 1 ≤ b) : IsCompact (deepSet_CPA2 T b) := by
-  rw [deepSet_eq_CPA2 T hb]
+theorem isCompact_deepSet {b : ℝ} (hb : 1 ≤ b) : IsCompact (deepSet T b) := by
+  rw [deepSet_eq T hb]
   refine (isCompact_range T.inclusion.continuous).union ?_
-  exact isCompact_iUnion fun i => isCompact_cuspCollar_CPA2 T i (by linarith)
+  exact isCompact_iUnion fun i => isCompact_cuspCollar T i (by linarith)
 
-theorem isConnected_deepSet_CPA2 {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet_CPA2 T b) := by
-  rw [deepSet_eq_CPA2 T hb]
+theorem isConnected_deepSet {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet T b) := by
+  rw [deepSet_eq T hb]
   have hcore : IsConnected (range T.inclusion) := by
     have := T.connected
     exact isConnected_range T.inclusion.continuous
-  have hpiece : ∀ i, IsConnected (range T.inclusion ∪ cuspCollar_CPA2 T i b) := by
+  have hpiece : ∀ i, IsConnected (range T.inclusion ∪ cuspCollar T i b) := by
     intro i
-    refine IsConnected.union ?_ hcore (isConnected_cuspCollar_CPA2 T i (by linarith))
+    refine IsConnected.union ?_ hcore (isConnected_cuspCollar T i (by linarith))
     obtain ⟨x⟩ : Nonempty Topology.Torus := ⟨((1 : Circle), (1 : Circle))⟩
     refine ⟨T.cuspMap i (x, halfZero), ?_, ?_⟩
     · rw [T.cusp_zero]; exact ⟨_, rfl⟩
     · exact ⟨(x, halfZero), ⟨trivial, by change (0 : ℝ) ≤ b; linarith⟩, rfl⟩
-  have hU : range T.inclusion ∪ ⋃ i, cuspCollar_CPA2 T i b =
-      ⋃₀ (insert (range T.inclusion) (range fun i => range T.inclusion ∪ cuspCollar_CPA2 T i b)) := by
+  have hU : range T.inclusion ∪ ⋃ i, cuspCollar T i b =
+      ⋃₀ (insert (range T.inclusion) (range fun i => range T.inclusion ∪ cuspCollar T i b)) := by
     ext p
     simp only [mem_union, mem_iUnion, mem_sUnion, mem_insert_iff, mem_range, exists_eq_or_imp,
       exists_exists_eq_and]

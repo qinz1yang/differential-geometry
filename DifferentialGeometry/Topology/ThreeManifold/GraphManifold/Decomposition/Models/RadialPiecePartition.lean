@@ -5,7 +5,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def radialCuspRow : radialSlims.RowIndex := .inr (.inl 0)
 def radialSlimRow : radialSlims.RowIndex := .inr (.inr (0 : Fin 1))
@@ -84,4 +84,4 @@ theorem radial_pieces_interiors_disjoint : Pairwise fun a a' =>
   all_goals try rcases hq with ⟨hq, hq'⟩
   all_goals linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

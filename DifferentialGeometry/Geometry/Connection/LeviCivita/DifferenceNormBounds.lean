@@ -54,7 +54,7 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
             (hnorm (slots 0)) (Real.sqrt_nonneg _) (by positivity)
         _ = L * C := by rw [mul_assoc, ← sq, Real.sq_sqrt hC0]
     have hsq : g₀.inner x V V ≤ (L * C) ^ 2 := (Real.sqrt_le_iff).mp hb |>.2
-    have hCS := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g₁ x V (b (slots 2))
+    have hCS := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g₁ x V (b (slots 2))
     rw [hunit, mul_one] at hCS
     have hpoint : (g₁.inner x V (b (slots 2))) ^ 2 ≤ C ^ 3 * L ^ 2 :=
       (hCS.trans (heq V).2).trans

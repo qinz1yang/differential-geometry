@@ -16,7 +16,7 @@ namespace Riemannian
 namespace NormalCoordinates
 
 open Bundle
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

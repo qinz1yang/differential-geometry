@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness
@@ -109,6 +109,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -244,7 +246,7 @@ private theorem local_distance_scalar_bound_on_old_interior
           simp only [ENNReal.coe_one, one_mul] at htrunc
           exact htrunc).trans
       (by
-        simp only [ENNReal.ofReal_one, one_mul] at hinv
+        simp only [_root_.ENNReal.ofReal_one, one_mul] at hinv
         exact hinv)
 
 private theorem exists_scalar_on_finite_quotient
@@ -691,7 +693,7 @@ theorem exists_uniform_finite_output_distance_scalar :
         (S b).window x = finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
           StandardCap.transitionEnd_pos hδ f hf hdisj hs R c hc (eB b) ((w (eB b)).window x)) →
       E.HasUniformDistanceScalar C := by
-  have hglue := exists_uniform_actual_local_physical_scalar_glue_on_closed_core.{u}
+  have hglue := exists_uniform_local_physical_scalar_glue_on_closed_core.{u}
   obtain ⟨C, hC, hphysical⟩ := hglue
   refine ⟨C, hC, ?_⟩
   intro P ι _ precision hδ f hf hdisj hs R c hc

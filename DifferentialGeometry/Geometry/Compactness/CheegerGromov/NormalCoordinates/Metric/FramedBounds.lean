@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -42,7 +42,7 @@ theorem metricEquivOn_ball_of_norm_fderiv_le_innerSL
   have h0 : (0 : E) ∈ Metric.ball (0 : E) s := Metric.mem_ball_self hs
   intro z hz v
   have hzs : z ∈ Metric.ball (0 : E) s :=
-    Metric.ball_subset_ball (min_le_left _ _) hz
+    _root_.Metric.ball_subset_ball (min_le_left _ _) hz
   have hzr : ‖z‖ ≤ 1 / (2 * C + 1) := by
     have h := Metric.mem_ball.mp hz
     rw [dist_zero_right] at h

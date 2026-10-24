@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

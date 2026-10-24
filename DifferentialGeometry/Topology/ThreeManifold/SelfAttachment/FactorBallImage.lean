@@ -46,15 +46,15 @@ theorem exists_orientedBallChart_family_complement_homeomorph {ι : Type*}
   have havoid (i : ι) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
       (e i).chart x ∉ p.chart '' closedBall 0 1 ∪ q.chart '' closedBall 0 1 := by
     rintro (hp | hq)
-    · exact hep i x hx ((image_mono (closedBall_subset_closedBall (by norm_num))) hp)
-    · exact heq i x hx ((image_mono (closedBall_subset_closedBall (by norm_num))) hq)
+    · exact hep i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hp)
+    · exact heq i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hq)
   obtain ⟨b, hb⟩ := hF e havoid
   let U : Set (p.toBallChart.DoublePunctured q.toBallChart) :=
     {x | x.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1}
   have hU : IsOpen U := (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball).preimage
     continuous_subtype_val
   have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hUp (x : p.toBallChart.DoublePunctured q.toBallChart) (hx : x ∈ U) :
       x.val ∉ p.chart '' closedBall (0 : E3) 2 := by
     obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx

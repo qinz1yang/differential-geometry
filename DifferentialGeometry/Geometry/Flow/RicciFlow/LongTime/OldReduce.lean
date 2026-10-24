@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,26 +12,26 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem mul_lt_ofReal_S128 {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNReal.ofReal δ) :
+theorem mul_lt_ofReal {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNReal.ofReal δ) :
     ENNReal.ofReal c * d < ENNReal.ofReal (c * δ) := by
   rw [ENNReal.ofReal_mul hc.le, mul_comm (ENNReal.ofReal c) d,
     mul_comm (ENNReal.ofReal c) (ENNReal.ofReal δ)]
   exact ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top hd
 
-theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem OLD_of_drift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hαpos : ∀ t, start ≤ t → 0 < α t)
     (hαlim : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
-    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice_CX5 Ω t))
+    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice Ω t))
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold t ht x))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold t ht x))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (Rold : ℝ)
     (hdrift : ∀ ε : ℝ, 0 < ε → ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : start ≤ r) (hti : start ≤ t),
       T0 ≤ r → ∀ (hrt : r ≤ t), t ≤ 2 * r →
@@ -69,7 +70,7 @@ theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
         (mold t hti q) (w t (hW ⟨hrt, le_rfl⟩)) < ENNReal.ofReal δ →
       riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr (hstart.trans_le hri)) (postMetric F.observation r))
         (mold r hri q) (w r (hW ⟨le_rfl, hrt⟩)) < ENNReal.ofReal (2 * δ + L / 16) := by
-  obtain ⟨T1, hT1⟩ := nearIso_S128 F Hold K start hstart mold α Ω hαpos hαlim hsm hemb hball hck Rold L hL
+  obtain ⟨T1, hT1⟩ := nearIso F Hold K start hstart mold α Ω hαpos hαlim hsm hemb hball hck Rold L hL
   obtain ⟨T2, hT2⟩ := hdrift (L / 16) (by positivity)
   refine ⟨max (max T1 T2) start, fun r t hri hti hT hrt htr q hq δ hδ hδL W w hW hlift hd => ?_⟩
   have hr1 : T1 ≤ r := (le_max_left _ _).trans ((le_max_left _ _).trans hT)
@@ -90,14 +91,14 @@ theorem OLD_of_drift_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
     rw [div_lt_iff₀ hvpos]; nlinarith
   have hcpos : 0 < 1 / Real.sqrt (1 - α t) := by positivity
   have hdh' : riemannianEDistOf Hold.metric q q' <
-      ENNReal.ofReal (1 / Real.sqrt (1 - α t) * δ) := lt_of_le_of_lt hdh (mul_lt_ofReal_S128 hcpos hd)
+      ENNReal.ofReal (1 / Real.sqrt (1 - α t) * δ) := lt_of_le_of_lt hdh (mul_lt_ofReal hcpos hd)
   have hdhL : riemannianEDistOf Hold.metric q q' < ENNReal.ofReal L := by
     refine lt_of_lt_of_le hdh' (ENNReal.ofReal_le_ofReal ?_)
     nlinarith
   have hd1 := hupr q hq q' hdhL
   have hd2 : riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr (hstart.trans_le hri))
       (postMetric F.observation r)) (mold r hri q) (mold r hri q') < ENNReal.ofReal (2 * δ) := by
-    refine lt_of_le_of_lt hd1 (lt_of_lt_of_le (mul_lt_ofReal_S128 hupos hdh') ?_)
+    refine lt_of_le_of_lt hd1 (lt_of_lt_of_le (mul_lt_ofReal hupos hdh') ?_)
     apply ENNReal.ofReal_le_ofReal
     have h1 : Real.sqrt (1 + α r) * (1 / Real.sqrt (1 - α t)) ≤ 2 := by
       have := mul_le_mul hu.le hc.le hcpos.le (by norm_num)

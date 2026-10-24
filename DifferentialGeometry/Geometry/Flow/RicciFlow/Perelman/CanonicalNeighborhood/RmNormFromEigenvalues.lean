@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

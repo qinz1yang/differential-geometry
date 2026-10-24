@@ -14,17 +14,17 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
 import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.BilinearForm
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

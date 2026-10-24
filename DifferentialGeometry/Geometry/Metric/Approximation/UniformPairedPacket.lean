@@ -20,7 +20,7 @@ theorem PointedGHConverges.exists_uniform_lifted_packet
     (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
     (c : Option (ι × Bool) → Y) (hc : Function.Injective c)
     (hq : dist (c none) x < 1 / 4) {δ : ℝ} (hδ : 0 < δ)
-    (hpacket : PairedComparisonPacket (δ / 2) {c none}
+    (hpacket : PairedAngleComparison (δ / 2) {c none}
       (fun j => c (some (j, true))) (fun j => c (some (j, false)))) :
     ∃ a A r R : ℝ, 0 < a ∧ a ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 2 < R ∧
       ∀ η : ℝ, 0 < η → ∀ᶠ i in atTop,
@@ -34,7 +34,7 @@ theorem PointedGHConverges.exists_uniform_lifted_packet
           (∀ j, (z j).val ∈ ball (p i) R) ∧
           ball (z none).val (2 * r) ⊆ ball (p i) R ∧
           fourPointComparison 1 (ball (p i) R) ∧
-          PairedComparisonPacket δ (ball (z none).val (2 * r))
+          PairedAngleComparison δ (ball (z none).val (2 * r))
             (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
           (∀ w ∈ ball (z none).val (2 * r), ∀ j,
             dist w (z (some j)).val ∈ Icc a A) ∧
@@ -94,7 +94,7 @@ theorem PointedGHConverges.exists_uniform_lifted_packet
     have hw' : dist w (z none).val < 2 * r := hw
     linarith [dist_triangle w (z none).val (p i)]
   have hlocal (w : X i) (hw : w ∈ ball (z none).val (2 * r)) :
-      PairedComparisonPacket δ {w}
+      PairedAngleComparison δ {w}
         (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
         ∀ j, dist w (z (some j)).val ∈ Icc a A := by
     apply hstable w (fun j => (z (some j)).val)

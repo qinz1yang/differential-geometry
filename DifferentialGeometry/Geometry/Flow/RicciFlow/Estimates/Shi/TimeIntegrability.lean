@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Set MeasureTheory Filter
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

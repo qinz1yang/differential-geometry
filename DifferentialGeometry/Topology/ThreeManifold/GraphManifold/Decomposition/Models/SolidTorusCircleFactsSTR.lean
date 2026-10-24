@@ -9,9 +9,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_CircleFactsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -21,16 +21,16 @@ local instance carrierSmooth_CircleFactsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carr
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def circleC1Ambient_STR : Set (EuclideanSpace ℝ (Fin 2)) :=
+def circleC1Ambient : Set (EuclideanSpace ℝ (Fin 2)) :=
   {z | 5 / 8 ≤ ‖modelPlaneComplex z‖ ^ 2 ∧ ‖modelPlaneComplex z‖ ^ 2 ≤ 15 / 16 ∧
     (modelPlaneComplex z).re ≤ 4 / 5}
 
-theorem circleC1Ambient_compact_STR : IsCompact circleC1Ambient_STR := by
+theorem circleC1Ambient_compact : IsCompact circleC1Ambient := by
   have hcont : Continuous fun z : EuclideanSpace ℝ (Fin 2) => ‖modelPlaneComplex z‖ ^ 2 :=
     modelPlaneComplex.continuous.norm.pow 2
   have hre : Continuous fun z : EuclideanSpace ℝ (Fin 2) => (modelPlaneComplex z).re :=
     Complex.continuous_re.comp modelPlaneComplex.continuous
-  have hc : IsClosed circleC1Ambient_STR :=
+  have hc : IsClosed circleC1Ambient :=
     ((isClosed_le continuous_const hcont).inter
       ((isClosed_le hcont continuous_const).inter
         (isClosed_le hre continuous_const)))
@@ -41,8 +41,8 @@ theorem circleC1Ambient_compact_STR : IsCompact circleC1Ambient_STR := by
   rw [modelPlaneComplex.norm_map] at h1
   nlinarith only [norm_nonneg z, h1]
 
-theorem circleC1_image_STR :
-    (fun b : circleStage_STR.Base => b.val.val) '' circleC1_STR = circleC1Ambient_STR := by
+theorem circleC1_image :
+    (fun b : circleStage.Base => b.val.val) '' circleC1 = circleC1Ambient := by
   ext z
   constructor
   · rintro ⟨b, hb, rfl⟩
@@ -55,83 +55,83 @@ theorem circleC1_image_STR :
     have hpos : (1 / 2 : ℝ) < ‖z‖ ^ 2 := by linarith only [h1]
     exact ⟨⟨⟨z, hnorm⟩, hpos⟩, hz, rfl⟩
 
-theorem circleC1_compact_STR : IsCompact circleC1_STR := by
-  have he : Topology.IsEmbedding (fun b : circleStage_STR.Base => b.val.val) :=
+theorem circleC1_compact : IsCompact circleC1 := by
+  have he : Topology.IsEmbedding (fun b : circleStage.Base => b.val.val) :=
     Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
   apply he.isCompact_iff.mpr
-  rw [circleC1_image_STR]
-  exact circleC1Ambient_compact_STR
+  rw [circleC1_image]
+  exact circleC1Ambient_compact
 
-theorem circleCbase_compact_STR (Z : ZeroDomains Wc) :
-    IsCompact (Subtype.val ⁻¹' (cutChoice_STR Z).C₁ : Set (cutChoice_STR Z).circleBaseOpen) :=
-  isCompact_preimage_top_JN74 circleC1_compact_STR
+theorem circleCbase_compact (Z : ZeroDomains Wc) :
+    IsCompact (Subtype.val ⁻¹' (cutChoice Z).C₁ : Set (cutChoice Z).circleBaseOpen) :=
+  isCompact_preimage_top circleC1_compact
 
-theorem circleRegion_eq_STR (Z : ZeroDomains Wc) :
-    (cutChoice_STR Z).circleRegion =
-      {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ X135Radial.height p ∧
-        X135Radial.height p ≤ -(1 / 4 : ℝ)} := by
+theorem circleRegion_eq (Z : ZeroDomains Wc) :
+    (cutChoice Z).circleRegion =
+      {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
+        RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   ext x
   constructor
   · rintro ⟨hx, hc⟩
-    have hq : modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val =
-        sphereSecond x.val := X135Radial.radialCircleProjection_complex ⟨x, hx⟩
-    change 5 / 8 ≤ ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
-      ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
-      (modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5 at hc
+    have hq : modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
+        sphereSecond x.val := RadialBand.radialCircleProjection_complex ⟨x, hx⟩
+    change 5 / 8 ≤ ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
+      ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
+      (modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5 at hc
     obtain ⟨h1, h2, h3⟩ := hc
     rw [hq] at h1 h2 h3
-    have hn := norm_second_sq_STR x
+    have hn := norm_second_sq x
     refine ⟨h3, ?_, ?_⟩ <;> linarith only [hn, h1, h2]
   · rintro ⟨hu, hl, hh⟩
-    have hx : x ∈ X135Radial.radialCircleDomain := by
-      change -1 < X135Radial.height x ∧ X135Radial.height x < 0
+    have hx : x ∈ RadialBand.radialCircleDomain := by
+      change -1 < RadialBand.height x ∧ RadialBand.height x < 0
       constructor <;> linarith only [hl, hh]
     refine ⟨hx, ?_⟩
-    have hq : modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val =
-        sphereSecond x.val := X135Radial.radialCircleProjection_complex ⟨x, hx⟩
-    have hn := norm_second_sq_STR x
-    change 5 / 8 ≤ ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
-      ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
-      (modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5
+    have hq : modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
+        sphereSecond x.val := RadialBand.radialCircleProjection_complex ⟨x, hx⟩
+    have hn := norm_second_sq x
+    change 5 / 8 ≤ ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
+      ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
+      (modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5
     rw [hq]
     refine ⟨?_, ?_, hu⟩ <;> linarith only [hn, hl, hh]
 
-theorem saturation_STR :
-    (cutChoice_STR ballZeroDomainsL_STR).M₃ = (cutChoice_STR ballZeroDomainsL_STR).circleRegion :=
-  M3_eq_STR.trans (circleRegion_eq_STR ballZeroDomainsL_STR).symm
+theorem saturation :
+    (cutChoice ballZeroDomainsL).M₃ = (cutChoice ballZeroDomainsL).circleRegion :=
+  M3_eq.trans (circleRegion_eq ballZeroDomainsL).symm
 
-theorem circleProper_STR (Z : ZeroDomains Wc) (K : Set (cutChoice_STR Z).circleBaseOpen)
+theorem circleProper (Z : ZeroDomains Wc) (K : Set (cutChoice Z).circleBaseOpen)
     (hK : IsCompact K) :
-    IsCompact (Subtype.val '' ((stageGeometry_STR Z).circle.restrictProj
-      (cutChoice_STR Z).circleBaseOpen ⁻¹' K)) := by
-  have hc : IsCompact (Subtype.val '' K : Set X135Radial.radialCircleBundle.Base) :=
+    IsCompact (Subtype.val '' ((stageGeometry Z).circle.restrictProj
+      (cutChoice Z).circleBaseOpen ⁻¹' K)) := by
+  have hc : IsCompact (Subtype.val '' K : Set RadialBand.radialCircleBundle.Base) :=
     hK.image continuous_subtype_val
-  have h := X135Radial.radialCircleBundle.proj_proper_JN74 hc
-  have heq := image_restrictTop_JN74 circleStage_STR
-    (fun y => X135Radial.radialCircleBundle.proj y ∈ Subtype.val '' K)
-  have hset : Subtype.val '' ((stageGeometry_STR Z).circle.restrictProj
-      (cutChoice_STR Z).circleBaseOpen ⁻¹' K) =
-      Subtype.val '' {x : X135Radial.radialCircleBundle.domain |
-        X135Radial.radialCircleBundle.proj x ∈ Subtype.val '' K} := by
+  have h := RadialBand.radialCircleBundle.proj_proper hc
+  have heq := image_restrictTop circleStage
+    (fun y => RadialBand.radialCircleBundle.proj y ∈ Subtype.val '' K)
+  have hset : Subtype.val '' ((stageGeometry Z).circle.restrictProj
+      (cutChoice Z).circleBaseOpen ⁻¹' K) =
+      Subtype.val '' {x : RadialBand.radialCircleBundle.domain |
+        RadialBand.radialCircleBundle.proj x ∈ Subtype.val '' K} := by
     refine Eq.trans ?_ heq
     congr 1
     ext x
-    change ((stageGeometry_STR Z).circle.restrictProj (cutChoice_STR Z).circleBaseOpen x) ∈ K ↔
-      ((stageGeometry_STR Z).circle.restrictProj (cutChoice_STR Z).circleBaseOpen x).val ∈
+    change ((stageGeometry Z).circle.restrictProj (cutChoice Z).circleBaseOpen x) ∈ K ↔
+      ((stageGeometry Z).circle.restrictProj (cutChoice Z).circleBaseOpen x).val ∈
         Subtype.val '' K
     exact (Subtype.val_injective.mem_set_image).symm
   rw [hset]
   exact h
 
-def circleFacts_STR : CircleCutFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) where
-  neighborhood c := X135Radial.radialCircleBundle.stageNeighborhood_JN74 ⊤ c
-  mem_neighborhood c := X135Radial.radialCircleBundle.mem_stageNeighborhood_JN74 ⊤ c
-  trivialization c := X135Radial.radialCircleBundle.stageTrivialization_JN74 ⊤ c
+def circleFacts : CircleCutFacts74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) where
+  neighborhood c := RadialBand.radialCircleBundle.stageNeighborhood ⊤ c
+  mem_neighborhood c := RadialBand.radialCircleBundle.mem_stageNeighborhood ⊤ c
+  trivialization c := RadialBand.radialCircleBundle.stageTrivialization ⊤ c
   projection_trivialization c x :=
-    X135Radial.radialCircleBundle.stageProjection_trivialization_JN74 ⊤ c x
-  proper := circleProper_STR ballZeroDomainsL_STR
-  cbase_compact := circleCbase_compact_STR ballZeroDomainsL_STR
-  saturation := saturation_STR
+    RadialBand.radialCircleBundle.stageProjection_trivialization ⊤ c x
+  proper := circleProper ballZeroDomainsL
+  cbase_compact := circleCbase_compact ballZeroDomainsL
+  saturation := saturation
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

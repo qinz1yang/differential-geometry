@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceTruncUVCP6SD
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
+theorem ObservedHistory.hsliceR_lateHI_core_local_T
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -280,7 +281,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
-    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD hεle
+    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both hεle
     κ C1
     C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain, hmainF⟩ :=
@@ -346,8 +347,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
   have hvK : (v : ℝ) ≤ tK n :=
     (show (v : ℝ) ≤ σ n from hvt).trans ((show (σ n : ℝ) ≤ Tn n from hsT n).trans (hTnK n))
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  ·
-    have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
+  · have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
       exact h
@@ -358,12 +358,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
-    have hs := point_heq_of_eq_P6M2 (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
+    have hs := point_heq_of_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
       ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
     have hfn : (K n).toHistory.activeStage v ≤ Fin.last (K n).eventCount := le_of_eq hlastF
     have hjσ : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (σ n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
-    have hzj := point_heq_of_eq_P6M2 tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
+    have hzj := point_heq_of_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
     have hΛv : Λ ≤ R n * v := by
       have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -429,12 +429,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -479,7 +479,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
+theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local_T
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -732,7 +732,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
               hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
+    Topology.ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
     have h1 := hRn1 n
     have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -740,7 +740,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_final_local_T_P6SD hεle hκ hphi hCg hη₃ hLc hfin hG recordsF
+    Topology.ObservedHistory.hsliceR_lateHI_core_local_T hεle hκ hphi hCg hη₃ hLc hfin hG recordsF
       hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hRn1
       hT₀
       Tn aSeed haT hsT has hTnK pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -755,7 +755,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD
+theorem ObservedHistory.hbcadC_of_hclosC_sepRhoF_T
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -989,22 +989,22 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_sepRho_T (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hTnK hT₀ hrX hsmall
     hclock
     aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := ObservedHistory.hUVCF_of_selection_Cg_sepRho_T_P6SD (Ctime' := Ctime')
+  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg_sepRho_T (Ctime' := Ctime')
     (Cg := Cg) hC2
     hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
     hclosCF hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hderF hTnK hT₀ hrX hsmall hclock
      aP haP hpin
     hRa T₀X hT₀X hOldX hdfin
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_T_P6SD hεle hκ hphi hCg hfin hG
+  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local_T hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_of_trunc_P6SD
+theorem ObservedHistory.hbcadC_of_hclosC_sepRhoF_of_trunc
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -1234,7 +1234,7 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_of_trunc_P6SD
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  exact ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_T_P6SD (tK := fun n => (Tn n : ℝ))
+  exact Topology.ObservedHistory.hbcadC_of_hclosC_sepRhoF_T (tK := fun n => (Tn n : ℝ))
     hεle hκ hphi hCg hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
     (fun n e y t ht hq => hslabK n e (Fin.castSucc_lt_last e) y t
       ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩ hq) hpinchF

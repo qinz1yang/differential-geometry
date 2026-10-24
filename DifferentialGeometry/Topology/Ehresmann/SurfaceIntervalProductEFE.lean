@@ -24,13 +24,13 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
   {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 
-structure ProperSmoothSurfaceSubmersion_EFE (I : ModelWithCorners ℝ E HM) (M : Type*)
+structure ProperSmoothSurfaceSubmersion (I : ModelWithCorners ℝ E HM) (M : Type*)
     [TopologicalSpace M] [ChartedSpace HM M] (ι : Type*) (Bs : Set H) where
   toFun : M → H
   smooth : ContMDiff I 𝓘(ℝ, H) ∞ toFun
   isOpen_source : IsOpen (toFun ⁻¹' Bs)
   proper : ∀ K : Set H, IsCompact K → K ⊆ Bs → IsCompact (toFun ⁻¹' K)
-  atlas : GraphAtlas1_BCF ι Bs
+  atlas : GraphAtlas1 ι Bs
   region : ι → Set H
   isOpen_region : ∀ i, IsOpen (region i)
   region_cover : Bs ⊆ ⋃ i, region i
@@ -38,22 +38,22 @@ structure ProperSmoothSurfaceSubmersion_EFE (I : ModelWithCorners ℝ E HM) (M :
   submersion : ∀ i x, toFun x ∈ region i ∩ Bs →
     Function.Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y => atlas.coord i (toFun y)) x)
 
-structure SmoothEmbeddedBaseArc_EFE (Bs : Set H) where
+structure SmoothEmbeddedBaseArc (Bs : Set H) where
   toFun : ℝ → H
   smooth : ContDiffOn ℝ ∞ toFun (Icc 0 1)
   injOn : InjOn toFun (Icc 0 1)
   deriv_ne : ∀ t ∈ Icc (0 : ℝ) 1, derivWithin toFun (Icc 0 1) t ≠ 0
   mapsTo : MapsTo toFun (Icc 0 1) Bs
 
-structure StandardWholeSurfaceFibre_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
+structure StandardWholeSurfaceFibre (P : ProperSmoothSurfaceSubmersion I M ι Bs)
     (IF : ModelWithCorners ℝ EF HF) (F : Type*) [TopologicalSpace F] [ChartedSpace HF F]
     (w : H) where
   emb : F → M
   isSmoothEmbedding : IsSmoothEmbedding IF I ∞ emb
   range_eq : range emb = P.toFun ⁻¹' {w}
 
-structure WholeSurfaceIntervalProduct_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
-    (γ : SmoothEmbeddedBaseArc_EFE Bs) (F₀ : StandardWholeSurfaceFibre_EFE P IF F (γ.toFun 0))
+structure WholeSurfaceIntervalProduct (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+    (γ : SmoothEmbeddedBaseArc Bs) (F₀ : StandardWholeSurfaceFibre P IF F (γ.toFun 0))
     where
   map : F × Icc (0 : ℝ) 1 → M
   smooth : ContMDiff (IF.prod (𝓡∂ 1)) I ∞ map
@@ -69,7 +69,7 @@ end Structures
 
 section Arcs
 
-theorem injOn_Ico_of_periodic_EFE {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
+theorem injOn_Ico_of_periodic {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
     (hinj : InjOn φ (Ico 0 1))
     (t₀ : ℝ) : InjOn φ (Ico t₀ (t₀ + 1)) := by
   intro x hx y hy hxy
@@ -99,8 +99,8 @@ theorem injOn_Ico_of_periodic_EFE {α : Type*} {φ : ℝ → α} (hper : Periodi
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.arc_EFE
-    (D : SmoothCompactOneDomain_BCF Bs) (k : Fin D.m) : SmoothEmbeddedBaseArc_EFE Bs where
+def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain.toRegularEmbeddedArc
+    (D : SmoothCompactOneDomain Bs) (k : Fin D.m) : SmoothEmbeddedBaseArc Bs where
   toFun := D.arc k
   smooth := D.arc_smooth k
   injOn := D.arc_injOn k
@@ -109,9 +109,9 @@ def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.arc_EFE
     rw [D.carrier_eq]
     exact Or.inl (mem_iUnion.mpr ⟨k, t, ht, rfl⟩))
 
-def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.loopArc_EFE
-    (D : SmoothCompactOneDomain_BCF Bs) (j : Fin D.l) (t₀ ℓ : ℝ) (hℓ : ℓ ∈ Ioo (0 : ℝ) 1) :
-    SmoothEmbeddedBaseArc_EFE Bs where
+def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain.loopArc
+    (D : SmoothCompactOneDomain Bs) (j : Fin D.l) (t₀ ℓ : ℝ) (hℓ : ℓ ∈ Ioo (0 : ℝ) 1) :
+    SmoothEmbeddedBaseArc Bs where
   toFun s := D.loop j (t₀ + ℓ * s)
   smooth :=
     ((D.loop_smooth j).comp (contDiff_const.add (contDiff_const.mul contDiff_id))).contDiffOn
@@ -119,7 +119,7 @@ def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF.loopArc_EFE
     intro s hs s' hs' h
     have hI : ∀ u ∈ Icc (0 : ℝ) 1, t₀ + ℓ * u ∈ Ico t₀ (t₀ + 1) := fun u hu =>
       ⟨by nlinarith [hu.1, hℓ.1], by nlinarith [hu.2, hℓ.1, hℓ.2]⟩
-    have := injOn_Ico_of_periodic_EFE (D.loop_periodic j) (D.loop_injOn j) t₀ (hI s hs)
+    have := injOn_Ico_of_periodic (D.loop_periodic j) (D.loop_injOn j) t₀ (hI s hs)
       (hI s' hs') h
     exact mul_left_cancel₀ hℓ.1.ne' (by linarith)
   deriv_ne := by
@@ -141,32 +141,32 @@ end Arcs
 
 section Clamp
 
-def clamp_EFE (c δ t : ℝ) : ℝ :=
+def clamp (c δ t : ℝ) : ℝ :=
   c - δ + δ * ((t - (c - δ)) / δ + (1 - (t - (c - δ)) / δ) *
     Real.smoothTransition ((t - (c - δ)) / δ))
 
-theorem contDiff_clamp_EFE (c δ : ℝ) : ContDiff ℝ ∞ (clamp_EFE c δ) := by
-  unfold clamp_EFE
+theorem contDiff_clamp (c δ : ℝ) : ContDiff ℝ ∞ (clamp c δ) := by
+  unfold clamp
   have hu : ContDiff ℝ ∞ (fun t : ℝ => (t - (c - δ)) / δ) :=
     (contDiff_id.sub contDiff_const).div_const δ
   exact contDiff_const.add (contDiff_const.mul (hu.add ((contDiff_const.sub hu).mul
     (Real.smoothTransition.contDiff.comp hu))))
 
-theorem clamp_of_le_EFE {c δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ c - δ) : clamp_EFE c δ t = t := by
-  unfold clamp_EFE
+theorem clamp_of_le {c δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ c - δ) : clamp c δ t = t := by
+  unfold clamp
   have hu : (t - (c - δ)) / δ ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
   rw [Real.smoothTransition.zero_of_nonpos hu, mul_zero, add_zero, mul_div_cancel₀ _ hδ.ne']
   ring
 
-theorem clamp_of_ge_EFE {c δ t : ℝ} (hδ : 0 < δ) (ht : c ≤ t) : clamp_EFE c δ t = c := by
-  unfold clamp_EFE
+theorem clamp_of_ge {c δ t : ℝ} (hδ : 0 < δ) (ht : c ≤ t) : clamp c δ t = c := by
+  unfold clamp
   have hu : 1 ≤ (t - (c - δ)) / δ := by rw [le_div_iff₀ hδ]; linarith
   rw [Real.smoothTransition.one_of_one_le hu]
   ring
 
-theorem clamp_mem_EFE {c δ t : ℝ} (hδ : 0 < δ) (ht : c - δ ≤ t) :
-    clamp_EFE c δ t ∈ Icc (c - δ) c := by
-  unfold clamp_EFE
+theorem clamp_mem {c δ t : ℝ} (hδ : 0 < δ) (ht : c - δ ≤ t) :
+    clamp c δ t ∈ Icc (c - δ) c := by
+  unfold clamp
   set u := (t - (c - δ)) / δ with hu
   have hu0 : 0 ≤ u := div_nonneg (by linarith) hδ.le
   have hs0 := Real.smoothTransition.nonneg u
@@ -178,21 +178,21 @@ theorem clamp_mem_EFE {c δ t : ℝ} (hδ : 0 < δ) (ht : c - δ ≤ t) :
       constructor <;> linarith
   constructor <;> nlinarith [hζ.1, hζ.2]
 
-def lam_EFE (n k : ℕ) : ℝ → ℝ :=
-  if k = 0 then fun _ => 0 else if k < n then clamp_EFE ((k : ℝ) / n) (1 / n) else id
+def lam (n k : ℕ) : ℝ → ℝ :=
+  if k = 0 then fun _ => 0 else if k < n then clamp ((k : ℝ) / n) (1 / n) else id
 
-theorem contDiff_lam_EFE (n k : ℕ) : ContDiff ℝ ∞ (lam_EFE n k) := by
-  unfold lam_EFE
+theorem contDiff_lam (n k : ℕ) : ContDiff ℝ ∞ (lam n k) := by
+  unfold lam
   split_ifs
   · exact contDiff_const
-  · exact contDiff_clamp_EFE _ _
+  · exact contDiff_clamp _ _
   · exact contDiff_id
 
-theorem lam_mem_EFE {n k : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    lam_EFE n k t ∈ Icc (0 : ℝ) 1 := by
+theorem lam_mem {n k : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    lam n k t ∈ Icc (0 : ℝ) 1 := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hδ : (0 : ℝ) < 1 / n := by positivity
-  unfold lam_EFE
+  unfold lam
   split_ifs with h0 hk
   · exact ⟨le_rfl, zero_le_one⟩
   · have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h0
@@ -201,50 +201,50 @@ theorem lam_mem_EFE {n k : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ)
     have hcd : 0 ≤ (k : ℝ) / n - 1 / n := by
       rw [← sub_div]; exact div_nonneg (by linarith) hn'.le
     by_cases hle : t ≤ (k : ℝ) / n - 1 / n
-    · rw [clamp_of_le_EFE hδ hle]; exact ht
-    · have hm := clamp_mem_EFE (c := (k : ℝ) / n) hδ (le_of_not_ge hle)
+    · rw [clamp_of_le hδ hle]; exact ht
+    · have hm := clamp_mem (c := (k : ℝ) / n) hδ (le_of_not_ge hle)
       exact ⟨hcd.trans hm.1, hm.2.trans hc⟩
   · exact ht
 
-theorem lam_zero_EFE {n k : ℕ} (hn : 0 < n) : lam_EFE n k 0 = 0 := by
+theorem lam_zero {n k : ℕ} (hn : 0 < n) : lam n k 0 = 0 := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hδ : (0 : ℝ) < 1 / n := by positivity
-  unfold lam_EFE
+  unfold lam
   split_ifs with h0 hk
   · rfl
   · have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h0
-    refine clamp_of_le_EFE hδ ?_
+    refine clamp_of_le hδ ?_
     rw [← sub_div]; exact div_nonneg (by linarith) hn'.le
   · rfl
 
-theorem lam_self_EFE {n : ℕ} (hn : 0 < n) : lam_EFE n n = id := by
-  unfold lam_EFE
+theorem lam_self {n : ℕ} (hn : 0 < n) : lam n n = id := by
+  unfold lam
   simp [hn.ne']
 
-theorem lam_step_EFE {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    lam_EFE n k t = lam_EFE n (k + 1) t ∨
-      (lam_EFE n k t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1 ∧
-        lam_EFE n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1) := by
+theorem lam_step {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    lam n k t = lam n (k + 1) t ∨
+      (lam n k t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1 ∧
+        lam n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1) := by
   have hn : 0 < n := lt_of_le_of_lt (Nat.zero_le k) hkn
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hδ : (0 : ℝ) < 1 / n := by positivity
   have hkn' : (k : ℝ) + 1 ≤ n := by exact_mod_cast hkn
-  have hm0 := lam_mem_EFE (k := k) hn ht
-  have hm1 := lam_mem_EFE (k := k + 1) hn ht
+  have hm0 := lam_mem (k := k) hn ht
+  have hm1 := lam_mem (k := k + 1) hn ht
   have hnext : ∀ {t : ℝ}, t ∈ Icc (0 : ℝ) 1 → (k : ℝ) / n - 1 / n ≤ t →
-      lam_EFE n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) := by
+      lam n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) := by
     intro t ht hkt
     have hlo : ((k : ℝ) - 1) / n ≤ t := by rw [sub_div]; exact hkt
-    unfold lam_EFE
+    unfold lam
     simp only [Nat.succ_ne_zero k, ↓reduceIte]
     split_ifs with hk1
     · by_cases hle : t ≤ ((k + 1 : ℕ) : ℝ) / n - 1 / n
-      · rw [clamp_of_le_EFE hδ hle]
+      · rw [clamp_of_le hδ hle]
         refine ⟨hlo, ?_⟩
         have : ((k + 1 : ℕ) : ℝ) / n - 1 / n = (k : ℝ) / n := by push_cast; ring
         rw [this] at hle
         exact hle.trans (div_le_div_of_nonneg_right (by linarith) hn'.le)
-      · have hm := clamp_mem_EFE (c := ((k + 1 : ℕ) : ℝ) / n) hδ (le_of_not_ge hle)
+      · have hm := clamp_mem (c := ((k + 1 : ℕ) : ℝ) / n) hδ (le_of_not_ge hle)
         have h1 : ((k + 1 : ℕ) : ℝ) / n - 1 / n = (k : ℝ) / n := by push_cast; ring
         have h2 : ((k + 1 : ℕ) : ℝ) / n = ((k : ℝ) + 1) / n := by push_cast; ring
         refine ⟨le_trans ?_ ((le_of_eq h1.symm).trans hm.1), hm.2.trans (le_of_eq h2)⟩
@@ -256,26 +256,26 @@ theorem lam_step_EFE {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : �
       nlinarith [ht.2]
   rcases Nat.eq_zero_or_pos k with rfl | hk0
   · right
-    have h00 : lam_EFE n 0 t = 0 := by simp [lam_EFE]
+    have h00 : lam n 0 t = 0 := by simp [lam]
     refine ⟨⟨⟨?_, ?_⟩, hm0⟩, ⟨hnext ht ?_, hm1⟩⟩
     · rw [h00]; push_cast; rw [zero_sub, neg_div]; exact neg_nonpos.mpr hδ.le
     · rw [h00]; push_cast; rw [zero_add]; exact hδ.le
     · push_cast; rw [zero_div, zero_sub]; linarith [ht.1, hδ]
-  · have hk : lam_EFE n k = clamp_EFE ((k : ℝ) / n) (1 / n) := by
-      unfold lam_EFE; simp only [hk0.ne', hkn, ↓reduceIte]
+  · have hk : lam n k = clamp ((k : ℝ) / n) (1 / n) := by
+      unfold lam; simp only [hk0.ne', hkn, ↓reduceIte]
     by_cases hle : t ≤ (k : ℝ) / n - 1 / n
     · left
-      rw [hk, clamp_of_le_EFE hδ hle]
-      unfold lam_EFE
+      rw [hk, clamp_of_le hδ hle]
+      unfold lam
       simp only [Nat.succ_ne_zero k, ↓reduceIte]
       split_ifs with hk1
-      · refine (clamp_of_le_EFE hδ ?_).symm
+      · refine (clamp_of_le hδ ?_).symm
         have : ((k + 1 : ℕ) : ℝ) / n - 1 / n = (k : ℝ) / n := by push_cast; ring
         rw [this]
         exact hle.trans (by linarith)
       · rfl
     · right
-      have hm := clamp_mem_EFE (c := (k : ℝ) / n) hδ (le_of_not_ge hle)
+      have hm := clamp_mem (c := (k : ℝ) / n) hδ (le_of_not_ge hle)
       refine ⟨⟨⟨?_, ?_⟩, hm0⟩, ⟨hnext ht (le_of_not_ge hle), hm1⟩⟩
       · rw [hk, sub_div]; exact hm.1
       · rw [hk]; exact hm.2.trans (div_le_div_of_nonneg_right (by linarith) hn'.le)
@@ -288,15 +288,15 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-namespace ProperSmoothSurfaceSubmersion_EFE
+namespace ProperSmoothSurfaceSubmersion
 
-theorem isOpen_good_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (i : ι) :
+theorem isOpen_good (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι) :
     IsOpen (P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :=
   (P.atlas.param_smooth i).continuousOn.isOpen_inter_preimage (P.atlas.isOpen_dom i)
     (P.isOpen_region i)
 
-theorem arc_window_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
-    (γ : SmoothEmbeddedBaseArc_EFE Bs) (i : ι) {W : Set ℝ} (hWc : IsCompact W)
+theorem arc_window (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+    (γ : SmoothEmbeddedBaseArc Bs) (i : ι) {W : Set ℝ} (hWc : IsCompact W)
     (hWp : IsPreconnected W) (hWne : W.Nonempty) (hW01 : W ⊆ Icc 0 1)
     (hreg : ∀ u ∈ W, γ.toFun u ∈ P.region i) :
     ∃ α β : ℝ, α ≤ β ∧ Icc α β ⊆ P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i ∧
@@ -322,8 +322,8 @@ theorem arc_window_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
   rw [(hpt u hu).2]
   exact hreg u hu
 
-theorem exists_subdivision_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
-    (γ : SmoothEmbeddedBaseArc_EFE Bs) :
+theorem exists_subdivision (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+    (γ : SmoothEmbeddedBaseArc Bs) :
     ∃ n : ℕ, 0 < n ∧ ∃ c : ℕ → ι, ∀ k : ℕ,
       ∀ u ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1,
         γ.toFun u ∈ P.region (c k) := by
@@ -370,7 +370,7 @@ theorem exists_subdivision_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (i : ι)
+theorem exists_chart_transport (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι)
     {α β : ℝ} (hαβ : α ≤ β) (hI : Icc α β ⊆ P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :
     ∃ D : ℝ → M ≃ₘ⟮I, I⟯ M,
       ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D p.1 p.2) ∧
@@ -378,7 +378,7 @@ theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
       ∀ b ∈ Icc α β, ∀ x, P.toFun x = P.atlas.param i b → ∀ t ∈ Icc α β,
         P.toFun (D (t - b) x) = P.atlas.param i t := by
   set O := P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i with hOdef
-  have hO : IsOpen O := P.isOpen_good_EFE i
+  have hO : IsOpen O := P.isOpen_good i
   obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_Icc (a := α) (b := β))
     (c := fun _ : Unit => O) (fun _ => hO) (fun x hx => mem_iUnion.mpr ⟨(), hI hx⟩)
   have hwide : Icc (α - δ / 2) (β + δ / 2) ⊆ O := by
@@ -393,7 +393,7 @@ theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
   set a' := α - δ / 2 with ha'
   set b' := β + δ / 2 with hb'
   have hIoo : Ioo a' b' ⊆ O := Ioo_subset_Icc_self.trans hwide
-  obtain ⟨V, hV, hVB⟩ := P.atlas.image_relOpen_BCF isOpen_Ioo (hIoo.trans inter_subset_left)
+  obtain ⟨V, hV, hVB⟩ := P.atlas.image_relOpen isOpen_Ioo (hIoo.trans inter_subset_left)
   let Ω : TopologicalSpace.Opens M :=
     ⟨P.toFun ⁻¹' V ∩ P.toFun ⁻¹' Bs, (hV.preimage P.smooth.continuous).inter P.isOpen_source⟩
   have hΩ : ∀ x, x ∈ Ω ↔ ∃ b ∈ Ioo a' b', P.toFun x = P.atlas.param i b := by
@@ -431,15 +431,15 @@ theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
     refine P.proper _ (hK.image_of_continuousOn ((P.atlas.param_smooth i).continuousOn.mono
       (hKI.trans (hIoo.trans inter_subset_left)))) ?_
     rintro _ ⟨b, hb, rfl⟩
-    exact P.atlas.param_mem_BCF (hIoo (hKI hb)).1
+    exact P.atlas.param_mem (hIoo (hKI hb)).1
   have hsub : ∀ x ∈ Ω, Surjective (mfderiv I 𝓘(ℝ) g x) := by
     intro x hx
     obtain ⟨b, hb, he⟩ := (hΩ x).mp hx
     refine P.submersion i x ⟨?_, ?_⟩
     · rw [he]; exact (hIoo hb).2
-    · rw [he]; exact P.atlas.param_mem_BCF (hIoo hb).1
+    · rw [he]; exact P.atlas.param_mem (hIoo hb).1
   obtain ⟨D, hDj, hD0, hDs, -, hDΩ, hDlev⟩ :=
-    exists_global_interval_transport_EFE Ω g hg hprop hsub hαβ (by linarith) (by linarith)
+    exists_global_interval_transport Ω g hg hprop hsub hαβ (by linarith) (by linarith)
   refine ⟨D, hDj, hD0, hDs, ?_⟩
   intro b hb x hx t ht
   have hbI : b ∈ Ioo a' b' := ⟨by linarith [hb.1], by linarith [hb.2]⟩
@@ -450,7 +450,7 @@ theorem exists_chart_transport_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
   obtain ⟨b'', hb'', he''⟩ := (hΩ _).mp (hDΩ (t - b) x hxΩ)
   rw [he'', ← hgx _ b'' hb'' he'', hlev]
 
-end ProperSmoothSurfaceSubmersion_EFE
+end ProperSmoothSurfaceSubmersion
 
 end Kernel
 
@@ -458,7 +458,7 @@ section ArcCalculus
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-theorem contMDiff_Icc_of_contDiffOn_EFE {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+theorem contMDiff_Icc_of_contDiffOn {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {g : ℝ → G} (hg : ContDiffOn ℝ ∞ g (Icc 0 1)) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, G) ∞ (fun s : Icc (0 : ℝ) 1 => g s) := by
   apply contMDiffOn_comp_projIcc_iff.mp
@@ -466,11 +466,11 @@ theorem contMDiff_Icc_of_contDiffOn_EFE {G : Type*} [NormedAddCommGroup G] [Norm
   intro z hz
   simp [projIcc_of_mem zero_le_one hz]
 
-theorem contMDiff_arc_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) :
+theorem contMDiff_arc (γ : SmoothEmbeddedBaseArc Bs) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (fun s : Icc (0 : ℝ) 1 => γ.toFun s) :=
-  contMDiff_Icc_of_contDiffOn_EFE γ.smooth
+  contMDiff_Icc_of_contDiffOn γ.smooth
 
-theorem mfderiv_arc_one_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : ℝ) 1) :
+theorem mfderiv_arc_one (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
     mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t 1 =
       derivWithin γ.toFun (Icc 0 1) t := by
   rw [← mfderivWithin_comp_projIcc_one]
@@ -484,12 +484,12 @@ theorem mfderiv_arc_one_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : �
   rw [A, mfderivWithin_eq_fderivWithin]
   rfl
 
-theorem mfderiv_arc_injective_EFE (γ : SmoothEmbeddedBaseArc_EFE Bs) (t : Icc (0 : ℝ) 1) :
+theorem mfderiv_arc_injective (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
     Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t) := by
   rw [injective_iff_map_eq_zero]
   intro v hv
   set L := mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t with hL
-  have hL1 : L 1 = derivWithin γ.toFun (Icc 0 1) t := mfderiv_arc_one_EFE γ t
+  have hL1 : L 1 = derivWithin γ.toFun (Icc 0 1) t := mfderiv_arc_one γ t
   have hne : (1 : TangentSpace (𝓡∂ 1) t) ≠ 0 := by
     intro h
     have h1 := mfderiv_subtypeVal_Icc_one t
@@ -512,73 +512,73 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-def stepShift_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) (t : ℝ) : ℝ :=
-  κ k (γ (lam_EFE n (k + 1) t)) - κ k (γ (lam_EFE n k t))
+def stepShift (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) (t : ℝ) : ℝ :=
+  κ k (γ (lam n (k + 1) t)) - κ k (γ (lam n k t))
 
-def compTransport_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M) (γ : ℝ → H) :
+def compTransport (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M) (γ : ℝ → H) :
     ℕ → ℝ → M ≃ₘ⟮I, I⟯ M
   | 0, _ => Diffeomorph.refl I M ∞
-  | k + 1, t => (compTransport_EFE n κ D γ k t).trans (D k (stepShift_EFE n κ γ k t))
+  | k + 1, t => (Ehresmann.compTransport n κ D γ k t).trans (D k (stepShift n κ γ k t))
 
-theorem compTransport_zero_apply_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
-    (γ : ℝ → H) (t : ℝ) (y : M) : compTransport_EFE n κ D γ 0 t y = y :=
+theorem compTransport_zero_apply (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
+    (γ : ℝ → H) (t : ℝ) (y : M) : compTransport n κ D γ 0 t y = y :=
   rfl
 
-theorem compTransport_succ_apply_EFE (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
+theorem compTransport_succ_apply (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
     (γ : ℝ → H) (k : ℕ) (t : ℝ) (y : M) :
-    compTransport_EFE n κ D γ (k + 1) t y =
-      D k (stepShift_EFE n κ γ k t) (compTransport_EFE n κ D γ k t y) :=
+    compTransport n κ D γ (k + 1) t y =
+      D k (stepShift n κ γ k t) (compTransport n κ D γ k t y) :=
   rfl
 
-theorem contDiffOn_stepShift_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {γ : ℝ → H}
+theorem contDiffOn_stepShift {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {γ : ℝ → H}
     (hγ : ContDiffOn ℝ ∞ γ (Icc 0 1)) (k : ℕ) :
-    ContDiffOn ℝ ∞ (stepShift_EFE n κ γ k) (Icc 0 1) := by
-  have hl : ∀ j, ContDiffOn ℝ ∞ (fun t => γ (lam_EFE n j t)) (Icc 0 1) := fun j =>
-    hγ.comp (contDiff_lam_EFE n j).contDiffOn (fun t ht => lam_mem_EFE hn ht)
+    ContDiffOn ℝ ∞ (stepShift n κ γ k) (Icc 0 1) := by
+  have hl : ∀ j, ContDiffOn ℝ ∞ (fun t => γ (lam n j t)) (Icc 0 1) := fun j =>
+    hγ.comp (contDiff_lam n j).contDiffOn (fun t ht => lam_mem hn ht)
   exact ((κ k).contDiff.comp_contDiffOn (hl (k + 1))).sub ((κ k).contDiff.comp_contDiffOn (hl k))
 
-theorem stepShift_zero_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) :
-    stepShift_EFE n κ γ k 0 = 0 := by
-  unfold stepShift_EFE
-  rw [lam_zero_EFE hn, lam_zero_EFE hn, sub_self]
+theorem stepShift_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) :
+    stepShift n κ γ k 0 = 0 := by
+  unfold stepShift
+  rw [lam_zero hn, lam_zero hn, sub_self]
 
-theorem compTransport_at_zero_EFE {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ)
+theorem compTransport_at_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ)
     {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M} (hD0 : ∀ k y, D k 0 y = y) (γ : ℝ → H) (k : ℕ) (y : M) :
-    compTransport_EFE n κ D γ k 0 y = y := by
+    compTransport n κ D γ k 0 y = y := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [compTransport_succ_apply_EFE, stepShift_zero_EFE hn, hD0, ih]
+  | succ k ih => rw [compTransport_succ_apply, stepShift_zero hn, hD0, ih]
 
-theorem contMDiff_compTransport_EFE {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
+theorem contMDiff_compTransport {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
     [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F]
     [ChartedSpace HF F] {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M}
     (hDj : ∀ k, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D k p.1 p.2)) {γ : ℝ → H}
     (hγ : ContDiffOn ℝ ∞ γ (Icc 0 1)) {e : F → M} (he : ContMDiff IF I ∞ e) (k : ℕ) :
     ContMDiff (IF.prod (𝓡∂ 1)) I ∞
-      (fun z : F × Icc (0 : ℝ) 1 => compTransport_EFE n κ D γ k z.2 (e z.1)) := by
+      (fun z : F × Icc (0 : ℝ) 1 => compTransport n κ D γ k z.2 (e z.1)) := by
   induction k with
   | zero => exact he.comp contMDiff_fst
   | succ k ih =>
     have ha : ContMDiff (IF.prod (𝓡∂ 1)) 𝓘(ℝ) ∞
-        (fun z : F × Icc (0 : ℝ) 1 => stepShift_EFE n κ γ k z.2) :=
-      (contMDiff_Icc_of_contDiffOn_EFE (contDiffOn_stepShift_EFE hn κ hγ k)).comp contMDiff_snd
+        (fun z : F × Icc (0 : ℝ) 1 => stepShift n κ γ k z.2) :=
+      (contMDiff_Icc_of_contDiffOn (contDiffOn_stepShift hn κ hγ k)).comp contMDiff_snd
     exact (hDj k).comp (ha.prodMk ih)
 
-namespace ProperSmoothSurfaceSubmersion_EFE
+namespace ProperSmoothSurfaceSubmersion
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-theorem exists_step_transports_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs)
-    (γ : SmoothEmbeddedBaseArc_EFE Bs) :
+theorem exists_step_transports (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+    (γ : SmoothEmbeddedBaseArc Bs) :
     ∃ n : ℕ, 0 < n ∧ ∃ (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M),
       (∀ k, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D k p.1 p.2)) ∧
       (∀ k y, D k 0 y = y) ∧ (∀ k s, (D k s).symm = D k (-s)) ∧
       ∀ k < n, ∀ t ∈ Icc (0 : ℝ) 1, ∀ u v : ℝ,
-        (u = lam_EFE n k t ∨ u = lam_EFE n (k + 1) t) →
-        (v = lam_EFE n k t ∨ v = lam_EFE n (k + 1) t) → ∀ x, P.toFun x = γ.toFun u →
+        (u = lam n k t ∨ u = lam n (k + 1) t) →
+        (v = lam n k t ∨ v = lam n (k + 1) t) → ∀ x, P.toFun x = γ.toFun u →
           P.toFun (D k (κ k (γ.toFun v) - κ k (γ.toFun u)) x) = γ.toFun v := by
-  obtain ⟨n, hn, c, hc⟩ := P.exists_subdivision_EFE γ
+  obtain ⟨n, hn, c, hc⟩ := P.exists_subdivision γ
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hper : ∀ k : ℕ, ∃ (κ : H →L[ℝ] ℝ) (Dk : ℝ → M ≃ₘ⟮I, I⟯ M),
       ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => Dk p.1 p.2) ∧ (∀ y, Dk 0 y = y) ∧
@@ -600,9 +600,9 @@ theorem exists_step_transports_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
       have hWp : IsPreconnected W := by
         rw [hW, Icc_inter_Icc]
         exact isPreconnected_Icc
-      obtain ⟨α, β, hαβ, hI, hW'⟩ := P.arc_window_EFE γ (c k) hWc hWp ⟨_, hkW⟩
+      obtain ⟨α, β, hαβ, hI, hW'⟩ := P.arc_window γ (c k) hWc hWp ⟨_, hkW⟩
         inter_subset_right (fun u hu => hc k u hu)
-      obtain ⟨Dk, hDj, hD0, hDs, hlev⟩ := P.exists_chart_transport_EFE (c k) hαβ hI
+      obtain ⟨Dk, hDj, hD0, hDs, hlev⟩ := P.exists_chart_transport (c k) hαβ hI
       refine ⟨P.atlas.coord (c k), Dk, hDj, hD0, hDs, fun _ u hu v hv x hx => ?_⟩
       have h1 := hW' u hu
       have h2 := hW' v hv
@@ -612,7 +612,7 @@ theorem exists_step_transports_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
   choose κ D hDj hD0 hDs hlev using hper
   refine ⟨n, hn, κ, D, hDj, hD0, hDs, ?_⟩
   intro k hk t ht u v hu hv x hx
-  rcases lam_step_EFE hk ht with heq | ⟨h1, h2⟩
+  rcases lam_step hk ht with heq | ⟨h1, h2⟩
   · have huv : u = v := by
       rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
       · rfl
@@ -622,14 +622,14 @@ theorem exists_step_transports_EFE (P : ProperSmoothSurfaceSubmersion_EFE I M ι
     subst huv
     rw [sub_self, hD0]
     exact hx
-  · have hmem : ∀ w : ℝ, (w = lam_EFE n k t ∨ w = lam_EFE n (k + 1) t) →
+  · have hmem : ∀ w : ℝ, (w = lam n k t ∨ w = lam n (k + 1) t) →
         w ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1 := by
       rintro w (rfl | rfl)
       · exact h1
       · exact h2
     exact hlev k hk u (hmem u hu) v (hmem v hv) x hx
 
-end ProperSmoothSurfaceSubmersion_EFE
+end ProperSmoothSurfaceSubmersion
 
 end Composite
 
@@ -641,85 +641,83 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
   {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 
-theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [I.Boundaryless]
+theorem exists_standard_surface_interval_product [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M] [SecondCountableTopology M]
-    (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (γ : SmoothEmbeddedBaseArc_EFE Bs)
-    (F₀ : StandardWholeSurfaceFibre_EFE P IF F (γ.toFun 0)) :
-    Nonempty (WholeSurfaceIntervalProduct_EFE P γ F₀) := by
-  obtain ⟨n, hn, κ, D, hDj, hD0, hDs, hstep⟩ := P.exists_step_transports_EFE γ
+    (P : ProperSmoothSurfaceSubmersion I M ι Bs) (γ : SmoothEmbeddedBaseArc Bs)
+    (F₀ : StandardWholeSurfaceFibre P IF F (γ.toFun 0)) :
+    Nonempty (WholeSurfaceIntervalProduct P γ F₀) := by
+  obtain ⟨n, hn, κ, D, hDj, hD0, hDs, hstep⟩ := P.exists_step_transports γ
   have hF0 : ∀ x, P.toFun (F₀.emb x) = γ.toFun 0 := fun x => by
     have h := mem_range_self (f := F₀.emb) x
     rw [F₀.range_eq] at h
     exact h
   have hfwd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ k ≤ n, ∀ x, P.toFun x = γ.toFun 0 →
-      P.toFun (compTransport_EFE n κ D γ.toFun k t x) = γ.toFun (lam_EFE n k t) := by
+      P.toFun (compTransport n κ D γ.toFun k t x) = γ.toFun (lam n k t) := by
     intro t ht k
     induction k with
     | zero =>
       intro _ x hx
-      rw [compTransport_zero_apply_EFE]
-      simpa [lam_EFE] using hx
+      rw [compTransport_zero_apply]
+      simpa [lam] using hx
     | succ k ih =>
       intro hk x hx
-      rw [compTransport_succ_apply_EFE]
+      rw [compTransport_succ_apply]
       exact hstep k (by omega) t ht _ _ (Or.inl rfl) (Or.inr rfl) _ (ih (by omega) x hx)
-  have hbwd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ k ≤ n, ∀ y, P.toFun y = γ.toFun (lam_EFE n k t) →
-      P.toFun ((compTransport_EFE n κ D γ.toFun k t).symm y) = γ.toFun 0 := by
+  have hbwd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ k ≤ n, ∀ y, P.toFun y = γ.toFun (lam n k t) →
+      P.toFun ((compTransport n κ D γ.toFun k t).symm y) = γ.toFun 0 := by
     intro t ht k
     induction k with
     | zero =>
       intro _ y hy
       change P.toFun ((Diffeomorph.refl I M ∞).symm y) = _
       rw [Diffeomorph.symm_refl]
-      simpa [lam_EFE] using hy
+      simpa [lam] using hy
     | succ k ih =>
       intro hk y hy
-      change P.toFun (((compTransport_EFE n κ D γ.toFun k t).trans
-        (D k (stepShift_EFE n κ γ.toFun k t))).symm y) = _
+      change P.toFun (((compTransport n κ D γ.toFun k t).trans
+        (D k (stepShift n κ γ.toFun k t))).symm y) = _
       rw [Diffeomorph.symm_trans', Diffeomorph.coe_trans, Function.comp_apply, hDs]
       refine ih (by omega) _ ?_
       have h := hstep k (by omega) t ht _ _ (Or.inr rfl) (Or.inl rfl) y hy
-      have hneg : -stepShift_EFE n κ γ.toFun k t =
-          κ k (γ.toFun (lam_EFE n k t)) - κ k (γ.toFun (lam_EFE n (k + 1) t)) := by
-        unfold stepShift_EFE
+      have hneg : -stepShift n κ γ.toFun k t =
+          κ k (γ.toFun (lam n k t)) - κ k (γ.toFun (lam n (k + 1) t)) := by
+        unfold stepShift
         ring
       rw [hneg]
       exact h
   obtain ⟨map, hmap⟩ : ∃ map : F × Icc (0 : ℝ) 1 → M,
-      ∀ z, map z = compTransport_EFE n κ D γ.toFun n z.2 (F₀.emb z.1) := ⟨_, fun _ => rfl⟩
+      ∀ z, map z = compTransport n κ D γ.toFun n z.2 (F₀.emb z.1) := ⟨_, fun _ => rfl⟩
   have hproj : ∀ z, P.toFun (map z) = γ.toFun z.2 := fun z => by
     have h := hfwd z.2 z.2.2 n le_rfl (F₀.emb z.1) (hF0 z.1)
-    rw [lam_self_EFE hn, id_eq] at h
+    rw [lam_self hn, id_eq] at h
     rw [hmap]
     exact h
   have hsurj : ∀ t (ht : t ∈ Icc (0 : ℝ) 1) y, P.toFun y = γ.toFun t →
       ∃ x, map (x, ⟨t, ht⟩) = y := by
     intro t ht y hy
-    have hy' : P.toFun y = γ.toFun (lam_EFE n n t) := by
-      rw [lam_self_EFE hn, id_eq]
+    have hy' : P.toFun y = γ.toFun (lam n n t) := by
+      rw [lam_self hn, id_eq]
       exact hy
-    obtain ⟨x, hx⟩ : (compTransport_EFE n κ D γ.toFun n t).symm y ∈ range F₀.emb := by
+    obtain ⟨x, hx⟩ : (compTransport n κ D γ.toFun n t).symm y ∈ range F₀.emb := by
       rw [F₀.range_eq]
       exact hbwd t ht n le_rfl y hy'
     refine ⟨x, ?_⟩
     rw [hmap]
-    change compTransport_EFE n κ D γ.toFun n t (F₀.emb x) = y
+    change compTransport n κ D γ.toFun n t (F₀.emb x) = y
     rw [hx, Diffeomorph.apply_symm_apply]
   have hsm : ContMDiff (IF.prod (𝓡∂ 1)) I ∞ map := by
-    rw [show map = fun z => compTransport_EFE n κ D γ.toFun n z.2 (F₀.emb z.1) from funext hmap]
-    exact contMDiff_compTransport_EFE hn κ hDj γ.smooth F₀.isSmoothEmbedding.contMDiff n
+    rw [show map = fun z => compTransport n κ D γ.toFun n z.2 (F₀.emb z.1) from funext hmap]
+    exact contMDiff_compTransport hn κ hDj γ.smooth F₀.isSmoothEmbedding.contMDiff n
   refine ⟨⟨map, hsm, ?_, ?_, ?_, hproj, ?_, ?_⟩⟩
-  ·
-    intro z z' h
+  · intro z z' h
     have ht : z.2 = z'.2 :=
       Subtype.ext (γ.injOn z.2.2 z'.2.2 (by rw [← hproj z, ← hproj z', h]))
-    have h' : compTransport_EFE n κ D γ.toFun n z.2 (F₀.emb z.1) =
-        compTransport_EFE n κ D γ.toFun n z.2 (F₀.emb z'.1) := by
+    have h' : compTransport n κ D γ.toFun n z.2 (F₀.emb z.1) =
+        compTransport n κ D γ.toFun n z.2 (F₀.emb z'.1) := by
       rw [← hmap, h, hmap, ht]
     exact Prod.ext (F₀.isSmoothEmbedding.isEmbedding.injective
-      ((compTransport_EFE n κ D γ.toFun n z.2).injective h')) ht
-  ·
-    intro z
+      ((compTransport n κ D γ.toFun n z.2).injective h')) ht
+  · intro z
     have hn0 : (∞ : WithTop ℕ∞) ≠ 0 := by simp
     have hmd : MDifferentiableAt (IF.prod (𝓡∂ 1)) I map z := (hsm z).mdifferentiableAt hn0
     rw [injective_iff_map_eq_zero]
@@ -731,12 +729,12 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
       rw [mfderiv_comp z hPd hmd, ContinuousLinearMap.comp_apply, hv, map_zero]
     rw [hcomp] at h1
     have hγd : MDifferentiableAt (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) z.2 :=
-      (contMDiff_arc_EFE γ z.2).mdifferentiableAt hn0
+      (contMDiff_arc γ z.2).mdifferentiableAt hn0
     have hsndd : MDifferentiableAt (IF.prod (𝓡∂ 1)) (𝓡∂ 1)
         (Prod.snd : F × Icc (0 : ℝ) 1 → Icc (0 : ℝ) 1) z := mdifferentiableAt_snd
     rw [mfderiv_comp z hγd hsndd, mfderiv_snd] at h1
     change mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) z.2 v.2 = 0 at h1
-    have hv2 : v.2 = 0 := mfderiv_arc_injective_EFE γ z.2 (h1.trans (map_zero _).symm)
+    have hv2 : v.2 = 0 := mfderiv_arc_injective γ z.2 (h1.trans (map_zero _).symm)
     let j : F → F × Icc (0 : ℝ) 1 := fun x => (x, z.2)
     have hjD : HasMFDerivAt IF (IF.prod (𝓡∂ 1)) j z.1
         ((ContinuousLinearMap.id ℝ (TangentSpace IF z.1)).prod 0) :=
@@ -745,7 +743,7 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     have hj : mfderiv IF (IF.prod (𝓡∂ 1)) j z.1 v.1 = v := by
       rw [hjD.mfderiv]
       exact Prod.ext rfl hv2.symm
-    set Φ := compTransport_EFE n κ D γ.toFun n z.2 with hΦ
+    set Φ := compTransport n κ D γ.toFun n z.2 with hΦ
     have hed : MDifferentiableAt IF I F₀.emb z.1 :=
       (F₀.isSmoothEmbedding.contMDiff z.1).mdifferentiableAt hn0
     have hΦd : MDifferentiableAt I I Φ (F₀.emb z.1) := (Φ.contMDiff _).mdifferentiableAt hn0
@@ -766,20 +764,17 @@ theorem exists_standard_surface_interval_product_EFE [FiniteDimensional ℝ E] [
     have hv1 : v.1 = 0 :=
       F₀.isSmoothEmbedding.isImmersion.mfderiv_injective hn0 z.1 (h4.trans (map_zero _).symm)
     exact Prod.ext hv1 hv2
-  ·
-    ext y
+  · ext y
     constructor
     · rintro ⟨z, rfl⟩
       exact ⟨z.2, z.2.2, (hproj z).symm⟩
     · rintro ⟨t, ht, hty⟩
       obtain ⟨x, hx⟩ := hsurj t ht y hty.symm
       exact ⟨_, hx⟩
-  ·
-    intro x
+  · intro x
     rw [hmap]
-    exact compTransport_at_zero_EFE hn κ hD0 γ.toFun n (F₀.emb x)
-  ·
-    ext y
+    exact compTransport_at_zero hn κ hD0 γ.toFun n (F₀.emb x)
+  · ext y
     constructor
     · rintro ⟨x, rfl⟩
       exact hproj _

@@ -44,7 +44,7 @@ private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
           metricRm04At g x (vec4 (b i) w w (b i)) := by
         rw [hrepr]
         change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← rm04_eq_inner, metricRm04StandardAt_apply]
+        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
       rw [heval]
       have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
       have hprod : (∏ a : Fin 4,

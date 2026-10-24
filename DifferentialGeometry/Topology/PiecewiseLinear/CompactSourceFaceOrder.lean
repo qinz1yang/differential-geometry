@@ -13,15 +13,15 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
 
 namespace CompactSourceFaceProbe
 
 private theorem cutStep_iff_source_subset_outerFace
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m : Section34CompactLabelOf K K'} (o : Section34CompactOuterVertexIndex K K')
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m : CompactLabelOf K K'} (o : CompactOuterVertexIndex K K')
     (hd : section34BoundedDim m = 1) :
-    Section34CompactCutStep m (.outerFace o) ↔ src m ⊆ src (.outerFace o) := by
+    CompactCutStep m (.outerFace o) ↔ src m ⊆ src (.outerFace o) := by
   cases m with
   | faceArc a => exact (hcut.faceArc_subset_outerFace_iff a o).symm
   | edgeArc i => exact ⟨False.elim, hcut.not_edgeArc_subset_outerFace i o⟩
@@ -29,19 +29,19 @@ private theorem cutStep_iff_source_subset_outerFace
   | _ => simp [section34BoundedDim] at hd
 
 private theorem cutStep_iff_source_subset_outerArc
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m : Section34CompactLabelOf K K'} (q : Section34CompactOuterEdgeIndex K K')
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m : CompactLabelOf K K'} (q : CompactOuterEdgeIndex K K')
     (hd : section34BoundedDim m = 0) :
-    Section34CompactCutStep m (.outerArc q) ↔ src m ⊆ src (.outerArc q) := by
+    CompactCutStep m (.outerArc q) ↔ src m ⊆ src (.outerArc q) := by
   cases m with
   | markedPoint p => exact (hcut.markedPoint_subset_outerArc_iff p q).symm
   | _ => simp [section34BoundedDim] at hd
 
 theorem cut_step_iff_codimension_one_source_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m l : Section34CompactLabelOf K K'}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'}
     (hd : section34BoundedDim l = section34BoundedDim m + 1) :
-    Section34CompactCutStep m l ↔ src m ⊆ src l := by
+    CompactCutStep m l ↔ src m ⊆ src l := by
   cases l with
   | vertexBall w =>
     exact hcut.cutStep_iff_source_subset_vertexBall w
@@ -73,11 +73,11 @@ theorem cut_step_iff_codimension_one_source_subset
   | markedPoint p => simp [section34BoundedDim] at hd
 
 theorem cut_order_of_source_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m l : Section34CompactLabelOf K K'} (hml : src m ⊆ src l) :
-    Section34CompactCutLe m l := by
-  have aux : ∀ d, ∀ l : Section34CompactLabelOf K K',
-      section34BoundedDim l = d → ∀ m, src m ⊆ src l → Section34CompactCutLe m l := by
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) :
+    CompactCutLe m l := by
+  have aux : ∀ d, ∀ l : CompactLabelOf K K',
+      section34BoundedDim l = d → ∀ m, src m ⊆ src l → CompactCutLe m l := by
     intro d
     induction d using Nat.strong_induction_on with
     | h d ih =>
@@ -87,25 +87,25 @@ theorem cut_order_of_source_subset
           exact Relation.ReflTransGen.refl
         obtain ⟨k, hkd, hmk, hkl⟩ := exists_facet_above_of_source_subset hcut hml h
         have hklt : section34BoundedDim k < d := by omega
-        have hstep : Section34CompactCutStep k l :=
+        have hstep : CompactCutStep k l :=
           (cut_step_iff_codimension_one_source_subset hcut (by omega)).2 hkl
         exact Relation.ReflTransGen.tail (ih _ hklt k rfl m hmk) hstep
   exact aux _ l rfl m hml
 
 theorem source_subset_of_cut_order
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m l : Section34CompactLabelOf K K'} (hml : Section34CompactCutLe m l) :
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : CompactCutLe m l) :
     src m ⊆ src l := by
   induction hml using Relation.ReflTransGen.head_induction_on with
   | refl => exact subset_rfl
   | @head b c hab hbc ih =>
       exact ((cut_step_iff_codimension_one_source_subset hcut
-        (Section34CompactCutStep.dim_succ hab)).1 hab).trans ih
+        (CompactCutStep.dim_succ hab)).1 hab).trans ih
 
 end CompactSourceFaceProbe
 
-theorem compactSourceFace_iff_cutLe (hcut : Section34CompactCutFrame C K K' src srcBd) :
-    ∀ l m : Section34CompactLabelOf K K', src m ⊆ src l ↔ Section34CompactCutLe m l := by
+theorem compactSourceFace_iff_cutLe (hcut : CompactCutFrame C K K' src srcBd) :
+    ∀ l m : CompactLabelOf K K', src m ⊆ src l ↔ CompactCutLe m l := by
   intro l m
   exact ⟨CompactSourceFaceProbe.cut_order_of_source_subset hcut,
     CompactSourceFaceProbe.source_subset_of_cut_order hcut⟩

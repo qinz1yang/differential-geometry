@@ -55,3 +55,28 @@ theorem exists_bound_iteratedFDeriv_comp_affine_on_compact
     _ ≤ C * ‖L‖ ^ k := mul_le_mul_of_nonneg_right (hbound _ hx) (by positivity)
 
 end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem exists_bound_iteratedFDeriv_on_compact_range
+    {f : E → F} {s K : Set E} (hs : IsOpen s)
+    (hf : ContDiffOn ℝ ∞ f s) (hK : IsCompact K) (hKs : K ⊆ s) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j, j < k → ∀ y ∈ K, ‖iteratedFDeriv ℝ j f y‖ ≤ C := by
+  induction k with
+  | zero =>
+      exact ⟨0, le_rfl, fun j hj => (Nat.not_lt_zero j hj).elim⟩
+  | succ k ih =>
+      obtain ⟨C, hC, hCbound⟩ := ih
+      obtain ⟨D, hD, hDbound⟩ :=
+        DifferentialGeometry.Analysis.exists_bound_iteratedFDeriv_on_compact
+          hs hf hK hKs k
+      refine ⟨max C D, hC.trans (le_max_left C D), fun j hj y hy => ?_⟩
+      rcases lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjk | rfl
+      · exact (hCbound j hjk y hy).trans (le_max_left C D)
+      · exact (hDbound y hy).trans (le_max_right C D)
+
+end DifferentialGeometry.Analysis.Calculus

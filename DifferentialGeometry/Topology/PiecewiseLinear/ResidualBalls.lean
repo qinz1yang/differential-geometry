@@ -19,27 +19,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
   {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
-  {tgtR tgtRBd : Section34SimplexIndex 𝒦 4 → Set M₂}
-  {tgtX tgtXBd : Section34PatchIndex 𝒦 𝒦' → Set M₂}
-  {tgtI tgtIBd : Section34EdgeArcIndex 𝒦 𝒦' → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
+  {tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂}
+  {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
+  {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
 theorem exists_section34ResidualBalls
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
       tgtP) :
-    ∃ (tgtR tgtRBd : Section34SimplexIndex 𝒦 4 → Set M₂)
-      (tgtX tgtXBd : Section34PatchIndex 𝒦 𝒦' → Set M₂)
-      (tgtI tgtIBd : Section34EdgeArcIndex 𝒦 𝒦' → Set M₂),
-      Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX tgtXBd
+    ∃ (tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂)
+      (tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂)
+      (tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂),
+      ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX tgtXBd
         tgtI tgtIBd := by
   classical
   have hVb : tgtVBd = section34VertexBallImage srcBd f₁ :=
@@ -54,30 +54,30 @@ theorem exists_section34ResidualBalls
   have hf₁ := hdata.2.2.1.2.2.1
   obtain ⟨-, -, -, -, -, -, -, -, hP9, -⟩ := id hdisk
   choose Rf hR hDR hfr hint hRH hio using fun t => hdata.exists_residualBall hdisk t
-  have h7 : ∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅ :=
+  have h7 : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅ :=
     fun t w hw => hdata.residual_inter_vertexBallImage_eq_empty hdisk (hR t)
       (hfr t) (hint t) (hRH t) hw
-  have h9 : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      ¬ Section34Incident s.1 t.1 → Rf t ∩ tgtD s = ∅ := fun t s hs =>
+  have h9 : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      ¬ Incident s.1 t.1 → Rf t ∩ tgtD s = ∅ := fun t s hs =>
     hdata.residual_inter_faceDisk_eq_empty hdisk (hR t) (hfr t) (hint t) (h7 t) hs
   refine ⟨Rf, fun t => frontier (Rf t),
     fun x => Rf x.1.1 ∩ section34VertexBallImage src f₁ x.1.2,
-    fun x => (⋃ (a : Section34ArcIndex 𝒦 𝒦')
-      (_ : a.1.2 = x.1.2 ∧ Section34Incident a.1.1.1 x.1.1.1), tgtA a) ∪
-      ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
+    fun x => (⋃ (a : ArcIndex 𝒦 𝒦')
+      (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1), tgtA a) ∪
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
         Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2,
     fun i => Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2,
-    fun i => ⋃ (p : Section34MarkIndex 𝒦 𝒦')
-      (_ : p.1.2 = i.1.2 ∧ Section34Incident p.1.1.1 i.1.1.1), tgtP p, ?_⟩
-  unfold Section34ResidualPlus
+    fun i => ⋃ (p : MarkIndex 𝒦 𝒦')
+      (_ : p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1), tgtP p, ?_⟩
+  unfold ResidualPlus
   beta_reduce
   refine ⟨hR, fun x => ?_, fun i => ?_, fun x => rfl, h7, fun t s hs => ?_, h9,
     fun t t' htt => ?_, fun i => rfl, fun t e he => ?_, fun i => ?_, fun t => ?_,
     fun i => rfl, fun x => rfl, fun i p hpi hpI => ?_, hRH, fun w => ?_, fun e => ?_⟩
-  · have hU : (⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
+  · have hU : (⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
         Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2) =
-        ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
+        ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
           Rf x.1.1 ∩ section34SplitDiskImage src f₁ i.1.2 :=
       iUnion₂_congr fun i hi => by rw [hi.1]
     rw [hU]
@@ -103,11 +103,11 @@ theorem exists_section34ResidualBalls
       · obtain ⟨x, hxt, hzR, hzV⟩ := mem_iUnion₂.mp hz
         rw [hxt] at hzR
         refine ⟨subset_closure hzR, fun hzi => ?_⟩
-        have hxw : Section34Incident x.1.2.1 t.1 := by
+        have hxw : Incident x.1.2.1 t.1 := by
           rw [← hxt]
           exact x.2
         exact Set.disjoint_left.mp (hint t) hzi (mem_iUnion₂.mpr ⟨x.1.2, hxw, hzV⟩)
-  · by_cases hpt : Section34Incident p.1.1.1 i.1.1.1
+  · by_cases hpt : Incident p.1.1.1 i.1.1.1
     · exact subset_iUnion₂_of_subset p ⟨hpi, hpt⟩ subset_rfl
     · exfalso
       obtain ⟨z, hz⟩ := (hP9 p).nonempty

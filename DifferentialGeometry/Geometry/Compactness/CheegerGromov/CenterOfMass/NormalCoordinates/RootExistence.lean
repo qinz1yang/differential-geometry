@@ -435,7 +435,7 @@ theorem exists_source_invVelocity_root_near
       hinverse hinverseC (hinverseInfC.mono hVtarget)
       (hmap.mono fun k hk z hz i => hk z (subset_closure hz) i)
       (fun z hz _ => hpair (subset_closure hz))
-      (fun k z y hzy => Metric.ball_subset_ball (hchart k) (hsnd (subset_closure hzy)))
+      (fun k z y hzy => _root_.Metric.ball_subset_ball (hchart k) (hsnd (subset_closure hzy)))
   obtain ⟨Nmap, hNmap⟩ := Filter.eventually_atTop.mp hmap
   refine ⟨T.parameterDomain, T.rho, max N Nmap, F, Phi, T.isOpen_parameterDomain,
     T.K_subset_parameterDomain (mem_singleton a), T.isCompact_closure_parameterDomain,

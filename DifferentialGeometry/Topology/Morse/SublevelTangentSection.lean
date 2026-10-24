@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentSectionPullback
+import DifferentialGeometry.Geometry.Bundle.TangentSectionPullback
 import DifferentialGeometry.Topology.Morse.SublevelEuclidean
 
 namespace DifferentialGeometry.Topology.Morse

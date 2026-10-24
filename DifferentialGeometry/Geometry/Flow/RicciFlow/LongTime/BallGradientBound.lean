@@ -21,7 +21,7 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
-theorem scalar_le_four_mul_max_of_ball_gradient_CXSP (S : SolutionOn (I := I) (M := M) D)
+theorem scalar_le_four_mul_max_of_ball_gradient (S : SolutionOn (I := I) (M := M) D)
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : M}
     (hgrad : ∀ w ∈ riemannianBallOf (S.base.metric t) x (2 * r),
       qcan < S.scalar t w → ∀ v : TangentSpace I w,

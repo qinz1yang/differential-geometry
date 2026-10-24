@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDNotKEvP6SB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_P6SB
+theorem sliceBCBD_kernel_fresh_sep
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -130,7 +131,7 @@ theorem sliceBCBD_kernel_fresh_sep_P6SB
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -161,8 +162,8 @@ theorem sliceBCBD_kernel_fresh_sep_P6SB
     have h1 := hRlt n
     have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
-  have hceil := ObservedHistory.capCeiling_of_firstExit_P6SB hC20 hjt htj σ hσ y yG hyG R hRpos
+  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
+  have hceil := ObservedHistory.capCeiling_of_firstExit hC20 hjt htj σ hσ y yG hyG R hRpos
     hR1 hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X
     hT₀X recordsX hOldX hcanX haccX hDmX hprotC hdσ hwin recordsK hsepT
   have haccE : ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ε₀ := by
@@ -187,7 +188,7 @@ theorem sliceBCBD_kernel_fresh_sep_P6SB
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_P6SB (hεcone := hεcone) (hC20 := hC20)
+  exact ObservedHistory.sliceBCBD_kernel_fresh_theta_ev (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)
     (hnotK := hnotKev) (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (hσ := hσ) (y := y)

@@ -26,7 +26,7 @@ namespace SlimCentreOn
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-def cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
+def cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   let P := S.packet
   letI := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -40,8 +40,8 @@ def cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → �
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   P.cutoff
 
-theorem tsupport_cutoff_subset_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
-    tsupport S.cutoff_BCNT ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
+theorem tsupport_cutoff_subset (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
+    tsupport S.cutoff ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   intro x hx
   have hr := hρ j
   let P := S.packet
@@ -60,8 +60,8 @@ theorem tsupport_cutoff_subset_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ �
   change @dist X mX.toDist x j ≤ 91 / 100 * (10 ^ 6 * Δ) * ρ j
   linarith
 
-theorem contMDiff_cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.cutoff_BCNT := by
+theorem contMDiff_cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.cutoff := by
   let P := S.packet
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -74,8 +74,8 @@ theorem contMDiff_cutoff_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs 
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.contMDiff_cutoff
 
-theorem cutoff_mem_Icc_BCNT (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
-    S.cutoff_BCNT x ∈ Icc (0 : ℝ) 1 := by
+theorem cutoff_mem_Icc (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
+    S.cutoff x ∈ Icc (0 : ℝ) 1 := by
   let P := S.packet
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -95,32 +95,32 @@ namespace SlimFamilyOn
 variable {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {U₁ U₂ : Set X}
 
 open Classical in
-def cutoff_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : X → ℝ :=
-  if hj : j ∈ S.centres then (S.centre j hj).cutoff_BCNT else 0
+def cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : X → ℝ :=
+  if hj : j ∈ S.centres then (S.centre j hj).cutoff else 0
 
 theorem cutoff_BCNT_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {j : X}
-    (hj : j ∈ S.centres) : S.cutoff_BCNT j = (S.centre j hj).cutoff_BCNT := by
-  unfold cutoff_BCNT
+    (hj : j ∈ S.centres) : S.cutoff j = (S.centre j hj).cutoff := by
+  unfold cutoff
   rw [dite_eq_left hj]
 
-theorem tsupport_cutoff_subset_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
-    tsupport (S.cutoff_BCNT j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
+theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
+    tsupport (S.cutoff j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   by_cases hj : j ∈ S.centres
   · rw [S.cutoff_BCNT_of_mem hj]
-    exact (S.centre j hj).tsupport_cutoff_subset_BCNT
-  · have h0 : S.cutoff_BCNT j = 0 := by
-      unfold cutoff_BCNT
+    exact (S.centre j hj).tsupport_cutoff_subset
+  · have h0 : S.cutoff j = 0 := by
+      unfold cutoff
       rw [dite_eq_right hj]
     rw [h0, tsupport_zero]
     exact empty_subset _
 
-theorem contMDiff_cutoff_BCNT (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (S.cutoff_BCNT j) := by
+theorem contMDiff_cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (S.cutoff j) := by
   by_cases hj : j ∈ S.centres
   · rw [S.cutoff_BCNT_of_mem hj]
-    exact (S.centre j hj).contMDiff_cutoff_BCNT
-  · have h0 : S.cutoff_BCNT j = fun _ => 0 := by
-      unfold cutoff_BCNT
+    exact (S.centre j hj).contMDiff_cutoff
+  · have h0 : S.cutoff j = fun _ => 0 := by
+      unfold cutoff
       rw [dite_eq_right hj]
       rfl
     rw [h0]

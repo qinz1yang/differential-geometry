@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.Embedding.Open
 
 set_option autoImplicit false
 noncomputable section
@@ -26,39 +27,32 @@ theorem image_preimage_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val)) :
     H.backwardSurvivorTerminalFaceMap first i hle ''
-      (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) = K := by
-  apply image_preimage_eq_of_subset
-  intro x hx
-  exact (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr (htrace x hx)
+      (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) = K :=
+  (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).image_preimage
+    (fun x hx => (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr
+      (htrace x hx))
 
 theorem isCompact_preimage_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen) (hK : IsCompact K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val)) :
-    IsCompact (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) := by
-  rw [(H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isEmbedding.isCompact_iff]
-  rw [H.image_preimage_backwardSurvivorTerminalFaceMap first i hle K htrace]
-  exact hK
+    IsCompact (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) :=
+  ((H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isCompact_preimage_iff
+    (fun x hx => (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr
+      (htrace x hx))).mpr hK
 
 theorem isConnected_preimage_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen) (hK : IsConnected K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val)) :
-    IsConnected (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) := by
-  have he := H.image_preimage_backwardSurvivorTerminalFaceMap first i hle K htrace
-  refine ⟨?_, ?_⟩
-  · have hne : (H.backwardSurvivorTerminalFaceMap first i hle ''
-        (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K)).Nonempty := he.symm ▸ hK.nonempty
-    exact hne.of_image
-  · apply (_root_.Topology.IsInducing.isPreconnected_image
-      (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isInducing).mp
-    simpa only [he] using hK.isPreconnected
+    IsConnected (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) :=
+  ((H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isConnected_preimage_iff
+    (fun x hx => (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr
+      (htrace x hx))).mpr hK
 
 theorem preimage_interior_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen) :
     H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' interior K =
       interior (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) :=
-  IsOpenMap.preimage_interior_eq_interior_preimage
-    (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isOpenMap
-    (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).continuous K
+  (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).preimage_interior K
 
 def backwardSurvivorFootprintInterior
     (K : Set (H.event i).incoming.terminalRegularOpen) :

@@ -1,5 +1,19 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 
@@ -19,10 +33,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem lc88_cusp_taylor_req_BCUSP1
+theorem cusp_taylor_req
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -58,7 +72,7 @@ theorem lc88_cusp_taylor_req_BCUSP1
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∀ᶠ n in atTop,
         ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
-          (cuspTolerance_BCUSP1 (β 1) βd εN),
+          (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ ∃ ρ : (W n).Carrier → ℝ, (∀ p, 0 < ρ p) ∧
           (∀ (i : Fin P.cusp.count) (p : CuspHalfSpace), p ∈ cuspDomain → 2 ≤ p.2.val 0 →
             p.2.val 0 ≤ 98 → ∀ u : TangentSpace (W n).model ((P.cusp.collar i).toFun p),
@@ -84,7 +98,7 @@ theorem lc88_cusp_taylor_req_BCUSP1
               ((P.height i (c (x₀ + ℓ)) - a) / ρ ((P.cusp.collar i).toFun pa) -
                 (P.height i (c x₀) - a) / ρ ((P.cusp.collar i).toFun pa)) / ℓ| ≤
               ρ ((P.cusp.collar i).toFun pa) * ℓ := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := lc88_boundary_collapse_packet_req_BCUSP1 hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -108,12 +122,12 @@ theorem lc88_cusp_taylor_req_BCUSP1
   refine ⟨V, hTV, ?_⟩
   filter_upwards [hev] with n hn
   obtain ⟨P, hP, hratio, ρ, hρpos, -, -, -, -, hcert, -⟩ := hn
-  have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
+  have h1000 := cuspTolerance_le_thousandth (β 1) βd εN
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   refine ⟨P, hP, ρ, hρpos, fun i p hp h2 h98 u => ?_,
     fun H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc => ?_⟩
-  · have h := (P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98).2.1 u
-    have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
+  · have h := (P.cusp_norm_hessian hK1 h1000 i hp h2 h98).2.1 u
+    have hN := cuspTolerance_le_norm (β 1) βd εN
     have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
     refine h.trans (mul_le_mul_of_nonneg_right ?_ hg)
     linarith
@@ -124,7 +138,7 @@ theorem lc88_cusp_taylor_req_BCUSP1
             mul_le_mul_of_nonneg_left hℓH hR.le
         _ < H⁻¹ * H := mul_lt_mul_of_pos_right hRH hH
         _ = 1 := inv_mul_cancel₀ hH.ne'
-    exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith)
+    exact P.cusp_taylor hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith)
       (by linarith)
 
 end DifferentialGeometry.Geometry.Collapse

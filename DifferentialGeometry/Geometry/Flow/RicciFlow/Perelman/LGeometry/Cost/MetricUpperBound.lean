@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity

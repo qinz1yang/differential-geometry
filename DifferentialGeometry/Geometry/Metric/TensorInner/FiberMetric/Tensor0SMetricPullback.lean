@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
+import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 
 set_option autoImplicit false
 

@@ -40,27 +40,27 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 open Classical in
-def gafStageQ_BAUGP (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) :=
-  (blockRestrict (gafStageTags_BAUGP L Z st)).range
+def stageTarget (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
+  (blockRestrict (stageTags L Z st)).range
 
 open Classical in
-theorem gafStageQ_starProjection_BAUGP (st : Fin 3) :
-    (gafStageQ_BAUGP L Z st).starProjection = blockRestrict (gafStageTags_BAUGP L Z st) :=
-  blockRestrict_eq_starProjection_GAF3 _
+theorem stage_target_star_projection (st : Fin 3) :
+    (stageTarget L Z st).starProjection = blockRestrict (stageTags L Z st) :=
+  blockRestrict_eq_starProjection _
 
 open Classical in
-theorem gafStageQ_starProjection_globalMap_BAUGP (st : Fin 3) (p : X) :
-    (gafStageQ_BAUGP L Z st).starProjection (cgpGlobalMap_BAUGP L Z p) =
-      cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) p := by
+theorem stage_target_star_projection_global_map (st : Fin 3) (p : X) :
+    (stageTarget L Z st).starProjection (globalBlockMap L Z p) =
+      projectedGlobalMap L Z (stageTags L Z st) p := by
   exact congrArg
-    (fun f : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →L[ℝ]
-        BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) => f (cgpGlobalMap_BAUGP L Z p))
-    (gafStageQ_starProjection_BAUGP L Z st)
+    (fun f : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
+        BlockSpace (fun _ : BlockTag L Z => ℝ²) => f (globalBlockMap L Z p))
+    (stage_target_star_projection L Z st)
 
 variable {L Z} in
 open Classical in
-theorem mem_gafStageQ_iff_BAUGP {st : Fin 3} {v : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)} :
-    v ∈ gafStageQ_BAUGP L Z st ↔ blockRestrict (gafStageTags_BAUGP L Z st) v = v :=
-  mem_range_blockRestrict_iff_GAF3
+theorem mem_global_stage_target_iff {st : Fin 3} {v : BlockSpace (fun _ : BlockTag L Z => ℝ²)} :
+    v ∈ stageTarget L Z st ↔ blockRestrict (stageTags L Z st) v = v :=
+  mem_range_blockRestrict_iff
 
 end DifferentialGeometry.Geometry.Collapse

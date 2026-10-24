@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hsub86N_consts_S94 {A rbar C C2 ct T₀ B : ℝ} (hA1 : 1 ≤ A) (hrbar : 0 < rbar) (hCpos : 0 < C)
+theorem hsub86N_consts {A rbar C C2 ct T₀ B : ℝ} (hA1 : 1 ≤ A) (hrbar : 0 < rbar) (hCpos : 0 < C)
     (hC2 : 1 ≤ C2) (hct : 0 ≤ ct) (hT₀ : 0 < T₀) :
     ∃ A' Cb Q κ₀ K Λs τs τ₁ τ₂ C₁ T : ℝ,
       A' = A + rbar ^ 2 ∧ A < A' ∧ 1 ≤ A' ∧ Cb = ct + 1 ∧ 0 < Cb ∧ ct ≤ Cb ∧

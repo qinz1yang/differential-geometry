@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Seed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,15 +21,15 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem ricci_of_canonical_defect_CX6 (S : LatePointSequence_S13 F) (σ : ℕ → ℕ)
+theorem ricci_of_canonical_defect (S : LatePointSequence F) (σ : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     (x : L.M) (hdef : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
-      NormalizedRicciDefect_S13 (S.slices (σ n)) (Φ.map n x) < ε) :
+      NormalizedRicciDefect (S.slices (σ n)) (Φ.map n x) < ε) :
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor L.metric x v w = -(1 / 2 : ℝ) * L.metric.inner x v w := by
-  apply bilin_eq_of_quad_eq_O5 _ _ _ (ricciTensor_symm L.metric x) (L.metric.symm x)
+  apply bilin_eq_of_quad_eq _ _ _ (ricciTensor_symm L.metric x) (L.metric.symm x)
   intro v
   let a : ℕ → ℝ := fun n => ricciTensor (S.slices (σ n)).normalizedMetric (Φ.map n x)
     (mfderiv ThreeModel ThreeModel (Φ.map n) x v) (mfderiv ThreeModel ThreeModel (Φ.map n) x v)
@@ -47,9 +48,9 @@ theorem ricci_of_canonical_defect_CX6 (S : LatePointSequence_S13 F) (σ : ℕ �
   have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, |2 * a n + b n| ≤ ε * b n := by
     intro ε hε
     filter_upwards [hdef ε hε] with n hn
-    have hq := defect_quad_le_O5 (S.slices (σ n)).normalizedMetric (Φ.map n x)
+    have hq := defect_quad_le (S.slices (σ n)).normalizedMetric (Φ.map n x)
       (mfderiv ThreeModel ThreeModel (Φ.map n) x v)
-    have hD : sSup (defectSet_O5 (S.slices (σ n)).normalizedMetric (Φ.map n x)) < ε := hn
+    have hD : sSup (defectSet (S.slices (σ n)).normalizedMetric (Φ.map n x)) < ε := hn
     exact hq.trans (mul_le_mul_of_nonneg_right hD.le (metric_inner_self_nonneg _ _ _))
   have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + B| ≤ ε * B := by
     intro ε hε
@@ -67,41 +68,41 @@ theorem ricci_of_canonical_defect_CX6 (S : LatePointSequence_S13 F) (σ : ℕ �
   change A = -(1 / 2 : ℝ) * B
   linarith
 
-theorem canonical_limit_hyperbolic_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+theorem canonical_limit_hyperbolic {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v R : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v R)
-    (S : LatePointSequence_S13 F) (σ : ℕ → ℕ) (hσ : StrictMono σ)
+    (hneg : EventuallyNegativeScalar F)
+    (hLTF03 : ∀ (S : LatePointSequence F) (a v R : ℝ),
+      SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v R)
+    (S : LatePointSequence F) (σ : ℕ → ℕ) (hσ : StrictMono σ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
-    RicciEqualsMetricMultiple_S13 L.metric (-(1 / 2 : ℝ)) ∧
+    RicciEqualsMetricMultiple L.metric (-(1 / 2 : ℝ)) ∧
       hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)) := by
-  have hric : RicciEqualsMetricMultiple_S13 L.metric (-(1 / 2 : ℝ)) := by
+  have hric : RicciEqualsMetricMultiple L.metric (-(1 / 2 : ℝ)) := by
     intro x
-    apply ricci_of_canonical_defect_CX6 S σ L Φ C hcan x
-    obtain ⟨a, v, ha, hv, hseed⟩ := exists_seed_at_limit_point_S18 Φ C hcan x
+    apply ricci_of_canonical_defect S σ L Φ C hcan x
+    obtain ⟨a, v, ha, hv, hseed⟩ := exists_seed_at_limit_point Φ C hcan x
     obtain ⟨N, hN⟩ := eventually_atTop.mp hseed
-    let T : LatePointSequence_S13 F :=
+    let T : LatePointSequence F :=
       { slices := fun n => S.slices (σ (n + N))
         times_tendsto := (S.times_tendsto.comp hσ.tendsto_atTop).comp (tendsto_add_atTop_nat N)
         point := fun n => Φ.map (n + N) x }
-    have hs : ∀ n, HasNormalizedSeed_S13 (T.slices n) (T.point n) a v :=
+    have hs : ∀ n, HasNormalizedSeed (T.slices n) (T.point n) a v :=
       fun n => hN (n + N) (by omega)
     intro ε hε
     have hd := hLTF03 T a v 1 ha hv zero_lt_one hs ε hε
-    have hc : ∀ᶠ n in atTop, NormalizedRicciDefect_S13 (T.slices n) (T.point n) < ε :=
+    have hc : ∀ᶠ n in atTop, NormalizedRicciDefect (T.slices n) (T.point n) < ε :=
       hd.mono fun n hn => hn (T.point n) (by
         change riemannianEDistOf (T.slices n).normalizedMetric (T.point n) (T.point n) < ENNReal.ofReal 1
         rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr zero_lt_one)
     obtain ⟨m, hm⟩ := eventually_atTop.mp hc
     refine eventually_atTop.mpr ⟨m + N, fun n hn => ?_⟩
     have h := hm (n - N) (by omega)
-    change NormalizedRicciDefect_S13 (S.slices (σ (n - N + N))) (Φ.map (n - N + N) x) < ε at h
+    change NormalizedRicciDefect (S.slices (σ (n - N + N))) (Φ.map (n - N + N) x) < ε at h
     rwa [Nat.sub_add_cancel (by omega : N ≤ n)] at h
   refine ⟨hric, ?_⟩
-  convert ricciEq_constSec_O5 L.metric (-(1 / 2 : ℝ)) hric using 1
+  convert ricciEq_constSec L.metric (-(1 / 2 : ℝ)) hric using 1
   norm_num
 
 end DifferentialGeometry.RicciFlow.LongTime

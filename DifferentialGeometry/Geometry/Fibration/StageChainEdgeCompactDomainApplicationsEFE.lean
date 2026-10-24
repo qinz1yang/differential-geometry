@@ -47,49 +47,49 @@ theorem eventually_fdc02_edgeCompactDomain_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ 
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
         εr < 1 / 2 → e ≤ 1 / 1000 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ)
-          (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw
+          (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
             cadj),
         c 2 < 1 / 100000 →
         100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
           1 / 1000000 → 0 ≤ ε → ε < 1 → b * (1000 * Δ) ≤ 1 → 0 < γc → γc ≤ 1 / 100 →
         βc ≤ 1 / 100000 →
         ∀ A : SmoothStageBasesOn74 C.toChain,
-        ∀ K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-          D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35 →
-          C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) →
+        ∀ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
+          D₃.carrier = K₃.carrier ∩ C.slimC3 →
+          C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) →
           Disjoint (K₃.carrier \
-              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-            C.slimFacePoints_ZSP35 →
+              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+            C.slimFacePoints →
           D₃.carrier ⊆ closure (Subtype.val '' interior
-            (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)) →
+            (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)) →
           D₃.carrier \ Subtype.val '' interior
-              (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+              (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
             ((K₃.carrier \ Subtype.val '' interior
-                  (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-                Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-              (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-                C.slimFacePoints_ZSP35) →
+                  (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+                Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+              (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+                C.slimFacePoints) →
           let _ := A.edgeChartedSpace1
-          IsCompact (C.edgeProj_EFE '' {x : C.edgeSource_EFE |
-              (x : Y i) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧ C.edgeHeight_EFE x ≤ 4 * Δ}) ∧
-            C.toGaf02ChainE.cutM2_R74 K₃.carrier ∩
-                Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ} =
-              Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈ C.edgeProj_EFE ''
-                {x : C.edgeSource_EFE | (x : Y i) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧
-                  C.edgeHeight_EFE x ≤ 4 * Δ} ∧ C.edgeHeight_EFE x ≤ 4 * Δ} ∧
-            ∀ c₀ ∈ frontier (C.edgeProj_EFE '' {x : C.edgeSource_EFE |
-                (x : Y i) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧
-                  C.edgeHeight_EFE x ≤ 4 * Δ}),
-              ∃ U : TopologicalSpace.Opens C.edgeBaseOpens_EFE, c₀ ∈ U ∧
-                ∃ φ : C.edgeBaseOpens_EFE → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c₀ = 0 ∧
+          IsCompact (C.edgeProj '' {x : C.edgeSource |
+              (x : Y i) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧ C.edgeHeight x ≤ 4 * Δ}) ∧
+            C.toGaf02ChainE.cutM2 K₃.carrier ∩
+                Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ} =
+              Subtype.val '' {x : C.edgeSource | C.edgeProj x ∈ C.edgeProj ''
+                {x : C.edgeSource | (x : Y i) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧
+                  C.edgeHeight x ≤ 4 * Δ} ∧ C.edgeHeight x ≤ 4 * Δ} ∧
+            ∀ c₀ ∈ frontier (C.edgeProj '' {x : C.edgeSource |
+                (x : Y i) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧
+                  C.edgeHeight x ≤ 4 * Δ}),
+              ∃ U : TopologicalSpace.Opens C.edgeBaseOpens, c₀ ∈ U ∧
+                ∃ φ : C.edgeBaseOpens → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c₀ = 0 ∧
                   mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c₀ ≠ 0 ∧
-                  C.edgeProj_EFE '' {x : C.edgeSource_EFE |
-                    (x : Y i) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧
-                      C.edgeHeight_EFE x ≤ 4 * Δ} ∩ U = {c | c ∈ U ∧ 0 ≤ φ c} := by
+                  C.edgeProj '' {x : C.edgeSource |
+                    (x : Y i) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧
+                      C.edgeHeight x ≤ 4 * Δ} ∩ U = {c | c ∈ U ∧ 0 ≤ φ c} := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
@@ -98,23 +98,23 @@ theorem eventually_fdc02_edgeCompactDomain_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ 
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw cadj C hc hϑ hε0 hε hb' hγc hγc1 hβc1
     A K₃ D₃ hD hKs hKF hDreg hdD
   have hΔ2 : 2 ≤ Δ := by linarith
-  have hSeq : C.slimPiece_ZSP35 K₃.carrier =
-      (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' K₃.carrier :=
-    (C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg).2.1
-  have hS' : ∀ q ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier, ∀ k (hk : k ∈ P.slim.centres),
+  have hSeq : C.slimPiece K₃.carrier =
+      (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' K₃.carrier :=
+    (C.slim_piece_facts hεr K₃ D₃ hD hKs hKF hDreg).2.1
+  have hS' : ∀ q ∈ C.toGaf02ChainE.cutM2 K₃.carrier, ∀ k (hk : k ∈ P.slim.centres),
       dist q k < 9 * Δ * ρY k → 10 * Δ ≤ |(P.slim.centre k hk).coord q| := fun q hq k hk hd =>
-    C.toGaf02ChainE.slim_far_of_relint_EFC (fun w hw => hKs (Or.inl hw))
-      (M₁ := (interior C.zeroUnion_ZSP35)ᶜ)
+    C.toGaf02ChainE.slim_far_of_relint (fun w hw => hKs (Or.inl hw))
+      (M₁ := (interior C.zeroUnion)ᶜ)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) hq hk hd
   have hM := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw C.toGaf02ChainE
-    C.zeroUnion_ZSP35 (C.slimPiece_ZSP35 K₃.carrier) (interior C.zeroUnion_ZSP35)ᶜ
-    (C.toGaf02ChainE.cutM2_R74 K₃.carrier) rfl rfl rfl hS'
-  have hcpt : IsCompact (C.toGaf02ChainE.cutM2_R74 K₃.carrier ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}) := by
-    rw [C.toGaf02ChainE.edgePiece_eq_EFE hΔ2, hM.1]
+    C.zeroUnion (C.slimPiece K₃.carrier) (interior C.zeroUnion)ᶜ
+    (C.toGaf02ChainE.cutM2 K₃.carrier) rfl rfl rfl hS'
+  have hcpt : IsCompact (C.toGaf02ChainE.cutM2 K₃.carrier ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}) := by
+    rw [C.toGaf02ChainE.edgePiece_eq hΔ2, hM.1]
     exact hM.2.1
-  exact C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε (hμ) (hτ) (hσc.trans (by norm_num)) hb' hγc
+  exact C.edgeCompactDomain A hεr hΔ2 hc hϑ hε0 hε (hμ) (hτ) (hσc.trans (by norm_num)) hb' hγc
     hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt
 
 end DifferentialGeometry.Geometry.Collapse

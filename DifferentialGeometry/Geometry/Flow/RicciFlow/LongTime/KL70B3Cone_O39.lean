@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cone_end_of_ray_necks_O39
+theorem cone_end_of_ray_necks
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (gL : SmoothRiemannianMetric I3 M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf gL x y)

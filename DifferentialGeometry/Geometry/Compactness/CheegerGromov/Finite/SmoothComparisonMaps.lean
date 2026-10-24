@@ -74,7 +74,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     intro C hC
     obtain ⟨R, hR⟩ := hC.isBounded.subset_closedBall q
     filter_upwards [hρ ⌈R⌉₊] with i hi
-    exact hR.trans (closedBall_subset_closedBall ((Nat.le_ceil R).trans (by exact_mod_cast hi)))
+    exact hR.trans (_root_.Metric.closedBall_subset_closedBall ((Nat.le_ceil R).trans (by exact_mod_cast hi)))
   have hpack := fun i =>
     Topology.Manifold.SmoothApproximation.exists_smooth_partialDiffeomorph_seq_near_isCompact
       (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hK (j i) (isCompact_closedBall q (ρ i : ℝ)) (hρsrc i)
@@ -116,7 +116,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     have hL : IsCompact (closedBall c (2 * δ)) := isCompact_closedBall _ _
     have hLO : closedBall c (2 * δ) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target ∩
         (extChartAt 𝓘(ℝ, E) (xs a)).symm ⁻¹' O i := fun y hy =>
-      ⟨hadm.1 (closedBall_subset_closedBall (by linarith only [hδ]) hy), hadm.2 hy⟩
+      ⟨hadm.1 (_root_.Metric.closedBall_subset_closedBall (by linarith only [hδ]) hy), hadm.2 hy⟩
     obtain ⟨hcap, hcv⟩ :=
       Topology.Manifold.SmoothApproximation.eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp
         le_rfl (j i) (hO i) (subset_closure.trans (hOj i)) (fun n => (hsm i n).of_le hKle)
@@ -217,7 +217,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     have hcomp2 : IsCompact (ψ.symm '' closedBall c (2 * δ)) :=
       (isCompact_closedBall c (2 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono
-          ((closedBall_subset_closedBall (by linarith only [hδpos])).trans hval))
+          ((_root_.Metric.closedBall_subset_closedBall (by linarith only [hδpos])).trans hval))
     have hcomp3 : IsCompact (ψ.symm '' closedBall c (3 * δ)) :=
       (isCompact_closedBall c (3 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono hval)
@@ -232,8 +232,8 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       refine ⟨hadm, h hadm, lt_of_le_of_lt ?_ hi1⟩
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hii1 1)
     let A : ℕ → E → E := fun i y => ψ ((j i).symm (hs i (nn i) (ψ.symm y)))
-    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (ball_subset_ball (by linarith only [hδpos]))
-    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := ball_subset_ball (by linarith only [hδpos])
+    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (_root_.Metric.ball_subset_ball (by linarith only [hδpos]))
+    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := _root_.Metric.ball_subset_ball (by linarith only [hδpos])
     have hf : ∀ᶠ i in atTop, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) (K - 1 + 1 : ℕ)
         ((j i : N → X i) ∘ ψ.symm) (ball c (3 * δ)) := by
       filter_upwards [hexh _ hcomp3] with i hi
@@ -260,7 +260,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
             (ball c (2 * δ)) :=
           ((hsm i (nn i)).of_le hKle).comp ((contMDiffOn_extChartAt_symm (xs a)).mono
             (ball_subset_closedBall.trans
-              ((closedBall_subset_closedBall (by linarith only [hδpos])).trans hval)))
+              ((_root_.Metric.closedBall_subset_closedBall (by linarith only [hδpos])).trans hval)))
             fun y hy => hadm.2 (ball_subset_closedBall hy)
         have h2 : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K
             (fun y => (j i).symm (hs i (nn i) (ψ.symm y))) (ball c (2 * δ)) :=

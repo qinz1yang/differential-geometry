@@ -3,7 +3,7 @@ import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 import DifferentialGeometry.Topology.Collar.Attachment
 import DifferentialGeometry.Topology.Covering.SmoothLift

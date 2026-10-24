@@ -16,7 +16,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-theorem sep_closing_C11SP {C s r Dx X h₀ dinv : ℝ} (hC : 0 < C) (hs : 0 < s) (hr : 0 < r)
+theorem sep_closing {C s r Dx X h₀ dinv : ℝ} (hC : 0 < C) (hs : 0 < s) (hr : 0 < r)
     (hM3 : 3 / 5 ≤ C * (s ^ 2 * r ^ 2)) (hX : 0 ≤ X) (hXD : X < Dx)
     (hd : 8 * Real.sqrt (5 * C) * Dx ≤ dinv) (hd4 : 4 ≤ dinv) (hh₀ : h₀ ≤ 1 + dinv / 4) :
     Real.sqrt (3 / 2) / s * X < (dinv - h₀) * r / Real.sqrt 2 := by
@@ -55,7 +55,7 @@ theorem sep_closing_C11SP {C s r Dx X h₀ dinv : ℝ} (hC : 0 < C) (hs : 0 < s)
     div_pos (by linarith) (mul_pos h2 hs)
   linarith
 
-theorem sep_of_records_C11SP :
+theorem sep_of_records :
     ∃ C : ℝ, 0 < C ∧
     ∀ {H : ObservedHistory.{u}} {p : CutoffParameters}
       (records : ∀ i, GeometricCutoffRecord H i p),
@@ -76,7 +76,7 @@ theorem sep_of_records_C11SP :
           StandardCap.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ StandardCap.transitionEnd + 10 →
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
-  obtain ⟨C, hC, hM3⟩ := exists_scale_match_C11SP.{u}
+  obtain ⟨C, hC, hM3⟩ := exists_scale_match.{u}
   refine ⟨C, hC, ?_⟩
   intro H p records hcan hε hm B Q θ Dx hQ hθ hBθ e₁ e₂ hl y A b x hanchor hxD hDx hT2 hδ
     y₂ hcross b₂ z₂ _ _ hscale heq
@@ -100,7 +100,7 @@ theorem sep_of_records_C11SP :
     rw [le_inv_comm₀ (by positivity) hδpos]
     rw [inv_eq_one_div, le_div_iff₀ (by positivity)]
     linarith
-  have hhalf := G₂.time_sub_le_half_nominalRadius_sq_C11SP (j := e₁) b₂ hQ hθ hBθ hscale hRc hT2
+  have hhalf := G₂.time_sub_le_half_nominalRadius_sq (j := e₁) b₂ hQ hθ hBθ hscale hRc hT2
   have hr : 0 < G₂.nominalRadius ⟨α⟩ := G₂.nominal_pos ⟨α⟩
   have hT : H.time e₂.succ - (G₂.nominalRadius ⟨α⟩) ^ 2 < H.time e₁.succ := by
     nlinarith [pow_pos hr 2]
@@ -111,7 +111,7 @@ theorem sep_of_records_C11SP :
     rw [norm_zero]
     linarith [p.modelRadius_pos]
   obtain ⟨hji, hn, w, hw, hpx, hne⟩ :=
-    G₁.sep_static_C11SP hl G₂ A b x hanchor hx0 hcross b₂ z₂ heq hT
+    G₁.sep_static hl G₂ A b x hanchor hx0 hcross b₂ z₂ heq hT
   have h4 : ((G₂.static b₂).delta)⁻¹ ≤ δ₂⁻¹ / 4 := by
     have h4' : ((G₂.static b₂).delta)⁻¹ ≤ (4 * δ₂)⁻¹ := by
       rw [G₂.recenter_delta b₂]
@@ -124,12 +124,12 @@ theorem sep_of_records_C11SP :
   have hh₀L : 1 + ((G₂.static b₂).delta)⁻¹ < δ₂⁻¹ := by linarith
   have hxR : ‖x.val‖ < p.modelRadius := hxD.trans_le hDx
   have hscale3 := hM3 G₁ G₂ b α (hcan e₁ b) hε hm hδ40 hji hlt hhalf hn w hwδ x hxR hpx
-  have hM4 := (G₁.static b).window_tip_dist_le_C11SP (hcan e₁ b) hε x hxR hx0
+  have hM4 := (G₁.static b).window_tip_dist_le (hcan e₁ b) hε x hxR hx0
   have hq1 : 0 < (G₁.static b).neck.scale := (G₁.static b).neck.scale_pos
   have hs : 0 < Real.sqrt (G₁.static b).neck.scale := Real.sqrt_pos.mpr hq1
   have hs2 : Real.sqrt (G₁.static b).neck.scale ^ 2 = (G₁.static b).neck.scale :=
     Real.sq_sqrt hq1.le
-  have hclose := sep_closing_C11SP (C := C) (s := Real.sqrt (G₁.static b).neck.scale)
+  have hclose := sep_closing (C := C) (s := Real.sqrt (G₁.static b).neck.scale)
     (r := G₂.nominalRadius ⟨α⟩) (Dx := Dx) (X := ‖x.val‖) (h₀ := 1 + ((G₂.static b₂).delta)⁻¹)
     (dinv := δ₂⁻¹) hC hs hr (by rw [hs2]; exact hscale3) (norm_nonneg _) hxD (by linarith)
     (by linarith) (by linarith)
@@ -145,7 +145,7 @@ theorem sep_of_records_C11SP :
       have h0 : 0 ≤ Real.sqrt (3 / 2) / Real.sqrt (G₁.static b).neck.scale * ‖x.val‖ := by
         positivity
       linarith)).mpr hclose)
-  obtain ⟨w', hw'⟩ := G₂.mem_backwardNeck_range_of_dist_lt_C11SP α hδ40 hji hlt hhalf hn w hw
+  obtain ⟨w', hw'⟩ := G₂.mem_backwardNeck_range_of_dist_lt α hδ40 hji hlt hhalf hn w hw
     hh₀L hdist
   exact hne w' hw'
 

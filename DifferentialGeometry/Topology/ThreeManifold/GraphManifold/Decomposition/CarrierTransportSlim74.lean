@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
@@ -36,9 +36,9 @@ def slimEndOfMap74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Car
     (x : SlimEnd (fun j => (model j).mapCarrier74 e)) : SlimEnd model :=
   ⟨x.1, (slimModelIsInterval_mapCarrier74 e (m := model x.1.1)).mp x.2⟩
 
-def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) :
-    SlimPiecesV2 W₁ (Z.mapCarrier74 e) (C.mapCarrier74 e) where
+def SlimPieces.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
+    SlimPieces W₁ (Z.mapCarrier74 e) (C.mapCarrier74 e) where
   count := S.count
   piece j := (S.piece j).mapCarrier74 e
   model j := (S.model j).mapCarrier74 e
@@ -58,7 +58,7 @@ def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
   endFn x := S.endFn ⟨slimEndOfMap74 e S.model x.1, x.2⟩ ∘ e.symm
   endNear x := e.imageOpens74 (S.endNear ⟨slimEndOfMap74 e S.model x.1, x.2⟩)
   endNear_interior x := by
-    rw [← image_interior_carrier_R74 e]
+    rw [← image_interior_carrier e]
     exact image_mono (S.endNear_interior _)
   endFn_smooth x := (S.endFn_smooth _).comp e.symm.contMDiff.contMDiffOn fun y hy => by
     obtain ⟨z, hz, rfl⟩ := hy
@@ -81,7 +81,7 @@ def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
       exact S.endFn_regular _ z hz hz0
   endFn_level x := by
     have h := S.endFn_level ⟨slimEndOfMap74 e S.model x.1, x.2⟩
-    have hA := (image_setOf_R74 e (S.endNear ⟨slimEndOfMap74 e S.model x.1, x.2⟩)
+    have hA := (image_setOf e (S.endNear ⟨slimEndOfMap74 e S.model x.1, x.2⟩)
       (S.endFn ⟨slimEndOfMap74 e S.model x.1, x.2⟩) (fun r => r = 0)).trans
       (congrArg (fun s => e '' s) h.symm)
     refine Eq.trans ?_ hA.symm
@@ -89,7 +89,7 @@ def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     exact image_comp e _ _
   endFn_eq x := by
     have h := S.endFn_eq ⟨slimEndOfMap74 e S.model x.1, x.2⟩
-    have hA := (image_setOf_R74 e (S.endNear ⟨slimEndOfMap74 e S.model x.1, x.2⟩)
+    have hA := (image_setOf e (S.endNear ⟨slimEndOfMap74 e S.model x.1, x.2⟩)
       (S.endFn ⟨slimEndOfMap74 e S.model x.1, x.2⟩) (fun r => r ≤ 0)).trans
       (congrArg (fun s => e '' s) h.symm)
     refine Eq.trans ?_ hA.symm
@@ -98,10 +98,10 @@ def SlimPiecesV2.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     rw [range_comp, image_inter (f := (e : W₀.Carrier → W₁.Carrier)) e.injective]
     rfl
 
-theorem SlimPiecesV2.mapCarrier74_union (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) :
+theorem SlimPieces.mapCarrier74_union (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) :
     (S.mapCarrier74 e).union = e '' S.union := by
-  rw [SlimPiecesV2.union, SlimPiecesV2.union, image_iUnion]
+  rw [SlimPieces.union, SlimPieces.union, image_iUnion]
   exact iUnion_congr fun j => PieceEmbedding.range_mapCarrier74 e (S.piece j)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

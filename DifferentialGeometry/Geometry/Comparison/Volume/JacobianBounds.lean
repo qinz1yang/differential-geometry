@@ -605,7 +605,7 @@ lemma density_le_gronwall_of_scaled_radius
       hinit hmodel hxrad)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_dens_le_rm04_at
+theorem exists_normalChartDensity_le_of_curvature_bound_at
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -690,7 +690,7 @@ theorem exists_dens_le_rm04
       normalChartDensity (I := I) g p x ≤
         Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
           (B * B) ^ Module.finrank ℝ E) := by
-  obtain ⟨r, hr, h⟩ := exists_dens_le_rm04_at (I := I) g p
+  obtain ⟨r, hr, h⟩ := exists_normalChartDensity_le_of_curvature_bound_at (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b A B hBnn ha hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hinit hmodel
@@ -786,7 +786,7 @@ lemma normalDensity_ge_of_dir_bound
       exact h)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_dens_ge_rm04_at
+theorem exists_normalChartDensity_ge_of_curvature_bound_at
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -879,7 +879,7 @@ theorem exists_dens_ge_rm04
                 (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
                   (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
-  obtain ⟨r, hr, h⟩ := exists_dens_ge_rm04_at (I := I) g p
+  obtain ⟨r, hr, h⟩ := exists_normalChartDensity_ge_of_curvature_bound_at (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b B ha hB hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hmodel
@@ -887,7 +887,7 @@ theorem exists_dens_ge_rm04
     (fun _ _ => hγ.contMDiffAt) hcard F hpar hON hFdiff hmodel
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_dens_two_rm04_at
+theorem exists_normalChartDensity_bounds_of_curvature_bound_at
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -935,8 +935,8 @@ theorem exists_dens_two_rm04_at
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E) := by
-  obtain ⟨rle, hrle, hle⟩ := exists_dens_le_rm04_at (I := I) g p
-  obtain ⟨rge, hrge, hge⟩ := exists_dens_ge_rm04_at (I := I) g p
+  obtain ⟨rle, hrle, hle⟩ := exists_normalChartDensity_le_of_curvature_bound_at (I := I) g p
+  obtain ⟨rge, hrge, hge⟩ := exists_normalChartDensity_ge_of_curvature_bound_at (I := I) g p
   refine ⟨min rle rge, lt_min hrle hrge, ?_⟩
   intro x hx a K R Vb b A B hBnn ha hK hVb hb0 hb1 h1b hsmallBasis hsmallDir
     hlaunch hKbound hRm hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff
@@ -966,7 +966,7 @@ theorem exists_dens_two_rm04_at
   exact ⟨hlower, hupper⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_dens_pair_rm04_at
+theorem exists_normalChartDensity_pair_bounds_of_curvature_bound_at
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -1015,8 +1015,8 @@ theorem exists_dens_pair_rm04_at
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (Bhi * Bhi) ^ Module.finrank ℝ E) := by
-  obtain ⟨rle, hrle, hle⟩ := exists_dens_le_rm04_at (I := I) g p
-  obtain ⟨rge, hrge, hge⟩ := exists_dens_ge_rm04_at (I := I) g p
+  obtain ⟨rle, hrle, hle⟩ := exists_normalChartDensity_le_of_curvature_bound_at (I := I) g p
+  obtain ⟨rge, hrge, hge⟩ := exists_normalChartDensity_ge_of_curvature_bound_at (I := I) g p
   refine ⟨min rle rge, lt_min hrle hrge, ?_⟩
   intro x hx a K R Vb b A Blo Bhi hBlo hBhi ha hK hVb hb0 hb1 h1b
     hsmallBasis hsmallDir hlaunch hKbound hRm hxsrc hxrad hγ ι _ _ _ hcard F
@@ -1093,7 +1093,7 @@ theorem exists_dens_two_rm04
         normalChartDensity (I := I) g p x ≤
           Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
             (B * B) ^ Module.finrank ℝ E) := by
-  obtain ⟨r, hr, h⟩ := exists_dens_two_rm04_at (I := I) g p
+  obtain ⟨r, hr, h⟩ := exists_normalChartDensity_bounds_of_curvature_bound_at (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b A B hBnn ha hK hVb hb0 hb1 h1b hsmallBasis hsmallDir
     hlaunch hKbound hRm hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff

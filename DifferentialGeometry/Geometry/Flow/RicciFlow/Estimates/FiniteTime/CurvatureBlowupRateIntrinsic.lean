@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -174,7 +175,7 @@ theorem curvatureNormSq_eq_nablaKRm04NormSqIntrinsic
     curvatureNormSq (I := I) S Rm04 t x =
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x := by
   have heq : Rm04 t x = S.base.rm04 t x :=
-    rm04_eq_of_realizes (I := I) (S.family.metric t) (S.family.connection t)
+    eq_of_realizes (I := I) (S.family.metric t) (S.family.connection t)
       (hRm ⟨t, ht⟩) (rm04Realizes_metric (I := I) S ⟨t, ht⟩) x
   change Tensor0SBundle.normSq0S (I := I) (S.family.metric t) x 4 (Rm04 t x) = _
   rw [heq]

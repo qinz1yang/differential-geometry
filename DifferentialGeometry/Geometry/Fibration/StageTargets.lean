@@ -21,40 +21,40 @@ section Generic
 variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
   [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
 
-theorem blockRestrict_idem_GAF3 (s : Finset κ) :
+theorem blockRestrict_idem (s : Finset κ) :
     (blockRestrict (V := V) s).comp (blockRestrict s) = blockRestrict s := by
   rw [blockRestrict_comp, Finset.inter_self]
 
-theorem inner_blockRestrict_GAF3 [Fintype κ] (s : Finset κ) (x y : BlockSpace V) :
+theorem inner_blockRestrict [Fintype κ] (s : Finset κ) (x y : BlockSpace V) :
     ⟪blockRestrict s x, y⟫_ℝ = ⟪x, blockRestrict s y⟫_ℝ := by
   rw [PiLp.inner_apply, PiLp.inner_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [blockRestrict_apply, blockRestrict_apply]
   split_ifs <;> simp
 
-theorem mem_range_blockRestrict_iff_GAF3 {s : Finset κ} {v : BlockSpace V} :
+theorem mem_range_blockRestrict_iff {s : Finset κ} {v : BlockSpace V} :
     v ∈ (blockRestrict (V := V) s).range ↔ blockRestrict s v = v := by
   constructor
   · rintro ⟨w, rfl⟩
     change (blockRestrict s).comp (blockRestrict s) w = blockRestrict s w
-    rw [blockRestrict_idem_GAF3]
+    rw [blockRestrict_idem]
   · intro h
     exact ⟨v, h⟩
 
 variable [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)]
 
-theorem blockRestrict_eq_starProjection_GAF3 (s : Finset κ) :
+theorem blockRestrict_eq_starProjection (s : Finset κ) :
     ((blockRestrict (V := V) s).range).starProjection = blockRestrict s := by
   have hP : IsStarProjection (blockRestrict (V := V) s) := by
-    refine ⟨blockRestrict_idem_GAF3 s, ?_⟩
+    refine ⟨blockRestrict_idem s, ?_⟩
     refine ContinuousLinearMap.isSelfAdjoint_iff'.mpr ?_
     exact ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr
-      fun x y => inner_blockRestrict_GAF3 s x y).symm
+      fun x y => inner_blockRestrict s x y).symm
   obtain ⟨_, h⟩ := isStarProjection_iff_eq_starProjection_range.mp hP
   exact h.symm
 
 omit [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)] in
-theorem range_fderiv_le_range_blockRestrict_GAF3 [Finite κ] {E : Type*} [NormedAddCommGroup E]
+theorem range_fderiv_le_range_blockRestrict [Finite κ] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (s : Finset κ) (f : E → BlockSpace V)
     (hf : ∀ u, blockRestrict s (f u) = f u) (a : E) :
     (fderiv ℝ f a).range ≤ (blockRestrict (V := V) s).range := by
@@ -92,7 +92,7 @@ def gafStageQ (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => �
 open Classical in
 theorem gafStageQ_starProjection (st : Fin 3) :
     (gafStageQ L Z st).starProjection = blockRestrict (gafStageTags L Z st) :=
-  blockRestrict_eq_starProjection_GAF3 _
+  blockRestrict_eq_starProjection _
 
 open Classical in
 theorem gafStageQ_starProjection_globalMap (st : Fin 3) (p : X) :
@@ -105,7 +105,7 @@ variable {L Z} in
 open Classical in
 theorem mem_gafStageQ_iff {st : Fin 3} {v : BlockSpace (fun _ : CGPTag L Z => ℝ²)} :
     v ∈ gafStageQ L Z st ↔ blockRestrict (gafStageTags L Z st) v = v :=
-  mem_range_blockRestrict_iff_GAF3
+  mem_range_blockRestrict_iff
 
 theorem gafCloudEnlarged_subset_gafStageQ (st : Fin 3) :
     gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) := by

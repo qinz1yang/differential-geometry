@@ -130,7 +130,7 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
   obtain ⟨r₁, hr₁, hr₁d⟩ := Metric.continuousWithinAt_iff.mp hf' ε' hε'pos
   set r' : ℝ := min r₀ r₁ with hr'
   have hr'pos : 0 < r' := lt_min hr₀ hr₁
-  have hballO : ball x₀ r' ⊆ O := (ball_subset_ball (min_le_left _ _)).trans hr₀O
+  have hballO : ball x₀ r' ⊆ O := (_root_.Metric.ball_subset_ball (min_le_left _ _)).trans hr₀O
   have hmv : ∀ x ∈ S ∩ ball x₀ r', ∀ y ∈ S ∩ ball x₀ r',
       ‖f y - f x - (A : E →L[ℝ] F) (y - x)‖ ≤ ε' * ‖y - x‖ := by
     intro x hx y hy
@@ -221,7 +221,7 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
   filter_upwards [ball_mem_nhds (f x₀) hκ] with y hyb hcone
   obtain ⟨x, hx, hGx⟩ := hsurj (ball_subset_closedBall hyb)
   have hxr : x ∈ ball x₀ r := hsub hx
-  have hxO : x ∈ O := hballO (ball_subset_ball hrr' hxr)
+  have hxO : x ∈ O := hballO (_root_.Metric.ball_subset_ball hrr' hxr)
   have hx₀r : x₀ ∈ ball x₀ r := mem_ball_self hrpos
   have hd : ‖(y - f x₀) - (A : E →L[ℝ] F) (x - x₀)‖ ≤ c * ‖x - x₀‖ := by
     have h := happrox x hxr x₀ hx₀r
@@ -488,10 +488,10 @@ end Manifold
 
 section Pieces
 
-local instance diskChartsG1_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsG1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothG1_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothG1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}}
@@ -546,20 +546,17 @@ theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
   rw [inter_univ, inter_univ, range_modelWithCornersEuclideanHalfSpace]
   rfl
 
-
 theorem extChartAt_handle_apply (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     extChartAt ((𝓡∂ 2).prod (𝓡∂ 1)) p p =
       (extChartAt (𝓡∂ 2) p.1 p.1, extChartAt (𝓡∂ 1) p.2 p.2) := by
   rw [extChartAt_prod]
   rfl
 
-
-
 theorem isBoundaryPoint_iccEnd (b : Bool) : (𝓡∂ 1).IsBoundaryPoint (iccEnd b) := by
   cases b
-  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_false_eq_bot_EIM]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_false_eq_bot]
     exact Icc_isBoundaryPoint_bot
-  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_true_eq_top_EIM]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_true_eq_top]
     exact Icc_isBoundaryPoint_top
 
 theorem handle_isBoundaryPoint_iff {p : ClosedCell 2 × Icc (0 : ℝ) 1} :
@@ -568,7 +565,7 @@ theorem handle_isBoundaryPoint_iff {p : ClosedCell 2 × Icc (0 : ℝ) 1} :
   have h := Set.ext_iff.mp (ModelWithCorners.boundary_prod (I := 𝓡∂ 2) (J := 𝓡∂ 1)
     (M := ClosedCell 2) (N := Icc (0 : ℝ) 1)) p
   change ((𝓡∂ 2).prod (𝓡∂ 1)).IsBoundaryPoint p ↔ _ at h
-  rw [h, boundary_Icc, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_false_eq_bot_EIM, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_true_eq_top_EIM]
+  rw [h, boundary_Icc, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_false_eq_bot, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_true_eq_top]
   simp only [Set.prod, mem_union, mem_ofPred_eq, mem_univ, true_and, and_true, mem_insert_iff,
     mem_singleton_iff]
   change (p.2 = ⊥ ∨ p.2 = ⊤) ∨ p.1 ∈ diskRim ↔ _

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

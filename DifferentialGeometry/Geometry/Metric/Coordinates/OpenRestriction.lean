@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 

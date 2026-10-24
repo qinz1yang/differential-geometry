@@ -21,8 +21,7 @@ theorem CompactCarrier.exists_smooth_scalar_approx (W : CompactCarrier.{u})
       ∃ L < L₀ + ε, ∀ x y,
         ENNReal.ofReal |F x - F y| ≤ ENNReal.ofReal L * riemannianEDistOf g x y := by
   rcases lt_or_ge L₀ 0 with hL | hL
-  ·
-    have hconst : ∀ x y, f x = f y := by
+  · have hconst : ∀ x y, f x = f y := by
       intro x y
       have h := hf x y
       rw [ENNReal.ofReal_of_nonpos hL.le, zero_mul, nonpos_iff_eq_zero,

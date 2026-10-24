@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedSecondLevel_P6Lm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceBoundedThreshold_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -36,7 +38,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
+theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_of_local_ball
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -145,7 +147,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
             (Fin.le_last first) y.val) := by
     intro R' ε' B' hR' hε' hB'
     by_cases hlt : R' + ε' < R
-    · exact RetainedCoreHistory.traced_buffer_of_chain_traces_P6L H time A x hQ U Rad hU hθ D hD
+    · exact Topology.RetainedCoreHistory.traced_buffer_of_chain_traces_on_region H time A x hQ U Rad hU hθ D hD
         htime htrace R' ε' B' hR' hε' (by linarith only [hlt, hRRad]) hB'
     · exfalso
       apply hB
@@ -153,7 +155,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
       rw [div_le_iff₀ (zero_lt_one.trans_le (hQ i))]
       exact hi y (hy.trans_le (ENNReal.ofReal_le_ofReal (not_lt.mp hlt))).le
   have hL1 :=
-    RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L
+    Topology.RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad
     H time A hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU hbuf
     ⟨R, hR, hRRad, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   obtain ⟨rho, hrho, hrhoRad, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial,
@@ -171,7 +173,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
       connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, hg0, hblow, hnecks⟩ :=
-    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L
+    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) Cgrad (fun i => q (ind i)) (fun i => U (ind i))
@@ -196,9 +198,9 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
           Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad := by
         rw [mul_div_assoc', div_le_iff₀ hs2pos]
         exact (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hs2 hlpr.le)
-      refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball_P6L (U (ind i)) y.val
+      refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball (U (ind i)) y.val
         (by positivity) ?_
-      exact (A (ind i)).ball_subset_of_scaled_dist_lt_P6L hQi (x (ind i)) y (U (ind i))
+      exact (A (ind i)).ball_subset_of_scaled_dist_lt hQi (x (ind i)) y (U (ind i))
         (by linarith only [hrho, hrhoRad]) (by positivity) hy
         (by nlinarith only [h1, hlpr', hrhoRad]) (hU (ind i)))
   have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching

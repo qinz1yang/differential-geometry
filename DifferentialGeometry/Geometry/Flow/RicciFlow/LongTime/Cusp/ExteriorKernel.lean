@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Producer1Basic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,10 +13,10 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
+theorem portLoopMap_mem_region {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) (z : Torus) :
-    (portLoopMap_CPH E i q t ht z : (postStage F.observation t).Carrier) ∈ E.region t := by
+    (portLoopMap E i q t ht z : (postStage F.observation t).Carrier) ∈ E.region t := by
   have hs : E.start ≤ t := ht
   have hcore := E.after_cores.trans ht
   unfold PersistentCuspExterior.region
@@ -33,7 +34,7 @@ theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
   · subst hji
     have hinj := (L.cores.embedding j t hcore).isEmbedding.injective
     have h1 : (E.truncation j).inclusion c = (E.truncation j).cuspMap q (z, halfZero) := by
-      have := @hinj ⟨_, hdomc c⟩ ⟨_, hdomq⟩ (by simpa [portLoopMap_apply_CPH] using hw)
+      have := @hinj ⟨_, hdomc c⟩ ⟨_, hdomq⟩ (by simpa [portLoopMap_apply] using hw)
       exact congrArg Subtype.val this
     rw [(E.truncation j).cusp_zero q z] at h1
     have h2 := ((E.truncation j).embedding.isEmbedding.injective) h1
@@ -46,23 +47,23 @@ theorem portLoopMap_mem_region_CPD3 {L : LateCutFamily F K slices}
     refine Set.disjoint_left.mp hdis ⟨_, hdomc c, hw⟩ ?_
     exact ⟨_, hdomq, rfl⟩
 
-def portLoopRegionMap_CPD3 {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
+def portLoopRegionMap {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
     C(Torus, ↥(E.region t)) :=
-  ⟨fun z => ⟨portLoopMap_CPH E i q t ht z, portLoopMap_mem_region_CPD3 E i q t ht z⟩,
-    (portLoopMap_CPH E i q t ht).continuous.subtype_mk _⟩
+  ⟨fun z => ⟨portLoopMap E i q t ht z, portLoopMap_mem_region E i q t ht z⟩,
+    (portLoopMap E i q t ht).continuous.subtype_mk _⟩
 
-theorem portLoopRegionMap_apply_CPD3 {L : LateCutFamily F K slices}
+theorem portLoopRegionMap_apply {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) (z : Torus) :
-    ((portLoopRegionMap_CPD3 E i q t ht z : E.region t) : (postStage F.observation t).Carrier) =
-      portLoopMap_CPH E i q t ht z := rfl
+    ((portLoopRegionMap E i q t ht z : E.region t) : (postStage F.observation t).Carrier) =
+      portLoopMap E i q t ht z := rfl
 
-theorem hpersist_of_locallyConstant_CPD3 {L : LateCutFamily F K slices}
+theorem hpersist_of_locallyConstant {L : LateCutFamily F K slices}
     (hlocal : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus),
       IsLocallyConstant (fun τ : Ici E.start =>
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker))
+        (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker))
     (E' : PersistentCuspExterior L.cores) (i' : Fin L.cores.count)
     (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus) :
     Topology.IsEmbedding loop →
@@ -73,22 +74,22 @@ theorem hpersist_of_locallyConstant_CPD3 {L : LateCutFamily F K slices}
       e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) →
     (∃ φ' : C(Torus, ↥(E'.region E'.start)),
       (∀ z, (φ' z : (postStage F.observation E'.start).Carrier) =
-        portLoopMap_CPH E' i' q' E'.start le_rfl z) ∧
+        portLoopMap E' i' q' E'.start le_rfl z) ∧
       loopDegreeClass loop 1 ∈ (FundamentalGroup.map φ' (loop 0)).ker) →
     ∀ (t : ℝ) (ht : E'.start ≤ t),
       ∃ φt : C(Torus, ↥(E'.region t)),
         (∀ z, (φt z : (postStage F.observation t).Carrier) =
-          portLoopMap_CPH E' i' q' t ht z) ∧
+          portLoopMap E' i' q' t ht z) ∧
         loopDegreeClass loop 1 ∈ (FundamentalGroup.map φt (loop 0)).ker := by
   intro _ _ _ _ ⟨φ', hφ', hk⟩ t ht
-  have hφeq : φ' = portLoopRegionMap_CPD3 E' i' q' E'.start le_rfl :=
+  have hφeq : φ' = portLoopRegionMap E' i' q' E'.start le_rfl :=
     ContinuousMap.ext fun z => Subtype.ext (hφ' z)
   subst hφeq
   have hpre : PreconnectedSpace (Ici E'.start) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ici
   have := (hlocal E' i' q' (loop 0)).apply_eq_of_preconnectedSpace
     ⟨E'.start, Set.mem_Ici.mpr le_rfl⟩ ⟨t, ht⟩
-  refine ⟨portLoopRegionMap_CPD3 E' i' q' t ht, fun z => rfl, ?_⟩
+  refine ⟨portLoopRegionMap E' i' q' t ht, fun z => rfl, ?_⟩
   rw [← this]
   exact hk
 

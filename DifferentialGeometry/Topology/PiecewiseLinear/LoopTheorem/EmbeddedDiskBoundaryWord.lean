@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 
 open Set Topology
 
@@ -158,61 +159,6 @@ theorem intCast_ne_intCast_add_half (i j : ℤ) : (i : ℝ) ≠ (j : ℝ) + 1 / 
   have h3 : (2 * i : ℤ) = 2 * j + 1 := Int.cast_injective h2
   omega
 
-theorem exists_real_lift_intShift (ρ : C(loopCircle, loopCircle)) :
-    ∃ (F : C(ℝ, ℝ)) (n : ℤ),
-      (∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle)) ∧
-        ∀ t : ℝ, F (t + 1) = F t + (n : ℝ) := by
-  classical
-  have hcov : IsCoveringMap (fun t : ℝ => (t : loopCircle)) :=
-    AddCircle.isCoveringMap_coe (1 : ℝ)
-  obtain ⟨c, hc⟩ := QuotientAddGroup.mk_surjective (ρ ((0 : ℝ) : loopCircle))
-  obtain ⟨F, ⟨-, hFlift⟩, -⟩ := hcov.existsUnique_continuousMap_lifts
-    (ρ.comp ⟨fun t : ℝ => (t : loopCircle), AddCircle.continuous_mk' (1 : ℝ)⟩) 0 c (by
-      change ((c : ℝ) : loopCircle) = ρ (((0 : ℝ)) : loopCircle)
-      exact hc)
-  have hF : ∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle) :=
-    fun t => congrFun hFlift t
-  have hshift : ∀ t : ℝ, ∃ j : ℤ, F (t + 1) - F t = (j : ℝ) := by
-    intro t
-    have hzero : ((F (t + 1) - F t : ℝ) : loopCircle) = 0 := by
-      rw [AddCircle.coe_sub, hF, hF, AddCircle.coe_add_period, sub_self]
-    obtain ⟨j, hj⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mp hzero
-    exact ⟨j, by simpa using hj.symm⟩
-  choose k hk using hshift
-  have hcont : Continuous fun t : ℝ => F (t + 1) - F t :=
-    (F.continuous.comp (continuous_id.add continuous_const)).sub F.continuous
-  have hconst : ∀ t : ℝ, k t = k 0 := by
-    intro t
-    by_contra hne
-    have hivt := intermediate_value_uIcc (a := t) (b := (0 : ℝ))
-      (f := fun s : ℝ => F (s + 1) - F s) hcont.continuousOn
-    have hmemx : ∃ x : ℝ, (∃ j : ℤ, x = (j : ℝ) + 1 / 2) ∧
-        x ∈ Set.uIcc (F (t + 1) - F t) (F (0 + 1) - F 0) := by
-      rcases lt_or_gt_of_ne hne with hlt | hlt
-      · refine ⟨(k t : ℝ) + 1 / 2, ⟨k t, rfl⟩, Set.mem_uIcc.mpr (Or.inl ⟨?_, ?_⟩)⟩
-        · rw [hk t]
-          linarith
-        · rw [hk 0]
-          have hle : k t + 1 ≤ k 0 := by omega
-          have hcast : ((k t + 1 : ℤ) : ℝ) ≤ ((k 0 : ℤ) : ℝ) := Int.cast_le.mpr hle
-          push_cast at hcast
-          linarith
-      · refine ⟨(k 0 : ℝ) + 1 / 2, ⟨k 0, rfl⟩, Set.mem_uIcc.mpr (Or.inr ⟨?_, ?_⟩)⟩
-        · rw [hk 0]
-          linarith
-        · rw [hk t]
-          have hle : k 0 + 1 ≤ k t := by omega
-          have hcast : ((k 0 + 1 : ℤ) : ℝ) ≤ ((k t : ℤ) : ℝ) := Int.cast_le.mpr hle
-          push_cast at hcast
-          linarith
-    obtain ⟨x, ⟨j, hj⟩, hx⟩ := hmemx
-    obtain ⟨s, -, hs⟩ := hivt hx
-    exact intCast_ne_intCast_add_half (k s) j ((hk s).symm.trans (hs.trans hj))
-  refine ⟨F, k 0, hF, fun t => ?_⟩
-  have ht := hk t
-  rw [hconst t] at ht
-  linarith
-
 theorem conjugacyClassMeets_mk_iff_mem {G : Type*} [Group G] (g : G) (N : Subgroup G)
     [N.Normal] : conjugacyClassMeets (ConjClasses.mk g) N ↔ g ∈ N := by
   refine ⟨fun h => (conjugacyClassMeets_iff_carrier_subset _ N).mp h
@@ -250,7 +196,7 @@ theorem EmbeddedDisk.exists_reparametrization_intShift {S : NormalSystem E} (D :
         (∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle)) ∧
           ∀ t : ℝ, F (t + 1) = F t + (n : ℝ) := by
   obtain ⟨ρ, hsurj, hfac⟩ := D.exists_reparametrization a
-  obtain ⟨F, n, hF, hshift⟩ := exists_real_lift_intShift ρ
+  obtain ⟨F, n, hF, hshift⟩ := exists_real_lift_with_integer_shift ρ
   exact ⟨ρ, F, n, hsurj, hfac, hF, hshift⟩
 
 theorem EmbeddedDisk.not_loopClassMeets_paramLoop {S : NormalSystem E}

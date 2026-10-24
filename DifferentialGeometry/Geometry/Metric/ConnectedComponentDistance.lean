@@ -28,7 +28,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.Linea
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
@@ -47,10 +47,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 
 set_option autoImplicit false

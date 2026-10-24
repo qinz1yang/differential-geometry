@@ -10,7 +10,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Pole
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FamilyContinuity
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Topology.Compactness.ProductInterval
 
 noncomputable section
@@ -86,7 +86,7 @@ private local instance spacetimeCotangentNormedSpace : NormedSpace ℝ ((E × �
 
 namespace HalfLineMetricConvergenceData
 
-theorem integrable_and_integral_poleEndpoint_logarithmic_nonneg_of_source_inequalities
+theorem integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_integral
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)

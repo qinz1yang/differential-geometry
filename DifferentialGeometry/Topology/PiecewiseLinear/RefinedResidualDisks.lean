@@ -269,7 +269,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 omit [FiniteDimensional ℝ E] in
 theorem restrict_graph_core_triangle_eq_simplexBoundary
-    (T : LocallyFinitePLPieceIn E 3 M U) (s : Section34SimplexIndex T 3) :
+    (T : LocallyFinitePLPieceIn E 3 M U) (s : SimplexIndex T 3) :
     restrict (restrict T.complex (T.map ⁻¹' graphSkeletonSpace T))
         (convexHull ℝ (s.1 : Set E)) = simplexBoundary s.1 (T.complex.indep s.2.1) := by
   ext t
@@ -296,7 +296,7 @@ open Classical in
 theorem isPLBall_closure_triangle_sdiff_graph_derivedNeighborhood_of_subdivision
     {T T' : LocallyFinitePLPieceIn E 3 M U}
     (hsub : IsSubdivision T'.complex T.complex) (hmap : T'.map = T.map)
-    (s : Section34SimplexIndex T 3) :
+    (s : SimplexIndex T 3) :
     IsPLBall 2 (closure (convexHull ℝ (s.1 : Set E) \
       (derivedNeighborhood T'.complex
         (restrict T'.complex (T'.map ⁻¹' graphSkeletonSpace T))).space)) := by

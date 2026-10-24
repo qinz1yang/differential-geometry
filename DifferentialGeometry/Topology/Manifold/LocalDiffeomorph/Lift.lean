@@ -10,6 +10,22 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry
 
+theorem contMDiff_of_continuous_of_comp_isLocalDiffeomorph {E F G H H' H'' : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
+    {f : M → N} (hf : ∀ x, IsLocalDiffeomorphAt I J ∞ f x) {g : P → M}
+    (hg : Continuous g) (hfg : ContMDiff K J ∞ (f ∘ g)) : ContMDiff K I ∞ g := by
+  intro z
+  have hl := hf (g z)
+  have h1 : ContMDiffAt K I ∞ (hl.localInverse ∘ (f ∘ g)) z :=
+    ContMDiffAt.comp z hl.contMDiffAt_localInverse (hfg z)
+  refine h1.congr_of_eventuallyEq ?_
+  filter_upwards [hg.continuousAt.eventually hl.localInverse_eventuallyEq_left] with y hy
+  exact hy.symm
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real E H}

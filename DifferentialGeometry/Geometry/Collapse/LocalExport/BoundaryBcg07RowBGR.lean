@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,10 +32,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem isClosed_relImage_of_proper_BGR {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
+theorem isClosed_relImage_of_proper {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
     {f : X → Y} {U : Set X} {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {M : Set X}
     (hM : IsClosed M) : IsClosed (Subtype.val ⁻¹' (f '' (M ∩ U)) : Set Bs) := by
@@ -43,7 +43,7 @@ theorem isClosed_relImage_of_proper_BGR {X Y : Type*} [TopologicalSpace X] [Metr
   let g : U → Bs := fun p => ⟨f p, hmaps p.1 p.2⟩
   have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
   have hgp : IsProperMap g := by
-    refine isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
+    refine _root_.isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
     have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
     have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -78,61 +78,61 @@ theorem bcg07_row_BGR (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ 
     (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) {Bs : BoundaryGaf02BasesV2 C.toChain}
+    (hθ : θ < 1 / 100) {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
     (∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →
       p ∈ Bs.source 0 ∧
         Bs.fibre 1 y ∩ {q | C.toChain.heightRatio q = 4 * Δ} =
           Bs.fibre 0 (C.toChain.stageMap 0 p)) ∧
     (∀ (st : Fin 3) (i : Fin S.packet.cusp.count) (p q : W.Carrier),
-      p ∈ C.toChain.cuspFront_BIF i → C.toChain.stageMap st q = C.toChain.stageMap st p →
-        q ∈ C.toChain.cuspFront_BIF i) ∧
-    Nonempty (BoundaryActualZeroDomains_BIFc C.toChain Bs) ∧
+      p ∈ C.toChain.cuspFront i → C.toChain.stageMap st q = C.toChain.stageMap st p →
+        q ∈ C.toChain.cuspFront i) ∧
+    Nonempty (BoundaryZeroDomains C.toChain Bs) ∧
     IsCompact C.toChain.M₁_BIFc ∧
     C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
     frontier C.toChain.M₁_BIFc =
-      (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i ∧
+      (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
     (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
       Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
         Bs.source st))) ∧
-    (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty →
-      ∃ y ∈ Bs.base 2, C.toChain.cuspFront_BIF i = Bs.fibre 2 y) :=
-  ⟨C.wholeDiskBoundary_eq_wholeCircleFiber_OF1 h3βc hβ2 hγ hγ34 hc hC WF,
-    fun st i _ _ hp hpq => C.toChain.cuspFront_saturated_BIF st i hp hpq,
-    C.exists_boundaryActualZeroDomains_BGR WF hεr he hrd hrd4 hrdc hprem hθ,
-    C.toChain.isClosed_M₁_BCF.isCompact,
-    C.toChain.M₁_subset_buffer_BGR (⋃ k, C.toChain.actualZeroDomain_BIFc k),
+    (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
+      ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y) :=
+  ⟨C.wholeDiskBoundary_eq_wholeCircleFiber h3βc hβ2 hγ hγ34 hc hC WF,
+    fun st i _ _ hp hpq => C.toChain.cuspFront_saturated st i hp hpq,
+    C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ,
+    C.toChain.isClosed_M₁.isCompact,
+    C.toChain.M₁_subset_buffer (⋃ k, C.toChain.actualZeroDomain k),
     C.frontier_M₁_unconditional_BGR hεr hrd hrd4 hrdc hprem hθ,
-    C.M₁_saturated_unconditional_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ,
-    C.cuspFront_eq_slimFibre_direct_V2b_BGR WF hrd hrd4 hrdc hprem hθ⟩
+    C.stageMap_saturated_on WF hεr hrd hrd4 hrdc hprem hθ,
+    C.cuspFront_eq_fibre_of_nonempty_inter_source WF hrd hrd4 hrdc hprem hθ⟩
 
-theorem bcg07_row_extras_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem row_extras (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) {Bs : BoundaryGaf02BasesV2 C.toChain}
+    (hθ : θ < 1 / 100) {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
-    Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain_BIFc =
+    Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
         C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
-      Bs.slimBaseDomain_BIFc \ relInterior_BIF (Bs.base 2) Bs.slimBaseDomain_BIFc ⊆
+      Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
         C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ∧
-      (∀ k : S.ZeroIdx_BAUGC, (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2).Nonempty →
-        ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace_BIFc k = Bs.fibre 2 y) ∧
-      (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty →
-        ∃ y ∈ Bs.base 2, C.toChain.stageMap 2 '' (C.toChain.cuspFront_BIF i ∩ Bs.source 2) = {y}) ∧
+      (∀ k : S.ZeroIdx, (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty →
+        ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace k = Bs.fibre 2 y) ∧
+      (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
+        ∃ y ∈ Bs.base 2, C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2) = {y}) ∧
       (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2)).Finite ∧
       frontier C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
       (∀ st : Fin 3, st ≠ 1 →
         IsClosed (Subtype.val ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩ Bs.source st)) :
           Set (Bs.base st))) :=
-  ⟨C.slimSource_inter_preimage_unconditional_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ,
-    C.relFrontier_slimBaseDomain_of_chain_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ,
-    C.zeroFace_eq_slimFibre_direct_V2b_BGR WF hεr,
-    fun i hne => C.cuspFront_image_eq_singleton_V2b_BGR WF hrd hrd4 hrdc hprem hθ i hne,
+  ⟨C.source_inter_preimage_slimBaseDomain_eq WF hεr hrd hrd4 hrdc hprem hθ,
+    C.relFrontier_slimBaseDomain_subset_stageMap_frontier WF hεr hrd hrd4 hrdc hprem hθ,
+    C.zeroFace_eq_slimFibre_direct WF hεr,
+    fun i hne => C.cuspFront_image_eq_singleton WF hrd hrd4 hrdc hprem hθ i hne,
     C.frontier_M₁_image_finite_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ,
-    C.toChain.isClosed_M₁_BCF.frontier_subset.trans
-      (C.toChain.M₁_subset_buffer_BGR (⋃ k, C.toChain.actualZeroDomain_BIFc k)),
-    fun st _ => isClosed_relImage_of_proper_BGR (Bs.continuousOn_stageMap_BCF st)
-      (Bs.image_eq st) (Bs.proper st) C.toChain.isClosed_M₁_BCF⟩
+    C.toChain.isClosed_M₁.frontier_subset.trans
+      (C.toChain.M₁_subset_buffer (⋃ k, C.toChain.actualZeroDomain k)),
+    fun st _ => isClosed_relImage_of_proper (Bs.continuousOn_stageMap st)
+      (Bs.image_eq st) (Bs.proper st) C.toChain.isClosed_M₁⟩
 
 end BoundaryGaf02ChainE
 

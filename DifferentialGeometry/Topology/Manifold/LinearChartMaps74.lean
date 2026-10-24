@@ -35,7 +35,7 @@ theorem linearChartedSpace_R74_hlin {ι : Type*} (W : Set H) (κ : ι → H →L
 
 variable {W : Set H} [ChartedSpace E W]
 
-theorem contMDiff_into_linear_R74
+theorem contMDiff_into_linear
     (hlin : ∀ y : W, ∃ κ : H →L[ℝ] E, ∀ y' ∈ (chartAt E y).source, chartAt E y y' = κ (y' : H))
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {I : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {f : N → W}
@@ -54,7 +54,7 @@ theorem contMDiff_into_linear_R74
     exact hκ (f z) hz
   exact (κ.contDiff.contMDiff.contMDiffAt.comp x (hf x)).congr_of_eventuallyEq hev
 
-theorem surjective_mfderiv_of_val_ne_zero_R74
+theorem surjective_mfderiv_of_val_ne_zero
     (hval : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : W → H)) (hE : Module.finrank ℝ E = 1)
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {I : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {f : N → W}
@@ -87,7 +87,7 @@ variable {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topologic
   {I : ModelWithCorners ℝ EN HN} {Mf : Type*} [TopologicalSpace Mf] [ChartedSpace HN Mf]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem mfderiv_comp_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : Mf → V} {g : U → V}
+theorem mfderiv_comp_subtype_val (U : TopologicalSpace.Opens Mf) {f : Mf → V} {g : U → V}
     (hg : ∀ z : U, g z = f z) (x : U) (hf : MDifferentiableAt I 𝓘(ℝ, V) f (x : Mf)) :
     mfderiv I 𝓘(ℝ, V) g x = mfderiv I 𝓘(ℝ, V) f (x : Mf) := by
   have hgf : g = f ∘ (Subtype.val : U → Mf) := funext hg
@@ -100,7 +100,7 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   {J : ModelWithCorners ℝ EX HX} {Xs : Type*} [TopologicalSpace Xs] [ChartedSpace HX Xs]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Nontrivial F]
 
-theorem not_surjective_mfderiv_of_zero_R74 {ψ : Xs → Mf} {pr : Mf → V} (κ : V →L[ℝ] F)
+theorem not_surjective_mfderiv_of_zero {ψ : Xs → Mf} {pr : Mf → V} (κ : V →L[ℝ] F)
     (p : Xs) {f : Xs → F} (hf : ∀ q, f q = κ (pr (ψ q))) (hψ : MDifferentiableAt J I ψ p)
     (hπ : MDifferentiableAt I 𝓘(ℝ, V) pr (ψ p))
     (h0 : mfderiv I 𝓘(ℝ, V) pr (ψ p) = 0) :

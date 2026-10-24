@@ -14,9 +14,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem tracked_eq_image_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem tracked_eq_image (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X) :
-    {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z} =
+    {z | ∃ x ∈ B, TrackedAt K hle J x z} =
       Subtype.val '' (K.backwardSurvivorMap j0 j hle j0 le_rfl hle ⁻¹' (J '' B)) := by
   ext z
   constructor
@@ -25,19 +25,19 @@ theorem tracked_eq_image_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount
   · rintro ⟨y, ⟨x, hx, hxy⟩, rfl⟩
     exact ⟨x, hx, y, rfl, hxy.symm⟩
 
-theorem isOpen_tracked_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem isOpen_tracked (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X)
-    (hJB : IsOpen (J '' B)) : IsOpen {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z} := by
-  rw [tracked_eq_image_S70]
+    (hJB : IsOpen (J '' B)) : IsOpen {z | ∃ x ∈ B, TrackedAt K hle J x z} := by
+  rw [tracked_eq_image]
   have hc : Continuous (K.backwardSurvivorMap j0 j hle j0 le_rfl hle) :=
     (K.backwardSurvivorMap_isLocalDiffeomorph j0 j hle j0 le_rfl hle).contMDiff.continuous
   exact (K.backwardSurvivorDomain j0 j hle).isOpen.isOpenMap_subtype_val _ (hJB.preimage hc)
 
-theorem isPreconnected_tracked_S70 (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem isPreconnected_tracked (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (B : Set X)
-    (hJB : IsPreconnected (J '' B)) (hsurv : ∀ x ∈ B, ∃ z, TrackedAt_S70 K hle J x z) :
-    IsPreconnected {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z} := by
-  rw [tracked_eq_image_S70]
+    (hJB : IsPreconnected (J '' B)) (hsurv : ∀ x ∈ B, ∃ z, TrackedAt K hle J x z) :
+    IsPreconnected {z | ∃ x ∈ B, TrackedAt K hle J x z} := by
+  rw [tracked_eq_image]
   have hF := K.backwardSurvivorMap_isSmoothEmbedding j0 j hle j0 le_rfl hle
   have himg : K.backwardSurvivorMap j0 j hle j0 le_rfl hle ''
       (K.backwardSurvivorMap j0 j hle j0 le_rfl hle ⁻¹' (J '' B)) = J '' B := by

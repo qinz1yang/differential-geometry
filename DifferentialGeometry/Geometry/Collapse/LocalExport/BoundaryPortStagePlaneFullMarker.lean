@@ -74,77 +74,77 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (i : P.toLocalPacketsOnB.circle.finite_centres.toFinset) {p : X}
-    (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB i.1
+    (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖circleCoord P.toLocalPacketsOnB i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)}
-    (hpx : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
+    {x y : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)}
+    (hpx : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
         P.zero 0) p =
       x)
-    (hy : y ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0)
+    (hy : y ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
     P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 ∧ A.pre ⟨y, hy⟩ ∈ ball i.1 (200 * ρ i.1) ∧
-      ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB i.1 ((Set.Finite.mem_toFinset _).mp i.2)
+      ‖circleCoord P.toLocalPacketsOnB i.1 ((Set.Finite.mem_toFinset _).mp i.2)
           (A.pre ⟨y, hy⟩)‖ < 351 / 49 := by
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hri := hρ i.1
-  have hmemt : ∀ t : CGPTag_BAUGP P.toLocalPacketsOnB P.zero,
-      t ∈ gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0 := fun t => Finset.mem_univ t
-  have hp8 : p ∈ fc04Set_BAUGP P.toLocalPacketsOnB P.zero 8 := ⟨i, hpi, by
-    change ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB i.1 ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 8
+  have hmemt : ∀ t : BlockTag P.toLocalPacketsOnB P.zero,
+      t ∈ stageTags P.toLocalPacketsOnB P.zero 0 := fun t => Finset.mem_univ t
+  have hp8 : p ∈ circleCoreSet P.toLocalPacketsOnB P.zero 8 := ⟨i, hpi, by
+    change ‖circleCoord P.toLocalPacketsOnB i.1 ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 8
     linarith⟩
-  have hxT : x ∈ gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0 := ⟨p, hp8, hpx⟩
-  have hyT := gafCloud_subset_enlarged_BAUGP P.toLocalPacketsOnB P.zero hΔ0.le 0 hy
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
-  have hselm : ∀ z ∈ gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0,
-      A.rsel x₀ z ∈ fc04Set_BAUGP P.toLocalPacketsOnB P.zero 8 := fun z hz => by
-    rw [A.toStagePlaneData_PLN.rsel_of_mem x₀ hz]
+  have hxT : x ∈ stageCloudEnlarged P.toLocalPacketsOnB P.zero 0 := ⟨p, hp8, hpx⟩
+  have hyT := cloud_subset_enlarged P.toLocalPacketsOnB P.zero hΔ0.le 0 hy
+  have hsel := A.toStagePlaneData.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
+  have hselm : ∀ z ∈ stageCloudEnlarged P.toLocalPacketsOnB P.zero 0,
+      A.rsel x₀ z ∈ circleCoreSet P.toLocalPacketsOnB P.zero 8 := fun z hz => by
+    rw [A.toStagePlaneData.rsel_of_mem x₀ hz]
     exact (A.rpre_spec ⟨z, hz⟩).1
   have hrx := hsel x hxT
   have hry := hsel y hyT
   have hcutp : P.circle.cutoff i.1 p = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P.toLocalPacketsOnB P.zero i hpi
+    cutoff_eq_one_of_coord_le P.toLocalPacketsOnB P.zero i hpi
       (le_trans hηp (by norm_num))
   have hfullx : cgpMarker_BAUGP P.toLocalPacketsOnB P.zero (.inl i)
-      (cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0)
+      (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0)
         (A.rsel x₀ x)) = ρ i.1 := by
-    rw [hrx, ← hpx, cgpMarker_projMap_BAUGP P.toLocalPacketsOnB P.zero (hmemt _)]
+    rw [hrx, ← hpx, marker_projectedGlobalMap P.toLocalPacketsOnB P.zero (hmemt _)]
     change ρ i.1 * P.circle.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  have hmeet' : (closedBall (cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero
-      (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0) (A.rsel x₀ y))
+  have hmeet' : (closedBall (projectedGlobalMap P.toLocalPacketsOnB P.zero
+      (stageTags P.toLocalPacketsOnB P.zero 0) (A.rsel x₀ y))
         (80 * εc⁻¹ * (σ * ρ (A.rsel x₀ y))) ∩
-      ball (cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
+      ball (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
           P.zero 0)
         (A.rsel x₀ x)) (8 * εc⁻¹ * (σ * ρ (A.rsel x₀ x)))).Nonempty := by
     rw [hrx, hry]
     exact hmeet
-  have hFD := gaf04_fd_projected_BAUGP P.toLocalPacketsOnB P.zero hΔ hΛ hsmall
+  have hFD := dist_lt_of_fullMarker_and_meet P.toLocalPacketsOnB P.zero hΔ hΛ hsmall
     (fun j : P.toLocalPacketsOnB.circle.finite_centres.toFinset =>
       (.inl j : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB))
-    (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0) (fun _ => hmemt _)
+    (stageTags P.toLocalPacketsOnB P.zero 0) (fun _ => hmemt _)
     (fun j => {q | q ∈ ball j.1 (200 * ρ j.1) ∧
-      ‖cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inl j) q‖ ≤ 8})
+      ‖blockCoord P.toLocalPacketsOnB P.zero (.inl j) q‖ ≤ 8})
     (fun j q hq => hq.1)
-    (fun j q hq => circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P.toLocalPacketsOnB
+    (fun j q hq => cutoff_eq_one_of_coord_le P.toLocalPacketsOnB
       P.zero j hq.1 hq.2)
-    (fc04Set_BAUGP P.toLocalPacketsOnB P.zero 8) (fun q hq => hq) hε hσ hσε (hselm x hxT)
+    (circleCoreSet P.toLocalPacketsOnB P.zero 8) (fun q hq => hq) hε hσ hσε (hselm x hxT)
     (hselm y hyT) i hfullx hmeet'
   rw [hrx, hry] at hFD
   obtain ⟨-, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
-  have hblk := dist_block_le_projMap_GAF_BAUGP P.toLocalPacketsOnB P.zero (hmemt (.inl i))
+  have hblk := dist_block_le_dist_blockRestrict P.toLocalPacketsOnB P.zero (hmemt (.inl i))
     (A.pre ⟨y, hy⟩) p
   rw [hqy, hpx] at hblk
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * P.circle.cutoff i.1 (A.pre ⟨y, hy⟩)) •
-      cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inl i) (A.pre ⟨y, hy⟩),
+      blockCoord P.toLocalPacketsOnB P.zero (.inl i) (A.pre ⟨y, hy⟩),
       ρ i.1 * P.circle.cutoff i.1 (A.pre ⟨y, hy⟩)))
-      (WithLp.toLp 2 ((ρ i.1 * 1) • cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inl i) p, ρ i.1 *
+      (WithLp.toLp 2 ((ρ i.1 * 1) • blockCoord P.toLocalPacketsOnB P.zero (.inl i) p, ρ i.1 *
           1)) <
         ρ i.1 / 50 := by
     rw [← hcutp]
     exact lt_of_le_of_lt hblk hFD
-  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri le_rfl
+  obtain ⟨hζ, hv⟩ := fv_of_block_dist hri le_rfl
     (by rw [mul_one]; exact hηp) hblk'
   have hcutq_ne : P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) ≠ 0 := by
     intro h
@@ -152,9 +152,9 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
     norm_num at hζ
   have hdom := cgpMarkerCutoff_ne_zero_BAUGP P.toLocalPacketsOnB hΔ0 (.inl i) (A.pre ⟨y, hy⟩)
       hcutq_ne
-  have hv8 : ‖cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inl i) (A.pre ⟨y, hy⟩)‖ ≤ 8 := by linarith
+  have hv8 : ‖blockCoord P.toLocalPacketsOnB P.zero (.inl i) (A.pre ⟨y, hy⟩)‖ ≤ 8 := by linarith
   have hcutq : P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P.toLocalPacketsOnB P.zero i hdom
+    cutoff_eq_one_of_coord_le P.toLocalPacketsOnB P.zero i hdom
       hv8
   exact ⟨hcutq, hdom, lt_of_lt_of_eq hv (mul_one _)⟩
 
@@ -166,43 +166,43 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (i : P.toLocalPacketsOnB.circle.finite_centres.toFinset) {p : X}
-    (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB i.1
+    (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖circleCoord P.toLocalPacketsOnB i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)}
-    (hpx : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
+    {x y : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)}
+    (hpx : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
         P.zero 0) p =
       x)
-    (hy : y ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0)
+    (hy : y ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
     cgpMarker_BAUGP P.toLocalPacketsOnB P.zero (.inl i) y = ρ i.1 ∧
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
-        (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
+        (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
         (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero (.inl i)) :
-            BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+            BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hri := hρ i.1
-  have hmemt : ∀ t : CGPTag_BAUGP P.toLocalPacketsOnB P.zero,
-      t ∈ gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0 := fun t => Finset.mem_univ t
+  have hmemt : ∀ t : BlockTag P.toLocalPacketsOnB P.zero,
+      t ∈ stageTags P.toLocalPacketsOnB P.zero 0 := fun t => Finset.mem_univ t
   obtain ⟨hcutq, hdom, hv⟩ := A.pre_plateau_PLN_BAUGP hΔ hΛ hLΛ hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, hηq, hqy⟩ := A.pre_spec ⟨y, hy⟩
-  have hqy' : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero
-      (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0) q =
+  have hqy' : projectedGlobalMap P.toLocalPacketsOnB P.zero
+      (stageTags P.toLocalPacketsOnB P.zero 0) q =
       y := hqy
   refine ⟨?_, ?_⟩
-  · rw [← hqy', cgpMarker_projMap_BAUGP P.toLocalPacketsOnB P.zero (hmemt _)]
+  · rw [← hqy', marker_projectedGlobalMap P.toLocalPacketsOnB P.zero (hmemt _)]
     change ρ i.1 * P.circle.cutoff i.1 q = ρ i.1
     rw [hcutq, mul_one]
   have hra := hρ a.1
   have hC : Λ * 200 ≤ 1 / 200 := by nlinarith
-  have hratio := ratio_ge_of_common_point_PLN P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
+  have hratio := ratio_ge_of_common_point P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
     (mem_ball.mp hdom) hC hC
-  have hnum := plateau_numbers_PLN le_rfl (s := ρ i.1 / ρ a.1)
+  have hnum := plateau_numbers le_rfl (s := ρ i.1 / ρ a.1)
     (by rw [le_div_iff₀ hra]; linarith) heg0 heg
   have hTG := (A.model_tg a q hqa (by linarith)).1
-  rw [A.toStagePlaneData_PLN.plane_of_mem hy]
+  rw [A.toStagePlaneData.plane_of_mem hy]
   rintro _ ⟨h, rfl⟩
   rw [LinearMap.mem_ker]
   have hdiff : DifferentiableAt ℝ (A.model a) (A.coord a q) := by
@@ -217,26 +217,26 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
   rw [← blockMarkerCLM_apply, A.model_eq a]
   refine tcpModelGraph_marker_fderiv_GAFS_BAUGP P.toLocalPacketsOnB P.zero a.1 _ _ (A.Ac a) (A.cc a)
     (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) i (A.coord a q) (fun hlist hia => ?_) h
-  have hyt : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q (.inl i) =
-      WithLp.toLp 2 ((ρ i.1 * 1) • cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inl i) q, ρ i.1 *
+  have hyt : globalBlockMap P.toLocalPacketsOnB P.zero q (.inl i) =
+      WithLp.toLp 2 ((ρ i.1 * 1) • blockCoord P.toLocalPacketsOnB P.zero (.inl i) q, ρ i.1 *
           1) := by
     rw [← hcutq]
     rfl
   have hmt : (A.prune a ∘ A.model a) (A.coord a q) (.inl i) =
-      scaledCutoffBlock (ρ i.1 / ρ a.1) (circleCutoffBump_LC87 : ℝ² → ℝ)
+      scaledCutoffBlock (ρ i.1 / ρ a.1) (circleCutoffBump : ℝ² → ℝ)
         (A.Ac a (.inl i) (A.coord a q) + A.cc a (.inl i)) := by
     change A.prune a (A.model a (A.coord a q)) (.inl i) = _
-    have hkeep' : (.inl i : CGPTag_BAUGP P.toLocalPacketsOnB P.zero) ∈
+    have hkeep' : (.inl i : BlockTag P.toLocalPacketsOnB P.zero) ∈
         firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ a.1) := hkeep
     rw [A.prune_eq a, blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
-    change tcpModelComponent_BAUGP P.toLocalPacketsOnB P.zero a.1
-      (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1) (tcpListedEdges_BAUGP
+    change modelComponent P.toLocalPacketsOnB P.zero a.1
+      (listedBlockTags P.toLocalPacketsOnB P.zero a.1) (listedEdgeTags
           P.toLocalPacketsOnB a.1)
       (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
-    simp only [tcpModelComponent_BAUGP, hia, hlist, ite_true, ite_false]
-  have hcl := block_close_PLN (.inl i) hTG hyt
+    simp only [modelComponent, hia, hlist, ite_true, ite_false]
+  have hcl := block_close (.inl i) hTG hyt
   rw [hmt] at hcl
-  exact scaledCutoffBlock_arg_lt_of_close_PLN (by positivity) hnum.1 hv.le hcl
+  exact scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
 
 end C14

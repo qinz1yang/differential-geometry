@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
 universe u
 
-theorem boundaryTori_of_pieces_HCOL (W : CompactCarrier.{u}) {n : ℕ}
+theorem boundaryTori_of_pieces (W : CompactCarrier.{u}) {n : ℕ}
     (piece : Fin n → PieceEmbedding W)
     (product : ∀ i, (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ (piece i).Piece)
     (hΦ : ∀ i, IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞
@@ -30,7 +30,7 @@ theorem boundaryTori_of_pieces_HCOL (W : CompactCarrier.{u}) {n : ℕ}
       rw [show (fun p => (piece i).map (product i p)) = (piece i).map ∘ (product i) from rfl,
         range_comp, show range (product i) = univ from (product i).toEquiv.surjective.range_eq,
         image_univ]
-  obtain ⟨Et, h1, h2, h3⟩ := boundaryTori_of_embeddings_HCOL W
+  obtain ⟨Et, h1, h2, h3⟩ := boundaryTori_of_embeddings W
     (fun i p => (piece i).map (product i p)) hΦ h0
     (fun i j hij => by
       change Disjoint (range fun p => (piece i).map (product i p))

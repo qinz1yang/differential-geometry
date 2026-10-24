@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def cuspToSlim : cuspSet ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ slimSet :=
   cuspProduct.symm.trans slimProduct
@@ -116,4 +116,4 @@ theorem slimModelFace_cases (F : ModelBoundaryFace slimPiece) :
   · exact Or.inl hsame
   · exact Or.inr hsame
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

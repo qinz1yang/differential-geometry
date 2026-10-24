@@ -11,7 +11,7 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
+theorem exists_cloud_projection_modulus (k : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
         Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1 ∧
@@ -84,7 +84,7 @@ theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr (by linarith)
   obtain ⟨F, -, C, -, δ₀, hδ₀, -, hrest⟩ :=
     exists_uniform_large_cloud_nearest_blueprint_budget.{0} k 0 (5 / 3) ε (by norm_num) hε hε1
-  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound_GAFS2.{0} k ε⁻¹ (5 / 3) hinv
+  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound.{0} k ε⁻¹ (5 / 3) hinv
     (by norm_num)
   set A : ℝ := (80 * (5 / 3 : ℝ) + 31) * ε⁻¹ + 2 with hA
   have hApos : 0 < A := by positivity
@@ -101,7 +101,7 @@ theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
   obtain ⟨I, hI, hIS, hdisj, -, htube, hrest'⟩ := happ
   obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest'
   obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
-  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension_GAF3 _ p hemb
+  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension _ p hemb
   have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
     fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
   have hwb' := hwb H S T hST r P hdim hr Γ hΓ hΓA
@@ -114,7 +114,7 @@ theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
     have hvx := hval ⟨x, hx⟩ ⟨z, hz⟩
     have haz := hext z hzΩ
     exact ⟨haz ▸ hvx.1, (hcd z hzΩ).differentiableAt (by simp), (hfd z hzΩ) ▸ hvx.2⟩
-  have hmean := nearest_mean_of_zero_set_GAFS2 S r P I hI hIS hr hε (by linarith) htube _ rfl
+  have hmean := nearest_mean_of_zero_set S r P I hI hIS hr hε (by linarith) htube _ rfl
     hwb' a hval' (fun x hx z hz => (hext z (hΩ x hx z hz)) ▸ (p ⟨z, hΩ x hx z hz⟩).2.2)
   refine ⟨a, ?_, fun x hx z hz => ⟨(hval' x hx z hz).1, (hval' x hx z hz).2.1,
     (hval' x hx z hz).2.2, hmean x hx z hz⟩⟩
@@ -122,7 +122,7 @@ theorem cfs15_mean_modulus_GAFS4 (k : ℕ) :
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
-theorem gaf01_row_nearest_mean_abstract_GAFS4 :
+theorem exists_stage_projection_moduli :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
@@ -180,7 +180,7 @@ theorem gaf01_row_nearest_mean_abstract_GAFS4 :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  choose θ hθ Ξ hΞ using fun st : Fin 3 => cfs15_mean_modulus_GAFS4 (gafStageDim st)
+  choose θ hθ Ξ hΞ using fun st : Fin 3 => exists_cloud_projection_modulus (gafStageDim st)
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞ st).2 Γ hΓ hθΓ).1
     rw [hm]

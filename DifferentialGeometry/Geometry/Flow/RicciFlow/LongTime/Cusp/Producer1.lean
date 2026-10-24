@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Producer1Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_primitive_meridian_of_compressible_seam_CPH
+theorem exists_primitive_meridian_of_compressible_seam
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -26,27 +27,27 @@ theorem exists_primitive_meridian_of_compressible_seam_CPH
     (hports_of : ∀ Pr : TorusDecomposition.DecompositionPresentation (L.decomposition j C),
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
-          (extPortMap_CPE L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
+          (extPortMap L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
             (L.port j hj ⟨C, s'⟩).2) y)) →
       ∀ i, (Pr.presentation.pieceBoundaryTori i).incompressible)
-    (hloop : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
+    (hloop : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior L j hj →
       ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (y : Torus)
         (φ : C(Torus, ↥(E.region E.start))),
         (∀ z, (φ z : (postStage F.observation E.start).Carrier) =
-          portLoopMap_CPH E i q E.start le_rfl z) →
+          portLoopMap E i q E.start le_rfl z) →
         ¬ Function.Injective (FundamentalGroup.map φ y) →
         ∃ γ : freeLoop Torus, Topology.IsEmbedding γ ∧
           (∃ e : FundamentalGroup Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
             e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1)) ∧
           loopDegreeClass γ 1 ∈ (FundamentalGroup.map φ (γ 0)).ker)
-    (hshort : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior_CPE2 L j hj →
+    (hshort : ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior L j hj →
       ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count)
         (φ : C(Torus, ↥(E.region E.start))),
         (∀ z, (φ z : (postStage F.observation E.start).Carrier) =
-          portLoopMap_CPH E i q E.start le_rfl z) →
+          portLoopMap E i q E.start le_rfl z) →
         ∀ γ : freeLoop Torus, Topology.IsEmbedding γ →
           (∃ e : FundamentalGroup Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
             e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1)) →
@@ -64,7 +65,7 @@ theorem exists_primitive_meridian_of_compressible_seam_CPH
             ((E'.truncation i').cusp q').torusMetric.inner (loopLift loop s) v v ≤ L' ^ 2) ∧
           (∃ φ' : C(Torus, ↥(E'.region E'.start)),
             (∀ z, (φ' z : (postStage F.observation E'.start).Carrier) =
-              portLoopMap_CPH E' i' q' E'.start le_rfl z) ∧
+              portLoopMap E' i' q' E'.start le_rfl z) ∧
             loopDegreeClass loop 1 ∈ (FundamentalGroup.map φ' (loop 0)).ker))
     (hpersist : ∀ (E' : PersistentCuspExterior L.cores) (i' : Fin L.cores.count)
         (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
@@ -76,29 +77,29 @@ theorem exists_primitive_meridian_of_compressible_seam_CPH
           e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) →
         (∃ φ' : C(Torus, ↥(E'.region E'.start)),
           (∀ z, (φ' z : (postStage F.observation E'.start).Carrier) =
-            portLoopMap_CPH E' i' q' E'.start le_rfl z) ∧
+            portLoopMap E' i' q' E'.start le_rfl z) ∧
           loopDegreeClass loop 1 ∈ (FundamentalGroup.map φ' (loop 0)).ker) →
         ∀ (t : ℝ) (ht : E'.start ≤ t),
           ∃ φt : C(Torus, ↥(E'.region t)),
             (∀ z, (φt z : (postStage F.observation t).Carrier) =
-              portLoopMap_CPH E' i' q' t ht z) ∧
+              portLoopMap E' i' q' t ht z) ∧
             loopDegreeClass loop 1 ∈ (FundamentalGroup.map φt (loop 0)).ker)
     (hspan : ∀ (E' : PersistentCuspExterior L.cores) (i' : Fin L.cores.count)
         (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
         Topology.IsEmbedding loop → ∀ (t : ℝ) (ht : E'.start ≤ t),
         (∃ φt : C(Torus, ↥(E'.region t)),
           (∀ z, (φt z : (postStage F.observation t).Carrier) =
-            portLoopMap_CPH E' i' q' t ht z) ∧
+            portLoopMap E' i' q' t ht z) ∧
           loopDegreeClass loop 1 ∈ (FundamentalGroup.map φt (loop 0)).ker) →
         ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
-          isExteriorSpanningDisk (E'.region t) ((portLoopMap_CPH E' i' q' t ht).comp loop) u) :
+          isExteriorSpanningDisk (E'.region t) ((portLoopMap E' i' q' t ht).comp loop) u) :
     Nonempty (PrescribedCuspMeridian L.cores) := by
   obtain ⟨Pr⟩ := TorusDecomposition.exists_decompositionPresentation _ (L.decomposition j C)
   obtain ⟨E, hE, i, q, y, φ, hφ, hn⟩ :=
-    exists_persistentCuspExterior_compressible_port_CPE2 L j hj C s x hcomp hperi
-      Pr.presentation (hseam_of_decompositionPresentation_CPH Pr) (hports_of Pr)
+    exists_persistentCuspExterior_compressible_port L j hj C s x hcomp hperi
+      Pr.presentation (hseam_of_decompositionPresentation Pr) (hports_of Pr)
   have hφ' : ∀ z, (φ z : (postStage F.observation E.start).Carrier) =
-      portLoopMap_CPH E i q E.start le_rfl z := fun z => hφ z
+      portLoopMap E i q E.start le_rfl z := fun z => hφ z
   obtain ⟨γ, hγe, hγp, hγk⟩ := hloop E hE i q y φ hφ' hn
   obtain ⟨E', i', q', loop, he, hsm, hgeo, hprim, hshortL, hc0⟩ :=
     hshort E hE i q φ hφ' γ hγe hγp hγk
@@ -113,7 +114,7 @@ theorem exists_primitive_meridian_of_compressible_seam_CPH
     geodesic := hgeo
     primitive := hprim
     short := hshortL
-    transported := fun t ht => (portLoopMap_CPH E' i' q' t ht).comp loop
+    transported := fun t ht => (portLoopMap E' i' q' t ht).comp loop
     prescribed := fun t ht x => rfl
     spans := fun t ht => hspan E' i' q' loop he t ht (hc t ht) }⟩
 

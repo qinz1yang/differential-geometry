@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Cy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedLimitCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
@@ -139,8 +140,7 @@ private theorem cylinder_limit_eq_shrinking_of_closed_solution
       exact ⟨hs.1, hs.2.trans ht1⟩
     · intro s hs q
       exact hRm₁ s ⟨hs.1, hs.2.trans ht.2⟩ q
-    ·
-      intro s hs q
+    · intro s hs q
       change normSq0S (Diffeomorph.pullbackMetricCross
         (shrinkingCylinderMetric (E := E3) s) cylinderReferenceCopy.equiv.symm) q 4
         (metricRm04At (Diffeomorph.pullbackMetricCross

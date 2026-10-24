@@ -15,13 +15,14 @@ import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator
@@ -113,40 +114,6 @@ private theorem mdifferentiableAt_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-theorem mvfderiv_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜)
-    {x : M} (v : TangentSpace I x)
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x) :
-    mvfderiv (I := I) (t.sum f) x v =
-      t.sum (fun i => mvfderiv (I := I) (f i) x v) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
-        exact mdifferentiableAt_finset_sum (I := I) t f hft
-      calc
-        mvfderiv (I := I) ((insert i t).sum f) x v
-            = mvfderiv (I := I)
-                (f i + t.sum f) x v := by
-              simp [Finset.sum_insert, hit]
-        _ = mvfderiv (I := I) (f i) x v +
-              mvfderiv (I := I) (t.sum f) x v := by
-              have hadd := congr($(mvfderiv_add
-                (I := I) (g := f i) (g' := t.sum f)
-                (x := x) hfi hsum) v)
-              simpa [Pi.add_apply] using hadd
-        _ = (insert i t).sum (fun j => mvfderiv (I := I) (f j) x v) := by
-              rw [ih hft]
-              simp [Finset.sum_insert, hit]
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [IsManifold I ∞ M] in
 theorem mvfderiv_mul
     {f g : M -> 𝕜} {x : M} (v : TangentSpace I x)
     (hf : MDifferentiableAt I 𝓘(𝕜, 𝕜) f x)
@@ -159,17 +126,5 @@ theorem mvfderiv_mul
         mvfderiv (I := I) f x v * g x
   have hprod := congr($(_root_.mvfderiv_mul (I := I) hf hg) v)
   simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hprod
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [IsManifold I ∞ M] in
-theorem mvfderiv_congr_eventually
-    {f g : M -> 𝕜} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(𝕜, 𝕜)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
 
 end DifferentialGeometry.Tensor.Coordinates

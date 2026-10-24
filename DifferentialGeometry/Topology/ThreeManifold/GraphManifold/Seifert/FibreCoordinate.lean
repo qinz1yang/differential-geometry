@@ -1,6 +1,130 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
+import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Algebra.AddConstMap.Basic
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Algebra.Homology.ConcreteCategory
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.SingleHomology
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Pi
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.Complex.BorelCaratheodory
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.Harmonic.MeanValue
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.Analysis.Complex.OperatorNorm
+import Mathlib.Analysis.Complex.RiemannMapping
+import Mathlib.Analysis.Complex.SqrtDeriv
+import Mathlib.Analysis.Complex.TaylorSeries
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Measure
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.LocallyConvex.WeakSpace
+import Mathlib.Analysis.Normed.Group.Tannery
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.DoubleDual
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Data.Finset.Interval
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+import Mathlib.MeasureTheory.Function.UniformIntegrable
+import Mathlib.MeasureTheory.Integral.CompactlySupported
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+import Mathlib.MeasureTheory.Integral.PeakFunction
+import Mathlib.MeasureTheory.Measure.FiniteMeasure
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Order.Bounds.Lattice
+import Mathlib.RingTheory.Complex
+import Mathlib.Topology.Algebra.Module.LinearPMap
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Gluing
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.CoveringNumbers
+import Mathlib.Topology.MetricSpace.HolderNorm
+import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Topology.MetricSpace.Snowflaking
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.Sheaves.EtaleSpace
+import Mathlib.Topology.UniformSpace.Ascoli
+import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.Covering.CircleLift
 
 set_option autoImplicit false
 
@@ -597,89 +721,33 @@ theorem contMDiffOn_inverse_param {k : SurfaceModel} {X : Type*} [TopologicalSpa
     (hderiv : ∀ b ∈ W, ∀ t, deriv (fun t => G (b, t)) t ≠ 0)
     (hR : ∀ b ∈ W, ∀ s, G (b, R (b, s)) = s) :
     ContMDiffOn ((SurfaceModel.model k).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ R (W ×ˢ univ) := by
-  rintro ⟨b₀, s₀⟩ ⟨hb₀, -⟩
-  set I := SurfaceModel.model k
-  set φ := extChartAt I b₀
-  set t₀ := R (b₀, s₀)
-  let f : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ := fun q => G (φ.symm q.1, q.2)
-  have hψ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => (φ.symm q.1, q.2)) (φ.target ×ˢ univ) :=
-    ((contMDiffOn_extChartAt_symm b₀).comp contDiff_fst.contMDiff.contMDiffOn
-      fun q hq => hq.1).prodMk contDiff_snd.contMDiff.contMDiffOn
-  have hfsm : ContDiffOn ℝ ∞ f ((φ.target ∩ φ.symm ⁻¹' W) ×ˢ univ) := by
-    refine contMDiffOn_iff_contDiffOn.mp ?_
-    exact hG.comp (hψ.mono fun q hq => ⟨hq.1.1, hq.2⟩) fun q hq => ⟨hq.1.2, mem_univ _⟩
-  have hT : φ.target ∩ φ.symm ⁻¹' W ∈ 𝓝[range I] (φ b₀) := by
-    rw [← nhdsWithin_extChartAt_target_eq]
-    refine Filter.inter_mem self_mem_nhdsWithin ?_
-    refine (continuousOn_extChartAt_symm b₀ _ (mem_extChartAt_target b₀)).preimage_mem_nhdsWithin
-      (hW.mem_nhds ?_)
-    rw [extChartAt_to_inv]
-    exact hb₀
-  obtain ⟨U₁, hU₁, hy₀U₁, hU₁sub⟩ := mem_nhdsWithin.mp hT
-  have hy₀r : φ b₀ ∈ range I := extChartAt_target_subset_range b₀ (mem_extChartAt_target b₀)
-  have hfN : ContDiffOn ℝ ∞ f ((U₁ ×ˢ univ) ∩ (range I ×ˢ univ)) :=
-    hfsm.mono fun q hq => ⟨hU₁sub ⟨hq.1.1, hq.2.1⟩, mem_univ _⟩
-  obtain ⟨N', hN', hpN', -, h, hh, hheq⟩ := exists_extension_surfaceModel k
-    (hU₁.prod isOpen_univ) (p₀ := (φ b₀, t₀)) ⟨hy₀U₁, mem_univ _⟩ hy₀r hfN
-  have hslice : (fun t => h (φ b₀, t)) =ᶠ[𝓝 t₀] fun t => G (b₀, t) := by
-    have hc : ContinuousAt (fun t : ℝ => (φ b₀, t)) t₀ :=
-      continuousAt_const.prodMk continuousAt_id
-    filter_upwards [hc.preimage_mem_nhds (hN'.mem_nhds hpN')] with t ht
-    rw [hheq ⟨ht, hy₀r, mem_univ _⟩]
-    change G (φ.symm (φ b₀), t) = G (b₀, t)
-    rw [extChartAt_to_inv]
-  have hdiff : DifferentiableAt ℝ h (φ b₀, t₀) :=
-    (hh.contDiffAt (hN'.mem_nhds hpN')).differentiableAt (by simp)
-  have hvert : fderiv ℝ h (φ b₀, t₀) (0, 1) ≠ 0 := by
-    have hd : HasDerivAt (fun t => h (φ b₀, t)) (fderiv ℝ h (φ b₀, t₀) (0, 1)) t₀ :=
-      hdiff.hasFDerivAt.comp_hasDerivAt t₀ ((hasDerivAt_const t₀ (φ b₀)).prodMk
-        (hasDerivAt_id t₀))
-    rw [← hd.deriv, hslice.deriv_eq]
-    exact hderiv b₀ hb₀ t₀
-  obtain ⟨e, hpe, hesub, -, heinv, he, hparam⟩ :=
-    DifferentialGeometry.Analysis.exists_localInverse_preserving_parameter hh hN' hpN' hvert
-  have hs₀ : h (φ b₀, t₀) = s₀ := by
-    rw [hheq ⟨hpN', hy₀r, mem_univ _⟩]
-    change G (φ.symm (φ b₀), t₀) = s₀
-    rw [extChartAt_to_inv]
-    exact hR b₀ hb₀ s₀
-  have htarget : (φ b₀, s₀) ∈ e.target := by
-    have h1 := e.map_source hpe
-    rw [he] at h1
-    simp only at h1
-    rwa [hs₀] at h1
-  have hev : R =ᶠ[𝓝 (b₀, s₀)] fun p : X × ℝ => (e.symm (φ p.1, p.2)).2 := by
-    have hc : ContinuousAt (fun p : X × ℝ => (φ p.1, p.2)) (b₀, s₀) :=
-      (ContinuousAt.comp (x := (b₀, s₀)) (continuousAt_extChartAt (I := I) b₀)
-        continuousAt_fst).prodMk continuousAt_snd
-    have h2 : ∀ᶠ p in 𝓝 (b₀, s₀), p.1 ∈ φ.source :=
-      continuousAt_fst.preimage_mem_nhds ((isOpen_extChartAt_source b₀).mem_nhds
-        (mem_extChartAt_source b₀))
-    filter_upwards [hc.preimage_mem_nhds (e.open_target.mem_nhds htarget), h2,
-      continuousAt_fst.preimage_mem_nhds (hW.mem_nhds hb₀)] with p hp1 hp2 hp3
-    obtain ⟨hq1, hq2⟩ := hparam _ hp1
-    have hsrc : e.symm (φ p.1, p.2) ∈ e.source := e.map_target hp1
-    have hr1 : (e.symm (φ p.1, p.2)).1 ∈ range I := by
-      rw [hq1]
-      exact extChartAt_target_subset_range b₀ (φ.map_source hp2)
-    have hfe := hheq ⟨hesub hsrc, hr1, mem_univ _⟩
-    have hq1' : (e.symm (φ p.1, p.2)).1 = φ p.1 := hq1
-    have hfG : f (e.symm (φ p.1, p.2)) = G (p.1, (e.symm (φ p.1, p.2)).2) := by
-      change G (φ.symm (e.symm (φ p.1, p.2)).1, (e.symm (φ p.1, p.2)).2) = _
-      rw [hq1', φ.left_inv hp2]
-    have hG1 : G (p.1, (e.symm (φ p.1, p.2)).2) = p.2 := by
-      rw [← hfG, ← hfe]
-      exact hq2
-    exact (hinj p.1 hp3 (hG1.trans (hR p.1 hp3 p.2).symm)).symm
-  have hinner : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
-      (fun p : X × ℝ => (φ p.1, p.2)) (b₀, s₀) :=
-    ((contMDiffAt_extChartAt (I := I) (x := b₀)).comp (b₀, s₀) contMDiffAt_fst).prodMk_space
-      contMDiffAt_snd
-  have houter : ContDiffAt ℝ ∞ (fun q => (e.symm q).2) (φ b₀, s₀) :=
-    (heinv.contDiffAt (e.open_target.mem_nhds htarget)).snd
-  exact ((ContDiffAt.comp_contMDiffAt (f := fun p : X × ℝ => (φ p.1, p.2)) (x := (b₀, s₀))
-    houter hinner).congr_of_eventuallyEq hev).contMDiffWithinAt
+  cases k with
+  | closed =>
+    have hrange : range (𝓡 2) ×ˢ (univ : Set ℝ) = (univ : Set (EuclideanSpace ℝ (Fin 2) × ℝ)) := by
+      rw [ModelWithCorners.Boundaryless.range_eq_univ]
+      simp
+    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
+      hW hG hinj hderiv hR ?_
+    intro g S q hS hq _ hg
+    exact ⟨S, g, hS, hq, by simpa only [hrange, inter_univ] using hg, fun x _ => rfl⟩
+  | withBoundary =>
+    have hrange : range (𝓡∂ 2) ×ˢ (univ : Set ℝ) =
+        {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ p.1 0} := by
+      ext q
+      change q.1 ∈ range (𝓡∂ 2) ∧ q.2 ∈ univ ↔ _
+      rw [range_modelWithCornersEuclideanHalfSpace]
+      simp
+    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
+      hW hG hinj hderiv hR ?_
+    intro g S q hS hq hqr hg
+    have hq0 : 0 ≤ q.1 0 := by
+      have h := hqr.1
+      rwa [range_modelWithCornersEuclideanHalfSpace] at h
+    rw [hrange] at hg
+    obtain ⟨U, hU, hqU, -, g', hg', hgeq⟩ := exists_extension_halfPlane hS hq hq0 hg
+    refine ⟨U, g', hU, hqU, hg', ?_⟩
+    intro x hx
+    exact hgeq (by rwa [hrange] at hx)
 
 end ParametricInverse
 
@@ -1574,9 +1642,13 @@ theorem exists_transition_lift {O' : TopologicalSpace.Opens F.base.Carrier}
       (contMDiff_subtype_val.comp contMDiff_fst).prodMk (contMDiff_cexp.comp contMDiff_snd)
     exact (contMDiffOn_transitionAngle τ₁ τ₂).comp_contMDiff hin fun q =>
       ⟨hO' q.1.2, mem_univ _⟩
-  obtain ⟨K, hKc, hK⟩ := exists_continuous_cexp_lift hf.continuous
-  exact ⟨K, isLocalDiffeomorph_cexp.contMDiff_of_continuous_of_comp hKc
-    (hf.congr fun q => hK q) le_rfl, hK⟩
+  obtain ⟨F, hF, hFlift⟩ := exists_contMDiff_lift_circle hf
+  refine ⟨fun q => F q / (2 * Real.pi), ?_, fun q => ?_⟩
+  · exact (contDiff_id.div_const (2 * Real.pi)).contMDiff.comp hF
+  · have hpi : 2 * Real.pi ≠ 0 := by positivity
+    have harg : 2 * Real.pi * (F q / (2 * Real.pi)) = F q := by field_simp
+    rw [cexp_eq, harg]
+    exact hFlift q
 
 open scoped Classical in
 def liftOn (O' : TopologicalSpace.Opens F.base.Carrier) (p : F.base.Carrier × ℝ) : ℝ :=

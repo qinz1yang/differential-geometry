@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Integral.LogarithmicLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalBlowup
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.IntegralComparison
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 noncomputable section

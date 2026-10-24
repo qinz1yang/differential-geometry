@@ -9,7 +9,7 @@ open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topo
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open FC39P0
+open Decomposition
 
 private theorem loopArcLayer_endUnion :
     (⋃ b : Bool, (standardLoopBallHandleCycle.handle

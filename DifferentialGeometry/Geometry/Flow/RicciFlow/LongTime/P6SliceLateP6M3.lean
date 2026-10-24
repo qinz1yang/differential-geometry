@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyP6M2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_late_core_P6M3
+theorem ObservedHistory.hsliceR_late_core
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
@@ -149,7 +150,7 @@ theorem ObservedHistory.hsliceR_late_core_P6M3
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_late_P6L3 hεle κ C1 C2 hκ
+  obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_late hεle κ C1 C2 hκ
     Ctime Cgrad hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain⟩ :=
     hP A Dd hA hDd
@@ -252,12 +253,12 @@ theorem ObservedHistory.hsliceR_late_core_P6M3
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -292,7 +293,7 @@ theorem ObservedHistory.hsliceR_late_core_P6M3
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hsliceRC_late_of_slice_data_P6M3
+theorem ObservedHistory.hsliceRC_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
@@ -431,7 +432,7 @@ theorem ObservedHistory.hsliceRC_late_of_slice_data_P6M3
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_late_core_P6M3 hεle hκ hphi hη₃ hLc htj recordsF ha₀ hHI hcanK hδF
+    Topology.ObservedHistory.hsliceR_late_core hεle hκ hphi hη₃ hLc htj recordsF ha₀ hHI hcanK hδF
       hacc hrad hord hscaleK hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, hQB, hD₂, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩
@@ -444,7 +445,7 @@ theorem ObservedHistory.hsliceRC_late_of_slice_data_P6M3
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-theorem ObservedHistory.hsliceR_late_of_slice_data_P6M3
+theorem ObservedHistory.hsliceR_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
@@ -576,7 +577,7 @@ theorem ObservedHistory.hsliceR_late_of_slice_data_P6M3
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_late_core_P6M3 hεle hκ hphi hη₃ hLc htj recordsF ha₀ hHI hcanK hδF
+    Topology.ObservedHistory.hsliceR_late_core hεle hκ hphi hη₃ hLc htj recordsF ha₀ hHI hcanK hδF
       hacc hrad hord hscaleK hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, hQB, hD₂, fun σ₁ σ₂ h12 hσ₂ Dw hDw => ?_⟩

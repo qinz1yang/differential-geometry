@@ -17,41 +17,41 @@ section Collar
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {ι : Type w} {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
 
-def halfCollar_CPD2 (i : ι) (b : Bool) : Set X :=
+def halfCollar (i : ι) (b : Bool) : Set X :=
   (c i).toFun '' (univ ×ˢ (if b then Ioi (0 : ℝ) else Iio (0 : ℝ)))
 
-theorem isOpen_halfCollar_CPD2 (i : ι) (b : Bool) : IsOpen (halfCollar_CPD2 c i b) := by
+theorem isOpen_halfCollar (i : ι) (b : Bool) : IsOpen (halfCollar c i b) := by
   apply (c i).isOpenEmbedding_toFun.isOpenMap
   apply isOpen_univ.prod
   cases b <;> simp [isOpen_Ioi, isOpen_Iio]
 
-theorem halfCollar_subset_range_CPD2 (i : ι) (b : Bool) :
-    halfCollar_CPD2 c i b ⊆ (c i).range := by
+theorem halfCollar_subset_range (i : ι) (b : Bool) :
+    halfCollar c i b ⊆ (c i).range := by
   rintro _ ⟨p, _, rfl⟩
   exact ⟨p, rfl⟩
 
-theorem isPreconnected_halfCollar_CPD2 [PreconnectedSpace S] (i : ι) (b : Bool) :
-    IsPreconnected (halfCollar_CPD2 c i b) := by
+theorem isPreconnected_halfCollar [PreconnectedSpace S] (i : ι) (b : Bool) :
+    IsPreconnected (halfCollar c i b) := by
   apply IsPreconnected.image _ _ (c i).isOpenEmbedding_toFun.continuous.continuousOn
   apply isPreconnected_univ.prod
   cases b
   · exact isPreconnected_Iio
   · exact isPreconnected_Ioi
 
-theorem simplyConnected_halfCollar_CPD2 [SimplyConnectedSpace S] (i : ι) (b : Bool) :
-    SimplyConnectedSpace (halfCollar_CPD2 c i b) := by
+theorem simplyConnected_halfCollar [SimplyConnectedSpace S] (i : ι) (b : Bool) :
+    SimplyConnectedSpace (halfCollar c i b) := by
   cases b
   · let : ContractibleSpace (Iio (0 : ℝ)) := (convex_Iio 0).contractibleSpace ⟨-1, by norm_num⟩
     exact simplyConnectedSpace_collar_image (c i) (Iio 0)
   · let : ContractibleSpace (Ioi (0 : ℝ)) := (convex_Ioi 0).contractibleSpace ⟨1, by norm_num⟩
     exact simplyConnectedSpace_collar_image (c i) (Ioi 0)
 
-theorem range_subset_range_CPD2 (i : ι) : Set.range (e i) ⊆ (c i).range := by
+theorem range_subset_range (i : ι) : Set.range (e i) ⊆ (c i).range := by
   rintro _ ⟨s, rfl⟩
   exact ⟨(s, 0), (c i).zero_eq s⟩
 
-theorem halfCollar_disjoint_slices_CPD2 (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
-    (i : ι) (b : Bool) (j : ι) : Disjoint (halfCollar_CPD2 c i b) (Set.range (e j)) := by
+theorem halfCollar_disjoint_slices (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
+    (i : ι) (b : Bool) (j : ι) : Disjoint (halfCollar c i b) (Set.range (e j)) := by
   rw [Set.disjoint_left]
   rintro _ ⟨⟨s, t⟩, ⟨-, ht⟩, rfl⟩ ⟨s', hs'⟩
   by_cases hij : i = j
@@ -60,12 +60,12 @@ theorem halfCollar_disjoint_slices_CPD2 (hdisj : Pairwise fun i j => Disjoint (c
     have h2 := (c i).isOpenEmbedding_toFun.injective h1
     have h3 : t = 0 := (congrArg Prod.snd h2).symm
     cases b <;> simp_all
-  · have hmem : e j s' ∈ (c j).range := range_subset_range_CPD2 c j ⟨s', rfl⟩
+  · have hmem : e j s' ∈ (c j).range := range_subset_range c j ⟨s', rfl⟩
     exact (Set.disjoint_left.mp (hdisj hij)) ⟨(s, t), rfl⟩ (hs' ▸ hmem)
 
-theorem halfCollar_disjoint_CPD2 (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
+theorem halfCollar_disjoint (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
     {p q : ι × Bool} (hpq : p ≠ q) :
-    Disjoint (halfCollar_CPD2 c p.1 p.2) (halfCollar_CPD2 c q.1 q.2) := by
+    Disjoint (halfCollar c p.1 p.2) (halfCollar c q.1 q.2) := by
   by_cases h : p.1 = q.1
   · have hb : p.2 ≠ q.2 := fun hb => hpq (Prod.ext h hb)
     rw [Set.disjoint_left]
@@ -78,7 +78,7 @@ theorem halfCollar_disjoint_CPD2 (hdisj : Pairwise fun i j => Disjoint (c i).ran
     rcases p with ⟨_, bp⟩
     rcases q with ⟨_, bq⟩
     cases bp <;> cases bq <;> simp_all <;> linarith
-  · exact (hdisj h).mono (halfCollar_subset_range_CPD2 c _ _) (halfCollar_subset_range_CPD2 c _ _)
+  · exact (hdisj h).mono (halfCollar_subset_range c _ _) (halfCollar_subset_range c _ _)
 
 end Collar
 
@@ -88,7 +88,7 @@ variable {S : Type v} [TopologicalSpace S] [CompactSpace S] [SimplyConnectedSpac
   {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X]
   {ι : Type w} [Finite ι] {e : ι → S → X} (c : ∀ i, TwoSidedCollar (e i))
 
-theorem injective_component_compl_collars_CPD2
+theorem injective_component_compl_collars
     (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range) (x : X)
     (hx : x ∈ (⋃ i, Set.range (e i))ᶜ) :
     Function.Injective (FundamentalGroup.map
@@ -107,12 +107,12 @@ theorem injective_component_compl_collars_CPD2
   have : ConnectedSpace K :=
     isConnected_iff_connectedSpace.mp (isConnected_connectedComponentIn_iff.mpr hx)
   have : PathConnectedSpace K := PathConnectedSpace.of_locallyPathConnectedSpace
-  let J : Type _ := {p : ι × Bool // halfCollar_CPD2 c p.1 p.2 ⊆ K}
-  let Vf : J → Set X := fun p => halfCollar_CPD2 c p.1.1 p.1.2
-  have hVA : ∀ i b, halfCollar_CPD2 c i b ⊆ A := by
+  let J : Type _ := {p : ι × Bool // halfCollar c p.1 p.2 ⊆ K}
+  let Vf : J → Set X := fun p => halfCollar c p.1.1 p.1.2
+  have hVA : ∀ i b, halfCollar c i b ⊆ A := by
     intro i b y hy hyU
     obtain ⟨j, hj⟩ := mem_iUnion.mp hyU
-    exact (Set.disjoint_left.mp (halfCollar_disjoint_slices_CPD2 c hdisj i b j)) hy hj
+    exact (Set.disjoint_left.mp (halfCollar_disjoint_slices c hdisj i b j)) hy hj
   have hAK : IsOpen (A \ K) := by
     rw [isOpen_iff_forall_mem_open]
     rintro y ⟨hyA, hyK⟩
@@ -136,7 +136,7 @@ theorem injective_component_compl_collars_CPD2
       · exact Or.inr (Or.inl ⟨hyA, hyK⟩)
     · have : y ∈ ⋃ i, Set.range (e i) := by simpa [hAdef] using hyA
       obtain ⟨i, hi⟩ := mem_iUnion.mp this
-      exact Or.inr (Or.inr (mem_iUnion.mpr ⟨i, range_subset_range_CPD2 c i hi⟩))
+      exact Or.inr (Or.inr (mem_iUnion.mpr ⟨i, range_subset_range c i hi⟩))
   have hUW : K ∩ W = ⋃ p : J, Vf p := by
     ext y
     constructor
@@ -150,24 +150,24 @@ theorem injective_component_compl_collars_CPD2
           apply hKA hyK
           exact mem_iUnion.mpr ⟨i, ⟨s, (c i).zero_eq s ▸ rfl⟩⟩
         have hyKc : K = connectedComponentIn A ((c i).toFun (s, t)) := connectedComponentIn_eq hyK
-        have key : ∀ b : Bool, (c i).toFun (s, t) ∈ halfCollar_CPD2 c i b →
+        have key : ∀ b : Bool, (c i).toFun (s, t) ∈ halfCollar c i b →
             (c i).toFun (s, t) ∈ ⋃ p : J, Vf p := by
           intro b hb
-          have hsub : halfCollar_CPD2 c i b ⊆ K := by
+          have hsub : halfCollar c i b ⊆ K := by
             rw [hyKc]
-            exact (isPreconnected_halfCollar_CPD2 c i b).subset_connectedComponentIn hb (hVA i b)
+            exact (isPreconnected_halfCollar c i b).subset_connectedComponentIn hb (hVA i b)
           exact mem_iUnion.mpr ⟨⟨(i, b), hsub⟩, hb⟩
         rcases lt_or_gt_of_ne ht with h | h
         · exact key false ⟨(s, t), ⟨trivial, by simpa using h⟩, rfl⟩
         · exact key true ⟨(s, t), ⟨trivial, by simpa using h⟩, rfl⟩
     · intro hy
       obtain ⟨p, hp⟩ := mem_iUnion.mp hy
-      exact ⟨p.2 hp, Or.inr (mem_iUnion.mpr ⟨p.1.1, halfCollar_subset_range_CPD2 c _ _ hp⟩)⟩
+      exact ⟨p.2 hp, Or.inr (mem_iUnion.mpr ⟨p.1.1, halfCollar_subset_range c _ _ hp⟩)⟩
   have : ∀ p : J, SimplyConnectedSpace (Vf p) := fun p =>
-    simplyConnected_halfCollar_CPD2 c p.1.1 p.1.2
-  exact injective_of_thin_overlap_CPD2 K W hKo hWo hcover Vf
-    (fun p => isOpen_halfCollar_CPD2 c _ _)
-    (fun p q hpq => halfCollar_disjoint_CPD2 c hdisj (fun h => hpq (Subtype.ext h)))
+    simplyConnected_halfCollar c p.1.1 p.1.2
+  exact injective_of_thin_overlap K W hKo hWo hcover Vf
+    (fun p => isOpen_halfCollar c _ _)
+    (fun p q hpq => halfCollar_disjoint c hdisj (fun h => hpq (Subtype.ext h)))
     (fun p => inferInstance) hUW ⟨x, hxK⟩
 
 end Main

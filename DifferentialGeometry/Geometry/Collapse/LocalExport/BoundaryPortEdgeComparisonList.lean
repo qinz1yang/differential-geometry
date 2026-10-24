@@ -32,11 +32,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.cutoff_eq_one_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
-    (hj : j ∈ F.centres) {x : X} (hx : dist x j < 3 * Δ * ρ j) : F.cutoff_BAUGA j x = 1 := by
-  have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+theorem EdgeFamilyOn.cutoff_eq_one (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
+    (hj : j ∈ F.centres) {x : X} (hx : dist x j < 3 * Δ * ρ j) : F.cutoff j x = 1 := by
+  have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
-  unfold EdgeFamilyOn.cutoff_BAUGA
+  unfold Collapse.EdgeFamilyOn.cutoff
   rw [dite_eq_left hj]
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -64,18 +64,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def egpEdgeList_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def edgeComparisonList (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
-  {j | j ∈ L.edgeB.centres ∧ (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
+  {j | j ∈ L.edgeB.centres ∧ (tsupport (L.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-def egpSlimList_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def slimComparisonList (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
-  {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
+  {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-theorem egp02_list_count_BAUGP
+theorem edge_and_slim_list_count
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
-    ((egpEdgeList_BAUGP L i).ncard : ℝ) + (egpSlimList_BAUGP L i).ncard ≤ egp02ListBound := by
+    ((edgeComparisonList L i).ncard : ℝ) + (slimComparisonList L i).ncard ≤ egp02ListBound := by
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ.le hΛ
@@ -101,20 +101,20 @@ theorem egp02_list_count_BAUGP
       nlinarith
     rw [mem_ball]
     nlinarith
-  have hsubE : egpEdgeList_BAUGP L i ⊆ L.edgeB.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
+  have hsubE : edgeComparisonList L i ⊆ L.edgeB.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
     rintro j ⟨hj, y, hy1, hy2⟩
     refine ⟨hj, hnear j 100 (by norm_num) (by norm_num) ⟨y, ?_, hy2⟩⟩
-    exact L.tsupport_edgeB_cutoff_subset_closedBall_BCNT hΔ j hy1
-  have hsubS : egpSlimList_BAUGP L i ⊆ L.slim.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
+    exact L.tsupport_edgeB_cutoff_subset_closedBall hΔ j hy1
+  have hsubS : slimComparisonList L i ⊆ L.slim.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
     rintro j ⟨hj, y, hy1, hy2⟩
     refine ⟨hj, hnear j 910000 (by norm_num) le_rfl ⟨y, ?_, hy2⟩⟩
-    have h91 := L.slim.tsupport_cutoff_subset_BCNT j hy1
+    have h91 := L.slim.tsupport_cutoff_subset j hy1
     rwa [show 91 / 100 * (10 ^ 6 * Δ) * ρ j = 910000 * Δ * ρ j by ring] at h91
   have hE := Set.ncard_le_ncard hsubE (L.edgeB.finite_centres.inter_of_left _)
   have hS := Set.ncard_le_ncard hsubS (L.slim.finite_centres.inter_of_left _)
-  have hE' : ((egpEdgeList_BAUGP L i).ncard : ℝ) ≤ egp02EdgeCount :=
+  have hE' : ((edgeComparisonList L i).ncard : ℝ) ≤ egp02EdgeCount :=
     (Nat.cast_le.mpr hE).trans (L.edgeB.multiplicity i)
-  have hS' : ((egpSlimList_BAUGP L i).ncard : ℝ) ≤ egp02SlimCount :=
+  have hS' : ((slimComparisonList L i).ncard : ℝ) ≤ egp02SlimCount :=
     (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
   unfold egp02ListBound
   linarith
@@ -129,7 +129,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-theorem zero_supports_meeting_ball_shell_BAUGP
+theorem subsingleton_annular_supports_meeting_ball
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
@@ -151,7 +151,7 @@ theorem zero_supports_meeting_ball_shell_BAUGP
       ∀ x ∈ ball p (ℓ * ρ p), 3 / 20 * (Z.zero k hk).radius < dist k x ∧
         dist k x < 19 / 20 * (Z.zero k hk).radius := fun k hk hmeet =>
     zero_support_shell_of_lipschitz hρL (hρ k) hℓ hT (Z.radius_mem k hk).1 hsmall
-      (fun x hx => zero_cutoff_tsupport_band_BCNT Z he hk hx) hmeet
+      (fun x hx => zero_cutoff_tsupport_subset_annulus Z he hk hx) hmeet
   have hp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ (hρ p))
   refine ⟨fun k₁ hk₁ k₂ hk₂ h₁ h₂ => ?_, fun k hk hmeet => ⟨hshell k hk hmeet, ?_⟩⟩
   · by_contra hne
@@ -188,26 +188,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem egp02_row_BAUGP
+theorem edge_comparison_list_row
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {i : X} (hi : i ∈ L.edgeB.centres) :
-    ((egpEdgeList_BAUGP L i).ncard : ℝ) +
-        (egpSlimList_BAUGP L i).ncard ≤ egp02ListBound ∧
-      i ∈ egpEdgeList_BAUGP L i ∧
-      (∀ j ∈ egpEdgeList_BAUGP L i,
+    ((edgeComparisonList L i).ncard : ℝ) +
+        (slimComparisonList L i).ncard ≤ egp02ListBound ∧
+      i ∈ edgeComparisonList L i ∧
+      (∀ j ∈ edgeComparisonList L i,
         99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧ dist i j < 36 * Δ * ρ i ∧
           ball i (20 * Δ * ρ i) ⊆ ball j (57 * Δ * ρ j) ∧
-          ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.edgeB.coord_BAUGA j) (ball j (57 * Δ * ρ j))) ∧
+          ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.edgeB.coord j) (ball j (57 * Δ * ρ j))) ∧
       (∀ j (hj : j ∈ L.slim.centres),
-        (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+        (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
         99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
           dist i j < 92 / 100 * (1000000 * Δ) * ρ i ∧
           ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) ∧
-          ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.slim.centre j hj).coord_BCG2
+          ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.slim.centre j hj).coord
             (ball j (92 / 100 * (1000000 * Δ) * ρ j))) ∧
-      (∀ x ∈ ball i (100 * Δ * ρ i), |L.edgeB.coord_BAUGA i x| ≤ 8 * Δ →
+      (∀ x ∈ ball i (100 * Δ * ρ i), |L.edgeB.coord i x| ≤ 8 * Δ →
         L.edgeB.smoothing x / ρ x ≤ 8 * Δ → x ∈ ball i (20 * Δ * ρ i)) ∧
       (∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
         (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -228,28 +228,25 @@ theorem egp02_row_BAUGP
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   have hT0 : 0 < T := by linarith only [hT, hΔ]
-  refine ⟨egp02_list_count_BAUGP L hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
+  refine ⟨edge_and_slim_list_count L hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
     fun j hj => ?_, fun j hj hmeet => ?_, fun x hx hcx hFx => ?_, ?_⟩
-  ·
-    refine subset_tsupport _ ?_
-    rw [mem_support, L.edgeB.cutoff_eq_one_BAUGP hi (by rw [dist_self]; have := hρ i; positivity)]
+  · refine subset_tsupport _ ?_
+    rw [mem_support, L.edgeB.cutoff_eq_one hi (by rw [dist_self]; have := hρ i; positivity)]
     exact one_ne_zero
   · have := hρ i
     exact mem_ball_self (by positivity)
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
+    have h14 := (L.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       linarith only [mul_pos hΔ0 (hρ j)]
     obtain ⟨h1, h2, h3, h4⟩ := edge_comparison_list_edge_bounds hρL (hρ i) (hρ j) hΔ hLΛ' hm
-    refine ⟨h1, h2, h3, h4, (L.edgeB.contMDiffOn_coord_BAUGA hjc).mono (ball_subset_ball ?_)⟩
+    refine ⟨h1, h2, h3, h4, (L.edgeB.contMDiffOn_coord hjc).mono (_root_.Metric.ball_subset_ball ?_)⟩
     linarith only [mul_pos hΔ0 (hρ j)]
-  ·
-    obtain ⟨y, hy1, hy2⟩ := hmeet
-    have hsl1 : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
+  · obtain ⟨y, hy1, hy2⟩ := hmeet
+    have hsl1 : tsupport (L.slim.cutoff j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
       rw [show (910000 * Δ) * ρ j = 91 / 100 * (10 ^ 6 * Δ) * ρ j by ring]
-      exact L.slim.tsupport_cutoff_subset_BCNT j
+      exact L.slim.tsupport_cutoff_subset j
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, h4⟩ := support_meeting_sharp_bounds hρL (hρ i) (hρ j) (a := 20 * Δ)
@@ -258,28 +255,26 @@ theorem egp02_row_BAUGP
     have hpi := mul_pos hΔ0 (hρ i)
     have hpj := mul_pos hΔ0 (hρ j)
     have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
-      (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball (by linarith only [hpj]))
+      (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball (by linarith only [hpj]))
     refine ⟨h1, h2, h3.trans_le (by linarith only [hpi]), hsub,
-      (L.slim.centre j hj).contMDiffOn_coord_BAUGA.mono (ball_subset_ball ?_)⟩
+      (L.slim.centre j hj).contMDiffOn_coord.mono (_root_.Metric.ball_subset_ball ?_)⟩
     linarith only [hpj]
-  ·
-    have hcut := L.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 hi hx hcx hFx
-    have hsupp : x ∈ tsupport (L.edgeB.cutoff_BAUGA i) := by
+  · have hcut := L.edgeB.cutoff_eq_one_of_le hΔ0 hi hx hcx hFx
+    have hsupp : x ∈ tsupport (L.edgeB.cutoff i) := by
       refine subset_tsupport _ ?_
       rw [mem_support, hcut]
       exact one_ne_zero
-    have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hi).1 hsupp
+    have h14 := (L.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hi).1 hsupp
     rw [mem_closedBall] at h14
     rw [mem_ball]
     linarith only [h14, mul_pos hΔ0 (hρ i)]
-  ·
-    have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
+  · have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
       rw [hc]
       have hq : 20 * Δ / T ≤ 1 / 80000000 := by
         rw [div_le_iff₀ hT0]
         linarith only [hT]
       linarith only [hq, hLΛ]
-    exact zero_supports_meeting_ball_shell_BAUGP Z hρL he hT0 i (by positivity) hsmall
+    exact subsingleton_annular_supports_meeting_ball Z hρL he hT0 i (by positivity) hsmall
 
 end Row
 
@@ -294,8 +289,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 theorem egp02_edge_cutoff_eq_zero_of_unlisted_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {i j x : X}
-    (hj : j ∈ L.edgeB.centres) (hjl : j ∉ egpEdgeList_BAUGP L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :
-    L.edgeB.cutoff_BAUGA j x = 0 := by
+    (hj : j ∈ L.edgeB.centres) (hjl : j ∉ edgeComparisonList L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :
+    L.edgeB.cutoff j x = 0 := by
   by_contra hne
   exact hjl ⟨hj, x, subset_tsupport _ hne, hx⟩
 

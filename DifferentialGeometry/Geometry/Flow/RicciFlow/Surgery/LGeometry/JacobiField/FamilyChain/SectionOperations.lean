@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness

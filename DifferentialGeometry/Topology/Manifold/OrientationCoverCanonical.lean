@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.Map
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
 import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 
 noncomputable section

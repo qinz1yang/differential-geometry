@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem edgeRowHeight_eq_self_EDP3 {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y}
+theorem edgeRowHeight_eq_self {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y}
     (h : 2 * Δ ≤ F y / ρ y) : edgeRowHeight Δ F ρ y = F y / ρ y := by
   unfold edgeRowHeight
   have h2 : 2 ≤ F y / ρ y / Δ := by
@@ -28,7 +28,7 @@ theorem edgeRowHeight_eq_self_EDP3 {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ :
   rw [edgeSublevelProfile_eq_self h2]
   field_simp
 
-theorem edgeRowHeight_le_two_EDP3 {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y}
+theorem edgeRowHeight_le_two {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y}
     (h : F y / ρ y ≤ 2 * Δ) : edgeRowHeight Δ F ρ y ≤ 2 * Δ := by
   unfold edgeRowHeight
   have h2 : F y / ρ y / Δ ≤ 2 := by
@@ -42,11 +42,11 @@ theorem edgeRowHeight_eq_four_iff_EDP3 {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F 
   constructor
   · intro h
     rcases le_total (F y / ρ y) (2 * Δ) with hl | hl
-    · have := edgeRowHeight_le_two_EDP3 hΔ hl
+    · have := edgeRowHeight_le_two hΔ hl
       linarith
-    · rwa [← edgeRowHeight_eq_self_EDP3 hΔ hl]
+    · rwa [← edgeRowHeight_eq_self hΔ hl]
   · intro h
-    rw [edgeRowHeight_eq_self_EDP3 hΔ (by linarith), h]
+    rw [edgeRowHeight_eq_self hΔ (by linarith), h]
 
 section Pairs
 
@@ -54,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mvfderiv_edgeReferenceCoordinates_congr_EDP3 {f h h' : M → ℝ} {x : M}
+theorem mvfderiv_edgeReferenceCoordinates_congr {f h h' : M → ℝ} {x : M}
     (hh : h =ᶠ[𝓝 x] h') :
     mvfderiv I (edgeReferenceCoordinates ![f, h]) x =
       mvfderiv I (edgeReferenceCoordinates ![f, h']) x := by
@@ -72,12 +72,12 @@ theorem mvfderiv_edgeReferenceCoordinates_congr_EDP3 {f h h' : M → ℝ} {x : M
 
 end Pairs
 
-theorem conorm_homotopy_EDP3 {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
+theorem conorm_homotopy {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
     {c ε τ : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
     (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
     (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
     ∃ W ∈ S, c - ε < inner ℝ ((1 - τ) • a W + τ • b W) ξ := by
-  refine conorm_perturb_EDP6 S a (fun W => (1 - τ) • a W + τ • b W) ha (fun W hW => ?_) ξ hξ
+  refine conorm_perturb S a (fun W => (1 - τ) • a W + τ • b W) ha (fun W hW => ?_) ξ hξ
   have he : (1 - τ) • a W + τ • b W - a W = τ • (b W - a W) := by
     rw [smul_sub, sub_smul, one_smul]
     abel
@@ -93,7 +93,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.collar_conorm_phys_EDP3
+theorem EdgeFamily.collar_conorm_phys
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) (hΔ : 0 < Δ) {j : X} (hj : j ∈ Fe.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hη : |Fe.coord j x| < 5 * Δ)
@@ -106,7 +106,7 @@ theorem EdgeFamily.collar_conorm_phys_EDP3
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
         (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
   have hrj := hρ j
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
   have hq : ∀ y, Fe.smoothing y / ρ j / (ρ y / ρ j) = Fe.smoothing y / ρ y := fun y => by
     have := hρ y
     field_simp
@@ -116,7 +116,7 @@ theorem EdgeFamily.collar_conorm_phys_EDP3
   have hF2 : Fe.smoothing x / ρ j / (ρ x / ρ j) ≤ 10 * Δ := by
     rw [hq]
     linarith
-  have h := Fe.collar_conorm_EDP6 hγc hγc1 hβc1 hj
+  have h := Fe.collar_conorm hγc hγc1 hβc1 hj
   set η := Fe.coord j with hηdef
   set Fs := Fe.smoothing with hFsdef
   let c := Fe.chart j hj
@@ -155,7 +155,7 @@ theorem EdgeFamily.collar_conorm_phys_EDP3
   · rw [← hJ]
     exact h9
 
-theorem EdgeFamily.collar_height_conorm_EDP3
+theorem EdgeFamily.collar_height_conorm
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) (hΔ : 0 < Δ) {j : X} (hj : j ∈ Fe.centres)
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hη : |Fe.coord j x| < 5 * Δ)
@@ -175,10 +175,10 @@ theorem EdgeFamily.collar_height_conorm_EDP3
   have htc : ContinuousAt (fun z => Fe.smoothing z / ρ z) x :=
     (Fe.contMDiffAt_height_of_collar hj hx (by linarith) (by linarith) (by linarith)).continuousAt
   have hev := edgeRowHeight_eventuallyEq hΔ htc (by linarith)
-  have hD := mvfderiv_edgeReferenceCoordinates_congr_EDP3 (I := 𝓘(ℝ, E3)) (f := Fe.coord j) hev
-  obtain ⟨-, hco⟩ := Fe.collar_conorm_phys_EDP3 hγc hγc1 hβc1 hΔ hj hx hη ht1 ht2
+  have hD := mvfderiv_edgeReferenceCoordinates_congr (I := 𝓘(ℝ, E3)) (f := Fe.coord j) hev
+  obtain ⟨-, hco⟩ := Fe.collar_conorm_phys hγc hγc1 hβc1 hΔ hj hx hη ht1 ht2
   refine ⟨hev, hD, ?_, ?_⟩
-  · refine surjective_of_conorm_pos_EDP6 (mvfderiv 𝓘(ℝ, E3)
+  · refine surjective_of_conorm_pos (mvfderiv 𝓘(ℝ, E3)
       (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x).toLinearMap
       (fun ξ hξ => ?_)
     obtain ⟨W, -, -, h9⟩ := hco ξ hξ

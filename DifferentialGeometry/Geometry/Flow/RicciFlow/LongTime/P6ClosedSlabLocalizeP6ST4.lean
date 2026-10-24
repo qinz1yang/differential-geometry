@@ -1,5 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.P6LeftBadLocalizationCXST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedDistanceP6ST4
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 
 set_option autoImplicit false
 
@@ -19,7 +22,7 @@ namespace OrientedThreeStage.ClosedSlab
 
 variable {P : OrientedThreeStage.{u}} {u σ : ℝ}
 
-theorem closedSlab_eventually_comparison_P6ST4 (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
+theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
     (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] σ, Nonempty (MetricComparisonOn (fun _ => S.flow.base.metric t)
       (fun _ => S.flow.base.metric σ) (DifferentialGeometry.PartialDiffeomorph.refl
@@ -70,24 +73,24 @@ theorem closedSlab_eventually_comparison_P6ST4 (S : P.ClosedSlab u σ) (k : ℕ)
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 
-theorem mem_terminalRegularOpen_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) :
+theorem mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
     y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen := by
   change y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularRegion
   rw [S.terminalRegularRegion_eq_univ P]
   trivial
 
-theorem tendsto_scalar_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) :
+theorem tendsto_scalar (S : P.ClosedSlab u σ) (y : P.Carrier) :
     Tendsto (fun t => metricScalarAt (S.flow.base.metric t) y) (𝓝[<] σ)
       (𝓝 (metricScalarAt (S.flow.base.metric σ) y)) := by
   have h := (S.endpointTerminalLimitMetric P).tendsto_metricScalarAt
-    ⟨y, S.mem_terminalRegularOpen_P6ST4 y⟩
+    ⟨y, S.mem_terminalRegularOpen y⟩
   have he : metricScalarAt (S.endpointTerminalLimitMetric P).metric
-      ⟨y, S.mem_terminalRegularOpen_P6ST4 y⟩ = metricScalarAt (S.flow.base.metric σ) y :=
+      ⟨y, S.mem_terminalRegularOpen y⟩ = metricScalarAt (S.flow.base.metric σ) y :=
     metricScalarAt_restrictOpen _ _ _
   rw [he] at h
   exact h
 
-theorem gradient_bound_of_eventually_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
+theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
     (hC : C2 ≤ C2') (hQ : 0 ≤ metricScalarAt (S.flow.base.metric σ) y)
     (hev : ∀ u' : TangentSpace ThreeModel y, ∀ᶠ t in 𝓝[<] σ,
       |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric t)) y u')| ≤
@@ -100,12 +103,12 @@ theorem gradient_bound_of_eventually_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrie
         Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
         Real.sqrt ((S.flow.base.metric σ).inner y w w) := by
   set G := S.restrictIncoming le_rfl S.lt le_rfl
-  set y' : G.terminalRegularOpen := ⟨y, S.mem_terminalRegularOpen_P6ST4 y⟩
+  set y' : G.terminalRegularOpen := ⟨y, S.mem_terminalRegularOpen y⟩
   have h1 := (S.endpointTerminalLimitMetric P).tendsto_scalar_differential y' w
   have h1' : Tendsto (fun t => (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
       (metricScalarAt (S.flow.base.metric t)) y w)) (𝓝[<] σ)
       (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w)) := by
-    have hl := OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen_P6ST3 G
+    have hl := OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G
       (S.flow.base.metric σ) y' w
     have hlim : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
         (metricScalarAt (S.endpointTerminalLimitMetric P).metric) y' w) =
@@ -113,17 +116,17 @@ theorem gradient_bound_of_eventually_P6ST4 (S : P.ClosedSlab u σ) (y : P.Carrie
       hl
     rw [hlim] at h1
     refine h1.congr fun t => ?_
-    exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen_P6ST3 G _ y' w
+    exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G _ y' w
   have h2 := (S.endpointTerminalLimitMetric P).tendsto_inner y' w w
   have h2' : Tendsto (fun t => (S.flow.base.metric t).inner y w w) (𝓝[<] σ)
       (𝓝 ((S.flow.base.metric σ).inner y w w)) := h2
-  have hsc := S.tendsto_scalar_P6ST4 y
+  have hsc := S.tendsto_scalar y
   have hR := ((tendsto_const_nhds (x := C2)).mul hsc).mul hsc.sqrt
   have hlim := le_of_tendsto_of_tendsto h1'.abs (hR.mul h2'.sqrt) (hev w)
   exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem spatialWitness_of_closedSlab_P6ST4 (S : P.ClosedSlab u σ) {y : P.Carrier}
+theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
@@ -142,19 +145,19 @@ theorem spatialWitness_of_closedSlab_P6ST4 (S : P.ClosedSlab u σ) {y : P.Carrie
       hsmall hm0 hm1 hC1 hC2 (half_pos hQ)
   have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.base.metric σ) y / 2 ≤
       metricScalarAt (S.flow.base.metric t) y :=
-    (S.tendsto_scalar_P6ST4 y).eventually (eventually_ge_nhds (half_lt_self hQ))
+    (S.tendsto_scalar y).eventually (eventually_ge_nhds (half_lt_self hQ))
   have hC2o : C2 ≤ C2out := by linarith
-  have hgrad := S.gradient_bound_of_eventually_P6ST4 y hC2o hQ.le fun u' => by
+  have hgrad := S.gradient_bound_of_eventually y hC2o hQ.le fun u' => by
     filter_upwards [hfine] with t ht
     obtain ⟨W, -, -⟩ := ht
     exact W.gradient u'
   obtain ⟨t, ⟨W, hWc, hWm⟩, ⟨Cmp⟩, hQt⟩ :=
-    (hfine.and ((S.closedSlab_eventually_comparison_P6ST4
+    (hfine.and ((S.closedSlab_eventually_comparison
       (max 2 ⌈(2 * (ηout / 2))⁻¹⌉₊) hδ).and hlow)).exists
   have hnt : neckModelTolerance (ηout / 2) < 1 / 11 :=
     (neckModelTolerance_le _).trans_lt (by linarith)
   have hW'c := hWc.mono_eps hle hnt hle hnt
-  have hW'm := hasMargins_monoEps_P6ST2 hWm hle hnt
+  have hW'm := hasMargins_monoEps hWm hle hnt
   have hcpt := (Geometry.Metric.isClosed_riemannianClosedBallOf
     (S.flow.base.metric t) y
     ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
@@ -167,7 +170,7 @@ theorem spatialWitness_of_closedSlab_P6ST4 (S : P.ClosedSlab u σ) {y : P.Carrie
   rw [← h2α]
   exact ⟨Wo.enlargeConstants h1 le_rfl, hWo.enlarge_constants h1 le_rfl⟩
 
-theorem closedSlab_eventually_edist_le_P6ST4 (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
+theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
     (hη : 0 < η) :
     ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o y ≤
       riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y + ENNReal.ofReal η := by
@@ -183,8 +186,8 @@ theorem closedSlab_eventually_edist_le_P6ST4 (S : P.ClosedSlab u σ) (o y : P.Ca
   set L := Real.sqrt ((1 - ε)⁻¹) with hLdef
   have hL0 : 0 < L := Real.sqrt_pos.mpr (inv_pos.mpr (by linarith))
   have hL2 : L ^ 2 = (1 - ε)⁻¹ := Real.sq_sqrt (inv_nonneg.mpr (by linarith))
-  have hLd : L * d < d + η := MetricCutCapEvent.seed_eps_real_P6ST4 hd0 hη
-  filter_upwards [S.closedSlab_eventually_comparison_P6ST4 0 hε0] with t ⟨C⟩
+  have hLd : L * d < d + η := MetricCutCapEvent.seed_eps_real hd0 hη
+  filter_upwards [S.closedSlab_eventually_comparison 0 hε0] with t ⟨C⟩
   have hR : 0 < d + η := by positivity
   have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel) (S.flow.base.metric t) o (d + η),
       ∀ v : TangentSpace ThreeModel z, (S.flow.base.metric t).inner z v v ≤
@@ -219,14 +222,14 @@ theorem closedSlab_eventually_edist_le_P6ST4 (S : P.ClosedSlab u σ) (o y : P.Ca
   refine hz'.trans ?_
   rw [hd, ENNReal.ofReal_add hd0 hη.le]
 
-theorem closedSlab_localizedBad_P6ST4 (S : P.ClosedSlab u σ) {y o : P.Carrier}
+theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout) (L : ℝ) (hL : 0 < L) :
-    LeftLocalizedBadAt_CXST (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
+    LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
       (fun t z => ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (S.flow.base.metric t) z)
@@ -237,18 +240,18 @@ theorem closedSlab_localizedBad_P6ST4 (S : P.ClosedSlab u σ) {y o : P.Carrier}
   have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
     intro h
-    exact hnot (S.spatialWitness_of_closedSlab_P6ST4 hle hηout hC1 hC2 hm0 hm1 hQ
+    exact hnot (S.spatialWitness_of_closedSlab hle hηout hC1 hC2 hm0 hm1 hQ
       (h.mono fun _ hn => not_not.mp hn) h1 h2)
   have hwin : ∀ᶠ t in 𝓝[<] σ, t ∈ Ioo (σ - δ) σ := Ioo_mem_nhdsLT (by linarith)
   have hratio : ∀ᶠ t in 𝓝[<] σ,
       |metricScalarAt (S.flow.base.metric t) y / metricScalarAt (S.flow.base.metric σ) y - 1| <
         ε := by
-    have h := (S.tendsto_scalar_P6ST4 y).div_const (metricScalarAt (S.flow.base.metric σ) y)
+    have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.base.metric σ) y)
     rw [div_self hQ.ne'] at h
     exact (Metric.tendsto_nhds.mp h ε hε).mono fun t ht => by
       rw [Real.dist_eq] at ht
       exact ht
-  have hdist := S.closedSlab_eventually_edist_le_P6ST4 o y
+  have hdist := S.closedSlab_eventually_edist_le o y
     (by positivity : 0 < L / (4 * Real.sqrt (metricScalarAt (S.flow.base.metric σ) y)))
   obtain ⟨t, hb, ⟨hw, hr⟩, hdi⟩ := (hbad.and_eventually ((hwin.and hratio).and hdist)).exists
   exact ⟨t, y, hw.1, hw.2, hb, hr, hdi⟩

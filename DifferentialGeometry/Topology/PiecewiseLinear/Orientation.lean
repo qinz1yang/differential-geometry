@@ -3604,7 +3604,7 @@ noncomputable def CoherentOrientation.boundaryRelSubdivision
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {n : ℕ} (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
     (o : CoherentOrientation (n + 1) K) :
-    CoherentOrientation (n + 1) (boundaryRelSubdivision (n + 1) K) := by
+    CoherentOrientation (n + 1) (PiecewiseLinear.boundaryRelSubdivision (n + 1) K) := by
   exact o.relativeSubdivision hK (boundaryComplex_faces_subset (n + 1) K)
     (fun s hs => ((hK.mem_boundaryComplex_faces_iff K).mp hs).2.1)
 
@@ -5185,7 +5185,7 @@ open Classical in
 theorem IsOrientable.double
     [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {n : ℕ} (hK : IsCombinatorialManifoldWithBoundary (n + 2) K)
-    (h : IsOrientable (n + 2) K) : IsOrientable (n + 2) (double (n + 2) K) := by
+    (h : IsOrientable (n + 2) K) : IsOrientable (n + 2) (PiecewiseLinear.double (n + 2) K) := by
   classical
   obtain ⟨o⟩ := h
   let R := boundaryRelSubdivision (n + 2) K
@@ -5595,7 +5595,7 @@ open Classical in
 noncomputable def CoherentOrientation.simplicialComponent
     {n : ℕ} {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
     (o : CoherentOrientation n K) (c : SimplicialComponent K) :
-    CoherentOrientation n (simplicialComponent K c) where
+    CoherentOrientation n (PiecewiseLinear.simplicialComponent K c) where
   vertexOrder := o.vertexOrder
   sign := o.sign
   sign_top := by
@@ -5616,7 +5616,7 @@ open Classical in
 theorem IsOrientable.simplicialComponent
     {n : ℕ} {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
     (h : IsOrientable n K) (c : SimplicialComponent K) :
-    IsOrientable n (simplicialComponent K c) := by
+    IsOrientable n (PiecewiseLinear.simplicialComponent K c) := by
   obtain ⟨o⟩ := h
   exact ⟨o.simplicialComponent c⟩
 

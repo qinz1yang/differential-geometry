@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem mem_boundary_piece_S39 {C : CompactCarrier.{u}} {D : C.Components} {j : Fin D.count}
+theorem mem_boundary_piece {C : CompactCarrier.{u}} {D : C.Components} {j : Fin D.count}
     {x : (componentCarrier C D j).Carrier} :
     x ∈ (componentCarrier C D j).model.boundary (componentCarrier C D j).Carrier ↔
       x.val ∈ C.model.boundary C.Carrier := by
@@ -20,17 +20,17 @@ theorem mem_boundary_piece_S39 {C : CompactCarrier.{u}} {D : C.Components} {j : 
 
 section Cut
 
-variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
+variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
 
-theorem mem_boundary_block_iff_S39 {F : CollaredTorusFamily_C2a M.Carrier}
-    {j : Fin (cutPresentation_S12 M F).toTorusDecomposition.components.count}
-    (hnoleft : ∀ x : ((cutPresentation_S12 M F).toTorusDecomposition.component j).Carrier,
+theorem mem_cutBlock_boundary_iff {F : CollaredTorusFamily M.Carrier}
+    {j : Fin (cutPresentation M F).toTorusDecomposition.components.count}
+    (hnoleft : ∀ x : ((cutPresentation M F).toTorusDecomposition.component j).Carrier,
       ∀ (i : Fin F.count) (t : Torus), x.val.1 ≠ F.collar i (t, -1 / 2))
-    {x : ((cutPresentation_S12 M F).toTorusDecomposition.component j).Carrier} :
-    x ∈ ((cutPresentation_S12 M F).toTorusDecomposition.component j).model.boundary
-        ((cutPresentation_S12 M F).toTorusDecomposition.component j).Carrier ↔
+    {x : ((cutPresentation M F).toTorusDecomposition.component j).Carrier} :
+    x ∈ ((cutPresentation M F).toTorusDecomposition.component j).model.boundary
+        ((cutPresentation M F).toTorusDecomposition.component j).Carrier ↔
       ∃ (i : Fin F.count) (t : Torus), x.val.1 = F.collar i (t, 1 / 2) := by
-  refine mem_boundary_piece_S39.trans ((cutIncl_boundary_iff_C2a F x.val).trans ?_)
+  refine mem_boundary_piece.trans ((cutIncl_boundary_iff_C2a F x.val).trans ?_)
   constructor
   · rintro ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩
     · exact ⟨i, t, ht⟩
@@ -38,7 +38,7 @@ theorem mem_boundary_block_iff_S39 {F : CollaredTorusFamily_C2a M.Carrier}
   · rintro ⟨i, t, ht⟩
     exact ⟨i, Or.inl ⟨t, ht⟩⟩
 
-theorem right_torus_injective_S39 {i k : Fin F.count} {t t' : Torus}
+theorem right_torus_injective {i k : Fin F.count} {t t' : Torus}
     (h : F.collar i (t, 1 / 2) = F.collar k (t', 1 / 2)) : i = k := by
   by_contra hik
   have hs : ((t, (1 / 2 : ℝ)) : Torus × ℝ) ∈ (F.collar i).source := by

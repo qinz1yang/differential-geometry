@@ -1,5 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CollapsedBallGeometry
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -117,7 +119,7 @@ theorem ancientKappaThree_collapsedBall_reducedVolume_upper
       (F.S.base.metric (-tau)) hcomplete hRic p).2 (r * ((j : ℝ) + 2)) (by positivity)
     have homega : euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
       simp only [euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
-        ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
+        _root_.ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
     rw [hdim, homega, ← ENNReal.ofReal_mul (by positivity)] at h
     convert h using 1
     congr 1

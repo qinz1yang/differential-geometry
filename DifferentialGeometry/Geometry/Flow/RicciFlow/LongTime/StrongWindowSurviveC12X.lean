@@ -17,9 +17,9 @@ universe u
 
 namespace ObservedHistory
 
-structure SpliceSurvivor_C12X (H : ObservedHistory.{u}) {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
+structure SpliceSurvivor (H : ObservedHistory.{u}) {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
-    (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (k : Fin (H.eventCount + 1))
+    (D : IncomingBackwardNeckDeep H i neck r θ) (k : Fin (H.eventCount + 1))
     (hik : i.succ ≤ k) where
   first : Fin (H.eventCount + 1)
   first_le : first ≤ i.castSucc
@@ -88,7 +88,7 @@ private theorem s16i_exists_first (H : ObservedHistory.{u}) (i : Fin H.eventCoun
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
 
-private theorem s16i_deepChart_self (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
+private theorem s16i_deepChart_self (D : IncomingBackwardNeckDeep H i neck r θ)
     (ha : H.time i.succ - θ * r ^ 2 < H.time i.succ) (u : neckBuffer δ) :
     D.deepChart i le_rfl ha u = (neck.chart u).1 := by
   have hr : H.time i.succ - r ^ 2 < H.time i.succ := by
@@ -97,7 +97,7 @@ private theorem s16i_deepChart_self (D : IncomingBackwardNeckDeep_C12X H i neck 
   rw [D.deepChart_eq i le_rfl hr ha]
   exact D.terminal_chart hr u
 
-private def s16i_stageTrace (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
+private def s16i_stageTrace (D : IncomingBackwardNeckDeep H i neck r θ)
     {first : Fin (H.eventCount + 1)} (hfi : first ≤ i.castSucc)
     (hstart : ∀ j : Fin H.eventCount, first ≤ j.castSucc →
       H.time i.succ - θ * r ^ 2 < H.time j.succ)
@@ -109,7 +109,7 @@ private def s16i_stageTrace (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
   crossing j hf hl :=
     D.deep_crossing j (s16i_lt hl) (hstart _ hf) (hstart _ (hf.trans j.castSucc_lt_succ.le)) u
 
-private theorem s16i_mem_domain (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
+private theorem s16i_mem_domain (D : IncomingBackwardNeckDeep H i neck r θ)
     {first : Fin (H.eventCount + 1)} (hfi : first ≤ i.castSucc)
     (hstart : ∀ j : Fin H.eventCount, first ≤ j.castSucc →
       H.time i.succ - θ * r ^ 2 < H.time j.succ)
@@ -136,9 +136,9 @@ private theorem s16i_mem_domain (D : IncomingBackwardNeckDeep_C12X H i neck r θ
 
 namespace ObservedHistory
 
-theorem nonempty_spliceSurvivor_C12X (D : IncomingBackwardNeckDeep_C12X H i neck r θ)
+theorem nonempty_spliceSurvivor (D : IncomingBackwardNeckDeep H i neck r θ)
     (k : Fin (H.eventCount + 1)) (hik : i.succ ≤ k) :
-    Nonempty (H.SpliceSurvivor_C12X D k hik) := by
+    Nonempty (H.SpliceSurvivor D k hik) := by
   have hr2 : 0 < θ * r ^ 2 :=
     mul_pos (lt_of_lt_of_le one_pos D.one_le_depth) (pow_pos D.radius_pos 2)
   obtain ⟨first, hfi, htf, hstart⟩ :=
@@ -191,10 +191,10 @@ theorem nonempty_spliceSurvivor_C12X (D : IncomingBackwardNeckDeep_C12X H i neck
     have h2 : Ψ ⟨u, h1⟩ = ⟨z.val, hz⟩ := hπi ((hπΨ _).trans hzπ.symm)
     rw [h2]
 
-namespace SpliceSurvivor_C12X
+namespace SpliceSurvivor
 
-variable {D : IncomingBackwardNeckDeep_C12X H i neck r θ} {k : Fin (H.eventCount + 1)}
-  {hik : i.succ ≤ k} (Sv : H.SpliceSurvivor_C12X D k hik)
+variable {D : IncomingBackwardNeckDeep H i neck r θ} {k : Fin (H.eventCount + 1)}
+  {hik : i.succ ≤ k} (Sv : H.SpliceSurvivor D k hik)
 
 theorem hle : Sv.first ≤ k := Sv.first_le.trans (i.castSucc_lt_succ.le.trans hik)
 
@@ -222,7 +222,7 @@ theorem val_eq_of_succ_eq (u : Sv.U) (z : H.backwardSurvivorDomain i.succ k hik)
   have h2 := H.backwardSurvivorMap_injective i.succ k hik i.succ le_rfl hik (hz.trans h1.symm)
   rw [h2]
 
-end SpliceSurvivor_C12X
+end SpliceSurvivor
 
 end ObservedHistory
 

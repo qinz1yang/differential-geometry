@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianScalarSource
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeRestriction
 
 noncomputable section
 
@@ -36,14 +37,8 @@ private theorem ae_eq_weakPartialLp_of_restrict
       (fun z => G (t, z)) (g t) U)
     (hfg : ∀ᵐ t ∂ν, f t =ᵐ[volume.restrict U] g t) :
     ∀ᵐ t ∂ν, (fun z => F (t, z)) =ᵐ[volume.restrict U] fun z => G (t, z) := by
-  filter_upwards [hF.filter_mono (ae_mono hνμ), hG, hfg,
-    ((Lp.memLp F).prodMk_left (by norm_num)).filter_mono (ae_mono hνμ),
-    (Lp.memLp G).prodMk_left (by norm_num)] with t ht ht₀ he hm hm₀
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hU
-    (hasWeakPartialDeriv_congr_ae hU i he
-      (DeGiorgi.HasWeakPartialDeriv.restrict hU hUV ht)) ht₀
-    ((hm.mono_measure (Measure.restrict_mono hUV le_rfl)).locallyIntegrable (by norm_num))
-    (hm₀.locallyIntegrable (by norm_num))
+  exact DifferentialGeometry.Analysis.Sobolev.ae_eq_of_hasWeakPartialDeriv_of_ae_eq
+    hU hUV hνμ i hF hG hfg
 
 theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
     {q : SmoothRiemannianMetric I_hs M}

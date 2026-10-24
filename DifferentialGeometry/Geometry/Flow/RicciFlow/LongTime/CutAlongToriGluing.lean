@@ -12,57 +12,55 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Param
 
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] {F : CollaredTorusFamily_C2a N}
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] {F : CollaredTorusFamily N}
 
-def sideParam_C2a (ε h : ℝ) : ℝ := ε * (1/2 + h/2)
+def sideParam (ε h : ℝ) : ℝ := ε * (1/2 + h/2)
 
-theorem sideParam_mem_source_C2a {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (t : Torus) (h0 : 0 ≤ h)
-    (h1 : h < 1) : (t, sideParam_C2a ε h) ∈ signedCollarSource := by
-  rcases hε with rfl | rfl <;> exact ⟨by simp only [sideParam_C2a]; linarith,
-    by simp only [sideParam_C2a]; linarith⟩
+theorem sideParam_mem_source {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (t : Torus) (h0 : 0 ≤ h)
+    (h1 : h < 1) : (t, sideParam ε h) ∈ signedCollarSource := by
+  rcases hε with rfl | rfl <;> exact ⟨by simp only [sideParam]; linarith,
+    by simp only [sideParam]; linarith⟩
 
-theorem sideParam_abs_C2a {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (h0 : 0 ≤ h) :
-    1/2 ≤ |sideParam_C2a ε h| := by
+theorem sideParam_abs {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (h0 : 0 ≤ h) :
+    1/2 ≤ |sideParam ε h| := by
   rcases hε with rfl | rfl
-  · simp only [sideParam_C2a]; rw [abs_of_nonneg (by linarith)]; linarith
-  · simp only [sideParam_C2a]; rw [abs_of_nonpos (by linarith)]; linarith
+  · simp only [sideParam]; rw [abs_of_nonneg (by linarith)]; linarith
+  · simp only [sideParam]; rw [abs_of_nonpos (by linarith)]; linarith
 
-theorem sideParam_zero_C2a {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
-    sideParam_C2a ε 0 = 1/2 ∨ sideParam_C2a ε 0 = -1/2 := by
+theorem sideParam_zero {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
+    sideParam ε 0 = 1/2 ∨ sideParam ε 0 = -1/2 := by
   rcases hε with rfl | rfl
-  · left; simp [sideParam_C2a]
-  · right; simp [sideParam_C2a]; norm_num
+  · left; simp [sideParam]
+  · right; simp [sideParam]; norm_num
 
 end Param
 
 section SideCollar
 
-variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
+variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
   (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1)
 
 include hε in
-theorem sideMem_C2a (t : Torus) {h : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) :
-    F.collar i (t, sideParam_C2a ε h) ∈ cutSet_C2a F :=
-  collar_mem_cutSet_C2a i (sideParam_mem_source_C2a hε t h0 h1) (sideParam_abs_C2a hε h0)
+theorem sideMem (t : Torus) {h : ℝ} (h0 : 0 ≤ h) (h1 : h < 1) :
+    F.collar i (t, sideParam ε h) ∈ cutSet F :=
+  collar_mem_cutSet i (sideParam_mem_source hε t h0 h1) (sideParam_abs hε h0)
 
-def sideTorus_C2a (t : Torus) : ↥(cutSet_C2a F) :=
-  ⟨F.collar i (t, sideParam_C2a ε 0), sideMem_C2a F i hε t le_rfl zero_lt_one⟩
+def sideTorus (t : Torus) : ↥(cutSet F) :=
+  ⟨F.collar i (t, sideParam ε 0), sideMem F i hε t le_rfl zero_lt_one⟩
 
-def sideFun_C2a (p : Torus × EuclideanHalfSpace 1) : ↥(cutSet_C2a F) :=
+def sideFun (p : Torus × EuclideanHalfSpace 1) : ↥(cutSet F) :=
   if hp : p.2.val 0 < 1 then
-    ⟨F.collar i (p.1, sideParam_C2a ε (p.2.val 0)), sideMem_C2a F i hε p.1 p.2.2 hp⟩
-  else sideTorus_C2a F i hε p.1
+    ⟨F.collar i (p.1, sideParam ε (p.2.val 0)), sideMem F i hε p.1 p.2.2 hp⟩
+  else sideTorus F i hε p.1
 
-def sideInv_C2a (x : ↥(cutSet_C2a F)) : Torus × EuclideanHalfSpace 1 :=
+def sideInv (x : ↥(cutSet F)) : Torus × EuclideanHalfSpace 1 :=
   (((F.collar i).symm x.1).1, halfSpaceOneLift (2 * (ε * ((F.collar i).symm x.1).2) - 1))
 
-def sideTarget_C2a : Set ↥(cutSet_C2a F) :=
+def sideTarget : Set ↥(cutSet F) :=
   {x | x.1 ∈ F.collar i '' (univ ×ˢ {s : ℝ | 1/4 < ε * s ∧ ε * s < 1})}
 
-
-
 include hε in
-theorem sideTarget_param_C2a {x : ↥(cutSet_C2a F)} (hx : x ∈ sideTarget_C2a (ε := ε) F i) :
+theorem sideTarget_param {x : ↥(cutSet F)} (hx : x ∈ sideTarget (ε := ε) F i) :
     (F.collar i).symm x.1 ∈ signedCollarSource ∧ F.collar i ((F.collar i).symm x.1) = x.1 ∧
       1/2 ≤ ε * ((F.collar i).symm x.1).2 ∧ ε * ((F.collar i).symm x.1).2 < 1 := by
   obtain ⟨q, ⟨-, h1, h2⟩, hq⟩ := hx
@@ -73,7 +71,7 @@ theorem sideTarget_param_C2a {x : ↥(cutSet_C2a F)} (hx : x ∈ sideTarget_C2a 
     rw [← hq]; exact (F.collar i).left_inv hqsrc
   rw [hsymm]
   refine ⟨hqs, hq, ?_, h2⟩
-  have hK : x.1 ∈ cutSet_C2a F := x.2
+  have hK : x.1 ∈ cutSet F := x.2
   have hnot : ¬ (-1/2 < q.2 ∧ q.2 < 1/2) := by
     rw [← collar_mem_tubeOpen_iff_C2a i hqs, hq]
     intro h; exact (mem_compl_iff _ _).mp hK (mem_iUnion.mpr ⟨i, h⟩)
@@ -84,41 +82,41 @@ theorem sideTarget_param_C2a {x : ↥(cutSet_C2a F)} (hx : x ∈ sideTarget_C2a 
     by_contra hc; exact hnot ⟨by linarith, by linarith⟩
 
 include hε in
-theorem eps_mul_sideParam_C2a (h : ℝ) : ε * sideParam_C2a ε h = 1/2 + h/2 := by
-  rcases hε with rfl | rfl <;> simp only [sideParam_C2a] <;> ring
+theorem eps_mul_sideParam (h : ℝ) : ε * sideParam ε h = 1/2 + h/2 := by
+  rcases hε with rfl | rfl <;> simp only [sideParam] <;> ring
 
 include hε in
-theorem sideParam_inv_C2a (s : ℝ) : sideParam_C2a ε (2 * (ε * s) - 1) = s := by
-  rcases hε with rfl | rfl <;> simp only [sideParam_C2a] <;> ring
+theorem sideParam_inv (s : ℝ) : sideParam ε (2 * (ε * s) - 1) = s := by
+  rcases hε with rfl | rfl <;> simp only [sideParam] <;> ring
 
-theorem sideFun_val_C2a {p : Torus × EuclideanHalfSpace 1} (hp : p.2.val 0 < 1) :
-    (sideFun_C2a F i hε p).1 = F.collar i (p.1, sideParam_C2a ε (p.2.val 0)) := by
-  unfold sideFun_C2a; rw [dite_eq_left hp]
+theorem sideFun_val {p : Torus × EuclideanHalfSpace 1} (hp : p.2.val 0 < 1) :
+    (sideFun F i hε p).1 = F.collar i (p.1, sideParam ε (p.2.val 0)) := by
+  unfold sideFun; rw [dite_eq_left hp]
 
 include hε in
-theorem sideTarget_subset_target_C2a {x : ↥(cutSet_C2a F)}
-    (hx : x ∈ sideTarget_C2a (ε := ε) F i) : x.1 ∈ (F.collar i).target := by
+theorem sideTarget_subset_target {x : ↥(cutSet F)}
+    (hx : x ∈ sideTarget (ε := ε) F i) : x.1 ∈ (F.collar i).target := by
   obtain ⟨q, hq, hqx⟩ := hx
   rw [← hqx]
   refine (F.collar i).map_source (by rw [F.source_eq]; obtain ⟨-, h1, h2⟩ := hq; rcases hε with rfl | rfl <;> exact ⟨by linarith, by linarith⟩)
 
-def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cutSet_C2a F) where
-  toFun := sideFun_C2a F i hε
-  invFun := sideInv_C2a F i (ε := ε)
+def sideHomeo : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cutSet F) where
+  toFun := sideFun F i hε
+  invFun := sideInv F i (ε := ε)
   source := halfCollarSource
-  target := sideTarget_C2a (ε := ε) F i
+  target := sideTarget (ε := ε) F i
   map_source' := by
     intro p hp
     have hp' : p.2.val 0 < 1 := hp
-    refine ⟨(p.1, sideParam_C2a ε (p.2.val 0)), ⟨trivial, ?_, ?_⟩, ?_⟩
-    · change 1/4 < ε * sideParam_C2a ε (p.2.val 0)
-      rw [eps_mul_sideParam_C2a hε]; have := p.2.2; change 0 ≤ p.2.val 0 at this; linarith
-    · change ε * sideParam_C2a ε (p.2.val 0) < 1
-      rw [eps_mul_sideParam_C2a hε]; linarith
-    · rw [sideFun_val_C2a F i hε hp']
+    refine ⟨(p.1, sideParam ε (p.2.val 0)), ⟨trivial, ?_, ?_⟩, ?_⟩
+    · change 1/4 < ε * sideParam ε (p.2.val 0)
+      rw [eps_mul_sideParam hε]; have := p.2.2; change 0 ≤ p.2.val 0 at this; linarith
+    · change ε * sideParam ε (p.2.val 0) < 1
+      rw [eps_mul_sideParam hε]; linarith
+    · rw [sideFun_val F i hε hp']
   map_target' := by
     intro x hx
-    obtain ⟨-, -, h1, h2⟩ := sideTarget_param_C2a F i hε hx
+    obtain ⟨-, -, h1, h2⟩ := sideTarget_param F i hε hx
     change (halfSpaceOneLift _).val 0 < 1
     rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero]
     exact max_lt (by linarith) one_pos
@@ -126,35 +124,35 @@ def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cu
     intro p hp
     have hp' : p.2.val 0 < 1 := hp
     have h0 : 0 ≤ p.2.val 0 := p.2.2
-    have hs := sideParam_mem_source_C2a hε p.1 h0 hp'
-    have hs' : (p.1, sideParam_C2a ε (p.2.val 0)) ∈ (F.collar i).source := by
+    have hs := sideParam_mem_source hε p.1 h0 hp'
+    have hs' : (p.1, sideParam ε (p.2.val 0)) ∈ (F.collar i).source := by
       rw [F.source_eq]; exact hs
-    change sideInv_C2a F i (sideFun_C2a F i hε p) = p
-    unfold sideInv_C2a
-    have hl : (F.collar i).symm.toPartialEquiv ((F.collar i).toPartialEquiv (p.1, sideParam_C2a ε (p.2.val 0))) = (p.1, sideParam_C2a ε (p.2.val 0)) := (F.collar i).left_inv hs'
-    rw [sideFun_val_C2a F i hε hp']
+    change sideInv F i (sideFun F i hε p) = p
+    unfold sideInv
+    have hl : (F.collar i).symm.toPartialEquiv ((F.collar i).toPartialEquiv (p.1, sideParam ε (p.2.val 0))) = (p.1, sideParam ε (p.2.val 0)) := (F.collar i).left_inv hs'
+    rw [sideFun_val F i hε hp']
     simp only [hl]
     refine Prod.ext rfl ?_
-    change halfSpaceOneLift (2 * (ε * sideParam_C2a ε (p.2.val 0)) - 1) = p.2
-    rw [eps_mul_sideParam_C2a hε]
+    change halfSpaceOneLift (2 * (ε * sideParam ε (p.2.val 0)) - 1) = p.2
+    rw [eps_mul_sideParam hε]
     have : 2 * (1/2 + p.2.val 0 / 2) - 1 = p.2.val 0 := by ring
     rw [this]; exact DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord p.2
   right_inv' := by
     intro x hx
-    obtain ⟨hqs, hq, h1, h2⟩ := sideTarget_param_C2a F i hε hx
+    obtain ⟨hqs, hq, h1, h2⟩ := sideTarget_param F i hε hx
     set q := (F.collar i).symm x.1 with hqdef
     have hlift : (halfSpaceOneLift (2 * (ε * q.2) - 1)).val 0 = 2 * (ε * q.2) - 1 := by
       rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero]; exact max_eq_left (by linarith)
     have hlt : (halfSpaceOneLift (2 * (ε * q.2) - 1)).val 0 < 1 := by rw [hlift]; linarith
     apply Subtype.ext
-    have hinv : sideInv_C2a F i (ε := ε) x = (q.1, halfSpaceOneLift (2 * (ε * q.2) - 1)) := rfl
-    rw [hinv, sideFun_val_C2a F i hε (p := (q.1, halfSpaceOneLift (2 * (ε * q.2) - 1))) hlt]
-    change F.collar i (q.1, sideParam_C2a ε ((halfSpaceOneLift (2 * (ε * q.2) - 1)).val 0)) = x.1
-    rw [hlift, sideParam_inv_C2a hε]
+    have hinv : sideInv F i (ε := ε) x = (q.1, halfSpaceOneLift (2 * (ε * q.2) - 1)) := rfl
+    rw [hinv, sideFun_val F i hε (p := (q.1, halfSpaceOneLift (2 * (ε * q.2) - 1))) hlt]
+    change F.collar i (q.1, sideParam ε ((halfSpaceOneLift (2 * (ε * q.2) - 1)).val 0)) = x.1
+    rw [hlift, sideParam_inv hε]
     exact hq
   open_source := isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)) continuous_const
   open_target := by
-    have : sideTarget_C2a (ε := ε) F i =
+    have : sideTarget (ε := ε) F i =
         Subtype.val ⁻¹' (F.collar i '' (univ ×ˢ {s : ℝ | 1/4 < ε * s ∧ ε * s < 1})) := rfl
     rw [this]
     refine IsOpen.preimage continuous_subtype_val ?_
@@ -168,232 +166,232 @@ def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cu
   continuousOn_toFun := by
     rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
     have hρ : Continuous (fun p : Torus × EuclideanHalfSpace 1 =>
-        ((p.1, sideParam_C2a ε (p.2.val 0)) : Torus × ℝ)) := by
+        ((p.1, sideParam ε (p.2.val 0)) : Torus × ℝ)) := by
       refine continuous_fst.prodMk ?_
       have hc : Continuous (fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0) :=
         (EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)
       exact continuous_const.mul (continuous_const.add (hc.div_const 2))
     have h1 : ContinuousOn (fun p : Torus × EuclideanHalfSpace 1 =>
-        F.collar i (p.1, sideParam_C2a ε (p.2.val 0))) halfCollarSource := by
+        F.collar i (p.1, sideParam ε (p.2.val 0))) halfCollarSource := by
       refine ContinuousOn.comp (g := F.collar i) (F.collar i).toOpenPartialHomeomorph.continuousOn
         hρ.continuousOn ?_
       intro p hp
       have hp' : p.2.val 0 < 1 := hp
       have h0 : 0 ≤ p.2.val 0 := p.2.2
       change _ ∈ (F.collar i).source
-      rw [F.source_eq]; exact sideParam_mem_source_C2a hε p.1 h0 hp'
+      rw [F.source_eq]; exact sideParam_mem_source hε p.1 h0 hp'
     refine h1.congr ?_
     intro p hp
-    exact sideFun_val_C2a F i hε hp
+    exact sideFun_val F i hε hp
   continuousOn_invFun := by
-    have hsym : ContinuousOn (fun x : ↥(cutSet_C2a F) => (F.collar i).symm x.1)
-        (sideTarget_C2a (ε := ε) F i) :=
+    have hsym : ContinuousOn (fun x : ↥(cutSet F) => (F.collar i).symm x.1)
+        (sideTarget (ε := ε) F i) :=
       (F.collar i).symm.toOpenPartialHomeomorph.continuousOn.comp
         continuous_subtype_val.continuousOn
-        (fun x hx => sideTarget_subset_target_C2a F i hε hx)
+        (fun x hx => sideTarget_subset_target F i hε hx)
     refine hsym.fst.prodMk ?_
     refine ContinuousOn.comp (g := halfSpaceOneLift) contMDiffOn_halfSpaceOneLift.continuousOn
       (continuousOn_const.mul hsym.snd |>.const_smul (2 : ℝ) |>.sub continuousOn_const) ?_
     intro x hx
-    obtain ⟨-, -, h1, -⟩ := sideTarget_param_C2a F i hε hx
+    obtain ⟨-, -, h1, -⟩ := sideTarget_param F i hε hx
     change 0 ≤ 2 * (ε * ((F.collar i).symm x.1).2) - 1
     linarith
 
-def sideCollar_C2a : PartialDiffeomorph halfCollarModel (cutCarrier_C2a F).model
-    (Torus × EuclideanHalfSpace 1) (cutCarrier_C2a F).Carrier ∞ :=
-  { sideHomeo_C2a F i hε with
+def sideCollar : PartialDiffeomorph halfCollarModel (cutCarrier F).model
+    (Torus × EuclideanHalfSpace 1) (cutCarrier F).Carrier ∞ :=
+  { sideHomeo F i hε with
     contMDiffOn_toFun := by
-      refine ((cutAtlas_C2a F).contMDiffOn_iff_subtype_val _ _).mpr ?_
+      refine ((cutAtlas F).contMDiffOn_iff_subtype_val _ _).mpr ?_
       have hcoord : ContMDiff halfCollarModel 𝓘(ℝ, ℝ) ∞
           (fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0) :=
         contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd
       have hρ : ContMDiff halfCollarModel signedCollarModel ∞
           (fun p : Torus × EuclideanHalfSpace 1 =>
-            ((p.1, sideParam_C2a ε (p.2.val 0)) : Torus × ℝ)) := by
+            ((p.1, sideParam ε (p.2.val 0)) : Torus × ℝ)) := by
         refine contMDiff_fst.prodMk ?_
         exact ((contDiff_const.mul (contDiff_const.add (contDiff_id.div_const 2))).contMDiff
           (f := fun r : ℝ => ε * (1/2 + r/2))).comp hcoord
       have h1 : ContMDiffOn halfCollarModel (𝓡 3) ∞
           (fun p : Torus × EuclideanHalfSpace 1 =>
-            F.collar i (p.1, sideParam_C2a ε (p.2.val 0))) halfCollarSource := by
+            F.collar i (p.1, sideParam ε (p.2.val 0))) halfCollarSource := by
         refine ContMDiffOn.comp (g := F.collar i) (F.collar i).contMDiffOn hρ.contMDiffOn ?_
         intro p hp
         have hp' : p.2.val 0 < 1 := hp
         have h0 : 0 ≤ p.2.val 0 := p.2.2
         change _ ∈ (F.collar i).source
-        rw [F.source_eq]; exact sideParam_mem_source_C2a hε p.1 h0 hp'
+        rw [F.source_eq]; exact sideParam_mem_source hε p.1 h0 hp'
       refine h1.congr ?_
       intro p hp
-      exact sideFun_val_C2a F i hε hp
+      exact sideFun_val F i hε hp
     contMDiffOn_invFun := by
-      let _ : ChartedSpace (EuclideanHalfSpace 3) ↥(cutSet_C2a F) := (cutAtlas_C2a F).toChartedSpace
+      let _ : ChartedSpace (EuclideanHalfSpace 3) ↥(cutSet F) := (cutAtlas F).toChartedSpace
       have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
-          (Subtype.val : ↥(cutSet_C2a F) → M.Carrier) :=
-        (cutAtlas_C2a F).contMDiff_subtype_val
+          (Subtype.val : ↥(cutSet F) → M.Carrier) :=
+        (cutAtlas F).contMDiff_subtype_val
       have hsym : ContMDiffOn (𝓡∂ 3) signedCollarModel ∞
-          (fun x : ↥(cutSet_C2a F) => (F.collar i).symm x.1) (sideTarget_C2a (ε := ε) F i) :=
+          (fun x : ↥(cutSet F) => (F.collar i).symm x.1) (sideTarget (ε := ε) F i) :=
         ContMDiffOn.comp (g := (F.collar i).symm) (F.collar i).symm.contMDiffOn
-          hval.contMDiffOn (fun x hx => sideTarget_subset_target_C2a F i hε hx)
+          hval.contMDiffOn (fun x hx => sideTarget_subset_target F i hε hx)
       refine ContMDiffOn.prodMk (contMDiff_fst.comp_contMDiffOn hsym) ?_
       have h2 : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞
-          (fun x : ↥(cutSet_C2a F) => 2 * (ε * ((F.collar i).symm x.1).2) - 1)
-          (sideTarget_C2a (ε := ε) F i) :=
+          (fun x : ↥(cutSet F) => 2 * (ε * ((F.collar i).symm x.1).2) - 1)
+          (sideTarget (ε := ε) F i) :=
         ((contDiff_const.mul (contDiff_const.mul contDiff_id)).sub contDiff_const).contMDiff.comp_contMDiffOn
           (contMDiff_snd.comp_contMDiffOn hsym)
       refine ContMDiffOn.comp (g := halfSpaceOneLift) contMDiffOn_halfSpaceOneLift h2 ?_
       intro x hx
-      obtain ⟨-, -, h1, -⟩ := sideTarget_param_C2a F i hε hx
+      obtain ⟨-, -, h1, -⟩ := sideTarget_param F i hε hx
       change 0 ≤ 2 * (ε * ((F.collar i).symm x.1).2) - 1
       linarith }
 
-theorem sideCollar_source_C2a : (sideCollar_C2a F i hε).source = halfCollarSource := rfl
+theorem sideCollar_source : (sideCollar F i hε).source = halfCollarSource := rfl
 
-theorem sideCollar_zero_C2a (t : Torus) :
-    sideCollar_C2a F i hε (t, halfZero) = sideTorus_C2a F i hε t := by
+theorem sideCollar_zero (t : Torus) :
+    sideCollar F i hε (t, halfZero) = sideTorus F i hε t := by
   apply Subtype.ext
-  change (sideFun_C2a F i hε (t, halfZero)).1 = _
-  rw [sideFun_val_C2a F i hε (p := (t, halfZero)) (by change (0:ℝ) < 1; norm_num)]
+  change (sideFun F i hε (t, halfZero)).1 = _
+  rw [sideFun_val F i hε (p := (t, halfZero)) (by change (0:ℝ) < 1; norm_num)]
   rfl
 
-theorem sideCollar_val_C2a {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    (sideCollar_C2a F i hε p).1 = F.collar i (p.1, sideParam_C2a ε (p.2.val 0)) :=
-  sideFun_val_C2a F i hε hp
+theorem sideCollar_val {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
+    (sideCollar F i hε p).1 = F.collar i (p.1, sideParam ε (p.2.val 0)) :=
+  sideFun_val F i hε hp
 
 include hε in
-theorem sideTorus_val_C2a (t : Torus) : (sideTorus_C2a F i hε t).1 =
-    F.collar i (t, sideParam_C2a ε 0) := rfl
+theorem sideTorus_val (t : Torus) : (sideTorus F i hε t).1 =
+    F.collar i (t, sideParam ε 0) := rfl
 
-theorem continuous_sideTorus_C2a : Continuous (sideTorus_C2a F i hε) := by
+theorem continuous_sideTorus : Continuous (sideTorus F i hε) := by
   refine Continuous.subtype_mk ?_ _
-  have h1 : Continuous (fun t : Torus => ((t, sideParam_C2a ε 0) : Torus × ℝ)) :=
+  have h1 : Continuous (fun t : Torus => ((t, sideParam ε 0) : Torus × ℝ)) :=
     continuous_id.prodMk continuous_const
   refine ContinuousOn.comp_continuous (F.collar i).toOpenPartialHomeomorph.continuousOn h1 ?_
   intro t
   change _ ∈ (F.collar i).source
-  rw [F.source_eq]; exact sideParam_mem_source_C2a hε t le_rfl zero_lt_one
+  rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one
 
-theorem injective_sideTorus_C2a : Function.Injective (sideTorus_C2a F i hε) := by
+theorem injective_sideTorus : Function.Injective (sideTorus F i hε) := by
   intro t t' h
-  have h1 : F.collar i (t, sideParam_C2a ε 0) = F.collar i (t', sideParam_C2a ε 0) :=
+  have h1 : F.collar i (t, sideParam ε 0) = F.collar i (t', sideParam ε 0) :=
     congrArg Subtype.val h
-  have hs := fun t : Torus => show (t, sideParam_C2a ε 0) ∈ (F.collar i).source by
-    rw [F.source_eq]; exact sideParam_mem_source_C2a hε t le_rfl zero_lt_one
+  have hs := fun t : Torus => show (t, sideParam ε 0) ∈ (F.collar i).source by
+    rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one
   have := (F.collar i).toOpenPartialHomeomorph.injOn (hs t) (hs t') h1
   exact (Prod.ext_iff.mp this).1
 
-def sideSet_C2a : Set ↥(cutSet_C2a F) := range (sideTorus_C2a F i hε)
+def sideSet : Set ↥(cutSet F) := range (sideTorus F i hε)
 
-def sideParamHomeo_C2a : Torus ≃ₜ sideSet_C2a F i hε :=
-  ((continuous_sideTorus_C2a F i hε).isClosedEmbedding (injective_sideTorus_C2a F i hε)).isEmbedding.toHomeomorph
+def sideParamHomeo : Torus ≃ₜ sideSet F i hε :=
+  ((continuous_sideTorus F i hε).isClosedEmbedding (injective_sideTorus F i hε)).isEmbedding.toHomeomorph
 
-theorem sideParamHomeo_val_C2a (t : Torus) :
-    ((sideParamHomeo_C2a F i hε) t).1 = sideTorus_C2a F i hε t := rfl
+theorem sideParamHomeo_val (t : Torus) :
+    ((sideParamHomeo F i hε) t).1 = sideTorus F i hε t := rfl
 
 end SideCollar
 
 section Gluing
 
-variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
+variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
 
 theorem hL_C2a : ((-1 : ℝ) = 1 ∨ (-1 : ℝ) = -1) := Or.inr rfl
 theorem hR_C2a : ((1 : ℝ) = 1 ∨ (1 : ℝ) = -1) := Or.inl rfl
 
-theorem sideSet_val_C2a (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {x : ↥(cutSet_C2a F)}
-    (hx : x ∈ sideSet_C2a F i hε) : ∃ t, x.1 = F.collar i (t, ε / 2) := by
+theorem sideSet_val (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {x : ↥(cutSet F)}
+    (hx : x ∈ sideSet F i hε) : ∃ t, x.1 = F.collar i (t, ε / 2) := by
   obtain ⟨t, rfl⟩ := hx
   refine ⟨t, ?_⟩
-  rcases hε with rfl | rfl <;> simp [sideTorus_C2a, sideParam_C2a]; try norm_num
+  rcases hε with rfl | rfl <;> simp [sideTorus, sideParam]; try norm_num
 
-theorem sideSet_disjoint_C2a (i : Fin F.count) :
-    Disjoint (sideSet_C2a F i (hL_C2a)) (sideSet_C2a F i (hR_C2a)) := by
+theorem sideSet_disjoint (i : Fin F.count) :
+    Disjoint (sideSet F i (hL_C2a)) (sideSet F i (hR_C2a)) := by
   rw [Set.disjoint_left]
   rintro x ⟨t, rfl⟩ ⟨t', h⟩
-  have h1 : F.collar i (t', sideParam_C2a 1 0) = F.collar i (t, sideParam_C2a (-1) 0) :=
+  have h1 : F.collar i (t', sideParam 1 0) = F.collar i (t, sideParam (-1) 0) :=
     congrArg Subtype.val h
   have hs : ∀ (ε : ℝ) (hε : ε = 1 ∨ ε = -1) (t : Torus),
-      (t, sideParam_C2a ε 0) ∈ (F.collar i).source := fun ε hε t => by
-    rw [F.source_eq]; exact sideParam_mem_source_C2a hε t le_rfl zero_lt_one
+      (t, sideParam ε 0) ∈ (F.collar i).source := fun ε hε t => by
+    rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one
   have := (F.collar i).toOpenPartialHomeomorph.injOn (hs 1 hR_C2a t') (hs (-1) hL_C2a t) h1
   have h2 := (Prod.ext_iff.mp this).2
-  simp [sideParam_C2a] at h2
+  simp [sideParam] at h2
   norm_num at h2
 
-theorem sideSet_closed_C2a (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
-    IsClosed (sideSet_C2a F i hε) :=
-  (isCompact_range (continuous_sideTorus_C2a F i hε)).isClosed
+theorem sideSet_closed (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
+    IsClosed (sideSet F i hε) :=
+  (isCompact_range (continuous_sideTorus F i hε)).isClosed
 
-theorem sideSet_subset_target_C2a (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1)
-    {x : ↥(cutSet_C2a F)} (hx : x ∈ sideSet_C2a F i hε) : x.1 ∈ (F.collar i).target := by
+theorem sideSet_subset_target (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1)
+    {x : ↥(cutSet F)} (hx : x ∈ sideSet F i hε) : x.1 ∈ (F.collar i).target := by
   obtain ⟨t, rfl⟩ := hx
-  exact (F.collar i).map_source (by rw [F.source_eq]; exact sideParam_mem_source_C2a hε t le_rfl zero_lt_one)
+  exact (F.collar i).map_source (by rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one)
 
-theorem sideSet_blocks_disjoint_C2a {i j : Fin F.count} (hij : i ≠ j) :
-    Disjoint (sideSet_C2a F i hL_C2a ∪ sideSet_C2a F i hR_C2a)
-      (sideSet_C2a F j hL_C2a ∪ sideSet_C2a F j hR_C2a) := by
+theorem sideSet_blocks_disjoint {i j : Fin F.count} (hij : i ≠ j) :
+    Disjoint (sideSet F i hL_C2a ∪ sideSet F i hR_C2a)
+      (sideSet F j hL_C2a ∪ sideSet F j hR_C2a) := by
   rw [Set.disjoint_left]
   intro x hx hx'
   have hi : x.1 ∈ (F.collar i).target := by
     rcases hx with h | h
-    · exact sideSet_subset_target_C2a F i hL_C2a h
-    · exact sideSet_subset_target_C2a F i hR_C2a h
+    · exact sideSet_subset_target F i hL_C2a h
+    · exact sideSet_subset_target F i hR_C2a h
   have hj : x.1 ∈ (F.collar j).target := by
     rcases hx' with h | h
-    · exact sideSet_subset_target_C2a F j hL_C2a h
-    · exact sideSet_subset_target_C2a F j hR_C2a h
+    · exact sideSet_subset_target F j hL_C2a h
+    · exact sideSet_subset_target F j hR_C2a h
   exact (Set.disjoint_left.mp (F.disjoint hij)) hi hj
 
-def cutGluing_C2a : TorusGluing (cutCarrier_C2a F) where
+def cutGluing : TorusGluing (cutCarrier F) where
   count := F.count
   gluing :=
-    { left := fun i => sideSet_C2a F i hL_C2a
-      right := fun i => sideSet_C2a F i hR_C2a
-      attaching := fun i => (sideParamHomeo_C2a F i hL_C2a).symm.trans (sideParamHomeo_C2a F i hR_C2a)
-      isClosed_left := fun i => sideSet_closed_C2a F i hL_C2a
-      isClosed_right := fun i => sideSet_closed_C2a F i hR_C2a
-      disjoint_left_right := fun i => sideSet_disjoint_C2a F i
-      disjoint_blocks := fun i j hij => sideSet_blocks_disjoint_C2a F hij }
-  leftParam := fun i => sideParamHomeo_C2a F i hL_C2a
-  rightParam := fun i => sideParamHomeo_C2a F i hR_C2a
+    { left := fun i => sideSet F i hL_C2a
+      right := fun i => sideSet F i hR_C2a
+      attaching := fun i => (sideParamHomeo F i hL_C2a).symm.trans (sideParamHomeo F i hR_C2a)
+      isClosed_left := fun i => sideSet_closed F i hL_C2a
+      isClosed_right := fun i => sideSet_closed F i hR_C2a
+      disjoint_left_right := fun i => sideSet_disjoint F i
+      disjoint_blocks := fun i j hij => sideSet_blocks_disjoint F hij }
+  leftParam := fun i => sideParamHomeo F i hL_C2a
+  rightParam := fun i => sideParamHomeo F i hR_C2a
   matching := fun _ => Diffeomorph.refl torusModel Torus ∞
   matching_eq := fun i t => by
-    change (sideParamHomeo_C2a F i hR_C2a) ((sideParamHomeo_C2a F i hL_C2a).symm
-      ((sideParamHomeo_C2a F i hL_C2a) t)) = (sideParamHomeo_C2a F i hR_C2a) t
+    change (sideParamHomeo F i hR_C2a) ((sideParamHomeo F i hL_C2a).symm
+      ((sideParamHomeo F i hL_C2a) t)) = (sideParamHomeo F i hR_C2a) t
     rw [Homeomorph.symm_apply_apply]
   torusOrientation := fun _ => DifferentialGeometry.Topology.ThreeManifold.Seifert.productTorusOrientation
-  leftCollar := fun i => sideCollar_C2a F i hL_C2a
-  rightCollar := fun i => sideCollar_C2a F i hR_C2a
+  leftCollar := fun i => sideCollar F i hL_C2a
+  rightCollar := fun i => sideCollar F i hR_C2a
   left_source := fun i => rfl
   right_source := fun i => rfl
   left_zero := fun i t => by
-    rw [sideCollar_zero_C2a]; rfl
+    rw [sideCollar_zero]; rfl
   right_zero := fun i t => by
-    rw [sideCollar_zero_C2a]; rfl
+    rw [sideCollar_zero]; rfl
   boundary_exhausted := by
     ext x
     rw [cutIncl_boundary_iff_C2a F x, Set.mem_iUnion]
     constructor
     · rintro ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩
-      · exact ⟨i, Or.inr ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus_C2a, sideParam_C2a])⟩⟩
-      · exact ⟨i, Or.inl ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus_C2a, sideParam_C2a]; norm_num)⟩⟩
+      · exact ⟨i, Or.inr ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus, sideParam])⟩⟩
+      · exact ⟨i, Or.inl ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus, sideParam]; norm_num)⟩⟩
     · rintro ⟨i, h | h⟩
-      · obtain ⟨t, ht⟩ := sideSet_val_C2a F i hL_C2a h
+      · obtain ⟨t, ht⟩ := sideSet_val F i hL_C2a h
         exact ⟨i, Or.inr ⟨t, by rw [ht]⟩⟩
-      · obtain ⟨t, ht⟩ := sideSet_val_C2a F i hR_C2a h
+      · obtain ⟨t, ht⟩ := sideSet_val F i hR_C2a h
         exact ⟨i, Or.inl ⟨t, by rw [ht]⟩⟩
 
-theorem cutGluing_count_C2a : (cutGluing_C2a F).count = F.count := rfl
+theorem cutGluing_count : (cutGluing F).count = F.count := rfl
 
-theorem cutGluing_leftCollar_val_C2a (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
+theorem cutGluing_leftCollar_val (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
-    ((cutGluing_C2a F).leftCollar i p).1 = F.collar i (p.1, -(1/2 + p.2.val 0 / 2)) := by
-  change (sideCollar_C2a F i hL_C2a p).1 = _
-  rw [sideCollar_val_C2a F i hL_C2a hp]; simp [sideParam_C2a]
+    ((cutGluing F).leftCollar i p).1 = F.collar i (p.1, -(1/2 + p.2.val 0 / 2)) := by
+  change (sideCollar F i hL_C2a p).1 = _
+  rw [sideCollar_val F i hL_C2a hp]; simp [sideParam]
 
-theorem cutGluing_rightCollar_val_C2a (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
+theorem cutGluing_rightCollar_val (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
-    ((cutGluing_C2a F).rightCollar i p).1 = F.collar i (p.1, 1/2 + p.2.val 0 / 2) := by
-  change (sideCollar_C2a F i hR_C2a p).1 = _
-  rw [sideCollar_val_C2a F i hR_C2a hp]; simp [sideParam_C2a]
+    ((cutGluing F).rightCollar i p).1 = F.collar i (p.1, 1/2 + p.2.val 0 / 2) := by
+  change (sideCollar F i hR_C2a p).1 = _
+  rw [sideCollar_val F i hR_C2a hp]; simp [sideParam]
 
 end Gluing
 

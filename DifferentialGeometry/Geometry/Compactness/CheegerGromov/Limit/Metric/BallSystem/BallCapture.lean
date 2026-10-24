@@ -69,7 +69,7 @@ theorem tail_ball_system_exists_compact_eventually_ball_subset_image
         dsimp only [coreRadius]
         nlinarith
       let Dcore := (D₀ n k).mono
-        (Metric.closedBall_subset_closedBall hRle) (le_refl (1 / 2 : ℝ)) (by norm_num)
+        (_root_.Metric.closedBall_subset_closedBall hRle) (le_refl (1 / 2 : ℝ)) (by norm_num)
       have hball := PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall (I := I)
         (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
         (hnorm (j₀ + n)) (hnorm ((j₀ + n) + k)) (isCompact_closedBall _ _)

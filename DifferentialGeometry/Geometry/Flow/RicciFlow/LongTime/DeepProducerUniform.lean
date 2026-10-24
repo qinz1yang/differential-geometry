@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -104,6 +104,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -203,7 +205,7 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
       ∀ᶠ i in atTop,
         ∃ N' : NormalizedNeck (((H (ind i)).appendEvent (E (ind i)).incoming.lt (E (ind i))
           (hinit (ind i))).event (Fin.last (H (ind i)).eventCount)).terminal.metric δ k,
-          HEq N' (N i) ∧ Nonempty (IncomingBackwardNeckDeep_C12X
+          HEq N' (N i) ∧ Nonempty (IncomingBackwardNeckDeep
             ((H (ind i)).appendEvent (E (ind i)).incoming.lt (E (ind i)) (hinit (ind i)))
             (Fin.last (H (ind i)).eventCount) N' (Real.sqrt (N i).scale⁻¹) θ) := by
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hrec⟩ :=
@@ -242,7 +244,7 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
     apply sub_le_sub_left
     exact mul_le_mul_of_nonneg_right (hθ'.le.trans (by norm_num : (3 / 2 : ℝ) ≤ 2))
       (inv_nonneg.mpr (O (ind (rho i))).scale_pos.le)
-  obtain ⟨N', hN', D, _⟩ := NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
+  obtain ⟨N', hN', D, _⟩ := NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (H (ind (rho i))) (first (rho i)) (hle (rho i)) (E (ind (rho i))) (hinit (ind (rho i)))
     (N (rho i)) (K (rho i)) (Phi (rho i)) (hPhi (rho i)) (hmap (rho i)) (gflow (rho i))
     hθ (hθ'.trans (by norm_num : (3 / 2 : ℝ) < 2)) (S (rho i)) (hS (rho i)) (hterminal (rho i))
@@ -315,7 +317,7 @@ private theorem selected_neck_append_backwardDeep_uniform_C12X
     let N := (O.monoDelta hprec hδ1).lowerOrder hord
     ∃ N' : NormalizedNeck ((H.appendEvent E.incoming.lt E hinit).event
       (Fin.last H.eventCount)).terminal.metric δ k,
-      HEq N' N ∧ Nonempty (IncomingBackwardNeckDeep_C12X (H.appendEvent E.incoming.lt E hinit)
+      HEq N' N ∧ Nonempty (IncomingBackwardNeckDeep (H.appendEvent E.incoming.lt E hinit)
         (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹) θ) := by
   classical
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hseq⟩ :=
@@ -372,7 +374,7 @@ private theorem selected_neck_append_backwardDeep_uniform_C12X
   obtain ⟨N', hN', hB⟩ := hn
   exact hbad (ind n) ⟨N', hN', hB⟩
 
-theorem exists_threshold_uniform_selected_neck_append_backwardDeep_C12X
+theorem exists_threshold_uniform_selected_neck_append_backwardDeep
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
     (hr : StandardCap.transitionEnd + tol⁻¹ + 1 < r)
@@ -437,7 +439,7 @@ theorem exists_threshold_uniform_selected_neck_append_backwardDeep_C12X
     let N := (O.monoDelta (hη.trans hηδ) hδ1).lowerOrder (hkm.trans hm)
     ∃ N' : NormalizedNeck ((H.appendEvent E.incoming.lt E hinit).event
       (Fin.last H.eventCount)).terminal.metric δ k,
-      HEq N' N ∧ Nonempty (IncomingBackwardNeckDeep_C12X (H.appendEvent E.incoming.lt E hinit)
+      HEq N' N ∧ Nonempty (IncomingBackwardNeckDeep (H.appendEvent E.incoming.lt E hinit)
         (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹) θ) := by
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hthreshold⟩ :=
     selected_neck_append_backwardDeep_uniform_C12X D r tol a₀ Ctime ha₀ htol

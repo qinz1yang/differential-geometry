@@ -28,7 +28,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
 
-theorem cgpMarkerDomain_le_CFSB
+theorem cgpMarkerDomain_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (a : CGPMarkerIndex L) : cgpMarkerDomain L a ≤ 1000000 * Δ := by
   rcases a with j | j | j
@@ -38,7 +38,7 @@ theorem cgpMarkerDomain_le_CFSB
   · change 100 * Δ ≤ 1000000 * Δ
     linarith
 
-theorem cgpMarker_domain_scale_CFSB
+theorem cgpMarker_domain_scale
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex L) :
     ∀ q ∈ closedBall (cgpMarkerCentre L a) (cgpMarkerDomain L a * ρ (cgpMarkerCentre L a)),
@@ -46,10 +46,10 @@ theorem cgpMarker_domain_scale_CFSB
   intro q hq
   have hsmall' : ((Real.toNNReal Λ : NNReal) : ℝ) * cgpMarkerDomain L a ≤ 1 / 4 := by
     rw [Real.coe_toNNReal _ hΛ]
-    exact (mul_le_mul_of_nonneg_left (cgpMarkerDomain_le_CFSB L hΔ a) hΛ).trans hsmall
+    exact (mul_le_mul_of_nonneg_left (cgpMarkerDomain_le L hΔ a) hΛ).trans hsmall
   exact scale_bounds_on_closedBall L.lipschitz_scale (hρ _) hsmall' hq
 
-theorem tsupport_cgpMarkerCutoff_subset_CFSB
+theorem tsupport_cgpMarkerCutoff_subset
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (a : CGPMarkerIndex L) :
     tsupport (cgpMarkerCutoff L a) ⊆
@@ -57,7 +57,7 @@ theorem tsupport_cgpMarkerCutoff_subset_CFSB
   refine (closure_mono fun p hp => cgpMarkerCutoff_ne_zero L hΔ a p hp).trans ?_
   exact closure_ball_subset_closedBall
 
-theorem gafCloudEnlarged_two_preimages_CFSB
+theorem gafCloudEnlarged_two_preimages
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3) :
@@ -79,14 +79,14 @@ theorem gafCloudEnlarged_two_preimages_CFSB
       exact Classical.epsilon_spec (p := fun p => cgpProjMap L Z (gafStageTags L Z st) p = y)
         ⟨p, hp⟩
   have hselx : sel x = q := by simp only [sel, ↓reduceIte]
-  have h := gafCloudEnlarged_preimage_ratio_BAS L Z hΔ hΛ hsmall st sel hsel x hx q'
+  have h := gafCloudEnlarged_preimage_ratio L Z hΔ hΛ hsmall st sel hsel x hx q'
     (by rw [gafStageQ_starProjection_globalMap]; exact hq')
   rw [hselx] at h
   have hq0 := hρ q
   have hq'0 := hρ q'
   constructor <;> nlinarith [h.1, h.2]
 
-theorem cfs26_row_CFSB
+theorem support_scale_comparison
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) :
@@ -135,15 +135,15 @@ theorem cfs26_row_CFSB
   obtain ⟨hAS, hfull, hrad⟩ := fc26_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall
   have h07 := cfs07_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall (L' := 0) (sg := 0)
     le_rfl le_rfl (by norm_num)
-  refine ⟨fun a => cgpMarker_domain_scale_CFSB P.toLocalChartFamily hΔ hΛ hsmall a,
-    fun a => tsupport_cgpMarkerCutoff_subset_CFSB P.toLocalChartFamily hΔ0 a, hAS, hfull,
-    fun st => ?_, fun st => gafCloudEnlarged_two_preimages_CFSB P.toLocalChartFamily P.zero hΔ hΛ
+  refine ⟨fun a => cgpMarker_domain_scale P.toLocalChartFamily hΔ hΛ hsmall a,
+    fun a => tsupport_cgpMarkerCutoff_subset P.toLocalChartFamily hΔ0 a, hAS, hfull,
+    fun st => ?_, fun st => gafCloudEnlarged_two_preimages P.toLocalChartFamily P.zero hΔ hΛ
       hsmall st, hrad,
-    fun st sel hsel sg L' hsg hL' hLsg => gafCloud_mcb_GAF2 P.toLocalChartFamily P.zero hΔ hΛ hsmall
+    fun st sel hsel sg L' hsg hL' hLsg => gafCloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall
       st sel hsel hsg hL' hLsg, h07.2.2.1⟩
   fin_cases st
-  · exact gafCloudEnlarged_fullMarker_zero_GAF5 P
-  · exact gafCloudEnlarged_fullMarker_one_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall
-  · exact gafCloudEnlarged_fullMarker_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall
+  · exact gafCloudEnlarged_fullMarker_zero P
+  · exact gafCloudEnlarged_fullMarker_one P.toLocalChartFamily P.zero hΔ hΛ hsmall
+  · exact gafCloudEnlarged_fullMarker_two P.toLocalChartFamily P.zero hΔ hΛ hsmall
 
 end DifferentialGeometry.Geometry.Collapse

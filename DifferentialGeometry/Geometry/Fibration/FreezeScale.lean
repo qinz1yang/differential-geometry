@@ -22,19 +22,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
   [SigmaCompactSpace M]
 
-theorem sqrt_inv_sq_mul_FC19 {R : ℝ} (hR : 0 < R) (a : ℝ) :
+theorem sqrt_inv_sq_mul {R : ℝ} (hR : 0 < R) (a : ℝ) :
     Real.sqrt (R⁻¹ ^ 2 * a) = R⁻¹ * Real.sqrt a := by
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [CompleteSpace M] [SigmaCompactSpace M] in
-theorem mvfderiv_div_const_FC19 {ρ : M → ℝ} {x : M} (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
+theorem mvfderiv_div_const {ρ : M → ℝ} {x : M} (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
     (R : ℝ) (v : TangentSpace I x) :
     mvfderiv I (fun y => ρ y / R) x v = R⁻¹ * mvfderiv I ρ x v := by
   have h := mvfderiv_comp_hasDerivAt hρ ((hasDerivAt_id' (ρ x)).div_const R) v
   exact h.trans (by ring)
 
-theorem fc11_actual_scale (g : SmoothRiemannianMetric I M)
+theorem abs_div_scale_sub_one_le (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : LipschitzWith (Real.toNNReal Λ) ρ) {p x : M} {L : ℝ} (hx : x ∈ ball p (L * ρ p)) :
@@ -57,7 +57,7 @@ theorem fc11_actual_scale (g : SmoothRiemannianMetric I M)
       _ = L * Λ * ρ p := by ring
   refine ⟨hclose, fun v => ?_, fun hsmall => ?_⟩
   · have hρx : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x := (hsm x).mdifferentiableAt (by simp)
-    rw [mvfderiv_div_const_FC19 hρx (ρ p) v, sqrt_inv_sq_mul_FC19 hrp, abs_mul,
+    rw [mvfderiv_div_const hρx (ρ p) v, sqrt_inv_sq_mul hrp, abs_mul,
       abs_of_pos (inv_pos.mpr hrp)]
     have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hρx
       (L := Λ) (fun y _ z _ => by
@@ -70,7 +70,7 @@ theorem fc11_actual_scale (g : SmoothRiemannianMetric I M)
   · have h := abs_le.mp hclose
     constructor <;> linarith [h.1, h.2]
 
-theorem fc11_actual_product (g : SmoothRiemannianMetric I M)
+theorem freeze_scale_product_c1_le (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : LipschitzWith (Real.toNNReal Λ) ρ) {p x : M} {L : ℝ} (hx : x ∈ ball p (L * ρ p))
@@ -82,7 +82,7 @@ theorem fc11_actual_product (g : SmoothRiemannianMetric I M)
       ∀ v : TangentSpace I x,
         ‖mvfderiv I (fun y => (ρ y / ρ p) • F y) x v - mvfderiv I F x v‖ ≤
           Λ * ((L + 1) * V * Δ + L * A) * Real.sqrt ((ρ p)⁻¹ ^ 2 * g.inner x v v) := by
-  obtain ⟨hclose, hdσ, -⟩ := fc11_actual_scale g hmetric hρ hsm hΛ hlip hx
+  obtain ⟨hclose, hdσ, -⟩ := abs_div_scale_sub_one_le g hmetric hρ hsm hΛ hlip hx
   have hrp := hρ p
   have hL : 0 ≤ L := by
     have h0 := dist_nonneg (x := x) (y := p)
@@ -125,7 +125,7 @@ theorem fc11_actual_product (g : SmoothRiemannianMetric I M)
     _ ≤ Λ * ((L + 1) * V * Δ + L * A) * ν := by
         nlinarith [mul_nonneg (mul_nonneg hΛ hν0) (mul_nonneg hL hVΔ)]
 
-theorem fc11_actual_quotient (g : SmoothRiemannianMetric I M)
+theorem freeze_scale_quotient_c1_le (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : LipschitzWith (Real.toNNReal Λ) ρ) {p x : M} {L : ℝ} (hx : x ∈ ball p (L * ρ p))
@@ -137,7 +137,7 @@ theorem fc11_actual_quotient (g : SmoothRiemannianMetric I M)
       ∀ v : TangentSpace I x,
         |mvfderiv I (fun y => u y / (ρ y / ρ p)) x v - mvfderiv I u x v| ≤
           Λ * ((2 * L + 4) * C * Δ + 2 * L * D₁) * Real.sqrt ((ρ p)⁻¹ ^ 2 * g.inner x v v) := by
-  obtain ⟨hclose, hdσ, hint⟩ := fc11_actual_scale g hmetric hρ hsm hΛ hlip hx
+  obtain ⟨hclose, hdσ, hint⟩ := abs_div_scale_sub_one_le g hmetric hρ hsm hΛ hlip hx
   have hrp := hρ p
   have hL : 0 ≤ L := by
     have h0 := dist_nonneg (x := x) (y := p)
@@ -219,13 +219,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem fc11_scale_packets
+theorem scale_packets
     (P : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     {p x : X} {L : ℝ} (hx : x ∈ ball p (L * ρ p)) (hsmall : L * Λ ≤ 1 / 2) :
     |ρ x / ρ p - 1| ≤ L * Λ ∧ ρ x / ρ p ∈ Icc (1 / 2) (3 / 2) ∧
       ∀ v : TangentSpace 𝓘(ℝ, E3) x, |mvfderiv 𝓘(ℝ, E3) (fun y => ρ y / ρ p) x v| ≤
         Λ * Real.sqrt ((ρ p)⁻¹ ^ 2 * g.inner x v v) := by
-  obtain ⟨h1, h2, h3⟩ := fc11_actual_scale g hmetric hρ P.contMDiff_scale hΛ P.lipschitz_scale hx
+  obtain ⟨h1, h2, h3⟩ := abs_div_scale_sub_one_le g hmetric hρ P.contMDiff_scale hΛ P.lipschitz_scale hx
   exact ⟨h1, h3 hsmall, h2⟩
 
 end Packets

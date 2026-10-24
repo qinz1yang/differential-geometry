@@ -10,12 +10,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance edgeFibreCellCharts_X135 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance edgeFibreCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
 
-local instance edgeFibreCellSmooth_X135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance edgeFibreCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
 local instance carrierCharts_FibresX135 :
@@ -27,14 +27,14 @@ local instance carrierSmooth_FibresX135 : IsManifold (𝓡∂ 3) ∞ carrier.Car
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-local instance fibreSourceBoundary_X135 :
+local instance fibreSourceBoundary :
     HasSmoothBoundary (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 2) (𝓡∂ 2) := inferInstance
 
-local instance closedFibreCharts_X135 :
+local instance closedFibreCharts :
     ChartedSpace (EuclideanHalfSpace 3) closedSolidTorusCarrier.Carrier :=
   closedSolidTorusCarrier.charts
 
-local instance closedFibreSmooth_X135 : IsManifold (𝓡∂ 3) ∞
+local instance closedFibreSmooth : IsManifold (𝓡∂ 3) ∞
     closedSolidTorusCarrier.Carrier := closedSolidTorusCarrier.smooth
 
 def edgeCoreFibreAt (c : Circle) (x : ClosedCell 2) : radialEdgeSet :=
@@ -112,4 +112,4 @@ theorem sphereInteriorToCarrier_localDiffeomorph :
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val radialCarrierInterior
       (sphereInteriorOpenCarrier p))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

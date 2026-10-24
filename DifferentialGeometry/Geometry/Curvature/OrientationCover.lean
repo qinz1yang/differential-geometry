@@ -19,7 +19,7 @@ theorem HasPositiveSectionalCurvature.tangentOrientationMetric
     (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     letI := tangentOrientation_isManifold (M := M) hdim
-    HasPositiveSectionalCurvature (tangentOrientationMetric g hdim) := by
+    HasPositiveSectionalCurvature (Riemannian.tangentOrientationMetric g hdim) := by
   let := tangentOrientationChartedSpace (M := M) hdim
   let := tangentOrientation_isManifold (M := M) hdim
   let := tangentOrientationCover_t2Space (M := M) hdim

@@ -57,6 +57,29 @@ theorem hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
     exact HasFDerivWithinAt.singleton
   · exact (not_le_of_gt hab (ht.1.trans ht.2)).elim
 
+theorem hasDerivAt_of_hasDerivAt_on_Ioo_left_right_of_continuousAt
+    {f f' : ℝ → F} {c w d : ℝ} (hcw : c < w) (hwd : w < d)
+    (hleft : ∀ t ∈ Ioo c w, HasDerivAt f (f' t) t)
+    (hright : ∀ t ∈ Ioo w d, HasDerivAt f (f' t) t)
+    (hf : ContinuousAt f w) (hf' : ContinuousAt f' w) :
+    HasDerivAt f (f' w) w := by
+  have hL : HasDerivWithinAt f (f' w) (Iic w) w := by
+    refine hasDerivWithinAt_Iic_of_tendsto_deriv
+      (s := Ioo c w) (fun t ht => (hleft t ht).differentiableAt.differentiableWithinAt)
+      hf.continuousWithinAt (Ioo_mem_nhdsLT hcw) ?_
+    exact (hf'.tendsto.mono_left nhdsWithin_le_nhds).congr'
+      (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hcw)
+        (fun t ht => (hleft t ht).deriv.symm))
+  have hR : HasDerivWithinAt f (f' w) (Ici w) w := by
+    refine hasDerivWithinAt_Ici_of_tendsto_deriv
+      (s := Ioo w d) (fun t ht => (hright t ht).differentiableAt.differentiableWithinAt)
+      hf.continuousWithinAt (Ioo_mem_nhdsGT hwd) ?_
+    exact (hf'.tendsto.mono_left nhdsWithin_le_nhds).congr'
+      (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsGT hwd)
+        (fun t ht => (hright t ht).deriv.symm))
+  have h := hL.union hR
+  rwa [Iic_union_Ici, hasDerivWithinAt_univ] at h
+
 theorem hasDerivAt_ite_of_one_sided_derivatives
     {fL fR : ℝ → F} {s : ℝ} {L : F}
     (hval : fL s = fR s)

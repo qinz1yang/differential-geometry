@@ -15,7 +15,7 @@ universe u
 open DifferentialGeometry.Topology in
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-def uliftModel_S13 (M : FiniteVolumeHyperbolicModel.{0}) :
+def uliftModel (M : FiniteVolumeHyperbolicModel.{0}) :
     FiniteVolumeHyperbolicModel.{u} :=
   let Φ : ULift.{u} M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier :=
     (uliftDiffeomorph (𝓡 3) M.Carrier).symm

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Rigidity.NoCutLocus
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 
@@ -7,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.GradientIndex
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.LinearCutoffIndex
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.AdaptedFrame
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

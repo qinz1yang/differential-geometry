@@ -1,5 +1,35 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapExtension
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabEndpoints
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
+import DifferentialGeometry.Geometry.Neck.CapProfile
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +46,7 @@ open private exists_prepared_closed_birth_class_before_quality_with_native_certi
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
 universe u
 
-open private exists_ready_two_overlap_geometric_extension
-  exists_ready_two_overlap_geometric_extension_with_native_certificate from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension
+open private exists_ready_two_overlap_geometric_extension exists_ready_two_overlap_geometric_extension_with_native_certificate from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapExtension
 
 private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
@@ -26,7 +54,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -88,8 +116,8 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       (δNew ρNew εNew κNewClass κNew qNew qsNew QzeroNew QbirthNew QallNew r κJ : ℝ),
       Dstar ≤ pNew.modelRadius ∧ pNew.modelAccuracy ≤ εReserve ∧
       2 ≤ pNew.modelOrder ∧ 32 * QallNew * ρNew ^ 2 ≤ 1 ∧
-      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1_C11SC.{u} ε C1 ∧
-        C2h ≤ strongC2_C11SC.{u} ε C2 Cgrad ∧ qsNew ≤ qh ∧
+      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1.{u} ε C1 ∧
+        C2h ≤ strongC2.{u} ε C2 Cgrad ∧ qsNew ≤ qh ∧
         ∀ (V : RetainedCoreHistory.{u})
           (_IV : InitialIdentification (K.stage (Fin.last K.eventCount))
             (K.initialMetric (Fin.last K.eventCount)) V.toHistory)
@@ -97,10 +125,10 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
           (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
           V.horizon ≤ Bfuture - K.time (Fin.last K.eventCount) →
           V.IsCanonicalCutoffRecordFamily pNew δNew ρNew records →
-          RecordHypFar_C12X (5 / 4) V records →
-          V.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last V.eventCount) ∧
+          RecordHypFar (5 / 4) V records →
+          V.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last V.eventCount) ∧
           ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
-            V.StronglyCanonicalBeforeFull_C12X (Fin.last V.eventCount)
+            V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
               ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
               V.horizon) ∧
       pNew.fixed = fixed ∧ pNew.recenterConstant = recenter ∧
@@ -141,8 +169,8 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
         (K.initialMetric (Fin.last K.eventCount)) L.toHistory)
       (pF : CutoffParameters)
       (native : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pF)
-      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow_C12X)
-      (_hrecK : RecordHypFar_C12X (5 / 4) L native)
+      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow)
+      (_hrecK : RecordHypFar (5 / 4) L native)
       (hDK : pK.modelRadius ≤ pF.modelRadius)
       (hmK : pK.modelOrder ≤ pF.modelOrder)
       (haccK : pF.modelAccuracy ≤ pK.modelAccuracy)
@@ -347,7 +375,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -445,8 +473,8 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
         (K.initialMetric (Fin.last K.eventCount)) L.toHistory)
       (pF : CutoffParameters)
       (native : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pF)
-      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow_C12X)
-      (_hrecK : RecordHypFar_C12X (5 / 4) L native)
+      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow)
+      (_hrecK : RecordHypFar (5 / 4) L native)
       (hDK : pK.modelRadius ≤ pF.modelRadius)
       (hmK : pK.modelOrder ≤ pF.modelOrder)
       (haccK : pF.modelAccuracy ≤ pK.modelAccuracy)
@@ -602,7 +630,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth
           L.NoncollapsedBefore κ ε L.horizon) ∧
         PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -700,8 +728,8 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth
         (K.initialMetric (Fin.last K.eventCount)) L.toHistory)
       (pF : CutoffParameters)
       (native : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pF)
-      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow_C12X)
-      (_hrecK : RecordHypFar_C12X (5 / 4) L native)
+      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow)
+      (_hrecK : RecordHypFar (5 / 4) L native)
       (hDK : pK.modelRadius ≤ pF.modelRadius)
       (hmK : pK.modelOrder ≤ pF.modelOrder)
       (haccK : pF.modelAccuracy ≤ pK.modelAccuracy)
@@ -876,7 +904,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth_with_distance_sc
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedDistanceClassProvider.{u} fixed recenter Cdist)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -974,8 +1002,8 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth_with_distance_sc
         (K.initialMetric (Fin.last K.eventCount)) L.toHistory)
       (pF : CutoffParameters)
       (native : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pF)
-      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow_C12X)
-      (_hrecK : RecordHypFar_C12X (5 / 4) L native)
+      (hwin : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow)
+      (_hrecK : RecordHypFar (5 / 4) L native)
       (hDK : pK.modelRadius ≤ pF.modelRadius)
       (hmK : pK.modelOrder ≤ pF.modelOrder)
       (haccK : pF.modelAccuracy ≤ pK.modelAccuracy)

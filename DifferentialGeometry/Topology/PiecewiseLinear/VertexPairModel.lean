@@ -29,17 +29,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.exists_vertex_pair_cell
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.exists_vertex_pair_cell
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (a b : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (a b : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     (hinter : src (.vertexBall a) ∩ src (.vertexBall b) = src (.splitDisk e)) :
     ∃ B, IsPLCellOn 3
       (section34VertexBallImage src f₁ a ∪ section34VertexBallImage src f₁ b) B := by
   obtain ⟨-, -, -, hcell, -, -, -, -, hcover, -⟩ := id hcut
-  have hsrcU (l : Section34CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
+  have hsrcU (l : CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
     rw [← hcover]
     exact subset_iUnion src l
   let A := 𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall a)
@@ -61,7 +61,7 @@ theorem Section34CutFrame.exists_vertex_pair_cell
   obtain ⟨Bd, hAB⟩ := 𝒦.exists_isPLCellOn_image
     (union_subset inter_subset_left inter_subset_left) (by decide : 3 ≤ 3) hball
   have himage : 𝒦.map '' (A ∪ B) = src (.vertexBall a) ∪ src (.vertexBall b) := by
-    have hpart (w : Section34VertexIndex 𝒦 𝒦') :
+    have hpart (w : VertexIndex 𝒦 𝒦') :
         𝒦.map '' (𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall w)) =
           src (.vertexBall w) := by
       apply Subset.antisymm

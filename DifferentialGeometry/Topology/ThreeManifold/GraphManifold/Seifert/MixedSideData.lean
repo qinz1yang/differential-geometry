@@ -40,7 +40,7 @@ def sideDataGerm (S : ∀ t, σ.SideCap h SD hlin K t) : σ.SideDataGerm SD K ()
 
 end MixedStage
 
-theorem existsMixedSideData_proved : ExistsMixedSideData.{u} := by
+theorem existsMixedSideData : ExistsMixedSideData.{u} := by
   intro Q σ j b h SD hlin T hT N K a
   subst hT
   exact MixedStage.exists_sideData_of_collarGerm

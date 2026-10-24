@@ -2,6 +2,15 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 
 set_option autoImplicit false
 
@@ -22,7 +31,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_carrier_F7LFR11b :
+local instance nezero_finrank_euclidean_three_carrier :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

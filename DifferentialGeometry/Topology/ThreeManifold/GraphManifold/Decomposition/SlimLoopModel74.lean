@@ -84,7 +84,8 @@ theorem exists_liftEmbedding74 {EF HF F : Type*} [NormedAddCommGroup EF] [Normed
       (clopenFn74_le_zero_iff).2 (hmem z)).subtype_mk fun z => mk_clopen_eq74 R hx₀ (hmem z))
   have hcomp : P.map ∘ f = φ := funext hmap
   have hfs : ContMDiff IF (𝓡∂ 3) ∞ f :=
-    contMDiff_of_comp_localDiffeo74 P hfc (clopenPiece74_localDiffeo R.isClopen hx₀)
+    DifferentialGeometry.contMDiff_of_continuous_of_comp_isLocalDiffeomorph
+      (f := P.map) (g := f) (clopenPiece74_localDiffeo R.isClopen hx₀) hfc
       (by rw [hcomp]; exact hφ.contMDiff)
   have hfe : Topology.IsEmbedding f :=
     Topology.IsEmbedding.of_comp hfc P.continuous_map (by rw [hcomp]; exact hφ.isEmbedding)
@@ -104,7 +105,7 @@ theorem exists_liftEmbedding74 {EF HF F : Type*} [NormedAddCommGroup EF] [Normed
     have := clopenPiece74_boundary_empty R.isClopen R.interior hx₀
     rw [eq_empty_iff_forall_notMem] at this
     exact this (f z) hb
-  exact ⟨f, hmap, isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp) hfs hfe hinj
+  exact ⟨f, hmap, Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp) hfs hfe hinj
     hint⟩
 
 theorem loopProj74_smooth {p : W.Carrier → Circle} (hp : ContMDiffOn W.model (𝓡 1) ∞ p R.O) :
@@ -161,7 +162,7 @@ theorem SphereLoopExit74.fibre_mem (z : ClosureSphere.{0}) : L.fibre z ∈ L.reg
   exact this.1
 
 def SphereLoopExit74.basePoint : W.Carrier :=
-  L.fibre FC39P0.sphereBasePoint74
+  L.fibre Decomposition.sphereBasePoint74
 
 theorem SphereLoopExit74.basePoint_mem : L.basePoint ∈ L.region.O :=
   L.fibre_mem _

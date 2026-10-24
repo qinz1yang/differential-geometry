@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedTimeWindowCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedBallFootprintCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceRmFromScalarCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,17 +17,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_time_bounded_ball_CXSP
+theorem exists_prepared_time_bounded_ball
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 m0 : ℝ, 4 ≤ H0 ∧ 1 / 2 ≤ m0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ β0 : ℝ, 0 < β0 ∧
@@ -44,14 +46,14 @@ theorem exists_prepared_time_bounded_ball_CXSP
         let U := riemannianBallOf (H.stageMetric (H.activeStage t) t) y (Rad / Real.sqrt Q)
         (∀ x ∈ U, metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ m * Q) →
         H.isTracedRegion t y (Rad / Real.sqrt Q) ((β0 / (m + 1)) / Q) (Km * Q) := by
-  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window_CXSP P g
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window P g
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨params, records, _hmodelR, _hmodelO, _hmodelA, _hparams, _hcan, _hOld,
-    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain S F hTower q hdiag
   obtain ⟨KG, TG, _hKG, _hTG, hGood⟩ :=
-    seedGoodWindow_of_timeCore_P6TC hb (zero_lt_one.trans hA)
+    seedGoodWindow_of_timeCore hb (zero_lt_one.trans hA)
   obtain ⟨H0, hH0, hpointA⟩ := hpoint S F q hTower hdiag hacc hrad hord hb Afac hA
   have hHpos : 0 < H0 := by linarith only [hH0]
   let m0 : ℝ := max (1 / 2) (1 + 10000 * KG / H0)
@@ -95,7 +97,7 @@ theorem exists_prepared_time_bounded_ball_CXSP
       riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal (d0 * r) := by
     have hx' : riemannianEDistOf (H.stageMetric (H.activeStage t) t) y x <
         ENNReal.ofReal (Rad / Real.sqrt Q) := hx
-    exact seed_closedBall_distance_CXSP (H.stageMetric (H.activeStage t) t)
+    exact seed_closedBall_distance (H.stageMetric (H.activeStage t) t)
       hHpos hr hRad.le hdCenter hfit hcenter x hx'.le
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
@@ -152,9 +154,9 @@ theorem exists_prepared_time_bounded_ball_CXSP
   let B := Bold.restrictFirst (H.activeStage_mono haxa) (H.activeStage_mono hat)
   let AA := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
   have hdistance (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) :
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        AA.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+      AA.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+      AA.pairEDist (hat := hat) B v hav hvt ≤
+        AA.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) :=
     hBold v (haxa.trans hav) hvt
   have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control hat hM

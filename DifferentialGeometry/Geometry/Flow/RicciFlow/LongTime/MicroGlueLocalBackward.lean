@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -32,7 +34,7 @@ private local instance pointedLimitRegular_O3b (L : PointedRiemannianManifold.{u
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem local_shift_O3 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem local_ball_property_of_edist_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (x y : M)
     {Q D σ : ℝ} (hQ : 0 < Q) (hD : 0 ≤ D) (P : M → ℝ → Prop)
     (hnear : riemannianEDistOf (scaleMetric Q hQ g) x y ≤ ENNReal.ofReal D)
@@ -62,7 +64,7 @@ theorem local_shift_O3 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
         congr 1
         ring
 
-theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+theorem exists_strictMono_edist_map_le {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
@@ -129,7 +131,7 @@ private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpac
   rw [habc]
   ring
 
-theorem exists_local_backward_limit_local_O3
+theorem exists_local_backward_limit_of_local_volume_test
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -269,7 +271,7 @@ theorem exists_local_backward_limit_local_O3
   obtain ⟨m₀, hm₀⟩ := hqy.exists
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
-  have hbuffer₂ := RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
+  have hbuffer₂ := RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => hW (f (k m))) hqy hθ₀ (fun m => (hwindow (f (k m))).trans
@@ -301,7 +303,7 @@ theorem exists_local_backward_limit_local_O3
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b) := by
     intro m
-    exact local_shift_O3 (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
+    exact local_ball_property_of_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
       (fun z b => ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b))
@@ -341,7 +343,7 @@ theorem exists_local_backward_limit_local_O3
         (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    exists_nonnegative_local_flow_with_comparison_local_O3
+    exists_nonnegative_local_flow_with_comparison_of_local_volume_test
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim hPhi (fun m => hpinch _)
@@ -555,7 +557,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hradlt hraddelta
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, hφ, hφnear⟩ := exists_reindex_near_O3 F M hcanonical hradial hcompactP
+  obtain ⟨φ, hφ, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hcan' (n : ℕ) : (M.compSubseq φ hφ).domain n =
       CanonicalMetricCompactness.canonicalSourceData (F.compSubseq φ hφ) n := by
@@ -575,7 +577,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     fun m k hmk => hφnear m (φ k) (hφ.monotone hmk)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    exists_local_backward_limit_local_O3
+    exists_local_backward_limit_of_local_volume_test
       H time A
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ
       hσlim hloc hW (hf.comp hφ) Pl (F.compSubseq φ hφ) (M.compSubseq φ hφ) hcan' W xW' hR₀

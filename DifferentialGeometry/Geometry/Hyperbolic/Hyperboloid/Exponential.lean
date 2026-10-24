@@ -151,7 +151,7 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Hyperboloid
 
-open scoped Topology
+open scoped _root_.Topology
 
 section Radial
 
@@ -282,7 +282,7 @@ private theorem inner_riemannOp_self_nonpos (x : Hyperboloid E)
     riemannianMetric.inner x
         (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita riemannianMetric) x v w w) v =
         Geometry.Curvature.metricRm04StandardAt riemannianMetric x v w w v := by
-      rw [Geometry.Curvature.rm04_eq_inner]
+      rw [Geometry.Curvature.eq_inner]
       exact riemannianMetric.symm x _ _
     _ ≤ 0 := by
       rw [metricRm04StandardAt_riemannianMetric, riemannianMetric.symm x w v]

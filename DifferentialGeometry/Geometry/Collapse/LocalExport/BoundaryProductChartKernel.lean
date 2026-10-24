@@ -19,7 +19,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {N : Type} [TopologicalSpace N] [ChartedSpace HN N] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N]
 
-theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
+theorem exists_productChart_of_proper_submersion {k : ℕ} (hk : 0 < k)
     (hdim : k < Module.finrank ℝ E)
     {EF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
     {HF : Type} [TopologicalSpace HF] (IF : ModelWithCorners ℝ EF HF) [IF.Boundaryless]
@@ -45,7 +45,7 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   let O : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin k)) := ⟨ball b₀ ε, isOpen_ball⟩
   have : LocallyCompactSpace V := hR.locallyCompactSpace
   obtain ⟨hsm, hproper, hsurjW, hregW⟩ :=
-    chart_bundle_of_open_GAFD (I := I) hR isOpen_ball hg.contMDiffOn hmaps hreg hprop hsurj
+    chart_bundle_of_open (I := I) hR isOpen_ball hg.contMDiffOn hmaps hreg hprop hsurj
   let fW : V → O := fun x => ⟨g x, hmaps x x.2⟩
   let y₀ : O := ⟨b₀, mem_ball_self hε⟩
   obtain ⟨Q, hy, Θ, hΘf, -⟩ := ehresmann_local_triviality (J := 𝓡 k) fW hsm hproper hregW y₀
@@ -58,7 +58,7 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     have h1 : IsSmoothEmbedding
         𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) I ∞
         (Subtype.val : {x : V // fW x = y₀} → V) :=
-      isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by decide)
+      isSmoothEmbedding_of_injective_mfderiv_of_interior (by decide)
         (contMDiff_regularFiberInclusion fW y₀ hsm hregF) IsEmbedding.subtypeVal
         (mfderiv_regularFiberInclusion_injective fW y₀ hsm hregF)
         (fun _ => BoundarylessManifold.isInteriorPoint)
@@ -89,9 +89,9 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   have hQε : (Subtype.val : O → EuclideanSpace ℝ (Fin k)) '' (Q : Set O) ⊆ ball b₀ ε := by
     rintro _ ⟨q, -, rfl⟩
     exact q.2
-  obtain ⟨hcsm, hcemb, hcrange, hc0, hcinj⟩ := univBall_data_BAUGD b₀ hε'
+  obtain ⟨hcsm, hcemb, hcrange, hc0, hcinj⟩ := univBall_data b₀ hε'
   have hcEmb : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ (OpenPartialHomeomorph.univBall b₀ ε') :=
-    isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by decide) hcsm.contMDiff hcemb
+    isSmoothEmbedding_of_injective_mfderiv_of_interior (by decide) hcsm.contMDiff hcemb
       (fun x => by rw [mfderiv_eq_fderiv]; exact hcinj x)
       (fun _ => BoundarylessManifold.isInteriorPoint)
   let j : Q → EuclideanSpace ℝ (Fin k) := Subtype.val ∘ Subtype.val

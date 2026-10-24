@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceCapBranchP6M
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.slice_dichotomy_near_P6L3
+theorem RetainedCoreHistory.slice_dichotomy_near
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -97,11 +98,11 @@ theorem RetainedCoreHistory.slice_dichotomy_near_P6L3
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_of_records_P6M.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_of_records.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_P6L2 hεle κ C1 C2 hκ Ctime Cgrad
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint hεle κ C1 C2 hκ Ctime Cgrad
       hphi (2 * Dd * Real.sqrt A + 1) hAB 4
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by

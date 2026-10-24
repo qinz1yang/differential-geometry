@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.AmbientSpatialCap
-import DifferentialGeometry.Geometry.Neck.CompactCapClassification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapClassification
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

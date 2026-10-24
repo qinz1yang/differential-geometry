@@ -19,7 +19,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def collarCurve_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
+def collarCurve (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
     ℝ → neckCentralDomain δ := fun t =>
   ⟨⟨(y, max 0 (min t z)), by
     have h0 : 0 < δ⁻¹ := inv_pos.mpr hδ
@@ -33,21 +33,21 @@ def collarCurve_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z 
     change -δ⁻¹ < max 0 (min t z) ∧ max 0 (min t z) < δ⁻¹
     constructor <;> linarith⟩
 
-theorem collarCurve_val_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) (t : ℝ) :
-    (((collarCurve_S108 δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) =
+theorem collarCurve_val (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) (t : ℝ) :
+    (((collarCurve δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) =
       (y, max 0 (min t z)) := rfl
 
-theorem collarCurve_continuous_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
-    Continuous (collarCurve_S108 δ hδ y z hz) := by
+theorem collarCurve_continuous (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
+    Continuous (collarCurve δ hδ y z hz) := by
   refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
   exact continuous_const.prodMk (continuous_const.max (continuous_id.min continuous_const))
 
-theorem collarCurve_val_of_mem_S108 (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) {z : ℝ} (hz : z < δ⁻¹)
+theorem collarCurve_val_of_mem (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) {z : ℝ} (hz : z < δ⁻¹)
     {t : ℝ} (ht : t ∈ Icc 0 z) :
-    (((collarCurve_S108 δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) = (y, t) := by
-  rw [collarCurve_val_S108, min_eq_left ht.2, max_eq_right ht.1]
+    (((collarCurve δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) = (y, t) := by
+  rw [collarCurve_val, min_eq_left ht.2, max_eq_right ht.1]
 
-theorem roundCylinder_vertical_S108 (x : NeckCylinder) (V : TangentSpace NeckCylinderModel x)
+theorem roundCylinder_vertical (x : NeckCylinder) (V : TangentSpace NeckCylinderModel x)
     (h1 : V.1 = 0) (h2 : V.2 = 1) : roundCylinderMetric.inner x V V = 1 := by
   rw [roundCylinderMetric_eq_geometry, DifferentialGeometry.Geometry.Metric.roundCylinderMetric_inner,
     h1, h2]
@@ -59,15 +59,15 @@ theorem roundCylinder_vertical_S108 (x : NeckCylinder) (V : TangentSpace NeckCyl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
     (y : Sphere 2) {z : ℝ} (hz0 : 0 ≤ z) (hzδ : z < δ⁻¹) :
     riemannianCurveLength h
-      (fun t => N.chart (collarCurve_S108 δ N.delta_pos y z hzδ t).1) 0 z ≤
+      (fun t => N.chart (collarCurve δ N.delta_pos y z hzδ t).1) 0 z ≤
       ENNReal.ofReal (Real.sqrt (2 / N.scale) * z) := by
   classical
-  set γ := collarCurve_S108 δ N.delta_pos y z hzδ
+  set γ := collarCurve δ N.delta_pos y z hzδ
   have hq := N.scale_pos
   letI : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
   letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
@@ -81,7 +81,7 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
   have h1 : ContMDiffOn 𝓘(ℝ, ℝ) NeckCylinderModel 1
       (fun t => (((γ t).1 : neckBuffer δ) : NeckCylinder)) (Icc 0 z) :=
     (hσ.of_le (by simp)).contMDiffOn.congr
-      (fun t ht => collarCurve_val_of_mem_S108 δ N.delta_pos y hzδ ht)
+      (fun t ht => collarCurve_val_of_mem δ N.delta_pos y hzδ ht)
   have h2 : ContMDiffOn 𝓘(ℝ, ℝ) NeckCylinderModel 1 (fun t => ((γ t).1 : neckBuffer δ)) (Icc 0 z) :=
     (DifferentialGeometry.Manifold.contMDiffOn_subtypeVal_comp_iff (neckBuffer δ)
       (fun t => (γ t).1) _).mp h1
@@ -110,7 +110,7 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       have hev : (fun t => (((γ t).1 : neckBuffer δ) : NeckCylinder)) =ᶠ[nhds t]
           (fun t : ℝ => ((y, t) : NeckCylinder)) := by
         filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
-        exact collarCurve_val_of_mem_S108 δ N.delta_pos y hzδ (Ioo_subset_Icc_self hs)
+        exact collarCurve_val_of_mem δ N.delta_pos y hzδ (Ioo_subset_Icc_self hs)
       have e2 := hev.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := NeckCylinderModel)
       have e3 : mfderiv 𝓘(ℝ, ℝ) NeckCylinderModel (fun t : ℝ => ((y, t) : NeckCylinder)) t =
           ContinuousLinearMap.inr ℝ (TangentSpace (𝓡 2) y) (TangentSpace 𝓘(ℝ, ℝ) t) :=
@@ -136,7 +136,7 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       ((0 : TangentSpace (𝓡 2) y), (1 : ℝ))
     have hone : (roundCylinderMetric.restrictOpen (neckBuffer δ)).inner (γ t).1 V V = 1 := by
       rw [SmoothRiemannianMetric.restrictOpen_inner]
-      exact roundCylinder_vertical_S108 ((γ t).1 : NeckCylinder) V rfl rfl
+      exact roundCylinder_vertical ((γ t).1 : NeckCylinder) V rfl rfl
     have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le (roundCylinderMetric.restrictOpen (neckBuffer δ))
       N.normalizedMetric (γ t).1 hsmall V).2
     have hN := N.normalized_inner (γ t).1 V V

@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Intrinsic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -29,7 +31,7 @@ private local instance s16h_bufferSigma (ε : ℝ) : SigmaCompactSpace (spatialN
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
       (spatialNeckBuffer ε).isOpen)
 
-theorem isCompact_spatialNeckClosedCore_C12X (ε : ℝ) :
+theorem isCompact_spatialNeckClosedCore (ε : ℝ) :
     IsCompact (spatialNeckClosedCore ε) := by
   rw [Subtype.isCompact_iff]
   have himg : ((↑) : spatialNeckBuffer ε → SpatialNeckCylinder) '' spatialNeckClosedCore ε =
@@ -45,7 +47,7 @@ theorem isCompact_spatialNeckClosedCore_C12X (ε : ℝ) :
   rw [himg]
   exact isCompact_univ.prod isCompact_Icc
 
-theorem isSolutionOn_strongNeckBackground_C12X (ε a : ℝ) (ha : a ≤ 0) :
+theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :
       SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)
         (RealTimeInterval.closed a 0 ha)) := by
@@ -68,7 +70,7 @@ theorem isSolutionOn_strongNeckBackground_C12X (ε a : ℝ) (ha : a ≤ 0) :
   exact (_root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hs1 x.val v
     w).trans (scalarOneShrinkingCylinderMetric_inner t hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).symm
 
-theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionOn (I := SpatialNeckCylinderModel)
         (M := spatialNeckBuffer ε) (RealTimeInterval.closed (-(1 + μ)) 0 (by linarith)),
@@ -90,7 +92,7 @@ theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε)
   let U := spatialNeckBuffer ε
   let S₀ : SolutionOn (I := SpatialNeckCylinderModel) (M := U) D :=
     { base.metric := strongNeckBackgroundMetric ε }
-  have hS₀ : IsSolutionOn S₀ := isSolutionOn_strongNeckBackground_C12X ε (-(1 + μ)) hle
+  have hS₀ : IsSolutionOn S₀ := isSolutionOn_strongNeckBackground ε (-(1 + μ)) hle
   have hac : -(1 + μ) < (-1 : ℝ) := by linarith
   have hcb : (-1 : ℝ) < 0 := by norm_num
   have hcarrier : D.carrier = Icc (-(1 + μ)) 0 := rfl
@@ -98,7 +100,7 @@ theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε)
   obtain ⟨C, hCzero, hC⟩ :=
     exists_ordinary_metric_time_jets_on_closed_interval S₀ hS₀ hac hcb hcarrier hregular
   let K := spatialNeckClosedCore ε
-  have hK : IsCompact K := isCompact_spatialNeckClosedCore_C12X ε
+  have hK : IsCompact K := isCompact_spatialNeckClosedCore ε
   let R := strongNeckBackgroundMetric ε 0
   let order := ⌈ε⁻¹⌉₊
   by_contra hcon
@@ -163,7 +165,7 @@ theorem exists_strongNeckJets_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε)
 
 universe u
 
-theorem exists_strongNeck_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
+theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
@@ -177,7 +179,7 @@ theorem exists_strongNeck_of_uniform_close_C12X {ε μ : ℝ} (hε : 0 < ε) (h�
         metricDerivNorm q (strongNeckNormalizedMetric S x₀ t hQ hf s)
           (strongNeckBackgroundMetric ε s) (strongNeckBackgroundMetric ε 0) x < δ) →
       Nonempty (StrongNeck S ε x₀ t) := by
-  obtain ⟨δ, hδ, p, hcore⟩ := exists_strongNeckJets_of_uniform_close_C12X hε (by linarith) hμ
+  obtain ⟨δ, hδ, p, hcore⟩ := exists_strongNeckJets_of_uniform_close hε (by linarith) hμ
   refine ⟨δ, hδ, p, ?_⟩
   intro M _ _ _ _ _ D S hS t yStar f hf x₀ hx₀ hQ hwin hreg hclose
   have : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)

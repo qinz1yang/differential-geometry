@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.OpenTimeJetExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

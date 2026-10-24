@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordSplicing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,21 +13,21 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem canonicalWindowsSupply_of_heq_C11RB {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalWindowsSupply_of_heq {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) (p : ℕ → CutoffParameters)
+    (records : CutoffRecords F q) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
     (hfixed : ∀ n, q.fixed = (p n).fixed ∧ q.modelRadius = (p n).modelRadius ∧
       q.modelOrder = (p n).modelOrder ∧ q.modelAccuracy = (p n).modelAccuracy)
     (hbridge : ∀ n i, HEq (records n i).static (old n i).static)
     (hwin : ∀ n i b, ((old n i).static b).hasCanonicalWindow) :
-    CanonicalWindowsSupply_C11S records := fun n i =>
+    CanonicalWindowsSupply records := fun n i =>
   MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hfixed n).1 (hfixed n).2.1 (hfixed n).2.2.1 (hfixed n).2.2.2
     (old n i).static (records n i).static (hbridge n i) (hwin n i)
 
-def diagonalRecords_C11RB {P : OrientedThreeStage.{u}} {g : P.Metric}
+def diagonalRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -38,10 +39,10 @@ def diagonalRecords_C11RB {P : OrientedThreeStage.{u}} {g : P.Metric}
       (p m).protectedRadius t = (p k).protectedRadius t)
     (htime : ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).toHistory.time i.succ ≤ (n : ℝ)) :
-    CutoffRecords_C11S F (CutoffParameters.diagonal p) :=
+    CutoffRecords F (CutoffParameters.diagonal p) :=
   fun n i => (old n i).diagonalParameters (hstatic n) hcompat (htime n i)
 
-theorem canonicalWindowsSupply_of_diagonal_C11RB {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalWindowsSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (old : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -54,7 +55,7 @@ theorem canonicalWindowsSupply_of_diagonal_C11RB {P : OrientedThreeStage.{u}} {g
       (p m).protectedRadius t = (p k).protectedRadius t)
     (htime : ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).toHistory.time i.succ ≤ (n : ℝ)) :
-    CanonicalWindowsSupply_C11S (diagonalRecords_C11RB F p old hstatic hcompat htime) :=
+    CanonicalWindowsSupply (diagonalRecords F p old hstatic hcompat htime) :=
   fun n i =>
   MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hstatic n).1.symm (hstatic n).2.1.symm (hstatic n).2.2.1.symm
@@ -62,13 +63,13 @@ theorem canonicalWindowsSupply_of_diagonal_C11RB {P : OrientedThreeStage.{u}} {g
     ((old n i).diagonalParameters (hstatic n) hcompat (htime n i)).static
     ((old n i).diagonalParameters_preserves (hstatic n) hcompat (htime n i)).2.2.2.2 (hwin n i)
 
-theorem canonicalWindowsSupply_restrictModelWindow_C11RB {P : OrientedThreeStage.{u}}
+theorem canonicalWindowsSupply_restrictModelWindow {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) (hwin : CanonicalWindowsSupply_C11S records)
+    (records : CutoffRecords F q) (hwin : CanonicalWindowsSupply records)
     {D ε : ℝ} {m : ℕ} (hD : 0 < D) (hDq : D ≤ q.modelRadius) (hm : m ≤ q.modelOrder)
     (hε : q.modelAccuracy ≤ ε)
     (hcap : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < D + 1) :
-    CanonicalWindowsSupply_C11S (F := F)
+    CanonicalWindowsSupply (F := F)
       (q := q.withModelWindow_C11RB D m ε hD (q.modelAccuracy_pos.trans_le hε))
       (fun n i => (records n i).restrictModelWindow_C11RB (hwin n i) hD hDq hm hε) :=
   fun n i b =>
@@ -80,7 +81,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.hasCanonicalCutoffRecords_appendEvent_spliceAfter_C11RB
+theorem RetainedCoreHistory.hasCanonicalCutoffRecords_appendEvent_spliceAfter
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q

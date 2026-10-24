@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem bsa01_second_fundamental_form {W : CompactCarrier.{u}}
+theorem second_fundamental_form {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 100) (B : NearlyCuspidalBoundary W g K δ) (i : Fin B.count) :
     ∀ y ∈ B.component i, ∀ v u : TangentSpace W.model y,
@@ -28,7 +28,7 @@ theorem bsa01_second_fundamental_form {W : CompactCarrier.{u}}
           Real.sqrt (g.inner y u u) :=
   (B.collar i).inner_div_four_mul_abs_le_neg_hessian_height hK hδ0 hδ
 
-theorem bsa01_row :
+theorem row :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       (∀ (i : Fin B.count), ∀ y ∈ B.component i, ∀ v u : TangentSpace W.model y,
@@ -70,14 +70,14 @@ theorem bsa01_row :
         riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤ ENNReal.ofReal (2 * δ)) ∧
       ∀ i : Fin B.count, (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
-  obtain ⟨δS, hδS, h⟩ := bsa01_clauses_except_II.{u}
+  obtain ⟨δS, hδS, h⟩ := collar_pinching_and_volume_bounds.{u}
   refine ⟨min δS (1 / 100), lt_min hδS (by norm_num), ?_⟩
   intro W g K δ hK hδ0 hδ B
   have hδS' : δ ≤ δS := hδ.trans (min_le_left _ _)
   have hδc : δ ≤ 1 / 100 := hδ.trans (min_le_right _ _)
   refine And.intro ?_ (h W g K δ hK hδ0 hδS' B)
   intro i
-  exact @bsa01_second_fundamental_form.{u} W g K δ
+  exact @second_fundamental_form.{u} W g K δ
     (Nat.le_trans (Nat.le_succ 1) hK) hδ0 hδc B i
 
 end DifferentialGeometry.Geometry.Collapse

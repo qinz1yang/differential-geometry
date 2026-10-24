@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Neck.CompactSide
 import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

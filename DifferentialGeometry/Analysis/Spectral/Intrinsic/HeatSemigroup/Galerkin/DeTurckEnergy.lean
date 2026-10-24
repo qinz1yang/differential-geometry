@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Princi
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.Energy
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -1023,7 +1024,7 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
         v := by
     intro x v w
     rw [hT₀_ccTensor02Symm]
-    exact bilinearForm_of_tensorSymmetrization_symm (I := I) (M := M) g₀ (c • Tb) x v w
+    exact smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M) g₀ (c • Tb) x v w
   have hbridge : ∀ (τ : ℝ),
       finiteEigenComboHs (I := I) (M := M) g₀ S (U N t) τ =
         smoothCcToTensorHs (I := I) (M := M) g₀ τ Tb :=

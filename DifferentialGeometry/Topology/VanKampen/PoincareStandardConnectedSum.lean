@@ -20,17 +20,12 @@ structure PoincareStandardConnectedSumPresentation
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, MulAction (Gamma j) DifferentialGeometry.Topology.SphereThree]
     (b : ℕ) where
-
   result : BasedConnectedClosedSmoothThreeManifold
-
   leafIndex : Type
-
   construction : ParenthesizedConnectedSumConstruction (a + b) leafIndex result
-
   factorHomeomorph : ∀ i : Fin (a + b),
     construction.orderedFactorManifold i ≃ₜ
       DifferentialGeometry.Topology.poincareStandardSpaceFactor Gamma b (finSumFinEquiv.symm i)
-
   factorHomeomorph_basepoint : ∀ i : Fin (a + b),
     factorHomeomorph i (construction.orderedFactorManifold i).basepoint =
       DifferentialGeometry.Topology.poincareStandardSpaceFactorBasepoint Gamma b (finSumFinEquiv.symm i)

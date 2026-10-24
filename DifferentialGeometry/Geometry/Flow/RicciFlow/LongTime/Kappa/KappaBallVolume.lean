@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem controlledBallVolumeFromReducedVolume_holds_C11Q (θ : ℝ) (hθ : 0 < θ) :
-    ControlledBallVolumeFromReducedVolume_C11Q.{u} θ := by
+theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
+    ControlledBallVolumeFromReducedVolume.{u} θ := by
   obtain ⟨C₀, hC₀, hupper⟩ := historyReducedVolumeLocalUpperBound_holds.{u}
   intro η hη
   obtain ⟨σ, hσ, hσ1, hU⟩ := hupper η hη
@@ -36,7 +37,7 @@ theorem controlledBallVolumeFromReducedVolume_holds_C11Q (θ : ℝ) (hθ : 0 < �
     rw [show (σ * lam) ^ 2 * ϱ ^ 2 = (σ * (lam * ϱ)) ^ 2 by ring]
     exact Real.sqrt_sq hprod
   constructor
-  · unfold redVolTau_C11Q
+  · unfold redVolTau
     rw [hsqrt]
     refine h.trans ?_
     have hcoef : C₀ / (σ * (lam * ϱ)) ^ 3 = C₀ / (σ * lam) ^ 3 / ϱ ^ 3 := by
@@ -53,25 +54,25 @@ theorem controlledBallVolumeFromReducedVolume_holds_C11Q (θ : ℝ) (hθ : 0 < �
           _ ≤ 1 * θ * r ^ 2 := by gcongr
       _ = θ * r ^ 2 := by ring
 
-theorem localKappaWide_of_seedReducedVolume_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWide_of_seedReducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeLower_C11Q F δ α nr v) :
-    LocalKappaWideSupply_C11Q F δ α nr :=
-  localKappaWide_of_reducedVolume_C11Q hK5 controlledBallVolumeFromReducedVolume_holds_C11Q
+    (hK5 : SeedReducedVolumeLower F δ α nr v) :
+    LocalKappaWideSupply F δ α nr :=
+  localKappaWide_of_reducedVolume hK5 controlledBallVolumeFromReducedVolume_holds
 
 theorem localKappa_of_K0_to_K5_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
-    (hK0 : SeedPatchTransport_C11Q.{u})
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hK4 : LocalizedLCutoffInequality_C11Q F nr C₂ → SurgeryActionBarrier_C11Q F δ α nr Λ →
-      BoundedReducedLengthNearSeed_C11Q F δ α nr C₄)
-    (hK5 : SeedPatchTransport_C11Q.{u} → (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      BoundedReducedLengthNearSeed_C11Q F δ α nr C₄ → SeedReducedVolumeLower_C11Q F δ α nr v) :
-    LocalKappaWideSupply_C11Q F δ α nr :=
+    (hK0 : SeedPatchTransport.{u})
+    (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))
+    (hK2 : (∀ n, AdmissibleLCalculus (F.tower.history n)) →
+      LocalizedLCutoffInequality F nr C₂)
+    (hK3 : SurgeryActionBarrier F δ α nr Λ)
+    (hK4 : LocalizedLCutoffInequality F nr C₂ → SurgeryActionBarrier F δ α nr Λ →
+      BoundedReducedLengthNearSeed F δ α nr C₄)
+    (hK5 : SeedPatchTransport.{u} → (∀ n, AdmissibleLCalculus (F.tower.history n)) →
+      BoundedReducedLengthNearSeed F δ α nr C₄ → SeedReducedVolumeLower F δ α nr v) :
+    LocalKappaWideSupply F δ α nr :=
   localKappa_of_K0_to_K6_C11Q hK0 hK1 hK2 hK3 hK4 hK5
-    controlledBallVolumeFromReducedVolume_holds_C11Q
+    controlledBallVolumeFromReducedVolume_holds
 
 end DifferentialGeometry.RicciFlow.LongTime

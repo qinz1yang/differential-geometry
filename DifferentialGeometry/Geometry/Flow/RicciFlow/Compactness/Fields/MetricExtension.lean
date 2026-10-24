@@ -12,6 +12,8 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Cont
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Analysis.InnerProductSpace.PositiveForm
+import DifferentialGeometry.Topology.PartitionOfUnity.CompactExhaustion
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -142,7 +144,6 @@ structure BumpFamily where
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     tsupport (chi k) ⊆ Φ.source k
-
   chi_one : forall k : Nat,
     letI : TopologicalSpace P.M := P.topology
     exists W : Set P.M, IsOpen W /\ grow k ⊆ W /\ forall x : P.M, x ∈ W -> chi k x = 1
@@ -220,67 +221,15 @@ theorem nonempty_bumpFamily : Nonempty (BumpFamily (I := I) Φ) := by
   have : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   have : WeaklyLocallyCompactSpace P.M := inferInstance
   have : NormalSpace P.M := inferInstance
-  set Kx : CompactExhaustion P.M := CompactExhaustion.choice P.M with hKxdef
-  let Pfit : Nat -> Nat -> Prop := fun k j => (Kx j : Set P.M) ⊆ Φ.source k
-  let bidx : Nat -> Nat := fun k => Nat.findGreatest (Pfit k) k
-  let fits : Nat -> Prop := fun k => (Kx (bidx k) : Set P.M) ⊆ Φ.source k
-  let grow : Nat -> Set P.M := fun k => if fits k then (Kx (bidx k) : Set P.M) else ∅
-  have hgrow_subset : forall k, grow k ⊆ Φ.source k := by
-    intro k
-    simp only [grow]
-    by_cases h : fits k
-    · rw [ite_eq_left h]; exact h
-    · rw [ite_eq_right h]; exact Set.empty_subset _
-  have hgrow_compact : forall k, IsCompact (grow k) := by
-    intro k
-    simp only [grow]
-    by_cases h : fits k
-    · rw [ite_eq_left h]; exact Kx.isCompact _
-    · rw [ite_eq_right h]; exact isCompact_empty
-  have hgrow_cover : forall K : Set P.M, IsCompact K ->
-      exists k0 : Nat, forall k : Nat, k0 <= k -> K ⊆ grow k := by
-    intro K hK
-    obtain ⟨j0, hj0⟩ := Kx.exists_superset_of_isCompact hK
-    obtain ⟨m0, hm0⟩ := Φ.source_subset (K := (Kx j0 : Set P.M)) (Kx.isCompact j0)
-    refine ⟨max j0 m0, fun k hk => ?_⟩
-    have hj0k : j0 <= k := le_trans (le_max_left j0 m0) hk
-    have hm0k : m0 <= k := le_trans (le_max_right j0 m0) hk
-    have hPj0 : Pfit k j0 := hm0 k hm0k
-    have hle : j0 <= bidx k := Nat.le_findGreatest hj0k hPj0
-    have hPbidx : Pfit k (bidx k) := Nat.findGreatest_spec hj0k hPj0
-    have hfitsk : fits k := hPbidx
-    have hsub : (Kx j0 : Set P.M) ⊆ grow k := by
-      simp only [grow]; rw [ite_eq_left hfitsk]; exact Kx.subset hle
-    exact hj0.trans hsub
-  have hchoice : forall k : Nat, exists f : P.M -> Real,
-      ContMDiff I 𝓘(ℝ, ℝ) ∞ f /\ (forall x : P.M, f x ∈ Set.Icc (0 : Real) 1) /\
-        tsupport f ⊆ Φ.source k /\
-        (exists W : Set P.M, IsOpen W /\ grow k ⊆ W /\ forall x : P.M, x ∈ W -> f x = 1) := by
-    intro k
-    have hgc : IsClosed (grow k) := (hgrow_compact k).isClosed
-    obtain ⟨V, hVopen, hgV, hVcl⟩ :=
-      normal_exists_closure_subset hgc (Φ.source_open k) (hgrow_subset k)
-    obtain ⟨f, hf1, hfsupp, hf01⟩ :=
-      exists_contMDiffMap_one_nhds_of_subset_interior (I := I) (M := P.M) (n := (⊤ : ℕ∞))
-        hgc (s := grow k) (t := V)
-        (hgV.trans hVopen.interior_eq.ge)
-    refine ⟨fun x => f x, f.contMDiff, hf01, ?_, ?_⟩
-    · have hsupp : Function.support (fun x => f x) ⊆ V := by
-        intro x hx
-        by_contra hxV
-        exact hx (hfsupp x hxV)
-      calc tsupport (fun x => f x) ⊆ closure V := closure_mono hsupp
-        _ ⊆ Φ.source k := hVcl
-    · have hev : {x : P.M | f x = 1} ∈ nhdsSet (grow k) :=
-        hf1.mono fun x hx => by simpa using hx
-      obtain ⟨W, hWopen, hgrowW, hWsub⟩ := mem_nhdsSet_iff_exists.mp hev
-      exact ⟨W, hWopen, hgrowW, fun x hx => hWsub hx⟩
-  choose chi hchi_smooth hchi01 hchi_support hchi_one using hchoice
+  obtain ⟨K, chi, hKc, hKU, hchi_smooth, hchi01, hchi_support, hchi_one, hKcover⟩ :=
+    DifferentialGeometry.Topology.exists_compactExhaustion_cutoff_of_eventually_contains
+      (I := I) (M := P.M) (U := fun n => Φ.source n)
+      (fun n => Φ.source_open n) (fun K hK => Φ.source_subset (K := K) hK)
   exact ⟨{
-    grow := grow
-    grow_compact := hgrow_compact
-    grow_subset := hgrow_subset
-    grow_cover := hgrow_cover
+    grow := K
+    grow_compact := hKc
+    grow_subset := hKU
+    grow_cover := hKcover
     chi := chi
     chi_smooth := hchi_smooth
     chi01 := hchi01
@@ -613,40 +562,24 @@ theorem gSeqExt_lower
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro k t ht x v
-  set c := min cLow 1 with hc
-  have hc0 : 0 <= c := (lt_min hcLow one_pos).le
-  have hc1 : c <= 1 := min_le_right _ _
-  have hccLow : c <= cLow := min_le_left _ _
-  have hRnn : 0 <= R.inner x v v := by
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (R.pos x v hv).le
+  have hminpos : 0 < min cLow 1 := lt_min hcLow one_pos
   by_cases hx : x ∈ Φ.source k
   · let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k t x hx v v]
-    set χ := bf.chi k x with hχdef
-    have hχ01 := bf.chi01 k x
-    have hχ0 : 0 <= χ := hχ01.1
-    have hχ1 : χ <= 1 := hχ01.2
-    have hsrc_low := hbound k t ht ⟨x, hx⟩ v
-    set S := (sourceMetric (I := I) Φ hsrc htgt k t).inner ⟨x, hx⟩ v v with hSdef
-    set r := R.inner x v v with hrdef
-    have hsrc_low' : cLow * r <= S := hsrc_low
-    rw [smul_eq_mul, smul_eq_mul]
-    have h1 : χ * (cLow * r) <= χ * S := mul_le_mul_of_nonneg_left hsrc_low' hχ0
-    have hterm2 : c * ((1 - χ) * r) <= (1 - χ) * r := by
-      have h1χ : 0 <= 1 - χ := by linarith
-      calc c * ((1 - χ) * r) <= 1 * ((1 - χ) * r) :=
-            mul_le_mul_of_nonneg_right hc1 (mul_nonneg h1χ hRnn)
-        _ = (1 - χ) * r := one_mul _
-    nlinarith [hc0, h1, hterm2, mul_le_mul_of_nonneg_left hccLow hχ0, hRnn, hχ0, hRnn]
+    have h := DifferentialGeometry.Analysis.InnerProductSpace.min_mul_inner_le_convexCombination
+      (S := fun (a b : TangentSpace I x) =>
+        (sourceMetric (I := I) Φ hsrc htgt k t).inner (⟨x, hx⟩ : SourceDomain (I := I) Φ k) a b)
+      (R := fun (a b : TangentSpace I x) => R.inner x a b)
+      (c := cLow) (χ := bf.chi k x)
+      (fun a => metric_inner_self_nonneg R x a)
+      (fun a => hbound k t ht ⟨x, hx⟩ a)
+      (bf.chi01 k x).1 (bf.chi01 k x).2 v
+    simpa only [smul_eq_mul] using h
   · have hxsupp : x ∉ tsupport (bf.chi k) := fun h => hx (bf.chi_support k h)
     rw [gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k t x hxsupp v v]
-    calc c * R.inner x v v <= 1 * R.inner x v v :=
-          mul_le_mul_of_nonneg_right hc1 hRnn
-      _ = R.inner x v v := one_mul _
+    exact mul_le_of_le_one_left (metric_inner_self_nonneg R x v) (min_le_right _ _)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem hlow_gSeqExt

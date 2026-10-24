@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFromSeeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedLocalSeeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem exists_regularCrossing_of_nc_S133 {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem exists_regularCrossing_of_nc {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {pp : CutoffParameters} (R : GeometricCutoffRecord H j pp) {Dc c₀ S age θ : ℝ}
     (hc₀ : 0 < c₀) (hage0 : 0 ≤ age)
     (hcap : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),

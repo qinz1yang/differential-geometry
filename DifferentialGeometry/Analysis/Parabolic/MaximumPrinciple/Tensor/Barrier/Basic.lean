@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 import DifferentialGeometry.Geometry.Operator.Heat.Tensor
+import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -214,35 +215,14 @@ theorem rawTwoTensor_psd_null_left
     (hpsd : TwoTensorNonnegativeAt (I := I) (M := M) A x)
     (hnull : A x v v = 0) :
     ∀ w : TangentSpace I x, A x v w = 0 := by
+  let B : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+    LinearMap.mk₂ ℝ (A x) hbilin.add_left hbilin.smul_left
+      hbilin.add_right hbilin.smul_right
+  have hsymB : B.IsSymm := ⟨fun u w => hsym u w⟩
+  have hpsdB : ∀ u, 0 ≤ B u u := fun u => hpsd u
   intro w
-  let c : Real := A x v w
-  let q : Real := A x w w
-  have hq : 0 ≤ q := hpsd w
-  by_contra hc
-  let a : Real := -c / (q + 1)
-  have hden_pos : 0 < q + 1 := by linarith
-  have hden_ne : q + 1 ≠ 0 := ne_of_gt hden_pos
-  have hpos := hpsd (v + a • w)
-  have hquad :
-      A x (v + a • w) (v + a • w) =
-        2 * a * c + a * a * q := by
-    rw [raw_quad_add_smul_eq (I := I) (M := M) hsym hbilin]
-    simp [c, q, hnull]
-  have hnonneg : 0 ≤ 2 * a * c + a * a * q := by
-    simpa [hquad] using hpos
-  have hcalc : 2 * a * c + a * a * q =
-      - (c * c) * (q + 2) / ((q + 1) * (q + 1)) := by
-    subst a
-    field_simp [hden_ne]
-    ring
-  have hc_sq_pos : 0 < c * c := mul_self_pos.mpr hc
-  have hq2_pos : 0 < q + 2 := by linarith
-  have hden_sq_pos : 0 < (q + 1) * (q + 1) := mul_pos hden_pos hden_pos
-  have hneg : - (c * c) * (q + 2) / ((q + 1) * (q + 1)) < 0 := by
-    exact div_neg_of_neg_of_pos
-      (mul_neg_of_neg_of_pos (neg_lt_zero.mpr hc_sq_pos) hq2_pos)
-      hden_sq_pos
-  exact not_le_of_gt (by simpa [hcalc] using hneg) hnonneg
+  exact LinearMap.BilinForm.apply_eq_zero_of_nonneg_of_self_eq_zero
+    hsymB hpsdB hnull w
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem rawTwoTensor_psd_null_right

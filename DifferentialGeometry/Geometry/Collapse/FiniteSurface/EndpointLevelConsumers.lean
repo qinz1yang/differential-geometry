@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelCircle
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

@@ -71,7 +71,7 @@ namespace Manifold.OneManifold
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (EuclideanHalfSpace 1) M] [IsManifold (𝓡∂ 1) ∞ M]
 
-theorem fdc02_base_components :
+theorem base_components :
     Finite (ConnectedComponents M) ∧ ∀ x : M,
       Nonempty (componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
         Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) :=
@@ -79,7 +79,7 @@ theorem fdc02_base_components :
 
 end Manifold.OneManifold
 
-theorem bcf03_internal_torus_subset {N : Type*} {H P R : Set N}
+theorem internal_torus_subset {N : Type*} {H P R : Set N}
     (hH : H ⊆ P ∪ R) (hHP : H ∩ P = ∅) : H ⊆ R :=
   DifferentialGeometry.Geometry.Collapse.BoundaryCloud.subset_of_inter_eq_empty hH hHP
 

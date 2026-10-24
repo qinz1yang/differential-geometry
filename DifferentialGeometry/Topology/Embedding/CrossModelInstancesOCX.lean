@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 
 namespace Manifold
 
-def halfCollarLinearEquiv_OCX :
+def halfCollarLinearEquiv :
     ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -34,83 +34,83 @@ def halfCollarLinearEquiv_OCX :
 
 theorem halfCollarLinearEquiv_OCX_apply_zero
     (v : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) :
-    halfCollarLinearEquiv_OCX v 0 = v.2 0 := rfl
+    halfCollarLinearEquiv v 0 = v.2 0 := rfl
 
 theorem halfCollarLinearEquiv_OCX_range
     {v : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)} :
-    halfCollarLinearEquiv_OCX v + 0 ∈ range (𝓡∂ 3) ↔
+    halfCollarLinearEquiv v + 0 ∈ range (𝓡∂ 3) ↔
       v ∈ range (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1)) := by
   rw [add_zero, range_modelWithCornersEuclideanHalfSpace, ModelWithCorners.range_prod,
     ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace]
   simp [halfCollarLinearEquiv_OCX_apply_zero]
 
-def halfCollarModelDiffeomorph_OCX :
+def halfCollarModelDiffeomorph :
     Diffeomorph (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1)) (EuclideanHalfSpace 3)
       (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))
         (EuclideanHalfSpace 1)) ∞ :=
-  modelAffineDiffeomorph_OCX (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1))
-    halfCollarLinearEquiv_OCX.symm 0 (fun v => by
+  modelAffineDiffeomorph (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1))
+    halfCollarLinearEquiv.symm 0 (fun v => by
       rw [add_zero, ← halfCollarLinearEquiv_OCX_range, ContinuousLinearEquiv.apply_symm_apply,
         add_zero])
 
-theorem isSmoothEmbedding_halfCollarModelDiffeomorph_OCX :
+theorem isSmoothEmbedding_halfCollarModelDiffeomorph :
     IsSmoothEmbedding (𝓡∂ 3) (((𝓡 1).prod (𝓡 1)).prod (𝓡∂ 1)) ∞
-      halfCollarModelDiffeomorph_OCX := by
+      halfCollarModelDiffeomorph := by
   have h := (IsSmoothEmbedding.id (I := 𝓡∂ 3) (M := EuclideanHalfSpace 3)
-    (n := ∞)).diffeomorph_comp_linear_OCX halfCollarLinearEquiv_OCX.symm
+    (n := ∞)).diffeomorph_comp_linear halfCollarLinearEquiv.symm
       (fun v => by
         rw [add_zero, ← halfCollarLinearEquiv_OCX_range, ContinuousLinearEquiv.apply_symm_apply,
           add_zero])
-      halfCollarModelDiffeomorph_OCX
+      halfCollarModelDiffeomorph
   exact h
 
 section Interior
 
-abbrev openHalfSpaceOpens_OCX : TopologicalSpace.Opens (EuclideanHalfSpace 3) :=
+abbrev openHalfSpaceOpens : TopologicalSpace.Opens (EuclideanHalfSpace 3) :=
   DifferentialGeometry.Manifold.intrinsicInterior (𝓡∂ 3) ∞ (by simp)
 
-theorem isSmoothEmbedding_interiorAtlasDiffeomorph_OCX :
+theorem isSmoothEmbedding_interiorAtlasDiffeomorph :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
-      (M := openHalfSpaceOpens_OCX)
+      (M := openHalfSpaceOpens)
     haveI := DifferentialGeometry.Manifold.interiorIsManifold (𝓡∂ 3) ∞
-      (M := openHalfSpaceOpens_OCX)
+      (M := openHalfSpaceOpens)
     IsSmoothEmbedding (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
-        (M := openHalfSpaceOpens_OCX)) := by
+        (M := openHalfSpaceOpens)) := by
   let _ := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
-    (M := openHalfSpaceOpens_OCX)
+    (M := openHalfSpaceOpens)
   have _ := DifferentialGeometry.Manifold.interiorIsManifold (𝓡∂ 3) ∞
-    (M := openHalfSpaceOpens_OCX)
-  exact (IsSmoothEmbedding.id (I := 𝓡∂ 3) (M := openHalfSpaceOpens_OCX)
-    (n := ∞)).diffeomorph_comp_fromHalfSpace_OCX
+    (M := openHalfSpaceOpens)
+  exact (IsSmoothEmbedding.id (I := 𝓡∂ 3) (M := openHalfSpaceOpens)
+    (n := ∞)).diffeomorph_comp_fromHalfSpace
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
-        (M := openHalfSpaceOpens_OCX))
+        (M := openHalfSpaceOpens))
 
-theorem isSmoothEmbedding_interiorAtlasDiffeomorph_symm_OCX :
+theorem isSmoothEmbedding_interiorAtlasDiffeomorph_symm :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
-      (M := openHalfSpaceOpens_OCX)
+      (M := openHalfSpaceOpens)
     haveI := DifferentialGeometry.Manifold.interiorIsManifold (𝓡∂ 3) ∞
-      (M := openHalfSpaceOpens_OCX)
+      (M := openHalfSpaceOpens)
     IsSmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
-        (M := openHalfSpaceOpens_OCX)).symm := by
+        (M := openHalfSpaceOpens)).symm := by
   let _ := DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
-    (M := openHalfSpaceOpens_OCX)
+    (M := openHalfSpaceOpens)
   have _ := DifferentialGeometry.Manifold.interiorIsManifold (𝓡∂ 3) ∞
-    (M := openHalfSpaceOpens_OCX)
+    (M := openHalfSpaceOpens)
   have hs : (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
     intro h
     have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v 0) h
     simp at h1
   exact (IsSmoothEmbedding.id (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
-    (M := openHalfSpaceOpens_OCX) (n := ∞)).diffeomorph_comp_toHalfSpace_OCX
-      (EuclideanSpace.single 0 1) hs (fun _ => modelWithCornersSelf_shift_range_OCX _)
+    (M := openHalfSpaceOpens) (n := ∞)).diffeomorph_comp_toHalfSpace
+      (EuclideanSpace.single 0 1) hs (fun _ => modelWithCornersSelf_shift_range _)
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
-        (M := openHalfSpaceOpens_OCX)).symm
+        (M := openHalfSpaceOpens)).symm
 
 theorem halfSpaceBoundaryShift_OCX_two :
-    halfSpaceBoundaryShift_OCX 0 ≠ 0 ∧
-      ∀ v, v + halfSpaceBoundaryShift_OCX 0 ∈ range (𝓡∂ 2) ↔ v ∈ range (𝓡∂ 2) :=
+    halfSpaceBoundaryShift 0 ≠ 0 ∧
+      ∀ v, v + halfSpaceBoundaryShift 0 ∈ range (𝓡∂ 2) ↔ v ∈ range (𝓡∂ 2) :=
   ⟨halfSpaceBoundaryShift_OCX_ne_zero 0, fun _ => halfSpaceBoundaryShift_OCX_range⟩
 
 end Interior

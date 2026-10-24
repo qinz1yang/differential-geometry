@@ -12,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem exists_rims_of_primitives_OBDe (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
+theorem exists_rims_of_primitives (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -46,7 +46,7 @@ theorem exists_rims_of_primitives_OBDe (R : StageCutRows74 A D) (F : JunctionFac
      local_faces := R.localFaces_assemble_OBDe F cov hKR rimBase hrim hreg cov.edgeSet_subset_M₂
        hconstT hconstH hprim }⟩
 
-theorem exists_cornerRankDescended_of_primitives_OBDe (R : StageCutRows74 A D)
+theorem exists_cornerRankDescended_of_primitives (R : StageCutRows74 A D)
     (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -60,4 +60,4 @@ theorem exists_cornerRankDescended_of_primitives_OBDe (R : StageCutRows74 A D)
     ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K) :=
   StageCutRows74.cornerRankDescended_of_prim_OBDe cov hKR e d b U heU hb hbreg hCU hNeq
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

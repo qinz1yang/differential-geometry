@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def traceEDist_CX11 (H : ObservedHistory.{u})
+def traceEDist (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -24,19 +24,19 @@ def traceEDist_CX11 (H : ObservedHistory.{u})
     (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
     (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
 
-theorem traceEDist_at_stage_CX11 (H : ObservedHistory.{u})
+theorem traceEDist_at_stage (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
     (j : Fin (H.eventCount + 1)) (hj : H.activeStage v = j)
     (haj : H.activeStage a ≤ j) (hjt : j ≤ H.activeStage t) :
-    traceEDist_CX11 H (hat := hat) X A v hav hvt =
+    traceEDist H (hat := hat) X A v hav hvt =
       riemannianEDistOf (H.stageMetric j v) (X.point j haj hjt) (A.point j haj hjt) := by
   subst j
   rfl
 
-theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
+theorem dist_trace_le (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -60,7 +60,7 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
       ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
         C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-      traceEDist_CX11 H (hat := hat) X A v hav hvt ≤
+      traceEDist H (hat := hat) X A v hav hvt ≤
         ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
           16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))) := by
   let d := (riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal
@@ -104,8 +104,8 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
       (hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget b))
       (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hvj : H.time j ≤ v.val) (hvb : v.val < b) :
-      traceEDist_CX11 H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
-    have hh := incoming_dist_le_terminal_of_ricci_CX11 G L hvj hvb hav hC
+      traceEDist H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
+    have hh := incoming_dist_le_terminal_of_ricci G L hvj hvb hav hC
       (hbudget0 b hbt) xm ym hterm (fun z hz => by
         let z' : Icc (0 : ℝ) H.horizon :=
           ⟨z, v.property.1.trans hz.1.le, hz.2.le.trans (hbt.trans t.property.2)⟩
@@ -115,7 +115,7 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
         have hr := hRicStage z' haz hzt (hav.trans_lt hz.1) j hjz haj hjt
         rw [hmetric z ⟨hvj.trans hz.1.le, hz.2⟩, ← hxm, ← hym] at hr
         exact hr)
-    rw [traceEDist_at_stage_CX11 H (hat := hat) X A v hav hvt j (hactive v hvj hvb) haj hjt,
+    rw [traceEDist_at_stage H (hat := hat) X A v hav hvt j (hactive v hvj hvb) haj hjt,
       hmetric v ⟨hvj, hvb⟩, ← hxm, ← hym]
     convert hh using 1
     congr 1
@@ -123,10 +123,10 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
     ring
   have hsame (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (hj : H.activeStage v = H.activeStage t) :
-      traceEDist_CX11 H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
+      traceEDist H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
     by_cases hve : v = t
     · subst v
-      simp only [traceEDist_CX11, X.endpoint_eq, A.endpoint_eq]
+      simp only [traceEDist, X.endpoint_eq, A.endpoint_eq]
       dsimp [budget, d]
       rw [sub_self, mul_zero, add_zero, ENNReal.ofReal_toReal hfin]
     have hvlt : v < t := lt_of_le_of_ne hvt hve
@@ -144,7 +144,7 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
       change (P.flow.base.metric t).restrictOpen G.terminalRegularOpen = _
       rw [H.closedPrefixAt_metric]
     have hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget t) := by
-      rw [hL, edist_restrict_eq_center_CX11 _ _ xm ym (ρ := ρ) (by
+      rw [hL, edist_restrict_eq_center _ _ xm ym (ρ := ρ) (by
         intro z _; change z ∈ G.terminalRegularRegion; rw [hfull]; trivial) hq]
       dsimp [budget, d]
       rw [sub_self, mul_zero, add_zero, ENNReal.ofReal_toReal hfin]
@@ -154,7 +154,7 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
       A.endpoint_eq.symm hterm v hav hvt (by simpa only [hj] using H.activeStage_time_le v) hvlt
   have hstage (j : Fin (H.eventCount + 1)) :
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), H.activeStage v = j →
-        traceEDist_CX11 H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
+        traceEDist H (hat := hat) X A v hav hvt ≤ ENNReal.ofReal (budget v) := by
     induction j using Fin.reverseInduction with
     | last =>
       intro v hav hvt hj
@@ -170,11 +170,11 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
       let e : Icc (0 : ℝ) H.horizon :=
         ⟨H.time i.succ, H.time_nonneg _, H.time_le_horizon_at _⟩
       have hae : a ≤ e :=
-        (time_lt_of_activeStage_lt_CX2 H a i.succ (haj.trans_lt i.castSucc_lt_succ)).le
+        (time_lt_of_activeStage_lt H a i.succ (haj.trans_lt i.castSucc_lt_succ)).le
       have het : e ≤ t := (H.time_strictMono.monotone hist).trans (H.activeStage_time_le t)
       have hej : H.activeStage e = i.succ := H.activeStage_at_time i.succ
       have hedist := ih e hae het hej
-      rw [traceEDist_at_stage_CX11 H (hat := hat) X A e hae het i.succ hej
+      rw [traceEDist_at_stage H (hat := hat) X A e hae het i.succ hej
         (haj.trans i.castSucc_lt_succ.le) hist] at hedist
       have hmetricE : H.stageMetric i.succ e = H.initialMetric i.succ := H.stageMetric_initial i.succ
       rw [hmetricE] at hedist
@@ -191,7 +191,7 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
         exact ⟨Z.restrictFirst haj i.castSucc_lt_succ.le⟩
       have hyshort : riemannianEDistOf (H.initialMetric i.succ) xp.val yp.val < ENNReal.ofReal ρ :=
         hedist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (hbudgetρ e))
-      have hevent := terminal_edist_le_output_of_survivor_ball_CX11 H i xp yp hball hyshort
+      have hevent := terminal_edist_le_output_of_survivor_ball H i xp yp hball hyshort
       let xm : (H.event i).incoming.terminalRegularOpen :=
         ⟨X.point i.castSucc haj hjt, (X.crossing i haj hist).mem_terminalRegularRegion (H.event i)⟩
       let ym : (H.event i).incoming.terminalRegularOpen :=
@@ -208,11 +208,11 @@ theorem dist_trace_le_CX11 (H : ObservedHistory.{u})
           i.castSucc le_rfl i.castSucc_lt_succ.le yp By
       rw [hxm, hym] at hevent
       exact hslab i.castSucc haj hjt e het (H.event i).incoming (H.event i).terminal
-        (fun w hw hwe => activeStage_on_event_CX2 H i w ⟨hw, hwe⟩)
+        (fun w hw hwe => activeStage_on_event H i w ⟨hw, hwe⟩)
         (fun w _ => by simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc])
         xm ym rfl rfl (hevent.trans hedist) v hav hvt
         (by simpa only [hj] using H.activeStage_time_le v)
-        (time_lt_of_activeStage_lt_CX2 H v i.succ (hj.symm ▸ i.castSucc_lt_succ))
+        (time_lt_of_activeStage_lt H v i.succ (hj.symm ▸ i.castSucc_lt_succ))
   intro v hav hvt
   exact hstage (H.activeStage v) v hav hvt rfl
 

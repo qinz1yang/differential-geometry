@@ -22,7 +22,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
+theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
     [∀ n, T2Space (TangentBundle ThreeModel (M n))]

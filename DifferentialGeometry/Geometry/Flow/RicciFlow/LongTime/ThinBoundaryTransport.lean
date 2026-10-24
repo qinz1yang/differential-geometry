@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryStage
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,8 +18,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem ncb_slice_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
-    (D : TruncatedCutData_IF4 B.toCores t)
+theorem ncb_slice {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
+    (D : TruncatedCutData B.toCores t)
     (hball : ∀ i (q : Fin (D.base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ D.level + 200 →
       (D.base i).cuspMap q p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
         (2 * (B.accuracy t)⁻¹))
@@ -32,7 +33,7 @@ theorem ncb_slice_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht 
     (hm : HEq (postMetric F.observation t) m)
     (C : ConnectedComponents Q.Carrier)
     (dec : TorusDecomposition (Q.toClosedOrientedManifold.component C))
-    (hdec : dec = transportDec_S31 h (sliceDec_S28 D ht) C) (i : Fin dec.components.count)
+    (hdec : dec = transportDec h (sliceDec D ht) C) (i : Fin dec.components.count)
     (hdisj : ∀ c : Fin B.toCores.count,
       Disjoint
         ((fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val : Q.Carrier)) ''
@@ -42,19 +43,19 @@ theorem ncb_slice_S69 {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht 
           ((D.truncation c).core.interior : Set _)))
     (hne : (dec.component i).model.boundary (dec.component i).Carrier ≠ ∅) :
     Nonempty (NearlyCuspidalBoundary (dec.component i)
-      (cutMetric_S25
+      (cutMetric
         ((scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) m).restrictOpen
           (Q.toClosedOrientedManifold.componentOpen C)) dec i)
       K (max (B.accuracy t) (Real.sqrt (1 + B.accuracy t) * (Real.exp (-D.level / 2) * Dm)))) := by
   subst hdec
   subst h
   obtain rfl := eq_of_heq hm
-  refine ncb_stage_S69 B ht D hball hdom hDm hdiam C i ?_ hne
+  refine ncb_stage B ht D hball hdom hDm hdiam C i ?_ hne
   intro c _ heq
-  have hd : Disjoint (blockImage_S28 D ht C i)
-      (corePhi_S28 D ht c '' ((D.truncation c).core.interior : Set _)) := hdisj c
+  have hd : Disjoint (blockImage D ht C i)
+      (corePhi D ht c '' ((D.truncation c).core.interior : Set _)) := hdisj c
   rw [heq] at hd
-  obtain ⟨y, hy⟩ := core_interior_nonempty_S31 D c
+  obtain ⟨y, hy⟩ := core_interior_nonempty D c
   exact Set.disjoint_left.mp hd ⟨y, hy, rfl⟩ ⟨y, hy, rfl⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -25,7 +25,7 @@ local instance instMetricNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -34,7 +34,7 @@ local instance instChartedNC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -43,7 +43,7 @@ local instance instMetricCC14_PLNa {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -56,15 +56,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-theorem FirstStagePlanes_PLN.tcp05_package
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg)
+theorem FirstStagePlanes.model_graph_properties
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg)
     (a : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     ContDiff ℝ ∞ (A.prune a ∘ A.model a) ∧
     (∀ u, (A.prune a ∘ A.model a) u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
     (∀ u, ‖fderiv ℝ (A.prune a ∘ A.model a) u‖ ≤ tcpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (A.prune a ∘ A.model a)) u‖ ≤ tcpGraphConst) ∧
-    tcpTG_PLN P eg (A.prune a ∘ A.model a) (A.coord a) a.1 ∧
+    tcpTG P eg (A.prune a ∘ A.model a) (A.coord a) a.1 ∧
     (∀ u v, blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero)
       (fderiv ℝ (A.prune a ∘ A.model a) u v) = 0) ∧
     ∀ c : CGPMarkerIndex P.toLocalChartFamily,
@@ -83,20 +83,20 @@ theorem FirstStagePlanes_PLN.tcp05_package
     A.model_bounds a, A.model_tg a, fun u v => ?_, fun c hc u v => ?_⟩
   · change A.prune a (A.model a u) (.inl a) = _
     rw [A.prune_eq a, A.model_eq a, blockRestrict_apply,
-      ite_eq_left (firstKeep_own_GAF5 P.toLocalChartFamily P.zero a)]
+      ite_eq_left (firstKeep_own P.toLocalChartFamily P.zero a)]
     exact tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ a rfl u
   · rw [hD, ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply,
       blockRestrict_apply]
     split_ifs
-    · rw [A.model_eq a, tcpModelGraph_scale_fderiv_GAFS]
+    · rw [A.model_eq a, tcpModelGraph_scale_fderiv]
       rfl
     · rfl
   · rw [hD, ContinuousLinearMap.comp_apply, A.prune_eq a]
-    exact firstPrune_marker_GAF5 P.toLocalChartFamily P.zero c hc _
+    exact firstPrune_marker P.toLocalChartFamily P.zero c hc _
 
-theorem FirstStagePlanes_PLN.cfs15_inputs
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (x₀ : X) :
+theorem FirstStagePlanes.stage_plane_inputs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) (x₀ : X) :
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (A.rsel x₀ x) = x) ∧
@@ -111,12 +111,12 @@ theorem FirstStagePlanes_PLN.cfs15_inputs
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
-  ⟨A.toStagePlaneData_PLN.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
+  ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
-theorem EdgeStagePlanes_PLN.cfs15_inputs
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (x₀ : X) :
+theorem EdgeStagePlanes.stage_plane_inputs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (x₀ : X) :
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         (A.rsel x₀ x) = x) ∧
@@ -131,12 +131,12 @@ theorem EdgeStagePlanes_PLN.cfs15_inputs
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
-  ⟨A.toStagePlaneData_PLN.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
+  ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
-theorem SlimStagePlanes_PLN.cfs15_inputs
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (x₀ : X) :
+theorem SlimStagePlanes.stage_plane_inputs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (x₀ : X) :
     (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
         (A.rsel x₀ x) = x) ∧
@@ -151,12 +151,12 @@ theorem SlimStagePlanes_PLN.cfs15_inputs
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
-  ⟨A.toStagePlaneData_PLN.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
+  ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
 end C14
 
-theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem edge_test_pp_of_planes {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -166,7 +166,7 @@ theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ �
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -223,17 +223,17 @@ theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ �
                 (cgpMarkerTag P.toLocalChartFamily P.zero a) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := @exists_edgeStagePlanes_PLN Δ β₂ Γ Sg eg
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := @exists_edgeStagePlanes Δ β₂ Γ Sg eg
     hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X mX cX iX kX g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
   obtain ⟨A⟩ := @h X mX cX iX kX g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz P hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  exact @EdgeStagePlanes_PLN.to_edge_test_pp X mX cX iX kX g hmetric ρ hρ Λ β Δ σs K
+  exact @EdgeStagePlanes.to_edge_test_pp X mX cX iX kX g hmetric ρ hρ Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P Γ Sg eg A
 
-theorem fc27_slim_test_pp_of_planes_PLN {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem slim_test_pp_of_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
@@ -244,7 +244,7 @@ theorem fc27_slim_test_pp_of_planes_PLN {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ �
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -290,7 +290,7 @@ theorem fc27_slim_test_pp_of_planes_PLN {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ �
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, h⟩ :=
-    exists_slimStagePlanes_PLN hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+    exists_slimStagePlanes hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr

@@ -24,7 +24,7 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem cfs11_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyBounded S)
+theorem exists_cloud_cover_of_scale_ratio (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyBounded S)
     (r : H → ℝ) {rmin R : ℝ} (hrmin : 0 < rmin) (hlower : ∀ x ∈ S, rmin ≤ r x)
     (hupper : ∀ x ∈ S, r x ≤ R) (k : ℕ) (plane : H → Submodule ℝ H)
     [∀ x, FiniteDimensional ℝ (plane x)] (hdim : ∀ x ∈ S, Module.finrank ℝ (plane x) = k)
@@ -55,7 +55,7 @@ theorem cfs11_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyB
   refine ⟨T, hTS, hfin, hdisj, fun x hx => ?_, htube, ?_, fun x hx => ?_⟩
   · obtain ⟨i, hi, h1, h2⟩ := hcover x hx
     exact ⟨i, hi, h2, h1⟩
-  · refine iUnion₂_mono fun i hi => ball_subset_ball ?_
+  · refine iUnion₂_mono fun i hi => _root_.Metric.ball_subset_ball ?_
     have hri : 0 < r i := hrmin.trans_le (hlower i (hTS hi))
     nlinarith
   · obtain ⟨hcard, hloc⟩ := hJ ⟨x, hx⟩
@@ -71,7 +71,7 @@ theorem cfs11_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (hS : TotallyB
 
 end Generic
 
-theorem exists_pos_bounds_KA3 {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (f : Y → ℝ)
+theorem exists_pos_bounds {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (f : Y → ℝ)
     (hf : Continuous f) (hpos : ∀ p, 0 < f p) : ∃ m M : ℝ, 0 < m ∧ ∀ p, m ≤ f p ∧ f p ≤ M := by
   rcases isEmpty_or_nonempty Y with hY | hY
   · exact ⟨1, 1, one_pos, fun p => (IsEmpty.false p).elim⟩
@@ -85,17 +85,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricN''_KA3
+local instance instMetricN''
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN''_KA3
+local instance instChartedN''
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC''_KA3
+local instance instMetricC''
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
@@ -108,7 +108,7 @@ theorem continuous_cgpProjMap_packets
     Continuous (cgpGlobalMap P.toLocalChartFamily P.zero) ∧
       Continuous (cgpProjMap P.toLocalChartFamily P.zero t) := by
   have hc : Continuous (cgpGlobalMap P.toLocalChartFamily P.zero) :=
-    (cgp01_rowE P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hΔΛ he).continuous
+    (rowE P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hΔΛ he).continuous
   refine ⟨hc, ?_⟩
   classical
   exact (ContinuousLinearMap.continuous _).comp hc
@@ -164,11 +164,11 @@ theorem cfs11_first_cloud
             δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x ∧
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   obtain ⟨hc, -⟩ := continuous_cgpProjMap_packets P hΛ hΔ hμ hτ hΔΛ he ∅
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
-  obtain ⟨hr, -, hmc⟩ := fc04_first_cloud_scale P.toLocalChartFamily P.zero hsg.le hbsg
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨hr, -, hmc⟩ := first_cloud_scale P.toLocalChartFamily P.zero hsg.le hbsg
   have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ⊆
       range (cgpGlobalMap P.toLocalChartFamily P.zero) := image_subset_range _ _
-  refine cfs11_of_scale_ratio_KA3 _ _ (image_mono (fc04Set_mono _ _ (by norm_num)))
+  refine exists_cloud_cover_of_scale_ratio _ _ (image_mono (fc04Set_mono _ _ (by norm_num)))
     ((isCompact_range hc).totallyBounded.subset hsub) _ (R := sg * M) (mul_pos hsg hm) ?_ ?_ 2 plane
     hdim hbb
     (fun x hx y hy hd => hmc x (hsub hx) y (hsub hy) hd) hδ hds hcloud
@@ -231,13 +231,13 @@ theorem cfs11_edge_cloud
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpQ2Tags P.toLocalChartFamily P.zero)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
     (cgpQ2Tags P.toLocalChartFamily P.zero)) (fc27EdgeSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
-  have hmc := fc27_edge_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
+  have hmc := edge_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
     (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg
-  refine cfs11_of_scale_ratio_KA3 _ _ hsub
+  refine exists_cloud_cover_of_scale_ratio _ _ hsub
     ((isCompact_range hc).totallyBounded.subset (image_subset_range _ _))
     (fun x => sg * ρ (select x)) (R := sg * M) (mul_pos hsg hm)
     (fun x _ => mul_le_mul_of_nonneg_left (hmM _).1 hsg.le)
@@ -296,13 +296,13 @@ theorem cfs11_slim_cloud
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpQ3Tags P.toLocalChartFamily P.zero)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
     (cgpQ3Tags P.toLocalChartFamily P.zero)) (fc27SlimSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
-  have hmc := fc27_slim_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
+  have hmc := slim_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
     (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg
-  refine cfs11_of_scale_ratio_KA3 _ _ hsub
+  refine exists_cloud_cover_of_scale_ratio _ _ hsub
     ((isCompact_range hc).totallyBounded.subset (image_subset_range _ _))
     (fun x => sg * ρ (select x)) (R := sg * M) (mul_pos hsg hm)
     (fun x _ => mul_le_mul_of_nonneg_left (hmM _).1 hsg.le)

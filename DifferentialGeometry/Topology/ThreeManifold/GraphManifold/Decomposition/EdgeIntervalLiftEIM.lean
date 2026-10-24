@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem isSmoothEmbedding_interiorChart_EIM (k : CarrierModel) {N : Type*} [TopologicalSpace N]
+theorem isSmoothEmbedding_interiorChart (k : CarrierModel) {N : Type*} [TopologicalSpace N]
     [cN : ChartedSpace k.Space N] [IsManifold k.model ∞ N] [BoundarylessManifold k.model N]
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
     {f : X → N} (hf : IsSmoothEmbedding (𝓡∂ 2) k.model ∞ f) :
@@ -30,10 +30,10 @@ theorem isSmoothEmbedding_interiorChart_EIM (k : CarrierModel) {N : Type*} [Topo
       m₂ hf (@DifferentialGeometry.Manifold.interiorAtlasDiffeomorph ℝ _ _ _ _ _ N _ _ cN
         (𝓡 3) ∞ _ _)
   | withBoundary =>
-    exact hf.diffeomorph_comp_fromHalfSpace_OCX
+    exact hf.diffeomorph_comp_fromHalfSpace
       (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞ (M := N))
 
-theorem exists_interiorLift_isSmoothEmbedding_EIM (W : CompactCarrier.{u})
+theorem exists_interiorLift_isSmoothEmbedding (W : CompactCarrier.{u})
     (O : TopologicalSpace.Opens W.Carrier) {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace 2) X] {φ : X → W.Carrier}
     (hφ : IsSmoothEmbedding (𝓡∂ 2) W.model ∞ φ) (hO : ∀ x, φ x ∈ W.pieceInterior O) :
@@ -45,8 +45,8 @@ theorem exists_interiorLift_isSmoothEmbedding_EIM (W : CompactCarrier.{u})
       (fun x => (⟨φ x, hO x⟩ : W.pieceInterior O)) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen (𝓡∂ 2) W.model
       (W.pieceInterior O) _ hφ
-  have hD2 := isSmoothEmbedding_interiorChart_EIM W.kind hD1
+  have hD2 := isSmoothEmbedding_interiorChart W.kind hD1
   intro _
   exact ⟨fun x => ⟨φ x, hO x⟩, fun x => rfl, hD2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

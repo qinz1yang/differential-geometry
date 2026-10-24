@@ -7,12 +7,12 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF
+namespace DifferentialGeometry.Topology.SmoothCompactOneDomain
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
-  (D : SmoothCompactOneDomain_BCF Bs)
+  (D : SmoothCompactOneDomain Bs)
 
 def piece74 : Fin D.m ⊕ Fin D.l → Set H
   | .inl k => D.arc k '' Icc 0 1
@@ -91,7 +91,7 @@ theorem connectedComponentIn_piece74 {i : Fin D.m ⊕ Fin D.l} {x : H} (hx : x �
   obtain ⟨i', hmem, hw'⟩ := mem_iUnion₂.mp hwo
   exact Set.disjoint_left.mp (D.disjoint_piece74 (Ne.symm hmem)) hwi hw'
 
-def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ ActualComponent D.carrier :=
+def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ Component D.carrier :=
   Equiv.ofBijective
     (fun i => ⟨D.piece74 i, (D.nonempty_piece74 i).some,
       by
@@ -115,4 +115,4 @@ def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ ActualComponent D.carrier :=
 theorem componentEquiv74_val (i : Fin D.m ⊕ Fin D.l) : (D.componentEquiv74 i).1 = D.piece74 i :=
   rfl
 
-end DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF
+end DifferentialGeometry.Topology.SmoothCompactOneDomain

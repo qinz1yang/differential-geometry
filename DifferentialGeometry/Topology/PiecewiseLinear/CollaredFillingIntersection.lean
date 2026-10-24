@@ -5,11 +5,11 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem Section34SeamMarkedBandFilling.exists_enlargement_with_exact_sheet_intersection
+theorem SeamMarkedBandFilling.exists_enlargement_with_exact_sheet_intersection
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
     ∃ (P V : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (H : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (c : ℝ),
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ u '' P = Cc ∧

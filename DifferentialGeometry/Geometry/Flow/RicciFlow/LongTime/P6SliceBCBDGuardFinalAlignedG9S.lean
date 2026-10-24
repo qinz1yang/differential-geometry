@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardSeqG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSlabsFinalG9S
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hdistWStarF_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htK : ∀ n, t n < (K n).horizon) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -138,12 +139,12 @@ theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime'
     rw [div_le_div_iff₀ (by linarith) (by norm_num)]
     linarith
   have hDm : StandardCap.transitionEnd + 10 < (p n).modelRadius := hnD.trans_le (hrad n)
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
     (Qb := max (max (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x / R n) Cg) 1)
     (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef (by linarith)
     (by linarith)
-  exact ObservedHistory.stay_cstar_final_P6HK hC2 hCg (K n) (haT n) (hsmall n)
+  exact Topology.ObservedHistory.stay_cstar hC2 hCg (K n) (haT n) (hsmall n)
     (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (L n) (hR n) (hgood n) hav hvs
     hσH haL hRa' rfl rfl hg tr hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀'
     (fun e he => recordsK n e ((le_max_left _ _).trans he))
@@ -152,7 +153,7 @@ theorem ObservedHistory.hdistWStarF_of_firstExit_G9S {eps C1' C2' : ℝ} {Ctime'
     (fun e _ _ h3 h4 _ _ b => absurd (h4.trans (hst ▸ h3)) (not_le.mpr e.castSucc_lt_succ))
     hx (hdσ n) hnum v le_rfl hvs
 
-theorem ObservedHistory.hW_final_Cg_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hW_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -204,19 +205,19 @@ theorem ObservedHistory.hW_final_Cg_G9S {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_final_G9S (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
+    refine (K n).mem_ball (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
       (y n) hxx (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg_P6L3
+  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
     (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
-  have hsc := (K n).scalar_final_G9S (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx
+  have hsc := (K n).scalar (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx
   have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
-  have hw := (K n).witness_final_G9S (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx hgoodx.1
+  have hw := (K n).witness (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx hgoodx.1
   rw [hσ n] at hw
   exact hw
 
-theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.hnc_window_of_freshGF_seq {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -229,7 +230,7 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreH
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRlim : Tendsto R atTop atTop)
     (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n))
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (K n).toHistory)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
@@ -301,12 +302,12 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq_G9S {K : ℕ → RetainedCoreH
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStageGF_G9S hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
+  · exact hnc_window_sameStageGF hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
       (fun _ => r / 200)
-      (hkappaSG_of_fresh_seq_G9S hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+      (hkappaSG_of_fresh_seq hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
+theorem ObservedHistory.sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -382,7 +383,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (Kh n))
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -422,8 +423,8 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le) hnat
   have hRlimG : Tendsto (fun n => (G n).flow.scalar (t n) (yG n))
       atTop atTop := hRlim.congr fun n => hRn n
-  have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  obtain ⟨-, -, Dp, -, -, hD, -, -, -, hDn⟩ := exists_params_P6D (fun _ => (0 : ℝ))
+  have hRt := tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
+  obtain ⟨-, -, Dp, -, -, hD, -, -, -, hDn⟩ := exists_params (fun _ => (0 : ℝ))
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ Dp n ∧
       Dp n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
@@ -436,16 +437,16 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
       (b : (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
-          (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static
+          (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static
               b).window x ∧
         ‖x.val‖ < Dp n + 1 ∧
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θ₀ *
-          ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static
+          ((((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static
               b).neck.scale
             )⁻¹ :=
     hnotK.mono fun n hn => by
       rw [hD n]
-      exact (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount) (recordsK n) (yG
+      exact (K n).not_capWindowPoint_prefix_of_late (Fin.last (K n).eventCount) (recordsK n) (yG
           n) hn
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤
       t n - B / (G n).flow.scalar (t n) (yG n) :=
@@ -462,26 +463,26 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
     fun n => ⟨fun i => hpinchK0 n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt)
         i),
       hpinchF n⟩
-  have hcan := fun n => (K n).prefixLateRecords_hcan_P6N (Fin.last (K n).eventCount) (recordsK n)
+  have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
       (hcanK n)
-  have hslabs := ObservedHistory.hslabs_of_sepRho_prefixDtF_G9S hC20 (by linarith) htl htK G hG σ hσ
+  have hslabs := Topology.ObservedHistory.hslabs_of_sepRho_prefixDtF hC20 (by linarith) htl htK G hG σ hσ
       y yG hyG R hRpos
     hR1 hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀ hpin hRa T₀X hT₀X
     hOldX hdσ hwin recordsK hcanK hacc hrad hord hT₀ ρs hsepρ hpre1 hpre2
   have hCg1 : (1 : ℝ) ≤ Cg := by linarith
   have hCg0' : (0 : ℝ) ≤ Cg := by linarith
-  have hdistWG := ObservedHistory.hdistWStarF_of_firstExit_G9S (Ctime' := Ctime') hC20 hCg1 htK σ hσ
+  have hdistWG := Topology.ObservedHistory.hdistWStarF_of_firstExit (Ctime' := Ctime') hC20 hCg1 htK σ hσ
       y R hRpos hR1 Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀
     hpin hRa recordsK hcanK hacc hrad hT₀ T₀X hT₀X hOldX hdσ
-  obtain ⟨hρ, hnc⟩ := hnc_window_of_freshGF_seq_G9S hCg0'
+  obtain ⟨hρ, hnc⟩ := hnc_window_of_freshGF_seq hCg0'
     htl htK G hG σ hσ y yG hyG R hRpos hRlim hRn hκ hr hWK
     Tn aSeed haT hsT has pT seedTrace L hL hTκ htimeS hsmall hvolS hnrS hclock hwinF hgate hdistWG
-  have hW := ObservedHistory.hW_final_Cg_G9S (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
+  have hW := Topology.ObservedHistory.hW_Cg (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
       hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgradGF_of_selection_sameSlab_Cg_G9S hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hgrad := hgradGF_of_selection_sameSlab_Cg hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
-  have hder := hderSelGF_of_selection_sameSlab_Cg_G9S htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hder := hderSelGF_of_selection_sameSlab_Cg htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
   have hR0 : ∀ n, 0 < (G n).flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
@@ -489,7 +490,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
   have hqC : ∀ n, Cg * R n ≤
       Cg * (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
-  exact RetainedCoreHistory.hanchor0_lateW_local_starG_theta_ev_A2B (θcap := fun _ => θ₀)
+  exact RetainedCoreHistory.hanchor0_lateW_local_starG_theta_ev (θcap := fun _ => θ₀)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := fun _ => r / 200) hεcone hκ hphi hθ₀
@@ -499,7 +500,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
+theorem ObservedHistory.sliceBCBD_fresh_sep_noProtC_alignedG_seq
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -566,7 +567,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (Kh n))
     (hTκ : ∀ n, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -610,7 +611,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
     have h1 := hRlt n
     have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
   have hceil := ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK hC20 (fun n => (htl n).trans
       (htK n)) htl htK
     σ hσ y yG hyG R hRpos hR1 (fun n => by rw [hRn n, hG n]) Tn aSeed haT hsT has pT seedTrace L hL
@@ -638,7 +639,7 @@ theorem ObservedHistory.sliceBCBD_final_fresh_sep_noProtC_alignedG_seq_G9S
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact sliceBCBD_final_fresh_theta_ev_noProtC_alignedG_seq_G9S (hεcone := hεcone) (hC20 := hC20)
+  exact sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (htl := htl) (htK := htK) (G := G) (hG := hG) (hcanK := hcanK) (hacc
         := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)

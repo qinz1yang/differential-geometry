@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,37 +31,37 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_boundaryCompactSlimChoiceV2_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem exists_boundaryCompactSlimChoice {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    Nonempty (BoundaryCompactSlimChoiceV2 Bs) := by
-  obtain ⟨At⟩ := WF.slimBase_graphAtlas_BCF
-  obtain ⟨Ki⟩ := C.exists_slimChartIntervals_BCF01 WF Z hrd hrd4 hrdc hprem hθ At
-  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoiceV2_of_intervals_BCF01 WF Ki
+    Nonempty (CompactSlimChoice Bs) := by
+  obtain ⟨At⟩ := WF.slimBase_graphAtlas
+  obtain ⟨Ki⟩ := C.exists_slimChartIntervals WF Z hrd hrd4 hrdc hprem hθ At
+  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoice_of_intervals WF Ki
   exact ⟨Kc⟩
 
-theorem exists_boundaryCompactSlimChoiceV2_faces_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem exists_boundaryCompactSlimChoice_faces {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ Kc : BoundaryCompactSlimChoiceV2 Bs, Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier
+    ∃ Kc : CompactSlimChoice Bs, Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier
         C.toChain.M₁_BIFc ∧
       frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
         (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) ∧
       Disjoint (frontier C.toChain.M₁_BIFc \ Kc.piece)
         (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := by
-  obtain ⟨Kc⟩ := C.exists_boundaryCompactSlimChoiceV2_BCF01 WF Z hrd hrd4 hrdc hprem hθ
-  exact ⟨Kc, bcf01_faces_BCF01 Z Kc.slimCut_BIFc⟩
+  obtain ⟨Kc⟩ := C.exists_boundaryCompactSlimChoice WF Z hrd hrd4 hrdc hprem hθ
+  exact ⟨Kc, slimCut_faces Z Kc.slimCut⟩
 
 end BoundaryGaf02ChainE
 

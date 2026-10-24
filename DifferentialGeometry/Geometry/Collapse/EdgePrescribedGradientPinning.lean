@@ -135,7 +135,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     calc (κ * Δ) * 100 = κ * (100 * Δ) := by ring
       _ ≤ 1 := h
   have hsec1000 : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2) :=
-    fun z hz => hsecκ z (ball_subset_ball (by linarith only [hΔpos]) hz)
+    fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hz)
   have hΔΛ : 0 ≤ Δ * Λ := by positivity
   have hsq0 := Real.sqrt_nonneg (504000 / Δ + 3780 * τ)
   have hband := edgeBand_mem_ball_and_infDist_window hΔpos hτ1 hμ hlam hQp hdist
@@ -167,7 +167,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     change dist y p ≤ 20 * Δ
     linarith only [this, hΔpos]
   have hy100 (y : M) (hy : y ∈ ball p (16 * Δ)) : y ∈ ball p (100 * Δ) :=
-    ball_subset_ball (by linarith only [hΔpos]) hy
+    _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hy
   have hρne (y : M) (hy : y ∈ ball p (16 * Δ)) : ρ y ≠ 0 := by
     have hh := hρ.dist_le_mul y p
     rw [Real.dist_eq, hρp] at hh
@@ -184,7 +184,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     (hFO.contMDiffAt (hO.mem_nhds (hCO (hbuf y hy).2.2))).div₀ hρs.contMDiffAt
       (hρne y (hbuf y hy).2.1)
   have hQx : |(Q x).fst| ≤ 15 * Δ + τ * Δ ∧ 0 ≤ (Q x).snd ∧ (Q x).snd ≤ 15 * Δ + τ * Δ := by
-    have hx200 : x ∈ ball p (200 * Δ) := ball_subset_ball (by linarith only [hΔpos]) hx15
+    have hx200 : x ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hx15
     have hd := (abs_le.mp (hdist x hx200 p hp200)).2
     rw [hQp] at hd
     have h1 := abs_fst_sub_le_dist (Q x) 0
@@ -212,7 +212,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     have h2 : dist (Q x + v) 0 ≤ dist (Q x) 0 + ‖v‖ := by
       rw [dist_zero_right, dist_zero_right]
       exact norm_add_le _ _
-    have hx200 : x ∈ ball p (200 * Δ) := ball_subset_ball (by linarith only [hΔpos]) hx15
+    have hx200 : x ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hx15
     have h3 := (abs_le.mp (hdist x hx200 p hp200)).2
     rw [hQp] at h3
     change dist a p < 20 * Δ
@@ -244,15 +244,14 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
       linarith only [hQx.1, hτΔ, hΔpos]
     · change (Q x).snd + Δ / 40 ≤ 100 * Δ
       linarith only [hQx.2.2, hτΔ, hΔpos]
-  ·
-    intro a ha hanchor y hy v hv X
+  · intro a ha hanchor y hy v hv X
     have hbufy := hbuf y hy
     obtain ⟨hxy, hy16, -⟩ := hbufy
     have hslope' := edgeTangentialAnchor_slope hθpos hθ1 hθΔ hτθ hdist hx15
       ha hxy hanchor
     obtain ⟨h0lo, h0hi, hslope⟩ := hslope'
-    have ha200 : a ∈ ball p (200 * Δ) := ball_subset_ball (by linarith only [hΔpos]) ha
-    have hy200 : y ∈ ball p (200 * Δ) := ball_subset_ball (by linarith only [hΔpos]) hy16
+    have ha200 : a ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) ha
+    have hy200 : y ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hy16
     have hslopeα : (1 - θ) * dist y a ≤ (α.toFun a).fst - (α.toFun y).fst := by
       rw [← hQα _ ha200, ← hQα _ hy200]
       exact hslope
@@ -272,8 +271,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     refine hmain.trans ?_
     refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
     linarith only [hqι]
-  ·
-    intro a ha hanchor
+  · intro a ha hanchor
     have hCdiff : ∀ y ∈ closedBall p (20 * Δ) ∩
         {y | Δ / 25 ≤ infDist y A ∧ infDist y A ≤ 21 / 2 * Δ},
         MDifferentiableAt I 𝓘(ℝ, ℝ) F y :=

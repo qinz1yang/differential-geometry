@@ -16,10 +16,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsU_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsU : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance diskChartsU_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsU : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {len : ℕ} {ε : ℝ}
@@ -172,8 +172,7 @@ theorem ballMargin_of_not_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (x : ClosedCe
   · rw [ballHeightAbs_eq hh4]
     rcases lt_or_gt_of_ne (show h ≠ 0 by intro h0; rw [h0, abs_zero] at hh4; norm_num at hh4)
       with hneg | hpos
-    ·
-      have hRh : 0 < 1 - h := by linarith
+    · have hRh : 0 < 1 - h := by linarith
       have hcap := capMap_false_eq hx0 (by rw [hx1, ← ballCoord_snd]; exact hRh.ne')
       have hnot : ¬ (1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ ∧
           0 < inner ℝ (x : EuclideanSpace ℝ (Fin 3))
@@ -188,8 +187,7 @@ theorem ballMargin_of_not_cap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (x : ClosedCe
       have : 2 * ‖ξ‖ / (1 + -h) = 2 / (1 - h) * ‖ξ‖ := by rw [← sub_eq_add_neg]; ring
       rw [this]
       linarith
-    ·
-      have hRh : 0 < 1 + h := by linarith
+    · have hRh : 0 < 1 + h := by linarith
       have hcap := capMap_true_eq hx0 (by rw [hx1, ← ballCoord_snd]; exact hRh.ne')
       have hnot : ¬ (1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ ∧
           0 < inner ℝ (x : EuclideanSpace ℝ (Fin 3))
@@ -261,7 +259,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
           isOpen_ball (by
             change ball 0 1 ⊆ (modelBallChart.{u} hlen hε hε' j).source
             rw [hCs]
-            exact ball_subset_ball (by norm_num)), ?_, ?_⟩
+            exact _root_.Metric.ball_subset_ball (by norm_num)), ?_, ?_⟩
       · refine ⟨(x : EuclideanSpace ℝ (Fin 3)), mem_ball_zero_iff.mpr hlt, ?_⟩
         rw [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, modelBallChart_apply]
         rfl
@@ -270,8 +268,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
         refine Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, (mem_ball_zero_iff.mp hy).le⟩, ?_⟩))
         rw [modelBallChart_apply]
         rfl
-    ·
-      have hS : x ∉ neckCapRegion ε false := by
+    · have hS : x ∉ neckCapRegion ε false := by
         intro hc
         apply hneck j false (capMap_mem_neckDomain hc).1
         rw [← modelBall_cap hlen hε hε' j false x hc, rimBall_false]

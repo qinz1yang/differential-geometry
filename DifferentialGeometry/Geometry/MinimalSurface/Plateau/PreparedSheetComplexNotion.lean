@@ -52,8 +52,8 @@ structure IsPreparedSheetComplex_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
     ∃ v ∈ T.vertices, α v = z
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
     IsCollisionNodal_FIX2 (E := E) F z w
-  local_product : HasLocalProductCollapse_R10 (E := E) f F T α (h '' A.space)
-  ambient_collar : HasAmbientCollar_R10 (h '' A.space)
+  local_product : HasLocalProductCollapse (E := E) f F T α (h '' A.space)
+  ambient_collar : HasAmbientCollar (h '' A.space)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem IsPreparedSheetComplex_FIX2.nbhd_data {f : C(closedDisk, M)} {F : ℂ → M}

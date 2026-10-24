@@ -101,7 +101,7 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
   have hd : 0 < d := lt_min hr hδ
   let D := Metric.ball u d
   let incl : D → Metric.ball u r := fun w =>
-    ⟨w.1, Metric.ball_subset_ball (min_le_left r δ) w.2⟩
+    ⟨w.1, _root_.Metric.ball_subset_ball (min_le_left r δ) w.2⟩
   have hIncl : Continuous incl := continuous_subtype_val.subtype_mk _
   let e : (ι → SmoothCcTensor g 0 0) → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) :=
     fun S => WithLp.toLp 2 (fun i => ccTensorToHs g 0 ((n : ℝ) + 2) (S i))
@@ -121,7 +121,7 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
           ((PiLp.continuous_apply 2 _ i).comp continuous_subtype_val).norm)))) ?_
     intro S
     have hSδ : e S.1 ∈ Metric.ball u δ :=
-      Metric.ball_subset_ball (min_le_right r δ) S.2
+      _root_.Metric.ball_subset_ball (min_le_right r δ) S.2
     have hSn := hnear hSδ
     have hSL : ∀ x, (fun i => TensorRSField.scalar0 (S.1 i).toSection x) ∈ K₁ := by
       intro x
@@ -177,7 +177,7 @@ theorem exists_scalarH2_composition_bound_of_h1_bound
   have hd : 0 < d := lt_min hr hδ
   let D := Metric.ball u d
   let incl : D → Metric.ball u r := fun w =>
-    ⟨w.1, Metric.ball_subset_ball (min_le_left r δ) w.2⟩
+    ⟨w.1, _root_.Metric.ball_subset_ball (min_le_left r δ) w.2⟩
   have hIncl : Continuous incl := by fun_prop
   let e : (ι → SmoothCcTensor g 0 0) → PiLp 2 (fun _ : ι => TensorHs g 0 0 2) :=
     fun S => WithLp.toLp 2 (fun i => ccTensorToHs g 0 2 (S i))
@@ -194,7 +194,7 @@ theorem exists_scalarH2_composition_bound_of_h1_bound
       (hN.continuous.comp hIncl).norm (by fun_prop)) ?_
     intro S
     have hSδ : e S.1 ∈ Metric.ball u δ :=
-      Metric.ball_subset_ball (min_le_right r δ) S.2
+      _root_.Metric.ball_subset_ball (min_le_right r δ) S.2
     have hSn := hnear hSδ
     have hSL : ∀ x, (fun i => TensorRSField.scalar0 (S.1 i).toSection x) ∈ L := by
       intro x

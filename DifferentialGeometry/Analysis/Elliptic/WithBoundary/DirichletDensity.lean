@@ -5,14 +5,14 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Coeffic
 import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
 
 noncomputable section
 
@@ -187,7 +187,7 @@ theorem denseRange_smoothToLpDirichlet
     _ < r / 2 + r / 2 := add_lt_add huf_dist hfv
     _ = r := by ring
 
-theorem denseRange_H1ComplDirichletToLp
+theorem denseRange
     (g : SmoothRiemannianMetric (I_half n) M) :
     DenseRange (H1ComplDirichletToLp g) := by
   apply DenseRange.of_comp (g := smoothToH1ComplDirichlet g)
@@ -200,7 +200,7 @@ theorem resolventDirichlet_injective
     Function.Injective (resolventDirichlet g) := by
   intro f h hfh
   apply sub_eq_zero.mp
-  apply (denseRange_H1ComplDirichletToLp g).eq_zero_of_inner_right (𝕜 := ℝ)
+  apply (denseRange g).eq_zero_of_inner_right (𝕜 := ℝ)
   intro v
   have hvar := resolventDirichlet_inner_eq_lpFunctional g (f - h) v
   rw [(resolventDirichlet g).map_sub, hfh, sub_self, inner_zero_left] at hvar

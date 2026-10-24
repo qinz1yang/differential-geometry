@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HorizonExtP6S2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
 
 set_option autoImplicit false
 
@@ -20,18 +22,20 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem exists_position_of_lt_horizon_P6S2 (H : ObservedHistory.{u})
+theorem exists_position_of_lt_horizon (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (hlt : (σ : ℝ) < H.horizon) :
     (∃ j : Fin H.eventCount, H.time j.castSucc < (σ : ℝ) ∧ (σ : ℝ) < H.time j.succ) ∨
     (H.time (Fin.last H.eventCount) < (σ : ℝ) ∧ (σ : ℝ) < H.horizon) ∨
     (∃ m : Fin (H.eventCount + 1), (σ : ℝ) = H.time m) := by
-  rcases H.exists_position_P6S σ with h | h | h | h
+  obtain ⟨h0, hH⟩ := σ.2
+  rcases DifferentialGeometry.Topology.exists_mem_Ioo_or_eq_of_strictMono H.time_strictMono
+    (by rw [H.time_zero]; exact h0) hH with h | h | h | h
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
-  · exact absurd h hlt.ne
+  · exact absurd h.2 hlt.ne
 
-theorem exists_strictMono_noHorizon_P6S2 {Kh : ℕ → ObservedHistory.{u}}
+theorem exists_strictMono_noHorizon {Kh : ℕ → ObservedHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hlt : ∀ n, (σ n : ℝ) < (Kh n).horizon) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ((∀ n, ∃ j : Fin (Kh (ψ n)).eventCount, (Kh (ψ n)).time j.castSucc < (σ (ψ n) : ℝ) ∧
@@ -39,13 +43,13 @@ theorem exists_strictMono_noHorizon_P6S2 {Kh : ℕ → ObservedHistory.{u}}
         (∀ n, (Kh (ψ n)).time (Fin.last (Kh (ψ n)).eventCount) < (σ (ψ n) : ℝ) ∧
           (σ (ψ n) : ℝ) < (Kh (ψ n)).horizon) ∨
         (∀ n, ∃ m : Fin ((Kh (ψ n)).eventCount + 1), (σ (ψ n) : ℝ) = (Kh (ψ n)).time m)) := by
-  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position_P6S σ
+  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position σ
   · exact ⟨ψ, hψ, Or.inl h⟩
   · exact ⟨ψ, hψ, Or.inr (Or.inl h)⟩
   · exact ⟨ψ, hψ, Or.inr (Or.inr h)⟩
   · exact absurd (h 0) (hlt (ψ 0)).ne
 
-theorem hwit_hderiv_of_selection_split_P6S2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hwit_hderiv_of_selection_split {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -121,14 +125,14 @@ theorem hwit_hderiv_of_selection_split_P6S2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥
           Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2)  := by
   refine ⟨fun D T hD hT => ?_, fun D T hD hT => ?_⟩
-  · filter_upwards [eventually_window_scale_le_P6N hL T D, hwin T hT, hdist D T hD hT]
+  · filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     intro x hx v hvt hTv _ _ tr hq
     have hav : aSeed n ≤ v := hw.trans hTv
     have hLθ : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - T / R n :=
       sub_le_sub_left (div_le_div_of_nonneg_right hn.1 (hR n).le) _
     exact hgoodS n v hav hvt (hLθ.trans hTv) _ (hd x hx v hav hvt hTv tr) hq.le
-  · filter_upwards [eventually_window_scale_le_P6N hL T D, hwin T hT, hdist D T hD hT]
+  · filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     intro x hx v hvt hTv hvσ hage tr hq
     have hav : aSeed n ≤ v := hw.trans hTv
@@ -137,7 +141,7 @@ theorem hwit_hderiv_of_selection_split_P6S2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     exact (hgoodF n v hav hvt hvσ (hLθ.trans hTv) _ (hd x hx v hav hvt hTv tr) hq.le).2 hage
       (hvσ.trans_le (σ n).2.2)
 
-theorem selection_of_horizon_bad_sequence_P6S2 {Kh Ko : ℕ → ObservedHistory.{u}}
+theorem selection_of_horizon_bad_sequence {Kh Ko : ℕ → ObservedHistory.{u}}
     {ae : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     (Rext : ∀ n, ((Kh n).restrict (ae n)).SamePresentation (Ko n))
     (hext : ∀ n, (ae n : ℝ) < (Kh n).horizon) (q : ℕ → CutoffParameters)
@@ -196,8 +200,8 @@ theorem selection_of_horizon_bad_sequence_P6S2 {Kh Ko : ℕ → ObservedHistory.
       Tendsto (fun n => R n * ((σ n : ℝ) - ((Tn n : ℝ) - r n ^ 2 / 2))) atTop atTop ∧
       Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop  := by
   have hbad : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' (Tn n) (x n) :=
-    fun n => ext_not_good_ext_of_not_good_P6S2 (Rext n) (To n) (Tn n) (hTT n) (hxx n) (hbo n)
-  obtain ⟨σ, y, Rr, hsT, has, L, h⟩ := selection_of_bad_sequence_P6X q hC1 hC2 hCtime hanti
+    fun n => ext_not_good_ext_of_not_good (Rext n) (To n) (Tn n) (hTT n) (hxx n) (hbo n)
+  obtain ⟨σ, y, Rr, hsT, has, L, h⟩ := selection_of_bad_sequence q hC1 hC2 hCtime hanti
     hcanonical hderivative Tn pT r A hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
   refine ⟨σ, y, Rr, hsT, has, L, fun n => ?_, h⟩
   have hTa : (Tn n : ℝ) ≤ ae n := by
@@ -205,7 +209,7 @@ theorem selection_of_horizon_bad_sequence_P6S2 {Kh Ko : ℕ → ObservedHistory.
     exact (To n).2.2.trans (Rext n).horizon_eq.symm.le
   exact lt_of_le_of_lt ((hsT n).trans hTa) (hext n)
 
-theorem false_of_selection_ext_P6S2 {Ko Kh : ℕ → ObservedHistory.{u}}
+theorem false_of_selection_ext {Ko Kh : ℕ → ObservedHistory.{u}}
     {ae : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     (Rext : ∀ n, ((Kh n).restrict (ae n)).SamePresentation (Ko n))
     (hext : ∀ n, (ae n : ℝ) < (Kh n).horizon) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -216,12 +220,12 @@ theorem false_of_selection_ext_P6S2 {Ko Kh : ℕ → ObservedHistory.{u}}
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime (σ' n) (y' n)) → False) :
     False := by
   let σ' : ∀ n, Icc (0 : ℝ) (Kh n).horizon := fun n =>
-    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le_P6S2 (Rext n))⟩
-  choose y' hy' using fun n => ext_exists_point_P6S2 (Rext n) (σo n) (σ' n) rfl (yo n)
-  exact hclose σ' y' (fun n => ext_lt_horizon_P6S2 (Rext n) (hext n) (σo n) (σ' n) rfl)
-    (fun n => ext_not_good_ext_of_not_good_P6S2 (Rext n) (σo n) (σ' n) rfl (hy' n) (hselo n))
+    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le (Rext n))⟩
+  choose y' hy' using fun n => ext_exists_point (Rext n) (σo n) (σ' n) rfl (yo n)
+  exact hclose σ' y' (fun n => ext_lt_horizon (Rext n) (hext n) (σo n) (σ' n) rfl)
+    (fun n => ext_not_good_ext_of_not_good (Rext n) (σo n) (σ' n) rfl (hy' n) (hselo n))
 
-theorem false_of_selection_horizon_P6S2 {Ko Kh : ℕ → ObservedHistory.{u}}
+theorem false_of_selection_horizon {Ko Kh : ℕ → ObservedHistory.{u}}
     {ae : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     (Rext : ∀ n, ((Kh n).restrict (ae n)).SamePresentation (Ko n))
     (hext : ∀ n, (ae n : ℝ) < (Kh n).horizon) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -233,19 +237,19 @@ theorem false_of_selection_horizon_P6S2 {Ko Kh : ℕ → ObservedHistory.{u}}
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime (σ' n) (y' n)) → False) :
     False := by
   let σ' : ∀ n, Icc (0 : ℝ) (Kh n).horizon := fun n =>
-    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le_P6S2 (Rext n))⟩
-  choose y' hy' using fun n => ext_exists_point_P6S2 (Rext n) (σo n) (σ' n) rfl (yo n)
+    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le (Rext n))⟩
+  choose y' hy' using fun n => ext_exists_point (Rext n) (σo n) (σ' n) rfl (yo n)
   have hsp : ∀ n, ¬ ∃ W : SpatialCanonicalWitness ((Ko n).stageMetric ((Ko n).activeStage (σo n))
       (σo n)) eps C1 C2 (yo n), W.capTubeHasNeckChart eps := fun n =>
-    (not_hasSpatialCanonicalTimeControl_iff_of_boundary_P6S (Or.inr (hhor n))).mp (hselo n)
-  exact hclose σ' y' (fun n => ext_lt_horizon_P6S2 (Rext n) (hext n) (σo n) (σ' n) rfl)
-    (fun n => ext_not_good_of_not_spatial_P6S2 (Rext n) (σo n) (σ' n) rfl (hy' n) (hsp n))
+    (not_hasSpatialCanonicalTimeControl_iff_of_boundary (Or.inr (hhor n))).mp (hselo n)
+  exact hclose σ' y' (fun n => ext_lt_horizon (Rext n) (hext n) (σo n) (σ' n) rfl)
+    (fun n => ext_not_good_of_not_spatial (Rext n) (σo n) (σ' n) rfl (hy' n) (hsp n))
 
 section Tower
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
 
-theorem false_of_selection_horizon_tower_P6S2 {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem false_of_selection_horizon_tower {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (σo : ∀ n, Icc (0 : ℝ) (T.history n).toHistory.horizon)
     (yo : ∀ n, ((T.history n).toHistory.stageAt (σo n)).Carrier)
     (hhor : ∀ n, (σo n : ℝ) = (T.history n).toHistory.horizon)
@@ -257,7 +261,7 @@ theorem false_of_selection_horizon_tower_P6S2 {eps C1 C2 : ℝ} {Ctime : ℝ≥0
       (∀ n, ¬ (T.history (n + 1)).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime
         (σ' n) (y' n)) → False) :
     False :=
-  false_of_selection_horizon_P6S2 (fun n => T.successor n) (tower_ext_lt_horizon_P6S2 T) σo yo hhor
+  false_of_selection_horizon (fun n => T.successor n) (tower_ext_lt_horizon T) σo yo hhor
     hselo hclose
 
 end Tower

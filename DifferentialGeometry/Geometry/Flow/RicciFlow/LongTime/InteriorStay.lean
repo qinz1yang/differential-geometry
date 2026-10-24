@@ -18,7 +18,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hstay_interior_body_cg_J11S :
+theorem hstay_interior_body_cg :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg K Qb T ℓ Kℓ ρb : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u})
@@ -83,7 +83,7 @@ theorem hstay_interior_body_cg_J11S :
             (seedTrace.point (KH.toHistory.activeStage σ) (KH.toHistory.activeStage_mono has)
               (KH.toHistory.activeStage_mono hsT)) y +
           ENNReal.ofReal (L / 2 / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg K Qb T ℓ Kℓ ρb hC2 KH Tn aSeed σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hsT has y R L hR hgood hK hQb hσH hRa hTL hℓ hKℓ hℓr hKr hKC hℓρ hρL hnum
@@ -126,15 +126,15 @@ theorem hstay_interior_body_cg_J11S :
         (tr.point (KH.toHistory.activeStage w) (KH.toHistory.activeStage_mono haw)
           (KH.toHistory.activeStage_mono hwσ)) ≤ 2 * (Qb * R) := by
     intro w haw hwσ _
-    exact (KH.toHistory.hgrid_of_isTracedRegion_P6BB hR hK hTR hx hvt hvT tr w haw hwσ).trans h9K
-  have hprotC := hprotC_scalC_CXJP KH haT hsmall hclock seedTrace hsT has y L hav hvt tr
+    exact (KH.toHistory.hgrid_of_isTracedRegion hR hK hTR hx hvt hvT tr w haw hwσ).trans h9K
+  have hprotC := hprotC_scalC KH haT hsmall hclock seedTrace hsT has y L hav hvt tr
     hscalC records hDm hnc (fun e he b hlt => hscale e he b (lt_of_le_of_lt hvT' hlt))
-  exact hgoodV_scalC_CXJP hC2 KH haT hsmall hclock seedTrace ha₀ hpin hsT has y L hR hgood hQ4
+  exact hgoodV_scalC hC2 KH haT hsmall hclock seedTrace ha₀ hpin hsT has y L hR hgood hQ4
     hav hvt (fun h => absurd h (ne_of_lt hσH)) haL hdepth hRv tr hscalC hℓ hKℓ hℓr hKr hKC hℓρ
     hρL (hT₀.trans hvT') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC hx hfin hnum
     v le_rfl hvt
 
-theorem hstayK_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
+theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     (KH : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
@@ -204,11 +204,11 @@ theorem hstayK_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2
                 ((KH k).toHistory.activeStage_mono (has k))
                 ((KH k).toHistory.activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal (L k / Real.sqrt (R k)) := by
-  obtain ⟨ε₀, hε₀, hB⟩ := ObservedHistory.hstay_interior_body_cg_J11S.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := ObservedHistory.hstay_interior_body_cg.{u}
   intro T r hT hr K hK
   set Qb : ℝ := max (max (9 * K) Cg) 1 with hQbdef
   have hQ1 : (1 : ℝ) ≤ Qb := le_max_right _ _
-  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) hC2 hQ1 one_pos
+  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics (C2' := C2) hC2 hQ1 one_pos
   obtain ⟨N₀, hN₀⟩ := exists_nat_one_div_lt hε₀
   have hTEpos := StandardCap.transitionEnd_pos
   obtain ⟨N₁, hN₁⟩ := exists_nat_ge (StandardCap.transitionEnd + 10)

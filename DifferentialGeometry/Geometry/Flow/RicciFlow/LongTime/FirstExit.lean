@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedSpatialFirstExitCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RegularSpatialWindowCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,24 +17,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_firstExit_of_regular_supply_CXSP
+theorem exists_prepared_firstExit_of_regular_supply
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon
-          (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon
+          (C1P6.{u} p6X1std.{u} Γ)
+          (C2P6.{u} p6X2std.{u} Γ) →
       ∀ Afac : ℝ, 1 < Afac → ∃ Kwin : ℝ, 4 ≤ Kwin ∧
         ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ
-        let C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+        let C1 := C1P6.{u} p6X1std.{u} Γ
+        let C2 := C2P6.{u} p6X2std.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
         ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
@@ -54,12 +56,12 @@ theorem exists_prepared_firstExit_of_regular_supply_CXSP
           (C2.toNNReal : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4 → K * ℓ ^ 2 ≤ 1 →
           2 * Real.sqrt 3 * (4 * M / Q + max (8 * M / Q) (2 * Real.exp 4)) * Q ≤ K →
           D + 2 * ℓ ≤ Afac * r →
-          A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < ENNReal.ofReal D →
           (∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
             (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
               v < w → w < t →
-              A.pairEDist_CXSP (hat := hat) B w haw hwt < ENNReal.ofReal D) →
+              A.pairEDist (hat := hat) B w haw hwt < ENNReal.ofReal D) →
             ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
               v < w → w < t →
               qcan ≤ metricScalarAt (H.stageMetric (H.activeStage w) w)
@@ -68,15 +70,15 @@ theorem exists_prepared_firstExit_of_regular_supply_CXSP
                 (B.point (H.activeStage w) (H.activeStage_mono haw)
                   (H.activeStage_mono hwt))) →
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal D ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-                A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal D ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_prepared_spatial_firstExit_CXSP P g
+  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_prepared_spatial_firstExit P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γ S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨KG, TG, _hKG, hTG, hspatial⟩ :=
-    seed_spatial_window_of_regular_supply_CXSP hb (zero_lt_one.trans hA)
+    seed_spatial_window_of_regular_supply hb (zero_lt_one.trans hA)
   refine ⟨max 4 KG, le_max_left _ _, ?_⟩
   intro L
   obtain ⟨TS, hTS, hmain⟩ := hfirst S F q hTower hdiag hacc hrad hord L
@@ -97,7 +99,7 @@ theorem exists_prepared_firstExit_of_regular_supply_CXSP
       metricScalarAt (H.stageMetric (H.activeStage w) w)
         (A.point (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwt)) ≤
           3 / r ^ 2 :=
-    H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace w
+    H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace w
       (haa.trans haw) hwt _ rfl _ _
   have hscalarA : metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ M := by
     have hs := hseed t hat le_rfl

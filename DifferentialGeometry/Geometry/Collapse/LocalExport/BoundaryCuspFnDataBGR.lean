@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,14 +31,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspFnData {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
@@ -46,25 +46,25 @@ theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       (near : Set W.Carrier) ⊆ W.interior ∧
       ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ fn near ∧
       (∀ x ∈ near, fn x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) fn x ≠ 0) ∧
-      C.toChain.cuspFront_BIF i = {x | x ∈ near ∧ fn x = 0} ∧
-      C.toChain.cuspCore_BIF i ∩ near = {x | x ∈ near ∧ fn x ≤ 0} := by
-  have hεd := epsBoundary_lt_BGR hrd hrdc
+      C.toChain.cuspFront i = {x | x ∈ near ∧ fn x = 0} ∧
+      C.toChain.cuspCore i ∩ near = {x | x ∈ near ∧ fn x ≤ 0} := by
+  have hεd := epsBoundary_lt hrd hrdc
   have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3
   have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
   have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R_BCG6K hεd hc₃
-  have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU_BCG6K C.toChain.E i) := fun i =>
-    contMDiff_chainBoundaryU_BCG6K (C.stage_smooth_BAUGD 3) i
+  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) := fun i =>
+    contMDiff_chainBoundaryU (C.stage_smooth 3) i
   let P := S.packet.toBoundaryCollarPacket
-  let G : W.Carrier → ℝ := P.coreLevel_BCG6K i (chainBoundaryU_BCG6K C.toChain.E i)
-  have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ G := P.contMDiff_coreLevel_BCG6K i (hu i)
+  let G : W.Carrier → ℝ := P.coreLevel i (chainBoundaryU C.toChain.E i)
+  have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ G := P.contMDiff_coreLevel i (hu i)
   have hreg : ∀ x, G x ≤ 40 → mfderiv W.model 𝓘(ℝ, ℝ) G x ≠ 0 := fun x hx =>
-    P.mfderiv_coreLevel_ne_zero_BCG6K i (cuspTolerance_le_thousandth_BCUSP1 _ _ _) (hu i)
-      C.toChain.c_two_pos_BCG6K.le hR (fun y _ => (hBI i y).1)
-      (C.bcg04_derivative_on_boundary_chain_BGR i) hx
-  have hcore : C.toChain.cuspCore_BIF i = {x | G x ≤ 40} := P.cuspCore_eq_BCG6K hεd (hBI i) (hBFM i)
-  have hfront : C.toChain.cuspFront_BIF i = {x | G x = 40} :=
-    P.cuspFront_eq_BCG6K hεd (hBI i) (hBFM i)
+    P.mfderiv_coreLevel_ne_zero i (cuspTolerance_le_thousandth _ _ _) (hu i)
+      C.toChain.c_two_pos.le hR (fun y _ => (hBI i y).1)
+      (C.derivative_on_boundary_chain i) hx
+  have hcore : C.toChain.cuspCore i = {x | G x ≤ 40} := P.cuspCore_eq hεd (hBI i) (hBFM i)
+  have hfront : C.toChain.cuspFront i = {x | G x = 40} :=
+    P.cuspFront_eq hεd (hBI i) (hBFM i)
   let U : TopologicalSpace.Opens W.Carrier :=
     ⟨{x | 39 < G x ∧ G x < 41}, (isOpen_lt continuous_const hG.continuous).inter
       (isOpen_lt hG.continuous continuous_const)⟩
@@ -73,16 +73,16 @@ theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   · intro x hx hx0
     have hx40 : G x ≤ 40 := by linarith
     have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) G x := (hG x).mdifferentiableAt (by simp)
-    rw [← mvfderiv_ne_zero_iff_BCG6K, mvfderiv_fun_add hGd mdifferentiableAt_const,
-      mvfderiv_const, add_zero, mvfderiv_ne_zero_iff_BCG6K]
+    rw [← mvfderiv_ne_zero_iff, mvfderiv_fun_add hGd mdifferentiableAt_const,
+      mvfderiv_const, add_zero, mvfderiv_ne_zero_iff]
     exact hreg x hx40
   · rw [hfront]
     ext x
     constructor
     · intro hx
-      have hx' : x ∈ C.toChain.cuspFront_BIF i := by rw [hfront]; exact hx
-      have hint := (P.mem_strip_of_mem_front_BCG6K hεd (hBI i) hx').2
-      have hmem := mem_pieceInterior_of_isInteriorPoint_BCG6K hint
+      have hx' : x ∈ C.toChain.cuspFront i := by rw [hfront]; exact hx
+      have hint := (P.mem_strip_of_mem_front hεd (hBI i) hx').2
+      have hmem := mem_pieceInterior_of_isInteriorPoint hint
       have hx40 : G x = 40 := hx
       exact ⟨⟨⟨by linarith, by linarith⟩, hmem.2⟩, by simp [hx40]⟩
     · rintro ⟨-, h0⟩

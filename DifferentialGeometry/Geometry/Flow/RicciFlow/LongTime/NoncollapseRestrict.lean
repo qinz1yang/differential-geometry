@@ -172,17 +172,17 @@ theorem noncollapsedBefore_restrict_C11RO (a : Icc (0 : ℝ) H.horizon) {κ ρ t
   fun τ p r hτ hr hball =>
     noncollapsedBefore_restrict_aux_C11RO H a hH ha τ p r hτ hr hball
 
-theorem noncollapsedBefore_of_extension_C11RO {H J : RetainedCoreHistory.{u}}
+theorem noncollapsedBefore_of_extension {H J : RetainedCoreHistory.{u}}
     (hp : H.toHistory.IsPrefixOf J.toHistory) {κ ρ t₀ : ℝ} (ht : H.horizon ≤ t₀)
     (hnc : J.NoncollapsedBefore κ ρ t₀) : H.NoncollapsedBefore κ ρ H.horizon :=
   (noncollapsedBefore_iff_of_samePresentation_C11RO hp.presentation).mp
     (J.noncollapsedBefore_restrict_C11RO ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩ hnc ht)
 
-theorem noncollapsedBefore_iff_of_isPrefixOf_C11RO {H J : RetainedCoreHistory.{u}}
+theorem noncollapsedBefore_iff_of_isPrefixOf {H J : RetainedCoreHistory.{u}}
     (hp : H.toHistory.IsPrefixOf J.toHistory) {κ ρ : ℝ} :
     H.NoncollapsedBefore κ ρ H.horizon ↔ J.NoncollapsedBefore κ ρ H.horizon :=
   ⟨DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.noncollapsedBefore_of_isPrefixOf hp le_rfl,
-    noncollapsedBefore_of_extension_C11RO hp le_rfl⟩
+    noncollapsedBefore_of_extension hp le_rfl⟩
 
 end RetainedCoreHistory
 

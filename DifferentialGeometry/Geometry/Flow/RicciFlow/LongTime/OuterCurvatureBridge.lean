@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -22,29 +24,37 @@ theorem bufferedMap_partialDiffeo_S41 {P : OrientedThreeStage.{u}} {g : P.Metric
         (postStage F.observation t).Carrier ∞,
       Φ.source = (B.domain i t : Set (B.model i).Carrier) ∧
       ∀ x ∈ (B.domain i t : Set (B.model i).Carrier), Φ x = B.map i t ht x := by
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_S35 B i t ht
-  let p : B.domain i t := ⟨z, hz⟩
-  let V := hf.image
-  let e : Diffeomorph (𝓡 3) (𝓡 3) (B.domain i t) V ∞ :=
-    DifferentialGeometry.Topology.diffeomorphRangeOfInjective hf hinj
-  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (B.domain i t) ⟨p⟩
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) V ⟨e p⟩
-  let Φ := (iU.symm.trans e.toPartialDiffeomorph).trans iV
-  have hsrc : Φ.source = (B.domain i t : Set (B.model i).Carrier) := by
-    ext x
-    change ((x ∈ iU.target ∧ iU.symm x ∈ (univ : Set (B.domain i t))) ∧
-      e (iU.symm x) ∈ (univ : Set V)) ↔ x ∈ B.domain i t
-    simp only [mem_univ, and_true, iU,
-      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-    rfl
-  refine ⟨Φ, hsrc, fun x hx => ?_⟩
-  change (e (iU.symm x) : (postStage F.observation t).Carrier) = _
-  rw [show iU.symm x = (⟨x, hx⟩ : B.domain i t) from
-    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply (𝓡 3) (B.domain i t)
-      ⟨p⟩ hx]
-  rfl
+  obtain ⟨hf, hinj⟩ := isLocalDiffeomorph_and_injective B i t ht
+  have hinjOn : Set.InjOn (fun x : B.domain i t => B.map i t ht x) univ :=
+    fun x _ y _ h => hinj h
+  obtain ⟨d, hd, -, hfun⟩ :=
+    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      (I := 𝓡 3) (J := 𝓡 3) (f := fun x : B.domain i t => B.map i t ht x)
+      (U := univ) (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨⟨z, hz⟩, trivial⟩ hinjOn
+  let e := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3)
+    (B.domain i t) ⟨⟨z, hz⟩⟩).symm
+  let Φ := e.trans d
+  have he_source : (e.source : Set (B.model i).Carrier) = (B.domain i t : Set _) := by
+    simp [e, DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal]
+  have hsource : (Φ.source : Set (B.model i).Carrier) = (B.domain i t : Set _) := by
+    change ((e.trans d).source : Set (B.model i).Carrier) = (B.domain i t : Set _)
+    rw [PartialDiffeomorph.trans_source, he_source, hd]
+    simp
+  have hval : ∀ x ∈ (B.domain i t : Set (B.model i).Carrier), Φ x = B.map i t ht x := by
+    intro x hx
+    have he_apply : e x = ⟨x, hx⟩ := by
+      change (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3)
+        (B.domain i t) ⟨⟨z, hz⟩⟩).symm x = ⟨x, hx⟩
+      apply Subtype.ext
+      exact ((B.domain i t).openPartialHomeomorphSubtypeCoe ⟨⟨z, hz⟩⟩).right_inv
+        (by simpa using hx)
+    have hΦ : Φ x = d (e x) := rfl
+    rw [hΦ]
+    have hdx : d (e x) = B.map i t ht (e x) := congrFun hfun (e x)
+    rw [hdx, he_apply]
+  exact ⟨Φ, hsource, hval⟩
 
-theorem bufferedMap_pullbackGerm_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
@@ -96,11 +106,11 @@ theorem bufferedMap_pullbackGerm_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 q gb Φ O.isOpen
+  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
-theorem localPullInner_scaleMetric_S41 {M N : Type*} [TopologicalSpace M]
+theorem localPullInner_scaleMetric {M N : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (c : ℝ) (hc : 0 < c) (G : SmoothRiemannianMetric (𝓡 3) N) (f : M → N) (x : M) :

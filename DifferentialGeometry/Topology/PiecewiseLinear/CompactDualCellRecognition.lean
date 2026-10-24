@@ -18,7 +18,7 @@ theorem isPLCellOn_compactDualCutCell
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hint : K.space ⊆ interior M.space)
-    (l : Section34CompactLabelOf K K) :
+    (l : CompactLabelOf K K) :
     IsPLCellOn (section34BoundedDim l) (compactDualCutCell M K hKM l)
       (compactDualCutBoundary M K hKM l) := by
   cases l with

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.GradientPropagation
 
 set_option autoImplicit false
 
@@ -56,7 +58,32 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     have hterm : 0 ≤ (C : ℝ) * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
         Real.sqrt ((G.flow.base.metric t).inner w v v) := by positivity
     nlinarith
-  have hh := scalar_le_on_ball_of_gradient_bound_P6L G.flow C.coe_nonneg htwoQ U hUt hgrad
+  have hQsqrt : 0 < Real.sqrt (2 * Q) := Real.sqrt_pos.2 htwoQ
+  have hsmall : (C : ℝ) *
+      (2 * (localPropagationRadius C / Real.sqrt (2 * Q))) * Real.sqrt (2 * Q) <
+      (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
+    have hCR : (C : ℝ) * localPropagationRadius C < 1 / 20 :=
+      mul_localPropagationRadius_lt C.coe_nonneg
+    have heq : (C : ℝ) *
+        (2 * (localPropagationRadius C / Real.sqrt (2 * Q))) * Real.sqrt (2 * Q) =
+        2 * ((C : ℝ) * localPropagationRadius C) := by
+      field_simp [ne_of_gt hQsqrt]
+    rw [heq]
+    nlinarith [DifferentialGeometry.Geometry.Metric.one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three,
+      hCR]
+  have hgrad' : ∀ w ∈ U, 2 * (2 * Q) ≤ G.flow.scalar t w →
+      ∀ v : TangentSpace ThreeModel w,
+        |(NormedSpace.fromTangentSpace (G.flow.scalar t w))
+          (mfderiv ThreeModel (modelWithCornersSelf ℝ ℝ) (G.flow.scalar t) w v)| ≤
+          2 * (C : ℝ) * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
+            Real.sqrt ((G.flow.base.metric t).inner w v v) := by
+    intro w hwU hw v
+    change |DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.scalarDifferential
+      G.flow t w v| ≤ _
+    exact hgrad w hwU hw v
+  have hh := DifferentialGeometry.Geometry.Metric.le_on_ball_of_gradient_bound_on_open
+    (I := ThreeModel) (M := P.Carrier) (g := G.flow.base.metric t) (f := G.flow.scalar t)
+    (scalarSmoothOfSolution G.flow t) C.coe_nonneg htwoQ hrad hsmall U hUt hgrad'
     hb.le hd.le
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh

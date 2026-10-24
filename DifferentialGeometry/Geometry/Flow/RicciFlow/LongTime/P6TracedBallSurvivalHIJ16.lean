@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HscalCrossEventP6E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA1Seq
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
+theorem survives_of_traced_ball (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ aP : ℝ}
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
@@ -42,7 +44,7 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
     H.exists_common_flow_of_isTracedRegion s y htr
   have hat' : (a : ℝ) ≤ t' := by rw [ha]; exact ht'a
-  have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain_P6E a hdom hat'
+  have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain a hdom hat'
   set δ : ℝ := 3 * Phi (9 * K) with hδdef
   have hδ : 0 ≤ δ := by have := hPhi.pos (9 * K); rw [hδdef]; linarith
   set L : ℝ := Real.exp (δ * θ) with hLdef
@@ -85,18 +87,18 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
     have hdτ : τ ∈ H.stageDomain (H.activeStage τI) := H.activeStage_mem τI
     have hm := hmetric Jτ τ hτI hdτ
     have hHI := hpinJ (H.activeStage τI) τ hdτ (by linarith [hτ.1]) hτ.2.le (f Jτ q)
-    have hlowg := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI_O16 hPhi hbound
+    have hlowg := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound
       (H.stageMetric (H.activeStage τI) τ) (by linarith [hτ.1]) (f Jτ q) hHI
     have hlowS := (curvatureOperatorLowerBoundAt_localPullMetric_iff
       (H.stageMetric (H.activeStage τI) τ) (f Jτ) (hf Jτ) q _).mpr hlowg
     have hP0 := (hPhi.pos (metricScalarAt (H.stageMetric (H.activeStage τI) τ) (f Jτ q))).le
-    have hric := DifferentialGeometry.RicciFlow.LongTime.ricci_lower_of_curvatureOperatorLowerBound_O45 _ q hP0 hlowS v
+    have hric := DifferentialGeometry.RicciFlow.LongTime.ricci_lower_of_curvatureOperatorLowerBound _ q hP0 hlowS v
     have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
     rw [hfin] at hric
     have h1 := hRm τ hτI q
     have hrm : S.base.rm04 τ q = metricRm04At (S.base.metric τ) q := metricRm04_apply _ _
     rw [hrm, hm, normSq0S_metricRm04At_localPullMetric] at h1
-    have hsc := scalar_le_of_normSq_le_P6E (H.stageMetric (H.activeStage τI) τ) (f Jτ q) h1
+    have hsc := scalar_le_of_normSq_le (H.stageMetric (H.activeStage τI) τ) (f Jτ q) h1
     rw [abs_of_nonneg hK] at hsc
     have hPm := hPhi.mono hsc
     have hin : 0 ≤ (S.base.metric τ).inner q v v := metric_inner_self_nonneg _ _ _
@@ -166,7 +168,7 @@ theorem survives_of_traced_ball_HI_J16 (H : ObservedHistory.{u})
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 
-theorem scalar_le_of_twoStep_survival_HI_J16 (H : ObservedHistory.{u})
+theorem scalar_le_of_twoStep_survival (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ aP : ℝ}
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
@@ -202,7 +204,7 @@ theorem scalar_le_of_twoStep_survival_HI_J16 (H : ObservedHistory.{u})
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hx
   have hrad1 : r + L * ℓ₁ ≤ ρ := by nlinarith [mul_pos hL hℓ₂]
-  obtain ⟨x', -, hxx', A, hA, -⟩ := H.survives_of_traced_ball_HI_J16 σ y hPhi hbound hpinJ haP
+  obtain ⟨x', -, hxx', A, hA, -⟩ := H.survives_of_traced_ball σ y hPhi hbound hpinJ haP
     htr hK hℓ₁ hrad1 x₁ hx₁ j.castSucc hjσ tr v hvθ hvσ hdomv x hx'
   have hr : 0 ≤ r := by
     have h0 : riemannianEDistOf (H.stageMetric (H.activeStage σ) σ) y x₁ < ENNReal.ofReal r := hx₁
@@ -225,9 +227,9 @@ theorem scalar_le_of_twoStep_survival_HI_J16 (H : ObservedHistory.{u})
       ENNReal.ofReal ℓ₂ := by
     rw [hA, ObservedHistory.stageMetric_castSucc_apply]
     exact hz
-  obtain ⟨-, -, -, -, -, hRm⟩ := H.survives_of_traced_ball_HI_J16 σ y hPhi hbound hpinJ haP htr
+  obtain ⟨-, -, -, -, -, hRm⟩ := H.survives_of_traced_ball σ y hPhi hbound hpinJ haP htr
     hK hℓ₂ hrad2 x' hx'r j.castSucc hjσ A τ hτθ hτσ hdomτ z hz'
-  have h := scalar_le_of_normSq_le_P6E (H.stageMetric j.castSucc τ) z hRm
+  have h := scalar_le_of_normSq_le (H.stageMetric j.castSucc τ) z hRm
   rw [abs_of_nonneg hK, ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 

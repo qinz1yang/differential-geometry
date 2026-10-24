@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
 
 set_option autoImplicit false
 
@@ -160,3 +161,54 @@ theorem isCompact_riemannianClosedBallOf_of_metric_upper
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hr.trans_lt hrA)).mpr hrA)
 
 end DifferentialGeometry.PartialDiffeomorph
+
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem ball_subset_image_of_metric_lower
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [RegularSpace M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
+    (h : SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I N)
+    (basepoint : M) (f : M → N) (U : TopologicalSpace.Opens M)
+    (hf : ContMDiffOn I I ∞ f (U : Set M)) (hinj : Set.InjOn f (U : Set M))
+    {δ : ℝ} (hδ : δ < 1)
+    (hlow : ∀ p ∈ (U : Set M), ∀ w : TangentSpace I p,
+      (1 - δ) * h.inner p w w ≤
+        g.inner (f p) (mfderiv I I f p w) (mfderiv I I f p w))
+    {R : ℝ} (hcompact : IsCompact (riemannianClosedBallOf h basepoint R))
+    (hRU : riemannianClosedBallOf h basepoint R ⊆ (U : Set M))
+    {q : M} {r A : ℝ} (hq : q ∈ riemannianBallOf h basepoint r)
+    (hmargin : A / Real.sqrt (1 - δ) + r < R) :
+    riemannianBallOf g (f q) A ⊆ f '' riemannianClosedBallOf h basepoint R := by
+  have hpos : 0 < 1 - δ := sub_pos.mpr hδ
+  let : Nonempty M := ⟨basepoint⟩
+  obtain ⟨Φ, hsrc, -, hΦ⟩ :=
+    exists_partialDiffeomorph_of_injOn_of_metric_lower (g := h) (h := g) U.isOpen hf hinj rfl
+      (c := fun _ => 1 - δ) (fun _ _ => hpos) hlow
+  have hlower : ∀ z ∈ riemannianClosedBallOf h basepoint R, ∀ v : TangentSpace I z,
+      h.inner z v v ≤ ((Real.sqrt (1 - δ))⁻¹) ^ 2 *
+        g.inner (f z) (mfderiv I I f z v) (mfderiv I I f z v) := by
+    intro z hz v
+    have hb := hlow z (hRU hz) v
+    have hsq : ((Real.sqrt (1 - δ))⁻¹) ^ 2 = (1 - δ)⁻¹ := by
+      rw [inv_pow, Real.sq_sqrt hpos.le]
+    rw [hsq]
+    calc
+      h.inner z v v = (1 - δ)⁻¹ * ((1 - δ) * h.inner z v v) := by
+        field_simp [hpos.ne']
+      _ ≤ (1 - δ)⁻¹ *
+          g.inner (f z) (mfderiv I I f z v) (mfderiv I I f z v) :=
+        mul_le_mul_of_nonneg_left hb (inv_nonneg.mpr hpos.le)
+  have hmargin' : (Real.sqrt (1 - δ))⁻¹ * A + r < R := by
+    simpa only [inv_mul_eq_div] using hmargin
+  have key := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    h g Φ (O := basepoint) (x := q) (r := r) (R := R) (A := A)
+    (C := (Real.sqrt (1 - δ))⁻¹) (inv_nonneg.mpr (Real.sqrt_nonneg _)) hcompact
+    (hsrc ▸ hRU) (fun z hz v => by
+      rw [hΦ]
+      exact hlower z hz v) hq hmargin'
+  simpa only [hΦ] using key
+
+end DifferentialGeometry.Geometry.Metric

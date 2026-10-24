@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrie
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Embedding.Factor
 import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
@@ -12,6 +12,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -159,7 +160,7 @@ theorem simplyConnectedSpace_childCarrier_of_univ_V_producer
   obtain ⟨d, hd⟩ := h c inferInstance
   exact E.simplyConnectedSpace_childCarrier_of_cover_univ_V c d hd
 
-def childCoreCapCoverAssembly : Prop :=
+def childCoreCapCover : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       (∀ b : E.ChildCapBoundary c,
@@ -170,14 +171,14 @@ def childCoreCapCoverAssembly : Prop :=
 theorem childCoreCapCoverProducer_of_seamCollarFrontier
     (hfrontier : ∀ (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c),
       E.seamSphereSmoothlyEmbedded c b)
-    (hassembly : E.childCoreCapCoverAssembly) :
+    (hassembly : E.childCoreCapCover) :
     E.childCoreCapCoverProducer := by
   intro c hpar
   exact hassembly c hpar fun b =>
     E.nonempty_twoSidedCollar_of_seamSphereSmoothlyEmbedded c b (hfrontier c b)
 
-theorem childCoreCapCoverProducer_of_childCoreCapCoverAssembly
-    (hassembly : E.childCoreCapCoverAssembly) : E.childCoreCapCoverProducer := by
+theorem childCoreCapCoverProducer_of_childCoreCapCover
+    (hassembly : E.childCoreCapCover) : E.childCoreCapCoverProducer := by
   intro c hpar
   exact hassembly c hpar (E.nonempty_twoSidedCollar_childSeamSphere c)
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HWBAssembly
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} :
+theorem hWB {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (k : ℕ), 0 < R → 0 < ε →
         ∃ δ' T η₀ : ℝ, 0 < δ' ∧ 0 < T ∧ 0 < η₀ ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
           (U : TopologicalSpace.Opens H.Carrier)
@@ -23,7 +24,7 @@ theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGe
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k + 3 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δ') →
+            metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
           ∀ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : 2 * t < b)
             (_ : b ≤ (F.tower.history n).horizon)
@@ -41,7 +42,7 @@ theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGe
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ckErr_S45 H ((F.tower.history n).toHistory.stageMetric
+                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -71,12 +72,12 @@ theorem hWB_S121 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGe
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) → ∀ j : ℕ, j ≤ k →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                ckErr_S45 H ((F.tower.history n).toHistory.stageMetric
+                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                     (φ q)) j p < ε
-  := hWB_of_hShi_S121 hShi_S122
+  := hWB_of_hShi hShi
 
 end DifferentialGeometry.RicciFlow.LongTime
 

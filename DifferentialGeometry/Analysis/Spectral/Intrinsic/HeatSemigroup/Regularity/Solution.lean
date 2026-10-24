@@ -10,6 +10,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 
 section
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -2657,11 +2658,11 @@ private theorem deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm
       (I := I) (M := M) g₀ a ha_super)).2 < 1 :=
     lt_of_le_of_lt hp_lt (de_turck_remainder_contraction_threshold_lt_one_of_ne_zero (Module.finrank ℝ E))
   rw [deTurckSobolevNHa2Symm_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super X hδ_lt
-    (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ X (hp_ball X hball))
+    (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ X (hp_ball X hball))
       hball]
   exact (deTurckSobolevNHa2_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super
     (ccTensor02Symm (I := I) (M := M) g₀ X) hδ_lt
-    (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ X (hp_ball X hball))
+    (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ X (hp_ball X hball))
     (le_trans (norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g₀ ((a : ℝ) + 2) X)
       hball)).symm
 
@@ -4160,7 +4161,7 @@ private theorem realizedForcingCoord_eq_smoothNSymm
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
             (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
               (ccTensor02Symm (I := I) (M := M) g₀ (F t)) hδ_lt
-              (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ (F t)
+              (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ (F t)
                 (hδ t)))) i := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
@@ -4243,12 +4244,12 @@ private theorem realizedForcingCoord_eq_smoothNSymm
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
           (ccTensor02Symm (I := I) (M := M) g₀ (F t)) hδ_lt
-          (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ (F t) (hδ t)))) i
+          (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ (F t) (hδ t)))) i
     with hRHS_def
   have hRHS_smoothN : ∀ t, RHS t =
       (deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a
         (ccTensor02Symm (I := I) (M := M) g₀ (F t)) hδ_lt
-        (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ (F t)
+        (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ (F t)
           (hδ t))).coeff i := by
     intro t; rw [hRHS_def, deTurckSmoothN_coeff]
   have heqN : ∀ t ∈ Set.Ico (0 : ℝ) T₁,
@@ -4257,7 +4258,7 @@ private theorem realizedForcingCoord_eq_smoothNSymm
     intro t ht
     rw [hRHS_smoothN t,
       deTurckSobolevNHa2Symm_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super (F t)
-        hδ_lt (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ (F t) (hδ t))
+        hδ_lt (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ (F t) (hδ t))
           (hball t ht)]
   obtain ⟨KN, hKN⟩ := deTurckSobolevNHa2Symm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
   have hRHS_cont : ContinuousOn RHS (Set.Ico (0 : ℝ) T₁) := by
@@ -4402,7 +4403,7 @@ theorem deTurckRicci_forcingBootstrap_symm
                     (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
                       (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
                         (ccTensor02Symm (I := I) (M := M) g₀ (Ffam t)) hδ_lt
-                        (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀
+                        (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀
                           (Ffam t) (hδ t)))) i) := by
   classical
   intro T hT hT1 hTT₀ u gforce hduh hforce hgforce htrace

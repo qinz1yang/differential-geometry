@@ -717,7 +717,7 @@ theorem cfs_kappa_facts {P : ℝ} (hP1 : 1 ≤ P) (N : ℕ) :
     nlinarith
   · field_simp
 
-theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -805,8 +805,7 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     have hBI := cfsEdgeGate_mem_Icc (Δ := Δ) xρ x1 x2 hχI (f p)
     have hbI := cfsRamp_mem_Icc hχI (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p))
     by_cases hz : 3 / 8 ≤ z₀
-    ·
-      have hρz : 3 / 8 * ρ p ≤ ρ p * z₀ := by
+    · have hρz : 3 / 8 * ρ p ≤ ρ p * z₀ := by
         have := mul_le_mul_of_nonneg_left hz hρp.le
         linarith only [this]
       have hx2pos : 0 < x2 (f p) := by linarith only [hx2lo, hρz, heρ, hρp]
@@ -825,8 +824,7 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           have k6 : ρ p * t p * z₀ = t p * (ρ p * z₀) := by ring
           linarith only [hx1f, k1, k2, k3, k4, k5, k6, he0]
       linarith only [hB1, hbI.1]
-    ·
-      rw [not_le] at hz
+    · rw [not_le] at hz
       have hρz : ρ p * z₀ ≤ 3 / 8 * ρ p := by
         have := mul_le_mul_of_nonneg_left hz.le hρp.le
         linarith only [this]
@@ -882,7 +880,7 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
             (Finset.mem_univ i)
   exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith only [hsum])
 
-theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -1294,7 +1292,7 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
               mul_le_mul_of_nonneg_right h1 hk
           _ = 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 := by ring
 
-theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedEdgeCutoff_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -1325,11 +1323,11 @@ theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   refine ⟨cfsBufferedEdgeCutoff_contDiffOn R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ0,
     cfsBufferedEdgeCutoff_mem_Icc R u v xρ x1 x2 hχI, ?_, ?_, ?_⟩
   · rintro p ⟨i, hpU, hη6, ht6⟩
-    exact cfs23_plateau R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ
+    exact plateau R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ
       hρ U η ζ F f hblock hcomp hpert t h hhI hxρF hedgeblock hedge p i hpU hη6 ht6
   · intro p hsupp
     by_contra hnot
-    exact (notMem_tsupport_iff_eventuallyEq.mpr (cfs23_support R u v xρ x1 x2 hχ hχ0 hχ1 hχI
+    exact (notMem_tsupport_iff_eventuallyEq.mpr (support R u v xρ x1 x2 hχ hχ0 hχ1 hχI
       hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert
       hZM t h hhg hxρF hedgeblock hedge p hnot)) hsupp
   · intro p s hs

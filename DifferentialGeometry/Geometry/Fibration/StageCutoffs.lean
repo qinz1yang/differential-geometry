@@ -66,24 +66,24 @@ def gafStageThreeCutoff : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ :=
   cfsUniformAxisCutoff lc87EdgeTransition (10 ^ 5 * Δ)
     (fun j : L.slim.finite_centres.toFinset => ρ j.1) (gafSlimVector L Z) (gafSlimMarker L Z)
 
-theorem gafEdge_block_GAF2 (j : L.edge.finite_centres.toFinset) (p : X) :
+theorem gafEdge_block (j : L.edge.finite_centres.toFinset) (p : X) :
     gafEdgeVector L Z j (cgpGlobalMap L Z p) =
         (ρ j.1 * L.edge.cutoff j.1 p) • planeAxis (L.edge.coord j.1 p) ∧
       gafEdgeMarker L Z j (cgpGlobalMap L Z p) = ρ j.1 * L.edge.cutoff j.1 p :=
   cgpGlobalMap_edgeBlock L Z j p
 
-theorem gafSlim_block_GAF2 (j : L.slim.finite_centres.toFinset) (p : X) :
+theorem gafSlim_block (j : L.slim.finite_centres.toFinset) (p : X) :
     gafSlimVector L Z j (cgpGlobalMap L Z p) =
         (ρ j.1 * L.slim.cutoff j.1 p) •
           planeAxis ((L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p) ∧
       gafSlimMarker L Z j (cgpGlobalMap L Z p) = ρ j.1 * L.slim.cutoff j.1 p :=
   ⟨rfl, rfl⟩
 
-theorem gafScaleMarker_globalMap_GAF2 (p : X) :
+theorem gafScaleMarker_globalMap (p : X) :
     gafScaleMarker L Z (cgpGlobalMap L Z p) = ρ p :=
   cgpGlobalMap_scale L Z p
 
-theorem gafHeight_block_GAF2 (p : X) :
+theorem gafHeight_block (p : X) :
     ‖gafHeightVector L Z (cgpGlobalMap L Z p)‖ = ρ p * cgpHeight L p *
         (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1
           (∑ j : L.edge.finite_centres.toFinset, L.edge.cutoff j.1 p)) ∧
@@ -94,22 +94,22 @@ theorem gafHeight_block_GAF2 (p : X) :
 
 end Blocks
 
-local instance instMetricNST_GAF2
+local instance instMetricNST
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNST_GAF2
+local instance instChartedNST
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCST_GAF2
+local instance instMetricCST
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafEdge_count_GAF2
+theorem gafEdge_count
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -132,7 +132,7 @@ theorem gafEdge_count_GAF2
         p ∈ tsupport (P.edge.cutoff j)).card : ℝ) := by exact_mod_cast hcard
     _ ≤ fc07ActiveBound := h
 
-theorem gafSlim_count_GAF2
+theorem gafSlim_count
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -166,7 +166,7 @@ theorem gafSlim_count_GAF2
     exact_mod_cast this
   exact Nat.le_floor (hcard.trans hN)
 
-theorem gaf02_stageTwo_cutoff
+theorem stageTwo_cutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -202,7 +202,7 @@ theorem gaf02_stageTwo_cutoff
       3 / 4 * ρ j.1 ≤ ρ p ∧ ρ p ≤ 5 / 4 * ρ j.1 ∧
         ‖planeAxis (P.edge.coord j.1 p)‖ ≤ 9 * Δ := by
     intro j p hpos
-    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
       hsmall (.inr (.inr j)) p hpos
     obtain ⟨-, -, h3, -⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hpos.ne'
     change 3 * ρ j.1 / 4 ≤ ρ p at h1
@@ -215,12 +215,12 @@ theorem gaf02_stageTwo_cutoff
       P.edge.cutoff j.1 p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) := by
     intro j p hp hη
     rw [norm_planeAxis] at hη
-    exact cgp01_edge_identity P.toLocalChartFamily ((Set.Finite.mem_toFinset _).mp j.2) hp hη hΔ0
+    exact edge_identity P.toLocalChartFamily ((Set.Finite.mem_toFinset _).mp j.2) hp hη hΔ0
   have hkappa : gafKappa = 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2) := rfl
   have hC : gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 :=
     rfl
   rw [hkappa] at hpert
-  obtain ⟨h1, h2, h3, h4, h5⟩ := cfs23_row (fun j : P.edge.finite_centres.toFinset => ρ j.1)
+  obtain ⟨h1, h2, h3, h4, h5⟩ := bufferedEdgeCutoff_row (fun j : P.edge.finite_centres.toFinset => ρ j.1)
     (gafEdgeVector P.toLocalChartFamily P.zero) (gafEdgeMarker P.toLocalChartFamily P.zero)
     (gafScaleMarker P.toLocalChartFamily P.zero) (gafHeightVector P.toLocalChartFamily P.zero)
     (gafHeightMarker P.toLocalChartFamily P.zero) lc87EdgeTransition_contDiff
@@ -232,11 +232,11 @@ theorem gaf02_stageTwo_cutoff
     (fun j => ball j.1 (100 * Δ * ρ j.1)) (fun j p => planeAxis (P.edge.coord j.1 p))
     (fun j p => P.edge.cutoff j.1 p) (fun j p => cgpEdgeCutoff_mem_Icc P.toLocalChartFamily hΔ0 j.1 p)
     (cgpGlobalMap P.toLocalChartFamily P.zero) f hζU
-    (gafEdge_block_GAF2 P.toLocalChartFamily P.zero)
-    (gafEdge_count_GAF2 P hΛ hΔ hμ hτ hLΛ hLmax he hT) hcomp hpert hZM
+    (gafEdge_block P.toLocalChartFamily P.zero)
+    (gafEdge_count P hΛ hΔ hμ hτ hLΛ hLmax he hT) hcomp hpert hZM
     (cgpHeight P.toLocalChartFamily) cgpEdgeH cgpEdgeH_mem_Icc (fun _ hs => cgpEdgeH_eq_of_le hs)
-    (gafScaleMarker_globalMap_GAF2 P.toLocalChartFamily P.zero)
-    (fun p _ => gafHeight_block_GAF2 P.toLocalChartFamily P.zero p) hedge
+    (gafScaleMarker_globalMap P.toLocalChartFamily P.zero)
+    (fun p _ => gafHeight_block P.toLocalChartFamily P.zero p) hedge
   refine ⟨h1, h2, fun p hp => h3 p ?_, fun p hp => ?_, fun p t ht => ?_⟩
   · obtain ⟨j, hj, hη, ht⟩ := hp
     exact ⟨j, hj, by rw [norm_planeAxis]; exact hη, ht⟩
@@ -246,7 +246,7 @@ theorem gaf02_stageTwo_cutoff
   · obtain ⟨ha, hb⟩ := h5 p t ht
     exact ⟨ha, by rw [hC]; exact hb⟩
 
-theorem gaf02_stageThree_cutoff
+theorem stageThree_cutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -275,7 +275,7 @@ theorem gaf02_stageThree_cutoff
   have hζI : ∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p ∈ Icc (0 : ℝ) 1 := by
     intro j p
     have hj := (Set.Finite.mem_toFinset _).mp j.2
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
     exact (P.slim.centre j.1 hj).cutoff_mem_Icc p
   have hζU : ∀ (j : P.slim.finite_centres.toFinset) p, p ∉ ball j.1 (1000000 * Δ * ρ j.1) →
       P.slim.cutoff j.1 p = 0 := by
@@ -288,12 +288,12 @@ theorem gaf02_stageThree_cutoff
           9 * (10 ^ 5 * Δ) := by
     intro j p hpos
     have hj := (Set.Finite.mem_toFinset _).mp j.2
-    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
       hsmall (.inr (.inl j)) p hpos
     change 3 * ρ j.1 / 4 ≤ ρ p at h1
     change ρ p ≤ 5 * ρ j.1 / 4 at h2
     have hpos' : 0 < (P.slim.centre j.1 hj).cutoff p := by
-      rw [← slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+      rw [← slimFamily_cutoff_eq P.toLocalChartFamily hj]
       exact hpos
     have h3 := (P.slim.centre j.1 hj).abs_coord_le_of_mem_tsupport (subset_tsupport _ hpos'.ne')
     refine ⟨by linarith only [h1], by linarith only [h2], ?_⟩
@@ -305,7 +305,7 @@ theorem gaf02_stageThree_cutoff
     intro j p hp hη
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     rw [norm_planeAxis] at hη
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
     refine (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ (by linarith only [hη, hΔ])
     convert hp using 2
     norm_num
@@ -313,7 +313,7 @@ theorem gaf02_stageThree_cutoff
   have hC : gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 :=
     rfl
   rw [hkappa] at hpert
-  obtain ⟨h1, h2, h3, h4, h5⟩ := cfs22_row lc87EdgeTransition_contDiff
+  obtain ⟨h1, h2, h3, h4, h5⟩ := uniformAxisCutoff_plateau_support_derivative_bound lc87EdgeTransition_contDiff
     (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
     lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp
     gafMultiplicity (gafSlimVector P.toLocalChartFamily P.zero)
@@ -322,8 +322,8 @@ theorem gaf02_stageThree_cutoff
     (fun _ => hρ _) ρ hρ (fun j => ball j.1 (1000000 * Δ * ρ j.1))
     (fun j p => planeAxis ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p))
     (fun j p => P.slim.cutoff j.1 p) hζI (cgpGlobalMap P.toLocalChartFamily P.zero) f hζU
-    (gafSlim_block_GAF2 P.toLocalChartFamily P.zero)
-    (gafSlim_count_GAF2 P hΛ hΔ hμ hτ hLΛ hLmax he hT) hcomp hplateau hpert hZM
+    (gafSlim_block P.toLocalChartFamily P.zero)
+    (gafSlim_count P hΛ hΔ hμ hτ hLΛ hLmax he hT) hcomp hplateau hpert hZM
   refine ⟨h1, h2, fun p hp => h3 p ?_, fun p hp => ?_, fun p t ht => ?_⟩
   · obtain ⟨j, hj, hη⟩ := hp
     exact ⟨j, hj, by rw [norm_planeAxis]; exact hη⟩

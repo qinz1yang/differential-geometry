@@ -39,7 +39,7 @@ theorem finiteIndecomposablePresentation_of_fg (G : Type u)
       obtain ⟨hFA, hFB⟩ := fg_factors_of_equiv_coprod e
       let := hFA
       let := hFB
-      obtain ⟨hra, hrb⟩ := rank_lt_of_nontrivial_split e
+      obtain ⟨hra, hrb⟩ := DifferentialGeometry.GroupTheory.rank_lt_of_nontrivial_split e
       rw [hn] at hra hrb
       exact finiteIndecomposablePresentation_combine e
         (ih (Group.rank A) hra A rfl) (ih (Group.rank B) hrb B rfl)

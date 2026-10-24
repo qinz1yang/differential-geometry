@@ -70,10 +70,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -101,7 +103,7 @@ private theorem guard_scaleMetric_congr_NJ_C11SP
   subst d
   rfl
 
-theorem native_scalarEscape_anchor_of_NJ_C11SP
+theorem exists_scalar_escape_anchor
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -109,10 +111,10 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ Afac : ℝ, 1 < Afac →
         ∃ (Haux : ℝ) (hHaux : 4 ≤ Haux),
           ∀ d0 Δ gamma : ℝ, 0 ≤ d0 → 0 < Δ → 0 < gamma → d0 + Δ + gamma ≤ Afac →
@@ -155,10 +157,10 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ A : ℝ, 0 < A → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -271,7 +273,7 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
     hbuffer chi hchi hscale Rad A hA.le hfit
   refine ⟨Hbase, hHbase, ?_⟩
   intro idx H t p x r htime hsmall hvol hx htlim hbad hnat
-  obtain ⟨N, hanchors⟩ := exists_scalar_anchor_sequence_CXSP H t p x r hA hHbase hsmall hx hbad
+  obtain ⟨N, hanchors⟩ := exists_scalar_anchor_sequence H t p x r hA hHbase hsmall hx hbad
   refine ⟨N, ?_⟩
   intro φ
   obtain ⟨hφ, anchor, hanchorR, hanchorDist, hgeom, hnorm, _hratio, hbadQ, hfailure⟩ := hanchors
@@ -319,7 +321,7 @@ theorem native_scalarEscape_anchor_of_NJ_C11SP
     exact hscalar
   · have hvolWork (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤
         ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i) :=
-      seed_volume_of_parameter_le_CXSP (hsmall i) hA hAAwork (hvol i)
+      seed_volume_of_parameter_le (hsmall i) hA hAAwork (hvol i)
     have hfailurePrimary : ∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧
         ¬ ∃ B : ℝ, ∀ᶠ i in atTop, ∀ z : (stage i).Carrier,
           riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal R →

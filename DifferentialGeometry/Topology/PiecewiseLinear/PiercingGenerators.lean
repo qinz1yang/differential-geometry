@@ -97,22 +97,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_piercing_annuli
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     IsAnnulusOn (G (ends e).1 '' Aa e) (G (ends e).1 '' Ab₀ e) (G (ends e).1 '' Ab₁ e) ∧
       IsAnnulusOn (G (ends e).2 '' Bb e) (G (ends e).2 '' Bb₀ e) (G (ends e).2 '' Bb₁ e) := by
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, htor, hSnCc, -, hAa, hBb, -⟩ := hprep
@@ -128,10 +128,10 @@ theorem section34_piercing_annuli
       ((hG _).continuousOn.mono hBCc) ((hG _).injOn.mono hBCc)⟩
 
 theorem section34_tubes_are_topological_solid_tori
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     IsTopologicalSolidTorus (Sp e) ∧ IsTopologicalSolidTorus (Tp e) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   obtain ⟨hG, -, -, htube, -⟩ := hpack
@@ -144,10 +144,10 @@ theorem section34_tubes_are_topological_solid_tori
       ((hG _).continuousOn.mono hT) ((hG _).injOn.mono hT)⟩
 
 theorem section34_inner_tube_subset_interior_outer
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     Tp e ⊆ interior (Sp e) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   obtain ⟨hG, -, -, htube, -⟩ := hpack
@@ -160,10 +160,10 @@ theorem section34_inner_tube_subset_interior_outer
     (interior_maximal (image_mono interior_subset) hopen)
 
 theorem section34_piercing_generators
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Tp e) ∧
       CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₁ e) (Tp e) ∧
       CarriesFundamentalGroupOnto (G (ends e).1 '' Ab₀ e) (Sp e) := by
@@ -184,10 +184,10 @@ theorem section34_piercing_generators
       ((hG _).continuousOn.mono hS) ((hG _).injOn.mono hS)⟩
 
 theorem section34_piercing_ends_not_in_inner_cell
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦')
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦')
     {d : ℕ} {D B : Set M₂} (hD : IsPLCellOn d D B) (hDT : D ⊆ Tp e) :
     ¬ G (ends e).1 '' Ab₀ e ⊆ D ∧ ¬ G (ends e).1 '' Ab₁ e ⊆ D := by
   have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).2

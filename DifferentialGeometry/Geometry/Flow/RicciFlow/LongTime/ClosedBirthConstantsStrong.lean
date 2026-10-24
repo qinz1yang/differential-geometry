@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.UniformClosedBirthObservationEstimatesPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,11 +24,11 @@ universe u
 open private reserve_quality_of_same_prepared_class from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 
-theorem exists_closedBirthConstants_strong_C12X
+theorem exists_closedBirthConstants_strong
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenter : ℝ) (C : ClosedBirthConstants),
-      C.epsilon ≤ εStrong_C12X.{u} ∧
+      C.epsilon ≤ εStrong.{u} ∧
       (4 ≤ recenter ∧ ∃ (A : ℝ) (hA : 0 < A),
         fixed = StaticCapScaffold.ofCollarLength A hA ∧
         StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
@@ -72,7 +74,7 @@ theorem exists_closedBirthConstants_strong_C12X
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, prepareClass⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
   obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate_packet.{u}
-  let ε : ℝ := min (min (min (εbar / 2) (1 / 200)) coneAccuracy) εStrong_C12X.{u}
+  let ε : ℝ := min (min (min (εbar / 2) (1 / 200)) coneAccuracy) εStrong.{u}
   have hε : 0 < ε :=
     lt_min (lt_min (lt_min (by positivity) (by norm_num)) coneAccuracy_pos) εStrong_C12X_pos
   have hε100 : ε < 1 / 100 :=
@@ -82,7 +84,7 @@ theorem exists_closedBirthConstants_strong_C12X
   have hεbar' : ε ≤ εbar :=
     ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _))).trans (by linarith)
   have hεcone : ε ≤ coneAccuracy := (min_le_left _ _).trans (min_le_right _ _)
-  have hstrong : ε ≤ εStrong_C12X.{u} := min_le_right _ _
+  have hstrong : ε ≤ εStrong.{u} := min_le_right _ _
   obtain ⟨C1, C2, C1s, C2s, Cs, τmin, Cbirth, Ctime, Cgrad,
     hC1, hC2, hC1s, hC2s, hCs, hτmin, hCbirth, analytic⟩ :=
     uniform ε hε hε11 hεbar'

@@ -20,16 +20,16 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {H : Finset Ea → Set M₂} {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_positive_finite_section34Trace_model_circles
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
     (himage : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
     (hfront : u '' frontier P =
@@ -87,11 +87,11 @@ theorem exists_positive_finite_section34Trace_model_circles
   · simpa only [e.symm_apply_apply] using hkc
 
 theorem exists_positive_finite_section34Trace_circles
-    {W : Set M₁} {η : M₁ → ℝ} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : Section34SimplexIndex 𝒦 3) :
+    {W : Set M₁} {η : M₁ → ℝ} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
     ∃ (r : ℕ) (J : Fin r → Set M₂), 0 < r ∧
       (∀ i, IsPolyhedralSphere (n := 3) 1 (J i)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧

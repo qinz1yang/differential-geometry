@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedTTCC11KX
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -30,7 +31,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 open ObservedHistory in
-theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
+theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
   intro Phi hPhi C H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c hQc hderiv hfinal hpinch
     hpinchFinal rho hU hbuffer κ σ₀ σ hκ hσ₀ hσQ htested r R hr hrR hRrho J hJ
   obtain ⟨β, hβ, hQcβ⟩ := hQc
@@ -59,7 +60,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
   have hθ : 0 < θ := by dsimp [θ]; positivity
   have hθA : θ ≤ A * θ0 := min_le_left _ _
   obtain ⟨α, hα, _, hαθ, hball⟩ :=
-    exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA
+    exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window
       hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
@@ -95,7 +96,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
     exact riemannianClosedBallOf_subset_of_add_radius_le _ hr.le hb.le le_rfl hy
   have hrho : 0 < rho := hr.trans (hrR.trans hRrho)
   have hyU : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)), z.val ∈ U n :=
-    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hbr hrho (hsub hz))
+    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (L n).metric y)
@@ -134,8 +135,8 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
   let U' : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     {z | z ∈ U n ∧ Rtop n z ≤ 2 * (A * Q n)}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s n → s n - θ / (A * Q n) ≤ t →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t z :=
-    fun z hz t hts hst => guardKX_of_ceiling_C11KX C.coe_nonneg hz.2 hqM hts hst hMc
+      GuardKX (Rtop n) (q n) C (s n) t z :=
+    fun z hz t hts hst => guardKX_of_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
   have hjs : ∀ j : Fin (H n).eventCount, (H n).time j.succ ≤ s n :=
     fun j => ((H n).time_strictMono.monotone (Fin.le_last j.succ)).trans (G n).lt.le
   have hyU' : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)),
@@ -152,9 +153,9 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
         (hgd z hz t (ht.2.le.trans (hjs j)) hct))
       (fun z hz t ht hct hqt => hfinal n z.val (hyU z hz) t ht (hwn.trans hct) hqt
         (hgd z.val (hyU' z hz) t ht.2.le hct))
-      (fun j _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch n j)
+      (fun j _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j)
         (inter_subset_inter_right _ hIci))
-      (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal n)
+      (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
         (inter_subset_inter_right _ hIci))
       (fun z hz => hn.2.1 z (hsub hz)) (fun z hz => htrace z (hsub hz)) hstart' hbudget'
       (by rw [hradius]; exact (div_lt_div_iff_of_pos_right hsqrtQ).mpr hab)
@@ -162,7 +163,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
   have hBσ : B.radius ≤ σ n := by
     rw [hBr, div_le_iff₀ hsqrtQ]
     exact (haa0.trans ha0σ).trans (hσQ n)
-  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA
+  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window
     (G n) (L n) (hinit n) (hs n) first
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
@@ -177,8 +178,8 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       intro _ _ z hz
       exact htested n t ht hts (hwn.trans hct) z hz.1 (hgd z hz t hts.le hct))
 
-theorem shortSLT_guarded_of_tc_C11KX (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) :
-    ShortSLTGuarded_C11KX.{u} θ :=
-  shortSLT_guarded_of_cone_tc_C11KX guardedConeLeaf_C11KX hT4 hθ
+theorem shortSLT_guarded_of_tc (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) :
+    ShortSLTGuarded.{u} θ :=
+  shortSLT_guarded_of_cone_tc guardedConeLeaf hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

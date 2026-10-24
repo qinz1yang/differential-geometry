@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInt
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,6 @@ theorem componentCarrier_pathConnected {X : Type u} [TopologicalSpace X]
   change PathConnectedSpace ↥({y : X | ConnectedComponents.mk y = ConnectedComponents.mk x})
   rw [hs, ← pathComponent_eq_connectedComponent x]
   exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_pathComponent (x := x))
-
 
 theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)

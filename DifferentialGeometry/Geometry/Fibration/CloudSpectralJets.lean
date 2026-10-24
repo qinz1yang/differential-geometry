@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-local instance instMetricNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricNSJ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -29,7 +29,7 @@ local instance instMetricNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedNSJ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -38,7 +38,7 @@ local instance instChartedNSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCSJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricCSJ {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -55,7 +55,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem first_cloud_spectral_inputs_GAFS2
+theorem first_cloud_spectral_inputs
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) {L' sg : ℝ} (hsg : 0 < sg)
@@ -78,8 +78,8 @@ theorem first_cloud_spectral_inputs_GAFS2
           scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg y ≤
             (5 / 3) * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x := by
   obtain ⟨hc, -⟩ := continuous_cgpProjMap_packets P hΛ hΔ hμ hτ hΔΛ he ∅
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
-  obtain ⟨hr, -, hmc⟩ := fc04_first_cloud_scale P.toLocalChartFamily P.zero hsg.le hLsg
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨hr, -, hmc⟩ := first_cloud_scale P.toLocalChartFamily P.zero hsg.le hLsg
   have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ⊆
       range (cgpGlobalMap P.toLocalChartFamily P.zero) := image_subset_range _ _
   refine ⟨image_mono (fc04Set_mono _ _ (by norm_num)),
@@ -137,7 +137,7 @@ theorem cfs12_first_cloud_GAFS2 (bb : ℝ) (hbb : 1 ≤ bb) :
   refine ⟨C, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
     hμ hτ hΔΛ he sg δc hsg hbsg plane hdim hδ hδc hcloud
-  have hin := first_cloud_spectral_inputs_GAFS2 P hΛ hΔ hμ hτ hΔΛ he hsg hbsg
+  have hin := first_cloud_spectral_inputs P hΛ hΔ hμ hτ hΔΛ he hsg hbsg
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
   have h := hC _ _ _ hin.1 hin.2.1 _ plane hdim _ _ δc hR.1 hR.2.1 hR.2.2 hδ hδc hin.2.2.2 hcloud
   obtain ⟨I, hI, h1, h2, h3, h4, h5⟩ := h

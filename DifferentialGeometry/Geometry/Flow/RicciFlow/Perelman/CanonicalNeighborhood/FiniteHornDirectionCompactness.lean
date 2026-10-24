@@ -3,6 +3,8 @@ import Mathlib.Topology.MetricSpace.Completion
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
 import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 noncomputable section
@@ -173,7 +175,7 @@ theorem separatedEndRays_of_scaleSeparated (H : FiniteHorn g) (angles : EndAngle
     lt_of_not_ge hcon
   have hmono := Real.cos_lt_cos_of_nonneg_of_le_pi
     (x := endComparisonAngle a b s s) (y := Real.arccos (1 - (min c 2) ^ 2 / 2))
-    (comparisonAngle_mem_Icc s s (dist (a.point s) (b.point s))).1 hbetapi hlt
+    (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc s s (dist (a.point s) (b.point s))).1 hbetapi hlt
   linarith [hcos, hmono]
 
 theorem exists_pos_angle_of_separatedEndRays (H : FiniteHorn g) (angles : EndAngles H)

@@ -79,7 +79,7 @@ private theorem cylinder_scalar_native_from_connection
     have hc := shrinkingCylinder_metricRm04StdAt 0 (by norm_num) (x, s)
       (bP j) (bP i) (bP i) (bP j)
     rw [scalarOneShrinkingCylinderMetric_zero] at hc
-    have hh := metricRmStandard_scale (I := 𝓡 2) 2 (by norm_num) sphereMetric x
+    have hh := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := 𝓡 2) 2 (by norm_num) sphereMetric x
       (bP j).1 (bP i).1 (bP i).1 (bP j).1
     exact hc.trans (by simpa only [sub_zero, mul_one] using hh.symm)
   have htrace : metricScalarAt gP (x, s) = metricScalarAt h x := by

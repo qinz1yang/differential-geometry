@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives2Window
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -61,7 +62,7 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 theorem
-    exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_window_P6WA
+    exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_window
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
@@ -200,7 +201,7 @@ theorem
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
     (x (phi i)) (R + r)
   have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
-    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hRr hrho hy)
+    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
   let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
   have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
     apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V
@@ -236,7 +237,7 @@ theorem
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
   have hqAQ : q (phi i) ≤ A * Q (phi i) :=
     (hqQ (phi i)).trans (le_mul_of_one_le_left (by linarith [hQ (phi i)]) hA)
-  have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA
+  have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
     first (last (phi i)) hle (G (phi i)) (L (phi i)) (hinit (phi i)) K gflow hslabs hlast Ψ hΨ S
     (C := C)
     hr (hq (phi i)) hqAQ (hQ (phi i)) hA hθ (fun t _ => hmetric t) z
@@ -244,9 +245,9 @@ theorem
     (U (phi i)) hKU
     (fun j hf hl z hz A t ht hct => hderiv (phi i) j first hle hf hl z hz A t ht (hwi.trans hct))
     (fun y hy t ht hct => hfinal (phi i) y.val (hKU y hy) t ht (hwi.trans hct))
-    (fun j _ hl => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (phi i) j hl)
+    (fun j _ hl => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch (phi i) j hl)
       (inter_subset_inter_right _ hIci))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal (phi i))
+    (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal (phi i))
       (inter_subset_inter_right _ hIci)) hscalar htrace hstart
     (by nlinarith [htime])
   exact h m t ht

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceForwardScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +34,6 @@ private theorem exists_normalized_closed_localPullback
             (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x).baseSet) := by
   have ha : a ∈ (RealTimeInterval.closed a b hab.le).carrier := ⟨le_rfl, hab.le⟩
   let P := parabolicSolution S a q hq ha
-  have hP := parabolicSolution_isSolutionOn S hS a q hq ha
   have htime : ∀ t ∈ Icc 0 (q * (b - a)), a + t / q ∈ Icc a b := by
     intro t ht
     refine ⟨by linarith [div_nonneg ht.1 hq.le], ?_⟩
@@ -42,7 +42,7 @@ private theorem exists_normalized_closed_localPullback
   let R := (P.localPullback Φ hΦ).timeRestrict
     (RealTimeInterval.closed 0 (q * (b - a)) (by positivity))
   have hsol : IsSolutionOn R := by
-    apply isSolutionOn_timeRestrict (hP.localPullback Φ hΦ)
+    apply isSolutionOn_timeRestrict (IsSolutionOn.parabolic_localPullback hS a q hq ha Φ hΦ)
     · intro t ht
       exact htime t ht
     · intro t ht

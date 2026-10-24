@@ -23,12 +23,12 @@ theorem modelVolume_scale_O3 {r : ℝ} (hr : 0 < r) (c : ℝ) :
   rw [hq] at h
   exact h
 
-theorem modelVolume_neg_one_pos_O3 {c : ℝ} (hc : 0 < c) :
+theorem modelVolume_neg_one_pos {c : ℝ} (hc : 0 < c) :
     0 < modelVolume (-((1 : ℝ) ^ 2)) 3 c :=
   lt_of_lt_of_le (by have := euclideanUnitBallVolume_pos 3; positivity)
-    (euclid_le_modelVolume_neg_sq_three_FXC1 zero_le_one hc.le)
+    (euclid_le_modelVolume_neg_sq_three zero_le_one hc.le)
 
-theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
+theorem exists_local_ball_volume_lower_bound_of_volume_test (w : ℝ) (hw : 0 < w) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
@@ -42,9 +42,9 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
               Integral.Measure.riemannianVolumeMeasure ThreeModel X g
                 (riemannianBallOf g z b) := by
   set V1 := fun c : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 c with hV1
-  have hV14 : 0 < V1 (1 / 4) := modelVolume_neg_one_pos_O3 (by norm_num)
-  have hV11 : 0 < V1 1 := modelVolume_neg_one_pos_O3 (by norm_num)
-  have hV12 : 0 < V1 (1 / 2) := modelVolume_neg_one_pos_O3 (by norm_num)
+  have hV14 : 0 < V1 (1 / 4) := modelVolume_neg_one_pos (by norm_num)
+  have hV11 : 0 < V1 1 := modelVolume_neg_one_pos (by norm_num)
+  have hV12 : 0 < V1 (1 / 2) := modelVolume_neg_one_pos (by norm_num)
   have hω := euclideanUnitBallVolume_pos 3
   set w₁ : ℝ := 64 * w * V1 (1 / 4) / V1 1 with hw₁
   have hw₁pos : 0 < w₁ := by positivity
@@ -97,7 +97,7 @@ theorem local_volume_of_volume_test_O3 (w : ℝ) (hw : 0 < w) :
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; ring_nf
   have hmain := hall X g p hseed hsec' z hzp
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 b := by
-    have h := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1 / r) (by positivity) hb.le
+    have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
   have hV2R : modelVolume (-(r ^ 2)⁻¹) 3 (2 * (r / 4)) = r ^ 3 * V1 (1 / 2) := by

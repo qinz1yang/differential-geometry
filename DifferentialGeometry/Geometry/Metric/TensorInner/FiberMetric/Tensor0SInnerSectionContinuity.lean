@@ -6,7 +6,7 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.ContinuousLinearMap
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
 
 noncomputable section
 

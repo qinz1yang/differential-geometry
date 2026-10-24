@@ -167,8 +167,7 @@ theorem exists_contMDiff_lipschitz_approx
     ∃ ρ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ (∀ p, |ρ p - f p| < η) ∧
       LipschitzWith (K + ⟨η, hη.le⟩) ρ := by
   rcases eq_or_ne (Module.finrank ℝ E) 0 with hdim | hdim
-  ·
-    have : Subsingleton E := Module.finrank_zero_iff.mp hdim
+  · have : Subsingleton E := Module.finrank_zero_iff.mp hdim
     refine ⟨f, ?_, fun p => by simpa using hη, ?_⟩
     · rw [contMDiff_iff]
       refine ⟨hf.continuous, fun x y => ?_⟩

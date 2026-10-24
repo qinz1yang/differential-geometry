@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndpointSecondVariation
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

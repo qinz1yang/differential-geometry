@@ -13,11 +13,11 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 
-local instance closedCellChartsExt_D2S1RIM :
+local instance closedCellChartsExt :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 
-local instance closedCellSmoothExt_D2S1RIM : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
+local instance closedCellSmoothExt : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
 theorem exists_partialDiffeomorph_extension_of_fix_boundary

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreCxspP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_half_window_good_of_time_core_CXSP
+theorem seed_half_window_good_of_time_core
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
+    (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -35,7 +36,7 @@ theorem seed_half_window_good_of_time_core_CXSP
             (H.activeStage_mono hvt)) (A * r),
         Q / 2 ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) y →
         H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime v y := by
-  obtain ⟨KG, TG, _, hTG, hbody⟩ := seedGoodWindow_of_timeCore_P6TC hcore hA
+  obtain ⟨KG, TG, _, hTG, hbody⟩ := seedGoodWindow_of_timeCore hcore hA
   let Hstar : ℝ := max 4 (20000 * KG)
   refine ⟨Hstar, 2 * TG, le_max_left _ _, by positivity, ?_⟩
   intro n H t p r hTt htime hsmall hvol aSeed haT hclock seedTrace Q
@@ -54,10 +55,10 @@ theorem seed_half_window_good_of_time_core_CXSP
   exact hbody n t p r hTt htime hsmall hvol aSeed haT hclock seedTrace
     v hav hvt hhalf y hy (hthreshold.trans hR)
 
-theorem seed_trace_scalar_le_two_mul_of_time_core_CXSP
+theorem seed_trace_scalar_le_two_mul_of_time_core
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
+    (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ Hstar T : ℝ, 4 ≤ Hstar ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -89,7 +90,7 @@ theorem seed_trace_scalar_le_two_mul_of_time_core_CXSP
           (B.point (H.activeStage v) (H.activeStage_mono hav)
             (H.activeStage_mono hvt)) ≤ 2 * M := by
   obtain ⟨Hstar, T, hHstar, hT, hgood⟩ :=
-    seed_half_window_good_of_time_core_CXSP hcore hA
+    seed_half_window_good_of_time_core hcore hA
   refine ⟨Hstar, T, hHstar, hT, ?_⟩
   intro n H t p r hTt htime hsmall hvol aSeed haT hclock seedTrace Q
     a tau has hat htaut hhalf y B M hQM hfoot hscalar hbudget
@@ -104,11 +105,11 @@ theorem seed_trace_scalar_le_two_mul_of_time_core_CXSP
     (hfoot v hav hvt hage htop hR) (hQM.trans_lt hR).le
   exact hwindow.2 hage htop
 
-theorem seed_half_window_good_of_selected_CXSP {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_half_window_good_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -160,8 +161,8 @@ theorem seed_half_window_good_of_selected_CXSP {P : OrientedThreeStage.{u}} {g :
             (H.activeStage_mono hvt)) (A * r),
         Q / 2 ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) y →
         H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime v y := by
-  exact seed_half_window_good_of_time_core_CXSP
-    (canonicalLateTimeCore_of_selected_P6TC hanti hcan hder hP6) hA
+  exact seed_half_window_good_of_time_core
+    (canonicalLateTimeCore_of_selected hanti hcan hder hP6) hA
 
 end DifferentialGeometry.RicciFlow.LongTime
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

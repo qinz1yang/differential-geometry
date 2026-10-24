@@ -76,7 +76,7 @@ private theorem integral_quadratic_column_complex_plane_eq
   trans ∫ z in Metric.closedBall (0 : ℂ) ρ, A (f (e z)) (G (e z)) (G (e z))
   · apply integral_congr_ae
     filter_upwards [ae_mono (Measure.restrict_mono_set volume
-      (Metric.closedBall_subset_closedBall hρb)) hH] with z hz
+      (_root_.Metric.closedBall_subset_closedBall hρb)) hH] with z hz
     simp only [hz, Function.comp_apply, e]
   · exact (measurePreserving_complex_plane_repr_closedBall ρ).integral_comp
       e.toMeasurableEquiv.measurableEmbedding (fun x => A (f x) (G x) (G x))
@@ -148,7 +148,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
   have hballb1 : Metric.closedBall (0 : V) b ⊆ Metric.ball (0 : V) 1 :=
     Metric.closedBall_subset_ball hb1
   have hcball1 : Metric.ball (0 : V) c ⊆ Metric.ball (0 : V) 1 :=
-    Metric.ball_subset_ball hc1.le
+    _root_.Metric.ball_subset_ball hc1.le
   have hret : ContDiffOn ℝ ∞ (Φ ∘ r) U := (hΦ.comp_contMDiffOn hr).contDiffOn
   have hretK : MapsTo (Φ ∘ r) U K := fun y _ => mem_range_self _
   have hretfix : ∀ y ∈ K, (Φ ∘ r) y = y := by
@@ -198,7 +198,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
         (volume.restrict (Metric.ball (0 : V) b))) atTop (𝓝 0) :=
       tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hL2
         (fun _ => zero_le) (fun n => eLpNorm_mono_measure _
-          (Measure.restrict_mono_set volume (Metric.ball_subset_ball hb1.le)))
+          (Measure.restrict_mono_set volume (_root_.Metric.ball_subset_ball hb1.le)))
     have heq (n : ℕ) : eLpNorm (fun z => un n z - w (e z)) 2
         (volume.restrict (Metric.ball (0 : ℂ) b)) =
         eLpNorm (fun x => Φ (diskExtension (u n) (e.symm x)) - w x) 2
@@ -234,7 +234,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
   have hSb : S ⊆ Metric.closedBall (0 : ℂ) b := fun z hz => by
     simpa only [Metric.mem_closedBall, dist_zero_right] using hz.2
   have hS1 : S ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    hSb.trans (Metric.closedBall_subset_closedBall hb1.le)
+    hSb.trans (_root_.Metric.closedBall_subset_closedBall hb1.le)
   have hmaps : MapsTo e S (Metric.ball (0 : V) c \ Metric.closedBall 0 a) := by
     intro z hz
     constructor
@@ -402,14 +402,14 @@ theorem weak_replacement_energy_le_on_interior_ball_of_disk_energy_minimizing_se
     have hn : ‖x‖ ≤ ‖x - b‖ + ‖b‖ := by simpa only [sub_add_cancel] using norm_add_le (x - b) b
     linarith
   let hv₀ (i : ι) := DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball
-    (Metric.ball_subset_ball hc₀1.le) (hv i)
+    (_root_.Metric.ball_subset_ball hc₀1.le) (hv i)
   have hvw₀ : v =ᵐ[volume.restrict
       (Metric.ball (0 : V) c₀ \ Metric.closedBall 0 a₀)] w :=
     ae_restrict_of_ae_restrict_of_subset (sdiff_subset_sdiff
-      (Metric.ball_subset_ball hc₀1.le) hinner) hvw
+      (_root_.Metric.ball_subset_ball hc₀1.le) hinner) hvw
   have hcomp := weak_replacement_energy_le_of_disk_energy_minimizing_sequence
     g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak ha₀ ha₀c₀ hc₀1 v hv₀
-    (ae_restrict_of_ae_restrict_of_subset (Metric.ball_subset_ball hc₀1.le) hvK) hvw₀
+    (ae_restrict_of_ae_restrict_of_subset (_root_.Metric.ball_subset_ball hc₀1.le) hvK) hvw₀
   let ew := fun x => ∑ j : Fin 2, A (w x)
     (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))
     (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))

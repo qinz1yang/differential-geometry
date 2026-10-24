@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 attribute [local instance]
   DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts

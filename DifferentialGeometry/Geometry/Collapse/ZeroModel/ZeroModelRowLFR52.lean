@@ -246,7 +246,7 @@ theorem exactly_one_end_of_one_lt_finrank [CompactSpace B] [ConnectedSpace B]
 
 end Ends
 
-theorem lfr52_twisted_core_identifications_and_ends :
+theorem twisted_core_identifications_and_ends :
     (∀ {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace E2 B] [IsManifold (𝓡 2) ∞ B]
       {V : B → Type uV} [TopologicalSpace (TotalSpace F V)]

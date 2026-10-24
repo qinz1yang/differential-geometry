@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 theorem sgpModelBlock_eq_of_plateau {ℓ s x : ℝ} (hℓ : 0 < ℓ) (hs : 0 < s)
     (hx : |x| ≤ 8 * (s * ℓ)) : sgpModelBlock ℓ s x = WithLp.toLp 2 (x, s) := by
-  have h1 : slimCutoffProfile_LC87 (x / (s * ℓ)) = 1 := by
+  have h1 : slimCutoffProfile (x / (s * ℓ)) = 1 := by
     have h := sgpProfile_eq_one (ℓ := s * ℓ) (z := x) (mul_pos hs hℓ) hx
     exact h
   rw [sgpModelBlock_apply, h1, one_mul, mul_one]

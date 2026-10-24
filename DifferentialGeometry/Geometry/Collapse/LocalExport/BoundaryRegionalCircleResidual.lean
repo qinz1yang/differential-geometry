@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem exists_circleChart_with_tests_residual_at_scale_complete_BE1 :
+theorem exists_circleChart_with_tests_residual_at_scale_complete :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -75,7 +75,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete_BE1 :
           ‖mvfderiv (I := 𝓘(ℝ, E3)) c.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ) := by
   obtain ⟨a₀, ha₀, -, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, 0, 0}
-  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale_complete_BDRY4.{u}
+  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale_complete.{u}
   refine ⟨min a₂ a₀, lt_min ha₂ ha₀, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK⟩ := hK γ hγ hγ1
   refine ⟨min β₀ (min a₀ (1 / 200)), lt_min hβ₀ (lt_min ha₀ (by norm_num)),
@@ -95,7 +95,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete_BE1 :
     (hβ.trans ((min_le_right _ _).trans (min_le_right _ _))) hres'
     (fun x hx => (hadapt x hx).trans hγ1)
 
-theorem exists_regional_circleFamily_residual_BE1 :
+theorem exists_regional_circleFamily_residual :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -129,7 +129,7 @@ theorem exists_regional_circleFamily_residual_BE1 :
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           ∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → x ∈ ball j 10 := by
   classical
-  obtain ⟨a₂, ha₂, hK2⟩ := exists_circleChart_with_tests_residual_at_scale_complete_BE1.{0}
+  obtain ⟨a₂, ha₂, hK2⟩ := exists_circleChart_with_tests_residual_at_scale_complete.{0}
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK2⟩ := hK2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂
@@ -149,7 +149,7 @@ theorem exists_regional_circleFamily_residual_BE1 :
     rw [Real.coe_toNNReal _ hΛ]
     exact hΛs
   obtain ⟨J, hJS, hJfin, hJdisj, hJcov, hJmult⟩ :=
-    exists_simultaneous_support_cover_proper_BDRY3 g hEnorm finrank_euclideanSpace_fin hKc
+    exists_simultaneous_support_cover_proper g hEnorm finrank_euclideanSpace_fin hKc
       (U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2)
       (fun x hx => hU₁ hx.1) hρlip hρpos hΛ' (fun p hp => hsec2 p hp.1)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -215,7 +215,7 @@ theorem exists_regional_circleFamily_residual_BE1 :
             J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
           rintro j ⟨hj, hx⟩
           rw [mem_ofPred_eq, dite_eq_left hj] at hx
-          refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
+          refine ⟨hj, _root_.Metric.ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   have hadapted : ∀ j (hj : j ∈ J),
@@ -235,7 +235,7 @@ theorem exists_regional_circleFamily_residual_BE1 :
   rw [dite_eq_left hj]
   exact (hcc j hj).1.2.2.2.2.1
 
-theorem exists_regional_circleFamily_residual_dist_BE1 :
+theorem exists_regional_circleFamily_residual_dist :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -261,7 +261,7 @@ theorem exists_regional_circleFamily_residual_dist_BE1 :
           (let c := C.chart j hj; letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
             ‖c.coord x‖ ≤ 8) →
           dist x j < 10 * ρ j := by
-  obtain ⟨a₂, ha₂, h⟩ := exists_regional_circleFamily_residual_BE1
+  obtain ⟨a₂, ha₂, h⟩ := exists_regional_circleFamily_residual
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂

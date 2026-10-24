@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShortWindowC11KS
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -49,23 +51,23 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-def GuardKX_C11KX {M : Type*} (Rt : M → ℝ) (q Ct t v : ℝ) (z : M) : Prop :=
+def GuardKX {M : Type*} (Rt : M → ℝ) (q Ct t v : ℝ) (z : M) : Prop :=
   2 * Ct * max (Rt z) q * (t - v) ≤ 1
 
-theorem guardKX_self_C11KX {M : Type*} (Rt : M → ℝ) (q Ct t : ℝ) (z : M) :
-    GuardKX_C11KX Rt q Ct t t z := by
-  unfold GuardKX_C11KX
+theorem guardKX_self {M : Type*} (Rt : M → ℝ) (q Ct t : ℝ) (z : M) :
+    GuardKX Rt q Ct t t z := by
+  unfold GuardKX
   simp
 
-theorem GuardKX_C11KX.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' : ℝ} {z : M}
-    (hCt : 0 ≤ Ct) (hq : 0 ≤ q) (h : GuardKX_C11KX Rt q Ct t v z) (hv : v ≤ v') :
-    GuardKX_C11KX Rt q Ct t v' z := by
-  unfold GuardKX_C11KX at *
+theorem GuardKX.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' : ℝ} {z : M}
+    (hCt : 0 ≤ Ct) (hq : 0 ≤ q) (h : GuardKX Rt q Ct t v z) (hv : v ≤ v') :
+    GuardKX Rt q Ct t v' z := by
+  unfold GuardKX at *
   have hm : 0 ≤ max (Rt z) q := le_trans hq (le_max_right _ _)
   have h0 : 0 ≤ 2 * Ct * max (Rt z) q := by positivity
   nlinarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hv t) h0]
 
-def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
+def ShortSLTGuarded (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -97,16 +99,16 @@ def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
         ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), t - θ / G.flow.scalar t y ≤ v →
         q < (H.toHistory.event j).incoming.flow.scalar v
           (B.point j.castSucc hf (Fin.le_last _)) →
-        GuardKX_C11KX (G.flow.scalar t) q Ctime t v z →
+        GuardKX (G.flow.scalar t) q Ctime t v z →
         |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
           (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
           Ctime * (H.toHistory.event j).incoming.flow.scalar v
             (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
       (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - θ / G.flow.scalar t y ≤ v →
-        q < G.flow.scalar v x → GuardKX_C11KX (G.flow.scalar t) q Ctime t v x →
+        q < G.flow.scalar v x → GuardKX (G.flow.scalar t) q Ctime t v x →
         |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
       (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - θ / G.flow.scalar t y ≤ v →
-        q < G.flow.scalar v x → GuardKX_C11KX (G.flow.scalar t) q Ctime t v x →
+        q < G.flow.scalar v x → GuardKX (G.flow.scalar t) q Ctime t v x →
         ∀ w : TangentSpace ThreeModel x,
           |scalarDifferential G.flow v x w| ≤
             Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
@@ -119,7 +121,7 @@ def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
         t - θ / G.flow.scalar t y ≤ T →
         let B := H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG
         let tm : Icc (0 : ℝ) B.horizon := ⟨T, H.horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
-        ∀ z ∈ U, GuardKX_C11KX (G.flow.scalar t) q Ctime t T z →
+        ∀ z ∈ U, GuardKX (G.flow.scalar t) q Ctime t T z →
         ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
         ∀ (b : ℝ), 0 < b → b ≤ ρ →
           B.toHistory.isParabolicallyRmControlledBall tm yy b →
@@ -137,8 +139,8 @@ def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
-theorem ShortSLTGuarded_C11KX.toShortSLT {θ : ℝ} (h : ShortSLTGuarded_C11KX.{u} θ) :
-    ShortSLT_C11KS.{u} θ := by
+theorem ShortSLTGuarded.toShortSLT {θ : ℝ} (h : ShortSLTGuarded.{u} θ) :
+    ShortSLT.{u} θ := by
   intro ε hε κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hrest⟩ :=
     h hε κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
@@ -153,12 +155,12 @@ theorem ShortSLTGuarded_C11KX.toShortSLT {θ : ℝ} (h : ShortSLTGuarded_C11KX.{
   intro T hT hTs hTt haT _ _ z hz _
   exact hnc T hT hTs hTt haT z hz
 
-def GuardedRebaseLeaf_C11KX : Prop :=
+def GuardedRebaseLeaf : Prop :=
   ∀ {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad Ct : ℝ≥0) {q : ℝ} (_ : 0 < q)
     (U : Set P.Carrier) (c : ℝ) (_ : c < T)
     (_ : ∀ y ∈ U, ∀ t ∈ Ioo a T, c ≤ t → q < A.flow.scalar t y →
-      GuardKX_C11KX (A.flow.scalar T) q Ct T t y →
+      GuardKX (A.flow.scalar T) q Ct T t y →
       ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
@@ -184,7 +186,7 @@ def GuardedRebaseLeaf_C11KX : Prop :=
         2 * r + 2 * (localPropagationRadius Cgrad /
           (2 * Real.sqrt (2 * max q (A.flow.scalar T y))))
 
-def GuardedChainTracesLeaf_C11KX : Prop :=
+def GuardedChainTracesLeaf : Prop :=
   ∀
     (H : RetainedCoreHistory.{u}) (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -213,13 +215,13 @@ def GuardedChainTracesLeaf_C11KX : Prop :=
       ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), a ≤ v →
       qcan < (H.toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX (G.flow.scalar t) qcan Ctime t v z →
+      GuardKX (G.flow.scalar t) qcan Ctime t v z →
       |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
         (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime * (H.toHistory.event j).incoming.flow.scalar v
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ y ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, a ≤ v →
-      qcan < G.flow.scalar v y → GuardKX_C11KX (G.flow.scalar t) qcan Ctime t v y →
+      qcan < G.flow.scalar v y → GuardKX (G.flow.scalar t) qcan Ctime t v y →
       |derivWithin (fun w => G.flow.scalar w y) (Iic v) v| ≤ Ctime * G.flow.scalar v y ^ 2)
     (_ : Dcap ≤ Dstar) (_ : Dstar ≤ p.modelRadius)
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -258,7 +260,7 @@ def GuardedChainTracesLeaf_C11KX : Prop :=
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z)
 
-def GuardedTPLeaf_C11KX : Prop :=
+def GuardedTPLeaf : Prop :=
   ∀
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -275,19 +277,19 @@ def GuardedTPLeaf_C11KX : Prop :=
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
@@ -316,7 +318,7 @@ def GuardedTPLeaf_C11KX : Prop :=
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -561,9 +563,9 @@ private theorem terminal_scalar_contradiction_C11KX {n K R Q Z B : ℝ} (hn : 0 
     linarith only [hle, hbad, h1, hR, mul_nonneg (zero_le_one.trans hK) hR.le,
       mul_nonneg hn hR.le]
 
-theorem false_of_terminal_counterexamples_guarded_C11KX
-    (hL1 : GuardedRebaseLeaf_C11KX.{u}) (hL2 : GuardedChainTracesLeaf_C11KX.{u})
-    (hL3 : GuardedTPLeaf_C11KX.{u}) {ε : ℝ}
+theorem false_of_terminal_counterexamples_guarded
+    (hL1 : GuardedRebaseLeaf.{u}) (hL2 : GuardedChainTracesLeaf.{u})
+    (hL3 : GuardedTPLeaf.{u}) {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
@@ -606,19 +608,19 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
       q n < ((H n).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v z →
+      GuardKX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v z →
       |derivWithin (fun w => ((H n).toHistory.event j).incoming.flow.scalar w
         (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime * ((H n).toHistory.event j).incoming.flow.scalar v
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hder : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
-      q n < (G n).flow.scalar v x → GuardKX_C11KX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v x →
+      q n < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v x →
       |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
         Ctime * (G n).flow.scalar v x ^ 2)
     (hgrad : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ v →
-      q n < (G n).flow.scalar v x → GuardKX_C11KX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v x →
+      q n < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) (q n) Ctime (t n) v x →
       ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
@@ -635,7 +637,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
       let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hG n)
       let tm : Icc (0 : ℝ) B.horizon :=
         ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
-      ∀ z ∈ U n, GuardKX_C11KX ((G n).flow.scalar (t n)) (q n) Ctime (t n) T z →
+      ∀ z ∈ U n, GuardKX ((G n).flow.scalar (t n)) (q n) Ctime (t n) T z →
       ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
       ∀ (b : ℝ), 0 < b → b ≤ ρ n →
         B.toHistory.isParabolicallyRmControlledBall tm yy b →
@@ -830,9 +832,9 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
   exact terminal_scalar_contradiction_C11KX (hn0 n) hK1 (hRpos n) (hQy n) (hQK n)
     hceil hle (hbad n)
 
-theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
-    (hL2 : GuardedChainTracesLeaf_C11KX.{u}) (hL3 : GuardedTPLeaf_C11KX.{u}) {θ : ℝ}
-    (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ := by
+theorem shortSLT_guarded_of_leaves (hL1 : GuardedRebaseLeaf.{u})
+    (hL2 : GuardedChainTracesLeaf.{u}) (hL3 : GuardedTPLeaf.{u}) {θ : ℝ}
+    (hθ : 0 < θ) : ShortSLTGuarded.{u} θ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
@@ -921,7 +923,7 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
         (((records n i hi).static b).witness.cap w) :=
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _)) (hord n)
       ((records n i hi).static b) (hcan n i hi b) w
-  refine false_of_terminal_counterexamples_guarded_C11KX.{u} hL1 hL2 hL3 heps hκ hphi hA hθ rfl
+  refine false_of_terminal_counterexamples_guarded.{u} hL1 hL2 hL3 heps hκ hphi hA hθ rfl
     (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun _ => θ)
     (fun _ => le_rfl) H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc

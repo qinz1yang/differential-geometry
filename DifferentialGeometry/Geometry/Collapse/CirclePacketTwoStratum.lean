@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
 import DifferentialGeometry.Geometry.Collapse.CirclePacketSupport
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -131,7 +132,7 @@ theorem eventually_circle_packets_two_stratum (hdim : Module.finrank ℝ E = 3) 
   obtain ⟨β₀, hβ₀, hβ₀a, hpack⟩ := hCF1 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall => ?_⟩
   obtain ⟨w₀, hw₀, hLC09⟩ :=
-    exists_kl618_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
+    exists_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww₀ hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)

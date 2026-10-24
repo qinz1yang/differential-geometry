@@ -23,7 +23,7 @@ theorem halfSpaceOneLift_coord_S34 (p : EuclideanHalfSpace 1) :
   rw [heq]
   exact halfSpaceOneHomeomorph.symm_apply_apply p
 
-theorem isPreconnected_cuspDomain_S34 : IsPreconnected cuspDomain := by
+theorem isPreconnected_cuspDomain : IsPreconnected cuspDomain := by
   have hS : IsPreconnected ((univ : Set DifferentialGeometry.Topology.Torus) ×ˢ Ico (0 : ℝ) 100) :=
     isPreconnected_univ.prod isPreconnected_Ico
   have hcont : ContinuousOn
@@ -43,7 +43,7 @@ theorem isPreconnected_cuspDomain_S34 : IsPreconnected cuspDomain := by
     change max q.2 0 < 100
     exact max_lt hq1 (by norm_num)
 
-theorem exists_pieceLift_S34 {C : CompactCarrier.{u}} (D : C.Components) (j : Fin D.count)
+theorem exists_pieceLift {C : CompactCarrier.{u}} (D : C.Components) (j : Fin D.count)
     (L : CuspHalfSpace → C.Carrier) (hL : ContMDiffOn halfCollarModel C.model ∞ L cuspDomain)
     (q₀ : CuspHalfSpace) (hq₀ : q₀ ∈ cuspDomain) (hq₀j : L q₀ ∈ D.piece j) :
     ∃ L' : CuspHalfSpace → (DifferentialGeometry.Topology.componentCarrier C D j).Carrier,
@@ -52,7 +52,7 @@ theorem exists_pieceLift_S34 {C : CompactCarrier.{u}} (D : C.Components) (j : Fi
   classical
   have hmem : ∀ p ∈ cuspDomain, L p ∈ D.piece j := by
     have hpre : IsPreconnected (L '' cuspDomain) :=
-      isPreconnected_cuspDomain_S34.image L hL.continuousOn
+      isPreconnected_cuspDomain.image L hL.continuousOn
     have hsub : L '' cuspDomain ⊆ (D.piece j : Set C.Carrier) :=
       IsPreconnected.subset_left_of_subset_union (D.piece j).isOpen (D.closed j).isOpen_compl
         disjoint_compl_right (by rw [union_compl_self]; exact subset_univ _)

@@ -54,7 +54,7 @@ local instance instMetricC_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem egp06_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem edge_graph_comparison {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -74,23 +74,23 @@ theorem egp06_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
         ∀ i ∈ P.edgeB.centres,
-          ∃ sgn c : CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
-            ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord_BAUGA i x| ≤ 8 * Δ →
-              cgpHeight_BAUGP P.toLocalPacketsOnB x ≤ 8 * Δ →
+          ∃ sgn c : BlockTag P.toLocalPacketsOnB P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
+            ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
+              edgeHeight P.toLocalPacketsOnB x ≤ 8 * Δ →
               ‖(ρ i)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
                   (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) x -
-                egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord_BAUGA i x)‖ <
+                edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
                     (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)) x w -
-                  fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c)
-                    (P.edgeB.coord_BAUGA i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w)‖ <
+                  fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c)
+                    (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by
-  have hC := egpGraphConst_pos_KC4
+  have hC := edgeGraphBound_pos
   have hθ0 : 0 < eg / (20 * egpGraphConst) := by positivity
   have hC1 : 1 ≤ egpGraphConst := by
-    have h1 := egp02ListBound_pos_KC4
+    have h1 := egp02ListBound_pos
     have h2 := one_le_egpProfileConst
     unfold egpGraphConst
     have h3 : 2 ≤ egp02ListBound + 2 := by linarith
@@ -99,7 +99,7 @@ theorem egp06_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have hθ1 : eg / (20 * egpGraphConst) < 1 := by
     rw [div_lt_one (by positivity)]
     linarith
-  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := egp04_row_RVZ_BAUGP hΔ hβ₂ hβ₂1 hθ0 hθ1
+  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := block_comparison hΔ hβ₂ hβ₂1 hθ0 hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁
       U₂ Ue₁ Ue₂ P hb
@@ -120,11 +120,11 @@ theorem egp06_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
       rw [one_mul] at this
       rwa [sq]
     linarith
-  obtain ⟨hv, hd⟩ := egp06_point_KC4_BAUGP P hΛ hΔ hLΛ hμ hτ he hT hσc1 hθ0
+  obtain ⟨hv, hd⟩ := edge_model_comparison P hΛ hΔ hLΛ hμ hτ he hT hσc1 hθ0
     hθ1.le hi aS aE aZ haE haS haZ hx hη ht
   have hfin : (egp02ListBound + 2) *
       (4 * (50 * (egpProfileConst + 1)) * (eg / (20 * egpGraphConst))) < eg := by
-    have hN := egp02ListBound_pos_KC4
+    have hN := egp02ListBound_pos
     have hP := one_le_egpProfileConst
     have hN2 : egp02ListBound + 2 ≠ 0 := by linarith
     have hP1 : egpProfileConst + 1 ≠ 0 := by linarith
@@ -138,7 +138,7 @@ theorem egp06_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   exact ⟨hv.trans_lt hfin, fun w hw => (hd w hw).trans_lt hfin⟩
 
 open Classical in
-theorem egp06_full_C14_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem edge_graph_model {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -158,30 +158,30 @@ theorem egp06_full_C14_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
         ∀ i ∈ P.edgeB.centres,
-          ∃ sgn c : CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
-            ContDiff ℝ ∞ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c) ∧
-            (∀ a, ‖fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c) a‖ ≤
+          ∃ sgn c : BlockTag P.toLocalPacketsOnB P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
+            ContDiff ℝ ∞ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c) ∧
+            (∀ a, ‖fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c) a‖ ≤
                 egpGraphConst ∧
-              ‖fderiv ℝ (fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c)) a‖ ≤
+              ‖fderiv ℝ (fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c)) a‖ ≤
                 egpGraphConst) ∧
-            (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c) a
+            (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c) a
                 v‖) ∧
             (∀ a, blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
-              (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c a) =
-                egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c a) ∧
-            ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord_BAUGA i x| ≤ 8 * Δ →
-              cgpHeight_BAUGP P.toLocalPacketsOnB x ≤ 8 * Δ →
+              (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) =
+                edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) ∧
+            ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
+              edgeHeight P.toLocalPacketsOnB x ≤ 8 * Δ →
               ‖(ρ i)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
                   (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) x -
-                egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord_BAUGA i x)‖ <
+                edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
                     (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)) x w -
-                  fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c)
-                    (P.edgeB.coord_BAUGA i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w)‖ <
+                  fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c)
+                    (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h6⟩ := egp06_row_BAUGP hΔ hβ₂ hβ₂1 heg heg1
+  obtain ⟨Lc, η₀, hLc, hη₀, h6⟩ := edge_graph_comparison hΔ hβ₂ hβ₂1 heg heg1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁
       U₂ Ue₁ Ue₂ P hb
@@ -189,7 +189,7 @@ theorem egp06_full_C14_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   obtain ⟨sgn, c, hsgn, hEG⟩ := h6 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs
     he hT hTz hζ0 hζθ hζL hεr i hi
-  obtain ⟨hsm, -, hQ, hbd⟩ := egp06_model_BAUGP P hΛ hΔ hLΛ hμ hτ he hT hi sgn c
+  obtain ⟨hsm, -, hQ, hbd⟩ := edge_model_bounds P hΛ hΔ hLΛ hμ hτ he hT hi sgn c
     hsgn
   exact ⟨sgn, c, hsgn, hsm, hbd,
     fun a v => egpModelGraph_lower_bound_BAUGP P.toLocalPacketsOnB P.zero hi sgn c a v, hQ, hEG⟩

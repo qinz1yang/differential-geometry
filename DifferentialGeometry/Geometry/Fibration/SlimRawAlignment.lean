@@ -23,34 +23,34 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernels
 
-def realFinOneIso_SGP : ℝ ≃ₗᵢ[ℝ] E1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
+def realFinOneIso : ℝ ≃ₗᵢ[ℝ] E1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
 
-theorem realFinOneIso_SGP_apply (t : ℝ) : realFinOneIso_SGP t = t • realFinOneIso_SGP 1 := by
+theorem realFinOneIso_SGP_apply (t : ℝ) : realFinOneIso t = t • realFinOneIso 1 := by
   rw [← map_smul, smul_eq_mul, mul_one]
 
-def realProdIso_SGP (Z : Type*) [MetricSpace Z] : WithLp 2 (ℝ × Z) ≃ᵢ WithLp 2 (E1 × Z) :=
-  realFinOneIso_SGP.toIsometryEquiv.withLpProdCongr 2 (IsometryEquiv.refl Z)
+def realProdIso (Z : Type*) [MetricSpace Z] : WithLp 2 (ℝ × Z) ≃ᵢ WithLp 2 (E1 × Z) :=
+  realFinOneIso.toIsometryEquiv.withLpProdCongr 2 (IsometryEquiv.refl Z)
 
 theorem realProdIso_SGP_fst {Z : Type*} [MetricSpace Z] (w : WithLp 2 (ℝ × Z)) :
-    (realProdIso_SGP Z w).fst = realFinOneIso_SGP w.fst :=
+    (realProdIso Z w).fst = realFinOneIso w.fst :=
   rfl
 
 theorem realProdIso_SGP_zero {Z : Type*} [MetricSpace Z] (z : Z) :
-    realProdIso_SGP Z (WithLp.toLp 2 ((0 : ℝ), z)) = WithLp.toLp 2 ((0 : E1), z) := by
-  change WithLp.toLp 2 (realFinOneIso_SGP 0, z) = WithLp.toLp 2 ((0 : E1), z)
+    realProdIso Z (WithLp.toLp 2 ((0 : ℝ), z)) = WithLp.toLp 2 ((0 : E1), z) := by
+  change WithLp.toLp 2 (realFinOneIso 0, z) = WithLp.toLp 2 ((0 : E1), z)
   rw [map_zero]
 
-theorem exists_kleinerLott_of_metric_eq_SGP {X Y : Type*} {m₁ m₂ : MetricSpace X} [MetricSpace Y]
+theorem exists_kleinerLott_of_metric_eq {X Y : Type*} {m₁ m₂ : MetricSpace X} [MetricSpace Y]
     (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m₁ _ p q δ) :
     ∃ f' : @KleinerLottApprox X Y m₂ _ p q δ,
       @KleinerLottApprox.toFun X Y m₂ _ p q δ f' = @KleinerLottApprox.toFun X Y m₁ _ p q δ f := by
   subst h
   exact ⟨f, rfl⟩
 
-theorem coisometry_fin_one_SGP (Λ : E1 →L[ℝ] E1)
+theorem coisometry_fin_one (Λ : E1 →L[ℝ] E1)
     (hΛ : Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ E1) :
-    ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ t : ℝ, Λ (realFinOneIso_SGP t) = realFinOneIso_SGP (a * t) := by
-  set e := realFinOneIso_SGP with he
+    ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ t : ℝ, Λ (realFinOneIso t) = realFinOneIso (a * t) := by
+  set e := realFinOneIso with he
   set a : ℝ := e.symm (Λ (e 1)) with ha
   have hΛa : Λ (e 1) = e a := by rw [ha, LinearIsometryEquiv.apply_symm_apply]
   have hlin : ∀ t : ℝ, Λ (e t) = e (a * t) := by
@@ -73,7 +73,7 @@ theorem coisometry_fin_one_SGP (Λ : E1 →L[ℝ] E1)
   · left; linarith
   · right; linarith
 
-theorem sgp02_parameters_SGP {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E)
+theorem kleinerLott_reference_parameters {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E)
     (hH : H = 30 * (1000000 * Δ)) (hτ : τ = min (E / 100) (1 / (2 * (H + 1)))) :
     0 < τ ∧ τ < 1 ∧ 0 < H + 1 ∧ 20 * ((1 : ℕ) : ℝ) * τ ≤ H + 1 ∧ 2 * (H + 1) ≤ τ⁻¹ ∧
       2 * (1 + 24 * ((1 : ℕ) : ℝ)) * τ < E ∧ H < τ⁻¹ := by
@@ -93,7 +93,7 @@ theorem sgp02_parameters_SGP {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E)
   · push_cast
     linarith
 
-theorem kl_reference_tests_SGP {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
+theorem kl_reference_tests {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
     {β δ L : ℝ} (hL : 1 ≤ L) (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β)
     (hβ : β ≤ min (1 / (1000 * L)) (δ / 100)) :
     100 * L ≤ β⁻¹ ∧
@@ -110,7 +110,7 @@ theorem kl_reference_tests_SGP {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p 
     rw [le_div_iff₀ (by positivity)] at hb1
     linarith
   have hball : ∀ x ∈ ball p (100 * L), x ∈ ball p β⁻¹ := fun x hx =>
-    ball_subset_ball (by linarith) hx
+    _root_.Metric.ball_subset_ball (by linarith) hx
   refine ⟨by linarith, fun x hx x' hx' => (f.distortion x (hball x hx) x' (hball x' hx')).trans
     (by linarith), fun y hy => ?_⟩
   have hβ1 : β ≤ 1 / 1000 := by
@@ -198,9 +198,9 @@ theorem sgpSlimList_bounds (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs
       dist i j < 2 * (1000000 * Δ) * ρ i := by
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨hjc, x, hx1, hx2⟩ := hj
-  obtain ⟨h1, -, -, -⟩ := fc18_slim_row L hΔ hjc
+  obtain ⟨h1, -, -, -⟩ := slim_row L hΔ hjc
   have hxj : x ∈ closedBall j (95 / 100 * (1000000 * Δ) * ρ j) := by
-    refine closedBall_subset_closedBall ?_ (h1 hx1)
+    refine _root_.Metric.closedBall_subset_closedBall ?_ (h1 hx1)
     have := hρ j
     nlinarith
   obtain ⟨hs1, hs2, hd⟩ := slim_comparison_list_bounds L.lipschitz_scale (hρ i) (hρ j)
@@ -218,7 +218,7 @@ theorem sgp02_reference_tests (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {�
         ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (sgpSplitMap (S.centre i hi) x) < δ := by
   let _ := (S.centre i hi).instZ
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests_SGP X (S.centre i hi).Z
+  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X (S.centre i hi).Z
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i (S.centre i hi).z (β 1) δ (1000000 * Δ)
     (by linarith) (S.centre i hi).split hβ
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
@@ -235,7 +235,7 @@ end Actual
 
 section Row
 
-theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
+theorem slim_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -251,7 +251,7 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hΔ0 : 0 < Δ := by linarith
   set H : ℝ := 30 * (1000000 * Δ) with hH
   set τ : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτ
-  obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := sgp02_parameters_SGP hΔ hE hH hτ
+  obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := kleinerLott_reference_parameters hΔ hE hH hτ
   have hkn : (1 : ℕ) ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; norm_num
   obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ0 hτ1 hβ₂ hβ₂1
@@ -305,14 +305,14 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   let _ := Sj.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso_SGP Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Sj.Z)) (WithLp 2 (E1 × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), Sj.z)) (β 1) Sj.split
-    (realProdIso_SGP Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
+    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq φ₀
+  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcpt :
       @CompactSpace X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace mX _ _
@@ -324,7 +324,7 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   obtain ⟨Λ₁, hΛ₁, hal⟩ := @hprop X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ hsig hcomp gR hmR i
     (fun y hy => hsecR y hy) hrank Sj.Z Si.Z _ _ Sj.z Si.z j (β 1) (β 1) c hc hcmin hcmax hdR hβη
     hβσ φ ψ
-  obtain ⟨a, ha1, hlin⟩ := coisometry_fin_one_SGP Λ₁ hΛ₁
+  obtain ⟨a, ha1, hlin⟩ := coisometry_fin_one Λ₁ hΛ₁
   refine ⟨a, ha1, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
@@ -357,12 +357,12 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     linarith [(abs_le.mp hdist).2]
   have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := hxR.trans hHτ
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
-      ψ x).fst = realFinOneIso_SGP (sgpRaw Q.slim i x) := by
+      ψ x).fst = realFinOneIso (sgpRaw Q.slim i x) := by
     rw [sgpRaw_of_mem Q.slim hi]
     rfl
   have hφx : ∀ y, (@KleinerLottApprox.toFun X _
       ((mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc)) _ j _ (β 1) φ y).fst =
-        realFinOneIso_SGP (sgpRaw Q.slim j y) := by
+        realFinOneIso (sgpRaw Q.slim j y) := by
     intro y
     rw [hφ, sgpRaw_of_mem Q.slim hjc]
     rfl
@@ -372,9 +372,9 @@ theorem sgp02_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     exact hui
   have hmain := hal x hxτ hnorm
   rw [hψx, hφx, hφx, hlin] at hmain
-  have hrw : c • realFinOneIso_SGP (sgpRaw Q.slim j x) -
-      realFinOneIso_SGP (a * sgpRaw Q.slim i x) - c • realFinOneIso_SGP (sgpRaw Q.slim j i) =
-      realFinOneIso_SGP (c * sgpRaw Q.slim j x - a * sgpRaw Q.slim i x -
+  have hrw : c • realFinOneIso (sgpRaw Q.slim j x) -
+      realFinOneIso (a * sgpRaw Q.slim i x) - c • realFinOneIso (sgpRaw Q.slim j i) =
+      realFinOneIso (c * sgpRaw Q.slim j x - a * sgpRaw Q.slim i x -
         c * sgpRaw Q.slim j i) := by
     rw [map_sub, map_sub, ← map_smul, ← map_smul, smul_eq_mul, smul_eq_mul]
   rw [hrw, LinearIsometryEquiv.norm_map, Real.norm_eq_abs] at hmain

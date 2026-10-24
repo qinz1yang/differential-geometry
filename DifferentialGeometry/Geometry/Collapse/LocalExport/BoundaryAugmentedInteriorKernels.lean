@@ -27,7 +27,7 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-theorem contMDiff_blockSlot_BAUGA {R ζ : M → ℝ} {η : M → V} {U : Set M} (hU : IsOpen U)
+theorem contMDiff_blockSlot {R ζ : M → ℝ} {η : M → V} {U : Set M} (hU : IsOpen U)
     (hη : ContMDiffOn I 𝓘(ℝ, V) ∞ η U) (hζ : ContMDiff I 𝓘(ℝ) ∞ ζ)
     (hR : ContMDiff I 𝓘(ℝ) ∞ R) (hsupp : tsupport ζ ⊆ U) :
     ContMDiff I 𝓘(ℝ, WithLp 2 (V × ℝ)) ∞
@@ -44,7 +44,7 @@ theorem contMDiff_blockSlot_BAUGA {R ζ : M → ℝ} {η : M → V} {U : Set M} 
   exact ((WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm :
     (V × ℝ) →L[ℝ] WithLp 2 (V × ℝ)).contMDiff.comp (hvec.prodMk_space hmark)
 
-theorem tsupport_blockSlot_subset_BAUGA (R ζ : M → ℝ) (η : M → V) :
+theorem tsupport_blockSlot_subset (R ζ : M → ℝ) (η : M → V) :
     tsupport (fun p => WithLp.toLp 2 ((R p * ζ p) • η p, R p * ζ p)) ⊆ tsupport ζ := by
   refine closure_mono fun p hp => ?_
   rw [mem_support] at hp ⊢
@@ -64,7 +64,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
 open Classical in
-def CircleFamilyOn.coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
+def CircleFamilyOn.coord {β : ℕ → ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) (j : X) : X → ℝ² :=
   if hj : j ∈ C.centres then
     (let c := C.chart j hj
@@ -73,31 +73,31 @@ def CircleFamilyOn.coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
   else 0
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-theorem CircleFamilyOn.contMDiffOn_coord_BAUGA {β : ℕ → ℝ} {U₁ U₂ : Set X}
+theorem CircleFamilyOn.contMDiffOn_coord {β : ℕ → ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.coord_BAUGA j) (ball j (200 * ρ j)) := by
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.coord j) (ball j (200 * ρ j)) := by
   have hc := C.chart_center j hj
   have hrj := hρ j
-  unfold CircleFamilyOn.coord_BAUGA
+  unfold Collapse.CircleFamilyOn.coord
   rw [dite_eq_left hj]
   let c := C.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   have hc' : c.center = j := hc
   change ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ c.coord (@ball X mX.toPseudoMetricSpace j (200 * ρ j))
   refine c.contMDiffOn_coord.mono fun x hx => ?_
-  have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j x 200 hrj hx
+  have hd := @inv_mul_dist_lt_of_mem_ball X mX ρ j x 200 hrj hx
   change (ρ j)⁻¹ * @dist X mX.toDist x c.center < 200
   rw [hc']
   exact hd
 
-theorem SlimCentreOn.contMDiffOn_coord_BAUGA {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
+theorem SlimCentreOn.contMDiffOn_coord {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.coord_BCG2 (ball j (10 ^ 6 * Δ * ρ j)) := by
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.coord (ball j (10 ^ 6 * Δ * ρ j)) := by
   have hr := hρ j
   have hsub : ball j (10 ^ 6 * Δ * ρ j) ⊆
       {x | (ρ j)⁻¹ * dist x j ≤ 10 ^ 6 * Δ} := fun x hx =>
-    (inv_mul_dist_lt_of_mem_ball_LC87 hr hx).le
-  unfold SlimCentreOn.coord_BCG2
+    (inv_mul_dist_lt_of_mem_ball hr hx).le
+  unfold Collapse.SlimCentreOn.coord
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -114,13 +114,13 @@ end Coordinates
 
 section Transport
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA
+theorem contMDiff_extend_zero_of_tsupport_subset_transportBall
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {f : W.pieceInterior ⊤ → V}
     {j : W.pieceInterior ⊤} {r R R' : ℝ} (hr : 0 < r) (hrR : r < R) (hrR' : r ≤ R') :
@@ -153,7 +153,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA
       _ = ENNReal.ofReal (dist j x) := edist_dist j x
       _ = ENNReal.ofReal (dist x j) := congrArg ENNReal.ofReal (dist_comm j x)
       _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hxr.le
-  exact Manifold.contMDiff_extend_zero_pieceInterior_BAUGA W hKc.isCompact
+  exact Manifold.contMDiff_extend_zero_pieceInterior W hKc.isCompact
     (W.pieceInterior ⊤).isOpen hKsub subset_rfl hsupp' hf.contMDiffOn
 
 end Transport

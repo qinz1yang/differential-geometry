@@ -14,8 +14,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem not_sectionalBoundedBelowAt_of_defect_S21 (g : SmoothRiemannianMetric ThreeModel M)
-    (p : M) (hdef : sSup (defectSet_O5 g p) < 1 / 4) :
+theorem not_sectionalBoundedBelowAt_of_defect (g : SmoothRiemannianMetric ThreeModel M)
+    (p : M) (hdef : sSup (defectSet g p) < 1 / 4) :
     ¬ SectionalBoundedBelowAt g p (-(1 / 25 : ℝ)) := by
   intro hsec
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
@@ -27,19 +27,19 @@ theorem not_sectionalBoundedBelowAt_of_defect_S21 (g : SmoothRiemannianMetric Th
     exact exists_ne 0
   have hpos : 0 < g.inner p V V := g.pos p V hV
   have h1 := hric V
-  have h2 := defect_quad_le_O5 g p V
+  have h2 := defect_quad_le g p V
   have h3 := (abs_le.mp h2).2
   rw [hdim] at h1
   norm_num at h1
-  have hd0 : 0 ≤ sSup (defectSet_O5 g p) := by
+  have hd0 : 0 ≤ sSup (defectSet g p) := by
     exact Real.sSup_nonneg (by rintro _ ⟨v, w, -, -, rfl⟩; exact abs_nonneg _)
-  nlinarith [mul_pos hpos (by linarith : (0:ℝ) < 1/4 - sSup (defectSet_O5 g p))]
+  nlinarith [mul_pos hpos (by linarith : (0:ℝ) < 1/4 - sSup (defectSet g p))]
 
 omit [SigmaCompactSpace M] in
-theorem curvatureRadius_le_five_of_defect_S21 (g : SmoothRiemannianMetric ThreeModel M)
-    (p : M) (hdef : sSup (defectSet_O5 g p) < 1 / 4) :
+theorem curvatureRadius_le_five_of_defect (g : SmoothRiemannianMetric ThreeModel M)
+    (p : M) (hdef : sSup (defectSet g p) < 1 / 4) :
     curvatureRadius g p ≤ ENNReal.ofReal 5 := by
-  have hn := not_sectionalBoundedBelowAt_of_defect_S21 g p hdef
+  have hn := not_sectionalBoundedBelowAt_of_defect g p hdef
   unfold curvatureRadius
   refine iSup_le fun r => iSup_le fun hr => iSup_le fun hball => ?_
   by_contra hlt

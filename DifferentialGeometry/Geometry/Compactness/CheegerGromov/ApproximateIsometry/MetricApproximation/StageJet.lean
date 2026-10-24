@@ -303,7 +303,7 @@ theorem HasStageJetConvergence.preapprox_tail
   have hK'c : IsCompact K' := by
     simpa only [K', NetLimitData.hatSourceBall, Yk, Lphi] using
       Lphi.hatSourceCompact inp.decay P S k
-  have hKK' : K ⊆ K' := Metric.closedBall_subset_closedBall hRS.le
+  have hKK' : K ⊆ K' := _root_.Metric.closedBall_subset_closedBall hRS.le
   have hK'W : K' ⊆ W := Metric.closedBall_subset_ball hST
   apply preapprox_pair Yk.metric Yl.metric F heps heps1 hWopen hK'c
     hKK' hK'W hlocW hinjW

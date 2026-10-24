@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniversalCanonicalContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniversalSpatialCanonicalContinuation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

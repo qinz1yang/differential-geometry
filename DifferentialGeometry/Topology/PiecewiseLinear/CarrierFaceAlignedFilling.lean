@@ -44,11 +44,11 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem Section34SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
+theorem SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp As Bs S T D F J₀ J₁ : Set M}
-    (hfill : Section34SolidBandFilling Cc Cp As Bs T D F)
+    (hfill : SolidBandFilling Cc Cp As Bs T D F)
     (hS : IsTopologicalSolidTorus S) (hTS : T ⊆ S)
     (hJ₀ : IsPolyhedralSphere (n := 3) 1 J₀)
     (hJ₁ : IsPolyhedralSphere (n := 3) 1 J₁)
@@ -56,7 +56,7 @@ theorem Section34SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
     (hcarry₀ : CarriesFundamentalGroupOnto J₀ S)
     (hcarry₁ : CarriesFundamentalGroupOnto J₁ S)
     (hF : IsAnnulusOn F J₀ J₁) (hD : IsClosed D) (hDF : D ∩ F = J₀ ∪ J₁) :
-    Section34FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
+    FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
   classical
   let _ : DecidableEq (ℝ × ℝ) := Classical.decEq _
   obtain ⟨P, u, R, g, hP, hu, hCc, hRfin, hR, hRP, hsolid, hg, hends,
@@ -98,7 +98,7 @@ theorem Section34SolidBandFilling.toFaceAlignedBandFilling_of_carrying_rims
   have hgfront := hg'.frontier_eq_image_side B R hB hR (by simp)
   rw [hBd] at hgfront
   rw [hBspace] at hg' hends'
-  have halign : Section34AlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
+  have halign : AlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
     refine ⟨P, u, R, g', fun k => (a k : ℝ × ℝ), hP, hu, hCc, hRfin, hR, hRP,
       hsolid, hg', hends', hgfront, hfront, hT, hfirst, hsecond, hcontact, hposition,
       fun k => hBd ▸ (a k).2, ?_, hfiber 0, hfiber 1⟩

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateCgFinalP6HF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
+theorem ObservedHistory.backward_scalar_le_of_slice_dichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
@@ -120,16 +121,13 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
   intro x₁ hx₁ x₂ _ v hvt hv tr₁ tr₂ hA1 hD
   have hA1' := hA1.trans (mul_le_mul_of_nonneg_right (le_max_left A 1) (hR n).le)
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (K n).toHistory v) with hopen | hevent
-  ·
-    obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L (AB := 2 * Dd * Real.sqrt (max A 1) + 1)
+  · obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
+    have h := scalar_le_of_rebase_capWindow_dichotomy (AB := 2 * Dd * Real.sqrt (max A 1) + 1)
       (r := 2 * Dd * Lc * Real.sqrt (2 * (max A 1)) + 1) _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith only [hA']) (by linarith only [hA']) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  ·
-    by_cases hlF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-    ·
-      have hva : (K n).toHistory.time (Fin.last (K n).eventCount) = v := by
+  · by_cases hlF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
+    · have hva : (K n).toHistory.time (Fin.last (K n).eventCount) = v := by
         have h := hevent
         rw [hlF] at h
         exact h
@@ -157,15 +155,15 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
           (tr₂.point ((K n).toHistory.activeStage v) le_rfl ((K n).toHistory.activeStage_mono hvt))
       have hxS : HEq (tr₂.point ((K n).toHistory.activeStage v) le_rfl
           ((K n).toHistory.activeStage_mono hvt)) xS := (cast_heq _ _).symm
-      have hzA := ((K n).scalar_stage_eq_last_P6HF hfn hlF v _ zS hzS).symm.trans_le hA1'
-      have hzx := ((K n).edist_stage_eq_last_P6HF hfn hlF v _ _ zS xS hzS hxS).symm.trans_lt hD
+      have hzA := ((K n).scalar_stage_eq_last hfn hlF v _ zS hzS).symm.trans_le hA1'
+      have hzx := ((K n).edist_stage_eq_last hfn hlF v _ _ zS xS hzS hxS).symm.trans_lt hD
       have he : 0 < -σ' / (2 * R n) := div_pos (by linarith only [hσ']) (by positivity)
-      have key := scalar_le_of_right_shift_P6L2 (((K n).finalSlab hfn).restrictIncoming le_rfl hfn
+      have key := scalar_le_of_right_shift (((K n).finalSlab hfn).restrictIncoming le_rfl hfn
         le_rfl) (v := v) (Rn := R n)
         (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
         (C₁ := (max A 1 + 1) * (QB₂ + 2 * Cup + 1)) (e := -σ' / (2 * R n)) hvIco hRn1 le_rfl hDd
         le_rfl he zS ?_ xS hzA hzx
-      · exact ((K n).scalar_stage_eq_last_P6HF hfn hlF v _ xS hxS).trans_le
+      · exact ((K n).scalar_stage_eq_last hfn hlF v _ xS hxS).trans_le
           (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
       intro τ hvτ hτe hτb hzτ x hx
       have hvσ : (v : ℝ) = σ n + σ' / R n := hv
@@ -185,25 +183,25 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
         ((K n).toHistory.activeStage_mono hτIσ)
       have hz' : HEq (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl
           ((K n).toHistory.activeStage_mono hτIσ)) zS :=
-        (point_heq_of_eq_P6M2 tr₁ (hτact.trans hlF.symm) _ _ le_rfl _).trans hzS
+        (point_heq_of_eq tr₁ (hτact.trans hlF.symm) _ _ le_rfl _).trans hzS
       let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
         cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
       have hxm : HEq xm x := cast_heq _ _
-      have hzτm := ((K n).scalar_stage_eq_last_P6HF hfn hτact τ _ zS hz').trans_le hzτ
+      have hzτm := ((K n).scalar_stage_eq_last hfn hτact τ _ zS hz').trans_le hzτ
       have hxτm :=
-        ((K n).edist_stage_eq_last_P6HF hfn hτact τ _ _ zS x hz' hxm).trans_lt hx
+        ((K n).edist_stage_eq_last hfn hτact τ _ _ zS x hz' hxm).trans_lt hx
       have hopenτ : (K n).toHistory.time ((K n).toHistory.activeStage τI) < τI := by
         rw [hτact, hva]
         exact hvτ
       obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ
         (show σ n + σ' / R n ≤ τ by linarith only [hvσ, hvτ]) hτσ2
         hopenτ tr₁' hzτm
-      have h := scalar_le_of_rebase_capWindow_dichotomy_P6L
+      have h := scalar_le_of_rebase_capWindow_dichotomy
         (AB := 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) + 1)
         (r := 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) + 1)
         _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
         (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
-      exact ((K n).scalar_stage_eq_last_P6HF hfn hτact τ xm x hxm).symm.trans_le h
+      exact ((K n).scalar_stage_eq_last hfn hτact τ xm x hxm).symm.trans_le h
     obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hlF
     have hva : (K n).toHistory.time i.castSucc = v := by rw [hi]; exact hevent
     have hvb : (v : ℝ) < (K n).toHistory.time i.succ := by
@@ -230,16 +228,16 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
     have hxS : HEq (tr₂.point ((K n).toHistory.activeStage v) le_rfl ((K
       n).toHistory.activeStage_mono hvt)) xS :=
       (cast_heq _ _).symm
-    have hzA := (scalar_stage_eq_P6L2 i hi.symm v _ zS hzS).symm.trans_le hA1'
-    have hzx := (edist_stage_eq_P6L2 i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
+    have hzA := (scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
+    have hzx := (edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n
     have he : 0 < -σ' / (2 * R n) := div_pos (by linarith only [hσ']) (by positivity)
-    have key := scalar_le_of_right_shift_P6L2 ((K n).toHistory.event i).incoming (v := v) (Rn := R
+    have key := scalar_le_of_right_shift ((K n).toHistory.event i).incoming (v := v) (Rn := R
       n)
       (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
       (C₁ := (max A 1 + 1) * (QB₂ + 2 * Cup + 1)) (e := -σ' / (2 * R n)) hvIco hRn1 le_rfl hDd
       le_rfl he zS ?_ xS hzA hzx
-    · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
+    · exact (scalar_stage_eq i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
@@ -262,26 +260,26 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       n).toHistory.activeStage_mono hτIσ)
     have hz' : HEq (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl ((K
       n).toHistory.activeStage_mono hτIσ))
-        zS := (point_heq_of_eq_P6M2 tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
+        zS := (point_heq_of_eq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
     let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
       cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
     have hxm : HEq xm x := cast_heq _ _
-    have hzτm := (scalar_stage_eq_P6L2 i hτact τ _ zS hz').trans_le hzτ
-    have hxτm := (edist_stage_eq_P6L2 i hτact τ _ _ zS x hz' hxm).trans_lt hx
+    have hzτm := (scalar_stage_eq i hτact τ _ zS hz').trans_le hzτ
+    have hxτm := (edist_stage_eq i hτact τ _ _ zS x hz' hxm).trans_lt hx
     have hopenτ : (K n).toHistory.time ((K n).toHistory.activeStage τI) < τI := by
       rw [hτact, hva]
       exact hvτ
     obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ
       (show σ n + σ' / R n ≤ τ by linarith only [hvσ, hvτ]) hτσ2
       hopenτ tr₁' hzτm
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L
+    have h := scalar_le_of_rebase_capWindow_dichotomy
       (AB := 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) + 1)
       (r := 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) + 1)
       _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
       (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
-    exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
+    exact (scalar_stage_eq i hτact τ xm x hxm).symm.trans_le h
 
-theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_final_P6FC
+theorem ObservedHistory.cap_window_dichotomy_of_late_comparison_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -517,7 +515,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_final_P6FC
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC
+theorem ObservedHistory.backward_scalar_le_of_late_comparison_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -717,8 +715,8 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC
               hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
-  have hsl := ObservedHistory.hsliceRC_lateHI_of_slice_data_final_P6FC hεle hκ hphi hCg hη₃ hLc hfin
+    Topology.ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
+  have hsl := Topology.ObservedHistory.cap_window_dichotomy_of_late_comparison_data hεle hκ hphi hCg hη₃ hLc hfin
     hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R
     hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVG hUVGF
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by

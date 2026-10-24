@@ -8,7 +8,7 @@ noncomputable section
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 attribute [local instance] secondCountableTopology_sphereCarrier
 
@@ -24,7 +24,7 @@ section Generic
 variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡 3) ∞ X] [T2Space X]
   {W : CompactCarrier.{0}} {A : Set X}
 
-def oneCoreZero_FXR (Q : SelectedSmoothCore74.{0, 0} A) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+def oneCoreZero (Q : SelectedSmoothCore74.{0, 0} A) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) (F : X → ℝ) (hFs : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ F)
     (hFr : ∀ x, F x = 0 → mfderiv (𝓡 3) 𝓘(ℝ, ℝ) F x ≠ 0) (hle : {x | F x ≤ 0} = A)
     (hfr : {x | F x = 0} = frontier A) : ZeroDomains W :=
@@ -34,29 +34,29 @@ def oneCoreZero_FXR (Q : SelectedSmoothCore74.{0, 0} A) (e : X ≃ₘ⟮𝓡 3, 
     (fun _ => isOpen_univ) (fun _ => hFs) (fun _ => hFr) (fun _ => hle) (fun _ => hfr)
     (fun _ _ _ => trivial)
 
-theorem oneCoreZero_count_FXR (Q : SelectedSmoothCore74.{0, 0} A)
+theorem oneCoreZero_count (Q : SelectedSmoothCore74.{0, 0} A)
     (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) (F : X → ℝ)
     (hFs : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ F) (hFr : ∀ x, F x = 0 → mfderiv (𝓡 3) 𝓘(ℝ, ℝ) F x ≠ 0)
     (hle : {x | F x ≤ 0} = A) (hfr : {x | F x = 0} = frontier A) :
-    (oneCoreZero_FXR Q e hW F hFs hFr hle hfr).count = 1 :=
+    (oneCoreZero Q e hW F hFs hFr hle hfr).count = 1 :=
   rfl
 
-theorem oneCoreZero_model_FXR (Q : SelectedSmoothCore74.{0, 0} A)
+theorem oneCoreZero_model (Q : SelectedSmoothCore74.{0, 0} A)
     (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) (F : X → ℝ)
     (hFs : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ F) (hFr : ∀ x, F x = 0 → mfderiv (𝓡 3) 𝓘(ℝ, ℝ) F x ≠ 0)
     (hle : {x | F x ≤ 0} = A) (hfr : {x | F x = 0} = frontier A)
-    (j : Fin (oneCoreZero_FXR Q e hW F hFs hFr hle hfr).count) :
-    (oneCoreZero_FXR Q e hW F hFs hFr hle hfr).model j =
+    (j : Fin (oneCoreZero Q e hW F hFs hFr hle hfr).count) :
+    (oneCoreZero Q e hW F hFs hFr hle hfr).model j =
       Q.model (Diffeomorph.refl (𝓡 3) X ∞) e :=
   rfl
 
-theorem zeroLink_oneCore_FXR (Q : SelectedSmoothCore74.{0, 0} A)
+theorem zeroLink_oneCore (Q : SelectedSmoothCore74.{0, 0} A)
     (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) (F : X → ℝ)
     (hFs : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ F) (hFr : ∀ x, F x = 0 → mfderiv (𝓡 3) 𝓘(ℝ, ℝ) F x ≠ 0)
     (hle : {x | F x ≤ 0} = A) (hfr : {x | F x = 0} = frontier A) :
-    ZeroLink_LND74 e.toEquiv (oneCoreZero_FXR Q e hW F hFs hFr hle hfr) (fun _ : Unit => A)
+    ZeroLink e.toEquiv (oneCoreZero Q e hW F hFs hFr hle hfr) (fun _ : Unit => A)
       (fun _ => interior A) (fun _ => A) (fun _ => F) := by
-  refine zeroLink_of_exits74 e.toEquiv (oneCoreZero_FXR Q e hW F hFs hFr hle hfr)
+  refine zeroLink_of_exits74 e.toEquiv (oneCoreZero Q e hW F hFs hFr hle hfr)
     (fun _ : Unit => A) (fun _ => interior A) (fun _ => A) (fun _ => F) (idx74 Unit)
     (fun _ => F) (fun _ => univ) ?_ ?_ ?_ ?_ (fun _ _ => rfl) (fun _ => rfl)
     (fun _ => isOpen_univ) (fun _ => subset_univ _) (fun _ _ _ => rfl)
@@ -66,8 +66,8 @@ theorem zeroLink_oneCore_FXR (Q : SelectedSmoothCore74.{0, 0} A)
       (fun _ => isOpen_univ) (fun _ => hFs) (fun _ => hFr) (fun _ => hle) (fun _ => hfr)
       (fun _ _ _ => trivial) i
   · intro i
-    refine (oneCoreZero_FXR Q e hW F hFs hFr hle hfr).boundary_eq i |>.trans ?_
-    exact (preimage_symm_R74 e F {0}).trans (congrArg (fun B => e '' B) hfr)
+    refine (oneCoreZero Q e hW F hFs hFr hle hfr).boundary_eq i |>.trans ?_
+    exact (preimage_symm e F {0}).trans (congrArg (fun B => e '' B) hfr)
   · exact fun i => (e.toHomeomorph.image_interior A).subset
   · exact fun i => subset_rfl
 
@@ -75,26 +75,26 @@ end Generic
 
 section Ball
 
-theorem sphereOuter_zeroLink_FXR :
-    ZeroLink_LND74 sphereId74.toEquiv
-      (oneCoreZero_FXR (W := sphereW) sphereOuterCore74 sphereId74
+theorem sphereOuter_zeroLink :
+    ZeroLink sphereId74.toEquiv
+      (oneCoreZero (W := sphereW) sphereOuterCore74 sphereId74
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
         (sphereZeroPiece_range 1).symm sphereOuter_frontier74)
       (fun _ : Unit => range (cycleBallPiece true).map)
       (fun _ => interior (range (cycleBallPiece true).map))
       (fun _ => range (cycleBallPiece true).map) (fun _ => sphereZeroRatio 1) :=
-  zeroLink_oneCore_FXR (W := sphereW) sphereOuterCore74 sphereId74
+  zeroLink_oneCore (W := sphereW) sphereOuterCore74 sphereId74
     (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
     (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
     (sphereZeroPiece_range 1).symm sphereOuter_frontier74
 
-theorem sphereOuter_model_FXR (j : Fin (oneCoreZero_FXR (W := sphereW) sphereOuterCore74 sphereId74
+theorem sphereOuter_model (j : Fin (oneCoreZero (W := sphereW) sphereOuterCore74 sphereId74
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
         (sphereZeroPiece_range 1).symm sphereOuter_frontier74).count) :
     ¬ sphereOuterCore74.IsClosed ∧
-      (oneCoreZero_FXR (W := sphereW) sphereOuterCore74 sphereId74
+      (oneCoreZero (W := sphereW) sphereOuterCore74 sphereId74
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
         (sphereZeroPiece_range 1).symm sphereOuter_frontier74).model j =
@@ -105,19 +105,19 @@ end Ball
 
 section SolidTorus
 
-def solidTorusSolid74_FXR : SolidParam74.{0, 0} solidTorusSet.{0} where
+def solidTorusSolid74 : SolidParam74.{0, 0} solidTorusSet.{0} where
   Piece := solidTorusSet.{0}
   param := Subtype.val
   embedding := solidTorusAtlas.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe
 
-def solidTorusCore74_FXR : SelectedSmoothCore74.{0, 0} solidTorusSet.{0} :=
-  .solidTorus solidTorusSolid74_FXR
+def solidTorusCore74 : SelectedSmoothCore74.{0, 0} solidTorusSet.{0} :=
+  .solidTorus solidTorusSolid74
     (Diffeomorph.refl solidTorusCarrier.{0}.model solidTorusCarrier.{0}.Carrier ∞)
 
-theorem solidTorus_frontier_FXR :
+theorem solidTorus_frontier :
     {x : SphereCarrier.{0} | cliffordHeight x = 0} = frontier solidTorusSet.{0} := by
-  rw [← solidTorusSolid74_FXR.boundary_eq]
+  rw [← solidTorusSolid74.boundary_eq]
   ext x
   constructor
   · intro hx
@@ -125,24 +125,24 @@ theorem solidTorus_frontier_FXR :
   · rintro ⟨p, hp, rfl⟩
     exact (solidTorus_isBoundaryPoint_iff p).mp hp
 
-theorem solidTorus_zeroLink_FXR :
-    ZeroLink_LND74 sphereId74.toEquiv
-      (oneCoreZero_FXR (W := sphereW) solidTorusCore74_FXR sphereId74
+theorem solidTorus_zeroLink :
+    ZeroLink sphereId74.toEquiv
+      (oneCoreZero (W := sphereW) solidTorusCore74 sphereId74
         (closedCarrier_boundary_eq_empty _) cliffordHeight contMDiff_cliffordHeight
-        cliffordHeight_regular rfl solidTorus_frontier_FXR)
+        cliffordHeight_regular rfl solidTorus_frontier)
       (fun _ : Unit => solidTorusSet.{0}) (fun _ => interior solidTorusSet.{0})
       (fun _ => solidTorusSet.{0}) (fun _ => cliffordHeight) :=
-  zeroLink_oneCore_FXR (W := sphereW) solidTorusCore74_FXR sphereId74
+  zeroLink_oneCore (W := sphereW) solidTorusCore74 sphereId74
     (closedCarrier_boundary_eq_empty _) cliffordHeight contMDiff_cliffordHeight
-    cliffordHeight_regular rfl solidTorus_frontier_FXR
+    cliffordHeight_regular rfl solidTorus_frontier
 
-theorem solidTorus_model_FXR (j : Fin (oneCoreZero_FXR (W := sphereW) solidTorusCore74_FXR
+theorem solidTorus_model (j : Fin (oneCoreZero (W := sphereW) solidTorusCore74
         sphereId74 (closedCarrier_boundary_eq_empty _) cliffordHeight contMDiff_cliffordHeight
-        cliffordHeight_regular rfl solidTorus_frontier_FXR).count) :
-    ¬ solidTorusCore74_FXR.IsClosed ∧
-      (oneCoreZero_FXR (W := sphereW) solidTorusCore74_FXR sphereId74
+        cliffordHeight_regular rfl solidTorus_frontier).count) :
+    ¬ solidTorusCore74.IsClosed ∧
+      (oneCoreZero (W := sphereW) solidTorusCore74 sphereId74
         (closedCarrier_boundary_eq_empty _) cliffordHeight contMDiff_cliffordHeight
-        cliffordHeight_regular rfl solidTorus_frontier_FXR).model j =
+        cliffordHeight_regular rfl solidTorus_frontier).model j =
         .inl (.solidTorus (Diffeomorph.refl solidTorusCarrier.{0}.model
           solidTorusCarrier.{0}.Carrier ∞)) :=
   ⟨fun h => h, rfl⟩
@@ -160,23 +160,23 @@ private local instance mobiusBundleSet_compact_FXR : CompactSpace mobiusBundleSe
   isCompact_iff_compactSpace.mp
     (isClosed_le contMDiff_mobiusBundleFunction.continuous continuous_const).isCompact
 
-def mobiusSolid74_FXR : SolidParam74.{0, 0} mobiusBundleSet.{0} where
+def mobiusSolid74 : SolidParam74.{0, 0} mobiusBundleSet.{0} where
   Piece := mobiusBundleSet.{0}
   param := Subtype.val
   embedding := mobiusBundleAtlas.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe
 
-def mobiusCore74_FXR : SelectedSmoothCore74.{0, 0} mobiusBundleSet.{0} :=
-  .twistedIBundle mobiusSolid74_FXR
+def mobiusCore74 : SelectedSmoothCore74.{0, 0} mobiusBundleSet.{0} :=
+  .twistedIBundle mobiusSolid74
     (Diffeomorph.refl mobiusBundleCarrier.{0}.model mobiusBundleCarrier.{0}.Carrier ∞)
 
-def mobiusId74_FXR : mobiusLens.{0}.Carrier ≃ₘ⟮𝓡 3, (NoCuts.carrier mobiusLens.{0}).model⟯
+def mobiusId74 : mobiusLens.{0}.Carrier ≃ₘ⟮𝓡 3, (NoCuts.carrier mobiusLens.{0}).model⟯
     mobiusLens.{0}.Carrier :=
   Diffeomorph.refl (NoCuts.carrier mobiusLens.{0}).model mobiusLens.{0}.Carrier ∞
 
-theorem mobius_frontier_FXR :
+theorem mobius_frontier :
     {x : mobiusLens.{0}.Carrier | mobiusBundleFunction x = 0} = frontier mobiusBundleSet.{0} := by
-  rw [← mobiusSolid74_FXR.boundary_eq]
+  rw [← mobiusSolid74.boundary_eq]
   ext x
   constructor
   · intro hx
@@ -184,25 +184,25 @@ theorem mobius_frontier_FXR :
   · rintro ⟨p, hp, rfl⟩
     exact (mobiusBundleSet_isBoundaryPoint_iff p).mp hp
 
-theorem mobius_zeroLink_FXR :
-    ZeroLink_LND74 mobiusId74_FXR.toEquiv
-      (oneCoreZero_FXR (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74_FXR mobiusId74_FXR
+theorem mobius_zeroLink :
+    ZeroLink mobiusId74.toEquiv
+      (oneCoreZero (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74 mobiusId74
         (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
-        mobiusBundleFunction_regular rfl mobius_frontier_FXR)
+        mobiusBundleFunction_regular rfl mobius_frontier)
       (fun _ : Unit => mobiusBundleSet.{0}) (fun _ => interior mobiusBundleSet.{0})
       (fun _ => mobiusBundleSet.{0}) (fun _ => mobiusBundleFunction) :=
-  zeroLink_oneCore_FXR (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74_FXR mobiusId74_FXR
+  zeroLink_oneCore (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74 mobiusId74
     (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
-    mobiusBundleFunction_regular rfl mobius_frontier_FXR
+    mobiusBundleFunction_regular rfl mobius_frontier
 
-theorem mobius_model_FXR (j : Fin (oneCoreZero_FXR (W := NoCuts.carrier mobiusLens.{0})
-        mobiusCore74_FXR mobiusId74_FXR (closedCarrier_boundary_eq_empty _) mobiusBundleFunction
+theorem mobius_model (j : Fin (oneCoreZero (W := NoCuts.carrier mobiusLens.{0})
+        mobiusCore74 mobiusId74 (closedCarrier_boundary_eq_empty _) mobiusBundleFunction
         contMDiff_mobiusBundleFunction mobiusBundleFunction_regular rfl
-        mobius_frontier_FXR).count) :
-    ¬ mobiusCore74_FXR.IsClosed ∧
-      (oneCoreZero_FXR (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74_FXR mobiusId74_FXR
+        mobius_frontier).count) :
+    ¬ mobiusCore74.IsClosed ∧
+      (oneCoreZero (W := NoCuts.carrier mobiusLens.{0}) mobiusCore74 mobiusId74
         (closedCarrier_boundary_eq_empty _) mobiusBundleFunction contMDiff_mobiusBundleFunction
-        mobiusBundleFunction_regular rfl mobius_frontier_FXR).model j =
+        mobiusBundleFunction_regular rfl mobius_frontier).model j =
         .inl (.twistedIBundle (Diffeomorph.refl mobiusBundleCarrier.{0}.model
           mobiusBundleCarrier.{0}.Carrier ∞)) :=
   ⟨fun h => h, rfl⟩

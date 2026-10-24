@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem hyperbolicMetric_pullback_CX1 (H : FiniteVolumeHyperbolicModel.{u})
+theorem hyperbolicMetric_pullback (H : FiniteVolumeHyperbolicModel.{u})
     {M : Type v} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
     (D : Diffeomorph (𝓡 3) (𝓡 3) M H.Carrier ∞) :

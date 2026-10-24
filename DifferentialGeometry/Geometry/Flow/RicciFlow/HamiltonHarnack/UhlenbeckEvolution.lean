@@ -18,9 +18,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Uhlenbec
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

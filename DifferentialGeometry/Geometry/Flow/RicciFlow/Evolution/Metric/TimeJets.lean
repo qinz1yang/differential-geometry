@@ -3,6 +3,25 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedInter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
 import DifferentialGeometry.Geometry.Metric.ModelChange
+import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 noncomputable section

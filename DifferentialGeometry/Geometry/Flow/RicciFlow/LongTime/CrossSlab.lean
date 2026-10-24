@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationNumerics
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateCgFinalLocalP6SD
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
+theorem ObservedHistory.hbcadC_of_HU_sepRho
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -206,9 +207,9 @@ theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
         ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     (hU : ∀ B : ℝ,
-      ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
+      Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
     (hUF : ∀ B : ℝ,
-      ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+      Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T K : ℝ, -σ' < T → 0 ≤ K →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -232,7 +233,7 @@ theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  exact ObservedHistory.hbcadC_final_of_hclosC_sepRho_P6SD (hεle := hεle) (hκ := hκ)
+  exact Topology.ObservedHistory.hbcadC_of_hclosC_sepRho (hεle := hεle) (hκ := hκ)
     (hphi := hphi) (hCg := hCg) (hfin := hfin) (hG := hG) (recordsF := recordsF) (hHI := hHI)
     (hcanK := hcanK) (hδF := hδF) (hacc := hacc) (hrad := hrad) (hord := hord)
     (hscaleK := hscaleK) (hbirthA := hbirthA) (hpinchK0 := hpinchK0) (hslabK := hslabK)
@@ -241,10 +242,10 @@ theorem ObservedHistory.hbcadC_final_of_HU_sepRho_A2B
     (hsT := hsT) (has := has) (pT := pT) (seedTrace := seedTrace) (L := L) (hL := hL)
     (hwin := hwin) (ρV := ρV) (hρV := hρV) (hdistQC := hdistQC) (hC2 := hC2) (r := r)
     (hgood := hgood) (hroom := hroom) (hdistσ := hdistσ) (hκR := hκR)
-    (hclosC := ObservedHistory.hclosC_of_HU_kernel_A2B Kh Tn aSeed σ haT hsT has pT seedTrace y
+    (hclosC := Topology.ObservedHistory.hclosC_of_HU_kernel Kh Tn aSeed σ haT hsT has pT seedTrace y
       R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hU)
     (hκRF := hκRF)
-    (hclosCF := ObservedHistory.hclosCF_of_HU_final_kernel_A2B Kh Tn aSeed σ haT hsT has pT
+    (hclosCF := Topology.ObservedHistory.hclosCF_of_HU_kernel Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hUF)
     (hstaySlCF := hstaySlCF) (hrX := hrX) (hsmall := hsmall) (hclock := hclock)
     (aP := fun _ => a₀P) (haP := fun _ => ha₀P) (hpin := hpin) (hRa := hRa) (T₀X := T₀X)

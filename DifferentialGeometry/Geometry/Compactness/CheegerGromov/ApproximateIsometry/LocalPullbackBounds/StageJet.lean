@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricConvergence.StageJet
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -12,9 +13,9 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology
+open Set Filter _root_.Topology
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -149,7 +150,7 @@ theorem HasSupportedCenterMapConvergence.source_stay
     have hwz : dist w (z n) < eta := by linarith
     have hsegInt : segment Real w (z n) ⊆ interior (C0 alpha) := by
       refine (segment_subset_closedBall_right w (z n)).trans ?_
-      exact (Metric.closedBall_subset_closedBall hwz.le).trans (hbuffer n)
+      exact (_root_.Metric.closedBall_subset_closedBall hwz.le).trans (hbuffer n)
     obtain ⟨hRad, hExp, _hMaps⟩ :=
       hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf (kn n) alpha
     have hEquiv : NormalCoordMetricEquivOn (I := I) Yk ck (U alpha) := by
@@ -689,7 +690,7 @@ theorem HasStageJetConvergence.pb_local_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans hSr).le hy
+    Metric.closedBall_subset_closedBall (hRS.trans hSr).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))

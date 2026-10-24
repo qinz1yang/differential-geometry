@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
+import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
 set_option autoImplicit false
 noncomputable section
@@ -51,16 +52,6 @@ theorem sliceMetric_inner (hdim : Module.finrank ℝ E = 2) (θ : S1)
   rw [sliceMetric, SmoothRiemannianMetric.pullbackOfImmersion_inner, mfderiv_circleSlice_apply,
     mfderiv_circleSlice_apply]
   rfl
-
-theorem sliceMetric_circleProductFlow (hdim : Module.finrank ℝ E = 2) (θ : S1)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) :
-    sliceMetric hdim θ ((circleProductFlow hdim S).family.metric t) = S.family.metric t := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [sliceMetric_inner, circleProductFlow_metric_pullback]
-  erw [SmoothRiemannianMetric.prod_inner]
-  change (S.family.metric t).inner x v w + AddCircle.flatMetric.inner θ 0 0 = _
-  simp
 
 theorem metricFamilySmoothOn_sliceMetric (hdim : Module.finrank ℝ E = 2) (θ : S1)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric (circleProductModel I hdim) (M × S1)}

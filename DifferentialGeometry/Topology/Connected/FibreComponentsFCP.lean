@@ -9,18 +9,18 @@ namespace DifferentialGeometry.Topology
 
 variable {T Z : Type*} [TopologicalSpace T] [TopologicalSpace Z]
 
-theorem isOpen_connectedComponent_of_fibres_FCP [CompactSpace T] [T2Space Z] {f : T → Z}
+theorem isOpen_connectedComponent_of_fibres [CompactSpace T] [T2Space Z] {f : T → Z}
     (hf : Continuous f) (hs : Surjective f) (hfib : ∀ z, IsConnected (f ⁻¹' {z}))
     (hZ : ∀ z : Z, IsOpen (connectedComponent z)) (x : T) : IsOpen (connectedComponent x) := by
   have hco : IsCoinducing f := (hf.isClosedMap.isQuotientMap hf hs).isCoinducing
   rw [← hco.preimage_connectedComponent hfib x]
   exact (hZ (f x)).preimage hf
 
-theorem exists_finite_components_of_embedding_FCP [CompactSpace T] {g : T → Z}
+theorem exists_finite_components_of_embedding [CompactSpace T] {g : T → Z}
     (hg : IsEmbedding g) (h : ∀ x : T, IsOpen (connectedComponent x)) :
     ∃ (m : ℕ) (B : Fin m → Set Z), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
       (∀ i, B i ⊆ range g) ∧ Pairwise (Disjoint on B) ∧ range g = ⋃ i, B i := by
-  have hfin := finite_connectedComponents_of_isOpen_connectedComponent_FCP h
+  have hfin := finite_connectedComponents_of_isOpen_connectedComponent h
   obtain ⟨m, ⟨e⟩⟩ := Finite.exists_equiv_fin (ConnectedComponents T)
   let rep : ConnectedComponents T → T := fun c =>
     Classical.choose (ConnectedComponents.surjective_coe c)
@@ -54,7 +54,7 @@ theorem exists_finite_components_of_embedding_FCP [CompactSpace T] {g : T → Z}
       exact ⟨x, h6 ▸ mem_connectedComponent, rfl⟩
     · exact iUnion_subset fun i => image_subset_range _ _
 
-theorem locallyConnectedSpace_of_local_faces_FCP {B : Type*} [TopologicalSpace B]
+theorem locallyConnectedSpace_of_local_faces {B : Type*} [TopologicalSpace B]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] [IsManifold (𝓡 2) ∞ B] {ι : Type*} {S : Set B}
     (h : ∀ c ∈ frontier S, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
       ∃ (L : Finset ι) (φ : ι → B → ℝ),
@@ -65,10 +65,10 @@ theorem locallyConnectedSpace_of_local_faces_FCP {B : Type*} [TopologicalSpace B
     LocallyConnectedSpace S := by
   have hlc : LocallyConnectedSpace B :=
     ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) B
-  refine locallyConnectedSpace_of_forall_exists_preconnected_FCP fun x hx U hU => ?_
+  refine locallyConnectedSpace_of_forall_exists_preconnected fun x hx U hU => ?_
   by_cases hfr : x ∈ frontier S
   · obtain ⟨U0, hxU0, L, φ, hφ, hsurj, hS0⟩ := h x hfr
-    exact exists_preconnected_nhds_of_faces_FCP U0.isOpen hxU0 hx L φ hφ hsurj hS0 hU
+    exact exists_preconnected_nhds_of_faces U0.isOpen hxU0 hx L φ hφ hsurj hS0 hU
   · have hxi : x ∈ interior S := by
       by_contra hxi
       exact hfr ⟨subset_closure hx, hxi⟩

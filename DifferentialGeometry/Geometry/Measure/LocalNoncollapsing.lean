@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scaled_ball_volume_of_local_O3 {M : Type*} [TopologicalSpace M]
+theorem volume_ball_scaleMetric_ge_of_local_volume_test {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) {Q σ κ r a : ℝ} (hQ : 0 < Q)
     (ha : 0 < a) (hrσ : r < σ * Real.sqrt Q) (haσ : a ≤ σ * Real.sqrt Q)
@@ -54,7 +54,7 @@ theorem scaled_ball_volume_of_local_O3 {M : Type*} [TopologicalSpace M]
     exact bot_le
   · simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow ha.le] using hscaled
 
-theorem normalized_inner_ball_volume_local_O3 {M : ℕ → Type u} [∀ n, TopologicalSpace (M n)]
+theorem exists_normalized_inner_ball_volume_of_local {M : ℕ → Type u} [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, T2Space (M n)] [∀ n, SigmaCompactSpace (M n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeModel (M n)) (x : ∀ n, M n) (Q : ℕ → ℝ)
@@ -86,7 +86,7 @@ theorem normalized_inner_ball_volume_local_O3 {M : ℕ → Type u} [∀ n, Topol
     nlinarith only [hh]
   refine ⟨a, κ, ha, hκ, by linarith, hasmall, ?_⟩
   filter_upwards [hσ.eventually_gt_atTop R, hloc] with n hn hlocn y hy
-  exact scaled_ball_volume_of_local_O3 (g n) (x n) y (zero_lt_one.trans_le (hQ n)) ha
+  exact volume_ball_scaleMetric_ge_of_local_volume_test (g n) (x n) y (zero_lt_one.trans_le (hQ n)) ha
     (hrR.trans hn) (by linarith) hy hlocn
 
 end DifferentialGeometry.RicciFlow.LongTime

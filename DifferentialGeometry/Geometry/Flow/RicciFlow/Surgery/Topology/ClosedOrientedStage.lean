@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutRegions
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,44 +13,44 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-def slicePhi_CPG (s : RegularSlice F.observation) :
+def slicePhi (s : RegularSlice F.observation) :
     (postStage F.observation s.time).Carrier ≃ₜ s.stage.Carrier :=
-  (exists_slicePhi_CPG s).choose
+  (exists_slicePhi s).choose
 
-theorem slicePhi_spec_CPG (s : RegularSlice F.observation)
+theorem slicePhi_spec (s : RegularSlice F.observation)
     (S : Set (postStage F.observation s.time).Carrier) (T : Set s.stage.Carrier) (h : HEq S T) :
-    slicePhi_CPG s '' S = T :=
-  (exists_slicePhi_CPG s).choose_spec S T h
+    slicePhi s '' S = T :=
+  (exists_slicePhi s).choose_spec S T h
 
-theorem continuous_val_CPG (s : RegularSlice F.observation) (C : ConnectedComponents s.stage.Carrier) :
+theorem continuous_val (s : RegularSlice F.observation) (C : ConnectedComponents s.stage.Carrier) :
     Continuous (Subtype.val : (s.stage.toClosedOrientedManifold.component C).Carrier → s.stage.Carrier) :=
   continuous_subtype_val
 
-def psi_CPG (L : LateCutFamily F K slices) (j : ℕ) (C : ConnectedComponents (slices j).stage.Carrier) :
+def psi (L : LateCutFamily F K slices) (j : ℕ) (C : ConnectedComponents (slices j).stage.Carrier) :
     C((L.decomposition j C).carrier.Carrier, (postStage F.observation (slices j).time).Carrier) :=
-  ⟨fun x => (slicePhi_CPG (slices j)).symm
+  ⟨fun x => (slicePhi (slices j)).symm
       (((L.decomposition j C).reconstructionHomeomorph ((L.decomposition j C).boundary.quotientMap x)).val),
-    (slicePhi_CPG (slices j)).symm.continuous.comp ((continuous_val_CPG (slices j) C).comp
+    (slicePhi (slices j)).symm.continuous.comp ((continuous_val (slices j) C).comp
       ((L.decomposition j C).reconstructionHomeomorph.continuous.comp
         (L.decomposition j C).boundary.quotientMap.continuous))⟩
 
-theorem psi_not_port_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+theorem psi_not_port (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
     {x : (L.decomposition j C).carrier.Carrier}
     (hx : (L.decomposition j C).carrier.model.IsInteriorPoint x)
     (p : Σ i : Fin L.cores.count, Fin (L.truncation j i).count) (y : Torus) :
-    psi_CPG L j C x ≠ portPoint_CPE L j hj p.1 p.2 y := by
+    psi L j C x ≠ portPoint L j hj p.1 p.2 y := by
   obtain ⟨⟨C', s'⟩, rfl⟩ := (L.port j hj).surjective p
   intro heq
-  obtain ⟨e, he⟩ := exists_seam_reparam_CPG L j hj C' s' (slicePhi_CPG (slices j))
-    (slicePhi_spec_CPG (slices j))
+  obtain ⟨e, he⟩ := exists_seam_reparam L j hj C' s' (slicePhi (slices j))
+    (slicePhi_spec (slices j))
   have h1 : (((L.decomposition j C).reconstructionHomeomorph
       ((L.decomposition j C).boundary.quotientMap x)).val) =
       ((L.decomposition j C').reconstructionAtlas.torusInPrime
         (L.decomposition j C').reconstruction s' (e.symm y)).val := by
-    have := congrArg (slicePhi_CPG (slices j)) heq
+    have := congrArg (slicePhi (slices j)) heq
     rw [he (e.symm y)] at *
-    simpa [psi_CPG] using this
+    simpa [psi] using this
   have hCC : C = C' := by
     have p1 : ConnectedComponents.mk (((L.decomposition j C).reconstructionHomeomorph
       ((L.decomposition j C).boundary.quotientMap x)).val) = C :=
@@ -74,7 +75,7 @@ theorem psi_not_port_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first 
     exact Set.mem_iUnion.mpr ⟨s', Or.inl ((L.decomposition j C).boundary.leftParam s' (e.symm y)).property⟩
   exact ((L.decomposition j C).carrier.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hx hb
 
-theorem piece_subset_closure_interior_CPG {C0 : CompactCarrier.{u}} (D : C0.Components)
+theorem piece_subset_closure_interior {C0 : CompactCarrier.{u}} (D : C0.Components)
     (p : Fin D.count) :
     (D.piece p : Set C0.Carrier) ⊆ closure (C0.pieceInterior (D.piece p) : Set C0.Carrier) := by
   intro x hx
@@ -85,44 +86,44 @@ theorem piece_subset_closure_interior_CPG {C0 : CompactCarrier.{u}} (D : C0.Comp
     (ho.inter (D.piece p).isOpen) ⟨x, hxo, hx⟩
   exact ⟨z, hzo, hzp, hzi⟩
 
-theorem piece_dichotomy_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+theorem piece_dichotomy (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (p : Fin (L.decomposition j C).components.count) :
     (∃ i0, ∀ x ∈ ((L.decomposition j C).components.piece p : Set (L.decomposition j C).carrier.Carrier),
-        psi_CPG L j C x ∈ Set.range (coreMap_CPG L j hj i0)) ∨
+        psi L j C x ∈ Set.range (coreMap L j hj i0)) ∨
     (∀ x ∈ ((L.decomposition j C).components.piece p : Set (L.decomposition j C).carrier.Carrier),
-        psi_CPG L j C x ∈ exteriorRegion_CPE L j hj) := by
+        psi L j C x ∈ exteriorRegion L j hj) := by
   let D := L.decomposition j C
   let Sint : Set D.carrier.Carrier := (D.carrier.pieceInterior (D.components.piece p) : Set _)
   have hconn : IsConnected Sint := isConnected_iff_connectedSpace.mpr (D.components.interior_connected p)
-  have hXc : IsConnected (psi_CPG L j C '' Sint) := hconn.image _ (psi_CPG L j C).continuous.continuousOn
+  have hXc : IsConnected (psi L j C '' Sint) := hconn.image _ (psi L j C).continuous.continuousOn
   have hcl : ∀ x ∈ (D.components.piece p : Set D.carrier.Carrier),
-      psi_CPG L j C x ∈ closure (psi_CPG L j C '' Sint) := fun x hx =>
-    image_closure_subset_closure_image (psi_CPG L j C).continuous
-      ⟨x, piece_subset_closure_interior_CPG D.components p hx, rfl⟩
-  have hB : ∀ i, Disjoint (psi_CPG L j C '' Sint)
-      (Set.range (coreMap_CPG L j hj i) \ coreInteriorImage_CPE L j hj i) := by
+      psi L j C x ∈ closure (psi L j C '' Sint) := fun x hx =>
+    image_closure_subset_closure_image (psi L j C).continuous
+      ⟨x, piece_subset_closure_interior D.components p hx, rfl⟩
+  have hB : ∀ i, Disjoint (psi L j C '' Sint)
+      (Set.range (coreMap L j hj i) \ coreInteriorImage L j hj i) := by
     intro i
     rw [Set.disjoint_left]
     rintro _ ⟨x, hx, rfl⟩ hy
-    obtain ⟨q, z, hz⟩ := Set.mem_iUnion.mp (range_diff_subset_ports_CPG L j hj i hy)
-    exact psi_not_port_CPG L j hj C hx.2 ⟨i, q⟩ z hz.symm
-  rcases classify_CPG (fun i => coreInteriorImage_CPE L j hj i)
-    (fun i => Set.range (coreMap_CPG L j hj i)) (isOpen_coreInteriorImage_CPG L j hj)
-    (coreInteriorImage_disjoint_CPG L j hj) (isClosed_range_coreMap_CPG L j hj)
-    (coreInteriorImage_subset_range_CPG L j hj) _ hXc.isPreconnected hXc.nonempty hB with
+    obtain ⟨q, z, hz⟩ := Set.mem_iUnion.mp (range_diff_subset_ports L j hj i hy)
+    exact psi_not_port L j hj C hx.2 ⟨i, q⟩ z hz.symm
+  rcases classify (fun i => coreInteriorImage L j hj i)
+    (fun i => Set.range (coreMap L j hj i)) (isOpen_coreInteriorImage L j hj)
+    (coreInteriorImage_disjoint L j hj) (isClosed_range_coreMap L j hj)
+    (coreInteriorImage_subset_range L j hj) _ hXc.isPreconnected hXc.nonempty hB with
     ⟨i0, hi0⟩ | hV
   · left
     refine ⟨i0, fun x hx => ?_⟩
-    exact (isClosed_range_coreMap_CPG L j hj i0).closure_subset_iff.mpr
-      (fun y hy => coreInteriorImage_subset_range_CPG L j hj i0 (hi0 hy)) (hcl x hx)
+    exact (isClosed_range_coreMap L j hj i0).closure_subset_iff.mpr
+      (fun y hy => coreInteriorImage_subset_range L j hj i0 (hi0 hy)) (hcl x hx)
   · right
     intro x hx
-    have hEc : IsClosed (exteriorRegion_CPE L j hj) :=
-      (isOpen_iUnion (isOpen_coreInteriorImage_CPG L j hj)).isClosed_compl
+    have hEc : IsClosed (exteriorRegion L j hj) :=
+      (isOpen_iUnion (isOpen_coreInteriorImage L j hj)).isClosed_compl
     refine hEc.closure_subset_iff.mpr (fun y hy => ?_) (hcl x hx)
     intro hmem
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hmem
-    exact (hV hy) (Set.mem_iUnion.mpr ⟨i, coreInteriorImage_subset_range_CPG L j hj i hi⟩)
+    exact (hV hy) (Set.mem_iUnion.mpr ⟨i, coreInteriorImage_subset_range L j hj i hi⟩)
 
 end DifferentialGeometry.RicciFlow.LongTime

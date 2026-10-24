@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem outgoing_survivor_chart_of_barrier_S88
+theorem outgoing_survivor_chart_of_barrier
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier}
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
@@ -47,7 +47,7 @@ theorem outgoing_survivor_chart_of_barrier_S88
   have heq : E (E.symm q) = q := E.right_inv hqE
   exact (congrArg (fun z => (H.event i).RegularCrossing (E.symm q).val z) heq).mp hc
 
-theorem barrier_of_no_frontier_S88
+theorem barrier_of_no_frontier
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {U : Set (H.stage i.succ).Carrier} (hU : IsPreconnected U)
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
@@ -55,14 +55,14 @@ theorem barrier_of_no_frontier_S88
     (hfree : Disjoint U (frontier (range (H.event i).oldOutput))) :
     U ⊆ interior (range (H.event i).oldOutput) := by
   apply hU.subset_of_closure_inter_subset isOpen_interior
-    ⟨y, hy, crossing_mem_interior_oldOutput_CX2 (H.event i) hcross⟩
+    ⟨y, hy, crossing_mem_interior_oldOutput (H.event i) hcross⟩
   intro q hq
   have hclosed := (H.event i).oldOutput_isClosedEmbedding.isClosed_range
   have hqr : q ∈ range (H.event i).oldOutput := (closure_minimal interior_subset hclosed) hq.1
   by_contra hqi
   exact Set.disjoint_left.mp hfree hq.2 ⟨by rwa [hclosed.closure_eq], hqi⟩
 
-theorem lift_outgoing_path_of_barrier_in_S88
+theorem lift_outgoing_path_of_barrier_in
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (T : Set (H.stage i.succ).Carrier)
     (hbar : ∀ U : Set (H.stage i.succ).Carrier, U ⊆ T → IsPreconnected U →
@@ -91,9 +91,9 @@ theorem lift_outgoing_path_of_barrier_in_S88
   have hU : IsPreconnected U := isPreconnected_Icc.image _ hγ.continuous.continuousOn
   have hscalar : ∀ z ∈ U, metricScalarAt (H.event i).outputMetric z ≤ (9 * K) / r ^ 2 := by
     rintro z ⟨s, hs, rfl⟩
-    exact scalar_le_nine_rm_bound_CX2 _ _ _ (hRm s hs)
+    exact scalar_le_nine_rm_bound _ _ _ (hRm s hs)
   have h0 : γ 0 ∈ U := ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩
-  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_barrier_S88
+  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_barrier
     (hbar U (by rintro _ ⟨z, hz, rfl⟩; exact hγT z hz) hU hscalar x (γ 0) h0 hcross) hcross
   let η : ℝ → (H.event i).incoming.terminalRegularOpen := (E.symm : _ → _) ∘ γ
   have htarget (s : ℝ) : γ s ∈ E.target := by
@@ -119,7 +119,7 @@ theorem lift_outgoing_path_of_barrier_in_S88
     exact (congrArg Real.sqrt (MetricCutCapEvent.RegularCrossing.rmNormSq_eq
       (H.event i) (p := η s) (hc s hs))).trans_le (hRm s hs)
 
-theorem lift_outgoing_path_of_barrier_S88
+theorem lift_outgoing_path_of_barrier
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {r K : ℝ}
     (hbar : ∀ U : Set (H.stage i.succ).Carrier, IsPreconnected U →
       (∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ (9 * K) / r ^ 2) →
@@ -142,10 +142,10 @@ theorem lift_outgoing_path_of_barrier_S88
       ∀ s ∈ Icc (0 : ℝ) 1,
         Real.sqrt (normSq0S (H.event i).terminal.metric (η s) 4
           (metricRm04At (H.event i).terminal.metric (η s))) ≤ K / r ^ 2 :=
-  lift_outgoing_path_of_barrier_in_S88 univ (fun U _ => hbar U) γ (fun _ _ => mem_univ _) hγ hclip
+  lift_outgoing_path_of_barrier_in univ (fun U _ => hbar U) γ (fun _ _ => mem_univ _) hγ hclip
     hRm x hcross
 
-theorem record_seed_tracedRegion_barrier_S88 (H : ObservedHistory.{u})
+theorem record_seed_tracedRegion_barrier (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2)
@@ -167,18 +167,18 @@ theorem record_seed_tracedRegion_barrier_S88 (H : ObservedHistory.{u})
     H.isTracedRegion t p (2 * r) (τ * r ^ 2) (K / r ^ 2) := by
   have hdepth : 0 < τ * r ^ 2 := by positivity
   have hat' : a < t := show a.val < t.val from by rw [ha]; linarith
-  have hroom : pathBudget_CX2 (K / r ^ 2) r t a < 20 * r := by
+  have hroom : pathBudget (K / r ^ 2) r t a < 20 * r := by
     have he : 9 * (K / r ^ 2) * (t.val - a.val) = 9 * K * τ := by
       rw [ha]
       field_simp
       ring
-    unfold pathBudget_CX2
+    unfold pathBudget
     rw [he]
-    exact (six_radius_length_CX2 hr hexp).1.trans (six_radius_length_CX2 hr hexp).2
+    exact (six_radius_length hr hexp).1.trans (six_radius_length hr hexp).2
   refine ⟨by positivity, hdepth, a, hat, ha, ?_⟩
   intro x hx
-  apply bounded_trace_of_seed_path_CX2 H hat' hregular Y hr (by positivity) hy hroom hbound ?_ x hx
+  apply bounded_trace_of_seed_path H hat' hregular Y hr (by positivity) hy hroom hbound ?_ x hx
   intro i hf hl γ hγ hclip hRm q hcross
-  exact lift_outgoing_path_of_barrier_S88 (hbar i hf hl) γ hγ hclip hRm q hcross
+  exact lift_outgoing_path_of_barrier (hbar i hf hl) γ hγ hclip hRm q hcross
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

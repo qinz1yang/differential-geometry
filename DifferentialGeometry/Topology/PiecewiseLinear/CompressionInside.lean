@@ -20,23 +20,23 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {w : Section34VertexIndex 𝒦 𝒦'} {Dj Jd : Set M₂}
+    (s : SimplexIndex 𝒦 3) {w : VertexIndex 𝒦 𝒦'} {Dj Jd : Set M₂}
     (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ section34VertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd)
-    (hDE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint Dj (section34SplitDiskImage src f₁ e))
+    (hDE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint Dj (section34SplitDiskImage src f₁ e))
     (hDs : Dj ⊆ fbl s) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34TraceCount (section34VertexBallImage src f₁) fblBd' s + 1 ≤
@@ -52,40 +52,40 @@ theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domR
     exists_chart_section34FaceBall hh hcut hctrl hgraph hext s (hfV s)
   set T := section34FaceTorus (section34VertexBallImage src f₁) s
   set Sg := frontier (⋃ w', section34VertexBallImage src f₁ w')
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
-  have hVT : ∀ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 →
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
+  have hVT : ∀ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 →
       section34VertexBallImage src f₁ w' ⊆ T := fun w' hw z hz =>
     mem_iUnion₂.mpr ⟨⟨(s, w'), hw⟩, rfl, hz⟩
-  have hTinc : ∀ z ∈ T, ∃ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 ∧
+  have hTinc : ∀ z ∈ T, ∃ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 ∧
       z ∈ section34VertexBallImage src f₁ w' := by
     intro z hz
     obtain ⟨a, ha, hza⟩ := mem_iUnion₂.mp hz
     refine ⟨a.1.2, ?_, hza⟩
     rw [← ha]
     exact a.2
-  have hVc : ∀ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 →
+  have hVc : ∀ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 →
       section34VertexBallImage src f₁ w' ⊆ c.source := fun w' hw => (hVT w' hw).trans hTc
   have hfbs : fblBd s ⊆ fbl s := (hfcell s).boundary_subset
-  have hVcell : ∀ w' : Section34VertexIndex 𝒦 𝒦',
+  have hVcell : ∀ w' : VertexIndex 𝒦 𝒦',
       IsPLCellOn 3 (section34VertexBallImage src f₁ w') (section34VertexBallImage srcBd f₁ w') :=
     fun w' => (hcell (.vertexBall w')).image
       (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w')) (hNV w'))
-  have hDN : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hDN : ∀ e : EdgeIndex 𝒦 𝒦',
       src (.splitDisk e) ⊆ section34CutNeighborhood src := by
     intro e
     obtain ⟨w', _, -, -, he⟩ := hends e
     rw [he]
     exact inter_subset_left.trans (hNV w')
-  have hwinc : Section34Incident w.1 s.1 := by
+  have hwinc : Incident w.1 s.1 := by
     by_contra hn
     obtain ⟨z, hz⟩ := hDcell.nonempty
     have hmem : z ∈ fbl s ∩ section34VertexBallImage src f₁ w :=
       ⟨hDs hz, image_mono (hcell (.vertexBall w)).boundary_subset (hDw hz)⟩
     rw [hfV s w hn] at hmem
     exact hmem
-  have hDjV : ∀ w' : Section34VertexIndex 𝒦 𝒦', w' ≠ w →
+  have hDjV : ∀ w' : VertexIndex 𝒦 𝒦', w' ≠ w →
       Disjoint Dj (section34VertexBallImage src f₁ w') := by
     intro w' hw'
     refine Set.disjoint_left.mpr fun z hz hz' => ?_
@@ -166,15 +166,15 @@ theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domR
   obtain ⟨hVwb, hVwfr⟩ := (hVcell w).isPLBall_image_chart hc (hVc w hwinc)
   obtain ⟨Oo, hOo, hDO, hΘO⟩ : ∃ Oo : Set (EuclideanSpace ℝ (Fin 3)), IsOpen Oo ∧
       c '' Dj ⊆ Oo ∧ Oo ∩ Θ = Oo ∩ frontier (c '' section34VertexBallImage src f₁ w) := by
-    have hcl : IsClosed (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-        Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w') :=
+    have hcl : IsClosed (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+        Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w') :=
       (hIfin.subset fun w' hw' => hw'.1).isClosed_biUnion fun w' hw' =>
         ((hVcell w').isCompact.image_of_continuousOn
           (c.continuousOn.mono (hVc w' hw'.1))).isClosed
-    have hcTO : c '' T ∩ (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-        Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ =
-        c '' section34VertexBallImage src f₁ w ∩ (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-          Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ := by
+    have hcTO : c '' T ∩ (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+        Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ =
+        c '' section34VertexBallImage src f₁ w ∩ (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+          Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ := by
       apply Subset.antisymm
       · rintro _ ⟨⟨z, hz, rfl⟩, hzO⟩
         obtain ⟨w', hw', hzw'⟩ := hTinc z hz
@@ -209,7 +209,7 @@ theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domR
     rw [← hqJ] at hx
     obtain ⟨y, hy, rfl⟩ := hx
     exact hcrossΘ y ⟨hJdb hy, hDjT (hJdD hy)⟩
-  have hEsc : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+  have hEsc : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       section34SplitDiskImage src f₁ e ⊆ c.source := by
     intro e he
     obtain ⟨u, u', -, hew, hDu⟩ := hends e
@@ -219,12 +219,12 @@ theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domR
     change f₁ '' src (.splitDisk e) ⊆ c.source
     rw [hDu]
     exact (image_mono inter_subset_left).trans (hVc u (hue.trans he))
-  have hEcc : IsClosed (⋃ e ∈ {e : Section34EdgeIndex 𝒦 𝒦' | Section34Incident e.1 s.1},
+  have hEcc : IsClosed (⋃ e ∈ {e : EdgeIndex 𝒦 𝒦' | Incident e.1 s.1},
       c '' section34SplitDiskImage src f₁ e) := hEfin.isClosed_biUnion fun e he =>
     (((hcell (.splitDisk e)).image (hf₁.mono_of_isPLCellOn (hcell (.splitDisk e))
       (hDN e))).isCompact.image_of_continuousOn (c.continuousOn.mono (hEsc e he))).isClosed
-  have hDEc : Disjoint (c '' Dj) (⋃ e ∈ {e : Section34EdgeIndex 𝒦 𝒦' |
-      Section34Incident e.1 s.1}, c '' section34SplitDiskImage src f₁ e) := by
+  have hDEc : Disjoint (c '' Dj) (⋃ e ∈ {e : EdgeIndex 𝒦 𝒦' |
+      Incident e.1 s.1}, c '' section34SplitDiskImage src f₁ e) := by
     refine Set.disjoint_left.mpr fun x hx hxE => ?_
     obtain ⟨e, he, z, hz, hzx⟩ := mem_iUnion₂.mp hxE
     obtain ⟨y, hy, rfl⟩ := hx
@@ -337,22 +337,22 @@ theorem exists_section34Compression_of_subset (hh : Topology.IsEmbedding (U.domR
     rintro y ⟨hy, hySg⟩
     have hyc := hFc (hFbF hy)
     exact ⟨hyc, hk2 ⟨(hmemFb y hyc).mp hy, (hmemSg y (hFs (hFbF hy))).mp hySg⟩⟩
-  have hEO : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hEO : ∀ e : EdgeIndex 𝒦 𝒦',
       c.symm '' frontier P' ∩ section34SplitDiskImage srcBd f₁ e ⊆ c.source ∩ c ⁻¹' Oc := by
     rintro e y ⟨hy, hye⟩
     have hyc := hFc (hFbF hy)
     obtain ⟨u, u', -, hew, hDu⟩ := hends e
     obtain ⟨a, ha, hay⟩ := image_mono (hcell (.splitDisk e)).boundary_subset hye
     rw [hDu] at ha
-    have hinc1 : ∀ v : Section34VertexIndex 𝒦 𝒦', a ∈ src (.vertexBall v) →
-        Section34Incident v.1 s.1 := by
+    have hinc1 : ∀ v : VertexIndex 𝒦 𝒦', a ∈ src (.vertexBall v) →
+        Incident v.1 s.1 := by
       intro v hv
       by_contra hn
       have hmem : y ∈ fbl s ∩ section34VertexBallImage src f₁ v :=
         ⟨hFs (hFbF hy), a, hv, hay⟩
       rw [hfV s v hn] at hmem
       exact hmem
-    have he : Section34Incident e.1 s.1 := by
+    have he : Incident e.1 s.1 := by
       change ((e.1 : Finset Ea) : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
       rw [hew]
       exact union_subset (hinc1 u ha.1) (hinc1 u' ha.2)

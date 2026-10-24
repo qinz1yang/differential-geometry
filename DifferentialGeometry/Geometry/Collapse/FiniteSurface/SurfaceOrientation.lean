@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_orient_F7LFR11b :
+local instance nezero_finrank_euclidean_three_orient :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

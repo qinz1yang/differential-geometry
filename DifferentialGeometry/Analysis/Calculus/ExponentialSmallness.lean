@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exp_neg_le_S62 {a L : ℝ} (ha : 0 < a) (hL : a⁻¹ / 2 ≤ L) :
+theorem exp_neg_le {a L : ℝ} (ha : 0 < a) (hL : a⁻¹ / 2 ≤ L) :
     Real.exp (-L / 2) ≤ 4 * a := by
   set x := a⁻¹ / 4 with hx
   have hx0 : 0 < x := by positivity
@@ -15,7 +15,7 @@ theorem exp_neg_le_S62 {a L : ℝ} (ha : 0 < a) (hL : a⁻¹ / 2 ≤ L) :
   have h3 : x⁻¹ = 4 * a := by rw [hx]; field_simp
   linarith
 
-theorem small_size_S62 {Dm : ℝ} (hDm : 0 ≤ Dm) {w : ℝ} (hw : 0 < w) :
+theorem small_size {Dm : ℝ} (hDm : 0 ≤ Dm) {w : ℝ} (hw : 0 < w) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ a L : ℝ, 0 < a → a < ε → a⁻¹ / 2 ≤ L →
       max a (Real.sqrt (1 + a) * (Real.exp (-L / 2) * Dm)) ≤ w := by
   refine ⟨min (min 1 w) (w / (12 * (Dm + 1))), lt_min (lt_min one_pos hw) (by positivity),
@@ -27,7 +27,7 @@ theorem small_size_S62 {Dm : ℝ} (hDm : 0 ≤ Dm) {w : ℝ} (hw : 0 < w) :
     rwa [lt_div_iff₀ (by positivity)] at ha3
   refine max_le haw.le ?_
   have hs : Real.sqrt (1 + a) ≤ 2 := Real.sqrt_le_iff.mpr ⟨by norm_num, by nlinarith⟩
-  have hE := exp_neg_le_S62 ha hL
+  have hE := exp_neg_le ha hL
   have h1 : Real.sqrt (1 + a) * (Real.exp (-L / 2) * Dm) ≤ 2 * ((4 * a) * Dm) :=
     mul_le_mul hs (mul_le_mul_of_nonneg_right hE hDm) (by positivity) (by norm_num)
   nlinarith [mul_nonneg ha.le hDm]

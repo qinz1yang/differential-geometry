@@ -68,9 +68,9 @@ theorem rellich_identity (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Rea
     rw [hAeq]
     exact (tangentSectionAction_contMDiff U hα).continuous.sub
       ((tangentSectionAction_contMDiff X hS).continuous.const_mul _)
-  have hAint := Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hA
+  have hAint := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hA
     (HasCompactSupport.of_compactSpace A)
-  have hXSint := Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+  have hXSint := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
     (tangentSectionAction_contMDiff X hS).continuous
     (HasCompactSupport.of_compactSpace (tangentSectionAction X S))
   have hi : 2 * (∫ x, tangentSectionAction U α x ∂riemannianVolumeMeasure (I := I) (M := M) g) =
@@ -165,7 +165,7 @@ theorem integral_divergence_mul_sq_eq_zero_of_laplacian_eq_zero
       ∂riemannianVolumeMeasure (I := I) (M := M) g) =
         -∫ x, u x * ΔG g u x ∂riemannianVolumeMeasure (I := I) (M := M) g at h
     simpa only [hu, mul_zero, integral_zero, neg_zero] using h
-  have hS := Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+  have hS := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
     (normGradSqFun_contMDiff g u.contMDiff).continuous
     (HasCompactSupport.of_compactSpace (normGradSqFun g u))
   have hz := (integral_eq_zero_iff_of_nonneg (normGradSqFun_nonneg g u) hS).mp henergy

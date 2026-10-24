@@ -69,10 +69,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -91,27 +93,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem exists_triangular_subsequence_CXSP (Paid : ℕ → ℕ → Prop)
-    (hPaid : ∀ m, ∀ᶠ n in atTop, Paid m n) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n m : ℕ, m ≤ n → Paid m (ψ n) := by
-  classical
-  choose N hN using fun m => eventually_atTop.mp (hPaid m)
-  obtain ⟨ψ, hψ, hψN⟩ := exists_strictMono_ge N
-  refine ⟨ψ, hψ, ?_⟩
-  intro n m hmn
-  exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
-
-theorem exists_prepared_time_triangular_mapped_jets_CXSP
+theorem exists_prepared_time_triangular_mapped_jets
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -168,7 +160,7 @@ theorem exists_prepared_time_triangular_mapped_jets_CXSP
                 (1 / (2 * Real.sqrt Rm)),
                 curvDerivNorm j
                   (scaleMetric Rm hRm (Hm.stageMetric (Hm.activeStage tm) tm)) w ≤ J j := by
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_mapped_jets_CXSP P g
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_mapped_jets P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨H0, L0, hH0, hL0, hmainA⟩ :=
@@ -182,7 +174,7 @@ theorem exists_prepared_time_triangular_mapped_jets_CXSP
   have hpaid := fun m => hpoint χ hχ rho dAnchor hrho hdAnchor hfit idx t p r hr htlim
     htime hsmall hvol hguard anchor hanchor Qbase hQbase hscale
     f hf Pl Phi M hcanonical (z m) (hz m) (hlevel m)
-  obtain ⟨ψ, hψ, htriangle⟩ := exists_triangular_subsequence_CXSP _ hpaid
+  obtain ⟨ψ, hψ, htriangle⟩ := exists_strictMono_forall_le_of_eventually hpaid
   refine ⟨ψ, hψ, htriangle, ?_⟩
   intro k hk m
   exact htriangle (k m) m (hk.id_le m)

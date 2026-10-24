@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabScalarLimit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -46,7 +48,7 @@ private theorem slabRm04_formula
   have horth : OrthonormalBasisAt (I := I3) (g t) x basis := hON
   have hdata := riemann_from_ricci_trace (I := I3)
     (flowOn (X.interval 0) g) (t := t) horth
-  have h := rm04_kn_gform hdata V W Y Z
+  have h := kn_gform hdata V W Y Z
   dsimp only [flowOn, SolutionOn.ricciAt, SolutionFamily.ricciAt,
     SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04] at h
   simp only [neg_apply, metricRm04_apply, metricRicciAt_apply_eq_ricciTensor] at h

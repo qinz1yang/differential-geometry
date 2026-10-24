@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem ratio_mem_Ioo_of_lipschitz_KA2 {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
+theorem ratio_mem_Ioo_of_lipschitz {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {j p : Y} (hp : 0 < ρ p) {c : ℝ}
     (hd : dist j p ≤ c * ρ p) (hc : Λ * c < 1 / 100) :
     ρ j / ρ p ∈ Ioo (99 / 100 : ℝ) (101 / 100) := by
@@ -45,22 +45,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNT_C14KA2
+local instance instMetricNT
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNT_C14KA2
+local instance instChartedNT
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCT_C14KA2
+local instance instMetricCT
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-def circleSplitFst_KA2
+def circleSplitFst
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) (hj : j ∈ P.circle.centres) : X → ℝ² :=
   let A := P.circleAdapted j hj
@@ -69,17 +69,17 @@ def circleSplitFst_KA2
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   fun x => (sp.toFun x).fst
 
-theorem circleAdapted_physical_KA2
+theorem circleAdapted_physical
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) :
     (∀ x ∈ ball j (200 * ρ j), ‖cgpCircleCoord P.toLocalChartFamily j hj x -
-        circleSplitFst_KA2 P j hj x‖ < γ) ∧
+        circleSplitFst P j hj x‖ < γ) ∧
       ∀ y ∈ ball j (200 * ρ j), ∀ z ∈ ball j (200 * ρ j),
         ‖cgpCircleCoord P.toLocalChartFamily j hj y - cgpCircleCoord P.toLocalChartFamily j hj z‖ ≤
           (1 + γ) / ρ j * dist y z := by
   have hrj := hρ j
   have hn : ∀ y ∈ ball j (200 * ρ j), (ρ j)⁻¹ * dist y j < 200 := fun y hy =>
-    inv_mul_dist_lt_of_mem_ball_LC87 hrj hy
+    inv_mul_dist_lt_of_mem_ball hrj hy
   have he : ∀ y z : X, ((Real.toNNReal (1 + γ) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + γ) / ρ j * dist y z := fun y z => by
     rw [Real.coe_toNNReal _ (by linarith)]
@@ -97,13 +97,13 @@ theorem circleAdapted_physical_KA2
     exact h
   linarith [he y z]
 
-theorem circle_enclosure_physical_KA2
+theorem circle_enclosure_physical
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.circle.centres) {q : X} (hq : q ∈ ball j (200 * ρ j))
     (hη : ‖cgpCircleCoord L j hj q‖ < 100) : q ∈ ball j (102 * ρ j) := by
   have hrj := hρ j
   have hc := L.circle.chart_center j hj
-  have hn : (ρ j)⁻¹ * dist q j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hq
+  have hn : (ρ j)⁻¹ * dist q j < 200 := inv_mul_dist_lt_of_mem_ball hrj hq
   have hgoal : (ρ j)⁻¹ * dist q j < 102 → q ∈ ball j (102 * ρ j) := fun h => by
     rw [mem_ball]
     rw [inv_mul_lt_iff₀ hrj] at h
@@ -121,7 +121,7 @@ theorem circle_enclosure_physical_KA2
   rw [hc'] at h
   exact h
 
-theorem tcp01_row
+theorem exists_comparison_list_of_circle_centre
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -153,41 +153,41 @@ theorem tcp01_row
       ∃ O : Set X, IsOpen O ∧ ball i (10 * ρ i) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O) ∧
     (∀ x ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi x -
-        circleSplitFst_KA2 P i hi x‖ < γ) ∧
+        circleSplitFst P i hi x‖ < γ) ∧
     (∀ y ∈ ball i (200 * ρ i), ∀ z ∈ ball i (200 * ρ i),
       ‖cgpCircleCoord P.toLocalChartFamily i hi y - cgpCircleCoord P.toLocalChartFamily i hi z‖ ≤
         (1 + γ) / ρ i * dist y z) ∧
     (∀ q ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8 →
       q ∈ ball i (102 * ρ i)) := by
-  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hri := hρ i
   have hΛ1 : Λ < 1 / 100000000000 := by nlinarith
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
-  obtain ⟨hA1, hA2⟩ := circleAdapted_physical_KA2 P hγ hi
+  obtain ⟨hA1, hA2⟩ := circleAdapted_physical P hγ hi
   refine ⟨hcount, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, hZ1, hZ2,
-    hA1, hA2, fun q hq hη => circle_enclosure_physical_KA2 P.toLocalChartFamily hi hq
+    hA1, hA2, fun q hq hη => circle_enclosure_physical P.toLocalChartFamily hi hq
       (by linarith)⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hC j hj hmeet
-    refine ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
+    refine ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
     exact (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).mono (hsub.trans hsub')
   · obtain ⟨hcm, -, hd, hsub, hsub', -⟩ := hS j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       hcm.mono (hsub.trans hsub')⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hE j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edge.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
-local instance instMetricNR_C14KA2
+local instance instMetricNR
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNR_C14KA2
+local instance instChartedNR
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCR_C14KA2
+local instance instMetricCR
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
@@ -198,7 +198,7 @@ theorem zero_tsupport_subset_ball_KA2 {N' C' : X → Type} [∀ a, MetricSpace (
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr' e') (hεr : 0 ≤ 1 + εr') (he : e' < 1 / 10) :
     tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile (Zb.radial y)) ⊆
       ball Zb.center Zb.radius := by
-  obtain ⟨-, -, -, hts, -⟩ := zeroModelBall_radial_facts_KA2 Zb hεr
+  obtain ⟨-, -, -, hts, -⟩ := zeroModelBall_radial_facts Zb hεr
   intro y hy
   have h := (hts hy).2
   have hr := Zb.radius_pos
@@ -206,7 +206,7 @@ theorem zero_tsupport_subset_ball_KA2 {N' C' : X → Type} [∀ a, MetricSpace (
   rw [inv_mul_lt_iff₀ hr] at h
   nlinarith
 
-theorem tcp01_rowR
+theorem rowR
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -226,7 +226,7 @@ theorem tcp01_rowR
           (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         (zeroMeetingList P.zero i 10).ncard ≤ fc07ActiveBound) ∧
     (∀ k ∈ zeroMeetingList P.zero i 10, ∀ k' ∈ zeroMeetingList P.zero i 10, k = k') := by
-  have hrow := tcp01_row P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ
+  have hrow := exists_comparison_list_of_circle_centre P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ
     hi
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
   refine ⟨fun q hq h8 => ?_, fun k hk hmeet => ?_, hrow.1, hrow.2.2.2.2.1⟩

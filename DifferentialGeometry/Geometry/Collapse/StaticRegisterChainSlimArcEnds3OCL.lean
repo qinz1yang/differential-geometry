@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -15,7 +15,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
   {Cu : CuspCores W E}
 
-theorem ArcEnds74.exists_of_ends3_OCL {pieceSet : Set W.Carrier}
+theorem ArcEnds74.exists_of_ends3 {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier}
     (Q : Bool → Option (NeighbourFace Z Cu) → (W.Carrier → ℝ) → Prop)
     (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
@@ -40,4 +40,4 @@ theorem ArcEnds74.exists_of_ends3_OCL {pieceSet : Set W.Carrier}
     fn_level := fun b hk => h5 b hk
     fn_eq := fun b hk => h6 b hk }, fun b => h7 b⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

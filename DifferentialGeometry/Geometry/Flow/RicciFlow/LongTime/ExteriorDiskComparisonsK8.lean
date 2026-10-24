@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskComparisonK8
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -50,7 +51,7 @@ theorem hasExteriorDiskComparisonsAfter_of_transport_K8 :
   intro t₀ ht₀ ε hε
   obtain ⟨δ, hδ, hd⟩ := htransport t₀ ht₀ ε hε
   refine ⟨δ, hδ, fun t ht hdist => ?_⟩
-  have h := hcomparison_of_transport_K8 (fun t => (postStage O t).Carrier) (postMetric O) W T γ
+  have h := hcomparison_of_transport (fun t => (postStage O t).Carrier) (postMetric O) W T γ
     t₀ ht₀ ε δ (fun t ht h => (hd t ht h).1) (fun t ht h => (hd t ht h).2) t ht hdist
   simpa only [exteriorDiskArea_eq O W T γ t₀ ht₀, exteriorDiskArea_eq O W T γ t ht] using h
 

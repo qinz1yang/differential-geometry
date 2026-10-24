@@ -20,7 +20,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_EDP3 : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclidean_three : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
@@ -30,7 +30,7 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskPacket.slab_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a₀ b₀ : ℝ} (ha₀ : -(4 * Δ) < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀)
     (hb₀ : b₀ < 4 * Δ) :
     ∃ Φ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
@@ -47,10 +47,10 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
     O', -, hO'mem, R, hRs, hRret⟩ := P.trivial a₀ b₀ ha₀ h0 hb₀
   let T := slabFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
     (H := edgeRowHeight Δ F ρ) (c := 4 * Δ)
-    (fun y hy => ball_subset_ball (by linarith) (P.slabOpen_subset hy))
+    (fun y hy => _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset hy))
     (fun y hy hf hH => P.slab_subset y hy (by rw [hf, abs_zero]; positivity) hH)
   have hsub : ∀ y : P.slabOpen, (y : M) ∈ ball P.center (100 * Δ) := fun y =>
-    ball_subset_ball (by linarith) (P.slabOpen_subset y.2)
+    _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset y.2)
   have hcoordc : Continuous P.coord := P.lipschitz.continuous
   let θ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
       edgeRowHeight Δ F ρ y ≤ 4 * Δ} × Ioo a₀ b₀ → P.slabOpen :=
@@ -82,8 +82,7 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
             continuous_invFun := (T.continuous.comp (hRc.subtype_mk _)).prodMk
               ((hcoordc.comp continuous_subtype_val).subtype_mk _) }, fun p => hθcoord p,
     fun x => ?_, fun p => ?_⟩
-  ·
-    have hz := (hRret (θ p) (by rw [hθcoord]; exact p.2.2) (by linarith [hθH p])).snd
+  · have hz := (hRret (θ p) (by rw [hθcoord]; exact p.2.2) (by linarith [hθH p])).snd
     have hinj := hΘinj (hz.trans rfl)
     have h1 : (⟨R (θ p), (hRret (θ p) (by rw [hθcoord]; exact p.2.2)
         (by linarith [hθH p])).fst⟩ : {y : P.slabOpen // P.coord y = 0 ∧
@@ -92,17 +91,14 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
     refine Prod.ext ?_ (Subtype.ext h2)
     change T ⟨R (θ p), _⟩ = p.1
     rw [h1, Homeomorph.apply_symm_apply]
-  ·
-    apply Subtype.ext
+  · apply Subtype.ext
     have hz := (hRret (y' y) y.2.2.1 (hy'H y)).snd
     change ((Θ' (T.symm (T ⟨R (y' y), hRmem y⟩), ⟨P.coord y.1, y.2.2.1⟩) : P.slabOpen) : M) = y.1
     rw [Homeomorph.symm_apply_apply, hz]
-  ·
-    change ((Θ' (T.symm x, ⟨0, h0⟩) : P.slabOpen) : M) = x
+  · change ((Θ' (T.symm x, ⟨0, h0⟩) : P.slabOpen) : M) = x
     rw [hΘ0]
     rfl
-  ·
-    change edgeRowHeight Δ F ρ (θ p : M) = 4 * Δ ↔ edgeRowHeight Δ F ρ (p.1 : M) = 4 * Δ
+  · change edgeRowHeight Δ F ρ (θ p : M) = 4 * Δ ↔ edgeRowHeight Δ F ρ (p.1 : M) = 4 * Δ
     have hp1 : edgeRowHeight Δ F ρ ((T.symm p.1 : P.slabOpen) : M) =
         edgeRowHeight Δ F ρ (p.1 : M) := rfl
     constructor
@@ -128,7 +124,7 @@ theorem EdgeDiskPacket.slab_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ �
       change edgeRowHeight Δ F ρ ((Θ' (T.symm p.1, ⟨p.2.1, p.2.2⟩) : P.slabOpen) : M) = 4 * Δ
       rw [hH, hp1, h]
 
-theorem EdgeDiskPacket.fibre_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskPacket.fibre_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     ∃ φ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
           edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ
@@ -139,7 +135,7 @@ theorem EdgeDiskPacket.fibre_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ 
     ⟨by linarith, by linarith⟩
   have haI : a ∈ Ioo (-((|a| + 4 * Δ) / 2)) ((|a| + 4 * Δ) / 2) :=
     ⟨by linarith [neg_abs_le a], by linarith [le_abs_self a]⟩
-  obtain ⟨Φ, hcoord, -, hrim⟩ := P.slab_homeomorph_EDP3 hΔ (by linarith) h0 (by linarith)
+  obtain ⟨Φ, hcoord, -, hrim⟩ := P.slab_homeomorph hΔ (by linarith) h0 (by linarith)
   refine ⟨{ toFun := fun x => ⟨(Φ (x, ⟨a, haI⟩) : M), (Φ (x, ⟨a, haI⟩)).2.1, hcoord _,
               (Φ (x, ⟨a, haI⟩)).2.2.2⟩
             invFun := fun y => (Φ.symm ⟨y.1, y.2.1, by rw [y.2.2.1]; exact haI, y.2.2.2⟩).1
@@ -162,7 +158,7 @@ theorem EdgeDiskPacket.fibre_homeomorph_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ 
   change (Φ (q.1, ⟨a, haI⟩) : M) = y.1
   rw [he, hq, Homeomorph.apply_symm_apply]
 
-theorem EdgeDiskPacket.fibre_closedCell_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskPacket.fibre_closedCell (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     Nonempty ({y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = a ∧
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧
@@ -170,7 +166,7 @@ theorem EdgeDiskPacket.fibre_closedCell_EDP3 (P : EdgeDiskPacket g hEnorm Δ σ 
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} ∧
       ConnectedSpace {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = a ∧
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} := by
-  obtain ⟨φ, -⟩ := P.fibre_homeomorph_EDP3 hΔ ha
+  obtain ⟨φ, -⟩ := P.fibre_homeomorph hΔ ha
   obtain ⟨⟨ψ⟩, hc, hconn⟩ := P.fibre_homeomorph_closedCell hΔ
   exact ⟨⟨φ.symm.trans ψ⟩, φ.compactSpace, φ.connectedSpace_iff.mp hconn⟩
 

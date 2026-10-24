@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.BundleMultilinear
-import DifferentialGeometry.Tensor.Mixed.Multilinear
+import DifferentialGeometry.Analysis.Multilinear.Mixed.Multilinear
 
 noncomputable section
 

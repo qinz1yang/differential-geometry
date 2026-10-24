@@ -8,7 +8,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem scalar_abs_le_of_bounded_trace_CX11
+theorem scalar_abs_le_of_bounded_trace
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -24,7 +24,7 @@ theorem scalar_abs_le_of_bounded_trace_CX11
   norm_num [ThreeSpace] at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hroot (by norm_num))
 
-theorem scalar_bddAbove_of_trace_family_CX11
+theorem scalar_bddAbove_of_trace_family
     (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) {K : ℝ}
     (W : Set ((v : Icc (0 : ℝ) H.horizon) × (H.stageAt v).Carrier))
     (hW : ∀ z ∈ W, ∃ (hav : a ≤ z.1), z.1 ≤ t ∧
@@ -34,6 +34,6 @@ theorem scalar_bddAbove_of_trace_family_CX11
   refine ⟨9 * |K|, ?_⟩
   rintro R ⟨z, hz, rfl⟩
   obtain ⟨hav, _, A, hA⟩ := hW z hz
-  exact (le_abs_self _).trans (scalar_abs_le_of_bounded_trace_CX11 H (hat := hav) A hA)
+  exact (le_abs_self _).trans (scalar_abs_le_of_bounded_trace H (hat := hav) A hA)
 
 end DifferentialGeometry.RicciFlow.LongTime

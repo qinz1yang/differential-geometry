@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem hdistW_eventSlab_guarded_P6GW :
+theorem hdistW_eventSlab_guarded :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
@@ -87,7 +88,7 @@ theorem hdistW_eventSlab_guarded_P6GW :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       (∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsDerivative Ctime (Cg * R n)
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount)) →
@@ -122,14 +123,14 @@ theorem hdistW_eventSlab_guarded_P6GW :
     Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood hslabSel Cgrad hC2
     hC20 hL hsmall hclock hRr hwin a₁ ha₁ hpin
   subst hKh
-  have hin := topAnchorInputs_guarded_P6GW hβ hβ2 hjt htj hcan hqcan hpar hscale
+  have hin := topAnchorInputs_guarded hβ hβ2 hjt htj hcan hqcan hpar hscale
     hθcap hphi hpinch hnot hT₀ hRt hCg hgood hσ hyG hRn hR hRlim hslabSel hL hεg hκ hradii hC2 hwin
     hC20 hsmall hclock hRr ha₁ hpin hkappa
-  have hanc := hanchor0_event_of_topInputsGuarded_P6GW hβ hjt htj hin
-  exact ObservedHistory.hdistW_of_firstExit_P6DW (fun n => (K n).toHistory) Tn aSeed σ haT hsT has
+  have hanc := hanchor0_event_of_topInputsGuarded hβ hjt htj hin
+  exact ObservedHistory.hdistW_of_firstExit (fun n => (K n).toHistory) Tn aSeed σ haT hsT has
     pT seedTrace y R L hR r hL hsmall hclock hRr hwin ha₁ hpin
-    (hσev_of_selection_P6AN3 hjt htj (fun n => (K n).toHistory) rfl σ hσ)
-    (ObservedHistory.hscalW_eventually_of_subseqDriver_P6AN2 (fun n => (K n).toHistory) Tn aSeed σ
+    (hσev_of_selection hjt htj (fun n => (K n).toHistory) rfl σ hσ)
+    (ObservedHistory.hscalW_eventually_of_subseqDriver (fun n => (K n).toHistory) Tn aSeed σ
       haT hsT has pT seedTrace y R L hR (fun φ hφ _ => hdepthA hanc φ hφ))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

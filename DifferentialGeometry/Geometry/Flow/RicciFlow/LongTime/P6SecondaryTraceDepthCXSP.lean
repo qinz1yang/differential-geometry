@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem secondary_depth_lt_uniform_window_CXSP
+theorem secondary_depth_lt_uniform_window
     {C L Q R β0 : ℝ} (hC : 1 ≤ C) (hL : 3 ≤ L) (hQ : 0 < Q)
     (hR : L - 1 < R / Q) (hβ : 0 < β0) :
     0 < β0 / (2 * (C + 1)) ∧
@@ -40,7 +40,7 @@ theorem secondary_depth_lt_uniform_window_CXSP
   convert hstrict using 1
   ring
 
-theorem secondary_trace_start_of_uniform_window_CXSP
+theorem secondary_trace_start_of_uniform_window
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {x : (H.stageAt t).Carrier}
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x)
@@ -51,7 +51,7 @@ theorem secondary_trace_start_of_uniform_window_CXSP
       H.time first < (t : ℝ) - (β0 / (2 * (C + 1))) / R ∧
       ∃ hfirst : first ≤ H.activeStage t,
         Nonempty (BackwardPointTrace H first (H.activeStage t) hfirst x) := by
-  obtain ⟨_hθ, hdepth⟩ := secondary_depth_lt_uniform_window_CXSP hC hL hQ hR hβ
+  obtain ⟨_hθ, hdepth⟩ := secondary_depth_lt_uniform_window hC hL hQ hR hβ
   refine ⟨H.activeStage a, ?_, H.activeStage_mono hat, ⟨B⟩⟩
   have ha := H.activeStage_time_le a
   rw [hclock] at ha

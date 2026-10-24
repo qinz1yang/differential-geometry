@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers3_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -91,7 +93,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
       metricScalarAt (scaleMetric (A.flow.scalar T x.val) (zero_lt_one.trans_le hQ)
         (A.endpointTerminalLimitMetric (H.stage (Fin.last H.eventCount))).metric) (pt k) := by
     rw [A.scaled_endpoint_scalar_eq, ← mul_assoc, mul_inv_cancel₀ hQpos.ne', one_mul]
-  refine RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6L H A x hQ hPhi
+  refine Topology.RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_region H A x hQ hPhi
     hlam hθ htrace hqQ U hgradient hW hK hL (fun k => (pt k).val) (by rw [hpt0]) (fun k hk => ?_)
     hchainU hendU (fun k hk => ?_) ?_ ?_ hT hD
   · rw [hflow k]

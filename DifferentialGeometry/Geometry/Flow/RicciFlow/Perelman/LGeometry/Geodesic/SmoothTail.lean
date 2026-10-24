@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Taylor
 import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

@@ -106,7 +106,7 @@ theorem basis_coord_eq_sum_inv_inner
     _ = basis.coord a V := by
           simp
 
-theorem rm13_dualCoord_apply_eq_sum_inv_flat
+theorem dualCoord_apply_eq_sum_inv_flat
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -187,7 +187,7 @@ theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
           Rm13 x (dualToCotangent (I := I) (basis.coord i))
             (vec3 (basis i) Y curvatureVector) := by
           refine Finset.sum_congr rfl fun i _ => ?_
-          exact (rm13_dualCoord_apply_eq_sum_inv_flat (I := I) g basis gInv hinv
+          exact (dualCoord_apply_eq_sum_inv_flat (I := I) g basis gInv hinv
             (Rm13 x) i (basis i) Y curvatureVector).symm
     _ = ricciFromRm13At (I := I) (M := M) (Rm13 x)
           (vec2 Y curvatureVector) := by

@@ -35,7 +35,7 @@ theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpa
   have h200 : (200 : ℝ) ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβpos]
     linarith
-  have hxβ : x ∈ ball q β⁻¹ := ball_subset_ball h200 hx
+  have hxβ : x ∈ ball q β⁻¹ := _root_.Metric.ball_subset_ball h200 hx
   have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβpos)
   have hdist := F.distortion x hxβ q hq
   have hp : (F.toFun q).fst = 0 := by
@@ -49,7 +49,7 @@ theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpa
   · rw [hsnd]
     exact (hres x hx).le
 
-theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
+theorem exists_circleChart_with_tests_residual_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -97,7 +97,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
           ‖mvfderiv (I := 𝓘(ℝ, E3)) c.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ) := by
   obtain ⟨a₀, ha₀, -, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, 0, 0}
-  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale_LC87.{u}
+  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale.{u}
   refine ⟨min a₂ a₀, lt_min ha₂ ha₀, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK⟩ := hK γ hγ hγ1
   refine ⟨min β₀ (min a₀ (1 / 200)), lt_min hβ₀ (lt_min ha₀ (by norm_num)),

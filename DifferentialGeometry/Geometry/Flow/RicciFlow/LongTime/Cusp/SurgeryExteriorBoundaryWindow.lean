@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorBoundaryDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,12 +13,12 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
+theorem exists_boundaryWindow (cores : PersistentHyperbolicCores F K)
     (S : ∀ i, Set (cores.model i).Carrier) (hS : ∀ i, IsCompact (S i))
     (hdom : ∀ i, S i ⊆ cores.domain i cores.start) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
       (c : ℝ) (U : ∀ i, Set (cores.model i).Carrier)
-      (_ : ∀ i, SmoothDatumC_CPD8 F.observation cores.start (cores.map i) N (Ico cores.start c)
+      (_ : ∀ i, SmoothDatumC F.observation cores.start (cores.map i) N (Ico cores.start c)
         (U i) Fs Ls hFL),
       cores.start < c ∧ (∀ i, IsOpen (U i)) ∧
       (∀ i, S i ⊆ U i) ∧
@@ -33,7 +34,7 @@ theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
     with hS'def
   have hS'c : ∀ i, IsCompact (S' i) := fun i => (hS i).insert _
   have hS'd : ∀ i, S' i ⊆ cores.domain i τ₀ := fun i =>
-    insert_subset (basepoint_mem_domain_CPD7 cores i le_rfl) (hdom i)
+    insert_subset (basepoint_mem_domain cores i le_rfl) (hdom i)
   have hex : ∀ i (y : (cores.model i).Carrier), y ∈ S' i →
       ∃ _ : PersistentModelPatch F (cores.model i) cores.start cores.accuracy (cores.domain i)
         (cores.map i) τ₀ y, True := fun i y hy =>
@@ -73,9 +74,9 @@ theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
     refine ⟨(cores.start_pos.trans_le ht.1).le, ?_⟩
     rw [F.observation.horizon_eq]; exact (hJV t ht).1.le
   let Fk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx_CPD6 (towerEmb_CPD6 F.observation (pk k).n N (hN k)).le (pk k).first
+    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).first
   let Lk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx_CPD6 (towerEmb_CPD6 F.observation (pk k).n N (hN k)).le (pk k).last
+    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).last
   let Fs := Finset.univ.sup Fk
   let Ls := Finset.univ.inf Lk
   have hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
@@ -83,8 +84,8 @@ theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
       (F.observation.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls := by
     intro t h0 h1 ht
     refine ⟨Finset.sup_le fun k _ => ?_, Finset.le_inf fun k _ => ?_⟩
-    · exact ((patchSmoothDatumC_CPD8 (pk k) N (hN k)).stages t (hJk k ht)).1
-    · exact ((patchSmoothDatumC_CPD8 (pk k) N (hN k)).stages t (hJk k ht)).2
+    · exact ((patchSmoothDatumC (pk k) N (hN k)).stages t (hJk k ht)).1
+    · exact ((patchSmoothDatumC (pk k) N (hN k)).stages t (hJk k ht)).2
   have hFL : Fs ≤ Ls :=
     let h := hst τ₀ (hJh τ₀ ⟨le_rfl, hc⟩).1 (hJh τ₀ ⟨le_rfl, hc⟩).2 ⟨le_rfl, hc⟩
     h.1.trans h.2
@@ -98,7 +99,7 @@ theorem exists_boundaryWindow_CPD8 (cores : PersistentHyperbolicCores F K)
   refine ⟨N, Fs, Ls, hFL, c, fun i => ⋃ k : {y // y ∈ T i}, ((pk ⟨i, k⟩).neighborhood : Set _),
     fun i => ?_, hc, fun i => ?_, fun i => ?_, ?_, hJh, hst⟩
   · haveI := hne i
-    exact smoothDatumC_ofPatches_CPD8 (F := F) (Hm := cores.model i) (T₀ := cores.start)
+    exact smoothDatumC_ofPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
       (α := cores.accuracy) (domain := cores.domain i) (f := cores.map i) (t₀ := τ₀)
       (ι := {y // y ∈ T i}) (fun k => k.1.1)
       (fun k : {y // y ∈ T i} => pk ⟨i, k⟩) N (fun k : {y // y ∈ T i} => hN ⟨i, k⟩) J

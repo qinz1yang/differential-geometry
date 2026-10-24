@@ -17,6 +17,8 @@ import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 section
 

@@ -71,3 +71,28 @@ theorem mixed_of_dense
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 end
+
+namespace DifferentialGeometry.Analysis
+
+theorem coercive_of_denseRange
+    {X H : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
+    (e : X → H) (he : DenseRange e) (hnorm : ∀ x, ‖e x‖ = ‖x‖)
+    (B : H →L[ℝ] H →L[ℝ] ℝ) {c : ℝ} (_hc : 0 < c)
+    (h : ∀ x, c * ‖x‖ ^ 2 ≤ B (e x) (e x)) :
+    ∀ u : H, c * ‖u‖ ^ 2 ≤ B u u := by
+  have hclosed : IsClosed {u : H | c * ‖u‖ ^ 2 ≤ B u u} := by
+    exact isClosed_le (continuous_const.mul (continuous_norm.pow 2))
+      (B.continuous.clm_apply continuous_id)
+  have hrange : Set.range e ⊆ {u : H | c * ‖u‖ ^ 2 ≤ B u u} := by
+    rintro _ ⟨x, rfl⟩
+    change c * ‖e x‖ ^ 2 ≤ B (e x) (e x)
+    rw [hnorm x]
+    exact h x
+  have huniv : (Set.univ : Set H) ⊆ {u : H | c * ‖u‖ ^ 2 ≤ B u u} := by
+    rw [← he.closure_eq]
+    exact hclosed.closure_subset_iff.mpr hrange
+  intro u
+  exact huniv (Set.mem_univ u)
+
+end DifferentialGeometry.Analysis

@@ -1,6 +1,9 @@
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
 import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Analysis.Calculus.IntermediateValue
+import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
+import DifferentialGeometry.Analysis.ODE.LevelFlow
 
 namespace DifferentialGeometry.Topology.Morse.CellAttachment
 
@@ -86,90 +89,79 @@ theorem modelModifiedStretchMap_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (c ε
       ‖posPart hk y‖ ^ 2 * (‖negPart hk y‖ ^ 2 + r ^ 2) /
         (‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε) := by
   rw [modelModifiedStretchMap_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  rw [Real.sq_sqrt]
-  · ring
-  · have hpos := modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hy
-    have hnum : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      nlinarith only [sq_nonneg ‖negPart hk y‖, sq_nonneg r]
-    exact div_nonneg hnum (le_of_lt hpos)
-
+  have hA : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 :=
+    add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hD : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hy
+  rw [DifferentialGeometry.Analysis.InnerProductSpace.norm_smul_sqrt_div_sq hA hD]
+  ring
 theorem modelModifiedStretchMap_mem_upper {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ)
     {y : MorseModel n} (hy : modifiedNormalForm hk c ε δ y ≤ c - ε) :
     morseNormalForm hk c (modelModifiedStretchMap hk ε r δ y) ≤ c + r ^ 2 / 2 := by
-  have hsq := modelModifiedStretchMap_posPart_norm_sq hk c ε r δ hε hδ y hy
-  rw [morseNormalForm_split]
-  rw [modelModifiedStretchMap_negPart]
-  have hle : ‖posPart hk (modelModifiedStretchMap hk ε r δ y)‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    have hd : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
-      modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hy
-    have hnonneg : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      nlinarith only [sq_nonneg ‖negPart hk y‖, sq_nonneg r]
-    have hle' : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
-      (modifiedNormalForm_sublevel_iff hk c ε δ y).1 hy
-    rw [hsq]
-    have hmul : ‖posPart hk y‖ ^ 2 * (‖negPart hk y‖ ^ 2 + r ^ 2) ≤
-        (‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε) *
-          (‖negPart hk y‖ ^ 2 + r ^ 2) := by
-      exact mul_le_mul_of_nonneg_right hle' hnonneg
-    rw [div_le_iff₀ hd]
-    nlinarith only [hmul]
+  have hD : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hy
+  have hv : ‖posPart hk y‖ ^ 2 ≤
+      (fun _ : EuclideanSpace ℝ (Fin k) =>
+        ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε) (negPart hk y) :=
+    (modifiedNormalForm_sublevel_iff hk c ε δ y).1 hy
+  have hle : ‖posPart hk (modelModifiedStretchMap hk ε r δ y)‖ ^ 2 ≤
+      ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    rw [modelModifiedStretchMap_posPart]
+    exact DifferentialGeometry.Analysis.InnerProductSpace.radialStretch_mem_sublevel
+      (fun _ : EuclideanSpace ℝ (Fin k) =>
+        ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε)
+      r (fun _ => hD) (u := negPart hk y) (v := posPart hk y) hv
+  rw [morseNormalForm_split, modelModifiedStretchMap_negPart]
   nlinarith only [hle]
-
 theorem modelModifiedStretchMap_boundary {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) {y : MorseModel n}
     (hy : modifiedNormalForm hk c ε δ y = c - ε) :
     morseNormalForm hk c (modelModifiedStretchMap hk ε r δ y) = c + r ^ 2 / 2 := by
-  have hmem : modifiedNormalForm hk c ε δ y ≤ c - ε := le_of_eq hy
-  have hsq := modelModifiedStretchMap_posPart_norm_sq hk c ε r δ hε hδ y hmem
-  rw [morseNormalForm_split]
-  rw [modelModifiedStretchMap_negPart]
-  have hle' : ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε := by
-    have hiff := modifiedNormalForm_sublevel_iff hk c ε δ y
-    have hge : ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε ≤
-        ‖posPart hk y‖ ^ 2 := by
-      rw [modifiedNormalForm_eq_sub_dip, morseNormalForm_split] at hy
-      dsimp [modelModifiedDip] at hy ⊢
-      nlinarith
-    exact le_antisymm (hiff.1 (le_of_eq hy)) hge
-  have hd : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
-    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hmem
+  have hD : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ (le_of_eq hy)
+  have hle : ‖posPart hk y‖ ^ 2 ≤
+      ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    (modifiedNormalForm_sublevel_iff hk c ε δ y).1 (le_of_eq hy)
+  have hge : ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε ≤
+      ‖posPart hk y‖ ^ 2 := by
+    rw [modifiedNormalForm_eq_sub_dip, morseNormalForm_split] at hy
+    dsimp [modelModifiedDip] at hy ⊢
+    nlinarith
+  have hv : ‖posPart hk y‖ ^ 2 =
+      ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    le_antisymm hle hge
   have hnorm : ‖posPart hk (modelModifiedStretchMap hk ε r δ y)‖ ^ 2 =
       ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    rw [hsq, hle']
-    field_simp [ne_of_gt hd]
-  rw [hnorm]
+    rw [modelModifiedStretchMap_posPart]
+    exact DifferentialGeometry.Analysis.InnerProductSpace.radialStretch_mem_boundary
+      (fun _ : EuclideanSpace ℝ (Fin k) =>
+        ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε)
+      r (fun _ => hD) (u := negPart hk y) (v := posPart hk y) hv
+  rw [morseNormalForm_split, modelModifiedStretchMap_negPart, hnorm]
   ring
-
 theorem modelModifiedStretchMap_strict {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hr : 0 < r ^ 2) {y : MorseModel n}
     (hy : modifiedNormalForm hk c ε δ y < c - ε) :
     morseNormalForm hk c (modelModifiedStretchMap hk ε r δ y) < c + r ^ 2 / 2 := by
-  have hmem : modifiedNormalForm hk c ε δ y ≤ c - ε := le_of_lt hy
-  have hsq := modelModifiedStretchMap_posPart_norm_sq hk c ε r δ hε hδ y hmem
-  rw [morseNormalForm_split]
-  rw [modelModifiedStretchMap_negPart]
-  have hle' : ‖posPart hk y‖ ^ 2 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε := by
+  have hD : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
+    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ (le_of_lt hy)
+  have hA : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    nlinarith only [sq_nonneg ‖negPart hk y‖, hr]
+  have hlt : ‖posPart hk y‖ ^ 2 <
+      ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε := by
     rw [modifiedNormalForm_eq_sub_dip, morseNormalForm_split] at hy
     dsimp [modelModifiedDip] at hy ⊢
     nlinarith
-  have hd : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε :=
-    modelModifiedDip_sublevel_denom_pos hk c ε δ hε hδ hmem
   have hnorm : ‖posPart hk (modelModifiedStretchMap hk ε r δ y)‖ ^ 2 <
       ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    rw [hsq]
-    have hpos : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by nlinarith only [sq_nonneg ‖negPart hk y‖, hr]
-    have hmul : ‖posPart hk y‖ ^ 2 * (‖negPart hk y‖ ^ 2 + r ^ 2) <
-        (‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε) *
-          (‖negPart hk y‖ ^ 2 + r ^ 2) := by
-      exact mul_lt_mul_of_pos_right hle' hpos
-    rw [div_lt_iff₀ hd]
-    nlinarith only [hmul]
+    rw [modelModifiedStretchMap_posPart]
+    exact DifferentialGeometry.Analysis.InnerProductSpace.radialStretch_mem_strict
+      (fun _ : EuclideanSpace ℝ (Fin k) =>
+        ‖negPart hk y‖ ^ 2 + 2 * modelModifiedDip hk ε δ y - 2 * ε)
+      r (fun _ => hD) (u := negPart hk y) (v := posPart hk y) hA hlt
+  rw [morseNormalForm_split, modelModifiedStretchMap_negPart]
   nlinarith only [hnorm]
-
 def modGammaSqrt (δ : ℝ) (u : ℝ) : ℝ := modGamma δ (Real.sqrt u)
 
 theorem modGammaSqrt_antitone {δ : ℝ} (hδ : 0 ≤ δ) : AntitoneOn (modGammaSqrt δ) (Ici (0 : ℝ)) := by
@@ -215,33 +207,25 @@ theorem modelModifiedFiberDip_zero {ε δ s : ℝ} (hδ : 0 < δ) :
   rw [hg]
   ring
 
-theorem exists_modelModifiedFiberRoot (ε δ r s w2 : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
+private theorem existsUnique_modelModifiedFiberRoot (ε δ r s w2 : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
     (hr : r ≠ 0) (hs : 0 ≤ s) (hw : 0 ≤ w2) :
-    ∃ u : ℝ, 0 ≤ u ∧
+    ∃! u : ℝ, 0 ≤ u ∧
       u * (s + r ^ 2) = w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) := by
-  let F : ℝ → ℝ := fun u => u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε)
+  let F : ℝ → ℝ := fun u =>
+    u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε)
   have hsr : 0 < s + r ^ 2 := by
     have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
     nlinarith only [hs, hr2]
-  have hF0 : F 0 ≤ 0 := by
+  have hmono : StrictMonoOn F (Set.Ici 0) := by
+    intro u hu v hv huv
+    have hD : modelModifiedFiberDip ε δ s v ≤ modelModifiedFiberDip ε δ s u :=
+      modelModifiedFiberDip_antitone (le_of_lt hε) (le_of_lt hδ) hu hv huv.le
+    have h1 : 0 < (v - u) * (s + r ^ 2) := mul_pos (sub_pos.mpr huv) hsr
+    have h2 : 0 ≤ 2 * w2 * (modelModifiedFiberDip ε δ s u - modelModifiedFiberDip ε δ s v) :=
+      mul_nonneg (mul_nonneg (by norm_num) hw) (sub_nonneg.mpr hD)
     dsimp [F]
-    rw [modelModifiedFiberDip_zero hδ]
-    have hden : 0 ≤ s + 2 * modMu ε s - 2 * ε := modMu_denom_lower hε hs
-    nlinarith only [hw, hden]
-  have hq : 0 ≤ w2 * (s + ε) / (s + r ^ 2) := by
-    have hsε : 0 ≤ s + ε := by nlinarith only [hs, hε]
-    exact div_nonneg (mul_nonneg hw hsε) (le_of_lt hsr)
-  obtain ⟨M, hM⟩ := exists_gt (w2 * (s + ε) / (s + r ^ 2))
-  let U : ℝ := M + 1
-  have hFUp : 0 < F U := by
-    dsimp [F, U]
-    have hbd : s + 2 * modelModifiedFiberDip ε δ s U - 2 * ε ≤ s + ε := by
-      have hDle : modelModifiedFiberDip ε δ s U ≤ 3 / 2 * ε := modelModifiedFiberDip_le (le_of_lt hε)
-      nlinarith
-    have hstep : w2 * (s + ε) < M * (s + r ^ 2) := (div_lt_iff₀ hsr).mp hM
-    have h1 : (M + 1) * (s + r ^ 2) - w2 * (s + ε) > 0 := by nlinarith only [hstep, hsr]
-    nlinarith only [hw, hbd, h1]
-  have hcont : ContinuousOn F (Icc 0 U) := by
+    nlinarith only [h1, h2]
+  have hcont : ContinuousOn F (Set.Ici 0) := by
     have hcd : Continuous (fun u : ℝ => modelModifiedFiberDip ε δ s u) := by
       dsimp [modelModifiedFiberDip, modGammaSqrt]
       have hc1 : Continuous (fun u : ℝ => modMu ε s) := continuous_const
@@ -250,51 +234,51 @@ theorem exists_modelModifiedFiberRoot (ε δ r s w2 : ℝ) (hε : 0 < ε) (hδ :
       exact hc1.mul hc2
     dsimp [F]
     fun_prop
-  have himg : (0 : ℝ) ∈ F '' Icc 0 U := by
-    have hUpos : 0 < U := by
-      dsimp [U]
-      have hMpos : 0 < M := lt_of_le_of_lt hq hM
-      linarith
-    exact intermediate_value_Icc (le_of_lt hUpos) hcont ⟨hF0, le_of_lt hFUp⟩
-  rcases himg with ⟨u, hu, hFu⟩
-  refine ⟨u, hu.1, ?_⟩
-  dsimp [F] at hFu
-  linarith
+  have hF0 : F 0 ≤ 0 := by
+    dsimp [F]
+    rw [modelModifiedFiberDip_zero hδ]
+    have hden : 0 ≤ s + 2 * modMu ε s - 2 * ε := modMu_denom_lower hε hs
+    nlinarith only [hw, hden]
+  have hFU : ∃ U, 0 < U ∧ 0 < F U := by
+    have hq : 0 ≤ w2 * (s + ε) / (s + r ^ 2) := by
+      have hsε : 0 ≤ s + ε := by nlinarith only [hs, hε]
+      exact div_nonneg (mul_nonneg hw hsε) (le_of_lt hsr)
+    obtain ⟨M, hM⟩ := exists_gt (w2 * (s + ε) / (s + r ^ 2))
+    refine ⟨M + 1, by linarith [lt_of_le_of_lt hq hM], ?_⟩
+    dsimp [F]
+    have hbd : s + 2 * modelModifiedFiberDip ε δ s (M + 1) - 2 * ε ≤ s + ε := by
+      have hDle : modelModifiedFiberDip ε δ s (M + 1) ≤ 3 / 2 * ε :=
+        modelModifiedFiberDip_le (le_of_lt hε)
+      nlinarith
+    have hstep : w2 * (s + ε) < M * (s + r ^ 2) := (div_lt_iff₀ hsr).mp hM
+    have h1 : (M + 1) * (s + r ^ 2) - w2 * (s + ε) > 0 := by nlinarith only [hstep, hsr]
+    nlinarith only [hw, hbd, h1]
+  obtain ⟨u, hu, huniq⟩ :=
+    DifferentialGeometry.Analysis.existsUnique_nonneg_eq_zero_of_continuousOn_strictMono
+      hcont hmono hF0 hFU
+  refine ⟨u, ⟨hu.1, ?_⟩, ?_⟩
+  · dsimp [F] at hu
+    linarith
+  · intro v hv
+    apply huniq v
+    refine ⟨hv.1, ?_⟩
+    dsimp [F]
+    linarith [hv.2]
+
+theorem exists_modelModifiedFiberRoot (ε δ r s w2 : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
+    (hr : r ≠ 0) (hs : 0 ≤ s) (hw : 0 ≤ w2) :
+    ∃ u : ℝ, 0 ≤ u ∧
+      u * (s + r ^ 2) = w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) :=
+  (existsUnique_modelModifiedFiberRoot ε δ r s w2 hε hδ hr hs hw).exists
 
 theorem modelModifiedFiberRoot_unique (ε δ r s w2 : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
     (hr : r ≠ 0) (hs : 0 ≤ s) (hw : 0 ≤ w2)
     {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hu' : u * (s + r ^ 2) = w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε))
     (hv' : v * (s + r ^ 2) = w2 * (s + 2 * modelModifiedFiberDip ε δ s v - 2 * ε)) :
-    u = v := by
-  by_contra huv
-  have hlt := lt_or_gt_of_ne huv
-  have hsr : 0 < s + r ^ 2 := by
-    have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hs, hr2]
-  rcases hlt with hlt | hgt
-  · have hmono : u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) <
-      v * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s v - 2 * ε) := by
-      have hD : modelModifiedFiberDip ε δ s v ≤ modelModifiedFiberDip ε δ s u :=
-        modelModifiedFiberDip_antitone (le_of_lt hε) (le_of_lt hδ) hu hv (le_of_lt hlt)
-      have hd : 0 < (v - u) * (s + r ^ 2) := mul_pos (sub_pos.mpr hlt) hsr
-      nlinarith
-    have heq : u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) =
-        v * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s v - 2 * ε) := by
-      rw [hu', hv']
-      ring
-    exact (not_lt_of_ge (le_of_eq heq.symm)) hmono
-  · have hmono : v * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s v - 2 * ε) <
-      u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) := by
-      have hD : modelModifiedFiberDip ε δ s u ≤ modelModifiedFiberDip ε δ s v :=
-        modelModifiedFiberDip_antitone (le_of_lt hε) (le_of_lt hδ) hv hu (le_of_lt hgt)
-      have hd : 0 < (u - v) * (s + r ^ 2) := mul_pos (sub_pos.mpr hgt) hsr
-      nlinarith
-    have heq : v * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s v - 2 * ε) =
-        u * (s + r ^ 2) - w2 * (s + 2 * modelModifiedFiberDip ε δ s u - 2 * ε) := by
-      rw [hv', hu']
-      ring
-    exact (not_lt_of_ge (le_of_eq heq.symm)) hmono
+    u = v :=
+  (existsUnique_modelModifiedFiberRoot ε δ r s w2 hε hδ hr hs hw).unique
+    ⟨hu, hu'⟩ ⟨hv, hv'⟩
 
 noncomputable def modelModifiedFiberRoot (ε δ r : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0)
     (s w2 : ℝ) : ℝ :=
@@ -403,20 +387,15 @@ theorem modelModifiedUnstretchMap_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε
         (‖negPart hk y‖ ^ 2 + r ^ 2) := by
   dsimp [modelModifiedUnstretchMap, modelModifiedUnstretchFactor]
   rw [posPart_recombine]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  rw [Real.sq_sqrt]
-  · field_simp
-  · have hsr : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-      nlinarith only [sq_nonneg ‖negPart hk y‖, hr2]
-    have hden : 0 ≤ ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2)
-        (modelModifiedFiberRoot ε δ r hε hδ hr (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2)) - 2 * ε :=
-      modelModifiedFiberDenom_root_nonneg hε hδ hr (sq_nonneg ‖negPart hk y‖)
-        (sq_nonneg ‖posPart hk y‖)
-    exact div_nonneg hden (le_of_lt hsr)
-
+  have hsr : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
+    nlinarith only [sq_nonneg ‖negPart hk y‖, hr2]
+  have hden : 0 ≤ ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2)
+      (modelModifiedFiberRoot ε δ r hε hδ hr (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2)) - 2 * ε :=
+    modelModifiedFiberDenom_root_nonneg hε hδ hr (sq_nonneg ‖negPart hk y‖)
+      (sq_nonneg ‖posPart hk y‖)
+  rw [DifferentialGeometry.Analysis.InnerProductSpace.norm_smul_sqrt_div_sq hden hsr]
+  ring
 theorem modelModifiedUnstretchMap_mem_modified {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0)
     {y : MorseModel n} (hy : morseNormalForm hk c y ≤ c + r ^ 2 / 2) :
@@ -614,13 +593,6 @@ theorem modelModifiedUnstretchMap_strict {n k : ℕ} (hk : k ≤ n) (c ε r δ :
     rw [← hs_def]
     exact hltD)
 
-theorem sqrt_div_mul_sqrt_rev {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    Real.sqrt (a / b) * Real.sqrt (b / a) = 1 := by
-  have h1 : 0 ≤ a / b := div_nonneg (le_of_lt ha) (le_of_lt hb)
-  rw [← Real.sqrt_mul h1]
-  have hprod : (a / b) * (b / a) = 1 := by field_simp [ne_of_gt ha, ne_of_gt hb]
-  rw [hprod, Real.sqrt_one]
-
 theorem modelModifiedUnstretchFactor_of_root {ε δ r s w2 u : ℝ} (hε : 0 < ε) (hδ : 0 < δ)
     (hr : r ≠ 0)
     (hroot : modelModifiedFiberRoot ε δ r hε hδ hr s w2 = u) :
@@ -687,23 +659,13 @@ theorem modelModifiedUnstretchMap_stretchMap {n k : ℕ} (hk : k ≤ n) (c ε r 
         rw [hfactor]
         rw [modelModifiedStretchMap_posPart]
         rw [hdeq]
-        rw [smul_smul]
         have hDpos' : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ
             (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2) - 2 * ε := by
           simpa [hdeq] using hd
-        have hscalar : Real.sqrt ((‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ
-              (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2) - 2 * ε) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-            Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / (‖negPart hk y‖ ^ 2 + 2 *
-              modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2) - 2 * ε)) = 1 :=
-          sqrt_div_mul_sqrt_rev hDpos' hsr
-        calc
-          (Real.sqrt ((‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2)
-                (‖posPart hk y‖ ^ 2) - 2 * ε) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-            Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / (‖negPart hk y‖ ^ 2 + 2 *
-                modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2) - 2 * ε))) •
-              posPart hk y
-              = (1 : ℝ) • posPart hk y := congrArg (fun t : ℝ => t • posPart hk y) hscalar
-          _ = posPart hk y := by simp
+        exact DifferentialGeometry.Analysis.InnerProductSpace.radialUnstretch_radialStretch
+          (fun _ : EuclideanSpace ℝ (Fin k) => ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ
+            (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2) - 2 * ε)
+          r (fun _ => hDpos') (u := negPart hk y) (v := posPart hk y) hsr
     _ = y := recombine_decompose hk y
 
 theorem modelModifiedStretchMap_unstretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
@@ -768,21 +730,15 @@ theorem modelModifiedStretchMap_unstretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ
         rw [modelModifiedDip_eq_fiber]
         rw [hzneg]
         rw [hsqz]
-        rw [smul_smul]
         dsimp [modelModifiedUnstretchFactor]
-        set D : ℝ := ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2)
-            (modelModifiedFiberRoot ε δ r hε hδ hr (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2)) - 2 * ε with hD_def
-        have hDpos' : 0 < D := by
-          rw [hD_def]
-          exact hDpos
-        have hscalar2 : Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / D) *
-            Real.sqrt (D / (‖negPart hk y‖ ^ 2 + r ^ 2)) = 1 :=
-          sqrt_div_mul_sqrt_rev hsr hDpos'
-        calc
-          (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / D) *
-            Real.sqrt (D / (‖negPart hk y‖ ^ 2 + r ^ 2))) • posPart hk y
-              = (1 : ℝ) • posPart hk y := congrArg (fun t : ℝ => t • posPart hk y) hscalar2
-          _ = posPart hk y := by simp
+        have hDpos' : 0 < ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ (‖negPart hk y‖ ^ 2)
+            (modelModifiedFiberRoot ε δ r hε hδ hr (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2)) - 2 * ε :=
+          hDpos
+        exact DifferentialGeometry.Analysis.InnerProductSpace.radialStretch_radialUnstretch
+          (fun _ : EuclideanSpace ℝ (Fin k) => ‖negPart hk y‖ ^ 2 + 2 * modelModifiedFiberDip ε δ
+            (‖negPart hk y‖ ^ 2)
+            (modelModifiedFiberRoot ε δ r hε hδ hr (‖negPart hk y‖ ^ 2) (‖posPart hk y‖ ^ 2)) - 2 * ε)
+          r (fun _ => hDpos') (u := negPart hk y) (v := posPart hk y) hsr
     _ = y := recombine_decompose hk y
 
 theorem recombine_pair_contDiff {n k : ℕ} (hk : k ≤ n) :

@@ -154,8 +154,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
       (fun i => (j i : N → Y i) ∘ c.symm) τ (hUo (x, r)) hVo hτ hτUV hf (chartCoeff G x) hB
       (fun S hS hSV => hconv x S hS (hSV.trans inter_subset_left)) hQ hQU
     refine hmain.congr (hUo (x, r)) hQU (fun i u hu => ?_) ?_
-    ·
-      have hgerm : ((j i : N → Y i) ∘ ⇑Φ ∘ cy.symm) =ᶠ[𝓝 u]
+    · have hgerm : ((j i : N → Y i) ∘ ⇑Φ ∘ cy.symm) =ᶠ[𝓝 u]
           (((j i : N → Y i) ∘ c.symm) ∘ τ) := by
         filter_upwards [(hUo (x, r)).mem_nhds hu] with u' hu'
         have hr : c.symm (c (Φ (cy.symm u'))) = Φ (cy.symm u') := c.left_inv hu'.2.1

@@ -221,7 +221,7 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
   let Qinner := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
   have hQinnerU : Qinner ⊆ Urealize := by
     intro p hp
-    exact ⟨Set.mem_univ p.time, Metric.ball_subset_ball hrR.le hp.2⟩
+    exact ⟨Set.mem_univ p.time, _root_.Metric.ball_subset_ball hrR.le hp.2⟩
   have hgauge : eParabolicC2HolderGaugeOn alpha Qinner
       (fun t x ↦ u t x) = eParabolicC2HolderGaugeOn alpha Qinner chartU :=
     eParabolicC2HolderGaugeOn_congr_of_eqOn_open
@@ -501,7 +501,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds
     intro p hp
     apply hpos p
     exact ⟨⟨hat₀.le.trans hp.1.1, hp.1.2.trans ht₁b.le⟩,
-      Metric.closedBall_subset_closedBall hrR.le hp.2⟩
+      _root_.Metric.closedBall_subset_closedBall hrR.le hp.2⟩
   obtain ⟨localScale, s, delta, _hdelta, _hdeltaScale, _hcover, hestimate⟩ :=
     exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
       (alpha := alpha) (Ksource := Ksource) (Kc := Kc) (Ku := Ku)
@@ -704,7 +704,7 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_
   have hQbufferU : Qbuffer ⊆ Urealize := by
     intro p hp
     exact ⟨Set.mem_univ p.time,
-      Metric.ball_subset_ball (hrBufferR.trans hRRext).le hp.2⟩
+      _root_.Metric.ball_subset_ball (hrBufferR.trans hRRext).le hp.2⟩
   have huC2 : IsParabolicC2On Qbuffer (fun t x ↦ u t x) := by
     constructor
     · intro p hp

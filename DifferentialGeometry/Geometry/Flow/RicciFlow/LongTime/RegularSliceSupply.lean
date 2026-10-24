@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedPresentationC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedRestrictionCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HK03Bridge_S132
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regular_history_canonical_of_supply_CXSP
+theorem regular_history_canonical_of_supply
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply_C11E F ε C1 C2)
+    {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply F ε C1 C2)
     {A : ℝ} (hA : 0 < A) :
     ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
@@ -37,12 +38,12 @@ theorem regular_history_canonical_of_supply_CXSP
   have htpos : 0 < (t : ℝ) := (H.time_nonneg _).trans_lt hage
   have htn : (t : ℝ) ≤ (n : ℝ) := t.2.2.trans_eq (F.tower.horizon_eq n)
   have hnotH : (t : ℝ) ∉ H.eventTimes :=
-    (LongTime.regular_iff_not_mem_eventTimes_S74 htpos).mp hage
+    (LongTime.regular_iff_not_mem_eventTimes htpos).mp hage
   have hnot : (t : ℝ) ∉ F.observation.eventTimes := fun he =>
-    hnotH ((LongTime.mem_eventTimes_history_iff_S132 (T := F.observation) n htpos htn).mp he)
+    hnotH ((LongTime.mem_event_times_history_iff (T := F.observation) n htpos htn).mp he)
   have hpreceding : (F.observation.observe t htpos.le).time
       (Fin.last (F.observation.observe t htpos.le).eventCount) < (t : ℝ) := by
-    obtain ⟨s₀, hs₀⟩ := LongTime.regularSlice_exists_of_not_eventTime_S37 F.observation t htpos hnot
+    obtain ⟨s₀, hs₀⟩ := LongTime.regularSlice_exists_of_not_eventTime F.observation t htpos hnot
     rcases s₀ with ⟨u, _hu, _hureg, hupre⟩
     change u = (t : ℝ) at hs₀
     subst u
@@ -65,24 +66,24 @@ theorem regular_history_canonical_of_supply_CXSP
   have hpK : HEq pK p := cast_heq _ _
   have hpSK : HEq pS pK := cast_heq _ _
   have hpS : HEq pS p := hpSK.trans hpK
-  have hpLift : LongTime.restrictPoint_CX2 H t uK pK = p :=
-    eq_of_heq ((LongTime.restrictPoint_heq_CX2 H t uK pK).trans hpK)
+  have hpLift : LongTime.restrictPoint H t uK pK = p :=
+    eq_of_heq ((LongTime.restrictPoint_heq H t uK pK).trans hpK)
   have hseedK : hasSmallParabolicCurvature K uK pK r := by
-    apply smallParabolicCurvature_restrict_iff_CXSP.mpr
+    apply small_parabolic_curvature_restrict_iff.mpr
     rw [hpLift]
     exact hsmall
-  have hseedS := smallParabolicCurvature_of_samePresentation_CXSP R us pS pK hpSK.symm r hseedK
+  have hseedS := smallParabolicCurvature_of_samePresentation R us pS pK hpSK.symm r hseedK
   let yS : (s.history.stageAt us).Carrier := cast (congrArg OrientedThreeStage.Carrier e.symm) y
   have hyS : HEq yS y := cast_heq _ _
   have hvolS : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (s.history.stageMetric (s.history.activeStage us) us) pS r :=
-    hvol.trans_eq (LongTime.ballVolume_heq_CX2 e hm hpS r).symm
+    hvol.trans_eq (LongTime.ballVolume_heq e hm hpS r).symm
   have hyBall : yS ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage us) us)
-      pS (A * r) := (LongTime.metricBall_heq_CX2 e hm hpS hyS (A * r)).mpr hy
+      pS (A * r) := (LongTime.metricBall_heq e hm hpS hyS (A * r)).mpr hy
   have hRS : K₁ * (r ^ 2)⁻¹ ≤
       metricScalarAt (s.history.stageMetric (s.history.activeStage us) us) yS :=
-    hR.trans_eq (metricScalarAt_heq_C11S15 e hm hyS).symm
+    hR.trans_eq (metricScalarAt_heq e hm hyS).symm
   have hWS := hbody s hTt pS r htime hseedS hvolS yS hyBall hRS
-  exact canonicalWitness_heq_C11S15 e.symm hm.symm hyS.symm hWS
+  exact canonicalWitness_heq e.symm hm.symm hyS.symm hWS
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -26,7 +26,7 @@ private local instance stageSmoothInf (H : ObservedHistory.{u}) (k : Fin (H.even
 private local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-theorem exists_trace_transport2_P6HS {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
+theorem exists_trace_transport2 {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hf : f = f') (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
     ∃ A' : BackwardPointTrace H f' l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
@@ -35,14 +35,14 @@ theorem exists_trace_transport2_P6HS {H : ObservedHistory.{u}} {f f' l l' : Fin 
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ _ => rfl⟩
 
-theorem trace_point_heq_P6HS {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)}
+theorem trace_point_heq {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)}
     {hle : f ≤ l} {x : (H.stage l).Carrier} (A : BackwardPointTrace H f l hle x)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : f ≤ m) (h2 : m ≤ l) (h1' : f ≤ m')
     (h2' : m' ≤ l) : HEq (A.point m h1 h2) (A.point m' h1' h2') := by
   subst hm
   rfl
 
-theorem edist_transport_P6HS {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.horizon}
+theorem edist_transport {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) {s : ℝ} (hs : (τ : ℝ) = s)
     (a b : (H.stageAt τ).Carrier) (a' b' : (H.stage k).Carrier) (ha : HEq a a') (hb : HEq b b') :
     riemannianEDistOf (H.stageMetric (H.activeStage τ) τ) a b =
@@ -53,7 +53,7 @@ theorem edist_transport_P6HS {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.hor
   obtain rfl := eq_of_heq hb
   rfl
 
-theorem hbound_of_slabsUpTo_P6HS (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
+theorem hbound_of_slabsUpTo (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (j₀ : Fin H.eventCount)
     (hslab : ∀ e : Fin H.eventCount, e.castSucc ≤ j₀.castSucc →
       (H.event e).incoming.DerivativeBoundBefore C Q (H.time e.succ))
@@ -98,7 +98,7 @@ theorem hbound_of_slabsUpTo_P6HS (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : �
     exact hslab e hej _ v ⟨htm, hv2⟩ hqm
   exact hgen _ he _ _ htv hq
 
-theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT 1)
@@ -213,19 +213,19 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   have hav : aSeed ≤ vI := hav'
   have hast : aSeed ≤ tI := hav.trans hvtI
   have hact_t : H.activeStage tI = i₀.castSucc :=
-    H.activeStage_eq_of_mem_slab_P6F3 i₀ tI ht1.le (by rw [← hσ]; exact htσ)
+    H.activeStage_eq_of_mem_slab i₀ tI ht1.le (by rw [← hσ]; exact htσ)
   have hact_v : H.activeStage vI = i'.castSucc :=
-    H.activeStage_eq_of_mem_slab_P6F3 i' vI hv'.1.le hv'.2
+    H.activeStage_eq_of_mem_slab i' vI hv'.1.le hv'.2
   have hσL : (σ : ℝ) - L ^ 2 / R ≤ v' := by
     have e1 : 2 / R ≤ L ^ 2 / R :=
       div_le_div_of_nonneg_right (by nlinarith only [hL2]) hR0.le
     have e2 : 2 / R = 1 / R + 1 / R := by ring
     have e3 : (aSeed : ℝ) ≤ v' := hav'
     linarith only [haS2, e3, e1, e2, ht2, htv1]
-  obtain ⟨z'', hz''⟩ := exists_heq_stageAt_P6JW H hact_t z
+  obtain ⟨z'', hz''⟩ := exists_heq_stageAt H hact_t z
   have hfi : first ≤ i'.castSucc := hf
   let B1 := B.restrictFirst hfi hij.le
-  obtain ⟨A, hA⟩ := exists_trace_transport2_P6HS (H.activeStage_mono hvtI) z'' hact_v.symm
+  obtain ⟨A, hA⟩ := exists_trace_transport2 (H.activeStage_mono hvtI) z'' hact_v.symm
     hact_t.symm hz''.symm B1
   have hAx : HEq (A.point (H.activeStage vI) (H.activeStage_mono le_rfl)
       (H.activeStage_mono hvtI)) (B.point i'.castSucc hf hij.le) := by
@@ -233,25 +233,23 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     have e1 := hA (H.activeStage vI) (hact_v ▸ le_rfl) (hact_v ▸ hij.le)
       (H.activeStage_mono le_rfl) (H.activeStage_mono hvtI)
     rw [e1]
-    exact trace_point_heq_P6HS B hmeq _ _ hf hij.le
+    exact trace_point_heq B hmeq _ _ hf hij.le
   have hRz : metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' =
       (H.event i₀).incoming.flow.scalar t z := by
-    rw [ObservedHistory.scalar_transport_P6BB hact_t (rfl : (tI : ℝ) = t) z'' z hz'',
+    rw [ObservedHistory.scalar_transport hact_t (rfl : (tI : ℝ) = t) z'' z hz'',
       ObservedHistory.stageMetric_castSucc_apply]
     rfl
   have hRx : metricScalarAt (H.stageMetric (H.activeStage vI) vI)
       (A.point (H.activeStage vI) (H.activeStage_mono le_rfl) (H.activeStage_mono hvtI)) =
       (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) := by
-    rw [ObservedHistory.scalar_transport_P6BB hact_v (rfl : (vI : ℝ) = v') _ _ hAx,
+    rw [ObservedHistory.scalar_transport hact_v (rfl : (vI : ℝ) = v') _ _ hAx,
       ObservedHistory.stageMetric_castSucc_apply]
     rfl
   by_cases hA' : Q < (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le)
-  ·
-    exact hslab i' hij.le _ v' hv' hA'
+  · exact hslab i' hij.le _ v' hv' hA'
   push Not at hA'
   by_cases hB : 2 * Q < (H.event i₀).incoming.flow.scalar t z
-  ·
-    exfalso
+  · exfalso
     have htime : (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' *
         ((tI : ℝ) - vI) ≤ 1 / 2 := by
       rw [hRz]
@@ -264,13 +262,13 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
         linarith only [le_max_left (Ctime : ℝ) 1]
       change (Ctime : ℝ) * (H.event i₀).incoming.flow.scalar t z * (t - v') ≤ 1 / 2
       nlinarith only [e1, e2]
-    have hgt := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_P6SB2 hvtI A hQ
-      (hbound_of_slabsUpTo_P6HS H i₀ hslab hvtI hact_t A) (by rw [hRz]; exact hB) htime vI le_rfl
+    have hgt := BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvtI A hQ
+      (hbound_of_slabsUpTo H i₀ hslab hvtI hact_t A) (by rw [hRz]; exact hB) htime vI le_rfl
       hvtI
     rw [hRx] at hgt
     exact absurd hgt (not_lt.mpr hA')
   push Not at hB
-  obtain ⟨y'', hy''⟩ := exists_heq_stageAt_P6JW H hact_t p'
+  obtain ⟨y'', hy''⟩ := exists_heq_stageAt H hact_t p'
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
     (seedTrace.point (H.activeStage σ) (H.activeStage_mono has) (H.activeStage_mono hsT)) y
     with hdσdef
@@ -283,7 +281,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     fun zz hd h4 => hgood vI hav (hvtI.trans htIσ) hσL zz hd h4
   have h4x : 4 * R ≤ (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) :=
     (mul_le_mul_of_nonneg_right hΛ hR0.le).trans hthr.le
-  refine H.deriv_incoming_of_hgood_P6F3 i' (B.point i'.castSucc hf hij.le) vI hv'.1 hv'.2 h4x
+  refine H.deriv_incoming_of_hgood i' (B.point i'.castSucc hf hij.le) vI hv'.1 hv'.2 h4x
     (fun zz hzz h4 => hctl0 zz ?_ h4)
   have hzzA : zz = A.point (H.activeStage vI) (H.activeStage_mono le_rfl)
       (H.activeStage_mono hvtI) := eq_of_heq (hzz.trans hAx.symm)
@@ -293,12 +291,12 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     exact le_top
   have hseedt : HEq (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast)
       (H.activeStage_mono htT)) (seedTrace.point i₀.castSucc h1 h2) :=
-    trace_point_heq_P6HS seedTrace hact_t _ _ h1 h2
+    trace_point_heq seedTrace hact_t _ _ h1 h2
   have hdt_eq : riemannianEDistOf (H.stageMetric (H.activeStage tI) tI)
       (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast) (H.activeStage_mono htT))
       y'' = riemannianEDistOf ((H.event i₀).incoming.flow.base.metric t)
         (seedTrace.point i₀.castSucc h1 h2) p' := by
-    rw [edist_transport_P6HS hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hseedt hy'',
+    rw [edist_transport hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hseedt hy'',
       ObservedHistory.stageMetric_castSucc_apply]
   set dt := riemannianEDistOf (H.stageMetric (H.activeStage tI) tI)
     (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast) (H.activeStage_mono htT)) y''
@@ -393,16 +391,16 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   have hzc : metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' ≤ Rz / R * R := by
     rw [div_mul_cancel₀ _ hR0.ne']
   have hQb' : max (max (Rz / R) Λ) 1 ≤ Qb := le_of_eq hQbdef.symm
-  have hprot := ObservedHistory.hprotC_of_ceiling_guarded_P6SB2 H haT hsmall hclock seedTrace htT
+  have hprot := ObservedHistory.hprotC_of_ceiling_guarded H haT hsmall hclock seedTrace htT
     hast y'' (L / 2) hR0 hL0 hgood' hQb' hstep hav hvtI hσlast haL hdepth hzc A records hDm hnc
     hscaleK
   have hzy : z'' ∈ riemannianBallOf (H.stageMetric (H.activeStage tI) tI) y''
       (r₀ / Real.sqrt R) := by
     change riemannianEDistOf (H.stageMetric (H.activeStage tI) tI) y'' z'' < _
-    rw [edist_transport_P6HS hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hy'' hz'',
+    rw [edist_transport hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hy'' hz'',
       ObservedHistory.stageMetric_castSucc_apply]
     exact hz
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP (r := 1)
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (r := 1)
     (ρ := localPropagationRadius C2') (c := 1 / (2 * max (Ctime : ℝ) 1)) (Qb := Qb) (R := R)
     (Rad := r₀) (L := L / 2) one_pos hρ hc0 hQb1 hR1 hκdef
     (by linarith only [hLbig, hr₀, hq8]) (by linarith only [hLbig, hr₀, hq8, hρ])
@@ -410,7 +408,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   rw [← hTeq] at hnum
   have hguard' : ((tI : ℝ) - vI) * max (Λ * R) (metricScalarAt
       (H.stageMetric (H.activeStage tI) tI) z'') ≤ 1 / (2 * max (Ctime : ℝ) 1) := hguard
-  have hstay := ObservedHistory.stay_cstar_of_firstExit_P6SP hC2 (by linarith only [hΛ] : (1 : ℝ) ≤ Λ) H
+  have hstay := ObservedHistory.stay_cstar_of_firstExit hC2 (by linarith only [hΛ] : (1 : ℝ) ≤ Λ) H
     haT hsmall hclock seedTrace (le_refl (0 : ℝ)) hpin htT hast y'' (L / 2) hR0 hgood' hav hvtI
     hσlast haL hRa hQbdef hTdef hguard' A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records
     (fun e _ => hOld e) hcan hacc hDm hprot hzy hdtfin hnum vI le_rfl hvtI

@@ -31,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem chartChristoffel_eq_of_metric_eventuallyEq_GB
+theorem chartChristoffel_eq_of_metric_eventuallyEq
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     (hmetric : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
       g₁.inner y v w = g₂.inner y v w)
@@ -56,7 +56,7 @@ theorem chartChristoffel_eq_of_metric_eventuallyEq_GB
     exact congrArg (fun D : E →L[ℝ] ℝ => D (chartModelBasis E a)) (hGram b c).fderiv_eq
   simp only [chartChristoffel_def, extChartAt_to_inv, hInv, hpartial]
 
-theorem covDerivAlong_eq_of_metric_eventuallyEq_GB
+theorem covDerivAlong_eq_of_metric_eventuallyEq
     (g₁ g₂ : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : ∀ t, TangentSpace I (γ t)) (t : ℝ)
     (hmetric : ∀ᶠ y in 𝓝 (γ t), ∀ v w : TangentSpace I y,
@@ -66,7 +66,7 @@ theorem covDerivAlong_eq_of_metric_eventuallyEq_GB
       chartChristoffelContraction g₁ (γ t) v w (extChartAt I (γ t) (γ t)) =
         chartChristoffelContraction g₂ (γ t) v w (extChartAt I (γ t) (γ t)) := by
     simp only [chartChristoffelContraction_def,
-      chartChristoffel_eq_of_metric_eventuallyEq_GB g₁ g₂ (γ t) hmetric]
+      chartChristoffel_eq_of_metric_eventuallyEq g₁ g₂ (γ t) hmetric]
   simp only [covDerivAlong_def, chartCovDerivAlong_def, chartCurve_def, hcontraction]
 
 end Christoffel
@@ -78,14 +78,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {U : ℂ → M} {z : ℂ}
 
 omit [FiniteDimensional ℝ E] in
-theorem diskMapConformalAt_congr_of_metric_GB
+theorem diskMapConformalAt_congr_of_metric
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :
     DiskMapConformalAt g₁ U z ↔ DiskMapConformalAt g₂ U z := by
   unfold DiskMapConformalAt
   simp only [h]
 
-theorem diskMapTension_congr_of_metric_eventuallyEq_GB
+theorem diskMapTension_congr_of_metric_eventuallyEq
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ᶠ y in 𝓝 (U z), ∀ v w : TangentSpace 𝓘(ℝ, E) y,
       g₁.inner y v w = g₂.inner y v w) :
@@ -96,12 +96,12 @@ theorem diskMapTension_congr_of_metric_eventuallyEq_GB
     have h' : ∀ᶠ y in 𝓝 ((fun t : ℝ => U (z + t • v)) 0), ∀ a b : TangentSpace 𝓘(ℝ, E) y,
         g₁.inner y a b = g₂.inner y a b := by
       simpa only [zero_smul, add_zero] using h
-    exact covDerivAlong_eq_of_metric_eventuallyEq_GB g₁ g₂ _ _ 0 h'
+    exact covDerivAlong_eq_of_metric_eventuallyEq g₁ g₂ _ _ 0 h'
   unfold diskMapTension
   rw [hcov 1 1, hcov Complex.I Complex.I]
 
 omit [FiniteDimensional ℝ E] in
-theorem riemannianAreaDensity_congr_of_metric_GB
+theorem riemannianAreaDensity_congr_of_metric
     (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :
     riemannianAreaDensity g₁ U z = riemannianAreaDensity g₂ U z := by

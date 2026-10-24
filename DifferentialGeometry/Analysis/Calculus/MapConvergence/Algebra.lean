@@ -69,3 +69,49 @@ theorem MapCInfConvergenceOnCompacts.const_add {U : Set P}
 
 end DifferentialGeometry.CheegerGromovCompactness
 end
+
+namespace DifferentialGeometry.Analysis
+
+open Set
+open scoped ContDiff
+open DifferentialGeometry.CheegerGromovCompactness
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem MapCInfConvergenceOnCompacts.add_on_open {V : Set E}
+    {f g : ℕ → E → ℝ} {f₀ g₀ : E → ℝ} (hV : IsOpen V)
+    (hf : MapCInfConvergenceOnCompacts V f f₀)
+    (hg : MapCInfConvergenceOnCompacts V g g₀)
+    (hfc : ∀ n, ContDiffOn ℝ ∞ (f n) V) (hf₀c : ContDiffOn ℝ ∞ f₀ V)
+    (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
+    MapCInfConvergenceOnCompacts V (fun n y => f n y + g n y)
+      (fun y => f₀ y + g₀ y) := by
+  have hp := mapCInfConvergence_prodMk hV hf hg hfc hf₀c hgc hg₀c
+  have haddc : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => z.1 + z.2) Set.univ :=
+    contDiffOn_fst.add contDiffOn_snd
+  have hcomp := MapCInfConvergenceOnCompacts.comp hV isOpen_univ hp
+    (mapCInfConvergence_const (U := (Set.univ : Set (ℝ × ℝ)))
+      (fun z : ℝ × ℝ => z.1 + z.2))
+    (fun n => (hfc n).prodMk (hgc n)) (hf₀c.prodMk hg₀c)
+    (fun _ => haddc) haddc (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
+  exact hcomp
+
+theorem MapCInfConvergenceOnCompacts.sub_on_open {V : Set E}
+    {f g : ℕ → E → ℝ} {f₀ g₀ : E → ℝ} (hV : IsOpen V)
+    (hf : MapCInfConvergenceOnCompacts V f f₀)
+    (hg : MapCInfConvergenceOnCompacts V g g₀)
+    (hfc : ∀ n, ContDiffOn ℝ ∞ (f n) V) (hf₀c : ContDiffOn ℝ ∞ f₀ V)
+    (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
+    MapCInfConvergenceOnCompacts V (fun n y => f n y - g n y)
+      (fun y => f₀ y - g₀ y) := by
+  have hp := mapCInfConvergence_prodMk hV hf hg hfc hf₀c hgc hg₀c
+  have hsubc : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => z.1 - z.2) Set.univ :=
+    contDiffOn_fst.sub contDiffOn_snd
+  have hcomp := MapCInfConvergenceOnCompacts.comp hV isOpen_univ hp
+    (mapCInfConvergence_const (U := (Set.univ : Set (ℝ × ℝ)))
+      (fun z : ℝ × ℝ => z.1 - z.2))
+    (fun n => (hfc n).prodMk (hgc n)) (hf₀c.prodMk hg₀c)
+    (fun _ => hsubc) hsubc (Set.mapsTo_univ _ _) (fun _ => Set.mapsTo_univ _ _)
+  exact hcomp
+
+end DifferentialGeometry.Analysis

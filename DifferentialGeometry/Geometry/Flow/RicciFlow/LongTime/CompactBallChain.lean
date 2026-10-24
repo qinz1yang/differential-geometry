@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.P6SeedComponentCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_uniform_compact_ball_chain_CXSP {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 < δ) :
+theorem exists_uniform_compact_ball_chain {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 < δ) :
     ∃ N : ℕ, 0 < N ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier),
       x ∈ riemannianClosedBallOf g p S → ∃ points : ℕ → P.Carrier,
         points 0 = p ∧ points N = x ∧
@@ -42,7 +43,7 @@ theorem exists_uniform_compact_ball_chain_CXSP {S δ : ℝ} (hS : 0 ≤ S) (hδ 
   have hxopen : x ∈ riemannianBallOf g p (S + 1) :=
     hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
   obtain ⟨L, γ, hL, -, hstart, hend, -, -, hdist⟩ :=
-    exists_seed_segment_of_compact_CXSP g p x hxopen hpx
+    exists_seed_segment_of_compact g p x hxopen hpx
   have hdistpx : riemannianEDistOf g p x = ENNReal.ofReal L := by
     rw [← hstart, ← hend, hdist 0 ⟨le_rfl, hL⟩ L ⟨hL, le_rfl⟩,
       zero_sub, abs_neg, abs_of_nonneg hL]

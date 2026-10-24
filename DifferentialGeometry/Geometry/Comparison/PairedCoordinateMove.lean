@@ -10,12 +10,12 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedComparisonPacket.exists_distance_coordinate_move
+theorem PairedAngleComparison.exists_distance_coordinate_move
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {x : X} {a₀ A δ t : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 100)

@@ -29,8 +29,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02Chain.edp04_whole_disk_EFE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02Chain.whole_disk
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -54,15 +54,15 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith only [hLΛ]
-  have hYo : IsOpen Y := isOpen_edgeSource_EFE L hj
-  obtain ⟨-, hηs, hHs, hdη, -⟩ := edp03_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
-  obtain ⟨Q, hQc, hQY, hQa⟩ := edp04_trace_compact_C14_EDPE C hcw hSΞ hc hϑ hε0 hε hμ hτ hσc hb hj
+  have hYo : IsOpen Y := isOpen_edgeSource L hj
+  obtain ⟨-, hηs, hHs, hdη, -⟩ := edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
+  obtain ⟨Q, hQc, hQY, hQa⟩ := trace_compact C hcw hSΞ hc hϑ hε0 hε hμ hτ hσc hb hj
   obtain ⟨hint, -⟩ := hQa a ha
-  obtain ⟨φ₀, hφ₀, hφ₀r, hφ₀b⟩ := L.edge_levelDisk_EFE hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj ha
+  obtain ⟨φ₀, hφ₀, hφ₀r, hφ₀b⟩ := L.edge_levelDisk hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj ha
   obtain ⟨-, -, hT, hg⟩ := (C.final_smooth_EDPE).2
-  obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.final_derivative_EDPE
-  have htr := C.edge_trace_EDPE hcw hSΞ hc hϑ hε0 hε hj
-  obtain ⟨hcn, hco⟩ := C.edge_homotopy_conorm_EDPE hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj
+  obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.derivative
+  have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj
+  obtain ⟨hcn, hco⟩ := C.edge_homotopy_conorm hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj
   let O : TopologicalSpace.Opens X := ⟨Y, hYo⟩
   have hfst : ContMDiff (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ, E3) ∞ (Prod.fst : X × ℝ → X) :=
     contMDiff_fst
@@ -94,9 +94,9 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     have h0 := hedge jF y hy.1 (lt_trans hy.2.1 (by linarith only [hΔ0]))
       (lt_trans hy.2.2 (by linarith only [hΔ0])) w
     rw [hwg, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hrj), one_pow, Real.sqrt_one, mul_one] at h0
-    refine surjective_mfderiv_of_mvfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3))
+    refine surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
       (f := fun z => (1 - θ) * L.edge.coord j z + θ * gq z) (x := y) w ?_
-    rw [mvfderiv_homotopy_scalar_EFE θ (hηY y hy) hgq.contMDiffAt w]
+    rw [mvfderiv_homotopy_scalar θ (hηY y hy) hgq.contMDiffAt w]
     change |mvfderiv 𝓘(ℝ, E3) gq y w - mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w| ≤ Hd at h0
     have h1 := abs_le.mp h0
     have hηpos : 0 < mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w :=
@@ -126,7 +126,7 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     have hsurj : Surjective (mvfderiv (I := 𝓘(ℝ, E3)) (edgeReferenceCoordinates
         ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
           fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y) := by
-      refine surjective_of_conorm_pos_EDP6 (mvfderiv (I := 𝓘(ℝ, E3)) (edgeReferenceCoordinates
+      refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3)) (edgeReferenceCoordinates
         ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
           fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y).toLinearMap
         (fun ξ hξ => ?_)
@@ -137,8 +137,8 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
           ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
             fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y W) ξ
         exact lt_trans (sub_pos.mpr (lt_trans hcn (by norm_num))) hW⟩
-    exact surjective_mfderiv_pair_EFE hf' hh'
-      (pair_form_of_surjective_edgeReference_EFE hf' hh' hsurj)
+    exact surjective_mfderiv_pair hf' hh'
+      (pair_form_of_surjective_edgeReference hf' hh' hsurj)
   have hloc : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X),
       (1 - θ) * L.edge.coord j y + θ * gq y = a →
       (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ y + θ * Tq y ≤ 4 * Δ → y ∈ Q :=
@@ -168,7 +168,7 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     · rintro ⟨hp, hη, hH⟩
       exact ⟨hp.1, hη, hH⟩
   obtain ⟨φ, hφ, hr, hb', -⟩ :=
-    DifferentialGeometry.Topology.Ehresmann.wholeDisk_of_compact_transverse_trace_opens_EFC
+    DifferentialGeometry.Topology.Ehresmann.wholeDisk_of_compact_transverse_trace_opens
       (I := 𝓘(ℝ, E3)) O
       (fun q : X × ℝ => (1 - q.2) * L.edge.coord j q.1 + q.2 * gq q.1)
       (fun q : X × ℝ => (1 - q.2) * edgeRowHeight Δ L.edge.smoothing ρ q.1 + q.2 * Tq q.1)

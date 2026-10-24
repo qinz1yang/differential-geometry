@@ -16,7 +16,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem exists_window_point_of_edist_le_C11SP (H : RetainedCoreHistory.{u})
+theorem exists_window_point_of_edist_le (H : RetainedCoreHistory.{u})
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -118,7 +118,7 @@ theorem exists_window_point_of_edist_le_C11SP (H : RetainedCoreHistory.{u})
   obtain ⟨x, hxn, hxeq⟩ := hball hcenter
   exact ⟨x, hxn, hxeq⟩
 
-theorem bornPoint_window_capture_C11SP (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
+theorem bornPoint_window_capture (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
     (hacc : p.modelAccuracy ≤ 1 / 2) (e : Fin H.eventCount)
@@ -137,11 +137,11 @@ theorem bornPoint_window_capture_C11SP (H : RetainedCoreHistory.{u}) {p : Cutoff
   subst hj
   have hP' : ((records e).static b).window z = P := eq_of_heq hP
   rw [H.toHistory.stageMetric_initial, ← hP'] at hnear
-  obtain ⟨x, hx, hxq⟩ := exists_window_point_of_edist_le_C11SP H records hcan hacc e b hsM le_rfl
+  obtain ⟨x, hx, hxq⟩ := exists_window_point_of_edist_le H records hcan hacc e b hsM le_rfl
     hDmodel z hz q hnear hdd hwin
   exact ⟨x, hx, heq_of_eq hxq⟩
 
-theorem smallPatch_radius_fit_C11SP {R Rwide L c Z Dcap : ℝ} (hRR : R < Rwide) (hL : 1 ≤ L)
+theorem smallPatch_radius_fit {R Rwide L c Z Dcap : ℝ} (hRR : R < Rwide) (hL : 1 ≤ L)
     (hc : 0 < c) (hZ : 2 * Z < Dcap) :
     ∃ ρ0 : ℝ, 0 < ρ0 ∧ ρ0 ≤ Rwide - R ∧ ∀ Q : ℝ, 0 < Q →
       2 * Z + Real.sqrt (8 * (c * Q / 4)) * (L * (2 * ρ0 / Real.sqrt Q)) < Dcap := by

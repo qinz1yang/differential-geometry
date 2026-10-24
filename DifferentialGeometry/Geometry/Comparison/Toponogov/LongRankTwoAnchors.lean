@@ -105,7 +105,7 @@ theorem exists_long_rankTwo_anchor_parameters {ρ R τ : ℝ}
       simpa only [KleinerLottApprox.coordinateSplitting_fst] using
         (ht x hx z hz hxz U W hU hW hUA hWz).trans heτ
   · intro x hx U₀ U₁ hU₀ hU₁ hUA₀ hUA₁
-    have hxo : x ∈ Metric.ball o (R + 3) := Metric.ball_subset_ball (by linarith) hx
+    have hxo : x ∈ Metric.ball o (R + 3) := _root_.Metric.ball_subset_ball (by linarith) hx
     let z := intrinsicGeodesic g hEnorm x U₁ 2
     have hedist (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
       rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
@@ -133,7 +133,7 @@ theorem exists_long_rankTwo_anchor_parameters {ρ R τ : ℝ}
       simpa only [KleinerLottApprox.coordinateSplitting_fst, hU₁, hzlen, abs_sub_comm]
         using hsat.le
     have htrans := F.rankTwo_transverse_coordinate_bound he.le he1 hνe
-      (Metric.ball_subset_ball hRν.le hxo) (Metric.ball_subset_ball hRν.le hzo) hzlen hsat'
+      (_root_.Metric.ball_subset_ball hRν.le hxo) (_root_.Metric.ball_subset_ball hRν.le hzo) hzlen hsat'
     have hother := (hper 0).2.2 x hx z hzo (by rw [hzlen]; norm_num)
       U₀ U₁ hU₀ hU₁ hUA₀ hzgeo
     have hother' : |g.inner x U₀ U₁ -

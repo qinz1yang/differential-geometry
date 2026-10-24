@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCy
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 
@@ -28,8 +29,8 @@ section Deep
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-theorem IncomingBackwardNeckDeep_C12X.derivNorm_le_C12X
-    (D : IncomingBackwardNeckDeep_C12X H i neck r θ) :
+theorem IncomingBackwardNeckDeep.derivNorm_le_C12X
+    (D : IncomingBackwardNeckDeep H i neck r θ) :
     ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-θ) 0 → ∀ x ∈ neckClosedTest δ, ∀ m : ℕ, m ≤ k →
       metricDerivNorm m (D.metric v)
         ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
@@ -81,7 +82,7 @@ private theorem s16h_real_aux (a b W U p c : ℝ) (hc : 0 < c) (hb : 0 ≤ b) (h
       _ ≤ W * U := h4
       _ = U * W := mul_comm _ _
 
-theorem ricciSharp_cylFam_norm_le_C12X {v : ℝ} (hv : v < 1)
+theorem ricciSharp_cylFam_norm_le {v : ℝ} (hv : v < 1)
     (W : TopologicalSpace.Opens NeckCylinder) (x : W) (w : TangentSpace NeckCylinderModel x) :
     let gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen W
     Real.sqrt (gRef.inner x (ricciSharp gRef x w) (ricciSharp gRef x w)) ≤
@@ -118,7 +119,7 @@ theorem ricciSharp_cylFam_norm_le_C12X {v : ℝ} (hv : v < 1)
   rw [div_eq_inv_mul] at hle
   exact hle
 
-theorem abs_scalar_sub_le_of_cylFam_close_C12X {v : ℝ} (hv : v < 1)
+theorem abs_scalar_sub_le_of_cylFam_close {v : ℝ} (hv : v < 1)
     (W : TopologicalSpace.Opens NeckCylinder) (g : SmoothRiemannianMetric NeckCylinderModel W)
     (x : W) {η : ℝ} (hη : η ≤ 1 / 2)
     (hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m g
@@ -128,7 +129,7 @@ theorem abs_scalar_sub_le_of_cylFam_close_C12X {v : ℝ} (hv : v < 1)
       3 * ((240 * 3 * η + η * (2 * (1 - v))⁻¹) / (1 - η)) := by
   have h := abs_scalar_curvature_sub_le_of_small_metric_derivatives g
     ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen W) x η hη hsmall
-    (2 * (1 - v))⁻¹ (fun w => ricciSharp_cylFam_norm_le_C12X hv W x w)
+    (2 * (1 - v))⁻¹ (fun w => ricciSharp_cylFam_norm_le hv W x w)
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim] at h
   have hR : metricScalarAt ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
@@ -139,7 +140,7 @@ theorem abs_scalar_sub_le_of_cylFam_close_C12X {v : ℝ} (hv : v < 1)
   push_cast at h
   exact h
 
-theorem metricDerivNorm_frame_C12X {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem metricDerivNorm_frame {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {Hm : Type*} [TopologicalSpace Hm] {I : ModelWithCorners ℝ E Hm}
     {Hn : Type*} [TopologicalSpace Hn] {J : ModelWithCorners ℝ F Hn}

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
 
-theorem exists_scalar_window_field_EFE {a' b' α β : ℝ} (hab : α ≤ β) (ha : a' < α)
+theorem exists_scalar_window_field {a' b' α β : ℝ} (hab : α ≤ β) (ha : a' < α)
     (hb : β < b') :
     ∃ (Z : Cₛ^∞⟮𝓘(ℝ); ℝ, TangentSpace 𝓘(ℝ)⟯) (A B : ℝ),
       IsCompact (tsupport Z) ∧ tsupport Z ⊆ Ioo a' b' ∧ A < α ∧ β < B ∧
@@ -47,7 +47,7 @@ theorem exists_scalar_window_field_EFE {a' b' α β : ℝ} (hab : α ≤ β) (ha
     change -((β - α) / 2 + η) ≤ y - (α + β) / 2 ∧ y - (α + β) / 2 ≤ (β - α) / 2 + η
     constructor <;> linarith [hy.1, hy.2]
 
-theorem scalar_flow_eq_add_EFE
+theorem scalar_flow_eq_add
     (Z : (y : ℝ) → TangentSpace 𝓘(ℝ) y)
     (hZ : ContMDiff 𝓘(ℝ) (𝓘(ℝ)).tangent ∞
       (fun y ↦ (⟨y, Z y⟩ : TangentBundle 𝓘(ℝ) ℝ)))
@@ -78,7 +78,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space M] [SecondCountableTopology M]
 
-theorem exists_global_interval_transport_EFE (Ω : TopologicalSpace.Opens M) (g : M → ℝ)
+theorem exists_global_interval_transport (Ω : TopologicalSpace.Opens M) (g : M → ℝ)
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) {a' b' : ℝ}
     (hprop : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo a' b' → IsCompact {x | x ∈ Ω ∧ g x ∈ K})
     (hsub : ∀ x ∈ Ω, Surjective (mfderiv I 𝓘(ℝ) g x)) {α β : ℝ} (hαβ : α ≤ β)
@@ -93,7 +93,7 @@ theorem exists_global_interval_transport_EFE (Ω : TopologicalSpace.Opens M) (g 
   classical
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   have : LocallyCompactSpace Ω := Ω.isOpen.locallyCompactSpace
-  obtain ⟨Z, A, B, hZc, hZsub, hA, hB, hZ1⟩ := exists_scalar_window_field_EFE hαβ ha hb
+  obtain ⟨Z, A, B, hZc, hZsub, hA, hB, hZ1⟩ := exists_scalar_window_field hαβ ha hb
   let gΩ : Ω → ℝ := fun x => g x
   have hgΩs : ContMDiff I 𝓘(ℝ) ∞ gΩ := hg.comp contMDiff_subtype_val
   have hsurjΩ : ∀ x : Ω, Surjective (mfderiv I 𝓘(ℝ) gΩ x) := fun x => by
@@ -203,7 +203,7 @@ theorem exists_global_interval_transport_EFE (Ω : TopologicalSpace.Opens M) (g 
     have h := hlevel (t - g x) ⟨x, hx⟩
     change g (Dsub (t - g x) ⟨x, hx⟩ : M) = _ at h
     rw [h]
-    exact scalar_flow_eq_add_EFE Z Z.contMDiff hZc hZ1
+    exact scalar_flow_eq_add Z Z.contMDiff hZc hZ1
       ⟨by linarith [hgx.1], by linarith [hgx.2]⟩ ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
 end DifferentialGeometry.Topology.Ehresmann

@@ -24,7 +24,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_familySection_KC : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclidean_three_familySection : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 theorem exists_edgeDiskPackets_sections_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
@@ -104,7 +104,7 @@ theorem exists_edgeDiskPackets_sections_of_strong_edge_family {β γ : ℝ} (hβ
               ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → M, Continuous sec ∧
                 ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
                   F (sec a) / ρ p / (ρ (sec a) / ρ p) < Δ / 100 ∧ dist (sec a) p < 10 * Δ) := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hQF⟩ := exists_edgeCharts_of_strong_edge_family_QF
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hQF⟩ := exists_edgeCharts_at_edge_points_with_low_collar_smoothing
     hβ hβγ hγ hγ1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ hΔ1 => ?_⟩
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hQFΔ⟩ := hQF Δ hΔ hΔ1

@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 open DifferentialGeometry.Geometry.Curvature
 

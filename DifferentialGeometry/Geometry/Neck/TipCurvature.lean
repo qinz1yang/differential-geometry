@@ -28,7 +28,7 @@ theorem metricRm04_tip (p : S3) {x : E3} (hxr : ‖x‖ < roundNormalRadius p)
   have hU : (U : Set E3) ⊆ Φ.source := by
     intro y hy
     apply ball_subset_roundNormalDiffeomorph_source p
-    exact Metric.ball_subset_ball (min_le_left _ _) hy
+    exact _root_.Metric.ball_subset_ball (min_le_left _ _) hy
   let V : Opens S3 := ⟨Φ '' (U : Set E3), image_opens_isOpen Φ hU⟩
   let Ψ : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ V := PartialDiffeomorph.toOpensDiffeo Φ hU
   let h : SmoothRiemannianMetric (𝓡 3) S3 := scaleMetric 2 (by norm_num) roundMetric
@@ -64,7 +64,7 @@ theorem metricRm04_tip (p : S3) {x : E3} (hxr : ‖x‖ < roundNormalRadius p)
     metricRm04StdAt_of_pullback_on_opens metric h U V Ψ heq xu v w w v
   have hs : metricRm04StandardAt h (Ψ xu : S3) A B B A =
       2 * metricRm04StandardAt (roundMetric (E := E4) (n := 3)) (Ψ xu : S3) A B B A :=
-    metricRmStandard_scale 2 (by norm_num) roundMetric (Ψ xu : S3) A B B A
+    DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale 2 (by norm_num) roundMetric (Ψ xu : S3) A B B A
   have hsec := roundMetric_sec_value (Ψ xu : S3) A B
   have hv : metric.inner x v v = 2 * roundMetric.inner (Ψ xu : S3) A A := heq xu v v
   have hw : metric.inner x w w = 2 * roundMetric.inner (Ψ xu : S3) B B := heq xu w w

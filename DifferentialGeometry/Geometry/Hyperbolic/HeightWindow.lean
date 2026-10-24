@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -16,22 +17,22 @@ universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
-def cuspPos_S26 : Set CuspHalfSpace := {q | 0 < q.2.val 0}
+def cuspPos : Set CuspHalfSpace := {q | 0 < q.2.val 0}
 
-theorem isOpen_cuspPos_S26 : IsOpen cuspPos_S26 :=
+theorem isOpen_cuspPos : IsOpen cuspPos :=
   isOpen_lt continuous_const continuous_cusp_height
 
-theorem contMDiff_cuspMap_S26 : ContMDiff halfCollarModel (𝓡 3) 1 (T.cuspMap i) :=
+theorem contMDiff_cuspMap : ContMDiff halfCollarModel (𝓡 3) 1 (T.cuspMap i) :=
   (T.cuspEmbedding i).contMDiff.of_le (by simp)
 
-theorem injective_cuspMap_S26 : Injective (T.cuspMap i) :=
+theorem injective_cuspMap : Injective (T.cuspMap i) :=
   (T.cuspEmbedding i).isEmbedding.injective
 
-theorem injective_mfderiv_cuspMap_S26 (p : CuspHalfSpace) :
+theorem injective_mfderiv_cuspMap (p : CuspHalfSpace) :
     Injective (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) p) :=
   (T.cuspEmbedding i).isImmersion.mfderiv_injective (by simp) p
 
-theorem isInvertible_mfderiv_cuspMap_S26 (p : CuspHalfSpace) :
+theorem isInvertible_mfderiv_cuspMap (p : CuspHalfSpace) :
     (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) p).IsInvertible := by
   have hdim : Module.finrank ℝ
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
@@ -39,17 +40,17 @@ theorem isInvertible_mfderiv_cuspMap_S26 (p : CuspHalfSpace) :
     simp [Module.finrank_prod]
   let L : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1) →L[ℝ]
       EuclideanSpace ℝ (Fin 3) := mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) p
-  exact ⟨(L.toLinearMap.linearEquivOfInjective (injective_mfderiv_cuspMap_S26 T i p)
+  exact ⟨(L.toLinearMap.linearEquivOfInjective (injective_mfderiv_cuspMap T i p)
     hdim).toContinuousLinearEquiv, ContinuousLinearMap.ext fun v => rfl⟩
 
-theorem isOpen_image_of_subset_pos_S26 {V : Set CuspHalfSpace} (hV : IsOpen V)
-    (hVp : V ⊆ cuspPos_S26) : IsOpen (T.cuspMap i '' V) := by
+theorem isOpen_image_of_subset_pos {V : Set CuspHalfSpace} (hV : IsOpen V)
+    (hVp : V ⊆ cuspPos) : IsOpen (T.cuspMap i '' V) := by
   rw [isOpen_iff_mem_nhds]
   rintro y ⟨p, hp, rfl⟩
   obtain ⟨Φ, hpΦ, hΦV, heq, -, -⟩ := exists_finiteInteriorPatch (n := 1) le_rfl hV
-    ((contMDiff_cuspMap_S26 T i).contMDiffOn) hp
+    ((contMDiff_cuspMap T i).contMDiffOn) hp
     (cusp_isInteriorPoint_of_height_pos (hVp hp)) BoundarylessManifold.isInteriorPoint
-    (by simp [Module.finrank_prod]) (injective_mfderiv_cuspMap_S26 T i p)
+    (by simp [Module.finrank_prod]) (injective_mfderiv_cuspMap T i p)
   have htarget : T.cuspMap i p ∈ Φ.target := by
     rw [heq hpΦ]
     exact Φ.map_source hpΦ
@@ -58,29 +59,29 @@ theorem isOpen_image_of_subset_pos_S26 {V : Set CuspHalfSpace} (hV : IsOpen V)
   have hsource := Φ.map_target hzΦ
   exact ⟨Φ.symm z, hΦV hsource, (heq hsource).trans (Φ.right_inv' hzΦ)⟩
 
-theorem isOpen_image_height_gt_S26 {a : ℝ} (ha : 0 ≤ a) :
+theorem isOpen_image_height_gt {a : ℝ} (ha : 0 ≤ a) :
     IsOpen (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0}) :=
-  isOpen_image_of_subset_pos_S26 T i (isOpen_lt continuous_const continuous_cusp_height)
+  isOpen_image_of_subset_pos T i (isOpen_lt continuous_const continuous_cusp_height)
     fun _ hq => lt_of_le_of_lt ha hq
 
-theorem contMDiffOn_invFunOn_S26 :
-    ContMDiffOn (𝓡 3) halfCollarModel 1 (invFunOn (T.cuspMap i) cuspPos_S26)
-      (T.cuspMap i '' cuspPos_S26) :=
-  contMDiffOn_invFunOn_of_isInvertible_mfderiv isOpen_cuspPos_S26
-    (contMDiff_cuspMap_S26 T i).contMDiffOn (injective_cuspMap_S26 T i).injOn
-    (fun _ hV hVo => isOpen_image_of_subset_pos_S26 T i hVo hV)
-    fun p _ => isInvertible_mfderiv_cuspMap_S26 T i p
+theorem contMDiffOn_invFunOn :
+    ContMDiffOn (𝓡 3) halfCollarModel 1 (invFunOn (T.cuspMap i) cuspPos)
+      (T.cuspMap i '' cuspPos) :=
+  contMDiffOn_invFunOn_of_isInvertible_mfderiv isOpen_cuspPos
+    (contMDiff_cuspMap T i).contMDiffOn (injective_cuspMap T i).injOn
+    (fun _ hV hVo => isOpen_image_of_subset_pos T i hVo hV)
+    fun p _ => isInvertible_mfderiv_cuspMap T i p
 
 theorem exists_lift_S26 {γ : ℝ → H.Carrier} {s : Set ℝ}
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ s) (hγU : MapsTo γ s (T.cuspMap i '' cuspPos_S26)) :
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ s) (hγU : MapsTo γ s (T.cuspMap i '' cuspPos)) :
     ∃ c : ℝ → CuspHalfSpace, ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c s ∧
       ∀ t ∈ s, T.cuspMap i (c t) = γ t :=
-  ⟨invFunOn (T.cuspMap i) cuspPos_S26 ∘ γ, (contMDiffOn_invFunOn_S26 T i).comp hγ hγU,
+  ⟨invFunOn (T.cuspMap i) cuspPos ∘ γ, (contMDiffOn_invFunOn T i).comp hγ hγU,
     fun _ ht => invFunOn_eq (hγU ht)⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ofReal_abs_height_sub_le_pathELength_S26 {c : ℝ → CuspHalfSpace} {a b : ℝ}
+theorem ofReal_abs_height_sub_le_pathELength {c : ℝ → CuspHalfSpace} {a b : ℝ}
     (hab : a ≤ b) (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc a b)) :
     letI : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
       ⟨H.metric.toRiemannianMetric⟩
@@ -114,7 +115,7 @@ theorem ofReal_abs_height_sub_le_pathELength_S26 {c : ℝ → CuspHalfSpace} {a 
       ‖mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (T.cuspMap i ∘ c) t 1‖ₑ := by
     intro t ht
     have hed : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) (c t) :=
-      ((contMDiff_cuspMap_S26 T i) (c t)).mdifferentiableAt one_ne_zero
+      ((contMDiff_cuspMap T i) (c t)).mdifferentiableAt one_ne_zero
     rw [mfderiv_comp t hed (hdiff t ht)]
     set v := mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1 with hv
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
@@ -128,7 +129,7 @@ theorem ofReal_abs_height_sub_le_pathELength_S26 {c : ℝ → CuspHalfSpace} {a 
   rw [pathELength_eq_lintegral_mfderiv_Ioo]
   exact hheight.trans (setLIntegral_mono' measurableSet_Ioo hpt)
 
-theorem isCompact_image_band_S26 (α β : ℝ) :
+theorem isCompact_image_band (α β : ℝ) :
     IsCompact (T.cuspMap i '' {p : CuspHalfSpace | α ≤ p.2.val 0 ∧ p.2.val 0 ≤ β}) := by
   have hset : {p : CuspHalfSpace | α ≤ p.2.val 0 ∧ p.2.val 0 ≤ β} =
       (fun p : Topology.Torus × ℝ => ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace)) ''
@@ -153,11 +154,11 @@ theorem isCompact_image_band_S26 (α β : ℝ) :
   have hband : IsCompact {p : CuspHalfSpace | α ≤ p.2.val 0 ∧ p.2.val 0 ≤ β} := by
     rw [hset]
     exact hK.image_of_continuousOn hPc
-  exact hband.image (contMDiff_cuspMap_S26 T i).continuous
+  exact hband.image (contMDiff_cuspMap T i).continuous
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} (hb : 0 ≤ b)
+theorem ofReal_height_sub_le_pathELength {γ : ℝ → H.Carrier} {b : ℝ} (hb : 0 ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 b)) (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) (h0 : γ 0 = T.cuspMap i q)
     (h1 : γ b ∉ T.cuspMap i '' {q' : CuspHalfSpace | a < q'.2.val 0}) :
@@ -167,8 +168,8 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
   let : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
     ⟨H.metric.toRiemannianMetric⟩
   set V : Set CuspHalfSpace := {q' | a < q'.2.val 0} with hV
-  have hVp : V ⊆ cuspPos_S26 := fun _ hq' => lt_of_le_of_lt ha hq'
-  have hU : IsOpen (T.cuspMap i '' V) := isOpen_image_height_gt_S26 T i ha
+  have hVp : V ⊆ cuspPos := fun _ hq' => lt_of_le_of_lt ha hq'
+  have hU : IsOpen (T.cuspMap i '' V) := isOpen_image_height_gt T i ha
   have hγc : ContinuousOn γ (Icc 0 b) := hγ.continuousOn
   by_contra hcon
   push Not at hcon
@@ -199,16 +200,16 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
       exact ⟨q, hq, rfl⟩
   set Kb := T.cuspMap i '' {p : CuspHalfSpace | q.2.val 0 - ℓ ≤ p.2.val 0 ∧
     p.2.val 0 ≤ q.2.val 0 + ℓ} with hKb
-  have hKc : IsClosed Kb := (isCompact_image_band_S26 T i _ _).isClosed
+  have hKc : IsClosed Kb := (isCompact_image_band T i _ _).isClosed
   have hinK : ∀ t ∈ Ico 0 s, γ t ∈ Kb := by
     intro t ht
-    have hmaps : MapsTo γ (Icc 0 t) (T.cuspMap i '' cuspPos_S26) := by
+    have hmaps : MapsTo γ (Icc 0 t) (T.cuspMap i '' cuspPos) := by
       intro r hr
       exact image_mono hVp (hbefore r ⟨hr.1, hr.2.trans_lt ht.2⟩)
     obtain ⟨c, hc, hce⟩ := exists_lift_S26 T i
       (hγ.mono (Icc_subset_Icc le_rfl (ht.2.le.trans hsb))) hmaps
-    have hc0 : c 0 = q := injective_cuspMap_S26 T i ((hce 0 ⟨le_rfl, ht.1⟩).trans h0)
-    have hlen := ofReal_abs_height_sub_le_pathELength_S26 T i ht.1 hc
+    have hc0 : c 0 = q := injective_cuspMap T i ((hce 0 ⟨le_rfl, ht.1⟩).trans h0)
+    have hlen := ofReal_abs_height_sub_le_pathELength T i ht.1 hc
     rw [hc0] at hlen
     have hlen' : ENNReal.ofReal |(c t).2.val 0 - q.2.val 0| ≤ ENNReal.ofReal ℓ := by
       rw [hℓeq]
@@ -233,7 +234,7 @@ theorem ofReal_height_sub_le_pathELength_S26 {γ : ℝ → H.Carrier} {b : ℝ} 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ofReal_height_sub_le_edist_S26 (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
+theorem ofReal_height_sub_le_edist (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
     (hq : a < q.2.val 0) {y : H.Carrier}
     (hy : y ∉ T.cuspMap i '' {q' : CuspHalfSpace | a < q'.2.val 0}) :
     ENNReal.ofReal (q.2.val 0 - a) ≤ riemannianEDistOf H.metric (T.cuspMap i q) y := by
@@ -242,7 +243,7 @@ theorem ofReal_height_sub_le_edist_S26 (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤
   refine le_of_forall_gt fun r hr => ?_
   change Manifold.riemannianEDist (𝓡 3) (T.cuspMap i q) y < r at hr
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt hr
-  exact lt_of_le_of_lt (ofReal_height_sub_le_pathELength_S26 T i zero_le_one hγ q ha hq hγ0
+  exact lt_of_le_of_lt (ofReal_height_sub_le_pathELength T i zero_le_one hγ q ha hq hγ0
     (hγ1 ▸ hy)) hlen
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -257,18 +258,18 @@ theorem ball_subset_window_S26 (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : 
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt hy
   have ha : 0 ≤ q.2.val 0 - r := by linarith
   have haq : q.2.val 0 - r < q.2.val 0 := by linarith
-  have hstay : MapsTo γ (Icc 0 1) (T.cuspMap i '' cuspPos_S26) := by
+  have hstay : MapsTo γ (Icc 0 1) (T.cuspMap i '' cuspPos) := by
     intro t ht
     by_contra hcon
     have hout : γ t ∉ T.cuspMap i '' {q' : CuspHalfSpace | q.2.val 0 - r < q'.2.val 0} :=
       fun hm => hcon (image_mono (fun _ hq' => lt_of_le_of_lt ha hq') hm)
-    have h := ofReal_height_sub_le_pathELength_S26 T i ht.1 (hγ.mono (Icc_subset_Icc le_rfl ht.2))
+    have h := ofReal_height_sub_le_pathELength T i ht.1 (hγ.mono (Icc_subset_Icc le_rfl ht.2))
       q ha haq hγ0 hout
     rw [sub_sub_cancel] at h
     exact absurd (h.trans (pathELength_mono le_rfl ht.2)) (not_le.mpr hlen)
   obtain ⟨c, hc, hce⟩ := exists_lift_S26 T i hγ hstay
-  have hc0 : c 0 = q := injective_cuspMap_S26 T i ((hce 0 ⟨le_rfl, zero_le_one⟩).trans hγ0)
-  have hlen' := ofReal_abs_height_sub_le_pathELength_S26 T i zero_le_one hc
+  have hc0 : c 0 = q := injective_cuspMap T i ((hce 0 ⟨le_rfl, zero_le_one⟩).trans hγ0)
+  have hlen' := ofReal_abs_height_sub_le_pathELength T i zero_le_one hc
   rw [hc0] at hlen'
   have hcongr : pathELength (𝓡 3) (T.cuspMap i ∘ c) 0 1 = pathELength (𝓡 3) γ 0 1 :=
     pathELength_congr fun t ht => hce t ht

@@ -21,7 +21,7 @@ private theorem curvature_reaction_continuous : Continuous hamiltonIveyMatrixRea
   have hc := ((hid.matrix_mul hid).add hid.matrix_adjugate).const_smul (2 : ℕ)
   exact hc.congr fun _ => rfl
 
-theorem curvatureKernel_endpoint_of_rank_stable
+theorem ker_eq_and_reaction_ker_of_eventually_const_ker
     (A : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (b : ℝ)
     (hA : ContinuousWithinAt A (Set.Iio b) b)
     (hself : (A b).IsHermitian)

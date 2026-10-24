@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,8 +28,7 @@ def ckErr_O21 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpa
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
-
-theorem sum_le_half_O21 {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
+theorem sum_le_half {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
     (hf : ∀ i, f i ≤ e / (2 * ((n : ℝ) + 1))) : ∑ i, f i ≤ e / 2 := by
   calc ∑ i, f i ≤ ∑ _i : Fin n, e / (2 * ((n : ℝ) + 1)) := Finset.sum_le_sum fun i _ => hf i
     _ = (n : ℝ) * (e / (2 * ((n : ℝ) + 1))) := by simp
@@ -36,11 +36,11 @@ theorem sum_le_half_O21 {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
       rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
       nlinarith
 
-theorem le_sum_abs_O21 {n : ℕ} (f : Fin n → ℝ) (i : Fin n) : f i ≤ ∑ j, |f j| :=
+theorem le_sum_abs {n : ℕ} (f : Fin n → ℝ) (i : Fin n) : f i ≤ ∑ j, |f j| :=
   (le_abs_self _).trans
     (Finset.single_le_sum (f := fun j => |f j|) (fun j _ => abs_nonneg (f j)) (Finset.mem_univ i))
 
-theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hfam : ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
@@ -51,20 +51,20 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x)) ∧
+          (sourceSlice (Ω i)) (map i) t x)) ∧
       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) ∧
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) ∧
       (∃ w0 : ℝ, 0 < w0 ∧ ∃ (β : ℝ → ℝ) (Tc : ℝ), (∀ t, Tc ≤ t → 0 < β t) ∧
         AntitoneOn β (Ici Tc) ∧ (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧
         ∀ t (ht0 : 0 < t), Tc ≤ t → ∀ w' : ℝ, β t ≤ w' → w' ≤ w0 →
@@ -89,9 +89,9 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
       Finset.sum_nonneg fun j _ => abs_nonneg _⟩
   have hs0pos : 0 < s₀ := by rw [hs₀]; linarith [habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
   have hstart : ∀ i, start i ≤ s₀ := fun i => by
-    rw [hs₀]; linarith [le_sum_abs_O21 start i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.2]
+    rw [hs₀]; linarith [le_sum_abs start i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.2]
   have hTwle : ∀ i, Tw i ≤ s₀ := fun i => by
-    rw [hs₀]; linarith [le_sum_abs_O21 Tw i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
+    rw [hs₀]; linarith [le_sum_abs Tw i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
   have hTd : Td ≤ s₀ := by
     rw [hs₀]; linarith [le_abs_self Td, habs.2.1, habs.2.2.1, habs.2.2.2.1, habs.2.2.2.2]
   have hTc : Tc ≤ s₀ := by
@@ -111,13 +111,13 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
   have hApos : ∀ t, s₀ ≤ t → 0 < A t := fun t ht => (hβpos t ht).trans_le (hβle t ht)
   have hAw0 : ∀ t, s₀ ≤ t → A t ≤ w0 := fun t ht => by
     rw [hA]
-    have h1 := sum_le_half_O21 (fun i => α i t) hw0 fun i => (hTw i t ((hTwle i).trans ht)).le
+    have h1 := sum_le_half (fun i => α i t) hw0 fun i => (hTw i t ((hTwle i).trans ht)).le
     linarith [hTb t (hTble.trans ht)]
   have hinv : ∀ i t, s₀ ≤ t → (A t)⁻¹ ≤ (α i t)⁻¹ := fun i t ht =>
     inv_anti₀ (hαpos i t ht) (hαle i t ht)
   have hball' : ∀ i t (ht : s₀ ≤ t) (c : ℝ), c ≤ 2 →
       riemannianBallOf (model i).metric (model i).basepoint (c * (A t)⁻¹) ⊆
-        sourceSlice_CX5 (Ω i) t := fun i t ht c hc2 => by
+        sourceSlice (Ω i) t := fun i t ht c hc2 => by
     refine (riemannianBallOf_mono _ _ ?_).trans (hball i t ((hstart i).trans ht))
     have h1 := hinv i t ht
     have h2 : 0 < (A t)⁻¹ := inv_pos.mpr (hApos t ht)
@@ -143,8 +143,8 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
     refine ⟨|Tβ| + ∑ j, |Te j|, fun t ht => ?_⟩
     have hs : 0 ≤ ∑ j, |Te j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     rw [hA]
-    have h1 := sum_le_half_O21 (fun i => α i t) hε fun i =>
-      (hTe i t (by linarith [le_sum_abs_O21 Te i, abs_nonneg Tβ])).le
+    have h1 := sum_le_half (fun i => α i t) hε fun i =>
+      (hTe i t (by linarith [le_sum_abs Te i, abs_nonneg Tβ])).le
     linarith [hTβ t (by linarith [le_abs_self Tβ])]
   refine ⟨{
     count := count
@@ -155,14 +155,14 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
     accuracy_pos := hApos
     accuracy_antitone := hanti
     accuracy_decay := hdecay
-    domain := fun i t => sourceSlice_CX5 (Ω i) t
+    domain := fun i t => sourceSlice (Ω i) t
     map := fun i t ht => map i t ((hstart i).trans ht)
     smooth := fun i t ht => hsmooth i t _
     embedding := fun i t ht => hemb i t _
     advertised_ball := fun i t ht => by
       simpa only [one_mul] using hball' i t ht 1 (by norm_num)
     exhausts := fun i S hS => by
-      obtain ⟨R, hR, hSR⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_ball_of_isCompact_CPA2 hS
+      obtain ⟨R, hR, hSR⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_ball_of_isCompact hS
       obtain ⟨T1, hT1⟩ := hαdec i R⁻¹ (inv_pos.mpr hR)
       refine ⟨max s₀ T1, fun t ht => hSR.trans ?_⟩
       have hts : s₀ ≤ t := (le_max_left _ _).trans ht
@@ -181,7 +181,7 @@ theorem exists_bufferedCores_of_family_O21 {P : OrientedThreeStage.{u}} {g : P.M
         (hAw0 t ht) p r hr hcr hvol
       exact ⟨i, hp⟩
     static_patches := fun i t ht x hx =>
-      persistentModelPatch_mono_O15 (hpatch i t ((hstart i).trans ht) x hx) (hstart i)
+      persistentModelPatch_mono (hpatch i t ((hstart i).trans ht) x hx) (hstart i)
         (fun t' ht' => (hαpos i t' ht').le) (fun t' ht' => hαle i t' ht') (fun _ _ => le_rfl)
     buffer_domain := fun i t ht => hball' i t ht 2 le_rfl
     buffer_error := fun i t ht => by

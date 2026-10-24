@@ -14,16 +14,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsS_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsS : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothS_ASMCYC3 : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothS : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance diskChartsS_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsS : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothS_ASMCYC3 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothS : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace EdgeHandle
@@ -347,8 +347,7 @@ theorem exists_isPreconnected_fillet (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bo
   · refine ⟨P.cycleRimChart j k b (γ m), ⟨m, ⟨hm0, le_rfl⟩, rfl⟩, ?_⟩
     have hs := hsrc m ⟨hm0, le_rfl⟩
     rcases min_choice p.2.1 p.2.2 with h | h
-    ·
-      have hmx : m = p.2.1 := hm.trans h
+    · have hmx : m = p.2.1 := hm.trans h
       have hx0 : (γ m).2.1 ≤ 0 := by simp only [γ]; linarith
       have hy0 : 0 ≤ (γ m).2.2 := by
         have := min_le_right p.2.1 p.2.2
@@ -407,8 +406,7 @@ theorem unionSet_subset_interior (j : Fin P.cnt) : P.unionSet j ⊆ W.interior :
     by_cases hq : (𝓡∂ 3).IsInteriorPoint q
     · exact ((P.ballPiece j k).smooth.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv
         ((P.ballPiece j k).mfderiv_bijective q).2 hq
-    ·
-      have hqb : q ∈ (𝓡∂ 3).boundary (P.ballPiece j k).Piece :=
+    · have hqb : q ∈ (𝓡∂ 3).boundary (P.ballPiece j k).Piece :=
         ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint q).mpr hq
       obtain ⟨f, hf, hpart⟩ := P.exists_partitioned_face j k
       have hface : (P.ballPiece j k).map q ∈ D.face f := by

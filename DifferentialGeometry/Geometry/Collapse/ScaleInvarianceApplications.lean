@@ -59,7 +59,7 @@ theorem compactCarrier_normalized_curvatureScale (W : DifferentialGeometry.Topol
   · rw [curvatureRadius_scaleMetric, hsqrt]
     calc (1 : ℝ≥0∞) = ENNReal.ofReal ρ⁻¹ * ENNReal.ofReal ρ := by
           rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hρ.le), inv_mul_cancel₀ hρ.ne',
-            ENNReal.ofReal_one]
+            _root_.ENNReal.ofReal_one]
       _ ≤ ENNReal.ofReal ρ⁻¹ * curvatureRadius g p := mul_le_mul' le_rfl (hfloor p)
   · rw [curvatureDerivativeNorm_scaleMetric_div, hsqrt, div_eq_mul_inv, mul_inv, inv_inv, inv_pow,
       inv_inv, pow_add]

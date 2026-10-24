@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricArmComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckArmNoReturn
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingPath
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceSectionalBounds
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 section
 noncomputable section

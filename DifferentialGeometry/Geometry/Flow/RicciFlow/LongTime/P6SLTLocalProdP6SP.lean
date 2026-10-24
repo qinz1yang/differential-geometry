@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalP6SL
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem slabDeriv_prefix_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem slabDeriv_prefix_of_hgood_stay {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -57,20 +58,20 @@ theorem slabDeriv_prefix_of_hgood_stay_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥
       Ctime' * ((K.prefixAt k).toHistory.event i).incoming.flow.scalar v' x ^ 2 := by
   let e : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i
   have hact : K.toHistory.activeStage v' = e.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6JG3H e v' hv1.le hv2
+    K.activeStage_eq_of_mem_slab e v' hv1.le hv2
   let x' : (K.toHistory.stageAt v').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) x
   have hx' : HEq x' x := cast_heq _ _
-  have hsc := K.scalar_of_incoming_P6JG3H e hact.symm v' x x' hx'
+  have hsc := K.scalar_of_incoming e hact.symm v' x x' hx'
   have hg := hgood v' hav hvs hLv x' (hstay x' hx') (by rw [hsc]; exact hq.le)
   have htv : K.toHistory.time (K.toHistory.activeStage v') < (v' : ℝ) := by
     rw [hact]
     exact hv1
   have hvh : (v' : ℝ) < K.toHistory.horizon :=
     hv2.trans_le (K.toHistory.time_le_horizon_at _)
-  exact K.deriv_of_stage_P6JG3H e hact.symm v' x x' hx' (hg.2 htv hvh)
+  exact K.deriv_of_stage e hact.symm v' x x' hx' (hg.2 htv hvh)
 
-theorem hslabsLoc_fixed_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
+theorem hslabsLoc_fixed_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -145,7 +146,7 @@ theorem hslabsLoc_fixed_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 := by
   intro Rad B
   filter_upwards [hstayLoc Rad B, hwin (max c 1) (by positivity),
-    eventually_window_scale_le_P6N hL (max c 1) 0] with n hst hw hsc
+    eventually_window_scale_le hL (max c 1) 0] with n hst hw hsc
   intro i first hf z hz Btr v hv hBv hcv hq
   have hRn0 := hR n
   have hlast : ((K n).prefixAt (j n).castSucc).time i.succ ≤ (K n).time (j n).castSucc :=
@@ -173,11 +174,11 @@ theorem hslabsLoc_fixed_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
   have hLv : (σ n : ℝ) - L n ^ 2 / R n ≤ (v' : ℝ) := by
     have : max c 1 / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hsc.1 hRn0.le
     linarith
-  exact slabDeriv_prefix_of_hgood_stay_P6SP (K n) (j n).castSucc (haT n) (hsT n) (has n)
+  exact slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n) (has n)
     (seedTrace n) (y n) (R n) (L n) (hgood n) i (Btr.point i.castSucc hf (Fin.le_last _)) v' hav
     hvs hv.1 hv.2 hLv (hst i first hf z hz Btr v hv hBv hcv hq v' hav hvs rfl) hq
 
-theorem hslabsLoc_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
+theorem hslabsLoc_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -250,10 +251,10 @@ theorem hslabsLoc_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 :=
   fun Rad B c =>
-    hslabsLoc_fixed_of_hgood_P6SP hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT seedTrace
+    hslabsLoc_fixed_of_hgood hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT seedTrace
       L hL hgood hwin c (fun Rad' B' => hstayLoc Rad' B' c) Rad B
 
-theorem hslabsLoc_cstar_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
+theorem hslabsLoc_cstar_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -327,14 +328,14 @@ theorem hslabsLoc_cstar_of_hgood_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
             (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 :=
-  hslabsLoc_fixed_of_hgood_P6SP hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT seedTrace
+  hslabsLoc_fixed_of_hgood hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT seedTrace
     L hL hgood hwin (1 / (2 * max (Ctime' : ℝ) 1)) hstayLoc
 
 end ObservedHistory
 
 namespace ObservedHistory
 
-theorem hanchor0_eventSlab_prod_P6SP
+theorem hanchor0_eventSlab_prod
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -527,10 +528,10 @@ theorem hanchor0_eventSlab_prod_P6SP
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hKh
-  exact hanchor0_eventSlab_local_P6SL hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
+  exact hanchor0_eventSlab_local hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
     hT₀ hRt (fun n => (K n).toHistory) rfl σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT
     has pT seedTrace L hL hCg hgood hwin hdistW
-    (hslabsLoc_of_hgood_P6SP (by linarith) hjt htj σ hσ y yG R hRpos Tn aSeed haT hsT has pT
+    (hslabsLoc_of_hgood (by linarith) hjt htj σ hσ y yG R hRpos Tn aSeed haT hsT has pT
       seedTrace L hL hgood hwin hstayLoc)
 
 end ObservedHistory

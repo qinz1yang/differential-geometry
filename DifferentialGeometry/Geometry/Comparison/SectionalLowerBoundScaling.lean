@@ -19,12 +19,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem SectionalBoundedBelowAt.scaleMetric
     {g : SmoothRiemannianMetric I M} {Ksec : ℝ} {x : M}
     (hsec : SectionalBoundedBelowAt g x Ksec) (c : ℝ) (hc : 0 < c) :
-    SectionalBoundedBelowAt (scaleMetric c hc g) x (Ksec / c) := by
+    SectionalBoundedBelowAt (DifferentialGeometry.scaleMetric c hc g) x (Ksec / c) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   intro v w
   have h := hsec v w
-  simp only [scaleMetric_inner, metricRmStandard_scale (I := I) c hc g x v w w v]
+  simp only [scaleMetric_inner, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I) c hc g x v w w v]
   have hLHS :
       Ksec / c * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
         c * (Ksec * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by

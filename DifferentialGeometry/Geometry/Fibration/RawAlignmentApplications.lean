@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem norm_sub_sub_lt_of_affine_KA3 {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem norm_sub_sub_lt_of_affine {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (A : F →L[ℝ] G) {s E : ℝ} {a a' c : G} {u u' : F}
     (h : ‖s • a - A u - c‖ < E) (h' : ‖s • a' - A u' - c‖ < E) :
     ‖s • (a - a') - A (u - u')‖ < 2 * E := by
@@ -31,7 +31,7 @@ theorem norm_sub_sub_lt_of_affine_KA3 {F G : Type*} [NormedAddCommGroup F] [Norm
     _ < E + E := add_lt_add h h'
     _ = 2 * E := by ring
 
-theorem tcp02_circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -47,8 +47,8 @@ theorem tcp02_circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (
         (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           ∀ x y, dist x i < 1000 * ρ i → dist y i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • (circleRaw_KA3 P j x - circleRaw_KA3 P j y) -
-              A (circleRaw_KA3 P i x - circleRaw_KA3 P i y)‖ < 2 * E₀ := by
+            ‖(ρ j / ρ i) • (circleRaw P j x - circleRaw P j y) -
+              A (circleRaw P i x - circleRaw P i y)‖ < 2 * E₀ := by
   obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := tcp02_row hE hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ
@@ -57,6 +57,6 @@ theorem tcp02_circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (
     hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hβ1 hb hσL i hi j hj hmeet
   obtain ⟨A, hA, hal⟩ := (hrow' P hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hβ1 hb hσL i hi).1
     j hj hmeet
-  exact ⟨A, hA, fun x y hx hy => norm_sub_sub_lt_of_affine_KA3 A (hal x hx) (hal y hy)⟩
+  exact ⟨A, hA, fun x y hx hy => norm_sub_sub_lt_of_affine A (hal x hx) (hal y hy)⟩
 
 end DifferentialGeometry.Geometry.Collapse

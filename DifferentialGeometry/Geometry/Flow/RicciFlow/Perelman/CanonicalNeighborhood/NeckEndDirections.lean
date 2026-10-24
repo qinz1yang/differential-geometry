@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 import DifferentialGeometry.Topology.DenseEmbedding
 import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

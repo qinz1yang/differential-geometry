@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 section
 set_option autoImplicit false

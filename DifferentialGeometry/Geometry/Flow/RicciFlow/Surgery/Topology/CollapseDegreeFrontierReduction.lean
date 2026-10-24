@@ -104,7 +104,7 @@ theorem not_mapDistanceFactorOne_standardEuclideanMetric_scaleMetric :
       riemannianEDistOf (Geometry.standardEuclideanMetric ℝ) (0 : ℝ) 1 := h 0 1
   rw [hscaled, hbase] at h01
   have hgt : (1 : ENNReal) < ENNReal.ofReal (Real.sqrt 2) := by
-    rw [← ENNReal.ofReal_one, ENNReal.ofReal_lt_ofReal_iff (Real.sqrt_pos.mpr (by norm_num))]
+    rw [← _root_.ENNReal.ofReal_one, ENNReal.ofReal_lt_ofReal_iff (Real.sqrt_pos.mpr (by norm_num))]
     exact (Real.lt_sqrt zero_le_one).mpr (by norm_num)
   exact absurd (lt_of_lt_of_le hgt h01) (lt_irrefl 1)
 

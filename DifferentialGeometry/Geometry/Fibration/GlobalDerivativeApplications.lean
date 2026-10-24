@@ -40,7 +40,7 @@ local instance instMetricCA_C14KA2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cgp02_row_unit
+theorem row_unit
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -49,10 +49,10 @@ theorem cgp02_row_unit
     (v : TangentSpace 𝓘(ℝ, E3) x) (hv : g.inner x v v = 1) :
     ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x v‖ ≤
       1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2 := by
-  have h := cgp02_row P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v
+  have h := norm_mvfderiv_globalBlockMap_le P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v
   rwa [hv, Real.sqrt_one, mul_one] at h
 
-theorem cgp02_row_full
+theorem row_full
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -66,8 +66,8 @@ theorem cgp02_row_full
           1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2 * Real.sqrt (g.inner x v v) := by
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
-  exact ⟨cgp01_rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith),
+  exact ⟨rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith),
     cgpProfileBound_spec.1,
-    fun x v => cgp02_row P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v⟩
+    fun x v => norm_mvfderiv_globalBlockMap_le P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v⟩
 
 end DifferentialGeometry.Geometry.Collapse

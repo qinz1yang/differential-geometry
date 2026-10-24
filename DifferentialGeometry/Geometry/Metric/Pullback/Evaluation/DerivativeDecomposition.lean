@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 namespace DifferentialGeometry.RicciFlow.Pullback
 

@@ -1,5 +1,26 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -117,7 +138,7 @@ section Standing
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_kl618_metric_model_at_lipschitz_modifiedScale (hdim : Module.finrank ℝ E = 3)
+theorem exists_metric_model_at_lipschitz_modified_scale (hdim : Module.finrank ℝ E = 3)
     {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (X : ℕ → Type u) [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
@@ -134,7 +155,7 @@ theorem exists_kl618_metric_model_at_lipschitz_modifiedScale (hdim : Module.finr
               fourPointComparison 0 (univ : Set Y) ∧
               Nonempty (@KleinerLottApprox (X i) Y ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr hρ))
                 mY p q σ) := by
-  obtain ⟨w₀, hw₀, htail⟩ := exists_kl618_metric_model_tail (I := I) hdim hσ hσ1 hΛ
+  obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [htail w hw hww hwc X g hmetric α hα hstand,
     eventually_exists_lipschitz_modifiedScale hdim g hmetric hα hstand hΛ hw hwc]

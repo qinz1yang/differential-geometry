@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

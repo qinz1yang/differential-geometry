@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,7 +35,7 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem bcg01_whole_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
+theorem boundary_support_and_cover_rows_with_derivative (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
@@ -47,8 +47,8 @@ theorem bcg01_whole_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (h
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     ((∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p),
+      (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
           (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
@@ -73,18 +73,18 @@ theorem bcg01_whole_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (h
             (inv_pos.mpr (S.rho_pos x))) x 3 (β 3)) ∧
     ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
-        boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) := by
+        boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
-  refine ⟨S.bcg01_row_BGR hsep hΛ hΔ hβ1 hΛΔ hreq, fun p v => ?_⟩
+  refine ⟨S.boundary_support_and_cover_rows hsep hΛ hΔ hβ1 hΛΔ hreq, fun p v => ?_⟩
   exact S.norm_mvfderiv_boundaryOriginalMap_le_BDFB hΛ.le (by linarith) hμ hτ hΔΛ hV hβ1 hb
     (by linarith) hΔ hΛΔ hLmax he40 hT hσs hσc hγc hεr hsep p v
 
 end BoundarySupplyCore
 
-theorem BoundarySupply.bcg01_whole_row_BGR
+theorem BoundarySupply.whole_row
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM)
-    (hsep : ¬ S.toBoundarySupplyCore.LabelledWholeProduct_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
+    (hsep : ¬ S.toBoundarySupplyCore.LabelledWholeProduct) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
@@ -96,8 +96,8 @@ theorem BoundarySupply.bcg01_whole_row_BGR
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     ((∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p),
+      (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
           (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
@@ -122,9 +122,9 @@ theorem BoundarySupply.bcg01_whole_row_BGR
             (inv_pos.mpr (S.rho_pos x))) x 3 (β 3)) ∧
     ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
-        boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) := by
+        boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hs := S.toBoundarySupplyCore.geometric_cases_BIF.resolve_left hsep
-  exact S.toBoundarySupplyCore.bcg01_whole_row_BGR hs hΛ hΔ hμ hτ hV hβ1 hb hΛΔ hreq hLmax he40 hT
+  exact S.toBoundarySupplyCore.boundary_support_and_cover_rows_with_derivative hs hΛ hΔ hμ hτ hV hβ1 hb hΛΔ hreq hLmax he40 hT
     hσs hσc hγc hεr
 
 end DifferentialGeometry.Geometry.Collapse

@@ -47,8 +47,8 @@ theorem LocalPacketsOnBFR.edgeB_collar_circle_IDX2
         (let c := F.circle.chart a ha
          letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
          ‖c.coord x‖ < 2 * (1 + γ)) :=
-  F.toLocalPacketsOnBF.edgeB_collar_circle_BCG4 h3βc hβ2 hγ hΔ hj hx hη hF1 hF2
-    (F.edgeB_collar_no_three_BCG5 hj hx)
+  F.toLocalPacketsOnBF.edgeB_collar_circle h3βc hβ2 hγ hΔ hj hx hη hF1 hF2
+    (F.edgeB_collar_no_three hj hx)
 
 end Final
 

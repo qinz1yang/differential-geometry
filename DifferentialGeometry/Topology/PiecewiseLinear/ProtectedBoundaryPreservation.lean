@@ -11,27 +11,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 private theorem mem_modified_image_iff
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (w : Section34VertexIndex 𝒦 𝒦') {A : Set M₁} (hA : A ⊆ Cp w)
+    (w : VertexIndex 𝒦 𝒦') {A : Set M₁} (hA : A ⊆ Cp w)
     {y : M₂} (hy : y ∉ interior (Sp e₀)) : y ∈ G' w '' A ↔ y ∈ G w '' A := by
   obtain ⟨-, -, hsub, -⟩ := hprep
   constructor
@@ -43,15 +43,15 @@ private theorem mem_modified_image_iff
 
 omit [FiniteDimensional ℝ Ea] in
 private theorem mem_modified_interior_iff
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
     (hG' : ∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w))
-    (w : Section34VertexIndex 𝒦 𝒦') {y : M₂} (hy : y ∉ interior (Sp e₀)) :
+    (w : VertexIndex 𝒦 𝒦') {y : M₂} (hy : y ∉ interior (Sp e₀)) :
     y ∈ interior (G' w '' Cp w) ↔ y ∈ interior (G w '' Cp w) := by
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := hpack
@@ -61,10 +61,10 @@ private theorem mem_modified_interior_iff
 
 omit [FiniteDimensional ℝ Ea] in
 private theorem first_annulus_image_subset_support
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     G (ends e).1 '' Aa e ⊆ Sp e := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hTnSn, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, hSp, -⟩ := hpack
@@ -73,20 +73,20 @@ private theorem first_annulus_image_subset_support
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_boundary_intersection
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     G' (ends e).1 '' CpBd (ends e).1 ∩ G' (ends e).2 '' CpBd (ends e).2 =
       G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 := by
   have hlens := section34Step_other_lens_eq hprep hpack G' e₀ hoff hin e he
   have hsep := section34_support_disjoint_other_lens hprep hpack e₀ e he.symm
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep
-  have hmono (F : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) :
+  have hmono (F : VertexIndex 𝒦 𝒦' → M₁ → M₂) :
       F (ends e).1 '' CpBd (ends e).1 ∩ F (ends e).2 '' CpBd (ends e).2 ⊆
         F (ends e).1 '' Cp (ends e).1 ∩ F (ends e).2 '' Cp (ends e).2 :=
     inter_subset_inter (image_mono (hCp _).boundary_subset)
@@ -105,14 +105,14 @@ theorem section34Step_other_boundary_intersection
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_boundary_containment
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     G' (ends e).1 '' CpBd (ends e).1 ∩ G' (ends e).2 '' CpBd (ends e).2 ⊆
       G' (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
         G' (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) ∩ interior (Tp e) := by
@@ -124,15 +124,15 @@ theorem section34Step_other_boundary_containment
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_piercing_sides
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
     (hG' : ∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w))
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     G' (ends e).1 '' Ab₀ e ⊆ interior (G' (ends e).2 '' Cp (ends e).2) ∧
       Disjoint (G' (ends e).1 '' Ab₁ e) (G' (ends e).2 '' Cp (ends e).2) := by
   have hA := (section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he).1
@@ -155,14 +155,14 @@ theorem section34Step_other_piercing_sides
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_component_sets
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     (G' (ends e).2 '' Bb e ∩ G' (ends e).1 '' Cp (ends e).1 =
       G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) ∧
       (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1 =
@@ -186,14 +186,14 @@ theorem section34Step_other_component_sets
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_support_disjoint_other_boundaries
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (e : Section34EdgeIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦')
     (hw₁ : w ≠ (ends e).1) (hw₂ : w ≠ (ends e).2) :
     Disjoint (Sp e) (G' w '' CpBd w) := by
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep

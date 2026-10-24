@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTranspor
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoTransverseTransportHC_R15T
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe w
 
-theorem hMY_concl_of_second_trim_HC2_R8
+theorem hMY_concl_of_second_trim
     {P : OrientedThreeStage.{w}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -34,10 +35,10 @@ theorem hMY_concl_of_second_trim_HC2_R8
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -64,16 +65,16 @@ theorem hMY_concl_of_second_trim_HC2_R8
                 Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨ρ₀, hρ₀, hρ₀1, h⟩ :=
-    hMY_concl_of_c1_limit_trimmed_HC2_R15T (P := P) (g := g) (F := F)
+    hMY_concl_of_c1_limit_trimmed (P := P) (g := g) (F := F)
       t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
   refine ⟨ρ₀, hρ₀, hρ₀1, ?_⟩
   intro r hr hr1 un hus hCk hinj
   obtain ⟨hv, -, hval, hchart, hder⟩ :=
-    second_trim_c1_data_R8 (q := q) (u := un) (s := r) (hρ₀.trans hr) hr1 hMor.smoothInterior hus hCk
+    second_trim_c1_data (q := q) (u := un) (s := r) (hρ₀.trans hr) hr1 hMor.smoothInterior hus hCk
   exact h r hr hr1 (fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj
     hval hchart hder
 
-theorem noTransverse_of_second_trim_open_ADP_R8
+theorem noTransverse_of_second_trim_open
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     {O : Opens M} {gO : SmoothRiemannianMetric 𝓘(ℝ, E) O} {Γ : freeLoop O}
@@ -100,12 +101,12 @@ theorem noTransverse_of_second_trim_open_ADP_R8
   have hinside : ‖(0 : ℂ)‖ + r < 1 := by rw [norm_zero, zero_add]; exact hr1
   have hQO := hq₂.smoothDiskExtension_affineSubdisk 0 r hr.le hinside
   obtain ⟨hv, -, hval, hchart, hder⟩ :=
-    second_trim_c1_data_R8 (q := q₂) (u := un) (s := r) hr hr1 hq₂.smoothInterior hus hCk
+    second_trim_c1_data (q := q₂) (u := un) (s := r) hr hr1 hq₂.smoothInterior hus hCk
   subst hqq₂
-  exact noTransverse_of_c1_limit_open_trimmed_ADP hcol hr hρr hQO rfl
+  exact noTransverse_of_c1_limit_open_trimmed hcol hr hρr hQO rfl
     (v := fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj hval hchart hder
 
-theorem second_trim_collision_data_R8
+theorem second_trim_collision_data
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -129,7 +130,7 @@ theorem second_trim_collision_data_R8
       ∃ m : ℕ, ∀ p : M, ((affineSubdisk (u n) 0 s) ⁻¹' {p}).Finite ∧
         ((affineSubdisk (u n) 0 s) ⁻¹' {p}).ncard ≤ m := by
   have hs0 : 0 < s := hρ₁.trans hρ₁s
-  obtain ⟨μ, hμ, h⟩ := second_trim_regular_collar_R8 hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
+  obtain ⟨μ, hμ, h⟩ := second_trim_regular_collar hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
   filter_upwards [h] with n ⟨h1, h2, h3, h4⟩
   have hQ : SmoothDiskExtension (E := E) (affineSubdisk (u n) 0 s)
       (fun z => diskExtension (u n) (s • z)) := by
@@ -142,7 +143,7 @@ theorem second_trim_collision_data_R8
     have h5 : diskBoundary θ = z := h2 (diskBoundary θ) z (by rw [hb]; exact hμ) hzθ.symm
     have h6 : ‖(z : ℂ)‖ = 1 := by rw [← h5]; exact hb
     exact absurd hz (by rw [h6]; exact lt_irrefl 1)
-  obtain ⟨-, -, -, -, -, hε, hm⟩ := lemma_R1_MR1 h4 h3 hQ h1 hsep
+  obtain ⟨-, -, -, -, -, hε, hm⟩ := exists_collar_trim_radius h4 h3 hQ h1 hsep
   exact ⟨hε, hm⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

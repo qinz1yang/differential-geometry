@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

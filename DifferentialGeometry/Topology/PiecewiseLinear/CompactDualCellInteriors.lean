@@ -14,7 +14,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem compact_vertex_centroid_injective
     (K : Geometry.SimplicialComplex ℝ E3) :
-    Function.Injective (fun w : Section34CompactVertexIndex K K => w.1.centroid ℝ id) := by
+    Function.Injective (fun w : CompactVertexIndex K K => w.1.centroid ℝ id) := by
   intro w v h
   change w.1.centroid ℝ id = v.1.centroid ℝ id at h
   apply Subtype.ext
@@ -24,7 +24,7 @@ private theorem compact_vertex_centroid_injective
 theorem compactDualVertexBall_inter_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w v : Section34CompactVertexIndex K K) (hwv : w ≠ v) :
+    (w v : CompactVertexIndex K K) (hwv : w ≠ v) :
     compactDualVertexBall M K w ∩ compactDualVertexBall M K v ⊆
       compactDualCutBoundary M K hKM (.vertexBall w) := by
   classical
@@ -33,7 +33,7 @@ theorem compactDualVertexBall_inter_subset_boundary
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ s ∈ L.faces, s.card ≤ 2 :=
     fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
-  have hvertex (p : Section34CompactVertexIndex K K) : {p.1.centroid ℝ id} ∈ L.faces := by
+  have hvertex (p : CompactVertexIndex K K) : {p.1.centroid ℝ id} ∈ L.faces := by
     rw [singleton_centroid_eq_compactVertexIndex p]
     exact ⟨p.2.1, p.2.2.2⟩
   have hne : w.1.centroid ℝ id ≠ v.1.centroid ℝ id :=
@@ -56,7 +56,7 @@ theorem compactDualVertexBall_inter_subset_boundary
 theorem compactDualVertexBall_inter_residual_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w : Section34CompactVertexIndex K K) (s : Finset E3) :
+    (w : CompactVertexIndex K K) (s : Finset E3) :
     compactDualVertexBall M K w ∩ compactDualResidualCell M K s ⊆
       compactDualCutBoundary M K hKM (.vertexBall w) := by
   rw [compactDualCutBoundary_vertexBall_eq_frontier M K hKM hM w]
@@ -72,7 +72,7 @@ theorem compactDualVertexBall_inter_residual_subset_boundary
 theorem compactDualResidualCell_inter_neighborhood_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (t : Section34CompactSimplexIndex K 4) :
+    (t : CompactSimplexIndex K 4) :
     compactDualResidualCell M K t.1 ∩ compactDualNeighborhood M K ⊆
       compactDualCutBoundary M K hKM (.tetraBall t) := by
   classical
@@ -99,12 +99,12 @@ theorem compactDualResidualCell_inter_neighborhood_subset_boundary
 
 theorem compactDualResidualCell_inter_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s t : Section34CompactSimplexIndex K 4) (hst : s ≠ t) :
+    (hKM : K.faces ⊆ M.faces) (s t : CompactSimplexIndex K 4) (hst : s ≠ t) :
     compactDualResidualCell M K s.1 ∩ compactDualResidualCell M K t.1 ⊆
       compactDualCutBoundary M K hKM (.tetraBall s) := by
   classical
   rw [(isPLCellOn_compactDualTetraBall M K hKM s).boundary_eq_frontier]
-  have hsub (u : Section34CompactSimplexIndex K 4) :
+  have hsub (u : CompactSimplexIndex K 4) :
       compactDualResidualCell M K u.1 ⊆ convexHull ℝ (u.1 : Set E3) :=
     closure_minimal sdiff_subset (u.1.finite_toSet.isCompact_convexHull ℝ).isClosed
   rintro x ⟨hxs, hxt⟩
@@ -120,20 +120,20 @@ theorem compactDualResidualCell_inter_subset_boundary
 theorem compactDualCutCell_inter_subset_boundary_of_dim_eq_three
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (l m : Section34CompactLabelOf K K) (hl : section34BoundedDim l = 3)
+    (l m : CompactLabelOf K K) (hl : section34BoundedDim l = 3)
     (hm : section34BoundedDim m = 3) (hlm : l ≠ m) :
     compactDualCutCell M K hKM l ∩ compactDualCutCell M K hKM m ⊆
       compactDualCutBoundary M K hKM l ∪ compactDualCutBoundary M K hKM m := by
   rcases section34BoundedDim_eq_three hl with ⟨w, rfl⟩ | ⟨s, rfl⟩ <;>
     rcases section34BoundedDim_eq_three hm with ⟨v, rfl⟩ | ⟨t, rfl⟩
   · exact (compactDualVertexBall_inter_subset_boundary M K hKM hM w v
-      (fun h => hlm (congrArg Section34BoundedLabel.vertexBall h))).trans subset_union_left
+      (fun h => hlm (congrArg BoundedLabel.vertexBall h))).trans subset_union_left
   · exact (compactDualVertexBall_inter_residual_subset_boundary M K hKM hM w t.1).trans
       subset_union_left
   · intro x hx
     exact Or.inr (compactDualVertexBall_inter_residual_subset_boundary M K hKM hM v s.1
       ⟨hx.2, hx.1⟩)
   · exact (compactDualResidualCell_inter_subset_boundary M K hKM s t
-      (fun h => hlm (congrArg Section34BoundedLabel.tetraBall h))).trans subset_union_left
+      (fun h => hlm (congrArg BoundedLabel.tetraBall h))).trans subset_union_left
 
 end DifferentialGeometry.Topology.PiecewiseLinear

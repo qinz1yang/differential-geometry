@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
@@ -50,10 +51,5 @@ theorem puncturedDualityInputs_of_noncompactThreeManifoldTopHomologyVanishing
   ⟨hprop, h,
     subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀⟩
-
-theorem not_subsingleton_integralSingularHomology_two_punctured_threeSpace :
-    ¬ Subsingleton (integralSingularHomology 2 ({0}ᶜ : Set ThreeSpace)) :=
-  not_subsingleton_integralSingularHomology_two_punctured_of_finrank_eq_three ThreeSpace
-    (by simp)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

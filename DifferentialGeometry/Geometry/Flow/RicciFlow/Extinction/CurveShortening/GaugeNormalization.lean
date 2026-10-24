@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
 import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
+import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 
 noncomputable section
 
@@ -425,15 +426,71 @@ theorem tendstoUniformlyOn_iteratedFDeriv_gaugeCoefficient_of_diffusion
       (fun i (q : ℝ × ℝ) => iteratedFDeriv ℝ k (β i q.2) q.1)
       (fun q : ℝ × ℝ => iteratedFDeriv ℝ k (βInf q.2) q.1) l (K ×ˢ J) := by
   intro β βInf
-  have hscalar : TendstoUniformlyOn
-      (fun i (q : ℝ × ℝ) => iteratedDeriv k (β i q.2) q.1)
-      (fun q : ℝ × ℝ => iteratedDeriv k (βInf q.2) q.1) l (K ×ˢ J) := by
-    have hh := ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ ℝ).uniformContinuous.comp_tendstoUniformlyOn hconv
-    apply (hh.congr (Eventually.of_forall fun i q hq => ?_)).congr_right (fun q hq => ?_)
-    · exact (iteratedDeriv_neg_deriv_speed_div_sq_div_speed (hc i) (hi i) hq.2 k q.1).symm
-    · exact (iteratedDeriv_neg_deriv_speed_div_sq_div_speed hcInf hiInf hq.2 k q.1).symm
-  have hh := (ContinuousMultilinearMap.piFieldEquiv ℝ (Fin k) ℝ).isometry.uniformContinuous.comp_tendstoUniformlyOn hscalar
-  simpa only [iteratedFDeriv_eq_equiv_comp, Function.comp_def] using hh
+  let Phi : (Fin 2 → ℝ) →L[ℝ] ℝ :=
+    (1 / 2 : ℝ) • (ContinuousLinearMap.proj (1 : Fin 2))
+  have hPhi (u : ℝ → ℝ) :
+      (fun x => Phi (fun r : Fin 2 => iteratedDeriv r u x)) =
+        (1 / 2 : ℝ) • deriv u := by
+    funext x
+    simp [Phi, iteratedDeriv_one, smul_eq_mul]
+  have hf (i : ι) : ∀ t ∈ J, ContDiff ℝ ∞
+      (fun x => (c i).speed (g i) x t ^ (-2 : ℤ)) := by
+    intro t ht
+    have hs := (c i).speed_contDiff (g i) J (hc i) (hi i) t ht
+    have hs2 : ContDiff ℝ ∞ (fun x => (c i).speed (g i) x t ^ (2 : ℕ)) := hs.pow 2
+    have hne : ∀ x, (c i).speed (g i) x t ^ (2 : ℕ) ≠ 0 :=
+      fun x => pow_ne_zero 2 (ne_of_gt ((c i).speed_pos (g i) (hi i) x t ht))
+    have hinv : ContDiff ℝ ∞ (fun x => ((c i).speed (g i) x t ^ (2 : ℕ))⁻¹) :=
+      hs2.inv hne
+    convert hinv using 1
+    funext x
+    rfl
+  have hfInf : ∀ t ∈ J, ContDiff ℝ ∞
+      (fun x => cInf.speed gInf x t ^ (-2 : ℤ)) := by
+    intro t ht
+    have hs := cInf.speed_contDiff gInf J hcInf hiInf t ht
+    have hs2 : ContDiff ℝ ∞ (fun x => cInf.speed gInf x t ^ (2 : ℕ)) := hs.pow 2
+    have hne : ∀ x, cInf.speed gInf x t ^ (2 : ℕ) ≠ 0 :=
+      fun x => pow_ne_zero 2 (ne_of_gt (cInf.speed_pos gInf hiInf x t ht))
+    have hinv : ContDiff ℝ ∞ (fun x => (cInf.speed gInf x t ^ (2 : ℕ))⁻¹) :=
+      hs2.inv hne
+    convert hinv using 1
+    funext x
+    rfl
+  have hmain := DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedDeriv_comp
+    (j := k) (m := 2) (Phi := Phi)
+    (f := fun i x t => (c i).speed (g i) x t ^ (-2 : ℤ))
+    (finf := fun x t => cInf.speed gInf x t ^ (-2 : ℤ))
+    (K := K) (J := J) (l := l) hf hfInf ?_
+  · have hscalar : TendstoUniformlyOn
+        (fun i (q : ℝ × ℝ) => iteratedDeriv k (β i q.2) q.1)
+        (fun q : ℝ × ℝ => iteratedDeriv k (βInf q.2) q.1) l (K ×ˢ J) := by
+      refine (hmain.congr ?_).congr_right ?_
+      · filter_upwards with i q hq
+        change iteratedDeriv k (fun x => Phi (fun r : Fin 2 =>
+          iteratedDeriv r (fun y => (c i).speed (g i) y q.2 ^ (-2)) x)) q.1 =
+          iteratedDeriv k (β i q.2) q.1
+        apply congrArg (fun u : ℝ → ℝ => iteratedDeriv k u q.1)
+        rw [hPhi]
+        funext x
+        simpa only [Pi.smul_apply, smul_eq_mul] using
+          (neg_deriv_speed_div_sq_div_speed_eq (g := g i) (c := c i) (hc i) (hi i) hq.2
+            x).symm
+      · intro q hq
+        change iteratedDeriv k (fun x => Phi (fun r : Fin 2 =>
+          iteratedDeriv r (fun y => cInf.speed gInf y q.2 ^ (-2)) x)) q.1 =
+          iteratedDeriv k (βInf q.2) q.1
+        apply congrArg (fun u : ℝ → ℝ => iteratedDeriv k u q.1)
+        rw [hPhi]
+        funext x
+        simpa only [Pi.smul_apply, smul_eq_mul] using
+          (neg_deriv_speed_div_sq_div_speed_eq hcInf hiInf hq.2 x).symm
+    have hh := (ContinuousMultilinearMap.piFieldEquiv ℝ (Fin k) ℝ).isometry.uniformContinuous.comp_tendstoUniformlyOn hscalar
+    simpa only [iteratedFDeriv_eq_equiv_comp, Function.comp_def] using hh
+  · intro r hr
+    fin_cases r
+    · simp [Phi] at hr
+    · simpa [Phi, Nat.cast_one] using hconv
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 

@@ -19,7 +19,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
 import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
 
 set_option autoImplicit false
 
@@ -42,15 +42,15 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_band_of_riemannianEDistOf_lt_C11SP (g : SmoothRiemannianMetric ThreeModel M)
+theorem mem_band_of_riemannianEDistOf_lt (g : SmoothRiemannianMetric ThreeModel M)
     {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
     {L : ℝ} (hL : L ≤ δ⁻¹) {K : ℝ≥0} (hK : 0 < K)
-    (hdz : ∀ p ∈ Set.range c, |chartHeight_NK c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) p v) ^ 2 ≤
+    (hdz : ∀ p ∈ Set.range c, |chartHeight c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) p v) ^ 2 ≤
         (K : ℝ) ^ 2 * g.inner p v v)
     (w₀ : neckBuffer δ) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < L)
     {q : M} (hq : riemannianEDistOf g (c w₀) q < ENNReal.ofReal (L - h₀) / K) :
-    q ∈ Set.range c ∧ |chartHeight_NK c q| < L := by
+    q ∈ Set.range c ∧ |chartHeight c q| < L := by
   let : RiemannianBundle (TangentSpace ThreeModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := exists_lt_of_riemannianEDist_lt hq
   have hC0 : (K : ℝ≥0∞) ≠ 0 := by exact_mod_cast hK.ne'
@@ -59,16 +59,16 @@ theorem mem_band_of_riemannianEDistOf_lt_C11SP (g : SmoothRiemannianMetric Three
     have h := (ENNReal.lt_div_iff_mul_lt (Or.inl hC0) (Or.inl ENNReal.coe_ne_top)).mp hlen
     simpa only [mul_comm] using h
   have hinj := hc.isEmbedding.injective
-  have hopen : IsOpen (Set.range c) := isOpen_range_chart_of_embedding_NK hc
-  have hZ : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight_NK c) (Set.range c) :=
-    contMDiffOn_chartHeight_NK hc
-  set Z := chartHeight_NK c with hZdef
+  have hopen : IsOpen (Set.range c) := isOpen_range_chart_of_embedding hc
+  have hZ : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight c) (Set.range c) :=
+    contMDiffOn_chartHeight hc
+  set Z := chartHeight c with hZdef
   let U : Set M := Set.range c ∩ Z ⁻¹' {z : ℝ | |z| < L}
   let Kset : Set M := {p : M | p ∈ Set.range c ∧ Z p ∈ Icc (-L) L}
   have hUo : IsOpen U :=
     hZ.continuousOn.isOpen_inter_preimage hopen (isOpen_lt continuous_abs continuous_const)
   have hKcl : closure Kset ⊆ Set.range c :=
-    closure_height_set_chart_NK2 hc (fun z hz => (abs_le.mpr hz).trans hL)
+    closure_height_set_chart hc (fun z hz => (abs_le.mpr hz).trans hL)
   have hKclosed : IsClosed Kset := by
     refine closure_subset_iff_isClosed.mp ?_
     intro p hp
@@ -81,7 +81,7 @@ theorem mem_band_of_riemannianEDistOf_lt_C11SP (g : SmoothRiemannianMetric Three
     exact ⟨hpc, closure_minimal hsub isClosed_Icc himg⟩
   have hUK : U ⊆ Kset := fun p hp => ⟨hp.1, abs_le.mp (le_of_lt hp.2)⟩
   have hZ0 : |Z (γ 0)| ≤ h₀ := by
-    rw [hγ0, hZdef, chartHeight_chart_NK hinj]
+    rw [hγ0, hZdef, chartHeight_chart hinj]
     exact hh₀
   have h0 : γ 0 ∈ U := by
     refine ⟨?_, ?_⟩
@@ -139,7 +139,7 @@ namespace GeometricCutoffRecord
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
+theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
     (G₂ : GeometricCutoffRecord H e₂ parameters) (α : (H.event e₂).transition.trace.tubes.Index)
     (hδ : G₂.delta α ≤ 1 / 40000) (hji : e₁.val < e₂.val) (hlt : H.time e₁.succ < H.time e₂.succ)
@@ -185,13 +185,13 @@ theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
     rw [H.event_initial nx, H.event_output e₁]
     rfl
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) (H.event e₁).outputMetric
-  have hband := chart_band_estimates_wide_NK2 (B.stageChart_smooth nx hnx hn) gm (B.metric v)
+  have hband := chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
     (a := 3 / 5) (C := 2) (T := Icc (-(G₂.delta α)⁻¹) (G₂.delta α)⁻¹) (by
       intro z V W
       change _ = (scaleMetric _ _ _).inner _ _ _
       rw [scaleMetric_inner, hslab z V W, hsv, hgs])
-    (fun z hz => (B.band_cyl_NK (G₂.two_le_order_NK α) hδ v ⟨hvhalf, hv0.le⟩ z hz).1)
-    (fun z hz => (B.band_cyl_NK (G₂.two_le_order_NK α) hδ v ⟨hvhalf, hv0.le⟩ z hz).2)
+    (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).1)
+    (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).2)
   let K : ℝ≥0 := ⟨Real.sqrt 2 / r, by positivity⟩
   have hK : 0 < K := by
     change (0 : ℝ) < Real.sqrt 2 / r
@@ -200,9 +200,9 @@ theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
     change (Real.sqrt 2 / r) ^ 2 = _
     rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), div_eq_mul_inv]
   have hdz : ∀ p ∈ Set.range (B.stageChart nx hnx hn),
-      |chartHeight_NK (B.stageChart nx hnx hn) p| ≤ (G₂.delta α)⁻¹ →
+      |chartHeight (B.stageChart nx hnx hn) p| ≤ (G₂.delta α)⁻¹ →
       ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK (B.stageChart nx hnx hn)) p w) ^ 2 ≤
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight (B.stageChart nx hnx hn)) p w) ^ 2 ≤
         (K : ℝ) ^ 2 * (H.event e₁).outputMetric.inner p w w := by
     intro p hp hZp w
     have h := hband.2 p hp (abs_le.mp hZp) w
@@ -218,7 +218,7 @@ theorem mem_backwardNeck_range_of_dist_lt_C11SP {H : ObservedHistory.{u}}
     congr 1
     field_simp
   rw [hthr] at hq
-  exact (mem_band_of_riemannianEDistOf_lt_C11SP (H.event e₁).outputMetric
+  exact (mem_band_of_riemannianEDistOf_lt (H.event e₁).outputMetric
     (B.stageChart_smooth nx hnx hn) le_rfl hK hdz w₀ hh₀ hh₀L hq).1
 
 end GeometricCutoffRecord

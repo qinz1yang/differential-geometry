@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem setIntegral_diskMapEnergyDensity_diff_eq_R7C {N : Type*} [TopologicalSpace N]
+theorem setIntegral_diskMapEnergyDensity_diff_eq {N : Type*} [TopologicalSpace N]
     [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {u v : C(closedDisk, N)}
     {R : Set ℂ} (hR : IsClosed R) (hout : ∀ z : closedDisk, (z : ℂ) ∉ R → v z = u z) :
@@ -37,7 +37,7 @@ theorem setIntegral_diskMapEnergyDensity_diff_eq_R7C {N : Type*} [TopologicalSpa
   rw [heq.mfderiv_eq, heq.eq_of_nhds]
   rfl
 
-theorem diskMapEnergyDensity_lift_eq_R7C [T2Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem diskMapEnergyDensity_lift_eq [T2Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x)
     {u : C(closedDisk, M)} (huO : range u ⊆ O) (u' : C(closedDisk, W))
@@ -54,7 +54,7 @@ theorem diskMapEnergyDensity_lift_eq_R7C [T2Space M] {G : SmoothRiemannianMetric
   rw [hagree _ hzO]
   rfl
 
-theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem interior_hole_filling [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hHR : HomogeneouslyRegularMetric Ghat) (hOW : O ⊆ (W : Set M))
     (hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x) :
@@ -74,7 +74,7 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   intro g hup hlo Γ u hΓ hu huO b r hr hbr hsmall
   set Ann : Set ℂ := {z : ℂ | dist z b ∈ Icc r (2 * r)} with hAnn
   have huW : range u ⊆ (W : Set M) := huO.trans hOW
-  set u' : C(closedDisk, W) := liftToOpen_AT u huW with hu'def
+  set u' : C(closedDisk, W) := liftToOpen u huW with hu'def
   have hu' : ∀ z, (u' z : M) = u z := fun _ => rfl
   have hval : (ContinuousMap.mk Subtype.val continuous_subtype_val).comp u' = u := by
     ext z
@@ -82,7 +82,7 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   obtain ⟨σ, hσ, htr⟩ := hu.trace
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk g hΓ u hu.smoothInterior
     hu.conformal hu.harmonic σ htr
-  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
+  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen hQ huW
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
   have hΓW : ∀ θ, Γ θ ∈ (W : Set M) := by
     intro θ
@@ -93,12 +93,12 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     exact huW ⟨_, rfl⟩
   let Γ' : freeLoop W := ⟨fun θ => ⟨Γ θ, hΓW θ⟩, Γ.continuous.subtype_mk _⟩
   have hu'tr : DiskWeakJordanTrace Γ' u' :=
-    diskWeakJordanTrace_of_comp_val_ADP (Γ := Γ') (γ := Γ) (fun _ => rfl)
+    diskWeakJordanTrace_of_comp_val (Γ := Γ') (γ := Γ) (fun _ => rfl)
       (by rw [hval]; exact hu.trace)
   have hu'mem : u' ∈ weaklyMonotoneDiskCompetitors Ghat Γ' := ⟨hu'tr, L, hL⟩
   have hdens : ∀ z, diskMapEnergyDensity Ghat (diskExtension u') z =
       diskMapEnergyDensity G (diskExtension u) z :=
-    diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO u' hu'
+    diskMapEnergyDensity_lift_eq W Ghat hagree huO u' hu'
   obtain ⟨ρ, hρ, hint, hS⟩ := exists_radius_circle_energy_le_annular_disk_energy_at Ghat
     (diskExtension_riemannian_lipschitz Ghat hL) b hr (by linarith : r < 2 * r)
   have hρ0 : 0 < ρ := hr.trans_le hρ.1
@@ -140,7 +140,7 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     linarith
   have hout : ∀ z : closedDisk, (z : ℂ) ∉ R → v z = u' z := fun z hz =>
     hvout z (le_of_lt (not_le.mp hz))
-  have hqm := local_quasi_minimality_R7C W Ghat hup hlo (fun x hx => hagree x hx) hu huO u' hu'
+  have hqm := local_quasi_minimality W Ghat hup hlo (fun x hx => hagree x hx) hu huO u' hu'
     v hvΓ hvL hR hout
   rw [inter_eq_right.mpr hRD] at hqm
   have hiu' : IntegrableOn (diskMapEnergyDensity Ghat (diskExtension u')) (closedBall (0 : ℂ) 1) :=
@@ -149,7 +149,7 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     integrable_diskMapEnergyDensity Ghat hvL
   have hsplit_u := setIntegral_sdiff hR.measurableSet hiu' hRD
   have hsplit_v := setIntegral_sdiff hR.measurableSet hiv hRD
-  have hdiff := setIntegral_diskMapEnergyDensity_diff_eq_R7C Ghat hR hout
+  have hdiff := setIntegral_diskMapEnergyDensity_diff_eq Ghat hR hout
   have hvR : (∫ z in R, diskMapEnergyDensity Ghat (diskExtension v) z) ≤ Ct * S := by
     change riemannianDiskEnergy Ghat v ≤ riemannianDiskEnergy Ghat u' -
       (∫ z in R, diskMapEnergyDensity Ghat (diskExtension u') z) + Ct * S at hvE
@@ -162,7 +162,7 @@ theorem interior_hole_filling_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     exact setIntegral_mono_set hiG
       (Eventually.of_forall fun z => div_nonneg (add_nonneg (metric_inner_self_nonneg _ _ _)
         (metric_inner_self_nonneg _ _ _)) (by norm_num))
-      (Eventually.of_forall (closedBall_subset_closedBall hρ.1))
+      (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall hρ.1))
   have hRG : (∫ z in R, diskMapEnergyDensity G (diskExtension u) z) =
       ∫ z in R, diskMapEnergyDensity Ghat (diskExtension u') z :=
     integral_congr_ae (Eventually.of_forall fun z => (hdens z).symm)

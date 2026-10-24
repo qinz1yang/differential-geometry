@@ -12,29 +12,29 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X137
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LoopCycle
 
 local instance connectedLoopSource :
     ConnectedSpace (NoCuts.carrier standardThreeSphereLift.{0}).Carrier := inferInstance
 
-theorem vertex_ne_closedZero (k : Fin loopActualCertificate.vertexCount)
+theorem vertex_ne_closedZero (k : Fin loopCertificate.vertexCount)
     (C : ClosedZeroPiece (NoCuts.carrier standardThreeSphereLift.{0})) :
-    loopActualCertificate.vertex k ≠ .closedZero C := by
+    loopCertificate.vertex k ≠ .closedZero C := by
   change Fin 2 at k
   fin_cases k <;> intro h <;> cases h
 
 theorem not_slimOverCircle :
-    ¬ ∃ (k : Fin loopActualCertificate.vertexCount)
+    ¬ ∃ (k : Fin loopCertificate.vertexCount)
       (P : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}))
       (p : P.Piece → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
       (hs : ∀ q, Surjective (mfderiv (𝓡∂ 3) (𝓡 1) p q))
       (fib : SlimFibre P p) (hc : (𝓡∂ 3).boundary P.Piece = ∅),
-      loopActualCertificate.vertex k = .slim P (.overCircle p hp hs fib hc) := by
+      loopCertificate.vertex k = .slim P (.overCircle p hp hs fib hc) := by
   rintro ⟨k, P, p, hp, hs, fib, hc, h⟩
   change Fin 2 at k
   fin_cases k <;> cases h
 
-theorem badVertexCount_zero : loopActualCertificate.badVertexCount = 0 := by
+theorem badVertexCount_zero : loopCertificate.badVertexCount = 0 := by
   classical
   unfold DecompositionCertificate.badVertexCount
   rw [Finset.card_eq_zero]
@@ -53,28 +53,28 @@ theorem badVertexCount_zero : loopActualCertificate.badVertexCount = 0 := by
     change Sum.inr loopComplementFaceModel = Sum.inl e at he
     cases he
 
-theorem sphereMeasure_zero : loopActualCertificate.sphereMeasure = 0 := by
+theorem sphereMeasure_zero : loopCertificate.sphereMeasure = 0 := by
   rw [DecompositionCertificate.sphereMeasure, badVertexCount_zero,
-    loopActualCertificate_noSeams.2.1]
+    loopCertificate_noSeams.2.1]
 
 theorem actual_cycle_L1 :
-    ∃ P : loopActualCertificate.CyclePartition, 0 < P.cnt ∧
+    ∃ P : loopCertificate.CyclePartition, 0 < P.cnt ∧
       ∀ j : Fin P.cnt,
         Nonempty (solidTorusCarrier.{0}.Carrier ≃ₘ⟮solidTorusCarrier.{0}.model, 𝓡∂ 3⟯
           (P.toBallHandleCycle j).union.Piece) := by
-  obtain ⟨P⟩ := loopActualCertificate.nonempty_cyclePartition_of_badVertexCount_eq_zero
-    loopActualCertificate_noSeams.2.1 badVertexCount_zero
-  let h : Fin loopActualCertificate.handleCount := ⟨0, by change 0 < 1; norm_num⟩
+  obtain ⟨P⟩ := loopCertificate.nonempty_cyclePartition_of_badVertexCount_eq_zero
+    loopCertificate_noSeams.2.1 badVertexCount_zero
+  let h : Fin loopCertificate.handleCount := ⟨0, by change 0 < 1; norm_num⟩
   have hcnt : 0 < P.cnt := lt_of_le_of_lt (Nat.zero_le _) (P.handleIdx.symm h).1.isLt
   refine ⟨P, hcnt, ?_⟩
   intro j
-  obtain ⟨_hu, hi, hr⟩ := P.toBallHandleCycle_spec loopActualCertificate_rimProduct j
+  obtain ⟨_hu, hi, hr⟩ := P.toBallHandleCycle_spec loopCertificate_rimProduct j
   exact exists_solidTorus_of_ballHandleCycle_of_rimProduct (P.toBallHandleCycle j) hr hi
 
 theorem raw_L1 : Nonempty (RawGraphPresentation
     (NoCuts.carrier standardThreeSphereLift.{0})) :=
-  loopActualCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero
-    sphereMeasure_zero vertex_ne_closedZero not_slimOverCircle loopActualCertificate_rimProduct
+  loopCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero
+    sphereMeasure_zero vertex_ne_closedZero not_slimOverCircle loopCertificate_rimProduct
 
 theorem strong_raw_or_aux_nonneg :
     Nonempty (RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{0})) ∨
@@ -83,7 +83,7 @@ theorem strong_raw_or_aux_nonneg :
         ∃ g : SmoothRiemannianMetric (NoCuts.carrier standardThreeSphereLift.{0}).model
             (NoCuts.carrier standardThreeSphereLift.{0}).Carrier,
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
-  StrongCertificate.raw_or_aux_nonneg _ loopActualStrongCertificate
+  StrongCertificate.raw_or_aux_nonneg _ loopStrongCertificate
 
 theorem fc42 :
     Nonempty (RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{0})) ∨
@@ -93,6 +93,6 @@ theorem fc42 :
             (NoCuts.carrier standardThreeSphereLift.{0}).Carrier,
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct _
-    loopActualCertificate loopActualStrongCertificate.property
+    loopCertificate loopStrongCertificate.property
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X137
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LoopCycle

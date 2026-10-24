@@ -25,7 +25,7 @@ private def pullbackSmoothOrientation :
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback (I := 𝓡 3) (n := ∞) h
   let F := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) h
   let so := Manifold.smoothOrientationOfManifoldOrientation (𝓡 3)
-    (OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr N.orientation.dimension_eq.symm) N.orientation)
+    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr N.orientation.dimension_eq.symm) N.orientation)
   exact Manifold.pullbackSmoothOrientation (𝓡 3) (𝓡 3) F F.contMDiff
     (fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) so
 
@@ -37,7 +37,7 @@ private def pullbackOrientation :
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback (I := 𝓡 3) (n := ∞) h
   let O := Classical.choose (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3)
     (pullbackSmoothOrientation N h))
-  exact OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ E3 = 3)) O
+  exact ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ E3 = 3)) O
 
 def pullback : ConnectedClosedOrientedManifold.{u} 3 where
   Carrier := X
@@ -57,7 +57,7 @@ def pullbackOrientedDiffeomorph :
   let F := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) h
   refine ⟨F, ?_⟩
   let so := Manifold.smoothOrientationOfManifoldOrientation (𝓡 3)
-    (OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr N.orientation.dimension_eq.symm) N.orientation)
+    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr N.orientation.dimension_eq.symm) N.orientation)
   let hbij : ∀ x, Bijective (mfderiv (𝓡 3) (𝓡 3) F x) :=
     fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective
   apply Manifold.Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff hbij so

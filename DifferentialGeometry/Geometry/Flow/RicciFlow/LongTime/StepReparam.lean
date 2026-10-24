@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +24,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem speed_reparam_O74 (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem speed_reparam (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (E : ℝ × H.Carrier → H.Carrier) (ε : ℝ), 0 ≤ ε →
       ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E →
       (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
@@ -85,7 +86,7 @@ theorem speed_reparam_O74 (H : FiniteVolumeHyperbolicModel.{u}) :
 
 end CX3
 
-theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW' :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
@@ -94,7 +95,7 @@ theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -107,7 +108,7 @@ theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
       ∀ E : ℝ × H.Carrier → H.Carrier,
         (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
           riemannianEDistOf H.metric p (E (μ, p)) ≤ ENNReal.ofReal 1) →
@@ -139,7 +140,7 @@ theorem step_thick_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact hth s (le_trans hTt hs.1) (f s hs) R' hR₀ hsm hinj
     (fun k'' hk'' p hp => lt_of_lt_of_le (herr k'' (le_trans hk'' hk') p hp) hε') _ hmem
 
-theorem thickWB_of_thickW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thickWB_of_thickW {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
@@ -147,7 +148,7 @@ theorem thickWB_of_thickW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -159,7 +160,7 @@ theorem thickWB_of_thickW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧

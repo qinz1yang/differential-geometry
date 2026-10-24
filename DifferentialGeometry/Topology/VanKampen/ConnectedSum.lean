@@ -23,17 +23,12 @@ open DifferentialGeometry.Topology.VanKampen
 structure SmoothEmbeddedClosedThreeCellWithCollar
     (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] where
-
   toFun : ClosedCell 3 → M
-
   injective_toFun : Function.Injective toFun
-
   continuous_toFun : Continuous toFun
-
   isSmoothEmbedding_interior : Manifold.IsSmoothEmbedding
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
     (embeddedCellInteriorMap toFun)
-
   twoSidedCollar : TwoSidedCellCollar toFun
 
 abbrev SmoothEmbeddedClosedThreeCellWithCollar.complement

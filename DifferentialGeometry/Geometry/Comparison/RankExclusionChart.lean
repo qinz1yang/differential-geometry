@@ -11,9 +11,9 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem PairedComparisonPacket.exists_chart_of_rank_exclusion
+theorem PairedAngleComparison.exists_chart_of_rank_exclusion
     {δ β : ℝ} {V Ω : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))
@@ -24,7 +24,7 @@ theorem PairedComparisonPacket.exists_chart_of_rank_exclusion
     (hbounds : ∀ z ∈ V, ∀ c ∈ range a ∪ range b, dist z c ∈ Icc a₀ A)
     (hcomplete : ∀ z ∈ V, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
     (hno : ∀ z ∈ V, ∀ c d : Option ι → X, range c ∪ range d ⊆ Ω →
-      ¬ PairedComparisonPacket β {z} c d)
+      ¬ PairedAngleComparison β {z} c d)
     {q : X} {r : ℝ} (hr : 0 < r) (hbuf : ball q (3 * r) ⊆ V)
     (hr1 : 2 * r ≤ 1) (hra : 2 * r ≤ a₀ / 2)
     (hrK : 2 * r ≤ (β / (100 * Real.pi)) ^ 2 / (4 * cosh (A + 1) / sinh a₀)) :

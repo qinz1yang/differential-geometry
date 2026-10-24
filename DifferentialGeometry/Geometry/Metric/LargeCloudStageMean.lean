@@ -15,7 +15,7 @@ section Mean
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem functional_eq_weightedMean_of_section_eq_zero_GAFS2 {ι : Type*} (S : Finset ι)
+theorem functional_eq_weightedMean_of_section_eq_zero {ι : Type*} (S : Finset ι)
     (w : ι → ℝ) (hw : ∑ i ∈ S, w i = 1) (L : ι → Submodule ℝ H) (y : ι → H) (ℓ : H →L[ℝ] ℝ)
     (hplane : ∀ i ∈ S, w i ≠ 0 → L i ≤ LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ)) (z : H)
     (hzero : (⨆ μ ∈ ball (1 : ℝ) (1 / 2), Module.End.eigenspace
@@ -47,7 +47,7 @@ end Mean
 
 section Weights
 
-theorem exists_selection_weight_deriv_bound_GAFS2 (k : ℕ) (bb B : ℝ) (hbb : 1 ≤ bb)
+theorem exists_selection_weight_deriv_bound (k : ℕ) (bb B : ℝ) (hbb : 1 ≤ bb)
     (hB : 1 ≤ B) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -125,7 +125,7 @@ section StageMean
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
+theorem stage_mean_functional (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
     (I : Finset H) (hIS : (I : Set H) ⊆ S) (w : H → H → ℝ) {bb cw : ℝ} {x : H} (hx : 0 < r x)
     (hnn : ∀ i y, 0 ≤ w i y) (hsupp : ∀ i ∈ I, ∀ y, w i y ≠ 0 → y ∈ ball i (80 * bb * r i))
     (hsum : ∀ y ∈ ball x (8 * bb * r x), ∑ i ∈ I, w i y = 1)
@@ -152,7 +152,7 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
   have hSM : ∀ z' ∈ ball x (r x), ℓ (a z') = ∑ i ∈ I, w i (a z') * ℓ i := by
     intro z' hz'
     obtain ⟨hV, hη⟩ := hmap z' hz'
-    exact functional_eq_weightedMean_of_section_eq_zero_GAFS2 I (fun i => w i (a z'))
+    exact functional_eq_weightedMean_of_section_eq_zero I (fun i => w i (a z'))
       (hsum _ hV) P (fun i => i) ℓ
       (fun i hi hne => hplane i (hIS hi) (hcontrib i hi _ hV hne)) (a z') hη
   obtain ⟨hazV, -⟩ := hmap z hz
@@ -247,7 +247,7 @@ theorem stage_mean_functional_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submo
         mul_le_mul hμn hDa (norm_nonneg _) (mul_nonneg hβ0 (div_nonneg hcw hx.le))
     _ = 2 * cw * β / r x := by ring
 
-theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
+theorem nearest_mean_of_zero_set (S : Set H) (r : H → ℝ) (P : H → Submodule ℝ H)
     (I : Set H) (hI : I.Finite) (hIS : I ⊆ S) (hr : ∀ x ∈ S, 0 < r x) {ε cw : ℝ} (hε : 0 < ε)
     (hε1 : ε ≤ 1)
     (htube : (⋃ x ∈ S, ball x (8 * ε⁻¹ * r x)) ⊆ ⋃ i ∈ I, ball i (20 * ε⁻¹ * r i))
@@ -307,13 +307,11 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
   have htubex : ball x (8 * ε⁻¹ * r x) ⊆ ⋃ i ∈ I, ball i (20 * ε⁻¹ * r i) :=
     fun y hy => htube (mem_iUnion₂.mpr ⟨x, hx, hy⟩)
   refine ⟨fun Kk c hcontrib => ?_, fun ℓ hplane R₀ β hβ => ?_⟩
-  ·
-    have hloc := large_cloud_affine_marker_locality I hI r P hε hε1
+  · have hloc := large_cloud_affine_marker_locality I hI r P hε hε1
       (fun i hi => hr i (hIS hi)) x htubex Kk c (fun i hi hne => hcontrib i (hIS hi) hne)
     subst hw
     exact hloc.2.2 z hz _ (hZ x hx z hz) (hval x hx z hz).1
-  ·
-    have hda := (hval x hx z hz).2.1
+  · have hda := (hval x hx z hz).2.1
     have hDa : ‖fderiv ℝ a z‖ ≤ 2 := by
       have h1 := norm_add_le (fderiv ℝ a z - (P x).starProjection) (P x).starProjection
       rw [sub_add_cancel] at h1
@@ -323,7 +321,7 @@ theorem nearest_mean_of_zero_set_GAFS2 (S : Set H) (r : H → ℝ) (P : H → Su
     have hIS' : ((hI.toFinset : Finset H) : Set H) ⊆ S := by
       intro i hi
       exact hIS (hI.mem_toFinset.mp hi)
-    refine stage_mean_functional_GAFS2 S r P hI.toFinset hIS' w hrx ?_ ?_ ?_ ?_ (hwb x hx) a
+    refine stage_mean_functional S r P hI.toFinset hIS' w hrx ?_ ?_ ?_ ?_ (hwb x hx) a
       (fun z' hz' => ⟨hmapV z' hz', hZ x hx z' hz'⟩) hz hda hDa ℓ hplane R₀ β hβ
     · intro i y
       rw [hw]

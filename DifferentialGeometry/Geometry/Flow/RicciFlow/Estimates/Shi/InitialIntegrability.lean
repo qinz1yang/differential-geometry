@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

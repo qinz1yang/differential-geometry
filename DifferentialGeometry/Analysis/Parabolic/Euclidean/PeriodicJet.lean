@@ -7,7 +7,7 @@ open Set
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem Function.Periodic.deriv {f : ℝ → E} {c : ℝ} (hf : Function.Periodic f c) :
-    Function.Periodic (deriv f) c := by
+    Function.Periodic (_root_.deriv f) c := by
   intro x
   rw [← deriv_comp_add_const]
   exact congrArg (fun g : ℝ → E => _root_.deriv g x) (funext hf)

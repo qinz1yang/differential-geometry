@@ -18,14 +18,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 theorem finite_setOf_section34Faces_incident_vertex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
-    (w : Section34VertexIndex 𝒦 𝒦') (k : ℕ) :
-    {s : Section34SimplexIndex 𝒦 k | Section34Incident w.1 s.1}.Finite := by
+    (w : VertexIndex 𝒦 𝒦') (k : ℕ) :
+    {s : SimplexIndex 𝒦 k | Incident w.1 s.1}.Finite := by
   obtain ⟨a, ha⟩ := 𝒦'.complex.nonempty_of_mem_faces w.2.1
   have haK : a ∈ 𝒦.complex.space := by
     rw [← hsub.space_eq]
     exact 𝒦'.complex.convexHull_subset_space w.2.1
       (subset_convexHull ℝ _ (Finset.mem_coe.mpr ha))
-  refine Set.Finite.of_finite_image (f := fun s : Section34SimplexIndex 𝒦 k => s.1)
+  refine Set.Finite.of_finite_image (f := fun s : SimplexIndex 𝒦 k => s.1)
     ((𝒦.finite_faces_inter_of_isCompact (isCompact_singleton (x := a))
       (singleton_subset_iff.mpr haK)).subset ?_) Subtype.val_injective.injOn
   rintro _ ⟨s, hs, rfl⟩

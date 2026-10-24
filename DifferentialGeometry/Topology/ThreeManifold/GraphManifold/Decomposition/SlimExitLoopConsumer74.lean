@@ -14,7 +14,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def slimLoopFn74 (x : slimWc.Carrier) : Circle :=
   slimProjection (slimBack74 x)
@@ -47,7 +47,7 @@ theorem slimLoopFibre74_embedding : IsSmoothEmbedding (𝓡 2) slimWc.model ∞ 
     rw [h1]
     exact (slimBack74.symm.mfderivToContinuousLinearEquiv (by simp) _).injective.comp
       (slimSphereMap_derivative z)
-  exact isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp) hs hemb hinj fun _ =>
+  exact Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp) hs hemb hinj fun _ =>
     BoundarylessManifold.isInteriorPoint
 
 theorem slimLoopFibre74_range :
@@ -115,7 +115,7 @@ instance slimLoopOfExit_residual_isEmpty : IsEmpty slimLoopSlimCutOfExit74.piece
     · exact (slimLoopOfExit_end_isEmpty.false e.1)⟩
 
 instance slimLoopOfExit_shared_isEmpty :
-    IsEmpty (ActualSharedFace slimLoopSlimCutOfExit74.pieces) :=
+    IsEmpty (SharedFace slimLoopSlimCutOfExit74.pieces) :=
   ⟨fun e => slimLoopOfExit_end_isEmpty.false e.1⟩
 
 def slimLoopCutGeometryOfExit74 :
@@ -126,12 +126,11 @@ def slimLoopCutGeometryOfExit74 :
     (fun x _ => slimRegionM1_c ▸ mem_univ x)
     (fun i _ => i.elim0) slimLoopOfExit_residual_isEmpty slimLoopOfExit_shared_isEmpty
 
-def slimLoopRowsOfExit74 : FC39RowsV2 slimWc (BoundaryTori.empty slimWc) :=
+def slimLoopRowsOfExit74 : Rows slimWc (BoundaryTori.empty slimWc) :=
   rowsOfStageGeometry74 slimLoopStageGeometry74 slimLoopCutChoice74 slimLoopCutGeometryOfExit74
 
 theorem slimLoopRowsOfExit74_slim :
     slimLoopRowsOfExit74.slim.count = 1 ∧ slimLoopRowsOfExit74.slim.union = univ :=
   ⟨rfl, slimLoopSlimCutOfExit74_union⟩
 
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

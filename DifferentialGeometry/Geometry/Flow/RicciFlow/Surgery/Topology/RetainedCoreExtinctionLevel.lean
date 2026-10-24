@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -187,7 +189,7 @@ theorem exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreHistor
   obtain ⟨H, A, hbfr, hctrl, hempty⟩ := h
   have hcarrier : Nonempty (OrientedThreeStage.ofClosedOrientedManifold
       M.toClosedOrientedManifold).Carrier := M.connected.toNonempty
-  have hn : 0 < H.eventCount := H.eventCount_pos_of_final_empty A hempty
+  have hn : 0 < H.eventCount := H.eventCount_pos_of_empty A hempty
   refine ⟨H.time (Fin.last H.eventCount),
     ObservedHistory.last_time_pos (H := H.toHistory) hn, ?_⟩
   exact DifferentialGeometry.RicciFlow.Surgery.hasControlledExtinctionWithin_of_observedHistory

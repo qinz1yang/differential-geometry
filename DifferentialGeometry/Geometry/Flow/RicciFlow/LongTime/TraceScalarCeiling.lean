@@ -15,7 +15,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_le_two_mul_stopped_ceiling_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem scalar_le_two_mul_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T : ℝ}
     (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
@@ -53,11 +53,11 @@ theorem scalar_le_two_mul_stopped_ceiling_CXJT0 {eps C1' C2' : ℝ} {Ctime' : �
       metricScalarAt (Kh.stageMetric (Kh.activeStage v) v)
         (A.point (Kh.activeStage v) (Kh.activeStage_mono hav) (Kh.activeStage_mono hvt)) ≤
         2 * (Qb * R) :=
-  BackwardPointTrace.scalar_le_two_mul_ceiling_trace_scaled_CXJT0 hat A hR hQb
-    (timeFootprint_of_hgood_stopped_CXJT0 Kh haT hsT has seedTrace y R L hgood hat htσ haS haL A
+  BackwardPointTrace.scalar_le_two_mul_ceiling_trace_scaled hat A hR hQb
+    (timeFootprint_of_hgood_stopped Kh haT hsT has seedTrace y R L hgood hat htσ haS haL A
       hstop) hz hdepth hstep
 
-theorem scalar_le_two_mul_sameSlab_ceiling_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem scalar_le_two_mul_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -108,18 +108,18 @@ theorem scalar_le_two_mul_sameSlab_ceiling_CXJT0 {eps C1' C2' : ℝ} {Ctime' : �
           (A.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
             ((Kh n).activeStage_mono hvt)) ≤ 2 * (Qb * R n) := by
   intro D T hD hT hstep
-  filter_upwards [timeFootprint_sameSlab_of_hdistW_CXJT0 Kh Tn aSeed σ haT hsT has p seedTrace y
+  filter_upwards [timeFootprint_sameSlab_of_hdistW Kh Tn aSeed σ haT hsT has p seedTrace y
     R L hR hL hgood hwin hdistW D T hD hT] with n hn
   intro x hx hxR a haσ hTa hact A
   have hdepth : (σ n : ℝ) - a ≤ T / R n := by linarith
-  exact BackwardPointTrace.scalar_le_two_mul_ceiling_trace_scaled_CXJT0 haσ A (hR n) hQb
+  exact BackwardPointTrace.scalar_le_two_mul_ceiling_trace_scaled haσ A (hR n) hQb
     (hn x hx a haσ hTa hact A) hxR hdepth hstep
 
 end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem scalar_le_two_mul_eventSlabs_maxCeiling_CXJT0 (K : RetainedCoreHistory.{u})
+theorem scalar_le_two_mul_eventSlabs_maxCeiling (K : RetainedCoreHistory.{u})
     {Ccap : ℝ≥0} {q Rs Cball Qb : ℝ} {k : Fin (K.eventCount + 1)}
     (hJ9 : K.EventSlabsDerivative Ccap q k) (hRs : 0 < Rs) (hQb : max Cball 1 ≤ Qb)
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t) (htk : K.toHistory.activeStage t < k)
@@ -135,8 +135,8 @@ theorem scalar_le_two_mul_eventSlabs_maxCeiling_CXJT0 (K : RetainedCoreHistory.{
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hCb : Cball ≤ Qb := (le_max_left _ _).trans hQb
   have hM : 0 < max (Qb * Rs) q := (mul_pos (by linarith) hRs).trans_le (le_max_left _ _)
-  refine BackwardPointTrace.scalar_le_two_mul_ceiling_trace_CXJT0 hat A hM (le_max_right _ _)
-    (fun v hav hvt => K.timeFootprint_of_eventSlabsDerivative_CXJT0 hJ9 hat A v hav hvt
+  refine BackwardPointTrace.scalar_le_two_mul_ceiling_trace hat A hM (le_max_right _ _)
+    (fun v hav hvt => K.timeFootprint_of_eventSlabsDerivative hJ9 hat A v hav hvt
       ((K.toHistory.activeStage_mono hvt).trans_lt htk))
     (hz.trans ((mul_le_mul_of_nonneg_right hCb hRs.le).trans (le_max_left _ _))) htime
 

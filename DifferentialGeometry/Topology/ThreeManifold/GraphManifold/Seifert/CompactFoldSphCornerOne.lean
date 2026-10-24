@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -114,7 +116,7 @@ theorem one_add_conj_vertexOne_refl_two_ne_sph {z : ℂ} (hz : z ∈ σ.reflChar
   have ha : a = u * conj a := by
     rw [ha_def, sphMoeb_vertexTwo_vertexOne hs, hu_def, map_neg, map_mul,
       Complex.conj_ofReal, conj_exp_neg_sph, exp_neg_two_mul_eq_sph]
-    have := exp_mul_exp_neg_sph σ.θ₂
+    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (exp (-((σ.θ₂ : ℂ) * I)) * σ.sphTOneTwo) * this
   have hω : sphMoeb σ.vertexTwo (σ.refl 2 z) = u * conj (sphMoeb σ.vertexTwo z) := by
     rw [sphMoeb_refl_two hs hz, reflTwoAux_sph hs]
@@ -157,8 +159,8 @@ theorem rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     exact one_add_vertexTwo_mul_refl_two_sph hs hz
   rw [rotOne_eq_rotTwo_sph hs h1' h2', rotOne_eq_rotTwo_sph hs h1 h2, rotTwo_refl_two_sph hs hz,
     ← Complex.conj_ofReal σ.sphTOneTwo, sphMoeb_conj, Complex.conj_ofReal, map_neg, map_mul,
-    conj_exp_ofReal_mul_I_sph, exp_two_mul_eq_sph]
-  have := exp_mul_exp_neg_sph σ.θ₁
+    EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
   linear_combination (exp ((σ.θ₁ : ℂ) * I) * conj (sphMoeb σ.sphTOneTwo (σ.rotTwo z))) * this
 
 theorem contDiffAt_sphLensSwitch (β β' : ℝ) {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
@@ -332,20 +334,25 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
       ‖sphMoeb σ.vertexOne z‖ 0 := by
     have h := hasDerivAt_norm_sphMoeb_ray hv1 hne'
     exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => norm_rotOne_sph hs _)
-  have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
-    (S := sphInnerRadial σ.p₁ a b (σ.sphTau 0)) (ρ := fun u => ‖σ.rotOne u‖)
-    (Θ := σ.sphAngleCornerOne a b β β') (N := sphRayDir σ.vertexOne z) hSd hρ hΘd hγ
-    (sphCirc_zero hv1) hργ hΘγ hρN (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir σ.vertexOne z ≠ 0 := by
     intro h0
     have := sphRayDir_mul (a := σ.vertexOne) hv1
     rw [h0, mul_zero] at this
     exact hne' this.symm
+  have hcross : 0 < (sphRayDir σ.vertexOne z).re * (sphRayDir σ.vertexOne z * I).im -
+      (sphRayDir σ.vertexOne z * I).re * (sphRayDir σ.vertexOne z).im := by
+    rw [EuclidShape.cross_mul_I]
+    exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) hϖ
-  have hm := norm_pos_iff.2 hne'
-  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  have hsign : 0 < sphInnerRadial σ.p₁ a b (σ.sphTau 0) (‖σ.rotOne z‖) * S' * D *
+      ‖sphMoeb σ.vertexOne z‖ := by positivity
+  exact DifferentialGeometry.Analysis.det_fderiv_polar_pos (c := ((3 / 2 : ℝ) : ℂ))
+    (S := sphInnerRadial σ.p₁ a b (σ.sphTau 0)) (ρ := fun u => ‖σ.rotOne u‖)
+    (Θ := σ.sphAngleCornerOne a b β β') (N := sphRayDir σ.vertexOne z) hSd hρ hΘd hγ
+    (sphCirc_zero hv1) hργ hΘγ hρN
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
+    hcross hsign
 
 omit hs in
 theorem sphCornerOne_eq_apex {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
@@ -413,7 +420,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
     σ.sphCornerOne a b β β' (σ.refl 2 z) = conj (σ.sphCornerOne a b β β' z) := by
   have hn : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
     rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-      norm_exp_ofReal_mul_I, one_mul, one_mul]
+      _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact σ.θ₁_mul_sph
   have hΘ : σ.sphAngleCornerOne a b β β' (σ.refl 2 z) =
       2 * Real.pi - σ.sphAngleCornerOne a b β β' z := by

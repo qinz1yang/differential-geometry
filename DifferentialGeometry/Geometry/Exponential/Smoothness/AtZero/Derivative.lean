@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Smoothness
+import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -395,7 +396,7 @@ private theorem exists_combined_chartFlow_data
       Metric.ball_subset_closedBall h_inball
     have h_inOuter : Φ (((x₀, v) : E × E), s) ∈
         Metric.closedBall ((x₀, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut) h_inclosed
+      _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut) h_inclosed
     exact hb_sub h_inOuter
   have hT_match_lt_εN : T_match < εN := hT_match_lt_ε
   have hΦ_phase_v : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T_match) T_match,
@@ -413,7 +414,7 @@ private theorem exists_combined_chartFlow_data
   · apply hΦ_cd_V4.mono
     intro w hw
     refine ⟨?_, ?_⟩
-    · exact (Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
+    · exact (_root_.Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
     · exact hw.2
 
 end CombinedData
@@ -454,31 +455,6 @@ private lemma variationalLinearMapAt_apply_of_shear
   have huniq := IsVariationalSolutionOn.unique_Icc ht'_pos hA_cont
     hvSolution_isSolution hy_isVarSolution
   exact huniq ht'_in
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma mfderiv_eq_id_of_scaled
-    {f : E → M} {t : ℝ} (ht : t ≠ 0)
-    (hf : MDifferentiableAt 𝓘(ℝ, E) I f (0 : E))
-    (hscaled : HasMFDerivAt 𝓘(ℝ, E) I (fun v : E => f (t • v))
-      (0 : E) (t • ContinuousLinearMap.id ℝ E)) :
-    mfderiv 𝓘(ℝ, E) I f (0 : E) = ContinuousLinearMap.id ℝ E := by
-  let L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I f (0 : E)
-  have hsmul : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, E) (fun v : E => t • v)
-      (0 : E) (t • ContinuousLinearMap.id ℝ E) :=
-    ((hasFDerivAt_id (0 : E)).const_smul t).hasMFDerivAt
-  have hf_at : HasMFDerivAt 𝓘(ℝ, E) I f ((fun v : E => t • v) 0) L := by
-    have hpoint : (fun v : E => t • v) 0 = (0 : E) := smul_zero t
-    rw [hpoint]
-    exact hf.hasMFDerivAt
-  have hchain := hf_at.comp (0 : E) hsmul
-  have hLeq : L.comp (t • ContinuousLinearMap.id ℝ E) =
-      t • ContinuousLinearMap.id ℝ E :=
-    hchain.mfderiv.symm.trans hscaled.mfderiv
-  have hfactor : L.comp (t • ContinuousLinearMap.id ℝ E) = t • L := by
-    ext δ
-    exact L.map_smul t δ
-  exact (smul_right_injective (E →L[ℝ] E) ht) (hfactor.symm.trans hLeq)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem mfderiv_expMap_at_zero
@@ -686,7 +662,7 @@ theorem mfderiv_expMap_at_zero
       (fun v : E => expMap (I := I) g p (show TangentSpace I p from t' • v))
       (0 : E) (t' • ContinuousLinearMap.id ℝ E) :=
     hcomp_mfd2.congr_of_eventuallyEq hev_eq
-  exact mfderiv_eq_id_of_scaled
+  exact DifferentialGeometry.Analysis.mfderiv_eq_id_of_comp_smul_eq_smul_id
     (f := fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
     (ne_of_gt ht'_pos)
     ((expMap_contMDiffAt_zero (I := I) g p).mdifferentiableAt one_ne_zero)

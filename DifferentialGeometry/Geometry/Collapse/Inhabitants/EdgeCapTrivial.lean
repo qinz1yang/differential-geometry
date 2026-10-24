@@ -283,7 +283,7 @@ theorem rimFlow_height (x : rimDomain) (t : ℝ) :
       edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (x : sourceSlab) :=
   sourceFlow_height t x
 
-theorem actual_native_R2 (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
+theorem exists_flow_trivialization (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
     (h0 : (0 : ℝ) ∈ Ioo a b) (hb : b < 4 * capExampleDelta) :
     ∃ Θ' : actualFibre × timeInterval a b → sourceSlab,
       ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ Θ' ∧

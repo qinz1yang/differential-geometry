@@ -11,13 +11,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-namespace FC39RowsV2
+namespace Rows
 
-variable (Rw : FC39RowsV2 W E)
+variable (Rw : Rows W E)
 
 def rowVertex : Rw.slim.RowIndex → Vertex W
   | .inl i =>
@@ -43,7 +43,7 @@ theorem rowVertex_piece (a : Rw.slim.RowIndex) : (Rw.rowVertex a).piece = Rw.row
 
 theorem rowVertex_image (a : Rw.slim.RowIndex) : (Rw.rowVertex a).image = Rw.slim.rowSet a := by
   rcases a with i | b | j
-  · simp only [rowVertex, SlimPiecesV2.rowSet]
+  · simp only [rowVertex, SlimPieces.rowSet]
     rcases Rw.zero.model i with m | Cz
     · rfl
     · change range Cz.1.piece.map = _
@@ -52,7 +52,7 @@ theorem rowVertex_image (a : Rw.slim.RowIndex) : (Rw.rowVertex a).image = Rw.sli
   · rfl
 
 abbrev SharedFace : Type :=
-  ActualSharedFace Rw.slim
+  Decomposition.SharedFace Rw.slim
 
 def sharedSet (σ : Rw.SharedFace) : Set W.Carrier :=
   Rw.slim.endSet σ.1
@@ -70,22 +70,22 @@ def neighbourIndex : NeighbourFace Rw.zero Rw.cusp → Rw.slim.RowIndex
 def slimIndex (σ : Rw.SharedFace) : Rw.slim.RowIndex :=
   .inr (.inr σ.1.1.1)
 
-end FC39RowsV2
+end Rows
 
-structure VertexModelLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) where
+structure VertexModelLink (Rw : Rows W E) (V : VertexLayer W) where
   index : Fin V.vertexCount ≃ Rw.slim.RowIndex
   vertex_eq : ∀ k, V.vertex k = Rw.rowVertex (index k)
 
-theorem VertexModelLink.vertex_piece {Rw : FC39RowsV2 W E} {V : VertexLayer W}
+theorem VertexModelLink.vertex_piece {Rw : Rows W E} {V : VertexLayer W}
     (VL : VertexModelLink Rw V) (k : Fin V.vertexCount) :
     (V.vertex k).piece = Rw.rowPiece (VL.index k) := by
   rw [VL.vertex_eq k, Rw.rowVertex_piece]
 
-structure PortModelLink (Rw : FC39RowsV2 W E) {V : VertexLayer W} (VL : VertexModelLink Rw V)
+structure PortModelLink (Rw : Rows W E) {V : VertexLayer W} (VL : VertexModelLink Rw V)
     (O : PortLayer W E V) : Prop where
   owner_index : ∀ i, VL.index (O.externalOwner i) = .inr (.inl i)
 
-structure SharedSafe (Rw : FC39RowsV2 W E) (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) :
+structure SharedSafe (Rw : Rows W E) (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) :
     Prop where
   face_subset : ∀ σ, Rw.sharedSet σ ⊆ N σ
   closure_disjoint : Pairwise fun σ τ =>
@@ -94,7 +94,7 @@ structure SharedSafe (Rw : FC39RowsV2 W E) (N : Rw.SharedFace → TopologicalSpa
   off_region : ∀ σ, Disjoint (closure (N σ : Set W.Carrier)) Rw.circle.region
   off_external : ∀ σ i, Disjoint (closure (N σ : Set W.Carrier)) (E.collar i).target
 
-structure SeamFacesLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) (VL : VertexModelLink Rw V)
+structure SeamFacesLink (Rw : Rows W E) (V : VertexLayer W) (VL : VertexModelLink Rw V)
     (O : PortLayer W E V) {circ : CircleRegion W} (S : SeamLayer W V circ)
     (F : FaceLayer W E V S O) (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) where
   sphereEquiv : Fin S.sphereSeamCount ≃ {σ : Rw.SharedFace // Rw.sharedShape σ = .sphere}
@@ -143,4 +143,4 @@ structure SeamFacesLink (Rw : FC39RowsV2 W E) (V : VertexLayer W) (VL : VertexMo
   kind_external : ∀ {f i},
     F.faceKind f = .external i ↔ faceEquiv f = ⟨O.externalOwner i, externalSideFace i⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

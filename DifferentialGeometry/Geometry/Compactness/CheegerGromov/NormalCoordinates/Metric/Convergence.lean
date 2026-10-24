@@ -103,7 +103,7 @@ theorem exists_live_metric
         Metric.ball 0 (Geometry.Riemannian.expMapC2Radius
           (I := I) (X'.obj k).metric (c alpha k) / 4) := by
       simpa only [X', PointedRiemannianSeq.subseq] using hquarter
-    exact hquarter'.trans (Metric.ball_subset_ball (by
+    exact hquarter'.trans (_root_.Metric.ball_subset_ball (by
       nlinarith [Geometry.Riemannian.expMapC2Radius_pos
         (I := I) (X'.obj k).metric (c alpha k)]))
   obtain ⟨phi, gInf, hphi, hgInf, hconv, hequiv⟩ :=
@@ -211,7 +211,7 @@ theorem exists_slot_metric
           (Geometry.Riemannian.expMapC2Radius
             (I := I) (X'.obj n).metric (c n) / 4) := by
         simpa only [U, X', index, c, PointedRiemannianSeq.subseq] using hquarter
-      exact hquarter'.trans (Metric.ball_subset_ball (by
+      exact hquarter'.trans (_root_.Metric.ball_subset_ball (by
         nlinarith [Geometry.Riemannian.expMapC2Radius_pos
           (I := I) (X'.obj n).metric (c n)]))
     obtain ⟨σ, g, hσ, hg, hconv, hequiv⟩ :=

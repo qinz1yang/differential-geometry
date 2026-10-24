@@ -9,14 +9,14 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-theorem clm_complex_apply_EG (L : ℂ →L[ℝ] ℝ) (z : ℂ) : L z = z.re * L 1 + z.im * L Complex.I := by
+theorem clm_complex_apply (L : ℂ →L[ℝ] ℝ) (z : ℂ) : L z = z.re * L 1 + z.im * L Complex.I := by
   have h : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
     apply Complex.ext <;> simp
   conv_lhs => rw [h]
   rw [map_add, map_smul, map_smul]
   rfl
 
-theorem norm_sq_clm_complex_EG (L : ℂ →L[ℝ] ℝ) :
+theorem norm_sq_clm_complex (L : ℂ →L[ℝ] ℝ) :
     ‖L‖ ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := by
   set s := Real.sqrt ((L 1) ^ 2 + (L Complex.I) ^ 2) with hs
   have hs2 : s ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := Real.sq_sqrt (by positivity)
@@ -26,7 +26,7 @@ theorem norm_sq_clm_complex_EG (L : ℂ →L[ℝ] ℝ) :
     apply pow_le_pow_left₀ (norm_nonneg _)
     apply L.opNorm_le_bound hs0
     intro z
-    rw [Real.norm_eq_abs, clm_complex_apply_EG]
+    rw [Real.norm_eq_abs, clm_complex_apply]
     have hz : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
       rw [Complex.sq_norm, Complex.normSq_apply]
       ring
@@ -45,7 +45,7 @@ theorem norm_sq_clm_complex_EG (L : ℂ →L[ℝ] ℝ) :
         field_simp
         nlinarith [hs2]
       have hLz : L z = s := by
-        rw [clm_complex_apply_EG]
+        rw [clm_complex_apply]
         simp only [z]
         field_simp
         nlinarith [hs2]
@@ -56,7 +56,7 @@ theorem norm_sq_clm_complex_EG (L : ℂ →L[ℝ] ℝ) :
       rw [← hs2]
       exact pow_le_pow_left₀ hspos.le hle 2
 
-theorem integrable_gradSq_EG {Ω : Set ℂ} {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+theorem integrable_gradSq {Ω : Set ℂ} {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hc : HasCompactSupport φ) :
     Integrable (fun z => ‖fderiv ℝ φ z‖ ^ 2) (volume.restrict Ω) := by
   have hcont : Continuous (fun z => ‖fderiv ℝ φ z‖ ^ 2) :=
@@ -65,7 +65,7 @@ theorem integrable_gradSq_EG {Ω : Set ℂ} {φ : ℂ → ℝ} (hφ : ContDiff �
     (hc.fderiv (𝕜 := ℝ)).norm.comp_left (g := fun t : ℝ => t ^ 2) (by norm_num)
   exact (hcont.integrable_of_hasCompactSupport hcs).restrict
 
-theorem integrable_weight_sq_complex_EG {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
+theorem integrable_weight_sq_complex {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
     {W : ℂ → ℝ} (hW : ContinuousOn W U) {φ : ℂ → ℝ} (hφ : Continuous φ)
     (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
     Integrable (fun z => W z * φ z ^ 2) (volume.restrict Ω) := by
@@ -91,20 +91,20 @@ theorem integrable_weight_sq_complex_EG {Ω U : Set ℂ} (hU : IsOpen U) (hΩU :
     simp [this]
   exact (hcont.integrable_of_hasCompactSupport hcs).restrict
 
-theorem integral_norm_form_EG {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
+theorem integral_norm_form {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
     {W : ℂ → ℝ} (hW : ContinuousOn W U) {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
     (∫ z in Ω, (‖fderiv ℝ φ z‖ ^ 2 + W z * φ z ^ 2)) =
       (∫ z in Ω, ((fderiv ℝ φ z 1) ^ 2 + (fderiv ℝ φ z Complex.I) ^ 2)) +
         ∫ z in Ω, W z * φ z ^ 2 := by
-  rw [integral_add (integrable_gradSq_EG hφ hc)
-    (integrable_weight_sq_complex_EG hU hΩU hW hφ.continuous hc hs)]
+  rw [integral_add (integrable_gradSq hφ hc)
+    (integrable_weight_sq_complex hU hΩU hW hφ.continuous hc hs)]
   congr 1
   apply integral_congr_ae
   filter_upwards with z
-  exact norm_sq_clm_complex_EG _
+  exact norm_sq_clm_complex _
 
-theorem exists_positive_first_eigenfunction_complex_norm_EG
+theorem exists_positive_first_eigenfunction_complex_norm
     {Ω U : Set ℂ} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : ℂ → ℝ}
     (hρs : ContDiffOn ℝ (⊤ : ℕ∞) ρ U) (hWs : ContDiffOn ℝ (⊤ : ℕ∞) W U)
@@ -119,12 +119,12 @@ theorem exists_positive_first_eigenfunction_complex_norm_EG
   have hΩU' : Ω ⊆ U := subset_closure.trans hΩU
   have hWc : ContinuousOn W U := hWs.continuousOn
   obtain ⟨u, μ, hu, hpos, hμ, hN, hEq, hmin⟩ :=
-    exists_positive_first_eigenfunction_complex_EG hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos
+    exists_positive_first_eigenfunction_complex hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos
       (fun φ h1 h2 h3 => by
         have := hstab φ h1 h2 h3
-        rwa [integral_norm_form_EG hU hΩU' hWc h1 h2 h3] at this)
+        rwa [integral_norm_form hU hΩU' hWc h1 h2 h3] at this)
   refine ⟨u, μ, hu, hpos, hμ, hN, hEq, fun φ h1 h2 h3 => ?_⟩
-  rw [integral_norm_form_EG hU hΩU' hWc h1 h2 h3]
+  rw [integral_norm_form hU hΩU' hWc h1 h2 h3]
   exact hmin φ h1 h2 h3
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

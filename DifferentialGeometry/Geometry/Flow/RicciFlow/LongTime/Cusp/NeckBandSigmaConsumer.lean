@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandSigmaNK2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem not_mem_cut_sphere_of_slice_post_NK2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_mem_cut_sphere_of_slice_post {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
     (i : Fin (F.tower.history n).toHistory.eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.tower.history n).toHistory i p)
@@ -29,30 +31,30 @@ theorem not_mem_cut_sphere_of_slice_post_NK2 {P : OrientedThreeStage.{u}} {g : P
         DiskSmoothInterior (E := ThreeSpace) q →
         (∀ θ : loopCircle, diskTrace q θ ∉
           closure {x : (postStage F.observation s).Carrier |
-            x ∈ Set.range (postSliceChart_TG F n (R.backward b.1.1) h0 h1) ∧
-              |retainedSign_NK2 b * postSliceHeight_TG F n (R.backward b.1.1) h0 h1 x - 51| <
+            x ∈ Set.range (postSliceChart F n (R.backward b.1.1) h0 h1) ∧
+              |retainedSign b * postSliceHeight F n (R.backward b.1.1) h0 h1 x - 51| <
                 20}) →
         (∀ (z₀ : ℂ) (ρ : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < ρ →
           IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-            diskEDist_NK (postSliceMetric_TG F n (R.backward b.1.1) s) q z₀ z ≤
+            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
               ENNReal.ofReal ρ} →
           (∃ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist_NK (postSliceMetric_TG F n (R.backward b.1.1) s) q z₀ z =
+            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z =
               ENNReal.ofReal ρ) →
           (∀ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist_NK (postSliceMetric_TG F n (R.backward b.1.1) s) q z₀ z ≤
+            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
               ENNReal.ofReal ρ →
             ∀ᶠ w in 𝓝 z, 1 / 2 ≤
-              metricScalarAt (postSliceMetric_TG F n (R.backward b.1.1) s)
+              metricScalarAt (postSliceMetric F n (R.backward b.1.1) s)
                 (diskExtension q w)) →
           ρ ≤ 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2)))) →
-        ∀ ζ : closedDisk, q ζ ∉ sliceHomeo_SG2 F.observation n i s hs0 hsh hact ''
-          neckSlab_SG2 R b {50} := by
+        ∀ ζ : closedDisk, q ζ ∉ sliceHomeo F.observation n i s hs0 hsh hact ''
+          neckSlab R b {50} := by
   have hex := fun b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex =>
-    not_mem_level_sphere_of_slice_post_NK2 F n (R.backward b.1.1)
-      (R.two_le_order_NK b.1.1) (hδ b)
+    not_mem_level_sphere_of_slice_post F n (R.backward b.1.1)
+      (R.two_le_order b.1.1) (hδ b)
   choose d hd hlevel using hex
-  obtain ⟨d₀, hd₀, hle⟩ := exists_pos_le_of_finite_NK2 d hd
+  obtain ⟨d₀, hd₀, hle⟩ := exists_pos_le_of_finite d hd
   refine ⟨d₀, hd₀, fun s hs0 hsh hact h0 hs1 h1 b q hq htrace hIMS05 ζ => ?_⟩
   have hδb : (40000 : ℝ) ≤ (R.delta b.1.1)⁻¹ := by
     have hpos := R.delta_pos b.1.1
@@ -60,18 +62,18 @@ theorem not_mem_cut_sphere_of_slice_post_NK2 {P : OrientedThreeStage.{u}} {g : P
     simpa using hδ b
   have hsb : (F.tower.history n).toHistory.time i.succ - d b ≤ s := by
     linarith only [hle b, hs1]
-  have hnot := hlevel b s h0 hsb h1 (retainedSign_NK2 b) 51 (retainedSign_mul_self_NK2 b)
+  have hnot := hlevel b s h0 hsb h1 (retainedSign b) 51 (retainedSign_mul_self b)
     (by rw [abs_of_pos (by norm_num : (0 : ℝ) < 51)]; linarith only [hδb]) q hq htrace hIMS05 ζ
   rintro ⟨x, hx, hxq⟩
-  obtain ⟨hxr, hxl⟩ := (neckSlab_fifty_eq_level_NK2 R b
+  obtain ⟨hxr, hxl⟩ := (neckSlab_fifty_eq_level R b
     (by linarith only [hcol b])).subset hx
-  have hcancel : carrierHomeo_CPD2 (postStage_eq_castSucc_TG F n i h0 h1)
-      (sliceHomeo_SG2 F.observation n i s hs0 hsh hact x) = x :=
-    carrierHomeo_cancel_TG (postStage_eq_castSucc_TG F n i h0 h1) x
+  have hcancel : carrierHomeo (postStage_eq_castSucc F n i h0 h1)
+      (sliceHomeo F.observation n i s hs0 hsh hact x) = x :=
+    carrierHomeo_cancel (postStage_eq_castSucc F n i h0 h1) x
   refine hnot ⟨?_, ?_⟩
-  · rw [← hxq, range_postSliceChart_TG, mem_preimage, hcancel]
+  · rw [← hxq, range_postSliceChart, mem_preimage, hcancel]
     exact hxr
-  · rw [← hxq, postSliceHeight_apply_TG, hcancel]
+  · rw [← hxq, postSliceHeight_apply, hcancel]
     exact hxl
 
 end DifferentialGeometry.RicciFlow.LongTime

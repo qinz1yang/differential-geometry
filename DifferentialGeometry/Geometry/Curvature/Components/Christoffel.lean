@@ -579,7 +579,7 @@ private theorem connectionRiemannCurvatureField_eq_smooth_of_coordFrame
   rw [hcovZY, hcovZX, hZ_at, hbr]
   rw [hXval, hYval]
 
-theorem rm13_eval_eq_christoffelCurvCoord
+theorem eval_eq_christoffelCurvCoord
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -644,7 +644,7 @@ theorem rm13_eval_eq_christoffelCurvCoord
           rw [hcurv_raw]
           simp [cotangentToDual_apply, map_sum, frame]
 
-theorem rm13_coord_expand
+theorem coord_expand
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -706,7 +706,7 @@ theorem rm13_coord_expand
                     alpha (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ m x₀) := by
             rw [hbasisSlots]
             simpa [basis, coordinateFrameAt_toBasis_apply] using
-              rm13_eval_eq_christoffelCurvCoord
+              eval_eq_christoffelCurvCoord
                 (I := I) cov hcov Rm13 x₀ alpha hRm hcurv (r 0) (r 1) (r 2)
           rw [hsmul, hbasisEval]
 
@@ -733,7 +733,7 @@ theorem ricciFromRm13At_coordFrame_eq_christoffelRicciCoeffAt
   rw [ricciFromRm13At_apply_basis_trace (I := I) basis (Rm13 x₀) (basis i) (basis j)]
   unfold christoffelRicciCoeffAt
   refine Finset.sum_congr rfl fun a _ => ?_
-  have h := rm13_eval_eq_christoffelCurvCoord (I := I) cov hcov Rm13 x₀
+  have h := eval_eq_christoffelCurvCoord (I := I) cov hcov Rm13 x₀
     (dualToCotangent (I := I) (basis.coord a)) hRm hcurv a i j
   have hcoord (m : CoordinateIdx (𝕜 := Real) E) :
       ((coordinateFrameAtToBasis (I := I) x₀).repr

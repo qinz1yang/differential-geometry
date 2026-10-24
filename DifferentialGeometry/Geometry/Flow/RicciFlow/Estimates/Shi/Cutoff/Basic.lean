@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)
@@ -20,7 +21,7 @@ open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 private theorem cutoff_par_bound
     (a U c Q Cη E r P ep epp G : Real)

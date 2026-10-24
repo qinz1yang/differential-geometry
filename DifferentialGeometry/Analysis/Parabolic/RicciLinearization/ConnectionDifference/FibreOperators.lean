@@ -37,7 +37,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRais
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Tensor.Multilinear.Bundle.ModelProduct
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
 
 open DifferentialGeometry.Geometry.Curvature
 

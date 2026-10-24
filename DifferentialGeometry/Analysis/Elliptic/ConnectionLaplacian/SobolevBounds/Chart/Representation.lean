@@ -220,7 +220,7 @@ private lemma setLIntegral_le_const_sum_sq_eLpNorm_two
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
+theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (T : SmoothCcTensor g r s),

@@ -51,7 +51,7 @@ local instance instMetricC_BZR_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_raw_alignment_ZERO_BAUGP {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : ℝ}
+theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : ℝ}
     (hτ : 0 < τz) (hτ1 : τz < 1) (hν : 0 < ν) (hν1 : ν < 1) (ha0 : 0 < a)
     (ha : 20 * τz ≤ a) (ha2 : 2 * a ≤ τz⁻¹) :
     ∃ σ η : ℝ, 0 < σ ∧ σ < 1 ∧ 0 < η ∧
@@ -111,7 +111,7 @@ theorem zero_raw_alignment_ZERO_BAUGP {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {
   have hmetq : mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp) =
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).rescale (ρ p / ρ p)⁻¹ (inv_pos.mpr hc1) :=
     (MetricSpace.rescale_inv_ratio mX hrp hrp).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq F
+  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq F
   have hcomp : @CompleteSpace X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).toUniformSpace :=
     (mX.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hrp)).mpr ‹CompleteSpace X›
   have hsig : @SigmaCompactSpace X

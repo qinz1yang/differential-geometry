@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem egp04_slim_value_arith_KC3 {sj a ηj ηi uj ui c E vs m θ : ℝ} (hsj : 0 < sj)
+theorem slim_value_arith {sj a ηj ηi uj ui c E vs m θ : ℝ} (hsj : 0 < sj)
     (hs2 : sj < 101 / 100) (ha : a = 1 ∨ a = -1) (hj : |ηj - uj| < vs) (hi : |ηi - ui| < m)
     (hRA : |sj * uj - a * ui - sj * c| < E) (hθ : 0 < θ) (hθ1 : θ < 1)
     (hE : E ≤ θ ^ 2 / 10 ^ 8) (hm : m < θ / 100) (hvs : vs < θ / 100) :
@@ -47,7 +47,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
-theorem slim_meeting_ball_KC3
+theorem slim_meeting_ball
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
     (hjc : j ∈ L.slim.centres)
@@ -59,7 +59,7 @@ theorem slim_meeting_ball_KC3
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨y₀, hy1, hy2⟩ := hj
-  have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hjc
+  have hsl := slim_row L.toLocalChartFamily hΔ0 hjc
   have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
     ⟨y₀, hsl.1 hy1, hy2⟩
   have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -71,10 +71,10 @@ theorem slim_meeting_ball_KC3
   obtain ⟨-, hs2, -, h4⟩ := support_meeting_sharp_bounds hρL hri hrj (a := 20 * Δ)
     (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; exact hΛ1)
     (by rw [hc]; exact hΛ2) hm
-  refine ⟨hs2, (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball ?_)⟩
+  refine ⟨hs2, (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball ?_)⟩
   exact mul_le_mul_of_nonneg_right (by linarith) hrj.le
 
-theorem egp04_slim_value_pair_KC3
+theorem slim_value_pair
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
@@ -88,15 +88,15 @@ theorem egp04_slim_value_pair_KC3
       |ρ j / ρ i * (P.slim.centre j hjc).coord x -
         (a * P.edge.coord i x + ρ j / ρ i * sgpRaw P.slim j i)| < θ := by
   intro x hx
-  obtain ⟨hs2, hsub⟩ := slim_meeting_ball_KC3 P.toLocalChartFamilyE hΔ hΛ hLΛ hjc hj
+  obtain ⟨hs2, hsub⟩ := slim_meeting_ball P.toLocalChartFamilyE hΔ hΛ hLΛ hjc hj
   have hri := hρ i
   have hΔ0 : 0 < Δ := by linarith
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith)
   have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  exact egp04_slim_value_arith_KC3 (div_pos (hρ j) hri) hs2 ha
-    (P.slim_value_sgpRaw hjc (hsub hx)) (P.edge.value_KC2 hi hx100i) (hER x hx600) hθ hθ1 hE hμ
+  exact slim_value_arith (div_pos (hρ j) hri) hs2 ha
+    (P.slim_value_sgpRaw hjc (hsub hx)) (P.edge.value hi hx100i) (hER x hx600) hθ hθ1 hE hμ
     hvs
 
 end Pair
@@ -132,7 +132,7 @@ theorem egp04_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
                   |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w -
                     a * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := exists_sign_raw_alignment_of_edge_chart hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := by linarith
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -143,12 +143,12 @@ theorem egp04_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
     hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj hmeet => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, egp04_edge_pair_KC2 P.toLocalChartFamilyE hΔ hθ hθ1 hΛ hLΛ hμ hτ
+    exact ⟨a, ha, edge_pair P.toLocalChartFamilyE hΔ hθ hθ1 hΛ hLΛ hμ hτ
       (hb.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hb.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hμΔ hi hj ha hER⟩
   · obtain ⟨a, ha, hER⟩ := hsl j ⟨hj, hmeet⟩
-    have hval := egp04_slim_value_pair_KC3 P hΔ hθ hθ1 hΛ hLΛ le_rfl hμΔ hvs hi hj hmeet ha hER
-    have hder := egp04_slim_derivative_pair_KC3 P.toLocalChartFamilyE hΔ hθ hθ1 hΛ hLΛ
+    have hval := slim_value_pair P hΔ hθ hθ1 hΛ hLΛ le_rfl hμΔ hvs hi hj hmeet ha hER
+    have hder := slim_derivative_pair P.toLocalChartFamilyE hΔ hθ hθ1 hΛ hLΛ
       (hβ1.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hσs0 hσs hi hj hmeet
       ha hER

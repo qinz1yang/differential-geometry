@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem bcf02_register_lipschitz_BCF2K {Δ Λ s' : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem register_lipschitz {Δ Λ s' : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛs : Λ < s' / (100000000 * Δ ^ 2)) (hs' : s' < 1 / (1000000 * Δ)) :
     1000000 * Δ * Λ < 1 / 100000 := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
@@ -37,7 +37,7 @@ theorem bcf02_register_lipschitz_BCF2K {Δ Λ s' : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 
     exact mul_le_mul_of_nonneg_right hΔ3 hΛ
   nlinarith only [h3, h4]
 
-theorem bcf02_ec_value_edgeB_BCF2K {Δ : ℝ} (hΔ : 1 ≤ Δ) :
+theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -51,16 +51,16 @@ theorem bcf02_ec_value_edgeB_BCF2K {Δ : ℝ} (hΔ : 1 ≤ Δ) :
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
       μ * Δ < 1 / 10000 →
       ∀ i ∈ F.edgeB.centres, ∀ j ∈ F.edgeB.centres, ∀ q' ∈ ball i (20 * Δ * ρ i),
-        F.edgeB.cutoff_BAUGA j q' = 1 →
+        F.edgeB.cutoff j q' = 1 →
         ∃ a c : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-          |ρ j / ρ i * F.edgeB.coord_BAUGA j x - (a * F.edgeB.coord_BAUGA i x + c)| < 1 / 100 := by
+          |ρ j / ρ i * F.edgeB.coord j x - (a * F.edgeB.coord i x + c)| < 1 / 100 := by
   obtain ⟨σ, hσ, hσ1, η, hη, hEC⟩ :=
     egp04_edgeB_value_BFRZ (θ := 1 / 100) (ν := 1 / 10 ^ 7) (by norm_num) (by norm_num)
       (by norm_num) hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     U₁ U₂ Ue₁ Ue₂ oM F hσL hbη h3b hbH hb hs hΛ hLΛ hμ hτ hμΔ i hi j hj q' hq'D hζq'
-  have hsupp : (tsupport (F.edgeB.cutoff_BAUGA j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
+  have hsupp : (tsupport (F.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
     refine ⟨q', subset_tsupport _ ?_, hq'D⟩
     rw [Function.mem_support, hζq']
     norm_num
@@ -72,10 +72,10 @@ theorem bcf02_ec_value_edgeB_BCF2K {Δ : ℝ} (hΔ : 1 ≤ Δ) :
 
 section Carrier
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem LocalPacketsOnBFRZ.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -104,24 +104,24 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K {Δ : ℝ} (hΔ : 2 �
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       {Y : Type} (E : W.pieceInterior ⊤ → Y) (π₂ : Y → Y) (u v : W.pieceInterior ⊤ → Y → ℝ),
       (∀ j ∈ F.edgeB.centres, ∀ x, |u j (π₂ (E x)) -
-        ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x)| < c₃ * ρ x) →
+        ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x) →
       (∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 100 * Δ * ρ j →
-        |F.edgeB.coord_BAUGA j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
+        |F.edgeB.coord j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
           v j (π₂ (E x)) = ρ j) →
       ∀ i : W.pieceInterior ⊤, i ∈ F.edgeB.centres →
       ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →
-        |F.edgeB.coord_BAUGA i q| ≤ 401 / 100 * Δ →
+        |F.edgeB.coord i q| ≤ 401 / 100 * Δ →
         F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ →
         ENNReal.ofReal 35 ≤ distanceToBoundary W g q →
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) →
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|) →
-        ∃ j ∈ F.edgeB.centres, |F.edgeB.coord_BAUGA j q| < 2 * Δ ∧
-          F.edgeB.cutoff_BAUGA j q = 1 ∧ v j (π₂ (E q)) = ρ j ∧
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
+        ∃ j ∈ F.edgeB.centres, |F.edgeB.coord j q| < 2 * Δ ∧
+          F.edgeB.cutoff j q = 1 ∧ v j (π₂ (E q)) = ρ j ∧
           |u j (π₂ (E q))| / ρ j < 3 * Δ := by
   obtain ⟨σ, hσ, hσ1, η, hη, hEC⟩ :=
-    bcf02_ec_value_edgeB_BCF2K (by linarith only [hΔ] : (1 : ℝ) ≤ Δ)
+    ec_value_edgeB (by linarith only [hΔ] : (1 : ℝ) ≤ Δ)
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro W _ g ĝ hle ρ hρ n hbcp Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz c₃
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hc₃ hσL hbη h3b hbH hLΛ hμΔ oM
@@ -129,7 +129,7 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K {Δ : ℝ} (hΔ : 2 �
   intro _ F Y E π₂ u v hERR hFM i hi q hq hηq htq hq35 hZ hS
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
   obtain ⟨j, hj, q', hζq', hq'D, hrep⟩ :=
-    F.bcf02_strict_replacement_of_comparison_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc hn
+    F.strict_replacement_of_comparison W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc hn
       hT hσs hσs1 hb hs hβ2 hc₃ oM E π₂ u v hERR hFM i hi q hq hηq htq hq35 hZ hS
   obtain ⟨a, c, ha, hlin⟩ := hEC F hσL hbη h3b hbH hb hs hΛ hLΛ
     (by linarith only [hμ]) (by linarith only [hτ]) hμΔ i hi j hj q' hq'D hζq'

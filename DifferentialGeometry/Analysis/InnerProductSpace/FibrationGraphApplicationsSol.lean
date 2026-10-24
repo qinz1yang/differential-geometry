@@ -6,7 +6,7 @@ import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace E] [CompleteSpace V]
@@ -28,15 +28,15 @@ theorem hausdorffDist_actual_graph_tangent_closedBall_le
     (fun z => WithLp.norm_fst_le E z) (fun _ => rfl) X x hx hR hB he hreg hsecond hforward
     (fun u hu => by obtain ⟨y, hy, hc, hd⟩ := hbackward u hu; exact ⟨y, hy, by simpa only [hc] using hd⟩)
 
-end DifferentialGeometry.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry
 
-namespace ContinuousLinearMap.X81Sol
+namespace ContinuousLinearMap
 
 variable {E F V : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-theorem actual_graph_projected_rank (G : F →L[ℝ] V) (L : E →L[ℝ] F)
+theorem graph_projected_rank (G : F →L[ℝ] V) (L : E →L[ℝ] F)
     (D : E →L[ℝ] WithLp 2 (F × V)) {a e b l : ℝ}
     (ha : 0 < a) (he : e < a) (hl : ∀ z, a * ‖z‖ ≤ ‖L.adjoint z‖)
     (hT : ‖(WithLp.prodContinuousLinearEquiv 2 ℝ F V).symm.toContinuousLinearMap.comp
@@ -52,4 +52,4 @@ theorem actual_graph_projected_rank (G : F →L[ℝ] V) (L : E →L[ℝ] F)
   intro z
   exact WithLp.norm_fst_le F (WithLp.toLp 2 (z, G z))
 
-end ContinuousLinearMap.X81Sol
+end ContinuousLinearMap

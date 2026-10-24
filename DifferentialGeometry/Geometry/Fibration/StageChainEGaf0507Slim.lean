@@ -32,50 +32,50 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stageMap_two_eq_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (p : X) :
-    C.toChain.stageMap_BAS 2 p =
+theorem stageMap_two_eq (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (p : X) :
+    C.toChain.stageMap 2 p =
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) := by
-  rw [C.toChain.final_factor_BAS 2 p, C.toChain.theta_two_eq_id_BAS]
+  rw [C.toChain.factor 2 p, C.toChain.theta_two_eq_id]
   rfl
 
-theorem gaf05_slimPatch_marker_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slimPatch_marker (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
-    ∀ w ∈ C.toChain.slimPatch_BAS i, gafSlimMarker P.toLocalChartFamily P.zero i w = ρ i.1 := by
+    ∀ w ∈ C.toChain.slimPatch i, gafSlimMarker P.toLocalChartFamily P.zero i w = ρ i.1 := by
   intro w hw
-  obtain ⟨p, ⟨hp, hη⟩, hpw⟩ := (C.toChain.cgp07_slim_BAS C.rough i).2.1 w hw
-  rw [← hpw, C.stageMap_two_eq_GAFC]
-  have hmk := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  obtain ⟨p, ⟨hp, hη⟩, hpw⟩ := (C.toChain.slim_chart_one_sheet C.rough i).2.1 w hw
+  rw [← hpw, C.stageMap_two_eq]
+  have hmk := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.toChain.E p)
   change blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
     ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) = ρ i.1
   rw [hmk]
-  exact C.gaf05_slim_plateau_G47 i hp hη
+  exact C.slim_plateau i hp hη
 
-theorem gaf05_slimBase_marker_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slimBase_marker (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
-    ∀ w ∈ C.toChain.finalBase_BAS 2 ∩ markedCondition_BPRE
-        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+    ∀ w ∈ C.toChain.finalBase 2 ∩ markedCondition
+        (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         (gafSlimMarker P.toLocalChartFamily P.zero i) (ρ i.1) (10 ^ 5 * Δ),
       gafSlimMarker P.toLocalChartFamily P.zero i w = ρ i.1 := by
   intro w hw
-  rw [C.toChain.finalBase_inter_slim_BAS i, C.toChain.theta_two_eq_id_BAS, image_id] at hw
-  exact C.gaf05_slimPatch_marker_GAFC i w hw
+  rw [C.toChain.finalBase_inter_slim i, C.toChain.theta_two_eq_id, image_id] at hw
+  exact C.slimPatch_marker i w hw
 
-theorem gaf07_slim_onto_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slim_onto (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (hw : w ∈ C.toChain.finalBase_BAS 2) :
+    (hw : w ∈ C.toChain.finalBase 2) :
     ∃ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w := by
   obtain ⟨w₀, hw₀, rfl⟩ := hw
   obtain ⟨_, ⟨j, rfl⟩, hj⟩ := hw₀
-  obtain ⟨p, -, hp⟩ := (C.toChain.cgp07_slim_BAS C.rough j).2.1 w₀ hj
+  obtain ⟨p, -, hp⟩ := (C.toChain.slim_chart_one_sheet C.rough j).2.1 w₀ hj
   refine ⟨p, ?_⟩
-  rw [← C.stageMap_two_eq_GAFC, hp, C.toChain.theta_two_eq_id_BAS]
+  rw [← C.stageMap_two_eq, hp, C.toChain.theta_two_eq_id]
   rfl
 
-theorem gaf07_slim_fibre_mem_Y_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_fibre_mem_Y (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -84,12 +84,12 @@ theorem gaf07_slim_fibre_mem_Y_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
         w‖ < 4 * (10 ^ 5 * Δ) *
       blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w)
     (p : X) (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w) :
-    p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i := by
+    p ∈ gaf07SlimY P.toLocalChartPackets i := by
   obtain ⟨-, hΔ1, -⟩ := C.toChain.std
   have ht := slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i
-  have hmk := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht
+  have hmk := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht
     (C.toChain.E p)
-  have hvk := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht
+  have hvk := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht
     (C.toChain.E p)
   rw [hp] at hmk hvk
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p +
@@ -99,9 +99,9 @@ theorem gaf07_slim_fibre_mem_Y_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
     (by rw [h1, ← hmk]; exact hm) (by rw [h1, ← hmk, ← hvk]; exact hr.le)
   exact ⟨hpi, by nlinarith only [hΔ1, hη]⟩
 
-theorem slim_retained_coord_eq_GAFC (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
+theorem slim_retained_coord_eq (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
-    ((ρ i.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i)) y =
+    ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) y =
       EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
         blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inl i)) y) := by
@@ -117,9 +117,9 @@ private theorem abs_slim_axis_inv_smul_lt_GAFC {r L : ℝ} {v : ℝ²}
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr), inv_mul_lt_iff₀ hr]
   simpa only [mul_comm] using hv
 
-theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_whole_fibre (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (hW : w ∈ C.toChain.finalBase_BAS 2)
+    (hW : w ∈ C.toChain.finalBase 2)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
     (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl i)) w)
@@ -130,13 +130,13 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
         blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w)| <
         4 * (10 ^ 5 * Δ) ∧
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹' {w} =
-        {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧ C.toChain.gaf07SlimCoord_GAFC i p =
+        {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧ C.toChain.gaf07SlimCoord i p =
           EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
             blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
               (.inr (.inl i)) w)} ∧
       Nonempty ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
           (C.toChain.E p)) ⁻¹' {w} ≃ₜ
-        {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
+        {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
           (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p =
             EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
               blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -144,24 +144,24 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
       IsConnected ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         (C.toChain.E p)) ⁻¹' {w}) := by
   have hri := hρ i.1
-  have hY := C.gaf07_slim_fibre_mem_Y_GAFC hc w i hm hr
-  obtain ⟨p₀, hp₀⟩ := C.gaf07_slim_onto_GAFC w hW
+  have hY := C.slim_fibre_mem_Y hc w i hm hr
+  obtain ⟨p₀, hp₀⟩ := C.slim_onto w hW
   have hY₀ := hY p₀ hp₀
-  have hV₀ := C.toChain.slim_mem_patch_of_domain5_BAS i hY₀.1 hY₀.2
-  rw [C.stageMap_two_eq_GAFC, hp₀] at hV₀
+  have hV₀ := C.toChain.slim_mem_patch_of_domain5 i hY₀.1 hY₀.2
+  rw [C.stageMap_two_eq, hp₀] at hV₀
   have hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inl i)) w = ρ i.1 := C.gaf05_slimPatch_marker_GAFC i w hV₀
+      (.inr (.inl i)) w = ρ i.1 := C.slimPatch_marker i w hV₀
   have ha : |EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
       blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w)| <
       4 * (10 ^ 5 * Δ) := by
     apply abs_slim_axis_inv_smul_lt_GAFC hri
     rw [hv] at hr
     exact hr
-  have hcoord := slim_retained_coord_eq_GAFC (P := P) i
-  have hinj := (C.toChain.cgp07_slim_BAS C.rough i).1.injOn
+  have hcoord := slim_retained_coord_eq (P := P) i
+  have hinj := (C.toChain.slim_chart_one_sheet C.rough i).1.injOn
   have heq : (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.toChain.E p)) ⁻¹' {w} =
-      {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧ C.toChain.gaf07SlimCoord_GAFC i p =
+      {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧ C.toChain.gaf07SlimCoord i p =
         EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
           blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
             (.inr (.inl i)) w)} := by
@@ -175,45 +175,18 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
           ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))) = _
       rw [hp']
     · rintro ⟨hpY, hpa⟩
-      have hVp := C.toChain.slim_mem_patch_of_domain5_BAS i hpY.1 hpY.2
-      rw [C.stageMap_two_eq_GAFC] at hVp
+      have hVp := C.toChain.slim_mem_patch_of_domain5 i hpY.1 hpY.2
+      rw [C.stageMap_two_eq] at hVp
       change (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w
       refine hinj hVp hV₀ ?_
       exact (hcoord _).trans (hpa.trans (hcoord w).symm)
-  obtain ⟨⟨φ⟩, hconn, -⟩ := C.toChain.gaf07_slim_level_GAFC hc i ha
+  obtain ⟨⟨φ⟩, hconn, -⟩ := C.toChain.slim_level hc i ha
   refine ⟨ha, heq, ⟨(Homeomorph.setCongr heq).trans φ.symm⟩, ?_⟩
   exact heq.symm ▸ hconn
 
 end Gaf02ChainE
 
 namespace Gaf02ChainEJA
-
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
-    εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
-
-theorem gaf07_slim_whole_fibre_standard_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
-    (hK : 5 ≤ K) (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-    (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (hW : w ∈ C.toChain.finalBase_BAS 2)
-    (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
-    (hm : 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inl i)) w)
-    (hr : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
-        w‖ < 4 * (10 ^ 5 * Δ) *
-      blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w) :
-    IsConnected ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-        (C.toChain.E p)) ⁻¹' {w}) ∧
-      ((∃ f : ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ f ∧
-          range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-            (C.toChain.E p)) ⁻¹' {w}) ∨
-        (∃ f : Topology.Torus → X, IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ f ∧
-          range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-            (C.toChain.E p)) ⁻¹' {w})) := by
-  obtain ⟨ha, heq, -, hconn⟩ :=
-    C.toGaf02ChainE.gaf07_slim_whole_fibre_GAFC C.c_two_lt w hW i hm hr
-  refine ⟨hconn, ?_⟩
-  rw [heq]
-  exact C.toChain.gaf07_slim_level_standard_GAFC C.c_two_lt hK oM i ha
 
 end Gaf02ChainEJA
 

@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,52 +31,52 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_open_M₁_zeroFace_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem exists_open_M₁_zeroFace {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (k : S.ZeroIdx_BAUGC) :
-    ∃ U : Set W.Carrier, IsOpen U ∧ C.toChain.actualZeroFace_BIFc k ⊆ U ∧
+    (hθ : θ < 1 / 100) (k : S.ZeroIdx) :
+    ∃ U : Set W.Carrier, IsOpen U ∧ C.toChain.actualZeroFace k ⊆ U ∧
       C.toChain.M₁_BIFc ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U := by
-  have hcomp := (C.bcg06_on_boundary_chain_BGR hrd hrd4 hrdc hprem hθ).1
-  obtain ⟨U, hUdef⟩ : ∃ U : Set W.Carrier, U = (⋂ j : {j : S.ZeroIdx_BAUGC // j ≠ k},
-      (C.toChain.actualZeroDomain_BIFc j.1)ᶜ) ∩ ⋂ i, (C.toChain.cuspCore_BIF i)ᶜ := ⟨_, rfl⟩
+  have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1
+  obtain ⟨U, hUdef⟩ : ∃ U : Set W.Carrier, U = (⋂ j : {j : S.ZeroIdx // j ≠ k},
+      (C.toChain.actualZeroDomain j.1)ᶜ) ∩ ⋂ i, (C.toChain.cuspCore i)ᶜ := ⟨_, rfl⟩
   have hU : IsOpen U := by
     rw [hUdef]
-    have h1 : ∀ j : {j : S.ZeroIdx_BAUGC // j ≠ k},
-        IsOpen (C.toChain.actualZeroDomain_BIFc j.1)ᶜ := fun j =>
+    have h1 : ∀ j : {j : S.ZeroIdx // j ≠ k},
+        IsOpen (C.toChain.actualZeroDomain j.1)ᶜ := fun j =>
       (Z.isCompact_domain j.1).isClosed.isOpen_compl
-    have h2 : ∀ i, IsOpen (C.toChain.cuspCore_BIF i)ᶜ := fun i =>
+    have h2 : ∀ i, IsOpen (C.toChain.cuspCore i)ᶜ := fun i =>
       (hcomp i).compact_core.isClosed.isOpen_compl
     exact (isOpen_iInter_of_finite h1).inter (isOpen_iInter_of_finite h2)
-  have hZd : ∀ j, j ≠ k → Disjoint U (C.toChain.actualZeroDomain_BIFc j) := by
+  have hZd : ∀ j, j ≠ k → Disjoint U (C.toChain.actualZeroDomain j) := by
     intro j hjk
     rw [hUdef]
     exact Set.disjoint_left.mpr fun p hp => mem_iInter.mp hp.1 ⟨j, hjk⟩
-  have hCd : Disjoint U C.toChain.cuspCores_BIF := by
-    rw [hUdef, BoundaryGaf02Chain.cuspCores_BIF]
+  have hCd : Disjoint U C.toChain.cuspCores := by
+    rw [hUdef, BoundaryGaf02Chain.cuspCores]
     exact Set.disjoint_left.mpr fun p hp hpc => by
       obtain ⟨i, hi⟩ := mem_iUnion.mp hpc
       exact mem_iInter.mp hp.2 i hi
-  have hfU : C.toChain.actualZeroFace_BIFc k ⊆ U := by
+  have hfU : C.toChain.actualZeroFace k ⊆ U := by
     intro p hp
-    have hpZ : p ∈ C.toChain.actualZeroDomain_BIFc k := by
+    have hpZ : p ∈ C.toChain.actualZeroDomain k := by
       rw [Z.domain_eq k]
       rw [Z.face_eq k] at hp
       exact le_of_eq hp
     rw [hUdef]
     refine ⟨mem_iInter.mpr fun j => fun hpj => ?_, mem_iInter.mpr fun i => fun hpi => ?_⟩
     · exact Set.disjoint_left.mp (Z.pairwise_disjoint (Ne.symm j.2)) hpZ hpj
-    · exact Set.disjoint_left.mp (C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ
+    · exact Set.disjoint_left.mp (C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ
         i k) hpi hpZ
-  exact ⟨U, hU, hfU, M₁_inter_open_G6C Z.toBoundaryZeroDefining_BIFc k hU hZd hCd⟩
+  exact ⟨U, hU, hfU, M₁_inter_open Z.toBoundaryZeroDefining k hU hZd hCd⟩
 
 end BoundaryGaf02ChainE
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactnessWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedLeafC11KX
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -30,10 +32,10 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem exists_guard_window_C11KX {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
+theorem exists_guard_window {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (q : ℝ) (Ct : ℝ≥0) (c : ℝ) (hc : c < T) :
     ∃ c' : ℝ, c ≤ c' ∧ c' < T ∧ ∀ (y : P.Carrier) (t : ℝ), c' ≤ t → t ≤ T →
-      GuardKX_C11KX (A.flow.scalar T) q Ct T t y := by
+      GuardKX (A.flow.scalar T) q Ct T t y := by
   have hTmem : T ∈ (RealTimeInterval.closed a T A.lt.le).carrier := by
     change T ∈ Icc a T
     exact ⟨A.lt.le, le_rfl⟩
@@ -67,9 +69,9 @@ theorem exists_guard_window_C11KX {P : OrientedThreeStage.{u}} {a T : ℝ} (A : 
       q ≤ |q| := le_abs_self q
       _ ≤ |Mb| + |q| := le_add_of_nonneg_left (abs_nonneg Mb)
       _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
-  exact guardKX_of_ceiling_C11KX Ct.coe_nonneg hR hqM htT ((le_max_right _ _).trans hct) hb
+  exact guardKX_of_ceiling Ct.coe_nonneg hR hqM htT ((le_max_right _ _).trans hct) hb
 
-def GuardedTL2Leaf_C11KX : Prop :=
+def GuardedTL2Leaf : Prop :=
   ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)),
@@ -88,19 +90,19 @@ def GuardedTL2Leaf_C11KX : Prop :=
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
     (∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2) →
     (∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (G i).flow.scalar t y →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
@@ -140,7 +142,7 @@ def GuardedTL2Leaf_C11KX : Prop :=
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i);
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩;
-      ∀ z ∈ U i, GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -188,7 +190,7 @@ def GuardedTL2Leaf_C11KX : Prop :=
               (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
               atTop atTop
 
-def GuardedTCLeaf_C11KX : Prop :=
+def GuardedTCLeaf : Prop :=
   ∀
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -204,14 +206,14 @@ def GuardedTCLeaf_C11KX : Prop :=
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -236,7 +238,7 @@ def GuardedTCLeaf_C11KX : Prop :=
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX_C11KX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -289,12 +291,12 @@ def GuardedTCLeaf_C11KX : Prop :=
       (∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B) → False
 
-theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
-    (hT4 : GuardedTCLeaf_C11KX.{u}) : GuardedTPLeaf_C11KX.{u} := by
+theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : GuardedTL2Leaf.{u})
+    (hT4 : GuardedTCLeaf.{u}) : GuardedTPLeaf.{u} := by
   intro H time A hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU hQlim
     Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested eps C1 C2 heps hW htime Kc lam θ hlam hθ D
     hD htrace
-  choose c' hac' hc' hg' using fun i => exists_guard_window_C11KX (A i) (q i) Ctime (a i) (ha i)
+  choose c' hac' hc' hg' using fun i => exists_guard_window (A i) (q i) Ctime (a i) (ha i)
   have hgr' : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       c' i ≤ t → q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential
@@ -322,7 +324,7 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
             (Fin.le_last first) y.val) := by
     intro R' ε' B' hR' hε' hB'
     by_cases hlt : R' + ε' < R
-    · exact RetainedCoreHistory.traced_buffer_of_chain_traces_P6L H time A x hQ U Rad hU hθ D hD
+    · exact RetainedCoreHistory.traced_buffer_of_chain_traces_on_region H time A x hQ U Rad hU hθ D hD
         htime htrace R' ε' B' hR' hε' (by linarith only [hlt, hRRad]) hB'
     · exfalso
       apply hB
@@ -348,7 +350,7 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
       connectedComponentOpen (I := ThreeModel) (x (ind i)))) F₀
   have halpha : (0 : ℝ) < 1 / 4000000 := by norm_num
   obtain ⟨g, hg, hg0, hblow, hnecks⟩ :=
-    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB
+    exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) Cgrad (fun i => q (ind i)) (fun i => U (ind i))
@@ -373,11 +375,11 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
           Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad := by
         rw [mul_div_assoc', div_le_iff₀ hs2pos]
         exact (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hs2 hlpr.le)
-      refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball_P6L (U (ind i)) y.val
+      refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball (U (ind i)) y.val
         (by positivity) ?_
-      exact (A (ind i)).ball_subset_of_scaled_dist_lt_P6L hQi (x (ind i)) y (U (ind i))
+      exact (A (ind i)).ball_subset_of_scaled_dist_lt hQi (x (ind i)) y (U (ind i))
         (by linarith) (by positivity) hy (by nlinarith) (hU (ind i)))
-  have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window_P6WA
+  have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
     (fun i => A (ind i)) (fun i => a (ind i)) (fun i => ha (ind i)) (fun i => x (ind i))
@@ -423,7 +425,7 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
     exact ⟨B, (tendsto_add_atTop_nat m₀).eventually hB'⟩
   have hux' (m : ℕ) : (xW (m + m₀) : Pl.M) = g (times (m + m₀)) := hux (m + m₀)
   obtain ⟨θ₂, hθ₂, htr₂⟩ :=
-    RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window_P6WB
+    RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i))
     Cgrad (fun i => q (ind i)) (fun i => U (ind i)) (fun i => c' (ind i)) (fun i => hc' (ind i))
     (fun i => hgr' (ind i)) (fun i => x (ind i)) (fun i => hQ (ind i)) (fun i => hqQ (ind i))
@@ -445,15 +447,15 @@ theorem guardedTPLeaf_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => U (ind i))
     (fun i => a (ind i)) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)
-    (age_comp_C11KS2 hQa hind.tendsto_atTop) Rad (fun i => hU (ind i)) hPhi (fun i => hpinch _)
+    (age_comp hQa hind.tendsto_atTop) Rad (fun i => hU (ind i)) hPhi (fun i => hpinch _)
     (fun i => hpinchFinal _) (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ _)
     (fun i => htested (ind i)) (fun i => hW (ind i)) hf Pl F M hcan hradial hrhoRad W hWc qW
     delta hdelta hK
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-theorem shortSLT_guarded_of_TL2_TC_C11KX (hT1 : GuardedTL2Leaf_C11KX.{u})
-    (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ :=
-  shortSLT_guarded_of_TP_C11KX (guardedTPLeaf_of_TL2_TC_C11KX hT1 hT4) hθ
+theorem shortSLTGuarded_of_traceLocalLimit_traceChain (hT1 : GuardedTL2Leaf.{u})
+    (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
+  guarded_shortSLT_of_normalizedScalarBound (guardedScalarBoundLeaf_of_traceLocalLimit_traceChain hT1 hT4) hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

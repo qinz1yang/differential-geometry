@@ -104,7 +104,7 @@ theorem exists_uniform_pointed_limit_normal_charts_of_approximations
       ∃ e : ball (0 : EuclideanSpace ℝ (Fin n)) (a / 16) ≃ₜ ball q (a / 16),
         (e ⟨0, mem_ball_self (div_pos ha (by norm_num))⟩ : X) = q ∧
         LipschitzWith 2 e ∧ AntilipschitzWith 2 e ∧
-        ∀ w, (e w : X) = g ⟨w, closedBall_subset_closedBall (by linarith [ha])
+        ∀ w, (e w : X) = g ⟨w, _root_.Metric.closedBall_subset_closedBall (by linarith [ha])
           (ball_subset_closedBall w.property)⟩ := by
   let E := EuclideanSpace ℝ (Fin n)
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩

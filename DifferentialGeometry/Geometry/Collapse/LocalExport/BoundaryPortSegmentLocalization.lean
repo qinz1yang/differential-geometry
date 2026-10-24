@@ -41,12 +41,12 @@ theorem cgpGlobalMap_markerBlock_GAF2_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
         (p : X) :
-    blockVectorCLM (V := fun _ : CGPTag_BAUGP L Z => ℝ²) (cgpMarkerTag_BAUGP L Z i)
-        (cgpGlobalMap_BAUGP L Z p) =
-        (ρ (cgpMarkerCentre_BAUGP L i) * cgpMarkerCutoff_BAUGP L i p) • cgpCoord_BAUGP L Z
+    blockVectorCLM (V := fun _ : BlockTag L Z => ℝ²) (cgpMarkerTag_BAUGP L Z i)
+        (globalBlockMap L Z p) =
+        (ρ (cgpMarkerCentre_BAUGP L i) * cgpMarkerCutoff_BAUGP L i p) • blockCoord L Z
             (cgpMarkerTag_BAUGP L Z i) p ∧
-      blockMarkerCLM (V := fun _ : CGPTag_BAUGP L Z => ℝ²) (cgpMarkerTag_BAUGP L Z i)
-          (cgpGlobalMap_BAUGP L Z p) =
+      blockMarkerCLM (V := fun _ : BlockTag L Z => ℝ²) (cgpMarkerTag_BAUGP L Z i)
+          (globalBlockMap L Z p) =
         ρ (cgpMarkerCentre_BAUGP L i) * cgpMarkerCutoff_BAUGP L i p := by
   rcases i with j | j | j <;> exact ⟨rfl, rfl⟩
 

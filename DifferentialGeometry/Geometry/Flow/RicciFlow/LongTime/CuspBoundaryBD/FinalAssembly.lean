@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Boundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Curvature
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
+theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature
     (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1)
       (U : ℂ → (postStage F.observation t).Carrier) {s : Set ℂ}, IsOpen s →
@@ -22,18 +23,18 @@ theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
       ∀ {φ : ℝ → ℝ}, ContDiff ℝ ∞ φ → Monotone φ → φ π = φ (-π) + 1 →
       U ∘ circleMap 0 1 = loopLift (M.transported t ht) ∘ φ → ∀ {κ₁ : ℝ},
       (∀ x, Real.sqrt
-          ((cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc).inner
-          (M.sliceBall_BD t ht x)
+          ((cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc).inner
+          (M.sliceBall t ht x)
           (riemannianCurveCurvature
-            (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-            (M.sliceBall_BD t ht) x)
+            (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+            (M.sliceBall t ht) x)
           (riemannianCurveCurvature
-            (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-            (M.sliceBall_BD t ht) x)) ≤ κ₁) →
+            (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+            (M.sliceBall t ht) x)) ≤ κ₁) →
       |∫ θ in -π..π, diskMapTraceBoundaryDensity (postMetric F.observation t) U
         (loopLift (M.transported t ht)) φ θ| ≤
         κ₁ * (Real.sqrt (1 + cores.accuracy t) * L) := by
-  obtain ⟨L, hL0, hL1, hbd⟩ := M.boundary_integral_le_BD
+  obtain ⟨L, hL0, hL1, hbd⟩ := M.boundary_integral_le
   refine ⟨L, hL0, hL1, fun t ht hacc U s hs hU hDs hconf φ hφ hmono hdeg htrace κ₁ hcurv => ?_⟩
   have htpos : 0 < t := cores.start_pos.trans_le (M.exterior.after_cores.trans ht)
   have hκ₁ : 0 ≤ κ₁ := (Real.sqrt_nonneg _).trans (hcurv 0)
@@ -42,7 +43,7 @@ theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
       (riemannianCurveCurvature (postMetric F.observation t) (loopLift (M.transported t ht)) x))
       ≤ κ₁ * (Real.sqrt t)⁻¹ := by
     intro x
-    rw [M.sqrt_curvature_transported_eq_BD t ht hacc x, mul_comm]
+    rw [M.sqrt_curvature_transported_eq t ht hacc x, mul_comm]
     exact mul_le_mul_of_nonneg_right (hcurv x) (inv_nonneg.mpr (Real.sqrt_nonneg _))
   have h := hbd t ht hacc U hs hU hDs hconf hφ hmono hdeg htrace hK
   refine h.trans (le_of_eq ?_)
@@ -50,17 +51,17 @@ theorem PrescribedCuspMeridian.boundary_integral_le_of_ball_curvature_BD
   rw [Real.sqrt_mul htpos.le]
   field_simp
 
-theorem PrescribedCuspMeridian.boundary_integral_lt_pi_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.boundary_integral_lt_pi (M : PrescribedCuspMeridian cores)
     (hcurv : ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1),
       cores.accuracy t < 1 / 12 → ∀ x,
-      Real.sqrt ((cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc).inner
-          (M.sliceBall_BD t ht x)
+      Real.sqrt ((cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc).inner
+          (M.sliceBall t ht x)
           (riemannianCurveCurvature
-            (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-            (M.sliceBall_BD t ht) x)
+            (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+            (M.sliceBall t ht) x)
           (riemannianCurveCurvature
-            (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-            (M.sliceBall_BD t ht) x)) ≤ 3) :
+            (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+            (M.sliceBall t ht) x)) ≤ 3) :
     ∃ T : ℝ, ∀ (t : ℝ) (ht : M.exterior.start ≤ t), T ≤ t →
       ∀ (U : ℂ → (postStage F.observation t).Carrier) {s : Set ℂ}, IsOpen s →
       ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 3) ∞ U s → Metric.closedBall (0 : ℂ) 1 ⊆ s →
@@ -69,7 +70,7 @@ theorem PrescribedCuspMeridian.boundary_integral_lt_pi_BD (M : PrescribedCuspMer
       U ∘ circleMap 0 1 = loopLift (M.transported t ht) ∘ φ →
       |∫ θ in -π..π, diskMapTraceBoundaryDensity (postMetric F.observation t) U
         (loopLift (M.transported t ht)) φ θ| < π := by
-  obtain ⟨L, hL0, hL1, hfin⟩ := M.boundary_integral_le_of_ball_curvature_BD
+  obtain ⟨L, hL0, hL1, hfin⟩ := M.boundary_integral_le_of_ball_curvature
   obtain ⟨T, hT⟩ := cores.accuracy_decay (1 / 12) (by norm_num)
   refine ⟨T, fun t ht hTt U s hs hU hDs hconf φ hφ hmono hdeg htrace => ?_⟩
   have hacc12 := hT t hTt

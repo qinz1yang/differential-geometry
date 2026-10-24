@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestFinalP6HR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RerunPrefixDecP6R8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,17 +21,17 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC)
 
 namespace ObservedHistory
 
-theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
+theorem hcloseF_plus_dec {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy)
-    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2' : 0 ≤ C2') :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -80,7 +82,7 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
       (R : ℕ → ℝ) → (_ : ∀ n, (σ n : ℝ) = t n) → (_ : ∀ n, HEq (y n) (yG n)) →
       (_ : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -270,31 +272,31 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
     exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVG := ObservedHistory.hUVG_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2'
+  have hUVG := ObservedHistory.hUVG_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
-  have hUVGF := ObservedHistory.hUVGF_of_selection_Cg_P6HF (Ctime' := Ctime') (Cg := Cg) hC2' hfin
+  have hUVGF := ObservedHistory.hUVGF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
   have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF hεcone hκ hphi
     (by linarith only [hCg])
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
       R
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG hUVGF
-  have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
+  have hRt := tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
+  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params Q
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
     fun n => ⟨hacc n, hDn n, by rw [hD n]; exact hrad n, hord n, le_rfl⟩
   have hscale : ∀ (n : ℕ) (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hi b,
       ((n : ℝ) + 1) * qcan n ≤
-        (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+        (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     fun n i hi b => by
       rw [hqc n]
       exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
-    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono_P6FF (hslabK n) (hQq n)
+    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
     exact lt_of_lt_of_le (by positivity : (0 : ℝ) < (n : ℝ) + 1) (hqcan n)
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
@@ -310,7 +312,7 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
   have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]
     exact hqR n
-  have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
+  have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
       (hi : T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ)
@@ -320,11 +322,11 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
       (b : (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
-          (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+          (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).window x ∧
         ‖x.val‖ < D n + 1 ∧
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θcap n *
-          ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+          ((((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
     fun n => by
       rw [hD n, hθ n]
@@ -346,7 +348,7 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
   have hbirthA' : ∀ᶠ n in atTop,
       ∀ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hi b,
       1 ≤ a₀ n *
-        (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+        (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     hbirthA.mono fun n hn i hi b =>
       hn (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
@@ -354,23 +356,23 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
       (qcan n) (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt_P6LT (Fin.last (K n).eventCount) (hHI n)
-  have hcan := fun n => (K n).prefixLateRecords_hcan_P6N (Fin.last (K n).eventCount) (recordsK n)
+  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
       T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ →
       (pF n).delta (((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ) ≤
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841_P6M d
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq d.volume_ge
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
   have hC20 : 0 ≤ C2' := hC2'
-  have hnc := hnc_window_final_P6M hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
+  have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
   have hW := hW_final_Cg_P6HF hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_final_Cg_P6HF hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
+  have hgrad := hgrad_Cg hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist
   have hq2 : ∀ n, 2 * qcan n ≤ Cg * R n := fun n => by
     have h1 := hqR' n
@@ -383,41 +385,41 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).final_initial ((htl n).trans (htK n))
-  have hanchor0 := RetainedCoreHistory.hanchor0_lateW_P6LT
+  have hanchor0 := RetainedCoreHistory.hanchor0_lateW
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
     (fun n => (K n).prefixAt_time_last _) hGi hcan hqcan hpar hθcap hpinch hslab htl htK hderG hqR'
     hnot' hT₀' hRt (Cq := Cg) (fun n => Cg * R n) hq2 hqC hW hgrad hnc hρ
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_P6HF
-    (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
+    (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK hG (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI'
     hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg_P6M3 (fun n => (K n).toHistory) Tn aSeed σ
+  obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  exact false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_finalSlab_lateHI_prefix_dec hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK hG
-    (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
+    (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0
-    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841_P6M d hr₀
+    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841 d hr₀
       hctrl')
     d.kappa_pos ρnc hradii hkappa hPhi hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-theorem hrerunF8_P6R8 {η₁ : ℝ}
+theorem hrerunF8 {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy)
-    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2' : 0 ≤ C2)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hgapF8 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -493,7 +495,7 @@ theorem hrerunF8_P6R8 {η₁ : ℝ}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -628,7 +630,7 @@ theorem hrerunF8_P6R8 {η₁ : ℝ}
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -683,8 +685,8 @@ theorem hrerunF8_P6R8 {η₁ : ℝ}
       (fun k => (hlt k).le) (hL.comp hφt) (fun k => hsel (k + 1)) (fun k => hgood (k + 1))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroomT.comp hφt) (hradii.comp hφt) (fun k => hfin (k + 1)) hlt
-  obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR
-    (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
+  obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data
+    (K := fun k => (F.tower.history (ind (k + 1))).rescale (c (k + 1)) (hc (k + 1)))
     (fun k => σ (k + 1)) (fun k => y (k + 1)) (fun k => hfin (k + 1))
   have hRn := fun n => (hRdef (n + 1)).trans (hsc n)
   have hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) < R (n + 1) := fun n => max_lt (hlt n) (hQR n)
@@ -697,8 +699,8 @@ theorem hrerunF8_P6R8 {η₁ : ℝ}
       linarith [hT₀a n]
     · filter_upwards [hφt.eventually (hwin B hB0)] with n hn
       linarith [hT₀a n]
-  exact hcloseF_plus_dec_P6R8 hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi
-    (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
+  exact hcloseF_plus_dec hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi
+    (K := fun k => (F.tower.history (ind (k + 1))).rescale (c (k + 1)) (hc (k + 1)))
     (t := fun n => (σ (n + 1) : ℝ)) (fun n => (hfin (n + 1)).1) (fun n => (hfin (n + 1)).2)
     (fun n => rfl) (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 (fun n => hpinchF n _) hslabK (fun n => hderF n _)

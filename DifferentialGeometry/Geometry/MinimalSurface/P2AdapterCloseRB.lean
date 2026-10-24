@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_exteriorSpanningDisk_of_confined_RB {X : Type*} [TopologicalSpace X] [T2Space X]
+theorem exists_exteriorSpanningDisk_of_confined {X : Type*} [TopologicalSpace X] [T2Space X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
     {ρ : X → ℝ} (hρc : Continuous ρ) {a : ℝ} (ha : 0 < a)
     (hdρ : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv (𝓡 3) 𝓘(ℝ) ρ x ≠ 0)
@@ -31,10 +31,10 @@ theorem exists_exteriorSpanningDisk_of_confined_RB {X : Type*} [TopologicalSpace
   obtain ⟨hq, Q, hQ, hinj⟩ := hMY
   have hemb : Topology.IsEmbedding q := (q.continuous.isClosedEmbedding hq).isEmbedding
   have hfront : Set.range γ ⊆ frontier {x | ρ x ≤ 0} :=
-    range_subset_of_weakJordan_boundary_RB hwj fun θ =>
-      frontier_of_profile_RB (hzero θ) (hdρ _ (hzero θ).ge (hzero θ ▸ ha)) hρc
-  exact exists_isExteriorSpanningDisk_of_weakJordan_RB hγ hwj hrange hint hfront
-    ⟨fun z => (Q z : X), smoothDiskExtension_val_comp_RB U hQ, isEmbedding_val_comp_RB U hemb,
-      fun z hz => injective_mfderiv_val_comp_RB U (hinj z hz)⟩
+    range_subset_of_weakJordan_boundary hwj fun θ =>
+      frontier_of_profile (hzero θ) (hdρ _ (hzero θ).ge (hzero θ ▸ ha)) hρc
+  exact exists_isExteriorSpanningDisk_of_weakJordan hγ hwj hrange hint hfront
+    ⟨fun z => (Q z : X), smoothDiskExtension_val_comp U hQ, isEmbedding_val_comp U hemb,
+      fun z hz => injective_mfderiv_val_comp U (hinj z hz)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

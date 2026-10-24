@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelRowsGuardedDecA6K
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -26,20 +27,20 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 namespace ObservedHistory
 
-theorem notKBodyT_producer_noJ10_dec_A6K :
+theorem notKBodyT_producer_noJ10_dec :
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -237,35 +238,35 @@ theorem notKBodyT_producer_noJ10_dec_A6K :
     hpinL Tn aSeed haT hsT has hTnK hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC _hdistW κ Aκ hκ
     r ρV hρV hroom hdistσ hκR _hclosG hclock hsmall hhalf ha₀ hRa hRQ hsel
   subst hKh
-  obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
+  obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := RetainedCoreHistory.eventInterior_data σ y hpos
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
   have hC20 : 0 ≤ C2' := hC2'
-  have hanchor0 := hanchor0_body_A6K (t := fun n => (σ n : ℝ)) hεcone hC20 hCtt hphi hjt htj
+  have hanchor0 := hanchor0_body (t := fun n => (σ n : ℝ)) hεcone hC20 hCtt hphi hjt htj
     recordsF hHI hcanK hacc hrad hord hscaleK hpinchK0 hslabK _ rfl σ (fun _ => rfl) y hyG R hRpos
     hRn hRlt hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL hCg hgood hwin hκd hvolK r hdistσ
     hclock hsmall ha₀ hRa hRQ
-  have hbcadC := ObservedHistory.hbcadC_of_guarded_A6K (hεle := hεcone) (hκ := hκ) (hphi := hphi)
+  have hbcadC := ObservedHistory.scalar_bound_on_traced_ball_of_guarded_truncated (hεle := hεcone) (hκ := hκ) (hphi := hphi)
     (hCg := by linarith) (t := fun n => (σ n : ℝ)) (htj := htj) (recordsF := recordsF)
     (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc) (hrad := hrad) (hord := hord)
     (hscaleK := hscaleK) (hbirthA := hbirthA) (hpinchK0 := hpinchK0)
-    (hslabK := fun n e => derivativeBoundBefore_const_mono_A6K hCtt (hslabK n e))
+    (hslabK := fun n e => derivativeBoundBefore_const_mono hCtt (hslabK n e))
     (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (y := y) (R := R)
     (hσ := fun _ => rfl) (hRpos := hRpos) (hRn1 := fun n => (hRlt n).le) (hT₀ := hT₀) (Tn := Tn)
     (aSeed := aSeed) (haT := haT) (hsT := hsT) (hTnK := hTnK) (has := has) (pT := pT)
     (seedTrace := seedTrace) (L := L) (hL := hL) (hwin := hwin) (ρV := ρV) (hρV := hρV)
     (hdistQC := hdistC) (hC2 := hC20) (r := r) (hgood := hgood) (hroom := hroom)
     (hdistσ := hdistσ) (hκR := hκR) (hrX := one_pos) (hsmall := hsmall) (hclock := hclock)
-    (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel_A6K K recordsF ha₀ hHI)
-    (hRa := hRa_kernel_A6K aSeed R hRlt hRa) (T₀X := fun _ => 0)
-    (hT₀X := hT₀X_zero_A6K aSeed) (hOldX := hOldX_kernel_A6K K _)
-  exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_A6K
+    (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
+    (hRa := hRa_kernel aSeed R hRlt hRa) (T₀X := fun _ => 0)
+    (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
+  exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec
     hη hε hεW hεX hεN hC1 hC2 hCt hC2' hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj
     (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
     (fun n => hnotKs n (j n) (yG n) (hyG n) (hjt n) (htj n)) _ rfl σ y R (fun _ => rfl) hyG hRn
     hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hgood hwin
     hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀ hRa
-    (hsepX_of_scaleK_A6K hscaleK R hRpos (Eventually.of_forall hRQ) fun n => (aSeed n : ℝ))
+    (hsepX_of_scaleK hscaleK R hRpos (Eventually.of_forall hRQ) fun n => (aSeed n : ℝ))
     (hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn))
     hsel
 

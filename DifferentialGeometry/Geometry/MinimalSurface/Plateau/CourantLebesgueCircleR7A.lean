@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem lift_add_int_R7A {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1) (t : ℝ) (k : ℤ) :
+theorem lift_add_int {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1) (t : ℝ) (k : ℤ) :
     ψ (t + k) = ψ t + k := by
   induction k using Int.induction_on with
   | zero => simp
@@ -25,7 +25,7 @@ theorem lift_add_int_R7A {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1
     rw [h1, ih] at h
     linarith
 
-theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
+theorem increment_small {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
     {x c : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
     (hx : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |x i - x j - m|)
     (hc : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |c i - c j - m|)
@@ -66,7 +66,7 @@ theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ 
       linarith
     have hψy : ∀ j, ∃ m : ℤ, ψ (y j) = c j + m := fun j => by
       obtain ⟨m, hm⟩ := hmark j
-      exact ⟨m + k j, by simp only [y]; rw [lift_add_int_R7A hψp, hm]; push_cast; ring⟩
+      exact ⟨m + k j, by simp only [y]; rw [lift_add_int hψp, hm]; push_cast; ring⟩
     have hysep : ∀ i j, i ≠ j → g₀ ≤ |y i - y j| := fun i j hij => by
       have := hx i j hij (-(k i - k j))
       simp only [y]
@@ -109,13 +109,13 @@ theorem increment_small_R7A {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ 
     · exact hT' 0 1 (by decide) h0 h1
     · exact hT' 0 1 (by decide) h0 h1
 
-theorem exists_int_of_coe_eq_R7A {a b : ℝ} (h : (a : loopCircle) = (b : loopCircle)) :
+theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : loopCircle) = (b : loopCircle)) :
     ∃ m : ℤ, b = a + m := by
   have h' := (QuotientAddGroup.eq (s := AddSubgroup.zmultiples (1 : ℝ))).mp h
   obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp h'
   exact ⟨m, by simp only [zsmul_eq_mul, mul_one] at hm; linarith⟩
 
-theorem norm_coe_le_abs_sub_int_R7A (r : ℝ) (m : ℤ) : ‖(r : loopCircle)‖ ≤ |r - m| := by
+theorem norm_coe_le_abs_sub_int (r : ℝ) (m : ℤ) : ‖(r : loopCircle)‖ ≤ |r - m| := by
   have h : (r : loopCircle) = ((r - m : ℝ) : loopCircle) := by
     rw [AddCircle.coe_sub]
     have : ((m : ℝ) : loopCircle) = 0 := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨m, by simp⟩
@@ -123,10 +123,10 @@ theorem norm_coe_le_abs_sub_int_R7A (r : ℝ) (m : ℤ) : ‖(r : loopCircle)‖
   rw [h]
   exact (QuotientAddGroup.norm_mk_le_norm (m := r - m)).trans (le_of_eq (Real.norm_eq_abs _))
 
-theorem norm_coe_le_abs_R7A (r : ℝ) : ‖(r : loopCircle)‖ ≤ |r| := by
-  simpa using norm_coe_le_abs_sub_int_R7A r 0
+theorem norm_coe_le_abs (r : ℝ) : ‖(r : loopCircle)‖ ≤ |r| := by
+  simpa using norm_coe_le_abs_sub_int r 0
 
-theorem equicontinuity_core_R7A {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
+theorem equicontinuity_core {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
     (hdist : ∀ x y : ℝ, dist (σ (x : loopCircle)) (σ (y : loopCircle)) =
       ‖((ψ y - ψ x : ℝ) : loopCircle)‖)
@@ -139,12 +139,12 @@ theorem equicontinuity_core_R7A {σ : C(loopCircle, loopCircle)} {ψ : ℝ → �
     ∀ t₁ ∈ Icc a b, ∀ t₂ ∈ Icc a b,
       dist (σ (t₁ : loopCircle)) (σ (t₂ : loopCircle)) ≤ 2 * ε := by
   rw [hdist] at hclose
-  have hinc := increment_small_R7A hψm hψp hg₀ hx hc hmark hab hba hε
-    (exists_int_abs_lt_of_norm_lt_R7A hclose)
+  have hinc := increment_small hψm hψp hg₀ hx hc hmark hab hba hε
+    (exists_int_abs_lt_of_norm_lt hclose)
   have hle : ∀ t ∈ Icc a b, dist (σ (a : loopCircle)) (σ (t : loopCircle)) ≤ ε := by
     intro t ht
     rw [hdist]
-    refine (norm_coe_le_abs_R7A _).trans ?_
+    refine (norm_coe_le_abs _).trans ?_
     rw [abs_of_nonneg (sub_nonneg.mpr (hψm ht.1))]
     linarith [hψm ht.2]
   intro t₁ ht₁ t₂ ht₂
@@ -156,13 +156,13 @@ theorem equicontinuity_core_R7A {σ : C(loopCircle, loopCircle)} {ψ : ℝ → �
       exact add_le_add (hle t₁ ht₁) (hle t₂ ht₂)
     _ = 2 * ε := by ring
 
-theorem dist_coe_eq_norm_R7A (a b : ℝ) :
+theorem dist_coe_eq_norm (a b : ℝ) :
     dist (a : loopCircle) (b : loopCircle) = ‖((b - a : ℝ) : loopCircle)‖ := by
   rw [dist_eq_norm, ← AddCircle.coe_sub, ← norm_neg, ← AddCircle.coe_neg]
   congr 2
   ring
 
-theorem wmo_oscillation_R7A {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+theorem wmo_oscillation {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
     {x : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
     (hx : ∀ i j, i ≠ j → ∀ m : ℤ, g₀ ≤ |x i - x j - m|)
     (hfix : ∀ j, σ ((x j : ℝ) : loopCircle) = ((x j : ℝ) : loopCircle))
@@ -174,16 +174,16 @@ theorem wmo_oscillation_R7A {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMono
   have hdist : ∀ u v : ℝ, dist (σ (u : loopCircle)) (σ (v : loopCircle)) =
       ‖((ψ v - ψ u : ℝ) : loopCircle)‖ := by
     intro u v
-    rw [← hψl u, ← hψl v, dist_coe_eq_norm_R7A]
+    rw [← hψl u, ← hψl v, dist_coe_eq_norm]
   have hmark : ∀ j, ∃ m : ℤ, ψ (x j) = x j + m := by
     intro j
     have h := hψl (x j)
     rw [hfix j] at h
-    obtain ⟨m, hm⟩ := exists_int_of_coe_eq_R7A h
+    obtain ⟨m, hm⟩ := exists_int_of_coe_eq h
     exact ⟨-m, by push_cast; linarith⟩
   rcases hsign with ⟨hm, hp⟩ | ⟨hm, hp⟩
-  · exact equicontinuity_core_R7A hm hp hdist hg₀ hx hx hmark hab hba hε hclose
-  · refine equicontinuity_core_R7A (ψ := fun t => -ψ t) (c := fun j => -x j)
+  · exact equicontinuity_core hm hp hdist hg₀ hx hx hmark hab hba hε hclose
+  · refine equicontinuity_core (ψ := fun t => -ψ t) (c := fun j => -x j)
       (fun u v huv => neg_le_neg (hm huv)) (fun t => by simp only [hp]; ring) ?_ hg₀ hx ?_ ?_
       hab hba hε hclose
     · intro u v

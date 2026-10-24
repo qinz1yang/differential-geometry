@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-def ScaledGeodesicReaches_RFC (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+def ScaledGeodesicReaches (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x : X)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (z : X) : Prop :=
   ∀ (R : ℝ) (hR : 0 < R),
@@ -61,15 +61,15 @@ local instance instMetricC_RFC23
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc23_circle_tests_RFC
+theorem circle_tests
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     (hdij : dist j i ≤ 214 * ρ i) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hβ : β 2 ≤ 1 / 1000) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
-      ‖circleRaw_KA3 P i y - circleRaw_KA3 P i x - (400 : ℝ) • ξ‖ < 2 * β 2 ∧
+      ‖circleRaw P i y - circleRaw P i x - (400 : ℝ) • ξ‖ < 2 * β 2 ∧
       x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧
       y ∈ ball j (201 * 10000 * ρ j) ∧ 201 * ρ i < dist x y ∧ 201 * ρ j < dist x y ∧
       y ∈ ball i (1000 * ρ i) := by
@@ -77,14 +77,14 @@ theorem fc23_circle_tests_RFC
   obtain ⟨hs1, hs2⟩ := hs
   have hrj1 : ρ j < 101 / 100 * ρ i := by rwa [div_lt_iff₀ hri] at hs2
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
-  obtain ⟨y, hD1, hD2, hyi, hlift⟩ := circle_reference_lift_KA4 P hi hx hβ ξ hξ
+  obtain ⟨y, hD1, hD2, hyi, hlift⟩ := circle_reference_lift P hi hx hβ ξ hξ
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hDpos : 0 < dist x y := by linarith only [hri, hD1]
   have hxy : x ≠ y := dist_pos.mp hDpos
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
-  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  have hgy : ScaledGeodesicReaches g hmetric x w₀ y := hyy ▸ hgy
   refine ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
     by rw [mem_ball]; linarith, ?_, by linarith only [hD1, hri],
     by linarith only [hD1, hrj1, hri], by rw [mem_ball]; linarith⟩
@@ -93,26 +93,26 @@ theorem fc23_circle_tests_RFC
   rw [dist_comm i j] at this
   linarith
 
-theorem fc23_edge_tests_RFC
+theorem edge_tests
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.edge.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j))
     (hΔ : 3 ≤ Δ) (hb : b ≤ 1 / (1000 * Δ)) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       x ∈ ball j (100 * Δ * ρ j) ∧ y ∈ ball j (1000 * Δ * ρ j) ∧
       100 * Δ * ρ j < dist x y ∧
       (200 * Δ - 3 * b) * ρ j ≤ dist x y ∧ dist x y ≤ (200 * Δ + 3 * b) * ρ j ∧
-      |edgeRaw_KA3 P.toLocalChartFamily j y - edgeRaw_KA3 P.toLocalChartFamily j x - 200 * Δ| <
+      |edgeRaw P.toLocalChartFamily j y - edgeRaw P.toLocalChartFamily j x - 200 * Δ| <
         2 * b ∧
       x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧ 400 * ρ i < (200 * Δ - 3 * b) * ρ j ∧
       ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
-        z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z := by
+        z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z := by
   have hri := hρ i
   have hrj := hρ j
   have hrj2 : 99 / 100 * ρ i < ρ j := by have := hs.1; rwa [lt_div_iff₀ hri] at this
   have hbpos : 0 < b := by
-    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
+    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
@@ -123,7 +123,7 @@ theorem fc23_edge_tests_RFC
   have hΔj : 3 * ρ j ≤ Δ * ρ j := mul_le_mul_of_nonneg_right hΔ hrj.le
   have hbj : b * ρ j ≤ (1 / 1000) * ρ j := mul_le_mul_of_nonneg_right hb1 hrj.le
   have hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j := mem_ball.mp hxj
-  obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift_KA4 P.toLocalChartFamily hj (t := 200 * Δ) hxjd
+  obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift P.toLocalChartFamily hj (t := 200 * Δ) hxjd
     (by positivity) (by linarith only [hΔ, hb1, hbinv])
   have hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
     have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by
@@ -140,11 +140,11 @@ theorem fc23_edge_tests_RFC
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
   have hxy : x ≠ y := dist_pos.mp hDpos
   have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
-  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  have hgy : ScaledGeodesicReaches g hmetric x w₀ y := hyy ▸ hgy
   have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
     linarith only [hxjd, hΔj, hrj]
@@ -164,14 +164,14 @@ theorem fc23_edge_tests_RFC
     hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
-theorem fc23_slim_tests_RFC
+theorem slim_tests
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.slim.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j)) (hΔ : 1 ≤ Δ)
     (hσs : 0 < σs) (hσs12 : σs ≤ 1 / 12) (hb : β 1 ≤ 1 / (100 * (10 ^ 6 * Δ))) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) ∧
       10 ^ 6 * Δ * ρ j < dist x y ∧
       (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
@@ -181,7 +181,7 @@ theorem fc23_slim_tests_RFC
       x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧
       400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
       ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
-        z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z := by
+        z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z := by
   have hri := hρ i
   have hrj := hρ j
   have hrj2 : 99 / 100 * ρ i < ρ j := by have := hs.1; rwa [lt_div_iff₀ hri] at this
@@ -200,7 +200,7 @@ theorem fc23_slim_tests_RFC
     mul_le_mul_of_nonneg_right hL hrj.le
   have hbj : β 1 * ρ j ≤ (1 / 1000) * ρ j := mul_le_mul_of_nonneg_right hb1 hrj.le
   have hxjd : dist x j < (91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j := mem_ball.mp hxj
-  obtain ⟨y, hdxy, hlift, hyj⟩ := slim_lift_KA5 P.toLocalChartFamily hj
+  obtain ⟨y, hdxy, hlift, hyj⟩ := slim_lift P.toLocalChartFamily hj
     (t := 10 * (10 ^ 6 * Δ)) hxjd (by positivity) (by linarith only [hL, hb1, hbinv])
   have hD1 : (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y := by
     have h' : 10 * (10 ^ 6 * Δ) - 3 * β 1 ≤ (ρ j)⁻¹ * dist x y := by
@@ -217,11 +217,11 @@ theorem fc23_slim_tests_RFC
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
   have hxy : x ≠ y := dist_pos.mp hDpos
   have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
-  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  have hgy : ScaledGeodesicReaches g hmetric x w₀ y := hyy ▸ hgy
   have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
     rw [mem_ball]
     linarith only [hxjd, hLj, hrj]
@@ -246,7 +246,7 @@ theorem fc23_slim_tests_RFC
     hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
-theorem fc23_items12_circle_RFC
+theorem items12_circle
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -279,7 +279,7 @@ theorem fc23_items12_circle_RFC
       ∃ O : Set X, IsOpen O ∧ ball i (10 * ρ i) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O) ∧
     (∀ x ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi x -
-        circleSplitFst_KA2 P i hi x‖ < γ) ∧
+        circleSplitFst P i hi x‖ < γ) ∧
     (∀ y ∈ ball i (200 * ρ i), ∀ z ∈ ball i (200 * ρ i),
       ‖cgpCircleCoord P.toLocalChartFamily i hi y - cgpCircleCoord P.toLocalChartFamily i hi z‖ ≤
         (1 + γ) / ρ i * dist y z) ∧
@@ -288,28 +288,28 @@ theorem fc23_items12_circle_RFC
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∀ x ∈ ball i (10 * ρ i), x ∈ ball j (200 * ρ j) ∧ ∀ ξ : ℝ², ‖ξ‖ = 1 →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
-        ‖circleRaw_KA3 P i y - circleRaw_KA3 P i x - (400 : ℝ) • ξ‖ < 2 * β 2 ∧
+        ‖circleRaw P i y - circleRaw P i x - (400 : ℝ) • ξ‖ < 2 * β 2 ∧
         x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧
         y ∈ ball j (201 * 10000 * ρ j) ∧ 201 * ρ i < dist x y ∧ 201 * ρ j < dist x y ∧
         y ∈ ball i (1000 * ρ i)) ∧
     (∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∀ x ∈ ball i (10 * ρ i),
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         x ∈ ball j (100 * Δ * ρ j) ∧ y ∈ ball j (1000 * Δ * ρ j) ∧
         100 * Δ * ρ j < dist x y ∧
         (200 * Δ - 3 * b) * ρ j ≤ dist x y ∧ dist x y ≤ (200 * Δ + 3 * b) * ρ j ∧
-        |edgeRaw_KA3 P.toLocalChartFamily j y - edgeRaw_KA3 P.toLocalChartFamily j x - 200 * Δ| <
+        |edgeRaw P.toLocalChartFamily j y - edgeRaw P.toLocalChartFamily j x - 200 * Δ| <
           2 * b ∧
         x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧ 400 * ρ i < (200 * Δ - 3 * b) * ρ j ∧
         ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
-          z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z) ∧
+          z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z) ∧
     (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∀ x ∈ ball i (10 * ρ i),
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) ∧
         10 ^ 6 * Δ * ρ j < dist x y ∧
         (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
@@ -319,10 +319,10 @@ theorem fc23_items12_circle_RFC
         x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧
         400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
         ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
-          z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z) := by
+          z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z) := by
   have hΔ1 : 1 ≤ Δ := le_trans (by norm_num) hΔ
-  have hγ := circle_quality_nonneg_KA4 P hi
-  have h1 := tcp01_row P hΛ hΔ1 hμ hτ hLΛ hLmax he hT hγ hi
+  have hγ := circle_quality_nonneg P hi
+  have h1 := exists_comparison_list_of_circle_centre P hΛ hΔ1 hμ hτ hLΛ hLmax he hT hγ hi
   refine ⟨h1, ?_⟩
   have hCratio : ∀ j ∈ P.circle.centres,
       (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
@@ -338,22 +338,22 @@ theorem fc23_items12_circle_RFC
     fun j hj hmeet => (h1.2.2.1 j hj hmeet).1
   clear h1 hγ
   obtain ⟨-, hcircle, hslim, hedge, -, -⟩ :=
-    fc07_input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
+    input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
   refine ⟨?_, ?_, ?_⟩
   · intro j hj hmeet x hx
     have hC := hcircle j hj hmeet
     refine ⟨hC.2.2.2.1 (hC.2.2.1 hx), fun ξ hξ => ?_⟩
-    exact fc23_circle_tests_RFC P hi (hCratio j hj hmeet)
+    exact circle_tests P hi (hCratio j hj hmeet)
       (by linarith only [hC.2.1]) hx hβ2 ξ hξ
   · intro j hj hmeet x hx
     have hE := hedge j hj hmeet
-    exact fc23_edge_tests_RFC P hj (hEratio j hj hmeet) hx (hE.2.2.1 hx) hΔ hb
+    exact edge_tests P hj (hEratio j hj hmeet) hx (hE.2.2.1 hx) hΔ hb
   · intro j hj hmeet x hx
     have hS := hslim j hj hmeet
-    exact fc23_slim_tests_RFC P hj (hSratio j hj hmeet) hx (hS.2.2.2.1 hx)
+    exact slim_tests P hj (hSratio j hj hmeet) hx (hS.2.2.2.1 hx)
       hΔ1 hσs hσs12 hβ1
 
-theorem fc23_edge_short_long_RFC
+theorem edge_short_long
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -364,7 +364,7 @@ theorem fc23_edge_short_long_RFC
     {x : X} (hx : x ∈ ball i (10 * ρ i)) :
     ∃ y : X, 0 < 400 * ρ i ∧ 400 * ρ i < (200 * Δ - 3 * b) * ρ j ∧
       (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
-  have hE := (fc23_items12_circle_RFC P hΛ hΔ hμ hτ hLΛ hLmax he hT hb hβ1 hσs
+  have hE := (items12_circle P hΛ hΔ hμ hτ hLΛ hLmax he hT hb hβ1 hσs
     hσs12 hβ2 hi).2.2.1 j hj hmeet x hx
   exact hE.imp fun y hy => hy.elim fun _ h =>
     ⟨mul_pos (by norm_num) (hρ i), h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.1⟩

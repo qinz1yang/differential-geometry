@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+import DifferentialGeometry.Analysis.Calculus.GramDeterminant
 
 noncomputable section
 
@@ -31,11 +32,9 @@ theorem hasDerivAt_tangentTwoJacobian
     change 0 < twoJacobian (v t) (w t)
     rw [twoJacobian_eq_sqrt_det_gram]
     exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hframe).det_pos
-  have hdet : (G t).inner (x t) (v t) (v t) * (G t).inner (x t) (w t) (w t) -
-      (G t).inner (x t) (v t) (w t) ^ 2 ≠ 0 := (Real.sqrt_pos.mp hpos).ne'
-  have hd := ((hA.mul hC).sub (hB.pow 2)).sqrt hdet
-  simpa only [tangentTwoJacobian, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply,
-    Nat.reduceSub, pow_one, Nat.cast_ofNat,
-    mul_comm A' ((G t).inner (x t) (w t) (w t))] using hd
+  have hdetpos : 0 < (G t).inner (x t) (v t) (v t) *
+      (G t).inner (x t) (w t) (w t) - (G t).inner (x t) (v t) (w t) ^ 2 :=
+    (Real.sqrt_pos.mp (by simpa only [tangentTwoJacobian] using hpos))
+  exact DifferentialGeometry.Analysis.hasDerivAt_sqrt_det_gram hA hB hC hdetpos
 
 end DifferentialGeometry.Geometry

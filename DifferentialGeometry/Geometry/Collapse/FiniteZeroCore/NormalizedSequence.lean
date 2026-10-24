@@ -41,7 +41,7 @@ theorem riemannianEDistOf_normalizedCenterMetric {M : Type*} [m : MetricSpace M]
   rw [normalizedCenterMetric_eq_scaleMetric]
   exact riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
 
-theorem lpa02_normalized_sequence_hypotheses (hdim : Module.finrank ℝ E = 3)
+theorem normalized_sequence_hypotheses (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)

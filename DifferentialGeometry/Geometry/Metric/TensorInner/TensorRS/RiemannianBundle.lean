@@ -15,8 +15,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInne
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

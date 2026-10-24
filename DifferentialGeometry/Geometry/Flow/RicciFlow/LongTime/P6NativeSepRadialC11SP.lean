@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem window_tip_dist_le_C11SP (S : E.PresentedStaticCap fixed D m ε b)
+theorem window_tip_dist_le (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) (hε : ε ≤ 1 / 2) (x : standardCapWindow D) (hx : ‖x.val‖ < D)
     (hx0 : (0 : ThreeSpace) ∈ standardCapWindow D) :
     riemannianEDistOf E.outputMetric (S.window x) (S.window ⟨0, hx0⟩) ≤

@@ -123,7 +123,7 @@ theorem IsPreconnected.subset_connectedComponentIn_pair_of_mem_closure
     ⟨v, hcover.subset ⟨hvN, connectedComponentIn_subset U q hvq⟩, hvq⟩ hne
 
 theorem IsClosed.connectedComponentIn {X : Type*} [TopologicalSpace X]
-    {U : Set X} (hU : IsClosed U) (x : X) : IsClosed (connectedComponentIn U x) := by
+    {U : Set X} (hU : IsClosed U) (x : X) : IsClosed (_root_.connectedComponentIn U x) := by
   by_cases hx : x ∈ U
   · apply isClosed_of_closure_subset
     exact isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn

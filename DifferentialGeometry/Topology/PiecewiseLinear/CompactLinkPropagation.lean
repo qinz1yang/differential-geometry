@@ -13,15 +13,15 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {α : Type*}
+  {src srcBd : CompactLabelOf K K' → Set E3} {α : Type*}
 
 private theorem incident_edges_share_other_face_of_subdivision_vertex
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
-    (hws : Section34Incident w.1 s.1) {v : E3} (hwv : w.1 = {v}) (hv : {v} ∉ K.faces)
-    {e : Section34CompactEdgeIndex K K'} (hwe : w.1 ⊆ e.1) :
-    ∃ t : Section34CompactSimplexIndex K 3, t ≠ s ∧
-      ∀ d : Section34CompactEdgeIndex K K', w.1 ⊆ d.1 → Section34Incident d.1 t.1 := by
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
+    (hws : Incident w.1 s.1) {v : E3} (hwv : w.1 = {v}) (hv : {v} ∉ K.faces)
+    {e : CompactEdgeIndex K K'} (hwe : w.1 ⊆ e.1) :
+    ∃ t : CompactSimplexIndex K 3, t ≠ s ∧
+      ∀ d : CompactEdgeIndex K K', w.1 ⊆ d.1 → Incident d.1 t.1 := by
   classical
   have hsub := hcut.2.2.2.2.1
   obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e
@@ -49,14 +49,14 @@ private theorem incident_edges_share_other_face_of_subdivision_vertex
   rw [← heq] at hdD
   exact hdD.trans (convexHull_mono (Finset.coe_subset.mpr hσt))
 
-theorem Section34CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
-    (hws : Section34Incident w.1 s.1) (c : Section34CompactEdgeIndex K K' → α)
-    (hface : ∀ t : Section34CompactSimplexIndex K 3, t ≠ s →
-      ∀ e d : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
-        Section34Incident e.1 t.1 → Section34Incident d.1 t.1 → c e = c d) :
-    ∀ e d : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 → c e = c d := by
+theorem CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
+    (hws : Incident w.1 s.1) (c : CompactEdgeIndex K K' → α)
+    (hface : ∀ t : CompactSimplexIndex K 3, t ≠ s →
+      ∀ e d : CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
+        Incident e.1 t.1 → Incident d.1 t.1 → c e = c d) :
+    ∀ e d : CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 → c e = c d := by
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   obtain ⟨v, hwv⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -81,7 +81,7 @@ theorem Section34CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
   choose f hfw hfE hfuniq using fun x : L.vertices =>
     exists_unique_compact_edge_at_coarse_edge hsub hK'fin w hwv
       (hneighbor x).2 (Finset.card_pair (hneighbor x).1.symm) (by simp)
-  have hsurj : ∀ e : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → ∃ x, e = f x := by
+  have hsurj : ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 → ∃ x, e = f x := by
     intro e hwe
     obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e
     have hvE : v ∈ E := mem_of_mem_convexHull_of_singleton_mem K hv hE
@@ -120,7 +120,7 @@ theorem Section34CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
     have hpq' : (p : E3) ≠ (q : E3) := fun h => hpq.1.1 (Subtype.ext h)
     obtain ⟨-, hvpq, htri⟩ :=
       (SimplicialComplex.mem_geometricLink_singleton K v {(p : E3), (q : E3)}).mp hpq.1.2
-    let t : Section34CompactSimplexIndex K 3 :=
+    let t : CompactSimplexIndex K 3 :=
       ⟨insert v {(p : E3), (q : E3)}, htri,
         by rw [Finset.card_insert_of_notMem hvpq, Finset.card_pair hpq']⟩
     have hts : t ≠ s := by

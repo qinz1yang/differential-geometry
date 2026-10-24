@@ -159,7 +159,7 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
     (fun i => hjet (hb i)) (hjet hbInf) (fun _ => hΦ) hΦ hmap hmapk
   exact h
 
-theorem exists_short_geodesics_of_metric_C2 {U : Set E} (hU : IsOpen U)
+theorem exists_short_geodesics_of_contDiff_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     (hbco : ∀ i, ∀ x ∈ U, IsCoercive (b i x)) (hco : ∀ x ∈ U, IsCoercive (bInf x))

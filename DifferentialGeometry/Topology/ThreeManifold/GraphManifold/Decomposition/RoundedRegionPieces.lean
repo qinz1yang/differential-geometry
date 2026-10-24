@@ -137,15 +137,15 @@ theorem roundedExtension_eq_zero_iff {x : W.Carrier} :
 abbrev RoundedTotal : Type u :=
   {x : W.Carrier // R.roundedExtension x ≤ 0}
 
-instance roundedTotal_chartedSpace_ASMTOR : ChartedSpace (EuclideanHalfSpace 3) R.RoundedTotal :=
+instance roundedTotal_chartedSpace : ChartedSpace (EuclideanHalfSpace 3) R.RoundedTotal :=
   carrierSublevelChartedSpace W R.roundedExtension 0 R.contMDiff_roundedExtension
     R.roundedExtension_regular R.roundedExtension_interior
 
-instance roundedTotal_isManifold_ASMTOR : IsManifold (𝓡∂ 3) ∞ R.RoundedTotal :=
+instance roundedTotal_isManifold : IsManifold (𝓡∂ 3) ∞ R.RoundedTotal :=
   carrierSublevel_isManifold W R.roundedExtension 0 R.contMDiff_roundedExtension
     R.roundedExtension_regular R.roundedExtension_interior
 
-instance roundedTotal_compactSpace_ASMTOR : CompactSpace R.RoundedTotal :=
+instance roundedTotal_compactSpace : CompactSpace R.RoundedTotal :=
   compactSpace_carrierSublevel W R.roundedExtension 0 R.contMDiff_roundedExtension.continuous
 
 theorem contMDiff_roundedTotal_val :

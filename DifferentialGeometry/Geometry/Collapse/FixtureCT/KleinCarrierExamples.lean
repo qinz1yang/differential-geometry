@@ -14,48 +14,48 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] kleinMS_OFT
+attribute [local instance] kleinMS
 
-def kleinGlide_OFT (P : KleinPeriods_OFT) : KleinGroup_OFT P := ⟨0, 0, 1⟩
+def kleinGlide (P : KleinPeriods) : KleinGroup P := ⟨0, 0, 1⟩
 
-theorem kleinGlide_smul_OFT (P : KleinPeriods_OFT) (x y t : ℝ) :
-    kleinGlide_OFT P • (WithLp.toLp 2 ![x, y, t] : E3) =
+theorem kleinGlide_smul (P : KleinPeriods) (x y t : ℝ) :
+    kleinGlide P • (WithLp.toLp 2 ![x, y, t] : E3) =
       (WithLp.toLp 2 ![x, -y, t + P.L / 2] : E3) := by
-  have hs : (kSign_OFT 1 : ℝ) = -1 := by simp [kSign_OFT]
+  have hs : (kSign 1 : ℝ) = -1 := by simp [kSign]
   ext i
-  fin_cases i <;> simp [kleinSmul_def_OFT, kleinLin_apply_OFT, kleinVec_OFT, kleinGlide_OFT, hs]
+  fin_cases i <;> simp [kleinSmul_def, kleinLin_apply, kleinVec, kleinGlide, hs]
 
-theorem kleinPi_glide_OFT (P : KleinPeriods_OFT) (x y t : ℝ) :
-    kleinPi_OFT P (WithLp.toLp 2 ![x, y, t]) =
-      kleinPi_OFT P (WithLp.toLp 2 ![x, -y, t + P.L / 2]) :=
-  kleinPi_eq_iff_OFT.mpr ⟨kleinGlide_OFT P, (kleinGlide_smul_OFT P x y t).symm⟩
+theorem kleinPi_glide (P : KleinPeriods) (x y t : ℝ) :
+    kleinPi P (WithLp.toLp 2 ![x, y, t]) =
+      kleinPi P (WithLp.toLp 2 ![x, -y, t + P.L / 2]) :=
+  pi_eq_iff.mpr ⟨kleinGlide P, (kleinGlide_smul P x y t).symm⟩
 
-theorem kleinGlide_lifts_ne_OFT (P : KleinPeriods_OFT) (x y t : ℝ) :
+theorem kleinGlide_lifts_ne (P : KleinPeriods) (x y t : ℝ) :
     (WithLp.toLp 2 ![x, y, t] : E3) ≠ WithLp.toLp 2 ![x, -y, t + P.L / 2] := by
   intro h
   have h2 := congrArg (fun v : E3 => v 2) h
   simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at h2
   linarith [half_pos P.L_pos]
 
-theorem dist_kleinPi_le_OFT (P : KleinPeriods_OFT) (x y : E3) :
-    dist (kleinPi_OFT P x) (kleinPi_OFT P y) ≤ ‖x - y‖ := by
-  have h := edist_kleinPi_le_OFT P x y
-  rw [kleinMS_hmetric_OFT P] at h
+theorem dist_kleinPi_le (P : KleinPeriods) (x y : E3) :
+    dist (kleinPi P x) (kleinPi P y) ≤ ‖x - y‖ := by
+  have h := edist_kleinPi_le P x y
+  rw [kleinMS_hmetric P] at h
   exact (ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)).mp h
 
-theorem dist_kleinPi_le_smul_OFT (P : KleinPeriods_OFT) (x y : E3) (g : KleinGroup_OFT P) :
-    dist (kleinPi_OFT P x) (kleinPi_OFT P y) ≤ ‖x - g • y‖ := by
-  have hy : kleinPi_OFT P y = kleinPi_OFT P (g • y) := kleinPi_eq_iff_OFT.mpr ⟨g, rfl⟩
+theorem dist_kleinPi_le_smul (P : KleinPeriods) (x y : E3) (g : KleinGroup P) :
+    dist (kleinPi P x) (kleinPi P y) ≤ ‖x - g • y‖ := by
+  have hy : kleinPi P y = kleinPi P (g • y) := pi_eq_iff.mpr ⟨g, rfl⟩
   rw [hy]
-  exact dist_kleinPi_le_OFT P x (g • y)
+  exact dist_kleinPi_le P x (g • y)
 
-theorem le_dist_kleinPi_OFT (P : KleinPeriods_OFT) (x y : E3) (r : ℝ)
-    (h : ∀ g : KleinGroup_OFT P, r ≤ ‖x - g • y‖) :
-    r ≤ dist (kleinPi_OFT P x) (kleinPi_OFT P y) := by
-  have h' := le_edist_kleinPi_OFT P x y r h
-  rw [kleinMS_hmetric_OFT P] at h'
+theorem le_dist_kleinPi (P : KleinPeriods) (x y : E3) (r : ℝ)
+    (h : ∀ g : KleinGroup P, r ≤ ‖x - g • y‖) :
+    r ≤ dist (kleinPi P x) (kleinPi P y) := by
+  have h' := le_edist_kleinPi P x y r h
+  rw [kleinMS_hmetric P] at h'
   exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h'
 
-def kleinUnit_OFT : KleinPeriods_OFT := ⟨1, 1, 1, one_pos, one_pos, one_pos⟩
+def kleinUnit : KleinPeriods := ⟨1, 1, 1, one_pos, one_pos, one_pos⟩
 
 end DifferentialGeometry.Geometry.Collapse

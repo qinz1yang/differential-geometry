@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField

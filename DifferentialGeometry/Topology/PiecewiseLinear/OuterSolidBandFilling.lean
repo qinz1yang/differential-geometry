@@ -10,22 +10,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34_outer_solid_band_filling_of_region
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦')
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦')
     {X As Bs : Set M₂} {D F P₀ : Set (EuclideanSpace ℝ (Fin 3))}
     {v w u₀ : EuclideanSpace ℝ (Fin 3) → M₂}
     (hv : IsPLHomeomorphInto 3 v D) (hw : IsPLHomeomorphInto 3 w F)
@@ -45,7 +45,7 @@ theorem exists_section34_outer_solid_band_filling_of_region
     (hfirst₀ : As ∩ u₀ '' R₀.space = w '' F)
     (hsecond₀ : Bs ∩ u₀ '' R₀.space = v '' D)
     (hside₀ : u₀ '' R₀.space ⊆ X ∨ u₀ '' R₀.space ∩ X = w '' F) :
-    Section34SolidBandFilling (G (ends e).1 '' Cc (ends e).1) X As Bs
+    SolidBandFilling (G (ends e).1 '' Cc (ends e).1) X As Bs
       (interior (Sp e)) (v '' D) (w '' F) := by
   obtain ⟨P, u, S, f, hP, hu, hcell, hSfin, hSP, hSimage, hS, hf, hendsS⟩ :=
     exists_section34_outer_tube_cylindrical_model hprep hpack e

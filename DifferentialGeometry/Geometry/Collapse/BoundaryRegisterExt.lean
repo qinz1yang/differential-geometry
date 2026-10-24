@@ -11,9 +11,9 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [local instance] BoundaryStandingSequence_BSTD1.conn
+attribute [local instance] BoundaryStandingSequence.conn
 
-structure BoundaryChainThresholds_BSTD2 where
+structure BoundaryChainThresholds where
   ν : ℝ
   eg : Fin 3 → ℝ
   σ : ℝ
@@ -42,8 +42,8 @@ structure BoundaryChainThresholds_BSTD2 where
   θs_pos : ∀ β₂ Δ, 0 < θs β₂ Δ
   η₀₂_pos : ∀ β₂ Δ, 0 < η₀₂ β₂ Δ
 
-structure BoundaryEarlyOverX_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
-    (χ : BoundaryChainThresholds_BSTD2) extends BoundaryEarlyOver_BSTD1 Θ where
+structure BoundaryEarlyOverX (Θ : BoundaryProducerThresholds)
+    (χ : BoundaryChainThresholds) extends BoundaryEarlyOver Θ where
   γ_le_γ₀ : γ ≤ χ.γ₀
   γc_le_γ₀ : γc ≤ χ.γ₀
   βc_le_ηc : βc ≤ χ.ηc
@@ -59,8 +59,8 @@ structure BoundaryEarlyOverX_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
   Λ_lt_eg₀ : 1000 * tcpGraphConst * Δ * Λ < χ.eg 0
   Λ_lt_eg₁ : 1000 * egpGraphConst * Δ * Λ < χ.eg 1
   Λ_lt_eg₂ : 1000 * sgpGraphBound * Δ * Λ < χ.eg 2
-  b_le_η : b ≤ bcf02Eta_BCF2K Δ
-  three_b_le_σ : 3 * b ≤ bcf02Sigma_BCF2K Δ
+  b_le_η : b ≤ bcf02Eta Δ
+  three_b_le_σ : 3 * b ≤ bcf02Sigma Δ
   b_le_η₁ : b ≤ χ.η₁ β₂ Δ
   b_le_η₀₁ : b ≤ χ.η₀₁ β₂ Δ
   σs_le_θt : σs ≤ χ.θt ^ 2 / 1000
@@ -84,15 +84,10 @@ structure BoundaryEarlyOverX_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
   ϑmin_lt : min (ϑ 0) (min (ϑ 1) (ϑ 2)) < 1 / 100
   ϑmin_le : min (ϑ 0) (min (ϑ 1) (ϑ 2)) ≤ χ.ϑ₀
 
-abbrev BoundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
-    (χ : BoundaryChainThresholds_BSTD2) : Type :=
-  BoundaryEarlyOverX_BSTD2 (bdryThresholds_BSTD1 K hK A hA) χ
+namespace BoundaryEarlyOverX
 
-namespace BoundaryEarlyOverX_BSTD2
-
-variable {Θ : BoundaryProducerThresholds_BSTD1} {χ : BoundaryChainThresholds_BSTD2}
-  (E : BoundaryEarlyOverX_BSTD2 Θ χ)
+variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+  (E : BoundaryEarlyOverX Θ χ)
 
 theorem Δ_gt_BSTD2 : 100000000 < E.Δ := by
   have h : 100000000 < 100 / E.β₂ := by
@@ -100,50 +95,50 @@ theorem Δ_gt_BSTD2 : 100000000 < E.Δ := by
     linarith [E.β₂_lt6]
   linarith [E.Δ_gt]
 
-theorem theta_BSTD2 : E.ϑmin < 1 / 100 ∧ E.ϑmin ≤ χ.ϑ₀ :=
+theorem theta : E.ϑmin < 1 / 100 ∧ E.ϑmin ≤ χ.ϑ₀ :=
   ⟨E.ϑmin_lt, E.ϑmin_le⟩
 
-theorem stage_graph_BSTD2 :
+theorem stage_graph :
     1000 * tcpGraphConst * E.Δ * E.Λ < χ.eg 0 ∧ 1000 * egpGraphConst * E.Δ * E.Λ < χ.eg 1 ∧
       1000 * sgpGraphBound * E.Δ * E.Λ < χ.eg 2 :=
   ⟨E.Λ_lt_eg₀, E.Λ_lt_eg₁, E.Λ_lt_eg₂⟩
 
-end BoundaryEarlyOverX_BSTD2
+end BoundaryEarlyOverX
 
-structure BoundaryRegisterOverX_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
-    {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyOverX_BSTD2 Θ χ) (V : ℝ) extends
-    BoundaryRegisterOver_BSTD1 E.toBoundaryEarlyOver_BSTD1 V where
+structure BoundaryRegisterOverX {Θ : BoundaryProducerThresholds}
+    {χ : BoundaryChainThresholds} (E : BoundaryEarlyOverX Θ χ) (V : ℝ) extends
+    BoundaryRegisterOver E.toBoundaryEarlyOver V where
   T_le_V : E.T ≤ V
-  Lmax_ge_bcf : (bcf02Sigma_BCF2K E.Δ)⁻¹ ≤ Lmax
+  Lmax_ge_bcf : (bcf02Sigma E.Δ)⁻¹ ≤ Lmax
   Lmax_ge_σ : χ.σ⁻¹ ≤ Lmax
   Lmax_ge_Lc₁ : χ.Lc₁ E.β₂ E.Δ ≤ Lmax
   Lmax_ge_Lc₂ : χ.Lc₂ E.β₂ E.Δ ≤ Lmax
   Lmax_ge_buf : 4 * (10 + 2 * (2000000 * E.Δ) + E.Δ / 3) ≤ Lmax
 
-def BoundaryMemberOutputX_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
-    {χ : BoundaryChainThresholds_BSTD2} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX_BSTD2 Θ χ}
-    {V : ℝ} (S : BoundaryStandingSequence_BSTD1 K A Θ.δStar) (n : ℕ)
-    (R : BoundaryRegisterOverX_BSTD2 E V) : Prop :=
-  BoundaryMemberOutput_BSTD1 S n R.toBoundaryRegisterOver_BSTD1 ∧
+def BoundaryMemberOutputX {Θ : BoundaryProducerThresholds}
+    {χ : BoundaryChainThresholds} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX Θ χ}
+    {V : ℝ} (S : BoundaryStandingSequence K A Θ.δStar) (n : ℕ)
+    (R : BoundaryRegisterOverX E V) : Prop :=
+  BoundaryMemberOutput S n R.toBoundaryRegisterOver ∧
     1140 * E.Δ ≤ 35 * ((n + 1 : ℕ) : ℝ)
 
 section Values
 
-variable {Θ : BoundaryProducerThresholds_BSTD1} {χ : BoundaryChainThresholds_BSTD2}
-  (E : BoundaryEarlyOverX_BSTD2 Θ χ)
+variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+  (E : BoundaryEarlyOverX Θ χ)
 
-def bdryLmaxX_BSTD2 : ℝ :=
-  max (max (bcf02Sigma_BCF2K E.Δ)⁻¹ χ.σ⁻¹)
+def bdryLmaxX : ℝ :=
+  max (max (bcf02Sigma E.Δ)⁻¹ χ.σ⁻¹)
     (max (max (χ.Lc₁ E.β₂ E.Δ) (χ.Lc₂ E.β₂ E.Δ)) (4 * (10 + 2 * (2000000 * E.Δ) + E.Δ / 3)))
 
-def BoundaryLateRequests_BSTD1.withX_BSTD2 (Rq : BoundaryLateRequests_BSTD1) :
-    BoundaryLateRequests_BSTD1 :=
-  { Rq with Lmax := fun V δ => max (Rq.Lmax V δ) (bdryLmaxX_BSTD2 E) }
+def BoundaryLateRequests.withX (Rq : BoundaryLateRequests) :
+    BoundaryLateRequests :=
+  { Rq with Lmax := fun V δ => max (Rq.Lmax V δ) (bdryLmaxX E) }
 
-def BoundaryRegisterOverX_BSTD2.ofRegister_BSTD2 {V : ℝ}
-    (R : BoundaryRegisterOver_BSTD1 E.toBoundaryEarlyOver_BSTD1 V) (hTV : E.T ≤ V)
-    (h : bdryLmaxX_BSTD2 E ≤ R.Lmax) : BoundaryRegisterOverX_BSTD2 E V where
-  toBoundaryRegisterOver_BSTD1 := R
+def BoundaryRegisterOverX.ofRegister {V : ℝ}
+    (R : BoundaryRegisterOver E.toBoundaryEarlyOver V) (hTV : E.T ≤ V)
+    (h : bdryLmaxX E ≤ R.Lmax) : BoundaryRegisterOverX E V where
+  toBoundaryRegisterOver := R
   T_le_V := hTV
   Lmax_ge_bcf := ((le_max_left _ _).trans (le_max_left _ _)).trans h
   Lmax_ge_σ := ((le_max_right _ _).trans (le_max_left _ _)).trans h
@@ -153,55 +148,20 @@ def BoundaryRegisterOverX_BSTD2.ofRegister_BSTD2 {V : ℝ}
 
 end Values
 
-theorem exists_boundarySequenceAssignmentX_req_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
-    {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyChoicesX_BSTD2 K hK A hA χ)
-    (S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar)
-    (Rq : BoundaryLateRequests_BSTD1) :
-    ∃ V : ℝ, E.T ≤ V ∧ ∃ R : BoundaryRegisterOverX_BSTD2 E V,
-      Rq.Lmax V R.δlocal ≤ R.Lmax ∧ R.βd ≤ Rq.βd V R.δlocal R.Lmax ∧
-      R.εN = Rq.εN V R.δlocal R.Lmax ∧ Rq.H V R.δlocal R.Lmax R.βd R.εN ≤ R.Hd ∧
-      R.rd ≤ Rq.rd V R.δlocal R.Lmax R.βd R.εN R.Hd ∧
-      ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → Nonempty (BoundaryMemberOutputX_BSTD2 S n R) := by
-  obtain ⟨V, hTV, R, h1, h2, h3, h4, h5, n₀, hR⟩ :=
-    exists_boundarySequenceAssignment_req_BSTD1 E.toBoundaryEarlyOver_BSTD1 S
-      (BoundaryLateRequests_BSTD1.withX_BSTD2 E Rq)
-  have hL : bdryLmaxX_BSTD2 E ≤ R.Lmax := (le_max_right _ _).trans h1
-  refine ⟨V, hTV, BoundaryRegisterOverX_BSTD2.ofRegister_BSTD2 E R hTV hL,
-    (le_max_left _ _).trans h1, h2, h3, h4, h5, max n₀ ⌈1140 * E.Δ / 35⌉₊, fun n hn => ?_⟩
-  obtain ⟨hR'⟩ := hR n ((le_max_left _ _).trans hn)
-  refine ⟨hR', ?_⟩
-  have h1' : 1140 * E.Δ / 35 ≤ (n : ℝ) :=
-    (Nat.le_ceil _).trans (by exact_mod_cast (le_max_right _ _).trans hn)
-  have h2' : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
-    push_cast
-    linarith
-  linarith
+namespace BoundaryRegisterOverX
 
-theorem exists_boundarySequenceAssignmentX_BSTD2 {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
-    {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyChoicesX_BSTD2 K hK A hA χ)
-    (S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar) :
-    ∃ V : ℝ, ∃ R : BoundaryRegisterOverX_BSTD2 E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
-      Nonempty (BoundaryMemberOutputX_BSTD2 S n R) := by
-  obtain ⟨V, -, R, -, -, -, -, -, hR⟩ :=
-    exists_boundarySequenceAssignmentX_req_BSTD2 E S BoundaryLateRequests_BSTD1.trivial
-  exact ⟨V, R, hR⟩
+variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+  {E : BoundaryEarlyOverX Θ χ} {V : ℝ} (R : BoundaryRegisterOverX E V)
 
-namespace BoundaryRegisterOverX_BSTD2
-
-variable {Θ : BoundaryProducerThresholds_BSTD1} {χ : BoundaryChainThresholds_BSTD2}
-  {E : BoundaryEarlyOverX_BSTD2 Θ χ} {V : ℝ} (R : BoundaryRegisterOverX_BSTD2 E V)
-
-theorem bcf02_premises_BSTD2 {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
+theorem premises {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
     2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ E.σc ≤ 1 / 1000 ∧
       1140 * E.Δ ≤ 35 * (m : ℝ) ∧ 1000 * E.Δ ≤ E.T ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
       E.b < 1 / 1000000 ∧ E.s < 1 / 1000000 ∧ E.β 2 < 1 / 1000000 ∧
-      (bcf02Sigma_BCF2K E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta_BCF2K E.Δ ∧
-      3 * E.b ≤ bcf02Sigma_BCF2K E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
+      (bcf02Sigma E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta E.Δ ∧
+      3 * E.b ≤ bcf02Sigma E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
       1000000 * E.Δ * E.Λ < 1 / 100000 ∧ E.μ * E.Δ < 1 / 10000 := by
   obtain ⟨hΔ, hΛ, hμ, hτ, hσs, hσs1, hb, hbH, hs, hLΛ⟩ :=
-    bcf02_register_given_BCF2K E.toBoundaryEarlyOver_BSTD1
+    register_given E.toBoundaryEarlyOver
   have hT : 1000 * E.Δ ≤ E.T := by
     have := E.T_ge_Δ
     linarith
@@ -211,16 +171,16 @@ theorem bcf02_premises_BSTD2 {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
   exact E.β₂_lt6
 
 include R in
-theorem register_block_BSTD2 :
+theorem register_block :
     0 ≤ E.Λ ∧ 0 < E.Δ ∧ E.μ ≤ 1 / 100 ∧ E.τ ≤ 1 / 100 ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧
       0 < E.β 1 ∧ 0 < E.b ∧ E.e ≤ 1 / 10 ∧ 1 ≤ E.Δ ∧ 1000000 * E.Δ * E.Λ < 1 / 100000 := by
   obtain ⟨hΔ, hΛ, -, hτ, -, -, -, -, -, hLΛ⟩ :=
-    bcf02_register_given_BCF2K E.toBoundaryEarlyOver_BSTD1
+    register_given E.toBoundaryEarlyOver
   have hV : 0 ≤ V := E.T_pos.le.trans R.T_le_V
   exact ⟨hΛ, by linarith, by linarith [E.μ_le], by linarith, by linarith [E.Λ_c3], hV,
     E.β₁_pos, E.b_pos, by linarith [E.e_lt], by linarith, hLΛ⟩
 
-theorem chi_block_BSTD2 :
+theorem chi_block :
     0 ≤ E.Λ ∧ E.μ ≤ 1 / 100 ∧ E.τ ≤ 1 / 100 ∧ 1000000 * E.Δ * E.Λ < 1 / 100000 ∧
     4 * (10 + 2 * (2000000 * E.Δ) + E.Δ / 3) ≤ R.Lmax ∧ E.e < 1 / 40 ∧
     1600 * (1000000 * E.Δ) ≤ E.T ∧
@@ -246,7 +206,7 @@ theorem chi_block_BSTD2 :
     E.ζ < 1 / (100 * (1000000 * E.Δ)) ∧ E.εr < χ.θs E.β₂ E.Δ / (100 * (1000000 * E.Δ)) ∧
     0 ≤ E.εr := by
   obtain ⟨hΔ2, hΛ, -, hτ, -, -, -, -, hs, hLΛ⟩ :=
-    bcf02_register_given_BCF2K E.toBoundaryEarlyOver_BSTD1
+    register_given E.toBoundaryEarlyOver
   have hΔ := E.Δ_gt_BSTD2
   have hεr := E.εr_pos
   have hεrcap := E.εr_lt_cap
@@ -269,16 +229,16 @@ theorem chi_block_BSTD2 :
     E.ζ_le_Δ, hεrcap.trans_le E.cap_le_eg, E.β_two, E.β₁_le_η₀₂, R.Lmax_ge_Lc₂, E.σs_lt_θs,
     E.vs_lt_θs, E.ζ_lt_θs, hζΔ, hεrcap.trans_le E.cap_le_θs, hεr.le⟩
 
-end BoundaryRegisterOverX_BSTD2
+end BoundaryRegisterOverX
 
-def BoundaryRegisterPremisesX_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
-    {χ : BoundaryChainThresholds_BSTD2} (E : BoundaryEarlyOverX_BSTD2 Θ χ) {V : ℝ}
-    (R : BoundaryRegisterOverX_BSTD2 E V) (m : ℕ) : Prop :=
+def BoundaryRegisterPremisesX {Θ : BoundaryProducerThresholds}
+    {χ : BoundaryChainThresholds} (E : BoundaryEarlyOverX Θ χ) {V : ℝ}
+    (R : BoundaryRegisterOverX E V) (m : ℕ) : Prop :=
   (2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ E.σc ≤ 1 / 1000 ∧
     1140 * E.Δ ≤ 35 * (m : ℝ) ∧ 1000 * E.Δ ≤ E.T ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
     E.b < 1 / 1000000 ∧ E.s < 1 / 1000000 ∧ E.β 2 < 1 / 1000000 ∧
-    (bcf02Sigma_BCF2K E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta_BCF2K E.Δ ∧
-    3 * E.b ≤ bcf02Sigma_BCF2K E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
+    (bcf02Sigma E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta E.Δ ∧
+    3 * E.b ≤ bcf02Sigma E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
     1000000 * E.Δ * E.Λ < 1 / 100000 ∧ E.μ * E.Δ < 1 / 10000) ∧
   (0 ≤ E.Λ ∧ 0 < E.Δ ∧ E.μ ≤ 1 / 100 ∧ E.τ ≤ 1 / 100 ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧
     0 < E.β 1 ∧ 0 < E.b ∧ E.e ≤ 1 / 10 ∧ 1 ≤ E.Δ ∧ 1000000 * E.Δ * E.Λ < 1 / 100000) ∧
@@ -310,21 +270,21 @@ def BoundaryRegisterPremisesX_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
     0 ≤ E.εr) ∧
   (E.ϑmin < 1 / 100 ∧ E.ϑmin ≤ χ.ϑ₀)
 
-theorem BoundaryRegisterOverX_BSTD2.premises_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
-    {χ : BoundaryChainThresholds_BSTD2} {E : BoundaryEarlyOverX_BSTD2 Θ χ} {V : ℝ}
-    (R : BoundaryRegisterOverX_BSTD2 E V) {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
-    BoundaryRegisterPremisesX_BSTD2 E R m :=
-  ⟨R.bcf02_premises_BSTD2 hm, R.register_block_BSTD2, E.stage_graph_BSTD2, R.chi_block_BSTD2,
-    E.theta_BSTD2⟩
+theorem BoundaryRegisterOverX.premises_BSTD2 {Θ : BoundaryProducerThresholds}
+    {χ : BoundaryChainThresholds} {E : BoundaryEarlyOverX Θ χ} {V : ℝ}
+    (R : BoundaryRegisterOverX E V) {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
+    BoundaryRegisterPremisesX E R m :=
+  ⟨R.premises hm, R.register_block, E.stage_graph, R.chi_block,
+    E.theta⟩
 
-theorem BoundaryMemberOutputX_BSTD2.premises_BSTD2 {Θ : BoundaryProducerThresholds_BSTD1}
-    {χ : BoundaryChainThresholds_BSTD2} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX_BSTD2 Θ χ}
-    {V : ℝ} {S : BoundaryStandingSequence_BSTD1 K A Θ.δStar} {n : ℕ}
-    {R : BoundaryRegisterOverX_BSTD2 E V} (h : BoundaryMemberOutputX_BSTD2 S n R) :
-    BoundaryRegisterPremisesX_BSTD2 E R (n + 1) :=
+theorem BoundaryMemberOutputX.premises {Θ : BoundaryProducerThresholds}
+    {χ : BoundaryChainThresholds} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX Θ χ}
+    {V : ℝ} {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ}
+    {R : BoundaryRegisterOverX E V} (h : BoundaryMemberOutputX S n R) :
+    BoundaryRegisterPremisesX E R (n + 1) :=
   R.premises_BSTD2 h.2
 
-def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsSTG where
+def chiRequests (χ : BoundaryChainThresholds) : C14StagedRequestsSTG where
   γ _ := χ.γ₀
   γc _ := χ.γ₀
   βc _ := χ.ηc
@@ -341,8 +301,8 @@ def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsST
   Λ p := min (χ.eg 0 / (2000 * tcpGraphConst * p.Δ))
     (min (χ.eg 1 / (2000 * egpGraphConst * p.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * p.Δ)))
   w _ := 1
-  b p := min (bcf02Eta_BCF2K p.Δ)
-    (min (bcf02Sigma_BCF2K p.Δ / 3) (min (χ.η₁ p.β₂ p.Δ) (χ.η₀₁ p.β₂ p.Δ)))
+  b p := min (bcf02Eta p.Δ)
+    (min (bcf02Sigma p.Δ / 3) (min (χ.η₁ p.β₂ p.Δ) (χ.η₀₁ p.β₂ p.Δ)))
   σs p := min (χ.θt ^ 2 / 1000)
     (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs p.β₂ p.Δ ^ 2 / (2 * 10 ^ 6)))
   vs p := min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) / 200) (χ.θs p.β₂ p.Δ / 200))
@@ -361,14 +321,14 @@ def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsST
   σc_pos _ := by
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     exact lt_min (by norm_num) (lt_min (by positivity) (by positivity))
   ε_pos _ := one_pos
   μ_pos p := by
     have := p.Δ_gt6
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     have hΔ : 0 < p.Δ := by linarith
     exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
   τ_pos _ := one_pos
@@ -380,8 +340,8 @@ def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsST
     have := χ.eg_pos 0
     have := χ.eg_pos 1
     have := χ.eg_pos 2
-    have := egpGraphConst_pos_KC4
-    have := sgpGraphBound_pos_GAF8
+    have := edgeGraphBound_pos
+    have := slim_graph_bound_pos
     have := one_le_tcpGraphConst
     have hΔ : 0 < p.Δ := by linarith
     have hC : 0 < tcpGraphConst := by linarith
@@ -389,25 +349,25 @@ def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsST
   w_pos _ := one_pos
   b_pos p := by
     have h6 := p.Δ_gt6
-    obtain ⟨hσ, -, hη, -⟩ := bcf02_constants_spec_BCF2K (Δ := p.Δ) (by linarith)
+    obtain ⟨hσ, -, hη, -⟩ := constants_spec (Δ := p.Δ) (by linarith)
     exact lt_min hη (lt_min (by positivity) (lt_min (χ.η₁_pos _ _) (χ.η₀₁_pos _ _)))
   σs_pos p := by
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     have := χ.θs_pos p.β₂ p.Δ
     exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
   vs_pos p := by
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     have := χ.θs_pos p.β₂ p.Δ
     exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
   ζ_pos p := by
     have := p.Δ_gt6
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     have := χ.θs_pos p.β₂ p.Δ
     have hΔ : 0 < p.Δ := by linarith
     exact lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity)))
@@ -416,196 +376,10 @@ def chiRequests_BSTD2 (χ : BoundaryChainThresholds_BSTD2) : C14StagedRequestsST
     have := p.Δ_gt6
     have := χ.θt_pos
     have := χ.eg_pos 1
-    have := egpGraphConst_pos_KC4
+    have := edgeGraphBound_pos
     have := χ.θs_pos p.β₂ p.Δ
     have hΔ : 0 < p.Δ := by linarith
     exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
   e_pos _ := one_pos
-
-theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
-    (χ : BoundaryChainThresholds_BSTD2) :
-    Nonempty (BoundaryEarlyChoicesX_BSTD2 K hK A hA χ) := by
-  let t : C14Tol :=
-    { γT := 1
-      θs := 1 / 2
-      θe := 1 / 2
-      θ2 := 1 / 2
-      Cρ := 1
-      e₁ := 1
-      C₁ := 1
-      γT_pos := one_pos
-      γT_le := le_rfl
-      θs_pos := by norm_num
-      θs_lt := by norm_num
-      θe_pos := by norm_num
-      θe_lt := by norm_num
-      θ2_pos := by norm_num
-      θ2_lt := by norm_num
-      Cρ_pos := one_pos
-      e₁_pos := one_pos
-      C₁_pos := one_pos }
-  have hϑ : 0 < min (1 / 200 : ℝ) χ.ϑ₀ := lt_min (by norm_num) χ.ϑ₀_pos
-  obtain ⟨E, hEϑ, -, -, -, P, -, hM, -, hEP⟩ :=
-    exists_boundaryEarlyChoices_staged_BSTD1 K hK A hA t (fun _ => min (1 / 200 : ℝ) χ.ϑ₀)
-      (fun _ => hϑ) 0 le_rfl 1 le_rfl (tcp01SupportBound + 1) le_rfl (chiRequests_BSTD2 χ)
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γ) hEP
-  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.βc) hEP
-  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γc) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.μ) hEP
-  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Λ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β) hEP
-  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.ζ) hEP
-  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.cap) hEP
-  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.T) hEP
-  have hΔ := P.Δ_gt6
-  have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
-  have hC1 := egpGraphConst_pos_KC4
-  have hC2 := sgpGraphBound_pos_GAF8
-  have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
-  have he0 := χ.eg_pos 0
-  have he1 := χ.eg_pos 1
-  have he2 := χ.eg_pos 2
-  have hθs := χ.θs_pos P.β₂ P.Δ
-  have hθt := χ.θt_pos
-  have hγ : P.γ ≤ χ.γ₀ := hM.γ_le
-  have hγc : P.γc ≤ χ.γ₀ := hM.γc_le
-  have hβc : P.βc ≤ χ.ηc := hM.βc_le
-  have hβ₂ : P.β₂ ≤ min (χ.σ / 3) χ.η₂ := hM.β₂_le
-  have hσc : P.σc ≤ min (1 / 1000) (min (χ.θt ^ 2 / 1000)
-      ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8)) := hM.σc_le
-  have hμ : P.μ ≤ min (1 / (100000 * P.Δ))
-      (min (χ.θt / (100 * P.Δ)) (χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ))) := hM.μ_le
-  have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
-      (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
-    hM.Λ_le
-  have hb : P.b ≤ min (bcf02Eta_BCF2K P.Δ)
-      (min (bcf02Sigma_BCF2K P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
-  have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
-      (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
-    hM.σs_le
-  have hvs : P.vs ≤ min (χ.θt / 100)
-      (min (χ.eg 1 / (20 * egpGraphConst) / 200) (χ.θs P.β₂ P.Δ / 200)) := hM.vs_le
-  have hζ : P.ζ ≤ min (χ.θt ^ 2 / 1000) (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8)
-      (min (1 / (1000 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6)))) := hM.ζ_le
-  have hβ₁ : P.β 1 ≤ min (χ.η₁ P.β₂ P.Δ) (min (χ.η₀₁ P.β₂ P.Δ) (χ.η₀₂ P.β₂ P.Δ)) := hM.β₁_le
-  have hcap : P.cap ≤ min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) /
-      (100 * (1000000 * P.Δ))) (χ.θs P.β₂ P.Δ / (100 * (1000000 * P.Δ)))) := hM.cap_le
-  have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
-    have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
-    have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by field_simp
-    simpa only [e] using h
-  have hμΔ2 : P.μ * P.Δ ≤ χ.θt / 100 := by
-    have h := mul_le_mul_of_nonneg_right
-      (hμ.trans ((min_le_right _ _).trans (min_le_left _ _))) hΔ0.le
-    have e : χ.θt / (100 * P.Δ) * P.Δ = χ.θt / 100 := by field_simp
-    simpa only [e] using h
-  have hμΔ3 : P.μ * P.Δ ≤ χ.eg 1 / (20 * egpGraphConst) / 200 := by
-    have h := mul_le_mul_of_nonneg_right
-      (hμ.trans ((min_le_right _ _).trans (min_le_right _ _))) hΔ0.le
-    have e : χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ) * P.Δ =
-        χ.eg 1 / (20 * egpGraphConst) / 200 := by field_simp
-    simpa only [e] using h
-  have hgraph : ∀ (C e x : ℝ), 0 < C → 0 < e → x ≤ e / (2000 * C * P.Δ) →
-      1000 * C * P.Δ * x < e := by
-    intro C e x hC he hx
-    have h := mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ 1000 * C * P.Δ)
-    have e' : 1000 * C * P.Δ * (e / (2000 * C * P.Δ)) = e / 2 := by field_simp; ring
-    linarith only [h, e', he]
-  have hζΔ : P.ζ ≤ 1 / (1000 * (1000000 * P.Δ)) :=
-    hζ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hϑmin : min (min (1 / 200 : ℝ) χ.ϑ₀) (min (min (1 / 200 : ℝ) χ.ϑ₀)
-      (min (1 / 200 : ℝ) χ.ϑ₀)) = min (1 / 200 : ℝ) χ.ϑ₀ := by simp
-  have hϑ0 : E.ϑ 0 = min (1 / 200 : ℝ) χ.ϑ₀ := by rw [hEϑ]
-  have hϑ1 : E.ϑ 1 = min (1 / 200 : ℝ) χ.ϑ₀ := by rw [hEϑ]
-  have hϑ2 : E.ϑ 2 = min (1 / 200 : ℝ) χ.ϑ₀ := by rw [hEϑ]
-  refine ⟨{ toBoundaryEarlyOver_BSTD1 := E
-            γ_le_γ₀ := by rw [eγ]; exact hγ
-            γc_le_γ₀ := by rw [eγc]; exact hγc
-            βc_le_ηc := by rw [eβc]; exact hβc
-            β₂_lt6 := by rw [eβ₂]; linarith only [P.β₂_le7]
-            three_β₂_le_σ := by rw [eβ₂]; linarith only [hβ₂.trans (min_le_left _ _)]
-            β₂_le_η₂ := by rw [eβ₂]; exact hβ₂.trans (min_le_right _ _)
-            σc_le_milli := by rw [eσc]; exact hσc.trans (min_le_left _ _)
-            σc_le_θt := by rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_left _ _))
-            σc_le_eg := by
-              rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_right _ _))
-            μΔ_lt := by rw [eμ, eΔ]; exact hμΔ1.trans_lt (by norm_num)
-            μΔ_le_θt := by rw [eμ, eΔ]; exact hμΔ2
-            μΔ_lt_eg := by
-              rw [eμ, eΔ]
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
-              linarith only [hμΔ3, this]
-            Λ_lt_eg₀ := by
-              rw [eΔ, eΛ]; exact hgraph _ _ _ hC0 he0 (hΛ.trans (min_le_left _ _))
-            Λ_lt_eg₁ := by
-              rw [eΔ, eΛ]
-              exact hgraph _ _ _ hC1 he1 (hΛ.trans ((min_le_right _ _).trans (min_le_left _ _)))
-            Λ_lt_eg₂ := by
-              rw [eΔ, eΛ]
-              exact hgraph _ _ _ hC2 he2 (hΛ.trans ((min_le_right _ _).trans (min_le_right _ _)))
-            b_le_η := by rw [eb, eΔ]; exact hb.trans (min_le_left _ _)
-            three_b_le_σ := by
-              rw [eb, eΔ]; linarith only [hb.trans ((min_le_right _ _).trans (min_le_left _ _))]
-            b_le_η₁ := by
-              rw [eb, eβ₂, eΔ]
-              exact hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-            b_le_η₀₁ := by
-              rw [eb, eβ₂, eΔ]
-              exact hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-                (min_le_right _ _)))
-            σs_le_θt := by rw [eσs]; exact hσs.trans (min_le_left _ _)
-            σs_le_eg := by rw [eσs]; exact hσs.trans ((min_le_right _ _).trans (min_le_left _ _))
-            σs_lt_θs := by
-              rw [eσs, eβ₂, eΔ]
-              have h := hσs.trans ((min_le_right _ _).trans (min_le_right _ _))
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 := by positivity
-              have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
-              linarith only [h, e, this]
-            vs_le_θt := by rw [evs]; exact hvs.trans (min_le_left _ _)
-            vs_lt_eg := by
-              rw [evs]
-              have h := hvs.trans ((min_le_right _ _).trans (min_le_left _ _))
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
-              linarith only [h, this]
-            vs_lt_θs := by
-              rw [evs, eβ₂, eΔ]
-              have h := hvs.trans ((min_le_right _ _).trans (min_le_right _ _))
-              linarith only [h, hθs]
-            three_ν_le_β₃ := by rw [eβ, P.β_three]; exact χ.three_ν_le
-            β₁_le_η₁ := by rw [eβ, eβ₂, eΔ]; exact hβ₁.trans (min_le_left _ _)
-            β₁_le_η₀₁ := by
-              rw [eβ, eβ₂, eΔ]; exact hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))
-            β₁_le_η₀₂ := by
-              rw [eβ, eβ₂, eΔ]; exact hβ₁.trans ((min_le_right _ _).trans (min_le_right _ _))
-            ζ_le_θt := by rw [eζ]; exact hζ.trans (min_le_left _ _)
-            ζ_le_eg := by rw [eζ]; exact hζ.trans ((min_le_right _ _).trans (min_le_left _ _))
-            ζ_le_Δ := by rw [eζ, eΔ]; exact hζΔ
-            ζ_lt_θs := by
-              rw [eζ, eβ₂, eΔ]
-              have h := hζ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-                (min_le_right _ _)))
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
-              have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
-              linarith only [h, e, this]
-            cap_le_θt := by rw [ecap]; exact hcap.trans (min_le_left _ _)
-            cap_le_eg := by
-              rw [ecap, eΔ]; exact hcap.trans ((min_le_right _ _).trans (min_le_left _ _))
-            cap_le_θs := by
-              rw [ecap, eβ₂, eΔ]; exact hcap.trans ((min_le_right _ _).trans (min_le_right _ _))
-            T_ge_Δ := by rw [eT, eΔ]; exact P.T_Δ
-            ϑmin_lt := by
-              rw [hϑ0, hϑ1, hϑ2, hϑmin]
-              exact (min_le_left _ _).trans_lt (by norm_num)
-            ϑmin_le := by
-              rw [hϑ0, hϑ1, hϑ2, hϑmin]
-              exact min_le_right _ _ }⟩
 
 end DifferentialGeometry.Geometry.Collapse

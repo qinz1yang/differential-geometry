@@ -1,6 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarCoordinates
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 set_option autoImplicit false
 noncomputable section

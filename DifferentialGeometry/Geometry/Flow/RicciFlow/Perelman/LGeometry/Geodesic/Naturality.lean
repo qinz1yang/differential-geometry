@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullba
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Topology.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

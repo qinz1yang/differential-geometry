@@ -416,7 +416,7 @@ private theorem terminal_lift_edist_le
     ((H.event i).terminal.metric.restrictOpen U) (H.event i).outputMetric f hlocal
     (c := 1) (by norm_num) (fun y v => (hpres y v v).le.trans_eq (one_mul _).symm) y z
   change riemannianEDistOf (H.event i).outputMetric (f y) (f z) ≤ _
-  simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using hdist
+  simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hdist
 
 private theorem exists_nhds_terminal_edist_le_of_core_interior (x : G.transition.ChildCore c)
     (hx : (𝓡∂ 3).IsInteriorPoint x.1) :

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-theorem mfderiv_diffeo_bijective_R74 {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
+theorem mfderiv_diffeo_bijective {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
     [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}
     {N N' : Type*} [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N']
@@ -39,7 +40,7 @@ def PieceEmbedding.ofComp74 {W : CompactCarrier.{u}} {EN HN : Type*} [NormedAddC
     have hd : MDifferentiableAt (𝓡∂ 3) I j q := (hj q).mdifferentiableAt (by simp)
     have he : MDifferentiableAt I W.model e (j q) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp q he hd]
-    exact (mfderiv_diffeo_bijective_R74 e (j q)).comp (hjb q)
+    exact (mfderiv_diffeo_bijective e (j q)).comp (hjb q)
   injective := e.injective.comp hji
 
 theorem PieceEmbedding.ofComp74_range {W : CompactCarrier.{u}} {EN HN : Type*}
@@ -51,7 +52,7 @@ theorem PieceEmbedding.ofComp74_range {W : CompactCarrier.{u}} {EN HN : Type*}
     (hjb : ∀ q, Bijective (mfderiv (𝓡∂ 3) I j q)) (hji : Injective j)
     (e : N ≃ₘ⟮I, W.model⟯ W.Carrier) :
     range (PieceEmbedding.ofComp74 Q j hj hjb hji e).map = e '' range j ∧
-      FC39P0.pieceBoundary (PieceEmbedding.ofComp74 Q j hj hjb hji e) =
+      Decomposition.pieceBoundary (PieceEmbedding.ofComp74 Q j hj hjb hji e) =
         e '' (j '' (𝓡∂ 3).boundary Q) :=
   ⟨range_comp e j, image_comp e j _⟩
 
@@ -63,7 +64,7 @@ theorem mapCarrier74_facts (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
   have hd : MDifferentiableAt (𝓡∂ 3) W₀.model P.map q := P.mdifferentiable_map q
   have he : MDifferentiableAt W₀.model W₁.model e (P.map q) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp q he hd]
-  exact (mfderiv_diffeo_bijective_R74 e (P.map q)).comp (P.mfderiv_bijective q)
+  exact (mfderiv_diffeo_bijective e (P.map q)).comp (P.mfderiv_bijective q)
 
 def PieceEmbedding.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (P : PieceEmbedding W₀) : PieceEmbedding W₁ :=
@@ -83,7 +84,7 @@ theorem PieceEmbedding.range_mapCarrier74 (P : PieceEmbedding W₀) :
   range_comp e P.map
 
 theorem PieceEmbedding.pieceBoundary_mapCarrier74 (P : PieceEmbedding W₀) :
-    FC39P0.pieceBoundary (P.mapCarrier74 e) = e '' FC39P0.pieceBoundary P :=
+    Decomposition.pieceBoundary (P.mapCarrier74 e) = e '' Decomposition.pieceBoundary P :=
   image_comp e P.map _
 
 end Primitive
@@ -96,17 +97,17 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N'] [ChartedSpace HN' N']
   (e : N ≃ₘ⟮I, I'⟯ N')
 
-theorem image_interior_R74 (A : Set N) : e '' interior A = interior (e '' A) :=
+theorem image_interior (A : Set N) : e '' interior A = interior (e '' A) :=
   e.toHomeomorph.image_interior A
 
-theorem image_frontier_R74 (A : Set N) : e '' frontier A = frontier (e '' A) :=
+theorem image_frontier (A : Set N) : e '' frontier A = frontier (e '' A) :=
   e.toHomeomorph.image_frontier A
 
-theorem image_closure_R74 (A : Set N) : e '' closure A = closure (e '' A) :=
+theorem image_closure (A : Set N) : e '' closure A = closure (e '' A) :=
   e.toHomeomorph.image_closure A
 
-theorem relInt_image_R74 (A S : Set N) :
-    FC39P0.relInt (e '' A) (e '' S) = e '' FC39P0.relInt A S := by
+theorem relInt_image (A S : Set N) :
+    Decomposition.relInt (e '' A) (e '' S) = e '' Decomposition.relInt A S := by
   ext y
   change y ∈ Subtype.val '' interior (Subtype.val ⁻¹' (e '' S) : Set (e '' A)) ↔
     y ∈ e '' (Subtype.val '' interior (Subtype.val ⁻¹' S : Set A))
@@ -125,7 +126,7 @@ theorem relInt_image_R74 (A S : Set N) :
     rw [e.injective hwz] at hw
     exact ⟨z, hOA ⟨hzO, hw⟩, rfl⟩
 
-theorem preimage_symm_R74 {Y : Type*} (f : N → Y) (T : Set Y) :
+theorem preimage_symm {Y : Type*} (f : N → Y) (T : Set Y) :
     (f ∘ e.symm) ⁻¹' T = e '' (f ⁻¹' T) := by
   ext y
   constructor
@@ -142,32 +143,25 @@ section Primitive2
 
 variable (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
 
-theorem image_interior_carrier_R74 :
+theorem image_interior_carrier :
     e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) :=
   e.image_interior (by simp)
 
-theorem contMDiff_comp_symm_R74 {f : W₀.Carrier → ℝ}
+theorem contMDiff_comp_symm {f : W₀.Carrier → ℝ}
     (hf : ContMDiff W₀.model 𝓘(ℝ, ℝ) ∞ f) : ContMDiff W₁.model 𝓘(ℝ, ℝ) ∞ (f ∘ e.symm) :=
   hf.comp e.symm.contMDiff
 
-theorem mfderiv_comp_symm_ne_zero_R74 {f : W₀.Carrier → ℝ}
+theorem mfderiv_comp_symm_ne_zero {f : W₀.Carrier → ℝ}
     (hf : ContMDiff W₀.model 𝓘(ℝ, ℝ) ∞ f) {y : W₁.Carrier}
     (hy : mfderiv W₀.model 𝓘(ℝ, ℝ) f (e.symm y) ≠ 0) :
-    mfderiv W₁.model 𝓘(ℝ, ℝ) (f ∘ e.symm) y ≠ 0 := by
-  have hd : MDifferentiableAt W₀.model 𝓘(ℝ, ℝ) f (e.symm y) := hf.mdifferentiableAt (by simp)
-  have he : MDifferentiableAt W₁.model W₀.model e.symm y := e.symm.mdifferentiable (by simp) _
-  rw [mfderiv_comp y hd he]
-  intro h0
-  apply hy
-  ext v
-  obtain ⟨u, rfl⟩ := (mfderiv_diffeo_bijective_R74 e.symm y).2 v
-  exact congrArg (fun L => L u) h0
+    mfderiv W₁.model 𝓘(ℝ, ℝ) (f ∘ e.symm) y ≠ 0 :=
+  _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e (hf.mdifferentiableAt (by simp)) hy
 
 end Primitive2
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -183,18 +177,18 @@ def ZeroDomains.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
   ratio i := Z.ratio i ∘ e.symm
   near i := ⟨e '' Z.near i, e.toHomeomorph.isOpenMap _ (Z.near i).isOpen⟩
   near_interior i := by
-    rw [← image_interior_carrier_R74 e]
+    rw [← image_interior_carrier e]
     exact image_mono (Z.near_interior i)
-  ratio_smooth i := contMDiff_comp_symm_R74 e (Z.ratio_smooth i)
+  ratio_smooth i := contMDiff_comp_symm e (Z.ratio_smooth i)
   ratio_regular i y hy :=
-    mfderiv_comp_symm_ne_zero_R74 e (Z.ratio_smooth i) (Z.ratio_regular i (e.symm y) hy)
+    mfderiv_comp_symm_ne_zero e (Z.ratio_smooth i) (Z.ratio_regular i (e.symm y) hy)
   zero_subset_near i y hy := ⟨e.symm y, Z.zero_subset_near i hy, e.apply_symm_apply y⟩
   boundary_eq i := by
     rw [PieceEmbedding.pieceBoundary_mapCarrier74, Z.boundary_eq i]
-    exact (preimage_symm_R74 e (Z.ratio i) {0}).symm
+    exact (preimage_symm e (Z.ratio i) {0}).symm
   range_eq i := by
     rw [PieceEmbedding.range_mapCarrier74, Z.range_eq i]
-    exact (preimage_symm_R74 e (Z.ratio i) (Iic 0)).symm
+    exact (preimage_symm e (Z.ratio i) (Iic 0)).symm
   model i := match Z.model i with
     | .inl m => .inl m.ofMap
     | .inr ⟨⟨piece, hbe, Q, metric, nonneg, ident⟩, hC⟩ => .inr
@@ -225,4 +219,4 @@ theorem ZeroDomains.mapCarrier74_union :
 
 end ZeroTransport
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

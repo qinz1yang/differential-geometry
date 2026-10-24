@@ -15,13 +15,13 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem compactExterior_of_ballBuffers
     (K : Geometry.SimplicialComplex ℝ E3) {V : Set E3} (hV : IsOpen V)
     {h : E3 → E3} (hh : ContinuousOn h V) (hinj : InjOn h V) (hKV : K.space ⊆ V)
-    (tgtV : Section34CompactVertexIndex K K → Set E3)
-    (B : Section34CompactSimplexIndex K 4 → Set E3)
+    (tgtV : CompactVertexIndex K K → Set E3)
+    (B : CompactSimplexIndex K 4 → Set E3)
     (hB : ∀ t, IsPLBall 3 (B t)) (hBV : ∀ t, B t ⊆ V)
     (htB : ∀ t, convexHull ℝ (t.1 : Set E3) ⊆ B t)
     (hBF : ∀ t, Disjoint (B t) (K.vertices \ (t.1 : Set E3)))
-    (hwB : ∀ t w, Section34Incident w.1 t.1 → tgtV w ⊆ h '' B t) :
-    Section34CompactExterior K K h tgtV (fun s => h '' convexHull ℝ (s.1 : Set E3)) := by
+    (hwB : ∀ t w, Incident w.1 t.1 → tgtV w ⊆ h '' B t) :
+    CompactExterior K K h tgtV (fun s => h '' convexHull ℝ (s.1 : Set E3)) := by
   intro t w hwt y hy
   have hobs : section34CompactTetraObstacle tgtV
       (fun s => h '' convexHull ℝ (s.1 : Set E3)) t ⊆ h '' B t := by
@@ -62,19 +62,19 @@ theorem exists_compactExteriorNeighborhoods
     ∃ W : E3 → Set E3, (∀ v, IsOpen (W v)) ∧
       (∀ v ∈ K.vertices, h '' (graphDualCell M L v).space ⊆ W v) ∧
       ∀ f : E3 → E3, (∀ v ∈ K.vertices, f '' (graphDualCell M L v).space ⊆ W v) →
-        Section34CompactExterior K K h
+        CompactExterior K K h
           (section34CompactVertexBallImage (compactDualCutCell M K hKM) f)
           (fun s => h '' convexHull ℝ (s.1 : Set E3)) := by
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
   let L := restrict K (section34CompactGraphSkeleton K)
-  let _ : Finite (Section34CompactSimplexIndex K 4) :=
+  let _ : Finite (CompactSimplexIndex K 4) :=
     finite_section34CompactSimplexIndex ((Set.toFinite M.faces).subset hKM) 4
   choose B hB hBM hAB hBF using
     fun t => exists_compactTetraExteriorBuffer M K hM hKM hKint t
-  have hBV (t : Section34CompactSimplexIndex K 4) : B t ⊆ V :=
+  have hBV (t : CompactSimplexIndex K 4) : B t ⊆ V :=
     (hBM t).trans (interior_subset.trans hMV)
-  let W (v : E3) := ⋂ (t : Section34CompactSimplexIndex K 4) (_ : v ∈ t.1),
+  let W (v : E3) := ⋂ (t : CompactSimplexIndex K 4) (_ : v ∈ t.1),
     interior (h '' B t)
   refine ⟨W, fun v => isOpen_iInter_of_finite fun t =>
     isOpen_iInter_of_finite fun _ => isOpen_interior, ?_, ?_⟩

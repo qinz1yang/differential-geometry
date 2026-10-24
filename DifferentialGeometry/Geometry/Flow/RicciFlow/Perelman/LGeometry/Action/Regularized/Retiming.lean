@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

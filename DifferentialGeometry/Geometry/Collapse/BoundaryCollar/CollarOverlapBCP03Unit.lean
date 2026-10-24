@@ -55,7 +55,7 @@ theorem torusIccUnitDiffeomorph_mem_iff_top {a b : ℝ} [Fact (a < b)]
     rw [h]
     ring
 
-theorem NearlyCuspidalBoundary.bcp03_product_unit [ConnectedSpace W.Carrier]
+theorem NearlyCuspidalBoundary.product_unit [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
     {i j : Fin B.count} (hij : i ≠ j)
     (hover : ((B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92} ∩
@@ -65,7 +65,7 @@ theorem NearlyCuspidalBoundary.bcp03_product_unit [ConnectedSpace W.Carrier]
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
         (∀ p, u (D p) = a + (b - a) * p.2.1) ∧ (∀ p, D p ∈ B.component i ↔ p.2.1 = 0) ∧
           ∀ p, D p ∈ B.component j ↔ p.2.1 = 1 := by
-  obtain ⟨u, a, b, hab, hu, hureg, D, hDu, hDi, hDj⟩ := B.bcp03_product hK hδ0 hδ hij hover
+  obtain ⟨u, a, b, hab, hu, hureg, D, hDu, hDi, hDj⟩ := B.product_of_overlapping_collars hK hδ0 hδ hij hover
   have hfact_BCP23b : Fact (a < b) := ⟨hab⟩
   refine ⟨u, a, b, hab, hu, hureg, torusIccUnitDiffeomorph D, fun p => ?_,
     fun _ => torusIccUnitDiffeomorph_mem_iff_bot D hDi,
@@ -73,7 +73,7 @@ theorem NearlyCuspidalBoundary.bcp03_product_unit [ConnectedSpace W.Carrier]
   rw [torusIccUnitDiffeomorph_apply, hDu, affineIntervalDiffeomorph_apply]
   ring
 
-theorem NearlyCuspidalBoundary.bcp03_unit [ConnectedSpace W.Carrier]
+theorem NearlyCuspidalBoundary.product_unit_or_separated_collars [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     (∃ (i j : Fin B.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,

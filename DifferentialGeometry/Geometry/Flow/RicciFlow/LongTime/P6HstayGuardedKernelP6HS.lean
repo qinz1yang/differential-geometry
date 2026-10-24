@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedCone3C11KX
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
+theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -49,7 +50,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
         ∀ v' ∈ Ioo (K.time i.castSucc) (K.time i.succ),
           v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
           q < (K.toHistory.event i).incoming.flow.scalar v' (B.point i.castSucc hf hij.le) →
-          GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' z →
+          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' z →
           |derivWithin (fun w' => (K.toHistory.event i).incoming.flow.scalar w'
               (B.point i.castSucc hf hij.le)) (Iic v') v'| ≤
             Ctime * (K.toHistory.event i).incoming.flow.scalar v'
@@ -57,13 +58,13 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         |derivWithin (fun w' => (K.toHistory.event j).incoming.flow.scalar w' x) (Iic v') v'| ≤
           Ctime * (K.toHistory.event j).incoming.flow.scalar v' x ^ 2) →
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         ∀ ξ : TangentSpace ThreeModel x,
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -87,13 +88,13 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
-  have hS : ShortSLTGuarded_C11KX.{u} (1 / 2) := shortSLT_guarded_C11KX (by norm_num)
+  have hS : ShortSLTGuarded.{u} (1 / 2) := shortSLT_guarded (by norm_num)
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, hmain⟩ :=
     hS hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, ?_⟩
   intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW
     hslabL hderL hgrad hnc hnot
-  have hncB := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ)
+  have hncB := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ)
     (a := v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w) (t := v) U hnc
     (K.prefixAt_time_last _)
   exact hmain (K.prefixAt j.castSucc) (K.prefixAt_time_last _) (K.toHistory.event j).incoming

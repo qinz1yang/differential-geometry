@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-theorem riemannianArea_precomp_subset_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem riemannianArea_precomp_subset (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ : ℂ → ℂ} {W s : Set ℂ} {C K L : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     (hW : IsOpen W) (hs : MeasurableSet s) (hsW : s ⊆ W) (hφ : LipschitzOnWith K φ W)
@@ -49,7 +49,7 @@ theorem riemannianArea_precomp_subset_AREA (g : SmoothRiemannianMetric 𝓘(ℝ,
     _ = riemannianArea g u (Φ '' s) := riemannianArea_precomp g hu hΦ hΨ hs hi'
     _ = riemannianArea g u (φ '' s) := by rw [(heΦ.mono hsW).image_eq]
 
-theorem integrableOn_density_comp_lipschitzOn_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem integrableOn_density_comp_lipschitzOn (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ : ℂ → ℂ} {U : Set ℂ} {C K : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     (hU : IsOpen U) (hφ : LipschitzOnWith K φ U) (hfin : volume U ≠ ⊤) :
@@ -72,13 +72,13 @@ theorem integrableOn_density_comp_lipschitzOn_AREA (g : SmoothRiemannianMetric �
   filter_upwards [hU.mem_nhds hz] with w hw
   exact congrArg u (heΦ hw)
 
-theorem volume_image_ne_top_of_lipschitzOn_AREA {α : ℂ → ℂ} {U : Set ℂ} {K : ℝ≥0}
+theorem volume_image_ne_top_of_lipschitzOn {α : ℂ → ℂ} {U : Set ℂ} {K : ℝ≥0}
     (hα : LipschitzOnWith K α U) (hUb : Bornology.IsBounded U) : volume (α '' U) ≠ ⊤ := by
   obtain ⟨Φ, hΦ, heΦ⟩ := hα.extend_finite_dimension
   rw [heΦ.image_eq]
   exact (hΦ.isBounded_image hUb).measure_lt_top.ne
 
-theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
+theorem area_precomp_of_local_bilipschitz_exhaustion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C K : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -89,9 +89,9 @@ theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
     riemannianArea g (u ∘ α) U = riemannianArea g u (α '' U) := by
   classical
   have hUfin : volume U ≠ ⊤ := hUb.measure_lt_top.ne
-  have himfin : volume (α '' U) ≠ ⊤ := volume_image_ne_top_of_lipschitzOn_AREA hα hUb
+  have himfin : volume (α '' U) ≠ ⊤ := volume_image_ne_top_of_lipschitzOn hα hUb
   have hiL : IntegrableOn (riemannianAreaDensity g (u ∘ α)) U :=
-    integrableOn_density_comp_lipschitzOn_AREA g hu hU hα hUfin
+    integrableOn_density_comp_lipschitzOn g hu hU hα hUfin
   have hiR : IntegrableOn (riemannianAreaDensity g u) (α '' U) := by
     have : IsFiniteMeasure (volume.restrict (α '' U)) := isFiniteMeasure_restrict.mpr himfin
     exact integrableOn_riemannianAreaDensity_of_lipschitz g hu _
@@ -127,7 +127,7 @@ theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
   have hsUn : ∀ n, s n ⊆ U := fun n => (hsP n).trans (hPU n)
   have hcell : ∀ n, riemannianArea g (u ∘ α) (s n) = riemannianArea g u (α '' s n) := by
     intro n
-    refine riemannianArea_precomp_subset_AREA g hu (hPopen n) (hsm n) (hsP n)
+    refine riemannianArea_precomp_subset g hu (hPopen n) (hsm n) (hsP n)
       (hα.mono (hPU n)) (L := Lf (c n)) ?_
     intro x hx y hy
     exact hLf (c n) (hcU n) x (interior_subset.trans inter_subset_left hx) y
@@ -150,7 +150,7 @@ theorem area_precomp_of_local_bilipschitz_exhaustion_AREA
       exact (integral_iUnion himm himd (by rw [himU]; exact hiR)).symm
     _ = riemannianArea g u (α '' U) := by rw [himU]
 
-theorem area_precomp_of_local_bilipschitz_null_AREA
+theorem area_precomp_of_local_bilipschitz_null
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C K : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
@@ -159,7 +159,7 @@ theorem area_precomp_of_local_bilipschitz_null_AREA
     (hloc : ∀ x ∈ U, ∃ W ∈ 𝓝 x, ∃ L : ℝ≥0, ∀ y ∈ W, ∀ z ∈ W,
       edist y z ≤ (L : ℝ≥0∞) * edist (α y) (α z)) :
     riemannianArea g (u ∘ α) S = riemannianArea g u (α '' S) := by
-  have hmain := area_precomp_of_local_bilipschitz_exhaustion_AREA g hu hU (hSb.subset hUS)
+  have hmain := area_precomp_of_local_bilipschitz_exhaustion g hu hU (hSb.subset hUS)
     (hα.mono hUS) hinj hloc
   have hSU : S =ᵐ[volume] U :=
     EventuallyLE.antisymm (ae_le_set.mpr hnull) (LE.le.eventuallySubset hUS)

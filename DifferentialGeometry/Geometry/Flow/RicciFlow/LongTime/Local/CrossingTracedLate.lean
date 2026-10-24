@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingTracedRegion
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem persistence_inputs_eventually_late_P6LL {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem persistence_inputs_eventually_late {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {δb : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
       GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -67,7 +68,7 @@ theorem persistence_inputs_eventually_late_P6LL {D qcan T₀ : ℕ → ℝ} {p :
       _ ≤ a₀ * (((n : ℝ) + 1) * qcan n) := mul_le_mul_of_nonneg_left hsq ha₀.le
       _ ≤ a₀ * ((records n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left hs ha₀.le
 
-theorem lateCWP_of_extendHorizon_P6LL (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
+theorem lateCWP_of_extendHorizon (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p) {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -93,7 +94,7 @@ theorem lateCWP_of_extendHorizon_P6LL (H : RetainedCoreHistory.{u}) {p : CutoffP
   obtain ⟨j, hj, hl, A, b, x, h1, h2, h3⟩ := h
   exact ⟨j, hj, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, x, h1, h2, h3⟩
 
-theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
+theorem exists_eventually_isTracedRegion_extendAt_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -172,7 +173,7 @@ theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) ŷ
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))
         (T / (G n).flow.scalar (t n) (y n)) (K₀ * (G n).flow.scalar (t n) (y n)) := by
-  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_late_P6LL.{u}
+  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_late.{u}
   have hφ0 := hphi.pos 0
   have hφ1 := hphi.pos 1
   have hTQ : 0 < 8 * T * Q := by positivity
@@ -190,7 +191,7 @@ theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB5⟩ := hB5 Dcap hDs
-  have hev := persistence_inputs_eventually_late_P6LL ha₀ hqcan hpar hscale
+  have hev := persistence_inputs_eventually_late ha₀ hqcan hpar hscale
   have hDev : ∀ᶠ n : ℕ in atTop, Dcap ≤ D n := by
     obtain ⟨N, hN⟩ := exists_nat_ge Dcap
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -247,7 +248,7 @@ theorem exists_eventually_isTracedRegion_extendAt_late_P6LL
       (by rw [hDcap]; linarith) with htr | hcw
   · rw [mul_assoc]
     exact htr
-  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon_P6LL (H n) (records n)
+  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon (H n) (records n)
       ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n) hlast hŷ hcw
     exact absurd ⟨j, hj, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j hj).static b).neck.scale_pos.le))⟩ (hnot n)

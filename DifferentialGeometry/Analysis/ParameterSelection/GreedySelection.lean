@@ -8,7 +8,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem greedy_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
+theorem greedy_select {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
     (Done : ∀ n : ℕ, (Fin n → Y) → Prop) (N : ℕ)
     (hbound : ∀ n (fam : Fin n → Y), good n fam → n ≤ N) (h0 : good 0 Fin.elim0)
     (hstep : ∀ n (fam : Fin n → Y), good n fam →
@@ -30,7 +30,7 @@ theorem greedy_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Pro
     · exact ⟨n, fam, hg, hD⟩
     · exact ih (n + 1) _ (by omega) hy
 
-theorem hpi05_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
+theorem greedy_select_card_le {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
     (Done : ∀ n : ℕ, (Fin n → Y) → Prop) {v V : ℝ} (hv0 : 0 < v) (hV0 : 0 ≤ V)
     (hvol : ∀ n (fam : Fin n → Y), good n fam →
       ∃ (X : Type u) (_ : MeasurableSpace X) (μ : Measure X) (A : Fin n → Set X),
@@ -43,11 +43,11 @@ theorem hpi05_select_O21 {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop
   have hcard : ∀ n (fam : Fin n → Y), good n fam → (n : ℝ) ≤ 2 * V / v := by
     intro n fam hg
     obtain ⟨X, _, μ, A, hA, hdisj, hv, hV⟩ := hvol n fam hg
-    have h := hg09_card_le_O15 μ (Finset.univ : Finset (Fin n)) A hv0 hV0
+    have h := card_le μ (Finset.univ : Finset (Fin n)) A hv0 hV0
       (fun i _ => hA i) (by rw [Finset.coe_univ]; exact Set.pairwise_univ.mpr hdisj)
       (fun i _ => hv i) hV
     simpa using h
-  obtain ⟨n, fam, hg, hD⟩ := greedy_select_O21 good Done ⌊2 * V / v⌋₊
+  obtain ⟨n, fam, hg, hD⟩ := greedy_select good Done ⌊2 * V / v⌋₊
     (fun n fam hg => Nat.le_floor (hcard n fam hg)) h0 hstep
   exact ⟨n, fam, hg, hD, hcard n fam hg⟩
 

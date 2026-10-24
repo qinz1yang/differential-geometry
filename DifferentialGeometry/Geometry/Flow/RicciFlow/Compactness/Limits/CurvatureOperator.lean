@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

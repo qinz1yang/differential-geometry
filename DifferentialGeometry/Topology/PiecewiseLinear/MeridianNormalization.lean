@@ -10,17 +10,17 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 open Classical in
-theorem Section34MeridianPosition.exists_strict_slide
+theorem MeridianPosition.exists_strict_slide
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     (hdim : Module.finrank ℝ F = 3) {J : Set F} {r : ℝ}
-    (hpos : Section34MeridianPosition D M f r J) (hr : r ∈ Ioo (1 / 4 : ℝ) (3 / 4))
+    (hpos : MeridianPosition D M f r J) (hr : r ∈ Ioo (1 / 4 : ℝ) (3 / 4))
     (hne : (J ∩ f '' (D.space ×ˢ {r})).Nonempty) :
     ∃ H : F → F, IsPLHomeomorphOn H M.space M.space ∧
-      Section34MeridianPosition D M f r (H '' J) ∧
+      MeridianPosition D M f r (H '' J) ∧
       (H '' J ∩ f '' (D.space ×ˢ {r})).ncard < (J ∩ f '' (D.space ×ˢ {r})).ncard := by
   classical
   have hr01 : r ∈ Icc (0 : ℝ) 1 := by constructor <;> linarith [hr.1, hr.2]
@@ -88,22 +88,22 @@ theorem Section34MeridianPosition.exists_strict_slide
       hHNmap hfix hNtrace.subset htrace hpos.axisCharts
 
 open Classical in
-theorem Section34MeridianPosition.exists_disjoint_image
+theorem MeridianPosition.exists_disjoint_image
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     (hdim : Module.finrank ℝ F = 3) {J : Set F} {r : ℝ}
-    (hpos : Section34MeridianPosition D M f r J) (hr : r ∈ Ioo (1 / 4 : ℝ) (3 / 4)) :
+    (hpos : MeridianPosition D M f r J) (hr : r ∈ Ioo (1 / 4 : ℝ) (3 / 4)) :
     ∃ H : F → F, IsPLHomeomorphOn H M.space M.space ∧
-      Section34MeridianPosition D M f r (H '' J) ∧
+      MeridianPosition D M f r (H '' J) ∧
       Disjoint (H '' J) (f '' (D.space ×ˢ {r})) := by
   classical
-  suffices ∀ n : ℕ, ∀ J : Set F, Section34MeridianPosition D M f r J →
+  suffices ∀ n : ℕ, ∀ J : Set F, MeridianPosition D M f r J →
       (J ∩ f '' (D.space ×ˢ {r})).ncard = n →
       ∃ H : F → F, IsPLHomeomorphOn H M.space M.space ∧
-        Section34MeridianPosition D M f r (H '' J) ∧
+        MeridianPosition D M f r (H '' J) ∧
         Disjoint (H '' J) (f '' (D.space ×ˢ {r})) by
     exact this _ J hpos rfl
   intro n

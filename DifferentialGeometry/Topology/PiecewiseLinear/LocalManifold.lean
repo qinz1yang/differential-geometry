@@ -198,7 +198,7 @@ theorem
     (hlower : IsPLBall k (SimplicialComplex.geometricLink
       (faceNeighborhood e ((barycentricSubdivision K).indep he)
         (e.filter fun v => ∃ σ ∈ L.faces, σ.centroid ℝ id = v)) {e.centroid ℝ id}).space) :
-    IsPLBall n (SimplicialComplex.geometricLink (derivedNeighborhood K L)
+    IsPLBall n (SimplicialComplex.geometricLink (PiecewiseLinear.derivedNeighborhood K L)
       {e.centroid ℝ id}).space := by
   have hK' := h.of_isSubdivision (barycentricSubdivision_isSubdivision K)
   have heL : (convexHull ℝ (e : Set E) ∩ L.space).Nonempty := by

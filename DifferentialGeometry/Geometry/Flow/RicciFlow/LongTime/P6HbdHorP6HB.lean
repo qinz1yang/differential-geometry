@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdStageP6HB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,13 +20,13 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {ηfine C1f C2f m η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
     (hm : m ≤ 1 / 20)
     (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -35,7 +36,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -56,7 +57,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -91,7 +92,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) < (Kh k).horizon) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -127,7 +128,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
     hsel hgood hwin hwin' hroom hradii hH
   have hloc : ∀ k, aSeed k < σ k → 0 < L k →
-      LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
+      LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
           ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
@@ -147,7 +148,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hlo : ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < σ k := fun k => by
     rw [(hH k).2]
     exact (hH k).1
-  have hdat := rerun_data_of_localized_P6HB (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hdat := rerun_data_of_localized (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     Tn aSeed haT pT seedTrace σ y R L hsT has hRpos hRr hL hgood hwin hwin' hroom
     (fun k => (Kh k).time (Fin.last (Kh k).eventCount)) hlo hloc
   choose φ hφ hφk t z R' hsT' has' hR'def hlt hbad hR'pos hR'r hgood' hwin2 hwin3 hroom' hradii'
@@ -161,7 +162,7 @@ theorem hbd_hor_of_leftShift_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k)) (fun k => seedTrace (φ k))
     t z R' hsT' has' (fun k => L (φ k) / 2) hR'def hR'pos (fun k => (hR'r k).le)
     ((hL.comp hφ.tendsto_atTop).atTop_div_const two_pos)
-    (fun k => not_good_of_not_fineMargin_P6HB hη₁ hηf hC1₁ hC2₁ hm hcw (hbad k))
+    (fun k => not_good_of_not_fineMargin hη₁ hηf hC1₁ hC2₁ hm hcw (hbad k))
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨(hlt k).1, (hlt k).2.trans_eq (hH (φ k)).2⟩)
 

@@ -9,7 +9,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate Real
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
-local instance finrankComplexFact_LFR54QUOT : Fact (finrank ℝ ℂ = 1 + 1) :=
+local instance finrankComplexFact : Fact (finrank ℝ ℂ = 1 + 1) :=
   ⟨by rw [Complex.finrank_real_complex]⟩
 
 def unitCircleOf (z : ℂ) : Circle :=

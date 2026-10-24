@@ -24,7 +24,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.coord_self_FDC1 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
+theorem EdgeFamily.coord_self (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) : F.coord j j = 0 := by
   have hc := F.chart_center j hj
   unfold EdgeFamily.coord
@@ -43,7 +43,7 @@ theorem EdgeFamily.coord_self_FDC1 (F : EdgeFamily X g hmetric ρ hρ β Δ σc 
   rw [hc'] at h0
   exact h0
 
-theorem edge_ball_bounds_FDC1
+theorem edge_ball_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) {x : X}
@@ -52,8 +52,8 @@ theorem edge_ball_bounds_FDC1
   have hrj := hρ j
   have hrx := hρ x
   have hD : 0 < Δ * ρ j := mul_pos hΔ hrj
-  have hlip := L.edge.coord_lipschitz_max_KC4 hj x j
-  rw [L.edge.coord_self_FDC1 hj, sub_zero] at hlip
+  have hlip := L.edge.coord_lipschitz_max hj x j
+  rw [L.edge.coord_self hj, sub_zero] at hlip
   have hmax : max (1 + σc) 0 ≤ 3 / 2 := max_le (by linarith) (by norm_num)
   have hcoord : |L.edge.coord j x| < 31 / 10 * Δ := by
     have h1 : max (1 + σc) 0 / ρ j * dist x j ≤ 3 / 2 / ρ j * dist x j :=
@@ -91,7 +91,7 @@ theorem edge_ball_bounds_FDC1
   exact L.edge.cutoff_eq_one_of_le hΔ hj hx100 (by linarith)
     (by unfold cgpHeight at hheight; linarith)
 
-theorem fdc03_nonslim_edge_ball_FDC1
+theorem nonslim_edge_ball
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {x : X} (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
@@ -102,9 +102,9 @@ theorem fdc03_nonslim_edge_ball_FDC1
     ∃ j ∈ L.edge.centres, dist x j < 2 * Δ * ρ j ∧ |L.edge.coord j x| < 31 / 10 * Δ ∧
       cgpHeight L x < 31 / 10 * Δ ∧ L.edge.cutoff j x = 1 := by
   obtain ⟨j, hj, hd⟩ := L.edge.covers_nonslim x hx hns
-  exact ⟨j, hj, hd, edge_ball_bounds_FDC1 L hΔ hσc hμ hΛ hΔΛ hj hd⟩
+  exact ⟨j, hj, hd, edge_ball_bounds L hΔ hσc hμ hΛ hΔΛ hj hd⟩
 
-theorem fdc03_edge_alternative_FDC1
+theorem edge_alternative
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hσc : σc ≤ 1 / 2) (hμ : μ ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (x : X) :
@@ -117,6 +117,6 @@ theorem fdc03_edge_alternative_FDC1
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr ⟨j, hj, hd, edge_ball_bounds_FDC1 L hΔ hσc hμ hΛ hΔΛ hj hd⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨j, hj, hd, edge_ball_bounds L hΔ hσc hμ hΛ hΔΛ hj hd⟩))
 
 end DifferentialGeometry.Geometry.Collapse

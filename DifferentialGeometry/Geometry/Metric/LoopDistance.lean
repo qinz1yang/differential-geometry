@@ -29,7 +29,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
 noncomputable section

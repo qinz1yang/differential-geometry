@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -19,12 +20,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem KleinerLottApprox.nonempty_of_le_EDP6 {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+theorem KleinerLottApprox.nonempty_of_le {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {q : Y} {δ δ' : ℝ} (f : KleinerLottApprox p q δ) (h3 : 3 * δ ≤ δ') (h1 : δ' < 1) :
     Nonempty (KleinerLottApprox p q δ') := by
   have hδ := f.error_pos
   have hinv : δ'⁻¹ ≤ δ⁻¹ := inv_anti₀ hδ (by linarith)
-  have hball : ball p δ'⁻¹ ⊆ ball p δ⁻¹ := ball_subset_ball hinv
+  have hball : ball p δ'⁻¹ ⊆ ball p δ⁻¹ := _root_.Metric.ball_subset_ball hinv
   refine Nonempty.intro
     { error_pos := by linarith
       error_lt_one := h1
@@ -49,7 +50,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.collar_plane_EDP6
+theorem EdgeFamily.collar_plane
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
     (hη : let c := Fe.chart j hj
@@ -99,10 +100,10 @@ theorem EdgeFamily.collar_plane_EDP6
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @KleinerLottApprox.nonempty_of_le_EDP6 X (WithLp 2 (ℝ × ℝ))
+  exact @KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
-theorem EdgeFamily.collar_two_stratum_EDP6
+theorem EdgeFamily.collar_two_stratum
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
     (hη : let c := Fe.chart j hj
@@ -120,11 +121,11 @@ theorem EdgeFamily.collar_two_stratum_EDP6
     (h3 : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
   mem_scaledSplittingStratum_two_of_plane_approx hρ
-    (Fe.collar_plane_EDP6 h3βc hβ2 hj hx hη hF1 hF2) h3
+    (Fe.collar_plane h3βc hβ2 hj hx hη hF1 hF2) h3
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
-theorem LocalChartPackets.circle_chart_of_two_EDP6
+theorem LocalChartPackets.circle_chart_of_two
     (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {x : X} (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2) :
     ∃ a, ∃ ha : a ∈ L.circle.centres, dist x a < 2 * ρ a ∧

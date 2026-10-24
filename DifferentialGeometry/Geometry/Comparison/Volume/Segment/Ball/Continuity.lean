@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.LevelSetContinuity
 
 set_option autoImplicit false
 
@@ -46,10 +47,9 @@ theorem segmentBall_vol_cont [RiemannianBundle (fun x : M => TangentSpace I x)]
     Real.sqrt (g.inner x (show TangentSpace I x from v)
       (show TangentSpace I x from v))
   let S : Set E := SegmentInt (I := I) g hEnorm x
-  let A : Real → Set E := fun r => S ∩ {v | q v < r}
   let D : E → ENNReal := fun v =>
     ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-  let F : Real → E → ENNReal := fun r => (A r).indicator D
+  let μ : Measure E := (modelHaar (E := E)).withDensity (S.indicator D)
   have hq_cont : Continuous q := by
     have hquad := (continuous_gInner_self (I := I) g x).comp
       (tangentSpaceModelContinuousLinearEquiv
@@ -62,14 +62,8 @@ theorem segmentBall_vol_cont [RiemannianBundle (fun x : M => TangentSpace I x)]
       rfl
     rw [hfun] at hsqrt
     exact hsqrt
-  have hA_meas (r : Real) : MeasurableSet (A r) := by
-    exact (measurableSet_segmentInt (I := I) g hEnorm x).inter
-      (isOpen_lt hq_cont continuous_const).measurableSet
-  have hD_meas : Measurable D := by
-    exact ENNReal.continuous_ofReal.comp
-      (expJacobianDensity_continuous (I := I) g hEnorm x) |>.measurable
-  have hF_meas (r : Real) : Measurable (F r) :=
-    hD_meas.indicator (hA_meas r)
+  have hS_meas : MeasurableSet S :=
+    measurableSet_segmentInt (I := I) g hEnorm x
   let L : E ≃L[Real] E := normalFrame (I := I) (E := E) g x
   let level : Set E := {v | q v = R}
   have hlevel_meas : MeasurableSet level :=
@@ -107,94 +101,39 @@ theorem segmentBall_vol_cont [RiemannianBundle (fun x : M => TangentSpace I x)]
     change b.addHaar level = 0
     rw [← Module.Basis.det_smul_addHaar b b', Measure.smul_apply,
       hlevel_map, smul_zero]
-  let G : E → ENNReal := (A (R + 1)).indicator D
-  have hbound : ∀ᶠ r in 𝓝 R,
-      ∀ᵐ v ∂modelHaar (E := E), F r v ≤ G v := by
-    filter_upwards [Iio_mem_nhds (lt_add_one R)] with r hr
-    apply ae_of_all
-    intro v
-    by_cases hv : v ∈ A r
-    · change v ∈ S ∧ q v < r at hv
-      have hvr : v ∈ A r := by
-        change v ∈ S ∧ q v < r
-        exact hv
-      have hv' : v ∈ A (R + 1) := by
-        change v ∈ S ∧ q v < R + 1
-        exact ⟨hv.1, hv.2.trans hr⟩
-      simp only [F, G, indicator_of_mem hvr, indicator_of_mem hv']
-      exact le_rfl
-    · simp only [F, indicator_of_notMem hv, zero_le]
-  have hR1 : 0 < R + 1 := hR.trans (lt_add_one R)
-  have hfin : ∫⁻ v, G v ∂modelHaar (E := E) ≠ (⊤ : ENNReal) := by
-    rw [show (∫⁻ v, G v ∂modelHaar (E := E)) =
-        ∫⁻ v in A (R + 1), D v ∂modelHaar (E := E) by
-      exact lintegral_indicator (hA_meas (R + 1)) D]
-    have harea := segmentBall_area_eq (I := I) g hEnorm x hR1
-    have hvol_fin := segmentBall_vol_fin (I := I) g hEnorm x (R := R + 1)
-    have hset : A (R + 1) =
-        SegmentInt (I := I) g hEnorm x ∩ gBall (I := I) g x (R + 1) := by
-      rfl
-    rw [hset]
-    apply ne_of_lt
-    calc
-      (∫⁻ v in SegmentInt (I := I) g hEnorm x ∩
-          gBall (I := I) g x (R + 1), D v ∂modelHaar (E := E)) =
-          riemannianVolumeMeasure (I := I) (M := M) g
-            {y : M | riemannianEDist I x y < ENNReal.ofReal (R + 1)} := by
-        dsimp only [D]
-        with_unfolding_all exact harea.symm
-      _ < (⊤ : ENNReal) := hvol_fin
-  have hlim : ∀ᵐ v ∂modelHaar (E := E),
-      Tendsto (fun r : Real => F r v) (𝓝 R) (𝓝 (F R v)) := by
-    filter_upwards [(measure_eq_zero_iff_ae_notMem.mp hlevel_zero)] with v hv
-    have hq_ne : q v ≠ R := by
-      simpa only [level, mem_ofPred_eq] using hv
-    rcases lt_or_gt_of_ne hq_ne with hlt | hgt
-    · have hev : (fun r : Real => F r v) =ᶠ[𝓝 R] fun _ => F R v := by
-        filter_upwards [Ioi_mem_nhds hlt] with r hr
-        by_cases hvS : v ∈ S
-        · have hvr : v ∈ A r := by
-            change v ∈ S ∧ q v < r
-            exact ⟨hvS, hr⟩
-          have hvR : v ∈ A R := by
-            change v ∈ S ∧ q v < R
-            exact ⟨hvS, hlt⟩
-          simp only [F, indicator_of_mem hvr, indicator_of_mem hvR]
-        · have hvAr : v ∉ A r := fun h => hvS h.1
-          have hvAR : v ∉ A R := fun h => hvS h.1
-          simp only [F, indicator_of_notMem hvAr, indicator_of_notMem hvAR]
-      exact tendsto_const_nhds.congr' hev.symm
-    · have hev : (fun r : Real => F r v) =ᶠ[𝓝 R] fun _ => F R v := by
-        filter_upwards [Iio_mem_nhds hgt] with r hr
-        have hvAr : v ∉ A r := by
-          intro h
-          change v ∈ S ∧ q v < r at h
-          exact (not_lt_of_ge hr.le) h.2
-        have hvAR : v ∉ A R := by
-          intro h
-          change v ∈ S ∧ q v < R at h
-          exact (not_lt_of_ge hgt.le) h.2
-        simp only [F, indicator_of_notMem hvAr, indicator_of_notMem hvAR]
-      exact tendsto_const_nhds.congr' hev.symm
-  have hDCT : Tendsto (fun r : Real =>
-      ∫⁻ v, F r v ∂modelHaar (E := E)) (𝓝 R)
-      (𝓝 (∫⁻ v, F R v ∂modelHaar (E := E))) :=
-    tendsto_lintegral_filter_of_dominated_convergence G
-      (Eventually.of_forall hF_meas) hbound hfin hlim
-  have hR_integral :
-      (∫⁻ v, F R v ∂modelHaar (E := E)) =
+  have hmeasure (t : Real) (ht : 0 < t) :
+      μ {v | q v < t} =
         riemannianVolumeMeasure (I := I) (M := M) g
-          {y : M | riemannianEDist I x y < ENNReal.ofReal R} := by
-    rw [lintegral_indicator (hA_meas R)]
-    have harea := segmentBall_area_eq (I := I) g hEnorm x hR
-    dsimp only [F, A, D, q, S]
-    with_unfolding_all exact harea.symm
-  rw [hR_integral] at hDCT
-  apply hDCT.congr'
+          {y : M | riemannianEDist I x y < ENNReal.ofReal t} := by
+    have hset : MeasurableSet {v : E | q v < t} :=
+      (isOpen_lt hq_cont continuous_const).measurableSet
+    rw [withDensity_apply _ hset]
+    calc
+      (∫⁻ v in {v : E | q v < t}, S.indicator D v ∂modelHaar (E := E)) =
+          ∫⁻ v, ({v : E | q v < t}).indicator (S.indicator D) v
+            ∂modelHaar (E := E) :=
+        (lintegral_indicator hset (S.indicator D)).symm
+      _ = ∫⁻ v, (S ∩ {v : E | q v < t}).indicator D v
+            ∂modelHaar (E := E) := by
+        apply lintegral_congr
+        intro v
+        by_cases hvS : v ∈ S <;> by_cases hvt : q v < t <;>
+          simp [Set.indicator, hvS, hvt]
+      _ = ∫⁻ v in S ∩ {v : E | q v < t}, D v ∂modelHaar (E := E) :=
+        lintegral_indicator (hS_meas.inter hset) D
+      _ = riemannianVolumeMeasure (I := I) (M := M) g
+            {y : M | riemannianEDist I x y < ENNReal.ofReal t} := by
+        have harea := segmentBall_area_eq (I := I) g hEnorm x ht
+        dsimp only [D, S, q]
+        with_unfolding_all exact harea.symm
+  have hfin : μ {v | q v < R + 1} ≠ ⊤ := by
+    rw [hmeasure (R + 1) (by linarith)]
+    exact (segmentBall_vol_fin (I := I) g hEnorm x (R := R + 1)).ne
+  have hnull : μ {v | q v = R} = 0 := by
+    rw [withDensity_apply _ hlevel_meas]
+    exact setLIntegral_measure_zero _ _ hlevel_zero
+  refine (continuousAt_measure_lt μ hq_cont.measurable hfin hnull).congr ?_
   filter_upwards [Ioi_mem_nhds hR] with r hr
-  rw [lintegral_indicator (hA_meas r)]
-  have harea := segmentBall_area_eq (I := I) g hEnorm x hr
-  dsimp only [F, A, D, q, S]
-  with_unfolding_all exact harea.symm
+  exact hmeasure r hr
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

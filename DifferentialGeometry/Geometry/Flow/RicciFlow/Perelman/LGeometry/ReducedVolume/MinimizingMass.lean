@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CutMultiNull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjOpen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Set Manifold Bundle MeasureTheory

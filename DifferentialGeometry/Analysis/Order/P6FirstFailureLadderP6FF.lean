@@ -25,7 +25,7 @@ theorem exists_stable_level_P6FF (k : ℕ → ℕ) (hk : Antitone k) :
   have := hdec (k 0 + 1) le_rfl
   omega
 
-theorem stable_level_pow_le_P6FF (k : ℕ → ℕ) (hk : Antitone k) {lam : ℝ} (hlam : 1 ≤ lam) :
+theorem stable_level_pow_le (k : ℕ → ℕ) (hk : Antitone k) {lam : ℝ} (hlam : 1 ≤ lam) :
     ∃ m, k (m + 1) = k m ∧ lam ^ m ≤ lam ^ k 0 := by
   obtain ⟨m, hm, hkm⟩ := exists_stable_level_P6FF k hk
   exact ⟨m, hkm, pow_le_pow_right₀ hlam hm⟩

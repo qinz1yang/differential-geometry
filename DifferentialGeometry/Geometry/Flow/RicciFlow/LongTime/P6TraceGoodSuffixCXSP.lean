@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-theorem scalar_le_two_mul_of_good_suffix_CXSP
+theorem scalar_le_two_mul_of_good_suffix
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -45,7 +45,7 @@ theorem scalar_le_two_mul_of_good_suffix_CXSP
         exact False.elim (not_lt_of_ge hscalar hRt)) hscalar htimeU
   exact hcontrol u le_rfl hut
 
-theorem scalar_le_two_mul_at_birth_of_good_suffix_CXSP
+theorem scalar_le_two_mul_at_birth_of_good_suffix
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)

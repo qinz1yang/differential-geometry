@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Doubling_O16
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem closed_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem closed_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.ClosedSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ≥0}
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -21,7 +22,7 @@ theorem closed_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s : 
     exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.differentiableAt_scalar_time
       G.equation (hcb ht) y
   have hC1 : (0 : ℝ) < (C : ℝ) + 1 := by positivity
-  refine backward_doubling_O16 hC1 hM ?_ ?_ ?_ hb hwin
+  refine backward_doubling hC1 hM ?_ ?_ ?_ hb hwin
   · exact fun t ht => (hder t ht).continuousAt.continuousWithinAt
   · exact fun t ht => (hder t (Ioc_subset_Icc_self ht)).differentiableWithinAt
   · intro t ht hMt
@@ -36,8 +37,8 @@ section Profile
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem final_scalar_backward_doubling_O16 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime) (n : ℕ)
+theorem scalar_backward_doubling (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (n : ℕ)
     (h : (F.tower.history n).time (Fin.last (F.tower.history n).eventCount) <
       (F.tower.history n).horizon)
     (y : ((F.tower.history n).stage (Fin.last (F.tower.history n).eventCount)).Carrier)
@@ -48,7 +49,7 @@ theorem final_scalar_backward_doubling_O16 (Hp : DifferentialGeometry.RicciFlow.
     (hb : ((F.tower.history n).finalSlab h).flow.scalar b y ≤ M)
     (hwin : b - c ≤ (12 * ((Ctime : ℝ) + 1) * M)⁻¹) :
     ∀ t ∈ Icc c b, ((F.tower.history n).finalSlab h).flow.scalar t y ≤ 2 * M :=
-  closed_scalar_backward_doubling_O16 ((F.tower.history n).finalSlab h) y
+  closed_scalar_backward_doubling ((F.tower.history n).finalSlab h) y
     (θ := fun t => (Hp.parameters.neckRadius t ^ 2)⁻¹) (fun t ht hlt => hP2.2 n h y t ht hlt)
     hM hcb hneck hb hwin
 

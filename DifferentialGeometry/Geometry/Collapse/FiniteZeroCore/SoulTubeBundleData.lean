@@ -2,6 +2,25 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -193,8 +212,7 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
   set d := maxSliceDimOfOrder I (r : ℕ∞ω) S with hddef
   have hd : d < 3 := hdim ▸ hd3
   rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
-  ·
-    rw [h0] at hslice
+  · rw [h0] at hslice
     obtain ⟨x, hx⟩ := hSne
     have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
       hSconn.isPreconnected hx
@@ -202,16 +220,14 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
       ((r - 1 : ℕ∞) : ℕ∞ω)
     exact finish hslice (by norm_num) (EB := Fin 0 → ℝ) (Module.finrank_fin_fun ℝ) b hb hbinj
       (hbS.trans hSx.symm) ⟨R, hRb, hSx ▸ hR⟩
-  ·
-    rw [h1] at hslice
+  · rw [h1] at hslice
     obtain ⟨p, ℓ, hℓ, hunit, hper, hinj, hSrange⟩ :=
       exists_closedGeodesic_of_slice_dim_one g hr2 hnorm hSc hSconn hslice htg
     obtain ⟨b, -, hb, hbinj, hbS, R, hRb, hR⟩ :=
       soulBase_closedGeodesic g hr2 hnorm p hℓ hunit hper hinj
     exact finish hslice (by norm_num) (EB := ℝ) (Module.finrank_self ℝ) b hb hbinj
       (hbS.trans hSrange.symm) ⟨R, hRb, fun x hx => hR x (hSrange ▸ hx)⟩
-  ·
-    rw [h2] at hslice
+  · rw [h2] at hslice
     obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier g hr2 hnorm hdim hSc ⟨hSne.some,
       hSne.some_mem⟩ hslice
     let _ := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat

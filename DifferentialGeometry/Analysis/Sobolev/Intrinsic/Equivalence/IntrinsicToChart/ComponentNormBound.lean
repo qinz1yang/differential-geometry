@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.UnitFiber
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -290,7 +291,7 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
   rw [h_combined, h_triv_symm_eq]
   rw [← DifferentialGeometry.Geometry.Operator.inner_gradFun
     (I := I) g f x (chartTargetUnitFiber (I := I) α i x)]
-  exact g_inner_cauchy_schwarz_sq (I := I) g x
+  exact SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g x
     (DifferentialGeometry.Geometry.Operator.gradFun
       (I := I) g f x)
     (chartTargetUnitFiber (I := I) α i x)
@@ -450,7 +451,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
         rfl
       rw [h_step, (g.inner x a).map_add, (g.inner x b).map_add]
       rw [hsym]; ring
-    have h_CS_ab := abs_g_inner_le_sqrt_mul_sqrt (I := I) g x a b
+    have h_CS_ab := _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g x a b
     have h_apb_le_sum_sq :
         g.inner x (a + b) (a + b) ≤
           (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b))^2 := by

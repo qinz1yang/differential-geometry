@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.MinimizingRay
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckCapPlacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EscapingStrongNecks
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

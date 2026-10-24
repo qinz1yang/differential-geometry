@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
 universe u
 
-theorem closure_halfCollar_disjoint_HCOL {X : Type*} [TopologicalSpace X] [T2Space X]
+theorem closure_halfCollar_disjoint {X : Type*} [TopologicalSpace X] [T2Space X]
     (Φ : Torus × Icc (0 : ℝ) 1 → X) (hc : Continuous Φ) (hinj : Injective Φ) :
     Disjoint (closure (Φ '' {p | (p.2 : ℝ) < 1 / 2}))
       (range fun t : Torus => Φ (t, iccEnd true)) := by
@@ -34,7 +34,7 @@ theorem closure_halfCollar_disjoint_HCOL {X : Type*} [TopologicalSpace X] [T2Spa
   change ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) ≤ 1 / 2 at h1
   linarith
 
-theorem boundaryTori_of_embeddings_HCOL (W : CompactCarrier.{u}) {n : ℕ}
+theorem boundaryTori_of_embeddings (W : CompactCarrier.{u}) {n : ℕ}
     (Φ : Fin n → Torus × Icc (0 : ℝ) 1 → W.Carrier)
     (hΦ : ∀ i, IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (Φ i))
     (h0 : ∀ i t, W.model.IsBoundaryPoint (Φ i (t, iccEnd false)))
@@ -44,7 +44,7 @@ theorem boundaryTori_of_embeddings_HCOL (W : CompactCarrier.{u}) {n : ℕ}
       (∀ i, (Et.collar i).target ⊆ range (Φ i)) ∧
       (∀ i, Disjoint (closure (Et.collar i).target)
         (range fun t : Torus => Φ i (t, iccEnd true))) := by
-  choose d hs ht hv using fun i => halfCollar_of_boundary_embedding_HCOL W (Φ i) (hΦ i) (h0 i)
+  choose d hs ht hv using fun i => halfCollar_of_boundary_embedding W (Φ i) (hΦ i) (h0 i)
   have hz : ∀ i t, d i (t, halfZero) = Φ i (t, iccEnd false) := fun i t =>
     hv i t halfZero (iccEnd false) (by change (0 : ℝ) < 1; norm_num)
       (by change ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 / 2; simp [iccEnd])
@@ -60,7 +60,7 @@ theorem boundaryTori_of_embeddings_HCOL (W : CompactCarrier.{u}) {n : ℕ}
   · intro i
     change Disjoint (closure (d i).target) _
     rw [ht i]
-    exact closure_halfCollar_disjoint_HCOL (Φ i) (hΦ i).contMDiff.continuous
+    exact closure_halfCollar_disjoint (Φ i) (hΦ i).contMDiff.continuous
       (hΦ i).isEmbedding.injective
 
 end DifferentialGeometry.Topology.HalfCollarHCOL

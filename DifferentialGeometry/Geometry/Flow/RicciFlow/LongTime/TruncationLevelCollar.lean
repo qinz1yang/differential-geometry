@@ -11,34 +11,34 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-theorem truncationAtLevel_metric_formula_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_metric_formula (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p) :
-    H.metric.inner ((truncationAtLevel_C1 T hS).cuspMap i p)
-      (mfderiv halfCollarModel (𝓡 3) ((truncationAtLevel_C1 T hS).cuspMap i) p v)
-      (mfderiv halfCollarModel (𝓡 3) ((truncationAtLevel_C1 T hS).cuspMap i) p w) =
+    H.metric.inner ((truncationAtLevel T hS).cuspMap i p)
+      (mfderiv halfCollarModel (𝓡 3) ((truncationAtLevel T hS).cuspMap i) p v)
+      (mfderiv halfCollarModel (𝓡 3) ((truncationAtLevel T hS).cuspMap i) p w) =
       v.2 0 * w.2 0 + Real.exp (-(S + p.2.val 0)) * (T.cusp i).torusMetric.inner p.1 v.1 w.1 := by
-  have h1 := (truncationAtLevel_C1 T hS).cuspIsometry i p v w
-  have h2 := ((truncationAtLevel_C1 T hS).cusp i).metric_formula p v w
-  rw [h1, h2, truncationAtLevel_cusp_torusMetric_C1 T hS i p.1 v.1 w.1, neg_add, Real.exp_add]
+  have h1 := (truncationAtLevel T hS).cuspIsometry i p v w
+  have h2 := ((truncationAtLevel T hS).cusp i).metric_formula p v w
+  rw [h1, h2, truncationAtLevel_cuspScaledTorusMetric T hS i p.1 v.1 w.1, neg_add, Real.exp_add]
   ring
 
-def levelCollar_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (D : ℝ) :
+def levelCollar (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (D : ℝ) :
     Set H.Carrier :=
-  (truncationAtLevel_C1 T hS).cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ D})
+  (truncationAtLevel T hS).cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ D})
 
-theorem levelCollar_embedding_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem levelCollar_embedding (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     {D : ℝ} (hD : 0 ≤ D) :
-    (∀ i, IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ ((truncationAtLevel_C1 T hS).cuspMap i)) ∧
-    (∀ i, IsCompact (levelCollar_C1 T hS i D)) ∧
+    (∀ i, IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ ((truncationAtLevel T hS).cuspMap i)) ∧
+    (∀ i, IsCompact (levelCollar T hS i D)) ∧
     (∀ i, _root_.Topology.IsEmbedding
-      (fun p : {p : CuspHalfSpace | p.2.val 0 ≤ D} => (truncationAtLevel_C1 T hS).cuspMap i p.val)) ∧
-    (∀ i, range (truncationAtLevel_C1 T hS).inclusion ∩ levelCollar_C1 T hS i D =
-      range (fun x : Torus => (truncationAtLevel_C1 T hS).cuspMap i (x, halfZero))) ∧
-    (∀ i j, i ≠ j → Disjoint (levelCollar_C1 T hS i D) (levelCollar_C1 T hS j D)) := by
-  set T' := truncationAtLevel_C1 T hS with hT'
-  have hsub : ∀ i, levelCollar_C1 T hS i D ⊆ range (T'.cuspMap i) := fun i => image_subset_range _ _
+      (fun p : {p : CuspHalfSpace | p.2.val 0 ≤ D} => (truncationAtLevel T hS).cuspMap i p.val)) ∧
+    (∀ i, range (truncationAtLevel T hS).inclusion ∩ levelCollar T hS i D =
+      range (fun x : Torus => (truncationAtLevel T hS).cuspMap i (x, halfZero))) ∧
+    (∀ i j, i ≠ j → Disjoint (levelCollar T hS i D) (levelCollar T hS j D)) := by
+  set T' := truncationAtLevel T hS with hT'
+  have hsub : ∀ i, levelCollar T hS i D ⊆ range (T'.cuspMap i) := fun i => image_subset_range _ _
   refine ⟨fun i => T'.cuspEmbedding i, fun i => ?_, fun i => ?_, fun i => ?_, fun i j hij => ?_⟩
-  · exact ((isCompact_univ).prod (isCompact_halfSegment_CPA2 hD)).image
+  · exact ((isCompact_univ).prod (isCompact_halfSegment hD)).image
       (T'.cuspEmbedding i).contMDiff.continuous
   · exact (T'.cuspEmbedding i).isEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal
   · apply Subset.antisymm
@@ -54,15 +54,15 @@ theorem levelCollar_embedding_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 
       exact hD
   · exact (T'.cusp_disjoint hij).mono (hsub i) (hsub j)
 
-theorem truncationAtLevel_slice_speed_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_slice_speed (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (c : ℝ → Torus) (hc : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ c) {z : ℝ} (hz : 0 ≤ z)
     (s : ℝ) :
-    let f : ℝ → H.Carrier := fun s => (truncationAtLevel_C1 T hS).cuspMap i (c s, halfSpaceOneLift z)
+    let f : ℝ → H.Carrier := fun s => (truncationAtLevel T hS).cuspMap i (c s, halfSpaceOneLift z)
     H.metric.inner (f s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) f s 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) f s 1) =
       Real.exp (-(S + z)) * (T.cusp i).torusMetric.inner (c s) (mfderiv 𝓘(ℝ, ℝ) torusModel c s 1)
         (mfderiv 𝓘(ℝ, ℝ) torusModel c s 1) := by
   intro f
-  set T' := truncationAtLevel_C1 T hS with hT'
+  set T' := truncationAtLevel T hS with hT'
   let γ : ℝ → CuspHalfSpace := fun s => (c s, halfSpaceOneLift z)
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel γ s :=
     ((hc.mdifferentiable (by simp)) s).prodMk
@@ -85,7 +85,7 @@ theorem truncationAtLevel_slice_speed_C1 (T : HyperbolicTruncation H) {S : ℝ} 
   rw [hcomp]
   simp only [ContinuousLinearMap.comp_apply]
   rw [hγd]
-  have key := truncationAtLevel_metric_formula_C1 T hS i (γ s)
+  have key := truncationAtLevel_metric_formula T hS i (γ s)
     ((mfderiv 𝓘(ℝ, ℝ) torusModel c s 1, (0 : TangentSpace (𝓡∂ 1) (halfSpaceOneLift z))) :
         TangentSpace halfCollarModel (γ s))
     ((mfderiv 𝓘(ℝ, ℝ) torusModel c s 1, (0 : TangentSpace (𝓡∂ 1) (halfSpaceOneLift z))) :
@@ -96,23 +96,23 @@ theorem truncationAtLevel_slice_speed_C1 (T : HyperbolicTruncation H) {S : ℝ} 
   change (0 : ℝ) * 0 + _ = _
   rw [zero_mul, zero_add]
 
-theorem truncationAtLevel_slice_connect_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_slice_connect (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (x y : Torus) {D : ℝ} (c : ℝ → Torus)
     (hc : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ c) (h0 : c 0 = x) (h1 : c 1 = y)
     (hD : ∀ s, (T.cusp i).torusMetric.inner (c s) (mfderiv 𝓘(ℝ, ℝ) torusModel c s 1)
       (mfderiv 𝓘(ℝ, ℝ) torusModel c s 1) ≤ D ^ 2) {z : ℝ} (hz : 0 ≤ z) :
     ∃ f : ℝ → H.Carrier, ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ f ∧
-      f 0 = (truncationAtLevel_C1 T hS).cuspMap i (x, halfSpaceOneLift z) ∧
-      f 1 = (truncationAtLevel_C1 T hS).cuspMap i (y, halfSpaceOneLift z) ∧
+      f 0 = (truncationAtLevel T hS).cuspMap i (x, halfSpaceOneLift z) ∧
+      f 1 = (truncationAtLevel T hS).cuspMap i (y, halfSpaceOneLift z) ∧
       ∀ s, H.metric.inner (f s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) f s 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) f s 1) ≤
         (Real.exp (-(S + z) / 2) * D) ^ 2 ∧ Real.exp (-(S + z) / 2) ≤ Real.exp (-S / 2) := by
-  refine ⟨fun s => (truncationAtLevel_C1 T hS).cuspMap i (c s, halfSpaceOneLift z), ?_, ?_, ?_,
+  refine ⟨fun s => (truncationAtLevel T hS).cuspMap i (c s, halfSpaceOneLift z), ?_, ?_, ?_,
     fun s => ⟨?_, Real.exp_le_exp.mpr (by linarith)⟩⟩
-  · exact ((truncationAtLevel_C1 T hS).cuspEmbedding i).contMDiff.comp
+  · exact ((truncationAtLevel T hS).cuspEmbedding i).contMDiff.comp
       (hc.prodMk contMDiff_const)
   · simp [h0]
   · simp [h1]
-  · rw [truncationAtLevel_slice_speed_C1 T hS i c hc hz s, mul_pow, ← Real.exp_nat_mul]
+  · rw [truncationAtLevel_slice_speed T hS i c hc hz s, mul_pow, ← Real.exp_nat_mul]
     have : (↑(2 : ℕ) : ℝ) * (-(S + z) / 2) = -(S + z) := by push_cast; ring
     rw [this]
     exact mul_le_mul_of_nonneg_left (hD s) (Real.exp_pos _).le

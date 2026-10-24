@@ -10,11 +10,11 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem boundaryChain_choice_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
+theorem boundaryChain_choice (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ c Γ Sg eg : Fin 3 → ℝ),
       (∀ j, Ξ j = Ξf j (Γ j) ∧ 0 < Γ j ∧ Γ j < 1 ∧ 0 < Ξ j ∧ Ξ j < 1 / 10 ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξf j (Γ j))⁻¹ + 2) < 1 ∧ 0 < Sg j ∧
         Sg j < Ξ j / 10000 ∧ Sg j < Γ j / 200 ∧ 128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 < eg j ∧
         eg j < 1 / 100 ∧ eg j < Γ j * Sg j / 100 ∧ eg j < Sg j / 1000 ∧ 0 < c j ∧
@@ -34,7 +34,7 @@ theorem boundaryChain_choice_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj :
         (c 1 + (5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
         ((5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1) * bcut * (L₀ + c 1) +
             Ξ 2 * (L₀ + c 1) + eg 2 + 2 * c 1) < c 2) := by
-  choose θ hθ Ξf hΞf using fun st : Fin 3 => cfs15_shared_modulus_GAFS4 (gafStageDim st) Kj
+  choose θ hθ Ξf hΞf using fun st : Fin 3 => shared_modulus (gafStageDim st) Kj
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξf st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞf st).2 Γ hΓ hθΓ).1
     rw [hm]
@@ -43,8 +43,8 @@ theorem boundaryChain_choice_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj :
     intro j
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
-    · exact egpGraphConst_pos_KC4
-    · exact sgpGraphBound_pos_GAF8
+    · exact edgeGraphBound_pos
+    · exact slim_graph_bound_pos
   obtain ⟨c, Γ, S, eg, h⟩ := exists_three_stage_adjustment_choice_below Ξf θ hθ hpos
     (fun st => (hΞf st).1) _ hcadj hb hκ hL (le_refl (1 : ℝ)) hCg
   obtain ⟨hA, hB, hC, hj⟩ := h

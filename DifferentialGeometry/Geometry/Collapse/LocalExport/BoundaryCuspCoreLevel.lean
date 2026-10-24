@@ -19,7 +19,7 @@ section Fermat
 
 variable {W : CompactCarrier.{u}}
 
-theorem mfderiv_eq_zero_of_isLocalMax_BCG6K {f : W.Carrier → ℝ} {x : W.Carrier}
+theorem mfderiv_eq_zero_of_isLocalMax {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : IsLocalMax f x) :
     mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
   by_cases hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x
@@ -41,19 +41,19 @@ theorem mfderiv_eq_zero_of_isLocalMax_BCG6K {f : W.Carrier → ℝ} {x : W.Carri
     simp
   · exact mfderiv_zero_of_not_mdifferentiableAt hd
 
-theorem exists_gt_of_mfderiv_ne_zero_BCG6K {f : W.Carrier → ℝ} {x : W.Carrier}
+theorem exists_gt_of_mfderiv_ne_zero {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
     {U : Set W.Carrier} (hU : U ∈ 𝓝 x) : ∃ y ∈ U, f x < f y := by
   by_contra h
   simp only [not_exists, not_and, not_lt] at h
-  exact hf (mfderiv_eq_zero_of_isLocalMax_BCG6K hx (Filter.mem_of_superset hU h))
+  exact hf (mfderiv_eq_zero_of_isLocalMax hx (Filter.mem_of_superset hU h))
 
 end Fermat
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem isInteriorPoint_of_height_pos_BCG6K {δ : ℝ} {X : Set W.Carrier}
+theorem isInteriorPoint_of_height_pos {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hz : 0 < p.2.val 0) : W.model.IsInteriorPoint (e.toFun p) := by
   refine (W.model.isInteriorPoint_or_isBoundaryPoint (e.toFun p)).resolve_right fun hb => ?_
@@ -64,19 +64,19 @@ namespace BoundaryCollarPacket
 
 variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
 
-theorem level_le_ninety_of_height_le_two_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
+theorem level_le_ninety_of_height_le_two {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : p.2.val 0 ≤ 2) : P.level b ((P.cusp.collar b).toFun p) ≤ 90 := by
   have h : (P.cusp.collar b).toFun p ∈ {y | P.level b y ≤ 90} := by
     rw [P.level_sublevel_eq b]
     exact ⟨p, ⟨hp, Or.inl h2⟩, rfl⟩
   exact h
 
-theorem level_eq_levelBase_of_mem_component_BCG6K {x : W.Carrier}
+theorem level_eq_levelBase_of_mem_component {x : W.Carrier}
     (hx : x ∈ P.cusp.component b) : P.level b x = P.levelBase b := by
   obtain ⟨t, rfl⟩ := (Set.ext_iff.mp (P.cusp.collar b).boundary_image x).mpr hx
   change (P.cusp.collar b).toFun (t, halfZero) ∈ P.cusp.component b at hx
   change P.level b ((P.cusp.collar b).toFun (t, halfZero)) = P.levelBase b
-  have hle := P.level_le_ninety_of_height_le_two_BCG6K b (mem_cuspDomain_halfZero t)
+  have hle := P.level_le_ninety_of_height_le_two b (mem_cuspDomain_halfZero t)
     (by rw [halfZero_val_zero]; norm_num)
   have : Fact (P.levelBase b < 90) := ⟨P.levelBase_lt b⟩
   obtain ⟨cs, -, -, -, D, hDF, hDX⟩ := P.retained b
@@ -89,13 +89,13 @@ theorem level_eq_levelBase_of_mem_component_BCG6K {x : W.Carrier}
     exact hx
   rw [← hDy, hDF, (hDX _).mp hX]
 
-theorem collar_bands_disjoint_BCG6K {q q' : CuspHalfSpace} (hq : q ∈ cuspDomain)
+theorem collar_bands_disjoint {q q' : CuspHalfSpace} (hq : q ∈ cuspDomain)
     (hq' : q' ∈ cuspDomain) (h : (P.cusp.collar b).toFun q = (P.cusp.collar b).toFun q') :
     q = q' := by
   have h' : (⟨q, hq⟩ : cuspDomain) = ⟨q', hq'⟩ := (P.cusp.collar b).isEmbedding.injective h
   exact congrArg Subtype.val h'
 
-theorem level_lt_of_height_le_two_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
+theorem level_lt_of_height_le_two {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : p.2.val 0 ≤ 2) : P.level b ((P.cusp.collar b).toFun p) < 39 := by
   set e := P.cusp.collar b with he
   have hε1 := P.tolerance_le_one
@@ -151,7 +151,7 @@ theorem level_lt_of_height_le_two_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDoma
         linarith
   have hdisj : ∀ x, x ∈ Aset → x ∈ Bset → False := by
     rintro _ ⟨q1, hq1, rfl⟩ ⟨q2, hq2, h12⟩
-    have := P.collar_bands_disjoint_BCG6K b
+    have := P.collar_bands_disjoint b
       (cusp_mem_cuspDomain_of_le (b := 95) (by norm_num [cuspDepth]) hq2.2)
       (cusp_mem_cuspDomain_of_le (b := 2) (by norm_num [cuspDepth]) hq1.2) h12
     rw [this] at hq2
@@ -184,19 +184,19 @@ theorem level_lt_of_height_le_two_BCG6K {p : CuspHalfSpace} (hp : p ∈ cuspDoma
     · exact (hdisj _ (hSA hS₀) hB₀).elim
     · exact hSB
   by_contra hcon
-  have hle := P.level_le_ninety_of_height_le_two_BCG6K b hp h2
+  have hle := P.level_le_ninety_of_height_le_two b hp h2
   have hpS := hmemS ⟨_, hle⟩ (not_lt.mp hcon)
   exact hdisj _ ⟨p, ⟨p.2.2, h2⟩, rfl⟩ (hSB hpS)
 
-theorem levelBase_lt_thirtyNine_BCG6K : P.levelBase b < 39 := by
+theorem levelBase_lt_thirtyNine : P.levelBase b < 39 := by
   obtain ⟨θ₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have hX : (P.cusp.collar b).toFun (θ₀, halfZero) ∈ P.cusp.component b :=
     (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨θ₀, rfl⟩
-  rw [← P.level_eq_levelBase_of_mem_component_BCG6K b hX]
-  exact P.level_lt_of_height_le_two_BCG6K b (mem_cuspDomain_halfZero θ₀)
+  rw [← P.level_eq_levelBase_of_mem_component b hX]
+  exact P.level_lt_of_height_le_two b (mem_cuspDomain_halfZero θ₀)
     (by rw [halfZero_val_zero]; norm_num)
 
-theorem mfderiv_level_ne_zero_BCG6K {x : W.Carrier} (hx : P.level b x ≤ 90) :
+theorem mfderiv_level_ne_zero {x : W.Carrier} (hx : P.level b x ≤ 90) :
     mfderiv W.model 𝓘(ℝ, ℝ) (P.level b) x ≠ 0 := by
   have : Fact (P.levelBase b < 90) := ⟨P.levelBase_lt b⟩
   obtain ⟨cs, hman, hι, -, D, hDF, -⟩ := P.retained b
@@ -229,8 +229,8 @@ theorem mfderiv_level_ne_zero_BCG6K {x : W.Carrier} (hx : P.level b x ≤ 90) :
   have h01 : (0 : ℝ) = 1 := hone
   norm_num at h01
 
-theorem exists_heightUnit_BCG6K (hε : ε ≤ 1 / 1000) {x : W.Carrier}
-    (hx : x ∈ P.collarBand_BAUGA b) :
+theorem exists_heightUnit (hε : ε ≤ 1 / 1000) {x : W.Carrier}
+    (hx : x ∈ P.collarBand b) :
     ∃ w : TangentSpace W.model x, mvfderiv W.model (P.height b) x w = 1 ∧
       Real.sqrt (g.inner x w w) ≤ 101 / 100 := by
   obtain ⟨p, hp, rfl⟩ := hx
@@ -255,7 +255,7 @@ theorem exists_heightUnit_BCG6K (hε : ε ≤ 1 / 1000) {x : W.Carrier}
 
 variable {P b}
 
-theorem heightUnit_du_gt_BCG6K {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u)
+theorem heightUnit_du_gt {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u)
     {c₃ : ℝ} (hc₃ : 0 < c₃) {x : W.Carrier} {w : TangentSpace W.model x}
     (hw1 : mvfderiv W.model (P.height b) x w = 1) (hw2 : Real.sqrt (g.inner x w w) ≤ 101 / 100)
     (hBD : |mvfderiv W.model (fun y => u y - P.height b y) x w| ≤
@@ -272,7 +272,7 @@ theorem heightUnit_du_gt_BCG6K {u : W.Carrier → ℝ} (hu : ContMDiff W.model �
   have h1 := (abs_le.mp hBD).1
   nlinarith
 
-theorem one_sub_mul_c₃_gt_BCG6K {c₃ : ℝ} (h : c₃ < 1 / 100000) : 99 / 100 < 1 - 102 / 100 * c₃ := by
+theorem one_sub_mul_c₃_gt {c₃ : ℝ} (h : c₃ < 1 / 100000) : 99 / 100 < 1 - 102 / 100 * c₃ := by
   linarith
 
 end BoundaryCollarPacket

@@ -24,46 +24,46 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-def transferLog_CX3 (z : M × M) : TangentBundle I M :=
+def transferLog (z : M × M) : TangentBundle I M :=
   ⟨z.1, if h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ then
     Classical.choose (hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm z.1 z.2 h)
     else 0⟩
 
-theorem transferLog_proj_CX3 (z : M × M) : (transferLog_CX3 g hEnorm z).proj = z.1 := rfl
+theorem transferLog_proj (z : M × M) : (transferLog g hEnorm z).proj = z.1 := rfl
 
-theorem transferLog_spec_CX3 {z : M × M} (h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤) :
-    expMapIntrinsic g hEnorm z.1 (transferLog_CX3 g hEnorm z).snd = z.2 ∧
-      tanLen_S15 g (transferLog_CX3 g hEnorm z) =
+theorem transferLog_spec {z : M × M} (h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤) :
+    expMapIntrinsic g hEnorm z.1 (transferLog g hEnorm z).snd = z.2 ∧
+      tanLen g (transferLog g hEnorm z) =
         (Manifold.riemannianEDist I z.1 z.2).toReal := by
-  simp only [transferLog_CX3, dite_eq_left h, tanLen_S15]
+  simp only [transferLog, dite_eq_left h, tanLen]
   exact Classical.choose_spec
     (hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm z.1 z.2 h)
 
-theorem transferLog_zero_CX3 (p : M) :
-    transferLog_CX3 g hEnorm (p, p) = (⟨p, (0 : TangentSpace I p)⟩ : TangentBundle I M) := by
-  have hlen := (transferLog_spec_CX3 g hEnorm (z := (p, p)) (by simp [Manifold.riemannianEDist_self])).2
-  have hv : (transferLog_CX3 g hEnorm (p, p)).snd = 0 := by
+theorem transferLog_zero (p : M) :
+    transferLog g hEnorm (p, p) = (⟨p, (0 : TangentSpace I p)⟩ : TangentBundle I M) := by
+  have hlen := (transferLog_spec g hEnorm (z := (p, p)) (by simp [Manifold.riemannianEDist_self])).2
+  have hv : (transferLog g hEnorm (p, p)).snd = 0 := by
     by_contra hn
-    have hp := tanLen_pos_S15 g p (transferLog_CX3 g hEnorm (p, p)).snd hn
-    change 0 < tanLen_S15 g (transferLog_CX3 g hEnorm (p, p)) at hp
+    have hp := tanLen_pos g p (transferLog g hEnorm (p, p)).snd hn
+    change 0 < tanLen g (transferLog g hEnorm (p, p)) at hp
     simp only [hlen, Manifold.riemannianEDist_self, ENNReal.toReal_zero, lt_self_iff_false] at hp
   exact TotalSpace.ext rfl (heq_of_eq hv)
 
 variable [LocallyCompactSpace M]
 
-theorem exists_transferLog_domain_CX3 :
+theorem exists_transferLog_domain :
     ∃ N : Set (M × M), IsOpen N ∧ (∀ p : M, (p, p) ∈ N) ∧
-      ContMDiffOn (I.prod I) I.tangent ∞ (transferLog_CX3 g hEnorm) N ∧
+      ContMDiffOn (I.prod I) I.tangent ∞ (transferLog g hEnorm) N ∧
       ∀ z ∈ N, ∀ w : TangentSpace I z.1,
         expMapIntrinsic g hEnorm z.1 w = z.2 →
         Real.sqrt (g.inner z.1 w w) = (Manifold.riemannianEDist I z.1 z.2).toReal →
-        transferLog_CX3 g hEnorm z = (⟨z.1, w⟩ : TangentBundle I M) := by
+        transferLog g hEnorm z = (⟨z.1, w⟩ : TangentBundle I M) := by
   classical
   let B : ∀ p : M, DiagonalInverseBranch g hEnorm p :=
     fun p => standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
-      ∀ u : TangentBundle I M, u.proj ∈ W → tanLen_S15 g u < r → u ∈ (B p).hom.source :=
-    fun p => exists_short_vectors_subset_S15 g (B p).hom.open_source (B p).zero_mem
+      ∀ u : TangentBundle I M, u.proj ∈ W → tanLen g u < r → u ∈ (B p).hom.source :=
+    fun p => exists_short_vectors_subset g (B p).hom.open_source (B p).zero_mem
   choose W hW r hr htube using htube
   let V : M → Set (M × M) := fun p =>
     {z | z.1 ∈ interior (W p) ∧ Manifold.riemannianEDist I z.1 z.2 < ENNReal.ofReal (r p)}
@@ -76,20 +76,20 @@ theorem exists_transferLog_domain_CX3 :
     ⟨mem_interior_iff_mem_nhds.mpr (hW p), by
       simpa only [Manifold.riemannianEDist_self, ENNReal.ofReal_pos] using hr p⟩
   have hagree : ∀ p, ∀ z ∈ V p,
-      transferLog_CX3 g hEnorm z = (B p).inv z ∧ z ∈ (B p).dom := by
+      transferLog g hEnorm z = (B p).inv z ∧ z ∈ (B p).dom := by
     intro p z hz
     have hfin : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ :=
       ne_of_lt (hz.2.trans ENNReal.ofReal_lt_top)
-    obtain ⟨hexp, hlen⟩ := transferLog_spec_CX3 g hEnorm hfin
-    have hs : transferLog_CX3 g hEnorm z ∈ (B p).hom.source :=
+    obtain ⟨hexp, hlen⟩ := transferLog_spec g hEnorm hfin
+    have hs : transferLog g hEnorm z ∈ (B p).hom.source :=
       htube p _ (interior_subset hz.1) (by
         rw [hlen]; exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hz.2)
     have heq := (B p).inv_eq_of_exp hs hexp
     have hmap := (B p).hom.map_source hs
-    have hhom : (B p).hom (transferLog_CX3 g hEnorm z) =
-        diagExp g hEnorm (transferLog_CX3 g hEnorm z) := (B p).hom_eq hs
+    have hhom : (B p).hom (transferLog g hEnorm z) =
+        diagExp g hEnorm (transferLog g hEnorm z) := (B p).hom_eq hs
     rw [hhom] at hmap
-    have hd : diagExp g hEnorm (transferLog_CX3 g hEnorm z) = z := by
+    have hd : diagExp g hEnorm (transferLog g hEnorm z) = z := by
       exact Prod.ext rfl hexp
     rw [hd] at hmap
     exact ⟨heq.symm, hmap⟩

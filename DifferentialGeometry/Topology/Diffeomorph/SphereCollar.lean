@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Analysis.Calculus.BallBoundary
 import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Tensor.LinearAlgebra.HyperplaneInterpolation
+import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
 import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
 import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates

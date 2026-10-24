@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckPullbackTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckSurvivorSlab
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-def HwinYoung_C12X (ε D₀ θ₀ Cu : ℝ) : Prop :=
+def HwinYoung (ε D₀ θ₀ Cu : ℝ) : Prop :=
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
     0 < Dw → θw < 1 →
     ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
@@ -34,13 +36,13 @@ def HwinYoung_C12X (ε D₀ θ₀ Cu : ℝ) : Prop :=
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
-      H.StronglyCanonicalWhereFull_C12X k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
+      H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
         fun y t => H.CapWindowPoint records k y t Dw θw ∧
           ¬ H.CapWindowPoint records k y t D₀ θ₀ ∧ Gk.flow.scalar t y * (t - H.time k) < τw
 
 namespace RetainedCoreHistory
 
-structure WindowDatum_C12X (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
+structure WindowDatum (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (k : Fin (H.eventCount + 1)) (y : (H.stage k).Carrier) (t Dw θw : ℝ) where
   j : Fin H.eventCount
@@ -56,19 +58,19 @@ variable {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
   {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
   {k : Fin (H.eventCount + 1)} {y : (H.stage k).Carrier} {t Dw θw : ℝ}
 
-def WindowDatum_C12X.scale (d : H.WindowDatum_C12X records k y t Dw θw) : ℝ :=
+def WindowDatum.scale (d : H.WindowDatum records k y t Dw θw) : ℝ :=
   ((records d.j).static d.b).neck.scale
 
-theorem WindowDatum_C12X.scale_pos (d : H.WindowDatum_C12X records k y t Dw θw) :
+theorem WindowDatum.scale_pos (d : H.WindowDatum records k y t Dw θw) :
     0 < d.scale :=
   ((records d.j).static d.b).neck.scale_pos
 
-theorem capWindowPoint_iff_nonempty_windowDatum_C12X :
-    H.CapWindowPoint records k y t Dw θw ↔ Nonempty (H.WindowDatum_C12X records k y t Dw θw) :=
+theorem capWindowPoint_iff_nonempty_windowDatum :
+    H.CapWindowPoint records k y t Dw θw ↔ Nonempty (H.WindowDatum records k y t Dw θw) :=
   ⟨fun ⟨j, hl, A, b, x, hx, hn, ht⟩ => ⟨⟨j, hl, A, b, x, hx, hn, ht⟩⟩,
     fun ⟨d⟩ => ⟨d.j, d.hl, d.A, d.b, d.x, d.hx, d.hnorm, d.htime⟩⟩
 
-theorem WindowDatum_C12X.late_or_far (d : H.WindowDatum_C12X records k y t Dw θw) {D₀ θ₀ : ℝ}
+theorem WindowDatum.late_or_far (d : H.WindowDatum records k y t Dw θw) {D₀ θ₀ : ℝ}
     (hnc : ¬ H.CapWindowPoint records k y t D₀ θ₀) :
     θ₀ * d.scale⁻¹ < t - H.time d.j.succ ∨
       (D₀ + 1 ≤ ‖d.x.val‖ ∧ t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹) := by
@@ -78,7 +80,7 @@ theorem WindowDatum_C12X.late_or_far (d : H.WindowDatum_C12X records k y t Dw θ
     by_contra hx
     exact hnc ⟨d.j, d.hl, d.A, d.b, d.x, d.hx, not_le.mp hx, not_lt.mp hT⟩
 
-theorem WindowDatum_C12X.late_iff {d : H.WindowDatum_C12X records k y t Dw θw} {θ₀ : ℝ} :
+theorem WindowDatum.late_iff {d : H.WindowDatum records k y t Dw θw} {θ₀ : ℝ} :
     θ₀ * d.scale⁻¹ < t - H.time d.j.succ ↔ θ₀ < d.scale * (t - H.time d.j.succ) := by
   rw [← div_eq_mul_inv, div_lt_iff₀ d.scale_pos, mul_comm]
 
@@ -86,11 +88,11 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem time_lt_of_le_C12X (H : ObservedHistory.{u}) {k first : Fin (H.eventCount + 1)} {s : ℝ}
+theorem time_lt_of_le (H : ObservedHistory.{u}) {k first : Fin (H.eventCount + 1)} {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (hle : first ≤ k) : H.time first < s :=
   (H.time_strictMono.monotone hle).trans_lt G.lt
 
-structure SurvivorNeckPackage_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
+structure SurvivorNeckPackage (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (first : Fin (H.eventCount + 1))
     (hle : first ≤ k) where
   gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)
@@ -101,41 +103,39 @@ structure SurvivorNeckPackage_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCo
     gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)
   sol : IsSolutionOn ({ base := { metric := gflow } } :
     SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le_C12X G hle)))
+      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)))
 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
 
-theorem nonempty_survivorNeckPackage_C12X (H : ObservedHistory.{u})
+theorem nonempty_survivorNeckPackage (H : ObservedHistory.{u})
     {k : Fin (H.eventCount + 1)} {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ k)
     (hinit : G.flow.base.metric (H.time k) = H.initialMetric k) :
-    Nonempty (H.SurvivorNeckPackage_C12X k G first hle) := by
+    Nonempty (H.SurvivorNeckPackage k G first hle) := by
   obtain ⟨gflow, hslab, hcur, hsol⟩ :=
     H.exists_backwardSurvivor_incomingSlab_flow first k hle G hinit
   exact ⟨⟨gflow, hslab, hcur, hsol⟩⟩
 
-def SurvivorNeckPackage_C12X.flow (P : H.SurvivorNeckPackage_C12X k G first hle) :
+def SurvivorNeckPackage.flow (P : H.SurvivorNeckPackage k G first hle) :
     SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le_C12X G hle)) :=
+      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) :=
   { base := { metric := P.gflow } }
 
-theorem SurvivorNeckPackage_C12X.full_of_strongNeck (P : H.SurvivorNeckPackage_C12X k G first hle)
+theorem SurvivorNeckPackage.full_of_strongNeck (P : H.SurvivorNeckPackage k G first hle)
     {eps t : ℝ} {y : (H.stage k).Carrier} (z : H.backwardSurvivorDomain first k hle)
     (hz : z.val = y) (htk : H.time k ≤ t) (hdepth : H.time first ≤ t - (G.flow.scalar t y)⁻¹)
-    (nk : StrongNeck P.flow eps z t) : H.HistoryStrongNeckFull_C12X k G eps y t :=
-  ⟨first, hle, H.time_lt_of_le_C12X G hle, P.gflow, htk, hdepth, P.slab_eq, P.cur_eq, P.sol, z,
+    (nk : StrongNeck P.flow eps z t) : H.HistoryStrongNeckFull k G eps y t :=
+  ⟨first, hle, H.time_lt_of_le G hle, P.gflow, htk, hdepth, P.slab_eq, P.cur_eq, P.sol, z,
     hz, ⟨nk⟩⟩
 
-theorem SurvivorNeckPackage_C12X.scalar_eq (P : H.SurvivorNeckPackage_C12X k G first hle) {t : ℝ}
+theorem SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) {t : ℝ}
     (ht : t ∈ Ico (H.time k) s) (z : H.backwardSurvivorDomain first k hle) :
     P.flow.scalar t z = G.flow.scalar t z.val := by
   change metricScalarAt (P.gflow t) z = metricScalarAt (G.flow.base.metric t) z.val
   rw [P.cur_eq t ht, metricScalarAt_restrictOpen]
 
 end ObservedHistory
-
-namespace C12X_S16G
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
@@ -149,7 +149,7 @@ private theorem rescaledMetric_congr_scale_C12X {D : RealTimeInterval}
   subst h
   rfl
 
-def mapIsometryLift_C12X {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
     [IsManifold J ∞ Z] [T2Space Z] [SigmaCompactSpace Z]
@@ -174,7 +174,7 @@ def mapIsometryLift_C12X {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E
   equivalence := C.equivalence
   close := C.close
 
-def strongNeck_ofLocalPullback_C12X {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
     {ι : N → M} (hι : IsLocalDiffeomorph I3 I3 ∞ ι) (hinj : Function.Injective ι)
     {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) eps x t) :
     StrongNeck S eps (ι x) t := by
@@ -225,7 +225,7 @@ def strongNeck_ofLocalPullback_C12X {D : RealTimeInterval} {S : SolutionOn (I :=
         center_eq := ?_
         domain := ?_
         time_domain := by rw [hQ]; exact nk.time_domain
-        comparison := mapIsometryLift_C12X (k := nk.cylinder.metric)
+        comparison := mapIsometryLift (k := nk.cylinder.metric)
           (g₁ := g₁) (g₂ := g₂) (F := nk.map)
           (V := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
           (times := Icc (-1) 0) (order := ⌈eps⁻¹⌉₊) (eps := eps)
@@ -235,18 +235,15 @@ def strongNeck_ofLocalPullback_C12X {D : RealTimeInterval} {S : SolutionOn (I :=
     · intro y hy
       rw [PartialDiffeomorph.trans_source]
       exact ⟨nk.domain hy, hmem _⟩
-
   exact buildStrongNeck_C12X (Classical.choose hex)
     (fun y => hspec.1.symm ▸ mem_univ y) hspec.2
-
-end C12X_S16G
 
 namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
 
-theorem SurvivorNeckPackage_C12X.full_of_model (P : H.SurvivorNeckPackage_C12X k G first hle)
+theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first hle)
     {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
     [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph I3 I3 ∞ Ξ)
     (hinj : Function.Injective Ξ) {q t₀ : ℝ} (hq : 0 < q) (ht₀ : t₀ ∈ Ico (H.time first) s)
@@ -255,14 +252,14 @@ theorem SurvivorNeckPackage_C12X.full_of_model (P : H.SurvivorNeckPackage_C12X k
     {eps T : ℝ} {z : N} (nk : StrongNeck S eps z T) {y : (H.stage k).Carrier}
     (hyz : (Ξ z).val = y) (htk : H.time k ≤ t₀ + T / q) (hts : t₀ + T / q < s)
     (hdepth : H.time first ≤ t₀ + T / q - (G.flow.scalar (t₀ + T / q) y)⁻¹) :
-    H.HistoryStrongNeckFull_C12X k G eps y (t₀ + T / q) := by
+    H.HistoryStrongNeckFull k G eps y (t₀ + T / q) := by
   have : SigmaCompactSpace (H.backwardSurvivorDomain first k hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorDomain first k hle).isOpen)
   set t := t₀ + T / q with ht
   have ht₀D : t₀ ∈ (RealTimeInterval.closedOpen (H.time first) s
-      (H.time_lt_of_le_C12X G hle)).carrier := ht₀
+      (H.time_lt_of_le G hle)).carrier := ht₀
   have hscal : P.flow.scalar t (Ξ z) = G.flow.scalar t y := by
     rw [P.scalar_eq ⟨htk, hts⟩, hyz]
   have hSscal : S.scalar T z = q⁻¹ * G.flow.scalar t y := by
@@ -275,7 +272,7 @@ theorem SurvivorNeckPackage_C12X.full_of_model (P : H.SurvivorNeckPackage_C12X k
     exact (mul_pos_iff_of_pos_left (inv_pos.mpr hq)).mp h
   have hD : Icc (T - (S.scalar T z)⁻¹) T ⊆
       (parabolicInterval (RealTimeInterval.closedOpen (H.time first) s
-        (H.time_lt_of_le_C12X G hle)) t₀ q ht₀D).carrier := by
+        (H.time_lt_of_le G hle)) t₀ q ht₀D).carrier := by
     intro σ hσ
     change t₀ + σ / q ∈ Ico (H.time first) s
     rw [hSscal, mul_inv, inv_inv] at hσ
@@ -289,7 +286,7 @@ theorem SurvivorNeckPackage_C12X.full_of_model (P : H.SurvivorNeckPackage_C12X k
       rw [parabolicSolution_metric, hS τ, localPullMetric_scaleMetric]
       rfl) hD
   let nk₂ := (nk₁.ofParabolic t₀ q hq ht₀D T).castTime (show parabolicTime t₀ q T = t from rfl)
-  let nk₃ : StrongNeck P.flow eps (Ξ z) t := C12X_S16G.strongNeck_ofLocalPullback_C12X hΞ hinj nk₂
+  let nk₃ : StrongNeck P.flow eps (Ξ z) t := Topology.strongNeck_ofLocalPullback hΞ hinj nk₂
   exact P.full_of_strongNeck (Ξ z) hyz htk hdepth nk₃
 
 end ObservedHistory

@@ -49,13 +49,13 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 open Classical in
-def firstKeepTags_GAF5_BAUGP (r : ℝ) : Finset (CGPTag_BAUGP L Z) :=
+def firstKeepTags_GAF5_BAUGP (r : ℝ) : Finset (BlockTag L Z) :=
   Finset.univ.filter fun t => ∀ a : CGPMarkerIndex_BAUGP L, cgpMarkerTag_BAUGP L Z a = t →
     r / 2 < ρ (cgpMarkerCentre_BAUGP L a)
 
 open Classical in
-theorem firstKeep_own_GAF5_BAUGP (j : L.circle.finite_centres.toFinset) :
-    (.inl j : CGPTag_BAUGP L Z) ∈ firstKeepTags_GAF5_BAUGP L Z (ρ j.1) := by
+theorem first_keep_own (j : L.circle.finite_centres.toFinset) :
+    (.inl j : BlockTag L Z) ∈ firstKeepTags_GAF5_BAUGP L Z (ρ j.1) := by
   rw [firstKeepTags_GAF5_BAUGP, Finset.mem_filter]
   refine ⟨Finset.mem_univ _, fun a ha => ?_⟩
   have hr := hρ j.1
@@ -68,7 +68,7 @@ theorem firstKeep_own_GAF5_BAUGP (j : L.circle.finite_centres.toFinset) :
   · exact absurd ha (by simp [cgpMarkerTag_BAUGP])
 
 open Classical in
-theorem firstKeep_marker_GAF5_BAUGP {r : ℝ} (a : CGPMarkerIndex_BAUGP L)
+theorem first_keep_marker {r : ℝ} (a : CGPMarkerIndex_BAUGP L)
     (ha : ρ (cgpMarkerCentre_BAUGP L a) ≤ r / 2) : cgpMarkerTag_BAUGP L Z a ∉
         firstKeepTags_GAF5_BAUGP L Z r := by
   rw [firstKeepTags_GAF5_BAUGP, Finset.mem_filter]
@@ -76,20 +76,20 @@ theorem firstKeep_marker_GAF5_BAUGP {r : ℝ} (a : CGPMarkerIndex_BAUGP L)
   exact absurd (h a rfl) (not_lt.mpr ha)
 
 open Classical in
-theorem firstPrune_marker_GAF5_BAUGP {r : ℝ} (a : CGPMarkerIndex_BAUGP L)
-    (ha : ρ (cgpMarkerCentre_BAUGP L a) ≤ r / 2) (y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) :
+theorem first_prune_marker {r : ℝ} (a : CGPMarkerIndex_BAUGP L)
+    (ha : ρ (cgpMarkerCentre_BAUGP L a) ≤ r / 2) (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
     blockMarkerCLM (cgpMarkerTag_BAUGP L Z a) (blockRestrict (firstKeepTags_GAF5_BAUGP L Z r) y) =
         0 := by
-  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (firstKeep_marker_GAF5_BAUGP L Z a
+  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (first_keep_marker L Z a
       ha)]
   rfl
 
 open Classical in
-theorem firstPrune_globalMap_GAF5_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem first_prune_global_map (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) :
-    blockRestrict (firstKeepTags_GAF5_BAUGP L Z (ρ i)) (cgpGlobalMap_BAUGP L Z x) =
-        cgpGlobalMap_BAUGP L Z x := by
+    blockRestrict (firstKeepTags_GAF5_BAUGP L Z (ρ i)) (globalBlockMap L Z x) =
+        globalBlockMap L Z x := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
   split_ifs with ht
@@ -99,8 +99,8 @@ theorem firstPrune_globalMap_GAF5_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     obtain ⟨a, rfl, ha⟩ := ht (Finset.mem_univ _)
     have hcut : cgpMarkerCutoff_BAUGP L a x = 0 := by
       by_contra hne
-      have h1 := cgpMarkerCutoff_scale_lip_GAF4_BAUGP L hΔ hΛ hsmall a x hne
-      have h2 := scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
+      have h1 := ratio_bounds_of_cutoff_ne_zero L hΔ hΛ hsmall a x hne
+      have h2 := scale_mem_of_dist_lt L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
       have hri := hρ i
       linarith only [hri, ha, h1.2, h2.1]
     have hb := cgpGlobalMap_markerBlock_GAF2_BAUGP L Z a x
@@ -112,15 +112,15 @@ theorem firstPrune_globalMap_GAF5_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     exact Prod.ext hb.1 hb.2
 
 open Classical in
-theorem firstPrune_mvfderiv_GAF5_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem first_prune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockRestrict (firstKeepTags_GAF5_BAUGP L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP L Z)
+    blockRestrict (firstKeepTags_GAF5_BAUGP L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z)
         x w) =
-      mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP L Z) x w :=
-  clm_mvfderiv_eq_of_eventuallyEq_GAF5 _
+      mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) x w :=
+  clm_mvfderiv_eq_of_eventuallyEq _
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
-      firstPrune_globalMap_GAF5_BAUGP L Z hΔ hΛ hsmall hΛ200 hy) w
+      first_prune_global_map L Z hΔ hΛ hsmall hΛ200 hy) w
 
 end Family
 

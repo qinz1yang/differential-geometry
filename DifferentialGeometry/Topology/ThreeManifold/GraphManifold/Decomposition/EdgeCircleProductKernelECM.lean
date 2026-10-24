@@ -14,15 +14,15 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsKernel_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsKernel : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothKernel_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothKernel : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 attribute [local instance] finrank_real_complex_fact'
 
-local instance closedCellNonemptyKernel_ECM : Nonempty (ClosedCell 2) :=
+local instance closedCellNonemptyKernel : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
 theorem contMDiff_fibreReturnMap_ECM {M : Type u} [TopologicalSpace M]
@@ -49,7 +49,7 @@ theorem contMDiff_fibreReturnMap_ECM {M : Type u} [TopologicalSpace M]
   rw [hlift]
   exact hφ.contMDiff_lift hg hgf
 
-theorem exists_monodromy_ECM {M : Type u} [TopologicalSpace M]
+theorem exists_monodromy {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] (ι : M → N)
@@ -79,7 +79,7 @@ section Orientation
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
   [IsManifold (𝓡∂ 3) ∞ M]
 
-theorem monodromy_preservesOrientation_ECM [ConnectedSpace M]
+theorem monodromy_preservesOrientation [ConnectedSpace M]
     (oM : ManifoldOrientation (𝓡∂ 3) M 3) {p : M → Circle} (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
     {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 3)) (𝓡∂ 3) ∞ (fun x : ℝ × M => Φ x.1 x.2))
@@ -283,7 +283,7 @@ theorem contMDiff_liftFlowTurnInv_ECM {M : Type*} [TopologicalSpace M]
       (invFun fibre (Φ (-(2 * Real.pi * (σ q + 1))) q))) = K (σ q + 1) (g q)
     rw [Diffeomorph.apply_symm_apply, ← hfK, Function.leftInverse_invFun hfibre_inj]
 
-theorem mfderiv_fibre_injective_ECM {M : Type u} [TopologicalSpace M]
+theorem mfderiv_fibre_injective {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] (ι : M → N)
@@ -295,7 +295,7 @@ theorem mfderiv_fibre_injective_ECM {M : Type u} [TopologicalSpace M]
     at hinj
   exact Function.Injective.of_comp hinj
 
-theorem diskCircle_cut_returnMap_ECM {M : Type u} [TopologicalSpace M]
+theorem diskCircle_cut_returnMap {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
@@ -317,12 +317,12 @@ theorem diskCircle_cut_returnMap_ECM {M : Type u} [TopologicalSpace M]
           DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation := by
   obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_circleLiftFlow_of_boundary_submersion p hp hsub hbd
   have hinj : Injective fibre := hφ.isEmbedding.injective.of_comp
-  obtain ⟨μ, hμ⟩ := exists_monodromy_ECM ι hι hΦ hΦadd hΦp hfibre_sm hinj hφ hrange
-  exact ⟨Φ, hΦ, hΦadd, hΦp, μ, hμ, monodromy_preservesOrientation_ECM oM hp hΦ hΦ0 hΦadd hΦp
-    hfibre_sm (mfderiv_fibre_injective_ECM ι hι hfibre_sm hφ) hrange μ hμ
+  obtain ⟨μ, hμ⟩ := exists_monodromy ι hι hΦ hΦadd hΦp hfibre_sm hinj hφ hrange
+  exact ⟨Φ, hΦ, hΦadd, hΦp, μ, hμ, monodromy_preservesOrientation oM hp hΦ hΦ0 hΦadd hΦp
+    hfibre_sm (mfderiv_fibre_injective ι hι hfibre_sm hφ) hrange μ hμ
     DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation⟩
 
-theorem diskReturnMap_product_correction_ECM
+theorem diskReturnMap_product_correction
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)
     (hμ : μ.preservesOrientation
       DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation
@@ -334,7 +334,7 @@ theorem diskReturnMap_product_correction_ECM
   exists_diskIsotopy_from_refl_of_preservesOrientation
     DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation μ hμ
 
-theorem diskReturnMap_seam_isotopy_ECM {M : Type u} [TopologicalSpace M]
+theorem diskReturnMap_seam_isotopy {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M))
     (fibre : ClosedCell 2 → M) (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2)
     (hμ : ∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x))
@@ -346,12 +346,12 @@ theorem diskReturnMap_seam_isotopy_ECM {M : Type u} [TopologicalSpace M]
       ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞ (fun x : ClosedCell 2 × ℝ => (K x.2).symm x.1) ∧
       ∃ ε : ℝ, 0 < ε ∧ (∀ t x, t < ε → K t x = x) ∧
         (∀ t x, 1 - ε < t → Φ (2 * Real.pi) (fibre (K t x)) = fibre x) := by
-  obtain ⟨K, hK, hKi, ε, hε, hlo, hhi⟩ := diskReturnMap_product_correction_ECM μ.symm
+  obtain ⟨K, hK, hKi, ε, hε, hlo, hhi⟩ := diskReturnMap_product_correction μ.symm
     (Diffeomorph.preservesOrientation_symm hμo)
   refine ⟨K, hK, hKi, ε, hε, hlo, fun t x ht => ?_⟩
   rw [hhi t x ht, ← hμ, Diffeomorph.apply_symm_apply]
 
-theorem edge_circle_product_kernel_ECM {M : Type u} [TopologicalSpace M]
+theorem edge_circle_product_kernel {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
@@ -365,9 +365,9 @@ theorem edge_circle_product_kernel_ECM {M : Type u} [TopologicalSpace M]
     (fibre : ClosedCell 2 → M) (hfibre_sm : ContMDiff (𝓡∂ 2) (𝓡∂ 3) ∞ fibre)
     (hφ : IsSmoothEmbedding (𝓡∂ 2) J' ∞ (ι ∘ fibre)) (hrange : range fibre = p ⁻¹' {1}) :
     ∃ T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M, ∀ q, p (T q) = q.2 := by
-  obtain ⟨Φ, hΦ, hΦadd, hΦp, μ, hμ, hμo⟩ := diskCircle_cut_returnMap_ECM oM ι hι p hp hsub hbd
+  obtain ⟨Φ, hΦ, hΦadd, hΦp, μ, hμ, hμo⟩ := diskCircle_cut_returnMap oM ι hι p hp hsub hbd
     fibre hfibre_sm hφ hrange
-  obtain ⟨K, hK, hKi, ε, hε, hlo, hhi⟩ := diskReturnMap_seam_isotopy_ECM Φ fibre μ hμ hμo
+  obtain ⟨K, hK, hKi, ε, hε, hlo, hhi⟩ := diskReturnMap_seam_isotopy Φ fibre μ hμ hμo
   have hinj : Injective fibre := hφ.isEmbedding.injective.of_comp
   let T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M :=
     { toFun := liftFlowTurnMap Φ fibre K
@@ -385,7 +385,7 @@ theorem edge_circle_product_kernel_ECM {M : Type u} [TopologicalSpace M]
   change p (Φ (2 * Real.pi * circleTurnAngle z) (fibre (K (circleTurnAngle z) x))) = z
   rw [hΦp, hp1, mul_one, exp_circleTurnAngle]
 
-theorem range_slice_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
+theorem range_slice_edge_circle_product {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {p : M → Circle}
     (T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M) (hT : ∀ q, p (T q) = q.2)
     (z : Circle) : range (fun x : ClosedCell 2 => T (x, z)) = p ⁻¹' {z} := by
@@ -403,7 +403,7 @@ theorem range_slice_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
     change T ((T.symm y).1, z) = y
     rw [← h3, Diffeomorph.apply_symm_apply]
 
-theorem isBoundaryPoint_edge_circle_product_ECM {M : Type u} [TopologicalSpace M]
+theorem isBoundaryPoint_edge_circle_product {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M]
     (T : (ClosedCell 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ M) {x : ClosedCell 2} (z : Circle) :
     (𝓡∂ 3).IsBoundaryPoint (T (x, z)) ↔ x ∈ diskRim := by

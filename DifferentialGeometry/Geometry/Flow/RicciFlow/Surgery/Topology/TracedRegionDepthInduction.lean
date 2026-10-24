@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionDepthStep
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -69,7 +70,7 @@ private theorem scalar_le_on_ball_extendHorizon_of_final_slab
   rw [H.stageMetric_extendHorizon_last hT S hS S.lt, htt]
   exact hball
 
-theorem exists_scalar_le_along_backward_traces_of_final_slab_window
+theorem exists_scalar_le_along_backward_traces_of_slab_window
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
@@ -119,7 +120,7 @@ theorem exists_scalar_le_along_backward_traces_of_final_slab_window
               ((H.extendHorizon t hT S hS).toHistory.activeStage_mono hvt)) ≤
             2 * (Q * S.flow.scalar t y) := by
   obtain ⟨εcone, hεcone, hbound⟩ :=
-    exists_scalar_bound_at_distance_of_final_slab_window.{u} κ C1 C2 hκ Ctime Cgrad hphi
+    exists_scalar_bound_at_distance_of_slab_window.{u} κ C1 C2 hκ Ctime Cgrad hphi
   refine ⟨εcone, hεcone, fun ε hε A hA => ?_⟩
   obtain ⟨Q, Λ, hQ1, hΛ1, hQ⟩ := hbound ε hε A hA
   refine ⟨Q, Λ, hQ1, hΛ1, ?_⟩

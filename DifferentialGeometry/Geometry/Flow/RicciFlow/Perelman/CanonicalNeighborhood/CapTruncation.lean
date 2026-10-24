@@ -1,7 +1,9 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-import DifferentialGeometry.Geometry.Neck.SphericalBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 open private exists_compactDomain_of_cylinder_slab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 open private slab_boundary_chart from DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
@@ -219,7 +221,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
-open private SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar from DifferentialGeometry.Geometry.Neck.SphericalBarrier
+open private SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
 
 set_option autoImplicit false
 noncomputable section

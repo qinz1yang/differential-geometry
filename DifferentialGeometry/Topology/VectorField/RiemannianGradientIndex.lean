@@ -1,4 +1,4 @@
-import DifferentialGeometry.Tensor.QuadraticForm.MetricSignature
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.MetricSignature
 import DifferentialGeometry.Topology.VectorField.GradientLinearization
 import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
 import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization

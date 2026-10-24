@@ -7,6 +7,7 @@ import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.TietzeExtension
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

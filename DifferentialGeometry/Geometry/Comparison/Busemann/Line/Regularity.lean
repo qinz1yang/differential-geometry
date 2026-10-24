@@ -78,10 +78,10 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_contDiffOn_ball
       min r ε / 2 ≤ min r ε := by linarith
       _ ≤ ε := min_le_right _ _
   have hball_r : Metric.ball c ρ ⊆ Metric.ball c r :=
-    Metric.ball_subset_ball hρ_le_r
+    _root_.Metric.ball_subset_ball hρ_le_r
   have hball_target :
       Metric.ball c ρ ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
-    (Metric.ball_subset_ball hρ_le_ε).trans hε_sub
+    (_root_.Metric.ball_subset_ball hρ_le_ε).trans hε_sub
   have hu_small : ∀ k : ℕ,
       Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k 2 u (Metric.ball c ρ) := by

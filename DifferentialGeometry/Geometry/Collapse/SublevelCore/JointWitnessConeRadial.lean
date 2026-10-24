@@ -1,5 +1,25 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -123,7 +143,7 @@ theorem exists_scale_eventually_cone_radial_witnesses
     have hinv : (Hb i)⁻¹ ≤ (60 * R)⁻¹ := inv_anti₀ h60R h60
     have hsq : (Hb i)⁻¹ ^ 2 ≤ (60 * R)⁻¹ ^ 2 :=
       pow_le_pow_left₀ (inv_nonneg.mpr (h60R.le.trans h60)) hinv 2
-    refine (hsec i y (Metric.ball_subset_ball (by linarith) hy)).mono ?_
+    refine (hsec i y (_root_.Metric.ball_subset_ball (by linarith) hy)).mono ?_
     have hid : (60 * R)⁻¹ ^ 2 = (1 / 60) ^ 2 * R⁻¹ ^ 2 := by
       rw [mul_inv, ← mul_pow, one_div]
     linarith

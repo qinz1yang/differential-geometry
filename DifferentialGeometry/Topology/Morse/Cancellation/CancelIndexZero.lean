@@ -5,7 +5,7 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}

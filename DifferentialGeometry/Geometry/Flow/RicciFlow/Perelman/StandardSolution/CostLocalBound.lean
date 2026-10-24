@@ -1,6 +1,7 @@
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostEndpoint
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

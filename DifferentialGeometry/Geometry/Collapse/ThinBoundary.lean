@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
 import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Order.CompletePartialOrder
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def CuspEmbedding.ofSlice_C4 {W : CompactCarrier.{u}}
+def CuspEmbedding.ofSlice {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (cusp : HyperbolicCusp) (toFun : CuspHalfSpace → W.Carrier)
     (contMDiffOn : ContMDiffOn halfCollarModel W.model (K + 1) toFun cuspDomain)
@@ -33,13 +35,13 @@ def CuspEmbedding.ofSlice_C4 {W : CompactCarrier.{u}}
   isEmbedding := isEmbedding
   immersion := immersion
   boundary_image := boundary_image
-  boundary_preimage := fun {_} hp => boundary_preimage_C4
+  boundary_preimage := fun {_} hp => boundary_preimage
     (contMDiffOn.continuousOn.mono le_rfl)
     (fun x hx y hy hxy => congrArg Subtype.val (isEmbedding.injective (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy))
     (fun t => hX (boundary_image ▸ ⟨t, rfl⟩)) hp
   metric_error := metric_error
 
-def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
+def NearlyCuspidalBoundary.ofCollars {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (n : ℕ) (hn : 0 < n) (X : Fin n → Set W.Carrier)
     (e : ∀ i, CuspEmbedding W g K δ (X i))
@@ -90,9 +92,9 @@ def NearlyCuspidalBoundary.ofCollars_C4 {W : CompactCarrier.{u}}
     exact mul_le_mul_of_nonneg_left hdD (Real.sqrt_nonneg _)
   collar := fun i => (e i).weaken (le_max_left _ _)
 
-theorem deepTorus_edist_C4 (H : HyperbolicCusp) (S D₀ : ℝ)
+theorem deepTorus_edist (H : HyperbolicCusp) (S D₀ : ℝ)
     (h : ∀ x y : Topology.Torus, riemannianEDistOf H.torusMetric x y ≤ ENNReal.ofReal D₀) (x y : Topology.Torus) :
-    riemannianEDistOf (DifferentialGeometry.RicciFlow.LongTime.deepCusp_CPA H S).torusMetric x y ≤
+    riemannianEDistOf (DifferentialGeometry.RicciFlow.LongTime.deepCusp H S).torusMetric x y ≤
       ENNReal.ofReal (Real.exp (-S / 2) * D₀) := by
   change riemannianEDistOf (scaleMetric (Real.exp (-S)) (Real.exp_pos _) H.torusMetric) x y ≤ _
   rw [edistOf_scale, ← Real.exp_half, ENNReal.ofReal_mul (Real.exp_pos _).le]
@@ -100,22 +102,22 @@ theorem deepTorus_edist_C4 (H : HyperbolicCusp) (S D₀ : ℝ)
 
 section Inhabitant
 
-def doubleCuspEmbeddingOfSlice_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
+def doubleCuspEmbeddingOfSlice (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0
       (doubleCuspBoundary.{u} i) :=
-  CuspEmbedding.ofSlice_C4 (doubleCuspEmbedding.{u} a ha K i).cusp
+  CuspEmbedding.ofSlice (doubleCuspEmbedding.{u} a ha K i).cusp
     (doubleCuspEmbedding.{u} a ha K i).toFun (doubleCuspEmbedding.{u} a ha K i).contMDiffOn
     (doubleCuspEmbedding.{u} a ha K i).isEmbedding (doubleCuspEmbedding.{u} a ha K i).immersion
     (doubleCuspEmbedding.{u} a ha K i).boundary_image
     (fun _ hx => doubleCuspBoundary_cover.{u} ▸ mem_iUnion.mpr ⟨i, hx⟩)
     (doubleCuspEmbedding.{u} a ha K i).metric_error
 
-def doubleCuspNCB_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
+def doubleCuspNCB (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K
       (max 0 (Real.sqrt (1 + 0) * (a * D))) :=
-  NearlyCuspidalBoundary.ofCollars_C4 2 (by norm_num) doubleCuspBoundary.{u}
-    (fun i => doubleCuspEmbeddingOfSlice_C4.{u} a ha K i) doubleCuspBoundary_disjoint
+  NearlyCuspidalBoundary.ofCollars 2 (by norm_num) doubleCuspBoundary.{u}
+    (fun i => doubleCuspEmbeddingOfSlice.{u} a ha K i) doubleCuspBoundary_disjoint
     doubleCuspBoundary_cover.{u} (a * D) (mul_nonneg ha.le hD) (fun i x y => by
       change riemannianEDistOf (doubleCuspEmbedding.{u} a ha K i).cusp.torusMetric x y ≤ _
       rw [doubleCuspEmbedding_torusMetric, edistOf_scale, Real.sqrt_sq ha.le,
@@ -124,14 +126,14 @@ def doubleCuspNCB_C4 (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
 
 theorem doubleCuspNCB_C4_count (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
-    (doubleCuspNCB_C4.{u} a ha K D hD hbound).count = 2 := rfl
+    (doubleCuspNCB.{u} a ha K D hD hbound).count = 2 := rfl
 
-theorem exists_doubleCuspNCB_C4 (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+theorem exists_doubleCuspNCB (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (a : ℝ) (ha : 0 < a) (B : NearlyCuspidalBoundary annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K δ), B.count = 2 := by
-  obtain ⟨D, hD, hb⟩ := exists_standardCuspTorus_diameter_INST
-  obtain ⟨a, ha, -, haD⟩ := exists_doubleCuspScale_INST hD hδ
-  refine ⟨a, ha, (doubleCuspNCB_C4.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
+  obtain ⟨D, hD, hb⟩ := exists_standardCuspTorus_diameter
+  obtain ⟨a, ha, -, haD⟩ := exists_doubleCuspScale hD hδ
+  refine ⟨a, ha, (doubleCuspNCB.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
   rw [add_zero, Real.sqrt_one, one_mul]
   exact max_le hδ.le haD
 

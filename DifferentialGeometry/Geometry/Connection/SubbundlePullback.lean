@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Equiv
 import DifferentialGeometry.Geometry.Connection.Subbundle
 
 noncomputable section

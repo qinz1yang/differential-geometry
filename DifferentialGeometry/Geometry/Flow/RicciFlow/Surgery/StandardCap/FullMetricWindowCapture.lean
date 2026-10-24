@@ -212,7 +212,7 @@ theorem finiteFullPreparedMetric_window_image_subset_normalized_tip_ball
     (scaleMetric Q (d b).scalar_pos gRet) F
     (isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
     zero_lt_one (fun y v => ?_) ((w b).data.tip) ((w b).window x)
-  · simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hd
+  · simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hd
     exact hd.trans_lt hsrc
   · rw [scaleMetric_inner, scaleMetric_inner, one_mul]
     exact le_of_eq (congrArg (fun z => Q*z)

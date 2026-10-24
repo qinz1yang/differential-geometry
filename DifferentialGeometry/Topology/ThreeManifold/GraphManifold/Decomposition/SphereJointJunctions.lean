@@ -10,11 +10,11 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-def sphereJunctions : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains
+def sphereJunctions : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains
     sphereCuspCores sphereSlimPieces sphereEdgeBundle sphereCircleBundle where
   cover := sphere_cover
   interiors_disjoint := sphere_interiors_disjoint
@@ -29,9 +29,9 @@ def sphereJunctions : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZer
   edge_region := sphere_edge_region
   local_faces := sphere_local_faces
   region_eq := sphere_region_eq
-  frontier_M2 := sphere_frontier_M2
+  frontier_M2 := sphere_frontier
   region_boundary := sphere_region_boundary
-  slim_M2 := sphere_slim_M2
+  slim_M2 := sphere_slim
   shared_removed := sphere_shared_removed
 
 theorem sphereJunctions_horizontal :
@@ -71,9 +71,9 @@ theorem sphereSharedNear_off_region :
   change sphereHeight x ≤ -4 / 5 at h1
   linarith
 
-theorem sphereSharedSafe_off_region (σ : ActualSharedFace sphereSlimPieces) :
+theorem sphereSharedSafe_off_region (σ : SharedFace sphereSlimPieces) :
     Disjoint (closure (sphereSharedSafeFamily σ : Set sphereW.Carrier))
       sphereCircleBundle.region :=
   sphereSharedNear_off_region
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

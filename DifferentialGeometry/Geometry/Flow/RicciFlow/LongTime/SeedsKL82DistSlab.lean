@@ -12,7 +12,7 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem upperRightDiniLE_of_hasDerivAt_O11 {f : ℝ → ℝ} {x d : ℝ} (h : HasDerivAt f d x) :
+theorem upperRightDiniLE_of_hasDerivAt {f : ℝ → ℝ} {x d : ℝ} (h : HasDerivAt f d x) :
     UpperRightDiniLE f x d := by
   intro ε hε
   have ht : Tendsto (slope f x) (𝓝[≠] x) (𝓝 d) := hasDerivAt_iff_tendsto_slope.mp h
@@ -20,7 +20,7 @@ theorem upperRightDiniLE_of_hasDerivAt_O11 {f : ℝ → ℝ} {x d : ℝ} (h : Ha
     ht.mono_left (nhdsWithin_mono _ fun y hy => ne_of_gt hy)
   exact ht'.eventually (Iic_mem_nhds (by linarith : d < d + ε))
 
-theorem upperRightDiniLE_comp_add_O11 {g : ℝ → ℝ} {x c d : ℝ}
+theorem upperRightDiniLE_comp_add {g : ℝ → ℝ} {x c d : ℝ}
     (h : UpperRightDiniLE g (x + c) d) : UpperRightDiniLE (fun y => g (y + c)) x d := by
   intro ε hε
   have hmap : Tendsto (fun y => y + c) (𝓝[>] x) (𝓝[>] (x + c)) := by
@@ -45,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
+theorem dist_le_of_ricci_inv_time [PreconnectedSpace M]
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3) {a v0 v1 C : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
     (hv01 : v0 ≤ v1) (hreg : Ioc v0 v1 ⊆ D.regular)
@@ -116,7 +116,7 @@ theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
       hreg' hcomp' (fun _ : ℝ => x) (fun _ : ℝ => y) contMDiffAt_const contMDiffAt_const
       (hspeed x) (hspeed y) hRic'
     have hshift : UpperRightDiniLE (fun s'' => d (T - s'')) s (8 * c / Real.sqrt t' + 0 + 0) := by
-      have h := upperRightDiniLE_comp_add_O11 (c := t' - s)
+      have h := upperRightDiniLE_comp_add (c := t' - s)
         (g := fun s' => (riemannianEDistOf (I := I) (S.base.metric ((T - s + t') - s'))
           ((fun _ : ℝ => x) s') ((fun _ : ℝ => y) s')).toReal)
         (x := s) (d := 8 * c / Real.sqrt t' + 0 + 0) (by
@@ -133,7 +133,7 @@ theorem dist_le_of_ricci_inv_time_O11 [PreconnectedSpace M]
     have hin : HasDerivAt (fun s'' : ℝ => T - s'' - a) (-1) s := by
       simpa using ((hasDerivAt_id s).const_sub T).sub_const a
     have hsq := (hin.sqrt hva.ne').const_mul (16 * c)
-    have hcorr := upperRightDiniLE_of_hasDerivAt_O11 hsq
+    have hcorr := upperRightDiniLE_of_hasDerivAt hsq
     have hsum := upperRightDiniLE_add hshift hcorr
     have hzero : 8 * c / Real.sqrt t' + 0 + 0 + 16 * c * (-1 / (2 * Real.sqrt (T - s - a))) = 0 := by
       rw [← ht']

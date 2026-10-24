@@ -1,11 +1,11 @@
 import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
 import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 
 noncomputable section
 

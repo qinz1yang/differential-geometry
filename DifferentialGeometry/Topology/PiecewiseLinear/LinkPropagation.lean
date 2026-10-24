@@ -15,16 +15,16 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M} {α : Type*}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M} {α : Type*}
 
 omit [FiniteDimensional ℝ Ea] in
 private theorem section34_incident_edges_share_other_face
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hws : Section34Incident w.1 s.1) {v : Ea} (hwv : w.1 = {v}) (hv : {v} ∉ 𝒦.complex.faces)
-    {e : Section34EdgeIndex 𝒦 𝒦'} (hwe : w.1 ⊆ e.1) :
-    ∃ t : Section34SimplexIndex 𝒦 3, t ≠ s ∧
-      ∀ d : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Section34Incident d.1 t.1 := by
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hws : Incident w.1 s.1) {v : Ea} (hwv : w.1 = {v}) (hv : {v} ∉ 𝒦.complex.faces)
+    {e : EdgeIndex 𝒦 𝒦'} (hwe : w.1 ⊆ e.1) :
+    ∃ t : SimplexIndex 𝒦 3, t ≠ s ∧
+      ∀ d : EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Incident d.1 t.1 := by
   classical
   have hsub := hcut.2.1
   have hmap := hcut.2.2.1
@@ -53,14 +53,14 @@ private theorem section34_incident_edges_share_other_face
   rw [← heq] at hdD
   exact hdD.trans (convexHull_mono (Finset.coe_subset.mpr hσt))
 
-theorem Section34CutFrame.eq_on_incident_edges_of_eq_on_other_faces
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hws : Section34Incident w.1 s.1) (c : Section34EdgeIndex 𝒦 𝒦' → α)
-    (hface : ∀ t : Section34SimplexIndex 𝒦 3, t ≠ s →
-      ∀ e d : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
-        Section34Incident e.1 t.1 → Section34Incident d.1 t.1 → c e = c d) :
-    ∀ e d : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w.1 ⊆ d.1 → c e = c d := by
+theorem CutFrame.eq_on_incident_edges_of_eq_on_other_faces
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hws : Incident w.1 s.1) (c : EdgeIndex 𝒦 𝒦' → α)
+    (hface : ∀ t : SimplexIndex 𝒦 3, t ≠ s →
+      ∀ e d : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
+        Incident e.1 t.1 → Incident d.1 t.1 → c e = c d) :
+    ∀ e d : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w.1 ⊆ d.1 → c e = c d := by
   classical
   let _ : DecidableEq Ea := fun a b => Classical.propDecidable (a = b)
   obtain ⟨v, hwv⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -85,7 +85,7 @@ theorem Section34CutFrame.eq_on_incident_edges_of_eq_on_other_faces
   choose f hfw hfE hfuniq using fun x : L.vertices =>
     exists_unique_section34_edge_at_coarse_edge hsub hmap w hwv
       (hneighbor x).2 (Finset.card_pair (hneighbor x).1.symm) (by simp)
-  have hsurj : ∀ e : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → ∃ x, e = f x := by
+  have hsurj : ∀ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → ∃ x, e = f x := by
     intro e hwe
     obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
     have hvE : v ∈ E := mem_of_mem_convexHull_of_singleton_mem 𝒦.complex hv hE
@@ -124,7 +124,7 @@ theorem Section34CutFrame.eq_on_incident_edges_of_eq_on_other_faces
     have hpq' : (p : Ea) ≠ (q : Ea) := fun h => hpq.1.1 (Subtype.ext h)
     obtain ⟨-, hvpq, htri⟩ :=
       (SimplicialComplex.mem_geometricLink_singleton 𝒦.complex v {(p : Ea), (q : Ea)}).mp hpq.1.2
-    let t : Section34SimplexIndex 𝒦 3 :=
+    let t : SimplexIndex 𝒦 3 :=
       ⟨insert v {(p : Ea), (q : Ea)}, htri,
         by rw [Finset.card_insert_of_notMem hvpq, Finset.card_pair hpq']⟩
     have hts : t ≠ s := by

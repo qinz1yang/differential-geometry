@@ -23,14 +23,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Carrier
 
 variable {W : CompactCarrier.{0}} {ι : Type*}
 
-theorem interior_sublevel_eq_BGR {t : W.Carrier → ℝ} (ht : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ t)
+theorem interior_sublevel_eq {t : W.Carrier → ℝ} (ht : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ t)
     (hreg : ∀ x, t x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) t x ≠ 0)
     (hint : ∀ x, t x = 0 → W.model.IsInteriorPoint x) :
     interior {x | t x ≤ 0} = {x | t x < 0} := by
@@ -48,7 +48,7 @@ theorem interior_sublevel_eq_BGR {t : W.Carrier → ℝ} (ht : ContMDiff W.model
       have h := DifferentialGeometry.Manifold.mfderiv_const_sub_real hd 0
       have h' : -(show E3 →L[ℝ] ℝ from mfderiv W.model 𝓘(ℝ, ℝ) t x) = 0 := h.symm.trans h0'
       exact neg_eq_zero.mp h'
-    have hcl := mem_closure_lt_of_mfderiv_ne_zero_BGR (f := fun y => 0 - t y) (hint x h0) hne
+    have hcl := mem_closure_lt_of_mfderiv_ne_zero (f := fun y => 0 - t y) (hint x h0) hne
     rw [mem_closure_iff_nhds] at hcl
     obtain ⟨y, hyU, hy⟩ := hcl _ (mem_interior_iff_mem_nhds.mp hx)
     have h1 : t y ≤ 0 := hyU
@@ -56,7 +56,7 @@ theorem interior_sublevel_eq_BGR {t : W.Carrier → ℝ} (ht : ContMDiff W.model
     rw [h0] at h2
     linarith
 
-theorem compl_interior_iUnion_sublevel_BGR [Fintype ι] {t : ι → W.Carrier → ℝ}
+theorem compl_interior_iUnion_sublevel [Fintype ι] {t : ι → W.Carrier → ℝ}
     (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
     (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
     (hint : ∀ i x, t i x = 0 → W.model.IsInteriorPoint x)
@@ -64,8 +64,8 @@ theorem compl_interior_iUnion_sublevel_BGR [Fintype ι] {t : ι → W.Carrier �
     (interior (⋃ i, {x | t i x ≤ 0}))ᶜ = {x | 0 ≤ ∏ i, t i x} := by
   classical
   have hI : ∀ i, interior {x | t i x ≤ 0} = {x | t i x < 0} := fun i =>
-    interior_sublevel_eq_BGR (hsm i) (hreg i) (hint i)
-  rw [interior_iUnion_of_disjoint_closed_BGR
+    interior_sublevel_eq (hsm i) (hreg i) (hint i)
+  rw [interior_iUnion_of_disjoint_closed
     (fun i => isClosed_le (hsm i).continuous continuous_const) hdisj]
   simp_rw [hI]
   ext x
@@ -88,7 +88,7 @@ theorem compl_interior_iUnion_sublevel_BGR [Fintype ι] {t : ι → W.Carrier �
       exact mul_neg_of_neg_of_pos hneg (Finset.prod_pos hpos)
     linarith
 
-theorem exists_isManifold_of_sublevel_set_BGR {S : Set W.Carrier} (f : W.Carrier → ℝ)
+theorem exists_isManifold_of_sublevel_set {S : Set W.Carrier} (f : W.Carrier → ℝ)
     (hS : S = {x | f x ≤ 0}) (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
     (hint : ∀ x, f x = 0 → x ∈ W.interior) :
@@ -106,7 +106,7 @@ theorem exists_isManifold_of_sublevel_set_BGR {S : Set W.Carrier} (f : W.Carrier
     fun x => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_isBoundaryPoint_iff hf hreg hint
       (x := x)⟩
 
-theorem isManifold_compl_interior_union_BGR [Finite ι] {t : ι → W.Carrier → ℝ}
+theorem isManifold_compl_interior_union [Finite ι] {t : ι → W.Carrier → ℝ}
     (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
     (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
     (hint : ∀ i x, t i x = 0 → W.model.IsInteriorPoint x)
@@ -122,7 +122,7 @@ theorem isManifold_compl_interior_union_BGR [Finite ι] {t : ι → W.Carrier �
   classical
   let _ := Fintype.ofFinite ι
   have hset : S = {x | 0 - ∏ i, t i x ≤ 0} := by
-    rw [hS, compl_interior_iUnion_sublevel_BGR hsm hreg hint hdisj]
+    rw [hS, compl_interior_iUnion_sublevel hsm hreg hint hdisj]
     ext x
     simp only [mem_ofPred_eq]
     constructor <;> intro h <;> linarith
@@ -149,7 +149,7 @@ theorem isManifold_compl_interior_union_BGR [Finite ι] {t : ι → W.Carrier �
         (Finset.mem_univ j)).symm
     have hP : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (fun y => ∏ i, t i y) x :=
       ((contMDiff_finsetProd (fun i _ => hsm i)) x).mdifferentiableAt (by simp)
-    have hmul := mfderiv_mul_of_eq_zero_ZSP35 ((hsm j x).mdifferentiableAt (by simp))
+    have hmul := mfderiv_mul_of_eq_zero ((hsm j x).mdifferentiableAt (by simp))
       ((hR x).mdifferentiableAt (by simp)) hj
     have hne : mfderiv W.model 𝓘(ℝ, ℝ) (fun y => ∏ i, t i y) x ≠ 0 := by
       rw [hPeq, hmul]
@@ -163,7 +163,7 @@ theorem isManifold_compl_interior_union_BGR [Finite ι] {t : ι → W.Carrier �
   have hint' : ∀ x, (0 - ∏ i, t i x) = 0 → x ∈ W.interior := fun x hx => by
     obtain ⟨j, hj⟩ := hzero x hx
     exact hint j x hj
-  obtain ⟨cs, h1, h2, h3, h4⟩ := exists_isManifold_of_sublevel_set_BGR _ hset hf hreg' hint'
+  obtain ⟨cs, h1, h2, h3, h4⟩ := exists_isManifold_of_sublevel_set _ hset hf hreg' hint'
   refine ⟨cs, ?_⟩
   let _ := cs
   refine ⟨h1, h2, h3, fun x => (h4 x).trans (or_congr_right ⟨hzero x.1, fun ⟨j, hj⟩ => ?_⟩)⟩
@@ -179,58 +179,58 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspLevel_data {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-      (chainBoundaryU_BCG6K C.toChain.E i) y - 40) ∧
-    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x - 40 = 0 →
-      mfderiv W.model 𝓘(ℝ, ℝ) (fun y => S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) y - 40) x ≠ 0) ∧
-    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x - 40 = 0 → W.model.IsInteriorPoint x) ∧
-    {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x - 40 ≤ 0} = C.toChain.cuspCore_BIF i ∧
-    {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x - 40 = 0} = C.toChain.cuspFront_BIF i := by
-  have hεd := epsBoundary_lt_BGR hrd hrdc
+    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => S.packet.toBoundaryCollarPacket.coreLevel i
+      (chainBoundaryU C.toChain.E i) y - 40) ∧
+    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x - 40 = 0 →
+      mfderiv W.model 𝓘(ℝ, ℝ) (fun y => S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) y - 40) x ≠ 0) ∧
+    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x - 40 = 0 → W.model.IsInteriorPoint x) ∧
+    {x | S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x - 40 ≤ 0} = C.toChain.cuspCore i ∧
+    {x | S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x - 40 = 0} = C.toChain.cuspFront i := by
+  have hεd := epsBoundary_lt hrd hrdc
   have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3 i
   have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
   have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R_BCG6K hεd hc₃
-  have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU_BCG6K C.toChain.E i) :=
-    contMDiff_chainBoundaryU_BCG6K (C.stage_smooth_BAUGD 3) i
-  have hcore : C.toChain.cuspCore_BIF i = {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-      (chainBoundaryU_BCG6K C.toChain.E i) x ≤ 40} :=
-    S.packet.toBoundaryCollarPacket.cuspCore_eq_BCG6K hεd hBI hBFM
-  have hfront : C.toChain.cuspFront_BIF i = {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-      (chainBoundaryU_BCG6K C.toChain.E i) x = 40} :=
-    S.packet.toBoundaryCollarPacket.cuspFront_eq_BCG6K hεd hBI hBFM
-  refine ⟨(S.packet.toBoundaryCollarPacket.contMDiff_coreLevel_BCG6K i hu).sub contMDiff_const,
+  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) :=
+    contMDiff_chainBoundaryU (C.stage_smooth 3) i
+  have hcore : C.toChain.cuspCore i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+      (chainBoundaryU C.toChain.E i) x ≤ 40} :=
+    S.packet.toBoundaryCollarPacket.cuspCore_eq hεd hBI hBFM
+  have hfront : C.toChain.cuspFront i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+      (chainBoundaryU C.toChain.E i) x = 40} :=
+    S.packet.toBoundaryCollarPacket.cuspFront_eq hεd hBI hBFM
+  refine ⟨(S.packet.toBoundaryCollarPacket.contMDiff_coreLevel i hu).sub contMDiff_const,
     fun x hx => ?_, fun x hx => ?_, ?_, ?_⟩
-  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x = 40 := by linarith
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.mfderiv_sub_const_JN74]
-    exact S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero_BCG6K i
-      (cuspTolerance_le_thousandth_BCUSP1 _ _ _) hu C.toChain.c_two_pos_BCG6K.le hR
-      (fun y _ => (hBI y).1) (C.bcg04_derivative_on_boundary_chain_BGR i) (le_of_eq hx40)
-  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E i) x = 40 := by linarith
-    have hxF : x ∈ S.packet.toBoundaryCollarPacket.cuspFront_BCG6K i
-        (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E) := by
-      change x ∈ C.toChain.cuspFront_BIF i
+  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x = 40 := by linarith
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.mfderiv_sub_const]
+    exact S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero i
+      (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
+      (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)
+  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+        (chainBoundaryU C.toChain.E i) x = 40 := by linarith
+    have hxF : x ∈ S.packet.toBoundaryCollarPacket.cuspFront i
+        (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) := by
+      change x ∈ C.toChain.cuspFront i
       rw [hfront]
       exact hx40
-    exact (S.packet.toBoundaryCollarPacket.mem_strip_of_mem_front_BCG6K hεd hBI hxF).2
+    exact (S.packet.toBoundaryCollarPacket.mem_strip_of_mem_front hεd hBI hxF).2
   · rw [hcore]
     ext x
     simp only [mem_ofPred_eq, sub_nonpos]
@@ -238,7 +238,7 @@ theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     ext x
     simp only [mem_ofPred_eq, sub_eq_zero]
 
-theorem M₁_isManifold_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem M₁_isManifold (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
@@ -249,14 +249,14 @@ theorem M₁_isManifold_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4
       (∀ x : ↥C.toChain.M₁_BIFc, Function.Bijective
         (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.M₁_BIFc => y.1) x)) ∧
       (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔
-        x.1 ∈ (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i) ∧
+        x.1 ∈ (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i) ∧
       CompactSpace ↥C.toChain.M₁_BIFc := by
-  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
-  have hspec := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
-  have hcusp := C.cuspLevel_data_BGR hrd hrd4 hrdc hprem hθ
-  let t : S.ZeroIdx_BAUGC ⊕ Fin S.packet.cusp.count → W.Carrier → ℝ :=
-    Sum.elim Zd.defFn (fun i y => S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
-      (chainBoundaryU_BCG6K C.toChain.E i) y - 40)
+  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
+  have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
+  have hcusp := C.cuspLevel_data hrd hrd4 hrdc hprem hθ
+  let t : S.ZeroIdx ⊕ Fin S.packet.cusp.count → W.Carrier → ℝ :=
+    Sum.elim Zd.defFn (fun i y => S.packet.toBoundaryCollarPacket.coreLevel i
+      (chainBoundaryU C.toChain.E i) y - 40)
   have hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i) := by
     rintro (k | i)
     · exact Zd.defFn_smooth k
@@ -267,35 +267,35 @@ theorem M₁_isManifold_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4
     · exact (hcusp i).2.1 x hx
   have hint : ∀ i x, t i x = 0 → W.model.IsInteriorPoint x := by
     rintro (k | i) x hx
-    · apply C.isInteriorPoint_of_mem_actualZeroFace_BGR k
+    · apply C.isInteriorPoint_of_mem_actualZeroFace k
       rw [Zd.face_eq k]
       exact hx
     · exact (hcusp i).2.2.1 x hx
   have hsub : ∀ i, {x | t i x ≤ 0} =
-      Sum.elim C.toChain.actualZeroDomain_BIFc C.toChain.cuspCore_BIF i := by
+      Sum.elim C.toChain.actualZeroDomain C.toChain.cuspCore i := by
     rintro (k | i)
     · exact (Zd.domain_eq k).symm
     · exact (hcusp i).2.2.2.1
   have hdisj : Pairwise (Disjoint on fun i => {x | t i x ≤ 0}) := by
     rintro (k | i) (k' | i') hne
     · rw [Function.onFun, hsub, hsub]
-      exact C.actualZeroDomain_pairwise_disjoint_BGR fun h => hne (congrArg Sum.inl h)
+      exact C.actualZeroDomain_pairwise_disjoint fun h => hne (congrArg Sum.inl h)
     · rw [Function.onFun, hsub, hsub]
-      exact (C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ i' k).symm
+      exact (C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ i' k).symm
     · rw [Function.onFun, hsub, hsub]
-      exact C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ i k'
+      exact C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ i k'
     · rw [Function.onFun, hsub, hsub]
       exact hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)
   have hM : C.toChain.M₁_BIFc = (interior (⋃ i, {x | t i x ≤ 0}))ᶜ := by
     rw [iUnion_congr hsub, iUnion_sum]
     rfl
-  obtain ⟨cs, h1, h2, h3, h4⟩ := isManifold_compl_interior_union_BGR hsm hreg hint hdisj hM
+  obtain ⟨cs, h1, h2, h3, h4⟩ := isManifold_compl_interior_union hsm hreg hint hdisj hM
   refine ⟨cs, ?_⟩
   let _ := cs
   refine ⟨h1, h2, h3, fun x => ?_,
-    isCompact_iff_compactSpace.mp C.toChain.isClosed_M₁_BCF.isCompact⟩
+    isCompact_iff_compactSpace.mp C.toChain.isClosed_M₁.isCompact⟩
   have hnb : ¬ W.model.IsBoundaryPoint x.1 := fun hb => by
-    have hbuf := C.toChain.M₁_subset_buffer_BGR (⋃ k, C.toChain.actualZeroDomain_BIFc k) x.2
+    have hbuf := C.toChain.M₁_subset_buffer (⋃ k, C.toChain.actualZeroDomain k) x.2
     have hdist : distanceToBoundary W g x.1 = 0 := by
       refine le_antisymm ?_ bot_le
       calc distanceToBoundary W g x.1

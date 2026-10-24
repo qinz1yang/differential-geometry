@@ -15,9 +15,9 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold ComplexConjugate
 
-namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-theorem actual_morrey_regular_forward_phase_seam_chart
+theorem morrey_regular_forward_phase_seam_chart
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -99,4 +99,4 @@ theorem actual_morrey_regular_forward_phase_seam_chart
       hQOriginal hForward (hq.conformal_of_extension hQOriginal) hconfForward
       hr hrb hb hΓ φ hφ hp htrace hFinner hFmiddle
 
-end DifferentialGeometry.Geometry.IMS03ConsumerAudit
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

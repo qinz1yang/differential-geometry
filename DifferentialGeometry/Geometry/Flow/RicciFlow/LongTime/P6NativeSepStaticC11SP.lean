@@ -15,7 +15,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
 
-theorem not_regularCrossing_window_tip_C11SP {j : Fin H.eventCount}
+theorem not_regularCrossing_window_tip {j : Fin H.eventCount}
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
     (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
     (p : (H.stage j.castSucc).Carrier) :
@@ -48,7 +48,7 @@ theorem not_regularCrossing_window_tip_C11SP {j : Fin H.eventCount}
   rw [hkk] at hnorm
   linarith
 
-theorem exists_neckChart_of_regularCrossing_window_C11SP {i : Fin H.eventCount}
+theorem exists_neckChart_of_regularCrossing_window {i : Fin H.eventCount}
     (G : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
     (z : standardCapWindow parameters.modelRadius) {y : (H.stage i.castSucc).Carrier}
     (hy : (H.event i).RegularCrossing y ((G.static b).window z)) :
@@ -60,7 +60,7 @@ theorem exists_neckChart_of_regularCrossing_window_C11SP {i : Fin H.eventCount}
   have hO := (H.event i).oldOutput_eq o
   rw [ho] at hO
   have hsδ : 0 < ((G.static b).delta)⁻¹ := inv_pos.mpr (G.static b).neck.delta_pos
-  rcases (G.static b).window_mem_cases_C11SP z with ⟨r, hr⟩ | ⟨k, hk⟩
+  rcases (G.static b).window_mem_cases z with ⟨r, hr⟩ | ⟨k, hk⟩
   · have h1 : o.1 = ((G.static b).retainedPoint r).1 := hC (hP (hO.trans hr.symm))
     have hrb : r.1 ∈ neckBuffer (G.static b).delta := by
       constructor <;> linarith [r.2.1, r.2.2]
@@ -105,7 +105,7 @@ namespace IncomingBackwardNeck
 
 variable {H : ObservedHistory.{u}}
 
-theorem backwardTrace_point_eq_stageChart_C11SP {i j : Fin H.eventCount}
+theorem backwardTrace_point_eq_stageChart {i j : Fin H.eventCount}
     {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (B : IncomingBackwardNeck H i neck r) (w : neckBuffer δ)
     {hl : j.succ ≤ i.castSucc} {y : (H.stage i.castSucc).Carrier}
@@ -155,7 +155,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
 
-theorem stageChart_ne_window_tip_C11SP {i j : Fin H.eventCount} (hji : j.val < i.val)
+theorem stageChart_ne_window_tip {i j : Fin H.eventCount} (hji : j.val < i.val)
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
     (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
     {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
@@ -168,9 +168,9 @@ theorem stageChart_ne_window_tip_C11SP {i j : Fin H.eventCount} (hji : j.val < i
   intro h
   have hc := B.crossing j hji ha hn w
   rw [h] at hc
-  exact G.not_regularCrossing_window_tip_C11SP b hx _ hc
+  exact G.not_regularCrossing_window_tip b hx _ hc
 
-theorem time_sub_le_half_nominalRadius_sq_C11SP {i j : Fin H.eventCount}
+theorem time_sub_le_half_nominalRadius_sq {i j : Fin H.eventCount}
     (G : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
     {Bq Q θ : ℝ} (hQ : 0 < Q) (hθ : 0 ≤ θ) (hBθ : 16 * (Bq * θ) ≤ 1)
     (hscale : (G.static b).neck.scale ≤ 4 * (Bq * Q))
@@ -193,7 +193,7 @@ theorem time_sub_le_half_nominalRadius_sq_C11SP {i j : Fin H.eventCount}
   rw [hr2, div_le_div_iff₀ hQ (by norm_num : (0 : ℝ) < 2), ← div_eq_inv_mul]
   exact h5
 
-theorem sep_static_C11SP {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂.castSucc)
+theorem sep_static {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂.castSucc)
     (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
     {y : (H.stage e₂.castSucc).Carrier} (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
     (b : (H.event e₁).RetainedBoundaryIndex) (x : standardCapWindow parameters.modelRadius)
@@ -218,7 +218,7 @@ theorem sep_static_C11SP {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂
     simp only [Fin.val_succ, Fin.val_castSucc] at h
     omega
   rw [← heq] at hcross
-  obtain ⟨w, hwy, hw⟩ := G₂.exists_neckChart_of_regularCrossing_window_C11SP b₂ z₂ hcross
+  obtain ⟨w, hwy, hw⟩ := G₂.exists_neckChart_of_regularCrossing_window b₂ z₂ hcross
   let nx : Fin H.eventCount := ⟨e₁.val + 1, by omega⟩
   have hn : H.time e₂.succ - (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 < H.time nx.succ :=
     hT.trans (H.time_strictMono (Fin.succ_lt_succ_iff.mpr (Fin.lt_def.mpr
@@ -226,11 +226,11 @@ theorem sep_static_C11SP {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂
   have hnx : nx.val ≤ e₂.val := by
     change e₁.val + 1 ≤ e₂.val
     omega
-  have hM1 := (G₂.backward b₂.1.1).backwardTrace_point_eq_stageChart_C11SP w A hwy
+  have hM1 := (G₂.backward b₂.1.1).backwardTrace_point_eq_stageChart w A hwy
     (e₂.val - nx.val) nx rfl le_rfl hnx hn
   refine ⟨hji, hn, w, hw, ?_, fun w' => ?_⟩
   · exact hM1.symm.trans hanchor
-  · exact G₁.stageChart_ne_window_tip_C11SP hji b hx0 (G₂.backward b₂.1.1) hT hn w'
+  · exact G₁.stageChart_ne_window_tip hji b hx0 (G₂.backward b₂.1.1) hT hn w'
 
 end GeometricCutoffRecord
 

@@ -29,7 +29,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem egp02_edge_cutoff_eq_zero_of_unlisted
+theorem edge_cutoff_eq_zero_of_unlisted
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {i j x : X}
     (hj : j ∈ L.edge.centres) (hjl : j ∉ egpEdgeList L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :
     L.edge.cutoff j x = 0 := by
@@ -46,29 +46,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNP_C14KA
+local instance instMetricNP
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNP_C14KA
+local instance instChartedNP
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCP_C14KA
+local instance instMetricCP
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem egp02_list_count_P
+theorem list_count_P
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
     ((egpEdgeList P.toLocalChartFamily i).ncard : ℝ) +
         (egpSlimList P.toLocalChartFamily i).ncard ≤ egp02ListBound :=
-  egp02_list_count P.toLocalChartFamily hΛ hΔ hLΛ i
+  list_count P.toLocalChartFamily hΛ hΔ hLΛ i
 
-theorem egp02_zero_cutoff_unique_P
+theorem zero_cutoff_unique_P
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T)
@@ -77,7 +77,7 @@ theorem egp02_zero_cutoff_unique_P
     (h₁ : Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero k₁ hk₁).radial x) ≠ 0)
     (h₂ : Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero k₂ hk₂).radial x) ≠ 0) :
     k₁ = k₂ := by
-  have h := (egp02_row P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hLΛ he hT hi).2.2.2.2.2.1
+  have h := (edge_comparison_list_bounds P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hLΛ he hT hi).2.2.2.2.2.1
   exact h k₁ hk₁ k₂ hk₂ ⟨x, subset_tsupport _ h₁, hx⟩ ⟨x, subset_tsupport _ h₂, hx⟩
 
 end Packets

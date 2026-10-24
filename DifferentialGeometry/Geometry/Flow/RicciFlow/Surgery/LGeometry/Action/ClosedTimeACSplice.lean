@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
 
 set_option autoImplicit false
 noncomputable section
@@ -160,6 +161,21 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
   have hLeEnd : w ≤ H.regularizedStageEnd T v middle := by
     simpa only [hStartMiddle] using
       (H.regularizedStage_bounds hw hwv hMiddleIcc hlower ⟨middle, hfm, le_rfl⟩).2.1
+  have hMiddleAC : Manifold.absolutelyContinuousOnInterval ThreeModel
+      ((Iic w).piecewise (alpha ⟨middle, le_rfl, hml⟩) (beta ⟨middle, hfm, le_rfl⟩))
+      (H.regularizedStageStart T u middle) (H.regularizedStageEnd T v middle) := by
+    obtain ⟨eta, heta, hEta, _, _, _, _⟩ :=
+      Manifold.exists_absolutelyContinuousOnInterval_piecewise_of_le
+        (I := ThreeModel) (M := (H.stage middle).Carrier)
+        (L := fun _ _ => 0) (hL := fun _ _ _ _ => rfl)
+        (a := H.regularizedStageStart T u middle) (b := w)
+        (c := H.regularizedStageEnd T v middle)
+        hStartLe hLeEnd
+        (by simpa only [hEndMiddle] using hAlpha ⟨middle, le_rfl, hml⟩)
+        (by simpa only [hStartMiddle] using hBeta ⟨middle, hfm, le_rfl⟩)
+        intervalIntegrable_const intervalIntegrable_const hmatch
+    subst eta
+    exact hEta
   have hGammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) := by
     rintro ⟨j, hj⟩
@@ -168,10 +184,7 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
       exact hBeta ⟨j, hj.1, hjm.le⟩
     · subst j
       rw [hGammaMiddle]
-      exact Manifold.absolutelyContinuousOnInterval_piecewise_Iic
-        (by simpa only [hEndMiddle] using hAlpha ⟨middle, le_rfl, hml⟩)
-        (by simpa only [hStartMiddle] using hBeta ⟨middle, hfm, le_rfl⟩)
-        hStartLe hLeEnd hmatch
+      exact hMiddleAC
     · rw [hGammaAbove ⟨j, hj⟩ hmj, hEndAbove hmj]
       exact hAlpha ⟨j, hmj.le, hj.2⟩
   have hNodes : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),

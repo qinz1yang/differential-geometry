@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeIntegrability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.EndpointConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TimeIntegrability
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

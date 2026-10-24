@@ -51,7 +51,7 @@ theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   have hcutp : L.slim.cutoff i.1 p = 1 := by
-    rw [slimFamily_cutoff_eq_KA2 L hi]
+    rw [slimFamily_cutoff_eq L hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη
   have hblk : cgpGlobalMap L Z q (.inr (.inl i)) = cgpGlobalMap L Z p (.inr (.inl i)) := by
     have h1 := cgpProjMap_apply_of_mem L Z (slim_mem_cgpQ3Tags L Z i) q
@@ -70,7 +70,7 @@ theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
   rw [hcutq, hcutp, mul_one] at hfst
   exact ⟨hcutq, planeAxis_injective_SGP3 (smul_right_injective _ hri.ne' hfst)⟩
 
-theorem sgp06_coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
+theorem coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
     (hu : |u| ≤ 8 * 10 ^ 5 * Δ) :
     ∃ q ∈ fc27SlimSet L 8, q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
       (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q = u ∧
@@ -82,7 +82,7 @@ theorem sgp06_coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.to
   obtain ⟨q, hq, hqu⟩ := (L.slim.centre i.1 hi).Icc_subset_image_coord hmem
   have hqη : |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ := by rw [hqu]; exact hu
   refine ⟨q, ⟨i, hq, by linarith⟩, hq, hqu, ?_⟩
-  rw [slimFamily_cutoff_eq_KA2 L hi]
+  rw [slimFamily_cutoff_eq L hi]
   exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hq hqη
 
 theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset) {p q : X}
@@ -100,13 +100,13 @@ theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset)
   have hri := hρ i.1
   have hΔ0 : 0 < Δ := by linarith
   have hcutp : L.slim.cutoff i.1 p = 1 := by
-    rw [slimFamily_cutoff_eq_KA2 L hi]
+    rw [slimFamily_cutoff_eq L hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp (by nlinarith)
   obtain ⟨e', he'def⟩ : ∃ e', e' = (R + 1 / 100) / 2 := ⟨_, rfl⟩
   have he'0 : 0 < e' := by rw [he'def]; linarith
   have he'R : R < e' := by rw [he'def]; linarith
   have he'1 : e' < 1 / 100 := by rw [he'def]; linarith
-  have hblk := dist_block_le_projMap_GAF L Z (slim_mem_cgpQ3Tags L Z i) q p
+  have hblk := dist_block_le_projMap L Z (slim_mem_cgpQ3Tags L Z i) q p
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff i.1 q) •
       planeAxis ((L.slim.centre i.1 hi).coord q), ρ i.1 * L.slim.cutoff i.1 q))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis ((L.slim.centre i.1 hi).coord p), ρ i.1 * 1)) <
@@ -114,7 +114,7 @@ theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset)
     rw [← hcutp]
     exact lt_of_le_of_lt (hblk.trans hpq)
       ((mul_lt_mul_of_pos_right he'R hri).trans_eq (mul_comm _ _))
-  rw [dist_block_scale_GAF hri, one_smul] at hblk'
+  rw [dist_block_scale hri, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (L.slim.cutoff i.1 q • planeAxis ((L.slim.centre i.1 hi).coord q),
       L.slim.cutoff i.1 q)) (WithLp.toLp 2 (planeAxis ((L.slim.centre i.1 hi).coord p), (1 : ℝ))) <
         e' := lt_of_mul_lt_mul_left hblk' hri.le
@@ -141,7 +141,7 @@ theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset)
       ((L.slim.centre i.1 hi).coord p)
     nlinarith
   refine ⟨hdom', ?_, hv', hqη⟩
-  rw [slimFamily_cutoff_eq_KA2 L hi]
+  rw [slimFamily_cutoff_eq L hi]
   exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hdom' hqη.le
 
 end Marker
@@ -179,17 +179,17 @@ theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith
   have hqL : q ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hq
-    have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    refine _root_.Metric.ball_subset_ball ?_ hq
+    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith
   have hsq : ∀ w : TangentSpace 𝓘(ℝ, E3) q, Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q w w) =
       (ρ i)⁻¹ * Real.sqrt (g.inner q w w) := by
     intro w
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   refine ⟨?_, fun w => ?_⟩
-  · obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2 S hΔ (by norm_num) hβ hi hq
+  · obtain ⟨y, hy21, hdxy, hay⟩ := reference_lift S hΔ (by norm_num) hβ hi hq
       (Or.inl rfl)
-    obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric q y
+    obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing g hmetric q y
     obtain ⟨d, hd⟩ : ∃ d, d = dist q y := ⟨_, rfl⟩
     obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
     have hr1 : 10 * (1000000 * Δ) - 2 * (1 / 2) < r := by
@@ -202,19 +202,19 @@ theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (
     have hσ24 : σs * 24 ≤ 1 := by linarith
     have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
       rw [h106]
-      refine ball_subset_ball ?_ hy21
+      refine _root_.Metric.ball_subset_ball ?_ hy21
       exact mul_le_mul_of_nonneg_right
-        (sgp03_num_outer_SGP2 hLpos.le hσs (by linarith)) hri.le
+        (num_outer hLpos.le hσs (by linarith)) hri.le
     have hxyi : 10 ^ 6 * Δ * ρ i < dist q y := by
       rw [h106, ← hd, hdeq]
-      exact sgp03_num_far_SGP2 hL6 (by norm_num) hri (by linarith) hr1
-    have Ti := (S.centre i hi).test_phys_SGP2 hqL hyLi hxyi hvv (hgeo (ρ i) hri)
+      exact num_far hL6 (by norm_num) hri (by linarith) hr1
+    have Ti := (S.centre i hi).test_phys hqL hyLi hxyi hvv (hgeo (ρ i) hri)
     rw [← hd, ← hr] at Ti
     simp only [sgpRaw_of_mem S hi] at hay
     have hV : 10 * (1000000 * Δ) - 2 * (1 / 2) + 1 / 2 <
         1 * ((sgpSplitMap (S.centre i hi) y).fst - (sgpSplitMap (S.centre i hi) q).fst) := by
       linarith
-    have hl := sgp03_lower_i_SGP2 (E := 0) (Or.inl rfl) hD hr1 hr2 le_rfl Ti hV
+    have hl := lower_i (E := 0) (Or.inl rfl) hD hr1 hr2 le_rfl Ti hV
     have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
     refine ⟨(ρ i / d) • v, ?_, ?_⟩
     · rw [gInner_smul_self, hvv, ← hd, hdeq]
@@ -222,7 +222,7 @@ theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (
     · rw [map_smul, smul_eq_mul, hcr]
       have hb := sgp05_reference_budget_SGP3 hσs1 hL6
       linarith
-  · have hb := (S.centre i hi).abs_mvfderiv_le_SGP2 hσs.le hqL w
+  · have hb := (S.centre i hi).abs_mvfderiv_le hσs.le hqL w
     rw [hsq]
     have hg0 := Real.sqrt_nonneg (g.inner q w w)
     have hk : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner q w w) := by positivity

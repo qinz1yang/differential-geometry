@@ -17,17 +17,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsTorus_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsTorus : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothTorus_ASMD2S1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothTorus : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-local instance closedCellNonempty_ASMD2S1 : Nonempty (ClosedCell 2) := ⟨closedCellCenter 2⟩
-
+local instance closedCellNonempty : Nonempty (ClosedCell 2) := ⟨closedCellCenter 2⟩
 
 def circleTurnAngle (z : Circle) : ℝ :=
   (AddCircle.equivIco (1 : ℝ) 0 (AddCircle.diffeomorphCircle.symm z) : ℝ)

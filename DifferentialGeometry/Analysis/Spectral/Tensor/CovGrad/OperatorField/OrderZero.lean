@@ -16,7 +16,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2Bound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
@@ -35,10 +35,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundl
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -72,11 +72,9 @@ private local instance tensorRSRiemannianNormedAddCommGroup
 
 structure IsOrderZeroCurvFactor (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p)) : Prop where
-
   linear : ∀ (r : ℕ) (c₁ c₂ : ℝ) (W₁ W₂ : SmoothCcTensor g 0 r) (x : M),
     (op 0 r (c₁ • W₁ + c₂ • W₂)).toSection x =
       c₁ • (op 0 r W₁).toSection x + c₂ • (op 0 r W₂).toSection x
-
   locality : ∀ (r : ℕ) (W₁ W₂ : SmoothCcTensor g 0 r) (x : M),
     W₁.toSection x = W₂.toSection x → (op 0 r W₁).toSection x = (op 0 r W₂).toSection x
 

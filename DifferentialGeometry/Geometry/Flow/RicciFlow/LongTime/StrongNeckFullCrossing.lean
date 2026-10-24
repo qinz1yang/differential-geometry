@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBaseScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorBlockStrongNeck
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -37,15 +39,15 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-def crossingStrongEpsW_C12X : ℝ :=
+def crossingStrongEpsW : ℝ :=
   Classical.choose exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
 
-theorem crossingStrongEpsW_C12X_pos : 0 < crossingStrongEpsW_C12X.{u} :=
+theorem crossingStrongEpsW_C12X_pos : 0 < crossingStrongEpsW.{u} :=
   (Classical.choose_spec
     exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).1
 
-theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C12X :
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ crossingStrongEpsW_C12X.{u} →
+theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ crossingStrongEpsW.{u} →
     ∃ C : ℝ, 1 ≤ C ∧
     ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
       (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ),
@@ -92,7 +94,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C
             ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε C C (y (ψ i)),
           Wt.capTubeHasNeckChart ε ∧
           ((∃ n, Wt.alternative = .neck n) →
-            (H (ψ i)).HistoryStrongNeckFull_C12X ((H (ψ i)).activeStage (t (ψ i))) (Gs (ψ i)) ε
+            (H (ψ i)).HistoryStrongNeckFull ((H (ψ i)).activeStage (t (ψ i))) (Gs (ψ i)) ε
               (y (ψ i)) (t (ψ i))) := by
   intro ε hε hsmall hεW
   have hB13 := (Classical.choose_spec
@@ -296,7 +298,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C
     (neg_nonpos.mpr (Nat.cast_nonneg _)) (h' k (f (ψ i))) hh0 K hKc hball
   refine ⟨Wt, hWt, fun hW => ?_⟩
   obtain ⟨data, -⟩ := hneck hW
-  exact (H (f (ψ i))).historyStrongNeckFull_of_survivor_strongNeck_C12X (t (f (ψ i)))
+  exact (H (f (ψ i))).historyStrongNeckFull_of_survivor_strongNeck (t (f (ψ i)))
     (y (f (ψ i)))
     (hR (f (ψ i))) (hscal (f (ψ i))) (Gs (f (ψ i))) (hts (f (ψ i))) (hGs (f (ψ i))) k
     (W k (f (ψ i))) hy (first k _ hNi) (hle k _ hNi) (hWU k _ hNi) (hι k _ hNi) (gflow k _ hNi)

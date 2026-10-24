@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureFinalSlabKdataP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
+theorem false_of_selection_eventSlab_Kdata_ctrl_noRt :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -49,7 +51,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -120,7 +122,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_Kdata_ctrl_P6M2.{u}
+    false_of_selection_eventSlab_Kdata_ctrl.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -129,10 +131,10 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S :
     hpar hscaleK hθcap hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist hslice hsel
   exact hB' hC1 hC2 hCt hphi hjt htj hinit hrecK hqcan hpar hscaleK hθcap hpinchK0 hslabK hqR
-    hnotK (tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin) Kh hKh σ y R hσ hyG hRn hRpos
+    hnotK (tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin) Kh hKh σ y R hσ hyG hRn hRpos
     d Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
 
-theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
+theorem false_of_selection_finalSlab_Kdata_noRt :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -170,7 +172,7 @@ theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -243,7 +245,7 @@ theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_finalSlab_Kdata_P6S.{u}
+    false_of_selection_finalSlab_Kdata.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -252,7 +254,7 @@ theorem false_of_selection_finalSlab_Kdata_noRt_P6S :
     hpar hscaleK hθcap hpinchK0 hpinchF hslabK hderG hqR hnotK Kh hKh σ y R hσ hyG hRn r₀ hr₀
     hRpos d hctrl Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
   exact hB' hC1 hC2 hCt hphi htl htK hG hinit hrecK hqcan hpar hscaleK hθcap hpinchK0 hpinchF
-    hslabK hderG hqR hnotK (tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin) Kh hKh σ y R
+    hslabK hderG hqR hnotK (tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin) Kh hKh σ y R
     hσ hyG hRn hr₀ hRpos d hctrl Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice
     hsel
 

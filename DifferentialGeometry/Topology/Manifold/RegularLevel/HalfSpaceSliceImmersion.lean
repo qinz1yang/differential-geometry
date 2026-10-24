@@ -22,7 +22,7 @@ variable {d : ℕ} {E' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
 omit [IsManifold 𝓘(ℝ, E') ∞ M] in
-theorem sliceChart_mem_maximalAtlas_GARC
+theorem sliceChart_mem_maximalAtlas
     (Φ : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
@@ -52,7 +52,7 @@ theorem sliceChart_mem_maximalAtlas_GARC
     · exact sliceChartInv_val P Φ hc hΦ x₀ hw'
     · exact sliceChartInv_val P Φ hc hΦ x₀ hw'
 
-theorem slice_isImmersionAtOfComplement_val_GARC
+theorem slice_isImmersionAtOfComplement_val
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E') (x : {x // P x})
     (Φ : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
@@ -78,7 +78,7 @@ theorem slice_isImmersionAtOfComplement_val_GARC
       exact ⟨hy, hpos y hy, mem_univ _⟩
   refine IsImmersionAtOfComplement.mk_of_charts L (sliceChart P Φ hc hΦ x)
     ψ.toOpenPartialHomeomorph hx (hψsource ▸ hx)
-    (sliceChart_mem_maximalAtlas_GARC P Bd hP Φ hc hΦ x) ?_ ?_ ?_
+    (sliceChart_mem_maximalAtlas P Bd hP Φ hc hΦ x) ?_ ?_ ?_
   · apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact ψ.contMDiffOn
     · exact ψ.symm.contMDiffOn
@@ -105,7 +105,7 @@ theorem slice_isImmersionAtOfComplement_val_GARC
     change (sliceShift d c w).1 - c • EuclideanSpace.single 0 1 = y
     rw [sliceShift_val hc w, hwy, add_sub_cancel_right]
 
-theorem slice_isImmersionOfComplement_val_GARC
+theorem slice_isImmersionOfComplement_val
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E')
     (hP' : ∀ x, P x → ∃ p : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
         (EuclideanHalfSpace (d + 1) × F) ∞ × ℝ,
@@ -117,7 +117,7 @@ theorem slice_isImmersionOfComplement_val_GARC
   let _ := sliceChartedSpace P Bd hP
   intro x
   obtain ⟨p, hc, hx, hΦ, hpos⟩ := hP' x.1 x.2
-  exact slice_isImmersionAtOfComplement_val_GARC P Bd hP L x p.1 hc hΦ hx hpos
+  exact slice_isImmersionAtOfComplement_val P Bd hP L x p.1 hc hΦ hx hpos
 
 end Immersion
 

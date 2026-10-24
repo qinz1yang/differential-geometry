@@ -11,8 +11,8 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem cfs15StageOutput_of_modulusAtV2_C15 {k K : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (hΓ : 0 < Γ)
-    (hat : Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ)
+theorem cfs15StageOutput_of_modulusAt {k K : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (hΓ : 0 < Γ)
+    (hat : Cfs15ModulusAt k K (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -34,7 +34,7 @@ theorem cfs15StageOutput_of_modulusAtV2_C15 {k K : ℕ} {Ξ : ℝ → ℝ} {Γ :
           pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
       _ ≤ 1 / 10 := by norm_num
   have hinv : 1 ≤ (Ξ Γ)⁻¹ := one_le_inv₀ hε |>.mpr (by linarith)
-  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound_GAFS2.{0} k (Ξ Γ)⁻¹ (5 / 3) hinv
+  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound.{0} k (Ξ Γ)⁻¹ (5 / 3) hinv
     (by norm_num)
   refine ⟨cw, hcw, ?_⟩
   intro H _ _ _ S T hST htb r P hdim rmin R hrmin hlo hhi hmcb hcloud
@@ -80,7 +80,7 @@ theorem cfs15StageOutput_of_modulusAtV2_C15 {k K : ℕ} {Ξ : ℝ → ℝ} {Γ :
 theorem exists_cfs15StageOutput_with_mean (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
-        Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ ∧
+        Cfs15ModulusAt k K (5 / 3) Ξ Γ ∧
         Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1 ∧
         ∃ cw : ℝ, 0 ≤ cw ∧
         ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -99,7 +99,7 @@ theorem exists_cfs15StageOutput_with_mean (k K : ℕ) :
                   ball x (8 * (Ξ Γ)⁻¹ * r x)).Nonempty →
                 Kk.starProjection i = c ∧ P i ≤ Kkᗮ) →
               (∀ z ∈ ball x (8 * (Ξ Γ)⁻¹ * r x),
-                Kk.starProjection (cfs15Section_C15 (Ξ Γ) r P O.hI z) =
+                Kk.starProjection (cfs15Section (Ξ Γ) r P O.hI z) =
                   Kk.starProjection z - c) ∧
               (∀ w ∈ O.Z ∩ ball x (8 * (Ξ Γ)⁻¹ * r x), Kk.starProjection w = c) ∧
               (∀ z ∈ ball x (r x), Kk.starProjection (O.ambient z) = c)) ∧
@@ -108,7 +108,7 @@ theorem exists_cfs15StageOutput_with_mean (k K : ℕ) :
                   ball x (8 * (Ξ Γ)⁻¹ * r x)).Nonempty →
                 P i ≤ LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ)) →
               ∀ w ∈ O.Z ∩ ball x (8 * (Ξ Γ)⁻¹ * r x),
-                ℓ w = ∑ i ∈ O.hI.toFinset, cfs15Weight_C15 (Ξ Γ) r O.hI i w * ℓ i) ∧
+                ℓ w = ∑ i ∈ O.hI.toFinset, cfs15Weight (Ξ Γ) r O.hI i w * ℓ i) ∧
             (∀ x ∈ S, ∀ ℓ : H →L[ℝ] ℝ,
               (∀ i ∈ S, (closedBall i (80 * (Ξ Γ)⁻¹ * r i) ∩
                   ball x (8 * (Ξ Γ)⁻¹ * r x)).Nonempty →
@@ -119,15 +119,15 @@ theorem exists_cfs15StageOutput_with_mean (k K : ℕ) :
               ∀ z ∈ ball x (r x),
                 |ℓ (O.ambient z) - R₀| ≤ β ∧
                   ‖ℓ.comp (fderiv ℝ O.ambient z)‖ ≤ 2 * cw * β / r x) := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_shared_modulus_GAFS4 k K
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := shared_modulus k K
   refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hΓθ => ?_⟩
   obtain ⟨hm, hat, hint, -⟩ := h Γ hΓ hΓθ
-  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAtV2_C15 hΓ hat hint
+  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAt hΓ hat hint
   refine ⟨hm, hat, hint, cw, hcw, ?_⟩
   intro H _ _ _ S T hST htb r P hdim rmin R hrmin hlo hhi hmcb hcloud
   obtain ⟨O⟩ := hout H S T hST htb r P hdim rmin R hrmin hlo hhi hmcb hcloud
-  exact ⟨O, fun x hx Kk c hc => O.locality_of_cloud_C15 hx Kk c hc,
-    fun x ℓ hpl => O.mean_of_cloud_C15 (x := x) ℓ hpl,
-    fun x hx ℓ hpl R₀ β hβ => O.smv_of_cloud_C15 hx ℓ hpl R₀ β hβ⟩
+  exact ⟨O, fun x hx Kk c hc => O.locality_of_cloud hx Kk c hc,
+    fun x ℓ hpl => O.mean_of_cloud (x := x) ℓ hpl,
+    fun x hx ℓ hpl R₀ β hβ => O.smv_of_cloud hx ℓ hpl R₀ β hβ⟩
 
 end DifferentialGeometry.Geometry.Collapse

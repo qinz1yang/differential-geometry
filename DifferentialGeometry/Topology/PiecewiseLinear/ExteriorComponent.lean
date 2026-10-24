@@ -83,12 +83,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem src_vertexBall_inter_subset_srcBd (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    {w w' : Section34VertexIndex 𝒦 𝒦'} (hww : w ≠ w') :
+theorem src_vertexBall_inter_subset_srcBd (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    {w w' : VertexIndex 𝒦 𝒦'} (hww : w ≠ w') :
     src (.vertexBall w) ∩ src (.vertexBall w') ⊆ srcBd (.vertexBall w) := by
   intro q hq
   obtain ⟨e, he⟩ := exists_splitDisk_src_eq_inter_vertexBall hcut hww ⟨q, hq⟩
@@ -102,15 +102,15 @@ theorem src_vertexBall_inter_subset_srcBd (hcut : Section34CutFrame U 𝒦 𝒦'
 
 omit [FiniteDimensional ℝ Ea] in
 theorem interior_image_vertexBall_inter_image_vertexBall
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {w w' : Section34VertexIndex 𝒦 𝒦'} (hww : w ≠ w') :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {w w' : VertexIndex 𝒦 𝒦'} (hww : w ≠ w') :
     interior (f₁ '' src (.vertexBall w)) ∩ f₁ '' src (.vertexBall w') = ∅ := by
   obtain ⟨-, -, -, hcell, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -⟩ := hgraph
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hcellw : IsPLCellOn 3 (src (.vertexBall w)) (srcBd (.vertexBall w)) :=
     hcell (.vertexBall w)
   have hint := (hcellw.image_boundary_interior (hf₁.mono_of_isPLCellOn hcellw (hNV w))).2
@@ -122,14 +122,14 @@ theorem interior_image_vertexBall_inter_image_vertexBall
 
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_mem_src_vertexBall_inter_of_subset_edge
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (e : Section34EdgeIndex 𝒦 𝒦')
-    {u u' : Section34VertexIndex 𝒦 𝒦'} (hu : u.1 ⊆ e.1) (hu' : u'.1 ⊆ e.1) (huu : u ≠ u') :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (e : EdgeIndex 𝒦 𝒦')
+    {u u' : VertexIndex 𝒦 𝒦'} (hu : u.1 ⊆ e.1) (hu' : u'.1 ⊆ e.1) (huu : u ≠ u') :
     ∃ r ∈ src (.vertexBall u) ∩ src (.vertexBall u'),
-      ∀ w'' : Section34VertexIndex 𝒦 𝒦', r ∈ src (.vertexBall w'') → w'' = u ∨ w'' = u' := by
+      ∀ w'' : VertexIndex 𝒦 𝒦', r ∈ src (.vertexBall w'') → w'' = u ∨ w'' = u' := by
   classical
   obtain ⟨-, -, -, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hve, hends, -, -⟩ :=
     id hcut
-  have hkey : ∀ w'' : Section34VertexIndex 𝒦 𝒦', w''.1 ⊆ e.1 → w'' = u ∨ w'' = u' := by
+  have hkey : ∀ w'' : VertexIndex 𝒦 𝒦', w''.1 ⊆ e.1 → w'' = u ∨ w'' = u' := by
     intro w'' hw''
     obtain ⟨q, hq⟩ := Finset.card_eq_one.mp u.2.2.1
     obtain ⟨q', hq'⟩ := Finset.card_eq_one.mp u'.2.2.1
@@ -163,7 +163,7 @@ theorem exists_mem_src_vertexBall_inter_of_subset_edge
   obtain ⟨w₁, w₂, hw₁₂, -, hsplit⟩ := hends e
   obtain ⟨r, hr⟩ := (hcell (.splitDisk e)).nonempty
   have hr' : r ∈ src (.vertexBall w₁) ∩ src (.vertexBall w₂) := hsplit ▸ hr
-  have hsub : ∀ w'' : Section34VertexIndex 𝒦 𝒦', r ∈ src (.vertexBall w'') → w''.1 ⊆ e.1 :=
+  have hsub : ∀ w'' : VertexIndex 𝒦 𝒦', r ∈ src (.vertexBall w'') → w''.1 ⊆ e.1 :=
     fun w'' hw'' => hve w'' e ⟨r, hw'', hr⟩
   refine ⟨r, ?_, fun w'' hw'' => hkey w'' (hsub w'' hw'')⟩
   rcases hkey w₁ (hsub w₁ hr'.1) with h1 | h1 <;> rcases hkey w₂ (hsub w₂ hr'.2) with h2 | h2
@@ -177,20 +177,20 @@ theorem exists_mem_src_vertexBall_inter_of_subset_edge
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem image_mem_connectedComponentIn_of_mem_segment
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {t : Section34SimplexIndex 𝒦 4} {F : Set M₂}
-    (hF : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
-      f₁ '' (src (.vertexBall u) \ ⋃ (w' : Section34VertexIndex 𝒦 𝒦')
-        (_ : Section34Incident w'.1 t.1), src (.vertexBall w')) ⊆ F)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {t : SimplexIndex 𝒦 4} {F : Set M₂}
+    (hF : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
+      f₁ '' (src (.vertexBall u) \ ⋃ (w' : VertexIndex 𝒦 𝒦')
+        (_ : Incident w'.1 t.1), src (.vertexBall w')) ⊆ F)
     {a x : Ea} (hax : ({a, x} : Finset Ea) ∈ 𝒦.complex.faces) (hat : a ∈ t.1) (hxt : x ∉ t.1)
     {q : Ea} (hq : ({q} : Finset Ea) ∈ 𝒦'.complex.faces) (hqs : q ∈ segment ℝ a x)
     (hqa : q ≠ a) :
     h (𝒦.map q) ∈ connectedComponentIn F (h (𝒦.map x)) := by
   obtain ⟨-, hsubdiv, hmap, hcell, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -, -, hcore, -⟩ := id hgraph
-  obtain ⟨X, hX⟩ : ∃ X : Set M₁, X = ⋃ (w' : Section34VertexIndex 𝒦 𝒦')
-      (_ : Section34Incident w'.1 t.1), src (.vertexBall w') := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X : Set M₁, X = ⋃ (w' : VertexIndex 𝒦 𝒦')
+      (_ : Incident w'.1 t.1), src (.vertexBall w') := ⟨_, rfl⟩
   rw [← hX] at hF
   have hxa : x - a ≠ 0 := sub_ne_zero.mpr fun hxa => hxt (hxa ▸ hat)
   obtain ⟨g, hg⟩ := SeparatingDual.exists_eq_one (R := ℝ) hxa
@@ -225,16 +225,16 @@ theorem image_mem_connectedComponentIn_of_mem_segment
     rw [← Finset.coe_inter, hcap, Finset.coe_singleton, convexHull_singleton] at hint
     exact hra hint
   let vidx : ∀ r, ({r} : Finset Ea) ∈ 𝒦'.complex.faces → r ∈ segment ℝ a x →
-      Section34VertexIndex 𝒦 𝒦' :=
+      VertexIndex 𝒦 𝒦' :=
     fun r hr hrs => ⟨{r}, hr, Finset.card_singleton r, hΓ {r} (hsingle r hrs)⟩
   have hbody : ∀ r (hr : ({r} : Finset Ea) ∈ 𝒦'.complex.faces) (hrs : r ∈ segment ℝ a x),
       h (𝒦.map r) ∈ h '' simplexBody 𝒦' (vidx r hr hrs).1 :=
     fun r hr hrs => ⟨𝒦.map r, ⟨r, subset_convexHull ℝ _
       (Finset.mem_coe.mpr (Finset.mem_singleton_self r)), by rw [hmap]⟩, rfl⟩
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
-  have hCX : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
+  have hCX : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
       src (.vertexBall u) \ srcBd (.vertexBall u) ⊆ src (.vertexBall u) \ X := by
     rintro u hu q ⟨hqV, hqB⟩
     refine ⟨hqV, fun hqX => ?_⟩
@@ -242,13 +242,13 @@ theorem image_mem_connectedComponentIn_of_mem_segment
     obtain ⟨w', hw', hqw'⟩ := mem_iUnion₂.mp hqX
     have hne : u ≠ w' := fun huw => hu (by rw [huw]; exact hw')
     exact hqB (src_vertexBall_inter_subset_srcBd hcut hne ⟨hqV, hqw'⟩)
-  have hCconn : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
+  have hCconn : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
       IsConnected (src (.vertexBall u) \ X) := by
     intro u hu
     have hcellu : IsPLCellOn (2 + 1) (src (.vertexBall u)) (srcBd (.vertexBall u)) :=
       hcell (.vertexBall u)
     exact hcellu.isConnected_of_sdiff_subset (hCX u hu) sdiff_subset
-  have hcore' : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
+  have hcore' : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
       h '' simplexBody 𝒦' u.1 ⊆ f₁ '' (src (.vertexBall u) \ X) := by
     intro u hu z hz
     have hzint := hcore u hz
@@ -256,9 +256,9 @@ theorem image_mem_connectedComponentIn_of_mem_segment
       hcell (.vertexBall u)
     rw [← (hcellu.image_boundary_interior (hf₁.mono_of_isPLCellOn hcellu (hNV u))).2] at hzint
     exact image_mono (hCX u hu) hzint
-  have hstep : ∀ (u u' : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
-      u.1 ⊆ e.1 → u'.1 ⊆ e.1 → u ≠ u' → ¬ Section34Incident u.1 t.1 →
-      ¬ Section34Incident u'.1 t.1 → ∀ z ∈ h '' simplexBody 𝒦' u.1,
+  have hstep : ∀ (u u' : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
+      u.1 ⊆ e.1 → u'.1 ⊆ e.1 → u ≠ u' → ¬ Incident u.1 t.1 →
+      ¬ Incident u'.1 t.1 → ∀ z ∈ h '' simplexBody 𝒦' u.1,
       ∀ z' ∈ h '' simplexBody 𝒦' u'.1, z ∈ connectedComponentIn F z' := by
     intro u u' e hu hu' huu hnu hnu' z hz z' hz'
     obtain ⟨r, ⟨hru, hru'⟩, hronly⟩ :=
@@ -270,7 +270,7 @@ theorem image_mem_connectedComponentIn_of_mem_segment
       rcases hronly w' hrw' with rfl | rfl
       · exact hnu hw'
       · exact hnu' hw'
-    have hcont : ∀ v : Section34VertexIndex 𝒦 𝒦', ContinuousOn f₁ (src (.vertexBall v) \ X) :=
+    have hcont : ∀ v : VertexIndex 𝒦 𝒦', ContinuousOn f₁ (src (.vertexBall v) \ X) :=
       fun v => hf₁.continuousOn.mono (sdiff_subset.trans (hNV v))
     have hm1 : f₁ r ∈ f₁ '' (src (.vertexBall u) \ X) := ⟨r, ⟨hru, hrX⟩, rfl⟩
     have hm2 : f₁ r ∈ f₁ '' (src (.vertexBall u') \ X) := ⟨r, ⟨hru', hrX⟩, rfl⟩
@@ -366,7 +366,7 @@ theorem image_mem_connectedComponentIn_of_mem_segment
           refine convexHull_min ?_ (convex_segment a x)
           rw [Finset.coe_insert, Finset.coe_singleton]
           exact insert_subset hrs (singleton_subset_iff.mpr hr's)
-        let e : Section34EdgeIndex 𝒦 𝒦' :=
+        let e : EdgeIndex 𝒦 𝒦' :=
           ⟨{r, r'}, hpair, Finset.card_pair hr'r.symm, hΓ {r, r'} hpairseg⟩
         have hne : vidx r hr hrs ≠ vidx r' hr'1 hr's := by
           intro heq
@@ -382,15 +382,15 @@ theorem image_mem_connectedComponentIn_of_mem_segment
 
 open Classical in
 theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
-    (hfblV : ∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
-    (hfblS : ∀ s : Section34SimplexIndex 𝒦 3,
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
+    (hfblV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
+    (hfblS : ∀ s : SimplexIndex 𝒦 3,
       fbl s ⊆ h '' (𝒦.map '' ⋃ v ∈ s.1, openStar 𝒦.complex v))
-    (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦')
-    (hwt : ¬ Section34Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
+    (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦')
+    (hwt : ¬ Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
     (hyH : y ∈ H t.1) :
     y ∉ section34TetraObstacle (section34VertexBallImage src f₁) fbl t ∧
       (connectedComponentIn (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁)
@@ -401,11 +401,11 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
   obtain ⟨Ob, hOb⟩ : ∃ Ob, Ob = section34TetraObstacle (section34VertexBallImage src f₁) fbl t :=
     ⟨_, rfl⟩
   rw [← hOb]
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
-  have hinc_trans : ∀ (w' : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident w'.1 s.1 → Section34Incident s.1 t.1 → Section34Incident w'.1 t.1 :=
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
+  have hinc_trans : ∀ (w' : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident w'.1 s.1 → Incident s.1 t.1 → Incident w'.1 t.1 :=
     fun w' s h1 h2 => h1.trans (convexHull_min h2 (convex_convexHull ℝ _))
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w.2.2.1
   have hpw : p ∈ (w.1 : Set Ea) := by
@@ -428,16 +428,16 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
       exact (eq_empty_iff_forall_notMem.mp
         (interior_image_vertexBall_inter_image_vertexBall hcut hgraph hne)) y ⟨hyint, hyx⟩
     · obtain ⟨s, hs, hys⟩ := mem_iUnion₂.mp hyF
-      have hns : ¬ Section34Incident w.1 s.1 := fun hws => hwt (hinc_trans w s hws hs)
+      have hns : ¬ Incident w.1 s.1 := fun hws => hwt (hinc_trans w s hws hs)
       exact (eq_empty_iff_forall_notMem.mp (hfblV s w hns)) y ⟨hys, interior_subset hyint⟩
   refine ⟨hyOb, ?_⟩
-  have hVfin : {w' : Section34VertexIndex 𝒦 𝒦' | Section34Incident w'.1 t.1}.Finite := by
+  have hVfin : {w' : VertexIndex 𝒦 𝒦' | Incident w'.1 t.1}.Finite := by
     have htK : convexHull ℝ (t.1 : Set Ea) ⊆ 𝒦'.complex.space := by
       rw [hsubdiv.space_eq]
       exact 𝒦.complex.convexHull_subset_space t.2.1
     have hfin := 𝒦'.finite_faces_inter_of_isCompact
       (t.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)) htK
-    refine Set.Finite.of_finite_image (f := fun w' : Section34VertexIndex 𝒦 𝒦' => w'.1)
+    refine Set.Finite.of_finite_image (f := fun w' : VertexIndex 𝒦 𝒦' => w'.1)
       (hfin.subset ?_) Subtype.val_injective.injOn
     rintro _ ⟨w', hw', rfl⟩
     obtain ⟨q, hq⟩ := Finset.card_eq_one.mp w'.2.2.1
@@ -445,12 +445,12 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
       rw [hq]
       exact Finset.mem_coe.mpr (Finset.mem_singleton_self q)
     exact ⟨w'.2.1, q, subset_convexHull ℝ _ hqw,
-      (show Section34Incident w'.1 t.1 from hw') hqw⟩
-  have hPfin : {x : Section34PatchIndex 𝒦 𝒦' | x.1.1 = t}.Finite := by
-    refine Set.Finite.of_finite_image (f := fun x : Section34PatchIndex 𝒦 𝒦' => x.1.2)
+      (show Incident w'.1 t.1 from hw') hqw⟩
+  have hPfin : {x : PatchIndex 𝒦 𝒦' | x.1.1 = t}.Finite := by
+    refine Set.Finite.of_finite_image (f := fun x : PatchIndex 𝒦 𝒦' => x.1.2)
       (hVfin.subset ?_) ?_
     · rintro _ ⟨x, hx, rfl⟩
-      change Section34Incident x.1.2.1 t.1
+      change Incident x.1.2.1 t.1
       have hx' : x.1.1 = t := hx
       rw [← hx']
       exact x.2
@@ -481,7 +481,7 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
     have hObOt : Ob ⊆ (fun z => h (𝒦.map z)) '' (⋃ v ∈ t.1, openStar 𝒦.complex v) := by
       rw [hOb]
       refine union_subset (iUnion₂_subset fun x hx => ?_) (iUnion₂_subset fun s hs => ?_)
-      · have hinc : Section34Incident x.1.2.1 t.1 := by
+      · have hinc : Incident x.1.2.1 t.1 := by
           rw [← hx]
           exact x.2
         obtain ⟨q, hq⟩ := Finset.card_eq_one.mp x.1.2.2.2.1
@@ -633,9 +633,9 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
         have hp1 : ({p} : Finset Ea) ∈ 𝒦'.complex.faces := by
           rw [← hp]
           exact w.2.1
-        have hF : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
-            f₁ '' (src (.vertexBall u) \ ⋃ (w' : Section34VertexIndex 𝒦 𝒦')
-              (_ : Section34Incident w'.1 t.1), src (.vertexBall w')) ⊆ Obᶜ := by
+        have hF : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
+            f₁ '' (src (.vertexBall u) \ ⋃ (w' : VertexIndex 𝒦 𝒦')
+              (_ : Incident w'.1 t.1), src (.vertexBall w')) ⊆ Obᶜ := by
           rintro u hu _ ⟨q, ⟨hqV, hqX⟩, rfl⟩ hqOb
           rw [hOb] at hqOb
           rcases hqOb with hqV' | hqF
@@ -646,7 +646,7 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
             rw [← hx']
             exact x'.2
           · obtain ⟨s, hs, hqs⟩ := mem_iUnion₂.mp hqF
-            have hns : ¬ Section34Incident u.1 s.1 := fun hus => hu (hinc_trans u s hus hs)
+            have hns : ¬ Incident u.1 s.1 := fun hus => hu (hinc_trans u s hus hs)
             exact (eq_empty_iff_forall_notMem.mp (hfblV s u hns)) _ ⟨hqs, q, hqV, rfl⟩
         have hchain :=
           image_mem_connectedComponentIn_of_mem_segment hcut hgraph hF haxK hat hxt hp1 hps hpa
@@ -700,16 +700,16 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
     exact exists_mem_frontier_connectedComponentIn_of_joinedIn hHc hyH hzH hjoin
 
 theorem section34Exterior_of_subset (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
-    (hfblH : ∀ (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4),
-      Section34Incident s.1 t.1 → fbl s ⊆ interior (H t.1))
-    (hfblV : ∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
-    (hfblS : ∀ s : Section34SimplexIndex 𝒦 3,
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
+    (hfblH : ∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
+      Incident s.1 t.1 → fbl s ⊆ interior (H t.1))
+    (hfblV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
+    (hfblS : ∀ s : SimplexIndex 𝒦 3,
       fbl s ⊆ h '' (𝒦.map '' ⋃ v ∈ s.1, openStar 𝒦.complex v)) :
-    Section34Exterior 𝒦 𝒦' h H (section34VertexBallImage src f₁) fbl :=
+    Exterior 𝒦 𝒦' h H (section34VertexBallImage src f₁) fbl :=
   ⟨fun t => section34TetraObstacle_subset_interior hh hcut hctrl hgraph t fun s hs => hfblH s t hs,
     (id hgraph).2.2.2.2.2.1,
     fun t w hwt _ hy hyH =>

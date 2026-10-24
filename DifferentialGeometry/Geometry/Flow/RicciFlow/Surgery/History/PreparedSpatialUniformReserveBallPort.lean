@@ -1,6 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBallPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReservePhysicalInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformPinchingPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Neck.CapProfile
+import DifferentialGeometry.Analysis.Order.SmallConstants
 
 set_option autoImplicit false
 noncomputable section
@@ -45,39 +58,32 @@ theorem exists_same_native_reserve_ball_control_of_retained_class_quality
   intro P g C
   obtain ⟨phi, hphi, hpinch⟩ := exists_uniform_pinching_for_same_full_native_steps P g
   let Kphi : ℝ := 32 * Real.sqrt 3 * (1 + phi 1 + phi 0)
-  have hKphi : 0 < Kphi := by
-    have h1 := hphi.pos 1
-    have h0 := hphi.pos 0
-    dsimp only [Kphi]
-    positivity
-  let cMax : ℝ := min 1 (min (1 / (4 * ((C.Cgrad : ℝ) + 1)))
-    (min (1 / (8 * ((C.Ctime : ℝ) + 1))) (1 / (Kphi + 1))))
-  have hcMax : 0 < cMax := by dsimp only [cMax]; positivity
-  have hcOne : cMax ≤ 1 := min_le_left _ _
-  have hcGrad : cMax ≤ 1 / (4 * ((C.Cgrad : ℝ) + 1)) :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hcTime : cMax ≤ 1 / (8 * ((C.Ctime : ℝ) + 1)) :=
-    (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hcPinch : cMax ≤ 1 / (Kphi + 1) :=
-    (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hcSq : cMax ^ 2 ≤ cMax := by nlinarith only [hcMax.le, hcOne]
+  obtain ⟨cMax, hcMax, hcBounds⟩ :=
+    DifferentialGeometry.Analysis.Order.exists_pos_forall_mul_pow_le
+      (i := Fin 3)
+      (fun j => ![(C.Cgrad : ℝ), 4 * (C.Ctime : ℝ), Kphi ^ 2] j)
+      (fun j => ![1, 2, 4] j)
+      (fun j => ![1 / 4, 1 / 2, 1] j)
+      (by
+        intro j
+        fin_cases j
+        · change 0 ≤ (C.Cgrad : ℝ)
+          exact C.Cgrad.coe_nonneg
+        · change 0 ≤ 4 * (C.Ctime : ℝ)
+          positivity
+        · change 0 ≤ Kphi ^ 2
+          positivity)
+      (by intro j; fin_cases j <;> norm_num)
+      (by intro j; fin_cases j <;> norm_num)
   have hGradCap : (C.Cgrad : ℝ) * cMax ≤ 1 / 4 := by
-    have h := (le_div_iff₀ (by positivity : 0 < 4 * ((C.Cgrad : ℝ) + 1))).mp hcGrad
-    nlinarith only [h, hcMax.le]
+    have h := hcBounds (0 : Fin 3)
+    simpa using h
   have hTimeCap : 4 * (C.Ctime : ℝ) * cMax ^ 2 ≤ 1 / 2 := by
-    have h := (le_div_iff₀ (by positivity : 0 < 8 * ((C.Ctime : ℝ) + 1))).mp hcTime
-    have hsq := mul_le_mul_of_nonneg_left hcSq C.Ctime.coe_nonneg
-    nlinarith only [h, hsq, hcMax.le]
+    have h := hcBounds (1 : Fin 3)
+    simpa using h
   have hPinchCap : Kphi ^ 2 * cMax ^ 4 ≤ 1 := by
-    have h := (le_div_iff₀ (by positivity : 0 < Kphi + 1)).mp hcPinch
-    have hKc : Kphi * cMax ≤ 1 := by nlinarith only [h, hcMax.le]
-    have hKsq : Kphi * cMax ^ 2 ≤ 1 :=
-      (mul_le_mul_of_nonneg_left hcSq hKphi.le).trans hKc
-    have hsquare := pow_le_pow_left₀ (by positivity : 0 ≤ Kphi * cMax ^ 2) hKsq 2
-    calc
-      Kphi ^ 2 * cMax ^ 4 = (Kphi * cMax ^ 2) ^ 2 := by ring
-      _ ≤ 1 ^ 2 := hsquare
-      _ = 1 := by norm_num
+    have h := hcBounds (2 : Fin 3)
+    simpa using h
   refine ⟨phi, hphi, cMax, hcMax, ?_⟩
   intro pBase E B Bnext activation eta d εcut Dcut mcut L R W hLR hshift hoffset
     hshift_nonneg hmodelRadius hmodelAccuracy hmodelOrder hclassScale hfit t htop y hRle hback

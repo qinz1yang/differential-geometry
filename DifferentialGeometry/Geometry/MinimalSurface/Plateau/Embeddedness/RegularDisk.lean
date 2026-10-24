@@ -6,8 +6,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryT
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Maps.CoincidentGerms
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Metric Filter Topology Manifold Bundle DifferentialGeometry
@@ -18,7 +16,6 @@ open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
 
-set_option maxHeartbeats 800000 in
 private theorem morrey_regular_collision_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

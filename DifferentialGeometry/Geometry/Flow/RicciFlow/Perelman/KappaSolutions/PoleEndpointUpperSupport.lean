@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceRef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
 import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 
@@ -132,7 +135,7 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
   obtain ⟨n₃, hcost⟩ := eventually_atTop.mp hcost
   obtain ⟨n₄, hcapture⟩ := eventually_atTop.mp hcapture
   obtain ⟨D, hD, hsupport⟩ :=
-    exists_uniform_redLength_upper_support_second_derivative_bound_on_final_tails
+    exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
       (δ := δ) (T := T) (a₀ := Real.sqrt ((1 + δ) / 2))
       (μ := Λ) (Λ := Λ) (A := A) (B := B) (K₀ := K₀)
       (C := C) (N := N) («U» := W) (zero_lt_one.trans hδ)
@@ -165,7 +168,7 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
       (hs : s ∈ Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
         (Real.sqrt tau)) :
       1 - s ^ 2 ∈ Icc (1 - T) (-(δ - 1) / 2) :=
-    Real.one_sub_sq_mem_Icc_of_mem_final_tail hδ htau hs
+    Real.one_sub_sq_mem_Icc_of_mem_tail hδ htau hs
   have hshift (s : ℝ) :
       ((Y).term (phi (co.φ k))).S.base.metric (1 - s ^ 2) =
         ((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2) := by

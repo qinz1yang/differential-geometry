@@ -10,13 +10,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-theorem isProperMap_iff_compact_preimage_definition
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [T2Space Y] [CompactlyCoherentSpace Y] (f : X → Y) :
-    IsProperMap f ↔ Continuous f ∧
-      ∀ ⦃K : Set Y⦄, IsCompact K → IsCompact (f ⁻¹' K) :=
-  isProperMap_iff_isCompact_preimage
-
 theorem isCompact_fiber_of_isProperMap
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) (hf : IsProperMap f) (y : Y) :

@@ -137,7 +137,7 @@ theorem coreToBand_mem_ball_union_iff (x : c.toBallChart.DoublePunctured d.toBal
   let U : Set (c.toBallChart.DoublePunctured d.toBallChart) :=
     {y | y.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1}
   have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hU (y : c.toBallChart.DoublePunctured d.toBallChart) (hy : y ∈ U) :
       y.val ∉ c.chart '' closedBall 0 2 ∧ y.val ∉ d.chart '' closedBall 0 2 := by
     obtain ⟨i, z, hz, hzy⟩ := mem_iUnion.mp hy

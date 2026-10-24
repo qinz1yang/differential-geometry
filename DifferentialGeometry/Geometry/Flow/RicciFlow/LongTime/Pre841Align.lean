@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_diagonal_nat_C11K (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n in atTop, p k n) :
+theorem exists_diagonal_nat (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n in atTop, p k n) :
     ∃ L : ℕ → ℕ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop, p (L n) n := by
   choose N hN using fun k => eventually_atTop.1 (h k)
   refine ⟨fun n => Nat.findGreatest (fun k => N k ≤ n) n, ?_, ?_⟩
@@ -23,12 +23,12 @@ theorem exists_diagonal_nat_C11K (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n
   · refine eventually_atTop.2 ⟨N 0, fun n hn => ?_⟩
     exact hN _ n (Nat.findGreatest_spec (P := fun k => N k ≤ n) (m := 0) (Nat.zero_le n) hn)
 
-namespace Pre841Data_C11K
+namespace Pre841Data
 
 variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
 
-theorem exists_tracedKappa (d : Pre841Data_C11K H t y R hR) :
+theorem exists_tracedKappa (d : Pre841Data H t y R hR) :
     ∃ ρnc : ℕ → ℝ, Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧
       ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -42,7 +42,7 @@ theorem exists_tracedKappa (d : Pre841Data_C11K H t y R hR) :
         ENNReal.ofReal (d.kappa * r'' ^ 3) ≤
           ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
-  obtain ⟨Ls, hLs, hev⟩ := exists_diagonal_nat_C11K _
+  obtain ⟨Ls, hLs, hev⟩ := exists_diagonal_nat _
     (fun k : ℕ => d.volume_ge ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1)
       (by positivity) (by positivity) (by positivity))
   have hsR : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
@@ -74,7 +74,7 @@ theorem exists_tracedKappa (d : Pre841Data_C11K H t y R hR) :
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
     exact (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
-theorem eventually_localKappa_base (d : Pre841Data_C11K H t y R hR) (A : ℝ) :
+theorem eventually_localKappa_base (d : Pre841Data H t y R hR) (A : ℝ) :
     ∀ᶠ n in atTop,
     ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
         (A / Real.sqrt (R n)),
@@ -104,13 +104,13 @@ theorem eventually_localKappa_base (d : Pre841Data_C11K H t y R hR) (A : ℝ) :
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
   exact (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
-end Pre841Data_C11K
+end Pre841Data
 
 theorem nonempty_pre841_iff_tracedKappa_C11K {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) :
-    Nonempty (Pre841Data_C11K H t y R hR) ↔
-      Nonempty (Pre841NativeData_C11K H) ∧ ∃ κ : ℝ, 0 < κ ∧ ∃ ρnc : ℕ → ℝ,
+    Nonempty (Pre841Data H t y R hR) ↔
+      Nonempty (Pre841NativeData H) ∧ ∃ κ : ℝ, 0 < κ ∧ ∃ ρnc : ℕ → ℝ,
         Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧
         ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -129,6 +129,6 @@ theorem nonempty_pre841_iff_tracedKappa_C11K {H : ℕ → ObservedHistory.{u}}
     obtain ⟨ρnc, hradii, hkappa⟩ := d.exists_tracedKappa
     exact ⟨⟨d.native⟩, d.kappa, d.kappa_pos, ρnc, hradii, hkappa⟩
   · rintro ⟨⟨N⟩, κ, hκ, ρnc, hradii, hkappa⟩
-    exact ⟨Pre841Data_C11K.ofTracedKappa N hκ hradii hkappa⟩
+    exact ⟨Pre841Data.ofTracedKappa N hκ hradii hkappa⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

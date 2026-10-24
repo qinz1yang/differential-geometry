@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.Algebra.Indicator
-import DifferentialGeometry.Bundle.TangentMap
+import DifferentialGeometry.Geometry.Bundle.TangentMap
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
 import DifferentialGeometry.Topology.Manifold.CompactCutoff
 

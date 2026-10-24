@@ -53,7 +53,7 @@ theorem riemannChartComponents_contMDiffOn (x₀ : M) (idx : Fin 4 → Fin (Modu
         (chartGramOnE_set g J x₀ hgram (idx 3) l)
   apply (coordinate_model_contMDiffOn J x₀ _ hs).congr
   intro p hp
-  rw [metricRm04_apply, rm04_coord_eq (g p.1) x₀ idx hp.2]
+  rw [metricRm04_apply, coord_eq (g p.1) x₀ idx hp.2]
   apply Finset.sum_congr rfl
   intro l _
   congr 1

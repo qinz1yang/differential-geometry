@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone2Window_P6WA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingPinchingWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2Window
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -49,7 +51,7 @@ private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpa
 
 open ObservedHistory in
 theorem
-    RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA
+    RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_slab_window_window
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -164,7 +166,7 @@ theorem
   let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
   let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
   have hconv :=
-    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_window_P6WA
+    Topology.RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_window
     Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ U c hQc hderiv hfinal hpinch hpinchFinal
     one_pos hU hbuffer σ hκ hσ₀ hσQ htested
   dsimp only at hconv
@@ -230,7 +232,7 @@ theorem
     exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htr, hst⟩
   open ObservedHistory in
   obtain ⟨Rr, rr, Amax, θ, hθ, Bd, _, _, _, _, _, hBd, hev⟩ :=
-    exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_window_P6WA
+    exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_window
       (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) G x L hinit q Q hq hqQ hQ F
       one_pos hradial hcompact hupper Phi hPhi U c (hQc.comp hf₂.tendsto_atTop) hU
       (fun n j first _ hf _ => hderiv n j first hf) hfinal
@@ -268,16 +270,16 @@ theorem
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
       (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
-    phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window_P6WA
+    phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window
       (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
       (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
       (riemannianClosedBallOf (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ _))
         (L (f₂ (j + N))).metric) (x (f₂ (j + N))) (Rr + rr))
       (gflow j) (hslabs j) (hlast j) hPhi.contDiff.continuous (hstart j)
       (sub_lt_self _ (div_pos hθ (zero_lt_one.trans_le (hQ (f₂ (j + N))))))
-      (fun jj _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (f₂ (j + N)) jj)
+      (fun jj _ _ => Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch (f₂ (j + N)) jj)
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr (hwin' j))))
-      (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal (f₂ (j + N)))
+      (Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal (f₂ (j + N)))
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr (hwin' j))))
       (zero_lt_one.trans_le (hQ (f₂ (j + N)))) le_rfl (Ψ j) (hΨ j) (S j)
       (fun v _ => hmetric j v)

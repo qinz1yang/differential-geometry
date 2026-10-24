@@ -2,6 +2,7 @@ import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Bounded
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 import DifferentialGeometry.Topology.GroupAction.CompactLifting
+import Mathlib.Analysis.Complex.Trigonometric
 
 open scoped Topology NNReal ENNReal
 
@@ -28,7 +29,7 @@ private theorem cosh_dist_rayTo_rayTo_of_busemann_eq
   rw [cosh_dist_rayTo_rayTo, hpair,
     div_self (lorB_hUpper_boundary_neg y ξ).ne]
   have hE : (Real.cosh t - Real.sinh t) ^ 2 = Real.exp (-(2 * t)) := by
-    rw [cosh_sub_sinh, pow_two, ← Real.exp_add]
+    rw [Real.cosh_sub_sinh, pow_two, ← Real.exp_add]
     congr 1
     ring
   rw [hE, HyperbolicConvexity.cosh_dist]

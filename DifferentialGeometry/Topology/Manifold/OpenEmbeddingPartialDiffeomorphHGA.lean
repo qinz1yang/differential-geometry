@@ -23,7 +23,7 @@ private theorem isInvertible_of_injective_HGA {T : E →L[ℝ] E}
   exact ⟨ContinuousLinearEquiv.ofBijective T (LinearMap.ker_eq_bot.mpr hT)
     (LinearMap.range_eq_top.mpr hs), rfl⟩
 
-theorem partialDiffeomorph_of_open_smooth_embedding_HGA [Nonempty M]
+theorem partialDiffeomorph_of_open_smooth_embedding [Nonempty M]
     (U : Opens M) (f : M → N) (hf : ContMDiffOn I I ∞ f U)
     (hemb : _root_.Manifold.IsSmoothEmbedding I I ∞ (fun x : U => f x)) :
     ∃ Φ : PartialDiffeomorph I I M N ∞,

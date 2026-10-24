@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FiniteTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ComponentBallTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSlabUniqueness
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

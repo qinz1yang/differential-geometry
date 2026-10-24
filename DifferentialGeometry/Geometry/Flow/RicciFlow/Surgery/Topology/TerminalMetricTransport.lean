@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.TerminalRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 section
 

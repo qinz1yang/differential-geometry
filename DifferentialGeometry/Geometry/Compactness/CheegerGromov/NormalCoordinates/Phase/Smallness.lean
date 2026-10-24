@@ -54,7 +54,7 @@ theorem phaseRadius_metric
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     Metric.ball (0 : E) (h.phaseRadius R) ⊆
       Metric.ball (0 : E) (hb.radius k x) := by
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   calc
     h.phaseRadius R ≤ h.ratio * hd.mu R := by
       dsimp only [phaseRadius]
@@ -79,7 +79,7 @@ theorem phaseRadius_exp
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   dsimp only [phaseRadius]
   exact div_le_div_of_nonneg_right (h.floor_le_exp hx) (by norm_num)
 

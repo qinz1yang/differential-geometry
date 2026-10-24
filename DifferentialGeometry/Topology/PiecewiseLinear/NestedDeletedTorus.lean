@@ -19,30 +19,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set E3}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
+  {Sd : SimplexIndex 𝒦 3 → Set E3}
 
 theorem exists_nested_torus_of_deleted_family
     (hsubdiv : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (hQsep : ∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Section34Incident w.1 s.1)
+    (hQsep : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDmeet : ∀ e, Dv (ends e).1 ∩ Dv (ends e).2 = Dd e)
     (hDadj : ∀ w w', w ≠ w' → (Dv w ∩ Dv w').Nonempty →
-      ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      ∃ e : EdgeIndex 𝒦 𝒦',
         (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1))
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦)) :
-    ∀ s : Section34SimplexIndex 𝒦 3,
+    ∀ s : SimplexIndex 𝒦 3,
       ∃ (S₁ Te : Set E3) (Φ : section34FaceTorus Dv s ≃ₜ Te),
         section34FaceTorus Dv s ⊆ (ct s).source ∧
         (∀ y : section34FaceTorus Dv s, (Φ y : E3) = ct s (y : M₂)) ∧
@@ -56,7 +56,7 @@ theorem exists_nested_torus_of_deleted_family
   intro s
   obtain ⟨hct, hQc⟩ := htor.1 s
   have hTQ : section34FaceTorus Dv s ⊆
-      ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w := by
+      ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w := by
     intro y hy
     obtain ⟨w, hw, hyw⟩ := mem_section34FaceTorus_iff.mp hy
     exact mem_iUnion₂.mpr ⟨w, hw, hDvQ w hyw⟩

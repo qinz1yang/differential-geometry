@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResHIDJV11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResD0CHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResD0V11
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,15 +18,15 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6CoarseCHN)
 
-def HgwResE7_V11
+def HgwResE7
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
-  (SurgeryParamCompat_P6PC q 2) ∧
-  ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q,
+  (SurgeryParamCompat q 2) ∧
+  ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
         ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -36,7 +37,7 @@ def HgwResE7_V11
     0 < a₀ → (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
     (∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1)) →
-    DrvResE3_DT_V11 F q records ε C1 C2 Ctime T₀ Qt a₀
+    DriverResidualInput F q records ε C1 C2 Ctime T₀ Qt a₀
 
 theorem hgwResE4_of_E7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
@@ -44,11 +45,11 @@ theorem hgwResE4_of_E7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hfine :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -61,20 +62,20 @@ theorem hgwResE4_of_E7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (h : HgwResE7_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResE4_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    (h : HgwResE7 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨h.1, hDrvJ_of_drvRes2_DT_DHT hε hεX hεN hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
-      (drvResE2_DT_of_E3_V11 (h.2 records hfine ha₀ hHI0 hT₀δ)),
+      (driver_residual_input_of_core (h.2 records hfine ha₀ hHI0 hT₀δ)),
     hDext_of_drvRes2_DT_DHT hε hεX hεN hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
-      (drvResE2_DT_of_E3_V11 (h.2 records hfine ha₀ hHI0 hT₀δ))⟩
+      (driver_residual_input_of_core (h.2 records hfine ha₀ hHI0 hT₀δ))⟩
 
-def HgwResJ8H7_V11_CHN
+def HgwResJ8H7
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
-  (SurgeryParamCompat_P6PC q 2) ∧
-  ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q,
+  (SurgeryParamCompat q 2) ∧
+  ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
         ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -85,9 +86,9 @@ def HgwResJ8H7_V11_CHN
     0 < a₀ → (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
     (∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1)) →
-    DrvResE3_DT_Cg_V11 F q records 8 ε C1 C2 Ctime (p6FineEta_C11GT6 ε)
-      (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε)) (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε))
-      (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε)).toNNReal T₀ Qt a₀
+    DrvResE3_DT_Cg_V11 F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
+      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt a₀
 
 theorem hgwResJ8H_V11_CHN_of_J8H7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
@@ -95,11 +96,11 @@ theorem hgwResJ8H_V11_CHN_of_J8H7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory)
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hfine :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -112,12 +113,12 @@ theorem hgwResJ8H_V11_CHN_of_J8H7_V11 {P : OrientedThreeStage.{u}} {g : P.Metric
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (h : HgwResJ8H7_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : HgwResJ8H7 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResJ8H_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, hDrvJ_of_drvRes2_DT_Cg_DHT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+  ⟨h.1, hDrvJ_of_drvRes2_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine ha₀ hHI0 hT₀δ
       (drvResE2_DT_Cg_of_E3_V11 (h.2 records hfine ha₀ hHI0 hT₀δ)),
-    hDext_of_drvRes2_DT_Cg_DHT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    hDext_of_drvRes2_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine ha₀ hHI0 hT₀δ
       (drvResE2_DT_Cg_of_E3_V11 (h.2 records hfine ha₀ hHI0 hT₀δ))⟩
 

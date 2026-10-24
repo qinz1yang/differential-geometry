@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapContact
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

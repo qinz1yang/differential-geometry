@@ -99,7 +99,7 @@ theorem tensor0SFamilyContinuousOnSet_of_chartRiemannContOn
   intro q hq
   have hq' : q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀ := hKcgood x₀ hq
   simp only [Function.comp_apply]
-  exact rm04_coord_eq (I := I) (g (q.1 : ℝ)) x₀ idx hq'
+  exact coord_eq (I := I) (g (q.1 : ℝ)) x₀ idx hq'
 
 end DifferentialGeometry.Geometry.Curvature
 

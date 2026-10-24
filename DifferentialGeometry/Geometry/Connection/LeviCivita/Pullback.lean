@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Connection.PullbackMetric
 

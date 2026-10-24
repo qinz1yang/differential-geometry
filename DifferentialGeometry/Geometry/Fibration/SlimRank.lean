@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section RankKernel
 
-theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+theorem rank_form {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v)
     (T : ℝ →L[ℝ] H) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C e : ℝ} (hTC : ‖T‖ ≤ C)
@@ -77,22 +77,19 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     change (P v : H) = (zv / zw) • (P w : H)
     rw [← hzv, ← hzw, ← map_smul, smul_eq_mul, div_mul_cancel₀ _ hzw0]
   refine ⟨?_, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
-  ·
-    rintro ⟨y, z, rfl⟩
+  · rintro ⟨y, z, rfl⟩
     refine ⟨(z / zw) • w, Subtype.ext ?_⟩
     change ((P ((z / zw) • w) : T.range) : H) = T z
     rw [map_smul]
     change (z / zw) • (P w : H) = T z
     rw [← hzw, ← map_smul, smul_eq_mul, div_mul_cancel₀ _ hzw0]
     rfl
-  ·
-    rw [hPv]
+  · rw [hPv]
     have h := Metric.infDist_le_dist_of_mem (show T (dη v) ∈ T.range from ⟨dη v, rfl⟩)
       (x := D v)
     rw [← T.range.dist_starProjection_eq_infDist, dist_eq_norm, dist_eq_norm] at h
     exact h.trans (hD v)
-  ·
-    obtain ⟨t, ht⟩ := hmult v
+  · obtain ⟨t, ht⟩ := hmult v
     have hk : P (v - t • w) = 0 := by rw [map_sub, map_smul, ht, sub_self]
     have hBk := hv _ hk
     have hBvw : B v v = t * B v w := by
@@ -117,8 +114,7 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
           mul_le_mul_of_nonneg_left hν (by norm_num)
       _ ≤ ‖P w‖ * |t| := mul_le_mul_of_nonneg_right h12 (abs_nonneg t)
       _ = |t| * ‖P w‖ := mul_comm _ _
-  ·
-    have h1 : ‖P v‖ ≤ ‖D v‖ := by
+  · have h1 : ‖P v‖ ≤ ‖D v‖ := by
       change ‖(P v : H)‖ ≤ ‖D v‖
       rw [hPv]
       exact T.range.norm_starProjection_apply_le _
@@ -151,7 +147,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem fderiv_sgpFullGraph_own_SGP5 (i : L.slim.finite_centres.toFinset)
+theorem fderiv_sgpFullGraph_own (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a z : ℝ) :
     fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a z (.inr (.inl i)) =
       sgpBlockEmbed (WithLp.toLp 2 (z, (0 : ℝ))) := by
@@ -167,9 +163,9 @@ theorem fderiv_sgpFullGraph_own_SGP5 (i : L.slim.finite_centres.toFinset)
   have hG : DifferentiableAt ℝ (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a :=
     ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.differentiableAt).comp a
       (differentiableAt_id.prodMk (differentiableAt_const _))
-  rw [hmodel, fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed hG z, fderiv_ownScalar_apply_SGP4]
+  rw [hmodel, fderiv_isometry_comp_apply sgpBlockEmbed hG z, fderiv_ownScalar_apply]
 
-theorem sgp05_model_reference (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem model_reference (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1)
     (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hs0 : ∀ k (hk : k ∈ Z.centres), sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k hk →
@@ -179,10 +175,10 @@ theorem sgp05_model_reference (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       k₁ = k₂) (a : ℝ) :
     (∀ z : ℝ, ‖z‖ ≤ ‖fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a z‖) ∧
       ‖fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a‖ ≤ sgpGraphBound := by
-  refine ⟨fun z => ?_, (sgp04_full_model_bounds L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0
+  refine ⟨fun z => ?_, (full_model_bounds L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0
     huniq a).1⟩
   refine le_trans ?_ (PiLp.norm_apply_le _ (.inr (.inl i)))
-  rw [fderiv_sgpFullGraph_own_SGP5, LinearIsometry.norm_map, WithLp.prod_norm_eq_of_L2]
+  rw [fderiv_sgpFullGraph_own, LinearIsometry.norm_map, WithLp.prod_norm_eq_of_L2]
   change ‖z‖ ≤ Real.sqrt (‖z‖ ^ 2 + ‖(0 : ℝ)‖ ^ 2)
   rw [norm_zero, zero_pow two_ne_zero, add_zero, Real.sqrt_sq (norm_nonneg z)]
 
@@ -217,7 +213,7 @@ local instance instMetricCRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem scaled_form_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem scaled_form {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ) :
     (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w) ∧
     (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = (c ^ 2 • g.inner q) w v) ∧
@@ -233,7 +229,7 @@ theorem scaled_form_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · rw [hv, map_zero]
   · exact (g.pos q v hv).le
 
-theorem sgp05_rank_metric_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem rank_metric {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (f : X → ℝ) (F : X → H)
     (T : ℝ →L[ℝ] H) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C e : ℝ} (hTC : ‖T‖ ≤ C)
@@ -252,7 +248,7 @@ theorem sgp05_rank_metric_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (c ^ 2 * g.inner q v v) := by
   intro P
-  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form_SGP5 g q c
+  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form g q c
   have hlow' : ∃ w, (c ^ 2 • g.inner q) w w = 1 ∧ 9 / 10 < mvfderiv 𝓘(ℝ, E3) f q w := by
     obtain ⟨w, hw1, hw⟩ := hlow
     exact ⟨w, by rw [hBapp]; exact hw1, hw⟩
@@ -265,7 +261,7 @@ theorem sgp05_rank_metric_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     intro v
     rw [hBapp, smul_apply]
     exact hD v
-  obtain ⟨k1, k2, k3, k4⟩ := sgp05_rank_form_SGP5 (c ^ 2 • g.inner q) hBs hBp T hT hTC
+  obtain ⟨k1, k2, k3, k4⟩ := rank_form (c ^ 2 • g.inner q) hBs hBp T hT hTC
     (mvfderiv 𝓘(ℝ, E3) f q) hlow' hup' (c • mvfderiv 𝓘(ℝ, E3) F q) hD' he heC
   refine ⟨k1, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
   · have h := k2 v
@@ -351,7 +347,7 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
     apply subset_tsupport
     rw [Function.mem_support, hcut]
     exact one_ne_zero
-  have hfc := fc18_slim_row P.toLocalChartFamily hΔ0 hi
+  have hfc := slim_row P.toLocalChartFamily hΔ0 hi
   obtain ⟨h1, h2, h3, -⟩ := hfc
   have hqL : q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) := h3 (h2 (h1 hqts))
   have hqD : q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
@@ -362,12 +358,12 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   have hSGq := (hSG q hqL hηq8).2
   have hrb := sgp05_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
   obtain ⟨hlow, hup⟩ := hrb
-  have hs01 := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
+  have hs01 := slim_comparison_list P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
   obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
   have hs0 : ∀ k (hk : k ∈ P.zero.centres),
       sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
-    fun k hk hm => (one_le_div_twenty_SGP4 hΔ hT).trans (hzero01 k hk hm).1
-  have hmr := sgp05_model_reference P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c
+    fun k hk hm => (one_le_div_twenty hΔ hT).trans (hzero01 k hk hm).1
+  have hmr := model_reference P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c
     zsgn zc hsgn hzsgn hs0 huniq ((P.slim.centre i.1 hi).coord p)
   obtain ⟨hTlow, hTC⟩ := hmr
   have hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
@@ -381,13 +377,13 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
     intro v
     rw [← hηq]
     exact hSGq v
-  have hrk := sgp05_rank_metric_SGP5 g q (ρ i.1)⁻¹
+  have hrk := rank_metric g q (ρ i.1)⁻¹
     (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
     (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
     Tx hTlow hTC hlow hup hD he25 heC
   exact hrk
 
-theorem sgp05_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (heg : 0 < eg)
+theorem slim_rank {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -435,8 +431,8 @@ theorem sgp05_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
             (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
-  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := sgp04_row hΔ hβ₂ hβ₂1 heg heg1
-  have hG := four_le_sgpGraphBound_SGP4
+  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := slim_model_approximation hΔ hβ₂ hβ₂1 heg heg1
+  have hG := four_le_sgpGraphBound
   obtain ⟨hθ2, he25, heC⟩ := sgp05_row_scalar_bounds hθ hθ1 heg1 hG
   refine ⟨θ, hθ, hθ1, Lc, min η₀ (min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100)), hLc,
     lt_min hη₀ (lt_min (by positivity) (by norm_num)), ?_⟩

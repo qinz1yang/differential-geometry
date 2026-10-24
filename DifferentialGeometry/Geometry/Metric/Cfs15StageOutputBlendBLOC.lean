@@ -17,45 +17,45 @@ namespace Cfs15StageOutput
 
 variable {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem stage_value_BLOC (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+theorem stage_value (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (ψ : H → ℝ) (J : H →L[ℝ] F) {x z : H} {c : F}
     (hstage : z ∈ tsupport ψ → x ∈ S ∧ Q.starProjection z ∈ ball x (r x) ∧
       ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
         J i = c ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
     ψ z ≠ 0 → J (O.ambient (Q.starProjection z)) = c := fun hψ => by
   obtain ⟨hx, hzx, hcontrib⟩ := hstage (subset_tsupport ψ hψ)
-  exact (O.affine_locality_BLOC hx J c hcontrib).2.2.1 _ hzx
+  exact (O.affine_locality hx J c hcontrib).2.2.1 _ hzx
 
-theorem adjustment_level_BLOC (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+theorem adjustment_level (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (J : H →L[ℝ] F) (hQ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) (ψ : H → ℝ) {x z : H} {c : F}
     (hz : J z = c)
     (hstage : z ∈ tsupport ψ → x ∈ S ∧ Q.starProjection z ∈ ball x (r x) ∧
       ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
         J i = c ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
     J (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = c :=
-  adjustmentMap_level_BLOC Q J hQ O.ambient ψ hz (O.stage_value_BLOC Q ψ J hstage)
+  adjustmentMap_level Q J hQ O.ambient ψ hz (O.stage_value Q ψ J hstage)
 
-theorem adjustment_eq_BLOC (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+theorem adjustment_eq (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (J : H →L[ℝ] F) (hQ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) (ψ : H → ℝ) {x z : H} {c : F}
     (hz : J z = c)
     (hstage : z ∈ tsupport ψ → x ∈ S ∧ Q.starProjection z ∈ ball x (r x) ∧
       ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
         J i = c ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
     J (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = J z := by
-  rw [O.adjustment_level_BLOC Q J hQ ψ hz hstage, hz]
+  rw [O.adjustment_level Q J hQ ψ hz hstage, hz]
 
-theorem adjustment_scalar_BLOC (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+theorem adjustment_scalar (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (v : H →L[ℝ] ℝ) (hQ : Qᗮ ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) (ψ : H → ℝ) {x z : H}
     (hz : v z = 1)
     (hstage : z ∈ tsupport ψ → x ∈ S ∧ Q.starProjection z ∈ ball x (r x) ∧
       ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
         v i = 1 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
     v (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = 1 :=
-  O.adjustment_level_BLOC Q v hQ ψ hz hstage
+  O.adjustment_level Q v hQ ψ hz hstage
 
 end Cfs15StageOutput
 
-theorem cfs15_chain3_level_BLOC {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw₁ cw₂ cw₃ : ℝ}
+theorem chain3_level {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw₁ cw₂ cw₃ : ℝ}
     {S₁ S₂ S₃ T₁ T₂ T₃ : Set H} {r₁ r₂ r₃ : H → ℝ} {P₁ P₂ P₃ : H → Submodule ℝ H}
     (O₁ : Cfs15StageOutput k₁ K₁ ε₁ cw₁ S₁ T₁ r₁ P₁)
     (O₂ : Cfs15StageOutput k₂ K₂ ε₂ cw₂ S₂ T₂ r₂ P₂)
@@ -84,8 +84,8 @@ theorem cfs15_chain3_level_BLOC {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε�
     J (adjustmentMap Q₃ (fun y => Q₃.starProjection (O₃.ambient y)) ψ₃
       (adjustmentMap Q₂ (fun y => Q₂.starProjection (O₂.ambient y)) ψ₂
         (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u))) = c :=
-  chain3_level_BLOC Q₁ Q₂ Q₃ J hQ₁ hQ₂ hQ₃ O₁.ambient O₂.ambient O₃.ambient ψ₁ ψ₂ ψ₃ u hu
-    (O₁.stage_value_BLOC Q₁ ψ₁ J h₁) (fun _ => O₂.stage_value_BLOC Q₂ ψ₂ J h₂)
-    (fun _ => O₃.stage_value_BLOC Q₃ ψ₃ J h₃)
+  Analysis.chain3_level Q₁ Q₂ Q₃ J hQ₁ hQ₂ hQ₃ O₁.ambient O₂.ambient O₃.ambient ψ₁ ψ₂ ψ₃ u hu
+    (O₁.stage_value Q₁ ψ₁ J h₁) (fun _ => O₂.stage_value Q₂ ψ₂ J h₂)
+    (fun _ => O₃.stage_value Q₃ ψ₃ J h₃)
 
 end DifferentialGeometry.MetricGeometry

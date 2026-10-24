@@ -116,7 +116,7 @@ private theorem integral_local_dirichlet_nirenberg_flux_eq
   have hsecond : MemLp (fun z => R z * D i u z) 2 (volume.restrict Ω) :=
     hR.fun_mul (r := 2) (Lp.memLp (D i u))
   have hV : MemLp V 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
   have hCP : EqOn (fun z => C z * P z) A Ω := by
     intro z hz
     dsimp only [C, P]
@@ -205,7 +205,7 @@ theorem local_dirichlet_nirenberg_lower_bound
       C * ((∑ i, ∫ z in tsupport η, (D i u z)^2) + ∫ z in tsupport η, (Sobolev.diffQuot k s U z)^2) := by
   intro P U D R hcoer hAL hRL hηd d ε Cg Cw C
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hRcont (i j) : ContinuousOn (R i j) Ω :=
     ((((densityOnEuclid_contDiffOn q α).continuousOn.mono
       (hΩs.trans (image_mono interior_subset))).mul (hA i j)).mul

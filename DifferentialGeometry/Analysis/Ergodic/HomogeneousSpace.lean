@@ -110,7 +110,7 @@ variable (disc : IsDiscrete (SetLike.coe Γ))
 include hn disc
 
 theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
-  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space_PO hn
+  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space hn
   let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
   let := quotient_secondCountable Γ
   let L := unitary (MatrixSum (Fin n) (Fin 1) ℝ)

@@ -8,23 +8,14 @@ noncomputable section
 namespace DifferentialGeometry.Toponogov
 
 structure C2LowerSupportAt (f : ℝ → ℝ) (I : Set ℝ) (x : ℝ) where
-
   left : ℝ
-
   right : ℝ
-
   center_mem : x ∈ Ioo left right
-
   interval_subset : Ioo left right ⊆ I
-
   support : ℝ → ℝ
-
   contDiffOn_support : ContDiffOn ℝ 2 support (Ioo left right)
-
   support_le : ∀ y ∈ Ioo left right, support y ≤ f y
-
   support_eq : support x = f x
-
   secondDeriv_nonneg : 0 ≤ deriv (deriv support) x
 
 def C2LowerSupportAt.toLowerSupportAt {f : ℝ → ℝ} {I : Set ℝ} {x : ℝ}

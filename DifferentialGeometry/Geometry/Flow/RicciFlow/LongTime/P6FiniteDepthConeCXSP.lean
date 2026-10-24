@@ -8,6 +8,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurviv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2Window
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3Window_P6WA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
 set_option autoImplicit false
 
@@ -56,27 +60,8 @@ private theorem isCompact_closedBall_away_from_puncture_CXSP {W : Type*} [Metric
     (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
     (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
     IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
+  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
+    hK hcover hr hd
 
 private theorem scaled_ball_subset_CXSP {N : Type*}
     [TopologicalSpace N]
@@ -84,15 +69,10 @@ private theorem scaled_ball_subset_CXSP {N : Type*}
     (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
     (p : N) (r : ℝ) :
     riemannianBallOf (scaleMetric b hb g) p r ⊆ riemannianBallOf (scaleMetric a ha g) p r := by
-  intro z hz
-  change riemannianEDistOf (scaleMetric a ha g) p z < ENNReal.ofReal r
-  have hz' : riemannianEDistOf (scaleMetric b hb g) p z < ENNReal.ofReal r := hz
-  rw [DifferentialGeometry.edistOf_scale] at hz' ⊢
-  refine lt_of_le_of_lt ?_ hz'
-  gcongr
+  exact DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le g ha hb hab p
 
 open RetainedCoreHistory in
-theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains_CXSP
+theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -314,7 +294,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains_CXSP
         (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA
+    exists_nonnegative_local_flow_with_comparison_of_slab_window_window
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => U (f (k m))) (fun m => a (f (k m))) (fun m => hderiv _) (fun m => hfinal _) y Q₂
@@ -328,7 +308,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains_CXSP
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
 open RetainedCoreHistory in
-theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces_CXSP
+theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -452,7 +432,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces_CXSP
     change (M.domain (ψ n)).compSubseq ψ hψ n = _
     rw [hcanonical (ψ n)]
     rfl
-  exact exists_backward_limit_of_fixed_depth_chains_CXSP
+  exact exists_backward_limit_of_fixed_depth_chains
     H time A hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ hβ hdepth hPhi hpinch
     hpinchFinal σ hκ hσ₀
     hσQ htested hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
@@ -460,7 +440,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces_CXSP
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
 open RetainedCoreHistory in
-theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains_CXSP
+theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -616,7 +596,7 @@ theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains_CXSP
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    exists_backward_limit_of_fixed_depth_traces_CXSP
+    exists_backward_limit_of_fixed_depth_traces
       H time A
       hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ hβ hdepth hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
@@ -731,7 +711,7 @@ theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains_CXSP
 
 namespace RetainedCoreHistory
 
-theorem cone_end_exclusion_of_fixed_depth_radius_CXSP
+theorem cone_end_exclusion_of_fixed_depth_radius
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -828,12 +808,12 @@ theorem cone_end_exclusion_of_fixed_depth_radius_CXSP
       (∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B) → False := by
   intro instPath instPseudo instMetric qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
-  exact cone_end_exclusion_of_fixed_depth_chains_CXSP
+  exact cone_end_exclusion_of_fixed_depth_chains
     H time A hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ hβ hdepth hPhi hpinch
     hpinchFinal σ hκ hσ₀
     hσQ htested hW
     hf Pl F M hcanonical W hWc qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
-    (fun m => eventually_unit_ball_subset_of_radius_P6L H time A U x hQ Rad
+    (fun m => eventually_unit_ball_subset_of_radius H time A U x hQ Rad
       hU Pl F M hcanonical hRad _ (hradial _))
 
 end RetainedCoreHistory

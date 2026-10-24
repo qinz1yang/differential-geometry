@@ -56,11 +56,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem isPLCellOn_section34GraphFaceArc_with_marked_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hws : Section34Incident w.1 s.1) :
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hws : Incident w.1 s.1) :
     IsPLCellOn 1 (section34GraphVertexCell 𝒦 𝒦' w ∩
       section34GraphResidualCell 𝒦 𝒦' s.1)
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : Section34Incident e.1 s.1) (_ : w.1 ⊆ e.1),
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : Incident e.1 s.1) (_ : w.1 ⊆ e.1),
         section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' s.1) := by
   classical
   let S₀ := simplexComplex s.1 (𝒦.complex.indep s.2.1)
@@ -141,7 +141,7 @@ theorem isPLCellOn_section34GraphFaceArc_with_marked_boundary
     (inter_subset_left.trans hGsub) (htrace.symm ▸ hγ)
   rw [𝒦'.bijOn.injOn.image_inter hGsub hCK,
     image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap s.2.1] at hcell
-  have hmark (e : Section34EdgeIndex 𝒦 𝒦') (heS : e.1 ∈ S.faces) :
+  have hmark (e : EdgeIndex 𝒦 𝒦') (heS : e.1 ∈ S.faces) :
       𝒦'.map '' ((splittingDisk S e.1 heS).space ∩
         closure (S.space \ (derivedNeighborhood S (boundaryComplex 2 S)).space)) =
       section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' s.1 := by
@@ -154,7 +154,7 @@ theorem isPLCellOn_section34GraphFaceArc_with_marked_boundary
       splittingDisk_space_inter_subcomplex 𝒦'.complex S (restrict_faces_subset _ _) heS]
     exact congrArg (fun A => (splittingDisk S e.1 heS).space ∩ A) hres.symm
   have hbd : {𝒦'.map (γ 0), 𝒦'.map (γ 1)} =
-      ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : Section34Incident e.1 s.1) (_ : w.1 ⊆ e.1),
+      ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : Incident e.1 s.1) (_ : w.1 ⊆ e.1),
         section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' s.1 := by
     rw [← image_pair, hpoints, image_iUnion]
     apply Subset.antisymm
@@ -165,10 +165,10 @@ theorem isPLCellOn_section34GraphFaceArc_with_marked_boundary
         exact d.2.1
       have hdL : d.1 ∈ L.faces := hdG.1
       have hdS : d.1 ∈ S.faces := boundaryComplex_faces_subset 2 S d.2.1
-      let e : Section34EdgeIndex 𝒦 𝒦' := ⟨d.1, hdL.1, d.2.2.1, by
+      let e : EdgeIndex 𝒦 𝒦' := ⟨d.1, hdL.1, d.2.2.1, by
         rintro _ ⟨y, hy, rfl⟩
         exact hdL.2 hy⟩
-      have hes : Section34Incident e.1 s.1 := fun y hy =>
+      have hes : Incident e.1 s.1 := fun y hy =>
         hdS.2 (subset_convexHull ℝ _ hy)
       have hwe : w.1 ⊆ e.1 := by
         rw [section34VertexIndex_eq_singleton_centroid w]
@@ -188,13 +188,13 @@ theorem isPLCellOn_section34GraphFaceArc_with_marked_boundary
 
 theorem isPLCellOn_section34GraphFaceArc_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hK : IsCombinatorialManifold 3 𝒦'.complex) (a : Section34ArcIndex 𝒦 𝒦') :
+    (hK : IsCombinatorialManifold 3 𝒦'.complex) (a : ArcIndex 𝒦 𝒦') :
     IsPLCellOn 1 (section34GraphCutFamily 𝒦 𝒦' (.faceArc a))
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
         section34GraphCutFamily 𝒦 𝒦' m) := by
   classical
   have hA := isPLCellOn_section34GraphFaceArc_with_marked_boundary hsub hmap a.1.1 a.1.2 a.2
-  suffices (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : Section34Incident e.1 a.1.1.1)
+  suffices (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : Incident e.1 a.1.1.1)
       (_ : a.1.2.1 ⊆ e.1), section34GraphSplitCell 𝒦 𝒦' e ∩
         section34GraphResidualCell 𝒦 𝒦' a.1.1.1) =
       ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
@@ -205,7 +205,7 @@ theorem isPLCellOn_section34GraphFaceArc_proper_faces
   · intro x hx
     obtain ⟨e, hes, hx⟩ := mem_iUnion₂.mp hx
     obtain ⟨hwe, hxe⟩ := mem_iUnion.mp hx
-    let p : Section34MarkIndex 𝒦 𝒦' := ⟨(a.1.1, e), hes⟩
+    let p : MarkIndex 𝒦 𝒦' := ⟨(a.1.1, e), hes⟩
     refine mem_iUnion₂.mpr ⟨.markedPoint p, ⟨?_, by simp⟩, hxe⟩
     exact fun y hy => ⟨section34GraphSplitCell_subset_vertex_of_subset hsub hmap
       a.1.2 e hwe hy.1, hy.2⟩
@@ -254,7 +254,7 @@ theorem isPLCellOn_section34GraphFaceArc_proper_faces
             hx.2 hxA.2
         have hwe := vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty
           hsub hmap a.1.2 p.1.2 ⟨x, hxA.1, hx.1⟩
-        have hes : Section34Incident p.1.2.1 a.1.1.1 := hs ▸ p.2
+        have hes : Incident p.1.2.1 a.1.1.1 := hs ▸ p.2
         exact mem_iUnion₂.mpr ⟨p.1.2, hes, mem_iUnion.mpr ⟨hwe, hx.1, hxA.2⟩⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

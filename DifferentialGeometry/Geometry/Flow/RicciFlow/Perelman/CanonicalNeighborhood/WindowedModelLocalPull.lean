@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
 import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 

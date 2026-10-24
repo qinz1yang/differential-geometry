@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryNoncollapsePrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem regularCanonical_of_leaves_C11RO
+theorem regularCanonical_of_leaves
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
     (hcont : CanonicalNeighborhoodContinuation P₀ g₀)
@@ -183,7 +184,7 @@ theorem exists_regular_observation_noncollapsed_C11RO
         (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         H.NoncollapsedBefore κ ε H.horizon := by
-  obtain ⟨εbar, hεbar, hcan⟩ := regularCanonical_of_leaves_C11RO P₀ g₀
+  obtain ⟨εbar, hεbar, hcan⟩ := regularCanonical_of_leaves P₀ g₀
     (pinchingThroughSurgery P₀ g₀)
     (general_noncollapsing_of_small_scale P₀ g₀ (general_small_scale_noncollapsing P₀ g₀))
     (canonical_neighborhood_continuation P₀ g₀) (spatial_canonical_continuation P₀ g₀)
@@ -220,7 +221,7 @@ theorem exists_regular_observation_noncollapsed_C11RO
       have hncL : L.NoncollapsedBefore κ ε H.horizon := by
         exact hn H.horizon hlast hHs ht₀.le
       have hp : H.toHistory.IsPrefixOf L.toHistory :=
-        actual_closed_extension_preserves_prefix H le_rfl S hinit
+        closed_extension_preserves_prefix H le_rfl S hinit
       have hsame : L.toHistory.SamePresentation H.toHistory :=
         L.toHistory.restrict_self.symm.trans hp.presentation
       exact (RetainedCoreHistory.noncollapsedBefore_iff_of_samePresentation_C11RO hsame).mp hncL

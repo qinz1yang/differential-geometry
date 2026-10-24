@@ -178,7 +178,7 @@ theorem actualCloud_third_cutoff_of_stages {I : Type*} [Fintype I] {E : I → Ty
     (fun i p => (hζI i p).1) F (fun i p => (hblock i p).2)
     (fun i p hζ => ⟨(hcomp i p hζ).1, (hcomp i p hζ).2.1⟩) n Q Pst hPst ψ g hg0 hstep hretained S
     select σ e hsupport hfull hselect hσ he hloc herror hnear hc0 hc₂ hcum
-  exact ⟨htube, cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F (g n) hζU
+  exact ⟨htube, uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F (g n) hζU
     hblock hcount hcomp hplateau hpert hZM⟩
 
 end DifferentialGeometry.MetricGeometry

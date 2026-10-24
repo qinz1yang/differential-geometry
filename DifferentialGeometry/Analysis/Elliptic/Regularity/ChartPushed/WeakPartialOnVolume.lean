@@ -2,6 +2,8 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import DifferentialGeometry.Analysis.Integration.MeasureComparison
 
 noncomputable section
 
@@ -157,57 +159,24 @@ theorem eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
       (I := I) (M := M) g α hK_compact hK_in
   refine ⟨Real.sqrt (c⁻¹), Real.sqrt_pos.mpr (inv_pos.mpr hc_pos), ?_⟩
   intro f
-  have h_step1 :
-      eLpNorm f 2 ((volume : Measure EuclN).restrict K) ≤
-        eLpNorm f 2 (ENNReal.ofReal (c⁻¹) •
-          (chartPulledWeightedMeasure (I := I) g α).restrict K) :=
-    eLpNorm_mono_measure f h_vol_le
-  have hK_in_open :
-      (chartPulledWeightedMeasure (I := I) g α).restrict K ≤
+  have hvol : (volume : Measure EuclN).restrict K ≤
+      ENNReal.ofReal c⁻¹ •
         (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α) :=
-    Measure.restrict_mono hK_in (le_refl _)
-  have h_mono_target :
-      eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K) ≤
-        eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
-    eLpNorm_mono_measure f hK_in_open
-  by_cases hK_top : eLpNorm f 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict K) = ⊤
-  · have htarget_top : eLpNorm f 2
+          (chartTargetEuclid (I := I) (M := M) α) := by
+    refine h_vol_le.trans ?_
+    gcongr
+  have hvol' : ((volume : Measure EuclN).restrict K).restrict Set.univ ≤
+      ENNReal.ofReal c⁻¹ •
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) = ⊤ := by
-      apply top_unique
-      simpa [hK_top] using h_mono_target
-    rw [htarget_top]
-    have hcoef : ENNReal.ofReal (Real.sqrt (c⁻¹)) ≠ 0 :=
-      ne_of_gt (ENNReal.ofReal_pos.mpr
-        (Real.sqrt_pos.mpr (inv_pos.mpr hc_pos)))
-    rw [ENNReal.mul_top hcoef]
-    exact le_top
-  · have hf_meas_K : AEStronglyMeasurable f
-        ((chartPulledWeightedMeasure (I := I) g α).restrict K) :=
-      aestronglyMeasurable_of_eLpNorm_ne_top hK_top
-    have h_smul_eq :
-        eLpNorm f 2 (ENNReal.ofReal (c⁻¹) •
-            (chartPulledWeightedMeasure (I := I) g α).restrict K) =
-          ENNReal.ofReal (c⁻¹) ^ ((1 : ℝ) / 2) •
-            eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K) := by
-      have h_toReal : ((1 / 2 : ℝ≥0∞).toReal : ℝ) = (1 : ℝ) / 2 := by
-        rw [show (1 / 2 : ℝ≥0∞) = (1 : ℝ≥0∞) / 2 from rfl]
-        simp
-      rw [eLpNorm_smul_measure_of_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-        f (ENNReal.ofReal (c⁻¹)) hf_meas_K]
-      rw [h_toReal]
-    rw [h_smul_eq] at h_step1
-    have h_pow_eq : ENNReal.ofReal (c⁻¹) ^ ((1 : ℝ) / 2) =
-        ENNReal.ofReal (Real.sqrt (c⁻¹)) := by
-      rw [Real.sqrt_eq_rpow]
-      rw [← ENNReal.ofReal_rpow_of_nonneg (le_of_lt (inv_pos.mpr hc_pos))
-        (by positivity)]
-    refine h_step1.trans ?_
-    rw [h_pow_eq, smul_eq_mul]
-    exact mul_le_mul' (le_refl _) h_mono_target
+          (chartTargetEuclid (I := I) (M := M) α)).restrict Set.univ := by
+    simpa using hvol
+  have h := MeasureTheory.eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off
+    (μ := (volume : Measure EuclN).restrict K)
+    (ν := (chartPulledWeightedMeasure (I := I) g α).restrict
+      (chartTargetEuclid (I := I) (M := M) α))
+    (K := Set.univ) MeasurableSet.univ (le_of_lt (inv_pos.mpr hc_pos)) hvol'
+    (f := f) (by simp)
+  simpa using h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushedWeakPartialLp_smoothToH1Compl_eq_partial
@@ -710,22 +679,8 @@ private lemma hasWeakPartialDeriv_of_tendsto_of_eLpNorm_bound
     (hu_lim : Tendsto (fun n => eLpNorm (fun y => u_n n y - u y) 2 μ) atTop (𝓝 0))
     (hg_lim : Tendsto (fun n => eLpNorm (fun y => g_n n y - g y) 2 μ) atTop (𝓝 0)) :
     DeGiorgi.HasWeakPartialDeriv j g u Ω := by
-  have hmem : ∀ {f : EuclideanSpace ℝ (Fin d) → ℝ},
-      MemLp f 2 μ → MemLp f 2 (volume.restrict Ω) := fun {f} hf =>
-    lt_of_le_of_lt (hC f) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
-  have hlim : ∀ (f : ℕ → EuclideanSpace ℝ (Fin d) → ℝ),
-      Tendsto (fun n => eLpNorm (f n) 2 μ) atTop (𝓝 0) →
-      Tendsto (fun n => eLpNorm (f n) 2 (volume.restrict Ω)) atTop (𝓝 0) := by
-    intro f hf
-    have hscaled := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C)
-      (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
-    rw [mul_zero] at hscaled
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds hscaled (fun _ => zero_le) (fun n => hC (f n))
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm
-    (d := d) (p := 2) (by norm_num) j
-    (fun n => hmem (hu_n n)) (fun n => hmem (hg_n n)) (hmem hu) (hmem hg)
-    hweak (hlim _ hu_lim) (hlim _ hg_lim)
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm_of_measure_le
+    hC j hu_n hg_n hu hg hweak hu_lim hg_lim
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact

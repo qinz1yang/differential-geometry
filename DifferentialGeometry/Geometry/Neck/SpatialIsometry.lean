@@ -1,19 +1,22 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 set_option autoImplicit false
 noncomputable section

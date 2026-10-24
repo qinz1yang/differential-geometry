@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

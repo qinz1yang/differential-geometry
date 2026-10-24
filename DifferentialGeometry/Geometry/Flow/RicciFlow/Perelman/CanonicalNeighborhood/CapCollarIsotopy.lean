@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 import DifferentialGeometry.Topology.Manifold.CollarReparametrization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

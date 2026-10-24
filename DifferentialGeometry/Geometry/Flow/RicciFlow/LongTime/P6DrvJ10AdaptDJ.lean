@@ -18,7 +18,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem ballScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
+theorem ballScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -31,16 +31,16 @@ theorem ballScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
   subst hE
   intro z hz
   have hAτ := K.eventPrefix_activeStage_val j hjT hTj τ τ' hττ
-  have hl : K.toHistory.activeStage τ' = K.eIdx_C11G2 j hjT hTj
+  have hl : K.toHistory.activeStage τ' = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) := Fin.ext hAτ.symm
   let z' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hl.symm) z
   have hzz : HEq z z' := (cast_heq _ _).symm
-  have hz' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p z p' z' hp hzz ρ hz
-  rw [ObservedHistory.scalar_eq_of_eventPrefix_P6JGH K j hjT hTj τ τ' hττ z z' hzz]
+  have hz' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p z p' z' hp hzz ρ hz
+  rw [ObservedHistory.scalar_eq_of_eventPrefix K j hjT hTj τ τ' hττ z z' hzz]
   exact h z' hz'
 
-theorem traceScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
+theorem traceScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -65,31 +65,31 @@ theorem traceScalar_eventPrefix_DJ (j : Fin K.eventCount) {T : ℝ}
   intro x hx w hw hwt Bt
   have hTH : T ≤ K.horizon := hTj.le.trans (K.toHistory.time_le_horizon_at j.succ)
   have hAτ := K.eventPrefix_activeStage_val j hjT hTj τ τ' hττ
-  have hl : K.toHistory.activeStage τ' = K.eIdx_C11G2 j hjT hTj
+  have hl : K.toHistory.activeStage τ' = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) := Fin.ext hAτ.symm
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hl.symm) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
+  have hx' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
   let w' : Icc (0 : ℝ) K.toHistory.horizon := ⟨w, w.2.1, w.2.2.trans hTH⟩
   have hw' : (w' : ℝ) = τ' - δ := by
     change (w : ℝ) = τ' - δ
     rw [← hττ]
     exact hw
-  have hres := K.forall_trace_eventPrefix_P6M j hjT hTj τ w hwt τ' w' hττ rfl x x' hxx
+  have hres := K.forall_trace_eventPrefix j hjT hTj τ w hwt τ' w' hττ rfl x x' hxx
     (fun m z => metricScalarAt (K.toHistory.stageMetric m w) z ≤ B)
     (fun hvτ' tr' => h x' hx' w' hw' hvτ' tr') Bt
   rw [K.eventPrefix_stageMetric j hjT hTj]
   exact hres
 
-theorem isTracedRegion_eventPrefix'_DJ (j : Fin K.eventCount) {T : ℝ}
+theorem isTracedRegion_eventPrefix' (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : K.toHistory.isTracedRegion τ' p' ρ δ C) : E.isTracedRegion τ p ρ δ C := by
   subst hE
-  exact K.isTracedRegion_eventPrefix_C11G3 j hjT hTj τ τ' hττ p p' hp h
+  exact K.isTracedRegion_eventPrefix j hjT hTj τ τ' hττ p p' hp h
 
 end RetainedCoreHistory
 
@@ -101,7 +101,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem depthExtendable_eventPrefix_DJ
+theorem depthExtendable_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
     (h : DepthExtendable (fun n => (K n).toHistory) σ y R ψ T) :
@@ -110,10 +110,10 @@ theorem depthExtendable_eventPrefix_DJ
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩
   filter_upwards [hev] with i hi
-  exact (K (ψ i)).isTracedRegion_eventPrefix'_DJ (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
+  exact (K (ψ i)).isTracedRegion_eventPrefix' (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
     (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i)) (hys (ψ i)) hi
 
-theorem hsurvive_K_of_eventPrefix_DJ
+theorem hsurvive_K_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
     (hE : ∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
@@ -134,12 +134,12 @@ theorem hsurvive_K_of_eventPrefix_DJ
   refine ⟨Kc, hKc, ?_⟩
   filter_upwards [hev] with n hn
   intro hball
-  exact (K n).isTracedRegion_of_eventPrefix'_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n)
+  exact (K n).isTracedRegion_of_eventPrefix' (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n)
-    (hn ((K n).ballScalar_eventPrefix_DJ (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
+    (hn ((K n).ballScalar_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
       (hσ n) (ys n) (y n) (hys n) _ _ hball))
 
-theorem hextend_K_of_eventPrefix_DJ
+theorem hextend_K_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
     (hE : ∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
@@ -178,13 +178,13 @@ theorem hextend_K_of_eventPrefix_DJ
       DepthExtendable (fun n => (K n).toHistory) σ y R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) := by
   intro σs hσs Tstar M hT hM hext hanc
-  refine depthExtendable_of_eventPrefix_P6M hHs hσ hys
-    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => depthExtendable_eventPrefix_DJ hHs hσ hys
+  refine depthExtendable_of_eventPrefix hHs hσ hys
+    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => depthExtendable_eventPrefix hHs hσ hys
       (hext T hT0 hTl)) ?_)
   intro T' h1 h2 A hA
   filter_upwards [hanc T' h1 h2 A hA] with i hi
   have hσi := hσ (σs i)
-  refine (K (σs i)).traceScalar_eventPrefix_DJ (j (σs i)) (hjt (σs i)) (htj (σs i)) (Hs (σs i))
+  refine (K (σs i)).traceScalar_eventPrefix (j (σs i)) (hjt (σs i)) (htj (σs i)) (Hs (σs i))
     (hHs (σs i)) (ts (σs i)) (σ (σs i)) hσi (ys (σs i)) (y (σs i)) (hys (σs i)) _
     (T' / R (σs i)) _ ?_
   intro x' hx' w' hw' hwt' Bt'

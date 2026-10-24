@@ -18,13 +18,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.not_subset_vertexBall_of_splitDiskBoundary_crossing
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.not_subset_vertexBall_of_splitDiskBoundary_crossing
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {J : Set M₂} {x : M₂} (c : OpenPartialHomeomorph M₂ E3) (hxc : x ∈ c.source)
     (hc : HasPLCurveCrossingOnAt
       (c '' (frontier (⋃ v, section34VertexBallImage src f₁ v) ∩ c.source))
@@ -42,7 +42,7 @@ theorem Section34CutFrame.not_subset_vertexBall_of_splitDiskBoundary_crossing
     exact ⟨c.injOn hy.2 hxc hyx ▸ hy.1, c.injOn hz.2 hxc hzx ▸ hz.1⟩
   have hxE := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset hx.2
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hxE (hJV hx.1)
-  obtain ⟨v, hends, heq⟩ : ∃ v : Section34VertexIndex 𝒦 𝒦',
+  obtain ⟨v, hends, heq⟩ : ∃ v : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
       section34SplitDiskImage src f₁ e = section34VertexBallImage src f₁ w ∩
         section34VertexBallImage src f₁ v := by

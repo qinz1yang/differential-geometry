@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.WindowPrecompactness
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

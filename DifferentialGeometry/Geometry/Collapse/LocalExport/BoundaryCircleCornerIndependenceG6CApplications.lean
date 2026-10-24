@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,17 +31,17 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem surjective_zeroDefFn_height_of_plane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) (k : S.ZeroIdx_BAUGC) {p : W.Carrier}
+theorem surjective_zeroDefFn_height_of_plane {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) (k : S.ZeroIdx) {p : W.Carrier}
     (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)
-    (hpk : p ∈ C.toChain.actualZeroFace_BIFc k)
+    (hpk : p ∈ C.toChain.actualZeroFace k)
     (P : Submodule ℝ (TangentSpace W.model p)) (hP : Module.finrank ℝ P = 2)
     (hFP : ∀ w ∈ P, mvfderiv W.model (Z.defFn k) p w = 0)
     (hfP : ∀ w ∈ P, mvfderiv W.model (C.toChain.stageMap 1) p w = 0) :
@@ -56,7 +56,7 @@ theorem surjective_zeroDefFn_height_of_plane_G6C {Bs : BoundaryGaf02BasesV2 C.to
     ext v
     have h1 := congrArg (fun L => L v) h
     exact h1
-  exact C.surjective_faceFun_height_of_plane_G6C hp hT (Z.defFn k) hFn P hP hFP hfP
+  exact C.surjective_faceFun_height_of_plane hp hT (Z.defFn k) hFn P hP hFP hfP
 
 end BoundaryGaf02ChainE
 

@@ -80,7 +80,7 @@ theorem exists_rawConnectedSumIdentification
   let f0 := markedRestorationMatching ψ0 ε0
   let f1 := markedRestorationMatching ψ1 ε1
   obtain ⟨N, hN, hconnN, T1, δ1, hδ1, hδ11, hcut1, hcomp1, hAssembly1⟩ :=
-    E.exists_plugPhysicalFactorAssembly h hlin d hs hI heq hc hn hρ hρ1 havρ
+    E.exists_plugPhysicalFactor h hlin d hs hI heq hc hn hρ hρ1 havρ
       hW K0 K1 hK0 hK1 Γ0 Γ1 hb0 hb1 f0 f1 R0 R1 hrC0 hrC1
   rcases hAssembly1 with ⟨hrev0, hpair1, hen, hEN, hrev1, δ2, hδ2, hδ21, Q, hAssembly2⟩
   rcases hAssembly2 with ⟨T2, hcut2, hcomp2, hpair2, hzero, hraw, L, R, hAssembly3⟩

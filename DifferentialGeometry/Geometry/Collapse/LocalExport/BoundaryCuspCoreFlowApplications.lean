@@ -25,20 +25,20 @@ theorem original_cuspCore_relative_flow_BCG6K (P : BoundaryCollarPacket W g K A 
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     ∃ (K' : Set W.Carrier) (Φ : ℝ → Diffeomorph W.model W.model W.Carrier W.Carrier ∞),
       IsCompact K' ∧
-      (∀ x ∈ K', x ∈ P.collarBand_BAUGA b ∧ 38 < P.height b x ∧ P.height b x < 42) ∧
+      (∀ x ∈ K', x ∈ P.collarBand b ∧ 38 < P.height b x ∧ P.height b x < 42) ∧
       ContMDiff (𝓘(ℝ, ℝ).prod W.model) W.model ∞ (fun q : ℝ × W.Carrier => Φ q.1 q.2) ∧
       (∀ x, Φ 0 x = x) ∧ (∀ t x, x ∉ K' → Φ t x = x) ∧
-      (∀ t x, P.coreLevelT_BCG6K b (P.originalBoundaryU_BCG6K b) (Real.smoothTransition t)
+      (∀ t x, P.coreLevelT b (P.originalBoundaryU b) (Real.smoothTransition t)
         (Φ t x) = P.level b x) ∧
       Φ 1 '' {x | P.level b x ≤ 40} =
-        P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K ∧
+        P.cuspCore b P.originalBoundaryU P.originalBoundaryV ∧
       Φ 1 '' {x | P.level b x = 40} =
-        P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K := by
+        P.cuspFront b P.originalBoundaryU P.originalBoundaryV := by
   obtain ⟨K', Φ, hK', hK'N, hjoint, h0, hoff, -, hlev, -, -, hcore, hfront⟩ :=
-    cuspCore_relative_flow_BCG6K hε (P.contMDiff_originalBoundaryU_BCG6K b)
+    cuspCore_relative_flow hε (P.contMDiff_originalBoundaryU b)
       (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
       (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
-      (P.original_BD_BCG6K (by norm_num) b)
+      (P.original (by norm_num) b)
   exact ⟨K', Φ, hK', hK'N, hjoint, h0, hoff, hlev, hcore, hfront⟩
 
 end BoundaryCollarPacket
@@ -57,9 +57,9 @@ theorem doubleCusp_cuspCore_relative_flow_BCG6K (K : ℕ) (hK : 2 ≤ K) :
               annulusCircleCarrier.{u}.Carrier annulusCircleCarrier.{u}.Carrier ∞),
             IsCompact K' ∧ (∀ x, Φ 0 x = x) ∧ (∀ t x, x ∉ K' → Φ t x = x) ∧
             Φ 1 '' {x | P.level b x ≤ 40} =
-              P.cuspCore_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K ∧
+              P.cuspCore b P.originalBoundaryU P.originalBoundaryV ∧
             Φ 1 '' {x | P.level b x = 40} =
-              P.cuspFront_BCG6K b P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K := by
+              P.cuspFront b P.originalBoundaryU P.originalBoundaryV := by
   obtain ⟨a, ha, A, hA, P, hc⟩ := exists_doubleCuspBoundaryExport.{u} K hK (1 / 6408) (1 / 1000)
     (by norm_num) le_rfl (by norm_num) le_rfl
   refine ⟨a, ha, A, hA, P, hc, fun b => ?_⟩

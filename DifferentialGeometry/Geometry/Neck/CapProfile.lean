@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothRamp
 
 open Set
 open scoped ContDiff
@@ -33,109 +34,95 @@ theorem transitionStart_lt_transitionEnd : transitionStart < transitionEnd := by
 theorem transitionEnd_pos : 0 < transitionEnd :=
   transitionStart_pos.trans transitionStart_lt_transitionEnd
 
+private theorem transitionEnd_sub_transitionStart : transitionEnd - transitionStart = 1 := by
+  simp [transitionEnd]
+
+private theorem angle_eq_ramp :
+    angle = DifferentialGeometry.Analysis.smoothTransitionRamp transitionStart transitionEnd
+      (1 / Real.sqrt 2) := by
+  funext r
+  simp [angle, DifferentialGeometry.Analysis.smoothTransitionRamp,
+    transitionEnd_sub_transitionStart]
+
 private theorem continuous_transition :
     Continuous (fun t : ℝ => Real.smoothTransition (transitionEnd - t)) :=
   Real.smoothTransition.continuous.comp (continuous_const.sub continuous_id)
 
 theorem hasDerivAt_angle (r : ℝ) :
     HasDerivAt angle ((1 / Real.sqrt 2) * Real.smoothTransition (transitionEnd - r)) r := by
-  exact (intervalIntegral.integral_hasDerivAt_right
-    (continuous_transition.intervalIntegrable 0 r)
-    continuous_transition.aestronglyMeasurable.stronglyMeasurableAtFilter
-    continuous_transition.continuousAt).const_mul _
+  rw [angle_eq_ramp]
+  simpa [transitionEnd_sub_transitionStart] using
+    (DifferentialGeometry.Analysis.hasDerivAt_smoothTransitionRamp
+      (a := transitionStart) (b := transitionEnd) (c := 1 / Real.sqrt 2)
+      transitionStart_lt_transitionEnd (r := r))
 
 theorem deriv_angle (r : ℝ) :
     deriv angle r = (1 / Real.sqrt 2) * Real.smoothTransition (transitionEnd - r) :=
   (hasDerivAt_angle r).deriv
 
 theorem contDiff_angle : ContDiff ℝ ∞ angle := by
-  apply contDiff_infty_iff_deriv.mpr
-  constructor
-  · exact fun r => (hasDerivAt_angle r).differentiableAt
-  · have heq : deriv angle = fun r =>
-        (1 / Real.sqrt 2) * Real.smoothTransition (transitionEnd - r) := funext deriv_angle
-    rw [heq]
-    exact contDiff_const.mul
-      (Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id))
+  rw [angle_eq_ramp]
+  exact DifferentialGeometry.Analysis.contDiff_smoothTransitionRamp
+    transitionStart_lt_transitionEnd
 
 theorem angle_eq_div_sqrt_two {r : ℝ} (hr : r ≤ transitionStart) :
     angle r = r / Real.sqrt 2 := by
-  have hint : (∫ t in (0 : ℝ)..r, Real.smoothTransition (transitionEnd - t)) = r := by
-    calc
-      _ = ∫ _ in (0 : ℝ)..r, (1 : ℝ) := by
-        apply intervalIntegral.integral_congr
-        intro t ht
-        apply Real.smoothTransition.one_of_one_le
-        have ht' : t ≤ max 0 r := ht.2
-        have : max 0 r ≤ transitionStart := max_le transitionStart_pos.le hr
-        dsimp [transitionEnd]
-        linarith
-      _ = r := by simp
-  simp only [angle, hint]
+  rw [angle_eq_ramp,
+    DifferentialGeometry.Analysis.smoothTransitionRamp_of_le_left transitionStart_pos
+      transitionStart_lt_transitionEnd (c := 1 / Real.sqrt 2) hr]
   ring
 
 @[simp] theorem angle_zero : angle 0 = 0 := by simp [angle]
 
-private theorem integral_transitionStart_transitionEnd :
-    (∫ t in transitionStart..transitionEnd,
-      Real.smoothTransition (transitionEnd - t)) = 1 / 2 := by
-  rw [intervalIntegral.integral_comp_sub_left]
-  simp only [sub_self, transitionEnd, add_sub_cancel_left]
-  exact DifferentialGeometry.Analysis.integral_smoothTransition
-
-theorem angle_transitionEnd : angle transitionEnd = Real.pi / 2 := by
-  have hsplit := intervalIntegral.integral_add_adjacent_intervals
-    (continuous_transition.intervalIntegrable (μ := MeasureTheory.volume) 0 transitionStart)
-    (continuous_transition.intervalIntegrable (μ := MeasureTheory.volume) transitionStart transitionEnd)
-  have htip := angle_eq_div_sqrt_two (r := transitionStart) le_rfl
+private theorem angle_right_value :
+    (1 / Real.sqrt 2) * (transitionStart + transitionEnd) / 2 = Real.pi / 2 := by
   have hs : Real.sqrt 2 ≠ 0 := by positivity
-  rw [integral_transitionStart_transitionEnd] at hsplit
-  unfold angle at htip ⊢
-  rw [← hsplit]
-  rw [mul_add, htip]
-  unfold transitionStart
+  have hts : transitionStart = Real.pi / Real.sqrt 2 - 1 / 2 := rfl
+  have hte : transitionEnd = Real.pi / Real.sqrt 2 + 1 / 2 := by
+    rw [show transitionEnd = transitionStart + 1 from rfl, hts]
+    ring
+  have hsum : transitionStart + transitionEnd = 2 * Real.pi / Real.sqrt 2 := by
+    rw [hts, hte]
+    field_simp
+    ring
+  rw [hsum]
   field_simp
   rw [Real.sq_sqrt (by norm_num)]
-  ring
+
+theorem angle_transitionEnd : angle transitionEnd = Real.pi / 2 := by
+  rw [angle_eq_ramp,
+    DifferentialGeometry.Analysis.smoothTransitionRamp_of_right_le transitionStart_pos
+      transitionStart_lt_transitionEnd (c := 1 / Real.sqrt 2) le_rfl]
+  exact angle_right_value
 
 theorem angle_eq_pi_div_two {r : ℝ} (hr : transitionEnd ≤ r) :
     angle r = Real.pi / 2 := by
-  have hint : (∫ t in transitionEnd..r,
-      Real.smoothTransition (transitionEnd - t)) = 0 := by
-    calc
-      _ = ∫ _ in transitionEnd..r, (0 : ℝ) := by
-        apply intervalIntegral.integral_congr
-        intro t ht
-        apply Real.smoothTransition.zero_of_nonpos
-        have := (uIcc_of_le hr ▸ ht).1
-        linarith
-      _ = 0 := by simp
-  have hsplit := intervalIntegral.integral_add_adjacent_intervals
-    (continuous_transition.intervalIntegrable (μ := MeasureTheory.volume) 0 transitionEnd)
-    (continuous_transition.intervalIntegrable (μ := MeasureTheory.volume) transitionEnd r)
-  rw [hint, add_zero] at hsplit
-  unfold angle
-  rw [← hsplit]
-  exact angle_transitionEnd
+  rw [angle_eq_ramp,
+    DifferentialGeometry.Analysis.smoothTransitionRamp_of_right_le transitionStart_pos
+      transitionStart_lt_transitionEnd (c := 1 / Real.sqrt 2) hr]
+  exact angle_right_value
 
 theorem deriv_angle_nonneg (r : ℝ) : 0 ≤ deriv angle r := by
   rw [deriv_angle]
   exact mul_nonneg (by positivity) (Real.smoothTransition.nonneg _)
 
 theorem deriv_angle_le (r : ℝ) : deriv angle r ≤ 1 / Real.sqrt 2 := by
-  rw [deriv_angle]
-  exact mul_le_of_le_one_right (by positivity) (Real.smoothTransition.le_one _)
+  rw [angle_eq_ramp]
+  exact DifferentialGeometry.Analysis.deriv_smoothTransitionRamp_le
+    transitionStart_lt_transitionEnd (by positivity) r
 
 theorem monotone_angle : Monotone angle :=
   monotone_of_deriv_nonneg (fun r => (hasDerivAt_angle r).differentiableAt) deriv_angle_nonneg
 
 theorem antitone_deriv_angle : Antitone (deriv angle) := by
-  intro x y hxy
-  simp only [deriv_angle]
-  exact mul_le_mul_of_nonneg_left (Real.smoothTransition.monotone (by linarith)) (by positivity)
+  rw [angle_eq_ramp]
+  exact DifferentialGeometry.Analysis.antitone_deriv_smoothTransitionRamp
+    transitionStart_lt_transitionEnd (by positivity)
 
-theorem deriv_deriv_angle_nonpos (r : ℝ) : deriv (deriv angle) r ≤ 0 :=
-  antitone_deriv_angle.deriv_nonpos
+theorem deriv_deriv_angle_nonpos (r : ℝ) : deriv (deriv angle) r ≤ 0 := by
+  rw [angle_eq_ramp]
+  exact DifferentialGeometry.Analysis.deriv_deriv_smoothTransitionRamp_nonpos
+    transitionStart_lt_transitionEnd (by positivity) r
 
 theorem angle_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ angle r := by
   simpa using monotone_angle hr

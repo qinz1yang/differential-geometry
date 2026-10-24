@@ -4,7 +4,7 @@ open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem birth_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     {T₀ c σ L R Tno Tn : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (Ho n).time i.succ →
@@ -33,7 +33,7 @@ theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q :
       ((recordsK (φ n) i hi).static b).neck.scale := by
   have hTno : Tendsto Tno atTop atTop :=
     tendsto_atTop_mono (fun n => by linarith [hNT n]) tendsto_natCast_atTop_atTop
-  obtain ⟨Tδ, _, hδlate⟩ := exists_late_recenter_CXW hdelta
+  obtain ⟨Tδ, _, hδlate⟩ := exists_late_recenter hdelta
   set M : ℕ → ℝ := fun n => max ((n : ℝ) + 1) (N n) with hMdef
   have hM1 : ∀ n : ℕ, 1 ≤ M n := fun n =>
     le_trans (by linarith [Nat.cast_nonneg (α := ℝ) n]) (le_max_left _ _)
@@ -48,14 +48,14 @@ theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q :
     rw [heq, div_le_one (by positivity)]
     linarith [hM1 n]
   choose Tr _hTr0 hTrp using fun n => hrecent (η n) (hηpos n)
-  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge_P6SF hTno (fun n => max (Tr n) (2 * Tδ))
+  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge hTno (fun n => max (Tr n) (2 * Tδ))
   refine ⟨φ, hφ, ?_⟩
   intro n i hi b
   have hk := hφT n
   have hTrk : Tr n ≤ Tno (φ n) := (le_max_left _ _).trans hk
   have hTno0 : 0 ≤ Tno (φ n) := by linarith [hc (φ n), h2 (φ n)]
   have hlate : Tno (φ n) ≤ 2 * max (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n))) := by
-    have := late_of_Ldomain_P6SF (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
+    have := late_of_Ldomain (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
       (le_max_right (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n))))
     linarith
   have hnφ : (n : ℝ) + 1 ≤ ((φ n : ℕ) : ℝ) + 1 := by
@@ -74,13 +74,13 @@ theorem birth_on_tail_of_recent_P6HN {Ho : ℕ → RetainedCoreHistory.{u}} {q :
   have hl : Tno (φ n) ≤ 2 * (Ho (φ n)).time i.succ := hlate.trans (by linarith)
   have hΛδ : q.recenterConstant * q.delta ((Ho (φ n)).time i.succ) ≤ 1 / 2 := by
     apply hδlate
-    have := late_of_Ldomain_P6SF (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
+    have := late_of_Ldomain (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
       (le_max_right (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n)))) |>.le
     linarith [(le_max_right _ _).trans hk, hti, hlate]
-  exact sepRhoPlus'_of_recentSupply_P6SF (recordsK (φ n) i hi) b hanti hΛδ (hηpos n).le
+  exact sepRhoPlus'_of_recentSupply (recordsK (φ n) i hi) b hanti hΛδ (hηpos n).le
     (hηN n) hTno0 hTrk hl (fun s hs hm h => hTrp n s hs (φ n) i hi hm h)
 
-theorem qs_le_birth_of_tail_P6HN {Cb M Qs s : ℝ} (hCb : 0 < Cb) (hM : Cb⁻¹ ≤ M)
+theorem qs_le_birth_of_tail {Cb M Qs s : ℝ} (hCb : 0 < Cb) (hM : Cb⁻¹ ≤ M)
     (hQs : 0 ≤ Qs) (h : M * Qs ≤ s) : Qs ≤ Cb * s := by
   have h1 : Cb⁻¹ * Qs ≤ s := (mul_le_mul_of_nonneg_right hM hQs).trans h
   have h2 := mul_le_mul_of_nonneg_left h1 hCb.le

@@ -29,7 +29,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_thrH_LFR28ROW2 :
+local instance nezero_finrank_euclidean_three_thrH :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
@@ -230,7 +230,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} 
     have hbinv : 1000 * Δ ≤ (β (φ i))⁻¹ := by
       rw [le_inv_comm₀ (by positivity) hb0, inv_eq_one_div]
       exact hβφ i
-    have hz' : z ∈ ball (p (φ i)) (β (φ i))⁻¹ := ball_subset_ball hbinv hz
+    have hz' : z ∈ ball (p (φ i)) (β (φ i))⁻¹ := _root_.Metric.ball_subset_ball hbinv hz
     refine (hsec (φ i) z hz').mono ?_
     have h1 : β (φ i) ≤ 1 / (100 * Δ) := (hβφ i).trans (by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]

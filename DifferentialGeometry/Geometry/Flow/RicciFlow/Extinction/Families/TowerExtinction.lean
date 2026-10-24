@@ -1,6 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.Components
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 
 noncomputable section
 
@@ -31,12 +38,12 @@ theorem not_uniform_records_of_horizon_eq_zero (H : ObservedHistory.{u}) {c A : 
   rw [hh] at hpos
   exact absurd hpos (lt_irrefl 0)
 
-theorem uniform_records_iff_final_empty_of_threshold_lt (H : ObservedHistory.{u}) {c A : ℝ}
+theorem uniform_records_iff_empty_of_threshold_lt (H : ObservedHistory.{u}) {c A : ℝ}
     (hH : extinctionThreshold c A < H.horizon) :
     (∀ _Q : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier,
       Nonempty (ObservedComparisonRecord H c A)) ↔
       IsEmpty (H.stage (Fin.last H.eventCount)).Carrier :=
-  ⟨fun records => H.final_empty_of_uniform_records hH records,
+  ⟨fun records => H.empty_of_uniform_records hH records,
     fun hempty _Q =>
       False.elim ((ConnectedComponents.isEmpty_iff_isEmpty.mpr hempty).false _Q)⟩
 
@@ -46,13 +53,13 @@ namespace ObservationTower
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem records_iff_final_empty_of_threshold_lt (T : ObservationTower P g) (b : ℝ) (hb : 0 ≤ b)
+theorem records_iff_empty_of_threshold_lt (T : ObservationTower P g) (b : ℝ) (hb : 0 ≤ b)
     {c A : ℝ} (h : extinctionThreshold c A < b) :
     (∀ _terminal : ConnectedComponents ((T.observe b hb).stage
         (Fin.last (T.observe b hb).eventCount)).Carrier,
       Nonempty (ObservedComparisonRecord (T.observe b hb) c A)) ↔
       IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier :=
-  ObservedHistory.uniform_records_iff_final_empty_of_threshold_lt (T.observe b hb) h
+  ObservedHistory.uniform_records_iff_empty_of_threshold_lt (T.observe b hb) h
 
 theorem uniform_records_iff_records_below_threshold_and_extinct (T : ObservationTower P g)
     {c A : ℝ} :
@@ -69,12 +76,12 @@ theorem uniform_records_iff_records_below_threshold_and_extinct (T : Observation
   constructor
   · intro records
     exact ⟨fun b hb _ => records b hb,
-      fun b hb hlt => (T.records_iff_final_empty_of_threshold_lt b hb.le hlt).mp (records b hb)⟩
+      fun b hb hlt => (T.records_iff_empty_of_threshold_lt b hb.le hlt).mp (records b hb)⟩
   · rintro ⟨below, above⟩ b hb
     by_cases hle : b ≤ extinctionThreshold c A
     · exact below b hb hle
     · have hlt : extinctionThreshold c A < b := lt_of_not_ge hle
-      exact (T.records_iff_final_empty_of_threshold_lt b hb.le hlt).mpr (above b hb hlt)
+      exact (T.records_iff_empty_of_threshold_lt b hb.le hlt).mpr (above b hb hlt)
 
 theorem not_uniform_records_including_zero_horizon (T : ObservationTower P g)
     [Nonempty P.Carrier] {c A : ℝ} :

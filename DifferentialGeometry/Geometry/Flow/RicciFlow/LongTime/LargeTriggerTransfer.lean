@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem cutPiece_normalized_transfer_hd_S21 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
+theorem cutPiece_normalized_transfer_hd (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p : ((L.decomposition j C).component i).Carrier)
@@ -68,7 +69,7 @@ theorem cutPiece_normalized_transfer_hd_S21 (L : DifferentialGeometry.RicciFlow.
     · rw [hnorm k q hq]
       exact curvatureDerivativeNorm_restrictOpen (slices j).normalizedMetric U k _
 
-theorem cutPiece_normalized_radius_S21 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
+theorem cutPiece_normalized_radius (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p : ((L.decomposition j C).component i).Carrier)

@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousOn
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise_zero_left)
@@ -49,29 +50,11 @@ private lemma tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
     (hx_nhds : ∀ᶠ y in 𝓝 x, S.toSection y = 0) (v : E) :
     tensorCovDerivAt (I := I) (M := M) g r s S x v = 0 := by
   classical
-  set cov := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
-  have hS_diff :=
-    (S.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt (x := x)
-  have hzero_diff :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (Bundle.zeroSection (TensorRSModel r s ℝ E)
-          (fun y : M => TensorRSSpace r s I y)) x :=
-    (Bundle.mdifferentiable_zeroSection
-      (𝕜 := ℝ) (IB := I) (F := TensorRSModel r s ℝ E)
-      (E := fun y : M => TensorRSSpace r s I y)).mdifferentiableAt
-  have hev : ∀ᶠ y in 𝓝 x,
-      (fun y : M => S.toSection y) y =
-        ((0 : (y : M) → TensorRSSpace r s I y)) y := hx_nhds
-  have hcongr := cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-    (σ := fun y : M => S.toSection y)
-    (σ' := (0 : (y : M) → TensorRSSpace r s I y))
-    hS_diff hzero_diff (Filter.univ_mem) hev
-  have hcov_zero := cov.isCovariantDerivativeOnUniv.zero
-    (x := x) (hx := (by trivial : x ∈ (Set.univ : Set M)))
-  unfold tensorCovDerivAt
-  change cov.toFun (fun y : M => S.toSection y) x v = (0 : E →L[ℝ] _) v
-  rw [hcongr, hcov_zero]
-  rfl
+  rw [tensorCovDerivAt_def]
+  exact CovariantDerivative.eq_zero_of_eventuallyEq_zero
+    (I := I) (M := M)
+    (nabla := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+    (sigma := fun y : M => S.toSection y) hx_nhds _
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

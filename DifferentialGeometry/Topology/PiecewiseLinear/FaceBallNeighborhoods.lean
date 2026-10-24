@@ -18,26 +18,26 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 open Classical in
 theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    (Bad : Section34SimplexIndex 𝒦 3 → Set M₂) (hBadc : ∀ s, IsClosed (Bad s))
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    (Bad : SimplexIndex 𝒦 3 → Set M₂) (hBadc : ∀ s, IsClosed (Bad s))
     (hBad : ∀ s, Disjoint (h '' simplexBody 𝒦 s.1) (Bad s)) :
-    ∃ (Wn : Section34SimplexIndex 𝒦 3 → Set M₂)
-      (c : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))),
+    ∃ (Wn : SimplexIndex 𝒦 3 → Set M₂)
+      (c : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))),
       (∀ s, c s ∈ (plGroupoid 3).maximalAtlas M₂) ∧ (∀ s, IsOpen (Wn s)) ∧
       (∀ s, Wn s ⊆ (c s).source) ∧ (∀ s, h '' simplexBody 𝒦 s.1 ⊆ Wn s) ∧
-      (∀ (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4),
-        Section34Incident s.1 t.1 → Wn s ⊆ interior (H t.1)) ∧
-      (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-        ¬ Section34Incident w.1 s.1 → Wn s ∩ section34VertexBallImage src f₁ w = ∅) ∧
+      (∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
+        Incident s.1 t.1 → Wn s ⊆ interior (H t.1)) ∧
+      (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+        ¬ Incident w.1 s.1 → Wn s ∩ section34VertexBallImage src f₁ w = ∅) ∧
       (∀ s s', s ≠ s' → Wn s ∩ Wn s' ⊆ interior (⋃ w, section34VertexBallImage src f₁ w)) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3,
+      (∀ s : SimplexIndex 𝒦 3,
         Wn s ⊆ h '' (𝒦.map '' ⋃ v ∈ s.1, openStar 𝒦.complex v)) ∧
       (∀ s, Disjoint (Wn s) (Bad s)) ∧
       ∀ s, ∃ C B : Set M₂, IsPLCellOn 3 C B ∧ h '' simplexBody 𝒦 s.1 ⊆ interior C ∧
@@ -46,9 +46,9 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hcof⟩ := id hcut
   obtain ⟨hcarrier, hHU, hHlf, -, hHcell, hchart⟩ := id hctrl
   obtain ⟨-, -, hf₁, hN, -, -, -, hvb, -, -, hcr, -, hcrfin, hsub⟩ := id hgraph
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hhU : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hhinj : InjOn h U := fun a ha b hb hab =>
     congrArg Subtype.val (@hh.injective ⟨a, ha⟩ ⟨b, hb⟩ hab)
@@ -83,26 +83,26 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     rw [heq]
     exact (𝒦.isClosed_preimage_avoidingUnion v).isOpen_compl
   choose ts hts using hcof
-  choose c hc hcsrc using fun s : Section34SimplexIndex 𝒦 3 => hchart (ts s).1 (ts s).2.1
+  choose c hc hcsrc using fun s : SimplexIndex 𝒦 3 => hchart (ts s).1 (ts s).2.1
   have hbodyCS : ∀ s t : Finset Ea, (∃ v ∈ s, v ∈ t) → s ∈ 𝒦.complex.faces →
-      simplexBody 𝒦 s ⊆ Section34CarrierSupport 𝒦 t := by
+      simplexBody 𝒦 s ⊆ CarrierSupport 𝒦 t := by
     rintro s t ⟨v, hvs, hvt⟩ hs _ ⟨z, hz, rfl⟩
-    simp only [Section34CarrierSupport, mem_iUnion₂]
+    simp only [CarrierSupport, mem_iUnion₂]
     exact ⟨v, hvt, s, ⟨hs, hvs⟩, z, hz, rfl⟩
-  have hbodyH : ∀ (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4),
-      Section34Incident s.1 t.1 → h '' simplexBody 𝒦 s.1 ⊆ interior (H t.1) := by
+  have hbodyH : ∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
+      Incident s.1 t.1 → h '' simplexBody 𝒦 s.1 ⊆ interior (H t.1) := by
     intro s t hst
     obtain ⟨v, hv⟩ := 𝒦.complex.nonempty_of_mem_faces s.2.1
     have hvt : v ∈ t.1 := mem_of_mem_convexHull_of_singleton_mem _
       (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)) t.2.1 (hst (Finset.mem_coe.mpr hv))
     exact (image_mono (hbodyCS s.1 t.1 ⟨v, hv, hvt⟩ s.2.1)).trans (hcarrier t.1 t.2.1)
-  have hbodyHs : ∀ s : Section34SimplexIndex 𝒦 3, h '' simplexBody 𝒦 s.1 ⊆ H s.1 := by
+  have hbodyHs : ∀ s : SimplexIndex 𝒦 3, h '' simplexBody 𝒦 s.1 ⊆ H s.1 := by
     intro s
     obtain ⟨v, hv⟩ := 𝒦.complex.nonempty_of_mem_faces s.2.1
     exact ((image_mono (hbodyCS s.1 s.1 ⟨v, hv, hv⟩ s.2.1)).trans
       (hcarrier s.1 s.2.1)).trans interior_subset
-  have hbodyC : ∀ s : Section34SimplexIndex 𝒦 3, IsCompact (h '' simplexBody 𝒦 s.1) := by
+  have hbodyC : ∀ s : SimplexIndex 𝒦 3, IsCompact (h '' simplexBody 𝒦 s.1) := by
     intro s
     have heq : h '' simplexBody 𝒦 s.1 =
         (fun z => h (𝒦.map z)) '' convexHull ℝ (s.1 : Set Ea) := by
@@ -110,10 +110,10 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     rw [heq]
     exact (s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
       (hΦcont.mono (𝒦.complex.convexHull_subset_space s.2.1))
-  have hAc : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hAc : ∀ s : SimplexIndex 𝒦 3,
       IsClosed ((Subtype.val : h '' U → M₂) ⁻¹' (h '' simplexBody 𝒦 s.1)) :=
     fun s => (hbodyC s).isClosed.preimage continuous_subtype_val
-  have hAlf : LocallyFinite fun s : Section34SimplexIndex 𝒦 3 =>
+  have hAlf : LocallyFinite fun s : SimplexIndex 𝒦 3 =>
       (Subtype.val : h '' U → M₂) ⁻¹' (h '' simplexBody 𝒦 s.1) := by
     intro x
     obtain ⟨V, hV, hfin⟩ := hHlf x.1 x.2
@@ -132,7 +132,7 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
   have hΓint : h '' graphSkeletonSpace 𝒦 ⊆ interior (⋃ w, section34VertexBallImage src f₁ w) := by
     rw [← hNeq]
     exact subset_interior_iff_mem_nhdsSet.mpr hN
-  have hAZ : ∀ s s' : Section34SimplexIndex 𝒦 3, s ≠ s' →
+  have hAZ : ∀ s s' : SimplexIndex 𝒦 3, s ≠ s' →
       (Subtype.val : h '' U → M₂) ⁻¹' (h '' simplexBody 𝒦 s.1) ∩
         (Subtype.val : h '' U → M₂) ⁻¹' (h '' simplexBody 𝒦 s'.1) ⊆
       interior ((Subtype.val : h '' U → M₂) ⁻¹'
@@ -166,10 +166,10 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     rw [← hmz]
     apply hΓint
     exact ⟨𝒦.map z, mem_iUnion₂.mpr ⟨s.1 ∩ s'.1, ⟨hface, hcard⟩, z, hint, rfl⟩, rfl⟩
-  have hincfin : ∀ s : Section34SimplexIndex 𝒦 3,
-      {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1}.Finite := by
+  have hincfin : ∀ s : SimplexIndex 𝒦 3,
+      {t : SimplexIndex 𝒦 4 | Incident s.1 t.1}.Finite := by
     intro s
-    refine Set.Finite.of_finite_image (f := fun t : Section34SimplexIndex 𝒦 4 =>
+    refine Set.Finite.of_finite_image (f := fun t : SimplexIndex 𝒦 4 =>
       (⟨t.1, t.2.1⟩ : 𝒦.complex.faces)) ((𝒦.cofaces_finite s.2.1).subset ?_) ?_
     · rintro _ ⟨t, hst, rfl⟩
       change s.1 ⊆ t.1
@@ -180,7 +180,7 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     · intro t _ t' _ htt
       have htt' : (⟨t.1, t.2.1⟩ : 𝒦.complex.faces) = ⟨t'.1, t'.2.1⟩ := htt
       exact Subtype.ext (Subtype.mk.inj htt')
-  have hVnear : ∀ s : Section34SimplexIndex 𝒦 3, {w : Section34VertexIndex 𝒦 𝒦' |
+  have hVnear : ∀ s : SimplexIndex 𝒦 3, {w : VertexIndex 𝒦 𝒦' |
       (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty}.Finite := by
     intro s
     have hLF : ∀ x ∈ h '' U, ∃ V ∈ 𝓝 x,
@@ -198,35 +198,35 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     intro w hw
     obtain ⟨y, hyw, hyH⟩ := hw
     refine mem_iUnion₂.mpr ⟨⟨cr w, hcr w⟩, ⟨y, hsub w (Or.inr hyw), hyH⟩, rfl⟩
-  have hObc : ∀ s : Section34SimplexIndex 𝒦 3, IsClosed (⋃ w ∈ {w : Section34VertexIndex 𝒦 𝒦' |
-      ¬ Section34Incident w.1 s.1 ∧ (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
+  have hObc : ∀ s : SimplexIndex 𝒦 3, IsClosed (⋃ w ∈ {w : VertexIndex 𝒦 𝒦' |
+      ¬ Incident w.1 s.1 ∧ (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
       section34VertexBallImage src f₁ w) :=
     fun s => ((hVnear s).subset fun w hw => hw.2).isClosed_biUnion fun w _ =>
       ((hcell (.vertexBall w)).isCompact.image_of_continuousOn
         (hf₁.continuousOn.mono (hNV w))).isClosed
-  have hOopen : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hOopen : ∀ s : SimplexIndex 𝒦 3,
       IsOpen (E' '' ((Subtype.val : 𝒦.complex.space → Ea) ⁻¹'
         ⋃ v ∈ s.1, openStar 𝒦.complex v)) := by
     intro s
     apply himgOpen
     rw [preimage_iUnion₂]
     exact isOpen_biUnion fun v _ => hstarOpen v
-  have hGo : ∀ s : Section34SimplexIndex 𝒦 3, IsOpen ((Subtype.val : h '' U → M₂) ⁻¹'
-      ((c s).source ∩ (⋂ t ∈ {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1},
-        interior (H t.1)) ∩ (⋃ w ∈ {w : Section34VertexIndex 𝒦 𝒦' |
-          ¬ Section34Incident w.1 s.1 ∧
+  have hGo : ∀ s : SimplexIndex 𝒦 3, IsOpen ((Subtype.val : h '' U → M₂) ⁻¹'
+      ((c s).source ∩ (⋂ t ∈ {t : SimplexIndex 𝒦 4 | Incident s.1 t.1},
+        interior (H t.1)) ∩ (⋃ w ∈ {w : VertexIndex 𝒦 𝒦' |
+          ¬ Incident w.1 s.1 ∧
             (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
           section34VertexBallImage src f₁ w)ᶜ ∩ (Bad s)ᶜ) ∩
       E' '' ((Subtype.val : 𝒦.complex.space → Ea) ⁻¹' ⋃ v ∈ s.1, openStar 𝒦.complex v)) :=
     fun s => ((((c s).open_source.inter ((hincfin s).isOpen_biInter fun t _ =>
       isOpen_interior)).inter (hObc s).isOpen_compl).inter
         (hBadc s).isOpen_compl).preimage continuous_subtype_val |>.inter (hOopen s)
-  have hAG : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hAG : ∀ s : SimplexIndex 𝒦 3,
       (Subtype.val : h '' U → M₂) ⁻¹' (h '' simplexBody 𝒦 s.1) ⊆
       (Subtype.val : h '' U → M₂) ⁻¹'
-        ((c s).source ∩ (⋂ t ∈ {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1},
-          interior (H t.1)) ∩ (⋃ w ∈ {w : Section34VertexIndex 𝒦 𝒦' |
-            ¬ Section34Incident w.1 s.1 ∧
+        ((c s).source ∩ (⋂ t ∈ {t : SimplexIndex 𝒦 4 | Incident s.1 t.1},
+          interior (H t.1)) ∩ (⋃ w ∈ {w : VertexIndex 𝒦 𝒦' |
+            ¬ Incident w.1 s.1 ∧
               (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
             section34VertexBallImage src f₁ w)ᶜ ∩ (Bad s)ᶜ) ∩
       E' '' ((Subtype.val : 𝒦.complex.space → Ea) ⁻¹' ⋃ v ∈ s.1, openStar 𝒦.complex v) := by

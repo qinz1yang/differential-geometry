@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,66 +34,66 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryGaf02Chain
 
-variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+variable {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-theorem M₂Of_subset_buffer_BCF01
-    (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
-    Bs.M₂Of_BIFc Kset ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=
-  sdiff_subset.trans (C.M₁_subset_buffer_BGR (⋃ k, C.actualZeroDomain_BIFc k))
+theorem M₂Of_subset_buffer
+    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+    Bs.M₂Of Kset ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=
+  sdiff_subset.trans (C.M₁_subset_buffer (⋃ k, C.actualZeroDomain k))
 
 end BoundaryGaf02Chain
 
 variable {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspTorus_clause_BCF01 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem cuspTorus_clause {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100)
-    {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
-    (hK : BoundarySlimCut_BIFc Bs Kset) (i : Fin S.packet.cusp.count)
-    (hi : (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty) :
-    ∃ y ∈ Kset ∩ Bs.slimBaseDomain_BIFc, C.toChain.cuspFront_BIF i = Bs.fibre 2 y ∧
-      C.toChain.cuspFront_BIF i ⊆ Bs.slimPieceOf_BIFc Kset ∧
-      C.toChain.cuspFront_BIF i ⊆ relInterior_BIF C.toChain.M₁_BIFc (Bs.slimPieceOf_BIFc Kset) ∧
-      C.toChain.cuspFront_BIF i ⊆ frontier (Bs.slimPieceOf_BIFc Kset) ∧
-      Disjoint (C.toChain.cuspFront_BIF i) (Bs.M₂Of_BIFc Kset) := by
-  obtain ⟨y, -, hfib⟩ := C.cuspFront_eq_slimFibre_BGR WF Z hrd hrd4 hrdc hprem hθ i hi
-  have hF := C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ
-  have hHf : C.toChain.cuspFront_BIF i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
+    {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
+    (hK : BoundarySlimCut Bs Kset) (i : Fin S.packet.cusp.count)
+    (hi : (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty) :
+    ∃ y ∈ Kset ∩ Bs.slimBaseDomain, C.toChain.cuspFront i = Bs.fibre 2 y ∧
+      C.toChain.cuspFront i ⊆ Bs.slimPieceOf Kset ∧
+      C.toChain.cuspFront i ⊆ relInterior C.toChain.M₁_BIFc (Bs.slimPieceOf Kset) ∧
+      C.toChain.cuspFront i ⊆ frontier (Bs.slimPieceOf Kset) ∧
+      Disjoint (C.toChain.cuspFront i) (Bs.M₂Of Kset) := by
+  obtain ⟨y, -, hfib⟩ := C.cuspFront_eq_slimFibre WF Z hrd hrd4 hrdc hprem hθ i hi
+  have hF := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
+  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
     hF ▸ Or.inr (mem_iUnion.mpr ⟨i, hx⟩)
   obtain ⟨p, hp, hpX⟩ := hi
   have hpy : C.toChain.stageMap 2 p = y := by
     have hp' : p ∈ Bs.fibre 2 y := hfib ▸ hp
     exact hp'.2
-  have hpM : p ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁_BCF.frontier_subset (hHf hp)
+  have hpM : p ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁.frontier_subset (hHf hp)
   have hyK : y ∈ Kset := by
     have h := hK.faces_subset ⟨p, ⟨hHf hp, hpX⟩, hpy⟩
-    obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff_BCF.mp h
+    obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff.mp h
     exact hOK ⟨hyO, (Bs.image_eq 2 ▸ ⟨p, hpX, hpy⟩ : y ∈ Bs.base 2)⟩
-  have hyD : y ∈ Bs.slimBaseDomain_BIFc := ⟨p, ⟨hpM, hpX⟩, hpy⟩
-  have hHS : C.toChain.cuspFront_BIF i ⊆ Bs.slimPieceOf_BIFc Kset := fun q hq => by
+  have hyD : y ∈ Bs.slimBaseDomain := ⟨p, ⟨hpM, hpX⟩, hpy⟩
+  have hHS : C.toChain.cuspFront i ⊆ Bs.slimPieceOf Kset := fun q hq => by
     have hq' : q ∈ Bs.fibre 2 y := hfib ▸ hq
     exact ⟨hq'.1, by rw [mem_preimage, hq'.2]; exact ⟨hyK, hyD⟩⟩
-  have hHrel : C.toChain.cuspFront_BIF i ⊆
-      relInterior_BIF C.toChain.M₁_BIFc (Bs.slimPieceOf_BIFc Kset) := fun q hq =>
-    hK.piece_inter_frontier_subset_BCF ⟨hHS hq, hHf hq⟩
+  have hHrel : C.toChain.cuspFront i ⊆
+      relInterior C.toChain.M₁_BIFc (Bs.slimPieceOf Kset) := fun q hq =>
+    hK.piece_inter_frontier_subset ⟨hHS hq, hHf hq⟩
   refine ⟨y, ⟨hyK, hyD⟩, hfib, hHS, hHrel, fun q hq => ?_, ?_⟩
-  · have hqM : q ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁_BCF.frontier_subset (hHf hq)
+  · have hqM : q ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁.frontier_subset (hHf hq)
     have hqn : q ∉ interior C.toChain.M₁_BIFc := by
       have h := hHf hq
-      rw [C.toChain.isClosed_M₁_BCF.frontier_eq] at h
+      rw [C.toChain.isClosed_M₁.frontier_eq] at h
       exact h.2
     refine ⟨subset_closure (hHS hq), fun hqi => hqn ?_⟩
-    exact interior_mono (Z.slimPieceOf_subset_M₁_BIF Kset) hqi
+    exact interior_mono (Z.slimPieceOf_subset_M₁ Kset) hqi
   · refine Set.disjoint_left.mpr fun q hq hq2 => hq2.2 (hHrel hq)
 
 end BoundaryGaf02ChainE

@@ -32,7 +32,7 @@ private theorem contMDiff_tangent_smul_WS :
   filter_upwards [he] with y hy
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
-theorem exists_normalGeodesicFamily_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
+theorem exists_normalGeodesicFamily [T2Space M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (N : TopologicalSpace.Opens ℂ) (U : ℂ → M)
     (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
     (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞

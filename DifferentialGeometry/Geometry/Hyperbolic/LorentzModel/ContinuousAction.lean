@@ -82,7 +82,7 @@ theorem continuousAt_actH (x₀ : HUpper n) (A₀ : LorGrp n) :
     rw [hsign A hA] at h
     exact h
   have hFcont : Continuous F :=
-    (continuous_lorB_pair.comp (hcont.prodMk continuous_const)).neg
+    (DifferentialGeometry.ContinuousAction.continuous_lorB_pair.comp (hcont.prodMk continuous_const)).neg
   have hF0 : F A₀ = 1 := by
     change - lorB (matOf A₀ *ᵥ x₀.val) (matOf A₀ *ᵥ x₀.val) = 1
     rw [lorB_matOf_mulVec]

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistorti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaFreshP6F4
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -30,10 +31,10 @@ theorem hfpL_of_TR_P6KA :
       {Aseed : ℝ} {nr : ℝ → ℝ} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ},
     0 < Aseed →
     0 < ε → ε < 1 / 11 →
-    DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1 →
-    DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2 →
-    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
-    DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁ →
+    DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C1 →
+    DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C2 →
+    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q → Tendsto q.delta atTop (𝓝 0) →
+    DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius η₁ C1₁ C2₁ →
     η₁ ≤ ε → C1₁ ≤ C1 → C2₁ ≤ C2 →
     1 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -41,7 +42,7 @@ theorem hfpL_of_TR_P6KA :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -74,7 +75,7 @@ theorem hfpL_of_TR_P6KA :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -87,14 +88,14 @@ theorem hfpL_of_TR_P6KA :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -137,7 +138,7 @@ theorem hfpL_of_TR_P6KA :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -195,13 +196,13 @@ theorem hfpL_of_TR_P6KA :
               zz ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
                 ((seedTrace k).point ((Kh k).activeStage τ) ((Kh k).activeStage_mono hav)
                   ((Kh k).activeStage_mono hvt)) ((Aseed + 7) * 1) := by
-  obtain ⟨ε₀, hε₀, hDL⟩ := hdistL_large_of_TR_P6DL2.{u}
+  obtain ⟨ε₀, hε₀, hDL⟩ := edist_le_add_one_of_traced_region.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁
     hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT hTR
   have hdi := hDL hC2one hDm hacc hm hδlim hK hfamT hTR
-  refine hfpL_of_gate_P6F4 hAs
-    (hmargin_of_supplies_P6F2 F hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2) ?_
+  refine controlled_ball_subset_seed_ball_of_gate hAs
+    (hmargin_of_supplies F hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2) ?_
   intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm _hvol _hTn2 _hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii _hdσ i hi
   exact hdi T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
@@ -213,13 +214,13 @@ theorem hkappaL_of_fresh_TR_P6KA :
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ}
       {Aseed : ℝ} {nr : ℝ → ℝ} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {κ Tf : ℝ},
     0 < κ →
-    (∀ n, KappaSeedWindowFwd_C11PK nr (Aseed + 7) κ Tf (F.tower.history n).toHistory) →
+    (∀ n, KappaSeedWindowFwd nr (Aseed + 7) κ Tf (F.tower.history n).toHistory) →
     0 < Aseed →
     0 < ε → ε < 1 / 11 →
-    DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C1 →
-    DifferentialGeometry.RicciFlow.LongTime.capCollarCs_P6HE.{u} ε ≤ C2 →
-    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
-    DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁ →
+    DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C1 →
+    DifferentialGeometry.RicciFlow.LongTime.capCollarCs.{u} ε ≤ C2 →
+    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q → Tendsto q.delta atTop (𝓝 0) →
+    DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius η₁ C1₁ C2₁ →
     η₁ ≤ ε → C1₁ ≤ C1 → C2₁ ≤ C2 →
     1 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
@@ -227,7 +228,7 @@ theorem hkappaL_of_fresh_TR_P6KA :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -260,7 +261,7 @@ theorem hkappaL_of_fresh_TR_P6KA :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -273,14 +274,14 @@ theorem hkappaL_of_fresh_TR_P6KA :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -323,7 +324,7 @@ theorem hkappaL_of_fresh_TR_P6KA :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -388,7 +389,7 @@ theorem hkappaL_of_fresh_TR_P6KA :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ κ Tf hκ hsup hAs hε hε' hCs1 hCs2 hP5L
     hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT hTR
-  exact hkappaL_of_fresh_P6F4 hAs hκ (DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup)
+  exact local_kappa_of_seedWindow hAs hκ (DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup)
     (hfp hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT hTR)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

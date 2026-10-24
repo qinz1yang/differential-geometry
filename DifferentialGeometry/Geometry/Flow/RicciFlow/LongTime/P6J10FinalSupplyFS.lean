@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalSlotsFS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalTransFS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6JA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -27,7 +28,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExten
 
 namespace ObservedHistory
 
-theorem finalSurvExt_of_engine_FS
+theorem finalSurvExt_of_engine
     {K : ℕ → RetainedCoreHistory.{u}} {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
     (hevF : ∀ n, (K n).time (Fin.last (K n).eventCount) < (σ n : ℝ) ∧
@@ -151,7 +152,7 @@ theorem finalSurvExt_of_engine_FS
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (yK n)
   have hyG : ∀ n, HEq (yK n) (yG n) := fun n => (cast_heq _ _).symm
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
-    ((K n).finalE_FS (hfin n) (hevF n).1 (hevF n).2).toHistory
+    ((K n).finalE (hfin n) (hevF n).1 (hevF n).2).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
@@ -164,18 +165,18 @@ theorem finalSurvExt_of_engine_FS
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hAτ : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
-    (K n).activeStage_final_P6M (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n) (hσ' n)
+    (K n).activeStage (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n) (hσ' n)
   let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hAτ n).symm) (yK n)
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
-    exists_seedSeq_hsmall_final_P6JA hHs' hσ' Tn aSeed haT hsT has pT seedTrace hclock hsm hhalf
-  have hgoodE := hgood_seq_final_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
+    exists_seedSeq_hsmall hHs' hσ' Tn aSeed haT hsT has pT seedTrace hclock hsm hhalf
+  have hgoodE := hgood_seq (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
     (hsTE := fun _ => le_rfl) (hasE := haTE) hHs' hσ' hysK haa hseedE hgoodK
-  have hwinE := hwinE_of_clock_P6JA (TnE := ts) (aE := aE) (fun _ => le_rfl) (fun _ => rfl)
+  have hwinE := hwinE_of_clock (TnE := ts) (aE := aE) (fun _ => le_rfl) (fun _ => rfl)
     (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
-  have hscalE := scal_of_extendAt_P6D2
+  have hscalE := scal_of_extendAt
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
     (s := fun n => (K n).horizon) (t := fun n => (σ n : ℝ)) (y := yG)
@@ -186,26 +187,26 @@ theorem finalSurvExt_of_engine_FS
   have hRn : ∀ n, R n =
       (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar
         (σ n) (yG n) := fun n =>
-    (hRdef n).trans ((scalar_eq_final_P6JAH (K n) (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n)
+    (hRdef n).trans ((metricScalarAt_eq_of_finalExtension (K n) (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n)
       (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
     have := hhalf n; have := h1 n; have := hclock n; linarith
   have hq0 : ∀ n : ℕ, 0 ≤ max ((n : ℝ) + 1) (Q n) := fun n =>
     (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := hRlim.eventually_ge_atTop 1
-  have hsum := drvSlots_Hs_of_J10_sepT_FS (Ctime := Ctime) (phi := phi) hphi
+  have hsum := drvSlots_Hs_of_J10_sepT (Ctime := Ctime) (phi := phi) hphi
     (D := fun n => (n : ℝ) + 1) (θcap := fun n => 1 - 1 / ((n : ℝ) + 2))
     (qcan := fun n => max ((n : ℝ) + 1) (Q n)) (s := fun n => (K n).horizon)
     (t := fun n => (σ n : ℝ)) (T₀ := T₀K) (p := qK) (pF := pF)
     (δb := fun n => 1 / ((n : ℝ) + 1))
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
-    (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
+    (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n i => (K n).geometricCutoffRecordOfPrefix (Fin.last (K n).eventCount)
       (recordsFK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i)))
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
     (y := yG) (a₀ := a₀K) (fun n x => hHIK n x)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial (hfin n))
-    (fun n => (K n).prefixLateRecords_hcan_P6N (Fin.last (K n).eventCount) (recordsK n)
+    (fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
       (hcanK n))
     (fun n i hi => hδFK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi)
     (fun n => le_max_left _ _) (fun n => ⟨hacc n, le_rfl, hrad n, hord n, le_rfl⟩)
@@ -216,15 +217,15 @@ theorem finalSurvExt_of_engine_FS
     (fun n => le_rfl)
     (fun n => ⟨fun i => hpinchK n (Fin.castLE (Nat.le_of_lt_succ
       (Fin.last (K n).eventCount).isLt) i), hpinchFK n⟩)
-    (fun n => (K n).prefix_eventSlabsDerivative_JP (Fin.last (K n).eventCount) (le_max_right _ _)
+    (fun n => (K n).prefix_eventSlabsDerivative (Fin.last (K n).eventCount) (le_max_right _ _)
       (fun i => le_trans (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.time_le_horizon_at
         i.succ) (le_trans (hevF n).1.le (hsT n))) (hslabT n))
     (fun n => (hevF n).1) (fun n => (hevF n).2)
-    (fun n => (K n).finalSlab_derivativeBound_FS (hfin n) (le_max_right _ _) (hq0 n)
+    (fun n => (K n).finalSlab_derivativeBound (hfin n) (le_max_right _ _) (hq0 n)
       (hevF n).2.le (hsT n) (hderT n))
-    (fun n => RetainedCoreHistory.capNot_mono_HNF ((K n).prefixAt (Fin.last (K n).eventCount))
+    (fun n => RetainedCoreHistory.capNot_mono ((K n).prefixAt (Fin.last (K n).eventCount))
       (Fin.last _) _ (yG n) le_rfl le_rfl
-      ((K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount) (recordsK n)
+      ((K n).not_capWindowPoint_prefix_of_late (Fin.last (K n).eventCount) (recordsK n)
         (yG n) (hnot n (yG n) (hyG n))))
     (by
       intro B
@@ -248,8 +249,8 @@ theorem finalSurvExt_of_engine_FS
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim ((fun n => aE n) |> fun _ => ts) aE haTE
     (fun _ => le_rfl) haTE pTE seedE L hL hgoodE hwinE hC2 (by norm_num) hsmE hclockE a₀K
     (fun n => (ha₀pos n).le)
-    (fun n τ x => (K n).inFixedHI_final_FS (hfin n) (hevF n).1 (hevF n).2
-      (hpin_kernel_A6K K recordsFK ha₀pos hHIK n) τ x)
+    (fun n τ x => (K n).inFixedHI (hfin n) (hevF n).1 (hevF n).2
+      (hpin_kernel K recordsFK ha₀pos hHIK n) τ x)
     (fun n => by
       have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)
       have hR1' : (1 : ℝ) ≤ R n := by
@@ -257,19 +258,19 @@ theorem finalSurvExt_of_engine_FS
         linarith [hRr n]
       exact one_le_mul_of_one_le_of_one_le hR1' h1')
     qK T₀K (fun n => by rw [hclockE n]; exact hT₀Kσ n)
-    (fun n => (K n).finalPrefixRecords_FS (hfin n) (hevF n).1 (hevF n).2 (recordsK n))
+    (fun n => (K n).finalPrefixRecords (hfin n) (hevF n).1 (hevF n).2 (recordsK n))
     (fun n e _ => rfl)
-    (fun n => (K n).finalPrefixRecords_hcan_FS (hfin n) (hevF n).1 (hevF n).2 (recordsK n)
+    (fun n => (K n).finalPrefixRecords_hcan (hfin n) (hevF n).1 (hevF n).2 (recordsK n)
       (hcanK n))
     hDmK hacc (fun n => (Nat.le_add_left 2 n).trans (hord n))
-    (hsepT_final_FS (r := 1 / 100) (by norm_num) K (fun n => (σ n : ℝ)) (fun n => (hevF n).1)
+    (hsepT (r := 1 / 100) (by norm_num) K (fun n => (σ n : ℝ)) (fun n => (hevF n).1)
       (fun n => (hevF n).2) σ R hR1 ts hσ' recordsK hsepK)
-    (fun n => (K n).hfinX_final_FS (hfin n) (hevF n).1 (hevF n).2 (Hs n) rfl (ts n) (σ n)
+    (fun n => (K n).hfinX (hfin n) (hevF n).1 (hevF n).2 (Hs n) rfl (ts n) (σ n)
       (hσ' n) (ys n) (yK n) (hysK n) (Tn n) (aSeed n) (haT n) (hsT n) (has n) (pT n)
       (seedTrace n) (aE n) (haTE n) le_rfl (haTE n) (pTE n) (seedE n) (hseedE n) (hfinK n))
   obtain ⟨Cst, hsurvE, hextE⟩ := hsum
-  exact ⟨Cst, hsurvive_K_of_final_FS hHs' hσ' hysK hsurvE,
-    hextend_K_of_final_FS hHs' hσ' hysK hextE⟩
+  exact ⟨Cst, exists_isTracedRegion_of_lastSlab_extension hHs' hσ' hysK hsurvE,
+    depthExtendable_add_of_lastSlab_extension hHs' hσ' hysK hextE⟩
 
 end ObservedHistory
 

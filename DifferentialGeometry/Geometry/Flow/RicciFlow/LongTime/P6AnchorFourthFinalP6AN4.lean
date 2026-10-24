@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorThirdP6AN3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section FinalContract
 
-def PickedBallShortWindow_final_P6AN4 (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
+def pickedBallShortWindow_terminal (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) : Prop :=
   (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
@@ -52,10 +53,10 @@ def PickedBallShortWindow_final_P6AN4 (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad 
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-theorem pickedBallShortWindow_final_zero_P6AN4 (β qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
+theorem pickedBallShortWindow_zero (β qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) :
-    PickedBallShortWindow_final_P6AN4 β 0 qthr ρ κ ε C1 C2 Cgrad K h v w := by
+    pickedBallShortWindow_terminal β 0 qthr ρ κ ε C1 C2 Cgrad K h v w := by
   refine ⟨fun x hx => ?_, fun x hx => ?_, fun τ _ _ _ _ z hz => ?_⟩
   · simp [riemannianBallOf] at hx
   · simp [riemannianBallOf] at hx
@@ -65,7 +66,7 @@ end FinalContract
 
 section FinalLocal
 
-theorem hlocal_final_of_pickedBall_top_P6AN4 {β : ℝ} {s t : ℕ → ℝ}
+theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -190,7 +191,7 @@ theorem hlocal_final_of_pickedBall_top_P6AN4 {β : ℝ} {s t : ℕ → ℝ}
     riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
     fun w hw => hw, fun x hx hqx => hwit x hx ((le_max_left _ _).trans_lt hqx),
-    fun i first hf z _ B v hv _ hRv => le_two_mul_coe_mul_sq_P6AN3
+    fun i first hf z _ B v hv _ hRv => le_two_mul_coe_mul_sq
       (hslab n i (Fin.castSucc_lt_last i) _ v hv (hq2.trans_lt hRv)),
     fun x _ v hv _ hRv => hderG n x v hv ((le_max_right _ _).trans_lt hRv),
     fun x hx v hv hvw hRv ξ => hgrad x hx v hv hvw ((le_max_left _ _).trans_lt hRv) ξ,
@@ -200,7 +201,7 @@ end FinalLocal
 
 section FinalTop
 
-theorem topAnchorInputs_final_of_pickedBall_P6AN4 {β : ℝ} (hβ : β ≤ 1 / 2)
+theorem topAnchorInputs_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -248,9 +249,9 @@ theorem topAnchorInputs_final_of_pickedBall_P6AN4 {β : ℝ} (hβ : β ≤ 1 / 2
     (hqthr : ∀ n, 0 < qthr n ∧ qthr n ≤ Cq * (G n).flow.scalar (t n) (yG n))
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop)
     (hpb : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      PickedBallShortWindow_final_P6AN4 β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
+      pickedBallShortWindow_terminal β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
         ((htl n).trans (htK n)) (t n) (yG n)) :
-    TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
+    TopAnchorInputs β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
@@ -259,7 +260,7 @@ theorem topAnchorInputs_final_of_pickedBall_P6AN4 {β : ℝ} (hβ : β ≤ 1 / 2
       ((htl n).trans (htK n)) le_rfl := funext hG
   have hqcan0 : ∀ n, 0 ≤ qcan n := fun n => by
     linarith [hqcan n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  obtain ⟨hRlim, hDlim, hDrad, hord, hacc, hθ, -⟩ := selectionSchedule_P6AN2 hβ hqcan hqR hpar hθcap
+  obtain ⟨hRlim, hDlim, hDrad, hord, hacc, hθ, -⟩ := selectionSchedule hβ hqcan hqR hpar hθcap
   have hscale0 : ∀ n i hi b, 0 < ((records n i hi).static b).neck.scale := fun n i hi b =>
     lt_of_lt_of_le (mul_pos (by positivity) (lt_of_lt_of_le (by positivity) (hqcan n)))
       (hscale n i hi b)
@@ -279,17 +280,17 @@ theorem topAnchorInputs_final_of_pickedBall_P6AN4 {β : ℝ} (hβ : β ≤ 1 / 2
     filter_upwards [hT₀ β] with n hT
     exact ⟨fun i v hv => (hpinch n).1 i v ⟨hv.1, hT.trans hv.2⟩,
       fun v hv => (hpinch n).2 v ⟨hv.1, hT.trans hv.2⟩⟩
-  refine topAnchorInputs_of_local_P6AN2
+  refine topAnchorInputs_of_local
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (s := fun n => (K n).horizon) (y := yG)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
     records hcan hscale0 hRlim hRt (hT₀ β) hDlim hDrad hord hacc hθ hnot ?_
-  refine hlocal_final_of_pickedBall_top_P6AN4 (fun n => (K n).prefixAt_time_last _)
+  refine hlocal_of_pickedBall_top (fun n => (K n).prefixAt_time_last _)
     (fun n => (K n).final_initial ((htl n).trans (htK n))) hε hκ hphi hqcan0 hslab hderG hqR hpin
     hqthr hradii (fun Rad => (hpb Rad).mono fun n h => ⟨h.1, h.2.1⟩)
     (fun Rad => (hpb Rad).mono fun n h => ?_)
-  exact (K n).tested_noncollapse_final_P6M ((htl n).trans (htK n))
+  exact (K n).tested_noncollapse ((htl n).trans (htK n))
     (a := t n - β / (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n)) (t := t n) _ h.2.2
     ((K n).prefixAt_time_last _)
@@ -298,7 +299,7 @@ end FinalTop
 
 section FinalChain
 
-theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
+theorem hdistW_finalSlab_of_pickedBall :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -369,7 +370,7 @@ theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
       (hradp : Tendsto (fun n => ρp n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop
         atTop) →
       (hpb : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-        PickedBallShortWindow_final_P6AN4 β Rad (qthr n) (ρp n) κp εp C1p C2p Cgradp (K n)
+        pickedBallShortWindow_terminal β Rad (qthr n) (ρp n) κp εp C1p C2p Cgradp (K n)
           ((htl n).trans (htK n)) (t n) (yG n)) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
       (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) →
@@ -468,10 +469,10 @@ theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
     hεp κp C1p C2p Cqp hκp Cgradp qthr ρp hqthr hradp hpb Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw
     hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace
     L r hL hsmall hclock hRr hwin a₁ ha₁ hpin
-  have hin := @topAnchorInputs_final_of_pickedBall_P6AN4 β hβ2 K t htl htK G hG yG D θcap qcan
+  have hin := @topAnchorInputs_of_pickedBall β hβ2 K t htl htK G hG yG D θcap qcan
     T₀ p δb records hcan hqcan hpar hscale hθcap Ctime phi hphi hpinch hslab hderG hqR hnot
     hT₀ hRt εp hεp κp C1p C2p Cqp hκp Cgradp qthr ρp hqthr hradp hpb
-  exact @hscalW_finalSlab_to_hdistW_P6AN3 Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap
+  exact @hscalW_finalSlab_to_hdistW Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap
     qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hderG hqR hnot hT₀ hRt β hβ hin Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ
     ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r hL

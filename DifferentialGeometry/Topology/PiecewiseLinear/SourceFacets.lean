@@ -19,16 +19,16 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
-theorem Section34CutFrame.exists_facet_above_of_source_subset
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    {m l : Section34CutLabelOf 𝒦 𝒦'} (hml : src m ⊆ src l) (hne : m ≠ l) :
-    ∃ k : Section34CutLabelOf 𝒦 𝒦',
+theorem CutFrame.exists_facet_above_of_source_subset
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    {m l : CutLabelOf 𝒦 𝒦'} (hml : src m ⊆ src l) (hne : m ≠ l) :
+    ∃ k : CutLabelOf 𝒦 𝒦',
       section34Dim k + 1 = section34Dim l ∧ src m ⊆ src k ∧ src k ⊆ src l := by
   classical
   obtain ⟨_, _, _, hcell, hboundary, hinter, hdim, hLF, hcover, _⟩ := hcut
-  have hsrcU (i : Section34CutLabelOf 𝒦 𝒦') : src i ⊆ U :=
+  have hsrcU (i : CutLabelOf 𝒦 𝒦') : src i ⊆ U :=
     (subset_iUnion src i).trans hcover.subset
   have hfin : (section34Face src l).Finite := finite_face_of_locallyFinite U src l
     (fun i => (hcell i).nonempty) (hcell l).isCompact hsrcU hLF

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Geometry.Curvature
 

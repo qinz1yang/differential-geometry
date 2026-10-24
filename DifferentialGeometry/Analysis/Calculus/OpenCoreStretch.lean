@@ -10,7 +10,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_negative_stretch_CX1 {r : ℝ} (hr : 0 < r) :
+theorem exists_negative_stretch {r : ℝ} (hr : 0 < r) :
     ∃ D : Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
       (⟨Iio (0 : ℝ), isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) ℝ ∞,
       StrictMono D ∧
@@ -63,44 +63,44 @@ theorem exists_negative_stretch_CX1 {r : ℝ} (hr : 0 < r) :
     _ ↔ D x < D (D.symm y) := hDm.lt_iff_lt.symm
     _ ↔ -r < y := by rw [hx, D.apply_symm_apply]
 
-def negativeStretch_CX1 {r : ℝ} (hr : 0 < r) :
+def negativeStretch {r : ℝ} (hr : 0 < r) :
     Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
       (⟨Iio (0 : ℝ), isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) ℝ ∞ :=
-  Classical.choose (exists_negative_stretch_CX1 hr)
+  Classical.choose (exists_negative_stretch hr)
 
-def compressHeight_CX1 {r : ℝ} (hr : 0 < r) (t : ℝ) : ℝ :=
-  ((negativeStretch_CX1 hr).symm t).val
+def compressHeight {r : ℝ} (hr : 0 < r) (t : ℝ) : ℝ :=
+  ((negativeStretch hr).symm t).val
 
-theorem compressHeight_lt_zero_CX1 {r : ℝ} (hr : 0 < r) (t : ℝ) :
-    compressHeight_CX1 hr t < 0 := ((negativeStretch_CX1 hr).symm t).property
+theorem compressHeight_lt_zero {r : ℝ} (hr : 0 < r) (t : ℝ) :
+    compressHeight hr t < 0 := ((negativeStretch hr).symm t).property
 
-theorem compressHeight_lower_CX1 {r : ℝ} (hr : 0 < r) (t : ℝ) :
-    -r < compressHeight_CX1 hr t ↔ -r < t :=
-  (Classical.choose_spec (exists_negative_stretch_CX1 hr)).2.2.2 t
+theorem compressHeight_lower {r : ℝ} (hr : 0 < r) (t : ℝ) :
+    -r < compressHeight hr t ↔ -r < t :=
+  (Classical.choose_spec (exists_negative_stretch hr)).2.2.2 t
 
-theorem compressHeight_fixed_CX1 {r : ℝ} (hr : 0 < r) {t : ℝ}
-    (ht : t ≤ -(2 * r / 3)) : compressHeight_CX1 hr t = t :=
-  (Classical.choose_spec (exists_negative_stretch_CX1 hr)).2.2.1 t ht
+theorem compressHeight_fixed {r : ℝ} (hr : 0 < r) {t : ℝ}
+    (ht : t ≤ -(2 * r / 3)) : compressHeight hr t = t :=
+  (Classical.choose_spec (exists_negative_stretch hr)).2.2.1 t ht
 
-theorem compressHeight_injective_CX1 {r : ℝ} (hr : 0 < r) :
-    Injective (compressHeight_CX1 hr) :=
-  Subtype.val_injective.comp (negativeStretch_CX1 hr).symm.injective
+theorem compressHeight_injective {r : ℝ} (hr : 0 < r) :
+    Injective (compressHeight hr) :=
+  Subtype.val_injective.comp (negativeStretch hr).symm.injective
 
-theorem compressHeight_local_CX1 {r : ℝ} (hr : 0 < r) :
-    IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) ∞ (compressHeight_CX1 hr) :=
+theorem compressHeight_local {r : ℝ} (hr : 0 < r) :
+    IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) ∞ (compressHeight hr) :=
   DifferentialGeometry.isLocalDiffeomorph_comp
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val
       (⟨Iio (0 : ℝ), isOpen_Iio⟩ : TopologicalSpace.Opens ℝ))
-    (negativeStretch_CX1 hr).symm.isLocalDiffeomorph
+    (negativeStretch hr).symm.isLocalDiffeomorph
 
-theorem compressHeight_surjective_negative_CX1 {r : ℝ} (hr : 0 < r)
+theorem compressHeight_surjective_negative {r : ℝ} (hr : 0 < r)
     {t : ℝ} (ht : t < 0) (htr : -r < t) :
-    ∃ s : ℝ, -r < s ∧ compressHeight_CX1 hr s = t := by
+    ∃ s : ℝ, -r < s ∧ compressHeight hr s = t := by
   let x : (⟨Iio (0 : ℝ), isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) := ⟨t, ht⟩
-  refine ⟨negativeStretch_CX1 hr x, ?_, ?_⟩
-  · apply (compressHeight_lower_CX1 hr _).mp
-    change -r < ((negativeStretch_CX1 hr).symm (negativeStretch_CX1 hr x)).val
+  refine ⟨negativeStretch hr x, ?_, ?_⟩
+  · apply (compressHeight_lower hr _).mp
+    change -r < ((negativeStretch hr).symm (negativeStretch hr x)).val
     rwa [Diffeomorph.symm_apply_apply]
-  · exact congrArg Subtype.val ((negativeStretch_CX1 hr).symm_apply_apply x)
+  · exact congrArg Subtype.val ((negativeStretch hr).symm_apply_apply x)
 
 end DifferentialGeometry.RicciFlow.LongTime

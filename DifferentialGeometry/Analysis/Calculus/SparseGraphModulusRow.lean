@@ -16,7 +16,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
 
 open Classical in
-theorem card_first_or_second_ne_zero_le_RFC {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i))
+theorem card_first_or_second_ne_zero_le {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i))
     {D : Set E} (hD : IsOpen D) {N : ℕ}
     (hN : ∀ y ∈ D, (Finset.univ.filter (fun i => fderiv ℝ (f i) y ≠ 0)).card ≤ N)
     {x : E} (hx : x ∈ D) :
@@ -67,7 +67,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 
 open Classical in
-theorem fc24_kernel_RFC {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i)) {D : Set E}
+theorem orthogonalBlocks_derivative_bound_of_active {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i)) {D : Set E}
     (hDo : IsOpen D) (hDc : Convex ℝ D) {N : ℕ}
     (hN : ∀ y ∈ D, (Finset.univ.filter (fun i => fderiv ℝ (f i) y ≠ 0)).card ≤ N)
     {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -77,10 +77,10 @@ theorem fc24_kernel_RFC {f : ∀ i, E → F i} (hf : ∀ i, ContDiff ℝ 2 (f i)
       ∀ x ∈ D, ∀ y ∈ D,
         ‖fderiv ℝ (orthogonalBlocks f) y - fderiv ℝ (orthogonalBlocks f) x‖ ≤
           Real.sqrt (N : ℝ) * B * ‖y - x‖ := by
-  refine X81Sol.orthogonalBlocks_active_derivative_modulus hf D hDc
+  refine Analysis.orthogonalBlocks_active_derivative_modulus hf D hDc
     (fun x => Finset.univ.filter (fun i => fderiv ℝ (f i) x ≠ 0 ∨
       fderiv ℝ (fderiv ℝ (f i)) x ≠ 0))
-    (fun x hx => card_first_or_second_ne_zero_le_RFC hf hDo hN hx) hA hB
+    (fun x hx => card_first_or_second_ne_zero_le hf hDo hN hx) hA hB
     (fun x _ i _ => hfirst i x) (fun x _ i _ => hsecond i x) (fun x _ i hi => ?_)
     (fun x _ i hi => ?_)
   · by_contra h
@@ -95,7 +95,7 @@ section Affine
 variable {E W G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup W]
   [NormedSpace ℝ W] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem affine_comp_derivative_bounds_RFC (b : W → G) (hb : ContDiff ℝ 2 b) (M : E →L[ℝ] W)
+theorem affine_comp_derivative_bounds (b : W → G) (hb : ContDiff ℝ 2 b) (M : E →L[ℝ] W)
     (c : W) {Ab Bb L : ℝ} (hA : ∀ z, ‖fderiv ℝ b z‖ ≤ Ab)
     (hB : ∀ z, ‖fderiv ℝ (fderiv ℝ b) z‖ ≤ Bb) (hM : ‖M‖ ≤ L) (y : E) :
     ‖fderiv ℝ (fun z => b (M z + c)) y‖ ≤ Ab * L ∧
@@ -145,7 +145,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 
 open Classical in
-theorem fc24_row_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
+theorem orthogonalBlocks_affine_comp_derivative_bound (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
     {Ab Bb L : ι → ℝ} {A B : ℝ} {N : ℕ} {D : Set E}
     (hb : ∀ i, ContDiff ℝ 2 (b i)) (hAb : ∀ i z, ‖fderiv ℝ (b i) z‖ ≤ Ab i)
     (hBb : ∀ i z, ‖fderiv ℝ (fderiv ℝ (b i)) z‖ ≤ Bb i) (hM : ∀ i, ‖M i‖ ≤ L i)
@@ -163,14 +163,14 @@ theorem fc24_row_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : 
           Real.sqrt (N : ℝ) * B * ‖y - x‖ := by
   have hsm : ∀ i, ContDiff ℝ 2 (fun y => b i (M i y + c i)) := fun i =>
     (hb i).comp ((M i).contDiff.add contDiff_const)
-  exact fc24_kernel_RFC hsm hDo hDc hN hA hB
-    (fun i y => ((affine_comp_derivative_bounds_RFC (b i) (hb i) (M i) (c i) (hAb i) (hBb i)
+  exact orthogonalBlocks_derivative_bound_of_active hsm hDo hDc hN hA hB
+    (fun i y => ((affine_comp_derivative_bounds (b i) (hb i) (M i) (c i) (hAb i) (hBb i)
       (hM i) y).1).trans (hAL i))
-    (fun i y => ((affine_comp_derivative_bounds_RFC (b i) (hb i) (M i) (c i) (hAb i) (hBb i)
+    (fun i y => ((affine_comp_derivative_bounds (b i) (hb i) (M i) (c i) (hAb i) (hBb i)
       (hM i) y).2).trans (hBL i))
 
 open Classical in
-theorem fc24_row_unit_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
+theorem row_unit (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) (c : ∀ i, W i)
     {Ab Bb : ℝ} {N : ℕ} {D : Set E} (hb : ∀ i, ContDiff ℝ 2 (b i))
     (hAb : ∀ i z, ‖fderiv ℝ (b i) z‖ ≤ Ab) (hBb : ∀ i z, ‖fderiv ℝ (fderiv ℝ (b i)) z‖ ≤ Bb)
     (hM : ∀ i, ‖M i‖ ≤ 1) (hA : 0 ≤ Ab) (hB : 0 ≤ Bb) (hDo : IsOpen D) (hDc : Convex ℝ D)
@@ -179,7 +179,7 @@ theorem fc24_row_unit_RFC (b : ∀ i, W i → F i) (M : ∀ i, E →L[ℝ] W i) 
     ‖fderiv ℝ (orthogonalBlocks (fun i y => b i (M i y + c i))) x‖ ≤ Real.sqrt (N : ℝ) * Ab ∧
       ‖fderiv ℝ (fderiv ℝ (orthogonalBlocks (fun i y => b i (M i y + c i)))) x‖ ≤
         Real.sqrt (N : ℝ) * Bb :=
-  (fc24_row_RFC b M c (Ab := fun _ => Ab) (Bb := fun _ => Bb) (L := fun _ => 1) hb hAb hBb hM
+  (orthogonalBlocks_affine_comp_derivative_bound b M c (Ab := fun _ => Ab) (Bb := fun _ => Bb) (L := fun _ => 1) hb hAb hBb hM
     (fun _ => (mul_one Ab).le) (fun _ => by simp) hA hB hDo hDc hN).1 x hx
 
 end Row

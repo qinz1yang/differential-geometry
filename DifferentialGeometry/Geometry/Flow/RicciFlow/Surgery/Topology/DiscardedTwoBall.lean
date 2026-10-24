@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
 import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

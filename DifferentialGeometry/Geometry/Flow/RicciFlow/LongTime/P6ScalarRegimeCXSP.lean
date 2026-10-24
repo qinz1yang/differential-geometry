@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarBadSequenceCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_ratio_regime_subsequence_CXSP (r nr : ℕ → ℝ) (hnr : ∀ i, 0 < nr i) :
+theorem seed_ratio_regime_subsequence (r nr : ℕ → ℝ) (hnr : ∀ i, 0 < nr i) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ((∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ i, r (φ i) ≤ Λ * nr (φ i)) ∨
         ((∀ i, nr (φ i) ≤ r (φ i)) ∧
@@ -39,12 +41,12 @@ theorem seed_ratio_regime_subsequence_CXSP (r nr : ℕ → ℝ) (hnr : ∀ i, 0 
     have h := (le_div_iff₀ (hnr (φ i))).mp (hN (φ i) (Nat.le_add_left N i))
     simpa only [one_mul] using h
 
-theorem exists_prepared_scalar_bad_regimes_CXSP
+theorem exists_prepared_scalar_bad_regimes
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
-    {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
+    {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
       (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
       (p x : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -73,8 +75,8 @@ theorem exists_prepared_scalar_bad_regimes_CXSP
           Tendsto (fun i => r i / q.neckRadius (t i)) atTop atTop)) := by
   obtain ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
     hx, hbad, hratio, hescape, hlate⟩ :=
-    exists_prepared_scalar_bad_sequence_CXSP S F hTower hA hnot
-  obtain ⟨φ, hφ, hregime⟩ := seed_ratio_regime_subsequence_CXSP
+    exists_prepared_scalar_bad_sequence S F hTower hA hnot
+  obtain ⟨φ, hφ, hregime⟩ := seed_ratio_regime_subsequence
     r (fun i => q.neckRadius (t i)) (fun i => q.neckRadius_pos _ (t i).2.1)
   refine ⟨idx ∘ φ, (fun i => t (φ i)), (fun i => p (φ i)),
     (fun i => x (φ i)), r ∘ φ, (fun i => hr (φ i)), (fun i => ht (φ i)),

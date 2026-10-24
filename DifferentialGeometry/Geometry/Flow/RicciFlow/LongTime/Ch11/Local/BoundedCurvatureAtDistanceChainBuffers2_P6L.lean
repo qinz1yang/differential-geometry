@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6L
+theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on_region
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -86,7 +86,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6
     (fun k hk z hz => by
       rcases lt_or_eq_of_le hk with hlt | heq
       · rw [hδlt k hlt] at hz
-        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static_P6L Cgrad hMb hqMb U hgradient
+        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static Cgrad hMb hqMb U hgradient
           (p k) (hchainU k hlt) (hpR k hlt) z hz).trans hM6
       · subst heq
         rw [hδN] at hz

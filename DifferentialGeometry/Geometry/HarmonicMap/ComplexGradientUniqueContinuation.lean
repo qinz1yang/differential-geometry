@@ -32,7 +32,7 @@ private theorem exists_analytic_factor_with_differential_zero_set
   obtain ⟨_, _, _, _, _, _, hF, _, _, hzero⟩ := hfactor
   refine ⟨R, hR, ?_, _, hF, hzero⟩
   exact (ball_subset_closedBall.trans
-    (closedBall_subset_closedBall (by linarith : R ≤ 2 * R))).trans hbuffer
+    (_root_.Metric.closedBall_subset_closedBall (by linarith : R ≤ 2 * R))).trans hbuffer
 
 omit [FiniteDimensional ℝ E] in
 private theorem eventually_eq_of_zero_differential_on_open

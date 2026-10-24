@@ -1,5 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.Components
+import DifferentialGeometry.Topology.Manifold.ULift
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 noncomputable section
@@ -7,9 +20,6 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
-
-def ComponentsGeometrize (M : ClosedOrientedManifold.{u} 3) : Prop :=
-  ∀ C : ConnectedComponents M.Carrier, Geometrizes (M.component C)
 
 theorem componentsGeometrize_of_orientedDiffeomorph
     {M N : ClosedOrientedManifold.{u} 3}
@@ -52,7 +62,7 @@ variable {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q
 theorem target_slot_bijective (R : OrientedEventReconstruction E) :
     Function.Bijective (DifferentialGeometry.RicciFlow.Surgery.presentationComponentEquiv E ∘
       DifferentialGeometry.RicciFlow.Surgery.componentSlot R.data) :=
-  DifferentialGeometry.RicciFlow.Surgery.actual_target_slot_bijective R.data
+  DifferentialGeometry.RicciFlow.Surgery.target_slot_bijective R.data
 
 theorem componentsGeometrize (R : OrientedEventReconstruction E)
     (retained : ComponentsGeometrize Q)

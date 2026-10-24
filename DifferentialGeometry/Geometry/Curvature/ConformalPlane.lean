@@ -134,7 +134,7 @@ def planeGaussianCurvature (g : SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ) (z : 
 theorem planeGaussianCurvature_conformal {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z : ℂ) :
     planeGaussianCurvature (conformalEuclideanMetric f hf) z =
       -Real.exp (-2 * f z) * Laplacian.laplacian f z := by
-  erw [planeGaussianCurvature, rm04_eq_inner_riem, conformalEuclideanMetric_inner,
+  erw [planeGaussianCurvature, eq_inner_riem, conformalEuclideanMetric_inner,
     real_inner_complex, riemann_conformalPlane_re hf]
   simp only [conformalEuclideanMetric_inner, real_inner_complex, Complex.one_re,
     Complex.one_im, Complex.I_re, Complex.I_im, mul_one, mul_zero, zero_mul,

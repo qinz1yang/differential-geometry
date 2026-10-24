@@ -1,8 +1,13 @@
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Constructions
+import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Separation.Hausdorff
 
 set_option autoImplicit false
-open Set
+open Set Filter
+open scoped Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -22,6 +27,98 @@ theorem mem_image_interior_preimage_val_iff {M : Type*} [TopologicalSpace M] {A 
     refine ⟨⟨x, hxA⟩, ?_, rfl⟩
     rw [mem_interior]
     refine ⟨Subtype.val ⁻¹' O, fun z hz => hOA ⟨hz, z.2⟩, hO.preimage continuous_subtype_val, hxO⟩
+
+theorem frontier_preimage_eq_preimage_relative_frontier {M Y : Type*} [TopologicalSpace M]
+    [TopologicalSpace Y] [T2Space Y] (f : M → Y) (B D K : Set Y) (Z : Set M)
+    (hfc : Continuous f) (hUo : IsOpen (f ⁻¹' B)) (hKB : K ⊆ B) (hDB : D ⊆ B)
+    (hKc : IsCompact K)
+    (hsat : (interior Z)ᶜ ∩ f ⁻¹' B = f ⁻¹' B ∩ f ⁻¹' D)
+    (hrel : ∀ {W : Set M}, W ⊆ f ⁻¹' B → IsOpen W →
+      ∃ O : Set Y, IsOpen O ∧ O ∩ B = f '' W) :
+    frontier (f ⁻¹' (K ∩ D)) = f ⁻¹' ((K ∩ D) \
+      Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ D) : Set B)) := by
+  have hSeq : f ⁻¹' (K ∩ D) = (interior Z)ᶜ ∩ f ⁻¹' K := by
+    apply Set.ext
+    intro y
+    exact ⟨fun hy => ⟨(hsat.symm.subset ⟨hDB hy.2, hy.2⟩).1, hy.1⟩,
+      fun hy => ⟨hy.2, (hsat.subset ⟨hy.1, hKB hy.2⟩).2⟩⟩
+  have hScl : IsClosed (f ⁻¹' (K ∩ D)) :=
+    hSeq.symm ▸ isOpen_interior.isClosed_compl.inter (hKc.isClosed.preimage hfc)
+  have hintS : interior (f ⁻¹' (K ∩ D)) =
+      f ⁻¹' (Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ D) : Set B)) := by
+    apply Set.ext
+    intro z
+    constructor
+    · intro hz
+      obtain ⟨O, hO, hOB⟩ := hrel (W := interior (f ⁻¹' (K ∩ D)))
+        (fun y hy => hDB (interior_subset hy).2) isOpen_interior
+      have hzB : f z ∈ B := hDB (interior_subset hz).2
+      have hzO : f z ∈ O ∩ B := hOB.symm.subset ⟨z, hz, rfl⟩
+      refine mem_image_interior_preimage_val_iff.mpr
+        ⟨hzB, O, hO, hzO.1, fun w hw => ?_⟩
+      obtain ⟨y, hy, rfl⟩ := hOB.subset hw
+      exact (interior_subset hy : y ∈ f ⁻¹' (K ∩ D))
+    · intro hz
+      obtain ⟨hzB, O, hO, hzO, hOD⟩ :=
+        mem_image_interior_preimage_val_iff.mp hz
+      exact mem_interior.mpr ⟨f ⁻¹' B ∩ f ⁻¹' O,
+        fun y hy => hOD ⟨hy.2, hy.1⟩, hUo.inter (hO.preimage hfc), hzB, hzO⟩
+  apply Set.ext
+  intro z
+  exact ⟨fun hz => ⟨(hScl.frontier_eq.subset hz).1,
+      fun h => (hScl.frontier_eq.subset hz).2 (hintS.symm.subset h)⟩,
+    fun hz => hScl.frontier_eq.symm.subset
+      ⟨hz.1, fun h => hz.2 (hintS.subset h)⟩⟩
+
+theorem relInterior_edge_iff_of_cornerModel {Y : Type*} [TopologicalSpace Y]
+    {M₂ Medge U : Set Y} (hU : IsOpen U) {F : Y → ℝ × ℝ} (hF : ContinuousOn F U)
+    (hopen : ∀ p ∈ U, ∀ W ∈ 𝓝 p, F '' W ∈ 𝓝 (F p))
+    (hM₂ : ∀ p ∈ U, p ∈ M₂ ↔ 0 ≤ (F p).2)
+    (hE : ∀ p ∈ U, p ∈ Medge ↔ 0 ≤ (F p).2 ∧ (F p).1 ≤ 0) {p : Y} (hp : p ∈ U) :
+    p ∈ Subtype.val '' interior (Subtype.val ⁻¹' Medge : Set M₂) ↔
+      0 ≤ (F p).2 ∧ (F p).1 < 0 := by
+  rw [mem_image_interior_preimage_val_iff]
+  constructor
+  · rintro ⟨hpM, O, hO, hpO, hOE⟩
+    have hpE := (hE p hp).mp (hOE ⟨hpO, hpM⟩)
+    refine ⟨hpE.1, lt_of_le_of_ne hpE.2 fun h0 => ?_⟩
+    have hW : O ∩ U ∈ 𝓝 p := (hO.inter hU).mem_nhds ⟨hpO, hp⟩
+    obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hopen p hp _ hW)
+    have hv : ((F p).1 + r / 2, (F p).2) ∈ Metric.ball (F p) r := by
+      rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_self, abs_zero,
+        add_sub_cancel_left, abs_of_pos (half_pos hr)]
+      exact max_lt (half_lt_self hr) hr
+    obtain ⟨q, ⟨hqO, hqU⟩, hqF⟩ := hball hv
+    have hqM : q ∈ M₂ := by
+      rw [hM₂ q hqU, hqF]
+      exact hpE.1
+    have hqE := (hE q hqU).mp (hOE ⟨hqO, hqM⟩)
+    rw [hqF, ← h0] at hqE
+    have := hqE.2
+    simp only at this
+    linarith
+  · rintro ⟨hy, hx⟩
+    refine ⟨(hM₂ p hp).mpr hy, U ∩ F ⁻¹' {v | v.1 < 0},
+      hF.isOpen_inter_preimage hU (isOpen_lt continuous_fst continuous_const), ⟨hp, hx⟩, ?_⟩
+    rintro q ⟨⟨hqU, hqx⟩, hqM⟩
+    exact (hE q hqU).mpr ⟨(hM₂ q hqU).mp hqM, le_of_lt hqx⟩
+
+theorem subset_interior_of_mapsTo_relInterior
+    {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    {f : X → B} (hf : Continuous f) {Bs Kb : Set B} {M₁ Msl R : Set X}
+    (hR : IsOpen R)
+    (hRK : f '' R ⊆ Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set Bs))
+    (hM : M₁ ∩ f ⁻¹' Kb ⊆ Msl) :
+    R ∩ M₁ ⊆ Subtype.val '' interior (Subtype.val ⁻¹' Msl : Set M₁) := by
+  rintro x ⟨hxR, hxM⟩
+  obtain ⟨hxB, O, hO, hxO, hOK⟩ :=
+    mem_image_interior_preimage_val_iff.mp (hRK ⟨x, hxR, rfl⟩)
+  refine mem_image_interior_preimage_val_iff.mpr
+    ⟨hxM, R ∩ f ⁻¹' O, hR.inter (hO.preimage hf), ⟨hxR, hxO⟩, ?_⟩
+  rintro y ⟨⟨hyR, hyO⟩, hyM⟩
+  have hyB : f y ∈ Bs :=
+    (mem_image_interior_preimage_val_iff.mp (hRK ⟨y, hyR, rfl⟩)).1
+  exact hM ⟨hyM, hOK ⟨hyO, hyB⟩⟩
 
 theorem relative_interior_removal {M : Type*} [TopologicalSpace M] (Z S : Set M)
     (hSM : S ⊆ (interior Z)ᶜ) (hreg : closure (interior S) = S)

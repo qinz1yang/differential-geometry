@@ -9,7 +9,7 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem norm_toLp_le_abs_add_abs_BAUGD (x y : ℝ) :
+theorem norm_toLp_le_abs_add_abs (x y : ℝ) :
     ‖(WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2))‖ ≤ |x| + |y| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]
@@ -18,18 +18,18 @@ theorem norm_toLp_le_abs_add_abs_BAUGD (x y : ℝ) :
   calc Real.sqrt (x ^ 2 + y ^ 2) ≤ Real.sqrt ((|x| + |y|) ^ 2) := Real.sqrt_le_sqrt h
     _ = |x| + |y| := Real.sqrt_sq (by positivity)
 
-theorem inner_toLp_two_BAUGD (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
+theorem inner_toLp_two (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ (WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2)) ξ = x * ξ 0 + y * ξ 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     RCLike.inner_apply, conj_trivial]
   ring
 
-theorem inner_two_BAUGD (v ξ : EuclideanSpace ℝ (Fin 2)) :
+theorem inner_two (v ξ : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ v ξ = v 0 * ξ 0 + v 1 * ξ 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
   ring
 
-theorem pair_surjective_of_conorm_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
+theorem pair_surjective_of_conorm {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dt dgq dT : V →ₗ[ℝ] ℝ)
     (hco : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
       ∃ W ∈ Sp, 9 / 10 < dη W * ξ 0 + dt W * ξ 1)
@@ -44,11 +44,11 @@ theorem pair_surjective_of_conorm_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ
         ext i
         fin_cases i <;> simp }
   have hA : Function.Surjective A := by
-    refine surjective_of_conorm_pos_EDP6 A fun ξ hξ => ?_
+    refine surjective_of_conorm_pos A fun ξ hξ => ?_
     obtain ⟨W, hW, h9⟩ := hco ξ hξ
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (WithLp.toLp 2 ![dgq W, dT W] : EuclideanSpace ℝ (Fin 2)) ξ
-    rw [inner_toLp_two_BAUGD]
+    rw [inner_toLp_two]
     have hξ0 : |ξ 0| ≤ 1 := by
       have := PiLp.norm_apply_le ξ 0
       rw [hξ] at this
@@ -81,7 +81,7 @@ theorem pair_surjective_of_conorm_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ
     Matrix.cons_val_one] at h0 h1
   exact Prod.ext h0 h1
 
-theorem rim_pair_surjective_kernel_BAUGD {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
+theorem rim_pair_surjective_kernel {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dP dρ dA ds dgq dt dT : V →ₗ[ℝ] ℝ) {ρj ρq Pq Aq sq c₃ κ Δ : ℝ} (hρj : 0 < ρj)
     (hq : 99 / 100 < ρq / ρj) (hS : |sq / ρj - ρq / ρj| ≤ κ * (ρq / ρj))
     (hB : |Aq / ρj - Pq / ρj| < c₃ * (ρq / ρj)) (ht0 : 0 ≤ Pq / ρj / (ρq / ρj))
@@ -108,7 +108,7 @@ theorem rim_pair_surjective_kernel_BAUGD {V : Type*} [AddCommGroup V] [Module �
     have := abs_nonneg (Aq / ρj - Pq / ρj)
     nlinarith
   have hϑ0 : 0 ≤ κ * Δ := mul_nonneg hκ (by linarith)
-  refine pair_surjective_of_conorm_BAUGD Sp dη dt dgq dT hco fun W hW => ?_
+  refine pair_surjective_of_conorm Sp dη dt dgq dT hco fun W hW => ?_
   have hk := EdgeDisk.edgeHeight_quotient_deriv_lt (V := ℝ) (p := Pq / ρj) (q := ρq / ρj)
     (S := sq / ρj) (B := Aq / ρj) (c₃ := c₃) (κ := κ) (Δ := Δ)
     (dp := dP W / ρj) (dq := dρ W / ρj) (dS := ds W / ρj) (dB := dA W / ρj) hq hS hB ht0 ht hΔ hκ
@@ -133,7 +133,7 @@ theorem rim_pair_surjective_kernel_BAUGD {V : Type*} [AddCommGroup V] [Module �
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hρj, div_lt_iff₀ hρj]
     exact hdP W hW
 
-theorem rim_t_bounds_BAUGD {ρj ρq Pq Aq sq c₃ κ Δ AF : ℝ} (hρj : 0 < ρj)
+theorem rim_t_bounds {ρj ρq Pq Aq sq c₃ κ Δ AF : ℝ} (hρj : 0 < ρj)
     (hq99 : 99 / 100 < ρq / ρj) (hs : |sq - ρq| ≤ κ * ρq) (hAP : AF ≤ Pq)
     (hAerr : |Aq - AF| < c₃ * ρq) (hAFeq : 3 / 10 * Δ ≤ Pq / ρq → AF = Pq) (hPnn : 0 ≤ Pq)
     (ht : Pq / ρq < 401 / 100 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ) (hϑ : κ * Δ < 1 / 1000000)

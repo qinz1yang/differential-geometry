@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ private local instance sigmaCompactTRO_LA {Q : OrientedThreeStage.{u}} {a s : �
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem normalizedVolumeBounded_S13_of_lateEventBound_S10 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_S13_of_lateEventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBLate : ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),
       T ≤ (F.tower.history n).toHistory.time i.succ →
@@ -25,7 +26,7 @@ theorem normalizedVolumeBounded_S13_of_lateEventBound_S10 {P : OrientedThreeStag
           riemannianVolumeMeasure ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.event i).terminal.metric K) :
-    NormalizedVolumeBounded_S13 Hp :=
-  normalized_volume_bounded_of_lateEventBound_S10 Hp hBLate
+    NormalizedVolumeBounded Hp :=
+  normalized_volume_bounded_of_lateEventBound Hp hBLate
 
 end DifferentialGeometry.RicciFlow.LongTime

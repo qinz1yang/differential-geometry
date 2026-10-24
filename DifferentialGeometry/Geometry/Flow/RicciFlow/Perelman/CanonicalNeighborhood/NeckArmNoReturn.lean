@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
+import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -48,21 +51,6 @@ theorem edistOf_rescaledMetric_zero {J : RealTimeInterval}
     riemannianEDistOf (rescaledMetric S t Q hQ 0) y z =
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.base.metric t) y z := by
   rw [rescaledMetric_zero S t Q hQ, edistOf_scale]
-
-theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric I3 M} {x : M}
-    (a : MinimizingArm g x) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) a.length) :
-    riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
-  have hd : (riemannianEDistOf g x (a.point s)).toReal = s := by
-    have h := a.minimizing 0 ⟨le_rfl, a.length_pos.le⟩ s hs
-    rw [a.start] at h
-    have h' : (riemannianEDistOf g x (a.point s)).toReal = |0 - s| := h
-    rwa [zero_sub, abs_neg, abs_of_nonneg hs.1] at h'
-  rcases eq_or_ne (riemannianEDistOf g x (a.point s)) ⊤ with htop | hne
-  · exfalso
-    rw [htop, ENNReal.toReal_top] at hd
-    rw [← hd, a.start, riemannianEDistOf_self] at htop
-    exact (by simp : (0 : ℝ≥0∞) ≠ ⊤) htop
-  · exact (ENNReal.ofReal_toReal hne).symm.trans (congrArg ENNReal.ofReal hd)
 
 theorem exists_fixed_neck_central_diameter :
     ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)

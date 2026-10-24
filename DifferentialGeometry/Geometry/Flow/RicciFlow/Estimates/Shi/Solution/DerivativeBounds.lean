@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
 import DifferentialGeometry.Geometry.Operator.CovariantTensor
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

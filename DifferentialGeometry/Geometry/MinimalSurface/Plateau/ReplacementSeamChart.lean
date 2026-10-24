@@ -262,7 +262,7 @@ theorem exists_regular_replacement_seam_chart
   have hψvalue {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       ψ z = D (c (α • z)) := congrArg D (hinverse hz)
   have hHtwo : closedHalfDisk 0 (1 / 4) ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hHO : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hcDisk {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
@@ -358,9 +358,9 @@ theorem exists_regular_replacement_seam_chart
   · change e (c (α • (0 : ℂ))) = e p
     rw [smul_zero, Complex.diskBoundaryChart_zero]
   · intro z hz
-    exact hχsource (Metric.closedBall_subset_closedBall (by norm_num) hz)
+    exact hχsource (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)
   · rintro _ ⟨z, hz, rfl⟩
-    exact hNin (hbuffer (Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
+    exact hNin (hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
   · change ψ 0 = (diskBoundary (t₀ : loopCircle) : ℂ)
     rw [hψvalue hzero, smul_zero, Complex.diskBoundaryChart_zero]
     exact hDpoint

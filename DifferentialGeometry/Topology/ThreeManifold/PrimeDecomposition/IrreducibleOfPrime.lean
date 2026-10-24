@@ -1,5 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.BallRecognition
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Irreducible
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.ULift
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 

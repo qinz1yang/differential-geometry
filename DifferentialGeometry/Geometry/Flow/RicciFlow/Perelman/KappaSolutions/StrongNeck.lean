@@ -18,7 +18,7 @@ import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureJets

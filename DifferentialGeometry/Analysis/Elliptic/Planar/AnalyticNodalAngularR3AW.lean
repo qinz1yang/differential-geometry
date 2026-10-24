@@ -15,12 +15,12 @@ def circR3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := Real.cos θ • ξ₀ + Rea
 
 def circVelR3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := -Real.sin θ • ξ₀ + Real.cos θ • ξ₁
 
-theorem hasDerivAt_circ_R3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
+theorem hasDerivAt_circ (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
     HasDerivAt (circR3AW ξ₀ ξ₁) (circVelR3AW ξ₀ ξ₁ θ) θ := by
   have h := ((Real.hasDerivAt_cos θ).smul_const ξ₀).add ((Real.hasDerivAt_sin θ).smul_const ξ₁)
   exact h
 
-theorem hasDerivAt_circVel_R3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
+theorem hasDerivAt_circVel (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
     HasDerivAt (circVelR3AW ξ₀ ξ₁) (-circR3AW ξ₀ ξ₁ θ) θ := by
   have h := (((Real.hasDerivAt_sin θ).neg).smul_const ξ₀).add
     ((Real.hasDerivAt_cos θ).smul_const ξ₁)
@@ -30,7 +30,7 @@ theorem hasDerivAt_circVel_R3AW (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
   rw [e]
   exact h
 
-theorem trace_rotate_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
+theorem trace_rotate {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (ξ₀ ξ₁ : ℂ) (r : Fin n → ℂ) (θ : ℝ) :
     S (Fin.cons (circR3AW ξ₀ ξ₁ θ) (Fin.cons (circR3AW ξ₀ ξ₁ θ) r)) +
       S (Fin.cons (circVelR3AW ξ₀ ξ₁ θ) (Fin.cons (circVelR3AW ξ₀ ξ₁ θ) r)) =
@@ -54,7 +54,7 @@ theorem trace_rotate_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : F
   have := Real.cos_sq_add_sin_sq θ
   linear_combination (S (Fin.cons ξ₀ (Fin.cons ξ₀ r)) + S (Fin.cons ξ₁ (Fin.cons ξ₁ r))) * this
 
-theorem cons_cons_const_R3AW {n : ℕ} (g : ℂ) :
+theorem cons_cons_const {n : ℕ} (g : ℂ) :
     (Fin.cons g (Fin.cons g (fun _ : Fin n => g)) : Fin (n + 2) → ℂ) = fun _ => g := by
   funext i
   induction i using Fin.cases with
@@ -64,7 +64,7 @@ theorem cons_cons_const_R3AW {n : ℕ} (g : ℂ) :
     | zero => simp
     | succ l => simp
 
-theorem angular_ode_R3AW {n : ℕ}
+theorem angular_ode {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)
     (ξ₀ ξ₁ : ℂ)
@@ -77,12 +77,12 @@ theorem angular_ode_R3AW {n : ℕ}
         (fun _ : Fin (n + 1) => circR3AW ξ₀ ξ₁ s)))
       (-(((n : ℝ) + 2) ^ 2) * S (fun _ => circR3AW ξ₀ ξ₁ θ)) θ := by
   refine ⟨?_, ?_⟩
-  · have h := hasDerivAt_diag_R3AW (n := n + 1) S hS (hasDerivAt_circ_R3AW ξ₀ ξ₁ θ)
+  · have h := hasDerivAt_diag (n := n + 1) S hS (hasDerivAt_circ ξ₀ ξ₁ θ)
     convert h using 2
     push_cast
     ring
-  · have h := (hasDerivAt_diag_cons_R3AW (n := n) S hS (hasDerivAt_circ_R3AW ξ₀ ξ₁ θ)
-      (hasDerivAt_circVel_R3AW ξ₀ ξ₁ θ)).const_mul ((n : ℝ) + 2)
+  · have h := (hasDerivAt_diag_cons (n := n) S hS (hasDerivAt_circ ξ₀ ξ₁ θ)
+      (hasDerivAt_circVel ξ₀ ξ₁ θ)).const_mul ((n : ℝ) + 2)
     have h1 : S (Fin.cons (-circR3AW ξ₀ ξ₁ θ) (fun _ : Fin (n + 1) => circR3AW ξ₀ ξ₁ θ)) =
         -S (fun _ => circR3AW ξ₀ ξ₁ θ) := by
       have := S.cons_smul (fun _ : Fin (n + 1) => circR3AW ξ₀ ξ₁ θ) (-1 : ℝ) (circR3AW ξ₀ ξ₁ θ)
@@ -93,8 +93,8 @@ theorem angular_ode_R3AW {n : ℕ}
         funext i
         induction i using Fin.cases <;> simp
       rw [h2]
-    have h3 := trace_rotate_R3AW S ξ₀ ξ₁ (fun _ : Fin n => circR3AW ξ₀ ξ₁ θ) θ
-    rw [hharm ((circR3AW ξ₀ ξ₁ θ)), cons_cons_const_R3AW] at h3
+    have h3 := trace_rotate S ξ₀ ξ₁ (fun _ : Fin n => circR3AW ξ₀ ξ₁ θ) θ
+    rw [hharm ((circR3AW ξ₀ ξ₁ θ)), cons_cons_const] at h3
     have h4 : S (Fin.cons (circVelR3AW ξ₀ ξ₁ θ) (Fin.cons (circVelR3AW ξ₀ ξ₁ θ)
         (fun _ : Fin n => circR3AW ξ₀ ξ₁ θ))) = -S (fun _ => circR3AW ξ₀ ξ₁ θ) := by
       linarith
@@ -102,17 +102,17 @@ theorem angular_ode_R3AW {n : ℕ}
     rw [h1, h4]
     ring
 
-theorem hasDerivAt_cos_mul_R3AW (k θ : ℝ) :
+theorem hasDerivAt_cos_mul (k θ : ℝ) :
     HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-(Real.sin (k * θ)) * k) θ := by
   have h := ((hasDerivAt_id θ).const_mul k).cos
   simpa using h
 
-theorem hasDerivAt_sin_mul_R3AW (k θ : ℝ) :
+theorem hasDerivAt_sin_mul (k θ : ℝ) :
     HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * θ) * k) θ := by
   have h := ((hasDerivAt_id θ).const_mul k).sin
   simpa using h
 
-theorem ode_solution_R3AW {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
+theorem ode_solution {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
     (h1 : ∀ θ, HasDerivAt φ (φ₁ θ) θ) (h2 : ∀ θ, HasDerivAt φ₁ (-(k ^ 2) * φ θ) θ) (θ : ℝ) :
     φ θ = φ 0 * Real.cos (k * θ) + φ₁ 0 / k * Real.sin (k * θ) := by
   set a : ℝ := φ 0 with ha
@@ -122,16 +122,16 @@ theorem ode_solution_R3AW {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
   let E₁ : ℝ → ℝ := fun x => φ₁ x - (-(a * k) * Real.sin (k * x) + φ₁ 0 * Real.cos (k * x))
   have hE : ∀ x, HasDerivAt E (E₁ x) x := by
     intro x
-    have h := (h1 x).sub (((hasDerivAt_cos_mul_R3AW k x).const_mul a).add
-      ((hasDerivAt_sin_mul_R3AW k x).const_mul b))
+    have h := (h1 x).sub (((hasDerivAt_cos_mul k x).const_mul a).add
+      ((hasDerivAt_sin_mul k x).const_mul b))
     convert h using 1
     simp only [E₁]
     rw [← hbk]
     ring
   have hE₁ : ∀ x, HasDerivAt E₁ (-(k ^ 2) * E x) x := by
     intro x
-    have h := (h2 x).sub ((((hasDerivAt_sin_mul_R3AW k x).const_mul (-(a * k))).add
-      ((hasDerivAt_cos_mul_R3AW k x).const_mul (φ₁ 0))))
+    have h := (h2 x).sub ((((hasDerivAt_sin_mul k x).const_mul (-(a * k))).add
+      ((hasDerivAt_cos_mul k x).const_mul (φ₁ 0))))
     convert h using 1
     simp only [E]
     rw [← hbk]
@@ -161,7 +161,7 @@ theorem ode_solution_R3AW {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
   simp only [E] at hEθ
   linarith
 
-theorem sin_form_R3AW {a b k : ℝ} (hk : 0 < k) (hab : a ≠ 0 ∨ b ≠ 0) :
+theorem sin_form {a b k : ℝ} (hk : 0 < k) (hab : a ≠ 0 ∨ b ≠ 0) :
     ∃ θ₀ A : ℝ, 0 < A ∧ ∀ t : ℝ,
       a * Real.cos (k * (θ₀ + t)) + b * Real.sin (k * (θ₀ + t)) = A * Real.sin (k * t) := by
   let z : ℂ := ⟨b, a⟩

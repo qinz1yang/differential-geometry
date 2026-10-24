@@ -12,10 +12,10 @@ namespace DifferentialGeometry.Topology.SingularPair
 
 variable (R : ModuleCat.{u} ℤ)
 
-theorem isZero_singularHomology_EU (n k : ℕ) (hk : k ≠ 0) : IsZero (singularHomology R (TopCat.of (EU.{u} n)) k) :=
+theorem isZero_singularHomology (n k : ℕ) (hk : k ≠ 0) : IsZero (singularHomology R (TopCat.of (EU.{u} n)) k) :=
   isZero_of_contractible R (EU n) k hk
 
-theorem isZero_reducedHomologyZero_EU (n : ℕ) : IsZero (reducedHomologyZero R (TopCat.of (EU.{u} n))) :=
+theorem isZero_reducedHomologyZero (n : ℕ) : IsZero (reducedHomologyZero R (TopCat.of (EU.{u} n))) :=
   isZero_reducedHomologyZero_of_contractible R (EU n)
 
 lemma compl_mapsTo {X : TopCat.{u}} {A : Set X} {x : X} (hx : x ∈ A) :
@@ -66,9 +66,9 @@ theorem isIso_ptRes_of_convex (hn : 1 ≤ n) (hC : Convex ℝ C) (hCc : IsCompac
   | 1 =>
     have hsq := δred_natural R (𝟙 (TopCat.of (EU n))) (compl_mapsTo hx)
     have h₁ : IsIso (δred R (TopCat.of (EU n)) Cᶜ) :=
-      isIso_δred_of_isZero R _ _ (isZero_singularHomology_EU R n 1 one_ne_zero) (isZero_reducedHomologyZero_EU R n)
+      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero) (isZero_reducedHomologyZero R n)
     have h₂ : IsIso (δred R (TopCat.of (EU n)) {x}ᶜ) :=
-      isIso_δred_of_isZero R _ _ (isZero_singularHomology_EU R n 1 one_ne_zero) (isZero_reducedHomologyZero_EU R n)
+      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero) (isZero_reducedHomologyZero R n)
     have h₃ : IsIso (reducedHomologyZeroMap R (restr (𝟙 (TopCat.of (EU n))) (compl_mapsTo hx))) :=
       have := isIso_singularHomologyMap_restr_id_compl R hC hCb hx 0
       isIso_reducedHomologyZeroMap R _
@@ -82,11 +82,11 @@ theorem isIso_ptRes_of_convex (hn : 1 ≤ n) (hC : Convex ℝ C) (hCc : IsCompac
   | i + 2 =>
     have hsq := δ_natural R (𝟙 (TopCat.of (EU n))) (compl_mapsTo hx) (i + 1)
     have h₁ : IsIso (δ R (TopCat.of (EU n)) Cᶜ (i + 1)) :=
-      isIso_δ_of_isZero R _ _ i (isZero_singularHomology_EU R n (i + 2) (by omega))
-        (isZero_singularHomology_EU R n (i + 1) (by omega))
+      isIso_δ_of_isZero R _ _ i (isZero_singularHomology R n (i + 2) (by omega))
+        (isZero_singularHomology R n (i + 1) (by omega))
     have h₂ : IsIso (δ R (TopCat.of (EU n)) {x}ᶜ (i + 1)) :=
-      isIso_δ_of_isZero R _ _ i (isZero_singularHomology_EU R n (i + 2) (by omega))
-        (isZero_singularHomology_EU R n (i + 1) (by omega))
+      isIso_δ_of_isZero R _ _ i (isZero_singularHomology R n (i + 2) (by omega))
+        (isZero_singularHomology R n (i + 1) (by omega))
     have h₃ := isIso_singularHomologyMap_restr_id_compl R hC hCb hx (i + 1)
     have : relativeHomologyMap R (𝟙 (TopCat.of (EU n))) (compl_mapsTo hx) (i + 2) =
         δ R (TopCat.of (EU n)) Cᶜ (i + 1) ≫
@@ -109,23 +109,23 @@ theorem isZero_relativeHomology_EU_compl_singleton {n : ℕ} (hn : 1 ≤ n) (x :
   | 1, hk =>
     exact ((Sphere.isZero_reducedHomologyZero_sphere R m (by omega)).of_iso
       (Sphere.reducedHomologyZeroIsoOfHomotopyEquivSphere R e)).of_iso
-      (δredIsoOfIsZero R _ _ (isZero_singularHomology_EU R (m + 1) 1 one_ne_zero) (isZero_reducedHomologyZero_EU R (m + 1)))
+      (δredIsoOfIsZero R _ _ (isZero_singularHomology R (m + 1) 1 one_ne_zero) (isZero_reducedHomologyZero R (m + 1)))
   | i + 2, hk =>
     exact ((Sphere.isZero_singularHomology_sphere R m (i + 1) (by omega) (by omega)).of_iso
       (Sphere.homologyIsoSphere R e (i + 1))).of_iso
-      (δIsoOfIsZero R _ _ i (isZero_singularHomology_EU R (m + 1) (i + 2) (by omega))
-        (isZero_singularHomology_EU R (m + 1) (i + 1) (by omega)))
+      (δIsoOfIsZero R _ _ i (isZero_singularHomology R (m + 1) (i + 2) (by omega))
+        (isZero_singularHomology R (m + 1) (i + 1) (by omega)))
 
 def relativeHomologyEuclideanPointIso {n : ℕ} (hn : 1 ≤ n) (x : EU.{u} n) :
     relativeHomology R (TopCat.of (EU n)) {x}ᶜ n ≅ R :=
   match n, hn, x with
   | 0, hn, _ => absurd hn (by decide)
   | 1, _, x =>
-    δredIsoOfIsZero R _ _ (isZero_singularHomology_EU R 1 1 one_ne_zero) (isZero_reducedHomologyZero_EU R 1) ≪≫
+    δredIsoOfIsZero R _ _ (isZero_singularHomology R 1 1 one_ne_zero) (isZero_reducedHomologyZero R 1) ≪≫
       Sphere.reducedHomologyZeroIsoOfHomotopyEquivZeroSphere R (puncturedEUHomotopyEquivSph 0 x)
   | j + 2, _, x =>
-    δIsoOfIsZero R _ _ j (isZero_singularHomology_EU R (j + 2) (j + 2) (by omega))
-        (isZero_singularHomology_EU R (j + 2) (j + 1) (by omega)) ≪≫
+    δIsoOfIsZero R _ _ j (isZero_singularHomology R (j + 2) (j + 2) (by omega))
+        (isZero_singularHomology R (j + 2) (j + 1) (by omega)) ≪≫
       Sphere.homologyIsoSphere R (puncturedEUHomotopyEquivSph (j + 1) x) (j + 1) ≪≫
         Sphere.singularHomologyTopLiftedSphereIso R (j + 1) (by omega)
 
@@ -145,7 +145,7 @@ theorem isZero_relativeHomology_compl_convex {n : ℕ} {C : Set (EU.{u} n)} (hC 
   · have hCu : C = Set.univ := Set.eq_univ_of_forall fun y => Subsingleton.elim x y ▸ hx
     rw [hCu, Set.compl_univ]
     have := isIso_relπ_empty_aux R (TopCat.of (EU 0)) k
-    exact (isZero_singularHomology_EU R 0 k (by omega)).of_iso (asIso (relπ R (TopCat.of (EU 0)) ∅ k)).symm
+    exact (isZero_singularHomology R 0 k (by omega)).of_iso (asIso (relπ R (TopCat.of (EU 0)) ∅ k)).symm
   · have := isIso_ptRes_of_convex R hn hC hCc hx k
     exact (isZero_relativeHomology_EU_compl_singleton R hn x (by omega)).of_iso
       (asIso (relativeHomologyMap R (𝟙 (TopCat.of (EU n))) (compl_mapsTo hx) k))

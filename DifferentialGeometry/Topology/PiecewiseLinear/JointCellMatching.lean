@@ -21,19 +21,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set E3}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
+  {Sd : SimplexIndex 𝒦 3 → Set E3}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
 
 private theorem isPLHomeomorphInto_id_of_cell {M : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] {d : ℕ} {D J : Set M} (hD : IsPLCellOn d D J) :
@@ -55,27 +55,27 @@ private theorem isPLHomeomorphInto_id_of_cell {M : Type*} [TopologicalSpace M]
 
 theorem exists_section34_joint_cell_matching
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀
+    (hpack : ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt Pg G)
     (hDvdef : ∀ w, Dv w = G w '' Cp w \
-      ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
+      ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
         interior (G (ends e).1 '' Cp (ends e).1))
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDmeet : ∀ e, Dv (ends e).1 ∩ Dv (ends e).2 = Dd e)
     (hDdBd : ∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2)
     (hDadj : ∀ w w', w ≠ w' → (Dv w ∩ Dv w').Nonempty →
-      ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      ∃ e : EdgeIndex 𝒦 𝒦',
         (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1))
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦)) :
-    ∃ F : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+    ∃ F : VertexIndex 𝒦 𝒦' → M₁ → M₂,
       (∀ w, IsPLHomeomorphInto 3 (F w) (src (.vertexBall w))) ∧
       (∀ w, F w '' src (.vertexBall w) = Dv w) ∧
       (∀ w w', EqOn (F w) (F w') (src (.vertexBall w) ∩ src (.vertexBall w'))) ∧
@@ -86,19 +86,19 @@ theorem exists_section34_joint_cell_matching
     hU hh hframe htor hprep hpack hDvdef hDv hDd hDmeet hDdBd hDddisj hDvQ hQlf hDnbhd
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
   choose b hb hbQ using exists_section34_vertex_chart hframe htor
-  let θ := fun (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') =>
+  let θ := fun (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') =>
     if w = (ends e).1 then id else δ e
-  have hθ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hθ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') :
       IsPLHomeomorphInto 3 (θ w e) (Dd e) ∧ θ w e '' Dd e = Dd e := by
     by_cases he : w = (ends e).1
     · simpa only [θ, ite_eq_left he, image_id] using
         (show IsPLHomeomorphInto 3 (id : M₂ → M₂) (Dd e) ∧ Dd e = Dd e from
           ⟨isPLHomeomorphInto_id_of_cell (hDd e), rfl⟩)
     · simpa only [θ, ite_eq_right he] using ⟨(hδ e).1, (hδ e).2.1⟩
-  have hNpoint (w : Section34VertexIndex 𝒦 𝒦') :
+  have hNpoint (w : VertexIndex 𝒦 𝒦') :
       ∃ N : M₂ → M₂, IsPLHomeomorphInto 3 N (Dv w) ∧ N '' Dv w = Dv w ∧
         ∀ e, (w = (ends e).1 ∨ w = (ends e).2) → EqOn N (θ w e) (Dd e) := by
-    let I := {e : Section34EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
+    let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
     have _ : Finite I := section34_incident_edges_finite (fun e => (hends e).2.1) w
     obtain ⟨hDi, hDBi, hdisi⟩ := section34_target_vertex_boundary_disks hDd hDdBd hDddisj w
     have hpos (i : I) : IsPLCirclePositive (b w '' DdBd i.1) (b w ∘ θ w i.1 ∘ (b w).symm) := by
@@ -122,17 +122,17 @@ theorem exists_section34_joint_cell_matching
     exact ⟨N, hN, hNim, fun e he => hND ⟨e, he⟩⟩
   choose N hN hNim hND using hNpoint
   let F := fun w => N w ∘ R w
-  have hF (w : Section34VertexIndex 𝒦 𝒦') :
+  have hF (w : VertexIndex 𝒦 𝒦') :
       IsPLHomeomorphInto 3 (F w) (src (.vertexBall w)) :=
     (hR w).comp_of_image_eq (by rw [hRim w]; exact hN w)
-  have hFim (w : Section34VertexIndex 𝒦 𝒦') : F w '' src (.vertexBall w) = Dv w := by
+  have hFim (w : VertexIndex 𝒦 𝒦') : F w '' src (.vertexBall w) = Dv w := by
     change (N w ∘ R w) '' src (.vertexBall w) = _
     rw [image_comp, hRim w, hNim w]
-  have hFD (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+  have hFD (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
       (he : w = (ends e).1 ∨ w = (ends e).2) : F w '' src (.splitDisk e) = Dd e := by
     change (N w ∘ R w) '' src (.splitDisk e) = _
     rw [image_comp, hRD w e he, (hND w e he).image_eq, (hθ w e).2]
-  have hedge (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hedge (e : EdgeIndex 𝒦 𝒦') :
       EqOn (F (ends e).1) (F (ends e).2) (src (.splitDisk e)) := by
     intro x hx
     have hx₁ : R (ends e).1 x ∈ Dd e :=
@@ -144,7 +144,7 @@ theorem exists_section34_joint_cell_matching
     simp only [θ, ite_eq_left rfl, id_eq] at h₁
     simp only [θ, ite_eq_right (hends e).1.symm] at h₂
     exact h₁.trans (((hδ e).2.2.1 hx).symm.trans h₂.symm)
-  have hcompat (w w' : Section34VertexIndex 𝒦 𝒦') :
+  have hcompat (w w' : VertexIndex 𝒦 𝒦') :
       EqOn (F w) (F w') (src (.vertexBall w) ∩ src (.vertexBall w')) := by
     by_cases hww : w = w'
     · subst w'

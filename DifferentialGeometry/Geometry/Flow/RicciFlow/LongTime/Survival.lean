@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSurvival
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem event_survival_S146 {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem event_survival {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     (hslab : ∀ {u w : P.Carrier} {Kb ℓ R : ℝ}, 0 ≤ Kb → 0 ≤ ℓ →
       Real.exp (9 * Kb * (s - a)) * ℓ < R →
       (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.base.metric t) u R,
@@ -41,7 +43,7 @@ theorem event_survival_S146 {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Metr
     refine Set.Subset.trans ?_ hprot
     intro y hy
     exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 hmidA)
-  obtain ⟨y, hy1, hy2⟩ := terminal_ball_survives_S140 E hcross' hr0 hmid hprot' w' hd
+  obtain ⟨y, hy1, hy2⟩ := terminal_ball_survives E hcross' hr0 hmid hprot' w' hd
   exact ⟨y, hw' ▸ hy2, hy1⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

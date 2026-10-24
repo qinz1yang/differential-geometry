@@ -30,7 +30,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 

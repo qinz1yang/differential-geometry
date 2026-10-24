@@ -3,7 +3,7 @@ import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter
 
 noncomputable section

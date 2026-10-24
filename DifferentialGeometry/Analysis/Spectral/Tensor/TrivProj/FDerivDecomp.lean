@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TrivializationDerivative
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -39,8 +40,7 @@ lemma tensorTrivProj_eq_tensorRSChartE_section_repr
   funext x
   rfl
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) {b : M}
@@ -53,48 +53,14 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic
         (tensorRSIntrinsicChartCLM (I := I) r s α (fun b' => S.toSection b') b
           (trivFromE (I := I) α b w)) := by
   classical
-  rw [tensorTrivProj_eq_tensorRSChartE_section_repr (I := I) (M := M) g r s S α]
-  rw [tensorRSIntrinsicChartCLM_apply
-    (I := I) r s α (fun b' => S.toSection b') b
-    (trivFromE (I := I) α b w)]
-  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  rw [trivToE_trivFromE (I := I) α hb_base w]
-  unfold tensorRSChartFiberFromModel
-  have hb_baseRS : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    change b ∈ ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SSpace r I y) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-        (fun y : M => Tensor0SSpace s I y) α).baseSet)
-    refine ⟨?_, ?_⟩
-    · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-      exact hb_base
-    · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-      exact hb_base
-  exact ((trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt_symmL
-    (R := ℝ) hb_baseRS _).symm
+  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb (fun _ => trivFromE (I := I) α b w) w rfl]
+  congr 1
+  exact (tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
+    (I := I) r s g α (fun b' => S.toSection b')
+    (fun _ => trivFromE (I := I) α b w) b).symm
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tensorRSIntrinsicChartCLM_apply_eq_cov
-    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α : M)
-    (T : Π b' : M, TensorRSSpace r s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) :
-    tensorRSIntrinsicChartCLM (I := I) r s α T b (X b) =
-      chartTensorRSCovariantDerivative (I := I) r s g α T X b
-        - (∑ k : Fin r,
-            chartTensorRSInputSlotCorrection (I := I) r s g α T X b k)
-        + (∑ l : Fin s,
-            chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l) := by
-  classical
-  rw [chartTensorRSCovariantDerivative_def
-    (I := I) r s g α T X b]
-  abel
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) (X : Π b' : M, TangentSpace I b')
@@ -113,16 +79,10 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
           + (∑ l : Fin s,
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => S.toSection b') X b l) ) := by
-  classical
-  rw [fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic
-    (I := I) (M := M) g r s α S hb w]
-  rw [show trivFromE (I := I) α b w = X b from hXb.symm]
-  rw [tensorRSIntrinsicChartCLM_apply_eq_cov
-    (I := I) r s g α (fun b' => S.toSection b') X b]
+  exact fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X w hXb
 
-omit [CompactSpace M] in
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s)
@@ -143,8 +103,8 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => S.toSection b') X.toFun b l) ) := by
   classical
-  rw [fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
-    (I := I) (M := M) g r s α S X.toFun hb w hXb]
+  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X.toFun w hXb]
   have hcov_eq :
       chartTensorRSCovariantDerivative (I := I) r s g α
           (fun b' => S.toSection b') X.toFun b =
@@ -154,8 +114,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
       (I := I) (M := M) g r s α S.toSection X hb
   rw [hcov_eq]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem mfderiv_tensorTrivProj_apply_eq_triv_intrinsic
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) {b : M}
@@ -175,12 +134,17 @@ theorem mfderiv_tensorTrivProj_apply_eq_triv_intrinsic
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
   rw [mfderiv_tensorTrivProj_eq_chart_fderiv
     (I := I) (M := M) g r s S α hb_chart hb_int v]
-  rw [fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic
-    (I := I) (M := M) g r s α S hb (trivToE (I := I) α b v)]
-  rw [trivFromE_trivToE (I := I) α hb_base v]
+  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb (fun _ => v) (trivToE (I := I) α b v)
+    (trivFromE_trivToE (I := I) α hb_base v).symm]
+  congr 1
+  exact (tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
+    (I := I) r s g α (fun b' => S.toSection b') (fun _ => v) b).symm
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
+omit [CompactSpace M] in
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [T2Space M] in
 theorem mfderiv_tensorTrivProj_apply_eq_chart_pushforward_cov
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s)
@@ -199,10 +163,18 @@ theorem mfderiv_tensorTrivProj_apply_eq_chart_pushforward_cov
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => S.toSection b') X b l) ) := by
   classical
-  rw [mfderiv_tensorTrivProj_apply_eq_triv_intrinsic
-    (I := I) (M := M) g r s α S hb (X b)]
-  rw [tensorRSIntrinsicChartCLM_apply_eq_cov
-    (I := I) r s g α (fun b' => S.toSection b') X b]
+  have hb_chart : b ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
+  have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
+    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  rw [mfderiv_tensorTrivProj_eq_chart_fderiv
+    (I := I) (M := M) g r s S α hb_chart hb_int (X b)]
+  exact fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X (trivToE (I := I) α b (X b))
+    (trivFromE_trivToE (I := I) α hb_base (X b)).symm
+
 
 end TensorSpectral
 end Parabolic

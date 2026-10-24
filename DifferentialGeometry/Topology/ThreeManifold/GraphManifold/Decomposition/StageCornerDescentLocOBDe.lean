@@ -11,12 +11,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-theorem exists_cornerPatch_loc_OBDe (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+theorem exists_cornerPatch_loc (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
     (e : R.edge.EdgeEnd) (Ω : Set W.Carrier) (hΩ : IsOpen Ω) (hrim : R.edge.rim e.1 ⊆ Ω) :
     ∃ N : TopologicalSpace.Opens R.circle.Base, G.rimBase e.1 ∈ N ∧
       ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
@@ -33,14 +33,14 @@ theorem exists_cornerPatch_loc_OBDe (F : JunctionFaceFacts74 A D R) (G : Junctio
     obtain ⟨z, ⟨hzp, hzh⟩, hzx⟩ := hxf
     refine ⟨⟨hzx ▸ z.2, ?_⟩, hrim ⟨z, ⟨hzp, hzh⟩, hzx⟩⟩
     have hd : (x : W.Carrier) ∈ R.edge.disk e.1 := ⟨z, ⟨hzp, le_of_eq hzh⟩, hzx⟩
-    exact R.slimPieces.residualSet_subset_residualNear_JN74 (F.horizontal e)
+    exact R.slimPieces.residualSet_subset_residualNear (F.horizontal e)
       (F.horizontal_disk e hd)
-  obtain ⟨V, hV, hbV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset_EFC hcl
+  obtain ⟨V, hV, hbV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' U : Set R.circle.domain)) (hU.preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial
   exact ⟨⟨V, hV⟩, hbV, fun x hx => ⟨(hVsub hx).1.1, (hVsub hx).1.2, (hVsub hx).2⟩⟩
 
-theorem exists_cornerDescent_loc_OBDe (F : JunctionFaceFacts74 A D R)
+theorem exists_cornerDescent_loc (F : JunctionFaceFacts74 A D R)
     (G : JunctionRimFacts74 A D R) (e : R.edge.EdgeEnd) (Ω : Set W.Carrier) (hΩ : IsOpen Ω)
     (hrim : R.edge.rim e.1 ⊆ Ω)
     (hconstT : ∀ x y : R.circle.domain, (x : W.Carrier) ∈ R.edge.source →
@@ -52,11 +52,11 @@ theorem exists_cornerDescent_loc_OBDe (F : JunctionFaceFacts74 A D R)
       R.circle.proj y = R.circle.proj x →
       R.slimPieces.residualFn (F.horizontal e) x = R.slimPieces.residualFn (F.horizontal e) y) :
     Nonempty (CornerDescent74 F G e) := by
-  obtain ⟨N, hN, hNsub⟩ := exists_cornerPatch_loc_OBDe F G e Ω hΩ hrim
+  obtain ⟨N, hN, hNsub⟩ := exists_cornerPatch_loc F G e Ω hΩ hrim
   obtain ⟨p, hp⟩ : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1 := by
-    obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty_JN74 (G.rimBase e.1)
+    obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty (G.rimBase e.1)
     exact ⟨p, hp⟩
-  exact ⟨cornerDescent_ofFibreConst_JN74 F G e N hN
+  exact ⟨cornerDescent_ofFibreConst F G e N hN
     (fun x hx => ⟨(hNsub x hx).1, (hNsub x hx).2.1⟩)
     (fun x y hx hxy => hconstT x y (hNsub x hx).1
       (hNsub y (by rw [hxy]; exact hx)).1 hxy)
@@ -64,7 +64,7 @@ theorem exists_cornerDescent_loc_OBDe (F : JunctionFaceFacts74 A D R)
       ⟨(hNsub y (by rw [hxy]; exact hx)).2.1, (hNsub y (by rw [hxy]; exact hx)).2.2⟩ hxy)
     ⟨p, hp⟩⟩
 
-theorem exists_rims_of_primitives_loc_OBDe (F : JunctionFaceFacts74 A D R)
+theorem exists_rims_of_primitives_loc (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -93,7 +93,7 @@ theorem exists_rims_of_primitives_loc_OBDe (F : JunctionFaceFacts74 A D R)
      rimBase_smooth := hsm
      rim_fibre := hrim
      edge_region := hreg
-     local_faces := R.localFaces_assemble_loc_OBDe F cov hKR rimBase hrim hreg
+     local_faces := R.localFaces_assemble_loc F cov hKR rimBase hrim hreg
        cov.edgeSet_subset_M₂ hconstT Ω hΩ hΩF hconstH hprim }⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

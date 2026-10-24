@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
+import Init.Data.Fin.Lemmas
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -26,10 +27,6 @@ theorem ofNat_fin_add_one (m : ℕ) [NeZero m] (k : ℕ) :
 
 theorem ofNat_fin_last (m : ℕ) : Fin.ofNat (m + 1) m = Fin.last m :=
   Fin.ext (Nat.mod_eq_of_lt (Nat.lt_succ_self m))
-
-theorem last_add_one_eq_zero (m : ℕ) : (Fin.last m) + 1 = (0 : Fin (m + 1)) := by
-  rw [← ofNat_fin_last, ← ofNat_fin_add_one]
-  exact ofNat_fin_self (m + 1)
 
 open Classical in
 theorem mem_vertices_of_mem_pair_left {a b : E} (h : ({a, b} : Finset E) ∈ K.faces) :
@@ -100,7 +97,7 @@ theorem chainMonodromy_cons {m : ℕ} (x : E) (d : Fin (m + 1) → E) :
 
 theorem loopMonodromy_eq_chainMonodromy_add {m : ℕ} (c : Fin (m + 1) → E) :
     ε.loopMonodromy c = ε.chainMonodromy c + boolZMod2 (ε.parity (c (Fin.last m)) (c 0)) := by
-  rw [ε.loopMonodromy_eq_sum, Fin.sum_univ_castSucc, last_add_one_eq_zero, ε.chainMonodromy_eq_sum]
+  rw [ε.loopMonodromy_eq_sum, Fin.sum_univ_castSucc, Fin.last_add_one, ε.chainMonodromy_eq_sum]
   refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) rfl
   rw [Fin.coeSucc_eq_succ]
 
@@ -151,7 +148,7 @@ theorem walkChain_mem_faces {u : K.vertices}
     (p : (SimplicialComplex.edgeGraph K).Walk u u) (i : Fin (p.length + 1)) :
     ({walkChain p i, walkChain p (i + 1)} : Finset E) ∈ K.faces := by
   refine Fin.lastCases ?_ ?_ i
-  · rw [last_add_one_eq_zero, walkChain_last, walkChain_zero,
+  · rw [Fin.last_add_one, walkChain_last, walkChain_zero,
       Finset.insert_eq_self.mpr (Finset.mem_singleton_self _)]
     exact u.2
   · intro j

@@ -10,20 +10,20 @@ open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 section Chart
 
 variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
 
-theorem halfPt_val_of_coord_nonneg_EIM {x : EuclideanSpace ℝ (Fin 1)} (hx : 0 ≤ x 0) :
+theorem halfPt_val_of_coord_nonneg {x : EuclideanSpace ℝ (Fin 1)} (hx : 0 ≤ x 0) :
     (halfPt (x 0)).val = x := by
   change EuclideanSpace.single 0 (max (x 0) 0) = x
   rw [max_eq_left hx]
   exact (val_eq_single x).symm
 
 open scoped Classical in
-def halfChart_EIM (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
+def halfChart (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     (hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)) (y₀ : C) :
     OpenPartialHomeomorph C (EuclideanHalfSpace 1) where
   toFun y := halfPt (ψ y 0)
@@ -35,7 +35,7 @@ def halfChart_EIM (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     have hy' : (y : Base) ∈ ψ.source := hy
     have h0 : 0 ≤ ψ y 0 := (hψ y hy').mp y.2
     change (halfPt (ψ y 0)).val ∈ ψ.target
-    rw [halfPt_val_of_coord_nonneg_EIM h0]
+    rw [halfPt_val_of_coord_nonneg h0]
     exact ψ.map_source hy'
   map_target' := by
     intro z hz
@@ -51,7 +51,7 @@ def halfChart_EIM (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     intro y hy
     have hy' : (y : Base) ∈ ψ.source := hy
     have h0 : 0 ≤ ψ y 0 := (hψ y hy').mp y.2
-    have hv := halfPt_val_of_coord_nonneg_EIM h0
+    have hv := halfPt_val_of_coord_nonneg h0
     have hmem : ψ.symm (halfPt (ψ y 0)).val ∈ C := by
       rw [hv, ψ.left_inv hy']
       exact y.2
@@ -93,26 +93,26 @@ section HalfChartLemmas
 variable {ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
   {hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)} {y₀ : C}
 
-theorem halfChart_apply_EIM (y : C) :
-    halfChart_EIM ψ hψ y₀ y = halfPt (ψ y 0) := rfl
+theorem halfChart_apply (y : C) :
+    halfChart ψ hψ y₀ y = halfPt (ψ y 0) := rfl
 
-theorem halfChart_source_EIM : (halfChart_EIM ψ hψ y₀).source = Subtype.val ⁻¹' ψ.source := rfl
+theorem halfChart_source : (halfChart ψ hψ y₀).source = Subtype.val ⁻¹' ψ.source := rfl
 
-theorem halfChart_target_EIM : (halfChart_EIM ψ hψ y₀).target = {z | z.val ∈ ψ.target} := rfl
+theorem halfChart_target : (halfChart ψ hψ y₀).target = {z | z.val ∈ ψ.target} := rfl
 
-theorem halfChart_val_EIM {y : C} (hy : (y : Base) ∈ ψ.source) :
-    (halfChart_EIM ψ hψ y₀ y).val = ψ y := by
-  rw [halfChart_apply_EIM]
-  exact halfPt_val_of_coord_nonneg_EIM ((hψ y hy).mp y.2)
+theorem halfChart_val {y : C} (hy : (y : Base) ∈ ψ.source) :
+    (halfChart ψ hψ y₀ y).val = ψ y := by
+  rw [halfChart_apply]
+  exact halfPt_val_of_coord_nonneg ((hψ y hy).mp y.2)
 
-theorem halfChart_val_zero_EIM {y : C} (hy : (y : Base) ∈ ψ.source) :
-    (halfChart_EIM ψ hψ y₀ y).val 0 = ψ y 0 := by
-  rw [halfChart_val_EIM hy]
+theorem halfChart_val_zero {y : C} (hy : (y : Base) ∈ ψ.source) :
+    (halfChart ψ hψ y₀ y).val 0 = ψ y 0 := by
+  rw [halfChart_val hy]
 
 open scoped Classical in
-theorem halfChart_symm_val_EIM {z : EuclideanHalfSpace 1}
-    (hz : z ∈ (halfChart_EIM ψ hψ y₀).target) :
-    (((halfChart_EIM ψ hψ y₀).symm z : C) : Base) = ψ.symm z.val := by
+theorem halfChart_symm_val {z : EuclideanHalfSpace 1}
+    (hz : z ∈ (halfChart ψ hψ y₀).target) :
+    (((halfChart ψ hψ y₀).symm z : C) : Base) = ψ.symm z.val := by
   have hz' : z.val ∈ ψ.target := hz
   have hmem : ψ.symm z.val ∈ C := by
     rw [hψ _ (ψ.map_target hz'), ψ.right_inv hz']
@@ -122,7 +122,7 @@ theorem halfChart_symm_val_EIM {z : EuclideanHalfSpace 1}
 
 end HalfChartLemmas
 
-theorem mem_frontier_iff_coord_eq_zero_EIM
+theorem mem_frontier_iff_coord_eq_zero
     {ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
     (hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)) {y : Base} (hy : y ∈ ψ.source) (hyC : y ∈ C) :
     y ∈ frontier C ↔ ψ y 0 = 0 := by
@@ -164,21 +164,21 @@ section Atlas
 variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base]
 
-theorem val_symm_of_mem_range_EIM {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
+theorem val_symm_of_mem_range {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
     ((𝓡∂ 1).symm x).val = x := by
   obtain ⟨p, rfl⟩ := hx
   rw [ModelWithCorners.left_inv]
   rfl
 
-theorem contDiffOn_halfChart_transition_EIM
+theorem contDiffOn_halfChart_transition
     {ψ₁ ψ₂ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
     (h₁ : ψ₁ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base)
     (h₂ : ψ₂ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base)
     {hψ₁ : ∀ y ∈ ψ₁.source, (y ∈ C ↔ 0 ≤ ψ₁ y 0)} {hψ₂ : ∀ y ∈ ψ₂.source, (y ∈ C ↔ 0 ≤ ψ₂ y 0)}
     (y₀ y₀' : C) :
-    ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((halfChart_EIM ψ₁ hψ₁ y₀).symm ≫ₕ halfChart_EIM ψ₂ hψ₂ y₀') ∘
+    ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((halfChart ψ₁ hψ₁ y₀).symm ≫ₕ halfChart ψ₂ hψ₂ y₀') ∘
         (𝓡∂ 1).symm)
-      ((𝓡∂ 1).symm ⁻¹' ((halfChart_EIM ψ₁ hψ₁ y₀).symm ≫ₕ halfChart_EIM ψ₂ hψ₂ y₀').source ∩
+      ((𝓡∂ 1).symm ⁻¹' ((halfChart ψ₁ hψ₁ y₀).symm ≫ₕ halfChart ψ₂ hψ₂ y₀').source ∩
         range (𝓡∂ 1)) := by
   have hg : ContDiffOn ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => ψ₂ (ψ₁.symm x))
       (ψ₁.target ∩ ψ₁.symm ⁻¹' ψ₂.source) := by
@@ -189,24 +189,24 @@ theorem contDiffOn_halfChart_transition_EIM
     exact contMDiffOn_iff_contDiffOn.mp h
   refine (hg.mono ?_).congr ?_
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range_EIM hxr
-    have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart_EIM ψ₁ hψ₁ y₀).target := hx.1
-    have h2 : (((halfChart_EIM ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
+    have hval := val_symm_of_mem_range hxr
+    have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart ψ₁ hψ₁ y₀).target := hx.1
+    have h2 : (((halfChart ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
     have h1' : ((𝓡∂ 1).symm x).val ∈ ψ₁.target := h1
     rw [hval] at h1'
     refine ⟨h1', ?_⟩
-    have := halfChart_symm_val_EIM (y₀ := y₀) (hψ := hψ₁) h1
+    have := halfChart_symm_val (y₀ := y₀) (hψ := hψ₁) h1
     rw [hval] at this
     rw [mem_preimage, ← this]
     exact h2
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range_EIM hxr
-    have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart_EIM ψ₁ hψ₁ y₀).target := hx.1
-    have h2 : (((halfChart_EIM ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
-    have hs := halfChart_symm_val_EIM (y₀ := y₀) (hψ := hψ₁) h1
+    have hval := val_symm_of_mem_range hxr
+    have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart ψ₁ hψ₁ y₀).target := hx.1
+    have h2 : (((halfChart ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
+    have hs := halfChart_symm_val (y₀ := y₀) (hψ := hψ₁) h1
     rw [hval] at hs
-    change (halfChart_EIM ψ₂ hψ₂ y₀' ((halfChart_EIM ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x))).val = _
-    rw [halfChart_val_EIM h2, hs]
+    change (halfChart ψ₂ hψ₂ y₀' ((halfChart ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x))).val = _
+    rw [halfChart_val h2, hs]
 
 end Atlas
 
@@ -218,81 +218,81 @@ variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
     ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ (x : Base) ∈ ψ.source ∧
       ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0))
 
-def adaptedChart_EIM (x : C) : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)) :=
+def adaptedChart (x : C) : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)) :=
   (hadapt x).choose
 
-theorem adaptedChart_mem_EIM (x : C) :
-    adaptedChart_EIM hadapt x ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base :=
+theorem adaptedChart_mem (x : C) :
+    adaptedChart hadapt x ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base :=
   (hadapt x).choose_spec.1
 
-theorem adaptedChart_source_EIM (x : C) : (x : Base) ∈ (adaptedChart_EIM hadapt x).source :=
+theorem adaptedChart_source (x : C) : (x : Base) ∈ (adaptedChart hadapt x).source :=
   (hadapt x).choose_spec.2.1
 
 theorem adaptedChart_iff_EIM (x : C) :
-    ∀ ⦃y⦄, y ∈ (adaptedChart_EIM hadapt x).source →
-      (y ∈ C ↔ 0 ≤ adaptedChart_EIM hadapt x y 0) :=
+    ∀ ⦃y⦄, y ∈ (adaptedChart hadapt x).source →
+      (y ∈ C ↔ 0 ≤ adaptedChart hadapt x y 0) :=
   (hadapt x).choose_spec.2.2
 
-abbrev chartedSpace_EIM : ChartedSpace (EuclideanHalfSpace 1) C where
+abbrev chartedSpace : ChartedSpace (EuclideanHalfSpace 1) C where
   atlas := range fun x : C =>
-    halfChart_EIM (adaptedChart_EIM hadapt x) (adaptedChart_iff_EIM hadapt x) x
-  chartAt x := halfChart_EIM (adaptedChart_EIM hadapt x) (adaptedChart_iff_EIM hadapt x) x
-  mem_chart_source x := adaptedChart_source_EIM hadapt x
+    halfChart (adaptedChart hadapt x) (adaptedChart_iff_EIM hadapt x) x
+  chartAt x := halfChart (adaptedChart hadapt x) (adaptedChart_iff_EIM hadapt x) x
+  mem_chart_source x := adaptedChart_source hadapt x
   chart_mem_atlas x := ⟨x, rfl⟩
 
-theorem isManifold_EIM :
-    letI := chartedSpace_EIM hadapt
+theorem isManifold :
+    letI := chartedSpace hadapt
     IsManifold (𝓡∂ 1) ∞ C := by
-  let _ := chartedSpace_EIM hadapt
+  let _ := chartedSpace hadapt
   apply isManifold_of_contDiffOn
   rintro e e' ⟨x, rfl⟩ ⟨x', rfl⟩
-  exact contDiffOn_halfChart_transition_EIM (adaptedChart_mem_EIM hadapt x)
-    (adaptedChart_mem_EIM hadapt x') x x'
+  exact contDiffOn_halfChart_transition (adaptedChart_mem hadapt x)
+    (adaptedChart_mem hadapt x') x x'
 
-theorem isImmersion_val_EIM :
-    letI := chartedSpace_EIM hadapt
+theorem isImmersion_val :
+    letI := chartedSpace hadapt
     Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base) := by
-  let _ := chartedSpace_EIM hadapt
-  have : IsManifold (𝓡∂ 1) ∞ C := isManifold_EIM hadapt
+  let _ := chartedSpace hadapt
+  have : IsManifold (𝓡∂ 1) ∞ C := isManifold hadapt
   refine Manifold.IsImmersionOfComplement.isImmersion (F := Fin 0 → ℝ) fun x => ?_
   refine Manifold.IsImmersionAtOfComplement.mk_of_charts
     (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 1)) (Fin 0 → ℝ))
-    (chartAt (EuclideanHalfSpace 1) x) (adaptedChart_EIM hadapt x) (mem_chart_source _ x)
-    (adaptedChart_source_EIM hadapt x) (IsManifold.chart_mem_maximalAtlas x)
-    (adaptedChart_mem_EIM hadapt x) (fun y hy => hy) ?_
+    (chartAt (EuclideanHalfSpace 1) x) (adaptedChart hadapt x) (mem_chart_source _ x)
+    (adaptedChart_source hadapt x) (IsManifold.chart_mem_maximalAtlas x)
+    (adaptedChart_mem hadapt x) (fun y hy => hy) ?_
   intro z hz
   have hz' : z ∈ (𝓡∂ 1).symm ⁻¹' (chartAt (EuclideanHalfSpace 1) x).target ∩ range (𝓡∂ 1) := by
     rwa [OpenPartialHomeomorph.extend_target] at hz
   have hzr : z ∈ range (𝓡∂ 1) := hz'.2
-  have hval := val_symm_of_mem_range_EIM hzr
-  have htgt : ((𝓡∂ 1).symm z).val ∈ (adaptedChart_EIM hadapt x).target := hz'.1
+  have hval := val_symm_of_mem_range hzr
+  have htgt : ((𝓡∂ 1).symm z).val ∈ (adaptedChart hadapt x).target := hz'.1
   rw [hval] at htgt
-  have hs := halfChart_symm_val_EIM (y₀ := x) (hψ := adaptedChart_iff_EIM hadapt x) hz'.1
+  have hs := halfChart_symm_val (y₀ := x) (hψ := adaptedChart_iff_EIM hadapt x) hz'.1
   rw [hval] at hs
   simp only [Function.comp_apply, OpenPartialHomeomorph.extend_coe_symm,
     OpenPartialHomeomorph.extend_coe, modelWithCornersSelf_coe, id_eq,
     ContinuousLinearEquiv.prodUnique_apply]
-  change (adaptedChart_EIM hadapt x)
+  change (adaptedChart hadapt x)
     ((((chartAt (EuclideanHalfSpace 1) x).symm ((𝓡∂ 1).symm z) : C) : Base)) = z
   have hs' : ((((chartAt (EuclideanHalfSpace 1) x).symm ((𝓡∂ 1).symm z) : C)) : Base) =
-      (adaptedChart_EIM hadapt x).symm z := hs
+      (adaptedChart hadapt x).symm z := hs
   rw [hs', OpenPartialHomeomorph.right_inv _ htgt]
 
-theorem isBoundaryPoint_iff_frontier_EIM :
-    letI := chartedSpace_EIM hadapt
+theorem isBoundaryPoint_iff_frontier :
+    letI := chartedSpace hadapt
     ∀ {y : C}, (𝓡∂ 1).IsBoundaryPoint y ↔ (y : Base) ∈ frontier C := by
-  let _ := chartedSpace_EIM hadapt
-  have _ : IsManifold (𝓡∂ 1) ∞ C := isManifold_EIM hadapt
+  let _ := chartedSpace hadapt
+  have _ : IsManifold (𝓡∂ 1) ∞ C := isManifold hadapt
   intro y
-  have hy : (y : Base) ∈ (adaptedChart_EIM hadapt y).source := adaptedChart_source_EIM hadapt y
+  have hy : (y : Base) ∈ (adaptedChart hadapt y).source := adaptedChart_source hadapt y
   rw [isBoundaryPoint_iff_coord_eq_zero (e := chartAt (EuclideanHalfSpace 1) y)
     (chart_mem_atlas _ y) (mem_chart_source _ y)]
-  have h := halfChart_val_zero_EIM (hψ := adaptedChart_iff_EIM hadapt y) (y₀ := y) hy
-  change (halfChart_EIM (adaptedChart_EIM hadapt y) (adaptedChart_iff_EIM hadapt y) y y).val 0 = 0 ↔
+  have h := halfChart_val_zero (hψ := adaptedChart_iff_EIM hadapt y) (y₀ := y) hy
+  change (halfChart (adaptedChart hadapt y) (adaptedChart_iff_EIM hadapt y) y y).val 0 = 0 ↔
     _
   rw [h]
-  exact (mem_frontier_iff_coord_eq_zero_EIM (adaptedChart_iff_EIM hadapt y) hy y.2).symm
+  exact (mem_frontier_iff_coord_eq_zero (adaptedChart_iff_EIM hadapt y) hy y.2).symm
 
 end Cover
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

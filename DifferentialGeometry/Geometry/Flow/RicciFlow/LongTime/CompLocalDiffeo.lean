@@ -20,12 +20,12 @@ theorem isInvertible_of_injective_S71
   let L := (A.toLinearMap.linearEquivOfInjective hA rfl).toContinuousLinearEquiv
   exact ⟨L, rfl⟩
 
-theorem mfderiv_isInvertible_of_ckErr0_S71 (H : FiniteVolumeHyperbolicModel.{u})
-    (E : H.Carrier → H.Carrier) (q : H.Carrier) (hq : ckErr_S45 H H.metric 1 E 0 q < 1) :
+theorem mfderiv_isInvertible_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u})
+    (E : H.Carrier → H.Carrier) (q : H.Carrier) (hq : metricPullbackError H H.metric 1 E 0 q < 1) :
     (mfderiv (𝓡 3) (𝓡 3) E q).IsInvertible :=
-  isInvertible_of_injective_S71 _ (ckErr0_immersion_S60 H H.metric 1 E q hq).2
+  isInvertible_of_injective_S71 _ (ckErr0_immersion H H.metric 1 E q hq).2
 
-theorem exists_partialDiffeomorph_of_invertible_S71 (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_partialDiffeomorph_of_invertible (H : FiniteVolumeHyperbolicModel.{u})
     (E : H.Carrier → H.Carrier) (hE : ContMDiff (𝓡 3) (𝓡 3) ∞ E) (U : Opens H.Carrier)
     (hinj : Set.InjOn E (U : Set H.Carrier))
     (hinv : ∀ p ∈ (U : Set H.Carrier), (mfderiv (𝓡 3) (𝓡 3) E p).IsInvertible) :
@@ -39,23 +39,23 @@ theorem exists_partialDiffeomorph_of_invertible_S71 (H : FiniteVolumeHyperbolicM
     DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn U.isOpen hloc hinj
   exact ⟨Φ, hs, hΦ⟩
 
-theorem exists_partialDiffeomorph_of_ckErr0_S71 (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_partialDiffeomorph_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u})
     (E : H.Carrier → H.Carrier) (hE : ContMDiff (𝓡 3) (𝓡 3) ∞ E) (U : Opens H.Carrier)
     (hinj : Set.InjOn E (U : Set H.Carrier))
-    (h0 : ∀ p ∈ (U : Set H.Carrier), ckErr_S45 H H.metric 1 E 0 p < 1) :
+    (h0 : ∀ p ∈ (U : Set H.Carrier), metricPullbackError H H.metric 1 E 0 p < 1) :
     ∃ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H.Carrier (∞ : WithTop ℕ∞),
       Φ.source = (U : Set H.Carrier) ∧ (Φ : H.Carrier → H.Carrier) = E ∧
         ∀ p ∈ (U : Set H.Carrier), Function.Injective (mfderiv (𝓡 3) (𝓡 3) E p) := by
-  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_invertible_S71 H E hE U hinj
-    (fun p hp => mfderiv_isInvertible_of_ckErr0_S71 H E p (h0 p hp))
-  exact ⟨Φ, hs, hΦ, fun p hp => (ckErr0_immersion_S60 H H.metric 1 E p (h0 p hp)).2⟩
+  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_invertible H E hE U hinj
+    (fun p hp => mfderiv_isInvertible_of_ckErr0 H E p (h0 p hp))
+  exact ⟨Φ, hs, hΦ, fun p hp => (ckErr0_immersion H H.metric 1 E p (h0 p hp)).2⟩
 
-theorem isOpen_image_of_ckErr0_S71 (H : FiniteVolumeHyperbolicModel.{u})
+theorem isOpen_image_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u})
     (E : H.Carrier → H.Carrier) (hE : ContMDiff (𝓡 3) (𝓡 3) ∞ E) (U : Opens H.Carrier)
     (hinj : Set.InjOn E (U : Set H.Carrier))
-    (h0 : ∀ p ∈ (U : Set H.Carrier), ckErr_S45 H H.metric 1 E 0 p < 1) :
+    (h0 : ∀ p ∈ (U : Set H.Carrier), metricPullbackError H H.metric 1 E 0 p < 1) :
     IsOpen (E '' (U : Set H.Carrier)) := by
-  obtain ⟨Φ, hs, hΦ, -⟩ := exists_partialDiffeomorph_of_ckErr0_S71 H E hE U hinj h0
+  obtain ⟨Φ, hs, hΦ, -⟩ := exists_partialDiffeomorph_of_ckErr0 H E hE U hinj h0
   subst hΦ
   exact image_opens_isOpen Φ (le_of_eq hs.symm)
 

@@ -14,14 +14,14 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem compactDualOuterFace_subset_vertexBall
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (o : Section34CompactOuterVertexIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (o : CompactOuterVertexIndex K K) :
     compactDualCutCell M K hKM (.outerFace o) ⊆ compactDualVertexBall M K o.1 := by
   have hclosed := isClosed_compactDualVertexBall M K o.1
   exact closure_minimal (sdiff_subset.trans hclosed.frontier_subset) hclosed
 
 theorem compactDualOuterArc_subset_splitDisk
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (q : Section34CompactOuterEdgeIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (q : CompactOuterEdgeIndex K K) :
     compactDualCutCell M K hKM (.outerArc q) ⊆ compactDualSplitDisk M K hKM q.1 := by
   exact closure_minimal (sdiff_subset.trans
     (space_mono_of_faces_subset (boundaryComplex_faces_subset 2 _)))
@@ -30,7 +30,7 @@ theorem compactDualOuterArc_subset_splitDisk
 theorem compactDualSplitDisk_inter_vertex_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w : Section34CompactVertexIndex K K) (e : Section34CompactEdgeIndex K K) :
+    (w : CompactVertexIndex K K) (e : CompactEdgeIndex K K) :
     compactDualVertexBall M K w ∩ compactDualSplitDisk M K hKM e ⊆
       compactDualCutBoundary M K hKM (.vertexBall w) := by
   classical
@@ -65,7 +65,7 @@ theorem compactDualSplitDisk_inter_vertex_subset_boundary
 theorem compactDualVertexBall_inter_cell_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w : Section34CompactVertexIndex K K) (l : Section34CompactLabelOf K K)
+    (w : CompactVertexIndex K K) (l : CompactLabelOf K K)
     (hne : .vertexBall w ≠ l) :
     compactDualVertexBall M K w ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.vertexBall w) := by
@@ -73,7 +73,7 @@ theorem compactDualVertexBall_inter_cell_subset_boundary
   cases l with
   | vertexBall v =>
     exact compactDualVertexBall_inter_subset_boundary M K hKM hM w v
-      (fun h => hne (congrArg Section34BoundedLabel.vertexBall h))
+      (fun h => hne (congrArg BoundedLabel.vertexBall h))
   | tetraBall t => exact compactDualVertexBall_inter_residual_subset_boundary M K hKM hM w t.1
   | splitDisk e => exact compactDualSplitDisk_inter_vertex_subset_boundary M K hKM hM w e
   | faceDisk s => exact compactDualVertexBall_inter_residual_subset_boundary M K hKM hM w s.1
@@ -108,8 +108,8 @@ theorem compactDualVertexBall_inter_cell_subset_boundary
 
 theorem compactDualTetraBall_inter_faceDisk_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4)
-    (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4)
+    (s : CompactSimplexIndex K 3) :
     compactDualResidualCell M K t.1 ∩ compactDualResidualCell M K s.1 ⊆
       compactDualCutBoundary M K hKM (.tetraBall t) := by
   classical
@@ -132,7 +132,7 @@ theorem compactDualTetraBall_inter_faceDisk_subset_boundary
 theorem compactDualTetraBall_inter_cell_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (t : Section34CompactSimplexIndex K 4) (l : Section34CompactLabelOf K K)
+    (t : CompactSimplexIndex K 4) (l : CompactLabelOf K K)
     (hne : .tetraBall t ≠ l) :
     compactDualResidualCell M K t.1 ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.tetraBall t) := by
@@ -142,7 +142,7 @@ theorem compactDualTetraBall_inter_cell_subset_boundary
     exact (inter_subset_inter_right _ (compactDualVertexBall_subset_neighborhood M K w)).trans hN
   | tetraBall u =>
     exact compactDualResidualCell_inter_subset_boundary M K hKM t u
-      (fun h => hne (congrArg Section34BoundedLabel.tetraBall h))
+      (fun h => hne (congrArg BoundedLabel.tetraBall h))
   | splitDisk e =>
     exact (inter_subset_inter_right _
       (compactDualSplitDisk_subset_neighborhood M K hKM e)).trans hN
@@ -172,7 +172,7 @@ theorem compactDualTetraBall_inter_cell_subset_boundary
 theorem compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (l m : Section34CompactLabelOf K K) (hl : section34BoundedDim l = 3) (hlm : l ≠ m) :
+    (l m : CompactLabelOf K K) (hl : section34BoundedDim l = 3) (hlm : l ≠ m) :
     compactDualCutCell M K hKM l ∩ compactDualCutCell M K hKM m ⊆
       compactDualCutBoundary M K hKM l := by
   rcases section34BoundedDim_eq_three hl with ⟨w, rfl⟩ | ⟨t, rfl⟩

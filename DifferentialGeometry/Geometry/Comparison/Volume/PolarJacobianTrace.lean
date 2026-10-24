@@ -1,14 +1,24 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
+import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold Matrix
-open scoped Topology Manifold ContDiff BigOperators
+open scoped Topology Manifold ContDiff BigOperators Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+private theorem iteratedDeriv_two_eq_of_hasDerivAt
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {G B : ℝ → V} {C : V} {x : ℝ}
+    (hG : ∀ t, HasDerivAt G (B t) t) (hB : HasDerivAt B C x) :
+    iteratedDeriv 2 G x = C := by
+  have hderiv : deriv G = B := funext fun t ↦ (hG t).deriv
+  rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one, hderiv]
+  exact hB.deriv
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
@@ -27,67 +37,38 @@ theorem iteratedDeriv_two_sqrt_det_of_first_zero
     iteratedDeriv 2 (fun t ↦ Real.sqrt (G t).det) 0 =
       (1 / 2 : ℝ) * Matrix.trace C := by
   classical
-  have hdet (t : ℝ) : HasDerivAt (fun s ↦ (G s).det)
-      (Matrix.trace ((G t).adjugate * B t)) t :=
-    DifferentialGeometry.Integral.Measure.hasDerivAt_det_eq_trace_adjugate_mul
-      G (B t) t (hGB t)
-  have hdet_deriv : deriv (fun t ↦ (G t).det) =
-      fun t ↦ Matrix.trace ((G t).adjugate * B t) := by
-    funext t
-    exact (hdet t).deriv
-  have hadj : ∀ i j, DifferentiableAt ℝ (fun t ↦ (G t).adjugate i j) 0 := by
-    intro i j
-    exact (DifferentialGeometry.Analysis.contDiff_adjugate_of_entries G hG i j).differentiable
-      (by simp) 0
-  have htrace : HasDerivAt
-      (fun t ↦ Matrix.trace ((G t).adjugate * B t))
-      (Matrix.trace C) 0 := by
-    simp only [Matrix.trace, Matrix.mul_apply, Matrix.diag_apply]
-    have houter : ∀ i ∈ (Finset.univ : Finset (Fin n)), HasDerivAt
-        (fun t ↦ ∑ j, (G t).adjugate i j * B t j i) (C i i) 0 := by
-      intro i _
-      have hinner : ∀ j ∈ (Finset.univ : Finset (Fin n)), HasDerivAt
-          (fun t ↦ (G t).adjugate i j * B t j i)
-          ((1 : Matrix (Fin n) (Fin n) ℝ) i j * C j i) 0 := by
-        intro j _
-        have hmul := (hadj i j).hasDerivAt.mul (hBC j i)
-        change HasDerivAt (fun t ↦ (G t).adjugate i j * B t j i) _ 0 at hmul
-        rw [hG0, hB0] at hmul
-        simpa only [Matrix.adjugate_one, Matrix.zero_apply, mul_zero,
-          zero_add] using hmul
-      have hsum := HasDerivAt.fun_sum hinner
-      simpa [Matrix.one_apply] using hsum
-    exact HasDerivAt.fun_sum houter
-  have hdet_two : iteratedDeriv 2 (fun t ↦ (G t).det) 0 =
-      Matrix.trace C := by
-    rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one,
-      hdet_deriv]
-    exact htrace.deriv
-  have hdet_one : deriv (fun t ↦ (G t).det) 0 = 0 := by
-    rw [hdet_deriv]
-    change Matrix.trace ((G 0).adjugate * B 0) = 0
-    rw [hG0, hB0]
-    simp
-  have hdet_zero : (G 0).det = 1 := by rw [hG0, Matrix.det_one]
-  have hdet_cont : ContDiff ℝ ∞ (fun t ↦ (G t).det) :=
-    DifferentialGeometry.Analysis.contDiff_det_of_entries G hG
-  have hsqrt : ContDiffAt ℝ 2 Real.sqrt ((G 0).det) := by
-    rw [hdet_zero]
-    exact Real.contDiffAt_sqrt one_ne_zero
-  have hdet_cont_two : ContDiffAt ℝ 2 (fun t ↦ (G t).det) 0 :=
-    hdet_cont.contDiffAt.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-  have hcomp := iteratedDeriv_comp_two (g := Real.sqrt)
-    (f := fun t ↦ (G t).det) (x := (0 : ℝ)) hsqrt hdet_cont_two
-  change iteratedDeriv 2 (Real.sqrt ∘ fun t ↦ (G t).det) 0 = _ at hcomp
-  rw [hdet_zero, hdet_one, zero_pow (by norm_num : (2 : ℕ) ≠ 0),
-    mul_zero, zero_add, hdet_two] at hcomp
-  have hsqrt_deriv : deriv Real.sqrt 1 = (1 / 2 : ℝ) := by
-    simpa using (Real.hasDerivAt_sqrt one_ne_zero).deriv
-  rw [hsqrt_deriv] at hcomp
-  have hfun : (fun t ↦ Real.sqrt (G t).det) =
-      Real.sqrt ∘ fun t ↦ (G t).det := rfl
-  rw [hfun]
-  exact hcomp
+  have hGBmat : ∀ t, HasDerivAt G (B t) t := by
+    intro t
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hGB t i j
+  have hBCmat : HasDerivAt B C 0 := by
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hBC i j
+  have hG2 : ContDiffAt ℝ 2 G 0 := by
+    have hpi : ContDiffAt ℝ 2
+        (fun t : ℝ => fun i : Fin n => fun j : Fin n => G t i j) 0 := by
+      rw [contDiffAt_pi]
+      intro i
+      rw [contDiffAt_pi]
+      intro j
+      exact (hG i j).contDiffAt.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)
+    exact hpi
+  have hzero : deriv G 0 = 0 :=
+    (hGBmat 0).deriv.trans (by rw [hB0])
+  have hpos : 0 < (G 0).det := by
+    rw [hG0, Matrix.det_one]
+    norm_num
+  have hCeq : iteratedDeriv 2 G 0 = C :=
+    iteratedDeriv_two_eq_of_hasDerivAt hGBmat hBCmat
+  have hmain :=
+    Matrix.iteratedDeriv_two_sqrt_det_of_deriv_eq_zero hG2 hzero hpos
+  simpa [hG0, hCeq] using hmain
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -274,18 +255,50 @@ theorem normalExpJacobian_radial_two_of_intrinsicMetricJet_trace
   apply Finset.sum_congr rfl
   intro i _
   let ei : E := (stdOrthonormalBasis ℝ E) i
+  let F : E → ℝ := fun z ↦ intrinsicFrameMetric (I := I) g hEnorm p z ei ei
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hline := DifferentialGeometry.iteratedDeriv_line
-    hmetric.contDiffAt 2 (x := (0 : E)) (v := a)
-  have happ := congrArg (fun Q : E →L[ℝ] E →L[ℝ] ℝ ↦ Q ei ei) hline
-  have hcurve : ContDiff ℝ ∞
-      (fun t : ℝ ↦ intrinsicFrameMetric (I := I) g hEnorm p ((0 : E) + t • a)) :=
-    hmetric.comp
-      ((contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ ↦ (0 : E))).add
-        (contDiff_id.smul (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ ↦ a))))
-  have happly := DifferentialGeometry.iteratedDeriv_apply₂
-    (x := (0 : ℝ)) hcurve.contDiffAt 2 ei ei
+  have hF : ContDiff ℝ ∞ F :=
+    (hmetric.clm_apply
+      (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))).clm_apply
+      (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))
+  have hambient :
+      iteratedFDeriv ℝ 2 F 0 (fun _ ↦ a) =
+        iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+          (fun _ ↦ a) ei ei := by
+    dsimp only [F]
+    rw [iteratedFDeriv_clm_apply_const_apply
+        (hmetric.clm_apply
+          (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))) (by norm_cast),
+      iteratedFDeriv_clm_apply_const_apply hmetric (by norm_cast)]
+  have hline :=
+    DifferentialGeometry.iteratedDeriv_line_eq_iteratedFDeriv
+      (F := F) (U := Set.univ) (n := 2) isOpen_univ
+      (hF.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)).contDiffOn
+      (u := a) (t := 0) (by simp)
   have hdiag := intrinsicFrameMetric_diag_jet (I := I) g hEnorm p 0 a ei 2
-  simpa only [zero_add, ei] using happly.trans (happ.trans hdiag)
-
+  simp only [map_zero] at hdiag
+  change iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      (fun _ ↦ a) ei ei =
+    intrinsicMetricJet (I := I) g hEnorm p 0
+      (tangentSpaceModelContinuousLinearEquiv (I := I) p
+        (normalFrame (I := I) g p a))
+      (tangentSpaceModelContinuousLinearEquiv (I := I) p
+        (normalFrame (I := I) g p ei)) 2 0 at hdiag
+  calc
+    iteratedDeriv 2 (fun t : ℝ ↦
+        intrinsicFrameMetric (I := I) g hEnorm p (t • a)
+          ((stdOrthonormalBasis ℝ E) i) ((stdOrthonormalBasis ℝ E) i)) 0 =
+        iteratedDeriv 2 (fun s : ℝ ↦ F (s • a)) 0 := rfl
+    _ = iteratedFDeriv ℝ 2 F 0 (fun _ ↦ a) := by
+      simpa only [zero_smul] using hline
+    _ = iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+        (fun _ ↦ a) ei ei := hambient
+    _ = intrinsicMetricJet (I := I) g hEnorm p
+        (tangentSpaceModelContinuousLinearEquiv (I := I) p
+          (normalFrame (I := I) g p 0))
+        (tangentSpaceModelContinuousLinearEquiv (I := I) p
+          (normalFrame (I := I) g p a))
+        (tangentSpaceModelContinuousLinearEquiv (I := I) p
+          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))) 2 0 := by
+      simpa only [ei, map_zero] using hdiag
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

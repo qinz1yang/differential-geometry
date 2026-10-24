@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.MetricLocalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMinimizerLocalization
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

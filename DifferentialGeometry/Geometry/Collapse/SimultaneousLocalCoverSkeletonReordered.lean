@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignmentReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

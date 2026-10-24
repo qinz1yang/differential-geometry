@@ -43,7 +43,7 @@ private def poSmulDiffeomorph_HG03 (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡
   contMDiff_toFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c
   contMDiff_invFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c⁻¹
 
-theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
+theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
     (a δ : PO 3 1) (hδ : δ ∈ Γ) (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
@@ -100,7 +100,7 @@ theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
     rw [hqTfun] at hc
     exact hc.mfderiv
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (OrientationAssembly.reindexManifoldOrientation (𝓡 3)
+    (Topology.ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
       (finCongr H.orientation.dimension_eq.symm) H.orientation)
   let oq := pullbackSmoothOrientation 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q hqs hbij so
   have hconst : ∀ v, oq.val v = oq.val 0 :=

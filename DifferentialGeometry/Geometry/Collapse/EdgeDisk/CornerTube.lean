@@ -59,7 +59,7 @@ theorem exists_rankTwo_descended_chart74 (hEB : Module.finrank ℝ EB = 2) {f : 
     exact (hEq hc.1).symm
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B] in
-theorem exists_open_tube_subset_EFC {f : Y → B} (hf : IsClosedMap f) {N : Set Y} (hN : IsOpen N)
+theorem exists_open_tube_subset {f : Y → B} (hf : IsClosedMap f) {N : Set Y} (hN : IsOpen N)
     {c₀ : B} (hfib : f ⁻¹' {c₀} ⊆ N) {V : Set B} (hV : IsOpen V) (hc₀ : c₀ ∈ V) :
     ∃ U : Set B, IsOpen U ∧ c₀ ∈ U ∧ U ⊆ V ∧ f ⁻¹' U ⊆ N := by
   refine ⟨V ∩ (f '' Nᶜ)ᶜ, hV.inter (hf _ hN.isClosed_compl).isOpen_compl, ⟨hc₀, ?_⟩,
@@ -95,7 +95,7 @@ theorem exists_whole_corner_tube74 (hEB : Module.finrank ℝ EB = 2) {f : Y → 
     exists_rankTwo_descended_chart74 hEB hf hx₀V hTb hhb hev hrank
   rw [hx₀] at hΦ₀x
   obtain ⟨U, hU, hc₀U, hUΦ, hUN⟩ :=
-    exists_open_tube_subset_EFC hfcl hN hfib Φ₀.open_source hΦ₀x
+    exists_open_tube_subset hfcl hN hfib Φ₀.open_source hΦ₀x
   let Φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ₀ U hU
   have hsrc : Φ.source = Φ₀.source ∩ U := rfl
   have happ : ∀ c, Φ c = Φ₀ c := fun _ => rfl

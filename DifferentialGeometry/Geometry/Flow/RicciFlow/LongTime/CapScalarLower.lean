@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
+import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem scalar_ge_of_lapR_S53 {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem scalar_ge_of_lapR {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] (c B T : ℝ) (hT : 0 ≤ T)
     (S : SolutionOn (I := ThreeModel) (M := N) (RealTimeInterval.closed 0 T hT))
     (hS : IsSolutionOn (I := ThreeModel) S) (y : N)
@@ -67,7 +69,7 @@ theorem scalar_ge_of_lapR_S53 {N : Type} [TopologicalSpace N] [ChartedSpace Thre
   simp only [g] at h
   linarith
 
-theorem scalar_eq_of_scaled_inner_local_S53 {M N : Type*} [TopologicalSpace M]
+theorem scalar_eq_of_scaled_inner_local {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
     (gW : SmoothRiemannianMetric ThreeModel M) (h : SmoothRiemannianMetric ThreeModel N)

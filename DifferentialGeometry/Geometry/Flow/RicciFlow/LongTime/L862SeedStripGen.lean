@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Seeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hK : 0 < K)
+theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hK : 0 < K)
     (hκ : 0 < κ) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
       ∀ (N : ObservedHistory.{u}) {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
@@ -53,7 +54,7 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
                 (σ * r') := by
   have hω : 0 < euclideanUnitBallVolume 3 := euclideanUnitBallVolume_pos 3
   have hw : 0 < (1 - ε) * euclideanUnitBallVolume 3 := mul_pos (by linarith) hω
-  obtain ⟨τ₀, α, c, c₁, hτ₀, hτ₀1, hα, hc, hcτ, hc₁, hseed⟩ := seeds_from_kl82_O42.{u} hw
+  obtain ⟨τ₀, α, c, c₁, hτ₀, hτ₀1, hα, hc, hcτ, hc₁, hseed⟩ := seeds_from_kl82.{u} hw
   obtain ⟨μ, hμdef⟩ : ∃ μ : ℝ, μ = min κ (min 1 (min (1 / α) (min (τ₁ / τ₀)
       (min (τ₂ / τ₀) (1 / K))))) := ⟨_, rfl⟩
   have hμpos : 0 < μ := by
@@ -165,7 +166,7 @@ theorem seedStrip_gen_S139 (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε
     exact le_mul_of_one_le_right hKr this
   have hvol₀ : ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * (μ * r') ^ 3) ≤
       ballVolume (N.stageMetric (N.activeStage v) v) y (μ * r') :=
-    hvol y (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ y hr') (μ * r') hρ0 hρ0r'
+    hvol y (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ y hr') (μ * r') hρ0 hρ0r'
   have hmain := hseed N v y (μ * r') (K * (r' ^ 2)⁻¹) a₀ ha₀v X₀ hPhi hpin hρ0 rfl
     (fun w haw hwv => hG' w haw hwv) (fun w haw hwv => hsec' w haw hwv) hvol₀
   have hcμ : c * μ ^ 2 * r' ^ 2 ≤ τ₁ * r' ^ 2 :=

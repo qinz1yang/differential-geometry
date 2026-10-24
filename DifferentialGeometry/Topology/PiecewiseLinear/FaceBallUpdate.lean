@@ -141,13 +141,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem Section34Exterior.mono {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {fbl fbl' : Section34SimplexIndex 𝒦 3 → Set M₂} (hext : Section34Exterior 𝒦 𝒦' h H tgtV fbl)
-    (hsub : ∀ s, fbl' s ⊆ fbl s) : Section34Exterior 𝒦 𝒦' h H tgtV fbl' := by
+theorem Exterior.mono {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {fbl fbl' : SimplexIndex 𝒦 3 → Set M₂} (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
+    (hsub : ∀ s, fbl' s ⊆ fbl s) : Exterior 𝒦 𝒦' h H tgtV fbl' := by
   have hobs : ∀ t, section34TetraObstacle tgtV fbl' t ⊆ section34TetraObstacle tgtV fbl t :=
     fun t => union_subset_union Subset.rfl (iUnion₂_mono fun s _ => hsub s)
   obtain ⟨h1, h2, h3⟩ := hext
@@ -159,24 +159,24 @@ theorem Section34Exterior.mono {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem section34FaceBallInvariants_update_of_subset
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    {s : Section34SimplexIndex 𝒦 3} {F Fb : Set M₂} (hF : IsPLCellOn 3 F Fb)
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    {s : SimplexIndex 𝒦 3} {F Fb : Set M₂} (hF : IsPLCellOn 3 F Fb)
     (hrim : h '' simplexRim 𝒦 s.1 ⊆ interior F) (hFs : F ⊆ fbl s)
     (h5 : ∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
       y ∈ c.source ∧ HasPLCrossingAt (c '' (Fb ∩ c.source))
         (c '' (frontier (⋃ w, tgtV w) ∩ c.source)) (c y))
-    (h6 : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ tgtEBd e,
+    (h6 : ∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ tgtEBd e,
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
           (c '' (Fb ∩ frontier (⋃ w, tgtV w) ∩ c.source)) (c '' (tgtEBd e ∩ c.source)) (c y))
     (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (section34FaceTorus tgtV s))
       (section34FaceTorus tgtV s))
-    (h8 : (Fb ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
+    (h8 : (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
-    Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd (Function.update fbl s F)
+    FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd (Function.update fbl s F)
       (Function.update fblBd s Fb) := by
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10⟩ := hinv
   have hsub : ∀ s', Function.update fbl s F s' ⊆ fbl s' := by
@@ -212,10 +212,10 @@ theorem section34FaceBallInvariants_update_of_subset
     · simpa only [section34TraceComponents, Function.update_of_ne hs] using hc9 s'
 
 omit [FiniteDimensional ℝ Ea] in
-theorem finite_setOf_vertexBallImage_inter_nonempty (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) {t : Finset Ea}
+theorem finite_setOf_vertexBallImage_inter_nonempty (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) {t : Finset Ea}
     (ht : t ∈ 𝒦.complex.faces) :
-    {w : Section34VertexIndex 𝒦 𝒦' |
+    {w : VertexIndex 𝒦 𝒦' |
       (section34VertexBallImage src f₁ w ∩ H t).Nonempty}.Finite := by
   obtain ⟨-, hHU, hlf, -, hcell, -⟩ := hctrl
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hcrf, -, hcrfin, hcrH⟩ := hgraph

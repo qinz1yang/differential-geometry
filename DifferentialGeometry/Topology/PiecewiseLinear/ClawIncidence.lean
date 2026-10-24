@@ -17,17 +17,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-def section34ClawBall (V : Section34VertexIndex 𝒦 𝒦' → Set M₂)
+def section34ClawBall (V : VertexIndex 𝒦 𝒦' → Set M₂)
     (x y x' y' : Ea) : Set M₂ :=
-  ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : ∃ p, w.1 = {p} ∧ (p ∈ segment ℝ x y ∨
+  ⋃ (w : VertexIndex 𝒦 𝒦') (_ : ∃ p, w.1 = {p} ∧ (p ∈ segment ℝ x y ∨
     (p ∈ segment ℝ x x' ∧ p ≠ x') ∨ (p ∈ segment ℝ y y' ∧ p ≠ y'))), V w
 
-theorem Section34CutFrame.splitDiskImage_subset_frontier
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.splitDiskImage_subset_frontier
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {e : Section34EdgeIndex 𝒦 𝒦'} {w : Section34VertexIndex 𝒦 𝒦'}
+    {e : EdgeIndex 𝒦 𝒦'} {w : VertexIndex 𝒦 𝒦'}
     (hwe : w.1 ⊆ e.1) :
     section34SplitDiskImage src f₁ e ⊆
       frontier (section34VertexBallImage src f₁ w) := by
@@ -35,7 +35,7 @@ theorem Section34CutFrame.splitDiskImage_subset_frontier
   have hG := hf₁.mono_of_isPLCellOn (hcell (.vertexBall w))
     (subset_iUnion (fun v => src (.vertexBall v)) w)
   have hsub : src (.splitDisk e) ⊆ src (.vertexBall w) :=
-    hcut.src_subset_of_cutStep (show Section34CutStep (.splitDisk e) (.vertexBall w) from hwe)
+    hcut.src_subset_of_cutStep (show CutStep (.splitDisk e) (.vertexBall w) from hwe)
   have hbdv : src (.splitDisk e) ⊆ srcBd (.vertexBall w) := by
     intro x hx
     rw [hbd (.vertexBall w)]
@@ -44,10 +44,10 @@ theorem Section34CutFrame.splitDiskImage_subset_frontier
   rw [← ((hcell (.vertexBall w)).image_boundary_interior hG).1]
   exact image_mono hbdv
 
-theorem Section34CutFrame.vertexBallImage_inter_eq_splitDiskImage
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.vertexBallImage_inter_eq_splitDiskImage
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {e : Section34EdgeIndex 𝒦 𝒦'} {w w' : Section34VertexIndex 𝒦 𝒦'}
+    {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'}
     (hww : w ≠ w') (hw : w.1 ⊆ e.1) (hw' : w'.1 ⊆ e.1) :
     section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ w' =
       section34SplitDiskImage src f₁ e := by
@@ -60,11 +60,11 @@ theorem Section34CutFrame.vertexBallImage_inter_eq_splitDiskImage
     exact hE.symm
   · exact absurd rfl hww
 
-theorem Section34CutFrame.disjoint_vertexBallImage_of_forall_not_subset
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.disjoint_vertexBallImage_of_forall_not_subset
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {w w' : Section34VertexIndex 𝒦 𝒦'} (hww : w ≠ w')
-    (hnot : ∀ e : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w'.1 ⊆ e.1 → False) :
+    {w w' : VertexIndex 𝒦 𝒦'} (hww : w ≠ w')
+    (hnot : ∀ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w'.1 ⊆ e.1 → False) :
     Disjoint (section34VertexBallImage src f₁ w)
       (section34VertexBallImage src f₁ w') := by
   refine Set.disjoint_left.mpr fun x hx hx' => ?_
@@ -73,14 +73,14 @@ theorem Section34CutFrame.disjoint_vertexBallImage_of_forall_not_subset
     (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hx')
 
 open Classical in
-theorem Section34CutFrame.path_attach_meet
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.path_attach_meet
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {n k : ℕ} (hk : k ≤ n) {w : ℕ → Section34VertexIndex 𝒦 𝒦'}
-    {e : ℕ → Section34EdgeIndex 𝒦 𝒦'}
+    {n k : ℕ} (hk : k ≤ n) {w : ℕ → VertexIndex 𝒦 𝒦'}
+    {e : ℕ → EdgeIndex 𝒦 𝒦'}
     (he : ∀ i < n, (e i).1 = (w i).1 ∪ (w (i + 1)).1)
     (hinj : ∀ i ≤ n, ∀ j ≤ n, w i = w j → i = j)
-    (hfar : ∀ i ≤ n, ∀ j ≤ n, i + 1 < j → ∀ e' : Section34EdgeIndex 𝒦 𝒦',
+    (hfar : ∀ i ≤ n, ∀ j ≤ n, i + 1 < j → ∀ e' : EdgeIndex 𝒦 𝒦',
       (w i).1 ⊆ e'.1 → (w j).1 ⊆ e'.1 → False)
     {B : Set M₂} (hB : ∀ z ∈ B ∩ section34VertexBallImage src f₁ (w 1),
       z ∈ section34VertexBallImage src f₁ (w 0))
@@ -130,10 +130,10 @@ theorem Section34CutFrame.path_attach_meet
       rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero hj0)]
       exact hz
 
-theorem Section34CutFrame.disjoint_interior_vertexBallImage
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.disjoint_interior_vertexBallImage
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {w u : Section34VertexIndex 𝒦 𝒦'} (hwu : w ≠ u) :
+    {w u : VertexIndex 𝒦 𝒦'} (hwu : w ≠ u) :
     Disjoint (interior (section34VertexBallImage src f₁ w))
       (section34VertexBallImage src f₁ u) := by
   refine Set.disjoint_left.mpr fun z hz hzu => ?_

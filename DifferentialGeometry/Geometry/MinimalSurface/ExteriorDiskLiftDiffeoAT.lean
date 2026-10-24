@@ -31,6 +31,7 @@ import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
 import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Homeomorph.Ball
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
+import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +41,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-theorem surjective_of_periodic_lift_AT {g : ℝ → ℝ} (hc : Continuous g)
+theorem surjective_of_periodic_lift {g : ℝ → ℝ} (hc : Continuous g)
     (hp : ∀ x, g (x + 1) = g x + 1) : Function.Surjective g := by
   have hper : Function.Periodic (fun x => g x - x) 1 := fun x => by
     simp only [hp]
@@ -63,10 +64,7 @@ theorem surjective_of_periodic_lift_AT {g : ℝ → ℝ} (hc : Continuous g)
       linarith⟩
   exact mem_range_of_exists_le_of_exists_ge hc h1 h2
 
-theorem norm_diskBoundary_AT (θ : loopCircle) : ‖(diskBoundary θ : ℂ)‖ = 1 :=
-  Circle.norm_coe (AddCircle.toCircle θ)
-
-theorem exists_diskBoundary_eq_of_norm_eq_one_AT {z : ℂ} (hz : ‖z‖ = 1) :
+theorem exists_diskBoundary_eq_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) :
     ∃ s : ℝ, (diskBoundary (s : loopCircle) : ℂ) = z := by
   let c : Circle := ⟨z, mem_sphere_zero_iff_norm.mpr hz⟩
   obtain ⟨θ, hθ⟩ := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).surjective c
@@ -77,7 +75,7 @@ theorem exists_diskBoundary_eq_of_norm_eq_one_AT {z : ℂ} (hz : ‖z‖ = 1) :
 
 open DifferentialGeometry.Topology.PeriodicCurve
   (exists_compactly_supported_ambient_isotopy_of_increasing_lift) in
-theorem exists_disk_diffeomorph_of_increasing_lift_AT {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
+theorem exists_disk_diffeomorph_of_increasing_lift {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hp : ∀ x, g (x + 1) = g x + 1) (hder : ∀ x, 0 < deriv g x) :
     ∃ D : ℂ ≃ₘ[ℝ] ℂ,
       (∀ t : ℝ, D (diskBoundary (t : loopCircle) : ℂ) = (diskBoundary (g t : loopCircle) : ℂ)) ∧
@@ -109,22 +107,22 @@ theorem exists_disk_diffeomorph_of_increasing_lift_AT {g : ℝ → ℝ} (hg : Co
     rw [← hA', ← hA']
     exact htrack1 t
   refine ⟨Φ 1, hbd, ?_⟩
-  have hsurj := surjective_of_periodic_lift_AT hg.continuous hp
+  have hsurj := surjective_of_periodic_lift hg.continuous hp
   apply (Φ 1).toHomeomorph.image_closedBall_of_image_sphere_eq_of_map_center
     zero_lt_one zero_lt_one ?_ hΦzero
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
-    obtain ⟨s, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one_AT (mem_sphere_zero_iff_norm.mp hx)
+    obtain ⟨s, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one (mem_sphere_zero_iff_norm.mp hx)
     change (Φ 1) _ ∈ Metric.sphere (0 : ℂ) 1
     rw [hbd s, mem_sphere_zero_iff_norm]
-    exact norm_diskBoundary_AT _
+    exact diskBoundary_norm_coe _
   · intro hz
-    obtain ⟨y, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one_AT (mem_sphere_zero_iff_norm.mp hz)
+    obtain ⟨y, rfl⟩ := exists_diskBoundary_eq_of_norm_eq_one (mem_sphere_zero_iff_norm.mp hz)
     obtain ⟨s, rfl⟩ := hsurj y
-    exact ⟨_, mem_sphere_zero_iff_norm.mpr (norm_diskBoundary_AT _), hbd s⟩
+    exact ⟨_, mem_sphere_zero_iff_norm.mpr (diskBoundary_norm_coe _), hbd s⟩
 
-theorem conj_diskBoundary_AT (s : ℝ) :
+theorem conj_diskBoundary (s : ℝ) :
     starRingEnd ℂ (diskBoundary (s : loopCircle) : ℂ) =
       (diskBoundary ((-s : ℝ) : loopCircle) : ℂ) := by
   rw [diskBoundary_coe, diskBoundary_coe, ← Complex.exp_conj]
@@ -133,7 +131,7 @@ theorem conj_diskBoundary_AT (s : ℝ) :
   push_cast
   ring
 
-theorem exists_disk_diffeomorph_of_lift_AT {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
+theorem exists_disk_diffeomorph_of_lift {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hder : ∀ t, deriv ψ t ≠ 0)
     (hsign : (Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨
       (Antitone ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1)) :
@@ -141,10 +139,10 @@ theorem exists_disk_diffeomorph_of_lift_AT {ψ : ℝ → ℝ} (hψ : ContDiff �
       (∀ t : ℝ, Φ (diskBoundary (t : loopCircle) : ℂ) = (diskBoundary (ψ t : loopCircle) : ℂ)) ∧
       Φ '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1 := by
   rcases hsign with ⟨hm, hp⟩ | ⟨hm, hp⟩
-  · exact exists_disk_diffeomorph_of_increasing_lift_AT hψ hp
+  · exact exists_disk_diffeomorph_of_increasing_lift hψ hp
       (fun t => lt_of_le_of_ne hm.deriv_nonneg (Ne.symm (hder t)))
   · have hm' : Monotone fun t => -ψ t := hm.neg
-    obtain ⟨D, hD, hDB⟩ := exists_disk_diffeomorph_of_increasing_lift_AT (g := fun t => -ψ t)
+    obtain ⟨D, hD, hDB⟩ := exists_disk_diffeomorph_of_increasing_lift (g := fun t => -ψ t)
       hψ.neg (fun t => by simp only [hp]; ring)
       (fun t => by
         have h1 : deriv (fun t => -ψ t) t = -deriv ψ t := deriv.fun_neg
@@ -154,7 +152,7 @@ theorem exists_disk_diffeomorph_of_lift_AT {ψ : ℝ → ℝ} (hψ : ContDiff �
         exact lt_of_le_of_ne (by linarith) (by have := hder t; intro h; apply this; linarith))
     refine ⟨D.trans Complex.conjCLE.toDiffeomorph, fun t => ?_, ?_⟩
     · change starRingEnd ℂ (D (diskBoundary (t : loopCircle) : ℂ)) = _
-      rw [hD, conj_diskBoundary_AT, neg_neg]
+      rw [hD, conj_diskBoundary, neg_neg]
     · rw [Diffeomorph.coe_trans, Set.image_comp, hDB]
       ext z
       constructor

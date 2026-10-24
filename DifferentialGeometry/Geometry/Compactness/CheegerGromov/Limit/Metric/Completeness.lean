@@ -21,7 +21,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open scoped Manifold ContDiff
-open Set Topology TopologicalSpace
+open Set _root_.Topology TopologicalSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

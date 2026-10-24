@@ -53,7 +53,7 @@ local instance instMetricCZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -72,7 +72,7 @@ theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
               A₀ (circleRaw_KA3_BAUGP P.toLocalPacketsOnB i
                 x)‖ < E₀ := by
-  obtain ⟨σ, hσ, hσ1, h1⟩ := tcp02_pair_complete_BCG1 hE hν hν1 (j := 1) le_rfl one_le_two
+  obtain ⟨σ, hσ, hσ1, h1⟩ := pair_complete hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hk1⟩ := h1 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz vs
@@ -80,9 +80,9 @@ theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
     hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   have hri := hρ i
   let P' := P.toLocalPacketsOnB
-  have hsec := tcp02_sectional_KA3_BAUGP P' hσ (by linarith only [hσ1]) hσL i
+  have hsec := sectionalBoundedBelowAt_of_buffer P' hσ (by linarith only [hσ1]) hσL i
     (P'.circle.centres_subset hi).1
-  have hno := circle_no_three_KA3_BAUGP P.circle hi hν3 hβ3
+  have hno := CircleFamilyOn.no_three P.circle hi hν3 hβ3
   have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (mul_pos (by norm_num) hri)
   obtain ⟨h1, h2, -⟩ := tcp01_zero_lc73_inputs_ZERO_BAUGP P hΛ hΔ hLΛ he hT
     (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
@@ -98,7 +98,7 @@ theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
   rw [hF x, hF i, sub_self, mul_zero, div_self hri.ne', one_smul, one_smul] at hmain
   have hz : WithLp.toLp 2 (Function.const (Fin 1) (0 : ℝ)) = (0 : E1) := rfl
   rw [hz, sub_zero] at hmain
-  rw [circleRaw_KA3_eq_BAUGP P' hi, single_zero_eq_toLp_const_ZERO]
+  rw [circleRaw_KA3_eq_BAUGP P' hi, single_zero_eq_toLp_const]
   exact hmain
 
 end DifferentialGeometry.Geometry.Collapse

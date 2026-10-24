@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledPrecision
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,13 +18,13 @@ namespace ObservedHistory
 
 universe u
 
-theorem activeStage_le_castSucc_of_lt_P6ST (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem activeStage_le_castSucc_of_lt (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {a : Icc (0 : ℝ) H.horizon} (ha : (a : ℝ) < H.time i.succ) :
     H.activeStage a ≤ i.castSucc := by
   have h1 : H.time (H.activeStage a) < H.time i.succ := (H.activeStage_time_le a).trans_lt ha
   exact Fin.le_castSucc_iff.mpr (H.time_strictMono.lt_iff_lt.mp h1)
 
-theorem footprint_of_tracedRegion_P6ST (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem footprint_of_tracedRegion (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier} {ρ τ K : ℝ}
     (h : H.isTracedRegion (H.stageTime i.succ) y ρ τ K) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage (H.stageTime i.succ))
@@ -40,7 +41,7 @@ theorem footprint_of_tracedRegion_P6ST (H : ObservedHistory.{u}) (i : Fin H.even
     have : ((H.stageTime i.succ : Icc (0 : ℝ) H.horizon) : ℝ) = H.time i.succ := rfl
     rw [ha, this]
     linarith
-  have hf : H.activeStage a ≤ i.castSucc := activeStage_le_castSucc_of_lt_P6ST H i hlt
+  have hf : H.activeStage a ≤ i.castSucc := activeStage_le_castSucc_of_lt H i hlt
   have hj : H.activeStage (H.stageTime i.succ) = i.succ := H.activeStage_stageTime i.succ
   have hl : i.succ ≤ H.activeStage (H.stageTime i.succ) := hj.symm.le
   have key : ∀ (k : Fin (H.eventCount + 1)) (hk : k = i.succ) (h1 : H.activeStage a ≤ k)
@@ -54,7 +55,7 @@ theorem footprint_of_tracedRegion_P6ST (H : ObservedHistory.{u}) (i : Fin H.even
     (A.crossing i hf hl).mem_terminalRegularRegion (H.event i), hA.2 i hf hl⟩
   exact (heq_of_eq A.endpoint_eq.symm).trans (key _ hj _ le_rfl)
 
-theorem witnessStability_P6ST :
+theorem witnessStability :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ηout : ℝ, 0 < ηout → ηout < 1 / 11 →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {εsel C1' C2' : ℝ} {Ctime' : ℝ≥0}, ηout ≤ εsel → εsel < 1 / 11 →
       C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' → ∀ εin : ℝ, 0 < εin → εin ≤ epsW →
@@ -145,7 +146,7 @@ theorem witnessStability_P6ST :
       (∀ n, ¬ (H n).HasSpatialCanonicalTimeControl εsel C1' C2' Ctime'
         ((H n).stageTime (j n)) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_rerun_decoupled_P6P.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_rerun_decoupled.{u}
   refine ⟨epsW, hepsW, fun ηout h1 h2 => ?_⟩
   obtain ⟨C, hC, hB⟩ := hB ηout h1 h2
   exact ⟨C, hC, fun hηs hss hC1 hC2 hCt εin hεin hεW H j y R hR =>

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Coordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -51,35 +51,35 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem riemannianBallOf_mono_S50 (g : SmoothRiemannianMetric I M) (p : M) {r r' : ℝ} (h : r ≤ r') :
+theorem riemannianBallOf_mono (g : SmoothRiemannianMetric I M) (p : M) {r r' : ℝ} (h : r ≤ r') :
     riemannianBallOf (I := I) g p r ⊆ riemannianBallOf (I := I) g p r' :=
   fun _ hy => lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal h)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem sb_mono_S50 (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 ≤ K2)
+theorem sb_mono (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 ≤ K2)
     (hs : SectionalBoundedBelowAt g x K2) : SectionalBoundedBelowAt g x K1 := by
   intro v w
   have hg : 0 ≤ g.inner x v v * g.inner x w w - g.inner x v w ^ 2 := by
     by_cases hlin : LinearIndependent ℝ ![v, w]
     · exact (gram_determinant_pos g x v w hlin).le
-    · exact (gram_eq_zero_of_not_li_S50 g x v w hlin).ge
+    · exact (gram_eq_zero_of_not_li g x v w hlin).ge
   nlinarith [hs v w, mul_le_mul_of_nonneg_right h hg]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem cr_lower_S50 (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R)
+theorem cr_lower (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R)
     (h : ∀ q ∈ riemannianBallOf (I := I) g p R, SectionalBoundedBelowAt g q (-(R ^ 2)⁻¹)) :
     ENNReal.ofReal R ≤ curvatureRadius g p :=
   le_iSup_of_le R (le_iSup_of_le hR (le_iSup_of_le h le_rfl))
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem cr_upper_S50 (g : SmoothRiemannianMetric I M) (p : M) {B : ℝ}
+theorem cr_upper (g : SmoothRiemannianMetric I M) (p : M) {B : ℝ}
     (h : ∀ R : ℝ, 0 < R → (∀ q ∈ riemannianBallOf (I := I) g p R,
       SectionalBoundedBelowAt g q (-(R ^ 2)⁻¹)) → R ≤ B) :
     curvatureRadius g p ≤ ENNReal.ofReal B :=
   iSup_le fun R => iSup_le fun hR => iSup_le fun hp => ENNReal.ofReal_le_ofReal (h R hR hp)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem cr_prop_of_lt_S50 (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
+theorem cr_prop_of_lt (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
     (hcr : curvatureRadius g p = ENNReal.ofReal r) {r1 : ℝ} (hr1 : 0 < r1) (h : r1 < r) :
     ∀ q ∈ riemannianBallOf (I := I) g p r1, SectionalBoundedBelowAt g q (-(r1 ^ 2)⁻¹) := by
   have hlt : ENNReal.ofReal r1 < curvatureRadius g p :=
@@ -90,32 +90,32 @@ theorem cr_prop_of_lt_S50 (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
   obtain ⟨hprop, hlt⟩ := lt_iSup_iff.mp hlt
   have h1 : r1 < R' := (ENNReal.ofReal_lt_ofReal_iff hR').1 hlt
   intro q hq
-  refine sb_mono_S50 g q ?_ (hprop q (riemannianBallOf_mono_S50 g p h1.le hq))
+  refine sb_mono g q ?_ (hprop q (riemannianBallOf_mono g p h1.le hq))
   exact neg_le_neg (inv_anti₀ (pow_pos hr1 2) (pow_le_pow_left₀ hr1.le h1.le 2))
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem cr_not_prop_S50 (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
+theorem cr_not_prop (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
     (hcr : curvatureRadius g p = ENNReal.ofReal r) {r2 : ℝ} (h : r < r2) :
     ∃ q ∈ riemannianBallOf (I := I) g p r2, ¬ SectionalBoundedBelowAt g q (-(r2 ^ 2)⁻¹) := by
   by_contra hne
   push Not at hne
-  have := cr_lower_S50 g p (hr.trans h) hne
+  have := cr_lower g p (hr.trans h) hne
   rw [hcr, ENNReal.ofReal_le_ofReal_iff hr.le] at this
   linarith
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem exists_ball_measure_S50 [MeasurableSpace M] (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
+theorem exists_ball_measure [MeasurableSpace M] (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
     (μ : Measure M) {m : ℝ≥0∞} (hm : m < μ (riemannianBallOf (I := I) g p r)) :
     ∃ l : ℝ, 0 < l ∧ l < 1 ∧ m < μ (riemannianBallOf (I := I) g p (l * r)) := by
   let s : ℕ → Set M := fun n => riemannianBallOf (I := I) g p ((1 - 1 / ((n : ℝ) + 2)) * r)
   have hmono : Monotone s := fun n n' hnn' => by
-    refine riemannianBallOf_mono_S50 g p ?_
+    refine riemannianBallOf_mono g p ?_
     have : (1 : ℝ) / ((n' : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
       one_div_le_one_div_of_le (by positivity) (by simpa using hnn')
     nlinarith
   have hU : ⋃ n, s n = riemannianBallOf (I := I) g p r := by
     apply Subset.antisymm
-    · refine iUnion_subset fun n => riemannianBallOf_mono_S50 g p ?_
+    · refine iUnion_subset fun n => riemannianBallOf_mono g p ?_
       have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
       nlinarith
     · intro y hy
@@ -142,7 +142,7 @@ theorem exists_ball_measure_S50 [MeasurableSpace M] (g : SmoothRiemannianMetric 
     linarith
 
 omit [SigmaCompactSpace M] in
-theorem exists_riemann_bound_S50 [CompactSpace M] (g : SmoothRiemannianMetric I M) (x₀ : M) :
+theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (x₀ : M) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (x : M) (u v w : TangentSpace I x),
       Real.sqrt (g.inner x (riemannOp (LeviCivita g) x u v w) (riemannOp (LeviCivita g) x u v w)) ≤
         K * Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by

@@ -76,7 +76,7 @@ theorem exists_contMDiffOn_halfDisk_of_orthogonal_coordinates
   have hεη : ε < η := by dsimp [ε]; linarith [min_le_right δ (η / 2)]
   let L := Metric.closedBall x₀ ε
   have hLΩ : L ⊆ Ω := (Metric.closedBall_subset_ball hεη).trans hηs
-  have hLδ : L ⊆ Metric.closedBall x₀ δ := Metric.closedBall_subset_closedBall hεδ
+  have hLδ : L ⊆ Metric.closedBall x₀ δ := _root_.Metric.closedBall_subset_closedBall hεδ
   obtain ⟨Q, hQ, _, hQbound, hPDE⟩ := exists_quadratic_laplacian_coordinates g Φ a
   obtain ⟨A, hA, hQA⟩ := hQbound L (isCompact_closedBall _ _) hLΩ
   obtain ⟨r, hr, hrR, hXr⟩ := exists_halfDisk_mapsTo_of_continuousWithinAt hR (hX 0 h0K)

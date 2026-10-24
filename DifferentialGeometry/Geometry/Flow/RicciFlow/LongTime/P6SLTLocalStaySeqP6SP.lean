@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hc : 0 ≤ c)
+theorem cstar_numerics {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hc : 0 ≤ c)
     (hQb : 1 ≤ Qb) (hR : 1 ≤ R)
     (hκdef : κ = min (min (r / 50) (ρ / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))))
@@ -121,7 +121,7 @@ theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 <
       _ = (Rad + 8 * c / κ) / Real.sqrt R := by ring
       _ < L / 2 / Real.sqrt R := div_lt_div_of_pos_right hL2 hsR
 
-theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hstayLocStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -272,17 +272,17 @@ theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctim
     exact (hRa n).trans this
   have hT₀' : T₀ n ≤ (v' : ℝ) := (hT₀ n).trans hav'
   rw [← hRn n] at hz
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
     (Qb := max (max (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z / R n) Cg) 1)
     (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef
     (by linarith only [hL4]) (by linarith only [hL5])
-  exact ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP hC2 hCg (K n) (j n) (hjt n) (htj n)
+  exact Topology.ObservedHistory.stay_cstar_prefix_of_firstExit hC2 hCg (K n) (j n) (hjt n) (htj n)
     (hσ n) (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n)
     (yG n) (hyG n) (L n) (hR n) (hgood n) i first hf z hz Btr v' hv.1 hv.2 hav hvs haL hRa' rfl
     rfl hcv hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀' (records n) (hOld n) (hcan n) (hacc n) (hDm n)
     (fun z'' _ A => hprotC n v' hav hvs z'' A) (hdσ n) hnum x hx
 
-theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP {eps C1' C2' : ℝ}
+theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -385,9 +385,9 @@ theorem ObservedHistory.hslabsLocStar_of_hgood_firstExit_P6SP {eps C1' C2' : ℝ
             (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 :=
-  ObservedHistory.hslabsLoc_cstar_of_hgood_P6SP hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT
+  Topology.ObservedHistory.hslabsLoc_cstar_of_hgood hCg hjt htj σ hσ y yG R hR Tn aSeed haT hsT has pT
     seedTrace L hL hgood hwin
-    (ObservedHistory.hstayLocStar_of_firstExit_P6SP hC2 hCg hjt htj σ hσ y yG hyG R hR hR1 hRn Tn
+    (Topology.ObservedHistory.hstayLocStar_of_firstExit hC2 hCg hjt htj σ hσ y yG hyG R hR hR1 hRn Tn
       aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀ hpin hRa q T₀ hT₀ records
       hOld hcan hacc hDm hprotC hdσ)
 

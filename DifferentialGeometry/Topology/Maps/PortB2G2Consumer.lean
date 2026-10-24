@@ -12,7 +12,7 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem transverse_pair_segment_B2
+theorem transverse_pair_segment
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -36,7 +36,7 @@ theorem transverse_pair_segment_B2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem morrey_area_not_lt_of_eqOn_sphere_B2
+theorem morrey_area_not_lt_of_eqOn_sphere
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -52,7 +52,7 @@ theorem morrey_area_not_lt_of_eqOn_sphere_B2
     ¬ riemannianArea g v (closedBall b r) < riemannianArea g (diskExtension u) (closedBall b r) :=
   not_lt_of_ge (hu.area_closedBall_le_of_eqOn_sphere huLip hbr hv heq)
 
-theorem isOpen_coincident_domain_B2
+theorem isOpen_coincident_domain
     {X Y Z : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     [TopologicalSpace Y] [LocallyCompactSpace Y]
     [TopologicalSpace Z] [T2Space Z]

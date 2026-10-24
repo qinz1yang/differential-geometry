@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomialBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimSpatialJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
 
 set_option autoImplicit false
 

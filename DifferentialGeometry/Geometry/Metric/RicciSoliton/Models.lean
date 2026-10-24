@@ -742,7 +742,7 @@ theorem isGaussianGradientRicciSoliton_metricRm04At_eq_zero
   change metricRm04StandardAt (I := I) g x (v 0) (v 1) (v 2) (v 3) = 0
   have hpull := metricRm04Standard_pullbackCross (I := I) (J := 𝓘(Real, E))
     (euclideanMetric (E := E)) Ψ x (v 0) (v 1) (v 2) (v 3)
-  rw [hmetric, metricRmStandard_scale] at hpull
+  rw [hmetric, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale] at hpull
   simp only [metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero] at hpull
   have hprod : sigma * metricRm04StandardAt (I := I) g x
       (v 0) (v 1) (v 2) (v 3) = 0 := hpull

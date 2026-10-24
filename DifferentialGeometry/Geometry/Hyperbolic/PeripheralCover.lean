@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_isCoveringMap_finiteVolumeModel_CPF (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ p : E3 → H.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
   let g := H.metric

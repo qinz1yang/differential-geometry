@@ -272,7 +272,7 @@ theorem spaceJet_comp_Icc
 theorem SpaceJetDiff.fderiv
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E} {q : ℕ}
     (hG : SpaceJetDiff q G J V) :
-    SpaceJetDiff q (fun t x => fderiv ℝ (G t) x) J V := by
+    SpaceJetDiff q (fun t x => _root_.fderiv ℝ (G t) x) J V := by
   intro r
   let curryFun : (E [×(r + 1)]→L[ℝ] F) → E [×r]→L[ℝ] (E →L[ℝ] F) :=
     fun A => (continuousMultilinearCurryRightEquiv' ℝ r E F) A
@@ -350,7 +350,7 @@ theorem SpaceJetDiff.jet2
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E} {q : ℕ}
     (hV : IsOpen V) (hGs : ∀ t ∈ J, ContDiffOn ℝ ∞ (G t) V)
     (hG : SpaceJetDiff q G J V) :
-    SpaceJetDiff q (fun t x => jet2 (G t) x) J V := by
+    SpaceJetDiff q (fun t x => Analysis.jet2 (G t) x) J V := by
   have hG₁s : ∀ t ∈ J,
       ContDiffOn ℝ ∞ (fun x => _root_.fderiv ℝ (G t) x) V := by
     intro t ht x hx

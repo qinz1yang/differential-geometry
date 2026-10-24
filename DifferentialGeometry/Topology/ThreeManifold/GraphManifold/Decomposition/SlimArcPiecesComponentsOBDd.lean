@@ -5,17 +5,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {H : Type*} [TopologicalSpace H] [T2Space H] {N : ℕ} {pc : Fin N → Set H}
 
-theorem isClosed_otherPieces_OBDd (hcpt : ∀ i, IsCompact (pc i)) (i : Fin N) :
+theorem isClosed_otherPieces (hcpt : ∀ i, IsCompact (pc i)) (i : Fin N) :
     IsClosed (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) :=
   (Set.toFinite _).isClosed_biUnion fun j _ => (hcpt j).isClosed
 
-theorem connectedComponentIn_arcPiece_OBDd (hcpt : ∀ i, IsCompact (pc i))
+theorem connectedComponentIn_arcPiece (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j))
     {i : Fin N} {x : H} (hx : x ∈ pc i) : connectedComponentIn (⋃ j, pc j) x = pc i := by
   have hsub : pc i ⊆ ⋃ j, pc j := subset_iUnion _ i
@@ -35,19 +35,19 @@ theorem connectedComponentIn_arcPiece_OBDd (hcpt : ∀ i, IsCompact (pc i))
   obtain ⟨z, hz, hzn⟩ := not_subset.mp hns
   have hzo : z ∈ ⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j := (hcover hz).resolve_left hzn
   obtain ⟨w, hw⟩ := (isPreconnected_closed_iff.mp hcc) (pc i)
-    (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) (hcpt i).isClosed (isClosed_otherPieces_OBDd hcpt i)
+    (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) (hcpt i).isClosed (isClosed_otherPieces hcpt i)
     hcover ⟨x, hx_cc, hx⟩ ⟨z, hz, hzo⟩
   obtain ⟨-, hwi, hwo⟩ := hw
   obtain ⟨j, hmem, hw'⟩ := mem_iUnion₂.mp hwo
   exact Set.disjoint_left.mp (hdisj (Ne.symm hmem)) hwi hw'
 
-def arcPieceComponentEquiv_OBDd (hcpt : ∀ i, IsCompact (pc i))
+def arcPieceComponentEquiv (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)
     (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j)) :
-    Fin N ≃ ActualComponent (⋃ j, pc j) :=
+    Fin N ≃ Component (⋃ j, pc j) :=
   Equiv.ofBijective
     (fun i => ⟨pc i, (hne i).some, mem_iUnion.mpr ⟨i, (hne i).some_mem⟩,
-      (connectedComponentIn_arcPiece_OBDd hcpt hpre hdisj (hne i).some_mem).symm⟩)
+      (connectedComponentIn_arcPiece hcpt hpre hdisj (hne i).some_mem).symm⟩)
     ⟨fun i i' h => by
       by_contra hne'
       have h' : pc i = pc i' := congrArg Subtype.val h
@@ -58,12 +58,12 @@ def arcPieceComponentEquiv_OBDd (hcpt : ∀ i, IsCompact (pc i))
     fun C => by
       obtain ⟨C, x, hx, rfl⟩ := C
       obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-      exact ⟨i, Subtype.ext (connectedComponentIn_arcPiece_OBDd hcpt hpre hdisj hi).symm⟩⟩
+      exact ⟨i, Subtype.ext (connectedComponentIn_arcPiece hcpt hpre hdisj hi).symm⟩⟩
 
-theorem arcPieceComponentEquiv_val_OBDd (hcpt : ∀ i, IsCompact (pc i))
+theorem arcPieceComponentEquiv_val (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)
     (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j)) (i : Fin N) :
-    (arcPieceComponentEquiv_OBDd hcpt hpre hne hdisj i).1 = pc i :=
+    (arcPieceComponentEquiv hcpt hpre hne hdisj i).1 = pc i :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

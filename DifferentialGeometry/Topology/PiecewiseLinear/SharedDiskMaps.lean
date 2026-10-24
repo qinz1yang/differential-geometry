@@ -17,13 +17,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
 
 theorem exists_section34_shared_splitDisk_maps
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e)) :
-    ∃ φ : Section34EdgeIndex 𝒦 𝒦' → M₁ → M₂,
+    ∃ φ : EdgeIndex 𝒦 𝒦' → M₁ → M₂,
       (∀ e, IsPLHomeomorphInto 3 (φ e) (src (.splitDisk e))) ∧
       (∀ e, φ e '' src (.splitDisk e) = Dd e) ∧
       ∀ e, φ e '' srcBd (.splitDisk e) = DdBd e := by

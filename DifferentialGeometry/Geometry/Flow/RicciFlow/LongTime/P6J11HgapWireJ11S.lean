@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J11HgapJ11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J11InteriorStayJ11S
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,27 +21,27 @@ universe u
 
 namespace ObservedHistory
 
-theorem freshK_prep_J11S {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
+theorem freshK_prep {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     (Ho : RetainedCoreHistory.{u}) (Tno : Icc (0 : ℝ) Ho.toHistory.horizon)
     (pTo : (Ho.toHistory.stageAt Tno).Carrier) {r : ℝ} (hr : 0 < r) {A Tf R : ℝ} (hA : 0 < A)
     (hTf : Tf ≤ (Tno : ℝ)) (h2r : 2 * r ^ 2 < (Tno : ℝ))
     (hvolo : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (Ho.toHistory.stageMetric
       (Ho.toHistory.activeStage Tno) Tno) pTo r)
     (hR1 : 1 ≤ R)
-    (hRρ : R ≤ ((q.rescale_P6N (r ^ 2) (pow_pos hr 2)).neckRadius
-      (Ho.rescaleTime_P6X (pow_pos hr 2) Tno) ^ 2)⁻¹) :
-    Tf / r ^ 2 ≤ (Ho.rescaleTime_P6X (pow_pos hr 2) Tno : ℝ) ∧
-    2 * (1 : ℝ) ^ 2 < (Ho.rescaleTime_P6X (pow_pos hr 2) Tno : ℝ) ∧
+    (hRρ : R ≤ ((q.rescale (r ^ 2) (pow_pos hr 2)).neckRadius
+      (Ho.rescaleTime (pow_pos hr 2) Tno) ^ 2)⁻¹) :
+    Tf / r ^ 2 ≤ (Ho.rescaleTime (pow_pos hr 2) Tno : ℝ) ∧
+    2 * (1 : ℝ) ^ 2 < (Ho.rescaleTime (pow_pos hr 2) Tno : ℝ) ∧
     ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume ((Ho.rescale_P6N (r ^ 2) (pow_pos hr 2)).toHistory.stageMetric
-        ((Ho.rescale_P6N (r ^ 2) (pow_pos hr 2)).toHistory.activeStage
-          (Ho.rescaleTime_P6X (pow_pos hr 2) Tno)) (Ho.rescaleTime_P6X (pow_pos hr 2) Tno))
-        (Ho.castRescale_P6X (pow_pos hr 2) Tno pTo) 1 ∧
-    ∀ w : ℝ, (Ho.rescaleTime_P6X (pow_pos hr 2) Tno : ℝ) - 1 ^ 2 / 2 ≤ w →
-      w ≤ (Ho.rescaleTime_P6X (pow_pos hr 2) Tno : ℝ) →
+      ballVolume ((Ho.rescale (r ^ 2) (pow_pos hr 2)).toHistory.stageMetric
+        ((Ho.rescale (r ^ 2) (pow_pos hr 2)).toHistory.activeStage
+          (Ho.rescaleTime (pow_pos hr 2) Tno)) (Ho.rescaleTime (pow_pos hr 2) Tno))
+        (Ho.castRescale (pow_pos hr 2) Tno pTo) 1 ∧
+    ∀ w : ℝ, (Ho.rescaleTime (pow_pos hr 2) Tno : ℝ) - 1 ^ 2 / 2 ≤ w →
+      w ≤ (Ho.rescaleTime (pow_pos hr 2) Tno : ℝ) →
       (fun w => (fun w => q.neckRadius (4 * w / 3)) (r ^ 2 * w) / Real.sqrt (r ^ 2)) w ≤ 1 := by
   have hc : 0 < r ^ 2 := pow_pos hr 2
-  have hTnv : (Ho.rescaleTime_P6X hc Tno : ℝ) = (Tno : ℝ) / r ^ 2 := rfl
+  have hTnv : (Ho.rescaleTime hc Tno : ℝ) = (Tno : ℝ) / r ^ 2 := rfl
   have hcT : r ^ 2 * ((Tno : ℝ) / r ^ 2) = Tno := mul_div_cancel₀ _ hc.ne'
   have hTno0 : (0 : ℝ) ≤ (Tno : ℝ) := Tno.2.1
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -59,7 +60,7 @@ theorem freshK_prep_J11S {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius
   · have hρT : q.neckRadius Tno ≤ Real.sqrt (r ^ 2) := by
       have hρ0 : 0 < q.neckRadius Tno := q.neckRadius_pos _ hTno0
       have hR := hRρ
-      rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X hc q, hTnv, hcT] at hR
+      rw [RetainedCoreHistory.neckRadius_rescale_inv_sq hc q, hTnv, hcT] at hR
       have hq2 : 0 < q.neckRadius Tno ^ 2 := by positivity
       have h1c : 1 ≤ r ^ 2 * (q.neckRadius Tno ^ 2)⁻¹ := hR1.trans hR
       have hsq : q.neckRadius Tno ^ 2 ≤ r ^ 2 := by
@@ -83,7 +84,7 @@ end ObservedHistory
 
 open ObservedHistory
 
-theorem hJ11_loc_of_depthExt_J11S :
+theorem hJ11_loc_of_depthExt :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -91,14 +92,14 @@ theorem hJ11_loc_of_depthExt_J11S :
       {T₀ Qt : ℕ → ℝ} {qp : CutoffParameters},
     AntitoneOn q.neckRadius (Ici 0) →
     (∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
-      KappaSeedWindowFwd_C11PK (fun w => q.neckRadius (4 * w / 3)) A κ Tf
+      KappaSeedWindowFwd (fun w => q.neckRadius (4 * w / 3)) A κ Tf
         (F.tower.history n).toHistory) →
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -131,7 +132,7 @@ theorem hJ11_loc_of_depthExt_J11S :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -144,7 +145,7 @@ theorem hJ11_loc_of_depthExt_J11S :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -158,11 +159,11 @@ theorem hJ11_loc_of_depthExt_J11S :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -192,7 +193,7 @@ theorem hJ11_loc_of_depthExt_J11S :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -218,11 +219,11 @@ theorem hJ11_loc_of_depthExt_J11S :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -252,7 +253,7 @@ theorem hJ11_loc_of_depthExt_J11S :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -288,15 +289,15 @@ theorem hJ11_loc_of_depthExt_J11S :
               (recordsK n i hi).nominalRadius h ≤ ε * q.neckRadius τ) →
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -308,7 +309,7 @@ theorem hJ11_loc_of_depthExt_J11S :
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)) := by
-  obtain ⟨ε₀, hε₀, hST⟩ := hstay_interior_tower_J11S.{u}
+  obtain ⟨ε₀, hε₀, hST⟩ := hstay_interior_tower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F q ε C1 C2 Ctime Cb Rn ζ δ₀ m₀ Ctime₀ a₀ T₀ Qt qp hanti hfresh hC2 hDm hacc hm hδlim
     hfamT hDextJ A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
@@ -318,8 +319,8 @@ theorem hJ11_loc_of_depthExt_J11S :
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
-    change (k : ℝ) + 1 ≤ c k * ((Ho k).rescaleTime_P6X (hc k) (Tno k) : ℝ)
-    rw [(Ho k).mul_rescaleTime_P6X (hc k) (Tno k)]
+    change (k : ℝ) + 1 ≤ c k * ((Ho k).rescaleTime (hc k) (Tno k) : ℝ)
+    rw [(Ho k).mul_rescaleTime (hc k) (Tno k)]
     exact hk k
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => by
     obtain ⟨j, -, hj⟩ := hev k
@@ -328,25 +329,25 @@ theorem hJ11_loc_of_depthExt_J11S :
   have hstayK := fun (T r' : ℝ) (hT : 0 < T) (hr' : 0 < r') =>
     hST hC2 hDm hacc hm hδlim hfamT T r' hT hr' ind c hc Tn pT hTc aSeed haT hclock h1 hsm
       seedTrace σ y R hsT has L hRdef hRpos hRr' hL hsel hgood hwin hwin' hRt hradii hσH
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt_J11S (haT := haT) seedTrace σ y R hsT has L
+  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
     hRpos hL
       hstayK hDext hdistσ
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup ind c hc
+  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
   have hA0 : (0 : ℝ) < A := by linarith
   have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
     have := hRr k
     have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     linarith
-  have hprep0 := fun k => freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
+  have hprep0 := fun k => freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
     (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
+    exact (freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  exact hJ11_of_fresh_fpL_J11S (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
+  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowCompactness
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

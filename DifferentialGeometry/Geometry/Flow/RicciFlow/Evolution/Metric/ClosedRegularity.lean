@@ -38,10 +38,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalJointSpatialJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
@@ -61,6 +58,22 @@ import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 set_option autoImplicit false
 noncomputable section

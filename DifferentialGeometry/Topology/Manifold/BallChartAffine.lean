@@ -81,7 +81,7 @@ theorem affine_source_subset (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr
 
 end BallChart
 
-namespace OrientationAssembly
+namespace SeamOrientation
 
 theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] (y : M) (r : ℝ) (hr : 0 < r)
@@ -99,7 +99,7 @@ theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
   rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]
   exact pow_pos hr _
 
-end OrientationAssembly
+end SeamOrientation
 
 set_option backward.isDefEq.respectTransparency false in
 theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
@@ -131,28 +131,28 @@ def affine (c : OrientedBallChart M) (s : E3) (r : ℝ) (hr : 0 < r)
     have hxc : s + r • x ∈ c.toBallChart.chart.source :=
       BallChart.affine_source_subset c.toBallChart s r hr hs hx
     have hchain :
-        (OrientationAssembly.ballChartTangentEquiv (c.toBallChart.affine s r hr hs) hx
+        (SeamOrientation.ballChartTangentEquiv (c.toBallChart.affine s r hr hs) hx
             ).toLinearEquiv
-          = (OrientationAssembly.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv.trans
+          = (SeamOrientation.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv.trans
             (LinearEquiv.smulOfNeZero ℝ
               (TangentSpace (𝓡 3) (c.toBallChart.chart (s + r • x))) r (ne_of_gt hr)) := by
       refine LinearEquiv.ext fun v => ?_
       erw [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
       exact affine_chart_mfderiv_apply c.toBallChart s r hr hxc (v := v)
-    change Orientation.map (Fin 3) (OrientationAssembly.ballChartTangentEquiv
+    change Orientation.map (Fin 3) (SeamOrientation.ballChartTangentEquiv
         (c.toBallChart.affine s r hr hs) hx).toLinearEquiv
-        (OrientationAssembly.stdOrientation x)
+        (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
       = M.orientation.orientation ((c.toBallChart.affine s r hr hs).chart x)
     rw [hchain]
-    erw [← OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+      (SeamOrientation.ballChartTangentEquiv c.toBallChart hxc).toLinearEquiv
       (LinearEquiv.smulOfNeZero ℝ
         (TangentSpace (𝓡 3) (c.toBallChart.chart (s + r • x))) r (ne_of_gt hr))
-      (OrientationAssembly.stdOrientation x)]
-    rw [show OrientationAssembly.stdOrientation x = OrientationAssembly.stdOrientation (s + r • x)
-      from OrientationAssembly.stdOrientation_eq x (s + r • x)]
+      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
+    rw [show ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x = ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (s + r • x)
+      from ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation_eq x (s + r • x)]
     erw [c.preserves_orientation (s + r • x) hxc]
-    exact OrientationAssembly.orientation_map_smulOfNeZero_tangent _ r hr _
+    exact SeamOrientation.orientation_map_smulOfNeZero_tangent _ r hr _
 
 @[simp]
 theorem affine_apply (c : OrientedBallChart M) (s : E3) (r : ℝ) (hr : 0 < r)

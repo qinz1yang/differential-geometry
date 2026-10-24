@@ -5,7 +5,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def Section34FaceAlignedBandFilling {M : Type*}
+def FaceAlignedBandFilling {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (Cc Cp As Bs T D F J₀ J₁ : Set M) : Prop :=
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
@@ -33,23 +33,23 @@ def Section34FaceAlignedBandFilling {M : Type*}
       (u ∘ g) '' (A₀ ×ˢ Icc (0 : ℝ) 1) = F ∧
       (u ∘ g) '' (A₁ ×ˢ Icc (0 : ℝ) 1) = D
 
-theorem Section34FaceAlignedBandFilling.toAlignedBandFilling {M : Type*}
+theorem FaceAlignedBandFilling.toAlignedBandFilling {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp As Bs T D F J₀ J₁ : Set M}
-    (h : Section34FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁) :
-    Section34AlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
+    (h : FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁) :
+    AlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
   obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, hR, hRP, hsolid,
     hg, hends, hside, hfront, hT, hfirst, hsecond, hcontact, hposition, ha, hinj,
     hzero, hone, -⟩ := h
   exact ⟨P, u, R, g, a, hP, hu, hcell, hRfin, hR, hRP, hsolid, hg, hends, hside,
     hfront, hT, hfirst, hsecond, hcontact, hposition, ha, hinj, hzero, hone⟩
 
-theorem Section34AlignedBandFilling.toFaceAlignedBandFilling {M : Type*}
+theorem AlignedBandFilling.toFaceAlignedBandFilling {M : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp As Bs T D F J₀ J₁ : Set M}
-    (h : Section34AlignedBandFilling Cc Cp As Bs T D F J₀ J₁)
+    (h : AlignedBandFilling Cc Cp As Bs T D F J₀ J₁)
     (hF : IsAnnulusOn F J₀ J₁) (hD : IsClosed D) (hDF : D ∩ F = J₀ ∪ J₁) :
-    Section34FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
+    FaceAlignedBandFilling Cc Cp As Bs T D F J₀ J₁ := by
   classical
   let _ : DecidableEq (ℝ × ℝ) := Classical.decEq _
   obtain ⟨P, u, R, g, a, hP, hu, hcell, hRfin, hR, hRP, hsolid,
@@ -87,31 +87,31 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_face_aligned_band_filling_of_solid
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦')
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦')
     {i j : ℕ} (hi : i < cnt e) (hj : j < cnt e) (hij : i ≠ j)
     (hiess : ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e)
     (hjess : ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e j) ∧ D ⊆ G (ends e).2 '' Bb e)
     {D F : Set M₂} (hF : IsAnnulusOn F (Pg e i) (Pg e j))
     (hD : IsClosed D) (hDF : D ∩ F = Pg e i ∪ Pg e j)
-    (hfill : Section34SolidBandFilling
+    (hfill : SolidBandFilling
       (G (ends e).1 '' Cc (ends e).1) (G (ends e).1 '' Cp (ends e).1)
       (G (ends e).1 '' CpBd (ends e).1) (G (ends e).2 '' CpBd (ends e).2) (Tp e) D F) :
-    Section34FaceAlignedBandFilling
+    FaceAlignedBandFilling
       (G (ends e).1 '' Cc (ends e).1) (G (ends e).1 '' Cp (ends e).1)
       (G (ends e).1 '' CpBd (ends e).1) (G (ends e).2 '' CpBd (ends e).2) (Tp e) D F
       (Pg e i) (Pg e j) := by

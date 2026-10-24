@@ -21,7 +21,7 @@ namespace NormalSingularCellData
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {D : SingularTwoCell M} {BdM B : Set M}
 
-theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
+theorem exists_adaptedCap_of_disjoint_innermost_cleanDisk [T2Space M]
     [HasGroupoid M (plGroupoid 3)]
     (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} (hc : ¬hD.singularSet.IsBoundaryBranch c)

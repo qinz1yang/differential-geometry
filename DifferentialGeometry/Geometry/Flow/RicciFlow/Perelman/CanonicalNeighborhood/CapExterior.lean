@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Connected.OpenPartition
 import DifferentialGeometry.Topology.Embedding.Factor
 import DifferentialGeometry.Topology.Embedding.LocalSeparation
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 set_option autoImplicit false

@@ -1,0 +1,135 @@
+import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
+import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+import DifferentialGeometry.Geometry.Neck.SpatialChart
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Geometry.Neck.SectionCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+set_option autoImplicit false
+noncomputable section
+open Set Manifold
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) := ⟨by simp⟩
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold I3 ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+
+private theorem metricRm04_cylindricalChart_eq
+    (nk : SpatialNeck g eps p) (x : nk.cylindricalChart.domain)
+    (u v w z : TangentSpace IC x) :
+    metricRm04StandardAt
+        (Diffeomorph.pullbackMetricCross
+          (scaleMetric nk.cylindricalChart.scale nk.cylindricalChart.scale_pos
+            (g.restrictOpen nk.cylindricalChart.target)) nk.cylindricalChart.chart) x u v w z =
+      metricScalarAt g p * metricRm04StandardAt g (nk.map x.val)
+        (mfderiv IC I3 nk.map x.val u) (mfderiv IC I3 nk.map x.val v)
+        (mfderiv IC I3 nk.map x.val w) (mfderiv IC I3 nk.map x.val z) := by
+  let C := nk.cylindricalChart
+  have h₁ := metricRm04Standard_pullbackCross
+    (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart x u v w z
+  have h₂ := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale C.scale C.scale_pos (g.restrictOpen C.target) (C.chart x)
+    (mfderiv IC I3 C.chart x u) (mfderiv IC I3 C.chart x v)
+    (mfderiv IC I3 C.chart x w) (mfderiv IC I3 C.chart x z)
+  have h₃ := metricRm04StandardAt_restrictOpen g C.target (C.chart x)
+    (mfderiv IC I3 C.chart x u) (mfderiv IC I3 C.chart x v)
+    (mfderiv IC I3 C.chart x w) (mfderiv IC I3 C.chart x z)
+  simp only [mfderiv_subtype_val_apply] at h₃
+  have hd (a : TangentSpace IC x) :
+      mfderiv IC I3 C.chart x a = mfderiv IC I3 nk.map x.val a :=
+    PartialDiffeomorph.mfderiv_toOpensDiffeo nk.map nk.domain x a
+  have h := h₁.trans (h₂.trans (congrArg (C.scale * ·) h₃))
+  rw [hd, hd, hd, hd] at h
+  exact h
+
+private theorem metricRm04_map_horizontal_lower_bound
+    (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)
+    (x : nk.cylindricalChart.domain) (u v : TangentSpace I2 x.val.1) :
+    metricScalarAt g p / 16 *
+      (g.inner (nk.map x.val) (mfderiv IC I3 nk.map x.val (u, 0))
+          (mfderiv IC I3 nk.map x.val (u, 0)) *
+        g.inner (nk.map x.val) (mfderiv IC I3 nk.map x.val (v, 0))
+          (mfderiv IC I3 nk.map x.val (v, 0)) -
+        (g.inner (nk.map x.val) (mfderiv IC I3 nk.map x.val (u, 0))
+          (mfderiv IC I3 nk.map x.val (v, 0))) ^ 2) ≤
+      metricRm04StandardAt g (nk.map x.val)
+        (mfderiv IC I3 nk.map x.val (u, 0)) (mfderiv IC I3 nk.map x.val (v, 0))
+        (mfderiv IC I3 nk.map x.val (v, 0)) (mfderiv IC I3 nk.map x.val (u, 0)) := by
+  change EuclideanSpace ℝ (Fin 2) at u v
+  let C := nk.cylindricalChart
+  let G := Diffeomorph.pullbackMetricCross
+    (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
+  have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m G
+      ((Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).restrictOpen C.domain)
+      ((Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).restrictOpen C.domain) x ≤ eps :=
+    nk.cylindricalChart_metricCloseOn x (Set.mem_univ x)
+  have hbound := metricRm04_restricted_roundCylinder_horizontal_lower_bound_of_small_metric_derivatives
+    C.domain G x heps hsmall u v
+  have hd (a : TangentSpace IC x) :
+      mfderiv IC I3 C.chart x a = mfderiv IC I3 nk.map x.val a :=
+    PartialDiffeomorph.mfderiv_toOpensDiffeo nk.map nk.domain x a
+  have hinner (a b : TangentSpace IC x) :
+      G.inner x a b = metricScalarAt g p * g.inner (nk.map x.val)
+        (mfderiv IC I3 nk.map x.val a) (mfderiv IC I3 nk.map x.val b) := by
+    rw [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner,
+      SmoothRiemannianMetric.restrictOpen_inner, hd, hd]
+    rfl
+  have hRm : metricRm04StandardAt G x (u, 0) (v, 0) (v, 0) (u, 0) =
+      metricScalarAt g p * metricRm04StandardAt g (nk.map x.val)
+        (mfderiv IC I3 nk.map x.val (u, 0)) (mfderiv IC I3 nk.map x.val (v, 0))
+        (mfderiv IC I3 nk.map x.val (v, 0)) (mfderiv IC I3 nk.map x.val (u, 0)) := by
+    exact metricRm04_cylindricalChart_eq nk x (u, 0) (v, 0) (v, 0) (u, 0)
+  erw [hRm, hinner, hinner, hinner] at hbound
+  apply (mul_le_mul_iff_right₀ nk.Q_pos).mp
+  convert hbound using 1
+  first | rfl | ring
+
+theorem SpatialNeck.metricRm04_section_lower_bound
+    (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)
+    {s : ℝ} (hs : s ∈ Set.Ioo (-eps⁻¹) eps⁻¹)
+    (q : Sphere 2) (u v : TangentSpace I2 q) :
+    let f : Sphere 2 → M := fun z => nk.map (z, s)
+    metricScalarAt g p / 16 *
+      (g.inner (f q) (mfderiv I2 I3 f q u) (mfderiv I2 I3 f q u) *
+        g.inner (f q) (mfderiv I2 I3 f q v) (mfderiv I2 I3 f q v) -
+        (g.inner (f q) (mfderiv I2 I3 f q u) (mfderiv I2 I3 f q v)) ^ 2) ≤
+      metricRm04StandardAt g (f q)
+        (mfderiv I2 I3 f q u) (mfderiv I2 I3 f q v)
+        (mfderiv I2 I3 f q v) (mfderiv I2 I3 f q u) := by
+  dsimp only
+  change EuclideanSpace ℝ (Fin 2) at u v
+  let x : nk.cylindricalChart.domain := ⟨(q, s), Set.mem_univ q, hs⟩
+  have hsource : (q, s) ∈ nk.map.source := nk.domain ⟨Set.mem_univ q, hs⟩
+  have hd (a : TangentSpace I2 q) :
+      mfderiv I2 I3 (fun z : Sphere 2 => nk.map (z, s)) q a =
+        mfderiv IC I3 nk.map (q, s) (a, 0) := by
+    change EuclideanSpace ℝ (Fin 2) at a
+    have hinc : ContMDiff I2 IC ∞ (fun z : Sphere 2 => (z, s)) :=
+      contMDiff_id.prodMk contMDiff_const
+    change mfderiv I2 I3 (nk.map ∘ fun z : Sphere 2 => (z, s)) q a = _
+    erw [mfderiv_comp_apply q (nk.map.mdifferentiableAt (by decide) hsource)
+      (hinc.mdifferentiableAt (by decide)), mfderiv_prod_left]
+    rfl
+  erw [hd, hd]
+  exact metricRm04_map_horizontal_lower_bound nk heps x u v
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

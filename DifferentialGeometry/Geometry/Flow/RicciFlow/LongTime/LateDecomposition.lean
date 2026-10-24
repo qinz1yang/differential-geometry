@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
 
 set_option autoImplicit false
 noncomputable section
@@ -95,7 +98,7 @@ def ExteriorAreaObstructionStatement : Prop :=
 def LateSequenceTestsFromEnhancedStatement : Prop :=
   ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (henh : LongTime.hasEnhancedAdmissibilityFull_C11F F δ)
+    (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε),
     hasLateSequenceTests F K
 

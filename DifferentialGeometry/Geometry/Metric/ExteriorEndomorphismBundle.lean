@@ -8,7 +8,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
 
 set_option autoImplicit false
 

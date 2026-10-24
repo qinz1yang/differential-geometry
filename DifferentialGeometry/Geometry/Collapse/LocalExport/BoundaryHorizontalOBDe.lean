@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -35,9 +35,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-theorem isPreconnected_disk_OBDe (P : EdgeBundle W) (c : P.Base) : IsPreconnected (P.disk c) := by
+theorem isPreconnected_disk (P : EdgeBundle W) (c : P.Base) : IsPreconnected (P.disk c) := by
   obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
-  have := closedCell_preconnectedSpace_BCF 2
+  have := closedCell_preconnectedSpace 2
   have h : IsPreconnected (range φ) := isPreconnected_range hφ.isEmbedding.continuous
   rw [hr] at h
   exact h
@@ -46,17 +46,17 @@ section Horizontal
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-theorem mem_source_one_of_edge_OBDe (x : R.edge.source) (hx2 : R.edge.height x ≤ R.edge.level) :
+theorem mem_source_one_of_edge (x : R.edge.source) (hx2 : R.edge.height x ≤ R.edge.level) :
     (x : W.Carrier) ∈ dec.bases.source 1 := by
   have hxe : (x : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ x.2
   have hh : P.edge.height ⟨x, hxe⟩ = C.toChain.heightRatio (x : W.Carrier) := P.edge_height _
@@ -70,13 +70,13 @@ theorem mem_source_one_of_edge_OBDe (x : R.edge.source) (hx2 : R.edge.height x �
   exact P.edge_range ⟨_, rfl⟩
 
 include C in
-theorem disk_subset_frontier_M₂_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem disk_subset_frontier_M₂ {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (cov : CutCoverFacts74 P.stageGeometry P.cut) (e : R.edge.EdgeEnd) :
     R.edge.disk e.1 ⊆ frontier P.cut.M₂ := by
-  obtain ⟨y, hyd, hycl⟩ := exists_disk_point_mem_closure_OBDe R
-    (C.edge_M₂_subset_edgeSet_OBDe P R) e
+  obtain ⟨y, hyd, hycl⟩ := exists_disk_point_mem_closure R
+    (C.edge_M₂_subset_edgeSet P R) e
   have hedge : R.edge.edgePiece = P.cut.edgeSet := P.cut.edgePiece_edgeBundle74 R.edgeFacts
   have hdiskM : R.edge.disk e.1 ⊆ P.cut.M₂ := by
     intro x hx
@@ -89,14 +89,14 @@ theorem disk_subset_frontier_M₂_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
     rw [closure_compl] at hycl
     exact hycl hint
   obtain ⟨zy, ⟨hzy1, hzy2⟩, rfl⟩ := hyd
-  have hy1 : (zy : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge_OBDe P R zy hzy2
-  have hM2 : P.cut.M₂ = dec.slim.M₂ := (C.cut_M₂_M₃_eq_OBD P).1
+  have hy1 : (zy : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge P R zy hzy2
+  have hM2 : P.cut.M₂ = dec.slim.M₂ := (C.cut_M₂_M₃_eq P).1
   have hH : (zy : W.Carrier) ∈ dec.slim.horizontalFace := by
     rw [hM2] at hyfr
     exact ⟨hyfr, hy1⟩
   intro x hx
   obtain ⟨z, ⟨hz1, hz2⟩, rfl⟩ := hx
-  have hx1 : (z : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge_OBDe P R z hz2
+  have hx1 : (z : W.Carrier) ∈ dec.bases.source 1 := C.mem_source_one_of_edge P R z hz2
   have hf : C.toChain.stageMap 1 (z : W.Carrier) = C.toChain.stageMap 1 (zy : W.Carrier) := by
     have hze : (z : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ z.2
     have hzye : (zy : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ zy.2
@@ -111,7 +111,7 @@ theorem disk_subset_frontier_M₂_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
   exact hHz.1
 
 include C in
-theorem exists_horizontal_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem exists_horizontal {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (cov : CutCoverFacts74 P.stageGeometry P.cut)
@@ -129,8 +129,8 @@ theorem exists_horizontal_OBDe {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       have hmem : φ (closedCellCenter 2) ∈ range φ := ⟨_, rfl⟩
       rw [hφ] at hmem
       exact ⟨_, hmem⟩
-    exact exists_face_of_preconnected_OBDe R.slimPieces (isPreconnected_disk_OBDe R.edge e.1) hne
-      (by rw [← hfr]; exact C.disk_subset_frontier_M₂_OBDe P R hrd hrd4 hrdc hprem hθ cov e) hdisj
+    exact exists_face_of_preconnected R.slimPieces (isPreconnected_disk R.edge e.1) hne
+      (by rw [← hfr]; exact C.disk_subset_frontier_M₂ P R hrd hrd4 hrdc hprem hθ cov e) hdisj
   choose horizontal hh using h
   exact ⟨horizontal, hh⟩
 

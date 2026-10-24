@@ -1,4 +1,23 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -19,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_coneError_lcp04_radial_function {ε δ' : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+theorem exists_coneError_bufferedRadialFunction {ε δ' : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hδ' : 0 < δ') :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ δ < δ' ∧
       ∀ (M : Type*) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

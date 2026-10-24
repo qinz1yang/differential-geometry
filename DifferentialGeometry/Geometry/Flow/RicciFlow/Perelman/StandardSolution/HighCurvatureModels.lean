@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.RicciRayleighOperator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set

@@ -29,11 +29,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-theorem rim_localization_EFC
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem rim_localization
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) {p : X}
     (hp : p ∈ {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.toChain.finalBase_BAS 1 ∧
+        Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
@@ -54,20 +54,20 @@ theorem rim_localization_EFC
         L.edge.smoothing p / ρ p < 5 * Δ ∧
         |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero k
           (Ĉ.toChain.E p)) / ρ k.1| < 4 * Δ := by
-  obtain ⟨-, k, hv, hu⟩ := Ĉ.edgeBase_ratio_EFC hp
+  obtain ⟨-, k, hv, hu⟩ := Ĉ.edgeBase_ratio hp
   have hV : p ∈ {x | L.edge.smoothing x / ρ x ≤ 7 / 20 * Δ} ∪ {x | 0 < Ĉ.toChain.scale x ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} :=
     Or.inr ⟨(Ĉ.toChain.scale_pos p).2, le_of_eq hT4⟩
-  obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.ratio_localization_FDC hΔ k hv hu hV
+  obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.ratio_localization hΔ k hv hu hV
   have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) (Ĉ.toChain.E p) = ρ k.1 :=
-    Ĉ.gaf05_edge_plateau_G47 k hball (by linarith)
+    Ĉ.edge_plateau k hball (by linarith)
       (by change L.edge.smoothing p / ρ p < 6 * Δ; linarith)
   have hrk := hρ k.1
   refine ⟨k, hball, by linarith, by linarith, ?_⟩
   rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
-  have h1 := abs_proj_zero_le_norm_EFC (blockVectorCLM (V := fun _ : CGPTag
+  have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : CGPTag
     L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E p))
   rw [hmk] at hu
   exact lt_of_le_of_lt h1 hu
@@ -76,13 +76,13 @@ end Gaf02ChainE
 
 namespace Gaf02ChainEJA
 
-theorem rim_mem_X₁_of_circle_ball_EFC {cadj : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem rim_mem_X₁_of_circle_ball {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     {p a : X} (ha : a ∈ P.circle.centres) (hpa : dist p a < 2 * ρ a) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-      C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets :=
-  C.circle_ball_mem_X₁_FDC hγ hγ1 ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩ (mem_ball.mpr hpa)
+      C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets :=
+  C.circle_ball_mem_X₁ hγ hγ1 ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩ (mem_ball.mpr hpa)
 
 end Gaf02ChainEJA
 

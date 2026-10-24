@@ -20,7 +20,7 @@ def ReversesBoundaryOrientation (C : CompactCarrier)
       Orientation.map (Fin 3) L.symm (C.orientation.orientation (l (t, halfZero))) =
         -Orientation.map (Fin 3) R.symm (C.orientation.orientation (r (t, halfZero)))
 
-structure SmoothAssembly {C : CompactCarrier.{u}} (G : TorusGluing C) where
+structure Smooth {C : CompactCarrier.{u}} (G : TorusGluing C) where
   [charts : ChartedSpace (EuclideanSpace ℝ (Fin 3)) G.Assembled]
   [smooth : IsManifold (𝓡 3) ∞ G.Assembled]
   orientation : ManifoldOrientation (𝓡 3) G.Assembled 3
@@ -45,28 +45,28 @@ structure SmoothAssembly {C : CompactCarrier.{u}} (G : TorusGluing C) where
   seam_negative : ∀ i t s (hs : s ≤ 0), -1 < s →
     seam i (t, s) = G.quotientMap (G.leftCollar i (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
 
-namespace SmoothAssembly
+namespace Smooth
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-def assembled (A : SmoothAssembly G) : ClosedOrientedManifold.{u} 3 where
+def assembled (A : Smooth G) : ClosedOrientedManifold.{u} 3 where
   Carrier := G.Assembled
   charts := A.charts
   smooth := A.smooth
   orientation := A.orientation
 
-def Reconstruction (A : SmoothAssembly G) (P : ConnectedClosedOrientedManifold.{u} 3) :=
+def Reconstruction (A : Smooth G) (P : ConnectedClosedOrientedManifold.{u} 3) :=
   ClosedOrientedManifold.OrientedDiffeomorph A.assembled P.toClosedOrientedManifold
 
-def torusInPrime (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+def torusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) : C(Torus, P.Carrier) :=
   (show C(G.Assembled, P.Carrier) from ⟨r.val, r.val.continuous⟩).comp (G.torusMap i)
 
-def Incompressible (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+def Incompressible (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) : Prop :=
   ∀ i : Fin G.count, ∀ x : Torus,
     Function.Injective (FundamentalGroup.map (A.torusInPrime r i) x)
 
-theorem torusInPrime_smooth (A : SmoothAssembly G)
+theorem torusInPrime_smooth (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     ContMDiff torusModel (𝓡 3) ∞ (A.torusInPrime r i) := by
   let := A.charts
@@ -80,30 +80,30 @@ theorem torusInPrime_smooth (A : SmoothAssembly G)
     simpa only [A.seam_zero] using hc
   exact r.val.contMDiff.comp ht
 
-theorem torusInPrime_isEmbedding (A : SmoothAssembly G)
+theorem torusInPrime_isEmbedding (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     _root_.Topology.IsEmbedding (A.torusInPrime r i) :=
   r.val.toHomeomorph.isEmbedding.comp (G.torusMap_isEmbedding i)
 
-def primeSeam (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+def primeSeam (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) P.Carrier ∞ :=
   by
     let := A.charts
     exact (A.seam i).trans r.val.toPartialDiffeomorph
 
-theorem primeSeam_source (A : SmoothAssembly G)
+theorem primeSeam_source (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     (A.primeSeam r i).source = signedCollarSource := by
   change (A.seam i).source ∩ (A.seam i) ⁻¹' Set.univ = _
   simpa using A.seam_source i
 
-theorem primeSeam_zero (A : SmoothAssembly G)
+theorem primeSeam_zero (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P)
     (i : Fin G.count) (t : Torus) :
     A.primeSeam r i (t, 0) = A.torusInPrime r i t := by
   change r.val (A.seam i (t, 0)) = r.val (G.torusMap i t)
   rw [A.seam_zero]
 
-end SmoothAssembly
+end Smooth
 end DifferentialGeometry.Topology.ThreeManifold

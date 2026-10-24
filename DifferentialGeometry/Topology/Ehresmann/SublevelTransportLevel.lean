@@ -15,7 +15,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
-theorem surjective_of_ne_zero_FC19 {p : M} {y : ℝ}
+theorem surjective_of_ne_zero {p : M} {y : ℝ}
     (D : TangentSpace I p →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) y) (hD : D ≠ 0) : Surjective D := by
   obtain ⟨v, hv⟩ : ∃ v, D v ≠ 0 := by
     by_contra h
@@ -68,7 +68,7 @@ theorem eventually_surjective_slice (g : M × ℝ → ℝ) (hg : ContMDiff (I.pr
     exact one_ne_zero h2
   have hne : ∀ᶠ x in 𝓝 x₀, φ x ≠ 0 := hcont.eventually_ne hφ₀
   filter_upwards [hne, hsrc] with x hx hxs
-  apply surjective_of_ne_zero_FC19
+  apply surjective_of_ne_zero
   intro h0
   apply hx
   rw [heq x hxs]

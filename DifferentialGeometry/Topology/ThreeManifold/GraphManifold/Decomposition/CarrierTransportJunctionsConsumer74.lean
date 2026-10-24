@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereRefl74 : sphereW.Carrier ≃ₘ⟮sphereW.model, sphereW.model⟯ sphereW.Carrier :=
   Diffeomorph.refl sphereW.model sphereW.Carrier ∞
@@ -46,12 +46,12 @@ theorem sphereTubesTransported74_tube
   CircleBundle.mapCarrier74_tube sphereRefl74 sphereCircleBundle _
 
 def configurationJunctionsTransported74 (b : Bool) :=
-  (X136.configurationJunctions b).mapCarrier74
-    (Diffeomorph.refl (X136.configurationW b).model (X136.configurationW b).Carrier ∞) rfl
+  (Configuration.configurationJunctions b).mapCarrier74
+    (Diffeomorph.refl (Configuration.configurationW b).model (Configuration.configurationW b).Carrier ∞) rfl
 
 def configurationTubesTransported74 (b : Bool) :
     LabelledCornerTubes (configurationJunctionsTransported74 b) :=
-  (X136.configurationTubes b).mapCarrier74
-    (Diffeomorph.refl (X136.configurationW b).model (X136.configurationW b).Carrier ∞) rfl
+  (Configuration.configurationTubes b).mapCarrier74
+    (Diffeomorph.refl (Configuration.configurationW b).model (Configuration.configurationW b).Carrier ∞) rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

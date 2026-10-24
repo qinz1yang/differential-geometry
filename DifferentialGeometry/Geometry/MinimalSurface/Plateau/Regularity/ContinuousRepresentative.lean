@@ -168,7 +168,7 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
     have hx' : ‖x‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using hx
     obtain ⟨a, C, f, ha, hC, hball, hfw, hholder⟩ := hlocal x hx'
     have hhalf : Metric.ball x (a / 2) ⊆ Metric.ball x a :=
-      Metric.ball_subset_ball (by linarith)
+      _root_.Metric.ball_subset_ball (by linarith)
     exact ⟨Metric.ball x (a / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (by positivity),
       hhalf.trans hball, continuousOn_of_norm_sub_le_rpow hC hα hholder,
       ae_restrict_of_ae_restrict_of_subset hhalf hfw⟩
@@ -188,7 +188,7 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
   intro x₀ hx₀
   obtain ⟨a, C, f, ha, hC, hball, hfw, hholder⟩ := hlocal x₀ hx₀
   have hhalf : Metric.ball x₀ (a / 2) ⊆ Metric.ball x₀ a :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hsub : Metric.ball x₀ (a / 2) ⊆ Metric.ball (0 : V) 1 := hhalf.trans hball
   have hvc' : ContinuousOn v (Metric.ball x₀ (a / 2)) := hvc.mono hsub
   have hfc : ContinuousOn f (Metric.ball x₀ (a / 2)) :=

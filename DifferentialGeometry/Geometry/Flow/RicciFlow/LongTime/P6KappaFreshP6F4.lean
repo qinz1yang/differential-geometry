@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenProducerP6HE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC11PK
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,17 +19,17 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem hkappaL_of_fresh_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_kappa_of_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {nr : ℝ → ℝ} {κ Tf : ℝ} (hAs : 0 < Aseed) (hκ : 0 < κ)
     (hsupK : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-      KappaSeedWindowFwd_C11PK (fun w => nr (c k * w) / Real.sqrt (c k)) (Aseed + 7) κ
-        (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory)
+      KappaSeedWindowFwd (fun w => nr (c k * w) / Real.sqrt (c k)) (Aseed + 7) κ
+        (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory)
     (hfpL :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -89,7 +90,7 @@ theorem hkappaL_of_fresh_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -191,13 +192,13 @@ theorem hkappaL_of_fresh_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb0.le] at hK
   exact hK
 
-theorem hfpL_of_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem controlled_ball_subset_seed_ball_of_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {nr : ℝ → ℝ} (hAs : 0 < Aseed)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -245,7 +246,7 @@ theorem hfpL_of_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -306,7 +307,7 @@ theorem hfpL_of_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -384,7 +385,7 @@ theorem hfpL_of_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Kh k).time_strictMono Fin.castSucc_lt_succ
   have hσT : (σ k : ℝ) ≤ Tn k := Subtype.coe_le_coe.mpr (hsT k)
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
-    (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
+    (Kh k).activeStage_le_castSucc (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith)
   have hsR : r ≤ Real.sqrt (R k) := by
@@ -397,7 +398,7 @@ theorem hfpL_of_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   filter_upwards [hmk p' q hq hcross h1 h2 1 one_pos, hdk p' q hq hcross h1 h2] with t hmt hdt
   intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz hav hvt
   have hact : (Kh k).activeStage τ = (i k).castSucc :=
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).activeStage_eq_castSucc_C11PB
+    ((F.tower.history (ind k)).rescale (c k) (hc k)).activeStage_eq_castSucc
       (i k) τ hτ3 hτ4
   have key : ∀ (j : Fin ((Kh k).eventCount + 1)) (_hj : (Kh k).activeStage τ = j)
       (h1' : (Kh k).activeStage (aSeed k) ≤ j) (h2' : j ≤ (Kh k).activeStage (Tn k))

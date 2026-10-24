@@ -1926,10 +1926,10 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
     intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
     have hδS : metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ :=
-      gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T hδ
+      DifferentialGeometry.Analysis.Spectral.gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T hδ
     have hδ'S : metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T')) δ' :=
-      gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T' hδ'
+      DifferentialGeometry.Analysis.Spectral.gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T' hδ'
     have hTballS : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) g₀ T)‖ ≤ R := fun j hj =>
       (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T j).trans (hTball j hj)
@@ -1960,8 +1960,8 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       Finset.sum_nonneg fun i _ => sq_nonneg _
     obtain ⟨hC0S, hL0S, hLaS⟩ :=
       hEndS (ccTensor02Symm (I := I) g₀ T) (ccTensor02Symm (I := I) g₀ T') hδ_le hδS hδ'_le hδ'S
-        (smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T)
-        (smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T') hTballS hT'ballS
+        (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T)
+        (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T') hTballS hT'ballS
     have hN_eq :
         deTurckRHSTermG0 (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T)
             (lt_of_le_of_lt hδ_le hδ₀) hδS -
@@ -2352,13 +2352,13 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
   have hδ_s : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ :=
-    gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T hδ
+    DifferentialGeometry.Analysis.Spectral.gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T hδ
   have hδ'_s : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T')) δ' :=
-    gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T' hδ'
+    DifferentialGeometry.Analysis.Spectral.gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T' hδ'
   obtain ⟨C₀, C₁, C₂, hid, h0s, h1s, h2s, h0j, h1j, h2j⟩ :=
     hsymm (ccTensor02Symm (I := I) g₀ T) (ccTensor02Symm (I := I) g₀ T') hδ_le hδ_s hδ'_le hδ'_s
-      (smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T) (smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T')
+      (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T) (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T')
       (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T j) (hTball j hj))
       (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T' j) (hT'ball j hj))
   obtain ⟨σ'₀, hσ'₀⟩ :=

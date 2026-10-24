@@ -183,13 +183,13 @@ theorem capExample_axis_mem (t : ℝ) : capExampleAxis t ∈ capThreeAxis := by
     Set.mem_ofPred_eq, Diffeomorph.symm_apply_apply]
 
 theorem capExample_fourPoint : Comparison.Toponogov.fourPointComparison 0 (univ : Set E3) :=
-  (model_lcp04_clauses_of_sectional_nonneg capExampleMetric capExampleMetricNorm
+  (model_clauses_of_sectional_nonneg capExampleMetric capExampleMetricNorm
     capExample_sectional).2.1
 
 theorem capExample_segments (x y : E3) : ∃ f : Icc (0 : ℝ) 1 → E3,
     Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t :=
-  (model_lcp04_clauses_of_sectional_nonneg capExampleMetric capExampleMetricNorm
+  (model_clauses_of_sectional_nonneg capExampleMetric capExampleMetricNorm
     capExample_sectional).2.2 x y
 
 theorem capExample_canonical_coord (x : E3) :

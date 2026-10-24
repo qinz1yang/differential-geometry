@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -35,14 +35,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_edgeDiskPlane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
+theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {p : W.Carrier} (hp : p ∈ Bs.source 1) :
     ∃ P : Submodule ℝ (TangentSpace W.model p), Module.finrank ℝ P = 2 ∧
       (∀ v ∈ P, mvfderiv W.model (C.toChain.stageMap 1) p v = 0) ∧
@@ -63,22 +63,22 @@ theorem exists_edgeDiskPlane_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hmem : φ (0, w) ∈ range φ := mem_range_self _
     rw [hr] at hmem
     exact ⟨hmem.1, by rw [mem_preimage, mem_singleton_iff, hf, hf]⟩
-  refine ⟨slicePlane_G6C (IF := 𝓡∂ 2) (I := W.model) φ 0 w₀, ?_, ?_, ?_⟩
-  · rw [finrank_slicePlane_G6C hφ]
+  refine ⟨slicePlane (IF := 𝓡∂ 2) (I := W.model) φ 0 w₀, ?_, ?_, ?_⟩
+  · rw [finrank_slicePlane hφ]
     exact finrank_euclideanSpace_fin
   · intro v hv
     have hf₂ : MDifferentiableAt W.model
-        𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+        𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
         (C.toChain.stageMap 1) (φ (0, w₀)) :=
-      (C.stageMap_contMDiff_BAUGD 1 _).mdifferentiableAt (by simp)
-    have h := mfderiv_eq_zero_of_mem_slicePlane_G6C hφd hf₂ (fun w => by rw [hf, hf]) v hv
+      (C.stageMap_contMDiff 1 _).mdifferentiableAt (by simp)
+    have h := mfderiv_eq_zero_of_mem_slicePlane hφd hf₂ (fun w => by rw [hf, hf]) v hv
     have h' : mvfderiv W.model (C.toChain.stageMap 1) (φ (0, w₀)) v =
-        mfderiv W.model 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+        mfderiv W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
           (C.toChain.stageMap 1) (φ (0, w₀)) v := rfl
     rw [h', h]
     rfl
   · intro G hG hconst v hv
-    have h := mfderiv_eq_zero_of_mem_slicePlane_G6C hφd hG
+    have h := mfderiv_eq_zero_of_mem_slicePlane hφd hG
       (fun w => hconst _ (hslice w)) v hv
     have h' : mvfderiv W.model G (φ (0, w₀)) v = mfderiv W.model 𝓘(ℝ, ℝ) G (φ (0, w₀)) v := rfl
     rw [h', h]

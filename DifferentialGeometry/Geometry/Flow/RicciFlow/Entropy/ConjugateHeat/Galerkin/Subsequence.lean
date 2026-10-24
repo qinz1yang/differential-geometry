@@ -190,7 +190,7 @@ private lemma real_abs_neg_mul_add_le {lam v c A K : ℝ} (hlam : 0 ≤ lam)
 private lemma scalarGalerkinPert_continuousOn_of_parts
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real}
-    (h2 : ContinuousOn (fun t => lapDiffA20 (I := I) (M := M) S.family.metric T t)
+    (h2 : ContinuousOn (fun t => lapDiff (I := I) (M := M) S.family.metric T t)
       (Icc (0 : Real) tau))
     (h1 : ContinuousOn (fun t => conjA1 (I := I) (M := M) S T t)
       (Icc (0 : Real) tau)) :
@@ -426,7 +426,7 @@ theorem scalar_galerkin_subseq
       (Icc (0 : Real) tau) := by
     have hfun :
         (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t) =
-          ((fun t : Real ↦ lapDiffA20 (I := I) (M := M) S.family.metric T t) +
+          ((fun t : Real ↦ lapDiff (I := I) (M := M) S.family.metric T t) +
             fun t : Real ↦ (conjA1 (I := I) (M := M) S T t).comp Inc) := by
       funext t
       with_unfolding_all

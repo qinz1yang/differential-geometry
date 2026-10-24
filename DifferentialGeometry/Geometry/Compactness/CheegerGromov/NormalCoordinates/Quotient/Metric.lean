@@ -70,7 +70,7 @@ theorem IntrinsicBallChart.exists_mfderiv_eq_comp_transition_of_buffered_inclusi
   exact Topology.Manifold.mfderiv_eq_comp_fderiv_of_open_transition U
     (fun z : U => D.toGlueData.ι i z) (fun z : U => D.toGlueData.ι j z)
     (J ⟨(i, j), hnear⟩)
-    ((hdiff ⟨(i, j), hnear⟩).mono (Metric.ball_subset_ball (by linarith)))
+    ((hdiff ⟨(i, j), hnear⟩).mono (_root_.Metric.ball_subset_ball (by linarith)))
     ((hchart j).contMDiff.mdifferentiable (by simp)) (fun u v huv => (hgraph i j u v).mpr ⟨hnear, huv⟩) z w hJzw
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -149,7 +149,7 @@ theorem IntrinsicBallChart.exists_smoothMetric_bufferedTransitionGlueData
   let := hman
   let : T2Space D.toGlueData.glued :=
     IntrinsicBallChart.bufferedTransitionGlueData_t2Space g hEnorm x hρ c near hclass J hcont hconv
-  have hUρ : (U : Set E) ⊆ Metric.ball (0 : E) ρ := Metric.ball_subset_ball (by linarith)
+  have hUρ : (U : Set E) ⊆ Metric.ball (0 : E) ρ := _root_.Metric.ball_subset_ball (by linarith)
   have hlocal (i : ι) : ∃ gi : SmoothRiemannianMetric (modelWithCornersSelf ℝ E) U,
       ∀ z v w, gi.inner z v w = B i z v w :=
     Geometry.exists_smoothMetric_of_contDiffOn_bilinearField U (B i)
@@ -172,7 +172,7 @@ theorem IntrinsicBallChart.exists_smoothMetric_bufferedTransitionGlueData
       (hchart i) (hchart j) z w hzw (fderiv ℝ (J ⟨(i, j), hnear⟩) (z : E)) hd
     intro v₁ v₂
     have hzhalf : (z : E) ∈ Metric.ball (0 : E) (ρ / 2) :=
-      Metric.ball_subset_ball (by linarith) z.property
+      _root_.Metric.ball_subset_ball (by linarith) z.property
     have hwρ : J ⟨(i, j), hnear⟩ z ∈ Metric.ball (0 : E) ρ := by
       rw [hJzw]
       exact hUρ w.property

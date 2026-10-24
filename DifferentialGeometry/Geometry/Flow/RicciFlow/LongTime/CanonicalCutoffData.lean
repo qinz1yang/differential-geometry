@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,9 +21,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
-def hgapJF_cond_noJ10_P6JK
+def hgapJF_cond_no
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -36,11 +38,11 @@ def hgapJF_cond_noJ10_P6JK
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
     let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-      (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+      (Ho k).castRescale (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -70,7 +72,7 @@ def hgapJF_cond_noJ10_P6JK
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
       Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
       Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-      (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+      (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
       (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -286,7 +288,7 @@ def hgapJF_cond_noJ10_P6JK
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-def hgapJF_condW_noJ10_P6JK
+def hgapJF_condW_no
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -301,11 +303,11 @@ def hgapJF_condW_noJ10_P6JK
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
     let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-      (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+      (Ho k).castRescale (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -335,7 +337,7 @@ def hgapJF_condW_noJ10_P6JK
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
       Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
       Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-      (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+      (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
       (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -424,7 +426,7 @@ def hgapJF_condW_noJ10_P6JK
               ((Kh n).activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) ∧
       (∀ n, 0 < a₀ n) ∧
-      ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L ∧
+      ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L ∧
       (∃ (κ : ℝ) (ρV : ℕ → ℝ), 0 < κ ∧
         (Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) ∧
         (∀ᶠ n in atTop, ∀ (j : Fin (Kh n).eventCount) (c : ((Kh n).stage j.castSucc).Carrier)
@@ -537,7 +539,7 @@ def hgapJF_condW_noJ10_P6JK
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-def hgapJF8_cond_noJ10_P6JK
+def hgapJF8_cond_no
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -552,11 +554,11 @@ def hgapJF8_cond_noJ10_P6JK
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
       let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-      let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+      let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
       let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-      let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+      let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
       let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-        (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+        (Ho k).castRescale (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -586,7 +588,7 @@ def hgapJF8_cond_noJ10_P6JK
         (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
         Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
         Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-        (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+        (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
         (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -802,7 +804,7 @@ def hgapJF8_cond_noJ10_P6JK
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-def hgapJF_condCW_noJ10_P6JK
+def hgapJF_condCW_no
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -817,11 +819,11 @@ def hgapJF_condCW_noJ10_P6JK
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
     let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-      (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+      (Ho k).castRescale (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -851,7 +853,7 @@ def hgapJF_condCW_noJ10_P6JK
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
       Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
       Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-      (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+      (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
       (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -928,7 +930,7 @@ def hgapJF_condCW_noJ10_P6JK
       2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) <
         ((recordsK n i hi).static b).neck.scale) ∧
       (∀ n, 0 < a₀ n) ∧
-      ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L ∧
+      ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L ∧
       (∃ (κ : ℝ) (ρV : ℕ → ℝ), 0 < κ ∧
         (Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop) ∧
         (∀ᶠ n in atTop, ∀ (j : Fin (Kh n).eventCount) (c : ((Kh n).stage j.castSucc).Carrier)

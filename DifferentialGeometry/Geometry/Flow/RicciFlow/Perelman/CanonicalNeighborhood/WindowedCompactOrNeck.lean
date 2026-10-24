@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSpatialNeckTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformSpatialNeckCenters
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

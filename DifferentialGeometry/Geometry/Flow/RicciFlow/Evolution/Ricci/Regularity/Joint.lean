@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Matrix.Normed
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

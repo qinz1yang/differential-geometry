@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

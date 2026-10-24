@@ -24,13 +24,13 @@ section Marker
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
 
-theorem lipschitzWith_blockSnd_KA2 [Fintype κ] (t : κ) :
+theorem lipschitzWith_blockSnd [Fintype κ] (t : κ) :
     LipschitzWith 1 (fun y : BlockSpace V => (y t).snd) :=
   LipschitzWith.of_dist_le_mul fun y y' => by
     rw [NNReal.coe_one, one_mul]
     exact (WithLp.dist_snd_le (y t) (y' t)).trans (PiLp.dist_apply_le y y' t)
 
-theorem extend_val_restrict_eq_KA2 {Y : Type*} {S : Set Y} {f : Y → ℝ}
+theorem extend_val_restrict_eq {Y : Type*} {S : Set Y} {f : Y → ℝ}
     (hf : ∀ p, f p ≠ 0 → p ∈ S) (p : Y) :
     (Subtype.val : S → Y).extend (fun z => f z.1) 0 p = f p := by
   by_cases hp : p ∈ S
@@ -98,7 +98,7 @@ theorem lipschitzWith_cgpMarker
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L) :
     LipschitzWith 1 (cgpMarker L Z i) :=
-  lipschitzWith_blockSnd_KA2 (cgpMarkerTag L Z i)
+  lipschitzWith_blockSnd (cgpMarkerTag L Z i)
 
 theorem cgpMarkerCutoff_ne_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
@@ -111,7 +111,7 @@ theorem cgpMarkerCutoff_ne_zero
     change dist p j.1 < 200 * ρ j.1
     linarith
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    obtain ⟨h1, h2, h3, -⟩ := fc18_slim_row L hΔ hj
+    obtain ⟨h1, h2, h3, -⟩ := slim_row L hΔ hj
     have h := h3 (h2 (h1 (subset_tsupport _ hp)))
     change p ∈ ball j.1 (1000000 * Δ * ρ j.1)
     convert h using 2
@@ -129,7 +129,7 @@ theorem cgpMarker_globalMap
       (Subtype.val : ball (cgpMarkerCentre L i)
         (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) → X).extend
         (fun z => cgpMarkerCutoff L i z.1) 0 p := by
-  rw [extend_val_restrict_eq_KA2 (cgpMarkerCutoff_ne_zero L hΔ i) p]
+  rw [extend_val_restrict_eq (cgpMarkerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
 theorem cgpMarkerCutoff_core
@@ -140,7 +140,7 @@ theorem cgpMarkerCutoff_core
   · exact L.circle.plateau j.1 ((Set.Finite.mem_toFinset _).mp j.2) p hp
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     change L.slim.cutoff j.1 p = 1
-    rw [slimFamily_cutoff_eq_KA2 L hj]
+    rw [slimFamily_cutoff_eq L hj]
     exact (L.slim.centre j.1 hj).cutoff_eq_one hΔ hσs hσs1 hp
   · exact L.edge.cutoff_eq_one ((Set.Finite.mem_toFinset _).mp j.2) (mem_ball.mp hp)
 
@@ -149,7 +149,7 @@ theorem cgpMarkerCore_subset
     (i : CGPMarkerIndex L) :
     cgpMarkerCore L i ⊆
       ball (cgpMarkerCentre L i) (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) := by
-  rcases i with j | j | j <;> refine ball_subset_ball ?_
+  rcases i with j | j | j <;> refine _root_.Metric.ball_subset_ball ?_
   · change 2 * ρ j.1 ≤ 200 * ρ j.1
     linarith [hρ j.1]
   · change 2 * (Δ * ρ j.1) ≤ 1000000 * Δ * ρ j.1
@@ -235,7 +235,7 @@ theorem cfs07_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     (cgpRetainedCloud L) (fun p hp => hp) hsg hL' hLsg
   have hscale : ∀ p q : X, |ρ p - ρ q| ≤ dist (cgpGlobalMap L Z p) (cgpGlobalMap L Z q) := by
     intro p q
-    have h := (lipschitzWith_blockSnd_KA2 (V := fun _ : CGPTag L Z => ℝ²)
+    have h := (lipschitzWith_blockSnd (V := fun _ : CGPTag L Z => ℝ²)
       (cgpScaleTag L Z)).dist_le_mul (cgpGlobalMap L Z p) (cgpGlobalMap L Z q)
     rw [NNReal.coe_one, one_mul, Real.dist_eq, cgpGlobalMap_scale, cgpGlobalMap_scale] at h
     exact h

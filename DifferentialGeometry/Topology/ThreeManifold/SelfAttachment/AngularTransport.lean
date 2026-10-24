@@ -34,13 +34,13 @@ private theorem chart_ball_image_of_isometry
   constructor
   · rintro ⟨x, hx, rfl⟩
     have hx2 : x ∈ Metric.closedBall (0 : E3) 2 :=
-      Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx)
+      _root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx)
     exact ⟨B x, by simpa only [Metric.mem_ball, dist_zero_right, B.norm_map] using hx, (he x hx2).symm⟩
   · rintro ⟨x, hx, rfl⟩
     have hy : B.symm x ∈ Metric.ball (0 : E3) 1 := by
       simpa only [Metric.mem_ball, dist_zero_right, B.symm.norm_map] using hx
     refine ⟨B.symm x, hy, ?_⟩
-    rw [he _ (Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hy)), B.apply_symm_apply]
+    rw [he _ (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hy)), B.apply_symm_apply]
 
 def angularCoreHomeomorph : c'.DoublePunctured d' ≃ₜ c.DoublePunctured d :=
   Homeomorph.setCongr (by

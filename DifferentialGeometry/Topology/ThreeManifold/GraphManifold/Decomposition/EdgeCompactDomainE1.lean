@@ -16,7 +16,7 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 universe u
 
-theorem edgeBundle_cbase_of_wholeDisks_EFC (W : CompactCarrier.{u}) {Base : Type*}
+theorem edgeBundle_cbase_of_wholeDisks (W : CompactCarrier.{u}) {Base : Type*}
     [TopologicalSpace Base] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base]
     (source : TopologicalSpace.Opens W.Carrier) (proj : source → Base)
     (hproj : ContMDiff W.model (𝓡 1) ∞ proj) (height : source → ℝ) (level : ℝ)
@@ -45,7 +45,7 @@ theorem edgeBundle_cbase_of_wholeDisks_EFC (W : CompactCarrier.{u}) {Base : Type
           ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
           proj '' {x : source | (x : W.Carrier) ∈ M₂ ∧ height x ≤ level} ∩ U =
             {c' | c' ∈ U ∧ 0 ≤ φ c'} :=
-  edgeCompactDomain_of_actual_faces74 (I := W.model) (IB := 𝓡 1)
+  edgeCompactDomain_of_faces74 (I := W.model) (IB := 𝓡 1)
     source proj hproj height level M₂
     (fun c =>
       let ⟨φ, hφ, hr⟩ := hfib c

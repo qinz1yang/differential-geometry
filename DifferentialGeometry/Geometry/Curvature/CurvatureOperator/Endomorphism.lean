@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 set_option autoImplicit false
 

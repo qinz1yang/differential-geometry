@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -48,7 +49,7 @@ theorem hasControlledExtinctionWithin_of_observedHistory
     {B : ℝ} (hB : H.time (Fin.last H.eventCount) ≤ B) :
     HasControlledExtinctionWithin P.toClosedOrientedManifold g B := by
   have hn : 0 < H.eventCount :=
-    @ObservedHistory.eventCount_pos_of_final_empty H A.initial_nonempty hempty
+    @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
   refine ⟨{ history := H.toSurgeryFiniteSurgeryHistoryOfCutCapCompletion hn hc hout
             time := H.time (Fin.last H.eventCount)
             time_pos := H.last_time_pos hn

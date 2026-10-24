@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 

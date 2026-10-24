@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
-theorem restrict_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
+theorem restrict_isometric (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S)
     (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
@@ -39,7 +39,7 @@ theorem restrict_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
           (mfderiv I J (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x w) :=
   fun x hx v w => hiso x hx.2 v w
 
-theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 (g₁ : SmoothRiemannianMetric I N)
+theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S) (hSs : S ⊆ Φ.source)
     (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
@@ -48,10 +48,10 @@ theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 (g₁ : SmoothRiema
     SectionalBoundedBelowAt g₁ x κ ↔ SectionalBoundedBelowAt h₁ (Φ x) κ :=
   sectionalBoundedBelowAt_iff_of_isometricOn g₁ h₁
     (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS)
-    (restrict_isometric_BDRY1 g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
+    (restrict_isometric g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
 
 omit [FiniteDimensional ℝ F] in
-theorem image_riemannianBallOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
+theorem image_riemannianBallOf_of_isometricOnOpen [CompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hSs : S ⊆ Φ.source)
@@ -63,7 +63,7 @@ theorem image_riemannianBallOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
     (fun x hx v => (hiso x (hball hx) v v).symm)
 
 omit [FiniteDimensional ℝ F] in
-theorem riemannianEDistOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
+theorem riemannianEDistOf_of_isometricOnOpen [CompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hSs : S ⊆ Φ.source)
@@ -75,7 +75,7 @@ theorem riemannianEDistOf_of_isometricOnOpen_BDRY1 [CompactSpace N]
   riemannianEDistOf_map_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
     (fun z hz v => (hiso z (hball hz) v v).symm) hx hy
 
-theorem ballVolume_of_isometricOnOpen_BDRY1 [CompactSpace N] [J.Boundaryless]
+theorem ballVolume_of_isometricOnOpen [CompactSpace N] [J.Boundaryless]
     [SigmaCompactSpace N] [SigmaCompactSpace M] (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S) (hSs : S ⊆ Φ.source)
@@ -85,10 +85,10 @@ theorem ballVolume_of_isometricOnOpen_BDRY1 [CompactSpace N] [J.Boundaryless]
     ballVolume h₁ (Φ p) r = ballVolume g₁ p r :=
   ballVolume_eq_of_isometricOn g₁ h₁
     (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS)
-    (restrict_isometric_BDRY1 g₁ h₁ Φ hS hiso) (fun _ hz => ⟨hSs (hball hz), hball hz⟩)
+    (restrict_isometric g₁ h₁ Φ hS hiso) (fun _ hz => ⟨hSs (hball hz), hball hz⟩)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
-theorem scaleMetric_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
+theorem scaleMetric_isometric (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
       g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
@@ -99,7 +99,7 @@ theorem scaleMetric_isometric_BDRY1 (g₁ : SmoothRiemannianMetric I N)
   intro x hx v w
   rw [scaleMetric_inner, scaleMetric_inner, hiso x hx v w]
 
-theorem curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 [SigmaCompactSpace N]
+theorem curvatureDerivativeNorm_of_isometricOnOpen [SigmaCompactSpace N]
     (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞)
     (S : TopologicalSpace.Opens N) (hSs : (S : Set N) ⊆ Φ.source)
@@ -144,7 +144,7 @@ section Region
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-theorem isOpen_lt_distanceToBoundary_BDRY1 (c : ℝ) :
+theorem isOpen_lt_distanceToBoundary (c : ℝ) :
     IsOpen {x : W.Carrier | ENNReal.ofReal c < distanceToBoundary W g x} := by
   refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
   obtain ⟨r, hr0, hcr, hrx⟩ := ENNReal.lt_iff_exists_real_btwn.mp hx
@@ -172,7 +172,7 @@ theorem isOpen_lt_distanceToBoundary_BDRY1 (c : ℝ) :
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hεpos
 
-theorem riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 {p : W.Carrier} {r c : ℝ}
+theorem riemannianBallOf_subset_lt_distanceToBoundary {p : W.Carrier} {r c : ℝ}
     (hr : 0 ≤ r) (hc : 0 ≤ c) (hp : ENNReal.ofReal (r + c) ≤ distanceToBoundary W g p) :
     riemannianBallOf g p r ⊆ {x | ENNReal.ofReal c < distanceToBoundary W g x} := by
   intro x hx
@@ -191,28 +191,28 @@ end Region
 
 section Completion
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-def regionFive_BDRY1 : TopologicalSpace.Opens W.Carrier :=
-  ⟨{x | ENNReal.ofReal 5 < distanceToBoundary W g x}, isOpen_lt_distanceToBoundary_BDRY1 W g 5⟩
+def regionFive : TopologicalSpace.Opens W.Carrier :=
+  ⟨{x | ENNReal.ofReal 5 < distanceToBoundary W g x}, isOpen_lt_distanceToBoundary W g 5⟩
 
-theorem completion_isometric_region_BDRY1
+theorem completion_isometric_region
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
-    have := connectedSpace_pieceInterior_top_BDRY1 W
-    ((regionFive_BDRY1 W g : Set W.Carrier) ⊆ (interiorInclusion_BDRY1 W).symm.source) ∧
-    ∀ x ∈ (regionFive_BDRY1 W g : Set W.Carrier), ∀ v w : TangentSpace W.model x,
-      g.inner x v w = ĝ.inner ((interiorInclusion_BDRY1 W).symm x)
-        (mfderiv W.model (𝓡 3) (interiorInclusion_BDRY1 W).symm x v)
-        (mfderiv W.model (𝓡 3) (interiorInclusion_BDRY1 W).symm x w) := by
-  have := connectedSpace_pieceInterior_top_BDRY1 W
-  refine ⟨fun x hx => mem_interiorInclusion_target_BDRY1 W
-    (mem_interior_of_distanceToBoundary_pos_BDRY1 W g (lt_of_le_of_lt zero_le hx)),
-    fun x hx v w => (interiorInclusion_symm_isometric_of_eq_BDRY1 W g ĝ heq hx v w).symm⟩
+    have := connectedSpace_pieceInterior_top W
+    ((regionFive W g : Set W.Carrier) ⊆ (interiorInclusion W).symm.source) ∧
+    ∀ x ∈ (regionFive W g : Set W.Carrier), ∀ v w : TangentSpace W.model x,
+      g.inner x v w = ĝ.inner ((interiorInclusion W).symm x)
+        (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x v)
+        (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x w) := by
+  have := connectedSpace_pieceInterior_top W
+  refine ⟨fun x hx => mem_interiorInclusion_target W
+    (mem_interior_of_distanceToBoundary_pos W g (lt_of_le_of_lt zero_le hx)),
+    fun x hx v w => (interiorInclusion_symm_isometric_of_eq W g ĝ heq hx v w).symm⟩
 
 theorem sectionalBoundedBelowAt_completion_iff_BDRY1
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
@@ -222,20 +222,20 @@ theorem sectionalBoundedBelowAt_completion_iff_BDRY1
     (SectionalBoundedBelowAt ĝ x κ ↔ SectionalBoundedBelowAt g x.val κ) ∧
       (SectionalBoundedBelowAt (normalizedCenterMetric ĝ ρ hρ) x κ ↔
         SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) x.val κ) := by
-  have := connectedSpace_pieceInterior_top_BDRY1 W
-  obtain ⟨hsrc, hiso⟩ := completion_isometric_region_BDRY1 W g ĝ heq
-  have hx' : x.val ∈ (regionFive_BDRY1 W g : Set W.Carrier) := hx
-  have hΦx := interiorInclusion_symm_val_BDRY1 W x
-  have h1 := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 g ĝ
-    (interiorInclusion_BDRY1 W).symm (regionFive_BDRY1 W g).isOpen hsrc hiso hx' (κ := κ)
-  have h2 := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 (normalizedCenterMetric g ρ hρ)
-    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion_BDRY1 W).symm
-    (regionFive_BDRY1 W g).isOpen hsrc
-    (scaleMetric_isometric_BDRY1 g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) hx' (κ := κ)
+  have := connectedSpace_pieceInterior_top W
+  obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
+  have hx' : x.val ∈ (regionFive W g : Set W.Carrier) := hx
+  have hΦx := interiorInclusion_symm_val W x
+  have h1 := sectionalBoundedBelowAt_iff_of_isometricOnOpen g ĝ
+    (interiorInclusion W).symm (regionFive W g).isOpen hsrc hiso hx' (κ := κ)
+  have h2 := sectionalBoundedBelowAt_iff_of_isometricOnOpen (normalizedCenterMetric g ρ hρ)
+    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion W).symm
+    (regionFive W g).isOpen hsrc
+    (scaleMetric_isometric g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) hx' (κ := κ)
   rw [hΦx] at h1 h2
   exact ⟨h1.symm, h2.symm⟩
 
-theorem curvatureDerivativeNorm_completion_eq_BDRY1
+theorem curvatureDerivativeNorm_completion_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     {ρ : ℝ} (hρ : 0 < ρ) (x : W.pieceInterior ⊤)
@@ -243,19 +243,19 @@ theorem curvatureDerivativeNorm_completion_eq_BDRY1
     curvatureDerivativeNorm ĝ k x = curvatureDerivativeNorm g k x.val ∧
       curvatureDerivativeNorm (normalizedCenterMetric ĝ ρ hρ) k x =
         curvatureDerivativeNorm (normalizedCenterMetric g ρ hρ) k x.val := by
-  have := connectedSpace_pieceInterior_top_BDRY1 W
-  obtain ⟨hsrc, hiso⟩ := completion_isometric_region_BDRY1 W g ĝ heq
-  have hx' : x.val ∈ (regionFive_BDRY1 W g : Set W.Carrier) := hx
-  have hΦx := interiorInclusion_symm_val_BDRY1 W x
-  have h1 := curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 g ĝ
-    (interiorInclusion_BDRY1 W).symm (regionFive_BDRY1 W g) hsrc hiso k hx'
-  have h2 := curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 (normalizedCenterMetric g ρ hρ)
-    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion_BDRY1 W).symm (regionFive_BDRY1 W g) hsrc
-    (scaleMetric_isometric_BDRY1 g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) k hx'
+  have := connectedSpace_pieceInterior_top W
+  obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
+  have hx' : x.val ∈ (regionFive W g : Set W.Carrier) := hx
+  have hΦx := interiorInclusion_symm_val W x
+  have h1 := curvatureDerivativeNorm_of_isometricOnOpen g ĝ
+    (interiorInclusion W).symm (regionFive W g) hsrc hiso k hx'
+  have h2 := curvatureDerivativeNorm_of_isometricOnOpen (normalizedCenterMetric g ρ hρ)
+    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion W).symm (regionFive W g) hsrc
+    (scaleMetric_isometric g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) k hx'
   rw [hΦx] at h1 h2
   exact ⟨h1.symm, h2.symm⟩
 
-theorem ballVolume_completion_eq_BDRY1
+theorem ballVolume_completion_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     {ρ : ℝ} (hρ : 0 < ρ) (q : W.pieceInterior ⊤) {r : ℝ} (hr : 0 ≤ r)
@@ -263,22 +263,22 @@ theorem ballVolume_completion_eq_BDRY1
     ballVolume ĝ q (r * ρ) = ballVolume g q.val (r * ρ) ∧
       ballVolume (normalizedCenterMetric ĝ ρ hρ) q r =
         ballVolume (normalizedCenterMetric g ρ hρ) q.val r := by
-  have := connectedSpace_pieceInterior_top_BDRY1 W
-  obtain ⟨hsrc, hiso⟩ := completion_isometric_region_BDRY1 W g ĝ heq
-  have hΦx := interiorInclusion_symm_val_BDRY1 W q
-  have hball : riemannianBallOf g q.val (r * ρ) ⊆ (regionFive_BDRY1 W g : Set W.Carrier) :=
-    riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g (mul_nonneg hr hρ.le)
+  have := connectedSpace_pieceInterior_top W
+  obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
+  have hΦx := interiorInclusion_symm_val W q
+  have hball : riemannianBallOf g q.val (r * ρ) ⊆ (regionFive W g : Set W.Carrier) :=
+    riemannianBallOf_subset_lt_distanceToBoundary W g (mul_nonneg hr hρ.le)
       (by norm_num) hq
   have hballN : riemannianBallOf (normalizedCenterMetric g ρ hρ) q.val r ⊆
-      (regionFive_BDRY1 W g : Set W.Carrier) := by
+      (regionFive W g : Set W.Carrier) := by
     rw [normalizedCenterMetric_ball]
     exact hball
-  have h1 := ballVolume_of_isometricOnOpen_BDRY1 g ĝ (interiorInclusion_BDRY1 W).symm
-    (regionFive_BDRY1 W g).isOpen hsrc hiso hball
-  have h2 := ballVolume_of_isometricOnOpen_BDRY1 (normalizedCenterMetric g ρ hρ)
-    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion_BDRY1 W).symm
-    (regionFive_BDRY1 W g).isOpen hsrc
-    (scaleMetric_isometric_BDRY1 g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) hballN
+  have h1 := ballVolume_of_isometricOnOpen g ĝ (interiorInclusion W).symm
+    (regionFive W g).isOpen hsrc hiso hball
+  have h2 := ballVolume_of_isometricOnOpen (normalizedCenterMetric g ρ hρ)
+    (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion W).symm
+    (regionFive W g).isOpen hsrc
+    (scaleMetric_isometric g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) hballN
   rw [hΦx] at h1 h2
   exact ⟨h1, h2⟩
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 
 set_option autoImplicit false
 
@@ -22,18 +24,14 @@ namespace ObservedHistory
 
 theorem exists_strictMono_or_P6HR (P : ℕ → Prop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ((∀ k, P (φ k)) ∨ ∀ k, ¬ P (φ k)) := by
-  by_cases h : (Set.ofPred P).Infinite
-  · exact ⟨Nat.nth P, Nat.nth_strictMono h, Or.inl fun k => Nat.nth_mem_of_infinite h k⟩
-  have h' : (Set.ofPred fun k => ¬ P k).Infinite := by
-    intro hfin
-    refine Set.infinite_univ (((Set.not_infinite.mp h).union hfin).subset fun n _ => ?_)
-    by_cases hn : P n
-    · exact Or.inl hn
-    · exact Or.inr hn
-  exact ⟨Nat.nth fun k => ¬ P k, Nat.nth_strictMono h',
-    Or.inr fun k => Nat.nth_mem_of_infinite h' k⟩
+  classical
+  obtain ⟨i, φ, hφ, hlabel, -⟩ :=
+    (Set.toFinite (Set.range (fun k => decide (P k)))).exists_strictMono_enumeration_fiber
+  cases i
+  · exact ⟨φ, hφ, Or.inr fun k => of_decide_eq_false (hlabel k)⟩
+  · exact ⟨φ, hφ, Or.inl fun k => of_decide_eq_true (hlabel k)⟩
 
-theorem exists_succ_of_eq_time_P6HR (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 < s)
+theorem exists_succ_of_eq_time (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 < s)
     {m : Fin (H.eventCount + 1)} (h : s = H.time m) :
     ∃ i : Fin H.eventCount, s = H.time i.succ := by
   rcases Fin.eq_zero_or_eq_succ m with rfl | ⟨i, rfl⟩
@@ -41,12 +39,12 @@ theorem exists_succ_of_eq_time_P6HR (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 
     linarith
   · exact ⟨i, h⟩
 
-theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrest_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hev :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -81,7 +79,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hfinal :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -116,7 +114,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hstage :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -150,7 +148,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hhor :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -184,7 +182,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) = (Kh k).horizon) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -233,9 +231,9 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -275,12 +273,12 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (hroom.comp hφt) (hradii.comp hφt) hho
   rcases hcls with hfin | -
   · exact key id strictMono_id (Or.inr (Or.inl hfin))
-  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position_P6S (Kh := Kh) σ
+  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position (Kh := Kh) σ
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -289,7 +287,7 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact key ψ hψ (Or.inr (Or.inl h))
   · refine key ψ hψ (Or.inr (Or.inr (Or.inl fun k => ?_)))
     obtain ⟨m, hm⟩ := h k
-    exact (Kh (ψ k)).exists_succ_of_eq_time_P6HR (hσpos (ψ k)) hm
+    exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
       exists_strictMono_or_P6HR fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
@@ -299,14 +297,14 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
       have hle := (Kh (ψ (φ k))).time_le_horizon
       have heq : (σ (ψ (φ k)) : ℝ) = (Kh (ψ (φ k))).time (Fin.last (Kh (ψ (φ k))).eventCount) :=
         (h (φ k)).trans (le_antisymm (not_lt.mp (h' k)) hle)
-      exact (Kh (ψ (φ k))).exists_succ_of_eq_time_P6HR (hσpos (ψ (φ k))) heq
+      exact (Kh (ψ (φ k))).exists_succ_of_eq_time (hσpos (ψ (φ k))) heq
 
-theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrestS_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hev :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -342,7 +340,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hfinal :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -378,7 +376,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hstage :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -413,7 +411,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hhor :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -448,7 +446,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) = (Kh k).horizon) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -498,9 +496,9 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -540,12 +538,12 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (hroom.comp hφt) (hradii.comp hφt) hho
   rcases hcls with hfin | -
   · exact key id strictMono_id (Or.inr (Or.inl hfin))
-  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position_P6S (Kh := Kh) σ
+  obtain ⟨ψ, hψ, h | h | h | h⟩ := exists_strictMono_position (Kh := Kh) σ
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -554,7 +552,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact key ψ hψ (Or.inr (Or.inl h))
   · refine key ψ hψ (Or.inr (Or.inr (Or.inl fun k => ?_)))
     obtain ⟨m, hm⟩ := h k
-    exact (Kh (ψ k)).exists_succ_of_eq_time_P6HR (hσpos (ψ k)) hm
+    exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
       exists_strictMono_or_P6HR fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
@@ -564,7 +562,7 @@ theorem hrestS_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
       have hle := (Kh (ψ (φ k))).time_le_horizon
       have heq : (σ (ψ (φ k)) : ℝ) = (Kh (ψ (φ k))).time (Fin.last (Kh (ψ (φ k))).eventCount) :=
         (h (φ k)).trans (le_antisymm (not_lt.mp (h' k)) hle)
-      exact (Kh (ψ (φ k))).exists_succ_of_eq_time_P6HR (hσpos (ψ (φ k))) heq
+      exact (Kh (ψ (φ k))).exists_succ_of_eq_time (hσpos (ψ (φ k))) heq
 
 end ObservedHistory
 

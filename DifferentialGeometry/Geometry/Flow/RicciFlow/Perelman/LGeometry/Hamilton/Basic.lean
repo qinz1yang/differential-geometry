@@ -17,6 +17,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connectio
 import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Topology.Equicontinuity
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -29,7 +31,7 @@ section normedSpaceCompatibility
 attribute [-instance] InnerProductSpace.toNormedSpace
 
 open Bundle Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.Basic
+import DifferentialGeometry.Analysis.Matrix.UniformEllipticInverse
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -49,35 +50,25 @@ theorem frozenGram_posDef {index : Type*}
     (hb : b ∈ tsupport
       ((chartAtlasPOU I M alpha : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
     (chartInvGramMatrix (I := I) (gSeq k) alpha b).PosDef := by
-  apply Matrix.PosDef.of_dotProduct_mulVec_pos
-  · unfold chartInvGramMatrix
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) (gSeq k) alpha b).inv
-  · intro xi hxi
-    have hEll := (hD.elliptic alpha hAlpha k b hb xi).1
-    have hExists : ∃ i, xi i ≠ 0 := by
-      contrapose! hxi
-      exact funext hxi
-    obtain ⟨i, hi⟩ := hExists
-    have hSum : 0 < ∑ j : Fin (Module.finrank ℝ E), xi j ^ 2 :=
-      Finset.sum_pos' (fun j _ => sq_nonneg (xi j))
-        ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
-    have hLeft :
-        0 < D.ellMin * ∑ j : Fin (Module.finrank ℝ E), xi j ^ 2 :=
-      mul_pos hD.ellMin_pos hSum
-    refine hLeft.trans_le ?_
-    calc
-      D.ellMin * ∑ j : Fin (Module.finrank ℝ E), xi j ^ 2 ≤
-          ∑ p : Fin (Module.finrank ℝ E),
-            ∑ q : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) (gSeq k) alpha b p q * xi p * xi q := hEll
-      _ = dotProduct (star xi)
-          (Matrix.mulVec
-            (chartInvGramMatrix (I := I) (gSeq k) alpha b) xi) := by
-        simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial]
-        refine Finset.sum_congr rfl (fun p _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun q _ => ?_)
-        ring
+  have hHerm : ∀ (_ : Unit) (_ : Unit),
+      (chartInvGramMatrix (I := I) (gSeq k) alpha b).IsHermitian := by
+    intro _ _
+    simpa only [chartInvGramMatrix] using
+      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian
+        (I := I) (gSeq k) alpha b).inv
+  have hEll : ∀ (_ : Unit) (_ : Unit)
+      (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
+      D.ellMin * ‖v‖ ^ 2 ≤ inner ℝ v
+        (Matrix.toEuclideanCLM (𝕜 := ℝ)
+          (chartInvGramMatrix (I := I) (gSeq k) alpha b) v) := by
+    intro _ _ v
+    have h := (hD.elliptic alpha hAlpha k b hb (fun i => v i)).1
+    rw [frozenGram_quad (I := I) (gSeq k) alpha b v]
+    simpa only [EuclideanSpace.real_norm_sq_eq] using h
+  exact DifferentialGeometry.Analysis.posDef_of_uniformlyElliptic
+    (κ := Unit) (E := Unit)
+    (A := fun _ _ => chartInvGramMatrix (I := I) (gSeq k) alpha b)
+    hD.ellMin_pos hHerm hEll () ()
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem frozenGram_bounds {index : Type*}

@@ -14,7 +14,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-theorem exists_immersed_extension_of_morrey_exactTrace_attainer_IM
+theorem exists_immersed_extension_of_morrey_exactTrace_attainer
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}
     (hWU : W ⊆ (U : Set M))
@@ -30,7 +30,7 @@ theorem exists_immersed_extension_of_morrey_exactTrace_attainer_IM
       ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
         Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) V z) := by
   obtain ⟨_, hattain, _⟩ :=
-    exists_attainer_data_of_morrey_exactTrace_IM g U G hWU hmetric hu hγ huW hq harea
+    exists_attainer_data_of_morrey_exactTrace g U G hWU hmetric hu hγ huW hq harea
   obtain ⟨V, hV, hrank, _⟩ := every_area_attaining_exterior_disk_jacobi_form g W
     ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, M)).comp γ) q hq hattain
   exact ⟨V, hV, hrank⟩

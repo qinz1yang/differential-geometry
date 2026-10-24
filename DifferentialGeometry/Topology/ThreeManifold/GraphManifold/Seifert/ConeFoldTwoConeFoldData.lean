@@ -43,7 +43,7 @@ theorem isPreconnected_triangle_diff₂ :
   have hW := σ.width_pos
   have hv := σ.vertexOne_im_pos
   have hv1 : σ.vertexOne.im ≤ 1 / 4 := by
-    rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁]
+    rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁]
   set pt : ℝ → ℝ → ℂ := fun x t => (x : ℂ) + (t : ℂ) * I with hpt
   have hpt_re : ∀ x t, (pt x t).re = x := fun x t => by simp [hpt]
   have hpt_im : ∀ x t, (pt x t).im = t := fun x t => by simp [hpt]
@@ -60,7 +60,7 @@ theorem isPreconnected_triangle_diff₂ :
     change 0 < (w.re - σ.centre) ^ 2 + w.im ^ 2 - 1 / 16
     nlinarith [sq_nonneg (w.re - σ.centre)]
   have hv2 : σ.vertexTwo.im ≤ 1 / 4 := by
-    rw [vertexTwo_im]; linarith [Real.sin_le_one σ.θ₂]
+    rw [vertexTwo_im]; linarith [_root_.Real.sin_le_one σ.θ₂]
   have htop : ∀ w : ℂ, 3 ≤ w.im → 0 ≤ w.re → w.re ≤ σ.width →
       w ∈ σ.triangle \ {σ.vertexOne, σ.vertexTwo} := by
     intro w hw h0 h1
@@ -337,9 +337,9 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
-      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith only [hy, Real.sin_le_one σ.θ₁])
+      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith only [hy, _root_.Real.sin_le_one σ.θ₁])
     have hd0 : z ∈ σ.domZeroC :=
-      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith only [hy, Real.sin_le_one σ.θ₂])
+      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith only [hy, _root_.Real.sin_le_one σ.θ₂])
     have h0 : σ.foldH ≤ σ.etaTwoC z := by linarith only [hHh, hy, σ.im_le_etaTwoC hθ hd0]
     have h1 : σ.foldH ≤ σ.etaOne z := by linarith only [hHh, hy, σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by

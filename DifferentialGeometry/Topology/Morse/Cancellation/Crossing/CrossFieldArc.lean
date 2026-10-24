@@ -7,7 +7,7 @@ open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
   recombine)

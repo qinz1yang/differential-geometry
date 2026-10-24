@@ -39,7 +39,7 @@ local instance instMetricC_GAF5j
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafStage_marker_inputs_GAF5
+theorem gafStage_marker_inputs
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -78,9 +78,9 @@ theorem gafStage_marker_inputs_GAF5
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith
-  exact ⟨fun a => blockMarker_retained_GAF4 _ _,
-    fun a q hq => gafStage_support_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hsmall st a q hq,
-    gafStage_fullS_GAF5 P hΔ hΛ hLΛ st,
-    gafStage_select_GAF5 P.toLocalChartFamily P.zero hΔ0 st sel hsel⟩
+  exact ⟨fun a => blockMarker_retained _ _,
+    fun a q hq => gafStage_support P.toLocalChartFamily P.zero hΔ hΛ hsmall st a q hq,
+    gafStage_fullS P hΔ hΛ hLΛ st,
+    gafStage_select P.toLocalChartFamily P.zero hΔ0 st sel hsel⟩
 
 end DifferentialGeometry.Geometry.Collapse

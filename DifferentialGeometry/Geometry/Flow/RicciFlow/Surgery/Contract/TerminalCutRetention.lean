@@ -19,7 +19,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinat
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Neck.Recentering
 import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition

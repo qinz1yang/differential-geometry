@@ -34,7 +34,7 @@ def StandardSolution.YoungSpatiallyCanonical (Θ eps C τmin : ℝ) : Prop :=
 theorem StandardSolution.mem_domain_of_mem_Icc (S : StandardSolution) {Θ t : ℝ} (hΘ : Θ < 1)
     (ht : t ∈ Icc 0 Θ) : t ∈ S.val.domain := by
   refine (mem_lifetimeInterval_carrier S.val.lifetime S.val.lifetime_pos t).mpr ⟨ht.1, ?_⟩
-  rw [S.lifetime_eq_one, ← ENNReal.ofReal_one]
+  rw [S.lifetime_eq_one, ← _root_.ENNReal.ofReal_one]
   exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr (ht.2.trans_lt hΘ)
 
 theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_young

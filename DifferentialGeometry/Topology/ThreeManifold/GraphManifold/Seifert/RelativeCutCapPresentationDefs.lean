@@ -33,7 +33,6 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
   marked_collar : ∀ j p, p ∈ signedCollarSource → ∃ x : X.tubes.core,
     x.val = T.seam j p ∧ X.capping.coreInclusion x =
       ((presentation (marked j).1).seam (marked j).2 p).val
-
   origin : ∀ c, Fin (presentation c).components.count → Fin T.components.count
   retained_origin : ∀ c k (z : (presentation c).components.piece k) (x : X.tubes.core),
     ((presentation c).cutMap z).val = X.capping.coreInclusion x →

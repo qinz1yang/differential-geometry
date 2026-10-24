@@ -26,7 +26,7 @@ theorem componentSlot_bijective : Function.Bijective (componentSlot R) := by
     obtain ⟨i, hi⟩ := List.get_of_mem hK
     exact ⟨⟨R.assign K, i⟩, hi⟩
 
-theorem actual_target_slot_bijective : Function.Bijective
+theorem target_slot_bijective : Function.Bijective
     (presentationComponentEquiv E ∘ componentSlot R) :=
   (presentationComponentEquiv E).bijective.comp (componentSlot_bijective R)
 

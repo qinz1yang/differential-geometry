@@ -25,12 +25,12 @@ private def circleSmoothOrientation : SmoothOrientation (𝓡 1) Circle :=
     circleSphereCoordinates.contMDiff
     (fun x => (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     (smoothOrientationOfManifoldOrientation (𝓡 1)
-      (OrientationAssembly.reindexManifoldOrientation (𝓡 1)
+      (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
         (finCongr (by simp : 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))))
         (sphereOrientation 1 (by norm_num))))
 
 def circlePositiveOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
-  OrientationAssembly.reindexManifoldOrientation (𝓡 1)
+  ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
     (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1))
     (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 1)
       circleSmoothOrientation))
@@ -42,7 +42,7 @@ theorem circlePositiveOrientation_coordinates :
     circleSphereCoordinates circleSphereCoordinates.contMDiff
     (fun x => (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     (smoothOrientationOfManifoldOrientation (𝓡 1)
-      (OrientationAssembly.reindexManifoldOrientation (𝓡 1)
+      (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
         (finCongr (by simp : 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))))
         (sphereOrientation 1 (by norm_num))))
   · intro y
@@ -62,7 +62,7 @@ private def diskEuclideanOrientation :
     (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
 
 def closedDiskPositiveOrientation : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2 :=
-  OrientationAssembly.reindexManifoldOrientation (𝓡∂ 2)
+  ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡∂ 2)
     (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2))
     (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 2)
       (closedCellSmoothOrientation 1 diskEuclideanOrientation)))

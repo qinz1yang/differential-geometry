@@ -12,11 +12,11 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-theorem exists_truncation_tail_volume_eq_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem exists_truncation_tail_volume_eq (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ A : ℝ≥0∞, A < ⊤ ∧ ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric (range Tr.inclusion)ᶜ =
         A * ENNReal.ofReal (Real.exp (-S)) := by
-  obtain ⟨Tr₀, hT⟩ := exists_depth_tower_HGD H
+  obtain ⟨Tr₀, hT⟩ := exists_depth_tower H
   refine ⟨∑ i, Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
     (Tr₀.cusp i).torusMetric univ, ?_, fun S hS => ?_⟩
   · rw [← Tr₀.volume_compl_range_inclusion]
@@ -25,12 +25,12 @@ theorem exists_truncation_tail_volume_eq_HGD (H : FiniteVolumeHyperbolicModel.{u
     refine ⟨Tr, ?_⟩
     rw [hTr, Tr₀.volume_iUnion_cusp_tail (fun _ => S) (fun _ => hS), Finset.sum_mul]
 
-theorem exists_truncation_tail_volume_lt_HGD (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_truncation_tail_volume_lt (H : FiniteVolumeHyperbolicModel.{u})
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ Tr : HyperbolicTruncation H,
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric (range Tr.inclusion)ᶜ <
         ε := by
-  obtain ⟨A, hA, hS⟩ := exists_truncation_tail_volume_eq_HGD H
+  obtain ⟨A, hA, hS⟩ := exists_truncation_tail_volume_eq H
   have h1 : Tendsto (fun S : ℝ => ENNReal.ofReal (Real.exp (-S))) atTop (𝓝 0) := by
     simpa using ENNReal.tendsto_ofReal Real.tendsto_exp_neg_atTop_nhds_zero
   have h2 : Tendsto (fun S : ℝ => A * ENNReal.ofReal (Real.exp (-S))) atTop (𝓝 (A * 0)) :=
@@ -40,12 +40,12 @@ theorem exists_truncation_tail_volume_lt_HGD (H : FiniteVolumeHyperbolicModel.{u
   obtain ⟨Tr, hTr⟩ := hS S hS0
   exact ⟨Tr, hTr ▸ hlt⟩
 
-theorem exists_core_volume_ge_HGD (H : FiniteVolumeHyperbolicModel.{u}) {v : ℝ} (hv : 0 < v)
+theorem exists_core_volume_ge (H : FiniteVolumeHyperbolicModel.{u}) {v : ℝ} (hv : 0 < v)
     (hvol : ENNReal.ofReal v ≤
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ) :
     ∃ Tr : HyperbolicTruncation H, ENNReal.ofReal (3 * v / 4) ≤
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric (range Tr.inclusion) := by
-  obtain ⟨Tr, hTr⟩ := exists_truncation_tail_volume_lt_HGD H
+  obtain ⟨Tr, hTr⟩ := exists_truncation_tail_volume_lt H
     (ε := ENNReal.ofReal (v / 4)) (ENNReal.ofReal_pos.mpr (by positivity))
   refine ⟨Tr, ?_⟩
   let μ := Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -144,7 +145,7 @@ theorem BoundedGeometryNormalChartData.mapsTo_tail
   let F := stageComparisonMap inp P Lphi s hs k l (chart := d.chart)
   intro x hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le
+    Metric.closedBall_subset_closedBall hR0s.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by
@@ -379,7 +380,7 @@ theorem BoundedGeometryNormalChartData.return_tail
   intro x hx
   have hy := hmap k l hkMap hlMap hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le
+    Metric.closedBall_subset_closedBall hR0s.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by

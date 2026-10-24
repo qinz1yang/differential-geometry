@@ -6,6 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
 import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+import DifferentialGeometry.Analysis.Calculus.Taylor
 
 set_option autoImplicit false
 noncomputable section
@@ -82,32 +83,9 @@ private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
     (∀ j ≤ k, iteratedDeriv j f 0 = 0) ∧
       ((k + 1).factorial : ℝ)⁻¹ * iteratedDeriv (k + 1) f 0 =
         c 0 / ((k + 1 : ℕ) : ℝ) := by
-  have hs : (fun t => c t - c 0) =o[𝓝 (0 : ℝ)] (fun _ => (1 : ℝ)) := by
-    apply (isLittleO_one_iff ℝ).mpr
-    simpa only [sub_self] using hc.tendsto.sub_const (c 0)
-  have hm := hs.mul_isBigO (isBigO_refl (fun t : ℝ => t ^ k) (𝓝 0))
-  have ha : (fun t => deriv f t - c 0 * t ^ k) =o[𝓝 (0 : ℝ)]
-      (fun t => t ^ k) := by
-    apply hm.congr'
-    · filter_upwards [hfactor] with t ht
-      rw [ht]
-      ring
-    · exact Eventually.of_forall (fun t => one_mul (t ^ k))
-  have hg : ContDiff ℝ ∞ (deriv f) := hf.deriv'
-  obtain ⟨hlower, htop⟩ := scalar_jets_of_monomial_asymptotic hg ha
-  refine ⟨?_, ?_⟩
-  · intro j hj
-    cases j with
-    | zero => simpa using hvalue
-    | succ j =>
-      rw [iteratedDeriv_succ']
-      exact hlower j (by omega)
-  · calc
-      _ = (((k + 1 : ℕ) : ℝ))⁻¹ *
-          ((k.factorial : ℝ)⁻¹ * iteratedDeriv k (deriv f) 0) := by
-        rw [iteratedDeriv_succ', Nat.factorial_succ, Nat.cast_mul, mul_inv_rev]
-        ring
-      _ = c 0 / ((k + 1 : ℕ) : ℝ) := by rw [htop]; ring
+  have h := Calculus.jets_of_derivative_factor hf hvalue hc hfactor
+  refine ⟨h.1, ?_⟩
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using h.2
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 

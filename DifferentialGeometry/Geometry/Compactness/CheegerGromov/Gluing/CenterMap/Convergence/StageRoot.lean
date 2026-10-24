@@ -813,7 +813,7 @@ theorem HasStageRootCube.symm_dist_tail
   have hdeltaEps : delta ≤ eps / 4 := min_le_right _ _
   have hseg : segment Real (Phi3 n k l z) z ⊆ U alpha := by
     refine (segment_subset_closedBall_right _ _).trans ?_
-    refine (Metric.closedBall_subset_closedBall (hcoord.trans hdeltaEta)).trans ?_
+    refine (_root_.Metric.closedBall_subset_closedBall (hcoord.trans hdeltaEta)).trans ?_
     exact (Metric.closedBall_subset_cthickening hz eta).trans
       (hetaSub.trans (interior_subset.trans hC1U))
   obtain ⟨hRad, hExp, _hMaps⟩ :=
@@ -943,7 +943,7 @@ theorem HasSupportedCenterMapConvergence.points_dist_tail
   have hseg : segment Real z
       (stagePointsSub inp P L phi hphi alpha k l z gamma) ⊆ U alpha := by
     refine (segment_subset_closedBall_left _ _).trans ?_
-    refine (Metric.closedBall_subset_closedBall (hcoord.trans hdeltaEta)).trans ?_
+    refine (_root_.Metric.closedBall_subset_closedBall (hcoord.trans hdeltaEta)).trans ?_
     exact (Metric.closedBall_subset_cthickening hz eta).trans
       (hetaSub.trans (interior_subset.trans hC1U))
   obtain ⟨hRad, hExp, _hMaps⟩ :=
@@ -1037,7 +1037,7 @@ theorem BoundedGeometryNormalChartData.points_dist_tail
   have hdeltaEta : delta ≤ eta := min_le_left _ _
   have hseg : segment Real z target ⊆ U alpha := by
     refine (segment_subset_closedBall_left _ _).trans ?_
-    refine (Metric.closedBall_subset_closedBall
+    refine (_root_.Metric.closedBall_subset_closedBall
       (hcoord.le.trans hdeltaEta)).trans ?_
     exact (Metric.closedBall_subset_cthickening hz eta).trans
       (hetaSub.trans (interior_subset.trans hC1U))

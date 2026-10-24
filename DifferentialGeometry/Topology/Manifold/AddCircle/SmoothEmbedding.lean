@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Manifold.Quotient
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 open Set
 open scoped Manifold ContDiff

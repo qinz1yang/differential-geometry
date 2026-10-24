@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem cos_comparisonAngle_one_eq_O8 {X : Type*} [MetricSpace X] (x A y : X)
+theorem cos_comparisonAngle_one_eq {X : Type*} [MetricSpace X] (x A y : X)
     (hA : A ≠ x) (hy : y ≠ x) :
     Real.cos (comparisonAngleNegCurvature 1 (dist x A) (dist x y) (dist A y)) =
       hyperbolicComparisonCosine 1 (dist x A) (dist x y) (dist A y) := by
@@ -39,7 +39,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem inner_le_cos_comparisonAngle_O8
+theorem inner_le_cos_comparisonAngle
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o x A B : M) {R : ℝ}
     (hx : x ∈ Metric.ball o R) (hA : A ∈ Metric.ball o R) (hB : B ∈ Metric.ball o R)
@@ -49,11 +49,11 @@ theorem inner_le_cos_comparisonAngle_O8
     (hVB : intrinsicGeodesic g hEnorm x V (dist x B) = B)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2)) :
     g.inner x U V ≤ Real.cos (comparisonAngleNegCurvature 1 (dist x A) (dist x B) (dist A B)) := by
-  rw [cos_comparisonAngle_one_eq_O8 x A B hAx hBx]
+  rw [cos_comparisonAngle_one_eq x A B hAx hBx]
   exact inner_le_hyperbolicComparisonCosine_of_sectional_lower_bound_on_eight_ball
     g hEnorm o x A B one_pos hx hA hB hAx hBx U V hU hV hUA hVB hsec
 
-theorem hinge_linear_O8
+theorem hinge_linear
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o x A y : M) {R a₀ A₀ : ℝ}
     (hx : x ∈ Metric.ball o R) (hA : A ∈ Metric.ball o R) (hy : y ∈ Metric.ball o R)
@@ -68,7 +68,7 @@ theorem hinge_linear_O8
       (4 * cosh (A₀ + 1) / sinh a₀) * dist x y ^ 2 := by
   by_cases hyx : y = x
   · subst hyx; simp
-  have hin := inner_le_cos_comparisonAngle_O8 g hEnorm o x A y hx hA hy hAx hyx U V hU hV hUA
+  have hin := inner_le_cos_comparisonAngle g hEnorm o x A y hx hA hy hAx hyx U V hU hV hUA
     hVy hsec
   have hfd := abs_dist_sub_add_cos_comparisonAngleNegCurvature_one_le x y A ha₀ har hrA
     (dist_pos.mpr (Ne.symm hyx)) ht1 hta
@@ -85,10 +85,10 @@ section Packet
 
 variable {ι : Type*}
 
-theorem packet_opposite_inner_O8
+theorem packet_opposite_inner
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o : M) {R δ : ℝ} {W : Set M} {a b : ι → M}
-    (hpacket : PairedComparisonPacket δ W a b) (hδ : δ ≤ Real.pi)
+    (hpacket : PairedAngleComparison δ W a b) (hδ : δ ≤ Real.pi)
     (x : M) (hxW : x ∈ W) (i : ι)
     (hx : x ∈ Metric.ball o R) (hA : a i ∈ Metric.ball o R) (hB : b i ∈ Metric.ball o R)
     (hAx : a i ≠ x) (hBx : b i ≠ x) (U V : TangentSpace I x)
@@ -97,7 +97,7 @@ theorem packet_opposite_inner_O8
     (hVB : intrinsicGeodesic g hEnorm x V (dist x (b i)) = b i)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2)) :
     g.inner x U V < -Real.cos δ := by
-  have hin := inner_le_cos_comparisonAngle_O8 g hEnorm o x (a i) (b i) hx hA hB hAx hBx U V hU hV
+  have hin := inner_le_cos_comparisonAngle g hEnorm o x (a i) (b i) hx hA hB hAx hBx U V hU hV
     hUA hVB hsec
   have hop := hpacket.opposite x hxW i
   have hmem := comparisonAngleNegCurvature_mem_Icc 1 (dist x (a i)) (dist x (b i))
@@ -106,10 +106,10 @@ theorem packet_opposite_inner_O8
   rw [Real.cos_pi_sub] at hc
   linarith
 
-theorem packet_cross_inner_O8
+theorem packet_cross_inner
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o : M) {R δ : ℝ} {W : Set M} {a b : ι → M}
-    (hpacket : PairedComparisonPacket δ W a b) (hδ : δ ≤ Real.pi / 2)
+    (hpacket : PairedAngleComparison δ W a b) (hδ : δ ≤ Real.pi / 2)
     (x : M) (hxW : x ∈ W) (i j : ι) (hij : i ≠ j)
     (u v : M) (hu : u ∈ ({a i, b i} : Set M)) (hv : v ∈ ({a j, b j} : Set M))
     (hx : x ∈ Metric.ball o R) (hA : u ∈ Metric.ball o R) (hB : v ∈ Metric.ball o R)
@@ -119,7 +119,7 @@ theorem packet_cross_inner_O8
     (hVB : intrinsicGeodesic g hEnorm x V (dist x v) = v)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2)) :
     g.inner x U V < Real.sin δ := by
-  have hin := inner_le_cos_comparisonAngle_O8 g hEnorm o x u v hx hA hB hAx hBx U V hU hV
+  have hin := inner_le_cos_comparisonAngle g hEnorm o x u v hx hA hB hAx hBx U V hU hV
     hUA hVB hsec
   have hcr := hpacket.cross x hxW i j hij u hu v hv
   have hmem := comparisonAngleNegCurvature_mem_Icc 1 (dist x u) (dist x v) (dist u v)

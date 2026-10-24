@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -42,7 +43,7 @@ private theorem overlap_witness_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases eq_of_heq hx
   exact hW
 
-theorem canonical_of_overlap_C11RD {A B : ObservedHistory.{u}}
+theorem canonical_of_overlap {A B : ObservedHistory.{u}}
     {tA : Icc (0 : ℝ) A.horizon} {tB : Icc (0 : ℝ) B.horizon}
     (hstage : A.stageAt tA = B.stageAt tB)
     (hmetric : HEq (A.stageMetric (A.activeStage tA) tA) (B.stageMetric (B.activeStage tB) tB))
@@ -60,7 +61,7 @@ theorem canonical_of_overlap_C11RD {A B : ObservedHistory.{u}}
   have hs := overlap_scalar_eq_C11RD hstage hmetric hxy
   exact overlap_witness_C11RD hstage.symm hmetric.symm hxy.symm (hB _ (by rw [← hs]; exact hx))
 
-theorem canonical_restrict_C11RD (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
+theorem canonical_restrict (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
     (ρ : ℝ → ℝ) (E : ℝ) (haE : (a : ℝ) < E) {ε C1 C2 : ℝ}
     (hH : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < E →
       ∀ x : (H.toHistory.stageAt t).Carrier,
@@ -78,10 +79,10 @@ theorem canonical_restrict_C11RD (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ
   intro t
   let tH : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, t.2.1, t.2.2.trans a.2.2⟩
   have htE : (tH : ℝ) < E := t.2.2.trans_lt haE
-  exact canonical_of_overlap_C11RD (H.toHistory.restrict_stageAt a t)
+  exact canonical_of_overlap (H.toHistory.restrict_stageAt a t)
     (H.toHistory.restrict_sliceMetric a t) (hH tH htE)
 
-theorem canonical_old_of_prefix_C11RD {H J : RetainedCoreHistory.{u}}
+theorem canonical_old_of_prefix {H J : RetainedCoreHistory.{u}}
     (hIJ : H.toHistory.IsPrefixOf J.toHistory) (ρH ρJ : ℝ → ℝ) (E : ℝ) (hE : H.horizon = E)
     (hρ : ∀ t : ℝ, t ≤ E → ρJ t = ρH t) {ε C1 C2 : ℝ}
     (hH : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < E →
@@ -99,10 +100,10 @@ theorem canonical_old_of_prefix_C11RD {H J : RetainedCoreHistory.{u}}
   intro t htE x hx
   let tOld : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, t.2.1, htE.le.trans_eq hE.symm⟩
   rw [hρ t htE.le] at hx
-  exact canonical_of_overlap_C11RD (hIJ.stageAt_eq tOld).symm (hIJ.sliceMetric_heq tOld).symm
+  exact canonical_of_overlap (hIJ.stageAt_eq tOld).symm (hIJ.sliceMetric_heq tOld).symm
     (hH tOld htE) x hx
 
-theorem canonical_tail_of_closed_C11RD (J : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ)
+theorem canonical_tail_of_closed (J : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ)
     (E B Q b : ℝ) (hJB : J.horizon = B) (hE0 : 0 ≤ E) (hEB : E < B) (hbE : b ≤ E)
     (hthr : ∀ t : ℝ, E ≤ t → t < B → Q ≤ (ρ t ^ 2)⁻¹) {ε C1 C2 : ℝ}
     (closed : ∀ T : Icc (0 : ℝ) J.horizon, (T : ℝ) < J.horizon →
@@ -132,11 +133,11 @@ theorem canonical_tail_of_closed_C11RD (J : RetainedCoreHistory.{u}) (ρ : ℝ �
     linarith
   have htT : (t : ℝ) ≤ (T : ℝ) := (le_max_right E (t : ℝ)).trans hmaxT.le
   let tO : Icc (0 : ℝ) (J.restrict T).toHistory.horizon := ⟨(t : ℝ), t.property.1, htT⟩
-  exact canonical_of_overlap_C11RD (J.toHistory.restrict_stageAt T tO).symm
+  exact canonical_of_overlap (J.toHistory.restrict_stageAt T tO).symm
     (J.toHistory.restrict_sliceMetric T tO).symm
     (closed T hbuffer tO (hbE.trans hEt)) x (lt_of_le_of_lt (hthr t hEt htB) hx)
 
-theorem canonical_step_C11RD {H J : RetainedCoreHistory.{u}}
+theorem canonical_step {H J : RetainedCoreHistory.{u}}
     (hIJ : H.toHistory.IsPrefixOf J.toHistory) (ρH ρJ : ℝ → ℝ) (E B Q b : ℝ)
     (hE : H.horizon = E) (hJB : J.horizon = B) (hE0 : 0 ≤ E) (hEB : E < B) (hbE : b ≤ E)
     (hρ : ∀ t : ℝ, t ≤ E → ρJ t = ρH t)
@@ -163,11 +164,11 @@ theorem canonical_step_C11RD {H J : RetainedCoreHistory.{u}}
           W.capTubeHasNeckChart ε := by
   intro t htB x hx
   by_cases htE : (t : ℝ) < E
-  · exact canonical_old_of_prefix_C11RD hIJ ρH ρJ E hE hρ hH t htE x hx
-  · exact canonical_tail_of_closed_C11RD J ρJ E B Q b hJB hE0 hEB hbE hthr closed t
+  · exact canonical_old_of_prefix hIJ ρH ρJ E hE hρ hH t htE x hx
+  · exact canonical_tail_of_closed J ρJ E B Q b hJB hE0 hEB hbE hthr closed t
       (le_of_not_gt htE) htB x hx
 
-theorem canonical_vacuous_C11RD (H : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) :
+theorem canonical_vacuous (H : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) :
     ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < 0 →
       ∀ x : (H.toHistory.stageAt t).Carrier,
         (ρ t ^ 2)⁻¹ < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x →
@@ -176,7 +177,7 @@ theorem canonical_vacuous_C11RD (H : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ)
           W.capTubeHasNeckChart ε :=
   fun t ht => absurd t.2.1 (not_le.2 ht)
 
-theorem canonical_chain_C11RD (H : ℕ → RetainedCoreHistory.{u}) (ρ : ℕ → ℝ → ℝ)
+theorem canonical_chain (H : ℕ → RetainedCoreHistory.{u}) (ρ : ℕ → ℝ → ℝ)
     (E Q b : ℕ → ℝ) {ε C1 C2 : ℝ} (hE0 : E 0 = 0) (hHE : ∀ n, (H n).horizon = E n)
     (hEnonneg : ∀ n, 0 ≤ E n) (hEB : ∀ n, E n < E (n + 1)) (hbE : ∀ n, b n ≤ E n)
     (hprefix : ∀ n, (H n).toHistory.IsPrefixOf (H (n + 1)).toHistory)
@@ -203,9 +204,9 @@ theorem canonical_chain_C11RD (H : ℕ → RetainedCoreHistory.{u}) (ρ : ℕ �
   induction n with
   | zero =>
     rw [hE0]
-    exact canonical_vacuous_C11RD (H 0) (ρ 0) ε C1 C2
+    exact canonical_vacuous (H 0) (ρ 0) ε C1 C2
   | succ n ih =>
-    exact canonical_step_C11RD (hprefix n) (ρ n) (ρ (n + 1)) (E n) (E (n + 1)) (Q n) (b n)
+    exact canonical_step (hprefix n) (ρ n) (ρ (n + 1)) (E n) (E (n + 1)) (Q n) (b n)
       (hHE n) (hHE (n + 1)) (hEnonneg n) (hEB n) (hbE n) (hρ n) (hthr n) ih (closed n)
 
 end DifferentialGeometry.RicciFlow.LongTime

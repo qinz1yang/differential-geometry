@@ -12,7 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-def partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞) :
+def partialDiffeoSubtype (G : PartialDiffeomorph I I N N ∞) :
     (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N) ≃ₘ⟮I, I⟯
       (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) where
   toFun x := ⟨G x.1, G.map_source x.2⟩
@@ -27,15 +27,15 @@ def partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞) :
     exact G.symm.contMDiffOn.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ N] in
-theorem mfderiv_partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞)
+theorem mfderiv_partialDiffeoSubtype (G : PartialDiffeomorph I I N N ∞)
     (x : (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N)) (v : TangentSpace I x) :
-    mfderiv I I (partialDiffeoSubtype_S12 G) x v = mfderiv I I G x.1 v := by
+    mfderiv I I (partialDiffeoSubtype G) x v = mfderiv I I G x.1 v := by
   have h1 : (Subtype.val : (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) → N) ∘
-      (partialDiffeoSubtype_S12 G) = G ∘ (Subtype.val) := rfl
+      (partialDiffeoSubtype G) = G ∘ (Subtype.val) := rfl
   have e1 := mfderiv_comp (I := I) (I' := I) (I'' := I) x
     ((contMDiff_subtype_val (I := I) (n := ∞)).mdifferentiableAt (by simp)
-      (x := partialDiffeoSubtype_S12 G x))
-    ((partialDiffeoSubtype_S12 G).contMDiff.mdifferentiableAt (by simp))
+      (x := partialDiffeoSubtype G x))
+    ((partialDiffeoSubtype G).contMDiff.mdifferentiableAt (by simp))
   have e2 := mfderiv_comp (I := I) (I' := I) (I'' := I) x
     ((G.contMDiffOn.contMDiffAt (G.open_source.mem_nhds x.2)).mdifferentiableAt (by simp))
     ((contMDiff_subtype_val (I := I) (n := ∞)).mdifferentiableAt (by simp) (x := x))
@@ -46,7 +46,7 @@ theorem mfderiv_partialDiffeoSubtype_S12 (G : PartialDiffeomorph I I N N ∞)
   exact this.symm
 
 set_option backward.isDefEq.respectTransparency false in
-theorem orientation_propagate_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
+theorem orientation_propagate {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (hconn : IsPreconnected G.target) (O : ManifoldOrientation I N n) {y0 : N}
     (hy0 : y0 ∈ G.source)
     (h0 : Orientation.map (Fin n)
@@ -58,14 +58,14 @@ theorem orientation_propagate_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
       (O.orientation y) = O.orientation (G y) := by
   have : PreconnectedSpace (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) :=
     isPreconnected_iff_preconnectedSpace.mp hconn
-  let e := partialDiffeoSubtype_S12 G
+  let e := partialDiffeoSubtype G
   have key : ∀ x : (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N),
       (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv =
         ((G.isLocalDiffeomorphAt I I ∞ x.2).mfderivToContinuousLinearEquiv (by simp)
           |>.toLinearEquiv : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (e x)) := by
     intro x
     ext v
-    exact mfderiv_partialDiffeoSubtype_S12 G x v
+    exact mfderiv_partialDiffeoSubtype G x v
   have hP := Diffeomorph.preservesOrientation_of_eq_at e (O.restrictOpen _) (O.restrictOpen _)
     ⟨y0, hy0⟩ (by
       rw [key]
@@ -74,7 +74,7 @@ theorem orientation_propagate_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
   rw [key] at this
   exact this
 
-theorem orientation_of_eventuallyEq_id_S12 {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
+theorem orientation_of_eventuallyEq_id {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (O : ManifoldOrientation I N n) {y0 : N} (hy0 : y0 ∈ G.source)
     (h : G =ᶠ[nhds y0] id) :
     Orientation.map (Fin n)

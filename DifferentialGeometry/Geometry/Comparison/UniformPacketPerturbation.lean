@@ -17,16 +17,16 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u v w
 
-theorem PairedComparisonPacket.exists_uniform_metric_perturbation
+theorem PairedAngleComparison.exists_uniform_metric_perturbation
     {X : Type u} [MetricSpace X] {ι : Type w} {q : X} {a b : ι → X}
-    {τ δ a₀ A rmax : ℝ} (hpacket : PairedComparisonPacket τ {q} a b)
+    {τ δ a₀ A rmax : ℝ} (hpacket : PairedAngleComparison τ {q} a b)
     (hquality : τ < δ) (ha₀ : 0 < a₀) (hrmax : 0 < rmax)
     (hbounds : ∀ j : ι ⊕ ι, dist q (Sum.elim a b j) ∈ Icc a₀ A) :
     ∃ η r : ℝ, 0 < η ∧ 0 < r ∧ r < rmax ∧
       ∀ (Y : Type v) [MetricSpace Y] (y : Y) (c : ι ⊕ ι → Y),
         (∀ j, |dist y (c j) - dist q (Sum.elim a b j)| < η) →
         (∀ j k, |dist (c j) (c k) - dist (Sum.elim a b j) (Sum.elim a b k)| < η) →
-        PairedComparisonPacket δ (ball y (2 * r)) (c ∘ Sum.inl) (c ∘ Sum.inr) ∧
+        PairedAngleComparison δ (ball y (2 * r)) (c ∘ Sum.inl) (c ∘ Sum.inr) ∧
           ∀ z ∈ ball y (2 * r), ∀ j, dist z (c j) ∈ Icc (a₀ / 2) (A + 1) := by
   obtain ⟨ξ, hξ, hangle⟩ := comparisonAngleNegCurvature_uniform_stability_on_side_window
     (κ := 1) (Lmax := A + 1) (by norm_num) (half_pos ha₀) (sub_pos.mpr hquality)

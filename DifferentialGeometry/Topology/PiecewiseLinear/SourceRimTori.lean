@@ -84,7 +84,7 @@ open Classical in
 theorem exists_section34_source_rim_torus
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (hK : IsCombinatorialManifold 3 𝒦.complex)
-    (s : Section34SimplexIndex 𝒦 3) (c : OpenPartialHomeomorph M₂ E3)
+    (s : SimplexIndex 𝒦 3) (c : OpenPartialHomeomorph M₂ E3)
     (hbodyc : h '' simplexBody 𝒦 s.1 ⊆ c.source) :
     ∃ (S : Set E3) (O : Set M₁), IsSpine S (c '' (h '' simplexRim 𝒦 s.1)) ∧
       IsOpen O ∧ simplexRim 𝒦 s.1 ⊆ O ∧ O ⊆ U ∧
@@ -188,20 +188,20 @@ open Classical in
 theorem exists_section34_source_rim_tori
     (hV : IsOpen V) (hg : IsEmbedding (V.domRestrict g))
     (𝒦 : LocallyFinitePLPieceIn A 3 X V) (hK : IsCombinatorialManifold 3 𝒦.complex)
-    {η : X → ℝ} {H : Finset A → Set Y} (hH : Section34CarrierControl V 𝒦 g η H) :
-    ∃ (ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph Y E3)
-      (Sd : Section34SimplexIndex 𝒦 3 → Set E3)
-      (O : Section34SimplexIndex 𝒦 3 → Set X),
+    {η : X → ℝ} {H : Finset A → Set Y} (hH : CarrierControl V 𝒦 g η H) :
+    ∃ (ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph Y E3)
+      (Sd : SimplexIndex 𝒦 3 → Set E3)
+      (O : SimplexIndex 𝒦 3 → Set X),
       (∀ s, ct s ∈ (plGroupoid 3).maximalAtlas Y ∧ H s.1 ⊆ (ct s).source) ∧
       (∀ s, IsSpine (Sd s) (ct s '' (g '' simplexRim 𝒦 s.1))) ∧
       (∀ s, IsOpen (O s)) ∧ (∀ s, simplexRim 𝒦 s.1 ⊆ O s) ∧
       (∀ s, O s ⊆ V) ∧ (∀ s, g '' O s ⊆ (ct s).source) ∧
       ∀ s, ct s '' (g '' O s) ⊆ interior (Sd s) := by
-  have hchart : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hchart : ∀ s : SimplexIndex 𝒦 3,
       ∃ c ∈ (plGroupoid 3).maximalAtlas Y, H s.1 ⊆ c.source :=
     fun s => hH.2.2.2.2.2 s.1 s.2.1
   choose ct hct hHct using hchart
-  have hbody : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hbody : ∀ s : SimplexIndex 𝒦 3,
       g '' simplexBody 𝒦 s.1 ⊆ (ct s).source := by
     intro s
     apply Subset.trans _ (hHct s)

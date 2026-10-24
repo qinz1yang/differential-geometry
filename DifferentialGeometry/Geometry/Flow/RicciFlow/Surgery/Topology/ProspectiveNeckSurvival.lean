@@ -11,8 +11,8 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -133,6 +133,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
 set_option autoImplicit false
 
@@ -1241,20 +1245,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem exists_strict_subsequence_above_offsets
     (rho offset : ℕ → ℕ) (hrho : StrictMono rho) :
     ∃ k : ℕ → ℕ, StrictMono k ∧ ∀ i, ∀ n ≤ i, offset n ≤ rho (k i) := by
-  let k : ℕ → ℕ := fun i => i + (Finset.range (i+1)).sup offset
-  have hk : StrictMono k := by
-    apply strictMono_nat_of_lt_succ
-    intro i
-    have hm : (Finset.range (i+1)).sup offset ≤ (Finset.range (i+1+1)).sup offset :=
-      Finset.sup_mono (Finset.range_mono (by omega))
-    dsimp [k]
-    omega
-  refine ⟨k,hk,?_⟩
+  let T : ℕ → ℕ := fun i => (Finset.range (i + 1)).sup offset
+  obtain ⟨k, hk, hkT⟩ :=
+    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge T
+  refine ⟨k, hk, ?_⟩
   intro i n hn
-  have hbound : offset n ≤ (Finset.range (i+1)).sup offset :=
-    Finset.le_sup (Finset.mem_range.mpr (by omega))
-  have hle : (Finset.range (i+1)).sup offset ≤ k i := by dsimp [k]; omega
-  exact hbound.trans (hle.trans (hrho.id_le (k i)))
+  exact (Finset.le_sup (Finset.mem_range.mpr (by omega))).trans
+    ((hkT i).trans (hrho.id_le (k i)))
 
 private theorem eventually_subset_growing_neckBuffer
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
@@ -2579,37 +2576,6 @@ end
 end
 
 section
-open Set Filter
-open scoped Topology
-
-private theorem exists_strict_subsequence_satisfying_finite_prefix
-    (P : ℕ → ℕ → Prop) (hP : ∀ n, ∀ᶠ i in atTop, P n i) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ i n, n ≤ i → P n (f i) := by
-  classical
-  have hfinite (i : ℕ) : ∀ᶠ j in atTop, ∀ n ≤ i, P n j := by
-    have hh := (Finset.range (i+1)).finite_toSet.eventually_all.mpr
-      (fun n _ => hP n)
-    simpa only [Finset.mem_coe,Finset.mem_range,Nat.lt_succ_iff] using hh
-  choose bound hbound using fun i => eventually_atTop.mp (hfinite i)
-  let f : ℕ → ℕ := fun i => i + (Finset.range (i+1)).sup bound
-  have hf : StrictMono f := by
-    apply strictMono_nat_of_lt_succ
-    intro i
-    have hm : (Finset.range (i+1)).sup bound ≤ (Finset.range (i+1+1)).sup bound :=
-      Finset.sup_mono (Finset.range_mono (by omega))
-    dsimp [f]
-    omega
-  refine ⟨f,hf,?_⟩
-  intro i n hn
-  have hi : bound i ≤ f i := by
-    have hh : bound i ≤ (Finset.range (i+1)).sup bound :=
-      Finset.le_sup (Finset.mem_range.mpr (by omega))
-    dsimp [f]
-    omega
-  exact hbound i (f i) hi n hn
-end
-
-section
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
@@ -2680,7 +2646,8 @@ private theorem exists_growing_selected_neck_trace_subsequence
     refine ⟨?_,hpreci.le,hki,?_⟩
     · exact lt_inv_of_lt_inv₀ (O i).delta_pos hsmalli
     · simpa only [Nat.cast_add] using htr
-  obtain ⟨f,hf,hfP⟩ := exists_strict_subsequence_satisfying_finite_prefix P hP
+  obtain ⟨f,hf,hfP⟩ :=
+    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_forall_of_eventually hP
   have hi := fun i => hfP i i le_rfl
   choose first hle hstart htr using fun i => (hi i).2.2.2
   refine ⟨f,hf,first,hle,radius,?_,?_,?_,?_,?_,?_,?_,?_,hstart,htr⟩

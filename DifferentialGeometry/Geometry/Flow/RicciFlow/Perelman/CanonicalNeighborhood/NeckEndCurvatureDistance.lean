@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckCurvatureDistance
 import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 import DifferentialGeometry.Topology.DenseEmbedding
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

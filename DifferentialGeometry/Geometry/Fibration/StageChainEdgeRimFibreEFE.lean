@@ -31,14 +31,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem cellBoundaryInclusion_isEmbedding_EFE (n : ℕ) :
+theorem cellBoundaryInclusion_isEmbedding (n : ℕ) :
     Topology.IsEmbedding (cellBoundaryInclusion n) := by
   refine Topology.IsEmbedding.of_comp ?_ continuous_subtype_val
     (g := (Subtype.val : ClosedCell n → EuclideanSpace ℝ (Fin n))) ?_
   · exact continuous_induced_rng.2 continuous_subtype_val
   · exact Topology.IsEmbedding.subtypeVal
 
-theorem circle_range_eq_boundary_EFE {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
+theorem circle_range_eq_boundary {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
     {d : CellBoundary 2 → Y} (hf : Topology.IsEmbedding f) (hd : Topology.IsEmbedding d)
     (hsub : range f ⊆ range d) : range f = range d := by
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 1)) (CellBoundary 2) :=
@@ -59,7 +59,7 @@ theorem circle_range_eq_boundary_EFE {Y : Type*} [TopologicalSpace Y] {f : Circl
 
 namespace Gaf02Chain
 
-theorem edgeRim_data_eq_of_E_eq_EFE {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
+theorem edgeRim_data_eq_of_E_eq {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V} (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {x y : X}
     (h : C.E x = C.E y) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E x) =
@@ -79,21 +79,21 @@ end Gaf02Chain
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem circleFibre_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleFibre_circle (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ C.toChain.circleBase_BAS) :
+    (hw : w ∈ C.toChain.circleBase) :
     ∃ f : Circle → X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
       range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
         (C.toChain.E p)) ⁻¹' {w} := by
-  have hW : w ∈ C.toChain.finalBase_BAS 0 := ((C.gaf07_circle_row_GAFD hβ hd).1.1 ▸ hw).1
-  have hmem : (⟨w, hW⟩ : C.toChain.finalBase_BAS 0) ∈ C.circleBaseOpens_EFE :=
-    (Set.ext_iff.mp (C.circleBaseOpens_eq_EFE hβ hd) ⟨w, hW⟩).mpr hw
-  obtain ⟨f, hf, hrf⟩ := C.circleProj_circle_EFE hβ hd ⟨⟨w, hW⟩, hmem⟩
-  exact ⟨f, hf, hrf.trans (C.circleProj_fibre_EFE _)⟩
+  have hW : w ∈ C.toChain.finalBase 0 := ((C.circle_row hβ hd).1.1 ▸ hw).1
+  have hmem : (⟨w, hW⟩ : C.toChain.finalBase 0) ∈ C.circleBaseOpens :=
+    (Set.ext_iff.mp (C.circleBaseOpens_eq hβ hd) ⟨w, hW⟩).mpr hw
+  obtain ⟨f, hf, hrf⟩ := C.circleProj_circle hβ hd ⟨⟨w, hW⟩, hmem⟩
+  exact ⟨f, hf, hrf.trans (C.circleProj_fibre _)⟩
 
 theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
@@ -114,7 +114,7 @@ theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cad
     (hT : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
       (C.toChain.E q₀)) / C.toChain.scale q₀ = 4 * Δ)
     (hX₁ : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q₀) ∈
-      C.toChain.circleBase_BAS) :
+      C.toChain.circleBase) :
     {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x) =
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E q₀) ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
@@ -122,9 +122,9 @@ theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cad
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
         {(gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q₀)} := by
   have hπ0 : ∀ y, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y :=
-    gafStageQ_zero_starProjection_BAS P.toLocalChartPackets
-  obtain ⟨f, hf, hrf⟩ := C.circleFibre_circle_EFE hβ hd hX₁
-  obtain ⟨φ, hφ, -, hbd⟩ := C.toGaf02ChainE.edp04_fibre_disk_of_mem_EFE hΔ2 hc hϑ hε0 hε hμ hτ
+    gafStageQ_zero_starProjection P.toLocalChartPackets
+  obtain ⟨f, hf, hrf⟩ := C.circleFibre_circle hβ hd hX₁
+  obtain ⟨φ, hφ, -, hbd⟩ := C.toGaf02ChainE.fibre_disk_of_mem hΔ2 hc hϑ hε0 hε hμ hτ
     hσc hb hγc hγc1 hβc1 hwit hT.le
   have hfibE : ∀ y : X, y ∈ range f →
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E y) =
@@ -137,11 +137,11 @@ theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cad
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q₀) :=
           (Set.ext_iff.mp hrf y).mp hy
       exact (hπ0 _).symm.trans (h.trans (hπ0 _))
-    obtain ⟨hp, ht⟩ := C.toChain.edgeRim_data_eq_of_E_eq_EFE hy'
+    obtain ⟨hp, ht⟩ := C.toChain.edgeRim_data_eq_of_E_eq hy'
     exact ⟨hp, ht.trans hT⟩
   have hdemb : Topology.IsEmbedding (φ ∘ cellBoundaryInclusion 2) :=
-    hφ.isEmbedding.comp (cellBoundaryInclusion_isEmbedding_EFE 2)
-  have hkern := circle_range_eq_boundary_EFE hf.isEmbedding hdemb (by
+    hφ.isEmbedding.comp (cellBoundaryInclusion_isEmbedding 2)
+  have hkern := circle_range_eq_boundary hf.isEmbedding hdemb (by
     intro y hy
     exact hbd.symm ▸ hfibE y hy)
   exact hbd.symm.trans (hkern.symm.trans hrf)

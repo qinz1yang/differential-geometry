@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,16 +12,16 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def normFamily_S50 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (t : ℝ) : Q.Metric :=
+def normFamily (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (t : ℝ) : Q.Metric :=
   if h : 0 < t then scaleMetric t⁻¹ (inv_pos.mpr h) (G t) else G t
 
 theorem normFamily_S50_of_pos (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {t : ℝ}
-    (ht : 0 < t) : normFamily_S50 Q G t = scaleMetric t⁻¹ (inv_pos.mpr ht) (G t) := by
-  simp [normFamily_S50, ht]
+    (ht : 0 < t) : normFamily Q G t = scaleMetric t⁻¹ (inv_pos.mpr ht) (G t) := by
+  simp [normFamily, ht]
 
-theorem metricSmoothUpTo_normFamily_S50 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric)
+theorem metricSmoothUpTo_normFamily (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric)
     {a b : ℝ} (ha : 0 < a) (hG : Q.MetricSmoothUpTo G (Icc a b)) :
-    Q.MetricSmoothUpTo (normFamily_S50 Q G) (Icc a b) := by
+    Q.MetricSmoothUpTo (normFamily Q G) (Icc a b) := by
   intro p t ht
   obtain ⟨U, hU, hp, hUb, V, hV, htV, A, hA, hEq⟩ := hG p t ht
   have htpos : 0 < t := ha.trans_le ht.1
@@ -41,29 +42,29 @@ theorem metricSmoothUpTo_normFamily_S50 (Q : OrientedThreeStage.{u}) (G : ℝ �
     change s⁻¹ * A (s, x) i j = _
     rw [hEq s ⟨hs.1.1, hs.2⟩ x hx i j, normFamily_S50_of_pos Q G hspos, scaleMetric_inner]
 
-theorem exists_small_derivNorm_S50 (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
+theorem exists_metricDerivNorm_le_of_metricSmoothUpTo (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
     (ha : 0 < a) (hε0 : 0 < ε0) (hG : Q.MetricSmoothUpTo G (Icc a (a + ε0))) {ε : ℝ} (hε : 0 < ε) :
     ∃ ε1 : ℝ, 0 < ε1 ∧ ε1 ≤ ε0 ∧ ∀ t : ℝ, a < t → t ≤ a + ε1 → ∀ (x : Q.Carrier) (j : ℕ), j ≤ 2 →
-      metricDerivNorm j (normFamily_S50 Q G t) (normFamily_S50 Q G a) (normFamily_S50 Q G a) x ≤ ε := by
-  have hĜ := metricSmoothUpTo_normFamily_S50 Q G ha hG
+      metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x ≤ ε := by
+  have hĜ := metricSmoothUpTo_normFamily Q G ha hG
   have hcomp : IsCompact (univ : Set Q.Carrier) := isCompact_univ
   have hj (j : ℕ) : ∀ᶠ t in 𝓝[Icc a (a + ε0)] a, ∀ x ∈ (univ : Set Q.Carrier),
-      metricDerivNorm j (normFamily_S50 Q G t) (normFamily_S50 Q G a) (normFamily_S50 Q G a) x < ε := by
+      metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x < ε := by
     have he (x : Q.Carrier) :
-        {q : ℝ × Q.Carrier | metricDerivNorm j (normFamily_S50 Q G q.1) (normFamily_S50 Q G a)
-          (normFamily_S50 Q G a) q.2 < ε} ∈ 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝 x := by
-      have h := (hĜ.metricDerivNorm_continuousOn Q (normFamily_S50 Q G a) (normFamily_S50 Q G a) j
+        {q : ℝ × Q.Carrier | metricDerivNorm j (normFamily Q G q.1) (normFamily Q G a)
+          (normFamily Q G a) q.2 < ε} ∈ 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝 x := by
+      have h := (hĜ.metricDerivNorm_continuousOn Q (normFamily Q G a) (normFamily Q G a) j
         (a, x) ⟨⟨le_rfl, by linarith⟩, mem_univ x⟩).eventually_lt_const
         (by simpa only [metricDerivNorm_self] using hε)
       simp only [nhdsWithin_prod_eq, nhdsWithin_univ] at h
       exact h
     have hprod : ∀ᶠ q in 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝ˢ (univ : Set Q.Carrier),
-        metricDerivNorm j (normFamily_S50 Q G q.1) (normFamily_S50 Q G a)
-          (normFamily_S50 Q G a) q.2 < ε :=
+        metricDerivNorm j (normFamily Q G q.1) (normFamily Q G a)
+          (normFamily Q G a) q.2 < ε :=
       hcomp.mem_prod_nhdsSet_of_forall (fun x _ => he x)
     exact hprod.curry.mono (fun _ ht => ht.self_of_nhdsSet)
   have hall : ∀ᶠ t in 𝓝[Icc a (a + ε0)] a, ∀ j ∈ Finset.range 3, ∀ x ∈ (univ : Set Q.Carrier),
-      metricDerivNorm j (normFamily_S50 Q G t) (normFamily_S50 Q G a) (normFamily_S50 Q G a) x < ε :=
+      metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x < ε :=
     (Filter.eventually_all_finset _).mpr (fun j _ => hj j)
   rw [nhdsWithin_Icc_eq_nhdsGE (by linarith)] at hall
   obtain ⟨u, hu, hsub⟩ := (mem_nhdsGE_iff_exists_Ico_subset).mp hall

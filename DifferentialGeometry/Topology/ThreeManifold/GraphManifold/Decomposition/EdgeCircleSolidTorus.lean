@@ -14,10 +14,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsEdgeTorus_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEdgeTorus : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothEdgeTorus_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothEdgeTorus : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem exists_solidTorus_of_edgeCirclePiece {W : CompactCarrier.{u}} (P : EdgeCirclePiece W) :

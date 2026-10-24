@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarGradientSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.CompleteDomain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVector
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 
@@ -10,7 +11,7 @@ open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

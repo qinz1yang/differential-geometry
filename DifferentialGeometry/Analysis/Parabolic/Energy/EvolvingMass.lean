@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 
 noncomputable section
 
@@ -112,62 +114,36 @@ theorem measurable_evolvingLocalizedSuperlevelIntegral
     (hlevel : Continuous level) :
     Measurable (fun t => ∫ x in {x : M | level t < u t x}, cutoff x ^ 2
       ∂(riemannianMeasureFamily (I := I) (M := M) g t)) := by
-  let ramp : ℕ → ℝ → M → ℝ := fun n t x =>
-    strictSuperlevelRamp n (u t x - level t)
-  let approximation : ℕ → ℝ → ℝ := fun n =>
-    evolvingLocalizedIntegral (I := I) (M := M) g cutoff (ramp n)
-  have happ_cont : ∀ n, Continuous (approximation n) := by
-    intro n
-    apply evolvingLocalizedIntegral_continuous
-      (I := I) (M := M) g cutoff (ramp n) hg hcutoff
-    exact (continuous_strictSuperlevelRamp n).comp
-      (hu.sub (hlevel.comp continuous_fst))
-  have hlim : ∀ t, Tendsto (fun n => approximation n t) atTop
-      (𝓝 (∫ x in {x : M | level t < u t x}, cutoff x ^ 2
-        ∂(riemannianMeasureFamily (I := I) (M := M) g t))) := by
-    intro t
-    let μ := riemannianMeasureFamily (I := I) (M := M) g t
-    let S : Set M := {x : M | level t < u t x}
-    let weight : M → ℝ := fun x => cutoff x ^ 2
-    let F : ℕ → M → ℝ := fun n x => weight x * ramp n t x
-    let : IsFiniteMeasure μ := by
-      dsimp only [μ, riemannianMeasureFamily_def]
-      exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-        (I := I) (M := M) (g t)
-    have hS : MeasurableSet S :=
-      (isOpen_lt continuous_const
-        (hu.comp (continuous_const.prodMk continuous_id))).measurableSet
-    have hweight_int : Integrable weight μ := by
-      exact (hcutoff.pow 2).integrable_of_hasCompactSupport
-        (HasCompactSupport.of_compactSpace _)
-    have hF_meas : ∀ n, AEStronglyMeasurable (F n) μ := by
-      intro n
-      exact ((hcutoff.pow 2).mul
-        ((continuous_strictSuperlevelRamp n).comp
-          ((hu.comp (continuous_const.prodMk continuous_id)).sub
-            continuous_const))).aestronglyMeasurable
-    have hbound : ∀ n, ∀ᵐ x ∂μ, ‖F n x‖ ≤ weight x := by
-      intro n
-      filter_upwards with x
-      rw [Real.norm_eq_abs, abs_of_nonneg
-        (mul_nonneg (sq_nonneg _) (strictSuperlevelRamp_nonneg _ _))]
-      exact mul_le_of_le_one_right (sq_nonneg _)
-        (strictSuperlevelRamp_le_one _ _)
-    have hpoint : ∀ᵐ x ∂μ,
-        Tendsto (fun n => F n x) atTop (𝓝 (S.indicator weight x)) := by
-      filter_upwards with x
-      have hramp := tendsto_strictSuperlevelRamp (u t x - level t)
-      have hmul :=
-        (tendsto_const_nhds : Tendsto (fun _ : ℕ => weight x) atTop
-          (𝓝 (weight x))).mul hramp
-      simpa [F, ramp, weight, S, Set.indicator, sub_pos] using hmul
-    have hdct := tendsto_integral_of_dominated_convergence weight hF_meas
-      hweight_int hbound hpoint
-    rw [integral_indicator hS] at hdct
-    simpa only [approximation, evolvingLocalizedIntegral, F, ramp, weight, μ, S]
-      using hdct
-  exact measurable_of_tendsto_metrizable
-    (fun n => (happ_cont n).measurable) (tendsto_pi_nhds.2 hlim)
+  let q : SmoothRiemannianMetric I M := g t₀
+  let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
+  have hgram : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
+      ContinuousOn (fun p : ℝ × M =>
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
+    intro α i j
+    exact hg.continuousOn_chartGramMatrix α i j
+  have hrho : Continuous (fun p : ℝ × M =>
+      riemannianVolumeDensity q (g p.1) p.2) :=
+    continuousOn_univ.mp (by
+      simpa only [Set.univ_prod_univ] using
+        riemannianVolumeDensity_family_continuousOn q g hgram)
+  have hmain := DifferentialGeometry.Analysis.measurable_integral_superlevel
+    (X := M) (nu := riemannianVolumeMeasure (I := I) (M := M) q)
+    (rho := fun t x => riemannianVolumeDensity q (g t) x)
+    hrho (fun t x => (riemannianVolumeDensity_pos q (g t) x).le)
+    (w := fun x => cutoff x ^ 2) (by
+      show Continuous (fun x => cutoff x ^ 2)
+      exact hcutoff.pow 2)
+    (u := u) hu hlevel
+  have hmeasure (t : ℝ) :
+      riemannianMeasureFamily (I := I) (M := M) g t =
+        (riemannianVolumeMeasure (I := I) (M := M) q).withDensity
+          (fun x => ENNReal.ofReal (riemannianVolumeDensity q (g t) x)) := by
+    rw [riemannianMeasureFamily_def, riemannianVolumeMeasure_eq_withDensity]
+  convert hmain using 1
+  ext t
+  rw [hmeasure t]
 
 theorem measurable_evolvingLocalizedSublevelIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)

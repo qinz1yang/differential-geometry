@@ -8,19 +8,19 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsApp_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsApp : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothApp_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothApp : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y] [SigmaCompactSpace Y]
 
-theorem exists_flowHandle_polar_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
+theorem exists_flowHandle_polar (hdim : Module.finrank ℝ E = 1 + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
     (hreg : ∀ y, P y ∈ Ioo a b → 0 ≤ B y → Surjective (mfderiv I 𝓘(ℝ, ℝ) P y))
     (hregb : ∀ y, P y ∈ Ioo a b → B y = 0 →
@@ -52,7 +52,7 @@ theorem exists_flowHandle_polar_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Modu
           ∀ (z : U) (t : ℝ), |B z| < r' → B (Fl t z) = B z := by
   obtain ⟨Hm, hHm, hinj, himm, hPB, hrange, hend, r', hr', hkeep, U, Fl, hFl, hFl0, hgrp, hDU,
     hHmFl, hFlP, hFlB⟩ :=
-    exists_flowHandle_GRIM hdim hP hB hreg hregb hprop ha₀ ha₀0 hb₀1 hb₀ D hD hDinj hDimm hDr
+    exists_flowHandle hdim hP hB hreg hregb hprop ha₀ ha₀0 hb₀1 hb₀ D hD hDinj hDimm hDr
   refine ⟨Hm, hHm, hinj, himm, hPB, hrange, hend, min δ (r' / (2 * κ)),
     lt_min hδ (div_pos hr' (by positivity)), min_le_left _ _, fun p hp => ?_, r', hr', U, Fl,
     hFl, hFl0, hgrp, hDU, hHmFl, hFlP, hFlB⟩
@@ -68,4 +68,4 @@ theorem exists_flowHandle_polar_GRIM (hdim : Module.finrank ℝ E = 1 + 1 + Modu
     _ = r' / 2 := by field_simp
     _ < r' := half_lt_self hr'
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

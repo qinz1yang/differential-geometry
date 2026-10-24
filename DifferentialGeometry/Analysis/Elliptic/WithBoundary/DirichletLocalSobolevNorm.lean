@@ -50,7 +50,7 @@ theorem exists_wkpNorm_chartInverse_H1ComplDirichletToLp_le
   intro u
   let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have heq : (R u : EuStd → ℝ) =ᵐ[volume.restrict Ω] v :=
     chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q u)

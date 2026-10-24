@@ -59,14 +59,14 @@ theorem exists_interval_isGeodesicOnWithInitial_of_integralCurveAt
     rw [hg0_proj]; exact hp_open.mem_nhds hp_mem
   obtain ⟨ε₁, hε₁, hε₁_sub⟩ := Metric.mem_nhds_iff.mp hpreim_nhds
   refine ⟨min ε₀ ε₁, lt_min hε₀ hε₁, ?_, ?_, ?_⟩
-  · exact hg_on.mono (Metric.ball_subset_ball (min_le_left _ _))
+  · exact hg_on.mono (_root_.Metric.ball_subset_ball (min_le_left _ _))
   · refine ⟨g_v, fun _ => rfl, hg0, ?_⟩
     apply (isMIntegralCurveOn_geodesicVectorFieldChart_iff g p
-      (fun s hs => hε₁_sub (Metric.ball_subset_ball (min_le_right _ _) hs))).mp
-    exact hg_on.mono (Metric.ball_subset_ball (min_le_left _ _))
+      (fun s hs => hε₁_sub (_root_.Metric.ball_subset_ball (min_le_right _ _) hs))).mp
+    exact hg_on.mono (_root_.Metric.ball_subset_ball (min_le_left _ _))
   · intro s hs
     have hs_ε₁ : s ∈ Metric.ball (0 : ℝ) ε₁ :=
-      Metric.ball_subset_ball (min_le_right _ _) hs
+      _root_.Metric.ball_subset_ball (min_le_right _ _) hs
     exact hε₁_sub hs_ε₁
 
 end MaximalGeodesicWitnessFromLift

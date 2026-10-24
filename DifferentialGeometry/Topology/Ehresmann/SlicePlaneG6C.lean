@@ -16,25 +16,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-def slicePlane_G6C (φ : E × F → M) (x₀ : E) (w₀ : F) :
+def slicePlane (φ : E × F → M) (x₀ : E) (w₀ : F) :
     Submodule ℝ (TangentSpace I (φ (x₀, w₀))) :=
   Submodule.map (mfderiv (𝓘(ℝ, E).prod IF) I φ (x₀, w₀)).toLinearMap
     (LinearMap.range (LinearMap.inr ℝ E EF))
 
-theorem finrank_slicePlane_G6C {φ : E × F → M}
+theorem finrank_slicePlane {φ : E × F → M}
     (hφ : IsSmoothEmbedding (𝓘(ℝ, E).prod IF) I ∞ φ) (x₀ : E) (w₀ : F) :
-    Module.finrank ℝ (slicePlane_G6C (IF := IF) (I := I) φ x₀ w₀) = Module.finrank ℝ EF := by
+    Module.finrank ℝ (slicePlane (IF := IF) (I := I) φ x₀ w₀) = Module.finrank ℝ EF := by
   have hinj := hφ.isImmersion.mfderiv_injective (by simp) (x₀, w₀)
-  unfold slicePlane_G6C
+  unfold slicePlane
   rw [← (Submodule.equivMapOfInjective _ hinj _).finrank_eq]
   exact LinearMap.finrank_range_of_inj LinearMap.inr_injective
 
-theorem mfderiv_eq_zero_of_mem_slicePlane_G6C {φ : E × F → M} {x₀ : E} {w₀ : F}
+theorem mfderiv_eq_zero_of_mem_slicePlane {φ : E × F → M} {x₀ : E} {w₀ : F}
     (hφ : MDifferentiableAt (𝓘(ℝ, E).prod IF) I φ (x₀, w₀))
     {EG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] {G : M → EG}
     (hG : MDifferentiableAt I 𝓘(ℝ, EG) G (φ (x₀, w₀)))
     (hconst : ∀ w, G (φ (x₀, w)) = G (φ (x₀, w₀))) :
-    ∀ v ∈ slicePlane_G6C (IF := IF) (I := I) φ x₀ w₀, mfderiv I 𝓘(ℝ, EG) G (φ (x₀, w₀)) v = 0 := by
+    ∀ v ∈ slicePlane (IF := IF) (I := I) φ x₀ w₀, mfderiv I 𝓘(ℝ, EG) G (φ (x₀, w₀)) v = 0 := by
   rintro _ ⟨_, ⟨u, rfl⟩, rfl⟩
   have hι : MDifferentiableAt IF (𝓘(ℝ, E).prod IF) (fun w : F => (x₀, w)) w₀ :=
     mdifferentiableAt_const.prodMk mdifferentiableAt_id

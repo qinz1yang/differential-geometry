@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
@@ -216,9 +216,9 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarrierFrontierWeb
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OrientedBadPointSelection
@@ -241,7 +241,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem activeStage_lt_last_of_eventInterior_CXJF (H : ObservedHistory.{u})
+theorem activeStage_lt_last_of_eventInterior (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon)
     (hj : ∃ j : Fin H.eventCount, H.time j.castSucc < (σ : ℝ) ∧ (σ : ℝ) < H.time j.succ) :
     H.activeStage σ < Fin.last H.eventCount ∧ (σ : ℝ) < H.horizon := by

@@ -90,7 +90,7 @@ theorem asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
     asymptoticVolumeRatio h p ≤ asymptoticVolumeRatio g p := by
   have hvolume : riemannianVolumeMeasure (I := I) (M := M) h ≤
       riemannianVolumeMeasure (I := I) (M := M) g := by
-    simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using
+    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
       volumeMeasure_le g h (Q := 1) one_pos (fun x v => by
         simpa only [one_mul] using hmetric x v)
   have hballs (r : ℝ) : riemannianBallOf h p r ⊆ riemannianBallOf g p (r + C) := by
@@ -130,7 +130,7 @@ theorem asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
   have hfactor : Tendsto
       (fun r : ℝ => ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E))
       atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [Function.comp_def, ENNReal.ofReal_one] using
+    simpa only [Function.comp_def, _root_.ENNReal.ofReal_one] using
       (ENNReal.continuous_ofReal.tendsto 1).comp hpower
   have hshift : Tendsto (fun r : ℝ => r + C) atTop atTop :=
     tendsto_atTop_add_const_right atTop C tendsto_id

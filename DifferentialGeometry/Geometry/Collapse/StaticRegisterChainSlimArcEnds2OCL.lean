@@ -8,7 +8,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -22,7 +22,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ 
 section Free
 
 omit [IsManifold I3 ∞ X] in
-theorem exists_freeEnd2_OCL (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
+theorem exists_freeEnd2 (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) {U : Set X} {h : X → ℝ} (hU : IsOpen U)
     (hh : ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ h U)
     (hs : ∀ x ∈ U, Surjective (mfderiv I3 𝓘(ℝ, ℝ) h x)) {A Bf : Set X}
@@ -53,7 +53,7 @@ theorem exists_freeEnd2_OCL (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     have h2 : MDifferentiableAt W.model I3 φ.symm y := φ.symm.mdifferentiable (by simp) _
     have hsurj : Surjective (mfderiv W.model 𝓘(ℝ, ℝ) (h ∘ φ.symm) y) := by
       rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-      exact Surjective.comp (hs _ hyU) (mfderiv_diffeo_bijective_R74 φ.symm y).2
+      exact Surjective.comp (hs _ hyU) (mfderiv_diffeo_bijective φ.symm y).2
     obtain ⟨v, hv⟩ := hsurj 1
     rw [hz] at hv
     exact zero_ne_one (α := ℝ) hv
@@ -82,7 +82,7 @@ section Arcs
 
 variable {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
 
-theorem ArcEnds74.exists_of_ends2_OCL {pieceSet : Set W.Carrier}
+theorem ArcEnds74.exists_of_ends2 {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (Q : Bool → (W.Carrier → ℝ) → Prop)
     (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
         (near : TopologicalSpace.Opens W.Carrier),
@@ -108,4 +108,4 @@ theorem ArcEnds74.exists_of_ends2_OCL {pieceSet : Set W.Carrier}
 
 end Arcs
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

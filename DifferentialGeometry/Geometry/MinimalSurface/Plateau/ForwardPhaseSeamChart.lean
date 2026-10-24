@@ -385,9 +385,9 @@ theorem exists_regular_forward_phase_seam_chart
   have hAltvalue (z : ℂ) : ψAlt z = c (α • z) := by rw [hAltEq]; rfl
   have hOuterEq : ψOuter = H ∘ χr := rfl
   have hunitTwo : Metric.ball (0 : ℂ) 1 ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by norm_num))
+    Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hclosedTwo : Metric.closedBall (0 : ℂ) 1 ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    Metric.closedBall_subset_closedBall (by norm_num)
+    _root_.Metric.closedBall_subset_closedBall (by norm_num)
   have hHalfUnit : closedHalfDisk 0 (1 / 4) ⊆ Metric.ball (0 : ℂ) 1 := by
     intro z hz
     exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hz.2).trans_lt (by norm_num))

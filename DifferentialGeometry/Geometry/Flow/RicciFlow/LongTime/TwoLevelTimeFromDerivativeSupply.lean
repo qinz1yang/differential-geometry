@@ -98,6 +98,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNJSlot
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeOnlyNzeroPBC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckChainPBC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeWindowPBC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -121,15 +123,15 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem hspineTwoLevelTime_of_X_PB_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem twoLevelTime_of_derivativeSupply_and_coreExclusion (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ C : ℝ≥0, ∃ (Rmod : ℝ) (mmod : ℕ) (εX : ℝ), 0 < εX ∧
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ εX → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ εX → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rmod ≤ pBase.modelRadius → mmod ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -202,12 +204,12 @@ theorem hspineTwoLevelTime_of_X_PB_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.
             ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp) →
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
@@ -228,17 +230,17 @@ theorem hspineTwoLevelTime_of_X_PB_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) (p6Ctime_C11G7B.{u} Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A) := by
-  obtain ⟨Cbirth, hCbirth, h⟩ := CCprime_of_X_C11SP.{u} P g
+        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
+          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) := by
+  obtain ⟨Cbirth, hCbirth, h⟩ := CCprime_of_X.{u} P g
   refine ⟨Cbirth, hCbirth, fun C => ?_⟩
   obtain ⟨Rmod, mmod, εX, hεX, hXC⟩ := h C
   refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
-  exact hspineTwoLevelTime_PB_C11SP P g Rmod mmod
-    (fun S F q hTower hdiag A hA hnot => regime_glue_C11SP S F q hTower hdiag A hA hnot)
-    (guard_regime_false_final_C11SP P g)
-    (native_regime_false_PB_C11SP P g Rmod mmod (guard_regime_false_final_C11SP P g)
+  exact two_level_time_estimate_of_bad_sequence_dichotomy_with_model_bounds P g Rmod mmod
+    (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
+    (no_bad_sequence_of_neck_radius_le_radius P g)
+    (native_regime_false_PB_C11SP P g Rmod mmod (no_bad_sequence_of_neck_radius_le_radius P g)
       (native_hnreg_of_hnzero_PB_C11SP P g Rmod mmod
         (native_hnzero_of_flowRay_PB_C11SP P g Rmod mmod
           (hflowNRay_of_NJseg_PB_C11SP P g Rmod mmod

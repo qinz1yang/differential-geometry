@@ -14,13 +14,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.not_arc_interior_on_split_disk_boundary
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.not_arc_interior_on_split_disk_boundary
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (w : Section34CompactVertexIndex K K') (e : Section34CompactEdgeIndex K K')
+    (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
     {J A : Set E3} {α : ℝ → E3} (hα : IsPLHomeomorphOn α (Icc 0 1) A)
     (hAJ : A ⊆ J) (hAV : A ⊆ section34CompactVertexBallImage src f₁ w) {x : E3}
     (hxγ : x ∈ section34CompactSplitDiskImage srcBd f₁ e)
@@ -32,7 +32,7 @@ theorem Section34CompactCutFrame.not_arc_interior_on_split_disk_boundary
     fun v => (hcut.isPLCellOn_vertexBallImage hf₁ v).isPLBall_three
   have hxE := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset hxγ
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hxE (hAV hx.1)
-  obtain ⟨u, _, hends, heq⟩ : ∃ u : Section34CompactVertexIndex K K', w ≠ u ∧
+  obtain ⟨u, _, hends, heq⟩ : ∃ u : CompactVertexIndex K K', w ≠ u ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (u.1 : Set E3) ∧
       section34CompactSplitDiskImage src f₁ e = section34CompactVertexBallImage src f₁ w ∩
         section34CompactVertexBallImage src f₁ u := by
@@ -66,11 +66,11 @@ theorem Section34CompactCutFrame.not_arc_interior_on_split_disk_boundary
   exact hc'.not_subset_of_ball_seam (hV w).isPolyhedron.isClosed
     (hV u).isPolyhedron.isClosed (hV u).isPLSphere_frontier hq' hDU hAV
 
-theorem Section34CompactCutFrame.ne_initial_points_of_arcs_in_vertex_ball
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.ne_initial_points_of_arcs_in_vertex_ball
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (w : Section34CompactVertexIndex K K') (e : Section34CompactEdgeIndex K K')
+    (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
     {J A B : Set E3} {α β : ℝ → E3}
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)
     (hAJ : A ⊆ J) (hBJ : B ⊆ J)

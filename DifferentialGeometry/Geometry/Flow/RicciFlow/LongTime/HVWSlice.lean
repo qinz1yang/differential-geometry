@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KL70B1SlicePt_O51
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA1Seq
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,26 +32,26 @@ section Slice
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem slice_witness_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem slice_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (x : s.stage.Carrier)
     (hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x) :
     ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
       W.capTubeHasNeckChart Hp.epsilon := by
-  have h := sliceSlab_canonical_O3 Hp s x (by rw [slice_flow_scalar_O51]; exact hR)
+  have h := sliceSlab_canonical Hp s x (by rw [slice_flow_scalar]; exact hR)
   rw [sliceSlabR_metric_time_O3] at h
   exact h
 
-theorem hStrongTrue_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hStrongTrue (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ _hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
       ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ True := by
   refine ⟨0, fun s _ x hR => ?_⟩
-  obtain ⟨W, hW⟩ := slice_witness_O72 Hp s x hR
+  obtain ⟨W, hW⟩ := slice_witness Hp s x hR
   exact ⟨W, hW, trivial⟩
 
-theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hA1_unif (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
       (∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤
@@ -71,8 +72,8 @@ theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) := by
-  obtain ⟨κ, hκ, hbuf⟩ := exists_buffered_rcw_O31 Hp (fun _ _ _ _ => True) (hStrongTrue_O72 Hp)
-  obtain ⟨Phi, hPhi, hpin⟩ := slice_pinch_O45 Hp
+  obtain ⟨κ, hκ, hbuf⟩ := exists_buffered_rcw Hp (fun _ _ _ _ => True) (hStrongTrue Hp)
+  obtain ⟨Phi, hPhi, hpin⟩ := slice_pinch Hp
   intro s y z ρ htime hneck hRy hratio hbdd hesc hρ r hr hrs
   have hsq2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have hs2n := Real.sqrt_nonneg 2
@@ -117,8 +118,8 @@ theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
   have hQ0n : 0 ≤ Q0 := hQ0 ▸ Real.sqrt_nonneg _
   have hQ0sq : 2 * Q0 ^ 2 = 3 * C' * Phi 1 := by
     rw [hQ0, Real.sq_sqrt (by positivity)]; ring
-  refine ⟨Real.exp (-(Q0 * 2 * h0)) * chainConst_O14 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 * h0 ^ 3,
-    by have := chainConst_pos_O14 3 Q0 h0; positivity, ?_⟩
+  refine ⟨Real.exp (-(Q0 * 2 * h0)) * chainConst 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 * h0 ^ 3,
+    by have := chainConst_pos 3 Q0 h0; positivity, ?_⟩
   filter_upwards [hbuf s y z ρ htime hneck hRy hratio hesc, hC,
     hRy.eventually (eventually_ge_atTop 1)] with n hn hCn hRy1
   intro ℓ hℓ hℓle
@@ -127,16 +128,16 @@ theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
   intro p hp
   have hRypos : 0 < metricScalarAt (s n).metric (y n) := lt_of_lt_of_le one_pos hRy1
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hRypos
-  refine A1_slice_O45 (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
+  refine A1_slice (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
     (lam := Real.sqrt (metricScalarAt (s n).metric (y n))) (κ := κ) hQ0n hh0pos hh01 hlam
-    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 _ _ _)
+    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf _ _ _)
       (subset_univ _)) ?_ ?_ ?_ ?_ hℓ hℓ1
   · intro x hx v
     have hx' : x ∈ riemannianBallOf (s n).metric (y n)
         (((N : ℝ) + 4) * h0 / Real.sqrt (metricScalarAt (s n).metric (y n))) := by
       rw [mul_div_assoc]; exact hx
     have hRx := hCn x hx'
-    have hric := ricci_lower_of_curvatureOperatorLowerBound_O45 (s n).metric x
+    have hric := ricci_lower_of_curvatureOperatorLowerBound (s n).metric x
       (hPhi.pos _).le (hpin (s n) x) v
     rw [finrank_euclideanSpace_fin] at hric
     have hinner : 0 ≤ (s n).metric.inner x v v := by
@@ -174,7 +175,7 @@ theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     refine lt_of_lt_of_le hp' (ENNReal.ofReal_le_ofReal ?_)
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (by linarith only [hmr, hN1, hh0pos]) hlam.le
-  · refine unscaled_centre_volume_O31 (s n).metric w W.Q_pos hvolW
+  · refine unscaled_centre_volume (s n).metric w W.Q_pos hvolW
       (h0 / Real.sqrt (metricScalarAt (s n).metric (y n))) (div_pos hh0pos hlam) ?_
     rw [hRw, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
     have e : h0 / Real.sqrt (metricScalarAt (s n).metric (y n)) *
@@ -183,7 +184,7 @@ theorem hA1_unif_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     rw [e]
     linarith only [mul_le_mul_of_nonneg_right hs2b hh0pos.le, hh0β]
 
-theorem hvc_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hvc (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
       (∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤
@@ -210,13 +211,13 @@ theorem hvc_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
   have hs2a : 1 < Real.sqrt 2 := by nlinarith [Real.sqrt_nonneg 2]
   have hs2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hs2a
   have hgap : 0 < ρ - (Real.sqrt 2)⁻¹ / 4 := by linarith
-  obtain ⟨v, hv, hev⟩ := hA1_unif_O72 Hp s y z ρ h1 h2 h3 h8 h9 h10 h11
+  obtain ⟨v, hv, hev⟩ := hA1_unif Hp s y z ρ h1 h2 h3 h8 h9 h10 h11
     ((ρ - (Real.sqrt 2)⁻¹ / 4) / 2) (by linarith) (by linarith)
   refine ⟨v, min 1 (ρ - (Real.sqrt 2)⁻¹ / 4 - (ρ - (Real.sqrt 2)⁻¹ / 4) / 2), hv,
     lt_min one_pos (by linarith), ?_⟩
   filter_upwards [hev] with n hn hy b hb hba
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hy
-  have h := hn b hb hba (y n) (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ _ (div_pos (by linarith) hlam))
+  have h := hn b hb hba (y n) (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ _ (div_pos (by linarith) hlam))
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscaled :=
     (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
@@ -229,55 +230,55 @@ theorem hvc_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
   rw [hscale, hdim] at hscaled
   simpa only [ENNReal.ofReal_mul hv.le, ENNReal.ofReal_pow hb.le] using hscaled
 
-theorem hvw_slice_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (s : RegularSlice F.observation) (y : s.stage.Carrier)
-      (hQ : 1 ≤ (sliceSlabR_O3 F s).flow.scalar s.time y),
-      (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ (sliceSlabR_O3 F s).flow.scalar s.time y →
-      ∀ (w : ((sliceSlabR_O3 F s).restrictIncoming le_rfl
-          (sliceSlabR_O3 F s).lt le_rfl).terminalRegularOpen),
-      riemannianEDistOf (scaleMetric ((sliceSlabR_O3 F s).flow.scalar s.time y)
+      (hQ : 1 ≤ (sliceSlab F s).flow.scalar s.time y),
+      (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ (sliceSlab F s).flow.scalar s.time y →
+      ∀ (w : ((sliceSlab F s).restrictIncoming le_rfl
+          (sliceSlab F s).lt le_rfl).terminalRegularOpen),
+      riemannianEDistOf (scaleMetric ((sliceSlab F s).flow.scalar s.time y)
           (zero_lt_one.trans_le hQ)
-          ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-            ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric)
-        ⟨y, mem_slice_terminalRegularOpen_O51 F s y⟩ w < ⊤ →
-      ∀ hw : Hp.C2 * (sliceSlabR_O3 F s).flow.scalar s.time y < metricScalarAt
-          ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-            ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric w,
+          ((sliceSlab F s).endpointTerminalLimitMetric
+            ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric)
+        ⟨y, mem_slice_terminalRegularOpen F s y⟩ w < ⊤ →
+      ∀ hw : Hp.C2 * (sliceSlab F s).flow.scalar s.time y < metricScalarAt
+          ((sliceSlab F s).endpointTerminalLimitMetric
+            ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w,
       ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
         ENNReal.ofReal (κ * b ^ 3) ≤
           riemannianVolumeMeasure ThreeModel
-            ((sliceSlabR_O3 F s).restrictIncoming le_rfl
-              (sliceSlabR_O3 F s).lt le_rfl).terminalRegularOpen
-            (scaleMetric (metricScalarAt ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-                ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric w)
+            ((sliceSlab F s).restrictIncoming le_rfl
+              (sliceSlab F s).lt le_rfl).terminalRegularOpen
+            (scaleMetric (metricScalarAt ((sliceSlab F s).endpointTerminalLimitMetric
+                ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w)
               ((mul_nonneg (zero_le_one.trans Hp.C2_ge_one) (zero_le_one.trans hQ)).trans_lt hw)
-              ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-                ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric)
+              ((sliceSlab F s).endpointTerminalLimitMetric
+                ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric)
             (riemannianBallOf
-              (scaleMetric (metricScalarAt ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-                ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric w)
+              (scaleMetric (metricScalarAt ((sliceSlab F s).endpointTerminalLimitMetric
+                ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w)
               ((mul_nonneg (zero_le_one.trans Hp.C2_ge_one) (zero_le_one.trans hQ)).trans_lt hw)
-              ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-                ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric)
+              ((sliceSlab F s).endpointTerminalLimitMetric
+                ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric)
               w b) := by
   have hC2 : 1 ≤ Hp.C2 := Hp.C2_ge_one
-  obtain ⟨κ, hκ, hcv⟩ := centre_volume_of_witness_O14.{u} Hp.epsilon Hp.C1 Hp.C2
+  obtain ⟨κ, hκ, hcv⟩ := centre_volume_of_witness.{u} Hp.epsilon Hp.C1 Hp.C2
     (zero_lt_one.trans_le hC2)
   refine ⟨κ, hκ, fun s y hQ hq w hd hw b hb hbC => ?_⟩
   let U : TopologicalSpace.Opens s.stage.Carrier :=
-    ((sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl).terminalRegularOpen
+    ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularOpen
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   have hUc : IsClosed (SetLike.coe U) := by
     have hU : (SetLike.coe U) = univ :=
-      eq_univ_of_forall (mem_slice_terminalRegularOpen_O51 F s)
+      eq_univ_of_forall (mem_slice_terminalRegularOpen F s)
     rw [hU]
     exact isClosed_univ
-  have hRy : (sliceSlabR_O3 F s).flow.scalar s.time y = metricScalarAt s.metric y :=
-    slice_flow_scalar_O51 F s y
-  have hRw : metricScalarAt ((sliceSlabR_O3 F s).endpointTerminalLimitMetric
-      ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))).metric w =
+  have hRy : (sliceSlab F s).flow.scalar s.time y = metricScalarAt s.metric y :=
+    slice_flow_scalar F s y
+  have hRw : metricScalarAt ((sliceSlab F s).endpointTerminalLimitMetric
+      ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w =
       metricScalarAt s.metric w.val := by
     rw [slice_endpoint_metric_O51]
     exact metricScalarAt_restrictOpen (I := ThreeModel) s.metric U w
@@ -297,13 +298,13 @@ theorem hvw_slice_O72 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurg
       change riemannianEDistOf s.metric y w.val < ENNReal.ofReal _
       exact (ENNReal.lt_ofReal_iff_toReal_lt hfin.ne).mpr (by linarith)
     exact (isPathConnected_riemannianBallOf s.metric y hr).isConnected.isPreconnected.subset_connectedComponent
-      (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 s.metric y hr) hmem
+      (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self s.metric y hr) hmem
   have hRwn : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric w.val := by
     have h1 : metricScalarAt s.metric y ≤ Hp.C2 * metricScalarAt s.metric y :=
       le_mul_of_one_le_left (by linarith) hC2
     rw [hRy] at hq
     linarith
-  obtain ⟨W, hWc⟩ := slice_witness_O72 Hp s w.val hRwn
+  obtain ⟨W, hWc⟩ := slice_witness Hp s w.val hRwn
   have hreq : W.alternative.requiresVolume := by
     cases hA : W.alternative with
     | neck _ => trivial

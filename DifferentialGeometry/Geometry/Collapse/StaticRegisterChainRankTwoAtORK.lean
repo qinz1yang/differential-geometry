@@ -9,81 +9,81 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-theorem edgeCutFacts_rank_two_at_OCL_ORK (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
-    ∀ x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource,
-      (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
-        (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level →
+theorem edgeCutFacts_rank_two_at_OCL_ORK (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
+    ∀ x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource,
+      (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
+        (S.closedStagesAt B hT hεr A zero).A.edge.level →
       Surjective fun v : TangentSpace W.model (x : W.Carrier) =>
-        (mfderiv W.model (𝓡 1) ((S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
-            (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) x v,
-          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x v) := by
+        (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
+            (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x v,
+          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x v) := by
   intro x hx
-  obtain ⟨hp, hx'⟩ := S.rim_point_symm_ORK B hT hεr A zero x hx
-  have hn := R.edpE_numerics_RGC hT hNb hcw
-  obtain ⟨k, hk⟩ := S.chain.toGaf02ChainE.edge_coord_height_surj_EFE R.two_le_Δ_EDP23
+  obtain ⟨hp, hx'⟩ := S.rim_point_symm B hT hεr A zero x hx
+  have hn := R.edpE_numerics hT hNb hcw
+  obtain ⟨k, hk⟩ := S.chain.toGaf02ChainE.edge_coord_height_surj R.two_le_Δ
     hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.1 hn.2.2.2.2.2.1 hn.2.2.2.2.2.2.1
     hn.2.2.2.2.2.2.2.1 hn.2.2.2.2.2.2.2.2 ⟨_, hp⟩ hx'
   have hG₁ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
-      (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) :=
-    (S.chain.toGaf02ChainE.contMDiff_edgeCoordG_EFE k).comp M.ψ.symm.contMDiff
+      (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) :=
+    (S.chain.toGaf02ChainE.contMDiff_edgeCoordG k).comp M.ψ.symm.contMDiff
   have hG₂ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
-      (S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm) :=
-    S.chain.toGaf02ChainE.contMDiff_edgeHeightGlobal_EFE.comp M.ψ.symm.contMDiff
-  have hW := pair_realized_of_comp_ORK (I₂ := W.model)
+      (S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm) :=
+    S.chain.toGaf02ChainE.contMDiff_edgeHeightGlobal.comp M.ψ.symm.contMDiff
+  have hW := pair_realized_of_comp (I₂ := W.model)
     (φ := M.ψ) (p := M.ψ.symm (x : W.Carrier)) (q := (x : W.Carrier))
-    (G₁ := S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm)
-    (G₂ := S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm)
-    (f₁ := S.chain.toGaf02ChainE.edgeCoordG_EFE k)
-    (f₂ := S.chain.toGaf02ChainE.edgeHeightGlobal_EFE) (M.ψ.apply_symm_apply _)
+    (G₁ := S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm)
+    (G₂ := S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm)
+    (f₁ := S.chain.toGaf02ChainE.edgeCoordG k)
+    (f₂ := S.chain.toGaf02ChainE.edgeHeightGlobal) (M.ψ.apply_symm_apply _)
     (M.ψ.mdifferentiable (by simp) (M.ψ.symm (x : W.Carrier)))
     (hG₁.contMDiffAt.mdifferentiableAt (by simp)) (hG₂.contMDiffAt.mdifferentiableAt (by simp))
-    (funext fun q => congrArg (S.chain.toGaf02ChainE.edgeCoordG_EFE k) (M.ψ.symm_apply_apply q))
-    (funext fun q => congrArg S.chain.toGaf02ChainE.edgeHeightGlobal_EFE
+    (funext fun q => congrArg (S.chain.toGaf02ChainE.edgeCoordG k) (M.ψ.symm_apply_apply q))
+    (funext fun q => congrArg S.chain.toGaf02ChainE.edgeHeightGlobal
       (M.ψ.symm_apply_apply q)) hk
-  obtain ⟨u, hu⟩ := S.exists_descended_functional_W_ORK A
-    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen k x
+  obtain ⟨u, hu⟩ := S.exists_descended_functional_W A
+    (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen k x
   have hB : Module.finrank ℝ (TangentSpace (𝓡 1)
-      ((S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
-        (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen x)) = 1 := by
+      ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
+        (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen x)) = 1 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1
     simp
-  refine surjective_pair_of_comp_EFE hB
-    (mfderiv W.model (𝓡 1) ((S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
-      (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) x).toLinearMap
-    (mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x).toLinearMap
+  refine surjective_pair_of_comp hB
+    (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
+      (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x).toLinearMap
+    (mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x).toLinearMap
     u ?_
   intro r s
   obtain ⟨w, hw1, hw2⟩ := hW r s
-  exact ⟨w, (hu w).trans hw1, (S.edgeHeight_mfderiv_ORK B hT hεr A zero x w).trans hw2⟩
+  exact ⟨w, (hu w).trans hw1, (S.edgeHeight_mfderiv B hT hεr A zero x w).trans hw2⟩
 
-theorem edgeCutFactsAt3_ORK (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
-    EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut :=
-  S.edgeCutFactsAt2_OCL B hT hεr A zero hNb hcw Htail
+theorem edgeCutFactsAt3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
+    EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut :=
+  S.edgeCutFactsAt2 B hT hεr A zero hNb hcw Htail
     (S.edgeCutFacts_rank_two_at_OCL_ORK B hT hεr A zero hNb hcw)
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

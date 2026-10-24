@@ -11,16 +11,16 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0
+attribute [local instance] diskChartsBase
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
 def LabelledCornerTubes.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (hk : W₀.kind = W₁.kind) {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
-    {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
-    {J : JunctionsV2 W₀ E Z C S P R} (T : LabelledCornerTubes J) :
+    {S : SlimPieces W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
+    {J : Junctions W₀ E Z C S P R} (T : LabelledCornerTubes J) :
     LabelledCornerTubes (J.mapCarrier74 e hk) where
   base x := T.base x
   rimBase_mem x := T.rimBase_mem x
@@ -50,16 +50,16 @@ def LabelledCornerTubes.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁
     refine Iff.trans ?_ (T.vertex_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
     change (z : W₁.Carrier) ∈ (S.mapCarrier74 e).rowSet ((S.mapCarrier74 e).residualOwner
       (S.resToMap74 e (J.horizontal x))) ↔ _
-    rw [residualOwner_mapCarrier74, rowSet_mapCarrier74, mem_image_iff_symm_R74]
+    rw [residualOwner_mapCarrier74, rowSet_mapCarrier74, mem_image_iff_symm]
     exact Iff.rfl
   edge_side {x} {z} hz := by
     refine Iff.trans ?_ (T.edge_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
     exact (Iff.of_eq (congrArg (fun s => (z : W₁.Carrier) ∈ s)
       (EdgeBundle.mapCarrier74_wholeComponent e hk P (show P.EdgeEnd from x).component))).trans
-      mem_image_iff_symm_R74
+      mem_image_iff_symm
   region_side {x} {z} hz := by
     refine Iff.trans ?_ (T.region_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
-    rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm_R74]
+    rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm]
     exact Iff.rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

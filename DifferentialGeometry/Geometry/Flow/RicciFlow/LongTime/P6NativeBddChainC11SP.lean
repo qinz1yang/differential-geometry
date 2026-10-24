@@ -81,10 +81,13 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedSecondaryJetsCXSP
 
 set_option autoImplicit false
 
@@ -102,17 +105,17 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_prepared_time_bounded_ball_bdd_C11SP
+theorem exists_prepared_time_bounded_ball_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 m0 : ℝ, 4 ≤ H0 ∧ 1 / 2 ≤ m0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ β0 : ℝ, 0 < β0 ∧
@@ -131,14 +134,14 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
         let U := riemannianBallOf (H.stageMetric (H.activeStage t) t) y (Rad / Real.sqrt Q)
         (∀ x ∈ U, metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ m * Q) →
         H.isTracedRegion t y (Rad / Real.sqrt Q) ((β0 / (m + 1)) / Q) (Km * Q) := by
-  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window_of_ratio_C11SP P g
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window_of_ratio P g
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨params, records, _hmodelR, _hmodelO, _hmodelA, _hparams, _hcan, _hOld,
-    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain S F hTower q hdiag
   obtain ⟨KG, TG, _hKG, _hTG, hGood⟩ :=
-    seedGoodWindow_of_timeCore_P6TC hb (zero_lt_one.trans hA)
+    seedGoodWindow_of_timeCore hb (zero_lt_one.trans hA)
   obtain ⟨H0, hH0, hpointA⟩ := hpoint S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   have hHpos : 0 < H0 := by linarith only [hH0]
   let m0 : ℝ := max (1 / 2) (1 + 10000 * KG / H0)
@@ -185,7 +188,7 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
       re p x ≤ ENNReal.ofReal (d0 * r) := by
     have hx' : re y x <
         ENNReal.ofReal (Rad / Real.sqrt Q) := hx
-    exact seed_closedBall_distance_CXSP g
+    exact seed_closedBall_distance g
       hHpos hr hRad.le hdCenter hfit hcenter x hx'.le
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
@@ -242,9 +245,9 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
   let B := Bold.restrictFirst (H.activeStage_mono haxa) (H.activeStage_mono hat)
   let AA := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
   have hdistance (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) :
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        AA.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+      AA.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+      AA.pairEDist (hat := hat) B v hav hvt ≤
+        AA.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) :=
     hBold v (haxa.trans hav) hvt
   have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control
@@ -320,17 +323,17 @@ private theorem escape_primary_traced_region_bdd_C11SP
   rw [ht, hk, ← hr]
   exact h
 
-theorem exists_prepared_time_scalar_escape_bdd_C11SP
+theorem exists_prepared_time_scalar_escape_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ →
       ∃ (Haux m0 Kb Tb : ℝ) (hHaux : 4 ≤ Haux),
         1 / 2 ≤ m0 ∧ 0 < Kb ∧ 0 < Tb ∧
@@ -402,7 +405,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
                   (X.obj (f n)).basepoint (z (f n))).toReal) atTop (𝓝 rho) ∧
                 Tendsto (fun n => metricScalarAt (metric (ind (f n))) (z (f n)) /
                   Qbase (ind (f n))) atTop atTop := by
-  obtain ⟨ε₀, hε₀, hbounded⟩ := exists_prepared_time_bounded_ball_bdd_C11SP P g
+  obtain ⟨ε₀, hε₀, hbounded⟩ := exists_prepared_time_bounded_ball_bdd P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨Kb, Tb, hKb, hTb, hcanonical⟩ := hb Afac (zero_lt_one.trans hA)
@@ -443,7 +446,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * scalarAt i y < scalarAt i (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
-    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP
+    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base
       (hsmall i) (hanchorBall i) (hhigh i)
       (fun y hy hyR =>
         (hcanonical (idx i) (time i) (p i) (r i) hi (htime i) (hsmall i)
@@ -506,7 +509,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     have htheta : 0 < theta := mul_pos hchip (div_pos hβ0 hden)
     have hKprim : 0 < Kprim := div_pos hKm hchip
     obtain ⟨Tm, _hTm, hboundedN⟩ := hboundedM m hmm0
-    obtain ⟨J, hJ, hinnerJets⟩ := exists_inner_jets_of_traced_region_CXSP
+    obtain ⟨J, hJ, hinnerJets⟩ := exists_inner_jets_of_traced_region
       R Rwide theta Kprim hR.le hRRwide htheta hKprim
     refine ⟨J k, zero_le_one.trans (hJ k), ?_⟩
     filter_upwards [hB, htlim.eventually_ge_atTop Tm] with i hi hti
@@ -537,7 +540,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
       escape_primary_traced_region_bdd_C11SP hchip hQaux htr
     intro w hw
     exact hinnerJets (H i) (time i) (anchor i) (Qbase i) (hQbase i) htrPrimary k w hw
-  have hconv := exists_stage_pointed_convergence_of_jets_CXSP
+  have hconv := exists_stage_pointed_convergence_of_jets
     (fun i => stage (ind i)) (fun i => metric (ind i)) (fun i => Qbase (ind i))
     (fun i => hQbase (ind i)) (fun i => anchor (ind i)) ε C1 C2 hrho
     (hind.tendsto_atTop.eventually hbase) (fun R hR hRrho k => by
@@ -582,17 +585,17 @@ private theorem guard_scaleMetric_congr_bdd_C11SP
   subst d
   rfl
 
-theorem exists_guard_scalar_escape_bdd_C11SP
+theorem exists_guard_scalar_escape_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ A : ℝ, 0 < A → ∀ Λ : ℝ, 1 ≤ Λ → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -670,7 +673,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
                   (X.obj (f n)).basepoint (z (f n))).toReal) atTop (𝓝 rho) ∧
                 Tendsto (fun n => metricScalarAt (metric (ind (f n))) (z (f n)) /
                   Q (ind (f n))) atTop atTop := by
-  obtain ⟨ε₀, hε₀, hescape⟩ := exists_prepared_time_scalar_escape_bdd_C11SP P g
+  obtain ⟨ε₀, hε₀, hescape⟩ := exists_prepared_time_scalar_escape_bdd P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb A hA Λ hΛ
   let Awork : ℝ := 4 * A + 4
@@ -705,7 +708,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
     hbuffer chi hchi hscale Rad A hA.le hfit
   refine ⟨Hbase, hHbase, ?_⟩
   intro idx H t p x r htime hsmall hvol hx htlim hbad hguard
-  obtain ⟨N, hanchors⟩ := exists_scalar_anchor_sequence_CXSP H t p x r hA hHbase hsmall hx hbad
+  obtain ⟨N, hanchors⟩ := exists_scalar_anchor_sequence H t p x r hA hHbase hsmall hx hbad
   refine ⟨N, ?_⟩
   intro φ
   obtain ⟨hφ, anchor, hanchorR, hanchorDist, hgeom, hnorm, _hratio, hbadQ, hfailure⟩ := hanchors
@@ -753,7 +756,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
     exact hscalar
   · have hvolWork (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤
         ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i) :=
-      seed_volume_of_parameter_le_CXSP (hsmall i) hA hAAwork (hvol i)
+      seed_volume_of_parameter_le (hsmall i) hA hAAwork (hvol i)
     have hfailurePrimary : ∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧
         ¬ ∃ B : ℝ, ∀ᶠ i in atTop, ∀ z : (stage i).Carrier,
           riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal R →
@@ -794,17 +797,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_guard_necked_missing_ray_bdd_C11SP
+theorem exists_guard_necked_missing_ray_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
       ∀ A : ℝ, 0 < A → ∀ Λ : ℝ, 1 ≤ Λ → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
@@ -842,7 +845,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
           ∀ᶠ v : Ico (0 : ℝ) rho in
               comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
             Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
-  rcases exists_guard_scalar_escape_bdd_C11SP P g with ⟨ε₀, hε₀, hguardEscape⟩
+  rcases exists_guard_scalar_escape_bdd P g with ⟨ε₀, hε₀, hguardEscape⟩
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA Λ hΛ
   rcases hguardEscape S F q hTower hdiag hacc hrad hord hb A hA Λ hΛ with
@@ -888,7 +891,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
   have htlim' : Tendsto (fun i => (t' i : ℝ)) atTop atTop := htlim.comp hmono.tendsto_atTop
   have hratio' : Tendsto (fun i => r' i / Real.sqrt (t' i : ℝ)) atTop (𝓝 0) :=
     hratio.comp hmono.tendsto_atTop
-  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
+  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit
     S F hTower Hbase hHb idx' t' anchor' r' Q' ht' (fun i => (hsmall' i).1)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
@@ -896,7 +899,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
-    seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
+    seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
   have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
@@ -906,7 +909,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
     dsimp only [Awork]
     linarith only [hrhoDiv, hA]
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
-  rcases exists_stage_escape_scalar_ray_CXSP hb Awork hAwork idx' t' p' anchor' r'
+  rcases exists_stage_escape_scalar_ray hb Awork hAwork idx' t' p' anchor' r'
       htime' hsmall' hvol' htlim' Hbase hHb Q' hQ' hscaleMul A hA.le
       (fun i => hanchorDist (ind i)) rho hrho hfit f hf Pl maps0 M hcanonical
       rad (fun n => (hrad n).1) hradlim htarget
@@ -926,7 +929,7 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
     convert hhigh using 1
     funext n
     rw [(hends n).2.1]
-  have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
+  have hnecks := eventually_stage_ray_necks_of_timeCore hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho
     (f ∘ ψ) (hf.comp hψ) Pl maps1 (M.compSubseq ψ hψ) hcanonical1 hcompact
@@ -951,17 +954,17 @@ open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-theorem exists_prepared_time_secondary_ball_bdd_C11SP
+theorem exists_prepared_time_secondary_ball_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
@@ -995,19 +998,19 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-                A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) ∧
               metricScalarAt (H.stageMetric (H.activeStage v) v)
                 (B.point (H.activeStage v) (H.activeStage_mono hav)
                   (H.activeStage_mono hvt)) ≤ 2 * ((C * L) * Q) := by
-  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window_of_ratio_C11SP P g
+  obtain ⟨ε₀, hε₀, hpoint⟩ := exists_prepared_time_trace_window_of_ratio P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨Kcan, Tcan, _hKcan, hTcan, hcanonical⟩ := hb Afac (zero_lt_one.trans hA)
   obtain ⟨KG, TG, _hKG, _hTG, hGood⟩ :=
-    seedGoodWindow_of_timeCore_P6TC hb (zero_lt_one.trans hA)
+    seedGoodWindow_of_timeCore hb (zero_lt_one.trans hA)
   obtain ⟨H0, hH0, hpointA⟩ := hpoint S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   have hHpos : 0 < H0 := by linarith only [hH0]
   let L0 : ℝ := max (max 3 (1 + Kcan / H0)) (1 + 10000 * KG / H0)
@@ -1073,8 +1076,8 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     change riemannianEDistOf (H.stageMetric (H.activeStage t) t) y y < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos))
-  have hscalar := (secondary_unit_ball_scalar_CXSP W hC hC2 hL3 hQ hupper).2
-  have hdist := secondary_unit_ball_distance_CXSP
+  have hscalar := (secondary_unit_ball_scalar W hC hC2 hL3 hQ hupper).2
+  have hdist := secondary_unit_ball_distance
     (H.stageMetric (H.activeStage t) t) hHpos hr hL3 hlower hdCenter hfit hcenter
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
@@ -1116,7 +1119,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     apply (lt_div_iff₀ hQ).mpr
     simpa only [mul_comm] using hlower
   have hθdepth : θ / Rn < β / Q :=
-    (secondary_depth_lt_uniform_window_CXSP hC hL3 hQ hratio hβ0).2
+    (secondary_depth_lt_uniform_window hC hL3 hQ hratio hβ0).2
   have hstart : H.time (H.activeStage a) ≤ (t : ℝ) - β / Q :=
     (H.activeStage_time_le a).trans_eq haClock
   have hbudget : Ctime * ((C * L) * Q) * ((t : ℝ) - a) ≤ 1 / 2 := by
@@ -1140,12 +1143,12 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   let B := Bold.restrictFirst (H.activeStage_mono haxa) (H.activeStage_mono hat)
   let AA := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
   have hdistance (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) :
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-      AA.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        AA.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+      AA.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+      AA.pairEDist (hat := hat) B v hav hvt ≤
+        AA.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) := by
     dsimp only [AA, B]
-    simpa only [BackwardPointTrace.restrictFirst, BackwardPointTrace.pairEDist_CXSP]
+    simpa only [BackwardPointTrace.restrictFirst, BackwardPointTrace.pairEDist]
       using hBold v (haxa.trans hav) hvt
   have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control hat hM
     (fun v hav hvt hage htop hRv => by
@@ -1178,17 +1181,17 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_prepared_time_traced_region_bdd_C11SP
+theorem exists_prepared_time_traced_region_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, 0 < θ ∧ 0 < K0 ∧
@@ -1206,12 +1209,12 @@ theorem exists_prepared_time_traced_region_bdd_C11SP
         let Rn := metricScalarAt (H.stageMetric (H.activeStage t) t) y
         Q * (L - 1) < Rn → Rn < Q * (L + 1) →
         H.isTracedRegion t y (Real.sqrt Rn)⁻¹ (θ / Rn) (K0 * Rn) := by
-  obtain ⟨ε₀, hε₀, hsecondary⟩ := exists_prepared_time_secondary_ball_bdd_C11SP P g
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨ε₀, hε₀, hsecondary⟩ := exists_prepared_time_secondary_ball_bdd P g
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨params, records, _hmodelR, _hmodelO, _hmodelA, _hparams, _hcan, _hOld,
-    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain S F hTower q hdiag
   obtain ⟨H0, L0, hH0, hL0, hsecondaryA⟩ :=
     hsecondary S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   refine ⟨H0, L0, hH0, hL0, ?_⟩
@@ -1251,7 +1254,7 @@ theorem exists_prepared_time_traced_region_bdd_C11SP
     simpa only [mul_comm] using hlower
   have hdepth : θ / Rn < (β0 / (C * L + 1)) / Q := by
     rw [hθeq]
-    exact (secondary_depth_lt_uniform_window_CXSP hC hL3 hQ hratio hβ0).2
+    exact (secondary_depth_lt_uniform_window hC hL3 hQ hratio hβ0).2
   have habound : (a : ℝ) ≤ (t : ℝ) - θ / Rn := by
     rw [haClock]
     exact (sub_lt_sub_left hdepth _).le
@@ -1291,82 +1294,17 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_secondary_jets_of_traced_region_bdd_C11SP
-    (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0) :
-    ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
-      ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
-        (y : (H.stageAt t).Carrier) (Rn : ℝ) (hRn : 0 < Rn),
-        H.isTracedRegion t y (Real.sqrt Rn)⁻¹ (θ / Rn) (K0 * Rn) →
-        ∀ m : ℕ, ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) y
-          (1 / (2 * Real.sqrt Rn)),
-          curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
-              J m * Real.sqrt Rn ^ (m + 2) ∧
-            curvDerivNorm m
-              (scaleMetric Rn hRn (H.stageMetric (H.activeStage t) t)) z ≤ J m := by
-  let D : ℕ → ℝ := fun m =>
-    shiLocalUniformBound 3 m ((K0 / 4) * (4 * θ) / 2)
-        (Real.sqrt (K0 / 4) /
-          (8 * Real.exp ((3 : ℝ) ^ 2 * ((K0 / 4) * (4 * θ) / 2)))) *
-      (K0 / 4) / Real.sqrt ((4 * θ) / 2) ^ m
-  let J : ℕ → ℝ := fun m => max 1 (D m * 2 ^ (m + 2))
-  refine ⟨J, fun m => le_max_left _ _, ?_⟩
-  intro H t y Rn hRn htraced m z hz
-  let cd : ℕ → (H.stageAt t).Carrier → ℝ :=
-    fun j => curvDerivNorm j (H.stageMetric (H.activeStage t) t)
-  have hsqrt : 0 < Real.sqrt Rn := Real.sqrt_pos.mpr hRn
-  let s := 1 / (2 * Real.sqrt Rn)
-  have hs : 0 < s := by dsimp only [s]; positivity
-  have hs2 : s ^ 2 = 1 / (4 * Rn) := by
-    dsimp only [s]
-    rw [div_pow, mul_pow, Real.sq_sqrt hRn.le]
-    norm_num
-  have hradius : 2 * s = (Real.sqrt Rn)⁻¹ := by
-    dsimp only [s]
-    field_simp [hsqrt.ne']
-  have hdepth : (4 * θ) * s ^ 2 = θ / Rn := by
-    rw [hs2]
-    field_simp [hRn.ne']
-  have hcurvature : (K0 / 4) / s ^ 2 = K0 * Rn := by
-    rw [hs2]
-    field_simp [hRn.ne']
-  have htr : H.isTracedRegion t y (2 * s) ((4 * θ) * s ^ 2)
-      ((K0 / 4) / s ^ 2) := by
-    rwa [hradius, hdepth, hcurvature]
-  have hb := FILL910.A11b_shi_whole_ball_of_isTracedRegion H t y
-    (by positivity : 0 < 4 * θ) hs (by positivity : 0 < K0 / 4) htr m z hz
-  change curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
-    D m / s ^ (m + 2) at hb
-  have hrescale : D m / s ^ (m + 2) =
-      (D m * 2 ^ (m + 2)) * Real.sqrt Rn ^ (m + 2) := by
-    dsimp only [s]
-    rw [one_div, inv_pow, div_inv_eq_mul, mul_pow]
-    ring
-  rw [hrescale] at hb
-  have hphysical : cd m z ≤
-      J m * Real.sqrt Rn ^ (m + 2) :=
-    hb.trans (mul_le_mul_of_nonneg_right (le_max_right _ _)
-      (pow_nonneg hsqrt.le _))
-  refine ⟨hphysical, ?_⟩
-  rw [curvDerivNorm_scaleMetric]
-  apply (div_le_iff₀ (mul_pos hRn (pow_pos hsqrt m))).mpr
-  calc
-    cd m z ≤
-        J m * Real.sqrt Rn ^ (m + 2) := hphysical
-    _ = J m * (Rn * Real.sqrt Rn ^ m) := by
-      rw [pow_add, Real.sq_sqrt hRn.le]
-      ring
-
-theorem exists_prepared_time_secondary_jets_bdd_C11SP
+theorem exists_prepared_time_secondary_jets_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -1389,7 +1327,7 @@ theorem exists_prepared_time_secondary_jets_bdd_C11SP
             (1 / (2 * Real.sqrt Rn)),
             curvDerivNorm m
               (scaleMetric Rn hRn (H.stageMetric (H.activeStage t) t)) z ≤ J m := by
-  obtain ⟨ε₀, hε₀, htraced⟩ := exists_prepared_time_traced_region_bdd_C11SP P g
+  obtain ⟨ε₀, hε₀, htraced⟩ := exists_prepared_time_traced_region_bdd P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨H0, L0, hH0, hL0, htracedA⟩ :=
@@ -1397,7 +1335,7 @@ theorem exists_prepared_time_secondary_jets_bdd_C11SP
   refine ⟨H0, L0, hH0, hL0, ?_⟩
   intro d0 Δ γ hd0 hΔ hγ hbuffer
   obtain ⟨θ, K0, hθ, hK0, htracedL⟩ := htracedA d0 Δ γ hd0 hΔ hγ hbuffer
-  obtain ⟨J, hJpos, hJ⟩ := exists_secondary_jets_of_traced_region_bdd_C11SP θ K0 hθ hK0
+  obtain ⟨J, hJpos, hJ⟩ := exists_secondary_jets_of_traced_region θ K0 hθ hK0
   refine ⟨θ, K0, J, hθ, hK0, hJpos, ?_⟩
   intro L hL
   obtain ⟨T₀, hT₀, htracedN⟩ := htracedL L hL
@@ -1426,17 +1364,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_prepared_time_mapped_jets_bdd_C11SP
+theorem exists_prepared_time_mapped_jets_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -1481,7 +1419,7 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
               (1 / (2 * Real.sqrt Rn)),
               curvDerivNorm m
                 (scaleMetric Rn hRn (Hn.stageMetric (Hn.activeStage tn) tn)) w ≤ J m := by
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets_bdd_C11SP P g
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets_bdd P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨H0, L0, hH0, hL0, hmainA⟩ :=
@@ -1500,14 +1438,14 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
   have hL : L0 ≤ L := hlevel
   have hL3 : 3 ≤ L := hL0.trans hL
   obtain ⟨T₀, _hT₀, hmainN⟩ := hmainL L hL
-  have hdist := eventually_stage_pointed_seed_distance_CXSP
+  have hdist := eventually_stage_pointed_seed_distance
     (P := Ps) (g := gs) (Qbase := Qbase) (hQbase := hQbase)
     (anchor := anchor) (f := f) (Pl := Pl) (F := Phi)
     (M := M) (hcanonical := hcanonical) (p := p) (r := r) (hr := hr)
     (Hbase := χ * H0) (dAnchor := dAnchor) (rho := rho)
     (hHbase := mul_pos hχ hHpos) (hdAnchor := hdAnchor)
     (hscale := hscale) (hanchor := hanchor) (z := z) (hz := hz)
-  have hband := eventually_stage_pointed_auxiliary_scalar_band_CXSP
+  have hband := eventually_stage_pointed_auxiliary_scalar_band
     (P := Ps) (g := gs) (Qbase := Qbase) (hQbase := hQbase)
     (anchor := anchor) (f := f) (Pl := Pl) (F := Phi)
     (M := M) (hcanonical := hcanonical) (χ := χ) (hχ := hχ) (z := z)
@@ -1560,17 +1498,17 @@ private theorem exists_triangular_subsequence_bdd_C11SP (Paid : ℕ → ℕ → 
   intro n m hmn
   exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
 
-theorem exists_prepared_time_triangular_mapped_jets_bdd_C11SP
+theorem exists_prepared_time_triangular_mapped_jets_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∀ Λ : ℝ, 1 ≤ Λ → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -1627,7 +1565,7 @@ theorem exists_prepared_time_triangular_mapped_jets_bdd_C11SP
                 (1 / (2 * Real.sqrt Rm)),
                 curvDerivNorm j
                   (scaleMetric Rm hRm (Hm.stageMetric (Hm.activeStage tm) tm)) w ≤ J j := by
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_mapped_jets_bdd_C11SP P g
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_mapped_jets_bdd P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
   obtain ⟨H0, L0, hH0, hL0, hmainA⟩ :=

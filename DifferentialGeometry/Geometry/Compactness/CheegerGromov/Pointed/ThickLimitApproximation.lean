@@ -22,7 +22,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def inverse_approximation_CX6
+def inverse_approximation
     {M N : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (Φ : PartialDiffeomorph ThreeModel ThreeModel M.M N.M ∞)
     {U : Set M.M} {ε : ℝ} {p : ℕ}
@@ -45,7 +45,7 @@ def inverse_approximation_CX6
     rw [hset]
     exact D.forward
 
-theorem eventually_partial_approximation_CX6
+theorem eventually_partial_approximation
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
@@ -58,7 +58,7 @@ theorem eventually_partial_approximation_CX6
     C.eventually_inverse_map_metric_approximation hcan K hK p hε hε1] with n hf hr
   exact ⟨⟨hU.trans (interior_subset.trans hf.1), (hf.2 U hU).some, (hr.2 U hU).some⟩⟩
 
-theorem canonical_sup_le_of_approximation_CX6
+theorem canonical_sup_le_of_approximation
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (n : ℕ)
@@ -74,7 +74,7 @@ theorem canonical_sup_le_of_approximation_CX6
   exact pullback_metric_deriv_norm_le (Φ.partialDiffeomorph n) U hU (Subset.refl _)
     L.metric (X.obj (σ n)).metric D ha x
 
-theorem exists_canonical_convergence_of_approximations_CX6
+theorem exists_canonical_convergence_of_approximations
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} [PreconnectedSpace L.M]
     (σ : ℕ → ℕ)
@@ -107,7 +107,7 @@ theorem exists_canonical_convergence_of_approximations_CX6
     obtain ⟨D⟩ := hN' n ((le_max_right _ _).trans hn)
     have hU : (U : Set L.M) ⊆ Φ.source n := interior_subset.trans (hN n ((le_max_left _ _).trans hn))
     have D' := (D.mono interior_subset le_rfl hη1).congrEq (hmap n)
-    exact (canonical_sup_le_of_approximation_CX6 Φ n U hU K hKA D').trans_lt hηε)
+    exact (canonical_sup_le_of_approximation Φ n U hU K hKA D').trans_lt hηε)
   exact ⟨k, hk, Φ, C, hC⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

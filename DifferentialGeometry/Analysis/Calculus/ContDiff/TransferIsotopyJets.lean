@@ -18,16 +18,16 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-def jetCompConstant_CX3 (n : ℕ) (B : ℝ) : ℝ :=
+def jetCompConstant (n : ℕ) (B : ℝ) : ℝ :=
   ∑ c : OrderedFinpartition n,
     (B * c.length * B ^ (c.length - 1) + B * B ^ c.length)
 
-theorem jetCompConstant_nonneg_CX3 (n : ℕ) {B : ℝ} (hB : 0 ≤ B) :
-    0 ≤ jetCompConstant_CX3 n B := by
-  unfold jetCompConstant_CX3
+theorem jetCompConstant_nonneg (n : ℕ) {B : ℝ} (hB : 0 ≤ B) :
+    0 ≤ jetCompConstant n B := by
+  unfold jetCompConstant
   positivity
 
-theorem norm_taylorComp_sub_le_CX3
+theorem norm_taylorComp_sub_le
     (p₁ p₂ : FormalMultilinearSeries ℝ F G)
     (q₁ q₂ : FormalMultilinearSeries ℝ E F)
     (n : ℕ) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 ≤ ε)
@@ -36,11 +36,11 @@ theorem norm_taylorComp_sub_le_CX3
     (hq₁ : ∀ j, 1 ≤ j → j ≤ n → ‖q₁ j‖ ≤ B)
     (hq₂ : ∀ j, 1 ≤ j → j ≤ n → ‖q₂ j‖ ≤ B)
     (hqδ : ∀ j, 1 ≤ j → j ≤ n → ‖q₁ j - q₂ j‖ ≤ ε) :
-    ‖p₁.taylorComp q₁ n - p₂.taylorComp q₂ n‖ ≤ jetCompConstant_CX3 n B * ε := by
+    ‖p₁.taylorComp q₁ n - p₂.taylorComp q₂ n‖ ≤ jetCompConstant n B * ε := by
   classical
   simp only [FormalMultilinearSeries.taylorComp, ← Finset.sum_sub_distrib]
   refine (norm_sum_le _ _).trans ?_
-  rw [jetCompConstant_CX3, Finset.sum_mul]
+  rw [jetCompConstant, Finset.sum_mul]
   apply Finset.sum_le_sum
   intro c _
   let a₁ : ∀ i : Fin c.length, E [×c.partSize i]→L[ℝ] F := fun i => q₁ (c.partSize i)
@@ -67,7 +67,7 @@ theorem norm_taylorComp_sub_le_CX3
       · exact hpδ _ c.length_le
     _ = _ := by ring
 
-theorem norm_iteratedFDeriv_comp_sub_le_CX3
+theorem norm_iteratedFDeriv_comp_sub_le
     {f : F → G} {u v : E → F} {x : E} (n : ℕ)
     (hf₁ : ContDiffAt ℝ n f (u x)) (hf₂ : ContDiffAt ℝ n f (v x))
     (hu : ContDiffAt ℝ n u x) (hv : ContDiffAt ℝ n v x)
@@ -80,11 +80,11 @@ theorem norm_iteratedFDeriv_comp_sub_le_CX3
     (hδ : ∀ j, 1 ≤ j → j ≤ n →
       ‖iteratedFDeriv ℝ j u x - iteratedFDeriv ℝ j v x‖ ≤ ε) :
     ‖iteratedFDeriv ℝ n (f ∘ u) x - iteratedFDeriv ℝ n (f ∘ v) x‖ ≤
-      jetCompConstant_CX3 n B * ε := by
+      jetCompConstant n B * ε := by
   rw [iteratedFDeriv_comp hf₁ hu le_rfl, iteratedFDeriv_comp hf₂ hv le_rfl]
-  exact norm_taylorComp_sub_le_CX3 _ _ _ _ n hB hε hp hpδ huB hvB hδ
+  exact norm_taylorComp_sub_le _ _ _ _ n hB hε hp hpδ huB hvB hδ
 
-theorem exists_compact_jet_bound_CX3 {f : E → F} {K U : Set E}
+theorem exists_compact_jet_bound {f : E → F} {K U : Set E}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ j ≤ k, ∀ x ∈ K, ‖iteratedFDeriv ℝ j f x‖ ≤ B := by
@@ -100,7 +100,7 @@ theorem exists_compact_jet_bound_CX3 {f : E → F} {K U : Set E}
   exact (hB j x hx).trans ((Finset.le_sup' B (by simpa using hj)).trans (le_max_right _ _))
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
-theorem exists_graph_tube_CX3 {K : Set E} {N : Set (E × F)}
+theorem exists_graph_tube {K : Set E} {N : Set (E × F)}
     (hK : IsCompact K) (hN : IsOpen N) (h0 : ∀ x ∈ K, (x, (0 : F)) ∈ N) :
     ∃ r : ℝ, 0 < r ∧ K ×ˢ closedBall (0 : F) r ⊆ N := by
   obtain ⟨u, v, _, hv, hKu, h0v, huv⟩ :=
@@ -119,7 +119,7 @@ theorem exists_graph_tube_CX3 {K : Set E} {N : Set (E × F)}
   rw [mem_ball, dist_zero_right]
   linarith
 
-theorem norm_iteratedFDeriv_graph_CX3 {c : E → F} {x : E} {k j : ℕ}
+theorem norm_iteratedFDeriv_graph {c : E → F} {x : E} {k j : ℕ}
     (hc : ContDiffAt ℝ k c x) (hj : 1 ≤ j) (hjk : j ≤ k) :
     ‖iteratedFDeriv ℝ j (fun y => (y, c y)) x‖ ≤
       max 1 ‖iteratedFDeriv ℝ j c x‖ := by
@@ -127,7 +127,7 @@ theorem norm_iteratedFDeriv_graph_CX3 {c : E → F} {x : E} {k j : ℕ}
   exact (DifferentialGeometry.Analysis.ContinuousMultilinearMap.norm_prod_le_max _ _).trans
     (max_le_max (DifferentialGeometry.Analysis.norm_iteratedFDeriv_id_le_one j hj x) le_rfl)
 
-theorem norm_iteratedFDeriv_graph_sub_CX3 {c : E → F} {x : E} {k j : ℕ}
+theorem norm_iteratedFDeriv_graph_sub {c : E → F} {x : E} {k j : ℕ}
     (hc : ContDiffAt ℝ k c x) (hjk : j ≤ k) :
     ‖iteratedFDeriv ℝ j (fun y => (y, c y)) x -
       iteratedFDeriv ℝ j (fun y : E => (y, (0 : F))) x‖ ≤
@@ -149,7 +149,7 @@ theorem norm_iteratedFDeriv_graph_sub_CX3 {c : E → F} {x : E} {k j : ℕ}
     DifferentialGeometry.Analysis.ContinuousMultilinearMap.norm_prod_le_max
       (0 : E [×j]→L[ℝ] E) (iteratedFDeriv ℝ j c x)
 
-theorem exists_graph_jet_bound_CX3 [FiniteDimensional ℝ F]
+theorem exists_graph_jet_bound [FiniteDimensional ℝ F]
     {ψ : E × F → G} {K : Set E} {N : Set (E × F)}
     (hK : IsCompact K) (hN : IsOpen N) (hψ : ContDiffOn ℝ ∞ ψ N)
     (h0 : ∀ x ∈ K, (x, (0 : F)) ∈ N) (k : ℕ) :
@@ -161,14 +161,14 @@ theorem exists_graph_jet_bound_CX3 [FiniteDimensional ℝ F]
             ‖iteratedFDeriv ℝ j (fun y => ψ (y, c y)) x -
               iteratedFDeriv ℝ j (fun y => ψ (y, (0 : F))) x‖ ≤ C * ε := by
   classical
-  obtain ⟨r, hr, htube⟩ := exists_graph_tube_CX3 hK hN h0
-  obtain ⟨B, hB, hbound⟩ := exists_compact_jet_bound_CX3
+  obtain ⟨r, hr, htube⟩ := exists_graph_tube hK hN h0
+  obtain ⟨B, hB, hbound⟩ := exists_compact_jet_bound
     (hK.prod (isCompact_closedBall (0 : F) r)) hN htube hψ (k + 1)
   have hB0 : 0 ≤ B := zero_le_one.trans hB
-  let C : ℝ := 1 + ∑ j ∈ Finset.range (k + 1), jetCompConstant_CX3 j B
+  let C : ℝ := 1 + ∑ j ∈ Finset.range (k + 1), jetCompConstant j B
   have hC : 0 < C := by
     have := Finset.sum_nonneg (fun j (_ : j ∈ Finset.range (k + 1)) =>
-      jetCompConstant_nonneg_CX3 j hB0)
+      jetCompConstant_nonneg j hB0)
     dsimp [C]
     linarith
   refine ⟨min r 1, C, lt_min hr zero_lt_one, hC, ?_⟩
@@ -204,22 +204,22 @@ theorem exists_graph_jet_bound_CX3 [FiniteDimensional ℝ F]
     have hnorm : ‖(x, c x) - (x, (0 : F))‖ = ‖c x‖ := by simp
     rw [hnorm] at hmv
     exact hmv.trans (mul_le_mul_of_nonneg_left hc0 hB0)
-  have hcomp := norm_iteratedFDeriv_comp_sub_le_CX3 (f := ψ)
+  have hcomp := norm_iteratedFDeriv_comp_sub_le (f := ψ)
     (u := fun y => (y, c y)) (v := fun y : E => (y, (0 : F))) j
     ((hψ.contDiffAt (hN.mem_nhds (htube hcx))).of_le (by exact_mod_cast le_top))
     ((hψ.contDiffAt (hN.mem_nhds (htube hx0))).of_le (by exact_mod_cast le_top))
     ((contDiffAt_id.prodMk hc).of_le hj') (contDiffAt_id.prodMk contDiffAt_const)
     hB0 hε (fun i hi => hbound i (by omega) _ hcx) houter
-    (fun i hi hij => (norm_iteratedFDeriv_graph_CX3 hc hi (hij.trans hj)).trans
+    (fun i hi hij => (norm_iteratedFDeriv_graph hc hi (hij.trans hj)).trans
       (max_le hB ((hjets i (hij.trans hj)).trans (hε1.trans hB))))
-    (fun i hi hij => (norm_iteratedFDeriv_graph_CX3
+    (fun i hi hij => (norm_iteratedFDeriv_graph
       (contDiffAt_const : ContDiffAt ℝ k (fun _ : E => (0 : F)) x) hi (hij.trans hj)).trans
       (by simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, max_eq_left zero_le_one] using hB))
-    (fun i _ hij => (norm_iteratedFDeriv_graph_sub_CX3 hc (hij.trans hj)).trans
+    (fun i _ hij => (norm_iteratedFDeriv_graph_sub hc (hij.trans hj)).trans
       (hjets i (hij.trans hj)))
   refine hcomp.trans (mul_le_mul_of_nonneg_right ?_ hε)
   have hle := Finset.single_le_sum (fun i (_ : i ∈ Finset.range (k + 1)) =>
-    jetCompConstant_nonneg_CX3 i hB0) (show j ∈ Finset.range (k + 1) by simpa using hj)
+    jetCompConstant_nonneg i hB0) (show j ∈ Finset.range (k + 1) by simpa using hj)
   dsimp [C]
   linarith
 

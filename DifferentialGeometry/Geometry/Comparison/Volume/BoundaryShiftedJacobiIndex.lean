@@ -93,7 +93,7 @@ private theorem x124_deriv_affine
     · ring
   simpa only [Function.comp_def] using (houter.scomp t hinner).deriv
 
-theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted_actual
+theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {R : ℝ → F →L[ℝ] F} {c : ℝ} {y v : ℝ → F}
     (hsol : IsJacobiFieldOn R 0 1 y v)

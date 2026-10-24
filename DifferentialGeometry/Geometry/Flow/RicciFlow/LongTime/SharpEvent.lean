@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrQuad
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem mfderiv_val_lift_S117 (K : ObservedHistory.{u}) (j0 last : Fin (K.eventCount + 1))
+theorem mfderiv_val_lift (K : ObservedHistory.{u}) (j0 last : Fin (K.eventCount + 1))
     (hle : j0 ≤ last) {X : Type v} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (φ : X → K.backwardSurvivorDomain j0 last hle) {B : Set X} (hB : IsOpen B)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ B) {p : X} (hp : p ∈ B) (w : TangentSpace (𝓡 3) p) :
@@ -31,18 +32,18 @@ theorem mfderiv_val_lift_S117 (K : ObservedHistory.{u}) (j0 last : Fin (K.eventC
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
   rfl
 
-theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {t s η δ ε : ℝ}
     (ht0 : 0 < t) (hts : t ≤ s) (hs2 : s ≤ 2 * t) (hs : s ≤ K.horizon) (hη0 : 0 ≤ η)
     (hδ0 : 0 ≤ δ) (hε : 0 < ε) (hε1 : ε ≤ 1) (hη : 10 * η ≤ ε) (hδ : 10 * δ ≤ ε)
-    (hj0 : actS_S70 K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS_S70 K s = last)
+    (hj0 : actS K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS K s = last)
     (hle : j0 ≤ last) {B : Set H.Carrier} (hB : IsOpen B)
-    (hW : ∀ r ∈ Icc t s, DefectAllAt_S85 K j0 J B η r)
+    (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
     (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
-    (hck : ∀ p ∈ B, ckErr_S45 H (K.stageMetric j0 t) t⁻¹ J 0 p < δ) :
-    ∀ p ∈ B, ckErr_S45 H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
+    (hck : ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ) :
+    ∀ p ∈ B, metricPullbackError H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
   intro p hp
   have hs0 : 0 < s := ht0.trans_le hts
   have hη1 : η ≤ 1 / 10 := by linarith only [hη, hε1]
@@ -62,15 +63,15 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
         (by linarith only [hη1])
       _ = 1 + η := by rw [mul_one]
   have hνpos : 0 < (s / t) ^ η := Real.rpow_pos_of_pos (div_pos hs0 ht0) _
-  have hch := fun w => metric_chain_S107 K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p)
+  have hch := fun w => metric_chain K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p)
     (hφJ p hp) w
-  refine lt_of_le_of_lt (ckErr_zero_le_of_quad_S70 H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) p
+  refine lt_of_le_of_lt (ckErr_zero_le_of_quad H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) p
     (e := 3 * ε / 10) (by linarith only [hε]) (fun w => ?_)) (by linarith only [hε])
-  rw [mfderiv_val_lift_S117 K j0 last hle φ hB hφ hp w]
+  rw [mfderiv_val_lift K j0 last hle φ hB hφ hp w]
   have hch' := hch (mfderiv ThreeModel ThreeModel φ p w)
-  rw [pushInner_eq_pullback_S107 H K j0 last hle J hB φ hφ hφJ t hp w] at hch'
-  have hlo := pullback_inner_ge_of_ckErr_S90 H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
-  have hup := pullback_inner_le_of_ckErr_S49 H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
+  rw [pushInner_eq_pullback H K j0 last hle J hB φ hφ hφJ t hp w] at hch'
+  have hlo := pullback_inner_ge_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
+  have hup := pullback_inner_le_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
   set a := t⁻¹ * (K.stageMetric j0 t).inner (J p) (mfderiv ThreeModel ThreeModel J p w)
     (mfderiv ThreeModel ThreeModel J p w) with ha
   set b := s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
@@ -101,7 +102,7 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
   rw [abs_le]
   constructor <;> linarith only [hbup, hblo]
 
-theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hevS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ T₁ : ℝ, 0 < T₁ ∧ ∀ (n : ℕ) (j0 : Fin ((F.tower.history n).eventCount + 1)) {X : Type v}
@@ -111,10 +112,10 @@ theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialG
       j0 ≤ i.castSucc → ∀ t'' : ℝ, t < t'' → t'' < (F.tower.history n).toHistory.time i.succ →
       (F.tower.history n).toHistory.time i.succ ≤ 2 * t →
       (∀ r ∈ Ico t'' ((F.tower.history n).toHistory.time i.succ),
-        WeakAt_S85 (F.tower.history n).toHistory j0 J B (η / 2) r) →
-      WeakAt_S85 (F.tower.history n).toHistory j0 J B (η / 2)
+        WeakAt (F.tower.history n).toHistory j0 J B (η / 2) r) →
+      WeakAt (F.tower.history n).toHistory j0 J B (η / 2)
         ((F.tower.history n).toHistory.time i.succ) := by
-  obtain ⟨Ta, hTa, hacc⟩ := eventually_recent_cutoff_accuracy_CX2 Hp hdec
+  obtain ⟨Ta, hTa, hacc⟩ := eventually_recent_cutoff_accuracy Hp hdec
   have hrbar : 0 < Hp.parameters.neckRadius 0 := Hp.parameters.neckRadius_pos 0 le_rfl
   obtain ⟨Tb, hTb, hrecent⟩ :=
     Hp.recent_cutoff_smallness (1 / (100 * Hp.parameters.neckRadius 0)) (by positivity)
@@ -127,7 +128,7 @@ theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialG
   have hτI : (F.tower.history n).toHistory.time i.succ ∈
       Icc ((F.tower.history n).toHistory.time i.succ / 2) ((F.tower.history n).toHistory.time i.succ) :=
     ⟨by linarith, le_rfl⟩
-  refine weak_closed_event_S93 (F.tower.history n).toHistory (Hp.records n i) (Λ := 100) (η := η / 2)
+  refine weak_closed_event (F.tower.history n).toHistory (Hp.records n i) (Λ := 100) (η := η / 2)
     (by norm_num) (by norm_num) (hacc _ (by linarith) n i hτI) (by linarith) (by linarith) ht''τ
     ?_ hj0 J B hJo hJp hBne hW
   intro h

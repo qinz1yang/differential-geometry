@@ -7,7 +7,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]

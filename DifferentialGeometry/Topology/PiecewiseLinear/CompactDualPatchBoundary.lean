@@ -15,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem patch_incident_subset {K : Geometry.SimplicialComplex ℝ E3}
     {e s : Finset E3} (he : e ∈ K.faces) (hs : s ∈ K.faces)
-    (h : Section34Incident e s) : e ⊆ s := by
+    (h : Incident e s) : e ⊆ s := by
   classical
   intro v hv
   have hvK := K.down_closed he (Finset.singleton_subset_iff.mpr hv)
@@ -25,9 +25,9 @@ private theorem patch_incident_subset {K : Geometry.SimplicialComplex ℝ E3}
 open Classical in
 theorem compactTetraBoundary_eq_iUnion_faces
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4) :
     (boundaryComplex 3 (restrict M (convexHull ℝ (t.1 : Set E3)))).space =
-      ⋃ (s : Section34CompactSimplexIndex K 3) (_ : Section34Incident s.1 t.1),
+      ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1),
         convexHull ℝ (s.1 : Set E3) := by
   let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
@@ -54,7 +54,7 @@ theorem compactTetraBoundary_eq_iUnion_faces
     obtain ⟨s, hsB, hrs, hsc⟩ := exists_face_superset_card_eq_of_isPLSphere B hB hr
     have hsS := boundaryComplex_faces_subset 3 S hsB
     obtain ⟨hsne, hst⟩ := (mem_restrict_convexHull_faces_iff M (hKM t.2.1)).mp hsS
-    let f : Section34CompactSimplexIndex K 3 := ⟨s, K.down_closed t.2.1 hst hsne, hsc⟩
+    let f : CompactSimplexIndex K 3 := ⟨s, K.down_closed t.2.1 hst hsne, hsc⟩
     exact mem_iUnion₂.mpr ⟨f,
       (Finset.coe_subset.mpr hst).trans (subset_convexHull ℝ _),
       convexHull_mono (Finset.coe_subset.mpr hrs) hzr⟩
@@ -73,11 +73,11 @@ theorem compactTetraBoundary_eq_iUnion_faces
 open Classical in
 theorem compactDualPatch_inter_tetraBoundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (x : Section34CompactPatchIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     compactDualCutCell M K hKM (.patch x) ∩
         (boundaryComplex 3 (restrict M (convexHull ℝ (x.1.1.1 : Set E3)))).space =
-      ⋃ (a : Section34CompactArcIndex K K)
-        (_ : a.1.2 = x.1.2 ∧ Section34Incident a.1.1.1 x.1.1.1),
+      ⋃ (a : CompactArcIndex K K)
+        (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1),
           compactDualCutCell M K hKM (.faceArc a) := by
   let : DecidableEq E3 := Classical.decEq E3
   let t := x.1.1
@@ -99,13 +99,13 @@ theorem compactDualPatch_inter_tetraBoundary
       rw [closedStar_barycentricSubdivision_eq_dualCell M hvM] at hzD
       have h := subset_of_mem_dualCell_of_mem_convexHull M hvM (hKM s.2.1) hzD hzs
       exact Finset.singleton_subset_iff.mp h
-    have hws : Section34Incident w.1 s.1 := by
+    have hws : Incident w.1 s.1 := by
       rw [← singleton_centroid_eq_compactVertexIndex w]
       intro q hq
       have hqv : q = v := Finset.mem_singleton.mp hq
       subst q
       exact subset_convexHull ℝ _ hvs
-    let a : Section34CompactArcIndex K K := ⟨(s, w), hws⟩
+    let a : CompactArcIndex K K := ⟨(s, w), hws⟩
     exact mem_iUnion₂.mpr ⟨a, ⟨rfl, hst⟩, hp.2, hzR⟩
   · intro z hz
     obtain ⟨a, ⟨haw, hat⟩, hza⟩ := mem_iUnion₂.mp hz
@@ -119,12 +119,12 @@ theorem compactDualPatch_inter_tetraBoundary
 open Classical in
 theorem compactDualCutBoundary_patch_eq_union
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (x : Section34CompactPatchIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     compactDualCutBoundary M K hKM (.patch x) =
-      (⋃ (a : Section34CompactArcIndex K K)
-        (_ : a.1.2 = x.1.2 ∧ Section34Incident a.1.1.1 x.1.1.1),
+      (⋃ (a : CompactArcIndex K K)
+        (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1),
           compactDualCutCell M K hKM (.faceArc a)) ∪
-      ⋃ (i : Section34CompactEdgeArcIndex K K)
+      ⋃ (i : CompactEdgeArcIndex K K)
         (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
           compactDualCutCell M K hKM (.edgeArc i) := by
   let : DecidableEq E3 := Classical.decEq E3
@@ -142,7 +142,7 @@ theorem compactDualCutBoundary_patch_eq_union
   have hvw : v ∈ w.1 := by
     rw [← singleton_centroid_eq_compactVertexIndex w]
     exact Finset.mem_singleton_self _
-  have hsplit (e : Section34CompactEdgeIndex K K) (hwe : w.1 ⊆ e.1) :
+  have hsplit (e : CompactEdgeIndex K K) (hwe : w.1 ⊆ e.1) :
       compactDualSplitDisk M K hKM e ⊆ compactDualVertexBall M K w := by
     have hvE := hwe hvw
     obtain ⟨u, hu, huv⟩ := Finset.exists_mem_ne (by rw [e.2.2.1]; omega : 1 < e.1.card) v
@@ -160,11 +160,11 @@ theorem compactDualCutBoundary_patch_eq_union
   apply Subset.antisymm
   · rintro z ⟨hp, he⟩
     obtain ⟨e, hze⟩ := mem_iUnion.mp he
-    let e' : Section34CompactEdgeIndex K K :=
+    let e' : CompactEdgeIndex K K :=
       ⟨e.1, e.2.1.1.1, e.2.2.1, e.2.1.1.2⟩
-    have het : Section34Incident e'.1 t.1 :=
+    have het : Incident e'.1 t.1 :=
       (subset_convexHull ℝ _).trans (e.2.1.2.trans hSsp.subset)
-    let i : Section34CompactEdgeArcIndex K K := ⟨(t, e'), het⟩
+    let i : CompactEdgeArcIndex K K := ⟨(t, e'), het⟩
     have hwe : w.1 ⊆ e'.1 := by
       rw [← singleton_centroid_eq_compactVertexIndex w]
       exact Finset.singleton_subset_iff.mpr e.2.2.2
@@ -172,7 +172,7 @@ theorem compactDualCutBoundary_patch_eq_union
   · intro z hz
     obtain ⟨i, ⟨hit, hwe⟩, hzi⟩ := mem_iUnion₂.mp hz
     let e := i.1.2
-    have het : Section34Incident e.1 t.1 := by simpa only [hit] using i.2
+    have het : Incident e.1 t.1 := by simpa only [hit] using i.2
     have heS : convexHull ℝ (e.1 : Set E3) ⊆ S.space := by
       rw [hSsp]
       exact convexHull_min het (convex_convexHull ℝ _)

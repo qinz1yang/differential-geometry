@@ -38,7 +38,7 @@ private theorem surgeryOrientation_local_of_patch
       ∀ y, a.val y = Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3))
         (finCongr finrank_euclideanSpace_fin.symm) (f y.val) := by
   let s := smoothOrientationOfManifoldOrientation I
-    (OrientationAssembly.reindexManifoldOrientation I (finCongr o.dimension_eq.symm) o)
+    (ConnectedSum.SeamOrientation.reindexManifoldOrientation I (finCongr o.dimension_eq.symm) o)
   let U : Opens Q := ⟨d.target, d.open_target⟩
   let a : SmoothOrientation k.model U :=
     DifferentialGeometry.PartialDiffeomorph.pullbackSmoothOrientation d.symm
@@ -234,7 +234,7 @@ theorem exists_surgeryQuotientOrientation
       exact ⟨⟨d.target, d.open_target⟩, hdq, a, ha⟩
   let S := smoothOrientationOfOpenRestrictions k.model fRank hlocal
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation k.model S
-  refine ⟨OrientationAssembly.reindexManifoldOrientation k.model
+  refine ⟨ConnectedSum.SeamOrientation.reindexManifoldOrientation k.model
     (finCongr finrank_euclideanSpace_fin) O, ?_⟩
   intro x
   change Orientation.map (Fin 3)

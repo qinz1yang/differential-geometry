@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.WeakPartials
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.CutoffChartComponentMemWkp
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -480,7 +481,7 @@ theorem eigenvector_partialLpLimit_perK_from_uniform_β
       ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
         (eigenvectorChartComponentFun (I := I) (M := M)
           g r s i α P) Ω :=
-    wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E) K'
+    wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) K'
       (eigenvectorChartComponentFun (I := I) (M := M)
         g r s i α P) k
   have h_eig_bd : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
@@ -819,7 +820,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i) α P₀ :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    wkpNorm_chosenWeakPartial_le (d := d) K'
+    wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) K'
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
           (tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)

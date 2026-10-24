@@ -20,21 +20,21 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-def circleCutoffBump_LC87 : ContDiffBump (0 : ℝ²) := ⟨8, 9, by norm_num, by norm_num⟩
+def circleCutoffBump : ContDiffBump (0 : ℝ²) := ⟨8, 9, by norm_num, by norm_num⟩
 
-def slimCutoffProfile_LC87 : ℝ → ℝ := intervalPlateauProfile (-89 / 10) (-8) 8 (89 / 10)
+def slimCutoffProfile : ℝ → ℝ := intervalPlateauProfile (-89 / 10) (-8) 8 (89 / 10)
 
-theorem circleCutoffBump_budget_LC87 : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ v : ℝ²,
-    ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ A ∧
-      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) v‖ ≤ B := by
-  have hf : ContDiff ℝ 2 (circleCutoffBump_LC87 : ℝ² → ℝ) := circleCutoffBump_LC87.contDiff
-  have hD : ContDiff ℝ 1 (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) :=
+theorem circleCutoffBump_budget : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ v : ℝ²,
+    ‖fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v‖ ≤ A ∧
+      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) v‖ ≤ B := by
+  have hf : ContDiff ℝ 2 (circleCutoffBump : ℝ² → ℝ) := circleCutoffBump.contDiff
+  have hD : ContDiff ℝ 1 (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
     hf.fderiv_right (by norm_num)
-  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ))) :=
+  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ))) :=
     hD.fderiv_right (by norm_num)
-  have hs : HasCompactSupport (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) :=
-    circleCutoffBump_LC87.hasCompactSupport.fderiv ℝ
-  have hs2 : HasCompactSupport (fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ))) :=
+  have hs : HasCompactSupport (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
+    circleCutoffBump.hasCompactSupport.fderiv ℝ
+  have hs2 : HasCompactSupport (fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ))) :=
     hs.fderiv ℝ
   obtain ⟨A, hA⟩ := hD.continuous.norm.bddAbove_range_of_hasCompactSupport
     (hs.comp_left norm_zero)
@@ -45,12 +45,12 @@ theorem circleCutoffBump_budget_LC87 : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ �
   · exact (hA ⟨v, rfl⟩).trans (le_max_left _ _)
   · exact (hB ⟨v, rfl⟩).trans (le_max_left _ _)
 
-theorem slimCutoffProfile_budget_LC87 : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ t : ℝ,
-    ‖fderiv ℝ slimCutoffProfile_LC87 t‖ ≤ A ∧
-      ‖fderiv ℝ (fderiv ℝ slimCutoffProfile_LC87) t‖ ≤ B := by
+theorem slimCutoffProfile_budget : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ t : ℝ,
+    ‖fderiv ℝ slimCutoffProfile t‖ ≤ A ∧
+      ‖fderiv ℝ (fderiv ℝ slimCutoffProfile) t‖ ≤ B := by
   obtain ⟨P, hP, hD, hDD⟩ := exists_derivative_bounds_of_constant_tails
     ((contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).of_le (by simp) :
-      ContDiff ℝ 2 slimCutoffProfile_LC87)
+      ContDiff ℝ 2 slimCutoffProfile)
     (fun x hx => intervalPlateauProfile_zero_left (a := (-89 / 10 : ℝ)) (b := -8) (c := 8)
       (d := 89 / 10) (by norm_num) hx)
     (fun x hx => intervalPlateauProfile_zero_right (a := (-89 / 10 : ℝ)) (b := -8) (c := 8)
@@ -64,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def CircleChart.formulaCutoff (c : CircleChart I M) : M → ℝ :=
-  (ball c.center 200).indicator (fun x => circleCutoffBump_LC87 (c.coord x))
+  (ball c.center 200).indicator (fun x => circleCutoffBump (c.coord x))
 
 theorem CircleChart.formulaCutoff_spec (c : CircleChart I M) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ c.formulaCutoff ∧ (∀ x, c.formulaCutoff x ∈ Icc (0 : ℝ) 1) ∧
@@ -74,7 +74,7 @@ theorem CircleChart.formulaCutoff_spec (c : CircleChart I M) :
       tsupport c.formulaCutoff ⊆ (diskPreimageOpens (ball c.center 200) isOpen_ball c.coord
         c.contMDiffOn_coord.continuousOn 100 : Set M) := by
   classical
-  set ψ := circleCutoffBump_LC87
+  set ψ := circleCutoffBump
   have hval : ∀ x, c.formulaCutoff x = if x ∈ ball c.center 200 then ψ (c.coord x) else 0 :=
     fun x => by simp only [CircleChart.formulaCutoff, indicator_apply]; rfl
   let T : Set M := closedBall c.center 102 ∩ c.coord ⁻¹' closedBall 0 9
@@ -152,13 +152,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
 def SlimChart.formulaCutoff (c : SlimChart g hEnorm Δ σ α) : M → ℝ :=
-  (ball p (10 ^ 6 * Δ)).indicator (fun x => slimCutoffProfile_LC87 (c.coord x / (10 ^ 5 * Δ)))
+  (ball p (10 ^ 6 * Δ)).indicator (fun x => slimCutoffProfile (c.coord x / (10 ^ 5 * Δ)))
 
 open Classical in
 def SlimChart.withFormulaCutoff [CompactSpace M] (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
     SlimChart g hEnorm Δ σ α :=
   have hval : ∀ x, c.formulaCutoff x = if x ∈ ball p (10 ^ 6 * Δ) then
-      slimCutoffProfile_LC87 (c.coord x / (10 ^ 5 * Δ)) else 0 := fun x => by
+      slimCutoffProfile (c.coord x / (10 ^ 5 * Δ)) else 0 := fun x => by
     classical
     simp only [SlimChart.formulaCutoff, indicator_apply]
   have hsupp : ∀ x, c.formulaCutoff x ≠ 0 →
@@ -201,7 +201,7 @@ def SlimChart.withFormulaCutoff [CompactSpace M] (c : SlimChart g hEnorm Δ σ �
         have hη : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ c.coord x :=
           (c.contMDiffOn_coord x hdom).contMDiffAt (c.isOpen_domain.mem_nhds hdom)
         have hcomp : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-            (fun y => slimCutoffProfile_LC87 (c.coord y / (10 ^ 5 * Δ))) x :=
+            (fun y => slimCutoffProfile (c.coord y / (10 ^ 5 * Δ))) x :=
           ((contDiff_intervalPlateauProfile _ _ _ _).contMDiff.contMDiffAt).comp x
             (hη.div_const _)
         refine hcomp.congr_of_eventuallyEq ?_

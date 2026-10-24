@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem hnotK_of_capWindowScalar_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
+theorem hnotK_of_capWindowScalar {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -62,7 +62,7 @@ theorem hnotK_of_capWindowScalar_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
   rw [hRn n] at h2
   linarith
 
-theorem stageDerivative_of_incoming_P6R2 (K : RetainedCoreHistory.{u}) {q : ℝ}
+theorem stageDerivative_of_incoming (K : RetainedCoreHistory.{u}) {q : ℝ}
     {Ctime : ℝ≥0} (j : Fin K.eventCount)
     (h1 : ∀ (y : (K.stage j.castSucc).Carrier) (t : ℝ),
       t ∈ Ioo (K.time j.castSucc) (K.time j.succ) →
@@ -82,7 +82,7 @@ theorem stageDerivative_of_incoming_P6R2 (K : RetainedCoreHistory.{u}) {q : ℝ}
   simp only [hfun] at hR ⊢
   exact h1 z v ⟨hlo, hv2⟩ hR
 
-theorem hnotK_of_capWindowWitness_P6R2 {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
+theorem hnotK_of_capWindowWitness {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
     (hCt : Ctime ≤ Ctime') {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) {Q T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -139,7 +139,7 @@ theorem hnotK_of_capWindowWitness_P6R2 {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥
     fun z s hs hR => (hslabK n (j n) (Fin.castSucc_lt_last (j n)) z s hs hR).trans
       (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _))
   refine ⟨hcww n hC, fun _ _ => ?_⟩
-  exact (K n).stageDerivative_of_incoming_P6R2 (j n) h1 hact.symm (σ n) hjt' htj' (y n) hQ
+  exact (K n).stageDerivative_of_incoming (j n) h1 hact.symm (σ n) hjt' htj' (y n) hQ
 
 end RetainedCoreHistory
 

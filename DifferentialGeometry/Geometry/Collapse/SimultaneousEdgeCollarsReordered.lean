@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -375,7 +376,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     have hρp := hρpos p
     have hL : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
     have hz' : z ∈ ball p ((10000 * Δ + κ₀⁻¹) * ρ p) := by
-      refine ball_subset_ball ?_ hz
+      refine _root_.Metric.ball_subset_ball ?_ hz
       rw [add_mul, mul_assoc]
       linarith only [mul_pos (inv_pos.mpr hκ₀) hρp]
     refine (hsecL _ hL hακ p z hz').mono ?_

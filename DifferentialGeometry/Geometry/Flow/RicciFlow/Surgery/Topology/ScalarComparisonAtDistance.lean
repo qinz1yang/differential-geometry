@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
+theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A →
@@ -50,7 +51,7 @@ theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
             S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA
   obtain ⟨Q₁, Λ₁, hQ₁, hΛ₁, hcone⟩ :=
-    exists_scalar_bound_at_distance_of_final_slab_window_of_le_coneAccuracy hεle κ C1 C2 hκ
+    exists_scalar_bound_at_distance_of_slab_window_of_le_coneAccuracy hεle κ C1 C2 hκ
       Ctime Cgrad hphi A hA
   refine ⟨2 * Q₁, 2 * Q₁ * Λ₁, by linarith only [hQ₁],
     by nlinarith only [hQ₁, hΛ₁], ?_⟩
@@ -158,7 +159,7 @@ theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
               Qup * R n := by
   intro A hA
   obtain ⟨Q, Λ, hQ1, hΛ1, hcone⟩ :=
-    exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy hεle κ C1 C2 hκ
+    exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy hεle κ C1 C2 hκ
       Ctime Cgrad hphi A hA
   refine ⟨Q⁻¹, Q, by positivity, ?_⟩
   obtain rfl : Hext = fun n => (H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n) :=

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
 
 noncomputable section
 
@@ -19,7 +21,7 @@ def HasUniformWidthBound (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
 
 namespace ObservationTower
 
-theorem isEmpty_final_stage_of_isEmpty_carrier {P : OrientedThreeStage.{u}} [IsEmpty P.Carrier]
+theorem isEmpty_stage_of_isEmpty_carrier {P : OrientedThreeStage.{u}} [IsEmpty P.Carrier]
     {g : P.Metric} (T : ObservationTower P g) (b : ℝ) (hb : 0 ≤ b) :
     IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier := by
   have h0 : IsEmpty ((T.observe b hb).stage 0).Carrier :=
@@ -35,7 +37,7 @@ theorem hasUniformWidthBound_of_isEmpty (P : OrientedThreeStage.{u}) [IsEmpty P.
   intro T parameters cutoff c hc hscalar
   refine ⟨0, le_rfl, fun b hb _hlt _terminal => ?_⟩
   exact ((ConnectedComponents.isEmpty_iff_isEmpty.mpr
-    (T.toObservationTower.isEmpty_final_stage_of_isEmpty_carrier b hb.le)).false _terminal).elim
+    (T.toObservationTower.isEmpty_stage_of_isEmpty_carrier b hb.le)).false _terminal).elim
 
 theorem hasUniformRecordsSurgeryTower_of_hasMorganTianExtinctionInput_of_uniformWidthBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (h : HasMorganTianExtinctionInput P g)

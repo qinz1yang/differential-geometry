@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
 import DifferentialGeometry.Geometry.Connection.ModelNorm
@@ -38,6 +38,8 @@ import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
 import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 

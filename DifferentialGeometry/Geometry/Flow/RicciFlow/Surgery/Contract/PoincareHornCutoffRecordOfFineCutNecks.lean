@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationOfSpatiallyCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSpatialClassification
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private exists_uniform_selected_neck_retained_append_backward
   nonempty_incomingBackwardNeck_record_of_selected_restrictions from

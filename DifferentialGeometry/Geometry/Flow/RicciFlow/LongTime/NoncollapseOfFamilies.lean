@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularObservationNoncollapse
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_level_noncollapse_of_families_C11RO (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_level_noncollapse_of_families (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εbar : ℝ, 0 < εbar ∧ ∀ ε Λ : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
     ∃ (δmax ρmax εcap Dcap : ℕ → ℝ) (mcap : ℕ → ℕ) (κ : ℕ → ℝ),
       (∀ n, 0 < δmax n ∧ 0 < ρmax n ∧ 0 < εcap n ∧ 0 < Dcap n ∧ 0 < κ n) ∧
@@ -40,7 +41,7 @@ theorem exists_level_noncollapse_of_families_C11RO (P : OrientedThreeStage.{u}) 
   rw [F.tower.horizon_eq] at hnc
   exact hnc
 
-theorem exists_noncollapseSupply_of_families_C11RO (P : OrientedThreeStage.{u})
+theorem exists_noncollapseSupply_of_families (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ εbar : ℝ, 0 < εbar ∧ ∀ ε Λ : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
     ∃ (δmax ρmax εcap Dcap : ℕ → ℝ) (mcap : ℕ → ℕ),
@@ -51,14 +52,14 @@ theorem exists_noncollapseSupply_of_families_C11RO (P : OrientedThreeStage.{u})
           p₀.modelAccuracy ≤ εcap n ∧ Dcap n ≤ p₀.modelRadius ∧ mcap n ≤ p₀.modelOrder ∧
           δb ≤ δmax n ∧ ρb ≤ ρmax n ∧ p₀.recenterConstant ≤ Λ ∧
           (F.tower.history n).IsCanonicalCutoffRecordFamily p₀ δb ρb records) →
-        ∃ κ : ℝ → ℝ, NoncollapseSupply_C11S F κ ε := by
-  obtain ⟨εbar, hεbar, h⟩ := exists_level_noncollapse_of_families_C11RO P g
+        ∃ κ : ℝ → ℝ, NoncollapseSupply F κ ε := by
+  obtain ⟨εbar, hεbar, h⟩ := exists_level_noncollapse_of_families P g
   refine ⟨εbar, hεbar, fun ε Λ hε hε' hεb hΛ => ?_⟩
   obtain ⟨δmax, ρmax, εcap, Dcap, mcap, κ, hpos, hmain⟩ := h ε Λ hε hε' hεb hΛ
   refine ⟨δmax, ρmax, εcap, Dcap, mcap,
     fun n => ⟨(hpos n).1, (hpos n).2.1, (hpos n).2.2.1, (hpos n).2.2.2.1⟩, ?_⟩
   intro F hfam
-  exact noncollapseSupply_iff_levels_C11RO.mpr fun n =>
+  exact noncollapseSupply_iff_levels.mpr fun n =>
     ⟨κ n, (hpos n).2.2.2.2, hmain F hfam n⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

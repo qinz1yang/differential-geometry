@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EndpointContinuity
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityContinuity
 
 set_option autoImplicit false
 
@@ -40,41 +43,13 @@ private theorem continuousWithinAt_paramDensity_of_metricSmoothUpTo
     ContinuousWithinAt (fun s => paramDensity (g (τ s)) (fun Z => β (Z, s)) Z₀) S s₀ := by
   set y₀ := β (Z₀, s₀) with hy₀
   obtain ⟨U, hU, hy₀U, hUb, V', hV', hτV', A, hA, hAeq⟩ := hg y₀ (τ s₀) hτs₀
-  have hUsrc : ∀ y ∈ U, y ∈ (chartAt ThreeSpace y₀).source := fun y hy => by
-    have h := hUb hy
-    rwa [TangentBundle.trivializationAt_baseSet] at h
-  set O : Set (ThreeSpace × ℝ) := (V ×ˢ K) ∩ β ⁻¹' U with hOdef
-  have hO : IsOpen O := hβ.continuousOn.isOpen_inter_preimage (hV.prod hK) hU
-  have hZs₀ : (Z₀, s₀) ∈ O := ⟨⟨hZ₀, hs₀⟩, hy₀U⟩
-  let Φ : ThreeSpace × ℝ → ThreeSpace := fun q => extChartAt ThreeModel y₀ (β q)
-  have hβ' : ContMDiffOn 𝓘(ℝ, ThreeSpace × ℝ) ThreeModel ∞ β (V ×ˢ K) := by
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact hβ
-  have hΦ : ContDiffOn ℝ ∞ Φ O := by
-    have h1 : ContMDiffOn 𝓘(ℝ, ThreeSpace × ℝ) 𝓘(ℝ, ThreeSpace) ∞ Φ O :=
-      (contMDiffOn_extChartAt (I := ThreeModel) (x := y₀) (n := ∞)).comp
-        (hβ'.mono inter_subset_left) fun q hq => hUsrc _ hq.2
-    exact contMDiffOn_iff_contDiffOn.1 h1
-  have hΦd : ContinuousOn (fderiv ℝ Φ) O := hΦ.continuousOn_fderiv_of_isOpen hO (by simp)
-  have hpair : Continuous fun s : ℝ => ((Z₀, s) : ThreeSpace × ℝ) := by fun_prop
-  have hevO : ∀ᶠ s in 𝓝 s₀, (Z₀, s) ∈ O :=
-    hpair.continuousAt.preimage_mem_nhds (hO.mem_nhds hZs₀)
-  have hevV' : ∀ᶠ s in 𝓝 s₀, τ s ∈ V' := hτ.continuousAt.preimage_mem_nhds (hV'.mem_nhds hτV')
-  let inlL : (ThreeSpace × ℝ →L[ℝ] ThreeSpace) →L[ℝ] (ThreeSpace →L[ℝ] ThreeSpace) :=
-    (ContinuousLinearMap.compL ℝ ThreeSpace (ThreeSpace × ℝ) ThreeSpace).flip
-      (ContinuousLinearMap.inl ℝ ThreeSpace ℝ)
-  have hDc : ContinuousAt (fun s : ℝ => |(inlL (fderiv ℝ Φ (Z₀, s))).det|) s₀ := by
-    have h1 : ContinuousAt (fun s : ℝ => fderiv ℝ Φ (Z₀, s)) s₀ :=
-      (hΦd.continuousAt (hO.mem_nhds hZs₀)).comp hpair.continuousAt
-    exact (ContinuousLinearMap.continuous_det.continuousAt.comp
-      (inlL.continuous.continuousAt.comp h1)).abs
-  let M : ℝ → Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
-    fun s => Matrix.of fun i k => ∑ a : Fin 3, ∑ b : Fin 3,
-      (chartModelBasis ThreeSpace i) a * (chartModelBasis ThreeSpace k) b *
-        A (τ s, β (Z₀, s)) a b
   have hβZ : ContinuousAt (fun s : ℝ => β (Z₀, s)) s₀ :=
-    (hβ.continuousOn.continuousAt ((hV.prod hK).mem_nhds ⟨hZ₀, hs₀⟩)).comp hpair.continuousAt
-  have hMc : ContinuousAt M s₀ := by
+    (hβ.continuousOn.continuousAt ((hV.prod hK).mem_nhds ⟨hZ₀, hs₀⟩)).comp
+      (by fun_prop : Continuous fun s : ℝ => ((Z₀, s) : ThreeSpace × ℝ)).continuousAt
+  let B : ℝ → Matrix (Fin (Module.finrank ℝ ThreeSpace))
+      (Fin (Module.finrank ℝ ThreeSpace)) ℝ := fun s => Matrix.of fun i k => ∑ a : Fin 3, ∑ b : Fin 3,
+    (chartModelBasis ThreeSpace i) a * (chartModelBasis ThreeSpace k) b * A (τ s, β (Z₀, s)) a b
+  have hBc : ContinuousAt B s₀ := by
     refine continuousAt_pi.2 fun i => continuousAt_pi.2 fun k => ?_
     change ContinuousAt (fun s => ∑ a : Fin 3, ∑ b : Fin 3,
       (chartModelBasis ThreeSpace i) a * (chartModelBasis ThreeSpace k) b *
@@ -87,43 +62,27 @@ private theorem continuousWithinAt_paramDensity_of_metricSmoothUpTo
       ((hA a b).continuousOn).continuousAt ((hV'.prod hU).mem_nhds ⟨hτV', hy₀U⟩)
     exact ContinuousAt.comp (g := fun z : ℝ × P.Carrier => A z a b)
       (f := fun s => (τ s, β (Z₀, s))) hAab (hτ.continuousAt.prodMk hβZ)
-  have hMdc : ContinuousAt (fun s => Real.sqrt (M s).det) s₀ :=
-    Real.continuous_sqrt.continuousAt.comp ((continuous_id.matrix_det).continuousAt.comp hMc)
-  have hkey : ∀ s, (Z₀, s) ∈ O → τ s ∈ V' ∩ J →
-      paramDensity (g (τ s)) (fun Z => β (Z, s)) Z₀ =
-        |(inlL (fderiv ℝ Φ (Z₀, s))).det| * Real.sqrt (M s).det := by
-    intro s hs hτs
-    have hsVK : (Z₀, s) ∈ V ×ˢ K := hs.1
-    have hmd : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => β (Z, s)) Z₀ :=
-      (((hβ (Z₀, s) hsVK).contMDiffAt ((hV.prod hK).mem_nhds hsVK)).comp Z₀
-        (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt (by simp)
-    have hbase : β (Z₀, s) ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y₀).baseSet :=
-      hUb hs.2
-    rw [paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt (g (τ s))
-      (fun Z => β (Z, s)) hmd y₀ hbase]
-    have hfd : fderiv ℝ (fun z : ThreeSpace => extChartAt ThreeModel y₀ (β (z, s))) Z₀ =
-        inlL (fderiv ℝ Φ (Z₀, s)) := by
-      have hdiff : DifferentiableAt ℝ Φ (Z₀, s) :=
-        (hΦ.contDiffAt (hO.mem_nhds hs)).differentiableAt (by simp)
-      exact (hdiff.hasFDerivAt.comp Z₀ (hasFDerivAt_prodMk_left (𝕜 := ℝ) Z₀ s)).fderiv
-    rw [hfd]
-    congr 1
-    unfold chartDensity
-    congr 2
+  have hkey : ∀ s, τ s ∈ V' → τ s ∈ J → β (Z₀, s) ∈ U →
+      chartGramMatrix (g (τ s)) y₀ (β (Z₀, s)) = B s := by
+    intro s hsV' hsJ hsU
     ext i k
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    simp only [M, Matrix.of_apply]
+    simp only [B, Matrix.of_apply]
     unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
     rw [inner_chartVector_sum]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-    rw [hAeq (τ s) hτs (β (Z₀, s)) hs.2 a b]
-  have hcont : ContinuousAt (fun s => |(inlL (fderiv ℝ Φ (Z₀, s))).det| * Real.sqrt (M s).det)
-      s₀ := hDc.mul hMdc
-  refine hcont.continuousWithinAt.congr_of_eventuallyEq ?_
-    (hkey s₀ hZs₀ ⟨hτV', hτs₀⟩)
-  filter_upwards [nhdsWithin_le_nhds hevO, nhdsWithin_le_nhds hevV', self_mem_nhdsWithin]
-    with s hsO hsV' hsS
-  exact hkey s hsO ⟨hsV', hτS s hsS⟩
+    rw [hAeq (τ s) ⟨hsV', hsJ⟩ (β (Z₀, s)) hsU a b]
+  have hmetric : ContinuousWithinAt (fun s : ℝ =>
+      chartGramMatrix (g (τ s)) y₀ (β (Z₀, s))) S s₀ := by
+    refine hBc.continuousWithinAt.congr_of_eventuallyEq ?_ (hkey s₀ hτV' hτs₀ hy₀U)
+    filter_upwards [self_mem_nhdsWithin,
+      nhdsWithin_le_nhds (hK.mem_nhds hs₀),
+      nhdsWithin_le_nhds (hτ.continuousAt.preimage_mem_nhds (hV'.mem_nhds hτV')),
+      nhdsWithin_le_nhds (hβZ.preimage_mem_nhds (hU.mem_nhds hy₀U))]
+      with s hsS hsK hsV' hsU
+    exact hkey s hsV' (hτS s hsS) hsU
+  exact _root_.DifferentialGeometry.Analysis.Integration.Measure.continuousWithinAt_paramDensity
+    (g := g) hmetric hβ hV hK hZ₀ hs₀ (hUb hy₀U)
 
 section ClosedStartFamily
 

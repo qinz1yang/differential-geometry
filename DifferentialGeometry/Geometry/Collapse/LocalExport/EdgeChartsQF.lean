@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
+theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -141,7 +141,7 @@ theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (h�
               ‖(ρ x / ρ p) • mvfderiv (I := I) J y W - (dist y z / (ρ x / ρ p))⁻¹ •
                 (planeReferenceIsometry (planeComparisonMap Qn p x Δ (ρ x / ρ p) z) -
                   planeReferenceIsometry (planeComparisonMap Qn p x Δ (ρ x / ρ p) y))‖ < γ) := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hfam⟩ := exists_edge_full_collar_family_QF.{uE, uH, uM, w}
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hfam⟩ := exists_edge_full_collar_family_with_low_collar_smoothing.{uE, uH, uM, w}
     hβ hβγ hγ hγ1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ hΔ1 => ?_⟩
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hΔfam⟩ := hfam Δ hΔ
@@ -179,7 +179,7 @@ theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (h�
   have hr : 0 < ρ p := hρpos p
   obtain ⟨Y, mY, q, Fp, hrel⟩ := (hQ p hp).2.2.2.2.2.2.2
   refine ⟨Y, mY, q, Fp, fun z => (ρ p)⁻¹ • Q p z, fun z => ?_,
-    normalized_coarse_border_LC87 (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
+    normalized_coarse_border (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
       (hQ p hp).2.2.2.1 (hQ p hp).2.2.2.2.2.1 (hQ p hp).2.2.2.2.2.2.1, ?_⟩
   · change (ρ p)⁻¹ * (Q p z).fst = _
     rw [hrel z, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
@@ -201,7 +201,7 @@ theorem exists_strong_edge_full_collar_cover_QF {β γ : ℝ} (hβ : 0 < β) (h�
         ∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (Fp.toFun z).fst := fun z _ => hrel z
     exact (hcent p hp).2.2 Y q Fp hsecbR hQα f hfs hfL hfval htest x hx hfx hη hη'
 
-theorem exists_edgeCharts_of_strong_edge_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
+theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -272,7 +272,7 @@ theorem exists_edgeCharts_of_strong_edge_family_QF {β γ : ℝ} (hβ : 0 < β) 
                 ≤ 100 * Δ * Λ) ∧
             ∀ x ∈ ball p (20 * Δ), infDist x A < 41 / 4 * Δ →
               ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ (fun x => F x / ρ p) (fun x => ρ x / ρ p)) x) := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h44⟩ := exists_strong_edge_full_collar_cover_QF
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h44⟩ := exists_edge_full_collar_cover_with_low_collar_smoothing
     hβ hβγ hγ hγ1
   refine ⟨min σ₀ (1 / 2), lt_min hσ₀ (by norm_num), Δ₀, hΔ₀, fun Δ hΔ hΔ1 => ?_⟩
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, h44Δ⟩ := h44 Δ hΔ hΔ1

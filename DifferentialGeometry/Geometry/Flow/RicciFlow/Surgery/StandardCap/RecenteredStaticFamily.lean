@@ -33,7 +33,7 @@ private local instance {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotie
   borel (InsertionQuotient hB)
 private local instance {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
 
-theorem exists_uniform_recentered_static_preparation_C12X (c δrec : ℝ) (hc : 4 ≤ c)
+theorem exists_uniform_recentered_static_preparation_of_recentering (c δrec : ℝ) (hc : 4 ≤ c)
     (hδrec : 0 < δrec)
     (hrec : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -90,7 +90,7 @@ theorem exists_uniform_recentered_static_preparation_C12X (c δrec : ℝ) (hc : 
   obtain ⟨out, hout⟩ := hinsert (c * δ) (mul_pos hcpos hδ) hδiSmall g (d.offsetPoint hσ) d'
   exact ⟨hfit, d', hmap, hside, hratio, out, hout⟩
 
-theorem exists_uniform_recentered_static_family_volume_bound_C12X (c δrec : ℝ) (hc : 4 ≤ c)
+theorem exists_uniform_recentered_static_family_volume_bound_of_recentering (c δrec : ℝ) (hc : 4 ≤ c)
     (hδrec : 0 < δrec)
     (hrec : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -133,7 +133,7 @@ theorem exists_uniform_recentered_static_family_volume_bound_C12X (c δrec : ℝ
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
                 riemannianVolumeMeasure (𝓡 3) E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
-    exists_uniform_recentered_static_preparation_C12X.{u, v, w} c δrec hc hδrec hrec
+    exists_uniform_recentered_static_preparation_of_recentering.{u, v, w} c δrec hc hδrec hrec
   obtain ⟨δv, hδv, _, hvolume⟩ :=
     exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower A hA
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc

@@ -21,13 +21,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂} {f₁ : M₁ → M₂}
 
 theorem exists_section34Compression_of_chartBall
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {c : OpenPartialHomeomorph M₂ E3}
+    (s : SimplexIndex 𝒦 3) {c : OpenPartialHomeomorph M₂ E3}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂) (hfsc : fbl s ⊆ c.source)
     (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source)
     (hTcomp : IsCompact (section34FaceTorus (section34VertexBallImage src f₁) s))
@@ -37,21 +37,21 @@ theorem exists_section34Compression_of_chartBall
     {G Oc Sel : Set E3} (hG : IsPLBall 3 G) (hGt : G ⊆ c.target) (hGO₀ : c.symm '' G ⊆ O₀)
     (hrim : c '' (h '' simplexRim 𝒦 s.1) ⊆ interior G) {Z : Set M₂}
     (hGZ : c.symm '' G ⊆ fbl s ∪ Z)
-    (hZV : ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 s.1 →
+    (hZV : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 s.1 →
       Disjoint Z (section34VertexBallImage src f₁ w))
     (hZs : ∀ s', s' ≠ s → Z ∩ fbl s' ⊆ interior (⋃ w, section34VertexBallImage src f₁ w))
-    (hZH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → Z ⊆ interior (H t.1))
-    (hr : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → ∃ r : M₂ → M₂,
+    (hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → Z ⊆ interior (H t.1))
+    (hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
       ContinuousOn r (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁) fbl t) ∧
       MapsTo r (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁) fbl t)
         (H t.1 \ (section34TetraObstacle (section34VertexBallImage src f₁) fbl t ∪ Z)) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
-      ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 t.1 →
+      ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' w.1, r y = y)
     (hOc : IsOpen Oc) (hfrO : frontier G ∩ Oc = frontier (c '' fbl s) ∩ Oc)
     (hk2 : frontier G ∩ frontier (c '' section34FaceTorus (section34VertexBallImage src f₁) s) ⊆
       Oc)
-    (hk4 : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+    (hk4 : ∀ e : EdgeIndex 𝒦 𝒦',
       frontier G ∩ c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source) ⊆ Oc)
     (hk3 : frontier G ∩ frontier (c '' section34FaceTorus (section34VertexBallImage src f₁) s) =
       frontier (c '' fbl s) ∩ frontier (c '' section34FaceTorus (section34VertexBallImage src f₁) s)
@@ -62,8 +62,8 @@ theorem exists_section34Compression_of_chartBall
     (h7 : CarriesFirstHomologyOnto (c.symm '' (frontier G ∩
       frontier (c '' section34FaceTorus (section34VertexBallImage src f₁) s)))
       (section34FaceTorus (section34VertexBallImage src f₁) s)) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34TraceCount (section34VertexBallImage src f₁) fblBd' s + 1 ≤
@@ -150,7 +150,7 @@ theorem exists_section34Compression_of_chartBall
     rintro y ⟨hy, hySg⟩
     have hyc := hFc (hFbF hy)
     exact ⟨hyc, hk2 ⟨(hmemFb y hyc).mp hy, (hmemT y hyc).mp ((hSgF y (hFbF hy)).mp hySg)⟩⟩
-  have hEO : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hEO : ∀ e : EdgeIndex 𝒦 𝒦',
       c.symm '' frontier G ∩ section34SplitDiskImage srcBd f₁ e ⊆ c.source ∩ c ⁻¹' Oc := by
     rintro e y ⟨hy, hye⟩
     have hyc := hFc (hFbF hy)

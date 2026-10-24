@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
+import Mathlib.Analysis.InnerProductSpace.NormDet
 
 set_option autoImplicit false
 

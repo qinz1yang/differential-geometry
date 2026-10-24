@@ -25,7 +25,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem sum_secondFundamentalForm_orthonormal_eq_zero_WS (N : TopologicalSpace.Opens ℂ)
+theorem sum_secondFundamentalForm_orthonormal_eq_zero (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -107,7 +107,7 @@ theorem sum_secondFundamentalForm_orthonormal_eq_zero_WS (N : TopologicalSpace.O
   change (∑ i : Fin 2, II (bC i) (bC i)) = 0
   exact (smul_eq_zero.mp hsum).resolve_left (ne_of_gt hcoeff)
 
-theorem IsMorreyDisk.stability_inequality_regular_WS [T3Space M] (hdim : Module.finrank ℝ E = 3)
+theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -152,14 +152,14 @@ theorem IsMorreyDisk.stability_inequality_regular_WS [T3Space M] (hdim : Module.
   have hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
       (∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) →
       ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun p : N => U p) q (b i) (b i) = 0 :=
-    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero_WS N gN g U hUN hmetric q
+    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
-  exact DifferentialGeometry.Geometry.stability_inequality_regular_WS hdim g W γ hExt hW hu.trace
+  exact DifferentialGeometry.Geometry.stability_inequality_regular hdim g W γ hExt hW hu.trace
     hmin N hNball hUN hiN hint ν hν hunit hnormal hmean φ hφ hφc b hb
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem SmoothDiskExtension.contMDiff_unitBall_WS {u : C(closedDisk, M)} {U : ℂ → M}
+theorem SmoothDiskExtension.contMDiff_unitBall {u : C(closedDisk, M)} {U : ℂ → M}
     (hExt : SmoothDiskExtension (E := E) u U) :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞
       (fun q : (TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball) => U q) := by
@@ -168,7 +168,7 @@ theorem SmoothDiskExtension.contMDiff_unitBall_WS {u : C(closedDisk, M)} {U : �
     (fun q => hDs (Metric.ball_subset_closedBall q.property))
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem injective_mfderiv_unitBall_WS {U : ℂ → M}
+theorem injective_mfderiv_unitBall {U : ℂ → M}
     (hinj : ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     ∀ q : (TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball),
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : (TopologicalSpace.Opens.mk

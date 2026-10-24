@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +11,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem truncation_slice_inner_eq_BD {H : FiniteVolumeHyperbolicModel.{u}}
+theorem truncation_slice_inner_eq {H : FiniteVolumeHyperbolicModel.{u}}
     (τ : HyperbolicTruncation H) (j : Fin τ.count) (loop : freeLoop Torus)
     (hs : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop)) (s : ℝ) :
     H.metric.inner (τ.cuspMap j (loopLift loop s, halfZero))
@@ -61,7 +62,7 @@ theorem truncation_slice_inner_eq_BD {H : FiniteVolumeHyperbolicModel.{u}}
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.transported_eq_comp_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.transported_eq_comp (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) :
     ⇑(loopLift (M.transported t ht)) =
       cores.map M.model t (M.exterior.after_cores.trans ht) ∘
@@ -71,7 +72,7 @@ theorem PrescribedCuspMeridian.transported_eq_comp_BD (M : PrescribedCuspMeridia
   rw [loopLift_apply, M.prescribed t ht]
   rfl
 
-theorem PrescribedCuspMeridian.slice_mem_ball_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.slice_mem_ball (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
     (M.exterior.truncation M.model).cuspMap M.port (loopLift M.loop s, halfZero) ∈
       riemannianBallOf (cores.model M.model).metric (cores.model M.model).basepoint
@@ -80,7 +81,7 @@ theorem PrescribedCuspMeridian.slice_mem_ball_BD (M : PrescribedCuspMeridian cor
   rw [(M.exterior.truncation M.model).cusp_zero M.port]
   exact ⟨_, rfl⟩
 
-theorem PrescribedCuspMeridian.speed_transported_le_BD (M : PrescribedCuspMeridian cores) :
+theorem PrescribedCuspMeridian.speed_transported_le (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ),
       riemannianCurveSpeed (postMetric F.observation t) (loopLift (M.transported t ht)) s ≤
         Real.sqrt (t * (1 + cores.accuracy t)) * L := by
@@ -92,20 +93,20 @@ theorem PrescribedCuspMeridian.speed_transported_le_BD (M : PrescribedCuspMeridi
         (loopLift M.loop s, halfZero)) :=
     ((M.exterior.truncation M.model).cuspEmbedding M.port).contMDiff.comp
       (M.smooth.prodMk contMDiff_const)
-  have hball := M.slice_mem_ball_BD t ht s
+  have hball := M.slice_mem_ball t ht s
   have hdomain := cores.advertised_ball M.model t ht' hball
   have hdf : MDifferentiableAt (𝓡 3) (𝓡 3) (cores.map M.model t ht')
       ((M.exterior.truncation M.model).cuspMap M.port (loopLift M.loop s, halfZero)) :=
     ((cores.smooth M.model t ht').mdifferentiableOn (by simp)).mdifferentiableAt
       ((cores.domain M.model t).isOpen.mem_nhds hdomain)
   have hdβ := (hβ s).mdifferentiableAt (by simp)
-  rw [M.transported_eq_comp_BD t ht]
+  rw [M.transported_eq_comp t ht]
   unfold riemannianCurveSpeed
   rw [mfderiv_comp s hdf hdβ]
-  have h1 := cores.sqrt_pullback_inner_le_BD M.model t ht' hball
+  have h1 := cores.sqrt_pullback_inner_le M.model t ht' hball
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap M.port
       (loopLift M.loop s, halfZero)) s 1)
-  have h2 := truncation_slice_inner_eq_BD (M.exterior.truncation M.model) M.port M.loop M.smooth s
+  have h2 := truncation_slice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
   have h3 : ((M.exterior.truncation M.model).cusp M.port).torusMetric.inner (loopLift M.loop s)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1) ≤ L ^ 2 := hshort s
@@ -117,12 +118,12 @@ theorem PrescribedCuspMeridian.speed_transported_le_BD (M : PrescribedCuspMeridi
       _ = L := Real.sqrt_sq hL0.le
   exact h1.trans (mul_le_mul_of_nonneg_left h4 (Real.sqrt_nonneg _))
 
-theorem PrescribedCuspMeridian.length_transported_le_BD (M : PrescribedCuspMeridian cores) :
+theorem PrescribedCuspMeridian.length_transported_le (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       Geometry.riemannianCurveLength (postMetric F.observation t)
         (loopLift (M.transported t ht)) 0 1 ≤
         Real.sqrt (t * (1 + cores.accuracy t)) * L := by
-  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le_BD
+  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le
   refine ⟨L, hL0, hL1, fun t ht => ?_⟩
   have hC : 0 ≤ Real.sqrt (t * (1 + cores.accuracy t)) * L :=
     mul_nonneg (Real.sqrt_nonneg _) hL0.le
@@ -130,15 +131,15 @@ theorem PrescribedCuspMeridian.length_transported_le_BD (M : PrescribedCuspMerid
     (γ := ⇑(loopLift (M.transported t ht)))
     (C := (Real.sqrt (t * (1 + cores.accuracy t)) * L).toNNReal) (a := 0) (b := 1)
     (fun s _ => by rw [Real.coe_toNNReal _ hC]; exact hsp t ht s)
-  rw [sub_zero, ENNReal.ofReal_one, mul_one] at hE
+  rw [sub_zero, _root_.ENNReal.ofReal_one, mul_one] at hE
   exact ENNReal.toReal_le_of_le_ofReal hC hE
 
-theorem PrescribedCuspMeridian.eventually_length_transported_le_BD
+theorem PrescribedCuspMeridian.eventually_length_transported_le
     (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ ℓ : ℝ, L < ℓ → ∃ T : ℝ, ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       T ≤ t → Geometry.riemannianCurveLength (postMetric F.observation t)
         (loopLift (M.transported t ht)) 0 1 ≤ ℓ * Real.sqrt t := by
-  obtain ⟨L, hL0, hL1, hlen⟩ := M.length_transported_le_BD
+  obtain ⟨L, hL0, hL1, hlen⟩ := M.length_transported_le
   refine ⟨L, hL0, hL1, fun ℓ hℓ => ?_⟩
   have hℓ0 : 0 < ℓ := hL0.trans hℓ
   have hL2 : 0 < L ^ 2 := by positivity

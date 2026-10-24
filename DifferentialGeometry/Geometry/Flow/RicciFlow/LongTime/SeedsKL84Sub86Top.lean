@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Spatial
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,25 +21,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slice_top_scalar_le_of_almost_euclidean_O12 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_top_scalar_le_of_almost_euclidean {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation,
-      ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) {r0 : ℝ}, 0 < r0 →
+      ∀ (x0 : (s.history.stageAt (sliceTop s)).Carrier) {r0 : ℝ}, 0 < r0 →
         r0 ≤ Hp.parameters.neckRadius s.time → ∀ {ε : ℝ}, ε ≤ 3 / 4 →
         (∀ z ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ b : ℝ, 0 < b → b ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z b) →
         ∀ y ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0
             (3 * r0 / 4),
-          metricScalarAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+          metricScalarAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             y ≤ A / r0 ^ 2 := by
-  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean_O10.{u} Hp.C1 Hp.C2
+  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean.{u} Hp.C1 Hp.C2
   refine ⟨A, hA, fun s => ?_⟩
-  have gen : ∀ j : Fin (s.history.eventCount + 1), s.history.activeStage (sliceTop_S8 s) = j →
+  have gen : ∀ j : Fin (s.history.eventCount + 1), s.history.activeStage (sliceTop s) = j →
       ∀ (x0 : (s.history.stage j).Carrier) {r0 : ℝ}, 0 < r0 →
         r0 ≤ Hp.parameters.neckRadius s.time → ∀ {ε : ℝ}, ε ≤ 3 / 4 →
         (∀ z ∈ riemannianBallOf (s.history.stageMetric j s.time) x0 r0, ∀ b : ℝ, 0 < b → b ≤ r0 →
@@ -51,7 +53,7 @@ theorem slice_top_scalar_le_of_almost_euclidean_O12 {P : OrientedThreeStage.{u}}
     intro x0 r0 hr0 hrad ε hε hEuc y hy
     have hg : RiemannianMetricComplete (I := I3) s.metric := RiemannianMetricComplete.of_compact _
     have h := hS s.metric hg Hp.epsilon_small ((Hp.parameters.neckRadius s.time ^ 2)⁻¹)
-      (fun z hz => slice_canonical_above_neck_S22 Hp s z hz) hε x0 hr0 hEuc y hy
+      (fun z hz => slice_canonical_above_neck Hp s z hz) hε x0 hr0 hEuc y hy
     refine h.trans (max_le ?_ le_rfl)
     have hsq : r0 ^ 2 ≤ Hp.parameters.neckRadius s.time ^ 2 := pow_le_pow_left₀ hr0.le hrad 2
     calc (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ (r0 ^ 2)⁻¹ := inv_anti₀ (by positivity) hsq

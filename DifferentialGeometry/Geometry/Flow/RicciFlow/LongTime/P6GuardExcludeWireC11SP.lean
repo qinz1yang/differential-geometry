@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowExclusion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,17 +23,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem guard_regime_false_of_flow_C11SP
+theorem guard_regime_false_of_flow
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hflowA1 : ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -107,10 +109,10 @@ theorem guard_regime_false_of_flow_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -129,6 +131,6 @@ theorem guard_regime_false_of_flow_C11SP
           (∀ i, q.neckRadius (t i) ≤ r i) →
           Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
-  guard_regime_false_C11SP P g guard_puncturedConeEnd_v2_C11SP hflowA1
+  guard_regime_false P g guard_puncturedConeEnd_v2_C11SP hflowA1
 
 end DifferentialGeometry.RicciFlow.LongTime

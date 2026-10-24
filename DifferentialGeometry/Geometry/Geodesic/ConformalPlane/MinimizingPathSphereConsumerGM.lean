@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_minimizing_path_euclidean_GM {p : ℂ} {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
+theorem exists_minimizing_path_euclidean {p : ℂ} {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     ∃ (c : ℝ → ℂ) (L : ℝ) (U₀ : Set ℂ), IsOpen U₀ ∧ closedBall p r ⊆ U₀ ∧
       ContDiff ℝ ∞ c ∧ c 0 = p ∧ ‖c L - p‖ = r ∧ r ≤ L ∧
       (∀ s ∈ Icc 0 L, ‖deriv c s‖ = 1) ∧
@@ -31,7 +31,7 @@ theorem exists_minimizing_path_euclidean_GM {p : ℂ} {r R : ℝ} (hr : 0 < r) (
     simp only [Real.sqrt_one, one_mul, intervalIntegral.integral_const, sub_zero, one_smul]
     linarith [norm_sub_le_norm_sub_add_norm_sub y x p]
   obtain ⟨c, L, U₀, hU, hKU, -, hc, hc0, hcL, hrL, -, -, harc, hmin⟩ :=
-    exists_minimizing_path_to_sphere_local_GM (Ω := ball p R) isOpen_ball
+    exists_minimizing_path_to_sphere_local (Ω := ball p R) isOpen_ball
       (lam := fun _ => 1) (u := fun _ => 1) (d := fun z => ‖z - p‖)
       contDiffOn_const contDiffOn_const (fun _ _ => one_pos) (fun _ _ => one_pos)
       (continuous_norm.comp (continuous_id.sub continuous_const)).continuousOn

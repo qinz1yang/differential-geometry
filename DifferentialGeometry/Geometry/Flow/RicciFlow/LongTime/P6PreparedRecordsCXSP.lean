@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,13 +15,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_records_of_prepared_chain_CXSP
+theorem exists_records_of_prepared_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) :
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+      q.neckRadius t = (chainDiagonal S).neckRadius t) :
     ∃ (params : CutoffParameters)
       (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -48,8 +50,8 @@ theorem exists_records_of_prepared_chain_CXSP
     fun n e => (records n e).old_eq_retained, hdecay, hrecent⟩
   intro t ht
   have hp := hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩
-  have hδ : params.delta t = (chainDiagonal_C11A S).delta t := hp.1
-  have hnr : params.neckRadius t = (chainDiagonal_C11A S).neckRadius t := hp.2.1
+  have hδ : params.delta t = (chainDiagonal S).delta t := hp.1
+  have hnr : params.neckRadius t = (chainDiagonal S).neckRadius t := hp.2.1
   exact ⟨hδ.trans (hdiag t ht).1.symm, hnr.trans (hdiag t ht).2.symm⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

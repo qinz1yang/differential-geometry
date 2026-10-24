@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem abs_flux_integrand_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem abs_flux_integrand_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {γ : ℝ → M} {φ : ℝ → ℝ} {θ : ℝ}
     (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
     (hconf : DiskMapConformalAt g U (circleMap 0 1 θ))
@@ -34,7 +34,7 @@ theorem abs_flux_integrand_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   · rw [← h0, Real.sqrt_zero, mul_zero, abs_zero]
     exact hnn
   · have hunit := hconf.inwardConormal_unit (by simp) hpos
-    have hCS := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (U (circleMap 0 1 θ))
+    have hCS := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (U (circleMap 0 1 θ))
       W (diskMapInwardConormal g U (circleMap 0 1 θ))
     rw [hunit, mul_one] at hCS
     have hcs := Real.abs_le_sqrt hCS
@@ -47,7 +47,7 @@ theorem abs_flux_integrand_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       _ = _ := by ring
 
 omit [FiniteDimensional ℝ E] in
-theorem abs_integral_flux_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem abs_integral_flux_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (hU : ∀ θ, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
     (hconf : ∀ θ, DiskMapConformalAt g U (circleMap 0 1 θ))
     {γ : ℝ → M} (hγ : ∀ x, MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ x)
@@ -65,7 +65,7 @@ theorem abs_integral_flux_le_CV (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U :
       Real.sqrt (diskMapConformalCoefficient g U (circleMap 0 1 θ))‖ ≤ B * deriv φ θ := by
     intro θ
     rw [Real.norm_eq_abs]
-    refine (abs_flux_integrand_le_CV g (hU θ) (hconf θ) (hγ (φ θ)) (hφd θ) htrace (W θ)).trans ?_
+    refine (abs_flux_integrand_le g (hU θ) (hconf θ) (hγ (φ θ)) (hφd θ) htrace (W θ)).trans ?_
     rw [abs_of_nonneg (hmono.deriv_nonneg (x := θ)), mul_comm]
     exact mul_le_mul_of_nonneg_right (hB θ) (hmono.deriv_nonneg (x := θ))
   have hle : -π ≤ π := by linarith [Real.pi_pos]

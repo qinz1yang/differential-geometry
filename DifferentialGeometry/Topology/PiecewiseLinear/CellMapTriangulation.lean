@@ -215,7 +215,7 @@ theorem mem_openCell_pullbackArrangement {σ : ι ⊕ κ → SignType} {x : E} :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem IsCellClosed.pullbackArrangement {P : Set E} (hP : IsCellClosed l P) :
-    IsCellClosed (pullbackArrangement l m A) P :=
+    IsCellClosed (PiecewiseLinear.pullbackArrangement l m A) P :=
   hP.refine Sum.inl fun _ => rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in

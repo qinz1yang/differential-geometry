@@ -16,7 +16,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
 import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
@@ -35,11 +35,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -55,7 +55,7 @@ variable (O : TopologicalSpace.Opens R.Base)
 abbrev CornerIn : Type :=
   {k : Fin R.cornerCount // R.cornerChart k (0, 0) ∈ O}
 
-instance cornerInFintype_ASMSPH2 : Fintype (R.CornerIn O) :=
+instance cornerInFintype : Fintype (R.CornerIn O) :=
   Fintype.ofFinite _
 
 def cornerInEquiv : Fin (Fintype.card (R.CornerIn O)) ≃ R.CornerIn O :=

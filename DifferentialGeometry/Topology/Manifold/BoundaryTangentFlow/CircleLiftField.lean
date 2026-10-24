@@ -16,13 +16,6 @@ namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 open DifferentialGeometry.Manifold.BoundaryCollar
 open DifferentialGeometry.Topology.Ehresmann.CircleFibre
 
-theorem diffeomorphCircle_coe_eq_circleExp (t : ℝ) :
-    AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
-  change AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ)) = _
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
-
 section Angle
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -52,7 +45,7 @@ theorem exists_local_angle (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p) 
   have hexp : ∀ q, Circle.exp (θ₀ q) = p q := by
     intro q
     change Circle.exp (2 * Real.pi * angleLift α (d.symm (p q))) = p q
-    rw [← diffeomorphCircle_coe_eq_circleExp, coe_angleLift]
+    rw [← diffeomorphCircle_coe, coe_angleLift]
     exact d.apply_symm_apply (p q)
   obtain ⟨f, -, hf⟩ :=
     (SmoothBumpFunction.nhds_basis_tsupport (I := I) q₀).mem_iff.mp (hN.mem_nhds hq₀N)

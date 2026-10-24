@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventNodeDataFwd_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -30,7 +31,7 @@ theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Met
           (2 * (F.tower.history n).toHistory.time j.succ),
         rad (m + 1) ≤ N.params.neckRadius T) ∧
       (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
+        diagonalAccuracy N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
           (Df m) (mf m) (εf m) b',
@@ -38,15 +39,15 @@ theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Met
         ∀ z, raw.inclusion (raw.witness.cap z) =
           ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z))
     (hdomE : ∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) :
+        (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) :
     ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         2 * r ^ 2 < (t : ℝ) →
-        (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy_C11S N.params.delta A s) →
+        (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
         (∃ T : ℝ, (t : ℝ) ≤ T ∧ T ≤ 2 * (t : ℝ) - r ^ 2 ∧ N.params.neckRadius T / 100 ≤ r) →
@@ -54,13 +55,13 @@ theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Met
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g N.Ctime H N.params (N.records n) t x r (max A 1)
+          EventNodeData P g N.Ctime H N.params (N.records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho := by
   intro A hA n R H t p r hr hguard hsmall _ hscale x _ ϱ₀ hϱ₀ hball _
   obtain ⟨T, hT1, hT2, hTs⟩ := hscale
   have hev' := hev n
   choose blk hblk using hev'
-  refine ⟨fun i => (eventLevelE_C11Q4 (12 * (3 : ℝ) ^ blk i) + 1) * Real.sqrt ((3 : ℝ) ^ blk i),
+  refine ⟨fun i => (eventLevelE (12 * (3 : ℝ) ^ blk i) + 1) * Real.sqrt ((3 : ℝ) ^ blk i),
     fun i => Real.sqrt ((3 : ℝ) ^ blk i), fun i => rad (blk i + 1) / 100,
     fun i => (rad (blk i + 1) ^ 2)⁻¹, fun _ => 1, ?_⟩
   intro i hil hit
@@ -96,24 +97,24 @@ theorem eventNodeDataFwd_of_blocks_C11FR {P : OrientedThreeStage.{u}} {g : P.Met
     exact hanti.trans (hδ.trans hd.2.2.2)
   · intro j _ _ y s hs hst' hq
     have hs0 : 0 ≤ s := (H.time_nonneg j).trans hs.1.le
-    refine stageScalarDeriv_of_native_C11Q2 N n j y s hs (lt_of_le_of_lt ?_ hq)
+    refine stageScalarDeriv_of_native N n j y s hs (lt_of_le_of_lt ?_ hq)
     have hle : N.params.neckRadius t ≤ N.params.neckRadius s :=
       N.radius_antitone (show s ∈ Ici (0 : ℝ) from hs0)
         (show (t : ℝ) ∈ Ici (0 : ℝ) from t.2.1) hst'
     exact inv_anti₀ (pow_pos hri 2) (pow_le_pow_left₀ hri.le (hradt.trans hle) 2)
-  · exact uniformCaps_of_raw_C11Q6 ((N.records n i).static)
+  · exact uniformCaps_of_raw ((N.records n i).static)
       (fun c => (hraw c).imp fun _ h => ⟨h.1, h.2.1⟩) _ hd.1 hd.2.1 hd.2.2.1
   · have hmax : max A 1 ≤ 12 * (3 : ℝ) ^ blk i := max_le hAm.le (by linarith)
-    have hE := eventLevelE_mono_C11Q6 (le_max_of_le_right zero_le_one) hmax
+    have hE := eventLevelE_mono (le_max_of_le_right zero_le_one) hmax
     have hr3 : r ≤ Real.sqrt ((3 : ℝ) ^ blk i) := Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg r])
-    have hE0 : 0 ≤ eventLevelE_C11Q4 (12 * (3 : ℝ) ^ blk i) + 1 := by
-      unfold eventLevelE_C11Q4
+    have hE0 : 0 ≤ eventLevelE (12 * (3 : ℝ) ^ blk i) + 1 := by
+      unfold eventLevelE
       positivity
     exact mul_le_mul (by linarith) hr3 hr0.le hE0
 
-theorem seedReducedVolumeFwd_of_retention_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -124,7 +125,7 @@ theorem seedReducedVolumeFwd_of_retention_C11FR {P : OrientedThreeStage.{u}} {g 
           (2 * (F.tower.history n).toHistory.time j.succ),
         rad (m + 1) ≤ N.params.neckRadius T) ∧
       (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
+        diagonalAccuracy N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
           (Df m) (mf m) (εf m) b',
@@ -132,39 +133,39 @@ theorem seedReducedVolumeFwd_of_retention_C11FR {P : OrientedThreeStage.{u}} {g 
         ∀ z, raw.inclusion (raw.witness.cap z) =
           ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z))
     (hdomK3 : ∀ m : ℕ,
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
-      εf m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
+      εf m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+      cap m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
         Df (m + 1) ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
         mf (m + 1) ∧
       εf (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
       cap (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
     (hdomE : ∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
+        (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
     (hdomU : ∀ m : ℕ,
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) :
-    ∃ v : ℝ → ℝ, SeedReducedVolumeFwd_C11FR F N.params.delta
-      (diagonalAccuracy_C11S N.params.delta) N.params.neckRadius v := by
+        (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) :
+    ∃ v : ℝ → ℝ, SeedReducedVolumeFwd F N.params.delta
+      (diagonalAccuracy N.params.delta) N.params.neckRadius v := by
   obtain ⟨hK3, -, hure⟩ :=
-    nodes_of_retention_C11Q6 N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
-  have hK4 := boundedReducedLengthFwd_of_end_C11FR
-    (weightedMinBoundEndFwd_of_nodeData_C11FR N.params N.records N.Ctime
-      (eventNodeDataFwd_of_blocks_C11FR N rad Df εf cap mf hrad hnr1 hev hdomE)) hK3
+    nodes_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
+  have hK4 := boundedReducedLengthFwd_of_end
+    (weightedMinBoundEndFwd_of_nodeData N.params N.records N.Ctime
+      (eventNodeDataFwd_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomE)) hK3
     (fun _ _ => le_rfl)
-  exact ⟨_, seedReducedVolumeFwd_of_block_C11FR (fun A _ => ureBlockKappa_pos_C11Q3 A) hK4
+  exact ⟨_, seedReducedVolumeFwd_of_block (fun A _ => ureBlockKappa_pos A) hK4
     (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

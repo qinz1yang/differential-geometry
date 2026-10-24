@@ -8,19 +8,19 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
 
-theorem rimParam_eq_handle_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
+theorem rimParam_eq_handle {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (D : ClosedCell 2 → Y) (Hm : ClosedCell 2 × Icc (0 : ℝ) 1 → Y)
     (hHm : ∀ p, ∃ hp : D p.1 ∈ U, Hm p = (Fl (p.2 : ℝ) ⟨D p.1, hp⟩ : Y))
     (C : EuclideanSpace ℝ (Fin 2) → Y) {δ κ : ℝ} (hκ : 0 < κ)
     (hDC : ∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ → D w = C w)
     (θ : Circle) {X : ℝ} (hX : -(κ * δ) < X) (w : ClosedCell 2)
     (hw : (w : EuclideanSpace ℝ (Fin 2)) = (1 + X / κ) • planeOfCircle θ) (t : Icc (0 : ℝ) 1) :
-    rimParam_GRIM Fl C κ (θ, (X, (t : ℝ))) = Hm (w, t) := by
+    rimParam Fl C κ (θ, (X, (t : ℝ))) = Hm (w, t) := by
   obtain ⟨hp, hHmw⟩ := hHm (w, t)
   have h1 : ‖planeOfCircle θ‖ = 1 := by
     unfold planeOfCircle
@@ -35,14 +35,14 @@ theorem rimParam_eq_handle_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U �
     rw [hnw]
     calc 1 - δ < 1 + X / κ := by linarith
       _ ≤ |1 + X / κ| := le_abs_self _
-  have hDw : D w = C (rimPolar_GRIM κ (θ, X)) := by
+  have hDw : D w = C (rimPolar κ (θ, X)) := by
     rw [hDC w hnorm]
     exact congrArg C hw
-  unfold rimParam_GRIM
+  unfold rimParam
   rw [hHmw]
-  have hU : C (rimPolar_GRIM κ (θ, X)) ∈ U := hDw ▸ hp
-  rw [flowExt_of_mem_GRIM Fl hU]
+  have hU : C (rimPolar κ (θ, X)) ∈ U := hDw ▸ hp
+  rw [flowExt_of_mem Fl hU]
   congr 2
   exact Subtype.ext hDw.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

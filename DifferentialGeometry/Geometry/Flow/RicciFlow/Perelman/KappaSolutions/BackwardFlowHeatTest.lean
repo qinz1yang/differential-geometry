@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHamiltonJacobi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTestPullback
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

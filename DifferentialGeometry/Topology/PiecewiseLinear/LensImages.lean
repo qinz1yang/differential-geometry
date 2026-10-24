@@ -43,9 +43,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
 
 theorem section34_lens_images [TopologicalSpace M₂] (hh : IsEmbedding (U.domRestrict h))
     (hends : ∀ e, (e.1 : Set Ea) =
@@ -94,8 +94,8 @@ theorem exists_section34_overlap_isolation_scales [MetricSpace M₂]
     (hlf : LocallyFinite fun w => {x : U | (x : M₁) ∈ Cp w})
     (hdisj : ∀ e d, e ≠ d →
       Disjoint (Cp (ends e).1 ∩ Cp (ends e).2) (Cp (ends d).1 ∩ Cp (ends d).2))
-    (cap : Section34VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w) :
-    ∃ ε : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w) :
+    ∃ ε : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       ∀ e d, e ≠ d →
         Disjoint (section34CellThickening h Cp ε (ends e).1 ∩

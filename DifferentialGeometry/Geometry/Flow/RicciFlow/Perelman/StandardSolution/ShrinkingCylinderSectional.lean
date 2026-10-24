@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 noncomputable section

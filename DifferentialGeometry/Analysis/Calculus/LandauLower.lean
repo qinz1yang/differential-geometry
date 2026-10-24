@@ -10,7 +10,7 @@ section OneD
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem landau_1d_lower_S75 {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a < b) (hM2 : 0 ≤ M2)
+theorem landau_1d_lower {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a < b) (hM2 : 0 ≤ M2)
     (hc : 0 ≤ c)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
@@ -28,7 +28,7 @@ theorem landau_1d_lower_S75 {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a 
     (h2 x hx).trans (by
       have hmul : c * ‖f' x‖ ≤ c * S := mul_le_mul_of_nonneg_left (hSle x hx) hc
       exact add_le_add le_rfl hmul)
-  have key := landau_1d_S66 hab hf hf' h0 h2' xs hxs
+  have key := landau_1d hab hf hf' h0 h2' xs hxs
   have hx1 : 0 ≤ M0 * M2 := mul_nonneg hM0 hM2
   have hx2 : 0 ≤ M0 * (c * S) := mul_nonneg hM0 (mul_nonneg hc hS0)
   have hsub : √(M0 * (M2 + c * S)) ≤ √(M0 * M2) + √(M0 * (c * S)) := by

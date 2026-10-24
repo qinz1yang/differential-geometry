@@ -45,8 +45,8 @@ theorem hurewiczThreeMulEquiv_apply (x : X)
 theorem homotopyTwo_subsingleton_of_homologyTwo
     [Subsingleton (integralSingularHomology 2 X)] (x : X) :
     Subsingleton (HomotopyGroup (Fin 2) X x) := by
-  have h := (hurewicz_two_isomorphism x (integralLiftedSphereGenerator 1)
-    (integralLiftedSphereGenerator_isGenerator 1)).1.1
-  exact ⟨fun a b => h (Subsingleton.elim _ _)⟩
+  refine ⟨fun a b => ?_⟩
+  apply (hurewiczTwoAddEquiv x).injective
+  exact Subsingleton.elim _ _
 
 end DifferentialGeometry.Topology

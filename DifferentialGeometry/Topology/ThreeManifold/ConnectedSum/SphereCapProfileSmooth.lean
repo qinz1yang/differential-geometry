@@ -5,11 +5,13 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
+import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
-open scoped Topology ContDiff
+open scoped Topology ContDiff InnerProductSpace
 
 namespace DifferentialGeometry.Topology.SphereUnitFilling
 
@@ -104,8 +106,14 @@ lemma tendsto_capRadius_atTop : Tendsto capRadius atTop (𝓝 0) := by
   ring
 
 lemma capRadius_mapsTo : MapsTo capRadius (Ici 1) (Ioc 0 1) := by
-  intro ρ hρ
-  exact ⟨capRadius_pos ρ, capRadius_le_one hρ⟩
+  have h := (DifferentialGeometry.Analysis.strictAntiOn_exp_neg_intervalIntegral
+    (f := capDensity) (a := 1)
+    (contDiffOn_capDensity.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
+      change (0 : ℝ) < y
+      linarith))
+    (fun y _ => capDensity_pos' y)).2
+  exact h
 
 lemma capRadius_two_div_of_mem {s : ℝ} (h1 : 4 / 3 ≤ s) (h2 : s ≤ 2) :
     capRadius (2 / s) = 2 - 2 / s := by
@@ -130,33 +138,14 @@ lemma capRadius_two_div_of_le_eight_sevenths {s : ℝ} (hs : 0 < s) (h : s ≤ 8
   field_simp
 
 lemma capRadius_surjOn : SurjOn capRadius (Ici 1) (Ioc 0 1) := by
-  intro y hy
-  by_cases hy1 : y = 1
-  · exact ⟨(1 : ℝ), le_refl (1 : ℝ), by rw [hy1, capRadius_one]⟩
-  have hypos : 0 < y := hy.1
-  let C : ℝ := capRadius (7 / 4) * (7 / 4)
-  have hCpos : 0 < C := mul_pos (capRadius_pos (7 / 4)) (by norm_num)
-  have hden : 0 < C / y + 1 := by positivity
-  have hle : (1 : ℝ) ≤ max (7 / 4) (C / y + 1) :=
-    le_trans (by norm_num : (1 : ℝ) ≤ 7 / 4) (le_max_left _ _)
-  have hb : 7 / 4 ≤ max (7 / 4) (C / y + 1) := le_max_left _ _
-  have hsmall : capRadius (max (7 / 4) (C / y + 1)) < y := by
-    rw [capRadius_of_ge_seven_fourths hb]
-    have h2 : C / max (7 / 4) (C / y + 1) ≤ C / (C / y + 1) :=
-      div_le_div_of_nonneg_left (le_of_lt hCpos) hden (le_max_right _ _)
-    have h3 : C / (C / y + 1) < y := by
-      rw [div_lt_iff₀ hden]
-      rw [mul_add, mul_div_cancel₀ _ (ne_of_gt hypos), mul_one]
-      linarith
-    linarith
-  have hcont : ContinuousOn capRadius (Icc (1 : ℝ) (max (7 / 4) (C / y + 1))) :=
-    contDiffOn_capRadius.continuousOn.mono fun x hx => lt_of_lt_of_le (by norm_num) hx.1
-  have hmem : y ∈ Icc (capRadius (max (7 / 4) (C / y + 1))) (capRadius 1) :=
-    ⟨le_of_lt hsmall, by rw [capRadius_one]; exact hy.2⟩
-  have hsub : y ∈ capRadius '' Icc (1 : ℝ) (max (7 / 4) (C / y + 1)) :=
-    (intermediate_value_Icc' hle hcont) hmem
-  obtain ⟨ρ, hρ, hρy⟩ := hsub
-  exact ⟨ρ, hρ.1, hρy⟩
+  have h := StrictAntiOn.surjOn_Ioc_of_tendsto_atTop (f := capRadius) (a := 1)
+    capRadius_strictAntiOn
+    (contDiffOn_capRadius.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
+      change (0 : ℝ) < y
+      linarith))
+    tendsto_capRadius_atTop
+  simpa only [capRadius_one] using h
 
 def capRadialScale (v : E3) : ℝ := capRadius (2 / ‖v‖) / ‖v‖
 
@@ -173,25 +162,50 @@ lemma capRadialMap_eqOn_closedBall {v : E3} (hv : ‖v‖ ≤ 8 / 7) :
       mul_div_cancel_right₀ _ (ne_of_gt h0)]
   rw [capRadialMap, hval]
 
-lemma contDiffAt_capRadialScale {v : E3} (hv : v ≠ 0) : ContDiffAt ℝ ∞ capRadialScale v := by
-  have hne : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
-  have hnorm : ContDiffAt ℝ ∞ (fun w : E3 => ‖w‖) v := contDiffAt_norm (𝕜 := ℝ) hv
-  have hpos : (0 : ℝ) < 2 / ‖v‖ := div_pos (by norm_num) (norm_pos_iff.mpr hv)
-  have hdiv := (contDiff_const (c := (2 : ℝ))).contDiffAt.div hnorm hne
-  exact ((contDiffAt_capRadius hpos).comp v hdiv).div hnorm hne
+def capRadialScaleFun (s : ℝ) : ℝ := -(capRadius (2 / s) / s)
+
+lemma capRadialMap_eq_smul (v : E3) : capRadialMap v = capRadialScaleFun ‖v‖ • v := by
+  rw [capRadialMap, capRadialScale, capRadialScaleFun]
+
+lemma contDiffOn_capRadialScaleFun : ContDiffOn ℝ ∞ capRadialScaleFun (Ioi 0) := by
+  have hcomp : ContDiffOn ℝ ∞ (fun s : ℝ => capRadius (2 / s)) (Ioi 0) := by
+    have hdiv : ContDiffOn ℝ ∞ (fun s : ℝ => 2 / s) (Ioi 0) :=
+      ContDiffOn.div (contDiffOn_const (c := (2 : ℝ))) contDiffOn_id
+        (fun s hs => ne_of_gt hs)
+    have h := contDiffOn_capRadius.comp hdiv (fun s hs => div_pos (by norm_num : (0 : ℝ) < 2) hs)
+    simpa only [Function.comp_def] using h
+  have h := (ContDiffOn.div hcomp contDiffOn_id (fun s hs => ne_of_gt hs)).neg
+  change ContDiffOn ℝ ∞ (fun s : ℝ => -(capRadius (2 / s) / s)) (Ioi 0) at h
+  exact h
+
+lemma eventually_capRadialScaleFun_eq :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ), capRadialScaleFun s = -capRadius 2 := by
+  rw [eventually_nhdsWithin_iff]
+  filter_upwards [Iic_mem_nhds (by norm_num : (0 : ℝ) < 8 / 7)] with s hs hpos
+  rw [capRadialScaleFun, capRadius_two_div_of_le_eight_sevenths hpos hs,
+    mul_div_cancel_right₀ _ (ne_of_gt hpos)]
 
 lemma contDiff_capRadialMap : ContDiff ℝ ∞ capRadialMap := by
-  rw [contDiff_iff_contDiffAt]
-  intro v
-  by_cases hv : v = 0
-  · subst hv
-    have hev : capRadialMap =ᶠ[𝓝 (0 : E3)] (fun _ : E3 => -(capRadius 2)) • (id : E3 → E3) := by
-      filter_upwards [Metric.ball_mem_nhds (0 : E3) (by norm_num : (0 : ℝ) < 8 / 7)]
-        with w hw
-      rw [Metric.mem_ball, dist_zero_right] at hw
-      exact capRadialMap_eqOn_closedBall (le_of_lt hw)
-    exact (contDiffAt_const.smul contDiffAt_id).congr_of_eventuallyEq hev
-  · exact (contDiffAt_capRadialScale hv).neg.smul contDiffAt_id
+  have h := DifferentialGeometry.Analysis.contDiff_radialMap (E := E3)
+    (h := capRadialScaleFun) (c := -capRadius 2)
+    contDiffOn_capRadialScaleFun eventually_capRadialScaleFun_eq
+  have hfun : (fun v : E3 => capRadialScaleFun ‖v‖ • v) = capRadialMap := by
+    funext v
+    exact (capRadialMap_eq_smul v).symm
+  rwa [hfun] at h
+
+lemma contDiffAt_capRadialScale {v : E3} (hv : v ≠ 0) : ContDiffAt ℝ ∞ capRadialScale v := by
+  have hmap : ContDiffAt ℝ ∞ capRadialMap v := contDiff_capRadialMap.contDiffAt
+  have heq : capRadialScale =ᶠ[𝓝 v] fun w : E3 => -⟪w, capRadialMap w⟫_ℝ / ‖w‖ ^ 2 := by
+    filter_upwards [isOpen_ne.mem_nhds hv] with w hw
+    rw [capRadialMap, real_inner_smul_right, inner_self_eq_norm_sq_to_K]
+    field_simp [norm_ne_zero_iff.mpr hw]
+    norm_num
+  have hcont : ContDiffAt ℝ ∞ (fun w : E3 => -⟪w, capRadialMap w⟫_ℝ / ‖w‖ ^ 2) v := by
+    refine ContDiffAt.div ?_ ?_ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hv))
+    · exact (contDiffAt_id.inner ℝ hmap).neg
+    · exact (contDiffAt_id.norm ℝ hv).pow 2
+  exact hcont.congr_of_eventuallyEq heq
 
 lemma norm_capRadialMap {v : E3} (hv : 0 < ‖v‖) :
     ‖capRadialMap v‖ = capRadius (2 / ‖v‖) := by

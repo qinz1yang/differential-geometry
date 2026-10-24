@@ -2,7 +2,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 
 noncomputable section
 

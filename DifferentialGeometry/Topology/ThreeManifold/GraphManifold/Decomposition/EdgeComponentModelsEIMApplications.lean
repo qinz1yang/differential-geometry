@@ -10,9 +10,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem sphereEdge_interval_product_EIM (i : Fin sphereEdgeModels.intervalCount) :
+theorem sphereEdge_interval_product (i : Fin sphereEdgeModels.intervalCount) :
     ∃ H : EdgeHandle sphereW, range H.map =
         sphereEdgeBundle.wholeComponent (sphereEdgeModels.componentEquiv (.inl i)) ∧
       (∀ w t, ∃ hx : H.map (w, t) ∈ sphereEdgeBundle.source,
@@ -21,15 +21,15 @@ theorem sphereEdge_interval_product_EIM (i : Fin sphereEdgeModels.intervalCount)
         sphereEdgeBundle.disk (sphereEdgeModels.intervalBase i t)) ∧
       (∀ t, (fun w => H.map (w, t)) '' diskRim =
         sphereEdgeBundle.rim (sphereEdgeModels.intervalBase i t)) :=
-  sphereEdgeBundle.edge_interval_product_EIM (sphereEdgeModels.intervalBase i)
+  sphereEdgeBundle.edge_interval_product (sphereEdgeModels.intervalBase i)
     (sphereEdgeModels.intervalBase_embedding i) (sphereEdgeModels.componentEquiv (.inl i))
     (sphereEdgeModels.intervalBase_range i)
 
-theorem sphereEdgeBundle_models_EIM : Nonempty (EdgeComponentModels sphereEdgeBundle) :=
-  sphereEdgeBundle.exists_edgeComponentModels_EIM
+theorem sphereEdgeBundle_models : Nonempty (EdgeComponentModels sphereEdgeBundle) :=
+  sphereEdgeBundle.exists_edgeComponentModels
 
-theorem radialEdgeBundle_models_EIM :
-    Nonempty (EdgeComponentModels X135Radial.radialEdgeBundle) :=
-  X135Radial.radialEdgeBundle.exists_edgeComponentModels_EIM
+theorem radialEdgeBundle_models :
+    Nonempty (EdgeComponentModels RadialBand.radialEdgeBundle) :=
+  RadialBand.radialEdgeBundle.exists_edgeComponentModels
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

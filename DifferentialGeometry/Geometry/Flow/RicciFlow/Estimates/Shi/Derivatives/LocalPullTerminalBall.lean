@@ -57,7 +57,7 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
     have hd := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric g f hf) g f hf (c := 1) zero_lt_one
       (fun z v => by rw [localPullMetric_inner, one_mul]) p y
-    simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hd
+    simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hd
     exact (hd.trans hy).trans (ENNReal.ofReal_le_ofReal hhalf.le)
   have hshi := shi_curvDerivNorm_parabolicClosedWindow_on_terminal_ball S hS hQ hθ hK
     (half_pos hr) hcarrier hregular p hcompact' hcurv'

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.A13bSeedVolume
 
 set_option autoImplicit false
 
@@ -36,7 +37,7 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
+theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (htraced : ∀ A T : ℝ, 0 < A → 0 < T → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
@@ -263,7 +264,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B
   intro σ hσ z r hr hrρ hsub hcpt hcurv
   have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
   obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.2.2
-  refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
+  refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n) (hR n)
     a hat ha f hf hinj hc hlast hp hκ ?_ hr hrρ ?_ hσ.2 z hcpt hcurv
   · intro x v hvt hav tr r'' hr'' hρ hpc
     have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈

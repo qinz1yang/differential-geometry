@@ -29,7 +29,7 @@ private theorem rotated_image_ball
   calc
     (Φ : E → M) '' ball 0 r =
         (intrinsicFramedExp g hEnorm p ∘ Q) '' ball 0 r :=
-      image_congr (fun z hz => hmap (ball_subset_ball hr hz))
+      image_congr (fun z hz => hmap (_root_.Metric.ball_subset_ball hr hz))
     _ = intrinsicFramedExp g hEnorm p '' ball 0 r := by
       rw [image_comp, Q.image_ball, map_zero]
     _ = ball p r := by rw [intrinsicFramedExp_image_ball, eball_ofReal]
@@ -62,7 +62,7 @@ theorem radial_geometry_of_eqOn_intrinsicFramedExp
       have hy : Φ z ∈ ball p ‖z‖ := hlt
       rw [← himage hzR.le] at hy
       obtain ⟨w, hw, heq⟩ := hy
-      have hwsrc : w ∈ Φ.source := hsource (ball_subset_ball hzR.le hw)
+      have hwsrc : w ∈ Φ.source := hsource (_root_.Metric.ball_subset_ball hzR.le hw)
       have hwz : w = z := Φ.toPartialEquiv.injOn hwsrc hzin heq
       rw [hwz] at hw
       simp only [mem_ball, dist_zero_right, lt_self_iff_false] at hw

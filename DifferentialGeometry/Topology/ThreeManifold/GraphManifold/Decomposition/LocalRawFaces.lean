@@ -302,7 +302,7 @@ private theorem rawFacesAssemblyLedger {W : CompactCarrier.{u}} (T : TorusPresen
   · intro i j
     exact (hmatchnew i j).trans (rawFacesLocal_matching (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1 j)
 
-theorem exists_rawFacesAssembly {W : CompactCarrier.{u}} (T : TorusPresentation W)
+theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (R : ∀ i, RawGraphPresentation (T.Component i)) :
     ∃ port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i,
       ∃ ψ : ∀ i, Fin (R i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus),
@@ -361,7 +361,7 @@ theorem exists_rawFacesAssembly {W : CompactCarrier.{u}} (T : TorusPresentation 
 theorem exists_rawGraphPresentation_of_rawPieces {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (R : ∀ i, RawGraphPresentation (T.Component i)) :
     Nonempty (RawGraphPresentation W) := by
-  rcases exists_rawFacesAssembly T R with ⟨_, _, _, _, _, _, _, _, _, _, G, _⟩
+  rcases exists_rawFaces T R with ⟨_, _, _, _, _, _, _, _, _, _, G, _⟩
   exact ⟨G⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

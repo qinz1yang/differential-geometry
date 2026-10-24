@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent
@@ -197,51 +198,129 @@ lemma fiberNormSqSummand_riemannOp_tensorCov_vw_le
         ∑ i : Fin n, ∑ j : Fin n,
           fiberNormSqSummand (I := I) (M := M) g x 0 2
             (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J := by
-  classical
-  set R := riemannOp (tensorCov (I := I) g 0 2) x with hR_def
-  have hexp : R v w T =
-      ∑ i : Fin n, ∑ j : Fin n,
-        (g.inner x (e i) v * g.inner x (e j) w) • R (e i) (e j) T :=
-    riemannOp_tensorCov_frame_expand (I := I) (M := M) g x e hexpand v w T
-  set c : Fin n × Fin n → ℝ := fun p => g.inner x (e p.1) v * g.inner x (e p.2) w with hc_def
+  have hexp := riemannOp_tensorCov_frame_expand (I := I) (M := M) g x e hexpand v w T
+  set c : Fin n × Fin n → ℝ := fun p => g.inner x (e p.1) v * g.inner x (e p.2) w
   set a : Fin n × Fin n → ℝ := fun p =>
-    fiberNormSqComponent (I := I) (M := M) g x 0 2 (R (e p.1) (e p.2) T) n e K J with ha_def
-  have hcomp_eq :
-      fiberNormSqComponent (I := I) (M := M) g x 0 2 (R v w T) n e K J =
+    fiberNormSqComponent (I := I) (M := M) g x 0 2
+      (riemannOp (tensorCov (I := I) g 0 2) x (e p.1) (e p.2) T) n e K J
+  have hcomp :
+      fiberNormSqComponent (I := I) (M := M) g x 0 2
+          (riemannOp (tensorCov (I := I) g 0 2) x v w T) n e K J =
         ∑ p : Fin n × Fin n, c p * a p := by
     rw [hexp]
     rw [show (∑ i : Fin n, ∑ j : Fin n,
-          (g.inner x (e i) v * g.inner x (e j) w) • R (e i) (e j) T) =
+          (g.inner x (e i) v * g.inner x (e j) w) •
+            riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) =
         ∑ p : Fin n × Fin n,
-          (g.inner x (e p.1) v * g.inner x (e p.2) w) • R (e p.1) (e p.2) T from
-      (Fintype.sum_prod_type'
-        (f := fun i j => (g.inner x (e i) v * g.inner x (e j) w) • R (e i) (e j) T)).symm]
+          (g.inner x (e p.1) v * g.inner x (e p.2) w) •
+            riemannOp (tensorCov (I := I) g 0 2) x (e p.1) (e p.2) T from
+      (Fintype.sum_prod_type' (f := fun i j =>
+        (g.inner x (e i) v * g.inner x (e j) w) •
+          riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T)).symm]
     rw [fiberNormSqComponent_sum]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [fiberNormSqComponent_smul]
-  rw [fiberNormSqSummand_eq_component_sq, hcomp_eq]
-  have hCS : (∑ p : Fin n × Fin n, c p * a p) ^ 2 ≤
-      (∑ p : Fin n × Fin n, c p ^ 2) * ∑ p : Fin n × Fin n, a p ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ c a
-  refine hCS.trans ?_
-  have hcsq : (∑ p : Fin n × Fin n, c p ^ 2) =
-      g.inner x v v * g.inner x w w := by
-    have hsplit : (∑ p : Fin n × Fin n, c p ^ 2) =
-        (∑ i : Fin n, g.inner x (e i) v ^ 2) *
-          ∑ j : Fin n, g.inner x (e j) w ^ 2 := by
-      rw [Finset.sum_mul_sum]
-      rw [Fintype.sum_prod_type (f := fun p : Fin n × Fin n => c p ^ 2)]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      rw [hc_def]
-      ring
-    rw [hsplit, hpars v, hpars w]
-  have hasq : (∑ p : Fin n × Fin n, a p ^ 2) =
+    exact Finset.sum_congr rfl (fun p _ => by
+      rw [fiberNormSqComponent_smul])
+  have hCS := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ c a
+  have hc : (∑ p : Fin n × Fin n, c p ^ 2) = g.inner x v v * g.inner x w w := by
+    simp only [c]
+    rw [Fintype.sum_prod_type]
+    simp_rw [mul_pow]
+    rw [← Finset.sum_mul_sum, hpars v, hpars w]
+  have ha : (∑ p : Fin n × Fin n, a p ^ 2) =
       ∑ i : Fin n, ∑ j : Fin n,
-        fiberNormSqSummand (I := I) (M := M) g x 0 2 (R (e i) (e j) T) n e K J := by
-    rw [Fintype.sum_prod_type (f := fun p : Fin n × Fin n => a p ^ 2)]
-    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    rw [ha_def, fiberNormSqSummand_eq_component_sq]
-  rw [hcsq, hasq]
+        fiberNormSqSummand (I := I) (M := M) g x 0 2
+          (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J := by
+    simp only [a, fiberNormSqSummand_eq_component_sq]
+    rw [Fintype.sum_prod_type]
+  rw [fiberNormSqSummand_eq_component_sq, hcomp, ← ha]
+  rw [hc] at hCS
+  exact hCS
+
+private lemma sum_sum_sum_sum_comm
+    {α β γ δ : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
+    (F : α → β → γ → δ → ℝ) :
+    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
+  have hL : (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
+      ∑ q : α × β, ∑ p : γ × δ, F q.1 q.2 p.1 p.2 := by
+    rw [← Fintype.sum_prod_type' (f := fun (a : α) (b : β) => ∑ c, ∑ d, F a b c d)]
+    exact Finset.sum_congr rfl (fun q _ =>
+      (Fintype.sum_prod_type' (f := fun c d => F q.1 q.2 c d)).symm)
+  have hR : (∑ c, ∑ d, ∑ a, ∑ b, F a b c d) =
+      ∑ p : γ × δ, ∑ q : α × β, F q.1 q.2 p.1 p.2 := by
+    rw [← Fintype.sum_prod_type' (f := fun (c : γ) (d : δ) => ∑ a, ∑ b, F a b c d)]
+    exact Finset.sum_congr rfl (fun p _ =>
+      (Fintype.sum_prod_type' (f := fun a b => F a b p.1 p.2)).symm)
+  rw [hL, hR, Finset.sum_comm]
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame
+    (g : SmoothRiemannianMetric I M) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (hpars : ∀ u : TangentSpace I x, ∑ i : Fin n, g.inner x (e i) u ^ 2 = g.inner x u u)
+    (hexpand : ∀ u : TangentSpace I x, u = ∑ i : Fin n, g.inner x (e i) u • e i)
+    (hrepr : ∀ S : TensorRSSpace 0 2 I x,
+      riemannianFiberNormSq (I := I) (M := M) g 0 2 x S =
+        ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+          fiberNormSqSummand (I := I) (M := M) g x 0 2 S n e K J)
+    (v w : TangentSpace I x) (T : TensorRSSpace 0 2 I x) :
+    riemannianFiberNormSq (I := I) (M := M) g 0 2 x
+        (riemannOp (tensorCov (I := I) g 0 2) x v w T) ≤
+      g.inner x v v * g.inner x w w *
+        ∑ i : Fin n, ∑ j : Fin n,
+          riemannianFiberNormSq (I := I) (M := M) g 0 2 x
+            (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) := by
+  rw [hrepr (riemannOp (tensorCov (I := I) g 0 2) x v w T)]
+  have hterm : ∀ K : Fin 0 → Fin n, ∀ J : Fin 2 → Fin n,
+      fiberNormSqSummand (I := I) (M := M) g x 0 2
+          (riemannOp (tensorCov (I := I) g 0 2) x v w T) n e K J ≤
+        g.inner x v v * g.inner x w w *
+          ∑ i : Fin n, ∑ j : Fin n,
+            fiberNormSqSummand (I := I) (M := M) g x 0 2
+              (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J :=
+    fun K J => fiberNormSqSummand_riemannOp_tensorCov_vw_le
+      (I := I) (M := M) g x e hpars hexpand v w T K J
+  calc
+    (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+        fiberNormSqSummand (I := I) (M := M) g x 0 2
+          (riemannOp (tensorCov (I := I) g 0 2) x v w T) n e K J)
+        ≤ ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+            g.inner x v v * g.inner x w w *
+              ∑ i : Fin n, ∑ j : Fin n,
+                fiberNormSqSummand (I := I) (M := M) g x 0 2
+                  (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J := by
+          exact Finset.sum_le_sum (fun K _ => Finset.sum_le_sum (fun J _ => hterm K J))
+    _ = g.inner x v v * g.inner x w w *
+          ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+            ∑ i : Fin n, ∑ j : Fin n,
+              fiberNormSqSummand (I := I) (M := M) g x 0 2
+                (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl (fun K _ => by rw [Finset.mul_sum])
+    _ = g.inner x v v * g.inner x w w *
+          ∑ i : Fin n, ∑ j : Fin n,
+            riemannianFiberNormSq (I := I) (M := M) g 0 2 x
+              (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) := by
+          congr 1
+          rw [show (∑ i : Fin n, ∑ j : Fin n,
+                riemannianFiberNormSq (I := I) (M := M) g 0 2 x
+                  (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T)) =
+              ∑ i : Fin n, ∑ j : Fin n, ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+                fiberNormSqSummand (I := I) (M := M) g x 0 2
+                  (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J from by
+            refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+            exact hrepr (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T)]
+          rw [show (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+                ∑ i : Fin n, ∑ j : Fin n,
+                  fiberNormSqSummand (I := I) (M := M) g x 0 2
+                    (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J) =
+              ∑ i : Fin n, ∑ j : Fin n, ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+                fiberNormSqSummand (I := I) (M := M) g x 0 2
+                  (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J from by
+            exact sum_sum_sum_sum_comm (fun (K : Fin 0 → Fin n) (J : Fin 2 → Fin n)
+              (i : Fin n) (j : Fin n) =>
+              fiberNormSqSummand (I := I) (M := M) g x 0 2
+                (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J)]
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_riemannOp_tensorCov_vw_factor_le
@@ -254,96 +333,11 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_vw_factor_le
           ∑ i : Fin n, ∑ j : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g 0 2 x
               (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) := by
-  classical
   obtain ⟨n, e, _hn, _horth, hpars, hexpand, hrepr⟩ :=
     tangent_frame_expansion (I := I) (M := M) g x
-  refine ⟨n, e, ?_⟩
-  set R := riemannOp (tensorCov (I := I) g 0 2) x with hR_def
-  set B : ℝ := g.inner x v v * g.inner x w w with hB_def
-  have hvv_nonneg : 0 ≤ g.inner x v v := by
-    rw [← hpars v]; exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
-  have hww_nonneg : 0 ≤ g.inner x w w := by
-    rw [← hpars w]; exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
-  have hB_nonneg : 0 ≤ B := mul_nonneg hvv_nonneg hww_nonneg
-  rw [hrepr (R v w T)]
-  have hterm : ∀ K : Fin 0 → Fin n, ∀ J : Fin 2 → Fin n,
-      fiberNormSqSummand (I := I) (M := M) g x 0 2 (R v w T) n e K J ≤
-        B * ∑ i : Fin n, ∑ j : Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x 0 2 (R (e i) (e j) T) n e K J := by
-    intro K J
-    rw [hB_def]
-    exact fiberNormSqSummand_riemannOp_tensorCov_vw_le
-      (I := I) (M := M) g x e hpars hexpand v w T K J
-  calc
-    (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-        fiberNormSqSummand (I := I) (M := M) g x 0 2 (R v w T) n e K J)
-        ≤ ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-            B * ∑ i : Fin n, ∑ j : Fin n,
-              fiberNormSqSummand (I := I) (M := M) g x 0 2 (R (e i) (e j) T) n e K J := by
-          refine Finset.sum_le_sum (fun K _ => ?_)
-          exact Finset.sum_le_sum (fun J _ => hterm K J)
-    _ = B * ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-            ∑ i : Fin n, ∑ j : Fin n,
-              fiberNormSqSummand (I := I) (M := M) g x 0 2 (R (e i) (e j) T) n e K J := by
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl (fun K _ => ?_)
-          rw [Finset.mul_sum]
-    _ = B * ∑ i : Fin n, ∑ j : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g 0 2 x (R (e i) (e j) T) := by
-          congr 1
-          set F : (Fin 0 → Fin n) → (Fin 2 → Fin n) → Fin n → Fin n → ℝ :=
-            fun K J i j =>
-              fiberNormSqSummand (I := I) (M := M) g x 0 2 (R (e i) (e j) T) n e K J
-            with hF_def
-          have hrhs : (∑ i : Fin n, ∑ j : Fin n,
-              riemannianFiberNormSq (I := I) (M := M) g 0 2 x (R (e i) (e j) T)) =
-              ∑ i : Fin n, ∑ j : Fin n, ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-                F K J i j := by
-            refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-            rw [hrepr (R (e i) (e j) T)]
-          rw [hrhs]
-          have hLHS : (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-                ∑ i : Fin n, ∑ j : Fin n, F K J i j) =
-              ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n),
-                ∑ p : Fin n × Fin n, F q.1 q.2 p.1 p.2 := by
-            have hinner : ∀ K J,
-                (∑ i : Fin n, ∑ j : Fin n, F K J i j) =
-                  ∑ p : Fin n × Fin n, F K J p.1 p.2 :=
-              fun K J => (Fintype.sum_prod_type' (f := fun i j => F K J i j)).symm
-            calc
-              (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-                  ∑ i : Fin n, ∑ j : Fin n, F K J i j)
-                  = ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-                      ∑ p : Fin n × Fin n, F K J p.1 p.2 := by
-                    refine Finset.sum_congr rfl (fun K _ =>
-                      Finset.sum_congr rfl (fun J _ => ?_))
-                    rw [hinner K J]
-              _ = ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n),
-                      ∑ p : Fin n × Fin n, F q.1 q.2 p.1 p.2 :=
-                    (Fintype.sum_prod_type' (f := fun K J =>
-                      ∑ p : Fin n × Fin n, F K J p.1 p.2)).symm
-          have hRHS : (∑ i : Fin n, ∑ j : Fin n,
-                ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, F K J i j) =
-              ∑ p : Fin n × Fin n,
-                ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n), F q.1 q.2 p.1 p.2 := by
-            have hinner : ∀ i j,
-                (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, F K J i j) =
-                  ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n), F q.1 q.2 i j :=
-              fun i j => (Fintype.sum_prod_type' (f := fun K J => F K J i j)).symm
-            calc
-              (∑ i : Fin n, ∑ j : Fin n,
-                  ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, F K J i j)
-                  = ∑ i : Fin n, ∑ j : Fin n,
-                      ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n), F q.1 q.2 i j := by
-                    refine Finset.sum_congr rfl (fun i _ =>
-                      Finset.sum_congr rfl (fun j _ => ?_))
-                    rw [hinner i j]
-              _ = ∑ p : Fin n × Fin n,
-                      ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n), F q.1 q.2 p.1 p.2 :=
-                    (Fintype.sum_prod_type' (f := fun i j =>
-                      ∑ q : (Fin 0 → Fin n) × (Fin 2 → Fin n), F q.1 q.2 i j)).symm
-          rw [hLHS, hRHS]
-          exact Finset.sum_comm
+  exact ⟨n, e,
+    riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame
+      (I := I) (M := M) g x e hpars hexpand hrepr v w T⟩
 
 end Elliptic
 end Analysis

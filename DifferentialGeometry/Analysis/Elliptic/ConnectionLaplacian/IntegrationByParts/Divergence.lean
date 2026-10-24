@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
+import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
   tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise
@@ -1256,14 +1256,14 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) b
           (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 s T).toSection b))
           (TensorRSSpace.toModel (V.toSection b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hcross_cont
       ((covGrad (I := I) (M := M) g 0 s T).hasCompactSupport_inner_cross V)
   have hsecond_int : Integrable
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 s b
           (TensorRSSpace.toModel (T.toSection b))
           (TensorRSSpace.toModel (covDivergenceRaw (I := I) (M := M) g s V b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hsecond_cont (by
         simpa only [SmoothCcTensor.toFun_apply, covDivergence_toSection_apply] using
           T.hasCompactSupport_inner_cross (covDivergence (I := I) (M := M) g s V))

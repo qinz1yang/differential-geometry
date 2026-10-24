@@ -40,7 +40,7 @@ theorem CuspEmbedding.exists_height_mem_of_edist_lt_one (e : CuspEmbedding W g K
     have hge : (1 : ℝ) ≤ Real.sqrt (1 - δ) * (93 - p.2.val 0) := by
       nlinarith [Real.sqrt_nonneg (1 - δ)]
     have : (1 : ℝ≥0∞) ≤ riemannianEDistOf g (e.toFun p) x := by
-      calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
+      calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := _root_.ENNReal.ofReal_one.symm
         _ ≤ _ := ENNReal.ofReal_le_ofReal hge
         _ ≤ _ := h1
     exact absurd hx (not_lt.mpr this)

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardSlabAnchor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabScalarWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section PointAnchorFinal
 
-theorem RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem RetainedCoreHistory.windowSeed_pointAnchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg : ℝ} (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -111,10 +113,10 @@ theorem RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF {eps C1' C2' : �
     have hRs : R * (v - β / q) ≤ R * s := mul_le_mul_of_nonneg_left hs hR.le
     have hqs : R * s ≤ q * s := mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
     linarith
-  have hcl := K.seed_closure_firstExit_stopped_final_P6GWF h haT hsmall hclock seedTrace ha₀
+  have hcl := K.seed_closure_firstExit_stopped h haT hsmall hclock seedTrace ha₀
     hpin h1 h2 x x hdσ ENNReal.toReal_nonneg hR hRq hC1 hRr hL' hxG hxx hwin hv'v hv'1 hv2
     (hav.trans hwin) (hvσ.trans hsT) (hlate' v' hwin)
-    (fun s hs1 hsv hs0 hG z hz => windowScal_of_pickedTop_local_final_P6GWF hC2 K h haT hsT
+    (fun s hs1 hsv hs0 hG z hz => scalar_le_on_ball_of_anchor hC2 K h haT hsT
       has seedTrace y hR hgood h1 h2 hv2 hq hRq hΛ hCgΛ hbud hΛC hρC hρL hLc0 hvσ x
       hxv s hs1 hsv hs0 (hav.trans hs1) (hσL.trans hs1) (fun r hr => (hG r hr).le) z hz)
   exact hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL))
@@ -123,7 +125,7 @@ end PointAnchorFinal
 
 section SeedGFinal
 
-theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
+theorem hseedG_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -132,7 +134,7 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : 0 ≤ C2) (n : ℕ) (hR : 0 < R n)
     (hv1 : (K n).time (Fin.last (K n).eventCount) < σ n) (hv2 : (σ n : ℝ) < (K n).horizon)
@@ -160,7 +162,7 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
       Cg * R n < metricScalarAt
         ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-      GuardKX_C11KX
+      GuardKX
         (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
         (Cg * R n) Ct (σ n) s x →
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -202,7 +204,7 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
       (K n).toHistory.time k < s →
       Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k s) x' →
-      GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
+      GuardKX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
         (σ n) s x' →
       riemannianEDistOf ((K n).toHistory.stageMetric k s) ((seedTrace n).point k h1' h2') x' ≤
         D0 + ENNReal.ofReal (L n / Real.sqrt (R n)) := by
@@ -210,8 +212,8 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
     subst hk
     intro h1' h2' x' yk hy hx' hts' _ hg'
     have hxG0 := ktri (Fin.last (K n).eventCount) hact h1' h2' x' yk hy hx'
-    simp only [(K n).stageMetric_last_restrict_P6HF hfin] at hxG0 hg' ⊢
-    unfold GuardKX_C11KX at hg'
+    simp only [(K n).stageMetric_last_restrict hfin] at hxG0 hg' ⊢
+    unfold GuardKX at hg'
     have hqM : Cg * R n ≤ max (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl
         hfin le_rfl).flow.base.metric (σ n)) x') (Cg * R n) :=
       le_max_right _ _
@@ -228,17 +230,33 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       linarith
     have hθq : θ / (M / Cg) ≤ θ / R n := div_le_div_of_nonneg_left hθ hR hRq
     have hθR : θ / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hθL hR.le
+    have hm : max (R n) (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl
+        hfin le_rfl).flow.base.metric (σ n)) x' / Cg) = M / Cg := by
+      rw [hMdef, max_comm, ← max_div_div_right hCg.le]
+      congr 1
+      field_simp
+    have hmax : Cg * max (R n) (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl
+        hfin le_rfl).flow.base.metric (σ n)) x' / Cg) = M := by
+      rw [hm]
+      exact mul_div_cancel₀ M hCg.ne'
+    have hguard : 2 * (Ct : ℝ) * Cg * max (R n)
+        (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+          (σ n)) x' / Cg) * ((σ n : ℝ) - s) ≤ 1 := by
+      calc
+        2 * (Ct : ℝ) * Cg * max (R n)
+            (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+              (σ n)) x' / Cg) * ((σ n : ℝ) - s) =
+            2 * (Ct : ℝ) * (Cg * max (R n) (metricScalarAt
+              ((((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+                (σ n)) x' / Cg)) * ((σ n : ℝ) - s) := by ring
+        _ = 2 * (Ct : ℝ) * M * ((σ n : ℝ) - s) := by rw [hmax]
+        _ ≤ 1 := hg'
     have hwin : (σ n : ℝ) - θ / (M / Cg) ≤ s := by
-      have hkey : M * ((σ n : ℝ) - s) ≤ θ * Cg := by
-        have h2'' : 2 * (Ct : ℝ) * (M * ((σ n : ℝ) - s)) ≤ 2 * (Ct : ℝ) * (θ * Cg) := by
-          have := hg'.trans hθ2
-          linarith
-        exact le_of_mul_le_mul_left h2'' (by positivity)
-      have hdiv : (σ n : ℝ) - s ≤ θ * Cg / M := by
-        rw [le_div_iff₀ hM]
-        linarith
-      rw [div_div_eq_mul_div]
-      linarith
+      have h := DifferentialGeometry.Analysis.Calculus.sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
+        (a := R n) (b := metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl hfin
+          le_rfl).flow.base.metric (σ n)) x') (Λ := Cg) (C := (Ct : ℝ)) (θ := θ)
+        (t := (σ n : ℝ)) (τ := s) hR hCg hCt hθ hguard hθ2
+      rwa [hm] at h
     have hlate' : 1 ≤ R n * ((σ n : ℝ) - θ / (M / Cg)) := by
       have := mul_le_mul_of_nonneg_left (sub_le_sub_left hθq (σ n : ℝ)) hR.le
       linarith
@@ -254,14 +272,14 @@ theorem hseedG_final_top_P6GWF {Cg β Rad : ℝ} {Ct : ℝ≥0}
       exact hxM
     have hav' : (aSeed n : ℝ) ≤ (σ n : ℝ) - θ / (M / Cg) := by linarith
     have hσL : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - θ / (M / Cg) := by linarith
-    exact RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF hC2 (K n) hfin (haT n) (hsT n)
+    exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) hfin (haT n) (hsT n)
       (has n) hsmall hclock (seedTrace n) ha₀ hpin (y n) hR (hgood n) h1' h2'
       (v := (σ n : ℝ)) (q := M / Cg) (Λ := Cg) (β := θ) (C := C) hv2 hRq hCg
       (by rw [hCM]; exact hqM) hbud hC1 hΛC hρC hRr hL hρL hav' le_rfl hσL hlate' x' hxG hxv s
       hwin hs2.le hts'
   exact key ((K n).toHistory.activeStage (σ n)) hact _ _ x (y n) HEq.rfl hx hts hRx hg
 
-theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
+theorem hseedG_seq {Cg β : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -270,7 +288,7 @@ theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : 0 ≤ C2) {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
@@ -294,7 +312,7 @@ theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
         (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
         Cg * R n < metricScalarAt
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-        GuardKX_C11KX
+        GuardKX
           (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
           (Cg * R n) Ct (σ n) s x →
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -342,7 +360,7 @@ theorem hseedG_final_seq_P6GWF {Cg β : ℝ} {Ct : ℝ≥0}
   have hv2 : ((σ n : ℝ)) < (K n).horizon := by
     rw [hσ n]
     exact htK n
-  exact hseedG_final_top_P6GWF K hgood hC2 n (hRpos n) hv1 hv2 (hsmall n) (hclock n) ha₀
+  exact hseedG_top K hgood hC2 n (hRpos n) hv1 hv2 (hsmall n) (hclock n) ha₀
     (hpin n) hCg hCt hθ0.le (le_of_eq hθ1.symm) hbud hC1 hΛC hρC hRrn (le_max_right _ _) hLc
     (le_max_left _ _) ha hθL hlate
 
@@ -350,7 +368,7 @@ end SeedGFinal
 
 section FinalChainPointAnchor
 
-theorem hdistW_finalSlab_pointAnchor_P6GWF :
+theorem hdistW_finalSlab_pointAnchor :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -427,7 +445,7 @@ theorem hdistW_finalSlab_pointAnchor_P6GWF :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       (∀ n, ((K n).prefixAt (Fin.last (K n).eventCount)).EventSlabsDerivative Ctime (Cg * R n)
         (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)) →
@@ -467,10 +485,10 @@ theorem hdistW_finalSlab_pointAnchor_P6GWF :
   have hCtg : (Ctg : ℝ) ≤ ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) := by
     push_cast
     linarith [Ctime.coe_nonneg]
-  exact hdistW_finalSlab_guarded_P6GW hphi htl htK hG hcan hqcan hpar hscale hθcap hpinch hnot hT₀
+  exact hdistW_finalSlab_guarded hphi htl htK hG hcan hqcan hpar hscale hθcap hpinch hnot hT₀
     hRt hβ hβ2 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hR hRlim hκ ρnc hradii hkappa
     hdepthAF Tn aSeed haT hsT has pT seedTrace L r hCg hεg hgood hslabSel hC2
-    (hseedG_final_seq_P6GWF (β := β) K hgood hC20 htl htK hσ hR hRt' hwin hL hsmall hclock hRr ha₁
+    (hseedG_seq (β := β) K hgood hC20 htl htK hσ hR hRt' hwin hL hsmall hclock hRr ha₁
       hpin hCg hCt hCtg) hL hsmall hclock hRr hwin ha₁ hpin
 
 end FinalChainPointAnchor

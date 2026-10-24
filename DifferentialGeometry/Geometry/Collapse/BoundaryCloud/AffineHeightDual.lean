@@ -30,44 +30,24 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.CoordinateSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -87,7 +67,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem exists_lt_abs_sub_le_of_slopes_BCG7 (g : SmoothRiemannianMetric I M) (x : M)
+theorem exists_lt_abs_sub_le_of_slopes (g : SmoothRiemannianMetric I M) (x : M)
     (f h : TangentSpace I x →L[ℝ] ℝ) {θ δ₀ δ₁ δ₂ δ₃ s₁ s₂ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (h0 : 0 ≤ δ₀) (h1 : 0 ≤ δ₁) (h2 : 0 ≤ δ₂) (h3 : 0 ≤ δ₃)
     (hbud : δ₀ + δ₁ + δ₂ + δ₃ ≤ θ ^ 2 / 100000)
@@ -118,21 +98,21 @@ theorem exists_lt_abs_sub_le_of_slopes_BCG7 (g : SmoothRiemannianMetric I M) (x 
     rw [Real.norm_eq_abs, hnorm]
     exact hh u
   have hv1 : ‖v‖ = 1 := by rw [hnorm, hv, Real.sqrt_one]
-  have hlt := norm_sub_lt_of_slopes_BCG4 f h hθ hθ1 h0 h1 h2 h3 hbud hfn hhn v hv1 hfs hhs hs₁ hs₂
+  have hlt := norm_sub_lt_of_slopes f h hθ hθ1 h0 h1 h2 h3 hbud hfn hhn v hv1 hfs hhs hs₁ hs₂
   refine ⟨‖f - h‖, hlt, fun u => ?_⟩
   have hle := (f - h).le_opNorm u
   rw [Real.norm_eq_abs, hnorm, sub_apply] at hle
   exact hle
 
 omit [FiniteDimensional ℝ E] in
-theorem sqrt_scaleMetric_inner_BCG7 (g : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 < R)
+theorem sqrt_scaleMetric_inner (g : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 < R)
     (x : M) (u : TangentSpace I x) :
     Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) =
       R⁻¹ * Real.sqrt (g.inner x u u) := by
   rw [scaleMetric_inner, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mvfderiv_affineHeight_BCG7 {η : M → ℝ} {x : M}
+theorem mvfderiv_affineHeight {η : M → ℝ} {x : M}
     (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a R : ℝ) (u : TangentSpace I x) :
     mvfderiv I (fun y => (η y - a) / R) x u = R⁻¹ * mvfderiv I η x u := by
   have hφ : HasDerivAt (fun t : ℝ => (t - a) / R) (1 / R) (η x) :=
@@ -140,13 +120,13 @@ theorem mvfderiv_affineHeight_BCG7 {η : M → ℝ} {x : M}
   rw [mvfderiv_comp_hasDerivAt hη hφ u, one_div]
 
 omit [FiniteDimensional ℝ E] in
-theorem abs_mvfderiv_affineHeight_le_BCG7 (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
+theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
     (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a : ℝ) {R C : ℝ} (hR : 0 < R)
     (hC : ∀ u : TangentSpace I x, |mvfderiv I η x u| ≤ C * Real.sqrt (g.inner x u u))
     (u : TangentSpace I x) :
     |mvfderiv I (fun y => (η y - a) / R) x u| ≤
       C * Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) := by
-  rw [mvfderiv_affineHeight_BCG7 hη a R u, sqrt_scaleMetric_inner_BCG7 g hR x u, abs_mul,
+  rw [mvfderiv_affineHeight hη a R u, sqrt_scaleMetric_inner g hR x u, abs_mul,
     abs_of_pos (inv_pos.mpr hR)]
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   calc R⁻¹ * |mvfderiv I η x u| ≤ R⁻¹ * (C * Real.sqrt (g.inner x u u)) :=
@@ -157,7 +137,7 @@ end Dual
 
 section Row
 
-theorem abs_row_apply_le_BCG7 {m : ℕ}
+theorem abs_row_apply_le {m : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1)) (hA : ‖A‖ ≤ 1)
     (v : EuclideanSpace ℝ (Fin m)) : |A v 0| ≤ ‖v‖ := by
   have h0 : ‖A v 0‖ ≤ ‖A v‖ := PiLp.norm_apply_le (A v) 0
@@ -167,7 +147,7 @@ theorem abs_row_apply_le_BCG7 {m : ℕ}
     _ ≤ 1 * ‖v‖ := mul_le_mul_of_nonneg_right hA (norm_nonneg v)
     _ = ‖v‖ := one_mul _
 
-theorem abs_row_sub_div_le_BCG7 {m : ℕ}
+theorem abs_row_sub_div_le {m : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1)) (hA : ‖A‖ ≤ 1)
     (d p q : EuclideanSpace ℝ (Fin m)) (ℓ : ℝ) :
     |A d 0 - (A q 0 - A p 0) / ℓ| ≤ ‖d - ℓ⁻¹ • (q - p)‖ := by
@@ -175,9 +155,9 @@ theorem abs_row_sub_div_le_BCG7 {m : ℕ}
     simp only [map_sub, map_smul, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
     ring
   rw [he]
-  exact abs_row_apply_le_BCG7 A hA _
+  exact abs_row_apply_le A hA _
 
-theorem abs_sign_sub_div_le_BCG7 {a : ℝ} (ha : a = 1 ∨ a = -1) (d p q ℓ : ℝ) :
+theorem abs_sign_sub_div_le {a : ℝ} (ha : a = 1 ∨ a = -1) (d p q ℓ : ℝ) :
     |a * d - (a * q - a * p) / ℓ| = |d - (q - p) / ℓ| := by
   have he : a * d - (a * q - a * p) / ℓ = a * (d - (q - p) / ℓ) := by ring
   rw [he, abs_mul]
@@ -193,7 +173,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
   [SigmaCompactSpace M]
 
-theorem norm_mvfderiv_le_of_lipschitz_rescale_BCG7 {F : Type*} [NormedAddCommGroup F]
+theorem norm_mvfderiv_le_of_lipschitz_rescale {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M → F}
     {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
@@ -206,7 +186,7 @@ theorem norm_mvfderiv_le_of_lipschitz_rescale_BCG7 {F : Type*} [NormedAddCommGro
     (mul_nonneg hL hRi.le) (fun y hy z hz => by
       calc ‖f y - f z‖ ≤ L * (R⁻¹ * dist y z) := hlip y hy z hz
         _ = L * R⁻¹ * dist y z := by ring) u
-  rw [sqrt_scaleMetric_inner_BCG7 g hR x u]
+  rw [sqrt_scaleMetric_inner g hR x u]
   calc ‖mvfderiv I f x u‖ ≤ L * R⁻¹ * Real.sqrt (g.inner x u u) := h
     _ = L * (R⁻¹ * Real.sqrt (g.inner x u u)) := by ring
 
@@ -218,7 +198,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem bcg02_covector_comparison_BCG7 (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
+theorem covector_comparison (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
     (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a : ℝ) {R : ℝ} (hR : 0 < R)
     (h : TangentSpace I x →L[ℝ] ℝ) {θ δ₀ δ₁ δ₂ δ₃ s₁ s₂ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (h0 : 0 ≤ δ₀) (h1 : 0 ≤ δ₁) (h2 : 0 ≤ δ₂) (h3 : 0 ≤ δ₃)
@@ -232,9 +212,9 @@ theorem bcg02_covector_comparison_BCG7 (g : SmoothRiemannianMetric I M) {η : M 
     (hs₁ : 1 - δ₃ ≤ s₁) (hs₂ : 1 - δ₃ ≤ s₂) :
     ∃ θ' < θ, ∀ u : TangentSpace I x, |mvfderiv I (fun y => (η y - a) / R) x u - h u| ≤
       θ' * Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) :=
-  exists_lt_abs_sub_le_of_slopes_BCG7 (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g) x
+  exists_lt_abs_sub_le_of_slopes (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g) x
     (mvfderiv I (fun y => (η y - a) / R) x) h hθ hθ1 h0 h1 h2 h3 hbud
-    (abs_mvfderiv_affineHeight_le_BCG7 g hη a hR hηn) hhn v hv hfs hhs hs₁ hs₂
+    (abs_mvfderiv_affineHeight_le g hη a hR hηn) hhn v hv hfs hhs hs₁ hs₂
 
 end Consumer
 

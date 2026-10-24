@@ -20,7 +20,7 @@ omit [T2Space M] in
 theorem section34GraphResidualCell_inter_vertex_subset_frontier
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifoldWithBoundary 3 𝒦'.complex)
-    (t : Finset Ea) (w : Section34VertexIndex 𝒦 𝒦') :
+    (t : Finset Ea) (w : VertexIndex 𝒦 𝒦') :
     section34GraphResidualCell 𝒦 𝒦' t ∩ section34GraphVertexCell 𝒦 𝒦' w ⊆
       frontier (section34GraphResidualCell 𝒦 𝒦' t) := by
   have hC := isPLCellOn_section34GraphVertexCell hsub hmap hK' w
@@ -34,7 +34,7 @@ theorem section34GraphResidualCell_inter_vertex_subset_frontier
     (interior_subset hyR) (interior_mono (subset_iUnion (section34GraphVertexCell 𝒦 𝒦') w) hyC)
 
 theorem section34TriangleBody_subset_frontier_tetrahedronBody
-    (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4) (hst : s.1 ⊆ t.1) :
+    (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4) (hst : s.1 ⊆ t.1) :
     simplexBody 𝒦 s.1 ⊆ frontier (simplexBody 𝒦 t.1) := by
   classical
   let S := simplexComplex t.1 (𝒦.complex.indep t.2.1)
@@ -62,7 +62,7 @@ theorem section34TriangleBody_subset_frontier_tetrahedronBody
 
 theorem section34GraphResidualTriangle_subset_frontier_tetrahedron
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4) (hst : s.1 ⊆ t.1) :
+    (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4) (hst : s.1 ⊆ t.1) :
     section34GraphResidualCell 𝒦 𝒦' s.1 ⊆ frontier (section34GraphResidualCell 𝒦 𝒦' t.1) := by
   have hRt : section34GraphResidualCell 𝒦 𝒦' s.1 ⊆ section34GraphResidualCell 𝒦 𝒦' t.1 :=
     (section34GraphResidualCell_subset_iff hsub hmap s.2.1 t.2.1 (by omega)).mpr hst
@@ -77,14 +77,14 @@ theorem section34GraphResidualTriangle_subset_frontier_tetrahedron
 theorem section34GraphResidualTetrahedron_frontier_eq_iUnion_proper_faces
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : Section34SimplexIndex 𝒦 4) :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : SimplexIndex 𝒦 4) :
     frontier (section34GraphResidualCell 𝒦 𝒦' t.1) =
       ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
         section34GraphCutFamily 𝒦 𝒦' m := by
   classical
   let C := section34GraphVertexCell 𝒦 𝒦'
-  let R : Section34SimplexIndex 𝒦 4 → Set M := fun u => section34GraphResidualCell 𝒦 𝒦' u.1
-  let F : Section34VertexIndex 𝒦 𝒦' ⊕ Section34SimplexIndex 𝒦 4 → Set M := Sum.elim C R
+  let R : SimplexIndex 𝒦 4 → Set M := fun u => section34GraphResidualCell 𝒦 𝒦' u.1
+  let F : VertexIndex 𝒦 𝒦' ⊕ SimplexIndex 𝒦 4 → Set M := Sum.elim C R
   have hC := isPLCellOn_section34GraphVertexCell hsub hmap
     hK'.isCombinatorialManifoldWithBoundary
   have hF : ∀ i, IsClosed (F i) := by
@@ -112,7 +112,7 @@ theorem section34GraphResidualTetrahedron_frontier_eq_iUnion_proper_faces
     · have hwt := (section34GraphVertexCell_inter_simplexBody_nonempty_iff
         hsub hmap w t.2.1).mp
           ⟨x, hxi, section34GraphResidualCell_subset_simplexBody t.2.1 hxR⟩
-      let p : Section34PatchIndex 𝒦 𝒦' := ⟨(t, w), hwt⟩
+      let p : PatchIndex 𝒦 𝒦' := ⟨(t, w), hwt⟩
       exact mem_iUnion₂.mpr ⟨.patch p, ⟨inter_subset_left, by simp⟩, hxR, hxi⟩
     · have hut : u ≠ t := fun heq => hi (congrArg Sum.inr heq)
       have hxI : x ∈ section34GraphResidualCell 𝒦 𝒦' (u.1 ∩ t.1) :=
@@ -136,7 +136,7 @@ theorem section34GraphResidualTetrahedron_frontier_eq_iUnion_proper_faces
           (by omega)
         rw [hem] at hxI
         exact hxI
-      let s : Section34SimplexIndex 𝒦 3 := ⟨u.1 ∩ t.1, hface, hcard⟩
+      let s : SimplexIndex 𝒦 3 := ⟨u.1 ∩ t.1, hface, hcard⟩
       have hsR := (section34GraphResidualCell_subset_iff hsub hmap s.2.1 t.2.1
         (by omega)).mpr Finset.inter_subset_right
       exact mem_iUnion₂.mpr ⟨.faceDisk s, ⟨hsR, by simp⟩, hxI⟩
@@ -156,7 +156,7 @@ theorem section34GraphResidualTetrahedron_frontier_eq_iUnion_proper_faces
     cases l with
     | vertexBall w => exact fun x hx => hV w x hx (hsubR hx)
     | tetraBall u =>
-        exact (hl.2 (congrArg Section34Label.tetraBall
+        exact (hl.2 (congrArg Label.tetraBall
           ((section34GraphResidualTetrahedron_subset_iff hsub hmap u t).mp hsubR))).elim
     | splitDisk e => exact fun x hx => hE e x hx (hsubR hx)
     | faceDisk s =>
@@ -170,7 +170,7 @@ theorem section34GraphResidualTetrahedron_frontier_eq_iUnion_proper_faces
 theorem isPLCellOn_section34GraphResidualTetrahedron_proper_faces
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : Section34SimplexIndex 𝒦 4) :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : SimplexIndex 𝒦 4) :
     IsPLCellOn 3 (section34GraphResidualCell 𝒦 𝒦' t.1)
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
         section34GraphCutFamily 𝒦 𝒦' m) := by

@@ -309,7 +309,7 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
           (e.symm (S ((R : ℂ) / (16 : ℂ))))).coprod
             (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U
               (e.symm (S (-((R : ℂ) / (16 : ℂ)))))))) :=
-      hq.not_transverse_of_actual_slit_straightening hd3 hqLip e S hR hea
+      hq.not_transverse_of_slit_straightening hd3 hqLip e S hR hea
         he hei heSource heBall heForward heInverse hSsource hStarget hSnorm
         hSLip hSiLip hSsmooth hSismooth hpair hrankp hrankm
     rw [hp, hm] at hnotU

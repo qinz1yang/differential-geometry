@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Bundle.Principal.Defs
-import DifferentialGeometry.Bundle.TotalSpace
+import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+import DifferentialGeometry.Topology.FiberBundle.TotalSpace
 import DifferentialGeometry.Geometry.LieGroup.Representation
 
 noncomputable section

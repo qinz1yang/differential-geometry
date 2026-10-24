@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonReflexive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
 import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -168,7 +170,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
               (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z w w -
             (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w *
               (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w)) := by
-      rw [hm, metricRmStandard_scale (I := I3) (4 * (T - t)) ha
+      rw [hm, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) (4 * (T - t)) ha
           (Diffeomorph.pullbackMetricCross Dq.gQuot e) z v w w v,
         metricRm04Standard_pullbackCross (I := I3) (J := 𝓡 3) Dq.gQuot e z v w w v,
         hsec (e z) (mfderiv I3 (𝓡 3) (e : F.M → Dq.Q) z v)
@@ -177,7 +179,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
         ← Diffeomorph.pullbackMetricCross_inner (I := I3) (J := 𝓡 3) Dq.gQuot e z w w,
         ← Diffeomorph.pullbackMetricCross_inner (I := I3) (J := 𝓡 3) Dq.gQuot e z v w]
     rw [hvec, ← metricRm04StandardAt_apply,
-      metricRmStandard_scale (I := I3) (F.S.scalar t x) hQ (F.S.base.metric t) z v w w v, hS]
+      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) (F.S.scalar t x) hQ (F.S.base.metric t) z v w w v, hS]
     simp only [scaleMetric_inner]
     rw [hm]
     simp only [scaleMetric_inner]

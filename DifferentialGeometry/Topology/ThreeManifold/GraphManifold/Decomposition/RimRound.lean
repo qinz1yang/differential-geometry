@@ -11,28 +11,28 @@ open DifferentialGeometry.Topology.Manifold.CornerRounding
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def closedRimBox_GRND (r : ℝ) : Set (ℝ × ℝ) :=
+def closedRimBox (r : ℝ) : Set (ℝ × ℝ) :=
   {v | |v.1| ≤ r ∧ |v.2| ≤ r}
 
-theorem isCompact_closedRimBox_GRND (r : ℝ) : IsCompact (closedRimBox_GRND r) := by
-  have h : closedRimBox_GRND r = Icc (-r) r ×ˢ Icc (-r) r := by
+theorem isCompact_closedRimBox (r : ℝ) : IsCompact (closedRimBox r) := by
+  have h : closedRimBox r = Icc (-r) r ×ˢ Icc (-r) r := by
     ext v
-    simp only [closedRimBox_GRND, mem_ofPred_eq, mem_prod, mem_Icc, abs_le]
+    simp only [closedRimBox, mem_ofPred_eq, mem_prod, mem_Icc, abs_le]
   rw [h]
   exact isCompact_Icc.prod isCompact_Icc
 
-theorem rimBox_subset_closedRimBox_GRND (r : ℝ) : rimBox r ⊆ closedRimBox_GRND r :=
+theorem rimBox_subset_closedRimBox (r : ℝ) : rimBox r ⊆ closedRimBox r :=
   fun _ hv => ⟨hv.1.le, hv.2.le⟩
 
-theorem closedRimBox_subset_rimBox_GRND {r s : ℝ} (h : r < s) : closedRimBox_GRND r ⊆ rimBox s :=
+theorem closedRimBox_subset_rimBox {r s : ℝ} (h : r < s) : closedRimBox r ⊆ rimBox s :=
   fun _ hv => ⟨hv.1.trans_lt h, hv.2.trans_lt h⟩
 
-theorem zero_mem_rimBox_GRND {r : ℝ} (hr : 0 < r) : ((0 : ℝ), (0 : ℝ)) ∈ rimBox r :=
+theorem zero_mem_rimBox {r : ℝ} (hr : 0 < r) : ((0 : ℝ), (0 : ℝ)) ∈ rimBox r :=
   ⟨by simpa using hr, by simpa using hr⟩
 
-theorem standardRimRounding_pos_iff_GRND {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
+theorem standardRimRounding_pos_iff {v : ℝ × ℝ} (hv : v ∉ rimBox 1) :
     0 < standardRimRounding v ↔ (0 < v.1 ∧ 0 < v.2) := by
   constructor
   · intro h
@@ -44,14 +44,14 @@ theorem standardRimRounding_pos_iff_GRND {v : ℝ × ℝ} (hv : v ∉ rimBox 1) 
     · exact absurd h (not_le.2 h2)
     · exact absurd h (not_le.2 h1)
 
-theorem standardRimRounding_eq_fst_GRND {w : ℝ × ℝ} (h : w.1 + 1 / 4 ≤ w.2) :
+theorem standardRimRounding_eq_fst {w : ℝ × ℝ} (h : w.1 + 1 / 4 ≤ w.2) :
     standardRimRounding w = w.1 := by
   have hab : rimRoundingWidth ≤ |w.1 - w.2| := by
     rw [abs_sub_comm, abs_of_nonneg (by linarith), rimRoundingWidth]
     linarith
   rw [standardRimRounding, roundedMin_eq_min rimRoundingWidth_pos hab, min_eq_left (by linarith)]
 
-theorem standardRimRounding_eq_snd_GRND {w : ℝ × ℝ} (h : w.2 + 1 / 4 ≤ w.1) :
+theorem standardRimRounding_eq_snd {w : ℝ × ℝ} (h : w.2 + 1 / 4 ≤ w.1) :
     standardRimRounding w = w.2 := by
   have hab : rimRoundingWidth ≤ |w.1 - w.2| := by
     rw [abs_of_nonneg (by linarith), rimRoundingWidth]
@@ -62,15 +62,15 @@ section Kernel
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
 
-def roundCover_GRND {m c : ℕ} (f : Fin m → B → ℝ)
+def roundCover {m c : ℕ} (f : Fin m → B → ℝ)
     (K : Fin c → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) B ∞) :
     Fin c ⊕ (Fin m ⊕ Bool) → Set B
   | .inl k => (K k).target
-  | .inr (.inl l) => {b | ∀ l', l' ≠ l → f l' b < 0} \ ⋃ k, K k '' closedRimBox_GRND 2
-  | .inr (.inr true) => {b | ∃ l, 0 < f l b} \ ⋃ k, K k '' closedRimBox_GRND 2
-  | .inr (.inr false) => {b | ∀ l, f l b < 0} \ ⋃ k, K k '' closedRimBox_GRND 2
+  | .inr (.inl l) => {b | ∀ l', l' ≠ l → f l' b < 0} \ ⋃ k, K k '' closedRimBox 2
+  | .inr (.inr true) => {b | ∃ l, 0 < f l b} \ ⋃ k, K k '' closedRimBox 2
+  | .inr (.inr false) => {b | ∀ l, f l b < 0} \ ⋃ k, K k '' closedRimBox 2
 
-def roundLocal_GRND {m c : ℕ} (f : Fin m → B → ℝ)
+def roundLocal {m c : ℕ} (f : Fin m → B → ℝ)
     (K : Fin c → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) B ∞) (lam : Fin c → ℝ) :
     Fin c ⊕ (Fin m ⊕ Bool) → B → ℝ
   | .inl k => fun b => -(lam k * standardRimRounding ((K k).symm b))
@@ -79,7 +79,7 @@ def roundLocal_GRND {m c : ℕ} (f : Fin m → B → ℝ)
   | .inr (.inr false) => fun _ => -1
 
 omit [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] in
-theorem corner_sign_GRND {m : ℕ} (f : Fin m → B → ℝ) {p : B} {first second : Fin m} {lam : ℝ}
+theorem corner_sign {m : ℕ} (f : Fin m → B → ℝ) {p : B} {first second : Fin m} {lam : ℝ}
     (hlam : 0 < lam) {v : ℝ × ℝ} (hv : v ∉ rimBox 1) (hfirst : f first p = -(lam * v.1))
     (hsecond : f second p = -(lam * v.2))
     (hother : ∀ l, l ≠ first → l ≠ second → f l p < 0) :
@@ -103,7 +103,7 @@ theorem corner_sign_GRND {m : ℕ} (f : Fin m → B → ℝ) {p : B} {first seco
       rw [hsecond, neg_nonpos] at h2
       exact ⟨nonneg_of_mul_nonneg_right (by linarith) hlam,
         nonneg_of_mul_nonneg_right (by linarith) hlam⟩
-  · rw [neg_lt_zero, mul_pos_iff_of_pos_left hlam, standardRimRounding_pos_iff_GRND hv]
+  · rw [neg_lt_zero, mul_pos_iff_of_pos_left hlam, standardRimRounding_pos_iff hv]
     constructor
     · rintro ⟨h1, h2⟩ l
       by_cases hl1 : l = first
@@ -127,7 +127,7 @@ section Main
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
   [IsManifold (𝓡 2) ∞ B] [T2Space B] [SigmaCompactSpace B]
 
-theorem exists_rounding_relative_normalizedCorners_GRND
+theorem exists_rounding_relative_normalizedCorners
     {m c : ℕ} (f : Fin m → B → ℝ) (hf : ∀ l, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f l))
     (hreg : ∀ l b, f l b = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f l) b ≠ 0)
     {C : Set B} (hC : C = {b | ∀ l, f l b ≤ 0}) (hCc : IsCompact C)
@@ -159,20 +159,20 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     exact (K k).toPartialEquiv.map_target hb
   have h23 : rimBox 2 ⊆ rimBox 3 := rimBox_mono (by norm_num)
   have h12 : rimBox 1 ⊆ rimBox 2 := rimBox_mono (by norm_num)
-  have hcb3 : closedRimBox_GRND 2 ⊆ rimBox 3 := closedRimBox_subset_rimBox_GRND (by norm_num)
-  have hb12 : rimBox 1 ⊆ closedRimBox_GRND 2 :=
-    (rimBox_subset_closedRimBox_GRND 1).trans fun w hw =>
+  have hcb3 : closedRimBox 2 ⊆ rimBox 3 := closedRimBox_subset_rimBox (by norm_num)
+  have hb12 : rimBox 1 ⊆ closedRimBox 2 :=
+    (rimBox_subset_closedRimBox 1).trans fun w hw =>
       ⟨hw.1.trans (by norm_num), hw.2.trans (by norm_num)⟩
   have hκK1 : (⋃ k, κ k '' rimBox 1) = ⋃ k, K k '' rimBox 1 := by
     refine iUnion_congr fun k => image_congr fun v hv => hκK k v (h12 hv)
   rw [hκK1]
-  have hKcomp : ∀ k, IsCompact (K k '' closedRimBox_GRND 2) := fun k =>
-    (isCompact_closedRimBox_GRND 2).image_of_continuousOn
+  have hKcomp : ∀ k, IsCompact (K k '' closedRimBox 2) := fun k =>
+    (isCompact_closedRimBox 2).image_of_continuousOn
       ((K k).contMDiffOn.continuousOn.mono (by rw [hK k]; exact hcb3))
-  have hKc_closed : IsClosed (⋃ k, K k '' closedRimBox_GRND 2) :=
+  have hKc_closed : IsClosed (⋃ k, K k '' closedRimBox 2) :=
     isClosed_iUnion_of_finite fun k => (hKcomp k).isClosed
-  set U := roundCover_GRND f K with hU
-  set g := roundLocal_GRND f K lam with hg
+  set U := roundCover f K with hU
+  set g := roundLocal f K lam with hg
   have hopen : ∀ α, IsOpen (U α) := by
     rintro (k | l | _ | _)
     · exact (K k).open_target
@@ -189,12 +189,12 @@ theorem exists_rounding_relative_normalizedCorners_GRND
   have hcentre : ∀ b l l', l ≠ l' → f l b = 0 → f l' b = 0 → ∃ k, b ∈ K k '' rimBox 1 := by
     intro b l l' hll' hl hl'
     obtain ⟨k, rfl⟩ := hcenter b l l' hll' hl hl'
-    exact ⟨k, (0, 0), zero_mem_rimBox_GRND one_pos,
-      (hκK k (0, 0) (zero_mem_rimBox_GRND two_pos)).symm⟩
+    exact ⟨k, (0, 0), zero_mem_rimBox one_pos,
+      (hκK k (0, 0) (zero_mem_rimBox two_pos)).symm⟩
   have hcover : univ ⊆ ⋃ α, U α := by
     intro b _
     rw [mem_iUnion]
-    by_cases hb : b ∈ ⋃ k, K k '' closedRimBox_GRND 2
+    by_cases hb : b ∈ ⋃ k, K k '' closedRimBox 2
     · obtain ⟨k, v, hv, rfl⟩ := mem_iUnion.1 hb
       exact ⟨.inl k, hmaps k v (hcb3 hv)⟩
     by_cases hneg : ∀ l, f l b < 0
@@ -208,7 +208,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     rcases (hpos l').lt_or_eq with h | h
     · exact h
     · obtain ⟨k, hk⟩ := hcentre b l' l hl' h hl0
-      have hin : b ∈ ⋃ k, K k '' closedRimBox_GRND 2 :=
+      have hin : b ∈ ⋃ k, K k '' closedRimBox 2 :=
         mem_iUnion.2 ⟨k, image_mono hb12 hk⟩
       exact absurd hin hb
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate (𝓡 2) isClosed_univ U hopen hcover
@@ -217,11 +217,11 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     hρ α (subset_tsupport _ (mem_support.2 hb))
   have hpt : ∀ b (h : ℝ), (∀ α, ρ α b ≠ 0 → g α b = h) → r b = h := fun b h hα =>
     ρ.finsum_smul_mem_convex (mem_univ b) (t := {h}) (fun α hα' => hα α hα') (convex_singleton h)
-  have hbox : ∀ k v, v ∈ closedRimBox_GRND 2 → r (K k v) = -(lam k * standardRimRounding v) := by
+  have hbox : ∀ k v, v ∈ closedRimBox 2 → r (K k v) = -(lam k * standardRimRounding v) := by
     intro k v hv
     refine hpt _ _ fun α hα => ?_
     have hU := hact α _ hα
-    have hin : K k v ∈ ⋃ k, K k '' closedRimBox_GRND 2 := mem_iUnion.2 ⟨k, v, hv, rfl⟩
+    have hin : K k v ∈ ⋃ k, K k '' closedRimBox 2 := mem_iUnion.2 ⟨k, v, hv, rfl⟩
     rcases α with k' | l | _ | _
     · by_cases hkk : k' = k
       · subst hkk
@@ -232,7 +232,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
     · exact absurd hin hU.2
     · exact absurd hin hU.2
   have hchart : ∀ k v, v ∈ rimBox 2 → r (κ k v) = -(lam k * standardRimRounding v) :=
-    fun k v hv => by rw [hκK k v hv]; exact hbox k v (rimBox_subset_closedRimBox_GRND 2 hv)
+    fun k v hv => by rw [hκK k v hv]; exact hbox k v (rimBox_subset_closedRimBox 2 hv)
   have hsign : ∀ α b, b ∈ U α → b ∉ ⋃ k, K k '' rimBox 1 →
       (g α b ≤ 0 ↔ ∀ l, f l b ≤ 0) ∧ (g α b < 0 ↔ ∀ l, f l b < 0) := by
     intro α b hU hb1
@@ -244,7 +244,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       have h1 := hfirst k _ hv
       have h2 := hsecond k _ hv
       rw [hb] at h1 h2
-      exact corner_sign_GRND f (hlam k) hv1 h1 h2 fun l hl1 hl2 => by
+      exact corner_sign f (hlam k) hv1 h1 h2 fun l hl1 hl2 => by
         have := hother k l _ hl1 hl2 hv
         rwa [hb] at this
     · have hU' : ∀ l', l' ≠ l → f l' b < 0 := hU.1
@@ -339,8 +339,8 @@ theorem exists_rounding_relative_normalizedCorners_GRND
       have hψ : HasFDerivAt standardRimRounding (fderiv ℝ standardRimRounding v) v :=
         ((contDiff_standardRimRounding.differentiable (by simp)) v).hasFDerivAt
       have hloc : (r ∘ K k) =ᶠ[𝓝 v] fun w => -(lam k * standardRimRounding w) := by
-        filter_upwards [(isOpen_rimBox_GRIM 2).mem_nhds hv] with w hw
-        exact hbox k w (rimBox_subset_closedRimBox_GRND 2 hw)
+        filter_upwards [(isOpen_rimBox 2).mem_nhds hv] with w hw
+        exact hbox k w (rimBox_subset_closedRimBox 2 hw)
       have hder : HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (r ∘ K k) v
           (-(lam k • fderiv ℝ standardRimRounding v)) :=
         ((hψ.const_mul (lam k)).neg.hasMFDerivAt).congr_of_eventuallyEq hloc
@@ -387,8 +387,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
               (K k).symm.contMDiffOn.continuousOn.isOpen_inter_preimage (K k).open_target
                 (isOpen_lt (continuous_snd.add continuous_const) continuous_fst)
             rcases hl12 with hlk | hlk
-            ·
-              have hx : ((K k).symm b).1 = 0 := by
+            · have hx : ((K k).symm b).1 = 0 := by
                 rw [hlk, hf1, neg_eq_zero] at hl0
                 exact (mul_eq_zero.1 hl0).resolve_left (hlam k).ne'
               have hy : 0 ≤ ((K k).symm b).2 := by
@@ -405,10 +404,9 @@ theorem exists_rounding_relative_normalizedCorners_GRND
                 linarith
               · have hwq := hmapt k q hq.1
                 change -(lam k * standardRimRounding ((K k).symm q)) = f l q
-                rw [standardRimRounding_eq_fst_GRND (le_of_lt hq.2), hlk,
+                rw [standardRimRounding_eq_fst (le_of_lt hq.2), hlk,
                   ← hfirst k _ hwq, hright k q hq.1]
-            ·
-              have hy : ((K k).symm b).2 = 0 := by
+            · have hy : ((K k).symm b).2 = 0 := by
                 rw [hlk, hf2, neg_eq_zero] at hl0
                 exact (mul_eq_zero.1 hl0).resolve_left (hlam k).ne'
               have hx : 0 ≤ ((K k).symm b).1 := by
@@ -425,7 +423,7 @@ theorem exists_rounding_relative_normalizedCorners_GRND
                 linarith
               · have hwq := hmapt k q hq.1
                 change -(lam k * standardRimRounding ((K k).symm q)) = f l q
-                rw [standardRimRounding_eq_snd_GRND (le_of_lt hq.2), hlk,
+                rw [standardRimRounding_eq_snd (le_of_lt hq.2), hlk,
                   ← hsecond k _ hwq, hright k q hq.1]
           · by_cases hll : l' = l
             · subst hll
@@ -458,4 +456,4 @@ theorem exists_rounding_relative_normalizedCorners_GRND
 
 end Main
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsEdges_FC39P0
+attribute [local instance] diskChartsEdges
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -72,7 +72,7 @@ def EdgeComponentModels.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model,
     have he : MDifferentiableAt W₀.model W₁.model e (M.circleTriv j p) :=
       e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (mfderiv_diffeo_bijective_R74 e _).comp (M.circleTriv_mfderiv j p)
+    exact (mfderiv_diffeo_bijective e _).comp (M.circleTriv_mfderiv j p)
   circleTriv_injective j := e.injective.comp (M.circleTriv_injective j)
   circleTriv_range j := by
     have h := e.image_restrictOpens74 P.source
@@ -115,4 +115,4 @@ theorem EdgeComponentModels.mapCarrierCross74_circleTriv
       (M.mapCarrierCross74 e).circleCount = M.circleCount :=
   ⟨rfl, rfl, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

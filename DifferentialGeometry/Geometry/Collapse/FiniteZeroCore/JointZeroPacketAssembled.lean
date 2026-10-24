@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacket
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace
   change edist a b = riemannianEDistOf g a b
   rw [edist_dist, hmetric]
 
-theorem lfr49_finite_model_ball_type_all_scales
+theorem finite_model_ball_type_all_scales
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [hXc : ∀ i, CompleteSpace (X i)]
@@ -126,7 +127,7 @@ theorem lfr49_finite_model_ball_type_all_scales
       obtain ⟨hdimP, hSc, hSne, hout, hε₀, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv,
           hι, hιb, hιlin, hιnorm, hιν, hιonto⟩ := properties
       obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
-        lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp hdS b
+        noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp hdS b
           hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
       obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
           -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
@@ -186,7 +187,7 @@ theorem lfr49_finite_model_ball_type_all_scales
         exact mem_univ _
   refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone, h3⟩
 
-theorem lfr49_finite_joint_zero_packet
+theorem finite_joint_zero_packet
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [hXc : ∀ i, CompleteSpace (X i)]
@@ -257,7 +258,7 @@ theorem lfr49_finite_joint_zero_packet
             Ψ.source = Metric.ball (p (k j)) (ρ' * R) ∧ Ψ.target = univ := by
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone,
       Ns, tNs, cNs, hNs, hhom, R₃, h3'⟩ :=
-    lfr49_finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL hsec
+    finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb

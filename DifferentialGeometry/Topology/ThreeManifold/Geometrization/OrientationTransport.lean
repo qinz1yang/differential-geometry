@@ -41,8 +41,8 @@ def TorusGluing.opposite {C : CompactCarrier.{u}} (G : TorusGluing C) :
   boundary_exhausted := G.boundary_exhausted
 
 set_option backward.isDefEq.respectTransparency false in
-def SmoothAssembly.opposite {C : CompactCarrier.{u}} {G : TorusGluing C}
-    (A : SmoothAssembly G) : SmoothAssembly G.opposite := by
+def Smooth.opposite {C : CompactCarrier.{u}} {G : TorusGluing C}
+    (A : Smooth G) : Smooth G.opposite := by
   let := A.charts
   let := A.smooth
   refine {

@@ -5,6 +5,7 @@ import Mathlib.Order.Filter.Prod
 import Mathlib.Topology.Order.Monotone
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 open Filter Set Topology
 open scoped RealInnerProductSpace
@@ -75,7 +76,7 @@ theorem radialComparisonAngle_sideInequalities {X : Type*} [MetricSpace X]
 theorem radialComparisonAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) :
     radialComparisonAngle γ i j s t ∈ Icc (0 : ℝ) Real.pi :=
-  comparisonAngle_mem_Icc _ _ _
+  Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
 
 theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
     {ι : Type*} {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -124,10 +125,10 @@ theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
   constructor
   · rintro ⟨s, hs, t, ht, rfl⟩
     refine ⟨t, ht, s, hs, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
   · rintro ⟨t, ht, s, hs, rfl⟩
     refine ⟨s, hs, t, ht, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
 
 private theorem euclideanPlane_cosineLaw (O X Y : EuclideanPlane) :
     dist X Y ^ 2 = dist O X ^ 2 + dist O Y ^ 2 -

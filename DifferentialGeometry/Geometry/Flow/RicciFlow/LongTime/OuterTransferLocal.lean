@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem bufferedMap_localDiffeo_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem isLocalDiffeomorph_and_injective {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : B.domain i t => B.map i t ht x) ∧
@@ -23,7 +24,7 @@ theorem bufferedMap_localDiffeo_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun q => injective_mfderiv_of_isImmersionAt _ _ _ q
       (hemb.isImmersion.isImmersionAt q)) rfl
 
-theorem ambient_ball_subset_image_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem riemannianBallOf_subset_image_closedBall_of_inner_le {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation t).Carrier)
@@ -35,7 +36,7 @@ theorem ambient_ball_subset_image_S35 {P : OrientedThreeStage.{u}} {g : P.Metric
           (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) x v)) :
     riemannianBallOf gb (B.map i t ht y) (R / L) ⊆
       B.map i t ht '' riemannianClosedBallOf (B.model i).metric y R := by
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_S35 B i t ht
+  obtain ⟨hf, hinj⟩ := isLocalDiffeomorph_and_injective B i t ht
   have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens gb (B.model i).metric (B.domain i t)
     (fun x : B.domain i t => B.map i t ht x) hf hinj ⟨y, hy⟩ hR hL
     ((B.model i).complete.closedEBall_isCompact y R) hsource (fun x hx v => by

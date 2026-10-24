@@ -8,7 +8,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -19,7 +19,7 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-theorem exists_partialDiffeomorph_of_injOn_immersion_GRIM [Nonempty M] (f : M → N) {Ω : Set M}
+theorem exists_partialDiffeomorph_of_injOn_immersion [Nonempty M] (f : M → N) {Ω : Set M}
     (hΩ : IsOpen Ω) (hf : ContMDiffOn I J ∞ f Ω) (hinj : InjOn f Ω)
     (himm : ∀ x ∈ Ω, Injective (mfderiv I J f x))
     (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
@@ -78,4 +78,4 @@ theorem exists_partialDiffeomorph_of_injOn_immersion_GRIM [Nonempty M] (f : M �
                 exact hg z z.2
               exact (contMDiffAt_subtype_iff.mp hsub).contMDiffWithinAt }, rfl, hVeq, fun _ => rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

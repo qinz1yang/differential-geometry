@@ -10,11 +10,11 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-theorem exists_stageTrivialization_of_chart_OBDd {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
+theorem exists_stageTrivialization_of_chart {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
     (σ' : ℝ² → Q.Base) (φ : ℝ² × Circle → W.Carrier) (hσinj : Injective σ')
     (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) W.model ∞ φ)
     (hmem : ∀ x z, φ (x, z) ∈ Q.parent)
@@ -102,7 +102,7 @@ theorem exists_stageTrivialization_of_chart_OBDd {W : CompactCarrier.{u}} (Q : S
   rw [h2]
   exact (hΨ' (E.symm x).1).symm
 
-theorem exists_circleCutTriv_of_charts_OBDd {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
+theorem exists_circleCutTriv_of_charts {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
     (htriv : ∀ b : Q.Base, ∃ N : TopologicalSpace.Opens Q.Base, b ∈ N ∧
       ∃ T : (TopologicalSpace.Opens.comap Q.proj N)
         ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (N × Circle), ∀ x, ((T x).1).val = Q.proj x.val)
@@ -125,7 +125,7 @@ theorem exists_circleCutTriv_of_charts_OBDd {W : CompactCarrier.{u}} (Q : StageP
       projection_trivialization := hT
       cbase := ∅
       cbase_compact := isCompact_empty }
-  exact ⟨R.stageNeighborhood_JN74 V, R.mem_stageNeighborhood_JN74 V,
-    R.stageTrivialization_JN74 V, R.stageProjection_trivialization_JN74 V⟩
+  exact ⟨R.stageNeighborhood V, R.mem_stageNeighborhood V,
+    R.stageTrivialization V, R.stageProjection_trivialization V⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

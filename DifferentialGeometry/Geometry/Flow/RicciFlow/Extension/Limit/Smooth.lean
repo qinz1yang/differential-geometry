@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -48,7 +48,6 @@ structure SmoothMetricLimit
       Tendsto (fun s : ℝ =>
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j) (𝓝[<] omega)
         (𝓝 (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) limitMetric x₀ x i j))
-
   ricci_match :
     ∀ (x : M) (v w : TangentSpace I x),
       Tendsto
@@ -306,7 +305,6 @@ structure SmoothMetricGluing
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
             (gluedFamily (I := I) g_fam r omega p.1) x₀ p.2 i j)
         (Set.Ioo α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
-
   gram_cont :
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
@@ -314,7 +312,6 @@ structure SmoothMetricGluing
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
             (gluedFamily (I := I) g_fam r omega p.1) x₀ p.2 i j)
         (Set.Ico α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
-
   metric_match :
     ∀ x : M, ∀ v w : TangentSpace I x,
       Tendsto (fun s : ℝ => (g_fam s).inner x v w) (𝓝[<] omega)

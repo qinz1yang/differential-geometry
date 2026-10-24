@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,9 +20,9 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-theorem tracedKappa_of_window_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedKappa_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ}
-    (hW : LocalKappaWindowAt_P6B F (fun _ => 0) A κ) (ind : ℕ → ℕ)
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)

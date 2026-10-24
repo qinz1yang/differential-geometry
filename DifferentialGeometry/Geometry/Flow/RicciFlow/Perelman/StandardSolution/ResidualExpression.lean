@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalCurvatureEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
+import DifferentialGeometry.Geometry.Neck.ResidualExpression
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 
 set_option autoImplicit false
 noncomputable section
@@ -9,15 +11,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
-
-def CurvatureExpression.sumFin {s : ℕ} : (n : ℕ) →
-    (Fin n → CurvatureExpression s) → CurvatureExpression s
-  | 0, _ => .zero s
-  | n + 1, A => .add (A 0) (CurvatureExpression.sumFin n (fun q => A q.succ))
-
-def CurvatureExpression.binaryContraction (k a b : ℕ)
-    (e : Fin ((4 + a) + (4 + b)) ≃ Fin ((4 + k) + 4)) : CurvatureExpression (4 + k) :=
-  .trace (.trace (.perm e (.product (.curvature a) (.curvature b))))
 
 def CurvatureExpression.gamma (k : ℕ) : CurvatureExpression (4 + (k + 1)) :=
   .add (.add

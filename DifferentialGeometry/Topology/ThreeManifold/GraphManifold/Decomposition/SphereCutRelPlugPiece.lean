@@ -58,7 +58,7 @@ theorem mem_plugCap_of_placedMap_mem_cap {x : Y.cut.Q.Carrier} {j : Fin X.B.sphe
     rw [hball t]
     exact Or.inl hx
   obtain ⟨w, hw, hwe⟩ := hmem
-  have hw2 : w ∈ closedBall (0 : E3) 2 := ball_subset_closedBall (ball_subset_ball (by norm_num) hw)
+  have hw2 : w ∈ closedBall (0 : E3) 2 := ball_subset_closedBall (_root_.Metric.ball_subset_ball (by norm_num) hw)
   rw [← Y.placedMap_capChart hmatch t hw2] at hwe
   have hxe := Y.injective_placedMap h3 hφd hwe
   refine mem_iUnion.mpr ⟨Fin.cast Y.cut.h2.symm t, ?_⟩

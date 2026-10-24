@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScaledPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowProductNeck
 import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 

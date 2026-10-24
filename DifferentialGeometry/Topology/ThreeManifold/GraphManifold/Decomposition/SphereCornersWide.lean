@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -157,7 +157,7 @@ def circPlaneChartW (σ σ' : Bool) :
     change (circCornerInv false σ (16 * circSlack false σ u.1),
       circCornerInv true σ' (16 * circSlack true σ' u.2)) = u
     rw [circCornerInv_circSlack false σ hu.1, circCornerInv_circSlack true σ' hu.2.1]
-  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM (5 / 2)
+  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox (5 / 2)
   open_target := isOpen_circPlaneTargetW σ σ'
   contMDiffOn_toFun := contMDiffOn_iff_contDiffOn.2 (contDiffOn_circPlaneMapW σ σ')
   contMDiffOn_invFun := contMDiffOn_iff_contDiffOn.2
@@ -248,17 +248,17 @@ theorem sphereCircleChart_eq_handleW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈
       cycleHandleChart b (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) := by
   have hr := (circHandleS_memW σ' hu.2.1 hu.2.2.2).2.1
   have hψ : 0 < u.1 := hu.1
-  rw [show u = (u.1, u.2) from rfl, sphereCircleChart_equiv_symm, cycleHandleChart_eq_FC39P0]
+  rw [show u = (u.1, u.2) from rfl, sphereCircleChart_equiv_symm, cycleHandleChart_eq]
   dsimp only
   cases b
   · simp only [handleRadiusParam, Bool.cond_false, Bool.false_eq_true, ↓reduceIte, hr]
     rfl
   · simp only [handleRadiusParam, Bool.cond_true, ↓reduceIte, sub_sub_cancel, hr]
     have hs := sphereCircleChart_neg (div_pos (by norm_num : (0 : ℝ) < 4) hψ) u.2
-      (circleAntipode_CIRCA θ)
-    rw [circleAntipode_antipode_CIRCA] at hs
+      (circleAntipode θ)
+    rw [circleAntipode_antipode] at hs
     rw [show 4 / (4 / u.1) = u.1 by field_simp] at hs
-    rw [show circHandleW true u.1 θ = (4 / u.1) • planeOfCircle (circleAntipode_CIRCA θ) from rfl,
+    rw [show circHandleW true u.1 θ = (4 / u.1) • planeOfCircle (circleAntipode θ) from rfl,
       hs, sphereCircleChart_equiv_symm]
 
 section TubeW
@@ -391,7 +391,7 @@ theorem circTube_descendedW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
     (circCoordL_pos true _) hx'.2.2.2).2.1
   change _ = circDescendedReal e (edgeLineEquiv.symm (edgeProjE x.val))
   rw [circTube_projEW hx', ContinuousLinearEquiv.symm_apply_apply, circDescendedReal,
-    add_sub_cancel_right, handleRadiusParam_involutive_CIRCC, hr]
+    add_sub_cancel_right, handleRadiusParam_involutive, hr]
 
 theorem circTube_edge_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
     x.val ∈ sphereEdgeBundle.wholeComponent e.component ↔
@@ -432,7 +432,7 @@ theorem circTube_region_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
 
 end TubePointW
 
-variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 theorem circTube_residual_descendedW {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
@@ -481,4 +481,4 @@ theorem sphereLabelledTubesW_base (e : sphereEdgeBundle.EdgeEnd) :
     (sphereLabelledTubesW J).base e = circTubeBaseW e :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

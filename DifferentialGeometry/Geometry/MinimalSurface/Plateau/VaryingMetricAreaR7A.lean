@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem area_le_common_competitor_R7A [FiniteDimensional ℝ E] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem area_le_common_competitor [FiniteDimensional ℝ E] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk G Γ q) {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -20,7 +20,7 @@ theorem area_le_common_competitor_R7A [FiniteDimensional ℝ E] {G : SmoothRiema
     riemannianDiskArea (Gn n) (u n) ≤ riemannianDiskArea (Gn n) q :=
   (hu n).minimizesLipschitz q hq.trace (hQ.lipschitz (Gn n))
 
-theorem tangentTwoJacobian_rel_R7A {g h : SmoothRiemannianMetric 𝓘(ℝ, E) M} {x : M} {ε : ℝ}
+theorem tangentTwoJacobian_rel {g h : SmoothRiemannianMetric 𝓘(ℝ, E) M} {x : M} {ε : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε < 1)
     (hx : ∀ v : TangentSpace 𝓘(ℝ, E) x, |h.inner x v v - g.inner x v v| ≤ ε * g.inner x v v)
     (a b : TangentSpace 𝓘(ℝ, E) x) :
@@ -42,7 +42,7 @@ theorem tangentTwoJacobian_rel_R7A {g h : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     have := (abs_le.mp (hx v)).2
     linarith
 
-theorem tendsto_of_rel_le_R7A {a : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
+theorem tendsto_of_rel_le {a : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ᶠ n in atTop, (1 - ε) * A ≤ a n ∧ a n ≤ (1 + ε) * A) :
     Tendsto a atTop (𝓝 A) := by
   refine tendsto_order.2 ⟨fun c hc => ?_, fun c hc => ?_⟩
@@ -65,7 +65,7 @@ theorem tendsto_of_rel_le_R7A {a : ℕ → ℝ} {A : ℝ} (hA : 0 ≤ A)
     filter_upwards [h ε hε0 hε1] with n hn
     nlinarith [hn.2]
 
-theorem area_tendsto_of_metric_tendsto_R7A [FiniteDimensional ℝ E]
+theorem area_tendsto_of_metric_tendsto [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -75,14 +75,14 @@ theorem area_tendsto_of_metric_tendsto_R7A [FiniteDimensional ℝ E]
     Tendsto (fun n => riemannianDiskArea (Gn n) q) atTop (𝓝 (riemannianDiskArea G q)) := by
   have hcont : Continuous (diskExtension q) := q.continuous.comp diskRetraction_lipschitz.continuous
   have hrange : ∀ z, diskExtension q z ∈ B := fun z => hqB ⟨_, rfl⟩
-  apply tendsto_of_rel_le_R7A (riemannianDiskArea_nonneg G q)
+  apply tendsto_of_rel_le (riemannianDiskArea_nonneg G q)
   intro ε hε0 hε1
   filter_upwards [hrel ε hε0] with n hn
   have hpt : ∀ z, (1 - ε) * riemannianAreaDensity G (diskExtension q) z ≤
       riemannianAreaDensity (Gn n) (diskExtension q) z ∧
       riemannianAreaDensity (Gn n) (diskExtension q) z ≤
         (1 + ε) * riemannianAreaDensity G (diskExtension q) z := fun z =>
-    tangentTwoJacobian_rel_R7A hε0.le hε1 (hn _ (hrange z)) _ _
+    tangentTwoJacobian_rel hε0.le hε1 (hn _ (hrange z)) _ _
   have hup : Integrable (fun z => (1 + ε) * riemannianAreaDensity G (diskExtension q) z)
       (volume.restrict (Metric.closedBall (0 : ℂ) 1)) := hqint.const_mul _
   have hint : Integrable (riemannianAreaDensity (Gn n) (diskExtension q))
@@ -104,16 +104,16 @@ theorem area_tendsto_of_metric_tendsto_R7A [FiniteDimensional ℝ E]
       (Eventually.of_forall fun z => (hpt z).2)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem coe_extChartAt_eq_R7A (p : M) : (extChartAt 𝓘(ℝ, E) p : M → E) = chartAt E p := by
+theorem coe_extChartAt_eq (p : M) : (extChartAt 𝓘(ℝ, E) p : M → E) = chartAt E p := by
   ext x
   simp [extChartAt]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem extChartAt_source_eq_R7A (p : M) :
+theorem extChartAt_source_eq (p : M) :
     (extChartAt 𝓘(ℝ, E) p).source = (chartAt E p).source := by
   simp
 
-theorem tendsto_areaDensity_of_chart_R7A
+theorem tendsto_areaDensity_of_chart
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℕ → ℂ → M} {U₀ : ℂ → M} {z : ℂ} {p : M}
     (hU : ∀ n, ContinuousAt (U n) z) (hU₀ : ContinuousAt U₀ z)
@@ -125,8 +125,8 @@ theorem tendsto_areaDensity_of_chart_R7A
       (𝓝 (fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (U₀ w)) z))) :
     Tendsto (fun n => riemannianAreaDensity G (U n) z) atTop
       (𝓝 (riemannianAreaDensity G U₀ z)) := by
-  rw [extChartAt_source_eq_R7A] at hp hmaps
-  rw [coe_extChartAt_eq_R7A] at h0 h1
+  rw [extChartAt_source_eq] at hp hmaps
+  rw [coe_extChartAt_eq] at h0 h1
   have hc : ContinuousAt (fun q : E × (ℂ →L[ℝ] E) => chartAreaDensity G p q.1 q.2)
       ((chartAt E p (U₀ z)), fderiv ℝ (fun w => chartAt E p (U₀ w)) z) := by
     apply (continuousOn_chartAreaDensity G p).continuousAt
@@ -138,7 +138,7 @@ theorem tendsto_areaDensity_of_chart_R7A
   filter_upwards [hmaps] with n hn
   exact (riemannianAreaDensity_eq_chart G p (hU n) hn).symm
 
-theorem tendsto_of_rel_R7A {a b : ℕ → ℝ} {A : ℝ} (ha : Tendsto a atTop (𝓝 A))
+theorem tendsto_of_rel {a b : ℕ → ℝ} {A : ℝ} (ha : Tendsto a atTop (𝓝 A))
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ᶠ n in atTop, |b n - a n| ≤ ε * a n) :
     Tendsto b atTop (𝓝 A) := by
   rw [Metric.tendsto_nhds]
@@ -166,7 +166,7 @@ theorem tendsto_of_rel_R7A {a b : ℕ → ℝ} {A : ℝ} (ha : Tendsto a atTop (
     _ ≤ |b n - a n| + |a n - A| := abs_add_le _ _
     _ < δ := by linarith
 
-theorem area_lsc_lintegral_R7A [FiniteDimensional ℝ E]
+theorem area_lsc_lintegral [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -194,19 +194,19 @@ theorem area_lsc_lintegral_R7A [FiniteDimensional ℝ E]
     have hwc : Continuous (diskExtension w) := w.continuous.comp diskRetraction_lipschitz.continuous
     obtain ⟨hmaps, hk⟩ := hCk (diskExtension w z) {z} isCompact_singleton
       (singleton_subset_iff.mpr ⟨hz, mem_extChartAt_source (I := 𝓘(ℝ, E)) _⟩)
-    have h0 := (tendstoUniformlyOn_of_iteratedFDeriv_zero_R8 (hk 0)).tendsto_at (mem_singleton z)
-    have h1 := (tendstoUniformlyOn_fderiv_of_iteratedFDeriv_one_R8 (hk 1)).tendsto_at
+    have h0 := (tendstoUniformlyOn_of_iteratedFDeriv_zero (hk 0)).tendsto_at (mem_singleton z)
+    have h1 := (tendstoUniformlyOn_fderiv_of_iteratedFDeriv_one (hk 1)).tendsto_at
       (mem_singleton z)
-    have hG := tendsto_areaDensity_of_chart_R7A G (fun n => (hcont n).continuousAt)
+    have hG := tendsto_areaDensity_of_chart G (fun n => (hcont n).continuousAt)
       hwc.continuousAt (mem_extChartAt_source (I := 𝓘(ℝ, E)) _)
       (hmaps.mono fun n hn => hn (mem_singleton z)) h0 h1
-    refine tendsto_of_rel_R7A hG fun ε hε0 hε1 => ?_
+    refine tendsto_of_rel hG fun ε hε0 hε1 => ?_
     filter_upwards [hrel ε hε0] with n hn
     have hh : (1 - ε) * riemannianAreaDensity G (diskExtension (u n)) z ≤
         riemannianAreaDensity (Gn n) (diskExtension (u n)) z ∧
         riemannianAreaDensity (Gn n) (diskExtension (u n)) z ≤
           (1 + ε) * riemannianAreaDensity G (diskExtension (u n)) z :=
-      tangentTwoJacobian_rel_R7A hε0.le hε1 (hn _ (huB n ⟨_, rfl⟩)) _ _
+      tangentTwoJacobian_rel hε0.le hε1 (hn _ (huB n ⟨_, rfl⟩)) _ _
     rw [abs_le]
     constructor <;> linarith [hh.1, hh.2]
   calc ∫⁻ z in Metric.closedBall (0 : ℂ) 1,
@@ -218,7 +218,7 @@ theorem area_lsc_lintegral_R7A [FiniteDimensional ℝ E]
         exact ((ENNReal.tendsto_ofReal (hpt z hz)).liminf_eq).ge
     _ ≤ _ := lintegral_liminf_le hF
 
-theorem area_lsc_R7A [FiniteDimensional ℝ E]
+theorem area_lsc [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -235,13 +235,13 @@ theorem area_lsc_R7A [FiniteDimensional ℝ E]
     ∫⁻ z in Metric.closedBall (0 : ℂ) 1,
         ENNReal.ofReal (riemannianAreaDensity G (diskExtension w) z) ≤
       liminf (fun n => ENNReal.ofReal (riemannianDiskArea (Gn n) (u n))) atTop := by
-  refine (area_lsc_lintegral_R7A hrel huB hCk).trans_eq ?_
+  refine (area_lsc_lintegral hrel huB hCk).trans_eq ?_
   congr 1
   funext n
   exact (ofReal_integral_eq_lintegral_ofReal (hint n)
     (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)).symm
 
-theorem area_lsc_of_bound_R7A [FiniteDimensional ℝ E]
+theorem area_lsc_of_bound [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -258,7 +258,7 @@ theorem area_lsc_of_bound_R7A [FiniteDimensional ℝ E]
     {c : ℝ} (hc : ∀ᶠ n in atTop, riemannianDiskArea (Gn n) (u n) ≤ c) :
     IntegrableOn (riemannianAreaDensity G (diskExtension w)) (Metric.closedBall (0 : ℂ) 1) ∧
       riemannianDiskArea G w ≤ c := by
-  have hlsc := area_lsc_R7A hrel huB hCk hint
+  have hlsc := area_lsc hrel huB hCk hint
   have hfreq : ∃ᶠ n in atTop, ENNReal.ofReal (riemannianDiskArea (Gn n) (u n)) ≤
       ENNReal.ofReal c := hc.frequently.mono fun n hn => ENNReal.ofReal_le_ofReal hn
   have hle : ∫⁻ z in Metric.closedBall (0 : ℂ) 1,
@@ -279,7 +279,7 @@ theorem area_lsc_of_bound_R7A [FiniteDimensional ℝ E]
     (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)] at hle
   exact (ENNReal.ofReal_le_ofReal_iff hc0).mp hle
 
-theorem diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A
+theorem diskMapEnergyDensity_eq_areaDensity_of_conformal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
     (h : DiskMapConformalAt g U z) :
     diskMapEnergyDensity g U z = riemannianAreaDensity g U z := by
@@ -290,7 +290,7 @@ theorem diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A
   rw [← h.2]
   ring
 
-theorem energy_lsc_R7A [FiniteDimensional ℝ E]
+theorem energy_lsc [FiniteDimensional ℝ E]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -314,7 +314,7 @@ theorem energy_lsc_R7A [FiniteDimensional ℝ E]
         ENNReal.ofReal (riemannianAreaDensity G (diskExtension w) z) := by
     apply lintegral_congr_ae
     filter_upwards [ae_disk_interior] with z hz
-    rw [diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A G (hconfw z hz)]
+    rw [diskMapEnergyDensity_eq_areaDensity_of_conformal G (hconfw z hz)]
   have hn : ∀ n, ∫⁻ z in Metric.closedBall (0 : ℂ) 1,
       ENNReal.ofReal (diskMapEnergyDensity (Gn n) (diskExtension (u n)) z) =
       ∫⁻ z in Metric.closedBall (0 : ℂ) 1,
@@ -322,10 +322,10 @@ theorem energy_lsc_R7A [FiniteDimensional ℝ E]
     intro n
     apply lintegral_congr_ae
     filter_upwards [ae_disk_interior] with z hz
-    rw [diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A (Gn n) (hconfn n z hz)]
+    rw [diskMapEnergyDensity_eq_areaDensity_of_conformal (Gn n) (hconfn n z hz)]
   rw [hw]
   simp only [hn]
-  exact area_lsc_lintegral_R7A hrel huB hCk
+  exact area_lsc_lintegral hrel huB hCk
 
 end DifferentialGeometry.Geometry
 

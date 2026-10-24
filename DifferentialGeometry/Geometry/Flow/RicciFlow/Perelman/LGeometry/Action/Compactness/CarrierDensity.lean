@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.GeometricDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierStrongConvergence
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

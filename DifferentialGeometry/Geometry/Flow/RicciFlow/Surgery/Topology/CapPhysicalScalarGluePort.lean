@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapSeamScalarGluePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowLocalInversePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +36,7 @@ private theorem scalar_inverse_constant_cancel
         Real.sqrt S.neck.scale) * Real.sqrt S.neck.scale) := mul_left_comm _ _ _
     _ = _ := by rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr S.neck.scale_pos).ne']
 
-theorem exists_uniform_actual_local_physical_scalar_glue_on_closed_core :
+theorem exists_uniform_local_physical_scalar_glue_on_closed_core :
     ∃ C : ℝ≥0, 1 ≤ C ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
         {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -72,7 +73,7 @@ theorem exists_uniform_actual_local_physical_scalar_glue_on_closed_core :
     exact le_max_left _ _
   intro P Q a s E fixed D η m b S hOld hcoord hcanonical hη hD p R
   obtain ⟨f, φ, hf, hinside, hretained, hlocal⟩ :=
-    S.exists_actual_local_scalar_glue hOld hcoord p R
+    S.exists_local_scalar_glue_on_cap hOld hcoord p R
   let K : ℝ≥0 := S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant
   refine ⟨f, φ, hf, hinside, hretained, ?_⟩
   intro x₀ hx₀
@@ -128,7 +129,7 @@ theorem exists_uniform_actual_local_physical_scalar_glue_on_closed_core :
     obtain ⟨x, _, hxy, hball⟩ := hrepr y hy
     exact ⟨x, Metric.mem_ball.mpr ((Metric.mem_ball.mp hball).trans_le hrwidth), hxy⟩
 
-theorem exists_uniform_actual_local_physical_scalar_glue :
+theorem exists_uniform_local_physical_scalar_glue :
     ∃ C : ℝ≥0, 1 ≤ C ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
         {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -158,7 +159,7 @@ theorem exists_uniform_actual_local_physical_scalar_glue :
               (∀ x : standardCapWindow D, S.window x ∈ U → Ψ (S.window x) = φ x.val) ∧
               (U : Set Q.Carrier) ⊆
                 S.window '' {x : standardCapWindow D | x.val ∈ Metric.ball x₀.val capSeamWidth} := by
-  obtain ⟨C, hC, hmake⟩ := exists_uniform_actual_local_physical_scalar_glue_on_closed_core.{u}
+  obtain ⟨C, hC, hmake⟩ := exists_uniform_local_physical_scalar_glue_on_closed_core.{u}
   refine ⟨C, hC, ?_⟩
   intro P Q a s E fixed D η m b S hOld hcoord hcanonical hη hD p R
   obtain ⟨f, φ, hf, hinside, hretained, hlocal⟩ :=

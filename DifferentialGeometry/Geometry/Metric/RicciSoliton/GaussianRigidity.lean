@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Exponential.RadialFlat
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 
@@ -470,7 +471,7 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
   obtain ⟨p, hpmin⟩ :=
     normalizedGradientRicciSoliton_exists_potential_minimizer (I := I) h
   have hpcrit : gradFun (I := I) g f p = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g
+    gradientFun_eq_zero_of_isLocalMin (I := I) g
       (hpmin.isLocalMin (isOpen_univ.mem_nhds (Set.mem_univ p)))
       ((f.contMDiff p).mdifferentiableAt (by simp))
   let expf : E → M := fun u =>

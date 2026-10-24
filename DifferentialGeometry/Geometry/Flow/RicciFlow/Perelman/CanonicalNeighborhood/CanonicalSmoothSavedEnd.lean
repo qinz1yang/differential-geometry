@@ -1,6 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalProperEnd
-import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 open Set Manifold
@@ -12,7 +13,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-open private exists_smooth_saved_end_charts from DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
+open private exists_smooth_saved_end_charts from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
 
 theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesses_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

@@ -60,7 +60,7 @@ theorem kleinTheta_coords_eq {x : S3}
         (kleinT (modelAnnulusPoint (lensPair x)))) =
     (modelFibrePoint (lensPair x), modelAnnulusPoint (lensPair x))
   rw [coe_toCircle_circleArg hz, coe_toCircle_circleArg hu, kleinU_kleinT hu,
-    norm_modelFibrePoint hx, Complex.ofReal_one, div_one]
+    DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein.norm_modelFibrePoint hx, Complex.ofReal_one, div_one]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in

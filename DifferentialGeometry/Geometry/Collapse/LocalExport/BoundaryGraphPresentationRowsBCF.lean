@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,24 +31,24 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem boundary_graphPresentation_of_rows_BCF04 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
+theorem boundary_graphPresentation_of_rows (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    {Et : BoundaryTori W S.packet.cusp.count} (Rw : FC39P0.FC39RowsV2 W Et)
+    {Et : BoundaryTori W S.packet.cusp.count} (Rw : Decomposition.Rows W Et)
     (hEt : ∀ i, range (Et.torusMap i) = S.packet.cusp.component i) :
     ∃ Et : BoundaryTori W S.packet.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.packet.cusp.component i :=
-  ⟨Et, FC39P0.exists_strongCertificate_of_rows_GFIN Rw, hEt⟩
+  ⟨Et, Decomposition.exists_strongCertificate_of_rows Rw, hEt⟩
 
-theorem exists_rawGraphPresentation_of_rows_BCF04 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
+theorem exists_rawGraphPresentation_of_rows (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    {Et : BoundaryTori W S.packet.cusp.count} (Rw : FC39P0.FC39RowsV2 W Et)
+    {Et : BoundaryTori W S.packet.cusp.count} (Rw : Decomposition.Rows W Et)
     (hEt : ∀ i, range (Et.torusMap i) = S.packet.cusp.component i) :
     ∃ G : RawGraphPresentation W, ∃ σ : Fin S.packet.cusp.count ≃ Fin G.externalCount,
       ∀ i, range (G.external.torusMap (σ i)) = S.packet.cusp.component i := by
-  obtain ⟨_, ⟨⟨D, hD⟩⟩, -⟩ := boundary_graphPresentation_of_rows_BCF04 S Rw hEt
+  obtain ⟨_, ⟨⟨D, hD⟩⟩, -⟩ := boundary_graphPresentation_of_rows S Rw hEt
   exact exists_boundary_presentation_of_rimProduct_of_consumer
-    (@fun W' _ _ _ D' h' => FC39P0.StrongCertificate.raw_or_aux_nonneg W' ⟨D', h'⟩) W
+    (@fun W' _ _ _ D' h' => Decomposition.StrongCertificate.raw_or_aux_nonneg W' ⟨D', h'⟩) W
     S.packet.cusp D hD
 
 end DifferentialGeometry.Geometry.Collapse

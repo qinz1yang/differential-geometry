@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.Al
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -71,17 +72,6 @@ private theorem mcdNorm_eq_at
     intro i j
     simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' i j
   exact metricCovDerivNorm_eq_iterCov (I := I) h gRef N basis hinv
-
-noncomputable def ricCovTower
-    (g gRef : SmoothRiemannianMetric I M) (s : Nat) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (2 + s) :=
-  iterCov (I := I) gRef 2
-    (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-      (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
-        (I := I) (M := M) g)) s
 
 def MovingShiBoundOn
     (U : Set M) (β ψ : Real)

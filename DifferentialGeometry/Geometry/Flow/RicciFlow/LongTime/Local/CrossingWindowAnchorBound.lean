@@ -54,7 +54,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem exists_backwardPointTrace_of_survivor_maps_P6L (H : ObservedHistory.{u})
+theorem exists_backwardPointTrace_of_survivor_maps (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
     (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
@@ -252,7 +252,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
               (Hs n).activeStage_mono hvt⟩ z'),
           Wt.capTubeHasNeckChart eps := by
     intro v hvlt hreg hav hvt z' hq'
-    obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+    obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
       hcross hlast v hav hvt z'
     have hz'B : (z' : ((Hs n).stageAt (ts n)).Carrier) ∈
         riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
@@ -341,7 +341,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz
   intro v hvlt hreg hav hvt z' hq'
-  obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z'
   have hz'B : (z' : ((Hs n).stageAt (ts n)).Carrier) ∈
       riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
@@ -438,12 +438,12 @@ theorem survivor_blocks_scalar_le_at_distance_P6L
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos
       (fun x' u => by rw [localPullMetric_inner, one_mul]) z x
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h2
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h2
     exact h2.trans_lt (h1.trans_le (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
-  obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z
-  obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt x
   have hzB : (z : ((Hs n).stageAt (ts n)).Carrier) ∈
       riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)

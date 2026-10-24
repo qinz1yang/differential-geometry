@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_window_CXRE :
+theorem false_of_selection_eventSlab_window :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -60,7 +62,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -108,7 +110,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
       (P : OrientedThreeStage.{u}) → (g : P.Metric) →
       (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) → (m : ℕ → ℕ) →
       (hK : K = fun n => F.tower.history (m n)) →
-      (hW : DifferentialGeometry.RicciFlow.LongTime.LocalKappaWindowAt_P6B F (fun _ => 0) Aκ κ) →
+      (hW : DifferentialGeometry.RicciFlow.LongTime.LocalKappaWindowAt F (fun _ => 0) Aκ κ) →
       (hTn : Tendsto (fun n => (Tn n : ℝ)) atTop atTop) →
       (htime : ∀ n, 2 * r n ^ 2 < (Tn n : ℝ)) →
       (hsmallSeed : ∀ n,
@@ -148,7 +150,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_Cg_P6S3.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_Cg.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -163,7 +165,7 @@ theorem false_of_selection_eventSlab_window_CXRE :
   subst hKh
   subst hK
   obtain ⟨T, -, hregion⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.regionalKappa_of_window_center_half_C11Q4 hκ.le hW
+    DifferentialGeometry.RicciFlow.LongTime.regionalKappa_of_window_center_half hκ.le hW
   filter_upwards [hTn.eventually_ge_atTop T] with n hn
   intro j' c U a v ρU ha hv hUc hdistV τ haτ hτv hs1 hs2 z hz zz hzz b hb hbr hball
   exact hregion (m n) (Tn n) (pT n) (r n) hn (htime n) (hsmallSeed n) (hvol n) (aSeed n)

@@ -8,7 +8,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_seed_window_constants_CXSP
+theorem exists_seed_window_constants
     {H M Δ γ : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k lam delta : ℝ, 0 < k ∧ 0 < lam ∧ 0 < delta ∧

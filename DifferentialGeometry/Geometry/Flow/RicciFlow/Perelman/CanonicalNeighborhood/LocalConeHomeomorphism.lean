@@ -1,6 +1,7 @@
 import Mathlib.Topology.Algebra.GroupWithZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceConeEmbedding
 import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

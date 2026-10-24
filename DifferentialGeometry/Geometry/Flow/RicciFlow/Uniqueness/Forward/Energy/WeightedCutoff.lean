@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Topology
+open scoped _root_.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
 
@@ -109,14 +109,14 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
   have hdc : Continuous d := dens_continuous (I := I) g₁ g₂ t
   have hqc : Continuous q := normSq0S_cont (I := I) (g₁ t) (duSec (I := I) χ χ.contMDiff)
   have hEi : Integrable (fun x => (η x * χ x) ^ 2 * d x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
+    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
       ((η.contMDiff.continuous.mul χ.contMDiff.continuous).pow 2 |>.mul hdc)
     apply HasCompactSupport.mono hχ
     intro x hx hzero
     apply hx
     simp [hzero]
   have hqi : Integrable (fun x => η x ^ 2 * q x * d x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
+    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
       (((η.contMDiff.continuous.pow 2).mul hqc).mul hdc)
     apply hχ.mono' ?_
     intro x hx

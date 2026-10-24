@@ -33,7 +33,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Manifold MeasureTheory Metric Filter
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -494,7 +494,7 @@ theorem exists_ball_injectivity_radius_decay
       (Metric.ball (0 : E) s) := by
     intro z
     exact hlocalOf (X.obj k).basepoint hbple
-      ⟨z.1, Metric.ball_subset_ball hs_le_rCtrl z.2⟩
+      ⟨z.1, _root_.Metric.ball_subset_ball hs_le_rCtrl z.2⟩
   have hinjS : Set.InjOn
       (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm (X.obj k).basepoint)
       (Metric.ball (0 : E) s) :=
@@ -507,7 +507,7 @@ theorem exists_ball_injectivity_radius_decay
             (X.obj k).basepoint z v v ≤ 2 * ‖v‖ ^ 2 := by
     intro z hz v
     exact hmetricOf (X.obj k).basepoint hbple z
-      (Metric.ball_subset_ball hs_le_rCtrl hz) v
+      (_root_.Metric.ball_subset_ball hs_le_rCtrl hz) v
   obtain ⟨baseChart⟩ := exists_intrinsic_ball_chart (I := I) (X.obj k).metric hEnorm
     (X.obj k).basepoint hlocalS hinjS
   let V0 : ENNReal :=
@@ -764,14 +764,14 @@ theorem exists_ball_injectivity_radius_decay
       (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
       (Metric.ball (0 : E) (5 * s)) := by
     intro z
-    exact hlocalOf x hx ⟨z.1, Metric.ball_subset_ball h5s_le_rCtrl z.2⟩
+    exact hlocalOf x hx ⟨z.1, _root_.Metric.ball_subset_ball h5s_le_rCtrl z.2⟩
   have hRmFive : ∀ z : E, ‖z‖ < 3 * (5 * s) / 4 →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj k).metric
         (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z) 4
         (metricRm04At (I := I) (M := (X.obj k).M) (X.obj k).metric
           (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z))) ≤ K' := by
     intro z hz
-    exact intrinsicFrame_rm04_bound_of_ball (I := I) (X.obj k).metric hEnorm x
+    exact intrinsicFrame_curvatureNorm_le_of_ball (I := I) (X.obj k).metric hEnorm x
       (ρ := 3) (K := K') (hRmBallOf x hx) (by linarith only [hz, h3m5s])
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤

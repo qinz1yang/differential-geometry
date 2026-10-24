@@ -89,7 +89,7 @@ theorem diskTrace_eq_of_intrinsic_energy_bounded_ae_limit
   have hidentity := Analysis.disk_boundary_eq_of_lipschitz_sequence_energy_bound
     f qP ηbar L hf haef hboundaryf ηbar.continuous.continuousOn hEf
   have hp : (diskBoundary θ₀ : ℂ) ∈ sphere (0 : ℂ) 1 := by
-    simpa only [mem_sphere, dist_zero_right] using diskBoundary_norm_coe θ₀
+    simpa only [mem_sphere, dist_zero_right] using DifferentialGeometry.Geometry.diskBoundary_norm_coe θ₀
   have hh := hidentity (diskBoundary θ₀) hp
   have hbval : ηbar (diskBoundary θ₀) = ηP θ₀ := congrFun hηbar θ₀
   have hz : min (dist (η θ₀) a) 1 = 0 := by

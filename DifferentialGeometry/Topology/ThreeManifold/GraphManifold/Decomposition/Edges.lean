@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsEdges_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEdges : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}}
@@ -149,14 +149,14 @@ theorem iUnion_ranges_eq_edgePiece (L : EdgeComponentsLink P M H) :
     · obtain ⟨h, hh⟩ := mem_iUnion.1 hx
       rw [L.handle_whole h] at hh
       obtain ⟨y, ⟨hy, hy'⟩, rfl⟩ := hh
-      exact ⟨y, ⟨ActualComponent.subset _ hy, hy'⟩, rfl⟩
+      exact ⟨y, ⟨Component.subset _ hy, hy'⟩, rfl⟩
     · obtain ⟨j, hj⟩ := mem_iUnion.1 hx
       rw [L.circle_whole j] at hj
       obtain ⟨y, ⟨hy, hy'⟩, rfl⟩ := hj
-      exact ⟨y, ⟨ActualComponent.subset _ hy, hy'⟩, rfl⟩
+      exact ⟨y, ⟨Component.subset _ hy, hy'⟩, rfl⟩
   · rintro _ ⟨y, ⟨hy, hy'⟩, rfl⟩
-    have hC : P.proj y ∈ (ActualComponent.of hy).1 := mem_connectedComponentIn hy
-    rcases L.exists_of_component (ActualComponent.of hy) with ⟨h, hh⟩ | ⟨j, hj⟩
+    have hC : P.proj y ∈ (Component.of hy).1 := mem_connectedComponentIn hy
+    rcases L.exists_of_component (Component.of hy) with ⟨h, hh⟩ | ⟨j, hj⟩
     · refine Or.inl (mem_iUnion.2 ⟨h, ?_⟩)
       rw [L.handle_whole h, hh]
       exact ⟨y, ⟨hC, hy'⟩, rfl⟩
@@ -166,4 +166,4 @@ theorem iUnion_ranges_eq_edgePiece (L : EdgeComponentsLink P M H) :
 
 end EdgeComponentsLink
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

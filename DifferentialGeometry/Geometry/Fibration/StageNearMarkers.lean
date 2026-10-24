@@ -41,7 +41,7 @@ local instance instMetricCSC_GAF4n
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem stage_small_marker_near_block_GAF4 {κ : Type*} [Fintype κ] {A M : Type*}
+theorem stage_small_marker_near_block {κ : Type*} [Fintype κ] {A M : Type*}
     (v : A → BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ a, 0 < R a) (ρ : M → ℝ)
     (hρ : ∀ p, 0 < ρ p) (ζ : A → M → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p)
     (F : M → BlockSpace (fun _ : κ => ℝ²)) (hvF : ∀ a p, v a (F p) = R a * ζ a p)
@@ -68,10 +68,10 @@ theorem stage_small_marker_near_block_GAF4 {κ : Type*} [Fintype κ] {A M : Type
       K.starProjection (pn z) = c) :
     ∀ x ∈ S, ∀ z ∈ ball x (sg * ρ (sel x)), ∀ q, Q.starProjection (F q) = x →
       ∀ a, R a < ρ q / 16 → v a (Q.starProjection (pn z)) = 0 :=
-  stage_small_marker_near_GAF4 v R hR ρ hρ ζ hζ0 F hvF Q hretained hsupport S sel hsel hpre hsg
+  stage_small_marker_near v R hR ρ hρ ζ hζ0 F hvF Q hretained hsupport S sel hsel hpre hsg
     hΞ hmcb plane hpp pn hloc
 
-theorem gafStage_hnear_GAF4
+theorem gafStage_hnear
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -115,23 +115,23 @@ theorem gafStage_hnear_GAF4
     _ ≤ 1 / 100000 := hLΛ.le
     _ ≤ 1 / 4 := by norm_num
   have hSS := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le st
-  have hmcb := gafCloud_mcb_GAF2 P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg.le
+  have hmcb := gafCloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg.le
     (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞ.le)) hmo
-  refine stage_small_marker_near_block_GAF4
+  refine stage_small_marker_near_block
     (fun a => blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a)) (fun a => hρ _) ρ hρ
     (cgpMarkerCutoff P.toLocalChartFamily)
-    (fun a p => (cgpMarkerCutoff_mem_Icc_GAF2 P.toLocalChartFamilyQ hΔ0 a p).1)
+    (fun a p => (cgpMarkerCutoff_mem_Icc P.toLocalChartFamilyQ hΔ0 a p).1)
     (cgpGlobalMap P.toLocalChartFamily P.zero)
-    (fun a p => (cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero a p).2)
+    (fun a p => (cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero a p).2)
     (gafStageQ P.toLocalChartFamily P.zero st)
-    (fun a => blockMarker_retained_GAF4 _ _)
-    (fun a q hq => gafStage_support_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hsmall st a q hq)
+    (fun a => blockMarker_retained _ _)
+    (fun a q hq => gafStage_support P.toLocalChartFamily P.zero hΔ hΛ hsmall st a q hq)
     (gafCloud P.toLocalChartFamily P.zero st) sel
     (fun x hx => by
       rw [gafStageQ_starProjection_globalMap]
       exact hsel x (hSS hx))
-    (gafCloud_preimage_ratio_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel)
+    (gafCloud_preimage_ratio P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel)
     hsg hΞ (fun x hx y hy hd => hmcb x (hSS hx) y (hSS hy) hd) plane
     (fun x hx q hq a ha => hpp x hx q (by
       rw [← gafStageQ_starProjection_globalMap]

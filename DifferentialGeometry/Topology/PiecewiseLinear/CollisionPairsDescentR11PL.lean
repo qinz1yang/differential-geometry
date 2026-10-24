@@ -12,7 +12,7 @@ section SimplicialComp
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem simplicialMap_comp_of_nondegenerate_R11PL [DecidableEq F]
+theorem simplicialMap_comp_of_nondegenerate [DecidableEq F]
     (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
     (φ : E → F) (ψ : F → G) (χ : E → G)
     (hφ : ∀ s ∈ K.faces, s.image φ ∈ L.faces ∧ (s.image φ).card = s.card)
@@ -48,15 +48,15 @@ section Descent
 
 variable {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M']
 
-theorem diskExtension_eq_of_eq_R11PL {Q : Type*} (g : closedDisk → Q) {q : ℂ} {u : closedDisk}
+theorem diskExtension_eq_of_eq {Q : Type*} (g : closedDisk → Q) {q : ℂ} {u : closedDisk}
     (hq : q = u) : diskExtension g q = g u := by
   rw [hq, diskExtension_coe]
 
-theorem mem_vertices_of_mem_face_R11PL {K : Geometry.SimplicialComplex ℝ ℂ} {s : Finset ℂ}
+theorem mem_vertices_of_mem_face {K : Geometry.SimplicialComplex ℝ ℂ} {s : Finset ℂ}
     (hs : s ∈ K.faces) {v : ℂ} (hv : v ∈ s) : v ∈ K.vertices :=
   K.down_closed hs (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
 
-theorem vertex_image_mem_space_R11PL {N : ℕ} {T : Geometry.SimplicialComplex ℝ ℂ}
+theorem vertex_image_mem_space {N : ℕ} {T : Geometry.SimplicialComplex ℝ ℂ}
     {A : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))} {φ : ℂ → EuclideanSpace ℝ (Fin N)}
     (hφ : ∀ s ∈ T.faces, s.image φ ∈ A.faces ∧ (s.image φ).card = s.card) {v : ℂ}
     (hv : v ∈ T.vertices) : φ v ∈ A.space := by
@@ -65,7 +65,7 @@ theorem vertex_image_mem_space_R11PL {N : ℕ} {T : Geometry.SimplicialComplex �
   rw [Finset.image_singleton] at h1
   exact A.vertices_subset_space h1
 
-theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
+theorem vertexCollisionPairs_ssubset_of_separated {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
     {f : C(closedDisk, M)} {f' : C(closedDisk, M')} (pr : M' → M)
@@ -83,7 +83,7 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
     vertexCollisionPairs T (diskExtension f' ∘ α) ⊂
       vertexCollisionPairs T (diskExtension f ∘ α) := by
   classical
-  refine Finset.ssubset_def.mpr ⟨vertexCollisionPairs_lift_subset_ADP T α pr hlift, fun hsup => ?_⟩
+  refine Finset.ssubset_def.mpr ⟨vertexCollisionPairs_lift_subset T α pr hlift, fun hsup => ?_⟩
   have hvert : ∀ v ∈ T.vertices, ∀ w ∈ T.vertices,
       diskExtension f (α v) = diskExtension f (α w) →
         diskExtension f' (α v) = diskExtension f' (α w) := by
@@ -121,11 +121,11 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
     have hfu' := hvert u hu v hv hfu
     rw [← hfac' u (T.vertices_subset_space hu), ← hfac' v (T.vertices_subset_space hv),
       simplicialMap_vertex T φ' hu, simplicialMap_vertex T φ' hv] at hfu'
-    exact hinj' (vertex_image_mem_space_R11PL hφ' hu) (vertex_image_mem_space_R11PL hφ' hv) hfu'
+    exact hinj' (vertex_image_mem_space hφ' hu) (vertex_image_mem_space hφ' hv) hfu'
   have hcomp : ∀ z ∈ T.space,
       simplicialMap A ψ (simplicialMap T φ z) = simplicialMap T φ' z := fun z hz =>
-    simplicialMap_comp_of_nondegenerate_R11PL T A φ ψ φ' hφ
-      (fun s hs v hv => hψ v (mem_vertices_of_mem_face_R11PL hs hv)) hz
+    simplicialMap_comp_of_nondegenerate T A φ ψ φ' hφ
+      (fun s hs v hv => hψ v (mem_vertices_of_mem_face hs hv)) hz
   obtain ⟨x, y, hxy, hxy'⟩ := hsep
   obtain ⟨z, hz, hzx⟩ := hα x.2
   obtain ⟨w, hw, hwy⟩ := hα y.2
@@ -135,17 +135,17 @@ theorem vertexCollisionPairs_ssubset_of_separated_R11PL {N N' : ℕ}
     simplicialMap_mapsTo T A' φ' fun s hs => (hφ' s hs).1
   have heq : simplicialMap T φ z = simplicialMap T φ w := by
     refine hinj (hmaps hz) (hmaps hw) ?_
-    rw [hfac z hz, hfac w hw, diskExtension_eq_of_eq_R11PL f hzx,
-      diskExtension_eq_of_eq_R11PL f hwy]
+    rw [hfac z hz, hfac w hw, diskExtension_eq_of_eq f hzx,
+      diskExtension_eq_of_eq f hwy]
     exact hxy
   apply hxy'
   have h1 : h' (simplicialMap T φ' z) = f' x := by
-    rw [hfac' z hz, diskExtension_eq_of_eq_R11PL f' hzx]
+    rw [hfac' z hz, diskExtension_eq_of_eq f' hzx]
   have h2 : h' (simplicialMap T φ' w) = f' y := by
-    rw [hfac' w hw, diskExtension_eq_of_eq_R11PL f' hwy]
+    rw [hfac' w hw, diskExtension_eq_of_eq f' hwy]
   rw [← h1, ← h2, ← hcomp z hz, ← hcomp w hw, heq]
 
-theorem exists_meet_of_isConnected_preimage_R11PL [T2Space M'] {f : C(closedDisk, M)}
+theorem exists_meet_of_isConnected_preimage [T2Space M'] {f : C(closedDisk, M)}
     {f' : C(closedDisk, M')} (pr : M' → M) (hlift : ∀ z, pr (f' z) = f z) (τ : M' → M')
     (hτc : Continuous τ) (hτ₁ : ∀ x, pr (τ x) = pr x)
     (hfib : ∀ x y, pr x = pr y → y = x ∨ y = τ x)
@@ -171,7 +171,7 @@ theorem exists_meet_of_isConnected_preimage_R11PL [T2Space M'] {f : C(closedDisk
   obtain ⟨y, hy⟩ := hu₂
   exact ⟨x, y, hy.symm⟩
 
-theorem exists_separated_of_meet_R11PL {f : C(closedDisk, M)} {f' : C(closedDisk, M')}
+theorem exists_separated_of_meet {f : C(closedDisk, M)} {f' : C(closedDisk, M')}
     (pr : M' → M) (hlift : ∀ z, pr (f' z) = f z) (τ : M' → M') (hτ₁ : ∀ x, pr (τ x) = pr x)
     (hτ₃ : ∀ x, τ x ≠ x) (hmeet : ∃ x y : closedDisk, f' x = τ (f' y)) :
     ∃ x y : closedDisk, f x = f y ∧ f' x ≠ f' y := by
@@ -181,7 +181,7 @@ theorem exists_separated_of_meet_R11PL {f : C(closedDisk, M)} {f' : C(closedDisk
   · rw [hxy]
     exact hτ₃ _
 
-theorem vertexCollisionPairs_ssubset_R11PL {N N' : ℕ}
+theorem vertexCollisionPairs_ssubset {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
     {f : C(closedDisk, M)} {f' : C(closedDisk, M')} (pr : M' → M)
@@ -199,10 +199,10 @@ theorem vertexCollisionPairs_ssubset_R11PL {N N' : ℕ}
     (hmeet : ∃ x y : closedDisk, f' x = τ (f' y)) :
     vertexCollisionPairs T (diskExtension f' ∘ α) ⊂
       vertexCollisionPairs T (diskExtension f ∘ α) :=
-  vertexCollisionPairs_ssubset_of_separated_R11PL T α hα pr hlift hφ hφ' hinj hinj' hfac hfac'
-    (exists_separated_of_meet_R11PL pr hlift τ hτ₁ hτ₃ hmeet)
+  vertexCollisionPairs_ssubset_of_separated T α hα pr hlift hφ hφ' hinj hinj' hfac hfac'
+    (exists_separated_of_meet pr hlift τ hτ₁ hτ₃ hmeet)
 
-theorem vertexCollisionPairs_ssubset_of_isConnected_R11PL [T2Space M'] {N N' : ℕ}
+theorem vertexCollisionPairs_ssubset_of_isConnected [T2Space M'] {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
     {f : C(closedDisk, M)} {f' : C(closedDisk, M')} (pr : M' → M)
@@ -221,10 +221,10 @@ theorem vertexCollisionPairs_ssubset_of_isConnected_R11PL [T2Space M'] {N N' : �
     (hfac' : ∀ z ∈ T.space, h' (simplicialMap T φ' z) = diskExtension f' (α z)) :
     vertexCollisionPairs T (diskExtension f' ∘ α) ⊂
       vertexCollisionPairs T (diskExtension f ∘ α) :=
-  vertexCollisionPairs_ssubset_R11PL T α hα pr hlift τ hτ₁ hτ₃ hφ hφ' hinj hinj' hfac hfac'
-    (exists_meet_of_isConnected_preimage_R11PL pr hlift τ hτc hτ₁ hfib hconn)
+  vertexCollisionPairs_ssubset T α hα pr hlift τ hτ₁ hτ₃ hφ hφ' hinj hinj' hfac hfac'
+    (exists_meet_of_isConnected_preimage pr hlift τ hτc hτ₁ hfib hconn)
 
-theorem vertexCollisionPairs_card_lt_R11PL {N N' : ℕ}
+theorem vertexCollisionPairs_card_lt {N N' : ℕ}
     (T : Geometry.SimplicialComplex ℝ ℂ) [Finite T.faces] (α : ℂ → ℂ)
     (hα : SurjOn α T.space (Metric.closedBall 0 1))
     {f : C(closedDisk, M)} {f' : C(closedDisk, M')} (pr : M' → M)
@@ -242,7 +242,7 @@ theorem vertexCollisionPairs_card_lt_R11PL {N N' : ℕ}
     (vertexCollisionPairs T (diskExtension f' ∘ α)).card <
       (vertexCollisionPairs T (diskExtension f ∘ α)).card :=
   Finset.card_lt_card
-    (vertexCollisionPairs_ssubset_of_separated_R11PL T α hα pr hlift hφ hφ' hinj hinj' hfac hfac'
+    (vertexCollisionPairs_ssubset_of_separated T α hα pr hlift hφ hφ' hinj hinj' hfac hfac'
       hsep)
 
 end Descent

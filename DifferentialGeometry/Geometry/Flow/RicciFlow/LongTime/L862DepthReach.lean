@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862DepthAdvance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82ClaimMain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem family_restrict_O63 {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horizon}
+theorem family_restrict {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horizon}
     (hab : a ≤ b) (hbt : b ≤ t) {hat : a ≤ t} {x : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x)
     {r : ℝ}
@@ -43,10 +44,10 @@ theorem family_restrict_O63 {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.h
   obtain ⟨K', hK'⟩ := hfam
   refine ⟨⟨K', fun v hbv hvu q hq => ?_⟩, fun v hbv hvu q hq => hsec v (hab.trans hbv) hvu q hq⟩
   obtain ⟨A', hA'⟩ := hK' v (hab.trans hbv) hvu q hq
-  exact ⟨traceRestrict_O30 A' (H.activeStage_mono hab) (H.activeStage_mono hbv),
-    isRmBoundedBy_restrict_O30 hab hbv A' hA'⟩
+  exact ⟨traceRestrict A' (H.activeStage_mono hab) (H.activeStage_mono hbv),
+    isRmBoundedBy_restrict hab hbv A' hA'⟩
 
-theorem family_top_O63 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
+theorem family_top (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     ∃ K' : ℝ, ∀ (v : Icc (0 : ℝ) H.horizon) (htv : t ≤ v) (_hvt : v ≤ t),
       ∀ q : (H.stageAt v).Carrier,
         ∃ A' : BackwardPointTrace H (H.activeStage t) (H.activeStage v)
@@ -64,7 +65,7 @@ theorem family_top_O63 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
   · intro i hf hl
     exact absurd (hl.trans hf) (not_le_of_gt (Fin.castSucc_lt_succ (i := i)))
 
-theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
+theorem depth_reach {w : ℝ} (hw : 0 < w) :
     ∃ τ' : ℝ, 0 < τ' ∧ τ' ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
       Perelman.AdmissiblePinchingFunction Phi →
@@ -122,7 +123,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
             ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
                 (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvu)) r,
               SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r ^ 2)⁻¹)) := by
-  obtain ⟨τ', K₀, hτ', hτ'1, _hK₀, hkl⟩ := kl82_1_O36.{u} w hw
+  obtain ⟨τ', K₀, hτ', hτ'1, _hK₀, hkl⟩ := quarter_ball_scalar_and_volume_bound.{u} w hw
   refine ⟨τ', hτ', hτ'1, ?_⟩
   intro H E Phi u hPhi hpinch hfin hu x r c hr hc hru hsec0 hvol hvol4 hExt
   have hr2 : 0 < r ^ 2 := by positivity
@@ -141,7 +142,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
   have h0 : (0 : ℝ) ∈ 𝒟 := by
     refine ⟨le_rfl, u, le_rfl, BackwardPointTrace.singleton H (H.activeStage u) x, by ring,
       ?_, ?_⟩
-    · obtain ⟨K', hK'⟩ := family_top_O63 H u
+    · obtain ⟨K', hK'⟩ := family_top H u
       exact ⟨K', fun v hav hvu q _ => hK' v hav hvu q⟩
     · intro v hav hvu q hq
       obtain rfl : v = u := le_antisymm hvu hav
@@ -155,7 +156,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
       ⟨u - d' * r ^ 2, a.2.1.trans hab', (sub_le_self _ hd'r).trans u.2.2⟩
     have hab : a ≤ b := hab'
     have hbu : b ≤ u := show (u : ℝ) - d' * r ^ 2 ≤ u from sub_le_self _ hd'r
-    obtain ⟨hf, hs⟩ := family_restrict_O63 (hat := hau) hab hbu X hfam hsec
+    obtain ⟨hf, hs⟩ := family_restrict (hat := hau) hab hbu X hfam hsec
     exact ⟨hd', b, hbu, X.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbu),
       rfl, hf, hs⟩
   have hstep : ∀ d ∈ 𝒟, d < τ' → ∃ e ∈ 𝒟, d + c / 2 ≤ e := by
@@ -170,8 +171,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
-      ·
-        subst hd
+      · subst hd
         have hau' : a = u := Subtype.ext (by rw [ha]; ring)
         subst hau'
         have hx : X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl = x := X.endpoint_eq
@@ -181,8 +181,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4
-      ·
-        set m := min d (c / 2) with hm
+      · set m := min d (c / 2) with hm
         have hm0 : 0 < m := lt_min hd (half_pos hc)
         have hmd : m ≤ d := min_le_left _ _
         have hmc : m ≤ c / 2 := min_le_right _ _
@@ -199,7 +198,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
         have has : a ≤ as := show (a : ℝ) ≤ t from htlo.le
         have hasu : as ≤ u := show t ≤ (u : ℝ) from htu
         have htE' : t ∉ E := fun h => htE ⟨h, ht0, htu⟩
-        obtain ⟨⟨K', hf⟩, hs⟩ := family_restrict_O63 (hat := hau) has hasu X hfam hsec
+        obtain ⟨⟨K', hf⟩, hs⟩ := family_restrict (hat := hau) has hasu X hfam hsec
         have hd' : 0 < (u - t) / r ^ 2 := div_pos (by linarith) hr2
         have hd'τ : (u - t) / r ^ 2 ≤ τ' := by
           rw [div_le_iff₀ hr2]; nlinarith
@@ -211,7 +210,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
           (X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)) hPhi hpinch hr hd'
           hd'τ hast hf hs hvol).2
     obtain ⟨as, has, hasu, hreg, hlow, hprog, hvolb⟩ := hpick
-    obtain ⟨hf, hs⟩ := family_restrict_O63 (hat := hau) has hasu X hfam hsec
+    obtain ⟨hf, hs⟩ := family_restrict (hat := hau) has hasu X hfam hsec
     obtain ⟨ae, haa, Z, hae, hfam', hsec'⟩ :=
       hExt as hasu (X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)) hreg hlow
         hf hs hvolb
@@ -223,7 +222,7 @@ theorem depth_reach_O63 {w : ℝ} (hw : 0 < w) :
     rw [le_div_iff₀ hr2]
     nlinarith
   intro d hd hdτ
-  obtain ⟨-, a, hau, X, ha, hf, hs⟩ := depth_advance_O57 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
+  obtain ⟨-, a, hau, X, ha, hf, hs⟩ := depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hf, hs⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

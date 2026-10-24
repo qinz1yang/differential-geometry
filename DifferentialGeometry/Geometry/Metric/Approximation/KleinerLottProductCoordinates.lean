@@ -16,7 +16,7 @@ namespace PointedBallApprox
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {a : E} {b : Y} {R ε δ : ℝ}
 
-theorem toKleinerLottWithFirstCoordinate_toFun_BCUSP1
+theorem toKleinerLottWithFirstCoordinate_toFun
     (f : PointedBallApprox p (WithLp.toLp 2 (a, b)) R ε) (h : X → E)
     (hδ : 0 < δ) (hδone : δ < 1) (hε : ε < δ / 2) (hR : δ⁻¹ ≤ R) (x : BallCarrier p R) :
     (f.toKleinerLottWithFirstCoordinate h hδ hδone hε hR).toFun x.val = f.toFun x := by
@@ -24,7 +24,7 @@ theorem toKleinerLottWithFirstCoordinate_toFun_BCUSP1
   change (if hx : dist x.val p ≤ R then f.toFun ⟨x.val, hx⟩ else WithLp.toLp 2 (h x.val, b)) = _
   rw [dite_eq_left x.property]
 
-theorem exists_kleinerLott_with_product_coordinates_BCUSP1 {Xs : Type u} [MetricSpace Xs]
+theorem exists_kleinerLott_with_product_coordinates {Xs : Type u} [MetricSpace Xs]
     {p₀ : Xs} {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
     (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type v} (Φ : Xs → ℝ) (τ : Xs → T)
     (dT : T → T → ℝ) (hbase : Φ p₀ = 0)
@@ -79,7 +79,7 @@ theorem exists_kleinerLott_with_product_coordinates_BCUSP1 {Xs : Type u} [Metric
   have hRδ : β⁻¹ ≤ β⁻¹ + β := by linarith
   refine ⟨f.toKleinerLottWithFirstCoordinate Φ hβ hβ1 hεδ hRδ, fun x => ?_, fun x hx => ?_⟩
   · exact f.toKleinerLottWithFirstCoordinate_fst Φ (fun x => rfl) hβ hβ1 _ _ x
-  · rw [f.toKleinerLottWithFirstCoordinate_toFun_BCUSP1 Φ hβ hβ1 hεδ hRδ ⟨x, hx⟩]
+  · rw [f.toKleinerLottWithFirstCoordinate_toFun Φ hβ hβ1 hεδ hRδ ⟨x, hx⟩]
     rfl
 
 end PointedBallApprox

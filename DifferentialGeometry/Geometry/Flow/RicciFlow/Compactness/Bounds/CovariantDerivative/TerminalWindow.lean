@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeConti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 import DifferentialGeometry.Geometry.Metric.Convergence.PointedExtensionJetControl
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

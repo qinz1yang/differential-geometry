@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E = 3)
+theorem exists_selected_zero_family_envelope_loc (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
@@ -72,7 +72,7 @@ theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E 
             ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
             connectedComponentIn Kᶜ a = connectedComponentIn Kᶜ b) := by
   obtain ⟨δ₁, Λ₁, hδ₁, hΛ₁, h66⟩ :=
-    exists_zero_stratum_small_core_cover_envelope_BDRY3.{u, v} hβ hβone
+    exists_zero_stratum_small_core_cover_envelope.{u, v} hβ hβone
   obtain ⟨δ₂, Λ₂, hδ₂, hΛ₂, h77⟩ :=
     exists_selected_model_one_end_parameter.{u, v, v} hβ hβone
   refine ⟨min δ₁ δ₂, max Λ₁ Λ₂, lt_min hδ₁ hδ₂, lt_max_of_lt_left hΛ₁, ?_⟩
@@ -81,10 +81,10 @@ theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E 
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   intro N C mN _ mC _ n₀ o H δ r ρ hρpos T rmin R hT hTΛ hlower hrmin hrlow hrup Z S hS hZ hSZ
   have hdim : dimH (univ : Set M) ≤ 3 := by
-    have h := dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (I := I) g
+    have h := dimH_univ_le_finrank_of_sigmaCompact (I := I) g
     rw [hE] at h
     exact_mod_cast h
-  have hseg := inducedMetricSpace_segments_of_complete_BDRY3 hg
+  have hseg := inducedMetricSpace_segments_of_complete hg
   have hr : ∀ p, 0 < r p := fun p => (mul_pos hT (hρpos p)).trans_le (hlower p)
   obtain ⟨J, hfin, hmeet, hdisj, hloc, hcond⟩ :=
     h66 M hseg hdim r ρ hρpos hT ((mul_le_mul_of_nonneg_left (le_max_left _ _)
@@ -99,7 +99,7 @@ theorem exists_selected_zero_family_envelope_loc_BZ1 (hE : Module.finrank ℝ E 
     apply (hdata i hi).1 y
     have hsub : riemannianBallOf g i (8 * (21 * r i)) ⊆ riemannianBallOf g i (400 * r i) := by
       rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-      exact ball_subset_ball (by nlinarith [hr i])
+      exact _root_.Metric.ball_subset_ball (by nlinarith [hr i])
     exact hsub hy
   have hcomp : ∀ i ∈ J, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) :=
     fun i hi => inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3 hg i
@@ -122,7 +122,7 @@ variable {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   {N C : ι → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [mC : ∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set M}
 
-theorem ZeroModelFamilyOn.nonempty_coneMap_BZ1
+theorem ZeroModelFamilyOn.nonempty_coneMap
     (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
     Nonempty (@KleinerLottApprox M (C (F.zero c hc).model)
       (mM.rescale ((F.zero c hc).radius)⁻¹ (inv_pos.mpr (F.zero c hc).radius_pos)) (mC _) c
@@ -131,7 +131,7 @@ theorem ZeroModelFamilyOn.nonempty_coneMap_BZ1
   rw [F.zero_center c hc] at h
   exact ⟨h⟩
 
-theorem ZeroModelFamilyOn.radial_clauses_BZ1
+theorem ZeroModelFamilyOn.radial_clauses
     (F : ZeroModelFamilyOn I3 M g ρ hρ β N C o δ εr e T V U₁ U₂) {c : M} (hc : c ∈ F.centres) :
     ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ (F.zero c hc).radial
       {x | 3 / 40 ≤ ((F.zero c hc).radius)⁻¹ * dist x c ∧
@@ -146,7 +146,7 @@ theorem ZeroModelFamilyOn.radial_clauses_BZ1
 
 end Helpers
 
-theorem ZeroModelFamilyOn.shell_split_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
+theorem ZeroModelFamilyOn.shell_split {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
         [SigmaCompactSpace M] [ConnectedSpace M] (g : SmoothRiemannianMetric I3 M),
@@ -181,16 +181,16 @@ theorem ZeroModelFamilyOn.shell_split_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h
   let mM := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   have hdim : dimH (univ : Set M) ≤ 3 := by
-    have h := dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (I := I3) g
+    have h := dimH_univ_le_finrank_of_sigmaCompact (I := I3) g
     rw [finrank_euclideanSpace_fin] at h
     exact_mod_cast h
-  have hseg := inducedMetricSpace_segments_of_complete_BDRY3 hg
+  have hseg := inducedMetricSpace_segments_of_complete hg
   have hR : 0 < (F.zero c hc).radius := (F.zero c hc).radius_pos
   have hsec8 : ∀ y ∈ riemannianBallOf g c (8 * (21 * (F.zero c hc).radius)),
       SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2)) := by
     intro y hy
     rw [← inducedMetricSpace_ball g] at hy
-    exact hbuf c hc y (ball_subset_ball (by nlinarith) hy)
+    exact hbuf c hc y (_root_.Metric.ball_subset_ball (by nlinarith) hy)
   refine h82 M hseg hdim (fun _ => C (F.zero c hc).model) (fun _ => o (F.zero c hc).model)
     (fun _ => (F.zero c hc).radius) ρ (fun _ => hR) hρ {c} (fun _ _ => hcone c hc) ?_ ?_ ?_ c
     (mem_singleton c) q hq1 hq2
@@ -200,12 +200,12 @@ theorem ZeroModelFamilyOn.shell_split_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h
       hsec8 _ le_rfl
   · intro i hi
     rw [mem_singleton_iff.mp hi]
-    exact ⟨δ, hδ, F.nonempty_coneMap_BZ1 hc⟩
+    exact ⟨δ, hδ, F.nonempty_coneMap hc⟩
   · intro i hi q' hq'
     rw [mem_singleton_iff.mp hi] at hq'
     exact hloc c hc q' hq'
 
-theorem ZeroModelFamilyOn.adapted_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ} (hβζ : β 1 < ζ)
+theorem ZeroModelFamilyOn.adapted {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ} (hβζ : β 1 < ζ)
     (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
@@ -261,9 +261,9 @@ theorem ZeroModelFamilyOn.adapted_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : 
     hq2 lam hlam hΛ
   let mM := inducedMetricSpace g
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
-  obtain ⟨hη, herr⟩ := F.radial_clauses_BZ1 hc
+  obtain ⟨hη, herr⟩ := F.radial_clauses hc
   obtain ⟨H⟩ := hcone c hc
-  obtain ⟨Fk⟩ := F.nonempty_coneMap_BZ1 hc
+  obtain ⟨Fk⟩ := F.nonempty_coneMap hc
   have hR := (F.zero c hc).radius_pos
   exact h73 M g (inducedMetricSpace_hmetric g) c _ hR (hbuf c hc) _ _ H Fk hδ _ hη
     (fun x y => (herr x y).trans (mul_le_mul_of_nonneg_right hεr

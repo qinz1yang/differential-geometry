@@ -10,7 +10,7 @@ section OneD
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem taylor_lite_S66 {f f' f'' : ℝ → E} {a b M2 : ℝ}
+theorem taylor {f f' f'' : ℝ → E} {a b M2 : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
     (h2 : ∀ x ∈ Icc a b, ‖f'' x‖ ≤ M2) {x y : ℝ} (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
@@ -34,7 +34,7 @@ theorem taylor_lite_S66 {f f' f'' : ℝ → E} {a b M2 : ℝ}
     (left_mem_uIcc) (right_mem_uIcc)
   simpa [pow_two, mul_assoc] using this
 
-theorem landau_1d_aux_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
+theorem landau_1d_aux {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
     (h0 : ∀ x ∈ Icc a b, ‖f x‖ ≤ M0) (h2 : ∀ x ∈ Icc a b, ‖f'' x‖ ≤ M2)
@@ -46,7 +46,7 @@ theorem landau_1d_aux_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
       simp [abs_of_pos hh]
     · refine ⟨x - h, ⟨by linarith [hx.2], by linarith [hx.2]⟩, ?_⟩
       simp [abs_of_pos hh]
-  have hT := taylor_lite_S66 hf hf' h2 hx hy
+  have hT := taylor hf hf' h2 hx hy
   rw [Real.norm_eq_abs, hyx] at hT
   have h1 : ‖(y - x) • f' x‖ = h * ‖f' x‖ := by rw [norm_smul, Real.norm_eq_abs, hyx]
   have h3 : ‖(y - x) • f' x‖ ≤ ‖f y‖ + ‖f x‖ + M2 * h ^ 2 := by
@@ -59,7 +59,7 @@ theorem landau_1d_aux_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
   rw [div_add' _ _ _ hh.ne', le_div_iff₀ hh]
   nlinarith
 
-theorem landau_opt_S66 {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM2 : 0 ≤ M2)
+theorem landau_opt {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM2 : 0 ≤ M2)
     (hD : ∀ h : ℝ, 0 < h → 2 * h ≤ ℓ → D ≤ 2 * M0 / h + M2 * h) :
     D ≤ 4 * (√(M0 * M2) + M0 / ℓ) := by
   have hs0 : 0 ≤ √(M0 * M2) := Real.sqrt_nonneg _
@@ -109,16 +109,16 @@ theorem landau_opt_S66 {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM
       rw [e] at this
       linarith
 
-theorem landau_1d_S66 {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
+theorem landau_1d {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
     (h0 : ∀ x ∈ Icc a b, ‖f x‖ ≤ M0) (h2 : ∀ x ∈ Icc a b, ‖f'' x‖ ≤ M2) :
     ∀ x ∈ Icc a b, ‖f' x‖ ≤ 4 * (√(M0 * M2) + M0 / (b - a)) := by
   intro x hx
   have ha : a ∈ Icc a b := ⟨le_rfl, hab.le⟩
-  exact landau_opt_S66 (sub_pos.2 hab) ((norm_nonneg _).trans (h0 a ha))
+  exact landau_opt (sub_pos.2 hab) ((norm_nonneg _).trans (h0 a ha))
     ((norm_nonneg _).trans (h2 a ha))
-    (fun h hh hh2 => landau_1d_aux_S66 hf hf' h0 h2 hx hh hh2)
+    (fun h hh hh2 => landau_1d_aux hf hf' h0 h2 hx hh hh2)
 
 end OneD
 

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowProduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -28,11 +30,11 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -73,14 +75,14 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+            A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
                 ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
                     ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
                       (StandardCap.transitionEnd + 11) ^ 2)))
                     (4 * (StandardCap.transitionEnd + 11) *
                       (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
-                  (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
           (t : ℝ) - β / Q < u ∧
@@ -89,7 +91,7 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
             (H.activeStage_mono hut) x,
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
+            A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
@@ -101,11 +103,11 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -152,10 +154,10 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ A : ℝ, 0 < A → ∀ Hbase : ℝ, 4 ≤ Hbase → ∀ rho : ℝ, 0 < rho →
           rho + 2 ≤ A * Real.sqrt Hbase + 3 →
         ∀ (idx : ℕ → ℕ)
@@ -204,9 +206,9 @@ theorem a12EnhancedFull_of_SL1_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
               (1200 * metricScalarAt ((F.tower.history (idx (f i))).toHistory.stageMetric
                   ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
                 (Phi.map i (ray (times m)))))
-    (hp : HP6bTwoLevelTime_C11G7B.{u} P g) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_hnreg_C11SP P g
-    (native_hnreg_of_hnzero_C11SP P g (native_hnzero_of_SL1_C11SP P g hSL1 hBorn hneckRay)) hp
+    (hp : HP6bTwoLevelTime.{u} P g) :
+    A12EnhancedFullConclusion P g :=
+  a12EnhancedFull_of_hnreg P g
+    (native_hnreg_of_hnzero P g (not_exists_escapingScalarSequence_of_localStructure P g hSL1 hBorn hneckRay)) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

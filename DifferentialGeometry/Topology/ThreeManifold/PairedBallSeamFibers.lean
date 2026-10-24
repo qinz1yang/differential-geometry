@@ -55,7 +55,7 @@ theorem radialPoint_sigma_ne_boundaryPoint
     rw [mem_closedBall, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])]
     exact hr.2
   have hy : y.val ∈ closedBall (0 : E3) 2 :=
-    (closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))
       (sphere_subset_closedBall y.property)
   exact disjoint_left.mp (hdisj hflags)
     ⟨r • z.val, hrad, hflag⟩ ⟨y.val, hy, rfl⟩

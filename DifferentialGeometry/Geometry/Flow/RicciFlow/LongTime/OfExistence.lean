@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialExistencePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_surgery_with_decaying_accuracy_of_existence_core_C11A
+theorem exists_surgery_with_decaying_accuracy_of_existence_core
     (hE : ∃ C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants,
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters) (base : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g 0 1),
@@ -54,8 +57,8 @@ theorem exists_surgery_with_decaying_accuracy_of_existence_core_C11A
             0 < r ∧ (S.state (n + 1)).radius = r ∧
             HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r) →
           ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
-            LargerBallScalarLargeSupply_C11S F (chainDiagonal_C11A S).delta
-              (diagonalAccuracy_C11S (chainDiagonal_C11A S).delta)) :
+            LargerBallScalarLargeSupply F (chainDiagonal S).delta
+              (diagonalAccuracy (chainDiagonal S).delta)) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
@@ -64,9 +67,9 @@ theorem exists_surgery_with_decaying_accuracy_of_existence_core_C11A
   obtain ⟨pBase, base, -, -, hchain⟩ := hC P g
   obtain ⟨budget, hpos, hS8⟩ := hP6 C pBase base
   obtain ⟨S, hS0, hS⟩ := hchain budget hpos
-  exact exists_surgery_with_decaying_accuracy_of_chain_C11A S (hS8 S hS0 hS)
+  exact exists_surgery_with_decaying_accuracy_of_chain S (hS8 S hS0 hS)
 
-theorem exists_surgery_with_decaying_accuracy_of_existence_C11A
+theorem exists_surgery_with_decaying_accuracy_of_existence
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hP6 : ∀ (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) (pBase : CutoffParameters)
       (base : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialState pBase C P g 0 1),
@@ -87,27 +90,27 @@ theorem exists_surgery_with_decaying_accuracy_of_existence_C11A
             0 < r ∧ (S.state (n + 1)).radius = r ∧
             HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r) →
           ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
-            LargerBallScalarLargeSupply_C11S F (chainDiagonal_C11A S).delta
-              (diagonalAccuracy_C11S (chainDiagonal_C11A S).delta)) :
+            LargerBallScalarLargeSupply F (chainDiagonal S).delta
+              (diagonalAccuracy (chainDiagonal S).delta)) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
-  exists_surgery_with_decaying_accuracy_of_existence_core_C11A
+  exists_surgery_with_decaying_accuracy_of_existence_core
     DifferentialGeometry.RicciFlow.Surgery.exists_prepared_spatial_chains_from_initial.{u} P g hP6
 
-theorem exists_surgery_with_decaying_accuracy_of_existence_allChains_C11A
+theorem exists_surgery_with_decaying_accuracy_of_existence_allChains
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hP6 : ∀ (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) (pBase : CutoffParameters)
       (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g),
       ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = S.tower →
-        LargerBallScalarLargeSupply_C11S F (chainDiagonal_C11A S).delta
-          (diagonalAccuracy_C11S (chainDiagonal_C11A S).delta)) :
+        LargerBallScalarLargeSupply F (chainDiagonal S).delta
+          (diagonalAccuracy (chainDiagonal S).delta)) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
-  exists_surgery_with_decaying_accuracy_of_existence_C11A P g fun C pBase _ =>
+  exists_surgery_with_decaying_accuracy_of_existence P g fun C pBase _ =>
     ⟨fun _ _ _ _ => 1, fun _ _ _ _ => one_pos, fun S _ _ => hP6 C pBase S⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

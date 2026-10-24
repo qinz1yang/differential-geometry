@@ -21,14 +21,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-def axisCoordCLM_BAS : ℝ² →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 2)
+def axisCoordCLM : ℝ² →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 2)
 
-theorem axisCoordCLM_planeAxis_BAS (t : ℝ) : axisCoordCLM_BAS (planeAxis t) = t := by
-  simp [axisCoordCLM_BAS, planeAxis_apply]
+theorem axisCoordCLM_planeAxis (t : ℝ) : axisCoordCLM (planeAxis t) = t := by
+  simp [axisCoordCLM, planeAxis_apply]
 
-theorem norm_axisCoordCLM_le_BAS : ‖axisCoordCLM_BAS‖ ≤ 1 :=
+theorem norm_axisCoordCLM_le : ‖axisCoordCLM‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
-    rw [one_mul, axisCoordCLM_BAS]
+    rw [one_mul, axisCoordCLM]
     exact PiLp.norm_apply_le x 0
 
 section Ratio
@@ -41,7 +41,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem gafCloudEnlarged_preimage_ratio_BAS
+theorem gafCloudEnlarged_preimage_ratio
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
@@ -53,14 +53,14 @@ theorem gafCloudEnlarged_preimage_ratio_BAS
   rw [gafStageQ_starProjection_globalMap] at hq
   have hsx := hsel x hxe
   fin_cases st
-  · have huniv := cgpProjMap_univ_GAF L Z
+  · have huniv := cgpProjMap_univ L Z
     have hq' : cgpGlobalMap L Z q = x := by
       rw [← huniv]
       exact hq
     have hs' : cgpGlobalMap L Z (sel x) = x := by
       rw [← huniv]
       exact hsx
-    have hr := (fc04_first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
+    have hr := (first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
     have h1 := hr q
     have h2 := hr (sel x)
     rw [hq'] at h1
@@ -70,7 +70,7 @@ theorem gafCloudEnlarged_preimage_ratio_BAS
     rw [← heq]
     constructor <;> linarith
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hxe
-    exact (fc27_edge_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    exact (edge_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
       q (sel x) (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by
@@ -78,7 +78,7 @@ theorem gafCloudEnlarged_preimage_ratio_BAS
           show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx, dist_self]
         simp)
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hxe
-    exact (fc27_slim_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    exact (slim_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
       q (sel x) (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by
@@ -86,7 +86,7 @@ theorem gafCloudEnlarged_preimage_ratio_BAS
           show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx, dist_self]
         simp)
 
-theorem markerBlock_projMap_BAS
+theorem markerBlock_projMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3}
     {a : CGPMarkerIndex L} (ha : cgpMarkerTag L Z a ∈ gafStageTags L Z st) {E : Type*}
@@ -101,7 +101,7 @@ theorem markerBlock_projMap_BAS
       cgpGlobalMap L Z q (cgpMarkerTag L Z a) := by
     rw [gafStageQ_starProjection_globalMap]
     exact cgpProjMap_apply_of_mem L Z ha q
-  have hb := cgpGlobalMap_markerBlock_GAF2 L Z a q
+  have hb := cgpGlobalMap_markerBlock L Z a q
   refine ⟨?_, ?_⟩
   · rw [ContinuousLinearMap.comp_apply, blockVectorCLM_apply, hkeep, ← blockVectorCLM_apply,
       hb.1, map_smul]
@@ -121,7 +121,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem plane_le_ker_marker_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+theorem plane_le_ker_marker (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) q = x →
       ∀ a : CGPMarkerIndex P.toLocalChartFamily,
@@ -136,12 +136,12 @@ theorem plane_le_ker_marker_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 
   · exact C.test1.2.2.2
   · exact C.test2.2.2.2
 
-theorem small_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
+theorem small (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
 
-theorem vanish_of_large_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem vanish_of_large (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {a : CGPMarkerIndex P.toLocalChartFamily}
     (ha : cgpMarkerTag P.toLocalChartFamily P.zero a ∈ gafStageTags P.toLocalChartFamily P.zero st) :
     ∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -161,20 +161,20 @@ theorem vanish_of_large_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
       (cgpGlobalMap P.toLocalChartFamily P.zero q₀) = i := by
     rw [gafStageQ_starProjection_globalMap]
     exact hq₀
-  have hratio := gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ C.small_BAS st
+  have hratio := gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ C.small st
     (C.sel st) (C.hsel st) i hi' q₀ hq₀'
   have hc := hρ (cgpMarkerCentre P.toLocalChartFamily a)
   have hq₀big : ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q₀ / 5 := by linarith [hratio.2]
-  refine ⟨?_, C.plane_le_ker_marker_BAS st i hi' q₀ hq₀ a hq₀big⟩
-  rw [← hq₀', (markerBlock_projMap_BAS P.toLocalChartFamily P.zero ha
+  refine ⟨?_, C.plane_le_ker_marker st i hi' q₀ hq₀ a hq₀big⟩
+  rw [← hq₀', (markerBlock_projMap P.toLocalChartFamily P.zero ha
     (ContinuousLinearMap.id ℝ ℝ²) q₀).2]
   by_cases hz : cgpMarkerCutoff P.toLocalChartFamily a q₀ = 0
   · rw [hz, mul_zero]
   · exfalso
-    have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS a q₀ hz
+    have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small a q₀ hz
     linarith [hs.2]
 
-theorem cgp04_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem marker_eq_zero_near_zero_set (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
       (C.plane st))
@@ -188,12 +188,12 @@ theorem cgp04_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
       (cgpMarkerTag P.toLocalChartFamily P.zero a) w = 0 := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
   obtain ⟨hΞ, hS, hmo, -⟩ := C.numbers.1 st
-  have hin := cfs14_stage_inputs_GAF2 P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ st (C.sel st) (C.hsel st)
+  have hin := stage_inputs P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ st (C.sel st) (C.hsel st)
     hΞ hS hmo
   have hc := hρ (cgpMarkerCentre P.toLocalChartFamily a)
-  refine cgp04_kernel_BAS O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
+  refine marker_eq_zero_on_zeroSet O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
     (τ := S st * (25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a)))
-    (fun i hi hri => C.vanish_of_large_BAS ha i hi (by
+    (fun i hi hri => C.vanish_of_large ha i hi (by
       have : S st * (25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a)) <
           S st * ρ (C.sel st i) := hri
       exact lt_of_mul_lt_mul_left this hS.le)) hy ?_ hw hwy
@@ -203,7 +203,7 @@ theorem cgp04_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     S st * ρ (C.sel st y)
   nlinarith only [mul_lt_mul_of_pos_left h16 hS]
 
-theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem exists_marker_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
       (C.plane st))
@@ -211,7 +211,7 @@ theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (ha : cgpMarkerTag P.toLocalChartFamily P.zero a ∈ gafStageTags P.toLocalChartFamily P.zero st)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (κ : ℝ² →L[ℝ] E) (hκ : ‖κ‖ ≤ 1)
     {ℓ : ℝ} (hℓ : 1 ≤ ℓ) :
-    ∀ w ∈ markedPatch_BPRE O.Z (κ.comp (blockVectorCLM
+    ∀ w ∈ markedPatch O.Z (κ.comp (blockVectorCLM
         (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero a)))
         (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -226,7 +226,7 @@ theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
           25 / 12 * Ξ st * S st * ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
   obtain ⟨hΞ, hS, hmo, -⟩ := C.numbers.1 st
-  have hin := cfs14_stage_inputs_GAF2 P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ st (C.sel st) (C.hsel st)
+  have hin := stage_inputs P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ st (C.sel st) (C.hsel st)
     hΞ hS hmo
   have hSg : S st ≤ Ξ st / 640 := by
     have h1 : 128 * (Ξ st)⁻¹ * S st * Ξ st ≤ 1 / 5 * Ξ st :=
@@ -242,28 +242,28 @@ theorem cgp05_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
   have hu : ‖κ.comp (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))‖ ≤ 1 :=
     (ContinuousLinearMap.opNorm_comp_le _ _).trans (by nlinarith only [hb, hb0, hκ, hκ0])
-  exact cgp05_kernel_BAS O (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+  exact exists_marked_witness O (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (gafStageEnlargement P.toLocalChartFamily P.zero st) _ hu _
     (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)
     (fun q => κ (cgpCoord P.toLocalChartFamily P.zero (cgpMarkerTag P.toLocalChartFamily P.zero a) q))
     (cgpMarkerCutoff P.toLocalChartFamily a) (hρ _) hℓ hS hSg hρ
-    (fun q => markerBlock_projMap_BAS P.toLocalChartFamily P.zero ha κ q)
+    (fun q => markerBlock_projMap P.toLocalChartFamily P.zero ha κ q)
     (fun q hq => by
-      have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS a q hq
+      have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small a q hq
       linarith only [hs.2])
     (fun z hz => by
       obtain ⟨q, hq, rfl⟩ := hz
       exact ⟨q, hq, gafStageQ_starProjection_globalMap _ _ st q⟩)
-    (fun z hz q _ hqz => (gafCloudEnlarged_preimage_ratio_BAS P.toLocalChartFamily P.zero hΔ hΛ
-      C.small_BAS st (C.sel st) (C.hsel st) z hz q hqz).2)
-    (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2) hin.1 (C.vanish_of_large_BAS ha)
+    (fun z hz q _ hqz => (gafCloudEnlarged_preimage_ratio P.toLocalChartFamily P.zero hΔ hΛ
+      C.small st (C.sel st) (C.hsel st) z hz q hqz).2)
+    (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2) hin.1 (C.vanish_of_large ha)
 
-theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem circle_full (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (C.sel 0 x)) (C.plane 0))
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∀ w ∈ markedPatch_BPRE O.Z (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1,
+    ∀ w ∈ markedPatch O.Z (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1,
       ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 0,
         q ∈ ball j.1 (200 * ρ j.1) ∧ P.circle.cutoff j.1 q = 1 ∧
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) q‖ < 31 / 5 ∧
@@ -275,7 +275,7 @@ theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   obtain ⟨hΛ, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   intro w hw
-  have hw' : w ∈ markedPatch_BPRE O.Z ((ContinuousLinearMap.id ℝ ℝ²).comp (blockVectorCLM
+  have hw' : w ∈ markedPatch O.Z ((ContinuousLinearMap.id ℝ ℝ²).comp (blockVectorCLM
       (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inl j))))
       (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -283,7 +283,7 @@ theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       (ρ (cgpMarkerCentre P.toLocalChartFamily (.inl j))) 1 := by
     rw [ContinuousLinearMap.id_comp]
     exact hw
-  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.cgp05_BAS O (a := .inl j) (Finset.mem_univ _)
+  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.exists_marker_witness O (a := .inl j) (Finset.mem_univ _)
     (ContinuousLinearMap.id ℝ ℝ²) ContinuousLinearMap.norm_id_le le_rfl w hw'
   have hne : cgpMarkerCutoff P.toLocalChartFamily (.inl j) q ≠ 0 := by linarith only [hζ]
   have hball := cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inl j) q hne
@@ -295,13 +295,13 @@ theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     exact h2
   have hcut : P.circle.cutoff j.1 q = 1 :=
     P.circle.cutoff_eq_one j.1 hj q h1.1 (hη'.le.trans (by norm_num))
-  have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS (.inl j) q hne
-  have hb := cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero (.inl j) q
+  have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small (.inl j) q hne
+  have hb := cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero (.inl j) q
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inl j) q = 1 := hcut
   have hF : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q) = cgpGlobalMap P.toLocalChartFamily P.zero q := by
     rw [gafStageQ_starProjection_globalMap]
-    exact congrFun (cgpProjMap_univ_GAF P.toLocalChartFamily P.zero) q
+    exact congrFun (cgpProjMap_univ P.toLocalChartFamily P.zero) q
   rw [hF] at hmw
   refine ⟨q, hqA, hball, hcut, hη', ?_, ?_, ?_, ?_, hmw⟩
   · have hs1 : 3 * ρ j.1 / 4 ≤ ρ q := hs.1
@@ -317,17 +317,17 @@ theorem cgp05_circle_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     rw [hb.2, hcut', mul_one]
     rfl
 
-theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edge_full (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
     (j : P.edge.finite_centres.toFinset) :
-    ∀ w ∈ markedPatch_BPRE O.Z (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    ∀ w ∈ markedPatch O.Z (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ,
       ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 1,
         q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ cgpHeight P.toLocalChartFamily q ≤ 8 * Δ ∧
         P.edge.cutoff j.1 q = 1 ∧ |P.edge.coord j.1 q| < 31 / 5 * Δ ∧
         3 / 4 * ρ j.1 ≤ ρ q ∧ ρ q ≤ 5 / 4 * ρ j.1 ∧
-        axisCoordCLM_BAS (gafEdgeVector P.toLocalChartFamily P.zero j
+        axisCoordCLM (gafEdgeVector P.toLocalChartFamily P.zero j
             ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
               (cgpGlobalMap P.toLocalChartFamily P.zero q))) = ρ j.1 * P.edge.coord j.1 q ∧
         gafEdgeMarker P.toLocalChartFamily P.zero j
@@ -342,12 +342,12 @@ theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈ cgpQ2Tags P.toLocalChartFamily P.zero
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   intro w hw
-  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.cgp05_BAS O (a := .inr (.inr j)) htag axisCoordCLM_BAS
-    norm_axisCoordCLM_le_BAS hΔ w hw
+  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.exists_marker_witness O (a := .inr (.inr j)) htag axisCoordCLM
+    norm_axisCoordCLM_le hΔ w hw
   have hη' : |P.edge.coord j.1 q| < 31 / 5 * Δ := by
     have h := hη
-    change ‖axisCoordCLM_BAS (planeAxis (P.edge.coord j.1 q))‖ < 31 / 5 * Δ at h
-    rwa [axisCoordCLM_planeAxis_BAS, Real.norm_eq_abs] at h
+    change ‖axisCoordCLM (planeAxis (P.edge.coord j.1 q))‖ < 31 / 5 * Δ at h
+    rwa [axisCoordCLM_planeAxis, Real.norm_eq_abs] at h
   have hne : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inr j)) q ≠ 0 := by linarith only [hζ]
   have hball := cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) q hne
   have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
@@ -356,9 +356,9 @@ theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     exact ht'
   have hcut : P.edge.cutoff j.1 q = 1 :=
     P.edge.cutoff_eq_one_of_le hΔ0 hj hball (by linarith only [hη', hΔ0]) ht
-  have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS
+  have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small
     (.inr (.inr j)) q hne
-  have hb := markerBlock_projMap_BAS P.toLocalChartFamily P.zero htag axisCoordCLM_BAS q
+  have hb := markerBlock_projMap P.toLocalChartFamily P.zero htag axisCoordCLM q
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inr j)) q = 1 := hcut
   refine ⟨q, hqA, hball, ht, hcut, hη', ?_, ?_, ?_, ?_, hmw⟩
   · have hs1 : 3 * ρ j.1 / 4 ≤ ρ q := hs.1
@@ -367,26 +367,26 @@ theorem cgp05_edge_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     linarith only [hs2]
   · have h := hb.1
     rw [hcut', mul_one] at h
-    change axisCoordCLM_BAS (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    change axisCoordCLM (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j))) _) = _
     rw [← ContinuousLinearMap.comp_apply, h]
-    change ρ j.1 • axisCoordCLM_BAS (planeAxis (P.edge.coord j.1 q)) = _
-    rw [axisCoordCLM_planeAxis_BAS, smul_eq_mul]
+    change ρ j.1 • axisCoordCLM (planeAxis (P.edge.coord j.1 q)) = _
+    rw [axisCoordCLM_planeAxis, smul_eq_mul]
   · have h := hb.2
     rw [hcut', mul_one] at h
     exact h
 
-theorem cgp05_slim_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem slim_full (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (C.sel 2 x)) (C.plane 2))
     (j : P.slim.finite_centres.toFinset) :
-    ∀ w ∈ markedPatch_BPRE O.Z (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    ∀ w ∈ markedPatch O.Z (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ),
       ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 2,
         q ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧ P.slim.cutoff j.1 q = 1 ∧
         |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q| < 31 / 5 * (10 ^ 5 * Δ) ∧
         3 / 4 * ρ j.1 ≤ ρ q ∧ ρ q ≤ 5 / 4 * ρ j.1 ∧
-        axisCoordCLM_BAS (gafSlimVector P.toLocalChartFamily P.zero j
+        axisCoordCLM (gafSlimVector P.toLocalChartFamily P.zero j
             ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection
               (cgpGlobalMap P.toLocalChartFamily P.zero q))) =
           ρ j.1 * (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q ∧
@@ -403,14 +403,14 @@ theorem cgp05_slim_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   intro w hw
-  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.cgp05_BAS O (a := .inr (.inl j)) htag axisCoordCLM_BAS
-    norm_axisCoordCLM_le_BAS hℓ w hw
+  obtain ⟨q, hqA, hζ, hη, hmw⟩ := C.exists_marker_witness O (a := .inr (.inl j)) htag axisCoordCLM
+    norm_axisCoordCLM_le hℓ w hw
   have hj : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
   have hη' : |(P.slim.centre j.1 hj).coord q| < 31 / 5 * (10 ^ 5 * Δ) := by
     have h := hη
-    change ‖axisCoordCLM_BAS (planeAxis ((P.slim.centre j.1 hj).coord q))‖ < 31 / 5 * (10 ^ 5 * Δ)
+    change ‖axisCoordCLM (planeAxis ((P.slim.centre j.1 hj).coord q))‖ < 31 / 5 * (10 ^ 5 * Δ)
       at h
-    rwa [axisCoordCLM_planeAxis_BAS, Real.norm_eq_abs] at h
+    rwa [axisCoordCLM_planeAxis, Real.norm_eq_abs] at h
   have hne : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inl j)) q ≠ 0 := by linarith only [hζ]
   have hball := cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inl j)) q hne
   have hball' : q ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) := by
@@ -421,9 +421,9 @@ theorem cgp05_slim_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     unfold SlimFamily.cutoff
     rw [dite_eq_left hj]
     exact (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le hball' (by linarith only [hη', hΔ0])
-  have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS
+  have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small
     (.inr (.inl j)) q hne
-  have hb := markerBlock_projMap_BAS P.toLocalChartFamily P.zero htag axisCoordCLM_BAS q
+  have hb := markerBlock_projMap P.toLocalChartFamily P.zero htag axisCoordCLM q
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inl j)) q = 1 := hcut
   refine ⟨q, hqA, hball, hcut, hη', ?_, ?_, ?_, ?_, hmw⟩
   · have hs1 : 3 * ρ j.1 / 4 ≤ ρ q := hs.1
@@ -432,11 +432,11 @@ theorem cgp05_slim_full_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     linarith only [hs2]
   · have h := hb.1
     rw [hcut', mul_one] at h
-    change axisCoordCLM_BAS (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    change axisCoordCLM (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j))) _) = _
     rw [← ContinuousLinearMap.comp_apply, h]
-    change ρ j.1 • axisCoordCLM_BAS (planeAxis ((P.slim.centre j.1 hj).coord q)) = _
-    rw [axisCoordCLM_planeAxis_BAS, smul_eq_mul]
+    change ρ j.1 • axisCoordCLM (planeAxis ((P.slim.centre j.1 hj).coord q)) = _
+    rw [axisCoordCLM_planeAxis, smul_eq_mul]
   · have h := hb.2
     rw [hcut', mul_one] at h
     exact h

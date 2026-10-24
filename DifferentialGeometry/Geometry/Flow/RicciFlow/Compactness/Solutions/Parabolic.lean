@@ -12,7 +12,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

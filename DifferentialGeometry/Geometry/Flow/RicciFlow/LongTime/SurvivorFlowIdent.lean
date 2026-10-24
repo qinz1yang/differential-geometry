@@ -23,13 +23,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-instance backwardSurvivorDomain_sigmaCompact_S107 (K : ObservedHistory.{u})
+instance backwardSurvivorDomain_sigmaCompact (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last) :
     SigmaCompactSpace (K.backwardSurvivorDomain first last hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (K.backwardSurvivorDomain first last hle).isOpen)
 
-theorem time_le_of_mem_stageDomain_S107 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem time_le_of_mem_stageDomain (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {ρ : ℝ} (hρ : ρ ∈ K.stageDomain j) : K.time j ≤ ρ := by
   cases j using Fin.lastCases with
   | last => exact ((ObservedHistory.mem_stageDomain_last K ρ).1 hρ).1
@@ -37,12 +37,12 @@ theorem time_le_of_mem_stageDomain_S107 (K : ObservedHistory.{u}) (j : Fin (K.ev
     rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hρ
     exact hρ.1
 
-theorem lt_time_succ_of_mem_stageDomain_S107 (K : ObservedHistory.{u}) (i : Fin K.eventCount)
+theorem lt_time_succ_of_mem_stageDomain (K : ObservedHistory.{u}) (i : Fin K.eventCount)
     {ρ : ℝ} (hρ : ρ ∈ K.stageDomain i.castSucc) : ρ < K.time i.succ := by
   rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hρ
   exact hρ.2
 
-theorem survivorFlow_eq_stage_pullback_S107 (K : ObservedHistory.{u})
+theorem survivorFlow_eq_stage_pullback (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (G : ℝ → SmoothRiemannianMetric ThreeModel (K.backwardSurvivorDomain first last hle))
     (hslab : ∀ (i : Fin K.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -54,7 +54,7 @@ theorem survivorFlow_eq_stage_pullback_S107 (K : ObservedHistory.{u})
     (hρ : ρ ∈ K.stageDomain j) (hρl : ρ ≤ K.time last) :
     G ρ = localPullMetric (K.stageMetric j ρ) (K.backwardSurvivorMap first last hle j hj hl)
       (K.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl) := by
-  have hleft : K.time j ≤ ρ := time_le_of_mem_stageDomain_S107 K j hρ
+  have hleft : K.time j ≤ ρ := time_le_of_mem_stageDomain K j hρ
   by_cases hρj : ρ = K.time j
   · subst hρj
     rw [hinit j hj hl, K.stageMetric_initial]
@@ -72,14 +72,14 @@ theorem survivorFlow_eq_stage_pullback_S107 (K : ObservedHistory.{u})
         rw [← h] at hρl
         exact absurd hρl (not_le.mpr hlt)))
     have htt : ρ ∈ Ico (K.time i.castSucc) (K.time i.succ) :=
-      ⟨hleft, lt_time_succ_of_mem_stageDomain_S107 K i hρ⟩
+      ⟨hleft, lt_time_succ_of_mem_stageDomain K i hρ⟩
     have hp := K.backwardSurvivorMap_isLocalDiffeomorph first last hle i.castSucc hj hl
     rw [hslab i hj hil ρ ⟨htt.1, htt.2.le⟩, ObservedHistory.backwardSurvivorSlabMetric,
       (K.event i).terminal.extendedMetric_before htt.2, ObservedHistory.stageMetric_castSucc_apply]
     rw [← localPullMetric_subtype_val]
     exact localPullMetric_comp _ _ _ _ _ hp
 
-theorem survivorFlow_inner_S107 (K : ObservedHistory.{u})
+theorem survivorFlow_inner (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (G : ℝ → SmoothRiemannianMetric ThreeModel (K.backwardSurvivorDomain first last hle))
     (hslab : ∀ (i : Fin K.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -98,7 +98,7 @@ theorem survivorFlow_inner_S107 (K : ObservedHistory.{u})
         ricciTensor (K.stageMetric j ρ) (K.backwardSurvivorMap first last hle j hj hl y)
           (mfderiv ThreeModel ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V)
           (mfderiv ThreeModel ThreeModel (K.backwardSurvivorMap first last hle j hj hl) y V) := by
-  rw [survivorFlow_eq_stage_pullback_S107 K first last hle G hslab hinit j hj hl hρ hρl,
+  rw [survivorFlow_eq_stage_pullback K first last hle G hslab hinit j hj hl hρ hρl,
     localPullMetric_inner, ricciTensor_localPullMetric]
   exact ⟨rfl, rfl⟩
 

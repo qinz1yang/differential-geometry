@@ -18,7 +18,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem mem_ball_final_G9S (K : RetainedCoreHistory.{u})
+theorem mem_ball (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -33,7 +33,7 @@ theorem mem_ball_final_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
-theorem scalar_final_G9S (K : RetainedCoreHistory.{u})
+theorem scalar (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -46,7 +46,7 @@ theorem scalar_final_G9S (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
-theorem witness_final_G9S (K : RetainedCoreHistory.{u})
+theorem witness (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -78,7 +78,7 @@ theorem deriv_final_G9S (K : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
+theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -147,7 +147,7 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
       |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
         (Ctime' : ℝ) * (G n).flow.scalar v x ^ 2 := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg
@@ -166,12 +166,12 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_final_G9S hfin (G n) (hG n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball hfin (G n) (hG n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n]
     rw [← hRn n] at hx
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H (K n).toHistory
+  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -184,10 +184,10 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_final_G9S hfin (G n) (hG n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar hfin (G n) (hG n) hvact.symm v x _ hptx
   have hg' : ((σ n : ℝ) - v') * max (Cg * R n) (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x') ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by
-    rw [(K n).scalar_final_G9S hfin (G n) (hG n) hσact.symm (σ n) x x' hxx, hσ n]
+    rw [(K n).scalar hfin (G n) (hG n) hσact.symm (σ n) x x' hxx, hσ n]
     exact hg
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
     (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) hg' tr) (by rw [hsc']; exact hq.le)
@@ -197,7 +197,7 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg_G9S
     exact hv.1
   exact (K n).deriv_final_G9S hfin (G n) (hG n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
+theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -271,7 +271,7 @@ theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
             Real.sqrt
               (((G n).flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg w
@@ -290,12 +290,12 @@ theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_final_G9S hfin (G n) (hG n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball hfin (G n) (hG n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n]
     rw [← hRn n] at hx
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H (K n).toHistory
+  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -308,14 +308,14 @@ theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg_G9S
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_final_G9S hfin (G n) (hG n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar hfin (G n) (hG n) hvact.symm v x _ hptx
   have hg' : ((σ n : ℝ) - v') * max (Cg * R n) (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x') ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by
-    rw [(K n).scalar_final_G9S hfin (G n) (hG n) hσact.symm (σ n) x x' hxx, hσ n]
+    rw [(K n).scalar hfin (G n) (hG n) hσact.symm (σ n) x x' hxx, hσ n]
     exact hg
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
     (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) hg' tr) (by rw [hsc']; exact hq.le)
-  have hW := (K n).witness_final_G9S hfin (G n) (hG n) hvact.symm v x _ hptx hgoodv.1
+  have hW := (K n).witness hfin (G n) (hG n) hvact.symm v x _ hptx hgoodv.1
   obtain ⟨W, -⟩ := hW
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w

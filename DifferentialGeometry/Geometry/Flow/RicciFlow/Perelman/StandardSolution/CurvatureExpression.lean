@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section
@@ -8,31 +10,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
-
-inductive CurvatureExpression : ℕ → Type where
-  | curvature (k : ℕ) : CurvatureExpression (4 + k)
-  | zero (s : ℕ) : CurvatureExpression s
-  | add {s : ℕ} (A B : CurvatureExpression s) : CurvatureExpression s
-  | smul {s : ℕ} (c : ℝ) (A : CurvatureExpression s) : CurvatureExpression s
-  | product {s q : ℕ} (A : CurvatureExpression s) (B : CurvatureExpression q) :
-      CurvatureExpression (s + q)
-  | perm {s s' : ℕ} (e : Fin s ≃ Fin s') (A : CurvatureExpression s) : CurvatureExpression s'
-  | trace {s : ℕ} (A : CurvatureExpression (s + 2)) : CurvatureExpression s
-
-def CurvatureExpression.spatialDerivative : {s : ℕ} →
-    CurvatureExpression s → CurvatureExpression (s + 1)
-  | _, .curvature k => .curvature (k + 1)
-  | _, .zero s => .zero (s + 1)
-  | _, .add A B => .add A.spatialDerivative B.spatialDerivative
-  | _, .smul c A => .smul c A.spatialDerivative
-  | _, .product (s := s) (q := q) A B =>
-      .add (.perm (leibnizLeftEquiv s q) (.product A.spatialDerivative B))
-        (.perm (leibnizRightEquiv s q) (.product A B.spatialDerivative))
-  | _, .perm e A => .perm (frontExtendEquiv e) A.spatialDerivative
-  | s, .trace A => .trace (.perm (traceNablaShuffle s) A.spatialDerivative)
-
-private def baseTerm (e : Fin 8 ≃ Fin 8) : CurvatureExpression 4 :=
-  .trace (.trace (.perm e (.product (.curvature 0) (.curvature 0))))
 
 def CurvatureExpression.baseResidual : CurvatureExpression 4 :=
   .add (.add (.add (.add (.add (.add (.add

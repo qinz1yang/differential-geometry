@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ theorem normalizedTotalVolume_eq_S13_S10 {P : OrientedThreeStage.{u}} {g : P.Met
     {T : ObservationTower P g} (s : RegularSlice T) :
     normalizedTotalVolume s = normalizedTotalVolume_S13 s := rfl
 
-theorem normalizedVolumeBounded_S13_of_eventBound_S10 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_S13_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
@@ -28,7 +29,7 @@ theorem normalizedVolumeBounded_S13_of_eventBound_S10 {P : OrientedThreeStage.{u
           riemannianVolumeMeasure ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.event i).terminal.metric K) :
-    NormalizedVolumeBounded_S13 Hp :=
-  normalized_volume_bounded_of_eventBound_S10 Hp hB
+    NormalizedVolumeBounded Hp :=
+  normalized_volume_bounded_of_eventBound Hp hB
 
 end DifferentialGeometry.RicciFlow.LongTime

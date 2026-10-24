@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Tensor.QuadraticForm.SignatureDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SignatureDeterminant
 import DifferentialGeometry.Topology.Morse.Defs
 import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 

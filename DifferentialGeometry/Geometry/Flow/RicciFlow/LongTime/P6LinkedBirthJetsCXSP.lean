@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,13 +21,13 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem exists_linked_window_birth_jets_CXSP
+theorem exists_linked_window_birth_jets
     (fixed : StaticCapScaffold) (D : ℝ) (hD : 0 < D) (j : ℕ) :
     ∃ C δstar : ℝ, 0 < C ∧ 0 < δstar ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
         {m : ℕ} {ε : ℝ} {b : E.RetainedBoundaryIndex}
         (S : E.PresentedStaticCap fixed D m ε b),
-        S.hasLinkedCanonicalWindow_C12X → S.delta ≤ δstar →
+        S.hasLinkedCanonicalWindow → S.delta ≤ δstar →
         ∀ x : standardCapWindow D, ‖x.val‖ < D →
           curvDerivNormSq j E.outputMetric (S.window x) ≤
             C ^ 2 * S.neck.scale ^ (j + 2) := by
@@ -81,14 +83,14 @@ theorem exists_linked_window_birth_jets_CXSP
   exact (mul_le_mul_of_nonneg_left hsquare
     (pow_nonneg S.neck.scale_pos.le _)).trans_eq (mul_comm _ _)
 
-theorem exists_prepared_linked_birth_jets_CXSP
+theorem exists_prepared_linked_birth_jets
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
-    (hD : capWindowRadius_C11E + 1 ≤ pBase.modelRadius) :
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+      q.neckRadius t = (chainDiagonal S).neckRadius t)
+    (hD : capWindowRadius + 1 ≤ pBase.modelRadius) :
     ∃ (params : CutoffParameters)
       (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -97,7 +99,7 @@ theorem exists_prepared_linked_birth_jets_CXSP
         params.recenterConstant = pBase.recenterConstant) ∧
       (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
         params.neckRadius t = q.neckRadius t) ∧
-      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow_C12X) ∧
+      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow) ∧
       Tendsto params.delta atTop (𝓝 0) ∧
       ∀ j : ℕ, ∃ C T : ℝ, 0 < C ∧ 0 < T ∧
         ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
@@ -120,25 +122,25 @@ theorem exists_prepared_linked_birth_jets_CXSP
     cases F
     congr 1
   subst F₀
-  have hlinked := hlink_of_narrowTuple_C11SL S F params records hTower hstatic hbridge
+  have hlinked := hlink_of_narrowTuple S F params records hTower hstatic hbridge
   have hparams : ∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
       params.neckRadius t = q.neckRadius t := by
     intro t ht
     have hp := hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩
-    have hδ : params.delta t = (chainDiagonal_C11A S).delta t := hp.1
-    have hnr : params.neckRadius t = (chainDiagonal_C11A S).neckRadius t := hp.2.1
+    have hδ : params.delta t = (chainDiagonal S).delta t := hp.1
+    have hnr : params.neckRadius t = (chainDiagonal S).neckRadius t := hp.2.1
     exact ⟨hδ.trans (hdiag t ht).1.symm, hnr.trans (hdiag t ht).2.symm⟩
   have hcore : StandardCap.transitionEnd < params.modelRadius := by
     rw [hstatic.2.1]
     have ht := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E at hD
+    unfold capWindowRadius at hD
     linarith
   have hDpos : 0 < params.modelRadius := StandardCap.transitionEnd_pos.trans hcore
   have hrec : 0 < params.recenterConstant := by linarith [params.recenterConstant_ge_four]
   refine ⟨params, records, hstatic, hparams, hlinked, hdecay, ?_⟩
   intro j
   obtain ⟨C, δstar, hC, hδstar, hjets⟩ :=
-    exists_linked_window_birth_jets_CXSP params.fixed params.modelRadius hDpos j
+    exists_linked_window_birth_jets params.fixed params.modelRadius hDpos j
   have hevent : ∀ᶠ t in atTop, params.delta t < δstar / params.recenterConstant :=
     hdecay.eventually (Iio_mem_nhds (div_pos hδstar hrec))
   obtain ⟨T₀, hT₀⟩ := eventually_atTop.mp hevent

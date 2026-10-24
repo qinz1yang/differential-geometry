@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862DepthAdvance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Reg
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,23 +17,23 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem reg_restrict_O77 {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
+theorem reg_restrict {N : ObservedHistory.{u}} {a b u : Icc (0 : ℝ) N.horizon}
     (hab : a ≤ b) (hbu : b ≤ u) {hau : a ≤ u} {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
-    {r : ℝ} (h : Reg_O77 N hau X r) :
-    Reg_O77 N hbu (X.restrictFirst (N.activeStage_mono hab) (N.activeStage_mono hbu)) r := by
+    {r : ℝ} (h : Reg N hau X r) :
+    Reg N hbu (X.restrictFirst (N.activeStage_mono hab) (N.activeStage_mono hbu)) r := by
   obtain ⟨hsec, ⟨K, hK⟩, hev⟩ := h
   exact ⟨fun v hbv hvu q hq => hsec v (hab.trans hbv) hvu q hq,
     ⟨K, fun v hbv hvu q hq => hK v (hab.trans hbv) hvu q hq⟩,
     fun i hf hl => hev i ((N.activeStage_mono hab).trans hf) hl⟩
 
-theorem reg_concat_O77 {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
+theorem reg_concat {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
     (haa : ae ≤ a) (hau : a ≤ u) {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
     {Z : BackwardPointTrace N (N.activeStage ae) (N.activeStage a) (N.activeStage_mono haa)
       (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau))}
-    {r : ℝ} (hX : Reg_O77 N hau X r) (hZ : Reg_O77 N haa Z r) :
-    Reg_O77 N (haa.trans hau) (X.concat Z) r := by
+    {r : ℝ} (hX : Reg N hau X r) (hZ : Reg N haa Z r) :
+    Reg N (haa.trans hau) (X.concat Z) r := by
   obtain ⟨hsecX, ⟨KX, hKX⟩, hevX⟩ := hX
   obtain ⟨hsecZ, ⟨KZ, hKZ⟩, hevZ⟩ := hZ
   refine ⟨fun v hav hvu q hq => ?_, ⟨max KX KZ, fun v hav hvu q hq => ?_⟩, fun i hf hl => ?_⟩
@@ -55,7 +56,7 @@ theorem reg_concat_O77 {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horiz
         BackwardPointTrace.concat_point_of_ge X Z _ _ _ hai]
       exact hevX i hai hl
 
-theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
+theorem depth_reach_R {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     (hKLvol : ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
@@ -66,7 +67,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)
             (Phi (metricScalarAt (H.stageMetric (H.activeStage v) v) x))) →
         0 < r0 → 0 < τ → τ ≤ τ' → (a : ℝ) = top - τ * r0 ^ 2 →
-        Reg_O77 H hat X r0 →
+        Reg H hat X r0 →
         ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
           ballVolume (H.stageMetric (H.activeStage a) a)
@@ -87,26 +88,26 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
       (∀ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
           (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
           (0 < (a : ℝ) ∧ (a : ℝ) ∉ E) → (u : ℝ) - r ^ 2 ≤ a →
-          Reg_O77 H hau X r →
+          Reg H hau X r →
           ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
             ballVolume (H.stageMetric (H.activeStage a) a)
               (X.point (H.activeStage a) le_rfl (H.activeStage_mono hau)) (r / 4) →
           ∃ (ae : Icc (0 : ℝ) H.horizon) (haa : ae ≤ a)
             (Z : BackwardPointTrace H (H.activeStage ae) (H.activeStage a)
               (H.activeStage_mono haa) (X.point (H.activeStage a) le_rfl (H.activeStage_mono hau))),
-            (ae : ℝ) = a - c * r ^ 2 ∧ Reg_O77 H (haa.trans hau) (X.concat Z) r) →
+            (ae : ℝ) = a - c * r ^ 2 ∧ Reg H (haa.trans hau) (X.concat Z) r) →
       ∀ d : ℝ, 0 ≤ d → d < τ' →
         ∃ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
           (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
-          (a : ℝ) = u - d * r ^ 2 ∧ Reg_O77 H hau X r := by
+          (a : ℝ) = u - d * r ^ 2 ∧ Reg H hau X r := by
   intro H E Phi u hPhi hpinch hfin hu x r c hr hc hru hsec0 hvol hvol4 hExt
   have hr2 : 0 < r ^ 2 := by positivity
   let 𝒟 : Set ℝ := {d | 0 ≤ d ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
-    (a : ℝ) = u - d * r ^ 2 ∧ Reg_O77 H hau X r}
+    (a : ℝ) = u - d * r ^ 2 ∧ Reg H hau X r}
   have h0 : (0 : ℝ) ∈ 𝒟 :=
     ⟨le_rfl, u, le_rfl, BackwardPointTrace.singleton H (H.activeStage u) x, by ring,
-      reg_top_O77 H u x hsec0⟩
+      reg_top H u x hsec0⟩
   have hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟 := by
     rintro d ⟨-, a, hau, X, ha, hreg⟩ d' hd' hdd
     have hdr : d' * r ^ 2 ≤ d * r ^ 2 := mul_le_mul_of_nonneg_right hdd hr2.le
@@ -117,7 +118,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     have hab : a ≤ b := hab'
     have hbu : b ≤ u := show (u : ℝ) - d' * r ^ 2 ≤ u from sub_le_self _ hd'r
     exact ⟨hd', b, hbu, X.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbu),
-      rfl, reg_restrict_O77 hab hbu hreg⟩
+      rfl, reg_restrict hab hbu hreg⟩
   have hstep : ∀ d ∈ 𝒟, d < τ' → ∃ e ∈ 𝒟, d + c / 2 ≤ e := by
     rintro d ⟨hd0, a, hau, X, ha, hreg⟩ hdτ
     have hd1 : d ≤ 1 := hdτ.le.trans hτ'1
@@ -130,8 +131,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
-      ·
-        subst hd
+      · subst hd
         have hau' : a = u := Subtype.ext (by rw [ha]; ring)
         subst hau'
         have hx : X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl = x := X.endpoint_eq
@@ -141,8 +141,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4
-      ·
-        set m := min d (c / 2) with hm
+      · set m := min d (c / 2) with hm
         have hm0 : 0 < m := lt_min hd (half_pos hc)
         have hmd : m ≤ d := min_le_left _ _
         have hmc : m ≤ c / 2 := min_le_right _ _
@@ -168,11 +167,11 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
         refine ⟨as, has, hasu, ⟨ht0, htE'⟩, by linarith, by nlinarith, ?_⟩
         exact hKLvol H u x r ((u - t) / r ^ 2) as hasu
           (X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)) hPhi hpinch hr hd'
-          hd'τ hast (reg_restrict_O77 has hasu hreg) hvol
+          hd'τ hast (reg_restrict has hasu hreg) hvol
     obtain ⟨as, has, hasu, hregt, hlow, hprog, hvolb⟩ := hpick
     obtain ⟨ae, haa, Z, hae, hregZ⟩ :=
       hExt as hasu (X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)) hregt hlow
-        (reg_restrict_O77 has hasu hreg) hvolb
+        (reg_restrict has hasu hreg) hvolb
     have hcr : 0 < c * r ^ 2 := mul_pos hc hr2
     have hae_u : (ae : ℝ) ≤ u := haa.trans hasu
     refine ⟨((u : ℝ) - ae) / r ^ 2, ⟨div_nonneg (by linarith) hr2.le, ae, haa.trans hasu,
@@ -181,7 +180,7 @@ theorem depth_reach_R_O77 {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     rw [le_div_iff₀ hr2]
     nlinarith
   intro d hd hdτ
-  obtain ⟨-, a, hau, X, ha, hreg⟩ := depth_advance_O57 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
+  obtain ⟨-, a, hau, X, ha, hreg⟩ := depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hreg⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

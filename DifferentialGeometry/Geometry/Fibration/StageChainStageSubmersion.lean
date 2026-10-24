@@ -22,11 +22,11 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instContinuousSMulPlaneBlock_BAS :
+local instance instContinuousSMulPlaneBlock :
     ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
   IsBoundedSMul.continuousSMul
 
-theorem surjective_of_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V]
+theorem surjective_of_pp_tangent {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (L : Submodule ℝ H) (Bf : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (N : V → ℝ) (hNpos : ∀ v, v ≠ 0 → 0 < N v)
@@ -43,7 +43,7 @@ theorem surjective_of_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module �
     (hLdim : Module.finrank ℝ L = Module.finrank ℝ E) (κ : H →L[ℝ] E) {m a : ℝ}
     (hcof : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖κ w‖) (hm : 0 < m) :
     Surjective fun v => κ (Q (B v)) := by
-  have hrank := rank_ge_of_pp_comparison_BAS L Bf N hNpos D0 B Q hsurj hnormal hlow hup hB hQ hΞ
+  have hrank := rank_ge_of_pp_comparison L Bf N hNpos D0 B Q hsurj hnormal hlow hup hB hQ hΞ
     hsmall
   have hinj : Set.InjOn (κ : H →ₗ[ℝ] E) Tm := by
     intro w₁ h₁ w₂ h₂ h12
@@ -56,11 +56,11 @@ theorem surjective_of_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module �
     have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
-  have hs := surjective_of_rank_le_BAS B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj
+  have hs := surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj
     (hTdim.trans hLdim) (hLdim ▸ hrank)
   exact hs
 
-theorem stage_rank_small_BAS {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
+theorem stage_rank_small {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) :
     0 + Ξ * (Cu + e + 0) < 1 / 2 := by
   have hΩ1 : 0 < Ω + 1 := by linarith
@@ -70,7 +70,7 @@ theorem stage_rank_small_BAS {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ �
     linarith
   nlinarith
 
-theorem surjective_of_unit_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V]
+theorem surjective_of_unit_pp_tangent {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (L : Submodule ℝ H) (D0 B : V →ₗ[ℝ] H) (Q : H →L[ℝ] H) {e δ Ξ Cu : ℝ} (w₀ : V)
@@ -81,7 +81,7 @@ theorem surjective_of_unit_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Modu
     (hTdim : Module.finrank ℝ Tm = Module.finrank ℝ E) (hE : Module.finrank ℝ E = 1)
     (κ : H →L[ℝ] E) {m a : ℝ} (hcof : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖κ w‖) (hm : 0 < m) :
     Surjective fun v => κ (Q (B v)) := by
-  have hne := ne_zero_of_unit_pp_comparison_BAS L D0 B Q w₀ hw₀ hnormal hup hB hQ hΞ hsmall
+  have hne := ne_zero_of_unit_pp_comparison L D0 B Q w₀ hw₀ hnormal hup hB hQ hΞ hsmall
   have hrank : Module.finrank ℝ E ≤
       Module.finrank ℝ (LinearMap.range ((Q : H →ₗ[ℝ] H) ∘ₗ B)) := by
     rw [hE, Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
@@ -100,9 +100,9 @@ theorem surjective_of_unit_pp_tangent_BAS {V H E : Type*} [AddCommGroup V] [Modu
     have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
-  exact surjective_of_rank_le_BAS B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj hTdim hrank
+  exact surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj hTdim hrank
 
-theorem stage_rank_small_delta_BAS {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
+theorem stage_rank_small_delta {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1)
     (hδ : δ ≤ 1 / 512) : δ + Ξ * (Cu + e + δ) < 1 / 2 := by
   have hΩ1 : 0 < Ω + 1 := by linarith
@@ -112,12 +112,12 @@ theorem stage_rank_small_delta_BAS {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 
     linarith
   nlinarith
 
-theorem coframe_smul_BAS {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem coframe_smul {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) {R m a : ℝ} (hR : 0 < R)
     (Tm : Set H) (h : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖u w‖) :
     ∀ w ∈ Tm, m * ‖w‖ ≤ (a * R) * ‖(R⁻¹ • u) w‖ := by
   intro w hw
-  rw [clm_smul_apply_BPRE, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
+  rw [clm_smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
   have hr : a * R * (R⁻¹ * ‖u w‖) = a * ‖u w‖ := by
     field_simp
   rw [hr]
@@ -131,10 +131,10 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem circle_stage_core (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (C.sel 0 x)) (C.plane 0))
@@ -145,35 +145,35 @@ theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
         (fderiv ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p)
           (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w)) = y := by
   have hx : cgpGlobalMap P.toLocalChartFamily P.zero p ∈ gafCloud P.toLocalChartFamily P.zero 0 := by
-    rw [gafCloud_zero_GAF4]
+    rw [gafCloud_zero]
     exact ⟨p, ⟨j, hp, hη.le.trans (by norm_num)⟩, rfl⟩
   have : FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, E3) p) := inferInstanceAs (FiniteDimensional ℝ E3)
   obtain ⟨i, hPP⟩ := C.test0.2.2.1 _ hx
   have hPPp := hPP p rfl
   have hρi := hρ i.1
   have hρj := hρ j.1
-  have hΩ := one_le_gafGraphOmega_BAS
+  have hΩ := one_le_gafGraphOmega
   obtain ⟨hΞ0, -, -, he0⟩ := C.numbers.1 0
   obtain ⟨hεos, heos, he2⟩ := R.os 0
   have hrx := O.radius_pos _ hx
   have hQ := (O.ambient_value_deriv hx (mem_ball_self hrx)).2.2
-  have h06 := C.cgp06_circle_BAS R j hx rfl hp (hη.le.trans (by norm_num))
+  have h06 := C.circle_retained_coordinate R j hx rfl hp (hη.le.trans (by norm_num))
   have hm : ∀ v ∈ C.plane 0 (cgpGlobalMap P.toLocalChartFamily P.zero p),
-      1 / (2 * gafGraphOmega_BAS) * ‖v‖ ≤ ‖gafCircleVector P.toLocalChartPackets j v‖ := by
+      1 / (2 * gafGraphOmega) * ‖v‖ ≤ ‖gafCircleVector P.toLocalChartPackets j v‖ := by
     intro v hv
     have h := h06 v hv
     rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
     linarith
-  obtain ⟨Tm, hQT, hTdim, hcof⟩ := Cfs15StageOutput.ambient_tangent_coframe_BAS O ⟨_, hx⟩ (mem_ball_self hrx)
+  obtain ⟨Tm, hQT, hTdim, hcof⟩ := Cfs15StageOutput.ambient_tangent_coframe O ⟨_, hx⟩ (mem_ball_self hrx)
     (gafCircleVector P.toLocalChartPackets j) (norm_blockVectorCLM_le _) hm
-    (R.eps_lt_margin_BAS 0).2
-  have hm0 : 0 < 1 / (2 * gafGraphOmega_BAS) - Ξ 0 / 3 := by
-    linarith [(R.eps_lt_margin_BAS 0).2]
-  have hcof' : ∀ w ∈ Tm, (1 / (2 * gafGraphOmega_BAS) - Ξ 0 / 3) * ‖w‖ ≤
+    (R.eps_lt_margin 0).2
+  have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 0 / 3 := by
+    linarith [(R.eps_lt_margin 0).2]
+  have hcof' : ∀ w ∈ Tm, (1 / (2 * gafGraphOmega) - Ξ 0 / 3) * ‖w‖ ≤
       ((1 + Ξ 0 / 3) * ρ j.1) * ‖((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) w‖ := by
     intro w hw
     have h := hcof w hw
-    rw [clm_smul_apply_BPRE, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρj)]
+    rw [clm_smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρj)]
     have hr : ρ j.1 * ((ρ j.1)⁻¹ * ‖gafCircleVector P.toLocalChartPackets j w‖) =
         ‖gafCircleVector P.toLocalChartPackets j w‖ := by
       field_simp
@@ -183,7 +183,7 @@ theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
       Module.finrank ℝ ℝ² := by
     rw [(C.test0.1 _ hx).1, finrank_euclideanSpace_fin]
     rfl
-  have hsurj := surjective_of_pp_tangent_BAS (V := TangentSpace 𝓘(ℝ, E3) p)
+  have hsurj := surjective_of_pp_tangent (V := TangentSpace 𝓘(ℝ, E3) p)
     (C.plane 0 (cgpGlobalMap P.toLocalChartFamily P.zero p))
     (ContinuousLinearMap.toLinearMap₁₂ (g.inner p))
     (fun w => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner p w w))
@@ -197,9 +197,9 @@ theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
     (fderiv ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p)) (δ := 0)
     hPPp.1 hPPp.2.1 (fun w hw => hPPp.2.2.1 w (fun k hk => by simpa using hw k hk)) hPPp.2.2.2
     (fun w => by simp) hQ hΞ0.le
-    (stage_rank_small_BAS hΩ hΞ0.le hεos (by linarith [tcpGraphConst_le_gafGraphOmega_BAS])
+    (stage_rank_small hΩ hΞ0.le hεos (by linarith [tcpGraphConst_le_gafGraphOmega])
       (by
-        have h48 : 1 / (48 * gafGraphOmega_BAS) ≤ 1 / 48 :=
+        have h48 : 1 / (48 * gafGraphOmega) ≤ 1 / 48 :=
           one_div_le_one_div_of_le (by norm_num) (by linarith)
         linarith))
     Tm hQT hTdim hLdim ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) hcof' hm0
@@ -209,12 +209,12 @@ theorem circle_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
   rw [map_smul]
   exact hv
 
-theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stage_submersion_circle (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun q =>
-      ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.stageMap_BAS 0 q)) p) := by
+      ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.stageMap 0 q)) p) := by
   have hj : j.1 ∈ P.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
   cases hO : C.slot 0 with
   | inactive h =>
@@ -223,28 +223,28 @@ theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
   | active O =>
   have hx : cgpGlobalMap P.toLocalChartFamily P.zero p ∈ gafCloud P.toLocalChartFamily P.zero 0 := by
-    rw [gafCloud_zero_GAF4]
+    rw [gafCloud_zero]
     exact ⟨p, ⟨j, hp, hη.le.trans (by norm_num)⟩, rfl⟩
   have hrx := O.radius_pos _ hx
-  have hloc := C.stageMap_eventuallyEq_BAS hO (p := p) ⟨j, hp, hη⟩
+  have hloc := C.stageMap_eventuallyEq hO (p := p) ⟨j, hp, hη⟩
   have hfun : (fun q => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
-      (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.stageIn_BAS 0 q)))) =
+      (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.stageIn 0 q)))) =
       fun q => O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero q) := by
     funext q
-    rw [gafStageQ_zero_starProjection_BAS, gafStageQ_zero_starProjection_BAS]
+    rw [gafStageQ_zero_starProjection, gafStageQ_zero_starProjection]
     rfl
   rw [hfun] at hloc
   have hloc' : (fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
-      (C.stageMap_BAS 0 q)) =ᶠ[𝓝 p] fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+      (C.stageMap 0 q)) =ᶠ[𝓝 p] fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
         (O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero q)) :=
     hloc.mono fun q hq => congrArg _ hq
-  have hxΩ := mem_cfs15Omega_of_mem_C15 (r := fun x => S 0 * ρ (C.sel 0 x)) hx (mem_ball_self hrx)
+  have hxΩ := mem_cfs15Omega_of_mem (r := fun x => S 0 * ρ (C.sel 0 x)) hx (mem_ball_self hrx)
   have ha : DifferentiableAt ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p) :=
     (O.ambient_contDiffAt hxΩ).differentiableAt (by simp)
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) p :=
-    (C.globalMap_smooth_EDPE p).mdifferentiableAt (by simp)
+    (C.globalMap_smooth p).mdifferentiableAt (by simp)
   have hg : HasFDerivAt (fun z => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
       (O.ambient z)) (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j).comp
         (fderiv ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p)))
@@ -252,20 +252,20 @@ theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
     ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j).hasFDerivAt.comp _ ha.hasFDerivAt
   have hcomp := (hg.hasMFDerivAt.comp p hF.hasMFDerivAt).congr_of_eventuallyEq hloc'
   rw [hcomp.mfderiv]
-  exact C.circle_stage_core_BAS R j O hp hη
+  exact C.circle_stage_core R j O hp hη
 
-theorem mvfderiv_projMap_two_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
+theorem mvfderiv_projMap_two (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
     (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily
       P.zero)) p w = (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (mvfderiv 𝓘(ℝ, E3)
         (cgpGlobalMap P.toLocalChartFamily P.zero) p w) := by
   have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) =
       fun q => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero q) :=
-    funext fun q => (gafStageQ_one_globalMap_BAS q).symm
+    funext fun q => (gafStageQ_one_globalMap q).symm
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) p :=
-    (C.globalMap_smooth_EDPE p).mdifferentiableAt (by simp)
+    (C.globalMap_smooth p).mdifferentiableAt (by simp)
   have h := ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).hasFDerivAt.hasMFDerivAt.comp p hF.hasMFDerivAt
   rw [hfun]
   change (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -273,7 +273,7 @@ theorem mvfderiv_projMap_two_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
   rw [h.mfderiv]
   rfl
 
-theorem edge_unit_derivative_error_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_unit_derivative_error (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (p : X) {i : X} (w₀ : TangentSpace 𝓘(ℝ, E3) p) (hw₀u : (ρ i)⁻¹ ^ 2 * g.inner p w₀ w₀ = 1)
     {Hd : ℝ} (hder : ‖mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀‖ ≤
@@ -290,7 +290,7 @@ theorem edge_unit_derivative_error_BAS (C : Gaf02Chain P.toLocalChartPackets Kj 
     change (ρ i)⁻¹ • (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀) -
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
         (cgpQ2Tags P.toLocalChartFamily P.zero)) p w₀ = _
-    rw [C.mvfderiv_projMap_two_BAS p, ← smul_sub, ← map_sub]
+    rw [C.mvfderiv_projMap_two p, ← smul_sub, ← map_sub]
   rw [h0, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρi)]
   have h1 := ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).le_opNorm (mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
     mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀)
@@ -310,7 +310,7 @@ theorem edge_unit_derivative_error_BAS (C : Gaf02Chain P.toLocalChartPackets Kj 
     _ = Hd * ((ρ i)⁻¹ * Real.sqrt (g.inner p w₀ w₀)) := by ring
     _ = Hd := by rw [← hsq, mul_one]
 
-theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_stage_finish (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
@@ -328,30 +328,30 @@ theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀‖ ≤
         Hd * Real.sqrt (g.inner p w₀ w₀))
     (hm : ∀ v ∈ C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p)),
-      1 / (2 * gafGraphOmega_BAS) * ‖v‖ ≤
-        ‖(axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖) :
+      1 / (2 * gafGraphOmega) * ‖v‖ ≤
+        ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖) :
     ∀ y : ℝ, ∃ w : TangentSpace 𝓘(ℝ, E3) p,
-      ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (mvfderiv 𝓘(ℝ, E3) C.g₁ p w))) = y := by
   have hρj := hρ j.1
-  have hΩ := one_le_gafGraphOmega_BAS
+  have hΩ := one_le_gafGraphOmega
   have hΞ0 := (C.numbers.1 1).1
   have hεos := (R.os 1).1
   have he2 := (R.os 1).2.2
   have hQ := (O.ambient_value_deriv hx hz).2.2
-  refine (Cfs15StageOutput.ambient_tangent_coframe_BAS O ⟨_, hx⟩ hz
-    (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (norm_edgeAxis_le_BAS j) hm
-    (R.eps_lt_margin_BAS 1).2).elim fun Tm hT => ?_
-  have hm0 : 0 < 1 / (2 * gafGraphOmega_BAS) - Ξ 1 / 3 := by
-    linarith only [(R.eps_lt_margin_BAS 1).2]
-  have hcof' := coframe_smul_BAS (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+  refine (Cfs15StageOutput.ambient_tangent_coframe O ⟨_, hx⟩ hz
+    (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (norm_edgeAxis_le j) hm
+    (R.eps_lt_margin 1).2).elim fun Tm hT => ?_
+  have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 1 / 3 := by
+    linarith only [(R.eps_lt_margin 1).2]
+  have hcof' := coframe_smul (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     hρj _ hT.2.2
   have hdim1 : Module.finrank ℝ (C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p))) = Module.finrank ℝ ℝ :=
     (C.test1.1 _ hx).1.trans (Module.finrank_self ℝ).symm
   have hTdim' : Module.finrank ℝ Tm = Module.finrank ℝ ℝ := hT.2.1.trans hdim1
-  have hB := C.edge_unit_derivative_error_BAS p w₀ hw₀u hder
-  have hsurj := surjective_of_unit_pp_tangent_BAS (V := TangentSpace 𝓘(ℝ, E3) p)
+  have hB := C.edge_unit_derivative_error p w₀ hw₀u hder
+  have hsurj := surjective_of_unit_pp_tangent (V := TangentSpace 𝓘(ℝ, E3) p)
     (C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p)))
     (((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)) p :
       TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -360,87 +360,87 @@ theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
       TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
         TangentSpace 𝓘(ℝ, E3) p →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))) w₀ hw₀ hnormal hup hB hQ hΞ0.le
-    (stage_rank_small_delta_BAS hΩ hΞ0.le hεos
-      (mul_le_mul_of_nonneg_left egpGraphConst_le_gafGraphOmega_BAS (by norm_num))
+    (stage_rank_small_delta hΩ hΞ0.le hεos
+      (mul_le_mul_of_nonneg_left egpGraphConst_le_gafGraphOmega (by norm_num))
       (by
-        have h48 : 1 / (48 * gafGraphOmega_BAS) ≤ 1 / 48 :=
+        have h48 : 1 / (48 * gafGraphOmega) ≤ 1 / 48 :=
           one_div_le_one_div_of_le (by norm_num) (by linarith only [hΩ])
         linarith only [he2, h48])
-      (hHd.le.trans (C.c_le_BAS 0)))
-    Tm hT.1 hTdim' (Module.finrank_self ℝ) ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) hcof' hm0
+      (hHd.le.trans (C.c_le 0)))
+    Tm hT.1 hTdim' (Module.finrank_self ℝ) ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) hcof' hm0
   intro y
   obtain ⟨v, hv⟩ := hsurj y
   refine ⟨(ρ i)⁻¹ • v, ?_⟩
   rw [map_smul, map_smul]
   exact hv
 
-theorem edge_stage_core_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_stage_core (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1))
     {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :
     ∀ y : ℝ, ∃ w : TangentSpace 𝓘(ℝ, E3) p,
-      ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (mvfderiv 𝓘(ℝ, E3) C.g₁ p w))) = y := by
   obtain ⟨-, hΔ, -⟩ := C.std
-  have hcut := C.cutoff_eq_one_of_plateau_BAS (st := 1) (p := p) ⟨j, hp, hη, ht⟩
-  have hin := C.stage_input_mem_omega_BAS (st := 1) (p := p) (by rw [hcut]; exact one_ne_zero)
+  have hcut := C.cutoff_eq_one_of_plateau (st := 1) (p := p) ⟨j, hp, hη, ht⟩
+  have hin := C.stage_input_mem_omega (st := 1) (p := p) (by rw [hcut]; exact one_ne_zero)
   have hxp : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p =
-      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p) := (gafStageQ_one_globalMap_BAS p).symm
-  have hΩ := one_le_gafGraphOmega_BAS
-  have h06 := C.cgp06_edge_BAS R j hin.1 hxp hp (by linarith) (by linarith)
+      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p) := (gafStageQ_one_globalMap p).symm
+  have hΩ := one_le_gafGraphOmega
+  have h06 := C.edge_retained_coordinate R j hin.1 hxp hp (by linarith) (by linarith)
   have hm : ∀ v ∈ C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p)),
-      1 / (2 * gafGraphOmega_BAS) * ‖v‖ ≤
-        ‖(axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖ := fun v hv =>
-    inv_two_mul_le_of_le_BAS (by linarith only [hΩ]) (h06 v hv)
+      1 / (2 * gafGraphOmega) * ‖v‖ ≤
+        ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖ := fun v hv =>
+    inv_two_mul_le_of_le (by linarith only [hΩ]) (h06 v hv)
   exact (C.test1.2.2.1 _ hin.1).elim fun i hi => (C.stage_derivative_lt.1).elim fun Hd hHd =>
-    (hi.2 p hxp).2.2.1.elim fun w₀ hw₀ => C.edge_stage_finish_BAS R j O hin.1 hin.2.1 w₀ hw₀.1 hw₀.2
+    (hi.2 p hxp).2.2.1.elim fun w₀ hw₀ => C.edge_stage_finish R j O hin.1 hin.2.1 w₀ hw₀.1 hw₀.2
       ((hi.2 p hxp).1 w₀ hw₀.1) ((hi.2 p hxp).2.1 w₀ hw₀.1) hHd.1 (hHd.2 p w₀) hm
 
-theorem edgeAxis_starProjection_two_BAS (j : P.edge.finite_centres.toFinset)
+theorem edgeAxis_starProjection_two (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) = ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) z := by
-  rw [clm_smul_apply_BPRE, clm_smul_apply_BPRE, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.comp_apply, gafEdgeVector, gafStageQ_edgeVector_FDC]
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) = ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) z := by
+  rw [clm_smul_apply, clm_smul_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.comp_apply, gafEdgeVector, gafStageQ_edgeVector]
 
-theorem edge_stage_hasMFDerivAt_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_stage_hasMFDerivAt (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset)
     {O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1)}
     (hO : C.slot 1 = .active O) {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |P.edge.coord j.1 p| < 6 * Δ) (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :
-    HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q => ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap_BAS 1 q)) p
-      (((((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).comp ((fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))).comp
+    HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap 1 q)) p
+      (((((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).comp ((fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))).comp
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection)).comp (mfderiv 𝓘(ℝ, E3)
           𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) C.g₁ p)) := by
-  have hcut := C.cutoff_eq_one_of_plateau_BAS (st := 1) (p := p) ⟨j, hp, hη, ht⟩
-  have hin := C.stage_input_mem_omega_BAS (st := 1) (p := p) (by rw [hcut]; exact one_ne_zero)
-  have hloc := C.stageMap_eventuallyEq_BAS hO (p := p) ⟨j, hp, hη, ht⟩
-  have hloc' : (fun q => ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap_BAS 1 q)) =ᶠ[𝓝 p]
-      (fun y => ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection y))) ∘ C.g₁ :=
+  have hcut := C.cutoff_eq_one_of_plateau (st := 1) (p := p) ⟨j, hp, hη, ht⟩
+  have hin := C.stage_input_mem_omega (st := 1) (p := p) (by rw [hcut]; exact one_ne_zero)
+  have hloc := C.stageMap_eventuallyEq hO (p := p) ⟨j, hp, hη, ht⟩
+  have hloc' : (fun q => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap 1 q)) =ᶠ[𝓝 p]
+      (fun y => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection y))) ∘ C.g₁ :=
     hloc.mono fun q hq => by
       beta_reduce at hq ⊢
       rw [hq]
-      exact edgeAxis_starProjection_two_BAS j _
+      exact edgeAxis_starProjection_two j _
   have ha : DifferentiableAt ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p)) :=
     (O.ambient_contDiffAt hin.2.2).differentiableAt (by simp)
   have hg₁ : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) C.g₁ p :=
     (C.stage_smooth.1 p).mdifferentiableAt (by simp)
-  have hg : HasFDerivAt (fun y => ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection y)))
-      ((((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).comp ((fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))).comp
+  have hg : HasFDerivAt (fun y => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection y)))
+      ((((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).comp ((fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))).comp
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection)) (C.g₁ p) :=
-    (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).hasFDerivAt.comp _ (ha.hasFDerivAt.comp _ ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).hasFDerivAt)
+    (((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))).hasFDerivAt.comp _ (ha.hasFDerivAt.comp _ ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).hasFDerivAt)
   exact (hg.hasMFDerivAt.comp p hg₁.hasMFDerivAt).congr_of_eventuallyEq hloc'
 
-theorem stage_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stage_submersion_edge (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
-      ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap_BAS 1 q)) p) := by
+      ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.stageMap 1 q)) p) := by
   have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
   cases hO : C.slot 1 with
   | inactive h =>
@@ -448,8 +448,8 @@ theorem stage_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
     have h' : P.edge.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
   | active O =>
-  rw [(C.edge_stage_hasMFDerivAt_BAS j hO hp hη ht).mfderiv]
-  exact C.edge_stage_core_BAS R j O hp hη ht
+  rw [(C.edge_stage_hasMFDerivAt j hO hp hη ht).mfderiv]
+  exact C.edge_stage_core R j O hp hη ht
 
 end Gaf02Chain
 

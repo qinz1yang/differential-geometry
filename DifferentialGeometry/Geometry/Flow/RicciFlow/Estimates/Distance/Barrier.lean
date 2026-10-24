@@ -18,6 +18,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.Qua
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -40,7 +41,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection (LeviCivita)
 open DifferentialGeometry.Geometry.Operator
   (gradientFun gradientFun_const_smul laplacian laplacian_smul_at)
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

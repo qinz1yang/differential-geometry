@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
 import DifferentialGeometry.Geometry.Curve.Reparametrization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointUpperSupport
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

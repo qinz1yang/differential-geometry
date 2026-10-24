@@ -12,10 +12,10 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.Order.Hom.PowersetCard
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Tensor.Alternating.Defs
-import DifferentialGeometry.Tensor.Alternating.Wedge
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 
 set_option autoImplicit false
 

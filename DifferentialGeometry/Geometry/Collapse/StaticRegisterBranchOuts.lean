@@ -91,8 +91,8 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-def Tcp05OutV2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+def Tcp05Out
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (eg : ℝ) : Prop :=
   ∀ i (hi : i ∈ P.circle.centres),
@@ -110,7 +110,7 @@ def Tcp05OutV2
                 (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
             eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)
 
-def Egp06OutV2
+def Egp06Out
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
     (eg : ℝ) : Prop :=
@@ -127,7 +127,7 @@ def Egp06OutV2
             fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
               (P.edge.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ < eg
 
-def Sgp04OutV2
+def Sgp04Out
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
     (eg : ℝ) : Prop :=
@@ -149,8 +149,8 @@ def Sgp04OutV2
               ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner x w w)
 
-def Tcp06OutV2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+def Tcp06Out
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (Γ sg eg : ℝ) : Prop :=
   ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
@@ -177,8 +177,8 @@ def Tcp06OutV2
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
       ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)
 
-def Egp07OutV2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+def Egp07Out
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (Γ Sg eg : ℝ) : Prop :=
   ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
@@ -231,8 +231,8 @@ def Egp07OutV2
               ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                 (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k
 
-def Sgp06OutV2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+def Sgp06Out
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (Γ sg eg : ℝ) : Prop :=
   ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
@@ -278,7 +278,7 @@ theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -287,8 +287,8 @@ theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      Tcp05OutV2 P eg := by
-  have h := tcp05_row heg heg1 hν hν1
+      Tcp05Out P eg := by
+  have h := exists_c1_model_graph_of_circle_centre heg heg1 hν hν1
   exact h
 
 theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
@@ -310,8 +310,8 @@ theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        Egp06OutV2 P eg := by
-  have h := egp06_row hΔ hβ₂ hβ₂1 heg heg1
+        Egp06Out P eg := by
+  have h := exists_edge_graph_comparison hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
 theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
@@ -330,8 +330,8 @@ theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        Sgp04OutV2 P eg := by
-  have h := sgp04_row hΔ hβ₂ hβ₂1 heg heg1
+        Sgp04Out P eg := by
+  have h := slim_model_approximation hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
 theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
@@ -344,7 +344,7 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -353,9 +353,9 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      Tcp06OutV2 P Γ sg eg := by
+      Tcp06Out P Γ sg eg := by
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, hrow⟩ :=
-    tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+    exists_first_cloud_planes_of_rank hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
   refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, ?_⟩
   intro Δ hΔ
   obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
@@ -364,11 +364,11 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
     h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29
     h30 h31
   with_reducible exact
-    (Tcp06OutV2.eq_def (P := P) (Γ := Γ) (sg := sg) (eg := eg)) ▸
+    (Tcp06Out.eq_def (P := P) (Γ := Γ) (sg := sg) (eg := eg)) ▸
       (h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
         h26 h27 h28 h29 h30 h31)
 
-theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem row_C14_out {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -379,7 +379,7 @@ theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -390,12 +390,12 @@ theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        Egp07OutV2 P Γ Sg eg := by
+        Egp07Out P Γ Sg eg := by
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ :=
     egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-  rw [Egp07OutV2]
+  rw [Egp07Out]
   with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
 
 theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
@@ -409,19 +409,19 @@ theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        Sgp06OutV2 P Γ sg eg := by
+        Sgp06Out P Γ sg eg := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ :=
     sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-  rw [Sgp06OutV2]
+  rw [Sgp06Out]
   with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
 
 end DifferentialGeometry.Geometry.Collapse

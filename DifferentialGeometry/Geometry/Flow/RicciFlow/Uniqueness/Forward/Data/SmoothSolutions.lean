@@ -16,9 +16,10 @@ import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
-import DifferentialGeometry.Tensor.SlotAlgebra
+import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -31,7 +32,7 @@ open DifferentialGeometry.TensorMetric
     reLower reLowerPair reLowerPairSq_le reLowerDefSq_le)
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold _root_.Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection

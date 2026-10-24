@@ -38,7 +38,7 @@ local instance instMetricC_GAF7za
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageOne_edgeZM_GAF7
+theorem stageOne_edgeZM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -78,7 +78,7 @@ theorem gaf02_stageOne_edgeZM_GAF7
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst
           (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p))| ≤ ρ j.1 / 32 := by
-  have h := gaf02_stageOne_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel hsel Pst
+  have h := stageOne_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel hsel Pst
     hPstQ hsg hnear hc0 hc hcum
   have hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
@@ -88,7 +88,7 @@ theorem gaf02_stageOne_edgeZM_GAF7
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p))| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := gaf02_familyZM_GAF7 P _ hZM
+  have hfam := familyZM P _ hZM
   exact ⟨hZM, hfam.1, hfam.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

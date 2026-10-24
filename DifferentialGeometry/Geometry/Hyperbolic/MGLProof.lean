@@ -31,11 +31,11 @@ private theorem mglB_ball_one_subset_ball_two (H : FiniteVolumeHyperbolicModel.{
       rw [← ENNReal.ofReal_add zero_le_one zero_le_one]
       norm_num
 
-theorem exists_thick_ball_volume_lower_C12X :
+theorem exists_thick_ball_volume_lower :
     ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
       ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2 := by
-  obtain ⟨ε, hε, hA⟩ := exists_thick_uniformization_C12X.{u}
-  obtain ⟨c, hc, hB⟩ := exists_ballVolume_lower_of_thick_C12X.{u} hε
+  obtain ⟨ε, hε, hA⟩ := exists_thick_uniformization.{u}
+  obtain ⟨c, hc, hB⟩ := exists_ballVolume_lower_of_thick.{u} hε
   refine ⟨1, c, one_pos, hc, fun H => ?_⟩
   obtain ⟨Γ, _, _, e, he, hmetric, x, hx⟩ := hA H
   refine ⟨e (Quotient.mk _ x), fun y hy => (hB H Γ e he hmetric x hx).trans ?_⟩

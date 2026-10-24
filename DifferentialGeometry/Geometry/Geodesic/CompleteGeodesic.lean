@@ -31,7 +31,7 @@ variable {E H M : Type*}
 omit [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_complete_unit_geodesic_S92
+theorem exists_complete_unit_geodesic
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete (I := I) g)
     (p : M) (v : TangentSpace I p) (hv : g.inner p v v = 1) :
     ∃ Γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ Γ ∧ IsGeodesic (I := I) g Γ ∧ Γ 0 = p ∧

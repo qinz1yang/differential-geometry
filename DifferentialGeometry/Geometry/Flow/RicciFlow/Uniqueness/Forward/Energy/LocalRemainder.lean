@@ -14,7 +14,7 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connect
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

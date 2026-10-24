@@ -1,5 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private exists_horn_cutoff_record_of_fineCutNecks_of_le fineCutNecks_of_le
   hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq from

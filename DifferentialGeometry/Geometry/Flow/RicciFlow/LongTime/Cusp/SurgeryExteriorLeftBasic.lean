@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +11,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem ker_comp_image_CPD8 {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B]
+theorem ker_comp_image {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B]
     [TopologicalSpace X] (e : A ≃ₜ B) (SA : Set A) (SB : Set B) (h : e '' SA = SB)
     (f : C(X, SA)) (f' : C(X, SB)) (hf : ∀ y, (f' y).1 = e (f y).1) (x : X) :
     (FundamentalGroup.map f' x).ker = (FundamentalGroup.map f x).ker := by
@@ -21,21 +22,21 @@ theorem ker_comp_image_CPD8 {A B X : Type*} [TopologicalSpace A] [TopologicalSpa
   rw [this]
   exact kernel_comp_homeomorph k f x
 
-theorem agrees_cast_CPD8 {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+theorem agrees_cast {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     {Hm : Type*} [TopologicalSpace Hm] {T₀ : ℝ}
     {m : ∀ t : ℝ, T₀ ≤ t → Hm → (postStage T t).Carrier} {N : ℕ} {J : Set ℝ} {U : Set Hm}
     {Fs Ls : Fin ((T.history N).eventCount + 1)} {hFL : Fs ≤ Ls}
-    (D : LocalDatum_CPD6 T T₀ m N J U Fs Ls hFL) {u : ℝ} (hu : u ∈ J) {y : Hm} (hy : y ∈ U)
+    (D : LocalDatum T T₀ m N J U Fs Ls hFL) {u : ℝ} (hu : u ∈ J) {y : Hm} (hy : y ∈ U)
     {j : Fin ((T.history N).eventCount + 1)}
     (hj : (T.history N).activeStage ⟨u, (D.hJ u hu).2.1, (D.hJ u hu).2.2⟩ = j)
     (h1 : Fs ≤ j) (h2 : j ≤ Ls) :
     (T.history N).backwardSurvivorMap Fs Ls hFL j h1 h2 (D.z (u, y)) =
-      carrierHomeo_CPD2 ((postStage_eq_stage_active_CPD2 T N ⟨u, (D.hJ u hu).2.1, (D.hJ u hu).2.2⟩).trans
+      carrierHomeo ((postStage_eq_stage_active T N ⟨u, (D.hJ u hu).2.1, (D.hJ u hu).2.2⟩).trans
         (congrArg (T.history N).stage hj)) (m u (D.hJ u hu).1 y) := by
   subst hj
-  exact (carrierHomeo_eq_of_heq_CPD2 _ _ _ (D.agrees u hu y hy).symm).symm
+  exact (carrierHomeo_eq_of_heq _ _ _ (D.agrees u hu y hy).symm).symm
 
-theorem exists_event_split_CPD8 (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) (h0 : 0 ≤ τ)
+theorem exists_event_split (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) (h0 : 0 ≤ τ)
     (h1 : τ ≤ H.horizon) (k : Fin (H.eventCount + 1)) (hk : H.time k = τ) :
     ∃ j : Fin H.eventCount, H.time j.succ = τ ∧ H.activeStage ⟨τ, h0, h1⟩ = j.succ ∧
       ∀ (t : ℝ) (h0' : 0 ≤ t) (h1' : t ≤ H.horizon), H.time j.castSucc < t → t < τ →

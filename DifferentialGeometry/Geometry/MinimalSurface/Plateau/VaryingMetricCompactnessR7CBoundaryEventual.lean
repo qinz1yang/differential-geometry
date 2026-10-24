@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopology M]
+theorem eventually_boundary_dyadic_decay [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)
     (hCB : C ⊆ interior B)
@@ -33,7 +33,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
         (∫ z in closedBall c (s₀ / 2 ^ (K + k)) ∩ closedBall (0 : ℂ) 1,
           diskMapEnergyDensity G (diskExtension (u n)) z) ≤ θd ^ k * ε₀ := by
   obtain ⟨W, Ghat, O, _, hCO, hOW, hWB, _, _, hGle, hgerm⟩ :=
-    exists_completion_buffer_R7C hdim G hC hCB
+    exists_completion_buffer hdim G hC hCB
   have hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x := by
     intro x hx
     have h := (hgerm x hx).self_of_nhds
@@ -55,10 +55,10 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
   have hΓ' : IsSmoothEmbeddedLoop (E := E) Γ' :=
     hΓ.of_lift_through_localDiffeomorph (DifferentialGeometry.isLocalDiffeomorph_subtype_val W)
       Γ' (fun _ => rfl)
-  obtain ⟨η, hη, hev⟩ := courant_lebesgue_equicontinuity_varying_R7A hrel hΓ θ hθ hu huB huθ
+  obtain ⟨η, hη, hev⟩ := courant_lebesgue_equicontinuity_varying hrel hΓ θ hθ hu huB huθ
     hΛ0 hA (ε := 1 / 2) (by norm_num)
   obtain ⟨K, θd, ε₀, s₀, hθ0, hθ1, hε₀, hs₀, hs₀8, hdec⟩ :=
-    boundary_dyadic_decay_R7C Ghat Γ' hΓ' (Λ := 4) (E₀ := 2 * Λ) (η := η / 2) (by norm_num)
+    boundary_dyadic_decay Ghat Γ' hΓ' (Λ := 4) (E₀ := 2 * Λ) (η := η / 2) (by norm_num)
       (by linarith) (half_pos hη)
   refine ⟨K, θd, ε₀, s₀, hθ0, hθ1, hε₀, hs₀, hs₀8, ?_⟩
   filter_upwards [hev, hrel (1 / 2) (by norm_num)] with n hn hrn
@@ -76,12 +76,12 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     linarith
   have huO : range (u n) ⊆ O := (huC n).trans hCO
   have huW : range (u n) ⊆ (W : Set M) := huO.trans hOW
-  set u' : C(closedDisk, W) := liftToOpen_AT (u n) huW with hu'def
+  set u' : C(closedDisk, W) := liftToOpen (u n) huW with hu'def
   have hu' : ∀ z, (u' z : M) = u n z := fun _ => rfl
   obtain ⟨σ, hσ, htr⟩ := (hu n).trace
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk (Gn n) hΓ (u n)
     (hu n).smoothInterior (hu n).conformal (hu n).harmonic σ htr
-  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
+  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen hQ huW
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
   have hfix : ∀ j, σ (θ j) = θ j := by
     intro j
@@ -89,7 +89,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     have h := congrArg (fun f : freeLoop M => f (θ j)) htr
     change diskTrace (u n) (θ j) = Γ (σ (θ j)) at h
     rw [← h, huθ n j]
-  obtain ⟨ψ, hψc, hψl, hψm, hψp⟩ := exists_monotone_lift_of_three_fixed_R7C hσ θ hθ hfix
+  obtain ⟨ψ, hψc, hψl, hψm, hψp⟩ := exists_monotone_lift_of_three_fixed hσ θ hθ hfix
   let ψL : CircleDeg1Lift := ⟨⟨ψ, hψm⟩, hψp⟩
   have hψLc : Continuous ψL := hψc
   have htr' : ∀ t : ℝ, u' (diskBoundary (t : loopCircle)) = Γ' ((ψL t : ℝ) : loopCircle) := by
@@ -99,7 +99,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     have h := congrArg (fun f : freeLoop M => f (t : loopCircle)) htr
     change u n (diskBoundary (t : loopCircle)) = Γ (σ (t : loopCircle)) at h
     rw [h, hψl]
-  have hinc := lift_increment_lt_of_circle_modulus_R7C hψc hψl (by norm_num)
+  have hinc := lift_increment_lt_of_circle_modulus hψc hψl (by norm_num)
     (hn σ hσ htr)
   have hmod : ∀ a b : ℝ, a ≤ b → b - a ≤ η / 2 → ψL b - ψL a ≤ 2 / 3 := by
     intro a b hab hba
@@ -108,7 +108,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     linarith
   have hdens : ∀ z, diskMapEnergyDensity Ghat (diskExtension u') z =
       diskMapEnergyDensity G (diskExtension (u n)) z :=
-    diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO u' hu'
+    diskMapEnergyDensity_lift_eq W Ghat hagree huO u' hu'
   have hpt : ∀ z, diskMapEnergyDensity G (diskExtension (u n)) z ≤
       2 * diskMapEnergyDensity (Gn n) (diskExtension (u n)) z := by
     intro z
@@ -122,7 +122,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
     unfold riemannianDiskArea riemannianArea
     apply integral_congr_ae
     filter_upwards [ae_disk_interior] with z hz
-    exact diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A (Gn n) ((hu n).conformal z hz)
+    exact diskMapEnergyDensity_eq_areaDensity_of_conformal (Gn n) ((hu n).conformal z hz)
   have hE' : (∫ z in closedBall (0 : ℂ) 1, diskMapEnergyDensity Ghat (diskExtension u') z) ≤
       2 * Λ := by
     rw [integral_congr_ae (Eventually.of_forall hdens)]
@@ -149,7 +149,7 @@ theorem eventually_boundary_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
       ext t
       have h := congrArg (fun f : freeLoop W => (f t : M)) htrw
       exact h
-    exact local_quasi_minimality_R7C W Ghat hup hlo hagree (hu n) huO u' hu' w hwΓ' hwL
+    exact local_quasi_minimality W Ghat hup hlo hagree (hu n) huO u' hu' w hwΓ' hwL
       isClosed_closedBall (fun z hz => hwout z (le_of_lt (not_le.mp hz)))
   intro c hc k
   have h := hdec u' L hL ψL hψLc htr' hmod hE' hqm c hc k

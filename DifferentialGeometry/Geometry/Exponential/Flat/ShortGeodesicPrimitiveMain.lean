@@ -7,7 +7,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusModel Torus)
+theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g x v w w v = 0) :
     ∃ loop : freeLoop Torus,
@@ -18,8 +18,8 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
       ∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1) := by
   obtain ⟨F, v₁, v₂, hFc, hFs, hli, hfib, -, hsm, hgeo⟩ :=
-    exists_exp_lattice_torus_CPA2 g hflat ((1 : Circle), (1 : Circle))
-  obtain ⟨h, hh⟩ := exists_homeo_of_lattice_cover_CPA2 F v₁ v₂ hFc hFs hli hfib
+    exists_exp_lattice_torus g hflat ((1 : Circle), (1 : Circle))
+  obtain ⟨h, hh⟩ := exists_homeo_of_lattice_cover F v₁ v₂ hFc hFs hli hfib
   let φC : C(loopCircle, Circle) := (phiC : C(loopCircle, Circle))
   let sl : C(Circle, Torus) := Circle.slopeContinuousMap ![1, 0]
   let hC : C(Torus, Torus) := (h : C(Torus, Torus))
@@ -39,8 +39,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
     change h _ = h (sl (φC 0))
     rw [hbase]
   refine ⟨loop, ?_, ?_, ?_, ?_⟩
-  ·
-    have hin : Function.Injective (sl.comp φC) := by
+  · have hin : Function.Injective (sl.comp φC) := by
       intro x y hxy
       have := congrArg Prod.fst hxy
       simpa [sl, φC, Circle.slopeContinuousMap, Circle.slopeMap] using this
@@ -77,7 +76,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
       ((congrArg sl hφ0).trans hs1) hh'
     have hcl : loopDegreeClass loop 1 =
         FundamentalGroup.mapOfEq loop rfl (loopDegreeClass (ContinuousMap.id loopCircle) 1) :=
-      loopDegreeClass_comp_CPA2 loop (ContinuousMap.id loopCircle)
+      loopDegreeClass_comp loop (ContinuousMap.id loopCircle)
     have key : loopDegreeClass loop 1 =
         e₁ (FundamentalGroup.mapOfEq sl hs1 b) := by
       refine hcl.trans ?_

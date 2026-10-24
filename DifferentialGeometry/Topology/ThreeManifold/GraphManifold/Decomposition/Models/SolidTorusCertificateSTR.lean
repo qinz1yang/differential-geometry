@@ -9,25 +9,25 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def geometry_STR : StageCutGeometry74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) where
-  rows := rows_STR
-  cover := cover_STR
-  faces := faces_STR
-  rims := rims_STR
-  corners := corners_STR
+def geometry : StageCutGeometry74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) where
+  rows := rows
+  cover := cover
+  faces := faces
+  rims := rims
+  corners := corners
 
-theorem rows_assembled_STR : ∃ Rw : FC39RowsV2 Wc X135Radial.boundary,
-    StageRowsLink74 (stageGeometry_STR ballZeroDomainsL_STR)
-      (cutChoice_STR ballZeroDomainsL_STR) Rw :=
-  rows_of_smooth_stage_geometry74 _ _ geometry_STR
+theorem rows_assembled : ∃ Rw : Rows Wc RadialBand.boundary,
+    StageRowsLink74 (stageGeometry ballZeroDomainsL)
+      (cutChoice ballZeroDomainsL) Rw :=
+  rows_of_smooth_stage_geometry74 _ _ geometry
 
-theorem strongCertificate_STR : Nonempty (StrongCertificate Wc X135Radial.boundary) := by
-  obtain ⟨Rw, -⟩ := rows_assembled_STR
-  exact exists_strongCertificate_of_rows_GFIN Rw
+theorem strongCertificate : Nonempty (StrongCertificate Wc RadialBand.boundary) := by
+  obtain ⟨Rw, -⟩ := rows_assembled
+  exact exists_strongCertificate_of_rows Rw
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,7 +31,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -43,15 +43,15 @@ theorem frontier_M₁_unconditional_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     frontier C.toChain.M₁_BIFc =
-      (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i := by
-  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
-  exact C.frontier_M₁_of_defining_BGR Zd hrd hrd4 hrdc hprem hθ
+      (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i := by
+  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
+  exact C.frontier_M₁_of_defining Zd hrd hrd4 hrdc hprem hθ
 
-theorem zeroDefining_domain_frontier_BGR (hεr : εr < 1 / 2) :
-    ∃ F : S.ZeroIdx_BAUGC → W.Carrier → ℝ, (∀ k, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (F k)) ∧
-      (∀ k, C.toChain.actualZeroDomain_BIFc k = {p | F k p ≤ 0}) ∧
-      ∀ k, frontier (C.toChain.actualZeroDomain_BIFc k) = {p | F k p = 0} := by
-  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
+theorem zeroDefining_domain_frontier (hεr : εr < 1 / 2) :
+    ∃ F : S.ZeroIdx → W.Carrier → ℝ, (∀ k, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (F k)) ∧
+      (∀ k, C.toChain.actualZeroDomain k = {p | F k p ≤ 0}) ∧
+      ∀ k, frontier (C.toChain.actualZeroDomain k) = {p | F k p = 0} := by
+  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   exact ⟨Zd.defFn, Zd.defFn_smooth, Zd.domain_eq, fun k => (Zd.frontier_eq k).trans (Zd.face_eq k)⟩
 
 end BoundaryGaf02ChainE

@@ -14,7 +14,7 @@ section Algebra
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
-theorem ricci_eq_of_normSq_le_O7 [T2Space M] (g : SmoothRiemannianMetric ThreeModel M) (x : M)
+theorem ricci_eq_of_normSq_le [T2Space M] (g : SmoothRiemannianMetric ThreeModel M) (x : M)
     (h : normSq0S g x 2 (metricRicciAt g x) ≤ (metricScalarAt g x) ^ 2 / 3) :
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor g x v w = metricScalarAt g x / 3 * g.inner x v w := by
@@ -88,7 +88,7 @@ variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
 omit [SigmaCompactSpace V] in
-theorem continuousOn_ricci_add_metric_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}
+theorem continuousOn_ricci_add_metric (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}
     (hab : a ≤ b)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
       (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab)))
@@ -113,12 +113,12 @@ theorem continuousOn_ricci_add_metric_O7 (g : ℝ → SmoothRiemannianMetric Thr
   refine h.congr fun s _ => ?_
   simp only [metricRicciAt_apply_eq_ricciTensor, Pi.add_apply, Pi.mul_apply]
 
-theorem ricci_of_scalar_eq_flow_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b σ₀ : ℝ}
+theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b σ₀ : ℝ}
     (hab : a < b) (hpos : 0 < σ₀ + a)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
       (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab.le)))
     (hR : ∀ s ∈ Icc a b, ∀ x, metricScalarAt (g s) x = -3 / (2 * (σ₀ + s))) :
-    ∀ s ∈ Icc a b, RicciEqualsMetricMultiple_S13 (g s) (-(2 * (σ₀ + s))⁻¹) := by
+    ∀ s ∈ Icc a b, RicciEqualsMetricMultiple (g s) (-(2 * (σ₀ + s))⁻¹) := by
   let S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeModel) (M := V)
       (RealTimeInterval.closed a b hab.le) := { base.metric := g }
   have hint : ∀ s ∈ Ioo a b, ∀ x (v w : TangentSpace ThreeModel x),
@@ -154,12 +154,12 @@ theorem ricci_of_scalar_eq_flow_O7 (g : ℝ → SmoothRiemannianMetric ThreeMode
       rw [this]
       have : 3 / (2 * (σ₀ + s) ^ 2) = 2 * (3 / (4 * (σ₀ + s) ^ 2)) := by field_simp; ring
       linarith
-    have hE := ricci_eq_of_normSq_le_O7 (g s) x hnorm v w
+    have hE := ricci_eq_of_normSq_le (g s) x hnorm v w
     rw [hE, hR s (Ioo_subset_Icc_self hs) x]
     field_simp
     ring
   intro s hs x v w
-  have hc := continuousOn_ricci_add_metric_O7 g hab.le hS hpos x v w
+  have hc := continuousOn_ricci_add_metric g hab.le hS hpos x v w
   have hzero : ricciTensor (g s) x v w + (2 * (σ₀ + s))⁻¹ * (g s).inner x v w = 0 := by
     have hcl : s ∈ closure (Ioo a b) := by rw [closure_Ioo hab.ne]; exact hs
     have hsub : Ioo a b ⊆ Icc a b := Ioo_subset_Icc_self
@@ -177,7 +177,7 @@ theorem ricci_of_scalar_eq_flow_O7 (g : ℝ → SmoothRiemannianMetric ThreeMode
   linarith
 
 omit [SigmaCompactSpace V] in
-theorem continuousOn_scalar_time_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}
+theorem continuousOn_scalar_time (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}
     (hab : a ≤ b)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
       (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab))) (y : V) :

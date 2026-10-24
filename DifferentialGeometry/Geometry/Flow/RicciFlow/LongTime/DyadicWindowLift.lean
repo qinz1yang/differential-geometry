@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem dyadic_window_lift_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem dyadic_window_lift {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -26,14 +27,14 @@ theorem dyadic_window_lift_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          ckErr_S45 H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          metricPullbackError H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              ckErr_S45 H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              metricPullbackError H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -57,14 +58,14 @@ theorem dyadic_window_lift_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
         ∀ k : ℕ, k ≤ ⌈b⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * b⁻¹),
-          ckErr_S45 H (postMetric F.observation t) t⁻¹ g₁ k p < b) →
+          metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < b) →
       ∃ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
         (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R), f t h0 p = g₁ p) ∧
         ∀ s (hs : s ∈ Icc t t₂),
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
           Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
           (∀ k' : ℕ, k' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
+            metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
   ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
     (_ : b ≤ (F.tower.history n).horizon)

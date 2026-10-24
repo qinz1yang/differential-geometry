@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
 import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

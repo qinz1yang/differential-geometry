@@ -8,6 +8,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTr
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciConnectionDifferenceFirstOrderBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 
 noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
@@ -5368,7 +5369,7 @@ private theorem sharp_eq_slot0
           (metricComparisonEndomorphismField (I := I) (M := M) g g₁)).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x
         (metricComparisonEndomorphism (I := I) g g₁ x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (metricComparisonEndomorphism (I := I) g g₁ x) om w]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (sharpFlatEndoCc (I := I) g g₁).toSection x) om =

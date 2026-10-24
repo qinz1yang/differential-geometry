@@ -29,44 +29,26 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.CoordinateSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLocal
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -192,8 +174,7 @@ theorem exists_unitNormal_closedGeodesic_dim_two
       ν t = c k • ξ (t - k * ℓ) := by
     intro k t ht
     rcases eq_or_lt_of_le ht.2 with htop | hlt
-    ·
-      have hfl : ⌊t / ℓ⌋ = k + 1 := by
+    · have hfl : ⌊t / ℓ⌋ = k + 1 := by
         rw [Int.floor_eq_iff, htop]
         constructor
         · rw [le_div_iff₀ hℓ]; push_cast; linarith

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem uniform_defect_core_S103 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem uniform_defect_core {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
     [T2Space M] (gs : SmoothRiemannianMetric I M) (Q D : ℝ → (x : M) → TangentSpace I x → ℝ)
@@ -101,14 +101,14 @@ theorem uniform_defect_core_S103 {E : Type*} [NormedAddCommGroup E] [NormedSpace
       nlinarith
     linarith
 
-theorem defect_open_stage_S103 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem defect_open_stage (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {s s' : ℝ} (hss' : s < s') (hdom : Icc s s' ⊆ K.stageDomain j)
     (hlt : ∀ r ∈ Icc s s', r < K.horizon) {η : ℝ} (hη : 0 < η) (T : Set (K.stage j).Carrier)
-    (h0 : ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt_S85 K j z V (η / 2) s) :
+    (h0 : ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt K j z V (η / 2) s) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ s' - s ∧
-      ∀ r ∈ Icc s (s + ε), ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt_S85 K j z V η r := by
-  obtain ⟨hR, hG⟩ := ricci_jointly_continuous_S103 K j hdom hlt
-  refine uniform_defect_core_S103 (K.stageMetric j s)
+      ∀ r ∈ Icc s (s + ε), ∀ z ∈ T, ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r := by
+  obtain ⟨hR, hG⟩ := ricci_jointly_continuous K j hdom hlt
+  refine uniform_defect_core (K.stageMetric j s)
     (fun r x V => (K.stageMetric j r).inner x V V)
     (fun r x V => 2 * r * ricciTensor (K.stageMetric j r) x V V + (K.stageMetric j r).inner x V V)
     hss' hG ?_ (fun r x V c => metric_smul2 _ c V) ?_ (fun x V => rfl) hη T h0
@@ -117,25 +117,25 @@ theorem defect_open_stage_S103 (K : ObservedHistory.{u}) (j : Fin (K.eventCount 
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
 
-theorem defectAll_of_stage_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem defectAll_of_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} {j : Fin (K.eventCount + 1)}
-    (hact : actS_S70 K r = j)
-    (h : ∀ (h : j0 ≤ j), ∀ x ∈ B, ∀ z : (K.stage j).Carrier, TrackedAt_S70 K h J x z →
-      ∀ V : TangentSpace ThreeModel z, DefectAt_S85 K j z V η r) :
-    DefectAllAt_S85 K j0 J B η r := by
+    (hact : actS K r = j)
+    (h : ∀ (h : j0 ≤ j), ∀ x ∈ B, ∀ z : (K.stage j).Carrier, TrackedAt K h J x z →
+      ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r) :
+    DefectAllAt K j0 J B η r := by
   subst hact
   exact h
 
-theorem hopen_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem hopen (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t : ℝ} (hη : 0 < η) (ht0 : 0 < t)
     (h2t : 2 * t ≤ K.horizon) :
-    ∀ s ∈ Ico t (2 * t), WeakAt_S85 K j0 J B (η / 2) s →
-      ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Icc s (s + ε), WeakAt_S85 K j0 J B η r := by
+    ∀ s ∈ Ico t (2 * t), WeakAt K j0 J B (η / 2) s →
+      ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Icc s (s + ε), WeakAt K j0 J B η r := by
   intro s hs hW
   have hs0 : s ∈ Icc (0 : ℝ) K.horizon := ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hsh : s < K.horizon := by linarith [hs.2]
-  obtain ⟨ε₁, hε₁, hεh, hact⟩ := exists_actS_eq_right_S70 K hs0 hsh
-  obtain ⟨j, hj⟩ : ∃ j, actS_S70 K s = j := ⟨_, rfl⟩
+  obtain ⟨ε₁, hε₁, hεh, hact⟩ := exists_actS_eq_right K hs0 hsh
+  obtain ⟨j, hj⟩ : ∃ j, actS K s = j := ⟨_, rfl⟩
   obtain ⟨hle, hsurv⟩ := hW.1
   have hle' : j0 ≤ j := hj ▸ hle
   have hrange : ∀ r ∈ Icc s (s + ε₁), r ∈ Icc (0 : ℝ) K.horizon := fun r hr =>
@@ -143,18 +143,18 @@ theorem hopen_S103 (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : 
   have hdom : Icc s (s + ε₁ / 2) ⊆ K.stageDomain j := by
     intro r hr
     have hr' : r ∈ Icc s (s + ε₁) := ⟨hr.1, by linarith [hr.2]⟩
-    have h1 := actS_mem_stageDomain_S85 K (hrange r hr')
+    have h1 := actS_mem_stageDomain K (hrange r hr')
     rwa [hact r hr', hj] at h1
   have hlt : ∀ r ∈ Icc s (s + ε₁ / 2), r < K.horizon := fun r hr => by
     linarith [hr.2]
-  let T : Set (K.stage j).Carrier := {z | ∃ x ∈ B, TrackedAt_S70 K hle' J x z}
-  have hdefs := defectAllAt_transport_S85 K j0 J B hj hW.2
-  obtain ⟨ε, hε, hεle, hmain⟩ := defect_open_stage_S103 K j (s := s) (s' := s + ε₁ / 2)
+  let T : Set (K.stage j).Carrier := {z | ∃ x ∈ B, TrackedAt K hle' J x z}
+  have hdefs := defectAllAt_transport K j0 J B hj hW.2
+  obtain ⟨ε, hε, hεle, hmain⟩ := defect_open_stage K j (s := s) (s' := s + ε₁ / 2)
     (by linarith) hdom hlt hη T (fun z ⟨x, hx, hz⟩ V => hdefs hle' x hx z hz V)
   refine ⟨ε, hε, fun r hr => ?_⟩
   have hr' : r ∈ Icc s (s + ε₁) := ⟨hr.1, by linarith [hr.2, hεle]⟩
-  have hrj : actS_S70 K r = j := (hact r hr').trans hj
-  refine ⟨survAt_of_actS_eq_S85 K j0 J B (hact r hr').symm hW.1, ?_⟩
-  exact defectAll_of_stage_S103 K j0 J B hrj fun _ x hx z hz V => hmain r hr z ⟨x, hx, hz⟩ V
+  have hrj : actS K r = j := (hact r hr').trans hj
+  refine ⟨survAt_of_actS_eq K j0 J B (hact r hr').symm hW.1, ?_⟩
+  exact defectAll_of_stage K j0 J B hrj fun _ x hx z hz V => hmain r hr z ⟨x, hx, hz⟩ V
 
 end DifferentialGeometry.RicciFlow.LongTime

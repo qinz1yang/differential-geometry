@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayTRpcP6KA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdistL_large_of_TR_pc_P6KA :
+theorem hdistL_large_of_TR_pc :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ},
@@ -28,7 +29,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -61,7 +62,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -74,13 +75,13 @@ theorem hdistL_large_of_TR_pc_P6KA :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -129,7 +130,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
                 riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
-  obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_pc_P6KA.{u}
+  obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_pc.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr hC2 hDm hacc hm hδlim hK hfamT T r hT hr ind c hc Kh Tn pT
     hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS
@@ -162,10 +163,10 @@ theorem hdistL_large_of_TR_pc_P6KA :
       · rw [ENNReal.ofReal_of_nonpos
           (div_nonpos_of_nonpos_of_nonneg (by linarith only [h0]) (Real.sqrt_nonneg _))]
         exact zero_le
-  have hb := betaStar_P6BB (Ctime := Ctime) (Cball := fun _ => 0)
+  have hb := betaStar (Ctime := Ctime) (Cball := fun _ => 0)
     (Cgrid := fun r T => 9 * Ktr r T)
   have hstay := hST (Cball := fun _ => 0) (Cgrid := fun r T => 9 * Ktr r T)
-    (β := fun r T => gridStep_P6BB Ctime (fun _ => 0) (fun r T => 9 * Ktr r T) r T)
+    (β := fun r T => gridStep Ctime (fun _ => 0) (fun r T => 9 * Ktr r T) r T)
     (zero_le_one.trans hC2) hDm hacc hm hδlim hb.1 hb.2 hK (fun _ _ => le_rfl) hfamT
     T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm
     seedTrace σ y R hsT has (fun k => L k / 2) hRdef hRpos hRr hL2 hsel hgood2 haS hTnS hroom
@@ -175,8 +176,8 @@ theorem hdistL_large_of_TR_pc_P6KA :
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
   have hQ9 : 9 * Ktr r T ≤ Q := hQ ▸ (le_max_left _ _).trans (le_max_left _ _)
   filter_upwards [hstay, haS (2 * T) (mul_pos two_pos hT),
-    hL.eventually_ge_atTop (16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 + 2 * T),
-    hradii.eventually_ge_atTop (8 * T * Real.sqrt (cDist_P6DL2 C2 Q))]
+    hL.eventually_ge_atTop (16 * Real.sqrt (cDist C2 Q) + 2 + 2 * T),
+    hradii.eventually_ge_atTop (8 * T * Real.sqrt (cDist C2 Q))]
     with k hstk haSk hLk hRk
   intro p' q hq hcross h1 h2
   have hcs : (Kh k).time (i k).castSucc < (Kh k).time (i k).succ :=
@@ -189,7 +190,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
     linarith only [h0, h00]
   have hTR0 : 0 < T / R k := div_pos hT hRk0
   have e2 : 2 * T / R k = T / R k + T / R k := by ring
-  have hsc0 := Real.sqrt_nonneg (cDist_P6DL2 C2 Q)
+  have hsc0 := Real.sqrt_nonneg (cDist C2 Q)
   filter_upwards [hstk p' q hq hcross,
     Ioo_mem_nhdsLT (show max ((Kh k).time (i k).castSucc) ((σ k : ℝ) - T / R k) <
       (Kh k).time (i k).succ from max_lt hcs (by linarith only [hσ', hTR0]))] with t hst hti
@@ -201,15 +202,15 @@ theorem hdistL_large_of_TR_pc_P6KA :
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hth⟩
   have htt : (tt : ℝ) = t := rfl
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt ht1.le hti.2
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt ht1.le hti.2
   have htσ : tt ≤ σ k := by
     change t ≤ (σ k : ℝ)
     exact hti.2.le.trans (le_of_eq hσ'.symm)
-  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt_P6JW he p'
-  obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt_P6JW he z
+  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt he p'
+  obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt he z
   have hzy : z' ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage tt) tt) y'
       (r / Real.sqrt (R k)) := by
-    rw [ObservedHistory.ball_transport_P6BB he htt z' y' z p' hz' hy',
+    rw [ObservedHistory.ball_transport he htt z' y' z p' hz' hy',
       ObservedHistory.stageMetric_castSucc_apply]
     exact hz
   obtain ⟨-, -, a₁, ha₁t, ha₁eq, hreg⟩ := htr' tt htt y' hy'
@@ -240,7 +241,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
     let sI : Icc (0 : ℝ) (Kh k).horizon := ⟨s, hs0, hsh⟩
     have hsI : (sI : ℝ) = s := rfl
     have hes : (Kh k).activeStage sI = (i k).castSucc :=
-      (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) sI (hτ3.le.trans hs.1)
+      (Kh k).activeStage_eq_of_mem_slab (i k) sI (hτ3.le.trans hs.1)
         (lt_of_le_of_lt hs.2 hti.2)
     have ha₁s : a₁ ≤ sI := by
       change (a₁ : ℝ) ≤ s
@@ -250,26 +251,26 @@ theorem hdistL_large_of_TR_pc_P6KA :
       exact hs.2
     have hAz : HEq (A₁.point ((Kh k).activeStage sI) ((Kh k).activeStage_mono ha₁s)
         ((Kh k).activeStage_mono hst')) z :=
-      (trace_point_heq_P6DL2 (a := a₁) (t := tt) (hat := ha₁t) A₁ ha₁s hst'
+      (trace_point_heq (a := a₁) (t := tt) (hat := ha₁t) A₁ ha₁s hst'
         (hes.trans he.symm)).trans hz'
     have haSs : aSeed k ≤ sI := haSa₁.trans ha₁s
     have hsTn : sI ≤ Tn k := (hst'.trans htσ).trans (hsT k)
-    obtain ⟨hd, hsc, -⟩ := (Kh k).transport_at_stage_P6JW (haT k) (seedTrace k) haSs hsTn hes
+    obtain ⟨hd, hsc, -⟩ := (Kh k).transport_at_stage (haT k) (seedTrace k) haSs hsTn hes
       hsI _ z hAz h1 h2
-    have hb9 := (Kh k).hgrid_of_isTracedRegion_P6BB hRk0 (hK r T) (htr' tt htt y' hy') hzy ha₁t
+    have hb9 := (Kh k).hgrid_of_isTracedRegion hRk0 (hK r T) (htr' tt htt y' hy') hzy ha₁t
       (le_of_eq ha₁eq.symm) A₁ sI ha₁s hst'
     rw [hsc, ObservedHistory.stageMetric_castSucc_apply] at hb9
     refine ⟨hb9.trans (mul_le_mul_of_nonneg_right hQ9 hRk0.le), ?_⟩
     have h := hstay' sI ha₁s hst'
     rw [hd, ObservedHistory.stageMetric_castSucc_apply] at h
     exact h
-  have hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt (R k) := by
+  have hE1 : 8 * T * Real.sqrt (cDist C2 Q) ≤ Real.sqrt (R k) := by
     have hsR := Real.sqrt_nonneg (R k)
     linarith only [hRk, hsR]
-  have hE2 : 16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 ≤ L k := by
+  have hE2 : 16 * Real.sqrt (cDist C2 Q) + 2 ≤ L k := by
     linarith only [hLk, hT]
   obtain ⟨ℓ, K, h, hℓ, hℓM, hℓr, hKℓ, hKr, hKC, hh, hbud, hLc, hLs, hdrift⟩ :=
-    large_numerics_P6DL2 Ctime hC2 hQ1 hR1 hT hE1 hE2
+    large_numerics Ctime hC2 hQ1 hR1 hT hE1 hE2
   have hLk1 : 1 ≤ L k := by
     linarith only [hE2, hsc0]
   have haτ : (aSeed k : ℝ) ≤ τ := by
@@ -288,7 +289,7 @@ theorem hdistL_large_of_TR_pc_P6KA :
     have hτ1' : 1 ≤ τ := (hone k).trans haτ
     have hprod := mul_le_mul hQR hτ1' zero_le_one (zero_le_one.trans hQR)
     linarith only [hprod]
-  have hmain := (Kh k).hdistL_large_single_P6DL2 (haT k) (hsT k) (has k) (hsm k) (hclock k)
+  have hmain := (Kh k).hdistL_large_single (haT k) (hsT k) (has k) (hsm k) (hclock k)
     (seedTrace k) (ha₀ k) (hpin k) (y k) hRk0 (hgood k) (i k) h1 h2 z (τ₀ := τ) (t := t) hτ3 hti.2
     haτ (hti.2.le.trans (le_of_eq hσ'.symm)) hLτ
     (zero_lt_one.trans_le (one_le_mul_of_one_le_of_one_le hQ1 hR1))

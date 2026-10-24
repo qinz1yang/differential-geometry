@@ -25,26 +25,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnB.trivialChain_err_fm_BCF2K
+theorem LocalPacketsOnB.trivialChain_err_fm
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) {c₃ : ℝ} (hc₃ : 0 < c₃) :
     let E : X → (X → ℝ × ℝ) := fun x j =>
-      (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x), ρ j * F.edgeB.cutoff_BAUGA j x)
+      (ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x), ρ j * F.edgeB.cutoff j x)
     (∀ j ∈ F.edgeB.centres, ∀ x, |(id (E x) j).1 -
-      ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x)| < c₃ * ρ x) ∧
+      ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x) ∧
     (∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 100 * Δ * ρ j →
-      |F.edgeB.coord_BAUGA j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
+      |F.edgeB.coord j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
         (id (E x) j).2 = ρ j) := by
   intro E
   refine ⟨fun j _ x => ?_, fun j hj x hx hη ht => ?_⟩
-  · change |ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x) -
-      ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x)| < c₃ * ρ x
+  · change |ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x) -
+      ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x
     rw [sub_self, abs_zero]
     exact mul_pos hc₃ (hρ x)
-  · change ρ j * F.edgeB.cutoff_BAUGA j x = ρ j
+  · change ρ j * F.edgeB.cutoff j x = ρ j
     have h68 : 6 * Δ ≤ 8 * Δ :=
       mul_le_mul_of_nonneg_right (by norm_num : (6 : ℝ) ≤ 8) hΔ.le
-    rw [F.edgeB.cutoff_eq_one_of_le_BCF2K hΔ hj (mem_ball.mpr hx)
+    rw [F.edgeB.cutoff_eq_one_of_le hΔ hj (mem_ball.mpr hx)
       (hη.le.trans h68) (ht.le.trans h68),
       mul_one]
 
@@ -52,10 +52,10 @@ end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_BCF2K (W : CompactCarrier.{0})
+theorem LocalPacketsOnBFRZ.strict_replacement_trivial (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -81,33 +81,33 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_BCF2K (W : CompactCa
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       (i : W.pieceInterior ⊤), i ∈ F.edgeB.centres →
       ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →
-        |F.edgeB.coord_BAUGA i q| ≤ 401 / 100 * Δ →
+        |F.edgeB.coord i q| ≤ 401 / 100 * Δ →
         F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ →
         ENNReal.ofReal 35 ≤ distanceToBoundary W g q →
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) →
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|) →
-        ∃ j ∈ F.edgeB.centres, ∃ q' : W.pieceInterior ⊤, F.edgeB.cutoff_BAUGA j q' = 1 ∧
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
+        ∃ j ∈ F.edgeB.centres, ∃ q' : W.pieceInterior ⊤, F.edgeB.cutoff j q' = 1 ∧
           q' ∈ ball i (20 * Δ * ρ i) ∧
           ∀ a θ c : ℝ, (a = 1 ∨ a = -1) → θ ≤ 1 / 100 →
             (∀ x ∈ ball i (20 * Δ * ρ i),
-              |ρ j / ρ i * F.edgeB.coord_BAUGA j x - (a * F.edgeB.coord_BAUGA i x + c)| < θ) →
-            |F.edgeB.coord_BAUGA j q| < 2 * Δ ∧ F.edgeB.cutoff_BAUGA j q = 1 ∧
-              ρ j * F.edgeB.cutoff_BAUGA j q = ρ j ∧
-              |ρ j * (F.edgeB.coord_BAUGA j q * F.edgeB.cutoff_BAUGA j q)| / ρ j < 3 * Δ := by
+              |ρ j / ρ i * F.edgeB.coord j x - (a * F.edgeB.coord i x + c)| < θ) →
+            |F.edgeB.coord j q| < 2 * Δ ∧ F.edgeB.cutoff j q = 1 ∧
+              ρ j * F.edgeB.cutoff j q = ρ j ∧
+              |ρ j * (F.edgeB.coord j q * F.edgeB.cutoff j q)| / ρ j < 3 * Δ := by
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
-  have hΔ : 2 ≤ Δ := bcf02_register_delta_BCF2K hβ₂ (hβ2.trans (by norm_num)) hΔβ
+  have hΔ : 2 ≤ Δ := register_delta hβ₂ (hβ2.trans (by norm_num)) hΔβ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
   have hc₃ : (1 : ℝ) ≤ Δ / 2 :=
     (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by simpa only [one_mul] using hΔ)
-  obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm_BCF2K hΔ0
+  obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm hΔ0
     (by norm_num : (0 : ℝ) < 1)
-  exact F.bcf02_strict_replacement_of_comparison_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc
+  exact F.strict_replacement_of_comparison W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc
     hn hT hσs hσs1 hb hs hβ2 hc₃ oM
-    (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x),
-      ρ j * F.edgeB.cutoff_BAUGA j x)) id
+    (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x),
+      ρ j * F.edgeB.cutoff j x)) id
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).1)
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).2) hERR hFM i hi q hq
     hηq htq hq35 hZ hS

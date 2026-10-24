@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,26 +13,26 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem carrierHomeo_trans_CPD6 {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h2 : B = C)
+theorem carrierHomeo_trans {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h2 : B = C)
     (a : A.Carrier) :
-    carrierHomeo_CPD2 (h1.trans h2) a = carrierHomeo_CPD2 h2 (carrierHomeo_CPD2 h1 a) := by
+    carrierHomeo (h1.trans h2) a = carrierHomeo h2 (carrierHomeo h1 a) := by
   subst h1; subst h2; rfl
 
-namespace HistEmb_CPD6
+namespace HistEmb
 
-def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb_CPD6 H K) (E2 : HistEmb_CPD6 K L) :
-    HistEmb_CPD6 H L where
+def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
+    HistEmb H L where
   le := E1.le.trans E2.le
-  stage_eq j := (E1.stage_eq j).trans (E2.stage_eq (embIdx_CPD6 E1.le j))
+  stage_eq j := (E1.stage_eq j).trans (E2.stage_eq (embIdx E1.le j))
   crossing i p q h := by
     have h2 := E2.crossing (Fin.castLE E1.le i) _ _ (E1.crossing i p q h)
-    have e1 := carrierHomeo_trans_CPD6 (E1.stage_eq i.castSucc)
-      (E2.stage_eq (embIdx_CPD6 E1.le i.castSucc)) p
-    have e2 := carrierHomeo_trans_CPD6 (E1.stage_eq i.succ)
-      (E2.stage_eq (embIdx_CPD6 E1.le i.succ)) q
+    have e1 := carrierHomeo_trans (E1.stage_eq i.castSucc)
+      (E2.stage_eq (embIdx E1.le i.castSucc)) p
+    have e2 := carrierHomeo_trans (E1.stage_eq i.succ)
+      (E2.stage_eq (embIdx E1.le i.succ)) q
     exact Eq.mpr (congrArg₂ (fun a b => (L.event (Fin.castLE (E1.le.trans E2.le) i)).RegularCrossing
       a b) e1 e2) h2
-  time_eq j := (E1.time_eq j).trans (E2.time_eq (embIdx_CPD6 E1.le j))
+  time_eq j := (E1.time_eq j).trans (E2.time_eq (embIdx E1.le j))
   horizon_le := E1.horizon_le.trans E2.horizon_le
   beyond k hk := by
     by_cases hkk : k.val ≤ K.eventCount
@@ -40,13 +41,13 @@ def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb_CPD6 H K) (E2 : HistEmb_CP
       exact this
     · exact E1.horizon_le.trans_lt (E2.beyond k (by omega))
 
-end HistEmb_CPD6
+end HistEmb
 
-def histEmbOfSame_CPD6 {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
-    HistEmb_CPD6 H K where
+def histEmbOfSame {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
+    HistEmb H K where
   le := R.count_eq.le
   stage_eq j := R.stage_eq j
-  crossing i p q h := regularCrossing_samePresentation_CPD6 (R.event_eq i) h
+  crossing i p q h := regularCrossing_samePresentation (R.event_eq i) h
   time_eq j := R.time_eq j
   horizon_le := R.horizon_eq.le
   beyond k hk := by
@@ -54,8 +55,8 @@ def histEmbOfSame_CPD6 {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
     have h2 := R.count_eq
     omega
 
-def histEmbRestrict_CPD6 (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
-    HistEmb_CPD6 (K.restrict a) K where
+def histEmbRestrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
+    HistEmb (K.restrict a) K where
   le := Nat.le_of_lt_succ (K.activeStage a).isLt
   stage_eq _ := rfl
   crossing _ _ _ h := h
@@ -71,15 +72,15 @@ def histEmbRestrict_CPD6 (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-def towerEmb_CPD6 (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
-    HistEmb_CPD6 (T.history n) (T.history N) :=
-  (histEmbOfSame_CPD6 (T.integer_restrict n N hnN).symm).trans
-    (histEmbRestrict_CPD6 (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
+def towerEmb (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
+    HistEmb (T.history n) (T.history N) :=
+  (histEmbOfSame (T.integer_restrict n N hnN).symm).trans
+    (histEmbRestrict (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
       rw [T.horizon_eq]; exact_mod_cast hnN⟩)
 
-theorem HistEmb_CPD6.activeStage_CPD6 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
+theorem HistEmb.activeStage {H K : ObservedHistory.{u}} (E : HistEmb H K)
     (t : Icc (0 : ℝ) H.horizon) :
-    embIdx_CPD6 E.le (H.activeStage t) =
+    embIdx E.le (H.activeStage t) =
       K.activeStage ⟨t.1, t.2.1, t.2.2.trans E.horizon_le⟩ := by
   symm
   apply K.activeStage_eq_of_maximal
@@ -89,10 +90,10 @@ theorem HistEmb_CPD6.activeStage_CPD6 {H K : ObservedHistory.{u}} (E : HistEmb_C
     · have := E.beyond k hkk
       exact absurd (this.trans_le hk) (not_lt.mpr t.2.2)
     · let k0 : Fin (H.eventCount + 1) := ⟨k.val, Nat.lt_succ_of_le (not_lt.mp hkk)⟩
-      have hk0 : embIdx_CPD6 E.le k0 = k := Fin.ext rfl
+      have hk0 : embIdx E.le k0 = k := Fin.ext rfl
       have : H.time k0 ≤ t.1 := by rw [E.time_eq k0, hk0]; exact hk
       have := H.le_activeStage t k0 this
       rw [← hk0]
-      exact embIdx_le_CPD6 E.le this
+      exact embIdx_le E.le this
 
 end DifferentialGeometry.RicciFlow.LongTime

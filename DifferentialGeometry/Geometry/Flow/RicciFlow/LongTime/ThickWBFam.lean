@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BGModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewLimCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeFam
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,20 +16,20 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thickWB_fam {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
-    ∃ K₀ : ℝ, 1 ≤ K₀ ∧ ∀ wstar : ℝ, 0 < wstar → ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
-      (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
+    ∃ K₀ : ℝ, 1 ≤ K₀ ∧ ∀ wstar : ℝ, 0 < wstar → ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ),
       (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k) →
-      IsWThickSequence_S13 S (K₀ * wstar) →
+      IsWThickSequence S (K₀ * wstar) →
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -49,11 +51,11 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
   clear_value δ V K₀
   have hA : ENNReal.ofReal (K₀ * wstar) ≤
       ENNReal.ofReal 2 * ballVolume H.metric H.basepoint 4 := by
-    obtain ⟨I, hI⟩ := hconvS_O32 F H S Φ C hcan δ (2 * δ⁻¹) 2 hδ (by positivity)
+    obtain ⟨I, hI⟩ := hconvS F H S Φ C hcan δ (2 * δ⁻¹) 2 hδ (by positivity)
     obtain ⟨U, hUB, hsm, hemb, hck⟩ := hI I le_rfl
     have hs : 0 < (S.slices I).time := (S.slices I).positive
-    have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox_O32 S H Φ I x) ∧
-        Function.Injective (fun x : U => sliceApprox_O32 S H Φ I x) :=
+    have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ I x) ∧
+        Function.Injective (fun x : U => sliceApprox S H Φ I x) :=
       ⟨isLocalDiffeomorph_of_injective_mfderiv _ hemb.contMDiff
         (fun q => injective_mfderiv_of_isImmersionAt _ _ _ q (hemb.isImmersion.isImmersionAt q)) rfl,
         hemb.isEmbedding.injective⟩
@@ -62,10 +64,10 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (inv_pos.mpr hδ)
     obtain ⟨r, hr, hcr, hr1, hr8, -, hup⟩ :=
-      thick_core_single_O81 hs hsm hf hUB hck hδ hacc1 H.basepoint hbase
+      thick_core_single hs hsm hf hUB hck hδ hacc1 H.basepoint hbase
     obtain ⟨ρ, hρ, hcrρ, hvolρ⟩ := hW I
     have hpt : cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
-        (postStage_eq_sliceStage_CX4 (S.slices I))) (sliceApprox_O32 S H Φ I H.basepoint) =
+        (postStage_eq_sliceStage (S.slices I))) (sliceApprox S H Φ I H.basepoint) =
         S.point I := by
       have key : ∀ {X Y Z : Type u} (e₁ : X = Y) (e₂ : Y = Z) (a : X) (b : Z),
           HEq a b → cast e₂ (cast e₁ a) = b := by
@@ -73,13 +75,13 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
         subst e₁ e₂
         exact eq_of_heq hab
       exact key _ _ _ _ (heq_of_eq (Φ.basepoint_map I))
-    have T := thickTransport_O68 (postStage_eq_sliceStage_CX4 (S.slices I))
+    have T := thickTransport (postStage_eq_sliceStage (S.slices I))
       (postMetric F.observation (S.slices I).time) (S.slices I).metric
       (postMetric_regularSlice F.observation (S.slices I)) (S.slices I).time⁻¹
-      (inv_pos.mpr (S.slices I).positive) (inv_pos.mpr hs) (sliceApprox_O32 S H Φ I H.basepoint) ρ
+      (inv_pos.mpr (S.slices I).positive) (inv_pos.mpr hs) (sliceApprox S H Φ I H.basepoint) ρ
     rw [hpt] at T
     have hcrρ' : curvatureRadius (scaleMetric (S.slices I).time⁻¹ (inv_pos.mpr hs)
-        (postMetric F.observation (S.slices I).time)) (sliceApprox_O32 S H Φ I H.basepoint) =
+        (postMetric F.observation (S.slices I).time)) (sliceApprox S H Φ I H.basepoint) =
         ENNReal.ofReal ρ := by
       rw [← T.1]; exact hcrρ
     have hρr : ρ = r := by
@@ -88,7 +90,7 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
     subst hρr
     have hvol' : ENNReal.ofReal (K₀ * wstar * ρ ^ 3) ≤ ballVolume (scaleMetric (S.slices I).time⁻¹
         (inv_pos.mpr hs) (postMetric F.observation (S.slices I).time))
-        (sliceApprox_O32 S H Φ I H.basepoint) ρ := by
+        (sliceApprox S H Φ I H.basepoint) ρ := by
       rw [← T.2]; exact hvolρ
     have hρ3 : 1 ≤ ρ ^ 3 := one_le_pow₀ hr1
     have hKw : 0 ≤ K₀ * wstar := by positivity
@@ -100,21 +102,21 @@ theorem thickWB_fam_O81 {P : OrientedThreeStage.{u}} {g : P.Metric}
       riemannianBallOf H.metric H.basepoint (4 * R'') :=
     riemannianBallOf_mono _ _ (by rw [hδinv] at hR'' ⊢; linarith)
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), DifferentialGeometry.isOpen_riemannianBallOf _ _ _⟩
   have hck' : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * δ⁻¹),
-      ckErr_S45 H (postMetric F.observation s) s⁻¹ q k p < δ :=
+      metricPullbackError H (postMetric F.observation s) s⁻¹ q k p < δ :=
     fun k hk p hp => hck k hk p (hsub hp)
-  have hf := localDiffeo_single_O81 (U := U) (hsm.mono hsub) (hinj.mono hsub)
+  have hf := localDiffeo_single (U := U) (hsm.mono hsub) (hinj.mono hsub)
     (fun p hp => (hck' 0 (Nat.zero_le _) p hp).trans_le (hacc1.trans (by norm_num)))
   have hyδ : y ∈ riemannianBallOf H.metric H.basepoint δ⁻¹ :=
     riemannianBallOf_mono _ _ (by rw [hδinv]; norm_num) hy
   obtain ⟨r, hr, hcr, hr1, hr8, hlow, -⟩ :=
-    thick_core_single_O81 hs0 (hsm.mono hsub) hf subset_rfl hck' hδ hacc1 y hyδ
+    thick_core_single hs0 (hsm.mono hsub) hf subset_rfl hck' hδ hacc1 y hyδ
   refine ⟨r, hr, hcr, le_trans ?_ hlow⟩
   have hBG : ballVolume H.metric y 6 * ENNReal.ofReal (V (1 / 2)) ≤
       ENNReal.ofReal (V 6) * ballVolume H.metric y (1 / 2) := by
     rw [hVdef]
-    exact bishopGromov_model_O81 H y (s := 1 / 2) (R := 6) (by norm_num) (by norm_num)
+    exact bishopGromov_model H y (s := 1 / 2) (R := 6) (by norm_num) (by norm_num)
   have hball : riemannianBallOf H.metric H.basepoint 4 ⊆ riemannianBallOf H.metric y 6 := by
     intro z hz
     have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal (1 + 1) := hy

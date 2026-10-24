@@ -164,7 +164,7 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
           (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
         ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
           ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩ := by
+            (_root_.Metric.closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩ := by
   classical
   let E := EuclideanSpace ℝ (Fin n)
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
@@ -265,7 +265,7 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
   have hopen (j : Option (ℕ × ℕ)) := exists_radial_openPartialHomeomorph_of_closedBall
     (div_pos (ha (j.elim 0 Prod.fst)) (by norm_num : (0 : ℝ) < 16))
     (by linarith only [ha (j.elim 0 Prod.fst)]) (q j) (g j) (hg j).1 (hg j).2.1 (hradg j)
-    ((ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)])).trans (hcoverage j))
+    ((_root_.Metric.ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)])).trans (hcoverage j))
   choose ψ hψs hψt hψlip hψanti hψmap using hopen
   have hsmallcover : (⋃ j : Option (ℕ × ℕ), ball (q j) (a (j.elim 0 Prod.fst) / 64)) = univ :=
     hcover (fun t => a t / 64) (fun t => div_pos (ha t) (by norm_num))
@@ -275,12 +275,12 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     obtain ⟨j, hj⟩ := mem_iUnion.mp (Set.eq_univ_iff_forall.mp hsmallcover x)
     refine ⟨j, ?_⟩
     rw [hψt j]
-    exact ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hj
+    exact _root_.Metric.ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hj
   · intro j
     obtain ⟨hlip, hanti, hzero, hmem, hconv, _⟩ := hg j
     have hz2 (i : ℕ) : z j i ∈ closedBall (P i).basepoint (R i) ∧
         z j i ∈ ball (P i).basepoint (((j.elim 0 Prod.fst : ℕ) : ℝ) + 2) :=
-      ⟨(hz j i).1, ball_subset_ball (by linarith only) (hz j i).2⟩
+      ⟨(hz j i).1, _root_.Metric.ball_subset_ball (by linarith only) (hz j i).2⟩
     have hψ0 : ψ j 0 = q j :=
       (hψmap j ⟨0, mem_ball_self (div_pos (ha (j.elim 0 Prod.fst)) (by norm_num))⟩).trans hzero
     exact ⟨hqs j, hzp j, hz2, hzconv j, hchart j, hlip, hanti, hzero, hradg j, hmem, hconv,

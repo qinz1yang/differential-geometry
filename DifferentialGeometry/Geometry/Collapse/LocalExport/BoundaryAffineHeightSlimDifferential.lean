@@ -28,13 +28,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-theorem SlimCentreOn.split_test_BCG8 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
+theorem SlimCentreOn.split_test {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) :
-    c.coord_BCG2 j = 0 ∧
-    (∀ x y, |c.coord_BCG2 x - c.coord_BCG2 y| ≤ (1 + σs) * ((ρ j)⁻¹ * dist x y)) ∧
+    c.coord j = 0 ∧
+    (∀ x y, |c.coord x - c.coord y| ≤ (1 + σs) * ((ρ j)⁻¹ * dist x y)) ∧
     (∀ x, dist x j < 10 ^ 6 * Δ * ρ j →
-      MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord_BCG2 x) ∧
-    (let cS : X → ℝ := c.coord_BCG2;
+      MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord x) ∧
+    (let cS : X → ℝ := c.coord;
       let sp := c.split;
       let hMc : CompleteSpace X := ‹CompleteSpace X›;
       letI := c.instZ;
@@ -89,7 +89,7 @@ theorem SlimCentreOn.split_test_BCG8 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 end SlimTest
 
-theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -129,10 +129,10 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
             (U (intrinsicGeodesic gR hnR x w ℓ) - U x) / ℓ| ≤ ρ j * ℓ) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y, dist y j < 950000 * Δ * ρ j →
-          |U y - a * ((F.slim.centre j hj).coord_BCG2 y - (F.slim.centre j hj).coord_BCG2 j)| <
+          |U y - a * ((F.slim.centre j hj).coord y - (F.slim.centre j hj).coord j)| <
             θ) ∧
         ∀ x, dist x j < 950000 * Δ * ρ j → ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) x,
-          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord_BCG2 x u| ≤
+          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord x u| ≤
             θ' * Real.sqrt
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   set H : ℝ := 1950002 * Δ with hH
@@ -150,7 +150,7 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hτ]
     rwa [one_div] at hτH
-  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν hν1 ha ha2
+  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete hτ hτ1 hν hν1 ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X mX instC instM hXc instS g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -168,7 +168,7 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'
   let c := F.slim.centre j hj
   let _ : MetricSpace c.Z := c.instZ
-  obtain ⟨hc0, hlipc, hdiffc, htestc⟩ := c.split_test_BCG8 hσs0.le
+  obtain ⟨hc0, hlipc, hdiffc, htestc⟩ := c.split_test hσs0.le
   obtain ⟨a, ha, hlin⟩ := hk X g hmetric ρ hρ j j hsec hno (by rw [hr1]; norm_num)
     (by rw [hr1]; norm_num) (by rw [dist_self, zero_mul]) Tm c.Z t₀ c.z hε₁ h3β hβH φ c.split
   have hφj : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
@@ -185,19 +185,18 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   have hθ2 : θ ^ 2 < θ := by nlinarith only [hθ, hθ1]
   refine ⟨a, ha, fun y hy => ?_, fun x hx => ?_⟩
-  ·
-    have hyL : y ∈ ball j (10 ^ 6 * Δ * ρ j) := by
+  · have hyL : y ∈ ball j (10 ^ 6 * Δ * ρ j) := by
       rw [mem_ball]
       have h1 : 950000 * Δ * ρ j ≤ 10 ^ 6 * Δ * ρ j := by nlinarith only [hΔ, hρj]
       linarith only [hy, h1]
-    have hv : |c.coord_BCG2 y - (@KleinerLottApprox.toFun X _
+    have hv : |c.coord y - (@KleinerLottApprox.toFun X _
         (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ c.split y).fst| < vs :=
       F.slim_value j hj y hyL
-    change |U y - a * (c.coord_BCG2 y - c.coord_BCG2 j)| < θ
+    change |U y - a * (c.coord y - c.coord j)| < θ
     rw [hc0, sub_zero]
     set fy := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
       c.split y).fst
-    set cy := c.coord_BCG2 y
+    set cy := c.coord y
     have hr := hraw y (by
       have : 950000 * Δ * ρ j ≤ H * ρ j := by rw [hH]; nlinarith only [hΔ, hρj]
       linarith only [hy, this])
@@ -209,8 +208,7 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
       _ ≤ |U y - a * fy| + |a * (fy - cy)| := abs_add_le _ _
       _ < 50 * τ' + vs := by linarith only [hr, h2]
       _ ≤ θ := by linarith only [hτθ, hvs, hθ2, hθ]
-  ·
-    have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
+  · have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (950000 * Δ) := by
       change (ρ j)⁻¹ * dist x j < 950000 * Δ
       rw [inv_mul_lt_iff₀ hρj]
@@ -228,20 +226,20 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
         linarith only [hy, this])
       linarith only [h1, hτ]
     have hdiff' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
-        (10 ^ 6 * Δ), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord_BCG2 y := by
+        (10 ^ 6 * Δ), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord y := by
       intro y hy
       change (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ at hy
       rw [inv_mul_lt_iff₀ hρj] at hy
       exact hdiffc y (by linarith only [hy])
     have hnc' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
-        (950000 * Δ), ∀ u : TangentSpace 𝓘(ℝ, E3) y, |mvfderiv 𝓘(ℝ, E3) c.coord_BCG2 y u| ≤
+        (950000 * Δ), ∀ u : TangentSpace 𝓘(ℝ, E3) y, |mvfderiv 𝓘(ℝ, E3) c.coord y u| ≤
           (1 + σs) * Real.sqrt
             ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner y u u) := by
       intro y hy u
       change (ρ j)⁻¹ * dist y j < 950000 * Δ at hy
       rw [inv_mul_lt_iff₀ hρj] at hy
       have hyb : y ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by nlinarith only [hy, hΔ, hρj])
-      have h := norm_mvfderiv_le_of_lipschitz_rescale_BCG7 g hmetric isOpen_ball hyb
+      have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
         (hdiffc y (mem_ball.mp hyb)) (L := 1 + σs) (by linarith only [hσs0]) hρj
         (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
       rwa [Real.norm_eq_abs] at h
@@ -268,13 +266,13 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    exact @bcg02_differential_normalized_sign_BCG7 E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
+    exact @differential_normalized_sign E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) instC instM instS
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
       (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
-      gR hnR c.Z c.instZ j c.z (β 1) c.split a ha c.coord_BCG2 U θ (10 ^ 6 * Δ + 1)
+      gR hnR c.Z c.instZ j c.z (β 1) c.split a ha c.coord U θ (10 ^ 6 * Δ + 1)
       (950000 * Δ) (10 ^ 6 * Δ) (10 ^ 6 * Δ / σs) (10 ^ 6 * Δ) σs (100 * τ') δN (ρ j) hθ hθ1
       (by linarith only [hβθ, hθ2, hθ1, hθ]) (by linarith only [hΔ])
       (by linarith only [hβinv, hΔ]) (by linarith only [hΔ]) hfar (by linarith only [hΔ])
@@ -282,10 +280,10 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
       (by linarith only [hδN, hσsθ, hρθ, hτθ, hβθ, sq_nonneg θ]) hraw' hdiff' htestc' hnc' hnU'
       (fun x' hx' w hw ℓ hℓ hℓL => htay x' hx' w hw ℓ hℓ (by linarith only [hℓL])) x hxR
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -321,14 +319,14 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * ((F.slim.centre j hj).coord_BCG2 y - (F.slim.centre j hj).coord_BCG2 j)| < θ) ∧
+            a * ((F.slim.centre j hj).coord y - (F.slim.centre j hj).coord j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j)
-              x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord_BCG2 x u| ≤
+              x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord x u| ≤
             θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
               x u u) := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_slim_differential_of_split_BCG8 hθ hθ1 hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := slim_differential_of_split hθ hθ1 hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs Lb ĝ hK
     hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛC hβΔ hν2 hβ2 hσL h3β hβH hvs hσs0 hσsθ hβθ hεθ hwθ
@@ -347,7 +345,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
     linarith only [this, hβ3pos]
-  obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 1000000 * Δ)
+  obtain ⟨hρ2, hband⟩ := P.reference_domain hεB4 hρ hΛ hlip hsmall (L := 1000000 * Δ)
     (C := 950000 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ])
     (by linarith only [hΛC] : Λ * (950000 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (1000000 * Δ)) < 1) hmeet
@@ -371,7 +369,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
     rw [hq₀j]
     linarith only [hη91]
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+  have hKL := P.exists_kleinerLott_height hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
@@ -379,8 +377,8 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.slim.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -428,7 +426,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
         ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j η⁻¹ := by
     rw [hq₀j]
     exact himg
-  let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
+  let φ := @KleinerLottApprox.transportBall (W.pieceInterior ⊤) W.Carrier
     (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
@@ -452,7 +450,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     have h1 : 4 * (1000000 * Δ) * ρ j ≤ 4 * (ρ j * (1000000 * Δ + 2)) := by
       nlinarith only [hρj, hΔ]
     linarith only [h1, hρθ, hθ2]
-  obtain ⟨-, hdistC'⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := 1000000 * Δ)
+  obtain ⟨-, hdistC'⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := 1000000 * Δ)
     (by linarith only [hΔ]) hbcp hnC j hj5
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
@@ -475,9 +473,9 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     (fun x hx u => by
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hx
       have hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x :=
-        le_of_lt (lt_distanceToBoundary_of_consumer_BCG7 W g ĝ heq ρ hρ (C := 1000000 * Δ)
+        le_of_lt (lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ (C := 1000000 * Δ)
           (by linarith only [hΔ]) hbcp hnC j hj5 hρΔ x (by nlinarith only [hx, hΔ, hρj]))
-      exact abs_mvfderiv_affineHeight_completion_le_BCG7 W g ĝ P hK hε1000 heq bb hp
+      exact abs_mvfderiv_affineHeight_completion_le W g ĝ P hK hε1000 heq bb hp
         (by linarith only [hz19]) (by linarith only [hz91]) x hpx.symm hD (P.height bb j) hρj u)
     (by
       dsimp only
@@ -489,7 +487,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hxj
       have hρℓ : ρ j * ℓ ≤ ρ j * (1000000 * Δ + 2) := mul_le_mul_of_nonneg_left hℓL hρj.le
       have hsmall : 2 * (ρ j * ℓ) ≤ 1 := by linarith only [hρℓ, hρθ, hθ2]
-      exact bcg02_taylor_test_BCG7 W g ĝ P hK hε1000 heq ρ hρ (C := 1000000 * Δ)
+      exact taylor_test W g ĝ P hK hε1000 heq ρ hρ (C := 1000000 * Δ)
         (by linarith only [hΔ]) hbcp hnC bb (a := P.height bb j) hρj hcN j hj5 hρΔ x w hw _ rfl ℓ
         hℓ (by nlinarith only [hxj, hρℓ, hρj, hΔ]) p hpx (by linarith only [hz19, hsmall])
         (by linarith only [hz91, hsmall]))
@@ -532,14 +530,14 @@ theorem bcg02_slim_differential_BFR_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 :
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * ((F.slim.centre j hj).coord_BCG2 y - (F.slim.centre j hj).coord_BCG2 j)| < θ) ∧
+            a * ((F.slim.centre j hj).coord y - (F.slim.centre j hj).coord j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j)
-              x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord_BCG2 x u| ≤
+              x u - a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord x u| ≤
             θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
               x u u) := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := bcg02_slim_differential_BCG8 hθ hθ1 hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := slim_differential hθ hθ1 hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs Lb ζ Λz ĝ
     hK hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛC hβΔ hν2 hβ2 hσL h3β hβH hvs hσs0 hσsθ hβθ hεθ

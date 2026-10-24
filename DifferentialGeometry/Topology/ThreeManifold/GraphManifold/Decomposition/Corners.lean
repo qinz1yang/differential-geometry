@@ -11,17 +11,17 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-abbrev FC39RowsV2.CircleFace (Rw : FC39RowsV2 W E) : Type u :=
+abbrev Rows.CircleFace (Rw : Rows W E) : Type u :=
   CircleFaceLabel Rw.slim.ResidualFace Rw.edge.EdgeBaseComponent
 
-def FC39RowsV2.baseTrace (Rw : FC39RowsV2 W E) (f : Rw.CircleFace) : Set Rw.circle.Base :=
+def Rows.baseTrace (Rw : Rows W E) (f : Rw.CircleFace) : Set Rw.circle.Base :=
   {c | c ∈ Rw.circle.cbase ∧ Rw.circle.fibre c ⊆ circleFaceSet Rw.slim Rw.edge f}
 
-structure GlobalFaceFunctions (Rw : FC39RowsV2 W E) where
+structure GlobalFaceFunctions (Rw : Rows W E) where
   base : TopologicalSpace.Opens Rw.circle.Base
   cbase_subset : Rw.circle.cbase ⊆ base
   Face : Type u
@@ -48,8 +48,8 @@ structure GlobalFaceFunctions (Rw : FC39RowsV2 W E) where
       fn (actualFace.symm (.horizontal (Rw.junctions.horizontal e))) c =
         -(Rw.labelledTubes.chart e c).2
 
-structure FC39Prepared (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
-  rows : FC39RowsV2 W E
+structure Prepared (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+  rows : Rows W E
   globalFaces : GlobalFaceFunctions rows
 
 structure CircleRestrictionLink (R : CircleBundle W) (circ : CircleRegion W) where
@@ -63,18 +63,18 @@ structure CircleRestrictionLink (R : CircleBundle W) (circ : CircleRegion W) whe
   proj_eq : ∀ x : circ.domain, ∃ hx : (x : W.Carrier) ∈ R.domain,
     R.proj ⟨x, hx⟩ = ι (circ.proj x)
 
-structure GlobalFaceLink {Rw : FC39RowsV2 W E} (GF : GlobalFaceFunctions Rw)
+structure GlobalFaceLink {Rw : Rows W E} (GF : GlobalFaceFunctions Rw)
     (circ : CircleRegion W) (L : CircleRestrictionLink Rw.circle circ) where
   range_subset : range L.ι ⊆ GF.base
   faceIndex : Fin circ.definingCount ≃ GF.Face
   defining_eq : ∀ i c, circ.defining i c = GF.fn (faceIndex i) (L.ι c)
 
-def GlobalFaceLink.faceOfDefining {Rw : FC39RowsV2 W E} {GF : GlobalFaceFunctions Rw}
+def GlobalFaceLink.faceOfDefining {Rw : Rows W E} {GF : GlobalFaceFunctions Rw}
     {circ : CircleRegion W} {L : CircleRestrictionLink Rw.circle circ}
     (G : GlobalFaceLink GF circ L) (i : Fin circ.definingCount) : Rw.CircleFace :=
   GF.actualFace (G.faceIndex i)
 
-structure LabelledCornerCompatibility (Pr : FC39Prepared W E) (H : EdgeLayer W)
+structure LabelledCornerCompatibility (Pr : Prepared W E) (H : EdgeLayer W)
     (circ : CircleRegion W) (K : RimChartLayer W H circ) where
   edgeLink : EdgeComponentsLink Pr.rows.edge Pr.rows.edgeModels H
   circleLink : CircleRestrictionLink Pr.rows.circle circ
@@ -99,10 +99,10 @@ structure LabelledCornerCompatibility (Pr : FC39Prepared W E) (H : EdgeLayer W)
   target_in_raw_tube : ∀ h b,
     (K.rimChart h b).target ⊆ Pr.rows.labelledTubes.tube (edgeLink.endOfHandle h b)
 
-def LabelledCornerCompatibility.handleEndOwner {Pr : FC39Prepared W E} {H : EdgeLayer W}
+def LabelledCornerCompatibility.handleEndOwner {Pr : Prepared W E} {H : EdgeLayer W}
     {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool) :
     Pr.rows.slim.RowIndex :=
   Pr.rows.slim.residualOwner (Pr.rows.junctions.horizontal (L.edgeLink.endOfHandle h b))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

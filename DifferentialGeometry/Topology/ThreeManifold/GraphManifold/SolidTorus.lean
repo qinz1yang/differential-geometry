@@ -300,7 +300,7 @@ def discPointOfSolidTorus (p : solidTorusSet.{u}) : unitDiscSet :=
   ⟨(√2 : ℝ) • sphereFirst p.val, by
     change ‖(√2 : ℝ) • sphereFirst p.val‖ ^ 2 ≤ 1
     have hp : cliffordHeight p.val ≤ 0 := p.2
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, sqrt_two_sq, norm_sphereFirst_sq_eq]
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq, norm_sphereFirst_sq_eq]
     linarith⟩
 
 def discOfSolidTorus (p : solidTorusSet.{u}) : UnitDisc.{u} := ULift.up (discPointOfSolidTorus p)
@@ -320,7 +320,7 @@ theorem discCircleSecond_pos {w : ℂ} (hw : ‖w‖ ^ 2 ≤ 1) : 0 < discCircle
 theorem norm_discCircle_sq {w : ℂ} (hw : ‖w‖ ^ 2 ≤ 1) (v : Circle) :
     ‖(√2 : ℝ)⁻¹ • w‖ ^ 2 + ‖discCircleSecond w • (v : ℂ)‖ ^ 2 = 1 := by
   rw [norm_smul, norm_smul, Circle.norm_coe, mul_one, mul_pow, Real.norm_eq_abs,
-    Real.norm_eq_abs, sq_abs, sq_abs, discCircleSecond_sq hw, inv_pow, sqrt_two_sq]
+    Real.norm_eq_abs, sq_abs, sq_abs, discCircleSecond_sq hw, inv_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
   ring
 
 def solidTorusOfDiscCircle (q : UnitDisc.{u} × Circle) : solidTorusSet.{u} :=
@@ -330,7 +330,7 @@ def solidTorusOfDiscCircle (q : UnitDisc.{u} × Circle) : solidTorusSet.{u} :=
     have hw : ‖q.1.down.val‖ ^ 2 ≤ 1 := q.1.down.2
     rw [cliffordHeight, sphereFirst_sphereOfPair, sphereSecond_sphereOfPair, norm_smul, norm_smul,
       Circle.norm_coe, mul_one, mul_pow, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
-      discCircleSecond_sq hw, inv_pow, sqrt_two_sq]
+      discCircleSecond_sq hw, inv_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
     linarith⟩
 
 theorem contMDiff_discOfSolidTorus :
@@ -389,7 +389,7 @@ def solidTorusDiscCircle :
     · change discCircleSecond ((√2 : ℝ) • sphereFirst p.val) •
         (unitOf (sphereSecond p.val) : ℂ) = sphereSecond p.val
       have hd : discCircleSecond ((√2 : ℝ) • sphereFirst p.val) = ‖sphereSecond p.val‖ := by
-        rw [discCircleSecond, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, sqrt_two_sq,
+        rw [discCircleSecond, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq,
           norm_sphereFirst_sq_eq, ← Real.sqrt_sq (norm_nonneg (sphereSecond p.val)),
           norm_sphereSecond_sq_eq]
         congr 1

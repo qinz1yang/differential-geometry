@@ -38,7 +38,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_trace_buffer_O30
+theorem trace_buffer
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -64,7 +64,7 @@ theorem kl82_trace_buffer_O30
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-        traceEDist_CX11 H (hat := hat) X A v hav hvt ≤
+        traceEDist H (hat := hat) X A v hav hvt ≤
           ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
@@ -153,7 +153,7 @@ theorem kl82_trace_buffer_O30
     exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
   have hb := hboot H hat X A (C := C) (ρ := ρ) (R0 := R0) hC hρ hpqρ (by linarith)
     (by linarith) hSF hRic v hav hvt
-  rw [traceEDist_at_stage_CX11 H X A v hav hvt (H.activeStage v) rfl
+  rw [traceEDist_at_stage H X A v hav hvt (H.activeStage v) rfl
     (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
   refine hb.trans (ENNReal.ofReal_le_ofReal ?_)
   have h1 : 0 ≤ Real.sqrt ((v : ℝ) - a) := Real.sqrt_nonneg _

@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem stage_selection_budget_kernel_GAFS3 (k : ℕ) (bb : ℝ) :
+theorem stage_selection_budget_kernel (k : ℕ) (bb : ℝ) :
     ∃ cw : ℝ, 0 ≤ cw ∧ (1 ≤ bb →
       ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
         (S St : Set H), S ⊆ St → ∀ r : H → ℝ, (∀ x ∈ S, 0 < r x) →
@@ -48,7 +48,7 @@ theorem stage_selection_budget_kernel_GAFS3 (k : ℕ) (bb : ℝ) :
   swap
   · exact ⟨0, le_rfl, fun h => (hbb h).elim⟩
   obtain ⟨cw, hcw, hW⟩ :=
-    exists_selection_weight_deriv_bound_GAFS2.{0} k bb (5 / 3) hbb (by norm_num)
+    exists_selection_weight_deriv_bound.{0} k bb (5 / 3) hbb (by norm_num)
   refine ⟨cw, hcw, fun _ => ?_⟩
   intro H _ _ _ S St hSSt r hr plane hdim hscale δc hδ hint hcloud I hI hIS hdisj
   refine ⟨fun x hx => ?_, fun htube x hx y hy => ?_⟩
@@ -72,7 +72,7 @@ local instance instMetricNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -81,7 +81,7 @@ local instance instChartedNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -90,18 +90,18 @@ local instance instMetricCC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem nb_cw_stage_selection_GAFS3 :
+theorem nb_cw_stage_selection :
     ∃ cw : Fin 3 → ℝ → ℝ, ∀ st : Fin 3, ∀ bb : ℝ, 1 ≤ bb → 0 ≤ cw st bb ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
@@ -142,7 +142,7 @@ theorem nb_cw_stage_selection_GAFS3 :
                   (2 * (40 * bb * (sg * ρ (sel i)))) y' / (∑ a ∈ hI.toFinset,
                     ballCutoff a (40 * bb * (sg * ρ (sel a))) (2 * (40 * bb * (sg * ρ (sel a))))
                       y')) y‖) ≤ cw st bb / (sg * ρ (sel x))) := by
-  have hex := fun (st : Fin 3) (bb : ℝ) => stage_selection_budget_kernel_GAFS3 (gafStageDim st) bb
+  have hex := fun (st : Fin 3) (bb : ℝ) => stage_selection_budget_kernel (gafStageDim st) bb
   choose cw hcw using hex
   refine ⟨cw, fun st bb hbb => ⟨(hcw st bb).1, ?_⟩⟩
   have hK := (hcw st bb).2 hbb
@@ -150,7 +150,7 @@ theorem nb_cw_stage_selection_GAFS3 :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg Γ hΓ hint plane hdim hcloud
   have hbinv : 0 < bb⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hbb)
   have hmo : 128 * bb⁻¹⁻¹ * sg ≤ 1 / 5 := by rwa [inv_inv]
-  have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hbinv
+  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hbinv
     hsg hmo
   exact hK (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)

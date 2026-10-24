@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
 import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Coordinates.Calculus.ParametricZeroExtension
 import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
@@ -23,7 +23,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
 import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
 
 section

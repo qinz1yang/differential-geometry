@@ -72,14 +72,14 @@ private local instance curvS18TargetSigma (k : ℕ) :
 variable {Phi}
 
 omit [I.Boundaryless] in
-theorem curvDerivNorm_zero_eq_sqrt_S18 {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+theorem curvDerivNorm_zero_eq_sqrt {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (x : M) :
     curvDerivNorm 0 g x = Real.sqrt (Tensor0SBundle.normSq0S g x 4 (metricRm04At g x)) := by
   change Real.sqrt (Tensor0SBundle.normSq0S g x 4 (metricRm04 g x)) = _
   rw [metricRm04_apply]
 
-theorem exists_eventually_curvDerivNorm_le_on_compact_S18
+theorem exists_eventually_curvDerivNorm_le_on_compact
     (hconv : ∀ K : Set L.M, IsCompact K →
       metricSourceConvergesOn (I := I) Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
     {K : Set L.M} (hK : IsCompact K) :
@@ -116,7 +116,7 @@ theorem exists_eventually_curvDerivNorm_le_on_compact_S18
   have hlim : curvDerivNorm 0 gU xu = curvDerivNorm 0 L.metric x :=
     curvDerivNorm_restrictOpen L.metric (metricSourceOpenSubset Phi k) 0 xu
   have hcurv : Real.sqrt (Tensor0SBundle.normSq0S gU xu 4 (metricRm04At gU xu)) ≤ Cb := by
-    rw [← curvDerivNorm_zero_eq_sqrt_S18, hlim, curvDerivNorm_zero_eq_sqrt_S18]
+    rw [← curvDerivNorm_zero_eq_sqrt, hlim, curvDerivNorm_zero_eq_sqrt]
     have := hCb x hx
     rwa [metricRm04_apply] at this
   have hpull : curvDerivNorm 0 hU xu =
@@ -137,7 +137,7 @@ theorem exists_eventually_curvDerivNorm_le_on_compact_S18
           (metricTargetOpenSubset Phi k) 0 (metricSourceTargetDiffeomorph Phi k xu)
         erw [metric_source_target_diffeomorph_apply] at hr
         exact hr
-  rw [← hpull, curvDerivNorm_zero_eq_sqrt_S18]
+  rw [← hpull, curvDerivNorm_zero_eq_sqrt]
   apply hh.trans
   have hmul := mul_le_mul_of_nonneg_left (add_le_add hcurv (le_refl 360))
     (mul_nonneg (sq_nonneg n) hd.le)
@@ -145,16 +145,16 @@ theorem exists_eventually_curvDerivNorm_le_on_compact_S18
     n ^ 2 * delta * (Real.sqrt (Tensor0SBundle.normSq0S gU xu 4 (metricRm04At gU xu)) + 360)) ≤ _
   nlinarith [hmul, hdC, hcurv]
 
-theorem exists_eventually_sectional_lower_on_compact_S18
+theorem exists_eventually_sectional_lower_on_compact
     (hconv : ∀ K : Set L.M, IsCompact K →
       metricSourceConvergesOn (I := I) Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
     {K : Set L.M} (hK : IsCompact K) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ᶠ k in atTop, K ⊆ Phi.source k ∧ ∀ x ∈ K,
       Geometry.Riemannian.SectionalBoundedBelowAt (X.obj (subseq k)).metric (Phi.map k x) (-Λ) := by
-  obtain ⟨B, hB, hev⟩ := exists_eventually_curvDerivNorm_le_on_compact_S18 hconv hK
+  obtain ⟨B, hB, hev⟩ := exists_eventually_curvDerivNorm_le_on_compact hconv hK
   refine ⟨B, hB, hev.mono fun k hk => ⟨hk.1, fun x hx => ?_⟩⟩
   apply sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
-  rw [← curvDerivNorm_zero_eq_sqrt_S18]
+  rw [← curvDerivNorm_zero_eq_sqrt]
   exact hk.2 x hx
 
 end DifferentialGeometry.CheegerGromovCompactness

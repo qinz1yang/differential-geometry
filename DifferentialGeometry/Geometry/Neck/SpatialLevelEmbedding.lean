@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

@@ -1,6 +1,28 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Topology.MetricSpace.KL83Noncollapse_CX7
 import DifferentialGeometry.Geometry.Comparison.KL83StrainerVolume_CX7
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -29,7 +51,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem dimH_gt_two_of_riemannian_noncollapse_CX7 (hdim : Module.finrank ℝ E = 3)
+theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {p : ∀ i, X i} {Y : Type v} [MetricSpace Y] [ProperSpace Y] {q : Y}
@@ -47,7 +69,7 @@ theorem dimH_gt_two_of_riemannian_noncollapse_CX7 (hdim : Module.finrank ℝ E =
   have hvol (i : ℕ) (x : X i) (r : ℝ) : μ i (ball x r) = ballVolume (g i) x r := by
     rw [ballVolume, hball]
   have hω := euclideanUnitBallVolume_pos 3
-  apply dimH_gt_two_of_noncollapsed_CX7 hconv μ hv
+  apply dimH_gt_two_of_noncollapsed hconv μ hv
     (show 0 < euclideanUnitBallVolume 3 * Real.exp 2 by positivity)
   · simpa only [hvol] using hlower
   · filter_upwards [hsec] with i hi
@@ -74,7 +96,7 @@ theorem dimH_gt_two_of_riemannian_noncollapse_CX7 (hdim : Module.finrank ℝ E =
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)] in
-theorem eventually_sectional_neg_one_CX7
+theorem eventually_sectional_neg_one
     (g : ∀ i, SmoothRiemannianMetric I (X i)) {p : ∀ i, X i} {L : ℕ → ℝ}
     (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ ball (p i) (L i), SectionalBoundedBelowAt (g i) y (-((L i)⁻¹ ^ 2)))
@@ -82,13 +104,13 @@ theorem eventually_sectional_neg_one_CX7
   filter_upwards [hL.eventually (eventually_ge_atTop R),
     hL.eventually (eventually_ge_atTop 1)] with i hi hi1
   intro y hy
-  apply (hsec i y (ball_subset_ball hi hy)).mono
+  apply (hsec i y (_root_.Metric.ball_subset_ball hi hy)).mono
   have hinv : (L i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hi1
   have hinv0 : 0 ≤ (L i)⁻¹ := inv_nonneg.mpr (by linarith)
   have hp := pow_le_one₀ hinv0 hinv (n := 2)
   linarith
 
-theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
+theorem eventually_almost_euclidean_ball [∀ i, ProperSpace (X i)]
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
@@ -110,7 +132,7 @@ theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
     (by linarith [Real.pi_gt_three])
   have hcompare (R : ℝ) (_hR : 0 < R) :
       ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R) := by
-    filter_upwards [eventually_sectional_neg_one_CX7 g hL hsec (8 * R)] with i hi
+    filter_upwards [eventually_sectional_neg_one g hL hsec (8 * R)] with i hi
     apply fourPointComparison_of_sectional_lower_bound_on_eight_ball (g i) (hmetric i) (p i)
       (by norm_num)
     simpa only [one_pow] using hi
@@ -126,7 +148,7 @@ theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
   have hsK : s ≤ θ / (42 * K) :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   refine ⟨s, hs, hsr.trans_lt hrsmall, ?_⟩
-  filter_upwards [htail, eventually_sectional_neg_one_CX7 g hL hsec (8 * R)] with i hi hisec
+  filter_upwards [htail, eventually_sectional_neg_one g hL hsec (8 * R)] with i hi hisec
   obtain ⟨y, c, d, hy, -, hanc, hbuf, hpacket, -, hbounds⟩ := hi
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
@@ -137,11 +159,11 @@ theorem eventually_almost_euclidean_ball_CX7 [∀ i, ProperSpace (X i)]
     change edist x y = riemannianEDistOf (g i) x y
     rw [edist_dist, hmetric]
   have hn := isMetricNorm_of_smoothRiemannianMetric (g i)
-  refine ⟨y, hy, strainer_volume_CX7 (g i) hn (p i) hdim hpacket hbuf
+  refine ⟨y, hy, strainer_volume (g i) hn (p i) hdim hpacket hbuf
     (fun j => hanc (Or.inl ⟨j, rfl⟩)) (fun j => hanc (Or.inr ⟨j, rfl⟩))
     (by simpa only [one_pow] using hisec)
     (fun z hz j => ⟨hbounds z hz _ (Or.inl ⟨j, rfl⟩), hbounds z hz _ (Or.inr ⟨j, rfl⟩)⟩)
-    (by positivity) hs (ball_subset_ball (by linarith)) (isCompact_closedBall y s)
+    (by positivity) hs (_root_.Metric.ball_subset_ball (by linarith)) (isCompact_closedBall y s)
     hθ hθ1 (by positivity) le_rfl (by linarith) (by linarith) ?_⟩
   change K * s ≤ θ / 42
   have hh := (le_div_iff₀ (show 0 < 42 * K by positivity)).mp hsK

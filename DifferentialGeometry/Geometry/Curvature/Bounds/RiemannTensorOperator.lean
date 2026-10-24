@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem rm04_eq_inner [BoundarylessManifold I M]
+theorem eq_inner [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) (q : M)
     (J V W : TangentSpace I q) :
     metricRm04StandardAt (I := I) (M := M) g q J V V W =
@@ -118,7 +118,7 @@ theorem riemann_quad_le [BoundarylessManifold I M]
         Real.sqrt (normSq0S (I := I) g q 4
           (metricRm04At (I := I) (M := M) g q)) *
             (g.inner q J J * g.inner q V V) := by
-    rw [← rm04_eq_inner (I := I) g q J V J]
+    rw [← eq_inner (I := I) g q J V J]
     simpa only [metricRm04StandardAt_apply] using hCS
   calc
     g.inner q
@@ -179,7 +179,7 @@ theorem riemannOp_sq_le
       have hprod := rm04_slot_prod_le
         (I := I) g basis hON J V i
       have habs : |g.inner q (basis i) Rv| <= B := by
-        rw [← rm04_eq_inner (I := I) g q J V (basis i)]
+        rw [← eq_inner (I := I) g q J V (basis i)]
         calc
           |metricRm04StandardAt (I := I) (M := M) g q J V V (basis i)| <=
               Real.sqrt (normSq0S (I := I) g q 4

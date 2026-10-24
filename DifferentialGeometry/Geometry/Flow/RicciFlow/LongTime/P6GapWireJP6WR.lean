@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem exists_lateThr_free_diag_dlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem exists_lateThr_free_diag_dlt {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (S Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hS1 : ∀ n, 1 ≤ S n) (hζ : ∀ n, 0 < ζ n)
     (hδ₀ : ∀ n, 0 < δ₀ n)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
@@ -27,7 +29,7 @@ theorem exists_lateThr_free_diag_dlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} 
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
       ∃ (p : ℕ → CutoffParameters)
@@ -66,7 +68,7 @@ theorem exists_lateThr_free_diag_dlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} 
   have hle3 : ∀ n s, T₀ n ≤ s → Tρ n ≤ s := fun n s h =>
     (((le_max_right _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   refine ⟨p, fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_, hpδ, hprc⟩
   · intro n i hi b
     have hδs := hTδ n _ (hle2 n _ hi)
@@ -94,7 +96,7 @@ theorem exists_lateThr_free_diag_dlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} 
         hδs.trans (min_le_right _ _)
       rw [le_div_iff₀ (by positivity)] at h1
       nlinarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta_P6M3
+    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records n i (hle1 n _ hi))
       (δ₀ := q.delta ((H (ind n)).time i.succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * S n)) hΛδ' (by rw [hpδ n]) (by rw [hpρ n]; exact hρle) hδρ b
@@ -107,7 +109,7 @@ theorem exists_lateThr_free_diag_dlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} 
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-theorem diagonalPackDlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem diagonalPackDlt {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hCb : ∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ n, 0 < ζ n) (hδ₀ : ∀ n, 0 < δ₀ n) {a₀ : ℝ} (ha₀ : 0 < a₀) (Q : ℕ → ℝ)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
@@ -115,7 +117,7 @@ theorem diagonalPackDlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffPa
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
       ∃ (p : ℕ → CutoffParameters)
@@ -137,7 +139,7 @@ theorem diagonalPackDlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffPa
     refine le_trans ?_ (le_max_left _ _)
     rw [le_div_iff₀ (hCb n).1]
     linarith [hCb1 n, le_max_right (Q n) 1]
-  obtain ⟨Tmin, hT⟩ := exists_lateThr_free_diag_dlt_P6WR (fun n => max (max (Q n) 1 / Cb n) a₀⁻¹)
+  obtain ⟨Tmin, hT⟩ := exists_lateThr_free_diag_dlt (fun n => max (max (Q n) 1 / Cb n) a₀⁻¹)
     Rn ζ δ₀ m₀ hS1 hζ hδ₀ hP5L hδq hρa
   refine ⟨Tmin, fun T₀ hT₀ ind => ?_⟩
   obtain ⟨p, recordsK, hcan, hacc, hrad, hord, hsc, hδ, hpδ, hprc⟩ := hT T₀ hT₀ ind
@@ -152,29 +154,29 @@ theorem diagonalPackDlt_P6WR {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffPa
     calc (1 : ℝ) = a₀ * a₀⁻¹ := (mul_inv_cancel₀ ha₀.ne').symm
       _ ≤ a₀ * ((recordsK n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left h2 ha₀.le
 
-def lateThrJ_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
+def lateThrJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (a₀ : ℝ)
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) : ℕ → ℝ := by
   classical
   exact if h : (∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧ (∀ n, 0 < ζ n) ∧
       (∀ n, 0 < δ₀ n) ∧ 0 < a₀ then
-    Classical.choose (diagonalPackDlt_P6WR (H := F.tower.history) Cb Rn ζ δ₀ m₀ h.1
+    Classical.choose (diagonalPackDlt (H := F.tower.history) Cb Rn ζ δ₀ m₀ h.1
       h.2.1 h.2.2.1 h.2.2.2 (fun _ => 0) hP5L hδq hρa)
   else 0
 
 namespace ObservedHistory
 
-theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hgapJ_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ (C : ℝ≥0) (n : ℕ), 0 < ζ C n) (hδ₀ : ∀ (C : ℝ≥0) (n : ℕ), 0 < δ₀ C n)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g) (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ m, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
@@ -187,7 +189,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ_P6WR (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+    (hT₀ : ∀ n, lateThrJ (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ hP5L hδq hanti n ≤ T₀ n)
     (hJ11 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -200,11 +202,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -234,7 +236,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -247,7 +249,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -270,15 +272,15 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
               (recordsK n i hi).nominalRadius h ≤ ε * q.neckRadius τ) →
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -301,11 +303,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -335,7 +337,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -348,7 +350,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
             max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -405,11 +407,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -439,7 +441,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -452,7 +454,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon
+        let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
         (∀ n, c n * Qs n < R n) ∧
         (∀ (p : ℕ → CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount),
@@ -534,11 +536,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -568,7 +570,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -605,15 +607,15 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n, c n * Qs n < R n) ∧
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -709,12 +711,12 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPackDlt_P6WR (H := F.tower.history)
+  have hT₀' : ∀ n, Classical.choose (diagonalPackDlt (H := F.tower.history)
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ_P6WR at h
+    unfold lateThrJ at h
     simp only [eq_true hpos, dite_true] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -728,7 +730,7 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hJ14 := hOpen'.2.2.1
   have hJ16 := hOpen'.2.2.2
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc⟩ :=
-    Classical.choose_spec (diagonalPackDlt_P6WR (H := F.tower.history)
+    Classical.choose_spec (diagonalPackDlt (H := F.tower.history)
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
@@ -770,11 +772,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
-  refine ⟨p, fun _ => q, fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon,
+  refine ⟨p, fun _ => q, fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
     fun n => hC₀.symm ▸
-      DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
+      DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F
         hTower (ind n), hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
 end ObservedHistory

@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 open scoped InnerProductSpace
 

@@ -33,7 +33,7 @@ theorem norm_diskMoebius_le_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤
   have hden := diskMoebius_denominator_ne_zero ha hz
   have ha' : normSq a < 1 := by rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg a]
   have hz' : normSq z ≤ 1 := by rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg z]
-  have hi := normSq_diskMoebius_identity a z
+  have hi := Complex.normSq_diskMoebius_identity a z
   have hn : normSq (z - a) ≤ normSq (1 - conj a * z) := by nlinarith
   have hsq : normSq (diskMoebius a z) ≤ 1 := by
     rw [diskMoebius, normSq_div, div_le_one (normSq_pos.mpr hden)]
@@ -46,7 +46,7 @@ theorem norm_diskMoebius_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1
   have hden := diskMoebius_denominator_ne_zero ha hz.le
   have ha' : normSq a < 1 := by rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg a]
   have hz' : normSq z < 1 := by rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg z]
-  have hi := normSq_diskMoebius_identity a z
+  have hi := Complex.normSq_diskMoebius_identity a z
   have hn : normSq (z - a) < normSq (1 - conj a * z) := by nlinarith
   have hsq : normSq (diskMoebius a z) < 1 := by
     rw [diskMoebius, normSq_div, div_lt_one (normSq_pos.mpr hden)]
@@ -67,7 +67,7 @@ theorem norm_diskMoebius_eq_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1
     ‖diskMoebius a z‖ = 1 := by
   have hden := diskMoebius_denominator_ne_zero ha hz.le
   have hz' : normSq z = 1 := by rw [normSq_eq_norm_sq, hz]; norm_num
-  have hi := normSq_diskMoebius_identity a z
+  have hi := Complex.normSq_diskMoebius_identity a z
   rw [hz'] at hi
   have hn : normSq (z - a) = normSq (1 - conj a * z) := by linarith
   have hsq : normSq (diskMoebius a z) = 1 := by

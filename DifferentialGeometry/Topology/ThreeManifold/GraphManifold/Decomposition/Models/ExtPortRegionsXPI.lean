@@ -11,30 +11,30 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
-theorem slimUnion_XPI :
-    extportSlim_XPI.union = {x | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 3 / 2} := by
+theorem slimUnion :
+    extportSlim.union = {x | 1 ≤ rad x ∧ rad x ≤ 3 / 2} := by
   ext x
-  simp only [SlimPiecesV2.union, mem_iUnion]
+  simp only [SlimPieces.union, mem_iUnion]
   constructor
   · rintro ⟨j, hx⟩
-    change x ∈ range slimPiece_XPI.map at hx
-    rw [range_slimPiece_XPI] at hx
+    change x ∈ range slimPiece.map at hx
+    rw [range_slimPiece] at hx
     exact hx
   · intro hx
     refine ⟨(0 : Fin 1), ?_⟩
-    change x ∈ range slimPiece_XPI.map
-    rw [range_slimPiece_XPI]
+    change x ∈ range slimPiece.map
+    rw [range_slimPiece]
     exact hx
 
-theorem cuspUnion_XPI :
-    (⋃ i, range (extportZeroDomains_XPI.piece i).map) ∪
-        ⋃ b, range (extportCuspCores_XPI.piece b).map =
-      {x | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x} := by
+theorem cuspUnion :
+    (⋃ i, range (extportZeroDomains.piece i).map) ∪
+        ⋃ b, range (extportCuspCores.piece b).map =
+      {x | rad x ≤ 1 ∨ 2 ≤ rad x} := by
   ext x
-  simp only [mem_union, mem_iUnion, Fin.exists_fin_two, extportCuspCores_piece_XPI,
-    range_cuspPiece_zero_XPI, range_cuspPiece_one_XPI, Set.mem_ofPred_eq]
+  simp only [mem_union, mem_iUnion, Fin.exists_fin_two, extportCuspCores_piece,
+    range_cuspPiece_zero, range_cuspPiece_one, Set.mem_ofPred_eq]
   constructor
   · rintro (⟨i, -⟩ | h | h)
     · exact i.elim0
@@ -44,73 +44,73 @@ theorem cuspUnion_XPI :
     · exact Or.inr (Or.inr h)
     · exact Or.inr (Or.inl h)
 
-theorem interior_cuspUnion_XPI :
-    interior {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x} =
-      {x | rad_XPI x < 1 ∨ 2 < rad_XPI x} := by
+theorem interior_cuspUnion :
+    interior {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x} =
+      {x | rad x < 1 ∨ 2 < rad x} := by
   apply Subset.antisymm
   · intro x hx
-    have hx' : rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x :=
-      (interior_subset hx : x ∈ {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x})
-    have hb := rad_bounds_XPI x
+    have hx' : rad x ≤ 1 ∨ 2 ≤ rad x :=
+      (interior_subset hx : x ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
+    have hb := rad_bounds x
     by_contra hne
     simp only [Set.mem_ofPred_eq, not_or, not_lt] at hne
     rcases hx' with h | h
-    · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_above_XPI x (by linarith)
-        (isOpen_interior.mem_nhds hx) (show rad_XPI x < 2 by linarith)
-      have hy : rad_XPI (scalePt_XPI x r) ≤ 1 ∨ 2 ≤ rad_XPI (scalePt_XPI x r) :=
+    · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_above x (by linarith)
+        (isOpen_interior.mem_nhds hx) (show rad x < 2 by linarith)
+      have hy : rad (scalePt x r) ≤ 1 ∨ 2 ≤ rad (scalePt x r) :=
         (interior_subset hr4 :
-          scalePt_XPI x r ∈ {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x})
-      rw [rad_scalePt_of_mem_XPI x (by linarith) hr3] at hy
+          scalePt x r ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
+      rw [rad_scalePt_of_mem x (by linarith) hr3] at hy
       rcases hy with hy | hy <;> linarith
-    · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_below_XPI x (by linarith)
-        (isOpen_interior.mem_nhds hx) (show (1 : ℝ) < rad_XPI x by linarith)
-      have hy : rad_XPI (scalePt_XPI x r) ≤ 1 ∨ 2 ≤ rad_XPI (scalePt_XPI x r) :=
+    · obtain ⟨r, hr1, hr2, hr3, hr4⟩ := exists_scale_below x (by linarith)
+        (isOpen_interior.mem_nhds hx) (show (1 : ℝ) < rad x by linarith)
+      have hy : rad (scalePt x r) ≤ 1 ∨ 2 ≤ rad (scalePt x r) :=
         (interior_subset hr4 :
-          scalePt_XPI x r ∈ {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x})
-      rw [rad_scalePt_of_mem_XPI x hr3 (by linarith)] at hy
+          scalePt x r ∈ {x : carrierW.Carrier | rad x ≤ 1 ∨ 2 ≤ rad x})
+      rw [rad_scalePt_of_mem x hr3 (by linarith)] at hy
       rcases hy with hy | hy <;> linarith
   · exact interior_maximal (fun x hx => hx.imp le_of_lt le_of_lt)
-      ((isOpen_lt continuous_rad_XPI continuous_const).union
-        (isOpen_lt continuous_const continuous_rad_XPI))
+      ((isOpen_lt continuous_rad continuous_const).union
+        (isOpen_lt continuous_const continuous_rad))
 
-theorem regionM1_XPI :
-    regionM1 extportZeroDomains_XPI extportCuspCores_XPI =
-      {x | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
-  rw [regionM1, cuspUnion_XPI, interior_cuspUnion_XPI]
+theorem regionM1 :
+    Decomposition.regionM1 extportZeroDomains extportCuspCores =
+      {x | 1 ≤ rad x ∧ rad x ≤ 2} := by
+  rw [Decomposition.regionM1, cuspUnion, interior_cuspUnion]
   ext x
   simp only [mem_compl_iff, Set.mem_ofPred_eq, not_or, not_lt]
 
-theorem relInt_M1_slim_XPI :
-    relInt (regionM1 extportZeroDomains_XPI extportCuspCores_XPI) extportSlim_XPI.union =
-      {x | 1 ≤ rad_XPI x ∧ rad_XPI x < 3 / 2} := by
-  rw [regionM1_XPI, slimUnion_XPI]
+theorem relInt_M1_slim :
+    relInt (Decomposition.regionM1 extportZeroDomains extportCuspCores) extportSlim.union =
+      {x | 1 ≤ rad x ∧ rad x < 3 / 2} := by
+  rw [regionM1, slimUnion]
   apply Subset.antisymm
   · intro x hx
-    have hxs := relInt_subset_XPI _ _ hx
+    have hxs := relInt_subset _ _ hx
     refine ⟨hxs.2.1, lt_of_le_of_ne hxs.2.2 fun h => ?_⟩
-    refine not_mem_relInt_XPI (fun U hU => ?_) hx
+    refine not_mem_relInt (fun U hU => ?_) hx
     obtain ⟨r, hr1, hr2, hr3, hr4⟩ :=
-      exists_scale_above_XPI x (by linarith) hU (show rad_XPI x < 2 by linarith)
-    have hrad := rad_scalePt_of_mem_XPI x (r := r) (by linarith) hr3
-    refine ⟨scalePt_XPI x r, hr4, ?_, ?_⟩
-    · change 1 ≤ rad_XPI (scalePt_XPI x r) ∧ rad_XPI (scalePt_XPI x r) ≤ 2
+      exists_scale_above x (by linarith) hU (show rad x < 2 by linarith)
+    have hrad := rad_scalePt_of_mem x (r := r) (by linarith) hr3
+    refine ⟨scalePt x r, hr4, ?_, ?_⟩
+    · change 1 ≤ rad (scalePt x r) ∧ rad (scalePt x r) ≤ 2
       rw [hrad]
       constructor <;> linarith
     · intro hy
-      have hy' : rad_XPI (scalePt_XPI x r) ≤ 3 / 2 := hy.2
+      have hy' : rad (scalePt x r) ≤ 3 / 2 := hy.2
       rw [hrad] at hy'
       linarith
   · intro x hx
-    have hxA : x ∈ {x : carrierW_XPI.Carrier | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} :=
+    have hxA : x ∈ {x : carrierW.Carrier | 1 ≤ rad x ∧ rad x ≤ 2} :=
       ⟨hx.1, by linarith [hx.2]⟩
-    refine mem_relInt_of_isOpen_XPI (O := {y | rad_XPI y < 3 / 2})
-      (isOpen_lt continuous_rad_XPI continuous_const) ?_ hxA hx.2
+    refine mem_relInt_of_isOpen (O := {y | rad y < 3 / 2})
+      (isOpen_lt continuous_rad continuous_const) ?_ hxA hx.2
     intro y hy
-    exact ⟨hy.1.1, (hy.2 : rad_XPI y < 3 / 2).le⟩
+    exact ⟨hy.1.1, (hy.2 : rad y < 3 / 2).le⟩
 
-theorem regionM2_XPI :
-    regionM2 extportSlim_XPI = {x | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
-  rw [regionM2, relInt_M1_slim_XPI, regionM1_XPI]
+theorem regionM2 :
+    Decomposition.regionM2 extportSlim = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+  rw [Decomposition.regionM2, relInt_M1_slim, regionM1]
   ext x
   simp only [Set.mem_sdiff, Set.mem_ofPred_eq, not_and, not_lt]
   constructor
@@ -119,71 +119,71 @@ theorem regionM2_XPI :
   · rintro ⟨h1, h2⟩
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
-theorem regionM3_XPI :
-    regionM3 extportSlim_XPI extportEdgeBundle_XPI = {x | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
-  rw [regionM3, extportEdge_edgePiece_XPI, relInt_empty_XPI, sdiff_empty, regionM2_XPI]
+theorem regionM3 :
+    Decomposition.regionM3 extportSlim extportEdgeBundle = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+  rw [Decomposition.regionM3, extportEdge_edgePiece, relInt_empty, sdiff_empty, regionM2]
 
-theorem slimEndKind_some_iff_XPI {e : extportSlim_XPI.End}
-    {F : NeighbourFace extportZeroDomains_XPI extportCuspCores_XPI} :
-    extportSlim_XPI.endKind e = some F ↔ e.1.2 = false ∧ F = slimSharedFace_XPI := by
-  change slimEndKind_XPI e = some F ↔ _
-  unfold slimEndKind_XPI
+theorem slimEndKind_some_iff_XPI {e : extportSlim.End}
+    {F : NeighbourFace extportZeroDomains extportCuspCores} :
+    extportSlim.endKind e = some F ↔ e.1.2 = false ∧ F = slimSharedFace := by
+  change slimEndKind e = some F ↔ _
+  unfold slimEndKind
   cases e.1.2
   · simp only [Bool.cond_false, Option.some.injEq, true_and]
     exact eq_comm
   · simp
 
-theorem slimEndKind_none_iff_XPI {e : extportSlim_XPI.End} :
-    extportSlim_XPI.endKind e = none ↔ e.1.2 = true :=
+theorem slimEndKind_none_iff_XPI {e : extportSlim.End} :
+    extportSlim.endKind e = none ↔ e.1.2 = true :=
   slimEndKind_eq_none_iff_XPI (e := e)
 
-theorem endSet_XPI (e : extportSlim_XPI.End) :
-    extportSlim_XPI.endSet e = {x | rad_XPI x = bandEndRadius_XPI slimRadii_XPI e.1.2} :=
-  slimEnd_image_XPI e.1.2
+theorem endSet (e : extportSlim.End) :
+    extportSlim.endSet e = {x | rad x = bandEndRadius slimRadii e.1.2} :=
+  slimEnd_image e.1.2
 
-theorem bandEndRadius_slim_false_XPI : bandEndRadius_XPI slimRadii_XPI false = 1 :=
+theorem bandEndRadius_slim_false : bandEndRadius slimRadii false = 1 :=
   rfl
 
-theorem bandEndRadius_slim_true_XPI : bandEndRadius_XPI slimRadii_XPI true = 3 / 2 :=
+theorem bandEndRadius_slim_true : bandEndRadius slimRadii true = 3 / 2 :=
   rfl
 
-theorem neighbourSet_shared_XPI :
-    neighbourSet slimSharedFace_XPI = {x : carrierW_XPI.Carrier | rad_XPI x = 1} := by
-  change (cuspPiece_XPI 1).map '' range (bandEnd_XPI (cuspRadii_XPI 1) true) = _
+theorem neighbourSet_shared :
+    neighbourSet slimSharedFace = {x : carrierW.Carrier | rad x = 1} := by
+  change (cuspPiece 1).map '' range (bandEnd (cuspRadii 1) true) = _
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map_XPI (cuspRadii_XPI 1) true
+  exact range_bandEnd_map (cuspRadii 1) true
 
-def slimNewEnd_XPI : extportSlim_XPI.NewEnd := ⟨⟨((0 : Fin 1), true), trivial⟩, rfl⟩
+def slimNewEnd : extportSlim.NewEnd := ⟨⟨((0 : Fin 1), true), trivial⟩, rfl⟩
 
-def newEndFace_XPI : extportSlim_XPI.ResidualFace := .inr slimNewEnd_XPI
+def newEndFace : extportSlim.ResidualFace := .inr slimNewEnd
 
-def cusp0Face_XPI : extportSlim_XPI.ResidualFace :=
-  .inl ⟨.inr ⟨0, ⟨extportCuspCores_XPI.internalModelFace 0, rfl⟩⟩, fun e h => by
+def cusp0Face : extportSlim.ResidualFace :=
+  .inl ⟨.inr ⟨0, ⟨extportCuspCores.internalModelFace 0, rfl⟩⟩, fun e h => by
     rw [slimEndKind_some_iff_XPI] at h
-    have h2 := congrArg (fun F : NeighbourFace extportZeroDomains_XPI extportCuspCores_XPI =>
+    have h2 := congrArg (fun F : NeighbourFace extportZeroDomains extportCuspCores =>
       match F with
       | .inl _ => (2 : ℕ)
       | .inr G => G.1.val) h.2
-    simp [slimSharedFace_XPI] at h2⟩
+    simp [slimSharedFace] at h2⟩
 
-theorem residualSet_newEnd_XPI :
-    extportSlim_XPI.residualSet newEndFace_XPI = {x | rad_XPI x = 3 / 2} :=
-  endSet_XPI slimNewEnd_XPI.1
+theorem residualSet_newEnd :
+    extportSlim.residualSet newEndFace = {x | rad x = 3 / 2} :=
+  endSet slimNewEnd.1
 
-theorem residualSet_cusp0_XPI :
-    extportSlim_XPI.residualSet cusp0Face_XPI = {x | rad_XPI x = 2} := by
-  change (cuspPiece_XPI 0).map '' range (bandEnd_XPI (cuspRadii_XPI 0) true) = _
+theorem residualSet_cusp0 :
+    extportSlim.residualSet cusp0Face = {x | rad x = 2} := by
+  change (cuspPiece 0).map '' range (bandEnd (cuspRadii 0) true) = _
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map_XPI (cuspRadii_XPI 0) true
+  exact range_bandEnd_map (cuspRadii 0) true
 
-theorem newEnd_eq_XPI (e : extportSlim_XPI.NewEnd) : e = slimNewEnd_XPI := by
+theorem newEnd_eq (e : extportSlim.NewEnd) : e = slimNewEnd := by
   obtain ⟨⟨⟨j, b⟩, hj⟩, he⟩ := e
   have hb : b = true := slimEndKind_none_iff_XPI.mp he
   subst hb
   exact Subtype.ext (Subtype.ext (Prod.ext (Subsingleton.elim (α := Fin 1) _ _) rfl))
 
-theorem residualFace_cases_XPI (F : extportSlim_XPI.ResidualFace) :
-    F = cusp0Face_XPI ∨ F = newEndFace_XPI := by
+theorem residualFace_cases (F : extportSlim.ResidualFace) :
+    F = cusp0Face ∨ F = newEndFace := by
   rcases F with ⟨F, hF⟩ | e
   · left
     rcases F with ⟨i, G⟩ | G
@@ -197,55 +197,55 @@ theorem residualFace_cases_XPI (F : extportSlim_XPI.ResidualFace) :
         subst hb
         exact hF ⟨((0 : Fin 1), false), trivial⟩ rfl
   · right
-    rw [newEnd_eq_XPI e]
+    rw [newEnd_eq e]
     rfl
 
-theorem residualSet_cases_XPI (F : extportSlim_XPI.ResidualFace) :
-    extportSlim_XPI.residualSet F = {x | rad_XPI x = 2} ∨
-      extportSlim_XPI.residualSet F = {x | rad_XPI x = 3 / 2} := by
-  rcases residualFace_cases_XPI F with rfl | rfl
-  · exact Or.inl residualSet_cusp0_XPI
-  · exact Or.inr residualSet_newEnd_XPI
+theorem residualSet_cases (F : extportSlim.ResidualFace) :
+    extportSlim.residualSet F = {x | rad x = 2} ∨
+      extportSlim.residualSet F = {x | rad x = 3 / 2} := by
+  rcases residualFace_cases F with rfl | rfl
+  · exact Or.inl residualSet_cusp0
+  · exact Or.inr residualSet_newEnd
 
-theorem boundaryM2_XPI :
-    extportSlim_XPI.boundaryM2 = {x | rad_XPI x = 3 / 2 ∨ rad_XPI x = 2} := by
+theorem boundaryM2 :
+    extportSlim.boundaryM2 = {x | rad x = 3 / 2 ∨ rad x = 2} := by
   ext x
-  simp only [SlimPiecesV2.boundaryM2, mem_iUnion, Set.mem_ofPred_eq]
+  simp only [SlimPieces.boundaryM2, mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨F, hF⟩
-    rcases residualSet_cases_XPI F with h | h <;> rw [h] at hF
+    rcases residualSet_cases F with h | h <;> rw [h] at hF
     · exact Or.inr hF
     · exact Or.inl hF
   · rintro (h | h)
-    · exact ⟨newEndFace_XPI, by rw [residualSet_newEnd_XPI]; exact h⟩
-    · exact ⟨cusp0Face_XPI, by rw [residualSet_cusp0_XPI]; exact h⟩
+    · exact ⟨newEndFace, by rw [residualSet_newEnd]; exact h⟩
+    · exact ⟨cusp0Face, by rw [residualSet_cusp0]; exact h⟩
 
 theorem frontier_M2_XPI :
-    frontier (regionM2 extportSlim_XPI) = extportSlim_XPI.boundaryM2 := by
-  rw [regionM2_XPI, boundaryM2_XPI]
-  have hcl : IsClosed {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} :=
-    (isClosed_le continuous_const continuous_rad_XPI).inter
-      (isClosed_le continuous_rad_XPI continuous_const)
-  have hint : interior {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} =
-      {x | 3 / 2 < rad_XPI x ∧ rad_XPI x < 2} := by
+    frontier (Decomposition.regionM2 extportSlim) = extportSlim.boundaryM2 := by
+  rw [regionM2, boundaryM2]
+  have hcl : IsClosed {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} :=
+    (isClosed_le continuous_const continuous_rad).inter
+      (isClosed_le continuous_rad continuous_const)
+  have hint : interior {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} =
+      {x | 3 / 2 < rad x ∧ rad x < 2} := by
     apply Subset.antisymm
-    · rw [show {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} =
-          {x | 3 / 2 ≤ rad_XPI x} ∩ {x | rad_XPI x ≤ 2} from rfl, interior_inter]
-      exact fun x hx => ⟨interior_le_rad_XPI (by norm_num) hx.1,
-        interior_rad_le_XPI (by norm_num) hx.2⟩
+    · rw [show {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} =
+          {x | 3 / 2 ≤ rad x} ∩ {x | rad x ≤ 2} from rfl, interior_inter]
+      exact fun x hx => ⟨interior_le_rad (by norm_num) hx.1,
+        interior_rad_le (by norm_num) hx.2⟩
     · exact interior_maximal (fun x hx => ⟨hx.1.le, hx.2.le⟩)
-        ((isOpen_lt continuous_const continuous_rad_XPI).inter
-          (isOpen_lt continuous_rad_XPI continuous_const))
+        ((isOpen_lt continuous_const continuous_rad).inter
+          (isOpen_lt continuous_rad continuous_const))
   rw [hcl.frontier_eq, hint]
   ext x
   simp only [Set.mem_sdiff, Set.mem_ofPred_eq, not_and, not_lt]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
-    by_cases h : rad_XPI x = 3 / 2
+    by_cases h : rad x = 3 / 2
     · exact Or.inl h
     · exact Or.inr (le_antisymm h2 (h3 (lt_of_le_of_ne h1 (Ne.symm h))))
   · rintro (h | h)
     · exact ⟨⟨h.ge, by linarith⟩, fun h' => by linarith⟩
     · exact ⟨⟨by linarith, h.le⟩, fun _ => h.ge⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

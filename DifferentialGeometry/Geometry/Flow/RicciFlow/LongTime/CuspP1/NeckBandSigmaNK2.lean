@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ section Affine
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
-theorem mfderiv_affine_height_NK2 (Z : M → ℝ) (a b : ℝ) {x : M}
+theorem mfderiv_affine_height (Z : M → ℝ) (a b : ℝ) {x : M}
     (hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) Z x) (v : TangentSpace ThreeModel x) :
     (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (fun y => a * Z y - b) x v) =
       a * (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z x v) := by
@@ -29,7 +30,7 @@ theorem mfderiv_affine_height_NK2 (Z : M → ℝ) (a b : ℝ) {x : M}
     a * (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z x v)
   exact sub_zero _
 
-theorem contMDiffOn_affine_height_NK2 {Z : M → ℝ} {S : Set M}
+theorem contMDiffOn_affine_height {Z : M → ℝ} {S : Set M}
     (hZ : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ Z S) (a b : ℝ) :
     ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (fun y => a * Z y - b) S :=
   (contMDiffOn_const.mul hZ).sub contMDiffOn_const
@@ -43,28 +44,28 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.R
   {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
   (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
 
-theorem slice_band_estimates_affine_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
+theorem slice_band_estimates_affine_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
-      IsOpen (Set.range (postSliceChart_TG F n B h0 h1)) ∧
+      IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
       ∀ a b w : ℝ, a * a = 1 → |b| + w ≤ δ⁻¹ →
         ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞
-          (fun p => a * postSliceHeight_TG F n B h0 h1 p - b)
-          (Set.range (postSliceChart_TG F n B h0 h1)) ∧
+          (fun p => a * postSliceHeight F n B h0 h1 p - b)
+          (Set.range (postSliceChart F n B h0 h1)) ∧
         closure {p : (postStage F.observation s).Carrier |
-            p ∈ Set.range (postSliceChart_TG F n B h0 h1) ∧
-              |a * postSliceHeight_TG F n B h0 h1 p - b| < w} ⊆
-          Set.range (postSliceChart_TG F n B h0 h1) ∧
-        (∀ p ∈ Set.range (postSliceChart_TG F n B h0 h1),
-          |a * postSliceHeight_TG F n B h0 h1 p - b| < w →
-          3 / 5 ≤ metricScalarAt (postSliceMetric_TG F n B s) p) ∧
-        (∀ p ∈ Set.range (postSliceChart_TG F n B h0 h1),
-          |a * postSliceHeight_TG F n B h0 h1 p - b| < w → ∀ v : TangentSpace ThreeModel p,
+            p ∈ Set.range (postSliceChart F n B h0 h1) ∧
+              |a * postSliceHeight F n B h0 h1 p - b| < w} ⊆
+          Set.range (postSliceChart F n B h0 h1) ∧
+        (∀ p ∈ Set.range (postSliceChart F n B h0 h1),
+          |a * postSliceHeight F n B h0 h1 p - b| < w →
+          3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
+        (∀ p ∈ Set.range (postSliceChart F n B h0 h1),
+          |a * postSliceHeight F n B h0 h1 p - b| < w → ∀ v : TangentSpace ThreeModel p,
           (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-              (fun y => a * postSliceHeight_TG F n B h0 h1 y - b) p v) ^ 2 ≤
-            2 * (postSliceMetric_TG F n B s).inner p v v) := by
-  obtain ⟨d, hd, h⟩ := slice_band_estimates_center_post_NK2 F n B hk hδ
+              (fun y => a * postSliceHeight F n B h0 h1 y - b) p v) ^ 2 ≤
+            2 * (postSliceMetric F n B s).inner p v v) := by
+  obtain ⟨d, hd, h⟩ := slice_band_estimates_center_post F n B hk hδ
   refine ⟨d, hd, fun s h0 hs1 h1 => ?_⟩
   obtain ⟨hA, hB, hC⟩ := h s h0 hs1 h1
   refine ⟨hA, fun a b w ha hbw => ?_⟩
@@ -80,20 +81,20 @@ theorem slice_band_estimates_affine_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40
       nlinarith [abs_nonneg a]
     rw [abs_mul, ha1, one_mul]
   obtain ⟨hC1, hC2, hC3⟩ := hC (a * b) w (by rw [hb]; exact hbw)
-  have hm : ∀ p ∈ Set.range (postSliceChart_TG F n B h0 h1),
-      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight_TG F n B h0 h1) p := fun p hp =>
+  have hm : ∀ p ∈ Set.range (postSliceChart F n B h0 h1),
+      MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p := fun p hp =>
     ((hB p hp).contMDiffAt (hA.mem_nhds hp)).mdifferentiableAt (by simp)
-  refine ⟨contMDiffOn_affine_height_NK2 hB a b, ?_, ?_, ?_⟩
+  refine ⟨contMDiffOn_affine_height hB a b, ?_, ?_, ?_⟩
   · simpa only [hab] using hC1
   · intro p hp hz
     exact hC2 p hp (by rwa [hab] at hz)
   · intro p hp hz v
     have := hC3 p hp (by rwa [hab] at hz) v
-    rw [mfderiv_affine_height_NK2 _ a b (hm p hp), mul_pow]
+    rw [mfderiv_affine_height _ a b (hm p hp), mul_pow]
     nlinarith [sq_nonneg ((show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-      (postSliceHeight_TG F n B h0 h1) p v))]
+      (postSliceHeight F n B h0 h1) p v))]
 
-theorem not_mem_level_sphere_of_slice_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
+theorem not_mem_level_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
       (F.tower.history n).toHistory.time i.succ - d ≤ s →
       ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
@@ -102,29 +103,29 @@ theorem not_mem_level_sphere_of_slice_post_NK2 (hk : 2 ≤ k) (hδ : δ ≤ 1 / 
         DiskSmoothInterior (E := ThreeSpace) q →
         (∀ θ : loopCircle, diskTrace q θ ∉
           closure {p : (postStage F.observation s).Carrier |
-            p ∈ Set.range (postSliceChart_TG F n B h0 h1) ∧
-              |a * postSliceHeight_TG F n B h0 h1 p - b| < 20}) →
+            p ∈ Set.range (postSliceChart F n B h0 h1) ∧
+              |a * postSliceHeight F n B h0 h1 p - b| < 20}) →
         (∀ (z₀ : ℂ) (ρ : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < ρ →
           IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-            diskEDist_NK (postSliceMetric_TG F n B s) q z₀ z ≤ ENNReal.ofReal ρ} →
+            diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ} →
           (∃ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist_NK (postSliceMetric_TG F n B s) q z₀ z = ENNReal.ofReal ρ) →
+            diskEDist (postSliceMetric F n B s) q z₀ z = ENNReal.ofReal ρ) →
           (∀ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist_NK (postSliceMetric_TG F n B s) q z₀ z ≤ ENNReal.ofReal ρ →
+            diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ →
             ∀ᶠ w in 𝓝 z, 1 / 2 ≤
-              metricScalarAt (postSliceMetric_TG F n B s) (diskExtension q w)) →
+              metricScalarAt (postSliceMetric F n B s) (diskExtension q w)) →
           ρ ≤ 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2)))) →
-        ∀ ζ : closedDisk, ¬ (q ζ ∈ Set.range (postSliceChart_TG F n B h0 h1) ∧
-          a * postSliceHeight_TG F n B h0 h1 (q ζ) - b = 0) := by
-  obtain ⟨d, hd, h⟩ := slice_band_estimates_affine_post_NK2 F n B hk hδ
+        ∀ ζ : closedDisk, ¬ (q ζ ∈ Set.range (postSliceChart F n B h0 h1) ∧
+          a * postSliceHeight F n B h0 h1 (q ζ) - b = 0) := by
+  obtain ⟨d, hd, h⟩ := slice_band_estimates_affine_post F n B hk hδ
   refine ⟨d, hd, fun s h0 hs1 h1 a b ha hb q hq htrace hIMS05 => ?_⟩
   obtain ⟨hN, hrest⟩ := h s h0 hs1 h1
   obtain ⟨hZ, hcl, hR, hdz⟩ := hrest a b 20 ha hb
-  refine not_mem_middle_sphere_of_stability_bound_NK (postSliceMetric_TG F n B s) hq hN
+  refine not_mem_middle_sphere_of_stability_bound (postSliceMetric F n B s) hq hN
     (hZ.of_le (by exact_mod_cast le_top)) hcl ?_ ?_ htrace hIMS05
   · exact fun p hp hz w => by
       have h5 := hdz p hp hz w
-      have h0' := metric_inner_self_nonneg (postSliceMetric_TG F n B s) p w
+      have h0' := metric_inner_self_nonneg (postSliceMetric F n B s) p w
       linarith
   · exact fun p hp hz => (by norm_num : (1 : ℝ) / 2 ≤ 3 / 5).trans (hR p hp hz)
 
@@ -134,11 +135,11 @@ section Level
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-theorem neckSlab_fifty_eq_level_NK2 (R : GeometricCutoffRecord H i p)
+theorem neckSlab_fifty_eq_level (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :
-    neckSlab_SG2 R b {50} = {x | x ∈ Set.range (R.backward b.1.1).sliceChart_NK ∧
-      retainedSign_NK2 b * (R.backward b.1.1).sliceHeight_NK x - 51 = 0} := by
-  rw [neckSlab_eq_height_NK2 R b (S := {50}) (fun z hz => by
+    neckSlab R b {50} = {x | x ∈ Set.range (R.backward b.1.1).sliceChart ∧
+      retainedSign b * (R.backward b.1.1).sliceHeight x - 51 = 0} := by
+  rw [neckSlab_eq_height R b (S := {50}) (fun z hz => by
     rw [mem_singleton_iff.mp hz]
     constructor <;> linarith [inv_pos.mpr (R.static b).neck.delta_pos])]
   ext x

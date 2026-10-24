@@ -39,9 +39,9 @@ private theorem e_image_avoids_pair (x : E3) (hx : x ∈ Metric.closedBall (0 : 
     e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1 := by
   rintro (hc | hd)
   · exact Set.disjoint_left.mp hec ⟨x, hx, rfl⟩
-      (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hc)
+      (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hc)
   · exact Set.disjoint_left.mp hed ⟨x, hx, rfl⟩
-      (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hd)
+      (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hd)
 
 include hec hed he' in
 private theorem lowerCollar_not_mem_retained_closedBall :
@@ -62,7 +62,7 @@ private theorem lowerCollar_not_mem_retained_closedBall :
       ⟨_, by
         rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.1 (by linarith)]
         linarith [p.2.property.1], rfl⟩
-    exact Set.disjoint_left.mp hec ⟨x, Metric.closedBall_subset_closedBall (by norm_num) hx, rfl⟩
+    exact Set.disjoint_left.mp hec ⟨x, _root_.Metric.closedBall_subset_closedBall (by norm_num) hx, rfl⟩
       (heq ▸ hy)
   · rw [SelfAttachment.lowerCollar_of_pos c.toBallChart d.toBallChart hcd b.val.toHomeomorph p (not_le.mp ht)]
     have h := SelfAttachment.preimage_bandInclusion_retained_closedBall c.toBallChart d.toBallChart hcd b.val.toHomeomorph
@@ -89,7 +89,7 @@ private theorem upperCollar_not_mem_retained_closedBall :
       ⟨_, by
         rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial (b.val p.1) (by linarith)]
         linarith [p.2.property.2], rfl⟩
-    exact Set.disjoint_left.mp hed ⟨x, Metric.closedBall_subset_closedBall (by norm_num) hx, rfl⟩
+    exact Set.disjoint_left.mp hed ⟨x, _root_.Metric.closedBall_subset_closedBall (by norm_num) hx, rfl⟩
       (heq ▸ hy)
   · rw [SelfAttachment.upperCollar_of_neg c.toBallChart d.toBallChart hcd b.val.toHomeomorph p (not_le.mp ht)]
     have h := SelfAttachment.preimage_bandInclusion_retained_closedBall c.toBallChart d.toBallChart hcd b.val.toHomeomorph

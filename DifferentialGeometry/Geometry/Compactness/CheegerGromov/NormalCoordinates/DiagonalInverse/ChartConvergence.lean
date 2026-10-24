@@ -177,7 +177,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
     intro z hz v
     change (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ BInf z v v ∧ BInf z v v ≤ 2 * ‖v‖ ^ 2
     rw [hinnerR z hz]
-    exact hBell z (Metric.ball_subset_ball hmidR.le hz) v
+    exact hBell z (_root_.Metric.ball_subset_ball hmidR.le hz) v
   obtain ⟨qInf, δInf, etaInf, ΦInf, eInf, hqInf, hqInfLt, _, hδInf, hEtaInf,
       hsourceInf, heInf, hzeroInf, htargetInf, hInfC, hInvC, hinitInf, hcurveInf,
       hstayInf, hdiagInf, happroxInf⟩ :=
@@ -186,9 +186,9 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
   have hsmooth : ∀ k, ContDiffOn ℝ ∞ ((c k).metric (g k)) (Metric.ball (0 : E) r) := by
     intro k
     exact ((c k).metric_cont_diff_on (g k) Metric.isOpen_ball (c k).smooth_to).mono
-      (Metric.ball_subset_ball (hrR.le.trans (hRadius k)))
-  have hUsub : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) R := Metric.ball_subset_ball hrR.le
-  have hUrMid : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) Rmid := Metric.ball_subset_ball hrMid.le
+      (_root_.Metric.ball_subset_ball (hrR.le.trans (hRadius k)))
+  have hUsub : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) R := _root_.Metric.ball_subset_ball hrR.le
+  have hUrMid : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) Rmid := _root_.Metric.ball_subset_ball hrMid.le
   have hinnerU : EqOn BInf B (Metric.ball (0 : E) r) :=
     fun z hz => hinnerR z (hUrMid hz)
   have hBInfC : ContDiffOn ℝ ∞ BInf (Metric.ball (0 : E) r) :=
@@ -207,7 +207,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
     intro v
     simpa only [pow_two, mul_assoc] using (hBell z (hUsub hz) v).1
   have hqSubset : Metric.ball (0 : E × E) qInf ⊆ Metric.closedBall 0 q :=
-    Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall hqInfLt.le)
+    Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hqInfLt.le)
   have hqInfSubset : Metric.ball (0 : E × E) qInf ⊆ Metric.closedBall 0 qInf :=
     Metric.ball_subset_closedBall
   obtain ⟨hforward, ε, hε, hεlt, hInfMap, hstageMap, hinvConv⟩ :=
@@ -266,7 +266,7 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
       (fun k => (c k).metric (g k)) B) :
     let hr8 : 0 < 8 * r := by positivity
     let hball : ∀ k, Metric.ball a (8 * r) ⊆ Metric.ball (0 : E) (c k).radius :=
-      fun k => htranslate.trans (Metric.ball_subset_ball (hchart k))
+      fun k => htranslate.trans (_root_.Metric.ball_subset_ball (hchart k))
     let cc := fun k => (c k).recenter a hr8 (hball k)
     ∃ (q : NNReal) (δ : ℝ) (η : NNReal)
         (Φ : ℕ → (E × E) → ℝ → E × E)
@@ -325,7 +325,7 @@ theorem exists_recentered_chart_diagonal_inverse_convergence
     hB.comp (contDiff_const.add contDiff_id).contDiffOn hmap
   exact exists_chart_diagonal_inverse_convergence_of_metric_convergence g hEnorm cc
     hr (by linarith : r < 8 * r) (fun _ => le_rfl) hccequiv
-    (fun k => Metric.ball_subset_ball (by change r ≤ (8 * r) / 4; linarith)) hBC
+    (fun k => _root_.Metric.ball_subset_ball (by change r ≤ (8 * r) / 4; linarith)) hBC
     (fun z hz => hBsymm (a + z) (hmap hz))
     (fun z hz => hBell (a + z) (hmap hz)) hccconv
 
@@ -367,7 +367,7 @@ theorem exists_recentered_diagonal_inverse_convergence_of_metric_convergence
       (fun k => (c k).metric (g k)) B) :
     let hr8 : 0 < 8 * r := by positivity
     let hball : ∀ k, Metric.ball a (8 * r) ⊆ Metric.ball (0 : E) (c k).radius :=
-      fun k => htranslate.trans (Metric.ball_subset_ball (hchart k))
+      fun k => htranslate.trans (_root_.Metric.ball_subset_ball (hchart k))
     let cc := fun k => (c k).recenter a hr8 (hball k)
     ∃ (q : NNReal) (δ : ℝ) (η : NNReal)
         (Φ : ℕ → (E × E) → ℝ → E × E)

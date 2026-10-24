@@ -9,7 +9,7 @@ open Function
 
 namespace DifferentialGeometry.Analysis
 
-theorem finrank_le_range_of_pp_comparison_euclid_BASP :
+theorem finrank_le_range_of_pp_comparison_euclid :
     2 ≤ Module.finrank ℝ (LinearMap.range
       ((ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) :
           EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) ∘ₗ
@@ -19,7 +19,7 @@ theorem finrank_le_range_of_pp_comparison_euclid_BASP :
     by rw [Submodule.coe_orthogonalProjectionOnto_apply, Submodule.starProjection_top]; rfl
   have hL : Module.finrank ℝ L = 2 := by
     rw [finrank_top, finrank_euclideanSpace_fin]
-  have h := rank_ge_of_pp_comparison_BAS (V := EuclideanSpace ℝ (Fin 2)) L 0 (fun v => ‖v‖)
+  have h := rank_ge_of_pp_comparison (V := EuclideanSpace ℝ (Fin 2)) L 0 (fun v => ‖v‖)
     (fun v hv => norm_pos_iff.mpr hv) LinearMap.id LinearMap.id
     (ContinuousLinearMap.id ℝ _) (e := 0) (δ := 0) (Ξ := 0) (Cu := 1)
     (fun y => ⟨y, Subtype.ext (hπ y)⟩)
@@ -33,12 +33,12 @@ theorem finrank_le_range_of_pp_comparison_euclid_BASP :
     le_rfl (by norm_num)
   rwa [hL] at h
 
-theorem ne_zero_of_unit_pp_comparison_real_BASP :
+theorem ne_zero_of_unit_pp_comparison_real :
     (ContinuousLinearMap.id ℝ ℝ) ((LinearMap.id : ℝ →ₗ[ℝ] ℝ) 1) ≠ 0 := by
   set L : Submodule ℝ ℝ := ⊤
   have hπ : ∀ v : ℝ, L.starProjection v = v := fun v => by
     rw [Submodule.starProjection_top]; rfl
-  exact ne_zero_of_unit_pp_comparison_BAS L LinearMap.id LinearMap.id
+  exact ne_zero_of_unit_pp_comparison L LinearMap.id LinearMap.id
     (ContinuousLinearMap.id ℝ ℝ) (e := 1) (δ := 0) (Ξ := 0) (Cu := 1) 1
     (by rw [LinearMap.id_apply, hπ]; norm_num) (by rw [LinearMap.id_apply, hπ]; norm_num)
     (by rw [LinearMap.id_apply, hπ]; norm_num) (by simp)

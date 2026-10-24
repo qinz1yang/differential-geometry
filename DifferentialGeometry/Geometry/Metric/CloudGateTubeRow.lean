@@ -12,16 +12,16 @@ namespace DifferentialGeometry.MetricGeometry
 
 theorem mem_tsupport_comp_val_iff {H : Type*} [TopologicalSpace H] {O : Set H} {ψ : H → ℝ}
     {z : H} (hz : z ∈ O) :
-    (⟨z, hz⟩ : O) ∈ tsupport (ψ ∘ Subtype.val) ↔ z ∈ closure (support ψ ∩ O) := by
+    (⟨z, hz⟩ : O) ∈ tsupport (ψ ∘ Subtype.val) ↔ z ∈ closure (_root_.Function.support ψ ∩ O) := by
   rw [tsupport, closure_subtype, support_comp_eq_preimage, Subtype.image_preimage_coe,
     inter_comm]
 
-theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
+theorem cutoff_gate_tube {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
     (O : Set H) (hO : IsOpen O) (F : M → H) (hFO : ∀ p, F p ∈ O) (hF : Continuous F)
     (ρ : M → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p) (A : Set M) (hA : IsOpen A)
     (G ψ : H → ℝ) (hG : ContinuousOn G O) (hψ : ContDiffOn ℝ ∞ ψ O)
-    (hgate : closure (support ψ ∩ O) ∩ O ⊆ {z | (1 / 2 : ℝ) ≤ G z})
+    (hgate : closure (_root_.Function.support ψ ∩ O) ∩ O ⊆ {z | (1 / 2 : ℝ) ≤ G z})
     (houtside : ∀ p ∉ A, G (F p) = 0)
     (π : H →L[ℝ] Hq) (hπ : ‖π‖ ≤ 1) (marker : I → Hq → ℝ) (R : I → ℝ) (hR : ∀ i, 0 < R i)
     (hsupport : ∀ i p, 0 < marker i (π (F p)) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
@@ -30,13 +30,13 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [∀ z, Decidable (z ∈ cfsProjectedTube π F A (fun p => σ * ρ (sel p)))] :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * σ / 10 ∧ ∀ f : M → H, (∀ p, ‖f p - F p‖ ≤ κ * ρ p) →
       (∀ p, f p ∈ O) ∧
-      (∀ p, f p ∈ closure (support ψ ∩ O) → p ∈ A ∧
+      (∀ p, f p ∈ closure (_root_.Function.support ψ ∩ O) → p ∈ A ∧
         ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
         ball (π (f p)) (σ * ρ (sel p) / 2) ⊆ ball (π (F p)) (σ * ρ (sel p))) ∧
-      range f ∩ (closure (support ψ ∩ O) ∩ O) ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
+      range f ∩ (closure (_root_.Function.support ψ ∩ O) ∩ O) ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
       ∀ k : H → H, ContDiffOn ℝ ∞ k (O ∩ cfsProjectedTube π F A (fun p => σ * ρ (sel p))) →
         ∃ V : Set H, IsOpen V ∧ range f ⊆ V ∧ V ⊆ O ∧
-          closure (support ψ ∩ V) ∩ V ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
+          closure (_root_.Function.support ψ ∩ V) ∩ V ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
           ContDiffOn ℝ ∞ ((cfsProjectedTube π F A (fun p => σ * ρ (sel p))).piecewise
             (fun z => z + ψ z • k z) id) V ∧
           (∀ z ∈ V, z ∉ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) → ψ z = 0) := by
@@ -51,7 +51,7 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     (by positivity : (0 : ℝ) < 3 * σ / 10)
   refine ⟨κ, hκ, hκc, fun f hf => ?_⟩
   have hfO : ∀ p, f p ∈ O := fun p => (hprod f hf p).1
-  have hloc : ∀ p, f p ∈ closure (support ψ ∩ O) → p ∈ A ∧
+  have hloc : ∀ p, f p ∈ closure (_root_.Function.support ψ ∩ O) → p ∈ A ∧
       ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
       ball (π (f p)) (σ * ρ (sel p) / 2) ⊆ ball (π (F p)) (σ * ρ (sel p)) := by
     intro p hp
@@ -61,7 +61,7 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     have hbuf := retained_marker_projected_half_buffer π hπ F f ρ marker R hR hsupport p (sel p)
       (hsel p).symm i hi σ κ hσ hκc (hf p)
     exact ⟨hpA, hbuf.2.2.2.1, hbuf.2.2.2.2.1⟩
-  have htube : range f ∩ (closure (support ψ ∩ O) ∩ O) ⊆
+  have htube : range f ∩ (closure (_root_.Function.support ψ ∩ O) ∩ O) ⊆
       cfsProjectedTube π F A (fun p => σ * ρ (sel p)) := by
     rintro _ ⟨⟨p, rfl⟩, hcl, -⟩
     obtain ⟨hpA, hd, -⟩ := hloc p hcl

@@ -12,13 +12,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.disjoint_interior_vertexBallImage
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.disjoint_interior_vertexBallImage
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    {w u : Section34CompactVertexIndex K K'} (hwu : w ≠ u) :
+    {w u : CompactVertexIndex K K'} (hwu : w ≠ u) :
     Disjoint (interior (section34CompactVertexBallImage src f₁ w))
       (section34CompactVertexBallImage src f₁ u) := by
   refine Set.disjoint_left.mpr fun z hz hzu => ?_
@@ -26,13 +26,13 @@ theorem Section34CompactCutFrame.disjoint_interior_vertexBallImage
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hze (interior_subset hz)
   exact (hcut.splitDiskImage_subset_frontier hf₁ hwe hze).2 hz
 
-theorem Section34CompactCutFrame.splitDiskImage_subset_frontier_clawBall
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.splitDiskImage_subset_frontier_clawBall
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (ha : a ∈ t) (hb : b ∈ t) (hc : c ∈ t)
     (hd : d ∈ t) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
-    (hcd : c ≠ d) {e : Section34CompactEdgeIndex K K'} {w w' : Section34CompactVertexIndex K K'}
+    (hcd : c ≠ d) {e : CompactEdgeIndex K K'} {w w' : CompactVertexIndex K K'}
     {p p' : E3} (hw : w.1 = {p}) (hw' : w'.1 = {p'})
     (hp : p ∈ segment ℝ a b ∨ (p ∈ segment ℝ a c ∧ p ≠ c) ∨ (p ∈ segment ℝ b d ∧ p ≠ d))
     (hp' : p' ∈ segment ℝ d c ∨ (p' ∈ segment ℝ d a ∧ p' ≠ a) ∨
@@ -118,8 +118,8 @@ theorem Section34CompactCutFrame.splitDiskImage_subset_frontier_clawBall
     (interior_mono (union_subset_union hwB₁ hw'B₂))
 
 theorem exists_vertexIndex_pair_of_mem_edgeIndex
-    (e : Section34CompactEdgeIndex K K') {u : E3} (hu : u ∈ e.1) :
-    ∃ (w w' : Section34CompactVertexIndex K K') (p' : E3), w.1 = {u} ∧ w'.1 = {p'} ∧
+    (e : CompactEdgeIndex K K') {u : E3} (hu : u ∈ e.1) :
+    ∃ (w w' : CompactVertexIndex K K') (p' : E3), w.1 = {u} ∧ w'.1 = {p'} ∧
       p' ∈ e.1 ∧ p' ≠ u ∧ w.1 ⊆ e.1 ∧ w'.1 ⊆ e.1 := by
   classical
   obtain ⟨p', hp', hsub⟩ := exists_subset_pair_of_card_le_two e.2.2.1.le hu
@@ -133,7 +133,7 @@ theorem exists_vertexIndex_pair_of_mem_edgeIndex
       exact Finset.mem_singleton.mpr hz'
     rw [e.2.2.1, Finset.card_singleton] at hcard
     omega
-  have hvert : ∀ {q : E3}, q ∈ e.1 → ∃ w : Section34CompactVertexIndex K K', w.1 = {q} :=
+  have hvert : ∀ {q : E3}, q ∈ e.1 → ∃ w : CompactVertexIndex K K', w.1 = {q} :=
     fun hq => exists_section34CompactVertexIndex_eq_singleton
       (K'.down_closed e.2.1 (Finset.singleton_subset_iff.mpr hq) (Finset.singleton_nonempty _))
       (e.2.2.2 (subset_convexHull ℝ _ hq))
@@ -145,20 +145,20 @@ theorem exists_vertexIndex_pair_of_mem_edgeIndex
   · rw [hw']
     exact Finset.singleton_subset_iff.mpr hp'
 
-theorem Section34CompactCutFrame.clawBall_inter_clawBall
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.clawBall_inter_clawBall
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    {ea eb ec ed : Section34CompactEdgeIndex K K'}
-    (hea : ∀ e : Section34CompactEdgeIndex K K', a ∈ e.1 →
+    {ea eb ec ed : CompactEdgeIndex K K'}
+    (hea : ∀ e : CompactEdgeIndex K K', a ∈ e.1 →
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ a d → e = ea)
-    (heb : ∀ e : Section34CompactEdgeIndex K K', b ∈ e.1 →
+    (heb : ∀ e : CompactEdgeIndex K K', b ∈ e.1 →
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ b c → e = eb)
-    (hec : ∀ e : Section34CompactEdgeIndex K K', c ∈ e.1 →
+    (hec : ∀ e : CompactEdgeIndex K K', c ∈ e.1 →
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ c a → e = ec)
-    (hed : ∀ e : Section34CompactEdgeIndex K K', d ∈ e.1 →
+    (hed : ∀ e : CompactEdgeIndex K K', d ∈ e.1 →
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ d b → e = ed) :
     section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∩
         section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b ⊆
@@ -194,7 +194,7 @@ theorem Section34CompactCutFrame.clawBall_inter_clawBall
 
 theorem vertexBallImage_subset_clawBall_union
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (htabcd : t = {a, b, c, d})
-    {w : Section34CompactVertexIndex K K'} (hw : Section34Incident w.1 t) :
+    {w : CompactVertexIndex K K'} (hw : Incident w.1 t) :
     section34CompactVertexBallImage src f₁ w ⊆
       section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∪
         section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b := by

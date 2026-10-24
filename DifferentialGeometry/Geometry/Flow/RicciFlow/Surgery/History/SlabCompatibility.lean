@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -62,7 +64,7 @@ theorem incoming_agrees_with_closed_tail {P : OrientedThreeStage.{u}} {a b s : �
   exact closed_slabs_agree (G.closedPrefix b F.lt hbs) F hi t
     ⟨ht.1,le_min ht.2 ht.2⟩
 
-theorem actual_singular_event_after_horizon {Q : OrientedThreeStage.{u}}
+theorem singular_event_after_horizon {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -74,7 +76,7 @@ theorem actual_singular_event_after_horizon {Q : OrientedThreeStage.{u}}
       (hi.trans (H.final_initial ht).symm) hs
   · exact ht ▸ E.incoming.lt
 
-theorem actual_singular_event_compatible {Q : OrientedThreeStage.{u}}
+theorem singular_event_compatible {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -84,9 +86,9 @@ theorem actual_singular_event_compatible {Q : OrientedThreeStage.{u}}
   intro ht t htime
   exact incoming_agrees_with_closed_tail (H.finalSlab ht) E.incoming
     (hi.trans (H.final_initial ht).symm)
-    (actual_singular_event_after_horizon H E hi hs) t htime
+    (singular_event_after_horizon H E hi hs) t htime
 
-theorem actual_singular_event_preserves_prefix {Q : OrientedThreeStage.{u}}
+theorem singular_event_preserves_prefix {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -95,10 +97,10 @@ theorem actual_singular_event_preserves_prefix {Q : OrientedThreeStage.{u}}
     (hs : E.incoming.SingularEndpoint) :
     H.toHistory.IsPrefixOf (H.appendEvent E.incoming.lt E hi).toHistory :=
   H.appendEvent_isPrefixOf E.incoming.lt E hi
-    (actual_singular_event_after_horizon H E hi hs)
-    (actual_singular_event_compatible H E hi hs)
+    (singular_event_after_horizon H E hi hs)
+    (singular_event_compatible H E hi hs)
 
-theorem actual_closed_extension_compatible
+theorem closed_extension_compatible
     (H : RetainedCoreHistory.{u}) {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab
       (H.time (Fin.last H.eventCount)) T)
@@ -112,13 +114,13 @@ theorem actual_closed_extension_compatible
       ⟨htime.1,le_min (htime.2.trans hT) htime.2⟩
   · exact H.extendHorizonCompatible_of_time_eq_horizon T S hi ht
 
-theorem actual_closed_extension_preserves_prefix
+theorem closed_extension_preserves_prefix
     (H : RetainedCoreHistory.{u}) {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab
       (H.time (Fin.last H.eventCount)) T)
     (hi : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     H.toHistory.IsPrefixOf (H.extendHorizon T hT S hi).toHistory :=
-  H.extendHorizon_isPrefixOf T hT S hi (actual_closed_extension_compatible H hT S hi)
+  H.extendHorizon_isPrefixOf T hT S hi (closed_extension_compatible H hT S hi)
 
 end DifferentialGeometry.RicciFlow.Surgery

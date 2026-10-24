@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

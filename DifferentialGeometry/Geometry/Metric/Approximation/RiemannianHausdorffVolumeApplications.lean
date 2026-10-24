@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

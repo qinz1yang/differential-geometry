@@ -11,7 +11,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem exists_countable_weight_DV (e : ℕ → ℝ) :
+theorem exists_countable_weight (e : ℕ → ℝ) :
     ∃ W : ℝ → ℝ, (∀ t, 0 ≤ W t) ∧ (∀ t, W t ≤ 2) ∧ Monotone W ∧
       ∀ (n : ℕ) (t s : ℝ), t ≤ e n → e n < s → W t + (1 / 2 : ℝ) ^ n ≤ W s := by
   let w : ℕ → ℝ := fun n => (1 / 2 : ℝ) ^ n
@@ -50,7 +50,7 @@ theorem exists_countable_weight_DV (e : ℕ → ℝ) :
       · simp only [h, ite_false]
         exact hind0 s k
 
-theorem le_initial_of_left_lsc_off_countable_DV
+theorem le_initial_of_left_lsc_off_countable
     {f : ℝ → ℝ} {a : ℝ} {E : Set ℝ} (hE : E.Countable)
     (hleft : ∀ t : ℝ, a < t → ∀ M η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧
       ∀ s : ℝ, a ≤ s → t - δ < s → s < t → f s ≤ M → f t ≤ f s + η)
@@ -60,7 +60,7 @@ theorem le_initial_of_left_lsc_off_countable_DV
       φ t = f t ∧ f ≤ᶠ[𝓝[>] t] φ ∧ HasDerivAt φ d t ∧ d ≤ 0) :
     ∀ t : ℝ, a ≤ t → f t ≤ f a := by
   obtain ⟨e, he⟩ := Set.countable_iff_exists_subset_range.mp hE
-  obtain ⟨W, hW0, hW2, hWm, hWj⟩ := exists_countable_weight_DV e
+  obtain ⟨W, hW0, hW2, hWm, hWj⟩ := exists_countable_weight e
   intro b hb
   refine le_of_forall_pos_le_add fun η hη => ?_
   have hba : 0 ≤ b - a := sub_nonneg.mpr hb
@@ -152,7 +152,7 @@ theorem le_initial_of_left_lsc_off_countable_DV
     nlinarith
   linarith
 
-theorem exists_exp_sub_one_mul_le_DV {K η : ℝ} (hK : 0 ≤ K) (hη : 0 < η) :
+theorem exists_exp_sub_one_mul_le {K η : ℝ} (hK : 0 ≤ K) (hη : 0 < η) :
     ∃ ε : ℝ, 0 < ε ∧ 2 * ((Real.exp ε - 1) * K) ≤ η := by
   have hq : 0 < η / (2 * (K + 1)) := by positivity
   refine ⟨Real.log (1 + η / (2 * (K + 1))), Real.log_pos (by linarith), ?_⟩
@@ -162,21 +162,21 @@ theorem exists_exp_sub_one_mul_le_DV {K η : ℝ} (hK : 0 ≤ K) (hη : 0 < η) 
     nlinarith
   linarith
 
-theorem aux_step_ineq_DV {x y K E lt ls b r η : ℝ} (hE : 1 ≤ E) (hxy : x ≤ E * y) (hyK : y ≤ K)
+theorem aux_step_ineq {x y K E lt ls b r η : ℝ} (hE : 1 ≤ E) (hxy : x ≤ E * y) (hyK : y ≤ K)
     (hεK : 2 * ((E - 1) * K) ≤ η) (hlog : lt - ls ≤ r) (hb : 0 < b) (hbr : 2 * (b * r) = η) :
     x + b * lt ≤ y + b * ls + η := by
   have h1 : (E - 1) * y ≤ (E - 1) * K := mul_le_mul_of_nonneg_left hyK (by linarith)
   have h2 : b * (lt - ls) ≤ b * r := mul_le_mul_of_nonneg_left hlog hb.le
   nlinarith
 
-theorem log_sub_log_le_div_DV {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+theorem log_sub_log_le_div {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     Real.log y - Real.log x ≤ (y - x) / x := by
   have h := Real.log_le_sub_one_of_pos (div_pos hy hx)
   rw [Real.log_div hy.ne' hx.ne'] at h
   have h2 : y / x - 1 = (y - x) / x := by field_simp
   linarith
 
-theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
+theorem not_nonnegative_of_C1_majorants_off_countable_div_time
     (A : ℝ → ℝ) (T c k b : ℝ) (E : Set ℝ) (hE : E.Countable) (hT : 0 < T + c)
     (hk : k ≤ 1) (hb : 0 < b) (hn : ∀ t ∈ Ici T, 0 ≤ A t)
     (hleft : ∀ t ∈ Ici T, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
@@ -226,7 +226,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
       ⟨η / (2 * b), by positivity, by field_simp⟩
     let K := max (M - b * Real.log (T + c)) 0
     obtain ⟨ε, hε, hεK⟩ :=
-      exists_exp_sub_one_mul_le_DV (le_max_right (M - b * Real.log (T + c)) 0) hη
+      exists_exp_sub_one_mul_le (le_max_right (M - b * Real.log (T + c)) 0) hη
     obtain ⟨δ₁, hδ₁, h1⟩ := hleft t htT.le ε hε
     refine ⟨min δ₁ (r * (T + c)), lt_min hδ₁ (by positivity), ?_⟩
     intro s hTs hsδ hst hM
@@ -247,7 +247,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
         _ ≤ Real.exp ε * A s / (s + c) :=
           div_le_div_of_nonneg_left (mul_nonneg (by positivity) hAs) hsc (by linarith)
     have e3 : Real.log (t + c) - Real.log (s + c) ≤ r := by
-      have h4 := log_sub_log_le_div_DV hsc htc
+      have h4 := log_sub_log_le_div hsc htc
       have h5 : (t + c - (s + c)) / (s + c) ≤ (t - s) / (T + c) := by
         rw [show t + c - (s + c) = t - s by ring]
         exact div_le_div_of_nonneg_left (by linarith) hT (by linarith)
@@ -255,7 +255,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
         rw [div_le_iff₀ hT]
         linarith
       linarith
-    exact aux_step_ineq_DV (Real.one_le_exp hε.le) e1 hAsK hεK e3 hb hbr
+    exact aux_step_ineq (Real.one_le_exp hε.le) e1 hAsK hεK e3 hb hbr
   have hrightF : ∀ t ∈ E, T ≤ t → ∀ η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧
       ∀ s : ℝ, t < s → s < t + δ → F s ≤ F t + η := by
     intro t htE htT η hη
@@ -263,7 +263,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
       ⟨η / (2 * b), by positivity, by field_simp⟩
     have htc := hpos t htT
     have hKt : 0 ≤ A t / (t + c) := div_nonneg (hn t htT) htc.le
-    obtain ⟨ε, hε, hεK⟩ := exists_exp_sub_one_mul_le_DV hKt hη
+    obtain ⟨ε, hε, hεK⟩ := exists_exp_sub_one_mul_le hKt hη
     obtain ⟨δ₁, hδ₁, h1⟩ := hright t ⟨htT, htE⟩ ε hε
     refine ⟨min δ₁ (r * (t + c)), lt_min hδ₁ (by positivity), ?_⟩
     intro s hts hsδ
@@ -277,14 +277,14 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
         _ ≤ Real.exp ε * A t / (t + c) :=
           div_le_div_of_nonneg_left (mul_nonneg (by positivity) (hn t htT)) htc (by linarith)
     have e3 : Real.log (s + c) - Real.log (t + c) ≤ r := by
-      have h4 := log_sub_log_le_div_DV htc hsc
+      have h4 := log_sub_log_le_div htc hsc
       have h6 : (s + c - (t + c)) / (t + c) ≤ r := by
         rw [div_le_iff₀ htc]
         linarith
       linarith
-    exact aux_step_ineq_DV (Real.one_le_exp hε.le) e1 le_rfl hεK e3 hb hbr
+    exact aux_step_ineq (Real.one_le_exp hε.le) e1 le_rfl hεK e3 hb hbr
   have hbound (t : ℝ) (ht : T ≤ t) : F t ≤ F T :=
-    le_initial_of_left_lsc_off_countable_DV hE hleftF hrightF hsupp t ht
+    le_initial_of_left_lsc_off_countable hE hleftF hrightF hsupp t ht
   let q := (F T + 1) / b
   let t := Real.exp q + T + |T + c| + 1
   have ht : T ≤ t := by dsimp [t]; linarith [Real.exp_pos q, abs_nonneg (T + c)]
@@ -299,7 +299,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_div_time_DV
   dsimp only [F] at hlast hlog'
   linarith
 
-theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
+theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift
     (A : ℝ → ℝ) (T c : ℝ) (E : Set ℝ) (hE : E.Countable) (hT : 0 < T + c)
     (hn : ∀ t ∈ Ici T, 0 ≤ A t)
     (hleft : ∀ t ∈ Ici T, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
@@ -309,7 +309,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
     (hbar : ∀ t ∈ Ici T \ E, ∃ (U : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen U ∧ t ∈ U ∧
       HasDerivAt B d t ∧ B t = A t ∧ (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
       d < 3 * A t / (4 * (t + c)) - Real.pi) : False := by
-  refine not_nonnegative_of_C1_majorants_off_countable_div_time_DV A T c (3 / 4) Real.pi E hE hT
+  refine not_nonnegative_of_C1_majorants_off_countable_div_time A T c (3 / 4) Real.pi E hE hT
     (by norm_num) Real.pi_pos hn hleft hright ?_
   intro t ht
   obtain ⟨U, B, d, hU, htU, hB, heq, hle, hd⟩ := hbar t ht
@@ -318,7 +318,7 @@ theorem not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
   rw [div_mul_eq_div_div]
   ring
 
-theorem multiplicative_left_lsc_of_continuousOn_DV {A : ℝ → ℝ} {T : ℝ}
+theorem multiplicative_left_lsc_of_continuousOn {A : ℝ → ℝ} {T : ℝ}
     (hc : ContinuousOn A (Ici T)) (hn : ∀ t ∈ Ici T, 0 ≤ A t) :
     ∀ t ∈ Ici T, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ s ∈ Ici T, t - δ < s → s < t → A t ≤ Real.exp ε * A s := by
@@ -342,7 +342,7 @@ theorem multiplicative_left_lsc_of_continuousOn_DV {A : ℝ → ℝ} {T : ℝ}
     calc A t = Real.exp ε * (Real.exp (-ε) * A t) := by rw [← mul_assoc, h3, one_mul]
       _ ≤ Real.exp ε * A s := mul_le_mul_of_nonneg_left h2 (Real.exp_pos ε).le
 
-theorem not_nonnegative_of_C1_majorants_pi_shift_via_off_countable_DV
+theorem not_nonnegative_of_C1_majorants_pi_shift_via_off_countable
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
     (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -350,8 +350,8 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_via_off_countable_DV
       IsOpen U ∧ t ∈ U ∧ HasDerivAt B d t ∧ B t = A t ∧
         (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
         d < 3 * A t / (4 * (t + c)) - Real.pi) : False :=
-  not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV A T c ∅ Set.countable_empty hT
-    hnonnegative (multiplicative_left_lsc_of_continuousOn_DV hcontinuous hnonnegative)
+  not_nonnegative_of_C1_majorants_off_countable_pi_shift A T c ∅ Set.countable_empty hT
+    hnonnegative (multiplicative_left_lsc_of_continuousOn hcontinuous hnonnegative)
     (fun t ht => absurd ht.2 (Set.notMem_empty t)) (fun t ht => hmaj t ht.1)
 
 end DifferentialGeometry.Analysis

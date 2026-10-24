@@ -73,11 +73,6 @@ theorem remaining_seam_injective (j : Fin B.base.pairing.count) (t : Torus) :
     Function.Injective (FundamentalGroup.map (B.base.seamTorus j) t) :=
   B.base.injective_seamTorus_of_ports B.base.externalCount_eq_zero (B.ports_incompressible hInc) j t
 
-include B hInc hp in
-theorem isPrime : IsPrime Q :=
-  isPrime_of_torusPresentation B.base (B.ports_incompressible hInc)
-    (B.vertex_indecomposableNoncyclic hInc hp)
-
 include hp in
 theorem vertex_profile (i : Fin B.base.components.count) :
     (∃ g : B.base.cutCarrier.InteriorGeometry (B.base.components.piece i),
@@ -117,14 +112,6 @@ theorem relativeTerminal_to_blockPresentation
         B.IsGoodBlock ∧ 0 < d.ports := by
   obtain ⟨B⟩ := σ.relativeTerminal_exists_groupedPresentation hInc ht hp
   exact ⟨B.base, B.pairing_pos hp, B.ports_incompressible hInc, B.vertex_profile hp⟩
-
-theorem relativeTerminal_isPrime
-    (Q : ConnectedClosedOrientedManifold.{u} 3) (σ : MixedStage Q) (ht : σ.IsTerminal)
-    (hp : σ.prot.Nonempty)
-    (hInc : ∀ k : σ.ProtSeam, ∀ t,
-      Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t)) : IsPrime Q := by
-  obtain ⟨B⟩ := σ.relativeTerminal_exists_groupedPresentation hInc ht hp
-  exact B.isPrime hInc hp
 
 theorem relativeTerminal_exists_preservedPresentation
     (Q : ConnectedClosedOrientedManifold.{u} 3) (σ : MixedStage Q) (ht : σ.IsTerminal)

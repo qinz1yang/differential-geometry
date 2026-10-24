@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-theorem exists_smooth_clamp_OX124 {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) :
+theorem exists_smooth_clamp {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ (∀ t ∈ Ioo (c - ε) (d + ε), φ t = t) ∧
       ∀ t, φ t ∈ Icc (c - 2 * ε) (d + 2 * ε) := by
   let m : ℝ := (c + d) / 2
@@ -59,7 +59,7 @@ section FlowCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-theorem flowCurve_contMDiffAt_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem flowCurve_contMDiffAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
     ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s => (g.geodesicFlow w s).proj) r := by
   have hphase : ContMDiff 𝓘(ℝ, ℝ) ((𝓘(ℝ, E)).tangent.prod 𝓘(ℝ, ℝ)) ∞
@@ -71,14 +71,14 @@ theorem flowCurve_contMDiffAt_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     contMDiff_proj (TangentSpace 𝓘(ℝ, E) : N → Type _)
   exact hproj.contMDiffAt.comp r (hflow.comp r hphase.contMDiffAt)
 
-theorem flowCurve_geodesic_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem flowCurve_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
     HasGeodesicEquationAt g (fun s => (g.geodesicFlow w s).proj) r := by
   obtain ⟨x, u⟩ := w
   exact ((g.isGeodesicOnWithInitial_geodesicFlow x u).isGeodesicAt
     (isOpen_maximalIntegralCurveInterval.mem_nhds hr)).hasGeodesicEquationAt
 
-theorem exists_flowCurve_clamp_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem exists_flowCurve_clamp (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {T : ℝ} (hT : 0 ≤ T)
     (hdom : ∀ r ∈ Icc (0 : ℝ) T, (w, r) ∈ g.geodesicFlowDomain) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ Γ : ℝ → N, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Γ ∧
@@ -109,12 +109,12 @@ theorem exists_flowCurve_clamp_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   have hIcc : Icc (0 - 2 * ε) (T + 2 * ε) ⊆ S := by
     rw [zero_sub]
     exact hSconn.out hleft hright
-  obtain ⟨φ, hφ, hφid, hφrange⟩ := exists_smooth_clamp_OX124 hT hε
+  obtain ⟨φ, hφ, hφid, hφrange⟩ := exists_smooth_clamp hT hε
   let Γ₀ : ℝ → N := fun s => (g.geodesicFlow w s).proj
   refine ⟨ε, hε, fun s => Γ₀ (φ s), ?_, ?_, ?_⟩
   · intro s
     have hmem : φ s ∈ S := hIcc (hφrange s)
-    exact (flowCurve_contMDiffAt_OX124 g w hmem).comp s
+    exact (flowCurve_contMDiffAt g w hmem).comp s
       (hφ.contMDiff.contMDiffAt (x := s))
   · intro s hs
     change Γ₀ (φ s) = Γ₀ s
@@ -126,9 +126,9 @@ theorem exists_flowCurve_clamp_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       filter_upwards [isOpen_Ioo.mem_nhds hsmem] with q hq
       rw [hφid q hq]
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq
-      (flowCurve_geodesic_OX124 g w (hdom s hs))
+      (flowCurve_geodesic g w (hdom s hs))
 
-theorem flowCurve_frame_continuation_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (w : TangentBundle 𝓘(ℝ, E) N) {ι : Type*} [DecidableEq ι] {lo r₁ T : ℝ}
     (hlo : lo < 0) (hr₁ : 0 < r₁) (hT : 0 < T)
     (hdom : ∀ r ∈ Icc (0 : ℝ) T, (w, r) ∈ g.geodesicFlowDomain)
@@ -156,7 +156,7 @@ theorem flowCurve_frame_continuation_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ,
         g.inner ((g.geodesicFlow w r).proj) (F i r)
           (curveVelocity (I := 𝓘(ℝ, E)) (fun q => (g.geodesicFlow w q).proj) r) = 0) := by
   classical
-  obtain ⟨ε, hε, Γ, hΓ, hΓeq, hΓgeo⟩ := exists_flowCurve_clamp_OX124 g w hT.le hdom
+  obtain ⟨ε, hε, Γ, hΓ, hΓeq, hΓgeo⟩ := exists_flowCurve_clamp g w hT.le hdom
   set Γ₀ : ℝ → N := fun q => (g.geodesicFlow w q).proj with hΓ₀
   have hbase : ∀ {x x' : N}, x = x' → ∀ u u' : E, g.inner x u u' = g.inner x' u u' := by
     intro x x' h u u'
@@ -314,7 +314,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 private theorem cornerRayCont_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-theorem exists_boundary_corner_ray_frame_OX124 (g : SmoothRiemannianMetric I M) (p : M)
+theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       cornerRayCont_infty_ne_zero (M := M)
@@ -466,7 +466,7 @@ theorem exists_boundary_corner_ray_frame_OX124 (g : SmoothRiemannianMetric I M) 
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hbirth⟩ :=
-    exists_boundary_corner_ray_pole_frame_OX124 g p b hb
+    exists_boundary_corner_ray_pole_frame g p b hb
   refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
   intro v hv
   obtain ⟨δ, hδ, a, ha, σ, W, ε, hvW, hε, hσ, hWV, hflow, hvV, hpole, hσvel, hphase, hdens,
@@ -479,7 +479,7 @@ theorem exists_boundary_corner_ray_frame_OX124 (g : SmoothRiemannianMetric I M) 
   refine ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON, hdom, hFsm, hFpar,
     hFON, hFperp, ?_⟩
   intro T hT hdomT
-  exact flowCurve_frame_continuation_OX124 k (σ v) (lo := -a) (r₁ := L - a) (T := T)
+  exact flowCurve_frame_continuation k (σ v) (lo := -a) (r₁ := L - a) (T := T)
     (by linarith [ha.1]) (by linarith) hT hdomT
     (fun i r => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
       (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) (Z i (r + a)))

@@ -49,7 +49,7 @@ theorem openPartialHomeomorph_limit_laws_of_radial_chart
   refine ⟨Eventually.of_forall fun i x hx => ?_, Eventually.of_forall fun i v hv => ?_,
     Eventually.of_forall fun i y hy => ?_, ?_, ?_⟩
   · rw [hψs] at hx
-    exact hsub i x (ball_subset_ball hρr hx)
+    exact hsub i x (_root_.Metric.ball_subset_ball hρr hx)
   · have hv' : v ∈ (Φ i).source := hv
     rw [hΦs i] at hv'
     have h1 := hrad i v hv'
@@ -61,7 +61,7 @@ theorem openPartialHomeomorph_limit_laws_of_radial_chart
       exact h
     rw [← himage i ρ hρr] at hy'
     obtain ⟨w, hw, rfl⟩ := hy'
-    exact (Φ i).toOpenPartialHomeomorph.map_source (hsub i w (ball_subset_ball hρr hw))
+    exact (Φ i).toOpenPartialHomeomorph.map_source (hsub i w (_root_.Metric.ball_subset_ball hρr hw))
   · rw [hψs]
     exact hdom
   · rw [hψs]

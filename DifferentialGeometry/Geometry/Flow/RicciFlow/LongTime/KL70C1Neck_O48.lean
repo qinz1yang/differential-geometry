@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KL70C1Core_O39
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -66,7 +69,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space M] {D : RealTimeInterval}
   {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
 
-theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
+theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
     (hr : r ∈ Icc (-1 : ℝ) 0) (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     |(S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z) - (1 - r)⁻¹| ≤
       2400 * eps := by
@@ -168,7 +171,7 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
   change |Q⁻¹ * S.scalar (t + r / Q) (nk.map z) - (1 - r)⁻¹| ≤ 2400 * eps
   exact htrace
 
-theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}
+theorem strongNeck_scalar_le (nk : StrongNeck S eps x t) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {v : ℝ}
     (hv : v ∈ Icc (t - (S.scalar t x)⁻¹) t) :
     S.scalar v (nk.map z) ≤ (1 + 2400 * eps) * S.scalar t x := by
@@ -181,7 +184,7 @@ theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}
       have := mul_le_mul_of_nonneg_left this hQ.le
       rwa [mul_neg, mul_inv_cancel₀ hQ.ne'] at this
     · exact mul_nonpos_of_nonneg_of_nonpos hQ.le (by linarith [hv.2])
-  have hmain := strongNeck_scalar_sub_le_O48 nk hr z hz
+  have hmain := strongNeck_scalar_sub_le nk hr z hz
   have htv : t + Q * (v - t) / Q = v := by field_simp; ring
   rw [← hQdef, htv] at hmain
   have hle1 : (1 - Q * (v - t))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith [hr.2])
@@ -192,7 +195,7 @@ theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}
 
 end NeckScalar
 
-theorem sectionalBoundedBelowAt_localPull_O48 {M N : Type*} [TopologicalSpace M]
+theorem sectionalBoundedBelowAt_localPull {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric I3 N) (f : M → N) (hf : IsLocalDiffeomorph I3 I3 ∞ f)
@@ -206,7 +209,7 @@ theorem sectionalBoundedBelowAt_localPull_O48 {M N : Type*} [TopologicalSpace M]
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -237,7 +240,7 @@ theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
             SectionalBoundedBelowAt (S'.base.metric v) q
               (-(Phi ((1 + 2400 * Hp.epsilon) * metricScalarAt s.metric x) /
                 metricScalarAt s.metric x * metricScalarAt s.metric x)) := by
-  obtain ⟨Phi, hPhi, hpin⟩ := pinch_on_trace_O39 Hp
+  obtain ⟨Phi, hPhi, hpin⟩ := pinch_on_trace Hp
   refine ⟨Phi, hPhi, fun s x hR U hxU a E S ha hbind hS hterm nk => ?_⟩
   have hRx : 0 < metricScalarAt s.metric x :=
     lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR
@@ -269,7 +272,7 @@ theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
     exact localPullMetric_subtype_val (I := ThreeModel) s.metric U'
   · intro v hv q
     rw [SolutionOn.localPullback_metric]
-    apply sectionalBoundedBelowAt_localPull_O48
+    apply sectionalBoundedBelowAt_localPull
     obtain ⟨w, ⟨z, hz, rfl⟩, hwq⟩ := q.2
     have hιq : ι q = nk.map z := Subtype.ext hwq.symm
     rw [hιq]
@@ -277,7 +280,7 @@ theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
       have := a.2.1
       rw [ha] at this
       exact this.trans hv.1
-    have hvh : v ≤ s.history.horizon := hv.2.trans (sliceTop_S8 s).2.2
+    have hvh : v ≤ s.history.horizon := hv.2.trans (sliceTop s).2.2
     let v' : Icc (0 : ℝ) s.history.horizon := ⟨v, h0, hvh⟩
     have hav : a ≤ v' := by
       change (a : ℝ) ≤ v
@@ -288,12 +291,12 @@ theorem C1_neck_region_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
       have hv' : v ∈ Icc (s.time - (S.scalar s.time ⟨x, hxU⟩)⁻¹) s.time := by
         rw [hQ]
         exact hv
-      have := strongNeck_scalar_le_O48 nk hz hv'
+      have := strongNeck_scalar_le nk hz hv'
       rw [hQ] at this
       exact this
-    exact (hpin s U a E S hbind v' hav (nk.map z)).mono (neg_eta_le_O39 hPhi hRx hscal)
+    exact (hpin s U a E S hbind v' hav (nk.map z)).mono (neg_eta_le hPhi hRx hscal)
 
-theorem hC1_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -402,7 +405,7 @@ theorem hC1_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
                 (s (f (f₂ k))).time, ∀ q : U,
               SectionalBoundedBelowAt (S.base.metric v) q
                 (-(η k * metricScalarAt (s (f (f₂ k))).metric (p k)))) := by
-  obtain ⟨Phi, hPhi, hneck⟩ := C1_neck_region_O48 Hp
+  obtain ⟨Phi, hPhi, hneck⟩ := C1_neck_region Hp
   obtain ⟨T, hT⟩ := hStrong2
   intro A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
     CM j1 j2 j3 gC c₀ ψ _hC0 _hCpos _hψ0
@@ -441,7 +444,7 @@ theorem hC1_O48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
     fun k => Phi ((1 + 2400 * Hp.epsilon) *
         metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t))) /
       metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t)),
-    (eta_of_pinching_O39 hPhi hΛ).comp hRtop,
+    (eta_of_pinching hPhi hΛ).comp hRtop,
     ⟨metricScalarAt gL (γ t), by linarith, hratioN⟩, fun k => ?_⟩
   have hRp : 0 < metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t)) :=
     lt_trans (by linarith [hpos k]) (hRpk k)

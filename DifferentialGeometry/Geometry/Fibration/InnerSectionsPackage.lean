@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Ap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.InnerSections
+import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ section Marker
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
 
-theorem blockMap_marker_one_PKG {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
+theorem blockMap_marker_one {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
     {x y : M} (hR : R i x = R i y) (hR0 : R i y ≠ 0) (hy : ζ i y = 1)
     (h : blockMap R ζ η x i = blockMap R ζ η y i) : ζ i x = 1 ∧ η i x = η i y := by
   have h2 : (blockMap R ζ η x i).snd = (blockMap R ζ η y i).snd := by rw [h]
@@ -44,12 +45,6 @@ theorem blockMap_marker_one_PKG {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ 
 
 end Marker
 
-theorem planeAxis_injective_PKG : Injective planeAxis := by
-  intro t t' h
-  have h0 : ‖planeAxis (t - t')‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
-  rw [norm_planeAxis, abs_eq_zero, sub_eq_zero] at h0
-  exact h0
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -63,7 +58,7 @@ theorem cgp03_budgets_PKG {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (h : �
   refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
 theorem cgp03_row_C14Z_PKG
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100) :
     (∀ j (hj : j ∈ P.circle.centres), ∃ sec : ball (0 : ℝ²) (23 / 4) → X, Continuous sec ∧
       ∀ a, (let c := P.circle.chart j hj;
@@ -98,29 +93,29 @@ theorem cgp03_row_C14Z_PKG
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hb102, hbslim, hbedge⟩ := cgp03_budgets_PKG hΔ hΛ hΛΔ
   refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj => ?_⟩
-  · obtain ⟨sec, hsc, hsec⟩ := cgp03_circle_section P.toLocalChartFamily hΛ hb102 hj
+  · obtain ⟨sec, hsc, hsec⟩ := circle_section P.toLocalChartFamily hΛ hb102 hj
     refine ⟨sec, hsc, fun a => ?_⟩
     obtain ⟨hco, hU, hcut, hs1, hs2⟩ := hsec a
     have ha : ‖(a : ℝ²)‖ < 23 / 4 := mem_ball_zero_iff.mp a.2
     refine ⟨hco, by linarith, hU, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one_PKG (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
     exact ⟨h1, h2.trans hco⟩
-  · obtain ⟨sec, hsc, hsec⟩ := cgp03_slim_section P.toLocalChartFamily hΔ0 hΛ hbslim hj
+  · obtain ⟨sec, hsc, hsec⟩ := slim_section P.toLocalChartFamily hΔ0 hΛ hbslim hj
     refine ⟨sec, hsc, fun a => ?_⟩
     obtain ⟨hco, hU, hcut, hs1, hs2⟩ := hsec a
     have ha : |(a : ℝ)| < 23 / 4 * (10 ^ 5 * Δ) := by
       have := mem_ball_zero_iff.mp a.2
       rwa [Real.norm_eq_abs] at this
     refine ⟨hco, by linarith, hU, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one_PKG (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
-    exact ⟨h1, (planeAxis_injective_PKG h2).trans hco⟩
-  · obtain ⟨sec, hsc, hsec⟩ := P.toLocalChartPacketsC14D.toLocalChartPacketsC14.edge_section_FAM hj
+    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective_SGP3 h2).trans hco⟩
+  · obtain ⟨sec, hsc, hsec⟩ := P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.exists_edge_section hj
     let ι : ball (0 : ℝ) (23 / 4 * Δ) → Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := fun a =>
       ⟨a, by
         have := mem_ball_zero_iff.mp a.2
@@ -133,17 +128,17 @@ theorem cgp03_row_C14Z_PKG
       have := mem_ball_zero_iff.mp a.2
       rwa [Real.norm_eq_abs] at this
     have hco' : P.edge.coord j (sec (ι a)) = a := hco
-    obtain ⟨hU, hcut, hs1, hs2⟩ := cgp03_edge_point P.toLocalChartFamily hΔ0 hΛ hbedge hj
+    obtain ⟨hU, hcut, hs1, hs2⟩ := edge_point P.toLocalChartFamily hΔ0 hΛ hbedge hj
       (x := sec (ι a)) (by rw [hco']; linarith) (by linarith) hd
     refine ⟨hco', by linarith, hU, hd, ht0, ht, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one_PKG (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
-    exact ⟨h1, (planeAxis_injective_PKG h2).trans hco'⟩
+    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective_SGP3 h2).trans hco'⟩
 
-theorem cgp03_edge_height_PKG
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edge_height
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100)
     {j : X} (hj : j ∈ P.edge.centres) :
     ∃ sec : ball (0 : ℝ) (23 / 4 * Δ) → X, Continuous sec ∧ ∀ a,

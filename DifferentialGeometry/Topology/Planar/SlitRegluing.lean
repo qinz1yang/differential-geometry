@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ noncomputable section
 
 open Set
 open MeasureTheory
-open scoped NNReal
+open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.Topology.Planar.SlitRegluing
 
@@ -879,6 +880,26 @@ theorem targetCell_ae_cover :
 
 def scaledSquare (r : ℝ) : Set ℂ := {z | z / (r : ℂ) ∈ square}
 
+
+private theorem scaledSquare_mem_iff {r : ℝ} (hr : 0 < r) (z : ℂ) :
+    z ∈ scaledSquare r ↔ |z.re| ≤ r ∧ |z.im| ≤ r := by
+  simp only [scaledSquare, square, mem_ofPred_eq, Complex.div_ofReal_re,
+    Complex.div_ofReal_im, abs_div, abs_of_pos hr, div_le_iff₀ hr, one_mul]
+
+private theorem scaledSquare_norm_le {r : ℝ} (hr : 0 < r) {z : ℂ}
+    (hz : z ∈ scaledSquare r) : ‖z‖ ≤ 2 * r := by
+  have h := (scaledSquare_mem_iff hr z).mp hz
+  exact (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith [h.1, h.2])
+
+private theorem isClosed_scaledSquare {r : ℝ} (hr : 0 < r) :
+    IsClosed (scaledSquare r) := by
+  have heq : scaledSquare r = {z : ℂ | |z.re| ≤ r} ∩ {z : ℂ | |z.im| ≤ r} := by
+    ext z
+    exact scaledSquare_mem_iff hr z
+  rw [heq]
+  exact (isClosed_le Complex.continuous_re.abs continuous_const).inter
+    (isClosed_le Complex.continuous_im.abs continuous_const)
+
 def scaledSlitMap (r : ℝ) (z : ℂ) : ℂ := (r : ℂ) * slitMap (z / (r : ℂ))
 
 def scaledBranch (r : ℝ) (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
@@ -995,5 +1016,306 @@ theorem comp_scaledSlitMap_image_scaledSquare {M : Type*} {f : ℂ → M} {r : �
     refine ⟨(r : ℂ) * w, ?_, ?_⟩
     · simpa only [scaledSquare, mem_ofPred_eq, mul_div_cancel_left₀ _ hc] using hw
     · simpa only [Function.comp_apply, scaledSlitMap, mul_div_cancel_left₀ _ hc] using heq
+
+private abbrev ScaledSlitIndex := Option ((Bool × Bool) × Fin 3)
+
+private def scaledSlitCell (R : ℝ) : ScaledSlitIndex → Set ℂ
+  | none => Metric.ball 0 R \ scaledSquare (R / 4)
+  | some p => (fun z : ℂ => ((R / 4 : ℝ) : ℂ) * z) '' sourceCell p.1 p.2
+
+private def scaledSlitTarget (R : ℝ) : ScaledSlitIndex → Set ℂ
+  | none => Metric.ball 0 R \ scaledSquare (R / 4)
+  | some p => (fun z : ℂ => ((R / 4 : ℝ) : ℂ) * z) '' targetCell p.1 p.2
+
+private def scaledSlitBranch (R : ℝ) : ScaledSlitIndex → ℂ → ℂ
+  | none => id
+  | some p => scaledBranch (R / 4) p.1 p.2
+
+private theorem scale_image_div (c : ℂ) (hc : c ≠ 0) (s : Set ℂ) :
+    (fun z : ℂ => c * z) '' s = (fun z : ℂ => z / c) ⁻¹' s := by
+  ext z
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    simpa only [mem_preimage, mul_div_cancel_left₀ _ hc] using hw
+  · intro hz
+    exact ⟨z / c, hz, by
+      change c * (z / c) = z
+      rw [← mul_div_assoc, mul_div_cancel_left₀ _ hc]⟩
+
+private theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
+    ∃ (ι : Type) (_ : Finite ι) (cell target : ι → Set ℂ) (branch : ι → ℂ → ℂ),
+      (∀ i, IsOpen (cell i)) ∧
+      (∀ i, IsOpen (target i)) ∧
+      (∀ i, cell i ⊆ Metric.ball 0 R) ∧
+      (∀ i, target i ⊆ Metric.ball 0 R) ∧
+      (∀ i, branch i '' cell i = target i) ∧
+      Pairwise (fun i j => Disjoint (cell i) (cell j)) ∧
+      Pairwise (fun i j => Disjoint (target i) (target j)) ∧
+      (⋃ i, cell i) =ᵐ[volume] Metric.ball 0 R ∧
+      (⋃ i, target i) =ᵐ[volume] Metric.ball 0 R ∧
+      (∃ K L : ι → ℝ≥0,
+        (∀ i, LipschitzOnWith (K i) (branch i) (cell i)) ∧
+        ∀ i, ∀ x ∈ cell i, ∀ y ∈ cell i,
+          edist x y ≤ (L i : ℝ≥0∞) * edist (branch i x) (branch i y)) ∧
+      (∀ i, EqOn (scaledSlitMap (R / 4)) (branch i) (cell i)) := by
+  classical
+  let r := R / 4
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hc : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  let m : ℂ → ℂ := fun z => (r : ℂ) * z
+  have hminj : Function.Injective m := by
+    intro z w h
+    exact mul_left_cancel₀ hc h
+  have hsq : m '' square = scaledSquare r := scale_image_div _ hc square
+  have hsqBall : scaledSquare r ⊆ Metric.ball (0 : ℂ) R := by
+    intro z hz
+    have hn := scaledSquare_norm_le hr hz
+    simp only [Metric.mem_ball, dist_zero_right]
+    dsimp [r] at hn
+    linarith
+  have hsqClosed : IsClosed (scaledSquare r) := isClosed_scaledSquare hr
+  have hsSq (p : (Bool × Bool) × Fin 3) : sourceCell p.1 p.2 ⊆ square :=
+    (sourceCell_subset_closedCell p.1 p.2).trans (sourceClosedCell_subset_square p.1 p.2)
+  have htSq (p : (Bool × Bool) × Fin 3) : targetCell p.1 p.2 ⊆ square := by
+    rw [← branch_image_cell]
+    rintro _ ⟨z, hz, rfl⟩
+    exact branch_mem_square p.1 p.2 (sourceCell_subset_closedCell p.1 p.2 hz)
+  have hscaledSq (s : Set ℂ) (hs : s ⊆ square) : m '' s ⊆ scaledSquare r := by
+    rw [← hsq]
+    exact image_mono hs
+  have hsourceOpen : ∀ i, IsOpen (scaledSlitCell R i) := by
+    intro i
+    cases i with
+    | none => exact Metric.isOpen_ball.sdiff hsqClosed
+    | some p =>
+      change IsOpen (m '' sourceCell p.1 p.2)
+      rw [scale_image_div _ hc]
+      exact (sourceCell_isOpen p.1 p.2).preimage (continuous_id.div_const (r : ℂ))
+  have htargetOpen : ∀ i, IsOpen (scaledSlitTarget R i) := by
+    intro i
+    cases i with
+    | none => exact Metric.isOpen_ball.sdiff hsqClosed
+    | some p =>
+      change IsOpen (m '' targetCell p.1 p.2)
+      rw [scale_image_div _ hc]
+      exact (targetCell_isOpen p.1 p.2).preimage (continuous_id.div_const (r : ℂ))
+  have hsBall : ∀ i, scaledSlitCell R i ⊆ Metric.ball 0 R := by
+    intro i
+    cases i with
+    | none => exact sdiff_subset
+    | some p => exact (hscaledSq _ (hsSq p)).trans hsqBall
+  have htBall : ∀ i, scaledSlitTarget R i ⊆ Metric.ball 0 R := by
+    intro i
+    cases i with
+    | none => exact sdiff_subset
+    | some p => exact (hscaledSq _ (htSq p)).trans hsqBall
+  have hbranchImage : ∀ i, scaledSlitBranch R i '' scaledSlitCell R i =
+      scaledSlitTarget R i := by
+    intro i
+    cases i with
+    | none => exact image_id _
+    | some p =>
+      change scaledBranch r p.1 p.2 '' (m '' sourceCell p.1 p.2) =
+        m '' targetCell p.1 p.2
+      rw [← branch_image_cell p.1 p.2, image_image, image_image]
+      apply congrArg (fun f : ℂ → ℂ => f '' sourceCell p.1 p.2)
+      funext z
+      simp only [scaledBranch, m, mul_div_cancel_left₀ _ hc]
+  have hdisj (cells : ((Bool × Bool) × Fin 3) → Set ℂ)
+      (hsub : ∀ p, cells p ⊆ square)
+      (hd : Pairwise (fun p q => Disjoint (cells p) (cells q))) :
+      Pairwise (fun i j : ScaledSlitIndex => Disjoint
+        (i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' cells p))
+        (j.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' cells p))) := by
+    intro i j hij
+    cases i with
+    | none =>
+      cases j with
+      | none => exact (hij rfl).elim
+      | some q =>
+        apply Set.disjoint_left.mpr
+        intro z hz hzq
+        exact hz.2 (hscaledSq _ (hsub q) hzq)
+    | some p =>
+      cases j with
+      | none =>
+        apply Set.disjoint_left.mpr
+        intro z hzp hz
+        exact hz.2 (hscaledSq _ (hsub p) hzp)
+      | some q =>
+        exact (hd (fun hpq => hij (congrArg some hpq))).image
+          (Set.injOn_of_injective hminj) (subset_univ _) (subset_univ _)
+  have hcover (cells : ((Bool × Bool) × Fin 3) → Set ℂ)
+      (hsub : ∀ p, cells p ⊆ square)
+      (hae : (⋃ p, cells p) =ᵐ[volume] square) :
+      (⋃ i : ScaledSlitIndex, i.elim (Metric.ball 0 R \ scaledSquare r)
+        (fun p => m '' cells p)) =ᵐ[volume] Metric.ball 0 R := by
+    have hscaled := DifferentialGeometry.Analysis.image_iUnion_ae_eq_of_lipschitzOn
+      (lipschitz_mul_complex (r : ℂ)).lipschitzOnWith (subset_univ square) hsub hae
+    rw [hsq] at hscaled
+    filter_upwards [hscaled] with z hz
+    apply propext
+    constructor
+    · intro h
+      rcases mem_iUnion.mp h with ⟨i, hi⟩
+      cases i with
+      | none => exact hi.1
+      | some p => exact hsqBall (hscaledSq _ (hsub p) hi)
+    · intro hzB
+      by_cases hzSq : z ∈ scaledSquare r
+      · obtain ⟨p, hp⟩ := mem_iUnion.mp (hz.mpr hzSq)
+        exact mem_iUnion.mpr ⟨some p, hp⟩
+      · exact mem_iUnion.mpr ⟨none, hzB, hzSq⟩
+  have hsCover : (⋃ p : (Bool × Bool) × Fin 3, sourceCell p.1 p.2) =ᵐ[volume] square := by
+    filter_upwards [sourceCell_ae_cover] with z hz
+    apply propext
+    simpa only [mem_iUnion, Prod.exists] using hz.symm
+  have htCover : (⋃ p : (Bool × Bool) × Fin 3, targetCell p.1 p.2) =ᵐ[volume] square := by
+    filter_upwards [targetCell_ae_cover] with z hz
+    apply propext
+    simpa only [mem_iUnion, Prod.exists] using hz.symm
+  choose K hK using (fun p : (Bool × Bool) × Fin 3 => branch_lipschitz p.1 p.2)
+  choose L hL using (fun p : (Bool × Bool) × Fin 3 => branchInv_lipschitz p.1 p.2)
+  let k : ScaledSlitIndex → ℝ≥0 := fun i =>
+    i.elim 1 (fun p => ‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+  let l : ScaledSlitIndex → ℝ≥0 := fun i =>
+    i.elim 1 (fun p => ‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊))
+  have hLip : ∀ i, LipschitzWith (k i) (scaledSlitBranch R i) := by
+    intro i
+    cases i with
+    | none => exact LipschitzWith.id
+    | some p =>
+      have h1 : LipschitzWith (K p * ‖(r : ℂ)⁻¹‖₊)
+          (fun z : ℂ => branch p.1 p.2 (z / (r : ℂ))) :=
+        (hK p).comp (lipschitz_div_complex (r : ℂ))
+      have h2 : LipschitzWith (‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+          (fun z : ℂ => (r : ℂ) * branch p.1 p.2 (z / (r : ℂ))) :=
+        (lipschitz_mul_complex (r : ℂ)).comp h1
+      change LipschitzWith (‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+        (fun z : ℂ => (r : ℂ) * branch p.1 p.2 (z / (r : ℂ)))
+      exact h2
+  have hLow : ∀ i, ∀ x ∈ scaledSlitCell R i, ∀ y ∈ scaledSlitCell R i,
+      edist x y ≤ (l i : ℝ≥0∞) *
+        edist (scaledSlitBranch R i x) (scaledSlitBranch R i y) := by
+    intro i x _ y _
+    cases i with
+    | none =>
+      simpa only [scaledSlitBranch, id_eq, l, Option.elim_none, ENNReal.coe_one, one_mul]
+        using (le_refl (edist x y))
+    | some p =>
+      change edist x y ≤
+        (((‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊)) : ℝ≥0) : ℝ≥0∞) *
+          edist (scaledBranch r p.1 p.2 x) (scaledBranch r p.1 p.2 y)
+      have h1 : LipschitzWith (L p * ‖(r : ℂ)⁻¹‖₊)
+          (fun z : ℂ => branchInv p.1 p.2 (z / (r : ℂ))) :=
+        (hL p).comp (lipschitz_div_complex (r : ℂ))
+      have hinv : LipschitzWith (‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊))
+          (fun z : ℂ => (r : ℂ) * branchInv p.1 p.2 (z / (r : ℂ))) :=
+        (lipschitz_mul_complex (r : ℂ)).comp h1
+      have h := hinv (scaledBranch r p.1 p.2 x) (scaledBranch r p.1 p.2 y)
+      simpa only [Function.comp_apply, scaledBranch, mul_div_cancel_left₀ _ hc,
+        branchInv_branch, ← mul_div_assoc] using h
+  have hcell (i : ScaledSlitIndex) : scaledSlitCell R i =
+      i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' sourceCell p.1 p.2) := by
+    cases i <;> rfl
+  have htarget (i : ScaledSlitIndex) : scaledSlitTarget R i =
+      i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' targetCell p.1 p.2) := by
+    cases i <;> rfl
+  refine ⟨ScaledSlitIndex, inferInstance, scaledSlitCell R, scaledSlitTarget R,
+    scaledSlitBranch R, hsourceOpen, htargetOpen, hsBall, htBall, hbranchImage,
+    (by simpa only [hcell] using hdisj _ hsSq sourceCell_pairwiseDisjoint),
+    (by simpa only [htarget] using hdisj _ htSq targetCell_pairwiseDisjoint),
+    (by simpa only [hcell] using hcover _ hsSq hsCover),
+    (by simpa only [htarget] using hcover _ htSq htCover),
+    ⟨k, l, fun i => (hLip i).lipschitzOnWith, hLow⟩, ?_⟩
+  intro i z hz
+  cases i with
+  | none => exact scaledSlitMap_eq_self_of_notMem hr.ne' hz.2
+  | some p =>
+    apply scaledSlitMap_eq_scaledBranch
+    change z ∈ m '' sourceCell p.1 p.2 at hz
+    rwa [scale_image_div _ hc] at hz
+
+theorem _root_.DifferentialGeometry.Topology.Planar.exists_finite_biLipschitz_partition_scaledSlitMap
+    (R : ℝ) (hR : 0 < R) :
+    ∃ (ι : Type) (_ : Finite ι) (cell target : ι → Set ℂ) (branch : ι → ℂ → ℂ),
+      (∀ i, IsOpen (cell i)) ∧
+      (∀ i, IsOpen (target i)) ∧
+      (∀ i, cell i ⊆ Metric.ball 0 R) ∧
+      (∀ i, target i ⊆ Metric.ball 0 R) ∧
+      (∀ i, branch i '' cell i = target i) ∧
+      Pairwise (fun i j => Disjoint (cell i) (cell j)) ∧
+      Pairwise (fun i j => Disjoint (target i) (target j)) ∧
+      (⋃ i, cell i) =ᵐ[volume] Metric.ball 0 R ∧
+      (⋃ i, target i) =ᵐ[volume] Metric.ball 0 R ∧
+      (∃ K L : ι → ℝ≥0,
+        (∀ i, LipschitzOnWith (K i) (branch i) (cell i)) ∧
+        ∀ i, ∀ x ∈ cell i, ∀ y ∈ cell i,
+          edist x y ≤ (L i : ℝ≥0∞) * edist (branch i x) (branch i y)) ∧
+      (∀ i, EqOn (scaledSlitMap (R / 4)) (branch i) (cell i)) :=
+  scaledSlit_partition R hR
+
+theorem _root_.DifferentialGeometry.Topology.Planar.lipschitzOnWith_comp_scaledSlitMap_closedBall
+    {Y : Type*} [PseudoEMetricSpace Y] {f : ℂ → Y} {R : ℝ} (hR : 0 < R)
+    {K : ℝ≥0} (hf : LipschitzOnWith K f (Metric.closedBall 0 R))
+    (hpair : ∀ t ∈ Icc (0 : ℝ) (R / 8), f (t : ℂ) = f (-(t : ℂ))) :
+    ∃ C : ℝ≥0, LipschitzOnWith C (f ∘ scaledSlitMap (R / 4))
+      (Metric.closedBall 0 R) := by
+  classical
+  let r := R / 4
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hsq : scaledSquare r ⊆ Metric.closedBall (0 : ℂ) R := by
+    intro z hz
+    have hn := scaledSquare_norm_le hr hz
+    simp only [Metric.mem_closedBall, dist_zero_right]
+    dsimp [r] at hn
+    linarith
+  have hp : ∀ t ∈ Icc (0 : ℝ) (r / 2), f (t : ℂ) = f (-(t : ℂ)) := by
+    intro t ht
+    apply hpair t
+    simpa only [r, div_div, show (4 : ℝ) * 2 = 8 by norm_num] using ht
+  obtain ⟨L, hL⟩ := lipschitzOnWith_comp_scaledSlitMap hr (hf.mono hsq) hp
+  let outer : Set ℂ := {z | r ≤ |z.re| ∨ r ≤ |z.im|}
+  have houterClosed : IsClosed outer :=
+    (isClosed_le continuous_const Complex.continuous_re.abs).union
+      (isClosed_le continuous_const Complex.continuous_im.abs)
+  have houter (z : ℂ) (hz : z ∈ outer) : scaledSlitMap r z = z := by
+    by_cases hs : z ∈ scaledSquare r
+    · have hs' := (scaledSquare_mem_iff hr z).mp hs
+      apply scaledSlitMap_eq_self_on_outer hr
+      rcases hz with hz | hz
+      · exact Or.inl (le_antisymm hs'.1 hz)
+      · exact Or.inr (le_antisymm hs'.2 hz)
+    · exact scaledSlitMap_eq_self_of_notMem hr.ne' hs
+  let cells : Bool → Set ℂ := fun b => if b then outer else scaledSquare r
+  let constants : Bool → ℝ≥0 := fun b => if b then K else L
+  have hclosed : ∀ b, IsClosed ((Subtype.val : Metric.closedBall (0 : ℂ) R → ℂ) ⁻¹'
+      cells b) := by
+    intro b
+    cases b
+    · exact (isClosed_scaledSquare hr).preimage continuous_subtype_val
+    · exact houterClosed.preimage continuous_subtype_val
+  have hcover : ∀ z ∈ Metric.closedBall (0 : ℂ) R, ∃ b, z ∈ cells b := by
+    intro z _
+    by_cases hs : z ∈ scaledSquare r
+    · exact ⟨false, hs⟩
+    · refine ⟨true, ?_⟩
+      change r ≤ |z.re| ∨ r ≤ |z.im|
+      by_cases hx : |z.re| ≤ r
+      · exact Or.inr (le_of_lt (lt_of_not_ge (fun hy =>
+          hs ((scaledSquare_mem_iff hr z).mpr ⟨hx, hy⟩))))
+      · exact Or.inl (le_of_lt (lt_of_not_ge hx))
+  have hcellLip : ∀ b, LipschitzOnWith (constants b) (f ∘ scaledSlitMap r)
+      (Metric.closedBall (0 : ℂ) R ∩ cells b) := by
+    intro b
+    cases b
+    · exact hL.mono inter_subset_right
+    · intro z hz w hw
+      change edist (f (scaledSlitMap r z)) (f (scaledSlitMap r w)) ≤ _
+      rw [houter z hz.2, houter w hw.2]
+      exact hf hz.1 hw.1
+  exact ⟨Finset.univ.sup constants,
+    DifferentialGeometry.Analysis.lipschitzOnWith_of_finite_closed_cover
+      (convex_closedBall (0 : ℂ) R) cells hclosed hcover constants hcellLip⟩
 
 end DifferentialGeometry.Topology.Planar.SlitRegluing

@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem edgeSumRamp_ge_GAFS {d s : ℝ} (hd : 0 ≤ d) (hs : 1 - d ≤ s) :
+theorem one_sub_two_mul_le_cfsRamp_of_one_sub_le {d s : ℝ} (hd : 0 ≤ d) (hs : 1 - d ≤ s) :
     1 - 2 * cgpProfileBound * d ≤ cfsRamp lc87EdgeTransition (1 / 2) 1 s := by
   have hP := cgpProfileBound_spec.1
   by_cases hs1 : 1 ≤ s
@@ -44,14 +44,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem le_cgpEdgeSum_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem le_cgpEdgeSum (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (i : L.edge.finite_centres.toFinset) (p : X) :
     L.edge.cutoff i.1 p ≤ cgpEdgeSum L p := by
   unfold cgpEdgeSum
   exact Finset.single_le_sum (f := fun j : L.edge.finite_centres.toFinset => L.edge.cutoff j.1 p)
     (fun j _ => (cgpEdgeCutoff_mem_Icc L hΔ j.1 p).1) (Finset.mem_univ i)
 
-theorem edp02_ez_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem edgeMarker_lower_bound_of_cutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (i : L.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |L.edge.coord i.1 p| < 8 * Δ) {d : ℝ}
     (hd : 0 ≤ d) (hdP : 2 * cgpProfileBound * d < 1) (hζ : 1 - d < L.edge.cutoff i.1 p) :
@@ -65,15 +65,15 @@ theorem edp02_ez_GAFS (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
           cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L p)) := by
   have hP := cgpProfileBound_spec.1
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hid := cgp01_edge_identity L hi hp hη hΔ
+  have hid := edge_identity L hi hp hη hΔ
   rw [hid] at hζ
   set G := 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight L p / Δ) with hG
   set Z₀ := cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L p) with hZ
   have hsum : 1 - d ≤ cgpEdgeSum L p := by
-    have h := le_cgpEdgeSum_GAFS L hΔ i p
+    have h := le_cgpEdgeSum L hΔ i p
     rw [hid] at h
     linarith
-  have hZ₀ : 1 - 2 * cgpProfileBound * d ≤ Z₀ := edgeSumRamp_ge_GAFS hd hsum
+  have hZ₀ : 1 - 2 * cgpProfileBound * d ≤ Z₀ := one_sub_two_mul_le_cfsRamp_of_one_sub_le hd hsum
   have hd1 : d < 1 / 2 := by nlinarith
   have ht : cgpHeight L p < 9 * Δ := by
     by_contra hcon

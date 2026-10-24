@@ -12,14 +12,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsEdgeBundlesJN74 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEdgeBundles : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem mfderiv_restrictProj_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
+theorem mfderiv_restrictProj_apply {k : ℕ} (Q : StageProj74 W k)
     (V : TopologicalSpace.Opens Q.Base) (x : Q.restrictParent V)
     (v : TangentSpace W.model (x : W.Carrier)) :
     mfderiv W.model (𝓡 k) (Q.restrictProj V) x v =
@@ -36,7 +36,7 @@ theorem mfderiv_restrictProj_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
   rw [hid] at h2
   exact (congrArg (fun L => L v) h1).symm.trans (congrArg (fun L => L v) h2)
 
-theorem mfderiv_comp_restrictIncl_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
+theorem mfderiv_comp_restrictIncl_apply {k : ℕ} (Q : StageProj74 W k)
     (V : TopologicalSpace.Opens Q.Base) {f : Q.parent → ℝ}
     (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f) (x : Q.restrictParent V)
     (v : TangentSpace W.model (x : W.Carrier)) :
@@ -52,7 +52,7 @@ theorem mfderiv_comp_restrictIncl_apply_JN74 {k : ℕ} (Q : StageProj74 W k)
   rw [hid] at h2
   exact congrArg (fun L => L v) h2
 
-theorem image_restrictTop_JN74 {k : ℕ} (Q : StageProj74 W k) (Pr : Q.parent → Prop) :
+theorem image_restrictTop {k : ℕ} (Q : StageProj74 W k) (Pr : Q.parent → Prop) :
     Subtype.val '' {x : Q.restrictParent ⊤ | Pr (Q.restrictIncl ⊤ x)} =
       Subtype.val '' {y : Q.parent | Pr y} := by
   ext z
@@ -66,7 +66,7 @@ section Top
 
 variable {B : Type u} [TopologicalSpace B]
 
-theorem isCompact_preimage_top_JN74 {C : Set B} (hC : IsCompact C) :
+theorem isCompact_preimage_top {C : Set B} (hC : IsCompact C) :
     IsCompact (Subtype.val ⁻¹' C : Set (⊤ : TopologicalSpace.Opens B)) := by
   refine Topology.IsEmbedding.subtypeVal.isCompact_iff.2 ?_
   rw [image_preimage_eq_of_subset]
@@ -75,7 +75,7 @@ theorem isCompact_preimage_top_JN74 {C : Set B} (hC : IsCompact C) :
 
 variable [ChartedSpace (EuclideanSpace ℝ (Fin 1)) B]
 
-theorem cbaseDomain_top_JN74 (C : Set B)
+theorem cbaseDomain_top (C : Set B)
     (h : ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
       ∃ φ : B → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
         mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧ C ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'}) :
@@ -119,13 +119,13 @@ theorem edgeCutFacts_ofBundles74 :
     refine ⟨v, ?_⟩
     rw [← hv]
     refine Prod.ext ?_ ?_
-    · exact mfderiv_restrictProj_apply_JN74 (EdgeStage74.ofBundle74 P).toStageProj74 ⊤ x v
-    · exact mfderiv_comp_restrictIncl_apply_JN74 (EdgeStage74.ofBundle74 P).toStageProj74 ⊤
+    · exact mfderiv_restrictProj_apply (EdgeStage74.ofBundle74 P).toStageProj74 ⊤ x v
+    · exact mfderiv_comp_restrictIncl_apply (EdgeStage74.ofBundle74 P).toStageProj74 ⊤
         P.height_smooth x v
   proper K hK' := by
     have hc : IsCompact (Subtype.val '' K : Set P.Base) := hK'.image continuous_subtype_val
     have h := P.proper _ hc
-    have heq := image_restrictTop_JN74 (EdgeStage74.ofBundle74 P).toStageProj74
+    have heq := image_restrictTop (EdgeStage74.ofBundle74 P).toStageProj74
       (fun y => P.proj y ∈ Subtype.val '' K ∧ P.height y ≤ P.level)
     have hset : Subtype.val '' {x : (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃
         hreq hfaces).edgeSource | ((SmoothStageGeometry74.ofBundles74 Z C Sl P R).edge.restrictProj
@@ -142,15 +142,15 @@ theorem edgeCutFacts_ofBundles74 :
     obtain ⟨φ, hφ, hrange⟩ := P.fibre_disk c.1
     refine ⟨φ, hφ, ?_⟩
     rw [hrange]
-    have heq := image_restrictTop_JN74 (EdgeStage74.ofBundle74 P).toStageProj74
+    have heq := image_restrictTop (EdgeStage74.ofBundle74 P).toStageProj74
       (fun y => P.proj y = c.1 ∧ P.height y ≤ P.level)
     refine heq.symm.trans ?_
     congr 1
     ext x
     exact and_congr ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩ Iff.rfl
-  cbase_compact := isCompact_preimage_top_JN74 P.cbase_compact
-  cbase_domain := cbaseDomain_top_JN74 P.cbase P.cbase_domain
+  cbase_compact := isCompact_preimage_top P.cbase_compact
+  cbase_domain := cbaseDomain_top P.cbase P.cbase_domain
 
 end EdgeFacts
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

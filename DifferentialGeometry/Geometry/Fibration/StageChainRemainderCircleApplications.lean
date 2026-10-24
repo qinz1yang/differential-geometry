@@ -30,18 +30,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem fdc03_remainder_subset_X₁_C14Z_EFC {cadj : ℝ}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem remainder_subset_X₁ {cadj : ℝ}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF Ĉ.slimBs_ZSP35,
-      Ĉ.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs_ZSP35) ∧
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain Ĉ.slimBs,
+      Ĉ.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs) ∧
       ∀ (Z M₁ M₂ A M₃ : Set X),
         Z = ⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
-        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Ĉ.slimPiece_ZSP35 K₃.carrier :
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
+        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Ĉ.slimPiece K₃.carrier :
           Set M₁) →
         A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
           {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
@@ -57,20 +57,20 @@ theorem fdc03_remainder_subset_X₁_C14Z_EFC {cadj : ℝ}
         M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) →
         M₃ ⊆ {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
             P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x) ∈
-          Ĉ.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets} := by
-  obtain ⟨K₃, hKs, -, -, -, hSeq, -⟩ := Ĉ.zsp04_row_ZSP35 hεr
+          Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} := by
+  obtain ⟨K₃, hKs, -, -, -, hSeq, -⟩ := Ĉ.exists_slim_piece hεr
   refine ⟨K₃, fun w hw => hKs (Or.inl hw), fun Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ => ?_⟩
-  have hM₂₁ : M₂ ⊆ (interior Ĉ.zeroUnion_ZSP35)ᶜ := by
+  have hM₂₁ : M₂ ⊆ (interior Ĉ.zeroUnion)ᶜ := by
     intro x hx
     rw [hM₂, hM₁, hZ] at hx
     exact hx.1
   have hzero : ∀ x ∈ M₂, x ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 :=
-    fun x hx => Ĉ.toGaf02ChainE.not_zero_of_mem_M1_EFC hεr (hM₂₁ hx)
+    fun x hx => Ĉ.toGaf02ChainE.not_mem_zero_stratum_of_mem_remainder hεr (hM₂₁ hx)
   have hS : ∀ x ∈ M₂, ∀ k (hk : k ∈ P.slim.centres), dist x k < 9 * Δ * ρ k →
       10 * Δ ≤ |(P.slim.centre k hk).coord x| := by
     subst hZ hM₁ hM₂
-    exact fun q hq k hk hd => Ĉ.toGaf02ChainE.slim_far_of_relint_EFC
-      (fun w hw => hKs (Or.inl hw)) (M₁ := (interior Ĉ.zeroUnion_ZSP35)ᶜ)
+    exact fun q hq k hk hd => Ĉ.toGaf02ChainE.slim_far_of_relint
+      (fun w hw => hKs (Or.inl hw)) (M₁ := (interior Ĉ.zeroUnion)ᶜ)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) hq hk hd
   have hAx : M₂ ∩ ({x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
         P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (Ĉ.toChain.E x)) /
@@ -85,6 +85,6 @@ theorem fdc03_remainder_subset_X₁_C14Z_EFC {cadj : ℝ}
     rw [hA]
     exact ⟨⟨hxM, Or.inr ⟨(Ĉ.toChain.scale_pos x).2, le_of_lt hxT⟩⟩, hxk⟩
   rw [hM₃]
-  exact Ĉ.remainder_subset_X₁_EFC hσc hγ hγ1 hzero hS hAx
+  exact Ĉ.remainder_subset_X₁ hσc hγ hγ1 hzero hS hAx
 
 end DifferentialGeometry.Geometry.Collapse

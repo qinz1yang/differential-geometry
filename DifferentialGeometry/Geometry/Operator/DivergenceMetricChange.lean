@@ -151,22 +151,55 @@ theorem riemannianVolumeDensity_mul_laplacian_div
           (riemannianVolumeDensity_pos q h y), smul_smul]
         rfl
       _ = gradientFun h f y := hm.symm
-  have heq := divergence_riemannianVolumeDensity_smul q h
-    ⟨gradientFun h ψ, gradientFun_smooth h hψ⟩ x
+  let Xψ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    ⟨gradientFun h ψ, gradientFun_smooth h hψ⟩
+  have hchange := divergence_metric_change q h Xψ x
+  change divergence (leviCivitaConnectionOfMetric h)
+      (fun y => gradientFun h ψ y) x =
+    divergence (leviCivitaConnectionOfMetric q)
+        (fun y => gradientFun h ψ y) x +
+      (ρ x)⁻¹ * mvfderiv (I := I) ρ x (gradientFun h ψ x) at hchange
+  have hρdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x :=
+    (hρ x).mdifferentiableAt (by simp)
+  have hψdiff : MDiffAt (T% fun y : M => gradientFun h ψ y) x :=
+    (gradientFun_smooth h hψ).mdifferentiable (by simp) x
+  have hsmul := divergence_smul (I := I) (leviCivitaConnectionOfMetric q) inferInstance
+    hρdiff hψdiff
   change divergence (leviCivitaConnectionOfMetric q)
-      (fun y => ρ y • gradientFun h ψ y) x = _ at heq
-  rw [funext hgrad] at heq
-  change divergence (leviCivitaConnectionOfMetric q)
-    (gradientFun h f - f • Y) x = _ at heq
+      (fun y => ρ y • gradientFun h ψ y) x =
+    ρ x * divergence (leviCivitaConnectionOfMetric q)
+        (fun y => gradientFun h ψ y) x +
+      mvfderiv (I := I) ρ x (gradientFun h ψ x) at hsmul
+  have hmain : ρ x * laplacian (I := I) (leviCivitaConnectionOfMetric h) h ψ x =
+      divergence (leviCivitaConnectionOfMetric q)
+        (fun y => gradientFun h f y - f y • Y y) x := by
+    rw [laplacian_eq]
+    calc
+      ρ x * divergence (leviCivitaConnectionOfMetric h)
+          (fun y => gradientFun h ψ y) x =
+          ρ x * (divergence (leviCivitaConnectionOfMetric q)
+              (fun y => gradientFun h ψ y) x +
+            (ρ x)⁻¹ * mvfderiv (I := I) ρ x (gradientFun h ψ x)) := by
+            rw [hchange]
+      _ = ρ x * divergence (leviCivitaConnectionOfMetric q)
+              (fun y => gradientFun h ψ y) x +
+            mvfderiv (I := I) ρ x (gradientFun h ψ x) := by
+            field_simp [hn x]
+      _ = divergence (leviCivitaConnectionOfMetric q)
+            (fun y => ρ y • gradientFun h ψ y) x := hsmul.symm
+      _ = divergence (leviCivitaConnectionOfMetric q)
+            (fun y => gradientFun h f y - f y • Y y) x := by
+            congr 1
+            funext y
+            exact hgrad y
   have hfY : MDiffAt (T% (f • Y)) x :=
     (hf.smul_section hY).mdifferentiable (by simp) x
+  rw [hmain]
+  change divergence (leviCivitaConnectionOfMetric q)
+      ((gradientFun h f) - (f • Y)) x = _
   rw [divergence_sub _ ((gradientFun_smooth h hf).mdifferentiable (by simp) x) hfY,
     divergence_smul _ inferInstance (hf.mdifferentiable (by simp) x)
-      (hY.mdifferentiable (by simp) x)] at heq
-  calc
-    _ = divergence (leviCivitaConnectionOfMetric q) (gradientFun h f) x -
-        (f x * divergence (leviCivitaConnectionOfMetric q) Y x +
-          mvfderiv (I := I) f x (Y x)) := heq.symm
-    _ = _ := by ring
+      (hY.mdifferentiable (by simp) x)]
+  ring
 
 end DifferentialGeometry.Geometry.Operator

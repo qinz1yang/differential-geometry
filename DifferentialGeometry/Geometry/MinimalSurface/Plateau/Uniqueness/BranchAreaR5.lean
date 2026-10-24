@@ -11,7 +11,7 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem isPreconnected_ball_diff_countable_R5 {c : ℂ} {r : ℝ} {C : Set ℂ} (hC : C.Countable) :
+theorem isPreconnected_ball_diff_countable {c : ℂ} {r : ℝ} {C : Set ℂ} (hC : C.Countable) :
     IsPreconnected (Metric.ball c r \ C) := by
   rcases le_or_gt r 0 with hr | hr
   · rw [Metric.ball_eq_empty.mpr hr, empty_sdiff]
@@ -47,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-theorem riemannianArea_image_le_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem riemannianArea_image_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     {α : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U) (hUb : Bornology.IsBounded (α '' U))
@@ -137,7 +137,7 @@ theorem riemannianArea_image_le_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hcell : ∀ n, riemannianArea g (u ∘ α) (s n) = riemannianArea g u (T n) := by
     intro n
     rw [← hsim n]
-    exact riemannianArea_precomp_subset_AREA g hu (hPopen n) (hsm n) (hsP n) (hPlip n)
+    exact riemannianArea_precomp_subset g hu (hPopen n) (hsm n) (hsP n) (hPlip n)
       (hPlow n)
   have hsUU : (⋃ n, s n) ⊆ U := iUnion_subset hsU
   calc

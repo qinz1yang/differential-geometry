@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

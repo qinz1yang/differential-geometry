@@ -157,7 +157,7 @@ theorem exists_normalDiagonal
       have hvQuarter := hrQuarter hv
       change v ∈ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj k).metric x)
-      exact Metric.ball_subset_ball (by nlinarith) hvQuarter
+      exact _root_.Metric.ball_subset_ball (by nlinarith) hvQuarter
     have hzFirst' := hrNormal hzFirst
     have hzEnd' := hrNormal hzEnd
     rw [hcoe]

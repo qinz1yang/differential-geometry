@@ -1,5 +1,7 @@
 import Mathlib.Order.Filter.AtTopBot.Finite
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
 
 set_option autoImplicit false
 noncomputable section

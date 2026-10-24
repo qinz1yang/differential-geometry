@@ -12,10 +12,10 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
 
-theorem Section34CompactCutFrame.exists_boundaryLink_cycle
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {u : E3}
+theorem CompactCutFrame.exists_boundaryLink_cycle
+    (hcut : CompactCutFrame C K K' src srcBd) {u : E3}
     (huK : ({u} : Finset E3) ∈ K.faces) (hub : u ∈ frontier K.space) :
     ∃ (m : ℕ) (v : Fin (m + 2) → E3), 1 ≤ m ∧ Function.Injective v ∧ (∀ k, v k ≠ u) ∧
       (∀ k, ∃ τ ∈ K.faces, convexHull ℝ (τ : Set E3) ⊆ frontier K.space ∧ u ∈ τ ∧
@@ -159,19 +159,19 @@ theorem Section34CompactCutFrame.exists_boundaryLink_cycle
     obtain ⟨k, hk⟩ := g.surjective ⟨z, hzLk⟩
     exact ⟨k, by change z = (g k : E3); rw [hk]⟩
 
-theorem Section34CompactCutFrame.exists_outerEnum_of_vertex
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {w : Section34CompactVertexIndex K K'}
+theorem CompactCutFrame.exists_outerEnum_of_vertex
+    (hcut : CompactCutFrame C K K' src srcBd) {w : CompactVertexIndex K K'}
     {u : E3} (hwu : w.1 = {u}) (huK : ({u} : Finset E3) ∈ K.faces)
     (hub : u ∈ frontier K.space) :
-    ∃ (m : ℕ) (sK : Fin (m + 2) → Section34CompactSimplexIndex K 3)
-      (eK : Fin (m + 2) → Section34CompactEdgeIndex K K'),
+    ∃ (m : ℕ) (sK : Fin (m + 2) → CompactSimplexIndex K 3)
+      (eK : Fin (m + 2) → CompactEdgeIndex K K'),
       (∀ k, convexHull ℝ ((sK k).1 : Set E3) ⊆ frontier K.space) ∧
-      (∀ k, Section34Incident w.1 (sK k).1) ∧
+      (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
         w.1 ⊆ e.1 → ∃ k, e = eK k := by
   obtain ⟨-, -, -, -, hsub, -⟩ := id hcut
   obtain ⟨m, v, hm1, hvinj, hvu, htri, htricomp, hvcomp⟩ :=
@@ -181,9 +181,9 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_vertex
     obtain ⟨τ, hτ, -, huτ, -, hvτ⟩ := htri k
     exact K.down_closed hτ (Finset.insert_subset huτ (Finset.singleton_subset_iff.mpr hvτ))
       (Finset.insert_nonempty _ _)
-  have hedge : ∀ k : Fin (m + 2), ∃ e : Section34CompactEdgeIndex K K', u ∈ e.1 ∧
+  have hedge : ∀ k : Fin (m + 2), ∃ e : CompactEdgeIndex K K', u ∈ e.1 ∧
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ u (v k) ∧
-      ∀ e' : Section34CompactEdgeIndex K K', u ∈ e'.1 →
+      ∀ e' : CompactEdgeIndex K K', u ∈ e'.1 →
         convexHull ℝ (e'.1 : Set E3) ⊆ segment ℝ u (v k) → e' = e := fun k =>
     hcut.exists_edgeIndex_mem_subset_segment (hvu k).symm (huv k)
   choose eK hueK heKseg heKu using hedge
@@ -196,11 +196,11 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_vertex
   have htri3 : ∀ k : Fin (m + 2), ({u, v (k - 1), v k} : Finset E3).card = 3 := fun k =>
     Finset.card_eq_three.mpr ⟨u, _, _, (hvu _).symm, (hvu _).symm,
       fun h => hkk k (hvinj h), rfl⟩
-  let sK : Fin (m + 2) → Section34CompactSimplexIndex K 3 := fun k =>
+  let sK : Fin (m + 2) → CompactSimplexIndex K 3 := fun k =>
     ⟨{u, v (k - 1), v k}, K.down_closed (hτK k) (hτKsub k) (Finset.insert_nonempty _ _),
       htri3 k⟩
   have hsKu : ∀ k, u ∈ (sK k).1 := fun k => Finset.mem_insert_self _ _
-  have hcard2 : ∀ e : Section34CompactEdgeIndex K K', 1 < e.1.card := fun e => by
+  have hcard2 : ∀ e : CompactEdgeIndex K K', 1 < e.1.card := fun e => by
     rw [e.2.2.1]
     norm_num
   have h2ne : (1 : Fin (m + 2)) + 1 ≠ 0 := by
@@ -315,22 +315,22 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_vertex
     rw [← hk]
     exact hez
 
-theorem Section34CompactCutFrame.exists_edgePair_of_mem_segment
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {a b : E3} (hab : a ≠ b)
-    (habK : ({a, b} : Finset E3) ∈ K.faces) {w : Section34CompactVertexIndex K K'} {p : E3}
+theorem CompactCutFrame.exists_edgePair_of_mem_segment
+    (hcut : CompactCutFrame C K K' src srcBd) {a b : E3} (hab : a ≠ b)
+    (habK : ({a, b} : Finset E3) ∈ K.faces) {w : CompactVertexIndex K K'} {p : E3}
     (hwp : w.1 = {p}) (hp : p ∈ segment ℝ a b) (hpa : p ≠ a) (hpb : p ≠ b) :
-    ∃ e₀ e₁ : Section34CompactEdgeIndex K K', e₀ ≠ e₁ ∧ w.1 ⊆ e₀.1 ∧ w.1 ⊆ e₁.1 ∧
+    ∃ e₀ e₁ : CompactEdgeIndex K K', e₀ ≠ e₁ ∧ w.1 ⊆ e₀.1 ∧ w.1 ⊆ e₁.1 ∧
       convexHull ℝ (e₀.1 : Set E3) ⊆ segment ℝ a b ∧
       convexHull ℝ (e₁.1 : Set E3) ⊆ segment ℝ a b ∧
-      ∀ e : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 →
+      ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 →
         convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ a b → e = e₀ ∨ e = e₁ := by
   have hpw : p ∈ w.1 := by
     rw [hwp]
     exact Finset.mem_singleton_self p
-  have hcard2 : ∀ e : Section34CompactEdgeIndex K K', 1 < e.1.card := fun e => by
+  have hcard2 : ∀ e : CompactEdgeIndex K K', 1 < e.1.card := fun e => by
     rw [e.2.2.1]
     norm_num
-  have hedge_eq : ∀ e e' : Section34CompactEdgeIndex K K', e.1 ⊆ e'.1 → e = e' := fun e e' h =>
+  have hedge_eq : ∀ e e' : CompactEdgeIndex K K', e.1 ⊆ e'.1 → e = e' := fun e e' h =>
     Subtype.ext (Finset.eq_of_subset_of_card_le h (by rw [e.2.2.1, e'.2.2.1]))
   obtain ⟨n, wv, ev, -, hw0, hwn, hwpt, hev, -, hsurj, hfar⟩ :=
     hcut.exists_vertexIndex_path hab habK
@@ -408,20 +408,20 @@ theorem Section34CompactCutFrame.exists_edgePair_of_mem_segment
     rw [h] at hqe
     exact Finset.union_subset hpe' hqe
 
-theorem Section34CompactCutFrame.exists_outerEnum_of_edge
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {a b : E3} (hab : a ≠ b)
+theorem CompactCutFrame.exists_outerEnum_of_edge
+    (hcut : CompactCutFrame C K K' src srcBd) {a b : E3} (hab : a ≠ b)
     (habK : ({a, b} : Finset E3) ∈ K.faces) (habb : segment ℝ a b ⊆ frontier K.space)
-    {w : Section34CompactVertexIndex K K'} {p : E3} (hwp : w.1 = {p}) (hp : p ∈ segment ℝ a b)
+    {w : CompactVertexIndex K K'} {p : E3} (hwp : w.1 = {p}) (hp : p ∈ segment ℝ a b)
     (hpa : p ≠ a) (hpb : p ≠ b) :
-    ∃ (sK : Fin 2 → Section34CompactSimplexIndex K 3)
-      (eK : Fin 2 → Section34CompactEdgeIndex K K'),
+    ∃ (sK : Fin 2 → CompactSimplexIndex K 3)
+      (eK : Fin 2 → CompactEdgeIndex K K'),
       (∀ k, convexHull ℝ ((sK k).1 : Set E3) ⊆ frontier K.space) ∧
-      (∀ k, Section34Incident w.1 (sK k).1) ∧
+      (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
         w.1 ⊆ e.1 → ∃ k, e = eK k := by
   obtain ⟨-, -, -, -, hsub, -⟩ := id hcut
   have hpw : p ∈ w.1 := by
@@ -434,7 +434,7 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_edge
     hcut.exists_edgePair_of_mem_segment hab habK hwp hp hpa hpb
   obtain ⟨s₁, s₂, hs12, hs1b, hs2b, hes1, hes2, hsuniq⟩ :=
     hcut.exists_boundaryTriangle_pair e₀ (he0s.trans habb)
-  have hab_s : ∀ s : Section34CompactSimplexIndex K 3, Section34Incident w.1 s.1 →
+  have hab_s : ∀ s : CompactSimplexIndex K 3, Incident w.1 s.1 →
       a ∈ s.1 ∧ b ∈ s.1 := fun s hws => by
     refine ⟨?_, ?_⟩
     · by_contra has
@@ -442,11 +442,11 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_edge
         (by rw [segment_symm]; exact hp) hpb has hws
     · by_contra hbs
       exact not_section34Incident_of_notMem_right s.2.1 habK hpw hp hpa hbs hws
-  have hws_of : ∀ s : Section34CompactSimplexIndex K 3, Section34Incident e₀.1 s.1 →
-      Section34Incident w.1 s.1 := fun s h z hz => h (hwe0 hz)
-  have hinc_all : ∀ s : Section34CompactSimplexIndex K 3, Section34Incident w.1 s.1 →
-      ∀ e : Section34CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ a b →
-        Section34Incident e.1 s.1 := fun s hws e hes =>
+  have hws_of : ∀ s : CompactSimplexIndex K 3, Incident e₀.1 s.1 →
+      Incident w.1 s.1 := fun s h z hz => h (hwe0 hz)
+  have hinc_all : ∀ s : CompactSimplexIndex K 3, Incident w.1 s.1 →
+      ∀ e : CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ a b →
+        Incident e.1 s.1 := fun s hws e hes =>
     section34Incident_of_subset_segment hes (hab_s s hws).1 (hab_s s hws).2
   refine ⟨![s₁, s₂], ![e₀, e₁], fun k => ?_, fun k => ?_, fun k => ?_, fun i j hij => ?_,
     fun i j hij => ?_, fun k l => ?_, fun s hs hws => ?_, fun e he hwe => ?_⟩
@@ -502,18 +502,18 @@ theorem Section34CompactCutFrame.exists_outerEnum_of_edge
     · exact ⟨0, h⟩
     · exact ⟨1, h⟩
 
-theorem Section34CompactCutFrame.exists_outerEnum
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {w : Section34CompactVertexIndex K K'}
+theorem CompactCutFrame.exists_outerEnum
+    (hcut : CompactCutFrame C K K' src srcBd) {w : CompactVertexIndex K K'}
     (hw : (w.1 : Set E3) ⊆ frontier K.space) :
-    ∃ (m : ℕ) (sK : Fin (m + 2) → Section34CompactSimplexIndex K 3)
-      (eK : Fin (m + 2) → Section34CompactEdgeIndex K K'),
+    ∃ (m : ℕ) (sK : Fin (m + 2) → CompactSimplexIndex K 3)
+      (eK : Fin (m + 2) → CompactEdgeIndex K K'),
       (∀ k, convexHull ℝ ((sK k).1 : Set E3) ⊆ frontier K.space) ∧
-      (∀ k, Section34Incident w.1 (sK k).1) ∧
+      (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ frontier K.space →
         w.1 ⊆ e.1 → ∃ k, e = eK k := by
   obtain ⟨-, hK, -, hman, -⟩ := id hcut
   obtain ⟨p, hwp⟩ := Finset.card_eq_one.mp w.2.2.1

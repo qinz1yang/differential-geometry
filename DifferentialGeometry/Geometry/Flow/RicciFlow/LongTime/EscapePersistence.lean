@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,14 +13,14 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem escape_persistence {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ) (ha : 0 < a) :
     ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
-      (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id),
-      IsWThickSequence_S13 S wstar → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
+      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
+      IsWThickSequence S wstar → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
+        S.point j ∉ sliceCast (S.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
       (∃ L : Fin old → ℝ, (∀ i', 0 < L i') ∧ ∃ Tb : ℝ,
       ∀ (i' : Fin old) (t : ℝ) (ht0 : 0 < t) (hi : sold i' ≤ t), Tb ≤ t →
@@ -49,7 +50,7 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -58,7 +59,7 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -83,11 +84,11 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin old) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : sold i' ≤ r) (hti : sold i' ≤ t), r ≤ t → t ≤ 2 * r →
-              smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E t ht H.basepoint ∈
                 mold i' t hti '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i') →
-              smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 mold i' r hri '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')) →
       ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
@@ -108,7 +109,7 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -117,7 +118,7 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -142,9 +143,9 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin old), ∃ T' : ℝ, ∀ t (hTt : T ≤ t) (hi' : sold i' ≤ t), T' ≤ t →
-              smoothedPhysicalMap_CX5 H T hT θ f E t hTt H.basepoint ∉
+              smoothedPhysicalMap H T hT θ f E t hTt H.basepoint ∉
                 mold i' t hi' '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')  := by
   classical
   intro old Hold sold mold Rold H S Φ hW hESC hthin hD
@@ -167,10 +168,10 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact ENNReal.ofReal_pos.mpr ha
   subst hTdef
   refine ⟨(S.slices i).time, fun t hTt hi' _ => ?_⟩
-  have hanc := anchor_escape_S83 S H Φ i hT θ hθ0 f E ρ hρpos hE0 hanchor
-  have hcore := no_reentry_dyadic_S83 (X := fun t => (postStage F.observation t).Carrier)
+  have hanc := anchor_escape S H Φ i hT θ hθ0 f E ρ hρpos hE0 hanchor
+  have hcore := no_reentry_dyadic (X := fun t => (postStage F.observation t).Carrier)
     (S.slices i).time hT
-    (fun t ht => smoothedPhysicalMap_CX5 H (S.slices i).time hT θ f E t ht H.basepoint)
+    (fun t ht => smoothedPhysicalMap H (S.slices i).time hT θ f E t ht H.basepoint)
     (fun t => {y | ∃ hi : sold i' ≤ t, y ∈ mold i' t hi '' riemannianBallOf (Hold i').metric
       (Hold i').basepoint (Rold i' - L i')})
     (fun t => {y | ∃ hi : sold i' ≤ t, y ∈ mold i' t hi '' riemannianBallOf (Hold i').metric
@@ -183,12 +184,12 @@ theorem escape_persistence_S83 {P : OrientedThreeStage.{u}} {g : P.Metric}
     · exfalso
       have ht0 : 0 < t := lt_of_lt_of_le hT ht
       have hthn := hband i' t ht0 hti (hTb.trans ht) q ⟨hq, hq0⟩
-      have hthk := hthick (dyadicIndex_CX5 (S.slices i).time t) t
-        ⟨(dyadicIndex_mem_CX5 hT ht).1, (dyadicIndex_mem_CX5 hT ht).2.le⟩
-        (θ (t / dyadicTime_CX5 (S.slices i).time (dyadicIndex_CX5 (S.slices i).time t)))
+      have hthk := hthick (dyadicIndex (S.slices i).time t) t
+        ⟨(dyadicIndex_mem hT ht).1, (dyadicIndex_mem hT ht).2.le⟩
+        (θ (t / dyadicTime (S.slices i).time (dyadicIndex (S.slices i).time t)))
         H.basepoint hbp
       rw [hqx] at hthn
-      exact thick_thin_false_S83
+      exact thick_thin_false
         (fun y => curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y)
         (fun y r => ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y r)
         wstar _ hthk hthn

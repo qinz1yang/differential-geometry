@@ -125,7 +125,7 @@ theorem endHeight_hessian (q : endDomain) (u v : TangentSpace (𝓡 2) (endProje
   simpa only [e, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.apply_symm_apply] using hh
 
-theorem actual_surface_height_hessian (z : E2)
+theorem surface_height_hessian (z : E2)
     (hz : capExampleEpsilon * (transitionEnd + 9) < physicalRadius z)
     (u v : TangentSpace (𝓡 2) z) : hessFun capKappa capHeightSmooth z u v = 0 := by
   have hne : z ≠ 0 := by
@@ -151,7 +151,7 @@ theorem actual_surface_height_hessian (z : E2)
 def productHeightSmooth : C^∞⟮(𝓘(ℝ, ℝ)).prod (𝓡 2), ℝ × E2; ℝ⟯ :=
   ⟨fun q => capHeightSmooth q.2, capHeightSmooth.contMDiff.comp contMDiff_snd⟩
 
-theorem actual_product_height_hessian (a : ℝ × E2)
+theorem product_height_hessian (a : ℝ × E2)
     (ha : capExampleEpsilon * (transitionEnd + 9) < physicalRadius a.2)
     (u v : TangentSpace ((𝓘(ℝ, ℝ)).prod (𝓡 2)) a) :
     hessFun (capProductMetric capExampleEpsilon capExampleEpsilon_pos)
@@ -168,11 +168,11 @@ theorem actual_product_height_hessian (a : ℝ × E2)
     hessFun (euclideanMetric (E := ℝ)) (fun _ : ℝ => (0 : ℝ)) a.1 u.1 v.1 +
       hessFun capKappa capHeightSmooth a.2 u.2 v.2 at hh
   simp only [zero_add] at hh
-  rw [hzero, actual_surface_height_hessian a.2 ha u.2 v.2] at hh
+  rw [hzero, surface_height_hessian a.2 ha u.2 v.2] at hh
   erw [LinearMap.zero_apply, zero_add] at hh
   exact hh
 
-theorem actual_E3_height_hessian (x : E3)
+theorem edgeCap_E3_height_hessian (x : E3)
     (hx : capExampleEpsilon * (transitionEnd + 9) < axisRadius x)
     (u v : TangentSpace (𝓡 3) x) : hessFun capExampleMetric capExampleF x u v = 0 := by
   have hh := hessFun_pullbackCross
@@ -183,12 +183,12 @@ theorem actual_E3_height_hessian (x : E3)
       (capProductCoordinates.symm x)
       (mfderiv (𝓡 3) ((𝓘(ℝ, ℝ)).prod (𝓡 2)) capProductCoordinates.symm x u)
       (mfderiv (𝓡 3) ((𝓘(ℝ, ℝ)).prod (𝓡 2)) capProductCoordinates.symm x v) at hh
-  rw [actual_product_height_hessian (capProductCoordinates.symm x) hx] at hh
+  rw [product_height_hessian (capProductCoordinates.symm x) hx] at hh
   exact hh
 
 theorem realCollarPoint_height_hessian (u v : TangentSpace (𝓡 3) realCollarPoint) :
     hessFun capExampleMetric capExampleF realCollarPoint u v = 0 := by
-  apply actual_E3_height_hessian
+  apply edgeCap_E3_height_hessian
   have h := capF_le_axisRadius realCollarPoint
   rw [realCollarPoint_height] at h
   unfold capExampleDelta at h

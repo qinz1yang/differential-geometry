@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6MovingSpatialGradientCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedSeedFirstExitCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,19 +19,19 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_prepared_spatial_firstExit (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ
-        let C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+        let C1 := C1P6.{u} p6X1std.{u} Γ
+        let C2 := C2P6.{u} p6X2std.{u} Γ
         ∀ {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {r M : ℝ},
         T₀ ≤ (t : ℝ) → (t : ℝ) / 2 ≤ a → 0 < r → q.neckRadius t ≤ r →
         M * r ^ 2 ≤ L →
@@ -47,11 +49,11 @@ theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g :
         (C2.toNNReal : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4 → K * ℓ ^ 2 ≤ 1 →
         2 * Real.sqrt 3 * (4 * M / Q + max (8 * M / Q) (2 * Real.exp 4)) * Q ≤ K →
         D + 2 * ℓ ≤ ρ →
-        A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < (ENNReal.ofReal D) →
         ∀ (_hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < (ENNReal.ofReal D)) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < (ENNReal.ofReal D)) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → ∀ z : (H.stageAt w).Carrier,
             (z = A.point (H.activeStage w) (H.activeStage_mono haw)
@@ -69,11 +71,11 @@ theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g :
           Nonempty (SpatialCanonicalWitness (H.stageMetric (H.activeStage w) w)
             Γ.epsilon C1 C2 z)),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-          A.pairEDist_CXSP (hat := hat) B v hav hvt < (ENNReal.ofReal D) ∧
-            A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-              A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          A.pairEDist (hat := hat) B v hav hvt < (ENNReal.ofReal D) ∧
+            A.pairEDist (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B t hat le_rfl +
                 ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_prepared_seed_firstExit_CXSP P g
+  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_prepared_seed_firstExit P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γ S F q hTower hdiag hacc hrad hord L
   obtain ⟨T₀, hT₀, hmain⟩ := hfirst S F q hTower hdiag hacc hrad hord L
@@ -83,7 +85,7 @@ theorem exists_prepared_spatial_firstExit_CXSP (P : OrientedThreeStage.{u}) (g :
   refine hmain n hat ht hhalf hr hguard hML A B hM hqM hscalarA hscalarB htime hℓ
     hQ hlate hspace hKℓ hK hmargin hgood ?_
   intro v hav hvt hstay w haw hwt hvw hwtlt hage z hz hR ξ
-  exact pair_ball_gradient_of_spatial_CXSP (H.stageMetric (H.activeStage w) w) _ _ hℓ
+  exact pair_ball_gradient_of_spatial (H.stageMetric (H.activeStage w) w) _ _ hℓ
     (hstay w haw hwt hvw hwtlt) hregion
     (fun y hy hyR => hspatial w haw hwt (hav.trans_lt hvw) hwtlt hage y hy hyR) z hz hR ξ
 

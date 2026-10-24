@@ -27,7 +27,7 @@ local instance instMetricNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -36,7 +36,7 @@ local instance instChartedNC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -45,11 +45,11 @@ local instance instMetricCC14_TCP05_KA7 {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp05_theta_KA7 {eg : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) :
+theorem firstGraph_theta {eg : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     0 < eg / (100 * tcpGraphConst ^ 2) ∧ eg / (100 * tcpGraphConst ^ 2) < 1 := by
   have hC := one_le_tcpGraphConst
   have hC2 : 1 ≤ tcpGraphConst ^ 2 := one_le_pow₀ hC
@@ -57,7 +57,7 @@ theorem tcp05_theta_KA7 {eg : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) :
   rw [div_lt_one (by positivity)]
   nlinarith
 
-theorem tcp05_row {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_c1_model_graph_of_circle_centre {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
     θ < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -65,7 +65,7 @@ theorem tcp05_row {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -88,16 +88,16 @@ theorem tcp05_row {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < 
                   fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
                     (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
                 eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  obtain ⟨hθ0, hθ1⟩ := tcp05_theta_KA7 heg heg1
+  obtain ⟨hθ0, hθ1⟩ := firstGraph_theta heg heg1
   set θ := eg / (100 * tcpGraphConst ^ 2) with hθdef
   have hθ21 : θ ^ 2 / 1000 ≤ 1 := by
     have h1 : θ ^ 2 ≤ 1 := by nlinarith
     linarith
-  obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := tcp03_circle_row hθ0 hθ1 hν hν1
-  obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := tcp03_slim_row hθ0 hθ1 hν hν1
-  obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := tcp03_edge_row hθ0 hθ1 hν hν1
+  obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := circle_row hθ0 hθ1 hν hν1
+  obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := slim_constant_comparison hθ0 hθ1 hν hν1
+  obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := exists_edge_chart_comparison_of_circle_centre hθ0 hθ1 hν hν1
   obtain ⟨σ4, hσ4, -, η24, hη24, γ04, hγ04, η14, hη14, hzero⟩ := tcp03_zero_row hθ0 hθ1 hν hν1
-  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := tcp04_row hθ0 hθ1 hν hν1
+  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := height_comparison hθ0 hθ1 hν hν1
   set σ := min σ1 (min σ2 (min σ3 (min σ4 σ5))) with hσdef
   have hσ0 : 0 < σ := lt_min hσ1 (lt_min hσ2 (lt_min hσ3 (lt_min hσ4 hσ5)))
   have hσle1 : σ ≤ σ1 := min_le_left _ _
@@ -142,7 +142,7 @@ theorem tcp05_row {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < 
       ((min_le_right _ _).trans (min_le_right _ _)))))
     hγc (hγcγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))) hβc (hinv _ hσle5) i hi
-  exact tcp05_centre_KA7 P.toLocalChartPacketsR hΛ hΔ1
+  exact firstGraph_centre P.toLocalChartPacketsR hΛ hΔ1
     hμ hτ hLΛ hLmax he hT heg hθ0 hθ1.le le_rfl hΔΛ hi
     (fun j hj hm => by
       obtain ⟨A, hA, -, hTC⟩ := hCrow j hj hm

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-theorem bufferedMap_localDiffeo_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_localDiffeo (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -42,7 +44,7 @@ theorem bufferedMap_localDiffeo_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (
     (fun q => injective_mfderiv_of_isImmersionAt _ _ _ q
       (hemb.isImmersion.isImmersionAt q)) rfl
 
-theorem ambient_ball_subset_image_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem ambient_ball_subset_image (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -64,7 +66,7 @@ theorem ambient_ball_subset_image_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
           (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v)) :
     riemannianBallOf gb (mp t ht y) (R / L) ⊆
       mp t ht '' riemannianClosedBallOf (Hm).metric y R := by
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
+  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
   have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens gb (Hm).metric (dom t)
     (fun x : dom t => mp t ht x) hf hinj ⟨y, hy⟩ hR hL
     ((Hm).complete.closedEBall_isCompact y R) hsource (fun x hx v => by
@@ -82,7 +84,7 @@ theorem ambient_ball_subset_image_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
   obtain ⟨x, hx, rfl⟩ := hcap hz
   exact ⟨x.val, hx, rfl⟩
 
-theorem bufferedMap_metric_abs_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_metric_abs_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -124,7 +126,7 @@ theorem bufferedMap_metric_abs_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
   rw [heval, hprod] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
-theorem bufferedMap_metric_lower_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_metric_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -144,10 +146,10 @@ theorem bufferedMap_metric_lower_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
       (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t)).inner
         (mp t ht p) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) := by
-  have h := (abs_le.mp (bufferedMap_metric_abs_le_O27 hst hD t ht p hp v)).1
+  have h := (abs_le.mp (bufferedMap_metric_abs_le hst hD t ht p hp v)).1
   linarith only [h]
 
-theorem bufferedMap_metric_upper_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_metric_upper (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -167,10 +169,10 @@ theorem bufferedMap_metric_upper_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
         (mp t ht p) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) ≤
       (1 + acc t) * (Hm).metric.inner p v v := by
-  have h := (abs_le.mp (bufferedMap_metric_abs_le_O27 hst hD t ht p hp v)).2
+  have h := (abs_le.mp (bufferedMap_metric_abs_le hst hD t ht p hp v)).2
   linarith only [h]
 
-theorem closedBall_subset_buffer_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem closedBall_subset_buffer (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -198,7 +200,7 @@ theorem closedBall_subset_buffer_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn 
   have : (acc t)⁻¹ + (acc t)⁻¹ = 2 * (acc t)⁻¹ := by ring
   rwa [this] at h3
 
-theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_ball_subset_image (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -217,7 +219,7 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
         (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
         (mp t ht y) (R * Real.sqrt (1 - acc t)) ⊆
       mp t ht '' riemannianClosedBallOf (Hm).metric y R := by
-  have hsub := closedBall_subset_buffer_O27 hD t ht y hy hRn
+  have hsub := closedBall_subset_buffer hD t ht y hy hRn
   have hpos : 0 < 1 - acc t := sub_pos.mpr hδ
   have hsq : 0 < Real.sqrt (1 - acc t) := Real.sqrt_pos.mpr hpos
   have hnpos : 0 < (acc t)⁻¹ := inv_pos.mpr (hD.2.2.2.2.1 t ht)
@@ -225,12 +227,12 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
       (2 * (acc t)⁻¹) := by
     refine riemannianBallOf_mono _ _ ?_ hy
     linarith only [hnpos]
-  have hcap := ambient_ball_subset_image_O27 hD t ht
+  have hcap := ambient_ball_subset_image hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t)) y
     (hD.2.2.1 t ht hy2) hR (inv_pos.mpr hsq : 0 < (Real.sqrt (1 - acc t))⁻¹)
     (fun x hx => hD.2.2.1 t ht (hsub hx))
     (fun x hx v => by
-      have hlow := bufferedMap_metric_lower_O27 hst hD t ht x (hsub hx) v
+      have hlow := bufferedMap_metric_lower hst hD t ht x (hsub hx) v
       have hnn := metric_inner_self_nonneg (Hm).metric x v
       have hL : ((Real.sqrt (1 - acc t))⁻¹) ^ 2 = (1 - acc t)⁻¹ := by
         rw [inv_pow, Real.sq_sqrt hpos.le]
@@ -241,7 +243,7 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
     rw [div_inv_eq_mul]
   rwa [hRL] at hcap
 
-theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_image_volume_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -270,11 +272,11 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
     exact isOpen_riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
   have hsub : riemannianClosedBallOf (Hm).metric y R ⊆ U := by
     dsimp only [U]
-    exact closedBall_subset_buffer_O27 hD t ht y hy hRn
+    exact closedBall_subset_buffer hD t ht y hy hRn
   have hAU : U ⊆ (dom t : Set _) := by
     dsimp only [U]
     exact hD.2.2.1 t ht
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
+  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
   have hloc : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ (mp t ht) U := by
     intro z
     have hz : (z : (Hm).Carrier) ∈ dom t := hAU z.2
@@ -304,10 +306,10 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
       (fun z hz v => by
         rw [hΦfun]
         rw [le_inv_mul_iff₀ hpos]
-        exact bufferedMap_metric_lower_O27 hst hD t ht z (by simpa only [U] using hz) v)
+        exact bufferedMap_metric_lower hst hD t ht z (by simpa only [U] using hz) v)
       (fun z hz v => by
         rw [hΦfun]
-        have hup := bufferedMap_metric_upper_O27 hst hD t ht z (by simpa only [U] using hz) v
+        have hup := bufferedMap_metric_upper hst hD t ht z (by simpa only [U] using hz) v
         have hnn := metric_inner_self_nonneg (Hm).metric z v
         have hδ' : 1 + acc t ≤ 5 / 4 := by linarith only [hδ]
         exact hup.trans (mul_le_mul_of_nonneg_right hδ' hnn))
@@ -320,7 +322,7 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
   rw [hdim]
   norm_num
 
-theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_ballVolume_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -353,10 +355,10 @@ theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
   have hR4 : R < 4 := by
     rw [hR, div_lt_iff₀ hsq]
     nlinarith only [hr8, hδ, Real.sq_sqrt hpos.le, hsq]
-  have hcap := bufferedMap_ball_subset_image_O27 hst hD t ht y hy hRpos (hR4.le.trans hn4)
+  have hcap := bufferedMap_ball_subset_image hst hD t ht y hy hRpos (hR4.le.trans hn4)
     (by linarith only [hδ])
   rw [hRr] at hcap
-  have hvol := bufferedMap_image_volume_le_O27 hst hD t ht y hy (hR4.le.trans hn4) hδ
+  have hvol := bufferedMap_image_volume_le hst hD t ht y hy (hR4.le.trans hn4) hδ
   have hclosed : riemannianClosedBallOf (Hm).metric y R ⊆
       riemannianBallOf (Hm).metric y 4 := by
     intro x hx

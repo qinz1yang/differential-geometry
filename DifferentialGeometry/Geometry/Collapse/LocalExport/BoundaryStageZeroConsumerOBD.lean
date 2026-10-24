@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -38,22 +38,22 @@ section Stage0Consumer
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
-theorem heightRatio_eq_of_mem_fibre_OBD (G : CircleCutFacts74 P.stageGeometry P.cut)
+theorem heightRatio_eq_of_mem_fibre (G : CircleCutFacts74 P.stageGeometry P.cut)
     (b' : P.cut.circleBaseOpen) {x y : W.Carrier}
     (hx : x ∈ (circleBundle74 P.stageGeometry P.cut G).fibre b')
     (hy : y ∈ (circleBundle74 P.stageGeometry P.cut G).fibre b') :
     C.toChain.heightRatio x = C.toChain.heightRatio y := by
-  rw [C.circleFibre_set_OBD P G b'] at hx hy
-  exact C.heightRatio_fibreConst_OBD (hx.trans hy.symm)
+  rw [C.circleFibre_set P G b'] at hx hy
+  exact C.heightRatio_fibreConst (hx.trans hy.symm)
 
 end BoundaryGaf02ChainE
 

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -25,7 +25,7 @@ theorem wholeCarrier_val_isSmoothEmbedding74 (P : ConnectedClosedOrientedManifol
   have hid : IsSmoothEmbedding (𝓡∂ 3) (𝓡∂ 3) ∞ (id : WholeCarrier P → WholeCarrier P) :=
     IsSmoothEmbedding.id
   let e : WholeCarrier P ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ P.Carrier := wholeDiffeomorph P
-  have h := Manifold.IsSmoothEmbedding.diffeomorph_comp_fromHalfSpace_OCX hid e
+  have h := Manifold.IsSmoothEmbedding.diffeomorph_comp_fromHalfSpace hid e
   have hfun : (⇑e ∘ id) = (Subtype.val : WholeCarrier P → P.Carrier) := funext fun y =>
     (wholePiece P).diffeomorphOfRangeEqUniv_apply (wholePiece_range P) y
   rwa [hfun] at h

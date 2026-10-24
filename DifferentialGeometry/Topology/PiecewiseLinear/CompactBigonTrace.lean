@@ -16,14 +16,14 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {H : Finset E3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {H : Finset E3 → Set E3}
 
 theorem compactBigon_inter_faceBall_boundary
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    {s : Section34CompactSimplexIndex K 3} {e : Section34CompactEdgeIndex K K'}
+    {s : CompactSimplexIndex K 3} {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3} (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34CompactSplitDiskImage srcBd f₁ e)
     (hBB' : B ∩ B' = Bb) (hD : IsPLCellOn 2 Dj Jd)
@@ -59,9 +59,9 @@ theorem compactBigon_inter_faceBall_boundary
   · exact fun x hx => ⟨hD.boundary_subset (hJ.symm ▸ Or.inl hx), hBf hx⟩
 
 theorem compactBigon_inter_splitDisk_boundary
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {w : Section34CompactVertexIndex K K'} {e : Section34CompactEdgeIndex K K'}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {w : CompactVertexIndex K K'} {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3}
     (hBsplit : B ∩ (⋃ e', section34CompactSplitDiskImage src f₁ e') = Bb)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34CompactSplitDiskImage srcBd f₁ e)
@@ -117,13 +117,13 @@ theorem compactBigon_inter_splitDisk_boundary
       (hBsplit ▸ ⟨hxB, mem_iUnion.mpr ⟨e, hE.boundary_subset hxe⟩⟩)) id
   · exact fun x hx => ⟨hD.boundary_subset (hJ.symm ▸ Or.inr hx), hB'e hx⟩
 
-theorem exists_compactBigonTraceArc (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem exists_compactBigonTraceArc (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (s : Section34CompactSimplexIndex K 3) {B Bb Dj O : Set E3}
+    (s : CompactSimplexIndex K 3) {B Bb Dj O : Set E3}
     (hB : IsPLCellOn 1 B Bb) (hDB : Dj ∩ fblBd s = B)
     (hDS : Dj ⊆ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
     (hO : IsOpen O) (hDO : Dj ⊆ O) :
@@ -159,9 +159,9 @@ theorem exists_compactBigonTraceArc (hcut : Section34CompactCutFrame C K K' src 
   exact hF.exists_arc_neighborhood_of_crossing_trace hX hreg (hcross s) ⟨b, hb⟩ hDF hO hDO
 
 theorem exists_compactBigonSplittingArc
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {e : Section34CompactEdgeIndex K K'} {B' Bb Dj O : Set E3}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {e : CompactEdgeIndex K K'} {B' Bb Dj O : Set E3}
     (hB' : IsPLCellOn 1 B' Bb)
     (hDB' : Dj ∩ section34CompactSplitDiskImage srcBd f₁ e = B')
     (hO : IsOpen O) (hDO : Dj ⊆ O) :

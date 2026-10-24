@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParentCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
+theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (O : Set P.Carrier) (hO : IsOpen O)
     (hOc : O ⊆ E.trace.tubes.core) [LocallyPathConnectedSpace ↥Oᶜ] (z : ↥Oᶜ)
     (hz : z.1 ∈ E.trace.tubes.core) :
@@ -67,7 +68,7 @@ theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
     have : (cc a).toFun (u, 0) ∈ T.removedBand a := by
       rw [← T.middleSphereCollar_range a (hopen a)]; exact ⟨_, rfl⟩
     exact hnotcore a _ this hy
-  have hK := injective_component_compl_collars_CPD2 c' hdisj z (hcoreA hz)
+  have hK := injective_component_compl_collars c' hdisj z (hcoreA hz)
   set K : Set ↥Oᶜ := connectedComponentIn A z with hKdef
   set C : Set ↥Oᶜ := connectedComponentIn coreY z with hCdef
   have hzK : z ∈ K := mem_connectedComponentIn (hcoreA hz)
@@ -97,7 +98,7 @@ theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
       ((continuous_const.prodMk ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk hpc)) :
         Continuous fun y : K => ((1 : I), (⟨y.1.1, hpc y⟩ : T.puncturedCore)))
   have hwO : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ Oᶜ := fun y =>
-    coreFun_one_not_mem_CPD8 T hO hOc (hpc y) y.1.2
+    coreFun_one_not_mem T hO hOc (hpc y) y.1.2
   have hwcore : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ T.core := fun y =>
     T.coreFun_mem_core (p := ((1 : I), y.1.1)) (hpc y)
   let g : C(↥K, ↥Oᶜ) := ⟨fun y => ⟨T.coreFun ((1 : I), y.1.1), hwO y⟩,
@@ -120,6 +121,6 @@ theorem injective_coreComponent_exterior_CPD8 {P Q D N : OrientedThreeStage.{u}}
   have h1 : Function.Injective (FundamentalGroup.map ι ⟨z, hzC⟩) :=
     injective_fundamentalGroup_map_of_leftInverse ι r hri _
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, hzC⟩)) := hK
-  exact injective_comp_CPD2 ι (subsetToAmbient K) _ h1 h2
+  exact injective_comp ι (subsetToAmbient K) _ h1 h2
 
 end DifferentialGeometry.RicciFlow.LongTime

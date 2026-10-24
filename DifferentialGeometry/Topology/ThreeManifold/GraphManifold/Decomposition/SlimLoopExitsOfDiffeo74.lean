@@ -106,7 +106,7 @@ theorem isSmoothEmbedding_comp_carrier_shift74 {E : Type*} [NormedAddCommGroup E
   | mk k C o =>
     cases k
     · exact hφ.diffeomorph_comp ψ
-    · exact hφ.diffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I ψ
+    · exact hφ.diffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I ψ
 
 omit [IsManifold I3 ∞ X] in
 theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
@@ -117,7 +117,7 @@ theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ 
       intro h
       have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h
       simp at h1)
-    (fun v => modelWithCornersSelf_shift_range_OCX _) ψ hφ
+    (fun v => modelWithCornersSelf_shift_range _) ψ hφ
 
 omit [IsManifold I3 ∞ X] in
 theorem isSmoothEmbedding_torus_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
@@ -130,7 +130,7 @@ theorem isSmoothEmbedding_torus_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W
       have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1) =>
         v.1 0) h
       simp at h1)
-    (fun v => prod_shift_range_OCX (fun w => modelWithCornersSelf_shift_range_OCX _)) ψ hφ
+    (fun v => prod_shift_range (fun w => modelWithCornersSelf_shift_range _)) ψ hφ
 
 variable (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅)
 
@@ -164,7 +164,7 @@ theorem loopProjOfDiffeo74_sub {O : Set X} (hO : IsOpen O) {p : X → Circle}
     (hp.contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
   have h2 : MDifferentiableAt W.model I3 ψ.symm y := ψ.symm.mdifferentiable (by simp) _
   rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-  exact Surjective.comp (hsub _ hyO) (mfderiv_diffeo_bijective_R74 ψ.symm y).2
+  exact Surjective.comp (hsub _ hyO) (mfderiv_diffeo_bijective ψ.symm y).2
 
 def SphereLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)

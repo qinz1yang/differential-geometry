@@ -2,8 +2,8 @@ import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open DifferentialGeometry.Geometry.Curvature

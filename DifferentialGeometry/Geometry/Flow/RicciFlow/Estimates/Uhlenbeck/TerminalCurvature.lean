@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -148,7 +149,7 @@ theorem solution_uhlenbeckCurvatureKernel_endpoint
       (fun t x i j k l => tensor04StandardAt (S.base.rm04 t x)
         (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l))) t x
   intro K hfixed hdim hnull
-  refine curvatureKernel_endpoint_of_rank_stable A b ?_ ?_ K hfixed hdim hnull
+  refine ker_eq_and_reaction_ker_of_eventually_const_ker A b ?_ ?_ K hfixed hdim hnull
   · exact solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
       S hS hab hslab hreg basisAt iota x hiota
   · apply uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian

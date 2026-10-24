@@ -1,5 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.FixedEndpoints
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMaximalWindow
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.WindowDrift
 
 set_option autoImplicit false
 
@@ -21,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open Perelman.CanonicalNeighborhood in
-theorem scalar_shift_mul_le_of_window_harnack_P6HK
+theorem scalar_shift_mul_le_of_window_harnack
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
     (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
@@ -33,7 +38,7 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
       metricScalarAt (G t) x ≤ C)
     {t₁ t₂ : ℝ} (h₁ : -T < t₁) (h12 : t₁ ≤ t₂) (h₂ : t₂ ≤ 0) (x : P.M) :
     (t₁ + T) * metricScalarAt (G t₁) x ≤ (t₂ + T) * metricScalarAt (G t₂) x := by
-  haveI : IsManifold I3 1 P.M := inferInstance
+  have : IsManifold I3 1 P.M := inferInstance
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
   have hreg : D.regular = Ioo (-T) 0 := rfl
@@ -110,8 +115,7 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
   · exact hinterior t₂ h12 h2lt
   · subst h2eq
     rcases h12.lt_or_eq with h1lt | h1eq
-    ·
-      have hcont : ContinuousOn (fun s : ℝ => metricScalarAt (G s) x) (Ioc (-T) 0) := by
+    · have hcont : ContinuousOn (fun s : ℝ => metricScalarAt (G s) x) (Ioc (-T) 0) := by
         have hmap : Continuous (fun s : ℝ => (s, x)) := continuous_id.prodMk continuous_const
         have h := hGsol.scalarCont.comp hmap.continuousOn
           (fun s (hs : s ∈ Ioc (-T) (0 : ℝ)) => ⟨hs, mem_univ x⟩)
@@ -134,7 +138,7 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
     · subst h1eq
       exact le_rfl
 
-theorem scalar_le_div_of_window_harnack_P6HK
+theorem scalar_le_div_of_window_harnack
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
     (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
@@ -147,13 +151,13 @@ theorem scalar_le_div_of_window_harnack_P6HK
     {t : ℝ} (ht : t ∈ Ioc (-T) 0) (x : P.M) :
     metricScalarAt (G t) x ≤ T * metricScalarAt (G 0) x / (t + T) := by
   have hpos : 0 < t + T := by linarith [ht.1]
-  have h := scalar_shift_mul_le_of_window_harnack_P6HK hT hGsol hcomplete hcone hbd
+  have h := scalar_shift_mul_le_of_window_harnack hT hGsol hcomplete hcone hbd
     ht.1 ht.2 le_rfl x
   rw [zero_add] at h
   rw [le_div_iff₀ hpos]
   linarith
 
-theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
+theorem neg_scalar_div_le_deriv_of_window_harnack
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
     (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
@@ -165,7 +169,7 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
       metricScalarAt (G t) x ≤ C)
     {t : ℝ} (ht : t ∈ Ioo (-T) 0) (x : P.M) :
     -metricScalarAt (G t) x / (t + T) ≤ deriv (fun s : ℝ => metricScalarAt (G s) x) t := by
-  haveI : IsManifold I3 1 P.M := inferInstance
+  have : IsManifold I3 1 P.M := inferInstance
   have hpos : 0 < t + T := by linarith [ht.1]
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   have hreg : D.regular = Ioo (-T) 0 := rfl
@@ -179,7 +183,7 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
     ((hasDerivAt_id t).add_const T).mul hdiff
   have hmono : MonotoneOn (fun s : ℝ => (s + T) * metricScalarAt (G s) x) (Ioo (-T) 0) := by
     intro a ha b hb hab
-    exact scalar_shift_mul_le_of_window_harnack_P6HK hT hGsol hcomplete hcone hbd
+    exact scalar_shift_mul_le_of_window_harnack hT hGsol hcomplete hcone hbd
       ha.1 hab hb.2.le x
   have hφnonneg : 0 ≤ 1 * metricScalarAt (G t) x +
       (t + T) * deriv (fun s : ℝ => metricScalarAt (G s) x) t := by
@@ -194,7 +198,7 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
   rw [div_le_iff₀ hpos]
   linarith
 
-theorem edist_step_of_window_harnack_P6HK
+theorem edist_step_of_window_harnack
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
     (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
@@ -209,59 +213,31 @@ theorem edist_step_of_window_harnack_P6HK
     (∀ s ∈ Icc a b, riemannianEDistOf (G s) p x ≠ ⊤) ∧
       riemannianEDistOf (G a) p x ≤ riemannianEDistOf (G b) p x +
         ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (a + T))) := by
-  let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
-  have hu : 0 < a + T := by linarith
-  have hsu : 0 < Real.sqrt (a + T) := Real.sqrt_pos.mpr hu
-  have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr hK
-  set ℓ : ℝ := Real.sqrt (a + T) / Real.sqrt K with hℓdef
-  have hℓ : 0 < ℓ := div_pos hsu hsK
-  have hℓsq : ℓ ^ 2 = (a + T) / K := by
-    rw [hℓdef, div_pow, Real.sq_sqrt hu.le, Real.sq_sqrt hK.le]
-  have hcarrier : Icc a b ⊆ D.carrier := fun s hs => ⟨ha.trans_le hs.1, hs.2.trans hb⟩
-  have hregular : Ioo a b ⊆ D.regular := fun s hs => ⟨ha.trans hs.1, hs.2.trans_le hb⟩
-  have hcompl : ∀ s ∈ Icc a b, RiemannianMetricComplete (I := I3) (S.base.metric s) :=
-    fun s hs => hcomplete s (hcarrier hs)
+  have hcompl : ∀ s ∈ Icc a b, RiemannianMetricComplete (G s) :=
+    fun s hs => hcomplete s ⟨ha.trans_le hs.1, hs.2.trans hb⟩
   have hRic : ∀ s ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace I3 z,
-      (riemannianEDistOf (S.base.metric s) p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (S.base.metric s) x z < ENNReal.ofReal ℓ) →
-      ricciTensor (S.base.metric s) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.base.metric s).inner z ξ ξ := by
-    intro s hs z ξ _
-    have hsreg : s ∈ Ioo (-T) 0 := hregular hs
-    have hst : a + T < s + T := by linarith [hs.1]
-    have hRz : metricScalarAt (G s) z ≤ K / (a + T) :=
-      (hRK s hsreg z).trans (div_le_div_of_nonneg_left hK.le hu hst.le)
+      ricciTensor (G s) z ξ ξ ≤ (3 * K / (s + T)) * (G s).inner z ξ ξ := by
+    intro s hs z ξ
+    have hsreg : s ∈ Ioo (-T) 0 := ⟨ha.trans hs.1, hs.2.trans_le hb⟩
+    have hsp : 0 < s + T := by linarith [hs.1]
     have hup := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
       (G s) z (hcone s hsreg z) ξ
     rw [metricRicciAt_apply_eq_ricciTensor] at hup
     have hg : 0 ≤ (G s).inner z ξ ξ := metric_inner_self_nonneg (G s) z ξ
-    have hcoef : metricScalarAt (G s) z / 2 ≤ 3 / ℓ ^ 2 := by
-      rw [hℓsq, div_div_eq_mul_div]
-      have hKu : 0 ≤ K / (a + T) := div_nonneg hK.le hu.le
-      have h3 : 3 * K / (a + T) = 3 * (K / (a + T)) := by ring
-      rw [h3]
-      linarith
+    have hhalf : metricScalarAt (G s) z / 2 ≤ K / (2 * (s + T)) := by
+      calc metricScalarAt (G s) z / 2 ≤ (K / (s + T)) / 2 :=
+            div_le_div_of_nonneg_right (hRK s hsreg z) (by norm_num)
+        _ = K / (2 * (s + T)) := by
+            field_simp [hsp.ne']
+    have hcoef : metricScalarAt (G s) z / 2 ≤ 3 * K / (s + T) := by
+      refine hhalf.trans ?_
+      apply (div_le_div_iff₀ (by positivity : 0 < 2 * (s + T)) hsp).mpr
+      nlinarith [hK.le]
     exact hup.trans (mul_le_mul_of_nonneg_right hcoef hg)
-  obtain ⟨hfinI, hdist⟩ := riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
-    (I := I3) S hGsol (by simp) hab hℓ hcarrier hregular hcompl p x hfin hRic
-  refine ⟨hfinI, hdist.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))⟩
-  have hv : 0 ≤ b + T := by linarith
-  have hsv0 : 0 ≤ Real.sqrt (b + T) := Real.sqrt_nonneg _
-  have hsvu : Real.sqrt (a + T) ≤ Real.sqrt (b + T) := Real.sqrt_le_sqrt (by linarith)
-  have hsv2 : Real.sqrt (b + T) ≤ 2 * Real.sqrt (a + T) := by
-    rw [show (2 : ℝ) * Real.sqrt (a + T) = Real.sqrt (4 * (a + T)) by
-      rw [Real.sqrt_mul (by norm_num), show Real.sqrt 4 = 2 by
-        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]]
-    exact Real.sqrt_le_sqrt h4
-  have hba : b - a = Real.sqrt (b + T) ^ 2 - Real.sqrt (a + T) ^ 2 := by
-    rw [Real.sq_sqrt hv, Real.sq_sqrt hu.le]; ring
-  have h8 : 8 / ℓ = 8 * Real.sqrt K / Real.sqrt (a + T) := by
-    rw [hℓdef]; field_simp
-  rw [h8, hba, div_mul_eq_mul_div, div_le_iff₀ hsu]
-  nlinarith only [mul_nonneg (mul_nonneg hsK.le (sub_nonneg.mpr hsvu)) (by linarith : (0 : ℝ) ≤
-    2 * Real.sqrt (a + T) - Real.sqrt (b + T))]
+  exact DifferentialGeometry.RicciFlow.edist_le_add_of_ricci_upper_bound_on_window
+    hT hK hGsol ha hab hb h4 hcompl hRic p x hfin
 
-theorem edist_le_add_of_window_harnack_P6HK
+theorem edist_le_add_of_window_harnack
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
     {G : ℝ → SmoothRiemannianMetric I3 P.M}
     (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
@@ -274,69 +250,19 @@ theorem edist_le_add_of_window_harnack_P6HK
     (p x : P.M) (hfin : riemannianEDistOf (G 0) p x ≠ ⊤) {t : ℝ} (ht : t ∈ Ioc (-T) 0) :
     riemannianEDistOf (G t) p x ≤ riemannianEDistOf (G 0) p x +
       ENNReal.ofReal (24 * Real.sqrt K * Real.sqrt T) := by
-  have hsK : 0 ≤ Real.sqrt K := Real.sqrt_nonneg K
-  have key : ∀ N : ℕ, ∀ s : ℝ, T / 4 ^ N ≤ s + T → s ≤ 0 →
-      riemannianEDistOf (G s) p x ≠ ⊤ ∧
-        riemannianEDistOf (G s) p x ≤ riemannianEDistOf (G 0) p x +
-          ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt T - Real.sqrt (s + T))) := by
-    intro N
-    induction N with
-    | zero =>
-      intro s hs hs0
-      have hs' : s = 0 := le_antisymm hs0 (by simpa using hs)
-      subst hs'
-      refine ⟨hfin, ?_⟩
-      simp
-    | succ N ih =>
-      intro s hs hs0
-      have h4N : (0 : ℝ) < 4 ^ N := by positivity
-      by_cases hcase : T / 4 ^ N ≤ s + T
-      · exact ih s hcase hs0
-      · replace hcase := not_le.mp hcase
-        set b : ℝ := -T + T / 4 ^ N with hbdef
-        have hbT : b + T = T / 4 ^ N := by rw [hbdef]; ring
-        have hb0 : b ≤ 0 := by
-          have : T / 4 ^ N ≤ T := div_le_self hT.le (one_le_pow₀ (by norm_num))
-          linarith
-        have hsb : s ≤ b := by linarith
-        have hpos : 0 < T / 4 ^ (N + 1) := by positivity
-        have hsT : -T < s := by linarith
-        have h4 : b + T ≤ 4 * (s + T) := by
-          have : T / 4 ^ N = 4 * (T / 4 ^ (N + 1)) := by
-            rw [pow_succ]; field_simp
-          linarith
-        obtain ⟨hfb, hdb⟩ := ih b (by rw [hbT]) hb0
-        obtain ⟨hfs, hds⟩ := edist_step_of_window_harnack_P6HK hT hGsol hcomplete hcone hK hRK
-          hsT hsb hb0 h4 p x hfb
-        refine ⟨hfs s ⟨le_rfl, hsb⟩, ?_⟩
-        have hm1 : 0 ≤ 24 * Real.sqrt K * (Real.sqrt T - Real.sqrt (b + T)) :=
-          mul_nonneg (by positivity) (sub_nonneg.mpr (Real.sqrt_le_sqrt (by linarith)))
-        have hm2 : 0 ≤ 24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (s + T)) :=
-          mul_nonneg (by positivity) (sub_nonneg.mpr (Real.sqrt_le_sqrt (by linarith)))
-        calc riemannianEDistOf (G s) p x
-            ≤ riemannianEDistOf (G b) p x + ENNReal.ofReal
-                (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (s + T))) := hds
-          _ ≤ riemannianEDistOf (G 0) p x +
-                ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt T - Real.sqrt (b + T))) +
-                ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (s + T))) :=
-              add_le_add hdb le_rfl
-          _ = riemannianEDistOf (G 0) p x +
-                ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt T - Real.sqrt (s + T))) := by
-              rw [add_assoc, ← ENNReal.ofReal_add hm1 hm2]
-              congr 2
-              ring
-  have htT : 0 < t + T := by linarith [ht.1]
-  obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (T / (t + T)) (by norm_num : (1 : ℝ) < 4)
-  have hN' : T / 4 ^ N ≤ t + T := by
-    rw [div_le_iff₀ (by positivity)]
-    rw [div_lt_iff₀ htT] at hN
-    linarith
-  obtain ⟨_, hd⟩ := key N t hN' ht.2
-  refine hd.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-  have : 0 ≤ Real.sqrt (t + T) := Real.sqrt_nonneg _
-  nlinarith
+  have hstep : ∀ a b : ℝ, -T < a → a ≤ b → b ≤ 0 → b + T ≤ 4 * (a + T) →
+      riemannianEDistOf (G a) p x ≤ riemannianEDistOf (G b) p x +
+        ENNReal.ofReal
+          (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (a + T))) := by
+    intro a b ha hab hb h4
+    by_cases hfb : riemannianEDistOf (G b) p x = ⊤
+    · simp [hfb]
+    · exact (edist_step_of_window_harnack hT hGsol hcomplete hcone hK hRK
+        ha hab hb h4 p x hfb).2
+  exact DifferentialGeometry.Analysis.le_add_of_local_sqrt_step_bound
+    hT hK.le hstep ht hfin
 
-theorem harnack_window_limit_P6HK
+theorem harnack_window_limit
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
@@ -435,11 +361,11 @@ theorem harnack_window_limit_P6HK
     fun a b hab => ⟨C, fun t ht x => hC t (Ioo_subset_Ioc_self (hab ht)) x⟩
   exact ⟨C, hC,
     fun t₁ t₂ h₁ h12 h₂ x =>
-      scalar_shift_mul_le_of_window_harnack_P6HK hT hGsol hcompI hconeI hbd h₁ h12 h₂ x,
-    fun t ht x => scalar_le_div_of_window_harnack_P6HK hT hGsol hcompI hconeI hbd ht x,
-    fun t ht x => neg_scalar_div_le_deriv_of_window_harnack_P6HK hT hGsol hcompI hconeI hbd ht x⟩
+      scalar_shift_mul_le_of_window_harnack hT hGsol hcompI hconeI hbd h₁ h12 h₂ x,
+    fun t ht x => scalar_le_div_of_window_harnack hT hGsol hcompI hconeI hbd ht x,
+    fun t ht x => neg_scalar_div_le_deriv_of_window_harnack hT hGsol hcompI hconeI hbd ht x⟩
 
-theorem drift_window_limit_P6HK
+theorem drift_window_limit
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
@@ -508,7 +434,7 @@ theorem drift_window_limit_P6HK
       ∀ p x : P.M, riemannianEDistOf (G 0) p x ≠ ⊤ → ∀ t ∈ Ioc (-T) 0,
         riemannianEDistOf (G t) p x ≤ riemannianEDistOf (G 0) p x +
           ENNReal.ofReal (24 * Real.sqrt (T * max C 1) * Real.sqrt T) := by
-  obtain ⟨C, hC, -, hdiv, -⟩ := harnack_window_limit_P6HK
+  obtain ⟨C, hC, -, hdiv, -⟩ := harnack_window_limit
     (X := X) (P := P) (W := W) (h := h) (f := f) (V := V) (N := N) (φ := φ) (hφ := hφ)
     (T := T) (c := c) (τ := τ) (G := G) (ψ := ψ) (Q := Q) (Phi := Phi) (E := E) (ζ := ζ)
     (eps := eps) (qW := qW) (C2 := C2) (qD := qD) (Ctime := Ctime) (κ := κ)
@@ -541,7 +467,7 @@ theorem drift_window_limit_P6HK
       (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hT.le) htT.le)
     exact (hC 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩ x).trans (le_max_left _ _)
   exact ⟨C, hC, fun p x hfin t ht =>
-    edist_le_add_of_window_harnack_P6HK (P := P) (T := T) (G := G) (K := T * max C 1)
+    edist_le_add_of_window_harnack (P := P) (T := T) (G := G) (K := T * max C 1)
       hT hGsol hcomplete hconeI hK hRK p x hfin ht⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

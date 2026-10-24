@@ -6,6 +6,7 @@ Authors: Bennett Chow, OpenAI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorCollarsIms03Port
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

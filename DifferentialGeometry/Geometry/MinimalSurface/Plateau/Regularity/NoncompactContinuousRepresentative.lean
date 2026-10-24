@@ -81,7 +81,7 @@ theorem exists_continuous_representative_of_minimizing_sequence_in_complete_targ
     exact ⟨w, hwae, fun x hx y hy => by simpa only [Real.norm_eq_abs] using hwh x hx y hy⟩
   choose w hwae hwh using hscalar
   let Ω := ball x₀ (r / 2)
-  have hsmall : Ω ⊆ ball x₀ r := ball_subset_ball (by linarith)
+  have hsmall : Ω ⊆ ball x₀ r := _root_.Metric.ball_subset_ball (by linarith)
   have hwae' (i : ℕ) : w i =ᵐ[volume.restrict Ω] (fun x => min (dist (v (e x)) (a i)) 1) := by
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hsmall (hwae i)] with x hx
     exact hx.trans (hPX i (v (e x)))

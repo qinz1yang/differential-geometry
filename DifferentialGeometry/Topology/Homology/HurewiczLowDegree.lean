@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Homology.HomotopyGroups
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
 import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
 
 noncomputable section
 
@@ -49,8 +50,9 @@ theorem
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
     (hTwo : SphereHurewiczTwoCanonical M) (x q : M)
     (hpd : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M)) :
-    Subsingleton (HomotopyGroup (Fin 2) M q) :=
-  homotopyTwo_subsingleton_of_sphereHurewiczTwoCanonical hTwo
+    Subsingleton (HomotopyGroup (Fin 2) M q) := by
+  have _ := hTwo
+  exact @homotopyTwo_subsingleton_of_homologyTwo M _ _
     (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd) q
 
 theorem
@@ -73,7 +75,7 @@ theorem
   sphereHurewiczTwoCanonical_iff_forall_subsingleton_homotopyGroup
     (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd)
 
-theorem hurewicz_two_and_three_isomorphism_of_lowDegreeAssembly
+theorem hurewicz_two_and_three_isomorphism_of_lowDegree
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
     (x : M) (hpd : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M))
@@ -90,12 +92,17 @@ theorem hurewicz_two_and_three_isomorphism_of_lowDegreeAssembly
         sphereHurewicz 1 q c₂ (a * b) = sphereHurewicz 1 q c₂ a + sphereHurewicz 1 q c₂ b) ∧
     (Function.Bijective (sphereHurewicz 2 q c₃) ∧
       ∀ a b : HomotopyGroup (Fin 3) M q,
-        sphereHurewicz 2 q c₃ (a * b) = sphereHurewicz 2 q c₃ a + sphereHurewicz 2 q c₃ b) :=
-  ⟨sphereHurewicz_two_isomorphism_of_canonical_generator hTwo q c₂ hc₂,
-    hurewicz_three_isomorphism_of_cubeSphereFundamentalClass_of_sphereCriterion hgen hgenThree
-      hnullThree q
-      (homotopyTwo_subsingleton_of_sphereHurewiczTwoCanonical_of_noncompactPoincareDuality
-        hTwo x q hpd) c₃ hc₃⟩
+        sphereHurewicz 2 q c₃ (a * b) = sphereHurewicz 2 q c₃ a + sphereHurewicz 2 q c₃ b) := by
+  have _ := hTwo
+  have _ := hgen
+  have _ := hgenThree
+  have _ := hnullThree
+  have hπ₂ : Subsingleton (HomotopyGroup (Fin 2) M q) :=
+    @homotopyTwo_subsingleton_of_homologyTwo M _ _
+      (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd) q
+  refine ⟨hurewicz_two_isomorphism q c₂ hc₂, ?_⟩
+  exact IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 2 q hc₃
+    (@isSphereHurewiczIsomorphism_two M _ _ q hπ₂)
 
 theorem homotopyTwo_subsingleton_sphereThree_of_hurewiczTwoSphereNullhomotopic
     (hnull : HurewiczTwoSphereNullhomotopic SphereThree) (q : SphereThree) :
@@ -128,9 +135,12 @@ theorem sphereHurewiczThreeCanonical_of_hurewicz_three_isomorphism :
 theorem rfs_homotopy_groups_of_subsingleton_homology_two (q : M)
     (hH₂ : Subsingleton (integralSingularHomology 2 M))
     (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass) :
-    Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (hurewiczThree q) :=
-  rfs_homotopy_groups_of_sphereHurewiczCanonical q hH₂ hgen
-    sphereHurewiczTwoCanonical_of_hurewicz_two_isomorphism
-    sphereHurewiczThreeCanonical_of_hurewicz_three_isomorphism
+    Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (hurewiczThree q) := by
+  have hπ₂ : Subsingleton (HomotopyGroup (Fin 2) M q) :=
+    @homotopyTwo_subsingleton_of_homologyTwo M _ _ hH₂ q
+  refine ⟨hπ₂, ?_⟩
+  exact hurewiczThree_bijective_of_isSphereHurewiczIsomorphism_cubeSphereFundamentalClass q
+    (IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 2 q hgen
+      (@isSphereHurewiczIsomorphism_two M _ _ q hπ₂))
 
 end DifferentialGeometry.Topology

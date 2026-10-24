@@ -54,10 +54,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_isPLCellOn_section34GraphResidualTriangle_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) :
+    (s : SimplexIndex 𝒦 3) :
     ∃ B, IsPLCellOn 2 (section34GraphResidualCell 𝒦 𝒦' s.1) B ∧
       B = section34GraphResidualCell 𝒦 𝒦' s.1 ∩
-        ⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
+        ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
   classical
   let S₀ := simplexComplex s.1 (𝒦.complex.indep s.2.1)
   let B₀ := simplexBoundary s.1 (𝒦.complex.indep s.2.1)
@@ -125,14 +125,14 @@ theorem exists_isPLCellOn_section34GraphResidualTriangle_boundary
 
 theorem isPLCellOn_section34GraphResidualTriangle_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) :
+    (s : SimplexIndex 𝒦 3) :
     IsPLCellOn 2 (section34GraphResidualCell 𝒦 𝒦' s.1)
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.faceDisk s) \ {.faceDisk s},
         section34GraphCutFamily 𝒦 𝒦' m) := by
   classical
   obtain ⟨B, hB, hBeq⟩ := exists_isPLCellOn_section34GraphResidualTriangle_boundary hsub hmap s
-  have hE : ∀ e : Section34EdgeIndex 𝒦 𝒦', section34GraphSplitCell 𝒦 𝒦' e ⊆
-      ⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
+  have hE : ∀ e : EdgeIndex 𝒦 𝒦', section34GraphSplitCell 𝒦 𝒦' e ⊆
+      ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
     intro e
     obtain ⟨w, z, -, -, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
     exact (heq.subset.trans inter_subset_left).trans
@@ -145,7 +145,7 @@ theorem isPLCellOn_section34GraphResidualTriangle_proper_faces
     obtain ⟨w, hxw⟩ := mem_iUnion.mp hxN
     have hws := (section34GraphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w s.2.1).mp
       ⟨x, hxw, section34GraphResidualCell_subset_simplexBody s.2.1 hxR⟩
-    let a : Section34ArcIndex 𝒦 𝒦' := ⟨(s, w), hws⟩
+    let a : ArcIndex 𝒦 𝒦' := ⟨(s, w), hws⟩
     exact mem_iUnion₂.mpr ⟨.faceArc a, ⟨inter_subset_right, by simp⟩, hxw, hxR⟩
   · refine iUnion₂_subset fun l hl => ?_
     have hsubR : section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphResidualCell 𝒦 𝒦' s.1 := hl.1
@@ -157,7 +157,7 @@ theorem isPLCellOn_section34GraphResidualTriangle_proper_faces
         cases section34GraphCutFamily_subset_strict_on_tetrahedra hsub hmap t (.faceDisk s) hsubR
     | splitDisk e => exact hE e
     | faceDisk t =>
-        exact (hne (congrArg Section34Label.faceDisk
+        exact (hne (congrArg Label.faceDisk
           ((section34GraphResidualTriangle_subset_iff hsub hmap t s).mp hsubR))).elim
     | patch p =>
         exact inter_subset_right.trans (subset_iUnion (section34GraphVertexCell 𝒦 𝒦') p.1.2)

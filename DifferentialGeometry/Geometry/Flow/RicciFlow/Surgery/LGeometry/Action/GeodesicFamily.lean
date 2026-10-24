@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorGeodesicFamily
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace MeasureTheory
@@ -390,7 +393,7 @@ private theorem stage_geodesic_of_minimizer
         simpa only [H.stageEndTime_last] using htimes.1.trans htimes.2
       have hlast : last = Fin.last H.eventCount := le_antisymm (Fin.le_last _) hjlast
       subst last
-      have hg := H.regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+      have hg := H.regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
         first hfinal hu huv (by simpa only [H.stageEndTime_last] using hupper) hpast hscalar
         gamma hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
       have h := hg r hr

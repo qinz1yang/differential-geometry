@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.SmoothScalarGerm
+import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 

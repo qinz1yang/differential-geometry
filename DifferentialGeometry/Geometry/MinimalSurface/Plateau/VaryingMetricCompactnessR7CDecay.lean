@@ -11,7 +11,7 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem dyadic_decay_of_hole_filling_R7C {ε₀ K Λ : ℝ} (hε₀ : 0 < ε₀) (hK : 0 < K)
+theorem dyadic_decay_of_hole_filling {ε₀ K Λ : ℝ} (hε₀ : 0 < ε₀) (hK : 0 < K)
     (hΛ : 0 ≤ Λ) :
     ∃ N : ℕ, ∀ e : ℕ → ℝ, Antitone e → (∀ k, 0 ≤ e k) → e 0 ≤ Λ →
       (∀ j, e j - e (j + 1) < ε₀ → e (j + 1) ≤ K * (e j - e (j + 1))) →
@@ -40,7 +40,7 @@ theorem dyadic_decay_of_hole_filling_R7C {ε₀ K Λ : ℝ} (hε₀ : 0 < ε₀)
           mul_le_mul_of_nonneg_left ih (by positivity)
       _ = (K / (1 + K)) ^ k * (K / (1 + K)) * ε₀ := by ring
 
-theorem integral_annulus_eq_sub_closedBall_R7C
+theorem integral_annulus_eq_sub_closedBall
     {f : ℂ → ℝ} {b : ℂ} {r R : ℝ} (hrR : r ≤ R)
     (hf : IntegrableOn f (closedBall b R)) :
     (∫ z in {z : ℂ | dist z b ∈ Icc r R}, f z) =
@@ -58,12 +58,12 @@ theorem integral_annulus_eq_sub_closedBall_R7C
     · rintro ⟨hR, hr⟩
       exact ⟨(lt_of_not_ge hr).le, hR⟩
   rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
+  exact setIntegral_sdiff measurableSet_closedBall hf (_root_.Metric.closedBall_subset_closedBall hrR)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem interior_dyadic_decay [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hHR : HomogeneouslyRegularMetric Ghat) (hOW : O ⊆ (W : Set M))
     (hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x) {Λ : ℝ} (hΛ : 0 ≤ Λ) :
@@ -76,8 +76,8 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
       ∀ (b : ℂ) (R : ℝ), 0 < R → ‖b‖ + R < 1 → ∀ k : ℕ,
         (∫ z in closedBall b (R / 2 ^ (N + k)), diskMapEnergyDensity G (diskExtension u) z) ≤
           θ ^ k * ε₀ := by
-  obtain ⟨ε₀, K, hε₀, hK, hhole⟩ := interior_hole_filling_R7C W Ghat hHR hOW hagree
-  obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling_R7C hε₀ hK hΛ
+  obtain ⟨ε₀, K, hε₀, hK, hhole⟩ := interior_hole_filling W Ghat hHR hOW hagree
+  obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling hε₀ hK hΛ
   refine ⟨N, K / (1 + K), ε₀, by positivity, by rw [div_lt_one (by linarith)]; linarith, hε₀,
     ?_⟩
   intro g hup hlo Γ u hΓ hu huO hΛu b R hR hbR k
@@ -87,11 +87,11 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   obtain ⟨σ, hσ, htr⟩ := hu.trace
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk g hΓ u hu.smoothInterior
     hu.conformal hu.harmonic σ htr
-  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
+  obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen hQ huW
   obtain ⟨L, hL⟩ := hV.lipschitz Ghat
   have hint : IntegrableOn (diskMapEnergyDensity G (diskExtension u)) (closedBall (0 : ℂ) 1) :=
     (integrable_diskMapEnergyDensity Ghat hL).congr_fun
-      (fun z _ => diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO _ (fun _ => rfl) z)
+      (fun z _ => diskMapEnergyDensity_lift_eq W Ghat hagree huO _ (fun _ => rfl) z)
       measurableSet_closedBall
   have hn : ∀ z, 0 ≤ diskMapEnergyDensity G (diskExtension u) z := fun z =>
     div_nonneg (add_nonneg (metric_inner_self_nonneg G _ _) (metric_inner_self_nonneg G _ _))
@@ -109,7 +109,7 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
   have he0 : ∀ j, 0 ≤ e j := fun j => integral_nonneg hn
   have heanti : Antitone e := fun i j hij =>
     setIntegral_mono_set (hint.mono_set (hball i)) (Eventually.of_forall hn)
-      (Eventually.of_forall (closedBall_subset_closedBall (hradanti hij)))
+      (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall (hradanti hij)))
   have heΛ : e 0 ≤ Λ := (setIntegral_mono_set hint (Eventually.of_forall hn)
     (Eventually.of_forall (hball 0))).trans hΛu
   have hdrop : ∀ j, e j - e (j + 1) < ε₀ → e (j + 1) ≤ K * (e j - e (j + 1)) := by
@@ -117,7 +117,7 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     have hstep : R / 2 ^ j = 2 * (R / 2 ^ (j + 1)) := by
       rw [pow_succ]
       field_simp
-    have hann := integral_annulus_eq_sub_closedBall_R7C (b := b)
+    have hann := integral_annulus_eq_sub_closedBall (b := b)
       (r := R / 2 ^ (j + 1)) (R := 2 * (R / 2 ^ (j + 1))) (by linarith [hrad (j + 1)])
       (by rw [← hstep]; exact hint.mono_set (hball j))
     rw [← hstep] at hann
@@ -130,7 +130,7 @@ theorem interior_dyadic_decay_R7C [T3Space M] {G : SmoothRiemannianMetric 𝓘(�
     exact h
   exact hN e heanti he0 heΛ hdrop k
 
-theorem eventually_interior_dyadic_decay_R7C [T3Space M] [SecondCountableTopology M]
+theorem eventually_interior_dyadic_decay [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)
     (hCB : C ⊆ interior B)
@@ -145,14 +145,14 @@ theorem eventually_interior_dyadic_decay_R7C [T3Space M] [SecondCountableTopolog
         (∫ z in closedBall b (R / 2 ^ (N + k)), diskMapEnergyDensity G (diskExtension (u n)) z) ≤
           θ ^ k * ε₀ := by
   obtain ⟨W, Ghat, O, _, hCO, hOW, hWB, _, hHR, hGle, hgerm⟩ :=
-    exists_completion_buffer_R7C hdim G hC hCB
+    exists_completion_buffer hdim G hC hCB
   have hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x := by
     intro x hx
     have h := (hgerm x hx).self_of_nhds
     rw [h]
     ext v w
     exact SmoothRiemannianMetric.restrictOpen_inner G W x v w
-  obtain ⟨N, θ, ε₀, hθ0, hθ1, hε₀, hdec⟩ := interior_dyadic_decay_R7C W Ghat hHR hOW hagree hΛ
+  obtain ⟨N, θ, ε₀, hθ0, hθ1, hε₀, hdec⟩ := interior_dyadic_decay W Ghat hHR hOW hagree hΛ
   refine ⟨N, θ, ε₀, hθ0, hθ1, hε₀, ?_⟩
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
   filter_upwards [hrel (1 / 2) (by norm_num)] with n hn

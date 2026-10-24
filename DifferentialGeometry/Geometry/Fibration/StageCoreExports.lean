@@ -42,19 +42,19 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem adjustmentMap_sub_mem_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
+theorem adjustmentMap_sub_mem (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) (z : H) :
     adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z - z ∈ Q := by
   rw [adjustmentMap_apply, add_sub_cancel_left]
   exact Q.smul_mem _ (Q.sub_mem (Submodule.starProjection_apply_mem _ _)
     (Submodule.starProjection_apply_mem _ _))
 
-theorem adjustmentMap_eq_id_of_cutoff_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_eq_id_of_cutoff (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} (hψ : ∀ z, ψ z = 0) : adjustmentMap Q P ψ = id := by
   funext z
   rw [adjustmentMap_apply, hψ z, zero_smul, add_zero, id]
 
-theorem adjustmentMap_starProjection_eq_id_GAF8 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_starProjection_eq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (ψ : H → ℝ) : adjustmentMap Q (fun y => Q.starProjection y) ψ = id := by
   funext z
   rw [adjustmentMap_apply, Submodule.starProjection_eq_self_iff.mpr
@@ -70,7 +70,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-theorem gafStageQ_apply_eq_zero_GAF8 {st : Fin 3}
+theorem gafStageQ_apply_eq_zero {st : Fin 3}
     {y : BlockSpace (fun _ : CGPTag L Z => ℝ²)} (hy : y ∈ gafStageQ L Z st)
     {t : CGPTag L Z} (ht : t ∉ gafStageTags L Z st) : y t = 0 := by
   obtain ⟨w, rfl⟩ := hy
@@ -78,16 +78,16 @@ theorem gafStageQ_apply_eq_zero_GAF8 {st : Fin 3}
   rw [blockRestrict_apply]
   simp [ht]
 
-theorem gafStage_adjust_kept_GAF8 (st : Fin 3)
+theorem gafStage_adjust_kept (st : Fin 3)
     (a : BlockSpace (fun _ : CGPTag L Z => ℝ²) → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (z : BlockSpace (fun _ : CGPTag L Z => ℝ²))
     {t : CGPTag L Z} (ht : t ∉ gafStageTags L Z st) :
     adjustmentMap (gafStageQ L Z st) (fun y => (gafStageQ L Z st).starProjection (a y)) ψ z t =
       z t := by
-  have h := gafStageQ_apply_eq_zero_GAF8 L Z (adjustmentMap_sub_mem_GAF8 _ a ψ z) ht
+  have h := gafStageQ_apply_eq_zero L Z (adjustmentMap_sub_mem _ a ψ z) ht
   rwa [PiLp.sub_apply, sub_eq_zero] at h
 
-theorem gafStage_kept_tags_GAF8 :
+theorem gafStage_kept_tags :
     cgpScaleTag L Z ∉ gafStageTags L Z 1 ∧ cgpScaleTag L Z ∉ gafStageTags L Z 2 ∧
     cgpEdgeTag L Z ∉ gafStageTags L Z 1 ∧ cgpEdgeTag L Z ∉ gafStageTags L Z 2 ∧
     (∀ j : L.circle.finite_centres.toFinset, (.inl j : CGPTag L Z) ∉ gafStageTags L Z 1 ∧
@@ -116,7 +116,7 @@ theorem gafStage_kept_tags_GAF8 :
     have h' := (h3 _).mp h
     rcases t with t | t | t | t | t <;> simp_all [cgpInQ2, cgpInQ3]
 
-theorem gafScale_exit_GAF8 {c₀ : ℝ} (hc₀ : c₀ ≤ 1)
+theorem gafScale_exit {c₀ : ℝ} (hc₀ : c₀ ≤ 1)
     (g₁ E : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (hg₁ : ∀ p, ‖g₁ p - cgpGlobalMap L Z p‖ < c₀ * ρ p)
     (hkeep : ∀ p, E p (cgpScaleTag L Z) = g₁ p (cgpScaleTag L Z)) (p : X) :
@@ -141,7 +141,7 @@ theorem gafScale_exit_GAF8 {c₀ : ℝ} (hc₀ : c₀ ≤ 1)
   nlinarith [hρ p]
 
 open Classical in
-theorem gafStageOne_scale_blend_GAF8
+theorem gafStageOne_scale_blend
     (a : BlockSpace (fun _ : CGPTag L Z => ℝ²) → BlockSpace (fun _ : CGPTag L Z => ℝ²))
     (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (p : X) :
     gafScaleMarker L Z (adjustmentMap (gafStageQ L Z 0)
@@ -160,7 +160,7 @@ theorem gafStageOne_scale_blend_GAF8
 
 end Actual
 
-theorem gafStage_cutoff_empty_GAF8
+theorem gafStage_cutoff_empty
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
     (P.circle.centres = ∅ → ∀ z,
       markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -181,7 +181,7 @@ theorem gafStage_cutoff_empty_GAF8
     rw [gafStageThreeCutoff, cfsUniformAxisCutoff, Finset.univ_eq_empty, Finset.sum_empty]
     exact cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num) (by norm_num)
 
-theorem gaf02_core_scale_exit_GAF8
+theorem core_scale_exit
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -378,9 +378,9 @@ theorem gaf02_core_scale_exit_GAF8
           (cgpGlobalMap P.toLocalChartFamily P.zero p) *
           gafScaleMarker P.toLocalChartFamily P.zero
             (a₀ (cgpGlobalMap P.toLocalChartFamily P.zero p)) := by
-  have k := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have k := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
-  have ht := gafStage_kept_tags_GAF8 P.toLocalChartFamily P.zero
+  have ht := gafStage_kept_tags P.toLocalChartFamily P.zero
   have hkeep : ∀ q, ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
             (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
             (gafStageThreeCutoff P.toLocalChartFamily P.zero) ∘
@@ -397,10 +397,10 @@ theorem gaf02_core_scale_exit_GAF8
             (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
               (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) q)
         (cgpScaleTag P.toLocalChartFamily P.zero) := fun q =>
-    (gafStage_adjust_kept_GAF8 _ _ 2 _ _ _ ht.2.1).trans
-      (gafStage_adjust_kept_GAF8 _ _ 1 _ _ _ ht.1)
-  have hex := gafScale_exit_GAF8 P.toLocalChartFamily P.zero (hc₀.trans (by norm_num)) _ _
+    (gafStage_adjust_kept _ _ 2 _ _ _ ht.2.1).trans
+      (gafStage_adjust_kept _ _ 1 _ _ _ ht.1)
+  have hex := gafScale_exit P.toLocalChartFamily P.zero (hc₀.trans (by norm_num)) _ _
     k.2.1 hkeep p
-  exact ⟨hex.1, hex.2.1, hex.2.2, gafStageOne_scale_blend_GAF8 _ _ _ _ p⟩
+  exact ⟨hex.1, hex.2.1, hex.2.2, gafStageOne_scale_blend _ _ _ _ p⟩
 
 end DifferentialGeometry.Geometry.Collapse

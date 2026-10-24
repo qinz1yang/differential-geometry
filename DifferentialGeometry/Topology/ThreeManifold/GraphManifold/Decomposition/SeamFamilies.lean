@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 
 set_option autoImplicit false
 
@@ -16,19 +17,9 @@ theorem exists_open_separation_of_pairwise_disjoint_compact {X : Type*} [Topolog
     [T2Space X] {ι : Type*} [Finite ι] (K : ι → Set X) (hK : ∀ k, IsCompact (K k))
     (hd : Pairwise fun k l => Disjoint (K k) (K l)) :
     ∃ N : ι → Set X, (∀ k, IsOpen (N k)) ∧ (∀ k, K k ⊆ N k) ∧
-      Pairwise fun k l => Disjoint (N k) (N l) := by
-  have hsep : ∀ k l, k ≠ l → SeparatedNhds (K k) (K l) :=
-    fun k l h => SeparatedNhds.of_isCompact_isCompact (hK k) (hK l) (hd h)
-  choose A B hA hB hKA hKB hAB using hsep
-  let N : ι → Set X := fun k => ⋂ l, ⋂ h : k ≠ l, A k l h ∩ B l k (Ne.symm h)
-  refine ⟨N, fun k => ?_, fun k => ?_, fun k l hkl => ?_⟩
-  · exact isOpen_iInter_of_finite fun l => isOpen_iInter_of_finite fun h =>
-      (hA k l h).inter (hB l k (Ne.symm h))
-  · exact subset_iInter fun l => subset_iInter fun h =>
-      subset_inter (hKA k l h) (hKB l k (Ne.symm h))
-  · have h1 : N k ⊆ A k l hkl := fun x hx => (mem_iInter₂.mp hx l hkl).1
-    have h2 : N l ⊆ B k l hkl := fun x hx => (mem_iInter₂.mp hx k (Ne.symm hkl)).2
-    exact (hAB k l hkl).mono h1 h2
+      Pairwise fun k l => Disjoint (N k) (N l) :=
+  DifferentialGeometry.Topology.Compactness.exists_open_supersets_preserving_disjointness K hK (fun k l => k ≠ l)
+    (fun _ _ h => hd h)
 
 def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
   ⋂ i, (closure (E.collar i).target)ᶜ

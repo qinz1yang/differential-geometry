@@ -6,6 +6,11 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import DifferentialGeometry.Topology.Attachment.Union
 import DifferentialGeometry.Topology.Handle.Defs
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import DifferentialGeometry.Topology.Attachment.EuclideanSplit
+import DifferentialGeometry.Topology.Handle.ModelHandle
+import DifferentialGeometry.Analysis.Calculus.RadialStretch
+import DifferentialGeometry.Analysis.Calculus.RadialVectorField
+import DifferentialGeometry.Analysis.ODE.RadialFlow
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -524,21 +529,30 @@ def recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     have hi : i.val < n := i.isLt
     omega⟩
 
+theorem negPart_eq_split {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
+    negPart hk y = EuclideanSplit.negPart hk (WithLp.toLp 2 y) := rfl
+
+theorem posPart_eq_split {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
+    posPart hk y = EuclideanSplit.posPart hk (WithLp.toLp 2 y) := rfl
+
+theorem recombine_eq_split {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
+    (b : EuclideanSpace ℝ (Fin (n - k))) :
+    WithLp.toLp 2 (recombine hk a b) = EuclideanSplit.recombine hk a b := rfl
+
+theorem ofLp_recombine_eq_split {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
+    (b : EuclideanSpace ℝ (Fin (n - k))) :
+    recombine hk a b = WithLp.ofLp (EuclideanSplit.recombine hk a b) := rfl
+
 theorem recombine_negPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) (i : Fin k) :
     recombine hk a b (negIdx hk i) = a i := by
-  dsimp [recombine, negIdx]
-  simp [i.isLt]
-
+  rw [ofLp_recombine_eq_split]
+  exact EuclideanSplit.recombine_negPart hk a b i
 theorem recombine_posPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) (j : Fin (n - k)) :
     recombine hk a b (posIdx hk j) = b j := by
-  dsimp [recombine, posIdx]
-  rw [dite_eq_right (by omega : ¬ k + (j : ℕ) < k)]
-  apply congrArg b.ofLp
-  apply Fin.ext
-  simp
-
+  rw [ofLp_recombine_eq_split]
+  exact EuclideanSplit.recombine_posPart hk a b j
 theorem recombine_top {n : ℕ} (a : EuclideanSpace ℝ (Fin n))
     (b : EuclideanSpace ℝ (Fin (n - n))) :
     recombine (le_rfl : n ≤ n) a b = a := by
@@ -554,37 +568,8 @@ theorem recombine_bot {n : ℕ} (a : EuclideanSpace ℝ (Fin 0))
 
 theorem recombine_decompose {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     recombine hk (negPart hk y) (posPart hk y) = y := by
-  funext i
-  by_cases h : i.val < k
-  · have hi : i = negIdx hk ⟨i.val, h⟩ := by
-      apply Fin.ext
-      rfl
-    calc
-      recombine hk (negPart hk y) (posPart hk y) i
-          = recombine hk (negPart hk y) (posPart hk y) (negIdx hk ⟨i.val, h⟩) := by rw [← hi]
-      _ = negPart hk y ⟨i.val, h⟩ := recombine_negPart hk (negPart hk y) (posPart hk y) ⟨i.val, h⟩
-      _ = y i := by
-        have hi' : negIdx hk ⟨i.val, h⟩ = i := hi.symm
-        change y (negIdx hk ⟨i.val, h⟩) = y i
-        rw [hi']
-  · have hi : i = posIdx hk ⟨i.val - k, by
-        have hkle : k ≤ i.val := le_of_not_gt h
-        have hi' : i.val < n := i.isLt
-        omega⟩ := by
-      apply Fin.ext
-      have hkle : k ≤ i.val := le_of_not_gt h
-      change ↑i = k + (↑i - k)
-      rw [Nat.add_sub_of_le hkle]
-    calc
-      recombine hk (negPart hk y) (posPart hk y) i
-          = recombine hk (negPart hk y) (posPart hk y) (posIdx hk ⟨i.val - k, _⟩) := by
-            rw [← hi]
-      _ = posPart hk y ⟨i.val - k, _⟩ := recombine_posPart hk (negPart hk y) (posPart hk y) ⟨i.val - k, _⟩
-      _ = y i := by
-        have hi' : posIdx hk ⟨i.val - k, _⟩ = i := hi.symm
-        change y (posIdx hk ⟨i.val - k, _⟩) = y i
-        rw [hi']
-
+  have h := congrArg WithLp.ofLp (EuclideanSplit.recombine_decompose hk (WithLp.toLp 2 y))
+  simpa [negPart_eq_split, posPart_eq_split, ofLp_recombine_eq_split] using h
 theorem negPart_cellMap_apply {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) (i : Fin k) :
     negPart hk (cellMap ε u) i = ε * u i := by
@@ -958,47 +943,25 @@ theorem cellInclusionStep_one {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
 
 theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => negPart hk y) := by
-  dsimp [negPart]
-  have hpi : Continuous (fun y : MorseModel n => (fun i : Fin k => y (negIdx hk i))) :=
-    continuous_pi (fun i => continuous_apply (negIdx hk i))
-  exact (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin k => ℝ)).comp hpi
-
+  have h : Continuous (fun y : MorseModel n => EuclideanSplit.negPart hk (WithLp.toLp 2 y)) :=
+    (EuclideanSplit.continuous_negPart hk).comp
+      (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ))
+  simpa [negPart_eq_split] using h
 theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => posPart hk y) := by
-  dsimp [posPart]
-  have hpi : Continuous (fun y : MorseModel n => (fun j : Fin (n - k) => y (posIdx hk j))) :=
-    continuous_pi (fun j => continuous_apply (posIdx hk j))
-  exact (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (n - k) => ℝ)).comp hpi
-
+  have h : Continuous (fun y : MorseModel n => EuclideanSplit.posPart hk (WithLp.toLp 2 y)) :=
+    (EuclideanSplit.continuous_posPart hk).comp
+      (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ))
+  simpa [posPart_eq_split] using h
 theorem continuous_recombine {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       recombine hk p.1 p.2) := by
-  rw [continuous_iff_continuousAt]
-  intro p
-  rw [continuousAt_pi]
-  intro i
-  by_cases hi : i.val < k
-  · have hfun : (fun q : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk q.1 q.2 i) = fun q => q.1 ⟨i.val, hi⟩ := by
-      funext q
-      dsimp [recombine]
-      rw [dite_eq_left hi]
-    rw [hfun]
-    exact (PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin k => ℝ)
-      ⟨i.val, hi⟩).continuousAt.comp continuous_fst.continuousAt
-  · have hproof : i.val - k < n - k := by
-      have hkle : k ≤ i.val := le_of_not_gt hi
-      have hii : i.val < n := i.isLt
-      omega
-    have hfun : (fun q : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk q.1 q.2 i) = fun q => q.2 ⟨i.val - k, hproof⟩ := by
-      funext q
-      dsimp [recombine]
-      rw [dite_eq_right hi]
-    rw [hfun]
-    exact (PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin (n - k) => ℝ)
-      ⟨i.val - k, hproof⟩).continuousAt.comp continuous_snd.continuousAt
-
+  have h : Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+      EuclideanSplit.recombine hk p.1 p.2) := EuclideanSplit.continuous_recombine hk
+  have h2 : Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+      WithLp.ofLp (EuclideanSplit.recombine hk p.1 p.2)) :=
+    (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ)).comp h
+  simpa [ofLp_recombine_eq_split] using h2
 theorem continuous_cellRetractionStep {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
       cellRetractionStep hk (p.1 : ℝ) p.2) := by
@@ -1266,36 +1229,7 @@ theorem morseNorm_piNorm_le {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm
 theorem sum_split_fin {n k : ℕ} (hk : k ≤ n) (f : Fin n → ℝ) :
     (∑ i : Fin n, f i) =
       (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
-  let e : Sum (Fin k) (Fin (n - k)) ≃ Fin n :=
-    { toFun := Sum.elim (negIdx hk) (posIdx hk)
-      invFun := fun z => if h : z.val < k then Sum.inl ⟨z.val, h⟩ else Sum.inr ⟨z.val - k, by
-        have hkle : k ≤ z.val := le_of_not_gt h
-        have hz : z.val < n := z.isLt
-        omega⟩
-      left_inv := by
-        intro s
-        cases s with
-        | inl i =>
-            simp [negIdx]
-        | inr j =>
-            simp [posIdx]
-      right_inv := by
-        intro z
-        by_cases h : z.val < k
-        · simp [h, negIdx]
-        · apply Fin.ext
-          simp [h, posIdx]
-          omega }
-  calc
-    (∑ i : Fin n, f i) = ∑ s : Sum (Fin k) (Fin (n - k)), f (e s) := by
-      symm
-      exact Fintype.sum_equiv e (fun s : Sum (Fin k) (Fin (n - k)) => f (e s))
-        (fun i : Fin n => f i) (by intro s; rfl)
-    _ = (∑ i : Fin k, f (e (Sum.inl i))) + (∑ j : Fin (n - k), f (e (Sum.inr j))) := by
-      rw [Fintype.sum_sum_type]
-    _ = (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
-      simp [e]
-
+  exact EuclideanSplit.sum_split_fin hk f
 private theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
     (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
     morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
@@ -1397,26 +1331,8 @@ theorem norm_cellMap_le {n k : ℕ} (hk : k ≤ n) (ε R : ℝ) (hR : Real.sqrt 
 
 theorem morseNorm_sq_eq_negPart_add_posPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
-  have h1 : morseNorm n y ^ 2 = ∑ i : Fin n, (y i) ^ 2 := by
-    dsimp [morseNorm]
-    simpa using (EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n)))
-  have h2 : ‖negPart hk y‖ ^ 2 = ∑ i : Fin k, (negPart hk y i) ^ 2 := by
-    simpa using (EuclideanSpace.real_norm_sq_eq (negPart hk y))
-  have h3 : ‖posPart hk y‖ ^ 2 = ∑ j : Fin (n - k), (posPart hk y j) ^ 2 := by
-    simpa using (EuclideanSpace.real_norm_sq_eq (posPart hk y))
-  rw [h1, h2, h3]
-  rw [sum_split_fin hk (fun i : Fin n => (y i) ^ 2)]
-  have hk_eq : (∑ i : Fin k, (y (negIdx hk i)) ^ 2) = ∑ i : Fin k, (negPart hk y i) ^ 2 := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    rfl
-  have hp_eq : (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) =
-      ∑ j : Fin (n - k), (posPart hk y j) ^ 2 := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    rfl
-  rw [hk_eq, hp_eq]
-
+  rw [morseNorm, negPart_eq_split, posPart_eq_split]
+  exact EuclideanSplit.norm_sq_eq_negPart_add_posPart hk (WithLp.toLp 2 y)
 theorem norm_negPart_cellMap {n k : ℕ} (hk : k ≤ n) (r : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) :
     ‖negPart hk (cellMap r u)‖ ^ 2 = r ^ 2 * ‖u‖ ^ 2 := by
@@ -1446,17 +1362,13 @@ theorem norm_negPart_cellMap {n k : ℕ} (hk : k ≤ n) (r : ℝ)
 theorem negPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
     negPart hk (recombine hk a b) = a := by
-  ext i
-  change recombine hk a b (negIdx hk i) = a i
-  exact recombine_negPart hk a b i
-
+  rw [negPart_eq_split, recombine_eq_split]
+  exact EuclideanSplit.negPart_recombine hk a b
 theorem posPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
     posPart hk (recombine hk a b) = b := by
-  ext j
-  change recombine hk a b (posIdx hk j) = b j
-  exact recombine_posPart hk a b j
-
+  rw [posPart_eq_split, recombine_eq_split]
+  exact EuclideanSplit.posPart_recombine hk a b
 theorem recombine_contDiff {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
@@ -1542,9 +1454,8 @@ theorem recombine_contDiff_cocore {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) (hε :
 theorem morseNorm_recombine_sq {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
     morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-  rw [morseNorm_sq_eq_negPart_add_posPart hk (recombine hk a b)]
-  rw [negPart_recombine, posPart_recombine]
-
+  rw [morseNorm, recombine_eq_split]
+  exact EuclideanSplit.norm_recombine_sq hk a b
 theorem morseNorm_recombine_cellMap_bound {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (hu : ‖u‖ = 1)
     (v : EuclideanSpace ℝ (Fin (n - k))) (hv : ‖v‖ ≤ 1) :
@@ -1626,12 +1537,8 @@ theorem recombine_injective {n k : ℕ} (hk : k ≤ n) :
     Function.Injective (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       recombine hk p.1 p.2) := by
   intro p q h
-  apply Prod.ext
-  · have hneg := congrArg (negPart hk) h
-    simpa [negPart_recombine] using hneg
-  · have hpos := congrArg (posPart hk) h
-    simpa [posPart_recombine] using hpos
-
+  exact EuclideanSplit.recombine_injective hk (by
+    simpa only [recombine_eq_split] using congrArg (WithLp.toLp 2) h)
 theorem recombine_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (hr : r ≠ 0) :
     Function.Injective (fun p : CellBoundary k × ClosedCell (n - k) =>
       recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))))
@@ -1692,11 +1599,9 @@ noncomputable def modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel
 
 theorem modelFlow_zero {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     modelFlow hk 0 y = y := by
-  dsimp [modelFlow]
-  have hsq : Real.sqrt (1 - 2 * 0 / ‖posPart hk y‖ ^ 2) = 1 := by norm_num
-  rw [hsq, one_smul]
-  exact recombine_decompose hk y
-
+  have h : modelFlow hk 0 y = recombine hk (negPart hk y)
+      (DifferentialGeometry.Analysis.radialFlow 0 (posPart hk y)) := rfl
+  rw [h, DifferentialGeometry.Analysis.radialFlow_zero, recombine_decompose]
 theorem modelFlow_f_sub {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) (ht : t ≤ ‖posPart hk y‖ ^ 2 / 2) :
     morseNormalForm hk c (modelFlow hk t y) = morseNormalForm hk c y - t := by
@@ -1826,36 +1731,11 @@ theorem modelFlow_posPart {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n
 theorem modelFlow_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) (ht : t ≤ ‖posPart hk y‖ ^ 2 / 2) :
     ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t := by
-  rw [modelFlow_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  have hsq : 0 ≤ 1 - 2 * t / ‖posPart hk y‖ ^ 2 := by
-    have hdiv : 2 * t / ‖posPart hk y‖ ^ 2 ≤ 1 := by
-      by_cases hb : ‖posPart hk y‖ = 0
-      · have ht' : t = 0 := by
-          rw [hb] at ht
-          exact le_antisymm (by simpa using ht) ht0
-        rw [ht', hb]
-        norm_num
-      · have hbpos : 0 < ‖posPart hk y‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hb)
-        have hb2pos : 0 < ‖posPart hk y‖ ^ 2 := sq_pos_of_pos hbpos
-        rw [div_le_one hb2pos]
-        nlinarith only [ht, hb2pos, ht0]
-    nlinarith only [hdiv, ht0]
-  rw [Real.sq_sqrt hsq]
-  by_cases hb2 : ‖posPart hk y‖ ^ 2 = 0
-  · have ht0' : t = 0 := by
-      have hle : t ≤ 0 := by
-        rw [hb2] at ht
-        simpa using ht
-      linarith
-    have hb0 : posPart hk y = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp hb2)
-    rw [ht0', hb0]
-    simp
-  · rw [sub_mul, one_mul]
-    rw [div_mul_cancel₀ (2 * t) hb2]
-
+  have h : posPart hk (modelFlow hk t y) = DifferentialGeometry.Analysis.radialFlow t (posPart hk y) := by
+    rw [modelFlow_posPart]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialFlow_norm_sq ht0 ht
 theorem modelFlow_posPart_norm_sq_neg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (ht0 : t ≤ 0) (hp : ‖posPart hk y‖ ≠ 0) :
     ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t := by
@@ -1912,120 +1792,46 @@ theorem modelFlow_norm_le_of_nonneg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : Mo
 theorem modelFlow_up_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) (hy : 0 < ‖posPart hk y‖) :
     ‖posPart hk (modelFlow hk (-t) y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * t := by
-  rw [modelFlow_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  have hsq : 0 ≤ 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 := by
-    have hb2pos : 0 < ‖posPart hk y‖ ^ 2 := sq_pos_of_pos hy
-    have h2t : 0 ≤ 2 * t := by positivity
-    have hdiv : 0 ≤ 2 * t / ‖posPart hk y‖ ^ 2 := div_nonneg h2t (le_of_lt hb2pos)
-    rw [show 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 = 1 + 2 * t / ‖posPart hk y‖ ^ 2 by ring]
-    linarith
-  rw [Real.sq_sqrt hsq]
-  have hb2 : ‖posPart hk y‖ ^ 2 ≠ 0 := by
-    exact ne_of_gt (sq_pos_of_pos hy)
-  rw [show 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 =
-      1 + 2 * t / ‖posPart hk y‖ ^ 2 by ring]
-  rw [add_mul, one_mul]
-  rw [div_mul_cancel₀ (2 * t) hb2]
-
+  have h : posPart hk (modelFlow hk (-t) y) = DifferentialGeometry.Analysis.radialFlow (-t) (posPart hk y) := by
+    rw [modelFlow_posPart]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialFlow_norm_sq_neg ht0 (norm_pos_iff.mp hy)
 theorem modelFlow_f_add {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) (hy : 0 < ‖posPart hk y‖) :
     morseNormalForm hk c (modelFlow hk (-t) y) = morseNormalForm hk c y + t := by
-  let a : EuclideanSpace ℝ (Fin k) := negPart hk y
-  let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
-  have hnorm : ‖(Real.sqrt (1 - 2 * (-t) / ‖b‖ ^ 2) • b)‖ ^ 2 = ‖b‖ ^ 2 + 2 * t := by
-    rw [norm_smul]
-    rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-    rw [mul_pow]
-    have hsq : 0 ≤ 1 - 2 * (-t) / ‖b‖ ^ 2 := by
-      have hb2pos : 0 < ‖b‖ ^ 2 := sq_pos_of_pos hy
-      have h2t : 0 ≤ 2 * t := by positivity
-      have hdiv : 0 ≤ 2 * t / ‖b‖ ^ 2 := div_nonneg h2t (le_of_lt hb2pos)
-      rw [show 1 - 2 * (-t) / ‖b‖ ^ 2 = 1 + 2 * t / ‖b‖ ^ 2 by ring]
-      linarith
-    rw [Real.sq_sqrt hsq]
-    rw [show 1 - 2 * (-t) / ‖b‖ ^ 2 = 1 + 2 * t / ‖b‖ ^ 2 by ring]
-    have hb2 : ‖b‖ ^ 2 ≠ 0 := by
-      exact ne_of_gt (sq_pos_of_pos hy)
-    rw [add_mul, one_mul]
-    rw [div_mul_cancel₀ (2 * t) hb2]
-  have hval : morseNormalForm hk c (modelFlow hk (-t) y) =
-      c + (1 / 2) * (-‖a‖ ^ 2 + (‖b‖ ^ 2 + 2 * t)) := by
-    have hsplit := morseNormalForm_split hk c (modelFlow hk (-t) y)
-    rw [hsplit]
-    rw [modelFlow_negPart]
-    rw [modelFlow_posPart]
-    rw [hnorm]
-    ring
-  have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖b‖ ^ 2 - ‖a‖ ^ 2) := by
-    have hsplit := morseNormalForm_split hk c y
-    rw [hsplit]
-  rw [hval, hfy]
+  have h2 : ‖posPart hk (modelFlow hk (-t) y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * t := by
+    have h : posPart hk (modelFlow hk (-t) y) = DifferentialGeometry.Analysis.radialFlow (-t) (posPart hk y) := by
+      rw [modelFlow_posPart]
+      rfl
+    rw [h]
+    exact DifferentialGeometry.Analysis.radialFlow_norm_sq_neg ht0 (norm_pos_iff.mp hy)
+  rw [morseNormalForm_split, morseNormalForm_split, modelFlow_negPart, h2]
   ring
-
 theorem modelFlow_rev {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) (ht : 2 * t < ‖posPart hk y‖ ^ 2) :
     modelFlow hk (-t) (modelFlow hk t y) = y := by
-  let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
-  have hBpos : 0 < ‖b‖ ^ 2 := by
-    nlinarith only [ht0, ht, sq_nonneg ‖b‖]
-  have hBsubPos : 0 < ‖b‖ ^ 2 - 2 * t := by
-    nlinarith only [ht]
-  have hnonneg : 0 ≤ 1 - 2 * t / ‖b‖ ^ 2 := by
-    have hdiv : 2 * t / ‖b‖ ^ 2 ≤ 1 := by
-      rw [div_le_one hBpos]
-      nlinarith only [ht]
-    nlinarith only [hdiv, ht0]
-  have hplus : 0 ≤ 1 + 2 * t / (‖b‖ ^ 2 - 2 * t) := by positivity
-  have hsq : (Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2)) ^ 2 = 1 := by
-    rw [mul_pow]
-    rw [Real.sq_sqrt hplus]
-    rw [Real.sq_sqrt hnonneg]
-    have h1 : 1 + 2 * t / (‖b‖ ^ 2 - 2 * t) = ‖b‖ ^ 2 / (‖b‖ ^ 2 - 2 * t) := by
-      have hmain : (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) * (‖b‖ ^ 2 - 2 * t) = ‖b‖ ^ 2 := by
-        rw [add_mul, one_mul]
-        rw [div_mul_cancel₀ (2 * t) (ne_of_gt hBsubPos)]
-        ring
-      exact ((div_eq_iff (ne_of_gt hBsubPos)).mpr hmain.symm).symm
-    have h2 : 1 - 2 * t / ‖b‖ ^ 2 = (‖b‖ ^ 2 - 2 * t) / ‖b‖ ^ 2 := by
-      have hmain : (1 - 2 * t / ‖b‖ ^ 2) * ‖b‖ ^ 2 = ‖b‖ ^ 2 - 2 * t := by
-        rw [sub_mul, one_mul]
-        rw [div_mul_cancel₀ (2 * t) (ne_of_gt hBpos)]
-      exact ((div_eq_iff (ne_of_gt hBpos)).mpr hmain.symm).symm
-    rw [h1, h2]
-    field_simp [ne_of_gt hBsubPos, ne_of_gt hBpos]
-    have hBnorm : 0 < ‖b‖ :=
-      lt_of_le_of_ne (norm_nonneg b) (Ne.symm (sq_pos_iff.mp hBpos))
-    exact div_self (ne_of_gt hBnorm)
-  have hnonneg' : 0 ≤ Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2) := by positivity
-  have hscalar : Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2) = 1 := by
-    have hsq' : (Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-        Real.sqrt (1 - 2 * t / ‖b‖ ^ 2)) ^ 2 = (1 : ℝ) ^ 2 := by
-      simpa using hsq
-    exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsq').resolve_right (by nlinarith only [hnonneg'])
-  calc
-    modelFlow hk (-t) (modelFlow hk t y) =
-        recombine hk (negPart hk (modelFlow hk (-t) (modelFlow hk t y)))
+  have hne : posPart hk y ≠ 0 := by
+    intro h
+    rw [h] at ht
+    simp at ht
+    linarith
+  have h1 : posPart hk (modelFlow hk t y) = DifferentialGeometry.Analysis.radialFlow t (posPart hk y) := by
+    rw [modelFlow_posPart]
+    rfl
+  have h2 : posPart hk (modelFlow hk (-t) (modelFlow hk t y)) =
+      DifferentialGeometry.Analysis.radialFlow (-t) (DifferentialGeometry.Analysis.radialFlow t (posPart hk y)) := by
+    rw [modelFlow_posPart, h1]
+    rfl
+  calc modelFlow hk (-t) (modelFlow hk t y)
+      = recombine hk (negPart hk (modelFlow hk (-t) (modelFlow hk t y)))
           (posPart hk (modelFlow hk (-t) (modelFlow hk t y))) :=
-      (recombine_decompose hk (modelFlow hk (-t) (modelFlow hk t y))).symm
+        (recombine_decompose hk _).symm
     _ = recombine hk (negPart hk y) (posPart hk y) := by
-      congr 1
-      · rw [modelFlow_negPart, modelFlow_negPart]
-      · change posPart hk (modelFlow hk (-t) (modelFlow hk t y)) = b
-        rw [modelFlow_posPart]
-        rw [modelFlow_posPart_norm_sq hk t y ht0 (by nlinarith only [ht])]
-        rw [modelFlow_posPart]
-        rw [smul_smul]
-        have hrew : 1 - 2 * (-t) / (‖b‖ ^ 2 - 2 * t) =
-            1 + 2 * t / (‖b‖ ^ 2 - 2 * t) := by ring
-        rw [hrew, hscalar, one_smul]
+        congr 1
+        · rw [modelFlow_negPart, modelFlow_negPart]
+        · rw [h2, DifferentialGeometry.Analysis.radialFlow_rev hne ht]
     _ = y := recombine_decompose hk y
-
 noncomputable def modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) : MorseModel n :=
   recombine hk 0 (-(‖posPart hk y‖ ^ 2)⁻¹ • posPart hk y)
 
@@ -2212,6 +2018,11 @@ def modelHandleMap {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
       (p.1 : EuclideanSpace ℝ (Fin k)))
     (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))
 
+theorem modelHandleMap_eq_general {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
+    (p : StandardHandle k (n - k)) :
+    modelHandleMap hk ε r p =
+      WithLp.ofLp (DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap hk ε r p) := rfl
+
 theorem negPart_cellMap_smul {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) :
     negPart hk (cellMap ε u) = ε • u := by
@@ -2224,9 +2035,8 @@ theorem modelHandleMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     negPart hk (modelHandleMap hk ε r p) =
       (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
         (p.1 : EuclideanSpace ℝ (Fin k)) := by
-  dsimp [modelHandleMap]
-  rw [negPart_recombine]
-
+  rw [modelHandleMap_eq_general, negPart_eq_split]
+  exact DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_negPart hk ε r p
 theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
     ‖negPart hk (modelHandleMap hk ε r p)‖ ^ 2 ≤ 2 * ε + r ^ 2 := by
@@ -2258,9 +2068,8 @@ theorem modelHandleMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : StandardHandle k (n - k)) :
     posPart hk (modelHandleMap hk ε r p) =
       r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-  dsimp [modelHandleMap]
-  rw [posPart_recombine]
-
+  rw [modelHandleMap_eq_general, posPart_eq_split]
+  exact DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p
 theorem modelHandleMap_f_value {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
     morseNormalForm hk c (modelHandleMap hk ε r p) =
@@ -2404,29 +2213,8 @@ theorem modelHandleMap_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 
     (hr : r ≠ 0) :
     Function.Injective (modelHandleMap hk ε r) := by
   intro p q h
-  have hneg := congrArg (negPart hk) h
-  have hpos := congrArg (posPart hk) h
-  simp only [modelHandleMap_negPart, modelHandleMap_posPart] at hneg hpos
-  have hw : (p.2 : EuclideanSpace ℝ (Fin (n - k))) = (q.2 : EuclideanSpace ℝ (Fin (n - k))) :=
-    (smul_right_injective (EuclideanSpace ℝ (Fin (n - k))) (r := r) hr) hpos
-  have hscale : Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) =
-      Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) := by
-    rw [hw]
-  have hneg' : (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
-        (p.1 : EuclideanSpace ℝ (Fin k)) =
-      (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
-        (q.1 : EuclideanSpace ℝ (Fin k)) := by
-    simpa [hscale] using hneg
-  have hu : (p.1 : EuclideanSpace ℝ (Fin k)) = (q.1 : EuclideanSpace ℝ (Fin k)) :=
-    (smul_right_injective (EuclideanSpace ℝ (Fin k))
-      (r := Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) (by positivity))
-      hneg'
-  apply Prod.ext
-  · apply Subtype.ext
-    exact hu
-  · apply Subtype.ext
-    exact hw
-
+  apply DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_injective hk ε r hε hr
+  simpa only [modelHandleMap_eq_general] using congrArg (WithLp.toLp 2) h
 theorem modelHandleMap_attachingRegion {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (u : CellBoundary k) (w : ClosedCell (n - k)) :
     modelHandleMap hk ε r (cellBoundaryInclusion k u, w) =
@@ -2905,6 +2693,24 @@ noncomputable def modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : �
     ((Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))) •
       posPart hk y)
 
+theorem modelAttachedStretch_eq_radialStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
+    (y : MorseModel n) :
+    modelAttachedStretch hk ε r δ y =
+      recombine hk
+        (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+          (negPart hk y, posPart hk y)).1
+        (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+          (negPart hk y, posPart hk y)).2 := rfl
+
+theorem modelAttachedUnstretch_eq_radialStretchInv {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
+    (y : MorseModel n) :
+    modelAttachedUnstretch hk ε r δ y =
+      recombine hk
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r
+          (negPart hk y, posPart hk y)).1
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r
+          (negPart hk y, posPart hk y)).2 := rfl
+
 theorem modelAttachedStretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelAttachedStretch hk ε r δ y) = negPart hk y := by
   dsimp [modelAttachedStretch]
@@ -2950,13 +2756,14 @@ theorem modelAttachedStretch_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ
     ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
       (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
         ‖posPart hk y‖ ^ 2 := by
-  rw [modelAttachedStretch_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  rw [Real.sq_sqrt (div_nonneg (smoothCap_nonneg hδ0 hδr)
-    (by positivity : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2))]
-
+  have h : posPart hk (modelAttachedStretch hk ε r δ y) =
+      (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r (negPart hk y, posPart hk y)).2 := by
+    rw [modelAttachedStretch_posPart]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialStretch_snd_norm_sq
+    (fun x => smoothCap_pos (ε := ε) (r := r) (δ := δ) hδ0 hδr)
+    (sq_pos_iff.mp (lt_trans hδ0 hδr)) _
 theorem modelAttachedUnstretch_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n) :
     ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
@@ -3079,50 +2886,15 @@ theorem modelAttachedUnstretch_stretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ
 theorem modelAttachedStretch_unstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n) :
     modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) = y := by
-  let s : ℝ := smoothCap ε r δ (‖negPart hk y‖ ^ 2)
-  let t : ℝ := ‖negPart hk y‖ ^ 2
-  have hs : 0 < s := by
-    dsimp [s]
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-  have ht : 0 < t + r ^ 2 := by
-    dsimp [t]
-    have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-  have hnonneg1 : 0 ≤ s / (t + r ^ 2) := div_nonneg (le_of_lt hs) (le_of_lt ht)
-  have hnonneg2 : 0 ≤ (t + r ^ 2) / s := div_nonneg (le_of_lt ht) (le_of_lt hs)
-  have hsq : (Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s)) ^ 2 = 1 := by
-    rw [mul_pow]
-    rw [Real.sq_sqrt hnonneg1]
-    rw [Real.sq_sqrt hnonneg2]
-    field_simp [ne_of_gt hs, ne_of_gt ht]
-  have hnonneg' : 0 ≤ Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s) := by positivity
-  have hscalar : Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s) = 1 := by
-    have hsq' : (Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s)) ^ 2 = (1 : ℝ) ^ 2 := by
-      simpa using hsq
-    exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsq').resolve_right (by nlinarith only [hnonneg'])
-  calc
-    modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) =
-        recombine hk (negPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y)))
-          (posPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y))) :=
-      (recombine_decompose hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y))).symm
-    _ = recombine hk (negPart hk y) (posPart hk y) := by
-      congr 1
-      · simp [modelAttachedStretch_negPart, modelAttachedUnstretch_negPart]
-      · have hneg : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 = t := by
-          dsimp [t]
-          exact modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
-        have hpos1 : posPart hk (modelAttachedUnstretch hk ε r δ y) =
-            Real.sqrt ((t + r ^ 2) / s) • posPart hk y := by
-          dsimp [s, t]
-          exact modelAttachedUnstretch_posPart hk ε r δ y
-        have hpos2 : posPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y)) =
-            Real.sqrt (s / (t + r ^ 2)) • posPart hk (modelAttachedUnstretch hk ε r δ y) := by
-          dsimp [s, t]
-          rw [modelAttachedStretch_posPart]
-          rw [hneg]
-        rw [hpos2, hpos1, smul_smul, hscalar, one_smul]
-    _ = y := recombine_decompose hk y
-
+  have hpos : ∀ x, 0 < smoothCap ε r δ x := fun x => smoothCap_pos hδ0 hδr
+  have hcomp : modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) =
+      recombine hk (negPart hk y) (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r (negPart hk y, posPart hk y))).2 := by
+    rw [modelAttachedStretch, modelAttachedUnstretch_negPart]
+    congr 1
+    rw [modelAttachedUnstretch_posPart]
+    rfl
+  rw [hcomp, DifferentialGeometry.Analysis.radialStretch_right_inverse hpos hr, recombine_decompose]
 theorem contDiff_modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (modelAttachedStretch hk ε r δ) := by
@@ -7544,6 +7316,12 @@ noncomputable def modelHandleRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
     ((Real.sqrt (modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) / ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖) •
       (p.2 : EuclideanSpace ℝ (Fin (n - k))))
+
+theorem modelHandleRoundMap_eq_general {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
+    (p : StandardHandle k (n - k)) :
+    modelHandleRoundMap hk ε r δ θ p =
+      WithLp.ofLp (DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleRoundMap hk
+        (fun a b => modelRoundCapQ ε r δ θ a b) ε r p) := rfl
 
 theorem modelHandleRoundMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (p : StandardHandle k (n - k)) :

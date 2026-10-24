@@ -18,7 +18,7 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
-theorem modelCylinder_pair_surjective_OED (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1‖ ^ 2 = 0) :
+theorem modelCylinder_pair_surjective (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1‖ ^ 2 = 0) :
     Surjective (mfderiv 𝓘(ℝ, ℝ² × ℝ¹) 𝓘(ℝ, ℝ¹ × ℝ)
       (fun y : ℝ² × ℝ¹ => (y.2, 1 - ‖y.1‖ ^ 2)) z) := by
   have hd : HasFDerivAt (fun y : ℝ² × ℝ¹ => (y.2, 1 - ‖y.1‖ ^ 2))
@@ -34,7 +34,7 @@ theorem modelCylinder_pair_surjective_OED (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1�
   rw [innerSL_apply_apply, inner_smul_right, real_inner_self_eq_norm_sq, hn, nsmul_eq_mul]
   ring
 
-theorem modelCylinder_diskChart_OED :
+theorem modelCylinder_diskChart :
     ∃ ε' : ℝ, 0 < ε' ∧ ball (0 : ℝ¹) ε' ⊆ ball (0 : ℝ¹) 1 ∧
       ∃ Φ : ℝ¹ × ClosedCell 2 → ℝ² × ℝ¹,
         IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) 𝓘(ℝ, ℝ² × ℝ¹) ∞ Φ ∧
@@ -46,7 +46,7 @@ theorem modelCylinder_diskChart_OED :
   have hnorm : ∀ v : ℝ², 0 ≤ 1 - ‖v‖ ^ 2 ↔ ‖v‖ ≤ 1 := by
     intro v
     rw [sub_nonneg, pow_le_one_iff_of_nonneg (norm_nonneg v) two_ne_zero]
-  refine exists_diskChart_of_sideBoundary_trivialization_OED hdim
+  refine exists_diskChart_of_sideBoundary_trivialization hdim
     (Prod.snd : ℝ² × ℝ¹ → ℝ¹) (fun z => 1 - ‖z.1‖ ^ 2) contDiff_snd.contMDiff
     (contDiff_const.sub ((contDiff_norm_sq ℝ).comp contDiff_fst)).contMDiff univ isOpen_univ
     one_pos ?_ ?_ ?_ (fun w => ((w : ℝ²), (0 : ℝ¹)))
@@ -56,7 +56,7 @@ theorem modelCylinder_diskChart_OED :
     intro a
     exact ⟨(0, a), rfl⟩
   · intro x _ hx
-    exact modelCylinder_pair_surjective_OED x hx
+    exact modelCylinder_pair_surjective x hx
   · intro K _ hK
     have heq : {x : ℝ² × ℝ¹ | x ∈ univ ∧ x.2 ∈ K ∧ 0 ≤ 1 - ‖x.1‖ ^ 2} =
         closedBall (0 : ℝ²) 1 ×ˢ K := by

@@ -106,7 +106,7 @@ theorem riemann_contraction_pos_of_orthonormal
     (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0) :
     0 < g.inner x (riemannOp (LeviCivita (I := I) g) x v w w) v := by
   have hpos := hsec x v w (tangent_pair_linearIndependent_of_orthonormal g x v w hv hw hvw)
-  rw [rm04_eq_inner_riem, g.symm] at hpos
+  rw [eq_inner_riem, g.symm] at hpos
   exact hpos
 
 end DifferentialGeometry.Geometry

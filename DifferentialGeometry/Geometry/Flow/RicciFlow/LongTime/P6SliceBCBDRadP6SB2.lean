@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cws_uniform_of_diagonal_rad2_P6SB2 :
+theorem cws_uniform_of_diagonal_rad2 :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -46,7 +46,7 @@ theorem cws_uniform_of_diagonal_rad2_P6SB2 :
           (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ →
         c * ((recordsK n i hi).static b).neck.scale ≤
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z := by
-  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal_P6SN.{u}
+  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal.{u}
   refine ⟨c, hc, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, _hRn, hm₀, hdiag⟩ := hall C
   refine ⟨Cb, fun n => max (Rn n) (((n : ℝ) + 1) + 1), ζ, δ₀, m₀, hCb, hζ, hδ,
@@ -56,7 +56,7 @@ theorem cws_uniform_of_diagonal_rad2_P6SB2 :
   exact hdiag hjt htj recordsF hHI hcanK hδF hacc
     (fun n => (le_max_left _ _).trans (hrad n)) hord hslabK hbirth hbirthA
 
-theorem hnotK_of_diagonal_cws_rad2_P6SB2 :
+theorem hnotK_of_diagonal_cws_rad2 :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -94,7 +94,7 @@ theorem hnotK_of_diagonal_cws_rad2_P6SB2 :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (K n).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
+  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws.{u}
   refine ⟨c, hc, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, _hRn, hm₀, hdiag⟩ := hall C
   refine ⟨Cb, fun n => max (Rn n) (((n : ℝ) + 1) + 1), ζ, δ₀, m₀, hCb, hζ, hδ,
@@ -104,7 +104,7 @@ theorem hnotK_of_diagonal_cws_rad2_P6SB2 :
   exact hdiag hjt htj recordsF hHI hcanK hδF hacc (fun n => (le_max_left _ _).trans (hrad n)) hord
     hslabK hbirth hbirthA hRn' hsep
 
-theorem kernelParams_of_diagonal_P6SB2 {ζ Rn : ℕ → ℝ} {m₀ : ℕ → ℕ} {p : ℕ → CutoffParameters}
+theorem kernelParams_of_diagonal {ζ Rn : ℕ → ℝ} {m₀ : ℕ → ℕ} {p : ℕ → CutoffParameters}
     (hζ : ∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) (hRn : ∀ n : ℕ, ((n : ℝ) + 1) + 1 ≤ Rn n)
     (hm₀ : ∀ n : ℕ, n + 2 ≤ m₀ n) (hacc : ∀ n, (p n).modelAccuracy ≤ ζ n)
     (hrad : ∀ n, Rn n ≤ (p n).modelRadius) (hord : ∀ n, m₀ n ≤ (p n).modelOrder) :

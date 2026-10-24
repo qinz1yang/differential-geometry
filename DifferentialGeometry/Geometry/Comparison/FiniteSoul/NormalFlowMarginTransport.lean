@@ -32,45 +32,30 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.CoordinateSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric
+import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -280,8 +265,7 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
   have hγ : ∀ τ : ℝ, G.expMap (⟨y, τ • v⟩ : TangentBundle I' N) = (G.geodesicFlow p τ).proj :=
     fun τ => G.expMap_smul_eq_proj_geodesicFlow hr1' y v τ (hdomG _)
   rcases eq_or_lt_of_le (infDist_nonneg : 0 ≤ d) with hd0 | hdpos
-  ·
-    have hd0' : d = 0 := hd0.symm
+  · have hd0' : d = 0 := hd0.symm
     have hyT : y ∈ T := by
       have h := hvT
       change G.expMap (⟨y, d • v⟩ : TangentBundle I' N) ∈ T at h
@@ -289,8 +273,7 @@ theorem mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry
       exact h
     rw [hd0', zero_smul, g.expMap_zero (one_le_two.trans hr)]
     exact mem_image_of_mem F hyT
-  ·
-    set γ : ℝ → N := fun τ => (G.geodesicFlow p τ).proj with hγdef
+  · set γ : ℝ → N := fun τ => (G.geodesicFlow p τ).proj with hγdef
     have hγ0 : γ 0 = y := by
       simp only [hγdef, G.geodesicFlow_zero hr1', hp]
     have hγd : γ d ∈ T := by

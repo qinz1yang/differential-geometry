@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem fixedHI_negative_bound_CX12 {a R ν K D : ℝ} (hD : 0 < D) (hK : 0 ≤ K)
+theorem fixedHI_negative_bound {a R ν K D : ℝ} (hD : 0 < D) (hK : 0 ≤ K)
     (hlarge : Real.exp (K + 4) * D ≤ a)
     (hreg : (R, ν) ∈ fixedHamiltonIveyRegion a) (hR : R ≤ K / D) :
     -ν ≤ D⁻¹ := by
@@ -42,7 +43,7 @@ theorem fixedHI_negative_bound_CX12 {a R ν K D : ℝ} (hD : 0 < D) (hK : 0 ≤ 
     simpa only [div_eq_mul_inv, mul_comm] using this
   exact (not_lt_of_ge (hprod.trans (hb.trans hR))) hlt
 
-theorem sectional_of_fixedHI_small_scale_CX12
+theorem sectional_of_fixedHI_small_scale
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (gm : SmoothRiemannianMetric ThreeModel M) (x : M)
@@ -55,14 +56,14 @@ theorem sectional_of_fixedHI_small_scale_CX12
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
-  have hneg := fixedHI_negative_bound_CX12 (by positivity : 0 < r ^ 2) hK hlarge
+  have hneg := fixedHI_negative_bound (by positivity : 0 < r ^ 2) hK hlarge
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm a x).mp hreg) hR
   rw [sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt hdim,
     curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le basis horth]
   have hinv : 0 ≤ (r ^ 2)⁻¹ := by positivity
   linarith
 
-theorem exists_HI_scale_CX12 (K : ℝ) :
+theorem exists_HI_scale (K : ℝ) :
     ∃ b : ℝ, 0 < b ∧ ∀ t r : ℝ, 0 ≤ t → 0 ≤ r → r ≤ b * Real.sqrt t →
       Real.exp (K + 4) * r ^ 2 ≤ t := by
   let b := Real.sqrt (Real.exp (-(K + 4)))
@@ -77,7 +78,7 @@ theorem exists_HI_scale_CX12 (K : ℝ) :
         mul_le_mul_of_nonneg_left hs (Real.exp_pos _).le
     _ = t := by rw [← mul_assoc, ← Real.exp_add]; simp
 
-theorem slice_history_fixedHI_CX12
+theorem slice_history_fixedHI
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon) :
@@ -108,7 +109,7 @@ theorem slice_history_fixedHI_CX12
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v) x)
     (Hp.pinching v hv0)
 
-theorem slice_history_sectional_of_scalar_CX12
+theorem slice_history_sectional_of_scalar
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {K : ℝ} (hK : 0 ≤ K) :
     ∃ b : ℝ, 0 < b ∧ ∀ (s : RegularSlice F.observation)
@@ -116,11 +117,11 @@ theorem slice_history_sectional_of_scalar_CX12
       0 < r → r ≤ b * Real.sqrt v →
       metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x ≤ K / r ^ 2 →
       SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage v) v) x (-(r ^ 2)⁻¹) := by
-  obtain ⟨b, hb, hscale⟩ := exists_HI_scale_CX12 K
+  obtain ⟨b, hb, hscale⟩ := exists_HI_scale K
   refine ⟨b, hb, fun s v x r hr hsize hR => ?_⟩
-  exact sectional_of_fixedHI_small_scale_CX12 _ x hr hK
+  exact sectional_of_fixedHI_small_scale _ x hr hK
     ((hscale v r v.2.1 hr.le hsize).trans
       (le_add_of_nonneg_left Hp.pinchingShift_pos.le))
-    (slice_history_fixedHI_CX12 Hp s v x) hR
+    (slice_history_fixedHI Hp s v x) hR
 
 end DifferentialGeometry.RicciFlow.LongTime

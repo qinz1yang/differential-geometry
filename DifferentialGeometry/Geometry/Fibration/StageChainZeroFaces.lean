@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem zero_base_function_smooth_ZSP35 {κ : Type} [Fintype κ] (t : κ)
+theorem zero_base_function_smooth {κ : Type} [Fintype κ] (t : κ)
     (w : BlockSpace (fun _ : κ => ℝ²)) (hw : (w t).snd ≠ 0) :
     ContDiffAt ℝ ∞ (fun z : BlockSpace (fun _ : κ => ℝ²) => ((z t).fst : ℝ²) 0 / (z t).snd - 2 / 5)
       w := by
@@ -43,8 +43,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem zero_block_band_ZSP35
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem zero_block_band
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset) {p : X}
     (hp : (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
       Icc (3 / 10 : ℝ) (4 / 5)) :
@@ -59,13 +59,13 @@ theorem zero_block_band_ZSP35
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hone, -⟩ :=
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial_spec
-  obtain ⟨h1, h2⟩ := cgpGlobalMap_zeroBlock_GAF2 P.toLocalChartFamily P.zero k p
+  obtain ⟨h1, h2⟩ := cgpGlobalMap_zeroBlock P.toLocalChartFamily P.zero k p
   rw [hone p hp, mul_one] at h1 h2
   refine ⟨h1, h2, ?_⟩
   rw [h1, h2, mul_div_cancel_left₀ _ hR.ne']
 
-theorem zero_face_original_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem zero_face_original
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {k : P.zero.finite_centres.toFinset} {p : X} :
     (9 / 10 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
         (cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl k))))).snd ∧
@@ -73,7 +73,7 @@ theorem zero_face_original_ZSP35
         2 / 5 * (cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl k))))).snd) ↔
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p = 2 / 5 := by
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨h1, h2⟩ := cgpGlobalMap_zeroBlock_GAF2 P.toLocalChartFamily P.zero k p
+  obtain ⟨h1, h2⟩ := cgpGlobalMap_zeroBlock P.toLocalChartFamily P.zero k p
   rw [h1, h2]
   constructor
   · rintro ⟨hv, hu⟩
@@ -88,7 +88,7 @@ theorem zero_face_original_ZSP35
     have := mul_left_cancel₀ hRζ.ne' (hu.trans (mul_comm _ _))
     exact this
   · intro hη
-    obtain ⟨h1', h2', -⟩ := zero_block_band_ZSP35 P k (p := p) (by rw [hη]; norm_num)
+    obtain ⟨h1', h2', -⟩ := zero_block_band P k (p := p) (by rw [hη]; norm_num)
     rw [h1] at h1'
     rw [h2] at h2'
     rw [h1', h2', hη]
@@ -96,8 +96,8 @@ theorem zero_face_original_ZSP35
 
 variable {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02Chain.zero_face_saturated_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02Chain.zero_face_saturated
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) {p q : X}
     (hpq : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
@@ -122,13 +122,13 @@ theorem Gaf02Chain.zero_face_saturated_ZSP35
   have hk : C.E p (.inr (.inr (.inr (.inl k)))) = C.E q (.inr (.inr (.inr (.inl k)))) := by
     have := congrArg (fun z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) =>
       z (.inr (.inr (.inr (.inl k))))) hpq
-    simp only [gafStageQ_starProjection_zeroTag_GAF8 P st k] at this
+    simp only [gafStageQ_starProjection_zeroTag P st k] at this
     exact this
   rw [hk]
   exact ⟨rfl, Iff.rfl, Iff.rfl⟩
 
-theorem Gaf02Chain.zero_base_function_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02Chain.zero_base_function
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) :
     (∀ p, (((gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p)
@@ -140,7 +140,7 @@ theorem Gaf02Chain.zero_base_function_ZSP35
     ∀ p, (C.E p (.inr (.inr (.inr (.inl k))))).snd ≠ 0 →
       ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun q => ((C.E q (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (C.E q (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) p := by
-  refine ⟨fun p => by rw [gafStageQ_starProjection_zeroTag_GAF8 P st k], fun p hp => ?_⟩
+  refine ⟨fun p => by rw [gafStageQ_starProjection_zeroTag P st k], fun p hp => ?_⟩
   have hE := C.stage_smooth.2.2
   have hu : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
       (fun q => ((C.E q (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) p :=
@@ -164,8 +164,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem zsp03_zero_face_inactive_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem zero_face_inactive
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅) (h2 : P.slim.centres = ∅)
     (k : P.zero.finite_centres.toFinset) :
@@ -201,13 +201,13 @@ theorem zsp03_zero_face_inactive_C14Z_ZSP35
       k2 h2, id]
   have ha : (2 / 5 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 := ⟨by norm_num, by norm_num⟩
   have hc := (Set.Finite.mem_toFinset _).mp k.2
-  refine ⟨?_, P.zero_face_type_ZSP35 hc ha, fun hne => ?_, fun st p q hpq =>
-    (C.zero_face_saturated_ZSP35 st k hpq).2.1⟩
+  refine ⟨?_, P.zero_face_type hc ha, fun hne => ?_, fun st p q hpq =>
+    (C.zero_face_saturated st k hpq).2.1⟩
   · ext p
     rw [hE]
-    exact zero_face_original_ZSP35 (P := P.toLocalChartPacketsC14D.toLocalChartPacketsC14) (k := k)
+    exact zero_face_original (P := P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) (k := k)
       (p := p)
-  · obtain ⟨h1', h2', -⟩ := P.zero_face_connected_ZSP35 hc ha hne
+  · obtain ⟨h1', h2', -⟩ := P.zero_face_connected hc ha hne
     exact ⟨h1', h2'⟩
 
 end Final

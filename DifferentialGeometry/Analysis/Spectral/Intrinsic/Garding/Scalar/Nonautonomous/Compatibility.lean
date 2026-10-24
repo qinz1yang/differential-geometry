@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem lapDiffHs_eq_A20
+theorem lapDiffHs_eq
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -41,7 +41,7 @@ theorem lapDiffHs_eq_A20
               (TensorHs.castEquiv (I := I) (M := M)
                 (g := g_fam (T : ℝ)) (r := 0) (s := 0)
                 (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) u)) =
-          lapDiffA20 (I := I) (M := M) g_fam T s u := by
+          lapDiff (I := I) (M := M) g_fam T s u := by
   classical
   obtain ⟨tau, htau, _, _, hHs⟩ :=
     exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) g_fam hG T
@@ -66,7 +66,7 @@ theorem lapDiffHs_eq_A20
       (g := q) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) = 0)).toContinuousLinearEquiv.toContinuousLinearMap
   let L := K.comp ((lapDiffHs (I := I) (M := M) q h 0).comp J)
-  let R := lapDiffA20 (I := I) (M := M) g_fam T s
+  let R := lapDiff (I := I) (M := M) g_fam T s
   intro u
   change L u = R u
   have hdense : DenseRange

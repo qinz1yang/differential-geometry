@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.MetricSpace.KL83OpenMin_O8
 import DifferentialGeometry.Geometry.Comparison.KL83StrainerKE_O8
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -19,15 +20,15 @@ open DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem euclidean_norm_three_CX7 (v : EuclideanSpace ℝ (Fin 3)) :
+theorem euclidean_norm_three (v : EuclideanSpace ℝ (Fin 3)) :
     ‖v‖ = Real.sqrt (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) := by
   rw [EuclideanSpace.norm_eq]
   simp [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]
 
-theorem norm_le_sqrt3_of_abs_le_CX7 (v : EuclideanSpace ℝ (Fin 3)) {m : ℝ}
+theorem norm_le_sqrt3_of_abs_le (v : EuclideanSpace ℝ (Fin 3)) {m : ℝ}
     (h : ∀ j, |v j| ≤ m) : ‖v‖ ≤ Real.sqrt 3 * m := by
   have hm : 0 ≤ m := (abs_nonneg _).trans (h 0)
-  rw [euclidean_norm_three_CX7]
+  rw [euclidean_norm_three]
   have h3 : Real.sqrt 3 * m = Real.sqrt (3 * m ^ 2) := by
     rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq hm]
   rw [h3]
@@ -54,20 +55,20 @@ section Packet
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (o : M)
   {R δ a₀ A₀ : ℝ} {W : Set M} {a b : Fin 3 → M}
 
-theorem exists_dirs_CX7
+theorem exists_dirs
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
     (ha₀ : 0 < a₀) {x : M} (hx : x ∈ W) :
     ∃ U : Fin 3 → TangentSpace I x, ∀ j, g.inner x (U j) (U j) = 1 ∧
       intrinsicGeodesic g hEnorm x (U j) (dist x (a j)) = a j := by
   have h : ∀ j, ∃ U : TangentSpace I x, g.inner x U U = 1 ∧
       intrinsicGeodesic g hEnorm x U (dist x (a j)) = a j := fun j =>
-    exists_unit_dir_O8 g hEnorm x (a j) (ne_a_of_mem_O8 hbounds ha₀ hx j).symm
+    exists_unit_dir g hEnorm x (a j) (ne_a_of_mem hbounds ha₀ hx j).symm
   choose U hU using h
   exact ⟨U, hU⟩
 
 include hEnorm in
-theorem lip_CX7
-    (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
+theorem lip
+    (hpacket : PairedAngleComparison δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2))
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
@@ -82,11 +83,11 @@ theorem lip_CX7
   · subst hyx; simp
   set t := dist x y with ht
   have ht0 : 0 ≤ t := dist_nonneg
-  obtain ⟨V, hV, hVy⟩ := exists_unit_dir_O8 g hEnorm x y (Ne.symm hyx)
-  obtain ⟨U, hU⟩ := exists_dirs_CX7 g hEnorm hbounds ha₀ hx
+  obtain ⟨V, hV, hVy⟩ := exists_unit_dir g hEnorm x y (Ne.symm hyx)
+  obtain ⟨U, hU⟩ := exists_dirs g hEnorm hbounds ha₀ hx
   have hke : ∀ j, |dist y (a j) - dist x (a j) + t * g.inner x (U j) V| ≤
       2 * δ * t + 3 * K * t ^ 2 := fun j =>
-    ke_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx hy j ht1 hta (U j) V
+    abs_dist_sub_dist_add_mul_inner_le g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx hy j ht1 hta (U j) V
       (hU j).1 hV (hU j).2 hVy
   let cv : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun j => t * g.inner x (U j) V)
   let ev : EuclideanSpace ℝ (Fin 3) :=
@@ -94,22 +95,22 @@ theorem lip_CX7
   have hsplit : distanceCoordinates 2 a y - distanceCoordinates 2 a x = ev - cv := by
     ext j; simp [ev, cv]
   have hev : ‖ev‖ ≤ Real.sqrt 3 * (2 * δ * t + 3 * K * t ^ 2) :=
-    norm_le_sqrt3_of_abs_le_CX7 ev (fun j => by simpa [ev] using hke j)
+    norm_le_sqrt3_of_abs_le ev (fun j => by simpa [ev] using hke j)
   have hUn : ∀ j, ‖U j‖ = 1 := fun j => by
     have h : ‖U j‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, hEnorm.inner_eq, (hU j).1]
     have := norm_nonneg (U j); nlinarith
   have hoff : ∀ j k, j ≠ k → |(⟪U j, U k⟫_ℝ)| ≤ 2 * δ := fun j k hjk => by
     rw [hEnorm.inner_eq]
-    exact cross_abs_le_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx j k hjk
+    exact cross_abs_le g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx j k hjk
       (U j) (U k) (hU j).1 (hU k).1 (hU j).2 (hU k).2
   have hVn : ‖V‖ = 1 := by
     have h : ‖V‖ ^ 2 = 1 := by rw [← real_inner_self_eq_norm_sq, hEnorm.inner_eq, hV]
     have := norm_nonneg V; nlinarith
-  have hbes := sum_inner_sq_le_O8 U hUn hoff V
+  have hbes := sum_inner_sq_le U hUn hoff V
   rw [hVn] at hbes
   have hcv : ‖cv‖ ≤ t * Real.sqrt (1 + 4 * δ) := by
-    rw [euclidean_norm_three_CX7]
+    rw [euclidean_norm_three]
     have he : ∀ j, (cv j) = t * ⟪U j, V⟫_ℝ := fun j => by simp [cv, hEnorm.inner_eq]
     rw [he 0, he 1, he 2]
     have hsum : (t * ⟪U 0, V⟫_ℝ) ^ 2 + (t * ⟪U 1, V⟫_ℝ) ^ 2 + (t * ⟪U 2, V⟫_ℝ) ^ 2 ≤
@@ -130,8 +131,8 @@ theorem lip_CX7
     _ = (Real.sqrt (1 + 4 * δ) + Real.sqrt 3 * (2 * δ + 3 * K * t)) * t := by ring
 
 include hEnorm in
-theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
-    (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
+theorem descent (hdim : Module.finrank ℝ E = 3)
+    (hpacket : PairedAngleComparison δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2))
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
@@ -149,19 +150,19 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   have hR0 : Rv ≠ 0 := by
     intro h; apply hw; rw [hRv, sub_eq_zero] at h; exact h.symm
   have hRpos : 0 < ‖Rv‖ := norm_pos_iff.mpr hR0
-  obtain ⟨U, hU⟩ := exists_dirs_CX7 g hEnorm hbounds ha₀ hz
+  obtain ⟨U, hU⟩ := exists_dirs g hEnorm hbounds ha₀ hz
   have hUn : ∀ j, ‖U j‖ = 1 := fun j => by
     have h : ‖U j‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, hEnorm.inner_eq, (hU j).1]
     nlinarith only [h, norm_nonneg (U j)]
   have hoff : ∀ j k, j ≠ k → |(⟪U j, U k⟫_ℝ)| ≤ 2 * δ := fun j k hjk => by
     rw [hEnorm.inner_eq]
-    exact cross_abs_le_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hz j k hjk
+    exact cross_abs_le g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hz j k hjk
       (U j) (U k) (hU j).1 (hU k).1 (hU j).2 (hU k).2
   have hdimT : Module.finrank ℝ (TangentSpace I z) = 3 := hdim
-  obtain ⟨V₀, hV₀, hV₀n⟩ := exists_inner_eq_O8 U hUn (by linarith only [hδ1]) hoff hdimT (fun j => -Rv j)
+  obtain ⟨V₀, hV₀, hV₀n⟩ := exists_inner_eq U hUn (by linarith only [hδ1]) hoff hdimT (fun j => -Rv j)
   have hsumR : ∑ j, (-Rv j) ^ 2 = ‖Rv‖ ^ 2 := by
-    rw [euclidean_norm_three_CX7, Real.sq_sqrt (by positivity)]
+    rw [euclidean_norm_three, Real.sq_sqrt (by positivity)]
     simp [Fin.sum_univ_three]
   rw [hsumR] at hV₀n
   have hq : 0 < 1 - 4 * δ := by linarith only [hδ1]
@@ -188,7 +189,7 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
     field_simp [hNne]
   have hUV : ∀ j, g.inner z (U j) V = -Rv j / N := fun j => by
     rw [← hEnorm.inner_eq, hVdef, real_inner_smul_right, hV₀ j]; ring
-  obtain ⟨ρz, hρz, hsmall⟩ := exists_geodesic_dist_eq_small_O8 g hEnorm z
+  obtain ⟨ρz, hρz, hsmall⟩ := exists_geodesic_dist_eq_small g hEnorm z
   set gap := Real.sqrt (1 - 4 * δ) - Real.sqrt 3 * (2 * δ) - κ with hgap
   have hgap0 : 0 < gap := by linarith only [hκ]
   set m := min (min (min ρz ε₀) (min 1 (a₀ / 2))) (min N (gap / (3 * Real.sqrt 3 * K + 1)))
@@ -220,7 +221,7 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   have hVy : intrinsicGeodesic g hEnorm z V (dist z y) = y := by rw [hzy]
   have hke : ∀ j, |dist y (a j) - dist z (a j) + dist z y * g.inner z (U j) V| ≤
       2 * δ * dist z y + 3 * K * dist z y ^ 2 := fun j =>
-    ke_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hz hyW j (hzy ▸ hs1)
+    abs_dist_sub_dist_add_mul_inner_le g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hz hyW j (hzy ▸ hs1)
       (hzy ▸ hsa) (U j) V (hU j).1 hV (hU j).2 hVy
   rw [hzy] at hke
   set lam := s / N with hlam
@@ -234,7 +235,7 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
       smul_eq_mul, hUV j, hlam]
     ring
   have hev : ‖ev‖ ≤ Real.sqrt 3 * (2 * δ * s + 3 * K * s ^ 2) :=
-    norm_le_sqrt3_of_abs_le_CX7 ev (fun j => by simpa [ev] using hke j)
+    norm_le_sqrt3_of_abs_le ev (fun j => by simpa [ev] using hke j)
   have hfz : ‖f z - w‖ = ‖Rv‖ := by rw [hRv]; exact norm_sub_rev _ _
   have hlamR : s * Real.sqrt (1 - 4 * δ) ≤ lam * ‖Rv‖ := by
     calc s * Real.sqrt (1 - 4 * δ) = lam * (N * Real.sqrt (1 - 4 * δ)) := by
@@ -255,7 +256,7 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   dsimp only [gap] at hstrict
   nlinarith only [hn, hev, hlamR, hstrict]
 
-theorem strainer_constants_CX7 {θ δ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 10)
+theorem strainer_constants {θ δ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 10)
     (hδ : 0 < δ) (hδθ : δ ≤ θ / 10) :
     Real.sqrt (1 + 4 * δ) ≤ 1 + 2 * δ ∧
     1 - 2 * θ + Real.sqrt 3 * (2 * δ) < Real.sqrt (1 - 4 * δ) ∧
@@ -274,8 +275,8 @@ theorem strainer_constants_CX7 {θ δ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 1
     linarith
 
 include hEnorm in
-theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
-    (hpacket : PairedComparisonPacket δ W a b) (hWo : W ⊆ Metric.ball o R)
+theorem strainer_volume (hdim : Module.finrank ℝ E = 3)
+    (hpacket : PairedAngleComparison δ W a b) (hWo : W ⊆ Metric.ball o R)
     (hao : ∀ j, a j ∈ Metric.ball o R) (hbo : ∀ j, b j ∈ Metric.ball o R)
     (hsec : ∀ y ∈ Metric.ball o (8 * R), SectionalBoundedBelowAt g y (-(1 : ℝ) ^ 2))
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
@@ -293,9 +294,9 @@ theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
   let K := 4 * cosh (A₀ + 1) / sinh a₀
   have hK : 0 ≤ K := div_nonneg (by positivity) (Real.sinh_pos_iff.mpr ha₀).le
   have hδ1 : δ ≤ 1 / 10 := by linarith
-  obtain ⟨hupper, hdes, hratio⟩ := strainer_constants_CX7 hθ hθ1 hδ hδθ
+  obtain ⟨hupper, hdes, hratio⟩ := strainer_constants hθ hθ1 hδ hδθ
   have hs3 : Real.sqrt 3 ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
-  have hsub : Metric.ball q s ⊆ W := (Metric.ball_subset_ball (by linarith)).trans hball
+  have hsub : Metric.ball q s ⊆ W := (_root_.Metric.ball_subset_ball (by linarith)).trans hball
   have hlip : LipschitzOnWith ⟨1 + θ, by positivity⟩ f (Metric.ball q s) := by
     apply LipschitzOnWith.of_dist_le_mul
     intro x hx y hy
@@ -305,7 +306,7 @@ theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
       have htri := dist_triangle y q x
       rw [dist_comm q x] at htri
       linarith
-    have h := lip_CX7 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1
+    have h := lip g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1
       (hsub hy) (hsub hx) (ht.trans hs1) (ht.trans hsa)
     have hc : Real.sqrt (1 + 4 * δ) + Real.sqrt 3 * (2 * δ + 3 * K * dist y x) ≤ 1 + θ := by
       have he : Real.sqrt 3 * (2 * δ + 3 * K * dist y x) ≤
@@ -332,14 +333,14 @@ theorem strainer_volume_CX7 (hdim : Module.finrank ℝ E = 3)
         rw [mem_ball] at hy ⊢
         have := dist_triangle y z q
         linarith
-      obtain ⟨y, hy, hdrop⟩ := descent_CX7 g hEnorm o hdim hpacket hWo hao hbo hsec hbounds
+      obtain ⟨y, hy, hdrop⟩ := descent g hEnorm o hdim hpacket hWo hao hbo hsec hbounds
         ha₀ hδ hδ1 hdes hε (hzsub.trans hsub) hne
       exact ⟨y, hzsub hy, hdrop⟩
-    obtain ⟨z, hz, hfz, -⟩ := exists_preimage_of_local_descent_O8 hκ hcompact
+    obtain ⟨z, hz, hfz, -⟩ := exists_preimage_of_local_descent hκ hcompact
       (lipschitzWith_distanceCoordinates_two a).continuous.continuousOn hstart hdesc
     exact ⟨z, hz, hfz⟩
   have hκ0 : 0 ≤ 1 - 2 * θ := by linarith
-  have hmeasure := ball_le_normalizedHausdorffMeasure_three_O8 hlip
+  have hmeasure := ball_le_normalizedHausdorffMeasure_three hlip
     (show 0 < (⟨1 + θ, by positivity⟩ : ℝ≥0) from by exact_mod_cast (show 0 < 1 + θ by linarith))
     (show 0 ≤ (1 - 2 * θ) * s by positivity) himage
   have hvol : MeasureTheory.normalizedHausdorffMeasure 3 (Metric.ball q s) = ballVolume g q s := by

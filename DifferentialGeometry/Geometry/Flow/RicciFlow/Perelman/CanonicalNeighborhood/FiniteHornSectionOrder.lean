@@ -32,8 +32,8 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinat
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
@@ -41,6 +41,7 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

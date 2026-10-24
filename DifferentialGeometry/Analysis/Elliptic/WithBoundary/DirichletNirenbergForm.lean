@@ -82,7 +82,7 @@ private theorem smoothMul_h1ComplDirichletChartPullback_eq
   have hPf : MemWkp 1 2 (fun z => P z * f z) Ω :=
     (MemWkp_congr_ae (by norm_num) hΩ
       (chartInverse_smoothMul_h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs φ hf hfs)).mp
-        (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs (smoothMulH1ComplDirichlet q φ w))
+        (memWkp_chartInverse q α hΩ hΩc hΩs (smoothMulH1ComplDirichlet q φ w))
   have hPfs : tsupport (fun z => P z * f z) ⊆ Ω := tsupport_mul_subset_right.trans hfs
   refine ⟨hPf, hPfs, eq_h1ComplDirichletChartPullback_of_coeFn q α hΩ hΩc hΩs hPf hPfs ?_⟩
   rw [H1ComplDirichletToLp_smoothMulH1ComplDirichlet]
@@ -282,7 +282,7 @@ theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_integral_char
         (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * N z)) -
           (∫ z in Ω, ρ z * U z * (a * (P z * N z))) := by
   intro e ρ A B U P V D N
-  have hV : MemWkp 1 2 V Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v
+  have hV : MemWkp 1 2 V Ω := memWkp_chartInverse q α hΩ hΩc hΩs v
   have hN : MemWkp 1 2 N Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hV hη hηc k s hηs).mono_set
       (by norm_num) hΩ (subset_univ _)
@@ -368,7 +368,7 @@ private theorem integral_normalized_dirichlet_nirenberg_flux
   have hcqu : MemLp (fun z => (C z * Q z) * D i u z) 2 (volume.restrict Ω) :=
     (hC.fun_mul (r := ∞) hQ).fun_mul (r := 2) (Lp.memLp (D i u))
   have hV : MemLp V 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
   apply integral_normalized_multiplier_nirenberg_flux_eq_local hΩ.measurableSet hcu ?_ hcqu hV
     (Lp.memLp (D j v)) hη hηc k j s hηs
   intro z hz
@@ -487,9 +487,9 @@ theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_shifted_integ
       a * ∫ z, Sobolev.diffQuot k s U z * ((η z)^2 * Sobolev.diffQuot k s V z) := by
   intro e ρ A B U P V D R
   have hV : MemLp V 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hp (i j : Fin (Module.finrank ℝ EuN)) :=
     integral_normalized_dirichlet_nirenberg_flux
       q h α hΩ hΩc hΩs φ hP hη hηc k i j s hηs u v

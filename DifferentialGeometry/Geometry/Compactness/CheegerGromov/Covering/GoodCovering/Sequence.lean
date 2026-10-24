@@ -12,7 +12,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -213,7 +213,7 @@ theorem NetLimitData.tilde_disjoint (hd : InjectivityRadiusDecay (I := I) X) {D 
     have h := hkβ.1
     rw [hry] at h
     exact h
-  exact hdisj.mono (Metric.ball_subset_ball h1) (Metric.ball_subset_ball h2)
+  exact hdisj.mono (_root_.Metric.ball_subset_ball h1) (_root_.Metric.ball_subset_ball h2)
 
 theorem NetLimitData.scaled_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))

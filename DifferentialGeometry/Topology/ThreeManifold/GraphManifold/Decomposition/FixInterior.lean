@@ -11,11 +11,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem mem_interior_of_not_mem_boundary_FIX2 {x : W.Carrier}
+theorem mem_interior_of_not_mem_boundary {x : W.Carrier}
     (hx : x ∉ W.model.boundary W.Carrier) : x ∈ (W.interior : Set W.Carrier) := by
   change W.model.IsInteriorPoint x
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
@@ -40,31 +40,31 @@ theorem regionM1_subset_interior (Z : ZeroDomains W) (C : CuspCores W E) :
   by_contra hxi
   have hb : x ∈ W.model.boundary W.Carrier := by
     by_contra hb
-    exact hxi (mem_interior_of_not_mem_boundary_FIX2 hb)
+    exact hxi (mem_interior_of_not_mem_boundary hb)
   rw [C.ports] at hb
   obtain ⟨b, t, rfl⟩ := mem_iUnion.1 hb
   exact hx (torusMap_mem_interior_zeroCusp Z C b t)
 
 theorem regionM2_subset_regionM1 {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) : regionM2 S ⊆ regionM1 Z C :=
+    (S : SlimPieces W Z C) : regionM2 S ⊆ regionM1 Z C :=
   sdiff_subset
 
 theorem regionM3_subset_regionM2 {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ regionM2 S :=
+    (S : SlimPieces W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ regionM2 S :=
   sdiff_subset
 
 theorem regionM2_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) : regionM2 S ⊆ (W.interior : Set W.Carrier) :=
+    (S : SlimPieces W Z C) : regionM2 S ⊆ (W.interior : Set W.Carrier) :=
   (regionM2_subset_regionM1 S).trans (regionM1_subset_interior Z C)
 
 theorem regionM3_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ (W.interior : Set W.Carrier) :=
+    (S : SlimPieces W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ (W.interior : Set W.Carrier) :=
   (regionM3_subset_regionM2 S P).trans (regionM2_subset_interior S)
 
 theorem isClosed_regionM1 (Z : ZeroDomains W) (C : CuspCores W E) : IsClosed (regionM1 Z C) :=
   isOpen_interior.isClosed_compl
 
-theorem isClosed_regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C) :
+theorem isClosed_regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) :
     IsClosed (regionM2 S) := by
   have h : regionM2 S = (Subtype.val : regionM1 Z C → W.Carrier) ''
       (interior ((Subtype.val : regionM1 Z C → W.Carrier) ⁻¹' S.union))ᶜ := by
@@ -73,10 +73,10 @@ theorem isClosed_regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiece
   rw [h]
   exact (isClosed_regionM1 Z C).isClosedMap_subtype_val _ isOpen_interior.isClosed_compl
 
-theorem JunctionsV2.boundaryM2_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
-    {S : SlimPiecesV2 W Z C} {P : EdgeBundle W} {R : CircleBundle W}
-    (J : JunctionsV2 W E Z C S P R) : S.boundaryM2 ⊆ (W.interior : Set W.Carrier) := by
+theorem Junctions.boundaryM2_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
+    {S : SlimPieces W Z C} {P : EdgeBundle W} {R : CircleBundle W}
+    (J : Junctions W E Z C S P R) : S.boundaryM2 ⊆ (W.interior : Set W.Carrier) := by
   rw [← J.frontier_M2]
   exact (isClosed_regionM2 S).frontier_subset.trans (regionM2_subset_interior S)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

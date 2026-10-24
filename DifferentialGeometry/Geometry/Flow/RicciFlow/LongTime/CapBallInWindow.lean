@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem norm_le_add_of_quad_edist_window_S73 (W : TopologicalSpace.Opens ThreeSpace)
+theorem norm_le_add_of_quad_edist_window (W : TopologicalSpace.Opens ThreeSpace)
     (g : SmoothRiemannianMetric ThreeModel W)
     (hu : ∀ (x : W) (v : TangentSpace ThreeModel x),
       StandardCap.metric.inner x.val v v ≤ 4 * g.inner x v v)
@@ -51,7 +51,7 @@ theorem norm_le_add_of_quad_edist_window_S73 (W : TopologicalSpace.Opens ThreeSp
   have := (le_abs_self (‖y.val‖ - ‖z.val‖)).trans h
   linarith only [this]
 
-theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] (h : SmoothRiemannianMetric ThreeModel N) {D : ℝ}
     (φ : standardCapWindow D → N) (hφ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ φ)
     (hinj : Function.Injective φ)
@@ -108,7 +108,7 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
       x ∈ {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} := by
     intro x hx
     have hx' : riemannianEDistOf (I := ThreeModel) g' z0' x ≤ ENNReal.ofReal a := hx
-    have := norm_le_add_of_quad_edist_window_S73 W g' hcmp' (z := z0') (y := x) (a := a) ha.le hx'
+    have := norm_le_add_of_quad_edist_window W g' hcmp' (z := z0') (y := x) (a := a) ha.le hx'
     exact this
   have hKc : IsCompact {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} := by
     rw [Subtype.isCompact_iff]
@@ -151,7 +151,7 @@ theorem ball_subset_image_window_S73 {N : Type u} [TopologicalSpace N] [ChartedS
     (fun x _ v => by
       rw [one_pow, one_mul]
       exact (localPullMetric_inner h φ' hφ' x v v).le) y hmem
-  have hnorm := norm_le_add_of_quad_edist_window_S73 W g' hcmp' (by rw [one_mul]; exact hd) hxb
+  have hnorm := norm_le_add_of_quad_edist_window W g' hcmp' (by rw [one_mul]; exact hd) hxb
   refine ⟨inc (Φ.symm y), ?_, ?_⟩
   · change ‖(Φ.symm y).val‖ < ‖z0.val‖ + 2 * a
     linarith only [hnorm, hda]

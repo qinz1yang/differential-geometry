@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lower
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Basic
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -1458,7 +1459,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
   have hderiv : mvfderiv (I := I)
       (fun y : M => radialTransportTensorExtension g p basis η₀ W y
         (fun a : Fin 4 => V a y)) p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) (by simpa [V] using hscalar)]
     simp [mvfderiv]
   have hconn : ∀ a : Fin 4,
@@ -1591,7 +1592,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     have hfy : f =ᶠ[𝓝 y] fun _ => η₀ (fun j => basis (J j)) := by
       filter_upwards [hUopen.mem_nhds hy] with z hz
       exact hUsub hz
-    rw [DifferentialGeometry.Tensor.Coordinates.mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X y) hfy]
     simp [mvfderiv]
   let V5 : Fin 5 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := Fin.cons X V
@@ -1623,7 +1624,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     intro j _
     exact (hqsm j).contMDiffAt.mdifferentiableAt (by simp)
   have hGderiv : mvfderiv (I := I) G p (X p) = 0 := by
-    rw [DifferentialGeometry.Tensor.Coordinates.mvfderiv_congr_eventually
+    rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
       (I := I) (v := X p) hG]
     rw [DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at
       (I := I) (x := p) (X p) hsumqmd]

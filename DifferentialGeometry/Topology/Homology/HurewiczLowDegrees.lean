@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Homology.HurewiczThree
 import DifferentialGeometry.Topology.Homology.HurewiczTwo
+import DifferentialGeometry.Topology.Homology.Hurewicz
 
 noncomputable section
 
@@ -15,7 +16,8 @@ theorem hurewicz_two_isomorphism (x : X)
     Function.Bijective (sphereHurewicz 1 x c) ∧
       ∀ a b : HomotopyGroup (Fin 2) X x,
         sphereHurewicz 1 x c (a * b) = sphereHurewicz 1 x c a + sphereHurewicz 1 x c b :=
-  ⟨bijective_sphereHurewicz_two x c hc, sphereHurewicz_two_mul x c⟩
+  IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 1 x hc
+    (isSphereHurewiczIsomorphism_one x)
 
 theorem hurewicz_three_isomorphism (x : X)
     (hπ₂ : Subsingleton (HomotopyGroup (Fin 2) X x))
@@ -25,7 +27,8 @@ theorem hurewicz_three_isomorphism (x : X)
       ∀ a b : HomotopyGroup (Fin 3) X x,
         sphereHurewicz 2 x c (a * b) = sphereHurewicz 2 x c a + sphereHurewicz 2 x c b := by
   let _ := hπ₂
-  exact ⟨bijective_sphereHurewicz_three x c hc, sphereHurewicz_three_mul x c⟩
+  exact IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 2 x hc
+    (isSphereHurewiczIsomorphism_two x)
 
 theorem bijective_sphereHurewicz_iff_bijective_freeSphereHomologyImage (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)) :

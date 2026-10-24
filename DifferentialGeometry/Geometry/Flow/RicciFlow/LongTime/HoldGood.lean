@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem oldGood_of_single {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -25,11 +26,11 @@ theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hpos : ∀ i t, sold i ≤ t → 0 < αo i t)
     (hlim : ∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αo i t < ε)
     (hsm : ∀ i t (ht : sold i ≤ t),
-      ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i t ht) (sourceSlice_CX5 (Ωo i) t))
+      ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i t ht) (sourceSlice (Ωo i) t))
     (hemb : ∀ i t (ht : sold i ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 (Ωo i) t => mold i t ht x))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice (Ωo i) t => mold i t ht x))
     (hball : ∀ i t, sold i ≤ t → riemannianBallOf (Hold i).metric (Hold i).basepoint
-      (2 * (αo i t)⁻¹) ⊆ sourceSlice_CX5 (Ωo i) t)
+      (2 * (αo i t)⁻¹) ⊆ sourceSlice (Ωo i) t)
     (hck : ∀ i t (ht : sold i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αo i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (αo i t)⁻¹),
         ckErr_O21 (Hold i) (postMetric F.observation t) t⁻¹ (mold i t ht) k p < αo i t) :
@@ -41,7 +42,7 @@ theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => mold i t hi x) ∧
         ∀ k : ℕ, k ≤ ⌈(α i t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (α i t)⁻¹),
-          ckErr_S45 (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)
+          metricPullbackError (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)
     := by
   classical
   refine ⟨fun i t => if sold i ≤ t then αo i t else 1, ?_, ?_, ?_⟩
@@ -63,7 +64,7 @@ theorem oldGood_of_single_O66 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hT t h2
   · intro i t hi
     simp only [hi, ↓reduceIte]
-    exact ⟨sourceSlice_CX5 (Ωo i) t, hball i t hi, hsm i t hi, hemb i t hi,
+    exact ⟨sourceSlice (Ωo i) t, hball i t hi, hsm i t hi, hemb i t hi,
       fun k hk p hp => hck i t hi k (hk.trans (le_max_right _ _)) p hp⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

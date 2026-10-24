@@ -31,8 +31,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02ChainE.zsp02_supported_isotopy_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.supported_isotopy
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
     ∃ (K' : Set X) (Φ : ℝ → X ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ X),
@@ -47,16 +47,16 @@ theorem Gaf02ChainE.zsp02_supported_isotopy_ZSP35
           dist x (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center →
         Φ t x = x) ∧
       Φ 1 '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+        zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
       Φ 1 '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
-  obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.zsp02_inputs_ZSP35
+        frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := by
+  obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.inputs
   obtain ⟨K', Φ, hK', hK'η, hΦs, hΦ0, hΦid, h1, h2⟩ :=
-    zsp02_supported_isotopy_kernel_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀ (hZE k)
+    supported_isotopy_kernel P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀ (hZE k)
       hHd hder hεr he
-  obtain ⟨-, hcl, -, -, -⟩ := zsp_radial_facts_ZSP35 P.zero k
+  obtain ⟨-, hcl, -, -, -⟩ := zsp_radial_facts P.zero k
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  have hfr := (Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1
+  have hfr := (Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1
   refine ⟨K', Φ, hK', hK'η, hΦs, hΦ0, hΦid, fun t x hx => hΦid t x fun hxK => ?_, h1,
     hfr ▸ h2⟩
   obtain ⟨hlo, hhi⟩ := hK'η x hxK
@@ -77,10 +77,10 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem zsp02_supported_isotopy_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem supported_isotopy
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     ∃ Φ : ℝ → X ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ X,
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E3)) 𝓘(ℝ, E3) ∞ (fun q : ℝ × X => Φ q.1 q.2) ∧
@@ -91,10 +91,10 @@ theorem zsp02_supported_isotopy_C14Z_ZSP35
           dist x (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center →
         Φ t x = x) ∧
       Φ 1 '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+        zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
       Φ 1 '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
-  obtain ⟨-, Φ, -, -, hΦs, hΦ0, -, hmet, h1, h2⟩ := Ĉ.zsp02_supported_isotopy_ZSP35 hεr k
+        frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := by
+  obtain ⟨-, Φ, -, -, hΦs, hΦ0, -, hmet, h1, h2⟩ := Ĉ.supported_isotopy hεr k
   obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   refine ⟨Φ, hΦs, hΦ0, fun t x hx => hmet t x ?_, h1, h2⟩

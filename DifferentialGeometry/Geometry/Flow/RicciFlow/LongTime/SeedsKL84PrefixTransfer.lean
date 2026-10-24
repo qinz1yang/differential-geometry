@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86CnSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86RmBoundSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,66 +20,66 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem canonical_prefix_core_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
-    ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage
-        (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) v))).Carrier,
+    ∀ x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage
+        (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))).Carrier,
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
-        metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage
-          (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) v))
-          (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) v)) x →
-      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory_CX2 s).stageMetric
-        ((sliceTowerHistory_CX2 s).activeStage
-          (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) v))
-        (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) v))
+        metricScalarAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage
+          (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
+          (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v)) x →
+      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage
+          (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
+        (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
         Hp.epsilon Hp.C1 Hp.C2 x) := by
-  set N := sliceTowerHistory_CX2 s
-  set cut := sliceTowerTime_CX2 s
+  set N := sliceTowerHistory s
+  set cut := sliceTowerTime s
   have hst : s.history.stage (s.history.activeStage v) =
-      N.stage (N.activeStage (restrictTime_CX2 N cut v)) := N.restrict_stageAt cut v
+      N.stage (N.activeStage (restrictTime N cut v)) := N.restrict_stageAt cut v
   have hm : HEq (s.history.stageMetric (s.history.activeStage v) v)
-      (N.stageMetric (N.activeStage (restrictTime_CX2 N cut v)) (restrictTime_CX2 N cut v)) :=
+      (N.stageMetric (N.activeStage (restrictTime N cut v)) (restrictTime N cut v)) :=
     N.restrict_sliceMetric cut v
   exact stageMetric_transport_O3 hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
       Nonempty (SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
-    (slice_canonical_S63 Hp s v)
+    (slice_canonical Hp s v)
 
-theorem canonical_prefix_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
-    (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hvs : (v : ℝ) ≤ s.time) :
-    ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier,
+    (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hvs : (v : ℝ) ≤ s.time) :
+    ∀ x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage v)).Carrier,
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
-        metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
-          ((sliceTowerHistory_CX2 s).activeStage v) v) x →
-      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory_CX2 s).stageMetric
-        ((sliceTowerHistory_CX2 s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x) := by
+        metricScalarAt ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage v) v) x →
+      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x) := by
   obtain ⟨v1, h0, h1⟩ := v
-  exact canonical_prefix_core_S74 Hp s ⟨v1, h0, hvs⟩
+  exact canonical_prefix_core Hp s ⟨v1, h0, hvs⟩
 
-theorem rm_bound_prefix_S74 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem rm_bound_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (s : RegularSlice F.observation)
-      (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (v : ℝ) ≤ s.time →
-      ∀ (x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier)
+      (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (v : ℝ) ≤ s.time →
+      ∀ (x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage v)).Carrier)
         (Mb : ℝ), 1 ≤ Mb →
-      metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
-        ((sliceTowerHistory_CX2 s).activeStage v) v) x ≤ Mb →
-      Real.sqrt (normSq0S ((sliceTowerHistory_CX2 s).stageMetric
-        ((sliceTowerHistory_CX2 s).activeStage v) v) x 4
-        (metricRm04At ((sliceTowerHistory_CX2 s).stageMetric
-          ((sliceTowerHistory_CX2 s).activeStage v) v) x)) ≤ C * Mb := by
-  obtain ⟨C, hC, hb⟩ := slice_rm_bound_of_scalar_O22 Hp
+      metricScalarAt ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) x ≤ Mb →
+      Real.sqrt (normSq0S ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) x 4
+        (metricRm04At ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage v) v) x)) ≤ C * Mb := by
+  obtain ⟨C, hC, hb⟩ := slice_rm_bound_of_scalar Hp
   refine ⟨C, hC, fun s v hvs => ?_⟩
   obtain ⟨v1, h0, h1⟩ := v
-  set N := sliceTowerHistory_CX2 s
-  set cut := sliceTowerTime_CX2 s
+  set N := sliceTowerHistory s
+  set cut := sliceTowerTime s
   let v' : Icc (0 : ℝ) s.history.horizon := ⟨v1, h0, hvs⟩
   have hst : s.history.stage (s.history.activeStage v') =
-      N.stage (N.activeStage (restrictTime_CX2 N cut v')) := N.restrict_stageAt cut v'
+      N.stage (N.activeStage (restrictTime N cut v')) := N.restrict_stageAt cut v'
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
-      (N.stageMetric (N.activeStage (restrictTime_CX2 N cut v')) (restrictTime_CX2 N cut v')) :=
+      (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
   exact stageMetric_transport_O3 hst hm
     (fun Q m => ∀ (x : Q.Carrier) (Mb : ℝ), 1 ≤ Mb → metricScalarAt m x ≤ Mb →

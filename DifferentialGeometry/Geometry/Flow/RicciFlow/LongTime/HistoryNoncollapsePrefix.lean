@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -300,7 +301,6 @@ theorem noncollapsedBefore_iff_of_samePresentation_C11RO
     {κ ρ t₀ : ℝ} : H.NoncollapsedBefore κ ρ t₀ ↔ K.NoncollapsedBefore κ ρ t₀ :=
   ⟨noncollapsedBefore_of_samePresentation_C11RO R,
     noncollapsedBefore_of_samePresentation_C11RO R.symm⟩
-
 
 end RetainedCoreHistory
 

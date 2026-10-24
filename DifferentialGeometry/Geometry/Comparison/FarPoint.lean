@@ -368,7 +368,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
       (mfderiv 𝓘(ℝ, ℝ) I
         (fun u : ℝ ↦ V.variation 0 u) t (1 : ℝ))
       hPunit hTunit hPT
-    rw [rm04_eq_inner_riem (I := I) (M := M) g (V.variation 0 t)
+    rw [eq_inner_riem (I := I) (M := M) g (V.variation 0 t)
       (V.parallelField t)
       (mfderiv 𝓘(ℝ, ℝ) I
         (fun u : ℝ ↦ V.variation 0 u) t (1 : ℝ))

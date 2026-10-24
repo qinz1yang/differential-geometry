@@ -18,10 +18,10 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_ckAtlas_cover_O54 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem exists_ckAtlas_cover {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Hm : Type*} [TopologicalSpace Hm] {I : ModelWithCorners ℝ E Hm} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M] {K : Set M} (hK : IsCompact K) :
-    ∃ A : CkAtlas_S15 I M, K ⊆ A.cover := by
+    ∃ A : CkAtlas I M, K ⊆ A.cover := by
   have hr : ∀ x : M, ∃ r : ℝ, 0 < r ∧
       Metric.closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target := by
     intro x
@@ -38,9 +38,9 @@ theorem exists_ckAtlas_cover_O54 {E : Type*} [NormedAddCommGroup E] [NormedSpace
     fun i => hrsub _⟩, fun y hy => ?_⟩
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 (ht hy)
   refine mem_iUnion.2 ⟨t.equivFin ⟨x, hx⟩, ?_⟩
-  simpa [CkAtlas_S15.U, U] using hyx
+  simpa [CkAtlas.U, U] using hyx
 
-theorem step_good_O54 (H : FiniteVolumeHyperbolicModel.{u})
+theorem step_good (H : FiniteVolumeHyperbolicModel.{u})
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N] (gN : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c)
     (e : H.Carrier ≃ H.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
@@ -53,19 +53,19 @@ theorem step_good_O54 (H : FiniteVolumeHyperbolicModel.{u})
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U')
     (hemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (herr : ∀ k : ℕ, k ≤ ⌈β⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric y₀ (4 * β⁻¹),
-      ckErr_S45 H gN c φ k p < β) :
+      metricPullbackError H gN c φ k p < β) :
     ∃ U : Opens H.Carrier,
       riemannianBallOf H.metric H.basepoint (2 * β⁻¹) ⊆ U ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => φ (e x)) U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => φ (e x)) ∧
       ∀ k : ℕ, k ≤ ⌈β⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * β⁻¹),
-        ckErr_S45 H gN c (fun x => φ (e x)) k p < β := by
+        metricPullbackError H gN c (fun x => φ (e x)) k p < β := by
   have hβi : 0 ≤ 2 * β⁻¹ := by positivity
   have himg : e '' riemannianBallOf H.metric H.basepoint (2 * β⁻¹) ⊆
       riemannianBallOf H.metric y₀ (4 * β⁻¹) := by
     rintro _ ⟨x, hx, rfl⟩
     have hx' : riemannianEDistOf H.metric (e H.basepoint) (e x) < ENNReal.ofReal (2 * β⁻¹) := by
-      rw [riemannianEDistOf_isometry_O26 H H e he he' hiso]; exact hx
+      rw [riemannianEDistOf_isometry H H e he he' hiso]; exact hx
     change riemannianEDistOf H.metric y₀ (e x) < ENNReal.ofReal (4 * β⁻¹)
     calc riemannianEDistOf H.metric y₀ (e x)
         ≤ riemannianEDistOf H.metric y₀ (e H.basepoint) +
@@ -74,7 +74,7 @@ theorem step_good_O54 (H : FiniteVolumeHyperbolicModel.{u})
           rw [riemannianEDistOf_comm]; exact ENNReal.add_lt_add hy hx'
       _ = ENNReal.ofReal (ρ + 2 * β⁻¹) := (ENNReal.ofReal_add hρ0 hβi).symm
       _ ≤ ENNReal.ofReal (4 * β⁻¹) := ENNReal.ofReal_le_ofReal (by linarith)
-  exact good_comp_isometry_O40 H gN c hc e he he' hiso φ β U' (himg.trans hU') hφ hemb
+  exact good_comp_isometry H gN c hc e he he' hiso φ β U' (himg.trans hU') hφ hemb
     (fun k hk y hy => herr k hk y (himg hy))
 
 section CX3
@@ -83,7 +83,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem step_core_O54
+theorem step_core
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -93,14 +93,14 @@ theorem step_core_O54
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr_O19 H H'.metric 1 f k p < ξ / 3) →
+            ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η)
     (hHPS01 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-      (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
+      (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
       ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
       ∃ R θ δ : ℝ, 0 < R ∧ 0 < θ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
         O ⊆ riemannianBallOf H.metric o R ∧
@@ -111,16 +111,16 @@ theorem step_core_O54
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            ckErr_O19 H H'.metric 1 f j p < δ) →
+            ckErr H H'.metric 1 f j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε (fun p => e.symm (f p)) ∧
+          CkCloseInAtlas A D2 k ε (fun p => e.symm (f p)) ∧
           e '' O ⊆ f '' (U : Set H.Carrier) ∧
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn f U (e p)) O ∧
           (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn f U (e p)) <
             ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε (fun p => Function.invFunOn f U (e p)))
+          CkCloseInAtlas A D2 k ε (fun p => Function.invFunOn f U (e p)))
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
     {ε R : ℝ} (hε : 0 < ε) (hR : 0 < R) (k : ℕ) :
     ∃ (R₂ δ ρ : ℝ) (m : ℕ), 0 < R₂ ∧ 0 < δ ∧ 0 < ρ ∧
@@ -133,9 +133,9 @@ theorem step_core_O54
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) →
         f H.basepoint = φ y₀ →
         (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R₂ + 2),
-          ckErr_O19 H gN 1 f j p < δ) →
+          ckErr H gN 1 f j p < δ) →
         (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric y₀ (8 * R₂ + 8),
-          ckErr_O19 H gN 1 φ j p < δ) →
+          ckErr H gN 1 φ j p < δ) →
         ∃ (E : ℝ × H.Carrier → H.Carrier) (e : H.Carrier ≃ H.Carrier),
           ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧ ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
           (∀ p, localPullInner H.metric e p = H.metric.inner p) ∧
@@ -150,20 +150,20 @@ theorem step_core_O54
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p : H.Carrier,
-            ckErr_S45 H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f (E (1, p)) = φ (e p)) := by
   classical
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
-    fun r => isCompact_closedBall_S98 H r
+    fun r => isCompact_closedBall H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=
-    isOpen_riemannianBallOf_S61 H
+    isOpen_riemannianBallOf H
   have hsub : ∀ r r' : ℝ, 0 ≤ r → r < r' → riemannianClosedBallOf H.metric H.basepoint r ⊆
       riemannianBallOf H.metric H.basepoint r' := fun r r' hr h y hy =>
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr).2 h)
   have hbc : ∀ r : ℝ, riemannianBallOf H.metric H.basepoint r ⊆
       riemannianClosedBallOf H.metric H.basepoint r := fun r y hy =>
     show riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal r from le_of_lt hy
-  obtain ⟨A, hA⟩ := exists_ckAtlas_cover_O54 (I := 𝓡 3) (hcb (4 * R))
+  obtain ⟨A, hA⟩ := exists_ckAtlas_cover (I := 𝓡 3) (hcb (4 * R))
   have hDD1 : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianClosedBallOf H.metric H.basepoint (3 * R) :=
     riemannianClosedBallOf_mono _ _ (by linarith)
@@ -178,16 +178,16 @@ theorem step_core_O54
   have hD2V : riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R) ⊆
       riemannianBallOf H.metric H.basepoint (4 * R) := hsub _ _ (by positivity) (by linarith)
   let Bop : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (4 * R), hbo _⟩
-  obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy_O50 H (hchart_S112 H) A
+  obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy H (hchart H) A
     (riemannianClosedBallOf H.metric H.basepoint (4 * R)) Bop (hcb _) (hbc _) hA k hε
-  obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := hCX3ext_v4_S120 H A (hcb (5 / 2 * R)) (hcb (3 * R))
+  obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic H A (hcb (5 / 2 * R)) (hcb (3 * R))
     (hcb (7 / 2 * R)) hDD1 hD12 (hD2D'.trans hA) (hbo (4 * R)) hD2V (k + 1) (by omega)
   have hεx : 0 < min ε₀ (min ε (R / 2)) := lt_min hε₀ (lt_min hε (by linarith))
   have hεx₀ : min ε₀ (min ε (R / 2)) ≤ ε₀ := min_le_left _ _
   have hεxε : min ε₀ (min ε (R / 2)) ≤ ε := (min_le_right _ _).trans (min_le_left _ _)
   have hεxR : min ε₀ (min ε (R / 2)) ≤ R / 2 := (min_le_right _ _).trans (min_le_right _ _)
   obtain ⟨ε'x, hε'x, hX⟩ := hmain _ hεx
-  obtain ⟨R₂, δ, hR₂, hδ, m, Oc, -, hD'Oc, hOcB, hcmp⟩ := comparison_O46 hHG06 hHPS01 H Tr A
+  obtain ⟨R₂, δ, hR₂, hδ, m, Oc, -, hD'Oc, hOcB, hcmp⟩ := comparison hHG06 hHPS01 H Tr A
     (riemannianClosedBallOf H.metric H.basepoint (4 * R)) (hcb _) hA (k + 1) ρx ε'x hρx hε'x
   refine ⟨R₂, δ, ρx, m, hR₂, hδ, hρx, ?_⟩
   intro N _ _ _ _ gN U U' f φ y₀ hU hU' hf hfemb hφ hφemb hfφ hfck hφck
@@ -202,8 +202,8 @@ theorem step_core_O54
       riemannianBallOf H.metric H.basepoint R₂ :=
     (riemannianClosedBallOf_mono _ _ (by linarith : 5 / 2 * R ≤ 4 * R)).trans (hD'Oc.trans hOcB)
   have hWid : withS99% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
-      (y : H.Carrier), X y = 0 → scaledExp_S15 H.metric hE' X t y = y :=
-    withS99% H as hE', fun X t y hy => scaledExp_zero_field_S102 H.metric hE' X t hy
+      (y : H.Carrier), X y = 0 → scaledExp H.metric hE' X t y = y :=
+    withS99% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
   obtain ⟨hEsm, hslice, h00, hsuppB, hck, hend⟩ := hGA Ψ _ C
     (riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R))
     (riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R)) f φ U' e hΨ hid hgrp hCc.isClosed
@@ -233,7 +233,7 @@ theorem step_core_O54
     rw [riemannianEDistOf_self]; exact zero_le)
   have hd := hΦd H.basepoint hbpOc
   rw [hfφ, hinj.leftInvOn_invFunOn hy0U'] at hd
-  have hiso' := riemannianEDistOf_isometry_O26 H H e he he' hiso H.basepoint (e.symm y₀)
+  have hiso' := riemannianEDistOf_isometry H H e he he' hiso H.basepoint (e.symm y₀)
   rw [e.apply_symm_apply] at hiso'
   refine ⟨fun q => Ψ q.1 0 q.2, e, he, he', hiso, hiso' ▸ hd, hEsm, hslice, h00,
     fun μ p hp => hsuppB μ p hp,

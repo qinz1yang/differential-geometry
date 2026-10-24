@@ -95,7 +95,7 @@ theorem terminal_component_coverage [IsEmpty Q.Carrier]
 theorem terminal_discarded_nonempty [IsEmpty Q.Carrier] :
     Nonempty E.discarded.Carrier := by
   classical
-  obtain ⟨R⟩ := actual_cutCapSumData E
+  obtain ⟨R⟩ := cutCapSumData E
   let x := Classical.choice E.source_nonempty
   let w := (R.reconstruct x).1
   obtain ⟨K, _⟩ := List.exists_mem_of_ne_nil (R.factors w) (R.nonempty_factors w)

@@ -20,14 +20,14 @@ universe u
 variable {H : ObservedHistory.{u}} {first first' : Fin (H.eventCount + 1)}
   {hle : first ≤ Fin.last H.eventCount}
 
-theorem regularOpenBackwardTrace_survivorDomain_C12X (hff : first ≤ first') :
-    Nonempty (RegularOpenBackwardTrace_C11E H first'
+theorem regularOpenBackwardTrace_survivorDomain (hff : first ≤ first') :
+    Nonempty (RegularOpenBackwardTrace H first'
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle)) :=
-  regularOpenBackwardTrace_iff_le_survivorDomain_C11P2.2
+  regularOpenBackwardTrace_iff_le_survivorDomain.2
     (H.backwardSurvivorDomain_mono_first hff)
 
-theorem atStage_eq_backwardSurvivorMap_C12X (hff : first ≤ first')
-    (E : RegularOpenBackwardTrace_C11E H first'
+theorem atStage_eq_backwardSurvivorMap (hff : first ≤ first')
+    (E : RegularOpenBackwardTrace H first'
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
     (j : Fin (H.eventCount + 1)) (hj : first' ≤ j) (hl : j ≤ Fin.last H.eventCount) :
     E.atStage j hj hl =
@@ -71,7 +71,7 @@ private theorem s16c_pullback_at
     intro z p q
     rw [localPullMetric_inner, localPullMetric_inner, hmap]
 
-theorem survivorFlow_window_C12X
+theorem survivorFlow_window
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
       G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
     (hs' : H.horizon < s')
@@ -82,7 +82,7 @@ theorem survivorFlow_window_C12X
       gflow τ = (G.flow.base.metric τ).restrictOpen
         (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
     (hff : first ≤ first')
-    (E : RegularOpenBackwardTrace_C11E H first'
+    (E : RegularOpenBackwardTrace H first'
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
     (v : Icc (0 : ℝ) H.horizon) (hv : first' ≤ H.activeStage v) :
     gflow v = localPullMetric (H.stageMetric (H.activeStage v) v)
@@ -102,21 +102,21 @@ theorem survivorFlow_window_C12X
   apply SmoothRiemannianMetric.ext_inner
   intro z p q
   rw [localPullMetric_inner, localPullMetric_inner,
-    atStage_eq_backwardSurvivorMap_C12X hff E (H.activeStage v) hv (Fin.le_last _)]
+    atStage_eq_backwardSurvivorMap hff E (H.activeStage v) hv (Fin.le_last _)]
 
 end flow
 
-theorem strongNeckV2Branch_of_full_C12X (H : ObservedHistory.{u}) {s' : ℝ}
+theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s'}
     {ε t : ℝ} {y : (H.stage (Fin.last H.eventCount)).Carrier}
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) t,
       G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
     (ht : H.horizon = t)
     (hpos : 0 < metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)
-    (hfull : H.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t) :
+    (hfull : H.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) :
     ∃ (U : Opens (H.stage (Fin.last H.eventCount)).Carrier) (hyU : y ∈ U)
       (a : Icc (0 : ℝ) H.horizon)
-      (E : RegularOpenBackwardTrace_C11E H (H.activeStage a) U)
+      (E : RegularOpenBackwardTrace H (H.activeStage a) U)
       (S : SolutionOn (I := ThreeModel) (M := U)
         (RealTimeInterval.closed
           (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
@@ -153,9 +153,9 @@ theorem strongNeckV2Branch_of_full_C12X (H : ObservedHistory.{u}) {s' : ℝ}
   let a : Icc (0 : ℝ) H.horizon :=
     ⟨_, (H.time_nonneg first).trans hfirst', sub_le_self _ (inv_nonneg.mpr hpos.le)⟩
   have hfa : first ≤ H.activeStage a := H.le_activeStage a first hfirst'
-  obtain ⟨E⟩ := regularOpenBackwardTrace_survivorDomain_C12X (hle := hle) hfa
+  obtain ⟨E⟩ := regularOpenBackwardTrace_survivorDomain (hle := hle) hfa
   refine ⟨H.backwardSurvivorDomain first (Fin.last H.eventCount) hle, z.2, a, E,
-    ⟨⟨gflow⟩⟩, rfl, ?_, fun v hav => survivorFlow_window_C12X hGh hs' hslab hcur hfa E v
+    ⟨⟨gflow⟩⟩, rfl, ?_, fun v hav => survivorFlow_window hGh hs' hslab hcur hfa E v
       (H.activeStage_mono hav), hcurh, ⟨nk.ofMetricEq (fun _ => rfl) ?_⟩⟩
   · exact isSolutionOn_timeRestrict hsol
       (fun r hr => ⟨hfirst'.trans hr.1, hr.2.trans_lt hs'⟩)

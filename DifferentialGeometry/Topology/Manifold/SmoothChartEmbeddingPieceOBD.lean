@@ -16,7 +16,7 @@ variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensi
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-theorem exists_ball_injective_fderiv_OBD {g : E → E} (hg : ContDiff ℝ ∞ g)
+theorem exists_ball_injective_fderiv {g : E → E} (hg : ContDiff ℝ ∞ g)
     (h0 : fderiv ℝ g 0 = ContinuousLinearMap.id ℝ E) :
     ∃ δ > 0, ∀ x ∈ ball (0 : E) δ, Injective (fderiv ℝ g x) := by
   have hc : Continuous (fderiv ℝ g) := hg.continuous_fderiv (by simp)
@@ -33,7 +33,7 @@ theorem exists_ball_injective_fderiv_OBD {g : E → E} (hg : ContDiff ℝ ∞ g)
   rw [h1, norm_neg] at h2
   nlinarith
 
-theorem exists_chartPiece_of_embedding_OBD {B O : Set H} {σ : E → H}
+theorem exists_chartPiece_of_embedding {B O : Set H} {σ : E → H}
     (hσ : ContDiff ℝ ∞ σ) (hemb : IsEmbedding σ) (hinj : Injective (fderiv ℝ σ 0))
     (hO : IsOpen O) (hr : range σ = B ∩ O) :
     ∃ (κ : H → E) (φ : E → H) (O' : Set H), ContDiff ℝ ∞ κ ∧ IsOpen O' ∧ σ 0 ∈ O' ∧
@@ -57,7 +57,7 @@ theorem exists_chartPiece_of_embedding_OBD {B O : Set H} {σ : E → H}
   have h0 : fderiv ℝ g 0 = ContinuousLinearMap.id ℝ E := by
     rw [hgd.fderiv]
     rfl
-  obtain ⟨δ, hδ, hinjδ⟩ := exists_ball_injective_fderiv_OBD hgs h0
+  obtain ⟨δ, hδ, hinjδ⟩ := exists_ball_injective_fderiv hgs h0
   let P : OpenPartialHomeomorph E E := hgs.contDiffAt.toOpenPartialHomeomorph g hgd (by simp)
   have hPc : (P : E → E) = g := rfl
   have h0src : (0 : E) ∈ P.source := hgs.contDiffAt.mem_toOpenPartialHomeomorph_source hgd (by simp)

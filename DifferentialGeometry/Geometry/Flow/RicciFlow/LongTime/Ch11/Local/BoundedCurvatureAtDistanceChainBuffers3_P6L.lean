@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ private theorem four_mul_le_of_depth_P6L {M τ K₃ θ₂ θ : ℝ} (hτ : M * �
   rw [this]
   linarith
 
-theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6L
+theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_region
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -182,7 +183,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6L
     rw [hMbdef, show 2 * ((K + 1) * L * Q) = 2 * ((K + 1) * L) * Q by ring,
       Real.sqrt_mul (by positivity)]
     field_simp
-  refine RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6L H A x htrace
+  refine Topology.RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on_region H A x htrace
     U hgradient p hp0 hMb (hqQ.trans ?_) hpR hchainU (fun k hk => ?_) hRnpos hlast hM6 hMC hMK
     hM1 hθ₂0.le ?_ (ctime_mul_le_half_P6L Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
     (four_mul_le_of_depth_P6L hτ hθ₂a hK₃1) ?_

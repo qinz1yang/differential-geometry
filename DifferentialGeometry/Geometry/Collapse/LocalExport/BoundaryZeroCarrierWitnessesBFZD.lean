@@ -24,14 +24,14 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
+theorem uniform_joint_zero_witnesses_boundary_withCarrier :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
@@ -149,10 +149,10 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
                   ∃ nB : ℕ∞ω, 2 ≤ nB ∧
                     ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
                       ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂) := by
-  refine (lpa02_normalized_sequence_hypotheses_boundary_BDRY2_IDX.{0}).elim fun δ1 eδ1 => ?_
+  refine (normalized_sequence_hypotheses_boundary_succ.{0}).elim fun δ1 eδ1 => ?_
   have hδ1 := eδ1.1
   have hseqH := eδ1.2
-  refine completion_original_buffer_BDRY3.elim fun δ2 eδ2 => ?_
+  refine completion_original_buffer.elim fun δ2 eδ2 => ?_
   have hδ2 := eδ2.1
   have hbuf := eδ2.2
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
@@ -163,7 +163,7 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   let instM_BDRY3 : ∀ n, MetricSpace ((W n).pieceInterior ⊤) := fun n => inducedMetricSpace (ĝ n)
   have instC_BDRY3 : ∀ n, CompleteSpace ((W n).pieceInterior ⊤) := fun n =>
-    completeSpace_completion_BDRY2 (W n) (ĝ n) (hcomp n)
+    completeSpace_completion (W n) (ĝ n) (hcomp n)
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
     have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by linarith only [inv_pos.mpr hΛ]
@@ -262,14 +262,14 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
       have hL := hsq.2.2.2.2.2.1
       have hsec' := hsq.2.2.2.2.2.2
       have h49 :=
-        @lfr49_finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
+        @finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
           (fun R => (2 : ℝ) ^ (K + 2) *
             boundaryDerivativeConstant A K (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
           (fun j => (W (a j)).pieceInterior ⊤)
           (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
           (fun j => inferInstance) (fun j => inferInstance) (fun j => inferInstance)
           (fun j => ((instM_BDRY3 (a j)).rescale_completeSpace_iff _ _).mpr (instC_BDRY3 (a j)))
-          (fun j => connectedSpace_pieceInterior_top_BDRY1 (W (a j)))
+          (fun j => connectedSpace_pieceInterior_top (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       refine h49.elim fun k e1 => ?_
@@ -485,7 +485,7 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
   have hbuf' := hbuf (W n) (g n) K _ (by omega) (boundaryCounterexampleRatio_pos hδ₀
       (Nat.le_add_left 1 n)).le
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-    (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n)
+    (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_succ_mul_le δ₀ n)
     ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs (by linarith [hsI.2])
   refine (exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
     (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1).elim fun F f18 => ?_
@@ -496,7 +496,7 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
     ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, u, hbuf', ⟨φ⟩,
     ⟨F, fun t ht => hcore F e he1 hadm t ht, f18⟩, f17.2.2⟩
 
-theorem lpa02_total_witnesses_boundary_withCarrier_BFZD :
+theorem total_witnesses_boundary_withCarrier :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
@@ -609,7 +609,7 @@ theorem lpa02_total_witnesses_boundary_withCarrier_BFZD :
                       ∃ nB : ℕ∞ω, 2 ≤ nB ∧
                         ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
                           ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂)) := by
-  obtain ⟨δ1, hδ1, hP3b⟩ := lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD
+  obtain ⟨δ1, hδ1, hP3b⟩ := uniform_joint_zero_witnesses_boundary_withCarrier
   refine ⟨δ1, hδ1, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc εr δ' e T hεr hεr1 hδ' he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ
     hcomp heq

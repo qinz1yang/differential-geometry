@@ -91,7 +91,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorCompone
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
-import DifferentialGeometry.Bundle.HomNorm
+import DifferentialGeometry.Topology.VectorBundle.HomNorm
 import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
@@ -134,35 +134,11 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.Integr
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
 import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackFlat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.EvolutionEquation
 import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.CoordinateSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Homogeneity
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
@@ -177,10 +153,10 @@ import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.FiberBundle.Separation
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
@@ -189,8 +165,7 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

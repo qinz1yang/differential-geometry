@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowTubeC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem tube_comp_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_comp {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {α β : Type*} {J : α → (H.stage first).Carrier} (f : β → α)
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
     (htube : ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
@@ -35,7 +36,7 @@ theorem tube_comp_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCoun
         A.point first le_rfl hf ∈ range (J ∘ f) → x ∈ W j :=
   fun j hf hl x A hx => htube j hf hl x A (range_comp_subset_range f J hx)
 
-theorem tube_window_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_window {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Dbig R' R : ℝ} {Jbig : standardCapWindow Dbig → (H.stage first).Carrier}
     (hRR : R' ≤ R) (hsub : standardCapWindow R' ≤ standardCapWindow Dbig)
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
@@ -53,7 +54,7 @@ theorem tube_window_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCo
   change ‖y.val‖ < R + 1
   linarith only [hy', hRR]
 
-theorem tube_window_mono_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_window_mono {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Dbig R' R : ℝ} {Jbig : standardCapWindow Dbig → (H.stage first).Carrier}
     (hRR : R' ≤ R) {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
     (htube : ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
@@ -67,7 +68,7 @@ theorem tube_window_mono_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.ev
   have hy' : ‖y.val‖ < R' + 1 := hy
   exact htube j hf hl x A ⟨y, (show ‖y.val‖ < R + 1 by linarith only [hy', hRR]), hyA⟩
 
-theorem exists_uniform_incoming_window_curvature_bound_tube_C11SP
+theorem exists_uniform_incoming_window_curvature_bound_tube
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
       ∀ D : ℝ, 65 ≤ D → ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -140,7 +141,7 @@ theorem exists_uniform_incoming_window_curvature_bound_tube_C11SP
             normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤
               (2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2 := by
   obtain ⟨η₁, ε₀, hη₁, hε₀, hεhalf, hsurvive⟩ :=
-    exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_tube_C11SP C₀ C hC₀
+    exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_tube C₀ C hC₀
   let η := min η₁ (2 * C * C₀ + 1)⁻¹
   refine ⟨η, ε₀, lt_min hη₁ (by positivity), hε₀, hεhalf, ?_⟩
   intro D hD
@@ -168,14 +169,14 @@ theorem exists_uniform_incoming_window_curvature_bound_tube_C11SP
         hbirth
       hq₀ hq hq₀Q w.windowMetric hzero haq
       (fun y j hf hl => hderiv j hf hl _
-        (tube_survivor_C11SP htube le_rfl (Ξ y).val ⟨y, (hbirth y).symm⟩ _ _ _))
-      (fun y => hfinal _ (tube_survivor_last_C11SP htube le_rfl (Ξ y).val ⟨y, (hbirth y).symm⟩))
+        (tube_survivor htube le_rfl (Ξ y).val ⟨y, (hbirth y).symm⟩ _ _ _))
+      (fun y => hfinal _ (tube_survivor_last htube le_rfl (Ξ y).val ⟨y, (hbirth y).symm⟩))
       hscalar records hfixed hlower htime2
   refine ⟨Ξ, hΞs, hbirth, ?_, hΞ, gflow, S, hslabs, hlast, hS, hSzero, hmetric, hgram, hRm⟩
   exact H.backwardSurvivorIncomingMap_eq_of_initial_point_eq first last hle G J Ξ hbirth
     x Atrace z hanchor.symm
 
-theorem exists_incoming_window_control_step_of_earlier_prefix_tube_C11SP
+theorem exists_incoming_window_control_step_of_earlier_prefix_tube
     (Θ P Creset Cstate : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1)
     (hCstate : 0 < Cstate) (hCreset : Creset ≤ Cstate) :
     ∃ ηtip δstep : ℝ, 0 < ηtip ∧ 0 < δstep ∧ ∀ R : ℝ, 32 < R →
@@ -272,7 +273,7 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube_C11SP
       incomingWindowControl H first last hle s G L D q hq
         (w.restrictWindow hD hDR).windowMetric (J ∘ inc) z x P Cstate ε η N := by
   obtain ⟨ηtip,δstep,hηtip,hδstep,hstep⟩ :=
-    exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tube_C11SP
+    exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tube
       Θ (P^2) Cstate C hΘ.le hΘ1 hCstate
   refine ⟨ηtip,δstep,hηtip,hδstep,?_⟩
   intro R hR
@@ -333,9 +334,9 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube_C11SP
 local macro "finalScalarEmbed%" : term =>
   `($(Lean.mkIdent (Lean.Name.mkSimple
     ("exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_" ++
-      "of_final_scalar_bound_at_time"))))
+      "of_scalar_bound_at_time"))))
 
-theorem incoming_raw_control_of_same_final_prefix_tube_C11SP
+theorem incoming_raw_control_of_same_prefix_tube
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {τ s R q r a₀ P Creset A ε η : ℝ} {N : ℕ} {C : ℝ≥0}
     (hq : 0 < q) (hA : 0 < A) (hCA : Creset ≤ A) (hrA : r ≤ A * q) (haq : 1 ≤ a₀ * q)
@@ -421,7 +422,7 @@ theorem incoming_raw_control_of_same_final_prefix_tube_C11SP
     hmetric,hgram,hoverlap,hRm⟩ :=
     (finalScalarEmbed%)
       G L hinit Υ hΥs hA hq hrA haq hτ
-      (fun y => hfinal (Υ y).val (tube_survivor_last_C11SP htube le_rfl (Υ y) ⟨y, (hbirth₀
+      (fun y => hfinal (Υ y).val (tube_survivor_last htube le_rfl (Υ y) ⟨y, (hbirth₀
           y).symm⟩))
       hscalar htime
       J hbirth₀ g₀ hzero records hfixed hlower G₀ L₀ hsource₀ hterminal₀ Ξ₀ hΞ₀ (fun _ => rfl)
@@ -429,7 +430,7 @@ theorem incoming_raw_control_of_same_final_prefix_tube_C11SP
   exact ⟨Ξ,hΞs,hbirth,hmark x Atrace z hanchor.symm,hΞ,gflow,S,
     hslabs,hlast,hS,hSzero,hmetric,hgram,hRm⟩
 
-theorem incoming_window_control_step_of_final_prefix_tube_C11SP
+theorem incoming_window_control_step_of_prefix_tube
     {E H₀ M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
     [TopologicalSpace H₀] {I : ModelWithCorners ℝ E H₀} [I.Boundaryless]
@@ -509,7 +510,7 @@ theorem incoming_window_control_step_of_final_prefix_tube_C11SP
         (w.restrictWindow hD hDR).windowMetric (J ∘ inc) z x P Cstate ε η N := by
   intro inc z x Atrace hanchor x₀ hprior hreset
   obtain ⟨Ξ,hΞs,hbirth,hmarked,hΞ,gflow,S,hslabs,hlast,hS,hSzero,hmetric,hgram,hRm⟩ :=
-    incoming_raw_control_of_same_final_prefix_tube_C11SP H first last hle hq hCstate le_rfl hrA haq
+    incoming_raw_control_of_same_prefix_tube H first last hle hq hCstate le_rfl hrA haq
       G L hinit G₀ L₀ hsource₀ hterminal₀ hτs w.windowMetric J hzero (inc z) x₀ hprior
       W htube hfinal htime parameters records hfixed hlower (inc z) x Atrace hanchor
   obtain ⟨F,hF,hFmetric,hFzero,hFgram,hFcurv,Q,hQ,hFclose⟩ := hreset S hS hSzero hgram
@@ -599,7 +600,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
   have hCstep : 0 < Cstep := hCbirth.trans_le (le_max_left _ _)
   refine ⟨P, Cstep, Cbirth, hP, hCstep, hCbirth, fun C => ?_⟩
   obtain ⟨ηbase, εbase, hηbase, hεbase, hεbaseHalf, hbase⟩ :=
-    exists_uniform_incoming_window_curvature_bound_tube_C11SP Cbirth C hCbirth
+    exists_uniform_incoming_window_curvature_bound_tube Cbirth C hCbirth
   have hbasePrepared : preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ ηbase C P Cstep
       Cbirth := by
     intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
@@ -669,7 +670,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
       hSmetric, hSgram, hRm⟩ := hbase wR (hm₀.trans hm) (hζ.trans (min_le_left _ _)) hupper
         H first last hle s G L hinit JR hJR q q₀ a₀ hq hq₀ hq₀Q haq hzeroR hscalarR
         parameters records hfixed hlower hdelta W hW
-        (tube_window_C11SP (by linarith only) hsub htube) hderiv hfinal
+        (tube_window (by linarith only) hsub htube) hderiv hfinal
         (htime.trans (min_le_right _ _))
         (incD z) x Atrace hanchorR
     let T := q * (s - H.time first)
@@ -705,7 +706,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
       refine ⟨?_, hb.2.trans (le_max_right _ _)⟩
       simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hb.1
   obtain ⟨εtip, δstep, hεtip, hδstep, hstep⟩ :=
-    exists_incoming_window_control_step_of_earlier_prefix_tube_C11SP Θ P Creset Cstep C
+    exists_incoming_window_control_step_of_earlier_prefix_tube Θ P Creset Cstep C
       hΘ hΘ1 hCstep (le_max_right _ _)
   let δ := min ηbase (min δstep (2 * ((C : ℝ) + 1) * Cstep)⁻¹)
   have hδ : 0 < δ := lt_min hηbase (lt_min hδstep (by positivity))
@@ -753,7 +754,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
       by_cases hearly : q * (s - H.time first) ≤ ((n : ℝ)+1)*δ/2
       · exact ihSmall w hsmallR hsmallm hsmallζ H first last hle s G L hinit Jbig hJbig
           q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower hsmallcut W hW
-          (tube_window_mono_C11SP (le_max_right _ _) htube) hderiv hfinal
+          (tube_window_mono (le_max_right _ _) htube) hderiv hfinal
           (le_min (htime.trans (min_le_left _ _)) hearly) z x Atrace hanchor
       · have hlate : ((n : ℝ)+1)*δ/2 < q * (s - H.time first) := lt_of_not_ge hearly
         let a := H.time first + (((n : ℝ)+1)*δ/2 - δ/4)/q
@@ -879,7 +880,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
             hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
             (fun j hf hl b => (hdelta j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast))
                 b).trans (min_le_left _ _))
-            W hW (fun j hf hl => (tube_window_mono_C11SP (le_max_left _ _) htube) j hf
+            W hW (fun j hf hl => (tube_window_mono (le_max_left _ _) htube) j hf
               (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)))
             (fun j hf hl => hderiv j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)))
             hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
@@ -887,7 +888,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
           have hresult := hstepR wR (hmlarge.trans hlargem) hζhalf hupper H first last hle next
               hnext hnextlast
             JR hJR τ G₀ L₀ hsource₀ hterminal₀ ⟨hτevent.1.le,hτevent.2⟩ q q₀ a₀ hq hqstep haq hzeroR
-            s G L hinit W hW (tube_window_C11SP hRflowMax hsub htube)
+            s G L hinit W hW (tube_window hRflowMax hsub htube)
             (fun j hf hl => hderiv j (hnext.trans hf) hl) hfinal
             (htime.trans (min_le_left _ _))
             (hremaining.trans ((min_le_right _ _).trans (min_le_left _ _))) parameters records
@@ -916,7 +917,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
           have hprior := ihLarge w hlargeR hlargem hlargeζ H first last hle τ G₀ L₀
             hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
             (fun j hf hl b => (hdelta j hf hl b).trans (min_le_left _ _)) W hW
-            (tube_window_mono_C11SP (le_max_left _ _) htube) hderiv
+            (tube_window_mono (le_max_left _ _) htube) hderiv
             hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
             ((hB first le_rfl hle).trans hanchor)
           have hbudget : 2*C*Cstep*(q*(s-τ)) ≤ 1 := by
@@ -926,11 +927,11 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
               simpa only [one_div] using hd)
             have hn := mul_nonneg hq.le (sub_nonneg.mpr hτfinal.2.le)
             nlinarith only [hh, mul_nonneg (show 0 ≤ 2*Cstep by positivity) hn]
-          have hresult := incoming_window_control_step_of_final_prefix_tube_C11SP
+          have hresult := incoming_window_control_step_of_prefix_tube
             (ε := ε) (η := η) (N := N) wR H first last hle
             hD hDR hq hCstep (le_max_right _ _) hqstep haq G L hinit G₀ L₀ hsource₀ hterminal₀
                 hτfinal.2
-            JR hzeroR W (tube_window_C11SP hRflowMax hsub htube)
+            JR hzeroR W (tube_window hRflowMax hsub htube)
             (fun y hy t ht hs => hfinal y hy t ⟨hτfinal.1.trans ht.1,ht.2⟩ hs)
             hbudget parameters records hfixed hlower z x Atrace hanchorR x₀ hprior
           apply hwindow ▸ hresult
@@ -944,7 +945,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
     nlinarith only [hh, hδ]
   exact @prepared_incoming_control_mono_tube_C11SP Θ Θ _ P Cstep Cbirth C hlarge (hcontrol n)
 
-theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_C11SP
+theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
       ∀ {E : Type uE} {H₀ : Type uH} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1084,7 +1085,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_
     rw [hpoint,←div_eq_inv_mul,div_le_iff₀ hq] at hb
     exact hb
   have hx : x ∈ G.terminalRegularRegion := by
-    apply G.mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP hq₀ (hW last) hfinal
+    apply G.mem_terminalRegularRegion_of_frequently_scalar_le_tube hq₀ (hW last) hfinal
       (htube last hle le_rfl x Atrace
         ⟨inc z, (show ‖z.val‖ < R + 1 from z.property.trans (by linarith only [hDR])),
           hanchor.symm⟩)
@@ -1093,7 +1094,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_
   exact hwindow w hR hm hζ H first last hle s G L hinit Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
     parameters records hfixed hlower hdelta W hW htube hderiv hfinal (by simpa only [min_self] using htime) z ⟨x,hx⟩ Atrace hanchor
 
-theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_global_C11SP
+theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_global
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
       ∀ {E : Type uE} {H₀ : Type uH} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1176,7 +1177,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_globa
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, h⟩ :=
-    exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_C11SP.{u, uE, uH, uM}
+    exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube.{u, uE, uH, uM}
       Θ hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N

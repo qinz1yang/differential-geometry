@@ -164,13 +164,13 @@ theorem iff_iff_iff_pos_iff_mul_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (Q
 
 section Ball
 
-local instance ballChartsO_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsO : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothO_ASML1d : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothO : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballChartsSuccO_ASML1d :
+local instance ballChartsSuccO :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem barrier_event_S113 {H : ObservedHistory.{u}} {pp : CutoffParameters} {j : Fin H.eventCount}
+theorem barrier_event {H : ObservedHistory.{u}} {pp : CutoffParameters} {j : Fin H.eventCount}
     (R : GeometricCutoffRecord H j pp) {Dc r K τ c₀ θ age : ℝ} {c : (H.stage j.succ).Carrier}
     (hFront : ∀ y ∈ frontier (range (H.event j).oldOutput),
       ∃ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
@@ -37,9 +37,9 @@ theorem barrier_event_S113 {H : ObservedHistory.{u}} {pp : CutoffParameters} {j 
     {x : (H.event j).incoming.terminalRegularOpen} {y : (H.stage j.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event j).RegularCrossing x.val y) :
     U ⊆ interior (range (H.event j).oldOutput) := by
-  refine barrier_of_frontier_windows_S95 R hFront hU ?_ hy hcross
+  refine barrier_of_frontier_windows R hFront hU ?_ hy hcross
   intro b w hw hmem
-  obtain ⟨w', hw', he, hag⟩ := cap_of_lowscalar_S105 (R.static b) hacc hr hτ hc₀ hD (hscale b)
+  obtain ⟨w', hw', he, hag⟩ := cap_of_lowscalar (R.static b) hacc hr hτ hc₀ hD (hscale b)
     (hshift b w hw (hUb hmem) (hs _ hmem)) hage hτK hUb hs hw hmem
   exact hnoCap ⟨b, w', hw', he, hag⟩
 

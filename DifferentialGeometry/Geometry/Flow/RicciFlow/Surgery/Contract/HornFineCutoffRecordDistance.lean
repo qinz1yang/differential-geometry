@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteOutputDistanceScalarPort
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.neck
   PreparedCutoffEventGeometry.static PreparedCutoffEventGeometry.protected_interior
@@ -89,7 +91,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
         ∃ F : PreparedCutoffEventGeometry E p δ (Real.sqrt Q⁻¹)
           (max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)), PreparedCutoffEventGeometry.neck F = N ∧
           (transitionEnd < p.modelRadius + 1 →
-            ∀ b, (PreparedCutoffEventGeometry.static F b).hasLinkedCanonicalWindow_C12X) ∧
+            ∀ b, (PreparedCutoffEventGeometry.static F b).hasLinkedCanonicalWindow) ∧
           (∀ b, (PreparedCutoffEventGeometry.static F b).witness.HasRadialCoordinates) ∧
           ∃ (n : ℕ) (δOriginal : Fin n → ℝ) (kOriginal : Fin n → ℕ)
             (NOriginal : ∀ j, NormalizedNeck E.terminal.metric (δOriginal j) (kOriginal j))
@@ -367,10 +369,10 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
             (fun j => (d j).precision_pos) f hf hd hlocal R c hc (eBoundary b)) hu.2).trans
               hcapEq.symm)⟩
   have hlinked : transitionEnd < p.modelRadius + 1 →
-      ∀ b, (S b).hasLinkedCanonicalWindow_C12X := by
+      ∀ b, (S b).hasLinkedCanonicalWindow := by
     intro hfit
     have hδrec' : δ ≤ δrec := (min_le_left _ _).trans hδ₀rec
-    choose dH hdH _ using fun j => normalizedDatum.exists_highOrder_of_heq_lowerOrder_C12X
+    choose dH hdH _ using fun j => normalizedDatum.exists_highOrder_of_heq_lowerOrder
       (hdata j).1 _ (horder j) (d j) (hdatum j)
     choose hfitR dR hRmap hRside _ using fun j (s : Bool) =>
       hrecAll ThreeSpace ThreeSpace ThreeModel D.slab.terminalRegularOpen D.terminal.metric
@@ -378,15 +380,15 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
         (cuttingSign_sq s)
     choose dU wU hwU using fun b : {b // cuttingSphereComponent (fun j => (d j).precision_pos)
         f hf hd b ∈ R} =>
-      exists_linked_upgrade_C12X (d b.val.1) (dH b.val.1) (hdH b.val.1) (cuttingSign_sq b.val.2)
+      exists_linked_upgrade (d b.val.1) (dH b.val.1) (hdH b.val.1) (cuttingSign_sq b.val.2)
         (hrec b) (dCap b) (hcapMap b) (hcapSide b) (by have := horder b.val.1; omega)
         (dR b.val.1 b.val.2) (hRmap b.val.1 b.val.2) (hRside b.val.1 b.val.2) hDcap (w b)
-    exact hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
+    exact hasLinkedCanonicalWindow_of_finite_metric_stage
       (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy)
       D.stage (fun j => (d j).precision_pos) f hf hd hlocal R oRet
       D.slab D.terminal E hG hL hRet c hc x₀ (fun _ => p.modelOrder + 6) d (fun _ => rfl)
       (fun _ => p.modelOrder + 4) hrec dCap hcapMap hcapSide w (fun b => kOrig b.val.1) dU wU hwU
-      (fun b => two_floor_inv_mul_le_C12X (by linarith) hδ ((le_max_right _ _).trans (hk b.val.1)))
+      (fun b => two_floor_inv_mul_le (by linarith) hδ ((le_max_right _ _).trans (hk b.val.1)))
       hOutput eBoundary S (fun b => (hSδ b).ge) hSscale hSwindow (hmarkWindow hfit)
   obtain ⟨eEvent, geometry, hgeometry, hStatic⟩ :=
     exists_preparedCutoffEventGeometry_of_static_family_stage D.stage
@@ -542,7 +544,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
             G.delta = (fun _ => δ) ∧
             G.order = (fun _ => max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)) ∧
             HEq G.neck Nrecord ∧ (∀ j, (G.neck j).scale = Q) ∧
-            (∀ b, (G.static b).hasLinkedCanonicalWindow_C12X) ∧
+            (∀ b, (G.static b).hasLinkedCanonicalWindow) ∧
             (∀ b, (G.static b).witness.HasRadialCoordinates)) ∧
         (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
           riemannianVolumeMeasure ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal

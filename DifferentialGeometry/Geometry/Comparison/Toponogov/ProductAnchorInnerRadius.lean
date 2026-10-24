@@ -119,7 +119,7 @@ theorem exists_product_anchor_inner_parameters {ρ R τ : ℝ}
   refine ⟨hArad, hBrad, fun x hx => (hvalue x hx).trans heτ, ?_, ?_⟩
   · refine ⟨(Real.pi + 2) * Real.sqrt (2 * e), by positivity, hdiamτ, ?_⟩
     intro x hx U U' hU hU' hUA hUA'
-    have hxR := Metric.ball_subset_ball hρR.le hx
+    have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
       rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
@@ -145,7 +145,7 @@ theorem exists_product_anchor_inner_parameters {ρ R τ : ℝ}
     rw [heq]
     constructor <;> nlinarith [Real.sqrt_nonneg (2 * e), Real.pi_pos]
   · intro x hx z hz hxz U W hU hW hUA hWz
-    have hxR := Metric.ball_subset_ball hρR.le hx
+    have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     obtain ⟨hp, hm⟩ := htest x hxR z hz hxz.le
     rw [dist_comm z A] at hp
     rw [dist_comm z B] at hm

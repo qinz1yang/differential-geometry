@@ -48,7 +48,7 @@ import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
+import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -202,7 +202,7 @@ structure CurvatureSections where
   scalarSmooth : ContMDiff I 𝓘(Real) ∞ scalar
 
 @[simp]
-theorem rm04_comp_eq_eval
+theorem comp_eq_eval
     {Idx : Type*}
     (Rm04 : Tensor04Section (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x)

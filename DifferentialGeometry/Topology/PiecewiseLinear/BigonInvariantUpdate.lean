@@ -39,19 +39,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {H : Finset Ea → Set M₂}
 
-theorem Section34CutFrame.disjoint_vertexBallImage_of_nonincident_of_local_pair
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
-    {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {s : Section34SimplexIndex 𝒦 3} {w v : Section34VertexIndex 𝒦 𝒦'}
-    {e : Section34EdgeIndex 𝒦 𝒦'} {O : Set M₂}
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
-    (hei : Section34Incident e.1 s.1)
+theorem CutFrame.disjoint_vertexBallImage_of_nonincident_of_local_pair
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
+    {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {s : SimplexIndex 𝒦 3} {w v : VertexIndex 𝒦 𝒦'}
+    {e : EdgeIndex 𝒦 𝒦'} {O : Set M₂}
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
+    (hei : Incident e.1 s.1)
     (hOV : O ∩ (⋃ z, section34VertexBallImage src f₁ z) =
       O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v))
     (hOE : ∀ e', e' ≠ e → Disjoint O (section34SplitDiskImage src f₁ e')) :
-    ∀ z : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident z.1 s.1 →
+    ∀ z : VertexIndex 𝒦 𝒦', ¬ Incident z.1 s.1 →
       Disjoint O (section34VertexBallImage src f₁ z) := by
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := hgraph
   intro z hz
@@ -73,37 +73,37 @@ theorem Section34CutFrame.disjoint_vertexBallImage_of_nonincident_of_local_pair
 
 open Classical in
 theorem section34FaceBallInvariants_update_of_supported_image
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    {s : Section34SimplexIndex 𝒦 3} {w v : Section34VertexIndex 𝒦 𝒦'}
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    {s : SimplexIndex 𝒦 3} {w v : VertexIndex 𝒦 𝒦'}
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (Ψ : M₂ ≃ₜ M₂) {O : Set M₂} (hfix : EqOn Ψ id Oᶜ)
     (hV : Ψ '' (⋃ z, tgtV z) = ⋃ z, tgtV z)
     (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
-    (hOH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+    (hOH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s'))
     (hOrim : Disjoint O (h '' simplexRim 𝒦 s.1))
-    (hforeign : ∀ z : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident z.1 s.1 →
+    (hforeign : ∀ z : VertexIndex 𝒦 𝒦', ¬ Incident z.1 s.1 →
       Disjoint O (tgtV z))
     (hcell : IsPLCellOn 3 (Ψ '' fbl s) (Ψ '' fblBd s))
     (h5 : ∀ y ∈ (Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z),
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCrossingAt (c '' ((Ψ '' fblBd s) ∩ c.source))
           (c '' (frontier (⋃ z, tgtV z) ∩ c.source)) (c y))
-    (h6 : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∀ y ∈ (Ψ '' fblBd s) ∩ tgtEBd e,
+    (h6 : ∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ (Ψ '' fblBd s) ∩ tgtEBd e,
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ z, tgtV z) ∩ c.source))
           (c '' ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z) ∩ c.source))
           (c '' (tgtEBd e ∩ c.source)) (c y))
     (h7 : CarriesFirstHomologyOnto ((Ψ '' fblBd s) ∩ frontier (section34FaceTorus tgtV s))
       (section34FaceTorus tgtV s))
-    (h8 : ((Ψ '' fblBd s) ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
+    (h8 : ((Ψ '' fblBd s) ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z)) y) ''
       ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z))).Finite) :
-    Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd
+    FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd
       (Function.update fbl s (Ψ '' fbl s)) (Function.update fblBd s (Ψ '' fblBd s)) := by
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10⟩ := hinv
   have hmem : ∀ x ∈ Oᶜ, x ∈ Ψ '' fbl s ↔ x ∈ fbl s := by

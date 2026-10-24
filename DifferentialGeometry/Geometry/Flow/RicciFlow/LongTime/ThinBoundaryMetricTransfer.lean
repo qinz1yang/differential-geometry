@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
@@ -197,24 +197,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem iterated_norm_congr_S34 (H : HyperbolicCusp) {s : ℕ}
+theorem iterated_norm_congr (H : HyperbolicCusp) {s : ℕ}
     (A A' : (x : CuspHalfSpace) → Tensor0SSpace s halfCollarModel x)
     (hAA : ∀ z ∈ cuspDomain, A z = A' z) (k : ℕ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
     tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A k p) =
       tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A' k p) := by
   have h1 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
-    cuspDomainOpens_C4 A k ⟨p, hp⟩
+    cuspDomainOpens A k ⟨p, hp⟩
   have h2 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
-    cuspDomainOpens_C4 A' k ⟨p, hp⟩
-  have hfun : (fun z : cuspDomainOpens_C4 => Tensor0SSpace.ofModel (I := halfCollarModel)
+    cuspDomainOpens A' k ⟨p, hp⟩
+  have hfun : (fun z : cuspDomainOpens => Tensor0SSpace.ofModel (I := halfCollarModel)
         (x := z) (Tensor0SSpace.toModel (A (z : CuspHalfSpace)))) =
-      (fun z : cuspDomainOpens_C4 => Tensor0SSpace.ofModel (I := halfCollarModel)
+      (fun z : cuspDomainOpens => Tensor0SSpace.ofModel (I := halfCollarModel)
         (x := z) (Tensor0SSpace.toModel (A' (z : CuspHalfSpace)))) := by
     funext z
     rw [hAA z z.2]
   rw [← h1, ← h2, hfun]
 
-theorem localPullInner_transfer_S34 {W₀ P : CompactCarrier.{u}}
+theorem localPullInner_transfer {W₀ P : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (c : P.Carrier → W₀.Carrier) (hc : ContMDiff P.model W₀.model ∞ c)
     (h : SmoothRiemannianMetric P.model P.Carrier)
@@ -240,7 +240,7 @@ theorem localPullInner_transfer_S34 {W₀ P : CompactCarrier.{u}}
   rw [localPullInner_apply, localPullInner_apply, hind, hder, ← hb p hp]
   rfl
 
-theorem cuspMetricErrorBound_transfer_S34 {W₀ P : CompactCarrier.{u}}
+theorem cuspMetricErrorBound_transfer {W₀ P : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (c : P.Carrier → W₀.Carrier) (hc : ContMDiff P.model W₀.model ∞ c)
     (h : SmoothRiemannianMetric P.model P.Carrier)
@@ -255,8 +255,8 @@ theorem cuspMetricErrorBound_transfer_S34 {W₀ P : CompactCarrier.{u}}
   have heq : ∀ z ∈ cuspDomain, cuspMetricError h H L z = cuspMetricError g H φ z := by
     intro z hz
     unfold cuspMetricError
-    rw [localPullInner_transfer_S34 g c hc h hind L φ hL hb hz]
-  rw [iterated_norm_congr_S34 H (cuspMetricError h H L) (cuspMetricError g H φ) heq k hp]
+    rw [localPullInner_transfer g c hc h hind L φ hL hb hz]
+  rw [iterated_norm_congr H (cuspMetricError h H L) (cuspMetricError g H φ) heq k hp]
   exact hbd k hk p hp
 
 end DifferentialGeometry.RicciFlow.LongTime

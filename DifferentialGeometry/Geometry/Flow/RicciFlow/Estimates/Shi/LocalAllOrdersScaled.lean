@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -52,36 +53,6 @@ theorem isCompact_closedBall_scaleMetric
       ENNReal.ofReal (Real.sqrt c * R)} := by
   rw [closedBall_scaleMetric_eq (I := I) g c hc p R]
   exact hball
-
-
-omit [SigmaCompactSpace M] in
-theorem metricRm04StandardAt_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
-    (X Y Z W : TangentSpace I x) :
-    metricRm04StandardAt (I := I) (M := M) (scaleMetric (I := I) c hc g) x X Y Z W =
-      c * metricRm04StandardAt (I := I) (M := M) g x X Y Z W := by
-  have h : metricRm04At (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
-      c • metricRm04At (I := I) (M := M) g x := by
-    simpa using DifferentialGeometry.Geometry.Curvature.metricRm_scale (I := I) c hc g x
-  simp [metricRm04StandardAt_apply, h]
-
-omit [SigmaCompactSpace M] in
-theorem sectionalBoundedBelowAt_scaleMetric
-    {g : SmoothRiemannianMetric I M} {Ksec : Real} {x : M}
-    (hsec : Geometry.Riemannian.SectionalBoundedBelowAt (I := I) g x Ksec)
-    (c : Real) (hc : 0 < c) :
-    Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-      (scaleMetric (I := I) c hc g) x (Ksec / c) := by
-  intro v w
-  have h := hsec v w
-  have hcne : c ≠ 0 := ne_of_gt hc
-  simp only [scaleMetric_inner, metricRm04StandardAt_scaleMetric (I := I) c hc g x v w w v]
-  have hLHS :
-      Ksec / c * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
-        c * (Ksec * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by
-    field_simp
-  rw [hLHS]
-  exact mul_le_mul_of_nonneg_left h hc.le
 
 end MetricRescaling
 

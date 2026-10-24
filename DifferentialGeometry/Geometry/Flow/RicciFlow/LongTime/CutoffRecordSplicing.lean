@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem nominalRadius_heq_of_neck_heq_C11RB
+theorem nominalRadius_heq_of_neck_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
@@ -53,7 +54,7 @@ theorem GeometricCutoffRecord.appendEvent_nominalRadius_heq_C11RB
     change HEq ((H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent) (H.toHistory.event i)
     rw [H.extendCoreEventFamily_toMetricCutCapEvent]
     exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit i
-  exact nominalRadius_heq_of_neck_heq_C11RB
+  exact nominalRadius_heq_of_neck_heq
     (H.appendEvent_stage_castSucc hs E hinit i.castSucc)
     (H.appendEvent_stage_castSucc hs E hinit i.succ)
     (H.appendEvent_time_castSucc hs E hinit i.castSucc)

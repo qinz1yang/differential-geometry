@@ -39,8 +39,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalChartPacketsC14Z.circle_closedSlab_normalized_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab_normalized
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace j 200 ∧
         ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} ∧
@@ -56,15 +56,15 @@ theorem LocalChartPacketsC14Z.circle_closedSlab_normalized_FPRE
   let c := P.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   have hc : c.center = j := hc0
-  have h1 := c.isCompact_closedSlab_FPRE ha
-  have h2 := c.closedSlab_subset_ball_FPRE ha
-  have h3 := c.coord_image_closedSlab_FPRE ha
+  have h1 := c.isCompact_closedSlab ha
+  have h2 := c.closedSlab_subset_ball ha
+  have h3 := c.coord_image_closedSlab ha
   have h4 := c.contMDiffOn_coord.continuousOn
   rw [hc] at h1 h2 h3 h4
   exact ⟨h1, h2, h3, h4⟩
 
-theorem LocalChartPacketsC14Z.circle_closedSlab_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} ∧
       {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} ⊆
@@ -73,7 +73,7 @@ theorem LocalChartPacketsC14Z.circle_closedSlab_FPRE
           {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
         closedBall 0 a := by
   have hr := hρ j
-  obtain ⟨h1, h2, h3, -⟩ := P.circle_closedSlab_normalized_FPRE hj ha
+  obtain ⟨h1, h2, h3, -⟩ := P.circle_closedSlab_normalized hj ha
   have hS : {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 ∧
         ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} := by
@@ -88,16 +88,16 @@ theorem LocalChartPacketsC14Z.circle_closedSlab_FPRE
   · rw [hS]
     exact h3
 
-theorem LocalChartPacketsC14Z.isCompact_iUnion_circle_closedSlab_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.isCompact_iUnion_circle_closedSlab
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {a : ℝ} (ha : a < 100) :
     IsCompact (⋃ j : P.circle.centres,
       {x | x ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCircleCoord P.toLocalChartFamily j.1 j.2 x‖ ≤ a}) := by
   have := P.circle.finite_centres.to_subtype
-  exact isCompact_iUnion fun j => (P.circle_closedSlab_FPRE j.2 ha).1
+  exact isCompact_iUnion fun j => (P.circle_closedSlab j.2 ha).1
 
-theorem LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.circle_gaf07_buffer_FPRE
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) :
     IsCompact {x | x ∈ ball j (200 * ρ j) ∧
         ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ 401 / 100} ∧
@@ -108,8 +108,8 @@ theorem LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE
           {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ 401 / 100} ⊆
         {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ < 5} := by
   have hr := hρ j
-  obtain ⟨hQ, hsub, -⟩ := P.circle_closedSlab_FPRE hj (a := 401 / 100) (by norm_num)
-  obtain ⟨-, -, -, h4⟩ := P.circle_closedSlab_normalized_FPRE hj (a := 401 / 100) (by norm_num)
+  obtain ⟨hQ, hsub, -⟩ := P.circle_closedSlab hj (a := 401 / 100) (by norm_num)
+  obtain ⟨-, -, -, h4⟩ := P.circle_closedSlab_normalized hj (a := 401 / 100) (by norm_num)
   have hball : ball j (200 * ρ j) =
       @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 := by
     ext x
@@ -123,8 +123,8 @@ theorem LocalChartPacketsC14Z.circle_gaf07_buffer_FPRE
   refine ⟨hQ, hsub, hY, ?_⟩
   exact hQ.exists_cthickening_subset_open hY fun x hx => ⟨hx.1, by linarith [hx.2]⟩
 
-theorem LocalChartPacketsC14Z.slim_coord_image_closedSlab_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.slim_coord_image_closedSlab
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.slim.centres) {a : ℝ} (ha : a ≤ 905 * 10 ^ 3 * Δ) :
     (P.slim.centre j hj).coord ''
         {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |(P.slim.centre j hj).coord x| ≤ a} =
@@ -147,10 +147,10 @@ theorem LocalChartPacketsC14Z.slim_coord_image_closedSlab_FPRE
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  exact Pk.coord_image_closedSlab_FPRE ha
+  exact Pk.coord_image_closedSlab ha
 
-theorem LocalChartPacketsC14Z.slim_gaf07_buffer_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.slim_gaf07_buffer_FPRE
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧
         |(P.slim.centre j hj).coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ∧
@@ -165,13 +165,13 @@ theorem LocalChartPacketsC14Z.slim_gaf07_buffer_FPRE
           |(P.slim.centre j hj).coord x| < 5 * (10 ^ 5 * Δ)} := by
   have hQ : IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧
       |(P.slim.centre j hj).coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} :=
-    isCompact_slimSlab_GAFS P.toLocalChartFamily hΔ
+    isCompact_slimSlab P.toLocalChartFamily hΔ
       ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (by nlinarith)
   have hY : IsOpen {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧
       |(P.slim.centre j hj).coord x| < 5 * (10 ^ 5 * Δ)} :=
     ((P.slim.centre j hj).contMDiffOn_coord.continuousOn.abs).isOpen_inter_preimage isOpen_ball
       isOpen_Iio
-  refine ⟨hQ, fun x hx => (P.slim.centre j hj).dist_lt_of_abs_coord_le_ZERO hx.1
+  refine ⟨hQ, fun x hx => (P.slim.centre j hj).dist_lt_of_abs_coord_le hx.1
     (hx.2.trans (by nlinarith)), hY, ?_⟩
   exact hQ.exists_cthickening_subset_open hY fun x hx => ⟨hx.1, by nlinarith [hx.2]⟩
 
@@ -186,11 +186,11 @@ local instance metricSpacePEmpty_FPRE2 : MetricSpace PEmpty.{1} :=
 local instance chartedSpacePEmpty_FPRE2 : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-theorem original_slabs_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
+theorem original_slabs_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΔ : 0 < Δ) :
-    ∃ P : LocalChartPacketsC14Z PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    ∃ P : ChartPacketsWithZeroSublevelTypes PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
         (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-        manifoldOrientationPEmpty_FAMZ,
+        manifoldOrientationPEmpty,
       IsCompact (⋃ j : P.circle.centres, {x | x ∈ ball j.1 (200 * (fun a : PEmpty.{1} => a.elim)
         j.1) ∧ ‖cgpCircleCoord P.toLocalChartFamily j.1 j.2 x‖ ≤ 401 / 100}) ∧
       (∀ j (hj : j ∈ P.slim.centres), ∃ δ, 0 < δ ∧ cthickening δ
@@ -198,9 +198,9 @@ theorem original_slabs_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) 
             |(P.slim.centre j hj).coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ⊆
         {x | x ∈ ball j (10 ^ 6 * Δ * (fun a : PEmpty.{1} => a.elim) j) ∧
           |(P.slim.centre j hj).coord x| < 5 * (10 ^ 5 * Δ)}) := by
-  obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty_FAMZ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
-    τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty_FAMZ
-  exact ⟨P, P.isCompact_iUnion_circle_closedSlab_FPRE (by norm_num),
+  obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+    τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty
+  exact ⟨P, P.isCompact_iUnion_circle_closedSlab (by norm_num),
     fun j hj => (P.slim_gaf07_buffer_FPRE hΔ hj).2.2.2⟩
 
 end Consumer

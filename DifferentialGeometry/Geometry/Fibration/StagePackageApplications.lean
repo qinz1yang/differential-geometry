@@ -40,7 +40,7 @@ local instance instMetricC_GAF6q
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageOne_projected_GAF6
+theorem stageOne_projected
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -104,11 +104,11 @@ theorem gaf02_stageOne_projected_GAF6
           mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         (5 / 3 * Ξ * sg * gafCutoffConstant * gafDerivativeBound + Ξ * gafDerivativeBound + eg) *
           Real.sqrt (g.inner p w w) := by
-  have hpk := gafStage_package_GAF6 P hΔ hΛ hLΛ 0 sel hsel hsg hΞ hmo plane hplaneQ hpp pn hsm hab
-  have hout := gaf02_stageOne_output_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
+  have hpk := gafStage_package P hΔ hΛ hLΛ 0 sel hsel hsg hΞ hmo plane hplaneQ hpp pn hsm hab
+  have hout := stageOne_output P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
     hsel plane (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (pn y)) hΞ.le
     hsg heg hpk.2.2.1 hpk.2.2.2.1 hrank
-  have hsmooth := gaf02_stageOne_smooth_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have hsmooth := stageOne_smooth P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel hsel (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (pn y)) hsg
     hpk.2.1
   exact ⟨hsmooth, hout.2.1, hout.2.2⟩

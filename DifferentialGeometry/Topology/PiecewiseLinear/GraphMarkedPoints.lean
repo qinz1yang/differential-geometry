@@ -136,8 +136,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_singleton_section34GraphSplitCell_inter_residualTriangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦')
-    (hes : Section34Incident e.1 s.1) :
+    (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦')
+    (hes : Incident e.1 s.1) :
     ∃ p : M, section34GraphSplitCell 𝒦 𝒦' e ∩
       section34GraphResidualCell 𝒦 𝒦' s.1 = {p} := by
   classical

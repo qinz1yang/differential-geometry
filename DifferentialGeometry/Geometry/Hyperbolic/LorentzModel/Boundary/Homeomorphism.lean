@@ -4,6 +4,8 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.QuasigeodesicDivergence
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 
@@ -164,14 +166,6 @@ theorem boundary_eq_of_bratioB_eq_zero {ξ η : BoundaryH n} (h : bratioB ξ η 
     change tc ξ.val = tc η.val
     rw [ξ.tc_eq, η.tc_eq]
 
-theorem continuous_lorB_pair :
-    Continuous (fun p : LorVec n × LorVec n => lorB p.1 p.2) := by
-  have heq : (fun p : LorVec n × LorVec n => lorB p.1 p.2)
-      = fun p => (∑ i : Fin n, p.1 (Sum.inl i) * p.2 (Sum.inl i))
-        - p.1 (Sum.inr 0) * p.2 (Sum.inr 0) := rfl
-  rw [heq]
-  fun_prop
-
 theorem gromovProduct_cross_tendsto_atTop {x y : ℕ → HUpper n} {ξ : BoundaryH n}
     (hx : ConvergesToBoundary x ξ) (hy : ConvergesToBoundary y ξ) :
     ∀ R : ℝ, ∃ N : ℕ, ∀ m ≥ N, ∀ k ≥ N, R ≤ gromovProduct basepointH (x m) (y k) := by
@@ -185,7 +179,7 @@ theorem gromovProduct_cross_tendsto_atTop {x y : ℕ → HUpper n} {ξ : Boundar
       (atTop ×ˢ atTop) (nhds (lorB ξ.val ξ.val)) :=
     Filter.Tendsto.comp
       (f := fun p : ℕ × ℕ => (radial (x p.1), radial (y p.2)))
-      (continuous_lorB_pair.tendsto (ξ.val, ξ.val)) hprod
+      (ContinuousAction.continuous_lorB_pair.tendsto (ξ.val, ξ.val)) hprod
   rw [ξ.is_null] at hL
   have hρ0 : Tendsto (fun p : ℕ × ℕ => bratio (x p.1) (y p.2)) (atTop ×ˢ atTop) (nhds 0) := by
     have heq : (fun p : ℕ × ℕ => bratio (x p.1) (y p.2))
@@ -227,7 +221,7 @@ theorem eq_of_gromovProduct_cross_tendsto {x y : ℕ → HUpper n} {ξ η : Boun
       (atTop ×ˢ atTop) (nhds (lorB ξ.val η.val)) :=
     Filter.Tendsto.comp
       (f := fun p : ℕ × ℕ => (radial (x p.1), radial (y p.2)))
-      (continuous_lorB_pair.tendsto (ξ.val, η.val)) hprod
+      (ContinuousAction.continuous_lorB_pair.tendsto (ξ.val, η.val)) hprod
   have hzero : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds 0) := by
     have hg : Tendsto (fun p : ℕ × ℕ => gromovProduct basepointH (x p.1) (y p.2))
@@ -451,7 +445,7 @@ theorem exp_neg_gromov_geodesicRay_le (ξ η : BoundaryH n) (m : ℕ) :
     nlinarith [hc]
   have hsinh : Real.sinh (m : ℝ) ^ 2 ≤ Real.exp (2 * (m : ℝ)) / 4 := by
     have h1 := sinh_le_exp_div_two (m : ℝ)
-    have h2 := sinh_nonneg_of_nonneg hm0
+    have h2 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg hm0
     have h3 : Real.sinh (m : ℝ) ^ 2 ≤ (Real.exp (m : ℝ) / 2) ^ 2 :=
       pow_le_pow_left₀ h2 h1 2
     have h4 : (Real.exp (m : ℝ) / 2) ^ 2 = Real.exp (2 * (m : ℝ)) / 4 := by
@@ -563,7 +557,7 @@ theorem bratioB_bExt_le {K C : ℝ} {Φ : HUpper n → HUpper n}
           radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds ((φ ξ).val, (φ η).val)) := by
         rw [nhds_prod_eq]
         exact hξ.prodMk hη
-      have hcomp := (continuous_lorB_pair.tendsto ((φ ξ).val, (φ η).val)).comp hprod
+      have hcomp := (ContinuousAction.continuous_lorB_pair.tendsto ((φ ξ).val, (φ η).val)).comp hprod
       exact hcomp
     have hneg := hL.neg
     change Tendsto (fun m : ℕ => - lorB (radial (Φ (geodesicRay ξ (m : ℝ))))

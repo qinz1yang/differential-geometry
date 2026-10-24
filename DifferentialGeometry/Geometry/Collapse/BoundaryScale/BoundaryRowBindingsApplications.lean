@@ -19,7 +19,7 @@ theorem bsa01_curvatureRadius_le_thirteen_of_near :
       δ ≤ δStar → NearlyCuspidalBoundary W g K δ → ∀ p,
         distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
           1 ≤ curvatureRadius g p ∧ curvatureRadius g p ≤ ENNReal.ofReal 13 := by
-  obtain ⟨δS, hδS, h1⟩ := bsa01_clauses_except_II.{u}
+  obtain ⟨δS, hδS, h1⟩ := collar_pinching_and_volume_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro W hW g K δ hK hδ0 hδ B p hp
   obtain ⟨-, -, hball, hloc, hc, -, -⟩ := h1 W g K δ hK hδ0 hδ B
@@ -45,7 +45,7 @@ theorem bsa04_standing_eventually :
       ∀ᶠ n : ℕ in atTop, ∀ p : (W n).Carrier,
         ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) <
           curvatureRadius (g n) p := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row_counterexample.{u}
+  obtain ⟨δS, hδS, h4⟩ := row_counterexample.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder
   filter_upwards [eventually_ge_atTop 3] with n hn p
@@ -63,7 +63,7 @@ theorem bsa06_scaled_ball_interior_eventually :
           ∃ ρ : ∀ n, (W n).Carrier → ℝ, ∀ᶠ n : ℕ in atTop, (∀ p, 0 < ρ n p) ∧
             ∀ p : (W n).Carrier, ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) p →
               riemannianBallOf (g n) p (b * ρ n p) ⊆ (W n).model.interior (W n).Carrier := by
-  obtain ⟨δS, hδS, h6⟩ := bsa06_row_eventually.{u}
+  obtain ⟨δS, hδS, h6⟩ := row_eventually.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc b
   obtain ⟨ρ, hev, -⟩ := h6 hδ₀ hδ₀S K hK A hA W g B hcoll hder hΛ hw hwc

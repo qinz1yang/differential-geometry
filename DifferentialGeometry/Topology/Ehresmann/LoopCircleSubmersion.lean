@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 section Analysis
 
-theorem periodic_eq_int_ZSP35 {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
+theorem periodic_eq_int {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
     (hinj : InjOn φ (Ico 0 1)) {t t' : ℝ} (h : φ t = φ t') : ∃ n : ℤ, t = t' + n := by
   refine ⟨⌊t - t'⌋, ?_⟩
   have hs : φ (t' + ⌊t - t'⌋) = φ t' := by
@@ -25,10 +25,10 @@ theorem periodic_eq_int_ZSP35 {α : Type*} {φ : ℝ → α} (hper : Periodic φ
     ⟨by linarith, by linarith⟩
   have h2 : (t' + ⌊t - t'⌋) ∈ Ico (t' + ⌊t - t'⌋) (t' + ⌊t - t'⌋ + 1) :=
     ⟨le_rfl, by linarith⟩
-  have := injOn_Ico_of_periodic_EFE hper hinj (t' + ⌊t - t'⌋) h1 h2 (h.trans hs.symm)
+  have := injOn_Ico_of_periodic hper hinj (t' + ⌊t - t'⌋) h1 h2 (h.trans hs.symm)
   linarith
 
-theorem circleExp_eq_iff_ZSP35 {t t' : ℝ} :
+theorem circleExp_eq_iff_exists_int {t t' : ℝ} :
     Circle.exp (2 * Real.pi * t) = Circle.exp (2 * Real.pi * t') ↔ ∃ n : ℤ, t = t' + n := by
   rw [Circle.exp_eq_exp]
   constructor
@@ -40,7 +40,7 @@ theorem circleExp_eq_iff_ZSP35 {t t' : ℝ} :
   · rintro ⟨n, hn⟩
     exact ⟨n, by rw [hn]; ring⟩
 
-theorem exists_window_ZSP35 {H : Type*} [TopologicalSpace H] [T2Space H] {γ : ℝ → H}
+theorem exists_window {H : Type*} [TopologicalSpace H] [T2Space H] {γ : ℝ → H}
     (hc : Continuous γ) (hper : Periodic γ 1) (hinj : InjOn γ (Ico 0 1)) (t₀ δ : ℝ)
     (hδ : 0 < δ) (hδ4 : δ ≤ 1 / 4) :
     ∃ V : Set H, IsOpen V ∧ γ t₀ ∈ V ∧ ∀ y ∈ V, y ∈ range γ → ∃ s, |s - t₀| < δ ∧ γ s = y := by
@@ -48,7 +48,7 @@ theorem exists_window_ZSP35 {H : Type*} [TopologicalSpace H] [T2Space H] {γ : �
     isCompact_Icc.image hc
   refine ⟨(γ '' Icc (t₀ + δ) (t₀ + 1 - δ))ᶜ, hA.isClosed.isOpen_compl, ?_, ?_⟩
   · rintro ⟨s, hs, hst⟩
-    have := injOn_Ico_of_periodic_EFE hper hinj t₀ ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have := injOn_Ico_of_periodic hper hinj t₀ ⟨by linarith [hs.1], by linarith [hs.2]⟩
       ⟨le_rfl, by linarith⟩ hst
     linarith [hs.1]
   · rintro y hy ⟨s, rfl⟩
@@ -79,7 +79,7 @@ theorem exists_window_ZSP35 {H : Type*} [TopologicalSpace H] [T2Space H] {γ : �
             ring
           rw [h2, this, hs']
 
-theorem exists_local_inverse_ZSP35 {a : ℝ → ℝ} {t₀ : ℝ} (ha : ContDiffAt ℝ ∞ a t₀)
+theorem exists_local_inverse {a : ℝ → ℝ} {t₀ : ℝ} (ha : ContDiffAt ℝ ∞ a t₀)
     (hne : deriv a t₀ ≠ 0) :
     ∃ e : ℝ → ℝ, ContDiffAt ℝ ∞ e (a t₀) ∧ (∀ᶠ t in 𝓝 t₀, e (a t) = t) ∧
       deriv e (a t₀) ≠ 0 := by
@@ -106,7 +106,7 @@ end Analysis
 
 section CircleExp
 
-theorem bijective_mfderiv_circleExp_ZSP35 [Fact (Module.finrank ℝ ℂ = 1 + 1)] (t : ℝ) :
+theorem bijective_mfderiv_circleExp [Fact (Module.finrank ℝ ℂ = 1 + 1)] (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) := by
   set w : Metric.sphere (0 : ℂ) 1 := Circle.exp (2 * Real.pi * t) with hw
@@ -182,7 +182,7 @@ section Differential
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem surjective_mfderiv_exp_comp_ZSP35 {g : M → ℝ} {e : ℝ → ℝ} {x : M}
+theorem surjective_mfderiv_exp_comp {g : M → ℝ} {e : ℝ → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) (hsg : Surjective (mfderiv I 𝓘(ℝ, ℝ) g x))
     (he : DifferentiableAt ℝ e (g x)) (hde : deriv e (g x) ≠ 0) :
     Surjective (mfderiv I (𝓡 1) (fun y => Circle.exp (2 * Real.pi * e (g y))) x) := by
@@ -198,7 +198,7 @@ theorem surjective_mfderiv_exp_comp_ZSP35 {g : M → ℝ} {e : ℝ → ℝ} {x :
   have h2 := mfderiv_comp (I := I) (I' := 𝓘(ℝ, ℝ)) (I'' := 𝓘(ℝ, ℝ)) x
     (he.mdifferentiableAt) hg
   have hExp : Surjective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun s : ℝ => Circle.exp (2 * Real.pi * s))
-      (e (g x))) := (bijective_mfderiv_circleExp_ZSP35 (e (g x))).2
+      (e (g x))) := (bijective_mfderiv_circleExp (e (g x))).2
   have hEe : Surjective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) e (g x)) := by
     rw [mfderiv_eq_fderiv]
     intro w
@@ -219,8 +219,8 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-theorem exists_loop_circle_submersion_ZSP35
-    (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) {γ : ℝ → H}
+theorem exists_loop_circle_submersion
+    (P : ProperSmoothSurfaceSubmersion I M ι Bs) {γ : ℝ → H}
     (hs : ContDiff ℝ ∞ γ) (hper : Periodic γ 1) (hinj : InjOn γ (Ico 0 1))
     (hd : ∀ t, deriv γ t ≠ 0) (hrel : ∃ G : Set H, IsOpen G ∧ G ∩ Bs = range γ) :
     IsOpen (P.toFun ⁻¹' range γ) ∧ IsCompact (P.toFun ⁻¹' range γ) ∧
@@ -248,18 +248,18 @@ theorem exists_loop_circle_submersion_ZSP35
       simp only [p, hx, ↓reduceDIte]
     rw [hp]
     have hc := Classical.choose_spec (show ∃ t, γ t = P.toFun x from hx)
-    exact circleExp_eq_iff_ZSP35.mpr (periodic_eq_int_ZSP35 hper hinj (hc.trans ht.symm))
+    exact circleExp_eq_iff_exists_int.mpr (periodic_eq_int hper hinj (hc.trans ht.symm))
   have hiff : ∀ x, x ∈ P.toFun ⁻¹' range γ → ∀ t : ℝ,
       p x = Circle.exp (2 * Real.pi * t) ↔ P.toFun x = γ t := by
     intro x hx t
     obtain ⟨s, hsx⟩ := hx
-    rw [hspec x ⟨s, hsx⟩ s hsx, circleExp_eq_iff_ZSP35, ← hsx]
+    rw [hspec x ⟨s, hsx⟩ s hsx, circleExp_eq_iff_exists_int, ← hsx]
     constructor
     · rintro ⟨n, hn⟩
       rw [hn]
       simpa using hper.int_mul n t
     · intro h
-      exact periodic_eq_int_ZSP35 hper hinj h
+      exact periodic_eq_int hper hinj h
   have hlocal : ∀ x₀, x₀ ∈ P.toFun ⁻¹' range γ → ∃ q : M → Circle,
       ContMDiffAt I (𝓡 1) ∞ q x₀ ∧ p =ᶠ[𝓝 x₀] q ∧ Surjective (mfderiv I (𝓡 1) q x₀) := by
     intro x₀ hx₀
@@ -304,11 +304,11 @@ theorem exists_loop_circle_submersion_ZSP35
       intro h0
       apply hd t₀
       rw [hγd.deriv, h0, zero_smul]
-    obtain ⟨e, he, hev, hde⟩ := exists_local_inverse_ZSP35 ha.contDiffAt hne
+    obtain ⟨e, he, hev, hde⟩ := exists_local_inverse ha.contDiffAt hne
     obtain ⟨ε, hε, hεt⟩ := Metric.eventually_nhds_iff.mp hev
     set δ : ℝ := min ε (1 / 4) with hδ
     have hδpos : 0 < δ := lt_min hε (by norm_num)
-    obtain ⟨V, hV, hγV, hVwin⟩ := exists_window_ZSP35 hs.continuous hper hinj t₀ δ hδpos
+    obtain ⟨V, hV, hγV, hVwin⟩ := exists_window hs.continuous hper hinj t₀ δ hδpos
       (min_le_right _ _)
     set g : M → ℝ := fun x => κ (P.toFun x) with hg_def
     have hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := κ.contDiff.comp_contMDiff P.smooth
@@ -336,7 +336,7 @@ theorem exists_loop_circle_submersion_ZSP35
       change p x = Circle.exp (2 * Real.pi * e (g x))
       rw [hgx, hes]
       exact hspec x hx.1 s hsx
-    · refine surjective_mfderiv_exp_comp_ZSP35 (hg.contMDiffAt.mdifferentiableAt (by decide))
+    · refine surjective_mfderiv_exp_comp (hg.contMDiffAt.mdifferentiableAt (by decide))
         ?_ (heg.differentiableAt (by decide)) (by rw [hga]; exact hde)
       exact P.submersion i x₀ ⟨hi, hfB⟩
   refine ⟨p, ?_, ?_, hiff⟩

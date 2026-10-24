@@ -6,7 +6,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_uniform_seed_window_constants_CXSP
+theorem exists_uniform_seed_window_constants
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k0 lam0 β0 : ℝ, 0 < k0 ∧ 0 < lam0 ∧ 0 < β0 ∧
       ∀ m : ℝ, 1 / 2 ≤ m →
@@ -21,7 +21,7 @@ theorem exists_uniform_seed_window_constants_CXSP
         8 * β / lam < Δ * Real.sqrt H := by
   obtain ⟨k0, lam0, β0, hk0, hlam0, hβ0, hJ0, hHi, hlamH, hlamγ, hgrad0,
     hklam, hβH, htime0, hdrift0⟩ :=
-    exists_seed_window_constants_CXSP (M := 1) hH one_pos Ctime Cgrad hΔ hγ
+    exists_seed_window_constants (M := 1) hH one_pos Ctime Cgrad hΔ hγ
   norm_num only [mul_one] at hJ0 hgrad0 htime0
   refine ⟨k0, lam0, β0, hk0, hlam0, hβ0, ?_⟩
   intro m hm k lam β
@@ -83,7 +83,7 @@ theorem exists_uniform_seed_window_constants_CXSP
     rw [heq]
     exact hdrift0
 
-theorem exists_uniform_seed_window_scale_CXSP
+theorem exists_uniform_seed_window_scale
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k0 lam0 β0 : ℝ, 0 < k0 ∧ 0 < lam0 ∧ 0 < β0 ∧
       ∀ m : ℝ, 1 / 2 ≤ m → ∀ r t : ℝ, 0 < r → 2 * r ^ 2 < t →
@@ -99,12 +99,12 @@ theorem exists_uniform_seed_window_scale_CXSP
         (2 * Real.sqrt 3 * (4 * m + max (8 * m) (2 * Real.exp 4))) * Q ≤ K ∧
         (Ctime : ℝ) * (m * Q) * tau ≤ 1 / 2 ∧ 8 * tau / ell < Δ * r := by
   obtain ⟨k0, lam0, β0, hk0, hlam0, hβ0, hconst⟩ :=
-    exists_uniform_seed_window_constants_CXSP hH Ctime Cgrad hΔ hγ
+    exists_uniform_seed_window_constants hH Ctime Cgrad hΔ hγ
   refine ⟨k0, lam0, β0, hk0, hlam0, hβ0, ?_⟩
   intro m hm r t hr ht
   obtain ⟨_hk, hlam, hβ, hJ, hHi, hlamH, hlamγ, hgrad, hklam, hβH, htime, hdrift⟩ :=
     hconst m hm
-  exact seed_window_scale_of_constants_CXSP hH (by linarith) Ctime Cgrad hlam hβ hJ hHi
+  exact seed_window_scale_of_constants hH (by linarith) Ctime Cgrad hlam hβ hJ hHi
     hlamH hlamγ hgrad hklam hβH htime hdrift r t hr ht
 
 end DifferentialGeometry.RicciFlow.LongTime

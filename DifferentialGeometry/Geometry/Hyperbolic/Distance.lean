@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem edist_cusp_ray_le_S26 (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz : 0 ≤ z) :
+theorem edist_cusp_ray_le (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz : 0 ≤ z) :
     riemannianEDistOf H.metric (T.cuspMap i (θ, halfSpaceOneLift 0))
       (T.cuspMap i (θ, halfSpaceOneLift z)) ≤ ENNReal.ofReal z := by
   let σ : ℝ → CuspHalfSpace := fun r => (θ, halfSpaceOneLift r)
@@ -73,7 +74,7 @@ theorem edist_cusp_ray_le_S26 (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} 
   have hd := riemannianEDistOf_le_of_curve_speed_bound H.metric hz hc hspeed
   simpa [σ, Function.comp] using hd
 
-theorem exists_edist_core_le_S26 (x : H.Carrier) :
+theorem exists_edist_core_le (x : H.Carrier) :
     ∃ D : ℝ, ∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal D := by
   have hK : IsCompact (range T.inclusion) := isCompact_range T.inclusion.continuous
   have hcont : Continuous fun p => (riemannianEDistOf H.metric x p).toReal :=
@@ -84,10 +85,10 @@ theorem exists_edist_core_le_S26 (x : H.Carrier) :
   rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top H.metric x p)]
   exact ENNReal.ofReal_le_ofReal (hD ⟨p, hp, rfl⟩)
 
-theorem exists_edist_cusp_le_S26 (x : H.Carrier) (i : Fin T.count) :
+theorem exists_edist_cusp_le (x : H.Carrier) (i : Fin T.count) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ q : CuspHalfSpace,
       riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (D + q.2.val 0) := by
-  obtain ⟨D, hD⟩ := exists_edist_core_le_S26 T x
+  obtain ⟨D, hD⟩ := exists_edist_core_le T x
   refine ⟨max D 0, le_max_right _ _, fun q => ?_⟩
   have hz : 0 ≤ q.2.val 0 := q.2.2
   have hq : q = (q.1, halfSpaceOneLift (q.2.val 0)) := by
@@ -106,7 +107,7 @@ theorem exists_edist_cusp_le_S26 (x : H.Carrier) (i : Fin T.count) :
     rw [hh]
   have h1 := riemannianEDistOf_triangle H.metric x (T.cuspMap i (q.1, halfSpaceOneLift 0))
     (T.cuspMap i q)
-  have h2 := edist_cusp_ray_le_S26 T i q.1 hz
+  have h2 := edist_cusp_ray_le T i q.1 hz
   have h3 := hD (T.inclusion (T.boundary.torusMap i q.1)) (mem_range_self _)
   rw [← h0] at h3
   rw [← hq] at h2

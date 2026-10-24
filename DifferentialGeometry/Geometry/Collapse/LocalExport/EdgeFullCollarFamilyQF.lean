@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
+theorem normalized_low_collar_clauses (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {A O : Set M} {F ρ : M → ℝ} {p : M}
     {Δ ε μ : ℝ} {Λ : ℝ≥0} (hρpos : ∀ x, 0 < ρ x) (hΔ : 0 < Δ) (hε : 0 < ε) (hε1 : ε < 1 / 100)
     (hμ1 : μ ≤ 1 / 100) (hlam : 100 * Δ * Λ ≤ 1 / 100) (hO : IsOpen O)
@@ -98,18 +98,15 @@ theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
       infDist y A ≤ 21 / 2 * Δ} := fun y hy => ⟨hy.1, by linarith [hy.2.1], hy.2.2⟩
   refine ⟨fun x => ?_, ⟨O, hO, fun y hy => hCOR (hband y hy), hFO.div_const _⟩,
     fun y hy u hu => ?_, fun y hy => ?_, fun x hx hxA => ?_⟩
-  ·
-    rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
+  · rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
       div_lt_iff₀ hr]
     have h := hval x
     linarith
-  ·
-    have hu' : u ∈ minimizingDirectionsTo gR hnR A y := by
+  · have hu' : u ∈ minimizingDirectionsTo gR hnR A y := by
       rw [Bundle.ContMDiffRiemannianMetric.minimizingDirectionsTo_eq_setOf_expMap gR hnR A y]
       exact hu
     exact hgradR y (hCC (hband y hy)) u hu'
-  ·
-    have hyO : y ∈ O := hCOR (hband y hy)
+  · have hyO : y ∈ O := hCOR (hband y hy)
     have hFd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => F x / ρ p) y :=
       (((hFO.div_const (ρ p)) y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
     have hρd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => ρ x / ρ p) y :=
@@ -138,8 +135,7 @@ theorem normalized_edge_lfr27_clauses_QF (g : SmoothRiemannianMetric I M)
         have hΛ0 : (0 : ℝ) ≤ Λ := Λ.coe_nonneg
         have hk := mul_nonneg (mul_nonneg hΔ.le hΛ0) (by linarith : (0 : ℝ) ≤ 16 - 40 * ε)
         nlinarith
-  ·
-    have hx' : x ∈ @ball M m.toPseudoMetricSpace p (20 * (Δ * ρ p)) := by
+  · have hx' : x ∈ @ball M m.toPseudoMetricSpace p (20 * (Δ * ρ p)) := by
       have h : (ρ p)⁻¹ * @dist M m.toDist x p < 20 * Δ := hx
       change @dist M m.toDist x p < 20 * (Δ * ρ p)
       rw [← div_eq_inv_mul, div_lt_iff₀ hr] at h
@@ -161,7 +157,7 @@ section Family
 
 universe uE uH uM uY
 
-theorem exists_edge_full_collar_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
+theorem exists_edge_full_collar_family_with_low_collar_smoothing {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -288,10 +284,10 @@ theorem exists_edge_full_collar_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : 
   obtain ⟨F, O, hO, hFO, hF0, hFL, -, hcent⟩ :=
     exists_shared_low_collar_smoothing g hEnorm hA hP hρpos hΔpos hτ hτsmall hQp hdist hheight
       hcover hpA hborder hbordercover hκ hκΔ
-      (fun p hp z hz => hsec p hp z (ball_subset_ball (by nlinarith [hρpos p]) hz))
+      (fun p hp z hz => hsec p hp z (_root_.Metric.ball_subset_ball (by nlinarith [hρpos p]) hz))
       hε hε1 hμ (by linarith) hθ hρ hρs (by linarith)
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1,
-    normalized_edge_lfr27_clauses_QF g hEnorm hρpos hΔpos hε hε1 (by linarith) (by linarith) hO hFO
+    normalized_low_collar_clauses g hEnorm hρpos hΔpos hε hε1 (by linarith) (by linarith) hO hFO
       hF0 hFL hρ hρs (hcent p hp).1 (hcent p hp).2.1 (hcent p hp).2.2.1 (hcent p hp).2.2.2.1, ?_⟩⟩
   obtain ⟨-, hCO, hgrad, -⟩ := hcent p hp
   have hr : 0 < ρ p := hρpos p
@@ -323,7 +319,7 @@ theorem exists_edge_full_collar_family_QF {β γ : ℝ} (hβ : 0 < β) (hβγ : 
     rw [hQα z hz, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
   have hfval' : ∀ x ∈ ball p (100 * Δ), |f x - ((fun z => (ρ p)⁻¹ • Q p z) x).fst| ≤ μ * Δ := by
     intro z hz
-    rw [hQα' z (ball_subset_ball (by linarith) hz)]
+    rw [hQα' z (_root_.Metric.ball_subset_ball (by linarith) hz)]
     exact hfval z hz
   exact hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1 (hττ₀.trans (min_le_left _ _)) hκ
     (hκκ₀.trans (min_le_left _ _)) hb hbb₀ hlam hbudget E H I M gR hnR Y p y₀ α

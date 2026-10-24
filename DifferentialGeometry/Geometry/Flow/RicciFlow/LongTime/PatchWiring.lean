@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,21 +13,21 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem window_data_S61 {T : ℝ} (hT : 0 < T) (N' : ℕ) {t : ℝ} (htN : dyadicTime_CX5 T N' < t)
-    (j : ℕ) (htj : dyadicTime_CX5 T j < t) (htj1 : t ≤ dyadicTime_CX5 T (j + 1)) {a₀ b₀ : ℝ}
+theorem window_data {T : ℝ} (hT : 0 < T) (N' : ℕ) {t : ℝ} (htN : dyadicTime T N' < t)
+    (j : ℕ) (htj : dyadicTime T j < t) (htj1 : t ≤ dyadicTime T (j + 1)) {a₀ b₀ : ℝ}
     (ha₀ : a₀ < t) (hb₀ : t < b₀) :
-    ∃ a b : ℝ, T < a ∧ a₀ ≤ a ∧ dyadicTime_CX5 T N' ≤ a ∧ a < t ∧ t < b ∧ b ≤ b₀ ∧
-      ((t < dyadicTime_CX5 T (j + 1) ∧
-        (∀ k : ℕ, dyadicTime_CX5 T k < b → a < dyadicTime_CX5 T (k + 1) → k = j) ∧
-        (∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → dyadicTime_CX5 T (k + 1) < b → False)) ∨
-       (t = dyadicTime_CX5 T (j + 1) ∧
-        (∀ k : ℕ, dyadicTime_CX5 T k < b → a < dyadicTime_CX5 T (k + 1) → k = j ∨ k = j + 1) ∧
-        (∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → dyadicTime_CX5 T (k + 1) < b → k = j))) ∧
-      ∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → N' ≤ k := by
-  have hmono := dyadicTime_strictMono_CX5 hT
-  obtain ⟨j', a, b, hTa, ha0, hat, htb, hbb, hj1, hj2, hwin⟩ := exists_windows_S49 hT
+    ∃ a b : ℝ, T < a ∧ a₀ ≤ a ∧ dyadicTime T N' ≤ a ∧ a < t ∧ t < b ∧ b ≤ b₀ ∧
+      ((t < dyadicTime T (j + 1) ∧
+        (∀ k : ℕ, dyadicTime T k < b → a < dyadicTime T (k + 1) → k = j) ∧
+        (∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → False)) ∨
+       (t = dyadicTime T (j + 1) ∧
+        (∀ k : ℕ, dyadicTime T k < b → a < dyadicTime T (k + 1) → k = j ∨ k = j + 1) ∧
+        (∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → k = j))) ∧
+      ∀ k : ℕ, a < dyadicTime T (k + 1) → N' ≤ k := by
+  have hmono := dyadicTime_strictMono hT
+  obtain ⟨j', a, b, hTa, ha0, hat, htb, hbb, hj1, hj2, hwin⟩ := exists_windows hT
     (lt_of_le_of_lt (by simpa using hmono.monotone (Nat.zero_le N')) htN)
-    (a₀ := max a₀ (dyadicTime_CX5 T N')) (b₀ := b₀) (max_lt ha₀ htN) hb₀
+    (a₀ := max a₀ (dyadicTime T N')) (b₀ := b₀) (max_lt ha₀ htN) hb₀
   have hjj : j' = j := by
     have h1 : j < j' + 1 := hmono.lt_iff_lt.1 (htj.trans_le hj2)
     have h2 : j' < j + 1 := hmono.lt_iff_lt.1 (hj1.trans_le htj1)
@@ -38,12 +39,12 @@ theorem window_data_S61 {T : ℝ} (hT : 0 < T) (N' : ℕ) {t : ℝ} (htN : dyadi
   have h := hmono.lt_iff_lt.1 (((le_max_right _ _).trans ha0).trans_lt hk)
   omega
 
-theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem persistentModelPatch_of_windows {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (H : FiniteVolumeHyperbolicModel.{u}) {T start : ℝ} (hT : 0 < T) (hTs : T ≤ start)
     (α θ : ℝ → ℝ) (B : ℝ) (hB : 0 ≤ B) (hθ : ContDiff ℝ ∞ θ)
     (hθrange : ∀ s, θ s ∈ Icc (0 : ℝ) 1) (hθ0 : ∀ s, s ≤ 7 / 4 → θ s = 0)
     (hθ1 : ∀ s, 15 / 8 ≤ s → θ s = 1) (hθderiv : ∀ s, |deriv θ s| ≤ B)
-    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
+    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
     (hη : ∀ j, 0 ≤ η j) (hηt : Tendsto η atTop (𝓝 0)) (hρ : Tendsto ρ atTop atTop)
@@ -52,17 +53,17 @@ theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.
     (hE0 : ∀ j p, E j (0, p) = p)
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hispeed : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
-      let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => E j (r, p)) μ (timeVector_CX5 μ);
+      let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => E j (r, p)) μ (timeVector μ);
       H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2)
-    (hend : ∀ j (h1 : dyadicTime_CX5 T (j + 1) ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)))
-      (h2 : dyadicTime_CX5 T (j + 1) ∈ Icc (dyadicTime_CX5 T (j + 1)) (dyadicTime_CX5 T (j + 1 + 1))),
+    (hend : ∀ j (h1 : dyadicTime T (j + 1) ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)))
+      (h2 : dyadicTime T (j + 1) ∈ Icc (dyadicTime T (j + 1)) (dyadicTime T (j + 1 + 1))),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j), f j _ h1 (E j (1, p)) = f (j + 1) _ h2 p)
-    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
-    (hbudget : ∀ t, start ≤ t → 4 * B * η (dyadicIndex_CX5 T t) < α t)
-    (hlift0 : ∀ j (s : ℝ), s ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
+        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+    (hbudget : ∀ t, start ≤ t → 4 * B * η (dyadicIndex T t) < α t)
+    (hlift0 : ∀ j (s : ℝ), s ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
         (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
         (_ : b ≤ (F.tower.history n).horizon)
@@ -72,58 +73,58 @@ theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.
         (φ : H.Carrier → (F.tower.history n).toHistory.backwardSurvivorDomain first last ordered),
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
         ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ioo a b)
-          (hrs : (r : ℝ) ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+          (hrs : (r : ℝ) ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
           HEq ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
             ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2 (φ p))
             (f j r hrs p)) :
     ∃ Ω : TopologicalSpace.Opens (ℝ × H.Carrier),
-      (∀ m : ℕ, ∃ τ : ℝ, ∀ t, τ < t → riemannianBallOf H.metric H.basepoint m ⊆ sourceSlice_CX5 Ω t) ∧
+      (∀ m : ℕ, ∃ τ : ℝ, ∀ t, τ < t → riemannianBallOf H.metric H.basepoint m ⊆ sourceSlice Ω t) ∧
       ∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
-        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-          Nonempty (PersistentModelPatch F H start α (sourceSlice_CX5 Ω')
-            (fun t ht => smoothedPhysicalMap_CX5 H T hT θ f E t (hTs.trans ht)) t x) := by
+        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
+          Nonempty (PersistentModelPatch F H start α (sourceSlice Ω')
+            (fun t ht => smoothedPhysicalMap H T hT θ f E t (hTs.trans ht)) t x) := by
   classical
-  choose N₀ hN₀ using fun m : ℕ => exists_exhaustionIndex_S49 hρ m
+  choose N₀ hN₀ using fun m : ℕ => exists_exhaustionIndex hρ m
   obtain ⟨J, hJ⟩ : ∃ J : ℕ, ∀ j, J ≤ j → η j ≤ 1 :=
     eventually_atTop.1 (hηt.eventually (eventually_le_nhds (by norm_num : (0 : ℝ) < 1)))
   let Ub : ℕ → TopologicalSpace.Opens H.Carrier := fun m =>
-    ⟨riemannianBallOf H.metric H.basepoint m, isOpen_riemannianBallOf_S61 H _⟩
-  have hmono := dyadicTime_strictMono_CX5 hT
-  refine ⟨exhaustionSpaceTime_CX5 Ub (fun m => dyadicTime_CX5 T (max (N₀ m) J)),
-    fun m => ⟨dyadicTime_CX5 T (max (N₀ m) J), fun t ht p hp =>
-      exhaustionSpaceTime_contains_CX5 Ub _ m ht hp⟩, ?_⟩
+    ⟨riemannianBallOf H.metric H.basepoint m, isOpen_riemannianBallOf H _⟩
+  have hmono := dyadicTime_strictMono hT
+  refine ⟨exhaustionSpaceTime Ub (fun m => dyadicTime T (max (N₀ m) J)),
+    fun m => ⟨dyadicTime T (max (N₀ m) J), fun t ht p hp =>
+      exhaustionSpaceTime_contains Ub _ m ht hp⟩, ?_⟩
   intro Ω' hle t _ x hx
-  have hΩ : (t, x) ∈ ⋃ n, Ioi (dyadicTime_CX5 T (max (N₀ n) J)) ×ˢ (Ub n : Set H.Carrier) :=
+  have hΩ : (t, x) ∈ ⋃ n, Ioi (dyadicTime T (max (N₀ n) J)) ×ˢ (Ub n : Set H.Carrier) :=
     hle (show (t, x) ∈ Ω' from hx)
   obtain ⟨m, hm⟩ := Set.mem_iUnion.1 hΩ
-  have htN : dyadicTime_CX5 T (max (N₀ m) J) < t := hm.1
+  have htN : dyadicTime T (max (N₀ m) J) < t := hm.1
   have hNm : ∀ k, max (N₀ m) J ≤ k → (m : ℝ) ≤ ρ k ∧ η k ≤ 1 := fun k hk =>
     ⟨hN₀ m k ((le_max_left _ _).trans hk), hJ k ((le_max_right _ _).trans hk)⟩
   have hT0 : T < t := lt_of_le_of_lt (by simpa using hmono.monotone (Nat.zero_le (max (N₀ m) J))) htN
-  obtain ⟨j, -, -, -, -, -, -, -, hj1, hj2, -⟩ := exists_windows_S49 hT hT0
+  obtain ⟨j, -, -, -, -, -, -, -, hj1, hj2, -⟩ := exists_windows hT hT0
     (a₀ := t - 1) (b₀ := t + 1) (by linarith) (by linarith)
   let Um : Set H.Carrier := riemannianBallOf H.metric H.basepoint m
   rcases hj2.lt_or_eq with hlt | heq
   · obtain ⟨n, first, last, ordered, aL, bL, hsL, hsL', hbL, stagesL, φ, hφ, hheq⟩ :=
       hlift0 j t ⟨hj1.le, hj2⟩
     obtain ⟨a₁, b₁, U, ha₁, ha₁t, htb₁, hb₁, hxU, hbox⟩ :=
-      exists_sourceBox_CX5 Ω' (hT.trans hT0) hsL' (show (t, x) ∈ Ω' from hx)
-    obtain ⟨a, b, hTa, ha0, hNa, hat, htb, hbb, hwin, hge⟩ := window_data_S61 hT
+      exists_sourceBox Ω' (hT.trans hT0) hsL' (show (t, x) ∈ Ω' from hx)
+    obtain ⟨a, b, hTa, ha0, hNa, hat, htb, hbb, hwin, hge⟩ := window_data hT
       (max (N₀ m) J) htN j hj1 hj2 (a₀ := max a₁ aL) (b₀ := b₁) (max_lt ha₁t hsL) htb₁
     have hbl : aL ≤ a := (le_max_right _ _).trans ha0
     have ha₁a : a₁ ≤ a := (le_max_left _ _).trans ha0
     have hbL' : b ≤ bL := hbb.trans hb₁
     have hwid : ∀ r : ℝ, r ∈ Ioo a b → r ∈ Ioo aL bL := fun r hr =>
       ⟨hbl.trans_lt hr.1, hr.2.trans_le hbL'⟩
-    have hnojoin : ∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → dyadicTime_CX5 T (k + 1) < b → False := by
+    have hnojoin : ∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → False := by
       rcases hwin with ⟨_, _, h⟩ | ⟨h, _, _⟩
       · exact h
       · exact absurd h hlt.ne
-    exact patch_core_S61 F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
+    exact patch_core F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
       hsupp hispeed hend hacc hbudget Ω' t x j m n first last ordered a b hTa hat htb
       (hbb.trans (hb₁.trans hbL))
-      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf_S61 H _)⟩ ⟨hxU, hm.2⟩
+      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf H _)⟩ ⟨hxU, hm.2⟩
       (fun s hs => Set.inter_subset_left.trans
         (hbox s ⟨ha₁a.trans_lt hs.1, hs.2.trans_le (hbb)⟩))
       Set.inter_subset_right
@@ -131,24 +132,24 @@ theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.
       (fun r hr => stagesL r (hwid r hr)) hwin φ φ hφ
       (fun r hr hrs p hp => hheq r (hwid r hr) hrs p hp)
       (fun h2b _ => (hnojoin j (hat.trans_le hj2) h2b).elim)
-  · have hjt1 : dyadicTime_CX5 T j ≤ dyadicTime_CX5 T (j + 1) := (hmono (Nat.lt_succ_self j)).le
-    have hjt2 : dyadicTime_CX5 T (j + 1) ≤ dyadicTime_CX5 T (j + 1 + 1) :=
+  · have hjt1 : dyadicTime T j ≤ dyadicTime T (j + 1) := (hmono (Nat.lt_succ_self j)).le
+    have hjt2 : dyadicTime T (j + 1) ≤ dyadicTime T (j + 1 + 1) :=
       (hmono (Nat.lt_succ_self (j + 1))).le
-    obtain ⟨a₁, b₁, hs₁, hs₁', n₁, hb₁, hu₁⟩ := lift_uniform_S55 F
+    obtain ⟨a₁, b₁, hs₁, hs₁', n₁, hb₁, hu₁⟩ := lift_uniform F
       (riemannianBallOf H.metric H.basepoint (4 * ρ j))
-      (Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)))
+      (Icc (dyadicTime T j) (dyadicTime T (j + 1)))
       (fun r => (postStage F.observation r).Carrier) (fun r hr => f j r hr) t
       (hlift0 j t ⟨hj1.le, hj2⟩)
-    obtain ⟨a₂, b₂, hs₂, hs₂', n₂, hb₂, hu₂⟩ := lift_uniform_S55 F
+    obtain ⟨a₂, b₂, hs₂, hs₂', n₂, hb₂, hu₂⟩ := lift_uniform F
       (riemannianBallOf H.metric H.basepoint (4 * ρ (j + 1)))
-      (Icc (dyadicTime_CX5 T (j + 1)) (dyadicTime_CX5 T (j + 1 + 1)))
+      (Icc (dyadicTime T (j + 1)) (dyadicTime T (j + 1 + 1)))
       (fun r => (postStage F.observation r).Carrier) (fun r hr => f (j + 1) r hr) t
       (hlift0 (j + 1) t ⟨heq.ge, heq ▸ hjt2⟩)
     obtain ⟨first₁, last₁, ordered₁, stages₁, φ₁, hφ₁, hheq₁⟩ := hu₁ (max n₁ n₂) (le_max_left _ _)
     obtain ⟨first₂, last₂, ordered₂, stages₂, φ₂, hφ₂, hheq₂⟩ := hu₂ (max n₁ n₂) (le_max_right _ _)
     obtain ⟨a₃, b₃, U, ha₃, ha₃t, htb₃, hb₃, hxU, hbox⟩ :=
-      exists_sourceBox_CX5 Ω' (hT.trans hT0) (lt_min hs₁' hs₂') (show (t, x) ∈ Ω' from hx)
-    obtain ⟨a, b, hTa, ha0, hNa, hat, htb, hbb, hwin, hge⟩ := window_data_S61 hT
+      exists_sourceBox Ω' (hT.trans hT0) (lt_min hs₁' hs₂') (show (t, x) ∈ Ω' from hx)
+    obtain ⟨a, b, hTa, ha0, hNa, hat, htb, hbb, hwin, hge⟩ := window_data hT
       (max (N₀ m) J) htN j hj1 hj2 (a₀ := max (max a₃ a₁) a₂) (b₀ := b₃)
       (max_lt (max_lt ha₃t hs₁) hs₂) htb₃
     have ha₃a : a₃ ≤ a := ((le_max_left _ _).trans (le_max_left _ _)).trans ha0
@@ -173,25 +174,25 @@ theorem persistentModelPatch_of_windows_S61 {P : OrientedThreeStage.{u}} {g : P.
     have o : max first₁ first₂ ≤ min last₁ last₂ :=
       le_trans (max_le hc₁.1 hc₂.1) (le_min hc₁.2 hc₂.2)
     let K := (F.tower.history (max n₁ n₂)).toHistory
-    exact patch_core_S61 F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
+    exact patch_core F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
       hsupp hispeed hend hacc hbudget Ω' t x j m (max n₁ n₂) (max first₁ first₂)
       (min last₁ last₂) o a b hTa hat htb hbN
-      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf_S61 H _)⟩ ⟨hxU, hm.2⟩
+      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf H _)⟩ ⟨hxU, hm.2⟩
       (fun s hs => Set.inter_subset_left.trans
         (hbox s ⟨ha₃a.trans_lt hs.1, hs.2.trans_le hbb⟩))
       Set.inter_subset_right
       (fun k _ h2 => (hNm k (hge k h2)).1) (fun k _ h2 => (hNm k (hge k h2)).2)
       (fun r hr => ⟨max_le (stages₁ r (hw1 r.1 hr)).1 (stages₂ r (hw2 r.1 hr)).1,
         le_min (stages₁ r (hw1 r.1 hr)).2 (stages₂ r (hw2 r.1 hr)).2⟩) hwin
-      (fun x => survivorRestrict_S49 K ordered₁ o (le_max_left _ _) (min_le_left _ _) (φ₁ x))
-      (fun x => survivorRestrict_S49 K ordered₂ o (le_max_right _ _) (min_le_right _ _) (φ₂ x))
-      ((contMDiff_survivorRestrict_S49 K ordered₁ o (le_max_left _ _)
+      (fun x => survivorRestrict K ordered₁ o (le_max_left _ _) (min_le_left _ _) (φ₁ x))
+      (fun x => survivorRestrict K ordered₂ o (le_max_right _ _) (min_le_right _ _) (φ₂ x))
+      ((contMDiff_survivorRestrict K ordered₁ o (le_max_left _ _)
         (min_le_left _ _)).comp_contMDiffOn hφ₁)
-      (fun r hr hrs p hp => (heq_of_eq (backwardSurvivorMap_survivorRestrict_S49 K ordered₁ o
+      (fun r hr hrs p hp => (heq_of_eq (backwardSurvivorMap_survivorRestrict K ordered₁ o
         (le_max_left _ _) (min_le_left _ _) _ _ _ (φ₁ p))).trans (hheq₁ r (hw1 r.1 hr) hrs p hp))
-      (fun _ _ => ⟨(contMDiff_survivorRestrict_S49 K ordered₂ o (le_max_right _ _)
+      (fun _ _ => ⟨(contMDiff_survivorRestrict K ordered₂ o (le_max_right _ _)
         (min_le_right _ _)).comp_contMDiffOn hφ₂,
-        fun r hr hrs p hp => (heq_of_eq (backwardSurvivorMap_survivorRestrict_S49 K ordered₂ o
+        fun r hr hrs p hp => (heq_of_eq (backwardSurvivorMap_survivorRestrict K ordered₂ o
           (le_max_right _ _) (min_le_right _ _) _ _ _ (φ₂ p))).trans
           (hheq₂ r (hw2 r.1 hr) hrs p hp)⟩)
 

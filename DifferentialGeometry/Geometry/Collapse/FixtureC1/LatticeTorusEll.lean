@@ -16,154 +16,154 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
-theorem exists_lift_of_dist_lt_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) (q : Tor_FXC1 Λ) {r : ℝ}
-    (h : dist (torPi_FXC1 Λ x) q < r) : ∃ y, torPi_FXC1 Λ y = q ∧ ‖x - y‖ < r := by
+theorem exists_lift_of_dist_lt (Λ : TorusPeriods) (x : E3) (q : Tor Λ) {r : ℝ}
+    (h : dist (torPi Λ x) q < r) : ∃ y, torPi Λ y = q ∧ ‖x - y‖ < r := by
   by_contra hcon
   simp only [not_exists, not_and, not_lt] at hcon
-  obtain ⟨y₀, rfl⟩ := torPi_surjective_FXC1 Λ q
-  have hle := le_dist_of_ofReal_le_FXC1 Λ _ _ r
-    (le_edist_torPi_FXC1 Λ x y₀ r fun n =>
-      hcon (y₀ + latticeVec_FXC1 Λ n) (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm)
+  obtain ⟨y₀, rfl⟩ := torPi_surjective Λ q
+  have hle := le_dist_of_ofReal_le Λ _ _ r
+    (le_edist_torPi Λ x y₀ r fun n =>
+      hcon (y₀ + latticeVec Λ n) (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm)
   exact absurd h (not_lt.mpr hle)
 
-def ellDom_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) : Set E3 :=
-  {y | ‖planeL_FXC1 (y - pt)‖ < planePeriod_FXC1 Λ / 2}
+def ellDom (Λ : TorusPeriods) (pt : E3) : Set E3 :=
+  {y | ‖planeL (y - pt)‖ < planePeriod Λ / 2}
 
-theorem isOpen_ellDom_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) : IsOpen (ellDom_FXC1 Λ pt) :=
-  isOpen_lt (planeL_FXC1.continuous.comp (continuous_id.sub continuous_const)).norm
+theorem isOpen_ellDom (Λ : TorusPeriods) (pt : E3) : IsOpen (ellDom Λ pt) :=
+  isOpen_lt (planeL.continuous.comp (continuous_id.sub continuous_const)).norm
     continuous_const
 
-theorem planeL_eq_of_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) {pt y y' : E3}
-    (hy : y ∈ ellDom_FXC1 Λ pt) (hy' : y' ∈ ellDom_FXC1 Λ pt)
-    (h : torPi_FXC1 Λ y = torPi_FXC1 Λ y') : planeL_FXC1 y = planeL_FXC1 y' := by
+theorem planeL_eq_of_torPi_eq (Λ : TorusPeriods) {pt y y' : E3}
+    (hy : y ∈ ellDom Λ pt) (hy' : y' ∈ ellDom Λ pt)
+    (h : torPi Λ y = torPi Λ y') : planeL y = planeL y' := by
   obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp h
   by_cases hz : n.toInts 0 = 0 ∧ n.toInts 1 = 0
-  · rw [hn, map_add, planeL_latticeVec_eq_zero_FXC1 Λ n hz.1 hz.2, add_zero]
+  · rw [hn, map_add, planeL_latticeVec_eq_zero Λ n hz.1 hz.2, add_zero]
   · exfalso
-    have hp := planePeriod_le_norm_planeL_latticeVec_FXC1 Λ n (by tauto)
-    have e : planeL_FXC1 (latticeVec_FXC1 Λ n) =
-        planeL_FXC1 (y' - pt) - planeL_FXC1 (y - pt) := by
+    have hp := planePeriod_le_norm_planeL_latticeVec Λ n (by tauto)
+    have e : planeL (latticeVec Λ n) =
+        planeL (y' - pt) - planeL (y - pt) := by
       rw [← map_sub, show y' - pt - (y - pt) = y' - y by abel, hn]; congr 1; abel
-    have h2 : ‖planeL_FXC1 (latticeVec_FXC1 Λ n)‖ ≤
-        ‖planeL_FXC1 (y' - pt)‖ + ‖planeL_FXC1 (y - pt)‖ := by
+    have h2 : ‖planeL (latticeVec Λ n)‖ ≤
+        ‖planeL (y' - pt)‖ + ‖planeL (y - pt)‖ := by
       rw [e]; exact norm_sub_le _ _
-    have h3 : ‖planeL_FXC1 (y' - pt)‖ < planePeriod_FXC1 Λ / 2 := hy'
-    have h4 : ‖planeL_FXC1 (y - pt)‖ < planePeriod_FXC1 Λ / 2 := hy
+    have h3 : ‖planeL (y' - pt)‖ < planePeriod Λ / 2 := hy'
+    have h4 : ‖planeL (y - pt)‖ < planePeriod Λ / 2 := hy
     linarith
 
 open scoped Classical in
-def ell_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q : Tor_FXC1 Λ) : ℝ² :=
-  if h : ∃ y ∈ ellDom_FXC1 Λ pt, torPi_FXC1 Λ y = q then planeL_FXC1 (h.choose - pt) else 0
+def ell (Λ : TorusPeriods) (pt : E3) (q : Tor Λ) : ℝ² :=
+  if h : ∃ y ∈ ellDom Λ pt, torPi Λ y = q then planeL (h.choose - pt) else 0
 
-theorem ell_torPi_FXC1 (Λ : TorusPeriods_FXC1) {pt y : E3} (hy : y ∈ ellDom_FXC1 Λ pt) :
-    ell_FXC1 Λ pt (torPi_FXC1 Λ y) = planeL_FXC1 (y - pt) := by
-  have hex : ∃ y' ∈ ellDom_FXC1 Λ pt, torPi_FXC1 Λ y' = torPi_FXC1 Λ y := ⟨y, hy, rfl⟩
-  unfold ell_FXC1
+theorem ell_torPi (Λ : TorusPeriods) {pt y : E3} (hy : y ∈ ellDom Λ pt) :
+    ell Λ pt (torPi Λ y) = planeL (y - pt) := by
+  have hex : ∃ y' ∈ ellDom Λ pt, torPi Λ y' = torPi Λ y := ⟨y, hy, rfl⟩
+  unfold ell
   split
   · rename_i h
     obtain ⟨hc1, hc2⟩ := h.choose_spec
-    rw [map_sub, map_sub, planeL_eq_of_torPi_eq_FXC1 Λ hc1 hy hc2]
+    rw [map_sub, map_sub, planeL_eq_of_torPi_eq Λ hc1 hy hc2]
   · rename_i h
     exact absurd hex h
 
-theorem ell_base_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) : ell_FXC1 Λ pt (torPi_FXC1 Λ pt) = 0 := by
-  have hp : pt ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (pt - pt)‖ < _
+theorem ell_base (Λ : TorusPeriods) (pt : E3) : ell Λ pt (torPi Λ pt) = 0 := by
+  have hp : pt ∈ ellDom Λ pt := by
+    change ‖planeL (pt - pt)‖ < _
     rw [sub_self, map_zero, norm_zero]
-    exact half_pos (planePeriod_pos_FXC1 Λ)
-  rw [ell_torPi_FXC1 Λ hp, sub_self, map_zero]
+    exact half_pos (planePeriod_pos Λ)
+  rw [ell_torPi Λ hp, sub_self, map_zero]
 
-theorem contMDiffOn_ell_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (ell_FXC1 Λ pt) (torPi_FXC1 Λ '' ellDom_FXC1 Λ pt) := by
-  refine (torPi_isLocalDiffeomorph_FXC1 Λ).contMDiffOn_of_comp (isOpen_ellDom_FXC1 Λ pt) ?_
-  have hs : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (fun y : E3 => planeL_FXC1 (y - pt)) :=
-    (planeL_FXC1.contDiff.comp (contDiff_id.sub contDiff_const)).contMDiff
-  exact hs.contMDiffOn.congr fun y hy => ell_torPi_FXC1 Λ hy
+theorem contMDiffOn_ell (Λ : TorusPeriods) (pt : E3) :
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (ell Λ pt) (torPi Λ '' ellDom Λ pt) := by
+  refine (torPi_isLocalDiffeomorph Λ).contMDiffOn_of_comp (isOpen_ellDom Λ pt) ?_
+  have hs : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (fun y : E3 => planeL (y - pt)) :=
+    (planeL.contDiff.comp (contDiff_id.sub contDiff_const)).contMDiff
+  exact hs.contMDiffOn.congr fun y hy => ell_torPi Λ hy
 
-theorem isOpen_image_ellDom_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) :
-    IsOpen (torPi_FXC1 Λ '' ellDom_FXC1 Λ pt) :=
-  (torPi_isLocalDiffeomorph_FXC1 Λ).isLocalHomeomorph.isOpenMap _ (isOpen_ellDom_FXC1 Λ pt)
+theorem isOpen_image_ellDom (Λ : TorusPeriods) (pt : E3) :
+    IsOpen (torPi Λ '' ellDom Λ pt) :=
+  (torPi_isLocalDiffeomorph Λ).isLocalHomeomorph.isOpenMap _ (isOpen_ellDom Λ pt)
 
-theorem surjective_mfderiv_ell_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) {y : E3}
-    (hy : y ∈ ellDom_FXC1 Λ pt) :
-    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ pt) (torPi_FXC1 Λ y)) := by
-  have hmem : torPi_FXC1 Λ y ∈ torPi_FXC1 Λ '' ellDom_FXC1 Λ pt := ⟨y, hy, rfl⟩
-  have hell : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ pt) (torPi_FXC1 Λ y) :=
-    ((contMDiffOn_ell_FXC1 Λ pt).contMDiffAt
-      ((isOpen_image_ellDom_FXC1 Λ pt).mem_nhds hmem)).mdifferentiableAt (by simp)
-  have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y :=
-    ((contMDiff_torPi_FXC1 Λ) y).mdifferentiableAt (by simp)
-  have hev : (ell_FXC1 Λ pt ∘ torPi_FXC1 Λ) =ᶠ[nhds y] fun z : E3 => planeL_FXC1 (z - pt) := by
-    filter_upwards [(isOpen_ellDom_FXC1 Λ pt).mem_nhds hy] with z hz
-    exact ell_torPi_FXC1 Λ hz
+theorem surjective_mfderiv_ell (Λ : TorusPeriods) (pt : E3) {y : E3}
+    (hy : y ∈ ellDom Λ pt) :
+    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ pt) (torPi Λ y)) := by
+  have hmem : torPi Λ y ∈ torPi Λ '' ellDom Λ pt := ⟨y, hy, rfl⟩
+  have hell : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ pt) (torPi Λ y) :=
+    ((contMDiffOn_ell Λ pt).contMDiffAt
+      ((isOpen_image_ellDom Λ pt).mem_nhds hmem)).mdifferentiableAt (by simp)
+  have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y :=
+    ((contMDiff_torPi Λ) y).mdifferentiableAt (by simp)
+  have hev : (ell Λ pt ∘ torPi Λ) =ᶠ[nhds y] fun z : E3 => planeL (z - pt) := by
+    filter_upwards [(isOpen_ellDom Λ pt).mem_nhds hy] with z hz
+    exact ell_torPi Λ hz
   have hcomp := mfderiv_comp y hell hpi
-  have hD : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ pt ∘ torPi_FXC1 Λ) y =
-      (planeL_FXC1 : E3 →L[ℝ] ℝ²) := by
+  have hD : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ pt ∘ torPi Λ) y =
+      (planeL : E3 →L[ℝ] ℝ²) := by
     rw [hev.mfderiv_eq, mfderiv_eq_fderiv]
-    exact ((planeL_FXC1.hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const pt))).fderiv
+    exact ((planeL.hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const pt))).fderiv
   intro v
   let v' : ℝ² := v
-  obtain ⟨u, hu⟩ : ∃ u : E3, planeL_FXC1 u = v' := by
+  obtain ⟨u, hu⟩ : ∃ u : E3, planeL u = v' := by
     refine ⟨WithLp.toLp 2 ![v' 0, v' 1, 0], ?_⟩
     ext i
     fin_cases i <;> simp
-  refine ⟨mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y u, ?_⟩
+  refine ⟨mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y u, ?_⟩
   have h2 := DFunLike.congr_fun hcomp u
   rw [hD] at h2
   exact h2.symm.trans hu
 
-theorem ell_dist_bounds_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q q' : Tor_FXC1 Λ) {r : ℝ}
-    (hr : r ≤ planePeriod_FXC1 Λ / 4) (hq : dist (torPi_FXC1 Λ pt) q < r)
-    (hq' : dist (torPi_FXC1 Λ pt) q' < r) :
-    ‖ell_FXC1 Λ pt q - ell_FXC1 Λ pt q'‖ ≤ dist q q' ∧
-      dist q q' ≤ ‖ell_FXC1 Λ pt q - ell_FXC1 Λ pt q'‖ + Λ.L 2 / 2 := by
-  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt_FXC1 Λ pt q hq
-  obtain ⟨y', rfl, hy'⟩ := exists_lift_of_dist_lt_FXC1 Λ pt q' hq'
-  have hLp := planePeriod_pos_FXC1 Λ
-  have hdy : ‖planeL_FXC1 (y - pt)‖ < r := by
+theorem ell_dist_bounds (Λ : TorusPeriods) (pt : E3) (q q' : Tor Λ) {r : ℝ}
+    (hr : r ≤ planePeriod Λ / 4) (hq : dist (torPi Λ pt) q < r)
+    (hq' : dist (torPi Λ pt) q' < r) :
+    ‖ell Λ pt q - ell Λ pt q'‖ ≤ dist q q' ∧
+      dist q q' ≤ ‖ell Λ pt q - ell Λ pt q'‖ + Λ.L 2 / 2 := by
+  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q hq
+  obtain ⟨y', rfl, hy'⟩ := exists_lift_of_dist_lt Λ pt q' hq'
+  have hLp := planePeriod_pos Λ
+  have hdy : ‖planeL (y - pt)‖ < r := by
     rw [norm_sub_rev] at hy
-    exact (norm_planeL_le_FXC1 _).trans_lt hy
-  have hdy' : ‖planeL_FXC1 (y' - pt)‖ < r := by
+    exact (norm_planeL_le _).trans_lt hy
+  have hdy' : ‖planeL (y' - pt)‖ < r := by
     rw [norm_sub_rev] at hy'
-    exact (norm_planeL_le_FXC1 _).trans_lt hy'
-  have hmy : y ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (y - pt)‖ < _
+    exact (norm_planeL_le _).trans_lt hy'
+  have hmy : y ∈ ellDom Λ pt := by
+    change ‖planeL (y - pt)‖ < _
     linarith
-  have hmy' : y' ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (y' - pt)‖ < _
+  have hmy' : y' ∈ ellDom Λ pt := by
+    change ‖planeL (y' - pt)‖ < _
     linarith
-  rw [ell_torPi_FXC1 Λ hmy, ell_torPi_FXC1 Λ hmy', ← map_sub,
+  rw [ell_torPi Λ hmy, ell_torPi Λ hmy', ← map_sub,
     show y - pt - (y' - pt) = y - y' by abel]
-  have hsep : ‖planeL_FXC1 (y - y')‖ ≤ planePeriod_FXC1 Λ / 2 := by
-    have e : planeL_FXC1 (y - y') = planeL_FXC1 (y - pt) - planeL_FXC1 (y' - pt) := by
+  have hsep : ‖planeL (y - y')‖ ≤ planePeriod Λ / 2 := by
+    have e : planeL (y - y') = planeL (y - pt) - planeL (y' - pt) := by
       rw [← map_sub]; congr 1; abel
     rw [e]
-    have := norm_sub_le (planeL_FXC1 (y - pt)) (planeL_FXC1 (y' - pt))
+    have := norm_sub_le (planeL (y - pt)) (planeL (y' - pt))
     linarith
-  exact ⟨norm_planeL_le_dist_torPi_FXC1 Λ y y' hsep, dist_torPi_le_FXC1 Λ y y'⟩
+  exact ⟨norm_planeL_le_dist_torPi Λ y y' hsep, dist_torPi_le Λ y y'⟩
 
-theorem exists_ell_eq_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (u : ℝ²)
-    (hu : ‖u‖ < planePeriod_FXC1 Λ / 2) :
-    ∃ q : Tor_FXC1 Λ, ell_FXC1 Λ pt q = u ∧ dist (torPi_FXC1 Λ pt) q ≤ ‖u‖ := by
+theorem exists_ell_eq (Λ : TorusPeriods) (pt : E3) (u : ℝ²)
+    (hu : ‖u‖ < planePeriod Λ / 2) :
+    ∃ q : Tor Λ, ell Λ pt q = u ∧ dist (torPi Λ pt) q ≤ ‖u‖ := by
   let w : E3 := WithLp.toLp 2 ![u 0, u 1, 0]
-  have hw : planeL_FXC1 w = u := by
+  have hw : planeL w = u := by
     ext i
     fin_cases i <;> simp [w]
   have hnorm : ‖w‖ = ‖u‖ := by
-    have h := norm_sq_planeL_FXC1 w
+    have h := norm_sq_planeL w
     have h2 : w 2 = 0 := by simp [w]
     rw [hw, h2] at h
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (by rw [h]; ring)
-  have hmem : pt + w ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (pt + w - pt)‖ < _
+  have hmem : pt + w ∈ ellDom Λ pt := by
+    change ‖planeL (pt + w - pt)‖ < _
     rw [add_sub_cancel_left, hw]
     exact hu
-  refine ⟨torPi_FXC1 Λ (pt + w), ?_, ?_⟩
-  · rw [ell_torPi_FXC1 Λ hmem, add_sub_cancel_left, hw]
-  · have h := edist_torPi_le_FXC1 Λ pt (pt + w)
-    have h2 := dist_le_of_edist_le_FXC1 Λ _ _ _ (norm_nonneg _) h
+  refine ⟨torPi Λ (pt + w), ?_, ?_⟩
+  · rw [ell_torPi Λ hmem, add_sub_cancel_left, hw]
+  · have h := edist_torPi_le Λ pt (pt + w)
+    have h2 := dist_le_of_edist_le Λ _ _ _ (norm_nonneg _) h
     rwa [show pt - (pt + w) = -w by abel, norm_neg, hnorm] at h2
 
 end DifferentialGeometry.Geometry.Collapse

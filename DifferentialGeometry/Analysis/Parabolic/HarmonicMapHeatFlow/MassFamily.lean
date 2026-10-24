@@ -90,14 +90,14 @@ theorem harmonicMapFlowSpectralTime_continuousOn
   intro g K hK hgram u hu
   have hu_t : u ∈ Metric.ball
       (0 : EuclideanSpace ℝ {i // i ∈ S}) Rt :=
-    Metric.ball_subset_ball (min_le_left Rt (min Rm Ra)) hu
+    _root_.Metric.ball_subset_ball (min_le_left Rt (min Rm Ra)) hu
   have hu_m : u ∈ Metric.ball
       (0 : EuclideanSpace ℝ {i // i ∈ S}) Rm :=
-    Metric.ball_subset_ball
+    _root_.Metric.ball_subset_ball
       ((min_le_right Rt (min Rm Ra)).trans (min_le_left Rm Ra)) hu
   have hu_a : u ∈ Metric.ball
       (0 : EuclideanSpace ℝ {i // i ∈ S}) Ra :=
-    Metric.ball_subset_ball
+    _root_.Metric.ball_subset_ball
       ((min_le_right Rt (min Rm Ra)).trans (min_le_right Rm Ra)) hu
   have hpt : Continuous
       (fun x : M ↦ harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x) := by
@@ -206,7 +206,7 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_mass_operator_bounds
       ⟨⟨hp.1.1, hp.1.2.trans_lt hcb⟩, hp.2⟩
   have hclosed_lip : Metric.closedBall
       (0 : EuclideanSpace ℝ {i // i ∈ S}) R ⊆
-      Metric.closedBall 0 Rl := Metric.closedBall_subset_closedBall hR_Rl
+      Metric.closedBall 0 Rl := _root_.Metric.closedBall_subset_closedBall hR_Rl
   have hR_Rt : R < Rt := hR_Rt2.trans_lt (half_lt_self hRt)
   have hclosed_time : Metric.closedBall
       (0 : EuclideanSpace ℝ {i // i ∈ S}) R ⊆

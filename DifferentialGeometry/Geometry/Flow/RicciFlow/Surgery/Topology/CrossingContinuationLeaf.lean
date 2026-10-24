@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixInvariants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabStartDerivativeBounds
 import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

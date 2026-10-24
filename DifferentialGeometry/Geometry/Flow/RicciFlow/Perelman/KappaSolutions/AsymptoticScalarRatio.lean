@@ -1,5 +1,6 @@
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

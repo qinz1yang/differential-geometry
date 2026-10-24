@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +58,7 @@ private theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
     have hle' : riemannianEDistOf g (F p) (F x) ≤ riemannianEDistOf h p x := by
-      simpa only [ENNReal.ofReal_one, one_mul] using hle
+      simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle
     exact hle'.trans hx
   · intro y hy
     obtain ⟨hyt, hx⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hr
@@ -82,7 +83,7 @@ private theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
       DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
-    exact lt_of_le_of_lt (by simpa only [ENNReal.ofReal_one, one_mul] using hle) hx
+    exact lt_of_le_of_lt (by simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle) hx
   · intro y hy
     have hfin : riemannianEDistOf g (F p) y ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy.le

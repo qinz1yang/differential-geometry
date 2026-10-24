@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedLocalizedBarrierPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 noncomputable section

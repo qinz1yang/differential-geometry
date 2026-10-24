@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Metric.SurgeryMetricAbstractSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Metric.QuadraticComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -15,13 +18,13 @@ universe u
 
 section Bridge
 
-theorem inner_comp_carrierHomeo_SG {A B : OrientedThreeStage.{u}} (h : A = B)
+theorem inner_comp_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] (f : X → A.Carrier) (x : X)
     (v w : TangentSpace ThreeModel x) :
-    gB.inner (carrierHomeo_CPD2 h (f x))
-        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo_CPD2 h (f y)) x v)
-        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo_CPD2 h (f y)) x w) =
+    gB.inner (carrierHomeo h (f x))
+        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo h (f y)) x v)
+        (mfderiv ThreeModel ThreeModel (fun y => carrierHomeo h (f y)) x w) =
       gA.inner (f x) (mfderiv ThreeModel ThreeModel f x v)
         (mfderiv ThreeModel ThreeModel f x w) := by
   subst h
@@ -30,25 +33,25 @@ theorem inner_comp_carrierHomeo_SG {A B : OrientedThreeStage.{u}} (h : A = B)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-def windowQuad_SG (T : ObservationTower P g) (N : ℕ)
+def windowQuad (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
     (t : ℝ) (ht : t ∈ J) (x : (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (u : TangentSpace (𝓡 3) x) : ℝ :=
-  (postMetric T t).inner (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht x)
-    (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) x u)
-    (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) x u)
+  (postMetric T t).inner (windowEmbed T N Fs Ls hFL J hJh hst t ht x)
+    (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst t ht) x u)
+    (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst t ht) x u)
 
-theorem windowQuad_eq_SG (T : ObservationTower P g) (N : ℕ)
+theorem windowQuad_eq (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
     (t : ℝ) (ht : t ∈ J) (x : (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (u : TangentSpace (𝓡 3) x) :
-    windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u =
+    windowQuad T N Fs Ls hFL J hJh hst t ht x u =
       ((T.history N).stageMetric
           ((T.history N).activeStage ⟨t, (hJh t ht).1, (hJh t ht).2⟩) t).inner
         ((T.history N).backwardSurvivorMap Fs Ls hFL
@@ -60,15 +63,15 @@ theorem windowQuad_eq_SG (T : ObservationTower P g) (N : ℕ)
         (mfderiv (𝓡 3) (𝓡 3) ((T.history N).backwardSurvivorMap Fs Ls hFL
           ((T.history N).activeStage ⟨t, (hJh t ht).1, (hJh t ht).2⟩)
           (hst t (hJh t ht).1 (hJh t ht).2 ht).1 (hst t (hJh t ht).1 (hJh t ht).2 ht).2) x u) :=
-  inner_comp_carrierHomeo_SG
-    (postStage_eq_stage_active_CPD2 T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm
+  inner_comp_carrierHomeo
+    (postStage_eq_stage_active T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm
     (postMetric_heq_stageMetric_ST T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm _ x u u
 
 end Bridge
 
 section Slab
 
-theorem stageMetric_quad_continuousOn_SG (H : ObservedHistory.{u})
+theorem stageMetric_quad_continuousOn (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) :
     ∃ A : Set ℝ, H.stageDomain j ⊆ A ∧
       ContinuousOn (fun p : ℝ × TangentBundle ThreeModel (H.stage j).Carrier =>
@@ -98,7 +101,7 @@ end Slab
 
 section Terminal
 
-theorem terminal_close_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem terminal_close (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {K : Set (H.event i).incoming.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
       ∀ v : TangentSpace ThreeModel x,
@@ -140,43 +143,43 @@ theorem terminal_close_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       _ = Real.exp ε * (Real.exp (-ε) * (H.event i).terminal.metric.inner x v v) := by ring
       _ ≤ _ := this
 
-abbrev survPre_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
+abbrev survPre (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.castSucc).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
 
-abbrev survPost_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
+abbrev survPost (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1)) (hFL : Fs ≤ Ls)
     (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls) :
     H.backwardSurvivorDomain Fs Ls hFL → (H.stage i.succ).Carrier :=
   H.backwardSurvivorMap Fs Ls hFL i.succ (hf.trans i.castSucc_lt_succ.le) hl
 
-theorem left_event_close_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
+theorem left_event_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (i : Fin H.eventCount) (hf : Fs ≤ i.castSucc) (hl : i.succ ≤ Ls)
     {K : Set (H.backwardSurvivorDomain Fs Ls hFL)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
       ∀ u : TangentSpace ThreeModel x,
-        ((H.event i).incoming.flow.base.metric t).inner (survPre_SG H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPre_SG H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPre_SG H Fs Ls hFL i hf hl) x u) ≤
-          Real.exp ε * (H.initialMetric i.succ).inner (survPost_SG H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPost_SG H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPost_SG H Fs Ls hFL i hf hl) x u) ∧
-        (H.initialMetric i.succ).inner (survPost_SG H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPost_SG H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPost_SG H Fs Ls hFL i hf hl) x u) ≤
+        ((H.event i).incoming.flow.base.metric t).inner (survPre H Fs Ls hFL i hf hl x)
+            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
+            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) ≤
+          Real.exp ε * (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
+            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
+            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ∧
+        (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
+            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
+            (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ≤
           Real.exp ε * ((H.event i).incoming.flow.base.metric t).inner
-            (survPre_SG H Fs Ls hFL i hf hl x)
-            (mfderiv ThreeModel ThreeModel (survPre_SG H Fs Ls hFL i hf hl) x u)
-            (mfderiv ThreeModel ThreeModel (survPre_SG H Fs Ls hFL i hf hl) x u) := by
+            (survPre H Fs Ls hFL i hf hl x)
+            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
+            (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) := by
   let T := H.backwardSurvivorTerminalMap Fs Ls hFL i hf hl
   have hTc : Continuous T :=
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding Fs Ls hFL i hf hl).isEmbedding.continuous
-  obtain ⟨d, hd, hdd⟩ := terminal_close_SG H i (hK.image hTc) hε
+  obtain ⟨d, hd, hdd⟩ := terminal_close H i (hK.image hTc) hε
   refine ⟨d, hd, fun t ht x hx u => ?_⟩
   have hTs : ContMDiff ThreeModel ThreeModel ∞ T :=
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding Fs Ls hFL i hf hl).contMDiff
   have hmet := H.backwardSurvivorMap_metric_crossing Fs Ls hFL i hf hl x u u
-  have hpre : mfderiv ThreeModel ThreeModel (survPre_SG H Fs Ls hFL i hf hl) x u =
+  have hpre : mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u =
       mfderiv ThreeModel ThreeModel T x u := by
     have hcomp : mfderiv ThreeModel ThreeModel (fun y => (T y).1) x =
         (mfderiv ThreeModel ThreeModel (Subtype.val :
@@ -194,7 +197,7 @@ end Terminal
 
 section SameStage
 
-theorem same_stage_close_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
+theorem same_stage_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 1))
     (hFL : Fs ≤ Ls) (j : Fin (H.eventCount + 1)) (hfj : Fs ≤ j) (hjl : j ≤ Ls) {τ₀ : ℝ}
     (hτ : τ₀ ∈ H.stageDomain j) {K : Set (H.backwardSurvivorDomain Fs Ls hFL)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
@@ -211,12 +214,15 @@ theorem same_stage_close_SG (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount
         Real.exp ε * (H.stageMetric j t).inner (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x)
           (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
           (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) := by
-  obtain ⟨A, hA, hcont⟩ := stageMetric_quad_continuousOn_SG H j
+  obtain ⟨A, hA, hcont⟩ := stageMetric_quad_continuousOn H j
   have hΦc : Continuous (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) :=
     (H.backwardSurvivorMap_isLocalDiffeomorph Fs Ls hFL j hfj hjl).contMDiff.continuous
-  obtain ⟨δ, hδ, hclose⟩ := exists_quadratic_close_SG (H.stageMetric j) A τ₀ (hA hτ) hcont
-    (hK.image hΦc) hε
-  exact ⟨δ, hδ, fun t ht hdt x hx u => hclose t (hA ht) hdt _ ⟨x, hx, rfl⟩ _⟩
+  obtain ⟨δ, hδ, hclose⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_eventually_quadratic_close_of_continuousOn
+      (H.stageMetric j) A τ₀ (hA hτ) hcont (hK.image hΦc) hε
+  exact ⟨δ, hδ, fun t ht hdt x hx u =>
+    hclose t (hA ht) hdt (H.backwardSurvivorMap Fs Ls hFL j hfj hjl x) ⟨x, hx, rfl⟩
+      (mfderiv ThreeModel ThreeModel (H.backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)⟩
 
 end SameStage
 
@@ -224,7 +230,7 @@ section Active
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem windowQuad_eq_of_active_SG (T : ObservationTower P g) (N : ℕ)
+theorem windowQuad_eq_of_active (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
@@ -233,15 +239,15 @@ theorem windowQuad_eq_of_active_SG (T : ObservationTower P g) (N : ℕ)
     (u : TangentSpace (𝓡 3) x) (j : Fin ((T.history N).eventCount + 1))
     (hact : (T.history N).activeStage ⟨t, (hJh t ht).1, (hJh t ht).2⟩ = j)
     (hfj : Fs ≤ j) (hjl : j ≤ Ls) :
-    windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u =
+    windowQuad T N Fs Ls hFL J hJh hst t ht x u =
       ((T.history N).stageMetric j t).inner
         ((T.history N).backwardSurvivorMap Fs Ls hFL j hfj hjl x)
         (mfderiv (𝓡 3) (𝓡 3) ((T.history N).backwardSurvivorMap Fs Ls hFL j hfj hjl) x u)
         (mfderiv (𝓡 3) (𝓡 3) ((T.history N).backwardSurvivorMap Fs Ls hFL j hfj hjl) x u) := by
   subst hact
-  exact windowQuad_eq_SG T N Fs Ls hFL J hJh hst t ht x u
+  exact windowQuad_eq T N Fs Ls hFL J hJh hst t ht x u
 
-theorem window_quad_right_close_SG (T : ObservationTower P g) (N : ℕ)
+theorem window_quad_right_close (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
@@ -249,17 +255,17 @@ theorem window_quad_right_close_SG (T : ObservationTower P g) (N : ℕ)
     {τ₀ : ℝ} (hτ : τ₀ ∈ J) {K : Set ((T.history N).backwardSurvivorDomain Fs Ls hFL)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ t (ht : t ∈ J), τ₀ ≤ t → |t - τ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace (𝓡 3) x,
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
-        windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u := by
+      windowQuad T N Fs Ls hFL J hJh hst t ht x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
+        windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst t ht x u := by
   have h0 := (hJh τ₀ hτ).1
   have h1 := (hJh τ₀ hτ).2
   have hstτ := hst τ₀ h0 h1 hτ
   have hmemτ : τ₀ ∈ (T.history N).stageDomain ((T.history N).activeStage ⟨τ₀, h0, h1⟩) :=
     (T.history N).activeStage_mem ⟨τ₀, h0, h1⟩
-  obtain ⟨δR, hδR, hR⟩ := exists_right_const_activeStage_CPD7 (T.history N) h0 h1
-  obtain ⟨δ1, hδ1, hc⟩ := same_stage_close_SG (T.history N) Fs Ls hFL
+  obtain ⟨δR, hδR, hR⟩ := exists_right_const_activeStage (T.history N) h0 h1
+  obtain ⟨δ1, hδ1, hc⟩ := same_stage_close (T.history N) Fs Ls hFL
     ((T.history N).activeStage ⟨τ₀, h0, h1⟩) hstτ.1 hstτ.2 hmemτ hK hε
   refine ⟨min δR δ1, lt_min hδR hδ1, fun t ht hle hdt x hx u => ?_⟩
   have h0' := (hJh t ht).1
@@ -273,12 +279,11 @@ theorem window_quad_right_close_SG (T : ObservationTower P g) (N : ℕ)
   have htmem : t ∈ (T.history N).stageDomain ((T.history N).activeStage ⟨τ₀, h0, h1⟩) := by
     have := (T.history N).activeStage_mem ⟨t, h0', h1'⟩
     rwa [hact] at this
-  rw [windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst t ht x u _ hact hstτ.1 hstτ.2,
-    windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
+  rw [windowQuad_eq_of_active T N Fs Ls hFL J hJh hst t ht x u _ hact hstτ.1 hstτ.2,
+    windowQuad_eq_of_active T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
   exact hc t htmem (lt_of_lt_of_le hdt (min_le_right _ _)) x hx u
 
-
-theorem activeStage_left_event_SG (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
+theorem activeStage_left_event (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
     (h0 : 0 ≤ t) (h1 : t ≤ H.horizon) (ha : H.time i.castSucc < t) (hb : t < H.time i.succ) :
     H.activeStage ⟨t, h0, h1⟩ = i.castSucc := by
   apply le_antisymm
@@ -291,7 +296,7 @@ theorem activeStage_left_event_SG (H : ObservedHistory.{u}) (i : Fin H.eventCoun
     linarith
   · exact H.le_activeStage ⟨t, h0, h1⟩ i.castSucc ha.le
 
-theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
+theorem window_quad_left_close (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
@@ -300,10 +305,10 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     {K : Set ((T.history N).backwardSurvivorDomain Fs Ls hFL)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ t (ht : t ∈ J), t < τ₀ → |t - τ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace (𝓡 3) x,
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
-        windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u := by
+      windowQuad T N Fs Ls hFL J hJh hst t ht x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
+        windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst t ht x u := by
   have h0 := (hJh τ₀ hτ).1
   have h1 := (hJh τ₀ hτ).2
   have hstτ := hst τ₀ h0 h1 hτ
@@ -313,8 +318,7 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     (T.history N).activeStage_time_le ⟨τ₀, h0, h1⟩
   obtain ⟨δJ, hδJ, hball⟩ := Metric.isOpen_iff.mp hJo τ₀ hτ
   by_cases hB : (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩) = τ₀
-  ·
-    have hj0 : (T.history N).activeStage ⟨τ₀, h0, h1⟩ ≠ 0 := by
+  · have hj0 : (T.history N).activeStage ⟨τ₀, h0, h1⟩ ≠ 0 := by
       intro hz
       rw [hz, (T.history N).time_zero] at hB
       linarith
@@ -336,29 +340,29 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
           linarith
         · linarith)
       have hh := hst t₁ (hJh t₁ ht1J).1 (hJh t₁ ht1J).2 ht1J
-      rw [activeStage_left_event_SG (T.history N) i t₁ (hJh t₁ ht1J).1 (hJh t₁ ht1J).2 ht1a
+      rw [activeStage_left_event (T.history N) i t₁ (hJh t₁ ht1J).1 (hJh t₁ ht1J).2 ht1a
         (hBi ▸ ht1b)] at hh
       exact hh.1
     have hlc : i.castSucc ≤ Ls := i.castSucc_lt_succ.le.trans hl
-    obtain ⟨d, hd, hdd⟩ := left_event_close_SG (T.history N) Fs Ls hFL i hf hl hK hε
+    obtain ⟨d, hd, hdd⟩ := left_event_close (T.history N) Fs Ls hFL i hf hl hK hε
     have hdlt : d < τ₀ := by rw [← hBi]; exact hd.2
     refine ⟨τ₀ - d, by linarith, fun t ht hlt' hdt x hx u => ?_⟩
     have htd : d < t := by have := (abs_lt.mp hdt).1; linarith
     have htmem : t ∈ Ioo d ((T.history N).time i.succ) := ⟨htd, hBi ▸ hlt'⟩
     have hact : (T.history N).activeStage ⟨t, (hJh t ht).1, (hJh t ht).2⟩ = i.castSucc :=
-      activeStage_left_event_SG (T.history N) i t (hJh t ht).1 (hJh t ht).2
+      activeStage_left_event (T.history N) i t (hJh t ht).1 (hJh t ht).2
         (lt_of_le_of_lt hd.1 htd) htmem.2
-    rw [windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst t ht x u _ hact hf hlc,
-      windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u _ hactτ
+    rw [windowQuad_eq_of_active T N Fs Ls hFL J hJh hst t ht x u _ hact hf hlc,
+      windowQuad_eq_of_active T N Fs Ls hFL J hJh hst τ₀ hτ x u _ hactτ
         (hf.trans i.castSucc_lt_succ.le) hl]
     have e : (T.history N).stageMetric i.succ τ₀ = (T.history N).initialMetric i.succ := by
-      have := stageMetric_time_ST (T.history N) i.succ
+      have := ObservedHistory.stageMetric_initial (T.history N) i.succ
       rwa [hBi] at this
-    rw [e, DifferentialGeometry.RicciFlow.LongTime.stageMetric_castSucc_S10]
+    rw [e, DifferentialGeometry.RicciFlow.LongTime.stageMetric_castSucc]
     exact hdd t htmem x hx u
   · have hlt : (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩) < τ₀ :=
       lt_of_le_of_ne htime hB
-    obtain ⟨δ1, hδ1, hc⟩ := same_stage_close_SG (T.history N) Fs Ls hFL
+    obtain ⟨δ1, hδ1, hc⟩ := same_stage_close (T.history N) Fs Ls hFL
       ((T.history N).activeStage ⟨τ₀, h0, h1⟩) hstτ.1 hstτ.2 hmemτ hK hε
     refine ⟨min δ1 (τ₀ - (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩)),
       lt_min hδ1 (by linarith), fun t ht hlt' hdt x hx u => ?_⟩
@@ -375,11 +379,11 @@ theorem window_quad_left_close_SG (T : ObservationTower P g) (N : ℕ)
     have htmem : t ∈ (T.history N).stageDomain ((T.history N).activeStage ⟨τ₀, h0, h1⟩) := by
       have := (T.history N).activeStage_mem ⟨t, h0', h1'⟩
       rwa [hact] at this
-    rw [windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst t ht x u _ hact hstτ.1 hstτ.2,
-      windowQuad_eq_of_active_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
+    rw [windowQuad_eq_of_active T N Fs Ls hFL J hJh hst t ht x u _ hact hstτ.1 hstτ.2,
+      windowQuad_eq_of_active T N Fs Ls hFL J hJh hst τ₀ hτ x u _ rfl hstτ.1 hstτ.2]
     exact hc t htmem (lt_of_lt_of_le hdt (min_le_left _ _)) x hx u
 
-theorem window_quad_close_SG (T : ObservationTower P g) (N : ℕ)
+theorem window_quad_close (T : ObservationTower P g) (N : ℕ)
     (Fs Ls : Fin ((T.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
@@ -388,12 +392,12 @@ theorem window_quad_close_SG (T : ObservationTower P g) (N : ℕ)
     {K : Set ((T.history N).backwardSurvivorDomain Fs Ls hFL)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ t (ht : t ∈ J), |t - τ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace (𝓡 3) x,
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
-        windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
-          Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u := by
-  obtain ⟨δL, hδL, hL⟩ := window_quad_left_close_SG T N Fs Ls hFL J hJh hst hτ0 hτ hJo hK hε
-  obtain ⟨δR, hδR, hR⟩ := window_quad_right_close_SG T N Fs Ls hFL J hJh hst hτ hK hε
+      windowQuad T N Fs Ls hFL J hJh hst t ht x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ∧
+        windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u ≤
+          Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst t ht x u := by
+  obtain ⟨δL, hδL, hL⟩ := window_quad_left_close T N Fs Ls hFL J hJh hst hτ0 hτ hJo hK hε
+  obtain ⟨δR, hδR, hR⟩ := window_quad_right_close T N Fs Ls hFL J hJh hst hτ hK hε
   refine ⟨min δL δR, lt_min hδL hδR, fun t ht hdt x hx u => ?_⟩
   rcases lt_or_ge t τ₀ with hlt | hge
   · exact hL t ht hlt (lt_of_lt_of_le hdt (min_le_left _ _)) x hx u

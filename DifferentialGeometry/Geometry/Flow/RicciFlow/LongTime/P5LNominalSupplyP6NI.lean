@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P5LRecordRewindowC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialLargerBallAccuracyPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -77,7 +79,7 @@ private theorem p5l_order_transport_P6NI
   cases ho
   exact hc
 
-theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.{u}}
+theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory j q) (FR : GeometricCutoffRecord K.toHistory i fp)
     (hsame : MetricCutCapEvent.SamePresentation
@@ -95,12 +97,12 @@ theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.
         raw.neck.scale = (R.static b').neck.scale ∧
         (∀ z : ThreeBall, raw.inclusion (raw.witness.cap z) =
           (R.static b').inclusion ((R.static b').witness.cap z)))
-    (hlink : ∀ b, linkedCanonicalWindow_C11E (FR.static b))
+    (hlink : ∀ b, linkedCanonicalWindow (FR.static b))
     {D ζ : ℝ} {m : ℕ} (hD : 0 < D) (hcap : StandardCap.transitionEnd < D + 1)
     (hDfp : D ≤ fp.modelRadius) (hm : m ≤ fp.modelOrder) (hζ : fp.modelAccuracy ≤ ζ) :
     ∃ R' : GeometricCutoffRecord H.toHistory j
         (q.withModelWindow D m ζ hD (fp.modelAccuracy_pos.trans_le hζ)),
-      (∀ b', linkedCanonicalWindow_C11E (R'.static b')) ∧
+      (∀ b', linkedCanonicalWindow (R'.static b')) ∧
         R'.nominalRadius =
           R.nominalRadius ∧
         R'.delta =
@@ -115,7 +117,7 @@ theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.
               ((R'.static b).witness.cap z) =
             (R.static b).inclusion
               ((R.static b).witness.cap z) := by
-  obtain ⟨hP, hQ, hD₀, hN₀, hX, hU, hh⟩ := native_tower_components_C12X hsame
+  obtain ⟨hP, hQ, hD₀, hN₀, hX, hU, hh⟩ := native_tower_components hsame
   choose bf raw hb hcan hrd hro hrn hrw hrs hri using hraw
   have ht := fun b' => p5l_recenter_transport_P6NI hP hQ hD₀ hN₀ hX hU hh hδ ho hN (bf b') b'
     (hb b') (hrd b') (hro b') (hrn b') q.recenterConstant
@@ -139,11 +141,11 @@ theorem exists_rewindowed_linked_record_nominal_P6NI {H K : RetainedCoreHistory.
       recenter_in_buffer := fun b' => (ht b').2.2.2.2.2 (FR.recenter_in_buffer (bf b')) }, ?_,
     rfl, rfl, rfl, fun _ => HEq.rfl, fun b' => hrs b', fun b' z => hri b' z⟩
   intro b'
-  exact linkedCanonicalWindow_restrictCanonicalWindow_C12X (raw b') (hcan b') hD hDfp hm hζ hcap
-    (linkedCanonicalWindow_of_terminal_heq_C12X hP hU hh hfixed (FR.static (bf b')) (raw b')
+  exact linkedCanonicalWindow_restrictCanonicalWindow (raw b') (hcan b') hD hDfp hm hζ hcap
+    (linkedCanonicalWindow_of_terminal_heq hP hU hh hfixed (FR.static (bf b')) (raw b')
       (hcan b') (hrd b') (ht b').1 (hrw b') (hlink (bf b')))
 
-theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
+theorem lateLinkedRecordsSupplyNom_of_astra {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
@@ -186,7 +188,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder)
     (hlink : ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b)) :
+      linkedCanonicalWindow (((W k).fineRecords i).static b)) :
     ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
     p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧
     p.fixed = q.fixed ∧ p.recenterConstant = q.recenterConstant ∧
@@ -194,7 +196,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
     ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
         T ≤ (F.tower.history n).time i.succ →
         GeometricCutoffRecord (F.tower.history n).toHistory i p,
-      (∀ i hi b, linkedCanonicalWindow_C11E ((records' i hi).static b)) ∧
+      (∀ i hi b, linkedCanonicalWindow ((records' i hi).static b)) ∧
       ∀ i hi, (records' i hi).nominalRadius =
           (records n i).nominalRadius ∧
         (records' i hi).delta =
@@ -223,7 +225,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
       (3 : ℝ) ^ max k₀ k₁ ≤ (F.tower.history n).time j.succ →
       ∃ R' : GeometricCutoffRecord (F.tower.history n).toHistory j
           (q.withModelWindow (max D (StandardCap.transitionEnd + 1)) m ζ hD'pos hζ),
-        (∀ b, linkedCanonicalWindow_C11E (R'.static b)) ∧
+        (∀ b, linkedCanonicalWindow (R'.static b)) ∧
         R'.nominalRadius =
           (records n j).nominalRadius ∧
         R'.delta =
@@ -249,7 +251,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra_P6NI {pBase : CutoffParameters}
     obtain ⟨j', hj', hδ, ho, hN⟩ := hmi mb ib n hs
     obtain rfl : j' = j := Fin.ext (hj'.trans hidx.symm)
     obtain ⟨hR, hA, hO⟩ := hk₀ mb (le_of_max_le_left hmb)
-    exact exists_rewindowed_linked_record_nominal_P6NI (records n j') ((W mb).fineRecords ib) hsame
+    exact exists_rewindowed_linked_record_nominal (records n j') ((W mb).fineRecords ib) hsame
       hδ ho hN ((W mb).fine_fixed.trans hfixed.symm) ((W mb).fine_recenter.trans hrc.symm) hraw
       (hk₁ mb (le_of_max_le_right hmb) ib) hD'pos hcap hR hO hA
   choose R' hR' hrp using hev
@@ -260,7 +262,7 @@ section Outer
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.Surgery
 open scoped _root_.Manifold ContDiff
 
-theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
+theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
@@ -368,7 +370,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder)
     (hlink : ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b)) :
+      linkedCanonicalWindow (((W k).fineRecords i).static b)) :
     ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
     p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧
     p.fixed = q.fixed ∧ p.recenterConstant = q.recenterConstant ∧
@@ -376,7 +378,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
     ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
         T ≤ (F.tower.history n).time i.succ →
         GeometricCutoffRecord (F.tower.history n).toHistory i p,
-      (∀ i hi b, linkedCanonicalWindow_C11E ((records' i hi).static b)) ∧
+      (∀ i hi b, linkedCanonicalWindow ((records' i hi).static b)) ∧
       ∀ i hi, (records' i hi).nominalRadius =
           (records n i).nominalRadius ∧
         (records' i hi).delta =
@@ -391,7 +393,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer_P6NI {pBase : CutoffParameters}
               (((records' i hi).static b).witness.cap z) =
             ((records n i).static b).inclusion
               (((records n i).static b).witness.cap z) := by
-  refine lateLinkedRecordsSupplyNom_of_astra_P6NI S W F q records hfixed hrc ?_ ?_ hcof hlink
+  refine lateLinkedRecordsSupplyNom_of_astra S W F q records hfixed hrc ?_ ?_ hcof hlink
   · intro m i n hs
     obtain ⟨-, -, -, -, -, h⟩ := hmiOuter m i
     obtain ⟨j, hj, -, -, hδ, ho, hN, -⟩ := h n hs

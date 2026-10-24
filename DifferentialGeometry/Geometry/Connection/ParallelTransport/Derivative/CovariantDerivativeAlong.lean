@@ -1,7 +1,9 @@
-import DifferentialGeometry.Bundle.VelocityLift
+import DifferentialGeometry.Geometry.Bundle.VelocityLift
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
+import DifferentialGeometry.Geometry.Connection.AlongCurve.Linear
+import DifferentialGeometry.Geometry.Connection.AlongCurve.Reparametrization
 
 noncomputable section
 
@@ -497,6 +499,92 @@ theorem covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       exact this.deriv.symm ▸ rfl
     rw [← hv_eq, ← ha_eq]
     exact hid
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasGeodesicEquationAt_of_covDerivAlong_velocity_eq_zero_of_contMDiffAt_two
+    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t : ℝ)
+    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
+    (hzero :
+      covDerivAlong (I := I) g γ
+        (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s :
+          ℝ →L[ℝ] TangentSpace I (γ s)) (1 : ℝ)) t = 0) :
+    HasGeodesicEquationAt (I := I) g γ t := by
+  classical
+  set u : ℝ → E := chartCurve (I := I) (γ t) γ with hu_def
+  set rep : ℝ → E :=
+    chartRepAt (I := I) γ
+      (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s :
+        ℝ →L[ℝ] TangentSpace I (γ s)) (1 : ℝ)) t with hrep_def
+  have hev_c2 : ∀ᶠ s in nhds t,
+      ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ s :=
+    (contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hγ
+  have hev_source : ∀ᶠ s in nhds t,
+      γ s ∈ (chartAt H (γ t)).source := by
+    exact hγ.continuousAt.preimage_mem_nhds
+      ((chartAt H (γ t)).open_source.mem_nhds
+        (mem_chart_source H (γ t)))
+  obtain ⟨U, hU_sub, hU_open, ht_U⟩ :=
+    eventually_nhds_iff.mp (hev_c2.and hev_source)
+  have hUsub_c2 : ∀ s ∈ U,
+      ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ s :=
+    fun s hs => (hU_sub s hs).1
+  have hUsub_source : ∀ s ∈ U,
+      γ s ∈ (chartAt H (γ t)).source :=
+    fun s hs => (hU_sub s hs).2
+  have hU_nhds : U ∈ nhds t := hU_open.mem_nhds ht_U
+  have hu_cdiffOn : ContDiffOn ℝ 2 u U := by
+    have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2
+        ((extChartAt I (γ t)) ∘ γ) U := by
+      have hchart : ContMDiffOn I 𝓘(ℝ, E) 2
+          (extChartAt I (γ t)) (chartAt H (γ t)).source :=
+        contMDiffOn_extChartAt (I := I) (n := 2) (x := γ t)
+      have hγU : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ U :=
+        fun s hs => (hUsub_c2 s hs).contMDiffWithinAt
+      exact hchart.comp hγU (fun s hs => hUsub_source s hs)
+    change ContDiffOn ℝ 2 ((extChartAt I (γ t)) ∘ γ) U
+    exact contMDiffOn_iff_contDiffOn.mp hcomp
+  have hderiv_cdiffOn : ContDiffOn ℝ 1 (deriv u) U :=
+    hu_cdiffOn.deriv_of_isOpen hU_open (by norm_num)
+  have hu_diffAt : DifferentiableAt ℝ u t :=
+    (hu_cdiffOn.differentiableOn (by norm_num) t ht_U).differentiableAt hU_nhds
+  have hu_hasDerivAt : HasDerivAt u (deriv u t) t := hu_diffAt.hasDerivAt
+  have hu_diffOn : DifferentiableOn ℝ u U :=
+    hu_cdiffOn.differentiableOn (by norm_num)
+  have hu_eventually_hasDerivAt :
+      ∀ᶠ s in nhds t, HasDerivAt u (deriv u s) s := by
+    filter_upwards [hU_nhds] with s hs
+    exact ((hu_diffOn s hs).differentiableAt
+      (hU_open.mem_nhds hs)).hasDerivAt
+  have hderiv_diffAt : DifferentiableAt ℝ (deriv u) t :=
+    (hderiv_cdiffOn.differentiableOn (by norm_num) t ht_U).differentiableAt hU_nhds
+  have hderiv_hasDerivAt :
+      HasDerivAt (deriv u) (deriv (deriv u) t) t :=
+    hderiv_diffAt.hasDerivAt
+  have hrep_eqOn : EqOn rep (deriv u) U := by
+    intro s hs
+    have hs_mdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s :=
+      (hUsub_c2 s hs).mdifferentiableAt (by decide)
+    rw [hrep_def, chartRepAt_apply]
+    rw [MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      (I := I) (M := M) (γ := γ) hs_mdiff (γ t)
+      (t := s) (hUsub_source s hs)]
+    rfl
+  have hrep_eq : rep =ᶠ[nhds t] deriv u :=
+    hrep_eqOn.eventuallyEq_of_mem hU_nhds
+  have hchart :
+      chartCovDerivAlong (I := I) g (γ t) γ rep t =
+        deriv (deriv u) t +
+          chartChristoffelContraction (I := I) g (γ t)
+            (deriv u t) (deriv u t) (extChartAt I (γ t) (γ t)) := by
+    rw [chartCovDerivAlong_def, hrep_eq.deriv_eq, hrep_eq.eq_of_nhds]
+    rfl
+  rw [covDerivAlong_eq_zero_iff (I := I) g γ
+    (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s :
+      ℝ →L[ℝ] TangentSpace I (γ s)) (1 : ℝ)) t] at hzero
+  change chartCovDerivAlong (I := I) g (γ t) γ rep t = 0 at hzero
+  rw [hchart] at hzero
+  exact ⟨deriv u t, deriv (deriv u) t, hu_hasDerivAt,
+    hu_eventually_hasDerivAt, hderiv_hasDerivAt, hzero⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2

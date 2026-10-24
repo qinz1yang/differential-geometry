@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BcadLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalCondP6FCSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVCondCgP6S3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_P6DP3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hUVCF_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -195,7 +196,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_P6DP3 {eps C1' C2' : ℝ} {Ctime' 
     with n hcl hLn hwn hκn hdσ
   intro v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   rw [hG n] at hwseed hwnear hRw ⊢
-  have hsm := (K n).stageMetric_last_restrict_P6HF (hfin n)
+  have hsm := (K n).stageMetric_last_restrict (hfin n)
   have hcl' := hcl v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w
     (by rw [hsm]; exact hwseed)
     (by rw [hsm]; exact hwnear)
@@ -211,30 +212,30 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_P6DP3 {eps C1' C2' : ℝ} {Ctime' 
   have hwinB : ∀ τ : ℝ, v - B / (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
     le_rfl).flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
-    obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
+    obtain ⟨e1, e2⟩ := window hRn hRw hvσ1 hτ le_rfl hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
       linarith [le_max_right B 0]
-    obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
+    obtain ⟨e1, e2⟩ := window (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_⟩
   · intro x hx hRx
-    exact (K n).witness_of_hgood_final_P6HF (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).witness_of_hgood (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v hv1 hwin0.1 hvσ hwin0.2 h1 h2 x
-      (seed_triangle_metric_P6HF _ _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
+      (seed_triangle_metric _ _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
   · intro x hx v' hv' hBv' hRx ξ
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).gradient_of_hgood_final_P6HF hC2 (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
+    exact (K n).gradient_of_hgood hC2 (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) (R n) (L n) (hgood n) v' hv'.1 ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le ξ
   · have ha := (hroom n).trans (hwinB _ le_rfl).2
-    exact (K n).regionalKappa_of_closure_final_P6HF (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
+    exact (K n).regionalKappa_of_closure (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) hRn hL0 hκn hdσ _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_P6DP3
+theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -438,7 +439,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_P6DP3
               hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
+    Topology.ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
     have h1 := hqR n
     have h2 := le_max_left ((n : ℝ) + 1) (Q n)
@@ -462,7 +463,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_P6DP3
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-theorem ObservedHistory.hbcadC_of_hclosC_P6DP3
+theorem ObservedHistory.scalar_bound_on_traced_ball_of_conditional_traced_distance_control
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -614,13 +615,13 @@ theorem ObservedHistory.hbcadC_of_hclosC_P6DP3
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2 Kh Tn
+  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2 Kh Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_P6S3 hεle hκ hphi hCg htj recordsF hHI hcanK
+  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data hεle hκ hphi hCg htj recordsF hHI hcanK
     hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 
-theorem ObservedHistory.hbcadC_final_of_hclosC_P6DP3
+theorem ObservedHistory.hbcadC_of_hclosC
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -838,16 +839,16 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_P6DP3
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosC
-  have hUVCF := ObservedHistory.hUVCF_of_selection_Cg_P6DP3 (Ctime' := Ctime') (Cg := Cg) hC2 hfin
+  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2 hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosCF
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_P6DP3 hεle hκ hphi hCg hfin hG
+  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 
-theorem ObservedHistory.hclosCF_of_hclosGF_P6DP3 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosCF_of_hclosGF (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -927,7 +928,7 @@ theorem ObservedHistory.hclosCF_of_hclosGF_P6DP3 (Kh : ℕ → ObservedHistory.{
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd _hT _hKc _htr
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (hclosGF Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd)
 
-theorem ObservedHistory.hclosG_of_hclosC_depthExt_P6DP3 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosG_of_hclosC_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -1002,7 +1003,7 @@ theorem ObservedHistory.hclosG_of_hclosC_depthExt_P6DP3 (Kh : ℕ → ObservedHi
     ((neg_pos.mpr (h12.trans_lt hσ₂)).trans hT) (2 * Dw) (mul_pos zero_lt_two hDw)
   exact hclosC Rad B σ₁ σ₂ h12 hσ₂ ψ hψ Dw Dd (-σ₁ + 1) Kc hDw hDd hT hKc hev
 
-theorem ObservedHistory.hclosGF_of_hclosCF_depthExt_P6DP3 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosGF_of_hclosCF_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

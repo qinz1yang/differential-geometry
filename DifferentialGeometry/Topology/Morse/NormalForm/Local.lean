@@ -20,6 +20,7 @@ import Mathlib.LinearAlgebra.QuadraticForm.Real
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Analysis.Calculus.Taylor
 import DifferentialGeometry.Topology.Morse.Defs
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SchurComplement
 
 open scoped Filter Interval Topology
 
@@ -237,6 +238,15 @@ theorem morseCons_add (h₁ h₂ : ℝ) (t₁ t₂ : MorseModel n) :
   | zero => simp [morseCons]
   | succ j => simp [morseCons]
 
+noncomputable def morseConsLinear : (ℝ × MorseModel n) →ₗ[ℝ] MorseModel (n + 1) :=
+  { toFun := fun p => morseCons p.1 p.2
+    map_add' := by
+      intro p q
+      exact morseCons_add p.1 q.1 p.2 q.2
+    map_smul' := by
+      intro c p
+      simp [morseCons_smul] }
+
 noncomputable def morsePivot (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (x : MorseModel (n + 1)) : ℝ :=
   a x morseE0 morseE0
@@ -265,28 +275,21 @@ theorem morse_complete_square
         a x (morseCons (0 : ℝ) (morseTail x)) (morseCons (0 : ℝ) (morseTail x)) -
           a x (morseCons (0 : ℝ) (morseTail x)) morseE0 *
             a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
-  calc
-    a x x x = a x (morseCons (morseHead x) (morseTail x)) (morseCons (morseHead x) (morseTail x)) := by
-      exact congrArg (fun y => a x y y) (morse_cons_decompose x)
-    _ = (morseHead x) ^ 2 * a x morseE0 morseE0 +
-          morseHead x * a x morseE0 (morseCons (0 : ℝ) (morseTail x)) +
-          morseHead x * a x (morseCons (0 : ℝ) (morseTail x)) morseE0 +
-          a x (morseCons (0 : ℝ) (morseTail x)) (morseCons (0 : ℝ) (morseTail x)) := by
-      rw [morseCons_eq_smul_add (morseHead x) (morseTail x)]
-      rw [morse_bilinear_expand]
-    _ = morsePivot a x * (morseComplete a x) ^ 2 +
-          a x (morseCons (0 : ℝ) (morseTail x)) (morseCons (0 : ℝ) (morseTail x)) -
-            a x (morseCons (0 : ℝ) (morseTail x)) morseE0 *
-              a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
-      dsimp [morsePivot, morseComplete, morseHead]
-      have hpiv' : a x morseE0 morseE0 ≠ 0 := by
-        simpa [morsePivot] using hpiv
-      field_simp [hpiv']
-      have hcross : a x (morseCons (0 : ℝ) (morseTail x)) morseE0 =
-          a x morseE0 (morseCons (0 : ℝ) (morseTail x)) :=
-        hsym x (morseCons (0 : ℝ) (morseTail x)) morseE0
-      rw [hcross]
-      ring
+  let B : LinearMap.BilinForm ℝ (ℝ × MorseModel n) :=
+    (a x).compl₁₂ morseConsLinear morseConsLinear
+  have hBpiv : B (1, 0) (1, 0) ≠ 0 := by
+    simpa [B, morseConsLinear, morsePivot, morseE0, morseCons] using hpiv
+  have hBsym : B.IsSymm := by
+    refine ⟨fun p q => ?_⟩
+    simp only [B, LinearMap.compl₁₂_apply]
+    exact hsym x (morseCons p.1 p.2) (morseCons q.1 q.2)
+  have hmain := DifferentialGeometry.Tensor.QuadraticForm.bilinForm_completeSquare B hBsym hBpiv
+    (morseHead x) (morseTail x)
+  have hleft : B (morseHead x, morseTail x) (morseHead x, morseTail x) = a x x x := by
+    dsimp [B, LinearMap.compl₁₂_apply, morseConsLinear]
+    rw [← morse_cons_decompose x]
+  rw [hleft] at hmain
+  simpa [B, morseConsLinear, morseComplete, morsePivot, morseE0, morseCons] using hmain
 
 noncomputable def morseCompletionMap
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
@@ -611,15 +614,6 @@ theorem hasFDerivAt_morseComplete
     (fun x => morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
     (morseCompleteDeriv a d') 0
   exact hsum
-
-noncomputable def morseConsLinear : (ℝ × MorseModel n) →ₗ[ℝ] MorseModel (n + 1) :=
-  { toFun := fun p => morseCons p.1 p.2
-    map_add' := by
-      intro p q
-      exact morseCons_add p.1 q.1 p.2 q.2
-    map_smul' := by
-      intro c p
-      simp [morseCons_smul] }
 
 noncomputable def morseConsLinearCLM : (ℝ × MorseModel n) →L[ℝ] MorseModel (n + 1) :=
   morseConsLinear.toContinuousLinearMap
@@ -1677,13 +1671,16 @@ theorem contDiffAt_morseTaylorBilinAt_smooth (g : E → ℝ)
 omit [FiniteDimensional ℝ E] in
 theorem morseTaylorBilin_symm (g : E → ℝ) (hg : ContDiff ℝ 2 g) (x u v : E) :
     (morseTaylorBilin g x) u v = (morseTaylorBilin g x) v u := by
-  have hsym : ∀ y : E, IsSymmSndFDerivAt ℝ g y := by
-    intro y
-    exact (hg.contDiffAt (x := y)).isSymmSndFDerivAt
-      (by norm_num [minSmoothness] : minSmoothness ℝ 2 ≤ (2 : WithTop ℕ∞))
+  have hderiv : Differentiable ℝ g :=
+    hg.differentiable (by norm_num : (2 : WithTop ℕ∞) ≠ 0)
+  have hfdderiv : Differentiable ℝ (fderiv ℝ g) :=
+    (hg.fderiv_right (m := 1) (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable
+      (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
   have hinner : ∀ t : ℝ, (fderiv ℝ (fderiv ℝ g) (t • x)) u v = (fderiv ℝ (fderiv ℝ g) (t • x)) v u := by
     intro t
-    exact (hsym (t • x)) u v
+    exact second_derivative_symmetric (f := g) (f' := fderiv ℝ g)
+      (f'' := fderiv ℝ (fderiv ℝ g) (t • x)) (x := t • x)
+      (fun y => (hderiv y).hasFDerivAt) ((hfdderiv (t • x)).hasFDerivAt) u v
   have hBint : IntervalIntegrable (fun t : ℝ => (1 - t) • fderiv ℝ (fderiv ℝ g) (t • x)) volume
       (0 : ℝ) 1 := by
     exact ContinuousOn.intervalIntegrable_of_Icc (by norm_num : (0 : ℝ) ≤ 1)

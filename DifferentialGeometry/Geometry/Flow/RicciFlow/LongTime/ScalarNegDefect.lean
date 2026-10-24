@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDefectQuad
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scalar_le_neg_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem scalar_le_neg_of_quad_defect {P : OrientedThreeStage.{u}} (g : P.Metric)
     (q : P.Carrier) {c η : ℝ} (hc : 0 < c)
     (hdef : ∀ V : TangentSpace ThreeModel q,
       |2 * c * ricciTensor g q V V + g.inner q V V| ≤ η * g.inner q V V) :
@@ -42,18 +43,18 @@ theorem scalar_le_neg_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Met
       push_cast
       ring
 
-theorem scalar_nonpos_of_quad_defect_S56 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem scalar_nonpos_of_quad_defect {P : OrientedThreeStage.{u}} (g : P.Metric)
     (q : P.Carrier) {c η : ℝ} (hc : 0 < c) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel q,
       |2 * c * ricciTensor g q V V + g.inner q V V| ≤ η * g.inner q V V) :
     metricScalarAt g q ≤ 0 := by
-  refine (scalar_le_neg_of_quad_defect_S56 g q hc hdef).trans ?_
+  refine (scalar_le_neg_of_quad_defect g q hc hdef).trans ?_
   have : 0 ≤ 3 / (2 * c) * (1 - η) := mul_nonneg (by positivity) (by linarith)
   linarith
 
-theorem scalar_nonpos_of_slice_defect_S56 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_nonpos_of_slice_defect {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (s : RegularSlice T) (q : s.stage.Carrier)
-    (hD : NormalizedRicciDefect_S13 s q ≤ 1) : metricScalarAt s.metric q ≤ 0 :=
-  scalar_nonpos_of_quad_defect_S56 s.metric q s.positive hD (slice_defect_quad_S45 s q)
+    (hD : NormalizedRicciDefect s q ≤ 1) : metricScalarAt s.metric q ≤ 0 :=
+  scalar_nonpos_of_quad_defect s.metric q s.positive hD (slice_defect_quad s q)
 
 end DifferentialGeometry.RicciFlow.LongTime

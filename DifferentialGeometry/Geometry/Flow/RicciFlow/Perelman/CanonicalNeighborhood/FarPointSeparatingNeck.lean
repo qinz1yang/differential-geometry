@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
-import DifferentialGeometry.Geometry.Neck.SeparatingSphere
-import DifferentialGeometry.Geometry.Neck.SpatialDiameter
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SeparatingSphere
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialDiameter
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

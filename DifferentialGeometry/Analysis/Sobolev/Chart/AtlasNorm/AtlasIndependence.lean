@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
+import Mathlib.Basic.ENNReal.Basic
 
 noncomputable section
 
@@ -80,9 +81,6 @@ theorem wkpNormChartWithPartition_eq_zero_iff
         (chartTargetEuclid (I := I) (M := M) α))).mpr h
 
 omit [IsManifold I ∞ M] in
-lemma ennreal_ofReal_one : (ENNReal.ofReal (1 : ℝ)) = 1 := by simp
-
-omit [IsManifold I ∞ M] in
 lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
     ENNReal.ofReal C * (⊤ : ℝ≥0∞) = ⊤ := by
   rw [ENNReal.mul_top]
@@ -91,7 +89,7 @@ lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
 
 omit [IsManifold I ∞ M] in
 lemma ennreal_one_mul_eq (x : ℝ≥0∞) : ENNReal.ofReal 1 * x = x := by
-  rw [ennreal_ofReal_one, one_mul]
+  rw [ENNReal.ofReal_one, one_mul]
 omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_equiv_of_pou
     (k : ℕ) {p : ℝ≥0∞}

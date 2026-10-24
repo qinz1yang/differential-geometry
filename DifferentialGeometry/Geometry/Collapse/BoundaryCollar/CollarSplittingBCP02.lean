@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01Applications
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -302,7 +303,7 @@ theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (h�
       _ ≤ R ^ 2 * 1 := by gcongr
       _ = R ^ 2 := mul_one _
 
-theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.bilipschitz_product_comparison [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} {β r R₁ ε' : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hδ : δ ≤ β ^ 2 / 1000) (hr : 0 < r) (hR₁ : 0 < R₁) (hρ : r * R₁ ≤ β ^ 2 / 1000)
     (hz4 : 4 < q₀.2.val 0) (hz96 : q₀.2.val 0 < 96) (hε' : 0 < ε') (hε'b : ε' ≤ β ^ 2 / 40)
@@ -444,7 +445,7 @@ theorem CuspEmbedding.bcp02_distortion [ConnectedSpace W.Carrier] (e : CuspEmbed
     have h2 := mul_le_mul_of_nonneg_right hε'b hrD
     linarith [habs.2]
 
-theorem CuspEmbedding.bcp02_chord (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
+theorem CuspEmbedding.chord_estimate_of_hessian_bound (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model (e.toFun p),
@@ -494,7 +495,7 @@ theorem CuspEmbedding.bcp02_chord (e : CuspEmbedding W g K δ X) {η : W.Carrier
     _ < r * γ := mul_lt_mul_of_pos_left hsum hr
     _ = γ * r := by ring
 
-theorem CuspEmbedding.bcp02_image (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.coordinate_image (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} (hq₀ : q₀ ∈ cuspDomain) {γ r ε' R₁ : ℝ}
     (hγ0 : 0 < γ) (hγ1 : γ < 1) (hr : 0 < r) (hrγ : r ≤ γ / 2000) (hδ0 : 0 ≤ δ)
     (hδγ : δ ≤ γ / 1000) (hz4 : 4 < q₀.2.val 0) (hz96 : q₀.2.val 0 < 96) (hε'0 : 0 ≤ ε')
@@ -599,7 +600,7 @@ theorem CuspEmbedding.bcp02_image (e : CuspEmbedding W g K δ X)
     rw [abs_lt]
     constructor <;> linarith
 
-theorem CuspEmbedding.bcp02_coverage (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.coordinate_coverage (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} {q₀ : CuspHalfSpace} (hq₀ : q₀ ∈ cuspDomain) {β r ε' ρ₁ R₁ : ℝ}
     (hβ : 0 < β) (hβ1 : β < 1) (hr : 0 < r) (hδ0 : 0 ≤ δ) (hδβ : δ ≤ β ^ 2 / 1000)
     (hρ0 : 0 < ρ₁) (hρ : ρ₁ ≤ β ^ 2 / 1000) (hrR : r * (β⁻¹ + β) ≤ ρ₁)
@@ -723,7 +724,7 @@ theorem CuspEmbedding.bcp02_coverage (e : CuspEmbedding W g K δ X)
     _ < r * (β / 4) := mul_lt_mul_of_pos_left hβR hr
     _ = β / 4 * r := by ring
 
-theorem bcp02_parameters {β γ L r δ ε : ℝ} (hβ : 0 < β) (hβγ : β < γ) (hγ1 : γ < 1)
+theorem parameters_of_small_scale {β γ L r δ ε : ℝ} (hβ : 0 < β) (hβγ : β < γ) (hγ1 : γ < 1)
     (hL : 0 ≤ L) (hδβ : δ ≤ β ^ 2 / 1000) (hε : 0 < ε) (hεβ : ε ≤ β ^ 2 / 1000)
     (hr : 0 < r) (hrβ : r ≤ β ^ 3 / (2000 * (1 + L))) :
     r * (β⁻¹ + β + L) ≤ β ^ 2 / 1000 ∧ 0 < ε * (1 - δ)⁻¹ ∧ ε * (1 - δ)⁻¹ ≤ β ^ 2 / 500 ∧
@@ -763,7 +764,7 @@ theorem bcp02_parameters {β γ L r δ ε : ℝ} (hβ : 0 < β) (hβγ : β < γ
   have hγe : δ < 3 / 4 := by linarith
   exact ⟨hρ, hε'0, hε'b, hγa, hγb, hγc, hγd, hγe, hinvβ⟩
 
-theorem CuspEmbedding.bcp02_slab_derivative (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
+theorem CuspEmbedding.slab_derivative (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε' : ℝ}
     (hd : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u : TangentSpace W.model (e.toFun p),
@@ -831,7 +832,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
   refine ⟨η, hη, fun p hp h2 h98 => (hb p hp h2 h98).1, ?_⟩
   intro β γ L r q₀ hr hβ hβγ hγ1 hL hδβ hεβ hrβ hz2 hz98 hη5 hη95
   obtain ⟨hρ, hε'0, hε'b, hrγ3, hrγ, hδγ, hε'γ, hδ34, hinvβ⟩ :=
-    bcp02_parameters hβ hβγ hγ1 hL hδβ hε hεβ hr hrβ
+    parameters_of_small_scale hβ hβγ hγ1 hL hδβ hε hεβ hr hrβ
   have hβ1 : β < 1 := hβγ.trans hγ1
   have hγ0 : 0 < γ := hβ.trans hβγ
   have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
@@ -854,7 +855,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
   have hρ1 : ρ₁ ≤ 1 / 1000 := le_trans hρ (by linarith only [hb1])
   let ε' : ℝ := ε * (1 - δ)⁻¹
   have hε'40 : ε' ≤ β ^ 2 / 40 := le_trans hε'b (by linarith only [sq_nonneg β])
-  have hΔ := e.bcp02_slab_derivative hη (fun p hp h2 h98 => (hb p hp h2 h98).2.1) hz4 hz96 hρ1
+  have hΔ := e.slab_derivative hη (fun p hp h2 h98 => (hb p hp h2 h98).2.1) hz4 hz96 hρ1
   have hinv : ∀ p ∈ cuspDomain, invFunOn e.toFun cuspDomain (e.toFun p) = p :=
     fun p hp => e.injOn_cuspDomain.leftInvOn_invFunOn hp
   have hs0 : 1 / 2 < Real.sqrt (1 - δ) := by
@@ -883,7 +884,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       hup16 hδ34 hε'0 hΔ (hball x hx) (hball x' hx')
   have hbuf := fun x x' (hx : r⁻¹ * (riemannianEDistOf g x p₀).toReal ≤ R₁)
       (hx' : r⁻¹ * (riemannianEDistOf g x' p₀).toReal ≤ R₁) =>
-    e.bcp02_distortion (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
+    e.bilipschitz_product_comparison (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
   have hlip : ∀ x x' : W.Carrier, r⁻¹ * (riemannianEDistOf g x p₀).toReal < 1 →
       r⁻¹ * (riemannianEDistOf g x' p₀).toReal < 1 →
       |(η x - η p₀) / r - (η x' - η p₀) / r| ≤
@@ -902,8 +903,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       _ ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) :=
         mul_le_mul_of_nonneg_right (add_le_add le_rfl hβγ') hd0
   refine ⟨?_, hbuf, hlip, ?_, ?_, ?_⟩
-  ·
-    have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
+  · have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
     have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
     have hRle : β⁻¹ + β ≤ R₁ := le_add_of_nonneg_right hL
     refine @hasEuclideanSplitting_of_coordinate_bounds W.Carrier
@@ -928,14 +928,12 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       change Real.sqrt (s ^ 2 + (r⁻¹ * Real.exp (-z₀ / 2) * (riemannianEDistOf e.cusp.torusMetric
         t (invFunOn e.toFun cuspDomain p₀).1).toReal) ^ 2) ≤ β⁻¹ + β - β / 4 at hst
       rw [hinv₀] at hst
-      exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
+      exact e.coordinate_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst
-  ·
-    exact fun c x₀ ℓ hℓ hℓγ hc hgeo hband hspeed => e.bcp02_chord hη
+  · exact fun c x₀ ℓ hℓ hℓγ hc hgeo hband hspeed => e.chord_estimate_of_hessian_bound hη
       (fun p hp h2 h98 => (hb p hp h2 h98).2.2.2.2.2.1) hγ0 hγ1 hr hrγ3 c x₀ ℓ hℓ hℓγ hc hgeo
       hband hspeed
-  ·
-    exact e.bcp02_image hq₀ hγ0 hγ1 hr hrγ hδ0 hδγ hz4 hz96 hε'0.le hε'γ
+  · exact e.coordinate_image hq₀ hγ0 hγ1 hr hrγ hδ0 hδγ hz4 hz96 hε'0.le hε'γ
       hR1 hΔlip
   · intro x hx
     have h := hlip x p₀ hx (by

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 noncomputable section

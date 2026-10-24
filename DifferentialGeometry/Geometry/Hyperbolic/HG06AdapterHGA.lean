@@ -16,7 +16,7 @@ universe u v
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hg06_pointwise_of_sSup_HGA
+theorem pointwise_of_sSup
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (o : H.Carrier) {η : ℝ} (hη : 0 < η)
     (U : Opens H.Carrier) (f : H.Carrier → H'.Carrier)
@@ -43,7 +43,7 @@ theorem hg06_pointwise_of_sSup_HGA
   let _ : PseudoMetricSpace H'.Carrier := H'.metric.toPseudoMetricSpace
   let _ : MetricSpace H'.Carrier := MetricSpace.ofT0PseudoMetricSpace H'.Carrier
   rintro ⟨a, ha⟩
-  obtain ⟨e, hea, hinner⟩ := riemannian_isometry_of_dist_isometry_HGA H H' a
+  obtain ⟨e, hea, hinner⟩ := riemannian_isometry_of_dist_isometry H H' a
   have hr : 0 < η⁻¹ := inv_pos.mpr hη
   have hclosed : riemannianClosedBallOf H.metric o η⁻¹ = Metric.closedBall o η⁻¹ := by
     ext y
@@ -75,7 +75,7 @@ theorem hg06_pointwise_of_sSup_HGA
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hg06_S0_endCount_HGA :
+theorem S0_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
@@ -85,7 +85,7 @@ theorem hg06_S0_endCount_HGA :
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
             _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
             (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-              ckErr_HGA H H'.metric 1 f k p < ξ / 3) →
+              ckErr H H'.metric 1 f k p < ξ / 3) →
             ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
               ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
               (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -97,24 +97,24 @@ theorem hg06_S0_endCount_HGA :
   let _ : MetricSpace H.Carrier := MetricSpace.ofT0PseudoMetricSpace H.Carrier
   obtain ⟨ξ, hξ, n, hn, hr, hclose⟩ :=
     hyperbolic_stability_of_cusp_count_le.{u, v} H.metric H.complete H.finite_volume
-      (curvature_identity_HGA H) o hη
+      (curvature_identity H) o hη
   refine ⟨ξ, hξ, n, hn, hr, ?_⟩
   intro H' hends U f hball hcm hemb herr
   let _ : TopologicalSpace.MetrizableSpace H'.Carrier := Manifold.metrizableSpace (𝓡 3) H'.Carrier
   let _ : PseudoMetricSpace H'.Carrier := H'.metric.toPseudoMetricSpace
   let _ : MetricSpace H'.Carrier := MetricSpace.ofT0PseudoMetricSpace H'.Carrier
   have hc : (∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹) * (ξ / 3) < ξ := by
-    have h3 := sum_inv_factorial_lt_three_HGA (n + 1)
+    have h3 := sum_inv_factorial_lt_three (n + 1)
     calc (∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹) * (ξ / 3)
         < 3 * (ξ / 3) := mul_lt_mul_of_pos_right h3 (by positivity)
       _ = ξ := by ring
-  have hf := isMetricApproximationOnBall_of_ckErr_HGA H H' o hξ (by positivity) (n + 1) hc U f
+  have hf := isMetricApproximationOnBall_of_ckErr H H' o hξ (by positivity) (n + 1) hc U f
     hball hcm hemb (fun a ha p hp => (herr a ha p hp).le)
   obtain ⟨a, ha⟩ := hclose H'.Carrier H'.metric H'.complete H'.finite_volume
-    (curvature_identity_HGA H') hends (U : Set H.Carrier) (fun x : U => f x) hf
+    (curvature_identity H') hends (U : Set H.Carrier) (fun x : U => f x) hf
   have hηξ : riemannianClosedBallOf H.metric o η⁻¹ ⊆ riemannianClosedBallOf H.metric o ξ⁻¹ :=
     riemannianClosedBallOf_mono H.metric o hr.le
-  exact hg06_pointwise_of_sSup_HGA H H' o hη U f (hηξ.trans hball) hcm ⟨a, ha⟩
+  exact pointwise_of_sSup H H' o hη U f (hηξ.trans hball) hcm ⟨a, ha⟩
 
 theorem hg06_S0_HGA :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -126,18 +126,18 @@ theorem hg06_S0_HGA :
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
             _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
             (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-              ckErr_HGA H H'.metric 1 f k p < ξ / 3) →
+              ckErr H H'.metric 1 f k p < ξ / 3) →
             ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
               ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
               (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
               ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
                 riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η := by
   intro H o η hη
-  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := hg06_S0_endCount_HGA.{u, v} H o η hη
+  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := S0_endCount.{u, v} H o η hη
   exact ⟨ξ, hξ, n, hn, hr, fun H' Tr Tr' hcount =>
-    h H' ((truncation_count_le_iff_endCount_le_HGA Tr Tr').1 hcount)⟩
+    h H' ((truncation_count_le_iff_endCount_le Tr Tr').1 hcount)⟩
 
-theorem two_le_sum_inv_factorial_HGA (n : ℕ) :
+theorem two_le_sum_inv_factorial (n : ℕ) :
     2 ≤ ∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹ := by
   rw [Finset.sum_range_succ', Finset.sum_range_succ']
   have h0 : 0 ≤ ∑ i ∈ Finset.range n, ((Nat.factorial (i + 1 + 1) : ℝ))⁻¹ :=
@@ -148,7 +148,7 @@ theorem two_le_sum_inv_factorial_HGA (n : ℕ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hg06_allSmallDelta_endCount_HGA :
+theorem allSmallDelta_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
@@ -162,18 +162,18 @@ theorem hg06_allSmallDelta_endCount_HGA :
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
               _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
               (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianClosedBallOf H.metric o δ⁻¹,
-                ckErr_HGA H H'.metric 1 f j p < δ) →
+                ckErr H H'.metric 1 f j p < δ) →
               ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
                 ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
                 (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
                 ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
                   riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η := by
   intro H o η hη
-  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := hg06_S0_endCount_HGA.{u, v} H o η hη
+  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := S0_endCount.{u, v} H o η hη
   refine ⟨ξ, hξ, n, hn, hr, ?_⟩
   intro H' hends δ k hδ hδ₀ hk U f hball hcm hemb herr
   have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  have hS2 := two_le_sum_inv_factorial_HGA n
+  have hS2 := two_le_sum_inv_factorial n
   have hm : 2 ≤ max 1 (∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹) :=
     hS2.trans (le_max_right _ _)
   have hδ1 : δ ≤ ξ / 2 := hδ₀.trans (min_le_left _ _)
@@ -198,7 +198,7 @@ theorem hg06_allSmallDelta_endCount_HGA :
   intro j hj p hp
   exact (herr j (hj.trans hnk) p (hrad hp)).trans hδξ3
 
-theorem hg06_adapter_endCount_HGA :
+theorem adapter_endCount :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
         Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier →
@@ -208,14 +208,14 @@ theorem hg06_adapter_endCount_HGA :
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianClosedBallOf H.metric o δ⁻¹,
-            ckErr_HGA H H'.metric 1 f j p < δ) →
+            ckErr H H'.metric 1 f j p < δ) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η := by
   intro H o η hη
-  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := hg06_allSmallDelta_endCount_HGA.{u, v} H o η hη
+  obtain ⟨ξ, hξ, n, hn, hr, h⟩ := allSmallDelta_endCount.{u, v} H o η hη
   have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
   have hm : 0 < max 1 (∑ a ∈ Finset.range (n + 1 + 1), ((a.factorial : ℝ))⁻¹) :=
     lt_max_of_lt_left one_pos
@@ -225,7 +225,7 @@ theorem hg06_adapter_endCount_HGA :
   intro H' hends δ k hδ hδδ₀ hk
   exact h H' hends δ k hδ hδδ₀ hk
 
-theorem hg06_adapter_HGA :
+theorem adapter :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (H' : FiniteVolumeHyperbolicModel.{v}) (Tr : HyperbolicTruncation H)
         (Tr' : HyperbolicTruncation H'), Tr.count ≤ Tr'.count →
@@ -235,15 +235,15 @@ theorem hg06_adapter_HGA :
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianClosedBallOf H.metric o δ⁻¹,
-            ckErr_HGA H H'.metric 1 f j p < δ) →
+            ckErr H H'.metric 1 f j p < δ) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η := by
   intro H o η hη
-  obtain ⟨δ₀, hδ₀, h⟩ := hg06_adapter_endCount_HGA.{u, v} H o η hη
+  obtain ⟨δ₀, hδ₀, h⟩ := adapter_endCount.{u, v} H o η hη
   exact ⟨δ₀, hδ₀, fun H' Tr Tr' hcount =>
-    h H' ((truncation_count_le_iff_endCount_le_HGA Tr Tr').1 hcount)⟩
+    h H' ((truncation_count_le_iff_endCount_le Tr Tr').1 hcount)⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic

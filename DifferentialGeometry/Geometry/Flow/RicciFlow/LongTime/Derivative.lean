@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

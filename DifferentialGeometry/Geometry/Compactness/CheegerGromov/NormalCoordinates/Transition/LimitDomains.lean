@@ -5,7 +5,7 @@ section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Filter Topology
+open Bundle Filter _root_.Topology
 open scoped Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -123,7 +123,7 @@ theorem IntrinsicBallChart.transition_limit_mapsTo_ball_of_lt
     apply IntrinsicBallChart.norm_transition_limit_le_of_edist_add_le
       g hEnorm p q c d hρ hρ (by linarith) (by linarith) hconv
       (a := s) (b := (ρ / 4 + s)) ?_
-      (Metric.ball_subset_ball (by linarith) hz) hz
+      (_root_.Metric.ball_subset_ball (by linarith) hz) hz
     filter_upwards [hnear] with k hk
     calc
       edist (p k) (q k) + ENNReal.ofReal s
@@ -151,7 +151,7 @@ theorem IntrinsicBallChart.transition_limit_inverse_on_ball_of_lt
   have hrev : ∀ᶠ k in atTop, edist (q k) (p k) < ENNReal.ofReal (ρ / 4) := by
     simpa only [edist_comm] using hnear
   have hsub : Metric.ball (0 : E) s ⊆ Metric.ball (0 : E) (ρ / 2) :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   constructor
   · intro z hz
     exact NormalBallChart.transition_limit_cancel
@@ -258,7 +258,7 @@ theorem IntrinsicBallChart.transition_limit_trans_on_ball
     apply ENNReal.ofReal_le_ofReal
     linarith
   have hsub : Metric.ball (0 : E) s ⊆ Metric.ball (0 : E) (ρ / 2) :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hil : near i l = true :=
     NormalBallChart.near_of_composable_transition_limits x nc near
       Metric.isOpen_ball Metric.isOpen_ball hsub J hconv hcont hovl hfar

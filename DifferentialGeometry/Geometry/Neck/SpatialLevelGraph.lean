@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph
 import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

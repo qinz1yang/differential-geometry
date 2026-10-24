@@ -59,30 +59,30 @@ variable (j : Fin (N + 1) ≃ H.StageInterval first last)
 variable (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
 variable (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
 
-abbrev ActualPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
+abbrev PieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
   Sum.elim (fun k => (H.stage (j k).val).Carrier)
     (Sum.elim (fun k => W k) (fun _ => (H.stage first).Carrier))
 
-instance actualPieceTop (k) : TopologicalSpace (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, Sum.elim] <;> infer_instance
+instance actualPieceTop (k) : TopologicalSpace (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, Sum.elim] <;> infer_instance
 
 instance actualPieceChart (k) : ChartedSpace ThreeSpace
-    (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+    (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, actualPieceTop, Sum.elim] <;>
     infer_instance
 
 instance actualPieceManifold (k) : IsManifold ThreeModel ∞
-    (ActualPieceCarrier H first last j e W k) := by
+    (PieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;>
-    dsimp only [ActualPieceCarrier, actualPieceTop, actualPieceChart, Sum.elim] <;> infer_instance
+    dsimp only [PieceCarrier, actualPieceTop, actualPieceChart, Sum.elim] <;> infer_instance
 
-instance actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+instance actualPieceT2 (k) : T2Space (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, actualPieceTop, Sum.elim] <;>
     infer_instance
 
 end Carrier
 
-theorem interleaved_actual_flow_joint_families
+theorem interleaved_flow_joint_families
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
     (j : Fin (N + 1) ≃ H.StageInterval first last)
@@ -99,7 +99,7 @@ theorem interleaved_actual_flow_joint_families
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
+    let M0 : K → Type u := PieceCarrier H first last j e W;
     let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
     let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
@@ -227,21 +227,21 @@ theorem interleaved_actual_flow_joint_families
     have hAO (k : Fin (N + 1)) : A (.inl k) =
         lRegularizedAction (SO k) T (fun r => g (.inl k) (z, r))
           (s (q (.inl k)).castSucc) (s (q (.inl k)).succ) := by
-      dsimp only [A, S0, M0, D0, ActualPieceCarrier, actualPieceTop,
+      dsimp only [A, S0, M0, D0, PieceCarrier, actualPieceTop,
         actualPieceChart, actualPieceManifold]
       rw [hupperO]
       rfl
     have hAS (k : Fin N) : A (.inr (.inl k)) =
         lRegularizedAction (SS k) T (fun r => g (.inr (.inl k)) (z, r))
           (s (q (.inr (.inl k))).castSucc) (s (q (.inr (.inl k))).succ) := by
-      dsimp only [A, S0, M0, D0, ActualPieceCarrier, actualPieceTop,
+      dsimp only [A, S0, M0, D0, PieceCarrier, actualPieceTop,
         actualPieceChart, actualPieceManifold]
       rw [hupperS]
       rfl
     have hAT : A (.inr (.inr 0)) =
         lRegularizedAction ST T (fun r => g (.inr (.inr 0)) (z, r))
           (s (⟨2 * N + 1, by omega⟩ : Fin (2 * N + 3))) w := by
-      dsimp only [A, S0, M0, D0, ActualPieceCarrier, actualPieceTop,
+      dsimp only [A, S0, M0, D0, PieceCarrier, actualPieceTop,
         actualPieceChart, actualPieceManifold]
       rw [hupperTail, hlowerTail]
       rfl

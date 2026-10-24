@@ -33,18 +33,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem fc38_remainder_fibres_FCW
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem remainder_fibres
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       ∀ (Z M₁ M₂ A M₃ : Set X),
         Z = ⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E → M₁ = (interior Z)ᶜ →
-        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier :
+          zspDomain P.toLocalChartFamily P.zero k C.E → M₁ = (interior Z)ᶜ →
+        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
           Set M₁) →
         A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
           {p | 0 < C.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
@@ -63,7 +63,7 @@ theorem fc38_remainder_fibres_FCW
           ∃ f : Circle → X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
             range f = (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
               (C.toChain.E p)) ⁻¹' {w} ∧ IsConnected (range f) := by
-  obtain ⟨hrow, hsub, -⟩ := C.fc38_row_FCW hβ hd hεr hσc hγ hγ1
+  obtain ⟨hrow, hsub, -⟩ := C.circle_remainder_partial_row hβ hd hεr hσc hγ hγ1
   obtain ⟨K₃, -, hK⟩ := hsub
   refine ⟨K₃, fun Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ x hx w hw => ?_⟩
   obtain ⟨hw0, hw1⟩ := hK Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ hx

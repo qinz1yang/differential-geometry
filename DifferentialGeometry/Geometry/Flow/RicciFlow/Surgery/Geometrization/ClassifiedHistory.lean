@@ -1,5 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHistory
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery
 namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
-theorem geometrizes_of_raw_final_components
+theorem geometrizes_of_raw_components
     (M : ConnectedClosedOrientedManifold.{u} 3)
     {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery

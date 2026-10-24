@@ -23,7 +23,7 @@ import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ExponentialTransform
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LipschitzTests
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGradientCoefficients
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
@@ -41,7 +41,7 @@ import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 noncomputable section
 

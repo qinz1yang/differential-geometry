@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
 namespace DifferentialGeometry.Topology.RoundedDouble
 
 open Set _root_.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u
 

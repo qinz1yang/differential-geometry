@@ -34,127 +34,127 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-def slimK₃_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35 :=
-  (C.zsp0405_row_ZSP35 hεr).choose
+def slimK₃
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs :=
+  (C.zsp0405_row hεr).choose
 
-def slimD₃_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35 :=
-  (C.zsp0405_row_ZSP35 hεr).choose_spec.choose
+def slimD₃
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs :=
+  (C.zsp0405_row hεr).choose_spec.choose
 
-theorem slimDomains_spec_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem slimDomains_spec
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    (C.slimD₃_OCL hεr).carrier = (C.slimK₃_OCL hεr).carrier ∩ C.slimC3_ZSP35 ∧
-      C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' (C.slimK₃_OCL hεr).carrier :
-          Set C.slimBs_ZSP35) ∧
-      Disjoint ((C.slimK₃_OCL hεr).carrier \ Subtype.val '' interior
-          (Subtype.val ⁻¹' (C.slimK₃_OCL hεr).carrier : Set C.slimBs_ZSP35))
-        C.slimFacePoints_ZSP35 ∧
-      C.slimPiece_ZSP35 (C.slimK₃_OCL hεr).carrier =
-        (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' (C.slimK₃_OCL hεr).carrier ∧
-      IsCompact (C.slimPiece_ZSP35 (C.slimK₃_OCL hεr).carrier) ∧
-      C.zeroUnion_ZSP35 ∪ C.slimPiece_ZSP35 (C.slimK₃_OCL hεr).carrier ∪
-        ((interior C.zeroUnion_ZSP35)ᶜ \ Subtype.val '' interior
-          (Subtype.val ⁻¹' C.slimPiece_ZSP35 (C.slimK₃_OCL hεr).carrier :
-            Set ↥(interior C.zeroUnion_ZSP35)ᶜ)) = univ := by
-  have h := (C.zsp0405_row_ZSP35 hεr).choose_spec.choose_spec
+    (C.slimD₃ hεr).carrier = (C.slimK₃ hεr).carrier ∩ C.slimC3 ∧
+      C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' (C.slimK₃ hεr).carrier :
+          Set C.slimBs) ∧
+      Disjoint ((C.slimK₃ hεr).carrier \ Subtype.val '' interior
+          (Subtype.val ⁻¹' (C.slimK₃ hεr).carrier : Set C.slimBs))
+        C.slimFacePoints ∧
+      C.slimPiece (C.slimK₃ hεr).carrier =
+        (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' (C.slimK₃ hεr).carrier ∧
+      IsCompact (C.slimPiece (C.slimK₃ hεr).carrier) ∧
+      C.zeroUnion ∪ C.slimPiece (C.slimK₃ hεr).carrier ∪
+        ((interior C.zeroUnion)ᶜ \ Subtype.val '' interior
+          (Subtype.val ⁻¹' C.slimPiece (C.slimK₃ hεr).carrier :
+            Set ↥(interior C.zeroUnion)ᶜ)) = univ := by
+  have h := (C.zsp0405_row hεr).choose_spec.choose_spec
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-theorem goodCutOn_C₁_sub_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_C₁_sub
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    C.toGaf02ChainE.cutC1_R74 (C.slimK₃_OCL hεr).carrier ⊆
-      gaf07CircleRatio_G47 P.toLocalChartPackets ∩ C.toChain.finalBase_BAS 0 := by
-  obtain ⟨-, hKs, -, hSeq, -⟩ := C.slimDomains_spec_OCL hεr
-  have hM3 := C.cutM3_subset_X₁_R74 hεr hσc hγ hγ1 (fun w hw => hKs (Or.inl hw)) hSeq
+    C.toGaf02ChainE.cutC1 (C.slimK₃ hεr).carrier ⊆
+      gaf07CircleRatio P.toLocalChartPackets ∩ C.toChain.finalBase 0 := by
+  obtain ⟨-, hKs, -, hSeq, -⟩ := C.slimDomains_spec hεr
+  have hM3 := C.cutM3_subset_X₁ hεr hσc hγ hγ1 (fun w hw => hKs (Or.inl hw)) hSeq
   rintro _ ⟨x, hx, rfl⟩
   exact (hM3 hx).symm
 
 open Classical in
-def goodCutOn_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+def goodCutOn
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
     CutChoiceOn74 C.toGaf02ChainE where
-  K₃ := C.slimK₃_OCL hεr
-  D₃ := C.slimD₃_OCL hεr
-  D₃_eq := (C.slimDomains_spec_OCL hεr).1
-  K₃_req := (C.slimDomains_spec_OCL hεr).2.1
-  K₃_faces := (C.slimDomains_spec_OCL hεr).2.2.1
-  edgeBaseOpen := if C.toGaf02ChainE.cutC2_R74 (C.slimK₃_OCL hεr).carrier = ∅ then ∅ else
-    edgeRatio_R74 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 ∩ C.toChain.finalBase_BAS 1
+  K₃ := C.slimK₃ hεr
+  D₃ := C.slimD₃ hεr
+  D₃_eq := (C.slimDomains_spec hεr).1
+  K₃_req := (C.slimDomains_spec hεr).2.1
+  K₃_faces := (C.slimDomains_spec hεr).2.2.1
+  edgeBaseOpen := if C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier = ∅ then ∅ else
+    edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections ∩ C.toChain.finalBase 1
   edgeBaseOpen_rel := by
     split_ifs
     · exact ⟨∅, isOpen_empty, empty_inter _⟩
-    · exact ⟨_, isOpen_edgeRatio_R74 _, rfl⟩
+    · exact ⟨_, isOpen_edgeRatio _, rfl⟩
   edgeBaseOpen_sub := by
     split_ifs with h
     · exact h.subset
     · intro w hw
-      exact (C.toGaf02ChainE.cutC2_subset_R74 _ hw).symm
+      exact (C.toGaf02ChainE.cutC2_subset _ hw).symm
   edgeBaseOpen_empty := fun h => by simp only [h, ↓reduceIte]
-  circleBaseOpen := gaf07CircleRatio_G47 P.toLocalChartPackets ∩ C.toChain.finalBase_BAS 0
-  circleBaseOpen_rel := ⟨_, isOpen_gaf07CircleRatio_GAFC _, rfl⟩
-  circleBaseOpen_sub := C.goodCutOn_C₁_sub_OCL hεr hσc hγ hγ1
+  circleBaseOpen := gaf07CircleRatio P.toLocalChartPackets ∩ C.toChain.finalBase 0
+  circleBaseOpen_rel := ⟨_, isOpen_gaf07CircleRatio _, rfl⟩
+  circleBaseOpen_sub := C.goodCutOn_C₁_sub hεr hσc hγ hγ1
 
-theorem goodCutOn_circleBaseOpen_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_circleBaseOpen
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    (C.goodCutOn_OCL hεr hσc hγ hγ1).circleBaseOpen =
-      gaf07CircleRatio_G47 P.toLocalChartPackets ∩ C.toChain.finalBase_BAS 0 :=
+    (C.goodCutOn hεr hσc hγ hγ1).circleBaseOpen =
+      gaf07CircleRatio P.toLocalChartPackets ∩ C.toChain.finalBase 0 :=
   rfl
 
-theorem goodCutOn_facts_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_facts
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    (C.goodCutOn_OCL hεr hσc hγ hγ1).slimSet =
-        (interior C.zeroUnion_ZSP35)ᶜ ∩
-          C.slimMap_ZSP35 ⁻¹' (C.goodCutOn_OCL hεr hσc hγ hγ1).K₃.carrier ∧
-      IsCompact (C.goodCutOn_OCL hεr hσc hγ hγ1).slimSet ∧
-      C.zeroUnion_ZSP35 ∪ (C.goodCutOn_OCL hεr hσc hγ hγ1).slimSet ∪
-        (C.goodCutOn_OCL hεr hσc hγ hγ1).M₂ = univ ∧
-      (C.goodCutOn_OCL hεr hσc hγ hγ1).M₃ ⊆ {x | C.toGaf02ChainE.cutQ_R74 0 x ∈
-        C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets} := by
-  obtain ⟨-, hKs, -, hSeq, hSc, hcov⟩ := C.slimDomains_spec_OCL hεr
-  have hslim := (C.goodCutOn_OCL hεr hσc hγ hγ1).slimSet_eq
+    (C.goodCutOn hεr hσc hγ hγ1).slimSet =
+        (interior C.zeroUnion)ᶜ ∩
+          C.slimMap ⁻¹' (C.goodCutOn hεr hσc hγ hγ1).K₃.carrier ∧
+      IsCompact (C.goodCutOn hεr hσc hγ hγ1).slimSet ∧
+      C.zeroUnion ∪ (C.goodCutOn hεr hσc hγ hγ1).slimSet ∪
+        (C.goodCutOn hεr hσc hγ hγ1).M₂ = univ ∧
+      (C.goodCutOn hεr hσc hγ hγ1).M₃ ⊆ {x | C.toGaf02ChainE.cutQ 0 x ∈
+        C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} := by
+  obtain ⟨-, hKs, -, hSeq, hSc, hcov⟩ := C.slimDomains_spec hεr
+  have hslim := (C.goodCutOn hεr hσc hγ hγ1).slimSet_eq
   refine ⟨hslim.trans hSeq, hslim ▸ hSc, ?_,
-    C.cutM3_subset_X₁_R74 hεr hσc hγ hγ1 (fun w hw => hKs (Or.inl hw)) hSeq⟩
+    C.cutM3_subset_X₁ hεr hσc hγ hγ1 (fun w hw => hKs (Or.inl hw)) hSeq⟩
   rw [hslim]
   exact hcov
 
-theorem goodCutOn_edgeBaseOpen_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_edgeBaseOpen
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    (C.goodCutOn_OCL hεr hσc hγ hγ1).edgeBaseOpen ⊆ C.toGaf02ChainE.edgeBase_EDP23 := by
+    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen ⊆ C.toGaf02ChainE.edgeBase_EDP23 := by
   intro w hw
-  change w ∈ (if C.toGaf02ChainE.cutC2_R74 (C.slimK₃_OCL hεr).carrier = ∅ then ∅ else
-    edgeRatio_R74 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 ∩
-      C.toChain.finalBase_BAS 1) at hw
+  change w ∈ (if C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier = ∅ then ∅ else
+    edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections ∩
+      C.toChain.finalBase 1) at hw
   split_ifs at hw
   · exact absurd hw (notMem_empty w)
   · exact ⟨hw.2, hw.1⟩
 
-theorem goodCutOn_edgeBaseOpen_eq_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_edgeBaseOpen_eq
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
-    (hC₂ : (C.goodCutOn_OCL hεr hσc hγ hγ1).C₂ ≠ ∅) :
-    (C.goodCutOn_OCL hεr hσc hγ hγ1).edgeBaseOpen = C.toGaf02ChainE.edgeBase_EDP23 := by
-  refine (C.goodCutOn_edgeBaseOpen_OCL hεr hσc hγ hγ1).antisymm fun w hw => ?_
-  change w ∈ (if C.toGaf02ChainE.cutC2_R74 (C.slimK₃_OCL hεr).carrier = ∅ then ∅ else
-    edgeRatio_R74 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 ∩ C.toChain.finalBase_BAS 1)
-  have hC₂' : C.toGaf02ChainE.cutC2_R74 (C.slimK₃_OCL hεr).carrier ≠ ∅ := hC₂
+    (hC₂ : (C.goodCutOn hεr hσc hγ hγ1).C₂ ≠ ∅) :
+    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen = C.toGaf02ChainE.edgeBase_EDP23 := by
+  refine (C.goodCutOn_edgeBaseOpen hεr hσc hγ hγ1).antisymm fun w hw => ?_
+  change w ∈ (if C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier = ∅ then ∅ else
+    edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections ∩ C.toChain.finalBase 1)
+  have hC₂' : C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier ≠ ∅ := hC₂
   simp only [hC₂', ↓reduceIte]
   exact ⟨hw.2, hw.1⟩
 
-theorem goodCutOn_edge_disk_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_edge_disk
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -162,30 +162,30 @@ theorem goodCutOn_edge_disk_OCL
     (hσc' : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ (C.goodCutOn_OCL hεr hσc hγ hγ1).edgeBaseOpen) :
+    (hw : w ∈ (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
-      range φ = {x | C.toGaf02ChainE.cutQ_R74 1 x = w ∧ EuclideanSpace.proj (0 : Fin 2)
+      range φ = {x | C.toGaf02ChainE.cutQ 1 x = w ∧ EuclideanSpace.proj (0 : Fin 2)
           (gafHeightVector P.toLocalChartFamily P.zero (C.toChain.E x)) / C.toChain.scale x ≤
             4 * Δ} ∧
-      range (φ ∘ cellBoundaryInclusion 2) = {x | C.toGaf02ChainE.cutQ_R74 1 x = w ∧
+      range (φ ∘ cellBoundaryInclusion 2) = {x | C.toGaf02ChainE.cutQ 1 x = w ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
           (C.toChain.E x)) / C.toChain.scale x = 4 * Δ} :=
-  C.toGaf02ChainE.edgeBase_fibre_disk_EDP23 hΔ2 hc hϑ hε0 hε hμ hτ hσc' hb hγc hγc1 hβc1
-    (C.goodCutOn_edgeBaseOpen_OCL hεr hσc hγ hγ1 hw)
+  C.toGaf02ChainE.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc' hb hγc hγc1 hβc1
+    (C.goodCutOn_edgeBaseOpen hεr hσc hγ hγ1 hw)
 
-theorem goodCutOn_edge_local_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_edge_local
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) (hΔ2 : 2 ≤ Δ)
-    {x : X} (hx : C.toGaf02ChainE.cutQ_R74 1 x ∈ (C.goodCutOn_OCL hεr hσc hγ hγ1).edgeBaseOpen)
+    {x : X} (hx : C.toGaf02ChainE.cutQ 1 x ∈ (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen)
     (hT : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
       (C.toChain.E x)) / C.toChain.scale x ≤ 4 * Δ) :
-    x ∈ gafStageDomain5_BAS P.toLocalChartPackets 1 := by
-  obtain ⟨-, k, hv, hu⟩ := C.goodCutOn_edgeBaseOpen_OCL hεr hσc hγ hγ1 hx
+    x ∈ gafStageDomain5 P.toLocalChartPackets 1 := by
+  obtain ⟨-, k, hv, hu⟩ := C.goodCutOn_edgeBaseOpen hεr hσc hγ hγ1 hx
   have hV : x ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.toChain.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (C.toChain.E p)) / C.toChain.scale p ≤ 4 * Δ} :=
     Or.inr ⟨(C.toChain.scale_pos x).2, hT⟩
-  obtain ⟨hball, hη, ht, -⟩ := C.toChain.stageTwo_ratio_localization_FDC hΔ2 k hv hu hV
+  obtain ⟨hball, hη, ht, -⟩ := C.toChain.stageTwo_ratio_localization hΔ2 k hv hu hV
   have hΔ0 : 0 < Δ := by linarith
   refine ⟨k, hball, ?_, ?_⟩
   · rw [abs_lt] at hη ⊢
@@ -193,52 +193,52 @@ theorem goodCutOn_edge_local_OCL
   · change P.edge.smoothing x / ρ x < 5 * Δ
     linarith
 
-theorem goodCutOn_circleSource_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_circleSource
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
-    (C.goodCutOn_OCL hεr hσc hγ hγ1).circleSource = (C.circleDomain_EFE : Set X) ∧
-      (C.goodCutOn_OCL hεr hσc hγ hγ1).circleSource ⊆
-        gafStageDomain5_BAS P.toLocalChartPackets 0 := by
-  obtain ⟨⟨hB1, -⟩, -, hloc, -⟩ := C.gaf07_circle_row_GAFD hβ hd
-  have heq : (C.goodCutOn_OCL hεr hσc hγ hγ1).circleSource =
+    (C.goodCutOn hεr hσc hγ hγ1).circleSource = (C.circleDomain : Set X) ∧
+      (C.goodCutOn hεr hσc hγ hγ1).circleSource ⊆
+        gafStageDomain5 P.toLocalChartPackets 0 := by
+  obtain ⟨⟨hB1, -⟩, -, hloc, -⟩ := C.circle_row hβ hd
+  have heq : (C.goodCutOn hεr hσc hγ hγ1).circleSource =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
-        C.toChain.circleBase_BAS := by
+        C.toChain.circleBase := by
     rw [hB1, inter_comm]
     rfl
-  refine ⟨heq.trans (C.circleDomain_eq_EFE hβ hd).symm, fun x hx => ?_⟩
+  refine ⟨heq.trans (C.circleDomain_eq hβ hd).symm, fun x hx => ?_⟩
   rw [heq] at hx
   obtain ⟨i, hb, hco, -⟩ := hloc x hx
   exact ⟨i, hb, by linarith⟩
 
-theorem goodCutOn_circle_fibre_OCL
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem goodCutOn_circle_fibre
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ (C.goodCutOn_OCL hεr hσc hγ hγ1).circleBaseOpen) :
+    (hw : w ∈ (C.goodCutOn hεr hσc hγ hγ1).circleBaseOpen) :
     ∃ f : Circle → X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
-      range f = C.toGaf02ChainE.cutQ_R74 0 ⁻¹' {w} := by
-  have hwB : w ∈ C.toChain.finalBase_BAS 0 := hw.2
-  let cc : C.circleBaseOpens_EFE := ⟨⟨w, hwB⟩, hw.1⟩
-  obtain ⟨f, hf, hr⟩ := C.circleProj_circle_EFE hβ hd cc
-  exact ⟨f, hf, hr.trans (C.circleProj_fibre_EFE cc)⟩
+      range f = C.toGaf02ChainE.cutQ 0 ⁻¹' {w} := by
+  have hwB : w ∈ C.toChain.finalBase 0 := hw.2
+  let cc : C.circleBaseOpens := ⟨⟨w, hwB⟩, hw.1⟩
+  obtain ⟨f, hf, hr⟩ := C.circleProj_circle hβ hd cc
+  exact ⟨f, hf, hr.trans (C.circleProj_fibre cc)⟩
 
 end Gaf02ChainEJA
 
-attribute [local instance] dihedralTinyMetricSpace_CHI
+attribute [local instance] dihedralTinyMetricSpace
 
-theorem goodCutOn_dihedralTiny_OCL (Kj : ℕ) :
+theorem goodCutOn_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
-        (dihedralRowZe_EFC β₂ γc Lmax σs ζ h).toLocalChartPacketsC14D.toLocalChartPacketsC14
+        (dihedralRowZe β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
-      C.zeroUnion_ZSP35 ∪ (C.goodCutOn_OCL (by norm_num) (by norm_num) le_rfl
+      C.zeroUnion ∪ (C.goodCutOn (by norm_num) (by norm_num) le_rfl
         (by norm_num)).slimSet ∪
-        (C.goodCutOn_OCL (by norm_num) (by norm_num) le_rfl (by norm_num)).M₂ = univ := by
+        (C.goodCutOn (by norm_num) (by norm_num) le_rfl (by norm_num)).M₂ = univ := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -⟩ :=
-    exists_gaf02ChainEJA_rowsZe_dihedralTiny_EFC Kj 0
+    exists_gaf02ChainEJA_rowsZe_dihedralTiny Kj 0
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C,
-    (C.goodCutOn_facts_OCL _ _ _ _).2.2.1⟩
+    (C.goodCutOn_facts _ _ _ _).2.2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

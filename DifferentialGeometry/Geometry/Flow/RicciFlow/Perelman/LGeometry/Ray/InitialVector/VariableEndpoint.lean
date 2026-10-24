@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.CompactCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Kinetic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionIntegrability
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set MeasureTheory
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

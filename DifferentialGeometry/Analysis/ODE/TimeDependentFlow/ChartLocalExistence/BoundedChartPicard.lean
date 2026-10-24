@@ -25,10 +25,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -213,7 +213,7 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
   have hr'_le_r : r' ≤ r := by rw [hr'_def]; linarith
   have ha_le_r : a ≤ r := by rw [ha_def]; linarith
   have hball_aN_sub_r : Metric.closedBall x₀ (aN : ℝ) ⊆ Metric.closedBall x₀ r :=
-    Metric.closedBall_subset_closedBall (by rw [haN]; exact ha_le_r)
+    _root_.Metric.closedBall_subset_closedBall (by rw [haN]; exact ha_le_r)
   have hpt : ∀ y ∈ Metric.closedBall x₀ rN, ∃ g : ℝ → E,
       g 0 = y ∧
       ∀ t ∈ Set.Icc (0 : ℝ) T,

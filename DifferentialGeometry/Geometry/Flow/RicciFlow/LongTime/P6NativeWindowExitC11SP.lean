@@ -15,7 +15,7 @@ universe u
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-theorem exists_left_pair_distance_window_mul_C11SP
+theorem exists_left_pair_distance_window_mul
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     {c X : ℝ≥0∞} (hc : 1 ≤ c)
@@ -29,22 +29,22 @@ theorem exists_left_pair_distance_window_mul_C11SP
           c * riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
             (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
             (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) + ENNReal.ofReal δ)
-    (hpost : c * A.pairEDist_CXSP (hat := hat) B v hav.le hvt < X) :
+    (hpost : c * A.pairEDist (hat := hat) B v hav.le hvt < X) :
     ∃ d ∈ Ico (a : ℝ) (v : ℝ),
       ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        d < (w : ℝ) → w < v → A.pairEDist_CXSP (hat := hat) B w haw hwt < X := by
+        d < (w : ℝ) → w < v → A.pairEDist (hat := hat) B w haw hwt < X := by
   by_cases hage : H.time (H.activeStage v) < (v : ℝ)
-  · have hpost1 : A.pairEDist_CXSP (hat := hat) B v hav.le hvt < X :=
+  · have hpost1 : A.pairEDist (hat := hat) B v hav.le hvt < X :=
       (le_mul_of_one_le_left zero_le hc).trans_lt hpost
-    obtain ⟨d, hd, hnear⟩ := H.exists_stage_left_window_CXSP v hage
+    obtain ⟨d, hd, hnear⟩ := H.exists_stage_left_window v hage
       (A.point (H.activeStage v) (H.activeStage_mono hav.le) (H.activeStage_mono hvt))
       (B.point (H.activeStage v) (H.activeStage_mono hav.le) (H.activeStage_mono hvt)) hpost1
     refine ⟨max (a : ℝ) d, ⟨le_max_left _ _, max_lt hav hd.2⟩, ?_⟩
     intro w haw hwt hdw hwv
     have hdw' : d < (w : ℝ) := (le_max_right _ _).trans_lt hdw
     have hact : H.activeStage w = H.activeStage v :=
-      H.activeStage_eq_of_time_le_C11G w v (hd.1.trans hdw'.le) hwv.le
-    rw [pairEDist_eq_of_activeStage_C11SP A B w haw hwt _ hact
+      H.activeStage_eq_of_time_le w v (hd.1.trans hdw'.le) hwv.le
+    rw [pairEDist_eq_of_activeStage A B w haw hwt _ hact
       ((H.activeStage_mono hav.le)) (H.activeStage_mono hvt)]
     exact hnear w ⟨hdw', hwv⟩
   · have hbirth : H.time (H.activeStage v) = (v : ℝ) :=
@@ -64,7 +64,7 @@ theorem exists_left_pair_distance_window_mul_C11SP
         (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
         (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) < X := by
       rw [htime]
-      rwa [pairEDist_eq_of_activeStage_C11SP A B v hav.le hvt e.succ he.symm
+      rwa [pairEDist_eq_of_activeStage A B v hav.le hvt e.succ he.symm
         (hf.trans e.castSucc_lt_succ.le) hl] at hpost
     obtain ⟨r, hr, hrX⟩ := ENNReal.lt_iff_exists_add_pos_lt.mp hpost'
     have hδ : (0 : ℝ) < (r : ℝ) := NNReal.coe_pos.mpr hr
@@ -79,21 +79,21 @@ theorem exists_left_pair_distance_window_mul_C11SP
     have hdw' : d < (w : ℝ) := (le_max_right _ _).trans_lt hdw
     have hwτ : (w : ℝ) < H.time e.succ := (show (w : ℝ) < v from hwv).trans_eq htime.symm
     have hact : H.activeStage w = e.castSucc :=
-      H.activeStage_eq_castSucc_C11G e w ((le_max_left _ _).trans hdw'.le) hwτ
-    rw [pairEDist_eq_of_activeStage_C11SP A B w haw hwt e.castSucc hact hf
+      H.activeStage_eq_castSucc e w ((le_max_left _ _).trans hdw'.le) hwτ
+    rw [pairEDist_eq_of_activeStage A B w haw hwt e.castSucc hact hf
       (e.castSucc_lt_succ.le.trans hl)]
     have hmem := hlI ⟨(le_max_right _ _).trans_lt hdw', hwτ⟩
     refine lt_of_le_of_lt hmem ?_
     rw [ENNReal.ofReal_coe_nnreal]
     exact hrX
 
-theorem pair_distance_of_unexited_suffix_mul_C11SP
+theorem pair_distance_of_unexited_suffix_mul
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     {c K X : ℝ≥0∞} (hc : 1 ≤ c) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hev : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a < v) (_hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+        v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
       ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t), H.time e.succ = (v : ℝ) →
       ∀ δ : ℝ, 0 < δ → ∀ᶠ s in 𝓝[<] H.time e.succ,
@@ -103,25 +103,25 @@ theorem pair_distance_of_unexited_suffix_mul_C11SP
           c * riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
             (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
             (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) + ENNReal.ofReal δ)
-    (hmargin : c * (K * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+    (hmargin : c * (K * (A.pairEDist (hat := hat) B t hat le_rfl +
       ENNReal.ofReal (Λ * ((t : ℝ) - a)))) < X)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        K * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        K * (A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal (Λ * ((t : ℝ) - v)))) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-      A.pairEDist_CXSP (hat := hat) B v hav hvt < X ∧
-        A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-          K * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+      A.pairEDist (hat := hat) B v hav hvt < X ∧
+        A.pairEDist (hat := hat) B v hav hvt ≤
+          K * (A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   classical
   let D : ℝ → ℝ≥0∞ := fun s => if hs : s ∈ Icc (a : ℝ) (t : ℝ) then
-    A.pairEDist_CXSP (hat := hat) B
+    A.pairEDist (hat := hat) B
       ⟨s, a.2.1.trans hs.1, hs.2.trans t.2.2⟩ hs.1 hs.2 else 0
   have hDval (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) :
-      D v = A.pairEDist_CXSP (hat := hat) B v hav hvt := by
+      D v = A.pairEDist (hat := hat) B v hav hvt := by
     simp only [D, dite_eq_left (show (v : ℝ) ∈ Icc (a : ℝ) (t : ℝ) from ⟨hav, hvt⟩)]
   have hmono (s : ℝ) (hs : (a : ℝ) ≤ s) :
       K * (D t + ENNReal.ofReal (Λ * ((t : ℝ) - s))) ≤
@@ -174,14 +174,14 @@ theorem pair_distance_of_unexited_suffix_mul_C11SP
     let v : Icc (0 : ℝ) H.horizon :=
       ⟨sInf S, a.2.1.trans hastar, hstart.trans t.2.2⟩
     have hstayv : ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X := by
+        v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X := by
       intro w haw hwt hvw hwt'
       rw [← hDval w haw hwt]
       exact hupo w ⟨hvw, hwt'⟩
-    have hpost : c * A.pairEDist_CXSP (hat := hat) B v hlt.le hstart < X := by
+    have hpost : c * A.pairEDist (hat := hat) B v hlt.le hstart < X := by
       rw [← hDval v hlt.le hstart]
       exact hcD _ ⟨hastar, hstart⟩ hupo
-    obtain ⟨d, hd, hnear⟩ := exists_left_pair_distance_window_mul_C11SP (hat := hat) A B hc
+    obtain ⟨d, hd, hnear⟩ := exists_left_pair_distance_window_mul (hat := hat) A B hc
       v hlt hstart (fun e hf hl he => hev v hlt hstart hstayv e hf hl he) hpost
     let d' := (d + sInf S) / 2
     have hdd' : d < d' := by dsimp [d']; linarith [hd.2]

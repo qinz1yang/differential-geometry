@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEqu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Exponential.TransferField
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Metric.TensorInner.FiberMetric.ChartNormEquivalence
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem errField_contMDiffOn_O43 (H : FiniteVolumeHyperbolicModel.{u})
+theorem errField_contMDiffOn (H : FiniteVolumeHyperbolicModel.{u})
     {F : H.Carrier → H.Carrier} {O : Set H.Carrier} (hO : IsOpen O)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O) :
     ContMDiffOn (𝓡 3) ((𝓡 3).prod 𝓘(ℝ, Tensor0SModel 2 ℝ (EuclideanSpace ℝ (Fin 3)))) ∞
@@ -35,7 +36,7 @@ theorem errField_contMDiffOn_O43 (H : FiniteVolumeHyperbolicModel.{u})
   simp only [one_smul]
   exact h
 
-theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
+theorem ckErr_le_chart (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     (K : Set (EuclideanSpace ℝ (Fin 3))) (j k : ℕ) (Cr Cm δ : ℝ) (hCr : 0 ≤ Cr) (hCm : 0 ≤ Cm)
     (hr : ∀ W : Set H.Carrier, IsOpen W → K ⊆ (extChartAt (𝓡 3) c).symm ⁻¹' W →
       ∀ T : (p : H.Carrier) → Tensor0SSpace 2 (𝓡 3) p,
@@ -53,15 +54,15 @@ theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
               ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft))
               (extChartAt (𝓡 3) c q)‖ ≤
       Cm * ∑ l' ∈ Finset.range (k + 2),
-        ‖iteratedFDeriv ℝ l' (chartDisplacement_CX3 (I := 𝓡 3) c F) (extChartAt (𝓡 3) c q)‖)
+        ‖iteratedFDeriv ℝ l' (chartDisplacement (I := 𝓡 3) c F) (extChartAt (𝓡 3) c q)‖)
     (hjet : ∀ l ≤ k + 1,
-      ‖iteratedFDeriv ℝ l (chartDisplacement_CX3 (I := 𝓡 3) c F) (extChartAt (𝓡 3) c q)‖ < δ)
+      ‖iteratedFDeriv ℝ l (chartDisplacement (I := 𝓡 3) c F) (extChartAt (𝓡 3) c q)‖ < δ)
     (hj : j ≤ k) :
-    ckErr_S45 H H.metric 1 F j q ≤ Cr * ((j + 1 : ℝ) * (Cm * ((k + 2 : ℝ) * δ))) := by
+    metricPullbackError H H.metric 1 F j q ≤ Cr * ((j + 1 : ℝ) * (Cm * ((k + 2 : ℝ) * δ))) := by
   have hxq : (extChartAt (𝓡 3) c).symm (extChartAt (𝓡 3) c q) = q :=
     (extChartAt (𝓡 3) c).left_inv hqs
-  have hrev := hr O hO hKO _ (errField_contMDiffOn_O43 H hO hF) _ hxK
-  have hck : ckErr_S45 H H.metric 1 F j q =
+  have hrev := hr O hO hKO _ (errField_contMDiffOn H hO hF) _ hxK
+  have hck : metricPullbackError H H.metric 1 F j q =
       tensor0SFiberNorm H.metric ((extChartAt (𝓡 3) c).symm (extChartAt (𝓡 3) c q))
         (2 + j) (iteratedMetricCovariantDerivative H.metric 2 (fun q : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
@@ -71,7 +72,7 @@ theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     rfl
   rw [hck]
   refine hrev.trans (mul_le_mul_of_nonneg_left ?_ hCr)
-  have hsum : ∑ l' ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ l' (chartDisplacement_CX3 (I := 𝓡 3) c F)
+  have hsum : ∑ l' ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ l' (chartDisplacement (I := 𝓡 3) c F)
       (extChartAt (𝓡 3) c q)‖ ≤ (k + 2 : ℝ) * δ := by
     calc _ ≤ ∑ l' ∈ Finset.range (k + 2), δ :=
           Finset.sum_le_sum fun l hl => (hjet l (by rw [Finset.mem_range] at hl; omega)).le
@@ -88,22 +89,22 @@ theorem ckErr_le_chart_O43 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   exact hmodsum
 
-theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
+theorem hchart_of_model (H : FiniteVolumeHyperbolicModel.{u})
     (hmodel : ∀ (c : H.Carrier) (K : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ), IsCompact K →
       K ⊆ (extChartAt (𝓡 3) c).target → ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → ∀ x ∈ K, (extChartAt (𝓡 3) c).symm x ∈ O →
           F ((extChartAt (𝓡 3) c).symm x) ∈ (extChartAt (𝓡 3) c).source →
-          (∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement_CX3 (I := 𝓡 3) c F) x‖ < δ) →
+          (∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement (I := 𝓡 3) c F) x‖ < δ) →
           ∀ l ≤ k, ‖iteratedFDeriv ℝ l (tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
             ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
               ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft)) x‖ ≤
-            C * ∑ l' ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ l' (chartDisplacement_CX3 (I := 𝓡 3) c F) x‖) :
-    ∀ (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
+            C * ∑ l' ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ l' (chartDisplacement (I := 𝓡 3) c F) x‖) :
+    ∀ (A : CkAtlas (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
-          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas_CX3 A D (k + 1) δ F →
-          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, ckErr_S45 H H.metric 1 F j q ≤ ε := by
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
+          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, metricPullbackError H H.metric 1 F j q ≤ ε := by
   intro A D k ε hD hDA hε
   let K : Fin A.n → Set (EuclideanSpace ℝ (Fin 3)) := fun i =>
     closedBall (extChartAt (𝓡 3) (A.ctr i) (A.ctr i)) (A.rad i) ∩
@@ -116,7 +117,7 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
         isClosed_closedBall hD.isClosed) inter_subset_left
   choose δm Cm hδm hCm hm using fun i => hmodel (A.ctr i) (K i) k (hKc i) (hKt i)
   choose Cr hCr hr using fun (i : Fin A.n) (j : ℕ) =>
-    chartCovRev_O43 H.metric (A.ctr i) (hKc i) (hKt i) 2 j
+    chartCovRev H.metric (A.ctr i) (hKc i) (hKt i) 2 j
   let τ : Fin A.n → ℕ → ℝ := fun i j => Cr i j * ((j + 1 : ℝ) * (Cm i * (k + 2 : ℝ)))
   have hτ : τ = fun i j => Cr i j * ((j + 1 : ℝ) * (Cm i * (k + 2 : ℝ))) := rfl
   have hτ0 : ∀ i j, 0 ≤ τ i j := fun i j => by
@@ -161,11 +162,11 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
     rw [hxq]; exact hq
   have hxK : extChartAt (𝓡 3) (A.ctr i) q ∈ K i := ⟨hxB, hxD⟩
   obtain ⟨hsrc, hjet⟩ := hjets i _ hxB hxD
-  have hjet' : ∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement_CX3 (I := 𝓡 3) (A.ctr i) F)
+  have hjet' : ∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement (I := 𝓡 3) (A.ctr i) F)
       (extChartAt (𝓡 3) (A.ctr i) q)‖ < δm i :=
     fun l hl => (hjet l hl).trans_le ((min_le_right _ _).trans (hPle i))
   have hmod := hm i F O hO hF _ hxK (hDO hxD) hsrc hjet'
-  have h1 := ckErr_le_chart_O43 H (A.ctr i) (K i) j k (Cr i j) (Cm i) δ (hCr i j) (hCm i)
+  have h1 := ckErr_le_chart H (A.ctr i) (K i) j k (Cr i j) (Cm i) δ (hCr i j) (hCm i)
     (hr i j) F O hO hF (fun y hy => hDO hy.2) q hqs hxK
     hmod (fun l hl => hjet l hl) hj
   refine h1.trans ?_

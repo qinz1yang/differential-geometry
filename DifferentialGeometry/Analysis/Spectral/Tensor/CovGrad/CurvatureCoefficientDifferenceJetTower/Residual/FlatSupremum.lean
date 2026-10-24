@@ -23,8 +23,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNor
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
-import DifferentialGeometry.Tensor.Mixed.Field
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
+import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

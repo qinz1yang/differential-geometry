@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowDichotomy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowPointPickC11PT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section GuardedPickT1
 
-def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : ℝ≥0)
+def PickedCenterNeighborhoodGuarded (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
@@ -35,7 +36,7 @@ def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : �
         ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
     (∀ v' ∈ Ioo (K.time j'.castSucc) v, v - θ / Rn ≤ v' →
       qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
-      GuardKX_C11KX ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v v' x →
+      GuardKX ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v v' x →
       ∀ ξ : TangentSpace ThreeModel x,
         |scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j').incoming.flow.scalar v' x *
@@ -44,7 +45,7 @@ def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : �
     (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
       v - θ / Rn ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       K.time j'.castSucc < τ → (τ : ℝ) < K.time j'.succ →
-      GuardKX_C11KX ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
+      GuardKX ((K.toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz x →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -52,21 +53,21 @@ def PickedCenterNeighborhoodGuarded_P6GW (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : �
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-theorem PickedCenterNeighborhood_C11PT.guarded_P6GW {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
+theorem PickedCenterNeighborhood.guarded {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
     (Ct : ℝ≥0) {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier}
-    (h : PickedCenterNeighborhood_C11PT Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
-    PickedCenterNeighborhoodGuarded_P6GW Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Ct Cgrad K σ y := by
+    (h : PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
+    PickedCenterNeighborhoodGuarded Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Ct Cgrad K σ y := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   obtain ⟨h1, h2, h3⟩ := h j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   exact ⟨h1, fun v' hv' hw hq _ ξ => h2 v' hv' hw hq ξ,
     fun τ t1 t2 t3 t4 _ zz hzz b hb hbρ hc => h3 τ t1 t2 t3 t4 zz hzz b hb hbρ hc⟩
 
-theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
+theorem kswHUGuarded_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Ct Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ₀ : 0 ≤ θ₀) (hRn : 0 < Rn)
-    (hPC : PickedCenterNeighborhoodGuarded_P6GW Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Ct
+    (hPC : PickedCenterNeighborhoodGuarded Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Ct
       Cgrad K σ y)
     (j' : Fin K.eventCount) (v : ℝ) (hv1 : K.time j'.castSucc < v) (hv2 : v < K.time j'.succ)
     (hvT : (σ : ℝ) - Tc / Rn ≤ v) (hvσ : v ≤ σ)
@@ -89,7 +90,7 @@ theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 
       ∀ v' ∈ Ioo (K.time j'.castSucc) v,
       v - θ₀ / (K.toHistory.event j').incoming.flow.scalar v w ≤ v' →
       Cg * Rn < (K.toHistory.event j').incoming.flow.scalar v' x →
-      GuardKX_C11KX ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v v' x →
+      GuardKX ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v v' x →
       ∀ ξ : TangentSpace ThreeModel x,
         |scalarDifferential (K.toHistory.event j').incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j').incoming.flow.scalar v' x *
@@ -100,7 +101,7 @@ theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 
       K.time j'.castSucc < τ → (τ : ℝ) < K.time j'.succ →
       ∀ z ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.base.metric v) w
             (Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w)),
-      GuardKX_C11KX ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v τ z →
+      GuardKX ((K.toHistory.event j').incoming.flow.scalar v) (Cg * Rn) Ct v τ z →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -146,7 +147,7 @@ theorem kswHUGuarded_of_pickedCenter_P6GW {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 
       (hPC j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr z (hsub z hz)).2.2 τ (by linarith) hτ2 hτ3 hτ4 hg
         zz hzz b hb hbρ hctl⟩
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
+theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -212,7 +213,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) →
-      (∀ᶠ n in l, PickedCenterNeighborhoodGuarded_P6GW Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n)
+      (∀ᶠ n in l, PickedCenterNeighborhoodGuarded Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n)
         (ρV n) κ ε C1 C2 Ctime Cgrad (K n) (σ n) (y n)) →
       ∀ᶠ n in l,
       ∀ x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
@@ -257,8 +258,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
-      (kswGuarded_P6GW hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
+    Topology.ObservedHistory.hsliceR_lateHI_core_short_guarded (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+      (kswGuarded hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn
       aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hPC => ?_⟩
@@ -269,7 +270,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded_P6GW
   have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
     rw [neg_div, sub_neg_eq_add]
     exact hvσ1
-  exact kswHUGuarded_of_pickedCenter_P6GW hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
+  exact kswHUGuarded_of_pickedCenter hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
     hjσ tr w hzw hRw
 
 end GuardedPickT1

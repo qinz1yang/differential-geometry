@@ -263,8 +263,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTriangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hws : Section34Incident w.1 s.1) :
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hws : Incident w.1 s.1) :
     ∃ B, IsPLCellOn 1 (section34GraphVertexCell 𝒦 𝒦' w ∩
       section34GraphResidualCell 𝒦 𝒦' s.1) B := by
   classical

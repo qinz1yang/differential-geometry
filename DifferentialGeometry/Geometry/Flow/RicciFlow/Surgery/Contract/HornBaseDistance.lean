@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-import DifferentialGeometry.Geometry.Neck.ScalarDistanceBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.ScalarDistanceBarrier
 
 set_option autoImplicit false
 noncomputable section

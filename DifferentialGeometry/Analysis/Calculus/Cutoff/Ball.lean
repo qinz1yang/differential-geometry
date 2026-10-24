@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis
 
 open Set
-open scoped ContDiff Topology
+open scoped ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E]
 

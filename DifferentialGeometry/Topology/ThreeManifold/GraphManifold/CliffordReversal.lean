@@ -289,16 +289,35 @@ private theorem orientation_pullback_reflection {V T W : Type*}
       LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P :=
         det_trans_symm_eq_det A B J P S.toLinearMap hA hB
       _ < 0 := hP
-  have key := orientation_map_symm_eq_neg_of_det_neg hV A B o hdet
+  have hdetBA : LinearMap.det ((B.trans A.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0 := by
+    have hsymm : (B.trans A.symm : V ≃ₗ[ℝ] V) = (A.trans B.symm).symm := by
+      ext v
+      rfl
+    rw [hsymm, LinearEquiv.det_coe_symm]
+    exact inv_lt_zero.mpr hdet
+  have key := (Orientation.map_eq_neg_iff_det_neg
+    (x := Orientation.map (Fin n) B.symm o) (f := B.trans A.symm) hV).mpr hdetBA
   have hA' : A.symm = D₁.symm.trans L.symm := LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = D₂.symm.trans R.symm := LinearEquiv.ext fun _ => rfl
-  rw [hA', hB'] at key
-  have result :
-      Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) =
-        -Orientation.map (Fin n) R.symm (Orientation.map (Fin n) D₂.symm o) :=
-    (DifferentialGeometry.orientation_map_trans D₁.symm L.symm o).symm.trans
-      (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans D₂.symm R.symm o)))
-  exact result
+  have hleft : Orientation.map (Fin n) (B.trans A.symm)
+      (Orientation.map (Fin n) B.symm o) =
+      Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) := by
+    calc
+      Orientation.map (Fin n) (B.trans A.symm) (Orientation.map (Fin n) B.symm o)
+          = Orientation.map (Fin n) A.symm
+              (Orientation.map (Fin n) B (Orientation.map (Fin n) B.symm o)) :=
+            DifferentialGeometry.orientation_map_trans B A.symm _
+      _ = Orientation.map (Fin n) A.symm o := by
+            congr 1
+            simpa only [Orientation.map_symm] using
+              (Orientation.map (Fin n) B).apply_symm_apply o
+      _ = Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) := by
+            rw [hA', DifferentialGeometry.orientation_map_trans]
+  have hright : Orientation.map (Fin n) B.symm o =
+      Orientation.map (Fin n) R.symm (Orientation.map (Fin n) D₂.symm o) := by
+    rw [hB', DifferentialGeometry.orientation_map_trans]
+  exact hleft.symm.trans (key.trans (congrArg Neg.neg hright))
+
 theorem cliffordReversing :
     ReversesBoundaryOrientation cliffordCutCarrier.{u} cliffordLeftCollar
       (fun p => cliffordRightCollar (cliffordMatching p.1, p.2)) := by

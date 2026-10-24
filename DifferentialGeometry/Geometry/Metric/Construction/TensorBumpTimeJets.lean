@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
-import DifferentialGeometry.Tensor.RSTensor.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Evaluation
 
 set_option autoImplicit false
 noncomputable section

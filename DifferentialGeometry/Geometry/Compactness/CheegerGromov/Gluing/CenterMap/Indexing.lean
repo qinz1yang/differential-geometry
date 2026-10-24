@@ -8,7 +8,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set
-open scoped Topology
+open scoped _root_.Topology
 
 universe u uE uH
 

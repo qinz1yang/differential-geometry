@@ -141,7 +141,7 @@ theorem metricRm04At_productMetric_apply
   change metricRm04StandardAt (g.prod h) x (v 0) (v 1) (v 2) (v 3) =
     metricRm04StandardAt g x.1 (v 0).1 (v 1).1 (v 2).1 (v 3).1 +
       metricRm04StandardAt h x.2 (v 0).2 (v 1).2 (v 2).2 (v 3).2
-  rw [rm04_eq_inner_riem, rm04_eq_inner_riem, rm04_eq_inner_riem,
+  rw [eq_inner_riem, eq_inner_riem, eq_inner_riem,
     riemannOp_productMetric, SmoothRiemannianMetric.prod_inner]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -261,7 +261,7 @@ theorem productReal_vertical_mem_curvatureOperatorImageAnnihilatorAt
   apply (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero _ _ _ _).mpr
   intro a b w
   change metricRm04StandardAt (g.prod (euclideanMetric (E := ℝ))) x a b (0, r) w = 0
-  have hinner := DifferentialGeometry.rm04_eq_inner_riem
+  have hinner := DifferentialGeometry.eq_inner_riem
     (g.prod (euclideanMetric (E := ℝ))) x a b
       (show TangentSpace (I.prod 𝓘(ℝ, ℝ)) x from (0, r)) w
   rw [riemannOp_productReal_vertical_eq_zero] at hinner

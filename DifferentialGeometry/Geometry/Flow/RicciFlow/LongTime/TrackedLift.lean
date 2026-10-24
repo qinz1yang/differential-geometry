@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_lift_on_open_S70 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem exists_lift_on_open (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (J : H.Carrier → (K.stage first).Carrier) (V : TopologicalSpace.Opens H.Carrier)
     (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J V) (hnon : (V : Set H.Carrier).Nonempty)

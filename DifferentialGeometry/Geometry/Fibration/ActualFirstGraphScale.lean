@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.FirstGraph
 import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
 set_option autoImplicit false
 
@@ -49,7 +50,7 @@ local instance instMetricCR_GAF5g
   P.instMetricC a
 
 open Classical in
-theorem tcp05_centre_scale_GAF5
+theorem centre_scale
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -62,7 +63,7 @@ theorem tcp05_centre_scale_GAF5
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
               A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-              (ρ j / ρ i) • circleRaw_KA3 P.toLocalChartPacketsD.toLocalChartPackets j i‖ ≤ θ / 2 ∧
+              (ρ j / ρ i) • circleRaw P.toLocalChartPacketsD.toLocalChartPackets j i‖ ≤ θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
                 A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
@@ -86,7 +87,7 @@ theorem tcp05_centre_scale_GAF5
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edge.coord j x) -
               A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ ≤
+              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ ≤
             θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w) -
@@ -149,18 +150,18 @@ theorem tcp05_centre_scale_GAF5
     have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
     linarith only [hΛΔ, hLΛ]
   obtain ⟨hcnt, hcirc, hslim, hedge, -, hzero⟩ :=
-    fc07_input_packet P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT i
-  have hγ : 0 ≤ γ := circle_quality_nonneg_KA4 P.toLocalChartPacketsD.toLocalChartPackets hi
+    input_packet P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  have hγ : 0 ≤ γ := circle_quality_nonneg P.toLocalChartPacketsD.toLocalChartPackets hi
   obtain ⟨-, -, hS1, hE1, -, -, -⟩ :=
-    tcp01_row P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
+    exists_comparison_list_of_circle_centre P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
   choose! Acf hAcf using hCrow
   choose! Asf hAsf using hSrow
   choose! Aef hAef using hErow
   choose! Azf hAzf using hZrow
-  obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := tcp05_height_data_KA7
+  obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := height_data
     P.toLocalChartPacketsD.toLocalChartPackets hΔ hi hθ0'
     (fun j hj hm => (hedge j hj hm).2.2.1.trans (hedge j hj hm).2.2.2.1) hH
-  obtain ⟨hcount, hcountE⟩ := tcpListed_card_KA7 P.toLocalChartFamily P.zero i hcnt
+  obtain ⟨hcount, hcountE⟩ := tcpListed_card P.toLocalChartFamily P.zero i hcnt
   let S := tcpListedTags P.toLocalChartFamily P.zero i
   let Se := tcpListedEdges P.toLocalChartFamily i
   let Ac := tcpAcOf P.toLocalChartFamily P.zero Acf
@@ -169,22 +170,22 @@ theorem tcp05_centre_scale_GAF5
   let c1 := tcpC1Of P.toLocalChartFamily P.zero i
   have hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
       (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S :=
-    fun j h => (mem_tcpListedTags_KA7 (i := i)).mpr (Or.inl h)
+    fun j h => (mem_tcpListedTags (i := i)).mpr (Or.inl h)
   have hSe : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
       (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) ∉ S :=
-    fun j h => (mem_tcpListedTags_KA7 (i := i)).mp h
+    fun j h => (mem_tcpListedTags (i := i)).mp h
   have hClist : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
       (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S →
       (tsupport (P.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty := by
     intro j hji hjS
-    rcases (mem_tcpListedTags_KA7 (i := i)).mp hjS with h | h
+    rcases (mem_tcpListedTags (i := i)).mp hjS with h | h
     · exact (hji h).elim
     · exact h
   have hzs : ∀ k : P.zero.finite_centres.toFinset,
       (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S →
       1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i := by
     intro k hkS
-    have hm := (mem_tcpListedTags_KA7 (i := i)).mp hkS
+    have hm := (mem_tcpListedTags (i := i)).mp hkS
     have hk := (Set.Finite.mem_toFinset _).mp k.2
     have hsh := ((hzero k.1 hk hm).1 i (mem_ball_self (by positivity))).2
     have hib : i ∈ ball k.1 (P.zero.zero k.1 hk).radius := by
@@ -200,94 +201,89 @@ theorem tcp05_centre_scale_GAF5
   refine ⟨tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ,
     contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _,
     fun j hj a => tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ j hj a, fun a => ?_, fun x hxi h8 => ?_,
-    fun a h => tcpModelGraph_scale_fderiv_GAFS _ _ _ _ _ _ _ _ _ _ _ a h⟩
-  · refine tcp05_model_bounds P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ hΔ hown
+    fun a h => tcpModelGraph_scale_fderiv _ _ _ _ _ _ _ _ _ _ _ a h⟩
+  · refine firstGraph_model_bounds P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ hΔ hown
       (fun j hji hjS => ?_) (fun j hjS => ?_) (fun k hkS => ⟨?_, hzs k hkS⟩) (fun j hj => ?_)
       (hBτ.trans one_le_two) hcount hcountE a
     · have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       exact ⟨DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAcf j.1 hj hm).1,
         (hcirc j.1 hj hm).1⟩
-    · have hm := (mem_tcpListedTags_KA7 (i := i)).mp hjS
+    · have hm := (mem_tcpListedTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨norm_proj_comp_le_KA7 _
+      exact ⟨norm_proj_comp_le _
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
-    · have hm := (mem_tcpListedTags_KA7 (i := i)).mp hkS
+    · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      exact norm_proj_comp_le_KA7 _
+      exact norm_proj_comp_le _
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAzf k.1 hk hm).1)
-    · have hm := (mem_tcpListedEdges_KA7 (i := i)).mp hj
+    · have hm := (mem_tcpListedEdges (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
       have hr := (hedge j.1 hjc hm).1
-      exact ⟨norm_edge_row_le_KA7 hr.1 _
+      exact ⟨norm_edge_row_le hr.1 _
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAef j.1 hjc hm).1), hr⟩
   · have hx : x ∈ ball i (10 * ρ i) :=
       mem_ball.mpr (LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hxi) h8)
     have hF : MDifferentiableAt 𝓘(ℝ, E3)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (cgpGlobalMap P.toLocalChartFamily P.zero) x :=
-      (cgp01_rowE P.toLocalChartPacketsD.toLocalChartPackets.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ
+      (rowE P.toLocalChartPacketsD.toLocalChartPackets.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ
         hΔΛs he8).mdifferentiableAt (by simp)
-    have hpt := tcp05_point_KA7 P.toLocalChartPacketsD.toLocalChartPackets hi S Se Ac cc A1 c1 Bτ cτ
+    have hpt := firstGraph_point P.toLocalChartPacketsD.toLocalChartPackets hi S Se Ac cc A1 c1 Bτ cτ
       τf hθ0' hθ1 hΔ hΛ hF hx hxi h8 hown hSe (fun j hji hjS => ?_) (fun j hjS => ?_)
       (fun k hkS => ?_) (fun k => ?_) ?_ hcut
       (fun y hy k hk => image_eq_zero_of_notMem_tsupport
-        (fun hyt => hk ((mem_tcpListedEdges_KA7 (i := i)).mpr ⟨y, hyt, hy⟩)))
+        (fun hyt => hk ((mem_tcpListedEdges (i := i)).mpr ⟨y, hyt, hy⟩)))
       hτm hcountE
-      (fun j hji hjS hxt => hjS ((mem_tcpListedTags_KA7 (i := i)).mpr (Or.inr ⟨x, hxt, hx⟩)))
-      (fun j hjS hxt => hjS ((mem_tcpListedTags_KA7 (i := i)).mpr ⟨x, hxt, hx⟩))
-      (fun k hkS hxt => hkS ((mem_tcpListedTags_KA7 (i := i)).mpr ⟨x, hxt, hx⟩))
-    · have hcardA := tcpModelActive_card_le_KA6 P.toLocalChartFamily P.zero S Se hcount
-      have hlt := tcp05_budget_lt_KA7 heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
+      (fun j hji hjS hxt => hjS ((mem_tcpListedTags (i := i)).mpr (Or.inr ⟨x, hxt, hx⟩)))
+      (fun j hjS hxt => hjS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
+      (fun k hkS hxt => hkS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
+    · have hcardA := tcpModelActive_card_le P.toLocalChartFamily P.zero S Se hcount
+      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)
-    ·
-      have hm := hClist j hji hjS
+    · have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       obtain ⟨hco, hTC⟩ := hAcf j.1 hj hm
       obtain ⟨hratio, -, hsub1, hsub2, -⟩ := hcirc j.1 hj hm
       exact ⟨hsub2 (hsub1 hx), hratio,
         DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco, (hTC x hx).1,
         (hTC x hx).2⟩
-    ·
-      have hm := (mem_tcpListedTags_KA7 (i := i)).mp hjS
+    · have hm := (mem_tcpListedTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       obtain ⟨hco, hTC⟩ := hAsf j.1 hj hm
       obtain ⟨-, -, -, hsub, hsub', -⟩ := hslim j.1 hj hm
       obtain ⟨hratio', hsm⟩ := hS1 j.1 hj hm
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
-        norm_proj_comp_le_KA7 _
+        norm_proj_comp_le _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
-        slim_conv_KA7 _ _ (hTC x hx).1, fun w => deriv_conv_KA7 _ _ ((hTC x hx).2 w)⟩
-    ·
-      have hm := (mem_tcpListedTags_KA7 (i := i)).mp hkS
+        slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
+    · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       obtain ⟨hco, hTC⟩ := hAzf k.1 hk hm
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
-        norm_proj_comp_le_KA7 _
+        norm_proj_comp_le _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
-        zero_conv_KA7 _ _ (hTC x hx).1, fun w => ?_⟩
+        zero_conv _ _ (hTC x hx).1, fun w => ?_⟩
       have h := (hTC x hx).2 w
-      rw [norm_single_sub_eq_KA5] at h
+      rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
       exact h
-    ·
-      have hm := (mem_tcpListedEdges_KA7 (i := i)).mp k.2
+    · have hm := (mem_tcpListedEdges (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2
       obtain ⟨hco, hTC⟩ := hAef k.1.1 hjc hm
       have hr := (hedge k.1.1 hjc hm).1
       obtain ⟨-, hsm⟩ := hE1 k.1.1 hjc hm
-      refine ⟨hr, norm_edge_row_le_KA7 hr.1 _
+      refine ⟨hr, norm_edge_row_le hr.1 _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
         hsm.contMDiffAt (isOpen_ball.mem_nhds hx),
-        (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
-      refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
+        (edge_conv hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
+      refine (edge_deriv_conv hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
-    ·
-      obtain ⟨h1, h2, h3⟩ := hτx x hx
+    · obtain ⟨h1, h2, h3⟩ := hτx x hx
       refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith only [hθ0']), fun w => (h3 w).trans ?_⟩
       exact mul_le_mul_of_nonneg_right (by linarith only [hθ0']) (Real.sqrt_nonneg _)
 
@@ -298,7 +294,7 @@ local instance instMetricNC14_GAF5r {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -307,7 +303,7 @@ local instance instChartedNC14_GAF5r {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -316,11 +312,11 @@ local instance instMetricCC14_GAF5r {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
+theorem row_scale {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
     θ < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -329,7 +325,7 @@ theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -353,16 +349,16 @@ theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) 
                     (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
                 eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) ∧
           ∀ a h, fderiv ℝ Φ a h (cgpScaleTag P.toLocalChartFamily P.zero) = 0 := by
-  obtain ⟨hθ0, hθ1⟩ := tcp05_theta_KA7 heg heg1
+  obtain ⟨hθ0, hθ1⟩ := firstGraph_theta heg heg1
   set θ := eg / (100 * tcpGraphConst ^ 2) with hθdef
   have hθ21 : θ ^ 2 / 1000 ≤ 1 := by
     have h1 : θ ^ 2 ≤ 1 := by nlinarith only [hθ0, hθ1]
     linarith only [h1]
-  obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := tcp03_circle_row hθ0 hθ1 hν hν1
-  obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := tcp03_slim_row hθ0 hθ1 hν hν1
-  obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := tcp03_edge_row hθ0 hθ1 hν hν1
+  obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := circle_row hθ0 hθ1 hν hν1
+  obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := slim_constant_comparison hθ0 hθ1 hν hν1
+  obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := exists_edge_chart_comparison_of_circle_centre hθ0 hθ1 hν hν1
   obtain ⟨σ4, hσ4, -, η24, hη24, γ04, hγ04, η14, hη14, hzero⟩ := tcp03_zero_row hθ0 hθ1 hν hν1
-  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := tcp04_row hθ0 hθ1 hν hν1
+  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := height_comparison hθ0 hθ1 hν hν1
   set σ := min σ1 (min σ2 (min σ3 (min σ4 σ5))) with hσdef
   have hσ0 : 0 < σ := lt_min hσ1 (lt_min hσ2 (lt_min hσ3 (lt_min hσ4 hσ5)))
   have hσle1 : σ ≤ σ1 := min_le_left _ _
@@ -407,7 +403,7 @@ theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) 
       ((min_le_right _ _).trans (min_le_right _ _)))))
     hγc (hγcγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))) hβc (hinv _ hσle5) i hi
-  exact tcp05_centre_scale_GAF5 P.toLocalChartPacketsR hΛ hΔ1
+  exact centre_scale P.toLocalChartPacketsR hΛ hΔ1
     hμ hτ hLΛ hLmax he hT heg hθ0 hθ1.le le_rfl hΔΛ hi
     (fun j hj hm => by
       obtain ⟨A, hA, -, hTC⟩ := hCrow j hj hm

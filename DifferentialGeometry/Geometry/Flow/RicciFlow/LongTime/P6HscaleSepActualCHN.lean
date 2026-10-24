@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,35 +16,34 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2
-  BudgetCertificate_C11GT2 SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A
-  C1P6_C11GT6 C2P6_C11GT6 p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling)
+
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem hscaleSep_slot_of_actualLate_S14CXW_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -79,11 +80,11 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CHN {P : OrientedThreeStage.{u}} {g 
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale := by
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord
     ε C1 C2 Ctime hε hC1 hC2 hCt
-  exact ObservedHistory.hscaleSep_of_ceiling_P6SS
+  exact ObservedHistory.hscaleSep_of_ceiling
     (hdeltaq_of_scrsPlus_P6HC2_CHN εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
       hacc hrad hord)
-    (ObservedHistory.hrec_of_lateRecords_P6SS
-      (ObservedHistory.lateRecords_of_S14_P6SS hLate))
+    (ObservedHistory.hrec_of_lateRecords
+      (ObservedHistory.late_records_of_supply hLate))
     (hceil_of_outerSupply_P6HC2_CHN εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
       hacc hrad hord hε hC1 hC2 hCt)
 end DifferentialGeometry.RicciFlow.Surgery.Topology

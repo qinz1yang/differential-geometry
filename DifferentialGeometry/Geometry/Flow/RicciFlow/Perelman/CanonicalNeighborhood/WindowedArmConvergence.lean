@@ -2,6 +2,10 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStabili
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 section
 noncomputable section

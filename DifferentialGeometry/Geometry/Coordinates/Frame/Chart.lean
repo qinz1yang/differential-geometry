@@ -5,8 +5,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 
 noncomputable section
 

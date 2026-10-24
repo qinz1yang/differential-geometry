@@ -162,7 +162,7 @@ theorem eventually_exists_partialDiffeomorph_ball
   have : ∀ i, IsManifold I m (X i) := fun i => IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   set W : Set N := ball p (R + 1) with hW_def
   have hWsub : W ⊆ closedBall p (R + 2) :=
-    (ball_subset_closedBall).trans (closedBall_subset_closedBall (by linarith))
+    (ball_subset_closedBall).trans (_root_.Metric.closedBall_subset_closedBall (by linarith))
   have hWsub1 : W ⊆ closedBall p (R + 1) := ball_subset_closedBall
   have hWU := hUK _ (isCompact_closedBall p (R + 2))
   have hinjd := eventually_injective_mfderiv_of_chart_convergence g G hn f U hUo hUK
@@ -199,7 +199,7 @@ theorem eventually_exists_partialDiffeomorph_ball
     linarith
   filter_upwards [hWU, hinjd, hgeo, hinjexp, hdist (R + 1) ε hε] with i hWi hinji hgeoi hexpi
     hdisti
-  have hRW : ball p R ⊆ W := ball_subset_ball (by linarith)
+  have hRW : ball p R ⊆ W := _root_.Metric.ball_subset_ball (by linarith)
   have hinjOn : InjOn (f i) (ball p R) := by
     intro x hx y hy hxy
     have hpW : p ∈ W := mem_ball_self (by linarith [lt_of_le_of_lt dist_nonneg hx])

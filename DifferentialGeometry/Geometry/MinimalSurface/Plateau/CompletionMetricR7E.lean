@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-theorem hessFun_restrictOpen_shift_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem hessFun_restrictOpen_shift (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) (c₀ : ℝ) (Ko : TopologicalSpace.Opens N)
     (x : Ko) (v : TangentSpace 𝓘(ℝ, E) x) :
     hessFun (G.restrictOpen Ko) (fun y : Ko => ρ y - c₀) x v v = hessFun G ρ x v v := by
@@ -34,7 +34,7 @@ theorem hessFun_restrictOpen_shift_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) 
   rw [hfun, hessFun_add_const G f (-c₀) (x : N) v v]
   rfl
 
-theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
+theorem exists_completion_metric [T3Space N] [SecondCountableTopology N]
     (hdim : Module.finrank ℝ E = 3) (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
     (hcpt : IsCompact {x | ρ x ≤ -b + η})
@@ -52,19 +52,19 @@ theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
         (∀ z, ρ (u z : N) ≤ -b - δ) ∧
           ∀ z, ∀ᶠ y in 𝓝 (u z), Ghat.inner y = (G.restrictOpen Ko).inner y := by
   obtain ⟨X, hXc, β, ε, hε, hdρ, hβ0, hβ1, hβeq, -, -⟩ :=
-    exists_collar_levelField_R7E G hρ (lo := -b - δ) (hi := -b) (by linarith) hη hcpt hcoll
+    exists_collar_levelField G hρ (lo := -b - δ) (hi := -b) (by linarith) hη hcpt hcoll
   have hahi : -b - δ - ε < -b := by linarith
   have hhib : -b < -b + ε := by linarith
   have hc₀ : -b - δ < -b := by linarith
   have hA : -b - (-b - δ) = δ := by ring
   set δK : N → ℝ := K.indicator fun x => cutoff δ (ρ x - (-b - δ)) with hδK
   have hδKs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δK := by
-    have h := contMDiff_collarDefining_R7E X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hahi hhib hKρ hfr hc₀
+    have h := contMDiff_collarDefining X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hahi hhib hKρ hfr hc₀
     rw [hA] at h
     exact h
   have hU : ∀ x : N, x ∈ Ko ↔ 0 < δK x := by
     intro x
-    have h := collarDefining_pos_iff_R7E X hXc hρ hdρ hβeq hKcl hahi hhib hKρ hfr hc₀ (x := x)
+    have h := collarDefining_pos_iff X hXc hρ hdρ hβeq hKcl hahi hhib hKρ hfr hc₀ (x := x)
     rw [hA] at h
     rw [← h, ← hKo]
     rfl
@@ -79,7 +79,7 @@ theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
   set Ghat := canonicalPositiveDomainMetric G hδKs Ko hU with hGhat
   have hCH := canonicalPositiveDomainMetric_complete_homogeneous G hδKs Ko hU hclos hdim
   have hKoρ : ∀ x : Ko, ρ x < -b := fun x =>
-    rho_lt_of_mem_interior_R7E X hXc hρ hdρ hβeq hahi.le hhib.le hKρ (by rw [← hKo]; exact x.2)
+    rho_lt_of_mem_interior X hXc hρ hdρ hβeq hahi.le hhib.le hKρ (by rw [← hKo]; exact x.2)
   have hδKx : ∀ x : Ko, δK x = cutoff δ (ρ x - (-b - δ)) := fun x =>
     indicator_of_mem (interior_subset (by rw [← hKo]; exact x.2)) _
   let ρ' : Ko → ℝ := fun y => ρ y - (-b - δ)
@@ -106,7 +106,7 @@ theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
   · have hbase : ∀ x : Ko, 0 < ρ' x → ∀ v : TangentSpace 𝓘(ℝ, E) x,
         0 ≤ hessFun (G.restrictOpen Ko) ρ' x v v := by
       intro x hx v
-      rw [hessFun_restrictOpen_shift_R7E G hρ (-b - δ) Ko x v]
+      rw [hessFun_restrictOpen_shift G hρ (-b - δ) Ko x v]
       have h1 : -b - δ ≤ ρ x := by
         have : 0 < ρ x - (-b - δ) := hx
         linarith
@@ -118,7 +118,7 @@ theorem exists_completion_metric_R7E [T3Space N] [SecondCountableTopology N]
     have hcontact : ∀ x : Ko, ρ' x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 →
         0 < hessFun (G.restrictOpen Ko) ρ' x v v := by
       intro x hx v hv
-      rw [hessFun_restrictOpen_shift_R7E G hρ (-b - δ) Ko x v]
+      rw [hessFun_restrictOpen_shift G hρ (-b - δ) Ko x v]
       have h1 : ρ x = -b - δ := by
         have : ρ x - (-b - δ) = 0 := hx
         linarith

@@ -10,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -20,46 +20,46 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
-    (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut)
+    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut)
     (e : Rw.edge.EdgeEnd) (k : S.ZeroIdx74)
-    (hk : ∀ y : M.X, S.chain.toGaf02ChainE.cutQ_R74 1 y =
-        (S.closedStagesAt_OCL B hT hεr A zero).ιedge e.1.1 →
-      S.toE_RGC.toRowsSource_RGC.height y ≤
-        (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level →
+    (hk : ∀ y : M.X, S.chain.toGaf02ChainE.cutQ 1 y =
+        (S.closedStagesAt B hT hεr A zero).ιedge e.1.1 →
+      S.toE.toRowsSource.height y ≤
+        (S.closedStagesAt B hT hεr A zero).A.edge.level →
       y ∈ frontier (S.zeroDom74 k) ∧
-        S.chain.slimMap_ZSP35 y ∉ (S.goodCut_OCL B hT hεr).K₃.carrier) :
-    ∃ (i : Fin (S.closedStagesAt_OCL B hT hεr A zero).A.zero.count)
-      (Fm : ModelBoundaryFace ((S.closedStagesAt_OCL B hT hεr A zero).A.zero.piece i)),
-      Rw.edge.disk e.1 ⊆ ((S.closedStagesAt_OCL B hT hεr A zero).A.zero.piece i).map '' Fm.1 ∧
+        S.chain.slimMap y ∉ (S.goodCut B hT hεr).K₃.carrier) :
+    ∃ (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count)
+      (Fm : ModelBoundaryFace ((S.closedStagesAt B hT hεr A zero).A.zero.piece i)),
+      Rw.edge.disk e.1 ⊆ ((S.closedStagesAt B hT hεr A zero).A.zero.piece i).map '' Fm.1 ∧
       ∀ e' : Rw.slimPieces.End, Rw.slimPieces.endKind e' ≠ some (Sum.inl ⟨i, Fm⟩) := by
   classical
   obtain ⟨σ, hσ⟩ := zero.link
   have hdisk : ∀ z, z ∈ Rw.edge.disk e.1 → ∃ y : M.X,
-      S.chain.toGaf02ChainE.cutQ_R74 1 y = (S.closedStagesAt_OCL B hT hεr A zero).ιedge e.1.1 ∧
-        S.toE_RGC.toRowsSource_RGC.height y ≤
-          (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level ∧ M.ψ.toEquiv y = z := by
+      S.chain.toGaf02ChainE.cutQ 1 y = (S.closedStagesAt B hT hεr A zero).ιedge e.1.1 ∧
+        S.toE.toRowsSource.height y ≤
+          (S.closedStagesAt B hT hεr A zero).A.edge.level ∧ M.ψ.toEquiv y = z := by
     intro z hz
-    have hz' := (Set.ext_iff.1 (edgeBundle74_disk_eq_JN74
-      (S.closedStagesAt_OCL B hT hεr A zero).cut M.ψ.toEquiv (S.chain.toGaf02ChainE.cutQ_R74 1)
-      (S.closedStagesAt_OCL B hT hεr A zero).ιedge S.toE_RGC.toRowsSource_RGC.height
-      Rw.edgeFacts (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.proj_eq
-      (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.emb.injective
-      (S.edge_parent_of_below_JN74 B hT hεr A zero)
-      (S.closedStagesAt_OCL B hT hεr A zero).edge_height e.1) z).1 hz
+    have hz' := (Set.ext_iff.1 (edgeBundle74_disk_eq
+      (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv (S.chain.toGaf02ChainE.cutQ 1)
+      (S.closedStagesAt B hT hεr A zero).ιedge S.toE.toRowsSource.height
+      Rw.edgeFacts (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
+      (S.closedStagesAt B hT hεr A zero).edge_ident.emb.injective
+      (S.edge_parent_of_below B hT hεr A zero)
+      (S.closedStagesAt B hT hεr A zero).edge_height e.1) z).1 hz
     obtain ⟨y, ⟨h1, h2⟩, hy⟩ := hz'
     exact ⟨y, h1, h2, hy⟩
   let i : Fin zero.rows.count := σ.symm k
@@ -76,7 +76,7 @@ theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 
   obtain ⟨φ, hφe, hφ⟩ := Rw.edgeFacts.fibre_disk e.1
   have hdisk_eq : Rw.edge.disk e.1 = range φ := hφ.symm
   have hφc : Continuous φ := hφe.isEmbedding.continuous
-  obtain ⟨hpre, z₀, hz₀⟩ := isPreconnected_range_closedCell_EFE hφc
+  obtain ⟨hpre, z₀, hz₀⟩ := isPreconnected_range_closedCell hφc
   have hz₀d : z₀ ∈ Rw.edge.disk e.1 := hdisk_eq ▸ hz₀
   have hfemb : Topology.IsClosedEmbedding (zero.rows.piece i).map :=
     (zero.rows.piece i).isClosedEmbedding_map
@@ -97,7 +97,7 @@ theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 
   have hp₀Q : p₀ ∈ (zero.rows.piece i).map ⁻¹' Rw.edge.disk e.1 := by
     rw [mem_preimage, hp₀z]
     exact hz₀d
-  let Fm : ModelBoundaryFace (zero.rows.piece i) := ActualComponent.of hp₀b
+  let Fm : ModelBoundaryFace (zero.rows.piece i) := Component.of hp₀b
   have hdiskF : Rw.edge.disk e.1 ⊆ (zero.rows.piece i).map '' Fm.1 := fun z hz => by
     obtain ⟨p, hpb, hpz⟩ := hdiskb hz
     refine ⟨p, ?_, hpz⟩
@@ -115,25 +115,25 @@ theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 
   rw [Rw.slim.piece_range e'.1.1] at hr
   obtain ⟨hpar, hcomp⟩ := hr
   obtain ⟨y, h1, h2, hyz⟩ := hdisk z₀ hz₀d
-  have hD := (S.closedStagesAt_OCL B hT hεr A zero).slim_ident.proj_eq ⟨z₀, hpar⟩
-  have hDmem : S.chain.slimMap_ZSP35 (M.ψ.symm z₀) ∈ (S.goodCut_OCL B hT hεr).D₃.carrier := by
-    have h0 : S.chain.slimMap_ZSP35 (M.ψ.symm z₀) ∈
-        (S.closedStagesAt_OCL B hT hεr A zero).ιslim ''
-          (S.closedStagesAt_OCL B hT hεr A zero).cut.D₃ :=
+  have hD := (S.closedStagesAt B hT hεr A zero).slim_ident.proj_eq ⟨z₀, hpar⟩
+  have hDmem : S.chain.slimMap (M.ψ.symm z₀) ∈ (S.goodCut B hT hεr).D₃.carrier := by
+    have h0 : S.chain.slimMap (M.ψ.symm z₀) ∈
+        (S.closedStagesAt B hT hεr A zero).ιslim ''
+          (S.closedStagesAt B hT hεr A zero).cut.D₃ :=
       ⟨_, ((Rw.slim.componentEquiv e'.1.1).subset) hcomp, hD⟩
-    rw [(S.closedStagesAt_OCL B hT hεr A zero).cut_D₃] at h0
+    rw [(S.closedStagesAt B hT hεr A zero).cut_D₃] at h0
     exact h0
-  have hK3 : S.chain.slimMap_ZSP35 y ∈ (S.goodCut_OCL B hT hεr).K₃.carrier := by
+  have hK3 : S.chain.slimMap y ∈ (S.goodCut B hT hεr).K₃.carrier := by
     have : M.ψ.symm z₀ = y := by
       rw [← hyz]
       exact M.ψ.toEquiv.symm_apply_apply y
     rw [this] at hDmem
-    have h3 := (S.goodCut_OCL B hT hεr).D₃_eq ▸ hDmem
+    have h3 := (S.goodCut B hT hεr).D₃_eq ▸ hDmem
     exact h3.1
   exact (hk y h1 h2).2 hK3
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

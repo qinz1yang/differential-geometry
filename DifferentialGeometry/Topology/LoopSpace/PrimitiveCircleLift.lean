@@ -96,7 +96,7 @@ theorem exists_primitive_real_lift (ρ : C(loopCircle, loopCircle))
     (honto : Function.Surjective (FundamentalGroup.map ρ 0)) :
     ∃ F : C(ℝ, ℝ), (∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle)) ∧
       ((∀ t : ℝ, F (t + 1) = F t + 1) ∨ (∀ t : ℝ, F (t + 1) = F t - 1)) := by
-  obtain ⟨F, n, hlift, hshift⟩ := exists_real_lift_with_integer_shift ρ
+  obtain ⟨F, n, hlift, hshift⟩ := DifferentialGeometry.Topology.exists_real_lift_with_integer_shift ρ
   refine ⟨F, hlift, ?_⟩
   rcases integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
     ρ F n hlift hshift honto with hn | hn

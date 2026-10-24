@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowBirth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplicePostBC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -56,7 +57,7 @@ private theorem splicePost_sign_C12X (b : Bool) :
     (if b then (1 : ℝ) else -1) ^ 2 = 1 ∧ |(if b then (1 : ℝ) else -1)| = 1 := by
   cases b <;> norm_num
 
-theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ}
+theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ}
     (hη : 0 < η) {L : ℝ} (hL : 0 ≤ L) :
     ∃ D₀ : ℝ, 0 < D₀ ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime : ℝ≥0) (Dw θw : ℝ), 0 < Dw → θw < 1 →
@@ -75,12 +76,12 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
     ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s →
-    ∀ d : H.WindowDatum_C12X records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
+    ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
       t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
-    ∀ {θ : ℝ} (D : IncomingBackwardNeckDeep_C12X H.toHistory d.j ((records d.j).neck d.b.1.1)
+    ∀ {θ : ℝ} (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
         ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
-      (Sv : H.toHistory.SpliceSurvivor_C12X D k d.hl)
-      (P : H.toHistory.SurvivorNeckPackage_C12X k Gk Sv.first Sv.hle) (u : Sv.U)
+      (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+      (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
       (ys : neckBuffer ((records d.j).static d.b).delta)
       (hys : 0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹),
       ((records d.j).static d.b).witness.window d.x =
@@ -93,15 +94,15 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
         ∃ hw : w ∈ Sv.U, ∀ q ≤ r,
           metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
               (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
-            (((cylFam_C12X τ).restrictOpen
+            (((cylFam τ).restrictOpen
               (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
-            (((cylFam_C12X τ).restrictOpen
+            (((cylFam τ).restrictOpen
               (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
             ⟨w, hw⟩ < η := by
   let Θ : ℝ := max θ₀ 0
   have hΘ0 : 0 ≤ Θ := le_max_right _ _
   have hΘ1 : Θ < 1 := max_lt hθ₀ one_pos
-  have hcorex := exists_far_window_cylinder_close_C12X hΘ0 hΘ1 r (half_pos hη) hL
+  have hcorex := exists_far_window_cylinder_close hΘ0 hΘ1 r (half_pos hη) hL
   obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ := hcorex
   refine ⟨max D₁ (standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
   intro P₀ g₀ Ctime Dw θw hDw hθw
@@ -151,13 +152,13 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   have htT : H.time d.j.succ + T / q = t := splicePost_rescaled_time_C12X hq.ne'
   have hfarb := splicePost_far_bounds_C12X hfar
   obtain ⟨hxD₁, hxbig⟩ := hfarb
-  have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X d.hl hΞ
-  have hP' := H.toHistory.nonempty_survivorNeckPackage_C12X Gk d.j.succ d.hl hGk
+  have hΞ' := H.isLocalDiffeomorph_incoming_val d.hl hΞ
+  have hP' := H.toHistory.nonempty_survivorNeckPackage Gk d.j.succ d.hl hGk
   obtain ⟨P'⟩ := hP'
   have hSw : ∀ τ ∈ Icc 0 T, S.base.metric τ = localPullMetric (scaleMetric q hq
       (P'.gflow (H.time d.j.succ + τ / q))) (fun w => (Ξ w).val) hΞ' := fun τ hτ => by
     rw [hS5 τ]
-    exact H.window_model_metric_eq_C12X Gk d.hl P' hts hG hL' hΞ hS1 hS2 hq hτ.1 hτ.2
+    exact H.window_model_metric_eq Gk d.hl P' hts hG hL' hΞ hS1 hS2 hq hτ.1 hτ.2
   have hscal : |q⁻¹ * Gk.flow.scalar t y - (1 - T)⁻¹| ≤ η := by
     have hcoreT := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
     obtain ⟨f, hf, -, hcl⟩ := hcoreT
@@ -178,7 +179,7 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   obtain ⟨hσ2, hσabs⟩ := hσ'
   have hmod : ‖d.x.val‖ + L + 1 ≤ p.modelRadius + 1 := by
     linarith only [hR, hrad, d.hnorm, hrec.2.1]
-  have hpts := splicePost_band_points_C12X d hL (hrec.2.2.2.2.2.1 d.j d.b) (hradial d.j d.b) hxbig
+  have hpts := splicePost_band_points d hL (hrec.2.2.2.2.2.1 d.j d.b) (hradial d.j d.b) hxbig
     hfit hmod Ξ
     _ hΞwin Sv u ys hys hwin hu
   have hwb : |w.1.2 - u.1.1.2| < L + 1 := by linarith only [hw]
@@ -193,7 +194,7 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s :=
     splicePost_rescaled_interval_C12X hq hτ hts
   apply lt_of_le_of_lt ?_ (half_lt_self hη)
-  exact splicePost_band_transfer_C12X r hq hτ1 hσ2 hσabs
+  exact splicePost_band_transfer r hq hτ1 hσ2 hσabs
     (StandardCap.pointedInitialRotation d.x.val)
     Sv.Ψ Sv.Ψ_diffeo _ (H.toHistory.backwardSurvivorDomain_inclusion_isLocalDiffeomorph
       (hfirst := Sv.hle) (hnext := d.hl) (Sv.first_le.trans d.j.castSucc_lt_succ.le))

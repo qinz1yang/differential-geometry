@@ -89,7 +89,7 @@ theorem IsMorreyDisk.smoothDiskExtension_affineSubdisk
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (a : ℂ) (r : ℝ) (hr : 0 ≤ r) (hinside : ‖a‖ + r < 1) :
-    SmoothDiskExtension (E := E) (affineSubdisk u a r)
+    SmoothDiskExtension (E := E) (Geometry.affineSubdisk u a r)
       (fun z => diskExtension u (a + r • z)) := by
   have hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (fun z : ℂ => a + r • z) :=
     (contDiff_const.add (contDiff_const_smul r)).contMDiff
@@ -103,8 +103,8 @@ theorem IsMorreyDisk.affineSubdisk
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)
     (a : ℂ) (r : ℝ) (hr : 0 < r) (hinside : ‖a‖ + r < 1)
     (himmersed : ∀ t : ℝ, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun s : ℝ => diskTrace (affineSubdisk u a r) (s : loopCircle)) t 1 ≠ 0) :
-    IsMorreyDisk g (diskTrace (affineSubdisk u a r)) (affineSubdisk u a r) := by
+      (fun s : ℝ => diskTrace (Geometry.affineSubdisk u a r) (s : loopCircle)) t 1 ≠ 0) :
+    IsMorreyDisk g (diskTrace (Geometry.affineSubdisk u a r)) (Geometry.affineSubdisk u a r) := by
   let φ : ℂ → ℂ := fun z => a + r • z
   let d := DifferentialGeometry.Geometry.affineSubdisk u a r
   have hExt : SmoothDiskExtension (E := E) d (diskExtension u ∘ φ) :=

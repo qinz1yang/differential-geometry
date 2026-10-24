@@ -16,7 +16,7 @@ open scoped Topology ContDiff Bundle Manifold Convolution
 
 namespace DifferentialGeometry.Geometry
 
-theorem contDiffOn_setIntegral_closedBall_DV {ρ : ℝ × ℂ → ℝ} {V : Set ℝ} {W : Set ℂ}
+theorem contDiffOn_setIntegral_closedBall {ρ : ℝ × ℂ → ℝ} {V : Set ℝ} {W : Set ℂ}
     (hV : IsOpen V) (hW : IsOpen W) (hBW : Metric.closedBall (0 : ℂ) 1 ⊆ W)
     (hρ : ContDiffOn ℝ ∞ ρ (V ×ˢ W)) :
     ContDiffOn ℝ ∞ (fun t : ℝ => ∫ z in Metric.closedBall (0 : ℂ) 1, ρ (t, z)) V := by
@@ -73,7 +73,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
 
 omit [CompactSpace M] in
-theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter_DV
+theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -128,14 +128,14 @@ theorem SmoothDiskExtension.exists_contDiffOn_area_two_parameter_DV
     generalized_tube_lemma isCompact_singleton (isCompact_closedBall (0 : ℂ) 1) hopen hsub2
   have hρsm : ContDiffOn ℝ ∞ (fun q : ℝ × ℂ => Real.sqrt (det q)) (V ×ˢ W) := by
     refine (hdet.mono (fun q hq => (hVW hq).1)).sqrt (fun q hq => (hVW hq).2.ne')
-  have hint := contDiffOn_setIntegral_closedBall_DV hV hW hBW hρsm
+  have hint := contDiffOn_setIntegral_closedBall hV hW hBW hρsm
   have hV₀' : t₀ ∈ V := hV₀ rfl
   refine ⟨V, hV, hV₀', hint.congr ?_⟩
   intro t _
   rw [← hu'.area_pullback (G t) (Φ t), riemannianDiskArea_eq_of_extension _ u U heq, riemannianArea]
   rfl
 
-theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter_DV
+theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -159,13 +159,13 @@ theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter_DV
           (diskMapInwardConormal (G t₀) U (circleMap 0 1 θ)) *
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     DifferentialGeometry.Analysis.hasLocalSmoothUpperBarrier A S t₀ b := by
-  obtain ⟨V, hV, hV₀, hsm⟩ := hu.exists_contDiffOn_area_two_parameter_DV hG ht₀ hT hT₀ hΦ hΦ₀ hinj
-  have hd := (hu.hasDerivAt_area_two_parameter_DV hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
+  obtain ⟨V, hV, hV₀, hsm⟩ := hu.exists_contDiffOn_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hinj
+  have hd := (hu.hasDerivAt_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
   obtain ⟨O, hOsub, hO, hO₀⟩ := _root_.mem_nhds_iff.mp hdom
   have hcomp : (⟨Φ t₀, (Φ t₀).contMDiff.continuous⟩ : C(M, M)).comp u = u := by
     ext z
     simp [hΦ₀]
-  refine DifferentialGeometry.Analysis.hasLocalSmoothUpperBarrier_of_smooth_majorant_DV
+  refine DifferentialGeometry.Analysis.hasLocalSmoothUpperBarrier_of_smooth_majorant
     (hV.inter hO) ⟨hV₀, hO₀⟩ (hsm.mono inter_subset_left) ?_ ?_ hd hb
   · rw [hmin, hcomp]
   · intro s hs

@@ -12,7 +12,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem analytic_zeros_finite_or_eqOn_F4D {g : ℝ → ℝ} {a b : ℝ}
+theorem analytic_zeros_finite_or_eqOn {g : ℝ → ℝ} {a b : ℝ}
     (hg : AnalyticOnNhd ℝ g (Icc a b)) :
     EqOn g 0 (Icc a b) ∨ {t | t ∈ Icc a b ∧ g t = 0}.Finite := by
   by_cases h : ∃ t₀ ∈ Icc a b, g =ᶠ[𝓝 t₀] 0
@@ -35,20 +35,20 @@ theorem analytic_zeros_finite_or_eqOn_F4D {g : ℝ → ℝ} {a b : ℝ}
       filter_upwards [hne t ht.1] with x hx hxZ using hx hxZ.2
     exact hcpt.finite hdisc
 
-theorem analytic_arcs_finite_intersection_F4D {γ : ℝ → ℂ} {w : ℂ → ℝ} {a b : ℝ}
+theorem analytic_arcs_finite_intersection {γ : ℝ → ℂ} {w : ℂ → ℝ} {a b : ℝ}
     (hγ : AnalyticOnNhd ℝ γ (Icc a b)) (hw : AnalyticOnNhd ℝ w (γ '' Icc a b)) :
     (∀ t ∈ Icc a b, w (γ t) = 0) ∨ {t | t ∈ Icc a b ∧ w (γ t) = 0}.Finite := by
   have hg : AnalyticOnNhd ℝ (w ∘ γ) (Icc a b) := fun t ht =>
     (hw (γ t) ⟨t, ht, rfl⟩).comp (hγ t ht)
-  rcases analytic_zeros_finite_or_eqOn_F4D hg with h | h
+  rcases analytic_zeros_finite_or_eqOn hg with h | h
   · exact Or.inl fun t ht => h ht
   · exact Or.inr h
 
-theorem arc_inter_zeroSet_arc_finite_F4D {γ β : ℝ → ℂ} {w : ℂ → ℝ} {a b c d : ℝ}
+theorem arc_inter_zeroSet_arc_finite {γ β : ℝ → ℂ} {w : ℂ → ℝ} {a b c d : ℝ}
     (hγ : AnalyticOnNhd ℝ γ (Icc a b)) (hw : AnalyticOnNhd ℝ w (γ '' Icc a b))
     (hβ : ∀ s ∈ Icc c d, w (β s) = 0) (hnot : ∃ t ∈ Icc a b, w (γ t) ≠ 0) :
     {t | t ∈ Icc a b ∧ γ t ∈ β '' Icc c d}.Finite := by
-  rcases analytic_arcs_finite_intersection_F4D hγ hw with h | h
+  rcases analytic_arcs_finite_intersection hγ hw with h | h
   · obtain ⟨t, ht, hne⟩ := hnot
     exact absurd (h t ht) hne
   · refine h.subset ?_
@@ -57,10 +57,10 @@ theorem arc_inter_zeroSet_arc_finite_F4D {γ β : ℝ → ℂ} {w : ℂ → ℝ}
     rw [← hst]
     exact hβ s hs
 
-theorem realAxis_inter_imagAxis_finite_F4D :
+theorem realAxis_inter_imagAxis_finite :
     {t : ℝ | t ∈ Icc (-1 : ℝ) 1 ∧
       (t : ℂ) ∈ (fun s : ℝ => (s : ℂ) * Complex.I) '' Icc (-1 : ℝ) 1}.Finite :=
-  arc_inter_zeroSet_arc_finite_F4D (w := Complex.reCLM)
+  arc_inter_zeroSet_arc_finite (w := Complex.reCLM)
     (Complex.ofRealCLM.analyticOnNhd _) (Complex.reCLM.analyticOnNhd _)
     (fun s _ => by simp)
     ⟨1, ⟨by norm_num, le_rfl⟩, by simp⟩

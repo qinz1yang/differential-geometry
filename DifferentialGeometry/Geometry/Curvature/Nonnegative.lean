@@ -52,7 +52,7 @@ theorem riemann_contraction_nonneg
       (riemannOp (cov := LeviCivita (I := I) g) x W T T) := by
   have hRm : 0 ≤ metricRm04StandardAt (I := I) (M := M) g x W T T W :=
     (hasNonnegativeSectionalCurvature_iff (I := I) g).mp hsec x W T
-  rwa [rm04_eq_inner_riem (I := I) (M := M) g x W T T W] at hRm
+  rwa [eq_inner_riem (I := I) (M := M) g x W T T W] at hRm
 
 end DifferentialGeometry.Geometry
 

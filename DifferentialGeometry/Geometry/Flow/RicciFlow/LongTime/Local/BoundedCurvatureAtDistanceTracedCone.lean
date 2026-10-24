@@ -6,6 +6,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTermina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallContainment
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
 set_option autoImplicit false
 
@@ -70,39 +75,15 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_P6L {W : Type*} [Metric
     (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
     (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
     IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
+  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
+    hK hcover hr hd
 
 private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
     (p : N) (r : ℝ) :
     riemannianBallOf (scaleMetric b hb g) p r ⊆ riemannianBallOf (scaleMetric a ha g) p r := by
-  intro z hz
-  change riemannianEDistOf (scaleMetric a ha g) p z < ENNReal.ofReal r
-  have hz' : riemannianEDistOf (scaleMetric b hb g) p z < ENNReal.ofReal r := hz
-  rw [DifferentialGeometry.edistOf_scale] at hz' ⊢
-  refine lt_of_le_of_lt ?_ hz'
-  gcongr
+  exact DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le g ha hb hab p
 
 theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -823,7 +804,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     rw [hdistH, hdistP] at h
     exact h
 
-theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L
+theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -857,23 +838,10 @@ theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
-  have hrho : 0 < rho := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hz)
-  have key : ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-      [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) (a b c : N),
-      riemannianEDistOf g a b < ENNReal.ofReal rho → riemannianEDistOf g b c < ENNReal.ofReal 1 →
-      riemannianEDistOf g a c < ENNReal.ofReal Rad := by
-    intro N _ _ _ g a b c hab hbc
-    calc riemannianEDistOf g a c ≤ riemannianEDistOf g a b + riemannianEDistOf g b c :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ < ENNReal.ofReal rho + ENNReal.ofReal 1 := ENNReal.add_lt_add hab hbc
-      _ = ENNReal.ofReal (rho + 1) := (ENNReal.ofReal_add hrho.le zero_le_one).symm
-      _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal (by linarith)
-  filter_upwards [eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ hz]
-    with n hn w hw
-  have hx0 : F.map n Pl.basepoint = x (f n) := by
-    simpa only [PointedRiemannianConvergenceMaps.map] using F.basepoint_map n
-  rw [hx0] at hn
-  exact hU (f n) w (key _ _ _ _ hn hw)
+  refine DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.eventually_ball_subset_of_limit_ball_subset
+    (U := fun n => {y | y.val ∈ U (f n)}) F M href hRad ?_ hz
+  intro n y hy
+  exact hU (f n) y hy
 
 theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -973,7 +941,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
   exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L H time A
     hinit hs Ctime q hq U hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ htested hW
     hf Pl F M hcanonical W hWc qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
-    (fun m => RetainedCoreHistory.eventually_unit_ball_subset_of_radius_P6L H time A U x hQ Rad
+    (fun m => Topology.RetainedCoreHistory.eventually_unit_ball_subset_of_radius H time A U x hQ Rad
       hU Pl F M hcanonical hRad _ (hradial _))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

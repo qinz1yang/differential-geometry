@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hcore_CX7 :
+theorem hcore :
     ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
@@ -33,7 +33,7 @@ theorem hcore_CX7 :
   have hε : 0 < ε := by positivity
   have hε1 : ε < 1 := (min_le_right _ _).trans_lt (by norm_num)
   have hεle : ε ≤ ε₁ := min_le_left _ _
-  obtain ⟨σ₀, hσ₀, hunit⟩ := unit_core_CX7.{u} w hw ε hε hε1
+  obtain ⟨σ₀, hσ₀, hunit⟩ := unit_core.{u} w hw ε hε hε1
   refine ⟨σ₀, hσ₀, ?_⟩
   intro X _ _ _ _ _ g p r hr hsec hvol
   let U := connectedComponentOpen (I := ThreeModel) p
@@ -114,10 +114,10 @@ theorem hcore_CX7 :
     apply le_trans (ENNReal.ofReal_le_ofReal ?_) hback
     have hV : 0 ≤ modelVolume (-(r ^ 2)⁻¹) 3 (r * s) := by
       rw [modelVolume_scale_O3 hr s]
-      exact mul_nonneg (by positivity) (modelVolume_neg_one_pos_O3 hspos).le
+      exact mul_nonneg (by positivity) (modelVolume_neg_one_pos hspos).le
     exact mul_le_mul_of_nonneg_right (by linarith) hV
 
-theorem almost_euclidean_subball_CX7 :
+theorem almost_euclidean_subball :
     ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
@@ -127,6 +127,6 @@ theorem almost_euclidean_subball_CX7 :
         ∃ y : X, riemannianBallOf g y (θ * r) ⊆ riemannianBallOf g p r ∧
           ∀ z ∈ riemannianBallOf g y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b :=
-  almost_euclidean_subball_of_core_O6 hcore_CX7
+  almost_euclidean_subball_of_core hcore
 
 end DifferentialGeometry.RicciFlow.LongTime

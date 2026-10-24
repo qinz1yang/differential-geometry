@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolder
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
+import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
 
 set_option autoImplicit false
 
@@ -76,14 +77,17 @@ theorem intervalIntegral_fixed_le_moving_of_volume_le
       exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) (g t)
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
+    let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (I := I) (M := M) q
     have hf_slice : Continuous (f t) :=
       hf.comp (continuous_const.prodMk continuous_id)
     have hf_int : Integrable (f t) (C • μ) :=
       hf_slice.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    have hmono := integral_mono_measure (hvolume t ht)
-      (ae_of_all _ (hf_nonneg t)) hf_int
-    rw [integral_smul_measure] at hmono
-    simpa only [fixed, moving, μ, smul_eq_mul] using hmono
+    have hmono := MeasureTheory.integral_le_mul_integral_of_measure_le
+      (μ := μ) (ν := riemannianVolumeMeasure (I := I) (M := M) q)
+        (C := C) (hvolume t ht) hf_int (ae_of_all _ (hf_nonneg t))
+    simpa only [fixed, moving, μ] using hmono
   have hmono : (∫ t in a..b, fixed t) ≤
       ∫ t in a..b, C.toReal * moving t :=
     intervalIntegral.integral_mono_on hab hfixed_int
@@ -134,15 +138,20 @@ theorem intervalIntegral_moving_le_fixed_of_volume_le
     simpa [uIcc_of_le hab] using hfixed_cont
   have hpoint : ∀ t ∈ Icc a b, moving t ≤ C.toReal * fixed t := by
     intro t ht
+    let μt := riemannianMeasureFamily (I := I) (M := M) g t
+    let : IsFiniteMeasure μt := by
+      dsimp only [μt, riemannianMeasureFamily]
+      exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (I := I) (M := M) (g t)
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
     have hf_slice : Continuous (f t) :=
       hf.comp (continuous_const.prodMk continuous_id)
     have hf_int : Integrable (f t) (C • μ) :=
       hf_slice.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    have hmono := integral_mono_measure (hvolume t ht)
-      (ae_of_all _ (hf_nonneg t)) hf_int
-    rw [integral_smul_measure] at hmono
-    simpa only [moving, fixed, μ, smul_eq_mul] using hmono
+    have hmono := MeasureTheory.integral_le_mul_integral_of_measure_le
+      (μ := μ) (ν := μt) (C := C) (hvolume t ht) hf_int
+        (ae_of_all _ (hf_nonneg t))
+    simpa only [moving, fixed, μ, μt] using hmono
   have hmono : (∫ t in a..b, moving t) ≤
       ∫ t in a..b, C.toReal * fixed t :=
     intervalIntegral.integral_mono_on hab hmoving_int
@@ -1165,7 +1174,7 @@ private theorem evolvingForwardMoserInterpolation_zero_exponent_gap
     rw [hq_eq]
     ring
   rw [hgap, hinvr]
-  field_simp [hp₀.ne', (sub_pos.mpr hdecay).ne'] <;> ring
+  field_simp [hp₀.ne', (sub_pos.mpr hdecay).ne']
 
 private theorem evolvingForwardMoserInterpolation_log_bound
     (n : ℕ) [NeZero n] {p₀ q theta D : ℝ}

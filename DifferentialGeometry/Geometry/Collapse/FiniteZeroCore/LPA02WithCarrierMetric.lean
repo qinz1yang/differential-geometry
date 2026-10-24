@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrierMetric
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -26,7 +27,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
+theorem uniform_joint_zero_witnesses_withCarrierMetric
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, CompactSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
@@ -212,12 +213,12 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrierMetric
     (by
       intro a ha z
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
-        lpa02_normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
+        normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
           hA hder hΛ hw hwc a ha (fun j => (z j).1.1) (fun j => (z j).1.2) (fun j => (z j).2.1)
           (fun j => (z j).2.2)
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
           hcone, Ns, tNs, cNs, hNs, hhom, R₃, hR₃, h3, hcar⟩ :=
-        @lfr49_finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
+        @finite_model_ball_type_all_scales_withCarrierMetric K hK 1 _ one_pos hv0
           (fun R => (2 : ℝ) ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
           (fun j => X (a j))
           (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))

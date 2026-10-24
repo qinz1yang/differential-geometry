@@ -234,8 +234,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
       · rw [hz]; simp
       · rw [hz, hz']; simp only [sub_zero, zero_mul, abs_zero]; positivity
   refine ⟨F, interior C', isOpen_interior, hCC', ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    have hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ∑ᶠ i, ψ i x • fi i x) :=
+  · have hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ∑ᶠ i, ψ i x • fi i x) :=
       ψ.contMDiff_finsum_smul fun i x hx =>
         (hfism i).contMDiffAt ((hVo i).mem_nhds (hψ i hx))
     refine hG.contMDiffOn.congr fun x hx => ?_
@@ -259,8 +258,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
   · intro x hx
     have : ∀ i, ψ i x = 0 := fun i => hzero i x (fun h => hx (hWU _ i.1.2 h))
     simp only [F, this, zero_mul, Finset.sum_const_zero, add_zero]
-  ·
-    have hL : LipschitzWith (Real.toNNReal (Ld + ε')) (fun x => F x - f x) := by
+  · have hL : LipschitzWith (Real.toNNReal (Ld + ε')) (fun x => F x - f x) := by
       refine lipschitzWith_of_locally_of_segments
         (exists_riemannian_segment_of_isRiemannianManifold I) fun x => ?_
       obtain ⟨Vx, hVx, hest⟩ := hterm x
@@ -283,8 +281,7 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
     intro x y
     have := hL.dist_le_mul x y
     rwa [Real.dist_eq, Real.coe_toNNReal _ (by positivity)] at this
-  ·
-    have hL : LipschitzWith (Real.toNNReal (max (K : ℝ) La + ε')) F := by
+  · have hL : LipschitzWith (Real.toNNReal (max (K : ℝ) La + ε')) F := by
       refine lipschitzWith_of_locally_of_segments
         (exists_riemannian_segment_of_isRiemannianManifold I) fun x => ?_
       obtain ⟨Vx, hVx, hest⟩ := hterm x

@@ -18,7 +18,7 @@ open CrystallographicActions (linearPart translationModule affine_eq_linear_add)
 private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
-theorem linearIsometryEquiv_eq_one_of_fixed_HG03 (A : Horizontal 2 ≃ₗᵢ[ℝ] Horizontal 2)
+theorem linearIsometryEquiv_eq_one_of_fixed (A : Horizontal 2 ≃ₗᵢ[ℝ] Horizontal 2)
     (hA : 0 < LinearMap.det (A.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
     {v : Horizontal 2} (hv : v ≠ 0) (hAv : A v = v) : A = 1 := by
   have : Fact (Module.finrank ℝ (Horizontal 2) = 2) := ⟨finrank_euclideanSpace_fin⟩
@@ -30,7 +30,7 @@ theorem linearIsometryEquiv_eq_one_of_fixed_HG03 (A : Horizontal 2 ≃ₗᵢ[ℝ
   rw [o.rotation_zero]
   rfl
 
-theorem exists_fixed_of_linear_ne_one_HG03 (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
+theorem exists_fixed_of_linear_ne_one (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
     (hdet : 0 < LinearMap.det
       (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
     (hne : f.linearIsometryEquiv ≠ 1) : ∃ x : Horizontal 2, f x = x := by
@@ -41,7 +41,7 @@ theorem exists_fixed_of_linear_ne_one_HG03 (f : Horizontal 2 ≃ᵃⁱ[ℝ] Hori
     intro v hv
     by_contra hv0
     apply hne
-    refine linearIsometryEquiv_eq_one_of_fixed_HG03 _ hdet hv0 ?_
+    refine linearIsometryEquiv_eq_one_of_fixed _ hdet hv0 ?_
     have h : f.linearIsometryEquiv v - v = 0 := hv
     exact sub_eq_zero.mp h
   obtain ⟨x, hx⟩ := (LinearMap.injective_iff_surjective.mp hinj) (-f 0)
@@ -52,7 +52,7 @@ theorem exists_fixed_of_linear_ne_one_HG03 (f : Horizontal 2 ≃ᵃⁱ[ℝ] Hori
     _ = -f 0 + x + f 0 := by rw [hx']
     _ = x := by abel
 
-theorem peripheral_lattice_of_det_pos_HG03
+theorem peripheral_lattice_of_det_pos
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
     [hfd : HasFundamentalDomain Γ (PO 3 1)] (hcov : covolume Γ (PO 3 1) ≠ ⊤)
     (hdet : ∀ (a δ : PO 3 1), δ ∈ Γ → ∀ f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2,
@@ -99,7 +99,7 @@ theorem peripheral_lattice_of_det_pos_HG03
       rw [hγ]
       exact HorosphereGroups.affineAction_spec P' hfix γ x h hh
     by_contra hne
-    obtain ⟨x, hx⟩ := exists_fixed_of_linear_ne_one_HG03 f (hdet a δ hδΓ f hspec) hne
+    obtain ⟨x, hx⟩ := exists_fixed_of_linear_ne_one f (hdet a δ hδΓ f hspec) hne
     let q : HUpper 3 := a⁻¹ • ofCoords x 1 one_pos
     have hq : (⟨δ, hδΓ⟩ : Γ) • q = q := by
       change δ • (a⁻¹ • ofCoords x 1 one_pos) = a⁻¹ • ofCoords x 1 one_pos

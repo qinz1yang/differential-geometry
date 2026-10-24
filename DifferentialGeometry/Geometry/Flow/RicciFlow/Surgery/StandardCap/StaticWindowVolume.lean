@@ -93,7 +93,7 @@ theorem volume_window_image_ge (heps : ε ≤ 1 / 2)
   rw [volume_scale_apply] at hv
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim] at hv
-  simp only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hv
+  simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hv
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     w.windowMetric (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
     w.window w.properties.window_local w.properties.window_embedding.isEmbedding.injective
@@ -364,7 +364,7 @@ theorem exists_uniform_standard_cap_coordinate_ball_volume_lower (R : ℝ) :
   have hlow : riemannianVolumeMeasure ThreeModel ThreeSpace gC
       (Metric.closedBall p (r / 4)) ≤
       riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
-    simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using hvol
+    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hvol
   have heq : riemannianVolumeMeasure ThreeModel ThreeSpace gC
       (Metric.closedBall p (r / 4)) = ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 := by
     rw [volume_scale_apply]

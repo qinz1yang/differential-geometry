@@ -160,7 +160,7 @@ theorem mapCPConvergence_chartBilinear_of_metricCP
       gInf a hy).symm)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-theorem chartCoefficient_eq_actual_embedding_pullback
+theorem chartCoefficient_eq_embedding_pullback
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     (h : SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I N)
     (j : PartialDiffeomorph I I M N ∞) (a : M) {y : E}

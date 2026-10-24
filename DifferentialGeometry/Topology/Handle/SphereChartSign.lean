@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
 import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SphereRadialChart

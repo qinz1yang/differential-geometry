@@ -10,8 +10,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Filter Topology
-open scoped Manifold ContDiff ENNReal NNReal Topology Bundle
+open Bundle Set Filter _root_.Topology
+open scoped Manifold ContDiff ENNReal NNReal _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -446,7 +446,7 @@ theorem hasQuarterRadiusChartBounds_of_hasFullRadiusChartBounds
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   obtain ⟨b, hrad, hb1, hb2⟩ := h.2 j x
   have hsub : Metric.ball (0 : E) ((d.chart j x).radius / 4) ⊆
-      Metric.ball (0 : E) b.radius := Metric.ball_subset_ball hrad
+      Metric.ball (0 : E) b.radius := _root_.Metric.ball_subset_ball hrad
   exact ⟨fun z hz => (b.deriv 1 z (hsub hz)).trans hb1,
     fun z hz => (b.deriv 2 z (hsub hz)).trans hb2⟩
 
@@ -464,7 +464,7 @@ theorem hasFullRadiusChartBounds_of_hasQuarterRadiusChartBounds
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   have hsub : Metric.ball (0 : E) ((d.chart j x).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (by linarith [(d.chart j x).radius_pos])
+    _root_.Metric.ball_subset_ball (by linarith [(d.chart j x).radius_pos])
   refine ⟨
     { C := fun q => if q = 1 then C 1 else if q = 2 then C 2 else
         max 0 (Classical.choose
@@ -550,7 +550,7 @@ theorem of_boundedGeometryNormalChartData_hasQuarterRadiusChartBounds
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   have hsub : Metric.ball (0 : E) ((d.chart j x).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (by linarith [(d.chart j x).radius_pos])
+    _root_.Metric.ball_subset_ball (by linarith [(d.chart j x).radius_pos])
   exact ⟨fun z hz => d.metric_deriv j 1 x z (hsub hz),
     fun z hz => d.metric_deriv j 2 x z (hsub hz)⟩
 
@@ -642,7 +642,7 @@ theorem exists_metricBounds_phaseRadius_le_chartPhaseK_val_of_hasFullRadiusChart
   obtain ⟨b, hrad, hb1, hb2⟩ :=
     d.exists_metricBounds_C_eq_of_hasFullRadiusChartBounds h (j := j) (x := x)
   refine ⟨b, ?_, ?_⟩
-  · apply Metric.ball_subset_ball
+  · apply _root_.Metric.ball_subset_ball
     have hquarter : d.phaseRadius R ≤ (d.chart j x).radius / 4 := by
       rw [d.radius_eq]
       dsimp only [phaseRadius]
@@ -776,7 +776,7 @@ theorem exists_min_scale_of_hasFullRadiusChartBounds
   obtain ⟨b, hrad, hb1, hb2⟩ :=
     d.exists_metricBounds_C_eq_of_hasFullRadiusChartBounds hC (j := k) (x := x)
   have hrMetric : Metric.ball (0 : E) (d.phaseRadius R) ⊆ Metric.ball (0 : E) b.radius := by
-    apply Metric.ball_subset_ball
+    apply _root_.Metric.ball_subset_ball
     have hquarter : d.phaseRadius R ≤ (d.chart k x).radius / 4 := by
       rw [d.radius_eq]
       dsimp only [phaseRadius]
@@ -918,7 +918,7 @@ theorem exists_diag_inv_of_hasFullRadiusChartBounds
   obtain ⟨b, hrad, hb1, hb2⟩ :=
     d.exists_metricBounds_C_eq_of_hasFullRadiusChartBounds hC (j := k) (x := x)
   have hrMetric : Metric.ball (0 : E) (d.phaseRadius R) ⊆ Metric.ball (0 : E) b.radius := by
-    apply Metric.ball_subset_ball
+    apply _root_.Metric.ball_subset_ball
     have hquarter : d.phaseRadius R ≤ (d.chart k x).radius / 4 := by
       rw [d.radius_eq]
       dsimp only [phaseRadius]

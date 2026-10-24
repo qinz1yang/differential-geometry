@@ -13,21 +13,21 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-theorem metricRm_eq_neg_quarter_S26 (x : H.Carrier) (X Y : TangentSpace (𝓡 3) x) :
+theorem metricRm_eq_neg_quarter (x : H.Carrier) (X Y : TangentSpace (𝓡 3) x) :
     metricRm04StandardAt H.metric x X Y Y X =
       -(1 / 4 : ℝ) * (H.metric.inner x X X * H.metric.inner x Y Y -
         H.metric.inner x X Y * H.metric.inner x X Y) :=
   (DifferentialGeometry.Geometry.hasConstantSectionalCurvature_iff H.metric (-(1 / 4 : ℝ))).mp
     H.curvature.toGC x X Y
 
-theorem sectionalBoundedBelowAt_neg_quarter_S26 (x : H.Carrier) :
+theorem sectionalBoundedBelowAt_neg_quarter (x : H.Carrier) :
     SectionalBoundedBelowAt H.metric x (-(1 / 4 : ℝ)) := by
   intro v w
-  rw [metricRm_eq_neg_quarter_S26 H x v w]
+  rw [metricRm_eq_neg_quarter H x v w]
   apply le_of_eq
   ring
 
-theorem curvatureRadius_eq_two_S26 (y : H.Carrier) :
+theorem curvatureRadius_eq_two (y : H.Carrier) :
     curvatureRadius H.metric y = ENNReal.ofReal 2 := by
   apply le_antisymm
   · unfold curvatureRadius
@@ -55,7 +55,7 @@ theorem curvatureRadius_eq_two_S26 (y : H.Carrier) :
       simpa only [sectionalCurvatureDenominator_def] using
         sectionalCurvatureDenominator_pos_of_linearIndependent H.metric y v w hli
     have h1 := hsec v w
-    rw [metricRm_eq_neg_quarter_S26 H y v w] at h1
+    rw [metricRm_eq_neg_quarter H y v w] at h1
     have h2 : -(r ^ 2)⁻¹ * (H.metric.inner y v v * H.metric.inner y w w -
         H.metric.inner y v w ^ 2) ≤
         -(1 / 4 : ℝ) * (H.metric.inner y v v * H.metric.inner y w w -
@@ -72,7 +72,7 @@ theorem curvatureRadius_eq_two_S26 (y : H.Carrier) :
   · unfold curvatureRadius
     refine le_iSup_of_le 2 (le_iSup_of_le (by norm_num) (le_iSup_of_le ?_ le_rfl))
     intro q _
-    have h := sectionalBoundedBelowAt_neg_quarter_S26 H q
+    have h := sectionalBoundedBelowAt_neg_quarter H q
     convert h using 2
     norm_num
 

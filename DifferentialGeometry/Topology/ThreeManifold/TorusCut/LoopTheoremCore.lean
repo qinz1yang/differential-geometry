@@ -19,7 +19,7 @@ universe u v
 section Loops
 variable {S : Type u} {Y : Type v} [TopologicalSpace S] [TopologicalSpace Y]
 
-theorem loopDegreeClass_one_mem_ker_LTP4 (τ : C(S, Y)) (γ : freeLoop S)
+theorem loopDegreeClass_one_mem_ker (τ : C(S, Y)) (γ : freeLoop S)
     (h : (τ.comp γ).Nullhomotopic) :
     loopDegreeClass γ 1 ∈ (FundamentalGroup.map τ (γ 0)).ker := by
   rw [MonoidHom.mem_ker, loopDegreeClass, intLoop_one]
@@ -33,7 +33,7 @@ theorem loopDegreeClass_one_mem_ker_LTP4 (τ : C(S, Y)) (γ : freeLoop S)
 
 end Loops
 
-theorem exists_essential_embedded_null_of_cut_LTP4 {E : Type} [NormedAddCommGroup E]
+theorem exists_essential_embedded_null_of_cut {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [hdec : DecidableEq E] {W : Type v} [TopologicalSpace W]
     {τ : C(Torus, W)} (hτ : Function.Injective τ)
     (K : Geometry.SimplicialComplex ℝ E) [hKfin : Finite K.faces] (h : K.space ≃ₜ W)
@@ -145,7 +145,7 @@ theorem exists_essential_embedded_null_of_cut_LTP4 {E : Type} [NormedAddCommGrou
     have h1 : Topology.IsEmbedding (fun θ => (⟨β θ, hb (β θ).2⟩ : B.space)) :=
       (Topology.IsEmbedding.inclusion hb).comp β.isEmbedding
     exact Ψ.symm.isEmbedding.comp h1
-  refine ⟨γ, hemb, fun hγ => hess ?_, loopDegreeClass_one_mem_ker_LTP4 τ γ ?_⟩
+  refine ⟨γ, hemb, fun hγ => hess ?_, loopDegreeClass_one_mem_ker τ γ ?_⟩
   · have hn := (hγ.comp_right (Ψ : C(Torus, B.space))).comp_left
       (β.symm : C(r '' stdSimplexBoundary 2, loopCircle))
     have heq : (⟨Set.inclusion hb, continuous_inclusion hb⟩ :

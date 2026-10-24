@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckWireC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeScalarAnchorPBC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -30,11 +32,11 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
-          CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          CanonicalLateTimeCore F ε C1 C2 Ctime →
         ∀ Afac : ℝ, 1 < Afac →
         ∃ (Haux : ℝ) (hHaux : 4 ≤ Haux),
           ∀ d0 Δ gamma : ℝ, 0 ≤ d0 → 0 < Δ → 0 < gamma → d0 + Δ + gamma ≤ Afac →
@@ -77,13 +79,13 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -160,7 +162,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
                         (riemannianEDistOf (g 0) a b).toReal| < eta := by
   obtain ⟨ε₀, hε₀, hguardEscape⟩ := native_scalarEscape_anchor_of_NJ_PB_C11SP P g Rmod mmod hNJ
   clear hNJ
-  obtain ⟨ε₂, hε₂, hG4⟩ := hneckRaySeg_C11SP P g
+  obtain ⟨ε₂, hε₂, hG4⟩ := hneckRaySeg P g
   refine ⟨min ε₀ ε₂, lt_min hε₀ hε₂, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hradM hord hPB hb hε _hC1 _hC2 A hA
   have hacc₀ : pBase.modelAccuracy ≤ ε₀ := hacc.trans (min_le_left _ _)
@@ -210,7 +212,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have htlim' : Tendsto (fun i => (t' i : ℝ)) atTop atTop := htlim.comp hmono.tendsto_atTop
   have hratio' : Tendsto (fun i => r' i / Real.sqrt (t' i : ℝ)) atTop (𝓝 0) :=
     hratio.comp hmono.tendsto_atTop
-  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
+  have hnonnegative := curvatureOperator_nonnegative_of_prepared_stage_limit
     S F hTower Hbase hHb idx' t' anchor' r' Q' ht' (fun i => (hsmall' i).1)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
@@ -218,7 +220,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
-    seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
+    seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
   have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
@@ -232,7 +234,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
     ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
-    exists_stage_escape_scalar_ray_CXSP hb Awork hAwork idx' t' p' anchor' r'
+    exists_stage_escape_scalar_ray hb Awork hAwork idx' t' p' anchor' r'
       htime' hsmall' hvol' htlim' Hbase hHb Q' hQ' hscaleMul A hA.le
       (fun i => hanchorDist (ind i)) rho hrho hfit f hf Pl maps0 M hcanonical
       rad (fun n => (hrad n).1) hradlim htarget hlower hcompact hradial
@@ -246,7 +248,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     convert hhigh using 1
     funext n
     rw [(hends n).2.1]
-  have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
+  have hnecks := eventually_stage_ray_necks_of_timeCore hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho
     (f ∘ ψ) (hf.comp hψ) Pl maps1 (M.compSubseq ψ hψ) hcanonical1 hcompact
@@ -259,7 +261,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   as_aux_lemma =>
     intro W xW hadm R₀ hR₀ hQW hQWlim hcompactW
     obtain ⟨times, hxt, htimes⟩ := hadm
-    refine native_coneFlow_of_neckTraced_C11SP S F hTower hb A hA Hbase hHbase rho hrhoBound idx'
+    refine native_coneFlow_of_neckTraced S F hTower hb A hA Hbase hHbase rho hrhoBound idx'
       t' p' anchor' r' (fun i => (hsmall' i).1) htlim' htime' hsmall' (fun i => hvol (φ (ind i)))
       (fun i => hanchorDist (ind i)) Q' hQ' (fun i => hscale (ind i)) (f ∘ ψ) (hf.comp hψ) Pl maps1
       (M.compSubseq ψ hψ) hcanonical1 hradial W xW R₀ hR₀ hQW hQWlim hcompactW ?_

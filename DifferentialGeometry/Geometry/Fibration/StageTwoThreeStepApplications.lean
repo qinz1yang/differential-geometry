@@ -38,7 +38,7 @@ local instance instMetricC_GAF6a
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageOne_output_GAF6
+theorem stageOne_output
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -80,15 +80,15 @@ theorem gaf02_stageOne_output_GAF6
           mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         (5 / 3 * Ξ * sg * gafCutoffConstant * gafDerivativeBound + Ξ * gafDerivativeBound + eg) *
           Real.sqrt (g.inner p w w) := by
-  have hstep := gaf02_stageOne_step_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
+  have hstep := stageOne_step P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
     hsel plane Pst hΞ hsg heg hPst hPd hrank
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
     ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p ((hder.1 p).mdifferentiableAt (by simp))
 
-theorem gaf02_stageTwo_output_GAF6
+theorem stageTwo_output
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -139,12 +139,12 @@ theorem gaf02_stageTwo_output_GAF6
           mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         ((5 / 3 * Ξ * sg + (1 + Ξ) * E) * gafCutoffConstant * (gafDerivativeBound + H₀) +
           Ξ * (gafDerivativeBound + H₀) + eg + 2 * H₀) * Real.sqrt (g.inner p w w) := by
-  have hstep := gaf02_stageTwo_step_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
+  have hstep := stageTwo_step P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
     hsel plane Pst hΞ hsg heg hE0 hE hEκ hH₀ hPst hPd hrank f hf hprior hpriorD hZM
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p (hf p)
 
-theorem gaf02_stageThree_output_GAF6
+theorem stageThree_output
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -195,7 +195,7 @@ theorem gaf02_stageThree_output_GAF6
           mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         ((5 / 3 * Ξ * sg + (1 + Ξ) * E) * gafCutoffConstant * (gafDerivativeBound + H₀) +
           Ξ * (gafDerivativeBound + H₀) + eg + 2 * H₀) * Real.sqrt (g.inner p w w) := by
-  have hstep := gaf02_stageThree_step_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have hstep := stageThree_step P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel hsel plane Pst hΞ hsg heg hE0 hE hEκ hH₀ hPst hPd hrank f hf hprior hpriorD hZM
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p (hf p)

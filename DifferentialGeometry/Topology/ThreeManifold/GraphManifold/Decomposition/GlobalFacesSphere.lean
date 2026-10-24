@@ -11,16 +11,15 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
+theorem sphere_exists_prepared :
+    ∃ Pr : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW), Pr.rows = sphereRowsW sphereJunctions :=
+  exists_prepared (sphereRowsW sphereJunctions)
 
-theorem sphere_exists_preparedV2_GGFF :
-    ∃ Pr : FC39PreparedV2 sphereW (BoundaryTori.empty sphereW), Pr.rows = sphereRowsW sphereJunctions :=
-  exists_preparedV2_GGFF (sphereRowsW sphereJunctions)
+theorem sphere_generalGlobalFaces_card :
+    Nat.card DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.nonempty_globalFaceFunctions_sphere.some.Face = 4 :=
+  (Nat.card_congr DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.nonempty_globalFaceFunctions_sphere.some.actualFace).trans
+    sphere_circleFace_card
 
-theorem sphere_generalGlobalFaces_card_GGFF :
-    Nat.card DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.nonempty_globalFaceFunctionsV2_sphere_GGFF.some.Face = 4 :=
-  (Nat.card_congr DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.nonempty_globalFaceFunctionsV2_sphere_GGFF.some.actualFace).trans
-    sphere_circleFace_card_GTR
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

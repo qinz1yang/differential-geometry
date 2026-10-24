@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.Hessian
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Connection.Trivial
+import DifferentialGeometry.Analysis.Calculus.CompactInnerProduct
 
 set_option autoImplicit false
 
@@ -245,106 +246,86 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ S, ∀ X : TangentSpace I y,
       ‖trivToE I α y X‖ ≤ C * Real.sqrt (g.inner y X X) := by
   classical
-  set n := Module.finrank ℝ E
-  set b := chartModelBasis E
-  set G : M → Matrix (Fin n) (Fin n) ℝ := fun y =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α y with hGdef
-  set Q : M × (Fin n → ℝ) → ℝ := fun p => star p.2 ⬝ᵥ (G p.1 *ᵥ p.2) with hQdef
+  let b := chartModelBasis E
+  let G : M → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    fun y => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α y
+  let A : M → E →L[ℝ] E →L[ℝ] ℝ := fun y =>
+    LinearMap.toContinuousLinearMap
+      { toFun := fun v =>
+          LinearMap.toContinuousLinearMap ((Matrix.toBilin b (G y)) v)
+        map_add' := by
+          intro v w
+          ext z
+          simp
+        map_smul' := by
+          intro c v
+          ext z
+          simp }
   have hbase : (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
     TangentBundle.trivializationAt_baseSet α
-  have hGc : ∀ i j, ContinuousOn (fun y => G y i j) (chartAt H α).source := fun i j => by
-    rw [← hbase]
+  have hSb' : S ⊆ (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [hbase]
+    exact hSb
+  have hAapply : ∀ y v w, A y v w =
+      ∑ i, ∑ j, b.repr v i * G y i j * b.repr w j := by
+    intro y v w
+    simp [A, Matrix.toBilin_apply]
+  have hGc : ∀ i j, ContinuousOn (fun y => G y i j) S := by
+    intro i j
     exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn g α i
-      j).continuousOn
-  have hQeq : Q = fun p => ∑ i, p.2 i * ∑ j, G p.1 i j * p.2 j := by
-    funext p
-    simp [hQdef, dotProduct, Matrix.mulVec]
-  have hQc : ContinuousOn Q (S ×ˢ univ) := by
-    rw [hQeq]
-    refine continuousOn_finsetSum _ fun i _ => ?_
-    refine ((continuous_apply i).comp continuous_snd).continuousOn.mul ?_
-    refine continuousOn_finsetSum _ fun j _ => ?_
-    exact ((hGc i j).comp continuous_fst.continuousOn fun p hp => hSb hp.1).mul
-      ((continuous_apply j).comp continuous_snd).continuousOn
-  have hQsmul : ∀ y (t : ℝ) (c : Fin n → ℝ), Q (y, t • c) = t ^ 2 * Q (y, c) := by
-    intro y t c
-    simp only [hQdef, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
-      smul_eq_mul, star_trivial]
-    ring
-  have hQpos : ∀ y ∈ S, ∀ c : Fin n → ℝ, c ≠ 0 → 0 < Q (y, c) := by
-    intro y hy c hc
-    have hpd := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef g α
-      (hbase ▸ hSb hy)
-    exact hpd.dotProduct_mulVec_pos hc
-  obtain ⟨lam, hlam, hQ⟩ : ∃ lam : ℝ, 0 < lam ∧ ∀ y ∈ S, ∀ c : Fin n → ℝ,
-      lam * ‖c‖ ^ 2 ≤ Q (y, c) := by
-    have hT : IsCompact (S ×ˢ Metric.sphere (0 : Fin n → ℝ) 1) :=
-      hS.prod (isCompact_sphere 0 1)
-    rcases (S ×ˢ Metric.sphere (0 : Fin n → ℝ) 1).eq_empty_or_nonempty with hE | hNE
-    · refine ⟨1, one_pos, fun y hy c => ?_⟩
-      by_cases hc : c = 0
-      · simp [hc, hQdef]
-      · exfalso
-        have hcn : ‖c‖ ≠ 0 := norm_ne_zero_iff.mpr hc
-        have hmem : (y, ‖c‖⁻¹ • c) ∈ S ×ˢ Metric.sphere (0 : Fin n → ℝ) 1 := by
-          refine ⟨hy, ?_⟩
-          rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hcn]
-        rw [hE] at hmem
-        exact hmem
-    · obtain ⟨p₀, hp₀, hmin⟩ := hT.exists_isMinOn hNE
-        (hQc.mono (prod_mono subset_rfl (subset_univ _)))
-      have hc₀ : p₀.2 ≠ 0 := by
-        intro h
-        have := hp₀.2
-        rw [mem_sphere_zero_iff_norm, h, norm_zero] at this
-        exact zero_ne_one this
-      refine ⟨Q p₀, hQpos p₀.1 hp₀.1 p₀.2 hc₀, fun y hy c => ?_⟩
-      by_cases hc : c = 0
-      · simp [hc, hQdef]
-      · have hcn : ‖c‖ ≠ 0 := norm_ne_zero_iff.mpr hc
-        have hmem : (y, ‖c‖⁻¹ • c) ∈ S ×ˢ Metric.sphere (0 : Fin n → ℝ) 1 := by
-          refine ⟨hy, ?_⟩
-          rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hcn]
-        have h1 : Q p₀ ≤ Q (y, ‖c‖⁻¹ • c) := hmin hmem
-        have h2 : c = ‖c‖ • (‖c‖⁻¹ • c) := by
-          rw [smul_smul, mul_inv_cancel₀ hcn, one_smul]
-        calc Q p₀ * ‖c‖ ^ 2 ≤ ‖c‖ ^ 2 * Q (y, ‖c‖⁻¹ • c) := by
-              rw [mul_comm]; exact mul_le_mul_of_nonneg_left h1 (by positivity)
-          _ = Q (y, c) := by rw [← hQsmul, ← h2]
-  set Bsum : ℝ := ∑ i, ‖b i‖ with hBsum
-  have hB0 : 0 ≤ Bsum := Finset.sum_nonneg fun i _ => norm_nonneg _
-  refine ⟨Bsum / Real.sqrt lam, div_nonneg hB0 (Real.sqrt_nonneg _), fun y hy X => ?_⟩
-  set a := trivToE I α y X with ha
-  set c : Fin n → ℝ := b.equivFun a with hc
-  have hya : y ∈ (trivializationAt E (TangentSpace I) α).baseSet := hbase ▸ hSb hy
-  have hX : ∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y = X := by
-    have h1 : ∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y =
-        trivFromE I α y (∑ i, c i • b i) := by
-      rw [map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_smul]
-      rfl
-    rw [h1, hc, b.sum_equivFun a, ha, trivFromE_trivToE I α hya]
-  have hgX : g.inner y X X = Q (y, c) := by
-    rw [hQdef]
-    dsimp only
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec, hX]
-  have hanorm : ‖a‖ ≤ Bsum * ‖c‖ := by
-    have ha' : a = ∑ i, c i • b i := (b.sum_equivFun a).symm
-    calc ‖a‖ = ‖∑ i, c i • b i‖ := by rw [← ha']
-      _ ≤ ∑ i, ‖c i • b i‖ := norm_sum_le _ _
-      _ ≤ ∑ i, ‖c‖ * ‖b i‖ := Finset.sum_le_sum fun i _ => by
-          rw [norm_smul]
-          exact mul_le_mul_of_nonneg_right (norm_le_pi_norm c i) (norm_nonneg _)
-      _ = Bsum * ‖c‖ := by rw [← Finset.mul_sum, mul_comm]
-  have hcs : ‖c‖ * Real.sqrt lam ≤ Real.sqrt (g.inner y X X) := by
-    rw [Real.le_sqrt (by positivity) (metric_inner_self_nonneg g y X), mul_pow,
-      Real.sq_sqrt hlam.le, hgX, mul_comm]
-    exact hQ y hy c
-  have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
-  calc ‖a‖ ≤ Bsum * ‖c‖ := hanorm
-    _ = Bsum / Real.sqrt lam * (‖c‖ * Real.sqrt lam) := by field_simp
-    _ ≤ Bsum / Real.sqrt lam * Real.sqrt (g.inner y X X) :=
-        mul_le_mul_of_nonneg_left hcs (div_nonneg hB0 hsl.le)
+      j).continuousOn.mono hSb'
+  have hAc : ContinuousOn A S := by
+    rw [continuousOn_clm_apply]
+    intro v
+    rw [continuousOn_clm_apply]
+    intro w
+    simp_rw [hAapply]
+    refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
+    exact (continuousOn_const.mul (hGc i j)).mul continuousOn_const
+  have hApos : ∀ y ∈ S, ∀ v : E, v ≠ 0 → 0 < A y v v := by
+    intro y hy v hv
+    have hc : (b.repr v : Fin (Module.finrank ℝ E) → ℝ) ≠ 0 :=
+      fun h => hv (b.repr.injective (by simpa using h))
+    have hQ : star (b.repr v) ⬝ᵥ (G y *ᵥ b.repr v) =
+        ∑ i, ∑ j, b.repr v i * G y i j * b.repr v j := by
+      simp only [dotProduct, Matrix.mulVec, star_trivial, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      ring
+    rw [hAapply]
+    rw [← hQ]
+    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef g α (hSb' hy)).dotProduct_mulVec_pos hc
+  have hAeval : ∀ y ∈ S, ∀ X : TangentSpace I y,
+      A y (trivToE I α y X) (trivToE I α y X) = g.inner y X X := by
+    intro y hy X
+    have hQ : star (b.repr (trivToE I α y X)) ⬝ᵥ
+        (G y *ᵥ b.repr (trivToE I α y X)) =
+        ∑ i, ∑ j, b.repr (trivToE I α y X) i * G y i j *
+          b.repr (trivToE I α y X) j := by
+      simp only [dotProduct, Matrix.mulVec, star_trivial, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      ring
+    have hsum : ∑ i, b.repr (trivToE I α y X) i • b i = trivToE I α y X :=
+      b.sum_equivFun (trivToE I α y X)
+    have hbasis : ∑ i, b.repr (trivToE I α y X) i •
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y =
+        trivFromE I α y (trivToE I α y X) := by
+      calc
+        ∑ i, b.repr (trivToE I α y X) i •
+            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y =
+            trivFromE I α y (∑ i, b.repr (trivToE I α y X) i • b i) := by
+          rw [map_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [map_smul]
+          rfl
+        _ = trivFromE I α y (trivToE I α y X) := by rw [hsum]
+    rw [hAapply]
+    rw [← hQ, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec,
+      hbasis, trivFromE_trivToE I α (hSb' hy)]
+  obtain ⟨C, hC0, hC⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_norm_le_const_mul_sqrt_inner_of_isCompact
+      hS A hAc hApos
+  refine ⟨C, hC0, fun y hy X => ?_⟩
+  have h := hC y hy (trivToE I α y X)
+  rwa [hAeval y hy X] at h
 
 end DifferentialGeometry.Geometry.Connection

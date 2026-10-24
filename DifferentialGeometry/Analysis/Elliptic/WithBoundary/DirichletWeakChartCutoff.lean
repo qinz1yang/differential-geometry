@@ -339,7 +339,7 @@ theorem memWkp_succ_chartInverse_of_cutoff_localWeakPartial
         ContinuousLinearEquiv.apply_symm_apply, hηone z hzm, one_mul]
     exact (MemWkp_congr_ae (by norm_num) hΩ' hval).mp (hm i)
   apply memWkp_succ_of_hasWeakPartialDeriv (by norm_num) hΩ'
-    ((memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp.mono_measure
+    ((memWkp_chartInverse q α hΩ hΩc hΩs u).memLp.mono_measure
       (Measure.restrict_mono hsub le_rfl)) hg
   intro i
   exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ' hsub

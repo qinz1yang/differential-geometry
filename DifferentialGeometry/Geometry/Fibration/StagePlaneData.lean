@@ -13,7 +13,7 @@ open DifferentialGeometry.Analysis
 
 section Data
 
-structure StagePlaneData_PLN (X H E ι : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
+structure StagePlaneData (X H E ι : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (S T : Set H) where
   rpre : T → X
   pre : S → X
@@ -25,48 +25,48 @@ structure StagePlaneData_PLN (X H E ι : Type*) [NormedAddCommGroup H] [NormedSp
 variable {X H E ι : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {S T : Set H}
 
-def stagePlane_PLN (model : ι → E → H) (prune : ι → H →L[ℝ] H) (coord : ι → X → E) (a : ι)
+def stagePlane (model : ι → E → H) (prune : ι → H →L[ℝ] H) (coord : ι → X → E) (a : ι)
     (q : X) : Submodule ℝ H :=
   LinearMap.range (fderiv ℝ (prune a ∘ model a) (coord a q) : E →ₗ[ℝ] H)
 
 open Classical in
-def StagePlaneData_PLN.plane (A : StagePlaneData_PLN X H E ι S T) (x : H) : Submodule ℝ H :=
-  if hx : x ∈ S then stagePlane_PLN A.model A.prune A.coord (A.ref ⟨x, hx⟩) (A.pre ⟨x, hx⟩)
+def StagePlaneData.plane (A : StagePlaneData X H E ι S T) (x : H) : Submodule ℝ H :=
+  if hx : x ∈ S then stagePlane A.model A.prune A.coord (A.ref ⟨x, hx⟩) (A.pre ⟨x, hx⟩)
   else ⊥
 
 open Classical in
-def StagePlaneData_PLN.rsel (A : StagePlaneData_PLN X H E ι S T) (x₀ : X) (x : H) : X :=
+def StagePlaneData.rsel (A : StagePlaneData X H E ι S T) (x₀ : X) (x : H) : X :=
   if hx : x ∈ T then A.rpre ⟨x, hx⟩ else x₀
 
-def StagePlaneData_PLN.radius (A : StagePlaneData_PLN X H E ι S T) (x₀ : X) (sg : ℝ)
+def StagePlaneData.radius (A : StagePlaneData X H E ι S T) (x₀ : X) (sg : ℝ)
     (ρ : X → ℝ) (x : H) : ℝ :=
   sg * ρ (A.rsel x₀ x)
 
-theorem StagePlaneData_PLN.plane_of_mem (A : StagePlaneData_PLN X H E ι S T) {x : H}
+theorem StagePlaneData.plane_of_mem (A : StagePlaneData X H E ι S T) {x : H}
     (hx : x ∈ S) :
     A.plane x = LinearMap.range (fderiv ℝ (A.prune (A.ref ⟨x, hx⟩) ∘ A.model (A.ref ⟨x, hx⟩))
       (A.coord (A.ref ⟨x, hx⟩) (A.pre ⟨x, hx⟩)) : E →ₗ[ℝ] H) := by
-  rw [StagePlaneData_PLN.plane, dite_eq_left hx]
+  rw [StagePlaneData.plane, dite_eq_left hx]
   rfl
 
-theorem StagePlaneData_PLN.rsel_of_mem (A : StagePlaneData_PLN X H E ι S T) (x₀ : X) {x : H}
+theorem StagePlaneData.rsel_of_mem (A : StagePlaneData X H E ι S T) (x₀ : X) {x : H}
     (hx : x ∈ T) : A.rsel x₀ x = A.rpre ⟨x, hx⟩ := by
-  rw [StagePlaneData_PLN.rsel, dite_eq_left hx]
+  rw [StagePlaneData.rsel, dite_eq_left hx]
 
-theorem StagePlaneData_PLN.radius_of_mem (A : StagePlaneData_PLN X H E ι S T) (x₀ : X) (sg : ℝ)
+theorem StagePlaneData.radius_of_mem (A : StagePlaneData X H E ι S T) (x₀ : X) (sg : ℝ)
     (ρ : X → ℝ) {x : H} (hx : x ∈ T) : A.radius x₀ sg ρ x = sg * ρ (A.rpre ⟨x, hx⟩) := by
-  rw [StagePlaneData_PLN.radius, A.rsel_of_mem x₀ hx]
+  rw [StagePlaneData.radius, A.rsel_of_mem x₀ hx]
 
-theorem StagePlaneData_PLN.rsel_spec (A : StagePlaneData_PLN X H E ι S T) (x₀ : X) (f : X → H)
+theorem StagePlaneData.rsel_spec (A : StagePlaneData X H E ι S T) (x₀ : X) (f : X → H)
     (h : ∀ x : T, f (A.rpre x) = x.1) : ∀ x ∈ T, f (A.rsel x₀ x) = x := fun x hx => by
   rw [A.rsel_of_mem x₀ hx]
   exact h ⟨x, hx⟩
 
-theorem stagePlane_eq_range_comp_PLN (model : ι → E → H) (prune : ι → H →L[ℝ] H)
+theorem stagePlane_eq_range_comp (model : ι → E → H) (prune : ι → H →L[ℝ] H)
     (coord : ι → X → E) (a : ι) (q : X) (hd : DifferentiableAt ℝ (model a) (coord a q)) :
-    stagePlane_PLN model prune coord a q =
+    stagePlane model prune coord a q =
       LinearMap.range ((prune a).comp (fderiv ℝ (model a) (coord a q)) : E →ₗ[ℝ] H) := by
-  rw [stagePlane_PLN, fderiv_comp (coord a q) (prune a).differentiableAt hd,
+  rw [stagePlane, fderiv_comp (coord a q) (prune a).differentiableAt hd,
     ContinuousLinearMap.fderiv]
 
 end Data
@@ -76,35 +76,35 @@ section Blocks
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)] {X E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem stagePlane_le_ker_marker_PLN (model : ι → E → BlockSpace V)
+theorem stagePlane_le_ker_marker (model : ι → E → BlockSpace V)
     (prune : ι → BlockSpace V →L[ℝ] BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
     {c : ℝ} (hd : DifferentiableAt ℝ (prune a ∘ model a) (coord a q))
     (hloc : (fun u => ((prune a ∘ model a) u t).snd) =ᶠ[𝓝 (coord a q)] fun _ => c) :
-    stagePlane_PLN model prune coord a q ≤
+    stagePlane model prune coord a q ≤
       LinearMap.ker ((blockMarkerCLM (V := V) t : BlockSpace V →L[ℝ] ℝ) :
         BlockSpace V →ₗ[ℝ] ℝ) :=
-  range_fderiv_le_ker_blockMarkerCLM_GAFS t hd hloc
+  range_fderiv_le_ker_blockMarkerCLM t hd hloc
 
-def blockProjCLM_PLN (t : κ) : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
+def blockProjCLM (t : κ) : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
   PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (V i × ℝ)) t
 
 omit [Fintype κ] in
-theorem blockProjCLM_apply_PLN (t : κ) (y : BlockSpace V) : blockProjCLM_PLN t y = y t := rfl
+theorem blockProjCLM_apply (t : κ) (y : BlockSpace V) : blockProjCLM t y = y t := rfl
 
-theorem stagePlane_le_ker_proj_PLN (model : ι → E → BlockSpace V)
+theorem stagePlane_le_ker_proj (model : ι → E → BlockSpace V)
     (prune : ι → BlockSpace V →L[ℝ] BlockSpace V) (coord : ι → X → E) (a : ι) (q : X) (t : κ)
     (hd : DifferentiableAt ℝ (prune a ∘ model a) (coord a q))
     (hloc : (fun u => (prune a ∘ model a) u t) =ᶠ[𝓝 (coord a q)] fun _ => 0) :
-    stagePlane_PLN model prune coord a q ≤
-      LinearMap.ker ((blockProjCLM_PLN (V := V) t : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ)) :
+    stagePlane model prune coord a q ≤
+      LinearMap.ker ((blockProjCLM (V := V) t : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ)) :
         BlockSpace V →ₗ[ℝ] WithLp 2 (V t × ℝ)) := by
   rintro _ ⟨h, rfl⟩
   rw [LinearMap.mem_ker]
-  have h1 : HasFDerivAt (fun u => blockProjCLM_PLN (V := V) t ((prune a ∘ model a) u))
-      ((blockProjCLM_PLN (V := V) t).comp (fderiv ℝ (prune a ∘ model a) (coord a q)))
+  have h1 : HasFDerivAt (fun u => blockProjCLM (V := V) t ((prune a ∘ model a) u))
+      ((blockProjCLM (V := V) t).comp (fderiv ℝ (prune a ∘ model a) (coord a q)))
       (coord a q) :=
-    (blockProjCLM_PLN (V := V) t).hasFDerivAt.comp _ hd.hasFDerivAt
-  have h2 : HasFDerivAt (fun u => blockProjCLM_PLN (V := V) t ((prune a ∘ model a) u))
+    (blockProjCLM (V := V) t).hasFDerivAt.comp _ hd.hasFDerivAt
+  have h2 : HasFDerivAt (fun u => blockProjCLM (V := V) t ((prune a ∘ model a) u))
       (0 : E →L[ℝ] WithLp 2 (V t × ℝ)) (coord a q) :=
     (hasFDerivAt_const (0 : WithLp 2 (V t × ℝ)) (coord a q)).congr_of_eventuallyEq hloc
   have h3 := congrArg (fun L : E →L[ℝ] WithLp 2 (V t × ℝ) => L h) (h1.unique h2)
@@ -116,7 +116,7 @@ section Plateau
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem scaledCutoffBlock_arg_lt_of_close_PLN {φ : F → ℝ} {s e M r : ℝ} (hs : 0 < s)
+theorem scaledCutoffBlock_arg_lt_of_close {φ : F → ℝ} {s e M r : ℝ} (hs : 0 < s)
     (he : e < s) {η u : F} (hη : ‖η‖ ≤ M)
     (hclose : ‖(WithLp.toLp 2 (s • η, s) : WithLp 2 (F × ℝ)) - scaledCutoffBlock s φ u‖ < e)
     (hr : M + e / s ≤ r * (1 - e / s)) : ‖s⁻¹ • u‖ < r := by
@@ -163,7 +163,7 @@ end Plateau
 
 section Ratio
 
-theorem ratio_of_common_point_PLN {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
+theorem ratio_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X}
     (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t) :
     (1 - Λ * Ca) * ρ a ≤ (1 + Λ * Ct) * ρ t := by
@@ -176,11 +176,11 @@ theorem ratio_of_common_point_PLN {X : Type*} [MetricSpace X] {ρ : X → ℝ} {
   have ht := (abs_le.mp (h2.trans h2')).2
   nlinarith
 
-theorem ratio_ge_of_common_point_PLN {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
+theorem ratio_ge_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X} (ha : 0 < ρ a)
     (ht : 0 < ρ t) (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t)
     (hCa : Λ * Ca ≤ 1 / 200) (hCt : Λ * Ct ≤ 1 / 200) : 99 / 100 * ρ a ≤ ρ t := by
-  have h := ratio_of_common_point_PLN hρL hΛ hqa hqt
+  have h := ratio_of_common_point hρL hΛ hqa hqt
   have h1 : (1 - 1 / 200) * ρ a ≤ (1 - Λ * Ca) * ρ a :=
     mul_le_mul_of_nonneg_right (by linarith) ha.le
   have h2 : (1 + Λ * Ct) * ρ t ≤ (1 + 1 / 200) * ρ t :=
@@ -194,7 +194,7 @@ section Gaf03
 variable {H W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-theorem markerLine_input_PLN (v : H →L[ℝ] ℝ) (P : Submodule ℝ H) {x y : H} (hv : v y = v x)
+theorem markerLine_input (v : H →L[ℝ] ℝ) (P : Submodule ℝ H) {x y : H} (hv : v y = v x)
     (hP : P ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
     (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection y =
         (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
@@ -206,7 +206,7 @@ theorem markerLine_input_PLN (v : H →L[ℝ] ℝ) (P : Submodule ℝ H) {x y : 
   change v (y - x) = 0
   rw [map_sub, hv, sub_self]
 
-theorem zeroBlock_input_PLN (J : H →L[ℝ] W) (P : Submodule ℝ H) {y : H} (hy : J y = 0)
+theorem zeroBlock_input (J : H →L[ℝ] W) (P : Submodule ℝ H) {y : H} (hy : J y = 0)
     (hP : P ≤ LinearMap.ker (J : H →ₗ[ℝ] W)) :
     (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮ.starProjection y = 0 ∧
       P ≤ (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮᗮ := by

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosNormalizeP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreP6TC
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
+theorem canonicalLateTimeCore_of_jointWN_exp :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ C : ℝ, 1 ≤ C →
@@ -208,8 +210,8 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJN : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -222,11 +224,11 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -256,7 +258,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -418,11 +420,11 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -452,7 +454,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -466,9 +468,9 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime := by
   intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
+  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale.{u}
   intro C1 C2 Ctime hC1 hC2 hCt P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
           let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -481,11 +483,11 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
           let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
           let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
           let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-            (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+            (Ho k).castRescale (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
             (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -515,7 +517,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
             (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
             Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
             Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-            (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+            (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
             (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
             (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
               ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -550,7 +552,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
       filter_upwards [hwin T hT] with n hn
       intro v _ hv x
       exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
-        (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
+        (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
     have hR1 : ∀ n, 1 ≤ R n := fun n => by
       exact (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
@@ -562,9 +564,9 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
       have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
       calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
         _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
-    have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+    have hclosG := hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
-      (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
+      (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
     have hnotKs : ∀ (n : ℕ) (j' : Fin (K n).eventCount)
         (yG' : ((K n).stage j'.castSucc).Carrier),
         HEq (y n) yG' → (K n).time j'.castSucc < (σ n : ℝ) →
@@ -574,36 +576,36 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
           (hl : i.succ ≤ j'.castSucc)
           (A' : BackwardPointTrace (K n).toHistory i.succ j'.castSucc hl yG')
           (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow ((p n).rescale_P6N (c n) (hc n)).modelRadius),
+          (x : standardCapWindow ((p n).rescale (c n) (hc n)).modelRadius),
           A'.point i.succ le_rfl hl =
-              ((((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n)) i hi).static b).window x ∧
+              ((((Ho n).recordsKRescale (hc n) (recordsK n)) i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             (σ n : ℝ) - (K n).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) *
-                (((((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n)) i hi).static b).neck.scale)⁻¹ := by
+                (((((Ho n).recordsKRescale (hc n) (recordsK n)) i hi).static b).neck.scale)⁻¹ := by
       intro n j' yG' hy hjt' htj' hcw
       obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
       have hi' : T₀g n ≤ (Ho n).time i.succ :=
-        RetainedCoreHistory.le_time_of_rescale_P6X3 (hc n) (t := (Ho n).time i.succ) hi
-      refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale_P6N (c n) (hc n) A', b, x,
+        RetainedCoreHistory.le_time_of_rescale (hc n) (t := (Ho n).time i.succ) hi
+      refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale (c n) (hc n) A', b, x,
         ?_, hx,
         ?_⟩
       · exact hA'.trans (congrArg (fun w => w x)
-          (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
+          (((recordsK n i hi').static b).rescale_window (c n) (hc n)))
       · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
-          (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+          (((recordsK n i hi').static b).rescale_scale (c n) (hc n)))
     exact hB' (C1' := C1) (C2' := C2) (Ctime' := Ctime) hC1 hC2 hCt
       (Ctime := Ctime₀) (phi := Phi) hPhi (K := K) (Q := fun n => c n * Qs n)
-      (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
-      (pF := fun n => (pF n).rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
-      (recordsK := fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
-      (fun n i => (recordsF n i).rescale_P6M (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
+      (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale (c n) (hc n))
+      (pF := fun n => (pF n).rescale (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
+      (recordsK := fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
+      (fun n i => (recordsF n i).rescale (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
       hbirthA' hpinch' hslab' Kh rfl σ y hev R hRdef hRpos hlt hQs
       hnotKs (κd := κd) hκd hvolK (aP := (1 : ℝ)) one_pos hpinL Tn aSeed haT hsT has hT₀' pT
       seedTrace L hL 4 (by norm_num)
       hgood hwin hdistC hdistW (Aκ := A + 3) (κ := κ) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
       hsel
-  refine DifferentialGeometry.RicciFlow.LongTime.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
+  refine DifferentialGeometry.RicciFlow.LongTime.canonicalLateTimeCore_of_normalized_prefix hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -621,9 +623,9 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
       intro φ hφ hcls
       have hφt := hφ.tendsto_atTop
       have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
+        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hlate (φ k))
       have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
       have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
         (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
       have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
@@ -648,7 +650,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
           (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
           (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
           (fun k => hball (φ k)) (hφt.eventually hdistσ) hcls'
-  obtain ⟨ψ, hψ, hcls⟩ := exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
+  obtain ⟨ψ, hψ, hcls⟩ := exists_strictMono_interior_or_boundary (Kh := Kh) σ y hsel
   rcases hcls with hev | hfin | hbd
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
@@ -656,7 +658,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
     have hk : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       simpa only [Nat.cast_add, Nat.cast_one] using lt_add_one ((k : ℝ) + 1)
     exact hk.trans_le
-      ((DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+      ((DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
         (hRr (ψ (k + 1))))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))

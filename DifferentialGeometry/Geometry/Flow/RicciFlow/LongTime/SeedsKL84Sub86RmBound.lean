@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [T2Space M]
 
-theorem metricScalarAt_eq_two_mul_sum_orderedSectional_O22
+theorem metricScalarAt_eq_two_mul_sum_orderedSectional
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) g x basis) :
@@ -30,7 +31,7 @@ theorem metricScalarAt_eq_two_mul_sum_orderedSectional_O22
     ← curvatureOperatorMatrixAt_trace_eq_sectionalSum,
     curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
 
-theorem sqrt_normSq_le_of_lowerBound_O22
+theorem sqrt_normSq_le_of_lowerBound
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {L Rb : ℝ} (hL : 0 ≤ L) (hRb : 0 ≤ Rb)
     (hlow : curvatureOperatorLowerBoundAt (I := I) g x
@@ -43,7 +44,7 @@ theorem sqrt_normSq_le_of_lowerBound_O22
   have hmin := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I) g basis horth
     (A := A) (K := L)).mp hlow
   have hanti := orderedSectionalCurvaturesAt_antitone (I := I) x basis A
-  have hscal := metricScalarAt_eq_two_mul_sum_orderedSectional_O22 g x basis horth
+  have hscal := metricScalarAt_eq_two_mul_sum_orderedSectional g x basis horth
   rw [Fin.sum_univ_three] at hscal
   have h01 := hanti (show (0 : Fin 3) ≤ 1 by decide)
   have h12 := hanti (show (1 : Fin 3) ≤ 2 by decide)
@@ -55,7 +56,7 @@ theorem sqrt_normSq_le_of_lowerBound_O22
     constructor <;> linarith
   exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) g x basis horth A hub
 
-theorem sqrt_normSq_le_of_pinching_O22 {Phi : ℝ → ℝ}
+theorem sqrt_normSq_le_of_pinching {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {Mb : ℝ} (hM : 1 ≤ Mb)
@@ -78,7 +79,7 @@ theorem sqrt_normSq_le_of_pinching_O22 {Phi : ℝ → ℝ}
     obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
     rw [curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I) g basis horth] at hlow ⊢
     linarith
-  have h := sqrt_normSq_le_of_lowerBound_O22 g x hdim
+  have h := sqrt_normSq_le_of_lowerBound g x hdim
     (by have := hPhi.pos 1; positivity) hMpos.le hlow' hR
   have h3 : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg 3
   calc Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) (M := M) g x))

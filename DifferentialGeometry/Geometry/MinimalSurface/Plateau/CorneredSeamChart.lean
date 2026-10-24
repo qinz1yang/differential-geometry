@@ -13,7 +13,7 @@ open scoped Topology ContDiff Manifold ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-namespace IsCorneredJordanDisk_R13
+namespace IsCorneredJordanDisk
 
 variable {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
 
@@ -31,14 +31,14 @@ theorem exists_ball_noncorner (Cr : Finset ℝ) {t₀ : ℝ} (ht₀ : ∀ s ∈ 
   refine ⟨ε, hε, fun t ht s hs m hm => hball ht ?_⟩
   exact mem_biUnion hs ⟨m, hm.symm⟩
 
-theorem exists_contDiffOn_ball (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ}
+theorem exists_contDiffOn_ball (h : IsCorneredJordanDisk Ω c Cr) {t₀ : ℝ}
     (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
     ∃ ε > 0, ContDiffOn ℝ ∞ c (Metric.ball t₀ ε) ∧ ∀ t ∈ Metric.ball t₀ ε, deriv c t ≠ 0 := by
   obtain ⟨ε, hε, hnc⟩ := exists_ball_noncorner Cr ht₀
   exact ⟨ε, hε, fun t ht => (h.2.2.2.2.2.2.2.1 t (hnc t ht)).1.contDiffWithinAt,
     fun t ht => (h.2.2.2.2.2.2.2.1 t (hnc t ht)).2⟩
 
-theorem eq_of_eq_of_abs_sub_le (h : IsCorneredJordanDisk_R13 Ω c Cr) {t t₀ : ℝ}
+theorem eq_of_eq_of_abs_sub_le (h : IsCorneredJordanDisk Ω c Cr) {t t₀ : ℝ}
     (hc : c t = c t₀) (ht : |t - t₀| ≤ 1 / 2) : t = t₀ := by
   have hft : c (Int.fract t) = c t := by
     simpa only [mul_one, Int.self_sub_floor] using h.periodic.sub_int_mul_eq ⌊t⌋ (x := t)
@@ -59,7 +59,7 @@ theorem eq_of_eq_of_abs_sub_le (h : IsCorneredJordanDisk_R13 Ω c Cr) {t t₀ : 
   rw [this, Int.cast_zero] at hz
   linarith
 
-theorem exists_local_boundary (h : IsCorneredJordanDisk_R13 Ω c Cr) (t₀ : ℝ) {r : ℝ}
+theorem exists_local_boundary (h : IsCorneredJordanDisk Ω c Cr) (t₀ : ℝ) {r : ℝ}
     (hr : 0 < r) :
     ∃ κ > 0, ∀ y ∈ frontier Ω, dist y (c t₀) < κ → ∃ x : ℝ, |x| < r ∧ y = c (t₀ + x) := by
   let K : Set ℝ := {x | x ∈ Icc (-(1 / 2) : ℝ) (1 / 2) ∧ r ≤ |x|}
@@ -93,17 +93,17 @@ theorem exists_local_boundary (h : IsCorneredJordanDisk_R13 Ω c Cr) (t₀ : ℝ
   apply hball (Metric.mem_ball.mpr hyd)
   exact ⟨x, ⟨⟨(abs_le.mp hx).1, (abs_le.mp hx).2⟩, hxr⟩, hcx⟩
 
-end IsCorneredJordanDisk_R13
+end IsCorneredJordanDisk
 
-def seamTube_R13 (c : ℝ → ℂ) (t₀ : ℝ) (z : ℂ) : ℂ :=
+def seamTube (c : ℝ → ℂ) (t₀ : ℝ) (z : ℂ) : ℂ :=
   c (t₀ + z.re) + (z.im : ℂ) * (I * deriv c (t₀ + z.re))
 
-theorem seamTube_ofReal_R13 (c : ℝ → ℂ) (t₀ x : ℝ) : seamTube_R13 c t₀ x = c (t₀ + x) := by
-  simp [seamTube_R13]
+theorem seamTube_ofReal (c : ℝ → ℂ) (t₀ x : ℝ) : seamTube c t₀ x = c (t₀ + x) := by
+  simp [seamTube]
 
-theorem contDiffOn_seamTube_R13 {c : ℝ → ℂ} {t₀ ε : ℝ}
+theorem contDiffOn_seamTube {c : ℝ → ℂ} {t₀ ε : ℝ}
     (hc : ContDiffOn ℝ ∞ c (Metric.ball t₀ ε)) :
-    ContDiffOn ℝ ∞ (seamTube_R13 c t₀) ((fun z : ℂ => t₀ + z.re) ⁻¹' Metric.ball t₀ ε) := by
+    ContDiffOn ℝ ∞ (seamTube c t₀) ((fun z : ℂ => t₀ + z.re) ⁻¹' Metric.ball t₀ ε) := by
   have hdc : ContDiffOn ℝ ∞ (deriv c) (Metric.ball t₀ ε) :=
     hc.deriv_of_isOpen Metric.isOpen_ball (by simp)
   have hre : ContDiff ℝ ∞ (fun z : ℂ => t₀ + z.re) := contDiff_const.add reCLM.contDiff
@@ -116,9 +116,9 @@ theorem contDiffOn_seamTube_R13 {c : ℝ → ℂ} {t₀ ε : ℝ}
   have him : ContDiff ℝ ∞ (fun z : ℂ => (z.im : ℂ)) := ofRealCLM.contDiff.comp imCLM.contDiff
   exact h1.add (him.contDiffOn.mul (contDiffOn_const.mul h2))
 
-theorem hasFDerivAt_seamTube_R13 {c : ℝ → ℂ} {t₀ : ℝ} (hd : DifferentiableAt ℝ c t₀)
+theorem hasFDerivAt_seamTube {c : ℝ → ℂ} {t₀ : ℝ} (hd : DifferentiableAt ℝ c t₀)
     (hdd : DifferentiableAt ℝ (deriv c) t₀) :
-    HasFDerivAt (seamTube_R13 c t₀) (ContinuousLinearMap.mul ℝ ℂ (deriv c t₀)) 0 := by
+    HasFDerivAt (seamTube c t₀) (ContinuousLinearMap.mul ℝ ℂ (deriv c t₀)) 0 := by
   have hre : HasFDerivAt (fun z : ℂ => t₀ + z.re) reCLM 0 := by
     have h := (hasFDerivAt_const t₀ (0 : ℂ)).add reCLM.hasFDerivAt
     rw [zero_add] at h
@@ -144,16 +144,16 @@ theorem hasFDerivAt_seamTube_R13 {c : ℝ → ℂ} {t₀ : ℝ} (hd : Differenti
   conv_rhs => rw [hv]
   ring
 
-theorem isInvertible_mul_R13 {a : ℂ} (ha : a ≠ 0) :
+theorem isInvertible_mul {a : ℂ} (ha : a ≠ 0) :
     (ContinuousLinearMap.mul ℝ ℂ a).IsInvertible :=
   ⟨ContinuousLinearEquiv.equivOfInverse (ContinuousLinearMap.mul ℝ ℂ a)
     (ContinuousLinearMap.mul ℝ ℂ a⁻¹) (fun v => by simp [ha]) (fun v => by simp [ha]), rfl⟩
 
-theorem IsCorneredJordanDisk_R13.exists_seamTube_partialDiffeomorph
-    {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ} (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ}
+theorem IsCorneredJordanDisk.exists_seamTube_partialDiffeomorph
+    {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ} (h : IsCorneredJordanDisk Ω c Cr) {t₀ : ℝ}
     (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
-      (0 : ℂ) ∈ Φ.source ∧ EqOn (seamTube_R13 c t₀) Φ Φ.source := by
+      (0 : ℂ) ∈ Φ.source ∧ EqOn (seamTube c t₀) Φ Φ.source := by
   obtain ⟨ε, hε, hc, hd⟩ := h.exists_contDiffOn_ball ht₀
   let V : Set ℂ := (fun z : ℂ => t₀ + z.re) ⁻¹' Metric.ball t₀ ε
   have hV : IsOpen V := Metric.isOpen_ball.preimage (continuous_const.add continuous_re)
@@ -161,17 +161,17 @@ theorem IsCorneredJordanDisk_R13.exists_seamTube_partialDiffeomorph
   have hball : Metric.ball t₀ ε ∈ 𝓝 t₀ := Metric.ball_mem_nhds t₀ hε
   have hdc : ContDiffOn ℝ ∞ (deriv c) (Metric.ball t₀ ε) :=
     hc.deriv_of_isOpen Metric.isOpen_ball (by simp)
-  have hL := hasFDerivAt_seamTube_R13 ((hc.contDiffAt hball).differentiableAt (by simp))
+  have hL := hasFDerivAt_seamTube ((hc.contDiffAt hball).differentiableAt (by simp))
     ((hdc.contDiffAt hball).differentiableAt (by simp))
-  have hΘ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (seamTube_R13 c t₀) V :=
-    contMDiffOn_iff_contDiffOn.mpr (contDiffOn_seamTube_R13 hc)
-  have hinv : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (seamTube_R13 c t₀) 0).IsInvertible := by
+  have hΘ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (seamTube c t₀) V :=
+    contMDiffOn_iff_contDiffOn.mpr (contDiffOn_seamTube hc)
+  have hinv : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (seamTube c t₀) 0).IsInvertible := by
     rw [mfderiv_eq_fderiv, hL.fderiv]
-    exact isInvertible_mul_R13 (hd t₀ (Metric.mem_ball_self hε))
+    exact isInvertible_mul (hd t₀ (Metric.mem_ball_self hε))
   exact DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     hV h0V hΘ hinv
 
-theorem subset_interior_or_compl_R13 {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : IsPreconnected s)
+theorem subset_interior_or_compl {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : IsPreconnected s)
     (hfr : ∀ y ∈ s, y ∉ frontier Ω) : s ⊆ interior Ω ∨ s ⊆ Ωᶜ := by
   refine IsPreconnected.subset_or_subset isOpen_interior hΩ.isOpen_compl
     (disjoint_compl_right.mono_left interior_subset) ?_ hs
@@ -182,7 +182,7 @@ theorem subset_interior_or_compl_R13 {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : 
     exact ⟨hyΩ, hfr y hy⟩
   · exact Or.inr hyΩ
 
-theorem seam_chart_of_sides_R13 {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ : ℝ}
+theorem seam_chart_of_sides {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ : ℝ}
     (Φ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) (A : ℂ ≃L[ℝ] ℂ)
     (hsrc : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, A z ∈ Φ.source)
     (himg : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Φ (A z) ∈ Metric.ball w δ) (h0 : Φ (A 0) = w)
@@ -218,8 +218,8 @@ theorem seam_chart_of_sides_R13 {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ
     rw [hχ]
     exact hdown z hz him
 
-theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
-    (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
+theorem exists_seam_chart {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
+    (h : IsCorneredJordanDisk Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
       Metric.closedBall (0 : ℂ) 1 ⊆ χ.source ∧
@@ -229,7 +229,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im < 0 → χ z ∈ interior Ω) := by
   have hΩ : IsClosed Ω := h.1.isClosed
   obtain ⟨Φ, h0, hΦ⟩ := h.exists_seamTube_partialDiffeomorph ht₀
-  have hΘ0 : seamTube_R13 c t₀ 0 = c t₀ := by simpa using seamTube_ofReal_R13 c t₀ 0
+  have hΘ0 : seamTube c t₀ 0 = c t₀ := by simpa using seamTube_ofReal c t₀ 0
   have hΦ0 : Φ 0 = c t₀ := (hΦ h0).symm.trans hΘ0
   obtain ⟨r₀, hr₀, hr₀s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (Φ.open_source.mem_nhds h0)
   obtain ⟨κ, hκ, hloc⟩ := h.exists_local_boundary t₀ hr₀
@@ -249,7 +249,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
   have hF1 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im = 0 → Φ z ∈ frontier Ω := by
     intro z hz him
     have hzr : z = (z.re : ℂ) := by apply Complex.ext <;> simp [him]
-    rw [← hΦ (hsrc z hz), hzr, seamTube_ofReal_R13, h.2.2.1]
+    rw [← hΦ (hsrc z hz), hzr, seamTube_ofReal, h.2.2.1]
     exact mem_range_self _
   have hF2 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im ≠ 0 → Φ z ∉ frontier Ω := by
     intro z hz him hfr
@@ -257,7 +257,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     have hxs : (x : ℂ) ∈ Φ.source := hr₀s (by
       rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
       exact hx.le)
-    have hΦx : Φ (x : ℂ) = c (t₀ + x) := (hΦ hxs).symm.trans (seamTube_ofReal_R13 c t₀ x)
+    have hΦx : Φ (x : ℂ) = c (t₀ + x) := (hΦ hxs).symm.trans (seamTube_ofReal c t₀ x)
     have heq : z = (x : ℂ) := Φ.toPartialEquiv.injOn (hsrc z hz) hxs (hxc.trans hΦx.symm)
     apply him
     rw [heq, ofReal_im]
@@ -266,13 +266,13 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
   have hΦcont : ContinuousOn Φ (Metric.ball (0 : ℂ) r) :=
     Φ.contMDiffOn_toFun.continuousOn.mono hsrc
   have hUp : Φ '' Up ⊆ interior Ω ∨ Φ '' Up ⊆ Ωᶜ := by
-    refine subset_interior_or_compl_R13 hΩ ?_ ?_
+    refine subset_interior_or_compl hΩ ?_ ?_
     · exact ((convex_ball _ _).inter (convex_halfSpace_im_gt 0)).isPreconnected.image _
         (hΦcont.mono inter_subset_left)
     · rintro _ ⟨z, hz, rfl⟩
       exact hF2 z hz.1 (ne_of_gt hz.2)
   have hDn : Φ '' Dn ⊆ interior Ω ∨ Φ '' Dn ⊆ Ωᶜ := by
-    refine subset_interior_or_compl_R13 hΩ ?_ ?_
+    refine subset_interior_or_compl hΩ ?_ ?_
     · exact ((convex_ball _ _).inter (convex_halfSpace_im_lt 0)).isPreconnected.image _
         (hΦcont.mono inter_subset_left)
     · rintro _ ⟨z, hz, rfl⟩
@@ -321,8 +321,7 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
   have himg : ∀ w ∈ Metric.ball (0 : ℂ) r, Φ w ∈ Metric.ball (c t₀) δ := fun w hw =>
     Metric.mem_ball.mpr ((hnear w hw).trans_le (min_le_left _ _))
   rcases hcases with ⟨hU, hD⟩ | ⟨hU, hD⟩
-  ·
-    refine seam_chart_of_sides_R13 hΩ Φ S ?_ ?_ ?_ ?_ ?_ ?_
+  · refine seam_chart_of_sides hΩ Φ S ?_ ?_ ?_ ?_ ?_ ?_
     · intro z hz; rw [hS]; exact hsrc _ (hSball z hz z rfl)
     · intro z hz; rw [hS]; exact himg _ (hSball z hz z rfl)
     · rw [map_zero]; exact hΦ0
@@ -342,10 +341,9 @@ theorem exists_seam_chart_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       change (((r / 2 : ℝ) : ℂ) * z).im < 0
       rw [im_ofReal_mul]
       exact mul_neg_of_pos_of_neg ha him
-  ·
-    let A : ℂ ≃L[ℝ] ℂ := conjCLE.trans S
+  · let A : ℂ ≃L[ℝ] ℂ := conjCLE.trans S
     have hA : ∀ z, A z = ((r / 2 : ℝ) : ℂ) * conj z := fun z => hS (conj z)
-    refine seam_chart_of_sides_R13 hΩ Φ A ?_ ?_ ?_ ?_ ?_ ?_
+    refine seam_chart_of_sides hΩ Φ A ?_ ?_ ?_ ?_ ?_ ?_
     · intro z hz; rw [hA]; exact hsrc _ (hSball z hz (conj z) (Complex.norm_conj z))
     · intro z hz; rw [hA]; exact himg _ (hSball z hz (conj z) (Complex.norm_conj z))
     · rw [map_zero]; exact hΦ0

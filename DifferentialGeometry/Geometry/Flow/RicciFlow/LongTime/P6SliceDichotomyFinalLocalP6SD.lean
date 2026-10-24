@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFinalP6HF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_both_P6SD
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -164,12 +165,12 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         GF.flow.scalar v z ≤
           Q * GF.flow.scalar v w) := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, hmain⟩ :=
-    hWBlocStar_of_shortSLT_guarded_P6WA2.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
+    hWBlocStar_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
       (1 / 2) (by norm_num)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, ?_, ?_⟩
   · intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW
       hslabs hder hgrad hnc hnot
-    have hncB := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ)
+    have hncB := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ)
       (a := v - Bw / (K.toHistory.event j).incoming.flow.scalar v w) (t := v) U hnc
       (K.prefixAt_time_last _)
     exact hmain (K.prefixAt j.castSucc) (K.prefixAt_time_last _) (K.toHistory.event j).incoming
@@ -191,7 +192,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
       hΛt hΛρ U hU hW
       hslabs hder hgrad hnc hnot
     subst hGF
-    have hncB := K.tested_noncollapse_final_P6M hfin (κ := κ) (ρ := ρ)
+    have hncB := K.tested_noncollapse hfin (κ := κ) (ρ := ρ)
       (a := v - Bw / ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v w) (t :=
         v) U hnc
       (K.prefixAt_time_last _)
@@ -214,7 +215,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
             Btr, b, x, h1,
           h2, h3⟩)
 
-theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD
+theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -439,11 +440,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_both_P6HF.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late_both.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain, hmainF⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_both_P6SD hεle κ C1
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_both hεle κ C1
       C2 hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
@@ -503,7 +504,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      simp only [K.stageMetric_last_restrict_P6HF hfin] at hzd hzw hRw hx ⊢
+      simp only [K.stageMetric_last_restrict hfin] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
         le_rfl).flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=

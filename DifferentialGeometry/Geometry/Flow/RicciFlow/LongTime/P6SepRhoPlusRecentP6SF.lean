@@ -12,11 +12,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_subseq_ge_P6SF {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) (Θ : ℕ → ℝ) :
+theorem exists_subseq_ge {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) (Θ : ℕ → ℝ) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, Θ n ≤ Tno (φ n) :=
   Filter.extraction_forall_of_eventually (fun n => h.eventually_ge_atTop (Θ n))
 
-theorem nominal_le_ceiling_of_recent_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) {η Tr T : ℝ} (hη : 0 ≤ η) (hT : 0 ≤ T)
     (hTr : Tr ≤ T) (hlate : T ≤ 2 * H.time i.succ)
@@ -31,7 +31,7 @@ theorem nominal_le_ceiling_of_recent_P6SF {H : ObservedHistory.{u}} {i : Fin H.e
     exact mul_le_mul_of_nonneg_left
       (hanti (mem_Ici.mpr hT) (mem_Ici.mpr ht0) hlt.le) hη
 
-theorem sepRhoPlus'_of_recentSupply_P6SF {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -40,10 +40,10 @@ theorem sepRhoPlus'_of_recentSupply_P6SF {H : ObservedHistory.{u}} {i : Fin H.ev
     (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
       ∀ h, R.nominalRadius h ≤ η * p.neckRadius t) :
     N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale :=
-  sepRhoPlus'_of_recent_P6SF R b hΛδ (p.neckRadius_pos T hT)
-    (nominal_le_ceiling_of_recent_P6SF R hanti hη hT hTr hlate hrec) hηN
+  sepRhoPlus'_of_recent R b hΛδ (p.neckRadius_pos T hT)
+    (nominal_le_ceiling_of_recent R hanti hη hT hTr hlate hrec) hηN
 
-theorem hscaleK_of_recent_P6SF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem hscaleK_of_recent {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -61,10 +61,10 @@ theorem hscaleK_of_recent_P6SF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ
       ((recordsK n i hi).static b).neck.scale := by
   intro n i hi b
   rw [max_eq_right (habs n)]
-  exact sepRhoPlus'_of_recentSupply_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
+  exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
     (hηN n) (hTn0 n) (hTr n) ((hT₀ n).trans (by linarith)) (hrec n i hi)
 
-theorem sepRhoPlusK_branch_of_recent_P6SF {K : ℕ → RetainedCoreHistory.{u}}
+theorem sepRhoPlusK_branch_of_recent {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -101,13 +101,13 @@ theorem sepRhoPlusK_branch_of_recent_P6SF {K : ℕ → RetainedCoreHistory.{u}}
   have hlate : Tn n ≤ 2 * (K n).time i.succ := by
     rcases hbr with hwb | hyc
     · linarith
-    · have hage := youngCap_age_lt_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) hθ₀ hyc
+    · have hage := youngCap_age_lt (recordsK n i hi) b (hanti n) (hΛδ n i hi) hθ₀ hyc
       nlinarith
   rw [max_eq_right (habs n)]
-  exact sepRhoPlus'_of_recentSupply_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
+  exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
     (hηN n) (by linarith) (hTr n) hlate (hrec n i hi)
 
-theorem hpastJ6_of_recent_P6SF {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem hpastJ6_of_recent {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c Tr η : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -127,10 +127,10 @@ theorem hpastJ6_of_recent_P6SF {H : RetainedCoreHistory.{u}} {p : CutoffParamete
     linarith
   rw [max_eq_right habs]
   have hl : σ ≤ 2 * H.time i.succ := hlate.trans (by linarith)
-  exact sepRhoPlus'_of_recentSupply_P6SF (records i hi) b hanti (hΛδ i hi) hη hηN hσ0 hTr hl
+  exact sepRhoPlus'_of_recentSupply (records i hi) b hanti (hΛδ i hi) hη hηN hσ0 hTr hl
     (hrec i hi)
 
-theorem j6_on_tail_of_recent_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem j6_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     {T₀ c σ L R Tno Tn : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (Ho n).time i.succ →
@@ -151,7 +151,7 @@ theorem j6_on_tail_of_recent_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cu
       ((recordsK (φ n) i hi).static b).neck.scale := by
   have hTno : Tendsto Tno atTop atTop :=
     tendsto_atTop_mono (fun n => by linarith [hNT n]) tendsto_natCast_atTop_atTop
-  obtain ⟨Tδ, _, hδlate⟩ := exists_late_recenter_CXW hdelta
+  obtain ⟨Tδ, _, hδlate⟩ := exists_late_recenter hdelta
   let η : ℕ → ℝ := fun n => 1 / (2 * ((n : ℝ) + 1))
   have hηpos : ∀ n, 0 < η n := fun n => by positivity
   have hηN : ∀ n : ℕ, 2 * η n ^ 2 * ((n : ℝ) + 1) ≤ 1 := fun n => by
@@ -164,7 +164,7 @@ theorem j6_on_tail_of_recent_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cu
     rw [div_le_one (by positivity)]
     linarith
   choose Tr _hTr0 hTrp using fun n => hrecent (η n) (hηpos n)
-  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge_P6SF hTno (fun n => max (Tr n) (2 * Tδ))
+  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge hTno (fun n => max (Tr n) (2 * Tδ))
   refine ⟨φ, hφ, ?_⟩
   intro n i hi b
   rw [← max_assoc, max_self]
@@ -173,7 +173,7 @@ theorem j6_on_tail_of_recent_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cu
   have hδk : Tδ ≤ Tno (φ n) / 2 := by linarith [(le_max_right _ _).trans hk]
   have hTno0 : 0 ≤ Tno (φ n) := by linarith [hc (φ n), h2 (φ n)]
   have hlate : Tno (φ n) ≤ 2 * max (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n))) := by
-    have := late_of_Ldomain_P6SF (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
+    have := late_of_Ldomain (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
       (le_max_right (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n))))
     linarith
   have hnφ : (n : ℝ) + 1 ≤ ((φ n : ℕ) : ℝ) + 1 := by
@@ -181,31 +181,31 @@ theorem j6_on_tail_of_recent_P6SF {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cu
     linarith
   have hρc' : q.neckRadius (Tno (φ n)) ^ 2 ≤ c (φ n) / ((n : ℝ) + 1) :=
     (hρc (φ n)).trans (div_le_div_of_nonneg_left (hc (φ n)).le (Nat.cast_add_one_pos n) hnφ)
-  refine hpastJ6_of_recent_P6SF (recordsK (φ n)) hanti hTno0 (Nat.cast_add_one_pos n)
+  refine hpastJ6_of_recent (recordsK (φ n)) hanti hTno0 (Nat.cast_add_one_pos n)
     (hc (φ n)) hρc' hlate (hηpos n).le (hηN n) hTrk
     (fun i' hi' s hs hm h => hTrp n s hs (φ n) i' hi' hm h) ?_ i hi b
   intro i' hi'
   apply hδlate
-  have := late_of_Ldomain_P6SF (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
+  have := late_of_Ldomain (hc (φ n)) (hTn (φ n)) (h2 (φ n)) (hR1 (φ n)) (hL (φ n))
     (le_max_right (T₀ (φ n)) (c (φ n) * (σ (φ n) - L (φ n) / R (φ n)))) |>.le
   linarith [(le_max_right _ _).trans hk, hi', hlate]
 
-theorem recent_rescale_P6SF {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
+theorem recent_rescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
     {q : CutoffParameters} {T₀ Tr η : ℝ}
     (recs : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
       GeometricCutoffRecord K.toHistory i q)
     (hrec : ∀ i hi (t : ℝ), Tr ≤ t → K.time i.succ ∈ Icc (t / 2) t →
       ∀ h, (recs i hi).nominalRadius h ≤ η * q.neckRadius t)
-    (i : Fin (K.rescale_P6N c hc).eventCount)
-    (hi : max 1 (T₀ / c) ≤ (K.rescale_P6N c hc).time i.succ)
-    (t : ℝ) (ht : Tr / c ≤ t) (hm : (K.rescale_P6N c hc).time i.succ ∈ Icc (t / 2) t) :
-    ∀ h, (K.recordsKRescale_P6X3 hc recs i hi).nominalRadius h ≤
-      η * (q.rescale_P6N c hc).neckRadius t := by
+    (i : Fin (K.rescale c hc).eventCount)
+    (hi : max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ)
+    (t : ℝ) (ht : Tr / c ≤ t) (hm : (K.rescale c hc).time i.succ ∈ Icc (t / 2) t) :
+    ∀ h, (K.recordsKRescale hc recs i hi).nominalRadius h ≤
+      η * (q.rescale c hc).neckRadius t := by
   intro h
-  have hi0 : T₀ ≤ K.time i.succ := RetainedCoreHistory.le_time_of_rescale_P6X3 hc
+  have hi0 : T₀ ≤ K.time i.succ := RetainedCoreHistory.le_time_of_rescale hc
     (t := K.time i.succ) hi
   have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  have htm : (K.rescale_P6N c hc).time i.succ = K.time i.succ / c := rfl
+  have htm : (K.rescale c hc).time i.succ = K.time i.succ / c := rfl
   rw [htm] at hm
   obtain ⟨hm1, hm2⟩ := hm
   rw [div_le_iff₀ hc] at hm2

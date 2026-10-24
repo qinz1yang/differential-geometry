@@ -108,7 +108,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
     simpa only [bpE, c] using hposW
   have hposW_R : DeGiorgi.MemW1p 2 bpE (Metric.ball c R) :=
     ((DeGiorgi.MemW1p.someWitness hposW').restrict Metric.isOpen_ball
-      (Metric.ball_subset_ball hR_le_rW)).memW1p
+      (_root_.Metric.ball_subset_ball hR_le_rW)).memW1p
   have hraw_neg : bnE = fun z ↦ -bpE z := by
     funext z
     by_cases hz : z ∈ Chart.chartTargetEuclid (I := I) (M := M) α

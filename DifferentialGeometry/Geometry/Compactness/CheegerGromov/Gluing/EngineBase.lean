@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -38,11 +38,11 @@ def trimRadius
   metric_equiv := by
     intro k x hx
     exact fun z hz v =>
-      h.metric_equiv k x hx z (Metric.ball_subset_ball (min_le_left _ _) hz) v
+      h.metric_equiv k x hx z (_root_.Metric.ball_subset_ball (min_le_left _ _) hz) v
   metric_deriv := by
     intro n p j hnj x hx
     exact fun z hz =>
-      h.metric_deriv n p j hnj x hx z (Metric.ball_subset_ball (min_le_left _ _) hz)
+      h.metric_deriv n p j hnj x hx z (_root_.Metric.ball_subset_ball (min_le_left _ _) hz)
 
 omit [NeZero (Module.finrank Real E)] in
 theorem metric_deriv_one_of_le

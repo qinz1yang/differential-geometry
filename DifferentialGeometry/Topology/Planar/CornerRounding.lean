@@ -506,36 +506,6 @@ open scoped ContDiff
 
 namespace Schoenflies
 
-private theorem affine_smooth_corner_fderiv_pos
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f g : E →ᴬ[ℝ] ℝ) (ε : ℝ) {v : E}
-    (hg : 0 < g.contLinear v) (hgf : 0 < g.contLinear v - f.contLinear v) (p : E) :
-    0 < fderiv ℝ (fun q => g q - Real.smoothMax ε (f q) 0) p v := by
-  have hf : HasFDerivAt f f.contLinear p := by
-    rw [f.decomp]
-    exact f.contLinear.hasFDerivAt.add_const (f 0)
-  have hg' : HasFDerivAt g g.contLinear p := by
-    rw [g.decomp]
-    exact g.contLinear.hasFDerivAt.add_const (g 0)
-  have hs : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothMax ε x 0) :=
-    (Real.smoothMax.contDiff ε).comp (contDiff_id.prodMk contDiff_const)
-  have hd := ((hs.differentiable (by simp)).differentiableAt (x := f p)).hasDerivAt
-  have hcomp := hd.comp_hasFDerivAt p hf
-  have hderiv := (hg'.sub hcomp).fderiv
-  change fderiv ℝ (fun q => g q - Real.smoothMax ε (f q) 0) p = _ at hderiv
-  rw [hderiv]
-  simp only [sub_apply, smul_apply, smul_eq_mul]
-  let α := deriv (fun x => Real.smoothMax ε x 0) (f p)
-  obtain ⟨hα₀, hα₁⟩ := Real.smoothMax.deriv_left_mem_Icc ε (f p) 0
-  change 0 < g.contLinear v - α * f.contLinear v
-  by_cases hα : α = 1
-  · rw [hα, one_mul]
-    exact hgf
-  · have hlt : α < 1 := lt_of_le_of_ne hα₁ hα
-    have hpos := mul_pos (sub_pos.mpr hlt) hg
-    have hnonneg := mul_nonneg hα₀ hgf.le
-    nlinarith
-
 private theorem affine_smooth_corner_interpolation_regular
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f₀ g₀ f₁ g₁ : E →ᴬ[ℝ] ℝ) (ε₀ ε₁ : ℝ) {v : E}
@@ -544,29 +514,7 @@ private theorem affine_smooth_corner_interpolation_regular
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (p : E) :
     fderiv ℝ (fun q => (1 - t) * (g₀ q - Real.smoothMax ε₀ (f₀ q) 0) +
       t * (g₁ q - Real.smoothMax ε₁ (f₁ q) 0)) p ≠ 0 := by
-  let A := fun q => g₀ q - Real.smoothMax ε₀ (f₀ q) 0
-  let B := fun q => g₁ q - Real.smoothMax ε₁ (f₁ q) 0
-  have hA : ContDiff ℝ ∞ A := g₀.contDiff.sub
-    ((Real.smoothMax.contDiff ε₀).comp (f₀.contDiff.prodMk contDiff_const))
-  have hB : ContDiff ℝ ∞ B := g₁.contDiff.sub
-    ((Real.smoothMax.contDiff ε₁).comp (f₁.contDiff.prodMk contDiff_const))
-  have hdA := (hA.differentiable (by simp)).differentiableAt (x := p)
-  have hdB := (hB.differentiable (by simp)).differentiableAt (x := p)
-  have hderiv := ((hdA.hasFDerivAt.const_mul (1 - t)).add
-    (hdB.hasFDerivAt.const_mul t)).fderiv
-  have hposA := affine_smooth_corner_fderiv_pos f₀ g₀ ε₀ hg₀ hgf₀ p
-  have hposB := affine_smooth_corner_fderiv_pos f₁ g₁ ε₁ hg₁ hgf₁ p
-  intro hz
-  have hvalue := congrArg (fun L : E →L[ℝ] ℝ => L v) (hz.symm.trans hderiv)
-  simp only [zero_apply, add_apply,
-    smul_apply, smul_eq_mul] at hvalue
-  by_cases htone : t = 1
-  · simp only [htone, sub_self, zero_mul, one_mul, zero_add] at hvalue
-    exact (ne_of_gt hposB) hvalue.symm
-  · have hlt : t < 1 := lt_of_le_of_ne ht.2 htone
-    have hpositive := mul_pos (sub_pos.mpr hlt) hposA
-    have hnonnegative := mul_nonneg ht.1 hposB.le
-    linarith
+  exact Real.smoothMax.affine_interpolation_fderiv_ne_zero f₀ g₀ f₁ g₁ hg₀ hgf₀ hg₁ hgf₁ ht p
 
 end Schoenflies
 
@@ -807,62 +755,6 @@ open Set
 
 namespace Schoenflies
 
-private theorem smooth_corner_locally_proportional_of_face_coordinates
-    {X : Type*} [TopologicalSpace X] (f₀ g₀ f₁ g₁ : X → ℝ)
-    (hf₀ : Continuous f₀) (hf₁ : Continuous f₁) {ε₀ ε₁ κ : ℝ}
-    (hε₀ : 0 < ε₀) (hε₁ : 0 < ε₁) (hκ : 0 < κ) (σ : ℝ)
-    (hg : ∀ q, g₁ q = κ * g₀ q)
-    (hface : ∀ q, g₁ q - f₁ q = g₀ q - f₀ q)
-    {W : Set X} (hW : IsOpen W) {p : X} (hpW : p ∈ W)
-    (hp : g₀ p = max (f₀ p) 0) (hx₀ : ε₀ < |f₀ p|) (hx₁ : ε₁ < |f₁ p|) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∃ N : Set X, IsOpen N ∧ p ∈ N ∧ N ⊆ W ∧
-      EqOn (fun q => σ * (g₁ q - Real.smoothMax ε₁ (f₁ q) 0))
-        (fun q => ρ * (σ * (g₀ q - Real.smoothMax ε₀ (f₀ q) 0))) N := by
-  have hlow {ε x : ℝ} (hε : 0 < ε) (hx : x < -ε) : Real.smoothMax ε x 0 = 0 := by
-    have hxneg : x < 0 := by linarith
-    rw [Real.smoothMax.eq_max_of_le hε (by rw [sub_zero, abs_of_neg hxneg]; linarith),
-      max_eq_right hxneg.le]
-  have hhigh {ε x : ℝ} (hε : 0 < ε) (hx : ε < x) : Real.smoothMax ε x 0 = x := by
-    have hxpos : 0 < x := hε.trans hx
-    rw [Real.smoothMax.eq_max_of_le hε (by rw [sub_zero, abs_of_pos hxpos]; exact hx.le),
-      max_eq_left hxpos.le]
-  by_cases hneg : f₀ p < 0
-  · have hg₀ : g₀ p = 0 := hp.trans (max_eq_right hneg.le)
-    have hfp : f₁ p = f₀ p := by
-      have h := hface p
-      rw [hg p, hg₀, mul_zero] at h
-      linarith
-    have hx₀' : f₀ p < -ε₀ := by rw [abs_of_neg hneg] at hx₀; linarith
-    have hx₁' : f₁ p < -ε₁ := by
-      rw [hfp, abs_of_neg hneg] at hx₁
-      rw [hfp]
-      linarith
-    refine ⟨κ, hκ, W ∩ {q | f₀ q < -ε₀ ∧ f₁ q < -ε₁},
-      hW.inter ((isOpen_lt hf₀ continuous_const).inter (isOpen_lt hf₁ continuous_const)),
-      ⟨hpW, hx₀', hx₁'⟩, inter_subset_left, ?_⟩
-    intro q hq
-    change σ * (g₁ q - Real.smoothMax ε₁ (f₁ q) 0) =
-      κ * (σ * (g₀ q - Real.smoothMax ε₀ (f₀ q) 0))
-    rw [hlow hε₀ hq.2.1, hlow hε₁ hq.2.2, sub_zero, sub_zero, hg q]
-    ring
-  · have hnonneg : 0 ≤ f₀ p := le_of_not_gt hneg
-    have hx₀' : ε₀ < f₀ p := by rwa [abs_of_nonneg hnonneg] at hx₀
-    have hpos : 0 < f₀ p := hε₀.trans hx₀'
-    have hg₀ : g₀ p = f₀ p := hp.trans (max_eq_left hnonneg)
-    have hfp : f₁ p = κ * f₀ p := by
-      have h := hface p
-      rw [hg p, hg₀] at h
-      linarith
-    have hpos₁ : 0 < f₁ p := by rw [hfp]; exact mul_pos hκ hpos
-    have hx₁' : ε₁ < f₁ p := by rwa [abs_of_pos hpos₁] at hx₁
-    refine ⟨1, zero_lt_one, W ∩ {q | ε₀ < f₀ q ∧ ε₁ < f₁ q},
-      hW.inter ((isOpen_lt continuous_const hf₀).inter (isOpen_lt continuous_const hf₁)),
-      ⟨hpW, hx₀', hx₁'⟩, inter_subset_left, ?_⟩
-    intro q hq
-    change σ * (g₁ q - Real.smoothMax ε₁ (f₁ q) 0) =
-      1 * (σ * (g₀ q - Real.smoothMax ε₀ (f₀ q) 0))
-    rw [hhigh hε₀ hq.2.1, hhigh hε₁ hq.2.2, hface q, one_mul]
-
 end Schoenflies
 
 end
@@ -886,7 +778,7 @@ private theorem normalized_corner_profiles_locally_proportional
         (fun q => ρ * (σ * ((e₀ q) 1 - Real.smoothMax ε₀ ((e₀ q) 0) 0))) N := by
   have hfaces := normalized_corner_face_coordinates e₀ e₁ hr₀.ne'
     ha₀ hb₀ hc₀ ha₁ hb₁ hc₁
-  exact smooth_corner_locally_proportional_of_face_coordinates
+  exact Real.smoothMax.locally_proportional_of_face_coordinates
     (fun q => (e₀ q) 0) (fun q => (e₀ q) 1)
     (fun q => (e₁ q) 0) (fun q => (e₁ q) 1)
     ((PiLp.continuous_apply (p := 2) (β := fun _ : Fin 2 => ℝ) 0).comp

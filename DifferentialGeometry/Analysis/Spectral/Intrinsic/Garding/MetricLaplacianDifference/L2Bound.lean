@@ -41,7 +41,7 @@ private noncomputable def scalarL2ToH0
     (tensorResolventL2_isCompactOperator
       (I := I) (M := M) g 0 0)).symm.toLinearIsometry
 
-noncomputable def lapDiffA20
+noncomputable def lapDiff
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
@@ -56,7 +56,7 @@ noncomputable def lapDiffA20
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real)
     (v : TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2) :
-    lapDiffA20 (I := I) (M := M) g_fam T s v =
+    lapDiff (I := I) (M := M) g_fam T s v =
       (tensorHsZeroEquivL2 (I := I) (M := M)
         (tensorResolventL2_isCompactOperator
           (I := I) (M := M) (g_fam (T : Real)) 0 0)).symm
@@ -67,9 +67,9 @@ theorem lapDiffA20_norm
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
-    ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ =
+    ‖lapDiff (I := I) (M := M) g_fam T s‖ =
       ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ := by
-  unfold lapDiffA20
+  unfold lapDiff
   exact (scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).norm_toContinuousLinearMap_comp
 
@@ -80,7 +80,7 @@ theorem lapDiffA20_cont_of
     (hcont : ContinuousOn
       (fun s : Real => lapDiffA2 (I := I) (M := M) g_fam T s) S) :
     ContinuousOn
-      (fun s : Real => lapDiffA20 (I := I) (M := M) g_fam T s) S := by
+      (fun s : Real => lapDiff (I := I) (M := M) g_fam T s) S := by
   change ContinuousOn
     (fun s : Real =>
       (scalarL2ToH0 (I := I) (M := M)
@@ -109,7 +109,7 @@ theorem eventually_lapDiffA20_apply_scalarH2Core
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) g_fam T s v.1) =
+            (lapDiff (I := I) (M := M) g_fam T s v.1) =
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v := by
   filter_upwards [eventually_lapDiffA2_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
@@ -128,7 +128,7 @@ theorem lapDiffA20_graph
             tensorHsZeroEquivL2 (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) (g_fam (T : Real)) 0 0)
-              (lapDiffA20 (I := I) (M := M) g_fam T s u)) ∈
+              (lapDiff (I := I) (M := M) g_fam T s u)) ∈
           closure
             (Set.range fun
               v : ScalarH2Core (I := I) (M := M)
@@ -147,11 +147,11 @@ theorem lapDiffA20_graph
       TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →
         TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 ×
           TensorL2 0 0 (g_fam (T : Real)) :=
-    fun w => (w, J (lapDiffA20 (I := I) (M := M) g_fam T s w))
+    fun w => (w, J (lapDiff (I := I) (M := M) g_fam T s w))
   have hgraph : Continuous graph :=
     continuous_id.prodMk
       (J.continuous.comp
-        (lapDiffA20 (I := I) (M := M) g_fam T s).continuous)
+        (lapDiff (I := I) (M := M) g_fam T s).continuous)
   have hu :
       u ∈ closure
         (ScalarH2Core (I := I) (M := M) (g_fam (T : Real)) :
@@ -186,7 +186,7 @@ theorem lapDiffA20_pairing_mem_closure
           tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) g_fam T s u)) ∈
+            (lapDiff (I := I) (M := M) g_fam T s u)) ∈
         closure
           (Set.range fun
             v : ScalarH2Core (I := I) (M := M)
@@ -201,7 +201,7 @@ theorem lapDiffA20_pairing_mem_closure
           (tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) g_fam T s u))
+            (lapDiff (I := I) (M := M) g_fam T s u))
           (SmoothCcTensor.toL2
             (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))) ∈
       closure
@@ -234,7 +234,7 @@ theorem lapDiffA20_pairing_mem_closure
     continuous_fst.prodMk
       (((innerSL Real).flip test).continuous.comp continuous_snd)
   have hmem := mem_closure_image heval.continuousAt hgraph
-  change eval (u, J (lapDiffA20 (I := I) (M := M) g_fam T s u)) ∈
+  change eval (u, J (lapDiff (I := I) (M := M) g_fam T s u)) ∈
     closure
       (Set.range fun
         v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)) =>
@@ -267,7 +267,7 @@ theorem lapDiffA20_bound
         ∀ v : TensorHs (I := I) (M := M)
             (g_fam (T : Real)) 0 0 2,
           (Function.support v.coeff).Finite →
-            ‖lapDiffA20 (I := I) (M := M) g_fam T s v‖ ≤
+            ‖lapDiff (I := I) (M := M) g_fam T s v‖ ≤
               omega s * ‖v‖ := by
   obtain ⟨omega, homega, hbound⟩ :=
     lapDiffA2_bound (I := I) (M := M) g_fam hG T
@@ -282,10 +282,10 @@ theorem lapDiffA20_zero
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
-    Tendsto (fun s : Real => ‖lapDiffA20 (I := I) (M := M) g_fam T s‖)
+    Tendsto (fun s : Real => ‖lapDiff (I := I) (M := M) g_fam T s‖)
       (nhds 0) (nhds 0) := by
   have heq :
-      (fun s : Real => ‖lapDiffA20 (I := I) (M := M) g_fam T s‖) =
+      (fun s : Real => ‖lapDiff (I := I) (M := M) g_fam T s‖) =
         fun s : Real => ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ := by
     funext s
     exact lapDiffA20_norm (I := I) (M := M) g_fam T s

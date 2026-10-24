@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 theorem isCompact_inter_graphSkeletonSpace {C : Set M} (hC : IsCompact C) (hCU : C ⊆ U) :
     IsCompact (C ∩ graphSkeletonSpace 𝒦) := by
@@ -37,28 +37,28 @@ theorem isCompact_inter_graphSkeletonSpace {C : Set M} (hC : IsCompact C) (hCU :
   exact heq ▸ hpre.image 𝒦.isEmbedding.continuous
 
 theorem exists_section34_splitDisk_vertex_neighborhood [T2Space M]
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (e : Section34EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
+    (e : EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
     (hDO : src (.splitDisk e) ⊆ O) :
     ∃ V : Set M, IsOpen V ∧ src (.splitDisk e) ⊆ V ∧ V ⊆ O ∩ U ∧
       ∀ w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint V (src (.vertexBall w)) := by
   obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -, -, -, -, -, -, -, -, -, -, -, -,
     hinc, -⟩ := hframe
   have hsrcU : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
-  let F : Section34CutLabelOf 𝒦 𝒦' → Set U := fun l => Subtype.val ⁻¹' src l
+  let F : CutLabelOf 𝒦 𝒦' → Set U := fun l => Subtype.val ⁻¹' src l
   have hFlf : LocallyFinite F := by
     intro x
     obtain ⟨V, hV, hfin⟩ := hLF x x.2
     refine ⟨Subtype.val ⁻¹' V, continuous_subtype_val.continuousAt hV, hfin.subset ?_⟩
     rintro l ⟨y, hyl, hyV⟩
     exact ⟨y, hyl, hyV⟩
-  let J := {w : Section34VertexIndex 𝒦 𝒦' // w ≠ (ends e).1 ∧ w ≠ (ends e).2}
+  let J := {w : VertexIndex 𝒦 𝒦' // w ≠ (ends e).1 ∧ w ≠ (ends e).2}
   let B : Set U := ⋃ w : J, F (.vertexBall w.1)
-  have hvc : LocallyFinite (fun w : Section34VertexIndex 𝒦 𝒦' => F (.vertexBall w)) :=
-    hFlf.comp_injective (fun _ _ heq => Section34Label.vertexBall.inj heq)
+  have hvc : LocallyFinite (fun w : VertexIndex 𝒦 𝒦' => F (.vertexBall w)) :=
+    hFlf.comp_injective (fun _ _ heq => Label.vertexBall.inj heq)
   have hBc : IsClosed B := (hvc.comp_injective Subtype.val_injective).isClosed_iUnion
     (fun w => (hcell (.vertexBall w.1)).isCompact.isClosed.preimage continuous_subtype_val)
   let V := (Subtype.val '' Bᶜ) ∩ O
@@ -77,13 +77,13 @@ theorem exists_section34_splitDisk_vertex_neighborhood [T2Space M]
     exact hy (mem_iUnion.mpr ⟨⟨w, hw₀, hw₁⟩, hx⟩)
 
 theorem exists_section34_compact_edge_graph_region [T2Space M]
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (e : Section34EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
+    (e : EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
     (hDO : src (.splitDisk e) ⊆ O) :
     ∃ V G : Set M, IsOpen V ∧ src (.splitDisk e) ⊆ V ∧ V ⊆ O ∩ U ∧
       IsCompact G ∧ G ⊆ O ∩ U ∧

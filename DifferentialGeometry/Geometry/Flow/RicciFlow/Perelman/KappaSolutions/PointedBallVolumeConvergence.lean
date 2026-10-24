@@ -91,7 +91,7 @@ theorem pointed_ball_volume_lower_of_eventually_at_radius
       Real.continuous_sqrt.continuousAt.tendsto.comp (hone.pow n)
   have hcoef : Tendsto (fun j => ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)))
       atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [ENNReal.ofReal_one, Function.comp_def] using
+    simpa only [_root_.ENNReal.ofReal_one, Function.comp_def] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
   have hvol : Tendsto (fun j =>
       ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)) * mu A) atTop (𝓝 (mu A)) := by

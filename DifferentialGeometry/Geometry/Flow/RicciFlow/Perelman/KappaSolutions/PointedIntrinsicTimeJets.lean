@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformCovariantTensorNorm
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 
 set_option autoImplicit false
 noncomputable section

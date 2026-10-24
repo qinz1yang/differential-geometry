@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
 import DifferentialGeometry.Geometry.Collapse.CirclePacketSupport
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -107,7 +108,7 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
   have hσa : min (a₂ / 2) (1 / 2) ≤ a₂ :=
     (min_le_left _ _).trans (by linarith only [ha₂])
   obtain ⟨w₀, hw₀, hLC09⟩ :=
-    exists_kl618_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
+    exists_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww₀ hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
     have h := one_le_pow₀

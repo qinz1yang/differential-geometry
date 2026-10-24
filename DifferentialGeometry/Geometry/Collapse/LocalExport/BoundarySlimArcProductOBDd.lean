@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,35 +33,35 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem image_val_preimage_slimF_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    {Sset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
+theorem image_val_preimage_slimF (dec : BoundaryDecompositionV2b C.toChain)
+    {Sset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hS : Sset ⊆ dec.bases.base 2) :
-    Subtype.val '' (C.slimF_OBDd ⁻¹' Sset : Set (W.pieceInterior ⊤)) =
+    Subtype.val '' (C.slimF ⁻¹' Sset : Set (W.pieceInterior ⊤)) =
       dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Sset := by
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨C.mem_source_of_stageMap_mem_base_OBDd dec (hS hx), hx⟩
+    exact ⟨C.mem_source_of_stageMap_mem_base dec (hS hx), hx⟩
   · rintro ⟨hp, hpS⟩
-    exact ⟨⟨p, C.source_two_subset_pieceInterior_OBDd dec hp⟩, hpS, rfl⟩
+    exact ⟨⟨p, C.source_two_subset_pieceInterior dec hp⟩, hpS, rfl⟩
 
 include C in
-theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
+theorem arcProduct_inW (dec : BoundaryDecompositionV2b C.toChain)
+    (P : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
-    (hP : ∀ x, P.toFun x = C.slimF_OBDd x)
-    (γ : SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)) {EF HF : Type} [NormedAddCommGroup EF]
+    (hP : ∀ x, P.toFun x = C.slimF x)
+    (γ : SmoothEmbeddedBaseArc (dec.bases.base 2)) {EF HF : Type} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} {F : Type}
     [TopologicalSpace F] [ChartedSpace HF F]
-    {F₀ : StandardWholeSurfaceFibre_EFE P IF F (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE P γ F₀) :
+    {F₀ : StandardWholeSurfaceFibre P IF F (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct P γ F₀) :
     ∃ m : F × Icc (0 : ℝ) 1 → W.Carrier,
       ContMDiff (IF.prod (𝓡∂ 1)) W.model ∞ m ∧ Injective m ∧
       (∀ z, Injective (mfderiv (IF.prod (𝓡∂ 1)) W.model m z)) ∧
@@ -71,12 +71,12 @@ theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ.toFun (iccEnd b)} := by
   have hloc := isLocalDiffeomorph_pieceInterior_val W ⊤
   have hn : (∞ : ℕ∞ω) ≠ 0 := by simp
-  have hPf : P.toFun = C.slimF_OBDd := funext hP
+  have hPf : P.toFun = C.slimF := funext hP
   have hγB : ∀ t ∈ Icc (0 : ℝ) 1, γ.toFun t ∈ dec.bases.base 2 := fun t ht => γ.mapsTo ht
   refine ⟨fun z => (Wp.map z).1, hloc.contMDiff.comp Wp.smooth,
     Subtype.val_injective.comp Wp.injective, fun z => ?_, fun z => ?_, ?_, ?_⟩
-  · exact injective_mfderiv_comp_OBDd (hloc.contMDiff.mdifferentiableAt hn)
-      (Wp.smooth.mdifferentiableAt hn) (injective_mfderiv_of_isLocalDiffeomorphAt_OBDd (hloc _))
+  · exact injective_mfderiv_comp (hloc.contMDiff.mdifferentiableAt hn)
+      (Wp.smooth.mdifferentiableAt hn) (injective_mfderiv_of_isLocalDiffeomorphAt (hloc _))
       (Wp.fullRank z)
   · have h1 := Wp.proj_eq z
     rw [hP] at h1
@@ -84,7 +84,7 @@ theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
   · have h1 : range (fun z => (Wp.map z).1) = Subtype.val '' range Wp.map := by
       rw [← range_comp]
       rfl
-    rw [h1, Wp.range_eq, hPf, C.image_val_preimage_slimF_OBDd dec]
+    rw [h1, Wp.range_eq, hPf, C.image_val_preimage_slimF dec]
     rintro _ ⟨t, ht, rfl⟩
     exact hγB t ht
   · intro b
@@ -101,14 +101,14 @@ theorem arcProduct_inW_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
         rw [h3]
         exact F₀.range_eq
       · exact Wp.end_range
-    rw [h2, hPf, C.image_val_preimage_slimF_OBDd dec (singleton_subset_iff.2 hmem)]
+    rw [h2, hPf, C.image_val_preimage_slimF dec (singleton_subset_iff.2 hmem)]
 
 include C in
-theorem exists_arcProduct_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
+theorem exists_arcProduct (dec : BoundaryDecompositionV2b C.toChain)
+    (P : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
-    (hP : ∀ x, P.toFun x = C.slimF_OBDd x)
-    (γ : SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)) :
+    (hP : ∀ x, P.toFun x = C.slimF x)
+    (γ : SmoothEmbeddedBaseArc (dec.bases.base 2)) :
     (∃ m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → W.Carrier,
       ContMDiff ((𝓡 2).prod (𝓡∂ 1)) W.model ∞ m ∧ Injective m ∧
       (∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) W.model m z)) ∧
@@ -124,13 +124,13 @@ theorem exists_arcProduct_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
       ∀ b, range (fun z => m (z, iccEnd b)) =
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ.toFun (iccEnd b)}) := by
   have hγ0 : γ.toFun 0 ∈ dec.bases.base 2 := γ.mapsTo (left_mem_Icc.2 zero_le_one)
-  rcases C.exists_standardFibre_OBDd dec P hP hγ0 with hF | hF
+  rcases C.exists_standardFibre dec P hP hγ0 with hF | hF
   · obtain ⟨F₀⟩ := hF
-    obtain ⟨Wp⟩ := exists_standard_surface_interval_product_EFE P γ F₀
-    exact Or.inl (C.arcProduct_inW_OBDd dec P hP γ Wp)
+    obtain ⟨Wp⟩ := exists_standard_surface_interval_product P γ F₀
+    exact Or.inl (C.arcProduct_inW dec P hP γ Wp)
   · obtain ⟨F₀⟩ := hF
-    obtain ⟨Wp⟩ := exists_standard_surface_interval_product_EFE P γ F₀
-    exact Or.inr (C.arcProduct_inW_OBDd dec P hP γ Wp)
+    obtain ⟨Wp⟩ := exists_standard_surface_interval_product P γ F₀
+    exact Or.inr (C.arcProduct_inW dec P hP γ Wp)
 
 end BoundaryGaf02ChainE
 

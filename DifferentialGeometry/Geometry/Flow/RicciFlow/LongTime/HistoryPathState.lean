@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure PathState_CX2 (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
+structure PathState (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     (x : (H.stageAt t).Carrier) (B r : ℝ) (j : Fin (H.eventCount + 1)) where
@@ -34,7 +34,7 @@ structure PathState_CX2 (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon
   clip : ∀ z, curve z = curve (projIcc (0 : ℝ) 1 zero_le_one z)
   center : (curve 0).val = Y.point j lower upper
   endpoint : (curve 1).val = trace.point j le_rfl upper
-  length : metricPathELength terminal.metric curve 0 1 ≤ ENNReal.ofReal (pathBudget_CX2 B r t top)
+  length : metricPathELength terminal.metric curve 0 1 ≤ ENNReal.ofReal (pathBudget B r t top)
   terminal_bound : ∀ z ∈ Icc (0 : ℝ) 1,
     Real.sqrt (normSq0S terminal.metric (curve z) 4 (metricRm04At terminal.metric (curve z))) ≤ B
   above : ∀ (v : Icc (0 : ℝ) H.horizon) (_ : a ≤ v) (hvt : v ≤ t) (htop : top ≤ v.val),
@@ -55,16 +55,16 @@ variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ 
   {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
   {x : (H.stageAt t).Carrier} {B r : ℝ}
 
-theorem pathState_finish_CX2 (hr : 0 < r) (hB : 0 ≤ B)
-    (hroom : pathBudget_CX2 B r t a < 20 * r)
+theorem pathState_finish (hr : 0 < r) (hB : 0 ≤ B)
+    (hroom : pathBudget B r t a < 20 * r)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (20 * r),
       Real.sqrt (normSq0S (H.stageMetric (H.activeStage v) v) q 4
         (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ B)
-    (S : PathState_CX2 H a t hat Y x B r (H.activeStage a)) :
+    (S : PathState H a t hat Y x B r (H.activeStage a)) :
     S.trace.isRmBoundedBy (hat := hat) B := by
-  have he := history_path_slab_estimate_CX2 H (hat := hat) Y hr hB hroom hbound _ S.lower S.upper
+  have he := history_path_slab_estimate H (hat := hat) Y hr hB hroom hbound _ S.lower S.upper
     S.after_lower S.before_top S.slab S.terminal S.active S.metric S.curve S.smooth
     S.center S.length S.terminal_bound
   constructor
@@ -80,7 +80,7 @@ theorem pathState_finish_CX2 (hr : 0 < r) (hB : 0 ≤ B)
       change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
         (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hcurv
       rw [← S.metric v ⟨hvj, hvtop⟩, S.endpoint] at hcurv
-      have heq := trace_rmNormSq_at_stage_CX2 H S.trace hi
+      have heq := trace_rmNormSq_at_stage H S.trace hi
         (H.activeStage_mono hav) (H.activeStage_mono hvt) le_rfl S.upper v
       exact heq.trans_le (Real.sqrt_le_iff.mp hcurv).2
   · exact S.seams

@@ -26,8 +26,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 structure BoundaryCompletionData (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) where
@@ -47,7 +47,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (g : SmoothRiemannianMetric W.model W.Carrier) (δn : ℝ) (n : ℕ)
     (B : NearlyCuspidalBoundary W g K δn)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) where
-  packet : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN)
+  packet : BoundaryExportPacket W g K A δn (cuspTolerance (β 1) βd εN)
   rho : W.Carrier → ℝ
   rho_pos : ∀ p, 0 < rho p
   completion : BoundaryCompletionData W g
@@ -132,9 +132,9 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (∀ L H ϑ c₃ : ℝ, 0 < L → 0 < H → 0 < ϑ → 0 ≤ c₃ →
       1000 * δn ^ 2 <
         w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
-          min (1 / 2) (cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ / 4) ^ 2 →
+          min (1 / 2) (cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 →
       (∀ (i : Fin packet.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        rho ((packet.cusp.collar i).toFun q) < cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ∧
+        rho ((packet.cusp.collar i).toFun q) < cuspPhysicalScale βd L H ϑ c₃ ∧
         rho ((packet.cusp.collar i).toFun q) ≤ βd ^ 3 / (2000 * (1 + H)) ∧
         rho ((packet.cusp.collar i).toFun q) * H < 1 / 100 ∧
         2 * rho ((packet.cusp.collar i).toFun q) * (12 * L + 1000) < ϑ ^ 2 / 10 ^ 8 ∧
@@ -143,7 +143,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         Λ * C ≤ 1 / 2 →
         (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block b),
           riemannianEDistOf g p x < ENNReal.ofReal (C * rho p)) →
-        rho p < 2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ∧
+        rho p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * rho p) →
           ∃ q ∈ cuspDomain, (packet.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
             q.2.val 0 < 91 ∧ 19 < packet.height b y ∧ packet.height b y < 91)
@@ -242,7 +242,7 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
   ba_spec :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
-    (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR_BFZD.circle.centres)
+    (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.circle.centres)
       (bb : Fin packet.cusp.count),
       (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (10 * rho j)) →
@@ -250,11 +250,11 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 10 * rho j →
           ‖EuclideanSpace.single 0 ((packet.height bb y - packet.height bb j) / rho j) -
-            Ab ((let c := family.forgetBFR_BFZD.circle.chart j hj;
+            Ab ((let c := family.forgetBFR.circle.chart j hj;
                 letI := (inducedMetricSpace completion.metric).rescale (rho j)⁻¹
                     (inv_pos.mpr (rho_pos j));
                 c.coord y) -
-              (let c := family.forgetBFR_BFZD.circle.chart j hj;
+              (let c := family.forgetBFR.circle.chart j hj;
                 letI := (inducedMetricSpace completion.metric).rescale (rho j)⁻¹
                     (inv_pos.mpr (rho_pos j));
                 c.coord j))‖ < θ) ∧
@@ -263,44 +263,44 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ =>
                 (packet.height bb y - packet.height bb j) / rho j) x u -
-            Ab (mvfderiv 𝓘(ℝ, E3) (let c := family.forgetBFR_BFZD.circle.chart j hj;
+            Ab (mvfderiv 𝓘(ℝ, E3) (let c := family.forgetBFR.circle.chart j hj;
                 letI := (inducedMetricSpace completion.metric).rescale (rho j)⁻¹
                     (inv_pos.mpr (rho_pos j));
                 c.coord) x u) 0| ≤
             θ' * Real.sqrt ((scaleMetric ((rho j)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (rho_pos j)) 2) completion.metric).inner x u u)) ∧
-    (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR_BFZD.edgeB.centres)
+    (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.edgeB.centres)
       (bb : Fin packet.cusp.count),
       (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * rho j)) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * rho j →
           |(packet.height bb y - packet.height bb j) / rho j -
-            a * (family.forgetBFR_BFZD.edgeB.coord_BCG1 j hj y -
-              family.forgetBFR_BFZD.edgeB.coord_BCG1 j hj j)| < θ) ∧
+            a * (family.forgetBFR.edgeB.coord_BCG1 j hj y -
+              family.forgetBFR.edgeB.coord_BCG1 j hj j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * rho j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ =>
                 (packet.height bb y - packet.height bb j) / rho j) x u -
-            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR_BFZD.edgeB.coord_BCG1 j hj) x u| ≤
+            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR.edgeB.coord_BCG1 j hj) x u| ≤
             θ' * Real.sqrt ((scaleMetric ((rho j)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (rho_pos j)) 2) completion.metric).inner x u u)) ∧
-    ∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR_BFZD.slim.centres)
+    ∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.slim.centres)
       (bb : Fin packet.cusp.count),
       (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * rho j)) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * rho j →
           |(packet.height bb y - packet.height bb j) / rho j -
-            a * ((family.forgetBFR_BFZD.slim.centre j hj).coord_BCG2 y -
-              (family.forgetBFR_BFZD.slim.centre j hj).coord_BCG2 j)| < θ) ∧
+            a * ((family.forgetBFR.slim.centre j hj).coord y -
+              (family.forgetBFR.slim.centre j hj).coord j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * rho j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ =>
                 (packet.height bb y - packet.height bb j) / rho j) x u -
-            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR_BFZD.slim.centre j hj).coord_BCG2
+            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR.slim.centre j hj).coord
               x u| ≤
             θ' * Real.sqrt ((scaleMetric ((rho j)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (rho_pos j)) 2) completion.metric).inner x u u)
@@ -327,7 +327,7 @@ def familyBFR :
       {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  S.family.forgetBFR_BFZD
+  S.family.forgetBFR
 
 def activeEdge :
     letI := inducedMetricSpace S.completion.metric

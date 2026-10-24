@@ -9,7 +9,7 @@ section Congr
 
 variable {A A' Z Z' : Type*} [MetricSpace A] [MetricSpace A'] [MetricSpace Z] [MetricSpace Z']
 
-def prodCongrLeft_SMR (e : A ≃ᵢ A') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A' × Z) where
+def prodCongrLeft (e : A ≃ᵢ A') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A' × Z) where
   toFun w := WithLp.toLp 2 (e w.fst, w.snd)
   invFun w := WithLp.toLp 2 (e.symm w.fst, w.snd)
   left_inv w := by
@@ -24,10 +24,10 @@ def prodCongrLeft_SMR (e : A ≃ᵢ A') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A' 
     rw [WithLp.prod_dist_sq_eq_add_sq, WithLp.prod_dist_sq_eq_add_sq]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, e.dist_eq]
 
-theorem prodCongrLeft_apply_SMR (e : A ≃ᵢ A') (a : A) (z : Z) :
-    prodCongrLeft_SMR e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (e a, z) := rfl
+theorem prodCongrLeft_apply (e : A ≃ᵢ A') (a : A) (z : Z) :
+    prodCongrLeft e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (e a, z) := rfl
 
-def prodCongrRight_SMR (e : Z ≃ᵢ Z') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A × Z') where
+def prodCongrRight (e : Z ≃ᵢ Z') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A × Z') where
   toFun w := WithLp.toLp 2 (w.fst, e w.snd)
   invFun w := WithLp.toLp 2 (w.fst, e.symm w.snd)
   left_inv w := by
@@ -42,8 +42,8 @@ def prodCongrRight_SMR (e : Z ≃ᵢ Z') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A 
     rw [WithLp.prod_dist_sq_eq_add_sq, WithLp.prod_dist_sq_eq_add_sq]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, e.dist_eq]
 
-theorem prodCongrRight_apply_SMR (e : Z ≃ᵢ Z') (a : A) (z : Z) :
-    prodCongrRight_SMR (A := A) e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (a, e z) := rfl
+theorem prodCongrRight_apply (e : Z ≃ᵢ Z') (a : A) (z : Z) :
+    prodCongrRight (A := A) e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (a, e z) := rfl
 
 end Congr
 
@@ -51,7 +51,7 @@ section Assoc
 
 variable {A B Z : Type*} [MetricSpace A] [MetricSpace B] [MetricSpace Z]
 
-def prodAssocIso_SMR :
+def prodAssocIso :
     WithLp 2 (WithLp 2 (A × B) × Z) ≃ᵢ WithLp 2 (A × WithLp 2 (B × Z)) where
   toFun w := WithLp.toLp 2 (w.fst.fst, WithLp.toLp 2 (w.fst.snd, w.snd))
   invFun w := WithLp.toLp 2 (WithLp.toLp 2 (w.fst, w.snd.fst), w.snd.snd)
@@ -77,7 +77,7 @@ end Assoc
 
 section RealLine
 
-noncomputable def realEuclideanOneIso_SMR : ℝ ≃ᵢ EuclideanSpace ℝ (Fin 1) where
+noncomputable def realEuclideanOneIso : ℝ ≃ᵢ EuclideanSpace ℝ (Fin 1) where
   toFun x := !₂[x]
   invFun v := v 0
   left_inv x := by simp
@@ -90,7 +90,7 @@ noncomputable def realEuclideanOneIso_SMR : ℝ ≃ᵢ EuclideanSpace ℝ (Fin 1
     rw [EuclideanSpace.dist_eq]
     simp [Real.sqrt_sq_eq_abs, Real.dist_eq]
 
-theorem realEuclideanOneIso_apply_SMR (x : ℝ) : realEuclideanOneIso_SMR x = !₂[x] := rfl
+theorem realEuclideanOneIso_apply (x : ℝ) : realEuclideanOneIso x = !₂[x] := rfl
 
 end RealLine
 

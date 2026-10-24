@@ -11,7 +11,7 @@ open Set Function Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd {A : Set ℝ} {a b : ℝ}
+theorem Ioo_subset_of_meets_of_inter_frontier_eq_empty {A : Set ℝ} {a b : ℝ}
     (hfr : Ioo a b ∩ frontier A = ∅) {x : ℝ} (hxA : x ∈ A) (hx : x ∈ Ioo a b) :
     Ioo a b ⊆ A := by
   intro y hy
@@ -49,14 +49,14 @@ theorem Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd {A : Set ℝ} {a b :
     isClosed_closure.isOpen_compl hcov h1 h2
   exact hzc (subset_closure (interior_subset hzi))
 
-theorem Ioo_subset_connectedComponentIn_OBDd {A : Set ℝ} {x c ε : ℝ}
+theorem Ioo_subset_connectedComponentIn {A : Set ℝ} {x c ε : ℝ}
     (hc : c ∈ connectedComponentIn A x) (hε : 0 < ε) (hIoo : Ioo (c - ε) (c + ε) ⊆ A) :
     Ioo (c - ε) (c + ε) ⊆ connectedComponentIn A x := by
   have h := isPreconnected_Ioo.subset_connectedComponentIn (x := c)
     ⟨by linarith, by linarith⟩ hIoo
   rwa [← connectedComponentIn_eq hc] at h
 
-theorem connectedComponentIn_eq_Icc_OBDd {A : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1) {x : ℝ}
+theorem connectedComponentIn_eq_Icc {A : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1) {x : ℝ}
     (hx : x ∈ A) :
     sInf (connectedComponentIn A x) ∈ connectedComponentIn A x ∧
       sSup (connectedComponentIn A x) ∈ connectedComponentIn A x ∧
@@ -79,7 +79,7 @@ theorem connectedComponentIn_eq_Icc_OBDd {A : Set ℝ} (hA : IsClosed A) (hAb : 
   refine ⟨hs, he, Subset.antisymm (fun y hy => ⟨csInf_le hbdd' hy, le_csSup hbdd hy⟩) ?_⟩
   exact hKpre.Icc_subset hs he
 
-theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1)
+theorem exists_Icc_decomposition {A F : Set ℝ} (hA : IsClosed A) (hAb : A ⊆ Icc 0 1)
     (hF : F.Finite) (hfr : frontier A ⊆ F)
     (hiso : ∀ t ∈ A, ∀ δ > 0, ∃ t' ∈ A, t' ≠ t ∧ |t' - t| < δ) :
     ∃ (N : ℕ) (s e : Fin N → ℝ), (∀ i, s i < e i) ∧
@@ -93,7 +93,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
   have hbdd' : ∀ x, BddAbove (connectedComponentIn A x) := fun x =>
     ⟨1, fun y hy => (hAb (connectedComponentIn_subset A x hy)).2⟩
   have hfrs : ∀ x ∈ A, sInf (connectedComponentIn A x) ∈ frontier A := fun x hx => by
-    obtain ⟨hinf, -, -⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
+    obtain ⟨hinf, -, -⟩ := connectedComponentIn_eq_Icc hA hAb hx
     have hsA : sInf (connectedComponentIn A x) ∈ A := connectedComponentIn_subset A x hinf
     refine ⟨subset_closure hsA, fun hint => ?_⟩
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior _ hint
@@ -103,13 +103,13 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
       constructor <;> linarith [hz.1, hz.2]))
     have hsub : Ioo (sInf (connectedComponentIn A x) - ε)
         (sInf (connectedComponentIn A x) + ε) ⊆ connectedComponentIn A x :=
-      Ioo_subset_connectedComponentIn_OBDd hinf hε hIoo
+      Ioo_subset_connectedComponentIn hinf hε hIoo
     have hmem : sInf (connectedComponentIn A x) - ε / 2 ∈ connectedComponentIn A x :=
       hsub ⟨by linarith, by linarith⟩
     have := csInf_le (hbdd x) hmem
     linarith
   have hfre : ∀ x ∈ A, sSup (connectedComponentIn A x) ∈ frontier A := fun x hx => by
-    obtain ⟨-, hsup, -⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
+    obtain ⟨-, hsup, -⟩ := connectedComponentIn_eq_Icc hA hAb hx
     have hsA : sSup (connectedComponentIn A x) ∈ A := connectedComponentIn_subset A x hsup
     refine ⟨subset_closure hsA, fun hint => ?_⟩
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior _ hint
@@ -119,7 +119,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
       constructor <;> linarith [hz.1, hz.2]))
     have hsub : Ioo (sSup (connectedComponentIn A x) - ε)
         (sSup (connectedComponentIn A x) + ε) ⊆ connectedComponentIn A x :=
-      Ioo_subset_connectedComponentIn_OBDd hsup hε hIoo
+      Ioo_subset_connectedComponentIn hsup hε hIoo
     have hmem : sSup (connectedComponentIn A x) + ε / 2 ∈ connectedComponentIn A x :=
       hsub ⟨by linarith, by linarith⟩
     have := le_csSup (hbdd' x) hmem
@@ -132,7 +132,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
         (le_csSup (hbdd' x) (mem_connectedComponentIn hx))
     have heq : sInf (connectedComponentIn A x) = sSup (connectedComponentIn A x) :=
       le_antisymm hle (not_lt.1 hnlt)
-    obtain ⟨hinf, -, hcomp⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
+    obtain ⟨hinf, -, hcomp⟩ := connectedComponentIn_eq_Icc hA hAb hx
     set c := sInf (connectedComponentIn A x) with hc
     have hcA : c ∈ A := connectedComponentIn_subset A x hinf
     have hcF : c ∈ F := hfr (hfrs x hx)
@@ -159,7 +159,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
         rintro z ⟨hz, hzf⟩
         exact hnoF z (by rw [abs_lt]; constructor <;> linarith [hz.1, hz.2]) (ne_of_lt hz.2)
           (hfr hzf)
-      have hsub1 := Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd hfr' ht'A
+      have hsub1 := Ioo_subset_of_meets_of_inter_frontier_eq_empty hfr' ht'A
         ⟨by linarith [ht'abs.1], hlt'⟩
       have hIcc : Icc t' c ⊆ A := by
         intro z hz
@@ -178,7 +178,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
         rintro z ⟨hz, hzf⟩
         exact hnoF z (by rw [abs_lt]; constructor <;> linarith [hz.1, hz.2]) (ne_of_gt hz.1)
           (hfr hzf)
-      have hsub1 := Ioo_subset_of_meets_of_inter_frontier_eq_empty_OBDd hfr' ht'A
+      have hsub1 := Ioo_subset_of_meets_of_inter_frontier_eq_empty hfr' ht'A
         ⟨hgt', by linarith [ht'abs.2]⟩
       have hIcc : Icc c t' ⊆ A := by
         intro z hz
@@ -201,8 +201,8 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
     rw [Set.disjoint_left]
     intro y hy hy'
     apply hpq
-    obtain ⟨-, -, hc1⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
-    obtain ⟨-, -, hc2⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx'
+    obtain ⟨-, -, hc1⟩ := connectedComponentIn_eq_Icc hA hAb hx
+    obtain ⟨-, -, hc2⟩ := connectedComponentIn_eq_Icc hA hAb hx'
     have hy1 : y ∈ connectedComponentIn A x := by rw [hc1]; exact hy
     have hy2 : y ∈ connectedComponentIn A x' := by rw [hc2]; exact hy'
     have := (connectedComponentIn_eq hy1).trans (connectedComponentIn_eq hy2).symm
@@ -225,7 +225,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
   · ext y
     constructor
     · intro hy
-      obtain ⟨-, -, hc⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hy
+      obtain ⟨-, -, hc⟩ := connectedComponentIn_eq_Icc hA hAb hy
       let q : P := ⟨(sInf (connectedComponentIn A y), sSup (connectedComponentIn A y)), y, hy, rfl⟩
       refine mem_iUnion.2 ⟨eq q, ?_⟩
       change y ∈ Icc ((eq.symm (eq q) : P) : ℝ × ℝ).1 ((eq.symm (eq q) : P) : ℝ × ℝ).2
@@ -236,7 +236,7 @@ theorem exists_Icc_decomposition_OBDd {A F : Set ℝ} (hA : IsClosed A) (hAb : A
     · intro hy
       obtain ⟨i, hi⟩ := mem_iUnion.1 hy
       obtain ⟨x, hx, hp⟩ := hP i
-      obtain ⟨-, -, hc⟩ := connectedComponentIn_eq_Icc_OBDd hA hAb hx
+      obtain ⟨-, -, hc⟩ := connectedComponentIn_eq_Icc hA hAb hx
       have h1 : y ∈ connectedComponentIn A x := by
         rw [hc]
         change y ∈ Icc ((eq.symm i : P) : ℝ × ℝ).1 ((eq.symm i : P) : ℝ × ℝ).2 at hi

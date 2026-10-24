@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Pointwise
+open scoped _root_.Manifold ContDiff Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

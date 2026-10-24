@@ -12,7 +12,7 @@ open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem forward_phase_image_germ_pair_C11
+theorem forward_phase_image_germ_pair
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -74,7 +74,7 @@ theorem forward_phase_image_germ_pair_C11
       Filter.map (diskExtension (affineSubdisk q 0 r)) (𝓝 a) =
         Filter.map (diskExtension aOrig) (𝓝 b) := by
   obtain ⟨_, -, -, -, _, _, _, -, hA⟩ :=
-    IMS03ConsumerAudit.actual_morrey_forward_phase_scalar_continuation
+    MinimalSurface.Plateau.morrey_forward_phase_scalar_continuation
       G hq aOrig hr hrb hb hd3 haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F
       hFLip hFtrace hFarea t₀ α χ hseam
   obtain ⟨-, -, -, -, -, -, -, -, hB⟩ := hA

@@ -8,7 +8,7 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem rim_pert_lt_half_OWF {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
+theorem rim_pert_lt_half {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dP dρ dA ds dgq dt dT : V →ₗ[ℝ] ℝ) {ρj ρq Pq Aq sq c₃ κ Δ : ℝ} (hρj : 0 < ρj)
     (hq : 99 / 100 < ρq / ρj) (hS : |sq / ρj - ρq / ρj| ≤ κ * (ρq / ρj))
     (hB : |Aq / ρj - Pq / ρj| < c₃ * (ρq / ρj)) (ht0 : 0 ≤ Pq / ρj / (ρq / ρj))
@@ -58,7 +58,7 @@ theorem rim_pert_lt_half_OWF {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : S
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hρj, div_lt_iff₀ hρj]
     exact hdP W hW
 
-theorem homotopy_pair_surjective_of_conorm_OWF {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem homotopy_pair_surjective_of_conorm {V : Type*} [AddCommGroup V] [Module ℝ V]
     (Sp : Set V) (dη dt dgq dT dh dTθ : V →ₗ[ℝ] ℝ) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hdh : ∀ W, dh W = (1 - θ) * dη W + θ * dgq W)
     (hdTθ : ∀ W, dTθ W = (1 - θ) * dt W + θ * dT W)
@@ -67,7 +67,7 @@ theorem homotopy_pair_surjective_of_conorm_OWF {V : Type*} [AddCommGroup V] [Mod
     (hpert : ∀ W ∈ Sp, |dgq W - dη W| + |dT W - dt W| < 1 / 2) :
     Function.Surjective (fun W => (dh W, dTθ W)) := by
   obtain ⟨hθ0, hθ1⟩ := hθ
-  refine pair_surjective_of_conorm_BAUGD Sp dη dt dh dTθ hco fun W hW => ?_
+  refine pair_surjective_of_conorm Sp dη dt dh dTθ hco fun W hW => ?_
   have e1 : dh W - dη W = θ * (dgq W - dη W) := by rw [hdh]; ring
   have e2 : dTθ W - dt W = θ * (dT W - dt W) := by rw [hdTθ]; ring
   have h1 : |dh W - dη W| ≤ |dgq W - dη W| := by

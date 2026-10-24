@@ -62,7 +62,7 @@ theorem circleAdapted_gram_lower_KA2
     ∃ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x w w = 1 ∧
       ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w - ξ‖ < γ + β 2 := by
   have hrj := hρ j
-  have hn : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hn : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball hrj hx
   have hc := P.circle.chart_center j hj
   set η := cgpCircleCoord P.toLocalChartFamily j hj with hηdef
   let A := P.circleAdapted j hj
@@ -203,7 +203,7 @@ theorem circleAdapted_gram_lower_KA2
         norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < γ + β 2 := by linarith only [hT', hkey, hsmall]
 
-theorem circleAdapted_gram_upper_KA2
+theorem circleAdapted_gram_upper
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j))
     (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -215,7 +215,7 @@ theorem circleAdapted_gram_upper_KA2
     ((cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hηd
-    (L := (1 + γ) / ρ j) (by positivity) (circleAdapted_physical_KA2 P hγ hj).2 w
+    (L := (1 + γ) / ρ j) (by positivity) (circleAdapted_physical P hγ hj).2 w
   have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) = (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
   rw [hs]
@@ -223,7 +223,7 @@ theorem circleAdapted_gram_upper_KA2
       ≤ (1 + γ) / ρ j * Real.sqrt (g.inner x w w) := h
     _ = (1 + γ) * ((ρ j)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
 
-theorem tcp01_gram
+theorem gram
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) :
@@ -233,7 +233,7 @@ theorem tcp01_gram
       ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w - ξ‖ < γ + β 2 ∧
       1 - (γ + β 2) < inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ := by
   refine ⟨fun w hw => ?_, fun ξ hξ => ?_⟩
-  · have h := circleAdapted_gram_upper_KA2 P hγ hj hx w
+  · have h := circleAdapted_gram_upper P hγ hj hx w
     rwa [hw, Real.sqrt_one, mul_one] at h
   · obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2 P hβ hj hx ξ hξ
     refine ⟨w, hw, hlt, ?_⟩

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

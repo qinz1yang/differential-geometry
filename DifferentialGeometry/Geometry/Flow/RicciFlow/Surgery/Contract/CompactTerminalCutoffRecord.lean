@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set

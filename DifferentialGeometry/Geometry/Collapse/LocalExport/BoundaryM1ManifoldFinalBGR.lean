@@ -22,13 +22,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 theorem m1_isManifold_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ),
-      BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
+      BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧
       ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θt : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
       0 < ηc ∧ 0 < θt ∧ θt < 1 ∧
       ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 / 1000000 → ∀ Δ : ℝ, 1200 ≤ Δ →
@@ -63,14 +63,14 @@ theorem m1_isManifold_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
         σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
-        S.SeparatedCollarZero_BIF →
+        0 ≤ θ → (∀ j, 16 * bmConst * θ ≤ eg j) →
+        S.SeparatedCollarZero →
         ∀ {rd : ℝ}, 0 < rd → rd < 1 / 10000 → 20 * (c 2 + 1) * rd < 1 / 1000000 →
         1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
         θ < 1 / 100 →
-        ∃ DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg,
-          ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst_BAUGD
-              boundaryDerivBound_BDFB cutoffKappa_BAUGP2 cadj,
+        ∃ DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg,
+          ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
+              boundaryDerivBound cutoffKappa cadj,
             (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
     ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.M₁_BIFc,
       letI := cs
@@ -79,10 +79,10 @@ theorem m1_isManifold_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
       (∀ x : ↥C.toChain.M₁_BIFc, Function.Bijective
         (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.M₁_BIFc => y.1) x)) ∧
       (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔
-        x.1 ∈ (⋃ k, C.toChain.actualZeroFace_BIFc k) ∪ ⋃ i, C.toChain.cuspFront_BIF i) ∧
+        x.1 ∈ (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i) ∧
       CompactSpace ↥C.toChain.M₁_BIFc := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hP⟩ :=
-    exists_boundaryGaf02ChainE_v3_BAUGD Kj hcadj hν hν1
+    exists_boundaryGaf02ChainE Kj hcadj hν hν1
   refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1,
     fun β₂ hβ₂ hβ₂' Δ hΔ => ?_⟩
   obtain ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, hP'⟩ := hP β₂ hβ₂ hβ₂' Δ hΔ
@@ -99,6 +99,6 @@ theorem m1_isManifold_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15
     f1 f2 f3 f4 f5 f6 hθ0 h1 hsep
   have hεr : εr < 1 / 2 := by linarith
-  exact ⟨DP, C, hact, C.M₁_isManifold_BGR hεr hrd hrd4 hrdc hprem hθ⟩
+  exact ⟨DP, C, hact, C.M₁_isManifold hεr hrd hrd4 hrdc hprem hθ⟩
 
 end DifferentialGeometry.Geometry.Collapse

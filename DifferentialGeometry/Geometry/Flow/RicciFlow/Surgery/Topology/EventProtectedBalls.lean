@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBarrierWindowCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaClockAttain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def WindowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def WindowBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (a₀ E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) (c : ℝ × ℝ × ℝ × ℕ) : Prop :=
   0 < c.1 ∧ 0 < c.2.1 ∧ 0 < c.2.2.1 ∧
   ∀ (H : ObservedHistory.{u}), Nonempty (InitialIdentification P₀ g₀ H) →
@@ -40,18 +41,18 @@ def WindowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     H.regularizedCost first (H.activeStage t) hle t (3 / a₀) 0 v p q < (A : WithTop ℝ) →
     q ∈ H.regularMinimizerEndpoints first (H.activeStage t) hle t (3 / a₀) v p
 
-theorem exists_windowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem exists_windowBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
     (∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0), 0 ≤ E → 0 < r₀ → 0 < qcan → 0 < Λ → 0 < ρ →
-    ∃ c : ℝ × ℝ × ℝ × ℕ, WindowBarrierSpec_C11Q2 P₀ g₀ a₀ E A r₀ qcan Λ ρ Ctime c := by
+    ∃ c : ℝ × ℝ × ℝ × ℕ, WindowBarrierSpec P₀ g₀ a₀ E A r₀ qcan Λ ρ Ctime c := by
   obtain ⟨a₀, ha₀, hinitial⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   refine ⟨a₀, ha₀, hinitial, ?_⟩
   intro E A r₀ qcan Λ ρ Ctime hE hr₀ hqcan hΛ hρ
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    ObservedHistory.exists_window_regularCrossing_minimizer_C11Q2.{u}
+    ObservedHistory.exists_window_regularCrossing_minimizer.{u}
       A E r₀ qcan a₀ Λ ρ Ctime hE hr₀ hqcan ha₀ hΛ hρ
   refine ⟨(δ₀, ε₀, R₀, m₀), hδ₀, hε₀, hR₀, ?_⟩
   intro H hid parameters hm hradius haccuracy hrecenter records hcanonical t hδ hρp hderiv
@@ -61,39 +62,39 @@ theorem exists_windowBarrierSpec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P
   exact hbarrier H parameters hm hradius haccuracy hrecenter records hstart.1 hstart.2 t hδ hρp
     hderiv p hball first hle v hvE (fun i _ _ b => hcanonical i b) q hcost
 
-def windowBarrierA₀_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : ℝ :=
-  Classical.choose (exists_windowBarrierSpec_C11Q2 P₀ g₀)
+def windowBarrierA₀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : ℝ :=
+  Classical.choose (exists_windowBarrierSpec P₀ g₀)
 
-theorem windowBarrierA₀_spec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    0 < windowBarrierA₀_C11Q2 P₀ g₀ ∧
+theorem windowBarrierA₀_spec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    0 < windowBarrierA₀ P₀ g₀ ∧
     (∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) (windowBarrierA₀_C11Q2 P₀ g₀) x) ∧
-        ∀ x, -3 / windowBarrierA₀_C11Q2 P₀ g₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
+      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) (windowBarrierA₀ P₀ g₀) x) ∧
+        ∀ x, -3 / windowBarrierA₀ P₀ g₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0), 0 ≤ E → 0 < r₀ → 0 < qcan → 0 < Λ → 0 < ρ →
     ∃ c : ℝ × ℝ × ℝ × ℕ,
-      WindowBarrierSpec_C11Q2 P₀ g₀ (windowBarrierA₀_C11Q2 P₀ g₀) E A r₀ qcan Λ ρ Ctime c :=
-  Classical.choose_spec (exists_windowBarrierSpec_C11Q2 P₀ g₀)
+      WindowBarrierSpec P₀ g₀ (windowBarrierA₀ P₀ g₀) E A r₀ qcan Λ ρ Ctime c :=
+  Classical.choose_spec (exists_windowBarrierSpec P₀ g₀)
 
-def windowBarrierConsts_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def windowBarrierConsts (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0) : ℝ × ℝ × ℝ × ℕ :=
   if h : 0 ≤ E ∧ 0 < r₀ ∧ 0 < qcan ∧ 0 < Λ ∧ 0 < ρ then
-    Classical.choose ((windowBarrierA₀_spec_C11Q2 P₀ g₀).2.2 E A r₀ qcan Λ ρ Ctime h.1 h.2.1
+    Classical.choose ((windowBarrierA₀_spec P₀ g₀).2.2 E A r₀ qcan Λ ρ Ctime h.1 h.2.1
       h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else (1, 1, 1, 0)
 
-theorem windowBarrierConsts_spec_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem windowBarrierConsts_spec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {E A r₀ qcan Λ ρ : ℝ} (Ctime : ℝ≥0) (hE : 0 ≤ E) (hr₀ : 0 < r₀) (hqcan : 0 < qcan)
     (hΛ : 0 < Λ) (hρ : 0 < ρ) :
-    WindowBarrierSpec_C11Q2 P₀ g₀ (windowBarrierA₀_C11Q2 P₀ g₀) E A r₀ qcan Λ ρ Ctime
-      (windowBarrierConsts_C11Q2 P₀ g₀ E A r₀ qcan Λ ρ Ctime) := by
+    WindowBarrierSpec P₀ g₀ (windowBarrierA₀ P₀ g₀) E A r₀ qcan Λ ρ Ctime
+      (windowBarrierConsts P₀ g₀ E A r₀ qcan Λ ρ Ctime) := by
   have h : 0 ≤ E ∧ 0 < r₀ ∧ 0 < qcan ∧ 0 < Λ ∧ 0 < ρ := ⟨hE, hr₀, hqcan, hΛ, hρ⟩
-  unfold windowBarrierConsts_C11Q2
+  unfold windowBarrierConsts
   rw [dite_eq_left h]
-  exact Classical.choose_spec ((windowBarrierA₀_spec_C11Q2 P₀ g₀).2.2 E A r₀ qcan Λ ρ Ctime
+  exact Classical.choose_spec ((windowBarrierA₀_spec P₀ g₀).2.2 E A r₀ qcan Λ ρ Ctime
     h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
 
-theorem scalarFloor_min_C11Q2 (R : RetainedCoreHistory.{u}) {Bf a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hBf : ScalarFloor_C11Q R Bf) {params : CutoffParameters}
+theorem scalarFloor_min (R : RetainedCoreHistory.{u}) {Bf a₀ : ℝ} (ha₀ : 0 < a₀)
+    (hBf : ScalarFloor R Bf) {params : CutoffParameters}
     (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     (hfixed : ∀ x, InFixedHamiltonIveyRegion (R.toHistory.initialMetric 0) a₀ x)
     (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (R.toHistory.initialMetric 0) x) :
@@ -114,22 +115,22 @@ theorem scalarFloor_min_C11Q2 (R : RetainedCoreHistory.{u}) {Bf a₀ : ℝ} (ha�
   rw [neg_le] at h1 h2
   exact le_min h2 h1
 
-theorem windowBarrier_slice_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem windowBarrier_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (hid : Nonempty (InitialIdentification P g R.toHistory))
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     (hcanon : ∀ i b, ((records i).static b).hasCanonicalWindow)
     {E A r₀ qcan ρ : ℝ} {Ctime : ℝ≥0} (hE : 0 ≤ E) (hr₀ : 0 < r₀) (hqcan : 0 < qcan)
     (hρ : 0 < ρ)
     (haccuracy : params.modelAccuracy ≤
-      (windowBarrierConsts_C11Q2 P g E A r₀ qcan params.recenterConstant ρ Ctime).2.1)
-    (hradius : (windowBarrierConsts_C11Q2 P g E A r₀ qcan params.recenterConstant ρ Ctime).2.2.1
+      (windowBarrierConsts P g E A r₀ qcan params.recenterConstant ρ Ctime).2.1)
+    (hradius : (windowBarrierConsts P g E A r₀ qcan params.recenterConstant ρ Ctime).2.2.1
       ≤ params.modelRadius)
-    (horder : (windowBarrierConsts_C11Q2 P g E A r₀ qcan params.recenterConstant ρ Ctime).2.2.2
+    (horder : (windowBarrierConsts P g E A r₀ qcan params.recenterConstant ρ Ctime).2.2.2
       ≤ params.modelOrder)
     (t : Icc (0 : ℝ) R.toHistory.horizon)
     (hδ : ∀ j : Fin R.toHistory.eventCount, t.val - E ^ 2 ≤ R.toHistory.time j.succ →
       R.toHistory.time j.succ ≤ t.val → params.delta (R.toHistory.time j.succ) ≤
-        (windowBarrierConsts_C11Q2 P g E A r₀ qcan params.recenterConstant ρ Ctime).1)
+        (windowBarrierConsts P g E A r₀ qcan params.recenterConstant ρ Ctime).1)
     (hneck : ∀ j : Fin R.toHistory.eventCount, t.val - E ^ 2 ≤ R.toHistory.time j.succ →
       R.toHistory.time j.succ ≤ t.val → params.neckRadius (R.toHistory.time j.succ) ≤ ρ)
     (hderiv : ∀ (j : Fin (R.toHistory.eventCount + 1)) (y : (R.toHistory.stage j).Carrier),
@@ -140,20 +141,20 @@ theorem windowBarrier_slice_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
             Ctime * metricScalarAt (R.toHistory.stageMetric j s) y ^ 2)
     (x : (R.toHistory.stageAt t).Carrier)
     (hball : R.toHistory.isParabolicallyRmControlledBall t x r₀)
-    {Bf : ℝ} (hBf : ScalarFloor_C11Q R Bf)
+    {Bf : ℝ} (hBf : ScalarFloor R Bf)
     (s : Icc (0 : ℝ) R.toHistory.horizon) (q : (R.toHistory.stageAt s).Carrier)
     (hvE : Real.sqrt ((t : ℝ) - s) ≤ E)
-    (hcost : sliceCost_C11Q R Bf t s x q < (A : WithTop ℝ)) :
+    (hcost : sliceCost R Bf t s x q < (A : WithTop ℝ)) :
     IsRegularMinimizerEndpoint_C11Q R Bf t s x q := by
   have hΛ : 0 < params.recenterConstant :=
     lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four
-  obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec_C11Q2 P g
-  set a₀ := windowBarrierA₀_C11Q2 P g
+  obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P g
+  set a₀ := windowBarrierA₀ P g
   obtain ⟨identification⟩ := hid
   have hstart := hinit R.toHistory identification
-  have hfloor := scalarFloor_min_C11Q2 R ha₀ hBf records hstart.1 hstart.2
-  have hspec := (windowBarrierConsts_spec_C11Q2 P g (A := A) Ctime hE hr₀ hqcan hΛ hρ).2.2.2
-  unfold sliceCost_C11Q at hcost
+  have hfloor := scalarFloor_min R ha₀ hBf records hstart.1 hstart.2
+  have hspec := (windowBarrierConsts_spec P g (A := A) Ctime hE hr₀ hqcan hΛ hρ).2.2.2
+  unfold sliceCost at hcost
   split_ifs at hcost with hle
   · rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle _
       (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))] at hcost
@@ -166,24 +167,24 @@ theorem windowBarrier_slice_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hmem
   · exact absurd hcost (not_lt.mpr le_top)
 
-theorem cutoffValue_attained_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cutoffValue_attained {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (hid : Nonempty (InitialIdentification P g R.toHistory))
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
-    {Bf : ℝ} (hBf : ScalarFloor_C11Q R Bf) {r A : ℝ}
+    {Bf : ℝ} (hBf : ScalarFloor R Bf) {r A : ℝ}
     {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
       (R.toHistory.activeStage t) (R.toHistory.activeStage_mono hbt) p)
     (x : (R.toHistory.stageAt t).Carrier) {v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (hv2 : v ^ 2 ≤ r ^ 2 / 2) (hT : 2 * r ^ 2 < (t : ℝ))
-    (h : b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t) :
-    ∃ q, cutoffValue_C11Q R Bf r A hbt seedTrace x v q =
-      cutoffMin_C11Q R Bf r A hbt seedTrace x v := by
+    (h : b ≤ clockSlice R t v ∧ clockSlice R t v ≤ t) :
+    ∃ q, cutoffValue R Bf r A hbt seedTrace x v q =
+      cutoffMin R Bf r A hbt seedTrace x v := by
   obtain ⟨a₀, ha₀, hinitial⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
   obtain ⟨identification⟩ := hid
   have hstart := hinitial R.toHistory identification
   have hHI := (R.toHistory.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hstart.1
     hstart.2).1
-  have hle : R.toHistory.activeStage (clockSlice_C11Q R t v) ≤ R.toHistory.activeStage t :=
+  have hle : R.toHistory.activeStage (clockSlice R t v) ≤ R.toHistory.activeStage t :=
     R.toHistory.activeStage_mono h.2
   have hr2 : 0 < r ^ 2 := pow_pos hr 2
   have hT0 : 0 < (t : ℝ) := by linarith
@@ -195,14 +196,14 @@ theorem cutoffValue_attained_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       field_simp
     rw [heq]
     exact (div_lt_iff₀ hden).mpr hkey
-  have hscalar (j : R.toHistory.StageInterval (R.toHistory.activeStage (clockSlice_C11Q R t v))
+  have hscalar (j : R.toHistory.StageInterval (R.toHistory.activeStage (clockSlice R t v))
       (R.toHistory.activeStage t)) (s : ℝ)
       (hs : s ∈ Ioo (R.toHistory.regularizedStageStart (t : ℝ) 0 j.val)
         (R.toHistory.regularizedStageEnd (t : ℝ) v j.val))
       (y : (R.toHistory.stage j.val).Carrier) :
       -Bf ≤ metricScalarAt (R.toHistory.stageMetric j.val ((t : ℝ) - s ^ 2)) y :=
     hBf j.val ((t : ℝ) - s ^ 2) (R.toHistory.mapsTo_regularizedStage_Ioo (t : ℝ) 0 v j.val hs) y
-  have hsharp (j : R.toHistory.StageInterval (R.toHistory.activeStage (clockSlice_C11Q R t v))
+  have hsharp (j : R.toHistory.StageInterval (R.toHistory.activeStage (clockSlice R t v))
       (R.toHistory.activeStage t)) (s : ℝ)
       (hs : s ∈ Ioo (R.toHistory.regularizedStageStart (t : ℝ) 0 j.val)
         (R.toHistory.regularizedStageEnd (t : ℝ) v j.val))
@@ -225,66 +226,66 @@ theorem cutoffValue_attained_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       linarith
     exact (show -(3 / (a₀ + (t : ℝ) / 2)) ≤ -3 / (a₀ + ((t : ℝ) - s ^ 2)) by
       simpa only [neg_div] using neg_le_neg hnear).trans hR
-  obtain ⟨q, hq⟩ := ObservedHistory.physicalWeightedCost_exists_min_at_clock_C11Q2 R.toHistory
-    (R.toHistory.activeStage (clockSlice_C11Q R t v)) (R.toHistory.activeStage t) hle (t : ℝ) Bf
+  obtain ⟨q, hq⟩ := ObservedHistory.physicalWeightedCost_exists_min_at_clock R.toHistory
+    (R.toHistory.activeStage (clockSlice R t v)) (R.toHistory.activeStage t) hle (t : ℝ) Bf
     (3 / (a₀ + (t : ℝ) / 2)) r A v hr hv hroom (R.toHistory.activeStage_mem t) hscalar hsharp x
-    (seedTrace.point (R.toHistory.activeStage (clockSlice_C11Q R t v))
+    (seedTrace.point (R.toHistory.activeStage (clockSlice R t v))
       (R.toHistory.activeStage_mono h.1) (R.toHistory.activeStage_mono h.2))
-  have hfun : cutoffValue_C11Q R Bf r A hbt seedTrace x v =
-      fun q => R.toHistory.physicalWeightedCost (R.toHistory.activeStage (clockSlice_C11Q R t v))
+  have hfun : cutoffValue R Bf r A hbt seedTrace x v =
+      fun q => R.toHistory.physicalWeightedCost (R.toHistory.activeStage (clockSlice R t v))
         (R.toHistory.activeStage t) hle (t : ℝ) Bf r A v x
-        (seedTrace.point (R.toHistory.activeStage (clockSlice_C11Q R t v))
+        (seedTrace.point (R.toHistory.activeStage (clockSlice R t v))
           (R.toHistory.activeStage_mono h.1) (R.toHistory.activeStage_mono h.2)) q := by
     funext q
-    unfold cutoffValue_C11Q
+    unfold cutoffValue
     rw [dite_eq_left h]
   refine ⟨q, ?_⟩
-  unfold cutoffMin_C11Q
+  unfold cutoffMin
   rw [hfun]
   exact hq.symm
 
-def kappaWindowConsts_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (ΛA : ℝ)
+def kappaWindowConsts (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (ΛA : ℝ)
     (nr qcan ρbar : ℝ → ℝ) (Λrec : ℝ) (Ctime : ℝ≥0) (t : ℝ) : ℝ × ℝ × ℝ × ℕ :=
-  windowBarrierConsts_C11Q2 P₀ g₀ (Real.sqrt (t / 2)) (ΛA * Real.sqrt (t / 2)) (nr t / 100)
+  windowBarrierConsts P₀ g₀ (Real.sqrt (t / 2)) (ΛA * Real.sqrt (t / 2)) (nr t / 100)
     (qcan t) Λrec (ρbar t) Ctime
 
-def KappaWindowScale_C11Q2 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def KappaWindowScale (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (α : ℝ → ℝ → ℝ) (nr Λ qcan ρbar : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   ∀ A, 0 < A → ∀ t : ℝ, 0 < t →
     params.modelAccuracy ≤
-        (kappaWindowConsts_C11Q2 P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.1 ∧
-      (kappaWindowConsts_C11Q2 P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.2.1 ≤
+        (kappaWindowConsts P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.1 ∧
+      (kappaWindowConsts P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.2.1 ≤
         params.modelRadius ∧
-      (kappaWindowConsts_C11Q2 P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.2.2 ≤
+      (kappaWindowConsts P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime t).2.2.2 ≤
         params.modelOrder ∧
       ∀ s ∈ Icc (t / 2) t,
-        α A s ≤ (kappaWindowConsts_C11Q2 P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime
+        α A s ≤ (kappaWindowConsts P₀ g₀ (Λ A) nr qcan ρbar params.recenterConstant Ctime
           t).1
 
-theorem halfClock_slice_facts_C11Q2 (R : RetainedCoreHistory.{u})
+theorem halfClock_slice_facts (R : RetainedCoreHistory.{u})
     {t b : Icc (0 : ℝ) R.toHistory.horizon} {r v : ℝ} (hT : 2 * r ^ 2 < (t : ℝ))
     (hb : (b : ℝ) = (t : ℝ) - r ^ 2) (hv : v ∈ Ioc 0 (r / Real.sqrt 2)) :
-    v ^ 2 ≤ r ^ 2 / 2 ∧ (clockSlice_C11Q R t v : ℝ) = (t : ℝ) - v ^ 2 ∧
-      Real.sqrt ((t : ℝ) - clockSlice_C11Q R t v) = v ∧
+    v ^ 2 ≤ r ^ 2 / 2 ∧ (clockSlice R t v : ℝ) = (t : ℝ) - v ^ 2 ∧
+      Real.sqrt ((t : ℝ) - clockSlice R t v) = v ∧
       v ≤ Real.sqrt ((t : ℝ) / 2) ∧
-      (b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t) := by
+      (b ≤ clockSlice R t v ∧ clockSlice R t v ≤ t) := by
   have hs2 : 0 < Real.sqrt 2 := by positivity
   have hv2 : v ^ 2 ≤ r ^ 2 / 2 := by
     have h1 : v ^ 2 ≤ (r / Real.sqrt 2) ^ 2 := pow_le_pow_left₀ hv.1.le hv.2 2
     rwa [div_pow, Real.sq_sqrt (by norm_num)] at h1
-  have hval := clockSlice_val_C11Q R t (v := v) (by nlinarith)
+  have hval := clockSlice_val R t (v := v) (by nlinarith)
   refine ⟨hv2, hval, ?_, ?_, ?_, ?_⟩
   · rw [hval, show (t : ℝ) - ((t : ℝ) - v ^ 2) = v ^ 2 by ring, Real.sqrt_sq hv.1.le]
   · apply Real.le_sqrt_of_sq_le
     nlinarith
-  · change (b : ℝ) ≤ (clockSlice_C11Q R t v : ℝ)
+  · change (b : ℝ) ≤ (clockSlice R t v : ℝ)
     rw [hval, hb]
     nlinarith
-  · change (clockSlice_C11Q R t v : ℝ) ≤ (t : ℝ)
+  · change (clockSlice R t v : ℝ) ≤ (t : ℝ)
     rw [hval]
     nlinarith [sq_nonneg v]
 
-theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -304,14 +305,14 @@ theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
           |derivWithin (fun z => metricScalarAt ((F.tower.history n).toHistory.stageMetric j z) y)
               (Iic s) s| ≤
             Ctime * metricScalarAt ((F.tower.history n).toHistory.stageMetric j s) y ^ 2)
-    (hscale : KappaWindowScale_C11Q2 P g params α nr Λ qcan ρbar Ctime) :
-    SurgeryActionBarrier_C11Q F δ α nr Λ := by
+    (hscale : KappaWindowScale P g params α nr Λ qcan ρbar Ctime) :
+    SurgeryActionBarrier F δ α nr Λ := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf v hv
   have hr0 : 0 < r := hsmall.1
   have ht0 : 0 < (t : ℝ) := by nlinarith
   have hid : Nonempty (InitialIdentification P g R.toHistory) := ⟨F.tower.initial n⟩
-  obtain ⟨hv2, -, hsq, hvE, hslice⟩ := halfClock_slice_facts_C11Q2 R hr hb hv
-  refine ⟨?_, fun _ => cutoffValue_attained_C11Q2 R hid (records n) hBf hbt seedTrace x hr0
+  obtain ⟨hv2, -, hsq, hvE, hslice⟩ := halfClock_slice_facts R hr hb hv
+  refine ⟨?_, fun _ => cutoffValue_attained R hid (records n) hBf hbt seedTrace x hr0
     hv.1 hv2 hr hslice⟩
   intro q hq
   obtain ⟨haccuracy, hradius, horder, hα⟩ := hscale A hA t ht0
@@ -322,7 +323,7 @@ theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
   have hball' : H.isParabolicallyRmControlledBall t x (nr t / 100) :=
     ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hnr0 hϱ₀
   have hrt : r ≤ Real.sqrt ((t : ℝ) / 2) := Real.le_sqrt_of_sq_le (by nlinarith)
-  refine windowBarrier_slice_C11Q2 R hid params (records n) (hcanon n) (Real.sqrt_nonneg _) hnr0
+  refine windowBarrier_slice R hid params (records n) (hcanon n) (Real.sqrt_nonneg _) hnr0
     (hqcan t ht0) (hρbar t ht0) haccuracy hradius horder t ?_ ?_ ?_ x hball' hBf _ q ?_ ?_
   · intro j hj1 hj2
     rw [hE2] at hj1
@@ -340,16 +341,16 @@ theorem surgeryActionBarrier_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
     have hΛA := hΛ A hA
     nlinarith
 
-def kappaBarrierLevel_C11Q2 (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
+def kappaBarrierLevel (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2)
 
-theorem kappaBarrierLevel_pos_C11Q2 (C₂ : ℝ → ℝ) (A : ℝ) : 0 < kappaBarrierLevel_C11Q2 C₂ A := by
-  unfold kappaBarrierLevel_C11Q2
+theorem kappaBarrierLevel_pos (C₂ : ℝ → ℝ) (A : ℝ) : 0 < kappaBarrierLevel C₂ A := by
+  unfold kappaBarrierLevel
   positivity
 
-theorem boundedReducedLength_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem boundedReducedLength_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ : ℝ → ℝ}
-    (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A) (hK2 : LocalizedLCutoffInequality_C11Q F nr C₂)
+    (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A) (hK2 : LocalizedLCutoffInequality F nr C₂)
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
     (hcanon : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
@@ -367,12 +368,12 @@ theorem boundedReducedLength_of_window_C11Q2 {P : OrientedThreeStage.{u}} {g : P
           |derivWithin (fun z => metricScalarAt ((F.tower.history n).toHistory.stageMetric j z) y)
               (Iic s) s| ≤
             Ctime * metricScalarAt ((F.tower.history n).toHistory.stageMetric j s) y ^ 2)
-    (hscale : KappaWindowScale_C11Q2 P g params α nr (kappaBarrierLevel_C11Q2 C₂) qcan ρbar
+    (hscale : KappaWindowScale P g params α nr (kappaBarrierLevel C₂) qcan ρbar
       Ctime) :
-    BoundedReducedLengthNearSeed_C11Q F δ α nr (boundedLengthConst_C11Q C₂) :=
-  boundedReducedLength_of_maxPrinciple_C11Q hC₂ (fun _ _ => le_rfl) hK2
-    (surgeryActionBarrier_of_window_C11Q2 params records hcanon hδ
-      (fun A _ => kappaBarrierLevel_pos_C11Q2 C₂ A) hnr qcan ρbar hqcan hρbar hneck Ctime hderiv
+    BoundedReducedLengthNearSeed F δ α nr (boundedLengthConst C₂) :=
+  boundedReducedLength_of_maxPrinciple hC₂ (fun _ _ => le_rfl) hK2
+    (surgeryActionBarrier_of_window params records hcanon hδ
+      (fun A _ => kappaBarrierLevel_pos C₂ A) hnr qcan ρbar hqcan hρbar hneck Ctime hderiv
       hscale)
 
 end DifferentialGeometry.RicciFlow.LongTime

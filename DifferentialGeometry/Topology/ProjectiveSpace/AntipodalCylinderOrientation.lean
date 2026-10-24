@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.ThreeFrameOrientation
+import DifferentialGeometry.Geometry.Bundle.Orientation.ThreeFrameOrientation
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 

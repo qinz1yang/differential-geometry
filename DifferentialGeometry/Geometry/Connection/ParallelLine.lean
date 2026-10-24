@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Tensor.Exterior.Poincare
+import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 
 set_option autoImplicit false
 

@@ -95,7 +95,7 @@ private theorem iUnion_image_comp_eq_compl {X Y Z ι κ : Type*} {f : Y → Z}
 private theorem range_torusInPrime (D : TorusDecomposition M) (k : Fin D.boundary.count) :
     Set.range (D.reconstructionAtlas.torusInPrime D.reconstruction k) =
       D.reconstruction.val '' Set.range (D.boundary.torusMap k) := by
-  rw [SmoothAssembly.torusInPrime, ContinuousMap.coe_comp, Set.range_comp]
+  rw [Smooth.torusInPrime, ContinuousMap.coe_comp, Set.range_comp]
   rfl
 
 theorem disjoint_image_pieceInterior (D : TorusDecomposition M)

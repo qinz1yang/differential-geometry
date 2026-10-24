@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-theorem contMDiff_timeSection_CPD5 :
+theorem contMDiff_timeSection :
     ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent ∞
       (fun p : ℝ × N => (⟨p, ((1 : ℝ), (0 : E))⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × N))) := by
   have h0 : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -24,19 +24,19 @@ theorem contMDiff_timeSection_CPD5 :
   exact contMDiff_autonomizedFlowVF_section (fun (_ : ℝ) (_ : N) => (0 : E)) h0
 
 omit [I.Boundaryless] in
-theorem contMDiffOn_timeDerivative_CPD5 {F : ℝ × N → M} {s : Set (ℝ × N)} (hs : IsOpen s)
+theorem contMDiffOn_timeDerivative {F : ℝ × N → M} {s : Set (ℝ × N)} (hs : IsOpen s)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F s) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun p : ℝ × N => (⟨F p, mfderiv (𝓘(ℝ, ℝ).prod I) I F p ((1 : ℝ), (0 : E))⟩ :
         TangentBundle I M)) s := by
   have hT := hF.contMDiffOn_tangentMapWithin (m := ∞) (by simp) hs.uniqueMDiffOn
-  have hσ := (contMDiff_timeSection_CPD5 (I := I) (N := N)).contMDiffOn (s := s)
+  have hσ := (contMDiff_timeSection (I := I) (N := N)).contMDiffOn (s := s)
   have := hT.comp hσ (fun p hp => hp)
   refine this.congr fun p hp => ?_
   simp only [Function.comp, tangentMapWithin, mfderivWithin_of_isOpen hs hp]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-theorem smul_section_contMDiffWithinAt_CPD5
+theorem smul_section_contMDiffWithinAt
     (X : ℝ → ∀ x : M, TangentSpace I x) (ρ : ℝ × M → ℝ)
     {u : Set (ℝ × M)} {q₀ : ℝ × M}
     (hρ : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ ρ u q₀)
@@ -61,7 +61,7 @@ theorem smul_section_contMDiffWithinAt_CPD5
   · simpa using
       (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).2 (ρ q₀) (X q₀.1 q₀.2)
 
-theorem exists_localField_CPD5 [T2Space M]
+theorem exists_localField [T2Space M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {c d : ℝ}
     (hJcd : Icc c d ⊆ J)
@@ -69,7 +69,7 @@ theorem exists_localField_CPD5 [T2Space M]
     (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
     (hinj : ∀ t ∈ J, InjOn (fun y => F (t, y)) K) :
     ∃ (T : Set (ℝ × M)) (X : ℝ → ∀ y : M, TangentSpace I y), IsOpen T ∧
-      graphMap_CPD5 F '' (Icc c d ×ˢ K) ⊆ T ∧
+      graphMap F '' (Icc c d ×ˢ K) ⊆ T ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
         (fun q : ℝ × M => (⟨q.2, X q.1 q.2⟩ : TangentBundle I M)) T ∧
       ∀ s ∈ Icc c d, ∀ x ∈ K,
@@ -86,9 +86,9 @@ theorem exists_localField_CPD5 [T2Space M]
   have hSc : IsCompact S := isCompact_Icc.prod hK
   have hSJU : S ⊆ J ×ˢ U := prod_mono hJcd hKU
   have hloc : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (graphMap_CPD5 F) S := fun p =>
-    isLocalDiffeomorphAt_graphMap_CPD5 hJ hU hF himm (hSJU p.2)
-  have hinjG : InjOn (graphMap_CPD5 F) S := by
+      (graphMap F) S := fun p =>
+    isLocalDiffeomorphAt_graphMap hJ hU hF himm (hSJU p.2)
+  have hinjG : InjOn (graphMap F) S := by
     rintro ⟨t, x⟩ ⟨ht, hx⟩ ⟨t', x'⟩ ⟨ht', hx'⟩ h
     have h1 : t = t' := (Prod.ext_iff.mp h).1
     subst h1
@@ -97,11 +97,11 @@ theorem exists_localField_CPD5 [T2Space M]
   obtain ⟨Φ0, hSΦ0, hΦ0⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hloc hSc hSne hinjG
   let Φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ0 (J ×ˢ U) hopen
-  have hΦapp : ∀ p, Φ p = graphMap_CPD5 F p := fun p => congrFun hΦ0 p
+  have hΦapp : ∀ p, Φ p = graphMap F p := fun p => congrFun hΦ0 p
   have hΦsrc : Φ.source = Φ0.source ∩ (J ×ˢ U) := rfl
   have hSΦ : S ⊆ Φ.source := fun p hp => by rw [hΦsrc]; exact ⟨hSΦ0 hp, hSJU hp⟩
   have hsrcJU : Φ.source ⊆ J ×ˢ U := fun p hp => by rw [hΦsrc] at hp; exact hp.2
-  have hS'T : graphMap_CPD5 F '' S ⊆ Φ.target := by
+  have hS'T : graphMap F '' S ⊆ Φ.target := by
     rintro _ ⟨p, hp, rfl⟩
     rw [← hΦapp]
     exact Φ.toPartialEquiv.map_source (hSΦ hp)
@@ -113,7 +113,7 @@ theorem exists_localField_CPD5 [T2Space M]
     rw [Φ.toPartialEquiv.right_inv hq] at this
     exact (Prod.ext_iff.mp this).2.symm
   refine ⟨Φ.target, X, Φ.open_target, hS'T, ?_, ?_⟩
-  · have hT := contMDiffOn_timeDerivative_CPD5 hopen hF
+  · have hT := contMDiffOn_timeDerivative hopen hF
     have hΦinv : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ Φ.toPartialEquiv.symm Φ.target :=
       Φ.contMDiffOn_invFun
     have hc := hT.comp hΦinv (fun q hq => hsrcJU (Φ.toPartialEquiv.map_target hq))
@@ -133,7 +133,7 @@ theorem exists_localField_CPD5 [T2Space M]
       ((1 : ℝ), (0 : E)) : E) = _
     rw [h2]
 
-theorem exists_bumpSection_CPD5 [T2Space M] [SigmaCompactSpace M]
+theorem exists_bumpSection [T2Space M] [SigmaCompactSpace M]
     {T : Set (ℝ × M)} (hT : IsOpen T) {S' : Set (ℝ × M)} (hS'c : IsCompact S') (hS'T : S' ⊆ T)
     {X : ℝ → ∀ y : M, TangentSpace I y}
     (hX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -157,7 +157,7 @@ theorem exists_bumpSection_CPD5 [T2Space M] [SigmaCompactSpace M]
   · have h1 : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
         (fun q : ℝ × M => (TotalSpace.mk' E q.2 (ρ q • X q.1 q.2) : TangentBundle I M))
         T := fun q hq =>
-      smul_section_contMDiffWithinAt_CPD5 X (fun q => ρ q) ((hρsm q).contMDiffWithinAt) (hX q hq)
+      smul_section_contMDiffWithinAt X (fun q => ρ q) ((hρsm q).contMDiffWithinAt) (hX q hq)
     have h2 : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
         (fun q : ℝ × M => (TotalSpace.mk' E q.2 (ρ q • X q.1 q.2) : TangentBundle I M))
         (tsupport (fun q : ℝ × M => ρ q))ᶜ := by
@@ -188,7 +188,7 @@ theorem exists_bumpSection_CPD5 [T2Space M] [SigmaCompactSpace M]
     change ρ (s, y) • X s y = X s y
     rw [h1, one_smul]
 
-theorem exists_field_CPD5 [T2Space M] [SigmaCompactSpace M]
+theorem exists_field [T2Space M] [SigmaCompactSpace M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {c d : ℝ}
     (hJcd : Icc c d ⊆ J)
@@ -201,13 +201,13 @@ theorem exists_field_CPD5 [T2Space M] [SigmaCompactSpace M]
       (∀ s y, y ∉ C → W s y = 0) ∧
       ∀ s ∈ Icc c d, ∀ x ∈ K,
         W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E)) := by
-  obtain ⟨T, X, hT, hST, hXsm, hXval⟩ := exists_localField_CPD5 hJ hU hK hKU hJcd hF himm hinj
-  have hS'c : IsCompact (graphMap_CPD5 F '' (Icc c d ×ˢ K)) := by
-    have hGcont : ContinuousOn (graphMap_CPD5 F) (J ×ˢ U) :=
+  obtain ⟨T, X, hT, hST, hXsm, hXval⟩ := exists_localField hJ hU hK hKU hJcd hF himm hinj
+  have hS'c : IsCompact (graphMap F '' (Icc c d ×ˢ K)) := by
+    have hGcont : ContinuousOn (graphMap F) (J ×ˢ U) :=
       (contMDiffOn_fst.prodMk hF).continuousOn
     exact (isCompact_Icc.prod hK).image_of_continuousOn
       (hGcont.mono (prod_mono hJcd hKU))
-  obtain ⟨Z, L, hLc, hLT, hZsm, hZ0, hZX⟩ := exists_bumpSection_CPD5 hT hS'c hST hXsm
+  obtain ⟨Z, L, hLc, hLT, hZsm, hZ0, hZX⟩ := exists_bumpSection hT hS'c hST hXsm
   refine ⟨Z, Prod.snd '' L, hLc.image continuous_snd, hZsm, ?_, ?_⟩
   · intro s y hy
     exact hZ0 s y (fun h => hy ⟨(s, y), h, rfl⟩)

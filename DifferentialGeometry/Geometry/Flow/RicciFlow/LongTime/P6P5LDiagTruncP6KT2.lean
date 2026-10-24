@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformTruncP6KT2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataDiagonalP6KD2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,12 +15,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hnotK_of_P5L_diagonal_T_P6KT2 :
+theorem not_exists_capPoint_of_diagonal_supply :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
-      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q → Tendsto q.delta atTop (𝓝 0) →
+      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q →
       ∀ (ind : ℕ → ℕ) (Q tK : ℕ → ℝ),
       (∀ n (j' : Fin (F.tower.history (ind n)).eventCount),
         ((F.tower.history (ind n)).toHistory.event j').incoming.DerivativeBoundBefore C (Q n)
@@ -54,11 +55,11 @@ theorem hnotK_of_P5L_diagonal_T_P6KT2 :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_T_P6KT2.{u}
+  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_T.{u}
   refine ⟨c, hc, fun C {P g F q} hanti hP5L hδq records ind Q tK hslab => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  obtain ⟨Tmin, hT⟩ := diagonalPack_of_lateKdata_P6KD2 (H := F.tower.history) (q := q) Cb Rn ζ δ₀
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨Tmin, hT⟩ := diagonalPack_of_lateKdata (H := F.tower.history) (q := q) Cb Rn ζ δ₀
     m₀ hCb (fun n => (hζ n).1) (fun n => (hδ n).1) ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩
   obtain ⟨p, recordsK, hcan, hδF, hacc, hrad, hord, hbirth, hbirthA⟩ := hT T₀ hT₀ ind
@@ -67,19 +68,19 @@ theorem hnotK_of_P5L_diagonal_T_P6KT2 :
     (fun n i => records (ind n) i) (a₀ := a₀) (fun n x => hHI (ind n) x) hcan hδF hacc hrad hord
     htK hslab hbirth hbirthA hRn' hsep
 
-theorem hnotK_of_P5L_diagonal_nom_T_P6KT2 :
+theorem not_exists_capPoint_of_diagonal_supply_nominal :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       Tendsto q.delta atTop (𝓝 0) →
-      ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q),
+      ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
       (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
         p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
         m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
           T ≤ (F.tower.history k).time i.succ →
           GeometricCutoffRecord (F.tower.history k).toHistory i p,
-        (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+        (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
         ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
           (rs i hi).delta = (records k i).delta ∧
           (rs i hi).order = (records k i).order ∧
@@ -136,11 +137,11 @@ theorem hnotK_of_P5L_diagonal_nom_T_P6KT2 :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_T_P6KT2.{u}
+  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_T.{u}
   refine ⟨c, hc, fun C {P g F q} hanti hδq records hP5L ind Q tK hslab => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  obtain ⟨Tmin, hT⟩ := diagonalPack_nom_CXKN (H := F.tower.history) (q := q) records Cb Rn ζ δ₀
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨Tmin, hT⟩ := diagonalPack_nom (H := F.tower.history) (q := q) records Cb Rn ζ δ₀
     m₀ hCb (fun n => (hζ n).1) (fun n => (hδ n).1) ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩
   obtain ⟨p, recordsK, hcan, hδF, hacc, hrad, hord, hbirth, hbirthA, hpδ, hprc, hnom⟩ :=

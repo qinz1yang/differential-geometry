@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,12 +20,12 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -32,23 +33,23 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk))
     (htrans : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
-        ∀ D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+        ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
         (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁)
     (hseedFP : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -73,7 +74,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old)))
     (hcen : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -97,7 +98,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           Subtype.val '' riemannianClosedBallOf (I := ThreeModel) (H.event i).terminal.metric
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old)) →
-        ∀ (D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
+        ∀ (D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
         ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) H.horizon) (z : (H.stageAt t).Carrier),
           (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed ≤ t) (hvt : t ≤ Tn),
           riemannianEDistOf (H.stageMetric (H.activeStage t) t)
@@ -110,7 +111,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -144,7 +145,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) → (∀ k : ℕ, (k : ℝ) + 1 < R k) → False)
     (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -154,7 +155,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -170,7 +171,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -205,7 +206,7 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) < (Kh k).horizon) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -242,10 +243,10 @@ theorem hbd_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
     hsel hgood hwin hwin' hroom hradii hcls
   rcases hcls with hS | hH
-  · exact hbd_stage_late_P6HB hcapWL hfoot htrans hseedFP hcen hrerunE8 ind c hc Tn pT hTc aSeed
+  · exact hbd_stage_late hcapWL hfoot htrans hseedFP hcen hrerunE8 ind c hc Tn pT hTc aSeed
       haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroom
       hradii hS
-  · exact hbd_hor_late_P6HB hlocH hrerunF8 ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y
+  · exact hbd_hor_late hlocH hrerunF8 ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y
       R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii hH
 
 end ObservedHistory

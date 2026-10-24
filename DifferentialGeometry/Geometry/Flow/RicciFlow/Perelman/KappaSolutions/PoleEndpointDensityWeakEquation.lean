@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

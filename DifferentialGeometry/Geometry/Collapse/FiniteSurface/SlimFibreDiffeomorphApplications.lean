@@ -29,7 +29,7 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_fibreApp_LFR20CMP :
+local instance nezero_finrank_euclidean_three_fibreApp :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

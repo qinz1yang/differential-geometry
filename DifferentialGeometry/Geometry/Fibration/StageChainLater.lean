@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem contDiffAt_adjust_of_tube_BAS {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem contDiffAt_adjust_of_tube {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) {z : H} (hψ : ContDiffAt ℝ ∞ ψ z)
     (ha : z ∈ tsupport ψ → ContDiffAt ℝ ∞ a (Q.starProjection z)) :
@@ -32,7 +32,7 @@ theorem contDiffAt_adjust_of_tube_BAS {H : Type*} [NormedAddCommGroup H] [InnerP
     have hπa : ContDiffAt ℝ ∞ (fun y => Q.starProjection (a (Q.starProjection y))) z :=
       Q.starProjection.contDiff.contDiffAt.comp z ((ha hz).comp z hπ)
     exact contDiffAt_id.add (hψ.smul (hπa.sub hπ))
-  · exact contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id_GAF5 Q _ hz)
+  · exact contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q _ hz)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -45,7 +45,7 @@ section Tags
 variable (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
   T V)
 
-theorem starProjection_apply_of_mem_tags_BAS {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
+theorem starProjection_apply_of_mem_tags {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
     (ht : t ∈ gafStageTags P.toLocalChartFamily P.zero st)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection z t = z t := by
@@ -53,7 +53,7 @@ theorem starProjection_apply_of_mem_tags_BAS {st : Fin 3} {t : CGPTag P.toLocalC
   rw [gafStageQ_starProjection]
   simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-theorem apply_eq_zero_of_mem_stageQ_BAS {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
+theorem apply_eq_zero_of_mem_stageQ {st : Fin 3} {t : CGPTag P.toLocalChartFamily P.zero}
     (ht : t ∉ gafStageTags P.toLocalChartFamily P.zero st)
     {q : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hq : q ∈ gafStageQ P.toLocalChartFamily P.zero st) : q t = 0 := by
@@ -63,14 +63,14 @@ theorem apply_eq_zero_of_mem_stageQ_BAS {st : Fin 3} {t : CGPTag P.toLocalChartF
   rw [← h]
   simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-theorem gafStageQ_two_le_one_BAS :
+theorem gafStageQ_two_le_one :
     gafStageQ P.toLocalChartFamily P.zero 2 ≤ gafStageQ P.toLocalChartFamily P.zero 1 := by
   classical
   intro q hq
   rw [← Submodule.starProjection_eq_self_iff]
   refine PiLp.ext fun t => ?_
   by_cases ht : t ∈ gafStageTags P.toLocalChartFamily P.zero 1
-  · exact starProjection_apply_of_mem_tags_BAS P ht q
+  · exact starProjection_apply_of_mem_tags P ht q
   · have ht3 : t ∉ gafStageTags P.toLocalChartFamily P.zero 2 := by
       intro h3
       apply ht
@@ -80,11 +80,11 @@ theorem gafStageQ_two_le_one_BAS :
       rw [cgpQ2Tags, Finset.mem_filter]
       refine ⟨Finset.mem_univ _, ?_⟩
       rcases t with t | t | t | t | t <;> simp_all [cgpInQ2, cgpInQ3]
-    rw [apply_eq_zero_of_mem_stageQ_BAS P ht3 hq]
+    rw [apply_eq_zero_of_mem_stageQ P ht3 hq]
     rw [gafStageQ_starProjection]
     simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-theorem gafStageThreeCutoff_starProjection_BAS
+theorem gafStageThreeCutoff_starProjection
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
     gafStageThreeCutoff P.toLocalChartFamily P.zero
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
@@ -102,10 +102,10 @@ theorem gafStageThreeCutoff_starProjection_BAS
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
     (fun j z => by
       rw [gafSlimVector, blockVectorCLM_apply, blockVectorCLM_apply,
-        starProjection_apply_of_mem_tags_BAS P (hslim j)])
+        starProjection_apply_of_mem_tags P (hslim j)])
     (fun j z => by
       rw [gafSlimMarker, blockMarkerCLM_apply, blockMarkerCLM_apply,
-        starProjection_apply_of_mem_tags_BAS P (hslim j)])
+        starProjection_apply_of_mem_tags P (hslim j)])
   exact congrFun h z
 
 end Tags
@@ -116,7 +116,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def Ψ₃₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+def Ψ₃₂ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -124,48 +124,48 @@ def Ψ₃₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection)
 
-theorem Ψ₃₂_eq_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.Ψ₃₂_BAS = C.Ψ₃ := by
+theorem Ψ₃₂_eq_Ψ₃ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : C.Ψ₃₂ = C.Ψ₃ := by
   have h : gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection =
       gafStageThreeCutoff P.toLocalChartFamily P.zero :=
-    funext fun z => gafStageThreeCutoff_starProjection_BAS P z
-  rw [Ψ₃₂_BAS, h]
+    funext fun z => gafStageThreeCutoff_starProjection P z
+  rw [Ψ₃₂, h]
   rfl
 
-theorem third_stage_factors_through_Q2_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem third_stage_factors_through (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ z, gafStageThreeCutoff P.toLocalChartFamily P.zero
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
       gafStageThreeCutoff P.toLocalChartFamily P.zero z) ∧
     ∀ p, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E p) =
-      C.Ψ₃₂_BAS (C.stageMap_BAS 1 p) := by
-  refine ⟨gafStageThreeCutoff_starProjection_BAS P, fun p => ?_⟩
-  rw [C.Ψ₃₂_eq_Ψ₃_BAS]
-  exact stage_two_final_factor_BPRE (gafStageQ P.toLocalChartFamily P.zero 1)
-    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one_BAS P)
-    (fun z => Submodule.starProjection_apply_mem _ _) (gafStageThreeCutoff_starProjection_BAS P)
+      C.Ψ₃₂ (C.stageMap 1 p) := by
+  refine ⟨gafStageThreeCutoff_starProjection P, fun p => ?_⟩
+  rw [C.Ψ₃₂_eq_Ψ₃]
+  exact stage_two_factor (gafStageQ P.toLocalChartFamily P.zero 1)
+    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
+    (fun z => Submodule.starProjection_apply_mem _ _) (gafStageThreeCutoff_starProjection P)
     C.g₂ p
 
-def Θ_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+def laterTransport (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
-  ![C.Ψ₃ ∘ C.Ψ₂, C.Ψ₃₂_BAS, id] st
+  ![C.Ψ₃ ∘ C.Ψ₂, C.Ψ₃₂, id] st
 
-theorem final_factor_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
+theorem factor (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
-      C.Θ_BAS st (C.stageMap_BAS st p) := by
+      C.laterTransport st (C.stageMap st p) := by
   fin_cases st
   · change (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) =
       C.Ψ₃ (C.Ψ₂ ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.g₁ p)))
-    rw [gafStageQ_zero_starProjection_BAS, gafStageQ_zero_starProjection_BAS]
+    rw [gafStageQ_zero_starProjection, gafStageQ_zero_starProjection]
     rfl
-  · exact C.third_stage_factors_through_Q2_BAS.2 p
+  · exact C.third_stage_factors_through.2 p
   · rfl
 
-theorem theta_retains_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem theta_retains_circle (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
-    gafCircleVector P j (C.Θ_BAS 0 w) = gafCircleVector P j w ∧
-      gafCircleMarker P j (C.Θ_BAS 0 w) = gafCircleMarker P j w := by
+    gafCircleVector P j (C.laterTransport 0 w) = gafCircleVector P j w ∧
+      gafCircleMarker P j (C.laterTransport 0 w) = gafCircleMarker P j w := by
   have hnot : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∉
       gafStageTags P.toLocalChartFamily P.zero 1 := by
     intro h
@@ -176,25 +176,25 @@ theorem theta_retains_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       (bb : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] F),
       (∀ y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         y (.inl j) = 0 → bb y = 0) →
-      bb (C.Θ_BAS 0 w) = bb w := by
+      bb (C.laterTransport 0 w) = bb w := by
     intro F _ _ bb hbb
-    exact theta_one_retains_block_BPRE (gafStageQ P.toLocalChartFamily P.zero 1)
-      (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one_BAS P)
+    exact theta_one_retains_block (gafStageQ P.toLocalChartFamily P.zero 1)
+      (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
       (fun z => Submodule.starProjection_apply_mem _ _)
       (fun z => Submodule.starProjection_apply_mem _ _) _ _ bb
-      (fun q hq => hbb q (apply_eq_zero_of_mem_stageQ_BAS P hnot hq)) w
+      (fun q hq => hbb q (apply_eq_zero_of_mem_stageQ P hnot hq)) w
   refine ⟨hb (gafCircleVector P j) fun y hy => ?_, hb (gafCircleMarker P j) fun y hy => ?_⟩
   · rw [gafCircleVector, blockVectorCLM_apply, hy]
     rfl
   · rw [gafCircleMarker, blockMarkerCLM_apply, hy]
     rfl
 
-theorem theta_retains_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem theta_retains_edge (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
-    gafEdgeVector P.toLocalChartFamily P.zero j (C.Θ_BAS 1 w) =
+    gafEdgeVector P.toLocalChartFamily P.zero j (C.laterTransport 1 w) =
         gafEdgeVector P.toLocalChartFamily P.zero j w ∧
-      gafEdgeMarker P.toLocalChartFamily P.zero j (C.Θ_BAS 1 w) =
+      gafEdgeMarker P.toLocalChartFamily P.zero j (C.laterTransport 1 w) =
         gafEdgeMarker P.toLocalChartFamily P.zero j w := by
   have hnot : (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) ∉
       gafStageTags P.toLocalChartFamily P.zero 2 := by
@@ -207,12 +207,12 @@ theorem theta_retains_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       (bb : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] F),
       (∀ y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         y (.inr (.inr (.inl j))) = 0 → bb y = 0) →
-      bb (C.Θ_BAS 1 w) = bb w := by
+      bb (C.laterTransport 1 w) = bb w := by
     intro F _ _ bb hbb
-    change bb (C.Ψ₃₂_BAS w) = bb w
-    exact adjustmentMap_retains_block_BPRE (gafStageQ P.toLocalChartFamily P.zero 2)
+    change bb (C.Ψ₃₂ w) = bb w
+    exact adjustmentMap_retains_block (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun z => Submodule.starProjection_apply_mem _ _) _ bb
-      (fun q hq => hbb q (apply_eq_zero_of_mem_stageQ_BAS P hnot hq)) w
+      (fun q hq => hbb q (apply_eq_zero_of_mem_stageQ P hnot hq)) w
   refine ⟨hb (gafEdgeVector P.toLocalChartFamily P.zero j) fun y hy => ?_,
     hb (gafEdgeMarker P.toLocalChartFamily P.zero j) fun y hy => ?_⟩
   · rw [gafEdgeVector, blockVectorCLM_apply, hy]
@@ -220,7 +220,7 @@ theorem theta_retains_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   · rw [gafEdgeMarker, blockMarkerCLM_apply, hy]
     rfl
 
-theorem slot_contDiffAt_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem slot_contDiffAt (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     {x y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st) (hy : y ∈ ball x (S st * ρ (C.sel st x))) :
     ContDiffAt ℝ ∞ (C.slot st).map y := by
@@ -230,7 +230,7 @@ theorem slot_contDiffAt_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     mem_iUnion₂.mpr ⟨x, hx, hy⟩
   exact ((C.slot st).smooth y hmem).contDiffAt (hopen.mem_nhds hmem)
 
-theorem contDiffAt_Ψ₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
+theorem contDiffAt_Ψ₂ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₂ (C.g₁ p) := by
   have cb := C.cutoff_bindings
   have hscale : 0 < gafScaleMarker P.toLocalChartFamily P.zero (C.g₁ p) := by
@@ -241,71 +241,71 @@ theorem contDiffAt_Ψ₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous
   have hψ : ContDiffAt ℝ ∞ (gafStageTwoCutoff P.toLocalChartFamily P.zero) (C.g₁ p) :=
     (cb.2.1.1 _ hscale).contDiffAt (hopen.mem_nhds hscale)
-  refine contDiffAt_adjust_of_tube_BAS _ _ _ hψ fun hz => ?_
+  refine contDiffAt_adjust_of_tube _ _ _ hψ fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.1 hz
-  exact C.slot_contDiffAt_BAS 1 hx hy
+  exact C.slot_contDiffAt 1 hx hy
 
-theorem contDiffAt_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
+theorem contDiffAt_Ψ₃ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₃ (C.g₂ p) := by
   have cb := C.cutoff_bindings
-  refine contDiffAt_adjust_of_tube_BAS _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
+  refine contDiffAt_adjust_of_tube _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.2 hz
-  exact C.slot_contDiffAt_BAS 2 hx hy
+  exact C.slot_contDiffAt 2 hx hy
 
-theorem contDiffAt_theta_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
-    ContDiffAt ℝ ∞ (C.Θ_BAS st) (C.stageMap_BAS st p) := by
+theorem contDiffAt_theta (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
+    ContDiffAt ℝ ∞ (C.laterTransport st) (C.stageMap st p) := by
   fin_cases st
   · change ContDiffAt ℝ ∞ (C.Ψ₃ ∘ C.Ψ₂)
       ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.g₁ p))
-    rw [gafStageQ_zero_starProjection_BAS]
-    exact (C.contDiffAt_Ψ₃_BAS p).comp (C.g₁ p) (C.contDiffAt_Ψ₂_BAS p)
-  · change ContDiffAt ℝ ∞ C.Ψ₃₂_BAS
+    rw [gafStageQ_zero_starProjection]
+    exact (C.contDiffAt_Ψ₃ p).comp (C.g₁ p) (C.contDiffAt_Ψ₂ p)
+  · change ContDiffAt ℝ ∞ C.Ψ₃₂
       ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₂ p))
-    rw [C.Ψ₃₂_eq_Ψ₃_BAS]
-    exact contDiffAt_adjustmentMap_starProjection_BPRE (gafStageQ P.toLocalChartFamily P.zero 1)
-      (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one_BAS P) _
-      (gafStageThreeCutoff_starProjection_BAS P) (C.contDiffAt_Ψ₃_BAS p)
+    rw [C.Ψ₃₂_eq_Ψ₃]
+    exact contDiffAt_adjustmentMap_starProjection (gafStageQ P.toLocalChartFamily P.zero 1)
+      (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P) _
+      (gafStageThreeCutoff_starProjection P) (C.contDiffAt_Ψ₃ p)
   · exact contDiffAt_id
 
-def markedBase_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+def markedBase (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-  ![⋃ j, C.circlePatch_BAS j, ⋃ j, C.edgePatch_BAS j, ⋃ j, C.slimPatch_BAS j] st
+  ![⋃ j, C.circlePatch j, ⋃ j, C.edgePatch j, ⋃ j, C.slimPatch j] st
 
-def finalBase_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+def finalBase (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-  C.Θ_BAS st '' C.markedBase_BAS st
+  C.laterTransport st '' C.markedBase st
 
-theorem finalBase_inter_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem finalBase_inter_circle (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    C.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
-      C.Θ_BAS 0 '' C.circlePatch_BAS j := by
-  change C.Θ_BAS 0 '' (⋃ k, markedPatch_BPRE (C.slot 0).zeroSet
+    C.finalBase 0 ∩ markedCondition (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
+      C.laterTransport 0 '' C.circlePatch j := by
+  change C.laterTransport 0 '' (⋃ k, markedPatch (C.slot 0).zeroSet
       (gafCircleVector P k) (gafCircleMarker P k) (ρ k.1) 1) ∩
-      markedCondition_BPRE (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
-    C.Θ_BAS 0 '' markedPatch_BPRE (C.slot 0).zeroSet
+      markedCondition (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
+    C.laterTransport 0 '' markedPatch (C.slot 0).zeroSet
       (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1
-  exact theta_image_inter_marked_BPRE (C.slot 0).zeroSet (gafCircleVector P) (gafCircleMarker P)
-    (fun k => ρ k.1) (fun _ => 1) (C.Θ_BAS 0)
-    (fun k w _ => C.theta_retains_circle_BAS k w) j
+  exact theta_image_inter_marked (C.slot 0).zeroSet (gafCircleVector P) (gafCircleMarker P)
+    (fun k => ρ k.1) (fun _ => 1) (C.laterTransport 0)
+    (fun k w _ => C.theta_retains_circle k w) j
 
-theorem finalBase_inter_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem finalBase_inter_edge (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
-    C.finalBase_BAS 1 ∩ markedCondition_BPRE (axisCoordCLM_BAS.comp (gafEdgeVector
+    C.finalBase 1 ∩ markedCondition (axisCoordCLM.comp (gafEdgeVector
         P.toLocalChartFamily P.zero j)) (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ =
-      C.Θ_BAS 1 '' C.edgePatch_BAS j := by
-  change C.Θ_BAS 1 '' (⋃ k, markedPatch_BPRE (C.slot 1).zeroSet
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
+      C.laterTransport 1 '' C.edgePatch j := by
+  change C.laterTransport 1 '' (⋃ k, markedPatch (C.slot 1).zeroSet
+      (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
       (gafEdgeMarker P.toLocalChartFamily P.zero k) (ρ k.1) Δ) ∩
-      markedCondition_BPRE (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      markedCondition (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ =
-    C.Θ_BAS 1 '' markedPatch_BPRE (C.slot 1).zeroSet
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    C.laterTransport 1 '' markedPatch (C.slot 1).zeroSet
+      (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
-  exact theta_image_inter_marked_BPRE (C.slot 1).zeroSet
-    (fun k => axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
-    (gafEdgeMarker P.toLocalChartFamily P.zero) (fun k => ρ k.1) (fun _ => Δ) (C.Θ_BAS 1)
+  exact theta_image_inter_marked (C.slot 1).zeroSet
+    (fun k => axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
+    (gafEdgeMarker P.toLocalChartFamily P.zero) (fun k => ρ k.1) (fun _ => Δ) (C.laterTransport 1)
     (fun k w _ => ⟨by rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-        (C.theta_retains_edge_BAS k w).1], (C.theta_retains_edge_BAS k w).2⟩) j
+        (C.theta_retains_edge k w).1], (C.theta_retains_edge k w).2⟩) j
 
 end Gaf02Chain
 

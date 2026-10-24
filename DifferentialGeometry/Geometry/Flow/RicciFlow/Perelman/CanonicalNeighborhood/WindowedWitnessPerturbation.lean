@@ -2,6 +2,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOpennessPreparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 
 set_option autoImplicit false
 noncomputable section
@@ -25,15 +30,8 @@ private theorem mapCInf_add_on_open {V : Set E} (hV : IsOpen V)
     (hf : MapCInfConvergenceOnCompacts V f f₀) (hg : MapCInfConvergenceOnCompacts V g g₀)
     (hfc : ∀ n, ContDiffOn ℝ ∞ (f n) V) (hf₀c : ContDiffOn ℝ ∞ f₀ V)
     (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
-    MapCInfConvergenceOnCompacts V (fun n y => f n y + g n y) (fun y => f₀ y + g₀ y) := by
-  have hp := mapCInfConvergence_prodMk hV hf hg hfc hf₀c hgc hg₀c
-  have haddc : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => z.1 + z.2) Set.univ :=
-    contDiffOn_fst.add contDiffOn_snd
-  have hcomp := MapCInfConvergenceOnCompacts.comp hV isOpen_univ hp
-    (mapCInfConvergence_const (U := (Set.univ : Set (ℝ × ℝ))) (fun z : ℝ × ℝ => z.1 + z.2))
-    (fun n => (hfc n).prodMk (hgc n)) (hf₀c.prodMk hg₀c)
-    (fun _ => haddc) haddc (mapsTo_univ _ _) (fun _ => mapsTo_univ _ _)
-  exact hcomp
+    MapCInfConvergenceOnCompacts V (fun n y => f n y + g n y) (fun y => f₀ y + g₀ y) :=
+  DifferentialGeometry.Analysis.MapCInfConvergenceOnCompacts.add_on_open hV hf hg hfc hf₀c hgc hg₀c
 
 private theorem mapCInf_zero_of_uniform_sampled_jets
     {U : Set E} (hU : IsOpen U) {J : Set ℝ}
@@ -41,19 +39,9 @@ private theorem mapCInf_zero_of_uniform_sampled_jets
     (hunif : ∀ K : Set E, IsCompact K → K ⊆ U → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ r (f n t) y‖ ≤ ε)
     (θ : ℕ → ℕ) (hθ : Tendsto θ atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) :
-    MapCInfConvergenceOnCompacts U (fun n => f (θ n) (τ n)) (fun _ => 0) := by
-  intro K hK hKU m
-  apply mapCPConvergenceOn_of_tendstoUniformlyOn hU hKU
-    (fun n => (hf (θ n) (τ n) (hτ n)).of_le (by exact_mod_cast le_top)) contDiffOn_const
-  intro r _hr
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := hunif K hK hKU r (ε / 2) (by positivity)
-  filter_upwards [hθ.eventually_ge_atTop N] with n hn
-  intro y hy
-  have hh := hN (θ n) hn (τ n) (hτ n) y hy
-  simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, dist_eq_norm, zero_sub, norm_neg]
-    using hh.trans_lt (by linarith : ε / 2 < ε)
+    MapCInfConvergenceOnCompacts U (fun n => f (θ n) (τ n)) (fun _ => 0) :=
+  DifferentialGeometry.Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets
+    hU f hf hunif θ hθ τ hτ
 
 end Calculus
 
@@ -903,7 +891,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
       (𝓝 (t - (eps * S₀.scalar t x)⁻¹)) :=
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
-  have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hBuff := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -913,7 +901,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
-  have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hCmp := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z)
       hscalarModel hcone

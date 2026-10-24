@@ -9,7 +9,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
 
-theorem sqrt_sq_add_sq_le_FXC2 (A B A' B' : ℝ) :
+theorem sqrt_sq_add_sq_le (A B A' B' : ℝ) :
     √(A ^ 2 + B ^ 2) ≤ √(A' ^ 2 + B' ^ 2) + (|A - A'| + |B - B'|) := by
   have hQ0 : 0 ≤ √(A' ^ 2 + B' ^ 2) := Real.sqrt_nonneg _
   have hQ2 : √(A' ^ 2 + B' ^ 2) ^ 2 = A' ^ 2 + B' ^ 2 := Real.sq_sqrt (by positivity)
@@ -28,15 +28,15 @@ theorem sqrt_sq_add_sq_le_FXC2 (A B A' B' : ℝ) :
   refine ⟨by positivity, ?_⟩
   nlinarith [mul_nonneg (abs_nonneg (A - A')) (abs_nonneg (B - B'))]
 
-theorem abs_sqrt_sub_le_FXC2 (A B A' B' : ℝ) :
+theorem abs_sqrt_sub_le (A B A' B' : ℝ) :
     |√(A ^ 2 + B ^ 2) - √(A' ^ 2 + B' ^ 2)| ≤ |A - A'| + |B - B'| := by
   rw [abs_le]
-  have h1 := sqrt_sq_add_sq_le_FXC2 A B A' B'
-  have h2 := sqrt_sq_add_sq_le_FXC2 A' B' A B
+  have h1 := sqrt_sq_add_sq_le A B A' B'
+  have h2 := sqrt_sq_add_sq_le A' B' A B
   rw [abs_sub_comm A' A, abs_sub_comm B' B] at h2
   constructor <;> linarith
 
-theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p : X}
+theorem not_isEdgePoint_of_thin_line {X : Type u} [mX : MetricSpace X] {p : X}
     {Δ b s δ D : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (hδD : δ + D ≤ 1 / 100)
     (hthin : ∃ (Z : Type w) (mZ : MetricSpace Z) (z : Z), letI := mZ
       (∀ y y' : Z, dist y y' ≤ D) ∧
@@ -85,7 +85,7 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
         ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
       rw [Real.dist_eq, sq_abs]
     have hQ0 : 0 ≤ ((F.toFun x).fst - (F.toFun y).fst) ^ 2 + (g x - g y) ^ 2 := by positivity
-    have hP := abs_sub_le_of_sq_FXC1 (P := dist (F.toFun x) (F.toFun y))
+    have hP := abs_sub_le_of_sq (P := dist (F.toFun x) (F.toFun y))
       (Q := √(((F.toFun x).fst - (F.toFun y).fst) ^ 2 + (g x - g y) ^ 2))
       (A := (F.toFun x).fst - (F.toFun y).fst)
       (d := dist (F.toFun x).snd (F.toFun y).snd) (e := |g x - g y|)
@@ -178,7 +178,7 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
       L ^ 2 = (ua₁ - ub₁) ^ 2 + (ua₂ - ub₂) ^ 2 → 0 ≤ L → |dist xa xb - L| ≤ 9 / 100 := by
     intro xa xb ua₁ ua₂ ub₁ ub₂ L hxa hxb h1 h2 h3 h4 hL hL0
     have hQ := hπ xa xb hxa hxb
-    have hsq := abs_sqrt_sub_le_FXC2 ((F.toFun xa).fst - (F.toFun xb).fst) (g xa - g xb)
+    have hsq := abs_sqrt_sub_le ((F.toFun xa).fst - (F.toFun xb).fst) (g xa - g xb)
       (ua₁ - ub₁) (ua₂ - ub₂)
     have hLs : √((ua₁ - ub₁) ^ 2 + (ua₂ - ub₂) ^ 2) = L := by
       rw [← hL, Real.sqrt_sq hL0]
@@ -220,7 +220,7 @@ theorem not_isEdgePoint_of_thin_line_FXC2 {X : Type u} [mX : MetricSpace X] {p :
     · exact key _ _ h13
     · exact key _ _ h23
     · exact absurd rfl hij
-  refine not_small_factor_of_three_points_SMR.{w} (p := p) (β := δ) (D := D + 1 / 100)
+  refine not_small_factor_of_three_points.{w} (p := p) (β := δ) (D := D + 1 / 100)
     (κ := 59 / 100) (s := 11 / 2) ![x₁, x₂, x₃] (fun i => ?_) hd (by linarith) ?_
   · rw [mem_ball]
     fin_cases i

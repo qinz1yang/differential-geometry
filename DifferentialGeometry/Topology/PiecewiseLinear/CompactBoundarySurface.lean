@@ -14,10 +14,10 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.exists_boundary_surface
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.exists_boundary_surface
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src)) :
     ∃ L : Geometry.SimplicialComplex ℝ E3, L.faces.Finite ∧ IsCombinatorialManifold 2 L ∧
@@ -25,10 +25,10 @@ theorem Section34CompactCutFrame.exists_boundary_surface
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
   have hV : ∀ w, IsPLBall 3 (section34CompactVertexBallImage src f₁ w) :=
     fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_three
-  have hpair : ∀ a b : Section34CompactVertexIndex K K', a ≠ b →
+  have hpair : ∀ a b : CompactVertexIndex K K', a ≠ b →
       (section34CompactVertexBallImage src f₁ a ∩
         section34CompactVertexBallImage src f₁ b).Nonempty →
-      ∃ e : Section34CompactEdgeIndex K K',
+      ∃ e : CompactEdgeIndex K K',
         section34CompactSplitDiskImage src f₁ e =
           section34CompactVertexBallImage src f₁ a ∩ section34CompactVertexBallImage src f₁ b ∧
         (e.1 : Set E3) = (a.1 : Set E3) ∪ (b.1 : Set E3) := by
@@ -60,8 +60,8 @@ theorem Section34CompactCutFrame.exists_boundary_surface
     · exact hca hc
     · exact hcb hc
 
-theorem Section34CompactCutFrame.inter_closure_sdiff_disk_on_frontier
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.inter_closure_sdiff_disk_on_frontier
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
     {D : Set E3} {q : (Fin 3 → ℝ) → E3}

@@ -118,7 +118,7 @@ theorem exists_uniform_small_limsup_disk_energy_of_boundary_power
         ((hboundary c hc (3 * d₀) (by positivity) (by linarith [hd₀b])).trans hsmall.le)
   · have hxR : ‖x‖ + d₀ < 1 := by linarith
     have hset : ball (0 : ℂ) 1 ∩ closedBall x s ⊆ closedBall x δ :=
-      fun z hz => closedBall_subset_closedBall hsδ hz.2
+      fun z hz => _root_.Metric.closedBall_subset_closedBall hsδ hz.2
     have hT : closedBall x δ ⊆ closedBall (0 : ℂ) 1 := by
       intro z hz
       have hnorm : ‖z‖ ≤ dist z x + ‖x‖ := by

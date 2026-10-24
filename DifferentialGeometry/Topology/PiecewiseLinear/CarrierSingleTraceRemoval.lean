@@ -13,22 +13,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_second_motion_cross_carriers_of_mapsTo
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦') (ψ : M₂ ≃ₜ M₂)
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') (ψ : M₂ ≃ₜ M₂)
     (hfix : EqOn ψ id (interior (Sp e₀))ᶜ)
     (hforeign : ∀ e, e ≠ e₀ → (ends e).2 = (ends e₀).2 →
       MapsTo ψ (G (ends e₀).2 '' Sn e ∩ interior (Sp e₀)) (Q (ends e).1)) :
@@ -41,14 +41,14 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
   obtain ⟨-, -, -, -, -, -, -, -, hends, -, -, -, hSnCc, -⟩ := hprep
   obtain ⟨-, hQ, hSn, htube, -, hdis, -⟩ := hpack
   have hGb : G' b = ψ ∘ G b := section34VertexModification_self G b ψ
-  have hGother {w : Section34VertexIndex 𝒦 𝒦'} (hw : w ≠ b) : G' w = G w :=
+  have hGother {w : VertexIndex 𝒦 𝒦'} (hw : w ≠ b) : G' w = G w :=
     section34VertexModification_of_ne G b ψ hw
   have hSpQa : interior (Sp e₀) ⊆ Q a := by
     rw [(htube e₀).1]
     exact interior_subset.trans ((image_mono (hSnCc e₀ a (Or.inl rfl))).trans (hQ a))
   have hψQa : ψ '' Q a = Q a :=
     image_eq_of_homeomorph_eqOn_compl_of_subset ψ hfix hSpQa
-  have hfirst (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hfirst (e : EdgeIndex 𝒦 𝒦') :
       G' (ends e).1 '' Sn e = G (ends e).1 '' Sn e := by
     by_cases heb : (ends e).1 = b
     · have he : e ≠ e₀ := by
@@ -84,10 +84,10 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
       exact (hSn e).1
 
 theorem section34_single_trace_carrier_motion_conditions
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦') (k : Fin (cnt e₀))
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') (k : Fin (cnt e₀))
     (ψ : M₂ ≃ₜ M₂) {K : Set M₂} (hK : IsCompact K) (hKS : K ⊆ interior (Sp e₀))
     (hfix : EqOn ψ id Kᶜ) (hψ : IsPLOn 3 3 ψ (interior (G (ends e₀).1 '' Cc (ends e₀).1)))
     (hrimA : Disjoint K (G (ends e₀).1 '' (Ab₀ e₀ ∪ Ab₁ e₀)))
@@ -193,10 +193,10 @@ theorem section34_single_trace_carrier_motion_conditions
   exact ⟨hmeet, hside, hBb, hcompIn, hcompOut, htr, hsph ⟨k, by simp [I]⟩, hcross⟩
 
 theorem section34_removal_step_of_single_trace_carrier_motion
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦')
     (k : Fin (cnt e₀)) (hlt : 1 < cnt e₀)
     (ψ : M₂ ≃ₜ M₂) {K : Set M₂} (hK : IsCompact K) (hKS : K ⊆ interior (Sp e₀))
     (hfix : EqOn ψ id Kᶜ) (hψ : IsPLOn 3 3 ψ (interior (G (ends e₀).1 '' Cc (ends e₀).1)))
@@ -207,9 +207,9 @@ theorem section34_removal_step_of_single_trace_carrier_motion
       MapsTo ψ (G (ends e₀).2 '' Sn e ∩ interior (Sp e₀)) (Q (ends e).1))
     (hcancel : G (ends e₀).1 '' CpBd (ends e₀).1 ∩ ψ '' (G (ends e₀).2 '' CpBd (ends e₀).2) =
       Pg e₀ k.val) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt' Pg' G' ∧ cnt' e₀ < cnt e₀ ∧
         (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧

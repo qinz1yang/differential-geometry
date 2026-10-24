@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
-import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapFilling
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 open Set Metric Manifold

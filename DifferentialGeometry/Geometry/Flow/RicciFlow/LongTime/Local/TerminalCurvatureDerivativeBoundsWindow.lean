@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivativesWindow
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA
+theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
     (ha : 0 ≤ a) (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
@@ -58,7 +59,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     riemannianClosedBallOf_subset_of_add_radius_le L.metric
       (div_nonneg ha (Real.sqrt_nonneg _)) (div_nonneg hr.le (Real.sqrt_nonneg _))
       (by rw [add_div]) hy
-  exact H.curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_P6WA first last hle G L
+  exact H.curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window first last hle G L
     hinit y hr hq hqQ hQ hθ
     (hcompact.of_isClosed_subset
       (Geometry.Metric.isClosed_riemannianClosedBallOf L.metric y _) hsub)

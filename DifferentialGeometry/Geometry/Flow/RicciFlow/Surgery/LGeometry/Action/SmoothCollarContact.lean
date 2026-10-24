@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarCompetitors
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

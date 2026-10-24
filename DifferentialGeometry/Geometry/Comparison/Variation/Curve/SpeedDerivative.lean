@@ -18,6 +18,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricc
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+import DifferentialGeometry.Analysis.Calculus.ParametricIntegralSqrt
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -339,143 +340,37 @@ theorem speedIntegral_hasDerivAt
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
           / (2 * Real.sqrt (speedSq (I := I) g f 0 t)))
       0 := by
-  classical
-  set Φ : ℝ → ℝ → ℝ := fun s t => speedSq (I := I) g f s t with hΦdef
-  set G : ℝ × ℝ → ℝ := fun p : ℝ × ℝ => Φ p.1 p.2 with hG
-  set D : ℝ → ℝ := fun t : ℝ =>
-    2 * g.inner (f 0 t)
-      (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-        (I := I) g (fun s : ℝ => f s t)
-        (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
-      (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)) with hDdef
-  have hΦ : ContDiff ℝ (7 : ℕ) G := by
-    rw [hG, hΦdef]; exact speedSq_contDiff (I := I) (M := M) g f _hf
-  have hΦcont : Continuous G := hΦ.continuous
-  have hD : ∀ t : ℝ, HasDerivAt (fun s : ℝ => Φ s t) (D t) 0 := by
-    intro t
-    have := speedSq_hasDerivAt (I := I) g f t _hf
-    simpa only [hΦdef, hDdef] using this
-  have hΦdiff : ∀ p : ℝ × ℝ, DifferentiableAt ℝ G p :=
-    fun p => (hΦ.differentiable (by simp)).differentiableAt
-  have hslice_deriv : ∀ s t : ℝ,
-      HasDerivAt (fun u : ℝ => Φ u t) (fderiv ℝ G (s, t) (1, 0)) s := by
-    intro s t
-    have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v => Φ u v) s t (hΦdiff (s, t))
-    simpa only [hG] using this
-  have hD_eq : ∀ t : ℝ, D t = fderiv ℝ G (0, t) (1, 0) := by
-    intro t
-    exact (hD t).unique (hslice_deriv 0 t)
-  have hpartial_cont : Continuous (fun p : ℝ × ℝ => fderiv ℝ G p (1, 0)) := by
-    have hc : Continuous (fun p : ℝ × ℝ => fderiv ℝ G p) :=
-      hΦ.continuous_fderiv (by simp)
-    exact hc.clm_apply continuous_const
-  have hDcont : Continuous D := by
-    have : Continuous (fun t : ℝ => fderiv ℝ G (0, t) (1, 0)) :=
-      hpartial_cont.comp (continuous_const.prodMk continuous_id)
-    exact this.congr (fun t => (hD_eq t).symm)
-  have hpos : ∃ δ > (0 : ℝ), ∃ c0 > (0 : ℝ), ∀ s ∈ Set.Ioo (-δ) δ,
-      ∀ t ∈ Set.Icc (0 : ℝ) L, c0 ≤ Real.sqrt (Φ s t) := by
-    obtain ⟨δ, hδ, c, hc, hbnd⟩ :=
-      speed_positivity_on_regular_variation (I := I) (M := M) g f L _hf _hUnit
-    exact ⟨δ, hδ, c, hc, fun s hs t ht => hbnd s hs t ht⟩
-  obtain ⟨δ, hδ, c0, hc0, hposΦ⟩ := hpos
-  set δ' : ℝ := δ / 2 with hδ'
-  have hδ'pos : 0 < δ' := by positivity
-  have hδ'lt : δ' < δ := by simp only [hδ']; linarith
-  set Kset : Set (ℝ × ℝ) := Set.Icc (-δ') δ' ×ˢ Set.Icc 0 L with hKset
-  have hKcompact : IsCompact Kset := (isCompact_Icc).prod isCompact_Icc
-  have hKne : Kset.Nonempty :=
-    ⟨(0, 0), ⟨⟨by linarith, le_of_lt hδ'pos⟩, ⟨le_refl 0, le_of_lt _hL⟩⟩⟩
-  obtain ⟨pm, hpmKset, hpmMax⟩ := hKcompact.exists_isMaxOn hKne
-    ((continuous_norm.comp hpartial_cont).continuousOn)
-  set K1 : ℝ := ‖fderiv ℝ G pm (1, 0)‖ with hK1
-  have hK1nonneg : 0 ≤ K1 := norm_nonneg _
-  have hsqrtlb : ∀ s ∈ Set.Icc (-δ') δ', ∀ t ∈ Set.Icc (0 : ℝ) L,
-      c0 ≤ Real.sqrt (Φ s t) := by
-    intro s hs t ht
-    refine hposΦ s ?_ t ht
-    rcases hs with ⟨h1, h2⟩
-    exact ⟨by linarith, by linarith⟩
-  have hΦne : ∀ s ∈ Set.Icc (-δ') δ', ∀ t ∈ Set.Icc (0 : ℝ) L, Φ s t ≠ 0 := by
-    intro s hs t ht hcontra
-    have hsqrt0 : Real.sqrt (Φ s t) = 0 := by rw [hcontra, Real.sqrt_zero]
-    have := hsqrtlb s hs t ht
-    rw [hsqrt0] at this; linarith
-  set C0 : ℝ := K1 / (2 * c0) with hC0
-  have hC0nonneg : 0 ≤ C0 := by positivity
-  have hlip : ∀ t ∈ Set.Icc (0 : ℝ) L,
-      LipschitzOnWith C0.toNNReal (fun s => Real.sqrt (Φ s t))
-        (Set.Icc (-δ') δ') := by
+  let Φ : ℝ × ℝ → ℝ := fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2
+  have hΦglobal : ContDiff ℝ (7 : ℕ) Φ := by
+    dsimp [Φ]
+    exact speedSq_contDiff (I := I) (M := M) g f _hf
+  have hΦ : ContDiffOn ℝ 1 Φ
+      (Set.Ioo (0 - (1 : ℝ)) (0 + 1) ×ˢ Set.Ioo (0 - 1) (L + 1)) :=
+    hΦglobal.contDiffOn.of_le (by norm_num)
+  have hpos : ∀ t ∈ Set.Icc (0 : ℝ) L, 0 < Φ (0, t) := by
     intro t ht
-    apply Convex.lipschitzOnWith_of_nnnorm_deriv_le (𝕜 := ℝ) _ _ (convex_Icc _ _)
-    · intro s hs
-      exact ((hslice_deriv s t).sqrt (hΦne s hs t ht)).differentiableAt
-    · intro s hs
-      have hderiv_eq : deriv (fun u : ℝ => Real.sqrt (Φ u t)) s
-          = fderiv ℝ G (s, t) (1, 0) / (2 * Real.sqrt (Φ s t)) :=
-        ((hslice_deriv s t).sqrt (hΦne s hs t ht)).deriv
-      have hnum_le : ‖fderiv ℝ G (s, t) (1, 0)‖ ≤ K1 :=
-        hpmMax (⟨hs, ht⟩ : (s, t) ∈ Kset)
-      have hden_ge : 2 * c0 ≤ 2 * Real.sqrt (Φ s t) := by
-        have := hsqrtlb s hs t ht; linarith
-      have hden_pos : (0 : ℝ) < 2 * Real.sqrt (Φ s t) := by
-        have := hsqrtlb s hs t ht; linarith
-      have hnorm_le : ‖deriv (fun u : ℝ => Real.sqrt (Φ u t)) s‖ ≤ C0 := by
-        rw [hderiv_eq, norm_div, Real.norm_eq_abs (2 * Real.sqrt (Φ s t)),
-          abs_of_nonneg (le_of_lt hden_pos), hC0,
-          div_le_div_iff₀ hden_pos (by linarith : (0 : ℝ) < 2 * c0)]
-        calc ‖fderiv ℝ G (s, t) (1, 0)‖ * (2 * c0)
-              ≤ K1 * (2 * c0) :=
-                mul_le_mul_of_nonneg_right hnum_le (by positivity)
-          _ ≤ K1 * (2 * Real.sqrt (Φ s t)) :=
-                mul_le_mul_of_nonneg_left hden_ge hK1nonneg
-      have h1 : ‖deriv (fun u : ℝ => Real.sqrt (Φ u t)) s‖₊
-          = Real.toNNReal ‖deriv (fun u : ℝ => Real.sqrt (Φ u t)) s‖ := by
-        rw [Real.toNNReal_of_nonneg (norm_nonneg _)]; rfl
-      rw [h1]; exact Real.toNNReal_le_toNNReal hnorm_le
-  set Ffun : ℝ → ℝ → ℝ := fun s t => Real.sqrt (Φ s t) with hFfun
-  set Ffun' : ℝ → ℝ := fun t => D t / (2 * Real.sqrt (Φ 0 t)) with hFfun'
-  have hFcont : ∀ s : ℝ, Continuous (Ffun s) := fun s =>
-    Real.continuous_sqrt.comp (hΦcont.comp (continuous_const.prodMk continuous_id))
-  have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_lip
-    (μ := volume) (a := (0 : ℝ)) (b := L) (F := Ffun) (F' := Ffun') (x₀ := (0 : ℝ))
-    (bound := fun _ => C0) (s := Set.Ioo (-δ') δ')
-    (Ioo_mem_nhds (by linarith) hδ'pos)
-    (Filter.Eventually.of_forall (fun x => (hFcont x).aestronglyMeasurable))
-    ((hFcont 0).intervalIntegrable 0 L)
-    (by
-      have hden_cont : Continuous (fun t : ℝ => 2 * Real.sqrt (Φ 0 t)) :=
-        continuous_const.mul (Real.continuous_sqrt.comp
-          (hΦcont.comp (continuous_const.prodMk continuous_id)))
-      have hcoon : ContinuousOn Ffun' (Set.Ioc (0 : ℝ) L) := by
-        apply ContinuousOn.div hDcont.continuousOn hden_cont.continuousOn
-        intro t ht
-        have htIcc : t ∈ Set.Icc (0 : ℝ) L := ⟨le_of_lt ht.1, ht.2⟩
-        have h0 : (0 : ℝ) ∈ Set.Icc (-δ') δ' := ⟨by linarith, le_of_lt hδ'pos⟩
-        have hsqrt_pos : (0 : ℝ) < Real.sqrt (Φ 0 t) := by
-          have := hsqrtlb 0 h0 t htIcc; linarith
-        exact ne_of_gt (by linarith)
-      rw [Set.uIoc_of_le (le_of_lt _hL)]
-      exact hcoon.aestronglyMeasurable measurableSet_Ioc)
-    (by
-      apply Filter.Eventually.of_forall
-      intro t ht
-      rw [Set.uIoc_of_le (le_of_lt _hL)] at ht
-      have htIcc : t ∈ Set.Icc (0 : ℝ) L := ⟨le_of_lt ht.1, ht.2⟩
-      have hnn : Real.nnabs C0 = C0.toNNReal := by
-        ext; simp [Real.coe_nnabs, Real.coe_toNNReal _ hC0nonneg,
-          abs_of_nonneg hC0nonneg]
-      rw [hnn]
-      exact (hlip t htIcc).mono Set.Ioo_subset_Icc_self)
-    (_root_.intervalIntegrable_const)
-    (by
-      apply Filter.Eventually.of_forall
-      intro t ht
-      rw [Set.uIoc_of_le (le_of_lt _hL)] at ht
-      have htIcc : t ∈ Set.Icc (0 : ℝ) L := ⟨le_of_lt ht.1, ht.2⟩
-      have h0 : (0 : ℝ) ∈ Set.Icc (-δ') δ' := ⟨by linarith, le_of_lt hδ'pos⟩
-      exact (hD t).sqrt (hΦne 0 h0 t htIcc))
-  exact key.2
+    dsimp [Φ]
+    rw [_hUnit t ht]
+    norm_num
+  have hmain := hasDerivAt_integral_sqrt
+    (Φ := Φ) (a := (0 : ℝ)) (b := L) (s₀ := 0) (ε := 1) _hL.le zero_lt_one hΦ hpos
+  have hslice : ∀ t : ℝ,
+      HasDerivAt (fun s : ℝ => Φ (s, t)) (fderiv ℝ Φ (0, t) (1, 0)) 0 := by
+    intro t
+    have hdiff : DifferentiableAt ℝ Φ (0, t) :=
+      (hΦglobal.differentiable (by norm_num)).differentiableAt
+    exact TwoParameterDerivative.hasDerivAt_slice_fst (fun u v => Φ (u, v)) 0 t hdiff
+  have hderiv_eq : ∀ t : ℝ,
+      fderiv ℝ Φ (0, t) (1, 0) =
+        2 * g.inner (f 0 t)
+          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+            (I := I) g (fun s : ℝ => f s t)
+            (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
+          (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)) := by
+    intro t
+    have hD := speedSq_hasDerivAt (I := I) g f t _hf
+    exact (hslice t).unique (by simpa [Φ] using hD)
+  simpa [Φ, hderiv_eq] using hmain
 
 end Variation
 end Riemannian

@@ -43,11 +43,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
 theorem exists_section34_local_margins
     (hh : Topology.IsEmbedding (U.domRestrict h))
@@ -68,8 +68,8 @@ theorem exists_section34_local_margins
       Bc e ⊆ Bb e ∩ interior (Tn e))
     (hcircle : ∀ e, CpBd (ends e).1 ∩ CpBd (ends e).2 ⊆ Bc e \ (Bc₀ e ∪ Bc₁ e))
     (hab : ∀ e, Ab₀ e ⊆ interior (Cp (ends e).2) ∧ Ab₁ e ∩ Cp (ends e).2 = ∅) :
-    ∃ (cap : Section34VertexIndex 𝒦 𝒦' → ℝ)
-      (margin : Section34EdgeIndex 𝒦 𝒦' → ℝ),
+    ∃ (cap : VertexIndex 𝒦 𝒦' → ℝ)
+      (margin : EdgeIndex 𝒦 𝒦' → ℝ),
       (∀ w, 0 < cap w) ∧ (∀ e, 0 < margin e) ∧
       (∀ w, ∀ x ∈ Cc w, Metric.ball (h x) (cap w) ⊆ interior (Q w)) ∧
       (∀ e, ∀ x ∈ Sn e, Metric.ball (h x) (margin e) ⊆
@@ -105,10 +105,10 @@ theorem exists_section34_local_margins
     rw [(hcc w).boundary_eq_frontier]
     exact (hcc w).isCompact.of_isClosed_subset isClosed_frontier
       (frontier_subset_closure.trans (hcc w).isCompact.isClosed.closure_subset)
-  have hPc (w : Section34VertexIndex 𝒦 𝒦') : IsCompact (simplexBody 𝒦' w.1) :=
+  have hPc (w : VertexIndex 𝒦 𝒦') : IsCompact (simplexBody 𝒦' w.1) :=
     (w.1.finite_toSet.isCompact_convexHull ℝ).image_of_continuousOn
       (𝒦'.continuousOn.mono (𝒦'.complex.convexHull_subset_space w.2.1))
-  have hPU (w : Section34VertexIndex 𝒦 𝒦') : simplexBody 𝒦' w.1 ⊆ U :=
+  have hPU (w : VertexIndex 𝒦 𝒦') : simplexBody 𝒦' w.1 ⊆ U :=
     (hvertex w).trans (interior_subset.trans (hCpU w))
   have hboundary (w) : Disjoint (CcBd w ∪ CpBd w) (simplexBody 𝒦' w.1) := by
     refine Set.disjoint_left.mpr ?_
@@ -123,17 +123,17 @@ theorem exists_section34_local_margins
     (hPc w) (union_subset (hCBdU w) (hBdU w)) (hPU w) (hboundary w)
   choose v hv hvdist using hv
   have hc : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
-  have hq (w : Section34VertexIndex 𝒦 𝒦') :
+  have hq (w : VertexIndex 𝒦 𝒦') :
       ∃ q : ℝ, 0 < q ∧ ∀ x ∈ Cc w, Metric.ball (h x) q ⊆ interior (Q w) := by
     obtain ⟨q, hq, hqQ⟩ := ((hcc w).isCompact.image_of_continuousOn
       (hc.mono (hCcU w))).exists_thickening_subset_open isOpen_interior (hQ w)
     exact ⟨q, hq, fun x hx =>
       (Metric.ball_subset_thickening (mem_image_of_mem h hx) q).trans hqQ⟩
   choose q hq hqQ using hq
-  let A (e : Section34EdgeIndex 𝒦 𝒦') : Fin 6 → Set M₁ :=
+  let A (e : EdgeIndex 𝒦 𝒦') : Fin 6 → Set M₁ :=
     ![Bb₀ e ∪ Bb₁ e, (CpBd (ends e).1 \ interior (Tn e)) ∪ (Ab₀ e ∪ Ab₁ e),
       CpBd (ends e).1, Ab₁ e, Bb e, Bc₀ e ∪ Bc₁ e]
-  let B (e : Section34EdgeIndex 𝒦 𝒦') : Fin 6 → Set M₁ :=
+  let B (e : EdgeIndex 𝒦 𝒦') : Fin 6 → Set M₁ :=
     ![Tn e, CpBd (ends e).2, CpBd (ends e).2 \ interior (Tn e), Cp (ends e).2,
       Cc (ends e).1 \ interior (Sn e), Sn e \ interior (Tn e)]
   have hAc (e) (i : Fin 6) : IsCompact (A e i) := by
@@ -203,8 +203,8 @@ theorem exists_section34_local_margins
     obtain ⟨i, hi⟩ := Finite.exists_min (d e)
     exact ⟨d e i, hd e i, hi⟩
   choose m hm hmd using hm
-  let cap (w : Section34VertexIndex 𝒦 𝒦') := min (q w) (v w)
-  let margin (e : Section34EdgeIndex 𝒦 𝒦') := min (q (ends e).1) (min (q (ends e).2) (m e))
+  let cap (w : VertexIndex 𝒦 𝒦') := min (q w) (v w)
+  let margin (e : EdgeIndex 𝒦 𝒦') := min (q (ends e).1) (min (q (ends e).2) (m e))
   have hmargin (e) : margin e ≤ m e :=
     (min_le_right _ _).trans (min_le_right _ _)
   have hbound (e) (i : Fin 6) {x y : M₁} (hx : x ∈ A e i) (hy : y ∈ B e i) :

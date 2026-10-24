@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82HistoryDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82Part1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82VolumeTransfer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ricci_le_inv_time_of_claim_O25 {M : Type*} [TopologicalSpace M]
+theorem ricci_le_inv_time_of_claim {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (z : M)
     {r s C₀ B₀ : ℝ} (hs : 0 < s) (hsr : s ≤ r ^ 2) (hC₀ : 0 ≤ C₀)
@@ -37,7 +38,7 @@ theorem ricci_le_inv_time_of_claim_O25 {M : Type*} [TopologicalSpace M]
     linarith
   exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
 
-theorem kl82_1_of_claim_O25
+theorem quarter_ball_scalar_and_volume_of_claim
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -63,7 +64,7 @@ theorem kl82_1_of_claim_O25
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-        traceEDist_CX11 H (hat := hat) X A v hav hvt ≤
+        traceEDist H (hat := hat) X A v hav hvt ≤
           ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
     (hclaim : ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
@@ -127,7 +128,7 @@ theorem kl82_1_of_claim_O25
   obtain ⟨τc, C₀, B₀, hτc, hC₀, hB₀, hcl⟩ := hclaim w hw
   set C' : ℝ := C₀ / 2 + B₀ / 2 + 1 with hC'
   have hC'pos : 0 < C' := by positivity
-  obtain ⟨τ₁, hτ₁, -, hVT⟩ := volume_transfer_of_distance_CX11.{u} C'
+  obtain ⟨τ₁, hτ₁, -, hVT⟩ := volume_transfer_of_distance.{u} C'
   set τ₂ : ℝ := min (C' / 768) (3 / (65536 * C')) with hτ₂
   have hτ₂pos : 0 < τ₂ := lt_min (by positivity) (by positivity)
   refine ⟨min (min τc τ₁) (min 1 τ₂), C₀ + 4 * B₀ + 1,
@@ -141,7 +142,7 @@ theorem kl82_1_of_claim_O25
   have hclv := hcl H top x0 r0 τ K a hat X hPhi hpinch hr0 hτ hτc' ha hSF hsec hvol
   refine ⟨?_, ?_⟩
   · intro v hav hvt hv q hq
-    have h1 := kl82_1_part1_of_claim_O11 H hat X hr0 hτ hτ1 hC₀ hB₀ ha hclv v hav hvt hv q hq
+    have h1 := quarter_ball_scalar_le_of_scalar_claim H hat X hr0 hτ hτ1 hC₀ hB₀ ha hclv v hav hvt hv q hq
     have h2 : 0 ≤ τ⁻¹ * (r0 ^ 2)⁻¹ := by positivity
     calc metricScalarAt (H.stageMetric (H.activeStage v) v) q
         ≤ (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := h1
@@ -211,7 +212,7 @@ theorem kl82_1_of_claim_O25
       have hzr0 : z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
         lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith only [hr0]))
-      exact ricci_le_inv_time_of_claim_O25 _ z hs hsr hC₀ (hsec v hav hvt z hzr0)
+      exact ricci_le_inv_time_of_claim _ z hs hsr hC₀ (hsec v hav hvt z hzr0)
         (hclv v hav hvt hav' z hz) w'
     refine hVT H a top hat x0 X w r0 τ K hw hr0 hτ hτ₁' ha ?_ hsec ?_ hvol
     · intro q hq
@@ -232,7 +233,7 @@ theorem kl82_1_of_claim_O25
       have hb := hboot H hat X A (C := C') (ρ := r0) (R0 := 3 * r0 / 8) hC'pos hr0 hdr0
         (by linarith only [hdlt, hδr, hr0]) (by linarith only [hdlt, hδr, hεr, hr0])
         hSF' hRic v hav hvt
-      rw [traceEDist_at_stage_CX11 H X A v hav hvt (H.activeStage v) rfl
+      rw [traceEDist_at_stage H X A v hav hvt (H.activeStage v) rfl
         (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
       have hδv : 16 * Real.sqrt (C' / 3) * (Real.sqrt ((top : ℝ) - a) -
           Real.sqrt ((v : ℝ) - a)) ≤ 16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0 := by

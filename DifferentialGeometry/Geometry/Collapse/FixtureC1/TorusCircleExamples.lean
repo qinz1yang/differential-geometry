@@ -1,5 +1,26 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -15,44 +36,44 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
-def torPeriodsC1_FXC1 : TorusPeriods_FXC1 where
+def torPeriodsC1 : TorusPeriods where
   L := fun i => if i = 2 then 1 / 10 ^ 7 else 80000000
   pos := fun i => by
     by_cases h : i = 2 <;> simp [h]
 
-def torBetaC1_FXC1 : ℕ → ℝ := fun k => if k = 3 then 3 / 20 else 1 / 10 ^ 7
+def torBetaC1 : ℕ → ℝ := fun k => if k = 3 then 3 / 20 else 1 / 10 ^ 7
 
-theorem torC1_L0_FXC1 : torPeriodsC1_FXC1.L 0 = ((80000000 : ℕ) : ℝ) * 1 := by
-  simp [torPeriodsC1_FXC1]
+theorem torC1 : torPeriodsC1.L 0 = ((80000000 : ℕ) : ℝ) * 1 := by
+  simp [torPeriodsC1]
 
-theorem torC1_L1_FXC1 : torPeriodsC1_FXC1.L 1 = ((80000000 : ℕ) : ℝ) * 1 := by
-  simp [torPeriodsC1_FXC1]
+theorem torC1_L1_FXC1 : torPeriodsC1.L 1 = ((80000000 : ℕ) : ℝ) * 1 := by
+  simp [torPeriodsC1]
 
-theorem torC1_L2_FXC1 : torPeriodsC1_FXC1.L 2 = 1 / 10 ^ 7 := by simp [torPeriodsC1_FXC1]
+theorem torC1_L2_FXC1 : torPeriodsC1.L 2 = 1 / 10 ^ 7 := by simp [torPeriodsC1]
 
-theorem torC1_planePeriod_FXC1 : planePeriod_FXC1 torPeriodsC1_FXC1 = 80000000 := by
-  simp [planePeriod_FXC1, torPeriodsC1_FXC1]
+theorem torC1_planePeriod : planePeriod torPeriodsC1 = 80000000 := by
+  simp [planePeriod, torPeriodsC1]
 
-theorem torC1_chart_FXC1 :
-    letI := (torMS_FXC1 torPeriodsC1_FXC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)
-    (torChart_FXC1 torPeriodsC1_FXC1 (R := 1) (β := torBetaC1_FXC1) one_pos
-      (by simp [torBetaC1_FXC1]) (by simp [torBetaC1_FXC1])
-      (by rw [torC1_L2_FXC1]; simp [torBetaC1_FXC1])
-      (by rw [torC1_planePeriod_FXC1]; simp [torBetaC1_FXC1]; norm_num)
-      (torPi_FXC1 torPeriodsC1_FXC1 0)).center = torPi_FXC1 torPeriodsC1_FXC1 0 :=
+theorem torC1_chart :
+    letI := (torMS torPeriodsC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)
+    (torChart torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
+      (by simp [torBetaC1]) (by simp [torBetaC1])
+      (by rw [torC1_L2_FXC1]; simp [torBetaC1])
+      (by rw [torC1_planePeriod]; simp [torBetaC1]; norm_num)
+      (torPi torPeriodsC1 0)).center = torPi torPeriodsC1 0 :=
   rfl
 
-theorem torC1_cover_FXC1 (p : Tor_FXC1 torPeriodsC1_FXC1) :
-    ∃ j ∈ torCentres_FXC1 torPeriodsC1_FXC1 1 80000000, dist p j ≤ 1 :=
-  torCentres_cover_FXC1 torPeriodsC1_FXC1 80000000 torC1_L0_FXC1 torC1_L1_FXC1 one_pos
+theorem torC1_cover (p : Tor torPeriodsC1) :
+    ∃ j ∈ torCentres torPeriodsC1 1 80000000, dist p j ≤ 1 :=
+  torCentres_cover torPeriodsC1 80000000 torC1 torC1_L1_FXC1 one_pos
     (by norm_num) (by rw [torC1_L2_FXC1]; norm_num) p
 
-theorem torC1_sep_FXC1 :
-    1 ≤ dist (torPi_FXC1 torPeriodsC1_FXC1 (torNode_FXC1 1 0 0))
-      (torPi_FXC1 torPeriodsC1_FXC1 (torNode_FXC1 1 1 0)) :=
-  torCentres_sep_FXC1 torPeriodsC1_FXC1 80000000 torC1_L0_FXC1 torC1_L1_FXC1 one_pos
+theorem torC1_sep :
+    1 ≤ dist (torPi torPeriodsC1 (torNode 1 0 0))
+      (torPi torPeriodsC1 (torNode 1 1 0)) :=
+  torCentres_sep torPeriodsC1 80000000 torC1 torC1_L1_FXC1 one_pos
     (a := 0) (b := 0) (a' := 1) (b' := 0)
     (by simp) (by simp) (by simp) (by simp) (by simp)
 

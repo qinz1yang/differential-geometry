@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -197,7 +197,7 @@ theorem exists_slot_min
     have hρphase : aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1) <
         h.phaseRadius (L.rInf (gamma.1 : Nat) + 1) := by
       nlinarith
-    apply (Metric.ball_subset_ball hρphase.le).trans
+    apply (_root_.Metric.ball_subset_ball hρphase.le).trans
     change Metric.ball (0 : E)
         (h.phaseRadius (L.rInf (gamma.1 : Nat) + 1)) ⊆
       Metric.ball (0 : E)

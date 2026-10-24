@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryScalarFloor
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
 
 set_option autoImplicit false
 
@@ -22,19 +24,9 @@ variable {H : ObservedHistory.{u}}
 private theorem setLIntegral_eq_zero_of_forall_mem {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
-  rw [lintegral_def, ← le_zero_iff]
-  refine iSup₂_le fun g hg => ?_
-  rw [SimpleFunc.lintegral, le_zero_iff]
-  refine Finset.sum_eq_zero fun c _ => ?_
-  rcases eq_or_ne c 0 with rfl | hc
-  · exact zero_mul _
-  rw [Measure.restrict_apply (g.measurableSet_preimage _)]
-  have hempty : g ⁻¹' {c} ∩ s = ∅ := by
-    refine eq_empty_of_forall_notMem fun x hx => hc ?_
-    have hgx : g x ≤ f x := hg x
-    rw [hf x hx.2, le_zero_iff] at hgx
-    exact (mem_singleton_iff.mp hx.1).symm.trans hgx
-  rw [hempty, measure_empty, mul_zero]
+  have h := MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
+    (s := ∅) (t := s) (f := f) (empty_subset s) (fun x hx => hf x hx.1)
+  simpa using h
 
 variable (H) in
 def historyLCurve {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) (T v : ℝ)
@@ -229,22 +221,12 @@ theorem setLIntegral_regularMinimizerEndpoints_eq (hv : 0 < v)
       H.regularizedDensity first last hle T B v p q ∂μ =
     ∫⁻ q in H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p),
       H.regularizedDensity first last hle T B v p q ∂μ := by
-  set E := H.regularMinimizerEndpoints first last hle T B v p
-  set I := H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p)
-  have hIE : I ⊆ E := (image_historyMinDomain_subset hv).trans inter_subset_left
-  refine le_antisymm ?_ (lintegral_mono_set hIE)
-  have hEI : E ⊆ I ∪ E \ I := fun q hq => by
-    by_cases h : q ∈ I
-    exacts [Or.inl h, Or.inr ⟨hq, h⟩]
-  calc ∫⁻ q in E, H.regularizedDensity first last hle T B v p q ∂μ
-      ≤ ∫⁻ q in I ∪ E \ I, H.regularizedDensity first last hle T B v p q ∂μ :=
-        lintegral_mono_set hEI
-    _ ≤ ∫⁻ q in I, H.regularizedDensity first last hle T B v p q ∂μ +
-        ∫⁻ q in E \ I, H.regularizedDensity first last hle T B v p q ∂μ :=
-        lintegral_union_le _ _ _
-    _ = ∫⁻ q in I, H.regularizedDensity first last hle T B v p q ∂μ := by
-        rw [setLIntegral_eq_zero_of_forall_mem μ
-          fun q hq => regularizedDensity_eq_zero_of_mem_diff_image hfloor hv hT hq, add_zero]
+  refine MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
+    (s := H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p))
+    (t := H.regularMinimizerEndpoints first last hle T B v p)
+    ((image_historyMinDomain_subset hv).trans inter_subset_left) ?_
+  intro q hq
+  exact regularizedDensity_eq_zero_of_mem_diff_image hfloor hv hT hq
 
 end MinDomain
 

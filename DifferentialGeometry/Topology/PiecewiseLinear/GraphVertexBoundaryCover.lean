@@ -21,14 +21,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 omit [FiniteDimensional ℝ Ea] [T2Space M] in
 theorem section34GraphResidualCell_subset_compl_interior_vertex_union (t : Finset Ea) :
     section34GraphResidualCell 𝒦 𝒦' t ⊆
-      (interior (⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w))ᶜ :=
+      (interior (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w))ᶜ :=
   closure_minimal (fun _ hx => fun hi => hx.2 (interior_subset hi))
     isOpen_interior.isClosed_compl
 
 theorem section34GraphResidualCell_inter_vertex_subset_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifoldWithBoundary 3 𝒦'.complex)
-    (t : Finset Ea) (w : Section34VertexIndex 𝒦 𝒦') :
+    (t : Finset Ea) (w : VertexIndex 𝒦 𝒦') :
     section34GraphResidualCell 𝒦 𝒦' t ∩ section34GraphVertexCell 𝒦 𝒦' w ⊆
       section34GraphVertexBoundary 𝒦 𝒦' w := by
   have hcell := isPLCellOn_section34GraphVertexCell hsub hmap hK' w
@@ -40,16 +40,16 @@ theorem section34GraphResidualCell_inter_vertex_subset_boundary
 theorem section34GraphVertexBoundary_eq_iUnion_splits_union_patches
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (w : Section34VertexIndex 𝒦 𝒦') :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (w : VertexIndex 𝒦 𝒦') :
     section34GraphVertexBoundary 𝒦 𝒦' w =
-      (⋃ e : Section34EdgeIndex 𝒦 𝒦', ⋃ (_ : w.1 ⊆ e.1),
+      (⋃ e : EdgeIndex 𝒦 𝒦', ⋃ (_ : w.1 ⊆ e.1),
         section34GraphSplitCell 𝒦 𝒦' e) ∪
-      ⋃ t : Section34SimplexIndex 𝒦 4, ⋃ (_ : Section34Incident w.1 t.1),
+      ⋃ t : SimplexIndex 𝒦 4, ⋃ (_ : Incident w.1 t.1),
         section34GraphResidualCell 𝒦 𝒦' t.1 ∩ section34GraphVertexCell 𝒦 𝒦' w := by
   classical
   let C := section34GraphVertexCell 𝒦 𝒦'
-  let R : Section34SimplexIndex 𝒦 4 → Set M := fun t => section34GraphResidualCell 𝒦 𝒦' t.1
-  let F : Section34VertexIndex 𝒦 𝒦' ⊕ Section34SimplexIndex 𝒦 4 → Set M := Sum.elim C R
+  let R : SimplexIndex 𝒦 4 → Set M := fun t => section34GraphResidualCell 𝒦 𝒦' t.1
+  let F : VertexIndex 𝒦 𝒦' ⊕ SimplexIndex 𝒦 4 → Set M := Sum.elim C R
   have hC := isPLCellOn_section34GraphVertexCell hsub hmap
     hK'.isCombinatorialManifoldWithBoundary
   have hF : ∀ i, IsClosed (F i) := by
@@ -94,7 +94,7 @@ theorem section34GraphVertexBoundary_eq_iUnion_splits_union_patches
 theorem section34GraphVertexBoundary_eq_iUnion_proper_faces
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (w : Section34VertexIndex 𝒦 𝒦') :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (w : VertexIndex 𝒦 𝒦') :
     section34GraphVertexBoundary 𝒦 𝒦' w =
       ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.vertexBall w) \ {.vertexBall w},
         section34GraphCutFamily 𝒦 𝒦' m := by
@@ -110,7 +110,7 @@ theorem section34GraphVertexBoundary_eq_iUnion_proper_faces
         hC.boundary_subset
       exact mem_iUnion₂.mpr ⟨.splitDisk e, ⟨he, by simp⟩, hxe⟩
     · obtain ⟨t, hwt, hxt⟩ := mem_iUnion₂.mp hx
-      let p : Section34PatchIndex 𝒦 𝒦' := ⟨(t, w), hwt⟩
+      let p : PatchIndex 𝒦 𝒦' := ⟨(t, w), hwt⟩
       exact mem_iUnion₂.mpr ⟨.patch p, ⟨inter_subset_right, by simp⟩, hxt⟩
   · refine iUnion₂_subset fun l hl => ?_
     have hsubC : section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphVertexCell 𝒦 𝒦' w := hl.1
@@ -121,7 +121,7 @@ theorem section34GraphVertexBoundary_eq_iUnion_proper_faces
         hsub hmap hK'.isCombinatorialManifoldWithBoundary t w ⟨hxR, hxC⟩
     cases l with
     | vertexBall z =>
-        exact (hne (congrArg Section34Label.vertexBall
+        exact (hne (congrArg Label.vertexBall
           ((section34GraphVertexCell_subset_iff z w).mp hsubC))).elim
     | splitDisk e =>
         obtain ⟨x, hx⟩ := (isPLCellOn_section34GraphSplitCell hK' e).nonempty

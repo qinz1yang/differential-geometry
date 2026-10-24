@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 
 set_option autoImplicit false
 

@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
+import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-theorem accuracy_inv_large_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem accuracy_inv_large (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -45,7 +47,7 @@ theorem accuracy_inv_large_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
     simpa [one_div] using h1
   exact (le_max_left _ _).trans this.le
 
-theorem bufferedMap_partialDiffeo_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_partialDiffeo (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -63,7 +65,7 @@ theorem bufferedMap_partialDiffeo_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
         (postStage F.observation t).Carrier ∞,
       Φ.source = (dom t : Set (Hm).Carrier) ∧
       ∀ x ∈ (dom t : Set (Hm).Carrier), Φ x = mp t ht x := by
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
+  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
   let p : dom t := ⟨z, hz⟩
   let V := hf.image
   let e : Diffeomorph (𝓡 3) (𝓡 3) (dom t) V ∞ :=
@@ -85,7 +87,7 @@ theorem bufferedMap_partialDiffeo_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn
       ⟨p⟩ hx]
   rfl
 
-theorem bufferedMap_pullbackGerm_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_pullbackGerm (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -104,7 +106,7 @@ theorem bufferedMap_pullbackGerm_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn 
       (∀ᶠ w in 𝓝 z, q.inner w = localPullInner gb (mp t ht) w) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔
         SectionalBoundedBelowAt gb (mp t ht z) κ := by
-  obtain ⟨Φ, hsrc, hΦ⟩ := bufferedMap_partialDiffeo_O27 hD t ht z hz
+  obtain ⟨Φ, hsrc, hΦ⟩ := bufferedMap_partialDiffeo hD t ht z hz
   have hzΦ : z ∈ Φ.source := by rw [hsrc]; exact hz
   have hK : ({Φ z} : Set (postStage F.observation t).Carrier) ⊆ Φ.symm.source := by
     intro y hy
@@ -147,11 +149,11 @@ theorem bufferedMap_pullbackGerm_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn 
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 q gb Φ O.isOpen
+  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
-theorem bufferedMap_curvature_bridge_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem bufferedMap_curvature_bridge (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -177,7 +179,7 @@ theorem bufferedMap_curvature_bridge_O27 (hD : ((∀ t (ht : st ≤ t), ContMDif
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔
         SectionalBoundedBelowAt gb (mp t ht z) κ := by
   have hzd : z ∈ dom t := hD.2.2.1 t ht hz
-  obtain ⟨q, hgerm, hiff⟩ := bufferedMap_pullbackGerm_O27 hD t ht gb z hzd
+  obtain ⟨q, hgerm, hiff⟩ := bufferedMap_pullbackGerm hD t ht gb z hzd
   refine ⟨q, fun j hj => ?_, hiff⟩
   have hzint : (𝓡 3).IsInteriorPoint z := BoundarylessManifold.isInteriorPoint
   have hf : ContMDiffAt (𝓡 3) (𝓡 3) (2 + 1 : ℕ) (mp t ht) z :=
@@ -190,7 +192,7 @@ theorem bufferedMap_curvature_bridge_O27 (hD : ((∀ t (ht : st ≤ t), ContMDif
   rw [key]
   exact herr
 
-theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem hUp (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -205,7 +207,7 @@ theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
     ∃ T₁ : ℝ, ∀ t (ht : st ≤ t), T₁ ≤ t → ∀ y ∈ riemannianBallOf (Hm).metric (Hm).basepoint (acc t)⁻¹,
         ¬ SectionalBoundedBelowAt (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht))
             (postMetric F.observation t)) (mp t ht y) (-(1 / 8 : ℝ)) := by
-  obtain ⟨T₀, -, hT₀⟩ := accuracy_inv_large_O27 hD 10000
+  obtain ⟨T₀, -, hT₀⟩ := accuracy_inv_large hD 10000
   refine ⟨T₀, fun t ht hT y hy => ?_⟩
   have hn : (10000 : ℝ) ≤ (acc t)⁻¹ := hT₀ t hT
   have hpos : 0 < acc t := hD.2.2.2.2.1 t ht
@@ -220,18 +222,18 @@ theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
   have hy2 : y ∈ riemannianBallOf (Hm).metric (Hm).basepoint
       (2 * (acc t)⁻¹) :=
     riemannianBallOf_mono _ _ (by linarith only [hn]) hy
-  obtain ⟨q, hq, hiff⟩ := bufferedMap_curvature_bridge_O27 hD t ht
+  obtain ⟨q, hq, hiff⟩ := bufferedMap_curvature_bridge hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     (fun w => by
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     y hy2 hk
-  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model_S41 (Hm) y
+  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model (Hm) y
   have href : ∀ a b : TangentSpace (𝓡 3) y,
       metricRm04StandardAt (Hm).metric y a b b a =
         -(1 / 4 : ℝ) * ((Hm).metric.inner y a a * (Hm).metric.inner y b b -
           (Hm).metric.inner y a b ^ 2) := fun a b => by
-    rw [metricRm_eq_neg_quarter_S26 (Hm) y a b]; ring
+    rw [metricRm_eq_neg_quarter (Hm) y a b]; ring
   have hcurv : metricRm04StandardAt (Hm).metric y u v v u ≤ -(1 / 4 : ℝ) := by
     rw [href u v, hu, hv, huv]; norm_num
   have hmodel : Real.sqrt ((Hm).metric.inner y
@@ -244,7 +246,7 @@ theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
     hmodel
   exact fun hs => hnot ((hiff _).mpr hs)
 
-theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem hLow (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -275,7 +277,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
   set Cs : ℝ := 1 + C0 with hCs
   have hCs1 : 1 ≤ Cs := by linarith only [hCs, hCpos0]
   have hCle : C0 ≤ Cs := by linarith only [hCs]
-  obtain ⟨T₁, -, hT₁⟩ := accuracy_inv_large_O27 hD 10000
+  obtain ⟨T₁, -, hT₁⟩ := accuracy_inv_large hD 10000
   refine ⟨min 1 (1 / Cs), lt_min one_pos (by positivity), max T₀ T₁, fun t ht hT y hy q hq => ?_⟩
   have hn : (10000 : ℝ) ≤ (acc t)⁻¹ := hT₁ t ((le_max_right _ _).trans hT)
   have hpos : 0 < acc t := hD.2.2.2.2.1 t ht
@@ -307,7 +309,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (acc t)⁻¹) :=
           ENNReal.ofReal_le_ofReal (by linarith only [hn])
-  have hcap := ambient_ball_subset_image_O27 hD t ht
+  have hcap := ambient_ball_subset_image hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource
     (hT₀C t ht ((le_max_left _ _).trans hT) y hy)
@@ -329,7 +331,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (acc t)⁻¹) :=
           ENNReal.ofReal_le_ofReal (by linarith only [hn])
-  obtain ⟨q', hq', hiff⟩ := bufferedMap_curvature_bridge_O27 hD t ht
+  obtain ⟨q', hq', hiff⟩ := bufferedMap_curvature_bridge hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     (fun w => by
       ext a b
@@ -339,7 +341,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
       metricRm04StandardAt (Hm).metric z a b b a =
         -(1 / 4 : ℝ) * ((Hm).metric.inner z a a * (Hm).metric.inner z b b -
           (Hm).metric.inner z a b ^ 2) := fun a b => by
-    rw [metricRm_eq_neg_quarter_S26 (Hm) z a b]; ring
+    rw [metricRm_eq_neg_quarter (Hm) z a b]; ring
   have hnorm := normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     (Hm).metric z (-(1 / 4 : ℝ)) hsec
   have hrank : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3 := by simp
@@ -375,7 +377,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
     simpa [one_div] using hsq
   linarith only [hCle, hinv]
 
-theorem accuracy_lt_quarter_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem accuracy_lt_quarter (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -391,7 +393,7 @@ theorem accuracy_lt_quarter_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
   obtain ⟨T, hT⟩ := hD.2.2.2.2.2 (1 / 4) (by norm_num)
   exact ⟨T, fun t _ ht => hT t ht⟩
 
-theorem hC0_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem hC0 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -411,19 +413,19 @@ theorem hC0_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
               (postMetric F.observation t)).inner (mp t ht x)
               (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v)
               (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v) := by
-  obtain ⟨T, hT⟩ := accuracy_lt_quarter_O27 hD
+  obtain ⟨T, hT⟩ := accuracy_lt_quarter hD
   refine ⟨T, fun t ht hTt y hy x hx v => ?_⟩
   have hδ := hT t ht hTt
   have hn4 : 4 ≤ (acc t)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) (hD.2.2.2.2.1 t ht)]
     norm_num
     exact hδ.le
-  have hlow := bufferedMap_metric_lower_O27 hst hD t ht x
-    (closedBall_subset_buffer_O27 hD t ht y hy hn4 hx) v
+  have hlow := bufferedMap_metric_lower hst hD t ht x
+    (closedBall_subset_buffer hD t ht y hy hn4 hx) v
   have hnn := metric_inner_self_nonneg (Hm).metric x v
   nlinarith only [hδ, hlow, hnn]
 
-theorem hTrans_of_curv_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem hTrans_of_curv (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -457,12 +459,12 @@ theorem hTrans_of_curv_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
           ENNReal.ofReal 2 * ballVolume (Hm).metric y 4 := by
   obtain ⟨Tu, hTu⟩ := hUp
   obtain ⟨c₀, hc₀, Tl, hTl⟩ := hLow
-  obtain ⟨Tv, hTv⟩ := accuracy_lt_quarter_O27 hD
+  obtain ⟨Tv, hTv⟩ := accuracy_lt_quarter hD
   refine ⟨c₀, hc₀, max (max Tl Tu) Tv, fun t ht hT y hy => ⟨?_, ?_, ?_⟩⟩
   · exact hTl t ht ((le_max_left _ _).trans ((le_max_left _ _).trans hT)) y hy
   · exact hTu t ht ((le_max_right _ _).trans ((le_max_left _ _).trans hT)) y hy
   · intro r hr hr8
-    exact bufferedMap_ballVolume_le_O27 hst hD t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
+    exact bufferedMap_ballVolume_le hst hD t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
       hr hr8
 
 end DifferentialGeometry.RicciFlow.LongTime

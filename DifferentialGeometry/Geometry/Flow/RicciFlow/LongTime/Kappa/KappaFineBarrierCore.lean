@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
+theorem exists_window_sumAction_gt_of_insertedCapBirth
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -35,7 +35,7 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
             |derivWithin (fun z => metricScalarAt (H.stageMetric j z) y) (Iic s) s| ≤
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-      DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀ →
+      DifferentialGeometry.RicciFlow.LongTime.FineCapRealization ((records i).static b) R₀ m₀ ε₀ →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hfirst : first ≤ i.succ)
@@ -107,14 +107,14 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5
   exact hprepared w le_rfl le_rfl le_rfl H i.succ t hbirth.le J hJ q qDeriv a₀
     cap.neck.scale_pos hqDeriv hqDerivQ haq hzero parameters records hfixed hscalarInitial
     (fun j hij hj z => ((records j).delta_le z).trans
-      ((hδ j (H.time_succ_mem_window_C11Q2 t i j hwin hij hj).1
-        (H.time_succ_mem_window_C11Q2 t i j hwin hij hj).2).trans (min_le_left _ _)))
-    (fun j hij _ x s hs hst hq => H.abs_derivWithin_stageScalar_le_of_window_C11Q2 hderiv j
+      ((hδ j (H.time_succ_mem_window t i j hwin hij hj).1
+        (H.time_succ_mem_window t i j hwin hij hj).2).trans (min_le_left _ _)))
+    (fun j hij _ x s hs hst hq => H.abs_derivWithin_stageScalar_le_of_window hderiv j
       (hwin.trans (H.time_strictMono.monotone hij)) x s hs hst hq)
     hqminq p hball first hfirst v hv hvE hlower hstart
     alpha halpha hint hscalar hrecent hnode x hx (hpast.trans hpoint.symm)
 
-theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
+theorem exists_window_sumAction_gt_of_nonregularNode
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -136,7 +136,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -165,7 +165,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
         H.stageRegularizedAction j.val t (alpha j)
           (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val) := by
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, haction⟩ :=
-    exists_window_sum_action_gt_of_inserted_cap_birth_C11Q5.{u}
+    exists_window_sumAction_gt_of_insertedCapBirth.{u}
       A B E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hpc records hfixed hscalarInitial
@@ -223,7 +223,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q5
 open private exists_contMDiff_family_action_lt from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
+theorem exists_window_regularCrossing_of_sumAction_lt
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -245,7 +245,7 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -276,7 +276,7 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q5
         (alpha ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
           (Real.sqrt (t.val - H.time i.succ))) := by
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    exists_window_sum_action_gt_of_nonregular_node_C11Q5.{u}
+    exists_window_sumAction_gt_of_nonregularNode.{u}
       A B E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hpc records hfixed hscalarInitial
@@ -350,7 +350,7 @@ theorem exists_window_regularCrossing_minimizer_C11Q5
               Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
       (∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
         t.val - W ^ 2 ≤ H.time i.succ → H.time i.succ < t.val →
-        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization_C11Q5 ((records i).static b) R₀ m₀ ε₀) →
+        DifferentialGeometry.RicciFlow.LongTime.FineCapRealization ((records i).static b) R₀ m₀ ε₀) →
       ∀ (p : (H.stageAt t).Carrier),
       H.isParabolicallyRmControlledBall t p rTerm →
       ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
@@ -360,7 +360,7 @@ theorem exists_window_regularCrossing_minimizer_C11Q5
       q ∈ H.regularMinimizerEndpoints first (H.activeStage t) hle t (3 / a₀) v p := by
   have hB : 0 ≤ 3 / a₀ := (div_pos (by norm_num : (0 : ℝ) < 3) ha₀).le
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hregular⟩ :=
-    exists_window_regularCrossing_of_sum_action_lt_C11Q5.{u}
+    exists_window_regularCrossing_of_sumAction_lt.{u}
       A (3 / a₀) E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hpc records hfixed hscalarInitial

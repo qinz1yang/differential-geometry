@@ -46,6 +46,6 @@ theorem endpoint_prime_decomposition_of_sideData
     ∃ D : PrimeDecomposition M,
       ∀ i : Fin D.factors.length,
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
-  endpoint_prime_decomposition (moveSplitTerminalRaw_of_sideData hN4) hE hfin hnon M G
+  exists_prime_decomposition_of_rawGraphPresentation_of_normalize (moveSplitTerminalRaw_of_sideData hN4) hE hfin hnon M G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

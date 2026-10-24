@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCompact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 
 set_option autoImplicit false
 
@@ -13,21 +14,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem hypGerm_wallZero (p : ℕ) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm p (a : ℂ) = ((-(7 / 2 - a ^ p / 2) : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
-  have hq : conj (a : ℂ) / ((a : ℝ) : ℂ) = 1 := by
-    rw [Complex.conj_ofReal, div_self (ofReal_ne_zero.2 ha.ne')]
-  rw [compactOuterGerm, hn, hq, one_pow, mul_one]
-  push_cast
-  ring
-
 theorem hypGerm_wallOne (σ : CompactShape) {a : ℝ} (ha : 0 < a) :
     compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
       ((7 / 2 - a ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = a := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
-      Complex.norm_exp_ofReal_mul_I, mul_one]
+      _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hc : conj (exp ((σ.θ₃ : ℂ) * I)) = exp (-((σ.θ₃ : ℂ) * I)) := by
     rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
   have hq : conj ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) / ((a : ℝ) : ℂ) =
@@ -318,7 +310,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g a)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
       rw [hgerm _ (hgm a ⟨le_rfl, by linarith only [haT, hT2]⟩).1.1 (by rw [hnt]; exact ha0)
-        (by rw [hnt]; exact haρ), hg, hypGerm_wallZero σ.p₃ ha0, ofReal_re]
+        (by rw [hnt]; exact haρ), hg, outerGerm_real σ.p₃ ha0, ofReal_re]
     have hF1 : (F (g σ.sideTanTwo)).re = -(3 / 2) := by
       rw [hg]
       dsimp only

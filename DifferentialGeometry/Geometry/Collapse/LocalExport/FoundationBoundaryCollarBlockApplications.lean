@@ -16,7 +16,7 @@ universe u
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem fc43_original_core_FCF (P : BoundaryExportPacket W g K A w₀ ε) (i : Fin P.cusp.count) :
+theorem original_core (P : BoundaryExportPacket W g K A w₀ ε) (i : Fin P.cusp.count) :
     (∀ x, 9 / 10 ≤ P.cutoff i x → (P.block i x).1 ≤ 40 * (P.block i x).2 →
       20 < P.height i x ∧ P.height i x ≤ 40) ∧
     ∀ p : CuspHalfSpace, 2 < p.2.val 0 → p.2.val 0 < 98 →
@@ -24,7 +24,7 @@ theorem fc43_original_core_FCF (P : BoundaryExportPacket W g K A w₀ ε) (i : F
       9 / 10 ≤ P.cutoff i ((P.cusp.collar i).toFun p) ∧
         (P.block i ((P.cusp.collar i).toFun p)).1 ≤
           40 * (P.block i ((P.cusp.collar i).toFun p)).2 := by
-  obtain ⟨-, hblk, -, -, hsupp, hplat, -⟩ := fc43_collar_block_FCF P i
+  obtain ⟨-, hblk, -, -, hsupp, hplat, -⟩ := collar_block P i
   refine ⟨fun x h9 h40 => ?_, fun p h2 h98 hη => ?_⟩
   · obtain ⟨h1, h2⟩ := hblk x
     have hpos : 0 < P.cutoff i x := by linarith

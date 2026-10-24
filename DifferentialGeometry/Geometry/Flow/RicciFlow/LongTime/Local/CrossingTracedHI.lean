@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapWin
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL {H : RetainedCoreHistory.{u}}
+theorem extendHorizon_finalSlab_phiAlmostNonnegative_window {H : RetainedCoreHistory.{u}}
     {s : ℝ} {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
     {hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)}
@@ -31,7 +32,7 @@ theorem extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL {H : RetainedCo
           (H.extendHorizon T hHT (G.closedPrefix T hT hTs) hG).horizon ∩ Ici w) phi :=
   ⟨hT, fun v hv x => hp v ⟨⟨hv.1.1, hv.1.2.trans_lt hTs⟩, hv.2⟩ x⟩
 
-theorem persistence_inputs_eventually_lateHI_P6LL {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem persistence_inputs_eventually_lateHI {D qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {δb : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
       GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -46,13 +47,13 @@ theorem persistence_inputs_eventually_lateHI_P6LL {D qcan T₀ : ℕ → ℝ} {p
       (∀ i hi b, qcan n ≤ Cbirth * ((records n i hi).static b).neck.scale ∧
         1 ≤ a₀ n * ((records n i hi).static b).neck.scale) ∧ 0 < qcan n := by
   intro Rw ζ₀ δ₀ Cbirth m₀ hζ₀ hδ₀ hC
-  have hev := persistence_inputs_eventually_late_P6LL (a₀ := 1) one_pos hqcan hpar hscale Rw ζ₀ δ₀
+  have hev := persistence_inputs_eventually_late (a₀ := 1) one_pos hqcan hpar hscale Rw ζ₀ δ₀
     Cbirth m₀ hζ₀ hδ₀ hC
   filter_upwards [hev, hbirthA] with n hn hA
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hn
   exact ⟨h1, h2, h3, h4, fun i hi b => ⟨(h5 i hi b).1, hA i hi b⟩, h6⟩
 
-theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
+theorem exists_eventually_isTracedRegion_extendAt_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -134,7 +135,7 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) ŷ
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))
         (T / (G n).flow.scalar (t n) (y n)) (K₀ * (G n).flow.scalar (t n) (y n)) := by
-  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL.{u}
+  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_win.{u}
   have hφ0 := hphi.pos 0
   have hφ1 := hphi.pos 1
   have hTQ : 0 < 8 * T * Q := by positivity
@@ -152,7 +153,7 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB5⟩ := hB5 Dcap hDs
-  have hev := persistence_inputs_eventually_lateHI_P6LL hqcan hpar hscale hbirthA
+  have hev := persistence_inputs_eventually_lateHI hqcan hpar hscale hbirthA
   have hDev : ∀ᶠ n : ℕ in atTop, Dcap ≤ D n := by
     obtain ⟨N, hN⟩ := exists_nat_ge Dcap
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -200,7 +201,7 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
       (fun i hi b => (hbirth i hi b).2) phi hphi
       (hpinch n).1 uu
       ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) hut (by rw [huu]; exact hTn)
-      (fun _ => extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL (H := H n)
+      (fun _ => extendHorizon_finalSlab_phiAlmostNonnegative_window (H := H n)
         (hHT := (hend n) ▸ (hat n).le) (hpinch n).2)
       hdin.1 hdin.2.1 hdin.2.2 ŷ
       ((G n).flow.scalar (t n) (y n)) A T Q Dcap θ₁ hR0 hA hT
@@ -209,7 +210,7 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
       (by rw [hDcap]; linarith) with htr | hcw
   · rw [mul_assoc]
     exact htr
-  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon_P6LL (H n) (records n)
+  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon (H n) (records n)
       ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n) hlast hŷ hcw
     exact absurd ⟨j, hj, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j hj).static b).neck.scale_pos.le))⟩ (hnot n)

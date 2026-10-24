@@ -11,7 +11,7 @@ import Mathlib.Topology.Compactification.OnePoint.Sphere
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Homotopy.HomotopyGroup
 import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientedDegreeGenerator
+import DifferentialGeometry.Topology.ThreeManifold.OrientedDegreeGenerator
 
 noncomputable section
 

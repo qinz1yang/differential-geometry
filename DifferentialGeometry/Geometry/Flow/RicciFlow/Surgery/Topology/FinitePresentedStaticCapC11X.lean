@@ -1,6 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 open private terminal_data_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
@@ -235,7 +236,7 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
   exact exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
     hnontrivial hD oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
 
-def finitePresentedStaticCaps_C11X (hD : 0 < D) :
+def finitePresentedStaticCapsWithRadialCoordinates (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
     letI : IsManifold ThreeModel ∞ Q :=
@@ -345,7 +346,7 @@ theorem finitePresentedStaticCaps_hasRadialCoordinates (hD : 0 < D) :
         ∀ (hOutput : E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w),
-        ∀ b, ((finitePresentedStaticCaps_C11X hδ hδ1 f hf hdisj hs R o hnontrivial hD
+        ∀ b, ((finitePresentedStaticCapsWithRadialCoordinates hδ hδ1 f hf hdisj hs R o hnontrivial hD
           oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace hRet
           c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput).2.1 b).witness.HasRadialCoordinates := by
   let : ChartedSpace ThreeSpace Q :=
@@ -367,7 +368,7 @@ theorem finitePresentedStaticCaps_hasRadialCoordinates (hD : 0 < D) :
   change ∀ b, ((hex.choose_spec.2 b).choose).witness.HasRadialCoordinates
   exact fun b => (hex.choose_spec.2 b).choose_spec.2.2.2.1
 
-def finitePresentedStaticCapsOfTerminal_C11X (hD : 0 < D) :
+def finitePresentedStaticCapsOfTerminalWithRadialCoordinates (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
     letI : IsManifold ThreeModel ∞ Q :=
@@ -483,7 +484,7 @@ theorem finitePresentedStaticCapsOfTerminal_hasRadialCoordinates (hD : 0 < D) :
         ∀ (hOutput : E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w),
-        ∀ b, ((finitePresentedStaticCapsOfTerminal_C11X hδ hδ1 f hf hdisj hs R o hnontrivial hD
+        ∀ b, ((finitePresentedStaticCapsOfTerminalWithRadialCoordinates hδ hδ1 f hf hdisj hs R o hnontrivial hD
           oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL hRet
           c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput).2.1 b).witness.HasRadialCoordinates := by
   let : ChartedSpace ThreeSpace Q :=

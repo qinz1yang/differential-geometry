@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackConnectionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.GradientPullback
 import DifferentialGeometry.Geometry.Operator.TimeLaplacian
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
 
 noncomputable section

@@ -19,7 +19,7 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
     (he : loopBallAnnulus (θ, t) = (standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w, iccEnd b)) :
     ‖w.val‖ = 1 ∧ t = iccEnd b := by
-  have h := congrArg (fun p => (ballCoord (loopActualBallChart.symm p)).2) he
+  have h := congrArg (fun p => (ballCoord (loopBallChart.symm p)).2) he
   rw [loopBallAnnulus_ballInverse, loopHandleEnd_ballHeight] at h
   have hc := loopBallLatitudePoint_coordinates θ t
   have hheight : (ballCoord (loopBallLatitudePoint θ t).val).2 = loopBallArcHeight t := by

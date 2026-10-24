@@ -1,6 +1,6 @@
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Topology.Handle.Gluing
 import DifferentialGeometry.Topology.Handle.Retraction
 import DifferentialGeometry.Topology.Homotopy.EquivUnder
@@ -13840,7 +13840,7 @@ theorem morseCapRoundedLowerRound_eq_self_of_negPart_gt {m k : ℕ} (hk : k ≤ 
   · dsimp [morseCapRoundedLowerRound]
     rw [ite_eq_right hball]
 
-theorem morseCapRoundedLowerRound_eq_self_of_not_mem_CB {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ : ℝ)
+theorem morseCapRoundedLowerRound_eq_self_of_not_mem {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f)
@@ -13870,7 +13870,7 @@ theorem morseCapRoundedLowerUnround_eq_self_of_negPart_gt {m k : ℕ} (hk : k �
   · dsimp [morseCapRoundedLowerUnround]
     rw [ite_eq_right hball]
 
-theorem morseCapRoundedLowerUnround_eq_self_of_not_mem_CB {m k : ℕ} (hk : k ≤ m + 1)
+theorem morseCapRoundedLowerUnround_eq_self_of_not_mem {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ θ : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f)
@@ -14032,7 +14032,7 @@ theorem contMDiffOn_morseCapRoundedLowerRound {m k : ℕ} (hk : k ≤ m + 1) (c 
       dsimp [U] at hz
       rcases hz with hz | hz
       · exact morseCapRoundedLowerRound_eq_self_of_negPart_gt hk c ε r δ θ data hθ hδ hz.1 hz.2
-      · exact morseCapRoundedLowerRound_eq_self_of_not_mem_CB hk c ε r δ θ data hz
+      · exact morseCapRoundedLowerRound_eq_self_of_not_mem hk c ε r δ θ data hz
     exact hAt.contMDiffWithinAt
 
 noncomputable def morseCapRoundedLowerRoundGlobal {m k : ℕ} (hk : k ≤ m + 1)
@@ -14067,7 +14067,7 @@ theorem morseCapRoundedLowerRoundGlobal_eq_self_of_negPart_gt {m k : ℕ} (hk : 
   · dsimp [morseCapRoundedLowerRoundGlobal]
     rw [ite_eq_right hball]
 
-theorem morseCapRoundedLowerRoundGlobal_eq_self_of_not_mem_CB {m k : ℕ} (hk : k ≤ m + 1)
+theorem morseCapRoundedLowerRoundGlobal_eq_self_of_not_mem {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ θ η : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f)
@@ -14293,7 +14293,7 @@ theorem contMDiff_morseCapRoundedLowerRoundGlobal {m k : ℕ} (hk : k ≤ m + 1)
           exact morseCapRoundedLowerRoundGlobal_eq_self_of_above hk c ε r δ θ η data hη hztgt
             (le_of_lt habove)
         · exact morseCapRoundedLowerRoundGlobal_eq_self_of_negPart_gt hk c ε r δ θ η data hθ hδ hz.1 hz.2
-      · exact morseCapRoundedLowerRoundGlobal_eq_self_of_not_mem_CB hk c ε r δ θ η data hz
+      · exact morseCapRoundedLowerRoundGlobal_eq_self_of_not_mem hk c ε r δ θ η data hz
     exact hAt.contMDiffWithinAt
 
 theorem chartSymm_mem_lowerRound_image_of_mem_capRounded_closedBall {m k : ℕ} (hk : k ≤ m + 1)
@@ -14488,7 +14488,7 @@ theorem contMDiffOn_morseCapRoundedLowerUnround {m k : ℕ} (hk : k ≤ m + 1) (
       dsimp [U] at hz
       rcases hz with hz | hz
       · exact morseCapRoundedLowerUnround_eq_self_of_negPart_gt hk c ε r δ θ data hθ hδ hz.1 hz.2
-      · exact morseCapRoundedLowerUnround_eq_self_of_not_mem_CB hk c ε r δ θ data hz
+      · exact morseCapRoundedLowerUnround_eq_self_of_not_mem hk c ε r δ θ data hz
     exact hAt.contMDiffWithinAt
 
 theorem continuousOn_morseCapRoundedLowerUnround {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ R₀ : ℝ)

@@ -6,7 +6,7 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-theorem exists_actual_paired_seam_correction
+theorem exists_paired_seam_correction
     {M : Type*} {P : Set (EuclideanSpace ℝ (Fin 3))}
     {u : EuclideanSpace ℝ (Fin 3) → M} (hu : InjOn u P)
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]

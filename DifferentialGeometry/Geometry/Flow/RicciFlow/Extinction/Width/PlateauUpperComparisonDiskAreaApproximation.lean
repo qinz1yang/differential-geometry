@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
+import DifferentialGeometry.Analysis.Order.Approximation
 
 noncomputable section
 
@@ -51,7 +52,11 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_plateauDiskDensityAreaUpperApprox
         diskArea g u.map ≤ diskArea g v.map)
     (hupper : PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g γ.toContinuousLoop) :
     ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map :=
-  diskArea_le_of_minimizingSmoothDisk_of_areaUpperApproximation g γ u hmin hupper
+  DifferentialGeometry.Analysis.Order.le_of_forall_epsilon_le_of_dense
+    (fun v : DiskCompetitor g γ.toContinuousLoop => diskArea g v.1.map)
+    (fun w : SmoothDisk (I := I) (Q := Q) => diskArea g w.map)
+    {w | ∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta}
+    (diskArea g u.map) (fun w hw => hmin w hw) hupper
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem plateauDiskDensityAreaUpperApproximation_of_constant

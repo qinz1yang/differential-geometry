@@ -30,7 +30,7 @@ private theorem integral_annulus_eq_sub_closedBall
     · rintro ⟨hR, hr⟩
       exact ⟨(lt_of_not_ge hr).le, hR⟩
   rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
+  exact setIntegral_sdiff measurableSet_closedBall hf (_root_.Metric.closedBall_subset_closedBall hrR)
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -84,7 +84,7 @@ theorem exists_dyadic_radius_energy_le_add_minimizing_defect
   have heanti : Antitone e := by
     intro i j hij
     exact setIntegral_mono_set (hi i) (Eventually.of_forall hn)
-      (Eventually.of_forall (closedBall_subset_closedBall (hradanti hij)))
+      (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall (hradanti hij)))
   have hetotal : e 0 ≤ B := by
     exact (setIntegral_mono_set (weaklyMonotoneDiskCompetitor_integrable_energy g hu)
       (Eventually.of_forall hn) (Eventually.of_forall (hball 0))).trans htotal

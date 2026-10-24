@@ -375,7 +375,7 @@ theorem foldRel_TT {x x' : ModelCoordinates} (hT : hb x ∈ (𝒦).σ.triangle)
     (liftP_mem_closedDomain_of_T _ hT' h0'' h1' h2') h
   exact foldRel_of_liftP_eq C hc h3 _ hx hT h0' hT' h0'' hL
 
-theorem foldRel_CC {x x' : ModelCoordinates} (hT : conj (hb x) ∈ (𝒦).σ.triangle)
+theorem foldRel {x x' : ModelCoordinates} (hT : conj (hb x) ∈ (𝒦).σ.triangle)
     (h0' : conj (hb x) ≠ 0) (h1 : conj (hb x) ≠ (𝒦).σ.vertexOne)
     (h2 : conj (hb x) ≠ (𝒦).σ.vertexTwo)
     (hT' : conj (hb x') ∈ (𝒦).σ.triangle) (h0'' : conj (hb x') ≠ 0)
@@ -433,7 +433,7 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : hb x ∈ (𝒦).σ.triangle)
       conj (hb x₁) = z →
       FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) x x' := by
     intro x₁ hr hp
-    refine hr.trans (foldRel_CC C hc h3 hχ D (hp ▸ hT) (hp ▸ h0') (hp ▸ h1) (hp ▸ h2) hT' h0''
+    refine hr.trans (foldRel C hc h3 hχ D (hp ▸ hT) (hp ▸ h0') (hp ▸ h1) (hp ▸ h2) hT' h0''
       h1' h2' ?_)
     rw [hr.map_eq]
     exact h₀
@@ -548,7 +548,7 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ reducedSet (�
     · exact foldRel_TT C hc h3 hχ D a b c e a' b' c' e' h
     · exact foldRel_TC C hc h3 hχ D a b c e a' b' c' e' h
     · exact (foldRel_TC C hc h3 hχ D a' b' c' e' a b c e h.symm).symm
-    · exact foldRel_CC C hc h3 hχ D a b c e a' b' c' e' h
+    · exact foldRel C hc h3 hχ D a b c e a' b' c' e' h
 
 theorem foldRel_of_hypMap_eq {y y' : ModelCoordinates} (hy : y ∈ hypDomain (𝒦))
     (hy' : y' ∈ hypDomain (𝒦)) (h : hypMap C hc h3 (𝒦) y = hypMap C hc h3 (𝒦) y') :

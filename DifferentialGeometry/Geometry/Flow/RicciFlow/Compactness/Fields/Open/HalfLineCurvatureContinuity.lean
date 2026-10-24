@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCurvature
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -48,7 +49,7 @@ theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
           chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l := by
     intro d
-    have h := rm04_coord_eq (I := I) g α ![a, b, c, d] hx
+    have h := coord_eq (I := I) g α ![a, b, c, d] hx
     simpa only [Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_three, Matrix.empty_eq] using h
   have hGram : ∀ l : Fin (Module.finrank Real E),

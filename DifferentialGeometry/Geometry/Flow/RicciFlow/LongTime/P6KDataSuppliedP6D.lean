@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureNoRtP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KDataSupplyP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
+theorem false_of_selection_eventSlab_Kdata_supplied :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -51,7 +52,7 @@ theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -122,7 +123,7 @@ theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_Kdata_ctrl_noRt_P6S.{u}
+    false_of_selection_eventSlab_Kdata_ctrl_noRt.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -130,17 +131,17 @@ theorem false_of_selection_eventSlab_Kdata_supplied_P6D :
   intro P₀ g₀ Ctime K j t hjt htj Q p₀ δb ρb yG hinitK hcanon hΛδ hacc hrad hord hδ hρ hslabK hqR
     hnotK Kh hKh σ y R hσ hyG hRn hRpos d Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist
     hslice hsel
-  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
+  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params Q
   have hρ' : ∀ n : ℕ, 0 < ρb n ∧ ((n : ℝ) + 1) * qcan n * (2 * ρb n ^ 2) ≤ 1 := fun n => by
     rw [hqc n]
     exact hρ n
   obtain ⟨phi, hphi, p, recordsK, hinit, hrecK, hscaleK, hpinchK0⟩ :=
-    exists_Kdata_P6D j hinitK hcanon hΛδ hρ'
+    exists_Kdata j hinitK hcanon hΛδ hρ'
   have hpar : ∀ n : ℕ, (p₀ n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p₀ n).modelRadius ∧ n + 2 ≤ (p₀ n).modelOrder ∧ δb n ≤ 1 / ((n : ℝ) + 1) :=
     fun n => ⟨hacc n, hDn n, by rw [hD n]; exact hrad n, hord n, hδ n⟩
   have hslabK' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
-    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono_P6FF (hslabK n) (hQq n)
+    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono (hslabK n) (hQq n)
   have hqR' : ∀ n, qcan n <
       ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]

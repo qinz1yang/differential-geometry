@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
 set_option autoImplicit false
 
@@ -42,40 +46,8 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
     ∃ B : ℝ, ∀ᶠ n in atTop, ∀ y : (X.obj (f n)).M,
       riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint y < ENNReal.ofReal R →
         metricScalarAt (X.obj (f n)).metric y ≤ B := by
-  let R' := (R + rho) / 2
-  let factor := (R + R') / (2 * R)
-  have hRR' : R < R' := by dsimp only [R']; linarith only [hRrho]
-  have hfactor : 1 < factor := by
-    dsimp only [factor]
-    rw [lt_div_iff₀ (by positivity)]
-    linarith only [hRR']
-  have hbuffer : factor * R < R' := by
-    have heq : factor * R = (R + R') / 2 := by dsimp only [factor]; field_simp
-    rw [heq]
-    linarith only [hRR']
-  have hK := hcompact R' (by dsimp only [R']; linarith only [hR, hRrho])
-    (by dsimp only [R']; linarith only [hRrho])
-  have hconv : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
-      (riemannianClosedBallOf L.metric L.basepoint R') 0 := by
-    have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-    rw [← heq]
-    exact M.converges _ hK 0
-  obtain ⟨B, _, hB⟩ := Perelman.KappaSolutions.exists_pointed_scalar_bound_on_compact M
-    hcanonical _ hK
-  refine ⟨B, ?_⟩
-  filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hR.le hfactor
-    hbuffer hK hconv, hB] with n hn hb
-  intro y hy
-  have hy' : y ∈ riemannianClosedBallOf (X.obj (f n)).metric (F.map n L.basepoint) R := by
-    change y ∈ riemannianClosedBallOf (X.obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint) R
-    rw [F.basepoint_map]
-    exact hy.le
-  obtain ⟨_, _, hin, heq⟩ := hn.2 y hy'
-  have hmem : (F.partialDiffeomorph n).symm y ∈ riemannianClosedBallOf L.metric L.basepoint R' :=
-    riemannianClosedBallOf_mono _ _ hbuffer.le hin
-  have h := hb.2 _ hmem
-  rw [heq] at h
-  exact (le_abs_self _).trans h
+  exact DifferentialGeometry.CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence
+    F M hcanonical hR hRrho hcompact
 
 private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
@@ -94,27 +66,8 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
     (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
     IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith only [hz', hd, dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith only [hz', hr]
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
+  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
+    hK hcover hr hd
 
 private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -323,7 +276,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
       (lt_of_le_of_lt (min_le_right _ _) (by linarith)) heps (hW _) hτpos hn hmin' hq hleft
       hright
 
-theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_bounded_threshold
+theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_threshold
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -459,7 +412,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_bou
   obtain ⟨m₀, hm₀⟩ := hqy.exists
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
-  have hbuffer₂ := RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
+  have hbuffer₂ := Topology.RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => hW (f (k m))) hqy hθ₀ (fun m => (hwindow (f (k m))).trans
@@ -505,7 +458,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_bou
         (by linarith only [hm] : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window
+    Topology.RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_slab_window
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim hPhi (fun m => hpinch _)
@@ -568,7 +521,7 @@ private theorem secLower_zero_of_nonnegative_curvatureOperator
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
 
-theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_bounded_threshold
+theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_threshold
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -688,7 +641,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_bounded_t
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_bounded_threshold
+    Topology.RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_threshold
       H time A
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
@@ -840,7 +793,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
             (A i).flow.scalar (time i) (x i).val ≤ B := by
   intro R hR
   by_contra hB
-  have hL1 := RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final_slab_window
+  have hL1 := Topology.RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_window
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   dsimp only at hL1
@@ -906,7 +859,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
       dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_bounded_threshold
+  exact Topology.RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_threshold
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)

@@ -16,20 +16,20 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 theorem exists_section34BigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {e : Section34EdgeIndex 𝒦 𝒦'}
+    (s : SimplexIndex 𝒦 3) {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂} (hB : IsPLCellOn 1 B Bb) (hB' : IsPLCellOn 1 B' Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDB : Dj ∩ fblBd s = B)
     (hDB' : Dj ∩ section34SplitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)

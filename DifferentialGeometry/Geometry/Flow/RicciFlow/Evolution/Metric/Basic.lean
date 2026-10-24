@@ -233,7 +233,6 @@ structure MetricFrameTimeRegularityInFrameOnLocal
       ContDiffOn Real ∞
         (fun t : Real => metricCompInFrame (I := I) S frame t x i j)
         D.carrier
-
   nondegenerateGram :
     InvMetricLocal (I := I) S gInv frame u
   inverseMetricDerivative :

@@ -2,6 +2,7 @@ import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Order.DenselyOrdered
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

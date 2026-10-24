@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem kleinerLott_of_scaled_surjective_SMR {M T : Type*} [m : MetricSpace M] [MetricSpace T]
+theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [MetricSpace T]
     {c : ℝ} (hc : 0 < c) (e : M → T) (he : ∀ x y, dist (e x) (e y) = c * dist x y)
     (hs : Function.Surjective e) {p : M} {q : T} (hp : e p = q) {δ : ℝ} (hδ : 0 < δ)
     (hδ1 : δ < 1) : Nonempty (@KleinerLottApprox M T (m.rescale c hc) _ p q δ) := by
@@ -20,23 +20,23 @@ theorem kleinerLott_of_scaled_surjective_SMR {M T : Type*} [m : MetricSpace M] [
     have hi : e x' ∈ e '' Metric.ball p δ⁻¹ := ⟨x', hm, rfl⟩
     exact (Metric.infDist_le_dist_of_mem hi).trans (by simpa only [dist_self] using hδ.le)
 
-theorem dist_sq_euclideanOne_SMR (a b : ℝ) :
+theorem dist_sq_euclideanOne (a b : ℝ) :
     dist (!₂[a] : EuclideanSpace ℝ (Fin 1)) (!₂[b] : EuclideanSpace ℝ (Fin 1)) ^ 2 =
       (a - b) ^ 2 := by
   rw [dist_eq_norm, EuclideanSpace.norm_sq_eq]
   simp
 
-theorem hasSplitting_real_scaled_SMR {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
+theorem hasSplitting_real_scaled {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     @HasEuclideanSplitting.{0, 0} ℝ ((inferInstance : MetricSpace ℝ).rescale r⁻¹ (inv_pos.mpr hr))
       0 1 δ := by
   refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
-    kleinerLott_of_scaled_surjective_SMR (inv_pos.mpr hr)
+    kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
     (fun x => WithLp.toLp 2 ((!₂[r⁻¹ * x] : EuclideanSpace ℝ (Fin 1)), PUnit.unit)) ?_ ?_
     (p := (0 : ℝ)) (q := WithLp.toLp 2 (0, PUnit.unit)) ?_ hδ hδ1⟩
   · intro x y
     rw [(WithLp.isometry_prodMk_right (E := EuclideanSpace ℝ (Fin 1)) PUnit.unit).dist_eq]
     refine (sq_eq_sq₀ dist_nonneg (by positivity)).mp ?_
-    rw [dist_sq_euclideanOne_SMR, mul_pow, Real.dist_eq, sq_abs]
+    rw [dist_sq_euclideanOne, mul_pow, Real.dist_eq, sq_abs]
     ring
   · rintro ⟨a, u⟩
     refine ⟨r * a 0, ?_⟩
@@ -50,13 +50,13 @@ theorem hasSplitting_real_scaled_SMR {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 
     rw [ha]
   · simp
 
-theorem hasSplitting_euclidean_scaled_SMR (k : ℕ) {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ)
+theorem hasSplitting_euclidean_scaled (k : ℕ) {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ)
     (hδ1 : δ < 1) :
     @HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin k))
       ((inferInstance : MetricSpace (EuclideanSpace ℝ (Fin k))).rescale r⁻¹ (inv_pos.mpr hr))
       0 k δ := by
   refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
-    kleinerLott_of_scaled_surjective_SMR (inv_pos.mpr hr)
+    kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
     (fun x => WithLp.toLp 2 (r⁻¹ • x, PUnit.unit)) ?_ ?_
     (p := (0 : EuclideanSpace ℝ (Fin k))) (q := WithLp.toLp 2 (0, PUnit.unit)) ?_ hδ hδ1⟩
   · intro x y
@@ -70,7 +70,7 @@ theorem hasSplitting_euclidean_scaled_SMR (k : ℕ) {r : ℝ} (hr : 0 < r) {δ :
     rw [smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
   · simp
 
-theorem hasSplitting_halfplane_scaled_SMR {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b) {δ : ℝ}
+theorem hasSplitting_halfplane_scaled {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ < 1) :
     @HasEuclideanSplitting.{0, 0} {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
       ((inferInstance : MetricSpace {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}).rescale r⁻¹
@@ -78,7 +78,7 @@ theorem hasSplitting_halfplane_scaled_SMR {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b
       ⟨EuclideanSpace.single (1 : Fin 2) b, by simpa using hb⟩ 1 δ := by
   have hc : 0 ≤ r⁻¹ := (inv_pos.mpr hr).le
   refine ⟨{t : ℝ // 0 ≤ t}, inferInstance, ⟨r⁻¹ * b, mul_nonneg hc hb⟩,
-    kleinerLott_of_scaled_surjective_SMR (inv_pos.mpr hr)
+    kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
     (fun v => WithLp.toLp 2 ((!₂[r⁻¹ * v.1 0] : EuclideanSpace ℝ (Fin 1)),
       (⟨r⁻¹ * v.1 1, mul_nonneg hc v.2⟩ : {t : ℝ // 0 ≤ t}))) ?_ ?_ ?_ hδ hδ1⟩
   · intro v w
@@ -87,7 +87,7 @@ theorem hasSplitting_halfplane_scaled_SMR {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b
         (⟨r⁻¹ * v.1 1, mul_nonneg hc v.2⟩ : {t : ℝ // 0 ≤ t})))
       (WithLp.toLp 2 ((!₂[r⁻¹ * w.1 0] : EuclideanSpace ℝ (Fin 1)),
         (⟨r⁻¹ * w.1 1, mul_nonneg hc w.2⟩ : {t : ℝ // 0 ≤ t})))
-    have hv := norm_sq_fin_two_SMR (v.1 - w.1)
+    have hv := norm_sq_fin_two (v.1 - w.1)
     have hd : dist v w = ‖v.1 - w.1‖ := by rw [Subtype.dist_eq, dist_eq_norm]
     have h2 : ∀ (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b),
         dist (⟨a, ha⟩ : {t : ℝ // 0 ≤ t}) ⟨b, hb⟩ ^ 2 = (a - b) ^ 2 := by
@@ -95,7 +95,7 @@ theorem hasSplitting_halfplane_scaled_SMR {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b
       rw [Subtype.dist_eq, Real.dist_eq, sq_abs]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd] at h
     refine (sq_eq_sq₀ dist_nonneg (by positivity)).mp ?_
-    rw [h, dist_sq_euclideanOne_SMR, h2, mul_pow, hd, hv]
+    rw [h, dist_sq_euclideanOne, h2, mul_pow, hd, hv]
     simp only [PiLp.sub_apply]
     ring
   · rintro ⟨a, ⟨t, ht⟩⟩
@@ -119,25 +119,25 @@ theorem hasSplitting_halfplane_scaled_SMR {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b
       simp
     · simp
 
-noncomputable def betaRegister_SMR (k : ℕ) : ℝ :=
+noncomputable def betaRegister (k : ℕ) : ℝ :=
   if k = 3 then 3 / 20 else if k = 2 then 1 / 10 else 1 / 20
 
-theorem betaRegister_one_SMR : betaRegister_SMR 1 = 1 / 20 := by norm_num [betaRegister_SMR]
+theorem betaRegister_one : betaRegister 1 = 1 / 20 := by norm_num [betaRegister]
 
-theorem betaRegister_two_SMR : betaRegister_SMR 2 = 1 / 10 := by norm_num [betaRegister_SMR]
+theorem betaRegister_two : betaRegister 2 = 1 / 10 := by norm_num [betaRegister]
 
-theorem betaRegister_three_SMR : betaRegister_SMR 3 = 3 / 20 := by norm_num [betaRegister_SMR]
+theorem betaRegister_three : betaRegister 3 = 3 / 20 := by norm_num [betaRegister]
 
-theorem real_line_scaledSplittingRank_one_SMR :
-    scaledSplittingRank.{0, 0} (fun _ : ℝ => (2 : ℝ)) (fun _ => two_pos) betaRegister_SMR 0 =
+theorem real_line_scaledSplittingRank_one :
+    scaledSplittingRank.{0, 0} (fun _ : ℝ => (2 : ℝ)) (fun _ => two_pos) betaRegister 0 =
       1 := by
   have h1 : @HasEuclideanSplitting.{0, 0} ℝ
       ((inferInstance : MetricSpace ℝ).rescale 2⁻¹ (inv_pos.mpr two_pos)) 0 1
-      (betaRegister_SMR 1) := by
-    rw [betaRegister_one_SMR]
-    exact hasSplitting_real_scaled_SMR two_pos (by norm_num) (by norm_num)
-  refine scaledSplittingRank_eq_one_of_line_ball_SMR (εm := 0) h1
-    (by rw [betaRegister_two_SMR]; norm_num) (by rw [betaRegister_three_SMR]) (by norm_num)
+      (betaRegister 1) := by
+    rw [betaRegister_one]
+    exact hasSplitting_real_scaled two_pos (by norm_num) (by norm_num)
+  refine scaledSplittingRank_eq_one_of_line_ball (εm := 0) h1
+    (by rw [betaRegister_two]; norm_num) (by rw [betaRegister_three]) (by norm_num)
     (fun x => x / 2) ?_
   intro x y _ _
   change |((2 : ℝ)⁻¹ * dist x y - |x / 2 - y / 2|)| ≤ 0
@@ -145,57 +145,57 @@ theorem real_line_scaledSplittingRank_one_SMR :
   have h0 : (2 : ℝ)⁻¹ * |x - y| - |x - y| / 2 = 0 := by ring
   rw [h0, abs_zero]
 
-theorem euclidean_plane_scaled_dist_SMR (x y : EuclideanSpace ℝ (Fin 2)) :
+theorem euclidean_plane_scaled_dist (x y : EuclideanSpace ℝ (Fin 2)) :
     |((2 : ℝ)⁻¹ * dist x y - ‖(2 : ℝ)⁻¹ • x - (2 : ℝ)⁻¹ • y‖)| ≤ 0 := by
   rw [dist_eq_norm, ← smul_sub, norm_smul]
   simp
 
-theorem euclidean_plane_scaledSplittingRank_two_SMR :
+theorem euclidean_plane_scaledSplittingRank_two :
     scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
-      betaRegister_SMR 0 = 2 := by
+      betaRegister 0 = 2 := by
   have h2 : @HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin 2))
       ((inferInstance : MetricSpace (EuclideanSpace ℝ (Fin 2))).rescale 2⁻¹
-        (inv_pos.mpr two_pos)) 0 2 (betaRegister_SMR 2) := by
-    rw [betaRegister_two_SMR]
-    exact hasSplitting_euclidean_scaled_SMR 2 two_pos (by norm_num) (by norm_num)
-  exact scaledSplittingRank_eq_two_of_planar_ball_SMR (εm := 0) h2
-    (by rw [betaRegister_three_SMR]) (by norm_num) (fun x => (2 : ℝ)⁻¹ • x)
-    (fun x y _ _ => euclidean_plane_scaled_dist_SMR x y)
+        (inv_pos.mpr two_pos)) 0 2 (betaRegister 2) := by
+    rw [betaRegister_two]
+    exact hasSplitting_euclidean_scaled 2 two_pos (by norm_num) (by norm_num)
+  exact scaledSplittingRank_eq_two_of_planar_ball (εm := 0) h2
+    (by rw [betaRegister_three]) (by norm_num) (fun x => (2 : ℝ)⁻¹ • x)
+    (fun x y _ _ => euclidean_plane_scaled_dist x y)
 
-theorem euclidean_plane_scaledSplittingRank_le_two_SMR :
+theorem euclidean_plane_scaledSplittingRank_le_two :
     scaledSplittingRank.{0, 0} (fun _ : EuclideanSpace ℝ (Fin 2) => (2 : ℝ)) (fun _ => two_pos)
-      betaRegister_SMR 0 ≤ 2 :=
-  scaledSplittingRank_le_two_of_planar_ball_SMR (εm := 0) (by rw [betaRegister_three_SMR])
-    (by norm_num) (fun x => (2 : ℝ)⁻¹ • x) (fun x y _ _ => euclidean_plane_scaled_dist_SMR x y)
+      betaRegister 0 ≤ 2 :=
+  scaledSplittingRank_le_two_of_planar_ball (εm := 0) (by rw [betaRegister_three])
+    (by norm_num) (fun x => (2 : ℝ)⁻¹ • x) (fun x y _ _ => euclidean_plane_scaled_dist x y)
 
 local notation "HP" => {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
 
-theorem halfplane_scaled_dist_SMR (x y : HP) :
+theorem halfplane_scaled_dist (x y : HP) :
     |((2 : ℝ)⁻¹ * dist x y - ‖(2 : ℝ)⁻¹ • x.1 - (2 : ℝ)⁻¹ • y.1‖)| ≤ 0 := by
   rw [Subtype.dist_eq, dist_eq_norm, ← smul_sub, norm_smul]
   simp
 
-theorem halfplane_boundary_scaledSplittingRank_one_SMR :
-    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister_SMR
+theorem halfplane_boundary_scaledSplittingRank_one :
+    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
       ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ = 1 := by
   have h1 : @HasEuclideanSplitting.{0, 0} HP
       ((inferInstance : MetricSpace HP).rescale 2⁻¹ (inv_pos.mpr two_pos))
-      ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ 1 (betaRegister_SMR 1) := by
-    rw [betaRegister_one_SMR]
-    exact hasSplitting_halfplane_scaled_SMR (b := 1 / 50) two_pos (by norm_num) (by norm_num)
+      ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ 1 (betaRegister 1) := by
+    rw [betaRegister_one]
+    exact hasSplitting_halfplane_scaled (b := 1 / 50) two_pos (by norm_num) (by norm_num)
       (by norm_num)
-  refine scaledSplittingRank_eq_one_of_halfplane_boundary_SMR (εm := 0) (h := 1 / 100) h1
-    (by rw [betaRegister_two_SMR]; norm_num) (by rw [betaRegister_three_SMR]) (by norm_num)
-    (fun x => (2 : ℝ)⁻¹ • x.1) (fun x y _ _ => halfplane_scaled_dist_SMR x y)
+  refine scaledSplittingRank_eq_one_of_halfplane_boundary (εm := 0) (h := 1 / 100) h1
+    (by rw [betaRegister_two]; norm_num) (by rw [betaRegister_three]) (by norm_num)
+    (fun x => (2 : ℝ)⁻¹ • x.1) (fun x y _ _ => halfplane_scaled_dist x y)
     (fun x _ => ?_) (by norm_num) (by norm_num) (by simp) (by simp; norm_num)
   simpa using mul_nonneg (inv_nonneg.mpr (by norm_num : (0 : ℝ) ≤ 2)) x.2
 
-theorem halfplane_boundary_scaledSplittingRank_le_one_SMR :
-    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister_SMR
+theorem halfplane_boundary_scaledSplittingRank_le_one :
+    scaledSplittingRank.{0, 0} (fun _ : HP => (2 : ℝ)) (fun _ => two_pos) betaRegister
       ⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ ≤ 1 := by
-  refine scaledSplittingRank_le_one_of_halfplane_boundary_SMR (εm := 0) (h := 1 / 100)
-    (by rw [betaRegister_two_SMR]; norm_num) (by rw [betaRegister_three_SMR]) (by norm_num)
-    (fun x => (2 : ℝ)⁻¹ • x.1) (fun x y _ _ => halfplane_scaled_dist_SMR x y)
+  refine scaledSplittingRank_le_one_of_halfplane_boundary (εm := 0) (h := 1 / 100)
+    (by rw [betaRegister_two]; norm_num) (by rw [betaRegister_three]) (by norm_num)
+    (fun x => (2 : ℝ)⁻¹ • x.1) (fun x y _ _ => halfplane_scaled_dist x y)
     (fun x _ => ?_) (by norm_num) (by norm_num) (by simp) (by simp; norm_num)
   simpa using mul_nonneg (inv_nonneg.mpr (by norm_num : (0 : ℝ) ≤ 2)) x.2
 

@@ -5,11 +5,11 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem Section34SeamMarkedBandFilling.exists_second_trace_motion_avoiding
+theorem SeamMarkedBandFilling.exists_second_trace_motion_avoiding
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
     (hAs : As ⊆ Cc) {ι : Type*} [Finite ι] {Γ : ι → Set M}
     (hΓ : ∀ i, IsPolyhedralSphere (n := 3) 1 (Γ i))
     (hΓdis : Pairwise fun i j => Disjoint (Γ i) (Γ j)) (hfull : As ∩ Bs = ⋃ i, Γ i)
@@ -62,11 +62,11 @@ theorem Section34SeamMarkedBandFilling.exists_second_trace_motion_avoiding
       (singleton_subset_iff.mpr (interior_subset (hpN k)))))
   exact union_subset (hsub 0) (hsub 1)
 
-theorem Section34SeamMarkedBandFilling.exists_second_trace_motion
+theorem SeamMarkedBandFilling.exists_second_trace_motion
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
     (hAs : As ⊆ Cc) {ι : Type*} [Finite ι] {Γ : ι → Set M}
     (hΓ : ∀ i, IsPolyhedralSphere (n := 3) 1 (Γ i))
     (hΓdis : Pairwise fun i j => Disjoint (Γ i) (Γ j)) (hfull : As ∩ Bs = ⋃ i, Γ i) :

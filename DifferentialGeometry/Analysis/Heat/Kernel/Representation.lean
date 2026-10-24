@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 section
 

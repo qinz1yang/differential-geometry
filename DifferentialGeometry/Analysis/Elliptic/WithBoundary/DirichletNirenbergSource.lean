@@ -43,7 +43,7 @@ private theorem abs_integral_mul_nirenbergTestFunction_chart_le
       (2 * ε)⁻¹ * (∫ z in Ω, (f z)^2) +
       4 * ε * N^2 * (∫ z in tsupport η, (diffQuot k h U z)^2) := by
   exact abs_integral_mul_nirenbergTestFunction_le_local hΩ
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
     (Lp.memLp (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k v)) hf k
     (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k v)
     hη hηc hηb hηd hε h hroom

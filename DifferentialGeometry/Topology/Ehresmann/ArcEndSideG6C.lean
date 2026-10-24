@@ -13,7 +13,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_strictMonoOn_of_deriv_pos_G6C {h : ℝ → ℝ} (hh : ContDiff ℝ 1 h)
+theorem exists_strictMonoOn_of_deriv_pos {h : ℝ → ℝ} (hh : ContDiff ℝ 1 h)
     (h0 : 0 < deriv h 0) : ∃ δ > 0, StrictMonoOn h (Ioo (-δ) δ) := by
   have hc : Continuous (deriv h) := hh.continuous_deriv le_rfl
   have hmem : {r | 0 < deriv h r} ∈ 𝓝 (0 : ℝ) :=
@@ -26,7 +26,7 @@ theorem exists_strictMonoOn_of_deriv_pos_G6C {h : ℝ → ℝ} (hh : ContDiff �
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
   exact hx
 
-theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {B O : Set H}
+theorem exists_side_of_arcEnd {H : Type*} [TopologicalSpace H] [T2Space H] {B O : Set H}
     {s : ℝ → H}
     (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O) {χ : H → ℝ} {δ : ℝ}
     (hδ : 0 < δ) (hmono : StrictMonoOn (χ ∘ s) (Ioo (-δ) δ)) (hχ0 : χ (s 0) = 0) {γ : ℝ → H}
@@ -179,7 +179,7 @@ theorem exists_side_of_arcEnd_G6C {H : Type*} [TopologicalSpace H] [T2Space H] {
     obtain ⟨t, ht, htr⟩ := hivt r hr hcr2
     exact ⟨t, hI ht, by rw [← hg t ht, htr]⟩
 
-theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem exists_side_function {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {B O K N₀ : Set H} {a : H} {σ : EuclideanSpace ℝ (Fin 1) → H} (hσs : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hO : IsOpen O)
     (hrσ : range σ = B ∩ O) (hσ0 : σ 0 = a) {γ : ℝ → H} (hγc : ContinuousOn γ (Icc 0 1))
@@ -225,10 +225,10 @@ theorem exists_side_function_G6C {H : Type*} [NormedAddCommGroup H] [NormedSpace
     have h2 := ℓ.hasFDerivAt.comp_hasDerivAt (0 : ℝ) h1
     exact h2
   obtain ⟨δ₀, hδ₀, hmono⟩ :=
-    exists_strictMonoOn_of_deriv_pos_G6C hhs (by rw [hhd.deriv]; exact hℓw')
+    exists_strictMonoOn_of_deriv_pos hhs (by rw [hhd.deriv]; exact hℓw')
   have hmono' : StrictMonoOn ((fun x => ℓ (x - a)) ∘ s) (Ioo (-δ₀) δ₀) := hmono
   have hχ0 : (fun x => ℓ (x - a)) (s 0) = 0 := by simp only [hs0, sub_self, map_zero]
-  obtain ⟨c, hc, Nγ, hNγ, haNγ, hside⟩ := exists_side_of_arcEnd_G6C hse hO hsr hδ₀ hmono' hχ0
+  obtain ⟨c, hc, Nγ, hNγ, haNγ, hside⟩ := exists_side_of_arcEnd hse hO hsr hδ₀ hmono' hχ0
     hγc hγi hγB (hγ0.trans hs0.symm)
   rw [hs0] at haNγ
   obtain ⟨N₁, hN₁, hN₁s⟩ := hse.isOpen_iff.mp (isOpen_Ioo (a := -δ₀) (b := δ₀))

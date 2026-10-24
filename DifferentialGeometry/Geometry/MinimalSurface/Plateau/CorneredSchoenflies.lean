@@ -9,8 +9,8 @@ open scoped Topology ContDiff Manifold NNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-theorem BilipschitzOn_R13.comp_R13 {f g : ℂ → ℂ} {S T : Set ℂ} (hg : BilipschitzOn_R13 g T)
-    (hf : BilipschitzOn_R13 f S) (hST : MapsTo f S T) : BilipschitzOn_R13 (g ∘ f) S := by
+theorem BilipschitzOn.comp {f g : ℂ → ℂ} {S T : Set ℂ} (hg : BilipschitzOn g T)
+    (hf : BilipschitzOn f S) (hST : MapsTo f S T) : BilipschitzOn (g ∘ f) S := by
   obtain ⟨K₁, hK₁⟩ := hf
   obtain ⟨K₂, hK₂⟩ := hg
   refine ⟨K₂ * K₁, fun x hx y hy => ⟨?_, ?_⟩⟩
@@ -26,9 +26,9 @@ theorem BilipschitzOn_R13.comp_R13 {f g : ℂ → ℂ} {S T : Set ℂ} (hg : Bil
       _ = ((K₂ * K₁ : ℝ≥0) : ℝ) * dist ((g ∘ f) x) ((g ∘ f) y) := by
         simp only [Function.comp_apply]; push_cast; ring
 
-theorem BilipschitzOn_R13.inv_R13 {f : ℂ → ℂ} {S T : Set ℂ} (hf : BilipschitzOn_R13 f S)
+theorem BilipschitzOn.inv {f : ℂ → ℂ} {S T : Set ℂ} (hf : BilipschitzOn f S)
     (hbij : BijOn f S T) :
-    BilipschitzOn_R13 (Function.invFunOn f S) T ∧ BijOn (Function.invFunOn f S) T S := by
+    BilipschitzOn (Function.invFunOn f S) T ∧ BijOn (Function.invFunOn f S) T S := by
   obtain ⟨K, hK⟩ := hf
   have hmaps : MapsTo (Function.invFunOn f S) T S := hbij.surjOn.mapsTo_invFunOn
   have hright : ∀ y ∈ T, f (Function.invFunOn f S y) = y :=
@@ -38,79 +38,79 @@ theorem BilipschitzOn_R13.inv_R13 {f : ℂ → ℂ} {S T : Set ℂ} (hf : Bilips
   rw [hright x hx, hright y hy] at h
   exact ⟨h.2, h.1⟩
 
-theorem invFunOn_eq_of_injOn_R13 {f : ℂ → ℂ} {S : Set ℂ} (hf : InjOn f S) {x : ℂ} (hx : x ∈ S) :
+theorem invFunOn_eq_of_injOn {f : ℂ → ℂ} {S : Set ℂ} (hf : InjOn f S) {x : ℂ} (hx : x ∈ S) :
     Function.invFunOn f S (f x) = x :=
   hf.leftInvOn_invFunOn hx
 
-theorem bijOn_invFunOn_sphere_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
+theorem bijOn_invFunOn_sphere {F : ℂ → ℂ} {Ω : Set ℂ}
     (hinj : InjOn F (Metric.closedBall 0 1)) (hs : BijOn F (Metric.sphere 0 1) (frontier Ω)) :
     BijOn (Function.invFunOn F (Metric.closedBall 0 1)) (frontier Ω) (Metric.sphere 0 1) := by
   have hSD : Metric.sphere (0 : ℂ) 1 ⊆ Metric.closedBall 0 1 := Metric.sphere_subset_closedBall
   refine ⟨?_, ?_, ?_⟩
   · intro y hy
     obtain ⟨ξ, hξ, rfl⟩ := hs.surjOn hy
-    rw [invFunOn_eq_of_injOn_R13 hinj (hSD hξ)]
+    rw [invFunOn_eq_of_injOn hinj (hSD hξ)]
     exact hξ
   · intro y hy y' hy' hyy'
     obtain ⟨ξ, hξ, rfl⟩ := hs.surjOn hy
     obtain ⟨ξ', hξ', rfl⟩ := hs.surjOn hy'
-    rw [invFunOn_eq_of_injOn_R13 hinj (hSD hξ), invFunOn_eq_of_injOn_R13 hinj (hSD hξ')] at hyy'
+    rw [invFunOn_eq_of_injOn hinj (hSD hξ), invFunOn_eq_of_injOn hinj (hSD hξ')] at hyy'
     rw [hyy']
   · intro ξ hξ
-    exact ⟨F ξ, hs.mapsTo hξ, invFunOn_eq_of_injOn_R13 hinj (hSD hξ)⟩
+    exact ⟨F ξ, hs.mapsTo hξ, invFunOn_eq_of_injOn hinj (hSD hξ)⟩
 
-def schoenfliesBoundary_R13 (F₁ F₂ b : ℂ → ℂ) (ξ : ℂ) : ℂ :=
+def schoenfliesBoundary (F₁ F₂ b : ℂ → ℂ) (ξ : ℂ) : ℂ :=
   Function.invFunOn F₁ (Metric.closedBall 0 1) (b (F₂ ξ))
 
-def schoenfliesMap_R13 (F₁ F₂ b : ℂ → ℂ) (y : ℂ) : ℂ :=
-  F₁ (radialExtension_R13 (schoenfliesBoundary_R13 F₁ F₂ b)
+def schoenfliesMap (F₁ F₂ b : ℂ → ℂ) (y : ℂ) : ℂ :=
+  F₁ (radialExtension (schoenfliesBoundary F₁ F₂ b)
     (Function.invFunOn F₂ (Metric.closedBall 0 1) y))
 
-theorem schoenfliesMap_global_R13 {Ω₁ Ω₂ : Set ℂ} {F₁ F₂ b : ℂ → ℂ}
-    (hF₁ : BilipschitzOn_R13 F₁ (Metric.closedBall 0 1))
+theorem schoenfliesMap_global {Ω₁ Ω₂ : Set ℂ} {F₁ F₂ b : ℂ → ℂ}
+    (hF₁ : BilipschitzOn F₁ (Metric.closedBall 0 1))
     (hF₁b : BijOn F₁ (Metric.closedBall 0 1) Ω₁)
     (hF₁s : BijOn F₁ (Metric.sphere 0 1) (frontier Ω₁))
-    (hF₂ : BilipschitzOn_R13 F₂ (Metric.closedBall 0 1))
+    (hF₂ : BilipschitzOn F₂ (Metric.closedBall 0 1))
     (hF₂b : BijOn F₂ (Metric.closedBall 0 1) Ω₂)
     (hF₂s : BijOn F₂ (Metric.sphere 0 1) (frontier Ω₂))
-    (hb : BilipschitzOn_R13 b (frontier Ω₂)) (hbij : BijOn b (frontier Ω₂) (frontier Ω₁)) :
-    BilipschitzOn_R13 (schoenfliesBoundary_R13 F₁ F₂ b) (Metric.sphere 0 1) ∧
-      BijOn (schoenfliesBoundary_R13 F₁ F₂ b) (Metric.sphere 0 1) (Metric.sphere 0 1) ∧
-      BilipschitzOn_R13 (schoenfliesMap_R13 F₁ F₂ b) Ω₂ ∧
-      BijOn (schoenfliesMap_R13 F₁ F₂ b) Ω₂ Ω₁ ∧
-      EqOn (schoenfliesMap_R13 F₁ F₂ b) b (frontier Ω₂) := by
+    (hb : BilipschitzOn b (frontier Ω₂)) (hbij : BijOn b (frontier Ω₂) (frontier Ω₁)) :
+    BilipschitzOn (schoenfliesBoundary F₁ F₂ b) (Metric.sphere 0 1) ∧
+      BijOn (schoenfliesBoundary F₁ F₂ b) (Metric.sphere 0 1) (Metric.sphere 0 1) ∧
+      BilipschitzOn (schoenfliesMap F₁ F₂ b) Ω₂ ∧
+      BijOn (schoenfliesMap F₁ F₂ b) Ω₂ Ω₁ ∧
+      EqOn (schoenfliesMap F₁ F₂ b) b (frontier Ω₂) := by
   have hSD : Metric.sphere (0 : ℂ) 1 ⊆ Metric.closedBall 0 1 := Metric.sphere_subset_closedBall
   have hfr₁ : frontier Ω₁ ⊆ Ω₁ := by
     intro y hy
     obtain ⟨ξ, hξ, rfl⟩ := hF₁s.surjOn hy
     exact hF₁b.mapsTo (hSD hξ)
-  obtain ⟨hF₁i, hF₁ib⟩ := hF₁.inv_R13 hF₁b
-  obtain ⟨hF₂i, hF₂ib⟩ := hF₂.inv_R13 hF₂b
+  obtain ⟨hF₁i, hF₁ib⟩ := hF₁.inv hF₁b
+  obtain ⟨hF₂i, hF₂ib⟩ := hF₂.inv hF₂b
   have hF₁is : BijOn (Function.invFunOn F₁ (Metric.closedBall 0 1)) (frontier Ω₁)
-      (Metric.sphere 0 1) := bijOn_invFunOn_sphere_R13 hF₁b.injOn hF₁s
-  have hβbij : BijOn (schoenfliesBoundary_R13 F₁ F₂ b) (Metric.sphere 0 1) (Metric.sphere 0 1) :=
+      (Metric.sphere 0 1) := bijOn_invFunOn_sphere hF₁b.injOn hF₁s
+  have hβbij : BijOn (schoenfliesBoundary F₁ F₂ b) (Metric.sphere 0 1) (Metric.sphere 0 1) :=
     hF₁is.comp (hbij.comp hF₂s)
-  have hβ : BilipschitzOn_R13 (schoenfliesBoundary_R13 F₁ F₂ b) (Metric.sphere 0 1) :=
-    (hF₁i.mono hfr₁).comp_R13 (hb.comp_R13 (hF₂.mono hSD) hF₂s.mapsTo)
+  have hβ : BilipschitzOn (schoenfliesBoundary F₁ F₂ b) (Metric.sphere 0 1) :=
+    (hF₁i.mono hfr₁).comp (hb.comp (hF₂.mono hSD) hF₂s.mapsTo)
       (hbij.mapsTo.comp hF₂s.mapsTo)
-  obtain ⟨hE, hEb, hEs⟩ := radial_extension_bilipschitz_R13 hβ hβbij
+  obtain ⟨hE, hEb, hEs⟩ := radial_extension_bilipschitz hβ hβbij
   refine ⟨hβ, hβbij, ?_, ?_, ?_⟩
-  · exact hF₁.comp_R13 (hE.comp_R13 hF₂i hF₂ib.mapsTo) (hEb.mapsTo.comp hF₂ib.mapsTo)
+  · exact hF₁.comp (hE.comp hF₂i hF₂ib.mapsTo) (hEb.mapsTo.comp hF₂ib.mapsTo)
   · exact hF₁b.comp (hEb.comp hF₂ib)
   · intro y hy
     obtain ⟨ξ, hξ, rfl⟩ := hF₂s.surjOn hy
     have h1 : Function.invFunOn F₂ (Metric.closedBall 0 1) (F₂ ξ) = ξ :=
-      invFunOn_eq_of_injOn_R13 hF₂b.injOn (hSD hξ)
-    change F₁ (radialExtension_R13 (schoenfliesBoundary_R13 F₁ F₂ b)
+      invFunOn_eq_of_injOn hF₂b.injOn (hSD hξ)
+    change F₁ (radialExtension (schoenfliesBoundary F₁ F₂ b)
       (Function.invFunOn F₂ (Metric.closedBall 0 1) (F₂ ξ))) = b (F₂ ξ)
     rw [h1, hEs hξ]
     exact hF₁b.surjOn.rightInvOn_invFunOn (hfr₁ (hbij.mapsTo (hF₂s.mapsTo hξ)))
 
-theorem surjective_of_injective_R13 {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
+theorem surjective_of_injective {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
     Function.Surjective L :=
   LinearMap.injective_iff_surjective (f := L.toLinearMap).mp h
 
-theorem fderiv_injective_of_partialDiffeomorph_R13
+theorem fderiv_injective_of_partialDiffeomorph
     (Ψ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ Ψ.source) :
     Function.Injective (fderiv ℝ (Ψ : ℂ → ℂ) x) := by
   have h := ((Ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hx).mfderivToContinuousLinearEquiv
@@ -119,8 +119,8 @@ theorem fderiv_injective_of_partialDiffeomorph_R13
   rw [mfderiv_eq_fderiv] at h
   exact h.injective
 
-theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
-    (hF : BilipschitzOn_R13 F (Metric.closedBall 0 1)) (hFb : BijOn F (Metric.closedBall 0 1) Ω)
+theorem exists_local_inverse {F : ℂ → ℂ} {Ω : Set ℂ}
+    (hF : BilipschitzOn F (Metric.closedBall 0 1)) (hFb : BijOn F (Metric.closedBall 0 1) Ω)
     {ξ : ℂ} (hξ : ξ ∈ Metric.closedBall (0 : ℂ) 1) {V : Set ℂ} (hV : IsOpen V) (hξV : ξ ∈ V)
     (hFs : ContDiffOn ℝ ∞ F V) (hFi : ∀ z ∈ V, Function.Injective (fderiv ℝ F z)) :
     ∃ N : Set ℂ, IsOpen N ∧ F ξ ∈ N ∧ ∃ φ : ℂ → ℂ,
@@ -133,13 +133,13 @@ theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
   have hinv : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) F ξ).IsInvertible := by
     rw [mfderiv_eq_fderiv]
     exact ⟨(LinearEquiv.ofBijective (fderiv ℝ F ξ).toLinearMap
-      ⟨hinj, surjective_of_injective_R13 hinj⟩).toContinuousLinearEquiv, rfl⟩
+      ⟨hinj, surjective_of_injective hinj⟩).toContinuousLinearEquiv, rfl⟩
   obtain ⟨Ψ, hξΨ, hΨ⟩ :=
     DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
       hV hξV (contMDiffOn_iff_contDiffOn.mpr hFs) hinv
   have hleft : ∀ x ∈ Ψ.source, Ψ.symm (Ψ x) = x := fun x hx => Ψ.toPartialEquiv.left_inv hx
   have hright : ∀ y ∈ Ψ.target, Ψ (Ψ.symm y) = y := fun y hy => Ψ.toPartialEquiv.right_inv hy
-  obtain ⟨⟨K, hK⟩, -⟩ := hF.inv_R13 hFb
+  obtain ⟨⟨K, hK⟩, -⟩ := hF.inv hFb
   obtain ⟨ρ', hρ', hρ'sub⟩ := Metric.isOpen_iff.mp (Ψ.open_source.inter hV) ξ ⟨hξΨ, hξV⟩
   have hK1 : (0 : ℝ) < K + 1 := by positivity
   set ρ : ℝ := ρ' / (K + 1) with hρdef
@@ -158,7 +158,7 @@ theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
   · intro y hy
     have hyt : y ∈ Ψ.symm.source := hy.1.1
     refine ⟨(contMDiffOn_iff_contDiffOn.mp Ψ.symm.contMDiffOn_toFun).contDiffAt
-      (Ψ.symm.open_source.mem_nhds hyt), fderiv_injective_of_partialDiffeomorph_R13 Ψ.symm hyt⟩
+      (Ψ.symm.open_source.mem_nhds hyt), fderiv_injective_of_partialDiffeomorph Ψ.symm hyt⟩
   · intro y hy
     exact hy.1.2.2
   · intro y hy
@@ -173,7 +173,7 @@ theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
     have hxD : x ∈ Metric.closedBall (0 : ℂ) 1 := hFb.surjOn.mapsTo_invFunOn hy.2
     have hFx : F x = y := hFb.surjOn.rightInvOn_invFunOn hy.2
     have hξx : Function.invFunOn F (Metric.closedBall 0 1) (F ξ) = ξ :=
-      invFunOn_eq_of_injOn_R13 hFb.injOn hξ
+      invFunOn_eq_of_injOn hFb.injOn hξ
     have hd : dist x ξ ≤ K * dist y (F ξ) := by
       have h := (hK y hy.2 (F ξ) (hFb.mapsTo hξ)).1
       rwa [hξx] at h
@@ -190,7 +190,7 @@ theorem exists_local_inverse_R13 {F : ℂ → ℂ} {Ω : Set ℂ}
     change Ψ.symm y = x
     rw [← hΨx, hleft x hxs]
 
-theorem norm_deriv_le_of_lower_lipschitz_R13 {f g : ℝ → ℂ} {t₀ : ℝ} {D v : ℂ} {K : ℝ}
+theorem norm_deriv_le_of_lower_lipschitz {f g : ℝ → ℂ} {t₀ : ℝ} {D v : ℂ} {K : ℝ}
     (hf : HasDerivAt f D t₀) (hg : HasDerivAt g v t₀)
     (hK : ∀ s, ‖g s - g t₀‖ ≤ K * ‖f s - f t₀‖) : ‖v‖ ≤ K * ‖D‖ := by
   have hf' := (hasDerivAt_iff_tendsto_slope.mp hf).norm
@@ -201,15 +201,15 @@ theorem norm_deriv_le_of_lower_lipschitz_R13 {f g : ℝ → ℂ} {t₀ : ℝ} {D
         mul_le_mul_of_nonneg_left (hK s) (inv_nonneg.mpr (abs_nonneg _))
     _ = K * (|s - t₀|⁻¹ * ‖f s - f t₀‖) := by ring
 
-theorem exists_arc_reparam_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
-    (h : IsCorneredJordanDisk_R13 Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
+theorem exists_arc_reparam {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
+    (h : IsCorneredJordanDisk Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
     {γ : ℝ → ℂ} {t₂ ε₀ : ℝ} (hε₀ : 0 < ε₀) (hγ : ∀ t, γ t ∈ frontier Ω)
     (hγs : ContDiffOn ℝ ∞ γ (Metric.ball t₂ ε₀)) (hγt : γ t₂ = c t₀) :
     ∃ ε > 0, ε ≤ ε₀ ∧ ∃ s : ℝ → ℝ, ContDiffOn ℝ ∞ s (Metric.ball t₂ ε) ∧ s t₂ = t₀ ∧
       ∀ t ∈ Metric.ball t₂ ε, γ t = c (s t) := by
   obtain ⟨Φ, h0, hΦ⟩ := h.exists_seamTube_partialDiffeomorph ht₀
   have hleft : ∀ x ∈ Φ.source, Φ.symm (Φ x) = x := fun x hx => Φ.toPartialEquiv.left_inv hx
-  have hΘ0 : seamTube_R13 c t₀ 0 = c t₀ := by simpa using seamTube_ofReal_R13 c t₀ 0
+  have hΘ0 : seamTube c t₀ 0 = c t₀ := by simpa using seamTube_ofReal c t₀ 0
   have hΦ0 : Φ 0 = c t₀ := (hΦ h0).symm.trans hΘ0
   obtain ⟨r₀, hr₀, hr₀s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (Φ.open_source.mem_nhds h0)
   obtain ⟨κ, hκ, hloc⟩ := h.exists_local_boundary t₀ hr₀
@@ -237,18 +237,18 @@ theorem exists_arc_reparam_R13 {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ
     have hxs : (x : ℂ) ∈ Φ.source := hr₀s (by
       rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
       exact hx.le)
-    have hΦx : Φ (x : ℂ) = γ t := ((hΦ hxs).symm.trans (seamTube_ofReal_R13 c t₀ x)).trans hxc.symm
+    have hΦx : Φ (x : ℂ) = γ t := ((hΦ hxs).symm.trans (seamTube_ofReal c t₀ x)).trans hxc.symm
     change γ t = c (t₀ + (Φ.symm (γ t)).re)
     rw [← hΦx, hleft _ hxs, ofReal_re, hΦx]
     exact hxc
 
-theorem radial_extension_seam_smooth_open_R13 {β : ℂ → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
+theorem radial_extension_seam_smooth_open {β : ℂ → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1))
     (hβs : ContDiffOn ℝ ∞ (fun t : ℝ => β (exp (t * I))) (Ioo (t₀ - ε) (t₀ + ε)))
     (hβ' : deriv (fun t : ℝ => β (exp (t * I))) t₀ ≠ 0) :
     ∃ δ > 0, ∀ z ∈ Metric.ball (exp (t₀ * I)) δ,
-      ContDiffAt ℝ ∞ (radialExtension_R13 β) z ∧
-        Function.Injective (fderiv ℝ (radialExtension_R13 β) z) := by
+      ContDiffAt ℝ ∞ (radialExtension β) z ∧
+        Function.Injective (fderiv ℝ (radialExtension β) z) := by
   set g : ℝ → ℂ := fun t => β (exp (t * I)) with hgdef
   have hIoo : Ioo (t₀ - ε) (t₀ + ε) ∈ 𝓝 t₀ := Ioo_mem_nhds (by linarith) (by linarith)
   have hcont : ContinuousAt (deriv g) t₀ :=
@@ -257,8 +257,8 @@ theorem radial_extension_seam_smooth_open_R13 {β : ℂ → ℂ} {t₀ ε : ℝ}
     (hcont.eventually_ne hβ').and hIoo
   obtain ⟨ε₁, hε₁, hε₁g⟩ := Metric.eventually_nhds_iff.mp hev
   have hξ₀ : ‖exp (t₀ * I)‖ = 1 := norm_exp_ofReal_mul_I t₀
-  have hθc : ContinuousAt (seamAngle_R13 t₀) (exp (t₀ * I)) :=
-    (contDiffAt_seamAngle_R13 t₀ (by simp)).continuousAt
+  have hθc : ContinuousAt (seamAngle t₀) (exp (t₀ * I)) :=
+    (contDiffAt_seamAngle t₀ (by simp)).continuousAt
   obtain ⟨δ₁, hδ₁, hδ₁θ⟩ := Metric.continuousAt_iff.mp hθc ε₁ hε₁
   refine ⟨min δ₁ (1 / 2), lt_min hδ₁ (by norm_num), fun z hz => ?_⟩
   rw [Metric.mem_ball, lt_min_iff] at hz
@@ -269,20 +269,20 @@ theorem radial_extension_seam_smooth_open_R13 {β : ℂ → ℂ} {t₀ ε : ℝ}
     rw [zero_sub, norm_neg, hξ₀] at hzn
     norm_num at hzn
   have hθ := hδ₁θ hz.1
-  rw [seamAngle_self_R13] at hθ
+  rw [seamAngle_self] at hθ
   obtain ⟨hd, hI⟩ := hε₁g hθ
-  have hCD := contDiffAt_radialExtension_seam_R13 hβs h1 h0 hI
-  have hgd : DifferentiableAt ℝ g (seamAngle_R13 t₀ z) :=
+  have hCD := contDiffAt_radialExtension_seam hβs h1 h0 hI
+  have hgd : DifferentiableAt ℝ g (seamAngle t₀ z) :=
     ((hβs.contDiffAt (isOpen_Ioo.mem_nhds hI)).differentiableAt (by simp))
-  exact ⟨hCD, injective_fderiv_radialExtension_R13 hβS h0 (hCD.differentiableAt (by simp))
-    (exp_seamAngle_R13 t₀ h0) hgd hd⟩
+  exact ⟨hCD, injective_fderiv_radialExtension hβS h0 (hCD.differentiableAt (by simp))
+    (exp_seamAngle t₀ h0) hgd hd⟩
 
-theorem exists_ball_contDiffAt_of_finite_R13 {f : ℝ → ℂ} {t₀ : ℝ} (Cb : Finset ℝ)
+theorem exists_ball_contDiffAt_of_finite {f : ℝ → ℂ} {t₀ : ℝ} (Cb : Finset ℝ)
     (hpw : ∀ t, (∀ s ∈ Cb, ∀ m : ℤ, t ≠ s + m) → ContDiffAt ℝ ∞ f t)
     (ht₀ : ContDiffAt ℝ ∞ f t₀) : ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ContDiffAt ℝ ∞ f t := by
   classical
   let Cb' : Finset ℝ := Cb.filter fun s => ∀ m : ℤ, t₀ ≠ s + m
-  obtain ⟨ε, hε, hnc⟩ := IsCorneredJordanDisk_R13.exists_ball_noncorner Cb'
+  obtain ⟨ε, hε, hnc⟩ := IsCorneredJordanDisk.exists_ball_noncorner Cb'
     (fun s hs => (Finset.mem_filter.mp hs).2)
   refine ⟨min ε (1 / 2), lt_min hε (by norm_num), fun t ht => ?_⟩
   by_cases htt : t = t₀
@@ -307,33 +307,33 @@ theorem exists_ball_contDiffAt_of_finite_R13 {f : ℝ → ℂ} {t₀ : ℝ} (Cb 
       omega
     exact htt (hm.trans (this ▸ hm₀.symm))
 
-theorem bilipschitz_schoenflies_seam_of_straightening_R13
-    {Ω₁ Ω₂ : Set ℂ} {c₂ : ℝ → ℂ} {C₂ : Finset ℝ} (h₂ : IsCorneredJordanDisk_R13 Ω₂ c₂ C₂)
-    {b : ℂ → ℂ} (hb : BilipschitzOn_R13 b (frontier Ω₂))
+theorem bilipschitz_schoenflies_seam_of_straightening
+    {Ω₁ Ω₂ : Set ℂ} {c₂ : ℝ → ℂ} {C₂ : Finset ℝ} (h₂ : IsCorneredJordanDisk Ω₂ c₂ C₂)
+    {b : ℂ → ℂ} (hb : BilipschitzOn b (frontier Ω₂))
     (hbij : BijOn b (frontier Ω₂) (frontier Ω₁))
     (hbpw : ∃ Cb : Finset ℝ, ∀ t, (∀ s ∈ Cb, ∀ m : ℤ, t ≠ s + m) → ContDiffAt ℝ ∞ (b ∘ c₂) t)
     {t₀ : ℝ} (ht₀ : ∀ s ∈ C₂, ∀ m : ℤ, t₀ ≠ s + m) (hbt₀ : ContDiffAt ℝ ∞ (b ∘ c₂) t₀)
-    {F₁ : ℂ → ℂ} (hF₁ : BilipschitzOn_R13 F₁ (Metric.closedBall 0 1))
+    {F₁ : ℂ → ℂ} (hF₁ : BilipschitzOn F₁ (Metric.closedBall 0 1))
     (hF₁b : BijOn F₁ (Metric.closedBall 0 1) Ω₁)
     (hF₁s : BijOn F₁ (Metric.sphere 0 1) (frontier Ω₁))
     {ξ₁ : ℂ} (hξ₁ : ξ₁ ∈ Metric.sphere (0 : ℂ) 1) (hF₁ξ : F₁ ξ₁ = b (c₂ t₀))
     {V₁ : Set ℂ} (hV₁ : IsOpen V₁) (hξV₁ : ξ₁ ∈ V₁) (hF₁sm : ContDiffOn ℝ ∞ F₁ V₁)
     (hF₁i : ∀ z ∈ V₁, Function.Injective (fderiv ℝ F₁ z))
-    {F₂ : ℂ → ℂ} (hF₂ : BilipschitzOn_R13 F₂ (Metric.closedBall 0 1))
+    {F₂ : ℂ → ℂ} (hF₂ : BilipschitzOn F₂ (Metric.closedBall 0 1))
     (hF₂b : BijOn F₂ (Metric.closedBall 0 1) Ω₂)
     (hF₂s : BijOn F₂ (Metric.sphere 0 1) (frontier Ω₂))
     {ξ₂ : ℂ} (hξ₂ : ξ₂ ∈ Metric.sphere (0 : ℂ) 1) (hF₂ξ : F₂ ξ₂ = c₂ t₀)
     {V₂ : Set ℂ} (hV₂ : IsOpen V₂) (hξV₂ : ξ₂ ∈ V₂) (hF₂sm : ContDiffOn ℝ ∞ F₂ V₂)
     (hF₂i : ∀ z ∈ V₂, Function.Injective (fderiv ℝ F₂ z)) :
-    ∃ B : ℂ → ℂ, BilipschitzOn_R13 B Ω₂ ∧ BijOn B Ω₂ Ω₁ ∧ EqOn B b (frontier Ω₂) ∧
+    ∃ B : ℂ → ℂ, BilipschitzOn B Ω₂ ∧ BijOn B Ω₂ Ω₁ ∧ EqOn B b (frontier Ω₂) ∧
       ∃ δ > 0, ContDiffOn ℝ ∞ B (Metric.ball (c₂ t₀) δ ∩ Ω₂) ∧
         ∀ z ∈ Metric.ball (c₂ t₀) δ ∩ Ω₂, Function.Injective (fderivWithin ℝ B Ω₂ z) := by
   classical
   set w : ℂ := c₂ t₀ with hwdef
-  set β : ℂ → ℂ := schoenfliesBoundary_R13 F₁ F₂ b with hβdef
+  set β : ℂ → ℂ := schoenfliesBoundary F₁ F₂ b with hβdef
   obtain ⟨-, hβbij, hBL, hBb, hBeq⟩ :=
-    schoenfliesMap_global_R13 hF₁ hF₁b hF₁s hF₂ hF₂b hF₂s hb hbij
-  refine ⟨schoenfliesMap_R13 F₁ F₂ b, hBL, hBb, hBeq, ?_⟩
+    schoenfliesMap_global hF₁ hF₁b hF₁s hF₂ hF₂b hF₂s hb hbij
+  refine ⟨schoenfliesMap F₁ F₂ b, hBL, hBb, hBeq, ?_⟩
   have hSD : Metric.sphere (0 : ℂ) 1 ⊆ Metric.closedBall 0 1 := Metric.sphere_subset_closedBall
   have hfr₁ : frontier Ω₁ ⊆ Ω₁ := by
     intro y hy
@@ -341,10 +341,10 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     exact hF₁b.mapsTo (hSD hξ)
   have hwfr : w ∈ frontier Ω₂ := by rw [h₂.2.2.1]; exact mem_range_self t₀
   obtain ⟨N₂, hN₂, hwN₂, φ₂, hφ₂, hφ₂V, hFφ₂, hφ₂w, hφ₂c⟩ :=
-    exists_local_inverse_R13 hF₂ hF₂b (hSD hξ₂) hV₂ hξV₂ hF₂sm hF₂i
+    exists_local_inverse hF₂ hF₂b (hSD hξ₂) hV₂ hξV₂ hF₂sm hF₂i
   rw [hF₂ξ] at hwN₂ hφ₂w
   obtain ⟨N₁, hN₁, hbwN₁, φ₁, hφ₁, -, -, hφ₁bw, hφ₁c⟩ :=
-    exists_local_inverse_R13 hF₁ hF₁b (hSD hξ₁) hV₁ hξV₁ hF₁sm hF₁i
+    exists_local_inverse hF₁ hF₁b (hSD hξ₁) hV₁ hξV₁ hF₁sm hF₁i
   rw [hF₁ξ] at hbwN₁ hφ₁bw
   set t₂ : ℝ := arg ξ₂ with ht₂def
   have hξ₂e : exp (t₂ * I) = ξ₂ := by
@@ -364,9 +364,9 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
   have hγt : γ t₂ = c₂ t₀ := by
     change F₂ (exp (t₂ * I)) = c₂ t₀
     rw [hξ₂e, hF₂ξ]
-  obtain ⟨ε₁, hε₁, hε₁le, sp, hsp, hspt, hγsp⟩ := exists_arc_reparam_R13 h₂ ht₀ hε₀ hγfr hγs hγt
+  obtain ⟨ε₁, hε₁, hε₁le, sp, hsp, hspt, hγsp⟩ := exists_arc_reparam h₂ ht₀ hε₀ hγfr hγs hγt
   obtain ⟨Cb, hCb⟩ := hbpw
-  obtain ⟨εb, hεb, hbsm⟩ := exists_ball_contDiffAt_of_finite_R13 Cb hCb hbt₀
+  obtain ⟨εb, hεb, hbsm⟩ := exists_ball_contDiffAt_of_finite Cb hCb hbt₀
   have hspc : ContinuousAt sp t₂ := (hsp.contDiffAt (Metric.ball_mem_nhds t₂ hε₁)).continuousAt
   have hbcc : ContinuousAt (b ∘ c₂ ∘ sp) t₂ := by
     have h1 : ContinuousAt (b ∘ c₂) (sp t₂) := by
@@ -407,7 +407,7 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
   have hbcd : DifferentiableAt ℝ (b ∘ c₂) t₀ := hbt₀.differentiableAt (by simp)
   have hD : deriv (b ∘ c₂) t₀ ≠ 0 := by
     obtain ⟨K, hK⟩ := hb
-    have hle := norm_deriv_le_of_lower_lipschitz_R13 (K := K) hbcd.hasDerivAt hc₂d.hasDerivAt
+    have hle := norm_deriv_le_of_lower_lipschitz (K := K) hbcd.hasDerivAt hc₂d.hasDerivAt
       (fun s => by
         have hs : c₂ s ∈ frontier Ω₂ := by rw [h₂.2.2.1]; exact mem_range_self s
         have h := (hK _ hs _ hwfr).2
@@ -460,14 +460,14 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
     intro h0
     have h3 := (hφ₁ _ hbwN₁).2 (h0.trans (map_zero _).symm)
     exact smul_ne_zero hsp' hD h3
-  obtain ⟨δE, hδE, hE⟩ := radial_extension_seam_smooth_open_R13 hε₂ hβbij.mapsTo hβs hβ'
+  obtain ⟨δE, hδE, hE⟩ := radial_extension_seam_smooth_open hε₂ hβbij.mapsTo hβs hβ'
   rw [hξ₂e] at hE
-  set E : ℂ → ℂ := radialExtension_R13 β with hEdef
+  set E : ℂ → ℂ := radialExtension β with hEdef
   have hEξ₂ : E ξ₂ = ξ₁ := by
-    rw [hEdef, radialExtension_eqOn_sphere_R13 β hξ₂]
+    rw [hEdef, radialExtension_eqOn_sphere β hξ₂]
     change Function.invFunOn F₁ (Metric.closedBall 0 1) (b (F₂ ξ₂)) = ξ₁
     rw [hF₂ξ, ← hF₁ξ]
-    exact invFunOn_eq_of_injOn_R13 hF₁b.injOn (hSD hξ₁)
+    exact invFunOn_eq_of_injOn hF₁b.injOn (hSD hξ₁)
   have hEc : ContinuousAt E ξ₂ := (hE ξ₂ (Metric.mem_ball_self hδE)).1.continuousAt
   obtain ⟨δa, hδa, hδasub⟩ := Metric.mem_nhds_iff.mp
     (hEc.preimage_mem_nhds (by rw [hEξ₂]; exact hV₁.mem_nhds hξV₁))
@@ -498,14 +498,14 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
       rfl
     rw [hcomp]
     exact (hF₁i _ h3).comp (hEa.2.comp hφa.2)
-  have heqB : ∀ y ∈ Metric.ball w δ ∩ Ω₂, schoenfliesMap_R13 F₁ F₂ b y = Bt y := by
+  have heqB : ∀ y ∈ Metric.ball w δ ∩ Ω₂, schoenfliesMap F₁ F₂ b y = Bt y := by
     intro y hy
     change F₁ (E (Function.invFunOn F₂ (Metric.closedBall 0 1) y)) = F₁ (E (φ₂ y))
     rw [hφ₂c y ⟨(hpt y hy.1).1, hy.2⟩]
   refine ⟨δ, hδ, fun y hy => ((hBt y hy.1).1.contDiffWithinAt).congr
     (fun y' hy' => heqB y' hy') (heqB y hy), ?_⟩
   intro y hy
-  have hev : schoenfliesMap_R13 F₁ F₂ b =ᶠ[𝓝[Ω₂] y] Bt := by
+  have hev : schoenfliesMap F₁ F₂ b =ᶠ[𝓝[Ω₂] y] Bt := by
     filter_upwards [self_mem_nhdsWithin,
       mem_nhdsWithin_of_mem_nhds (Metric.isOpen_ball.mem_nhds hy.1)] with y' h1 h2
     exact heqB y' ⟨h2, h1⟩
@@ -523,7 +523,7 @@ theorem bilipschitz_schoenflies_seam_of_straightening_R13
       uniqueDiffOn_convex (convex_closedBall 0 1)
         ⟨0, by rw [interior_closedBall _ one_ne_zero]; simp⟩ _ hxD
     have h := hd.hasFDerivAt.hasFDerivWithinAt.uniqueDiffWithinAt hDu
-      (surjective_of_injective_R13 (hF₂i _ hxV)).denseRange
+      (surjective_of_injective (hF₂i _ hxV)).denseRange
     rwa [hF₂b.image_eq, hFx] at h
   rw [((hBt y hy.1).1.differentiableAt (by simp)).fderivWithin huniq]
   exact (hBt y hy.1).2

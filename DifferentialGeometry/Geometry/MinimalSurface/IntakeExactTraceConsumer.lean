@@ -13,7 +13,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-theorem exists_exact_trace_attainer_of_weakly_monotone_IM
+theorem exists_exact_trace_attainer_of_weakly_monotone
     (g : SmoothRiemannianMetric (𝓡 3) M)
     {W : Set M} {γ : freeLoop M} {u : C(closedDisk, M)}
     {σ : C(loopCircle, loopCircle)}

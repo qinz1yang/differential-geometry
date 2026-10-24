@@ -16,7 +16,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem isOpen_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem isOpen_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
     IsOpen {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
@@ -37,11 +37,11 @@ theorem isOpen_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(�
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)}ᶜ ∈ 𝓝 z := hcl.isOpen_compl.mem_nhds hzF
   have h2 : ball (0 : ℂ) ρ ∈ 𝓝 z := isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hzρ)
   filter_upwards [h1, h2] with w hw1 hw2
-  refine ⟨ball_subset_ball hρ1.le hw2, ?_⟩
+  refine ⟨_root_.Metric.ball_subset_ball hρ1.le hw2, ?_⟩
   by_contra hni
   exact hw1 ⟨ball_subset_closedBall hw2, hni⟩
 
-theorem countable_morrey_branch_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem countable_morrey_branch [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
     (ball (0 : ℂ) 1 \ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
@@ -68,13 +68,13 @@ theorem countable_morrey_branch_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(
   exact (hu.finite_not_injective_mfderiv_of_isCompact hΓ (isCompact_closedBall _ _)
     (closedBall_subset_ball hρ1)).countable
 
-theorem isPreconnected_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem isPreconnected_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
     IsPreconnected {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} := by
-  have h := isPreconnected_ball_diff_countable_R5 (c := 0) (r := 1)
-    (countable_morrey_branch_R5 hu hΓ)
+  have h := isPreconnected_ball_diff_countable (c := 0) (r := 1)
+    (countable_morrey_branch hu hΓ)
   convert h using 1
   ext z
   constructor
@@ -84,19 +84,19 @@ theorem isPreconnected_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric
     by_contra hz
     exact hzn ⟨hzB, hz⟩
 
-theorem nonempty_inter_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem nonempty_inter_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {O : Set ℂ} (hO : IsOpen O) (hOne : O.Nonempty)
     (hOB : O ⊆ ball (0 : ℂ) 1) :
     (O ∩ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)}).Nonempty := by
-  have hdense := (countable_morrey_branch_R5 hu hΓ).dense_compl ℝ
+  have hdense := (countable_morrey_branch hu hΓ).dense_compl ℝ
   obtain ⟨z, hzO, hzc⟩ := hdense.inter_open_nonempty O hO hOne
   refine ⟨z, hzO, ?_⟩
   by_contra hz
   exact hzc ⟨hOB hzO, hz⟩
 
-theorem exists_morrey_local_factor_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem exists_morrey_local_factor {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -112,7 +112,7 @@ theorem exists_morrey_local_factor_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M
         Filter.map (diskExtension u) (𝓝 z') = Filter.map (diskExtension q) (𝓝 (Φ z')) ∧
         Injective (fderiv ℝ Φ z') ∧ ConformalAt Φ z' := by
   obtain ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, hΦmaps, hfac⟩ :=
-    exists_local_factor_R5 isOpen_ball isOpen_ball hu.smoothInterior hq.smoothInterior hz hW
+    exists_local_factor isOpen_ball isOpen_ball hu.smoothInterior hq.smoothInterior hz hW
       (hVrank W hW) hval hgerm hO
   refine ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, hΦmaps, hfac, ?_⟩
   intro z' hz' hzi
@@ -120,12 +120,12 @@ theorem exists_morrey_local_factor_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hVd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) (Φ z') :=
     (hq.smoothInterior.contMDiffAt (isOpen_ball.mem_nhds hΦB)).mdifferentiableAt (by simp)
   have hdinj : Injective (fderiv ℝ Φ z') :=
-    injective_fderiv_of_local_factor_R5 hNo hz' hΦ hfac hVd hzi
-  refine ⟨map_nhds_eq_of_local_factor_R5 hNo hz' hΦ hfac hdinj, hdinj, ?_⟩
-  exact conformalAt_of_local_factor_R5 g hNo hz' hΦ hfac hVd hzi (hVrank _ hΦB)
+    injective_fderiv_of_local_factor hNo hz' hΦ hfac hVd hzi
+  refine ⟨map_nhds_eq_of_local_factor hNo hz' hΦ hfac hdinj, hdinj, ?_⟩
+  exact conformalAt_of_local_factor g hNo hz' hΦ hfac hVd hzi (hVrank _ hΦB)
     (hu.conformal z' (hNB hz')) (hq.conformal _ hΦB)
 
-theorem eq_of_map_nhds_eq_of_coincidentGermPairs_R5 {q : C(closedDisk, M)}
+theorem eq_of_map_nhds_eq_of_coincidentGermPairs {q : C(closedDisk, M)}
     (hcoin : coincidentGermPairs (q : closedDisk → M) = ∅) {W W' : ℂ}
     (hW : W ∈ ball (0 : ℂ) 1) (hW' : W' ∈ ball (0 : ℂ) 1)
     (hval : diskExtension q W = diskExtension q W')
@@ -140,8 +140,8 @@ theorem eq_of_map_nhds_eq_of_coincidentGermPairs_R5 {q : C(closedDisk, M)}
       have h2 := diskExtension_coe (q : closedDisk → M) y
       rw [← h1, ← h2]
       exact hval
-    · rw [map_nhds_closedDisk_eq_diskExtension_R3B (q : closedDisk → M) x hW,
-        map_nhds_closedDisk_eq_diskExtension_R3B (q : closedDisk → M) y hW']
+    · rw [map_nhds_closedDisk_eq_diskExtension (q : closedDisk → M) x hW,
+        map_nhds_closedDisk_eq_diskExtension (q : closedDisk → M) y hW']
       exact hgerm
   rw [hcoin] at hmem
   exact hmem

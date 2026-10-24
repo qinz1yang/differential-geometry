@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.seed_firstExit_of_moving_good_CXSP (H : ObservedHistory.{u})
+theorem ObservedHistory.seed_firstExit_of_moving_good (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -54,11 +54,11 @@ theorem ObservedHistory.seed_firstExit_of_moving_good_CXSP (H : ObservedHistory.
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf ((H.event j).incoming.flow.base.metric t)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (t - u)) := by
-  have hcontrols := H.incoming_controls_of_moving_good_CXSP haT seedTrace hgood
+  have hcontrols := H.incoming_controls_of_moving_good haT seedTrace hgood
     j h1 h2 hja htj hseedA htT
   have hB : 0 < B := ENNReal.ofReal_pos.mp (bot_le.trans_lt hmargin)
   have hBρ : B ≤ ρ := (le_add_of_nonneg_right (by positivity)).trans hregion
-  refine H.seed_firstExit_of_local_controls_CXSP haT hsmall hclock seedTrace ha₀ hpin
+  refine H.seed_firstExit_of_local_controls haT hsmall hclock seedTrace ha₀ hpin
     j h1 h2 x hQ ha hat hja htj hseedA htT hM hqM hscalar htime hℓ hspace
     hKℓ hℓr hKr hKC hmargin ?_ ?_
   · intro u hu hd hR

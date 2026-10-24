@@ -401,7 +401,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le
         (curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e z t)
     rw [g.symm (γ t)]
-    rw [← rm04_eq_inner_riem (I := I) g (γ t)
+    rw [← eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
       (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)]
     exact hsec t ht (perpFrameLift (I := I) e z t)

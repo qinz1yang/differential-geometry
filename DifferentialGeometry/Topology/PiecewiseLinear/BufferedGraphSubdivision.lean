@@ -19,22 +19,22 @@ theorem exists_graph_subdivision_with_image_diameter_and_buffer_control
     (hU : IsOpen U) (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (h𝒦 : IsCombinatorialManifold 3 𝒦.complex) (hW : IsOpen W)
     (hΓW : graphSkeletonSpace 𝒦 ⊆ W) (hh : ContinuousOn h U)
-    (B : Section34SimplexIndex 𝒦 3 → Set M₁) (hB : ∀ s, IsOpen (B s))
+    (B : SimplexIndex 𝒦 3 → Set M₁) (hB : ∀ s, IsOpen (B s))
     (hrim : ∀ s, simplexRim 𝒦 s.1 ⊆ B s)
     (ψ : M₁ → ℝ) (hψc : ContinuousOn ψ U) (hψpos : ∀ x ∈ U, 0 < ψ x) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, Section34CarrierSupport 𝒦' w.1 ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, CarrierSupport 𝒦' w.1 ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
-      (∀ w : Section34VertexIndex 𝒦 𝒦', Section34CarrierSupport 𝒦' w.1 ⊆ W) ∧
-      (∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-        Section34Incident w.1 s.1 → Section34CarrierSupport 𝒦' w.1 ⊆ B s) ∧
-      ∀ s ∈ 𝒦'.complex.faces, ∀ x ∈ Section34CarrierSupport 𝒦' s,
-        ∀ y ∈ Section34CarrierSupport 𝒦' s, ∀ z ∈ Section34CarrierSupport 𝒦' s,
+      (∀ w : VertexIndex 𝒦 𝒦', CarrierSupport 𝒦' w.1 ⊆ W) ∧
+      (∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+        Incident w.1 s.1 → CarrierSupport 𝒦' w.1 ⊆ B s) ∧
+      ∀ s ∈ 𝒦'.complex.faces, ∀ x ∈ CarrierSupport 𝒦' s,
+        ∀ y ∈ CarrierSupport 𝒦' s, ∀ z ∈ CarrierSupport 𝒦' s,
           dist (h y) (h z) < ψ x := by
   let O : U → Set M₁ := fun p =>
     (U ∩ h ⁻¹' Metric.ball (h p) (ψ p / 8)) ∩ (U ∩ ψ ⁻¹' Ioi (ψ p / 2))

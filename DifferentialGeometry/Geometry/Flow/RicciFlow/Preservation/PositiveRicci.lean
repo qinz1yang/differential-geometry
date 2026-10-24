@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -2780,7 +2781,7 @@ def pinchCoordReact
           ((-2 : Real) * S.ricciAt t x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)))
 
-noncomputable def ricciActualReactAt
+noncomputable def ricciReactAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
@@ -2795,12 +2796,12 @@ private theorem actualReact_apply
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (t : Real) (x : M) (v : Fin 2 → TangentSpace I x) :
-    ricciActualReactAt (I := I) S t x v =
+    ricciReactAt (I := I) S t x v =
       (-2 : Real) *
           rm04RicciContrAt (I := I) (M := M) (S.base.metric t)
             (S.base.rm04 t x) (S.ricci t x) v -
         2 * ricciQuadAt (I := I) (M := M) (S.base.metric t) (S.ricci t x) v := by
-  unfold ricciActualReactAt
+  unfold ricciReactAt
   simp only [Tensor0SSpace.sub_apply, real_smul0S_apply,
     Tensor0SSpace.nsmul_apply, nsmul_eq_mul, Nat.cast_ofNat]
 
@@ -2814,7 +2815,7 @@ theorem actualReact_comp
     (gInv : Idx → Idx → Real)
     (hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis gInv)
     (i j : Idx) :
-    ricciActualReactAt (I := I) S t x
+    ricciReactAt (I := I) S t x
         (vec2 (I := I) (basis i) (basis j)) =
       (-2 : Real) *
           DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt
@@ -2838,7 +2839,7 @@ private theorem reaction3_apply
   simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.nsmul_apply,
     nsmul_eq_mul, Nat.cast_ofNat]
 
-theorem ricciActualReactAt_eq_reaction3
+theorem ricciReactAt_eq_reaction3
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
@@ -2846,7 +2847,7 @@ theorem ricciActualReactAt_eq_reaction3
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
       (I := I) (S.base.metric t) x basis) :
-    ricciActualReactAt (I := I) S t x =
+    ricciReactAt (I := I) S t x =
       ricciReaction3At (I := I) (M := M) (S.base.metric t) (S.ricci t x) := by
   have htrace := traceData_metricTrace (I := I) (M := M) S horth
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricci t x) := by
@@ -2862,7 +2863,7 @@ theorem ricciActualReactAt_eq_reaction3
     funext q
     fin_cases q <;> rfl
   change
-    ricciActualReactAt (I := I) S t x (fun q : Fin 2 => basis (slots q)) =
+    ricciReactAt (I := I) S t x (fun q : Fin 2 => basis (slots q)) =
       ricciReaction3At (I := I) (M := M) (S.base.metric t) (S.ricci t x)
         (fun q : Fin 2 => basis (slots q))
   rw [hslots]
@@ -2876,7 +2877,7 @@ theorem ricciActualReactAt_eq_reaction3
   have hcontr :=
     actualRm04Contr_eq_canonical (I := I) (M := M) horth htrace i j
   calc
-    ricciActualReactAt (I := I) S t x
+    ricciReactAt (I := I) S t x
         (vec2 (I := I) (basis i) (basis j)) =
       (-2 : Real) *
           rm04RicciContrAt (I := I) (M := M) (S.base.metric t)
@@ -2902,13 +2903,13 @@ theorem ricciActualReactAt_eq_reaction3
         exact (reaction3_apply (I := I) (M := M) (S.base.metric t)
           (S.ricci t x) (vec2 (I := I) (basis i) (basis j))).symm
 
-theorem ricciCoordReact_eq_actual
+theorem ricciCoordReact_eq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (t : Real) (x : M) (v : TangentSpace I x) :
     ricciCoordReact (I := I) S t x v =
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) := by
   classical
   let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
@@ -2926,7 +2927,7 @@ theorem ricciCoordReact_eq_actual
     simp [b, frame, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ricciActualReactAt (I := I) S t x
+        ricciReactAt (I := I) S t x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           (-2 : Real) *
               rmRicciContractionCompInFrame
@@ -2942,7 +2943,7 @@ theorem ricciCoordReact_eq_actual
       ricciQuadAt_comp_basis (I := I) (M := M) b gInvAt hinv
         (S.ricci t x) i j
     calc
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
         (-2 : Real) *
             rm04RicciContrAt (I := I) (M := M) (S.base.metric t)
@@ -2985,7 +2986,7 @@ theorem ricciCoordReact_eq_actual
             DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp_if :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ricciActualReactAt (I := I) S t x
+        ricciReactAt (I := I) S t x
             (fun q : Fin 2 =>
               if q = 0 then frame i x else frame j x) =
           (-2 : Real) *
@@ -3000,9 +3001,9 @@ theorem ricciCoordReact_eq_actual
     exact hcomp i j
   have hsum :=
     DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
-      (M := M) (x₀ := x) (Ax := ricciActualReactAt (I := I) S t x) v v
+      (M := M) (x₀ := x) (Ax := ricciReactAt (I := I) S t x) v v
   symm
-  change ricciActualReactAt (I := I) S t x
+  change ricciReactAt (I := I) S t x
       (fun q : Fin 2 => if q = 0 then v else v) =
     ricciCoordReact (I := I) S t x v
   rw [hsum]
@@ -3054,16 +3055,16 @@ theorem ricciCoordReact_eq_reaction3
     ricciAt_symm (I := I) S t x
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
     ricciEigen3 (I := I) (M := M) (S.base.metric t) (S.ricci t x) hdim hsym
-  rw [ricciCoordReact_eq_actual (I := I) S t x v,
-    ricciActualReactAt_eq_reaction3 (I := I) (M := M) S t x basis horth]
+  rw [ricciCoordReact_eq (I := I) S t x v,
+    ricciReactAt_eq_reaction3 (I := I) (M := M) S t x basis horth]
 
-theorem pairReact_eq_actual
+theorem pairReact_eq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
     (t : Real) (x : M) (v w : TangentSpace I x) :
     ricciPairReact (I := I) S t x v w =
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) := by
   classical
   let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
@@ -3081,7 +3082,7 @@ theorem pairReact_eq_actual
     simp [b, frame, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ricciActualReactAt (I := I) S t x
+        ricciReactAt (I := I) S t x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           (-2 : Real) *
               rmRicciContractionCompInFrame
@@ -3091,9 +3092,9 @@ theorem pairReact_eq_actual
                 (I := I) S (coordInv (I := I) S x) frame t x i j := by
     intro i j
     calc
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
-        ricciActualReactAt (I := I) S t x
+        ricciReactAt (I := I) S t x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (b i) (b j)) := by
             rw [hbasis i, hbasis j]
       _ =
@@ -3125,7 +3126,7 @@ theorem pairReact_eq_actual
             DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp_if :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ricciActualReactAt (I := I) S t x
+        ricciReactAt (I := I) S t x
             (fun q : Fin 2 => if q = 0 then frame i x else frame j x) =
           (-2 : Real) *
               rmRicciContractionCompInFrame
@@ -3139,9 +3140,9 @@ theorem pairReact_eq_actual
     exact hcomp i j
   have hsum :=
     DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
-      (M := M) (x₀ := x) (Ax := ricciActualReactAt (I := I) S t x) v w
+      (M := M) (x₀ := x) (Ax := ricciReactAt (I := I) S t x) v w
   symm
-  change ricciActualReactAt (I := I) S t x
+  change ricciReactAt (I := I) S t x
       (fun q : Fin 2 => if q = 0 then v else w) =
     ricciPairReact (I := I) S t x v w
   rw [hsum]
@@ -3193,18 +3194,18 @@ theorem ricciPairDeriv
       (metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
           (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x)
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) +
-        ricciActualReactAt (I := I) S (t : Real) x
+        ricciReactAt (I := I) S (t : Real) x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w))
       D.carrier (t : Real) := by
   have hcoord := ricciPairCoord (I := I) S hS x t v w
   have hrough := ricciRoughPair (I := I) S (t : Real) x v w
-  have hreact := pairReact_eq_actual (I := I) S (t : Real) x v w
+  have hreact := pairReact_eq (I := I) S (t : Real) x v w
   have hvalue :
       ricciPairRHS (I := I) S (t : Real) x v w =
         metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
             (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x)
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) +
-          ricciActualReactAt (I := I) S (t : Real) x
+          ricciReactAt (I := I) S (t : Real) x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) := by
     unfold ricciPairReact at hreact
     rw [← hrough] at hreact
@@ -3233,7 +3234,7 @@ theorem shiftNRaw_pinchCoordReact
       fin_cases q <;> rfl
     have hric :
         ricciCoordReact (I := I) S t x 0 = 0 := by
-      rw [ricciCoordReact_eq_actual (I := I) S t x 0]
+      rw [ricciCoordReact_eq (I := I) S t x 0]
       rw [actualReact_apply (I := I) (M := M) S t x
         (vec2 (I := I) (0 : TangentSpace I x) 0)]
       rw [hvec0, tensor02_zero_apply, tensor02_zero_apply]
@@ -3263,9 +3264,9 @@ theorem shiftNRaw_pinchCoordReact
       shiftNAt_pinch (I := I) (M := M) nb.basis nb.orthonormal
         hden (S.ricci t x) (t := t)
     have hactual :=
-      ricciActualReactAt_eq_reaction3 (I := I) (M := M) S t x
+      ricciReactAt_eq_reaction3 (I := I) (M := M) S t x
         nb.basis nb.orthonormal
-    have hcoord := ricciCoordReact_eq_actual (I := I) S t x v
+    have hcoord := ricciCoordReact_eq (I := I) S t x v
     rw [shiftNRaw_pinch (I := I) (M := M) S delta t (S.base.metric t) x v v]
     rw [hpinch, hshift, ← hactual]
     simp only [Tensor0SSpace.sub_apply, real_smul0S_apply]

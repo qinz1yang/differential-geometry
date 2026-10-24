@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BCDBootstrapBallP6BB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,14 +17,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hgridTr_of_tracedRegion_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Ktr β : ℝ → ℝ → ℝ} {q : CutoffParameters} {Aseed : ℝ} (hK : ∀ r T, 0 ≤ Ktr r T)
     (hTR :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -67,7 +68,7 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
                 ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                   ((Kh k).activeStage_mono (hsT k))) (y k) +
               ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -80,7 +81,7 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -124,7 +125,7 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
                 ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                   ((Kh k).activeStage_mono (hsT k))) (y k) +
               ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -157,29 +158,29 @@ theorem hgridTr_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Me
   filter_upwards [hk p' q hq hcross, Ioo_mem_nhdsLT hcs] with t ht hti
   intro tt htt _ a _ hat hlo z' hP A _ _ w haw hwt _
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt (by rw [htt]; exact hti.1.le)
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt (by rw [htt]; exact hti.1.le)
       (by rw [htt]; exact hti.2)
-  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt_P6JW he p'
-  obtain ⟨zc, hzc⟩ := (Kh k).exists_heq_stage_P6JW he z'
+  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt he p'
+  obtain ⟨zc, hzc⟩ := (Kh k).exists_heq_stage he z'
   have hzy : z' ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage tt) tt) y'
       (r / Real.sqrt (R k)) := by
-    rw [ObservedHistory.ball_transport_P6BB he htt z' y' zc p' hzc hy',
+    rw [ObservedHistory.ball_transport he htt z' y' zc p' hzc hy',
       ObservedHistory.stageMetric_castSucc_apply]
     exact hP zc hzc
   have hτa : (tt : ℝ) - T / R k ≤ a := by
     rw [htt]
     exact hlo
-  exact (Kh k).hgrid_of_isTracedRegion_P6BB (hRpos k) (hK r T) (ht tt htt y' hy') hzy hat hτa A w
+  exact (Kh k).hgrid_of_isTracedRegion (hRpos k) (hK r T) (ht tt htt y' hy') hzy hat hτa A w
     haw hwt
 
-theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hballT_of_tracedRegion_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Ktr : ℝ → ℝ → ℝ} {q : CutoffParameters} {Aseed : ℝ} (hK : ∀ r T, 0 ≤ Ktr r T)
     (hTR :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -223,7 +224,7 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
                 ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                   ((Kh k).activeStage_mono (hsT k))) (y k) +
               ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -236,7 +237,7 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -280,7 +281,7 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
                 ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                   ((Kh k).activeStage_mono (hsT k))) (y k) +
               ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -306,22 +307,22 @@ theorem hballT_of_tracedRegion_gate_HCTD {P : OrientedThreeStage.{u}} {g : P.Met
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hth⟩
   have htt : (tt : ℝ) = t := rfl
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt hti.1.le hti.2
-  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt_P6JW he p'
-  obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt_P6JW he z
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt hti.1.le hti.2
+  obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt he p'
+  obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt he z
   have hzy : z' ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage tt) tt) y'
       (r / Real.sqrt (R k)) := by
-    rw [ObservedHistory.ball_transport_P6BB he htt z' y' z p' hz' hy',
+    rw [ObservedHistory.ball_transport he htt z' y' z p' hz' hy',
       ObservedHistory.stageMetric_castSucc_apply]
     exact hz
   have hTR' := ht tt htt y' hy'
   obtain ⟨-, -, a₁, ha₁σ, ha₁eq, hreg⟩ := hTR'
   obtain ⟨A₁, -⟩ := hreg z' hzy
-  have hb := (Kh k).hgrid_of_isTracedRegion_P6BB (hRpos k) (hK r 1) (ht tt htt y' hy') hzy ha₁σ
+  have hb := (Kh k).hgrid_of_isTracedRegion (hRpos k) (hK r 1) (ht tt htt y' hy') hzy ha₁σ
     (le_of_eq ha₁eq.symm) A₁ tt ha₁σ le_rfl
   have hpt : A₁.point ((Kh k).activeStage tt) ((Kh k).activeStage_mono ha₁σ)
       ((Kh k).activeStage_mono (le_refl tt)) = z' := A₁.endpoint_eq
-  rw [hpt, ObservedHistory.scalar_transport_P6BB he htt z' z hz',
+  rw [hpt, ObservedHistory.scalar_transport he htt z' z hz',
     ObservedHistory.stageMetric_castSucc_apply] at hb
   exact hb
 

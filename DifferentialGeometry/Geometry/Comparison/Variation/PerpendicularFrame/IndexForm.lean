@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Field.Pi
 import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalComplement
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -329,94 +330,18 @@ theorem perpFrame_expand
     (hON : ∀ i j, g.inner x (F i) (F j) =
       if i = j then 1 else 0) :
     Z = ∑ i, g.inner x (F i) Z • F i := by
-  classical
-  let φ : TangentSpace I x →ₗ[ℝ] ℝ := (g.inner x u).toLinearMap
-  let W : Submodule ℝ (TangentSpace I x) := LinearMap.ker φ
-  have hφu : 0 < φ u := hu
-  have hφsurj : Function.Surjective φ := by
-    intro c
-    refine ⟨(c / φ u) • u, ?_⟩
-    calc
-      φ ((c / φ u) • u) = (c / φ u) • φ u := φ.map_smul (c / φ u) u
-      _ = c := by
-        rw [smul_eq_mul]
-        exact div_mul_cancel₀ c hφu.ne'
-  have hrange : LinearMap.range φ = ⊤ := LinearMap.range_eq_top.mpr hφsurj
-  have hfrange : Module.finrank ℝ ↥(LinearMap.range φ) = 1 := by
-    rw [hrange]
-    simp
-  have hfinrankW :
-      Module.finrank ℝ ↥W = Module.finrank ℝ (TangentSpace I x) - 1 := by
-    have hsum := LinearMap.finrank_range_add_finrank_ker φ
-    rw [hfrange] at hsum
-    have : Module.finrank ℝ ↥W =
-        Module.finrank ℝ ↥(LinearMap.ker φ) := rfl
-    rw [this]
-    omega
-  have hFmem : ∀ i, F i ∈ W := by
-    intro i
-    change φ (F i) = 0
-    change g.inner x u (F i) = 0
-    rw [g.symm x u (F i)]
-    exact hFperp i
-  have hZmem : Z ∈ W := by
-    change φ Z = 0
-    change g.inner x u Z = 0
-    rw [g.symm x u Z]
-    exact hZperp
-  have hLI : LinearIndependent ℝ F := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc i
-    have hpair : g.inner x (∑ j, c j • F j) (F i) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    rw [Finset.sum_eq_single i] at hpair
-    · rw [ContinuousLinearMap.map_smul, smul_apply,
-        hON i i, ite_eq_left rfl, smul_eq_mul, mul_one] at hpair
-      exact hpair
-    · intro j _ hji
-      rw [ContinuousLinearMap.map_smul, smul_apply,
-        hON j i, ite_eq_right hji, smul_zero]
-    · intro hi
-      exact absurd (Finset.mem_univ i) hi
-  let vW : ι → W := fun i => ⟨F i, hFmem i⟩
-  have hLIW : LinearIndependent ℝ vW := by
-    apply LinearIndependent.of_comp W.subtype
-    change LinearIndependent ℝ F
-    exact hLI
-  have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have hcardW : Fintype.card ι = Module.finrank ℝ W := by
-    rw [hcard, ← hdim, hfinrankW]
-  have hspan : Submodule.span ℝ (Set.range vW) = ⊤ :=
-    hLIW.span_eq_top_of_card_eq_finrank' hcardW
-  let bW : Module.Basis ι ℝ W := Module.Basis.mk hLIW hspan.ge
-  have hbW (i : ι) : bW i = vW i := by
-    simp only [bW, Module.Basis.coe_mk]
-  let zW : W := ⟨Z, hZmem⟩
-  let a : ι → ℝ := fun i => bW.repr zW i
-  have hsum := bW.sum_repr zW
-  have hco := congrArg (fun z : W => (z : TangentSpace I x)) hsum
-  have hZsum : Z = ∑ i, a i • F i := by
-    symm at hco
-    simpa only [a, zW, vW, hbW, Submodule.coe_sum,
-      Submodule.coe_smul_of_tower] using hco
-  have ha (i : ι) : a i = g.inner x (F i) Z := by
-    have hsum_inner :
-        g.inner x (F i) (∑ j, a j • F j) = a i := by
-      rw [map_sum, Finset.sum_eq_single i]
-      · rw [map_smul, hON i i, ite_eq_left rfl, smul_eq_mul, mul_one]
-      · intro j _ hji
-        rw [map_smul, hON i j, ite_eq_right (Ne.symm hji), smul_zero]
-      · intro hi
-        exact absurd (Finset.mem_univ i) hi
-    calc
-      a i = g.inner x (F i) (∑ j, a j • F j) := hsum_inner.symm
-      _ = g.inner x (F i) Z := by rw [← hZsum]
-  calc
-    Z = ∑ i, a i • F i := hZsum
-    _ = ∑ i, g.inner x (F i) Z • F i :=
-      Finset.sum_congr rfl fun i _ => by rw [ha i]
+  have hpos : ∀ w : TangentSpace I x, w ≠ 0 → 0 < g.inner x w w :=
+    fun w hw => g.pos x w hw
+  have hsymm : ∀ a b : TangentSpace I x,
+      g.inner x a b = g.inner x b a := fun a b => g.symm x a b
+  have hu_ne : u ≠ 0 := by
+    intro h
+    rw [h] at hu
+    simp at hu
+  simpa using
+    DifferentialGeometry.Analysis.InnerProductSpace.eq_sum_apply_smul_of_orthonormal_of_card_eq_finrank_sub_one
+      (V := TangentSpace I x) (b := (g.inner x).toBilinForm) hsymm hpos
+      u F hu_ne hON hFperp hcard hZperp
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

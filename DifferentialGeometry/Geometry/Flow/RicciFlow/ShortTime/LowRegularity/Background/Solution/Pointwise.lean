@@ -38,13 +38,9 @@ structure IsBackgroundLowRegularitySolutionAt (g₀ g_bg : SmoothRiemannianMetri
     (gforce : timeL2
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ) : Prop where
-
   bounds : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K
-
   solve : IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K bounds hT hT1 u gforce
-
   time_le_horizon : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize
-
   stateRadius_le : lowRegularityStateRadius K.top K.slope K.outer K.realize ≤ Rcap
 
 namespace IsBackgroundLowRegularitySolutionAt

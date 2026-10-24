@@ -1,7 +1,8 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -129,15 +130,17 @@ theorem nabla0SFun_one_eval_smooth_slots
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀)) := by
-  rw [nabla0SFun_one_eval_coordFrame_moving_of_contMDiffSection
-    (I := I) cov X Z α x₀
-    (modelDeriv_eq_coordDeriv0SAt (I := I) X x₀ α)
-    (fun j =>
-      (coordinateFrame_coeff_contMDiffAt (I := I) Z x₀ j).mdifferentiableAt
-        (by simp))
-    (fun j =>
-      (oneForm_eval_coordinateFrame_contMDiffAt (I := I) α x₀ j).mdifferentiableAt
-        (by simp))]
+  have hupdate :
+      Function.update (fun _ : Fin 1 => Z x₀) 0
+          ((cov (fun y : M => Z y) x₀) (X x₀)) =
+        fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀) := by
+    funext i
+    fin_cases i
+    simp
+  simpa [hupdate] using
+    nabla0SFun_eval_smooth_slots
+      (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (s := 1) cov X (fun _ : Fin 1 => Z) α x₀
 
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in

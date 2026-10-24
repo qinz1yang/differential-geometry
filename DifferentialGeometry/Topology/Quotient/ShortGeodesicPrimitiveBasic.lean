@@ -9,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Abstract
 
-theorem exists_homeo_of_same_fibres_CPA2 {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
+theorem exists_homeo_of_same_fibres {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
     [TopologicalSpace Y] [CompactSpace X] [T2Space Y] (Q : P → X) (F : P → Y)
     (hQ : _root_.Topology.IsQuotientMap Q) (hF : Continuous F) (hFs : Surjective F)
     (hfib : ∀ y z, Q y = Q z ↔ F y = F z) :
@@ -43,7 +43,7 @@ section Loops
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem loopDegreeClass_comp_CPA2 (f : C(X, Y)) (γ : freeLoop X) :
+theorem loopDegreeClass_comp (f : C(X, Y)) (γ : freeLoop X) :
     loopDegreeClass (f.comp γ) 1 =
       FundamentalGroup.mapOfEq f (rfl : f (γ 0) = (f.comp γ) 0) (loopDegreeClass γ 1) := by
   rw [FundamentalGroup.mapOfEq_apply]

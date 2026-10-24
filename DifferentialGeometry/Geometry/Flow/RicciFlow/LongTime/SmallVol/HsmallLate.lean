@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WideAlign
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
+theorem hsmall_of_wide_window_late (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
     (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -72,7 +73,7 @@ theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transit
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
-  obtain ⟨ε₀, κU, hε₀, hκU, hU⟩ := contact_volume_trichotomy_C11V2.{u} D hD ε C1 C2 N hN
+  obtain ⟨ε₀, κU, hε₀, hκU, hU⟩ := contact_volume_trichotomy.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F nr A κ M hA hκ hnrM hW hcapS hcan hdeg
   obtain ⟨T, hT, hK⟩ := hW
@@ -97,7 +98,7 @@ theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transit
     have hTM : 2 * (M / 50) ^ 2 ≤ (t : ℝ) :=
       ((le_max_right _ _).trans (le_max_left _ _)).trans hTt
     nlinarith
-  have hθ := seedRatio_lt_one_C11V2 hA
+  have hθ := seedRatio_lt_one hA
   have hseed : ∀ q : ℝ, max (1 / 2) ((A + 1 / 100) / (A + 1)) * R ≤ q → q < R →
       H.isParabolicallyRmControlledBall v x q →
       ENNReal.ofReal κR * ENNReal.ofReal q ^ 3 ≤
@@ -106,7 +107,7 @@ theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transit
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) x q) := by
     intro q hθq hqR hc
     have hq0 : 0 < q := hc.1
-    rw [ofReal_mul_ofReal_cube_C11V2 κR hq0.le]
+    rw [ofReal_mul_ofReal_cube κR hq0.le]
     have hR0 : 0 ≤ R := hρ'.le.trans hρR.le
     by_cases hcase : nr v / 50 ≤ (A + 1) * r
     · have hRe : R = nr v / 50 := min_eq_left hcase
@@ -132,7 +133,7 @@ theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transit
       have hup : q ≤ (A + 1) * r := hRe ▸ hqR.le
       have hshift := earlier_seed_on_half_depth_P6B haT p r A hr hclock hsm hvol seedTrace v hav
         hvt hv
-      have h := seed_volume_of_containment_C11V2 hA hr0 hx hlow hup hshift.2.1
+      have h := seed_volume_of_containment hA hr0 hx hlow hup hshift.2.1
       exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (min_le_right _ _)
         (pow_nonneg hq0.le 3))).trans h
   have hmain := hU H v x hball hρR hRv (fun i _ _ => rfl)
@@ -146,10 +147,10 @@ theorem hsmall_of_wide_window_late_C11V3 (D : ℝ) (hD : 4 * StandardCap.transit
       have hT0 : T₀ ≤ (v' : ℝ) := by nlinarith [sq_nonneg r]
       exact hcan n v v' hT0 hv'v w s hs (hsR.trans_le hRnr) hvs hcont)
     (hdeg n) hθ hκRpos.le hseed
-  rw [ofReal_mul_ofReal_cube_C11V2 _ hρ'.le] at hmain
+  rw [ofReal_mul_ofReal_cube _ hρ'.le] at hmain
   exact hmain
 
-theorem localKappaWindow_zero_of_wide_window_late_C11V3 (D : ℝ)
+theorem localKappaWindow_zero_of_wide_window_late (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -184,18 +185,18 @@ theorem localKappaWindow_zero_of_wide_window_late_C11V3 (D : ℝ)
           ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
       (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'' := by
-  obtain ⟨ε₀, hε₀, hS⟩ := hsmall_of_wide_window_late_C11V3.{u} D hD ε C1 C2 N hN
+      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt F (fun _ => 0) A κ'' := by
+  obtain ⟨ε₀, hε₀, hS⟩ := hsmall_of_wide_window_late.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F nr A κ M hA hκ hnrM hW hcapS hcan hdeg
   obtain ⟨κ', hκ', hsmall⟩ := hS hA hκ hnrM hW hcapS hcan hdeg
   exact ⟨min κ κ', lt_min hκ hκ',
-    localKappaWindow_zero_of_window_and_small_C11V (window_of_wide_window_C11V2 hA hW) hsmall⟩
+    localKappaWindow_zero_of_window_and_small (window_of_wide_window hA hW) hsmall⟩
 
-theorem hcan_late_of_canonicalSupply_C11V3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hcan_late_of_canonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {ε C1 C2 : ℝ}
     (hanti : AntitoneOn nr (Ici 0))
-    (hcanon : HistoryCanonicalSupply_C11S F nr ε C1 C2)
+    (hcanon : HistoryCanonicalSupply F nr ε C1 C2)
     (hcomp : ∃ T₀ : ℝ, ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (v' : Icc (0 : ℝ) H.horizon) (w : (H.stageAt v').Carrier) (s : ℝ),
         T₀ ≤ (v' : ℝ) → 0 < s → s < nr v' / 50 →
@@ -229,16 +230,16 @@ theorem hcan_late_of_canonicalSupply_C11V3 {P : OrientedThreeStage.{u}} {g : P.M
     linarith
   exact hinv.trans_le hR
 
-theorem localKappaWindow_zero_of_narrowTuple_late_C11V3 (D : ℝ)
+theorem localKappaWindow_zero_of_narrowTuple_late (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {q : CutoffParameters} {A : ℝ}, 0 < A →
       q.modelRadius = D → q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
-      ∀ records : CutoffRecords_C11S F q,
+      ∀ records : CutoffRecords F q,
       (∀ n i b, ((records n i).static b).hasCanonicalWindow) →
       AntitoneOn q.neckRadius (Ici 0) →
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
+      HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
       (∃ T₀ : ℝ, ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (v' : Icc (0 : ℝ) H.horizon) (w : (H.stageAt v').Carrier) (s : ℝ),
           T₀ ≤ (v' : ℝ) → 0 < s → s < q.neckRadius v' / 50 →
@@ -246,20 +247,20 @@ theorem localKappaWindow_zero_of_narrowTuple_late_C11V3 (D : ℝ)
             (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
           (s⁻¹) ^ 2 ≤ 2500 * metricScalarAt (H.stageMetric (H.activeStage v') v') w) →
       (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      LargerBallAccuracySupply_C11S δ α → LocalKappaWideSupply_C11Q F δ α q.neckRadius →
-      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'' := by
-  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_wide_window_late_C11V3.{u} D hD ε C1 C2 N hN
+      LargerBallAccuracySupply δ α → LocalKappaWideSupply F δ α q.neckRadius →
+      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt F (fun _ => 0) A κ'' := by
+  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_wide_window_late.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F δ α q A hA hDq hacc' hord records hwin hanti hcanon hcomp hdeg hacc hwide
-  obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply_C11V3 hanti hcanon hcomp
+  obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply hanti hcanon hcomp
   subst hDq
-  obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply_C11V3 hacc
-    (localKappaWideSupply_clamp_C11V3 hwide) hA
+  obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply hacc
+    (localKappaWideSupply_clamp hwide) hA
   exact hE (nr := fun s => q.neckRadius (max s 0)) (M := q.neckRadius 0) hA hκ
-    (nr_clamp_le_C11V3 hanti)
-    (wideWindow_of_wideLate_C11V2 (F := F) (nr := fun s => q.neckRadius (max s 0)) (κ := κ) hA
+    (nr_clamp_le hanti)
+    (wideWindow_of_wideLate (F := F) (nr := fun s => q.neckRadius (max s 0)) (κ := κ) hA
       hL)
-    (hcapS_of_records_C11V3 records hwin hacc' hord)
+    (hcapS_of_records records hwin hacc' hord)
     ⟨T₀, by
       intro n H v v' hT0 hv'v w s hs hsnr hvs hcont
       have hmax : max (v : ℝ) 0 = v := max_eq_left v.2.1

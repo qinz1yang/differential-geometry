@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,11 +36,11 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem hundred_delta_lambda_le_BGR (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
+theorem hundred_delta_lambda_le (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     100 * Δ * Λ ≤ 1 / 1000000 := by
   linarith
 
-theorem bcg01_reference_domain_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
+theorem reference_domain (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (p : W.Carrier) {C : ℝ} (hC : C ≤ 95 / 100 * (1000000 * Δ)) :
     letI := inducedMetricSpace S.completion.metric
@@ -48,8 +48,8 @@ theorem bcg01_reference_domain_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 <
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    (S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p),
+    (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
           (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
@@ -63,37 +63,37 @@ theorem bcg01_reference_domain_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 <
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hε : cuspTolerance_BCUSP1 (β 1) βd εN ≤ 1 / 4 :=
-    (cuspTolerance_le_thousandth_BCUSP1 _ _ _).trans (by norm_num)
+  have hε : cuspTolerance (β 1) βd εN ≤ 1 / 4 :=
+    (cuspTolerance_le_thousandth _ _ _).trans (by norm_num)
   have hΔ0 : 0 < Δ := by linarith
-  have hΛΔ' := hundred_delta_lambda_le_BGR (Δ := Δ) (Λ := Λ) hΛΔ
+  have hΛΔ' := hundred_delta_lambda_le (Δ := Δ) (Λ := Λ) hΛΔ
   have hdisj : ∀ i j : Fin S.packet.toBoundaryCollarPacket.cusp.count, i ≠ j →
       Disjoint ((S.packet.toBoundaryCollarPacket.cusp.collar i).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92})
         ((S.packet.toBoundaryCollarPacket.cusp.collar j).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij => (hsep.1 i j hij).1
-  refine ⟨S.packet.toBoundaryCollarPacket.boundarySupportList_subsingleton_BCG8b hε hdisj
+  refine ⟨S.packet.toBoundaryCollarPacket.boundarySupportList_subsingleton hε hdisj
       S.rho_pos hΛ hΔ0 hβ1 S.scale_spec.2.1 S.scale_spec.2.2.2.1 hΛΔ' hreq hC p,
     fun i hi => ?_⟩
-  have h := S.packet.toBoundaryCollarPacket.bcg03_mem_boundarySupportList_BCG8b hε S.rho_pos hΛ
+  have h := S.packet.toBoundaryCollarPacket.mem_boundarySupportList hε S.rho_pos hΛ
     hΔ0 hβ1 S.scale_spec.2.1 S.scale_spec.2.2.2.1 hΛΔ' hreq hC
     (fun z : {z // z ∈ S.family.zero.centres} => z.1.val)
     (fun z => (S.family.zero.zero z.1 z.2).radius) (fun z i => hsep.2.1 z.1 z.2 i) hi
   exact ⟨h.1, h.2.1, fun z hz => h.2.2 ⟨z, hz⟩⟩
 
-theorem bcg01_stage_lists_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
+theorem stage_lists (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (st : Fin 3) (a : W.Carrier) :
-    (S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b a
+    (S.packet.toBoundaryCollarPacket.boundarySupportList a
         (stageDomain_BIF Δ st * S.rho a)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b a
+      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList a
         (stageDomain_BIF Δ st * S.rho a), S.rho a < β 1 ^ 3 / 500 := by
   have hC : stageDomain_BIF Δ st ≤ 95 / 100 * (1000000 * Δ) := by
     fin_cases st <;> simp [stageDomain_BIF] <;> nlinarith
-  obtain ⟨h1, h2⟩ := S.bcg01_reference_domain_BGR hsep hΛ hΔ hβ1 hΛΔ hreq a hC
+  obtain ⟨h1, h2⟩ := S.reference_domain hsep hΛ hΔ hβ1 hΛΔ hreq a hC
   exact ⟨h1, fun i hi => (h2 i hi).1⟩
 
-theorem bcg01_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
+theorem boundary_support_and_cover_rows (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -101,8 +101,8 @@ theorem bcg01_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     (∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b p (C * S.rho p),
+      (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
           (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
@@ -130,13 +130,13 @@ theorem bcg01_row_BGR (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 < Λ) (hΔ : 1
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  refine ⟨fun p C hC => S.bcg01_reference_domain_BGR hsep hΛ hΔ hβ1 hΛΔ hreq p hC,
+  refine ⟨fun p C hC => S.reference_domain hsep hΛ hΔ hβ1 hΛΔ hreq p hC,
     fun i => S.packet.toBoundaryCollarPacket.contMDiff_block i, fun x hx => ?_,
     fun j hj => S.family.edgeB_collar_eligible_BC7C hj⟩
   have hU : {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} ⊆
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := fun y hy =>
     lt_of_lt_of_le (ENNReal.ofReal_lt_ofReal_iff (by norm_num) |>.mpr (by norm_num)) hy
-  exact S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.bcg01_cover_BCG3 hU x hx
+  exact S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.fourFamilyCover hU x hx
 
 end BoundarySupplyCore
 

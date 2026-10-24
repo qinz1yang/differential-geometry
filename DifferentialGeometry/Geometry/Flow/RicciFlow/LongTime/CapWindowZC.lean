@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ private local instance sigmaCompactWindow_S58 (D : ℝ) : SigmaCompactSpace (sta
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem cap_scalar_lower_S58 {M : Type} {N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem cap_scalar_lower {M : Type} {N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
     (c : ℝ) (hc : 0 < c)
@@ -48,16 +49,16 @@ theorem cap_scalar_lower_S58 {M : Type} {N : Type*} [TopologicalSpace M] [Charte
       q * L.inner (f y) (mfderiv ThreeModel ThreeModel f y v) (mfderiv ThreeModel ThreeModel f y w)) :
     c * Real.sqrt B * T ≤ 1 / 4 → q / 4 ≤ metricScalarAt L (f z) := by
   intro hsmall
-  have hode := scalar_ge_of_lapR_S53 c B T hT S hS z
+  have hode := scalar_ge_of_lapR c B T hT S hS z
     (fun t ht => hlap M S hS t z ht) hB hc.le
   have hscal : S.scalar T z = metricScalarAt L (f z) / q := by
     change metricScalarAt (S.base.metric T) z = _
-    exact scalar_eq_of_scaled_inner_local_S53 _ L f hf hinj hq hfinal z
+    exact scalar_eq_of_scaled_inner_local _ L f hf hinj hq hfinal z
   have h4 : 1 / 4 ≤ metricScalarAt L (f z) / q := by linarith
   have := (le_div_iff₀ hq).mp h4
   linarith
 
-theorem one_le_transitionEnd_S58 : 1 ≤ StandardCap.transitionEnd := by
+theorem one_le_transitionEnd : 1 ≤ StandardCap.transitionEnd := by
   unfold StandardCap.transitionEnd StandardCap.transitionStart
   have h2 : Real.sqrt 2 < 2 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num

@@ -21,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_packetapp_LFR28ROW2 :
+local instance nezero_finrank_euclidean_three_packetapp :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
@@ -46,7 +46,7 @@ theorem EdgeDiskPacket.fibre_homeomorph_closedCell
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let T := slabFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
     (H := edgeRowHeight Δ F ρ) (c := 4 * Δ)
-    (fun y hy => ball_subset_ball (by linarith) (P.slabOpen_subset hy))
+    (fun y hy => _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset hy))
     (fun y hy hf hH => P.slab_subset y hy (by rw [hf, abs_zero]; positivity) hH)
   let φ := (Diffeomorph.toHomeomorph P.diskModel).trans T
   have hconn : ConnectedSpace (ClosedCell 2) := by

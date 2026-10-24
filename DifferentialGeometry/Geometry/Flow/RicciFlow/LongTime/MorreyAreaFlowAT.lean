@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -86,7 +87,7 @@ theorem morreyAreaS_le (O : ObservationTower P g)
     morreyAreaS O W T γ t ≤ riemannianDiskArea (postMetric O t) v :=
   morreyAreaSOn_le (fun t => (postStage O t).Carrier) (postMetric O) W T γ t ht hv hw hW
 
-theorem morreyAreaS_eq_area_open_AT (O : ObservationTower P g)
+theorem morreyAreaS_eq_area_open (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (t : ℝ) (ht : T ≤ t)
     (U : TopologicalSpace.Opens (postStage O t).Carrier)
@@ -101,7 +102,7 @@ theorem morreyAreaS_eq_area_open_AT (O : ObservationTower P g)
     morreyAreaS O W T γ t = riemannianDiskArea (postMetric O t)
       ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, (postStage O t).Carrier)).comp q) := by
   rw [morreyAreaS_eq O W T γ t ht]
-  exact (morreyLeastAreaS_eq_area_open_AT (postMetric O t) U G hWU hG (by simp) hγγ hγ hq
+  exact (morreyLeastAreaS_eq_area_open (postMetric O t) U G hWU hG (by simp) hγγ hγ hq
     hqW).symm
 
 end DifferentialGeometry.RicciFlow.LongTime

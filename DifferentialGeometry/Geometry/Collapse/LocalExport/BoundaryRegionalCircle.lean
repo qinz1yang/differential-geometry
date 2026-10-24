@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
+theorem exists_circleChart_with_tests_at_scale_complete :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -123,7 +123,7 @@ theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     have hbound : 102 * r < 200 * r := mul_lt_mul_of_pos_right (by norm_num) hr
     exact lt_of_le_of_lt (by simpa only [mul_comm] using h102') hbound
 
-theorem exists_regional_circleFamily_BDRY4 :
+theorem exists_regional_circleFamily :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -153,7 +153,7 @@ theorem exists_regional_circleFamily_BDRY4 :
         Nonempty (∀ j (hj : j ∈ C.centres),
           CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ C j hj) := by
   classical
-  obtain ⟨a₂, ha₂, hK2⟩ := exists_circleChart_with_tests_at_scale_complete_BDRY4.{0}
+  obtain ⟨a₂, ha₂, hK2⟩ := exists_circleChart_with_tests_at_scale_complete.{0}
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK2⟩ := hK2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂
@@ -173,7 +173,7 @@ theorem exists_regional_circleFamily_BDRY4 :
     rw [Real.coe_toNNReal _ hΛ]
     exact hΛs
   obtain ⟨J, hJS, hJfin, hJdisj, hJcov, hJmult⟩ :=
-    exists_simultaneous_support_cover_proper_BDRY3 g hEnorm finrank_euclideanSpace_fin hKc
+    exists_simultaneous_support_cover_proper g hEnorm finrank_euclideanSpace_fin hKc
       (U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2)
       (fun x hx => hU₁ hx.1) hρlip hρpos hΛ' (fun p hp => hsec2 p hp.1)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
@@ -240,7 +240,7 @@ theorem exists_regional_circleFamily_BDRY4 :
         have hsub : J ∩ {j | x ∈ tsupport (cutoff j)} ⊆
             J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
           rintro j ⟨hj, hx⟩
-          refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
+          refine ⟨hj, _root_.Metric.ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           exact mul_le_mul_of_nonneg_right (by norm_num) (le_of_lt (hρpos j))
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   choose Yc mYc ac Fc hFc using fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
@@ -255,7 +255,7 @@ theorem exists_regional_circleFamily_BDRY4 :
   change cutoff j = _
   exact (hcc j hj).1.2.2.2.2
 
-theorem exists_regional_circleFamily_centres_BDRY4 :
+theorem exists_regional_circleFamily_centres :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -279,7 +279,7 @@ theorem exists_regional_circleFamily_centres_BDRY4 :
       ∃ J : Set X, J.Finite ∧ J ⊆ U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2 ∧
         ∀ p ∈ U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2, ∃ j ∈ J,
           ball p (ρ p) ⊆ ball j (2 * ρ j) := by
-  obtain ⟨a₂, ha₂, h⟩ := exists_regional_circleFamily_BDRY4
+  obtain ⟨a₂, ha₂, h⟩ := exists_regional_circleFamily
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos Λ hΛ hρlip hΛs β σ hσ hβ U₁ U₂

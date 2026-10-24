@@ -96,7 +96,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
       hΔ zero_lt_one hτ (by simpa only [one_mul] using hanchors)
       hQp hdist hcover hx hlow hhigh hv
     have has : a ∈ ball x ν⁻¹ := by simpa only [Metric.mem_ball, inv_one, one_mul] using hs
-    have ha200 := ball_subset_ball (by linarith : 20 * Δ ≤ 200 * Δ) ha
+    have ha200 := _root_.Metric.ball_subset_ball (by linarith : 20 * Δ ≤ 200 * Δ) ha
     have hfa : F.toFun a = e (Q a - Q x) := by
       change e (F₀.toFun a) = e (Q a - Q x)
       rw [hF₀ a, planeComparisonMap_of_mem ha200, inv_one, one_smul]
@@ -241,7 +241,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
     hborder hbordercover x hx hxA hxA'
   have hb := coarseBorder_abs_infDist_sub_height_le hΔpos
     (hτbound.trans (by norm_num)) hQp hdist hheight hpA hborder hbordercover
-    (ball_subset_ball (by linarith) hx)
+    (_root_.Metric.ball_subset_ball (by linarith) hx)
   have hτΔ : τ * Δ ≤ Δ / 10000 := by nlinarith
   have hlow : 8 / 100 * Δ ≤ (Q x).snd := by linarith [(abs_le.mp hb).2]
   have hhigh : (Q x).snd ≤ 102 / 10 * Δ := by linarith [(abs_le.mp hb).1]

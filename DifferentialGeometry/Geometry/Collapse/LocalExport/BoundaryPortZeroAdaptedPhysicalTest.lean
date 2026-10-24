@@ -72,10 +72,10 @@ import DifferentialGeometry.Topology.VectorBundle.FrameTrivializationApplication
 import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
 import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
+import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModelApplications
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
 
 set_option autoImplicit false
 
@@ -132,7 +132,7 @@ local instance instMetricCZ_ZAP_KA5_BAUGP
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_radial_mdifferentiableAt_KA5_BAUGP
+theorem zero_radial_mdifferentiable_at
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -179,7 +179,7 @@ theorem zero_double_geodesic_KA5_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3)
     letI := radialScaledManifold (m := mr) gr hmr lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
     ∀ hEnorm : IsMetricNorm h, intrinsicGeodesic h hEnorm x (lam⁻¹ • v) (dist x y) = y := by
-  have h1 := @intrinsicGeodesic_radialScaled_hit_c_KA5 E3 _ _ _ _ _ _ 𝓘(ℝ, E3) _ X
+  have h1 := @intrinsicGeodesic_radialScaled_hit_c E3 _ _ _ _ _ _ 𝓘(ℝ, E3) _ X
     (mX.rescale R⁻¹ (inv_pos.mpr hR)) _ _ _
     (radialScaledBundle (m := mX.rescale R⁻¹ (inv_pos.mpr hR)) g R⁻¹ (inv_pos.mpr hR))
     (radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR))
@@ -210,7 +210,7 @@ private theorem zero_adapted_phys_secant_cancel_KA5_BAUGP
   rw [sub_self, mul_zero, sub_zero]
   field_simp [hR, hlam, hd] <;> ring
 
-theorem zero_adapted_test_phys_KA5_BAUGP
+theorem zero_adapted_physical
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -235,7 +235,7 @@ theorem zero_adapted_test_phys_KA5_BAUGP
       (dist k y - dist k x) / dist x y| < ζ := by
   have hR : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   have hlam : 0 < (P.zero.zero k hk).radius / r := div_pos hR hr
-  have hdiff := zero_radial_mdifferentiableAt_KA5_BAUGP P hk h1 h2
+  have hdiff := zero_radial_mdifferentiable_at P hk h1 h2
   have hd : 0 < dist x y := hr.trans hy1
   obtain ⟨hEnorm, Zf, mZ, z, κ, hκ, -, -, -, -, -, htest⟩ :=
     P.zero_adapted k hk x h1 h2 _ hlam hΛz
@@ -304,7 +304,7 @@ theorem zero_adapted_deriv_bound_KA5_BAUGP
       (1 + ζ) * Real.sqrt (g.inner x v v) := by
   have hR : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   have hlam : 0 < (P.zero.zero k hk).radius / r := div_pos hR hr
-  have hdiff := zero_radial_mdifferentiableAt_KA5_BAUGP P hk h1 h2
+  have hdiff := zero_radial_mdifferentiable_at P hk h1 h2
   obtain ⟨-, Zf, mZ, z, κ, -, -, -, hlip, -⟩ := P.zero_adapted k hk x h1 h2 _ hlam hΛz
   have hmem : ∀ a ∈ ball x r,
       (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist a x) < 1 := by

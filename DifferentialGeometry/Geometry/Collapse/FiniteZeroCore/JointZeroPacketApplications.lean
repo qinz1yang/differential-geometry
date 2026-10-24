@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacket
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem lfr49_tier_eventually_cone_witness
+theorem tier_eventually_cone_witness
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)]
@@ -46,7 +47,7 @@ theorem lfr49_tier_eventually_cone_witness
         ∀ᶠ j in atTop, Nonempty (@KleinerLottApprox (X (k j)) C
           ((mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)) mC (p (k j)) o δ) := by
   obtain ⟨k, hk, R, hTR, hR, N, mN, cN, hrest⟩ :=
-    lfr49_finite_joint_zero_packet_compact_tier K hK hr hv A g hmetric p hvol hcurv hη hL hsec
+    finite_joint_zero_packet_compact_tier K hK hr hv A g hmetric p hvol hcurv hη hL hsec
       (ε := 1 / 2) (e := 1 / 80) hδ hδ1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (T := T)
   obtain ⟨hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, hH, hcone, hev⟩ := hrest
@@ -69,7 +70,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-theorem lfr49_noncompact_carrier_transverse_cores [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
+theorem noncompact_carrier_transverse_cores [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -109,7 +110,7 @@ theorem lfr49_noncompact_carrier_transverse_cores [NeZero (Module.finrank ℝ E)
             (fun y' => ‖((TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
               e.toHomeomorph).symm y').2‖) y (W y) = 1 := by
   obtain ⟨-, ℓ, -, e, hℓ, -, -, -, -, W, -, -, -, hdu, -, -, -, hcore⟩ :=
-    lfr49_noncompact_carrier_data g hr hnorm hsec hSc hSne hout hε ψ hψs hψ hψexp hdS b hbinj
+    noncompact_carrier_data g hr hnorm hsec hSc hSne hout hε ψ hψs hψ hψexp hdS b hbinj
       hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto p
   exact ⟨ℓ, e, W, hℓ, fun T hT => ⟨hcore T (hℓ.trans hT), fun y hy => hdu y (hy ▸ hT)⟩⟩
 

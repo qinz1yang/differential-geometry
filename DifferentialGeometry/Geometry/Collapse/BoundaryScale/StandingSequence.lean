@@ -103,7 +103,7 @@ theorem ofReal_two_mul_firstVolumeScale_lt_of_small_volume (g : SmoothRiemannian
     nlinarith
   calc ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < ENNReal.ofReal 1 :=
         (ENNReal.ofReal_lt_ofReal_iff one_pos).mpr h2
-    _ = 1 := ENNReal.ofReal_one
+    _ = 1 := _root_.ENNReal.ofReal_one
     _ ≤ curvatureRadius g p := hR
 
 def boundaryDerivativeConstant (A : ℝ → ℝ) (K : ℕ) (C w : ℝ) : ℝ :=

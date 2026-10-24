@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateRecordsSixP6H6
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,25 +16,24 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
-  SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
-  p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN p6BadCHN_CHN htransMBadHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN htransMBadHN_CHN)
+
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem hcapWL_std_of_P5L_P6HPB_CHN (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q) :
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : ThreeBall),
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric Γ.epsilon
-              (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ) (C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ)
+              (LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ) (LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ)
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart Γ.epsilon := by
   intro ind c hc Kh i hlate

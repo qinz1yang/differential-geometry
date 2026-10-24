@@ -1,5 +1,6 @@
 import Mathlib.Topology.Compactness.Lindelof
 import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
+import DifferentialGeometry.Analysis.Integration.Measure.RestrictLocally
 
 noncomputable section
 
@@ -33,30 +34,16 @@ theorem exists_weak_gradient_norm_sq_le_pullback_metric
     g hΦ hU hr hΦU hleft
   refine ⟨C, hC, ?_⟩
   intro d Ω hΩ f hf hfK
-  have hball : ∀ x : Ω, ∃ a : ℝ, 0 < a ∧
-      Metric.closedBall (x : EuclideanSpace ℝ (Fin d)) a ⊆ Ω := by
-    intro x
-    obtain ⟨a, ha, haΩ⟩ := Metric.mem_nhds_iff.mp (hΩ.mem_nhds x.property)
-    exact ⟨a / 2, half_pos ha,
-      (Metric.closedBall_subset_ball (half_lt_self ha)).trans haΩ⟩
-  choose a ha haΩ using hball
-  let V : Ω → Set (EuclideanSpace ℝ (Fin d)) := fun x => Metric.ball x (a x)
-  have hV : ∀ x, IsOpen (V x) := fun _ => Metric.isOpen_ball
-  have hcover : Ω ⊆ ⋃ x : Ω, V x := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, Metric.mem_ball_self (ha ⟨x, hx⟩)⟩
-  obtain ⟨T, hT, hTcover⟩ :=
-    (HereditarilyLindelofSpace.isLindelof Ω).elim_countable_subcover V hV hcover
   apply ae_all_iff.mpr
   intro j
-  have hlocal : ∀ x : Ω, ∀ᵐ y ∂volume.restrict (V x),
-      ‖(WithLp.toLp 2 (fun i => (hf i).weakGrad y j) : EuclideanSpace ℝ ι)‖ ^ 2 ≤
-        (C : ℝ) ^ 2 * pullbackMetricCoefficients g r (f y)
-          (WithLp.toLp 2 (fun i => (hf i).weakGrad y j))
-          (WithLp.toLp 2 (fun i => (hf i).weakGrad y j)) :=
-    fun x => hbound d Ω hΩ f hf hfK x (a x) (haΩ x) j
-  exact ae_restrict_of_ae_restrict_of_subset hTcover
-    ((ae_restrict_biUnion_iff V hT _).mpr fun x _ => hlocal x)
+  refine MeasureTheory.ae_restrict_of_locally_ae hΩ ?_
+  intro x hx
+  obtain ⟨a, ha, haΩ⟩ := Metric.mem_nhds_iff.mp (hΩ.mem_nhds hx)
+  refine ⟨Metric.ball x (a / 2), Metric.isOpen_ball,
+    Metric.mem_ball_self (half_pos ha),
+    (Metric.ball_subset_ball (half_le_self ha.le)).trans haΩ, ?_⟩
+  exact hbound d Ω hΩ f hf hfK x (a / 2)
+    ((Metric.closedBall_subset_ball (half_lt_self ha)).trans haΩ) j
 
 end DifferentialGeometry.Geometry
 

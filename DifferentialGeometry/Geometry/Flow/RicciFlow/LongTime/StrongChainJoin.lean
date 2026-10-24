@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainAffine
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -79,7 +80,7 @@ theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawIniti
     ((key (I.stage_eq i.castSucc) (I.stage_eq i.succ) (I.time_eq i.castSucc) (I.time_eq i.succ)
       (I.event_heq i)).trans (heq_of_eq (X.event_initial i)))
 
-theorem affineEventPrefix_join_C12X {K H N Kp J : RetainedCoreHistory.{u}} {c a b : ℝ}
+theorem affineEventPrefix_join {K H N Kp J : RetainedCoreHistory.{u}} {c a b : ℝ}
     {offset : ℕ} (AL : AffineEventPrefix K H c offset (Fin.last K.eventCount))
     (IH : RawInitialPrefix H J) (AJ : AffineEventPrefix N J b H.eventCount (Fin.last N.eventCount))
     (IK : RawInitialPrefix K Kp)

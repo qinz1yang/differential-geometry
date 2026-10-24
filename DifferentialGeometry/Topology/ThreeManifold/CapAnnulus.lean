@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Equiv
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.Paths

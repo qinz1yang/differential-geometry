@@ -2,6 +2,8 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessEndpointWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -44,7 +46,7 @@ private theorem s16g_nonempty_window_tangentOrientation (D : ℝ) :
     { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
   exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
-theorem isPreconnected_frontier_of_forall_ne_neck_C12X {M : Type u} [TopologicalSpace M]
+theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ .neck n) :
@@ -60,7 +62,7 @@ theorem isPreconnected_frontier_of_forall_ne_neck_C12X {M : Type u} [Topological
     rw [whole, isClopen_connectedComponent.frontier_eq]
     exact isPreconnected_empty
 
-theorem canonicalWitness_toSpatial_ne_neck_C12X {M : Type u} [TopologicalSpace M]
+theorem canonicalWitness_toSpatial_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hK : ¬ ∃ data, K.alternative = .neck data) :
@@ -86,7 +88,7 @@ section WindowModel
 variable (H : RetainedCoreHistory.{u}) {k : Fin (H.eventCount + 1)} {s : ℝ}
   (Gk : (H.stage k).IncomingSlab (H.time k) s) {j : Fin H.eventCount} (hl : j.succ ≤ k)
 
-theorem isLocalDiffeomorph_incoming_val_C12X {t : ℝ}
+theorem isLocalDiffeomorph_incoming_val {t : ℝ}
     {G : (H.stage k).IncomingSlab (H.time k) t} {D : ℝ}
     {Ξ : standardCapWindow D → H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G}
     (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) :
@@ -107,8 +109,8 @@ private theorem localPull_scale_restrict_C12X {M : Type*} [TopologicalSpace M]
     localPullMetric_comp _ _ _ (isLocalDiffeomorph_subtype_val V) hf hvf]
   rfl
 
-theorem window_model_metric_eq_C12X
-    (P : H.toHistory.SurvivorNeckPackage_C12X k Gk j.succ hl) {t : ℝ} (hts : t < s)
+theorem window_model_metric_eq
+    (P : H.toHistory.SurvivorNeckPackage k Gk j.succ hl) {t : ℝ} (hts : t < s)
     {G : (H.stage k).IncomingSlab (H.time k) t} {L : G.TerminalLimitMetric}
     (hG : ∀ v, G.flow.base.metric v = Gk.flow.base.metric v)
     (hL : L.metric = (Gk.flow.base.metric t).restrictOpen G.terminalRegularOpen)
@@ -125,7 +127,7 @@ theorem window_model_metric_eq_C12X
     {q : ℝ} (hq : 0 < q) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτT : τ ≤ q * (t - H.time j.succ)) :
     localPullMetric (scaleMetric q hq (gflow (H.time j.succ + τ / q))) Ξ hΞ =
       localPullMetric (scaleMetric q hq (P.gflow (H.time j.succ + τ / q))) (fun w => (Ξ w).val)
-        (H.isLocalDiffeomorph_incoming_val_C12X hl hΞ) := by
+        (H.isLocalDiffeomorph_incoming_val hl hΞ) := by
   set τ' := H.time j.succ + τ / q with hτ'
   have h0 : 0 ≤ τ / q := div_nonneg hτ0 hq.le
   have h1 : τ / q ≤ t - H.time j.succ := by
@@ -143,13 +145,13 @@ theorem window_model_metric_eq_C12X
       j.succ k hl G L Gk.flow.base.metric hG hL hΞ hq hτ't,
       P.cur_eq τ' ⟨hge, hτ't.trans_lt hts⟩,
       localPull_scale_restrict_C12X _ hq (fun w => (Ξ w).val)
-        (H.isLocalDiffeomorph_incoming_val_C12X hl hΞ)
+        (H.isLocalDiffeomorph_incoming_val hl hΞ)
         (H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ),
       localPullMetric_scaleMetric]
 
 end WindowModel
 
-theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ θB CB : ℝ, 0 < θB ∧ θB < 1 ∧ 1 ≤ CB ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw : ℝ),
       0 < Dw → θw < 1 →
@@ -167,8 +169,8 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
     ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s → qcan < Gk.flow.scalar t y →
-    ∀ d : H.WindowDatum_C12X records k y t Dw θw, θB < d.scale * (t - H.time d.j.succ) →
-      H.StronglyCanonicalAtFull_C12X k Gk ε ε CB (max CB (Cgrad : ℝ)) y t := by
+    ∀ d : H.WindowDatum records k y t Dw θw, θB < d.scale * (t - H.time d.j.succ) →
+      H.StronglyCanonicalAtFull k Gk ε ε CB (max CB (Cgrad : ℝ)) y t := by
   obtain ⟨C, δ0, hC, hδ0, hδ01, hpipe⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close_endpoint hδ0 hδ01
@@ -248,8 +250,8 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
-  obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk j.succ hl hGk
-  have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X hl hΞ
+  obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage Gk j.succ hl hGk
+  have hΞ' := H.isLocalDiffeomorph_incoming_val hl hΞ
   have hinj' : Injective (fun w => (Ξ w).val :
       standardCapWindow D → H.toHistory.backwardSurvivorDomain j.succ k hl) :=
     fun w₁ w₂ h => hinj (congrArg Subtype.val h)
@@ -259,7 +261,7 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
         (P.gflow (H.time j.succ + τ / q))) (fun w => (Ξ w).val) hΞ' } }
   have hSS' : ∀ τ ∈ Icc 0 T, S.base.metric τ = S'.base.metric τ := fun τ hτ => by
     rw [hS5 τ]
-    exact H.window_model_metric_eq_C12X Gk hl P hts hG hL hΞ hS1 hS2 hq hτ.1 hτ.2
+    exact H.window_model_metric_eq Gk hl P hts hG hL hΞ hS1 hS2 hq hτ.1 hτ.2
   have hS'sol : IsSolutionOn S' := IsSolutionOn.congr_metric hS3 hSS'
   have hS'T : S'.base.metric T = S.base.metric T := (hSS' T hTmem).symm
   have hRS : S'.scalar T z = q⁻¹ * Gk.flow.scalar t y := by
@@ -304,7 +306,7 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   let K : CanonicalWitness S' ε C C z T := B.canonicalWitnessMono B.tolerance_lt.le hε'
   have hK : K.capTubeHasNeckChart ε := hB.mono_eps B.tolerance_lt.le hε'
   have hfull : (∃ data, K.alternative = .neck data) →
-      H.toHistory.HistoryStrongNeckFull_C12X k Gk ε y t := by
+      H.toHistory.HistoryStrongNeckFull k Gk ε y t := by
     rintro ⟨data, -⟩
     have hj : H.time j.succ ∈ Ico (H.time j.succ) s :=
       ⟨le_rfl, (hba.trans_lt hkt).trans hts⟩
@@ -343,8 +345,8 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       linarith only [mul_le_mul_of_nonneg_left hs hr0, hup, hLdef]
     · by_cases hKn : ∃ data, K.alternative = .neck data
       · exact Or.inl hKn
-      · exact Or.inr (isPreconnected_frontier_of_forall_ne_neck_C12X _
-          (canonicalWitness_toSpatial_ne_neck_C12X K hKn))
+      · exact Or.inr (isPreconnected_frontier_of_forall_ne_neck _
+          (canonicalWitness_toSpatial_ne_neck K hKn))
   obtain ⟨W, hW, hWr, hWalt⟩ := key
   rw [hST] at hcpt
   have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =
@@ -366,13 +368,13 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       rw [SpatialCanonicalWitness.domain_scaleMetric]
       exact W.isPreconnected_frontier_pushforwardOfInjectiveULift hΦ hinj hWr hcpt hWf
   obtain ⟨W', hW', hW'alt⟩ := hWit
-  have hAt : H.StronglyCanonicalAtFull_C12X k Gk ε ε C C (Ξ z).val.val t := by
+  have hAt : H.StronglyCanonicalAtFull k Gk ε ε C C (Ξ z).val.val t := by
     refine ⟨W', hW', fun ⟨n, hn⟩ => ?_⟩
     rcases hW'alt with hKn | hne
     · rw [hyz]
       exact hfull hKn
     · exact absurd hn (hne n)
-  have hWhere : H.StronglyCanonicalWhereFull_C12X k Gk ε ε C C qcan
+  have hWhere : H.StronglyCanonicalWhereFull k Gk ε ε C C qcan
       (fun y' t' => y' = (Ξ z).val.val ∧ t' = t) := by
     rintro y' t' - - ⟨rfl, rfl⟩
     exact hAt

@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Quotient
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Bundle.Orientation.BasisContinuity
+import DifferentialGeometry.Topology.VectorBundle.Orientation.BasisContinuity
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 import DifferentialGeometry.Topology.Manifold.Orientation
 

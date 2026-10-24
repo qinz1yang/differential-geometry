@@ -26,7 +26,7 @@ private theorem chart_image_closedBall_one_eq
     F '' (e.chart '' Metric.closedBall 0 1) = e'.chart '' Metric.closedBall 0 1 := by
   rw [Set.image_image]
   exact Set.image_congr (fun x hx => he x
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx))
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx))
 
 include hc hd in
 private theorem mem_coreInterior_iff : ∀ x : M,

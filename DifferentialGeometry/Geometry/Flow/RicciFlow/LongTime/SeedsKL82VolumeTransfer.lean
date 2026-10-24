@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82ComponentVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82TracedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82VolumeMargin
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem volume_transfer_of_distance_CX11 (C : ℝ) :
+theorem volume_transfer_of_distance (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
       (p : (H.stageAt t).Carrier)
@@ -43,7 +44,7 @@ theorem volume_transfer_of_distance_CX11 (C : ℝ) :
       ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
         ballVolume (H.stageMetric (H.activeStage a) a)
           (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r / 4) := by
-  obtain ⟨τ₁, hτ₁, hτ₁1, hmargin⟩ := exists_volume_transfer_margin_CX11 C
+  obtain ⟨τ₁, hτ₁, hτ₁1, hmargin⟩ := exists_volume_transfer_margin C
   refine ⟨τ₁, hτ₁, hτ₁1, ?_⟩
   intro H a t hat p X w r τ K hw hr hτ hτle ha htr hsec hshift hvol
   have hatlt : a < t := by
@@ -85,11 +86,11 @@ theorem volume_transfer_of_distance_CX11 (C : ℝ) :
       dsimp [α]
       ring
     rwa [he] at hh
-  have hsetvol := traced_set_volume_of_sec_CX11 H hatlt p hr htr B
+  have hsetvol := traced_set_volume_of_sec H hatlt p hr htr B
     (isOpen_riemannianBallOf _ _ _).measurableSet hBball
     (fun q hq A v hav hvt => hsec v hav hvt _
       (riemannianBallOf_mono _ _ (by linarith : r / 4 ≤ r) (hcapture q hq A v hav hvt)))
-  have hsmallvol := ballVolume_small_of_sec_component_CX11
+  have hsmallvol := ballVolume_small_of_sec_component
     (H.stageMetric (H.activeStage t) t) (RiemannianMetricComplete.of_compact _) p
     (q := r⁻¹) (inv_nonneg.mpr hr.le) hαr hαrr
     (fun z hz => by

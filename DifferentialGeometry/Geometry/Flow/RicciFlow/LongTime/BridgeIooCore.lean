@@ -19,14 +19,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_nominal_bound_S89 {K : ObservedHistory.{u}} {i : Fin K.eventCount}
+theorem exists_nominal_bound {K : ObservedHistory.{u}} {i : Fin K.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord K i p) :
     ∃ r0 : ℝ, 0 < r0 ∧ ∀ h, R.nominalRadius h ≤ r0 := by
   by_cases hne : Nonempty (K.event i).transition.trace.tubes.Index
   · exact ⟨R.nominalRadius hne, R.nominal_pos hne, fun _ => le_of_eq rfl⟩
   · exact ⟨1, one_pos, fun h => absurd h hne⟩
 
-theorem exists_regularCrossing_of_scalar_nonpos_S89 {K : ObservedHistory.{u}}
+theorem exists_regularCrossing_of_scalar_nonpos {K : ObservedHistory.{u}}
     {i : Fin K.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord K i p)
     (hscale : ∀ (b : (K.event i).RetainedBoundaryIndex) (z : ThreeBall),
       (R.static b).neck.scale / 2 ≤
@@ -34,13 +34,13 @@ theorem exists_regularCrossing_of_scalar_nonpos_S89 {K : ObservedHistory.{u}}
     (hrc : p.recenterConstant * p.delta (K.time i.succ) ≤ 1 / 2)
     (q : (K.stage i.succ).Carrier) (hq : metricScalarAt (K.initialMetric i.succ) q ≤ 0) :
     ∃ z : (K.stage i.castSucc).Carrier, (K.event i).RegularCrossing z q := by
-  obtain ⟨r0, hr0, hnom⟩ := exists_nominal_bound_S89 R
-  refine exists_regularCrossing_of_scalar_lt_S74 R (C₁ := 1) (r0 := r0) one_pos hr0 hscale hrc
+  obtain ⟨r0, hr0, hnom⟩ := exists_nominal_bound R
+  refine exists_regularCrossing_of_scalar_lt R (C₁ := 1) (r0 := r0) one_pos hr0 hscale hrc
     (fun h => by rw [one_mul]; exact hnom h) q ?_
   rw [K.event_output i]
   exact lt_of_le_of_lt hq (by positivity)
 
-theorem exists_extend_survivor_S89 {K : ObservedHistory.{u}} {i : Fin K.eventCount}
+theorem exists_extend_survivor {K : ObservedHistory.{u}} {i : Fin K.eventCount}
     {last : Fin (K.eventCount + 1)} (ordered : i.succ ≤ last)
     (x : K.backwardSurvivorDomain i.succ last ordered)
     (hz : ∃ z : (K.stage i.castSucc).Carrier, (K.event i).RegularCrossing z

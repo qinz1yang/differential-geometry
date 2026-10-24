@@ -88,7 +88,7 @@ theorem dist_le_of_abs_coord_le {p : X} {y₀ : Y} {β D c e L : ℝ}
     {η : X → ℝ} (hval : ∀ x ∈ ball p L, |η x - (α.toFun x).fst| < e) (hLβ : L ≤ β⁻¹)
     {x : X} (hx : x ∈ ball p L) (hc : |η x| ≤ c) :
     dist x p ≤ Real.sqrt ((c + e) ^ 2 + D ^ 2) + β := by
-  refine dist_le_of_abs_fst_le α hD (ball_subset_ball hLβ hx) ?_
+  refine dist_le_of_abs_fst_le α hD (_root_.Metric.ball_subset_ball hLβ hx) ?_
   have h1 := hval x hx
   have h2 := abs_sub_abs_le_abs_sub (α.toFun x).fst (η x)
   rw [abs_sub_comm] at h2
@@ -211,7 +211,7 @@ theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
       (2 * L - 2 * β) / (2 * L + 3 * β) - σ < mvfderiv (I := I) η x w := by
   have hβ0 := α.error_pos
   have hr0 : 0 ≤ r := dist_nonneg.trans (mem_ball.mp hx).le
-  have hxβ : x ∈ ball p β⁻¹ := ball_subset_ball (by linarith) hx
+  have hxβ : x ∈ ball p β⁻¹ := _root_.Metric.ball_subset_ball (by linarith) hx
   set y : WithLp 2 (ℝ × Y) :=
     WithLp.toLp 2 ((α.toFun x).fst + 2 * L, (α.toFun x).snd) with hy
   have hyx : dist y (α.toFun x) ≤ 2 * L := by
@@ -252,7 +252,7 @@ theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
   obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x x'
     (by rw [toReal_riemannianEDist_eq_dist]; exact hdpos)
   rw [toReal_riemannianEDist_eq_dist] at hwend
-  have h := h19 x (ball_subset_ball hrL hx) x' hx'T hdlo w hw hwend
+  have h := h19 x (_root_.Metric.ball_subset_ball hrL hx) x' hx'T hdlo w hw hwend
   refine ⟨w, hw, ?_⟩
   have hratio : (2 * L - 2 * β) / (2 * L + 3 * β) ≤
       ((α.toFun x').fst - (α.toFun x).fst) / dist x x' := by

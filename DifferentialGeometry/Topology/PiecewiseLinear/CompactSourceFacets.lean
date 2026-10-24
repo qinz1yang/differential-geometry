@@ -16,17 +16,17 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 namespace CompactSourceFaceProbe
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
 
 theorem exists_facet_above_of_source_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m l : Section34CompactLabelOf K K'} (hml : src m ⊆ src l) (hne : m ≠ l) :
-    ∃ k : Section34CompactLabelOf K K',
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) (hne : m ≠ l) :
+    ∃ k : CompactLabelOf K K',
       section34BoundedDim k + 1 = section34BoundedDim l ∧
         src m ⊆ src k ∧ src k ⊆ src l := by
   classical
   obtain ⟨_, hKfin, hK'fin, _, _, _, hcell, hboundary, hinter, hdim, _⟩ := hcut
-  let : Finite (Section34CompactLabelOf K K') :=
+  let : Finite (CompactLabelOf K K') :=
     finite_section34CompactLabelOf hKfin hK'fin
   have hmlt := (hdim l m hml).resolve_left hne
   obtain ⟨n, hln⟩ : ∃ n, section34BoundedDim l = n + 1 :=

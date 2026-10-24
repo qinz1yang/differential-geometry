@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 open Set Function Metric Topology
 
@@ -34,11 +34,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-theorem image_restrictProj_OBD {k : ℕ} {Q : StageProj74 W k} {Bs : Type*} [TopologicalSpace Bs]
+theorem image_restrictProj {k : ℕ} {Q : StageProj74 W k} {Bs : Type*} [TopologicalSpace Bs]
     {q : W.Carrier → Bs} {ι : Q.Base → Bs} {src : Set W.Carrier}
-    (h : StageIdentSrc_LND74 Q q ι src) (V : TopologicalSpace.Opens Q.Base) (K : Set V) :
+    (h : StageIdentSrc Q q ι src) (V : TopologicalSpace.Opens Q.Base) (K : Set V) :
     Subtype.val '' (Q.restrictProj V ⁻¹' K) = src ∩ q ⁻¹' (ι '' (Subtype.val '' K)) := by
-  rw [← stageSetSrc_LND74 h]
+  rw [← stageSetSrc h]
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -55,18 +55,18 @@ theorem image_restrictProj_OBD {k : ℕ} {Q : StageProj74 W k} {Bs : Type*} [Top
 section Proper
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
+  {dec : BoundaryDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-theorem BoundaryStageGeometry74b.circle_proper_OBD :
+theorem BoundaryStageGeometry74b.circle_proper :
     ∀ K : Set P.cut.circleBaseOpen, IsCompact K →
       IsCompact (Subtype.val ''
           (P.stageGeometry.circle.restrictProj P.cut.circleBaseOpen ⁻¹' K)) := by
   intro K hK
-  rw [image_restrictProj_OBD P.circle_ident]
+  rw [image_restrictProj P.circle_ident]
   have h1 : IsCompact (P.ιcircle '' (Subtype.val '' K)) :=
     (hK.image continuous_subtype_val).image P.circle_ident.emb.continuous
   have h2 : P.ιcircle '' (Subtype.val '' K) ⊆ dec.bases.base 0 := by
@@ -74,7 +74,7 @@ theorem BoundaryStageGeometry74b.circle_proper_OBD :
     exact P.circle_range ⟨z, rfl⟩
   exact dec.bases.proper 0 _ h2 h1
 
-theorem BoundaryStageGeometry74b.edge_proper_OBD :
+theorem BoundaryStageGeometry74b.edge_proper :
     ∀ K : Set P.cut.edgeBaseOpen, IsCompact K →
       IsCompact (Subtype.val '' {x : P.cut.edgeSource |
         P.stageGeometry.edge.restrictProj P.cut.edgeBaseOpen x ∈ K ∧
@@ -94,7 +94,7 @@ theorem BoundaryStageGeometry74b.edge_proper_OBD :
   · rintro ⟨y, ⟨hyK, hyh⟩, rfl⟩
     have hy : y.1 ∈ Subtype.val '' (P.stageGeometry.edge.restrictProj P.cut.edgeBaseOpen ⁻¹' K) :=
       ⟨y, hyK, rfl⟩
-    rw [image_restrictProj_OBD P.edge_ident] at hy
+    rw [image_restrictProj P.edge_ident] at hy
     refine ⟨?_, hy.2⟩
     rw [hcut]
     refine ⟨hy.1, ?_⟩
@@ -107,7 +107,7 @@ theorem BoundaryStageGeometry74b.edge_proper_OBD :
     rw [hcut] at hx1
     have hx : x ∈ dec.bases.parent.edgeParent ∩
         C.stageMap 1 ⁻¹' (P.ιedge '' (Subtype.val '' K)) := ⟨hx1.1, hf⟩
-    rw [← image_restrictProj_OBD P.edge_ident] at hx
+    rw [← image_restrictProj P.edge_ident] at hx
     obtain ⟨y, hyK, rfl⟩ := hx
     refine ⟨y, ⟨hyK, ?_⟩, rfl⟩
     have h3 : P.cut.edgeHeight y = C.heightRatio y.1 := P.edge_height _
@@ -121,34 +121,34 @@ section Compact
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-theorem circle_cbase_compact_OBD (P : BoundaryStageGeometry74b zc)
+theorem circle_cbase_compact (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) := by
   have h1 : IsCompact P.cut.C₁ := by
     refine P.circle_ident.emb.isInducing.isCompact_iff.2 ?_
     rw [P.cut_C₁]
-    exact geom.pieces.2.1.image (C.contMDiff_stageMap_OBD 0).continuous
+    exact geom.pieces.2.1.image (C.contMDiff_stageMap 0).continuous
   refine Topology.IsEmbedding.subtypeVal.isCompact_iff.2 ?_
   rw [image_preimage_eq_of_subset (by rw [Subtype.range_coe_subtype]; exact P.cut.C₁_sub)]
   exact h1
 
 include C in
-theorem edge_cbase_compact_OBD (P : BoundaryStageGeometry74b zc)
+theorem edge_cbase_compact (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) := by
   have h1 : IsCompact P.cut.C₂ := by
     refine P.edge_ident.emb.isInducing.isCompact_iff.2 ?_
     rw [P.cut_C₂]
-    exact geom.pieces.1.image (C.contMDiff_stageMap_OBD 1).continuous
+    exact geom.pieces.1.image (C.contMDiff_stageMap 1).continuous
   refine Topology.IsEmbedding.subtypeVal.isCompact_iff.2 ?_
   rw [image_preimage_eq_of_subset (by rw [Subtype.range_coe_subtype]; exact P.cut.C₂_sub)]
   exact h1

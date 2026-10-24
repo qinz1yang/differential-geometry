@@ -15,21 +15,14 @@ section Algebra
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 structure Rm04Symm (Rm : ι → ι → ι → ι → Real) : Prop where
-
   swap12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
-
   swap34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
-
   pair : ∀ a b c d : ι, Rm a b c d = Rm c d a b
-
   bianchi : ∀ a b c d : ι, Rm a b c d + Rm b c a d + Rm c a b d = 0
 
 structure Rm04PairSymm (Rm : ι → ι → ι → ι → Real) : Prop where
-
   swap12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
-
   swap34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
-
   pair : ∀ a b c d : ι, Rm a b c d = Rm c d a b
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -371,25 +364,18 @@ theorem comm_eq_drift (gInv : ι → ι → Real) (Ric Rup : ι → ι → Real)
 structure Rm04LapIn (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real)
     (Ric : ι → ι → Real) (n2Ric : ι → ι → ι → ι → Real)
     (n2Rm : ι → ι → ι → ι → ι → ι → Real) : Prop where
-
   bianchi2 : ∀ p a b c d e : ι,
     n2Rm p a b c d e + n2Rm p b c a d e + n2Rm p c a b d e = 0
-
   ricciId : ∀ a b c d e f : ι,
     n2Rm a b c d e f - n2Rm b a c d e f
       = -∑ q : ι, ∑ r : ι, gInv q r *
           (Rm a b c r * Rm q d e f + Rm a b d r * Rm c q e f +
             Rm a b e r * Rm c d q f + Rm a b f r * Rm c d e q)
-
   ricTrace : ∀ a b : ι, Ric a b = ∑ p : ι, ∑ q : ι, gInv p q * Rm p a b q
-
   n2RicTrace : ∀ a b c d : ι,
     n2Ric a b c d = ∑ p : ι, ∑ q : ι, gInv p q * n2Rm a b p c d q
-
   n2RmSwap12 : ∀ a b c d e f : ι, n2Rm a b c d e f = -n2Rm a b d c e f
-
   n2RmPair : ∀ a b c d e f : ι, n2Rm a b c d e f = n2Rm a b e f c d
-
   n2RicSym : ∀ a b c d : ι, n2Ric a b c d = n2Ric a b d c
 
 omit [DecidableEq ι] in

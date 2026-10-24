@@ -21,7 +21,7 @@ theorem exists_distance_chart_of_scaled_quality_in_open_set
     {n : ℕ} (hn : 1 ≤ n) (hdim : dimH Ω ≤ n)
     {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) :
     ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ ∃ q ∈ O, ∃ a b : Fin m → X,
-      PairedComparisonPacket (c * pairedChartQuality n m) {q} a b ∧
+      PairedAngleComparison (c * pairedChartQuality n m) {q} a b ∧
       range a ∪ range b ⊆ Ω ∧
       ∃ r : ℝ, 0 < r ∧ ball q r ⊆ O ∧
       ∃ U : Set (PiLp 2 (fun _ : Fin m => ℝ)), IsOpen U ∧
@@ -51,7 +51,7 @@ theorem exists_distance_chart_of_scaled_quality_in_open_set
   have hβm : β ≤ 1 / (200 * ((m : ℝ) + 1)) := by
     simpa only [β, Nat.cast_succ] using
       hσbound (m + 1) (by omega) (Nat.succ_le_succ hmn)
-  have hp' : PairedComparisonPacket (δ / 2) {q} a b := by
+  have hp' : PairedAngleComparison (δ / 2) {q} a b := by
     simpa only [δ, mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℝ) ≠ 0)] using hp
   have hsmall : δ / 2 < Real.pi / 2 := by
     have hden : 0 < 200 * ((m : ℝ) + 1) := by positivity

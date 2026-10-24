@@ -55,7 +55,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalPacketsOnBFRZ.isClosed_zero_sublevel_BFZD
+theorem LocalPacketsOnBFRZ.isClosed_zero_sublevel
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {c : X} (hc : c ∈ P.zero.centres) (a : ℝ) :
     IsClosed {x | (P.zero.zero c hc).radial x ≤ a} := by
@@ -91,7 +91,7 @@ private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
       (isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
         continuous_const)))
 
-theorem LocalPacketsOnBFRZ.zero_sublevel_carrier_BFZD
+theorem LocalPacketsOnBFRZ.zero_sublevel_carrier
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ}
     (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
@@ -102,9 +102,9 @@ theorem LocalPacketsOnBFRZ.zero_sublevel_carrier_BFZD
       Ψ '' frontier {x | (P.zero.zero c hc).radial x ≤ a} =
         frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
   exact boundaryPacketsBFRZ_carrier_of_sublevel_types oM
-    (P.isClosed_zero_sublevel_BFZD hc a) (P.zero_sublevel_types c hc a ha)
+    (P.isClosed_zero_sublevel hc a) (P.zero_sublevel_types c hc a ha)
 
-theorem LocalPacketsOnBFRZ.weak_edge_centre_BFZD
+theorem LocalPacketsOnBFRZ.weak_edge_centre
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {p : X} (hpU : p ∈ U₁)
     (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)

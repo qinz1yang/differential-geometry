@@ -12,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
+theorem residualSet_disjoint [IsEmpty (Fin n)] (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)
@@ -37,15 +37,14 @@ theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
         exact connectedComponentIn_subset _ _ hp
       have hsl : (A.zero.piece i).map p ∈ D.slimSet := by
         rw [← R.slim.union_eq]
-        exact mem_iUnion.2 ⟨e.1.1.1, R.slimPieces.endSet_subset_GSAFE e.1 hxe⟩
+        exact mem_iUnion.2 ⟨e.1.1.1, R.slimPieces.endSet_subset e.1 hxe⟩
       have hrel := hKR i ⟨hbd, hsl⟩
       have hM : (A.zero.piece i).map p ∈ D.M₂ := hNew e hxe
       exact (hM : (A.zero.piece i).map p ∈ regionM1 A.zero A.cusp \
         relInt (regionM1 A.zero A.cusp) D.slimSet).2 hrel
     · exact (IsEmpty.false b).elim
   rcases Fl with ⟨F, hF⟩ | e <;> rcases Fl' with ⟨F', hF'⟩ | e'
-  ·
-    rcases F with ⟨i, Fm⟩ | ⟨b, -⟩
+  · rcases F with ⟨i, Fm⟩ | ⟨b, -⟩
     · rcases F' with ⟨i', Fm'⟩ | ⟨b, -⟩
       · refine disjoint_left.2 fun x hx hx' => ?_
         obtain ⟨p, hp, rfl⟩ := hx
@@ -55,7 +54,7 @@ theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
           have hpp' : p' = p := (A.zero.piece i).injective hpp
           subst hpp'
           apply hne
-          have hFm : Fm = Fm' := ActualComponent.eq_of_mem hp hp'
+          have hFm : Fm = Fm' := Component.eq_of_mem hp hp'
           subst hFm
           rfl
         · exact disjoint_left.1 (A.zero.disjoint hii) ⟨p, rfl⟩ ⟨p', hpp⟩
@@ -64,14 +63,14 @@ theorem residualSet_disjoint_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
   · exact hzn F hF e'
   · exact (hzn F' hF' e).symm
   · exact disjoint_left.2 fun x hx hx' => disjoint_left.1
-      (R.slimPieces.endSet_disjoint_GSAFE (e := e.1) (e' := e'.1)
+      (R.slimPieces.endSet_disjoint (e := e.1) (e' := e'.1)
         (fun h => hne (congrArg Sum.inr (Subtype.ext h)))) hx hx'
 
 namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-theorem edge_faces_of_JN74 (horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace)
+theorem edge_inter_residualSet (horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace)
     (horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e))
     (hfr : frontier D.M₂ = R.slimPieces.boundaryM2)
     (hcover : ∀ x ∈ D.edgeSet ∩ frontier D.M₂, ∃ e : R.edge.EdgeEnd, x ∈ R.edge.disk e.1)
@@ -101,4 +100,4 @@ theorem edge_faces_of_JN74 (horizontal : R.edge.EdgeEnd → R.slimPieces.Residua
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

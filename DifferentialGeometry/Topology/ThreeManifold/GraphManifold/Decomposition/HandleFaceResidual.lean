@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -19,7 +19,7 @@ theorem ModelBoundaryFace.eq_of_image_meet {P : PieceEmbedding W} {m m' : ModelB
     (h : (P.map '' m.1 ∩ P.map '' m'.1).Nonempty) : m = m' := by
   obtain ⟨_, ⟨q, hq, rfl⟩, ⟨q', hq', hqq⟩⟩ := h
   obtain rfl : q' = q := P.injective hqq
-  exact ActualComponent.eq_of_mem hq hq'
+  exact Component.eq_of_mem hq hq'
 
 theorem ModelBoundaryFace.image_eq_of_meet {P P' : PieceEmbedding W} (hP : P = P')
     {m : ModelBoundaryFace P} {m' : ModelBoundaryFace P'}
@@ -27,7 +27,7 @@ theorem ModelBoundaryFace.image_eq_of_meet {P P' : PieceEmbedding W} (hP : P = P
   subst hP
   rw [ModelBoundaryFace.eq_of_image_meet h]
 
-theorem FC39RowsV2.exists_residualSet_eq_image (Rw : FC39RowsV2 W E)
+theorem Rows.exists_residualSet_eq_image (Rw : Rows W E)
     (F : Rw.slim.ResidualFace) :
     ∃ m : ModelBoundaryFace (Rw.rowPiece (Rw.slim.residualOwner F)),
       Rw.slim.residualSet F = (Rw.rowPiece (Rw.slim.residualOwner F)).map '' m.1 := by
@@ -41,7 +41,7 @@ theorem FC39RowsV2.exists_residualSet_eq_image (Rw : FC39RowsV2 W E)
 
 section Catalogue
 
-variable {Rw : FC39RowsV2 W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
+variable {Rw : Rows W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
   {O : PortLayer W E V} {circ : CircleRegion W} {S : SeamLayer W V circ}
   {F : FaceLayer W E V S O} {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
 
@@ -76,7 +76,7 @@ end Catalogue
 
 section Labelled
 
-variable {Pr : FC39Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W}
+variable {Pr : Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W}
   {K : RimChartLayer W H circ}
 
 theorem LabelledCornerCompatibility.endDisk_subset_residualSet
@@ -163,7 +163,7 @@ end Labelled
 
 section Adapted
 
-variable {Pr : FC39Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {O : PortLayer W E V} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
@@ -194,4 +194,4 @@ theorem AdaptedEdgeRimData.eq_handleFace_of_meet (A : AdaptedEdgeRimData Pr safe
 
 end Adapted
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecayPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -26,7 +28,7 @@ private theorem exists_actual_cutoff_records_of_chain_CXSP
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) :
-    ∃ params : CutoffParameters, Nonempty (CutoffRecords_C11S F params) := by
+    ∃ params : CutoffParameters, Nonempty (CutoffRecords F params) := by
   obtain ⟨F₀, params, _κ, records, hTower₀, -⟩ :=
     S.exists_surgery_with_spatial_control_and_decay
   have hF : F₀ = F := by
@@ -56,7 +58,7 @@ private theorem tendsto_seed_scaled_age_CXSP
     ring
   exact hprod.congr (fun i => (heq i).symm)
 
-theorem curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
+theorem curvatureOperator_nonnegative_of_prepared_stage_limit
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -69,13 +71,13 @@ theorem curvatureOperator_nonnegative_of_prepared_stage_limit_CXSP
     (hratio : Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0))
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps (historySliceSeq_P6A F idx t x Q hQ) L σ)
+    (maps : PointedRiemannianConvergenceMaps (historySliceSeq F idx t x Q hQ) L σ)
     (Mconv : MetricConvergenceData maps)
     (hcanonical : ∀ i, Mconv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) :
     ∀ z : L.M, metricAlgebraicCurvatureTensorAt L.metric z ∈
       algebraicCurvatureOperatorNonnegativeCone := by
   obtain ⟨params, ⟨records⟩⟩ := exists_actual_cutoff_records_of_chain_CXSP S F hTower
-  exact curvatureOperator_nonnegative_of_history_slice_limit_of_age_P6A
+  exact curvatureOperator_nonnegative_of_history_slice_limit_of_age
     F records idx t x Q hQ σ hσ L maps Mconv hcanonical
     (tendsto_seed_scaled_age_CXSP hHbase ht hr hscale hratio)
 

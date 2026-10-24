@@ -19,23 +19,23 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
-def chartHeight_NK {δ : ℝ} (c : neckBuffer δ → M) : M → ℝ :=
+def chartHeight {δ : ℝ} (c : neckBuffer δ → M) : M → ℝ :=
   Function.extend c (fun y : neckBuffer δ => y.1.2) (fun _ => 0)
 
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] in
-theorem chartHeight_chart_NK {δ : ℝ} {c : neckBuffer δ → M} (hc : Function.Injective c)
-    (x : neckBuffer δ) : chartHeight_NK c (c x) = x.1.2 :=
+theorem chartHeight_chart {δ : ℝ} {c : neckBuffer δ → M} (hc : Function.Injective c)
+    (x : neckBuffer δ) : chartHeight c (c x) = x.1.2 :=
   hc.extend_apply _ _ x
 
 omit [IsManifold ThreeModel ∞ M] [T2Space M] in
-theorem isLocalDiffeomorph_of_embedding_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem isLocalDiffeomorph_of_embedding {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
     IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ c := fun y =>
   Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
     (by simp [ThreeSpace, Module.finrank_prod]) (hc.isImmersion.isImmersionAt y)
 
 omit [T2Space M] in
-theorem exists_chart_diffeo_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem exists_chart_diffeo {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
     ∃ (V : TopologicalSpace.Opens M) (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V),
       (V : Set M) = Set.range c ∧ (∀ x, (Φ x : M) = c x) ∧ (∀ y : V, c (Φ.symm y) = (y : M)) := by
@@ -50,17 +50,17 @@ theorem exists_chart_diffeo_NK {δ : ℝ} {c : neckBuffer δ → M}
     (J := ThreeModel) c hc.contMDiff hc.isEmbedding.injective hinj hdim
 
 omit [T2Space M] in
-theorem isOpen_range_chart_of_embedding_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem isOpen_range_chart_of_embedding {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) : IsOpen (Set.range c) := by
-  obtain ⟨V, Φ, hV, -, -⟩ := exists_chart_diffeo_NK hc
+  obtain ⟨V, Φ, hV, -, -⟩ := exists_chart_diffeo hc
   rw [← hV]
   exact V.isOpen
 
 omit [T2Space M] in
-theorem contMDiffOn_chartHeight_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem contMDiffOn_chartHeight {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
-    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight_NK c) (Set.range c) := by
-  obtain ⟨V, Φ, hV, hΦ, hΦ'⟩ := exists_chart_diffeo_NK hc
+    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight c) (Set.range c) := by
+  obtain ⟨V, Φ, hV, hΦ, hΦ'⟩ := exists_chart_diffeo hc
   have hq : ContMDiff NeckCylinderModel 𝓘(ℝ) ∞ (fun y : neckBuffer δ => y.1.2) :=
     contMDiff_snd.comp contMDiff_subtype_val
   have hf : ContMDiff ThreeModel 𝓘(ℝ) ∞ (fun y : V => ((Φ.symm y : neckBuffer δ)).1.2) :=
@@ -70,24 +70,24 @@ theorem contMDiffOn_chartHeight_NK {δ : ℝ} {c : neckBuffer δ → M}
   rw [Set.image_univ, Subtype.range_coe, hV] at h
   refine h.congr ?_
   rintro _ ⟨x, rfl⟩
-  rw [chartHeight_chart_NK hc.isEmbedding.injective, ← hΦ x,
+  rw [chartHeight_chart hc.isEmbedding.injective, ← hΦ x,
     Subtype.val_injective.extend_apply]
   exact congrArg (fun y : neckBuffer δ => y.1.2) (Φ.symm_apply_apply x).symm
 
 omit [IsManifold ThreeModel ∞ M] in
-theorem closure_band_chart_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem closure_band_chart {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) (h20 : 20 ≤ δ⁻¹) :
-    closure {p : M | p ∈ Set.range c ∧ |chartHeight_NK c p| < 20} ⊆ Set.range c := by
+    closure {p : M | p ∈ Set.range c ∧ |chartHeight c p| < 20} ⊆ Set.range c := by
   have hK : IsCompact (c '' {y : neckBuffer δ | |y.1.2| ≤ 20}) :=
-    (isCompact_neckHeightLe_NK δ 20 h20).image hc.contMDiff.continuous
-  have hsub : {p : M | p ∈ Set.range c ∧ |chartHeight_NK c p| < 20} ⊆
+    (isCompact_neckHeightLe δ 20 h20).image hc.contMDiff.continuous
+  have hsub : {p : M | p ∈ Set.range c ∧ |chartHeight c p| < 20} ⊆
       c '' {y : neckBuffer δ | |y.1.2| ≤ 20} := by
     rintro _ ⟨⟨y, rfl⟩, hy⟩
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hy
+    rw [chartHeight_chart hc.isEmbedding.injective] at hy
     exact ⟨y, hy.le, rfl⟩
   exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
 
-theorem chart_band_estimates_NK {δ : ℝ} {c : neckBuffer δ → M}
+theorem chart_band_estimates {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) (h20 : 20 ≤ δ⁻¹)
     (gm : SmoothRiemannianMetric ThreeModel M)
     (ĝ : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ))
@@ -99,43 +99,43 @@ theorem chart_band_estimates_NK {δ : ℝ} {c : neckBuffer δ → M}
       (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
         C * ĝ.inner x w w) :
     IsOpen (Set.range c) ∧
-    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight_NK c) (Set.range c) ∧
-    closure {p : M | p ∈ Set.range c ∧ |chartHeight_NK c p| < 20} ⊆ Set.range c ∧
-    (∀ p ∈ Set.range c, |chartHeight_NK c p| < 20 → a ≤ metricScalarAt gm p) ∧
-    (∀ p ∈ Set.range c, |chartHeight_NK c p| < 20 → ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) p w) ^ 2 ≤
+    ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (chartHeight c) (Set.range c) ∧
+    closure {p : M | p ∈ Set.range c ∧ |chartHeight c p| < 20} ⊆ Set.range c ∧
+    (∀ p ∈ Set.range c, |chartHeight c p| < 20 → a ≤ metricScalarAt gm p) ∧
+    (∀ p ∈ Set.range c, |chartHeight c p| < 20 → ∀ w : TangentSpace ThreeModel p,
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) p w) ^ 2 ≤
         C * gm.inner p w w) := by
-  have hlocal := isLocalDiffeomorph_of_embedding_NK hc
+  have hlocal := isLocalDiffeomorph_of_embedding hc
   have hEq : ĝ = localPullMetric gm c hlocal := by
     apply SmoothRiemannianMetric.ext_inner
     intro y V W
     rw [localPullMetric_inner, hĝ]
-  refine ⟨isOpen_range_chart_of_embedding_NK hc, contMDiffOn_chartHeight_NK hc,
-    closure_band_chart_NK hc h20, ?_, ?_⟩
+  refine ⟨isOpen_range_chart_of_embedding hc, contMDiffOn_chartHeight hc,
+    closure_band_chart hc h20, ?_, ?_⟩
   · rintro _ ⟨x, rfl⟩ hz
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hz
+    rw [chartHeight_chart hc.isEmbedding.injective] at hz
     have := hR x hz
     rwa [hEq, metricScalarAt_localPull] at this
   · rintro _ ⟨x, rfl⟩ hz w
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hz
+    rw [chartHeight_chart hc.isEmbedding.injective] at hz
     obtain ⟨v, hv⟩ := (hlocal.mfderivToContinuousLinearEquiv infty_ne_zero_NK2 x).surjective w
     have hv' : mfderiv NeckCylinderModel ThreeModel c x v = w := by
       rw [← hv]
       exact (hlocal.mfderivToContinuousLinearEquiv_coe infty_ne_zero_NK2 x ▸ rfl)
-    have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x) :=
-      (((contMDiffOn_chartHeight_NK hc) _ ⟨x, rfl⟩).contMDiffAt
-        ((isOpen_range_chart_of_embedding_NK hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt
+    have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x) :=
+      (((contMDiffOn_chartHeight hc) _ ⟨x, rfl⟩).contMDiffAt
+        ((isOpen_range_chart_of_embedding hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt
         (by simp)
     have hC : MDifferentiableAt NeckCylinderModel ThreeModel c x :=
       hc.contMDiff.mdifferentiableAt (by simp)
-    have hcomp : chartHeight_NK c ∘ c = fun y : neckBuffer δ => y.1.2 :=
-      funext (chartHeight_chart_NK hc.isEmbedding.injective)
+    have hcomp : chartHeight c ∘ c = fun y : neckBuffer δ => y.1.2 :=
+      funext (chartHeight_chart hc.isEmbedding.injective)
     have hchain := mfderiv_comp x hZ hC
     rw [hcomp] at hchain
-    have hdz' : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x) w) =
+    have hdz' : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x) w) =
         (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) := by
       rw [hchain]
-      change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x))
+      change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x))
         (mfderiv NeckCylinderModel ThreeModel c x v)
       rw [hv']
     rw [hdz', ← hv', ← hĝ]

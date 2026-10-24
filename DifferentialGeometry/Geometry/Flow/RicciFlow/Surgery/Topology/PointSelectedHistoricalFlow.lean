@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ComponentPointPicking
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set Filter

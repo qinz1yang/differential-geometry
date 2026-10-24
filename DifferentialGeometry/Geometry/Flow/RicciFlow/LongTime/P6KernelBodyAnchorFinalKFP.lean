@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDBodyFinalKFP
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -114,7 +115,7 @@ theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hε
   have htKK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ Tn n := hsT n
     linarith [hσ n, hTnK n]
-  exact sliceBCBD_final_body_sep_alignedG_ev_KFP (θ₀ := 1) (hεcone := hεcone) (hC20 := hC20)
+  exact sliceBCBD_body_sep_alignedG_ev (θ₀ := 1) (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := one_pos) (htl := htl) (htK := htK) (G := G) (hG := hG)
     (hcanK := hcanK) (hacc := Eventually.of_forall hacc) (hrad := Eventually.of_forall hrad)
     (hord := Eventually.of_forall hord) (hpinchK0 := hpinchK0) (hpinchF := hpinchF)
@@ -123,11 +124,10 @@ theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hε
     (Tn := Tn) (aSeed := aSeed) (haT := haT) (hsT := hsT) (has := has) (pT := pT)
     (seedTrace := seedTrace) (L := L) (hL := hL) (hCg := hCg) (hgood := hgood) (hwin := hwin)
     (hr := one_pos) (hsmall := hsmall) (hclock := hclock) (a₀ := a₀)
-    (ha₀ := fun n => (ha₀ n).le) (hpin := hpin_kernel_A6K K recordsF ha₀ hHI)
-    (hRa := hRa_kernel_A6K aSeed R hRlt hRa1) (T₀X := fun _ => 0)
-    (hT₀X := hT₀X_zero_A6K aSeed) (hOldX := hOldX_kernel_A6K K _)
-    (hdσ := hdistσ.mono fun n hn =>
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn))
+    (ha₀ := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
+    (hRa := hRa_kernel aSeed R hRlt hRa1) (T₀X := fun _ => 0)
+    (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
+    (hdσ := hfin_ev_of_le_ofReal hdistσ)
     (hκd := hκd) (hvolK := hvolK) (ρs := fun n _ => (Real.sqrt (Q n))⁻¹)
     (hceil := fun n => by rw [hρQ n]; exact hRQ n)
     (hsepρ := fun B _ => Eventually.of_forall fun n i hi b _ _ => by
@@ -140,12 +140,12 @@ theorem hanchor0_body_final_KFP {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hε
         min_eq_left (hle.trans ((htl n).le.trans (htKK n)))
       have h := hslabK n e
       rw [hmin] at h
-      exact derivativeBoundBefore_const_mono_A6K hCt
+      exact derivativeBoundBefore_const_mono hCt
         (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _
           (le_max_right _ _) h))
     (hpre2 := fun n => by
       rw [hρQ n]
-      exact derivativeBoundBefore_const_mono_A6K hCt
+      exact derivativeBoundBefore_const_mono hCt
         (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_right _ _)
           (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_mono _ (le_min (htK n).le (htKK n))
             (hderF n))))

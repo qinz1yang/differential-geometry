@@ -8,7 +8,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -52,7 +52,7 @@ theorem exists_freeEnd74 (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     have h2 : MDifferentiableAt W.model I3 φ.symm y := φ.symm.mdifferentiable (by simp) _
     have hsurj : Surjective (mfderiv W.model 𝓘(ℝ, ℝ) (h ∘ φ.symm) y) := by
       rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-      exact Surjective.comp (hs _ hyU) (mfderiv_diffeo_bijective_R74 φ.symm y).2
+      exact Surjective.comp (hs _ hyU) (mfderiv_diffeo_bijective φ.symm y).2
     obtain ⟨v, hv⟩ := hsurj 1
     rw [hz] at hv
     exact zero_ne_one (α := ℝ) hv
@@ -113,7 +113,7 @@ def SphereArcExit74.ofProduct74 (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
   F := φ ∘ m
   smooth := φ.contMDiff.comp hm
   injective := φ.injective.comp hinj
-  fullRank := fun z => (sphereArc_bijective_comp_R74 φ hm hmi z).1
+  fullRank := fun z => (sphereArc_bijective_comp φ hm hmi z).1
   ends := ends
 
 omit [IsManifold I3 ∞ X] in
@@ -126,7 +126,7 @@ def TorusArcExit74.ofProduct74 (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
   F := φ ∘ m
   smooth := φ.contMDiff.comp hm
   injective := φ.injective.comp hinj
-  fullRank := fun z => (torusArc_bijective_comp_R74 φ hm hmi z).1
+  fullRank := fun z => (torusArc_bijective_comp φ hm hmi z).1
   ends := ends
 
 end Arcs
@@ -138,12 +138,12 @@ open DifferentialGeometry.Topology.Ehresmann
 variable {F : Type*} [TopologicalSpace F] {EF HF : Type*} [NormedAddCommGroup EF]
   [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [ChartedSpace HF F]
   {ι : Type*} {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
-  {Pr : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) X ι Bs} {γ : SmoothEmbeddedBaseArc_EFE Bs}
+  {Pr : ProperSmoothSurfaceSubmersion (𝓡 3) X ι Bs} {γ : SmoothEmbeddedBaseArc Bs}
 
 omit [IsManifold I3 ∞ X] in
 theorem wholeProduct_range_end74
-    {F₀ : StandardWholeSurfaceFibre_EFE Pr IF F (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (b : Bool) :
+    {F₀ : StandardWholeSurfaceFibre Pr IF F (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (b : Bool) :
     range (fun z : F => Wp.map (z, iccEnd b)) = Pr.toFun ⁻¹' {γ.toFun (iccEnd b)} := by
   cases b
   · change range (fun x => Wp.map (x, ⟨0, left_mem_Icc.mpr zero_le_one⟩)) = _
@@ -152,8 +152,8 @@ theorem wholeProduct_range_end74
 
 omit [IsManifold I3 ∞ X] in
 theorem wholeProduct_range_end_comp74
-    {F₀ : StandardWholeSurfaceFibre_EFE Pr IF F (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+    {F₀ : StandardWholeSurfaceFibre Pr IF F (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (b : Bool) :
     range (fun z : F => (φ ∘ Wp.map) (z, iccEnd b)) =
       φ '' (Pr.toFun ⁻¹' {γ.toFun (iccEnd b)}) := by
@@ -162,12 +162,12 @@ theorem wholeProduct_range_end_comp74
 
 omit [IsManifold I3 ∞ X] in
 theorem wholeProduct_range_comp74
-    {F₀ : StandardWholeSurfaceFibre_EFE Pr IF F (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
+    {F₀ : StandardWholeSurfaceFibre Pr IF F (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     range (φ ∘ Wp.map) = φ '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) := by
   exact (Set.range_comp φ Wp.map).trans
     (congrArg (fun s : Set X => φ '' s) Wp.range_eq)
 
 end Product
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -14,7 +14,7 @@ open scoped Topology ContDiff NNReal ENNReal Real
 
 namespace DifferentialGeometry.Geometry
 
-def IsCorneredJordanDisk_R13 (Ω : Set ℂ) (c : ℝ → ℂ) (Cr : Finset ℝ) : Prop :=
+def IsCorneredJordanDisk (Ω : Set ℂ) (c : ℝ → ℂ) (Cr : Finset ℝ) : Prop :=
   IsCompact Ω ∧ (∃ Φ : ℂ ≃ₜ ℂ, Φ '' Metric.closedBall 0 1 = Ω) ∧ frontier Ω = Set.range c ∧
   Continuous c ∧ (∀ t, c (t + 1) = c t) ∧ InjOn c (Ico 0 1) ∧ (∀ s ∈ Cr, s ∈ Ico (0 : ℝ) 1) ∧
   (∀ t, (∀ s ∈ Cr, ∀ m : ℤ, t ≠ s + m) → ContDiffAt ℝ ∞ c t ∧ deriv c t ≠ 0) ∧
@@ -22,11 +22,11 @@ def IsCorneredJordanDisk_R13 (Ω : Set ℂ) (c : ℝ → ℂ) (Cr : Finset ℝ) 
     ContDiffOn ℝ ∞ c (Icc (s - ε) s) ∧ ContDiffOn ℝ ∞ c (Icc s (s + ε)) ∧
     HasDerivWithinAt c v₁ (Iic s) s ∧ HasDerivWithinAt c v₂ (Ici s) s ∧ ¬ SameRay ℝ v₂ (-v₁)
 
-namespace IsCorneredJordanDisk_R13
+namespace IsCorneredJordanDisk
 
 variable {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
 
-theorem periodic (h : IsCorneredJordanDisk_R13 Ω c Cr) : Function.Periodic c 1 :=
+theorem periodic (h : IsCorneredJordanDisk Ω c Cr) : Function.Periodic c 1 :=
   h.2.2.2.2.1
 
 theorem lipschitzOnWith_Icc_of_sides {f : ℝ → ℂ} {s ε : ℝ}
@@ -52,7 +52,7 @@ theorem lipschitzOnWith_Icc_of_sides {f : ℝ → ℂ} {s ε : ℝ}
     · exact hK₁.mono fun x hx => ⟨hx.1.1, hx.2⟩
     · exact hK₂.mono fun x hx => ⟨hx.2, hx.1.2⟩
 
-theorem exists_lipschitzOnWith_nhds (h : IsCorneredJordanDisk_R13 Ω c Cr) (x : ℝ) :
+theorem exists_lipschitzOnWith_nhds (h : IsCorneredJordanDisk Ω c Cr) (x : ℝ) :
     ∃ K : ℝ≥0, ∃ t ∈ 𝓝 x, LipschitzOnWith K c t := by
   by_cases hx : ∀ s ∈ Cr, ∀ m : ℤ, x ≠ s + m
   · exact ((h.2.2.2.2.2.2.2.1 x hx).1.of_le (by simp)).exists_lipschitzOnWith
@@ -73,14 +73,14 @@ theorem exists_lipschitzOnWith_nhds (h : IsCorneredJordanDisk_R13 Ω c Cr) (x : 
     have hd : dist (x - (m : ℝ)) (y - m) = dist x y := dist_sub_right _ _ _
     simpa only [hd] using hK.dist_le_mul _ hx' _ hy'
 
-theorem exists_lipschitzOnWith_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
+theorem exists_lipschitzOnWith_Icc (h : IsCorneredJordanDisk Ω c Cr) :
     ∃ K : ℝ≥0, LipschitzOnWith K c (Icc 0 1) := by
   apply LocallyLipschitzOn.exists_lipschitzOnWith_of_compact isCompact_Icc
   intro x _
   obtain ⟨K, t, ht, hK⟩ := h.exists_lipschitzOnWith_nhds x
   exact ⟨K, t, mem_nhdsWithin_of_mem_nhds ht, hK⟩
 
-theorem frontier_eq_image_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
+theorem frontier_eq_image_Icc (h : IsCorneredJordanDisk Ω c Cr) :
     frontier Ω = c '' Icc 0 1 := by
   rw [h.2.2.1]
   refine Subset.antisymm ?_ (image_subset_range _ _)
@@ -88,7 +88,7 @@ theorem frontier_eq_image_Icc (h : IsCorneredJordanDisk_R13 Ω c Cr) :
   refine ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩, ?_⟩
   simpa only [mul_one, Int.self_sub_floor] using h.periodic.sub_int_mul_eq ⌊t⌋ (x := t)
 
-theorem volume_frontier (h : IsCorneredJordanDisk_R13 Ω c Cr) : volume (frontier Ω) = 0 := by
+theorem volume_frontier (h : IsCorneredJordanDisk Ω c Cr) : volume (frontier Ω) = 0 := by
   obtain ⟨K, hK⟩ := h.exists_lipschitzOnWith_Icc
   let S : Set ℂ := {z | z.im = 0 ∧ z.re ∈ Icc (0 : ℝ) 1}
   have hS : volume S = 0 :=
@@ -108,27 +108,27 @@ theorem volume_frontier (h : IsCorneredJordanDisk_R13 Ω c Cr) : volume (frontie
   exact measure_mono_null hsub
     (DifferentialGeometry.Analysis.volume_image_eq_zero_of_lipschitzOn hf hS)
 
-theorem exists_homeomorph_interior (h : IsCorneredJordanDisk_R13 Ω c Cr) :
+theorem exists_homeomorph_interior (h : IsCorneredJordanDisk Ω c Cr) :
     ∃ Φ : ℂ ≃ₜ ℂ, Φ '' Metric.closedBall 0 1 = Ω ∧ Φ '' Metric.ball 0 1 = interior Ω := by
   obtain ⟨Φ, hΦ⟩ := h.2.1
   refine ⟨Φ, hΦ, ?_⟩
   rw [← hΦ, ← Φ.image_interior, interior_closedBall _ one_ne_zero]
 
-theorem closure_interior (h : IsCorneredJordanDisk_R13 Ω c Cr) : closure (interior Ω) = Ω := by
+theorem closure_interior (h : IsCorneredJordanDisk Ω c Cr) : closure (interior Ω) = Ω := by
   obtain ⟨Φ, hΦ, hint⟩ := h.exists_homeomorph_interior
   rw [← hint, ← Φ.image_closure, closure_ball _ one_ne_zero, hΦ]
 
-end IsCorneredJordanDisk_R13
+end IsCorneredJordanDisk
 
-theorem hasDerivAt_circleParam_R13 (t : ℝ) :
+theorem hasDerivAt_circleParam (t : ℝ) :
     HasDerivAt (fun t : ℝ => exp (2 * π * t * I)) (exp (2 * π * t * I) * (2 * π * I)) t := by
   have h : HasDerivAt (fun t : ℝ => (2 * π * t : ℂ) * I) (2 * π * I) t := by
     have := ((hasDerivAt_id t).ofReal_comp.const_mul (2 * π : ℂ)).mul_const I
     simpa using this
   exact h.cexp
 
-theorem isCorneredJordanDisk_closedBall_R13 :
-    IsCorneredJordanDisk_R13 (Metric.closedBall 0 1) (fun t : ℝ => exp (2 * π * t * I)) ∅ := by
+theorem isCorneredJordanDisk_closedBall :
+    IsCorneredJordanDisk (Metric.closedBall 0 1) (fun t : ℝ => exp (2 * π * t * I)) ∅ := by
   refine ⟨isCompact_closedBall 0 1, ⟨Homeomorph.refl ℂ, by simp⟩, ?_, ?_, ?_, ?_, by simp, ?_,
     by simp⟩
   · rw [frontier_closedBall _ one_ne_zero]
@@ -177,7 +177,7 @@ theorem isCorneredJordanDisk_closedBall_R13 :
     refine ⟨?_, ?_⟩
     · exact ((Complex.contDiff_exp (𝕜 := ℝ) (n := ∞)).comp
         ((contDiff_const.mul ofRealCLM.contDiff).mul contDiff_const)).contDiffAt
-    · rw [(hasDerivAt_circleParam_R13 t).deriv]
+    · rw [(hasDerivAt_circleParam t).deriv]
       exact mul_ne_zero (Complex.exp_ne_zero _) (by simp [Real.pi_ne_zero, I_ne_zero])
 
 end DifferentialGeometry.Geometry

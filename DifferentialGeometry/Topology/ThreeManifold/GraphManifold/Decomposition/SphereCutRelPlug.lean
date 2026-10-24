@@ -190,8 +190,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
   have hlift_apply : ∀ t (p : Torus × EuclideanHalfSpace 1), lift t p =
       e (Y.ports.collar (Y.portIndex t) (D t p.1, halfSpaceScale hν p.2)) := fun _ _ => rfl
   refine ⟨Pc, e, ν, lift, hν, hνν₀, by linarith, hls, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro t p hp
+  · intro t p hp
     have hp1 : p.2.val 0 < 1 := hp
     have hp0 : 0 ≤ p.2.val 0 := p.2.2
     have hs0 : 0 ≤ ν * p.2.val 0 := mul_nonneg hν.le hp0
@@ -217,8 +216,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     rw [Y.placedPlugMap_port hΘ h t _ hs0 hsd (by linarith)
       (by nlinarith [hνr t, hr t])]
     rw [torusConj_fst, torusConj_snd]
-  ·
-    ext x
+  · ext x
     constructor
     · intro hx
       have hb : P.model.IsBoundaryPoint (e.symm x) := by
@@ -241,27 +239,24 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
       rw [hlift_apply, halfSpaceScale_halfZero]
       exact ((e.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp)).mp
         (Y.ports.boundary_zero (Y.portIndex t) ((D t) τ))
-  ·
-    intro y₁ y₂ hy
+  · intro y₁ y₂ hy
     rw [hmap, hmap] at hy
     exact e.symm.injective (Y.injective_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h
       hsμ ha haη hmono h₀ h₁ hy)
-  ·
-    rw [← Y.range_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h hsμ haη hmono h₀ h₁]
+  · rw [← Y.range_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h hsμ haη hmono h₀ h₁]
     ext w
     constructor
     · rintro ⟨y, rfl⟩
       exact ⟨e.symm y, (hmap y).symm⟩
     · rintro ⟨y, rfl⟩
       exact ⟨e y, by rw [hmap, e.symm_apply_apply]⟩
-  ·
-    intro t w hw
+  · intro t w hw
     have hmem : w ∈ c t '' ball 0 1 := by
       rw [hball t]
       exact Or.inl hw
     obtain ⟨x, hx, rfl⟩ := hmem
     have hx2 : x ∈ closedBall (0 : E3) 2 :=
-      ball_subset_closedBall (ball_subset_ball (by norm_num) hx)
+      ball_subset_closedBall (_root_.Metric.ball_subset_ball (by norm_num) hx)
     refine ⟨solidTubeFill (φ t) (Θ t (Y.solidChart t x)), ?_, ?_⟩
     · refine ⟨(ULift.up ((Θ t (Y.solidChart t x)).val.1.down / 3),
         (Θ t (Y.solidChart t x)).val.2), ?_, rfl⟩

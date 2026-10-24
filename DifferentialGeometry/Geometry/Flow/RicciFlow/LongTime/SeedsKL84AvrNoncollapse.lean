@@ -28,7 +28,7 @@ private local instance avrO9C1 : IsManifold I 1 M := IsManifold.of_le (n := ∞)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
-theorem le_ballVolume_of_div_le_ratio_O9 (g : SmoothRiemannianMetric I M) (x : M)
+theorem le_ballVolume_of_div_le_ratio (g : SmoothRiemannianMetric I M) (x : M)
     {v : ℝ≥0∞} {r : ℝ} (hr : 0 < r)
     (h : v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤ normalizedBallVolumeRatio g x r) :
     v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
@@ -46,7 +46,7 @@ theorem le_ballVolume_of_div_le_ratio_O9 (g : SmoothRiemannianMetric I M) (x : M
         rw [← mul_assoc, ENNReal.div_mul_cancel hom0 homt]
     _ ≤ _ := h2
 
-theorem ballVolume_lower_all_times_of_ancient_O9 (hdim : 2 ≤ Module.finrank ℝ E)
+theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E)
     [ConnectedSpace M] (G : ℝ → SmoothRiemannianMetric I M)
     (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
@@ -125,6 +125,6 @@ theorem ballVolume_lower_all_times_of_ancient_O9 (hdim : 2 ≤ Module.finrank �
     asymptoticVolumeRatio_lower_of_ball_volume_lower (G 0) p v hv
   have hchain : v / euclideanUnitBallVolume n ≤ normalizedBallVolumeRatio (G t) x r :=
     hlow.trans (hcomp.trans (hbase.le.trans (asymptoticVolumeRatio_le_ratio (G t) x hr)))
-  exact le_ballVolume_of_div_le_ratio_O9 (G t) x hr hchain
+  exact le_ballVolume_of_div_le_ratio (G t) x hr hchain
 
 end DifferentialGeometry.RicciFlow.LongTime

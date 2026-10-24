@@ -5,6 +5,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
+import DifferentialGeometry.Analysis.Calculus.IntermediateValue
 
 namespace DifferentialGeometry.Hyperboloid
 
@@ -23,53 +24,6 @@ private theorem continuous_lineProjection (e : E) (he : ‖e‖ = 1) :
   simpa only [Function.comp_def, Pi.div_apply, Pi.smul_apply', lineProjection_time, lineProjection_space] using
     (continuous_time.div hd hn).prodMk
       (((continuous_space.inner continuous_const).div hd hn).smul continuous_const)
-
-private theorem exists_excursion_interval (h : ℝ → ℝ) {a b t R : ℝ}
-    (hh : ContinuousOn h (Set.Icc a b)) (ht : t ∈ Set.Icc a b)
-    (ha : h a = 0) (hb : h b = 0) (hR : 0 < R) (hRt : R < h t) :
-    ∃ u v : ℝ, u ∈ Set.Icc a t ∧ v ∈ Set.Icc t b ∧ h u = R ∧ h v = R ∧
-      ∀ s ∈ Set.Icc u v, R ≤ h s := by
-  have hleft : ContinuousOn h (Set.Icc a t) :=
-    hh.mono (Set.Icc_subset_Icc le_rfl ht.2)
-  have hright : ContinuousOn h (Set.Icc t b) :=
-    hh.mono (Set.Icc_subset_Icc ht.1 le_rfl)
-  have hnleft : (Set.Icc a t ∩ h ⁻¹' {R}).Nonempty := by
-    obtain ⟨u, hu, heq⟩ := intermediate_value_Icc ht.1 hleft
-      (show R ∈ Set.Icc (h a) (h t) by rw [ha]; exact ⟨hR.le, hRt.le⟩)
-    exact ⟨u, hu, heq⟩
-  have hnright : (Set.Icc t b ∩ h ⁻¹' {R}).Nonempty := by
-    obtain ⟨v, hv, heq⟩ := intermediate_value_Icc' ht.2 hright
-      (show R ∈ Set.Icc (h b) (h t) by rw [hb]; exact ⟨hR.le, hRt.le⟩)
-    exact ⟨v, hv, heq⟩
-  have hcleft : IsCompact (Set.Icc a t ∩ h ⁻¹' {R}) :=
-    isCompact_Icc.of_isClosed_subset
-      (hleft.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) Set.inter_subset_left
-  have hcright : IsCompact (Set.Icc t b ∩ h ⁻¹' {R}) :=
-    isCompact_Icc.of_isClosed_subset
-      (hright.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) Set.inter_subset_left
-  obtain ⟨u, hu⟩ := hcleft.exists_isGreatest hnleft
-  obtain ⟨v, hv⟩ := hcright.exists_isLeast hnright
-  have huR : h u = R := hu.1.2
-  have hvR : h v = R := hv.1.2
-  refine ⟨u, v, hu.1.1, hv.1.1, huR, hvR, ?_⟩
-  intro s hs
-  by_contra hnot
-  have hsR : h s < R := lt_of_not_ge hnot
-  rcases le_total s t with hst | hts
-  · have hc : ContinuousOn h (Set.Icc s t) :=
-      hh.mono (Set.Icc_subset_Icc (hu.1.1.1.trans hs.1) ht.2)
-    obtain ⟨w, hw, hwR⟩ := intermediate_value_Icc hst hc ⟨hsR.le, hRt.le⟩
-    have hwu : w ≤ u := hu.2 ⟨⟨(hu.1.1.1.trans hs.1).trans hw.1, hw.2⟩, hwR⟩
-    have hsu : s = u := le_antisymm (hw.1.trans hwu) hs.1
-    rw [hsu, huR] at hsR
-    exact (lt_irrefl R) hsR
-  · have hc : ContinuousOn h (Set.Icc t s) :=
-      hh.mono (Set.Icc_subset_Icc ht.1 (hs.2.trans hv.1.1.2))
-    obtain ⟨w, hw, hwR⟩ := intermediate_value_Icc' hts hc ⟨hsR.le, hRt.le⟩
-    have hvw : v ≤ w := hv.2 ⟨⟨hw.1, hw.2.trans (hs.2.trans hv.1.1.2)⟩, hwR⟩
-    have hsv : s = v := le_antisymm hs.2 (hvw.trans hw.2)
-    rw [hsv, hvR] at hsR
-    exact (lt_irrefl R) hsR
 
 private theorem projection_step_le (e : E) (he : ‖e‖ = 1) (L C : ℝ) (hL : 1 ≤ L)
     (x y : Hyperboloid E)
@@ -197,7 +151,8 @@ theorem dist_lineProjection_le_of_quasi_geodesic
     change dist (q b) (lineProjection e he (q b)) = 0
     rw [← hp, dist_self]
   obtain ⟨u, v, hu, hv, huR, hvR, hheight⟩ :=
-    exists_excursion_interval h hcont ht ha0 hb0 hRpos (lt_of_not_ge hsmall)
+    DifferentialGeometry.Analysis.exists_excursion_interval hcont ht ha0 hb0 hRpos
+      (lt_of_not_ge hsmall)
   have huv : u ≤ v := hu.2.trans hv.1
   have hIu : u ∈ Set.Icc a b := ⟨hu.1, hu.2.trans ht.2⟩
   have hIv : v ∈ Set.Icc a b := ⟨ht.1.trans hv.1, hv.2⟩

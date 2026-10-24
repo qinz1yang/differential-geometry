@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResD0CHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResDTV11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ParamCompatTwoP6SS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectorCompatW9S
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,14 +20,12 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
-  SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
-  p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN p6BadCHN_CHN htransMBadHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN htransMBadHN_CHN)
 
 namespace RetainedCoreHistory
 
-theorem extendAt_horizon_V2J (H : RetainedCoreHistory.{u})
+theorem extendAt_horizon (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -34,7 +33,7 @@ theorem extendAt_horizon_V2J (H : RetainedCoreHistory.{u})
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) :
     (H.extendAt hend G hG hat hts).toHistory.horizon = t := rfl
 
-theorem extendAt_eventCount_V2J (H : RetainedCoreHistory.{u})
+theorem extendAt_eventCount (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -42,7 +41,7 @@ theorem extendAt_eventCount_V2J (H : RetainedCoreHistory.{u})
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) :
     (H.extendAt hend G hG hat hts).eventCount = H.eventCount := rfl
 
-theorem eq_extendAtTime_of_le_V2J (H : RetainedCoreHistory.{u})
+theorem eq_extendAtTime_of_le (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -52,7 +51,7 @@ theorem eq_extendAtTime_of_le_V2J (H : RetainedCoreHistory.{u})
     (h : H.extendAtTime hend G hG hat hts ≤ Tn) : Tn = H.extendAtTime hend G hG hat hts :=
   Subtype.ext (le_antisymm Tn.2.2 h)
 
-theorem aSeed_eq_V2J (H : RetainedCoreHistory.{u})
+theorem aSeed_eq (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -61,20 +60,20 @@ theorem aSeed_eq_V2J (H : RetainedCoreHistory.{u})
     (Tn aSeed : Icc (0 : ℝ) (H.extendAt hend G hG hat hts).toHistory.horizon) (r : ℝ)
     (h : H.extendAtTime hend G hG hat hts ≤ Tn) (ha : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2) :
     (aSeed : ℝ) = t - r ^ 2 := by
-  rw [ha, H.eq_extendAtTime_of_le_V2J hend G hG hat hts Tn h]
+  rw [ha, H.eq_extendAtTime_of_le hend G hG hat hts Tn h]
   rfl
 
 end RetainedCoreHistory
 
-def gapR_V2J : ℕ → ℝ := fun n => ((n : ℝ) + 1) ^ 2
+def gapR : ℕ → ℝ := fun n => ((n : ℝ) + 1) ^ 2
 
-def gapAge_V2J : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
+def gapAge : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
 
-def gapScale_V2J : ℕ → ℝ := fun n => 2 * gapR_V2J n
+def gapScale : ℕ → ℝ := fun n => 2 * gapR n
 
-theorem gap_tR_window_V2J : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
-    gapAge_V2J n < T / gapR_V2J n →
-      2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * gapR_V2J n) < gapScale_V2J n := by
+theorem gap_tR_window : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
+    gapAge n < T / gapR n →
+      2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * gapR n) < gapScale n := by
   intro T _ C _
   filter_upwards [eventually_gt_atTop ⌈T⌉₊] with n hn h
   exfalso
@@ -83,36 +82,36 @@ theorem gap_tR_window_V2J : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀�
     have h2 : (⌈T⌉₊ : ℝ) < n := by exact_mod_cast hn
     linarith
   have hp : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  unfold gapAge_V2J gapR_V2J at h
+  unfold gapAge gapR at h
   rw [div_lt_div_iff₀ hp (by positivity)] at h
   nlinarith
 
-theorem gap_not_fixed_window_V2J : ∀ r : ℝ, 0 < r → ¬ ∀ M : ℝ, ∀ᶠ n in atTop,
-    gapAge_V2J n < r ^ 2 → M * gapR_V2J n < gapScale_V2J n := by
+theorem gap_not_fixed_window : ∀ r : ℝ, 0 < r → ¬ ∀ M : ℝ, ∀ᶠ n in atTop,
+    gapAge n < r ^ 2 → M * gapR n < gapScale n := by
   intro r hr h
   obtain ⟨N, hN⟩ := exists_nat_one_div_lt (pow_pos hr 2)
   obtain ⟨n, hn, hle⟩ := ((h 2).and (eventually_ge_atTop N)).exists
   have hp : (0 : ℝ) < (N : ℝ) + 1 := by positivity
   have hNn : (N : ℝ) + 1 ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.succ_le_succ hle
-  have hage : gapAge_V2J n < r ^ 2 :=
+  have hage : gapAge n < r ^ 2 :=
     lt_of_le_of_lt (one_div_le_one_div_of_le hp hNn) hN
   have := hn hage
-  unfold gapScale_V2J at this
+  unfold gapScale at this
   exact lt_irrefl _ this
 
-theorem hsepX_gap_witness_V2J :
-    (∀ n : ℕ, (n : ℝ) + 1 ≤ gapR_V2J n) ∧
+theorem hsepX_gap_witness :
+    (∀ n : ℕ, (n : ℝ) + 1 ≤ gapR n) ∧
     (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
-      gapAge_V2J n < T / gapR_V2J n →
-        2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * gapR_V2J n) < gapScale_V2J n) ∧
+      gapAge n < T / gapR n →
+        2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * gapR n) < gapScale n) ∧
     (∀ r : ℝ, 0 < r → ¬ ∀ M : ℝ, ∀ᶠ n in atTop,
-      gapAge_V2J n < r ^ 2 → M * gapR_V2J n < gapScale_V2J n) := by
-  refine ⟨fun n => ?_, gap_tR_window_V2J, gap_not_fixed_window_V2J⟩
-  unfold gapR_V2J
+      gapAge n < r ^ 2 → M * gapR n < gapScale n) := by
+  refine ⟨fun n => ?_, gap_tR_window, gap_not_fixed_window⟩
+  unfold gapR
   have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-theorem scale_ratio_V2J {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (hr : 0 < r)
+theorem scale_ratio {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (hr : 0 < r)
     (hnom : r < δ ^ 2 * ρe) (hpc : δ * ρe ≤ ρT) (hceil : R ≤ (ρT ^ 2)⁻¹) :
     R < δ ^ 2 * (r ^ 2)⁻¹ := by
   have hdp : 0 < δ * ρe := mul_pos hδ hρe
@@ -126,7 +125,7 @@ theorem scale_ratio_V2J {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (
     mul_lt_mul_of_pos_left h2 (pow_pos hδ 2)
   linarith
 
-theorem hsepX_of_ratio_V2J (R scale δ : ℕ → ℝ) (hR : ∀ n, 0 < R n)
+theorem hsepX_of_ratio (R scale δ : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hδ : Tendsto δ atTop (𝓝 0)) (hrat : ∀ n, R n < δ n ^ 2 * scale n) :
     ∀ M : ℝ, ∀ᶠ n in atTop, M * R n < scale n := by
   intro M
@@ -149,24 +148,24 @@ theorem hsepX_of_ratio_V2J (R scale δ : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     _ < 1 * scale n := mul_lt_mul_of_pos_right hk hs
     _ = scale n := one_mul _
 
-theorem window_half_V2J {c Tn σ e r : ℝ} (hc : 0 < c) (h2 : 2 * c < c * Tn)
+theorem window_half {c Tn σ e r : ℝ} (hc : 0 < c) (h2 : 2 * c < c * Tn)
     (hσ : Tn - 1 / 2 ≤ σ) (he : c * (σ - r ^ 2) ≤ e) (hr : r ^ 2 ≤ 1 / 2) :
     c * Tn ≤ 2 * e := by
   nlinarith
 
-theorem compat_window_V2J (q : CutoffParameters) (hpc : SurgeryParamCompat_P6PC q 2)
+theorem compat_window (q : CutoffParameters) (hpc : SurgeryParamCompat q 2)
     {e Tno : ℝ} (he0 : 0 ≤ e) (heT : e ≤ Tno) (hT2 : Tno ≤ 2 * e) :
     q.delta e * q.neckRadius e ≤ q.neckRadius Tno :=
   hpc.2 e Tno he0 heT hT2
 
-theorem gate_mono_V2J {ι : Type*} (τ : ι → ℝ) (P : ι → Prop) {a b : ℝ} (hab : a ≤ b)
+theorem gate_mono {ι : Type*} (τ : ι → ℝ) (P : ι → Prop) {a b : ℝ} (hab : a ≤ b)
     (h : ∀ i, a ≤ τ i → P i) : ∀ i, b ≤ τ i → P i :=
   fun i hi => h i (hab.trans hi)
 
-theorem slabSet_mono_V2J {x y a b : ℝ} (hab : a ≤ b) : Ico x y ∩ Ici b ⊆ Ico x y ∩ Ici a :=
+theorem slabSet_mono {x y a b : ℝ} (hab : a ≤ b) : Ico x y ∩ Ici b ⊆ Ico x y ∩ Ici a :=
   fun _ ht => ⟨ht.1, le_trans hab ht.2⟩
 
-theorem phiAlmost_mono_V2J {K : RetainedCoreHistory.{u}} (j : Fin K.eventCount) {Phi : ℝ → ℝ}
+theorem phiAlmost_mono {K : RetainedCoreHistory.{u}} (j : Fin K.eventCount) {Phi : ℝ → ℝ}
     {W W' : Set ℝ}
     (hW : W' ⊆ W)
     (h : Perelman.PhiAlmostNonnegative (K.toHistory.event j).incoming.flow W Phi) :
@@ -175,77 +174,77 @@ theorem phiAlmost_mono_V2J {K : RetainedCoreHistory.{u}} (j : Fin K.eventCount) 
 
 namespace ObservedHistory
 
-theorem hpcSlotE6_of_badTower_V2J {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hpcSlotE6_of_badTower {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} {Cdist : ℝ≥0} {εR : ℝ}
-    {T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εR}
+    {T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εR}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
-    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
-    (hbad : ¬ SurgeryParamCompat_P6PC (chainDiagonal_C11A T.toChain) 2)
+    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+      q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t)
+    (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2)
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) :
     ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      SurgeryParamCompat_P6PC q 2 →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      SurgeryParamCompat q 2 →
       HgwResE6_V11 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨fun _ => 0, fun _ _ _ _ _ _ hpc => absurd
-    (paramCompat_of_eqOn_P6SS hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩) hbad⟩
+    (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩) hbad⟩
 
-theorem hpcSlotJ8_of_badTower_V2J {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hpcSlotJ8_of_badTower {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} {Cdist : ℝ≥0} {εR : ℝ}
-    {T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εR}
+    {T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εR}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
-    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
-    (hbad : ¬ SurgeryParamCompat_P6PC (chainDiagonal_C11A T.toChain) 2)
+    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+      q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t)
+    (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2)
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) :
     ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      SurgeryParamCompat_P6PC q 2 →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      SurgeryParamCompat q 2 →
       HgwResJ8H_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨fun _ => 0, fun _ _ _ _ _ _ hpc => absurd
-    (paramCompat_of_eqOn_P6SS hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩) hbad⟩
+    (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩) hbad⟩
 
-theorem oldSlotE6_false_of_badTower_V2J {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem oldSlotE6_false_of_badTower {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} {Cdist : ℝ≥0} {εR : ℝ}
-    {T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εR}
+    {T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εR}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
-    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t)
-    (hbad : ¬ SurgeryParamCompat_P6PC (chainDiagonal_C11A T.toChain) 2)
+    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+      q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t)
+    (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2)
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) :
     ¬ ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       HgwResE6_V11 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀ := by
   rintro ⟨Θ, hΘ⟩
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
-  exact hbad (paramCompat_of_eqOn_P6SS hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)
+  exact hbad (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)
 
 end ObservedHistory
 
-theorem hTRs_accBound_pos_V2J (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
-    0 < min (min (εSel_W9S.{u} Γ Γf) (Classical.choose hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}))
-      (min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γf.epsilon
-        (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γf) P)) :=
-  lt_min (lt_min (εSel_pos_W9S.{u} Γ Γf)
-      (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).1)
-    (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos_C11E.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos_C11FR.{u} _ _ _ _))
+theorem hTRs_accBound_pos (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
+    0 < min (min (εSel.{u} Γ Γf) (Classical.choose neckScaleLowerBound_and_tracedRegion_of_driver.{u}))
+      (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon
+        (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) :=
+  lt_min (lt_min (εSel_pos.{u} Γ Γf)
+      (Classical.choose_spec neckScaleLowerBound_and_tracedRegion_of_driver.{u}).1)
+    (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _))
 
-theorem exists_acc_V2J (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
+theorem exists_acc (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
     ∃ a : ℝ, 0 < a ∧
-      a ≤ min (min (εSel_W9S.{u} Γ Γf)
-          (Classical.choose hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}))
-        (min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γf.epsilon
-          (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γf) P)) ∧
-      a ≤ εSel_W9S.{u} Γ Γf :=
-  ⟨_, hTRs_accBound_pos_V2J P Γ Γf, le_rfl, (min_le_left _ _).trans (min_le_left _ _)⟩
+      a ≤ min (min (εSel.{u} Γ Γf)
+          (Classical.choose neckScaleLowerBound_and_tracedRegion_of_driver.{u}))
+        (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon
+          (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) ∧
+      a ≤ εSel.{u} Γ Γf :=
+  ⟨_, hTRs_accBound_pos P Γ Γf, le_rfl, (min_le_left _ _).trans (min_le_left _ _)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

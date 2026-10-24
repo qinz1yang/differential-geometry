@@ -114,7 +114,7 @@ theorem lapHs_A20_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : ℝ)) 0 0)
-            (lapDiffA20 (I := I) (M := M) g_fam T s v.1) =
+            (lapDiff (I := I) (M := M) g_fam T s v.1) =
           lapDiffCore (I := I) (M := M) (g_fam (T : ℝ))
             (g_fam ((T : ℝ) - s)) v) :
     ∀ s ∈ Set.Icc (0 : ℝ) tau,
@@ -127,7 +127,7 @@ theorem lapHs_A20_on
               (TensorHs.castEquiv (I := I) (M := M)
                 (g := g_fam (T : ℝ)) (r := 0) (s := 0)
                 (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) u)) =
-          lapDiffA20 (I := I) (M := M) g_fam T s u := by
+          lapDiff (I := I) (M := M) g_fam T s u := by
   classical
   intro s hs u
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
@@ -143,7 +143,7 @@ theorem lapHs_A20_on
       (g := q) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) = 0)).toContinuousLinearEquiv.toContinuousLinearMap
   let L := K.comp ((lapDiffHs (I := I) (M := M) q h 0).comp J)
-  let R := lapDiffA20 (I := I) (M := M) g_fam T s
+  let R := lapDiff (I := I) (M := M) g_fam T s
   change L u = R u
   have hdense : DenseRange
       (ScalarH2Core (I := I) (M := M) q).subtype :=

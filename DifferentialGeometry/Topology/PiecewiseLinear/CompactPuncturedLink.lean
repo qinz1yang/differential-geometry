@@ -14,16 +14,16 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {α : Type*}
+  {src srcBd : CompactLabelOf K K' → Set E3} {α : Type*}
 
-theorem Section34CompactCutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (w : Section34CompactVertexIndex K K') (e₀ : Section34CompactEdgeIndex K K')
-    (hwe₀ : w.1 ⊆ e₀.1) (c : Section34CompactEdgeIndex K K' → α)
-    (hface : ∀ t : Section34CompactSimplexIndex K 3, ¬ Section34Incident e₀.1 t.1 →
-      ∀ e d : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
-        Section34Incident e.1 t.1 → Section34Incident d.1 t.1 → c e = c d) :
-    ∀ e d : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
+theorem CompactCutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (w : CompactVertexIndex K K') (e₀ : CompactEdgeIndex K K')
+    (hwe₀ : w.1 ⊆ e₀.1) (c : CompactEdgeIndex K K' → α)
+    (hface : ∀ t : CompactSimplexIndex K 3, ¬ Incident e₀.1 t.1 →
+      ∀ e d : CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
+        Incident e.1 t.1 → Incident d.1 t.1 → c e = c d) :
+    ∀ e d : CompactEdgeIndex K K', w.1 ⊆ e.1 → w.1 ⊆ d.1 →
       e ≠ e₀ → d ≠ e₀ → c e = c d := by
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
@@ -40,13 +40,13 @@ theorem Section34CompactCutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
       rw [hTcard, hEcard] at this
       omega
     obtain ⟨a, haT, haE⟩ := Finset.not_subset.mp hnot
-    let t : Section34CompactSimplexIndex K 3 :=
+    let t : CompactSimplexIndex K 3 :=
       ⟨insert a E, K.down_closed hT (Finset.insert_subset_iff.mpr ⟨haT, hET⟩)
         (Finset.insert_nonempty a E), by rw [Finset.card_insert_of_notMem haE, hEcard]⟩
-    have hall : ∀ e : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 →
-        Section34Incident e.1 t.1 := fun e hwe => (hEd e hwe).trans
+    have hall : ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 →
+        Incident e.1 t.1 := fun e hwe => (hEd e hwe).trans
           (convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert a E)))
-    have hwt : Section34Incident w.1 t.1 := (Finset.coe_subset.mpr hwe₀).trans (hall e₀ hwe₀)
+    have hwt : Incident w.1 t.1 := (Finset.coe_subset.mpr hwe₀).trans (hall e₀ hwe₀)
     obtain ⟨e₁, e₂, -, -, -, -, -, honly⟩ :=
       exists_section34CompactEdgeIndex_pair_of_incident hsub hK'fin t w hwt
     intro e d hwe hwd he₀ hd₀
@@ -84,10 +84,10 @@ theorem Section34CompactCutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
     have hpq' : (p.1 : E3) ≠ (q.1 : E3) := fun h => hadj.1 (Subtype.ext h)
     obtain ⟨-, hvpq, htri⟩ :=
       (SimplicialComplex.mem_geometricLink_singleton K v {(p.1 : E3), (q.1 : E3)}).mp hadj.2
-    let t : Section34CompactSimplexIndex K 3 :=
+    let t : CompactSimplexIndex K 3 :=
       ⟨insert v {(p.1 : E3), (q.1 : E3)}, htri,
         by rw [Finset.card_insert_of_notMem hvpq, Finset.card_pair hpq']⟩
-    have hnot : ¬ Section34Incident e₀.1 t.1 := by
+    have hnot : ¬ Incident e₀.1 t.1 := by
       intro he₀t
       have hzt := coarse_edge_subset_of_incident_compact_edge e₀ (hneighbor z).2 htri
         (Finset.card_pair (hneighbor z).1.symm) (by rw [← hz]; exact hfE z) he₀t

@@ -11,7 +11,7 @@ universe u
 theorem geometrization_certificate (M : ConnectedClosedOrientedManifold.{u} 3) :
     Nonempty (GeometrizationCertificate M) := by
   obtain ⟨g⟩ := Geometry.nonempty_smoothRiemannianMetric_of_compact (𝓡 3) (M := M.Carrier)
-  exact DifferentialGeometry.RicciFlow.LongTime.geometrizes_of_metric_C11R
+  exact DifferentialGeometry.RicciFlow.LongTime.geometrizes_of_metric
     DifferentialGeometry.RicciFlow.LongTime.exists_surgery_with_decaying_accuracy_enhanced M g
 
 theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : ConnectedClosedOrientedManifold.{u} 3) :

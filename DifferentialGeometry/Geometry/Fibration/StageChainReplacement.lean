@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem gafStageQ_starProjection_edgeTag_FDC
+theorem gafStageQ_starProjection_edgeTag
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -43,7 +43,7 @@ theorem gafStageQ_starProjection_edgeTag_FDC
   rw [gafStageQ_starProjection, blockRestrict_apply]
   simp only [hmem, ↓reduceIte]
 
-theorem gafStageQ_edgeMarker_FDC
+theorem gafStageQ_edgeMarker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -51,9 +51,9 @@ theorem gafStageQ_edgeMarker_FDC
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
       blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) z := by
-  rw [blockMarkerCLM_apply, blockMarkerCLM_apply, gafStageQ_starProjection_edgeTag_FDC]
+  rw [blockMarkerCLM_apply, blockMarkerCLM_apply, gafStageQ_starProjection_edgeTag]
 
-theorem gafStageQ_edgeVector_FDC
+theorem gafStageQ_edgeVector
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
@@ -61,7 +61,7 @@ theorem gafStageQ_edgeVector_FDC
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
       blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) z := by
-  rw [blockVectorCLM_apply, blockVectorCLM_apply, gafStageQ_starProjection_edgeTag_FDC]
+  rw [blockVectorCLM_apply, blockVectorCLM_apply, gafStageQ_starProjection_edgeTag]
 
 namespace Gaf02Chain
 
@@ -69,7 +69,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem edge_block_window_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edge_block_window (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hζ : P.edge.cutoff j.1 q = 1)
     (hqj : dist q j.1 < 7 * Δ * ρ j.1) :
     |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -141,7 +141,7 @@ theorem edge_block_window_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
 
 end Gaf02Chain
 
-theorem fdc01_window_numbers_FDC {Δ r c₃ η M U : ℝ} (hΔ : 100 ≤ Δ) (hr : 0 < r)
+theorem window_numbers {Δ r c₃ η M U : ℝ} (hΔ : 100 ≤ Δ) (hr : 0 < r)
     (hc : c₃ ≤ 1 / 512) (hη : |η| < 2 * Δ) (hM : |M - r| < 5 / 4 * c₃ * r)
     (hU : U < (|η| + 5 / 4 * c₃) * r) :
     9 / 10 * r < M ∧ U < 3 * Δ * r ∧ U < 4 * Δ * M := by
@@ -157,7 +157,7 @@ theorem fdc01_window_numbers_FDC {Δ r c₃ η M U : ℝ} (hΔ : 100 ≤ Δ) (hr
   have hΔM : Δ * ((1 - 5 / 2048) * r) ≤ Δ * M := mul_le_mul_of_nonneg_left hMlo.le (by linarith)
   refine ⟨by linarith, by linarith, by linarith⟩
 
-theorem fdc01_chain_replacement_FDC {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem chain_replacement {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -165,7 +165,7 @@ theorem fdc01_chain_replacement_FDC {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz) (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
         (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 →
@@ -197,7 +197,7 @@ theorem fdc01_chain_replacement_FDC {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ 
                 P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
                 (.inr (.inr (.inl j)))
                 (C.E q) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrep⟩ := fdc01_replacement_index_C14D hΔ hβ₂ hβ₂1
+  obtain ⟨Lc, η₀, hLc, hη₀, hrep⟩ := replacement_index hΔ hβ₂ hβ₂1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     Kj Ξ Γ S eg c cw C hb hs hβ1 hLmax hμ hτ hσc hμΔ i hi hstr hns q hq hηq htq
@@ -208,8 +208,8 @@ theorem fdc01_chain_replacement_FDC {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ 
   obtain ⟨j, hj, hlist, hqj, hηj, hζ⟩ := h1
   let jj : P.toLocalChartPackets.edge.finite_centres.toFinset :=
     ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
-  obtain ⟨hmk, hvec⟩ := C.edge_block_window_FDC jj hζ hqj
-  obtain ⟨h9, h3, h4⟩ := fdc01_window_numbers_FDC hΔ (hρ j) hc2 hηj hmk hvec
+  obtain ⟨hmk, hvec⟩ := C.edge_block_window jj hζ hqj
+  obtain ⟨h9, h3, h4⟩ := window_numbers hΔ (hρ j) hc2 hηj hmk hvec
   exact ⟨jj, hlist, hqj, hηj, hζ, hmk, h9, h3, h4⟩
 
 end DifferentialGeometry.Geometry.Collapse

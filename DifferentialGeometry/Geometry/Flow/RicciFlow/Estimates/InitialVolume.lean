@@ -1,6 +1,15 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 
 set_option autoImplicit false
 noncomputable section
@@ -49,7 +58,7 @@ theorem exists_uniform_initial_ball_volume_lower_bound
     rw [heq (S.base.metric t)]
     exact hvolume x r hr hrρ
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  obtain ⟨K₂, _, hcurv₂⟩ := exists_rm04_bound g
+  obtain ⟨K₂, _, hcurv₂⟩ := exists_normSq_metricRm04_bound g
   let K := Real.sqrt K₂
   have hcurv : ∀ x : M, Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ K :=
     fun x => Real.sqrt_le_sqrt (hcurv₂ x)

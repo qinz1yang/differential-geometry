@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -41,23 +41,23 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_arcEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
+theorem exists_arcEnds (dec : BoundaryDecompositionV2b C.toChain)
+    (P : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
-    (hP : ∀ x, P.toFun x = C.slimF_OBDd x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
+    (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
     (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
-    (γ' : SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)) {pieceSet : Set W.Carrier}
+    (γ' : SmoothEmbeddedBaseArc (dec.bases.base 2)) {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier}
     (hpiece : pieceSet = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' (γ'.toFun '' Icc 0 1))
     (hslice : ∀ b, slice b =
       dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ'.toFun (iccEnd b)})
     (hconn : ∀ b, IsPreconnected (slice b)) :
     ∃ ends : ArcEnds74 Z Cu pieceSet slice,
-      (∀ b, ends.kind b = none → ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA
+      (∀ b, ends.kind b = none → ∃ a : BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
           ∀ x, ends.fn b x = a (C.toChain.stageMap 2 x)) ∧
       ∀ b, ends.kind b = none ↔
@@ -70,7 +70,7 @@ theorem exists_arcEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     · exact Or.inl rfl
     · exact Or.inr rfl
   have hb : ∀ b : Bool, ∃ (kd : Option (NeighbourFace Z Cu))
-      (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
+      (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
       (near : TopologicalSpace.Opens W.Carrier),
       (∀ F, kd = some F → slice b = neighbourSet F) ∧
       (kd = none → (near : Set W.Carrier) ⊆ W.interior) ∧
@@ -95,7 +95,7 @@ theorem exists_arcEnds_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
       rw [hslice b]
       exact hF
     · obtain ⟨a, near, ha, hint, hsm, hreg, hlev, hside⟩ :=
-        C.exists_freeEnd_OBDd dec P hP γ' (hend b)
+        C.exists_freeEnd dec P hP γ' (hend b)
       refine ⟨none, a, near, fun F hF => absurd hF.symm (Option.some_ne_none F), fun _ => hint,
         fun _ => hsm, fun _ => hreg, fun _ => (hslice b).trans hlev,
         fun _ => by rw [hpiece]; exact hside, fun _ => ha, ⟨fun _ => hy, fun _ => rfl⟩⟩

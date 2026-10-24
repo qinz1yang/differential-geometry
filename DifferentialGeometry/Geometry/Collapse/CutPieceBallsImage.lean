@@ -55,7 +55,7 @@ theorem riemannianEDistOf_map_le_of_isometricOn (h : SmoothRiemannianMetric I N)
   have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     h g Φ p x hRpos one_pos (hsub.trans hsource)
     (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsub hz) v]) hxR
-  simpa only [ENNReal.ofReal_one, one_mul] using hle
+  simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle
 
 omit [FiniteDimensional ℝ F] in
 theorem mem_target_and_symm_mem_riemannianBallOf_of_isometricOn [CompactSpace N]
@@ -142,7 +142,7 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
     have h0 := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
       h g Φ p x y hr4.le (by linarith only [hr]) one_pos (hsub.trans hsource)
       (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsub hz) v]) hx' hy'
-    simpa only [ENNReal.ofReal_one, one_mul] using h0
+    simpa only [_root_.ENNReal.ofReal_one, one_mul] using h0
   refine le_antisymm hle ?_
   have hxy : riemannianEDistOf h x y < ENNReal.ofReal (r / 2) := by
     have hxp : riemannianEDistOf h x p < ENNReal.ofReal (r / 4) := by

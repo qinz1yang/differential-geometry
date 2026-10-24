@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
 noncomputable section
 
@@ -67,6 +68,36 @@ def singleton (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
   crossing i hf hl := by
     have hlt := Fin.castSucc_lt_succ (i := i)
     exact False.elim ((not_lt_of_ge (hl.trans hf)) hlt)
+
+theorem exists_restrict {a T tau : Icc (0 : ℝ) H.horizon} (haT : a ≤ T) (hatau : a ≤ tau)
+    (htauT : tau ≤ T) {p : (H.stageAt T).Carrier}
+    (tr : BackwardPointTrace H (H.activeStage a) (H.activeStage T)
+      (H.activeStage_mono haT) p) :
+    ∃ p' : (H.stageAt tau).Carrier,
+      HEq p' (tr.point (H.activeStage tau) (H.activeStage_mono hatau)
+        (H.activeStage_mono htauT)) ∧
+      ∃ tr' : BackwardPointTrace H (H.activeStage a) (H.activeStage tau)
+        (H.activeStage_mono hatau) p',
+        ∀ (v : Icc (0 : ℝ) H.horizon) (hav : H.activeStage a ≤ H.activeStage v)
+          (hvtau : H.activeStage v ≤ H.activeStage tau),
+          HEq (tr'.point (H.activeStage v) hav hvtau)
+            (tr.point (H.activeStage v) hav (hvtau.trans (H.activeStage_mono htauT))) := by
+  refine ⟨tr.point (H.activeStage tau) (H.activeStage_mono hatau)
+    (H.activeStage_mono htauT), ?_⟩
+  refine ⟨HEq.rfl, ?_⟩
+  let tr' : BackwardPointTrace H (H.activeStage a) (H.activeStage tau)
+      (H.activeStage_mono hatau) (tr.point (H.activeStage tau) (H.activeStage_mono hatau)
+        (H.activeStage_mono htauT)) :=
+    { point := fun (j : Fin (H.eventCount + 1))
+          (hf : H.activeStage a ≤ j) (hl : j ≤ H.activeStage tau) =>
+        tr.point j hf (hl.trans (H.activeStage_mono htauT))
+      endpoint_eq := by rfl
+      crossing := fun (i : Fin H.eventCount)
+          (hf : H.activeStage a ≤ i.castSucc) (hl : i.succ ≤ H.activeStage tau) =>
+        tr.crossing i hf (hl.trans (H.activeStage_mono htauT)) }
+  refine ⟨tr', ?_⟩
+  intro v hav hvtau
+  exact HEq.rfl
 
 end BackwardPointTrace
 

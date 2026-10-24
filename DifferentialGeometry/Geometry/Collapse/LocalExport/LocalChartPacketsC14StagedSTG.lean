@@ -35,7 +35,7 @@ structure C14PreGcSTG extends C14PreCirc where
   γc_pos : 0 < γc
   γc_lt : γc < 1 / 100
 
-def C14PreCollar.toGc_STG (q : C14PreCollar) : C14PreGcSTG where
+def C14PreCollar.toGc (q : C14PreCollar) : C14PreGcSTG where
   toC14PreCirc := q.toC14PreCirc
   γc := q.γc
   γc_pos := q.γc_pos
@@ -64,7 +64,7 @@ structure C14StagedRequestsSTG where
   cap : C14PreBeta → ℝ
   T : C14PreZero → ℝ
   e : C14PreZero → ℝ
-  Lmax : C14PreFinal → ℝ → ℝ
+  Lmax : C14Pre → ℝ → ℝ
   γ_pos : ∀ p, 0 < γ p
   γc_pos : ∀ p, 0 < γc p
   βc_pos : ∀ p, 0 < βc p
@@ -86,11 +86,11 @@ structure C14StagedRequestsSTG where
   cap_pos : ∀ p, 0 < cap p
   e_pos : ∀ p, 0 < e p
 
-def C14StagedRequestsSTG.toC14 (R : C14StagedRequestsSTG) : C14StagedRequests where
+def C14StagedRequestsSTG.toStagedRequests (R : C14StagedRequestsSTG) : C14StagedRequests where
   γ := R.γ
   γc := R.γc
   βc := R.βc
-  β₂ p := R.β₂ p.toGc_STG
+  β₂ p := R.β₂ p.toGc
   Δ := R.Δ
   σc := R.σc
   ε := R.ε
@@ -113,7 +113,7 @@ def C14StagedRequestsSTG.toC14 (R : C14StagedRequestsSTG) : C14StagedRequests wh
   γ_pos := R.γ_pos
   γc_pos := R.γc_pos
   βc_pos := R.βc_pos
-  β₂_pos p := R.β₂_pos p.toGc_STG
+  β₂_pos p := R.β₂_pos p.toGc
   σc_pos := R.σc_pos
   ε_pos := R.ε_pos
   μ_pos := R.μ_pos
@@ -222,10 +222,10 @@ def C14StagedRequestsSTG.inf (R₁ R₂ : C14StagedRequestsSTG) : C14StagedReque
   e_pos p := lt_min (R₁.e_pos p) (R₂.e_pos p)
 
 theorem C14StagedRequestsSTG.toC14_inf (R₁ R₂ : C14StagedRequestsSTG) :
-    (R₁.inf R₂).toC14 = R₁.toC14.inf R₂.toC14 :=
+    (R₁.inf R₂).toStagedRequests = R₁.toStagedRequests.inf R₂.toStagedRequests :=
   rfl
 
-def C14StagedRequests.withEarlyβ₂_STG (R : C14StagedRequests) (r : C14PreGcSTG → ℝ)
+def C14StagedRequests.withEarlyβ₂ (R : C14StagedRequests) (r : C14PreGcSTG → ℝ)
     (hr : ∀ p, 0 < r p) : C14StagedRequestsSTG where
   γ := R.γ
   γc := R.γc
@@ -271,9 +271,9 @@ def C14StagedRequests.withEarlyβ₂_STG (R : C14StagedRequests) (r : C14PreGcST
   cap_pos := R.cap_pos
   e_pos := R.e_pos
 
-theorem C14StagedRequests.Meets.of_withEarlyβ₂_STG {R : C14StagedRequests} {r : C14PreGcSTG → ℝ}
-    {hr : ∀ p, 0 < r p} (hle : ∀ q : C14PreCollar, r q.toGc_STG ≤ R.β₂ q) {P : C14PreFinal}
-    (h : (R.withEarlyβ₂_STG r hr).toC14.Meets P) : R.Meets P where
+theorem C14StagedRequests.Meets.of_withEarlyβ₂ {R : C14StagedRequests} {r : C14PreGcSTG → ℝ}
+    {hr : ∀ p, 0 < r p} (hle : ∀ q : C14PreCollar, r q.toGc ≤ R.β₂ q) {P : C14Pre}
+    (h : (R.withEarlyβ₂ r hr).toStagedRequests.Meets P) : R.Meets P where
   γ_le := h.γ_le
   γc_le := h.γc_le
   βc_le := h.βc_le
@@ -297,15 +297,15 @@ theorem C14StagedRequests.Meets.of_withEarlyβ₂_STG {R : C14StagedRequests} {r
   T_ge := h.T_ge
   e_le := h.e_le
 
-def c14β₂Value_STG (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) : ℝ :=
+def c14β₂Value (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) : ℝ :=
   min p.β₀ (min (Rq.β₂ p) (min (1 / 10000000) (p.γT / 20)))
 
-theorem c14β₂Value_pos_STG (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) :
-    0 < c14β₂Value_STG Rq p := by
+theorem c14β₂Value_pos (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) :
+    0 < c14β₂Value Rq p := by
   have := p.β₀_pos
   have := p.γT_pos
   have := Rq.β₂_pos p
-  unfold c14β₂Value_STG
+  unfold c14β₂Value
   positivity
 
 theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr₁ : ∀ g, 0 < r₁ g)
@@ -313,7 +313,7 @@ theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr�
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
       ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ Q βc γc σ₀ Δ₀) :
-    ∃ q : C14PreCollar, q.toC14PreCirc = p ∧ q.βc ≤ r₁ q.toGc_STG ∧ q.γc ≤ r₂ ∧
+    ∃ q : C14PreCollar, q.toC14PreCirc = p ∧ q.βc ≤ r₁ q.toGc ∧ q.γc ≤ r₂ ∧
       Q q.βc q.γc q.σ₀ q.Δ₀ := by
   have hγc : 0 < min r₂ (1 / 200) := by positivity
   have hγc1 : min r₂ (1 / 200) < 1 / 100 := (min_le_right _ _).trans_lt (by norm_num)
@@ -362,61 +362,5 @@ theorem c14_stage_excl_STG (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     β₂_le_γT := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)) },
     rfl, (min_le_right _ _).trans (min_le_left _ _), rfl, fun Δ hΔ hΔ₀ => ?_⟩
   exact h _ Δ hβ (min_le_left _ _) hβ1 hΔ hΔ₀
-
-theorem exists_c14d_staged_assignment_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
-    (Rq : C14StagedRequestsSTG) :
-    ∃ P : C14PreFinal, P.toC14Tol = t ∧ Rq.toC14.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
-      ∀ (X : ℕ → Type) [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
-        [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
-        (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
-        (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-        (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
-        (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
-          ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
-            curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
-        (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
-      ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
-        400 * V < c14Lmax Rq.toC14 P V ∧ Rq.Lmax P V ≤ c14Lmax Rq.toC14 P V ∧
-        ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p P.w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3))) ∧
-        Nonempty (LocalChartPacketsC14D (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
-          P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc (c14Lmax Rq.toC14 P V) P.τ P.γ δ P.εr
-          P.e P.T V P.vs P.ζ P.Λz) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartPacketsC14D K hK A hA
-  obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ_FAM2b t ha₂ (Rq.γ_pos t) h
-  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := c14_stage_collar_STG p1
-    (fun g => min (Rq.βc g.toC14PreCirc) (c14β₂Value_STG Rq g / 3))
-    (fun g => lt_min (Rq.βc_pos _) (div_pos (c14β₂Value_pos_STG Rq g) zero_lt_three))
-    (Rq.γc_pos p1) h
-  have h2 : p2.βc ≤ min p2.β₀ (min (Rq.β₂ p2.toGc_STG) (min (1 / 10000000) (p2.γT / 20))) / 3 :=
-    h2βc.trans (min_le_right _ _)
-  obtain ⟨p3, rfl, h3β₂, h3v, h⟩ := c14_stage_excl_STG p2 (Rq.β₂_pos p2.toGc_STG) h
-  have h3βc : 3 * p3.βc ≤ p3.β₂ := by
-    rw [h3v]
-    linarith
-  obtain ⟨p4, rfl, h4Δ, h⟩ := c14_stage_scale_FAM2b p3 (Rq.Δ p3) h
-  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h⟩ := c14_stage_edge_FAM2b p4
-    (Rq.σc_pos p4) (Rq.ε_pos p4) (Rq.μ_pos p4) (Rq.τ_pos p4) (Rq.s_pos p4) (Rq.b'_pos p4)
-    (Rq.s'_pos p4) h
-  obtain ⟨p6, rfl, h6Λ, h⟩ := c14_stage_lip_FAM2b p5 (Rq.Λ_pos p5) h
-  obtain ⟨p7, rfl, h7w, h⟩ := c14_stage_vol_FAM2b p6 (Rq.w_pos p6) h
-  obtain ⟨p8, rfl, h8b, h⟩ := c14_stage_split_FAM2b p7 (Rq.b_pos p7) h
-  obtain ⟨p9, rfl, h9σs, h9vs, h⟩ := c14_stage_slim_FAM2b p8 (Rq.σs_pos p8) (Rq.vs_pos p8) h
-  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9 (Rq.ζ_pos p9) (Rq.β₁_pos p9) h
-  obtain ⟨p11, rfl, h11cap, h⟩ := c14_stage_zero_FAM2b p10 (Rq.cap_pos p10) h
-  obtain ⟨P, rfl, h12T, h12e, h⟩ := c14_stage_final_FAM2b p11 (Rq.T p11) (Rq.e_pos p11) h
-  refine ⟨P, rfl, ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s,
-    h5b', h5s', h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩,
-    by rw [P.β_two]; exact h3βc, ?_⟩
-  intro X _ _ _ _ g hmetric α hα hstand hder hor
-  obtain ⟨V, hTV, δ, hδ, hδδ', hV⟩ := h X g hmetric α hα hstand hder hor
-  exact ⟨V, hTV, δ, hδ, hδδ', c14Lmax_gt Rq.toC14 P V, c14Lmax_ge Rq.toC14 P V,
-    hV _ (c14Lmax_pos Rq.toC14 P V)⟩
 
 end DifferentialGeometry.Geometry.Collapse

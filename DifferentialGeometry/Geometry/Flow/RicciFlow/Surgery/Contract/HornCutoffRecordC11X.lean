@@ -2,6 +2,8 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.toRetained
   PreparedCutoffEventGeometry.neck PreparedCutoffEventGeometry.static
@@ -50,8 +52,8 @@ private theorem PreparedCutoffEventGeometry.exists_of_retainedEvent_heq_C11X
             (((PreparedCutoffEventGeometry.static F) (eB b)).inclusion (((PreparedCutoffEventGeometry.static F) (eB b)).witness.cap z))) ∧
           (((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasCanonicalWindow) →
             ∀ b, ((PreparedCutoffEventGeometry.static F') b).hasCanonicalWindow) ∧
-            ((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasLinkedCanonicalWindow_C12X) →
-            ∀ b, ((PreparedCutoffEventGeometry.static F') b).hasLinkedCanonicalWindow_C12X)) ∧
+            ((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasLinkedCanonicalWindow) →
+            ∀ b, ((PreparedCutoffEventGeometry.static F') b).hasLinkedCanonicalWindow)) ∧
           ((∀ b, ((PreparedCutoffEventGeometry.static F) b).witness.HasRadialCoordinates) →
             ∀ b, ((PreparedCutoffEventGeometry.static F') b).witness.HasRadialCoordinates) := by
   cases hP
@@ -169,7 +171,7 @@ private def finitePresentedStaticCapsOfStage_C11X
             (S b).inclusion ((S b).witness.window u) =
               finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                 hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u)} :=
-    finitePresentedStaticCapsOfTerminal_C11X
+    finitePresentedStaticCapsOfTerminalWithRadialCoordinates
       hδ hδ1 f hf hdisj hs R P.smoothOrientation hnontrivial hD
       oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
       hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
@@ -241,8 +243,8 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
               (((PreparedCutoffEventGeometry.static F) (eB b)).inclusion (((PreparedCutoffEventGeometry.static F) (eB b)).witness.cap z))) ∧
             (((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasCanonicalWindow) →
               ∀ b, (G.static b).hasCanonicalWindow) ∧
-              ((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasLinkedCanonicalWindow_C12X) →
-              ∀ b, (G.static b).hasLinkedCanonicalWindow_C12X)) ∧
+              ((∀ b, ((PreparedCutoffEventGeometry.static F) b).hasLinkedCanonicalWindow) →
+              ∀ b, (G.static b).hasLinkedCanonicalWindow)) ∧
             ((∀ b, ((PreparedCutoffEventGeometry.static F) b).witness.HasRadialCoordinates) →
               ∀ b, (G.static b).witness.HasRadialCoordinates)) := by
   obtain ⟨NH, NHhigh, hNH, hNHpoint, hNHscale, hmarkH, hhighDef,

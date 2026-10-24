@@ -24,8 +24,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem LocalChartPacketsC14D.fdc01_replacement_centre_FAM3
-    (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithWeakEdgeDensity.replacement_centre
+    (P : LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hΔ : 2 ≤ Δ)
     {i : X} (hi : i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hns : ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -41,7 +41,7 @@ theorem LocalChartPacketsC14D.fdc01_replacement_centre_FAM3
   have h10 : dist q' i < 10 * Δ * ρ i := by
     have := mul_pos (by linarith : (0 : ℝ) < Δ) hρi
     linarith
-  obtain ⟨a, ha, hq'a, j, hj, haj, hq'j⟩ := P.weak_edge_centre_FAM3 hΛ hΔΛ hi hns hq' h10
+  obtain ⟨a, ha, hq'a, j, hj, haj, hq'j⟩ := P.weak_edge_centre hΛ hΔΛ hi hns hq' h10
   refine ⟨a, ha, hq'a, j, hj, haj, hq'j, hq'j.trans_le ?_⟩
   have hρj := hρ j
   nlinarith

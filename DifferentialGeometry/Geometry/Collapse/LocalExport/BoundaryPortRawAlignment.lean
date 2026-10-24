@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Fibration.RawAlignment
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
 set_option autoImplicit false
 
@@ -94,7 +95,7 @@ theorem exists_edge_split_KA3_BAUGP
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint_KA3 hcen' C.split
+  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
   exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
 
 theorem circleRaw_KA3_eq_BAUGP
@@ -116,19 +117,7 @@ theorem slimRaw_KA3_eq_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
 
 end Raw
 
-omit [CompleteSpace X] [SigmaCompactSpace X] in
-theorem circle_no_three_KA3_BAUGP (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
-    (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
-    ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
-      ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
-        (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 (0, w)) ν) := by
-  rintro ⟨W, mW, w, ⟨f⟩⟩
-  have hrank : scaledSplittingRank ρ hρ β i = ((2 : Fin 4) : ℕ) := (Cf.centres_subset hi).2
-  have h := (scaledSplittingRank_eq_iff.mp hrank).2.2 3 (by decide) le_rfl
-  exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
-    _ _ _ _ _ _ f hν hβ3⟩⟩
-
-theorem tcp02_sectional_KA3_BAUGP
+theorem sectionalBoundedBelowAt_of_buffer
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) (hiU : i ∈ U₁) :
     ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by

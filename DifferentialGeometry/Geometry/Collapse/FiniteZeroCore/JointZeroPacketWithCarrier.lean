@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreTyp
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -50,7 +51,7 @@ theorem exists_euclidean_plane_base_of_fin_two
     fun x hx => (contMDiffAt_chartedSpaceTransHomeomorph_iff 𝓘(ℝ, Fin 2 → ℝ) (𝓡 2)
       L.toHomeomorph L hcompat IM).mpr (hR x hx)⟩
 
-theorem lfr49_finite_model_ball_type_all_scales_withCarrier
+theorem finite_model_ball_type_all_scales_withCarrier
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [hXc : ∀ i, CompleteSpace (X i)]
@@ -228,7 +229,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
         have hdimP' : Module.finrank ℝ EB + Module.finrank ℝ F = 3 := by
           rw [hdimP, finrank_euclideanSpace_fin]
         obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
-          lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp
+          noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp
             hdS b hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
         obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
             -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
@@ -304,8 +305,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
     set d := maxSliceDimOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) S with hddef
     have hd : d < 3 := by rw [finrank_euclideanSpace_fin] at hd3; exact hd3
     rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
-    ·
-      rw [h0] at hslice
+    · rw [h0] at hslice
       obtain ⟨x, hx⟩ := hSne
       have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
         hSconn.isPreconnected hx
@@ -319,8 +319,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
         j4, j5, j6, j7, D', ?_, fun _ => rfl⟩⟩⟩
       rw [Module.finrank_fin_fun] at hdimFD
       omega
-    ·
-      rw [h1] at hslice
+    · rw [h1] at hslice
       obtain ⟨p0, ℓ0, hℓ0, hunit, hper, hinj, hSrange⟩ :=
         exists_closedGeodesic_of_slice_dim_one G8 hr2 hGnorm8 hSc hSconn hslice htg
       obtain ⟨b, -, hb, hbinj, hbS, R, hRb, hR⟩ :=
@@ -334,8 +333,7 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
         j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl⟩)⟩⟩
       rw [Module.finrank_self] at hdimFD
       omega
-    ·
-      rw [h2] at hslice
+    · rw [h2] at hslice
       obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier G8 hr2 hGnorm8
         (finrank_euclideanSpace_fin) hSc ⟨hSne.some, hSne.some_mem⟩ hslice
       let csOld_LPA02 := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat

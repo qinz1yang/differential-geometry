@@ -15,7 +15,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem j14_of_depthExt_P6HA {Kh : ℕ → ObservedHistory.{u}}
+theorem j14_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {haT : ∀ n, aSeed n ≤ Tn n}
     {pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier}
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -41,7 +41,7 @@ theorem j14_of_depthExt_P6HA {Kh : ℕ → ObservedHistory.{u}}
                 ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_P6AN (P := fun n C =>
+  refine exists_const_eventually_of_subseq (P := fun n C =>
             ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
               (D / Real.sqrt (R n)),
           ∀ s : ℝ, (σ n : ℝ) - T / R n < s → s < σ n → (Kh n).time ((Kh n).activeStage (σ n)) < s →
@@ -63,7 +63,7 @@ theorem j14_of_depthExt_P6HA {Kh : ℕ → ObservedHistory.{u}}
   have hℓ₀ : 0 < ℓ₀ := by positivity
   have hℓD : ℓ₀ * Real.exp (9 * K * T) ≤ D := by
     rw [hℓ₀def, mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
-  have H := hscal_sameSlab_of_isTracedRegion_P6M2 (Hs := fun i => Kh (φ (ψ i)))
+  have H := hscal_sameSlab_of_isTracedRegion (Hs := fun i => Kh (φ (ψ i)))
     (s := fun i => σ (φ (ψ i))) (y := fun i => y (φ (ψ i))) (R := fun i => R (φ (ψ i)))
     (l := atTop) (Eventually.of_forall fun i => hRpos _) hK0 hℓ₀ hℓD htr
   refine ⟨ψ, hψ, max (max (9 * K) (1 / ℓ₀ ^ 2)) 1, ?_⟩

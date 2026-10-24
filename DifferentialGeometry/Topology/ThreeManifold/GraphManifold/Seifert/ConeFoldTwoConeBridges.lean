@@ -34,11 +34,10 @@ theorem tCone_lt_one (hθ : 0 < σ.θ₂) : σ.tCone < 1 := by
 
 theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖σ.discOne z‖ := by
   rw [rotOne, norm_mul, show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I, one_mul]
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem rotOne_im (z : ℂ) : (σ.rotOne z).im = -σ.wallTwo z := by
   rw [wallTwo, rotOne, neg_neg]
-
 
 theorem norm_discTwo_lt_one (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : ‖σ.discTwo z‖ < 1 :=
   norm_coneDisc_lt_one (σ.vertexTwo_im_pos hθ) hz
@@ -52,7 +51,7 @@ theorem moebius_rel (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
   have h := norm_coneDisc_moebius hv1 hv2 hz
   rw [σ.coneDisc_vertexOne_vertexTwo hθ] at h
   set e := exp ((σ.θ₁ : ℂ) * I) with he
-  have hen : ‖e‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+  have hen : ‖e‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have hee : conj e * e = 1 := by
     rw [mul_comm, Complex.mul_conj, normSq_eq_norm_sq, hen]; norm_num
   have hrot : σ.rotOne z = conj e * σ.discOne z := by
@@ -211,7 +210,7 @@ theorem norm_discTwo_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [discTwo, discTwo, σ.coneDisc_vertexTwo_refl_two (σ.ne_centre_of_im_pos hz), norm_mul,
     Complex.norm_conj]
   rw [show 2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I = ((2 * (Real.pi - σ.θ₂) : ℝ) : ℂ) * I by
-    push_cast; ring, Complex.norm_exp_ofReal_mul_I, one_mul]
+    push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem rotOne_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.rotOne (σ.refl 2 z) = conj (σ.rotOne z) := by

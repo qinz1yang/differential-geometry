@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Equiv
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart

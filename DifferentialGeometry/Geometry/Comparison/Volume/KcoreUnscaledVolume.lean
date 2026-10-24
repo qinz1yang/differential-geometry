@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem unscaled_centre_volume_O31 {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g' : SmoothRiemannianMetric ThreeModel M) (w : M) (hQ : 0 < metricScalarAt g' w)
     {κ β : ℝ}

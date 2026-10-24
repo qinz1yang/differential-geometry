@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -340,7 +342,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     rw [hxz, ← hzc, ← hΦz, riemannianEDistOf_comm]
     rw [hexp] at hz''
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     refine hz''.le.trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_left hmono (Real.exp_pos _).le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *

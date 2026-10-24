@@ -6,6 +6,8 @@ import Mathlib.Algebra.Order.Ring.Star
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 
@@ -119,12 +121,6 @@ theorem cosh_dist_basepoint (x : HUpper n) :
   rw [hsd, htc]
   ring
 
-theorem sinh_nonneg_of_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ Real.sinh t := by
-  rw [Real.sinh_eq]
-  have h : Real.exp (-t) ≤ Real.exp t := Real.exp_le_exp.mpr (by linarith [ht])
-  have h2 := Real.exp_pos t
-  linarith [h, h2]
-
 theorem sinh_le_cosh (t : ℝ) : Real.sinh t ≤ Real.cosh t := by
   rw [Real.sinh_eq, Real.cosh_eq]
   have h := Real.exp_pos (-t)
@@ -171,8 +167,8 @@ theorem sdot_radial_sub_radial_le {x y : HUpper n} {R : ℝ}
       ≤ 2 * (Real.cosh (dist basepointH x - R) * Real.cosh (dist basepointH y - R)) := by
     rw [show dist basepointH x + dist basepointH y - 2 * R
         = (dist basepointH x - R) + (dist basepointH y - R) from by ring, Real.cosh_add]
-    have h1 := sinh_nonneg_of_nonneg (sub_nonneg.mpr hx)
-    have h2 := sinh_nonneg_of_nonneg (sub_nonneg.mpr hy)
+    have h1 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg (sub_nonneg.mpr hx)
+    have h2 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg (sub_nonneg.mpr hy)
     have h5 : Real.sinh (dist basepointH x - R) * Real.sinh (dist basepointH y - R)
         ≤ Real.cosh (dist basepointH x - R) * Real.cosh (dist basepointH y - R) :=
       mul_le_mul (sinh_le_cosh _) (sinh_le_cosh _) h2 (Real.cosh_pos _).le
@@ -411,13 +407,6 @@ theorem gromovCauchy_geodesicRay (ξ : BoundaryH n) :
       have h : ((m : ℝ) + (k : ℝ) - ((m : ℝ) - (k : ℝ))) / 2 = (k : ℝ) := by ring
       rw [h]
       exact hkR
-
-theorem convergesToBoundary_geodesicRay (ξ : BoundaryH n) :
-    ConvergesToBoundary (fun m => geodesicRay ξ (m : ℝ)) ξ := by
-  obtain ⟨η, hη⟩ := exists_convergesToBoundary (gromovCauchy_geodesicRay ξ)
-  have hηξ : η = ξ := convergesToBoundary_unique hη (tendsto_geodesicRay ξ)
-  subst hηξ
-  exact hη
 
 theorem tendsto_atTop_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUpper n}
     (hΦ : PseudoIsometry.IsPseudoIsometry K C Φ) {o : HUpper n} {x : ℕ → HUpper n}

@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 noncomputable section
@@ -167,7 +170,7 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} I3)
   have hcoef : Filter.Tendsto (fun j => ENNReal.ofReal
       (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)))
       Filter.atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [ENNReal.ofReal_one, Function.comp_def] using
+    simpa only [_root_.ENNReal.ofReal_one, Function.comp_def] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
   have hright : Filter.Tendsto (fun j =>
       ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)) *

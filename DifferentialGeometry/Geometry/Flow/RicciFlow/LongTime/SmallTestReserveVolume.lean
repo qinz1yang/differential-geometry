@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialUniformReserveBallPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WholeCanonicalComponentSeedVolumePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialReserveTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

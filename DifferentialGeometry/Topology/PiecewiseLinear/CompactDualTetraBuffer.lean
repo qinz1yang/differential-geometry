@@ -51,7 +51,7 @@ open Classical in
 theorem isPLBall_compactDualTetra_union_vertexCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (t : Section34CompactSimplexIndex K 4) :
+    (t : CompactSimplexIndex K 4) :
     let L := restrict K (section34CompactGraphSkeleton K)
     IsPLBall 3 (compactDualResidualCell M K t.1 ∪
       ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) := by
@@ -81,9 +81,9 @@ theorem isPLBall_compactDualTetra_union_vertexCells
   have hV (v : E3) (hv : v ∈ t.1) : IsPLBall 3 (graphDualCell M L v).space :=
     hM.isPLBall_graphDualCell M L hLM hcard (hvL v hv)
   have hVR (v : E3) (hv : v ∈ t.1) : IsPLBall 2 ((graphDualCell M L v).space ∩ R) := by
-    let w : Section34CompactVertexIndex K K :=
+    let w : CompactVertexIndex K K :=
       ⟨{v}, hvK v hv, by simp, (hvL v hv).2⟩
-    let p : Section34CompactPatchIndex K K :=
+    let p : CompactPatchIndex K K :=
       ⟨(t, w), (Finset.coe_subset.mpr (Finset.singleton_subset_iff.mpr hv)).trans
         (subset_convexHull ℝ _)⟩
     simpa only [compactDualCutCell, compactDualVertexBall, p, w,
@@ -96,9 +96,9 @@ theorem isPLBall_compactDualTetra_union_vertexCells
       (k := 1) (Finset.card_pair hne) (by decide)
   have hVRV (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) (hne : v ≠ w) :
       IsPLBall 1 (((graphDualCell M L v).space ∩ R) ∩ (graphDualCell M L w).space) := by
-    let e : Section34CompactEdgeIndex K K :=
+    let e : CompactEdgeIndex K K :=
       ⟨{v, w}, heK v hv w hw, Finset.card_pair hne, (heL v hv w hw hne).2⟩
-    let i : Section34CompactEdgeArcIndex K K :=
+    let i : CompactEdgeArcIndex K K :=
       ⟨(t, e), (Finset.coe_subset.mpr (hpair v hv w hw)).trans (subset_convexHull ℝ _)⟩
     obtain ⟨G, -, hG, hball⟩ := exists_subcomplex_compactDualEdgeArc M K hKM i
     have hiBall : IsPLBall 1 (compactDualCutCell M K hKM (.edgeArc i)) := hG ▸ hball
@@ -122,7 +122,7 @@ theorem isPLBall_compactDualTetra_union_vertexCells
 open Classical in
 theorem compactDualTetra_union_vertexCells_eq
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (t : Section34CompactSimplexIndex K 4) :
+    (t : CompactSimplexIndex K 4) :
     let L := restrict K (section34CompactGraphSkeleton K)
     compactDualResidualCell M K t.1 ∪ ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space =
       convexHull ℝ (t.1 : Set E3) ∪ ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space := by
@@ -147,7 +147,7 @@ open Classical in
 theorem isPLBall_convexHull_union_graphDualCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (t : Section34CompactSimplexIndex K 4) :
+    (t : CompactSimplexIndex K 4) :
     let L := restrict K (section34CompactGraphSkeleton K)
     IsPLBall 3 (convexHull ℝ (t.1 : Set E3) ∪
       ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) := by
@@ -159,7 +159,7 @@ open Classical in
 theorem exists_compactTetraExteriorBuffer
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hKint : K.space ⊆ interior M.space) (t : Section34CompactSimplexIndex K 4) :
+    (hKint : K.space ⊆ interior M.space) (t : CompactSimplexIndex K 4) :
     let L := restrict K (section34CompactGraphSkeleton K)
     ∃ B : Set E3, IsPLBall 3 B ∧ B ⊆ interior M.space ∧
       (convexHull ℝ (t.1 : Set E3) ∪

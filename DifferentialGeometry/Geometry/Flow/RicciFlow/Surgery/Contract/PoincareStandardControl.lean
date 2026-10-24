@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
+import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,15 +16,6 @@ open DifferentialGeometry.Topology (ClosedOrientedManifold ConnectedClosedOrient
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-open DifferentialGeometry.Geometry in
-theorem isStandardFactor_of_admitsConstantPositiveSectionalCurvature
-    {M : ConnectedClosedOrientedManifold.{u} 3}
-    (hM : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier)) :
-    isStandardFactor M :=
-  hM.elim fun g hg => Or.inl
-    (exists_orientedDiffeomorph_sphericalSpaceForm_of_constantPositiveSectionalCurvature
-      M g hg)
 
 def componentwisePositiveCurvatureOrSphereProduct (D : ClosedOrientedManifold.{u} 3) : Prop :=
   ∀ C : ConnectedComponents D.Carrier, ∃ L : List (ConnectedClosedOrientedManifold.{u} 3),

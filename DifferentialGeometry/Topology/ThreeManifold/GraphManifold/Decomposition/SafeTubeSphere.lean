@@ -12,17 +12,17 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem CircleBundle.isCompact_region_GSAFE {W : CompactCarrier.{u}} (R : CircleBundle W) :
+theorem CircleBundle.isCompact_region {W : CompactCarrier.{u}} (R : CircleBundle W) :
     IsCompact R.region :=
-  R.isCompact_tube_GSAFE R.cbase_compact
+  R.isCompact_tube R.cbase_compact
 
-theorem sphere_isCompact_region_GSAFE :
+theorem sphere_isCompact_region :
     IsCompact (spherePreparedW sphereJunctions).rows.circle.region :=
-  CircleBundle.isCompact_region_GSAFE _
+  CircleBundle.isCompact_region _
 
-theorem sphere_cornerTube_closure_subset_GSAFE
+theorem sphere_cornerTube_closure_subset
     (e : (spherePreparedW sphereJunctions).rows.edge.EdgeEnd) :
     ∃ V : Set (spherePreparedW sphereJunctions).rows.circle.Base, IsOpen V ∧
       (spherePreparedW sphereJunctions).rows.junctions.rimBase e.1 ∈ V ∧
@@ -31,10 +31,10 @@ theorem sphere_cornerTube_closure_subset_GSAFE
         (spherePreparedW sphereJunctions).rows.circle.tube
           ((spherePreparedW sphereJunctions).rows.labelledTubes.base e) := by
   obtain ⟨V, hV, hc, hsub, hcl⟩ :=
-    (spherePreparedW sphereJunctions).rows.circle.exists_tube_closure_subset_GSAFE
+    (spherePreparedW sphereJunctions).rows.circle.exists_tube_closure_subset
       ((spherePreparedW sphereJunctions).rows.junctions.rimBase e.1) isOpen_univ
       (subset_univ _) ((spherePreparedW sphereJunctions).rows.labelledTubes.base e).isOpen
       ((spherePreparedW sphereJunctions).rows.labelledTubes.rimBase_mem e)
   exact ⟨V, hV, hc, hsub, hcl.trans inter_subset_right⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

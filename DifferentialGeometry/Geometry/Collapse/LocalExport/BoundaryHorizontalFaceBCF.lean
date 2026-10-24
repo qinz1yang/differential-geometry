@@ -13,7 +13,7 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem closedCell_preconnectedSpace_BCF (n : ℕ) : PreconnectedSpace (ClosedCell n) := by
+theorem closedCell_preconnectedSpace (n : ℕ) : PreconnectedSpace (ClosedCell n) := by
   have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) := by
     simpa only [Metric.closedBall, dist_zero_right] using
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ))
@@ -26,8 +26,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,21 +36,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem edgeFaceSet_inter_M₂_subset_frontier_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem edgeFaceSet_inter_M₂_subset_frontier {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) (ℓ : Kc.EdgeFaceLabel_BIFc)
-    {p : W.Carrier} (hpM : p ∈ Kc.M₂) (hpℓ : p ∈ Kc.edgeFaceSet_BIFc ℓ) : p ∈ frontier Kc.M₂ := by
-  have hF4c := C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ
-  obtain ⟨hG1', hG2', -⟩ := bcf01_faces_BCF01 Z Kc.slimCut_BIFc
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (ℓ : Kc.EdgeFaceLabel)
+    {p : W.Carrier} (hpM : p ∈ Kc.M₂) (hpℓ : p ∈ Kc.edgeFaceSet ℓ) : p ∈ frontier Kc.M₂ := by
+  have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
+  obtain ⟨hG1', hG2', -⟩ := slimCut_faces Z Kc.slimCut
   have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
   have hG2 : frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
       (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := hG2'
@@ -63,42 +63,42 @@ theorem edgeFaceSet_inter_M₂_subset_frontier_BCF {Bs : BoundaryGaf02BasesV2 C.
   · exact hbd (hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hpℓ⟩))
   · exact hbd (hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hpℓ⟩))
   · have hpX : p ∈ Bs.source 2 := hpℓ.1
-    have hpy : C.toChain.stageMap 2 p = Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc e) :=
+    have hpy : C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd e) :=
       hpℓ.2
-    have hend : BoundaryCompactSlimChoiceV2.arcEnd_BIFc e ∈ Icc (0 : ℝ) 1 := by
-      cases e <;> simp [BoundaryCompactSlimChoiceV2.arcEnd_BIFc]
+    have hend : CompactSlimChoice.arcEnd e ∈ Icc (0 : ℝ) 1 := by
+      cases e <;> simp [CompactSlimChoice.arcEnd]
     have hyK : C.toChain.stageMap 2 p ∈ Kc.K₃ := hpy ▸ mem_iUnion.mpr ⟨j, _, hend, rfl⟩
     have hpS : p ∈ Kc.piece := ⟨hpX, hyK, p, ⟨hM₁, hpX⟩, rfl⟩
     have hp1 : p ∈ frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1.subset ⟨hpS, hpM⟩
     rw [hG2]
     exact Or.inr hp1
 
-theorem horizontalFace_eq_labelled_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem horizontalFace_eq_labelled {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) :
     Kc.horizontalFace = {p | p ∈ Kc.M₂ ∩ Bs.source 1 ∧
       ∃ ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0} := by
-  have hM₂c : IsClosed Kc.M₂ := isClosed_sdiff_relInterior_BCF C.toChain.isClosed_M₁_BCF Kc.piece
+  have hM₂c : IsClosed Kc.M₂ := isClosed_sdiff_relInterior C.toChain.isClosed_M₁ Kc.piece
   ext p
   constructor
   · intro hp
     exact ⟨⟨hM₂c.frontier_subset hp.1, hp.2⟩, er.face_complete p hp⟩
   · rintro ⟨hpM, ℓ, hℓ⟩
-    exact ⟨C.edgeFaceSet_inter_M₂_subset_frontier_BCF Z hrd hrd4 hrdc hprem hθ Kc ℓ hpM.1
+    exact ⟨C.edgeFaceSet_inter_M₂_subset_frontier Z hrd hrd4 hrdc hprem hθ Kc ℓ hpM.1
       (er.face_label ℓ p hpM hℓ), hpM.2⟩
 
-theorem horizontalFace_saturated_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem horizontalFace_saturated {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) :
     ∀ p ∈ Kc.horizontalFace, ∀ q ∈ Bs.fibre 1 (C.toChain.stageMap 1 p), q ∈ Kc.horizontalFace := by
   intro p hp q hq
-  rw [C.horizontalFace_eq_labelled_BCF Z hrd hrd4 hrdc hprem hθ Kc er] at hp ⊢
+  rw [C.horizontalFace_eq_labelled Z hrd hrd4 hrdc hprem hθ Kc er] at hp ⊢
   obtain ⟨⟨hpM, hpX⟩, ℓ, hℓ⟩ := hp
   have hqf : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p := hq.2
   have hqsat : q ∈ Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹'
@@ -108,16 +108,16 @@ theorem horizontalFace_saturated_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
 
 end BoundaryGaf02ChainE
 
-namespace BoundaryWholeFiberSpecV2
+namespace WholeFiberSpec
 
-variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+variable {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-theorem isPreconnected_edgeFibre_BCF (WF : BoundaryWholeFiberSpecV2 C Bs)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1) :
+theorem isPreconnected_edgeFibre (WF : WholeFiberSpec C Bs)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1) :
     IsPreconnected (Bs.fibre 1 y) := by
-  obtain ⟨ed, -⟩ := WF.edge_fibre_BIFc y hy
-  have := closedCell_preconnectedSpace_BCF 2
+  obtain ⟨ed, -⟩ := WF.edge_fibre y hy
+  have := closedCell_preconnectedSpace 2
   have hrange : Bs.fibre 1 y = range (fun z : ClosedCell 2 => ((ed.symm z : Bs.fibre 1 y) :
       W.Carrier)) := by
     ext q
@@ -129,44 +129,44 @@ theorem isPreconnected_edgeFibre_BCF (WF : BoundaryWholeFiberSpecV2 C Bs)
   rw [hrange]
   exact isPreconnected_range (continuous_subtype_val.comp ed.symm.continuous)
 
-end BoundaryWholeFiberSpecV2
+end WholeFiberSpec
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem edgeFibre_subset_component_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem edgeFibre_subset_component {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Carrier} (hp : p ∈ Kc.horizontalFace) :
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) {p : W.Carrier} (hp : p ∈ Kc.horizontalFace) :
     Bs.fibre 1 (C.toChain.stageMap 1 p) ⊆ Kc.horizontalFace ∧
       Bs.fibre 1 (C.toChain.stageMap 1 p) ⊆ connectedComponentIn (frontier Kc.M₂) p := by
   have hy : C.toChain.stageMap 1 p ∈ Bs.base 1 := Bs.image_eq 1 ▸ mem_image_of_mem _ hp.2
-  have hsat := C.horizontalFace_saturated_BCF Z hrd hrd4 hrdc hprem hθ Kc er p hp
+  have hsat := C.horizontalFace_saturated Z hrd hrd4 hrdc hprem hθ Kc er p hp
   refine ⟨fun q hq => hsat q hq, ?_⟩
   have hpf : p ∈ Bs.fibre 1 (C.toChain.stageMap 1 p) := ⟨hp.2, rfl⟩
-  exact (WF.isPreconnected_edgeFibre_BCF hy).subset_connectedComponentIn hpf
+  exact (WF.isPreconnected_edgeFibre hy).subset_connectedComponentIn hpf
     fun q hq => (hsat q hq).1
 
-theorem component_inter_edgeFibre_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2 C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem component_inter_edgeFibre {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) {x : W.Carrier}
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) {x : W.Carrier}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.toChain.stageMap 1 '' Kc.horizontalFace)
     (hmeet : (connectedComponentIn (frontier Kc.M₂) x ∩ Bs.fibre 1 y).Nonempty) :
     connectedComponentIn (frontier Kc.M₂) x ∩ Bs.fibre 1 y = Bs.fibre 1 y := by
   obtain ⟨p₀, hp₀, rfl⟩ := hy
   obtain ⟨q, hqY, hqf⟩ := hmeet
   refine Subset.antisymm inter_subset_right fun z hz => ⟨?_, hz⟩
-  have hsat := C.horizontalFace_saturated_BCF Z hrd hrd4 hrdc hprem hθ Kc er p₀ hp₀ q hqf
+  have hsat := C.horizontalFace_saturated Z hrd hrd4 hrdc hprem hθ Kc er p₀ hp₀ q hqf
   have hqf' : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p₀ := hqf.2
   have hzq : z ∈ Bs.fibre 1 (C.toChain.stageMap 1 q) := by rw [hqf']; exact hz
-  have hzc := (C.edgeFibre_subset_component_BCF WF Z hrd hrd4 hrdc hprem hθ Kc er hsat).2 hzq
+  have hzc := (C.edgeFibre_subset_component WF Z hrd hrd4 hrdc hprem hθ Kc er hsat).2 hzq
   rw [← connectedComponentIn_eq hqY] at hzc
   exact hzc
 

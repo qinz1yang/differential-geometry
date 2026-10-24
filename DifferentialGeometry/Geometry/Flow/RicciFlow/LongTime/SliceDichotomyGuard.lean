@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,9 +17,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cstar_guard_mono_P6HK {M t a b c : ℝ} (hM : 0 ≤ M) (h : (t - a) * M ≤ c) (hab : a ≤ b) :
-    (t - b) * M ≤ c := by
-  nlinarith
+theorem cstar_guard_mono {M t a b c : ℝ} (hM : 0 ≤ M) (h : (t - a) * M ≤ c) (hab : a ≤ b) :
+    (t - b) * M ≤ c :=
+  (mul_le_mul_of_nonneg_right (sub_le_sub_left hab t) hM).trans h
 
 theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
@@ -101,7 +102,7 @@ theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
   have hC1 : (1 : ℝ) ≤ ((max Ctime 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Ctime 1
   have hC0 : (0 : ℝ) < ((max Ctime 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
-  have hS : ShortSLTGuarded_C11KX.{u} θ := shortSLT_guarded_C11KX hθ
+  have hS : ShortSLTGuarded.{u} θ := shortSLT_guarded hθ
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
     hS hεle κ C1 C2 hκ (max Ctime 1) Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, θ, hQ, hΛ, hD, hDR, hζ, hθ, ?_⟩
@@ -110,23 +111,23 @@ theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
   refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard_P6WA2 hC0 hg
-    rw [coe_max_one_P6WA2] at hc
-    exact abs_le_maxOne_mul_sq_P6WA2 (hslabs j first hf z hz B v hv hvw hc hqv)
+    have hc := mul_max_le_cstar_of_guard hC0 hg
+    rw [coe_max_one] at hc
+    exact abs_le_maxOne_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
   · intro x hx v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard_P6WA2 hC0 hg
-    rw [coe_max_one_P6WA2] at hc
-    exact abs_le_maxOne_mul_sq_P6WA2 (hder x hx v hv hvw hqv hc)
+    have hc := mul_max_le_cstar_of_guard hC0 hg
+    rw [coe_max_one] at hc
+    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv hc)
   · intro x hx v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard_P6WA2 hC0 hg
-    rw [coe_max_one_P6WA2] at hc
+    have hc := mul_max_le_cstar_of_guard hC0 hg
+    rw [coe_max_one] at hc
     exact hgrad x hx v hv hvw hqv hc
   · intro T hT hTs hTt hTw _ _ z hz hg
-    have hc := mul_max_le_cstar_of_guard_P6WA2 hC0 hg
-    rw [coe_max_one_P6WA2] at hc
+    have hc := mul_max_le_cstar_of_guard hC0 hg
+    rw [coe_max_one] at hc
     exact hnc T hT hTs hTt hTw z hz hc
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG_P6HK
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -227,15 +228,15 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
   intro T hT hTs hTt hTa _ _ z hz hg
-  have hncT := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ) (a := T) (t := v)
+  have hncT := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ) (a := T) (t := v)
     {x | x ∈ U ∧ (v - T) * max q ((K.toHistory.event j).incoming.flow.scalar v x) ≤
       1 / (2 * max (Ctime : ℝ) 1)}
     (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-      (cstar_guard_mono_P6HK (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+      (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK
+theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -355,11 +356,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_P6L3.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG_P6HK hεle κ
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG hεle κ
       C1 C2
       hκ Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD

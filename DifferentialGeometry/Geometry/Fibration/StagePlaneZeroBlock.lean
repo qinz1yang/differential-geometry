@@ -25,7 +25,7 @@ local instance instMetricNC14_PLNz {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -34,7 +34,7 @@ local instance instChartedNC14_PLNz {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -43,7 +43,7 @@ local instance instMetricCC14_PLNz {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -57,7 +57,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem zero_chain_PLN (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem zero_chain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
@@ -95,14 +95,14 @@ theorem zero_chain_PLN (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K �
       rw [inv_mul_le_iff₀ hε]
       linarith
     nlinarith
-  have hmcb := (gafCloud_mcb_GAF2 L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x hxT y
+  have hmcb := (gafCloud_mcb L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x hxT y
     hyT hd).1
   have h5 : 3 / 5 * ρ (sel x) ≤ ρ (sel y) := by
     have h6 : σ * (3 / 5 * ρ (sel x)) ≤ σ * ρ (sel y) := by
       have : σ * ρ (sel x) / (5 / 3) = σ * (3 / 5 * ρ (sel x)) := by ring
       linarith
     exact le_of_mul_le_mul_left h6 hσ
-  have h7 := gafCloud_preimage_ratio_GAF4 L Z hΔ hΛ hsmall st sel hsel x hx p
+  have h7 := gafCloud_preimage_ratio L Z hΔ hΛ hsmall st sel hsel x hx p
     (by rw [gafStageQ_starProjection_globalMap]; exact hpx)
   have hsel' : ∀ w ∈ gafCloudEnlarged L Z st,
       cgpProjMap L Z (gafStageTags L Z st) (Function.update sel y q w) = w := by
@@ -113,7 +113,7 @@ theorem zero_chain_PLN (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K �
       exact hqy
     · rw [Function.update_of_ne hwy]
       exact hsel w hw
-  have h8 := gafCloud_preimage_ratio_GAF4 L Z hΔ hΛ hsmall st (Function.update sel y q) hsel' y hy
+  have h8 := gafCloud_preimage_ratio L Z hΔ hΛ hsmall st (Function.update sel y q) hsel' y hy
     (sel y) (by rw [gafStageQ_starProjection_globalMap]; exact hsel y hyT)
   rw [Function.update_self] at h8
   nlinarith
@@ -143,7 +143,7 @@ local instance instMetricCR_PLNz
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_meet_absurd_PLN
+theorem zero_meet_absurd
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {k : X}
     (hk : k ∈ P.zero.centres) {a z : X} {Cr : ℝ}
@@ -151,8 +151,8 @@ theorem zero_meet_absurd_PLN
       ((P.zero.zero k hk).radial y)))
     (hza : dist z a < Cr * ρ a) (hC : Λ * Cr ≤ 1 / 4)
     (hρa : 80 / 3 * ((P.zero.zero k hk).radius / T) < ρ a) : False := by
-  have h1 := zero_cutoff_ratio_GAF P hT he hεr hk hz
-  have h2 := (scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a) hza hC).1
+  have h1 := zero_cutoff_scale_bound P hT he hεr hk hz
+  have h2 := (scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a) hza hC).1
   have h3 : 20 * (P.zero.zero k hk).radius / T = 20 * ((P.zero.zero k hk).radius / T) := by ring
   linarith
 
@@ -167,9 +167,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-theorem FirstStagePlanes_PLN.zero_block
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem FirstStagePlanes.zero_block
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
@@ -180,9 +180,9 @@ theorem FirstStagePlanes_PLN.zero_block
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    blockProjCLM_PLN (V
+    blockProjCLM (V
         := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
-      A.plane y ≤ LinearMap.ker ((blockProjCLM_PLN (V
+      A.plane y ≤ LinearMap.ker ((blockProjCLM (V
           := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
@@ -197,8 +197,8 @@ theorem FirstStagePlanes_PLN.zero_block
   obtain ⟨hqa, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
   have hqy' : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
       q = y := hqy
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
-  have hchain := zero_chain_PLN P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
+  have hsel := A.toStagePlaneData.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
+  have hchain := zero_chain P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
@@ -208,13 +208,13 @@ theorem FirstStagePlanes_PLN.zero_block
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
     linarith only [hchain, hρp', hRT, this]
-  have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
+  have hsa := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
     (by nlinarith only [hLΛ, hΔ, hΛ] : Λ * (200) ≤ 1 / 4)
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
-    rw [blockProjCLM_apply_PLN, ← hqy']
+  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+    rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (cgpGlobalMap P.toLocalChartFamily P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
@@ -223,11 +223,11 @@ theorem FirstStagePlanes_PLN.zero_block
   have habs : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∉
       tcpListedTags P.toLocalChartFamily P.zero a.1 := by
     intro h
-    obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7 (i := a.1)).mp h
-    exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
+    obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags (i := a.1)).mp h
+    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
-  rw [A.toStagePlaneData_PLN.plane_of_mem hy]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hy]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
@@ -243,9 +243,9 @@ theorem FirstStagePlanes_PLN.zero_block
     · rfl
 
 open Classical in
-theorem EdgeStagePlanes_PLN.zero_block
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem EdgeStagePlanes.zero_block
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
@@ -256,9 +256,9 @@ theorem EdgeStagePlanes_PLN.zero_block
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 1)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inr (.inl k)))) y = 0 ∧
-      A.plane y ≤ LinearMap.ker ((blockProjCLM_PLN
+      A.plane y ≤ LinearMap.ker ((blockProjCLM
         (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
@@ -271,8 +271,8 @@ theorem EdgeStagePlanes_PLN.zero_block
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, -, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
-  have hchain := zero_chain_PLN P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 (A.rsel x₀) hsel hε hσε
+  have hsel := A.toStagePlaneData.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
+  have hchain := zero_chain P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 (A.rsel x₀) hsel hε hσε
     hpx hx hy hqy hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
@@ -282,16 +282,15 @@ theorem EdgeStagePlanes_PLN.zero_block
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
     linarith only [hchain, hρp', hRT, this]
-  have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
+  have hsa := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
     (by nlinarith only [hLΛ] : Λ * (100 * Δ) ≤ 1 / 4)
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  ·
-    have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
     have hqy' : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         q = y := hqy
-    rw [blockProjCLM_apply_PLN, ← hqy']
+    rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (cgpGlobalMap P.toLocalChartFamily P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
@@ -299,10 +298,10 @@ theorem EdgeStagePlanes_PLN.zero_block
     · rfl
   have habs : k.1 ∉ zeroMeetingList P.zero a.1 (20 * Δ) := by
     rintro ⟨hk', z, hz, hza⟩
-    exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk' hz (mem_ball.mp hza)
+    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk' hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
-  rw [A.toStagePlaneData_PLN.plane_of_mem hy]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hy]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · rw [A.prune_eq a, A.model_eq a]
     exact ((ContinuousLinearMap.id ℝ _).contDiff.comp
@@ -314,9 +313,9 @@ theorem EdgeStagePlanes_PLN.zero_block
     rfl
 
 open Classical in
-theorem SlimStagePlanes_PLN.zero_block
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem SlimStagePlanes.zero_block
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
@@ -327,9 +326,9 @@ theorem SlimStagePlanes_PLN.zero_block
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 2)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    blockProjCLM_PLN (V
+    blockProjCLM (V
         := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
-      A.plane y ≤ LinearMap.ker ((blockProjCLM_PLN (V
+      A.plane y ≤ LinearMap.ker ((blockProjCLM (V
           := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
@@ -344,8 +343,8 @@ theorem SlimStagePlanes_PLN.zero_block
   obtain ⟨hqa, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
   have hqy' : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
       q = y := hqy
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
-  have hchain := zero_chain_PLN P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (A.rsel x₀) hsel hε
+  have hsel := A.toStagePlaneData.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
+  have hchain := zero_chain P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
@@ -355,13 +354,13 @@ theorem SlimStagePlanes_PLN.zero_block
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
     linarith only [hchain, hρp', hRT, this]
-  have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
+  have hsa := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
     (by nlinarith only [hLΛ] : Λ * (10 ^ 6 * Δ) ≤ 1 / 4)
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
-    rw [blockProjCLM_apply_PLN, ← hqy']
+  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+    rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (cgpGlobalMap P.toLocalChartFamily P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
@@ -370,10 +369,10 @@ theorem SlimStagePlanes_PLN.zero_block
   have habs : ¬ sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) a.1 k.1
       ((Set.Finite.mem_toFinset _).mp k.2) := by
     rintro ⟨z, hz, hza⟩
-    exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
+    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
-  rw [A.toStagePlaneData_PLN.plane_of_mem hy]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hy]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · rw [A.prune_eq a, A.model_eq a]
     exact ((ContinuousLinearMap.id ℝ _).contDiff.comp
@@ -384,40 +383,40 @@ theorem SlimStagePlanes_PLN.zero_block
     rw [ite_eq_right habs]
 
 open Classical in
-theorem FirstStagePlanes_PLN.small_block_zero
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg)
+theorem FirstStagePlanes.small_block_zero
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg)
     (a : P.toLocalChartFamily.circle.finite_centres.toFinset)
         (c : CGPMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ ρ a.1 / 2) (u : ℝ²) :
     (A.prune a ∘ A.model a) u (cgpMarkerTag P.toLocalChartFamily P.zero c) = 0 := by
   rw [Function.comp_apply, A.prune_eq a, blockRestrict_apply,
-    ite_eq_right (firstKeep_marker_GAF5 P.toLocalChartFamily P.zero c hc)]
+    ite_eq_right (firstKeep_marker P.toLocalChartFamily P.zero c hc)]
 
-theorem FirstStagePlanes_PLN.small_block_plane
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg)
+theorem FirstStagePlanes.small_block_plane
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0)
     (c : CGPMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ ρ (A.ref ⟨x, hx⟩).1 / 2) :
-    A.plane x ≤ LinearMap.ker ((blockProjCLM_PLN (V
+    A.plane x ≤ LinearMap.ker ((blockProjCLM (V
         := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
                     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
-  rw [A.toStagePlaneData_PLN.plane_of_mem hx]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord _ _ _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hx]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_
     (Eventually.of_forall fun u => A.small_block_zero _ c hc u)
   refine (A.prune _).differentiableAt.comp _ ?_
   rw [A.model_eq]
   exact ((contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
 
-theorem EdgeStagePlanes_PLN.small_block_zero
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 0 < Δ)
+theorem EdgeStagePlanes.small_block_zero
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : P.toLocalChartFamily.edge.finite_centres.toFinset)
         (c : CGPMarkerIndex P.toLocalChartFamily)
@@ -430,7 +429,7 @@ theorem EdgeStagePlanes_PLN.small_block_zero
   · rfl
   · have hS : j.1 ∉ egpSlimList P.toLocalChartFamily a.1 := by
       intro hS
-      have h1 := egpSlimList_ratio_GAF4 P.toLocalChartFamily hΔ hΛ hLΛ hS
+      have h1 := egpSlimList_ratio P.toLocalChartFamily hΔ hΛ hLΛ hS
       change ρ j.1 ≤ 99 / 100 * ρ a.1 at hc
       linarith
     change egpModelComponent P.toLocalChartFamily P.zero a.1 (A.sgn a) (A.trans a)
@@ -444,7 +443,7 @@ theorem EdgeStagePlanes_PLN.small_block_zero
       linarith
     have hS : j.1 ∉ egpEdgeList P.toLocalChartFamily a.1 := by
       intro hS
-      have h1 := egpEdgeList_ratio_GAF4 P.toLocalChartFamily hΔ hΛ hLΛ hS
+      have h1 := egpEdgeList_ratio P.toLocalChartFamily hΔ hΛ hLΛ hS
       change ρ j.1 ≤ 99 / 100 * ρ a.1 at hc
       linarith
     change egpModelComponent P.toLocalChartFamily P.zero a.1 (A.sgn a) (A.trans a)
@@ -452,31 +451,31 @@ theorem EdgeStagePlanes_PLN.small_block_zero
     simp only [egpModelComponent, hja, hS, ite_false]
     rfl
 
-theorem EdgeStagePlanes_PLN.small_block_plane
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes_PLN P Γ sg eg) (hΔ : 0 < Δ)
+theorem EdgeStagePlanes.small_block_plane
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1)
     (c : CGPMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ (A.ref ⟨x, hx⟩).1) :
-    A.plane x ≤ LinearMap.ker ((blockProjCLM_PLN (V
+    A.plane x ≤ LinearMap.ker ((blockProjCLM (V
         := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
                     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
-  rw [A.toStagePlaneData_PLN.plane_of_mem hx]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord _ _ _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hx]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_
     (Eventually.of_forall fun u => A.small_block_zero hΔ hΛ hLΛ _ c hc u)
   refine (A.prune _).differentiableAt.comp _ ?_
   rw [A.model_eq]
   exact ((contDiff_egpModelGraph _ _ _ _ _).differentiable (by simp)) _
 
-theorem SlimStagePlanes_PLN.small_block_zero
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 0 < Δ)
+theorem SlimStagePlanes.small_block_zero
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : P.toLocalChartFamily.slim.finite_centres.toFinset)
         (c : CGPMarkerIndex P.toLocalChartFamily)
@@ -502,23 +501,23 @@ theorem SlimStagePlanes_PLN.small_block_zero
     rw [ite_eq_right hja, ite_eq_right hS]
   · rfl
 
-theorem SlimStagePlanes_PLN.small_block_plane
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes_PLN P Γ sg eg) (hΔ : 0 < Δ)
+theorem SlimStagePlanes.small_block_plane
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2)
     (c : CGPMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ (A.ref ⟨x, hx⟩).1) :
-    A.plane x ≤ LinearMap.ker ((blockProjCLM_PLN (V
+    A.plane x ≤ LinearMap.ker ((blockProjCLM (V
         := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
                     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
-  rw [A.toStagePlaneData_PLN.plane_of_mem hx]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord _ _ _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hx]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_
     (Eventually.of_forall fun u => A.small_block_zero hΔ hΛ hLΛ _ c hc u)
   refine (A.prune _).differentiableAt.comp _ ?_
   rw [A.model_eq]

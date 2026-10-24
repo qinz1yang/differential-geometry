@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers

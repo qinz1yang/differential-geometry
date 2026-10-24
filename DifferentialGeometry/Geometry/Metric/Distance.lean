@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.ProperSpace
 import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceComparison
 
 set_option autoImplicit false
 
@@ -21,52 +22,9 @@ private local instance metricContinuous :
     IsContinuousRiemannianBundle E3 (fun x : E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.inner, metric.contMDiff.continuous, fun _ _ _ => rfl⟩
 
-private theorem metric_enorm (x : E3) (v : TangentSpace (𝓡 3) x) :
-    ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (metric.inner x v v)) := by
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  rfl
-
-theorem edist_le_euclidean (x y : E3) : riemannianEDistOf metric x y ≤ edist x y := by
-  let γ := ContinuousAffineMap.lineMap (R := ℝ) x y
-  change riemannianEDist (𝓡 3) x y ≤ _
-  have h := riemannianEDist_le_pathELength (I := 𝓡 3) (x := x) (y := y) (γ := γ) (a := 0) (b := 1)
-    (contMDiffOn_iff_contDiffOn.mpr γ.contDiff.contDiffOn)
-    (by simp [γ, ContinuousAffineMap.coe_lineMap_eq])
-    (by simp [γ, ContinuousAffineMap.coe_lineMap_eq]) zero_le_one
-  refine h.trans ?_
-  rw [pathELength_eq_lintegral_mfderivWithin_Icc, ← lintegral_fderiv_lineMap_eq_edist]
-  refine setLIntegral_mono' measurableSet_Icc fun t ht => ?_
-  rw [metric_enorm]
-  simp only [mfderivWithin_eq_fderivWithin]
-  rw [← ofReal_norm]
-  exact ENNReal.ofReal_le_ofReal ((Real.sqrt_le_sqrt
-    (metric_inner_le (γ t) (fderivWithin ℝ γ (Icc 0 1) t 1))).trans_eq
-      (Real.sqrt_sq (norm_nonneg _)))
-
-private def regularizedRadius (ε : ℝ) (x : E3) : ℝ := Real.sqrt (‖x‖ ^ 2 + ε ^ 2)
-
-private theorem regularizedRadius_smooth {ε : ℝ} (hε : 0 < ε) :
-    ContDiff ℝ ∞ (regularizedRadius ε) := by
-  apply ((contDiff_norm_sq ℝ).add contDiff_const).sqrt
-  intro x
-  exact ne_of_gt (by nlinarith [sq_nonneg ‖x‖])
-
-private theorem regularizedRadius_hasFDerivAt {ε : ℝ} (hε : 0 < ε) (x : E3) :
-    HasFDerivAt (regularizedRadius ε)
-      ((regularizedRadius ε x)⁻¹ • innerSL ℝ x) x := by
-  have h := ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.add_const (ε ^ 2)).sqrt
-    (ne_of_gt (show 0 < ‖x‖ ^ 2 + ε ^ 2 by nlinarith [sq_nonneg ‖x‖]))
-  convert h using 1 <;> try rfl
-  ext v
-  simp [regularizedRadius, smul_eq_mul]
-  ring
-
-private theorem metric_self_nonneg (x v : E3) : 0 ≤ metric.inner x v v := by
-  by_cases hv : v = 0
-  · rw [metric_inner]
-    subst v
-    simp only [map_zero, le_refl]
-  · exact (metric.pos x v hv).le
+theorem edist_le_euclidean (x y : E3) : riemannianEDistOf metric x y ≤ edist x y :=
+  DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_edist_of_inner_le
+    metric (fun x v => metric_inner_le x v) x y
 
 private theorem radial_inner_sq_le (x v : E3) :
     ⟪x, v⟫_ℝ ^ 2 ≤ ‖x‖ ^ 2 * metric.inner x v v := by
@@ -75,70 +33,14 @@ private theorem radial_inner_sq_le (x v : E3) :
   change metric.inner x x v * metric.inner x x v ≤ metric.inner x x x * metric.inner x v v at h
   simpa only [metric_inner_radial, real_inner_self_eq_norm_sq, pow_two] using h
 
-private theorem regularizedRadius_deriv_le {ε : ℝ} (hε : 0 < ε) (x v : E3) :
-    ‖fderiv ℝ (regularizedRadius ε) x v‖ ≤ Real.sqrt (metric.inner x v v) := by
-  rw [(regularizedRadius_hasFDerivAt hε x).fderiv]
-  simp only [smul_apply, innerSL_apply_apply, smul_eq_mul, Real.norm_eq_abs]
-  have hden : 0 < regularizedRadius ε x := by
-    apply Real.sqrt_pos.mpr
-    nlinarith [sq_nonneg ‖x‖]
-  have hden2 : regularizedRadius ε x ^ 2 = ‖x‖ ^ 2 + ε ^ 2 :=
-    Real.sq_sqrt (by nlinarith [sq_nonneg ‖x‖])
-  have hsq : ((regularizedRadius ε x)⁻¹ * ⟪x, v⟫_ℝ) ^ 2 ≤ metric.inner x v v := by
-    rw [mul_comm, ← div_eq_mul_inv, div_pow, div_le_iff₀ (sq_pos_of_pos hden)]
-    calc ⟪x, v⟫_ℝ ^ 2 ≤ ‖x‖ ^ 2 * metric.inner x v v := radial_inner_sq_le x v
-      _ ≤ metric.inner x v v * regularizedRadius ε x ^ 2 := by
-        rw [hden2]
-        nlinarith [mul_nonneg (sq_nonneg ε) (metric_self_nonneg x v)]
-  calc |(regularizedRadius ε x)⁻¹ * ⟪x, v⟫_ℝ| =
-      Real.sqrt (((regularizedRadius ε x)⁻¹ * ⟪x, v⟫_ℝ)^2) := Real.sqrt_sq_eq_abs _ |>.symm
-    _ ≤ Real.sqrt (metric.inner x v v) := Real.sqrt_le_sqrt hsq
-
-private theorem regularizedRadius_sub_le_length {ε : ℝ} (hε : 0 < ε)
-    {γ : ℝ → E3} (hγ : ContDiff ℝ 1 γ) :
-    ENNReal.ofReal |regularizedRadius ε (γ 1) - regularizedRadius ε (γ 0)| ≤
-      pathELength (𝓡 3) γ 0 1 := by
-  have hc : ContDiff ℝ 1 (regularizedRadius ε ∘ γ) :=
-    ((regularizedRadius_smooth hε).of_le (by simp)).comp hγ
-  have h := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hc.contDiffOn zero_le_one
-  rw [pathELength_eq_lintegral_mfderiv_Icc]
-  refine (show ENNReal.ofReal |regularizedRadius ε (γ 1) - regularizedRadius ε (γ 0)| ≤
-      ∫⁻ t in Icc (0 : ℝ) 1, ‖deriv (regularizedRadius ε ∘ γ) t‖ₑ from by
-        simpa only [Function.comp_apply, ← ofReal_norm, Real.norm_eq_abs] using h).trans ?_
-  refine setLIntegral_mono' measurableSet_Icc fun t ht => ?_
-  rw [metric_enorm, mfderiv_eq_fderiv, ← ofReal_norm]
-  change ENNReal.ofReal ‖deriv (regularizedRadius ε ∘ γ) t‖ ≤
-    ENNReal.ofReal (Real.sqrt (metric.inner (γ t) (deriv γ t) (deriv γ t)))
-  rw [fderiv_comp_deriv t (regularizedRadius_smooth hε |>.differentiable (by simp) |>.differentiableAt)
-    (hγ.differentiable one_ne_zero |>.differentiableAt)]
-  exact ENNReal.ofReal_le_ofReal (regularizedRadius_deriv_le hε (γ t) (deriv γ t))
-
-private theorem norm_sub_norm_le_length {γ : ℝ → E3} (hγ : ContDiff ℝ 1 γ) :
-    ENNReal.ofReal |‖γ 1‖ - ‖γ 0‖| ≤ pathELength (𝓡 3) γ 0 1 := by
-  have hc : Continuous (fun ε : ℝ =>
-      ENNReal.ofReal |regularizedRadius ε (γ 1) - regularizedRadius ε (γ 0)|) := by
-    apply ENNReal.continuous_ofReal.comp
-    unfold regularizedRadius
-    fun_prop
-  have ht : Filter.Tendsto (fun ε : ℝ =>
-      ENNReal.ofReal |regularizedRadius ε (γ 1) - regularizedRadius ε (γ 0)|)
-      (𝓝[>] 0) (𝓝 (ENNReal.ofReal |‖γ 1‖ - ‖γ 0‖|)) := by
-    convert hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds using 1
-    simp only [regularizedRadius, zero_pow two_ne_zero, add_zero,
-      Real.sqrt_sq (norm_nonneg _)]
-  apply le_of_tendsto ht
-  filter_upwards [self_mem_nhdsWithin] with ε hε
-  exact regularizedRadius_sub_le_length hε hγ
-
 theorem radial_difference_le_edist (x y : E3) :
-    ENNReal.ofReal |‖y‖ - ‖x‖| ≤ riemannianEDistOf metric x y := by
-  change _ ≤ riemannianEDist (𝓡 3) x y
-  by_contra! h
-  obtain ⟨γ, hγ0, hγ1, hγ, hlen, _, _⟩ :=
-    exists_lt_locally_constant_of_riemannianEDist_lt h zero_lt_one
-  have hbound := norm_sub_norm_le_length (contMDiff_iff_contDiff.mp hγ)
-  rw [hγ0, hγ1] at hbound
-  exact hbound.not_gt hlen
+    ENNReal.ofReal |‖y‖ - ‖x‖| ≤ riemannianEDistOf metric x y :=
+  DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
+    metric (fun x => by rw [metric_inner_radial, real_inner_self_eq_norm_sq])
+    (fun x v => metric_inner_radial x v)
+    (fun x v => by
+      rw [metric_inner_radial x v, metric_inner_radial x x, real_inner_self_eq_norm_sq]
+      exact radial_inner_sq_le x v) x y
 
 @[simp] theorem edist_zero (x : E3) : riemannianEDistOf metric 0 x = ENNReal.ofReal ‖x‖ := by
   apply le_antisymm

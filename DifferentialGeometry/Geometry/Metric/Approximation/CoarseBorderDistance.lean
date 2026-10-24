@@ -52,8 +52,7 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
   have hbx := hheight x hx200
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
   refine abs_le.mpr ⟨?_, ?_⟩
-  ·
-    have hsnd : (Q x).snd ≤ ‖Q x‖ := by
+  · have hsnd : (Q x).snd ≤ ‖Q x‖ := by
       have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
       rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
       nlinarith [norm_nonneg (Q x), sq_nonneg (Q x).fst]

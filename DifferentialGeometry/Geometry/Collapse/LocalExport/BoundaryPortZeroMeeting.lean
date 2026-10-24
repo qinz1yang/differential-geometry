@@ -82,7 +82,7 @@ theorem zero_meeting_clauses_ZERO_BAUGP
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hsmall' : 2 * (ℓ / T) + 2 * (ℓ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
     rwa [hc]
-  obtain ⟨huniq, hshell⟩ := zero_supports_meeting_ball_shell_BAUGP P.zero hρL he hT p hℓ hsmall'
+  obtain ⟨huniq, hshell⟩ := subsingleton_annular_supports_meeting_ball P.zero hρL he hT p hℓ hsmall'
   refine ⟨huniq, fun k hk hmeet => ?_⟩
   obtain ⟨hball, hO⟩ := hshell k hk hmeet
   refine ⟨fun x hx => ?_, hO⟩
@@ -113,14 +113,14 @@ theorem sgp01_zero_clauses_BAUGP
           T / 20 ≤ (P.zero.zero k hk).radius / ρ x) ∧
       ∃ O : Set X, IsOpen O ∧ ball i (95 / 100 * (1000000 * Δ) * ρ i) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O := by
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨huniq, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i hℓ hsmall
   refine ⟨huniq, fun k hk hmeet => ?_⟩
   obtain ⟨hball, hO⟩ := hcl k hk hmeet
   have hi : i ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i) := mem_ball_self (mul_pos hℓ (hρ i))
   exact ⟨(hball i hi).2.2.2.2, hball, hO⟩
 
-theorem zero_lc73_inputs_ZERO_BAUGP
+theorem zero_meeting_shell_inputs
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {Λz : ℝ} (hΛz : 20 * Λz ≤ T)
@@ -134,7 +134,7 @@ theorem zero_lc73_inputs_ZERO_BAUGP
     (zero_meeting_clauses_ZERO_BAUGP P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
   exact ⟨h3, h4, by linarith only [hΛz, h5]⟩
 
-theorem sgp01_zero_lc73_inputs_ZERO_BAUGP
+theorem zero_meeting_zero_inputs
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
@@ -143,14 +143,14 @@ theorem sgp01_zero_lc73_inputs_ZERO_BAUGP
       ((P.zero.zero k hk).radial y)) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty) :
     ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
-  exact zero_lc73_inputs_ZERO_BAUGP P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
+  exact zero_meeting_shell_inputs P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
 
-theorem SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP {β₁ : ℝ} {j : X}
+theorem SlimCentreOn.dist_lt_of_abs_coord_le {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))
-    (hη : |c.coord_BCG2 x| ≤ 905 * 10 ^ 3 * Δ) : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
+    (hη : |c.coord x| ≤ 905 * 10 ^ 3 * Δ) : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
   have hr := hρ j
-  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hx
+  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball hr hx
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -167,16 +167,16 @@ theorem SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP {β₁ : ℝ} {j : X}
   change @dist X mX.toDist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j
   simpa only [mul_comm] using h'
 
-theorem sgpSlimList_ncard_le_ZERO_BAUGP
+theorem slim_list_ncard_le
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
-    ((sgpSlimList_BAUGP L.slim i).ncard : ℝ) ≤ egp02SlimCount := by
-  have hsub : sgpSlimList_BAUGP L.slim i ⊆
+    ((slimList L.slim i).ncard : ℝ) ≤ egp02SlimCount := by
+  have hsub : slimList L.slim i ⊆
       L.slim.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
     intro j hj
-    obtain ⟨hjc, hs1, -, -⟩ := sgpSlimList_bounds_BAUGP L hΔ hΛ hLΛ hj
+    obtain ⟨hjc, hs1, -, -⟩ := slim_list_bounds L hΔ hΛ hLΛ hj
     obtain ⟨-, y, hy1, hy2⟩ := hj
-    have hyj := L.slim.tsupport_cutoff_subset_BCNT j hy1
+    have hyj := L.slim.tsupport_cutoff_subset j hy1
     rw [mem_closedBall] at hyj
     have hyi : dist y i < 95 / 100 * (1000000 * Δ) * ρ i := hy2
     have hri := hρ i
@@ -197,14 +197,14 @@ theorem sgpSlimList_ncard_le_ZERO_BAUGP
   have hS := Set.ncard_le_ncard hsub (L.slim.finite_centres.inter_of_left _)
   exact (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
 
-theorem sgp01_row_BAUGP
+theorem zero_meeting_comparison
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X}
     (hi : i ∈ P.slim.centres) :
-    i ∈ sgpSlimList_BAUGP P.slim i ∧
-    ((sgpSlimList_BAUGP P.slim i).ncard : ℝ) ≤ egp02SlimCount ∧
-    (∀ j ∈ sgpSlimList_BAUGP P.slim i, 99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
+    i ∈ slimList P.slim i ∧
+    ((slimList P.slim i).ncard : ℝ) ≤ egp02SlimCount ∧
+    (∀ j ∈ slimList P.slim i, 99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
       dist i j < 2 * (1000000 * Δ) * ρ i) ∧
     (∀ k₁ (hk₁ : k₁ ∈ P.zero.centres) k₂ (hk₂ : k₂ ∈ P.zero.centres),
       (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -219,17 +219,17 @@ theorem sgp01_row_BAUGP
       ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i),
         3 / 20 * (P.zero.zero k hk).radius < dist k x ∧
           dist k x < 19 / 20 * (P.zero.zero k hk).radius) ∧
-    ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord_BCG2 q| ≤ 8 * (100000 * Δ) →
+    ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord q| ≤ 8 * (100000 * Δ) →
       q ∈ ball i (91 / 100 * (10 ^ 6 * Δ) * ρ i) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨huniq, hzero⟩ := sgp01_zero_clauses_BAUGP P hΛ hΔ hLΛ he hT i
-  refine ⟨sgpSlimList_mem_self_BAUGP P.toLocalPacketsOnB hΔ0 hσs hσs1 hi,
-    sgpSlimList_ncard_le_ZERO_BAUGP P.toLocalPacketsOnB hΔ0 hΛ hLΛ i,
-    fun j hj => (sgpSlimList_bounds_BAUGP P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj).2, huniq,
+  refine ⟨slim_list_mem_self P.toLocalPacketsOnB hΔ0 hσs hσs1 hi,
+    slim_list_ncard_le P.toLocalPacketsOnB hΔ0 hΛ hLΛ i,
+    fun j hj => (slim_list_bounds P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj).2, huniq,
     fun k hk hmeet => ?_, fun q hq hη => ?_⟩
   · obtain ⟨h1, h2, -⟩ := hzero k hk hmeet
     exact ⟨h1, fun x hx => ⟨(h2 x hx).1, (h2 x hx).2.1⟩⟩
   · rw [mem_ball]
-    exact SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP (P.slim.centre i hi) hq (by linarith only [hη, hΔ0])
+    exact SlimCentreOn.dist_lt_of_abs_coord_le (P.slim.centre i hi) hq (by linarith only [hη, hΔ0])
 
 end DifferentialGeometry.Geometry.Collapse

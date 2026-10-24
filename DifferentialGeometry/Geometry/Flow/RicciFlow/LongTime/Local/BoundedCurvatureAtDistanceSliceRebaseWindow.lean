@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffersWindow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,7 +32,7 @@ private theorem div_ceil_lt_P6WB {ℓ r₀ : ℝ} (hr₀ : 0 < r₀) :
   push_cast
   nlinarith
 
-theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window_P6WB {P : OrientedThreeStage.{u}}
+theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (U : Set P.Carrier) (c : ℝ) (hc : c < T)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, c ≤ t → q < A.flow.scalar t y →
@@ -123,7 +124,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_window_P6WB {P : Orien
         rw [← hg0, hiso 0 ⟨le_rfl, hℓ⟩ _ (hmem k), zero_sub, abs_neg,
           abs_of_nonneg (hmem k).1]
         exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr ((hmem k).2.trans_lt hxz')
-      exact A.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB Cgrad hm
+      exact A.scalar_le_six_mul_on_ball_of_gradient_bound_static_window Cgrad hm
         (le_max_left _ _) U c hc hgradient (pc k) (hU (pc k) hdk) hpk w hw
     · have h := ceil_mul_le_P6WB hℓ hr₀
       rw [← hNcdef] at h

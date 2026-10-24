@@ -23,7 +23,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem exists_orthonormal_basis_pullback_WS (N : TopologicalSpace.Opens ℂ)
+theorem exists_orthonormal_basis_pullback (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) (q : N) :
     ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
       ∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0 := by
@@ -36,7 +36,7 @@ theorem exists_orthonormal_basis_pullback_WS (N : TopologicalSpace.Opens ℂ)
   rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
   simp only [Equiv.apply_eq_iff_eq]
 
-theorem stability_inequality_gauss_WS (hdim : Module.finrank ℝ E = 3)
+theorem stability_inequality_gauss (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -81,13 +81,13 @@ theorem stability_inequality_gauss_WS (hdim : Module.finrank ℝ E = 3)
     exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       N g hdim U hUN hiN ν hν hunit hnormal hmean
   let b₀ : ∀ q : N, Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q) :=
-    fun q => (exists_orthonormal_basis_pullback_WS N gN q).choose
+    fun q => (exists_orthonormal_basis_pullback N gN q).choose
   have hb₀ : ∀ (q : N) (i j : Fin 2),
       gN.inner q (b₀ q i) (b₀ q j) = if i = j then 1 else 0 :=
-    fun q => (exists_orthonormal_basis_pullback_WS N gN q).choose_spec
+    fun q => (exists_orthonormal_basis_pullback N gN q).choose_spec
   refine ⟨VJ, hformula, hcoeff, hbound, ?_⟩
   intro φ hφ hφc
-  have hG2 := stability_inequality_regular_WS hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
+  have hG2 := stability_inequality_regular hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
     ν hν hunit hnormal hmean φ hφ hφc b₀ hb₀
   have heq : (fun q : N =>
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + VJ q * φ q ^ 2) =
@@ -136,7 +136,7 @@ private theorem hasCompactSupport_gradSq_add_WS {N : TopologicalSpace.Opens ℂ}
   change gN.inner q (gradFun gN φ q) (gradFun gN φ q) + c q * φ q ^ 2 = 0
   rw [hgrad, hφq, map_zero, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
 
-theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
+theorem stability_inequality_scalar_lower (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -171,7 +171,7 @@ theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
   classical
   intro gN μ φ hφ hφc hσ
   obtain ⟨VJ, -, -, hbound, hstab⟩ :=
-    stability_inequality_gauss_WS hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
+    stability_inequality_gauss hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
       ν hν hunit hnormal hmean
   obtain ⟨hQJint, hQJnn⟩ := hstab φ hφ hφc
   have hFc : Continuous (fun q : N =>
@@ -180,7 +180,7 @@ theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
       ((((scalarCurv_contMDiff gN).div_const 2).continuous).mul (hφ.continuous.pow 2))
   have hFint : Integrable (fun q : N =>
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + (scalarCurv gN q / 2) * φ q ^ 2) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       gN hFc (hasCompactSupport_gradSq_add_WS gN hφc _)
   have hφ2c : HasCompactSupport (fun q : N => φ q ^ 2) :=
     hφc.of_isClosed_subset (isClosed_tsupport _) (by
@@ -192,7 +192,7 @@ theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
         exact hnot (subset_tsupport φ hne)
       exact hq (by simp [hφq]))
   have hφ2int : Integrable (fun q : N => φ q ^ 2) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       gN (hφ.continuous.pow 2) hφ2c
   have hle : ∀ q : N,
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + VJ q * φ q ^ 2 ≤
@@ -215,7 +215,7 @@ theorem stability_inequality_scalar_lower_WS (hdim : Module.finrank ℝ E = 3)
   refine ⟨hFint, hφ2int, ?_⟩
   linarith
 
-theorem IsMorreyDisk.stability_inequality_scalar_lower_WS [T3Space M]
+theorem IsMorreyDisk.stability_inequality_scalar_lower [T3Space M]
     (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -257,10 +257,10 @@ theorem IsMorreyDisk.stability_inequality_scalar_lower_WS [T3Space M]
   have hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
       (∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) →
       ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun p : N => U p) q (b i) (b i) = 0 :=
-    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero_WS N gN g U hUN hmetric q
+    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
-  exact DifferentialGeometry.Geometry.stability_inequality_scalar_lower_WS hdim g W γ hExt hW
+  exact DifferentialGeometry.Geometry.stability_inequality_scalar_lower hdim g W γ hExt hW
     hu.trace hmin N hNball hUN hiN hint ν hν hunit hnormal hmean σ
 
 end DifferentialGeometry.Geometry

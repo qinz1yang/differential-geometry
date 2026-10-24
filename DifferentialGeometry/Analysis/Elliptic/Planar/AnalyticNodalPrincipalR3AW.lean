@@ -9,7 +9,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : Fin 2 → ℂ)
+theorem principal_jets_harmonic {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : Fin 2 → ℂ)
     (hw : ContDiffAt ℝ ∞ w p) {A : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (hA : ∀ i j, ContDiffAt ℝ ∞ (A i j) p) (hβ : ∀ i, ContDiffAt ℝ ∞ (β i) p)
     (hc : ContDiffAt ℝ ∞ c p)
@@ -54,12 +54,12 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
       iteratedFDeriv ℝ (l + 2) w p (Fin.cons (e j) (Fin.cons (e i) (fun _ : Fin l => h))) := by
     intro i j l _
     rw [iteratedDeriv_line (x := p) (v := h) (hψ i j) l]
-    exact iteratedFDeriv_fderiv_fderiv_apply_R3AW hw l (e i) (e j) (fun _ => h)
+    exact iteratedFDeriv_fderiv_fderiv_apply hw l (e i) (e j) (fun _ => h)
   have hjχ : ∀ i, ∀ l ≤ n, iteratedDeriv l (fun s : ℝ => χ i (L s)) 0 =
       iteratedFDeriv ℝ (l + 1) w p (Fin.cons (e i) (fun _ : Fin l => h)) := by
     intro i l _
     rw [iteratedDeriv_line (x := p) (v := h) (hχ i) l]
-    exact iteratedFDeriv_fderiv_apply_R3AW hw l (e i) (fun _ => h)
+    exact iteratedFDeriv_fderiv_apply hw l (e i) (fun _ => h)
   have hjw : ∀ l, iteratedDeriv l (fun s : ℝ => w (L s)) 0 =
       iteratedFDeriv ℝ l w p (fun _ => h) := fun l => iteratedDeriv_line (x := p) (v := h) hw l
   have hF₁ : ∀ i j, ContDiffAt ℝ (n : WithTop ℕ∞)
@@ -73,21 +73,21 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
       A i j p * iteratedFDeriv ℝ (n + 2) w p
         (Fin.cons (e j) (Fin.cons (e i) (fun _ : Fin n => h))) := by
     intro i j
-    rw [iteratedDeriv_mul_of_vanishing_R3AW n (hline (hA i j) n) (hline (hψ i j) n), hLp,
+    rw [iteratedDeriv_mul_of_vanishing n (hline (hA i j) n) (hline (hψ i j) n), hLp,
       hjψ i j n le_rfl]
     intro l hl
     rw [hjψ i j l hl.le, hjet (l + 2) (by omega)]
     simp
   have hT₂ : ∀ i, iteratedDeriv n (fun s : ℝ => β i (L s) * χ i (L s)) 0 = 0 := by
     intro i
-    rw [iteratedDeriv_mul_of_vanishing_R3AW n (hline (hβ i) n) (hline (hχ i) n), hjχ i n le_rfl,
+    rw [iteratedDeriv_mul_of_vanishing n (hline (hβ i) n) (hline (hχ i) n), hjχ i n le_rfl,
       hjet (n + 1) (by omega)]
     · simp
     · intro l hl
       rw [hjχ i l hl.le, hjet (l + 1) (by omega)]
       simp
   have hT₃ : iteratedDeriv n (fun s : ℝ => c (L s) * w (L s)) 0 = 0 := by
-    rw [iteratedDeriv_mul_of_vanishing_R3AW n (hline hc n) (hline hw n), hjw n,
+    rw [iteratedDeriv_mul_of_vanishing n (hline hc n) (hline hw n), hjw n,
       hjet n (by omega)]
     · simp
     · intro l hl
@@ -115,7 +115,7 @@ theorem principal_jets_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : 
 
 def planeBasisR3AW : Fin 2 → ℂ := ![1, Complex.I]
 
-theorem T_exp_eq_circ_R3AW (T : ℂ ≃L[ℝ] ℂ) (θ : ℝ) :
+theorem T_exp_eq_circ (T : ℂ ≃L[ℝ] ℂ) (θ : ℝ) :
     T (Complex.exp ((θ : ℂ) * Complex.I)) = circR3AW (T 1) (T Complex.I) θ := by
   have h : Complex.exp ((θ : ℂ) * Complex.I) = Real.cos θ • (1 : ℂ) + Real.sin θ • Complex.I := by
     rw [Complex.exp_mul_I]
@@ -123,7 +123,7 @@ theorem T_exp_eq_circ_R3AW (T : ℂ ≃L[ℝ] ℂ) (θ : ℝ) :
   rw [h, map_add, map_smul, map_smul]
   rfl
 
-theorem sin_form_of_ode_R3AW {k : ℕ} (hk : 1 ≤ k)
+theorem sin_form_of_ode {k : ℕ} (hk : 1 ≤ k)
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin k => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin k)) (v : Fin k → ℂ), S (v ∘ σ) = S v) (hS0 : S ≠ 0)
     (T : ℂ ≃L[ℝ] ℂ) (φ₁ : ℝ → ℝ)
@@ -135,7 +135,7 @@ theorem sin_form_of_ode_R3AW {k : ℕ} (hk : 1 ≤ k)
       S (fun _ => T (Complex.exp (((θ₀ + t : ℝ) : ℂ) * Complex.I))) = A * Real.sin (k * t) := by
   set φ : ℝ → ℝ := fun s => S (fun _ => T (Complex.exp ((s : ℂ) * Complex.I))) with hφ
   have hkpos : (0 : ℝ) < k := by exact_mod_cast hk
-  have hsol := ode_solution_R3AW hkpos h1 h2
+  have hsol := ode_solution hkpos h1 h2
   have hnz : φ 0 ≠ 0 ∨ φ₁ 0 / k ≠ 0 := by
     by_contra hcon
     push Not at hcon
@@ -145,7 +145,7 @@ theorem sin_form_of_ode_R3AW {k : ℕ} (hk : 1 ≤ k)
       rw [hsol θ, ha, hb]
       simp
     apply hS0
-    refine multilinear_eq_zero_of_diag_zero_R3AW S hS (fun h => ?_)
+    refine multilinear_eq_zero_of_diag_zero S hS (fun h => ?_)
     set y : ℂ := T.symm h with hy
     have hyexp : (‖y‖ : ℂ) * Complex.exp ((y.arg : ℂ) * Complex.I) = y :=
       Complex.norm_mul_exp_arg_mul_I y
@@ -160,14 +160,14 @@ theorem sin_form_of_ode_R3AW {k : ℕ} (hk : 1 ≤ k)
     simp only [hφ] at h0
     rw [h0]
     simp
-  obtain ⟨θ₀, A, hA, hform⟩ := sin_form_R3AW (a := φ 0) (b := φ₁ 0 / k) hkpos hnz
+  obtain ⟨θ₀, A, hA, hform⟩ := sin_form (a := φ 0) (b := φ₁ 0 / k) hkpos hnz
   refine ⟨θ₀, A, hA, fun t => ?_⟩
   have := hsol (θ₀ + t)
   simp only [hφ] at this
   rw [this]
   exact hform t
 
-theorem bil_expand_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
+theorem bil_expand {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (r : Fin n → ℂ) (ξ : ℂ) :
     S (Fin.cons ξ (Fin.cons ξ r)) =
       ξ.re * ξ.re * S (Fin.cons 1 (Fin.cons 1 r)) +
@@ -202,7 +202,7 @@ theorem bil_expand_R3AW {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin
   have := key ξ.re ξ.im
   rwa [← hξ] at this
 
-theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk : 1 ≤ k)
+theorem principal_part_harmonic {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk : 1 ≤ k)
     (hw : AnalyticAt ℝ w p) {A : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (hA : ∀ i j, ContDiffAt ℝ ∞ (A i j) p) (hβ : ∀ i, ContDiffAt ℝ ∞ (β i) p)
     (hc : ContDiffAt ℝ ∞ c p)
@@ -222,12 +222,11 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
     fun σ v => hw.contDiffAt.iteratedFDeriv_comp_perm v σ
   rcases k with _ | _ | n
   · omega
-  ·
-    set S := iteratedFDeriv ℝ 1 w p with hS
-    refine sin_form_of_ode_R3AW (le_refl 1) S hsym hjk T
+  · set S := iteratedFDeriv ℝ 1 w p with hS
+    refine sin_form_of_ode (le_refl 1) S hsym hjk T
       (fun θ => S (fun _ => circVelR3AW (T 1) (T Complex.I) θ)) (fun θ => ?_) (fun θ => ?_)
-    · have h := hasDerivAt_diag_R3AW (n := 0) S hsym (hasDerivAt_circ_R3AW (T 1) (T Complex.I) θ)
-      simp only [T_exp_eq_circ_R3AW]
+    · have h := hasDerivAt_diag (n := 0) S hsym (hasDerivAt_circ (T 1) (T Complex.I) θ)
+      simp only [T_exp_eq_circ]
       convert h using 1
       have : (Fin.cons (circVelR3AW (T 1) (T Complex.I) θ)
           (fun _ : Fin 0 => circR3AW (T 1) (T Complex.I) θ) : Fin 1 → ℂ) =
@@ -236,8 +235,8 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
         simp [Fin.fin_one_eq_zero i]
       rw [this]
       simp
-    · have h := hasDerivAt_diag_R3AW (n := 0) S hsym (hasDerivAt_circVel_R3AW (T 1) (T Complex.I) θ)
-      simp only [T_exp_eq_circ_R3AW]
+    · have h := hasDerivAt_diag (n := 0) S hsym (hasDerivAt_circVel (T 1) (T Complex.I) θ)
+      simp only [T_exp_eq_circ]
       convert h using 1
       have hneg := S.map_smul_univ (fun _ : Fin 1 => (-1 : ℝ))
         (fun _ : Fin 1 => circR3AW (T 1) (T Complex.I) θ)
@@ -249,12 +248,11 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
         simp [Fin.fin_one_eq_zero i]
       rw [this, hneg]
       simp
-  ·
-    set S := iteratedFDeriv ℝ (n + 2) w p with hS
+  · set S := iteratedFDeriv ℝ (n + 2) w p with hS
     have hharm : ∀ h : ℂ, S (Fin.cons (T 1) (Fin.cons (T 1) (fun _ : Fin n => h))) +
         S (Fin.cons (T Complex.I) (Fin.cons (T Complex.I) (fun _ : Fin n => h))) = 0 := by
       intro h
-      have hH1 := principal_jets_harmonic_R3AW (e := planeBasisR3AW) (n := n) hwi hA hβ hc heq
+      have hH1 := principal_jets_harmonic (e := planeBasisR3AW) (n := n) hwi hA hβ hc heq
         (fun j hj => hjet j hj) h
       have e0 : planeBasisR3AW 0 = 1 := by simp [planeBasisR3AW]
       have e1 : planeBasisR3AW 1 = Complex.I := by simp [planeBasisR3AW]
@@ -266,15 +264,15 @@ theorem principal_part_harmonic_R3AW {w : ℂ → ℝ} {p : ℂ} {k : ℕ} (hk :
         Matrix.cons_val_one] at h00 h01 h10 h11
       simp only [Fin.sum_univ_two, e0, e1] at hH1
       rw [← h00, ← h01, ← h10, ← h11] at hH1
-      rw [bil_expand_R3AW S (fun _ : Fin n => h) (T 1),
-        bil_expand_R3AW S (fun _ : Fin n => h) (T Complex.I)]
+      rw [bil_expand S (fun _ : Fin n => h) (T 1),
+        bil_expand S (fun _ : Fin n => h) (T Complex.I)]
       linear_combination hH1
-    have hd := fun θ => angular_ode_R3AW S hsym (T 1) (T Complex.I) hharm θ
-    refine sin_form_of_ode_R3AW (by omega) S hsym hjk T
+    have hd := fun θ => angular_ode S hsym (T 1) (T Complex.I) hharm θ
+    refine sin_form_of_ode (by omega) S hsym hjk T
       (fun θ => ((n : ℝ) + 2) * S (Fin.cons (circVelR3AW (T 1) (T Complex.I) θ)
         (fun _ : Fin (n + 1) => circR3AW (T 1) (T Complex.I) θ))) (fun θ => ?_) (fun θ => ?_)
-    · simpa only [T_exp_eq_circ_R3AW] using (hd θ).1
-    · simp only [T_exp_eq_circ_R3AW]
+    · simpa only [T_exp_eq_circ] using (hd θ).1
+    · simp only [T_exp_eq_circ]
       convert (hd θ).2 using 2
       push_cast
       ring

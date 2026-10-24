@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 open DifferentialGeometry.Geometry.Curvature
 

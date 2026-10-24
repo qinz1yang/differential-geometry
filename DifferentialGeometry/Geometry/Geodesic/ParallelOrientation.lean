@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
 
 noncomputable section

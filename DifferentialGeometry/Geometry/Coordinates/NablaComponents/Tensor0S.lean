@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -21,66 +22,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
-
-private theorem fderivWithin_eq_sum_basis_coord
-    {F : E -> E} {u : Set E} {y Xy : E}
-    (hF : DifferentiableWithinAt 𝕜 F u y)
-    (hu : UniqueDiffWithinAt 𝕜 u y) :
-    fderivWithin 𝕜 F u y Xy =
-      ∑ i : CoordinateIdx (𝕜 := 𝕜) E,
-        fderivWithin 𝕜
-          (fun z : E => (Module.finBasis 𝕜 E).coord i (F z)) u y Xy •
-          (Module.finBasis 𝕜 E) i := by
-  classical
-  let b : Module.Basis (CoordinateIdx (𝕜 := 𝕜) E) 𝕜 E := Module.finBasis 𝕜 E
-  apply b.ext_elem
-  intro i
-  let L : E →L[𝕜] 𝕜 := LinearMap.toContinuousLinearMap (b.coord i)
-  have hcomp :
-      fderivWithin 𝕜 (fun z : E => L (F z)) u y =
-        L.comp (fderivWithin 𝕜 F u y) := by
-    have hlin :
-        DifferentiableAt 𝕜 (fun w : E => L w) (F y) :=
-      L.differentiableAt
-    have hcomp0 :=
-      (fderivWithin_comp (x := y) (f := F)
-        (g := fun w : E => L w) (s := u) (t := Set.univ)
-        (by simpa using hlin.differentiableWithinAt)
-        hF (by intro z hz; simp) hu)
-    rw [L.fderivWithin (s := Set.univ) (x := F y) uniqueDiffWithinAt_univ] at hcomp0
-    simpa [L, b, Function.comp_def] using hcomp0
-  have hcoord' :
-      b.coord i ((fderivWithin 𝕜 F u y) Xy) =
-        fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y Xy := by
-    change L ((fderivWithin 𝕜 F u y) Xy) =
-      fderivWithin 𝕜 (fun z : E => L (F z)) u y Xy
-    rw [hcomp]
-    simp [L, LinearMap.coe_toContinuousLinearMap']
-  have hcoord :
-      b.repr ((fderivWithin 𝕜 F u y) Xy) i =
-        fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y Xy := by
-    simpa [Module.Basis.coord_apply] using hcoord'
-  rw [hcoord]
-  change (fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y) Xy =
-    b.coord i
-      (∑ j : CoordinateIdx (𝕜 := 𝕜) E,
-        (fderivWithin 𝕜
-          (fun z : E => (Module.finBasis 𝕜 E).coord j (F z)) u y) Xy •
-          (Module.finBasis 𝕜 E) j)
-  rw [map_sum]
-  simp only [b, Module.Basis.coord_apply, map_smul, smul_eq_mul]
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hj
-    have hrepr :
-        ((Module.finBasis 𝕜 E).repr ((Module.finBasis 𝕜 E) j)) i = 0 := by
-      have hji : i ≠ j := fun h => hj h.symm
-      rw [(Module.finBasis 𝕜 E).repr_self j]
-      exact Finsupp.single_eq_of_ne hji
-    rw [hrepr]
-    simp
-  · intro hi
-    simp at hi
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
@@ -151,7 +92,7 @@ private theorem tangentFieldModelInChart_fderivWithin_eq_sum_mvfderiv_coord
   classical
   let F : E -> E := tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
   let b : Module.Basis (CoordinateIdx (𝕜 := 𝕜) E) 𝕜 E := Module.finBasis 𝕜 E
-  have hbasis := fderivWithin_eq_sum_basis_coord
+  have hbasis := DifferentialGeometry.Analysis.fderivWithin_eq_sum_basis_coord
     (F := F) (u := Set.range I) (y := extChartAt I x₀ x₀)
     (Xy := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E))
       (extChartAt I x₀ x₀)

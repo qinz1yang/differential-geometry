@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem volumeCollapsed_of_not_covered_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem volumeCollapsed_of_not_covered {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) {w : ℝ}
     (hw : 0 < w) :
     ∃ T : ℝ, ∀ t (ht : B.start ≤ t), T ≤ t →

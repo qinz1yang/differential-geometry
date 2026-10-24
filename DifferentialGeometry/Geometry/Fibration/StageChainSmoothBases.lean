@@ -48,8 +48,8 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem isOpen_gafStageDomain5_R74 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
-    s' ε γc βc Lmax τ γ δ εr e T V) (st : Fin 3) : IsOpen (gafStageDomain5_BAS P st) := by
+theorem isOpen_gafStageDomain5 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
+    s' ε γc βc Lmax τ γ δ εr e T V) (st : Fin 3) : IsOpen (gafStageDomain5 P st) := by
   fin_cases st
   · change IsOpen {p | ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5}
@@ -76,7 +76,7 @@ theorem isOpen_gafStageDomain5_R74 (P : LocalChartPackets X g hmetric ρ hρ Λ 
     exact hf
 
 structure SmoothStageChartsSpec74
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (circleChart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
@@ -85,91 +85,91 @@ structure SmoothStageChartsSpec74
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (slimChart : P.slim.finite_centres.toFinset → ℝ →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) : Prop where
-  circle_smooth : ∀ j, ContDiffOn ℝ ∞ (C.Θ_BAS 0 ∘ circleChart j) (ball 0 (11 / 2 * 1))
+  circle_smooth : ∀ j, ContDiffOn ℝ ∞ (C.laterTransport 0 ∘ circleChart j) (ball 0 (11 / 2 * 1))
   circle_param : ∀ j, ∀ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
-    C.Θ_BAS 0 (circleChart j b) ∈ C.finalBase_BAS 0 ∩ markedCondition_BPRE
+    C.laterTransport 0 (circleChart j b) ∈ C.finalBase 0 ∩ markedCondition
       (gafCircleVector P.toLocalChartPackets j) (gafCircleMarker P.toLocalChartPackets j)
       (ρ j.1) 1 ∧
-    ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.Θ_BAS 0 (circleChart j b)) = b
-  circle_coord : ∀ j, ∀ y ∈ C.finalBase_BAS 0 ∩ markedCondition_BPRE
+    ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.laterTransport 0 (circleChart j b)) = b
+  circle_coord : ∀ j, ∀ y ∈ C.finalBase 0 ∩ markedCondition
       (gafCircleVector P.toLocalChartPackets j) (gafCircleMarker P.toLocalChartPackets j)
       (ρ j.1) 1,
     ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) y ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
-      C.Θ_BAS 0 (circleChart j (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) y)) = y
-  circle_cover : C.finalBase_BAS 0 ⊆ ⋃ j, markedCondition_BPRE
+      C.laterTransport 0 (circleChart j (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) y)) = y
+  circle_cover : C.finalBase 0 ⊆ ⋃ j, markedCondition
     (gafCircleVector P.toLocalChartPackets j) (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1
-  edge_smooth : ∀ j, ContDiffOn ℝ ∞ (C.Θ_BAS 1 ∘ edgeChart j) (ball 0 (11 / 2 * Δ))
+  edge_smooth : ∀ j, ContDiffOn ℝ ∞ (C.laterTransport 1 ∘ edgeChart j) (ball 0 (11 / 2 * Δ))
   edge_param : ∀ j, ∀ b ∈ ball (0 : ℝ) (11 / 2 * Δ),
-    C.Θ_BAS 1 (edgeChart j b) ∈ C.finalBase_BAS 1 ∩ markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    C.laterTransport 1 (edgeChart j b) ∈ C.finalBase 1 ∩ markedCondition
+      (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ ∧
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-      (C.Θ_BAS 1 (edgeChart j b)) = b
-  edge_coord : ∀ j, ∀ y ∈ C.finalBase_BAS 1 ∩ markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      (C.laterTransport 1 (edgeChart j b)) = b
+  edge_coord : ∀ j, ∀ y ∈ C.finalBase 1 ∩ markedCondition
+      (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ,
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) y ∈
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) y ∈
       ball (0 : ℝ) (11 / 2 * Δ) ∧
-    C.Θ_BAS 1 (edgeChart j (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp
+    C.laterTransport 1 (edgeChart j (((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafEdgeVector P.toLocalChartFamily P.zero j)) y)) = y
-  edge_cover : C.finalBase_BAS 1 ⊆ ⋃ j, markedCondition_BPRE
-    (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+  edge_cover : C.finalBase 1 ⊆ ⋃ j, markedCondition
+    (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
-  slim_smooth : ∀ j, ContDiffOn ℝ ∞ (C.Θ_BAS 2 ∘ slimChart j) (ball 0 (11 / 2 * (10 ^ 5 * Δ)))
+  slim_smooth : ∀ j, ContDiffOn ℝ ∞ (C.laterTransport 2 ∘ slimChart j) (ball 0 (11 / 2 * (10 ^ 5 * Δ)))
   slim_param : ∀ j, ∀ b ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)),
-    C.Θ_BAS 2 (slimChart j b) ∈ C.finalBase_BAS 2 ∩ markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    C.laterTransport 2 (slimChart j b) ∈ C.finalBase 2 ∩ markedCondition
+      (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) ∧
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-      (C.Θ_BAS 2 (slimChart j b)) = b
-  slim_coord : ∀ j, ∀ y ∈ C.finalBase_BAS 2 ∩ markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (C.laterTransport 2 (slimChart j b)) = b
+  slim_coord : ∀ j, ∀ y ∈ C.finalBase 2 ∩ markedCondition
+      (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ),
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y ∈
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y ∈
       ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-    C.Θ_BAS 2 (slimChart j (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp
+    C.laterTransport 2 (slimChart j (((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafSlimVector P.toLocalChartFamily P.zero j)) y)) = y
-  slim_cover : C.finalBase_BAS 2 ⊆ ⋃ j, markedCondition_BPRE
-    (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+  slim_cover : C.finalBase 2 ⊆ ⋃ j, markedCondition
+    (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
-  circle_patch : ∀ j, ∀ w ∈ C.circlePatch_BAS j,
+  circle_patch : ∀ j, ∀ w ∈ C.circlePatch j,
     ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) w ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
       circleChart j (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) w) = w
-  edge_patch : ∀ j, ∀ w ∈ C.edgePatch_BAS j,
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) w ∈
+  edge_patch : ∀ j, ∀ w ∈ C.edgePatch j,
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) w ∈
       ball (0 : ℝ) (11 / 2 * Δ) ∧
-    edgeChart j (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp
+    edgeChart j (((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafEdgeVector P.toLocalChartFamily P.zero j)) w) = w
-  slim_patch : ∀ j, ∀ w ∈ C.slimPatch_BAS j,
-    ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w ∈
+  slim_patch : ∀ j, ∀ w ∈ C.slimPatch j,
+    ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w ∈
       ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-    slimChart j (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp
+    slimChart j (((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafSlimVector P.toLocalChartFamily P.zero j)) w) = w
 
 structure SmoothStageLaterSpec74
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
-  later_injOn : ∀ st, InjOn (C.Θ_BAS st) (C.markedBase_BAS st)
-  later_smooth : ∀ st, ∀ w ∈ C.markedBase_BAS st, ContDiffAt ℝ ∞ (C.Θ_BAS st) w
-  later_last : C.Θ_BAS 2 = id
+  later_injOn : ∀ st, InjOn (C.laterTransport st) (C.markedBase st)
+  later_smooth : ∀ st, ∀ w ∈ C.markedBase st, ContDiffAt ℝ ∞ (C.laterTransport st) w
+  later_last : C.laterTransport 2 = id
   final_factor : ∀ st p, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
-    C.Θ_BAS st (C.stageMap_BAS st p)
+    C.laterTransport st (C.stageMap st p)
 
 structure SmoothStageProjSpec74
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
-  domain_open : ∀ st, IsOpen (gafStageDomain5_BAS P.toLocalChartPackets st)
+  domain_open : ∀ st, IsOpen (gafStageDomain5 P.toLocalChartPackets st)
   final_smooth : ∀ st, ContMDiff 𝓘(ℝ, E3)
     𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))
   mapsTo_final : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
-    (C.E p)) (gafStageDomain5_BAS P.toLocalChartPackets st) (C.finalBase_BAS st)
+    (C.E p)) (gafStageDomain5 P.toLocalChartPackets st) (C.finalBase st)
   circle_submersion : ∀ j {p : X}, p ∈ ball j.1 (200 * ρ j.1) →
     ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5 →
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        C.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+        C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets j)
           (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun q =>
         ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
@@ -177,48 +177,48 @@ structure SmoothStageProjSpec74
   edge_submersion : ∀ j {p : X}, p ∈ ball j.1 (100 * Δ * ρ j.1) →
     |P.edge.coord j.1 p| < 5 * Δ → cgpHeight P.toLocalChartFamily p < 5 * Δ →
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E p) ∈
-        C.finalBase_BAS 1 ∩ markedCondition_BPRE
-          (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        C.finalBase 1 ∩ markedCondition
+          (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
-        ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q))) p)
   slim_submersion : ∀ j {p : X}, p ∈ ball j.1 (1000000 * Δ * ρ j.1) →
     |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ) →
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
-        C.finalBase_BAS 2 ∩ markedCondition_BPRE
-          (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        C.finalBase 2 ∩ markedCondition
+          (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
-        ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E q))) p)
 
 structure SmoothStageFibreSpec74
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
   fibre_whole : ∀ st {w₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)},
-    w₀ ∈ C.markedBase_BAS st →
-    {p | C.stageMap_BAS st p ∈ C.markedBase_BAS st ∧
-        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.Θ_BAS st w₀} =
-      C.stageMap_BAS st ⁻¹' {w₀}
+    w₀ ∈ C.markedBase st →
+    {p | C.stageMap st p ∈ C.markedBase st ∧
+        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
+      C.stageMap st ⁻¹' {w₀}
   fibre_rf : ∀ st {w₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)},
-    w₀ ∈ C.markedBase_BAS st →
-    {p | p ∈ C.carrier_BAS st ∧
-        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.Θ_BAS st w₀} =
-      {p | p ∈ C.carrier_BAS st ∧ C.stageMap_BAS st p = w₀}
+    w₀ ∈ C.markedBase st →
+    {p | p ∈ C.carrier st ∧
+        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
+      {p | p ∈ C.carrier st ∧ C.stageMap st p = w₀}
   circle_empty : P.toLocalChartFamily.circle.centres = ∅ →
-    C.finalBase_BAS 0 = ∅ ∧ C.markedBase_BAS 0 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 0 = ∅
+    C.finalBase 0 = ∅ ∧ C.markedBase 0 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 0 = ∅
   edge_empty : P.edge.centres = ∅ →
-    C.finalBase_BAS 1 = ∅ ∧ C.markedBase_BAS 1 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 1 = ∅
+    C.finalBase 1 = ∅ ∧ C.markedBase 1 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 1 = ∅
   slim_empty : P.slim.centres = ∅ →
-    C.finalBase_BAS 2 = ∅ ∧ C.markedBase_BAS 2 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 2 = ∅
+    C.finalBase 2 = ∅ ∧ C.markedBase 2 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 2 = ∅
 
 structure SmoothStageBasesOn74
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Type where
   circleChart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
@@ -234,23 +234,23 @@ structure SmoothStageBasesOn74
 
 namespace Gaf02Bases
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
 
-theorem fibre_whole_R74 (B : Gaf02Bases C R) (st : Fin 3)
+theorem fibre_whole (B : Gaf02Bases C R) (st : Fin 3)
     {w₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw₀ : w₀ ∈ C.markedBase_BAS st) :
-    {p | C.stageMap_BAS st p ∈ C.markedBase_BAS st ∧
-        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.Θ_BAS st w₀} =
-      C.stageMap_BAS st ⁻¹' {w₀} := by
+    (hw₀ : w₀ ∈ C.markedBase st) :
+    {p | C.stageMap st p ∈ C.markedBase st ∧
+        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
+      C.stageMap st ⁻¹' {w₀} := by
   ext p
   constructor
   · rintro ⟨hp, he⟩
     rw [B.later.final_factor st p] at he
     exact B.later.later_injOn st hp hw₀ he
   · intro h
-    have h' : C.stageMap_BAS st p = w₀ := h
+    have h' : C.stageMap st p = w₀ := h
     refine ⟨h' ▸ hw₀, ?_⟩
     rw [B.later.final_factor st p, h']
 
@@ -258,44 +258,44 @@ end Gaf02Bases
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem circle_empty_R74 (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem circle_empty (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (h : P.toLocalChartFamily.circle.centres = ∅) :
-    C.finalBase_BAS 0 = ∅ ∧ C.markedBase_BAS 0 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 0 = ∅ := by
+    C.finalBase 0 = ∅ ∧ C.markedBase 0 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 0 = ∅ := by
   have hno : ∀ j : P.toLocalChartFamily.circle.finite_centres.toFinset, False := fun j =>
     Set.eq_empty_iff_forall_notMem.mp h _ ((Set.Finite.mem_toFinset _).mp j.2)
-  have hV : C.markedBase_BAS 0 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
+  have hV : C.markedBase 0 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
   refine ⟨?_, hV, eq_empty_iff_forall_notMem.mpr fun p hp => ?_⟩
-  · change C.Θ_BAS 0 '' C.markedBase_BAS 0 = ∅
+  · change C.laterTransport 0 '' C.markedBase 0 = ∅
     rw [hV, image_empty]
   · obtain ⟨j, -⟩ := hp
     exact hno j
 
-theorem edge_empty_R74 (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_empty (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (h : P.edge.centres = ∅) :
-    C.finalBase_BAS 1 = ∅ ∧ C.markedBase_BAS 1 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 1 = ∅ := by
+    C.finalBase 1 = ∅ ∧ C.markedBase 1 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 1 = ∅ := by
   have hno : ∀ j : P.edge.finite_centres.toFinset, False := fun j =>
     Set.eq_empty_iff_forall_notMem.mp h _ ((Set.Finite.mem_toFinset _).mp j.2)
-  have hV : C.markedBase_BAS 1 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
+  have hV : C.markedBase 1 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
   refine ⟨?_, hV, eq_empty_iff_forall_notMem.mpr fun p hp => ?_⟩
-  · change C.Θ_BAS 1 '' C.markedBase_BAS 1 = ∅
+  · change C.laterTransport 1 '' C.markedBase 1 = ∅
     rw [hV, image_empty]
   · obtain ⟨j, -⟩ := hp
     exact hno j
 
-theorem slim_empty_R74 (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem slim_empty (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (h : P.slim.centres = ∅) :
-    C.finalBase_BAS 2 = ∅ ∧ C.markedBase_BAS 2 = ∅ ∧
-      gafStageDomain5_BAS P.toLocalChartPackets 2 = ∅ := by
+    C.finalBase 2 = ∅ ∧ C.markedBase 2 = ∅ ∧
+      gafStageDomain5 P.toLocalChartPackets 2 = ∅ := by
   have hno : ∀ j : P.slim.finite_centres.toFinset, False := fun j =>
     Set.eq_empty_iff_forall_notMem.mp h _ ((Set.Finite.mem_toFinset _).mp j.2)
-  have hV : C.markedBase_BAS 2 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
+  have hV : C.markedBase 2 = ∅ := iUnion_eq_empty.mpr fun j => (hno j).elim
   refine ⟨?_, hV, eq_empty_iff_forall_notMem.mpr fun p hp => ?_⟩
-  · change C.Θ_BAS 2 '' C.markedBase_BAS 2 = ∅
+  · change C.laterTransport 2 '' C.markedBase 2 = ∅
     rw [hV, image_empty]
   · obtain ⟨j, -⟩ := hp
     exact hno j
@@ -304,7 +304,7 @@ end Gaf02Chain
 
 namespace Gaf02Bases
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
 
@@ -337,205 +337,205 @@ def toSmoothStageBases74 (B : Gaf02Bases C R) : SmoothStageBasesOn74 C where
       later_last := B.later.later_last
       final_factor := B.later.final_factor }
   proj :=
-    { domain_open := isOpen_gafStageDomain5_R74 P.toLocalChartPackets
+    { domain_open := isOpen_gafStageDomain5 P.toLocalChartPackets
       final_smooth := B.later.final_smooth
       mapsTo_final := B.later.mapsTo_final
       circle_submersion := fun j _ hp hη => B.circle.spec.submersion j hp hη
       edge_submersion := fun j _ hp hη ht => B.edge.spec.submersion j hp hη ht
       slim_submersion := fun j _ hp hη => B.slim.spec.submersion j hp hη }
   fibres :=
-    { fibre_whole := fun st _ hw₀ => B.fibre_whole_R74 st hw₀
+    { fibre_whole := fun st _ hw₀ => B.fibre_whole st hw₀
       fibre_rf := fun st _ hw₀ => B.later.rf st hw₀
-      circle_empty := C.circle_empty_R74
-      edge_empty := C.edge_empty_R74
-      slim_empty := C.slim_empty_R74 }
+      circle_empty := C.circle_empty
+      edge_empty := C.edge_empty
+      slim_empty := C.slim_empty }
 
 end Gaf02Bases
 
 namespace SmoothStageBasesOn74
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
 
 @[reducible]
-def circleChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ² (C.finalBase_BAS 0) :=
+def circleChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ² (C.finalBase 0) :=
   have circleChartedSpace_of_chartData_R74 :
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
         (u : ι → H →L[ℝ] ℝ²) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ² → H)
         (Θ : H → H) (W : Set H) (ℓ r : ℝ)
         (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
         (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ²) r,
-          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+          Θ (chart j b) ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ ∧
             ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
-        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ,
           ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ²) r ∧
             Θ (chart j (((w j)⁻¹ • u j) y)) = y)
-        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
         ChartedSpace ℝ² W := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
     exact linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-      (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+      (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+      (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
   circleChartedSpace_of_chartData_R74
     (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.toLocalChartPackets.circle.finite_centres.toFinset))
     (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
     (fun (j : P.toLocalChartPackets.circle.finite_centres.toFinset) => ρ j.1)
-    A.circleChart (C.Θ_BAS 0) (C.finalBase_BAS 0) 1 (11 / 2 * 1)
+    A.circleChart (C.laterTransport 0) (C.finalBase 0) 1 (11 / 2 * 1)
     A.charts.circle_smooth A.charts.circle_param A.charts.circle_coord A.charts.circle_cover
 
 @[reducible]
-def edgeChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase_BAS 1) :=
-  linearChartedSpace_R74 (C.finalBase_BAS 1)
-    (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-    (fun j => C.Θ_BAS 1 ∘ A.edgeChart j)
-    (fun j => markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+def edgeChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase 1) :=
+  linearChartedSpace_R74 (C.finalBase 1)
+    (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    (fun j => C.laterTransport 1 ∘ A.edgeChart j)
+    (fun j => markedCondition
+      (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (11 / 2 * Δ)
-    (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.edge_smooth A.charts.edge_param
+    (fun _ => isOpen_markedCondition _ _ _ _) A.charts.edge_smooth A.charts.edge_param
     A.charts.edge_coord A.charts.edge_cover
 
 @[reducible]
-def slimChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase_BAS 2) :=
-  linearChartedSpace_R74 (C.finalBase_BAS 2)
-    (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-    (fun j => C.Θ_BAS 2 ∘ A.slimChart j)
-    (fun j => markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+def slimChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase 2) :=
+  linearChartedSpace_R74 (C.finalBase 2)
+    (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    (fun j => C.laterTransport 2 ∘ A.slimChart j)
+    (fun j => markedCondition
+      (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)) (11 / 2 * (10 ^ 5 * Δ))
-    (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.slim_smooth A.charts.slim_param
+    (fun _ => isOpen_markedCondition _ _ _ _) A.charts.slim_smooth A.charts.slim_param
     A.charts.slim_coord A.charts.slim_cover
 
 theorem circle_isManifold (A : SmoothStageBasesOn74 C) :
     let _ := A.circleChartedSpace
-    IsManifold 𝓘(ℝ, ℝ²) ∞ (C.finalBase_BAS 0) ∧
+    IsManifold 𝓘(ℝ, ℝ²) ∞ (C.finalBase 0) ∧
       ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
-        (Subtype.val : C.finalBase_BAS 0 → _) ∧
+        (Subtype.val : C.finalBase 0 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (Subtype.val : C.finalBase_BAS 0 → _) y) :=
+        (Subtype.val : C.finalBase 0 → _) y) :=
   have row1_surface_of_chartData_R74 :
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
         (u : ι → H →L[ℝ] ℝ²) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ² → H)
         (Θ : H → H) (W : Set H) (ℓ r : ℝ)
         (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
         (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ²) r,
-          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+          Θ (chart j b) ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ ∧
             ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
-        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ,
           ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ²) r ∧
             Θ (chart j (((w j)⁻¹ • u j) y)) = y)
-        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
         let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-          (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-          (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+          (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+          (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
         IsManifold 𝓘(ℝ, ℝ²) ∞ W ∧
           ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
           ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
     exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+        (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
       contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+        (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
       fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
-        (fun j => Θ ∘ chart j) (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov y⟩
+        (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := row1_surface_of_chartData_R74
     (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.toLocalChartPackets.circle.finite_centres.toFinset))
     (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
     (fun (j : P.toLocalChartPackets.circle.finite_centres.toFinset) => ρ j.1)
-    A.circleChart (C.Θ_BAS 0) (C.finalBase_BAS 0) 1 (11 / 2 * 1)
+    A.circleChart (C.laterTransport 0) (C.finalBase 0) 1 (11 / 2 * 1)
     A.charts.circle_smooth A.charts.circle_param A.charts.circle_coord A.charts.circle_cover
   hrow1
 
 theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
     let _ := A.edgeChartedSpace
-    IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase_BAS 1) ∧
+    IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase 1) ∧
       ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
-        (Subtype.val : C.finalBase_BAS 1 → _) ∧
+        (Subtype.val : C.finalBase 1 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (Subtype.val : C.finalBase_BAS 1 → _) y) :=
+        (Subtype.val : C.finalBase 1 → _) y) :=
   have edge_row1_curve_of_chartData_R74 :
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
         (u : ι → H →L[ℝ] ℝ) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ → H)
         (Θ : H → H) (W : Set H) (ℓ r : ℝ)
         (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
         (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ) r,
-          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+          Θ (chart j b) ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ ∧
             ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
-        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition (u j) (v j) (w j) ℓ,
           ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ) r ∧
             Θ (chart j (((w j)⁻¹ • u j) y)) = y)
-        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
         let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-          (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-          (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+          (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+          (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
         IsManifold 𝓘(ℝ, ℝ) ∞ W ∧
           ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
           ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
     exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+        (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
       contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
-        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+        (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
       fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
-        (fun j => Θ ∘ chart j) (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
-        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov y⟩
+        (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := edge_row1_curve_of_chartData_R74
     (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.edge.finite_centres.toFinset))
-    (fun j => axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    (fun j => axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (fun j => gafEdgeMarker P.toLocalChartFamily P.zero j)
     (fun (j : P.edge.finite_centres.toFinset) => ρ j.1)
-    A.edgeChart (C.Θ_BAS 1) (C.finalBase_BAS 1) Δ (11 / 2 * Δ)
+    A.edgeChart (C.laterTransport 1) (C.finalBase 1) Δ (11 / 2 * Δ)
     A.charts.edge_smooth A.charts.edge_param A.charts.edge_coord A.charts.edge_cover
   hrow1
 
 theorem slim_isManifold (A : SmoothStageBasesOn74 C) :
     let _ := A.slimChartedSpace
-    IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase_BAS 2) ∧
+    IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase 2) ∧
       ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
-        (Subtype.val : C.finalBase_BAS 2 → _) ∧
+        (Subtype.val : C.finalBase 2 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (Subtype.val : C.finalBase_BAS 2 → _) y) :=
+        (Subtype.val : C.finalBase 2 → _) y) :=
   let κ : P.slim.finite_centres.toFinset →
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
-    fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)
+    fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)
   let φ : P.slim.finite_centres.toFinset →
       ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
-    fun j => C.Θ_BAS 2 ∘ A.slimChart j
+    fun j => C.laterTransport 2 ∘ A.slimChart j
   let O : P.slim.finite_centres.toFinset → Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-    fun j => markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    fun j => markedCondition
+      (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
-  let hO : ∀ j, IsOpen (O j) := fun _ => isOpen_markedCondition_BPRE _ _ _ _
+  let hO : ∀ j, IsOpen (O j) := fun _ => isOpen_markedCondition _ _ _ _
   have hφs := A.charts.slim_smooth
   have hφ := A.charts.slim_param
   have hκ := A.charts.slim_coord
   have hcov := A.charts.slim_cover
-  ⟨linearIsManifold_R74 (C.finalBase_BAS 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
-    contMDiff_linearInclusion_R74 (C.finalBase_BAS 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
-    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 2) κ φ O (11 / 2 * (10 ^ 5 * Δ))
+  ⟨linearIsManifold_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
+    contMDiff_linearInclusion_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
+    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ))
       hO hφs hφ hκ hcov y⟩
 
 theorem circle_later_embedding (A : SmoothStageBasesOn74 C)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {w : BlockSpace
-      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hw : w ∈ C.circlePatch_BAS j) :
-    C.Θ_BAS 0 w = (C.Θ_BAS 0 ∘ A.circleChart j)
+      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hw : w ∈ C.circlePatch j) :
+    C.laterTransport 0 w = (C.laterTransport 0 ∘ A.circleChart j)
         (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) w) ∧
-      C.Θ_BAS 0 w ∈ C.finalBase_BAS 0 ∩ markedCondition_BPRE
+      C.laterTransport 0 w ∈ C.finalBase 0 ∩ markedCondition
         (gafCircleVector P.toLocalChartPackets j) (gafCircleMarker P.toLocalChartPackets j)
         (ρ j.1) 1 ∧
       A.circleChart j (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
-        (C.Θ_BAS 0 w)) = w := by
+        (C.laterTransport 0 w)) = w := by
   obtain ⟨hb, hcw⟩ := A.charts.circle_patch j w hw
   have hpar := A.charts.circle_param j _ hb
   rw [hcw] at hpar
@@ -544,13 +544,13 @@ theorem circle_later_embedding (A : SmoothStageBasesOn74 C)
 
 end SmoothStageBasesOn74
 
-attribute [local instance] dihedralTinyMetricSpace_CHI
+attribute [local instance] dihedralTinyMetricSpace
 
-theorem smoothStageBases_dihedralTiny_R74 (Kj : ℕ) :
+theorem smoothStageBases_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainE (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
+      (C : Gaf02ChainE (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
       Nonempty (SmoothStageBasesOn74 C.toChain) := by
-  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B⟩, -⟩ := gaf02Bases_dihedralTiny_BAS Kj
+  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B⟩, -⟩ := gaf02Bases_dihedralTiny Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B.toSmoothStageBases74⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

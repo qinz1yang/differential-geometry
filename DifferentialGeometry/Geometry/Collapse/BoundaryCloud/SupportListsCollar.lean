@@ -105,7 +105,7 @@ theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollarPacket W g K A w₀ 
   have hη := abs_lt.mp (P.height_contract b q hq (by linarith) (by linarith)).1
   refine ⟨q, hq, rfl, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem bcg01_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -169,7 +169,7 @@ theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollarPacket
   obtain ⟨x, hxS, hxD⟩ := hi
   obtain ⟨y, hyS, hyD⟩ := hj
   have hsep := P.one_le_edist_of_mem_tsupport_block (by linarith) (hdisj i j hij) hxS hyS
-  have hρ2 := (P.bcg01_reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr ⟨x, hxS, hxD⟩).1
+  have hρ2 := (P.reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr ⟨x, hxS, hxD⟩).1
   have hCρ : 0 < C * ρ p := by
     by_contra hle
     push Not at hle

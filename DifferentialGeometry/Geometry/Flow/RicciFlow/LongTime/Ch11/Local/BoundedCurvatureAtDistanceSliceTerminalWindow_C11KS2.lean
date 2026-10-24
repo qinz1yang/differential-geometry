@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShortWindowC11KS
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -290,7 +292,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
   have hUreb (n : ℕ) := rebase_ball_subset_C11KS2 ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
-    (Asl n).exists_rebase_chain_window_P6WB Cgrad (hq n) (U n) (a n) (hat n)
+    (Asl n).exists_rebase_chain_window Cgrad (hq n) (U n) (a n) (hat n)
       (fun y' hy' t' ht' hat' hq' v => hgrad n y' hy' t' ht' hat' hq' v)
       (y n) (z n) (hz n) (hzmax n) (hUreb n)
   have hQy (n : ℕ) : (G n).flow.scalar (t n) (y n) ≤ max (q n) ((G n).flow.scalar (t n) (y n)) :=
@@ -328,7 +330,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
-    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N
+    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (a n) (hT0 n) (hpinch n) (hpinchG n) (U n) (hslabs n) (hder n) le_rfl (hradius n) (y n)
     (hnot n) (pc n)
@@ -376,7 +378,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       _ ≤ Bw n * max (q n) ((G n).flow.scalar (t n) (y n)) :=
           mul_le_mul_of_nonneg_left (hQy n) (hBwpos n).le
       _ = max (q n) ((G n).flow.scalar (t n) (y n)) * Bw n := mul_comm _ _
-  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age_C11KS2
+  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq U a hat
     hslabs
     (fun n y' hy' t' ht' hat' hq' => hder n y' hy' t' ht' hat' hq')
@@ -476,7 +478,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     linarith only [hle, hbig, h1, hRyn,
       mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
-theorem shortSLT_C11KS2 {θ : ℝ} (hθ : 0 < θ) : ShortSLT_C11KS.{u} θ := by
+theorem shortSLT {θ : ℝ} (hθ : 0 < θ) : ShortSLT.{u} θ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by

@@ -70,12 +70,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConsumers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholdsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSetApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleVerticalApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksMasterApplications
+import DifferentialGeometry.Geometry.Collapse.BindingThresholdsApplications
+import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CycleUnionSetApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVerticalApplications
+import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
 
 set_option autoImplicit false
 
@@ -87,7 +87,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -98,8 +98,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -108,7 +108,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE

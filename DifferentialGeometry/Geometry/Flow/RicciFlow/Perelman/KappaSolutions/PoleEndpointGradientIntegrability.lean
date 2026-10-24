@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 noncomputable section
 

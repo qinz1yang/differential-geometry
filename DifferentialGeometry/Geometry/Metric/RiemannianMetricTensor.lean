@@ -48,7 +48,7 @@ import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 namespace DifferentialGeometry.Tensor.RSTensor
 noncomputable section

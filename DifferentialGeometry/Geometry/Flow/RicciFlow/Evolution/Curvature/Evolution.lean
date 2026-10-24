@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
 import DifferentialGeometry.Geometry.Operator.CovariantTensor
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 set_option autoImplicit false
 
@@ -470,7 +472,7 @@ theorem rmRicciId
         = coordinateFrameAt (I := I) x₀ i x₀ := by
     intro i
     simp [IsLocalFrameOn.toBasisAt_coe]
-  have hri := rm04_ricciIdentityAt (I := I) S t x₀
+  have hri := ricciIdentityAt (I := I) S t x₀
     (coordinateFrameAt (I := I) x₀ a x₀) (coordinateFrameAt (I := I) x₀ b x₀)
     (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
       (coordinateFrameAt (I := I) x₀ c x₀) (coordinateFrameAt (I := I) x₀ d x₀)

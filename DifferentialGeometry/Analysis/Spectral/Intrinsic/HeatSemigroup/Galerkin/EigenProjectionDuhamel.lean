@@ -44,9 +44,11 @@ theorem spatialProj_idem (σ : ℝ) (N : ℕ)
         (spatialEigenProj (I := I) (M := M) g σ N W) =
       spatialEigenProj (I := I) (M := M) g σ N W := by
   classical
-  refine TensorHs.ext (funext fun i => ?_)
-  simp only [spatialProj_coeff]
-  by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N <;> simp [hi]
+  rw [spatialEigenProj_eq_finsetProjection]
+  have h := HilbertBasis.finsetProjection_idempotent
+    (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ)
+    (eigenIdxFinset (I := I) (M := M) g N)
+  simpa only [ContinuousLinearMap.comp_apply] using congrArg (fun T => T W) h
 
 omit [BoundarylessManifold I M] in
 theorem spatialProj_lip (σ : ℝ) (N : ℕ) :

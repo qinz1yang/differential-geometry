@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointPickSliceBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
+import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 set_option autoImplicit false
 
@@ -30,8 +31,8 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-theorem pickedCenterFootprintGuarded_P6GW
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterFootprintGuarded
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θw Λ Cw Lc A r qthr : ℝ} {Ct : ℝ≥0} (hRn : 0 < R n) (hDc : 0 ≤ Dc)
     (hC20 : 0 ≤ C2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
@@ -96,7 +97,7 @@ theorem pickedCenterFootprintGuarded_P6GW
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
     (τ : ℝ) (hτ1 : (K n).time j'.castSucc < τ) (hτ2 : τ ≤ v)
-    (hg : GuardKX_C11KX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
+    (hg : GuardKX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
     riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -114,15 +115,13 @@ theorem pickedCenterFootprintGuarded_P6GW
     exact ENNReal.ofReal_ne_top (top_le_iff.mp hdσ)
   rcases eq_or_lt_of_le hτ2 with hτv | hτv
   · rw [hτv]
-    have hsl := seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl haS
+    have hsl := seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl haS
       j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
     refine lt_of_le_of_lt hsl (lt_of_lt_of_le ?_ hdσ)
     refine ENNReal.add_lt_add_left hfin ((ENNReal.ofReal_lt_ofReal_iff (div_pos ?_ hs)).2 ?_)
     · linarith
     · exact div_lt_div_of_pos_right (by linarith) hs
   · have hq0 : 0 < qthr := lt_of_lt_of_le (mul_pos hΛ hRn) hΛq
-    have hM' : 0 < max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) :=
-      lt_of_lt_of_le hRn (le_max_left _ _)
     have hΛΛ : Λ * (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) =
         ((K n).toHistory.event j').incoming.flow.scalar v x := by
       field_simp
@@ -137,32 +136,38 @@ theorem pickedCenterFootprintGuarded_P6GW
         norm_num at hθ2
     have hCt1 : 0 < (Ct : ℝ) := lt_of_lt_of_le hCt0 hCt
     have hd0 : 0 ≤ v - τ := by linarith
-    unfold GuardKX_C11KX at hg
-    have hkey : max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ) ≤
-        θw := by
-      have a1 := mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hΛM (by positivity : (0 : ℝ) ≤ 2 * (Ct : ℝ))) hd0
-      have a2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hCt (by norm_num : (0 : ℝ) ≤ 2)) hΛ.le) hθw
-      have e1 : 2 * (Ct : ℝ) * Λ *
-          (max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ)) ≤
-          2 * (Ct : ℝ) * Λ * θw := by
-        linarith
-      exact le_of_mul_le_mul_left e1 (mul_pos (mul_pos two_pos hCt1) hΛ)
+    unfold GuardKX at hg
+    have hguard : 2 * (Ct : ℝ) * Λ *
+        max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ) ≤ 1 := by
+      calc
+        2 * (Ct : ℝ) * Λ * max (R n)
+            (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ) =
+            (2 * (Ct : ℝ) * (Λ * max (R n)
+              (((K n).toHistory.event j').incoming.flow.scalar v x / Λ))) * (v - τ) := by ring
+        _ ≤ (2 * (Ct : ℝ) *
+            max (((K n).toHistory.event j').incoming.flow.scalar v x) qthr) * (v - τ) :=
+              mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left hΛM (by positivity : (0 : ℝ) ≤ 2 * (Ct : ℝ))) hd0
+        _ = 2 * (Ct : ℝ) *
+            max (((K n).toHistory.event j').incoming.flow.scalar v x) qthr * (v - τ) := by ring
+        _ ≤ 1 := hg
+    have hbudCt : 1 ≤ 2 * (Ct : ℝ) * Λ * θw := by
+      have h1 : 2 * (Ctime : ℝ) * Λ * θw ≤ 2 * (Ct : ℝ) * Λ * θw := by
+        nlinarith [hCt, hΛ.le, hθw]
+      exact hθ2.trans h1
     have hwin : v - θw / max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) ≤
-        τ := by
-      have : v - τ ≤ θw / max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) := by
-        rw [le_div_iff₀ hM']
-        linarith
-      linarith
-    have hf := pickedCenterFootprint_twoScale_C11WB hC20 (K n) (haT n) (hsT n) (has n) hsmall
+        τ :=
+      DifferentialGeometry.Analysis.Calculus.sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
+        (a := R n) (b := ((K n).toHistory.event j').incoming.flow.scalar v x) (Λ := Λ)
+        (C := (Ct : ℝ)) (θ := θw) (t := v) (τ := τ) hRn hΛ hCt1 hθw hguard hbudCt
+    have hf := pickedCenterFootprint_twoScale hC20 (K n) (haT n) (hsT n) (has n) hsmall
       hclock (seedTrace n) ha₀ hpin (y n) hRn (hgood n) hDc hθw hDcL hTLw haSw hlatew hΛ hCgΛ
       hbud hC1 hΛC hρC hRr hLw hρL hdl O hO hdσ j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx τ
       ⟨hτ1, hτv⟩ hwin
     rw [hO j' h1 h2] at hf
     exact hf
 
-theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ qthr : ℝ}
+theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ qthr : ℝ}
     {Ct : ℝ≥0}
     {nr : ℝ → ℝ} (hRn : 0 < R n) (hDc : 0 ≤ Dc)
     (hdσ : riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
@@ -190,7 +195,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     (haS : (aSeed n : ℝ) ≤ (σ n : ℝ) - Tc / R n)
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (hC20 : 0 ≤ C2) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (τ' : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -213,7 +218,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
@@ -238,7 +243,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
     ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
       v - θ / R n ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       (K n).time j'.castSucc < τ → (τ : ℝ) < (K n).time j'.succ →
-      GuardKX_C11KX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
+      GuardKX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
       ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz x →
       ∀ b : ℝ, 0 < b → b ≤ ρ → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -256,7 +261,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
   have hvt : τ ≤ Tn n := by
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
-  have hact := (K n).activeStage_eq_castSucc_C11PB j' τ hτ3 hτ4
+  have hact := (K n).activeStage_eq_castSucc j' τ hτ3 hτ4
   have key : ∀ (k : Fin ((K n).toHistory.eventCount + 1))
       (_hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
@@ -276,7 +281,7 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
   have hd' : riemannianEDistOf ((K n).toHistory.stageMetric j'.castSucc τ)
       ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
     rw [ObservedHistory.stageMetric_castSucc_apply]
-    exact pickedCenterFootprintGuarded_P6GW hgood n hRn hDc hC20 ha₀ hpin hsmall hclock hθw hDcL
+    exact pickedCenterFootprintGuarded hgood n hRn hDc hC20 ha₀ hpin hsmall hclock hθw hDcL
       hTLw haSw hlatew hΛ hCgΛ hΛq hbud hθ2 hC1 hΛC hρC hRr hLw hρL hCt hdl haS O hO hdσ j' v
       hv1 hv2
       hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2 τ hτ3 hτ2 hg
@@ -286,8 +291,8 @@ theorem pickedCenterKappaGuarded_of_fresh_P6GW (n : ℕ) {Dw Dc Tc θ ρ κ A r 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θ qthr ρ κ ℓ A r Tκ : ℝ} {nr : ℝ → ℝ} {Ct Cgrad : ℝ≥0}
     (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
@@ -333,7 +338,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
       Lc)
     (hρL : Lc + 2 * (localPropagationRadius C2 / Real.sqrt (2 * Λ)) ≤ L n)
     (hCt : (Ctime : ℝ) ≤ Ct)
-    (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
@@ -348,7 +353,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (A * r)) :
-    PickedCenterNeighborhoodGuarded_P6GW Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Ct Cgrad (K n) (σ n)
+    PickedCenterNeighborhoodGuarded Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Ct Cgrad (K n) (σ n)
       (y n) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -362,7 +367,7 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
   let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨v, ((K n).toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : (K n).toHistory.activeStage vI = j'.castSucc :=
-    (K n).activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    (K n).activeStage_eq_castSucc j' vI hv1 hv2
   have hav : aSeed n ≤ vI := by
     change (aSeed n : ℝ) ≤ v
     linarith
@@ -375,13 +380,13 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [← hact]
     exact (K n).toHistory.activeStage_mono (hvs.trans (hsT n))
-  have hslice := seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
+  have hslice := seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
     (by linarith) j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   refine ⟨fun hqx => ?_, fun v' hv' hv'θ hqx hg ξ => ?_, ?_⟩
   · have hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ (vI : ℝ) := by
       change (σ n : ℝ) - L n ^ 2 / R n ≤ v
       linarith
-    exact witness_of_seedDist_P6PS hgood n j' vI hv1 hv2 hav hvs hvL h1 h2 x
+    exact witness_of_seedDist hgood n j' vI hv1 hv2 hav hvs hvL h1 h2 x
       (hslice.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
         (div_le_div_of_nonneg_right (by linarith) hs.le)))) (hq.trans hqx.le)
   · have hv'2 : v' < (K n).time j'.succ := hv'.2.trans hv2
@@ -403,21 +408,21 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh_P6GW
     have hvv : 0 ≤ v - v' := by linarith [hv'.2]
     have hg' : 2 * (Ctime : ℝ) * max (((K n).toHistory.event j').incoming.flow.scalar v x) qthr *
         (v - v') ≤ 1 := by
-      unfold GuardKX_C11KX at hg
+      unfold GuardKX at hg
       have h2' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hCt (by norm_num : (0 : ℝ) ≤ 2)) hMq) hvv
       linarith
-    have hd := pickedCenterWindowSeed_guardKX_C11WB hC20 (K n) (haT n) (hsT n) (has n) hsmall
+    have hd := pickedCenterWindowSeed_guardKX hC20 (K n) (haT n) (hsT n) (has n) hsmall
       hclock (seedTrace n) ha₀ hpin (y n) hRn (hgood n) hDc hθw hDcL hTLw haSw hlatew hΛ hCgΛ hbud
       hθ2 hC1 hΛC hρC hRr hLw hρL hdl O hO j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx qthr hΛq v' hv'
       hg'
     rw [hO j' h1 h2] at hd
-    obtain ⟨W, -⟩ := witness_of_seedDist_P6PS hgood n j' τ hv'.1 hv'2 hav' hvs' hvL' h1 h2 x hd
+    obtain ⟨W, -⟩ := witness_of_seedDist hgood n j' τ hv'.1 hv'2 hav' hvs' hvL' h1 h2 x hd
       (hq.trans hqx.le)
     have hR0 : 0 ≤ ((K n).toHistory.event j').incoming.flow.scalar v' x := W.Q_pos.le
     exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  · exact pickedCenterKappaGuarded_of_fresh_P6GW (haT := haT) (hsT := hsT) (has := has) n hRn hDc
+  · exact pickedCenterKappaGuarded_of_fresh (haT := haT) (hsT := hsT) (has := has) n hRn hDc
       hdσ hdl (by linarith) hgood hC20 ha₀ hpin hθw hDcL hTLw haSw hlatew hΛ hCgΛ hΛq hbud hθ2 hC1
       hΛC hρC hRr hLw hρL hCt O hO hW hTκ htime hsmall hvol hnr hclock hwinF hρ hκ j' v hv1 hv2 hvT
       hvσ x₁ hx₁ hjσ tr x hx h1 h2

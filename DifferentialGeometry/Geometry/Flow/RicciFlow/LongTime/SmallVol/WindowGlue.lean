@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,9 +14,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem localKappaWindow_zero_of_window_and_small_C11V {P : OrientedThreeStage.{u}}
+theorem localKappaWindow_zero_of_window_and_small {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
-    (hW : LocalKappaWindowAt_P6B F nr A κ)
+    (hW : LocalKappaWindowAt F nr A κ)
     (hsmall : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -35,7 +36,7 @@ theorem localKappaWindow_zero_of_window_and_small_C11V {P : OrientedThreeStage.{
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < nr v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ') :
-    LocalKappaWindowAt_P6B F (fun _ => 0) A (min κ κ') := by
+    LocalKappaWindowAt F (fun _ => 0) A (min κ κ') := by
   obtain ⟨T₁, hT₁, hK₁⟩ := hW
   obtain ⟨T₂, hT₂, hK₂⟩ := hsmall
   refine ⟨max T₁ T₂, lt_max_of_lt_left hT₁, ?_⟩

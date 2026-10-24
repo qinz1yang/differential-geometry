@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierGramContinuity
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

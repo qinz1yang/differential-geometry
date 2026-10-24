@@ -11,13 +11,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 section Topological
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem subset_of_subset_union_closed_FIX2 {U A T : Set X} (hU : IsOpen U) (hA : IsClosed A)
+theorem subset_of_subset_union_closed {U A T : Set X} (hU : IsOpen U) (hA : IsClosed A)
     (hsub : U ⊆ A ∪ T) (hT : Disjoint U (interior T)) : U ⊆ A := by
   intro x hx
   by_contra hxA
@@ -25,11 +25,11 @@ theorem subset_of_subset_union_closed_FIX2 {U A T : Set X} (hU : IsOpen U) (hA :
     interior_maximal (fun y hy => (hsub hy.1).resolve_left hy.2) (hU.sdiff hA)
   exact Set.disjoint_left.1 hT hx (hV ⟨hx, hxA⟩)
 
-theorem eq_empty_of_subset_disjoint_interior_FIX2 {U A : Set X} (hU : IsOpen U) (hsub : U ⊆ A)
+theorem eq_empty_of_subset_disjoint_interior {U A : Set X} (hU : IsOpen U) (hsub : U ⊆ A)
     (hA : Disjoint U (interior A)) : U = ∅ :=
   subset_empty_iff.1 fun _ hx => Set.disjoint_left.1 hA hx (interior_maximal hsub hU hx)
 
-theorem eq_empty_of_subset_biUnion_closed_FIX2 {ι : Type*} (F : ι → Set X)
+theorem eq_empty_of_subset_biUnion_closed {ι : Type*} (F : ι → Set X)
     (hF : ∀ i, IsClosed (F i)) (s : Finset ι) :
     ∀ U : Set X, IsOpen U → U ⊆ ⋃ i ∈ s, F i → (∀ i ∈ s, Disjoint U (interior (F i))) →
       U = ∅ := by
@@ -54,26 +54,26 @@ theorem eq_empty_of_subset_biUnion_closed_FIX2 {ι : Type*} (F : ι → Set X)
       have hmem : x ∈ U \ F a := ⟨hx, hxa⟩
       rw [h1] at hmem
       exact hmem
-    exact eq_empty_of_subset_disjoint_interior_FIX2 hU h2 (hdis a (Finset.mem_insert_self a s))
+    exact eq_empty_of_subset_disjoint_interior hU h2 (hdis a (Finset.mem_insert_self a s))
 
-theorem eq_empty_of_subset_iUnion_closed_FIX2 {ι : Type*} [Finite ι] (F : ι → Set X)
+theorem eq_empty_of_subset_iUnion_closed {ι : Type*} [Finite ι] (F : ι → Set X)
     (hF : ∀ i, IsClosed (F i)) {U : Set X} (hU : IsOpen U) (hsub : U ⊆ ⋃ i, F i)
     (hdis : ∀ i, Disjoint U (interior (F i))) : U = ∅ := by
   classical
   have := Fintype.ofFinite ι
-  refine eq_empty_of_subset_biUnion_closed_FIX2 F hF Finset.univ U hU ?_ fun i _ => hdis i
+  refine eq_empty_of_subset_biUnion_closed F hF Finset.univ U hU ?_ fun i _ => hdis i
   intro x hx
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hsub hx)
   exact mem_iUnion₂.2 ⟨i, Finset.mem_univ i, hi⟩
 
-theorem eq_empty_of_subset_union_three_FIX2 {U A B G : Set X} (hU : IsOpen U) (hA : IsClosed A)
+theorem eq_empty_of_subset_union_three {U A B G : Set X} (hU : IsOpen U) (hA : IsClosed A)
     (hB : IsClosed B) (hsub : U ⊆ A ∪ B ∪ G) (hdA : Disjoint U (interior A))
     (hdB : Disjoint U (interior B)) (hdG : Disjoint U (interior G)) : U = ∅ := by
-  have h1 : U ⊆ A ∪ B := subset_of_subset_union_closed_FIX2 hU (hA.union hB) hsub hdG
-  have h2 : U ⊆ A := subset_of_subset_union_closed_FIX2 hU hA h1 hdB
-  exact eq_empty_of_subset_disjoint_interior_FIX2 hU h2 hdA
+  have h1 : U ⊆ A ∪ B := subset_of_subset_union_closed hU (hA.union hB) hsub hdG
+  have h2 : U ⊆ A := subset_of_subset_union_closed hU hA h1 hdB
+  exact eq_empty_of_subset_disjoint_interior hU h2 hdA
 
-theorem interior_inter_subset_relInt_FIX2 {A S : Set X} : interior S ∩ A ⊆ relInt A S := by
+theorem interior_inter_subset_relInt {A S : Set X} : interior S ∩ A ⊆ relInt A S := by
   rintro x ⟨hxS, hxA⟩
   refine ⟨⟨x, hxA⟩, ?_, rfl⟩
   have hO : IsOpen ((Subtype.val : A → X) ⁻¹' interior S) :=
@@ -85,7 +85,7 @@ end Topological
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem interior_rowSet_disjoint_regionM2 {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) (a : S.RowIndex) :
+    (S : SlimPieces W Z C) (a : S.RowIndex) :
     Disjoint (interior (S.rowSet a)) (regionM2 S) := by
   rw [Set.disjoint_left]
   rintro x hx ⟨hx1, hx2⟩
@@ -94,12 +94,12 @@ theorem interior_rowSet_disjoint_regionM2 {Z : ZeroDomains W} {C : CuspCores W E
       subset_union_left) hx)
   · exact hx1 (interior_mono ((subset_iUnion (fun b => range (C.piece b).map) b).trans
       subset_union_right) hx)
-  · exact hx2 (interior_inter_subset_relInt_FIX2 ⟨interior_mono
+  · exact hx2 (interior_inter_subset_relInt ⟨interior_mono
       (subset_iUnion (fun j => range (S.piece j).map) j) hx, hx1⟩)
 
-theorem JunctionsV2.slim_interior_subset_regionM1 {Z : ZeroDomains W} {C : CuspCores W E}
-    {S : SlimPiecesV2 W Z C} {P : EdgeBundle W} {R : CircleBundle W}
-    (J : JunctionsV2 W E Z C S P R) (j : Fin S.count) :
+theorem Junctions.slim_interior_subset_regionM1 {Z : ZeroDomains W} {C : CuspCores W E}
+    {S : SlimPieces W Z C} {P : EdgeBundle W} {R : CircleBundle W}
+    (J : Junctions W E Z C S P R) (j : Fin S.count) :
     interior (range (S.piece j).map) ⊆ regionM1 Z C := by
   intro x hx hxZC
   let Fam : Fin Z.count ⊕ Fin n → Set W.Carrier :=
@@ -110,7 +110,7 @@ theorem JunctionsV2.slim_interior_subset_regionM1 {Z : ZeroDomains W} {C : CuspC
     · exact (C.piece b).isClosed_range
   have hU : interior (range (S.piece j).map) ∩
       interior ((⋃ i, range (Z.piece i).map) ∪ ⋃ b, range (C.piece b).map) = ∅ := by
-    refine eq_empty_of_subset_iUnion_closed_FIX2 Fam hcl
+    refine eq_empty_of_subset_iUnion_closed Fam hcl
       (isOpen_interior.inter isOpen_interior) ?_ ?_
     · intro y hy
       rcases interior_subset hy.2 with hy' | hy'
@@ -131,11 +131,11 @@ theorem JunctionsV2.slim_interior_subset_regionM1 {Z : ZeroDomains W} {C : CuspC
   rw [hU] at hmem
   exact hmem
 
-theorem JunctionsV2.slim_interior_subset_relInt {Z : ZeroDomains W} {C : CuspCores W E}
-    {S : SlimPiecesV2 W Z C} {P : EdgeBundle W} {R : CircleBundle W}
-    (J : JunctionsV2 W E Z C S P R) (j : Fin S.count) :
+theorem Junctions.slim_interior_subset_relInt {Z : ZeroDomains W} {C : CuspCores W E}
+    {S : SlimPieces W Z C} {P : EdgeBundle W} {R : CircleBundle W}
+    (J : Junctions W E Z C S P R) (j : Fin S.count) :
     interior (range (S.piece j).map) ⊆ relInt (regionM1 Z C) S.union := fun _ hx =>
-  interior_inter_subset_relInt_FIX2
+  interior_inter_subset_relInt
     ⟨interior_mono (subset_iUnion (fun j => range (S.piece j).map) j) hx,
       J.slim_interior_subset_regionM1 j hx⟩
 
@@ -171,19 +171,19 @@ theorem mem_seamOpenSideInterval_of_ne {b : Bool} {s : ℝ} (hs : s ∈ seamSide
   · obtain ⟨h1, h2⟩ := hs
     exact ⟨h1, lt_of_le_of_ne h2 h0⟩
 
-theorem sphereSeam_exists_of_mem_target_FIX2 (σ : SphereSeam W) {x : W.Carrier}
+theorem sphereSeam_exists_of_mem_target (σ : SphereSeam W) {x : W.Carrier}
     (hx : x ∈ σ.collar.target) : ∃ z s, -1 < s ∧ s < 1 ∧ σ.collar (z, s) = x := by
   have hp := σ.collar.map_target hx
   rw [σ.source_eq, sphereSignedCollarSource] at hp
   exact ⟨_, _, hp.2.1, hp.2.2, σ.collar.right_inv hx⟩
 
-theorem torusSeam_exists_of_mem_target_FIX2 (σ : TorusSeam W) {x : W.Carrier}
+theorem torusSeam_exists_of_mem_target (σ : TorusSeam W) {x : W.Carrier}
     (hx : x ∈ σ.collar.target) : ∃ t s, -1 < s ∧ s < 1 ∧ σ.collar (t, s) = x := by
   have hp := σ.collar.map_target hx
   rw [σ.source_eq, signedCollarSource] at hp
   exact ⟨_, _, hp.1, hp.2, σ.collar.right_inv hx⟩
 
-theorem sphereSeam_isOpen_side_FIX2 (σ : SphereSeam W) (b : Bool) :
+theorem sphereSeam_isOpen_side (σ : SphereSeam W) (b : Bool) :
     IsOpen (σ.collar '' (univ ×ˢ seamOpenSideInterval b)) := by
   refine σ.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod (isOpen_seamOpenSideInterval b)) ?_
@@ -192,7 +192,7 @@ theorem sphereSeam_isOpen_side_FIX2 (σ : SphereSeam W) (b : Bool) :
   rw [σ.source_eq, sphereSignedCollarSource]
   exact ⟨mem_univ _, seamOpenSideInterval_subset_Ioo b hp.2⟩
 
-theorem torusSeam_isOpen_side_FIX2 (σ : TorusSeam W) (b : Bool) :
+theorem torusSeam_isOpen_side (σ : TorusSeam W) (b : Bool) :
     IsOpen (σ.collar '' (univ ×ˢ seamOpenSideInterval b)) := by
   refine σ.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod (isOpen_seamOpenSideInterval b)) ?_
@@ -215,17 +215,17 @@ theorem SeamLayer.sphereSeam_mem_interior_side {V : VertexLayer W} {circ : Circl
     (S : SeamLayer W V circ) (c : Fin S.sphereSeamCount) (b : Bool) (z : ClosureSphere.{u})
     {s : ℝ} (hs : s ∈ seamOpenSideInterval b) :
     (S.sphereSeam c).collar (z, s) ∈ interior (V.vertex (S.sphereSide c b)).image := by
-  refine interior_maximal ?_ (sphereSeam_isOpen_side_FIX2 (S.sphereSeam c) b)
+  refine interior_maximal ?_ (sphereSeam_isOpen_side (S.sphereSeam c) b)
     ⟨(z, s), ⟨mem_univ _, hs⟩, rfl⟩
   rintro _ ⟨⟨z', s'⟩, ⟨-, hs'⟩, rfl⟩
   exact S.sphereSeam_mem_side c b z' (seamOpenSideInterval_subset b hs')
 
-theorem VertexModelLink.image_eq_rowSet {Rw : FC39RowsV2 W E} {V : VertexLayer W}
+theorem VertexModelLink.image_eq_rowSet {Rw : Rows W E} {V : VertexLayer W}
     (VL : VertexModelLink Rw V) (k : Fin V.vertexCount) :
     (V.vertex k).image = Rw.slim.rowSet (VL.index k) := by
   rw [VL.vertex_eq k, Rw.rowVertex_image]
 
-theorem FC39RowsV2.rowSet_neighbourIndex_subset (Rw : FC39RowsV2 W E)
+theorem Rows.rowSet_neighbourIndex_subset (Rw : Rows W E)
     (G : NeighbourFace Rw.zero Rw.cusp) :
     Rw.slim.rowSet (Rw.neighbourIndex G) ⊆
       (⋃ i, range (Rw.zero.piece i).map) ∪ ⋃ b, range (Rw.cusp.piece b).map := by
@@ -235,7 +235,7 @@ theorem FC39RowsV2.rowSet_neighbourIndex_subset (Rw : FC39RowsV2 W E)
 
 section Seams
 
-variable {Rw : FC39RowsV2 W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
+variable {Rw : Rows W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
   {O : PortLayer W E V} {circ : CircleRegion W} {S : SeamLayer W V circ}
   {F : FaceLayer W E V S O} {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
 
@@ -247,12 +247,12 @@ theorem SeamFacesLink.sphereSlice_mem_relInt (L : SeamFacesLink Rw V VL O S F N)
     exact ⟨z, rfl⟩
   exact Rw.junctions.shared_removed _ h
 
-theorem SeamFacesLink.sphereSeam_target_disjoint_M2 (L : SeamFacesLink Rw V VL O S F N)
+theorem SeamFacesLink.sphereSeam_target_disjoint (L : SeamFacesLink Rw V VL O S F N)
     (c : Fin S.sphereSeamCount) :
     Disjoint (S.sphereSeam c).collar.target (regionM2 Rw.slim) := by
   rw [Set.disjoint_left]
   intro x hx hxM
-  obtain ⟨z, s, hs1, hs2, rfl⟩ := sphereSeam_exists_of_mem_target_FIX2 (S.sphereSeam c) hx
+  obtain ⟨z, s, hs1, hs2, rfl⟩ := sphereSeam_exists_of_mem_target (S.sphereSeam c) hx
   rcases lt_trichotomy s 0 with hs | rfl | hs
   · have hI := S.sphereSeam_mem_interior_side c true z
       (show s ∈ seamOpenSideInterval true from ⟨hs1, hs⟩)
@@ -284,7 +284,7 @@ theorem SeamFacesLink.exists_sphere_slimSide_removed (L : SeamFacesLink Rw V VL 
   obtain ⟨b, hb, -⟩ := L.sphere_owner c
   exact ⟨b, hb, fun z s hs => L.sphere_slimSide_removed c hb z hs⟩
 
-theorem SeamFacesLink.sphere_neighbourSide_not_mem_M1 (L : SeamFacesLink Rw V VL O S F N)
+theorem SeamFacesLink.sphere_neighbourSide_not_mem (L : SeamFacesLink Rw V VL O S F N)
     (c : Fin S.sphereSeamCount) {b : Bool}
     (hb : VL.index (S.sphereSide c b) =
       Rw.neighbourIndex (Rw.sharedNeighbour (L.sphereEquiv c).1))
@@ -298,7 +298,7 @@ end Seams
 
 section TorusSeams
 
-variable {Rw : FC39RowsV2 W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
+variable {Rw : Rows W E} {V : VertexLayer W} {VL : VertexModelLink Rw V}
   {O : PortLayer W E V} {circ : CircleRegion W} {S : SeamLayer W V circ}
   {F : FaceLayer W E V S O} {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
 
@@ -319,7 +319,7 @@ theorem SeamFacesLink.torusSeam_mem_interior_side (L : SeamFacesLink Rw V VL O S
     (c : Fin S.torusSeamCount) (b : Bool) (t : Torus) {s : ℝ}
     (hs : s ∈ seamOpenSideInterval b) :
     (S.torusSeam c).collar (t, s) ∈ interior (V.vertex (L.torusOwner c b)).image := by
-  refine interior_maximal ?_ (torusSeam_isOpen_side_FIX2 (S.torusSeam c) b)
+  refine interior_maximal ?_ (torusSeam_isOpen_side (S.torusSeam c) b)
     ⟨(t, s), ⟨mem_univ _, hs⟩, rfl⟩
   rintro _ ⟨⟨t', s'⟩, ⟨-, hs'⟩, rfl⟩
   exact L.torusSeam_mem_side c b t' (seamOpenSideInterval_subset b hs')
@@ -332,12 +332,12 @@ theorem SeamFacesLink.torusSlice_mem_relInt (L : SeamFacesLink Rw V VL O S F N)
     exact ⟨t, rfl⟩
   exact Rw.junctions.shared_removed _ h
 
-theorem SeamFacesLink.torusSeam_target_disjoint_M2 (L : SeamFacesLink Rw V VL O S F N)
+theorem SeamFacesLink.torusSeam_target_disjoint (L : SeamFacesLink Rw V VL O S F N)
     (c : Fin S.torusSeamCount) :
     Disjoint (S.torusSeam c).collar.target (regionM2 Rw.slim) := by
   rw [Set.disjoint_left]
   intro x hx hxM
-  obtain ⟨t, s, hs1, hs2, rfl⟩ := torusSeam_exists_of_mem_target_FIX2 (S.torusSeam c) hx
+  obtain ⟨t, s, hs1, hs2, rfl⟩ := torusSeam_exists_of_mem_target (S.torusSeam c) hx
   rcases lt_trichotomy s 0 with hs | rfl | hs
   · have hI := L.torusSeam_mem_interior_side c true t
       (show s ∈ seamOpenSideInterval true from ⟨hs1, hs⟩)
@@ -369,7 +369,7 @@ theorem SeamFacesLink.exists_torus_slimSide_removed (L : SeamFacesLink Rw V VL O
   obtain ⟨b, hb, -⟩ := L.torus_owner c
   exact ⟨b, hb, fun t s hs => L.torus_slimSide_removed c hb t hs⟩
 
-theorem SeamFacesLink.torus_neighbourSide_not_mem_M1 (L : SeamFacesLink Rw V VL O S F N)
+theorem SeamFacesLink.torus_neighbourSide_not_mem (L : SeamFacesLink Rw V VL O S F N)
     (c : Fin S.torusSeamCount) {b : Bool}
     (hb : VL.index (L.torusOwner c b) =
       Rw.neighbourIndex (Rw.sharedNeighbour (L.torusEquiv c).1))
@@ -381,4 +381,4 @@ theorem SeamFacesLink.torus_neighbourSide_not_mem_M1 (L : SeamFacesLink Rw V VL 
 
 end TorusSeams
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

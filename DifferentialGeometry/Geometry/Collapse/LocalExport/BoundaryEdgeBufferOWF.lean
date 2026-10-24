@@ -29,10 +29,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnB.continuous_edgeBCoord_OWF
+theorem LocalPacketsOnB.continuous_edgeBCoord
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) :
-    Continuous (F.edgeB.coord_BAUGA j) := by
+    Continuous (F.edgeB.coord j) := by
   rw [F.edgeB.coord_BAUGA_of_mem hj]
   unfold EdgeFamilyOn.coord_BCG1
   let C := F.edgeB.chart j hj
@@ -53,43 +53,42 @@ theorem LocalPacketsOnB.continuous_edgeBHeight_OWF
     Continuous (fun y => F.edgeB.smoothing y / ρ y) :=
   F.edgeB.lipschitz_smoothing.continuous.div F.lipschitz_scale.continuous (fun y => (hρ y).ne')
 
-theorem LocalPacketsOnB.isOpen_edgeBSource_OWF
+theorem LocalPacketsOnB.isOpen_edgeBSource
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) :
-    IsOpen {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord_BAUGA j p| < 5 * Δ ∧
+    IsOpen {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord j p| < 5 * Δ ∧
       F.edgeB.smoothing p / ρ p < 5 * Δ} :=
-  isOpen_ball.inter ((isOpen_lt (continuous_abs.comp (F.continuous_edgeBCoord_OWF hj))
+  isOpen_ball.inter ((isOpen_lt (continuous_abs.comp (F.continuous_edgeBCoord hj))
     continuous_const).inter (isOpen_lt F.continuous_edgeBHeight_OWF continuous_const))
 
-theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
+theorem LocalPacketsOnB.edgeB_buffer [ProperSpace X]
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) {j : X} (hj : j ∈ F.edgeB.centres) :
-    let Y : Set X := {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord_BAUGA j p| < 5 * Δ ∧
+    let Y : Set X := {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord j p| < 5 * Δ ∧
       F.edgeB.smoothing p / ρ p < 5 * Δ}
     Y ⊆ ball j (8 * Δ * ρ j) ∧
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.edgeB.coord_BAUGA j) Y ∧
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (F.edgeB.coord j) Y ∧
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ F.edgeB.smoothing ρ) Y ∧
     (∀ p ∈ Y, ∃ w : TangentSpace 𝓘(ℝ, E3) p, g.inner p w w = ρ j ^ 2 ∧
-      99 / 100 < mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord_BAUGA j) p w) ∧
+      99 / 100 < mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord j) p w) ∧
     ∃ Q : Set X, IsCompact Q ∧ Q ⊆ Y ∧
-      {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord_BAUGA j p| < 21 / 5 * Δ ∧
+      {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord j p| < 21 / 5 * Δ ∧
         F.edgeB.smoothing p / ρ p < 21 / 5 * Δ} ⊆ interior Q := by
   intro Y
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hrj := hρ j
-  have hcoordc := F.continuous_edgeBCoord_OWF hj
+  have hcoordc := F.continuous_edgeBCoord hj
   have htc := F.continuous_edgeBHeight_OWF
   have hencl := fun {x : X} {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 5)
-      (hx : x ∈ ball j (100 * Δ * ρ j)) (hfx : |F.edgeB.coord_BAUGA j x| ≤ a * Δ)
+      (hx : x ∈ ball j (100 * Δ * ρ j)) (hfx : |F.edgeB.coord j x| ≤ a * Δ)
       (htx : F.edgeB.smoothing x / ρ x ≤ a * Δ) =>
-    F.edgeB_enclosure_BCF2K hΔ0 hμ hτ hlam hj ha0 ha hx hfx htx
+    F.edgeB_enclosure hΔ0 hμ hτ hlam hj ha0 ha hx hfx htx
   have hY8 : Y ⊆ ball j (8 * Δ * ρ j) := fun p hp =>
     (hencl (by norm_num) le_rfl hp.1 hp.2.1.le hp.2.2.le).1
-  refine ⟨hY8, (F.edgeB.contMDiffOn_coord_BAUGA hj).mono fun p hp => hp.1, ?_, ?_, ?_⟩
-  ·
-    intro p hp
+  refine ⟨hY8, (F.edgeB.contMDiffOn_coord hj).mono fun p hp => hp.1, ?_, ?_, ?_⟩
+  · intro p hp
     refine ContMDiffAt.contMDiffWithinAt ?_
     rcases lt_or_ge (F.edgeB.smoothing p / ρ p) Δ with hlow | hhigh
     · have hev : ∀ᶠ y in 𝓝 p, F.edgeB.smoothing y / ρ y < Δ :=
@@ -99,7 +98,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
         unfold edgeRowHeight
         rw [edgeSublevelProfile_eq_zero (by rw [div_le_iff₀ hΔ0]; linarith only [hy]), mul_zero]
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
-    · have ht := F.edgeB.contMDiffAt_height_of_collar_BAUGA hj hp.1
+    · have ht := F.edgeB.contMDiffAt_height_of_collar hj hp.1
         (by linarith only [hp.2.1, hΔ0])
         (by linarith only [hhigh, hΔ0]) (by linarith only [hp.2.2, hΔ0])
       have hH : edgeRowHeight Δ F.edgeB.smoothing ρ =
@@ -107,9 +106,8 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
       rw [hH]
       exact contMDiffAt_const.mul
         (contDiff_edgeSublevelProfile.comp_contMDiffAt (ht.div_const Δ))
-  ·
-    intro p hp
-    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hp.1
+  · intro p hp
+    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hp.1
     have hcen := F.edgeB.chart_center j hj
     rw [F.edgeB.coord_BAUGA_of_mem hj]
     unfold EdgeFamilyOn.coord_BCG1
@@ -154,8 +152,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     · refine lt_of_le_of_lt ?_ hlt
       rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
       nlinarith
-  ·
-    let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |F.edgeB.coord_BAUGA j p| ≤ 21 / 5 * Δ ∧
+  · let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |F.edgeB.coord j p| ≤ 21 / 5 * Δ ∧
       F.edgeB.smoothing p / ρ p ≤ 21 / 5 * Δ}
     have hQc : IsClosed Qb :=
       (isClosed_le (continuous_id.dist continuous_const) continuous_const).inter
@@ -167,7 +164,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     refine ⟨Qb, hQk, fun p hp =>
       ⟨mem_ball.mpr (by nlinarith only [hp.1, mul_pos hΔ0 hrj]),
         by linarith only [hp.2.1, hΔ0], by linarith only [hp.2.2, hΔ0]⟩, fun p hp => ?_⟩
-    let O : Set X := {p | dist p j < 7 * Δ * ρ j ∧ |F.edgeB.coord_BAUGA j p| < 21 / 5 * Δ ∧
+    let O : Set X := {p | dist p j < 7 * Δ * ρ j ∧ |F.edgeB.coord j p| < 21 / 5 * Δ ∧
       F.edgeB.smoothing p / ρ p < 21 / 5 * Δ}
     have hO : IsOpen O :=
       (isOpen_lt (continuous_id.dist continuous_const) continuous_const).inter
@@ -180,14 +177,14 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     exact interior_maximal (fun y (hy : y ∈ O) => (⟨hy.1.le, hy.2.1.le, hy.2.2.le⟩ : y ∈ Qb)) hO
       hpO
 
-theorem LocalPacketsOnBF.edgeB_smoothDisk_OWF
+theorem LocalPacketsOnBF.edgeB_smoothDisk
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.edgeB.centres) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
-      range φ = {p | p ∈ ball j (100 * Δ * ρ j) ∧ F.edgeB.coord_BAUGA j p = 0 ∧
+      range φ = {p | p ∈ ball j (100 * Δ * ρ j) ∧ F.edgeB.coord j p = 0 ∧
         edgeRowHeight Δ F.edgeB.smoothing ρ p ≤ 4 * Δ} ∧
       range (φ ∘ cellBoundaryInclusion 2) = {p | p ∈ ball j (100 * Δ * ρ j) ∧
-        F.edgeB.coord_BAUGA j p = 0 ∧ edgeRowHeight Δ F.edgeB.smoothing ρ p = 4 * Δ} := by
+        F.edgeB.coord j p = 0 ∧ edgeRowHeight Δ F.edgeB.smoothing ρ p = 4 * Δ} := by
   have hrj := hρ j
   have hq : ∀ y, F.edgeB.smoothing y / ρ j / (ρ y / ρ j) = F.edgeB.smoothing y / ρ y :=
     fun y => by
@@ -204,7 +201,7 @@ theorem LocalPacketsOnBF.edgeB_smoothDisk_OWF
     constructor <;> intro h <;> linarith only [h]
   have hD := F.edgeDiskB j hj
   have hcc := F.edgeB.chart_center j hj
-  set η := F.edgeB.coord_BAUGA j with hηdef
+  set η := F.edgeB.coord j with hηdef
   have hc0 : η = F.edgeB.coord_BCG1 j hj := F.edgeB.coord_BAUGA_of_mem hj
   let c := F.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -224,7 +221,7 @@ theorem LocalPacketsOnBF.edgeB_smoothDisk_OWF
     have hcen : P.center = j := (congrArg EdgeChart.center hP).trans hcc
     rw [hcen, ← hball y]
     rfl
-  obtain ⟨φ, hφ, hr, hb⟩ := P.exists_smoothDisk_EFE hΔ
+  obtain ⟨φ, hφ, hr, hb⟩ := P.exists_smoothDisk hΔ
   refine ⟨φ, hφ, ?_, ?_⟩
   · rw [hr, hH, hPc]
     ext y

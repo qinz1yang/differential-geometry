@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
 import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 import DifferentialGeometry.Topology.PartitionOfUnity
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 noncomputable section
 

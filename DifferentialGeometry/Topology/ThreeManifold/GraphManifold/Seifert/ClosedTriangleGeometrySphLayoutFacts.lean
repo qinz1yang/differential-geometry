@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -25,11 +26,11 @@ theorem eps_eq : K.σ.eps = -1 := by
 
 theorem norm_rotOne (z : ℂ) : ‖K.σ.rotOne z‖ = ‖discV K.σ.vertexOne z‖ := by
   have h : ‖exp (-((K.σ.θ₃ : ℂ) * I))‖ = 1 := by
-    rw [← neg_mul, ← ofReal_neg, norm_exp_ofReal_mul_I]
+    rw [← neg_mul, ← ofReal_neg, _root_.Complex.norm_exp_ofReal_mul_I]
   rw [rotOne_eq_of_sph K.hσ, norm_mul, norm_neg, h, one_mul]
 
 theorem norm_rotTwo (z : ℂ) : ‖K.σ.rotTwo z‖ = ‖discV K.σ.vertexTwo z‖ := by
-  rw [rotTwo_eq_of_sph K.hσ, norm_mul, norm_neg, norm_exp_ofReal_mul_I, one_mul]
+  rw [rotTwo_eq_of_sph K.hσ, norm_mul, norm_neg, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem continuousOn_discV (v : ℂ) :
     ContinuousOn (discV v) {z | 1 + conj v * z ≠ 0} :=
@@ -160,7 +161,7 @@ theorem norm_pow_lt_seven {z : ℂ} (hz : z ∈ L.discThree) : ‖z‖ ^ K.σ.p�
   linarith
 
 theorem conj_mem_discTwo {z : ℂ} (hz : z ∈ L.discTwo) : conj z ∈ L.discTwo := by
-  have hv := conj_vertexTwo_sph K.σ
+  have hv := CompactShape.conj_vertexTwo_sph K.σ
   refine ⟨?_, ?_⟩
   · have h : 1 + conj K.σ.vertexTwo * conj z = conj (1 + conj K.σ.vertexTwo * z) := by
       rw [map_add, map_one, map_mul, conj_conj, hv]
@@ -169,7 +170,7 @@ theorem conj_mem_discTwo {z : ℂ} (hz : z ∈ L.discTwo) : conj z ∈ L.discTwo
   · rw [rotTwo_conj_sph K.hσ, norm_mul, norm_conj]
     have : ‖exp (2 * (K.σ.θ₂ : ℂ) * I)‖ = 1 := by
       rw [show 2 * (K.σ.θ₂ : ℂ) * I = ((2 * K.σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
-        norm_exp_ofReal_mul_I]
+        _root_.Complex.norm_exp_ofReal_mul_I]
     rw [this, one_mul]
     exact hz.2
 
@@ -187,7 +188,7 @@ theorem refl_one_mem_discOne {z : ℂ} (hz : z ∈ L.discOne) : K.σ.refl 1 z �
       change 1 + conj K.σ.vertexOne * (exp (2 * (K.σ.θ₃ : ℂ) * I) * conj z) = _
       set E := exp ((K.σ.θ₃ : ℂ) * I) with hE
       have hcE : conj E * E = 1 := by
-        rw [mul_comm, mul_conj, normSq_eq_norm_sq, hE, norm_exp_ofReal_mul_I]
+        rw [mul_comm, mul_conj, normSq_eq_norm_sq, hE, _root_.Complex.norm_exp_ofReal_mul_I]
         norm_num
       have h2 : exp (2 * (K.σ.θ₃ : ℂ) * I) = E * E := by rw [hE, ← exp_add]; ring_nf
       have hv : K.σ.vertexOne = (K.σ.sideTan K.σ.θ₁ K.σ.θ₃ K.σ.θ₂ : ℂ) * E := rfl

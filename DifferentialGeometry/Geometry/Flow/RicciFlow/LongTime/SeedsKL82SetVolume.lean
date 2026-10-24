@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem inner_le_exp_of_ricci_lower_CX11
+theorem inner_le_exp_of_ricci_lower
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) (x : M) (v : TangentSpace ThreeModel x)
@@ -61,7 +61,7 @@ theorem inner_le_exp_of_ricci_lower_CX11
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem setVolume_le_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
+theorem setVolume_le_exp_of_ricci_lower [SigmaCompactSpace M]
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) {A : Set M} (hA : MeasurableSet A)
@@ -72,7 +72,7 @@ theorem setVolume_le_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
         riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
   have hh := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
     (S.base.metric a) (S.base.metric b) (Real.exp_pos (2 * k * (b - a))) hA
-    (fun x hx v => inner_le_exp_of_ricci_lower_CX11 S hS hab hcar hreg x v
+    (fun x hx v => inner_le_exp_of_ricci_lower S hS hab hcar hreg x v
       (fun t ht => hRic t ht x hx v))
   have he : Real.sqrt (Real.exp (2 * k * (b - a)) ^ Module.finrank ℝ ThreeSpace) =
       Real.exp (3 * k * (b - a)) := by
@@ -82,7 +82,7 @@ theorem setVolume_le_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
     ring
   rwa [he] at hh
 
-theorem setVolume_ge_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
+theorem setVolume_ge_exp_of_ricci_lower [SigmaCompactSpace M]
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) {A : Set M} (hA : MeasurableSet A)
@@ -93,7 +93,7 @@ theorem setVolume_ge_exp_of_ricci_lower_CX11 [SigmaCompactSpace M]
       riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
   have hh := mul_le_mul'
     (le_refl (ENNReal.ofReal (Real.exp (-(3 * k * (b - a))))))
-    (setVolume_le_exp_of_ricci_lower_CX11 S hS hab hcar hreg hA hRic)
+    (setVolume_le_exp_of_ricci_lower S hS hab hcar hreg hA hRic)
   rwa [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
     ← Real.exp_add, neg_add_cancel, Real.exp_zero, ENNReal.ofReal_one, one_mul] at hh
 

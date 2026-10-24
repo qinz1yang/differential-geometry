@@ -6,7 +6,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.G
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand)

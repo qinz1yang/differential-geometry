@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion

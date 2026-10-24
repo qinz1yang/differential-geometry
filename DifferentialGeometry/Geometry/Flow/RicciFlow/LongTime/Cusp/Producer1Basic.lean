@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem hseam_of_decompositionPresentation_CPH {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem hseam_of_decompositionPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
     {D : TorusDecomposition M} (Pr : TorusDecomposition.DecompositionPresentation D) :
     ∀ s : Fin D.boundary.count, ∃ (k : Fin Pr.presentation.pairing.count)
       (e : Torus ≃ₜ Torus), ∀ x, D.reconstructionAtlas.torusInPrime D.reconstruction s x =
@@ -22,7 +23,7 @@ theorem hseam_of_decompositionPresentation_CPH {M : ConnectedClosedOrientedManif
   refine ⟨Pr.seamIndex s, Homeomorph.refl _, fun x => ?_⟩
   exact (Pr.seam_zero_eq s x).symm
 
-def portLoopMap_CPH {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
+def portLoopMap {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
     C(Torus, (postStage F.observation t).Carrier) :=
   ⟨fun x => L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).cuspMap q (x, halfZero)), by
@@ -37,9 +38,9 @@ def portLoopMap_CPH {L : LateCutFamily F K slices} (E : PersistentCuspExterior L
         (E.in_ball i t ht ⟨_, rfl⟩)
     exact (L.cores.smooth i t (E.after_cores.trans ht)).continuousOn.comp_continuous hc hmem⟩
 
-theorem portLoopMap_apply_CPH {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
+theorem portLoopMap_apply {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) (x : Torus) :
-    portLoopMap_CPH E i q t ht x =
+    portLoopMap E i q t ht x =
       L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).cuspMap q (x, halfZero)) := rfl
 
 end DifferentialGeometry.RicciFlow.LongTime

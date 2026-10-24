@@ -34,7 +34,7 @@ private theorem activeStage_eq_of_mem_CXJD5 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem hprotC_of_ceiling_CXJD
+theorem hprotC_of_ceiling
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -106,7 +106,7 @@ theorem hprotC_of_ceiling_CXJD
     add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (by linarith) hsR.le))
   let A' := A.restrictFirst (H.activeStage_mono haτI) (H.activeStage_mono hτIσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 H haT hσT has seedTrace y L hR hgood hQb
+  have hceil := scalar_le_two_mul_stopped_ceiling H haT hσT has seedTrace y L hR hgood hQb
     hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le) (by
       change (σ : ℝ) - H.time e.succ ≤ T / R
       linarith) hz A' (fun v hav hvt => (hgoodE v (haτI.trans hav) hvt hav).le.trans (hXle _))
@@ -117,11 +117,11 @@ theorem hprotC_of_ceiling_CXJD
     subst hm
     exact hceil τI le_rfl hτIσ
   have hA := key e.succ hact (h3.trans e.castSucc_lt_succ.le) h4
-  rw [stageMetric_succ_time_C11G] at hA
-  have hS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τI
+  rw [stageMetric_succ_time] at hA
+  have hS := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace τI
     (haS.trans haτI) (hτIσ.trans hσT) e.succ hact (h1.trans e.castSucc_lt_succ.le) h2
   change metricScalarAt (H.stageMetric e.succ (H.time e.succ)) _ ≤ _ at hS
-  rw [stageMetric_succ_time_C11G] at hS
+  rw [stageMetric_succ_time] at hS
   have hsc := fun b' => hscale e he b' haτ
   have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
   have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
@@ -136,7 +136,7 @@ theorem hprotC_of_ceiling_CXJD
   · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     linarith
 
-theorem exists_crossSlab_ceiling_CXJD :
+theorem exists_crossSlab_ceiling :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
@@ -190,7 +190,7 @@ theorem exists_crossSlab_ceiling_CXJD :
         metricScalarAt (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 H Tn aSeed a σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa z hz A hℓ hKℓ hℓr hKr
@@ -213,10 +213,10 @@ theorem exists_crossSlab_ceiling_CXJD :
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
       (Dcap := q.modelRadius - 1) (by linarith) w hw
     simpa only [sub_add_cancel] using h
-  exact scalar_le_two_mul_crossSlab_ceiling_CXJD hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT has
+  exact scalar_le_two_mul_crossSlab_ceiling hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT has
     y L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records
     hOld hcan (hacc.trans (min_le_right _ _)) hDm
-    (hprotC_of_ceiling_CXJD H haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
+    (hprotC_of_ceiling H haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
       haS haσ hσlast haL hdepth hz A records hDm hnc hscale)
     hzy hdσ hnum
 

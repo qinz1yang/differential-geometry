@@ -163,6 +163,64 @@ theorem exists_Icc_regular (D : RealTimeInterval) {t : Real}
     exists_Icc_mem_subset_of_mem_nhds (D.regular_isOpen.mem_nhds ht)
   exact ⟨a, b, Icc_mem_nhds_iff.mp hIcc, hsub⟩
 
+theorem exists_Icc_regular_enlargement (D : RealTimeInterval) {lo t : Real}
+    (hlo : lo < t) (hsub : Set.Icc lo t ⊆ D.regular) :
+    ∃ a c b : Real, a < c ∧ c < lo ∧ t < b ∧
+      Set.Icc a b ⊆ D.carrier ∧ Set.Ioo a b ⊆ D.regular := by
+  have hlo_reg : lo ∈ D.regular := hsub ⟨le_rfl, hlo.le⟩
+  have ht_reg : t ∈ D.regular := hsub ⟨hlo.le, le_rfl⟩
+  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds hlo_reg)
+  obtain ⟨η, hη, hηsub⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds ht_reg)
+  let a := lo - δ / 2
+  let b := t + η / 2
+  let c := (a + lo) / 2
+  have ha_lt_lo : a < lo := by dsimp only [a]; linarith
+  have ht_lt_b : t < b := by dsimp only [b]; linarith
+  have ha_ball : a ∈ Metric.ball lo δ := by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have hdist : a - lo = -(δ / 2) := by dsimp only [a]; ring
+    rw [hdist, abs_neg, abs_of_pos (by linarith : (0 : Real) < δ / 2)]
+    linarith
+  have hb_ball : b ∈ Metric.ball t η := by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have hdist : b - t = η / 2 := by dsimp only [b]; ring
+    rw [hdist, abs_of_pos (by linarith : (0 : Real) < η / 2)]
+    linarith
+  have ha_reg : a ∈ D.regular := hδsub ha_ball
+  have hb_reg : b ∈ D.regular := hηsub hb_ball
+  have hregular : Set.Ioo a b ⊆ D.regular := by
+    intro u hu
+    by_cases hul : u < lo
+    · apply hδsub
+      rw [Metric.mem_ball, Real.dist_eq]
+      have hdist : u - lo < 0 := by linarith
+      rw [abs_of_neg hdist]
+      have ha_eq : a = lo - δ / 2 := rfl
+      linarith only [hu.1, ha_eq, hδ, hdist]
+    · have hlu : lo ≤ u := le_of_not_gt hul
+      by_cases hut : u ≤ t
+      · exact hsub ⟨hlu, hut⟩
+      · have htu : t < u := lt_of_not_ge hut
+        apply hηsub
+        rw [Metric.mem_ball, Real.dist_eq]
+        rw [abs_of_pos (by linarith : (0 : Real) < u - t)]
+        have hb_eq : b = t + η / 2 := rfl
+        linarith only [hu.2, hb_eq, hη]
+  refine ⟨a, c, b, ?_, ?_, ht_lt_b, ?_, hregular⟩
+  · dsimp only [c]
+    linarith
+  · dsimp only [c]
+    linarith
+  · intro u hu
+    by_cases hua : u = a
+    · subst u
+      exact D.regular_subset ha_reg
+    · by_cases hub : u = b
+      · subst u
+        exact D.regular_subset hb_reg
+      · exact D.regular_subset (hregular ⟨lt_of_le_of_ne hu.1 (Ne.symm hua),
+          lt_of_le_of_ne hu.2 hub⟩)
+
 def timeShift (D : RealTimeInterval) (τ : Real) : RealTimeInterval where
   carrier := {s : Real | s + τ ∈ D.carrier}
   regular := {s : Real | s + τ ∈ D.regular}
@@ -179,6 +237,55 @@ def timeShift (D : RealTimeInterval) (τ : Real) : RealTimeInterval where
     simpa [Set.preimage] using
       (continuous_id.add continuous_const).continuousAt.preimage_mem_nhds
         (D.regular_mem_nhds hs)
+
+private theorem mapAffine_image_eq_preimage (a b : Real) (hb : 0 < b) (S : Set Real) :
+    (fun s : Real => a + s / b) '' S = {t : Real | b * (t - a) ∈ S} := by
+  ext t
+  constructor
+  · rintro ⟨s, hs, rfl⟩
+    change b * ((a + s / b) - a) ∈ S
+    have hcancel : b * ((a + s / b) - a) = s := by
+      field_simp [ne_of_gt hb]
+      ring
+    rwa [hcancel]
+  · intro ht
+    refine ⟨b * (t - a), ht, ?_⟩
+    field_simp [ne_of_gt hb]
+    ring
+
+noncomputable def mapAffine (D : RealTimeInterval) (a b : Real) (hb : 0 < b) :
+    RealTimeInterval where
+  carrier := (fun s : Real => a + s / b) '' D.carrier
+  regular := (fun s : Real => a + s / b) '' D.regular
+  initial := a + D.initial / b
+  initial_mem := ⟨D.initial, D.initial_mem, rfl⟩
+  regular_subset := by
+    rintro t ⟨s, hs, rfl⟩
+    exact ⟨s, D.regular_subset hs, rfl⟩
+  regular_isOpen := by
+    rw [mapAffine_image_eq_preimage a b hb]
+    exact D.regular_isOpen.preimage (continuous_const.mul (continuous_id.sub continuous_const))
+  regular_mem_nhds := by
+    rintro t ⟨s, hs, rfl⟩
+    rw [mapAffine_image_eq_preimage a b hb]
+    have hmaps : b * (s / b) = s := by
+      field_simp [ne_of_gt hb]
+    have hcont : ContinuousAt (fun t : Real => b * (t - a)) (a + s / b) :=
+      (continuous_const.mul (continuous_id.sub continuous_const)).continuousAt
+    have hpre := hcont.preimage_mem_nhds (by simpa [hmaps] using D.regular_mem_nhds hs)
+    simpa [Set.preimage, hmaps] using hpre
+
+@[simp] theorem mapAffine_carrier (D : RealTimeInterval) (a b : Real) (hb : 0 < b) :
+    (D.mapAffine a b hb).carrier = (fun s : Real => a + s / b) '' D.carrier := by
+  rfl
+
+@[simp] theorem mapAffine_regular (D : RealTimeInterval) (a b : Real) (hb : 0 < b) :
+    (D.mapAffine a b hb).regular = (fun s : Real => a + s / b) '' D.regular := by
+  rfl
+
+@[simp] theorem mapAffine_initial (D : RealTimeInterval) (a b : Real) (hb : 0 < b) :
+    (D.mapAffine a b hb).initial = a + D.initial / b := by
+  rfl
 
 @[simp] theorem timeShift_carrier (D : RealTimeInterval) (τ : Real) :
     (D.timeShift τ).carrier = {s : Real | s + τ ∈ D.carrier} := by
@@ -254,6 +361,81 @@ def closedOpen (a b : Real) (hab : a < b) : RealTimeInterval where
   regular_mem_nhds := by
     intro t ht
     exact Ico_mem_nhds ht.1 ht.2
+
+theorem ext {D D' : RealTimeInterval}
+    (hcarrier : D.carrier = D'.carrier)
+    (hregular : D.regular = D'.regular)
+    (hinitial : D.initial = D'.initial) :
+    D = D' := by
+  cases D with
+  | mk c r i hi hs ho hn =>
+      cases D' with
+      | mk c' r' i' hi' hs' ho' hn' =>
+          subst hcarrier
+          subst hregular
+          subst hinitial
+          rfl
+
+theorem mapAffine_closedOpen {a b c d : Real} (hcd : c < d) (hb : 0 < b) :
+    (closedOpen c d hcd).mapAffine a b hb =
+      closedOpen (a + c / b) (a + d / b)
+        (by linarith [div_lt_div_of_pos_right hcd hb]) := by
+  apply ext
+  · rw [mapAffine_carrier, closedOpen, closedOpen]
+    ext t
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      exact ⟨by linarith [div_le_div_of_nonneg_right hs.1 hb.le],
+        by linarith [div_lt_div_of_pos_right hs.2 hb]⟩
+    · intro ht
+      refine ⟨b * (t - a), ⟨?_, ?_⟩, ?_⟩
+      · have h := mul_le_mul_of_nonneg_left ht.1 hb.le
+        field_simp [ne_of_gt hb] at h
+        linarith
+      · have h := mul_lt_mul_of_pos_left ht.2 hb
+        field_simp [ne_of_gt hb] at h
+        linarith
+      · field_simp [ne_of_gt hb]
+        ring
+  · rw [mapAffine_regular, closedOpen, closedOpen]
+    ext t
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      exact ⟨by linarith [div_lt_div_of_pos_right hs.1 hb],
+        by linarith [div_lt_div_of_pos_right hs.2 hb]⟩
+    · intro ht
+      refine ⟨b * (t - a), ⟨?_, ?_⟩, ?_⟩
+      · have h := mul_lt_mul_of_pos_left ht.1 hb
+        field_simp [ne_of_gt hb] at h
+        linarith
+      · have h := mul_lt_mul_of_pos_left ht.2 hb
+        field_simp [ne_of_gt hb] at h
+        linarith
+      · field_simp [ne_of_gt hb]
+        ring
+  · rfl
+
+theorem mapAffine_one_eq_timeShift (D : RealTimeInterval) (a : Real) :
+    D.mapAffine a 1 zero_lt_one = D.timeShift (-a) := by
+  apply ext
+  · rw [mapAffine_carrier, timeShift_carrier]
+    ext t
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      simpa using hs
+    · intro ht
+      refine ⟨t - a, ?_, by ring⟩
+      simpa [sub_eq_add_neg] using ht
+  · rw [mapAffine_regular, timeShift_regular]
+    ext t
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      simpa using hs
+    · intro ht
+      refine ⟨t - a, ?_, by ring⟩
+      simpa [sub_eq_add_neg] using ht
+  · simp only [mapAffine_initial, timeShift_initial]
+    ring
 
 theorem timeShift_closedOpen_carrier
     {a b : Real} (hab : a < b) :

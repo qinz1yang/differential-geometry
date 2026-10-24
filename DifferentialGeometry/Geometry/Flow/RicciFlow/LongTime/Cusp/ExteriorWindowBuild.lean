@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -17,25 +18,25 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {τ₀ : ℝ}
 
-def smoothDatum_ofPatches_CPD7 {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
+def smoothDatum_ofPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (p : ∀ k, PersistentModelPatch F Hm T₀ α domain f τ₀ (c k)) (N : ℕ)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ) (hJo : IsOpen J)
     (hJ : ∀ k, J ⊆ Ioo (p k).a (p k).b ∩ Ioi T₀)
     (F' L' : Fin ((F.observation.history N).eventCount + 1)) (hFL' : F' ≤ L')
-    (hF : ∀ k, embIdx_CPD6 (towerEmb_CPD6 F.observation (p k).n N (hN k)).le (p k).first ≤ F')
-    (hL : ∀ k, L' ≤ embIdx_CPD6 (towerEmb_CPD6 F.observation (p k).n N (hN k)).le (p k).last)
+    (hF : ∀ k, embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).first ≤ F')
+    (hL : ∀ k, L' ≤ embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).last)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
       F' ≤ (F.observation.history N).activeStage ⟨t, h0, h1⟩ ∧
       (F.observation.history N).activeStage ⟨t, h0, h1⟩ ≤ L') :
-    SmoothDatum_CPD7 F.observation T₀ f N J (⋃ k, ((p k).neighborhood : Set Hm.Carrier))
+    SmoothDatum F.observation T₀ f N J (⋃ k, ((p k).neighborhood : Set Hm.Carrier))
       F' L' hFL' :=
-  SmoothDatum_CPD7.glue (fun k => ((p k).neighborhood : Set Hm.Carrier))
+  SmoothDatum.glue (fun k => ((p k).neighborhood : Set Hm.Carrier))
     (fun k => (p k).neighborhood.isOpen)
     (fun k =>
-      (((patchSmoothDatum_CPD7 (p k) N (hN k)).mono (hJ k) hJo subset_rfl).restrictRange hFL'
+      (((patchSmoothDatum (p k) N (hN k)).mono (hJ k) hJo subset_rfl).restrictRange hFL'
         (hF k) (hL k) (fun t ht => hst t
-          ((((patchSmoothDatum_CPD7 (p k) N (hN k)).mono (hJ k) hJo subset_rfl).hJ t ht).2.1)
-          ((((patchSmoothDatum_CPD7 (p k) N (hN k)).mono (hJ k) hJo subset_rfl).hJ t ht).2.2) ht)))
+          ((((patchSmoothDatum (p k) N (hN k)).mono (hJ k) hJo subset_rfl).hJ t ht).2.1)
+          ((((patchSmoothDatum (p k) N (hN k)).mono (hJ k) hJo subset_rfl).hJ t ht).2.2) ht)))
 
 end Lemma1
 
@@ -43,7 +44,7 @@ section Global
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem basepoint_mem_domain_CPD7 (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
+theorem basepoint_mem_domain (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
     {t : ℝ} (ht : cores.start ≤ t) : (cores.model i).basepoint ∈ cores.domain i t := by
   apply cores.advertised_ball i t ht
   have hpos := inv_pos.mpr (cores.accuracy_pos t ht)
@@ -52,12 +53,12 @@ theorem basepoint_mem_domain_CPD7 (cores : PersistentHyperbolicCores F K) (i : F
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hpos
 
-theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
+theorem exists_smoothWindow (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ}
     (hτ₀ : cores.start < τ₀) (S : ∀ i, Set (cores.model i).Carrier) (hS : ∀ i, IsCompact (S i))
     (hdom : ∀ i, S i ⊆ cores.domain i τ₀) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
       (J : Set ℝ) (U : ∀ i, Set (cores.model i).Carrier)
-      (_ : ∀ i, SmoothDatum_CPD7 F.observation cores.start (cores.map i) N J (U i) Fs Ls hFL),
+      (_ : ∀ i, SmoothDatum F.observation cores.start (cores.map i) N J (U i) Fs Ls hFL),
       τ₀ ∈ J ∧ IsOpen J ∧ J ⊆ Ioi cores.start ∧ J.OrdConnected ∧ (∀ i, IsOpen (U i)) ∧
       (∀ i, S i ⊆ U i) ∧ (∀ i, ∀ t ∈ J, ∀ (_ : cores.start ≤ t), U i ⊆ cores.domain i t) ∧
       (∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon) ∧
@@ -69,7 +70,7 @@ theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ 
     with hS'def
   have hS'c : ∀ i, IsCompact (S' i) := fun i => (hS i).insert _
   have hS'd : ∀ i, S' i ⊆ cores.domain i τ₀ := fun i =>
-    insert_subset (basepoint_mem_domain_CPD7 cores i hτ₀.le) (hdom i)
+    insert_subset (basepoint_mem_domain cores i hτ₀.le) (hdom i)
   have hex : ∀ i (y : (cores.model i).Carrier), y ∈ S' i →
       ∃ _ : PersistentModelPatch F (cores.model i) cores.start cores.accuracy (cores.domain i)
         (cores.map i) τ₀ y, True := fun i y hy =>
@@ -102,9 +103,9 @@ theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ 
     refine ⟨(cores.start_pos.trans ht.1.1).le, ?_⟩
     rw [F.observation.horizon_eq]; exact ht.1.2.le
   let Fk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx_CPD6 (towerEmb_CPD6 F.observation (pk k).n N (hN k)).le (pk k).first
+    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).first
   let Lk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx_CPD6 (towerEmb_CPD6 F.observation (pk k).n N (hN k)).le (pk k).last
+    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).last
   let Fs := Finset.univ.sup Fk
   let Ls := Finset.univ.inf Lk
   have hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
@@ -112,8 +113,8 @@ theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ 
       (F.observation.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls := by
     intro t h0 h1 ht
     refine ⟨Finset.sup_le fun k _ => ?_, Finset.le_inf fun k _ => ?_⟩
-    · exact ((patchSmoothDatum_CPD7 (pk k) N (hN k)).stages t (hJk k ht)).1
-    · exact ((patchSmoothDatum_CPD7 (pk k) N (hN k)).stages t (hJk k ht)).2
+    · exact ((patchSmoothDatum (pk k) N (hN k)).stages t (hJk k ht)).1
+    · exact ((patchSmoothDatum (pk k) N (hN k)).stages t (hJk k ht)).2
   have hFL : Fs ≤ Ls :=
     let h := hst τ₀ (hJh τ₀ hτJ).1 (hJh τ₀ hτJ).2 hτJ
     h.1.trans h.2
@@ -127,7 +128,7 @@ theorem exists_smoothWindow_CPD7 (cores : PersistentHyperbolicCores F K) {τ₀ 
   refine ⟨N, Fs, Ls, hFL, J, fun i => ⋃ k : {y // y ∈ T i}, ((pk ⟨i, k⟩).neighborhood : Set _),
     fun i => ?_, hτJ, hJo, fun t ht => ht.1.1, ?_, fun i => ?_, fun i => ?_, ?_, hJh, hst⟩
   · haveI := hne i
-    exact smoothDatum_ofPatches_CPD7 (F := F) (Hm := cores.model i) (T₀ := cores.start)
+    exact smoothDatum_ofPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
       (α := cores.accuracy) (domain := cores.domain i) (f := cores.map i) (τ₀ := τ₀)
       (ι := {y // y ∈ T i}) (fun k => k.1.1)
       (fun k : {y // y ∈ T i} => pk ⟨i, k⟩) N (fun k : {y // y ∈ T i} => hN ⟨i, k⟩) J hJo

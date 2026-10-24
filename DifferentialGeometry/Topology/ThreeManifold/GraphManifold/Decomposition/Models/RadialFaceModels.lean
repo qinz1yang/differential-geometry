@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 local instance carrierCharts_FaceModelsX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -63,7 +63,7 @@ theorem radialSharedParam_embedding : IsSmoothEmbedding torusModel carrier.model
   have he := (radialSharedParam_smooth.continuous.isClosedEmbedding hi).isEmbedding
   have hincl : IsSmoothEmbedding torusModel signedCollarModel ∞
       (fun t : Torus => (t, (0 : ℝ))) := Manifold.isSmoothEmbedding_prodMk_const _
-  apply isSmoothEmbedding_of_interior_GSF carrier radialSharedParam_smooth he
+  apply isSmoothEmbedding_of_interior carrier radialSharedParam_smooth he
   · intro t
     change Injective (mfderiv torusModel (𝓡∂ 3)
       (fun t : Torus => radialSharedCollar (t, 0)) t)
@@ -108,7 +108,7 @@ theorem radialSlim_boundary_height : (radialVertices.vertex (1 : Fin 2)).boundar
 theorem radialCuspSideData : ∃ ψ : Torus → cuspSet,
     IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ ψ ∧ range ψ = (cuspModelFace true).val ∧
       ∀ t, cuspToCarrier (ψ t) = radialSharedCollar (t, 0) := by
-  apply exists_sideParam_torus_GSF cuspPiece (cuspModelFace true) radialSharedParam_embedding
+  apply exists_sideParam_torus cuspPiece (cuspModelFace true) radialSharedParam_embedding
   · change range (fun t : Torus => radialSharedCollar (t, 0)) =
       cuspToCarrier '' range (cuspEnd true)
     rw [← range_comp]
@@ -121,7 +121,7 @@ theorem radialCuspSideData : ∃ ψ : Torus → cuspSet,
 theorem radialSlimSideData : ∃ ψ : Torus → slimSet,
     IsSmoothEmbedding torusModel (𝓡∂ 3) ∞ ψ ∧ range ψ = (slimModelFace false).val ∧
       ∀ t, slimToCarrier (ψ t) = radialSharedCollar (t, 0) := by
-  apply exists_sideParam_torus_GSF slimPiece (slimModelFace false) radialSharedParam_embedding
+  apply exists_sideParam_torus slimPiece (slimModelFace false) radialSharedParam_embedding
   · change range (fun t : Torus => radialSharedCollar (t, 0)) =
       slimToCarrier '' range (slimEnd false)
     rw [← range_comp]
@@ -157,4 +157,4 @@ theorem radialSlimSideParam_map (t : Torus) :
     slimToCarrier (radialSlimSideParam t) = radialSharedCollar (t, 0) :=
   (Classical.choose_spec radialSlimSideData).2.2 t
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

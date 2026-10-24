@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.J
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.First
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ section normedSpaceCompatibility
 attribute [-instance] InnerProductSpace.toNormedSpace
 
 open Bundle
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

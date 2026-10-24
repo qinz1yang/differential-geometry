@@ -164,7 +164,6 @@ theorem sphereCutZero_fold
 theorem sphereCutZero_ne
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
-
     (j : Fin 1) (t t' : ClosureSphere.{u}) :
     sphereCutZero c j true t ≠ sphereCutZero c j false t' := by
   intro h
@@ -959,7 +958,6 @@ theorem sphereCutHalfPatch_symm_signed (c : SphereCutSignedCollars W)
     exact congrArg Prod.fst (sphereCutHalfPatch_apply c hs hd j b p hp)
   rw [he]
   exact (c j).left_inv (sphereCutHalfSigned_source c hs j b p hp)
-
 
 theorem sphereCutSignedHalf_halfSigned (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     sphereCutSignedHalf b (sphereCutHalfSigned b p) = p := by

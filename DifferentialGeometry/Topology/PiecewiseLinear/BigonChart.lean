@@ -23,21 +23,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 theorem exists_section34BigonChart (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3)
-    (hop : Section34BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (s : SimplexIndex 𝒦 3)
+    (hop : BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
       (section34SplitDiskImage srcBd f₁) fblBd s) :
-    ∃ (w v : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    ∃ (w v : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
       (B B' Bb Dj Jd : Set M₂) (c : OpenPartialHomeomorph M₂ E3) (O : Set M₂)
       (k : OpenPartialHomeomorph E3 (Plane × ℝ)),
       IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ section34VertexBallImage srcBd f₁ w ∧
@@ -48,8 +48,8 @@ theorem exists_section34BigonChart (hh : IsEmbedding (U.domRestrict h))
       Dj ⊆ section34VertexBallImage srcBd f₁ w ∩
         frontier (⋃ z, section34VertexBallImage src f₁ z) ∧ Jd = B ∪ B' ∧
       (∀ s', Disjoint (Dj \ Jd) (fblBd s')) ∧
-      w ≠ v ∧ Section34Incident w.1 s.1 ∧ Section34Incident v.1 s.1 ∧
-      Section34Incident e.1 s.1 ∧
+      w ≠ v ∧ Incident w.1 s.1 ∧ Incident v.1 s.1 ∧
+      Incident e.1 s.1 ∧
       section34SplitDiskImage src f₁ e =
         section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ v ∧
       c ∈ (plGroupoid 3).maximalAtlas M₂ ∧ fbl s ⊆ c.source ∧
@@ -66,9 +66,9 @@ theorem exists_section34BigonChart (hh : IsEmbedding (U.domRestrict h))
         O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v) ∧
       Disjoint O (⋃ s' ≠ s, fbl s') ∧ Disjoint O (h '' simplexRim 𝒦 s.1) ∧
       (∀ e', e' ≠ e → Disjoint O (section34SplitDiskImage src f₁ e')) ∧
-      (∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+      (∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
         O ⊆ interior (H t.1)) ∧
-      (∀ z : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident z.1 s.1 →
+      (∀ z : VertexIndex 𝒦 𝒦', ¬ Incident z.1 s.1 →
         Disjoint O (section34VertexBallImage src f₁ z)) ∧
       c '' Dj ⊆ k.source ∧ k.source ⊆ c '' O ∧ c '' O ⊆ c.target ∧
       IsPiecewiseAffineOn k k.source ∧ IsPiecewiseAffineOn k.symm k.target ∧
@@ -128,7 +128,7 @@ theorem exists_section34BigonChart (hh : IsEmbedding (U.domRestrict h))
     hO₂rim.mono_left (fun _ hx => hx.2.1)
   have hOE : ∀ e', e' ≠ e → Disjoint O (section34SplitDiskImage src f₁ e') :=
     fun e' he' => (hO₁E e' he').mono_left inter_subset_left
-  have hOH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hOH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1) := fun t ht _ hx => hO₃H t ht hx.2.2
   have hforeign := hcut.disjoint_vertexBallImage_of_nonincident_of_local_pair hgraph
     hwi hvi hei hOV hOE

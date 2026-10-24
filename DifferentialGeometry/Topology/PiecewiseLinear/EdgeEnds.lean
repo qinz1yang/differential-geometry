@@ -14,12 +14,12 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
 theorem exists_section34_edge_ends
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd) :
-    ∃ ends : Section34EdgeIndex 𝒦 𝒦' →
-        Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦',
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
+    ∃ ends : EdgeIndex 𝒦 𝒦' →
+        VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦',
       ∀ e, (ends e).1 ≠ (ends e).2 ∧
         (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
         src (.splitDisk e) = src (.vertexBall (ends e).1) ∩

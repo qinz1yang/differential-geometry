@@ -1,8 +1,8 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Tensor.Exterior.Cotangent
-import DifferentialGeometry.Tensor.Exterior.Exact
+import DifferentialGeometry.Geometry.DifferentialForm.Cotangent
+import DifferentialGeometry.Geometry.DifferentialForm.Exact
 
 noncomputable section
 

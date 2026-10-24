@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem CuspEmbedding.exists_sublevel_embedding_torus_Icc_OCX {W : CompactCarrier.{u}}
+theorem CuspEmbedding.exists_sublevel_embedding_torus_Icc {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {F : W.Carrier → ℝ} {a r : ℝ} (har : a < r)
     (hF : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F)
@@ -48,12 +48,12 @@ theorem CuspEmbedding.exists_sublevel_embedding_torus_Icc_OCX {W : CompactCarrie
       exact hb.elim
     | withBoundary =>
       obtain ⟨Φ, hΦ, hrange, hΦF, hΦX⟩ :=
-        exists_boundarySublevel_embedding_of_boundary_param_OCX (m := 1) (J := torusModel)
-          (T := Topology.Torus) hdim halfCollarLinearEquiv_OCX (fun _ => halfCollarLinearEquiv_OCX_range)
+        exists_boundarySublevel_embedding_of_boundary_param (m := 1) (J := torusModel)
+          (T := Topology.Torus) hdim halfCollarLinearEquiv (fun _ => halfCollarLinearEquiv_OCX_range)
           har hF hreg hr (k := K + 1) (by omega) hj hjinj hjd hjbd hja hjrange
       exact ⟨Φ, hΦ, hrange, hΦF, fun p => (hmem _).symm.trans (hΦX p)⟩
 
-theorem CuspEmbedding.exists_sublevel_embedding_torus_unitIcc_OCX {W : CompactCarrier.{u}}
+theorem CuspEmbedding.exists_sublevel_embedding_torus_unitIcc {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {F : W.Carrier → ℝ} {a r : ℝ} (har : a < r)
     (hF : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F)
@@ -64,7 +64,7 @@ theorem CuspEmbedding.exists_sublevel_embedding_torus_unitIcc_OCX {W : CompactCa
         (∀ p, F (Φ p) = (r - a) * (p.2 : ℝ) + a) ∧ ∀ p, Φ p ∈ X ↔ (p.2 : ℝ) = 0 := by
   have : Fact (a < r) := ⟨har⟩
   obtain ⟨Φ, hΦ, hrange, hΦF, hΦX⟩ :=
-    e.exists_sublevel_embedding_torus_Icc_OCX har hF hreg hr hXa hbd
+    e.exists_sublevel_embedding_torus_Icc har hF hreg hr hXa hbd
   let R : Diffeomorph (torusModel.prod (𝓡∂ 1)) (torusModel.prod (𝓡∂ 1))
       (Topology.Torus × Icc (0 : ℝ) 1) (Topology.Torus × Icc a r) ∞ :=
     (Diffeomorph.refl torusModel Topology.Torus ∞).prodCongr
@@ -89,7 +89,7 @@ theorem CuspEmbedding.exists_sublevel_embedding_torus_unitIcc_OCX {W : CompactCa
       rw [h]
       ring
 
-theorem CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc_embedding_OCX
+theorem CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc_embedding
     {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {F : W.Carrier → ℝ} {a r : ℝ} (har : a < r)
@@ -127,8 +127,8 @@ theorem CuspEmbedding.exists_sublevel_diffeomorph_torus_Icc_embedding_OCX
       exact hb.elim
     | withBoundary =>
       obtain ⟨cs, hm, hval, hiff, D, hDF, hDX, hemb⟩ :=
-        exists_boundarySublevel_product_embedding_full_OCX (m := 1) (J := torusModel)
-          (T := Topology.Torus) hdim halfCollarLinearEquiv_OCX (fun _ => halfCollarLinearEquiv_OCX_range)
+        exists_boundarySublevel_product_embedding_full (m := 1) (J := torusModel)
+          (T := Topology.Torus) hdim halfCollarLinearEquiv (fun _ => halfCollarLinearEquiv_OCX_range)
           har hF hreg hr (k := K + 1) (by omega) hj hjinj hjd hjbd hja hjrange
       exact ⟨cs, hm, hval, fun y => (hiff y).trans (or_congr_left (hmem y.1)), D, hDF,
         fun p => (hmem _).symm.trans (hDX p), hemb⟩

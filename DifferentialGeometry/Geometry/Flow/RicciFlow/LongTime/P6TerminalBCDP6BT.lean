@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -24,14 +26,14 @@ private theorem radius_div_le_of_four_mul_le_P6BT {r L s : ℝ}
     2 * r * (2 * s) = (4 * r) * s := by ring
     _ ≤ L * s := mul_le_mul_of_nonneg_right h hs.le
 
-theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocBCD_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cd : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -79,7 +81,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -131,7 +133,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hpinch :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -169,7 +171,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hderiv :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -202,14 +204,14 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∃ qd : ℝ, qd ≤ Cd * R k ∧
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).EventSlabsDerivative Cder qd
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).EventSlabsDerivative Cder qd
             (i k).castSucc ∧
           ((Kh k).event (i k)).incoming.DerivativeBoundBefore Cder qd ((Kh k).time (i k).succ) ∧
           ((Kh k).event (i k)).incoming.GradientBoundBefore Cgrad qd ((Kh k).time (i k).succ))
     (hkappa :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -253,7 +255,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -293,7 +295,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.terminal_scalar_bound_P6BT hεle κ C1 C2 hκ Cder Cgrad hphi A hA
+    RetainedCoreHistory.terminal_scalar_bound hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cd)
   refine ⟨2 * Q, mul_pos zero_lt_two (lt_of_lt_of_le zero_lt_one hQ), ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
@@ -338,14 +340,14 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Kh k).time_strictMono Fin.castSucc_lt_succ
   have hσT : (σ k : ℝ) ≤ Tn k := Subtype.coe_le_coe.mpr (hsT k)
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
-    (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (haσ.trans_eq hσs)
+    (Kh k).activeStage_le_castSucc (i k) (aSeed k) (haσ.trans_eq hσs)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (hcs.trans_le (hσs.symm.trans_le hσT)).le
   have hRx :=
     (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
       (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
-      (((Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq).symm.trans (hRdef k).symm)
+      (((Kh k).scalar_eq_of_heq (i k) (hi k) hq).symm.trans (hRdef k).symm)
   have hq4 : 4 * R k ≤ max 4 Cd * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
   have hqd' : qd ≤ max 4 Cd * R k :=
@@ -355,15 +357,15 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     radius_div_le_of_four_mul_le_P6BT hsR ((le_max_left _ _).trans hLk)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos zero_lt_two hsR)
-  have hCN := @RetainedCoreHistory.eventually_witness_of_hwin_P6BT
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k)
+  have hCN := @RetainedCoreHistory.eventually_witness_of_hwin
+    ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k)
     ε C1 C2 Ctime (Tn k) (aSeed k) (σ k) (haT k) (pT k) (seedTrace k) (hsT k) (has k) (hi k)
     (y k) (R k) (L k) hRk hLpos haσ (hgood k) h1 h2 p'
     (hmk p' q hq hcross h1 h2 _ hδ) (2 * Rad / Real.sqrt (R k)) (max 4 Cd * R k) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ :=
     hR4.trans (le_mul_of_one_le_right hRk.le (hσ1.trans hσs.le))
-  exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) T₀ records hcan hRr'
+  exact hmain ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k) T₀ records hcan hRr'
     hord hacc hpk ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
     (max 4 Cd * R k) qd (ρ k) hRx hRk hqpos le_rfl hqd'
     (by linarith only [hR4, hΛ]) hΛt hρk

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-structure ActualUnscathedParabolicLimit_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure UnscathedParabolicLimit {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) where
   Carrier : Type u
   [topology : TopologicalSpace Carrier]
@@ -58,8 +59,8 @@ structure ActualUnscathedParabolicLimit_S13 {P : OrientedThreeStage.{u}} {g : P.
       ∃ C : MetricConvergenceData Φ,
         ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k
 
-def ActualUnscathedParabolicLimit_S13.empty {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : ActualUnscathedParabolicLimit_S13 F :=
+def UnscathedParabolicLimit.empty {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : UnscathedParabolicLimit F :=
   letI : ChartedSpace ThreeSpace (ULift.{u} ThreeSpace) := uliftChartedSpace _ _
   haveI : IsManifold ThreeModel ∞ (ULift.{u} ThreeSpace) := isManifold_ulift _ _
   { Carrier := ULift.{u} ThreeSpace
@@ -78,50 +79,50 @@ def ActualUnscathedParabolicLimit_S13.empty {P : OrientedThreeStage.{u}} {g : P.
     point := fun _ s hs => absurd hs (notMem_empty s)
     converges := fun s hs => absurd hs (notMem_empty s) }
 
-def NormalizedVolumeBounded_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NormalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ) : Prop :=
   ∃ V : ℝ, 0 < V ∧ ∀ s : RegularSlice F.observation, 1 ≤ s.time →
     normalizedTotalVolume_S13 s ≤ ENNReal.ofReal V
 
-def VolumeDeficitHyperbolicLimit_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def VolumeDeficitHyperbolicLimit {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (_hneg : EventuallyNegativeScalar_S13 F) : Prop :=
-  ∀ Q : ActualUnscathedParabolicLimit_S13 F, ∀ s ∈ Q.timeInterval,
+    (_hneg : EventuallyNegativeScalar F) : Prop :=
+  ∀ Q : UnscathedParabolicLimit F, ∀ s ∈ Q.timeInterval,
     letI : TopologicalSpace Q.Carrier := Q.topology
     letI : ChartedSpace ThreeSpace Q.Carrier := Q.charts
     letI : IsManifold ThreeModel ∞ Q.Carrier := Q.smooth
     letI : T2Space Q.Carrier := Q.hausdorff
     letI : SigmaCompactSpace Q.Carrier := Q.sigmaCompact
-    RicciEqualsMetricMultiple_S13 (Q.metric s) (-(2 * s)⁻¹) ∧
+    RicciEqualsMetricMultiple (Q.metric s) (-(2 * s)⁻¹) ∧
       hasConstantSectionalCurvature (Q.metric s) (-(4 * s)⁻¹)
 
-def SeedHyperbolicOnFixedBallsSeq_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def SeedHyperbolicOnFixedBallsSeq {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (_hneg : EventuallyNegativeScalar_S13 F) (S : LatePointSequence_S13 F)
+    (_hneg : EventuallyNegativeScalar F) (S : LatePointSequence F)
     (a v L : ℝ) : Prop :=
   0 < a → 0 < v → 0 < L →
-  (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
+  (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v) →
     ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
       ∀ q ∈ riemannianBallOf (S.slices j).normalizedMetric (S.point j) L,
-        NormalizedRicciDefect_S13 (S.slices j) q < ε
+        NormalizedRicciDefect (S.slices j) q < ε
 
-def ThickSequenceHasHyperbolicSubsequence_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def ThickSequenceHasHyperbolicSubsequence {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (_hneg : EventuallyNegativeScalar_S13 F) (w : ℝ) : Prop :=
-  0 < w → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    (_hneg : EventuallyNegativeScalar F) (w : ℝ) : Prop :=
+  0 < w → ∀ S : LatePointSequence F, IsWThickSequence S w →
     ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
-      PointedSmoothConverges_S13 (S.subsequence σ hσ) M
+      PointedSmoothConverges (S.subsequence σ hσ) M
 
-def ActualThickLimitsSequentiallyCompact_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def ThickLimitsSequentiallyCompact {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (_hneg : EventuallyNegativeScalar_S13 F) (w : ℝ) : Prop :=
+    (_hneg : EventuallyNegativeScalar F) (w : ℝ) : Prop :=
   0 < w → ∀ models : ℕ → FiniteVolumeHyperbolicModel.{u},
-    (∀ j, IsActualWThickLimit_S13 F w (models j)) →
+    (∀ j, IsWThickLimit F w (models j)) →
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ M : FiniteVolumeHyperbolicModel.{u},
-      IsActualWThickLimit_S13 F w M ∧ PointedModelsConverge_S13 (fun j => models (σ j)) M
+      IsWThickLimit F w M ∧ PointedModelsConverge (fun j => models (σ j)) M
 
 end DifferentialGeometry.RicciFlow.LongTime

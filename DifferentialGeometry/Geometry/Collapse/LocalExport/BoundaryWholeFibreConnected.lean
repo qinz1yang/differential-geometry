@@ -17,7 +17,7 @@ variable {E F H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-theorem connected_adjusted_level_of_isotopy_BAUGD
+theorem connected_adjusted_level_of_isotopy
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
@@ -32,7 +32,7 @@ theorem connected_adjusted_level_of_isotopy_BAUGD
     (hconn : IsConnected {y | y ∈ U ∧ η y = a}) :
     IsConnected {y | y ∈ U ∧ g y = a} := by
   obtain ⟨S, _, _, _, ι₀, ι₁, h₀, h₁, r₀, r₁⟩ :=
-    exists_embedding_pair_level_on_open_GAFD hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
+    exists_embedding_pair_level_on_open hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
   have h0pre : IsPreconnected (range ι₀) := by rw [r₀]; exact hconn.isPreconnected
   have hS : IsPreconnected (univ : Set S) := by
     rw [← image_univ] at h0pre
@@ -48,7 +48,7 @@ theorem connected_adjusted_level_of_isotopy_BAUGD
   rw [← r₁]
   exact ⟨range_nonempty ι₁, h1pre⟩
 
-theorem exists_embedding_adjusted_level_BAUGD
+theorem exists_embedding_adjusted_level
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
@@ -67,7 +67,7 @@ theorem exists_embedding_adjusted_level_BAUGD
     (he₀r : range e₀ = {y | y ∈ U ∧ η y = a}) :
     ∃ ψ : P → M, IsSmoothEmbedding IF I ∞ ψ ∧ range ψ = {y | y ∈ U ∧ g y = a} := by
   obtain ⟨S, _, _, hSm, ι₀, ι₁, h₀, h₁, r₀, r₁⟩ :=
-    exists_embedding_pair_level_on_open_GAFD hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
+    exists_embedding_pair_level_on_open hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
   have hsub : range e₀ ⊆ range ι₀ := by rw [he₀r, ← r₀]
   have hlift : IsSmoothEmbedding IF
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞ (h₀.lift e₀ hsub) :=

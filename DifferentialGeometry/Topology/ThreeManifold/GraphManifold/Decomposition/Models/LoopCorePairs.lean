@@ -18,10 +18,10 @@ theorem loopBallZero_section_range (z : loopCircleBase) (hb : loopBallDefining z
     loopCircleSection z ∈ Set.range
       (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
   obtain ⟨ht, hn⟩ := loopBallDefining_zero.mp hb
-  let x := loopActualBallChart.symm (loopCircleSection z)
+  let x := loopBallChart.symm (loopCircleSection z)
   let xb : ClosedCell 3 := ⟨x, hn.le⟩
-  have hxv : loopActualBallChart x = loopCircleSection z := loopActualBallChart.right_inv ht
-  exact ⟨xb,(loopActualBallChart_ball xb).symm.trans hxv⟩
+  have hxv : loopBallChart x = loopCircleSection z := loopBallChart.right_inv ht
+  exact ⟨xb,(loopBallChart_ball xb).symm.trans hxv⟩
 
 theorem loopHandleZero_section_ranges (z : loopCircleBase) (hh : loopHandleDefining z = 0) :
     loopCircleSection z ∈ Set.range
@@ -30,11 +30,11 @@ theorem loopHandleZero_section_ranges (z : loopCircleBase) (hh : loopHandleDefin
         ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
   have ht := (loopHandleDefining_zero.mp hh).1
   have hbd := loopHandleDefining_zero_bounds hh
-  let x := loopActualHandleChart.symm (loopCircleSection z)
-  have hxv : loopActualHandleChart x = loopCircleSection z := loopActualHandleChart.right_inv ht
+  let x := loopHandleChart.symm (loopCircleSection z)
+  have hxv : loopHandleChart x = loopCircleSection z := loopHandleChart.right_inv ht
   by_cases hl : x.2 < 0
   · left
-    have he : loopActualHandleChart (neckFlip false x) = loopCircleSection z := hxv
+    have he : loopHandleChart (neckFlip false x) = loopCircleSection z := hxv
     rw [← he]
     exact loopCapGhost_ballRange false hbd.1 ⟨hbd.2.1, hl⟩
   by_cases hu : 1 < x.2
@@ -52,14 +52,14 @@ theorem loopHandleZero_section_ranges (z : loopCircleBase) (hh : loopHandleDefin
       constructor
       · linarith only [hbd2]
       · linarith only [hu]
-    have he : loopActualHandleChart (neckFlip true q) = loopCircleSection z :=
-      (congrArg loopActualHandleChart heq).trans hxv
+    have he : loopHandleChart (neckFlip true q) = loopCircleSection z :=
+      (congrArg loopHandleChart heq).trans hxv
     rw [← he]
     exact loopCapGhost_ballRange true (show ‖q.1‖ ≤ 1 from hbd.1) hqt
   · right
     let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 :=
       (⟨x.1, hbd.1⟩,⟨x.2, le_of_not_gt hl, le_of_not_gt hu⟩)
-    exact ⟨yh,(loopActualHandleChart_handle yh).symm.trans hxv⟩
+    exact ⟨yh,(loopHandleChart_handle yh).symm.trans hxv⟩
 
 theorem loopCoreZero_section_range (z : loopCircleBase) (hc : loopCoreDefining z = 0) :
     loopCircleSection z ∈ Set.range loopComplementVertex.map := by

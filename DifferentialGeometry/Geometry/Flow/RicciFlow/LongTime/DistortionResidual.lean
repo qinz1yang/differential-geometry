@@ -21,7 +21,7 @@ theorem eventually_of_add_P6R2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in atT
   have h1 := ha (n - N) (by omega)
   rwa [Nat.sub_add_cancel (by omega)] at h1
 
-theorem exists_tail_index_P6R2 {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
+theorem exists_tail_index {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
     ∃ N : ℕ, ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ ε₀ ∧ B < ((m + N : ℕ) : ℝ) + 1 := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / ε₀) B)
   refine ⟨N, fun m => ⟨?_, ?_⟩⟩
@@ -36,13 +36,13 @@ theorem exists_tail_index_P6R2 {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
     push_cast
     linarith
 
-theorem hdistQ_of_traced_sep_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos)
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -84,8 +84,8 @@ theorem hdistQ_of_traced_sep_P6R2 {K : ℕ → RetainedCoreHistory.{u}}
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed_C11G3.{u}
-  obtain ⟨N, hN⟩ := exists_tail_index_P6R2 hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
+  obtain ⟨N, hN⟩ := exists_tail_index hε₀ (StandardCap.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]

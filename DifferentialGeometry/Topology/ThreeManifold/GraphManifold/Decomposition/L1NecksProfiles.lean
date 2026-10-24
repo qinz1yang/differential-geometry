@@ -438,7 +438,6 @@ theorem radialMap_injOn {φ : ℝ → ℝ} {R : ℝ}
     exact this
   exact smul_right_injective _ (hpos _ (norm_nonneg _) hz).ne' h'
 
-
 def handleRadialProfile (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
   ρ (-3 / 4) + smoothTransition ((t - (233 / 256) ^ 2) / ((117 / 128) ^ 2 - (233 / 256) ^ 2)) *
     (ρ (8 * (√t - 1)) / √t - ρ (-3 / 4))
@@ -535,8 +534,7 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
         convert hblend using 1 <;> ring
   · intro r hr0 hr1
     by_cases hrt : r ^ 2 < t₀
-    ·
-      have hev : (fun r : ℝ => r * handleRadialProfile ρ (r ^ 2)) =ᶠ[𝓝 r] fun r => lam * r := by
+    · have hev : (fun r : ℝ => r * handleRadialProfile ρ (r ^ 2)) =ᶠ[𝓝 r] fun r => lam * r := by
         have hopen : IsOpen {r : ℝ | r ^ 2 < t₀} :=
           isOpen_lt (continuous_pow 2) continuous_const
         filter_upwards [hopen.mem_nhds hrt] with r' hr'

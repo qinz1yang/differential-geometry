@@ -28,8 +28,8 @@ theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
       =ᶠ[𝓝 (c'.chart (0 : E3))] id :=
     Filter.eventuallyEq_of_mem (c'.chart.open_target.mem_nhds hp')
       fun y hy => c'.chart.right_inv' hy
-  let e : E3 ≃L[ℝ] E3 := OrientationAssembly.chartTangentEquiv c h0
-  let e' : E3 ≃L[ℝ] E3 := OrientationAssembly.chartTangentEquiv c' h0'
+  let e : E3 ≃L[ℝ] E3 := SeamOrientation.chartTangentEquiv c h0
+  let e' : E3 ≃L[ℝ] E3 := SeamOrientation.chartTangentEquiv c' h0'
   let A : E3 →L[ℝ] E3 := mfderiv (𝓡 3) (𝓡 3) (fun z : E3 => c'.chart z) (0 : E3)
   let B : E3 →L[ℝ] E3 :=
     mfderiv (𝓡 3) (𝓡 3) (fun y : M.Carrier => c'.chart.symm y) (c'.chart (0 : E3))
@@ -73,8 +73,8 @@ theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
     (PartialDiffeomorph.mdifferentiableAt c.chart (by simp) h0)
   have hmain : ((fderiv ℝ (fun x : E3 => c'.chart.symm (c.chart x)) (0 : E3)
       : E3 →L[ℝ] E3))
-      = ((OrientationAssembly.chartTangentEquiv c h0).trans
-          (OrientationAssembly.chartTangentEquiv c' h0').symm : E3 ≃L[ℝ] E3).toContinuousLinearMap := by
+      = ((SeamOrientation.chartTangentEquiv c h0).trans
+          (SeamOrientation.chartTangentEquiv c' h0').symm : E3 ≃L[ℝ] E3).toContinuousLinearMap := by
     have hc' : ((mfderiv (𝓡 3) (𝓡 3) (fun y : M.Carrier => c'.chart.symm y)
           (c.chart (0 : E3)) : E3 →L[ℝ] E3)) = B :=
       hc.symm ▸ (rfl : ((mfderiv (𝓡 3) (𝓡 3) (fun y : M.Carrier => c'.chart.symm y)
@@ -105,22 +105,22 @@ theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
     rw [ContinuousLinearMap.comp_apply, hBv]
     rfl
   rw [hmain]
-  have hcomp_orient := orientation_map_trans (OrientationAssembly.chartTangentEquiv c h0).toLinearEquiv
-    (OrientationAssembly.chartTangentEquiv c' h0').toLinearEquiv.symm
-    (_root_.OrientationAssembly.stdOrientation (0 : E3))
+  have hcomp_orient := orientation_map_trans (SeamOrientation.chartTangentEquiv c h0).toLinearEquiv
+    (SeamOrientation.chartTangentEquiv c' h0').toLinearEquiv.symm
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (0 : E3))
   have hT : Orientation.map (Fin 3)
-      (((OrientationAssembly.chartTangentEquiv c h0).toLinearEquiv.trans
-        (OrientationAssembly.chartTangentEquiv c' h0').toLinearEquiv.symm : E3 ≃ₗ[ℝ] E3))
-      (_root_.OrientationAssembly.stdOrientation (0 : E3))
-      = _root_.OrientationAssembly.stdOrientation (0 : E3) := by
+      (((SeamOrientation.chartTangentEquiv c h0).toLinearEquiv.trans
+        (SeamOrientation.chartTangentEquiv c' h0').toLinearEquiv.symm : E3 ≃ₗ[ℝ] E3))
+      (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (0 : E3))
+      = _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (0 : E3) := by
     erw [hcomp_orient]
-    erw [← _root_.OrientationAssembly.orientation_eq_map_chartTangentEquiv c h0, hc,
-      _root_.OrientationAssembly.orientation_eq_map_chartTangentEquiv c' h0']
-    exact orientation_map_symm_map (OrientationAssembly.chartTangentEquiv c' h0').toLinearEquiv
-      (_root_.OrientationAssembly.stdOrientation (0 : E3))
-  exact (Orientation.map_eq_iff_det_pos (_root_.OrientationAssembly.stdOrientation (0 : E3))
-    ((OrientationAssembly.chartTangentEquiv c h0).toLinearEquiv.trans
-      (OrientationAssembly.chartTangentEquiv c' h0').toLinearEquiv.symm : E3 ≃ₗ[ℝ] E3)
+    erw [← _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c h0, hc,
+      _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' h0']
+    exact orientation_map_symm_map (SeamOrientation.chartTangentEquiv c' h0').toLinearEquiv
+      (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (0 : E3))
+  exact (Orientation.map_eq_iff_det_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (0 : E3))
+    ((SeamOrientation.chartTangentEquiv c h0).toLinearEquiv.trans
+      (SeamOrientation.chartTangentEquiv c' h0').toLinearEquiv.symm : E3 ≃ₗ[ℝ] E3)
     (by simp : Fintype.card (Fin 3) = Module.finrank ℝ E3)).mp hT
 
 end DifferentialGeometry.Topology

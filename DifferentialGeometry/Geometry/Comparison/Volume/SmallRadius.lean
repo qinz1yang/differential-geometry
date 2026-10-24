@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+import DifferentialGeometry.Analysis.Integration.Interval.AsymptoticRatio
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 set_option autoImplicit false
 
@@ -135,77 +138,167 @@ theorem exists_ballVolume_chart_ratio [ConnectedSpace M] [CompleteSpace M]
           ENNReal.ofReal ((1 + ε) * c) *
             (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
               (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
-  let Ψ := framedExpDiffeo (I := I) g p
+  classical
+  let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
+    framedExpDiffeo (I := I) g p
   let f : E → ℝ := paramDensity (I := I) g Ψ
   have hzero : (0 : E) ∈ Ψ.source := by
     simpa only [Ψ] using zero_mem_framedExp_source (I := I) g p
-  have hfpos : 0 < f 0 := by
-    exact paramDensity_pos (I := I) g Ψ hzero
-  refine ⟨f 0, by rfl, hfpos, ?_⟩
-  have hcont : ContinuousWithinAt f Ψ.source 0 := by
-    exact (paramDensity_contOn (I := I) g Ψ) 0 hzero
-  obtain ⟨δ, hδ, hclose⟩ :=
-    (Metric.continuousWithinAt_iff.mp hcont) (ε * f 0) (mul_pos hε hfpos)
+  have hcpos : 0 < f 0 := paramDensity_pos (I := I) g Ψ hzero
+  have hfcont : ContinuousAt f 0 :=
+    ((paramDensity_contOn (I := I) g Ψ) 0 hzero).continuousAt
+      (Ψ.open_source.mem_nhds hzero)
+  let c : ℝ := f 0
+  have hlim :=
+    DifferentialGeometry.Analysis.Integration.tendsto_lintegral_ball_div_volume
+      (E := E) hfcont hcpos
+  have hvol : (volume : Measure E) =
+      ENNReal.ofReal c • modelHaar (E := E) := by
+    simpa only [c, Ψ] using (framedDens_haar (I := I) g p).symm
+  have hlimChart : Tendsto (fun r : ℝ =>
+      (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+        ∂(modelHaar (E := E))) /
+        (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+          (modelHaar (E := E)) (Metric.ball (0 : E) 1)))
+      (𝓝[>] (0 : ℝ)) (𝓝 (ENNReal.ofReal c)) := by
+    refine hlim.congr' ?_
+    filter_upwards with r
+    have hnum : (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+          ∂(volume : Measure E)) =
+        ENNReal.ofReal c *
+          ∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+            ∂(modelHaar (E := E)) := by
+      rw [hvol, setLIntegral_smul_measure, smul_eq_mul]
+    have hden : (volume : Measure E) (Metric.ball (0 : E) 1) =
+        ENNReal.ofReal c *
+          (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
+      rw [hvol, Measure.smul_apply, smul_eq_mul]
+    rw [hnum, hden]
+    rw [show ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+          (ENNReal.ofReal c *
+            (modelHaar (E := E)) (Metric.ball (0 : E) 1)) =
+        ENNReal.ofReal c *
+          (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+            (modelHaar (E := E)) (Metric.ball (0 : E) 1)) by ac_rfl]
+    exact ENNReal.mul_div_mul_left _
+      (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+        (modelHaar (E := E)) (Metric.ball (0 : E) 1))
+      (ENNReal.ofReal_pos.2 hcpos).ne' ENNReal.ofReal_ne_top
+  have hlow_ev : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      ENNReal.ofReal ((1 - ε) * c) ≤
+        (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+          ∂(modelHaar (E := E))) /
+          (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+            (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
+    rcases lt_or_ge ε 1 with hεlt | hεge
+    · have htarget : ENNReal.ofReal ((1 - ε) * c) <
+          ENNReal.ofReal c := by
+        refine (ENNReal.ofReal_lt_ofReal_iff hcpos).2 ?_
+        have hlt : 1 - ε < 1 := by linarith
+        simpa using mul_lt_mul_of_pos_right hlt hcpos
+      exact ((tendsto_order.1 hlimChart).1 _ htarget).mono
+        fun r hr => hr.le
+    · have hnonpos : (1 - ε) * c ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (by linarith) hcpos.le
+      refine Eventually.of_forall fun r => ?_
+      rw [ENNReal.ofReal_eq_zero.2 hnonpos]
+      exact bot_le
+  have hupp_ev : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+        ∂(modelHaar (E := E))) /
+        (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+          (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
+      ENNReal.ofReal ((1 + ε) * c) := by
+    have htarget : ENNReal.ofReal c < ENNReal.ofReal ((1 + ε) * c) := by
+      refine (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_
+      have hlt : (1 : ℝ) < 1 + ε := by linarith
+      simpa using mul_lt_mul_of_pos_right hlt hcpos
+    exact ((tendsto_order.1 hlimChart).2 _ htarget).mono fun r hr => hr.le
+  have hDpos : 0 < (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
+    have hvolunit : 0 < (volume : Measure E) (Metric.ball (0 : E) 1) :=
+      Metric.measure_ball_pos volume (0 : E) one_pos
+    have hhaar_unit : ENNReal.ofReal c *
+        (modelHaar (E := E)) (Metric.ball (0 : E) 1) =
+        (volume : Measure E) (Metric.ball (0 : E) 1) := by
+      have := congrArg (fun μ : Measure E => μ (Metric.ball (0 : E) 1))
+        (framedDens_haar (I := I) g p)
+      simpa only [c, Ψ, Measure.smul_apply, smul_eq_mul] using this
+    have hprodpos : 0 < ENNReal.ofReal c *
+        (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
+      rw [hhaar_unit]
+      exact hvolunit
+    exact pos_of_mul_pos_right hprodpos (ENNReal.ofReal_pos.2 hcpos).le
+  have hDtop : (modelHaar (E := E)) (Metric.ball (0 : E) 1) ≠ ⊤ := by
+    have hvoltop : (volume : Measure E) (Metric.ball (0 : E) 1) ≠ ⊤ :=
+      (measure_ball_lt_top (μ := (volume : Measure E))).ne
+    intro htop
+    apply hvoltop
+    have hhaar_unit : ENNReal.ofReal c *
+        (modelHaar (E := E)) (Metric.ball (0 : E) 1) =
+        (volume : Measure E) (Metric.ball (0 : E) 1) := by
+      have := congrArg (fun μ : Measure E => μ (Metric.ball (0 : E) 1))
+        (framedDens_haar (I := I) g p)
+      simpa only [c, Ψ, Measure.smul_apply, smul_eq_mul] using this
+    rw [← hhaar_unit, htop, ENNReal.mul_top
+      (ENNReal.ofReal_pos.2 hcpos).ne']
   obtain ⟨s, hs, hsource⟩ := exists_framed_ball (I := I) g p
   let e : ℝ := expDiffeoRadius (I := I) g hEnorm p
-  let ρ : ℝ := min δ (min s e)
   have he : 0 < e := by
     simpa only [e] using expDiffeoRadius_pos (I := I) g hEnorm p
-  have hρ : 0 < ρ := by
-    simpa only [ρ] using lt_min hδ (lt_min hs he)
-  refine ⟨ρ, hρ, ?_⟩
+  have hsmall : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      ballVolume g p r =
+        ∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+          ∂(modelHaar (E := E)) := by
+    have hrexp : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < e :=
+      (show 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) from inf_le_left)
+        (Iio_mem_nhds he)
+    have hrsrc : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+        Metric.ball (0 : E) r ⊆ Ψ.source := by
+      have : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < s :=
+        (show 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) from inf_le_left)
+          (Iio_mem_nhds hs)
+      filter_upwards [this] with r hr
+      exact (_root_.Metric.ball_subset_ball hr.le).trans hsource
+    filter_upwards [self_mem_nhdsWithin, hrexp, hrsrc] with r hr hre hrs
+    rw [ballVolume_eq_framedExp_image (I := I) g hEnorm p hr hre]
+    exact riemannianVolumeMeasure_image_param_eq (I := I) g Ψ
+      measurableSet_ball hrs
+  have hcombined : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      ballVolume g p r =
+          ∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+            ∂(modelHaar (E := E)) ∧
+      ENNReal.ofReal ((1 - ε) * c) ≤
+        (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+          ∂(modelHaar (E := E))) /
+          (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+            (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ∧
+      (∫⁻ x in Metric.ball 0 r, ENNReal.ofReal (f x)
+        ∂(modelHaar (E := E))) /
+        (ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+          (modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
+      ENNReal.ofReal ((1 + ε) * c) := by
+    filter_upwards [hsmall, hlow_ev, hupp_ev] with r hb hl hu
+    exact ⟨hb, hl, hu⟩
+  obtain ⟨ρ, hρ, hρsub⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hcombined
+  refine ⟨c, rfl, hcpos, ρ, hρ, ?_⟩
   intro r hr hrρ
-  have hrδ : r < δ := hrρ.trans_le (min_le_left _ _)
-  have hrs : r < s :=
-    hrρ.trans_le ((min_le_right _ _).trans (min_le_left _ _))
-  have hre : r < expDiffeoRadius (I := I) g hEnorm p := by
-    simpa only [e] using
-      hrρ.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  have hrsource : Metric.ball (0 : E) r ⊆ Ψ.source := by
-    simpa only [Ψ] using (Metric.ball_subset_ball hrs.le).trans hsource
-  have hdens (z : E) (hz : z ∈ Metric.ball (0 : E) r) :
-      (1 - ε) * f 0 ≤ f z ∧ f z ≤ (1 + ε) * f 0 := by
-    have hzδ : dist z (0 : E) < δ :=
-      (Metric.mem_ball.mp hz).trans hrδ
-    have hzclose := hclose (hrsource hz) hzδ
-    rw [Real.dist_eq] at hzclose
-    exact ⟨by nlinarith [neg_lt_of_abs_lt hzclose],
-      by nlinarith [lt_of_abs_lt hzclose]⟩
-  have hlow :
-      ENNReal.ofReal ((1 - ε) * f 0) *
-          (modelHaar (E := E)) (Metric.ball (0 : E) r) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g
-          (Ψ '' Metric.ball (0 : E) r) := by
-    exact param_vol_ge (I := I) g Ψ measurableSet_ball hrsource
-      (fun z hz => (hdens z hz).1)
-  have hupp :
-      riemannianVolumeMeasure (I := I) (M := M) g
-          (Ψ '' Metric.ball (0 : E) r) ≤
-        ENNReal.ofReal ((1 + ε) * f 0) *
-          (modelHaar (E := E)) (Metric.ball (0 : E) r) := by
-    rw [riemannianVolumeMeasure_image_param_eq
-      (I := I) g Ψ measurableSet_ball hrsource]
-    calc
-      (∫⁻ z in Metric.ball (0 : E) r, ENNReal.ofReal (f z)
-          ∂(modelHaar (E := E))) ≤
-          ∫⁻ _z in Metric.ball (0 : E) r, ENNReal.ofReal ((1 + ε) * f 0)
-            ∂(modelHaar (E := E)) := by
-        refine MeasureTheory.setLIntegral_mono' measurableSet_ball ?_
-        intro z hz
-        exact ENNReal.ofReal_le_ofReal (hdens z hz).2
-      _ = ENNReal.ofReal ((1 + ε) * f 0) *
-          (modelHaar (E := E)) (Metric.ball (0 : E) r) := by
-        rw [MeasureTheory.setLIntegral_const]
-  have hball : ballVolume g p r =
-      riemannianVolumeMeasure (I := I) (M := M) g
-        (Ψ '' Metric.ball (0 : E) r) := by
-    simpa only [Ψ] using
-      ballVolume_eq_framedExp_image (I := I) g hEnorm p hr hre
+  have hprop := hρsub ⟨hr, hrρ.le⟩
+  obtain ⟨hball, hlowI, huppI⟩ := hprop
+  have hBpos : 0 < ENNReal.ofReal (r ^ Module.finrank ℝ E) :=
+    ENNReal.ofReal_pos.2
+      (pow_pos hr (Module.finrank ℝ E))
+  have hdenpos : 0 < ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+      (modelHaar (E := E)) (Metric.ball (0 : E) 1) :=
+    ENNReal.mul_pos hBpos.ne' hDpos.ne'
+  have hdentop : ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+      (modelHaar (E := E)) (Metric.ball (0 : E) 1) ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hDtop
   constructor
   · rw [hball]
-    simpa only [f, Ψ, modelHaar_ball (E := E) hr] using hlow
+    exact (ENNReal.le_div_iff_mul_le (Or.inl hdenpos.ne')
+      (Or.inl hdentop)).1 hlowI
   · rw [hball]
-    simpa only [f, Ψ, modelHaar_ball (E := E) hr] using hupp
+    exact (ENNReal.div_le_iff hdenpos.ne' hdentop).1 huppI
 
 theorem exists_ballVolume_euclidean_ratio [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -347,84 +440,59 @@ theorem tendsto_ballVolume_div_modelVolume_zero [ConnectedSpace M]
           (I := I) g hEnorm p hε hε1] with r hr
       exact hr.2.trans_lt hεb
 
+private theorem modelArea_ratio_eq_pow (K : ℝ) (n : ℕ) (hn : 1 ≤ n) {t : ℝ} :
+    modelArea K n t / modelArea 0 n t = (modelRadius K t / t) ^ (n - 1) := by
+  have hcoef : (n : ℝ) * euclideanUnitBallVolume n ≠ 0 :=
+    mul_ne_zero (Nat.cast_ne_zero.2 (Nat.ne_of_gt (Nat.zero_lt_of_lt hn)))
+      (euclideanUnitBallVolume_pos n).ne'
+  rw [modelArea, modelArea, modelRadius_zero]
+  rw [mul_div_mul_left _ _ hcoef, div_pow]
+
+private theorem tendsto_modelArea_ratio (K : ℝ) (n : ℕ) (hn : 1 ≤ n) :
+    Tendsto (fun t : ℝ => modelArea K n t / modelArea 0 n t)
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  have hpow := (modelRadiusRatio_tendsto K).pow (n - 1)
+  have hEq : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      modelArea K n t / modelArea 0 n t =
+        (modelRadius K t / t) ^ (n - 1) :=
+    Eventually.of_forall fun t => modelArea_ratio_eq_pow K n hn
+  have h := hpow.congr' (hEq.mono fun t ht => ht.symm)
+  simpa using h
+
 theorem eventually_modelVolume_between_euclidean_multiples
     (K : ℝ) (n : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ),
       (1 - δ) ^ (n - 1) * modelVolume 0 n r ≤ modelVolume K n r ∧
       modelVolume K n r ≤ (1 + δ) ^ (n - 1) * modelVolume 0 n r := by
-  have hratio := modelRadiusRatio_tendsto K
-  have hlower : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      1 - δ < modelRadius K t / t :=
-    (tendsto_order.1 hratio).1 (1 - δ) (by linarith)
-  have hupper : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      modelRadius K t / t < 1 + δ :=
-    (tendsto_order.1 hratio).2 (1 + δ) (by linarith)
-  obtain ⟨ρ, hρ, hρsub⟩ :=
-    mem_nhdsGT_iff_exists_Ioc_subset.1 (hlower.and hupper)
-  have hρevent : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < ρ :=
-    (show 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) from inf_le_left) (Iio_mem_nhds hρ)
-  filter_upwards [self_mem_nhdsWithin, hρevent] with r hr hrρ
-  let d : ℕ := n - 1
-  have hfactor : 0 ≤ (n : ℝ) * euclideanUnitBallVolume n :=
-    mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le
-  have hleft_cont : Continuous (fun t : ℝ =>
-      (1 - δ) ^ d * modelArea 0 n t) :=
-    continuous_const.mul (modelArea_continuous 0 n)
-  have hright_cont : Continuous (fun t : ℝ =>
-      (1 + δ) ^ d * modelArea 0 n t) :=
-    continuous_const.mul (modelArea_continuous 0 n)
-  have hmodel_cont : Continuous (modelArea K n) := modelArea_continuous K n
-  have hpoint (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) r) :
-      (1 - δ) ^ d * modelArea 0 n t ≤ modelArea K n t ∧
-      modelArea K n t ≤ (1 + δ) ^ d * modelArea 0 n t := by
-    have htρ : t ∈ Set.Ioc (0 : ℝ) ρ := ⟨ht.1, ht.2.trans hrρ |>.le⟩
-    have hbounds := hρsub htρ
-    have hlowrad : (1 - δ) * t ≤ modelRadius K t := by
-      have h := mul_lt_mul_of_pos_right hbounds.1 ht.1
-      rw [div_mul_cancel₀ _ ht.1.ne'] at h
-      exact h.le
-    have huprad : modelRadius K t ≤ (1 + δ) * t := by
-      have h := mul_lt_mul_of_pos_right hbounds.2 ht.1
-      rw [div_mul_cancel₀ _ ht.1.ne'] at h
-      exact h.le
-    have hlowbase : 0 ≤ (1 - δ) * t :=
-      mul_nonneg (sub_nonneg.mpr hδ1.le) ht.1.le
-    have hmodelbase : 0 ≤ modelRadius K t := hlowbase.trans hlowrad
-    have hlowpow : ((1 - δ) * t) ^ d ≤ modelRadius K t ^ d :=
-      pow_le_pow_left₀ hlowbase hlowrad d
-    have huppow : modelRadius K t ^ d ≤ ((1 + δ) * t) ^ d :=
-      pow_le_pow_left₀ hmodelbase huprad d
-    constructor
-    · calc
-        (1 - δ) ^ d * modelArea 0 n t =
-            ((n : ℝ) * euclideanUnitBallVolume n) * ((1 - δ) * t) ^ d := by
-          simp only [modelArea, modelRadius_zero, d, mul_pow]
-          ring
-        _ ≤ ((n : ℝ) * euclideanUnitBallVolume n) *
-            modelRadius K t ^ d := mul_le_mul_of_nonneg_left hlowpow hfactor
-        _ = modelArea K n t := by simp only [modelArea, d]
-    · calc
-        modelArea K n t = ((n : ℝ) * euclideanUnitBallVolume n) *
-            modelRadius K t ^ d := by simp only [modelArea, d]
-        _ ≤ ((n : ℝ) * euclideanUnitBallVolume n) *
-            ((1 + δ) * t) ^ d := mul_le_mul_of_nonneg_left huppow hfactor
-        _ = (1 + δ) ^ d * modelArea 0 n t := by
-          simp only [modelArea, modelRadius_zero, d, mul_pow]
-          ring
-  change
-    (1 - δ) ^ d * (∫ t in (0 : ℝ)..r, modelArea 0 n t) ≤
-        ∫ t in (0 : ℝ)..r, modelArea K n t ∧
-      (∫ t in (0 : ℝ)..r, modelArea K n t) ≤
-        (1 + δ) ^ d * ∫ t in (0 : ℝ)..r, modelArea 0 n t
-  constructor
-  · rw [← intervalIntegral.integral_const_mul]
-    exact intervalIntegral.integral_mono_on_of_le_Ioo hr.le
-      (hleft_cont.intervalIntegrable 0 r)
-      (hmodel_cont.intervalIntegrable 0 r) (fun t ht => (hpoint t ht).1)
-  · rw [← intervalIntegral.integral_const_mul]
-    exact intervalIntegral.integral_mono_on_of_le_Ioo hr.le
-      (hmodel_cont.intervalIntegrable 0 r)
-      (hright_cont.intervalIntegrable 0 r) (fun t ht => (hpoint t ht).2)
+  rcases Nat.eq_zero_or_pos n with rfl | hnpos
+  · filter_upwards with r
+    simp [modelVolume, modelArea]
+  · have hn : 1 ≤ n := hnpos
+    have hratio := modelRadiusRatio_tendsto K
+    have hlower : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        1 - δ < modelRadius K t / t :=
+      (tendsto_order.1 hratio).1 (1 - δ) (by linarith)
+    have hupper : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        modelRadius K t / t < 1 + δ :=
+      (tendsto_order.1 hratio).2 (1 + δ) (by linarith)
+    have hfg : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        (1 - δ) ^ (n - 1) ≤ modelArea K n t / modelArea 0 n t ∧
+        modelArea K n t / modelArea 0 n t ≤ (1 + δ) ^ (n - 1) := by
+      filter_upwards [hlower, hupper] with t hlow hupp
+      rw [modelArea_ratio_eq_pow K n hn]
+      have hbase : 0 ≤ 1 - δ := sub_nonneg.2 hδ1.le
+      have hratiopos : 0 < modelRadius K t / t :=
+        (sub_pos.2 hδ1).trans hlow
+      exact ⟨pow_le_pow_left₀ hbase hlow.le _,
+        pow_le_pow_left₀ hratiopos.le hupp.le _⟩
+    have hmain := DifferentialGeometry.Analysis.Integration.eventually_intervalIntegral_ratio_between
+      (f := modelArea K n) (g := modelArea 0 n) (b := 1)
+      (c := (1 - δ) ^ (n - 1)) (C := (1 + δ) ^ (n - 1))
+      one_pos (modelArea_continuous K n).continuousOn
+      (modelArea_continuous 0 n).continuousOn
+      (fun t ht => modelArea_pos hn ⟨ht.1,
+        fun hK => (lt_irrefl (0 : ℝ) hK).elim⟩) hfg
+    simpa only [modelVolume] using hmain
 
 theorem eventually_modelVolume_div_modelVolume_zero_mem_Icc
     (K : ℝ) {n : ℕ} (hn : 1 ≤ n) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
@@ -456,62 +524,26 @@ theorem tendsto_modelVolume_div_modelVolume_zero
       ENNReal.ofReal (modelVolume K n r) /
         ENNReal.ofReal (modelVolume 0 n r))
       (𝓝[>] (0 : ℝ)) (𝓝 1) := by
-  let d : ℕ := n - 1
-  have hlowerFactor :
-      Tendsto (fun δ : ℝ => ENNReal.ofReal ((1 - δ) ^ d))
-        (𝓝 0) (𝓝 1) := by
-    have hcont : Continuous
-        (fun δ : ℝ => ENNReal.ofReal ((1 - δ) ^ d)) :=
-      ENNReal.continuous_ofReal.comp
-        ((continuous_const.sub continuous_id).pow d)
-    have ht : Tendsto
-        (fun δ : ℝ => ENNReal.ofReal ((1 - δ) ^ d))
-        (𝓝 0) (𝓝 (ENNReal.ofReal ((1 - (0 : ℝ)) ^ d))) :=
-      hcont.continuousAt
-    simpa using ht
-  have hupperFactor :
-      Tendsto (fun δ : ℝ => ENNReal.ofReal ((1 + δ) ^ d))
-        (𝓝 0) (𝓝 1) := by
-    have hcont : Continuous
-        (fun δ : ℝ => ENNReal.ofReal ((1 + δ) ^ d)) :=
-      ENNReal.continuous_ofReal.comp
-        ((continuous_const.add continuous_id).pow d)
-    have ht : Tendsto
-        (fun δ : ℝ => ENNReal.ofReal ((1 + δ) ^ d))
-        (𝓝 0) (𝓝 (ENNReal.ofReal ((1 + (0 : ℝ)) ^ d))) :=
-      hcont.continuousAt
-    simpa using ht
-  have hltOne : ∀ᶠ δ in 𝓝[>] (0 : ℝ), δ < 1 :=
-    (show 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) from inf_le_left)
-      (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))
-  have hpos : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ := self_mem_nhdsWithin
-  refine tendsto_order.2 ⟨?_, ?_⟩
-  · intro a ha
-    have haFactor : ∀ᶠ δ in 𝓝 (0 : ℝ),
-        a < ENNReal.ofReal ((1 - δ) ^ d) :=
-      (tendsto_order.1 hlowerFactor).1 a ha
-    have haFactorRight : ∀ᶠ δ in 𝓝[>] (0 : ℝ),
-        a < ENNReal.ofReal ((1 - δ) ^ d) :=
-      haFactor.filter_mono inf_le_left
-    obtain ⟨δ, hδ, haδ, hδ1⟩ :=
-      (hpos.and (haFactorRight.and hltOne)).exists
-    filter_upwards
-      [eventually_modelVolume_div_modelVolume_zero_mem_Icc K hn hδ hδ1]
-        with r hr
-    exact haδ.trans_le hr.1
-  · intro b hb
-    have hbFactor : ∀ᶠ δ in 𝓝 (0 : ℝ),
-        ENNReal.ofReal ((1 + δ) ^ d) < b :=
-      (tendsto_order.1 hupperFactor).2 b hb
-    have hbFactorRight : ∀ᶠ δ in 𝓝[>] (0 : ℝ),
-        ENNReal.ofReal ((1 + δ) ^ d) < b :=
-      hbFactor.filter_mono inf_le_left
-    obtain ⟨δ, hδ, hbδ, hδ1⟩ :=
-      (hpos.and (hbFactorRight.and hltOne)).exists
-    filter_upwards
-      [eventually_modelVolume_div_modelVolume_zero_mem_Icc K hn hδ hδ1]
-        with r hr
-    exact hr.2.trans_lt hbδ
+  have hreal : Tendsto (fun r : ℝ =>
+      modelVolume K n r / modelVolume 0 n r) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    have hmain :=
+      DifferentialGeometry.Analysis.Integration.tendsto_intervalIntegral_ratio_of_tendsto_ratio
+        (f := modelArea K n) (g := modelArea 0 n) (b := 1) one_pos
+        (modelArea_continuous K n).continuousOn
+        (modelArea_continuous 0 n).continuousOn
+        (fun t ht => modelArea_pos hn ⟨ht.1,
+          fun hK => (lt_irrefl (0 : ℝ) hK).elim⟩)
+        (tendsto_modelArea_ratio K n hn)
+    simpa only [modelVolume] using hmain
+  have hEq : ∀ᶠ r in 𝓝[>] (0 : ℝ),
+      ENNReal.ofReal (modelVolume K n r / modelVolume 0 n r) =
+        ENNReal.ofReal (modelVolume K n r) /
+          ENNReal.ofReal (modelVolume 0 n r) := by
+    filter_upwards [self_mem_nhdsWithin] with r hr
+    rw [ENNReal.ofReal_div_of_pos
+      (modelVolume_pos hn hr ⟨hr.le,
+        fun hK => (lt_irrefl (0 : ℝ) hK).elim⟩)]
+  simpa using (ENNReal.tendsto_ofReal hreal).congr' hEq
 
 theorem tendsto_ballVolume_div_modelVolume [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)

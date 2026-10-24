@@ -32,7 +32,7 @@ theorem actualNormalChangeOperator_self (p : Z) :
     (Submodule.starProjection_apply_mem _ n)]
   abel
 
-theorem finrank_actual_normal
+theorem finrank_normal
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H)) (p : Z) :
     Module.finrank ℝ (actualZeroSetTangentSpace k Z p)ᗮ = Module.finrank ℝ H - k := by
   have ht : Module.finrank ℝ (actualZeroSetTangentSpace k Z p) = k := by
@@ -67,8 +67,8 @@ theorem actualNormalFrameSynthesis_range
   apply Submodule.eq_of_le_of_finrank_eq
   · rintro n ⟨m, rfl⟩
     exact Submodule.starProjection_apply_mem _ _
-  · rw [LinearMap.finrank_range_of_inj hj, finrank_actual_normal hemb p,
-      finrank_actual_normal hemb x]
+  · rw [LinearMap.finrank_range_of_inj hj, finrank_normal hemb p,
+      finrank_normal hemb x]
 
 theorem actualNormalFrameCoordinates_synthesis (p x : Z)
     (hi : (actualNormalChangeOperator (k := k) p x).IsInvertible)

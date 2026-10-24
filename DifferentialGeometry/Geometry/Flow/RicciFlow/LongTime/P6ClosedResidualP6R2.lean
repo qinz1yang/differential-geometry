@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedRetainedP6R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
+theorem false_of_selection_eventSlab_late_closed_residual :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -64,7 +65,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -164,7 +165,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_retained_P6R2.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_retained.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -174,8 +175,8 @@ theorem false_of_selection_eventSlab_late_closed_residual_P6R2 :
     hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
   have hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
     tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hR0R n) (sq_nonneg _)) hdiv
-  have hnotK := RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn hcws hsepK
-  have hdistQ := hdistQ_of_traced_sep_P6R2 hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
+  have hnotK := RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn hcws hsepK
+  have hdistQ := hdistQ_of_traced_sep hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
     seedTrace r L hL hroom htime hsmallS hclock hRr recordsK hcanK hacc hrad hord hT₀ hsepWK htr
   exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
     hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg

@@ -16,7 +16,7 @@ theorem section34CompactCutFrame_compactDual
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hint : K.space ⊆ interior M.space) :
-    Section34CompactCutFrame K.space K K (compactDualCutCell M K hKM)
+    CompactCutFrame K.space K K (compactDualCutCell M K hKM)
       (compactDualCutBoundary M K hKM) := by
   have hfin : K.faces.Finite := (Set.toFinite M.faces).subset hKM
   let _ : Finite K.faces := hfin.to_subtype
@@ -25,16 +25,16 @@ theorem section34CompactCutFrame_compactDual
   have hres (s : Finset E3) :
       compactDualResidualCell M K s ⊆ convexHull ℝ (s : Set E3) :=
     closure_minimal sdiff_subset (s.finite_toSet.isCompact_convexHull ℝ).isClosed
-  have havoidV (s : Finset E3) (hs : s ∈ K.faces) (w : Section34CompactVertexIndex K K)
-      (hws : ¬ Section34Incident w.1 s) :
+  have havoidV (s : Finset E3) (hs : s ∈ K.faces) (w : CompactVertexIndex K K)
+      (hws : ¬ Incident w.1 s) :
       compactDualResidualCell M K s ∩ compactDualVertexBall M K w = ∅ := by
     rw [eq_empty_iff_forall_notMem]
     rintro x ⟨hxR, hxV⟩
     exact (eq_empty_iff_forall_notMem.mp
       (compactDualVertexBall_inter_convexHull_eq_empty M K hKM w hs hws)) x
       ⟨hxV, hres s hxR⟩
-  have havoidE (s : Finset E3) (hs : s ∈ K.faces) (e : Section34CompactEdgeIndex K K)
-      (hes : ¬ Section34Incident e.1 s) :
+  have havoidE (s : Finset E3) (hs : s ∈ K.faces) (e : CompactEdgeIndex K K)
+      (hes : ¬ Incident e.1 s) :
       compactDualResidualCell M K s ∩ compactDualSplitDisk M K hKM e = ∅ := by
     rw [eq_empty_iff_forall_notMem]
     rintro x ⟨hxR, hxE⟩
@@ -67,7 +67,7 @@ theorem IsPLBall.exists_compactDualCutFrame {C V : Set E3}
       M.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 3 M ∧ M.space ⊆ V ∧
       C ⊆ interior M.space ∧ K.space = C ∧
       (∀ s ∈ M.faces, Metric.diam (convexHull ℝ (s : Set E3)) < δ) ∧
-      Section34CompactCutFrame C K K (compactDualCutCell M K hKM)
+      CompactCutFrame C K K (compactDualCutCell M K hKM)
         (compactDualCutBoundary M K hKM) := by
   obtain ⟨M, hMfin, hM, hMV, hint, hKC, hmesh⟩ :=
     hC.exists_collarTriangulation hV hCV hδ

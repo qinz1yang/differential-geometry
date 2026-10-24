@@ -15,13 +15,13 @@ theorem exists_section34_pierced_edge_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    {ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    {ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (e : Section34EdgeIndex 𝒦 𝒦') {O G : Set M}
+    (e : EdgeIndex 𝒦 𝒦') {O G : Set M}
     (hO : IsOpen O) (hDO : src (.splitDisk e) ⊆ O) (hG : IsCompact G)
     (hGC : G ⊆ interior (src (.vertexBall (ends e).1) ∪ src (.vertexBall (ends e).2))) :
     ∃ A B : Set M, IsPLCellOn 3 A (frontier A) ∧ IsPLCellOn 3 B (frontier B) ∧

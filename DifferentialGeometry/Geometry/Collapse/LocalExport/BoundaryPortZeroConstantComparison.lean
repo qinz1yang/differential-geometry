@@ -62,10 +62,10 @@ theorem zero_component_saturation_KA5_BAUGP
       1 - (γ + ζ + E₀ + β 2) ≤
         (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ ∧
       1 - (γ + ζ + E₀ + β 2) ≤
-        A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w₀) 0 := by
+        A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀) 0 := by
   let P' := P.toLocalPacketsOnB
   have hri := hρ i
-  have hγ0 := circle_quality_nonneg_KA4_BAUGP P' hi
+  have hγ0 := circle_adaptation_error_nonneg P' hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
@@ -74,37 +74,37 @@ theorem zero_component_saturation_KA5_BAUGP
     let _ := Ai.instY
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
-  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single_KA4 A hA 0
+  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single A hA 0
   set ξ := ContinuousLinearMap.adjoint A (EuclideanSpace.single (0 : Fin 1) 1) with hξdef
-  obtain ⟨y, hd1, hd2, hyi, hlift⟩ := circle_reference_lift_KA4_BAUGP P' hi hx hβ ξ hξ1
+  obtain ⟨y, hd1, hd2, hyi, hlift⟩ := exists_circle_reference_lift P' hi hx hβ ξ hξ1
   have hdpos : 0 < dist x y := lt_of_lt_of_le (by positivity) hd1
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4_BAUGP g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_unit_speed_minimizing_segment_rescaled g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
   rw [hyy] at hgy
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
   have hyi2 : y ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_of_scaled_KA4_BAUGP P' hi hxi2 hyi2 (by linarith) w₀ hw₀ hgy
+  have hT := circle_test_at_scale P' hi hxi2 hyi2 (by linarith) w₀ hw₀ hgy
   have hq : 1 / (400 + 3 * β 2) ≤ ρ i / dist x y := by
     rw [div_le_div_iff₀ (by linarith) hdpos]
     linarith
-  obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector_KA4 hξ1 hlift hT
+  obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector hξ1 hlift hT
   have href : 1 - (γ + 0 + β 2) ≤
-      A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w₀) 0 := by
+      A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀) 0 := by
     rw [hin]
-    exact saturation_scalar_KA4 hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
-  have hown0 := zero_adapted_test_phys_KA5_BAUGP P hk h1 h2 hri hΛi hζ (by linarith)
+    exact saturation_scalar hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
+  have hown0 := zero_adapted_physical P hk h1 h2 hri hΛi hζ (by linarith)
     (by nlinarith) w₀ hw₀ hgy
-  have hg := zero_gain_KA5 A hA hAξ (hTR y (by linarith)) (hTR x (by linarith)) hlift
+  have hg := zero_gain A hA hAξ (hTR y (by linarith)) (hTR x (by linarith)) hlift
   set r₂ := (ρ i)⁻¹ * (dist k y - dist k i) - (ρ i)⁻¹ * (dist k x - dist k i) - 400 with hr₂
   have hratio : (dist k y - dist k x) / dist x y = ρ i / dist x y * (400 + r₂) := by
     rw [hr₂]
     field_simp
     ring
   rw [hratio] at hown0
-  have hown := saturation_scalar_KA4 hq hβ0 hβ hE0 hE hg hown0.le
+  have hown := saturation_scalar hq hβ0 hβ hE0 hE hg hown0.le
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem zero_derivative_comparison_KA5_BAUGP
@@ -122,7 +122,7 @@ theorem zero_derivative_comparison_KA5_BAUGP
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
           mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-        A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w)‖ ≤
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
       2 * Real.sqrt (4 * (γ + ζ + E₀ + β 2) + (γ + ζ + E₀ + β 2) ^ 2) *
         Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   let P' := P.toLocalPacketsOnB
@@ -130,8 +130,8 @@ theorem zero_derivative_comparison_KA5_BAUGP
   have hR := (P.zero.zero k hk).radius_pos
   let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
   have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E3) x, ‖v‖ = Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
-    norm_tangent_radialScaled_KA4 g hri x
-  have hγ0 := circle_quality_nonneg_KA4_BAUGP P' hi
+    norm_tangent_radialScaled g hri x
+  have hγ0 := circle_adaptation_error_nonneg P' hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
@@ -151,10 +151,10 @@ theorem zero_derivative_comparison_KA5_BAUGP
     (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x).smulRight
       (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) with hfdef
   set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
-    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x with hgdef
+    mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x with hgdef
   have hfv : ∀ v, f v = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply_KA4]
+    rw [hfdef, smul_apply, smulRight_single_apply]
     ext m
     have hm : m = (0 : Fin 1) := Subsingleton.elim _ _
     subst m
@@ -222,7 +222,7 @@ theorem zero_derivative_comparison_KA5_BAUGP
       rw [he]
       exact ho
     · have hge : gg (ρ i • w₀) =
-          ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w₀ := map_smul
+          ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀ := map_smul
               _ _ _
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
@@ -234,13 +234,13 @@ theorem zero_derivative_comparison_KA5_BAUGP
   simp only [Nat.cast_one, one_mul] at hRz
   have hfw : (f - A.comp gg) w = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-        A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w) := by
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w) := by
     rw [sub_apply, hfv]
     rfl
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hRz (Real.sqrt_nonneg _))
 
-theorem zero_value_lc67_KA5_BAUGP
+theorem zero_comparison_value
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {r : ℝ} (hr : 0 < r) (x y : X) :
     |(P.zero.zero k hk).radius / r *
@@ -289,33 +289,33 @@ theorem zero_value_comparison_KA5_BAUGP
         E₀) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
           ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i)) -
-        A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x)‖ <
+        A (circleCoord P.toLocalPacketsOnB i hi x)‖ <
       εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by
   let P' := P.toLocalPacketsOnB
   have hri := hρ i
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hri]
-  have hvi : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x‖ <
+  have hvi : ‖circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x‖ <
       γ := by
-    have h := (circleAdapted_physical_KA2_BAUGP P' hγ hi).1 x hxi
+    have h := (coord_sub_split_lt_and_lipschitz P' hγ hi).1 x hxi
     rw [circleRaw_KA3_eq_BAUGP P' hi]
     exact h
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  have h3 : ‖A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ <
+  have h3 : ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ <
       γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i
+    have := A.le_opNorm (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i
         x)
-    nlinarith only [hAn, this, norm_nonneg (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP
+    nlinarith only [hAn, this, norm_nonneg (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP
         P' i x)]
-  have h1 := zero_value_lc67_KA5_BAUGP P hk hri x i
+  have h1 := zero_comparison_value P hk hri x i
   set a := (P.zero.zero k hk).radius / ρ i *
     ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i) with ha
   set c := (ρ i)⁻¹ * (dist k x - dist k i) with hcdef
-  have hdec : EuclideanSpace.single 0 a - A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x) =
+  have hdec : EuclideanSpace.single 0 a - A (circleCoord P.toLocalPacketsOnB i hi x) =
       EuclideanSpace.single 0 (a - c) + (EuclideanSpace.single 0 c - A (circleRaw_KA3_BAUGP P' i
           x)) -
-        A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x) := by
+        A (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x) := by
     have hsub : (EuclideanSpace.single 0 (a - c) : ℝ¹) =
         EuclideanSpace.single 0 a - EuclideanSpace.single 0 c := PiLp.single_sub 2 (0 : Fin 1)
     rw [map_sub, hsub]
@@ -326,15 +326,15 @@ theorem zero_value_comparison_KA5_BAUGP
     exact h1
   calc _ ≤ ‖(EuclideanSpace.single 0 (a - c) : ℝ¹) +
         (EuclideanSpace.single 0 c - A (circleRaw_KA3_BAUGP P' i x))‖ +
-        ‖A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ :=
+        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ :=
             norm_sub_le _ _
     _ ≤ (‖(EuclideanSpace.single 0 (a - c) : ℝ¹)‖ +
         ‖EuclideanSpace.single 0 c - A (circleRaw_KA3_BAUGP P' i x)‖) +
-        ‖A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ := by
+        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRaw_KA3_BAUGP P' i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by linarith only [hn1, hTR, h3]
 
-theorem tcp03_zero_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_zero_block_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -358,21 +358,21 @@ theorem tcp03_zero_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
           ∀ x ∈ ball i (10 * ρ i),
             ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
                   ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i)) -
-                A₀ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x)‖ ≤ θ / 2 ∧
+                A₀ (circleCoord P.toLocalPacketsOnB i hi x)‖ ≤ θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
                     mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-                  A₀ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w)‖ ≤
+                  A₀ (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
-  obtain ⟨σz, hσz, hσz1, ηz, hηz, hzero⟩ := tcp02_zero_supplier_ZERO_BAUGP hE₀ hν hν1
+  obtain ⟨σz, hσz, hσz1, ηz, hηz, hzero⟩ := zero_raw_supplier hE₀ hν hν1
   refine ⟨σz, hσz, hσz1, θ ^ 2 / 2000, hE₀, θ ^ 2 / 1000, by positivity, ηz, hηz, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz vs
       U₁ U₂ Ue₁ Ue₂ P hΛ
     hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ2 hγ hβ1 hζ hζθ hεr hΛz hσL i hi k hk hmeet
   let P' := P.toLocalPacketsOnB
   have hri := hρ i
-  have hγ0 := circle_quality_nonneg_KA4_BAUGP P' hi
+  have hγ0 := circle_adaptation_error_nonneg P' hi
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   have hζ1 : ζ ≤ 1 / 1000 := by linarith only [hζθ, hθ21]
@@ -384,7 +384,7 @@ theorem tcp03_zero_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hv := zero_value_comparison_KA5_BAUGP P hγ0 hi hk hx A hA
       (hTR x (by linarith only [mem_ball.mp hx, hri]))
-    have hxi : (ρ i)⁻¹ * dist x i < 10 := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+    have hxi : (ρ i)⁻¹ * dist x i < 10 := inv_mul_dist_lt_of_mem_ball hri hx
     have hxi0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
     have hεt : εr * ((ρ i)⁻¹ * dist x i) ≤ θ / 10 := by
       rcases le_or_gt 0 εr with h0 | h0

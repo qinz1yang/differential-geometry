@@ -3,6 +3,7 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 
 set_option autoImplicit false
 
@@ -490,10 +491,6 @@ theorem kleinLensMap_eq_iff {x y : E3} (hx : x 2 ^ 2 ≤ 1) (hy : y 2 ^ 2 ≤ 1)
   · rintro ⟨γ, rfl⟩
     exact kleinLensMap_smul hy γ
 
-theorem norm_modelFibrePoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
-    ‖modelFibrePoint p‖ = 1 := by
-  rw [modelFibrePoint, norm_div, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.mpr hab)]
-
 theorem modelAnnulusPoint_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     modelAnnulusPoint p ≠ 0 := by
   obtain ⟨h1, h2⟩ := sub_ne_zero_of_sq_sub_sq_ne_zero hab
@@ -509,7 +506,7 @@ theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
   have hab := sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero p) hq
   set z := modelFibrePoint (lensPair (p : E4)) with hzdef
   set w := modelAnnulusPoint (lensPair (p : E4)) with hwdef
-  have hz : ‖-z‖ = 1 := by rw [norm_neg]; exact norm_modelFibrePoint hab
+  have hz : ‖-z‖ = 1 := by rw [norm_neg]; exact Collapse.ZeroModel.Klein.norm_modelFibrePoint hab
   have hw : w ≠ 0 := modelAnnulusPoint_ne_zero hab
   have hJ : ‖joukowski w‖ ≤ 3 := by
     rw [hwdef, joukowski_modelAnnulusPoint hab, ← bundleQuartic_nonpos_iff hab]

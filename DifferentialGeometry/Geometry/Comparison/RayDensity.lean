@@ -250,16 +250,14 @@ theorem exists_uniform_dist_le_of_ray (hcomp : fourPointComparison 0 (univ : Set
     calc dist (γ s) (σ u) ≤ dist (γ s) q + dist q (σ u) := dist_triangle _ _ _
       _ = s + u := by rw [dist_comm, dist_of_ray hγ, dist_of_ray hσ]
   by_cases hsmall : (s : ℝ) < θ * R ∨ (u : ℝ) < θ * R
-  ·
-    have h1 : (u : ℝ) - s ≤ D := by
+  · have h1 : (u : ℝ) - s ≤ D := by
       have h := le_abs_self ((u : ℝ) - s)
       rw [abs_sub_comm] at h
       linarith
     have h2 : (s : ℝ) - u ≤ D := (le_abs_self _).trans hDabs
     have hθR : θ * R = ω * R / 2 := by rw [hθ]; ring
     rcases hsmall with hs' | hu' <;> linarith
-  ·
-    push Not at hsmall
+  · push Not at hsmall
     obtain ⟨hs', hu'⟩ := hsmall
     let m : ℝ≥0 := ⟨θ * R, by positivity⟩
     have hmpos : 0 < m := by change (0 : ℝ) < θ * R; positivity

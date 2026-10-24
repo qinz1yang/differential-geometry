@@ -11,9 +11,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] ballCharts_ASMCERT ballSmooth_ASMCERT ballConnected_FC39P0
+attribute [local instance] GraphManifold.ballCharts GraphManifold.ballSmooth ballConnected
 
 def sphereOuterSolid74 : SolidParam74.{0, 0} (range (cycleBallPiece true).map) where
   Piece := ClosedCell 3
@@ -65,4 +65,4 @@ theorem sphereOuter_piece_of_core74 :
   rw [h2, ← pieceBoundary_outerBall]
   exact (Set.image_id' _).trans sphereOuterSolid74.boundary_eq.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

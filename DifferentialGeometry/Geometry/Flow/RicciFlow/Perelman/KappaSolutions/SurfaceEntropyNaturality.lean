@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 
 set_option autoImplicit false
 

@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
 
 noncomputable section
 
@@ -42,7 +43,7 @@ theorem bratioB_pos {a b : BoundaryH n} (hab : a ≠ b) : 0 < bratioB a b :=
   lt_of_le_of_ne (bratioB_nonneg a b) (fun h => hab (boundary_eq_of_bratioB_eq_zero h.symm))
 
 theorem continuous_bratioB_right (b : BoundaryH n) : Continuous (fun a => bratioB a b) :=
-  (continuous_lorB_pair.comp (isEmbedding_val.continuous.prodMk continuous_const)).neg
+  (ContinuousAction.continuous_lorB_pair.comp (isEmbedding_val.continuous.prodMk continuous_const)).neg
 
 def chordDist (a b : BoundaryH n) : ℝ := dist (spatial a) (spatial b)
 
@@ -167,9 +168,9 @@ theorem tendsto_interiorRatio (o : HUpper n) {x y : ℕ → HUpper n}
   have hoy : Tendsto (fun k => (o.val, radial (y k))) atTop (nhds (o.val, b.val)) := by
     rw [nhds_prod_eq]
     exact tendsto_const_nhds.prodMk hy
-  have hnum := ((continuous_lorB_pair.tendsto _).comp hxy).neg
-  have hdenx := ((continuous_lorB_pair.tendsto _).comp hox).neg
-  have hdeny := ((continuous_lorB_pair.tendsto _).comp hoy).neg
+  have hnum := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hxy).neg
+  have hdenx := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hox).neg
+  have hdeny := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hoy).neg
   have h := hnum.div (hdenx.mul hdeny) (mul_pos (height_pos o a) (height_pos o b)).ne'
   change Tendsto (fun k => -lorB (radial (x k)) (radial (y k)) /
     ((-lorB o.val (radial (x k))) * (-lorB o.val (radial (y k)))))

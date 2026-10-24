@@ -701,12 +701,6 @@ theorem SeifertBlock.isStandardFactor_of_closed_kind_one
     | some m => exact B.solid m
   exact (B.piece.apply_symm_apply i) ▸ Pi
 
-theorem SeifertBlock.geometricDecomposition_of_closed_kind_one
-    {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
-    (B : SeifertBlock (NoCuts.carrier Q) d) (hp : d.ports = 0) (hk : d.k = 1) :
-    Nonempty (GeometricDecomposition Q) :=
-  geometricDecomposition_of_isStandardFactor (B.isStandardFactor_of_closed_kind_one hp hk)
-
 namespace SeifertBlock
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
@@ -724,19 +718,6 @@ theorem isStandardFactor_of_closed_small (B : SeifertBlock (NoCuts.carrier Q) d)
     omega
   exact B.isStandardFactor_of_closed_kind_three hp hk3 hc hT
 
-theorem geometricDecomposition_of_closed_small (B : SeifertBlock (NoCuts.carrier Q) d)
-    (hp : d.ports = 0) (hc : d.cones.length ≤ 2) (hT : TorusMappingClassLinear) :
-    Nonempty (GeometricDecomposition Q) :=
-  geometricDecomposition_of_isStandardFactor (B.isStandardFactor_of_closed_small hp hc hT)
-
 end SeifertBlock
-
-theorem goodBlockUnionGeometry (hT : TorusMappingClassLinear)
-    (hA : FilledPantsBlockGeometry.{u}) (hC : ClosedTriangleBlockGeometry.{u}) :
-    GoodBlockUnionGeometry.{u} := by
-  intro Q hQ
-  rcases goodBlockUnionGeometry_or_closedSmallBlock hT hA hC Q hQ with hG | ⟨d, hp, hc, B⟩
-  · exact hG
-  · exact B.some.geometricDecomposition_of_closed_small hp hc hT
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

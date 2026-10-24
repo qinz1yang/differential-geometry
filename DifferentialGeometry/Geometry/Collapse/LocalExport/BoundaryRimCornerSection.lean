@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,16 +33,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Carrier} (hpH : p ∈ Kc.horizontalFace)
+theorem exists_corner_section {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Kc : CompactSlimChoice Bs}
+    (er : RelativeEdgeRestriction Kc) {p : W.Carrier} (hpH : p ∈ Kc.horizontalFace)
     (hT : C.toChain.heightRatio p = 4 * Δ) {N : Set W.Carrier} (hN : N ∈ 𝓝 p) :
     ∃ V : Set (ℝ × ℝ), IsOpen V ∧ ((0 : ℝ), 4 * Δ) ∈ V ∧ ∃ s : ℝ × ℝ → W.Carrier,
       ContinuousOn s V ∧
@@ -50,15 +50,15 @@ theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
       (∀ y ∈ V, y.2 ≤ 4 * Δ → 0 < y.1 → s y ∈ interior Kc.M₂) ∧
       (∀ y ∈ V, y.2 ≤ 4 * Δ → y.1 < 0 → s y ∉ Kc.M₂) := by
   have hpX : p ∈ Bs.source 1 := hpH.2
-  have hpU : p ∈ Bs.edgeParent := Bs.source_one_subset_edgeParent_BIFc hpX
-  have hpM : p ∈ Kc.M₂ := Kc.isClosed_M₂_BCF.frontier_subset hpH.1
+  have hpU : p ∈ Bs.edgeParent := Bs.source_one_subset_edgeParent hpX
+  have hpM : p ∈ Kc.M₂ := Kc.isClosed_M₂.frontier_subset hpH.1
   obtain ⟨ℓ, hℓ⟩ := er.face_complete p hpH
   obtain ⟨Ol, hOlo, hpOl, hOl⟩ :=
     er.local_single (C.toChain.stageMap 1 p) ⟨p, ⟨hpM, hpX⟩, rfl⟩ ℓ hℓ
   have hint : W.model.IsInteriorPoint p :=
     (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-      (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff_BAUGD 1).continuous
+      (not_isBoundaryPoint_of_mem_source WF hpX)
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
   have hN' : N ∩ Bs.edgeParent ∩ C.toChain.stageMap 1 ⁻¹' Ol ∈ 𝓝 p :=
     inter_mem (inter_mem hN (Bs.parent.isOpen_edgeParent.mem_nhds hpU))
       ((hOlo.preimage hf₂).mem_nhds hpOl)
@@ -66,8 +66,8 @@ theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
       (fun q => er.faceFun ℓ (C.toChain.stageMap 1 q)) p :=
     (er.face_smooth ℓ p hpX hℓ).of_le (by simp)
   have hTs : ContMDiffAt W.model 𝓘(ℝ, ℝ) 1 C.toChain.heightRatio p :=
-    (C.heightRatio_contMDiff_BAUGD p).of_le (by simp)
-  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_pair_RM1 hint hu hTs
+    (C.heightRatio_contMDiff p).of_le (by simp)
+  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_pair hint hu hTs
     (er.transverse ℓ p hpX hℓ hT) hN'
   have hq : ∀ y ∈ V, y.2 ≤ 4 * Δ → s y ∈ Bs.source 1 ∧
       ∀ ℓ', ℓ' ≠ ℓ → 0 < er.faceFun ℓ' (C.toChain.stageMap 1 (s y)) := by
@@ -86,7 +86,7 @@ theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
   · obtain ⟨⟨⟨hqN, hqU⟩, -⟩, -, hqT⟩ := hspec y hy
     exact ⟨hqN, hqU, hqT⟩
   · obtain ⟨hqX, hpos⟩ := hq y hy hy2
-    refine er.mem_interior_M₂_of_faces_pos_RM1 hqX fun ℓ' => ?_
+    refine er.mem_interior_M₂_of_faces_pos hqX fun ℓ' => ?_
     by_cases hne : ℓ' = ℓ
     · subst hne
       rw [(hspec y hy).2.1]
@@ -94,7 +94,7 @@ theorem exists_corner_section_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     · exact hpos ℓ' hne
   · intro hqM
     obtain ⟨hqX, -⟩ := hq y hy hy2
-    have h1 := (er.mem_M₂_iff_faces_nonneg_RM1 hqX).mp hqM ℓ
+    have h1 := (er.mem_M₂_iff_faces_nonneg hqX).mp hqM ℓ
     rw [(hspec y hy).2.1] at h1
     exact absurd h1 (not_le.mpr hy1)
 

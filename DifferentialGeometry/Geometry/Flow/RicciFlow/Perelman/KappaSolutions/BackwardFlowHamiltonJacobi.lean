@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Back
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
 import DifferentialGeometry.Topology.LocallyUniformConvergence
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

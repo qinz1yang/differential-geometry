@@ -34,29 +34,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def zspDefiner_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def definer (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : X → ℝ :=
-  fun z => zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-    zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-      (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
+    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) : X → ℝ :=
+  fun z => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+    zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+      (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
 
-theorem zspDefiner_sub_eq_ZSP35_BGR
+theorem definer_sub_eq
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) {z : X}
+    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) {z : X}
     (h1 : 39 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
     (h2 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100)
     (hv : (f z (.inr (.inr (.inr (.inl k))))).snd ≠ 0) :
-    zspDefiner_ZSP35_BGR L Z k f z - 2 / 5 =
+    definer L Z k f z - 2 / 5 =
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
           (f z (.inr (.inr (.inr (.inl k))))).snd *
         (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (f z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  rw [zspDefiner_ZSP35_BGR, zspPsi_eq_self_ZSP35 (by linarith) (by linarith),
-    zspChi_eq_one_ZSP35 (by linarith) (by linarith), zspQCLM_apply_ZSP35_BGR]
+  rw [definer, zspPsi_eq_self (by linarith) (by linarith),
+    zspChi_eq_one (by linarith) (by linarith), zeroAdjustedFunctional_apply]
   field_simp
   ring
 

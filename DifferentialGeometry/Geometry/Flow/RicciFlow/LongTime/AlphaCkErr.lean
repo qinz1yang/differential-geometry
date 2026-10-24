@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comp
 import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,19 +15,19 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem isotopy_image_ball_S72 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℕ → ℝ × H.Carrier → H.Carrier)
+theorem isotopy_image_ball (H : FiniteVolumeHyperbolicModel.{u}) (E : ℕ → ℝ × H.Carrier → H.Carrier)
     (ρ : ℕ → ℝ) (hEb : ∀ j μ, Function.Bijective (fun p => E j (μ, p)))
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (j : ℕ) (μ : ℝ) {R r : ℝ} (hρr : 4 * ρ j ≤ r) (hRr : R ≤ r) :
     (fun x => E j (μ, x)) '' riemannianBallOf H.metric H.basepoint R ⊆
       riemannianBallOf H.metric H.basepoint r := by
   rintro q ⟨x, hx, rfl⟩
-  exact isotopy_mem_ball_S49 H (E j) (fun μ => (hEb j μ).1) (hsupp j) μ hρr
+  exact isotopy_mem_ball H (E j) (fun μ => (hEb j μ).1) (hsupp j) μ hρr
     (riemannianBallOf_mono _ _ hRr hx)
 
-theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothed_ckErr_threshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (K : ℕ)
-    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
+    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
     (hηt : Tendsto η atTop (𝓝 0)) (hρ : Tendsto ρ atTop atTop) (hν : Tendsto ν atTop atTop)
@@ -35,27 +36,27 @@ theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
-    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (m : ℕ) (hm : 1 ≤ m) :
     ∃ J : ℕ, ∀ j, J ≤ j → ∀ μ ∈ Icc (0 : ℝ) 1,
-      ∀ t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+      ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ k : ℕ, k ≤ max K m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        ckErr_S45 H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
   have hmpos : (0 : ℝ) < 1 / (m : ℝ) := by
     have : (0 : ℝ) < m := by exact_mod_cast hm
     positivity
   have hQ : ∀ k : ℕ, ∀ᶠ j in atTop, ∀ μ ∈ Icc (0 : ℝ) 1,
-      ∀ t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+      ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        ckErr_S45 H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
     intro k
-    obtain ⟨δ, hδ, hδc⟩ := hcomp_S71 H k hmpos
+    obtain ⟨δ, hδ, hδc⟩ := hcomp H k hmpos
     filter_upwards [hηt.eventually (eventually_le_nhds hδ),
       hν.eventually (eventually_ge_atTop k),
       hρ.eventually (eventually_ge_atTop (2 * (m : ℝ)))] with j hηδ hνj hρj μ hμ t ht p hp
@@ -67,7 +68,7 @@ theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
       linarith
     have himg : ∀ q ∈ (fun x => E j (μ, x)) '' riemannianBallOf H.metric H.basepoint (2 * m),
         q ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j) :=
-      fun q hq => isotopy_image_ball_S72 H E ρ (fun j μ => (hEb j μ).2) hsupp j μ
+      fun q hq => isotopy_image_ball H E ρ (fun j μ => (hEb j μ).2) hsupp j μ
         (by linarith) (by linarith) hq
     have hinjE : Set.InjOn (fun x => E j (μ, x)) (riemannianBallOf H.metric H.basepoint (2 * m)) :=
       (hEb j μ).2.1.injOn
@@ -83,9 +84,9 @@ theorem smoothed_ckErr_threshold_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨J, fun j hj μ hμ t ht k hk p hp =>
     hJ j hj k (Finset.mem_range.2 (Nat.lt_succ_of_le hk)) μ hμ t ht p hp⟩
 
-theorem exists_alpha_ckErr_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_alpha_ckErr {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (hT : 0 < T) (K : ℕ) (B : ℝ)
-    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) →
+    (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
     (E : ℕ → ℝ × H.Carrier → H.Carrier) (η ρ : ℕ → ℝ) (ν : ℕ → ℕ)
     (hηt : Tendsto η atTop (𝓝 0)) (hρ : Tendsto ρ atTop atTop) (hν : Tendsto ν atTop atTop)
@@ -94,29 +95,29 @@ theorem exists_alpha_ckErr_S72 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
-    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+    (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     :
     ∃ (start : ℝ) (α : ℝ → ℝ), T ≤ start ∧ (∀ t, 0 < α t) ∧ AntitoneOn α (Ici start) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t, T' ≤ t → α t < ε) ∧
-      (∀ t, start ≤ t → 4 * B * η (dyadicIndex_CX5 T t) < α t) ∧
+      (∀ t, start ≤ t → 4 * B * η (dyadicIndex T t) < α t) ∧
       ∀ t, start ≤ t → ∀ μ ∈ Icc (0 : ℝ) 1,
-        ∀ ht : t ∈ Icc (dyadicTime_CX5 T (dyadicIndex_CX5 T t))
-          (dyadicTime_CX5 T (dyadicIndex_CX5 T t + 1)),
+        ∀ ht : t ∈ Icc (dyadicTime T (dyadicIndex T t))
+          (dyadicTime T (dyadicIndex T t + 1)),
         ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹
-              (fun x => f (dyadicIndex_CX5 T t) t ht (E (dyadicIndex_CX5 T t) (μ, x))) k p < α t := by
+            metricPullbackError H (postMetric F.observation t) t⁻¹
+              (fun x => f (dyadicIndex T t) t ht (E (dyadicIndex T t) (μ, x))) k p < α t := by
   classical
-  have hth := smoothed_ckErr_threshold_S72 F H K f E η ρ ν hηt hρ hν hEb hsupp hEclose hacc
-  obtain ⟨start, α, hstart, hpos, hanti, hdec, hkey⟩ := exists_diagonal_alpha_S61 hT
+  have hth := smoothed_ckErr_threshold F H K f E η ρ ν hηt hρ hν hEb hsupp hEclose hacc
+  obtain ⟨start, α, hstart, hpos, hanti, hdec, hkey⟩ := exists_diagonal_alpha hT
     (fun m j => 1 ≤ m → (4 * B * η j < 1 / (m : ℝ) ∧
-      ∀ μ ∈ Icc (0 : ℝ) 1, ∀ t (ht : t ∈ Icc (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))),
+      ∀ μ ∈ Icc (0 : ℝ) 1, ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
         ∀ k : ℕ, k ≤ max K m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-          ckErr_S45 H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+          metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
             1 / (m : ℝ)))
     (fun m => by
       by_cases hm : 1 ≤ m

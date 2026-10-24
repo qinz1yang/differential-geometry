@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
+import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.Primitive
 
 set_option autoImplicit false
 
@@ -23,35 +24,7 @@ theorem primitive_c1
         (Icc (0 : ℝ) T) ∧
       EqOn (derivWithin (fun t ↦ c + ∫ r in (0 : ℝ)..t, F r)
         (Icc (0 : ℝ) T)) F (Icc (0 : ℝ) T) := by
-  have hFint : IntegrableOn F (Icc (0 : ℝ) T) volume :=
-    hF.integrableOn_compact isCompact_Icc
-  have hd : ∀ t ∈ Icc (0 : ℝ) T,
-      HasDerivWithinAt (fun s ↦ c + ∫ r in (0 : ℝ)..s, F r) (F t)
-        (Icc (0 : ℝ) T) t := by
-    intro t ht
-    have : Fact (t ∈ Icc (0 : ℝ) T) := ⟨ht⟩
-    have hint : IntervalIntegrable F volume 0 t :=
-      MeasureTheory.IntegrableOn.intervalIntegrable (by
-        rw [uIcc_of_le ht.1]
-        exact hFint.mono_set (Icc_subset_Icc le_rfl ht.2))
-    have hmeas : StronglyMeasurableAtFilter F
-        (𝓝[Icc (0 : ℝ) T] t) volume :=
-      ⟨Icc (0 : ℝ) T, self_mem_nhdsWithin,
-        hF.aestronglyMeasurable measurableSet_Icc⟩
-    exact (intervalIntegral.integral_hasDerivWithinAt_right hint hmeas
-      (hF t ht)).const_add c
-  have huniq : UniqueDiffOn ℝ (Icc (0 : ℝ) T) := uniqueDiffOn_Icc hT
-  have heq : EqOn
-      (derivWithin (fun t ↦ c + ∫ r in (0 : ℝ)..t, F r)
-        (Icc (0 : ℝ) T)) F (Icc (0 : ℝ) T) := by
-    intro t ht
-    exact (hd t ht).derivWithin (huniq.uniqueDiffWithinAt ht)
-  refine ⟨?_, heq⟩
-  rw [show (1 : WithTop ℕ∞) = 0 + 1 by norm_num,
-    contDiffOn_succ_iff_derivWithin huniq]
-  refine ⟨fun t ht ↦ (hd t ht).differentiableWithinAt, by simp, ?_⟩
-  rw [contDiffOn_zero]
-  exact hF.congr fun _ ht ↦ heq ht
+  exact DifferentialGeometry.Analysis.Calculus.contDiffOn_one_intervalIntegral hT F hF c
 
 end Primitive
 
@@ -80,8 +53,11 @@ theorem mom_rep_c1
         (Icc (0 : ℝ) T)) F (Icc (0 : ℝ) T) := by
   have hFint : IntegrableOn F (Icc (0 : ℝ) T) volume :=
     hF.integrableOn_compact isCompact_Icc
-  obtain ⟨c, hc⟩ := mom_primitive_l1 hT A hA C hC u F hFint hEuler
-  obtain ⟨hc1, hderiv⟩ := primitive_c1 hT F hF c
+  obtain ⟨c, hc⟩ :=
+    DifferentialGeometry.Analysis.Calculus.Variations.exists_primitive_of_weak_euler
+      hT A hA C hC u F hFint hEuler
+  obtain ⟨hc1, hderiv⟩ :=
+    DifferentialGeometry.Analysis.Calculus.contDiffOn_one_intervalIntegral hT F hF c
   exact ⟨c, hc, hc1, hderiv⟩
 
 end Inner

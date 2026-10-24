@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TensorDerivatives
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set Filter

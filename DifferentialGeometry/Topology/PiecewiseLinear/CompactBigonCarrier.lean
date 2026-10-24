@@ -37,16 +37,16 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
 theorem exists_section34CompactBigonCarrier
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {s : Section34CompactSimplexIndex K 3} {w v : Section34CompactVertexIndex K K'}
-    {e : Section34CompactEdgeIndex K K'} {B B' Bb Dj Jd : Set E3}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {s : CompactSimplexIndex K 3} {w v : CompactVertexIndex K K'}
+    {e : CompactEdgeIndex K K'} {B B' Bb Dj Jd : Set E3}
     (hewv : (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3))
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (hD : IsPLCellOn 2 Dj Jd)
     (hDS : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
       frontier (⋃ z, section34CompactVertexBallImage src f₁ z))
@@ -58,7 +58,7 @@ theorem exists_section34CompactBigonCarrier
         O ∩ (section34CompactVertexBallImage src f₁ w ∪
           section34CompactVertexBallImage src f₁ v) ∧
       (∀ e', e' ≠ e → Disjoint O (section34CompactSplitDiskImage src f₁ e')) ∧
-      (∀ z : Section34CompactVertexIndex K K', ¬ Section34Incident z.1 s.1 →
+      (∀ z : CompactVertexIndex K K', ¬ Incident z.1 s.1 →
         Disjoint O (section34CompactVertexBallImage src f₁ z)) := by
   classical
   obtain ⟨-, -, hK'fin, -, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
@@ -128,13 +128,13 @@ theorem exists_section34CompactBigonCarrier
       (hcut.subset_of_mem_splitDiskImage hf₁ hxe' hxz) with hzw' | hzv'
     · exact hzw hzw'
     · exact hzv hzv'
-  let _ : Finite (Section34CompactVertexIndex K K') :=
+  let _ : Finite (CompactVertexIndex K K') :=
     finite_section34CompactGraphIndex hK'fin _ 1
-  let _ : Finite (Section34CompactEdgeIndex K K') :=
+  let _ : Finite (CompactEdgeIndex K K') :=
     finite_section34CompactGraphIndex hK'fin _ 2
-  let A := ⋃ z ∈ {z : Section34CompactVertexIndex K K' | z ≠ w ∧ z ≠ v},
+  let A := ⋃ z ∈ {z : CompactVertexIndex K K' | z ≠ w ∧ z ≠ v},
     section34CompactVertexBallImage src f₁ z
-  let E := ⋃ e' ∈ {e' : Section34CompactEdgeIndex K K' | e' ≠ e},
+  let E := ⋃ e' ∈ {e' : CompactEdgeIndex K K' | e' ≠ e},
     section34CompactSplitDiskImage src f₁ e'
   have hAc : IsClosed A := (Set.toFinite _).isClosed_biUnion fun z _ =>
     (hVcell z).isCompact.isClosed

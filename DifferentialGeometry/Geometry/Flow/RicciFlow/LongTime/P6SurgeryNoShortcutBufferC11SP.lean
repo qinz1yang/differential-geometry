@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem exists_protected_push_C11SP (E : MetricCutCapEvent P Q a s)
+theorem exists_protected_push (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) {Cp : ℝ}
     (hCp : 0 ≤ Cp)
@@ -66,7 +67,7 @@ theorem exists_protected_push_C11SP (E : MetricCutCapEvent P Q a s)
       rw [hγ0, hγ1] at h
       exact h.trans hlen
 
-theorem push_length_le_C11SP {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
+theorem push_length_le {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     (hL : L = 0 ∨ L = Cp / Real.sqrt sc) (hD : 0 ≤ D)
     (hfar : L = Cp / Real.sqrt sc → c / Real.sqrt sc ≤ D) :
     L ≤ Cp / c * D := by
@@ -78,7 +79,7 @@ theorem push_length_le_C11SP {Cp c L D sc : ℝ} (hc : 0 < c) (hCp : 0 ≤ Cp)
     rw [hL, hid]
     exact mul_le_mul_of_nonneg_left (hfar hL) (div_nonneg hCp hc.le)
 
-theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
+theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
@@ -157,14 +158,14 @@ theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
   have hDr0 : 0 ≤ Dr := ENNReal.toReal_nonneg
   have hdoutDr : dout = ENNReal.ofReal Dr := (ENNReal.ofReal_toReal htop).symm
   obtain ⟨u', Lu, hLu0, hprotU, htermU, houtU, hLuform⟩ :=
-    exists_protected_push_C11SP E S hCp hpush u hu
+    exists_protected_push E S hCp hpush u hu
   obtain ⟨w', Lw, hLw0, hprotW, htermW, houtW, hLwform⟩ :=
-    exists_protected_push_C11SP E S hCp hpush w hw
+    exists_protected_push E S hCp hpush w hw
   have hLu : Lu ≤ Cp / c * Dr := by
     rcases hLuform with h0 | ⟨b₀, x, hx1, hx2, hxu, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le_C11SP hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarU b₀ x hx1 hx2 hxu
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -172,7 +173,7 @@ theorem oldTerminal_edist_le_mul_of_buffer_C11SP (E : MetricCutCapEvent P Q a s)
     rcases hLwform with h0 | ⟨b₀, x, hx1, hx2, hxw, hLeq⟩
     · rw [h0]
       exact mul_nonneg (div_nonneg hCp hc.le) hDr0
-    · refine push_length_le_C11SP hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
+    · refine push_length_le hc hCp (Or.inr hLeq) hDr0 (fun _ => ?_)
       have h := hfarW b₀ x hx1 hx2 hxw
       rw [hdoutDr] at h
       exact (ENNReal.ofReal_le_ofReal_iff hDr0).mp h
@@ -225,7 +226,7 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-theorem surgery_no_shortcut_buffer_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem surgery_no_shortcut_buffer (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
@@ -277,12 +278,12 @@ theorem surgery_no_shortcut_buffer_C11SP (H : ObservedHistory.{u}) (e : Fin H.ev
   obtain ⟨u, -, hu1, hu2⟩ := hp
   obtain ⟨w, -, hw1, hw2⟩ := hq
   subst hu1 hw1 hu2 hw2
-  have hD4 := (H.event e).oldTerminal_edist_le_mul_of_buffer_C11SP S hOld hcanonical hε hD
+  have hD4 := (H.event e).oldTerminal_edist_le_mul_of_buffer S hOld hcanonical hε hD
     hCp hc hpush hshort u w hpb hqb
   have hout : H.stageMetric e.succ (H.time e.succ) = (H.event e).outputMetric := by
     rw [H.stageMetric_initial, H.event_output]
   rw [hout]
-  filter_upwards [terminal_edist_approx_C11D (H.event e).terminal ((H.event e).oldTerminal u)
+  filter_upwards [terminal_edist_approx (H.event e).terminal ((H.event e).oldTerminal u)
     ((H.event e).oldTerminal w) hδ] with t ht
   rw [stageMetric_castSucc_apply]
   rw [(H.event e).oldTerminal_eq u, (H.event e).oldTerminal_eq w] at ht

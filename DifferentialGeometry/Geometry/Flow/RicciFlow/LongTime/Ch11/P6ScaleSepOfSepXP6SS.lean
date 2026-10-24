@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutTubeObstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibilitySeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,26 +22,24 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
-  SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
-  p6X1std_C11GT6 p6X2std_C11GT6 p6Ctime_C11G7B)
+open DifferentialGeometry.RicciFlow.LongTime (epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime)
 
 namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-theorem neck_scale_pos_P6SS (Rc : GeometricCutoffRecord H i pp)
+theorem neck_scale_pos (Rc : GeometricCutoffRecord H i pp)
     (j : (H.event i).transition.trace.tubes.Index) : 0 < (Rc.neck j).scale := by
   rw [Rc.scale_eq]
   exact inv_pos.mpr (pow_pos (Rc.nominal_pos _) 2)
 
-theorem static_scale_le_tube_P6SS (Rc : GeometricCutoffRecord H i pp)
+theorem static_scale_le_tube (Rc : GeometricCutoffRecord H i pp)
     (hrec : pp.recenterConstant * pp.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
     (Rc.static b).neck.scale ≤ 3 / 2 * (Rc.neck b.1.1).scale := by
   have hC : 0 ≤ pp.recenterConstant := by linarith [pp.recenterConstant_ge_four]
-  have hpos := Rc.neck_scale_pos_P6SS b.1.1
+  have hpos := Rc.neck_scale_pos b.1.1
   have h1 : pp.recenterConstant * Rc.delta b.1.1 ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_left (Rc.delta_le b.1.1) hC).trans hrec
   have h2 := (abs_le.mp ((Rc.recenter_scale_comparison b).trans h1)).2
@@ -47,7 +47,7 @@ theorem static_scale_le_tube_P6SS (Rc : GeometricCutoffRecord H i pp)
   rw [div_le_iff₀ hpos] at h3
   exact h3
 
-theorem tube_scaleSep_of_static_P6SS (Rc : GeometricCutoffRecord H i pp) {QA R : ℝ}
+theorem tube_scaleSep_of_static (Rc : GeometricCutoffRecord H i pp) {QA R : ℝ}
     (hrec : pp.recenterConstant * pp.delta (H.time i.succ) ≤ 1 / 2)
     (hsmall : 4323 * pp.delta (H.time i.succ) ≤ 1 / 2)
     (hsep : ∀ b, 3 * QA * R < (Rc.static b).neck.scale) :
@@ -56,11 +56,11 @@ theorem tube_scaleSep_of_static_P6SS (Rc : GeometricCutoffRecord H i pp) {QA R :
   refine ⟨fun j => ?_, fun j => ?_⟩
   · have := Rc.delta_le j
     linarith
-  · obtain ⟨s, hs⟩ := Rc.exists_retainedSide_CXHB j
+  · obtain ⟨s, hs⟩ := Rc.exists_retainedSide j
     have hle : (Rc.static ⟨(j, s), hs⟩).neck.scale ≤ 3 / 2 * (Rc.neck j).scale :=
-      Rc.static_scale_le_tube_P6SS hrec ⟨(j, s), hs⟩
+      Rc.static_scale_le_tube hrec ⟨(j, s), hs⟩
     have hsp := hsep ⟨(j, s), hs⟩
-    have hpos := Rc.neck_scale_pos_P6SS j
+    have hpos := Rc.neck_scale_pos j
     have hdj := Rc.delta_le j
     have hfac : 1 / 2 ≤ 1 - 4323 * Rc.delta j := by linarith
     have hm : 1 / 2 * (Rc.neck j).scale ≤ (1 - 4323 * Rc.delta j) * (Rc.neck j).scale :=
@@ -69,11 +69,11 @@ theorem tube_scaleSep_of_static_P6SS (Rc : GeometricCutoffRecord H i pp) {QA R :
 
 end GeometricCutoffRecord
 
-theorem small_of_sq_le_P6SS {d : ℝ} (hd0 : 0 ≤ d) (h : 8 * (8646 ^ 2 / 8) * d ^ 2 ≤ 1) :
+theorem small_of_sq_le {d : ℝ} (hd0 : 0 ≤ d) (h : 8 * (8646 ^ 2 / 8) * d ^ 2 ≤ 1) :
     4323 * d ≤ 1 / 2 := by
   nlinarith
 
-theorem small_of_le_eta_P6SS {C Qb d : ℝ} (hC : 0 ≤ C) (hQb : 0 ≤ Qb) (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
+theorem small_of_le_eta {C Qb d : ℝ} (hC : 0 ≤ C) (hQb : 0 ≤ Qb) (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
     (hd : d ≤ 1 / (2 * (C + 8 * Qb + 1))) : C * d ≤ 1 / 2 ∧ 8 * Qb * d ^ 2 ≤ 1 := by
   have hpos : 0 < 2 * (C + 8 * Qb + 1) := by positivity
   have h := (le_div_iff₀ hpos).mp hd
@@ -82,7 +82,7 @@ theorem small_of_le_eta_P6SS {C Qb d : ℝ} (hC : 0 ≤ C) (hQb : 0 ≤ Qb) (hd0
   have hqd : 0 ≤ Qb * d := mul_nonneg hQb hd0
   constructor <;> nlinarith
 
-theorem hscaleSep_of_hsepX_P6SS {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → CutoffParameters}
+theorem hscaleSep_of_hsepX {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → CutoffParameters}
     {T₀X a R : ℕ → ℝ}
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (pX n))
@@ -105,15 +105,15 @@ theorem hscaleSep_of_hsepX_P6SS {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ →
   have hdn := hd (i n) hT hw
   have hd0 : 0 ≤ (pX n).delta ((Hs n).time (i n).succ) :=
     ((pX n).delta_pos _ ((Hs n).time_nonneg (i n).succ)).le
-  exact (recordsX n (i n) hT).tube_scaleSep_of_static_P6SS hdn.1 (small_of_sq_le_P6SS hd0 hdn.2)
+  exact (recordsX n (i n) hT).tube_scaleSep_of_static hdn.1 (small_of_sq_le hd0 hdn.2)
     (fun b => hs (i n) hT b hw)
 
-theorem hscaleSep_ev_of_paramCompat_witness_P6SS {Hs : ℕ → ObservedHistory.{u}}
+theorem hscaleSep_ev_of_paramCompat_witness {Hs : ℕ → ObservedHistory.{u}}
     {p q : ℕ → CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) {T₀X a Tn R : ℕ → ℝ}
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n))
     (hpq : ∀ n, (p n).delta = (q n).delta ∧ (p n).neckRadius = (q n).neckRadius)
-    (hpc : ∀ n, SurgeryParamCompat_P6PC (q n) θ) (hTn0 : ∀ n, 0 ≤ Tn n)
+    (hpc : ∀ n, SurgeryParamCompat (q n) θ) (hTn0 : ∀ n, 0 ≤ Tn n)
     (hwin : ∀ n, Tn n ≤ θ * a n) (hTn : ∀ n, R n ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹)
     (hδ : ∀ Qb : ℝ, 0 ≤ Qb → ∀ᶠ n in atTop, ∀ e : Fin (Hs n).eventCount,
       T₀X n ≤ (Hs n).time e.succ → a n < (Hs n).time e.succ →
@@ -125,10 +125,10 @@ theorem hscaleSep_ev_of_paramCompat_witness_P6SS {Hs : ℕ → ObservedHistory.{
     ∀ QA : ℝ, 0 < QA → ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
       (Rc : GeometricCutoffRecord (Hs n) (i n) pp),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ ∀ j, QA * R n < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale :=
-  hscaleSep_of_hsepX_P6SS recordsX
-    (hsepX_of_paramCompat_witness_P6JG3 hθ recordsX hpq hpc hTn0 hwin hTn hδ hRlim) hδ i hT₀ hwinI
+  hscaleSep_of_hsepX recordsX
+    (hsepX_of_paramCompat_witness hθ recordsX hpq hpc hTn0 hwin hTn hδ hRlim) hδ i hT₀ hwinI
 
-theorem tnRow_of_sigmaCeil_P6SS {q : CutoffParameters} {θ : ℝ} (hpc : SurgeryParamCompat_P6PC q θ)
+theorem tnRow_of_sigmaCeil {q : CutoffParameters} {θ : ℝ} (hpc : SurgeryParamCompat q θ)
     {σ Tn R : ℝ} (hσ0 : 0 ≤ σ) (hsT : σ ≤ Tn) (hceil : R ≤ (q.neckRadius σ ^ 2)⁻¹) :
     R ≤ (q.neckRadius Tn ^ 2)⁻¹ := by
   have hT0 : 0 ≤ Tn := hσ0.trans hsT
@@ -136,15 +136,15 @@ theorem tnRow_of_sigmaCeil_P6SS {q : CutoffParameters} {θ : ℝ} (hpc : Surgery
   have hpos := q.neckRadius_pos Tn hT0
   exact hceil.trans (inv_anti₀ (pow_pos hpos 2) (pow_le_pow_left₀ hpos.le hle 2))
 
-theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
-    (hS14 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hS14 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
-    (hpc : SurgeryParamCompat_P6PC q 2)
+    (hpc : SurgeryParamCompat q 2)
     (hTn :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -176,11 +176,11 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ k, R k ≤ (((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k)) ^ 2)⁻¹) :
+        ∀ k, R k ≤ (((q.rescale (c k) (hc k)).neckRadius (Tn k)) ^ 2)⁻¹) :
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -222,9 +222,9 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
   obtain ⟨T, hT⟩ := hS14 0 1 0 one_pos
   choose p hpd hpn hpf hpr hD hζ hm records hlink using hT
   have hpq : ∀ k,
-      ((p (ind k)).rescale_P6N (c k) (hc k)).delta = (q.rescale_P6N (c k) (hc k)).delta ∧
-      ((p (ind k)).rescale_P6N (c k) (hc k)).neckRadius =
-        (q.rescale_P6N (c k) (hc k)).neckRadius := fun k => by
+      ((p (ind k)).rescale (c k) (hc k)).delta = (q.rescale (c k) (hc k)).delta ∧
+      ((p (ind k)).rescale (c k) (hc k)).neckRadius =
+        (q.rescale (c k) (hc k)).neckRadius := fun k => by
     refine ⟨funext fun t => ?_, funext fun t => ?_⟩
     · change (p (ind k)).delta (c k * t) = q.delta (c k * t)
       rw [hpd]
@@ -232,7 +232,7 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
         q.neckRadius (c k * t) / Real.sqrt (c k)
       rw [hpn]
   have hwinK : ∀ k, (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := fun k =>
-    window_le_two_mul_P6PC (hclock k) (h1 k) le_rfl
+    window_le_two_mul (hclock k) (h1 k) le_rfl
   have hca : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (aSeed k : ℝ) := fun k => by
     have hm2 := mul_le_mul_of_nonneg_left (hwinK k) (hc k).le
     have hTck := hTc k
@@ -242,9 +242,9 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
       ((tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop).atTop_div_const two_pos)
   have hδK : ∀ Qb : ℝ, 0 ≤ Qb → ∀ᶠ k in atTop, ∀ e : Fin (Kh k).eventCount,
       max 1 (T / c k) ≤ (Kh k).time e.succ → (aSeed k : ℝ) < (Kh k).time e.succ →
-      ((p (ind k)).rescale_P6N (c k) (hc k)).recenterConstant *
-          ((p (ind k)).rescale_P6N (c k) (hc k)).delta ((Kh k).time e.succ) ≤ 1 / 2 ∧
-        8 * Qb * ((p (ind k)).rescale_P6N (c k) (hc k)).delta ((Kh k).time e.succ) ^ 2 ≤ 1 := by
+      ((p (ind k)).rescale (c k) (hc k)).recenterConstant *
+          ((p (ind k)).rescale (c k) (hc k)).delta ((Kh k).time e.succ) ≤ 1 / 2 ∧
+        8 * Qb * ((p (ind k)).rescale (c k) (hc k)).delta ((Kh k).time e.succ) ^ 2 ≤ 1 := by
     intro Qb hQb
     have hC : 0 ≤ q.recenterConstant := by linarith [q.recenterConstant_ge_four]
     have hη : (0 : ℝ) < 1 / (2 * (q.recenterConstant + 8 * Qb + 1)) := by positivity
@@ -257,7 +257,7 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
     change (p (ind k)).recenterConstant * (p (ind k)).delta (c k * (Kh k).time e.succ) ≤ 1 / 2 ∧
       8 * Qb * (p (ind k)).delta (c k * (Kh k).time e.succ) ^ 2 ≤ 1
     rw [hpr, hpd]
-    exact small_of_le_eta_P6SS hC hQb (q.delta_pos _ hct0).le (q.delta_lt_one _ hct0).le
+    exact small_of_le_eta hC hQb (q.delta_pos _ hct0).le (q.delta_lt_one _ hct0).le
       (hB _ hcτ)
   have hcs : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by
     refine tendsto_atTop_mono (fun k => ?_) hcaT
@@ -277,81 +277,81 @@ theorem hscaleSep_body_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
     linarith
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  have hTnK' : ∀ k, R k ≤ (((p (ind k)).rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹ :=
+  have hTnK' : ∀ k, R k ≤ (((p (ind k)).rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹ :=
     fun k => by
       rw [(hpq k).2]
       exact hTnK k
-  exact hscaleSep_ev_of_paramCompat_witness_P6SS (Hs := Kh)
-    (q := fun k => q.rescale_P6N (c k) (hc k)) (θ := 2) (by norm_num)
+  exact hscaleSep_ev_of_paramCompat_witness (Hs := Kh)
+    (q := fun k => q.rescale (c k) (hc k)) (θ := 2) (by norm_num)
     (T₀X := fun k => max 1 (T / c k)) (a := fun k => (aSeed k : ℝ)) (Tn := fun k => (Tn k : ℝ))
-    (fun k e he => (F.tower.history (ind k)).recordsKRescale_P6X3 (hc k) (records (ind k)) e he)
-    hpq (fun k => paramCompat_rescale_P6PC hpc (c k) (hc k)) (fun k => (Tn k).2.1) hwinK hTnK'
+    (fun k e he => (F.tower.history (ind k)).recordsKRescale (hc k) (records (ind k)) e he)
+    hpq (fun k => paramCompat_rescale hpc (c k) (hc k)) (fun k => (Tn k).2.1) hwinK hTnK'
     hδK hRlim i hT₀ hwinI QA hQA
 
-theorem hscaleSep_slot_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hscaleSep_slot_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hS14 :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       Tendsto q.delta atTop (𝓝 0))
     (hpc :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      SurgeryParamCompat_P6PC q 2)
+      SurgeryParamCompat q 2)
     (hTn :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ →
-      Ctime = p6Ctime_C11G7B.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -383,27 +383,27 @@ theorem hscaleSep_slot_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ k, R k ≤ (((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k)) ^ 2)⁻¹) :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+        ∀ k, R k ≤ (((q.rescale (c k) (hc k)).neckRadius (Tn k)) ^ 2)⁻¹) :
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ →
-      Ctime = p6Ctime_C11G7B.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -440,7 +440,7 @@ theorem hscaleSep_slot_of_paramCompat_P6SS {P : OrientedThreeStage.{u}} {g : P.M
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale := by
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt
-  exact hscaleSep_body_of_paramCompat_P6SS
+  exact hscaleSep_body_of_paramCompat
     (hS14 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hδq hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hpc hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)

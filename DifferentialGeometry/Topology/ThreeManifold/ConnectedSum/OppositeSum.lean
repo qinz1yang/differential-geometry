@@ -97,7 +97,7 @@ theorem reflect_boundaryMap_val (c : BallChart 3 (𝓡 3) M) (z : Metric.sphere 
 
 end BallChart
 
-namespace OrientationAssembly
+namespace SeamOrientation
 
 theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] (y : M)
     (o : Orientation ℝ (TangentSpace (𝓡 3) y) (Fin 3)) :
@@ -120,7 +120,7 @@ theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpa
   rw [hfr]
   norm_num
 
-end OrientationAssembly
+end SeamOrientation
 
 namespace BallChart
 
@@ -160,30 +160,30 @@ def reflect (c : OrientedBallChart M) : OrientedBallChart M.opposite where
     intro x hx
     have hx' : -x ∈ c.toBallChart.chart.source := c.toBallChart.reflect_source_subset hx
     have hchain :
-        (OrientationAssembly.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
-          = (OrientationAssembly.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
+        (SeamOrientation.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
+          = (SeamOrientation.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
             (LinearEquiv.smulOfNeZero ℝ
               (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num)) := by
       refine LinearEquiv.ext fun v => ?_
       erw [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
       exact BallChart.reflect_chart_mfderiv_apply c.toBallChart hx' (v := v)
-    change Orientation.map (Fin 3) (OrientationAssembly.ballChartTangentEquiv
+    change Orientation.map (Fin 3) (SeamOrientation.ballChartTangentEquiv
         (c.toBallChart.reflect) hx).toLinearEquiv
-        (OrientationAssembly.stdOrientation x)
+        (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
       = M.opposite.orientation.orientation ((c.toBallChart.reflect).chart x)
     rw [hchain]
-    erw [← OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+      (SeamOrientation.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
       (LinearEquiv.smulOfNeZero ℝ
         (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num))
-      (OrientationAssembly.stdOrientation x)]
-    rw [show OrientationAssembly.stdOrientation x = OrientationAssembly.stdOrientation (-x)
-      from OrientationAssembly.stdOrientation_eq x (-x)]
+      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
+    rw [show ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x = ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation (-x)
+      from ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation_eq x (-x)]
     erw [c.preserves_orientation (-x) hx']
     rw [show M.opposite.orientation = M.orientation.opposite from rfl]
     rw [show (M.orientation.opposite).orientation
         = fun y => -(M.orientation.orientation y) from rfl]
-    exact OrientationAssembly.orientation_map_neg_tangent _ _
+    exact SeamOrientation.orientation_map_neg_tangent _ _
 
 theorem reflect_apply (c : OrientedBallChart M) (x : E3) :
     (c.reflect).toBallChart.chart x = c.toBallChart.chart (-x) := rfl

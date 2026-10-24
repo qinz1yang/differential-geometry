@@ -60,8 +60,8 @@ private theorem edgeVertical_anchor {A : Set M} {p x a : M} {Q : M → WithLp 2 
         dist (Q a) (Q x + WithLp.toLp 2 ((0 : ℝ), Δ / 40)) := hh
     exact hh'.trans hanchor
   have hxa : |dist x a - Δ / 40| ≤ 2 * τ * Δ := by
-    have hdist' := hdist x (ball_subset_ball (by linarith) hx)
-      a (ball_subset_ball (by linarith) ha)
+    have hdist' := hdist x (_root_.Metric.ball_subset_ball (by linarith) hx)
+      a (_root_.Metric.ball_subset_ball (by linarith) ha)
     have hqdist : |dist (Q x) (Q a) - Δ / 40| ≤ τ * Δ := by
       have hh := abs_dist_sub_le (Q a) (Q x + WithLp.toLp 2 ((0 : ℝ), Δ / 40)) (Q x)
       rw [dist_comm (Q a) (Q x), dist_comm (Q x + _) (Q x)] at hh

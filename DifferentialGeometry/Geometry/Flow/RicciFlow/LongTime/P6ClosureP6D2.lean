@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthP6D2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_not_good_extendAt_P6D2 :
+theorem false_of_not_good_extendAt :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -113,7 +115,7 @@ theorem false_of_not_good_extendAt_P6D2 :
             metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
                 (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) →
       (∀ n, ¬ (Hs n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (ts n) (ys n)) → False := by
-  obtain ⟨epsW, hepsW, hB⟩ := exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := exists_eventually_hasSpatialCanonicalTimeControl_extendAt.{u}
   refine ⟨epsW, hepsW, fun ε hε hs hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hs hεW hεX hεN
   refine ⟨C, hC, fun hC1 hC2 hCt => ?_⟩
@@ -123,7 +125,7 @@ theorem false_of_not_good_extendAt_P6D2 :
   obtain ⟨σ, hσ, ψ, hψ, hev⟩ := hB' hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab
     hat hts hderG hqR hnot hRt hanchor0 Hs ts ys R hHs hts' hys hRn hr₀ hw hseed hκ ρnc hradii
     hkappa hqs hwit hbcad
-  exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt Hs ts ys hsel
+  exact false_of_not_good_of_eventually_good hC1 hC2 hCt Hs ts ys hsel
     ⟨σ ∘ ψ, hσ.comp hψ, hev⟩
 
 end ObservedHistory

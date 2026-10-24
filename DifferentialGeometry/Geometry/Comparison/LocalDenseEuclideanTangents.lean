@@ -74,7 +74,7 @@ theorem exists_dense_euclidean_tangents_of_intrinsic_eight_comparison_and_dimH
       ∀ i j, i ≠ j → ∀ s t : Bool,
         Real.pi / 2 - ε k < dist (A (i, s)) (A (j, t)) := by
     obtain ⟨a, b, hab⟩ := hpackets q hqS (ε k) (hεpos k)
-    have habX : PairedComparisonPacket (ε k) {q.val}
+    have habX : PairedAngleComparison (ε k) {q.val}
         (fun i => (a i).val) (fun i => (b i).val) := by
       constructor
       · intro z hz i

@@ -129,7 +129,7 @@ theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 
     h2' (e.abs_hessian_height_le hK hδ0 (by linarith) hp)
   exact ⟨h0, ha1, ha2, hb1, hb2, hH, hb3⟩
 
-theorem NearlyCuspidalBoundary.bcp01_analytic (B : NearlyCuspidalBoundary W g K δ)
+theorem NearlyCuspidalBoundary.exists_collar_height_with_c2_bounds (B : NearlyCuspidalBoundary W g K δ)
     (i : Fin B.count) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε)
     (hε1 : ε ≤ 1 / 1000) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧

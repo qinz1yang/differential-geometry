@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KL70B1Ray_O47
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B2Sec_O47
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -165,7 +167,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem b12_of_escape_limit_O47
+theorem b12_of_escape_limit
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
     (htime : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
@@ -239,12 +241,12 @@ theorem b12_of_escape_limit_O47
           riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
         Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] rho) atTop ∧
         ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (SpatialNeck gL alpha (γ t)) := by
-  have h1 := escape_ray_necks_O47 P a s A Ctime Cgrad q htime hgradient x hQ hqQ hqlim halpha
+  have h1 := escape_ray_necks P a s A Ctime Cgrad q htime hgradient x hQ hqQ hqlim halpha
     halpha1 heps hW hrho f hf r hr hrlim Pl F M hcanonical hradial hcompact hcapture hlower z
     hfinite hdist hhigh
   dsimp only at h1
   obtain ⟨hfin, γ, hγ0, hiso, hblow, t₀, ht₀, ht₀ρ, hnk⟩ := h1
-  have hsec := escape_sec_nonneg_O47 P a s A x hQ hPhi hpinch Pl F M hcanonical hQlim
+  have hsec := escape_sec_nonneg P a s A x hQ hPhi hpinch Pl F M hcanonical hQlim
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   exact ⟨Pl.M, EMetricSpace.toMetricSpace hfin, Pl.charted, Pl.smooth, Pl.sigmaCompact, Pl.metric,
     Pl.basepoint, fun _ _ => rfl, hsec, γ, hγ0, hiso, hblow, t₀, ht₀, ht₀ρ, hnk⟩

@@ -2,11 +2,16 @@ import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+import DifferentialGeometry.Analysis.Calculus.UniformConvergence
+import DifferentialGeometry.Geometry.Metric.TimeJets
 
 noncomputable section
 
 open Filter Set Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
@@ -44,20 +49,8 @@ private theorem continuousWithinAt_terminal_of_uniform
     {F : ℝ → Y → Z} {W : Set Y} {b : ℝ} {y : Y}
     (hF : TendstoUniformlyOn F (F b) (𝓝[<] b) W)
     (hcont : ContinuousWithinAt (F b) W y) :
-    ContinuousWithinAt (fun q : ℝ × Y => F q.1 q.2) (Iic b ×ˢ W) (b, y) := by
-  rw [ContinuousWithinAt, nhdsWithin_prod_eq, Metric.tendsto_nhds]
-  intro ε hε
-  have hclose : ∀ᶠ t in 𝓝[<] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    have h := Metric.tendstoUniformlyOn_iff.mp hF (ε / 2) (half_pos hε)
-    exact h.mono fun t ht z hz => by simpa only [dist_comm] using ht z hz
-  have hcloseLE : ∀ᶠ t in 𝓝[≤] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
-    exact ⟨fun z _ => by simpa only [dist_self] using half_pos hε, hclose⟩
-  have hsmall : ∀ᶠ z in 𝓝[W] y, dist (F b z) (F b y) < ε / 2 :=
-    Metric.tendsto_nhds.mp hcont (ε / 2) (half_pos hε)
-  filter_upwards [hcloseLE.prod_mk (hsmall.and self_mem_nhdsWithin)] with q hq
-  exact (dist_triangle (F q.1 q.2) (F b q.2) (F b y)).trans_lt
-    ((add_lt_add (hq.1 q.2 hq.2.2) hq.2.1).trans_eq (add_halves ε))
+    ContinuousWithinAt (fun q : ℝ × Y => F q.1 q.2) (Iic b ×ˢ W) (b, y) :=
+  DifferentialGeometry.Analysis.continuousWithinAt_prod_of_tendstoUniformlyOn hF hcont
 
 private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
     (r : ℕ) :
@@ -74,6 +67,121 @@ private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 
           (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hr.le) hε.le
       _ = ε / 2 * (2 * (C + 1) * ((r : ℝ) + 1)) := by ring
   exact hprod.trans_lt (half_lt_self hε)
+
+private theorem chartGramPi_jets_continuousOn
+    (g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
+    (p : G.terminalRegularOpen) {J : Set ℝ} {V : Set ThreeSpace}
+    (hVt : V ⊆ (extChartAt ThreeModel p).target) (r : ℕ)
+    (hjets : ∀ i j : Fin (Module.finrank ℝ ThreeSpace), ContinuousOn
+      (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
+        (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2)
+      (J ×ˢ V)) :
+    ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
+      (chartGramPi (I := ThreeModel) (g q.1) p) q.2) (J ×ˢ V) := by
+  let L₁ : (∀ _ : Fin (Module.finrank ℝ ThreeSpace), ThreeSpace [×r]→L[ℝ] ℝ) ≃ₗᵢ[ℝ]
+      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
+    ContinuousMultilinearMap.piₗᵢ _ _
+  let L₂ : (∀ _ : Fin (Module.finrank ℝ ThreeSpace),
+      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → ℝ)) ≃ₗᵢ[ℝ]
+      ThreeSpace [×r]→L[ℝ] (Fin (Module.finrank ℝ ThreeSpace) → Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
+    ContinuousMultilinearMap.piₗᵢ _ _
+  have hrows : ContinuousOn (fun q i => L₁ (fun j => iteratedFDeriv ℝ r
+      (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2)) (J ×ˢ V) := by
+    exact continuousOn_pi.mpr fun i => L₁.continuous.comp_continuousOn
+      (continuousOn_pi.mpr fun j => hjets i j)
+  have hmatrix := L₂.continuous.comp_continuousOn hrows
+  refine hmatrix.congr fun q hq => ?_
+  have hentryCD (i j : Fin (Module.finrank ℝ ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
+      (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2 :=
+    ((chartGramOnE_contDiffOn (I := ThreeModel) (g q.1) p i j).contDiffAt
+      ((isOpen_extChartAt_target (I := ThreeModel) p).mem_nhds (hVt hq.2))).of_le
+        (by exact_mod_cast le_top)
+  have hrowCD (i : Fin (Module.finrank ℝ ThreeSpace)) : ContDiffAt ℝ (r : WithTop ℕ∞)
+      (fun z j => chartGramOnE (I := ThreeModel) (g q.1) p i j z) q.2 :=
+    contDiffAt_pi' fun j => hentryCD i j
+  rw [show chartGramPi (I := ThreeModel) (g q.1) p =
+      (fun z i j => chartGramOnE (I := ThreeModel) (g q.1) p i j z) from rfl,
+    iteratedFDeriv_pi hrowCD le_rfl]
+  simp only [L₁, L₂, ContinuousMultilinearMap.piₗᵢ_apply]
+  apply congrArg ContinuousMultilinearMap.pi
+  funext i
+  exact iteratedFDeriv_pi (fun j => hentryCD i j) le_rfl
+
+private theorem chartGramPi_contDiffOn_of_spatialJets
+    (g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
+    (p : G.terminalRegularOpen) {a b : ℝ} {V : Set ThreeSpace}
+    (hab : a < b) (hV : IsOpen V) (hVt : V ⊆ (extChartAt ThreeModel p).target)
+    (hjets : ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ ThreeSpace), ContinuousOn
+      (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
+        (chartGramOnE (I := ThreeModel) (g q.1) p i j) q.2) (Icc a b ×ˢ V))
+    (hpde : ∀ t ∈ Ioo a b, ∀ x : G.terminalRegularOpen, ∀ v w : TangentSpace ThreeModel x,
+      HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (I := ThreeModel) (g t) x v w) t) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => chartGramPi (I := ThreeModel) (g q.1) p q.2)
+      (Icc a b ×ˢ V) := by
+  let Gm : ℝ → ThreeSpace → (Fin (Module.finrank ℝ ThreeSpace) → Fin (Module.finrank ℝ ThreeSpace) → ℝ) :=
+    fun t => chartGramPi (I := ThreeModel) (g t) p
+  let Ω : Set (MatJet ThreeSpace (Module.finrank ℝ ThreeSpace)) :=
+    {z | (Matrix.of z.1).det ≠ 0}
+  have hstatic (t : ℝ) : ContDiffOn ℝ ∞ (Gm t) V :=
+    contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+      (chartGramOnE_contDiffOn (I := ThreeModel) (g t) p i j).mono hVt
+  have hdet : Continuous (fun z : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) =>
+      (Matrix.of z.1).det) :=
+    (contDiff_det_of_entries (fun z : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) =>
+        Matrix.of z.1) (fun i j => contDiff_jetVal i j)).continuous
+  have hΩ : IsOpen Ω := by
+    simpa only [Ω, Set.mem_ofPred_eq] using
+      (isOpen_ne_fun hdet (continuous_const : Continuous
+        (fun _ : MatJet ThreeSpace (Module.finrank ℝ ThreeSpace) => (0 : ℝ))))
+  have hΦ : ContDiffOn ℝ ∞ (jetRicciFlow (chartModelBasis ThreeSpace)) Ω :=
+    fun z hz => (contDiffAt_jetRicciFlow (chartModelBasis ThreeSpace) hz).contDiffWithinAt
+  have hmap : MapsTo (fun q : ℝ × ThreeSpace => jet2 (Gm q.1) q.2) (Icc a b ×ˢ V) Ω := by
+    rintro ⟨t, y⟩ ⟨_, hy⟩
+    have hbase : (extChartAt ThreeModel p).symm y ∈
+        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet := by
+      rw [trivializationAt_baseSet_eq_chartAt_source]
+      have hs := (extChartAt ThreeModel p).map_target (hVt hy)
+      rwa [extChartAt_source_eq_chartAt_source (I := ThreeModel)] at hs
+    have heq : Matrix.of (jet2 (Gm t) y).1 =
+        chartGramMatrix (I := ThreeModel) (g t) p ((extChartAt ThreeModel p).symm y) := by
+      ext i j
+      rfl
+    change (Matrix.of (jet2 (Gm t) y).1).det ≠ 0
+    rw [heq]
+    exact (chartGramMatrix_det_pos (I := ThreeModel) (g t) p hbase).ne'
+  have htime : ∀ t ∈ Ioo a b, ∀ y ∈ V,
+      HasDerivAt (fun s => Gm s y) (jetRicciFlow (chartModelBasis ThreeSpace) (jet2 (Gm t) y)) t := by
+    intro t ht y hy
+    have hyt := hVt hy
+    have hyint : y ∈ interior (extChartAt ThreeModel p).target :=
+      (isOpen_extChartAt_target (I := ThreeModel) p).interior_eq.symm ▸ hyt
+    have hsrc := (extChartAt ThreeModel p).map_target hyt
+    have hxy := (extChartAt ThreeModel p).right_inv hyt
+    have hbase : (extChartAt ThreeModel p).symm y ∈
+        (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet := by
+      rw [trivializationAt_baseSet_eq_chartAt_source, ← extChartAt_source_eq_chartAt_source (I := ThreeModel)]
+      exact hsrc
+    have hgood : (extChartAt ThreeModel p).symm y ∈ chartLeviCivitaGoodSet (I := ThreeModel) p :=
+      mem_chartLeviCivitaGoodSet_iff.mpr ⟨hsrc, hbase, by simpa only [hxy] using hyint⟩
+    have hAt := (hstatic t).contDiffAt (hV.mem_nhds hy)
+    have hG1 : ∀ᶠ z in 𝓝 y, DifferentiableAt ℝ (Gm t) z := by
+      filter_upwards [hV.mem_nhds hy] with z hz
+      exact ((hstatic t).contDiffAt (hV.mem_nhds hz)).differentiableAt (by simp)
+    have hG2 : DifferentiableAt ℝ (fun z => fderiv ℝ (Gm t) z) y :=
+      (hAt.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)
+    refine hasDerivAt_pi.mpr fun i => hasDerivAt_pi.mpr fun j => ?_
+    have hmetric := hpde t ht ((extChartAt ThreeModel p).symm y)
+      (chartBasisVecFiber (I := ThreeModel) p i ((extChartAt ThreeModel p).symm y))
+      (chartBasisVecFiber (I := ThreeModel) p j ((extChartAt ThreeModel p).symm y))
+    have hentry := chartGramEntryPDE_of_metricPDE (I := ThreeModel) g p hgood hxy i j
+      (sL := Ioo a b) hmetric.hasDerivWithinAt
+    have hflow := jetRicciFlow_chartGram (I := ThreeModel) (g t) p hyint
+      (hAt.differentiableAt (by simp)) hG1 hG2 i j
+    exact (hentry.hasDerivAt (isOpen_Ioo.mem_nhds ht)).congr_deriv hflow.symm
+  exact (DifferentialGeometry.Analysis.contDiffOn_and_equation_Icc_of_spatial_jets
+    Gm a b hab V hV (jetRicciFlow (chartModelBasis ThreeSpace)) Ω hΩ hΦ hmap
+      (fun t _ => hstatic t)
+    (fun r => chartGramPi_jets_continuousOn g p hVt r (hjets r)) htime).1
 
 theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen)
@@ -214,7 +322,7 @@ theorem TerminalLimitMetric.chartGram_contDiffOn_closed
       (Icc b s ×ˢ (extChartAt ThreeModel p).target) := by
   have hpde := fun t (ht : t ∈ Ioo b s) x v w =>
     L.extendedMetric_hasDerivAt ⟨hab.trans_lt ht.1, ht.2⟩ x v w
-  have hfull := chartGram_contDiffOn_of_spatialJets (I := ThreeModel) L.extendedMetric p hbs
+  have hfull := chartGramPi_contDiffOn_of_spatialJets L.extendedMetric p hbs
     (isOpen_extChartAt_target p) Subset.rfl
     (fun r i j => L.chartGram_jets_continuousOn_closed hab p r i j) hpde
   exact contDiffOn_pi.mp (contDiffOn_pi.mp hfull i) j
@@ -320,89 +428,16 @@ theorem TerminalLimitMetric.metricTensor_contDiffOn_time
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
-private theorem metric_timeJet_eval
-    (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s)
-    (q : ℕ) {t : ℝ} (ht : t ∈ Icc c s) (x : G.terminalRegularOpen)
-    (v : Fin 2 → TangentSpace ThreeModel x) :
-    iteratedDerivWithin q (fun s => (L.extendedMetric s).inner x (v 0) (v 1)) (Icc c s) t =
-      (iteratedDerivWithin q (fun s => metricTensorField (L.extendedMetric s) x)
-        (Icc c s) t) v := by
-  have hq : (q : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
-  have hh := (tensor0SEvalCLM (I := ThreeModel) v).iteratedFDerivWithin_comp_left
-    (L.metricTensor_contDiffOn_time hac hcb x t ht)
-    (uniqueDiffOn_Icc hcb) ht hq
-  have he := congrArg (fun A : ContinuousMultilinearMap ℝ (fun _ : Fin q => ℝ) ℝ =>
-    A (fun _ => 1)) hh
-  exact he
-
-private theorem exists_field_of_chart_components
-    (T : (x : G.terminalRegularOpen) →
-      Bundle.continuousMultilinearMap ℝ 2 ThreeSpace (TangentSpace ThreeModel) x)
-    (hT : ∀ p : G.terminalRegularOpen, ∀ slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace),
-      ContMDiffAt ThreeModel 𝓘(ℝ) ∞
-        (fun x => T x (fun k => chartBasisVecFiber (I := ThreeModel) p (slots k) x)) p) :
-    ∃ B : Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
-      ∀ x, B x = T x := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (I := ThreeModel) (M := G.terminalRegularOpen) 2
-  refine ⟨⟨T, ?_⟩, fun _ => rfl⟩
-  let basis := chartModelBasis ThreeSpace
-  refine (contMDiff_multilinearSection_iff_coord (TangentSpace ThreeModel) ∞ basis T).mpr ?_
-  intro slots p
-  refine (hT p slots).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_)
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  have hrepr := continuousMultilinearMap_basis_repr (𝕜 := ℝ) basis 2
-    ((trivializationAt (Tensor0SModel 2 ℝ ThreeSpace)
-      (Bundle.continuousMultilinearMap ℝ 2 ThreeSpace (TangentSpace ThreeModel)) p)
-        ⟨x, T x⟩).2 slots
-  refine hrepr.trans ?_
-  change (tensor0SSpaceFiberContinuousLinearEquiv (I := ThreeModel)
-    (M := G.terminalRegularOpen) 2 x (T x)).compContinuousLinearMap
-    (fun _ : Fin 2 => e.symmL ℝ x) (fun k => basis (slots k)) = _
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  exact tensor0SSpaceFiberContinuousLinearEquiv_apply_apply (I := ThreeModel) 2 x (T x)
-    (fun k => chartBasisVecFiber (I := ThreeModel) p (slots k) x)
-
 private theorem exists_metric_timeJet_field
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s)
     (q : ℕ) {t : ℝ} (ht : t ∈ Icc c s) :
     ∃ B : Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
       ∀ x, B x = iteratedDerivWithin q
         (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t := by
-  let T := fun x => iteratedDerivWithin q
-    (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t
-  apply exists_field_of_chart_components T
-  intro p slots
-  let V := (extChartAt ThreeModel p).target
-  have hV : IsOpen V := isOpen_extChartAt_target p
-  have hpV : extChartAt ThreeModel p p ∈ V :=
-    (extChartAt ThreeModel p).map_source (mem_extChartAt_source p)
-  have hjets := fun q i j => L.chartGram_timeJets_contDiffOn_closed hac hcb p i j q
-  have hmaps : MapsTo (fun y : ThreeSpace => (t, y)) V (Icc c s ×ˢ V) := fun _ hy => ⟨ht, hy⟩
-  have hcoord : ContDiffOn ℝ ∞ (fun y => iteratedDerivWithin q
-      (fun s => chartGramOnE (I := ThreeModel) (L.extendedMetric s) p (slots 0) (slots 1) y)
-      (Icc c s) t) V :=
-    (hjets q (slots 0) (slots 1)).comp (f := fun y : ThreeSpace => (t, y))
-      (contDiffOn_const.prodMk contDiffOn_id) hmaps
-  have hlocal : ContMDiffAt ThreeModel 𝓘(ℝ) ∞
-      (fun x : G.terminalRegularOpen => iteratedDerivWithin q
-      (fun s => chartGramOnE (I := ThreeModel) (L.extendedMetric s) p (slots 0) (slots 1)
-        (extChartAt ThreeModel p x)) (Icc c s) t) p :=
-    (hcoord.contDiffAt (hV.mem_nhds hpV)).contMDiffAt.comp p
-      (contMDiffAt_extChartAt (I := ThreeModel) (x := p))
-  refine hlocal.congr_of_eventuallyEq ?_
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  have hp : p ∈ e.baseSet := mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  filter_upwards [e.open_baseSet.mem_nhds hp] with x hx
-  change (iteratedDerivWithin q (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t)
-    (fun k => chartBasisVecFiber (I := ThreeModel) p (slots k) x) = _
-  rw [← metric_timeJet_eval L hac hcb q ht x
-    (fun k => chartBasisVecFiber (I := ThreeModel) p (slots k) x)]
-  have hxs : x ∈ (extChartAt ThreeModel p).source := by
-    simpa only [e, trivializationAt_baseSet_eq_chartAt_source, extChartAt_source_eq_chartAt_source]
-      using hx
-  apply congrArg (fun f : ℝ → ℝ => iteratedDerivWithin q f (Icc c s) t)
-  funext s
-  simp only [chartGramOnE, chartGramMatrix_apply, (extChartAt ThreeModel p).left_inv hxs]
+  obtain ⟨B, -, hB⟩ := DifferentialGeometry.Geometry.Metric.exists_metric_time_jet_fields
+    (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
+    (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
+  exact ⟨B q t, fun x => (hB q t ht x).1⟩
 
 theorem TerminalLimitMetric.exists_time_derivative_fields
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s) :
@@ -411,30 +446,9 @@ theorem TerminalLimitMetric.exists_time_derivative_fields
       ∀ q t, t ∈ Icc c s → ∀ x,
         B q t x = iteratedDerivWithin q
           (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t ∧
-        HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c s) t := by
-  classical
-  choose C hC using fun q (t : Icc c s) =>
-    exists_metric_timeJet_field L hac hcb (q + 1) t.property
-  let B : ℕ → ℝ → Tensor0SField (I := ThreeModel)
-      (M := G.terminalRegularOpen) (n := ∞) 2 := fun q t =>
-    match q with
-    | 0 => metricTensorField (L.extendedMetric t)
-    | q + 1 => if ht : t ∈ Icc c s then C q ⟨t, ht⟩ else 0
-  have hB (q : ℕ) (t : ℝ) (ht : t ∈ Icc c s) (x : G.terminalRegularOpen) :
-      B q t x = iteratedDerivWithin q
-        (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t := by
-    cases q with
-    | zero => simp only [B, iteratedDerivWithin_zero]
-    | succ q => simpa only [B, dite_eq_left ht] using hC q ⟨t, ht⟩ x
-  refine ⟨B, fun _ => rfl, ?_⟩
-  intro q t ht x
-  refine ⟨hB q t ht x, ?_⟩
-  have hq : (q : WithTop ℕ∞) < ∞ := WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top q)
-  have hf := L.metricTensor_contDiffOn_time hac hcb x
-  have hd := (hf.differentiableOn_iteratedDerivWithin hq
-    (uniqueDiffOn_Icc hcb) t ht).hasDerivWithinAt
-  rw [← iteratedDerivWithin_succ] at hd
-  exact (hd.congr_deriv (hB (q + 1) t ht x).symm).congr_of_eventuallyEq
-    (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => hB q s hs x) (hB q t ht x)
+        HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c s) t :=
+  DifferentialGeometry.Geometry.Metric.exists_metric_time_jet_fields
+    (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
+    (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

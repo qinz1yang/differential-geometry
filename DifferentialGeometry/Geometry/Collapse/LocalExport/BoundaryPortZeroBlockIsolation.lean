@@ -70,7 +70,7 @@ theorem zsp01_original_zero_block_BAUGP
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
-    cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
+    globalBlockMap P.toLocalPacketsOnB P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hcut :
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p) = 0 := by
@@ -79,11 +79,11 @@ theorem zsp01_original_zero_block_BAUGP
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
     have := zero_cutoff_ratio_GAF_BAUGP P hT he hεr hi hmem
     linarith
-  change WithLp.toLp 2 ((cgpRadius_BAUGP P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p
+  change WithLp.toLp 2 ((blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p
       *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •
-      cgpCoord_BAUGP P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p,
-    cgpRadius_BAUGP P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p *
+      blockCoord P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p,
+    blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) = 0
   rw [hcut, mul_zero, zero_smul]
   rfl

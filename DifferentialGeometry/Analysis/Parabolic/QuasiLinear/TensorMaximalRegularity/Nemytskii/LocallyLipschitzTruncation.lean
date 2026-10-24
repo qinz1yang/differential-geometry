@@ -127,17 +127,10 @@ theorem truncatedNonlin_lipschitzWith {L_R : ℝ≥0}
     {u₀' : TensorHs (I := I) (M := M) g r s (a + 1)} {R : ℝ} (hR : 0 ≤ R)
     (hN : LipschitzOnWith L_R N (Metric.closedBall u₀' R)) :
     LipschitzWith L_R (truncatedNonlin (I := I) (M := M) N u₀' R) := by
-  have hρ : LipschitzOnWith 1 (recenteredBallRetraction u₀' R) Set.univ :=
-    lipschitzOnWith_univ.mpr
-      (recenteredBallRetraction_lipschitzWith_one (X := _) hR u₀')
-  have hmaps := recenteredBallRetraction_mapsTo (X := _) hR u₀'
-  have hcomp : LipschitzOnWith (L_R * 1)
-      (N ∘ recenteredBallRetraction u₀' R) Set.univ :=
-    hN.comp hρ hmaps
-  rw [mul_one] at hcomp
-  have : LipschitzWith L_R (N ∘ recenteredBallRetraction u₀' R) :=
-    lipschitzOnWith_univ.mp hcomp
-  exact this
+  change LipschitzWith L_R
+    (fun x : TensorHs (I := I) (M := M) g r s (a + 1) ↦
+      N (u₀' + ballRetraction R (x - u₀')))
+  exact lipschitzWith_comp_ballRetraction hR hN
 
 end Truncation
 

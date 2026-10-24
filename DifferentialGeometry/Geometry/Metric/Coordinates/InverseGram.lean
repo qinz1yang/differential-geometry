@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
+import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -237,33 +238,32 @@ theorem invGram_freeze_lip
   have hballTarget : Metric.closedBall (extChartAt I α x) R ⊆
       (extChartAt I α).target :=
     hballBuffer.trans hcollar
-  have hcenter :
-      extChartAt I α x ∈ Metric.closedBall (extChartAt I α x) R :=
-    Metric.mem_closedBall_self hR_nn
-  have hsegBall : segment ℝ (extChartAt I α x) y ⊆
-      Metric.closedBall (extChartAt I α x) R :=
-    (convex_closedBall (extChartAt I α x) R).segment_subset hcenter hy
-  have hdiff : ∀ q ∈ segment ℝ (extChartAt I α x) y,
-      DifferentiableAt ℝ
-        (chartInvGramOnE (I := I) (gSeq k) α i j) q := by
-    intro q hq
-    have hqtgt : q ∈ (extChartAt I α).target := hballTarget (hsegBall hq)
-    exact (((chartInvGramOnE_contDiffOn (I := I) (gSeq k) α i j)
-      q hqtgt).contDiffAt
-        ((isOpen_extChartAt_target α).mem_nhds hqtgt)).differentiableAt (by simp)
-  have hbound : ∀ q ∈ segment ℝ (extChartAt I α x) y,
-      ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j) q‖ ≤ L := by
-    intro q hq
-    have hqball : q ∈ Metric.closedBall (extChartAt I α x) R := hsegBall hq
-    have hqtgt : q ∈ (extChartAt I α).target := hballTarget hqball
-    have hqbuffer :
-        (extChartAt I α).symm q ∈ chartBuffer (extChartAt I α) K r₀ :=
-      ⟨q, hballBuffer hqball, rfl⟩
-    have hqL := hL k ((extChartAt I α).symm q) hqbuffer i j
-    simpa only [(extChartAt I α).right_inv hqtgt] using hqL
-  have hmvt := (convex_segment (extChartAt I α x) y).norm_image_sub_le_of_norm_fderiv_le
-    hdiff hbound (left_mem_segment ℝ (extChartAt I α x) y)
-      (right_mem_segment ℝ (extChartAt I α x) y)
-  simpa only [Real.norm_eq_abs] using hmvt
+  let A : E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    fun w => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      (I := I) (gSeq k) α ((extChartAt I α).symm w)
+  have hdiff : ∀ z ∈ Metric.closedBall (extChartAt I α x) R, ∀ i j,
+      DifferentiableAt ℝ (fun w => (A w)⁻¹ i j) z := by
+    intro z hz i j
+    have hztgt : z ∈ (extChartAt I α).target := hballTarget hz
+    have hcont := (chartInvGramOnE_contDiffOn (I := I) (gSeq k) α i j).contDiffAt
+      ((isOpen_extChartAt_target α).mem_nhds hztgt)
+    have hfun : (fun w => (A w)⁻¹ i j) = fun w => chartInvGramOnE (I := I) (gSeq k) α i j w := by
+      funext w
+      rfl
+    rw [hfun]
+    exact hcont.differentiableAt (by simp)
+  have hLball : ∀ z ∈ Metric.closedBall (extChartAt I α x) R, ∀ i j,
+      ‖fderiv ℝ (fun w => (A w)⁻¹ i j) z‖ ≤ L := by
+    intro z hz i j
+    have hqbuffer : (extChartAt I α).symm z ∈ chartBuffer (extChartAt I α) K r₀ :=
+      ⟨z, hballBuffer hz, rfl⟩
+    have hqL := hL k ((extChartAt I α).symm z) hqbuffer i j
+    change ‖fderiv ℝ (chartInvGramOnE (I := I) (gSeq k) α i j) z‖ ≤ L
+    simpa only [(extChartAt I α).right_inv (hballTarget hz)] using hqL
+  have hmain := DifferentialGeometry.norm_matrixInv_sub_le_of_norm_fderiv_le
+    (A := A) hR_nn hy hdiff hLball i j
+  change |(A y)⁻¹ i j - (A (extChartAt I α x))⁻¹ i j| ≤
+    L * ‖y - extChartAt I α x‖
+  exact hmain
 
 end DifferentialGeometry.RicciFlow

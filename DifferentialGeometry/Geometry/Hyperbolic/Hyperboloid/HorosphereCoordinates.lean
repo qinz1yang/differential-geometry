@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+import Mathlib.Analysis.Convolution
 
 noncomputable section
 

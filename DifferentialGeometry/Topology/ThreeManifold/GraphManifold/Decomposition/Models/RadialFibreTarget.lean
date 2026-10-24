@@ -9,12 +9,12 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance targetCellCharts_X135 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance targetCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
 
-local instance targetCellSmooth_X135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance targetCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
 theorem edgeFibre_chart_shift (c : Circle) (x : ClosedCell 2) :
@@ -84,7 +84,7 @@ theorem edgeFibreAt_immersionAt (c : Circle) (x : ClosedCell 2) :
       open_target := h.codChart.open_target
       contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas
       contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas h.codChart_mem_maximalAtlas }
-  let t := DifferentialGeometry.Topology.Manifold.affinePartialDiffeomorph_GSF
+  let t := DifferentialGeometry.Topology.Manifold.affinePartialDiffeomorph
     L (h.equiv (w, 0)) ∞
   let bt := b.trans t
   let lifted := bt.toOpenPartialHomeomorph.lift_openEmbedding
@@ -105,7 +105,7 @@ theorem edgeFibreAt_immersionAt (c : Circle) (x : ClosedCell 2) :
           sphereInteriorToCarrier_openEmbedding sphereInteriorToCarrier_smooth
           bt.toOpenPartialHomeomorph bt.contMDiffOn_invFun }
   let beta := lb.trans
-    (DifferentialGeometry.Topology.Manifold.modelInverseInterior_GSF (𝓡∂ 3) ∞)
+    (DifferentialGeometry.Topology.Manifold.modelInverseInterior (𝓡∂ 3) ∞)
   have hnormal : h.codChart (edgeFibreSphereInterior c x) =
       h.equiv ((h.domChart.extend (𝓡∂ 2)) x, 0) := by
     have he := h.writtenInCharts ((h.domChart.extend (𝓡∂ 2)).map_source
@@ -181,4 +181,4 @@ theorem edgeFibreAt_embedding (c : Circle) :
     sphereInteriorToCarrier_embedding.comp
       (edgeFibreSphereInterior_embedding c).isEmbedding⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

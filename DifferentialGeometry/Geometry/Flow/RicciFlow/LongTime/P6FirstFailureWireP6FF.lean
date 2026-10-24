@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem hanchor0_eventSlab_of_cleanPrefix_P6FF
+theorem hanchor0_eventSlab_of_cleanPrefix
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -118,16 +119,16 @@ theorem hanchor0_eventSlab_of_cleanPrefix_P6FF
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
-  have hsel := hslabsSel_of_global_P6JG3 (Ctime := Ctime') (t := t)
+  have hsel := hslabsSel_of_global (Ctime := Ctime') (t := t)
     (s := fun n => (K n).time (j n).succ) (q := fun n => Cg * R n)
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (y := yG)
     (fun n => RetainedCoreHistory.eventSlabsDerivative_prefixAt (K n) (j n).castSucc (hclean n))
-  exact hanchor0_eventSlab_noJ10_P6JG3 hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot hT₀ hRt
+  exact hanchor0_eventSlab_no hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot hT₀ hRt
     Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL hCg hgood
     hwin hdistW hsel
 
-theorem hanchor0_eventSlab_of_hfirst_P6FF
+theorem hanchor0_eventSlab_of_hfirst
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -230,10 +231,10 @@ theorem hanchor0_eventSlab_of_hfirst_P6FF
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   have hclean : ∀ n, (K n).EventSlabsDerivative Ctime' (Cg * R n) (j n).castSucc := fun n =>
-    RetainedCoreHistory.eventSlabsDerivative_threshold_mono_P6FF
-      (RetainedCoreHistory.eventSlabsDerivative_of_hfirst_P6FF (hfirst n) (j n).castSucc
+    RetainedCoreHistory.eventSlabsDerivative_threshold_mono
+      (RetainedCoreHistory.eventSlabsDerivative_of_hfirst (hfirst n) (j n).castSucc
         (hjt n).le) (hqC n)
-  exact hanchor0_eventSlab_of_cleanPrefix_P6FF hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
+  exact hanchor0_eventSlab_of_cleanPrefix hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL hCg
     hgood hwin hdistW hclean
 

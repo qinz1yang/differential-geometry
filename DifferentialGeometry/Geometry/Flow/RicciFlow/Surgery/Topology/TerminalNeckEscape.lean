@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckRecentering
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Filter Manifold

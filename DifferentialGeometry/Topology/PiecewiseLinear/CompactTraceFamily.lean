@@ -12,17 +12,17 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_finite_labelled_compact_trace_circles
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd) :
-    ∃ (ι : Type) (_ : Finite ι) (label : ι → Section34CompactSimplexIndex K 3) (J : ι → Set E3),
+    ∃ (ι : Type) (_ : Finite ι) (label : ι → CompactSimplexIndex K 3) (J : ι → Set E3),
       (∀ i, IsPLSphere 1 (J i) ∧ J i ⊆ fblBd (label i) ∩
         frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
@@ -30,7 +30,7 @@ theorem exists_finite_labelled_compact_trace_circles
         ⋃ i ∈ {i | label i = s}, J i := by
   classical
   have := finite_section34CompactSimplexIndex hcut.2.1 3
-  have hlocal : ∀ s : Section34CompactSimplexIndex K 3,
+  have hlocal : ∀ s : CompactSimplexIndex K 3,
       ∃ (n : ℕ) (F : Fin n → Set E3), (∀ i, IsPLSphere 1 (F i)) ∧
         (Pairwise fun i j => Disjoint (F i) (F j)) ∧
         fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) = ⋃ i, F i := by
@@ -45,8 +45,8 @@ theorem exists_finite_labelled_compact_trace_circles
     exact ⟨Fintype.card ι, fun i => F (e.symm i), fun i => hF _,
       fun i j hij => hdis (fun heq => hij (e.symm.injective heq)), htrace.trans hU.symm⟩
   choose r F hF hdis htrace using hlocal
-  let I := Σ s : Section34CompactSimplexIndex K 3, Fin (r s)
-  let label : I → Section34CompactSimplexIndex K 3 := Sigma.fst
+  let I := Σ s : CompactSimplexIndex K 3, Fin (r s)
+  let label : I → CompactSimplexIndex K 3 := Sigma.fst
   let J : I → Set E3 := fun i => F i.1 i.2
   have hdata : ∀ i, IsPLSphere 1 (J i) ∧ J i ⊆ fblBd (label i) ∩
       frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by

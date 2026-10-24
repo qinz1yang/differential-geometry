@@ -40,7 +40,7 @@ private theorem capWindow_inverse_window_bound_P6HN {δ ρ T : ℝ}
   rw [mul_inv_cancel₀ hδ.ne'] at h
   linarith only [h]
 
-theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (Θ : ℝ), 0 < Θ → Θ < 1 →
     ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ D : ℝ, 0 < D →
     ∃ R : ℝ, D + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧
@@ -86,7 +86,7 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
   have hΘ₃1 : Θ₃ < 1 := by
     rw [hΘ₃def, div_lt_one (by positivity)]
     linarith only [hc₀]
-  obtain ⟨Cy, hCy, hY⟩ := capWindow_trace_spatialWitness_theta_P6HN.{u} hε hε' Θ₃ hΘ₃ hΘ₃1
+  obtain ⟨Cy, hCy, hY⟩ := capWindow_trace_spatialWitness_theta.{u} hε hε' Θ₃ hΘ₃ hΘ₃1
   refine ⟨max Cb Cy, hCb.trans (le_max_left _ _), fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_window_ball_placement (Θ := Θ) hΘ1
@@ -94,7 +94,7 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
   have hL0 : 0 ≤ L := by positivity
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   obtain ⟨P, Creset, Cb1, -, -, hCb1, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ hΘ1
   obtain ⟨Cb2, hCb2, hY2⟩ := hY C
   refine ⟨min Cb1 Cb2, lt_min hCb1 hCb2, fun D hD => ?_⟩
   obtain ⟨DW, NW, eW, hrD, heW, hwit⟩ := hL6 Θ (D + 1 + Λ * (L + 1)) hΘ1
@@ -240,7 +240,7 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
     (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' hC2'⟩
 
-theorem hcww_of_uniformCapWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n) ∧ (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧
@@ -281,7 +281,7 @@ theorem hcww_of_uniformCapWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε <
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹) →
       ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric
         ((K n).toHistory.activeStage (σ n)) (σ n)) ε C1' C2' (y n), W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness_P6HN.{u} hε hε'
+  obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness.{u} hε hε'
   refine ⟨Cs, hCs, fun C θ hθ => ?_⟩
   choose Cb hCb hD using fun n : ℕ =>
     hall (max (θ n) (1 / 2)) (lt_of_lt_of_le (by norm_num) (le_max_right _ _))
@@ -310,9 +310,9 @@ theorem hcww_of_uniformCapWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε <
       W.capTubeHasNeckChart ε := by
     rw [hσ n]
     exact hW
-  exact (K n).spatialWitness_stage_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hW'
+  exact (K n).spatialWitness_stage_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hW'
 
-theorem hnotK_of_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hnotK_of_capWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -353,8 +353,8 @@ theorem hnotK_of_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 1
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ct₀, hCt₀, hG2⟩ := hnotK_of_capWindowWitness_theta_P6HN.{u}
-  obtain ⟨Cs, hCs, hS⟩ := hcww_of_uniformCapWindow_seq_P6HN.{u} hε hε'
+  obtain ⟨Ct₀, hCt₀, hG2⟩ := hnotK_of_capWindowWitness_theta.{u}
+  obtain ⟨Cs, hCs, hS⟩ := hcww_of_uniformCapWindow_seq.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C θ hθ => ?_⟩
   obtain ⟨Cb1, R1, ζ1, δ1, m1, hCb1, hR1, hζ1, hδ1, h1⟩ := hG2 C hθ
   obtain ⟨Cb2, R2, ζ2, δ2, m2, hCb2, hR2, hζ2, hδ2, h2⟩ := hS C hθ

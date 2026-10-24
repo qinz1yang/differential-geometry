@@ -189,7 +189,7 @@ theorem exists_pos_deck_displacement_of_partialDiffeomorph_metric_bounds
     linarith
   have hfinal : (k : ℝ≥0∞) * riemannianVolumeMeasure J N hN
       (riemannianBallOf hN (Φ o) 1) ≤ V := by
-    have hb := hbound'.trans (MeasureTheory.measure_mono (Metric.ball_subset_ball hradius))
+    have hb := hbound'.trans (MeasureTheory.measure_mono (_root_.Metric.ball_subset_ball hradius))
     simpa only [neg_div, neg_neg, hx] using hb
   exact (not_lt_of_ge ((mul_le_mul_of_nonneg_left hlow (show 0 ≤ (k : ℝ≥0∞) from zero_le)).trans hfinal)) hklarge
 

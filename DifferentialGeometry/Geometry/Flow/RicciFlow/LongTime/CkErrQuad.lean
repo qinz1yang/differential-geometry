@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem abs_pullbackErr_basis_le_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem abs_pullbackErr_basis_le (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) {e : ℝ}
     (hq : ∀ w : TangentSpace (𝓡 3) p,
@@ -57,14 +57,14 @@ theorem abs_pullbackErr_basis_le_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : 
     · linarith only [h1.1, h2.2]
     · linarith only [h1.2, h2.1]
 
-theorem ckErr_zero_le_of_quad_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr_zero_le_of_quad (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) {e : ℝ}
     (he : 0 ≤ e)
     (hq : ∀ w : TangentSpace (𝓡 3) p,
       |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) -
           H.metric.inner p w w| ≤ e * H.metric.inner p w w) :
-    ckErr_S45 H g' c f 0 p ≤ 3 * e := by
+    metricPullbackError H g' c f 0 p ≤ 3 * e := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) p) = 3 := finrank_euclideanSpace_fin
   have hinv : MetricInverseInBasis (I := 𝓡 3) H.metric p basis
@@ -72,12 +72,12 @@ theorem ckErr_zero_le_of_quad_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Typ
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
   have h := sqrt_normSq0S_le_card_of_component_bound (I := 𝓡 3) H.metric p 2 basis hinv
-    (scaledMetricError_S49 H g' c f p) e he (fun slots => by
+    (scaledMetricError H g' c f p) e he (fun slots => by
       rw [component0S_apply]
       have e1 : (fun a : Fin 2 => basis (slots a)) = vec2 (basis (slots 0)) (basis (slots 1)) := by
         funext a; fin_cases a <;> rfl
-      rw [e1, scaledMetricError_apply_vec2_S49]
-      exact abs_pullbackErr_basis_le_S70 H g' c f p hq basis hON _ _)
+      rw [e1, scaledMetricError_apply_vec2]
+      exact abs_pullbackErr_basis_le H g' c f p hq basis hON _ _)
   have hcard : (Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) p))) : ℝ) = 9 := by
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, hdim]; norm_num
   rw [hcard] at h

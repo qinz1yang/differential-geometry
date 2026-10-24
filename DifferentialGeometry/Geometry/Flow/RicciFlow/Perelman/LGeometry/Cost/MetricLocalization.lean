@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Localization
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.Minimizing
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

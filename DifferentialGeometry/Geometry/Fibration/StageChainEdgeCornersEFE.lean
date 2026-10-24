@@ -35,10 +35,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem edge_face_package_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
+theorem edge_face_package_raw (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
@@ -46,22 +46,22 @@ theorem edge_face_package_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
     {hh : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N)
-    (hdef : ∀ y : X, Ĉ.edgeBlockProj_EFE y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (Ĉ.edgeBlockProj_EFE y)))
-    (hne : ∀ cc : Ĉ.edgeBaseOpens_EFE, ∃ w : Ĉ.edgeSource_EFE, Ĉ.edgeProj_EFE w = cc ∧
-      Ĉ.edgeHeight_EFE w ≤ 4 * Δ)
-    (x₁ : Ĉ.edgeSource_EFE) (hx₁N : Ĉ.edgeBlockProj_EFE x₁.1 ∈ N) :
+    (hdef : ∀ y : X, Ĉ.edgeBlockProj y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (Ĉ.edgeBlockProj y)))
+    (hne : ∀ cc : Ĉ.edgeBaseOpens, ∃ w : Ĉ.edgeSource, Ĉ.edgeProj w = cc ∧
+      Ĉ.edgeHeight w ≤ 4 * Δ)
+    (x₁ : Ĉ.edgeSource) (hx₁N : Ĉ.edgeBlockProj x₁.1 ∈ N) :
     let _ := A.edgeChartedSpace1
-    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB_EFE cc)) (Ĉ.edgeProj_EFE x₁) ≠ 0 →
-    (Ĉ.edgeProj_EFE '' {x : Ĉ.edgeSource_EFE | (x : X) ∈ M₂ ∧ Ĉ.edgeHeight_EFE x ≤ 4 * Δ} ∩
-        (Ĉ.edgeValB_EFE ⁻¹' N) =
-      {cc | cc ∈ Ĉ.edgeValB_EFE ⁻¹' N ∧ 0 ≤ hh (Ĉ.edgeValB_EFE cc)}) ∧
-    ∀ x : Ĉ.edgeSource_EFE, Ĉ.edgeProj_EFE x = Ĉ.edgeProj_EFE x₁ →
-      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (Ĉ.edgeBlockProj_EFE y)) x.1 ≠ 0 ∧
-      (Ĉ.edgeHeight_EFE x = 4 * Δ →
+    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB cc)) (Ĉ.edgeProj x₁) ≠ 0 →
+    (Ĉ.edgeProj '' {x : Ĉ.edgeSource | (x : X) ∈ M₂ ∧ Ĉ.edgeHeight x ≤ 4 * Δ} ∩
+        (Ĉ.edgeValB ⁻¹' N) =
+      {cc | cc ∈ Ĉ.edgeValB ⁻¹' N ∧ 0 ≤ hh (Ĉ.edgeValB cc)}) ∧
+    ∀ x : Ĉ.edgeSource, Ĉ.edgeProj x = Ĉ.edgeProj x₁ →
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (Ĉ.edgeBlockProj y)) x.1 ≠ 0 ∧
+      (Ĉ.edgeHeight x = 4 * Δ →
         Function.Surjective (fun v : TangentSpace 𝓘(ℝ, E3) (x : X) =>
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-            ((fun cc => hh (Ĉ.edgeValB_EFE cc)) ∘ Ĉ.edgeProj_EFE) x v,
-            mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) Ĉ.edgeHeight_EFE x v))) := by
+            ((fun cc => hh (Ĉ.edgeValB cc)) ∘ Ĉ.edgeProj) x v,
+            mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) Ĉ.edgeHeight x v))) := by
   intro _ hdb
   refine ⟨?_, fun x hx => ?_⟩
   · ext cc
@@ -70,19 +70,19 @@ theorem edge_face_package_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       exact ⟨hcc, (hdef w.1 hcc).mp hwM⟩
     · rintro ⟨hcc, hnn⟩
       obtain ⟨w, hw1, hw2⟩ := hne cc
-      have h1 : Ĉ.edgeBlockProj_EFE w.1 = Ĉ.edgeValB_EFE cc := by
-        rw [← Ĉ.edgeValB_edgeProj_EFE w, hw1]
+      have h1 : Ĉ.edgeBlockProj w.1 = Ĉ.edgeValB cc := by
+        rw [← Ĉ.edgeValB_edgeProj w, hw1]
       have hwM : (w : X) ∈ M₂ := (hdef w.1 (h1 ▸ hcc)).mpr (h1 ▸ hnn)
       exact ⟨⟨w, ⟨hwM, hw2⟩, hw1⟩, hcc⟩
-  · have hblk : Ĉ.edgeBlockProj_EFE x.1 = Ĉ.edgeBlockProj_EFE x₁.1 := by
-      rw [← Ĉ.edgeValB_edgeProj_EFE x, ← Ĉ.edgeValB_edgeProj_EFE x₁, hx]
-    have hxN : Ĉ.edgeBlockProj_EFE x.1 ∈ N := by
+  · have hblk : Ĉ.edgeBlockProj x.1 = Ĉ.edgeBlockProj x₁.1 := by
+      rw [← Ĉ.edgeValB_edgeProj x, ← Ĉ.edgeValB_edgeProj x₁, hx]
+    have hxN : Ĉ.edgeBlockProj x.1 ∈ N := by
       rw [hblk]
       exact hx₁N
-    obtain ⟨hbsm, hFcomp⟩ := Ĉ.edge_descended_mfderiv_EFE A hN hhN
-      (F := fun y => hh (Ĉ.edgeBlockProj_EFE y)) (fun _ => rfl) x hxN
-    have hdb' : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB_EFE cc))
-        (Ĉ.edgeProj_EFE x) ≠ 0 := by
+    obtain ⟨hbsm, hFcomp⟩ := Ĉ.edge_descended_mfderiv A hN hhN
+      (F := fun y => hh (Ĉ.edgeBlockProj y)) (fun _ => rfl) x hxN
+    have hdb' : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB cc))
+        (Ĉ.edgeProj x) ≠ 0 := by
       rw [hx]
       exact hdb
     refine ⟨?_, fun hT => ?_⟩
@@ -90,12 +90,12 @@ theorem edge_face_package_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       intro hc0
       apply hdb'
       ext w
-      obtain ⟨v, hv⟩ := Ĉ.edge_proj_submersion_EFE A x w
-      have h1 : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB_EFE cc)) (Ĉ.edgeProj_EFE x)
-          (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj_EFE x v) = 0 := congrArg (fun Lm => Lm v) hc0
+      obtain ⟨v, hv⟩ := Ĉ.edge_proj_submersion A x w
+      have h1 : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (Ĉ.edgeValB cc)) (Ĉ.edgeProj x)
+          (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x v) = 0 := congrArg (fun Lm => Lm v) hc0
       rw [hv] at h1
       exact h1
-    · exact Ĉ.edge_corner_independence_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hT _
+    · exact Ĉ.edge_corner_independence A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hT _
         (hbsm.mdifferentiableAt (by simp)) hdb'
 
 end Gaf02ChainE
@@ -105,48 +105,48 @@ namespace Gaf02ChainEJA
 section Corners
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem edge_regular_data_EFE
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem edge_regular_data
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (x₁ : C.edgeSource_EFE) (hx₁F : (x₁ : X) ∈ frontier (edgeM2_EFE C K₃)) :
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (x₁ : C.edgeSource) (hx₁F : (x₁ : X) ∈ frontier (edgeM2 C K₃)) :
     let _ := A.edgeChartedSpace1
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
-      C.edgeBlockProj_EFE x₁.1 ∈ N ∧
+      C.edgeBlockProj x₁.1 ∈ N ∧
       ∃ hh : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ,
-        ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeBlockProj_EFE x₁.1) = 0 ∧
-        (∀ y : X, C.edgeBlockProj_EFE y ∈ N →
-          (y ∈ edgeM2_EFE C K₃ ↔ 0 ≤ hh (C.edgeBlockProj_EFE y))) ∧
-        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (C.edgeValB_EFE cc)) (C.edgeProj_EFE x₁) ≠ 0 := by
+        ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeBlockProj x₁.1) = 0 ∧
+        (∀ y : X, C.edgeBlockProj y ∈ N →
+          (y ∈ edgeM2 C K₃ ↔ 0 ≤ hh (C.edgeBlockProj y))) ∧
+        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (C.edgeValB cc)) (C.edgeProj x₁) ≠ 0 := by
   intro _
-  have hdat := C.edge_face_data_EFE hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F
+  have hdat := C.edge_face_data hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F
   obtain ⟨N, hN, hx₁N, hh, hhN, hdef, F, hF, hFne, hFeq⟩ := hdat.2
-  have hzero := eq_zero_of_mem_frontier_of_descended_EFE
-    C.toGaf02ChainE.continuous_edgeBlockProj_EFE hN hhN.continuousOn hdef hx₁F hdat.1 hx₁N
+  have hzero := eq_zero_of_mem_frontier_of_descended
+    C.toGaf02ChainE.continuous_edgeBlockProj hN hhN.continuousOn hdef hx₁F hdat.1 hx₁N
   exact ⟨N, hN, hx₁N, hh, hhN, hzero, hdef,
-    (C.toGaf02ChainE.edge_regular_face_base_EFE A _ hN hhN hdef hFeq x₁ hx₁N hFne hzero).1⟩
+    (C.toGaf02ChainE.edge_regular_face_base A _ hN hhN hdef hFeq x₁ hx₁N hFne hzero).1⟩
 
-theorem edge_horizontal_face_EFE
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem edge_horizontal_face
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -154,70 +154,70 @@ theorem edge_horizontal_face_EFE
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (edgeM2_EFE C K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}))
-    {c₀ : C.edgeBaseOpens_EFE} (hc₀ : c₀ ∈ frontier (edgeC2_EFE C K₃)) :
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (edgeM2 C K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}))
+    {c₀ : C.edgeBaseOpens} (hc₀ : c₀ ∈ frontier (edgeC2 C K₃)) :
     let _ := A.edgeChartedSpace1
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
-      C.edgeValB_EFE c₀ ∈ N ∧
+      C.edgeValB c₀ ∈ N ∧
       ∃ hh : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ,
-        ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeValB_EFE c₀) = 0 ∧
-        (∀ y : X, C.edgeBlockProj_EFE y ∈ N →
-          (y ∈ edgeM2_EFE C K₃ ↔ 0 ≤ hh (C.edgeBlockProj_EFE y))) ∧
-        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (C.edgeValB_EFE cc)) c₀ ≠ 0 ∧
-        (edgeC2_EFE C K₃) ∩ (C.edgeValB_EFE ⁻¹' N) =
-          {cc | cc ∈ C.edgeValB_EFE ⁻¹' N ∧ 0 ≤ hh (C.edgeValB_EFE cc)} ∧
-        ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-          mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj_EFE y)) x.1 ≠ 0 ∧
-          (C.edgeHeight_EFE x = 4 * Δ →
+        ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeValB c₀) = 0 ∧
+        (∀ y : X, C.edgeBlockProj y ∈ N →
+          (y ∈ edgeM2 C K₃ ↔ 0 ≤ hh (C.edgeBlockProj y))) ∧
+        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun cc => hh (C.edgeValB cc)) c₀ ≠ 0 ∧
+        (edgeC2 C K₃) ∩ (C.edgeValB ⁻¹' N) =
+          {cc | cc ∈ C.edgeValB ⁻¹' N ∧ 0 ≤ hh (C.edgeValB cc)} ∧
+        ∀ x : C.edgeSource, C.edgeProj x = c₀ →
+          mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj y)) x.1 ≠ 0 ∧
+          (C.edgeHeight x = 4 * Δ →
             Function.Surjective (fun v : TangentSpace 𝓘(ℝ, E3) (x : X) =>
               (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-                ((fun cc => hh (C.edgeValB_EFE cc)) ∘ C.edgeProj_EFE) x v,
-                mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.edgeHeight_EFE x v))) := by
+                ((fun cc => hh (C.edgeValB cc)) ∘ C.edgeProj) x v,
+                mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.edgeHeight x v))) := by
   intro _
-  have hproj := C.edgeProj_contMDiff_EFE A
-  have hdisk : ∀ cc : C.edgeBaseOpens_EFE, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
-      range φ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x = cc ∧
-        C.edgeHeight_EFE x ≤ 4 * Δ} := fun cc => by
-    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
+  have hproj := C.edgeProj_contMDiff A
+  have hdisk : ∀ cc : C.edgeBaseOpens, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
+      range φ = Subtype.val '' {x : C.edgeSource | C.edgeProj x = cc ∧
+        C.edgeHeight x ≤ 4 * Δ} := fun cc => by
+    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
       hγc1 hβc1 cc
     exact ⟨φ, hφ.isEmbedding.continuous, hr⟩
-  have hne : ∀ cc : C.edgeBaseOpens_EFE, ∃ w : C.edgeSource_EFE, C.edgeProj_EFE w = cc ∧
-      C.edgeHeight_EFE w ≤ 4 * Δ := fun cc => by
+  have hne : ∀ cc : C.edgeBaseOpens, ∃ w : C.edgeSource, C.edgeProj w = cc ∧
+      C.edgeHeight w ≤ 4 * Δ := fun cc => by
     obtain ⟨φ, hφ, hr⟩ := hdisk cc
-    obtain ⟨-, y, hy⟩ := isPreconnected_range_closedCell_EFE hφ
+    obtain ⟨-, y, hy⟩ := isPreconnected_range_closedCell hφ
     rw [hr] at hy
     obtain ⟨w, ⟨hw1, hw2⟩, -⟩ := hy
     exact ⟨w, hw1, hw2⟩
-  obtain ⟨x₁, hx₁c, hx₁T, hx₁F⟩ := C.toGaf02ChainE.edgeBase_frontier_facePoint_EFE hΔ2 hdisk
+  obtain ⟨x₁, hx₁c, hx₁T, hx₁F⟩ := C.toGaf02ChainE.edgeBase_frontier_facePoint hΔ2 hdisk
     hproj.continuous hcpt hc₀
   subst hx₁c
   obtain ⟨N, hN, hx₁N, hh, hhN, hzero, hdef, hdb⟩ :=
-    C.edge_regular_data_EFE A hεr K₃ D₃ hD hKs hKF hDreg hdD x₁ hx₁F
-  have hpk := C.toGaf02ChainE.edge_face_package_raw_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 _ hN hhN
+    C.edge_regular_data A hεr K₃ D₃ hD hKs hKF hDreg hdD x₁ hx₁F
+  have hpk := C.toGaf02ChainE.edge_face_package_raw A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 _ hN hhN
     hdef hne x₁ hx₁N hdb
-  have hvx : C.edgeValB_EFE (C.edgeProj_EFE x₁) = C.edgeBlockProj_EFE x₁.1 :=
-    C.toGaf02ChainE.edgeValB_edgeProj_EFE x₁
+  have hvx : C.edgeValB (C.edgeProj x₁) = C.edgeBlockProj x₁.1 :=
+    C.toGaf02ChainE.edgeValB_edgeProj x₁
   exact ⟨N, hN, hvx ▸ hx₁N, hh, hhN, hvx ▸ hzero, hdef, hdb, hpk.1, hpk.2⟩
 
-theorem edge_disk_in_face_EFE
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem edge_disk_in_face
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -225,78 +225,78 @@ theorem edge_disk_in_face_EFE
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (edgeM2_EFE C K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}))
-    {c₀ : C.edgeBaseOpens_EFE} (hc₀ : c₀ ∈ frontier (edgeC2_EFE C K₃)) :
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (edgeM2 C K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}))
+    {c₀ : C.edgeBaseOpens} (hc₀ : c₀ ∈ frontier (edgeC2 C K₃)) :
     let _ := A.edgeChartedSpace1
-    ((∃ k : P.zero.finite_centres.toFinset, ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-        C.edgeHeight_EFE x ≤ 4 * Δ →
-        (x : X) ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∧
-          C.slimMap_ZSP35 x.1 ∉ K₃.carrier) ∨
+    ((∃ k : P.zero.finite_centres.toFinset, ∀ x : C.edgeSource, C.edgeProj x = c₀ →
+        C.edgeHeight x ≤ 4 * Δ →
+        (x : X) ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
+          C.slimMap x.1 ∉ K₃.carrier) ∨
       (∃ y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         (∃ k : Fin D₃.m, y = D₃.arc k 0 ∨ y = D₃.arc k 1) ∧
-        y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35) ∧
-        ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ → C.edgeHeight_EFE x ≤ 4 * Δ →
-          C.slimMap_ZSP35 x.1 = y)) ∧
-    ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ → C.edgeHeight_EFE x ≤ 4 * Δ →
-      (x : X) ∈ frontier (edgeM2_EFE C K₃) := by
+        y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) ∧
+        ∀ x : C.edgeSource, C.edgeProj x = c₀ → C.edgeHeight x ≤ 4 * Δ →
+          C.slimMap x.1 = y)) ∧
+    ∀ x : C.edgeSource, C.edgeProj x = c₀ → C.edgeHeight x ≤ 4 * Δ →
+      (x : X) ∈ frontier (edgeM2 C K₃) := by
   intro _
-  have hproj := C.edgeProj_contMDiff_EFE A
-  have hdisk : ∀ cc : C.edgeBaseOpens_EFE, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
-      range φ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x = cc ∧
-        C.edgeHeight_EFE x ≤ 4 * Δ} := fun cc => by
-    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
+  have hproj := C.edgeProj_contMDiff A
+  have hdisk : ∀ cc : C.edgeBaseOpens, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
+      range φ = Subtype.val '' {x : C.edgeSource | C.edgeProj x = cc ∧
+        C.edgeHeight x ≤ 4 * Δ} := fun cc => by
+    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
       hγc1 hβc1 cc
     exact ⟨φ, hφ.isEmbedding.continuous, hr⟩
-  obtain ⟨x₁, hx₁c, hx₁T, hx₁F⟩ := C.toGaf02ChainE.edgeBase_frontier_facePoint_EFE hΔ2 hdisk
+  obtain ⟨x₁, hx₁c, hx₁T, hx₁F⟩ := C.toGaf02ChainE.edgeBase_frontier_facePoint hΔ2 hdisk
     hproj.continuous hcpt hc₀
-  have hblk : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-      C.edgeBlockProj_EFE x.1 = C.edgeBlockProj_EFE x₁.1 := fun x hx =>
-    (C.toGaf02ChainE.edgeValB_edgeProj_EFE x).symm.trans
-      ((congrArg C.edgeValB_EFE (hx.trans hx₁c.symm)).trans
-        (C.toGaf02ChainE.edgeValB_edgeProj_EFE x₁))
-  have hsl : ∀ z : X, C.slimMap_ZSP35 z = (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-      (C.edgeBlockProj_EFE z) := fun z =>
-    (gafStageQ_two_starProjection_one_EFE P.toLocalChartFamily P.zero _).symm
-  have hslx : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-      C.slimMap_ZSP35 x.1 = C.slimMap_ZSP35 x₁.1 := fun x hx =>
+  have hblk : ∀ x : C.edgeSource, C.edgeProj x = c₀ →
+      C.edgeBlockProj x.1 = C.edgeBlockProj x₁.1 := fun x hx =>
+    (C.toGaf02ChainE.edgeValB_edgeProj x).symm.trans
+      ((congrArg C.edgeValB (hx.trans hx₁c.symm)).trans
+        (C.toGaf02ChainE.edgeValB_edgeProj x₁))
+  have hsl : ∀ z : X, C.slimMap z = (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+      (C.edgeBlockProj z) := fun z =>
+    (gafStageQ_two_starProjection_one P.toLocalChartFamily P.zero _).symm
+  have hslx : ∀ x : C.edgeSource, C.edgeProj x = c₀ →
+      C.slimMap x.1 = C.slimMap x₁.1 := fun x hx =>
     (hsl x.1).trans
       ((congrArg (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (hblk x hx)).trans
         (hsl x₁.1).symm)
-  have hH := C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
+  have hH := C.edge_frontier_H A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
     hKF hDreg hdD hcpt
-  have hfr : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ → C.edgeHeight_EFE x ≤ 4 * Δ →
-      (x : X) ∈ frontier (edgeM2_EFE C K₃) := fun x hx hxT =>
+  have hfr : ∀ x : C.edgeSource, C.edgeProj x = c₀ → C.edgeHeight x ≤ 4 * Δ →
+      (x : X) ∈ frontier (edgeM2 C K₃) := fun x hx hxT =>
     (hH.symm.subset ⟨x, ⟨hxT, hx ▸ hc₀⟩, rfl⟩).1
   refine ⟨?_, hfr⟩
-  rcases C.frontier_cutM2_cases_EFE hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F with
+  rcases C.frontier_cutM2_cases hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F with
     ⟨k, hk, hK⟩ | ⟨y, hy, hyC, hxy⟩
   · left
     refine ⟨k, fun x hx hxT => ⟨?_, ?_⟩⟩
-    · exact (C.toGaf02ChainE.edge_zero_fibre_subset_M2_EFE hεr K₃.carrier k hk hK
+    · exact (C.toGaf02ChainE.edge_zero_fibre_subset hεr K₃.carrier k hk hK
         (hblk x hx)).1
     · exact fun hxK => hK ((hslx x hx) ▸ hxK)
   · right
     exact ⟨y, hy, hyC, fun x hx hxT => (hslx x hx).trans hxy⟩
 
-theorem edge_edgeSet_frontier_EFE
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem edge_edgeSet_frontier
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -304,43 +304,43 @@ theorem edge_edgeSet_frontier_EFE
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (edgeM2_EFE C K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ})) :
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (edgeM2 C K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
     let _ := A.edgeChartedSpace1
-    frontier (edgeM2_EFE C K₃) ∩
-        Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ} =
-      ⋃ c ∈ frontier (edgeC2_EFE C K₃),
-        Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x = c ∧
-          C.edgeHeight_EFE x ≤ 4 * Δ} := by
+    frontier (edgeM2 C K₃) ∩
+        Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ} =
+      ⋃ c ∈ frontier (edgeC2 C K₃),
+        Subtype.val '' {x : C.edgeSource | C.edgeProj x = c ∧
+          C.edgeHeight x ≤ 4 * Δ} := by
   intro _
-  rw [C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+  rw [C.edge_frontier_H A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
     hDreg hdD hcpt]
   ext y
   simp only [mem_iUnion, mem_image, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, ⟨hxT, hxf⟩, rfl⟩
-    exact ⟨C.edgeProj_EFE x, hxf, x, ⟨rfl, hxT⟩, rfl⟩
+    exact ⟨C.edgeProj x, hxf, x, ⟨rfl, hxT⟩, rfl⟩
   · rintro ⟨c, hcf, x, ⟨hxc, hxT⟩, rfl⟩
     exact ⟨x, ⟨hxT, hxc ▸ hcf⟩, rfl⟩
 
 theorem edp05_row_EFE
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -348,52 +348,52 @@ theorem edp05_row_EFE
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (edgeM2_EFE C K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ})) :
-    type_of% (C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (edgeM2 C K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
+    type_of% (C.edgeCompactDomain A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
-    type_of% (C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1) ∧
-    type_of% (C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+    type_of% (C.edgeBundleData A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1) ∧
+    type_of% (C.edge_frontier_H A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
-    type_of% (C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+    type_of% (C.edge_vertical_V A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
-    type_of% (C.edge_edgeSet_frontier_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
+    type_of% (C.edge_edgeSet_frontier A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
       hD hKs hKF hDreg hdD hcpt) ∧
-    (∀ (c₀ : C.edgeBaseOpens_EFE) (hc₀ : c₀ ∈ frontier (edgeC2_EFE C K₃)),
-      type_of% (C.edge_disk_in_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
+    (∀ (c₀ : C.edgeBaseOpens) (hc₀ : c₀ ∈ frontier (edgeC2 C K₃)),
+      type_of% (C.edge_disk_in_face A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
         hD hKs hKF hDreg hdD hcpt hc₀)) ∧
-    (∀ (c₀ : C.edgeBaseOpens_EFE) (hc₀ : c₀ ∈ frontier (edgeC2_EFE C K₃)),
-      type_of% (C.edge_horizontal_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃
+    (∀ (c₀ : C.edgeBaseOpens) (hc₀ : c₀ ∈ frontier (edgeC2 C K₃)),
+      type_of% (C.edge_horizontal_face A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃
         D₃ hD hKs hKF hDreg hdD hcpt hc₀)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+  · exact C.edgeCompactDomain A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt
-  · exact C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
-  · exact C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+  · exact C.edgeBundleData A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  · exact C.edge_frontier_H A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt
-  · exact C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+  · exact C.edge_vertical_V A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt
-  · exact C.edge_edgeSet_frontier_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
+  · exact C.edge_edgeSet_frontier A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
       hD hKs hKF hDreg hdD hcpt
-  · exact fun _ hc₀ => C.edge_disk_in_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
+  · exact fun _ hc₀ => C.edge_disk_in_face A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
       hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt hc₀
-  · exact fun _ hc₀ => C.edge_horizontal_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
+  · exact fun _ hc₀ => C.edge_horizontal_face A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
       hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt hc₀
 
 end Corners

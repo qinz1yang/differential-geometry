@@ -32,7 +32,7 @@ def homeomorphPreimageVal {X : Type u} [TopologicalSpace X] {A B : Set X} (hAB :
 
 theorem isHomotopyEquivInclusion.relHomologyVanishes {X : Type u} [TopologicalSpace X]
     {A B : Set X} (h : isHomotopyEquivInclusion A B) :
-    relHomologyVanishes B (Subtype.val ⁻¹' A) := by
+    Topology.relHomologyVanishes B (Subtype.val ⁻¹' A) := by
   have hAB : A ⊆ B := h.subset
   obtain ⟨e, he⟩ := h
   let e' : (Subtype.val ⁻¹' A : Set B) ≃ₕ B := (homeomorphPreimageVal hAB).toHomotopyEquiv.trans e

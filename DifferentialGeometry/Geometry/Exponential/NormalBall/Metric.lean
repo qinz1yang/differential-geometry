@@ -218,7 +218,7 @@ theorem cut_one {p : M} (c : NormalBallChart (I := I) p)
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 theorem inner_subset {p : M} (c : NormalBallChart (I := I) p) :
     Metric.ball (0 : E) (c.radius / 4) ⊆ (c.ball : Set E) :=
-  Metric.ball_subset_ball (by linarith [c.radius_pos])
+  _root_.Metric.ball_subset_ball (by linarith [c.radius_pos])
 
 private noncomputable def flatMetric :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) E where

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.edist_le_add_of_final_ricci_P6GWF (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.edist_le_add_of_ricci (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {s t ℓ : ℝ} (hℓ : 0 < ℓ) (hst : s ≤ t)
     (hs : K.time (Fin.last K.eventCount) < s) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier)
@@ -36,7 +36,7 @@ theorem RetainedCoreHistory.edist_le_add_of_final_ricci_P6GWF (K : RetainedCoreH
     (fun _ hr => ⟨hs.le.trans hr.1, lt_of_le_of_lt hr.2 ht⟩)
     (fun _ hr => ⟨hs.trans hr.1, hr.2.trans ht⟩) p q hRic
 
-theorem RetainedCoreHistory.edist_le_add_of_final_ricci_stage_P6GWF (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.edist_le_add_of_ricci_stage (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {s t ℓ : ℝ} (hℓ : 0 < ℓ) (hst : s ≤ t)
     (hs : K.time (Fin.last K.eventCount) < s) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier)
@@ -51,7 +51,7 @@ theorem RetainedCoreHistory.edist_le_add_of_final_ricci_stage_P6GWF (K : Retaine
     riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.eventCount) s) p q ≤
       riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.eventCount) t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
-  simp only [K.stageMetric_last_restrict_P6HF h] at hRic ⊢
-  exact K.edist_le_add_of_final_ricci_P6GWF h hℓ hst hs ht p q hRic
+  simp only [K.stageMetric_last_restrict h] at hRic ⊢
+  exact K.edist_le_add_of_ricci h hℓ hst hs ht p q hRic
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

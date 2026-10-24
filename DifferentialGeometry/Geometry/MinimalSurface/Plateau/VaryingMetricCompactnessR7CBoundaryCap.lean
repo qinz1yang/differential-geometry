@@ -18,7 +18,7 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-theorem local_reconstructed_disk_cap_energy_bound_qm_R7C
+theorem local_reconstructed_disk_cap_energy_bound_qm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {r : F → M} {U K : Set F}
     (hU : IsOpen U) (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hK : IsCompact K) (hKU : K ⊆ U) :
@@ -78,7 +78,7 @@ theorem local_reconstructed_disk_cap_energy_bound_qm_R7C
   have hdA : closedBall (0 : ℂ) 1 \ A = closedBall (0 : ℂ) 1 \ closedBall c s :=
     sdiff_self_inter
   rw [hdA] at hsu hsw
-  have hdiff := setIntegral_diskMapEnergyDensity_diff_eq_R7C g hAc
+  have hdiff := setIntegral_diskMapEnergyDensity_diff_eq g hAc
     (fun z hz => hwout z (le_of_lt (not_le.mp hz)))
   have hwA : (∫ z in A, diskMapEnergyDensity g (diskExtension w) z) =
       ∫ z in A, diskMapEnergyDensity g (r ∘ q) z := by
@@ -142,7 +142,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem boundary_cap_energy_bound_qm_R7C
+theorem boundary_cap_energy_bound_qm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) :
     ∃ ε C : ℝ, 0 < ε ∧ 0 ≤ C ∧ ∀ (u : C(closedDisk, M)) (L : ℝ≥0),
@@ -175,7 +175,7 @@ theorem boundary_cap_energy_bound_qm_R7C
   have hKU : K ⊆ U := by
     rintro _ ⟨θ, rfl⟩
     exact heU (mem_image_of_mem e (hγN (mem_range_self θ)))
-  obtain ⟨η, Cr, hη, hlocal⟩ := local_reconstructed_disk_cap_energy_bound_qm_R7C g hU
+  obtain ⟨η, Cr, hη, hlocal⟩ := local_reconstructed_disk_cap_energy_bound_qm g hU
     (hr.of_le (by simp)) hK hKU
   obtain ⟨ε₀, hε₀, htube⟩ := exists_energy_bound_curve_range_subset_of_isCompact g
     (isCompact_range γ.continuous) N.isOpen hγN
@@ -318,7 +318,7 @@ theorem boundary_cap_energy_bound_qm_R7C
     _ ≤ Λ * ((Cr : ℝ) ^ 2 * (Q * Ea)) := mul_le_mul_of_nonneg_left hb hΛ
     _ ≤ _ := mul_le_mul_of_nonneg_left hfin hΛ
 
-theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff_R7C (f : ℂ → ℝ) (a b : ℝ) :
+theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff (f : ℂ → ℝ) (a b : ℝ) :
     (∫ z in {z : ℂ | dist z (-1) ∈ Icc a b} ∩ closedBall (0 : ℂ) 1, f z) =
       ∫ z in boundaryLens b \ boundaryLens a, f z := by
   have hzero : ∀ᵐ z : ℂ ∂volume, z ∉ sphere (-1 : ℂ) a := by
@@ -341,7 +341,7 @@ theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff_R7C (f : ℂ → ℝ) 
   · rintro ⟨⟨hb, hD⟩, hn⟩
     exact ⟨⟨le_of_not_ge (fun h => hn ⟨h, hD⟩), hb⟩, hD⟩
 
-theorem boundary_lens_hole_filling_qm_R7C
+theorem boundary_lens_hole_filling_qm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) :
     ∃ ε₀ C : ℝ, 0 < ε₀ ∧ 0 ≤ C ∧
@@ -366,7 +366,7 @@ theorem boundary_lens_hole_filling_qm_R7C
       (∫ z in boundaryLens s, diskMapEnergyDensity g (diskExtension u) z) ≤
         Λ * C * ((∫ z in boundaryLens (2 * s), diskMapEnergyDensity g (diskExtension u) z) -
           ∫ z in boundaryLens s, diskMapEnergyDensity g (diskExtension u) z) := by
-  obtain ⟨ε, Ccap, hε, hCcap, hcap⟩ := boundary_cap_energy_bound_qm_R7C g γ hγ
+  obtain ⟨ε, Ccap, hε, hCcap, hcap⟩ := boundary_cap_energy_bound_qm g γ hγ
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have htwoπ : 0 < 2 * Real.pi := by positivity
   let ε₀ := ε * Real.log 2 / (2 * Real.pi)
@@ -402,7 +402,7 @@ theorem boundary_lens_hole_filling_qm_R7C
   have hlocal := hcap u L hu ψ hψ htrace ρ (hs.trans hρ.1)
     (by linarith [hρ.2] : ρ < 1) (hshort ρ hρ) hαI hEasmall Λ hΛ (hqm ρ hρ)
   have hsmallρ : boundaryLens s ⊆ boundaryLens ρ := fun z hz =>
-    ⟨closedBall_subset_closedBall hρ.1.le hz.1, hz.2⟩
+    ⟨_root_.Metric.closedBall_subset_closedBall hρ.1.le hz.1, hz.2⟩
   have hmono : (∫ z in boundaryLens s, d z) ≤ ∫ z in boundaryLens ρ, d z :=
     setIntegral_mono_set (hdi.mono_set inter_subset_right) (Eventually.of_forall hd0)
       (Eventually.of_forall hsmallρ)
@@ -414,11 +414,11 @@ theorem boundary_lens_hole_filling_qm_R7C
     rw [hcoeff] at hb
     exact hmono.trans (hlocal.trans (mul_le_mul_of_nonneg_left hb hΛ))
   have hsub : boundaryLens s ⊆ boundaryLens (2 * s) := fun z hz =>
-    ⟨closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
+    ⟨_root_.Metric.closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
   have hAnn : B = (∫ z in boundaryLens (2 * s), d z) - ∫ z in boundaryLens s, d z := by
     rw [show B = ∫ z in {z : ℂ | dist z (-1) ∈ Icc s (2 * s)} ∩
       closedBall (0 : ℂ) 1, d z from rfl,
-      integral_annulus_closedDisk_eq_boundaryLens_sdiff_R7C]
+      integral_annulus_closedDisk_eq_boundaryLens_sdiff]
     exact setIntegral_sdiff (isClosed_closedBall.inter isClosed_closedBall).measurableSet
       (hdi.mono_set inter_subset_right) hsub
   rw [hAnn] at hestimate

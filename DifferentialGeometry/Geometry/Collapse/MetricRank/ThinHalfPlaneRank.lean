@@ -17,12 +17,12 @@ section Splitting
 
 variable {X : Type u} [MetricSpace X] {p : X} {δ β : ℝ} {Z : Type w} [MetricSpace Z] {z : Z}
 
-theorem exists_splitting_of_thin_halfplane_SMR {a : HP}
+theorem exists_splitting_of_thin_halfplane {a : HP}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hβ : 2 * δ ≤ β) (hβ1 : β < 1) :
     HasEuclideanSplitting.{u, w} p 1 β := by
-  refine HasEuclideanSplitting.relax_SMR ?_ hβ hβ1
+  refine HasEuclideanSplitting.relax ?_ hβ hβ1
   exact ⟨WithLp 2 (HR × Z), inferInstance, WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z),
-    ⟨f.transportTo_SMR (halfPlaneNestedIso_SMR a) (halfPlaneNestedIso_apply_base_SMR a z)⟩⟩
+    ⟨f.transportTo (halfPlaneNestedIso a) (halfPlaneNestedIso_apply_base a z)⟩⟩
 
 end Splitting
 
@@ -31,20 +31,20 @@ section RankLevel
 variable {M : Type u} [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
   {Z : Type w} [MetricSpace Z] {z : Z} {δ D : ℝ}
 
-theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_SMR {h : ℝ} {a : HP}
+theorem scaledSplittingRank_eq_one_of_thin_halfplane_only {h : ℝ} {a : HP}
     (f : @KleinerLottApprox M (WithLp 2 (HP × Z)) (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
       (WithLp.toLp 2 (a, z)) δ)
     (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D) (hε : δ + D ≤ 1 / 100)
     (hβ₁ : 2 * δ ≤ β 1) (hβ₁1 : β 1 < 1) (hβ₂ : β 2 ≤ 3 / 20) (hβ₃ : β 3 ≤ 3 / 20)
     (hh0 : 0 ≤ h) (hh1 : h ≤ 1 / 20) (ha0 : a.1 0 = 0) (ha1 : a.1 1 = h) :
     scaledSplittingRank.{u, w} ρ hρ β p = 1 :=
-  scaledSplittingRank_eq_one_of_thin_halfplane_SMR f hZ hε
+  scaledSplittingRank_eq_one_of_thin_halfplane f hZ hε
     (show @HasEuclideanSplitting.{u, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 1 (β 1) from
-      @exists_splitting_of_thin_halfplane_SMR M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p δ
+      @exists_splitting_of_thin_halfplane M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p δ
         (β 1) Z _ z a f hβ₁ hβ₁1)
     hβ₂ hβ₃ hh0 hh1 ha0 ha1
 
-theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_of_hundredth_SMR {h : ℝ} {a : HP}
+theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_of_hundredth {h : ℝ} {a : HP}
     (f : @KleinerLottApprox M (WithLp 2 (HP × Z)) (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
       (WithLp.toLp 2 (a, z)) δ)
     (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D) (hε : δ + D ≤ 1 / 100)
@@ -53,7 +53,7 @@ theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_of_hundredth_SMR {h : 
     scaledSplittingRank.{u, w} ρ hρ β p = 1 := by
   have hD : 0 ≤ D := le_trans dist_nonneg (hZ z z)
   have h2δ : 2 * δ ≤ β 1 := by linarith only [hε, hD, hβ₁]
-  exact scaledSplittingRank_eq_one_of_thin_halfplane_only_SMR f hZ hε h2δ hβ₁1 hβ₂ hβ₃
+  exact scaledSplittingRank_eq_one_of_thin_halfplane_only f hZ hε h2δ hβ₁1 hβ₂ hβ₃
     hh0 hh1 ha0 ha1
 
 end RankLevel

@@ -8,7 +8,7 @@ open Set Filter
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem tendsto_sub_depth_P6L {s Q : ℕ → ℝ} {B : ℝ} (hQ : ∀ n, 0 < Q n)
+theorem tendsto_sub_depth {s Q : ℕ → ℝ} {B : ℝ} (hQ : ∀ n, 0 < Q n)
     (hs : Tendsto s atTop atTop) (hsQ : Tendsto (fun n => s n * Q n) atTop atTop) :
     Tendsto (fun n => s n - B / Q n) atTop atTop := by
   have h2 : Tendsto (fun n => (1 / 2 : ℝ) * s n) atTop atTop := hs.const_mul_atTop (by norm_num)
@@ -21,18 +21,18 @@ theorem tendsto_sub_depth_P6L {s Q : ℕ → ℝ} {B : ℝ} (hQ : ∀ n, 0 < Q n
   calc (1 / 2 : ℝ) * s n = s n - s n / 2 := by ring
     _ ≤ s n - B / Q n := sub_le_sub_left hBQ _
 
-theorem eventually_window_events_late_P6L {s Q : ℕ → ℝ} {B : ℝ}
+theorem eventually_window_events_late {s Q : ℕ → ℝ} {B : ℝ}
     (hQ : ∀ n, 0 < Q n) (hs : Tendsto s atTop atTop)
     (hsQ : Tendsto (fun n => s n * Q n) atTop atTop) (T : ℝ) :
     ∀ᶠ n in atTop, ∀ τ : ℝ, s n - B / Q n ≤ τ → T ≤ τ := by
-  filter_upwards [(tendsto_sub_depth_P6L hQ hs hsQ).eventually_ge_atTop T] with n hn τ hτ
+  filter_upwards [(tendsto_sub_depth hQ hs hsQ).eventually_ge_atTop T] with n hn τ hτ
   exact hn.trans hτ
 
-theorem eventually_window_records_P6L {s Q : ℕ → ℝ} {B T : ℝ}
+theorem eventually_window_records {s Q : ℕ → ℝ} {B T : ℝ}
     (hQ : ∀ n, 0 < Q n) (hs : Tendsto s atTop atTop)
     (hsQ : Tendsto (fun n => s n * Q n) atTop atTop) (R : ℝ → Prop)
     (hrec : ∀ τ, T ≤ τ → R τ) :
     ∀ᶠ n in atTop, ∀ τ : ℝ, s n - B / Q n ≤ τ → R τ :=
-  (eventually_window_events_late_P6L hQ hs hsQ T).mono fun _ h τ hτ => hrec τ (h τ hτ)
+  (eventually_window_events_late hQ hs hsQ T).mono fun _ h τ hτ => hrec τ (h τ hτ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

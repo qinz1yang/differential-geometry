@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 instance configurationConnected (b : Bool) : ConnectedSpace (configurationW b).Carrier :=
   (configurationQ b).connected
@@ -19,8 +19,8 @@ instance zeroFixtureConnected : ConnectedSpace zeroW.Carrier := standardThreeSph
 instance slimFixtureConnected : ConnectedSpace slimW.Carrier := sphereTwoTimesCircleLift.connected
 
 theorem configurationInhabitants (b : Bool) :
-    Nonempty (FC39RowsV2 (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
-      Nonempty (FC39Prepared (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
+    Nonempty (Rows (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
+      Nonempty (Prepared (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
       Nonempty (AdaptedEdgeRimData (configurationPrepared b) (configurationSafe b)) ∧
       Nonempty (StrongCertificate (configurationW b) (BoundaryTori.empty (configurationW b))) :=
   ⟨⟨configurationRows b⟩, ⟨configurationPrepared b⟩, ⟨configurationAdapted b⟩,
@@ -60,7 +60,7 @@ theorem configurationRawOrAux (b : Bool) :
           Geometry.Riemannian.SectionalBoundedBelow g 0 :=
   StrongCertificate.raw_or_aux_nonneg (configurationW b) (configurationStrong b)
 
-theorem configurationFC42 (b : Bool) :
+theorem configuration (b : Bool) :
     Nonempty (RawGraphPresentation (configurationW b)) ∨
       (configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧
         ∃ g : SmoothRiemannianMetric (configurationW b).model (configurationW b).Carrier,
@@ -79,4 +79,4 @@ theorem slimCircleBranch : Nonempty (RawGraphPresentation slimW) :=
     ⟨(0 : Fin 1), slimPiece, slimProjection, slimProjection_smooth,
       slimProjection_submersion, slimFibre, wholePiece_boundary sphereTwoTimesCircleLift, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

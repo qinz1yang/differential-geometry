@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
+import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ private noncomputable abbrev PrismChains (X : TopCat) :
 noncomputable def signedBarycentricSubdivisionChainEndomorphism (X : TopCat) :
     PrismChains X ⟶ PrismChains X :=
   barycentricSubdivisionChainEndomorphism X
-    (barycentricSubdivisionBoundaryCompatible X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
 
 private noncomputable def prismChainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -189,8 +190,8 @@ theorem signedBarycentricSubdivisionDifference_naturality
     Category.id_comp, Category.comp_id]
   congr 1
   exact barycentricSubdivisionChainEndomorphism_naturality f
-    (barycentricSubdivisionBoundaryCompatible X)
-    (barycentricSubdivisionBoundaryCompatible Y)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all Y)
 
 private noncomputable def successorPrismModelError
     (k : ℕ)

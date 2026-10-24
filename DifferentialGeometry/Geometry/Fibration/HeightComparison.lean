@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
 import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
 set_option autoImplicit false
 
@@ -23,7 +24,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def planeSwap_KA5 : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
+def planeSwap : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
   toFun z := WithLp.toLp 2 (z.snd, z.fst)
   invFun z := WithLp.toLp 2 (z.snd, z.fst)
   left_inv z := by simp; rfl
@@ -33,13 +34,13 @@ def planeSwap_KA5 : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
     simp only [WithLp.toLp_fst, WithLp.toLp_snd]
     ring_nf
 
-theorem planeSwap_KA5_apply_fst (z : WithLp 2 (ℝ × ℝ)) : (planeSwap_KA5 z).fst = z.snd := rfl
+theorem planeSwap_KA5_apply_fst (z : WithLp 2 (ℝ × ℝ)) : (planeSwap z).fst = z.snd := rfl
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
 omit [CompactSpace X] in
-theorem abs_sub_le_of_mvfderiv_le_ball_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem abs_sub_le_of_mvfderiv_le_ball (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : X → ℝ}
     {p : X} {r M : ℝ} (hM : 0 < M)
     (hf : ∀ z ∈ ball p r, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f z)
@@ -93,7 +94,7 @@ theorem abs_sub_le_of_mvfderiv_le_ball_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ,
   linarith only [hfin2, hτ]
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
-theorem mvfderiv_edgeRef_one_KA5 {f₀ f₁ : X → ℝ} {y : X}
+theorem mvfderiv_edgeRef_one {f₀ f₁ : X → ℝ} {y : X}
     (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (edgeReferenceCoordinates ![f₀, f₁]) y)
     (v : TangentSpace 𝓘(ℝ, E3) y) :
     mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![f₀, f₁]) y v 1 = mvfderiv 𝓘(ℝ, E3) f₁ y v := by
@@ -109,7 +110,7 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem EdgeFamily.collar_height_KA5
+theorem EdgeFamily.collar_height
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     {p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j p| ≤ 10 * Δ)
     (h1 : Δ / 10 ≤ F.smoothing p / ρ p) (h2 : F.smoothing p / ρ p ≤ 10 * Δ) :
@@ -137,7 +138,7 @@ theorem EdgeFamily.collar_height_KA5
         |ρ p * mvfderiv 𝓘(ℝ, E3) (fun x => F.smoothing x / ρ x) y w₀ -
           ρ p / dist y z * (hh z - hh y)| < γc := by
   as_aux_lemma =>
-    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hp
+    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hp
     have hc := F.chart_center j hj
     have hrj := hρ j
     have hrp := hρ p
@@ -183,9 +184,9 @@ theorem EdgeFamily.collar_height_KA5
     refine ⟨fun z => (@planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
     · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
         ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
-        _ _ _ _ _ Φ planeSwap_KA5 (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
-      obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 Φs
-      obtain ⟨φ'', hφ''⟩ := exists_kla_transport_KA3 hmetq φ'
+        _ _ _ _ _ Φ planeSwap (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
+      obtain ⟨φ', hφ'⟩ := exists_finOne_split Φs
+      obtain ⟨φ'', hφ''⟩ := exists_kla_transport hmetq φ'
       refine ⟨φ'', fun z => ?_⟩
       rw [hφ'' z, hφ' z]
       congr 1
@@ -218,10 +219,10 @@ theorem EdgeFamily.collar_height_KA5
       have hgeoj := hgeo (ρ j) hrj
       have hT := htest y hy' z hz' hsep' (ρ j • w₀) (hWall y w₀ hw₀) hgeoj
       have hJd := (hJsm.contMDiffAt (isOpen_ball.mem_nhds hy300)).mdifferentiableAt (by simp)
-      have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le_KA2 _ _) hT
+      have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le _ _) hT
       rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
         planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
-        mvfderiv_edgeRef_one_KA5 hJd, hlinall y w₀, hqf] at h1c
+        mvfderiv_edgeRef_one hJd, hlinall y w₀, hqf] at h1c
       have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
       rw [hdist] at h1c
       rw [e1all, e2all] at h1c
@@ -242,13 +243,13 @@ local instance instMetricC_TCP04_KA5
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem height_component_saturation_KA5
+theorem height_component_saturation
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3 P i z)‖ < E₀)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw P i z)‖ < E₀)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -271,7 +272,7 @@ theorem height_component_saturation_KA5
       1 - (γ + γc + E₀ + β 2) ≤
         A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
   have hri := hρ i
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+  have hγ0 := circle_quality_nonneg P hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
@@ -280,42 +281,42 @@ theorem height_component_saturation_KA5
     let _ := Ai.instY
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
-  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single_KA4 A hA 0
+  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single A hA 0
   set ξ := ContinuousLinearMap.adjoint A (EuclideanSpace.single (0 : Fin 1) 1) with hξdef
-  obtain ⟨y, hd1, hd2, hyi, hlift⟩ := circle_reference_lift_KA4 P hi hx hβ ξ hξ1
+  obtain ⟨y, hd1, hd2, hyi, hlift⟩ := circle_reference_lift P hi hx hβ ξ hξ1
   have hdpos : 0 < dist x y := lt_of_lt_of_le (by positivity) hd1
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
   rw [hyy] at hgy
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hyi2 : y ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith only [hyi, hri]
-  have hT := circle_test_of_scaled_KA4 P hi hxi2 hyi2 (by linarith only [hd1, hri]) w₀ hw₀ hgy
+  have hT := circle_test_of_scaled P hi hxi2 hyi2 (by linarith only [hd1, hri]) w₀ hw₀ hgy
   have hq : 1 / (400 + 3 * β 2) ≤ ρ i / dist x y := by
     rw [div_le_div_iff₀ (by linarith only [hβ0]) hdpos]
     linarith only [hd2]
-  obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector_KA4 hξ1 hlift hT
+  obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector hξ1 hlift hT
   have href : 1 - (γ + 0 + β 2) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
     rw [hin]
-    exact saturation_scalar_KA4 hq hβ0 hβ le_rfl zero_le_one (by linarith only [hr₁]) hc₁
+    exact saturation_scalar hq hβ0 hβ le_rfl zero_le_one (by linarith only [hr₁]) hc₁
   have hx100 : x ∈ ball i (100 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hy100 : y ∈ ball i (100 * ρ i / γc) := by
     rw [mem_ball, lt_div_iff₀ hγc]
     nlinarith only [hyi, hγc, hγc1, hri]
   have hown0 := htest x hx100 y hy100 (by linarith only [hd1, hri]) w₀ hw₀ hgy
-  have hg := zero_gain_KA5 A hA hAξ (hTR y (by linarith only [hyi, hri]))
+  have hg := zero_gain A hA hAξ (hTR y (by linarith only [hyi, hri]))
     (hTR x (by linarith only [hxi, hri])) hlift
   set r₂ := hh y - hh i - (hh x - hh i) - 400 with hr₂
   have hratio : ρ i / dist x y * (hh y - hh x) = ρ i / dist x y * (400 + r₂) := by
     rw [hr₂]; ring
   rw [hratio] at hown0
-  have hown := saturation_scalar_KA4 hq hβ0 hβ hE0 hE hg hown0.le
+  have hown := saturation_scalar hq hβ0 hβ hE0 hE hg hown0.le
   exact ⟨w₀, hw₀, by linarith only [hown, hγ0], by linarith only [href, hγc, hE0]⟩
 
-theorem height_derivative_comparison_KA5
+theorem height_derivative_comparison
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
@@ -324,7 +325,7 @@ theorem height_derivative_comparison_KA5
       |t y - t z| ≤ (1 + γc) / ρ i * dist y z)
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3 P i z)‖ < E₀)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw P i z)‖ < E₀)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -350,8 +351,8 @@ theorem height_derivative_comparison_KA5
   have hri := hρ i
   let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
   have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E3) x, ‖v‖ = Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
-    norm_tangent_radialScaled_KA4 g hri x
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+    norm_tangent_radialScaled g hri x
+  have hγ0 := circle_quality_nonneg P hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
@@ -377,7 +378,7 @@ theorem height_derivative_comparison_KA5
     mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x
   have hgdef : gg = mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x := rfl
   have hfv : ∀ v, f v = EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) t x v) := fun v => by
-    rw [hfdef, smulRight_single_apply_KA4]
+    rw [hfdef, smulRight_single_apply]
   have hlipd := fun v =>
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 hdiff hlip v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
@@ -401,7 +402,7 @@ theorem height_derivative_comparison_KA5
             (Real.sqrt_nonneg _)
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ hε1 fun v => ?_
-    have h := circleAdapted_gram_upper_KA2 P hγ0 hi hxi v
+    have h := circleAdapted_gram_upper P hγ0 hi hxi v
     rw [hnorm v]
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
@@ -410,7 +411,7 @@ theorem height_derivative_comparison_KA5
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
-    obtain ⟨w₀, hw₀, ho, hr⟩ := height_component_saturation_KA5 P hi hx hγc hγc1 hβ hE A hA hTR
+    obtain ⟨w₀, hw₀, ho, hr⟩ := height_component_saturation P hi hx hγc hγc1 hβ hE A hA hTR
       htest
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, gInner_smul_self, hw₀]
@@ -440,17 +441,7 @@ theorem height_derivative_comparison_KA5
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-omit [CompactSpace X] in
-theorem norm_single_sub_eq_KA5 (a : ℝ) (v : ℝ¹) :
-    ‖EuclideanSpace.single 0 a - v‖ = |a - v 0| := by
-  have hv : v = EuclideanSpace.single 0 (v 0) := by
-    ext m
-    fin_cases m
-    simp
-  rw [hv, ← PiLp.single_sub, PiLp.norm_single, Real.norm_eq_abs]
-  simp
-
-theorem height_value_KA5
+theorem height_value
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) {t : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹)
@@ -492,15 +483,15 @@ theorem height_value_KA5
       rw [hfdef, mvfderiv_fun_sub (hdiff z hz) (hLd z hz), sub_apply, hLder z hz w]
     rw [hsub]
     have h := hder z hz w
-    rw [norm_single_sub_eq_KA5] at h
+    rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
     have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner z w w) = (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
     rw [hsq] at h
     calc |mvfderiv 𝓘(ℝ, E3) t z w - L (mvfderiv 𝓘(ℝ, E3) η z w)| ≤
         θ / 20 * ((ρ i)⁻¹ * Real.sqrt (g.inner z w w)) := h
       _ = θ / 20 * (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by ring
-  have hmv := abs_sub_le_of_mvfderiv_le_ball_KA5 g hmetric (by positivity) hfd hfb hx
-  rw [norm_single_sub_eq_KA5, map_sub, PiLp.sub_apply]
+  have hmv := abs_sub_le_of_mvfderiv_le_ball g hmetric (by positivity) hfd hfb hx
+  rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub, PiLp.sub_apply]
   have hxi : dist i x < 10 * ρ i := by rw [dist_comm]; exact mem_ball.mp hx
   have hL : ∀ v, L v = (A v) 0 := fun v => rfl
   have he : t x - t i - ((A (η x)) 0 - (A (η i)) 0) = f x - f i := by
@@ -513,7 +504,7 @@ theorem height_value_KA5
         positivity
     _ = θ / 2 := by field_simp; ring
 
-theorem tcp04_high_KA5
+theorem high
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hγ : γ ≤ θ ^ 2 / 100000) (hγc : 0 < γc) (hγcθ : γc ≤ θ ^ 2 / 100000)
@@ -524,7 +515,7 @@ theorem tcp04_high_KA5
       |t y - t z| ≤ (1 + γc) / ρ i * dist y z)
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3 P i z)‖ < θ ^ 2 / 200000)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw P i z)‖ < θ ^ 2 / 200000)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -558,7 +549,7 @@ theorem tcp04_high_KA5
   have hγc1 : γc ≤ 1 / 5 := by nlinarith only [hγcθ, hθ, hθ1]
   have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith only [hβ2, hθ, hθ1]
   have hE1 : θ ^ 2 / 200000 ≤ 1 := by nlinarith only [hθ, hθ1]
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+  have hγ0 := circle_quality_nonneg P hi
   have hβ0 : 0 ≤ β 2 := by
     let Ai := P.circleAdapted i hi
     let _ := Ai.instY
@@ -569,7 +560,7 @@ theorem tcp04_high_KA5
           A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
         θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
     intro x hx w
-    have hd := height_derivative_comparison_KA5 P hi hx hγc hγc1 hβ1000 hE1
+    have hd := height_derivative_comparison P hi hx hγc hγc1 hβ1000 hE1
       ((hsmooth x hx).mdifferentiableAt (by simp)) hlip A hA hTR htest w
     set ε' := γ + γc + θ ^ 2 / 200000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
@@ -584,7 +575,7 @@ theorem tcp04_high_KA5
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
   intro x hx
   refine ⟨(hrange x hx).1, (hrange x hx).2, hsmooth x hx,
-    height_value_KA5 P hi hθ A (fun z hz => (hsmooth z hz).mdifferentiableAt (by simp)) hder hx,
+    height_value P hi hθ A (fun z hz => (hsmooth z hz).mdifferentiableAt (by simp)) hder hx,
     fun w => ⟨hder x hx w, ?_⟩⟩
   have hx100 : x ∈ ball i (100 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; linarith
@@ -602,7 +593,7 @@ theorem tcp04_high_KA5
         have h0 : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by positivity
         nlinarith only [this, h0]
 
-theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -619,15 +610,15 @@ theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
           φ z).fst = EuclideanSpace.single 0 (hh z)) →
       ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ z, dist z i < 1000 * ρ i →
-          ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3 P i z)‖ < E₀ := by
-  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_KA3 hE hν hν1 (j := 1) le_rfl one_le_two
+          ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw P i z)‖ < E₀ := by
+  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := pair hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨ηc, hηc, hk1⟩ := h1 0 le_rfl
   refine ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hν3
     hβ3 hβ2σ hβc hσL i hi hh ⟨φ, hφ⟩
   have hri := hρ i
-  have hsec₁ := tcp02_sectional_KA3 P hσ₁ (by linarith only [hσ₁1]) hσL i
-  have hno := circle_no_three_KA3 P.circle hi hν3 hβ3
+  have hsec₁ := sectional P hσ₁ (by linarith only [hσ₁1]) hσL i
+  have hno := circle_no_three P.circle hi hν3 hβ3
   let Ai := P.circleAdapted i hi
   have hc12 : (1 / 2 : ℝ) ≤ ρ i / ρ i := by rw [div_self hri.ne']; norm_num
   have hc2 : ρ i / ρ i ≤ 2 := by rw [div_self hri.ne']; norm_num
@@ -636,12 +627,12 @@ theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
     hno ℝ Ai.Y _ Ai.instY (0 : ℝ) Ai.a βc (β 2) hβc hβ2σ φ Ai.split
   refine ⟨A, hA, fun z hz => ?_⟩
   have hmain := hal z hz
-  rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, single_zero_sub_KA5]
+  rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, single_zero_sub]
     at hmain
   rw [circleRaw_KA3_eq P hi]
   exact hmain
 
-theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -676,7 +667,7 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
                 |mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w| ≤
                   2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 200000 := by positivity
-  obtain ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, hk⟩ := height_raw_alignment_KA6 hE₀ hν hν1
+  obtain ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, hk⟩ := height_raw_alignment hE₀ hν hν1
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 200000, hE₀, θ ^ 2 / 100000, by positivity, ηc, hηc, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
     hμ hτ hLΛ hLmax he hT hε hε1 hσc0 hσc1 hν3 hβ3 hβ2σ hβ2 hγ hγc hγcθ hβc hσL i hi
@@ -692,13 +683,13 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
   obtain ⟨q', hq'D, hq'⟩ := mem_closure_iff.mp hqt _ isOpen_ball hqD
   obtain ⟨-, hq'j, hq'η, hq't⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hq'
   obtain ⟨-, -, -, hedge, -, -⟩ :=
-    fc07_input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
+    input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj ⟨q, hqt, hqD⟩
   have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hLΛ, hΔ]
   have hnear : infDist i ({j} : Set X) ≤ 30 * Δ * ρ i := by
     rw [Metric.infDist_singleton, dist_comm]
     nlinarith only [hdist, hΔ, hri]
-  rcases fc14_row P.toLocalChartFamily hΛ hε hε1 (R := 10) (by norm_num) (by linarith only [hΔ])
+  rcases weak_edge_alternative P.toLocalChartFamily hΛ hε hε1 (R := 10) (by norm_num) (by linarith only [hΔ])
       (by nlinarith only [hLΛ]) (by nlinarith only [hΛ, hLΛ, hΔ]) hq'D hq't.le hnear with
     hlow | ⟨-, hhigh⟩
   · exact Or.inl hlow
@@ -713,7 +704,7 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
     linarith only [h, h']
   have hcoordx : ∀ x ∈ ball i (10 * ρ i), |P.edge.coord j x| ≤ 10 * Δ := by
     intro x hx
-    have hl := EdgeFamily.coord_lipschitz_KA2 P.edge (by linarith only [hσc0]) hj x q'
+    have hl := EdgeFamily.coord_lipschitz P.edge (by linarith only [hσc0]) hj x q'
     have hxq : dist x q' < 20 * ρ i := by
       have := dist_triangle x i q'
       rw [dist_comm i q'] at this
@@ -734,15 +725,15 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
     obtain ⟨⟨h1, h2⟩, -⟩ := hhigh x hx
     exact ⟨h1, by linarith only [h2, hΔ0]⟩
   have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (by positivity)
-  obtain ⟨hh, hφ, htest⟩ := P.edge.collar_height_KA5 hj (hball_j i hii) (hcoordx i hii)
+  obtain ⟨hh, hφ, htest⟩ := P.edge.collar_height hj (hball_j i hii) (hcoordx i hii)
     (hcol i hii).1 (hcol i hii).2
-  obtain ⟨-, hlip⟩ := P.edge.height_lipschitz_of_collar_KA2 hj (hball_j i hii) (hcoordx i hii)
+  obtain ⟨-, hlip⟩ := P.edge.height_lipschitz_of_collar hj (hball_j i hii) (hcoordx i hii)
     (hcol i hii).1 (hcol i hii).2
   obtain ⟨A, hA, hTR⟩ := hk P hν3 hβ3 hβ2σ hβc hσL i hi hh hφ
   have hsmooth : ∀ x ∈ ball i (10 * ρ i),
       ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => P.edge.smoothing y / ρ y) x := fun x hx =>
     P.edge.contMDiffAt_height_of_collar hj (hball_j x hx) (hcoordx x hx) (hcol x hx).1
       (hcol x hx).2
-  exact ⟨A, hA, tcp04_high_KA5 P hi hθ hθ1 hγ hγc hγcθ hβ2 (fun x hx => (hhigh x hx).1) hsmooth
+  exact ⟨A, hA, high P hi hθ hθ1 hγ hγc hγcθ hβ2 (fun x hx => (hhigh x hx).1) hsmooth
     hlip A hA hTR htest⟩
 end DifferentialGeometry.Geometry.Collapse

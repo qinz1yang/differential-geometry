@@ -38,7 +38,7 @@ def sideDataGerm (S : ∀ t, E.SideCap h hlin K t) : E.SideDataGerm h K () where
 
 variable (E) (h)
 
-theorem exists_sideData_proved (hlin : E.IsLinearSeam j)
+theorem exists_sideData (hlin : E.IsLinearSeam j)
     {T : SphericalTubeSystem Q.toClosedOrientedManifold} (hT : T = E.splitSeamTube j b h hlin)
     {N : ClosedOrientedManifold.{u} 3} (K : SphericalCapping Q.toClosedOrientedManifold N T)
     (a : T.Index) :

@@ -1,6 +1,23 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.LifetimeInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricFamilyRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.CompactBounds
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
 
 set_option autoImplicit false
 noncomputable section
@@ -48,8 +65,11 @@ theorem eventually_forall_metricDerivNorm_lt_of_tendsto
     ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ A n, ∀ i ≤ p, ∀ v : M,
       metricDerivNorm i (g n τ) (h n τ) R v < e := by
   intro p e he
-  filter_upwards [hN.eventually_ge_atTop p, hε.eventually (gt_mem_nhds he)] with n hNn hεn
-  exact fun τ hτ i hi v => (hclose n τ hτ i (hi.trans hNn) v).trans hεn
+  filter_upwards [eventually_forall_lt_of_tendsto_atTop_of_tendsto_zero
+    (α := ℝ × M) (P := fun n a => a.1 ∈ A n)
+    (f := fun n a i => metricDerivNorm i (g n a.1) (h n a.1) R a.2)
+    hN hε (fun n a ha i hi => hclose n a.1 ha i hi a.2) p e he] with n hn τ hτ i hi v
+  exact hn (τ, v) hτ i hi
 
 end Accuracy
 

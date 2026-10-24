@@ -199,7 +199,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
       rw [vertexOne_eq_sph, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hT1.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0,
-        Complex.norm_exp_ofReal_mul_I, mul_one]
+        _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
     have hFt : (F (g t)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
       rw [hgerm _ (hgm t ⟨le_rfl, ht1⟩).1.1 (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ),
         hgt, outerGerm_ray σ.θ₃_mul_sph ha0, ofReal_re]
@@ -248,7 +248,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
       rw [hgt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g t)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
       rw [hgerm _ (hgm t ⟨le_rfl, ht1⟩).1.1 (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ),
-        hgt, outerGerm_real σ.p₃ ha0, ofReal_re]
+        hgt, DifferentialGeometry.Topology.ThreeManifold.Seifert.outerGerm_real σ.p₃ ha0, ofReal_re]
     have hF1 : (F (g 1)).re = -(3 / 2) := by
       norm_num [hg, hv2]
     obtain ⟨s, hs', hsu⟩ := intermediate_value_Icc ht1

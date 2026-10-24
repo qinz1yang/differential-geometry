@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -180,7 +181,7 @@ theorem ne_zero_of_main {z : ℂ} (hm : z ∈ mainSet D) : z ≠ 0 := by
   rintro rfl
   rcases hm with ((h | h) | h) | h
   · exact ne_zero_of_mem_intT h rfl
-  · have := h.2.1; rw [HypFold.wallSide_one_zero] at this; linarith
+  · have := h.2.1; rw [CompactShape.wallSide_one_zero_sph] at this; linarith
   · have := h.2.1; rw [σ.wallSide_zero_eq, zero_im] at this; linarith
   · have := h.2.1; rw [σ.wallSide_zero_eq, zero_im] at this; linarith
 

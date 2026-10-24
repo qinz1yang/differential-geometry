@@ -19,7 +19,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
+theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 ηfine C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
@@ -33,9 +33,9 @@ theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
     (hR : 0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y) {L : ℝ} (hL : 0 < L)
     (hfoot : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
       (H.event i).RegularCrossing p' q →
-      Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
+      Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk))
     (hcen : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
-      ∀ (D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
+      ∀ (D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
       ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) H.horizon) (z : (H.stageAt t).Carrier),
         (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed ≤ t) (hvt : t ≤ Tn),
         riemannianEDistOf (H.stageMetric (H.activeStage t) t)
@@ -46,7 +46,7 @@ theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal η)
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y) :
-    LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+    LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
       (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f
         z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -65,18 +65,18 @@ theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
     ⟨cast (congrArg OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx_P6S2 H (H.activeStage_stageTime i.succ) _).trans
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  rcases Rc.postCover_P6S2 q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
-  · exact (Rc.false_of_stage_cap_P6S2 hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
+  rcases Rc.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
+  · exact (Rc.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D⟩ := hfoot p' q hq hcross
   have hnot : ¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε := fun hW =>
-    hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary_P6S
-      (Or.inl (H.boundary_of_stageTime_P6S i.succ))).mpr
-        ((ObservedHistory.spatial_iff_heq_P6S2 hP hg hq).mpr hW))
-  have hfreq := MetricCutCapEvent.frequently_not_fineMargin_P6ST2 D hle h1 h2 hnot
-  have hRy := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq_P6S2 hP hg hq
+    hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+      (Or.inl (H.boundary_of_stageTime i.succ))).mpr
+        ((ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
+  have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
+  have hRy := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
   intro δ hδ η hη
   have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < η := by
@@ -91,7 +91,7 @@ theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
   have hlow : ∀ᶠ n in atTop, (aSeed : ℝ) < D.v n := D.v_tendsto.eventually (lt_mem_nhds haσ')
   obtain ⟨n, hbad, hn1, hn2, hn3, hn4⟩ := (hfreq.and_eventually ((D.v_tendsto.eventually
     (lt_mem_nhds (sub_lt_self (H.time i.succ) hδ))).and (hratio.and (hD.and hlow)))).exists
-  have hIcc := H.mem_Icc_of_mem_slab_P6ST2 i (D.v_mem n)
+  have hIcc := H.mem_Icc_of_mem_slab i (D.v_mem n)
   let t : Icc (0 : ℝ) H.horizon := ⟨D.v n, hIcc⟩
   have ht0 : H.time i.castSucc ≤ t := (D.v_mem n).1.le
   have ht1 : (t : ℝ) < H.time i.succ := (D.v_mem n).2
@@ -99,11 +99,11 @@ theorem stage_localizedBad_P6HB (Rc : GeometricCutoffRecord H i pp)
     congrArg H.stage (H.activeStage_eq_castSucc_P6ST2 i t ht0 ht1)
   obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
     ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
-  have hsc := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq_P6S2 hPt (ObservedHistory.stageMetric_slab_heq_P6ST2 i ht0 ht1) hz
+  have hsc := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
   have hav : aSeed ≤ t := Subtype.coe_le_coe.mp hn4.le
   have hσT : H.time i.succ ≤ (Tn : ℝ) := Subtype.coe_le_coe.mpr hsT
   have hvt : t ≤ Tn := Subtype.coe_le_coe.mp (ht1.le.trans hσT)
-  refine ⟨t, z, hn1, ht1, fun hW => hbad ((ObservedHistory.fineMargin_slab_iff_P6ST2 i ht0 ht1
+  refine ⟨t, z, hn1, ht1, fun hW => hbad ((ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
     hz).mp hW), ?_, ?_⟩
   · change |metricScalarAt (H.stageMetric (H.activeStage t) t) z / _ - 1| < η
     rw [hsc, hRy]
@@ -117,7 +117,7 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem rerun_data_of_localized {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Bad : ∀ k (t : Icc (0 : ℝ) (Kh k).horizon), ((Kh k).stageAt t).Carrier → Prop}
     (Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k)
     (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -143,7 +143,7 @@ theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C
     (hroom : Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop)
     (lo : ℕ → ℝ) (hlo : ∀ k, lo k < σ k)
     (hloc : ∀ k, aSeed k < σ k → 0 < L k →
-      LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ)) (Bad k)
+      LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ)) (Bad k)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
         (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
           riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -201,7 +201,7 @@ theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C
   have hLpos : ∀ k, 0 < L (φ k) := fun k => (hN (φ k) (hφN k)).2
   have ha : ∀ k, max (aSeed (φ k) : ℝ) (lo (φ k)) < σ (φ k) := fun k =>
     max_lt (Subtype.coe_lt_coe.mpr (haσ k)) (hlo (φ k))
-  obtain ⟨t, z, hfact, hA, hρ⟩ := localized_left_bad_sequence_CXST
+  obtain ⟨t, z, hfact, hA, hρ⟩ := localized_left_bad_sequence
     (a := fun k => max (aSeed (φ k) : ℝ) (lo (φ k)))
     (fun k => hloc (φ k) (haσ k) (hLpos k)) ha (fun k => hRpos (φ k)) hLpos
   have has' : ∀ k, aSeed (φ k) ≤ t k := fun k =>
@@ -242,7 +242,7 @@ theorem rerun_data_of_localized_P6HB {Kh : ℕ → ObservedHistory.{u}} {ε C1 C
       split_ifs at hc with hh
       · exact hc
       · exact absurd ⟨has' k, hsT' k⟩ hh
-    exact leftShift_rerun_P6S2 (haT (φ k)) (hsT (φ k)) (has (φ k)) hσσ (has' k)
+    exact leftShift_rerun (haT (φ k)) (hsT (φ k)) (has (φ k)) hσσ (has' k)
       (seedTrace (φ k)) (y (φ k)) (z k) (hRpos (φ k)) (hhalf k) (hLpos k).le
       (hfact k).2.2.2.2.1 hcen (hgood (φ k))
   · intro T hT

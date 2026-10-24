@@ -1,5 +1,6 @@
 import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Filter Manifold
@@ -215,7 +216,7 @@ theorem childParent_unique (c : ConnectedComponents Q.Carrier) :
   obtain ⟨x⟩ := E.childCore_nonempty c
   exact (hp x).symm.trans (E.childCore_mem_parent c x)
 
-theorem rfs_actual_descendants (c : ConnectedComponents Q.Carrier) :
+theorem rfs_descendants (c : ConnectedComponents Q.Carrier) :
     let := E.childCoreCharts c
     Nonempty (E.ChildCore c) ∧ CompactSpace (E.ChildCore c) ∧ ConnectedSpace (E.ChildCore c) ∧
       IsManifold (𝓡∂ 3) ∞ (E.ChildCore c) ∧

@@ -18,7 +18,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem normal_error_of_unit_GAF6 {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem normal_error_of_unit {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
     [W.HasOrthogonalProjection] (D : T →L[ℝ] H) (B : T →L[ℝ] T →L[ℝ] ℝ)
     (hB : ∀ v, v ≠ 0 → 0 < B v v) {c : ℝ} (hc : 0 < c) {eg : ℝ}
@@ -60,7 +60,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-theorem gafStage_projMap_mvfderiv_GAF6 (st : Fin 3) {p : X}
+theorem gafStage_projMap_mvfderiv (st : Fin 3) {p : X}
     (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p) (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) p w =
@@ -71,7 +71,7 @@ theorem gafStage_projMap_mvfderiv_GAF6 (st : Fin 3) {p : X}
   rw [hfun]
   exact mvfderiv_clm_comp hF _ w
 
-theorem gafStage_two_normal_GAF6
+theorem gafStage_two_normal
     (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p)
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
@@ -95,7 +95,7 @@ theorem gafStage_two_normal_GAF6
   have hq : cgpProjMap L Z (cgpQ2Tags L Z) p = x := by
     rw [htags, hxdef]
     exact (gafStageQ_starProjection_globalMap L Z 1 p).symm
-  rw [← gafStage_projMap_mvfderiv_GAF6 L Z 1 (hF p), ← htags]
+  rw [← gafStage_projMap_mvfderiv L Z 1 (hF p), ← htags]
   by_cases hw0 : w = 0
   · subst hw0
     simp
@@ -131,7 +131,7 @@ theorem gafStage_two_normal_GAF6
     linarith
   exact h2.le
 
-theorem gafStage_three_normal_GAF6
+theorem gafStage_three_normal
     (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
       (cgpGlobalMap L Z) p)
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
@@ -152,9 +152,9 @@ theorem gafStage_three_normal_GAF6
   have hq : cgpProjMap L Z (cgpQ3Tags L Z) p =
       (gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p) :=
     (gafStageQ_starProjection_globalMap L Z 2 p).symm
-  have hn := normal_error_of_rank_GAF5 _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
+  have hn := normal_error_of_rank _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
   simpa only [show cgpQ3Tags L Z = gafStageTags L Z 2 from rfl,
-    gafStage_projMap_mvfderiv_GAF6 L Z 2 (hF p)] using hn
+    gafStage_projMap_mvfderiv L Z 2 (hF p)] using hn
 
 end Model
 
@@ -181,7 +181,7 @@ local instance instMetricC_GAF6s
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageTwo_cutoff_point_GAF6
+theorem stageTwo_cutoff_point
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -197,7 +197,7 @@ theorem gaf02_stageTwo_cutoff_point_GAF6
       DifferentiableAt ℝ (gafStageTwoCutoff P.toLocalChartFamily P.zero) (f p) ∧
       ‖fderiv ℝ (gafStageTwoCutoff P.toLocalChartFamily P.zero) (f p)‖ ≤
         gafCutoffConstant / ρ p := by
-  have hcut := gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hcut := stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
   have hseg := hcut.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • f p = f p := by
     simp
@@ -206,11 +206,11 @@ theorem gaf02_stageTwo_cutoff_point_GAF6
     isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous
   refine ⟨fun hp => ?_, ?_, hseg.2⟩
   · obtain ⟨j, hj, hη, ht⟩ := hcut.2.2.2.1 p hp
-    exact gafStage_core_one_GAF5 P.toLocalChartFamily P.zero p
+    exact gafStage_core_one P.toLocalChartFamily P.zero p
       ⟨j, hj, by rw [norm_planeAxis]; exact hη, ht⟩
   · exact (hcut.1.contDiffAt (hopen.mem_nhds hseg.1)).differentiableAt (by simp)
 
-theorem gaf02_stageThree_cutoff_point_GAF6
+theorem stageThree_cutoff_point
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -226,17 +226,17 @@ theorem gaf02_stageThree_cutoff_point_GAF6
       DifferentiableAt ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero) (f p) ∧
       ‖fderiv ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero) (f p)‖ ≤
         gafCutoffConstant / ρ p := by
-  have hcut := gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hcut := stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
   have hseg := hcut.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • f p = f p := by
     simp
   rw [h1] at hseg
   refine ⟨fun hp => ?_, hcut.1.differentiable (by simp) _, hseg⟩
   obtain ⟨j, hj, hη⟩ := hcut.2.2.2.1 p hp
-  exact gafStage_core_two_GAF5 P.toLocalChartFamily P.zero p
+  exact gafStage_core_two P.toLocalChartFamily P.zero p
     ⟨j, hj, by rw [norm_planeAxis]; exact hη⟩
 
-theorem gaf02_stageTwo_step_GAF6
+theorem stageTwo_step
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -294,29 +294,29 @@ theorem gaf02_stageTwo_step_GAF6
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
   have hcut_range : ∀ z, gafStageTwoCutoff P.toLocalChartFamily P.zero z ∈ Icc (0 : ℝ) 1 :=
-    (gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM).2.1
-  have hpt := gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
+    (stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM).2.1
+  have hpt := stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
     hZM p
   have hσs_one : σs ≤ 1 := hσs1.trans (by norm_num)
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, hσs_one⟩ hσc hγc
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, hσs_one⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
     (hder.1 q).mdifferentiableAt (by simp)
-  have hnormal := gafStage_two_normal_GAF6 P.toLocalChartFamily P.zero hF plane P.edge.centres
+  have hnormal := gafStage_two_normal P.toLocalChartFamily P.zero hF plane P.edge.centres
     hrank p
   refine ⟨?_, ?_⟩
-  · exact gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
+  · exact gafStage_step_value P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
       Pst (gafStageTwoCutoff P.toLocalChartFamily P.zero) hcut_range hΞ hsg hE0 hE hPst f p
       hpt.1 (hprior p)
-  · exact gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
+  · exact gafStage_step_deriv P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
       Pst (gafStageTwoCutoff P.toLocalChartFamily P.zero) hcut_range hΞ hsg hE0 hE
       gafCutoffConstant_nonneg (zero_le_one.trans one_le_gafDerivativeBound) hH₀ heg hPst hPd
       f p hpt.1 (hprior p) (hf p) (fun _ => hpt.2) (fun w => Real.sqrt (g.inner p w w))
       (fun w => Real.sqrt_nonneg _) (hder.2 p) hnormal (hpriorD p)
 
-theorem gaf02_stageThree_step_GAF6
+theorem stageThree_step
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -374,19 +374,19 @@ theorem gaf02_stageThree_step_GAF6
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
-  have hcut := gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
-  have hpt := gaf02_stageThree_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
+  have hcut := stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hpt := stageThree_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
     hZM p
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
     (hder.1 q).mdifferentiableAt (by simp)
-  have hnormal := gafStage_three_normal_GAF6 P.toLocalChartFamily P.zero hF plane hrank p
-  have hval := gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel hsel plane
+  have hnormal := gafStage_three_normal P.toLocalChartFamily P.zero hF plane hrank p
+  have hval := gafStage_step_value P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel hsel plane
     Pst _ hcut.2.1 hΞ hsg hE0 hE hPst f p hpt.1 (hprior p)
-  have hdv := gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel hsel plane
+  have hdv := gafStage_step_deriv P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel hsel plane
     Pst _ hcut.2.1 hΞ hsg hE0 hE gafCutoffConstant_nonneg
     (zero_le_one.trans one_le_gafDerivativeBound) hH₀ heg hPst hPd f p hpt.1 (hprior p) (hf p)
     (fun _ => hpt.2) (fun w => Real.sqrt (g.inner p w w)) (fun w => Real.sqrt_nonneg _)

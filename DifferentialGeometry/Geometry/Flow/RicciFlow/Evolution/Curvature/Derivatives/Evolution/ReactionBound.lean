@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
 import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.FrozenSlot
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -391,7 +392,7 @@ theorem nabla3_antisym_eq_covDeriv_curvatureAction_covConst
     funext y
     rw [nabla2SlotSections_apply (I := I) Vb Vc Vm y,
       nabla2SlotSections_apply (I := I) Vc Vb Vm y]
-    exact rm04_ricciIdentityAt (I := I) S t y
+    exact ricciIdentityAt (I := I) S t y
       (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)
   rw [hfield]
 

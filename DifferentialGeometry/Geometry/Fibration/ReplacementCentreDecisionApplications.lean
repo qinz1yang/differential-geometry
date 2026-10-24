@@ -43,7 +43,7 @@ theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 →
         μ * Δ < 1 / 10 ^ 4 → 1000 * Δ ≤ T → 0 ≤ σs → σs ≤ 1 / 100 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ j ∈ P.edge.centres, ∀ q : Y i, q ∈ ball j (100 * Δ * ρY j) →
           |P.edge.coord j q| ≤ 401 / 100 * Δ → P.edge.smoothing q / ρY q ≤ 401 / 100 * Δ →
@@ -60,7 +60,7 @@ theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
             dist q k < 7 * Δ * ρY k ∧ |P.edge.coord k q| < 2 * Δ ∧ P.edge.cutoff k q = 1 := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, hrep⟩ :=
     eventually_fdc01_replacement_index_FDC2 hΔ hβ₂ hβ₂1 hΛ₀
-  obtain ⟨w₂, hw₂, hone⟩ := eventually_edge_centre_one_stratum_FDC2 hΛ₀
+  obtain ⟨w₂, hw₂, hone⟩ := eventually_edge_centre_one_stratum hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, min w₁ w₂, lt_min hw₁ hw₂, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [hrep w hw (lt_of_lt_of_le hww (min_le_left _ _)) hwc Y gY hmY α hα hstand,
@@ -69,12 +69,12 @@ theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
     hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hT hσs hσs1 P j hj q hq hηq htq hZ hS
   have hΔ0 : 0 < Δ := by linarith
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
-  obtain ⟨h0, hns⟩ := fdc01_centre_exclusions_FDC P.toLocalChartPacketsC14 hΔ0 hΛ hμ hτ hlam hT
+  obtain ⟨h0, hns⟩ := centre_exclusions P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections hΔ0 hΛ hμ hτ hlam hT
     hσs hσs1 hj hq hηq htq hZ hS
   have h1 := hn2 ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz hβ3
-    hβ2 hb hs P.toLocalChartPacketsC14D j hj h0
+    hβ2 hb hs P.toLocalChartFamilyWithWeakEdgeDensity j hj h0
   exact ⟨h1, hns h1, hn1 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    hβ3 hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ P.toLocalChartPacketsC14D j hj h0 (hns h1) q
+    hβ3 hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ P.toLocalChartFamilyWithWeakEdgeDensity j hj h0 (hns h1) q
     hq hηq htq⟩
 
 end DifferentialGeometry.Geometry.Collapse

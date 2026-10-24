@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowEndpointPair
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,24 +20,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem two_le_eventLevelE_C11Q4 {A : ℝ} (hA : 0 ≤ A) : 2 ≤ eventLevelE_C11Q4 A := by
-  have hC := cutoffBarrierConst_nonneg_C11Q4 hA
+theorem two_le_eventLevelE {A : ℝ} (hA : 0 ≤ A) : 2 ≤ eventLevelE A := by
+  have hC := cutoffBarrierConst_nonneg hA
   have hsqrt : 0 < Real.sqrt 2 := by positivity
   have hsqrt2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hrootle : Real.sqrt 2 ≤ 2 := by nlinarith only [hsqrt2, hsqrt.le]
   have hlin : 2 ≤ 32 / Real.sqrt 2 := (le_div_iff₀ hsqrt).mpr (by linarith only [hrootle])
-  have he := Real.add_one_le_exp (cutoffBarrierConst_C11Q3 A / 2 + 32 / Real.sqrt 2)
-  unfold eventLevelE_C11Q4
+  have he := Real.add_one_le_exp (cutoffBarrierConst A / 2 + 32 / Real.sqrt 2)
+  unfold eventLevelE
   linarith
 
-theorem le_div_sqrt_two_of_sq_le_C11Q4 {k r : ℝ} (hk : 0 ≤ k) (hr : 0 < r)
+theorem le_div_sqrt_two_of_sq_le {k r : ℝ} (hk : 0 ≤ k) (hr : 0 < r)
     (hhalf : k ^ 2 ≤ r ^ 2 / 2) : k ≤ r / Real.sqrt 2 := by
   have hsqrt : 0 < Real.sqrt 2 := by positivity
   have hb2 : (r / Real.sqrt 2) ^ 2 = r ^ 2 / 2 := by
     rw [div_pow, Real.sq_sqrt (by norm_num)]
   exact (sq_le_sq₀ hk (div_pos hr hsqrt).le).mp (by rw [hb2]; exact hhalf)
 
-theorem seedTrace_isRmControlled_C11Q4 {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem seedTrace_isRmControlled {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ} (hsmall : hasSmallParabolicCurvature H t p r)
     {aSeed : Icc (0 : ℝ) H.horizon} (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
@@ -71,7 +72,7 @@ universe u
 open private exists_old_seed_and_endpoint_outside_retained_cap_windows from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowEndpointPair
 
-theorem eventLowSublevelContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A : ℝ}
@@ -82,20 +83,20 @@ theorem eventLowSublevelContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {
       (H.activeStage_mono hSeedTime) p)
     (htrace : seedTrace.isRmControlled (hat := hSeedTime) r)
     {nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ}
-    (hnode : EventNodeData_C11Q4 P g Cderiv H parameters records t x r A
+    (hnode : EventNodeData P g Cderiv H parameters records t x r A
       nodeA nodeE nodeR nodeQ nodeRho) :
-    EventLowSublevelContact_C11Q4 H parameters (windowBarrierA₀_C11Q2 P g) t p x r A
+    EventLowSublevelContact H parameters (windowBarrierA₀ P g) t p x r A
       aSeed hSeedTime seedTrace := by
   intro i hl k hk hk2 hevent _hfPost q L _hmin hcost hL
   have hr : 0 < r := hseed.1
-  have hspec := windowBarrierA₀_spec_C11Q2 P g
+  have hspec := windowBarrierA₀_spec P g
   have ha₀ := hspec.1
   obtain ⟨hfixed, hscalar⟩ := hspec.2.1 H identification
   have hwin : t.val - r ^ 2 / 2 ≤ H.time i.succ := by linarith
   have hN := hnode i hl hwin
   obtain ⟨hE, hR, hQ, hRho, hEge, hRle, hball, hdelta, hneck, hlater, hderiv, hcaps, hfit⟩ := hN
   obtain ⟨Dcap, εcap, ncap, S, hD, hn, hε, hcan, hscale⟩ := hcaps
-  have hex := closedPoleSupport_C11Q4.{u} (windowBarrierA₀_C11Q2 P g)
+  have hex := closedPoleSupport_C11Q4.{u} (windowBarrierA₀ P g)
     (max parameters.recenterConstant 1) (StandardCap.transitionEnd + 10) Cderiv ha₀
     (lt_of_lt_of_le one_pos (le_max_right _ 1)) (le_add_of_nonneg_right (by norm_num))
   have hreq := Classical.choose_spec hex
@@ -107,26 +108,26 @@ theorem eventLowSublevelContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {
   have hHI := (H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hscalar).1
   have hscalarSt (j : Fin (H.eventCount + 1)) (s : ℝ) (hs : s ∈ H.stageDomain j)
       (y : (H.stage j).Carrier) :
-      -(3 / windowBarrierA₀_C11Q2 P g) ≤ metricScalarAt (H.stageMetric j s) y := by
+      -(3 / windowBarrierA₀ P g) ≤ metricScalarAt (H.stageMetric j s) y := by
     have htime := (H.stageDomain_subset j hs).1
-    have hratio : 3 / (windowBarrierA₀_C11Q2 P g + s) ≤ 3 / windowBarrierA₀_C11Q2 P g :=
+    have hratio : 3 / (windowBarrierA₀ P g + s) ≤ 3 / windowBarrierA₀ P g :=
       div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3) ha₀ (le_add_of_nonneg_right htime)
-    exact (show -(3 / windowBarrierA₀_C11Q2 P g) ≤ -3 / (windowBarrierA₀_C11Q2 P g + s) by
+    exact (show -(3 / windowBarrierA₀ P g) ≤ -3 / (windowBarrierA₀ P g + s) by
       simpa only [neg_div] using neg_le_neg hratio).trans (hHI j s hs y).2
   have hupperDomain : t.val - (0 : ℝ) ^ 2 ∈ H.stageDomain (H.activeStage t) := by
     simpa only [zero_pow two_ne_zero, sub_zero] using H.activeStage_mem t
   have hscalarClock (j : H.StageInterval i.succ (H.activeStage t)) (s : ℝ)
       (hs : s ∈ Ioo (H.regularizedStageStart t.val 0 j.val)
         (H.regularizedStageEnd t.val k j.val)) (y : (H.stage j.val).Carrier) :
-      -(3 / windowBarrierA₀_C11Q2 P g) ≤ metricScalarAt (H.stageMetric j.val (t.val - s ^ 2)) y :=
+      -(3 / windowBarrierA₀ P g) ≤ metricScalarAt (H.stageMetric j.val (t.val - s ^ 2)) y :=
     hscalarSt j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 k j.val hs) y
   have hCostC1 := H.regularizedCost_eq_regularizedC1Cost i.succ (H.activeStage t) hl
-    t.val (3 / windowBarrierA₀_C11Q2 P g) 0 k hupperDomain hscalarClock x q
+    t.val (3 / windowBarrierA₀ P g) 0 k hupperDomain hscalarClock x q
   have hfiniteC1 : H.regularizedC1Cost i.succ (H.activeStage t) hl t.val 0 k x q ≠ ⊤ := by
     rw [← hCostC1, hcost]
     exact WithTop.coe_ne_top
   have hMin := H.exists_regularizedC1Cost_minimizer_of_ne_top i.succ (H.activeStage t) hl
-    t.val (3 / windowBarrierA₀_C11Q2 P g) 0 k hupperDomain hscalarClock x q hfiniteC1
+    t.val (3 / windowBarrierA₀ P g) 0 k hupperDomain hscalarClock x q hfiniteC1
   obtain ⟨gamma, hC1, hInt, hPole, hEnd, hNodes, hSumC1⟩ := hMin
   have hSum : (∑ j : H.StageInterval i.succ (H.activeStage t),
       H.stageRegularizedAction j.val t.val (gamma j)
@@ -137,7 +138,7 @@ theorem eventLowSublevelContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {
     rw [hevent]
     exact (H.mem_stageDomain_iff (H.stageTime i.succ) i.succ).mpr
       (H.activeStage_stageTime i.succ)
-  have hkE : k ≤ nodeE i := (le_div_sqrt_two_of_sq_le_C11Q4 hk.le hr hk2).trans hEge
+  have hkE : k ≤ nodeE i := (le_div_sqrt_two_of_sq_le hk.le hr hk2).trans hEge
   have hsqrtClock : Real.sqrt (t.val - H.time i.succ) = k := by
     have hclock : t.val - H.time i.succ = k ^ 2 := by linarith only [hevent]
     rw [hclock, Real.sqrt_sq hk.le]
@@ -162,7 +163,7 @@ theorem eventLowSublevelContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {
       i le_rfl hl hevent.le (le_max_left _ _) hdelta hneck hlater hderiv
       c Dcap εcap ncap (S c) hD hn hε (hcan c) (hscale c)
     simpa only [hsqrtClock, hCurveEnd] using hexclude
-  have hEtwo := two_le_eventLevelE_C11Q4 (by linarith : (0 : ℝ) ≤ A)
+  have hEtwo := two_le_eventLevelE (by linarith : (0 : ℝ) ≤ A)
   have hSeedBudget : 3 * r ≤ nodeA i := by nlinarith only [hfit, hEtwo, hr]
   have hsmallGamma : (∑ j : H.StageInterval i.succ (H.activeStage t),
       H.stageRegularizedAction j.val t.val (gamma j)
@@ -184,10 +185,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-  (eventLowSublevelContact_of_nodeData_C11Q4)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventLowSublevelContact_of_nodeData)
 
-theorem eventContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -201,7 +201,7 @@ theorem eventContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metri
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H params (records n) t x r (max A 1)
+          EventNodeData P g Cderiv H params (records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho) :
     ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -214,16 +214,16 @@ theorem eventContact_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metri
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-        EventLowSublevelContact_C11Q4 H params (windowBarrierA₀_C11Q2 P g) t p x r (max A 1) b
+        EventLowSublevelContact H params (windowBarrierA₀ P g) t p x r (max A 1) b
           hbt seedTrace := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball hev
   have hN := hnode A hA n t p r hr hacc hsmall hvol x hx ϱ₀ hϱ₀ hball hev
   obtain ⟨nodeA, nodeE, nodeR, nodeQ, nodeRho, hN'⟩ := hN
-  exact eventLowSublevelContact_of_nodeData_C11Q4 Cderiv H (F.tower.initial n) params (records n)
-    t p x (le_max_right A 1) (isParabolicallyRmControlledBall_of_seed_C11Q hsmall) b hbt hb
-    seedTrace (seedTrace_isRmControlled_C11Q4 hsmall hbt hb seedTrace) hN'
+  exact eventLowSublevelContact_of_nodeData Cderiv H (F.tower.initial n) params (records n)
+    t p x (le_max_right A 1) (isParabolicallyRmControlledBall_of_seed hsmall) b hbt hb
+    seedTrace (seedTrace_isRmControlled hsmall hbt hb seedTrace) hN'
 
-theorem weightedMinBoundEnd_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEnd_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -237,10 +237,10 @@ theorem weightedMinBoundEnd_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : 
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H params (records n) t x r (max A 1)
+          EventNodeData P g Cderiv H params (records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho) :
-    WeightedMinBoundEnd_C11Q3 F δ α nr (fun A => cutoffBarrierConst_C11Q3 (max A 1)) :=
-  weightedMinBoundEnd_of_event_C11Q4 params records Cderiv hnode
-    (eventContact_of_nodeData_C11Q4 params records Cderiv hnode)
+    WeightedMinBoundEnd F δ α nr (fun A => cutoffBarrierConst (max A 1)) :=
+  weightedMinBoundEnd_of_event params records Cderiv hnode
+    (eventContact_of_nodeData params records Cderiv hnode)
 
 end DifferentialGeometry.RicciFlow.LongTime

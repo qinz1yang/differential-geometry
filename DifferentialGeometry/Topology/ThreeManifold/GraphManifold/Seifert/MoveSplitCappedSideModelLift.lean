@@ -1,5 +1,10 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
 
 set_option autoImplicit false
 

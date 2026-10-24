@@ -72,8 +72,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
     rw [I.isInteriorPoint_iff_not_isBoundaryPoint]
     exact fun hb => hx (hbO' hb)
   rcases (h '' O'ᶜ).eq_empty_or_nonempty with hempty | hne
-  ·
-    have hO'u : ∀ x, x ∈ O' := fun x => by
+  · have hO'u : ∀ x, x ∈ O' := fun x => by
       by_contra hx
       exact (hempty ▸ (mem_image_of_mem h hx) : h x ∈ (∅ : Set B))
     have hhs : ContMDiff I J ∞ h := fun x => hsm.contMDiffAt (hO.mem_nhds (hO'O₀ (hO'u x)))
@@ -127,8 +126,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
       exact hcomp.congr_of_eventuallyEq
         (Filter.eventually_of_mem (hO'.mem_nhds hxO') fun y hy => hsO' j hy)
   refine ⟨O', hs, hO', hbO', hO'O₀, hssm, hsO', ?_, ?_⟩
-  ·
-    intro a V hV ha
+  · intro a V hV ha
     by_cases haO' : a ∈ O'
     · refine ⟨O' ∩ h ⁻¹' V, inter_mem (hO'.mem_nhds haO')
         (hh.continuous.continuousAt.preimage_mem_nhds (hV.mem_nhds ha)), ?_⟩
@@ -245,8 +243,7 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
           refine hconvW.congr_eventually isOpen_ball (U := ball y (ε / 2 + ε / 4)) ?_ ?_ ?_
           · intro z hz
             exact mem_ball.mpr ((mem_closedBall.mp hz.2).trans_lt (by linarith))
-          ·
-            have hcb' : closedBall y (ε / 2 + ε / 4) ⊆ W := fun z hz =>
+          · have hcb' : closedBall y (ε / 2 + ε / 4) ⊆ W := fun z hz =>
               hεW (mem_ball.mpr ((mem_closedBall.mp hz).trans_lt (by linarith)))
             have hL' : IsCompact ((fun z => u (φ.symm z)) '' closedBall y (ε / 2 + ε / 4)) :=
               (isCompact_closedBall y _).image_of_continuousOn (hBinfW.continuousOn.mono hcb')

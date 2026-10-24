@@ -7,14 +7,14 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 section Kernel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mfderiv_sub_const_JN74 {f : M → ℝ} {x : M} (c : ℝ) :
+theorem mfderiv_sub_const {f : M → ℝ} {x : M} (c : ℝ) :
     mfderiv I 𝓘(ℝ, ℝ) (fun z => f z - c) x = mfderiv I 𝓘(ℝ, ℝ) f x := by
   by_cases hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x
   · have h := (hf.hasMFDerivAt.sub (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) c x)).mfderiv
@@ -27,7 +27,7 @@ theorem mfderiv_sub_const_JN74 {f : M → ℝ} {x : M} (c : ℝ) :
     rw [mfderiv_zero_of_not_mdifferentiableAt hf, mfderiv_zero_of_not_mdifferentiableAt hg]
     rfl
 
-theorem surjective_of_ne_zero_JN74 {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
+theorem surjective_of_ne_zero {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     {L : F →L[ℝ] ℝ} (hL : L ≠ 0) : Surjective L := by
   obtain ⟨w, hw⟩ : ∃ w, L w ≠ 0 := by
     by_contra h
@@ -40,7 +40,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*}
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {B : Type*} [TopologicalSpace B]
   [ChartedSpace HB B]
 
-theorem surjective_mfderiv_pair_JN74 {q : M → B} {T r : M → ℝ} {b : B → ℝ} {x : M}
+theorem surjective_mfderiv_pair {q : M → B} {T r : M → ℝ} {b : B → ℝ} {x : M}
     (hq : MDifferentiableAt I IB q x) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T x)
     (hb : MDifferentiableAt IB 𝓘(ℝ, ℝ) b (q x))
     (hbne : mfderiv IB 𝓘(ℝ, ℝ) b (q x) ≠ 0) (hr : r =ᶠ[𝓝 x] b ∘ q)
@@ -75,7 +75,7 @@ theorem surjective_mfderiv_pair_JN74 {q : M → B} {T r : M → ℝ} {b : B → 
       (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z => (T z, r z)) x) := h2
   intro ac
   obtain ⟨a, c⟩ := ac
-  obtain ⟨u, hu⟩ := surjective_of_ne_zero_JN74 hbne c
+  obtain ⟨u, hu⟩ := surjective_of_ne_zero hbne c
   obtain ⟨v, hv⟩ := hrank (u, a)
   have hv1 : mfderiv I IB q x v = u := congrArg Prod.fst hv
   have hv2 : mfderiv I 𝓘(ℝ, ℝ) T x v = a := congrArg Prod.snd hv
@@ -90,4 +90,4 @@ theorem surjective_mfderiv_pair_JN74 {q : M → B} {T r : M → ℝ} {b : B → 
 
 end Kernel
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -45,7 +45,7 @@ private theorem hasDerivAt_slice_WS {Ω : Set (ℝ × ℂ)} (hΩ : IsOpen Ω) {f
     (hasDerivAt_id t).prodMk (hasDerivAt_const t z)
   exact h.comp_hasDerivAt t h2
 
-theorem hasDerivAt_deriv_setIntegral_of_smooth_WS
+theorem hasDerivAt_deriv_setIntegral_of_smooth
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
     (hT : IsOpen T) (hΩ : IsOpen Ω) (hsub : T ×ˢ K ⊆ Ω)
     {f : ℝ × ℂ → ℝ} (hf : ContDiffOn ℝ ∞ f Ω)
@@ -135,7 +135,7 @@ theorem hasDerivAt_deriv_setIntegral_of_smooth_WS
   · rw [harea, hcoeff2] at hsecond'
     exact hsecond'
 
-theorem second_deriv_nonneg_of_isLocalMin_WS {a : ℝ → ℝ} {a₁ a₂ : ℝ}
+theorem second_deriv_nonneg_of_isLocalMin {a : ℝ → ℝ} {a₁ a₂ : ℝ}
     (hmin : IsLocalMin a 0) (h1 : HasDerivAt a a₁ 0) (h2 : HasDerivAt (deriv a) a₂ 0) :
     a₁ = 0 ∧ 0 ≤ a₂ := by
   have hz : deriv a 0 = 0 := hmin.deriv_eq_zero
@@ -155,7 +155,7 @@ theorem second_deriv_nonneg_of_isLocalMin_WS {a : ℝ → ℝ} {a₁ a₂ : ℝ}
     simp
   linarith
 
-theorem integral_second_nonneg_of_isLocalMin_WS
+theorem integral_second_nonneg_of_isLocalMin
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
     (hT : IsOpen T) (hΩ : IsOpen Ω) (hsub : T ×ˢ K ⊆ Ω)
     {f : ℝ × ℂ → ℝ} (hf : ContDiffOn ℝ ∞ f Ω) (h0 : (0 : ℝ) ∈ T) (C : ℝ)
@@ -165,7 +165,7 @@ theorem integral_second_nonneg_of_isLocalMin_WS
     (∫ z in K, deriv (fun t => f (t, z)) 0 = 0) ∧
       0 ≤ ∫ z in K, deriv (deriv (fun t => f (t, z))) 0 := by
   obtain ⟨hi2, hi1, hfirst, hsecond⟩ :=
-    hasDerivAt_deriv_setIntegral_of_smooth_WS hK hT hΩ hsub hf h0
+    hasDerivAt_deriv_setIntegral_of_smooth hK hT hΩ hsub hf h0
   have h1 := (hfirst 0 h0).const_add C
   have h2 : HasDerivAt (deriv (fun t => C + ∫ z in K, f (t, z)))
       (∫ z in K, deriv (deriv (fun t => f (t, z))) 0) 0 := by
@@ -173,7 +173,7 @@ theorem integral_second_nonneg_of_isLocalMin_WS
       funext (fun t => deriv_const_add C)
     rw [this]
     exact hsecond
-  obtain ⟨e1, e2⟩ := second_deriv_nonneg_of_isLocalMin_WS hmin h1 h2
+  obtain ⟨e1, e2⟩ := second_deriv_nonneg_of_isLocalMin hmin h1 h2
   exact ⟨hi2, hi1, e1, e2⟩
 
 end DifferentialGeometry.Geometry

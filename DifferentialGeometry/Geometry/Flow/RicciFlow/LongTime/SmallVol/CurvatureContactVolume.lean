@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BGAdapter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +24,7 @@ open private volume_lower_of_scaled_rm_bound from
 open private ObservedHistory.volume_lower_bound_of_smaller_controlled_radii
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
-theorem witness_ball_control_near_contact_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem witness_ball_control_near_contact {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w y : P.Carrier} {ε C1 C2 σ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w) (hσ : 0 < σ)
     (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
     (hyw : riemannianEDistOf g y w ≤ ENNReal.ofReal (σ / 100)) :
@@ -84,7 +85,7 @@ theorem witness_ball_control_near_contact_C11V2 {P : OrientedThreeStage.{u}} {g 
       _ ≤ max C2 1 * (9 / σ ^ 2) := mul_le_mul_of_nonneg_left hQσ hB
       _ = 9 * max C2 1 / σ ^ 2 := by ring
 
-theorem volume_near_contact_of_witness_seed_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem volume_near_contact_of_witness_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w y : P.Carrier} {ε C1 C2 σ κw ρ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w)
     (hσ : 0 < σ) (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
     (hyw : riemannianEDistOf g y w ≤ ENNReal.ofReal (σ / 100))
@@ -94,7 +95,7 @@ theorem volume_near_contact_of_witness_seed_C11V2 {P : OrientedThreeStage.{u}} {
     ENNReal.ofReal (κw / 100 ^ 3 * Real.exp (-(2 * (7 * Real.sqrt (max C2 1)) * (1 / 50))) /
         (8 * (1 / 50) ^ 3) * ρ ^ 3) ≤
       riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g y ρ) := by
-  have hctrl := witness_ball_control_near_contact_C11V2 V hσ hcurv hyw
+  have hctrl := witness_ball_control_near_contact V hσ hcurv hyw
   have hB : 0 ≤ max C2 1 := zero_le_one.trans (le_max_right _ _)
   have hk : 9 * (9 * max C2 1) ≤ 2 * (7 * Real.sqrt (max C2 1)) ^ 2 := by
     rw [mul_pow, Real.sq_sqrt hB]
@@ -107,7 +108,7 @@ theorem volume_near_contact_of_witness_seed_C11V2 {P : OrientedThreeStage.{u}} {
   exact volume_lower_of_scaled_rm_bound g y (c := 7 * Real.sqrt (max C2 1)) (k := 9 * max C2 1)
     (α := 1 / 50) (by positivity) (by norm_num) hσ hρ hρD (le_of_eq (by ring)) hk hctrl.2 hvolD
 
-theorem terminal_volume_of_curvature_contact_seed_C11V2 (C2 κw : ℝ) (hκw : 0 < κw) :
+theorem terminal_volume_of_curvature_contact_seed (C2 κw : ℝ) (hκw : 0 < κw) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
       {σ : ℝ}, 0 < σ →
@@ -180,7 +181,7 @@ theorem terminal_volume_of_curvature_contact_seed_C11V2 (C2 κw : ℝ) (hκw : 0
       riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
         (H.stageMetric (H.activeStage v) v)
         (riemannianBallOf (H.stageMetric (H.activeStage v) v) y (Real.exp (-9) * r₀ / 8)) :=
-    volume_near_contact_of_witness_seed_C11V2 V hσ hcurv hyw hseed hρ₁ hρ₁D
+    volume_near_contact_of_witness_seed V hσ hcurv hyw hseed hρ₁ hρ₁D
   have hsub : riemannianBallOf (H.stageMetric (H.activeStage t) t) z (r₀ / 2) ⊆
       riemannianBallOf (H.stageMetric (H.activeStage t) t) p σ := by
     intro u hu
@@ -200,14 +201,14 @@ theorem terminal_volume_of_curvature_contact_seed_C11V2 (C2 κw : ℝ) (hκw : 0
   intro r hr hrσ
   exact ObservedHistory.volume_lower_bound_of_smaller_controlled_radii H t p hr hrσ hsmall hseedT
 
-theorem curvature_scale_hundredth_C11V2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem curvature_scale_hundredth {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w : P.Carrier} {σ : ℝ} (hσ : 0 < σ)
     (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1) :
     (σ / 100) ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1 := by
   have hle : (σ / 100) ^ 4 ≤ σ ^ 4 := pow_le_pow_left₀ (by positivity) (by linarith) 4
   exact (mul_le_mul_of_nonneg_right hle (normSq0S_nonneg _ _ _ _)).trans hcurv
 
-theorem terminal_volume_of_curvature_contact_of_degree_C11V2 (ε C1 C2 : ℝ) (N : ℕ)
+theorem terminal_volume_of_curvature_contact_of_degree (ε C1 C2 : ℝ) (N : ℕ)
     (hN : 0 < N) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -236,15 +237,15 @@ theorem terminal_volume_of_curvature_contact_of_degree_C11V2 (ε C1 C2 : ℝ) (N
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨κN, hκN, hconsumer⟩ :=
     DifferentialGeometry.RicciFlow.Surgery.canonicalBallConsumer_of_stage_degree.{u} ε C1 C2 N hN
-  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed_C11V2.{u} C2 κN hκN
+  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed.{u} C2 κN hκN
   refine ⟨κ, hκ, ?_⟩
   intro H t p σ hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv hcan hdeg
   obtain ⟨V, hV⟩ := hcan
   have hseed := hconsumer V hV hdeg (σ / 100) (by positivity)
-    (curvature_scale_hundredth_C11V2 hσ hcurv)
+    (curvature_scale_hundredth hσ hcurv)
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-theorem terminal_volume_of_curvature_contact_of_nonround_C11V2 (ε C1 C2 : ℝ) :
+theorem terminal_volume_of_curvature_contact_of_nonround (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
       {σ : ℝ}, 0 < σ →
@@ -270,15 +271,15 @@ theorem terminal_volume_of_curvature_contact_of_nonround_C11V2 (ε C1 C2 : ℝ) 
             (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨κw, hκw, hwit⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
-  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed_C11V2.{u} C2 κw hκw
+  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed.{u} C2 κw hκw
   refine ⟨κ, hκ, ?_⟩
   intro H t p σ hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv hcan
   obtain ⟨V, hV, hreq⟩ := hcan
   have hseed := hwit V hV hreq (σ / 100) (by positivity)
-    (curvature_scale_hundredth_C11V2 hσ hcurv)
+    (curvature_scale_hundredth hσ hcurv)
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-theorem terminal_volume_of_curvature_contact_of_BGAdapter_C11V2 (ε C1 C2 K : ℝ)
+theorem terminal_volume_of_curvature_contact_of_BGAdapter (ε C1 C2 K : ℝ)
     (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hK : 0 ≤ K) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -317,7 +318,7 @@ theorem terminal_volume_of_curvature_contact_of_BGAdapter_C11V2 (ε C1 C2 K : �
     have : 0 < C1 := by linarith
     have : 0 < C2 := by linarith
     positivity
-  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed_C11V2.{u} C2 _ hκw
+  obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed.{u} C2 _ hκw
   refine ⟨κ, hκ, ?_⟩
   intro H t p σ hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hnr hRic
   have hsQ : 0 < Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage v) v)
@@ -329,14 +330,14 @@ theorem terminal_volume_of_curvature_contact_of_BGAdapter_C11V2 (ε C1 C2 K : �
     rw [inv_eq_one_div]
     apply (le_div_iff₀ hsQ).mpr
     nlinarith
-  have hseed := vol_ball_ge_of_nonround_witness_C11V V hnr hK hRic (by positivity) hρQ
+  have hseed := vol_ball_ge_of_nonround_witness V hnr hK hRic (by positivity) hρQ
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
 section Unified
 
 open DifferentialGeometry.RicciFlow
 
-theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
+theorem contact_volume_of_top (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
     (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ κ : ℝ, 0 < ε₀ ∧ 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -368,7 +369,7 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
   obtain ⟨ε₀, κcap, hε₀, -, hκcap, hcapVol⟩ :=
     ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact D hD
   obtain ⟨κcurv, hκcurv, hcurvVol⟩ :=
-    terminal_volume_of_curvature_contact_of_degree_C11V2.{u} ε C1 C2 N hN
+    terminal_volume_of_curvature_contact_of_degree.{u} ε C1 C2 N hN
   refine ⟨ε₀, min κcap κcurv, hε₀, lt_min hκcap hκcurv, ?_⟩
   intro H t p q₀ R hq₀ hq₀R hRt hOld hcapS hcan hdeg κT htop
   have hq₀pos : 0 < q₀ := hq₀.1
@@ -380,16 +381,14 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
   have hsmallσ : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q :=
     fun q hq hqσ => H.isParabolicallyRmControlledBall_of_lt_csSup hq₀ hq₀R.le hq hqσ
   by_cases hσR : σ = R
-  ·
-    have hall : ∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q := by
+  · have hall : ∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q := by
       intro q hq hqR
       exact hsmallσ q hq (hσR ▸ hqR)
     exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (min_le_right _ _)) le_rfl).trans (htop hall)
   have hσR' : σ < R := lt_of_le_of_ne hσmem.2 hσR
   rcases hcases with htop' | hcapc | hcurvc
   · exact (hσR htop').elim
-  ·
-    obtain ⟨x, hx, i, hl, A, b, z, hbirth, hkt, -, hpres, -⟩ := hcapc
+  · obtain ⟨x, hx, i, hl, A, b, z, hbirth, hkt, -, hpres, -⟩ := hcapc
     have hσ2 : σ ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hσpos.le hσmem.2 2
     have hcapData := hcapS i b (by linarith) hkt
     obtain ⟨fixed, m, η, S, hη, hm, hwin⟩ := hcapData
@@ -397,15 +396,14 @@ theorem contact_volume_of_top_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEn
       hq₀pos hσmem.1
     refine (mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl).trans hvol
     exact (min_le_left _ _).trans (min_le_left _ _)
-  ·
-    obtain ⟨a, hat, ha, htrace, x, hx, A, v, hav, hvt, hv, hcont⟩ := hcurvc
+  · obtain ⟨a, hat, ha, htrace, x, hx, A, v, hav, hvt, hv, hcont⟩ := hcurvc
     have hwit := hcan v hvt _ σ hσpos hσR' hv hcont
     have hvol := hcurvVol H t p hσpos hsmallσ a hat ha htrace x hx A v hav hvt hv hcont.le hwit
       (hdeg _) q₀ hq₀pos hσmem.1
     refine (mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl).trans hvol
     exact (min_le_left _ _).trans (min_le_right _ _)
 
-theorem top_volume_of_seed_C11V2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem top_volume_of_seed (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {q₀ R θ κR : ℝ} (hq₀ : 0 < q₀) (hq₀R : q₀ < R) (hθ : θ < 1)
     (hκR : 0 ≤ κR)
     (hseed : ∀ q : ℝ, θ * R ≤ q → q < R → H.isParabolicallyRmControlledBall t p q →
@@ -433,7 +431,7 @@ theorem top_volume_of_seed_C11V2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
     exact ObservedHistory.volume_lower_bound_of_smaller_controlled_radii H t p hq₀ hlt.le
       (fun q hq hqθ => hall q hq (hqθ.trans hθR)) hs
 
-theorem contact_volume_trichotomy_C11V2 (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
+theorem contact_volume_trichotomy (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D)
     (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ κ : ℝ, 0 < ε₀ ∧ 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -462,13 +460,13 @@ theorem contact_volume_trichotomy_C11V2 (D : ℝ) (hD : 4 * StandardCap.transiti
         riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t)
           (riemannianBallOf (H.stageMetric (H.activeStage t) t) p q₀) := by
-  obtain ⟨ε₀, κ, hε₀, hκ, hcore⟩ := contact_volume_of_top_C11V2.{u} D hD ε C1 C2 N hN
+  obtain ⟨ε₀, κ, hε₀, hκ, hcore⟩ := contact_volume_of_top.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, κ, hε₀, hκ, ?_⟩
   intro H t p q₀ R hq₀ hq₀R hRt hOld hcapS hcan hdeg θ κR hθ hκR hseed
   exact hcore H t p hq₀ hq₀R hRt hOld hcapS hcan hdeg
-    (top_volume_of_seed_C11V2 H t p hq₀.1 hq₀R hθ hκR hseed)
+    (top_volume_of_seed H t p hq₀.1 hq₀R hθ hκR hseed)
 
-theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem contact_volume_of_initial_or_trichotomy (P : OrientedThreeStage.{u}) (g : P.Metric)
     (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ ρ₀ κ : ℝ, 0 < ε₀ ∧ 0 < ρ₀ ∧ 0 < κ ∧
     ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
@@ -498,7 +496,7 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
         riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t)
           (riemannianBallOf (H.stageMetric (H.activeStage t) t) p q₀) := by
-  obtain ⟨ε₀, κ, hε₀, hκ, hcore⟩ := contact_volume_of_top_C11V2.{u} D hD ε C1 C2 N hN
+  obtain ⟨ε₀, κ, hε₀, hκ, hcore⟩ := contact_volume_of_top.{u} D hD ε C1 C2 N hN
   obtain ⟨ρ₀, κ₀, hρ₀, hκ₀, hinit⟩ :=
     ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_time_contact P g
   refine ⟨ε₀, ρ₀, min κ κ₀, hε₀, hρ₀, lt_min hκ hκ₀, ?_⟩
@@ -522,9 +520,8 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
   rcases lt_or_ge (R ^ 2) (t : ℝ) with hRt | hRt
   · exact (mul_le_mul' hmono le_rfl).trans
       (hcore H t p hq₀ hq₀R hRt.le hOld hcapS hcan hdeg
-        (top_volume_of_seed_C11V2 H t p hq₀pos hq₀R hθ hκR hseed))
-  ·
-    set R' := Real.sqrt (t : ℝ) with hR'
+        (top_volume_of_seed H t p hq₀pos hq₀R hθ hκR hseed))
+  · set R' := Real.sqrt (t : ℝ) with hR'
     have hR'sq : R' ^ 2 = (t : ℝ) := Real.sq_sqrt ht0
     have hR'R : R' ≤ R := by
       rw [hR']
@@ -552,7 +549,7 @@ theorem contact_volume_of_initial_or_trichotomy_C11V2 (P : OrientedThreeStage.{u
           (fun q hq hqq => hq₀.mono_radius H hq hqq.le) q₀ hq₀pos le_rfl)
       exact (min_le_left _ _).trans (min_le_right _ _)
 
-theorem ofReal_mul_ofReal_cube_C11V2 (κ : ℝ) {q : ℝ} (hq : 0 ≤ q) :
+theorem ofReal_mul_ofReal_cube (κ : ℝ) {q : ℝ} (hq : 0 ≤ q) :
     ENNReal.ofReal κ * ENNReal.ofReal q ^ 3 = ENNReal.ofReal (κ * q ^ 3) := by
   rw [ENNReal.ofReal_mul' (pow_nonneg hq 3), ENNReal.ofReal_pow hq]
 

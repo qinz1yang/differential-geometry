@@ -45,6 +45,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistanc
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

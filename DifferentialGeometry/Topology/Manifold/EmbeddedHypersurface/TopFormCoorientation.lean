@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import DifferentialGeometry.Bundle.PositiveSection
+import DifferentialGeometry.Geometry.Bundle.PositiveSection
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormNormal
 
 open Set Bundle DifferentialGeometry.Topology.Morse

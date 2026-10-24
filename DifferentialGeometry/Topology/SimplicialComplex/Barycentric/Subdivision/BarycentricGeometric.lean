@@ -46,7 +46,7 @@ def liftChain (V : Finset E) (C : Finset (Finset E)) : Finset (Finset V) :=
 
 omit [AddCommGroup E] [Module ℝ E] in
 theorem isFaceChain.liftChain {C : Finset (Finset E)} (hC : isFaceChain C)
-    (V : Finset E) (hV : ∀ s ∈ C, s ⊆ V) : isFaceChain (liftChain V C) := by
+    (V : Finset E) (hV : ∀ s ∈ C, s ⊆ V) : isFaceChain (Engulfing.liftChain V C) := by
   constructor
   · intro s hs
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hs

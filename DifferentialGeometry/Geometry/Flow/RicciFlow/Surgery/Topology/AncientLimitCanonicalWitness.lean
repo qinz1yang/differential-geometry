@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ClosedWindow
 import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

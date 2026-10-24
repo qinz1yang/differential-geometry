@@ -8,11 +8,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
 
-theorem contMDiff_mul_of_tsupport_GGFF {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)
+theorem contMDiff_mul_of_tsupport {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hβU : tsupport β ⊆ U) (hβ : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ β)
     (hψ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ ψ U) :
     ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ fun u => β u * ψ u := by
@@ -20,7 +20,7 @@ theorem contMDiff_mul_of_tsupport_GGFF {β ψ : M → ℝ} {U : Set M} (hU : IsO
   have hxU : x ∈ U := hβU (tsupport_mul_subset_left hx)
   exact (hβ x).mul ((hψ x hxU).contMDiffAt (hU.mem_nhds hxU))
 
-theorem surjective_iff_ne_zero_GGFF {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem surjective_iff_ne_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {L : F →L[ℝ] ℝ} : Surjective L ↔ L ≠ 0 := by
   constructor
   · rintro h rfl
@@ -35,17 +35,17 @@ theorem surjective_iff_ne_zero_GGFF {F : Type*} [NormedAddCommGroup F] [NormedSp
 
 variable [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-theorem exists_regular_open_GGFF {φ : M → ℝ} {U : Set M} (hU : IsOpen U)
+theorem exists_regular_open {φ : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hφ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ φ U) {c : M} (hcU : c ∈ U)
     (hc : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φ c ≠ 0) :
     ∃ U' : Set M, IsOpen U' ∧ c ∈ U' ∧ U' ⊆ U ∧
       ∀ y ∈ U', mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φ y ≠ 0 := by
   obtain ⟨g, hg⟩ := (SmoothBumpFunction.nhds_basis_support (I := 𝓡 2) (hU.mem_nhds hcU)).ex_mem
   have hG : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ fun u => g u * φ u :=
-    contMDiff_mul_of_tsupport_GGFF hU hg g.contMDiff hφ
+    contMDiff_mul_of_tsupport hU hg g.contMDiff hφ
   obtain ⟨O, hO1, hOo, hcO⟩ := eventually_nhds_iff.1 g.eventuallyEq_one
   have hder : ∀ y ∈ U ∩ O, HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun u => g u * φ u) y
-      (mderivR_GTR (𝓡 2) φ y) := by
+      (mderivR (𝓡 2) φ y) := by
     rintro y ⟨hyU, hyO⟩
     have hφd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) φ y :=
       ((hφ y hyU).contMDiffAt (hU.mem_nhds hyU)).mdifferentiableAt (by simp)
@@ -58,14 +58,14 @@ theorem exists_regular_open_GGFF {φ : M → ℝ} {U : Set M} (hU : IsOpen U)
   · have h1 := (hder c ⟨hcU, hcO⟩).mfderiv
     change Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun u => g u * φ u) c)
     rw [h1]
-    exact (surjective_iff_ne_zero_GGFF (L := mderivR_GTR (𝓡 2) φ c)).2 hc
+    exact (surjective_iff_ne_zero (L := mderivR (𝓡 2) φ c)).2 hc
   · rintro y ⟨hyUO, hyS⟩
     have h1 := (hder y hyUO).mfderiv
     have hyS' : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun u => g u * φ u) y) := hyS
     rw [h1] at hyS'
-    exact (surjective_iff_ne_zero_GGFF (L := mderivR_GTR (𝓡 2) φ y)).1 hyS'
+    exact (surjective_iff_ne_zero (L := mderivR (𝓡 2) φ y)).1 hyS'
 
-theorem exists_bump_cover_GGFF {Q : Set M} (hQ : IsCompact Q) (N : M → Set M)
+theorem exists_bump_cover {Q : Set M} (hQ : IsCompact Q) (N : M → Set M)
     (hN : ∀ y ∈ Q, N y ∈ 𝓝 y) :
     ∃ (t : Finset M) (β : M → M → ℝ), (∀ y, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (β y)) ∧
       (∀ y u, 0 ≤ β y u) ∧ (∀ y ∈ Q, tsupport (β y) ⊆ N y) ∧ (∀ y ∈ t, y ∈ Q) ∧
@@ -94,4 +94,4 @@ theorem exists_bump_cover_GGFF {Q : Set M} (hQ : IsCompact Q) (N : M → Set M)
   · rw [hβeq y hy]
     exact hg y hy
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

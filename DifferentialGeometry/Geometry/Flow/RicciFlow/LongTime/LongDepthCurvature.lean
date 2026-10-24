@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
@@ -206,8 +206,8 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarrierFrontierWeb
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OrientedBadPointSelection
@@ -231,7 +231,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def ObservedHistory.ExitGuard_P6M5 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.longDepthExitGuard (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -249,7 +249,7 @@ def ObservedHistory.ExitGuard_P6M5 (Kh : ℕ → ObservedHistory.{u})
           ((Kh n).activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal (L n / Real.sqrt (R n))
 
-def ObservedHistory.HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -279,7 +279,7 @@ def ObservedHistory.HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
       ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         (Kh n).time j'.castSucc < s →
-        ObservedHistory.ExitGuard_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
+        Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
         ∀ z : ((Kh n).stage j'.castSucc).Carrier,
           riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
               ENNReal.ofReal
@@ -287,14 +287,14 @@ def ObservedHistory.HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w
 
-theorem ObservedHistory.hscalU_of_HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.scalar_bound_first_exit_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
-    (hU : ∀ B : ℝ, ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    (hU : ∀ B : ℝ, Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
       ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
@@ -332,7 +332,7 @@ theorem ObservedHistory.hscalU_of_HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
                 C * ((Kh n).event j').incoming.flow.scalar v w :=
   fun Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd => hU B Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
 
-theorem ObservedHistory.HU_P6M5.mono (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.longDepthCurvatureAdmission.mono (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -340,8 +340,8 @@ theorem ObservedHistory.HU_P6M5.mono (Kh : ℕ → ObservedHistory.{u})
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {B B' : ℝ} (hBB : B ≤ B')
-    (h : ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
-    ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
+    (h : Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
+    Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
   intro Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨C, hC, hev⟩ := h Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨C, hC, hev.mono ?_⟩
@@ -354,7 +354,7 @@ theorem ObservedHistory.HU_P6M5.mono (Kh : ℕ → ObservedHistory.{u})
   exact hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx s
     (hle.trans hs1) hsv hs3 hg z hz
 
-theorem ObservedHistory.HU_P6M5.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -362,7 +362,7 @@ theorem ObservedHistory.HU_P6M5.scalar_le_at_top (Kh : ℕ → ObservedHistory.{
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop) {B : ℝ} (hB : 0 ≤ B)
-    (h : ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
+    (h : Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
     (Rad σ₁ σ₂ : ℝ) (h12 : σ₁ ≤ σ₂) (hσ₂ : σ₂ < 0) (Dw Dd : ℝ) (hDw : 0 < Dw) (hDd : 0 < Dd) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
@@ -408,9 +408,9 @@ theorem ObservedHistory.HU_P6M5.scalar_le_at_top (Kh : ℕ → ObservedHistory.{
     have := le_max_right Rad 0
     have : 0 ≤ L n := by linarith
     positivity
-  have hguard : ObservedHistory.ExitGuard_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j'
+  have hguard : Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j'
       h1 h2 v x := by
-    unfold ObservedHistory.ExitGuard_P6M5
+    unfold Topology.ObservedHistory.longDepthExitGuard
     calc riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) x
         ≤ riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)

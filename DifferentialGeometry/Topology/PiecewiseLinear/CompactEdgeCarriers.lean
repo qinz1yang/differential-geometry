@@ -15,8 +15,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_coarse_edge_of_compact_edge (hsub : IsSubdivision K' K)
-    (e : Section34CompactEdgeIndex K K') :
-    ∃ E ∈ K.faces, E.card = 2 ∧ Section34Incident e.1 E := by
+    (e : CompactEdgeIndex K K') :
+    ∃ E ∈ K.faces, E.card = 2 ∧ Incident e.1 E := by
   have hg := hsub.restrict (restrict K (section34CompactGraphSkeleton K))
     (restrict_faces_subset K _)
   rw [restrict_section34CompactGraphSkeleton_space] at hg
@@ -29,11 +29,11 @@ theorem exists_coarse_edge_of_compact_edge (hsub : IsSubdivision K' K)
   omega
 
 theorem exists_unique_compact_edge_at_coarse_edge (hsub : IsSubdivision K' K)
-    (hK' : K'.faces.Finite) (w : Section34CompactVertexIndex K K')
+    (hK' : K'.faces.Finite) (w : CompactVertexIndex K K')
     {a : E3} (hwa : w.1 = {a}) {E : Finset E3} (hE : E ∈ K.faces)
     (hcard : E.card = 2) (ha : a ∈ E) :
-    ∃ e : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 ∧ Section34Incident e.1 E ∧
-      ∀ d : Section34CompactEdgeIndex K K', w.1 ⊆ d.1 → Section34Incident d.1 E → d = e := by
+    ∃ e : CompactEdgeIndex K K', w.1 ⊆ e.1 ∧ Incident e.1 E ∧
+      ∀ d : CompactEdgeIndex K K', w.1 ⊆ d.1 → Incident d.1 E → d = e := by
   classical
   have herase : (E.erase a).card = 1 := by rw [Finset.card_erase_of_mem ha, hcard]
   obtain ⟨b, hb⟩ := Finset.card_eq_one.mp herase
@@ -48,7 +48,7 @@ theorem exists_unique_compact_edge_at_coarse_edge (hsub : IsSubdivision K' K)
   have hacE : (({a, c} : Finset E3) : Set E3) ⊆ convexHull ℝ (({a, b} : Finset E3) : Set E3) := by
     rw [Finset.coe_pair, Finset.coe_pair, convexHull_pair]
     exact insert_subset_iff.mpr ⟨left_mem_segment ℝ a b, singleton_subset_iff.mpr hc⟩
-  let e : Section34CompactEdgeIndex K K' :=
+  let e : CompactEdgeIndex K K' :=
     ⟨{a, c}, hac, Finset.card_pair hca.symm,
       (convexHull_min hacE (convex_convexHull ℝ _)).trans hEΓ⟩
   refine ⟨e, ?_, hacE, fun d hwd hdE => ?_⟩
@@ -69,11 +69,11 @@ theorem exists_unique_compact_edge_at_coarse_edge (hsub : IsSubdivision K' K)
     rw [hdz, hzc]
 
 theorem exists_other_face_of_edge_subset
-    {C : Set E3} {src srcBd : Section34CompactLabelOf K K' → Set E3}
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (s : Section34CompactSimplexIndex K 3) {E : Finset E3}
+    {C : Set E3} {src srcBd : CompactLabelOf K K' → Set E3}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (s : CompactSimplexIndex K 3) {E : Finset E3}
     (hEcard : E.card = 2) (hEs : E ⊆ s.1) :
-    ∃ t : Section34CompactSimplexIndex K 3, t ≠ s ∧ E ⊆ t.1 := by
+    ∃ t : CompactSimplexIndex K 3, t ≠ s ∧ E ⊆ t.1 := by
   classical
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     htetra⟩ := hcut
@@ -89,7 +89,7 @@ theorem exists_other_face_of_edge_subset
     omega
   obtain ⟨a, haT, has⟩ := Finset.not_subset.mp hnot
   have haE : a ∉ E := fun ha => has (hEs ha)
-  let t : Section34CompactSimplexIndex K 3 :=
+  let t : CompactSimplexIndex K 3 :=
     ⟨insert a E, K.down_closed T.2.1
       (Finset.insert_subset_iff.mpr ⟨haT, hEs.trans hsT'⟩) (Finset.insert_nonempty a E),
       by rw [Finset.card_insert_of_notMem haE, hEcard]⟩

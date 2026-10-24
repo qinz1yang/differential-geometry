@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem downward_bootstrap_S68 {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
+theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
     (hclosed : IsClosed (Icc v0 v1 ∩ {v | Q v})) (h1 : Q v1)
     (hstep : ∀ u ∈ Ioc v0 v1, (∀ v ∈ Icc u v1, Q v) →
       ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Icc v0 v1, u - δ ≤ v → Q v) :
@@ -53,7 +53,7 @@ theorem downward_bootstrap_S68 {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Pro
   intro v hv
   exact hu0G.2 v ⟨hv0 ▸ hv.1, hv.2⟩
 
-theorem edist_ne_top_component_S68 {M : Type u} [TopologicalSpace M]
+theorem edist_ne_top_component {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) (hy : y ∈ connectedComponent x) :
     riemannianEDistOf g x y ≠ ⊤ := by
@@ -64,7 +64,7 @@ theorem edist_ne_top_component_S68 {M : Type u} [TopologicalSpace M]
   have h := riemannianEDistOf_ne_top (g.restrictOpen U) xU yU
   rwa [edistOf_restrictOpen_connCompOpen g x xU yU] at h
 
-theorem continuousOn_dist_component_S68
+theorem continuousOn_dist_component
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
@@ -97,7 +97,7 @@ theorem continuousOn_dist_component_S68
       (f := fun r => riemannianEDistOf (S'.base.metric r) xU yU) (hc' v hv)
   simpa only [hd] using hcR
 
-theorem dist_boot_slab_S68
+theorem dist_boot_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
@@ -122,7 +122,7 @@ theorem dist_boot_slab_S68
       d v1 + 16 * Real.sqrt (C / 3) * Real.sqrt (v1 - a)
   have hd0 : ∀ v, 0 ≤ d v := fun v => ENNReal.toReal_nonneg
   have hcont : ContinuousOn d (Icc v0 v1) :=
-    continuousOn_dist_component_S68 S hS hcar hcomplete x y hy
+    continuousOn_dist_component S hS hcar hcomplete x y hy
   have hcQ : ContinuousOn (fun v => d v + 16 * Real.sqrt (C / 3) * Real.sqrt (v - a))
       (Icc v0 v1) := hcont.add (by fun_prop : Continuous
         fun v : ℝ => 16 * Real.sqrt (C / 3) * Real.sqrt (v - a)).continuousOn
@@ -142,7 +142,7 @@ theorem dist_boot_slab_S68
     apply hRic v hv z w
     rcases hz with hz | hz
     · exact hz.trans_le (ENNReal.ofReal_le_ofReal (by linarith [hd0 v]))
-    · have hfin := edist_ne_top_component_S68 (S.base.metric v) x y hy
+    · have hfin := edist_ne_top_component (S.base.metric v) x y hy
       have h1 : riemannianEDistOf (S.base.metric v) x z ≤
           riemannianEDistOf (S.base.metric v) x y + riemannianEDistOf (S.base.metric v) y z :=
         riemannianEDistOf_triangle _ x y z
@@ -186,11 +186,11 @@ theorem dist_boot_slab_S68
             constructor <;> linarith [hv'.1]
           exact hsub hmem
       have hav : a ≤ v := hav0.trans hv.1
-      exact dist_le_of_ricci_inv_time_component_CX11 S hS hC hav hv.2
+      exact dist_le_of_ricci_inv_time_component S hS hC hav hv.2
         (fun z hz => hcar ⟨hv.1.trans hz.1, hz.2⟩) (fun z hz => hreg ⟨hv.1.trans_lt hz.1, hz.2⟩)
         (fun z hz => hcomplete z ⟨hv.1.trans hz.1, hz.2⟩) x y hy
         (fun v' hv' z w hz => hcover v' ⟨hv.1.trans_lt hv'.1, hv'.2⟩ (hall v' hv') z w hz)
-  exact downward_bootstrap_S68 hv01 Q
+  exact downward_bootstrap hv01 Q
     (hcQ.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) le_rfl hstep
 
 end DifferentialGeometry.RicciFlow.LongTime

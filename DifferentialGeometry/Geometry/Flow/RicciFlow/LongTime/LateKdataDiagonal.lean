@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformP6SN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
+theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
     {q : CutoffParameters}
     (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
     (S Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hS1 : ∀ n, 1 ≤ S n) (hζ : ∀ n, 0 < ζ n)
@@ -23,7 +24,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
         (records i hi).order = (recs k i).order ∧
@@ -82,7 +83,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
   have hle3 : ∀ n s, T₀ n ≤ s → Tρ n ≤ s := fun n s h =>
     (((le_max_right _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   refine ⟨p, fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _
       ((hlink n).1 i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_, hpδ, hprc,
     fun n i hi => (hlink n).2 i (hle1 n _ hi)⟩
   · intro n i hi b
@@ -111,7 +112,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
         hδs.trans (min_le_right _ _)
       rw [le_div_iff₀ (by positivity)] at h1
       nlinarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta_P6M3
+    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records n i (hle1 n _ hi))
       (δ₀ := q.delta ((H (ind n)).time i.succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * S n)) hΛδ' (by rw [hpδ n]) (by rw [hpρ n]; exact hρle) hδρ b
@@ -124,7 +125,7 @@ theorem exists_lateKdata_nominal_diag_CXKN {H : ℕ → RetainedCoreHistory.{u}}
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (recs : ∀ k (i : Fin (H k).eventCount), GeometricCutoffRecord (H k).toHistory i q)
     (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hCb : ∀ n : ℕ, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hζ : ∀ n, 0 < ζ n) (hδ₀ : ∀ n, 0 < δ₀ n) {a₀ : ℝ} (ha₀ : 0 < a₀) (Q : ℕ → ℝ)
@@ -133,7 +134,7 @@ theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (H k).eventCount, T ≤ (H k).time i.succ →
         GeometricCutoffRecord (H k).toHistory i p,
-      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius = (recs k i).nominalRadius ∧
         (records i hi).delta = (recs k i).delta ∧
         (records i hi).order = (recs k i).order ∧
@@ -175,7 +176,7 @@ theorem diagonalPack_nom_CXKN {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
     refine le_trans ?_ (le_max_left _ _)
     rw [le_div_iff₀ (hCb n).1]
     linarith [hCb1 n, le_max_right (Q n) 1]
-  obtain ⟨Tmin, hT⟩ := exists_lateKdata_nominal_diag_CXKN recs
+  obtain ⟨Tmin, hT⟩ := exists_lateKdata_nominal_diag recs
     (fun n => max (max (Q n) 1 / Cb n) a₀⁻¹) Rn ζ δ₀ m₀ hS1 hζ hδ₀ hP5L hδq hρa
   refine ⟨Tmin, fun T₀ hT₀ ind => ?_⟩
   obtain ⟨p, recordsK, hcan, hacc, hrad, hord, hsc, hδ, hpδ, hprc, hnom⟩ := hT T₀ hT₀ ind
@@ -195,14 +196,14 @@ theorem hnotK_of_P5L_diagonal_CXKN :
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
       Tendsto q.delta atTop (𝓝 0) →
-      ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q),
+      ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
       (∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
         p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
         m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
           T ≤ (F.tower.history k).time i.succ →
           GeometricCutoffRecord (F.tower.history k).toHistory i p,
-        (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((rs i hi).static b)) ∧
+        (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
         ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
           (rs i hi).delta = (records k i).delta ∧
           (rs i hi).order = (records k i).order ∧
@@ -257,11 +258,11 @@ theorem hnotK_of_P5L_diagonal_CXKN :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
+  obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws.{u}
   refine ⟨c, hc, fun C {P g F q} hanti hδq records hP5L ind Q hslab => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  obtain ⟨Tmin, hT⟩ := diagonalPack_nom_CXKN (H := F.tower.history) (q := q) records Cb Rn ζ δ₀
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨Tmin, hT⟩ := diagonalPack_nom (H := F.tower.history) (q := q) records Cb Rn ζ δ₀
     m₀ hCb (fun n => (hζ n).1) (fun n => (hδ n).1) ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩
   obtain ⟨p, recordsK, hcan, hδF, hacc, hrad, hord, hbirth, hbirthA, hpδ, hprc, hnom⟩ :=

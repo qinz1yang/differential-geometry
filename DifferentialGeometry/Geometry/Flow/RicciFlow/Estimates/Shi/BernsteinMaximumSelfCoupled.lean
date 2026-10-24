@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -157,7 +158,7 @@ theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
       (fun y : M => low.phi t₀ y * F t₀ y) x₀ = 0 := by
     have hneg : gradientFun (I := I) (G.metric t₀)
         (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ = 0 :=
-      gradientFun_eq_zero_at_spatial_min (I := I) (G.metric t₀)
+      gradientFun_eq_zero_of_isLocalMin (I := I) (G.metric t₀)
         hspace_max.neg hprod_sp.self_of_nhds.neg
     have hrw : gradientFun (I := I) (G.metric t₀)
         (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ =

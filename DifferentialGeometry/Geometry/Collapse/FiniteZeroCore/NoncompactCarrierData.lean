@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem lfr49_noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
+theorem noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

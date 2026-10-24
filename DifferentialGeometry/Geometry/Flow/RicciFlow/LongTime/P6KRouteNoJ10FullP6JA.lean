@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthExtendCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10CeilP6JG
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem kRouteHICond_noJ10_full_P6JA
+theorem exists_strictMono_forall_depthExtendable_of_crossingDepth
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -219,7 +220,7 @@ theorem kRouteHICond_noJ10_full_P6JA
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T  :=
-  kRouteHICond_noJ10_firstExit_P6JG (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
+  exists_strictMono_forall_depthExtendable_of_scalarCeiling (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
     (recordsF := recordsF) (hHI := hHI) (hend := hend) (hGi := hGi) (hcan := hcan) (hδF := hδF)
     (hqcan := hqcan) (hpar := hpar) (hscale := hscale) (hbirthA := hbirthA) (hθcap := hθcap)
     (hpinch := hpinch) (hslab := hslab) (hat := hat) (hts := hts) (hderG := hderG) (hnot := hnot)
@@ -233,7 +234,7 @@ theorem kRouteHICond_noJ10_full_P6JA
     (hpinX := hpinX) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
     (hOldX := hOldX) (hcanX := hcanX) (hDmX := hDmX) (haccX := haccX) (hmX := hmX) (hsepX := hsepX)
     (hfinX := hfinX)
-    (hextend := crossingDepthHI_extend_noJ10_CXJP hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+    (hextend := depthExtendable_add_of_crossingTracedHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar
       hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
       hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
       hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX)

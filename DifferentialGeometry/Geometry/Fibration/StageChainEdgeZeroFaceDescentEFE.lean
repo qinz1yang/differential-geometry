@@ -32,30 +32,30 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem edge_zero_face_descent_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem edge_zero_face_descent (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}
-    (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))
-    (hK : Ĉ.slimMap_ZSP35 q ∉ Kb) :
+    (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
+    (hK : Ĉ.slimMap q ∉ Kb) :
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ∃ hh : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiffOn ℝ ∞ hh N ∧
         (∀ y : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y) ∈ N →
-          (y ∈ Ĉ.cutM2_R74 Kb ↔
+          (y ∈ Ĉ.cutM2 Kb ↔
             0 ≤ hh ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
               (Ĉ.toChain.E y)))) ∧
         ∃ F : X → ℝ, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q ∧
           mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q ≠ 0 ∧
           ∀ z : X, F z = hh ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (Ĉ.toChain.E z)) := by
-  obtain ⟨N0, hN0o, hqN0, hN0⟩ := Ĉ.edge_zero_face_M2_local_EFE hεr hKc k hq hK
-  obtain ⟨F, N, hNo, hZN, hNcl, hFs, hFr, hFle, hF0, hFreg⟩ := Ĉ.zsp02_global_ratio_ZSP35 hεr k
-  have hfr := (Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1
-  have hqF : q ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E := hfr ▸ hq
+  obtain ⟨N0, hN0o, hqN0, hN0⟩ := Ĉ.edge_zero_face_M2_local hεr hKc k hq hK
+  obtain ⟨F, N, hNo, hZN, hNcl, hFs, hFr, hFle, hF0, hFreg⟩ := Ĉ.global_ratio hεr k
+  have hfr := (Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1
+  have hqF : q ∈ zspFace P.toLocalChartFamily P.zero k Ĉ.E := hfr ▸ hq
   have hqN : q ∈ N := hZN hqF
   have hv : 0 < (Ĉ.E q (.inr (.inr (.inr (.inl k))))).snd := by
     have h1 := (hNcl q (subset_closure hqN)).2.2
@@ -70,10 +70,10 @@ theorem edge_zero_face_descent_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr
     (isClosed_singleton.isOpen_compl).preimage hmc
   have hmark : ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q)
       (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd ≠ 0 := by
-    rw [gafStageQ_starProjection_zeroTag_GAF8 P 1 k]
+    rw [gafStageQ_starProjection_zeroTag P 1 k]
     exact hv.ne'
-  have hQ1 := (Ĉ.toChain.zero_base_function_ZSP35 1 k).1
-  have hEq : (fun z : X => zspBaseFun_ZSP35 P k ((gafStageQ P.toLocalChartFamily P.zero 1
+  have hQ1 := (Ĉ.toChain.zero_base_function 1 k).1
+  have hEq : (fun z : X => zspBaseFun P k ((gafStageQ P.toLocalChartFamily P.zero 1
       ).starProjection (Ĉ.toChain.E z))) =ᶠ[nhds q] F :=
     Filter.eventuallyEq_of_mem (hNo.mem_nhds hqN) fun z hz => by
       rw [hFr z hz]
@@ -83,14 +83,14 @@ theorem edge_zero_face_descent_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr
     hFs.contMDiffAt.mdifferentiableAt (by decide)
   have hFd' := hFd.congr_of_eventuallyEq hEq
   have hFne : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q ≠ 0 := hFreg q hFq
-  have hFm : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z : X => zspBaseFun_ZSP35 P k
+  have hFm : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z : X => zspBaseFun P k
       ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E z))) q =
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q := Filter.EventuallyEq.mfderiv_eq hEq
   refine ⟨N0 ∩ {w | (w (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd ≠ 0},
-    hN0o.inter hmo, ⟨hqN0, hmark⟩, zspBaseFun_ZSP35 P k, fun w hw => ?_, fun y hy => hN0 y hy.1,
-    fun z => zspBaseFun_ZSP35 P k ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
+    hN0o.inter hmo, ⟨hqN0, hmark⟩, zspBaseFun P k, fun w hw => ?_, fun y hy => hN0 y hy.1,
+    fun z => zspBaseFun P k ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
       (Ĉ.toChain.E z)), ?_, ?_, fun z => rfl⟩
-  · exact (zero_base_function_smooth_ZSP35 _ w hw.2).contDiffWithinAt
+  · exact (zero_base_function_smooth _ w hw.2).contDiffWithinAt
   · exact hFd'
   · exact fun h0 => hFne (hFm.symm.trans h0)
 

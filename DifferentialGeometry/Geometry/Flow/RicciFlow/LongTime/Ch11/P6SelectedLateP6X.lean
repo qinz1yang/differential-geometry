@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selected_eventInterior_late_P6X :
+theorem false_of_selected_eventInterior_late :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -62,7 +63,7 @@ theorem false_of_selected_eventInterior_late_P6X :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (hT₀a : ∀ n, T₀ n ≤ (aSeed n : ℝ)) →
@@ -119,7 +120,7 @@ theorem false_of_selected_eventInterior_late_P6X :
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_P6LT.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -127,7 +128,7 @@ theorem false_of_selected_eventInterior_late_P6X :
     hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hQR hcwpL d Tn aSeed haT hsT has hT₀a pT
     seedTrace L hL hgood hwin hdist hbcad hsel
   subst hKh
-  have hev := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
+  have hev := RetainedCoreHistory.eventInterior_data σ y hpos
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)

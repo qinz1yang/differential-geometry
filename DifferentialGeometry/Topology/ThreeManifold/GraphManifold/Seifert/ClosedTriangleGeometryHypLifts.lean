@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -553,11 +554,11 @@ theorem mainSet_ne_vertex {σ : CompactShape} (hσ : σ.curv = .hyperbolic) {D :
   · obtain ⟨-, h0, h2, -⟩ := h
     constructor <;> rintro rfl
     · rw [σ.wallSide_two_vertexOne] at h2; linarith
-    · rw [HypFold.wallSide_zero_vertexTwo] at h0; linarith
+    · rw [CompactShape.wallSide_zero_vertexTwo_sph] at h0; linarith
   · obtain ⟨-, h0, h1, -⟩ := h
     constructor <;> rintro rfl
-    · rw [HypFold.wallSide_one_vertexOne] at h1; linarith
-    · rw [HypFold.wallSide_zero_vertexTwo] at h0; linarith
+    · rw [CompactShape.wallSide_one_vertexOne_sph] at h1; linarith
+    · rw [CompactShape.wallSide_zero_vertexTwo_sph] at h0; linarith
 
 omit K in
 theorem mainSet_phase {σ : CompactShape} {D : σ.FoldData} {z : ℂ}

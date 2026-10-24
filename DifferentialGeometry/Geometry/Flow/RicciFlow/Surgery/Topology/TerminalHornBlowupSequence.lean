@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornExtendAtTransports
 import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSideBallClause
 import DifferentialGeometry.Topology.Sequences.RescalingFactor
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 

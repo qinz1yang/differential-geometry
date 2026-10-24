@@ -89,7 +89,7 @@ theorem finite_joint_packet_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 
   exact fixedJointCutoffNetwork_c1_comp_sub_le hΔ s hs u v hu hv (hU x hx) (hV x hx)
     hε hL (hclose x hx) (hDclose x hx) (hDV x hx)
 
-theorem finite_packet_freeze_actual_scale (ρ : V → ℝ) {Λ : NNReal}
+theorem finite_packet_freeze_scale (ρ : V → ℝ) {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) {p x : V} (hp : ρ p = 1)
     {L Δ A C D₁ B : ℝ} (hx : x ∈ ball p L) (hsmall : L * Λ ≤ 1 / 2)
     (F : V → E) (u : V → ℝ) (hρd : DifferentiableAt ℝ ρ x)
@@ -118,7 +118,7 @@ end DifferentialGeometry.Geometry.Fibration
 namespace DifferentialGeometry.Geometry.Fibration
 
 open DifferentialGeometry.Analysis
-open scoped Topology
+open scoped _root_.Topology
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
@@ -201,7 +201,7 @@ private theorem finite_packet_active_derivative_modulus {f : ∀ i, E → F i}
       (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable (by norm_num) z)
     (fun z hz => (hb z hz).2) hD hx hy
 
-theorem finite_packet_sparse_actual_modulus {f : ∀ i, E → F i}
+theorem finite_packet_sparse_modulus {f : ∀ i, E → F i}
     (hf : ∀ i, ContDiff ℝ 2 (f i)) (D : Set E) (hD : Convex ℝ D)
     (active : E → Finset ι) {N : ℕ} (hcard : ∀ x ∈ D, (active x).card ≤ N)
     {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)

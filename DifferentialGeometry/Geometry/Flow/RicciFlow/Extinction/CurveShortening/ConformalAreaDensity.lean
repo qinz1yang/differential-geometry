@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TransportedAreaVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 section
 

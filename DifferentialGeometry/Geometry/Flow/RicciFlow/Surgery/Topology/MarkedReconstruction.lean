@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
@@ -23,8 +24,8 @@ theorem exists_classified_reconstruction
           Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
             (E.capped.component (componentSlot R s)).toClosedOrientedManifold
             (E.discarded.component (ConnectedComponents.mk d)).toClosedOrientedManifold)) := by
-  obtain ⟨R⟩ := actual_cutCapSumData E
-  exact ⟨R, actual_target_slot_bijective R,
+  obtain ⟨R⟩ := cutCapSumData E
+  exact ⟨R, target_slot_bijective R,
     fun s => cap_component_retained_or_discarded E (componentSlot R s)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery

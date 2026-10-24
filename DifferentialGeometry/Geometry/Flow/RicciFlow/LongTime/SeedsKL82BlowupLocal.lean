@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84BlowupCore
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -39,7 +41,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem blowup_core_local_O25
+theorem blowup_core_local
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hscal : ∀ n, metricScalarAt ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) = R n)
@@ -297,7 +299,7 @@ theorem blowup_core_local_O25
         exact Real.sqrt_le_sqrt hc
       exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
         (mul_le_mul_of_nonneg_left hsq (by exact sq_nonneg _)))
-  have hbound := metricScalarAt_le_of_local_flow_limit_O9 hf hV hψ hconv hscalW hconn
+  have hbound := metricScalarAt_le_of_local_flow_limit hf hV hψ hconv hscalW hconn
   have hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
       ENNReal.ofReal v * ENNReal.ofReal (s ^ Module.finrank ℝ ThreeSpace) ≤
         Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj (f k)).M
@@ -323,7 +325,7 @@ theorem blowup_core_local_O25
   have hBs0 : 0 ≤ Bs := by
     rw [hBs]
     exact mul_nonneg (sq_nonneg _) (abs_nonneg _)
-  have hall := ballVolume_lower_all_times_of_ancient_O9 (by simp [ThreeSpace]) G hG hcomplete
+  have hall := ballVolume_lower_all_times_of_ancient (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
   have hkappa : ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M) ancientTimeInterval)

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
 
 set_option autoImplicit false

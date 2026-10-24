@@ -1,9 +1,9 @@
 import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
 import DifferentialGeometry.Geometry.Metric.BundleHom
 import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Dual
-import DifferentialGeometry.Tensor.Multilinear.BundleCurry
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
 
 noncomputable section
 

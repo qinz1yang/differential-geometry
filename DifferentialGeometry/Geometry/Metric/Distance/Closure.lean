@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open scoped Manifold ContDiff ENNReal Topology Bundle
+open scoped Manifold ContDiff ENNReal _root_.Topology Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

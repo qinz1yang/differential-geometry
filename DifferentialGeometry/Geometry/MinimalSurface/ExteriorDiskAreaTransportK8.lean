@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M₁] [ChartedSpace E M₁] [IsManifold 𝓘(ℝ, E) ∞ M₁]
   [TopologicalSpace M₂] [ChartedSpace E M₂] [IsManifold 𝓘(ℝ, E) ∞ M₂]
 
-theorem riemannianAreaDensity_map_le_K8
+theorem riemannianAreaDensity_map_le
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {U : ℂ → M₁} {φ : M₁ → M₂} {z : ℂ}
     (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
@@ -37,7 +37,7 @@ theorem riemannianAreaDensity_map_le_K8
   rw [Real.sq_sqrt hc.le] at h
   exact h
 
-theorem riemannianDiskArea_map_le_K8
+theorem riemannianDiskArea_map_le
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {u : C(closedDisk, M₁)} {U : ℂ → M₁} (hU : SmoothDiskExtension (E := E) u U)
     {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V) (hrange : range u ⊆ V)
@@ -73,9 +73,9 @@ theorem riemannianDiskArea_map_le_K8
     (hUN.mdifferentiableOn (by simp)).mdifferentiableAt (hN.mem_nhds (hDN hz))
   have hφd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) φ (U z) :=
     (hφ.mdifferentiableOn (by simp)).mdifferentiableAt (hV.mem_nhds (hrange (hUz z hz)))
-  exact riemannianAreaDensity_map_le_K8 g₁ g₂ hUd hφd hc (hmetric _ (hS (hUz z hz)))
+  exact riemannianAreaDensity_map_le g₁ g₂ hUd hφd hc (hmetric _ (hS (hUz z hz)))
 
-theorem riemannianDiskArea_map_le_exp_K8
+theorem riemannianDiskArea_map_le_exp
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {u : C(closedDisk, M₁)} {U : ℂ → M₁} (hU : SmoothDiskExtension (E := E) u U)
     {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V) (hrange : range u ⊆ V)
@@ -86,7 +86,7 @@ theorem riemannianDiskArea_map_le_exp_K8
         Real.exp (2 * ε) * g₁.inner p w w)
     (v : C(closedDisk, M₂)) (hv : ∀ z, v z = φ (u z)) :
     riemannianDiskArea g₂ v ≤ Real.exp (2 * ε) * riemannianDiskArea g₁ u :=
-  riemannianDiskArea_map_le_K8 g₁ g₂ hU hV hrange hφ hS (Real.exp_pos _) hmetric v hv
+  riemannianDiskArea_map_le g₁ g₂ hU hV hrange hφ hS (Real.exp_pos _) hmetric v hv
 
 end DifferentialGeometry.Geometry
 

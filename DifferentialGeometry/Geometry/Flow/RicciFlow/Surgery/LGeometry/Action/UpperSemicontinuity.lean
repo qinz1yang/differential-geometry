@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -534,7 +535,7 @@ theorem exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
   have hCb : IsCompact (Metric.closedBall (e p) (2 * r)) := isCompact_closedBall _ _
   obtain ⟨lam, Λ, hlam, hQb⟩ := exists_chartQuad_bounds S hS p hKt hKtD hCb hball
   have hub : ∀ s ∈ Icc c b, u s ∈ Metric.closedBall (e p) (2 * r) := fun s hs =>
-    Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith) (hgood s hs).2)
+    Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball (by linarith) (hgood s hs).2)
   have hsq : ∀ s ∈ Ico c b,
       lRegularizedSpeedSq S T γ s = chartQuad S p (T - s ^ 2) (u s) (deriv u s) := by
     intro s hs

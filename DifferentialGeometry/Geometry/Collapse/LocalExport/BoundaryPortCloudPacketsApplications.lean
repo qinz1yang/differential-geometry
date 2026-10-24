@@ -28,44 +28,44 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem fc27_edge_cloud_mcb_BAUGP
+theorem edge_cloud_selected_radius_control
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (select : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) → X)
-    (hselect : ∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8,
-      cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (select x) = x)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (select : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
+    (hselect : ∀ x ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) '' edgeCoreSet L 8,
+      projectedGlobalMap L Z (zeroSlimEdgeTags L Z) (select x) = x)
     {sg L' : ℝ} (hsg : 0 ≤ sg) (hL' : 0 ≤ L') (hLsg : L' * sg ≤ 1 / 5) :
-    ∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8,
-      ∀ y ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8,
+    ∀ x ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) '' edgeCoreSet L 8,
+      ∀ y ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) '' edgeCoreSet L 8,
         dist y x ≤ L' * max (sg * ρ (select y)) (sg * ρ (select x)) →
         sg * ρ (select x) / (5 / 3) ≤ sg * ρ (select y) ∧
           sg * ρ (select y) ≤ (5 / 3) * (sg * ρ (select x)) := by
   intro x hx y hy hd
   have hx' := hselect x hx
   have hy' := hselect y hy
-  refine selected_radius_ratio_KA3 hsg ((fc27_edge_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 sg L'
+  refine selected_radius_ratio hsg ((edge_marker_scale_on_projected_cloud L Z hΔ hΛ hsmall).2.2.2 sg L'
     hsg hL' hLsg (select x) (select y) (by rw [hx']; exact hx) (by rw [hy']; exact hy) ?_)
   rw [hx', hy']
   exact hd
 
-theorem fc27_slim_cloud_mcb_BAUGP
+theorem slim_cloud_selected_radius_control
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (select : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) → X)
-    (hselect : ∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8,
-      cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (select x) = x)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (select : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
+    (hselect : ∀ x ∈ projectedGlobalMap L Z (zeroSlimTags L Z) '' slimCoreSet L 8,
+      projectedGlobalMap L Z (zeroSlimTags L Z) (select x) = x)
     {sg L' : ℝ} (hsg : 0 ≤ sg) (hL' : 0 ≤ L') (hLsg : L' * sg ≤ 1 / 5) :
-    ∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8,
-      ∀ y ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8,
+    ∀ x ∈ projectedGlobalMap L Z (zeroSlimTags L Z) '' slimCoreSet L 8,
+      ∀ y ∈ projectedGlobalMap L Z (zeroSlimTags L Z) '' slimCoreSet L 8,
         dist y x ≤ L' * max (sg * ρ (select y)) (sg * ρ (select x)) →
         sg * ρ (select x) / (5 / 3) ≤ sg * ρ (select y) ∧
           sg * ρ (select y) ≤ (5 / 3) * (sg * ρ (select x)) := by
   intro x hx y hy hd
   have hx' := hselect x hx
   have hy' := hselect y hy
-  refine selected_radius_ratio_KA3 hsg ((fc27_slim_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 sg L'
+  refine selected_radius_ratio hsg ((slim_marker_scale_on_projected_cloud L Z hΔ hΛ hsmall).2.2.2 sg L'
     hsg hL' hLsg (select x) (select y) (by rw [hx']; exact hx) (by rw [hy']; exact hy) ?_)
   rw [hx', hy']
   exact hd

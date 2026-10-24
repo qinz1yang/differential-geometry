@@ -297,7 +297,7 @@ def cfsUniformAxisCutoff (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ) (u : ∀
     (v : I → H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 4) (1 / 2) (∑ i, cfsAxisGate χ ℓ (R i) (u i) (v i) z)
 
-theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem uniformAxisCutoff_plateau_support_derivative_bound {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
     (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
@@ -357,14 +357,11 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
       _ ≤ 1 * ‖f p - F p‖ := mul_le_mul_of_nonneg_right (hu i) (norm_nonneg _)
       _ = ‖f p - F p‖ := one_mul _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  ·
-    rw [hψfun]
+  · rw [hψfun]
     exact (contDiff_cfsRamp hχ _ _).comp hsum
-  ·
-    intro z
+  · intro z
     exact hχI _
-  ·
-    rintro p ⟨i, hpU, hη⟩
+  · rintro p ⟨i, hpU, hη⟩
     have hζ1 := hplateau i p hpU hη
     have hζpos : 0 < ζ i p := by rw [hζ1]; norm_num
     have hRi := hR i
@@ -409,8 +406,7 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
           Finset.single_le_sum (fun j _ => (hgmem j (f p)).1) (Finset.mem_univ i)
     rw [hψfun]
     exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith)
-  ·
-    intro p hsupp
+  · intro p hsupp
     by_contra hnot0
     have hnot : ∀ i, p ∈ U i → 7 * ℓ ≤ ‖η i p‖ := fun i hi =>
       not_lt.mp fun h => hnot0 ⟨i, hi, h⟩
@@ -471,8 +467,7 @@ theorem cfs22_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
       rw [hz]
       exact cfsRamp_eq_zero hχ0 (by norm_num) (by norm_num)
     exact (notMem_tsupport_iff_eventuallyEq.mpr hψ0) hsupp
-  ·
-    intro p t ht
+  · intro p t ht
     set z := (1 - t) • F p + t • f p with hz
     let S : Finset I := Finset.univ.filter fun i => 0 < ζ i p
     have hρp := hρ p

@@ -10,6 +10,7 @@ import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Tactic.Ext
 import Mathlib.Topology.LocallyConstant.Basic
+import DifferentialGeometry.Geometry.Metric.AffineIsometry
 
 noncomputable section
 
@@ -46,19 +47,8 @@ theorem linear_eq_zero_of_uniform_bound
 
 theorem translation_of_bounded_displacement (u : E ≃ᵃⁱ[ℝ] E)
     (B : ℝ) (hB : ∀ x : E, dist (u x) x ≤ B) :
-    ∀ x : E, u x = x + u 0 := by
-  let L : E →ₗ[ℝ] E := u.linearIsometryEquiv.toLinearEquiv.toLinearMap - LinearMap.id
-  have hL : L = 0 := linear_eq_zero_of_uniform_bound L (B + ‖u 0‖) (fun x => by
-    have he : L x = (u x - x) - u 0 := by
-      change u.linearIsometryEquiv x - x = _
-      rw [affine_eq_linear_add]
-      abel
-    rw [he]
-    exact (norm_sub_le _ _).trans
-      (add_le_add (by simpa only [dist_eq_norm] using hB x) le_rfl))
-  intro x
-  have he : u.linearIsometryEquiv x = x := sub_eq_zero.mp (LinearMap.congr_fun hL x)
-  rw [affine_eq_linear_add, he]
+    ∀ x : E, u x = x + u 0 :=
+  AffineIsometryEquiv.eq_add_of_bounded_displacement u B hB
 
 theorem centralizer_displacement_bound (ρ : G →* (E ≃ᵃⁱ[ℝ] E))
     {R : ℝ} (hR : ∀ x : E, ∃ g : G, dist x (ρ g 0) ≤ R)

@@ -10,10 +10,10 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereRows (T : LabelledCornerTubes sphereJunctions) :
-    FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
+    Rows sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces
@@ -136,4 +136,4 @@ theorem sphereSeamFacesLink_owner (T : LabelledCornerTubes sphereJunctions) :
   · exact ⟨hb1, hb2⟩
   · exact absurd hb1 Sum.inl_ne_inr
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -88,12 +88,12 @@ theorem ballChartTransport_of_center_eq (c c' : OrientedBallChart M)
   have hρ₂ : ρ ≤ ρ₂ := le_trans (min_le_left _ _) (min_le_right _ _)
   have hρ1 : ρ ≤ 1 := min_le_right _ _
   have hover : ∀ x ∈ Metric.ball (0 : E3) ρ, c.chart x ∈ c'.chart.target :=
-    fun x hx => hρ₁sub ⟨x, Metric.ball_subset_ball hρ₁ hx, rfl⟩
+    fun x hx => hρ₁sub ⟨x, _root_.Metric.ball_subset_ball hρ₁ hx, rfl⟩
   have hact : ∀ x ∈ Metric.ball (0 : E3) ρ, (D 1) (c'.chart.symm (c.chart x)) = x := by
     intro x hx
     have hz : c'.chart.symm (c.chart x) ∈ Metric.ball (0 : E3) δ :=
-      hρ₂sub ⟨x, Metric.ball_subset_ball hρ₂ hx, rfl⟩
-    have hx1 : x ∈ Metric.ball (0 : E3) 1 := Metric.ball_subset_ball hρ1 hx
+      hρ₂sub ⟨x, _root_.Metric.ball_subset_ball hρ₂ hx, rfl⟩
+    have hx1 : x ∈ Metric.ball (0 : E3) 1 := _root_.Metric.ball_subset_ball hρ1 hx
     rw [hδsub hz]
     change c.chart.symm (c'.chart (c'.chart.symm (c.chart x))) = x
     erw [c'.chart.right_inv' (hover x hx)]

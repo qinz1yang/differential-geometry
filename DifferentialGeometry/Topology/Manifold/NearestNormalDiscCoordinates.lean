@@ -91,7 +91,7 @@ theorem nearestDiscCoordinatesImage_subset_normalDisc [InnerProductSpace ℝ H]
     nearestResidualCoordinates Ω Z p '' nearestDiscDomain Ω Z p V ρ ⊆
       actualNormalDisc k Z V ρ := by
   rintro yn ⟨z, hz, rfl⟩
-  exact ⟨hz.1, nearestMap_residual_mem_actual_normal Ω p hemb hnearest z, hz.2⟩
+  exact ⟨hz.1, nearestMap_residual_mem_normal Ω p hemb hnearest z, hz.2⟩
 
 def originalNearestCore (S : Set H) (r : H → ℝ) : TopologicalSpace.Opens H :=
   ⟨⋃ x : S, ball (x : H) (r x), isOpen_iUnion (fun x => isOpen_ball (x := (x : H)) (ε := r x))⟩

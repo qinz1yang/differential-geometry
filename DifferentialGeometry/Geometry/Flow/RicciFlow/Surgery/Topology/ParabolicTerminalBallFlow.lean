@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBallFlow
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set Bundle Manifold

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
 
 set_option autoImplicit false
 
@@ -15,59 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-private theorem tangent_range_le_of_not_transverse
-    (L K : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
-    (hL : Function.Injective L)
-    (hnot : ¬ Function.Surjective (L.coprod (-K))) :
-    LinearMap.range K.toLinearMap ≤ LinearMap.range L.toLinearMap := by
-  let S := LinearMap.range (L.coprod (-K)).toLinearMap
-  have hLS : LinearMap.range L.toLinearMap ≤ S := by
-    rintro v ⟨w, rfl⟩
-    refine ⟨(w, 0), ?_⟩
-    simp
-  have hKS : LinearMap.range K.toLinearMap ≤ S := by
-    rintro v ⟨w, rfl⟩
-    refine ⟨(0, -w), ?_⟩
-    simp
-  have hSne : S ≠ ⊤ := fun h => hnot (LinearMap.range_eq_top.mp h)
-  have hSdim : Module.finrank ℝ S < 3 := by
-    have h := Submodule.finrank_lt_finrank_of_lt (lt_top_iff_ne_top.mpr hSne)
-    simpa only [finrank_top, hd3] using h
-  have hLdim : Module.finrank ℝ (LinearMap.range L.toLinearMap) = 2 := by
-    rw [LinearMap.finrank_range_of_inj hL]
-    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  have hEq : LinearMap.range L.toLinearMap = S :=
-    Submodule.eq_of_le_of_finrank_eq hLS (by
-      have hle := Submodule.finrank_mono hLS
-      omega)
-  exact hKS.trans hEq.ge
-
-private theorem smooth_chart_gradient
-    {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
-    (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {p : M}
-    (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source) :
-    ContDiffOn ℝ ∞ (fun z (i : Fin (Module.finrank ℝ E)) =>
-      chartComplexGradient (E := E) p U i z) s := by
-  have hX : ContDiffOn ℝ ∞ (fun z => extChartAt 𝓘(ℝ, E) p (U z)) s := by
-    intro z hz
-    exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞)
-      (hchart z hz)).comp z (hU.contMDiffAt (hs.mem_nhds hz))).contDiffAt).contDiffWithinAt
-  apply contDiffOn_pi.mpr
-  intro i
-  have hc := (chartCoordCLM E i).contDiff.comp_contDiffOn hX
-  have hd := hc.fderiv_of_isOpen (m := ∞) hs (by simp)
-  have ha := hd.clm_apply (contDiffOn_const (c := (1 : ℂ)))
-  have hb := hd.clm_apply (contDiffOn_const (c := Complex.I))
-  have hp := (ha.mul (contDiffOn_const (c := (2 : ℝ)⁻¹))).prodMk
-    (hb.neg.mul (contDiffOn_const (c := (2 : ℝ)⁻¹)))
-  refine (Complex.equivRealProdCLM.symm.contDiff.comp_contDiffOn hp).congr ?_
-  intro z _
-  change (⟨fderiv ℝ (fun q => chartCoordCLM E i (extChartAt 𝓘(ℝ, E) p (U q))) z 1 / 2,
-      -fderiv ℝ (fun q => chartCoordCLM E i (extChartAt 𝓘(ℝ, E) p (U q))) z Complex.I / 2⟩ : ℂ) =
-    Complex.equivRealProdCLM.symm _
-  apply Complex.ext <;> simp [Function.comp_def,
-    Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
 
 theorem chartLeadingPlaneProjection_exists_tangent_collision_germs
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -104,14 +53,19 @@ theorem chartLeadingPlaneProjection_exists_tangent_collision_germs
           (extChartAt 𝓘(ℝ, E) p).target := by
   classical
   intro B Q proj X F lift
-  have hrange := tangent_range_le_of_not_transverse _ _ hd3 hDa hnot
+  have hrange := DifferentialGeometry.Analysis.range_le_of_not_surjective_coprod
+    (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U a)
+    (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U b)
+    (by rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin])
+    hd3 hDa hnot
   have hUa := hU.contMDiffAt (hs.mem_nhds ha)
   have hX : ContDiffOn ℝ ∞ X s := by
     intro z hz
     exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞)
       (hchart z hz)).comp z (hU.contMDiffAt (hs.mem_nhds hz))).contDiffAt).contDiffWithinAt
   have hB : ContDiffAt ℝ 1 B a :=
-    ((smooth_chart_gradient hs hU hchart).contDiffAt (hs.mem_nhds ha)).of_le (by simp)
+    ((contDiffOn_chartComplexGradient hs hU hchart).contDiffAt
+      (hs.mem_nhds ha)).of_le (by simp)
   have hBne : B a ≠ 0 := by
     intro hzero
     have hgrad : ∀ i, chartComplexGradient p U i a = 0 := fun i => congrFun hzero i

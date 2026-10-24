@@ -135,7 +135,7 @@ theorem warp_curve_E3_CPF3 {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     (R : ℝ) (hR : 0 < R) (J : Set ℝ)
     (hJ : ∀ τ ∈ J, m + scF R τ • ev + scH R τ • kvec ∈ U) :
     Geodesic.IsGeodesicOn (I := 𝓡 3) g (fun τ => F (m + scF R τ • ev + scH R τ • kvec)) J := by
-  refine warp_curve_geodesic_CPF3 (EuclideanSpace.proj 0) (EuclideanSpace.proj 1)
+  refine warp_curve_geodesic (EuclideanSpace.proj 0) (EuclideanSpace.proj 1)
       (EuclideanSpace.proj 2) proj_coord_inj g hU hF ?_
       m ev kvec rfl rfl rfl hev2 hm2 hev
       (scF R) (scF' R) (scF'' R) (scH R) (scH' R) (scH'' R)
@@ -176,7 +176,7 @@ theorem scCurve_geodesic {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicC
         (mfderiv 𝓘(ℝ, E3) (𝓡 3) (fun y => ψ (cuspChart cov y)) x w) =
       v 2 * w 2 + Real.exp (-x 2) * (v 0 * w 0 + v 1 * w 1) := by
     intro x hx v w
-    rw [cuspChart_metric_CPF3 C Hm ψ hψ hiso hcov hcovm hx v w, warpCoeff_apply]
+    rw [cuspChart_metric C Hm ψ hψ hiso hcov hcovm hx v w, warpCoeff_apply]
     rfl
   have hev : (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 0 * (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 0 +
       (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 1 * (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 1 = 1 := by

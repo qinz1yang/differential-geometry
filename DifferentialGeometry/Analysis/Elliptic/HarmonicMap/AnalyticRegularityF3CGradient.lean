@@ -166,22 +166,22 @@ private theorem ballCutoffFDeriv2Bound_quarter_F3C {R : ℝ} (hR : R ≠ 0) :
   field_simp
   ring
 
-def gradCoeffP_F3C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+def gradCoeffP (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
   128 * (heatC1 V + 1) ^ 2 * (CutoffProfile.derivBound + 1) + Module.finrank ℝ V
 
-def gradConst_F3C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+def gradConst (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
-  8 * gradCoeffP_F3C V + 1
+  8 * gradCoeffP V + 1
 
-theorem gradCoeffP_F3C_nonneg : 0 ≤ gradCoeffP_F3C V := by
-  unfold gradCoeffP_F3C
+theorem gradCoeffP_F3C_nonneg : 0 ≤ gradCoeffP V := by
+  unfold gradCoeffP
   have := heatC1_nonneg (V := V)
   have := CutoffProfile.derivBound_nonneg
   positivity
 
-theorem one_le_gradConst_F3C : 1 ≤ gradConst_F3C V := by
-  unfold gradConst_F3C
+theorem one_le_gradConst : 1 ≤ gradConst V := by
+  unfold gradConst
   linarith [gradCoeffP_F3C_nonneg (V := V)]
 
 private theorem cutoff_arith_F3C {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (hk : 0 ≤ k) (hn : 0 ≤ n)
@@ -259,7 +259,7 @@ private theorem norm_fderiv_center_le_F3C
     (hM : ∀ x ∈ ball c R, ‖f x‖ ≤ M)
     (hD : ∀ x ∈ ball c R, ‖fderiv ℝ f x‖ ≤ D)
     (hB : ∀ x ∈ ball c R, ‖Laplacian.laplacian f x‖ ≤ B) :
-    ‖fderiv ℝ f c‖ ≤ D / 4 + gradCoeffP_F3C V * M / R + R * B := by
+    ‖fderiv ℝ f c‖ ≤ D / 4 + gradCoeffP V * M / R + R * B := by
   set σ : ℝ := (128 * (heatC1 V + 1) * (CutoffProfile.derivBound + 1))⁻¹ with hσ
   have hC₁ := heatC1_nonneg (V := V)
   have hk := CutoffProfile.derivBound_nonneg
@@ -276,21 +276,21 @@ private theorem norm_fderiv_center_le_F3C
   refine h.trans ?_
   have harith := cutoff_arith_F3C (C₁ := heatC1 V) (k := CutoffProfile.derivBound)
     (n := Module.finrank ℝ V) hC₁ hk (Nat.cast_nonneg _) hM0 hD0 hB0 hR
-  unfold gradCoeffP_F3C
+  unfold gradCoeffP
   convert harith using 2
 
-theorem norm_fderiv_le_gradConst_F3C
+theorem norm_fderiv_le_gradConst
     {f : V → F} {c : V} {ρ M B : ℝ} (hρ : 0 < ρ)
     (hf : ContDiffOn ℝ 2 f (ball c ρ))
     (hM : ∀ x ∈ ball c ρ, ‖f x‖ ≤ M)
     (hB : ∀ x ∈ ball c ρ, ‖Laplacian.laplacian f x‖ ≤ B) :
-    ‖fderiv ℝ f c‖ ≤ gradConst_F3C V * (M / ρ + ρ * B) := by
+    ‖fderiv ℝ f c‖ ≤ gradConst V * (M / ρ + ρ * B) := by
   have hc : c ∈ ball c ρ := mem_ball_self hρ
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM c hc)
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB c hc)
   have hP := gradCoeffP_F3C_nonneg (V := V)
-  have hrhs : 0 ≤ gradConst_F3C V * (M / ρ + ρ * B) := by
-    have := one_le_gradConst_F3C (V := V)
+  have hrhs : 0 ≤ gradConst V * (M / ρ + ρ * B) := by
+    have := one_le_gradConst (V := V)
     have : 0 ≤ M / ρ + ρ * B := by positivity
     positivity
   set R : ℝ := ρ / 2 with hRdef
@@ -313,33 +313,33 @@ theorem norm_fderiv_le_gradConst_F3C
   have hstep := norm_fderiv_center_le_F3C (D := 2 * u q) hr (hf.mono hball)
     (fun x hx => hM x (hball hx)) (fun x hx => (hloc x hx).2)
     (fun x hx => hB x (hball hx))
-  change u q ≤ 2 * u q / 4 + gradCoeffP_F3C V * M / r + r * B at hstep
-  have huq' : u q ≤ 2 * (gradCoeffP_F3C V * M / r) + 2 * (r * B) := by linarith
+  change u q ≤ 2 * u q / 4 + gradCoeffP V * M / r + r * B at hstep
+  have huq' : u q ≤ 2 * (gradCoeffP V * M / r) + 2 * (r * B) := by linarith
   have hRr : R - dist q c = 2 * r := by rw [hrdef]; ring
   rw [hRr] at hmax
   have hr2 : 2 * r ≤ R := by rw [hrdef]; linarith [dist_nonneg (x := q) (y := c)]
-  have hkey : R * u c ≤ 4 * gradCoeffP_F3C V * M + 4 * r ^ 2 * B := by
+  have hkey : R * u c ≤ 4 * gradCoeffP V * M + 4 * r ^ 2 * B := by
     calc R * u c ≤ 2 * r * u q := hmax
-      _ ≤ 2 * r * (2 * (gradCoeffP_F3C V * M / r) + 2 * (r * B)) :=
+      _ ≤ 2 * r * (2 * (gradCoeffP V * M / r) + 2 * (r * B)) :=
           mul_le_mul_of_nonneg_left huq' (by positivity)
-      _ = 4 * gradCoeffP_F3C V * M + 4 * r ^ 2 * B := by field_simp; ring
+      _ = 4 * gradCoeffP V * M + 4 * r ^ 2 * B := by field_simp; ring
   have hr2' : 4 * r ^ 2 * B ≤ R ^ 2 * B := by
     have : (2 * r) ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ (by positivity) hr2 2
     nlinarith
-  have hkey' : u c ≤ 8 * gradCoeffP_F3C V * M / ρ + ρ * B / 2 := by
-    have h1 : R * u c ≤ 4 * gradCoeffP_F3C V * M + R ^ 2 * B := by linarith
+  have hkey' : u c ≤ 8 * gradCoeffP V * M / ρ + ρ * B / 2 := by
+    have h1 : R * u c ≤ 4 * gradCoeffP V * M + R ^ 2 * B := by linarith
     rw [hRdef] at h1
-    have h2 : u c ≤ (4 * gradCoeffP_F3C V * M + (ρ / 2) ^ 2 * B) / (ρ / 2) := by
+    have h2 : u c ≤ (4 * gradCoeffP V * M + (ρ / 2) ^ 2 * B) / (ρ / 2) := by
       rw [le_div_iff₀ (by positivity)]
       linarith
-    calc u c ≤ (4 * gradCoeffP_F3C V * M + (ρ / 2) ^ 2 * B) / (ρ / 2) := h2
-      _ = 8 * gradCoeffP_F3C V * M / ρ + ρ * B / 2 := by field_simp; ring
+    calc u c ≤ (4 * gradCoeffP V * M + (ρ / 2) ^ 2 * B) / (ρ / 2) := h2
+      _ = 8 * gradCoeffP V * M / ρ + ρ * B / 2 := by field_simp; ring
   change u c ≤ _
   refine hkey'.trans ?_
-  unfold gradConst_F3C
+  unfold gradConst
   have hMρ : 0 ≤ M / ρ := by positivity
   have hρB : 0 ≤ ρ * B := by positivity
-  have : 8 * gradCoeffP_F3C V * M / ρ = 8 * gradCoeffP_F3C V * (M / ρ) := by ring
+  have : 8 * gradCoeffP V * M / ρ = 8 * gradCoeffP V * (M / ρ) := by ring
   rw [this]
   nlinarith
 

@@ -6,16 +6,11 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 open scoped ContDiff
 
 namespace Real.smoothTransition
-
-theorem one_sub (x : ℝ) : Real.smoothTransition (1 - x) = 1 - Real.smoothTransition x := by
-  unfold Real.smoothTransition
-  rw [sub_sub_cancel, add_comm (expNegInvGlue (1 - x)) (expNegInvGlue x)]
-  field_simp [(pos_denom x).ne']
-  ring
 
 @[simp] theorem half : Real.smoothTransition ((2 : ℝ)⁻¹) = (2 : ℝ)⁻¹ := by
   rw [Real.smoothTransition, div_eq_iff (pos_denom _).ne']
@@ -189,7 +184,7 @@ theorem neg {ε : ℝ} (hε : ε ≠ 0) (x : ℝ) : smoothAbs ε (-x) = smoothAb
       field_simp [hε]
       ring
     convert! ((hasDerivAt ε (-y)).comp y (hasDerivAt_neg y)).sub (hasDerivAt ε y) using 1
-    rw [harg, smoothTransition.one_sub]
+    rw [harg, DifferentialGeometry.Analysis.smoothTransition_one_sub]
     ring
   have h := is_const_of_deriv_eq_zero (fun y => (hd y).differentiableAt)
     (fun y => (hd y).deriv) x 0

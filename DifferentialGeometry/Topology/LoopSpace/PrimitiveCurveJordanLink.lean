@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem circleFG_conj_eq_CPP2 {a b : FundamentalGroup Circle (1 : Circle)}
+theorem circleFG_conj_eq {a b : FundamentalGroup Circle (1 : Circle)}
     (h : ConjClasses.mk a = ConjClasses.mk b) : a = b := by
   obtain ⟨c, hc⟩ := isConj_iff.mp (ConjClasses.mk_eq_mk_iff_isConj.mp h)
   apply fundamentalGroupCircleEquivInt.injective
@@ -18,7 +18,7 @@ theorem circleFG_conj_eq_CPP2 {a b : FundamentalGroup Circle (1 : Circle)}
   simp only [map_mul, map_inv]
   rw [mul_comm (fundamentalGroupCircleEquivInt c), mul_assoc, mul_inv_cancel, mul_one]
 
-theorem mk_changeBasepoint_loopDegreeClass_CPP2 {X : Type*} [TopologicalSpace X]
+theorem mk_changeBasepoint_loopDegreeClass {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] (u : freeLoop X) (x : X) (β : Path x (u 0)) :
     ConjClasses.mk (fundamentalGroupChangeBasepoint β (loopDegreeClass u 1)) =
       FreeLoop.conjugacyClass u x := by
@@ -33,7 +33,7 @@ private theorem phi_zero_CPP2 :
   rw [AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero
 
-theorem standardLoop_class_CPP2 :
+theorem standardLoop_class :
     fundamentalGroupCircleEquivInt
       (basedCircleFundamentalGroupClass
         (⟨((AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) : loopCircle ≃ₜ Circle) :
@@ -54,7 +54,7 @@ theorem standardLoop_class_CPP2 :
   rw [h, fundamentalGroupCircleEquivInt_map_addCircle,
     fundamentalGroupUnitAddCircleEquivInt_generator]
 
-theorem circleClass_of_lift_CPP2 (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (hF : Continuous F)
+theorem circleClass_of_lift (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (hF : Continuous F)
     (p : ℤ) (hlift : ∀ t : ℝ, u (t : loopCircle) = Circle.exp (2 * Real.pi * F t))
     (hshift : ∀ t, F (t + 1) = F t + p) (β : Path (1 : Circle) (u 0)) :
     fundamentalGroupCircleEquivInt (fundamentalGroupChangeBasepoint β (loopDegreeClass u 1)) =
@@ -68,37 +68,37 @@ theorem circleClass_of_lift_CPP2 (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (
   have hρlift : ∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle) := by
     intro t
     change _ = φ.symm (u t)
-    rw [hlift t, ← coe_mk_eq_exp_CPP2]
+    rw [hlift t, ← coe_mk_eq_exp]
     exact (φ.symm_apply_apply _).symm
   have hconj := FreeLoop.conjugacyClass_comp_of_lift_intShift
     (φ : C(loopCircle, Circle)) ρ F hF p hρlift (fun t => by rw [hshift]) (1 : Circle)
   rw [← huρ] at hconj
   have h1 : ConjClasses.mk (fundamentalGroupChangeBasepoint β (loopDegreeClass u 1)) =
       ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 ^ p) := by
-    rw [mk_changeBasepoint_loopDegreeClass_CPP2, hconj]
-  have h2 := circleFG_conj_eq_CPP2 h1
+    rw [mk_changeBasepoint_loopDegreeClass, hconj]
+  have h2 := circleFG_conj_eq h1
   have hg : FreeLoop.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 =
       basedCircleFundamentalGroupClass
         (⟨(φ : C(loopCircle, Circle)), phi_zero_CPP2⟩ : basedCircleLoop (1 : Circle)) := by
-    apply circleFG_conj_eq_CPP2
+    apply circleFG_conj_eq
     have := FreeLoop.conjugacyClass_eq_mk_circleToPath (φ : C(loopCircle, Circle)) (1 : Circle)
       (⟨(φ : C(loopCircle, Circle)), phi_zero_CPP2⟩ : basedCircleLoop (1 : Circle))
       (ContinuousMap.Homotopic.refl _)
     exact this
-  rw [h2, hg, map_zpow, standardLoop_class_CPP2, ← ofAdd_zsmul]
+  rw [h2, hg, map_zpow, standardLoop_class, ← ofAdd_zsmul]
   simp
 
-theorem exists_lift_CPP2 (u : C(loopCircle, Circle)) :
+theorem exists_lift_with_integer_shift (u : C(loopCircle, Circle)) :
     ∃ (F : ℝ → ℝ) (p : ℤ), Continuous F ∧
       (∀ t : ℝ, u (t : loopCircle) = Circle.exp (2 * Real.pi * F t)) ∧
       ∀ t, F (t + 1) = F t + p := by
   let φ : loopCircle ≃ₜ Circle := AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0)
-  obtain ⟨F, p, hF, hs⟩ := exists_real_lift_with_integer_shift
+  obtain ⟨F, p, hF, hs⟩ := DifferentialGeometry.Topology.exists_real_lift_with_integer_shift
     ((φ.symm : C(Circle, loopCircle)).comp u)
   refine ⟨F, p, F.continuous, fun t => ?_, hs⟩
   have := hF t
   change (F t : loopCircle) = φ.symm (u t) at this
-  rw [← coe_mk_eq_exp_CPP2]
+  rw [← coe_mk_eq_exp]
   rw [this]
   exact (φ.apply_symm_apply (u t)).symm
 
@@ -109,7 +109,7 @@ private theorem map_loopDegreeClass_CPP2 {X Y : Type*} [TopologicalSpace X] [Top
   rw [intLoop_one, intLoop_one]
   rfl
 
-theorem torusClass_of_lifts_CPP2 (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
+theorem torusClass_of_lifts (γ : freeLoop DifferentialGeometry.Topology.Torus) (F₁ F₂ : ℝ → ℝ)
     (hF₁ : Continuous F₁) (hF₂ : Continuous F₂) (p q : ℤ)
     (hl₁ : ∀ t : ℝ, (γ (t : loopCircle)).1 = Circle.exp (2 * Real.pi * F₁ t))
     (hl₂ : ∀ t : ℝ, (γ (t : loopCircle)).2 = Circle.exp (2 * Real.pi * F₂ t))
@@ -125,7 +125,7 @@ theorem torusClass_of_lifts_CPP2 (γ : freeLoop DifferentialGeometry.Topology.To
           Multiplicative.ofAdd n := by
     intro f F hF n hl hs β'
     rw [map_loopDegreeClass_CPP2]
-    exact circleClass_of_lift_CPP2 (f.comp γ) F hF n hl hs β'
+    exact circleClass_of_lift (f.comp γ) F hF n hl hs β'
   have h1 := key ContinuousMap.fst F₁ hF₁ p hl₁ hs₁ (β.map continuous_fst)
   have h2 := key ContinuousMap.snd F₂ hF₂ q hl₂ hs₂ (β.map continuous_snd)
   have nat₁ := congrArg (fun m => m (loopDegreeClass γ 1))

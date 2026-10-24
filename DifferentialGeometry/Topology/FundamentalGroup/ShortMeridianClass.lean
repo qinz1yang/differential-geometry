@@ -77,7 +77,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem isCoprime_of_map_eq_CPA3
+theorem isCoprime_of_map_eq
     (ρ : Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ)
     (w : Multiplicative ℤ × Multiplicative ℤ) (hw : ρ w = (Multiplicative.ofAdd 1, 1)) :
     IsCoprime w.1.toAdd w.2.toAdd := by
@@ -97,7 +97,7 @@ theorem isCoprime_of_map_eq_CPA3
   simp only [toAdd_mul, toAdd_zpow, toAdd_ofAdd, smul_eq_mul] at this
   linarith
 
-theorem slope_injective_CPA3 {a b : ℤ} (hab : IsCoprime a b) :
+theorem slope_injective {a b : ℤ} (hab : IsCoprime a b) :
     Function.Injective (Circle.slopeContinuousMap ![a, b]) := by
   obtain ⟨r, s, hrs⟩ := hab
   intro z u h

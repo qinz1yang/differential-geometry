@@ -15,31 +15,31 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 section Basic
 variable {M : Type u} [TopologicalSpace M]
 
-def IncInj_CPC {S S' : Set M} (h : S ⊆ S') : Prop :=
+def inclusionInjective {S S' : Set M} (h : S ⊆ S') : Prop :=
   ∀ x : S, Function.Injective (FundamentalGroup.map (inclusionMap h) x)
 
-theorem inclusionMap_comp_CPC {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') :
+theorem inclusionMap_comp {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') :
     inclusionMap (h1.trans h2) = (inclusionMap h2).comp (inclusionMap h1) := rfl
 
-theorem injective_inclusion_trans_CPC {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') (x : S)
+theorem injective_inclusion_trans {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') (x : S)
     (hf : Function.Injective (FundamentalGroup.map (inclusionMap h1) x))
     (hg : Function.Injective (FundamentalGroup.map (inclusionMap h2) (inclusionMap h1 x))) :
     Function.Injective (FundamentalGroup.map (inclusionMap (h1.trans h2)) x) := by
-  rw [inclusionMap_comp_CPC h1 h2, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  rw [inclusionMap_comp h1 h2, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact hg.comp hf
 
-theorem injective_inclusion_self_CPC {S : Set M} (h : S ⊆ S) (x : S) :
+theorem injective_inclusion_self {S : Set M} (h : S ⊆ S) (x : S) :
     Function.Injective (FundamentalGroup.map (inclusionMap h) x) :=
   injective_fundamentalGroup_map_of_leftInverse (inclusionMap h) (inclusionMap h)
     (fun _ => rfl) x
 
-theorem injective_inner_inclusion_CPC {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') (x : S)
+theorem injective_inner_inclusion {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') (x : S)
     (hf : Function.Injective (FundamentalGroup.map (inclusionMap (h1.trans h2)) x)) :
     Function.Injective (FundamentalGroup.map (inclusionMap h1) x) := by
-  rw [inclusionMap_comp_CPC h1 h2] at hf
+  rw [inclusionMap_comp h1 h2] at hf
   exact DifferentialGeometry.Topology.injective_inner_of_composite _ _ x hf
 
-theorem injective_iff_homeo2_CPC {Y Y' Z Z' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
+theorem injective_iff_homeo2 {Y Y' Z Z' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
     [TopologicalSpace Z] [TopologicalSpace Z'] (e : Y ≃ₜ Y') (e' : Z ≃ₜ Z') (f : C(Y, Z))
     (g : C(Y', Z')) (hfg : ∀ y, e' (f y) = g (e y)) (y : Y) :
     Function.Injective (FundamentalGroup.map f y) ↔

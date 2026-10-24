@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem two_max_lt_of_scaleK_P6FQ {n C R Q : ℝ} (hn : max 245 (2 * C) < n + 1) (hR : 0 < R)
+theorem two_max_lt_of_scaleK {n C R Q : ℝ} (hn : max 245 (2 * C) < n + 1) (hR : 0 < R)
     (hRQ : R ≤ Q) : 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R) < (n + 1) * max (n + 1) Q := by
   have h245 : (245 : ℝ) < n + 1 := lt_of_le_of_lt (le_max_left _ _) hn
   have h2C : 2 * C < n + 1 := lt_of_le_of_lt (le_max_right _ _) hn
@@ -34,7 +34,7 @@ theorem two_max_lt_of_scaleK_P6FQ {n C R Q : ℝ} (hn : max 245 (2 * C) < n + 1)
       mul_le_mul_of_nonneg_left hM1 hn0.le
     nlinarith
 
-theorem sepWK_of_scaleK_final_P6FQ {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q R : ℕ → ℝ}
+theorem sepWK_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q R : ℕ → ℝ}
     {σ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -52,9 +52,9 @@ theorem sepWK_of_scaleK_final_P6FQ {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q
   intro i hi b _
   have hnN : (N : ℝ) ≤ n := by exact_mod_cast hn
   have hlt : max 245 (2 * C) < (n : ℝ) + 1 := by linarith
-  exact (two_max_lt_of_scaleK_P6FQ hlt (hRpos n) (hRQ n)).trans_le (hscaleK n i hi b)
+  exact (two_max_lt_of_scaleK hlt (hRpos n) (hRQ n)).trans_le (hscaleK n i hi b)
 
-theorem hdistC_final_of_scaleK_P6FQ {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_scaleK {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (σ n : ℝ) ∧
@@ -107,8 +107,8 @@ theorem hdistC_final_of_scaleK_P6FQ {K : ℕ → RetainedCoreHistory.{u}}
                 ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
-  have hpin := hpin_of_hpinX_P6HP (fun n => (K n).toHistory) a₀ (fun n => (ha₀ n).le)
-    (fun n => ObservedHistory.hiActive_of_records_P6HP (K n).toHistory (recordsF n) (ha₀ n)
+  have hpin := hpin_of_hpinX (fun n => (K n).toHistory) a₀ (fun n => (ha₀ n).le)
+    (fun n => ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n)
       (hHI n))
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono hR1
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -123,9 +123,9 @@ theorem hdistC_final_of_scaleK_P6FQ {K : ℕ → RetainedCoreHistory.{u}}
       linarith [hT₀a n]
     · filter_upwards [hwin B hB0] with n hn
       linarith [hT₀a n]
-  exact hdistC_of_sep_pin_final_P6DC2 (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1)
+  exact riemannianEDist_le_add_of_separation (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1)
     (fun n => (hfin n).2) rfl σ y R (fun _ => rfl) hRpos (le_refl (0 : ℝ)) hpin Tn aSeed haT
     hsT has pT seedTrace (fun _ => 1) L hL hroom htime hsmall hclock hRr recordsK hcanK hacc
-    hrad hord hT₀ (sepWK_of_scaleK_final_P6FQ recordsK hscaleK hRpos hRQ)
+    hrad hord hT₀ (sepWK_of_scaleK recordsK hscaleK hRpos hRQ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

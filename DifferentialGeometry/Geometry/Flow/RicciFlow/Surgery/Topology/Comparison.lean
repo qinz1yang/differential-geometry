@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
 import DifferentialGeometry.Topology.ThreeManifold.Homology
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegion
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -12,7 +13,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem riemannianCurveLength_eq_zero_of_apply_eq_const
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -20,7 +20,6 @@ theorem riemannianCurveLength_eq_zero_of_apply_eq_const
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} {q : M}
     (h : ∀ t ∈ Icc a b, γ t = q) : riemannianCurveLength g γ a b = 0 := by
   exact DifferentialGeometry.Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
-
 
 namespace GeometricCutoffRecord
 

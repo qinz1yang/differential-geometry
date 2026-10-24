@@ -13,9 +13,9 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology
+open Set Filter _root_.Topology
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -132,7 +132,7 @@ theorem BoundedGeometryNormalChartData.source_stay
     have hwz : dist w (z n) < eta := by linarith
     have hsegInt : segment Real w (z n) ⊆ interior (C0 alpha) := by
       refine (segment_subset_closedBall_right w (z n)).trans ?_
-      exact (Metric.closedBall_subset_closedBall hwz.le).trans (hbuffer n)
+      exact (_root_.Metric.closedBall_subset_closedBall hwz.le).trans (hbuffer n)
     obtain ⟨hRad, _hMaps⟩ :=
       hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf
         (kn n) alpha

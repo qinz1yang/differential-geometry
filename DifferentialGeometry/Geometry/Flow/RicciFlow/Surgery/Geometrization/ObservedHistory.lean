@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +11,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
-structure HistoryEndpointInputs (H : ObservedHistory.{u}) where
+structure HistoryReconstruction (H : ObservedHistory.{u}) where
   completion : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition
   reconstruction : (i : Fin H.eventCount) → OrientedEventReconstruction
     (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
@@ -20,10 +22,10 @@ structure HistoryEndpointInputs (H : ObservedHistory.{u}) where
     0 < (reconstruction i).data.sphereProducts w →
       Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})
 
-namespace HistoryEndpointInputs
+namespace HistoryReconstruction
 variable {H : ObservedHistory.{u}}
 
-theorem stages (K : HistoryEndpointInputs H)
+theorem stages (K : HistoryReconstruction H)
     (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold)
     (j : Fin (H.eventCount + 1)) :
     ComponentsGeometrize (H.stage j).toClosedOrientedManifold := by
@@ -43,7 +45,7 @@ theorem initial_map {P : OrientedThreeStage.{u}} {g : P.Metric}
     (initialOrientedDiffeomorph A).val = A.map := rfl
 
 theorem initial {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (K : HistoryEndpointInputs H) (A : InitialIdentification P g H)
+    (K : HistoryReconstruction H) (A : InitialIdentification P g H)
     (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
     ComponentsGeometrize P.toClosedOrientedManifold :=
   componentsGeometrize_of_orientedDiffeomorph (initialOrientedDiffeomorph A)
@@ -51,7 +53,7 @@ theorem initial {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem geometrizes (M : ConnectedClosedOrientedManifold.{u} 3)
     {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (K : HistoryEndpointInputs H)
+    (K : HistoryReconstruction H)
     (A : InitialIdentification
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
     (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
@@ -62,7 +64,7 @@ theorem geometrizes (M : ConnectedClosedOrientedManifold.{u} 3)
 
 theorem terminal (M : ConnectedClosedOrientedManifold.{u} 3)
     {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (K : HistoryEndpointInputs H)
+    (K : HistoryReconstruction H)
     (A : InitialIdentification
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
     (empty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) : Geometrizes M := by
@@ -70,17 +72,17 @@ theorem terminal (M : ConnectedClosedOrientedManifold.{u} 3)
   exact K.geometrizes M A (componentsGeometrize_of_isEmpty _)
 
 def atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    HistoryEndpointInputs (ObservedHistory.atZero P g) where
+    HistoryReconstruction (ObservedHistory.atZero P g) where
   completion i := Fin.elim0 i
   reconstruction i := Fin.elim0 i
   discarded i := Fin.elim0 i
   cycles i := Fin.elim0 i
 
-end HistoryEndpointInputs
+end HistoryReconstruction
 
 def ObservedTopologySupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
-  ∀ (b : ℝ) (hb : 0 ≤ b), Nonempty (HistoryEndpointInputs (T.observe b hb))
+  ∀ (b : ℝ) (hb : 0 ≤ b), Nonempty (HistoryReconstruction (T.observe b hb))
 
 def LateComponentSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=

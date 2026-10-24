@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
 
 noncomputable section
 
@@ -59,7 +60,7 @@ theorem continuous_third : Continuous (third : Triple n → BoundaryH n) :=
   (continuous_snd.comp continuous_snd).comp continuous_subtype_val
 
 theorem continuous_bratioB : Continuous (fun p : BoundaryH n × BoundaryH n => bratioB p.1 p.2) :=
-  (continuous_lorB_pair.comp
+  (ContinuousAction.continuous_lorB_pair.comp
     ((isEmbedding_val.continuous.comp continuous_fst).prodMk
       (isEmbedding_val.continuous.comp continuous_snd))).neg
 
@@ -151,7 +152,7 @@ theorem exists_subsequence_of_triples {g : ℕ → PO n 1} {t : ℕ → Triple n
     (hg : Tendsto (fun j => act hn (g j) (t j)) atTop (𝓝 q)) :
     ∃ (a : PO n 1) (r : ℕ → ℕ), StrictMono r ∧ Tendsto (g ∘ r) atTop (𝓝 a) := by
   let := poMulAction hn
-  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space_PO hn
+  let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space hn
   let o : HUpper n := basepointH
   let B : ℝ := dist o (center p) + dist (center q) o
   have hlim : Tendsto (fun j => dist o (center (t j)) + dist (center (act hn (g j) (t j))) o)

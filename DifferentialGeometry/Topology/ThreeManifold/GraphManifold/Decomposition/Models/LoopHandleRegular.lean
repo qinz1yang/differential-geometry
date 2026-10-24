@@ -12,12 +12,12 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
   classical
   have hz' := loopHandleDefining_zero.mp hz
   have ht := hz'.1
-  let x := loopActualHandleChart.symm (loopCircleSection z)
-  have hxs : x ∈ loopActualHandleChart.source := loopActualHandleChart.symm.map_source ht
+  let x := loopHandleChart.symm (loopCircleSection z)
+  have hxs : x ∈ loopHandleChart.source := loopHandleChart.symm.map_source ht
   have hbounds := loopHandleDefining_zero_bounds hz
-  have hxv : loopActualHandleChart x = loopCircleSection z :=
-    loopActualHandleChart.right_inv ht
-  have hxd : loopActualHandleChart x ∈ loopCircleDomain := by
+  have hxv : loopHandleChart x = loopCircleSection z :=
+    loopHandleChart.right_inv ht
+  have hxd : loopHandleChart x ∈ loopCircleDomain := by
     rw [hxv]
     exact loopCircleSection_domain z
   have hxp : 0 < ‖x.1‖ := by
@@ -30,7 +30,7 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
       · rfl
     have hf := loopHandleRotation_first hxs 1
     rw [hrot] at hf
-    change sphereFirst (loopActualHandleChart x) =
+    change sphereFirst (loopHandleChart x) =
       ((Real.sqrt 2)⁻¹ * zoneRatio (1/16) ‖x.1‖ (zoneHeight ‖x.1‖ x.2) * ‖x.1‖) •
         ((1 : Circle) : ℂ) at hf
     rw [he,norm_zero,mul_zero,zero_smul] at hf
@@ -38,13 +38,13 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
   let T := Real.smoothTransition (16*(x.2+3/16))*Real.smoothTransition (16*(19/16-x.2))
   have hT : 0 < T := loopHandleProfile_zero_time hz'.2
   let a : ℝ → ModelSpace := fun r => (r • x.1,x.2)
-  let f : ℝ → SphereCarrier.{0} := fun r => loopActualHandleChart (a r)
+  let f : ℝ → SphereCarrier.{0} := fun r => loopHandleChart (a r)
   have hr : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ModelSpace) ∞ a :=
     ((contDiff_id.smul contDiff_const).prodMk contDiff_const).contMDiff
   have hf : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ f 1 := by
     have h1 : a 1 = x := by simp only [a,one_smul]
-    exact (loopActualHandleChart.contMDiffOn_toFun.contMDiffAt
-      (loopActualHandleChart.open_source.mem_nhds (h1.symm ▸ hxs))).comp 1 hr.contMDiffAt
+    exact (loopHandleChart.contMDiffOn_toFun.contMDiffAt
+      (loopHandleChart.open_source.mem_nhds (h1.symm ▸ hxs))).comp 1 hr.contMDiffAt
   have hf1 : f 1 = loopCircleSection z := by simp only [f, a, one_smul, hxv]
   have hd1 : f 1 ∈ loopCircleDomain := by simpa only [f, a, one_smul] using hxd
   have hn : ∀ᶠ r in 𝓝 (1 : ℝ), f r ∈ loopCircleDomain :=
@@ -88,21 +88,21 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
         _ = r := mul_one r
         _ ≤ 11/10 := le_of_lt hb.2
         _ ≤ 9/8 := by norm_num1
-    have hrs : a r ∈ loopActualHandleChart.source := by
-      rw [loopActualHandleChart_source]
-      have hh : x ∈ zoneDomain := by rwa [loopActualHandleChart_source] at hxs
+    have hrs : a r ∈ loopHandleChart.source := by
+      rw [loopHandleChart_source]
+      have hh : x ∈ zoneDomain := by rwa [loopHandleChart_source] at hxs
       exact ⟨lt_of_le_of_lt hsmall (by norm_num1),hh.2⟩
     have hqr : q r = ⟨f r,hd⟩ := by
       apply Subtype.ext
       exact ite_eq_left hd
-    have hct : loopCircleSection (c r) ∈ loopActualHandleChart.target := by
+    have hct : loopCircleSection (c r) ∈ loopHandleChart.target := by
       change loopCircleSection (loopCircleProjection (q r)) ∈ _
       rw [hqr,loopHandleRotation_section hrs hd]
-      exact loopActualHandleChart.map_source (loopHandleRotation_source hrs 1)
+      exact loopHandleChart.map_source (loopHandleRotation_source hrs 1)
     rw [loopHandleDefining_target hct]
-    change loopHandleProfile ‖(loopActualHandleChart.symm
+    change loopHandleProfile ‖(loopHandleChart.symm
       (loopCircleSection (loopCircleProjection (q r)))).1‖
-      (loopActualHandleChart.symm (loopCircleSection (loopCircleProjection (q r)))).2 = _
+      (loopHandleChart.symm (loopCircleSection (loopCircleProjection (q r)))).2 = _
     rw [hqr,loopHandleRotation_inverse_norm hrs hd,loopHandleRotation_inverse_time hrs hd]
     change -1 + Real.smoothTransition (8*(5/4-‖(a r).1‖)) *
       (Real.smoothTransition (16*((a r).2+3/16))*

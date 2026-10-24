@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarAp
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

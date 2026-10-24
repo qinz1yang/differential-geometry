@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalLimit
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -41,7 +43,7 @@ private theorem scaleMetric_mul_eq_O67 {M : Type*} [TopologicalSpace M] [Charted
   rw [habc]
   ring
 
-theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
+theorem exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -210,7 +212,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
   have hbuffer₂ :=
-    RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
+    RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => hW (f (k m))) hqy hθ₂ (fun m => htrace m (k m) (hk.id_le m))
@@ -260,7 +262,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
         (add_le_add le_rfl hm.le) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    exists_nonnegative_local_flow_with_comparison_kcan_O23
+    exists_nonnegative_local_flow_with_comparison_kcan
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim hPhi (fun m => hpinch _)
@@ -271,7 +273,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O67
+theorem exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -394,7 +396,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O6
     change (M.domain (ψ n)).compSubseq ψ hψ n = _
     rw [hcanonical (ψ n)]
     rfl
-  exact exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
+  exact exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
     H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀ hKv
     hvw hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1) hD

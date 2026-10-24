@@ -16,33 +16,33 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-def IncomingBackwardNeck.sliceChart_NK (B : IncomingBackwardNeck H i neck r) :
+def IncomingBackwardNeck.sliceChart (B : IncomingBackwardNeck H i neck r) :
     C(neckBuffer δ, (H.stage i.castSucc).Carrier) :=
   B.stageChart i le_rfl (sub_lt_self _ (pow_pos B.radius_pos 2))
 
-def IncomingBackwardNeck.sliceHeight_NK (B : IncomingBackwardNeck H i neck r) :
+def IncomingBackwardNeck.sliceHeight (B : IncomingBackwardNeck H i neck r) :
     (H.stage i.castSucc).Carrier → ℝ :=
-  chartHeight_NK (B.sliceChart_NK : neckBuffer δ → (H.stage i.castSucc).Carrier)
+  chartHeight (B.sliceChart : neckBuffer δ → (H.stage i.castSucc).Carrier)
 
-def IncomingBackwardNeck.sliceMetric_NK (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
+def IncomingBackwardNeck.sliceMetric (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
     SmoothRiemannianMetric ThreeModel (H.stage i.castSucc).Carrier :=
   scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2))
     ((H.event i).incoming.flow.base.metric s)
 
-theorem IncomingBackwardNeck.slice_band_estimates_NK (B : IncomingBackwardNeck H i neck r)
+theorem IncomingBackwardNeck.slice_band_estimates (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
-      IsOpen (Set.range B.sliceChart_NK) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight_NK (Set.range B.sliceChart_NK) ∧
+      IsOpen (Set.range B.sliceChart) ∧
+      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       closure {p : (H.stage i.castSucc).Carrier |
-          p ∈ Set.range B.sliceChart_NK ∧ |B.sliceHeight_NK p| < 20} ⊆
-        Set.range B.sliceChart_NK ∧
-      (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p| < 20 →
-        3 / 5 ≤ metricScalarAt (B.sliceMetric_NK s) p) ∧
-      (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p| < 20 →
+          p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p| < 20} ⊆
+        Set.range B.sliceChart ∧
+      (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
+        3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
+      (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
         ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight_NK p w) ^ 2 ≤
-            2 * (B.sliceMetric_NK s).inner p w w) := by
+          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+            2 * (B.sliceMetric s).inner p w w) := by
   have hr2 : 0 < r ^ 2 := pow_pos B.radius_pos 2
   have hlt : H.time i.castSucc < H.time i.succ := (H.event i).incoming.lt
   refine ⟨min (r ^ 2 / 2) (H.time i.succ - H.time i.castSucc), lt_min (by positivity)
@@ -68,40 +68,40 @@ theorem IncomingBackwardNeck.slice_band_estimates_NK (B : IncomingBackwardNeck H
   have ha : H.time i.succ - r ^ 2 < H.time i.succ := sub_lt_self _ hr2
   have hslab := B.metric_on_slab i le_rfl ha v ⟨by linarith, hv0⟩ (by rw [hsv]; exact hs1'')
     (by rw [hsv]; exact hs2)
-  refine chart_band_estimates_NK (B.stageChart_smooth i le_rfl ha) h20 (B.sliceMetric_NK s)
+  refine chart_band_estimates (B.stageChart_smooth i le_rfl ha) h20 (B.sliceMetric s)
     (B.metric v) ?_ (a := 3 / 5) (C := 2) ?_ ?_
   · intro x V W
     change _ = (scaleMetric _ _ _).inner _ _ _
     rw [scaleMetric_inner, hslab x V W, hsv]
   · intro x hx
-    exact (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (abs_le.mp (hx.le.trans h20))).1
+    exact (B.band_cyl hk hδ v ⟨hvhalf, hv0.le⟩ x (abs_le.mp (hx.le.trans h20))).1
   · intro x hx w
-    exact (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (abs_le.mp (hx.le.trans h20))).2 w
+    exact (B.band_cyl hk hδ v ⟨hvhalf, hv0.le⟩ x (abs_le.mp (hx.le.trans h20))).2 w
 
-theorem IncomingBackwardNeck.slice_band_estimates_half_NK (B : IncomingBackwardNeck H i neck r)
+theorem IncomingBackwardNeck.slice_band_estimates_half (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
-      IsOpen (Set.range B.sliceChart_NK) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight_NK (Set.range B.sliceChart_NK) ∧
+      IsOpen (Set.range B.sliceChart) ∧
+      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       closure {p : (H.stage i.castSucc).Carrier |
-          p ∈ Set.range B.sliceChart_NK ∧ |B.sliceHeight_NK p| < 20} ⊆
-        Set.range B.sliceChart_NK ∧
-      (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p| < 20 →
-        1 / 2 ≤ metricScalarAt (B.sliceMetric_NK s) p) ∧
-      (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p| < 20 →
+          p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p| < 20} ⊆
+        Set.range B.sliceChart ∧
+      (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
+        1 / 2 ≤ metricScalarAt (B.sliceMetric s) p) ∧
+      (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
         ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight_NK p w) ^ 2 ≤
-            4 * (B.sliceMetric_NK s).inner p w w) := by
-  obtain ⟨d, hd, h⟩ := B.slice_band_estimates_NK hk hδ
+          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+            4 * (B.sliceMetric s).inner p w w) := by
+  obtain ⟨d, hd, h⟩ := B.slice_band_estimates hk hδ
   refine ⟨d, hd, fun s hs1 hs2 => ?_⟩
   obtain ⟨h1, h2, h3, h4, h5⟩ := h s hs1 hs2
   refine ⟨h1, h2, h3, fun p hp hz => (by norm_num : (1 : ℝ) / 2 ≤ 3 / 5).trans (h4 p hp hz),
     fun p hp hz w => ?_⟩
   have := h5 p hp hz w
-  have h0 := metric_inner_self_nonneg (B.sliceMetric_NK s) p w
+  have h0 := metric_inner_self_nonneg (B.sliceMetric s) p w
   linarith
 
-theorem GeometricCutoffRecord.two_le_order_NK {p : CutoffParameters}
+theorem GeometricCutoffRecord.two_le_order {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) (α : (H.event i).transition.trace.tubes.Index) :
     2 ≤ R.order α :=
   (by omega : 2 ≤ p.modelOrder + 6).trans ((le_max_left _ _).trans (R.order_lower α))

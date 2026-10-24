@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G'] [FiniteDimensional ℝ G']
 
-theorem lfr05_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
+theorem exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
     {Y : Type*} (j : M → Y) {f : Y → G} {φ : G → G'} {β : G → ℝ}
     {F : ℝ × M → G} (hF : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) (r + 1) F)
     (hφ : ContDiff ℝ (r + 1) φ) (hβ : ContDiff ℝ (r + 1) β)
@@ -64,7 +64,7 @@ theorem lfr05_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
     rw [← image_image j (Φ 0 1), hbimg 0 1, hpre, image_preimage_eq_inter_range, inter_eq_left]
     exact fun y hy => henc y hy.1 hy.2.ge
 
-theorem lfr05_point_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
+theorem point_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
     {Y : Type*} (j : M → Y) {f : Y → G'} {F : ℝ × M → G'}
     (hF : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G') (r + 1) F) (hF1 : ∀ x, F (1, x) = f (j x))
     (htrans : ∀ q : ℝ × M, F q = 0 → Surjective (mfderiv I 𝓘(ℝ, G') (fun y => F (q.1, y)) q.2))
@@ -73,7 +73,7 @@ theorem lfr05_point_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
     ∃ (K : Set M) (Φ : M ≃ₘ^r⟮I, I⟯ M), IsCompact K ∧ K ⊆ N ∧ (∀ x ∉ K, Φ x = x) ∧
       (fun x => j (Φ x)) '' {x | F (0, x) = 0} = {y | f y = 0} := by
   obtain ⟨K, Φ, hK, hKN, hid, himg, -⟩ :=
-    lfr05_exists_isotopy_image_source_fibre (φ := id) (β := fun _ => (1 : ℝ)) hr j hF contDiff_id
+    exists_isotopy_image_source_fibre (φ := id) (β := fun _ => (1 : ℝ)) hr j hF contDiff_id
       contDiff_const hF1 (fun q h0 _ => htrans q h0) (fun q _ h1 => absurd h1 one_ne_zero) hS
       (fun q h0 _ => hWS q h0) hN hSN (fun y h0 _ => henc y h0)
   refine ⟨K, Φ, hK, hKN, hid, ?_⟩

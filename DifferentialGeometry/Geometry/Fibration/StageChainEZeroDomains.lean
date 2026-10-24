@@ -32,8 +32,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02ChainE.zsp02_inputs_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.inputs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ Ĉ.E ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
@@ -51,76 +51,76 @@ theorem Gaf02ChainE.zsp02_inputs_ZSP35
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := Ĉ.toChain.numbers
   obtain ⟨Hd, hHd, hder⟩ := Ĉ.toChain.stage_derivative_lt.2.2
   have hT0 : 0 < T := by nlinarith
-  refine ⟨Ĉ.toChain.stage_smooth.2.2, Ĉ.toChain.globalMap_smooth_EDPE, ?_,
-    fun k p => (Ĉ.zsp01_ZE_GAF8 k p).2.2.1, ⟨Hd, by linarith, hder⟩, he⟩
+  refine ⟨Ĉ.toChain.stage_smooth.2.2, Ĉ.toChain.globalMap_smooth, ?_,
+    fun k p => (Ĉ.zeroBlock_stageOutput_close_of_chain k p).2.2.1, ⟨Hd, by linarith, hder⟩, he⟩
   rw [div_lt_iff₀ hT0]
   nlinarith
 
-theorem Gaf02ChainE.zsp02_domain_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.zeroDomain_isCompact_and_defined
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
-    IsCompact (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
+    IsCompact (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
     (∃ Ψ : X ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ X,
       Ψ '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+        zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
       Ψ '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-        zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-    frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) =
-      zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+        zspFace P.toLocalChartFamily P.zero k Ĉ.E) ∧
+    frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) =
+      zspFace P.toLocalChartFamily P.zero k Ĉ.E ∧
     closedBall (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         ((381 / 1000 - e) * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
-      interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-    zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆
+      interior (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
+    zspDomain P.toLocalChartFamily P.zero k Ĉ.E ⊆
       ball (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         ((402 / 1000 + e) * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∧
-    (∀ z ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E,
+    (∀ z ∈ zspFace P.toLocalChartFamily P.zero k Ĉ.E,
       |(P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z - 2 / 5| < 1 / 500) ∧
-    ∃ O : Set X, IsOpen O ∧ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆ O ∧
+    ∃ O : Set X, IsOpen O ∧ zspFace P.toLocalChartFamily P.zero k Ĉ.E ⊆ O ∧
       (∀ z ∈ O, 99 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
           (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd ∧
         ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
           (fun y => ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ∧
-        (z ∈ zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ↔
+        (z ∈ zspDomain P.toLocalChartFamily P.zero k Ĉ.E ↔
           ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
             (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 ≤ 0)) ∧
-      ∀ z ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E, mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
+      ∀ z ∈ zspFace P.toLocalChartFamily P.zero k Ĉ.E, mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
         (fun y => ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ≠ 0 := by
-  obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.zsp02_inputs_ZSP35
-  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := zsp02_kernel_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hf hF
+  obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.inputs
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := exists_zero_domain_diffeomorphism P.toLocalChartFamily P.zero k Ĉ.E hf hF
     hδ₀ (hZE k) hHd hder hεr he
-  exact ⟨h1, h2, h3, h4, h5, h6, zsp_defining_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀
+  exact ⟨h1, h2, h3, h4, h5, h6, zsp_defining P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀
     (hZE k) hHd hder hεr he⟩
 
 theorem Gaf02ChainE.zsp02_ZB_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     (k : P.zero.finite_centres.toFinset) :
     closedBall (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         (38 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
-      interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-    zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆
+      interior (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
+    zspDomain P.toLocalChartFamily P.zero k Ĉ.E ⊆
       ball (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         (42 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) := by
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨-, -, -, h4, h5, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
-  exact ⟨(closedBall_subset_closedBall (by nlinarith)).trans h4,
-    h5.trans (ball_subset_ball (by nlinarith))⟩
+  obtain ⟨-, -, -, h4, h5, -⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
+  exact ⟨(_root_.Metric.closedBall_subset_closedBall (by nlinarith)).trans h4,
+    h5.trans (_root_.Metric.ball_subset_ball (by nlinarith))⟩
 
-theorem Gaf02ChainE.zsp02_disjoint_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.disjoint
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {k k' : P.zero.finite_centres.toFinset} (hkk : k ≠ k') :
-    Disjoint (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-      (zspDomain_ZSP35 P.toLocalChartFamily P.zero k' Ĉ.E) := by
+    Disjoint (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
+      (zspDomain P.toLocalChartFamily P.zero k' Ĉ.E) := by
   obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
   have hsub : ∀ j : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero j Ĉ.E ⊆
+      zspDomain P.toLocalChartFamily P.zero j Ĉ.E ⊆
         ball j.1 (P.zero.zero j.1 ((Set.Finite.mem_toFinset _).mp j.2)).radius := fun j => by
     have hR := (P.zero.zero j.1 ((Set.Finite.mem_toFinset _).mp j.2)).radius_pos
-    obtain ⟨-, -, -, -, h5, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr j
+    obtain ⟨-, -, -, -, h5, -⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr j
     intro z hz
     have h6 := h5 hz
     rw [mem_ball] at h6 ⊢
@@ -133,10 +133,10 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem Gaf02ChainE.zsp02_types_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02ChainE.zeroDomain_types
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     (CompactModelSublevel oM (P.N (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).model)
         {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5} ∨
@@ -148,26 +148,26 @@ theorem Gaf02ChainE.zsp02_types_ZSP35
         {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5} ∨
       KleinSoulCoreSublevel (P.N (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).model)
         {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5}) ∧
-    Nonempty (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
+    Nonempty (zspDomain P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
       {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5}) ∧
-    ((zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
-        zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
-      Nonempty (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ Metric.sphere (0 : E3) 1) ∨
-      Nonempty (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
+    ((zspFace P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
+        zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
+      Nonempty (zspFace P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ Metric.sphere (0 : E3) 1) ∨
+      Nonempty (zspFace P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
         (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) ∧
-    ((zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E).Nonempty →
-      IsCompact (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-      IsConnected (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) := by
+    ((zspFace P.toLocalChartFamily P.zero k Ĉ.E).Nonempty →
+      IsCompact (zspFace P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      IsConnected (zspFace P.toLocalChartFamily P.zero k Ĉ.E)) := by
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   have ha : (2 / 5 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 := ⟨by norm_num, by norm_num⟩
-  obtain ⟨-, ⟨Ψ, hΨ1, hΨ2⟩, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
+  obtain ⟨-, ⟨Ψ, hΨ1, hΨ2⟩, -⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
   have hface : ∀ s : Set X, Nonempty (s ≃ₜ Ψ '' s) := fun s => ⟨Ψ.toHomeomorph.image s⟩
   refine ⟨P.zero_sublevel_types k.1 hk (2 / 5) ha, ?_, ?_, fun hne => ?_⟩
   · obtain ⟨h⟩ := hface {x | (P.zero.zero k.1 hk).radial x ≤ 2 / 5}
     exact ⟨((Homeomorph.setCongr hΨ1).symm.trans h.symm)⟩
   · obtain ⟨h⟩ := hface {x | (P.zero.zero k.1 hk).radial x = 2 / 5}
     have h' := (Homeomorph.setCongr hΨ2).symm.trans h.symm
-    rcases P.zero_face_type_ZSP35 hk ha with ⟨hu, he⟩ | ⟨⟨e1⟩⟩ | ⟨⟨e1⟩⟩
+    rcases P.zero_face_type hk ha with ⟨hu, he⟩ | ⟨⟨e1⟩⟩ | ⟨⟨e1⟩⟩
     · refine Or.inl ⟨?_, ?_⟩
       · rw [← hΨ2, he, image_empty]
       · rw [← hΨ1, hu]
@@ -177,40 +177,40 @@ theorem Gaf02ChainE.zsp02_types_ZSP35
   · have hne' : {x | (P.zero.zero k.1 hk).radial x = 2 / 5}.Nonempty := by
       rw [← hΨ2] at hne
       exact hne.of_image
-    obtain ⟨hc, hcon, -⟩ := P.zero_face_connected_ZSP35 hk ha hne'
+    obtain ⟨hc, hcon, -⟩ := P.zero_face_connected hk ha hne'
     rw [← hΨ2]
     exact ⟨hc.image Ψ.continuous, hcon.image _ Ψ.continuous.continuousOn⟩
 
-theorem Gaf02ChainE.zsp02_row_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02ChainE.zeroDomain_row
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) :
     (∀ k : P.zero.finite_centres.toFinset,
-      IsCompact (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      IsCompact (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
       (∃ Ψ : X ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ X,
         Ψ '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
         Ψ '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-          zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) =
-        zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+          zspFace P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) =
+        zspFace P.toLocalChartFamily P.zero k Ĉ.E ∧
       closedBall (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           ((381 / 1000 - e) * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
-        interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆
+        interior (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E ⊆
         ball (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           ((402 / 1000 + e) * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∧
-      (∃ O : Set X, IsOpen O ∧ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆ O ∧
+      (∃ O : Set X, IsOpen O ∧ zspFace P.toLocalChartFamily P.zero k Ĉ.E ⊆ O ∧
         (∀ z ∈ O, 99 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
             (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd ∧
           ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
             (fun y => ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
               (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ∧
-          (z ∈ zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ↔
+          (z ∈ zspDomain P.toLocalChartFamily P.zero k Ĉ.E ↔
             ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
               (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 ≤ 0)) ∧
-        ∀ z ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E, mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
+        ∀ z ∈ zspFace P.toLocalChartFamily P.zero k Ĉ.E, mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
           (fun y => ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
             (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ≠ 0) ∧
       (CompactModelSublevel oM (P.N (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).model)
@@ -224,54 +224,54 @@ theorem Gaf02ChainE.zsp02_row_ZSP35
           {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5} ∨
         KleinSoulCoreSublevel (P.N (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).model)
           {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5}) ∧
-      Nonempty (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
+      Nonempty (zspDomain P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
         {x | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 2 / 5}) ∧
-      ((zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
-        Nonempty (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ Metric.sphere (0 : E3) 1) ∨
-        Nonempty (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
+      ((zspFace P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
+        Nonempty (zspFace P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ Metric.sphere (0 : E3) 1) ∨
+        Nonempty (zspFace P.toLocalChartFamily P.zero k Ĉ.E ≃ₜ
           (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) ∧
-      ((zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E).Nonempty →
-        IsCompact (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-        IsConnected (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))) ∧
+      ((zspFace P.toLocalChartFamily P.zero k Ĉ.E).Nonempty →
+        IsCompact (zspFace P.toLocalChartFamily P.zero k Ĉ.E) ∧
+        IsConnected (zspFace P.toLocalChartFamily P.zero k Ĉ.E))) ∧
     (∀ k k' : P.zero.finite_centres.toFinset, k ≠ k' →
-      Disjoint (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-        (zspDomain_ZSP35 P.toLocalChartFamily P.zero k' Ĉ.E)) ∧
+      Disjoint (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
+        (zspDomain P.toLocalChartFamily P.zero k' Ĉ.E)) ∧
     (e ≤ 1 / 1000 → ∀ k : P.zero.finite_centres.toFinset,
       closedBall (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           (38 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
-        interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆
+        interior (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E ⊆
         ball (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           (42 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)) := by
-  refine ⟨fun k => ?_, fun k k' hkk => Ĉ.zsp02_disjoint_ZSP35 hεr hkk,
+  refine ⟨fun k => ?_, fun k k' hkk => Ĉ.disjoint hεr hkk,
     fun he k => Ĉ.zsp02_ZB_ZSP35 hεr he k⟩
-  obtain ⟨h1, h2, h3, h4, h5, -, h7⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
-  exact ⟨h1, h2, h3, h4, h5, h7, Ĉ.zsp02_types_ZSP35 hεr k⟩
+  obtain ⟨h1, h2, h3, h4, h5, -, h7⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
+  exact ⟨h1, h2, h3, h4, h5, h7, Ĉ.zeroDomain_types hεr k⟩
 
-theorem zsp02_removed_region_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem removed_region
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) :
     IsCompact (⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
     IsCompact ((⋃ k : P.zero.finite_centres.toFinset,
-      interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) ∧
+      interior (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) ∧
     (∀ k : P.zero.finite_centres.toFinset,
       closedBall (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           ((381 / 1000 - e) * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
         interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) ∧
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) ∧
     ∀ k k' : P.zero.finite_centres.toFinset, k ≠ k' →
-      Disjoint (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-        (zspFace_ZSP35 P.toLocalChartFamily P.zero k' Ĉ.E) := by
-  obtain ⟨hrow, hdisj, -⟩ := Ĉ.zsp02_row_ZSP35 hεr
+      Disjoint (zspFace P.toLocalChartFamily P.zero k Ĉ.E)
+        (zspFace P.toLocalChartFamily P.zero k' Ĉ.E) := by
+  obtain ⟨hrow, hdisj, -⟩ := Ĉ.zeroDomain_row hεr
   refine ⟨isCompact_iUnion fun k => (hrow k).1,
     (isOpen_iUnion fun k => isOpen_interior).isClosed_compl.isCompact, fun k => ?_,
     fun k k' hkk => ?_⟩
   · exact (hrow k).2.2.2.1.trans (interior_mono (subset_iUnion (fun k =>
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) k))
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E) k))
   · rw [← (hrow k).2.2.1, ← (hrow k').2.2.1]
     exact (hdisj k k' hkk).mono ((hrow k).1.isClosed.frontier_subset)
       ((hrow k').1.isClosed.frontier_subset)

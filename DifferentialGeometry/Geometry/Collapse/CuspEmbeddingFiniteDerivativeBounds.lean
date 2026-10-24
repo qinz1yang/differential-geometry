@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

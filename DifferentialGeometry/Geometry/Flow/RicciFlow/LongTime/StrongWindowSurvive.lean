@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryNeckSG
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -36,7 +37,7 @@ private theorem s16i_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
 private theorem s16i_exists_collar (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
     (hx : StandardCap.transitionEnd < ‖x.val‖) :
-    ∃ (ys : neckBuffer S.delta) (hys : ys ∈ collarOpen_SG S.delta),
+    ∃ (ys : neckBuffer S.delta) (hys : ys ∈ collarOpen S.delta),
       S.witness.window x = S.witness.retained ⟨ys.1, hys.1.le, hys.2⟩ := by
   have hδ : 0 < S.delta⁻¹ := inv_pos.mpr S.neck.delta_pos
   have hcov : S.witness.window x ∈ range S.witness.retained ∪ range S.witness.cap :=
@@ -61,19 +62,19 @@ end Window
 
 namespace RetainedCoreHistory
 
-theorem exists_spliceSurvivor_C12X {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
+theorem exists_spliceSurvivor {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
     {δbound ρbound : ℝ} {records : ∀ i, GeometricCutoffRecord H.toHistory i p}
     (hfam : H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records)
     {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
     (hinit : Gk.flow.base.metric (H.time k) = H.initialMetric k)
-    {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum_C12X records k y t Dw θw)
+    {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum records k y t Dw θw)
     (hfar : StandardCap.transitionEnd < ‖d.x.val‖) {θ : ℝ}
-    (D : IncomingBackwardNeckDeep_C12X H.toHistory d.j ((records d.j).neck d.b.1.1)
+    (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
       ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ) :
-    ∃ (Sv : H.toHistory.SpliceSurvivor_C12X D k d.hl)
-      (_ : H.toHistory.SurvivorNeckPackage_C12X k Gk Sv.first Sv.hle) (u : Sv.U)
+    ∃ (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+      (_ : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
       (ys : neckBuffer ((records d.j).static d.b).delta)
-      (hys : ys ∈ collarOpen_SG ((records d.j).static d.b).delta),
+      (hys : ys ∈ collarOpen ((records d.j).static d.b).delta),
       (Sv.Ψ u).val = y ∧
       H.toHistory.backwardSurvivorMap Sv.first k Sv.hle d.j.succ
           (Sv.first_le.trans d.j.castSucc_lt_succ.le) d.hl (Sv.Ψ u) =
@@ -82,8 +83,8 @@ theorem exists_spliceSurvivor_C12X {H : RetainedCoreHistory.{u}} {p₀ p : Cutof
         ((records d.j).static d.b).witness.retained ⟨ys.1, hys.1.le, hys.2⟩ ∧
       u.1 = ⟨(ys.1.1, (if d.b.1.2 then 1 else -1) * (1 + ys.1.2)),
         (records d.j).recenter_in_buffer d.b ys⟩ := by
-  obtain ⟨Sv⟩ := ObservedHistory.nonempty_spliceSurvivor_C12X D k d.hl
-  obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk Sv.first Sv.hle hinit
+  obtain ⟨Sv⟩ := ObservedHistory.nonempty_spliceSurvivor D k d.hl
+  obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage Gk Sv.first Sv.hle hinit
   obtain ⟨-, -, -, -, -, hcan, -, -⟩ := hfam
   obtain ⟨ys, hys, hwin⟩ := s16i_exists_collar _ (hcan d.j d.b) hfar
   let uy : neckBuffer ((records d.j).delta d.b.1.1) :=
@@ -97,7 +98,7 @@ theorem exists_spliceSurvivor_C12X {H : RetainedCoreHistory.{u}} {p₀ p : Cutof
   have hcross1 : (H.toHistory.event d.j).RegularCrossing
       (((records d.j).neck d.b.1.1).chart uy).1 (((records d.j).static d.b).window d.x) := by
     rw [hchart, ← hwx]
-    exact collar_regularCrossing_SG (records d.j) d.b ys hys
+    exact collar_regularCrossing (records d.j) d.b ys hys
   have hyD : y ∈ H.toHistory.backwardSurvivorDomain d.j.succ k d.hl := ⟨d.A⟩
   have hcross : (H.toHistory.event d.j).RegularCrossing (((records d.j).neck d.b.1.1).chart uy).1
       (H.toHistory.backwardSurvivorMap d.j.succ k d.hl d.j.succ le_rfl d.hl ⟨y, hyD⟩) := by

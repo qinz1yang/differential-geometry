@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,41 +22,9 @@ theorem neckBuffer_le_of_le {δ δ' : ℝ} (hδ : 0 < δ) (h : δ ≤ δ') :
     simpa only [one_div] using one_div_le_one_div_of_le hδ h
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {V U : TopologicalSpace.Opens M} (hVU : V ≤ U) :
-    IsSmoothEmbedding I I ∞ (TopologicalSpace.Opens.inclusion hVU) := by
-  refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I I U
-    (TopologicalSpace.Opens.inclusion hVU) ?_
-  exact IsSmoothEmbedding.of_opens (I := I) V
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem metricDerivNormSupOn_restrictOpenOfSubset {U V : TopologicalSpace.Opens M}
-    (hVU : V ≤ U) [SigmaCompactSpace U] [T2Space U] [T2Space V]
-    (gk gInf gRef : SmoothRiemannianMetric I U) (K : Set V) (p : ℕ) :
-    metricDerivNormSupOn K p (gk.restrictOpenOfSubset hVU)
-        (gInf.restrictOpenOfSubset hVU) (gRef.restrictOpenOfSubset hVU) =
-      metricDerivNormSupOn (TopologicalSpace.Opens.inclusion hVU '' K) p gk gInf gRef := by
-  unfold metricDerivNormSupOn
-  congr 1
-  ext r
-  simp only [Set.mem_ofPred_eq, Set.mem_image]
-  constructor
-  · rintro ⟨a, ha, x, hxK, hr⟩
-    exact ⟨a, ha, TopologicalSpace.Opens.inclusion hVU x, ⟨x, hxK, rfl⟩,
-      (metricDerivNorm_flat hVU gk gInf gRef a x) ▸ hr⟩
-  · rintro ⟨a, ha, y, ⟨x, hxK, rfl⟩, hr⟩
-    exact ⟨a, ha, x, hxK,
-      (metricDerivNorm_flat hVU gk gInf gRef a x).trans hr⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
 

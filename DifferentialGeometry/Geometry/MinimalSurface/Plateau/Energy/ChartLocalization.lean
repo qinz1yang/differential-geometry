@@ -82,9 +82,9 @@ theorem exists_centered_chart_cutoffs_of_continuous_ae_limit
     dsimp only [R]
     linarith
   · intro x hx
-    exact (hnearR (closedBall_subset_closedBall (min_le_left _ _) hx)).1
+    exact (hnearR (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) hx)).1
   · intro x hx
-    exact (hnearR (closedBall_subset_closedBall (min_le_left _ _) hx)).2
+    exact (hnearR (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) hx)).2
 
 end DifferentialGeometry.Geometry
 

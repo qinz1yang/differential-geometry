@@ -59,20 +59,20 @@ private theorem restrict_frontier_of_restrict_space
 
 theorem restrict_compactDualCutCell_space
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (l : Section34CompactLabelOf K K) :
+    (hKM : K.faces ⊆ M.faces) (l : CompactLabelOf K K) :
     (restrict (secondDerived M) (compactDualCutCell M K hKM l)).space =
       compactDualCutCell M K hKM l := by
   classical
   have hR : @secondDerived E3 _ _ (Classical.decEq E3) M = secondDerived M :=
     congrArg (fun d : DecidableEq E3 => @secondDerived E3 _ _ d M)
       (Subsingleton.elim _ _)
-  have hV (w : Section34CompactVertexIndex K K) :
+  have hV (w : CompactVertexIndex K K) :
       (restrict (secondDerived M) (compactDualVertexBall M K w)).space =
         compactDualVertexBall M K w :=
     restrict_subcomplex_space (secondDerived M) _
       (hR ▸ (graphDualCell_faces_subset M _ _).trans
         (@derivedNeighborhood_faces_subset E3 _ _ (Classical.decEq E3) M _))
-  have hE (e : Section34CompactEdgeIndex K K) :
+  have hE (e : CompactEdgeIndex K K) :
       (restrict (secondDerived M) (compactDualSplitDisk M K hKM e)).space =
         compactDualSplitDisk M K hKM e :=
     restrict_subcomplex_space (secondDerived M) _
@@ -113,7 +113,7 @@ theorem restrict_compactDualCutCell_space
 
 theorem isPLCellOn_compactDualCutCell_of_isPLBall
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (l : Section34CompactLabelOf K K)
+    (hKM : K.faces ⊆ M.faces) (l : CompactLabelOf K K)
     (hcell : IsPLBall (section34BoundedDim l) (compactDualCutCell M K hKM l)) :
     IsPLCellOn (section34BoundedDim l) (compactDualCutCell M K hKM l)
       (compactDualCutBoundary M K hKM l) :=

@@ -34,7 +34,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-theorem exists_exp_lattice_of_flat_CPA2 (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
+theorem exists_exp_lattice_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
@@ -61,7 +61,7 @@ theorem exists_exp_lattice_of_flat_CPA2 (hdim : Module.finrank ℝ E = 2) [Compa
     obtain ⟨n, hn⟩ := exists_nat_gt ‖y‖
     exact mem_iUnion.mpr ⟨n, y, mem_ball_zero_iff.mpr hn, rfl⟩
   have hmono : Monotone fun n : ℕ => F '' Metric.ball (0 : E) n := fun a c hac =>
-    image_mono (Metric.ball_subset_ball (by exact_mod_cast hac))
+    image_mono (_root_.Metric.ball_subset_ball (by exact_mod_cast hac))
   obtain ⟨n, hn⟩ := isCompact_univ.elim_directed_cover _ hopen hcover hmono.directed_le
   have hcocpt : ∀ y : E, ∃ l ∈ Λ.toIntSubmodule, ‖y - l‖ ≤ n := by
     intro y

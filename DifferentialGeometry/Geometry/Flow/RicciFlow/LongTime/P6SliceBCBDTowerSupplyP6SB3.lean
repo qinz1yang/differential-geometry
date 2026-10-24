@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Supplies
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,14 +20,14 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
+theorem sliceBCBD_kernel_fresh_sep_noProtC_tower
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime')
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
-    (hK : K = fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n))
+    (hK : K = fun n => (F.tower.history (ind n)).rescale (c n) (hc n))
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -99,7 +101,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -134,8 +136,8 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_tower_P6SB3
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hK
-  obtain ⟨h1, h2⟩ := hpre_of_supply_tower_P6SB3 hTD hanti ind hc hjt htj
-  exact sliceBCBD_kernel_fresh_sep_noProtC_aligned_P6SB3
+  obtain ⟨h1, h2⟩ := hpre_of_supply_tower hTD hanti ind hc hjt htj
+  exact sliceBCBD_kernel_fresh_sep_noProtC_aligned
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK
     := hcanK) (hacc := hacc) (hrad2 := hrad2) (hord := hord) (hpinchK0 := hpinchK0) (Kh := Kh)
     (hKh := hKh) (σ := σ) (hσ := hσ) (y := y) (hyG := hyG) (R := R) (hRpos := hRpos) (hRn := hRn)

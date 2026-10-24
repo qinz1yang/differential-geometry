@@ -349,10 +349,10 @@ theorem Gaf02Chain.ofOutputs_data {P : LocalChartPackets X g hmetric ρ hρ Λ �
   · intro st
     exact Eq.refl ((O st).ambient)
 
-theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
+theorem chain_choice_full (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξ j (Γ j))⁻¹ + 2) < 1 ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ S j < Γ j / 200 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
         eg j < Γ j * S j / 100 ∧ eg j < S j / 1000 ∧ 0 < c j) ∧
@@ -396,13 +396,13 @@ theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) 
     ((5 / 3 * Ξ 2 (Γ 2) * S 2 + (1 + Ξ 2 (Γ 2)) * c 1) * gafCutoffConstant * (gafDerivativeBound +
         c 1) +
         Ξ 2 (Γ 2) * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 := by
-  obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_shared_GAFS4 Kj
+  obtain ⟨θ, Ξ, hnear, hchoice⟩ := row_nearest_shared Kj
   have hCg : ∀ j, 0 < (![tcpGraphConst, egpGraphConst, sgpGraphBound] : Fin 3 → ℝ) j := by
     intro j
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
-    · exact egpGraphConst_pos_KC4
-    · exact sgpGraphBound_pos_GAF8
+    · exact edgeGraphBound_pos
+    · exact slim_graph_bound_pos
   obtain ⟨c, Γ, S, eg, hA, hB, hC, hj⟩ := hchoice _ hCg cadj hcadj
   obtain ⟨hθΓ₀, hc₀, hc1₀, hΓ₀, hΓc₀, -, -, -, hS₀, hS2₀, hSΞ₀, hSΓ₀, hSC₀, he₀, he1₀, heΓ₀, heS₀,
       -⟩ := (hj 0).1

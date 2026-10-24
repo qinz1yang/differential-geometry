@@ -14,13 +14,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pushInner_eq_pullback_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem pushInner_eq_pullback (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 last : Fin (K.eventCount + 1)) (hle : j0 ≤ last) (J : H.Carrier → (K.stage j0).Carrier)
     {B : Set H.Carrier} (hB : IsOpen B) (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
     (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p) (t : ℝ)
     {p : H.Carrier} (hp : p ∈ B) (w : TangentSpace ThreeModel p) :
-    pushInner_S107 K j0 last hle j0 le_rfl hle t (φ p) (mfderiv ThreeModel ThreeModel φ p w) =
+    pushInner K j0 last hle j0 le_rfl hle t (φ p) (mfderiv ThreeModel ThreeModel φ p w) =
       (K.stageMetric j0 t).inner (J p) (mfderiv ThreeModel ThreeModel J p w)
         (mfderiv ThreeModel ThreeModel J p w) := by
   set ψ := K.backwardSurvivorMap j0 last hle j0 le_rfl hle with hψdef
@@ -41,7 +41,7 @@ theorem pushInner_eq_pullback_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : Ob
       (K.stageMetric j0 t).inner y₁ u u = (K.stageMetric j0 t).inner y₂ u u := by
     rintro _ _ rfl _
     rfl
-  unfold pushInner_S107
+  unfold pushInner
   have h3 : mfderiv ThreeModel ThreeModel ψ (φ p) (mfderiv ThreeModel ThreeModel φ p w) =
       mfderiv ThreeModel ThreeModel J p w := by
     rw [← h1, hcomp]
@@ -49,16 +49,16 @@ theorem pushInner_eq_pullback_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : Ob
   rw [h3]
   exact key _ _ h2 _
 
-theorem metric_compare_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem metric_compare (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {t s η : ℝ}
     (ht0 : 0 < t) (hts : t ≤ s) (hs2 : s ≤ 2 * t) (hs : s ≤ K.horizon) (hη1 : η ≤ 1)
-    (hj0 : actS_S70 K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS_S70 K s = last)
+    (hj0 : actS K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS K s = last)
     (hle : j0 ≤ last) {B : Set H.Carrier} (hB : IsOpen B)
-    (hW : ∀ r ∈ Icc t s, DefectAllAt_S85 K j0 J B η r)
+    (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
     (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
-    (hck : ∀ p ∈ B, ckErr_S45 H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2) :
+    (hck : ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2) :
     ∀ p ∈ B, ∀ w : TangentSpace ThreeModel p,
       (1 / 4 : ℝ) * H.metric.inner p w w ≤
           s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
@@ -66,11 +66,11 @@ theorem metric_compare_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedH
         s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)
             (mfderiv ThreeModel ThreeModel φ p w) ≤ 3 * H.metric.inner p w w := by
   intro p hp w
-  have hch := metric_chain_S107 K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p) (hφJ p hp)
+  have hch := metric_chain K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p) (hφJ p hp)
     (mfderiv ThreeModel ThreeModel φ p w)
-  rw [pushInner_eq_pullback_S107 H K j0 last hle J hB φ hφ hφJ t hp w] at hch
-  have hlo := pullback_inner_ge_of_ckErr_S90 H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
-  have hup := pullback_inner_le_of_ckErr_S49 H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
+  rw [pushInner_eq_pullback H K j0 last hle J hB φ hφ hφJ t hp w] at hch
+  have hlo := pullback_inner_ge_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
+  have hup := pullback_inner_le_of_ckErr H (K.stageMetric j0 t) t⁻¹ J p (hck p hp) w
   have hν : (s / t) ^ η ≤ 2 := by
     have h1 : 1 ≤ s / t := by rw [le_div_iff₀ ht0]; linarith
     have h2 : s / t ≤ 2 := by rw [div_le_iff₀ ht0]; linarith
@@ -94,8 +94,7 @@ theorem metric_compare_S107 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedH
     rw [ha]
     exact mul_nonneg (inv_nonneg.mpr ht0.le) (metric_inner_self_nonneg _ _ _)
   constructor
-  ·
-    have : a ≤ 2 * b := by nlinarith
+  · have : a ≤ 2 * b := by nlinarith
     nlinarith
   · have : b ≤ 2 * a := by nlinarith
     nlinarith

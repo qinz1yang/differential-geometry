@@ -10,13 +10,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem hlin_normalisation_v_two_R_FXR {u R : ℝ} (hR : R ≠ 0) :
+theorem hlin_normalisation_v_two_R {u R : ℝ} (hR : R ≠ 0) :
     (u / R - 2 / 5) - 2 / 5 = (2 * R / R) * (u / (2 * R) - 2 / 5) := by
   have h2R : (2 : ℝ) * R ≠ 0 := mul_ne_zero two_ne_zero hR
   field_simp [hR, h2R]
   ring
 
-theorem normalisation_ne_v_two_R_FXR {u R : ℝ} (hR : R ≠ 0) (hu : u ≠ 4 / 5 * R) :
+theorem normalisation_ne_v_two_R {u R : ℝ} (hR : R ≠ 0) (hu : u ≠ 4 / 5 * R) :
     (2 * R / R) * (u / (2 * R) - 2 / 5) ≠ u / (2 * R) - 2 / 5 := by
   intro h
   apply hu
@@ -29,10 +29,10 @@ theorem normalisation_ne_v_two_R_FXR {u R : ℝ} (hR : R ≠ 0) (hu : u ≠ 4 / 
   rw [div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ h2R, mul_one] at h4
   exact h4.trans (by ring)
 
-theorem contMDiff_sub_FXR : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => x - 4 / 5) :=
+theorem contMDiff_sub : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => x - 4 / 5) :=
   contMDiff_id.sub contMDiff_const
 
-theorem mfderiv_sub_ne_zero_FXR (x : ℝ) :
+theorem mfderiv_sub_ne_zero (x : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun x : ℝ => x - 4 / 5) x ≠ 0 := by
   have h := ((hasMFDerivAt_id (I := 𝓘(ℝ, ℝ)) (M := ℝ) x).sub
     (hasMFDerivAt_const (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (M := ℝ) (M' := ℝ) (4 / 5 : ℝ) x)).mfderiv
@@ -43,15 +43,15 @@ theorem mfderiv_sub_ne_zero_FXR (x : ℝ) :
   have h2 : (1 : ℝ) - 0 = 0 := h1
   simp at h2
 
-theorem ratio_definer_v_two_R_FXR :
+theorem ratio_definer_v_two_R :
     ∃ (F : ℝ → ℝ) (N : Set ℝ), IsOpen N ∧ {x : ℝ | x - 4 / 5 = 0} ⊆ N ∧
       ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ N, F x = x / 2 - 2 / 5) ∧
       {x | F x ≤ 0} = Iic (4 / 5) ∧ {x | F x = 0} = {4 / 5} ∧
       (∀ x, F x = 0 → mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) F x ≠ 0) ∧ ∃ x ∈ N, F x ≠ x - 4 / 5 := by
   obtain ⟨F, N, hNo, hZN, -, hF, hFN, hle, hlv, hreg⟩ :=
-    exists_ratioCompatible_global_definer_ZSP35 (I := 𝓘(ℝ, ℝ)) (M := ℝ)
-      (G := fun x : ℝ => x - 4 / 5) contMDiff_sub_FXR
-      (fun x _ => mfderiv_sub_ne_zero_FXR x) (O := univ) isOpen_univ (subset_univ _)
+    exists_ratioCompatible_global_definer (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+      (G := fun x : ℝ => x - 4 / 5) contMDiff_sub
+      (fun x _ => mfderiv_sub_ne_zero x) (O := univ) isOpen_univ (subset_univ _)
       (r := fun x : ℝ => x / 2 - 2 / 5) (a := fun _ : ℝ => (2 : ℝ))
       contMDiff_const.contMDiffOn (fun _ _ => two_pos) (fun x _ => by ring)
   have h45 : (4 / 5 : ℝ) ∈ N := hZN (by simp)
@@ -73,15 +73,15 @@ theorem ratio_definer_v_two_R_FXR :
     intro h
     linarith only [h, hε]
 
-theorem contMDiff_one_add_sq_FXR : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => 1 + x ^ 2) :=
+theorem contMDiff_one_add_sq : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => 1 + x ^ 2) :=
   contMDiff_const.add (contMDiff_id.pow 2)
 
-theorem ratio_definer_variable_factor_FXR :
+theorem ratio_definer_variable_factor :
     ∃ (F : ℝ → ℝ) (N : Set ℝ), IsOpen N ∧ (4 / 5 : ℝ) ∈ N ∧
       ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ N, F x = x - 4 / 5) ∧
       {x | F x ≤ 0} = Iic (4 / 5) ∧ ∃ x ∈ N, F x ≠ (x - 4 / 5) * (1 + x ^ 2) := by
   have hG : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) :=
-    contMDiff_sub_FXR.mul contMDiff_one_add_sq_FXR
+    contMDiff_sub.mul contMDiff_one_add_sq
   have hreg : ∀ x : ℝ, (x - 4 / 5) * (1 + x ^ 2) = 0 →
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) x ≠ 0 := by
     intro x hx
@@ -89,16 +89,16 @@ theorem ratio_definer_variable_factor_FXR :
       rcases mul_eq_zero.mp hx with h | h
       · exact h
       · linarith [sq_nonneg x]
-    rw [mfderiv_mul_of_eq_zero_ZSP35 (I := 𝓘(ℝ, ℝ)) (M := ℝ)
-      (contMDiff_sub_FXR.mdifferentiableAt (by simp))
-      (contMDiff_one_add_sq_FXR.mdifferentiableAt (by simp)) hx45]
+    rw [mfderiv_mul_of_eq_zero (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+      (contMDiff_sub.mdifferentiableAt (by simp))
+      (contMDiff_one_add_sq.mdifferentiableAt (by simp)) hx45]
     have hpos : (0 : ℝ) < 1 + x ^ 2 := by linarith [sq_nonneg x]
-    exact smul_ne_zero hpos.ne' (mfderiv_sub_ne_zero_FXR x)
+    exact smul_ne_zero hpos.ne' (mfderiv_sub_ne_zero x)
   obtain ⟨F, N, hNo, hZN, -, hF, hFN, hle, -, -⟩ :=
-    exists_ratioCompatible_global_definer_ZSP35 (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+    exists_ratioCompatible_global_definer (I := 𝓘(ℝ, ℝ)) (M := ℝ)
       (G := fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) hG hreg (O := univ) isOpen_univ
       (subset_univ _) (r := fun x : ℝ => x - 4 / 5) (a := fun x : ℝ => 1 + x ^ 2)
-      contMDiff_one_add_sq_FXR.contMDiffOn (fun x _ => by positivity) (fun x _ => by ring)
+      contMDiff_one_add_sq.contMDiffOn (fun x _ => by positivity) (fun x _ => by ring)
   have h45 : (4 / 5 : ℝ) ∈ N := hZN (by simp)
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hNo _ h45
   have hx : 4 / 5 + ε / 2 ∈ N := hball (by
@@ -124,7 +124,7 @@ theorem ratio_definer_variable_factor_FXR :
       mul_pos (by linarith only [hε]) (pow_pos ht 2)
     linarith only [h1, h2]
 
-theorem global_function_not_ratio_FXR {N : Set ℝ} (hN : IsOpen N) (h45 : (4 / 5 : ℝ) ∈ N) :
+theorem global_function_not_ratio {N : Set ℝ} (hN : IsOpen N) (h45 : (4 / 5 : ℝ) ∈ N) :
     ∃ x ∈ N, x - 4 / 5 ≠ x / 2 - 2 / 5 := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hN _ h45
   refine ⟨4 / 5 + ε / 2, hball (by

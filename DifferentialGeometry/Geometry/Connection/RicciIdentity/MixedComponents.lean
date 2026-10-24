@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
-import DifferentialGeometry.Tensor.Contraction.ProductRules
+import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
 
 set_option autoImplicit false
 

@@ -10,7 +10,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff Topology ENNReal Bundle
+open scoped Manifold ContDiff _root_.Topology ENNReal Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]

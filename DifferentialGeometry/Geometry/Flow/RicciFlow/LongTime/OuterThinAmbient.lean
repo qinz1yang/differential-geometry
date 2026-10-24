@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
 import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
 import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem outerThin_ambient_v2_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hTrans : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t →
@@ -42,16 +43,16 @@ theorem outerThin_ambient_v2_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (postMetric F.observation t)) w x := by
   intro w hw
   obtain ⟨c₀, hc₀, T₁, hT₁⟩ := hTrans
-  obtain ⟨Tc, hTc⟩ := volumeCollapsed_of_not_covered_S35 B hw
+  obtain ⟨Tc, hTc⟩ := volumeCollapsed_of_not_covered B hw
   choose n₀ hn₀pos hn₀ using fun i : Fin B.count =>
-    outer_thin_static_S35 (base i) (B.model i).basepoint (ρ := 4) (by norm_num)
+    outer_thin_static (base i) (B.model i).basepoint (ρ := 4) (by norm_num)
   set N : ℝ := max (max (∑ i, n₀ i) 1) (8 / (w * c₀ ^ 3)) with hN
   have hNn : ∀ i, n₀ i ≤ N := fun i =>
     ((Finset.single_le_sum (f := n₀) (fun j _ => (hn₀pos j).le) (Finset.mem_univ i)).trans
       (le_max_left _ _)).trans (le_max_left _ _)
   have hN1 : 0 < N := lt_of_lt_of_le one_pos ((le_max_right _ _).trans (le_max_left _ _))
   have hNw : 8 / (w * c₀ ^ 3) ≤ N := le_max_right _ _
-  obtain ⟨T₀, -, hT₀⟩ := accuracy_inv_large_S29 B N
+  obtain ⟨T₀, -, hT₀⟩ := eventually_accuracy_inv_large B N
   refine ⟨max (max Tc T₁) T₀, fun t ht hTt trunc hcl x hx => ?_⟩
   have hTc' : Tc ≤ t := (le_max_left _ _).trans ((le_max_left _ _).trans hTt)
   have hT₁' : T₁ ≤ t := (le_max_right _ _).trans ((le_max_left _ _).trans hTt)
@@ -67,7 +68,7 @@ theorem outerThin_ambient_v2_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hthin := hn₀ i _ ((hNn i).trans hn) y hyc
     intro r hr hcr
     obtain ⟨hlow, hup, hvolr⟩ := hT₁ t ht hT₁' i y hy
-    obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds_S35 _ _ hc₀ hlow hup hr hcr
+    obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
     have hvol := hvolr r hr hr8
     have hnpos : 0 < (B.accuracy t)⁻¹ := lt_of_lt_of_le hN1 hn
     have hwc : 0 < w * c₀ ^ 3 := by positivity

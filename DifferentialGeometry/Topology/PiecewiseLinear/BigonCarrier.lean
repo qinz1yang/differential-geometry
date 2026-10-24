@@ -16,14 +16,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hh : IsEmbedding (U.domRestrict h))
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    (e : Section34EdgeIndex 𝒦 𝒦') :
+theorem CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hh : IsEmbedding (U.domRestrict h))
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    (e : EdgeIndex 𝒦 𝒦') :
     section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
       interior (⋃ w, section34VertexBallImage src f₁ w) := by
   obtain ⟨-, hsub, -⟩ := id hcut
@@ -31,10 +31,10 @@ theorem Section34CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
   obtain ⟨t, ht, het⟩ := hsub.exists_face_subset e.2.1
   obtain ⟨-, -, -, -, -, hcharts⟩ := id hctrl
   obtain ⟨c, hc, hHc⟩ := hcharts t ht
-  have hVc : ∀ w : Section34VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
+  have hVc : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
       section34VertexBallImage src f₁ w ⊆ c.source := by
     intro w hwe
-    have hwt : Section34Incident w.1 t :=
+    have hwt : Incident w.1 t :=
       ((Finset.coe_subset.mpr hwe).trans (subset_convexHull ℝ _)).trans het
     exact (image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w ht hwt).trans
       (interior_subset.trans hHc)
@@ -42,13 +42,13 @@ theorem Section34CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
     (interior_mono (iUnion₂_subset fun w _ => subset_iUnion _ w))
 
 theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {s : Section34SimplexIndex 𝒦 3} {w v : Section34VertexIndex 𝒦 𝒦'}
-    {e : Section34EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {s : SimplexIndex 𝒦 3} {w v : VertexIndex 𝒦 𝒦'}
+    {e : EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-    (hwv : w ≠ v) (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+    (hwv : w ≠ v) (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (hinter : section34SplitDiskImage src f₁ e =
       section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ v)
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
@@ -158,9 +158,9 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
       exact hza.elim (fun hza => Or.inr (hza.trans hva.symm))
         (fun hzb => Or.inl (hzb.trans hwb.symm))
   obtain ⟨t, ht, hwt⟩ := hsub.exists_face_subset w.2.1
-  have hwt' : Section34Incident w.1 t := (subset_convexHull ℝ _).trans hwt
+  have hwt' : Incident w.1 t := (subset_convexHull ℝ _).trans hwt
   have hVH := image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w ht hwt'
-  let I : Set (Section34VertexIndex 𝒦 𝒦') :=
+  let I : Set (VertexIndex 𝒦 𝒦') :=
     {z | (section34VertexBallImage src f₁ z ∩ H t).Nonempty ∧ z ≠ w ∧ z ≠ v}
   let Q : Set M₂ := ⋃ z ∈ I, section34VertexBallImage src f₁ z
   have hQc : IsClosed Q :=

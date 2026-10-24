@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem symmL_eq_sum_chartVector_ST (Q : OrientedThreeStage.{u}) (p x : Q.Carrier)
+theorem symmL_eq_sum_chartVector (Q : OrientedThreeStage.{u}) (p x : Q.Carrier)
     (c : ThreeSpace) :
     (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ x c =
       ∑ i : Fin 3, c i • Q.chartVector p x i := by
@@ -26,7 +27,7 @@ theorem symmL_eq_sum_chartVector_ST (Q : OrientedThreeStage.{u}) (p x : Q.Carrie
   simp only [map_sum, map_smul]
   rfl
 
-theorem inner_eq_sum_chartVector_ST (Q : OrientedThreeStage.{u}) (p x : Q.Carrier)
+theorem inner_eq_sum_chartVector (Q : OrientedThreeStage.{u}) (p x : Q.Carrier)
     (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
     (m : Q.Metric) (v w : TangentSpace ThreeModel x) :
     m.inner x v w = ∑ i : Fin 3, ∑ j : Fin 3,
@@ -36,18 +37,18 @@ theorem inner_eq_sum_chartVector_ST (Q : OrientedThreeStage.{u}) (p x : Q.Carrie
   have hv : v = ∑ i : Fin 3,
       ((trivializationAt ThreeSpace (TangentSpace ThreeModel) p).continuousLinearMapAt ℝ x v i) •
         Q.chartVector p x i := by
-    rw [← symmL_eq_sum_chartVector_ST, Trivialization.symmL_continuousLinearMapAt _ hx]
+    rw [← symmL_eq_sum_chartVector, Trivialization.symmL_continuousLinearMapAt _ hx]
   have hw : w = ∑ j : Fin 3,
       ((trivializationAt ThreeSpace (TangentSpace ThreeModel) p).continuousLinearMapAt ℝ x w j) •
         Q.chartVector p x j := by
-    rw [← symmL_eq_sum_chartVector_ST, Trivialization.symmL_continuousLinearMapAt _ hx]
+    rw [← symmL_eq_sum_chartVector, Trivialization.symmL_continuousLinearMapAt _ hx]
   conv_lhs => rw [hv, hw]
   simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-theorem contDiffAt_inner_of_metricSmoothUpTo_ST (Q : OrientedThreeStage.{u})
+theorem contDiffAt_inner_of_metricSmoothUpTo (Q : OrientedThreeStage.{u})
     (m : ℝ → Q.Metric) (J : Set ℝ) (hsm : Q.MetricSmoothUpTo m J) {t₁ : ℝ} (hJ : J ∈ 𝓝 t₁)
     (x : Q.Carrier) (v w : TangentSpace ThreeModel x) :
     ContDiffAt ℝ ∞ (fun s : ℝ => (m s).inner x v w) t₁ := by
@@ -64,37 +65,37 @@ theorem contDiffAt_inner_of_metricSmoothUpTo_ST (Q : OrientedThreeStage.{u})
       ((trivializationAt ThreeSpace (TangentSpace ThreeModel) x).continuousLinearMapAt ℝ x w j) *
         A (s, x) i j := by
     filter_upwards [inter_mem (hV.mem_nhds ht₁V) hJ] with s hs
-    rw [inner_eq_sum_chartVector_ST Q x x (hbase hxU) (m s) v w]
+    rw [inner_eq_sum_chartVector Q x x (hbase hxU) (m s) v w]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [heq s hs x hxU i j]
   refine ContDiffAt.congr_of_eventuallyEq ?_ hev
   exact ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => contDiffAt_const.mul (hA' i j)
 
-theorem postMetric_contDiffAt_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem postMetric_contDiffAt (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ t₁ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
     (ht₁ : t₁ ∈ Ioo a b) (x : (postStage O t₀).Carrier) (v w : TangentSpace ThreeModel x) :
-    ContDiffAt ℝ ∞ (fun s : ℝ => (postMetricAt_ST O t₀ s).inner x v w) t₁ := by
-  obtain ⟨D, S, _, hsm, hreg, hmeq⟩ := exists_stageFlow_of_no_event_ST O ha hno ht₀
-  have hat := contDiffAt_inner_of_metricSmoothUpTo_ST (postStage O t₀) S.base.metric D.carrier
+    ContDiffAt ℝ ∞ (fun s : ℝ => (postMetricAt O t₀ s).inner x v w) t₁ := by
+  obtain ⟨D, S, _, hsm, hreg, hmeq⟩ := exists_stageFlow_of_no_event O ha hno ht₀
+  have hat := contDiffAt_inner_of_metricSmoothUpTo (postStage O t₀) S.base.metric D.carrier
     hsm (D.regular_mem_nhds (hreg ht₁)) x v w
   refine hat.congr_of_eventuallyEq ?_
   filter_upwards [isOpen_Ioo.mem_nhds ht₁] with s hs
   rw [hmeq s hs]
 
-theorem postMetric_smooth_in_time_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem postMetric_smooth_in_time (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
     (x : (postStage O t₀).Carrier) (v w : TangentSpace ThreeModel x) :
-    ContDiffOn ℝ ∞ (fun s : ℝ => (postMetricAt_ST O t₀ s).inner x v w) (Ioo a b) :=
-  fun _ ht₁ => (postMetric_contDiffAt_ST O ha hno ht₀ ht₁ x v w).contDiffWithinAt
+    ContDiffOn ℝ ∞ (fun s : ℝ => (postMetricAt O t₀ s).inner x v w) (Ioo a b) :=
+  fun _ ht₁ => (postMetric_contDiffAt O ha hno ht₀ ht₁ x v w).contDiffWithinAt
 
-theorem postMetric_hasDerivAt_ricci_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem postMetric_hasDerivAt_ricci (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
     ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O t₀).Carrier) D),
-      IsSolutionOn S ∧ (∀ s ∈ Ioo a b, S.base.metric s = postMetricAt_ST O t₀ s) ∧
+      IsSolutionOn S ∧ (∀ s ∈ Ioo a b, S.base.metric s = postMetricAt O t₀ s) ∧
       ∀ s ∈ Ioo a b, ∀ (x : (postStage O t₀).Carrier) (X Y : TangentSpace ThreeModel x),
-        HasDerivAt (fun r : ℝ => (postMetricAt_ST O t₀ r).inner x X Y)
+        HasDerivAt (fun r : ℝ => (postMetricAt O t₀ r).inner x X Y)
           ((-2 : ℝ) * S.ricciAt s x (vec2 X Y)) s := by
-  obtain ⟨D, S, hS, _, hreg, hmeq⟩ := exists_stageFlow_of_no_event_ST O ha hno ht₀
+  obtain ⟨D, S, hS, _, hreg, hmeq⟩ := exists_stageFlow_of_no_event O ha hno ht₀
   refine ⟨D, S, hS, hmeq, fun s hs x X Y => ?_⟩
   have hd := hS.equation ⟨s, hreg hs⟩ x X Y
   have hd' : HasDerivAt (fun r : ℝ => (S.base.metric r).inner x X Y)
@@ -104,19 +105,19 @@ theorem postMetric_hasDerivAt_ricci_ST (O : ObservationTower P g) {a b : ℝ} (h
   filter_upwards [isOpen_Ioo.mem_nhds hs] with r hr
   rw [hmeq r hr]
 
-theorem postMetric_pointwise_comparison_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem postMetric_pointwise_comparison (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ t₁ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
     (ht₁ : t₁ ∈ Ioo a b) (x : (postStage O t₀).Carrier) (v : TangentSpace ThreeModel x)
     {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ s in 𝓝 t₁, (postMetricAt_ST O t₀ s).inner x v v ≤
-      Real.exp ε * (postMetricAt_ST O t₀ t₁).inner x v v := by
+    ∀ᶠ s in 𝓝 t₁, (postMetricAt O t₀ s).inner x v v ≤
+      Real.exp ε * (postMetricAt O t₀ t₁).inner x v v := by
   by_cases hv : v = 0
   · subst hv
     simp
-  · have hpos : 0 < (postMetricAt_ST O t₀ t₁).inner x v v := (postMetricAt_ST O t₀ t₁).pos x v hv
-    have hcont := (postMetric_contDiffAt_ST O ha hno ht₀ ht₁ x v v).continuousAt
-    have hlt : (postMetricAt_ST O t₀ t₁).inner x v v <
-        Real.exp ε * (postMetricAt_ST O t₀ t₁).inner x v v := by
+  · have hpos : 0 < (postMetricAt O t₀ t₁).inner x v v := (postMetricAt O t₀ t₁).pos x v hv
+    have hcont := (postMetric_contDiffAt O ha hno ht₀ ht₁ x v v).continuousAt
+    have hlt : (postMetricAt O t₀ t₁).inner x v v <
+        Real.exp ε * (postMetricAt O t₀ t₁).inner x v v := by
       have h1 : 1 < Real.exp ε := Real.one_lt_exp_iff.mpr hε
       nlinarith
     filter_upwards [hcont.eventually (gt_mem_nhds hlt)] with s hs

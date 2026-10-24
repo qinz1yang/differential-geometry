@@ -98,7 +98,7 @@ private theorem slit_pasted_halfdisk_identities
   let d := diskThroughSourceChart v χ hχsrc
   have hball {w : ℂ} (hw : w ∈ closedHalfDisk 0 (1 / 4)) :
       w ∈ Metric.closedBall (0 : ℂ) 1 :=
-    Metric.closedBall_subset_closedBall (by norm_num) hw.2
+    _root_.Metric.closedBall_subset_closedBall (by norm_num) hw.2
   have hbar {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1) :
       conj w ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hw
@@ -237,7 +237,7 @@ private theorem slit_regular_charts
   have hψsrc : Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ)) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro w hw
     have hw1 : w ∈ Metric.closedBall (0 : ℂ) 1 :=
-      Metric.closedBall_subset_closedBall (by norm_num) hw
+      _root_.Metric.closedBall_subset_closedBall (by norm_num) hw
     have hwopen : w ∈ Metric.ball (0 : ℂ) 1 :=
       Metric.closedBall_subset_ball (by norm_num) hw
     exact ⟨⟨⟨mem_univ _, (hbuffer w hw1).1⟩, hwopen⟩,
@@ -321,7 +321,7 @@ private theorem slit_fold_contradiction
       (fun _ hz => slit_fold_chart_fderiv_bijective ψ₂ hz) hseam
   have hHsrc : closedHalfDisk 0 (1 / 4) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro z hz
-    exact hbuffer (Metric.closedBall_subset_closedBall (by norm_num) hz.2)
+    exact hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2)
   obtain ⟨hreg₁, hi₁⟩ := slit_fold_sheet_regular hu.smoothInterior ψ₁ hrank₁ hquarter
     (fun _ hz => (hHsrc hz).1) htarget₁
   obtain ⟨hreg₂, hi₂⟩ := slit_fold_sheet_regular hu.smoothInterior ψ₂ hrank₂ hquarter
@@ -404,7 +404,7 @@ private theorem slit_fold_contradiction
   have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
   exact (not_lt_of_ge hmin) (hwarea.trans_eq hvArea)
 
-theorem IsMorreyDisk.not_transverse_of_actual_slit_straightening
+theorem IsMorreyDisk.not_transverse_of_slit_straightening
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (hdim : Module.finrank ℝ E = 3)
@@ -445,7 +445,7 @@ theorem IsMorreyDisk.not_transverse_of_actual_slit_straightening
   obtain ⟨χ₀, d₀, v, _C, A, hχ₀, hχ₀inv, _hχ₀src, _hχ₀inside,
     _hphysical, hd₀, _hd₀Lip, _hd₀boundary, _hd₀range, hvLip, hvTrace, _hvRange,
     hvPatch, _hvOutside, _hvSubtraction, _hd₀Area, hvArea⟩ :=
-    exists_actual_branch_slit_filling_same_area g u huLip e S hR he hei heSource heBall
+    exists_branch_slit_filling_same_area g u huLip e S hR he hei heSource heBall
       hSnorm hSLip hSiLip hpair
   have hvValue := slit_pasted_value u d₀ v e S hR heSource heBall hSnorm
     χ₀ hχ₀ hχ₀inv hd₀ hvPatch

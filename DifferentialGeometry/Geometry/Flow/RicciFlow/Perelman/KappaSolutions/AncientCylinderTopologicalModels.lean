@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cyli
 import DifferentialGeometry.Geometry.Metric.UniversalCover.CylinderDescent
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

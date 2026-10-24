@@ -62,11 +62,11 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart := by
     rintro y' h (⟨z, hz, hzy⟩ | ⟨z, hz, hzy⟩)
     · exact capComponentBallChart_ne_core E y' (a, false) h
-        (closedBall_subset_closedBall (by norm_num) hz) hzy
+        (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz) hzy
     · have hs := PairedBallGluing.incidenceChart_sigma_apply E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) (E.cutCapVertex a false)
         ⟨(a, true), hloop.symm⟩ z
-      refine flagMap_ne_core E y' h (a, true) (closedBall_subset_closedBall (by norm_num) hz) ?_
+      refine flagMap_ne_core E y' h (a, true) (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz) ?_
       rw [← hs]
       change (⟨E.cutCapVertex a false, (PairedBallGluing.loopSecondChart E.capped.component
           E.cutCapVertex

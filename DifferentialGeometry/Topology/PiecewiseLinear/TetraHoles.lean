@@ -16,15 +16,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 open Classical in
-theorem Section34CutFrame.splitDiskImage_subset_frontier_clawBall
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.splitDiskImage_subset_frontier_clawBall
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (ha : a ∈ t) (hb : b ∈ t) (hc : c ∈ t)
     (hd : d ∈ t) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
-    (hcd : c ≠ d) {e : Section34EdgeIndex 𝒦 𝒦'} {w w' : Section34VertexIndex 𝒦 𝒦'}
+    (hcd : c ≠ d) {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'}
     {p p' : Ea} (hw : w.1 = {p}) (hw' : w'.1 = {p'})
     (hp : p ∈ segment ℝ a b ∨ (p ∈ segment ℝ a c ∧ p ≠ c) ∨ (p ∈ segment ℝ b d ∧ p ≠ d))
     (hp' : p' ∈ segment ℝ d c ∨ (p' ∈ segment ℝ d a ∧ p' ≠ a) ∨
@@ -32,7 +32,7 @@ theorem Section34CutFrame.splitDiskImage_subset_frontier_clawBall
     (hwe : w.1 ⊆ e.1) (hw'e : w'.1 ⊆ e.1)
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hVc : ∀ v : Section34VertexIndex 𝒦 𝒦', v.1 ⊆ e.1 →
+    (hVc : ∀ v : VertexIndex 𝒦 𝒦', v.1 ⊆ e.1 →
       section34VertexBallImage src f₁ v ⊆ chart.source) :
     section34SplitDiskImage src f₁ e ⊆
         section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
@@ -126,19 +126,19 @@ theorem Section34CutFrame.splitDiskImage_subset_frontier_clawBall
   · exact hw'B₂.trans subset_union_right
 
 open Classical in
-theorem Section34CutFrame.clawBall_inter_clawBall
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.clawBall_inter_clawBall
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    {ea eb ec ed : Section34EdgeIndex 𝒦 𝒦'}
-    (hea : ∀ e : Section34EdgeIndex 𝒦 𝒦', a ∈ e.1 →
+    {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
+    (hea : ∀ e : EdgeIndex 𝒦 𝒦', a ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ a d → e = ea)
-    (heb : ∀ e : Section34EdgeIndex 𝒦 𝒦', b ∈ e.1 →
+    (heb : ∀ e : EdgeIndex 𝒦 𝒦', b ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ b c → e = eb)
-    (hec : ∀ e : Section34EdgeIndex 𝒦 𝒦', c ∈ e.1 →
+    (hec : ∀ e : EdgeIndex 𝒦 𝒦', c ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ c a → e = ec)
-    (hed : ∀ e : Section34EdgeIndex 𝒦 𝒦', d ∈ e.1 →
+    (hed : ∀ e : EdgeIndex 𝒦 𝒦', d ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ d b → e = ed) :
     section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
         section34ClawBall (section34VertexBallImage src f₁) d c a b ⊆
@@ -176,7 +176,7 @@ omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 open Classical in
 theorem section34VertexBallImage_subset_clawBall_union (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
-    {w : Section34VertexIndex 𝒦 𝒦'} (hw : Section34Incident w.1 t) :
+    {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t) :
     section34VertexBallImage src f₁ w ⊆
       section34ClawBall (section34VertexBallImage src f₁) a b c d ∪
         section34ClawBall (section34VertexBallImage src f₁) d c a b := by

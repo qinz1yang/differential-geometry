@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowPersistenceLocalC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open ObservedHistory in
-theorem exists_standard_comparison_of_cap_window_trace_tube_C11SP
+theorem exists_standard_comparison_of_cap_window_trace_tube
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
     ∀ (D ε η : ℝ) (hD : 0 < D), 0 < ε → 0 < η → ∀ N : ℕ,
@@ -123,7 +124,7 @@ theorem exists_standard_comparison_of_cap_window_trace_tube_C11SP
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindowC⟩ :=
-    exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_C11SP.{u, 0, 0, u}
+    exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube.{u, 0, 0, u}
       Θ hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro C D ε η hD hε hη N
@@ -170,7 +171,7 @@ theorem exists_standard_comparison_of_cap_window_trace_tube_C11SP
     Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric p records hHI hlow
     hdeltas W hW htube hderivW hfinalW htime ⟨x.val, hxD⟩ y A hanchor'
 
-theorem exists_standard_comparison_of_cap_window_trace_global_C11SP
+theorem exists_standard_comparison_of_cap_window_trace_global
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
     ∀ (D ε η : ℝ) (hD : 0 < D), 0 < ε → 0 < η → ∀ N : ℕ,
@@ -262,7 +263,7 @@ theorem exists_standard_comparison_of_cap_window_trace_global_C11SP
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, h⟩ :=
-    exists_standard_comparison_of_cap_window_trace_tube_C11SP.{u} Θ hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_tube.{u} Θ hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, h⟩ := h C D ε η hD hε hη N
@@ -277,7 +278,7 @@ theorem exists_standard_comparison_of_cap_window_trace_global_C11SP
     (fun i _ hi x' _ τ hτ hR => hderiv i (Fin.castSucc_lt_succ.trans_le hi) x' τ hτ hR)
     (fun x' _ τ hτ hR => hcur x' τ hτ hR)
 
-theorem nonResurgery_pair_of_tube_C11SP
+theorem nonResurgery_pair_of_tube
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
     ∀ (D ε η : ℝ) (hD : 0 < D), 0 < ε → 0 < η → ∀ N : ℕ,
@@ -400,7 +401,7 @@ theorem nonResurgery_pair_of_tube_C11SP
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hcmp⟩ :=
-    exists_standard_comparison_of_cap_window_trace_tube_C11SP.{u} Θ hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_tube.{u} Θ hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro C D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hcmp⟩ := hcmp C D ε η hD hε hη N

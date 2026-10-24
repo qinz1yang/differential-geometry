@@ -14,17 +14,17 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsO_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsO : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothO_ASML1d : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothO : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance diskChartsSuccO_ASML1d :
+local instance diskChartsSuccO :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothSuccO_ASML1d : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
+local instance diskSmoothSuccO : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem contMDiff_handleModelVal :
@@ -270,7 +270,7 @@ theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : 
     rw [neckDiffEquiv_apply, hDv, hsymm, hιv]
   refine ⟨Ψ qs, ?_⟩
   rw [hpres, neckPreservesAt_iff hqs, hNev.self_of_nhds]
-  refine (orientationMap_eq_iff_det_pos finrank_neckSpace _).trans (iff_congr Iff.rfl ?_)
+  refine (orientationMap_eq_iff_det_pos DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace _).trans (iff_congr Iff.rfl ?_)
   rw [hdet]
   have hpos : 0 < P 0 ^ 2 * deriv T (δ / 2) := by
     have := hTd (δ / 2) hτs.le hτsδ.le

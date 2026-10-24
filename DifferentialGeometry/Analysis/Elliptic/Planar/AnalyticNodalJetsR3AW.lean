@@ -18,14 +18,14 @@ namespace DifferentialGeometry.Analysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem contDiffAt_deriv_R3AW {f : ℝ → ℝ} {m : ℕ} {x : ℝ}
+theorem contDiffAt_deriv {f : ℝ → ℝ} {m : ℕ} {x : ℝ}
     (hf : ContDiffAt ℝ ((m + 1 : ℕ) : WithTop ℕ∞) f x) :
     ContDiffAt ℝ (m : WithTop ℕ∞) (deriv f) x := by
   have h := hf.fderiv_right (m := m) (by norm_cast)
   have h2 := h.clm_apply (contDiffAt_const (c := (1 : ℝ)))
   exact h2
 
-theorem iteratedDeriv_mul_of_vanishing_R3AW :
+theorem iteratedDeriv_mul_of_vanishing :
     ∀ (m : ℕ) {f g : ℝ → ℝ}, ContDiffAt ℝ (m : WithTop ℕ∞) f 0 →
       ContDiffAt ℝ (m : WithTop ℕ∞) g 0 → (∀ l < m, iteratedDeriv l g 0 = 0) →
       iteratedDeriv m (fun s => f s * g s) 0 = f 0 * iteratedDeriv m g 0 := by
@@ -46,8 +46,8 @@ theorem iteratedDeriv_mul_of_vanishing_R3AW :
       have h2 := (hy.2.differentiableAt (by norm_cast)).hasDerivAt
       exact (h1.mul h2).deriv
     rw [iteratedDeriv_succ', hder.iteratedDeriv_eq]
-    have hf' := contDiffAt_deriv_R3AW hf
-    have hg' := contDiffAt_deriv_R3AW hg
+    have hf' := contDiffAt_deriv hf
+    have hg' := contDiffAt_deriv hg
     have hfm : ContDiffAt ℝ (m : WithTop ℕ∞) f 0 := hf.of_le (by norm_cast; omega)
     have hgm : ContDiffAt ℝ (m : WithTop ℕ∞) g 0 := hg.of_le (by norm_cast; omega)
     rw [iteratedDeriv_fun_add (hf'.mul hgm) (hfm.mul hg'),
@@ -58,14 +58,14 @@ theorem iteratedDeriv_mul_of_vanishing_R3AW :
       ← iteratedDeriv_succ', hz m (by omega)]
     simp
 
-theorem iteratedFDeriv_fderiv_apply_R3AW {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
+theorem iteratedFDeriv_fderiv_apply {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
     (j : ℕ) (u : E) (m : Fin j → E) :
     iteratedFDeriv ℝ j (fun y => fderiv ℝ f y u) x m =
       iteratedFDeriv ℝ (j + 1) f x (Fin.cons u m) := by
   rw [← fderiv_iter_apply hf j u, iteratedFDeriv_succ_apply_left]
   simp
 
-theorem iteratedFDeriv_fderiv_fderiv_apply_R3AW {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
+theorem iteratedFDeriv_fderiv_fderiv_apply {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
     (j : ℕ) (ξ η : E) (m : Fin j → E) :
     iteratedFDeriv ℝ j (fun y => fderiv ℝ (fderiv ℝ f) y ξ η) x m =
       iteratedFDeriv ℝ (j + 2) f x (Fin.cons η (Fin.cons ξ m)) := by
@@ -74,13 +74,13 @@ theorem iteratedFDeriv_fderiv_fderiv_apply_R3AW {f : E → F} {x : E} (hf : Cont
   have h1 := iterFDeriv_clm_apply (c := fun y => fderiv ℝ (fderiv ℝ f) y ξ) (x := x)
     (hdd.clm_apply contDiffAt_const) j η m
   rw [h1]
-  have h2 := iteratedFDeriv_fderiv_apply_R3AW hd j ξ m
+  have h2 := iteratedFDeriv_fderiv_apply hd j ξ m
   rw [h2]
   have h3 := iterFDeriv_clm_apply (c := fderiv ℝ f) (x := x) hd (j + 1) η (Fin.cons ξ m)
   rw [← h3]
-  exact iteratedFDeriv_fderiv_apply_R3AW hf (j + 1) η (Fin.cons ξ m)
+  exact iteratedFDeriv_fderiv_apply hf (j + 1) η (Fin.cons ξ m)
 
-theorem analytic_finite_order_R3AW {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt ℝ w p) (hz : w p = 0)
+theorem analytic_finite_order {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt ℝ w p) (hz : w p = 0)
     (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
     ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 := by
   have hex : ∃ n : ℕ, iteratedFDeriv ℝ n w p ≠ 0 := by
@@ -119,7 +119,7 @@ theorem analytic_finite_order_R3AW {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt 
     push Not at this
     exact this
 
-theorem multilinear_eq_zero_of_diag_zero_R3AW {n : ℕ}
+theorem multilinear_eq_zero_of_diag_zero {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin n => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin n)) (v : Fin n → ℂ), S (v ∘ σ) = S v)
     (h0 : ∀ y : ℂ, S (fun _ => y) = 0) : S = 0 := by
@@ -137,7 +137,7 @@ theorem multilinear_eq_zero_of_diag_zero_R3AW {n : ℕ}
   have hne : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
   simpa [hne] using key.symm
 
-theorem multilinear_update_const_R3AW {n : ℕ}
+theorem multilinear_update_const {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
     (a b : ℂ) (i : Fin (n + 1)) :
@@ -158,7 +158,7 @@ theorem multilinear_update_const_R3AW {n : ℕ}
         simp [Function.update_of_ne hj, hsw]
   rw [hfun, hS]
 
-theorem hasDerivAt_diag_R3AW {n : ℕ}
+theorem hasDerivAt_diag {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
     {g : ℝ → ℂ} {g' : ℂ} {t : ℝ} (hg : HasDerivAt g g' t) :
@@ -172,12 +172,12 @@ theorem hasDerivAt_diag_R3AW {n : ℕ}
   have hval : (S.linearDeriv (fun _ : Fin (n + 1) => g t)) (fun _ => g') =
       ((n : ℝ) + 1) * S (Fin.cons g' (fun _ : Fin n => g t)) := by
     rw [ContinuousMultilinearMap.linearDeriv_apply]
-    simp only [multilinear_update_const_R3AW S hS (g t) g']
+    simp only [multilinear_update_const S hS (g t) g']
     simp
   rw [← hval]
   exact h
 
-theorem update_cons_succ_eq_comp_swap_R3AW {n : ℕ} (c a b : ℂ) (j : Fin (n + 1)) :
+theorem update_cons_succ_eq_comp_swap {n : ℕ} (c a b : ℂ) (j : Fin (n + 1)) :
     Function.update (Fin.cons c (fun _ : Fin (n + 1) => a) : Fin (n + 2) → ℂ) j.succ b =
       (Fin.cons c (Fin.cons b (fun _ : Fin n => a)) : Fin (n + 2) → ℂ) ∘
         Equiv.swap 1 j.succ := by
@@ -206,7 +206,7 @@ theorem update_cons_succ_eq_comp_swap_R3AW {n : ℕ} (c a b : ℂ) (j : Fin (n +
         obtain ⟨y', rfl⟩ := Fin.exists_succ_eq.mpr hy
         simp
 
-theorem hasDerivAt_diag_cons_R3AW {n : ℕ}
+theorem hasDerivAt_diag_cons {n : ℕ}
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
     (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)
     {g G : ℝ → ℂ} {G' : ℂ} {t : ℝ} (hg : HasDerivAt g (G t) t) (hG : HasDerivAt G G' t) :
@@ -236,7 +236,7 @@ theorem hasDerivAt_diag_cons_R3AW {n : ℕ}
           S (Fin.cons (G t) (Fin.cons (G t) (fun _ : Fin n => g t))) := by
         intro j
         simp only [Fin.cons_succ]
-        rw [update_cons_succ_eq_comp_swap_R3AW, hS]
+        rw [update_cons_succ_eq_comp_swap, hS]
       simp only [hj, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       push_cast
       ring

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopWA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +17,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem hpkt_of_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
+theorem hpkt_of_window (M : PrescribedCuspMeridianTop cores)
     (hconfW : ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (τ₀ : ℝ), M.exterior.start < τ₀ → T₁ ≤ τ₀ → τ₀ ∈ F.observation.eventTimes →
       ∀ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
@@ -50,7 +51,7 @@ theorem hpkt_of_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
                   Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
               range ((⟨Subtype.val, continuous_subtype_val⟩ :
                 C(U, (postStage F.observation s).Carrier)).comp q) ⊆
-                windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
+                windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
@@ -89,7 +90,7 @@ theorem hpkt_of_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
   have hτ₀' : M.exterior.start < τ₀ :=
     lt_of_lt_of_le (lt_add_one _) ((le_max_right _ _).trans hT)
   obtain ⟨N, Fs, Ls, hFL, J, hJh, hst, hτJ, a, b, hJab, hτab, hEab, Φ, C, ha, -, -, ⟨w₀⟩, -, -,
-    -, -, -, hleft, -, hKD⟩ := exists_tpw_Top_WA cores M hτ₀'
+    -, -, -, hleft, -, hKD⟩ := exists_tpw_Top cores M hτ₀'
   obtain ⟨KD, hKDc, η₀, hη₀, hconf⟩ :=
     hC τ₀ hτ₀' ((le_max_left _ _).trans hT) hE N Fs Ls hFL J hJh hst hτJ hleft
   obtain ⟨η, hη, hmet⟩ := hKD KD hKDc ε hε

@@ -1,18 +1,58 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
+import DifferentialGeometry.Topology.Morse.CriticalPoint
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Manifold Set
-open scoped Manifold ContDiff
+open _root_.Manifold Set Bundle Filter
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 noncomputable section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ E H}
+
+omit [FiniteDimensional ℝ E] in
+private theorem mfderiv_mpullback_id
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [TopologicalSpace G] [ChartedSpace G M] {J : ModelWithCorners ℝ F G}
+    [IsManifold I ∞ M] [IsManifold J ∞ M]
+    (χ : PartialDiffeomorph I J M M ∞) (hχid : (χ : M → M) = id)
+    (hχsrc : χ.source = Set.univ)
+    {f : M → ℝ} {V : (x : M) → TangentSpace J x} {x : M}
+    (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f x) :
+    mfderiv J 𝓘(ℝ, ℝ) f x (V x) =
+      mfderiv I 𝓘(ℝ, ℝ) f x (VectorField.mpullback I J (id : M → M) V x) := by
+  have hxsrc : x ∈ χ.source := by simp [hχsrc]
+  have hInv : (mfderiv I J (id : M → M) x).IsInvertible := by
+    have h := DifferentialGeometry.VectorField.isInvertible_mfderiv_partialDiffeomorph χ
+      (by simp) hxsrc
+    rwa [hχid] at h
+  have hleft : mfderiv I J (id : M → M) x
+      (VectorField.mpullback I J (id : M → M) V x) = V x := by
+    change (mfderiv I J (id : M → M) x)
+      ((mfderiv I J (id : M → M) x).inverse (V x)) = V x
+    exact hInv.self_apply_inverse (V x)
+  have hmid : MDifferentiableAt I J (id : M → M) x := by
+    have h := χ.mdifferentiableAt (by simp) hxsrc
+    rwa [hχid] at h
+  have hcomp := mfderiv_comp (I := I) (I' := J) (I'' := 𝓘(ℝ, ℝ)) (x := x)
+    (g := f) (f := (id : M → M)) hf hmid
+  have hcomp' : mfderiv I 𝓘(ℝ, ℝ) f x =
+      (mfderiv J 𝓘(ℝ, ℝ) f x).comp (mfderiv I J (id : M → M) x) := by
+    simpa using hcomp
+  have h := congrArg (fun A => A (VectorField.mpullback I J (id : M → M) V x)) hcomp'
+  simp only [ContinuousLinearMap.comp_apply] at h
+  rw [hleft] at h
+  exact h.symm
 
 omit [FiniteDimensional ℝ E] in
 private theorem exists_vector_of_fderiv_ne_zero (g : E → ℝ) (y : E)
@@ -379,6 +419,100 @@ theorem exists_open_unitSpeedVectorField_at_noncritical (I : ModelWithCorners �
       · simpa [U] using hx.2
     exact hmd'.contMDiffWithinAt (s := U)
 
+private theorem exists_unitSpeedVectorField_on_compact_of_nontrivial
+    (I : ModelWithCorners ℝ E H) [I.Boundaryless] [IsManifold I ∞ M]
+    [T2Space M] [SigmaCompactSpace M] [Nontrivial E]
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (K : Set M)
+    (hcompact : IsCompact K)
+    (hregular : ∀ x ∈ K, ¬ IsCriticalPointAt I f x) :
+    ∃ V : (x : M) → TangentSpace I x,
+      ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+        (fun x : M => (⟨x, V x⟩ : TangentBundle I M)) ∧
+      IsCompact (tsupport V) ∧
+      (∀ x ∈ K,
+        (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) = -1) ∧
+      (∀ x, -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ∧
+        (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ≤ 0) := by
+  classical
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero
+    ((Module.finrank_pos (R := ℝ) (M := E)).ne')
+  let L : E ≃L[ℝ] MorseModel (m + 1) :=
+    ContinuousLinearEquiv.ofFinrankEq (hm.trans (Module.finrank_fin_fun ℝ).symm)
+  let J := I.transContinuousLinearEquiv L
+  let : J.Boundaryless := ModelWithCorners.boundaryless_transContinuousLinearEquiv I L
+  have hfJ : ContMDiff J 𝓘(ℝ, ℝ) ∞ f :=
+    L.contMDiff_transContinuousLinearEquiv_left.mpr hf
+  have hrJ : ∀ x ∈ K, ¬ IsCriticalPointAt J f x := by
+    intro x hx h
+    exact hregular x hx ((isCriticalPointAt_transContinuousLinearEquiv_iff I L f x).mp h)
+  obtain ⟨O, hO, hKO, V₀, hV₀, -, hV₀df⟩ :=
+    DifferentialGeometry.Manifold.RegularLevel.exists_unitSpeed_near_compact_regularSet_manifold
+      J hfJ hcompact hrJ
+  obtain ⟨ρ, hρ, hρc, hρone, hρsupp, hρrange⟩ :=
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := I) hcompact hO hKO
+  let χ : PartialDiffeomorph I J M M ∞ :=
+    (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M L).toPartialDiffeomorph
+  have hχsrc : χ.source = Set.univ := rfl
+  have hχid : (χ : M → M) = id := by
+    funext y
+    rfl
+  let U₀ : (x : M) → TangentSpace I x :=
+    fun x => VectorField.mpullback I J (id : M → M) V₀ x
+  have hdfeq (x : M) :
+      mfderiv J 𝓘(ℝ, ℝ) f x (V₀ x) =
+        mfderiv I 𝓘(ℝ, ℝ) f x (U₀ x) :=
+    mfderiv_mpullback_id χ hχid hχsrc (hfJ.mdifferentiableAt (by simp))
+  have hU₀ : ContMDiff I I.tangent ∞
+      (fun x : M => (⟨x, U₀ x⟩ : TangentBundle I M)) := by
+    rw [← contMDiffOn_univ]
+    have hV₀On : ContMDiffOn J J.tangent ∞
+        (fun x : M => (⟨x, V₀ x⟩ : TangentBundle J M)) χ.target := by
+      simpa [χ] using hV₀.contMDiffOn
+    have h := DifferentialGeometry.VectorField.contMDiffOn_mpullback_partialDiffeomorph
+      (I := I) (J := J) (M := M) (N := M) (f := χ) (m := ∞) (n := ∞)
+      (by simp) hV₀On
+    rw [hχid] at h
+    simpa [U₀, hχsrc] using h
+  let W : (x : M) → TangentSpace I x := fun x => (ρ x : ℝ) • U₀ x
+  have hW : ContMDiff I I.tangent ∞
+      (fun x : M => (⟨x, W x⟩ : TangentBundle I M)) := by
+    simpa [W] using hρ.smul_section hU₀
+  have hsuppW : Function.support W ⊆ Function.support ρ := by
+    intro x hx
+    change W x ≠ 0 at hx
+    change ρ x ≠ 0
+    intro hρ0
+    exact hx (by simp [W, hρ0])
+  have hWc : IsCompact (tsupport W) := by
+    have hts : tsupport W ⊆ tsupport ρ := closure_mono hsuppW
+    exact hρc.of_isClosed_subset (isClosed_tsupport W) hts
+  have hdfW (x : M) :
+      (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (W x)) = -ρ x := by
+    by_cases hx : x ∈ tsupport ρ
+    · have hxO : x ∈ O := hρsupp hx
+      have hdf₀ := hV₀df x hxO
+      have hdfeqx := hdfeq x
+      change (NormedSpace.fromTangentSpace (f x))
+        ((mfderiv I 𝓘(ℝ, ℝ) f x) ((ρ x : ℝ) • U₀ x)) = -ρ x
+      rw [map_smul]
+      change (ρ x : ℝ) • (NormedSpace.fromTangentSpace (f x))
+        ((mfderiv I 𝓘(ℝ, ℝ) f x) (U₀ x)) = -ρ x
+      rw [← hdfeqx, hdf₀]
+      have hnegone : (NormedSpace.fromTangentSpace (𝕜 := ℝ) (E := ℝ) (f x)) (-1 : ℝ) = -1 := rfl
+      rw [hnegone]
+      ring
+    · have hρ0 : ρ x = 0 := image_eq_zero_of_notMem_tsupport hx
+      simp [W, hρ0]
+  refine ⟨W, hW, hWc, ?_, ?_⟩
+  · intro x hx
+    have hρx : ρ x = 1 :=
+      Filter.EventuallyEq.eq_of_nhds (hρone.filter_mono (nhds_le_nhdsSet hx))
+    rw [hdfW x, hρx]
+  · intro x
+    have hxrange := hρrange (Set.mem_range_self x)
+    rw [hdfW x]
+    constructor <;> linarith [hxrange.1, hxrange.2]
+
 theorem exists_unitSpeedVectorField_on_compact (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f) (K : Set M)
@@ -392,131 +526,119 @@ theorem exists_unitSpeedVectorField_on_compact (I : ModelWithCorners ℝ E H)
         (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) = -1) ∧
       (∀ x, -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ∧
         (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ≤ 0) := by
-  let K : Set M := K
-  have hpts : ∀ x : K, ∃ U : Set M, x.1 ∈ U ∧ IsOpen U ∧ ∃ W : (x : M) → TangentSpace I x,
-      (∀ y ∈ U, (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (W y)) = -1) ∧
-      ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (fun y : M => (⟨y, W y⟩ : TangentBundle I M)) U :=
-    fun x => exists_open_unitSpeedVectorField_at_noncritical I f hf (hregular x x.2)
-  choose U hUmem hUopen W hWdf hWsec using hpts
-  have hKclosed : IsClosed K := hcompact.isClosed
-  have _ : LocallyCompactSpace H := I.locallyCompactSpace
-  have _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  rcases exists_open_between_and_isCompact_closure hcompact isOpen_univ (subset_univ K)
-    with ⟨W₀, hW₀open, hKW₀, hW₀cl, hW₀compact⟩
-  let U' : K → Set M := fun x => U x ∩ W₀
-  have hU'mem : ∀ x : K, x.1 ∈ U' x := fun x => ⟨hUmem x, hKW₀ x.2⟩
-  have hU'open : ∀ x : K, IsOpen (U' x) := fun x => (hUopen x).inter hW₀open
-  have hcov : K ⊆ ⋃ x : K, U' x := by
-    intro y hy
-    exact Set.mem_iUnion_of_mem ⟨y, hy⟩ (hU'mem ⟨y, hy⟩)
-  rcases SmoothPartitionOfUnity.exists_isSubordinate (I := I) (s := K) (U := U')
-    (hs := hKclosed) (ho := hU'open) (hU := hcov) with ⟨ρ, hρsub⟩
-  let V : (x : M) → TangentSpace I x := fun y => ∑ᶠ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y)
-  have hdfsum : ∀ y : M,
-      (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (V y)) =
-        -(∑ᶠ x : K, (ρ x y : ℝ)) := by
-    intro y
-    let L : TangentSpace I y →L[ℝ] ℝ :=
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f y) : TangentSpace 𝓘(ℝ, ℝ) (f y) →L[ℝ] ℝ).comp
-        (mfderiv I 𝓘(ℝ, ℝ) f y)
-    have hVdef : (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (V y)) = L (V y) := by
-      simp [L]
-    rw [hVdef]
-    have hfinSupportρ : Function.HasFiniteSupport (fun x : K => ρ x y) := by
-      have hlf : LocallyFinite (fun x : K => {z : M | ρ x z ≠ 0}) := ρ.locallyFinite
-      have hlfy := hlf y
-      rcases hlfy with ⟨N, hN, hfinN⟩
-      have hsub : (Function.support fun x : K => ρ x y) ⊆
-          {x : K | ((fun x : K => {z : M | ρ x z ≠ 0}) x ∩ N).Nonempty} := by
+  classical
+  by_cases hKne : K.Nonempty
+  · have hE : ¬ Subsingleton E := by
+      obtain ⟨x₀, hx₀⟩ := hKne
+      intro hE
+      let : Subsingleton E := hE
+      apply hregular x₀ hx₀
+      change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x₀) = 0
+      ext v
+      have hv : v = 0 := Subsingleton.elim _ _
+      rw [hv]
+      exact (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x₀).map_zero
+    let : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
+    exact exists_unitSpeedVectorField_on_compact_of_nontrivial I f hf K hcompact hregular
+  · have hKempty : K = ∅ := Set.not_nonempty_iff_eq_empty.mp hKne
+    refine ⟨0, ?_, ?_, ?_, ?_⟩
+    · change ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (Bundle.zeroSection E (TangentSpace I))
+      exact contMDiff_zeroSection ℝ (TangentSpace I)
+    · have hsupp : (Function.support (0 : (x : M) → TangentSpace I x)) = ∅ := by
+        apply Set.eq_empty_iff_forall_notMem.mpr
         intro x hx
-        rw [Function.support] at hx
-        exact ⟨y, ⟨hx, mem_of_mem_nhds hN⟩⟩
-      exact Set.Finite.subset hfinN hsub
-    have hfinSupport : Function.HasFiniteSupport (fun x : K => ρ x y • W x y) := by
-      exact Set.Finite.subset hfinSupportρ (by intro x hx; exact fun hρ0 => hx (by simp [hρ0]))
-    have hlin : L (V y) = ∑ᶠ x : K, L (ρ x y • W x y) := by
-      dsimp [V]
-      have hmap := (AddMonoidHom.map_finsum (g := (L : TangentSpace I y →+ ℝ)) (hf := hfinSupport))
-      simpa using hmap
-    rw [hlin]
-    have hterm : ∀ x : K, L (ρ x y • W x y) = ρ x y • L (W x y) := by
-      intro x
-      rw [map_smul]
-    have hrew : (∑ᶠ x : K, L (ρ x y • W x y)) = ∑ᶠ x : K, ρ x y • (-1 : ℝ) := by
-      apply finsum_congr
-      intro x
-      rw [hterm x]
-      by_cases hyU : y ∈ U' x
-      · have hdf := hWdf x y hyU.1
-        have hLval : L (W x y) = -1 := by
-          dsimp [L]
-          simpa using hdf
-        rw [hLval]
-      · have hρ0 : ρ x y = 0 := by
-          have hts' : y ∉ tsupport (ρ x) := fun h => hyU (hρsub x h)
-          have hnot : y ∉ Function.support (ρ x) := fun hs => hts' (subset_closure hs)
-          by_contra h
-          exact hnot (by simpa [Function.support] using h)
-        simp [hρ0]
-    rw [hrew]
-    have hsum : (∑ᶠ x : K, ρ x y • (-1 : ℝ)) = -(∑ᶠ x : K, (ρ x y : ℝ)) := by
-      have hsmul' : (∑ᶠ x : K, ρ x y • (-1 : ℝ)) = (∑ᶠ x : K, ρ x y) • (-1 : ℝ) := by
-        exact (finsum_smul' hfinSupportρ (-1 : ℝ)).symm
-      rw [hsmul']
+        exact hx rfl
+      rw [show tsupport (0 : (x : M) → TangentSpace I x) = ∅ by simp [tsupport, hsupp]]
+      exact isCompact_empty
+    · intro x hx
+      rw [hKempty] at hx
+      exact hx.elim
+    · intro x
       simp
-    exact hsum
-  refine ⟨V, ?_, ?_, ?_, ?_⟩
-  · have hsummand : ∀ x : K, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun y : M => (⟨y, ρ x y • W x y⟩ : TangentBundle I M)) := by
-      intro x
-      have hcoerce : (ρ x : M → ℝ) = (ρ x).1 := rfl
-      have hρOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (ρ x : M → ℝ) (U' x) := by
-        have hc' : ContMDiffOn I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) (ρ x : M → ℝ) Set.univ := by
-          simpa [hcoerce] using (ρ x).property.contMDiffOn
-        exact (hc'.mono (subset_univ _)).of_le le_rfl
-      exact (ContMDiffOn.smul_section_of_tsupport (u := U' x) hρOn (hU'open x) (hρsub x)
-        ((hWsec x).mono (by intro y hy; exact hy.1)))
-    have hfin : LocallyFinite (fun x : K => {y : M | ρ x y • W x y ≠ 0}) := by
-      exact ρ.locallyFinite.subset (fun x => by
-        intro y hy
-        have hρy : ρ x y ≠ 0 := by
-          intro hρ0
-          apply hy
-          simp [hρ0]
-        exact hρy)
-    simpa [V] using (ContMDiff.finsum_section_of_locallyFinite hfin hsummand)
-  · have hmem : ∀ y, y ∈ Function.support V → y ∈ ⋃ x : K, tsupport (ρ x) := by
-      intro y hy
-      by_contra hnot
-      have hy' : V y ≠ 0 := hy
-      apply hy'
-      have hall : ∀ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y) = 0 := by
-        intro x
-        by_contra hx
-        apply hnot
-        exact Set.mem_iUnion.mpr ⟨x, subset_closure (by
-          intro hρ0
-          apply hx
-          simp [hρ0])⟩
-      have hV0 : (∑ᶠ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y)) = 0 :=
-        finsum_eq_zero_of_forall_eq_zero hall
-      simpa [V] using hV0
-    have hsupp₀ : Function.support V ⊆ W₀ := by
-      intro y hy
-      rcases Set.mem_iUnion.mp (hmem y hy) with ⟨x, hx⟩
-      exact (hρsub x hx).2
-    have hts : tsupport V ⊆ closure W₀ := closure_mono hsupp₀
-    exact hW₀compact.of_isClosed_subset (isClosed_tsupport V) hts
-  · intro y hy
-    rw [hdfsum y]
-    have hs1 : (∑ᶠ x : K, ρ x y) = 1 := ρ.sum_eq_one hy
-    rw [hs1]
-  · intro y
-    rw [hdfsum y]
-    have hnonneg : 0 ≤ ∑ᶠ x : K, (ρ x y : ℝ) := finsum_nonneg (fun x => ρ.nonneg x y)
-    have hle1 : (∑ᶠ x : K, (ρ x y : ℝ)) ≤ 1 := ρ.sum_le_one y
-    constructor <;> linarith
+
+theorem exists_unitSpeedVectorField_on_compact_of_interior
+    (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M] [T2Space M]
+    [SecondCountableTopology M] {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    {K : Set M} (hK : IsCompact K) (hint : ∀ x ∈ K, I.IsInteriorPoint x)
+    (hreg : ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
+    ∃ V : (x : M) → TangentSpace I x,
+      ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) ∧
+      ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x (V x) = (1 : ℝ) := by
+  classical
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by simp) (M := M)
+  let _ : ChartedSpace E U := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  have _ : IsManifold 𝓘(ℝ, E) ∞ U := DifferentialGeometry.Manifold.interiorIsManifold I ∞
+  have : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace E U
+  let g : U → ℝ := fun y => f y
+  have hval : ContMDiff 𝓘(ℝ, E) I ∞ (Subtype.val : U → M) :=
+    DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val I ∞ (by simp)
+  have hg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ g := hf.comp hval
+  have hgold : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hf.comp contMDiff_subtype_val
+  let K' : Set U := Subtype.val ⁻¹' K
+  have hKU : K ⊆ Subtype.val '' K' := fun x hx => ⟨⟨x, hint x hx⟩, hx, rfl⟩
+  have hK' : IsCompact K' := by
+    refine Subtype.isCompact_iff.mpr ?_
+    rw [subset_antisymm (image_preimage_subset _ _) hKU]
+    exact hK
+  have hgreg : ∀ y ∈ K', ¬ IsCriticalPointAt 𝓘(ℝ, E) g y := by
+    intro y hy hcrit
+    have ho : (show E →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g y) =
+        (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) g y) :=
+      DifferentialGeometry.Manifold.mfderiv_interiorAtlas I hgold y
+    have hu := DifferentialGeometry.Manifold.mfderiv_openRestriction I hf y y.2
+    exact hreg y hy (hu.symm.trans (ho.symm.trans hcrit))
+  obtain ⟨V, hV, hVc, hVK, -⟩ :=
+    exists_unitSpeedVectorField_on_compact 𝓘(ℝ, E) g hg K' hK' hgreg
+  let W : (x : M) → TangentSpace I x := fun x =>
+    if hx : x ∈ U then mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) ⟨x, hx⟩ (-V ⟨x, hx⟩) else 0
+  refine ⟨W, fun x => ?_, fun x hx => ?_⟩
+  · by_cases hxU : x ∈ U
+    · have hT : ContMDiff 𝓘(ℝ, E).tangent I.tangent ∞
+          (tangentMap 𝓘(ℝ, E) I (Subtype.val : U → M)) :=
+        hval.contMDiff_tangentMap (by simp)
+      have hneg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞
+          (fun y : U => (⟨y, -V y⟩ : TangentBundle 𝓘(ℝ, E) U)) := hV.neg_section
+      have hid : ContMDiff I 𝓘(ℝ, E) ∞ (id : U → U) :=
+        DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas I ∞ (M := U)
+      have hcomp : ContMDiff I I.tangent ∞
+          (fun y : U => (⟨(y : M), W y⟩ : TangentBundle I M)) := by
+        have h := (hT.comp hneg).comp hid
+        convert h using 1
+        funext y
+        simp only [W, y.2, ↓reduceDIte]
+        rfl
+      exact (contMDiffAt_subtype_iff (f := fun y => (⟨y, W y⟩ : TangentBundle I M))).mp
+        (hcomp ⟨x, hxU⟩)
+    · let C : Set M := Subtype.val '' tsupport V
+      have hC : IsClosed C := (hVc.image continuous_subtype_val).isClosed
+      have hxC : x ∉ C := fun ⟨y, _, hy⟩ => hxU (hy ▸ y.2)
+      have hzero : (fun y => (⟨y, W y⟩ : TangentBundle I M)) =ᶠ[𝓝 x]
+          zeroSection E (TangentSpace I) := by
+        filter_upwards [hC.isOpen_compl.mem_nhds hxC] with y hy
+        by_cases hyU : y ∈ U
+        · have hV0 : V ⟨y, hyU⟩ = 0 :=
+            image_eq_zero_of_notMem_tsupport fun h => hy ⟨⟨y, hyU⟩, h, rfl⟩
+          simp only [W, hyU, ↓reduceDIte, hV0, neg_zero, map_zero]
+          rfl
+        · simp only [W, hyU, ↓reduceDIte]
+          rfl
+      exact (contMDiff_zeroSection ℝ (TangentSpace I) x).congr_of_eventuallyEq hzero
+  · have hxU : x ∈ U := hint x hx
+    have hchain : mfderiv I 𝓘(ℝ, ℝ) f x
+        (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) ⟨x, hxU⟩ (-V ⟨x, hxU⟩)) =
+        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g ⟨x, hxU⟩ (-V ⟨x, hxU⟩) := by
+      have h := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := I) (I'' := 𝓘(ℝ, ℝ)) (x := ⟨x, hxU⟩)
+        (g := f) (f := (Subtype.val : U → M)) (hf.mdifferentiableAt (by simp))
+        (hval.mdifferentiableAt (by simp))
+      exact (congrArg (fun L => L (-V ⟨x, hxU⟩)) h).symm
+    have h1 := hVK ⟨x, hxU⟩ hx
+    change mfderiv I 𝓘(ℝ, ℝ) f x (W x) = (1 : ℝ)
+    simp only [W, hxU, ↓reduceDIte]
+    rw [hchain, map_neg]
+    have h1' : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g ⟨x, hxU⟩ (V ⟨x, hxU⟩) = (-1 : ℝ) := h1
+    rw [h1']
+    exact neg_neg _
+
 
 theorem exists_unitSpeedVectorField_on_strip (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -531,131 +653,7 @@ theorem exists_unitSpeedVectorField_on_strip (I : ModelWithCorners ℝ E H)
         (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) = -1) ∧
       (∀ x, -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ∧
         (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ≤ 0) := by
-  let K : Set M := f ⁻¹' Set.Icc a b
-  have hpts : ∀ x : K, ∃ U : Set M, x.1 ∈ U ∧ IsOpen U ∧ ∃ W : (x : M) → TangentSpace I x,
-      (∀ y ∈ U, (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (W y)) = -1) ∧
-      ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (fun y : M => (⟨y, W y⟩ : TangentBundle I M)) U :=
-    fun x => exists_open_unitSpeedVectorField_at_noncritical I f hf (hregular x x.2)
-  choose U hUmem hUopen W hWdf hWsec using hpts
-  have hKclosed : IsClosed K := hcompact.isClosed
-  have _ : LocallyCompactSpace H := I.locallyCompactSpace
-  have _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  rcases exists_open_between_and_isCompact_closure hcompact isOpen_univ (subset_univ K)
-    with ⟨W₀, hW₀open, hKW₀, hW₀cl, hW₀compact⟩
-  let U' : K → Set M := fun x => U x ∩ W₀
-  have hU'mem : ∀ x : K, x.1 ∈ U' x := fun x => ⟨hUmem x, hKW₀ x.2⟩
-  have hU'open : ∀ x : K, IsOpen (U' x) := fun x => (hUopen x).inter hW₀open
-  have hcov : K ⊆ ⋃ x : K, U' x := by
-    intro y hy
-    exact Set.mem_iUnion_of_mem ⟨y, hy⟩ (hU'mem ⟨y, hy⟩)
-  rcases SmoothPartitionOfUnity.exists_isSubordinate (I := I) (s := K) (U := U')
-    (hs := hKclosed) (ho := hU'open) (hU := hcov) with ⟨ρ, hρsub⟩
-  let V : (x : M) → TangentSpace I x := fun y => ∑ᶠ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y)
-  have hdfsum : ∀ y : M,
-      (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (V y)) =
-        -(∑ᶠ x : K, (ρ x y : ℝ)) := by
-    intro y
-    let L : TangentSpace I y →L[ℝ] ℝ :=
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f y) : TangentSpace 𝓘(ℝ, ℝ) (f y) →L[ℝ] ℝ).comp
-        (mfderiv I 𝓘(ℝ, ℝ) f y)
-    have hVdef : (NormedSpace.fromTangentSpace (f y)) ((mfderiv I 𝓘(ℝ, ℝ) f y) (V y)) = L (V y) := by
-      simp [L]
-    rw [hVdef]
-    have hfinSupportρ : Function.HasFiniteSupport (fun x : K => ρ x y) := by
-      have hlf : LocallyFinite (fun x : K => {z : M | ρ x z ≠ 0}) := ρ.locallyFinite
-      have hlfy := hlf y
-      rcases hlfy with ⟨N, hN, hfinN⟩
-      have hsub : (Function.support fun x : K => ρ x y) ⊆
-          {x : K | ((fun x : K => {z : M | ρ x z ≠ 0}) x ∩ N).Nonempty} := by
-        intro x hx
-        rw [Function.support] at hx
-        exact ⟨y, ⟨hx, mem_of_mem_nhds hN⟩⟩
-      exact Set.Finite.subset hfinN hsub
-    have hfinSupport : Function.HasFiniteSupport (fun x : K => ρ x y • W x y) := by
-      exact Set.Finite.subset hfinSupportρ (by intro x hx; exact fun hρ0 => hx (by simp [hρ0]))
-    have hlin : L (V y) = ∑ᶠ x : K, L (ρ x y • W x y) := by
-      dsimp [V]
-      have hmap := (AddMonoidHom.map_finsum (g := (L : TangentSpace I y →+ ℝ)) (hf := hfinSupport))
-      simpa using hmap
-    rw [hlin]
-    have hterm : ∀ x : K, L (ρ x y • W x y) = ρ x y • L (W x y) := by
-      intro x
-      rw [map_smul]
-    have hrew : (∑ᶠ x : K, L (ρ x y • W x y)) = ∑ᶠ x : K, ρ x y • (-1 : ℝ) := by
-      apply finsum_congr
-      intro x
-      rw [hterm x]
-      by_cases hyU : y ∈ U' x
-      · have hdf := hWdf x y hyU.1
-        have hLval : L (W x y) = -1 := by
-          dsimp [L]
-          simpa using hdf
-        rw [hLval]
-      · have hρ0 : ρ x y = 0 := by
-          have hts' : y ∉ tsupport (ρ x) := fun h => hyU (hρsub x h)
-          have hnot : y ∉ Function.support (ρ x) := fun hs => hts' (subset_closure hs)
-          by_contra h
-          exact hnot (by simpa [Function.support] using h)
-        simp [hρ0]
-    rw [hrew]
-    have hsum : (∑ᶠ x : K, ρ x y • (-1 : ℝ)) = -(∑ᶠ x : K, (ρ x y : ℝ)) := by
-      have hsmul' : (∑ᶠ x : K, ρ x y • (-1 : ℝ)) = (∑ᶠ x : K, ρ x y) • (-1 : ℝ) := by
-        exact (finsum_smul' hfinSupportρ (-1 : ℝ)).symm
-      rw [hsmul']
-      simp
-    exact hsum
-  refine ⟨V, ?_, ?_, ?_, ?_⟩
-  · have hsummand : ∀ x : K, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun y : M => (⟨y, ρ x y • W x y⟩ : TangentBundle I M)) := by
-      intro x
-      have hcoerce : (ρ x : M → ℝ) = (ρ x).1 := rfl
-      have hρOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (ρ x : M → ℝ) (U' x) := by
-        have hc' : ContMDiffOn I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) (ρ x : M → ℝ) Set.univ := by
-          simpa [hcoerce] using (ρ x).property.contMDiffOn
-        exact (hc'.mono (subset_univ _)).of_le le_rfl
-      exact (ContMDiffOn.smul_section_of_tsupport (u := U' x) hρOn (hU'open x) (hρsub x)
-        ((hWsec x).mono (by intro y hy; exact hy.1)))
-    have hfin : LocallyFinite (fun x : K => {y : M | ρ x y • W x y ≠ 0}) := by
-      exact ρ.locallyFinite.subset (fun x => by
-        intro y hy
-        have hρy : ρ x y ≠ 0 := by
-          intro hρ0
-          apply hy
-          simp [hρ0]
-        exact hρy)
-    simpa [V] using (ContMDiff.finsum_section_of_locallyFinite hfin hsummand)
-  · have hmem : ∀ y, y ∈ Function.support V → y ∈ ⋃ x : K, tsupport (ρ x) := by
-      intro y hy
-      by_contra hnot
-      have hy' : V y ≠ 0 := hy
-      apply hy'
-      have hall : ∀ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y) = 0 := by
-        intro x
-        by_contra hx
-        apply hnot
-        exact Set.mem_iUnion.mpr ⟨x, subset_closure (by
-          intro hρ0
-          apply hx
-          simp [hρ0])⟩
-      have hV0 : (∑ᶠ x : K, (ρ x y : ℝ) • (W x y : TangentSpace I y)) = 0 :=
-        finsum_eq_zero_of_forall_eq_zero hall
-      simpa [V] using hV0
-    have hsupp₀ : Function.support V ⊆ W₀ := by
-      intro y hy
-      rcases Set.mem_iUnion.mp (hmem y hy) with ⟨x, hx⟩
-      exact (hρsub x hx).2
-    have hts : tsupport V ⊆ closure W₀ := closure_mono hsupp₀
-    exact hW₀compact.of_isClosed_subset (isClosed_tsupport V) hts
-  · intro y hy
-    rw [hdfsum y]
-    have hs1 : (∑ᶠ x : K, ρ x y) = 1 := ρ.sum_eq_one hy
-    rw [hs1]
-  · intro y
-    rw [hdfsum y]
-    have hnonneg : 0 ≤ ∑ᶠ x : K, (ρ x y : ℝ) := finsum_nonneg (fun x => ρ.nonneg x y)
-    have hle1 : (∑ᶠ x : K, (ρ x y : ℝ)) ≤ 1 := ρ.sum_le_one y
-    constructor <;> linarith
+  exact exists_unitSpeedVectorField_on_compact I f hf (f ⁻¹' Set.Icc a b) hcompact hregular
 
 end
 

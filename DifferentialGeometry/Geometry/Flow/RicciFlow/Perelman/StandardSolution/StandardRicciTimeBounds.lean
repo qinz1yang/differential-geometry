@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
 
 set_option autoImplicit false
 noncomputable section

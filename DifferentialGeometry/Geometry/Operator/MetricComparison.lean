@@ -23,7 +23,7 @@ theorem inner_gradFun_le_of_metric_lower_bound
   let v := gradFun g F x
   have hpair : g.inner x v u = h.inner x u u :=
     (inner_gradFun g F x u).trans (inner_gradFun h F x u).symm
-  have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v u
+  have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v u
   rw [hpair] at hcs
   have hbound' := mul_le_mul_of_nonneg_left (hbound u) (metric_inner_self_nonneg g x v)
   have htotal := hcs.trans hbound'

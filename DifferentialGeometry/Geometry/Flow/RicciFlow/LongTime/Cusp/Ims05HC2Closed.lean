@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem metricScalarAt_eq_of_locality_IM6 (t : ℝ)
+theorem metricScalarAt_eq_of_locality (t : ℝ)
     {U : Opens (postStage F.observation t).Carrier} (G : SmoothRiemannianMetric (𝓡 3) U)
     {y : U} (hloc : ∀ᶠ y' : U in 𝓝 y,
       G.inner y' = ((postMetric F.observation t).restrictOpen U).inner y') :
@@ -36,7 +37,7 @@ theorem metricScalarAt_eq_of_locality_IM6 (t : ℝ)
   have h : y' ∈ S := interior_subset hy'
   exact congrArg (fun A => A v w) h
 
-theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
+theorem radius_bound_HC2_closed (t : ℝ)
     (U : Opens (postStage F.observation t).Carrier) (G : SmoothRiemannianMetric (𝓡 3) U)
     (γU : freeLoop U) (q : C(closedDisk, U)) (W : Set (postStage F.observation t).Carrier)
     (hsm : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γU)
@@ -52,13 +53,13 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
       ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z))
     {σ : ℝ} (hσ : 0 < σ) :
     ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-      IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation t)
+      IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation t)
         ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation t).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation t)
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation t)
         ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation t).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation t)
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation t)
         ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation t).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation t) (diskExtension
@@ -67,8 +68,8 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) := by
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨Q, hQ⟩ := hMor.exists_smooth_extension G hd3 hsm
-  have hQs := hQ.contMDiff_unitBall_WS
-  have hQi := injective_mfderiv_unitBall_WS (himm Q hQ)
+  have hQs := hQ.contMDiff_unitBall
+  have hQi := injective_mfderiv_unitBall (himm Q hQ)
   set ι : C(U, (postStage F.observation t).Carrier) := ⟨Subtype.val, continuous_subtype_val⟩
     with hιdef
   have hW' : Set.range q ⊆ Subtype.val ⁻¹' W := by
@@ -89,20 +90,20 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
       orientation := ((postStage F.observation t).orientation.restrictOpen U).orientation
       locally_constant :=
         ((postStage F.observation t).orientation.restrictOpen U).locally_constant }
-  obtain ⟨VJ, hC, hb, hs⟩ := hMor.stability_inequality_conformal_planar_WS2 hd3 hsm hQ _ hW' o3
+  obtain ⟨VJ, hC, hb, hs⟩ := hMor.stability_inequality_conformal_planar hd3 hsm hQ _ hW' o3
     ⟨Metric.ball (0 : ℂ) 1, Metric.isOpen_ball⟩ subset_rfl hQs hQi hint'
   have hlamEq : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapConformalCoefficient G Q z =
-      diskConformalFactor_IM6 (postMetric F.observation t) (ι.comp q) z :=
-    fun z hz => coefficient_eq_diskConformalFactor_IM6 _ G hQ hloc hz
+      diskConformalFactor (postMetric F.observation t) (ι.comp q) z :=
+    fun z hz => coefficient_eq_diskConformalFactor _ G hQ hloc hz
   have hVJle : ∀ z ∈ Metric.ball (0 : ℂ) 1, VJ z ≤
-      -Laplacian.laplacian (fun p => Real.log (diskConformalFactor_IM6
+      -Laplacian.laplacian (fun p => Real.log (diskConformalFactor
         (postMetric F.observation t) (ι.comp q) p)) z /
-        (2 * diskConformalFactor_IM6 (postMetric F.observation t) (ι.comp q) z) -
+        (2 * diskConformalFactor (postMetric F.observation t) (ι.comp q) z) -
         metricScalarAt (postMetric F.observation t) (diskExtension (ι.comp q) z) / 2 := by
     intro z hz
     have h1 := hb z hz
     have hev : (fun p => Real.log (diskMapConformalCoefficient G Q p)) =ᶠ[𝓝 z]
-        (fun p => Real.log (diskConformalFactor_IM6 (postMetric F.observation t)
+        (fun p => Real.log (diskConformalFactor (postMetric F.observation t)
           (ι.comp q) p)) := by
       filter_upwards [Metric.isOpen_ball.mem_nhds hz] with p hp
       rw [hlamEq p hp]
@@ -110,7 +111,7 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
     have hQz : Q z = q ⟨z, hz'⟩ := hQ.1 ⟨z, hz'⟩
     have hR : scalarCurv G (Q z) =
         metricScalarAt (postMetric F.observation t) (diskExtension (ι.comp q) z) := by
-      rw [← metricScalar_eq_scal, metricScalarAt_eq_of_locality_IM6 t G
+      rw [← metricScalar_eq_scal, metricScalarAt_eq_of_locality t G
         (by rw [hQz]; exact hloc ⟨z, hz'⟩),
         DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen]
       congr 1
@@ -130,14 +131,14 @@ theorem ims05_radius_bound_HC2_closed_IM6 (t : ℝ)
     · exact h
     · intro x hx
       have hx' : x ∉ tsupport ψ := fun hh => hx (hψΩ hh)
-      obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
+      obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
       simp [h1, h2]
-  exact ims05_radius_bound_HC2_of_normStability_IM6 (postMetric F.observation t) G hMor hloc hQ
-    (himm Q hQ) VJ hC hVJle (hstab_of_coefficient_IM6 _ G hQ hloc VJ hstabG) hσ
+  exact radius_bound_HC2_of_normStability (postMetric F.observation t) G hMor hloc hQ
+    (himm Q hQ) VJ hC hVJle (hstab_of_coefficient _ G hQ hloc VJ hstabG) hσ
 
 variable {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
-theorem h6_of_HC2_closed_IM6 (M : PrescribedCuspMeridianTop_CPQ cores) :
+theorem h6_of_HC2_closed (M : PrescribedCuspMeridianTop cores) :
     ∃ T₁ : ℝ, ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
     ∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
       (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -157,13 +158,13 @@ theorem h6_of_HC2_closed_IM6 (M : PrescribedCuspMeridianTop_CPQ cores) :
       (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
         ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
       ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-        IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+        IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-        (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+        (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-        (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+        (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
           ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension
@@ -171,7 +172,7 @@ theorem h6_of_HC2_closed_IM6 (M : PrescribedCuspMeridianTop_CPQ cores) :
           C(U, (postStage F.observation s).Carrier)).comp q) w)) →
         r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) :=
   ⟨M.exterior.start, fun s _ _ U G γU q hsm hMor hloc _ hW hint himm _ hσ =>
-    ims05_radius_bound_HC2_closed_IM6 s U G γU q (M.exterior.region s) hsm hMor hloc hW hint
+    radius_bound_HC2_closed s U G γU q (M.exterior.region s) hsm hMor hloc hW hint
       himm hσ⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

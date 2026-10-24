@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThre
 import DifferentialGeometry.Geometry.Curvature.RicciPullback
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

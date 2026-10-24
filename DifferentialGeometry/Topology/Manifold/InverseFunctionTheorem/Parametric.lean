@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false

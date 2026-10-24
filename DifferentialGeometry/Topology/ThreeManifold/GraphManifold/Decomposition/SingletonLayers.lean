@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def configurationQ : Bool → ConnectedClosedOrientedManifold.{0} 3
   | false => standardThreeSphere
@@ -227,4 +227,4 @@ def zeroStrong : StrongCertificate zeroW (BoundaryTori.empty zeroW) := configura
 
 def slimStrong : StrongCertificate slimW (BoundaryTori.empty slimW) := configurationStrong true
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -46,7 +47,7 @@ private theorem deriv_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCo
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem ObservedHistory.activeStage_eq_of_mem_slab_P6F3 (H : ObservedHistory.{u})
+theorem ObservedHistory.activeStage_eq_of_mem_slab (H : ObservedHistory.{u})
     (j : Fin H.eventCount) (τ : Icc (0 : ℝ) H.horizon)
     (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
     H.activeStage τ = j.castSucc :=
@@ -54,7 +55,7 @@ theorem ObservedHistory.activeStage_eq_of_mem_slab_P6F3 (H : ObservedHistory.{u}
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
 
-theorem ObservedHistory.deriv_incoming_of_hgood_P6F3 {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) (x : (H.stage i.castSucc).Carrier)
     (v : Icc (0 : ℝ) H.horizon) (hv1 : H.time i.castSucc < v) (hv2 : (v : ℝ) < H.time i.succ)
     {q : ℝ} (hq : q ≤ (H.event i).incoming.flow.scalar v x)
@@ -63,14 +64,14 @@ theorem ObservedHistory.deriv_incoming_of_hgood_P6F3 {eps C1 C2 : ℝ} {Ctime : 
       H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v zz) :
     |derivWithin (fun w => (H.event i).incoming.flow.scalar w x) (Iic (v : ℝ)) v| ≤
       Ctime * (H.event i).incoming.flow.scalar v x ^ 2 := by
-  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab_P6F3 i v hv1.le hv2
+  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab i v hv1.le hv2
   obtain ⟨zz, hzz⟩ := exists_heq_of_stage_eq_P6F3 H hact.symm x
   have hsc := scalar_of_stage_P6F3 H i hact.symm (v : ℝ) x zz hzz
   have hctl' := hctl zz hzz (by rw [hsc]; exact hq)
   have hd := hctl'.2 (by rw [hact]; exact hv1) (hv2.trans_le (H.time_le_horizon_at _))
   exact deriv_of_stage_P6F3 H i hact.symm (v : ℝ) Ctime x zz hzz hd
 
-theorem ObservedHistory.deriv_incoming_of_hgood_stay_P6F3 {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -109,18 +110,18 @@ theorem ObservedHistory.deriv_incoming_of_hgood_stay_P6F3 {eps C1 C2 : ℝ} {Cti
   let v : Icc (0 : ℝ) H.horizon := ⟨v', hv0, hvH⟩
   have hav : aSeed ≤ v := show (aSeed : ℝ) ≤ v' from haS.trans hav'
   have hvs : v ≤ σ := show v' ≤ (σ : ℝ) from hvb.trans hbσ
-  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab_P6F3 i v hv1.le hv2
-  exact H.deriv_incoming_of_hgood_P6F3 i x v hv1 hv2 hthr.le
+  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab i v hv1.le hv2
+  exact H.deriv_incoming_of_hgood i x v hv1 hv2 hthr.le
     (fun zz hzz hq4 => hgood v hav hvs (haL.trans hav') zz
       (hstay v hav hvs hav' hvb hact zz hzz) hq4)
 
-theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstayΩ :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -174,7 +175,7 @@ theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -264,11 +265,11 @@ theorem hderivL_of_hgood_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       omega
     have hlt : v' < t :=
       lt_of_lt_of_le hv'.2 (((Kh k).time_strictMono.monotone hsi).trans ht1.le)
-    exact (Kh k).deriv_incoming_of_hgood_stay_P6F3 (haT k) (hsT k) (has k) (seedTrace k) (y k)
+    exact (Kh k).deriv_incoming_of_hgood_stay (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) i' (B.point i'.castSucc hf hij.le) (t - T / R k) t v' hv'.1 hv'.2
       hwin hlt.le haA hbσ haL hRv' (hstt first hfl z hz B i'.castSucc hf hij.le)
   · intro z hz v' hv' hwin hRv'
-    exact (Kh k).deriv_incoming_of_hgood_stay_P6F3 (haT k) (hsT k) (has k) (seedTrace k) (y k)
+    exact (Kh k).deriv_incoming_of_hgood_stay (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) (i k) z (t - T / R k) t v' hv'.1 (hv'.2.trans ht.2) hwin hv'.2.le
       haA hbσ haL hRv'
       (hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)

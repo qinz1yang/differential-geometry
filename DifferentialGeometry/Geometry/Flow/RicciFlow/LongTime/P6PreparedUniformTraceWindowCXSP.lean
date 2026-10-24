@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedTraceSurvivalCXSP
 import DifferentialGeometry.Analysis.Calculus.P6SeedSurvivalBudgetCXSP
 import DifferentialGeometry.Analysis.Calculus.P6UniformWindowConstantsCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,26 +18,26 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_uniform_trace_window_CXSP
+theorem exists_prepared_uniform_trace_window
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon
-          (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon
+          (C1P6.{u} p6X1std.{u} Γ)
+          (C2P6.{u} p6X2std.{u} Γ) →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
         ∀ m : ℝ, 1 / 2 ≤ m → ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ
-        let C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+        let C1 := C1P6.{u} p6X1std.{u} Γ
+        let C2 := C2P6.{u} p6X2std.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         let Q := H0 * (r ^ 2)⁻¹
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
@@ -60,7 +62,7 @@ theorem exists_prepared_uniform_trace_window_CXSP
             ∀ (v : Icc (0 : ℝ) H.horizon) (_huv : u ≤ v) (_hvt : v ≤ t),
               (∀ (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t),
                 v < w → w < t →
-                A.pairEDist_CXSP (hat := hut) B w huw hwt < ENNReal.ofReal ((d0 + Δ) * r)) →
+                A.pairEDist (hat := hut) B w huw hwt < ENNReal.ofReal ((d0 + Δ) * r)) →
               ∀ (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t),
                 v < w → w < t →
                 Q / 2 ≤ metricScalarAt (H.stageMetric (H.activeStage w) w)
@@ -73,11 +75,11 @@ theorem exists_prepared_uniform_trace_window_CXSP
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-                A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v))) := by
-  obtain ⟨ε₀, hε₀, hsurvive⟩ := exists_prepared_trace_survival_CXSP P g
+  obtain ⟨ε₀, hε₀, hsurvive⟩ := exists_prepared_trace_survival P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γ S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨Kwin, _hKwin, hsurviveL⟩ :=
@@ -88,8 +90,8 @@ theorem exists_prepared_uniform_trace_window_CXSP
   refine ⟨H0, hH0, ?_⟩
   intro d0 Δ γ hd0 hΔ hγ hbuffer
   obtain ⟨k0, lam0, β0, _hk0, hlam0, hβ0, hscale⟩ :=
-    exists_uniform_seed_window_scale_CXSP hH0
-      Γ.Ctime (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ).toNNReal hΔ hγ
+    exists_uniform_seed_window_scale hH0
+      Γ.Ctime (C2P6.{u} p6X2std.{u} Γ).toNNReal hΔ hγ
   refine ⟨lam0, β0, hlam0, hβ0, ?_⟩
   intro m hm
   let k := k0 * (m + 1)
@@ -98,7 +100,7 @@ theorem exists_prepared_uniform_trace_window_CXSP
   intro n H C1 C2 t p r Q ell β ht htime hsmall hvol hguard aSeed haT hclock seedTrace x
     hscalar hdist
   have hr : 0 < r := hsmall.1
-  obtain ⟨hQ, hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds_CXSP hH0 hKw hm hr
+  obtain ⟨hQ, hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds hH0 hKw hm hr
   obtain ⟨hell, htau, htauR, hage, _hellR, hellγ, hgrad, hKell, _hKr, hHI, hbudget,
     hdrift⟩ := hscale m hm r t hr htime
   let tau := β / Q
@@ -117,7 +119,7 @@ theorem exists_prepared_uniform_trace_window_CXSP
   have hdepth : Q * ((t : ℝ) - a) = β := by
     rw [hta]
     exact mul_div_cancel₀ _ hQ.ne'
-  obtain ⟨hregion, hmargin⟩ := seed_survival_margin_CXSP hd0 hΔ hr hell htau.le
+  obtain ⟨hregion, hmargin⟩ := seed_survival_margin hd0 hΔ hr hell htau.le
     hbuffer hellγ hdrift hdist
   refine ⟨a, haa, hat, rfl, hdepth, ?_⟩
   intro hgood

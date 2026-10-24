@@ -111,8 +111,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_isPLCellOn_section34GraphSplitCell_inter_residualTetrahedron
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦')
-    (het : Section34Incident e.1 t.1) :
+    (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦')
+    (het : Incident e.1 t.1) :
     ∃ B, IsPLCellOn 1 (section34GraphSplitCell 𝒦 𝒦' e ∩
       section34GraphResidualCell 𝒦 𝒦' t.1) B := by
   classical

@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem norm_iteratedFDeriv_succ_le_interp_O26 {E F : Type*} [NormedAddCommGroup E]
+theorem norm_iteratedFDeriv_succ_le_interp {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F} {s : Set E}
     (hs : IsOpen s) (hu : ContDiffOn ℝ ∞ u s) {x : E} {t S M : ℝ} (ht : 0 < t)
     (hball : closedBall x t ⊆ s) (j : ℕ)
@@ -32,7 +32,7 @@ theorem norm_iteratedFDeriv_succ_le_interp_O26 {E F : Type*} [NormedAddCommGroup
     rw [hfd, LinearIsometryEquiv.comp_fderiv, ← norm_fderiv_iteratedFDeriv]
     exact LinearIsometry.norm_toContinuousLinearMap_comp
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) => E) F).toLinearIsometry
-  have key := norm_fderiv_le_interp_O26 (g := iteratedFDeriv ℝ j u)
+  have key := norm_fderiv_le_interp (g := iteratedFDeriv ℝ j u)
     (g' := fderiv ℝ (iteratedFDeriv ℝ j u))
     (g'' := fderiv ℝ (fderiv ℝ (iteratedFDeriv ℝ j u))) ht
     (fun y hy => (hd j y hy).hasFDerivAt.hasFDerivWithinAt)
@@ -40,7 +40,7 @@ theorem norm_iteratedFDeriv_succ_le_interp_O26 {E F : Type*} [NormedAddCommGroup
     (fun y hy => (hnorm y).le.trans (hM y hy))
   rwa [norm_fderiv_iteratedFDeriv] at key
 
-theorem small_iteratedFDeriv_of_C0_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem small_iteratedFDeriv_of_norm_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) {c B : ℝ} (hc : 0 < c) (hB : 0 ≤ B) :
     ∀ j : ℕ, j ≤ k → ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ ∀ (u : E → F) (s : Set E), IsOpen s →
       ContDiffOn ℝ ∞ u s → (∀ i : ℕ, i ≤ k + 1 → ∀ z ∈ s, ‖iteratedFDeriv ℝ i u z‖ ≤ B) →
@@ -73,7 +73,7 @@ theorem small_iteratedFDeriv_of_C0_O26 {E F : Type*} [NormedAddCommGroup E] [Nor
       (closedBall_subset_closedBall (by rw [hjc]; linarith)).trans hy
     have hsub : ∀ z ∈ closedBall y t, closedBall z (j * c) ⊆ s := fun z hz =>
       (closedBall_subset_closedBall' (by rw [hjc]; rw [mem_closedBall] at hz; linarith)).trans hy
-    have key := norm_iteratedFDeriv_succ_le_interp_O26 hs hu ht hball j
+    have key := norm_iteratedFDeriv_succ_le_interp hs hu ht hball j
       (S := ε * t / 8) (M := B) (fun z hz => (hP u s hs hu hBd hηb z (hsub z hz)).le)
       (fun z hz => hBd (j + 2) (by omega) z (hball hz))
     have h3 : 2 * (ε * t / 8) / t = ε / 4 := by field_simp; ring

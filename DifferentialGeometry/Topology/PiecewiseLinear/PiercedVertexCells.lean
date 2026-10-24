@@ -15,10 +15,10 @@ private theorem exists_vertex_points
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {U : Set M} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    ∃ p : Section34VertexIndex 𝒦 𝒦' → M, Function.Injective p ∧
+    ∃ p : VertexIndex 𝒦 𝒦' → M, Function.Injective p ∧
       ∀ w, simplexBody 𝒦' w.1 = {p w} := by
   classical
-  choose v hv using fun w : Section34VertexIndex 𝒦 𝒦' => Finset.card_eq_one.mp w.2.2.1
+  choose v hv using fun w : VertexIndex 𝒦 𝒦' => Finset.card_eq_one.mp w.2.2.1
   let p := fun w => 𝒦'.map (v w)
   have hbody (w) : simplexBody 𝒦' w.1 = {p w} := by
     simp only [simplexBody, hv w, Finset.coe_singleton, convexHull_singleton, image_singleton, p]
@@ -37,27 +37,27 @@ theorem exists_section34_crossing_pierced_vertex_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
       (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (Cc : Section34VertexIndex 𝒦 𝒦' → Set M)
+    (Cc : VertexIndex 𝒦 𝒦' → Set M)
     (hCc : ∀ w, src (.vertexBall w) ⊆ interior (Cc w))
     (hCcLF : LocallyFinite fun w => {x : U | (x : M) ∈ Cc w})
-    (O : Section34EdgeIndex 𝒦 𝒦' → Set M)
+    (O : EdgeIndex 𝒦 𝒦' → Set M)
     (hO : ∀ e, IsOpen (O e)) (hDO : ∀ e, src (.splitDisk e) ⊆ O e)
     (hdisj : Pairwise (Disjoint on O)) :
-    ∃ Cp : Section34VertexIndex 𝒦 𝒦' → Set M,
+    ∃ Cp : VertexIndex 𝒦 𝒦' → Set M,
       (∀ w, IsPLCellOn 3 (Cp w) (frontier (Cp w))) ∧
       (∀ e, IsPolyhedralSphere (n := 3) 1
           (frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2)) ∧
         frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2) ⊆ src (.splitDisk e)) ∧
-      (∀ w w', w ≠ w' → (¬ ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
           (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
         Disjoint (Cp w) (Cp w')) ∧
       (∀ w, Cp w ⊆ interior (Cc w)) ∧
@@ -279,27 +279,27 @@ theorem exists_section34_pierced_vertex_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
       (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (Cc : Section34VertexIndex 𝒦 𝒦' → Set M)
+    (Cc : VertexIndex 𝒦 𝒦' → Set M)
     (hCc : ∀ w, src (.vertexBall w) ⊆ interior (Cc w))
     (hCcLF : LocallyFinite fun w => {x : U | (x : M) ∈ Cc w})
-    (O : Section34EdgeIndex 𝒦 𝒦' → Set M)
+    (O : EdgeIndex 𝒦 𝒦' → Set M)
     (hO : ∀ e, IsOpen (O e)) (hDO : ∀ e, src (.splitDisk e) ⊆ O e)
     (hdisj : Pairwise (Disjoint on O)) :
-    ∃ Cp : Section34VertexIndex 𝒦 𝒦' → Set M,
+    ∃ Cp : VertexIndex 𝒦 𝒦' → Set M,
       (∀ w, IsPLCellOn 3 (Cp w) (frontier (Cp w))) ∧
       (∀ e, IsPolyhedralSphere (n := 3) 1
           (frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2)) ∧
         frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2) ⊆ src (.splitDisk e)) ∧
-      (∀ w w', w ≠ w' → (¬ ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
           (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
         Disjoint (Cp w) (Cp w')) ∧
       (∀ w, Cp w ⊆ interior (Cc w)) ∧
@@ -319,27 +319,27 @@ theorem exists_section34_unmarked_vertex_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
       (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (Cc : Section34VertexIndex 𝒦 𝒦' → Set M)
+    (Cc : VertexIndex 𝒦 𝒦' → Set M)
     (hCc : ∀ w, src (.vertexBall w) ⊆ interior (Cc w))
     (hCcLF : LocallyFinite fun w => {x : U | (x : M) ∈ Cc w})
-    (O : Section34EdgeIndex 𝒦 𝒦' → Set M)
+    (O : EdgeIndex 𝒦 𝒦' → Set M)
     (hO : ∀ e, IsOpen (O e)) (hDO : ∀ e, src (.splitDisk e) ⊆ O e)
     (hdisj : Pairwise (Disjoint on O)) :
-    ∃ Cp : Section34VertexIndex 𝒦 𝒦' → Set M,
+    ∃ Cp : VertexIndex 𝒦 𝒦' → Set M,
       (∀ w, IsPLCellOn 3 (Cp w) (frontier (Cp w))) ∧
       (∀ e, IsPolyhedralSphere (n := 3) 1
           (frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2)) ∧
         frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2) ⊆ src (.splitDisk e)) ∧
-      (∀ w w', w ≠ w' → (¬ ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
           (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
         Disjoint (Cp w) (Cp w')) ∧
       (∀ w, Cp w ⊆ interior (Cc w)) ∧

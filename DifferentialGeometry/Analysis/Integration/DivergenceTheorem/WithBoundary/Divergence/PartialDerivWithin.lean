@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 
 noncomputable section
 

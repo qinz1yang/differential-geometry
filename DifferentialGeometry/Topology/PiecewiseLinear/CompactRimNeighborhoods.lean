@@ -18,7 +18,7 @@ theorem exists_compactRimNeighborhoods
     (hKint : K.space ⊆ interior M.space) {V : Set E3} (hV : IsOpen V)
     (hMV : M.space ⊆ V) {h : E3 → E3} (hh : ContinuousOn h V) (hinj : InjOn h V) :
     let L := restrict K (section34CompactGraphSkeleton K)
-    ∃ P : Section34CompactSimplexIndex K 3 → Set E3,
+    ∃ P : CompactSimplexIndex K 3 → Set E3,
       (∀ s, P s ⊆ interior M.space) ∧
       (∀ s, (⋃ v ∈ (s.1 : Set E3), (graphDualCell M L v).space) ⊆ interior (P s)) ∧
       ∃ Φ : ∀ s, (Metric.closedBall (0 : E2) 1 × Metric.sphere (0 : E2) 1) ≃ₜ P s,
@@ -26,18 +26,18 @@ theorem exists_compactRimNeighborhoods
           Subtype.val '' (Φ s '' {q | (q.1 : E2) = 0})) ∧
         ∃ W : E3 → Set E3, (∀ v, IsOpen (W v)) ∧
           (∀ v ∈ K.vertices, h '' (graphDualCell M L v).space ⊆ W v) ∧
-          ∀ (s : Section34CompactSimplexIndex K 3) v, v ∈ s.1 →
+          ∀ (s : CompactSimplexIndex K 3) v, v ∈ s.1 →
             W v ⊆ interior (h '' P s) := by
   classical
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
   let L := restrict K (section34CompactGraphSkeleton K)
-  let _ : Finite (Section34CompactSimplexIndex K 3) :=
+  let _ : Finite (CompactSimplexIndex K 3) :=
     finite_section34CompactSimplexIndex ((Set.toFinite M.faces).subset hKM) 3
   choose P hPM hNP Φ hΦ using fun s => exists_compactRimCoreBuffer hM hKM hKint s
-  have hPV (s : Section34CompactSimplexIndex K 3) : P s ⊆ V :=
+  have hPV (s : CompactSimplexIndex K 3) : P s ⊆ V :=
     (hPM s).trans (interior_subset.trans hMV)
-  let W (v : E3) := ⋂ (s : Section34CompactSimplexIndex K 3) (_ : v ∈ s.1),
+  let W (v : E3) := ⋂ (s : CompactSimplexIndex K 3) (_ : v ∈ s.1),
     interior (h '' P s)
   refine ⟨P, hPM, hNP, Φ, hΦ, W, fun v => isOpen_iInter_of_finite fun s =>
     isOpen_iInter_of_finite fun _ => isOpen_interior, ?_, ?_⟩

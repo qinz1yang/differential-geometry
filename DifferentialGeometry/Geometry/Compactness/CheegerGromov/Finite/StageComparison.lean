@@ -199,8 +199,7 @@ theorem exists_stage_comparison_maps
           ((hcoord a L hL hLW).2.mono_order (Nat.zero_le _))⟩)
         (fun a L hL hLs => (hchart a L hL hLs).2) (fun a L hL hLs => (hchart a L hL hLs).1)
   refine ⟨W, Fm, hW, hWc, hCW, hFm, ?_, ?_, ?_, ?_⟩
-  ·
-    filter_upwards [hgerm] with i hi
+  · filter_upwards [hgerm] with i hi
     rw [hi.eq_of_nhds]
     have h0 : (σ a₀).symm q = 0 := by
       rw [← h₀.2.1]
@@ -208,21 +207,18 @@ theorem exists_stage_comparison_maps
     change d a₀ i ((σ a₀).symm q) = p i
     rw [h0]
     exact h₀.2.2 i
-  ·
-    intro a L hL hLW
+  · intro a L hL hLW
     refine ⟨(hcoord a L hL hLW).1, (hcoord a L hL hLW).2, ?_⟩
     exact DifferentialGeometry.Geometry.pullbackMetricCoefficients_comp_mapCP_convergence_of_chart_convergence
       hW (hD a).1 (σ a) (fun _ hx => (hD a).2.2.1 hx.1) g (d a) (fun i => (hD a).2.2.2 i) Fm
       (Eventually.of_forall hFm) (fun L hL hLW => (hcoord a L hL hLW).1)
       (fun L hL hLW => (hcoord a L hL hLW).2) (fun S hS hSD => (hb a).2 S hS hSD) (hb a).1 hL
       hLW
-  ·
-    intro C' hC' hC'W
+  · intro C' hC' hC'W
     exact ⟨(hcap C' hC' hC'W).2, fun η hη =>
       eventually_abs_dist_sub_dist_lt_of_pointedBallApprox F hε Fm (hcap C' hC' hC'W).1
         (hcap C' hC' hC'W).2 hη⟩
-  ·
-    intro O hO hOc hOW
+  · intro O hO hOc hOW
     exact eventually_exists_partialDiffeomorph_of_chart_cover_convergence hK σ d' Fm hW hFm hcover
       (fun a L hL hLW => ⟨(hcoord a L hL hLW).1, (hcoord a L hL hLW).2.mono_order hK⟩)
       (fun i => (F i).extendToWholeSpace) hO hOc hOW (hcap _ hOc (hOW.trans subset_rfl)).2

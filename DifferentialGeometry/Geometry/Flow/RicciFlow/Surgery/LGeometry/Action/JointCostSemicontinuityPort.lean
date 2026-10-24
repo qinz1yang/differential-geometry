@@ -17,7 +17,7 @@ open private exists_regularizedC1Action_lt_of_regularizedCost_le from
 
 universe u
 
-theorem lowerSemicontinuousOn_regularizedCost_clock_past_endpoint
+theorem lowerSemicontinuousOn_regularizedCost
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B a b : ℝ) (ha : 0 < a) (hab : a ≤ b)
     (hupper : T ∈ H.stageDomain last)

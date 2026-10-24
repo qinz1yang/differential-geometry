@@ -14,17 +14,17 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem boundary_fiber_eq_of_bdry_sep_R3B {Y : Type*} (f : closedDisk → Y)
+theorem boundary_fiber_eq_of_bdry_sep {Y : Type*} (f : closedDisk → Y)
     (hbdry : ∀ θ θ' : loopCircle, f (diskBoundary θ) = f (diskBoundary θ') → θ = θ')
     (hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, f z ≠ f (diskBoundary θ)) :
     ∀ (θ : loopCircle) (z : closedDisk), f z = f (diskBoundary θ) → z = diskBoundary θ := by
   intro θ z hz
   by_cases hlt : ‖(z : ℂ)‖ < 1
   · exact absurd hz (hsep z hlt θ)
-  · obtain ⟨θ', rfl⟩ := exists_diskBoundary_eq_of_not_mem_ball_R3B z hlt
+  · obtain ⟨θ', rfl⟩ := exists_diskBoundary_eq_of_not_mem_ball z hlt
     rw [hbdry θ' θ hz]
 
-theorem coincidentGermPairs_eq_empty_confHarm_R3B [T2Space M]
+theorem coincidentGermPairs_eq_empty_confHarm [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (hdim : Module.finrank ℝ E = 3)
     {f : C(closedDisk, M)} {F : ℂ → M} (hF : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -34,12 +34,12 @@ theorem coincidentGermPairs_eq_empty_confHarm_R3B [T2Space M]
     (hbdry : ∀ θ θ' : loopCircle, f (diskBoundary θ) = f (diskBoundary θ') → θ = θ')
     (hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, f z ≠ f (diskBoundary θ)) :
     coincidentGermPairs (f : closedDisk → M) = ∅ := by
-  have hboundary := boundary_fiber_eq_of_bdry_sep_R3B (f : closedDisk → M) hbdry hsep
-  exact coincidentGermPairs_eq_empty_of_isClosed_R3B hF hrank ⟨diskBoundary 0, hboundary 0⟩
-    (CuspIncompressibility.ConsumerAudit.confHarm_coincident_germ_pairs_isClosed_R3B
+  have hboundary := boundary_fiber_eq_of_bdry_sep (f : closedDisk → M) hbdry hsep
+  exact coincidentGermPairs_eq_empty_of_isClosed hF hrank ⟨diskBoundary 0, hboundary 0⟩
+    (CuspIncompressibility.ConsumerAudit.confHarm_coincident_germ_pairs_isClosed
       hdim hF hrank hconf hharm hboundary)
 
-theorem no_open_sheet_coincidence_R3B [T2Space M]
+theorem no_open_sheet_coincidence [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (hdim : Module.finrank ℝ E = 3)
     {f : C(closedDisk, M)} {F : ℂ → M} (hF : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -52,10 +52,10 @@ theorem no_open_sheet_coincidence_R3B [T2Space M]
       V₁ ⊆ Metric.ball 0 1 ∧ V₂ ⊆ Metric.ball 0 1 ∧
       InjOn (diskExtension f) V₁ ∧ InjOn (diskExtension f) V₂ ∧
       diskExtension f '' V₁ = diskExtension f '' V₂ :=
-  no_open_sheet_coincidence_of_coincidentGermPairs_eq_empty_R3B
-    (coincidentGermPairs_eq_empty_confHarm_R3B hdim hF hrank hconf hharm hbdry hsep)
+  no_open_sheet_coincidence_of_coincidentGermPairs_eq_empty
+    (coincidentGermPairs_eq_empty_confHarm hdim hF hrank hconf hharm hbdry hsep)
 
-theorem no_open_sheet_inclusion_R3B [T2Space M]
+theorem no_open_sheet_inclusion [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (hdim : Module.finrank ℝ E = 3)
     {f : C(closedDisk, M)} {F : ℂ → M} (hF : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
@@ -68,7 +68,7 @@ theorem no_open_sheet_inclusion_R3B [T2Space M]
       V₁ ⊆ Metric.ball 0 1 ∧ V₂ ⊆ Metric.ball 0 1 ∧
       InjOn (diskExtension f) V₁ ∧ InjOn (diskExtension f) V₂ ∧
       diskExtension f '' V₁ ⊆ diskExtension f '' V₂ :=
-  no_open_sheet_inclusion_of_coincidentGermPairs_eq_empty_R3B
-    (coincidentGermPairs_eq_empty_confHarm_R3B hdim hF hrank hconf hharm hbdry hsep)
+  no_open_sheet_inclusion_of_coincidentGermPairs_eq_empty
+    (coincidentGermPairs_eq_empty_confHarm hdim hF hrank hconf hharm hbdry hsep)
 
 end DifferentialGeometry.Geometry

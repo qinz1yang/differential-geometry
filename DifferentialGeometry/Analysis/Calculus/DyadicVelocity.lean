@@ -18,25 +18,25 @@ variable {V W HM HN M N : Type*}
   {I : ModelWithCorners ℝ V HM} {J : ModelWithCorners ℝ W HN}
   [TopologicalSpace M] [ChartedSpace HM M] [TopologicalSpace N] [ChartedSpace HN N]
 
-def timeVector_CX5 (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t :=
+def timeVector (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t :=
   (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm (1 : ℝ)
 
-theorem time_mfderiv_CX5 {G : ℝ × M → N} {t : ℝ} {p : M}
+theorem time_mfderiv {G : ℝ × M → N} {t : ℝ} {p : M}
     (hG : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) J G (t, p)) :
     mfderiv (𝓘(ℝ, ℝ).prod I) J G (t, p) (1, 0) =
-      mfderiv 𝓘(ℝ, ℝ) J (fun r : ℝ => G (r, p)) t (timeVector_CX5 t) := by
+      mfderiv 𝓘(ℝ, ℝ) J (fun r : ℝ => G (r, p)) t (timeVector t) := by
   have hline : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I)
       (fun r : ℝ => (r, p)) t := mdifferentiableAt_id.prodMk mdifferentiableAt_const
   have h := mfderiv_comp t hG hline
   rw [mfderiv_prod_left] at h
-  exact (congrArg (fun L => L (timeVector_CX5 t)) h).symm
+  exact (congrArg (fun L => L (timeVector t)) h).symm
 
-theorem mfderiv_curve_comp_scalar_CX5 {u : ℝ → N} {φ : ℝ → ℝ} {t c : ℝ}
+theorem mfderiv_curve_comp_scalar {u : ℝ → N} {φ : ℝ → ℝ} {t c : ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ) J u (φ t)) (hφ : HasDerivAt φ c t) :
-    mfderiv 𝓘(ℝ, ℝ) J (fun r => u (φ r)) t (timeVector_CX5 t) =
-      c • mfderiv 𝓘(ℝ, ℝ) J u (φ t) (timeVector_CX5 (φ t)) := by
-  have hd : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t (timeVector_CX5 t) =
-      c • timeVector_CX5 (φ t) := by
+    mfderiv 𝓘(ℝ, ℝ) J (fun r => u (φ r)) t (timeVector t) =
+      c • mfderiv 𝓘(ℝ, ℝ) J u (φ t) (timeVector (φ t)) := by
+  have hd : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t (timeVector t) =
+      c • timeVector (φ t) := by
     rw [mfderiv_eq_fderiv]
     change (NormedSpace.fromTangentSpace (𝕜 := ℝ) (φ t)).symm
       (fderiv ℝ φ t ((NormedSpace.fromTangentSpace (𝕜 := ℝ) t)
@@ -44,25 +44,25 @@ theorem mfderiv_curve_comp_scalar_CX5 {u : ℝ → N} {φ : ℝ → ℝ} {t c : 
     rw [ContinuousLinearEquiv.apply_symm_apply, HasFDerivAt.fderiv (HasDerivAt.hasFDerivAt hφ)]
     change (NormedSpace.fromTangentSpace (𝕜 := ℝ) (φ t)).symm (1 * c) = _
     rw [one_mul]
-    simpa only [smul_eq_mul, mul_one, timeVector_CX5] using
+    simpa only [smul_eq_mul, mul_one, timeVector] using
       map_smul (NormedSpace.fromTangentSpace (𝕜 := ℝ) (φ t)).symm c (1 : ℝ)
   calc
     _ = mfderiv 𝓘(ℝ, ℝ) J u (φ t)
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t (timeVector_CX5 t)) :=
-      congrArg (fun L => L (timeVector_CX5 t))
+        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t (timeVector t)) :=
+      congrArg (fun L => L (timeVector t))
         (mfderiv_comp t hu hφ.differentiableAt.mdifferentiableAt)
-    _ = c • mfderiv 𝓘(ℝ, ℝ) J u (φ t) (timeVector_CX5 (φ t)) := by
+    _ = c • mfderiv 𝓘(ℝ, ℝ) J u (φ t) (timeVector (φ t)) := by
       rw [hd, map_smul]
 
-theorem smoothingPiece_velocity_CX5 {θ : ℝ → ℝ} {a t : ℝ} {p : M}
+theorem smoothingPiece_velocity {θ : ℝ → ℝ} {a t : ℝ} {p : M}
     {f : M → N} {E : ℝ × M → M}
     (hθ : DifferentiableAt ℝ θ (t / a))
     (hE : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I E (θ (t / a), p))
     (hf : MDifferentiableAt I J f (E (θ (t / a), p))) :
-    mfderiv (𝓘(ℝ, ℝ).prod I) J (smoothingPiece_CX5 θ a f E) (t, p) (1, 0) =
+    mfderiv (𝓘(ℝ, ℝ).prod I) J (smoothingPiece θ a f E) (t, p) (1, 0) =
       (deriv θ (t / a) / a) •
         mfderiv I J f (E (θ (t / a), p))
-          (mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector_CX5 (θ (t / a)))) := by
+          (mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector (θ (t / a)))) := by
   have hc : HasDerivAt (fun r : ℝ => θ (r / a)) (deriv θ (t / a) / a) t := by
     convert! hθ.hasDerivAt.comp t ((hasDerivAt_id t).div_const a) using 1
     simp only [div_eq_mul_inv, one_mul]
@@ -83,22 +83,22 @@ theorem smoothingPiece_velocity_CX5 {θ : ℝ → ℝ} {a t : ℝ} {p : M}
       (fun q : ℝ × M => E (θ (q.1 / a), q.2)) (t, p) :=
     hE.comp (t, p) (hp.prodMk mdifferentiableAt_snd)
   have hG : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) J
-      (smoothingPiece_CX5 θ a f E) (t, p) := hf.comp (t, p) hEP
-  rw [time_mfderiv_CX5 hG]
-  change mfderiv 𝓘(ℝ, ℝ) J (fun r => f (E (θ (r / a), p))) t (timeVector_CX5 t) = _
+      (smoothingPiece θ a f E) (t, p) := hf.comp (t, p) hEP
+  rw [time_mfderiv hG]
+  change mfderiv 𝓘(ℝ, ℝ) J (fun r => f (E (θ (r / a), p))) t (timeVector t) = _
   have hfe : MDifferentiableAt 𝓘(ℝ, ℝ) J (fun s => f (E (s, p))) (θ (t / a)) :=
     hf.comp (θ (t / a)) hEc
-  have hs := mfderiv_curve_comp_scalar_CX5 (u := fun s => f (E (s, p)))
+  have hs := mfderiv_curve_comp_scalar (u := fun s => f (E (s, p)))
     (φ := fun r : ℝ => θ (r / a)) hfe hc
   refine hs.trans ?_
   exact congrArg (fun w => (deriv θ (t / a) / a) • w)
-    (congrArg (fun L => L (timeVector_CX5 (θ (t / a))))
+    (congrArg (fun L => L (timeVector (θ (t / a))))
       (mfderiv_comp (θ (t / a)) hf hEc))
 
 section Metric
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-theorem physical_bound_of_normalized_CX5 (h : SmoothRiemannianMetric I M)
+theorem physical_bound_of_normalized (h : SmoothRiemannianMetric I M)
     (g : SmoothRiemannianMetric J N) {t : ℝ} (ht : 0 < t)
     {p : M} {q : N} (L : TangentSpace I p →L[ℝ] TangentSpace J q)
     (hL : ∀ v, (scaleMetric t⁻¹ (inv_pos.mpr ht) g).inner q (L v) (L v) ≤
@@ -109,7 +109,7 @@ theorem physical_bound_of_normalized_CX5 (h : SmoothRiemannianMetric I M)
   rw [scaleMetric_inner, ← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul] at hb
   nlinarith
 
-theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
+theorem smoothingPiece_physical_speed (h : SmoothRiemannianMetric I M)
     (g : SmoothRiemannianMetric J N) {θ : ℝ → ℝ} {a t B η α : ℝ} {p : M}
     {f : M → N} {E : ℝ × M → M}
     (ha : 0 < a) (ht : t ∈ Icc a (2 * a)) (hB : 0 ≤ B) (hη : 0 ≤ η)
@@ -121,13 +121,13 @@ theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
       g.inner (f (E (θ (t / a), p))) (mfderiv I J f (E (θ (t / a), p)) w)
         (mfderiv I J f (E (θ (t / a), p)) w) ≤ 4 * t * h.inner _ w w)
     (hispeed :
-      let u := mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector_CX5 (θ (t / a)));
+      let u := mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector (θ (t / a)));
       h.inner (E (θ (t / a), p)) u u ≤ η ^ 2) :
-    let v := mfderiv (𝓘(ℝ, ℝ).prod I) J (smoothingPiece_CX5 θ a f E) (t, p) (1, 0);
-    g.inner (smoothingPiece_CX5 θ a f E (t, p)) v v < α ^ 2 / t := by
+    let v := mfderiv (𝓘(ℝ, ℝ).prod I) J (smoothingPiece θ a f E) (t, p) (1, 0);
+    g.inner (smoothingPiece θ a f E (t, p)) v v < α ^ 2 / t := by
   have htpos : 0 < t := ha.trans_le ht.1
   let c := deriv θ (t / a) / a
-  let u := mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector_CX5 (θ (t / a)))
+  let u := mfderiv 𝓘(ℝ, ℝ) I (fun s => E (s, p)) (θ (t / a)) (timeVector (θ (t / a)))
   have hc : |c| ≤ 2 * B / t := calc
     |c| = |deriv θ (t / a)| / a := by simp only [c, abs_div, abs_of_pos ha]
     _ ≤ B / a := div_le_div_of_nonneg_right hderiv ha.le
@@ -143,8 +143,8 @@ theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
     have hnonneg : 0 ≤ 4 * B * η := by positivity
     nlinarith [mul_pos (sub_pos.mpr hmargin) (show 0 < α + 4 * B * η by linarith)]
   dsimp only
-  have hvel := smoothingPiece_velocity_CX5 hθ hE hf
-  dsimp only [smoothingPiece_CX5] at hvel ⊢
+  have hvel := smoothingPiece_velocity hθ hE hf
+  dsimp only [smoothingPiece] at hvel ⊢
   rw [hvel]
   change g.inner _ (c • _) (c • _) < _
   simp only [map_smul, smul_apply, smul_eq_mul]
@@ -159,7 +159,7 @@ theorem smoothingPiece_physical_speed_CX5 (h : SmoothRiemannianMetric I M)
     _ < α ^ 2 / t := div_lt_div_of_pos_right hsq htpos
 
 omit [IsManifold I ∞ M] in
-theorem energy_eq_of_eventuallyEq_CX5 (g : SmoothRiemannianMetric J N)
+theorem energy_eq_of_eventuallyEq (g : SmoothRiemannianMetric J N)
     {G G' : ℝ × M → N} {q : ℝ × M}
     (heq : G =ᶠ[𝓝 q] G') (v : TangentSpace (𝓘(ℝ, ℝ).prod I) q) :
     g.inner (G q) (mfderiv (𝓘(ℝ, ℝ).prod I) J G q v)

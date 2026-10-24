@@ -8,8 +8,8 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127 DifferentialGeometry.Geometry.QuaternionHopfBaseSignX127
-open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionAmbientHopf DifferentialGeometry.Geometry.QuaternionHopfBaseSign
+open DifferentialGeometry.Geometry.QuaternionProjective
 open scoped Manifold ContDiff Topology
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
@@ -194,7 +194,7 @@ private theorem mfderiv_surjective_localDiffeomorph_X127
 
 private def q8HopfSourceDiffeomorph_X127 :
     Metric.sphere (0 : E4) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{0} :=
-  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127).trans
+  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
 
 private def q8HopfLiftDownDiffeomorph_X127 :
@@ -204,7 +204,7 @@ private def q8HopfLiftDownDiffeomorph_X127 :
 
 theorem projectedHopf_mfderiv_surjective_X127
     (x : Metric.sphere (0 : E4) 1) :
-    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) projectedHopf_X127 x) := by
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) projectedHopf x) := by
   let d := q8HopfSourceDiffeomorph_X127
   let e := q8HopfLiftDownDiffeomorph_X127
   let f₁ : Metric.sphere (0 : E4) 1 → SphereTwoLift.{0} :=
@@ -243,13 +243,13 @@ theorem projectedHopf_mfderiv_surjective_X127
 theorem quaternionEightProjectedHopf_mfderiv_surjective_X127
     (x : Metric.sphere (0 : E4) 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
-      quaternionEightProjectedHopf_X127 (quaternionEightSpaceForm.projection x)) := by
-  have hcomp : quaternionEightProjectedHopf_X127 ∘
-      quaternionEightSpaceForm.projection = projectedHopf_X127 := by
+      quaternionEightProjectedHopf (quaternionEightSpaceForm.projection x)) := by
+  have hcomp : quaternionEightProjectedHopf ∘
+      quaternionEightSpaceForm.projection = projectedHopf := by
     funext z
-    exact quaternionEightProjectedHopf_projection_X127 z
+    exact quaternionEightProjectedHopf_projection z
   have hchain := mfderiv_comp x
-    (quaternionEightProjectedHopf_smooth_X127.mdifferentiableAt (by simp))
+    (quaternionEightProjectedHopf_smooth.mdifferentiableAt (by simp))
     ((quaternionEightSpaceForm.projection_isLocalDiffeomorph x).mdifferentiableAt
       (by simp))
   rw [hcomp] at hchain
@@ -257,15 +257,15 @@ theorem quaternionEightProjectedHopf_mfderiv_surjective_X127
   obtain ⟨v, hv⟩ := projectedHopf_mfderiv_surjective_X127 x y
   refine ⟨mfderiv (𝓡 3) (𝓡 3) quaternionEightSpaceForm.projection x v, ?_⟩
   have hc := congrArg (fun L => L v) hchain
-  change mfderiv (𝓡 3) (𝓡 2) quaternionEightProjectedHopf_X127
+  change mfderiv (𝓡 3) (𝓡 2) quaternionEightProjectedHopf
       (quaternionEightSpaceForm.projection x)
       (mfderiv (𝓡 3) (𝓡 3) quaternionEightSpaceForm.projection x v) = y
   exact hc.symm.trans hv
 
 theorem quaternionEightProjectedHopf_isProper_X127 :
-    IsProperMap quaternionEightProjectedHopf_X127 := by
-  have hcont := quaternionEightProjectedHopf_smooth_X127.continuous
-  apply isProperMap_iff_isCompact_preimage.mpr
+    IsProperMap quaternionEightProjectedHopf := by
+  have hcont := quaternionEightProjectedHopf_smooth.continuous
+  apply _root_.isProperMap_iff_isCompact_preimage.mpr
   refine ⟨hcont, ?_⟩
   intro K hK
   exact isCompact_univ.of_isClosed_subset (hK.isClosed.preimage hcont)
@@ -278,45 +278,45 @@ private theorem quaternionEightHopfMap_a1_flips_X127
         (quaternionEightSpaceFormEquiv (.a 1)).val x))).down : E3) =
       -((hopfMap (q8HopfSourceDiffeomorph_X127 x)).down : E3) := by
   let q : QuaternionGroup 2 := .a 1
-  have hnot : q ∉ quaternionHopfAxisStabilizer_X127 := by
-    rw [quaternionEightHom_axisKernel_iff_X127]
+  have hnot : q ∉ quaternionHopfAxisStabilizer := by
+    rw [quaternionEightHom_axisKernel_iff]
     decide
-  have hpoly : ambientHopf_X127 (conjugateAmbient_X127
+  have hpoly : ambientHopf (conjugateAmbient
       ((quaternionEightSpaceFormEquiv q).val (x : E4))) =
-      -ambientHopf_X127 (conjugateAmbient_X127 (x : E4)) := by
-    rcases quaternionEightAmbientHopf_axisSign_X127 q (x : E4) with h | h
+      -ambientHopf (conjugateAmbient (x : E4)) := by
+    rcases quaternionEightAmbientHopf_axisSign q (x : E4) with h | h
     · exact (hnot h.1).elim
     · exact h.2
   change ((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
+      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
         (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
           (quaternionEightSpaceFormEquiv q).val x)))).down : E3) =
       -((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
         (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-          conjugateAmbient_X127 x))).down : E3)
-  rw [hopfMap_lift_ambient_X127, hopfMap_lift_ambient_X127]
+          conjugateAmbient x))).down : E3)
+  rw [hopfMap_lift_ambient, hopfMap_lift_ambient]
   simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe] using hpoly
 
 theorem quaternionEightProjectedHopf_fiber_connected_X127
     (y : quaternionEightSpaceForm.Orbit) :
-    IsConnected {z | quaternionEightProjectedHopf_X127 z =
-      quaternionEightProjectedHopf_X127 y} := by
+    IsConnected {z | quaternionEightProjectedHopf z =
+      quaternionEightProjectedHopf y} := by
   let d := q8HopfSourceDiffeomorph_X127
   obtain ⟨x₀, hx₀⟩ := quaternionEightSpaceForm.projection_surjective y
   let b : SphereTwoLift.{0} := hopfMap (d x₀)
-  have hY : quaternionEightProjectedHopf_X127 y =
+  have hY : quaternionEightProjectedHopf y =
       realProjectivePlaneQuotientMap b.down := by
     calc
-      quaternionEightProjectedHopf_X127 y =
-          quaternionEightProjectedHopf_X127
+      quaternionEightProjectedHopf y =
+          quaternionEightProjectedHopf
             (quaternionEightSpaceForm.projection x₀) := congrArg
-              quaternionEightProjectedHopf_X127 hx₀.symm
-      _ = projectedHopf_X127 x₀ :=
-        quaternionEightProjectedHopf_projection_X127 x₀
+              quaternionEightProjectedHopf hx₀.symm
+      _ = projectedHopf x₀ :=
+        quaternionEightProjectedHopf_projection x₀
       _ = realProjectivePlaneQuotientMap b.down := rfl
   have hrepresentative (z : quaternionEightSpaceForm.Orbit)
-      (hz : quaternionEightProjectedHopf_X127 z =
-        quaternionEightProjectedHopf_X127 y) :
+      (hz : quaternionEightProjectedHopf z =
+        quaternionEightProjectedHopf y) :
       ∃ x : Metric.sphere (0 : E4) 1,
         quaternionEightSpaceForm.projection x = z ∧ hopfMap (d x) = b := by
     obtain ⟨x, hx⟩ := quaternionEightSpaceForm.projection_surjective z
@@ -324,11 +324,11 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
         (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
       calc
         realProjectivePlaneQuotientMap (hopfMap (d x)).down =
-            quaternionEightProjectedHopf_X127
+            quaternionEightProjectedHopf
               (quaternionEightSpaceForm.projection x) := by
-                rw [quaternionEightProjectedHopf_projection_X127]
+                rw [quaternionEightProjectedHopf_projection]
                 rfl
-        _ = quaternionEightProjectedHopf_X127 y := by rw [hx]; exact hz
+        _ = quaternionEightProjectedHopf y := by rw [hx]; exact hz
         _ = realProjectivePlaneQuotientMap b.down := hY
     rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with hplus | hminus
     · refine ⟨x, hx, ?_⟩
@@ -355,23 +355,23 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
   have hconnected (s : Circle → SphereCarrier.{0}) (hs : Continuous s)
       (hsec : ∀ w, hopfMap (s w) = b)
       (hsurj : ∀ x : SphereCarrier.{0}, hopfMap x = b → ∃ w, s w = x) :
-      IsConnected {z | quaternionEightProjectedHopf_X127 z =
-        quaternionEightProjectedHopf_X127 y} := by
+      IsConnected {z | quaternionEightProjectedHopf z =
+        quaternionEightProjectedHopf y} := by
     let c : Circle → quaternionEightSpaceForm.Orbit := fun w =>
       quaternionEightSpaceForm.projection (d.symm (s w))
     have hc : Continuous c :=
       quaternionEightSpaceForm.projection_continuous.comp (d.symm.continuous.comp hs)
-    have hcurve (w : Circle) : quaternionEightProjectedHopf_X127 (c w) =
+    have hcurve (w : Circle) : quaternionEightProjectedHopf (c w) =
         realProjectivePlaneQuotientMap b.down := by
-      change quaternionEightProjectedHopf_X127
+      change quaternionEightProjectedHopf
         (quaternionEightSpaceForm.projection (d.symm (s w))) = _
-      rw [quaternionEightProjectedHopf_projection_X127]
+      rw [quaternionEightProjectedHopf_projection]
       change realProjectivePlaneQuotientMap
         (hopfMap (d (d.symm (s w)))).down = _
       rw [d.apply_symm_apply, hsec w]
     have hrange : Set.range c =
-        {z | quaternionEightProjectedHopf_X127 z =
-          quaternionEightProjectedHopf_X127 y} := by
+        {z | quaternionEightProjectedHopf z =
+          quaternionEightProjectedHopf y} := by
       ext z
       constructor
       · rintro ⟨w, rfl⟩
@@ -414,22 +414,22 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
 theorem quaternionEightProjectedHopf_mfderiv_surjective_all_X127
     (x : quaternionEightSpaceForm.Orbit) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
-      quaternionEightProjectedHopf_X127 x) := by
+      quaternionEightProjectedHopf x) := by
   obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
   exact quaternionEightProjectedHopf_mfderiv_surjective_X127 z
 
 private def quaternionEightProjectedHopfTopMap_X127 :
     C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),
       RealProjectivePlane) :=
-  ⟨fun x => quaternionEightProjectedHopf_X127 x.val,
-    quaternionEightProjectedHopf_smooth_X127.continuous.comp
+  ⟨fun x => quaternionEightProjectedHopf x.val,
+    quaternionEightProjectedHopf_smooth.continuous.comp
       continuous_subtype_val⟩
 
 private abbrev quaternionEightProjectedHopfFullPreimage_X127
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens quaternionEightSpaceForm.Orbit :=
-  ⟨quaternionEightProjectedHopf_X127 ⁻¹' Q,
-    Q.isOpen.preimage quaternionEightProjectedHopf_smooth_X127.continuous⟩
+  ⟨quaternionEightProjectedHopf ⁻¹' Q,
+    Q.isOpen.preimage quaternionEightProjectedHopf_smooth.continuous⟩
 
 private def quaternionEightProjectedHopfOpenTransport_X127
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
@@ -459,7 +459,7 @@ private def quaternionEightProjectedHopfOpenTransport_X127
 
 noncomputable def quaternionEightHopfCircleFibration_X127 :
     CircleFibration (NoCuts.carrier quaternionEightSpaceForm.manifold) ⊤ := by
-  let f := quaternionEightProjectedHopf_X127
+  let f := quaternionEightProjectedHopf
   letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
       RealProjectivePlane := realProjectivePlaneSurface_X127.charts
   letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface_X127.kind) ∞
@@ -473,19 +473,19 @@ noncomputable def quaternionEightHopfCircleFibration_X127 :
         ∃ Ψ : Diffeomorph (𝓡 3)
           ((SurfaceModel.model realProjectivePlaneSurface_X127.kind).prod (𝓡 1))
           (⟨f ⁻¹' Q, Q.isOpen.preimage
-            quaternionEightProjectedHopf_smooth_X127.continuous⟩ :
+            quaternionEightProjectedHopf_smooth.continuous⟩ :
               TopologicalSpace.Opens quaternionEightSpaceForm.Orbit)
           (Q × Circle) ∞,
           ∀ x, (Ψ x).1.1 = f x := by
     intro y
-    exact DifferentialGeometry.Topology.Ehresmann.exists_circle_trivialization_of_proper_submersion_EFE
+    exact DifferentialGeometry.Topology.Ehresmann.exists_circle_trivialization_of_proper_submersion
       (J := SurfaceModel.model realProjectivePlaneSurface_X127.kind)
-      f quaternionEightProjectedHopf_smooth_X127
+      f quaternionEightProjectedHopf_smooth
       quaternionEightProjectedHopf_isProper_X127
       quaternionEightProjectedHopf_mfderiv_surjective_all_X127
       (by simp)
       (fun y => by
-        obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective_X127 y
+        obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective y
         simpa [hx] using quaternionEightProjectedHopf_fiber_connected_X127 x)
       y
   choose Q hQ Ψ hΨ using hlocal
@@ -494,9 +494,9 @@ noncomputable def quaternionEightHopfCircleFibration_X127 :
       projection := quaternionEightProjectedHopfTopMap_X127
       surjective := by
         intro y
-        obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective_X127 y
+        obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective y
         exact ⟨⟨x, Set.mem_univ x⟩, hx⟩
-      smooth := quaternionEightProjectedHopf_smooth_X127.comp
+      smooth := quaternionEightProjectedHopf_smooth.comp
         contMDiff_subtype_val
       neighborhood := Q
       mem_neighborhood := hQ

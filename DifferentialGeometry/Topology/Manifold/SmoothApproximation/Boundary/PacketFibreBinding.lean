@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-theorem lfr05_exists_isotopy_image_source_fibre_Icc {r : ℕ} (hr : 2 ≤ r)
+theorem exists_isotopy_image_source_fibre_Icc {r : ℕ} (hr : 2 ≤ r)
     {Y : Type*} (j : M → Y) {f : Y → E'} {F : ℝ × M → E'}
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
@@ -43,7 +43,7 @@ theorem lfr05_exists_isotopy_image_source_fibre_Icc {r : ℕ} (hr : 2 ≤ r)
       (fun x => j (Φ x)) '' {x | φ (F (0, x)) = 0 ∧ β (F (0, x)) = 0} =
         {y | φ (f y) = 0 ∧ β (f y) = 0} := by
   obtain ⟨K, Φ, hK, hKN, -, -, hid, -, -, himg, hbimg⟩ :=
-    DifferentialGeometry.Analysis.ODE.lfr03_exists_isotopy_fibre hr hF hφ hβ
+    DifferentialGeometry.Analysis.ODE.exists_isotopy_fibre hr hF hφ hβ
       (X := {y | φ y = 0 ∧ 0 ≤ β y}) (Xb := {y | φ y = 0 ∧ β y = 0}) rfl rfl
       (fun t ht x hx => htrans t ht x hx.1 hx.2) (fun t ht x hx => htransb t ht x hx.1 hx.2) hQ
       (fun t ht x hx => hencl t ht x hx.1 hx.2) hN (fun t ht x hx => hNsub t ht x hx.1 hx.2)
@@ -99,7 +99,7 @@ theorem surjective_mfderiv_of_surjective_mfderiv_comp {G₁ : Type*} [NormedAddC
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem lfr05_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
+theorem source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hF1 : ∀ x, F (1, x) = f (j x))
     (htrans1 : ∀ x, φ (F (1, x)) = 0 → 0 ≤ β (F (1, x)) →
@@ -118,7 +118,7 @@ theorem lfr05_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem lfr05_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
+theorem source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hF1 : ∀ x, F (1, x) = f (j x))
@@ -140,7 +140,7 @@ theorem lfr05_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffe
   have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
   rwa [hjy] at h
 
-theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
+theorem nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
     {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
@@ -160,14 +160,14 @@ theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : �
       (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+      (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
         henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     Nonempty ({x : M // φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))} ≃ₘ^((r - 1 : ℕ) : WithTop ℕ∞)⟮
       𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) := by
   obtain ⟨-, Φ, -, -, -, -, -, -, -, himg, -⟩ :=
-    DifferentialGeometry.Analysis.ODE.lfr03_exists_isotopy_fibre hr hF hφ hβ
+    DifferentialGeometry.Analysis.ODE.exists_isotopy_fibre hr hF hφ hβ
       (X := {y | φ y = 0 ∧ 0 ≤ β y}) (Xb := {y | φ y = 0 ∧ β y = 0}) rfl rfl
       (fun t ht x hx => htrans t ht x hx.1 hx.2) (fun t ht x hx => htransb t ht x hx.1 hx.2) hQ
       (fun t ht x hx => hencl t ht x hx.1 hx.2) isOpen_univ (fun _ _ _ _ => mem_univ _)
@@ -177,9 +177,9 @@ theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : �
     (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
   let c₁ := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+    (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
       henc)
-    (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
   have hr1 : (((r - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ (r : WithTop ℕ∞) := by
     exact_mod_cast Nat.sub_le r 1
@@ -236,15 +236,15 @@ theorem lfr05_nonempty_diffeomorph_source_fibre {r : ℕ} (hr : 2 ≤ r) {d : �
       (n := ((r - 1 : ℕ) : ℕ∞))).mpr
     have hval := (regularSublevel_contMDiff_val (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1
+      (source_regular (by omega) j hj hf hφ hF1
         (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)).of_le
       (show (((r - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
     exact P.symm.contMDiff.comp (hjsymm.comp_contMDiff hval
       (fun y => henc y.1 y.2.1 y.2.2))
 
-theorem lfr05_nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
+theorem nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
     {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
@@ -268,9 +268,9 @@ theorem lfr05_nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
         {x : M // φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))}) :
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+      (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
         henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     Nonempty (Hf ≃ₘ^((r - 1 : ℕ) : WithTop ℕ∞)⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯
       {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) := by
@@ -279,15 +279,15 @@ theorem lfr05_nonempty_diffeomorph_fibre_type {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
   let c₁ := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+    (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
       henc)
-    (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
-  obtain ⟨e⟩ := lfr05_nonempty_diffeomorph_source_fibre hr hdim j hj hf hF hF0 hφ hβ hF1 htrans
+  obtain ⟨e⟩ := nonempty_diffeomorph_source_fibre hr hdim j hj hf hF hF0 hφ hβ hF1 htrans
     htransb hQ hencl henc
   exact ⟨ψ.trans e⟩
 
-theorem lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
+theorem nonempty_smooth_diffeomorph_of_boundary_eq_empty {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
     {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
@@ -313,26 +313,26 @@ theorem lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty {r : ℕ} (hr : 2
     (hHb : (𝓡∂ (d + 1)).boundary Hf = ∅) :
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+      (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
         henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     Nonempty (Hf ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) := by
   let c₁ := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+    (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
       henc)
-    (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
   have : IsManifold (𝓡∂ (d + 1)) ∞ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)} :=
     regularSublevel_isManifold (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf) _ _
-  obtain ⟨e⟩ := lfr05_nonempty_diffeomorph_fibre_type hr hdim j hj hf hF hF0 hφ hβ hF1 htrans
+  obtain ⟨e⟩ := nonempty_diffeomorph_fibre_type hr hdim j hj hf hF hF0 hφ hβ hF1 htrans
     htransb hQ hencl henc ψ
   exact nonempty_diffeomorph_of_diffeomorph_of_boundary_eq_empty (n := d) (k := r - 1)
     (by omega) e hHb
 
-theorem lfr05_nonempty_smooth_diffeomorph_of_pos {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
+theorem nonempty_smooth_diffeomorph_of_pos {r : ℕ} (hr : 2 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
     {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
@@ -356,7 +356,7 @@ theorem lfr05_nonempty_smooth_diffeomorph_of_pos {r : ℕ} (hr : 2 ≤ r) {d : �
         {x : M // φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))}) :
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+      (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
         henc)
       (fun y _ h1 => absurd h1 (hβpos (f y)).ne')
     Nonempty (Hf ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) := by
@@ -379,7 +379,7 @@ theorem lfr05_nonempty_smooth_diffeomorph_of_pos {r : ℕ} (hr : 2 ≤ r) {d : �
       (htrans 0 (left_mem_Icc.2 zero_le_one))
       (fun x _ h1 => absurd h1 (hβpos (F (0, x))).ne')).mp h1
     exact (hβpos _).ne' h2
-  exact lfr05_nonempty_smooth_diffeomorph_of_boundary_eq_empty hr hdim j hj hf hF hF0 hφ hβ hF1
+  exact nonempty_smooth_diffeomorph_of_boundary_eq_empty hr hdim j hj hf hF hF0 hφ hβ hF1
     htrans (fun t _ x _ h1 => absurd h1 (hβpos (F (t, x))).ne') hQ hencl henc ψ hHb
 
 end Fibres

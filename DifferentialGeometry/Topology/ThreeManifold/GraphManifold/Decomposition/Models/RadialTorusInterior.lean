@@ -9,7 +9,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance carrierCharts_InteriorX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
@@ -64,8 +64,8 @@ theorem sphereInteriorToCarrier_embedding :
 
 theorem sphereInteriorToCarrier_smoothEmbedding :
     IsSmoothEmbedding (𝓡 3) (𝓡∂ 3) ∞ sphereInteriorToCarrier :=
-  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
     (by decide) sphereInteriorToCarrier_smooth sphereInteriorToCarrier_embedding
     (fun p => (sphereInteriorToCarrier_mfderiv p).injective) sphereInteriorToCarrier_interior
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

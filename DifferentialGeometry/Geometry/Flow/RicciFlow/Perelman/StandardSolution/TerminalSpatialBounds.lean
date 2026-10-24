@@ -25,15 +25,15 @@ private theorem compact_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
 
 private theorem complete_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
-    DifferentialGeometry.Analysis.completeEndpointTowerBound c K t A N ≤
-      DifferentialGeometry.Analysis.completeEndpointTowerBound c K T A N := by
+    DifferentialGeometry.Analysis.endpointTowerBoundWithGradient c K t A N ≤
+      DifferentialGeometry.Analysis.endpointTowerBoundWithGradient c K T A N := by
   have hT : 0 ≤ T := ht.trans htT
   induction N with
   | zero => exact le_rfl
   | succ n ih =>
       have hl := DifferentialGeometry.Analysis.completeEndpointTowerBound_nonneg c K t A hc hK ht n
       have hr := DifferentialGeometry.Analysis.completeEndpointTowerBound_nonneg c K T A hc hK hT n
-      simp only [DifferentialGeometry.Analysis.completeEndpointTowerBound]
+      simp only [DifferentialGeometry.Analysis.endpointTowerBoundWithGradient]
       gcongr
 
 theorem compactCurvatureEndpointBound_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)

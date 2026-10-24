@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -54,17 +54,17 @@ theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
     rintro x ⟨z, ⟨hz1, hz2⟩, hzx⟩
     exact F.horizontal_disk e ⟨z, ⟨hz1, hz2.le⟩, hzx⟩
   have hb0 : b e.1 = 0 := by
-    obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty_JN74 (G.rimBase e.1)
+    obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty (G.rimBase e.1)
     have hxr : (x : W.Carrier) ∈ R.edge.rim e.1 := by
       rw [← hfibrim]
       exact ⟨x, hx, rfl⟩
     obtain ⟨hxS, hxe, -⟩ := hrimsrc _ hxr
     obtain ⟨hxS', hxeq⟩ := hN'eq _ (hrimN' hxr)
-    have h0 := R.slimPieces.residualFn_eq_zero_JN74 (F.horizontal e) (hrimF _ hxr)
+    have h0 := R.slimPieces.residualFn_eq_zero (F.horizontal e) (hrimF _ hxr)
     rw [hxeq] at h0
     exact hxe ▸ h0
   obtain ⟨U', heU', hU'U, hU'comp⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_nhds_component_iff_JN74 heU hb hb0 hbreg hCU
+    DifferentialGeometry.Topology.Manifold.exists_nhds_component_iff heU hb hb0 hbreg hCU
   have hmodel : ∀ x ∈ R.slimPieces.residualSet (F.horizontal e), ∃ O : Set W.Carrier,
       IsOpen O ∧ x ∈ O ∧ O ⊆ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
@@ -102,9 +102,9 @@ theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
     rw [← hz]
     exact hzU
   obtain ⟨p, hpc⟩ : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1 := by
-    obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty_JN74 (G.rimBase e.1)
+    obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty (G.rimBase e.1)
     exact ⟨p, hp⟩
-  refine exists_cornerRank_descended_of_local_JN74 e d ⟨p, hpc⟩ b U heU hb hbreg
+  refine exists_cornerRank_descended_of_local e d ⟨p, hpc⟩ b U heU hb hbreg
     (Subtype.val ⁻¹' Ω : Set R.circle.domain)
     (((isOpen_interior.inter hN'o).inter hΩs).preimage continuous_subtype_val)
     (fun x hx => hΩ _ (by rw [← hfibrim]; exact ⟨x, hx, rfl⟩))
@@ -134,4 +134,4 @@ theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

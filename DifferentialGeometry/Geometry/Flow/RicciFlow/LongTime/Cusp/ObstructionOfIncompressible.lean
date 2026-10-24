@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfEnhanced
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A13OfEnhancedC11M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTopAssemblyV6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_injective_RB
+theorem hasAttainedExteriorAreaObstructionAfter_of_injective
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
     (hinj : ∀ i : Fin D.boundary.count, ∀ x : DifferentialGeometry.Topology.Torus,
@@ -24,7 +25,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_injective_RB
     hasAttainedExteriorAreaObstructionAfter F D :=
   fun i x hn => absurd (hinj i x) hn
 
-theorem injective_of_morrey_obstruction_RB {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem injective_of_morrey_obstruction {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (φ : C(X, Y)) (x : X)
     (harea : ¬ Function.Injective (FundamentalGroup.map φ x) →
       ∃ (T c : ℝ) (A : ℝ → ℝ), 0 ≤ T ∧ 0 < c ∧
@@ -36,7 +37,7 @@ theorem injective_of_morrey_obstruction_RB {X Y : Type*} [TopologicalSpace X] [T
   obtain ⟨T, c, A, hT, hc, hcont, hn, hb⟩ := harea h
   exact not_nonnegative_area_upper_barriers_pi_shift A T c (by linarith) hcont hn hb
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_RB
+theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
@@ -49,43 +50,43 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_RB
         (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_injective_RB F (L.decomposition j C)
-    fun s x => injective_of_morrey_obstruction_RB _ x (hmorrey s x)
+  hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C)
+    fun s x => injective_of_morrey_obstruction _ x (hmorrey s x)
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top_RB
+theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (hmorrey : PrescribedCuspMeridianTop_CPQ L.cores →
+    (hmorrey : PrescribedCuspMeridianTop L.cores →
       ∃ (T c : ℝ) (A : ℝ → ℝ), 0 ≤ T ∧ 0 < c ∧
         ContinuousOn A (Ici T) ∧ (∀ t ∈ Ici T, 0 ≤ A t) ∧
         (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_RB L j C fun s x hcomp => by
-    obtain ⟨M₀⟩ := exists_primitive_meridian_top_CPA3 K hK δ hadm hdec L j hj C s x hcomp
+  hasAttainedExteriorAreaObstructionAfter_of_morrey_chain L j C fun s x hcomp => by
+    obtain ⟨M₀⟩ := exists_primitive_meridian_top K hK δ hadm hdec L j hj C s x hcomp
     exact hmorrey M₀
 
-theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain_RB
+theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (henh : LongTime.hasEnhancedAdmissibilityFull_C11F F δ)
+    (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hmorrey : ∀ {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices),
-      PrescribedCuspMeridianTop_CPQ L.cores →
+      PrescribedCuspMeridianTop L.cores →
       ∃ (T c : ℝ) (A : ℝ → ℝ), 0 ≤ T ∧ 0 < c ∧
         ContinuousOn A (Ici T) ∧ (∀ t ∈ Ici T, 0 ≤ A t) ∧
         (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasLateSequenceTests F K := by
-  have hadm : hasAnalyticAdmissibility F δ := LongTime.hasAnalyticAdmissibility_of_full_C11F henh
+  have hadm : hasAnalyticAdmissibility F δ := LongTime.hasAnalyticAdmissibility_of_full henh
   intro slices htimes hnonempty
-  obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced_C11M F K hK δ henh hdec slices htimes
+  obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced F K hK δ henh hdec slices htimes
     hnonempty
   obtain ⟨A, hA, htests⟩ := L.exists_late_tests_of_derivative_bounds
-    (LongTime.late_derivative_tests_of_flow_of_enhanced_C11M F K hK δ henh hdec slices htimes
+    (LongTime.late_derivative_tests_of_flow_of_enhanced F K hK δ henh hdec slices htimes
       hnonempty L)
   refine ⟨A, hA, ?_⟩
   intro w hw hc
@@ -93,7 +94,7 @@ theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain_RB
   refine ⟨max N L.first, ?_⟩
   intro j hj C
   exact ⟨L.decomposition j C, hn j ((le_max_left _ _).trans hj) C,
-    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top_RB K hK δ hadm hdec L j
+    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top K hK δ hadm hdec L j
       ((le_max_right _ _).trans hj) C (hmorrey L)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-theorem sectionalBoundedBelowAt_restrictOpen_iff_T2
+theorem sectionalBoundedBelowAt_restrictOpen_iff
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (p : U) (K : ℝ) :
     SectionalBoundedBelowAt (g.restrictOpen U) p K ↔
@@ -72,7 +73,7 @@ namespace LateCutFamily
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem cutPieceMap_val_mem_connectedComponent_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
+theorem cutPieceMap_mem_connectedComponent (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (j : ℕ) (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p q : ((L.decomposition j C).component i).Carrier) :
@@ -83,7 +84,7 @@ theorem cutPieceMap_val_mem_connectedComponent_T2 (L : DifferentialGeometry.Ricc
   change ConnectedComponents.mk _ = C at hp hq
   exact ConnectedComponents.coe_eq_coe'.mp (hq.trans hp.symm)
 
-theorem not_sectionalBoundedBelowAt_normalized_of_interior_T2
+theorem not_sectionalBoundedBelowAt_normalized_of_interior
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
@@ -97,12 +98,12 @@ theorem not_sectionalBoundedBelowAt_normalized_of_interior_T2
   apply hb
   rw [sectionalBoundedBelowAt_cutPieceMap_iff_of_mem_interior ((slices j).componentMetric C)
     (L.metric j C i) (L.induced j C i) hq]
-  exact (sectionalBoundedBelowAt_restrictOpen_iff_T2 (slices j).normalizedMetric _
+  exact (sectionalBoundedBelowAt_restrictOpen_iff (slices j).normalizedMetric _
     (cutPieceMap (L.decomposition j C) i q) κ).mpr h
 
 end LateCutFamily
 
-theorem exists_interior_negative_of_finite_scale_T2 {W : CompactCarrier.{u}}
+theorem exists_interior_negative_of_finite_curvatureRadius {W : CompactCarrier.{u}}
     (h : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
     (hD : distanceToBoundary W h p = ⊤) (hR : curvatureRadius h p ≠ ⊤) :
     ∃ q ∈ W.model.interior W.Carrier, ¬ SectionalBoundedBelowAt h q 0 := by
@@ -127,7 +128,7 @@ namespace LateCutFamily
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem eventually_interior_scale_core_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
+theorem interior_scale_core (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hG2 : CollarNegativePlane.{u} K) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
@@ -156,7 +157,7 @@ theorem eventually_interior_scale_core_T2 (L : DifferentialGeometry.RicciFlow.Lo
           ¬ SectionalBoundedBelowAt (L.metric j C i) q 0 := by
     intro ht
     refine ⟨by rw [ht]; simp, by rw [ht]; exact lt_top_iff_ne_top.mpr hfin, ?_⟩
-    exact exists_interior_negative_of_finite_scale_T2 _ p ht hfin
+    exact exists_interior_negative_of_finite_curvatureRadius _ p ht hfin
   cases A i with
   | hyperbolic hnot _ _ => exact (hnot hi).elim
   | nonnegative hnot _ _ => exact (hnot hi).elim
@@ -167,7 +168,7 @@ theorem eventually_interior_scale_core_T2 (L : DifferentialGeometry.RicciFlow.Lo
       · exact htop ht
       · have hlt := lt_top_iff_ne_top.mpr ht
         have hneg := hG2 _ _ B p hD hlt
-        have hle := curvatureRadius_le_sub_one_of_negative_planes_T2 _ p hD (fun η hη => by
+        have hle := curvatureRadius_le_sub_one_of_negative_planes _ p hD (fun η hη => by
           obtain ⟨q, _, hq1, hq2⟩ := hneg η hη
           exact ⟨q, hq1, hq2⟩)
         refine ⟨hle, hle.trans_lt (ENNReal.sub_lt_self ht (by
@@ -175,7 +176,7 @@ theorem eventually_interior_scale_core_T2 (L : DifferentialGeometry.RicciFlow.Lo
         obtain ⟨q, hq, -, hq2⟩ := hneg 1 one_pos
         exact ⟨q, hq, fun hb => hq2 (hb.mono (by norm_num))⟩
 
-theorem eventually_interior_scale_ambient_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
+theorem interior_scale_ambient (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hG2 : CollarNegativePlane.{u} K) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
@@ -198,13 +199,13 @@ theorem eventually_interior_scale_ambient_T2 (L : DifferentialGeometry.RicciFlow
                 curvatureDerivativeNorm (L.metric j C i) k q =
                   curvatureDerivativeNorm ((slices j).componentMetric C) k
                     (cutPieceMap (L.decomposition j C) i q) := by
-  obtain ⟨N, hN⟩ := eventually_interior_scale_core_T2 L hG2
+  obtain ⟨N, hN⟩ := interior_scale_core L hG2
   refine ⟨N, fun j hj C i hi p hD => ?_⟩
   obtain ⟨h1, h2, -⟩ := hN j hj C i hi p hD
-  obtain ⟨h3, h4⟩ := cutPiece_interior_scale_ambient_T2 L j C i p h2
+  obtain ⟨h3, h4⟩ := cutPiece_interior_scale_ambient L j C i p h2
   exact ⟨h1, h2, h3, h4⟩
 
-theorem hT2_shape_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
+theorem normalized_interior_scale (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hG2 : CollarNegativePlane.{u} K) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
       ∀ p : ((L.decomposition j c).component i).Carrier,
@@ -225,13 +226,13 @@ theorem hT2_shape_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily 
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =
                 curvatureDerivativeNorm (slices j).normalizedMetric k q') := by
-  obtain ⟨N, hN⟩ := eventually_interior_scale_core_T2 L hG2
+  obtain ⟨N, hN⟩ := interior_scale_core L hG2
   refine ⟨N, fun j hj c i hi p hD => ?_⟩
   obtain ⟨-, -, q, hq, hqb⟩ := hN j hj c i hi p hD
   refine ⟨(cutPieceMap (L.decomposition j c) i p).val, fun _ => ?_, fun r hr hr9 => ?_⟩
-  · exact ⟨_, cutPieceMap_val_mem_connectedComponent_T2 L j c i p q,
-      not_sectionalBoundedBelowAt_normalized_of_interior_T2 L j c i hq hqb⟩
-  · obtain ⟨h1, h2, h3⟩ := cutPiece_normalized_transfer_T2 L j c i p hD r hr hr9
+  · exact ⟨_, cutPieceMap_mem_connectedComponent L j c i p q,
+      not_sectionalBoundedBelowAt_normalized_of_interior L j c i hq hqb⟩
+  · obtain ⟨h1, h2, h3⟩ := cutPiece_normalized_transfer L j c i p hD r hr hr9
     exact ⟨h1, fun w _ hv => h2 ▸ hv, h3⟩
 
 end LateCutFamily

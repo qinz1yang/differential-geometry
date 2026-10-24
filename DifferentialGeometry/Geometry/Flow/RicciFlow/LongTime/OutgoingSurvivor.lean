@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThreshold
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem old_scalar_eq_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem old_scalar_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) (z : E.old) :
     metricScalarAt E.terminal.metric (E.oldTerminal z) =
       metricScalarAt E.outputMetric (E.oldOutput z) := by
@@ -29,7 +30,7 @@ theorem old_scalar_eq_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     ((metricScalar_smooth E.outputMetric).continuous.comp E.oldOutput.continuous)
     (ModelWithCorners.dense_interior (𝓡∂ 3) z)
 
-theorem crossing_mem_interior_oldOutput_CX2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem crossing_mem_interior_oldOutput {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) {x : E.incoming.terminalRegularOpen} {y : Q.Carrier}
     (hcross : E.RegularCrossing x.val y) : y ∈ interior (range E.oldOutput) := by
   obtain ⟨F, _, _, _, hy, hFcross, _⟩ := hcross.exists_survivor_partialDiffeomorph E
@@ -38,7 +39,7 @@ theorem crossing_mem_interior_oldOutput_CX2 {P Q : OrientedThreeStage.{u}} {a s 
   obtain ⟨z, _, _, hz⟩ := hFcross (F.symm q) (F.map_target hq)
   exact ⟨z, hz.trans (F.right_inv hq)⟩
 
-theorem low_scalar_oldOutput_mem_interior_CX2
+theorem low_scalar_oldOutput_mem_interior
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
     (hδ : ∀ j, R.delta j ≤ 1 / 2)
@@ -50,7 +51,7 @@ theorem low_scalar_oldOutput_mem_interior_CX2
   let : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
   let : IsManifold (𝓡∂ 3) ∞ E.old := E.oldSmooth
   have hscalar : metricScalarAt E.terminal.metric (E.oldTerminal z) ≤ L :=
-    (old_scalar_eq_CX2 E z).trans_le hz
+    (old_scalar_eq E z).trans_le hz
   have hcore := R.scalar_sublevel_mem_interior_core hδ hscale (E.oldTerminal z) hscalar
   rw [E.oldTerminal_eq] at hcore
   have hret : z.val ∈ E.transition.trace.retainedCore := by
@@ -65,9 +66,9 @@ theorem low_scalar_oldOutput_mem_interior_CX2
   obtain ⟨w, hw, _, hcross⟩ := E.exists_oldTerminal_eq_of_mem_interior_old (E.oldTerminal z) hint
   have hwz : w = z := E.oldTerminal_isSmoothEmbedding.isEmbedding.injective hw
   subst w
-  exact crossing_mem_interior_oldOutput_CX2 E hcross
+  exact crossing_mem_interior_oldOutput E hcross
 
-theorem outgoing_low_scalar_subset_oldInterior_CX2
+theorem outgoing_low_scalar_subset_oldInterior
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {L : ℝ}
     (hδ : ∀ j, R.delta j ≤ 1 / 2)
@@ -78,13 +79,13 @@ theorem outgoing_low_scalar_subset_oldInterior_CX2
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y) :
     U ⊆ interior (range (H.event i).oldOutput) := by
   apply hU.subset_of_closure_inter_subset isOpen_interior
-    ⟨y, hy, crossing_mem_interior_oldOutput_CX2 (H.event i) hcross⟩
+    ⟨y, hy, crossing_mem_interior_oldOutput (H.event i) hcross⟩
   intro q hq
   have hclosed := (H.event i).oldOutput_isClosedEmbedding.isClosed_range
   obtain ⟨z, rfl⟩ := (closure_minimal interior_subset hclosed) hq.1
-  exact low_scalar_oldOutput_mem_interior_CX2 R hδ hscale z (hscalar _ hq.2)
+  exact low_scalar_oldOutput_mem_interior R hδ hscale z (hscalar _ hq.2)
 
-theorem outgoing_survivor_chart_of_nominal_threshold_CX2
+theorem outgoing_survivor_chart_of_nominal_threshold
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -102,9 +103,9 @@ theorem outgoing_survivor_chart_of_nominal_threshold_CX2
         (H.event i).outputMetric.inner (E z)
           (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
-  have hsub := outgoing_low_scalar_subset_oldInterior_CX2 R
+  have hsub := outgoing_low_scalar_subset_oldInterior R
     (fun j => (hδ j).trans (by norm_num))
-    (cutoff_threshold_of_nominal_CX2 R hr hΛ hKΛ hδ hnom) hU hscalar hy hcross
+    (cutoff_threshold_of_nominal R hr hΛ hKΛ hδ hnom) hU hscalar hy hcross
   obtain ⟨E, hsource, _, hxy, _, hEcross, hmetric⟩ :=
     hcross.exists_survivor_partialDiffeomorph (H.event i)
   have htarget : U ⊆ E.target := by

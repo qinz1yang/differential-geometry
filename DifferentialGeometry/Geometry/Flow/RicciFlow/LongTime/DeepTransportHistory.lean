@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ open private castStageMap castStageMap_smooth crossing_transport metric_transpor
 open private RetainedCoreHistory.incomingBackwardNeckOfPrefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 
-def IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
+def IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
     (htime : ∀ j : Fin (H.eventCount + 1),
       J.time (j.castLE (Nat.succ_le_succ hcount)) = H.time j)
@@ -29,8 +30,8 @@ def IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
     {i : Fin H.eventCount} {δ r θ : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.event i).terminal.metric δ k}
     {N' : NormalizedNeck (J.event (i.castLE hcount)).terminal.metric δ k}
-    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep_C12X H i N r θ) :
-    IncomingBackwardNeckDeep_C12X J (i.castLE hcount) N' r θ := by
+    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H i N r θ) :
+    IncomingBackwardNeckDeep J (i.castLE hcount) N' r θ := by
   let old (j : Fin J.eventCount) (hj : j.val ≤ i.val) : Fin H.eventCount :=
     ⟨j.val, lt_of_le_of_lt hj i.isLt⟩
   have htimeSucc (j : Fin H.eventCount) :
@@ -101,7 +102,7 @@ def IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
     exact (D.deep_metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-def IncomingBackwardNeckDeep_C12X.appendEvent_C12X
+def IncomingBackwardNeckDeep.appendEvent_C12X
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
@@ -112,9 +113,9 @@ def IncomingBackwardNeckDeep_C12X.appendEvent_C12X
     {N : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
     {N' : NormalizedNeck
       ((H.appendEvent hs E hinit).toHistory.event i.castSucc).terminal.metric δ k}
-    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep_C12X H.toHistory i N r θ) :
-    IncomingBackwardNeckDeep_C12X (H.appendEvent hs E hinit).toHistory i.castSucc N' r θ := by
-  refine IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X (Nat.le_succ H.eventCount)
+    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H.toHistory i N r θ) :
+    IncomingBackwardNeckDeep (H.appendEvent hs E hinit).toHistory i.castSucc N' r θ := by
+  refine IncomingBackwardNeckDeep.ofInitialEmbedding_C12X (Nat.le_succ H.eventCount)
     (fun j => H.appendEvent_time_castSucc hs E hinit j)
     (fun j => H.appendEvent_stage_castSucc hs E hinit j) ?_ hneck D
   intro j
@@ -122,13 +123,13 @@ def IncomingBackwardNeckDeep_C12X.appendEvent_C12X
   rw [H.extendCoreEventFamily_toMetricCutCapEvent]
   exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit j
 
-def IncomingBackwardNeckDeep_C12X.ofPrefix_C12X (H : RetainedCoreHistory.{u})
+def IncomingBackwardNeckDeep.ofPrefix (H : RetainedCoreHistory.{u})
     (k : Fin (H.eventCount + 1))
     {i : Fin (H.prefixAt k).eventCount} {δ r θ : ℝ} {m : ℕ}
     {neck : NormalizedNeck ((H.prefixAt k).toHistory.event i).terminal.metric δ m}
-    (D : IncomingBackwardNeckDeep_C12X H.toHistory (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)
+    (D : IncomingBackwardNeckDeep H.toHistory (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)
       neck r θ) :
-    IncomingBackwardNeckDeep_C12X (H.prefixAt k).toHistory i neck r θ where
+    IncomingBackwardNeckDeep (H.prefixAt k).toHistory i neck r θ where
   toIncomingBackwardNeck :=
     RetainedCoreHistory.incomingBackwardNeckOfPrefix H k D.toIncomingBackwardNeck
   one_le_depth := D.one_le_depth
@@ -147,14 +148,14 @@ def IncomingBackwardNeckDeep_C12X.ofPrefix_C12X (H : RetainedCoreHistory.{u})
   deep_closeness := D.deep_closeness
   deep_metric_smooth := D.deep_metric_smooth
 
-theorem RecordHypFar_C12X.prefixRecords_C12X {θ : ℝ} {H : RetainedCoreHistory.{u}}
+theorem RecordHypFar.prefixRecords {θ : ℝ} {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
-    (h : RecordHypFar_C12X θ H records) (k : Fin (H.eventCount + 1)) :
-    RecordHypFar_C12X θ (H.prefixAt k) (H.prefixRecords k records) := by
+    (h : RecordHypFar θ H records) (k : Fin (H.eventCount + 1)) :
+    RecordHypFar θ (H.prefixAt k) (H.prefixRecords k records) := by
   refine ⟨fun i α => ?_, fun i b => h.2 (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) b⟩
   obtain ⟨D⟩ := h.1 (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) α
-  exact ⟨IncomingBackwardNeckDeep_C12X.ofPrefix_C12X H k D⟩
+  exact ⟨IncomingBackwardNeckDeep.ofPrefix H k D⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

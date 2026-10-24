@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorSurvivor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem mem_terminalRegularRegion_of_bound_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem mem_terminalRegularRegion_of_bound {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {x : P.Carrier} {V : Set P.Carrier} (hV : IsOpen V) (hxV : x ∈ V)
     {a' : ℝ} (ha' : a' ∈ Ico a s) {B : ℝ}
     (hB : ∀ y ∈ V, ∀ t ∈ Ico a' s, G.riemannNorm t y ≤ B) :
@@ -21,13 +22,13 @@ theorem mem_terminalRegularRegion_of_bound_S56 {P : OrientedThreeStage.{u}} {a s
   ⟨V, hV, hxV, a', ha', max B 0, le_max_right _ _,
     fun y hy t ht => (hB y hy t ht).trans (le_max_left _ _)⟩
 
-theorem flow_scalar_le_of_riemannNorm_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem flow_scalar_le_of_riemannNorm {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (t : ℝ) (y : P.Carrier) {K r : ℝ}
     (h : G.riemannNorm t y ≤ K / r ^ 2) :
     metricScalarAt (G.flow.base.metric t) y ≤ (9 * K) / r ^ 2 :=
-  scalar_le_nine_rm_bound_CX2 P (G.flow.base.metric t) y h
+  scalar_le_nine_rm_bound P (G.flow.base.metric t) y h
 
-theorem isPreconnected_preimage_terminalRegularOpen_S56 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem isPreconnected_preimage_terminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Y : Set P.Carrier} (hY : IsPreconnected Y)
     (hsub : Y ⊆ G.terminalRegularRegion) :
     IsPreconnected {y : G.terminalRegularOpen | y.val ∈ Y} := by
@@ -43,7 +44,7 @@ theorem isPreconnected_preimage_terminalRegularOpen_S56 {P : OrientedThreeStage.
   rw [← hind.isPreconnected_image, himg]
   exact hY
 
-theorem survivor_chart_of_rm_bound_S56
+theorem survivor_chart_of_rm_bound
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * K) < Λ ^ 2)
@@ -67,15 +68,15 @@ theorem survivor_chart_of_rm_bound_S56
           (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   have hreg : Y ⊆ (H.event i).incoming.terminalRegularRegion := fun y hy =>
-    mem_terminalRegularRegion_of_bound_S56 (H.event i).incoming hV (hYV hy) ha' hB
-  have hU := isPreconnected_preimage_terminalRegularOpen_S56 (H.event i).incoming hY hreg
-  obtain ⟨E, hUE, hcross, hmetric⟩ := survivor_chart_of_flow_scalar_S56 R hr hΛ
+    mem_terminalRegularRegion_of_bound (H.event i).incoming hV (hYV hy) ha' hB
+  have hU := isPreconnected_preimage_terminalRegularOpen (H.event i).incoming hY hreg
+  obtain ⟨E, hUE, hcross, hmetric⟩ := survivor_chart_of_flow_scalar R hr hΛ
     (K := 9 * K) hKΛ hδ hnom hU
     (fun y hy => by
       have hyV := hYV hy
       filter_upwards [Ico_mem_nhdsLT ha'.2] with t ht
       have := hB y.val hyV t ht
-      exact flow_scalar_le_of_riemannNorm_S56 (H.event i).incoming t y.val this)
+      exact flow_scalar_le_of_riemannNorm (H.event i).incoming t y.val this)
     (x := ⟨x, hreg hx⟩) hx hflowx
   exact ⟨E, fun y hy => ⟨hreg hy, hUE hy⟩, hcross, hmetric⟩
 

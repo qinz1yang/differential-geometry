@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalNormBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set Manifold

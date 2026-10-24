@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -27,8 +28,8 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.exists_planar_stability_nu_free_HC_WS2
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem PrescribedCuspMeridianTop.exists_planar_stability_nu_free
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
       ∃ (U : Opens (postStage F.observation t).Carrier) (G : SmoothRiemannianMetric (𝓡 3) U)
         (γU : freeLoop U) (q : C(closedDisk, U)) (Q : ℂ → U)
@@ -52,13 +53,13 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_planar_stability_nu_free_HC_WS2
             HasCompactSupport ψ → tsupport ψ ⊆ Ω →
             0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + Wt x * ψ x ^ 2) := by
   obtain ⟨a, ha, T₀, h₀, -, -, hH⟩ :=
-    M.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP tmin
+    M.exists_eventual_confined_morrey_disk_interior_immersion tmin
   refine ⟨T₀, h₀, fun T h t ht => ?_⟩
   obtain ⟨ρ, hρ, hreg, -, -, γU, q, -, hsm, hMor, hrange, -, hneg, -, -, -, ⟨Q, hQ⟩, hinj⟩ :=
     hH T h t ht
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
-  have hQs := hQ.contMDiff_unitBall_WS
-  have hQi := injective_mfderiv_unitBall_WS (hinj Q hQ)
+  have hQs := hQ.contMDiff_unitBall
+  have hQi := injective_mfderiv_unitBall (hinj Q hQ)
   refine ⟨_, _, γU, q, Q, hQs, hQi, hMor, hQ, ?_⟩
   have hW : Set.range q ⊆ Subtype.val ⁻¹' {x | ρ x ≤ 0} := by
     rintro _ ⟨z, rfl⟩
@@ -83,10 +84,10 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_planar_stability_nu_free_HC_WS2
       locally_constant :=
         ((postStage F.observation t).orientation.restrictOpen U).locally_constant }
   refine ⟨?_, ?_⟩
-  · exact hMor.stability_inequality_conformal_nu_free_WS2 hd3 hsm hQ _ hW o3 D subset_rfl hQs hQi
+  · exact hMor.stability_inequality_conformal_nu_free hd3 hsm hQ _ hW o3 D subset_rfl hQs hQi
       hint
   · obtain ⟨Wt, h1, h2, h3, h4⟩ :=
-      hMor.planar_stability_nu_free_WS2 hd3 hsm hQ _ hW o3 D subset_rfl hQs hQi hint
+      hMor.planar_stability_nu_free hd3 hsm hQ _ hW o3 D subset_rfl hQs hQi hint
     exact ⟨_, Wt, h1, h2, h3, fun _ => rfl, h4⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

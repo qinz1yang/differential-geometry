@@ -63,7 +63,7 @@ private theorem cylinder_wall_iff
   constructor
   · intro hh
     have hp : (x, t) ∈ sphere (0 : Schoenflies.Plane) 1 ×ˢ Icc (-ε) ε :=
-      h.subset ⟨hh, ⟨closedBall_subset_closedBall hR hx, Ioo_subset_Icc_self ht⟩⟩
+      h.subset ⟨hh, ⟨_root_.Metric.closedBall_subset_closedBall hR hx, Ioo_subset_Icc_self ht⟩⟩
     exact mem_sphere_zero_iff_norm.mp hp.1
   · intro hh
     have hp : (x, t) ∈ Ψ ⁻¹' range e ∩

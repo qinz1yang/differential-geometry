@@ -26,22 +26,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34_contact_support
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦') :
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') :
     ∃ O : Set M₂, IsOpen O ∧ IsCompact (closure O) ∧
       frontier (Tp e₀) ∩ G (ends e₀).2 '' Bb e₀ ⊆ O ∧
       closure O ⊆ interior (Sp e₀) ∩ interior (Q (ends e₀).1) ∩
@@ -57,7 +57,7 @@ theorem exists_section34_contact_support
   obtain ⟨hG, hQ, hcross, -, -, -, htrace, -, hBSp, -, hGp, -⟩ := hpack
   let b := (ends e₀).2
   let Z := frontier (Tp e₀) ∩ G b '' Bb e₀
-  have hSncomp (d : Section34EdgeIndex 𝒦 𝒦') : IsCompact (Sn d) := by
+  have hSncomp (d : EdgeIndex 𝒦 𝒦') : IsCompact (Sn d) := by
     obtain ⟨k⟩ := (htor d).2.1
     exact isCompact_iff_compactSpace.mpr k.symm.compactSpace
   have hBbCc : Bb e₀ ⊆ Cc b :=
@@ -73,16 +73,16 @@ theorem exists_section34_contact_support
     intro x hx hxA
     have hxB : x ∈ G b '' CpBd b := image_mono (hBb e₀).1 hx.2
     exact hx.1.2 ((htrace e₀ ⟨hxA, hxB⟩).2)
-  have hforeign (d : Section34EdgeIndex 𝒦 𝒦') (hd : d ≠ e₀)
+  have hforeign (d : EdgeIndex 𝒦 𝒦') (hd : d ≠ e₀)
       (hdb : b = (ends d).1 ∨ b = (ends d).2) : Disjoint (G b '' Bb e₀) (G b '' Sn d) := by
     apply disjoint_left.mpr
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
     have hyx' := (hG b).injOn (hSnCc d b hdb hy) (hBbCc hx) hyx
     subst y
     exact disjoint_left.mp (hSndis e₀ d hd.symm) (interior_subset ((hBbSn e₀).1 hx)) hy
-  let J := {d : Section34EdgeIndex 𝒦 𝒦' // b = (ends d).1 ∨ b = (ends d).2}
+  let J := {d : EdgeIndex 𝒦 𝒦' // b = (ends d).1 ∨ b = (ends d).2}
   let _ : Finite J := section34_incident_edges_finite (fun d => (hends d).2.1) b
-  let I := {d : Section34EdgeIndex 𝒦 𝒦' //
+  let I := {d : EdgeIndex 𝒦 𝒦' //
     d ≠ e₀ ∧ (b = (ends d).1 ∨ b = (ends d).2)}
   let _ : Finite I := Finite.of_injective (fun d : I => (⟨d.1, d.2.2⟩ : J))
     (fun _ _ h => Subtype.ext (congrArg (fun d : J => d.1) h))

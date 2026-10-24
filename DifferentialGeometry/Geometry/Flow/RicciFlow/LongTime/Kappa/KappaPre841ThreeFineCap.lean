@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaPre841Three
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,24 +18,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pre841Data_of_three_fineCap_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem pre841Data_of_three_fineCap (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
-    (records : CutoffRecords_C11S F q)
-    (hP3 : CollarWindowSupply_C11E.{u} q) (hprof : ModelConstraintsSupply_C11E q εProf_C11E.{u})
-    (hacc₀ : q.modelAccuracy ≤ epsilon0_C11KD ε C1 C2 P)
-    (hconst : CanonicalConstantsSupply_C11S ε C1 C2)
-    (hcw : CanonicalWindowsSupply_C11S records)
+    (records : CutoffRecords F q)
+    (hP3 : CollarWindowSupply.{u} q) (hprof : ModelConstraintsSupply q εProf.{u})
+    (hacc₀ : q.modelAccuracy ≤ modelAccuracyThreshold ε C1 C2 P)
+    (hconst : CanonicalConstantsSupply ε C1 C2)
+    (hcw : CanonicalWindowsSupply records)
     (hδanti : AntitoneOn q.delta (Ici 0)) (hρanti : AntitoneOn q.neckRadius (Ici 0))
     (hδlim : Tendsto q.delta atTop (𝓝 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hrecent : RecentCutoffSupply_C11S records)
-    (hP2 : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
-    (hW : WeightedMinBound_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius Cw)
-    (hB : SeedRegularBlock_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius
-      (weightedMinLengthConst_C11Q2 Cw) Db blockKappa_C11KD)
-    (hact : ∀ n i b, ActualCanonicalInsertion_C11Q5 ((records n i).static b))
-    (hfine : KappaFineScale_C11Q5 P g q (diagonalAccuracy_C11S q.delta)
-      (weightedMinLevel_C11Q2 Cw) Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hrecent : RecentCutoffSupply records)
+    (hP2 : TimeDerivativeSupply F q.neckRadius Ctime)
+    (hW : WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw)
+    (hB : SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
+      (weightedMinLengthConst Cw) Db blockKappa)
+    (hact : ∀ n i b, CanonicalInsertion ((records n i).static b))
+    (hfine : KappaFineScale P g q (diagonalAccuracy q.delta)
+      (weightedMinLevel Cw) Ctime)
     {A : ℝ} (hA : 0 < A)
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -76,22 +78,22 @@ theorem pre841Data_of_three_fineCap_C11KD (ε C1 C2 : ℝ) {P : OrientedThreeSta
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hacc := largerBallAccuracySupply_diagonal_C11S q hδanti
-  have hwide := localKappaWideSupply_of_native_fineCap_C11Q5
-    (nativeDataOfSupplies_C11KD F q records ε C1 C2 Ctime hρanti hδanti hδlim hconst hcw hcan hP2
-      hrecent) hW hB blockKappa_pos_C11KD (fun _ _ => le_rfl) hact hfine
-  obtain ⟨κ', hκ', hsmallScale⟩ := (hsmallScale_of_wideSupply_C11KD.{u} ε C1 C2 P).choose_spec.2
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hacc := largerBallAccuracySupply_diagonal q hδanti
+  have hwide := localKappaWideSupply_of_native_fineCap
+    (nativeDataOfSupplies F q records ε C1 C2 Ctime hρanti hδanti hδlim hconst hcw hcan hP2
+      hrecent) hW hB blockKappa_pos (fun _ _ => le_rfl) hact hfine
+  obtain ⟨κ', hκ', hsmallScale⟩ := (hsmallScale_of_wideSupply.{u} ε C1 C2 P).choose_spec.2
     hA hP3 hprof hacc₀ records hcw hδanti hρanti hcan hwide
-  exact nonempty_pre841Data_of_native_fineCap_C11Q5
-    (nativeDataOfSupplies_C11KD F q records ε C1 C2 Ctime hρanti hδanti hδlim hconst hcw hcan hP2
-      hrecent) hW hB blockKappa_pos_C11KD (fun _ _ => le_rfl) hact hfine hacc hA hκ' hsmallScale
+  exact nonempty_pre841Data_of_native_fineCap
+    (nativeDataOfSupplies F q records ε C1 C2 Ctime hρanti hδanti hδlim hconst hcw hcan hP2
+      hrecent) hW hB blockKappa_pos (fun _ _ => le_rfl) hact hfine hacc hA hκ' hsmallScale
     ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem pre841Data_of_chain_fineCap {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
-    (hP3 : CollarWindowSupply_C11E.{u} pBase)
-    (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
+    (hP3 : CollarWindowSupply.{u} pBase)
+    (hprof : ModelConstraintsSupply pBase εProf.{u})
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
@@ -99,16 +101,16 @@ theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : Close
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (hacc₀ : pBase.modelAccuracy ≤
-      epsilon0_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
+      modelAccuracyThreshold Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-      (records : CutoffRecords_C11S F q), F.tower = S.tower ∧
+      (records : CutoffRecords F q), F.tower = S.tower ∧
       ∀ {Cw Db : ℝ → ℝ},
-      WeightedMinBound_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius Cw →
-      SeedRegularBlock_C11Q2 F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius
-        (weightedMinLengthConst_C11Q2 Cw) Db blockKappa_C11KD →
-      (∀ n i b, ActualCanonicalInsertion_C11Q5 ((records n i).static b)) →
-      KappaFineScale_C11Q5 P g q (diagonalAccuracy_C11S q.delta)
-        (weightedMinLevel_C11Q2 Cw) Γ.Ctime →
+      WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw →
+      SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
+        (weightedMinLengthConst Cw) Db blockKappa →
+      (∀ n i b, CanonicalInsertion ((records n i).static b)) →
+      KappaFineScale P g q (diagonalAccuracy q.delta)
+        (weightedMinLevel Cw) Γ.Ctime →
       ∀ {A : ℝ}, 0 < A → ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -150,13 +152,13 @@ theorem pre841Data_of_chain_fineCap_C11KD {pBase : CutoffParameters} {Γ : Close
             (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨F, q, records, hTower, hP3q, hprofq, hq, hconst, hcw, hδanti, hρanti, hδlim, hcan,
-    hrecent, hP2⟩ := tupleData_of_chain_C11KD S hP3 hprof εcut Dcut mcut W hshift hoffset hacc₀
+    hrecent, hP2⟩ := tupleData_of_chain S hP3 hprof εcut Dcut mcut W hshift hoffset hacc₀
   refine ⟨F, q, records, hTower, ?_⟩
   intro Cw Db hW hB hact hfine A hA ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
-  exact pre841Data_of_three_fineCap_C11KD Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) records
+  exact pre841Data_of_three_fineCap Γ.epsilon (chainC1 Γ) (chainC2 Γ) records
     hP3q hprofq hq hconst hcw hδanti hρanti hδlim hcan hrecent hP2 hW hB hact hfine hA ind t p r
     hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 

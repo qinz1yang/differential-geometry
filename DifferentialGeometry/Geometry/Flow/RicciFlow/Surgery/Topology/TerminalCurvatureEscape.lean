@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

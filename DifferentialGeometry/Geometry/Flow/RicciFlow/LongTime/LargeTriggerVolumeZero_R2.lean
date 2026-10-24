@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,13 +17,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LateCutFamily.hT3_of_volumeVanishes_R2
+theorem LateCutFamily.largeVolumeTrigger_vanishes_of_volumeVanishes
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
-    (hvol0 : NormalizedVolumeVanishes_R2 F) :
+    (hvol0 : NormalizedVolumeVanishes F) :
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
     ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j →
@@ -35,13 +36,13 @@ theorem LateCutFamily.hT3_of_volumeVanishes_R2
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r →
         r < b := by
   intro w hw _ b hb
-  obtain ⟨N₂, hN₂⟩ := LateCutFamily.eventually_interior_scale_core_T2 L
-    (collarNegativePlane_S16 K)
+  obtain ⟨N₂, hN₂⟩ := LongTime.LateCutFamily.interior_scale_core L
+    (collarNegativePlane K)
   obtain ⟨T, hT⟩ := hvol0 (w * b ^ 3) (mul_pos hw (pow_pos hb _))
   refine ⟨max N₂ (Nat.ceil T), ?_⟩
   intro j hj c i hi p hp r hr hscale hvol
   have hD := (hN₂ j ((le_max_left _ _).trans hj) c i hi p hp).2.1
-  have htransfer := (LateCutFamily.cutPiece_normalized_transfer_hd_S21 L j c i p r hr
+  have htransfer := (LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L j c i p r hr
     (hscale.trans hD)).2.1
   have htime : T ≤ (slices j).time :=
     (Nat.le_ceil T).trans ((by exact_mod_cast (le_max_right N₂ (Nat.ceil T)).trans hj :

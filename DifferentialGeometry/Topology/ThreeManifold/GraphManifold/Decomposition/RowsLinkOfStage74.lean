@@ -14,20 +14,20 @@ open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {X : Type v} [TopologicalSpace X] {Bs : Type w} [TopologicalSpace Bs]
   {W : CompactCarrier.{u}}
 
-structure StageIdent_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
+structure StageIdent {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
     (ι : Q.Base → Bs) : Prop where
   emb : Topology.IsEmbedding ι
   proj_eq : ∀ x : Q.parent, ι (Q.proj x) = q (ψ.symm x)
   parent_pre : ∀ p, q p ∈ range ι → ψ p ∈ Q.parent
 
 omit [TopologicalSpace X] in
-theorem stageIdent_of_isEmpty_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k)
-    [IsEmpty Q.Base] (q : X → Bs) (ι : Q.Base → Bs) : StageIdent_LND74 ψ Q q ι where
+theorem stageIdent_of_isEmpty {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k)
+    [IsEmpty Q.Base] (q : X → Bs) (ι : Q.Base → Bs) : StageIdent ψ Q q ι where
   emb := Topology.IsEmbedding.of_subsingleton ι
   proj_eq := fun x => isEmptyElim (Q.proj x)
   parent_pre := fun p hp => by
@@ -35,8 +35,8 @@ theorem stageIdent_of_isEmpty_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageP
     exact isEmptyElim c
 
 omit [TopologicalSpace X] in
-theorem stageSet_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
-    {ι : Q.Base → Bs} (h : StageIdent_LND74 ψ Q q ι) (S : Set Q.Base) :
+theorem stageSet {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
+    {ι : Q.Base → Bs} (h : StageIdent ψ Q q ι) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (q ⁻¹' (ι '' S)) := by
   ext x
   constructor
@@ -56,12 +56,12 @@ theorem stageSet_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q
 section Edge
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A} {Rw : FC39RowsV2 W E} {q : X → Bs} {ι : A.edge.Base → Bs}
+  {D : StageCutChoice74 A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ}
 
 omit [TopologicalSpace X] in
-theorem edgeLevelSet_LND74 (L : EdgeLink74 A D Rw)
-    (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
+theorem edgeLevelSet (L : EdgeLink74 A D Rw)
+    (hid : StageIdent ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl) :
     ∃ ι' : Rw.edge.Base → Bs, Topology.IsEmbedding ι' ∧ range ι' = Vc ∧
@@ -84,7 +84,7 @@ theorem edgeLevelSet_LND74 (L : EdgeLink74 A D Rw)
     · rintro ⟨z, hz, rfl⟩
       exact ⟨e.symm ⟨z, hz⟩, by simp⟩
   have hsrcX : (Rw.edge.source : Set W.Carrier) = ψ '' (q ⁻¹' Vc) := by
-    rw [hsrc, ← hV, ← stageSet_LND74 hid]
+    rw [hsrc, ← hV, ← stageSet hid]
     ext x
     exact A.edge.mem_restrictParent
   have h5 : ∀ x : Rw.edge.source,
@@ -119,14 +119,14 @@ theorem edgeLevelSet_LND74 (L : EdgeLink74 A D Rw)
     exact ⟨⟨ψ p, hmem⟩, ⟨by rw [hx5.1]; exact hP, by rw [hx5.2]; exact hφ⟩, rfl⟩
 
 omit [TopologicalSpace X] in
-theorem edgeLink_of_stage_LND74 (L : EdgeLink74 A D Rw)
-    (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
+theorem edgeLink_of_stage (L : EdgeLink74 A D Rw)
+    (hid : StageIdent ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) (hCV : Cc ⊆ Vc) {edgeSetc : Set X}
     (hE : edgeSetc = q ⁻¹' Cc ∩ {p | Hs p ≤ lvl}) :
-    EdgeLink_LND74 ψ Rw.edge q Hs lvl Vc Cc (q ⁻¹' Vc) edgeSetc := by
-  obtain ⟨ι', hemb, hrange, hcb, hsrc, h5, hlv, hgen⟩ := edgeLevelSet_LND74 L hid hH hV hlvl
+    EdgeLink ψ Rw.edge q Hs lvl Vc Cc (q ⁻¹' Vc) edgeSetc := by
+  obtain ⟨ι', hemb, hrange, hcb, hsrc, h5, hlv, hgen⟩ := edgeLevelSet L hid hH hV hlvl
   refine ⟨ι', hemb, hrange, hcb.trans hC, hsrc, h5, hlv, fun c => ?_, fun c => ?_, ?_⟩
   · have h := hgen (fun y => y = ι' c) (fun h => h ≤ lvl)
       (fun y hy => hrange ▸ hy ▸ mem_range_self c)
@@ -156,15 +156,15 @@ end Edge
 section Circle
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A} {Rw : FC39RowsV2 W E} {q : X → Bs} {ι : A.circle.Base → Bs}
+  {D : StageCutChoice74 A} {Rw : Rows W E} {q : X → Bs} {ι : A.circle.Base → Bs}
   {Vc Cc : Set Bs}
 
 omit [TopologicalSpace X] in
-theorem circleLink_of_stage_LND74 (L : CircleLink74 A D Rw)
-    (hid : StageIdent_LND74 ψ A.circle q ι)
+theorem circleLink_of_stage (L : CircleLink74 A D Rw)
+    (hid : StageIdent ψ A.circle q ι)
     (hV : ι '' (D.circleBaseOpen : Set A.circle.Base) = Vc) (hC : ι '' D.C₁ = Cc)
     {regc : Set X} (hreg : regc = q ⁻¹' Cc) :
-    CircleLink_LND74 ψ Rw.circle q Vc Cc (q ⁻¹' Vc) regc := by
+    CircleLink ψ Rw.circle q Vc Cc (q ⁻¹' Vc) regc := by
   obtain ⟨hdom, ⟨e, he, hCb⟩, hregion⟩ := L
   have hemb : Topology.IsEmbedding fun c => ι ((e c : D.circleBaseOpen) : A.circle.Base) :=
     hid.emb.comp (Topology.IsEmbedding.subtypeVal.comp e.toHomeomorph.isEmbedding)
@@ -179,7 +179,7 @@ theorem circleLink_of_stage_LND74 (L : CircleLink74 A D Rw)
   have hcb : (fun c => ι ((e c : D.circleBaseOpen) : A.circle.Base)) '' Rw.circle.cbase = Cc := by
     rw [← hC, ← hCb, image_image, image_image]
   have hdomX : (Rw.circle.domain : Set W.Carrier) = ψ '' (q ⁻¹' Vc) := by
-    rw [hdom, ← hV, ← stageSet_LND74 hid]
+    rw [hdom, ← hV, ← stageSet hid]
     ext x
     exact A.circle.mem_restrictParent
   have hproj : ∀ x : Rw.circle.domain,
@@ -208,7 +208,7 @@ theorem circleLink_of_stage_LND74 (L : CircleLink74 A D Rw)
       simp only [Equiv.symm_apply_apply] at hx
       refine ⟨⟨ψ p, hmem⟩, ?_, rfl⟩
       exact hemb.injective (hx.trans hp')
-  · rw [hregion, hreg, ← hC, ← stageSet_LND74 hid]
+  · rw [hregion, hreg, ← hC, ← stageSet hid]
     rfl
 
 end Circle
@@ -216,20 +216,20 @@ end Circle
 section Slim
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A} {Rw : FC39RowsV2 W E} {q : X → Bs} {ι : A.slim.Base → Bs}
+  {D : StageCutChoice74 A} {Rw : Rows W E} {q : X → Bs} {ι : A.slim.Base → Bs}
 
 omit [TopologicalSpace X] in
-theorem slimLink_of_stage_LND74 (L : ZeroSlimLink74 A D Rw)
-    (hid : StageIdent_LND74 ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs}
-    (hD : ι '' D.D₃ = D₃c) (compEquiv : ActualComponent D.D₃ ≃ ActualComponent D₃c)
+theorem slimLink_of_stage (L : ZeroSlimLink74 A D Rw)
+    (hid : StageIdent ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs}
+    (hD : ι '' D.D₃ = D₃c) (compEquiv : Component D.D₃ ≃ Component D₃c)
     (hcomp : ∀ c, ι '' c.1 = (compEquiv c).1) :
-    SlimLink_LND74 ψ Rw.slim (fun c : ActualComponent D₃c => q ⁻¹' c.1) (q ⁻¹' D₃c) := by
+    SlimLink ψ Rw.slim (fun c : Component D₃c => q ⁻¹' c.1) (q ⁻¹' D₃c) := by
   obtain ⟨-, -, hun, e, he⟩ := L
   refine ⟨?_, e.trans compEquiv, fun j => ?_⟩
-  · rw [hun, ← hD, ← stageSet_LND74 hid]
+  · rw [hun, ← hD, ← stageSet hid]
     rfl
   · change range (Rw.slim.piece j).map = ψ '' (q ⁻¹' (compEquiv (e j)).1)
-    rw [he j, ← hcomp, ← stageSet_LND74 hid]
+    rw [he j, ← hcomp, ← stageSet hid]
 
 end Slim
 
@@ -240,29 +240,29 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N : Type*}
   [TopologicalSpace N] [ChartedSpace HN N] {W' : CompactCarrier.{u}}
 
-theorem regionsLink_of_stage_LND74 {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Carrier)
+theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Carrier)
     {A : SmoothStageGeometry74 W' (BoundaryTori.empty W')} {D : StageCutChoice74 A}
-    {Rw : FC39RowsV2 W' (BoundaryTori.empty W')} (L : RegionsLink74 A D Rw)
+    {Rw : Rows W' (BoundaryTori.empty W')} (L : RegionsLink74 A D Rw)
     {dom : ι → Set N}
     (hz : ∃ σ : Fin A.zero.count ≃ ι, ∀ i, range (A.zero.piece i).map = ψ '' dom (σ i))
     {slimSetc edgeSetc M₁c M₂c M₃c : Set N} (hS : D.slimSet = ψ '' slimSetc)
     (hE : D.edgeSet = ψ '' edgeSetc) (hM₁ : M₁c = (interior (⋃ k, dom k))ᶜ)
     (hM₂ : M₂c = M₁c \ relInt M₁c slimSetc) (hM₃ : M₃c = M₂c \ relInt M₂c edgeSetc) :
-    RegionsLink_LND74 ψ.toEquiv Rw M₁c M₂c M₃c := by
+    RegionsLink ψ.toEquiv Rw M₁c M₂c M₃c := by
   obtain ⟨σ, hσ⟩ := hz
   have h1 : regionM1 A.zero A.cusp = ψ '' M₁c := by
     unfold regionM1
     simp only [iUnion_of_empty, union_empty]
     simp only [hσ]
-    rw [σ.surjective.iUnion_comp (fun k => ψ '' dom k), ← image_iUnion, hM₁, ← image_interior_R74 ψ,
+    rw [σ.surjective.iUnion_comp (fun k => ψ '' dom k), ← image_iUnion, hM₁, ← image_interior ψ,
       show (ψ '' (interior (⋃ k, dom k))ᶜ) = (ψ '' interior (⋃ k, dom k))ᶜ from
         ψ.toEquiv.image_compl _]
   have h2 : D.M₂ = ψ '' M₂c := by
     change regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet = _
-    rw [h1, hS, hM₂, relInt_image_R74 ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
+    rw [h1, hS, hM₂, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   have h3 : D.M₃ = ψ '' M₃c := by
     change D.M₂ \ relInt D.M₂ D.edgeSet = _
-    rw [h2, hE, hM₃, relInt_image_R74 ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
+    rw [h2, hE, hM₃, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   exact ⟨L.regionM1_eq.trans h1, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3⟩
 
 end Regions
@@ -273,15 +273,15 @@ variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStag
   {D : StageCutChoice74 A} {Bs' : Type w} [TopologicalSpace Bs']
 
 omit [TopologicalSpace X] in
-theorem slimSetW_of_stage_LND74 {q : X → Bs'} {ι : A.slim.Base → Bs'}
-    (hid : StageIdent_LND74 ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs'} (hD : ι '' D.D₃ = D₃c) :
+theorem slimSetW_of_stage {q : X → Bs'} {ι : A.slim.Base → Bs'}
+    (hid : StageIdent ψ A.slim.toStageProj74 q ι) {D₃c : Set Bs'} (hD : ι '' D.D₃ = D₃c) :
     D.slimSet = ψ '' (q ⁻¹' D₃c) := by
-  rw [← hD, ← stageSet_LND74 hid]
+  rw [← hD, ← stageSet hid]
   rfl
 
 omit [TopologicalSpace X] in
-theorem edgeSetW_of_stage_LND74 {q : X → Bs'} {ι : A.edge.Base → Bs'} {Hs : X → ℝ} {lvl : ℝ}
-    {Cc : Set Bs'} (hid : StageIdent_LND74 ψ A.edge.toStageProj74 q ι)
+theorem edgeSetW_of_stage {q : X → Bs'} {ι : A.edge.Base → Bs'} {Hs : X → ℝ} {lvl : ℝ}
+    {Cc : Set Bs'} (hid : StageIdent ψ A.edge.toStageProj74 q ι)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x)) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) : D.edgeSet = ψ '' (q ⁻¹' Cc ∩ {p | Hs p ≤ lvl}) := by
   ext x
@@ -311,4 +311,4 @@ theorem edgeSetW_of_stage_LND74 {q : X → Bs'} {ι : A.edge.Base → Bs'} {Hs :
 
 end CutSets
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

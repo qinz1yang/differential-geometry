@@ -24,7 +24,7 @@ theorem section34GraphCutFamily_isCutFrame
     (hU : IsOpen U) (hK : IsCombinatorialManifold 3 𝒦.complex)
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) :
-    Section34CutFrame U 𝒦 𝒦' (section34GraphCutFamily 𝒦 𝒦')
+    CutFrame U 𝒦 𝒦' (section34GraphCutFamily 𝒦 𝒦')
       (fun l => ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') l \ {l},
         section34GraphCutFamily 𝒦 𝒦' m) := by
   refine ⟨hK, hsub, hmap, ?_, fun _ => rfl,

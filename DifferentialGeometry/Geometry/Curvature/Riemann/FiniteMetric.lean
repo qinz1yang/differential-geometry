@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart

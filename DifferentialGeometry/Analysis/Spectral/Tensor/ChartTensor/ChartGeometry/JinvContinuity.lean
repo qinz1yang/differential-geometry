@@ -5,8 +5,8 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.ChartJacobianClmSmoothness
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.ChartJacobianMatrixEntrySmoothness
+import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianClmSmoothness
+import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianMatrixEntrySmoothness
 
 noncomputable section
 

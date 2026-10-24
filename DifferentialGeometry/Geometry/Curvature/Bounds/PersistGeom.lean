@@ -46,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem riemannianEDistOf_le_of_inner_le_S50 (g h : SmoothRiemannianMetric I M) {c : ℝ}
+theorem riemannianEDistOf_le_of_inner_le (g h : SmoothRiemannianMetric I M) {c : ℝ}
     (hc : 0 < c) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
     (x y : M) :
     riemannianEDistOf (I := I) h x y ≤ ENNReal.ofReal (Real.sqrt c) * riemannianEDistOf (I := I) g x y := by
@@ -65,7 +65,7 @@ theorem riemannianEDistOf_le_of_inner_le_S50 (g h : SmoothRiemannianMetric I M) 
   exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt (hcomp _ _))
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem riemannianBallOf_subset_of_inner_le_S50 (g h : SmoothRiemannianMetric I M) {c : ℝ}
+theorem riemannianBallOf_subset_of_inner_le (g h : SmoothRiemannianMetric I M) {c : ℝ}
     (hc : 0 < c) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
     (x : M) (r : ℝ) :
     riemannianBallOf (I := I) g x r ⊆ riemannianBallOf (I := I) h x (Real.sqrt c * r) := by
@@ -75,7 +75,7 @@ theorem riemannianBallOf_subset_of_inner_le_S50 (g h : SmoothRiemannianMetric I 
   have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
   change riemannianEDistOf (I := I) h x y < ENNReal.ofReal (Real.sqrt c * r)
   calc _ ≤ ENNReal.ofReal (Real.sqrt c) * riemannianEDistOf (I := I) g x y :=
-        riemannianEDistOf_le_of_inner_le_S50 g h hc hcomp x y
+        riemannianEDistOf_le_of_inner_le g h hc hcomp x y
     _ < ENNReal.ofReal (Real.sqrt c) * ENNReal.ofReal r := (ENNReal.mul_lt_mul_iff_right h0 htop).2 hy
     _ = _ := (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
 
@@ -83,7 +83,7 @@ section Curv
 variable [BoundarylessManifold I M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
-theorem gram_eq_zero_of_not_li_S50 (g : SmoothRiemannianMetric I M) (x : M) (u v : TangentSpace I x)
+theorem gram_eq_zero_of_not_li (g : SmoothRiemannianMetric I M) (x : M) (u v : TangentSpace I x)
     (hlin : ¬ LinearIndependent ℝ ![u, v]) :
     g.inner x u u * g.inner x v v - g.inner x u v ^ 2 = 0 := by
   by_cases hu : u = 0
@@ -94,7 +94,7 @@ theorem gram_eq_zero_of_not_li_S50 (g : SmoothRiemannianMetric I M) (x : M) (u v
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
 
-theorem sectionalBoundedBelow_transfer_S50 (g G : SmoothRiemannianMetric I M) (x : M)
+theorem sectionalBoundedBelow_transfer (g G : SmoothRiemannianMetric I M) (x : M)
     {eps a K : ℝ} (heps : eps ≤ 1 / 2) (ha : 0 ≤ a) (hK : 0 ≤ K)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ eps)
     (hsec : SectionalBoundedBelowAt G x (-a))
@@ -158,9 +158,9 @@ theorem sectionalBoundedBelow_transfer_S50 (g G : SmoothRiemannianMetric I M) (x
     rw [heq] at hfin
     exact (le_div_iff₀ (gram_determinant_pos g x u v hlin)).mp hfin
   · rw [metricRm04StandardAt_eq_zero_of_not_linearIndependent g x u v hlin,
-      gram_eq_zero_of_not_li_S50 g x u v hlin, mul_zero]
+      gram_eq_zero_of_not_li g x u v hlin, mul_zero]
 
-theorem exists_eps_not_sectionalBoundedBelow_S50 (G : SmoothRiemannianMetric I M) (x : M) {s : ℝ}
+theorem exists_eps_not_sectionalBoundedBelow (G : SmoothRiemannianMetric I M) (x : M) {s : ℝ}
     (hs : 0 ≤ s) (hns : ¬ SectionalBoundedBelowAt G x (-s)) :
     ∃ eps : ℝ, 0 < eps ∧ eps ≤ 1 / 2 ∧ ∀ g : SmoothRiemannianMetric I M,
       (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ eps) → ¬ SectionalBoundedBelowAt g x (-s) := by
@@ -197,7 +197,7 @@ theorem exists_eps_not_sectionalBoundedBelow_S50 (G : SmoothRiemannianMetric I M
       (by linarith) hmodel ?_ hsb
     nlinarith [sq_nonneg eps]
   · rw [metricRm04StandardAt_eq_zero_of_not_linearIndependent G x u v hlin,
-      gram_eq_zero_of_not_li_S50 G x u v hlin] at huv
+      gram_eq_zero_of_not_li G x u v hlin] at huv
     simp at huv
 
 end Curv

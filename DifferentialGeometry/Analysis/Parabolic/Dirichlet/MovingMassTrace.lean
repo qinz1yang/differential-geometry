@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactInteg
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+import DifferentialGeometry.Analysis.Integration.Bochner.TimeL2
 
 set_option autoImplicit false
 
@@ -314,21 +315,10 @@ theorem exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity
       AEStronglyMeasurable (fun t => A t v) (timeMeasure T) :=
     smoothMulH1ComplDirichlet_volumeDensity_aestronglyMeasurable
       (q := q) hG hreg v
-  have hmeas : AEStronglyMeasurable (fun t => A t (u t)) (timeMeasure T) :=
-    AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
-      A hA u (Lp.aestronglyMeasurable u)
-  obtain ⟨C, hC, hbound⟩ :=
+  obtain ⟨C, _, hC⟩ :=
     exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity (q := q) hG hreg
-  have hmem : MemLp (fun t => A t (u t)) 2 (timeMeasure T) := by
-    refine MemLp.of_le_mul (c := Real.sqrt (3 * C)) (Lp.memLp u) hmeas ?_
-    unfold timeMeasure
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    calc
-      ‖A t (u t)‖ ≤ ‖A t‖ * ‖u t‖ := (A t).le_opNorm (u t)
-      _ ≤ Real.sqrt (3 * C) * ‖u t‖ := by
-        gcongr
-        exact hbound t ht
-  exact ⟨hmem.toLp (fun t => A t (u t)), hmem.coeFn_toLp⟩
+  exact DifferentialGeometry.Analysis.exists_timeL2_clm_apply_of_uniform_bound
+    A hA hC u
 
 theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
     {q : SmoothRiemannianMetric (I_half n) M}
@@ -382,9 +372,6 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
     dsimp only [mass]
     rw [dirichletMassComplOnIcc_apply_smooth g hCg hequiv
       Cv hCv0 hCvtop hvol ht u₀ v₀]
-    change dirichletMass (g t) u₀ v₀ =
-      fixedMass (A (smoothToH1ComplDirichlet q u₀))
-        (smoothToH1ComplDirichlet q v₀)
     rw [show A (smoothToH1ComplDirichlet q u₀) =
         smoothToH1ComplDirichlet q (smoothScalarDirichletMul q ρ u₀) by
       exact smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet q ρ u₀]
@@ -475,7 +462,7 @@ theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
     refine DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
       hcont₁ hcont₂ ?_
     funext v₀
-    simp only [Function.comp_apply, ContinuousLinearMap.comp_apply]
+    simp only [Function.comp_apply]
     dsimp only [B]
     rw [H1ComplDirichletToLp_smoothToH1ComplDirichlet]
     rw [dirichletMassLp_apply_smooth]

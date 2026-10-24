@@ -175,7 +175,7 @@ private theorem squareTriangleLocalChain_boundary :
   rw [squareTriangleLocalChain, Category.assoc, HomologicalComplex.Hom.comm,
     ← Category.assoc, integralChainHom_d]
   apply integralCoefficients_hom_ext
-  rw [ModuleCat.comp_apply, SimplexDegree.integralChainHom_apply_one,
+  rw [ModuleCat.comp_apply, DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one,
     integralRelativeProjection_eq_zero_of_mem 1 _ _
       liftedSquareFundamentalChain_boundary_mem_triangleCenter_compl]
   rfl
@@ -192,7 +192,7 @@ private theorem squareTriangleCoordinate_localChain :
     ← Category.assoc, integralChainHom_comp_map, SimplexDegree.standardTriangleRelativeChain]
   apply integralCoefficients_hom_ext
   rw [ModuleCat.comp_apply, ModuleCat.comp_apply,
-    SimplexDegree.integralChainHom_apply_one, SimplexDegree.integralChainHom_apply_one]
+    DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one, DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one]
   exact squareTriangleCoordinate_fundamentalChain_relative
 
 private theorem squareTriangleCoordinate_localClass :

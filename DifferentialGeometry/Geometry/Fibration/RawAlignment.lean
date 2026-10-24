@@ -23,7 +23,7 @@ section RealLine
 
 variable (Y : Type*) [MetricSpace Y]
 
-def realProdFinOneIsometry_KA3 : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y) where
+def realProdFinOneIsometry : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y) where
   toFun z := WithLp.toLp 2 (EuclideanSpace.single 0 z.fst, z.snd)
   invFun z := WithLp.toLp 2 (z.fst 0, z.snd)
   left_inv z := by simp; rfl
@@ -39,24 +39,24 @@ def realProdFinOneIsometry_KA3 : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanS
     rw [PiLp.dist_single_same]
 
 theorem realProdFinOneIsometry_KA3_apply_fst (z : WithLp 2 (ℝ × Y)) :
-    (realProdFinOneIsometry_KA3 Y z).fst = EuclideanSpace.single 0 z.fst := rfl
+    (realProdFinOneIsometry Y z).fst = EuclideanSpace.single 0 z.fst := rfl
 
 end RealLine
 
-theorem exists_finOne_split_KA3 {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p : X}
+theorem exists_finOne_split {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p : X}
     {q : Y} {δ : ℝ} (f : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) m _ p (WithLp.toLp 2 (0, q)) δ) :
     ∃ f' : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y)) m _ p
         (WithLp.toLp 2 (0, q)) δ,
       ∀ x, (@KleinerLottApprox.toFun X _ m _ _ _ _ f' x).fst =
         EuclideanSpace.single 0 (@KleinerLottApprox.toFun X _ m _ _ _ _ f x).fst := by
-  have he : realProdFinOneIsometry_KA3 Y (WithLp.toLp 2 ((0 : ℝ), q)) =
+  have he : realProdFinOneIsometry Y (WithLp.toLp 2 ((0 : ℝ), q)) =
       WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), q) := by
     change WithLp.toLp 2 (EuclideanSpace.single 0 (0 : ℝ), q) = _
     simp
-  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (realProdFinOneIsometry_KA3 Y)
+  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (realProdFinOneIsometry Y)
     _ he, fun x => rfl⟩
 
-theorem exists_kla_transport_KA3 {X Y : Type*} [MetricSpace Y] {m₁ m₂ : MetricSpace X}
+theorem exists_kla_transport {X Y : Type*} [MetricSpace Y] {m₁ m₂ : MetricSpace X}
     (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (φ : @KleinerLottApprox X Y m₁ _ p q δ) :
     ∃ φ' : @KleinerLottApprox X Y m₂ _ p q δ, ∀ x,
       @KleinerLottApprox.toFun X Y m₂ _ p q δ φ' x =
@@ -64,7 +64,7 @@ theorem exists_kla_transport_KA3 {X Y : Type*} [MetricSpace Y] {m₁ m₂ : Metr
   subst h
   exact ⟨φ, fun _ => rfl⟩
 
-theorem tcp02_pair_KA3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
+theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
     ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -142,7 +142,7 @@ theorem tcp02_pair_KA3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
-  obtain ⟨φ', hφ'⟩ := exists_kla_transport_KA3 hm.symm φ
+  obtain ⟨φ', hφ'⟩ := exists_kla_transport hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
     linarith
@@ -172,7 +172,7 @@ theorem tcp02_pair_KA3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν
   rw [hφ' x, hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 
-theorem exists_kla_basepoint_KA3 {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p p' : X}
+theorem exists_kla_basepoint {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p p' : X}
     (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
     ∃ f' : @KleinerLottApprox X Y m _ p' q δ, ∀ x,
       @KleinerLottApprox.toFun X Y m _ p' q δ f' x =
@@ -189,7 +189,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 section Raw
 
 open Classical in
-def circleRaw_KA3
+def circleRaw
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) : X → ℝ² :=
   if hj : j ∈ P.circle.centres then fun x =>
@@ -208,7 +208,7 @@ def slimRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
   else 0
 
 open Classical in
-def edgeRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def edgeRaw (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.edge.centres then
     let C := L.edge.chart j hj
@@ -225,16 +225,16 @@ def edgeRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
     fun x => (C.split.toFun x).fst
   else 0
 
-theorem exists_edge_split_KA3
+theorem exists_edge_split
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
           (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j (WithLp.toLp 2 (0, q)) b,
         ∀ x, (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
-          f x).fst = edgeRaw_KA3 L j x := by
+          f x).fst = edgeRaw L j x := by
   have hcen := L.edge.chart_center j hj
-  unfold edgeRaw_KA3
+  unfold edgeRaw
   rw [dite_eq_left hj]
   let C := L.edge.chart j hj
   let hMc : CompleteSpace X := complete_of_compact
@@ -248,16 +248,16 @@ theorem exists_edge_split_KA3
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint_KA3 hcen' C.split
+  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
   exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
 
 theorem circleRaw_KA3_eq
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) (x : X) :
-    circleRaw_KA3 P j x = letI := (P.circleAdapted j hj).instY
+    circleRaw P j x = letI := (P.circleAdapted j hj).instY
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
         (P.circleAdapted j hj).split x).fst := by
-  unfold circleRaw_KA3
+  unfold circleRaw
   rw [dite_eq_left hj]
 
 theorem slimRaw_KA3_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
@@ -271,7 +271,7 @@ theorem slimRaw_KA3_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K �
 end Raw
 
 omit [CompactSpace X] in
-theorem circle_no_three_KA3 (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X}
+theorem circle_no_three (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
       ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
@@ -282,7 +282,7 @@ theorem circle_no_three_KA3 (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
-theorem tcp02_sectional_KA3
+theorem sectional
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) :
     ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by
@@ -327,26 +327,26 @@ theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1)
         (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • circleRaw_KA3 P j x - A (circleRaw_KA3 P i x) -
-                (ρ j / ρ i) • circleRaw_KA3 P j i‖ < E₀) ∧
+              ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+                (ρ j / ρ i) • circleRaw P j i‖ < E₀) ∧
         (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
             A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
-                A (circleRaw_KA3 P i x) -
+                A (circleRaw P i x) -
                 (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
                 E₀) ∧
         ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
             A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j x) -
-                A (circleRaw_KA3 P i x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ <
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+                A (circleRaw P i x) -
+                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
                 E₀ := by
-  obtain ⟨σ₂, hσ₂, hσ₂1, h2⟩ := tcp02_pair_KA3 hE hν hν1 (j := 2) one_le_two le_rfl
-  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_KA3 hE hν hν1 (j := 1) le_rfl one_le_two
+  obtain ⟨σ₂, hσ₂, hσ₂1, h2⟩ := pair hE hν hν1 (j := 2) one_le_two le_rfl
+  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := pair hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η₂, hη₂, hk2⟩ := h2 214 (by norm_num)
   refine ⟨min σ₁ σ₂, lt_min hσ₁ hσ₂, (min_le_right _ _).trans hσ₂1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hk1⟩ := h1 (10 + 2000000 * Δ) (by positivity)
@@ -357,10 +357,10 @@ theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1)
   have hσ₂' : min σ₁ σ₂ ≤ σ₂ := min_le_right _ _
   have hL₁ : σ₁⁻¹ ≤ Lmax := (inv_anti₀ (lt_min hσ₁ hσ₂) hσ₁').trans hσL
   have hL₂ : σ₂⁻¹ ≤ Lmax := (inv_anti₀ (lt_min hσ₁ hσ₂) hσ₂').trans hσL
-  have hsec₁ := tcp02_sectional_KA3 P hσ₁ (by linarith) hL₁ i
-  have hsec₂ := tcp02_sectional_KA3 P hσ₂ (by linarith) hL₂ i
-  have hno := circle_no_three_KA3 P.circle hi hν3 hβ3
-  obtain ⟨-, hcirc, hslim, hedge, -, -⟩ := fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  have hsec₁ := sectional P hσ₁ (by linarith) hL₁ i
+  have hsec₂ := sectional P hσ₂ (by linarith) hL₂ i
+  have hno := circle_no_three P.circle hi hν3 hβ3
+  obtain ⟨-, hcirc, hslim, hedge, -, -⟩ := input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   let Ai := P.circleAdapted i hi
   have hψ3 : 3 * β 2 ≤ σ₁ := hβ2σ.trans hσ₁'
   have hψ3' : 3 * β 2 ≤ σ₂ := hβ2σ.trans hσ₂'
@@ -376,7 +376,7 @@ theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1)
   · obtain ⟨-, hratio, hdist, -⟩ := hslim j hj hmeet
     let Sj := P.slim.centre j hj
     let _ := Sj.instZ
-    obtain ⟨f, hf⟩ := exists_finOne_split_KA3 Sj.split
+    obtain ⟨f, hf⟩ := exists_finOne_split Sj.split
     obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Sj.Z Ai.Y Sj.instZ
       Ai.instY Sj.z Ai.a (β 1) (β 2) hβ1 hψ3 f Ai.split
@@ -387,8 +387,8 @@ theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1)
     rw [hf x, hf i] at h
     exact h
   · obtain ⟨hratio, hdist, -⟩ := hedge j hj hmeet
-    obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
-    obtain ⟨f', hf'⟩ := exists_finOne_split_KA3 f
+    obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split P.toLocalChartFamily hj
+    obtain ⟨f', hf'⟩ := exists_finOne_split f
     obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Y Ai.Y mY Ai.instY
       q Ai.a b (β 2) hb hψ3 f' Ai.split

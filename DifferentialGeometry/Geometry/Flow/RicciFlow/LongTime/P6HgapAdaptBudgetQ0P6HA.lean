@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetP6HA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem window_two_P6HA {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * Tn)
+theorem window_two {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * Tn)
     (h2c : 2 * c < Tno) (hroom : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R) (hR1 : 1 ≤ R)
     (hτ : c * (σ - L / R) ≤ τ) : Tno ≤ 2 * τ := by
   have hR0 : 0 < R := by linarith
@@ -32,7 +33,7 @@ theorem window_two_P6HA {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c *
   have hcσ : c * (Tn - 3 / 4) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left hσ hc.le
   nlinarith
 
-theorem deltaRho_le_window_two_P6HA {p : CutoffParameters} (hpc : SurgeryParamCompat_P6PC p 2)
+theorem deltaRho_le_window_two {p : CutoffParameters} (hpc : SurgeryParamCompat p 2)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 2 * τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius T := by
   rcases le_or_gt τ T with h | h
@@ -45,12 +46,12 @@ theorem deltaRho_le_window_two_P6HA {p : CutoffParameters} (hpc : SurgeryParamCo
       linarith
     exact this.trans hanti
 
-theorem hJ7_loc_of_qRecords_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hJ7_loc_of_qRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (hδq : Tendsto q.delta atTop (𝓝 0))
-    {Cb : ℕ → ℝ} (hCbpos : ∀ n, 0 < Cb n) (hpc : SurgeryParamCompat_P6PC q 2) (ind : ℕ → ℕ)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
+    {Cb : ℕ → ℝ} (hCbpos : ∀ n, 0 < Cb n) (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)
     {T₀ c σ L R Tn Tno : ℕ → ℝ}
-    (hT₀δ : ∀ n, lateDeltaThr_P6JS q hδq hCbpos n ≤ T₀ n)
+    (hT₀δ : ∀ n, lateDeltaThr q hδq hCbpos n ≤ T₀ n)
     (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n) (hTno0 : ∀ n, 0 ≤ Tno n)
     (h2c : ∀ n, 2 * c n < Tno n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹)
@@ -72,13 +73,13 @@ theorem hJ7_loc_of_qRecords_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
     have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
   have hw : Tno n ≤ 2 * τ :=
-    window_two_P6HA (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
-  have hlate := lateDelta_of_thr_P6JS q hδq hCbpos
+    window_two (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
+  have hlate := lateDelta_of_thr q hδq hCbpos
     (n := n) (t := τ) ((hT₀δ n).trans ((le_max_left _ _).trans hi))
   have hρT := q.neckRadius_pos _ (hTno0 n)
-  rw [qsLoc_eq_P6HA (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
-  exact birth_arith_P6JS hρT (q.delta_pos _ hτ0) (q.neckRadius_pos _ hτ0) le_rfl
-    (deltaRho_le_window_two_P6HA hpc hτ0 (hTno0 n) hw) hlate.2
-    (scale_gt_of_params_P6JS (records (ind n) i) hlate.1 b)
+  rw [qsLoc_eq (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
+  exact birth_arith hρT (q.delta_pos _ hτ0) (q.neckRadius_pos _ hτ0) le_rfl
+    (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hlate.2
+    (scale_gt_of_params (records (ind n) i) hlate.1 b)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

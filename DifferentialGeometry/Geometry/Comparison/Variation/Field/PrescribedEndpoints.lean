@@ -240,7 +240,7 @@ private theorem correct_variation_endpoint
   · intro e he
     exact hzero e k he hcutk
 
-theorem exists_var_with_endpoint_paths
+theorem exists_variation_with_prescribed_endpoints
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M) (Y : ℝ → E)
     {a b : ℝ} (hab : a < b) {J : Set ℝ} (hJ : IsOpen J) (habJ : Icc a b ⊆ J)
     (hY : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent ∞
@@ -466,7 +466,7 @@ theorem exists_compatible_variations_of_endpoint_fields
       rw [hbetav] at heq
       exact heq.trans ((congrArg (fun L : E →L[ℝ] E => L (Y i.castSucc (b i.castSucc)))
         hmap).trans (hfield i))
-  have hvar (i : Fin (n + 1)) := exists_var_with_endpoint_paths
+  have hvar (i : Fin (n + 1)) := exists_variation_with_prescribed_endpoints
     (g i) (alpha i) (Y i) (hab i) (hJ i) (hseg i) (hY i)
     (betaA i) (beta i) isOpen_univ (mem_univ (0 : ℝ))
     (hbetaA i).contMDiffOn

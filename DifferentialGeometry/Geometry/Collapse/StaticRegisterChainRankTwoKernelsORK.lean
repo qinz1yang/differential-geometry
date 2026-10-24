@@ -9,7 +9,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem pair_realized_of_comp_ORK {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGroup E₁]
+theorem pair_realized_of_comp {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGroup E₁]
     [NormedSpace ℝ E₁] [TopologicalSpace H₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     [TopologicalSpace H₂] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
     {N₁ N₂ : Type*} [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [TopologicalSpace N₂]
@@ -63,118 +63,118 @@ private theorem exists_descended_functional_of_linear_factorization_ORK
         (mvfderiv_clm_comp_apply_EDPE ℓ hcomp w).symm
     _ = mvfderiv I₁ G x w := congrArg (fun f => mvfderiv I₁ f x w) heq
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section Stage
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (A : SmoothStageBases74 S)
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (A : SmoothStageBases74 S)
 
-theorem exists_descended_functional_W_ORK (V : TopologicalSpace.Opens (S.edgeStage74 A).Base)
-    (k : S.F.family.toLocalChartPacketsC14.edge.finite_centres.toFinset)
+theorem exists_descended_functional_W (V : TopologicalSpace.Opens (S.edgeStage74 A).Base)
+    (k : S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.edge.finite_centres.toFinset)
     (x : (S.edgeStage74 A).restrictParent V) :
     ∃ u : TangentSpace (𝓡 1) ((S.edgeStage74 A).restrictProj V x) →ₗ[ℝ] ℝ,
       ∀ w : TangentSpace W.model (x : W.Carrier),
         u (mfderiv W.model (𝓡 1) ((S.edgeStage74 A).restrictProj V) x w) =
-          mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm)
+          mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm)
             (x : W.Carrier) w := by
-  let valV : V → S.blockSpace_R74 := fun c =>
-    ((show ↥(S.chain.toChain.finalBase_BAS 1) from (c : (S.edgeStage74 A).Base)) :
-      S.blockSpace_R74)
-  have hι : ContMDiff (𝓡 1) 𝓘(ℝ, S.blockSpace_R74) ∞ (fun c : (S.edgeStage74 A).Base =>
-      ((show ↥(S.chain.toChain.finalBase_BAS 1) from c) : S.blockSpace_R74)) := by
+  let valV : V → S.blockSpace := fun c =>
+    ((show ↥(S.chain.toChain.finalBase 1) from (c : (S.edgeStage74 A).Base)) :
+      S.blockSpace)
+  have hι : ContMDiff (𝓡 1) 𝓘(ℝ, S.blockSpace) ∞ (fun c : (S.edgeStage74 A).Base =>
+      ((show ↥(S.chain.toChain.finalBase 1) from c) : S.blockSpace)) := by
     let _ := A.edgeChartedSpace1
     exact A.edge_isManifold1.2.1
-  have hval : ContMDiff (𝓡 1) 𝓘(ℝ, S.blockSpace_R74) ∞ valV :=
+  have hval : ContMDiff (𝓡 1) 𝓘(ℝ, S.blockSpace) ∞ valV :=
     hι.comp (contMDiff_subtype_val (I := 𝓡 1) (U := V))
   let F := (S.edgeStage74 A).restrictProj V
   have hF : ContMDiff W.model (𝓡 1) ∞ F := (S.edgeStage74 A).restrictProj_smooth V
-  let ℓ : S.blockSpace_R74 →L[ℝ] ℝ := (S.F.ρ k.1)⁻¹ • axisCoordCLM_BAS.comp
-    (gafEdgeVector S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-      S.F.family.toLocalChartPacketsC14.zero k)
+  let ℓ : S.blockSpace →L[ℝ] ℝ := (S.F.ρ k.1)⁻¹ • axisCoordCLM.comp
+    (gafEdgeVector S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+      S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero k)
   have hℓ : ∀ z : (S.edgeStage74 A).restrictParent V,
-      ℓ (valV (F z)) = (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier) :=
+      ℓ (valV (F z)) = (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) (z : W.Carrier) :=
     fun z => by
     change (S.F.ρ k.1)⁻¹ * EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ :
-      CGPTag S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-        S.F.family.toLocalChartPacketsC14.zero => EuclideanSpace ℝ (Fin 2))
+      CGPTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+        S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2))
         (.inr (.inr (.inl k)))
-        ((gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-          S.F.family.toLocalChartPacketsC14.zero 1).starProjection
+        ((gafStageQ S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+          S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero 1).starProjection
           (S.chain.toChain.E (M.ψ.symm (z : W.Carrier))))) =
       EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector
-        S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-        S.F.family.toLocalChartPacketsC14.zero k
+        S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+        S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero k
         (S.chain.toChain.E (M.ψ.symm (z : W.Carrier)))) / S.F.ρ k.1
-    rw [gafStageQ_edgeVector_FDC S.F.family.toLocalChartPacketsC14.toLocalChartPackets k
+    rw [gafStageQ_edgeVector S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets k
       (S.chain.toChain.E (M.ψ.symm (z : W.Carrier))), div_eq_inv_mul]
     rfl
-  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, S.blockSpace_R74) valV (F x) :=
+  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, S.blockSpace) valV (F x) :=
     (hval (F x)).mdifferentiableAt (by simp)
   have hpd : MDifferentiableAt W.model (𝓡 1) F x := (hF x).mdifferentiableAt (by simp)
   have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
-      (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) :=
-    (S.chain.toGaf02ChainE.contMDiff_edgeCoordG_EFE k).comp M.ψ.symm.contMDiff
+      (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) :=
+    (S.chain.toGaf02ChainE.contMDiff_edgeCoordG k).comp M.ψ.symm.contMDiff
   have h1 : mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V =>
-      (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x =
-      mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (x : W.Carrier) :=
-    mvfderiv_comp_subtype_val_EFE ((S.edgeStage74 A).restrictParent V) (fun _ => rfl) x
+      (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) (z : W.Carrier)) x =
+      mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) (x : W.Carrier) :=
+    mvfderiv_comp_subtype_val ((S.edgeStage74 A).restrictParent V) (fun _ => rfl) x
       (hG.contMDiffAt.mdifferentiableAt (by simp))
   obtain ⟨u, hu⟩ := exists_descended_functional_of_linear_factorization_ORK
     (I₁ := W.model) (I₂ := 𝓡 1) F valV ℓ
     (fun z : (S.edgeStage74 A).restrictParent V =>
-      (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x hmd hpd hℓ
+      (S.chain.toGaf02ChainE.edgeCoordG k ∘ M.ψ.symm) (z : W.Carrier)) x hmd hpd hℓ
   exact ⟨u, fun w => (hu w).trans (congrArg (fun L => L w) h1)⟩
 
 end Stage
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-theorem edgeHeight_at_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource) :
-    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
-      S.chain.toGaf02ChainE.edgeHeightGlobal_EFE (M.ψ.symm (x : W.Carrier)) := by
-  change S.edgeHeightW_R74 (x : W.Carrier) = _
-  rw [S.edgeHeightW_eq_R74]
+theorem edgeHeight_at_ORK (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource) :
+    (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
+      S.chain.toGaf02ChainE.edgeHeightGlobal (M.ψ.symm (x : W.Carrier)) := by
+  change S.edgeHeightW (x : W.Carrier) = _
+  rw [S.edgeHeightW_eq]
   rfl
 
-theorem edgeHeight_mfderiv_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource)
+theorem edgeHeight_mfderiv (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource)
     (w : TangentSpace W.model (x : W.Carrier)) :
-    mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x w =
-      mvfderiv W.model (S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm)
+    mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x w =
+      mvfderiv W.model (S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm)
         (x : W.Carrier) w := by
   have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
-      (S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm) :=
-    S.chain.toGaf02ChainE.contMDiff_edgeHeightGlobal_EFE.comp M.ψ.symm.contMDiff
-  have h := mfderiv_comp_subtype_val_R74 (I := W.model)
-    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource
-    (f := S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm)
-    (g := (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight)
+      (S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm) :=
+    S.chain.toGaf02ChainE.contMDiff_edgeHeightGlobal.comp M.ψ.symm.contMDiff
+  have h := mfderiv_comp_subtype_val (I := W.model)
+    (S.closedStagesAt B hT hεr A zero).cut.edgeSource
+    (f := S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm)
+    (g := (S.closedStagesAt B hT hεr A zero).cut.edgeHeight)
     (fun z => S.edgeHeight_at_ORK B hT hεr A zero z) x
     (hG.contMDiffAt.mdifferentiableAt (by simp))
   exact congrArg (fun L => L w) h
 
-theorem rim_point_symm_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource)
-    (hx : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
-      (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level) :
-    ∃ hp : M.ψ.symm (x : W.Carrier) ∈ S.chain.toGaf02ChainE.edgeSource_EFE,
-      S.chain.toGaf02ChainE.edgeHeight_EFE ⟨M.ψ.symm (x : W.Carrier), hp⟩ =
+theorem rim_point_symm (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource)
+    (hx : (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
+      (S.closedStagesAt B hT hεr A zero).A.edge.level) :
+    ∃ hp : M.ψ.symm (x : W.Carrier) ∈ S.chain.toGaf02ChainE.edgeSource,
+      S.chain.toGaf02ChainE.edgeHeight ⟨M.ψ.symm (x : W.Carrier), hp⟩ =
         4 * R.later.excl.Δ := by
   obtain ⟨h, hV⟩ := (S.edgeStage74 A).exists_of_mem_restrictParent x.2
-  have h1 : M.ψ.symm (x : W.Carrier) ∈ S.edgeDomain_R74 := (mem_edgeParent_R74 (S := S)).1 h
-  have hV' : S.stageProjW_R74 1 (x : W.Carrier) ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen := hV
-  have h2 := ((S.goodCut_bases_OCL B hT hεr).1 hV').2
+  have h1 : M.ψ.symm (x : W.Carrier) ∈ S.edgeDomain := (mem_edgeParent (S := S)).1 h
+  have hV' : S.stageProjW 1 (x : W.Carrier) ∈ (S.goodCut B hT hεr).edgeBaseOpen := hV
+  have h2 := ((S.goodCut_bases B hT hεr).1 hV').2
   refine ⟨⟨h1, h2⟩, ?_⟩
   exact (S.edgeHeight_at_ORK B hT hεr A zero x).symm.trans hx
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

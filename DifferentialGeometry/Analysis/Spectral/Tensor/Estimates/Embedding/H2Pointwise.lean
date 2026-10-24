@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bound
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
-import DifferentialGeometry.Tensor.RSTensor.RankZero
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 open DifferentialGeometry.TensorMetric (norm_eq_sqrt_tensorInnerPointwise
   riemannianFiberNormSq

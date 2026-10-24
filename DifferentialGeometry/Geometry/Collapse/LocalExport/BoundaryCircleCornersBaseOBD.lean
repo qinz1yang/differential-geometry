@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -38,26 +38,26 @@ section CircleCorners
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-theorem range_ιcircle_OBD : range P.ιcircle = dec.bases.base 0 :=
-  Subset.antisymm P.circle_range (C.base_zero_subset_range_OBD P)
+theorem range_ιcircle : range P.ιcircle = dec.bases.base 0 :=
+  Subset.antisymm P.circle_range (C.base_zero_subset_range P)
 
 include C in
-theorem frontier_circle_cbase_OBD
+theorem frontier_circle_cbase
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen))
     {c' : P.cut.circleBaseOpen}
     (hc : c' ∈ frontier (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen)) :
     c'.1 ∈ P.cut.C₁ ∧ P.ιcircle c'.1 ∈ C.toChain.stageMap 0 '' dec.slim.remainder ∧
-      P.ιcircle c'.1 ∉ relInterior_BIF (dec.bases.base 0)
+      P.ιcircle c'.1 ∉ relInterior (dec.bases.base 0)
         (C.toChain.stageMap 0 '' dec.slim.remainder) := by
   have hcS : c' ∈ (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) :=
     hS.isClosed.frontier_subset hc
@@ -95,10 +95,10 @@ theorem frontier_circle_cbase_OBD
   exact hc.2 (mem_interior_iff_mem_nhds.2 hnhds)
 
 include C in
-theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
-    (φ : ι → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
-    {O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hO : IsOpen O)
-    (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+theorem circle_corners_surj {ι : Type*} (L : Finset ι)
+    (φ : ι → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
+    {O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))} (hO : IsOpen O)
+    (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιcircle)
     {c' : P.cut.circleBaseOpen} (hyO : P.ιcircle c'.1 ∈ O)
     (hφ : ∀ f ∈ L, ContDiffOn ℝ ∞ (φ f) O)
@@ -124,7 +124,7 @@ theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
   let Pj := P.stageGeometry.circle.restrictProj P.cut.circleBaseOpen
   have hPx : Pj z₀ = c' := Subtype.ext hproj
   have hPj : ContMDiff W.model (𝓡 2) ∞ Pj := P.stageGeometry.circle.restrictProj_smooth _
-  have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ (fun b : P.cut.circleBaseOpen => P.ιcircle b.1) :=
     hιc.comp (contMDiff_subtype_val (I := 𝓡 2) (U := P.cut.circleBaseOpen))
   intro t
@@ -135,10 +135,10 @@ theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
     have h1 : ContDiffAt ℝ ∞ (φ f) (C.toChain.stageMap 0 p) := by
       rw [hpf]
       exact (hφ f f.2).contDiffAt (hO.mem_nhds hyO)
-    exact h1.contMDiffAt.comp p ((C.contMDiff_stageMap_OBD 0) p)
+    exact h1.contMDiffAt.comp p ((C.contMDiff_stageMap 0) p)
   have hlhs : mvfderiv W.model ((fun b : P.cut.circleBaseOpen => φ f (P.ιcircle b.1)) ∘ Pj) z₀ =
       mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p :=
-    mvfderiv_comp_subtype_val_EFE P.cut.circleSource
+    mvfderiv_comp_subtype_val P.cut.circleSource
       (f := fun q => φ f (C.toChain.stageMap 0 q))
       (g := (fun b : P.cut.circleBaseOpen => φ f (P.ιcircle b.1)) ∘ Pj)
       (fun z => congrArg (φ f)
@@ -156,9 +156,9 @@ theorem circle_corners_surj_OBD {ι : Type*} (L : Finset ι)
   exact h2
 
 include C in
-theorem circle_corners_base_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem circle_corners_base (geom : BoundaryGeometricExports74b C.toChain dec)
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen))
-    (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+    (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιcircle)
     {c' : P.cut.circleBaseOpen}
     (hc : c' ∈ frontier (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen)) :
@@ -174,9 +174,9 @@ theorem circle_corners_base_OBD (geom : BoundaryGeometricExports74b C.toChain de
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c' w) ∧
         (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) ∩ U =
           {b | b ∈ U ∧ ∀ f ∈ L, φ f b ≤ 0} := by
-  obtain ⟨hcC, hmem, hnri⟩ := C.frontier_circle_cbase_OBD P hS hc
+  obtain ⟨hcC, hmem, hnri⟩ := C.frontier_circle_cbase P hS hc
   obtain ⟨O, L, φ, hO, hyO, hc1, hc2, hface, hsurj, hsign⟩ := geom.circleCorners _ hmem hnri
-  have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ (fun b : P.cut.circleBaseOpen => P.ιcircle b.1) :=
     hιc.comp (contMDiff_subtype_val (I := 𝓡 2) (U := P.cut.circleBaseOpen))
   let U : TopologicalSpace.Opens P.cut.circleBaseOpen :=
@@ -213,7 +213,7 @@ theorem circle_corners_base_OBD (geom : BoundaryGeometricExports74b C.toChain de
       exact ⟨hbU, hbC, ((hb.1 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
     · rintro ⟨hbU, hbC, h0⟩
       exact ⟨hbU, hbC, ((hb.2 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
-  · exact C.circle_corners_surj_OBD P L φ hO hιc hyO
+  · exact C.circle_corners_surj P L φ hO hιc hyO
       (fun f hf => (hface f hf).1) hsurj
   · ext b
     have hb := Set.ext_iff.1 hsign (P.ιcircle b.1)

@@ -37,15 +37,15 @@ theorem fc23_scale_ratio_RWS
   have hlip : |ρ x - ρ i| ≤ Λ * dist x i := by
     have h := L.lipschitz_scale.dist_le_mul x i
     rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
-  exact sgp03_rho_ratio_SGP3 (hρ i) hΛ hlip (mem_ball.mp hx) hLΛ
+  exact rho_ratio (hρ i) hΛ hlip (mem_ball.mp hx) hLΛ
 
 omit [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
 theorem fc23_edgebase_subset_RWS (hΔ : 1 ≤ Δ) {i : X} (hri : 0 < ρ i) :
     ball i (20 * Δ * ρ i) ⊆ ball i (95 / 100 * (1000000 * Δ) * ρ i) :=
-  ball_subset_ball (by nlinarith)
+  _root_.Metric.ball_subset_ball (by nlinarith)
 
 theorem fc23_edgebase_zero_row_RWS
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T)
@@ -60,7 +60,7 @@ theorem fc23_edgebase_zero_row_RWS
           Λz ≤ (P.zero.zero k hk).radius / ρ x) ∧
       ∀ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         |egpRaw P.edge i y - egpRaw P.edge i x - 400 * Δ * a₀| < 2 * b ∧
         (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
         x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧ 100 * Δ * ρ i < dist x y ∧
@@ -80,13 +80,13 @@ theorem fc23_edgebase_zero_row_RWS
   obtain ⟨hρ1, hρ2⟩ := fc23_scale_ratio_RWS P.toLocalChartFamily hΛ hLΛ
     (fc23_edgebase_subset_RWS hΔ (hρ i) hx)
   refine ⟨⟨hρ1, hρ2⟩, fun k hk hmeet => ?_, fun a₀ ha₀ => ?_⟩
-  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio_ZERO P.toLocalChartPacketsZ hΛ he hT0 hΛz i
+  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛz i
       (by positivity : (0 : ℝ) < 20 * Δ) hsmall hk hmeet x hx
     exact ⟨h1, h2, h4⟩
   · exact fc23_edgebase_zero_tests_RFC P.edge hΔ hbL hζ0 hζL hi hx hρ1 hρ2 ha₀
 
 theorem fc23_slimbase_zero_row_RWS
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T) {δr : ℝ} (hδ1 : δr < 1)
@@ -102,7 +102,7 @@ theorem fc23_slimbase_zero_row_RWS
           Λz ≤ (P.zero.zero k hk).radius / ρ x) ∧
       ∀ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δr ∧
         10 * (1000000 * Δ) - δr < a₀ * (sgpRaw P.slim i y - sgpRaw P.slim i x) ∧
         x ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) ∧
@@ -110,10 +110,10 @@ theorem fc23_slimbase_zero_row_RWS
         x ∈ ball i (30 * (1000000 * Δ) * ρ i) ∧ y ∈ ball i (30 * (1000000 * Δ) * ρ i) ∧
         ρ x < dist x y ∧ dist x y < ζ⁻¹ * ρ x := by
   intro x hx
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨hρ1, hρ2⟩ := fc23_scale_ratio_RWS P.toLocalChartFamily hΛ hLΛ hx
   refine ⟨⟨hρ1, hρ2⟩, fun k hk hmeet => ?_, fun a₀ ha₀ => ?_⟩
-  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio_ZERO P.toLocalChartPacketsZ hΛ he hT0 hΛz i hℓ
+  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛz i hℓ
       hsmall hk hmeet x hx
     exact ⟨h1, h2, h4⟩
   · exact fc23_slimbase_zero_tests_RFC P.slim hΔ hδ1 hβ hσs hσs24 hζ hζL hi hx hρ1 hρ2 ha₀
@@ -129,7 +129,7 @@ theorem fc23_zero_premises_RWS :
     le_min (by norm_num) (by norm_num), by norm_num, by norm_num⟩
 
 theorem fc23_edgebase_zero_far_RWS
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T)

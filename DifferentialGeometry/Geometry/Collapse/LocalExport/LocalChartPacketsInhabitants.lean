@@ -25,30 +25,30 @@ local instance metricSpacePEmpty_FAM : MetricSpace PEmpty.{1} :=
 local instance chartedSpacePEmpty_FAM : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-local instance metricElim_FAM (a : PEmpty.{1}) : MetricSpace (a.elim : Type) := a.elim
+local instance metricElim (a : PEmpty.{1}) : MetricSpace (a.elim : Type) := a.elim
 
-local instance chartedElim_FAM (a : PEmpty.{1}) : ChartedSpace E3 (a.elim : Type) := a.elim
+local instance chartedElim (a : PEmpty.{1}) : ChartedSpace E3 (a.elim : Type) := a.elim
 
-def metricPEmpty_FAM : SmoothRiemannianMetric 𝓘(ℝ, E3) PEmpty.{1} where
+def metricPEmpty : SmoothRiemannianMetric 𝓘(ℝ, E3) PEmpty.{1} where
   inner x := x.elim
   symm x := x.elim
   pos x := x.elim
   isVonNBounded x := x.elim
   contMDiff x := x.elim
 
-theorem nonempty_localChartPacketsC14_pempty_FAM
+theorem nonempty_localChartPacketsC14_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) :
-    Nonempty (LocalChartPacketsC14 PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    Nonempty (LocalChartFamilyWithZeroCurvatureAndEdgeSections PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz) := by
   refine ⟨{
     toLocalChartFamilyE := ?_
     circleAdapted := ?_
     N := fun a => a.elim
     C := fun a => a.elim
-    instMetricN := metricElim_FAM
-    instChartedN := chartedElim_FAM
-    instMetricC := metricElim_FAM
+    instMetricN := metricElim
+    instChartedN := chartedElim
+    instMetricC := metricElim
     o := fun a => a.elim
     zero :=
       { centres := ∅
@@ -75,36 +75,36 @@ theorem nonempty_localChartPacketsC14_pempty_FAM
     | (intro x; exact x.elim)
     | constructor)
 
-theorem nonempty_localChartPacketsRVZ_pempty_FAM
+theorem nonempty_localChartPacketsRVZ_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) :
-    Nonempty (LocalChartPacketsRVZ PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    Nonempty (LocalChartPacketsRVZ PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz) :=
-  (nonempty_localChartPacketsC14_pempty_FAM Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    vs ζ Λz).map LocalChartPacketsC14.toLocalChartPacketsRVZ
+  (nonempty_localChartPacketsC14_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    vs ζ Λz).map LocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPacketsRVZ
 
-theorem nonempty_localChartPacketsRV_pempty_FAM
+theorem nonempty_localChartPacketsRV_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ) :
-    Nonempty (LocalChartPacketsRV PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    Nonempty (LocalChartPacketsRV PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs) :=
-  (nonempty_localChartPacketsRVZ_pempty_FAM Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+  (nonempty_localChartPacketsRVZ_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     vs 0 0).map LocalChartPacketsRVZ.toLocalChartPacketsRV
 
-theorem nonempty_localChartPacketsZ_pempty_FAM
+theorem nonempty_localChartPacketsZ_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ) :
-    Nonempty (LocalChartPacketsZ PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    Nonempty (LocalChartPacketsZ PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz) :=
-  (nonempty_localChartPacketsRVZ_pempty_FAM Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+  (nonempty_localChartPacketsRVZ_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     0 ζ Λz).map LocalChartPacketsRVZ.toLocalChartPacketsZ
 
-theorem nonempty_localChartPacketsR_pempty_FAM
+theorem nonempty_localChartPacketsR_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) :
-    Nonempty (LocalChartPacketsR PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    Nonempty (LocalChartPacketsR PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :=
-  (nonempty_localChartPacketsRV_pempty_FAM Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+  (nonempty_localChartPacketsRV_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     0).map LocalChartPacketsRV.toLocalChartPacketsR
 
 end DifferentialGeometry.Geometry.Collapse

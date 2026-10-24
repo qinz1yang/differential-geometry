@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
 import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ universe u
 
 theorem W4_scalar_bound_local_O3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hP4 : P4_O2 Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
+    (hP4 : hasExplicitConeToleranceBound Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
@@ -50,11 +52,11 @@ theorem W4_scalar_bound_local_O3 {P : OrientedThreeStage.{u}} {g : P.Metric}
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y :=
-  exists_scalar_bound_at_distance_local_O3.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi Hp.epsilon hP4
+  scalar_bound_at_distance_of_local_volume_test.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi Hp.epsilon hP4
 
 theorem micro_scalar_bound_of_volume_test_O3 (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
     (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
-    ∀ ε : ℝ, ε ≤ εKL70_O2 → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
+    ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
@@ -82,10 +84,10 @@ theorem micro_scalar_bound_of_volume_test_O3 (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ
         Λ ≤ r / 8 * Real.sqrt (S.flow.scalar t y) →
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
-  obtain ⟨κ, hκ, hvolκ⟩ := local_volume_of_volume_test_O3.{u} w hw
+  obtain ⟨κ, hκ, hvolκ⟩ := exists_local_ball_volume_lower_bound_of_volume_test.{u} w hw
   intro ε hε A hA Cq
   obtain ⟨Q, Λ, hQ, hΛ, hker⟩ :=
-    exists_scalar_bound_at_distance_local_O3.{u} κ C1 C2 hκ Ctime Cgrad hphi ε hε A hA Cq
+    scalar_bound_at_distance_of_local_volume_test.{u} κ C1 C2 hκ Ctime Cgrad hphi ε hε A hA Cq
   refine ⟨Q, Λ, hQ, hΛ, ?_⟩
   intro H hend t S hS p y r q hr hsec hvol hy hq hqy hΛy hwin hW hderiv hfinal hgrad hpinch
     hpinchF hρ

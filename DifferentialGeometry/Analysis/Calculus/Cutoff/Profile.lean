@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.CutoffProfile
 
 open Filter Set
-open scoped ContDiff Topology
+open scoped ContDiff _root_.Topology
 
 def stem (s : ℝ) : ℝ :=
   1 - Real.smoothTransition (s - 1)

@@ -8,11 +8,11 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
 
-theorem cornerPatch_GGFF {K Bf V U : Set M} {Z W : M → ℝ} {p : M} (hV : IsOpen V) (hUV : U ⊆ V)
+theorem cornerPatch {K Bf V U : Set M} {Z W : M → ℝ} {p : M} (hV : IsOpen V) (hUV : U ⊆ V)
     (hW : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ W V)
     (hZr : ∀ c ∈ V, mfderiv (𝓡 2) 𝓘(ℝ, ℝ) Z c ≠ 0)
     (hZW0 : ∀ c ∈ V, Z c = 0 → W c = 0 → c = p)
@@ -45,7 +45,7 @@ theorem cornerPatch_GGFF {K Bf V U : Set M} {Z W : M → ℝ} {p : M} (hV : IsOp
 
 variable [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : IsCompact K)
+theorem exists_faceFunction {ι ε : Type*} [Finite ε] {K : Set M} (hK : IsCompact K)
     {Bf : Set M} (hBc : IsClosed Bf) (hBK : Bf ⊆ K) (f : ι)
     (p : ε → M) (hp : Injective p) (a b : ε → ι) (hab : ∀ e, a e ≠ b e)
     (V : ε → Set M) (hV : ∀ e, IsOpen (V e)) (hpV : ∀ e, p e ∈ V e)
@@ -83,9 +83,9 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
   have hbc : ∀ e, ∃ g : SmoothBumpFunction (𝓡 2) (p e), tsupport g ⊆ Uc e := fun e =>
     (SmoothBumpFunction.nhds_basis_support (I := 𝓡 2) ((hUc e).mem_nhds (hpUc e))).ex_mem
   choose bc hbc using hbc
-  have hcpa : ∀ e, a e = f → _ := fun e he => cornerPatch_GGFF (K := K) (Bf := Bf) (hV e)
+  have hcpa : ∀ e, a e = f → _ := fun e he => cornerPatch (K := K) (Bf := Bf) (hV e)
     (hUcV e) (hY e) (hXr e) (hXY0 e) (hKV e) (hBa e he)
-  have hcpb : ∀ e, b e = f → _ := fun e he => cornerPatch_GGFF (K := K) (Bf := Bf) (hV e)
+  have hcpb : ∀ e, b e = f → _ := fun e he => cornerPatch (K := K) (Bf := Bf) (hV e)
     (hUcV e) (hX e) (hYr e) (fun c hc h1 h2 => hXY0 e c hc h2 h1)
     (fun c hc => (hKV e c hc).trans and_comm) (hBb e he)
   let Sc : Set M := (⋃ e ∈ {e | a e = f}, support (bc e)) ∪ ⋃ e ∈ {e | b e = f}, support (bc e)
@@ -103,13 +103,13 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
       (∀ z ∈ U, z ∈ K ↔ φ z ≤ 0) ∧ (∀ z ∈ U, z ∈ K → (φ z = 0 ↔ z ∈ Bf)) := by
     intro y hy
     obtain ⟨U, hU, hyU, φ, hφ, hr, hφK, hφB⟩ := hloc y hy.1 (hQP y hy)
-    obtain ⟨U', hU', hyU', hU'U, hr'⟩ := exists_regular_open_GGFF (hU.inter hPc.isOpen_compl)
+    obtain ⟨U', hU', hyU', hU'U, hr'⟩ := exists_regular_open (hU.inter hPc.isOpen_compl)
       (hφ.mono inter_subset_left) ⟨hyU, hQP y hy⟩ hr
     exact ⟨U', hU', hyU', fun z hz => (hU'U hz).2, φ, hφ.mono (hU'U.trans inter_subset_left),
       hr', fun z hz => hφK z (hU'U hz).1, fun z hz => hφB z (hU'U hz).1⟩
   choose! Us hUs hyUs hUsP φs hφs hφsr hφsK hφsB using hsing
   obtain ⟨t, βs, hβs, hβsnn, hβsU, htQ, hQcov⟩ :=
-    exists_bump_cover_GGFF hQ Us fun y hy => (hUs y hy).mem_nhds (hyUs y hy)
+    exists_bump_cover hQ Us fun y hy => (hUs y hy).mem_nhds (hyUs y hy)
   let J := {e // a e = f} ⊕ {e // b e = f} ⊕ {y // y ∈ t}
   let β : J → M → ℝ := Sum.elim (fun e => (bc e.1 : M → ℝ))
     (Sum.elim (fun e => (bc e.1 : M → ℝ)) fun y => βs y.1)
@@ -176,7 +176,7 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
   let R : Set M := K \ ⋃ j, support (β j)
   have hR : IsCompact R :=
     hK.diff (isOpen_iUnion fun j => (hβ j).continuous.isOpen_support)
-  obtain ⟨t', γ, hγ, hγnn, hγU, ht'R, hRcov⟩ := exists_bump_cover_GGFF hR (fun _ => Bfᶜ)
+  obtain ⟨t', γ, hγ, hγnn, hγU, ht'R, hRcov⟩ := exists_bump_cover hR (fun _ => Bfᶜ)
     fun y hy => hBc.isOpen_compl.mem_nhds fun hyB => hy.2 (hcov hyB)
   let G : M → ℝ := fun u => ∑ y ∈ t', γ y u
   have hGsm : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ G := contMDiff_finsetSum fun y _ => hγ y
@@ -198,8 +198,8 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
   refine ⟨fun u => ∑ j, β j u * ψ j u - G u, ?_, fun c hcK => ?_, fun c hcK => ?_,
     fun c hcB hcP => ?_, fun c hcB hcP => ?_, fun e he => ?_, fun e he => ?_⟩
   · exact (contMDiff_finsetSum fun j _ =>
-      contMDiff_mul_of_tsupport_GGFF (hU j) (hβU j) (hβ j) (hψ j)).sub hGsm
-  · exact sum_mul_sub_nonpos_GGFF β ψ U hβU hβnn hψK hGnn hcK
+      contMDiff_mul_of_tsupport (hU j) (hβU j) (hβ j) (hψ j)).sub hGsm
+  · exact sum_mul_sub_nonpos β ψ U hβU hβnn hψK hGnn hcK
   · constructor
     · intro h0
       by_contra hcB
@@ -210,13 +210,13 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
           refine Or.inl ⟨j, lt_of_le_of_ne (hβnn j c) (Ne.symm hj), ?_⟩
           exact lt_of_le_of_ne (hψK j c hjU hcK) fun h => hcB ((hψ0 j c hjU hcK).1 h)
         · exact Or.inr (hGpos c ⟨hcK, hcS⟩)
-      have := sum_mul_sub_neg_GGFF β ψ U hβU hβnn hψK hGnn hcK hneg
+      have := sum_mul_sub_neg β ψ U hβU hβnn hψK hGnn hcK hneg
       linarith
     · intro hcB
-      exact sum_mul_sub_eq_zero_GGFF β ψ U hβU (fun j hj => (hψ0 j c hj hcK).2 hcB)
+      exact sum_mul_sub_eq_zero β ψ U hβU (fun j hj => (hψ0 j c hj hcK).2 hcB)
         (hG0 c hcB).eq_of_nhds
   · obtain ⟨j₀, hj₀⟩ := mem_iUnion.1 (hcov hcB)
-    exact mfderiv_sum_mul_sub_ne_zero_GGFF β ψ U hU hβU hβ hψ hβnn (hG0 c hcB)
+    exact mfderiv_sum_mul_sub_ne_zero β ψ U hU hβU hβ hψ hβnn (hG0 c hcB)
       (fun j hj => (hψ0 j c hj (hBK hcB)).2 hcB) (fun j hj => hψr j c hj)
       (fun j hj => hψs j c hj hcB hcP) (j₀ := j₀) (lt_of_le_of_ne (hβnn j₀ c) (Ne.symm hj₀))
   · obtain ⟨j₀, hj₀⟩ := mem_iUnion.1 (hcov hcB)
@@ -233,9 +233,8 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     filter_upwards [Filter.eventually_all.2 hact, hβ₀, hG0 c hcB] with u hu hu₀ hGu huK
     have hGu' : G u = 0 := hGu
     rw [hGu', sub_zero]
-    exact sum_mul_pos_GGFF β ψ hβnn (fun j hj => hu j huK hj) hu₀
-  ·
-    have hpB' : p e ∈ Bf := (hBa e he (p e) (hpV e)).2 ⟨hpK e, hX0 e⟩
+    exact sum_mul_pos β ψ hβnn (fun j hj => hu j huK hj) hu₀
+  · have hpB' : p e ∈ Bf := (hBa e he (p e) (hpV e)).2 ⟨hpK e, hX0 e⟩
     have hoff : ∀ j, j ≠ Sum.inl ⟨e, he⟩ → ∀ᶠ u in 𝓝 (p e), β j u = 0 := by
       rintro (⟨e', he'⟩ | ⟨e', he'⟩ | ⟨y, hy⟩) hj
       · have hne : e' ≠ e := fun h => hj (by subst h; rfl)
@@ -257,8 +256,7 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
       (fun j _ hj => by rw [hu j hj, zero_mul]) (fun h => absurd (Finset.mem_univ _) h)]
     change (bc e : M → ℝ) u * -X e u = -X e u
     rw [h1', one_mul]
-  ·
-    have hpB' : p e ∈ Bf := (hBb e he (p e) (hpV e)).2 ⟨hpK e, hY0 e⟩
+  · have hpB' : p e ∈ Bf := (hBb e he (p e) (hpV e)).2 ⟨hpK e, hY0 e⟩
     have hoff : ∀ j, j ≠ Sum.inr (Sum.inl ⟨e, he⟩) → ∀ᶠ u in 𝓝 (p e), β j u = 0 := by
       rintro (⟨e', he'⟩ | ⟨e', he'⟩ | ⟨y, hy⟩) hj
       · have hne : e' ≠ e := fun h => hab e (by subst h; exact he'.trans he.symm)
@@ -281,4 +279,4 @@ theorem exists_faceFunction_GGFF {ι ε : Type*} [Finite ε] {K : Set M} (hK : I
     change (bc e : M → ℝ) u * -Y e u = -Y e u
     rw [h1', one_mul]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

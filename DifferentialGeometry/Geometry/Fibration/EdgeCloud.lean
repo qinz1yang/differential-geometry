@@ -24,34 +24,34 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Profile
 
-theorem cutoffProfile_value_lt_one_KC5 {s : ℝ} (hs : 1 < s) : CutoffProfile.value s < 1 := by
+theorem cutoffProfile_value_lt_one {s : ℝ} (hs : 1 < s) : CutoffProfile.value s < 1 := by
   have h0 : 0 < Real.smoothTransition (s - 1) := Real.smoothTransition.pos_of_pos (by linarith)
   have h1 := Real.smoothTransition.le_one (s - 1)
   unfold CutoffProfile.value CutoffProfile.stem
   nlinarith
 
-theorem descendingIntervalProfile_lt_one_KC5 {a b x : ℝ} (hab : a < b) (hx : a < x) :
+theorem descendingIntervalProfile_lt_one {a b x : ℝ} (hab : a < b) (hx : a < x) :
     descendingIntervalProfile a b x < 1 := by
-  apply cutoffProfile_value_lt_one_KC5
+  apply cutoffProfile_value_lt_one
   have : 0 < (x - a) / (b - a) := div_pos (by linarith) (by linarith)
   linarith
 
-theorem le_of_descendingIntervalProfile_eq_one_KC5 {a b x : ℝ} (hab : a < b)
+theorem le_of_descendingIntervalProfile_eq_one {a b x : ℝ} (hab : a < b)
     (h : descendingIntervalProfile a b x = 1) : x ≤ a := by
   by_contra hx
-  exact (descendingIntervalProfile_lt_one_KC5 hab (lt_of_not_ge hx)).ne h
+  exact (descendingIntervalProfile_lt_one hab (lt_of_not_ge hx)).ne h
 
-theorem eq_one_of_mul_eq_one_KC5 {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v ∈ Icc (0 : ℝ) 1)
+theorem eq_one_of_mul_eq_one {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v ∈ Icc (0 : ℝ) 1)
     (h : u * v = 1) : u = 1 ∧ v = 1 := by
   constructor <;> nlinarith [hu.1, hu.2, hv.1, hv.2]
 
-theorem abs_le_of_edgeCoordinateProfile_eq_one_KC5 {y : ℝ} (h : edgeCoordinateProfile y = 1) :
+theorem abs_le_of_edgeCoordinateProfile_eq_one {y : ℝ} (h : edgeCoordinateProfile y = 1) :
     |y| ≤ 8 := by
   have h1 := descendingIntervalProfile_mem_Icc (-(-8)) (-(-9)) (-y)
   have h2 := descendingIntervalProfile_mem_Icc 8 9 y
-  obtain ⟨hl, hr⟩ := eq_one_of_mul_eq_one_KC5 h1 h2 h
-  have hl' := le_of_descendingIntervalProfile_eq_one_KC5 (by norm_num) hl
-  have hr' := le_of_descendingIntervalProfile_eq_one_KC5 (by norm_num) hr
+  obtain ⟨hl, hr⟩ := eq_one_of_mul_eq_one h1 h2 h
+  have hl' := le_of_descendingIntervalProfile_eq_one (by norm_num) hl
+  have hr' := le_of_descendingIntervalProfile_eq_one (by norm_num) hr
   rw [abs_le]
   constructor <;> linarith
 
@@ -67,7 +67,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem EdgeFamily.le_of_cutoff_eq_one_KC5
+theorem EdgeFamily.le_of_cutoff_eq_one
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ) {j x : X}
     (h : F.cutoff j x = 1) :
     j ∈ F.centres ∧ x ∈ ball j (100 * Δ * ρ j) ∧ |F.coord j x| ≤ 8 * Δ ∧
@@ -80,9 +80,9 @@ theorem EdgeFamily.le_of_cutoff_eq_one_KC5
   rw [F.cutoff_eq_formula hj hx] at h
   have h1 := intervalPlateauProfile_mem_Icc (-9) (-8) 8 9 (F.coord j x / Δ)
   have h2 := descendingIntervalProfile_mem_Icc 8 9 (F.smoothing x / ρ x / Δ)
-  obtain ⟨hf, hg⟩ := eq_one_of_mul_eq_one_KC5 h1 h2 h
-  have hη := abs_le_of_edgeCoordinateProfile_eq_one_KC5 hf
-  have ht := le_of_descendingIntervalProfile_eq_one_KC5 (by norm_num) hg
+  obtain ⟨hf, hg⟩ := eq_one_of_mul_eq_one h1 h2 h
+  have hη := abs_le_of_edgeCoordinateProfile_eq_one hf
+  have ht := le_of_descendingIntervalProfile_eq_one (by norm_num) hg
   refine ⟨hj, hx, ?_, ?_⟩
   · rw [abs_div, abs_of_pos hΔ, div_le_iff₀ hΔ] at hη
     linarith
@@ -92,7 +92,7 @@ theorem EdgeFamily.le_of_cutoff_eq_one_KC5
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem egp07_full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q : X}
+theorem full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q : X}
     (hq : cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) q) = ρ j.1) :
     L.edge.cutoff j.1 q = 1 ∧ q ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       |L.edge.coord j.1 q| ≤ 8 * Δ ∧ cgpHeight L q ≤ 8 * Δ := by
@@ -102,10 +102,10 @@ theorem egp07_full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q
   rw [hblk] at hq
   have hcut : L.edge.cutoff j.1 q = 1 :=
     mul_left_cancel₀ (hρ j.1).ne' (hq.trans (mul_one _).symm)
-  obtain ⟨-, hball, hη, ht⟩ := L.edge.le_of_cutoff_eq_one_KC5 hΔ hcut
+  obtain ⟨-, hball, hη, ht⟩ := L.edge.le_of_cutoff_eq_one hΔ hcut
   exact ⟨hcut, hball, hη, ht⟩
 
-theorem egp07_exact_coordinate (j : L.edge.finite_centres.toFinset) {p q : X}
+theorem exact_coordinate (j : L.edge.finite_centres.toFinset) {p q : X}
     (hcut : L.edge.cutoff j.1 p = 1)
     (hpq : cgpProjMap L Z (cgpQ2Tags L Z) q = cgpProjMap L Z (cgpQ2Tags L Z) p) :
     L.edge.cutoff j.1 q = 1 ∧ L.edge.coord j.1 q = L.edge.coord j.1 p := by
@@ -138,7 +138,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem egp07_reference_budget_KC5 {b Δ : ℝ} (hΔ : 1 ≤ Δ) (hb0 : 0 < b)
+theorem reference_budget {b Δ : ℝ} (hΔ : 1 ≤ Δ) (hb0 : 0 < b)
     (hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1) :
     (3 * (7 * b / 4) + 2 * 0) / (400 * Δ - 4 * b) < 1 / 20 := by
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
@@ -147,7 +147,7 @@ theorem egp07_reference_budget_KC5 {b Δ : ℝ} (hΔ : 1 ≤ Δ) (hb0 : 0 < b)
   rw [div_lt_iff₀ (by linarith)]
   linarith
 
-theorem egp07_reference_bounds_wide_KC5
+theorem reference_bounds_wide
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hσ : σc < 1 / 20) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres)
     {q : X} (hq : q ∈ ball i (100 * Δ * ρ i)) :
@@ -169,10 +169,10 @@ theorem egp07_reference_bounds_wide_KC5
       linarith
     have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
     have hb1 : 5 * b ≤ Δ := by linarith
-    have hqiR : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hq
+    have hqiR : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball hri hq
     have h400 : |400 * Δ * 1| = 400 * Δ := by
       rw [mul_one, abs_of_pos (by positivity)]
-    obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Bi
+    obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ q (400 * Δ * 1) (by
         change |400 * Δ * 1| + 2 * ((ρ i)⁻¹ * dist q i) + 5 * b < b⁻¹
         rw [h400]
@@ -189,7 +189,7 @@ theorem egp07_reference_bounds_wide_KC5
     have hA : 400 * Δ - 2 * b < 1 * (egpRaw F i y - egpRaw F i q) := by
       have h := abs_lt.mp hyu
       linarith [h.1]
-    obtain ⟨hD, hD1, hD2, hV⟩ := egp04_zero_lift_arith_KC3 hb0 hb1 hr1 hr2 hA
+    obtain ⟨hD, hD1, hD2, hV⟩ := zero_lift_arith hb0 hb1 hr1 hr2 hA
     have hyiR : (ρ i)⁻¹ * dist y i < 601 * Δ := by linarith
     have hyi : dist y i < 601 * Δ * ρ i := by
       rw [inv_mul_lt_iff₀ hri] at hyiR
@@ -203,11 +203,11 @@ theorem egp07_reference_bounds_wide_KC5
       have h := mul_lt_mul_of_pos_left hrd hri
       linarith only [h]
     have hsep : 100 * Δ * ρ i < dist q y := by rw [← hd]; linarith
-    obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric q y
-    have Ti := F.test_phys_KC3 hi hq hy1000 hsep hvv (hgeo (ρ i) hri)
+    obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing g hmetric q y
+    have Ti := F.test_phys hi hq hy1000 hsep hvv (hgeo (ρ i) hri)
     rw [← hd, ← hr] at Ti
-    have hli := sgp03_lower_i_SGP2 (E := 0) (Or.inl rfl) hD hD1 hD2 le_rfl Ti hV
-    have hbud := egp07_reference_budget_KC5 hΔ hb0 hbΔ
+    have hli := lower_i (E := 0) (Or.inl rfl) hD hD1 hD2 le_rfl Ti hV
+    have hbud := reference_budget hΔ hb0 hbΔ
     have hd0 : 0 < d := by linarith only [hd399, hΔρi]
     refine ⟨(ρ i / d) • v, ?_, ?_⟩
     · rw [gInner_smul_self, hvv, ← hd]
@@ -220,7 +220,7 @@ theorem egp07_reference_bounds_wide_KC5
       ((F.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hq)).mdifferentiableAt
         (by simp)
     have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ q) hud
-      (fun y _ z _ => F.coord_lipschitz_max_KC4 hi y z) w
+      (fun y _ z _ => F.coord_lipschitz_max hi y z) w
     rw [sqrt_inv_sq_mul_KC2 hri]
     have hmax : max (1 + σc) 0 ≤ 2 := max_le (by linarith) (by norm_num)
     have hs := Real.sqrt_nonneg (g.inner q w w)
@@ -230,7 +230,7 @@ theorem egp07_reference_bounds_wide_KC5
       _ = max (1 + σc) 0 * ((ρ i)⁻¹ * Real.sqrt (g.inner q w w)) := by ring
       _ ≤ 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner q w w)) := by gcongr
 
-theorem egp07_reference_bounds
+theorem reference_bounds
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
     (hσ : σc < 1 / 20) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres)
     {q : X} (hq : q ∈ ball i (20 * Δ * ρ i)) :
@@ -239,7 +239,7 @@ theorem egp07_reference_bounds
     ∀ w : TangentSpace 𝓘(ℝ, E3) q,
       |mvfderiv 𝓘(ℝ, E3) (F.coord i) q w| ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q w w) := by
   have hΔρi : 0 < Δ * ρ i := mul_pos (by linarith) (hρ i)
-  refine egp07_reference_bounds_wide_KC5 F hΔ hσ hbL hi (mem_ball.mpr ?_)
+  refine reference_bounds_wide F hΔ hσ hbL hi (mem_ball.mpr ?_)
   have := mem_ball.mp hq
   linarith
 
@@ -249,7 +249,7 @@ section RankOne
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem rank_one_projection_KC5 (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : ℝ, |z| ≤ ‖T z‖)
+theorem rank_one_projection (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : ℝ, |z| ≤ ‖T z‖)
     (hTC : ‖T‖ ≤ C) [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection]
     {d : H} {a e : ℝ} (hd : ‖d - T a‖ < e) :
     ‖d - (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ < e ∧
@@ -284,7 +284,7 @@ theorem rank_one_projection_KC5 (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : �
     linarith
   exact ⟨h1, h2, by linarith, by linarith⟩
 
-theorem rank_one_onto_KC5 (T : ℝ →L[ℝ] H)
+theorem rank_one_onto (T : ℝ →L[ℝ] H)
     [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection] {V : Type*} [SMul ℝ V]
     (D : V → H) (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w) {w₀ : V}
     (hw₀ : (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection (D w₀) ≠ 0) :
@@ -305,7 +305,7 @@ theorem rank_one_onto_KC5 (T : ℝ →L[ℝ] H)
   change (z / z₀) • T z₀ = T z
   rw [← map_smul, smul_eq_mul, div_mul_cancel₀ z hz₀0]
 
-theorem finrank_range_KC5 (T : ℝ →L[ℝ] H) (hT : ∀ z : ℝ, |z| ≤ ‖T z‖) :
+theorem finrank_range (T : ℝ →L[ℝ] H) (hT : ∀ z : ℝ, |z| ≤ ‖T z‖) :
     Module.finrank ℝ (LinearMap.range (T : ℝ →ₗ[ℝ] H)) = 1 := by
   have hinj : Function.Injective (T : ℝ →ₗ[ℝ] H) := by
     intro z z' h

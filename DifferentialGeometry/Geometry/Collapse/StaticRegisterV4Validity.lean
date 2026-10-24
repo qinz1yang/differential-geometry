@@ -25,7 +25,7 @@ open DifferentialGeometry.MetricGeometry
 
 universe u
 
-def Lc18ExclusionOutV4 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T)
+def noThreeSplittingOnScaleWindow {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T)
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p R.later.scale.w / 2 ≤ ρ →
@@ -33,53 +33,53 @@ def Lc18ExclusionOutV4 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : Clo
     ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) p 3
       R.later.excl.β₃
 
-theorem lc18ExclusionOutV4_of_lc09Out_VAL6 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) {W : CompactCarrier.{u}}
+theorem no_three_splitting_on_scale_window_of_metric_model {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g)
     (hσ : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0})
     (hβ : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0})
     (h : Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
-    Lc18ExclusionOutV4 R M := by
+    noThreeSplittingOnScaleWindow R M := by
   intro p ρ hρ h1 h2
   obtain ⟨Y, mY, q, hc, -, hdim, hcomp, hseg, ⟨f⟩⟩ := h p ρ hρ h1 h2
   let := M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)
   exact threeSplittingExclusionThreshold_excludes q hseg hdim hcomp hσ hβ f
 
-structure ClosedFamilyInstanceV4 (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) {W : CompactCarrier.{u}}
+structure ClosedFamilyInstanceAtRegister (K : ℕ) {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  family : LocalChartPacketsC14 M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
+  family : LocalChartFamilyWithZeroCurvatureAndEdgeSections M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
-  witness : Lpa02WitnessV2 M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
+  witness : Lpa02Witness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
     R.later.split.T₀ R.later.split.V δ
   selected : ∀ c (hc : c ∈ family.zero.centres), ∃ s ∈ Icc R.later.split.T₀ R.later.split.V,
     ∃ hs : 0 < s, (family.zero.zero c hc).radius = s * ρ c ∧
-      Lpa02WitnessAtV2 M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
+      Lpa02WitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
 
-def ClosedFamilyOnTailV4 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
+def closedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
-    {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T) (εr δ' Λz : ℝ) : Prop :=
+    {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T) (εr δ' Λz : ℝ) : Prop :=
   0 < εr ∧ εr < 1 / 4 ∧ εr < R.later.err.co.ε₀ ∧ 0 < δ' ∧ 0 < Λz ∧
     20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
-      Nonempty (ClosedFamilyInstanceV4 K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOutV4 R M
+      Nonempty (ClosedFamilyInstanceAtRegister K R M δ εr Λz) ∧
+        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
 
-def ClosedFamilyAtV4 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
+def closedFamilyAtRegisters (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
-    (T : ClosedThresholdsV4 D) : Prop :=
+    (T : ClosedStaticThresholds D) : Prop :=
   ∃ εrF δ'F ΛzF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
       ClosedScales → ℝ → ℝ → ℝ,
-    ∀ R : ClosedRegisterV4 D T,
-      ClosedFamilyOnTailV4 K Wseq gseq R
+    ∀ R : ClosedStaticRegister D T,
+      closedFamilyOnTail K Wseq gseq R
         (εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
         (δ'F R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
@@ -89,14 +89,14 @@ def ClosedFamilyAtV4 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
 
 structure PartialClosedThresholdValidityV4 (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) : Prop where
+    (D : ClosedEarlyData) (T : ClosedStaticThresholds D) : Prop where
   N_ge : gafMultiplicity ≤ D.N
   P_ge : cgpProfileBound ≤ D.P
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
   Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  Ξ_range : ∀ (st : ClosedStage D) j, Cfs15ModulusAtV2 (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
+  Ξ_range : ∀ (st : ClosedStage D) j, Cfs15ModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
   lc18_le : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
@@ -105,24 +105,24 @@ structure PartialClosedThresholdValidityV4 (K : ℕ) (A : ℝ → ℝ) (Wseq : �
       ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
           boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
-  family : (∀ m, ClosedMemberFacts (Wseq m)) → ClosedFamilyAtV4 K Wseq gseq T
+  family : (∀ m, ClosedMemberFacts (Wseq m)) → closedFamilyAtRegisters K Wseq gseq T
 
 namespace PartialClosedThresholdValidityV4
 
 variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
-  {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
+  {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
 
-theorem exists_family_on_tail_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegisterV4 D T) :
+theorem exists_family_on_tail (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧ ∀ m, N ≤ m →
-      ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty (ClosedFamilyInstanceV4 K R M δ εr Λz) := by
+      ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty (ClosedFamilyInstanceAtRegister K R M δ εr Λz) := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, -, -, -, hT, δ, -, -, ht⟩ := h R
   refine ⟨R.later.tail, le_rfl, δ, _, _, hT.trans ((le_max_right _ _).trans R.later.T₀_ge),
     fun m hm => (ht m hm).imp fun _ hM => hM.1⟩
 
-theorem standing_on_model_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+theorem standing_on_model (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
     (m : ℕ) (M : ClosedModel (Wseq m) (gseq m)) (p : M.X) :
     ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
@@ -136,17 +136,17 @@ theorem standing_on_model_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq g
   rw [M.curvatureDerivativeNorm_eq, M.firstVolumeScale_eq]
   exact h2 v hv0 hvc hvH C hC hCH k hk (M.ψ y) hy
 
-theorem β_three_le_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
-    (R : ClosedRegisterV4 D T) : R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
-  rw [ClosedRegisterV4.β_three_VAL6]
+theorem β_three_le (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    (R : ClosedStaticRegister D T) : R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
+  rw [ClosedStaticRegister.β_three]
   exact (R.later.β₃_lt.trans_le hv.lc18_le).le
 
-theorem Ξ_dyadic_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+theorem Ξ_dyadic (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
     (st : ClosedStage D) (j : Fin 3) : ∃ n : ℕ, D.Ξ j (st.Γ j) = (1 / 2 : ℝ) ^ (n + 4) :=
   (hv.Ξ_range st j).1
 
-theorem vStar_eq_VAL6 (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
-    (R : ClosedRegisterV4 D T) :
+theorem vStar_eq (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    (R : ClosedStaticRegister D T) :
     closedVStarV4 T R.later.scale = R.later.scale.w / (2 * (1 + 2 * R.later.scale.Λ⁻¹) ^ 3) /
       (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
   rw [closedVStarV4, hv.I₁_eq, closedWPrime]

@@ -324,7 +324,7 @@ theorem exists_loop_seam_homeomorph :
     · have heq' : x' = ⟨⟨(e i).chart z, hp⟩, hu⟩ := Subtype.ext (Subtype.ext hx')
       exact (congrArg (fun x => (H₀ (Quot.mk _ x)).val) heq').trans
         (hHchart i z (sphere_subset_closedBall.trans
-          (closedBall_subset_closedBall (by norm_num)) z.property) hp hu)
+          (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.property) hp hu)
 
 end DifferentialGeometry.Topology.PairedBallGluing
 

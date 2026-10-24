@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

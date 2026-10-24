@@ -712,7 +712,6 @@ noncomputable def homotopyEquivBiprod
       (Homotopy.ofEq ?_)
     · apply biprod.hom_ext <;> simp
     · simp only [Category.comp_id, biprod.total]
-
   homotopyInvHomId := by
     refine ((Homotopy.ofEq ?_).trans
       (((e₁.homotopyInvHomId.compLeft biprod.fst).compRight biprod.inl).add

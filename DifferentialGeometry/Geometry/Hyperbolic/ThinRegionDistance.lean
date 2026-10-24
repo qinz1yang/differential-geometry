@@ -127,7 +127,7 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
   have hyimage : pH q ∈ pH '' Metric.ball p (Real.sqrt (-κ) * a) := he.symm ▸ hy
   obtain ⟨z, hz, hzq⟩ := hyimage
   have hzR : z ∈ Metric.ball p (Real.sqrt (-κ) * R) :=
-    (Metric.ball_subset_ball (mul_le_mul_of_nonneg_left haR.le hs.le)) hz
+    (_root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_left haR.le hs.le)) hz
   have hb : b z = b q := OrbifoldThinRegions.eq_of_quotient_eq_of_mem_interior_thinRegion
     (by decide : 1 ≤ 3) σ.range hΓ r S b hinv (hlabel hzR) hq (hfiber hzq)
   have hl : |b z - b p| ≤ dist z p := by simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using hLip.dist_le_mul z p

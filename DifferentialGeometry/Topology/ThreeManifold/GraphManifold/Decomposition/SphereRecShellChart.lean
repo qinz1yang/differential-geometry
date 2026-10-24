@@ -14,15 +14,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance sphereDimShell_ASMSPH :
+local instance sphereDimShell :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
-local instance halfChartsShell_ASMSPH :
+local instance halfChartsShell :
     ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)
 
-local instance halfSmoothShell_ASMSPH : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
+local instance halfSmoothShell : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
 def iccZero : Icc (0 : ℝ) 1 :=

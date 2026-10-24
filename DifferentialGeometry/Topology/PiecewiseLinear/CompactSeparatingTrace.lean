@@ -12,17 +12,17 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactFaceBallInvariants.trace_circle_separates_other_face_torus
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_separates_other_face_torus
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {s t : Section34CompactSimplexIndex K 3} (hst : s ≠ t)
-    (w : Section34CompactVertexIndex K K') (hwt : Section34Incident w.1 t.1)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {s t : CompactSimplexIndex K 3} (hst : s ≠ t)
+    (w : CompactVertexIndex K K') (hwt : Incident w.1 t.1)
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :

@@ -97,9 +97,9 @@ theorem sphScale_le_tau (j : Fin 3) : σ.sphScale ≤ σ.sphTau j / 16 := by
   have s2 := σ.sin_θ₂_pos_sph
   have s3 := σ.sin_θ₃_pos_sph
   have hk : Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 := by
-    have := Real.sin_le_one σ.θ₁
-    have := Real.sin_le_one σ.θ₂
-    have := Real.sin_le_one σ.θ₃
+    have := _root_.Real.sin_le_one σ.θ₁
+    have := _root_.Real.sin_le_one σ.θ₂
+    have := _root_.Real.sin_le_one σ.θ₃
     have h12 : Real.sin σ.θ₁ * Real.sin σ.θ₂ ≤ 1 := by nlinarith
     nlinarith
   have hk0 : 0 ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ := by positivity
@@ -173,9 +173,9 @@ theorem sphSwitchTop_lt :
   have s1 := σ.sin_θ₁_pos_sph
   have s2 := σ.sin_θ₂_pos_sph
   have s3 := σ.sin_θ₃_pos_sph
-  have l1 := Real.sin_le_one σ.θ₁
-  have l2 := Real.sin_le_one σ.θ₂
-  have l3 := Real.sin_le_one σ.θ₃
+  have l1 := _root_.Real.sin_le_one σ.θ₁
+  have l2 := _root_.Real.sin_le_one σ.θ₂
+  have l3 := _root_.Real.sin_le_one σ.θ₃
   have hm : σ.sphInnerScale = min (σ.sphTau 0) (σ.sphTau 1) := rfl
   have hprod : σ.sphTau 0 * σ.sphTau 1 * σ.sphTau 2 ≤ min (σ.sphTau 0) (σ.sphTau 1) := by
     rcases le_total (σ.sphTau 0) (σ.sphTau 1) with h | h

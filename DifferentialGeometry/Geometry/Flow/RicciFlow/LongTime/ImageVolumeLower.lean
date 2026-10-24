@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -51,8 +52,8 @@ theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
   have : BorelSpace (dom t) := ⟨rfl⟩
   let : SigmaCompactSpace (dom t) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (dom t).isOpen)
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
-  have hsub := closedBall_subset_buffer_O27 hD t ht y hy hRn
+  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
+  have hsub := closedBall_subset_buffer hD t ht y hy hRn
   have hAU : S ⊆ (dom t : Set _) := fun x hx => hD.2.2.1 t ht (hsub (hSR hx))
   have hSopen : IsOpen ((Subtype.val : dom t → _) ⁻¹' S) := hS.preimage continuous_subtype_val
   let f : dom t → (postStage F.observation t).Carrier := fun x => mp t ht x
@@ -86,7 +87,7 @@ theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
       mfderiv_comp x hmd (hasMFDerivAt_subtype_val (I := 𝓡 3) (dom t) x).mdifferentiableAt
     rw [hmetric, hcomp]
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-    have hlo := bufferedMap_metric_lower_O27 hst hD t ht x.val (hsub (hSR hx)) v
+    have hlo := bufferedMap_metric_lower hst hD t ht x.val (hsub (hSR hx)) v
     have hnn := metric_inner_self_nonneg (Hm).metric x.val v
     have hδ' : (7 / 8 : ℝ) ≤ 1 - acc t := by linarith
     have h78 : (7 / 8 : ℝ) * (Hm).metric.inner x.val v v ≤ gb.inner (mp t ht x.val)
@@ -98,7 +99,7 @@ theorem image_volume_lower_S100 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
     ((Hm).metric.restrictOpen (dom t)) hSopen.measurableSet (by norm_num : (0 : ℝ) < 8 / 7) hcomp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) * ENNReal.ofReal (Real.sqrt ((8 / 7 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by
-    rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_one]
+    rw [← ENNReal.ofReal_mul (by norm_num), ← _root_.ENNReal.ofReal_one]
     refine ENNReal.ofReal_le_ofReal ?_
     have : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
     rw [this]

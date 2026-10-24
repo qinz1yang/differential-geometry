@@ -702,7 +702,7 @@ private lemma H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp_H1ComplToLp_on_smooth
   rw [h_rhs, h_v]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp_H1ComplToLp
+theorem H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     (H1ComplToLp (I := I) (M := M) g).comp
         (smoothMulH1Compl (I := I) (M := M) g φ) =
@@ -734,7 +734,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     H1ComplToLp (I := I) (M := M) g (smoothMulH1Compl (I := I) (M := M) g φ u) =
       smoothMulLp (I := I) (M := M) g φ
         (H1ComplToLp (I := I) (M := M) g u) := by
-  have h := H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp_H1ComplToLp
+  have h := H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp
     (I := I) (M := M) g φ
   exact congrArg (fun f => f u) h
 

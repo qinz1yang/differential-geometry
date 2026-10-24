@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Filter

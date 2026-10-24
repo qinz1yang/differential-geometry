@@ -10,7 +10,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
+import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
@@ -77,7 +77,7 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReorde
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModelApplications
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
@@ -94,7 +94,7 @@ import DifferentialGeometry.Geometry.Fibration.EdgeSection
 import DifferentialGeometry.Geometry.Fibration.GlobalDerivativeApplications
 import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
 import DifferentialGeometry.Geometry.Fibration.StageFirstScale
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
+import DifferentialGeometry.Geometry.Fibration.StageFirstTestPP
 import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
 import DifferentialGeometry.Geometry.Fibration.StageSlimTestPP
@@ -174,13 +174,13 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) → X)
-    (hsel : ∀ x ∈ gafCloudEnlarged_BAUGP L Z st, cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st)
+    (sel : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
+    (hsel : ∀ x ∈ stageCloudEnlarged L Z st, projectedGlobalMap L Z (stageTags L Z st)
         (sel x) = x)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) {p q : X}
-    {x y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)}
-    (hpx : cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) p = x) (hx : x ∈ gafCloud_BAUGP L Z st)
-    (hy : y ∈ gafCloud_BAUGP L Z st) (hqy : cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) q = y)
+    {x y : BlockSpace (fun _ : BlockTag L Z => ℝ²)}
+    (hpx : projectedGlobalMap L Z (stageTags L Z st) p = x) (hx : x ∈ stageCloud L Z st)
+    (hy : y ∈ stageCloud L Z st) (hqy : projectedGlobalMap L Z (stageTags L Z st) q = y)
     (hmeet : (closedBall y (80 * εc⁻¹ * (σ * ρ (sel y))) ∩
       ball x (8 * εc⁻¹ * (σ * ρ (sel x)))).Nonempty) :
     27 / 125 * ρ p ≤ ρ q := by
@@ -203,14 +203,14 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
     have hm2 : σ * ρ (sel x) ≤ max (σ * ρ (sel y)) (σ * ρ (sel x)) := le_max_right _ _
     nlinarith only [h1, h2, h3, hm1, hm2, hεi]
   have hΔ0 : (0 : ℝ) ≤ Δ := by linarith only [hΔ]
-  have hxT := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hx
-  have hyT := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hy
+  have hxT := cloud_subset_enlarged L Z hΔ0 st hx
+  have hyT := cloud_subset_enlarged L Z hΔ0 st hy
   have hLs : 88 * εc⁻¹ * σ ≤ 1 / 5 := by
     have : εc⁻¹ * σ ≤ 1 / 10000 := by
       rw [inv_mul_le_iff₀ hε]
       linarith only [hσε]
     linarith only [this]
-  have hmcb := (gafCloud_mcb_GAF2_BAUGP L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x
+  have hmcb := (stage_cloud_metric_comparability L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x
       hxT y
     hyT hd).1
   have h5 : 3 / 5 * ρ (sel x) ≤ ρ (sel y) := by
@@ -218,19 +218,19 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
       have : σ * ρ (sel x) / (5 / 3) = σ * (3 / 5 * ρ (sel x)) := by ring
       linarith only [hmcb, this]
     exact le_of_mul_le_mul_left h6 hσ
-  have h7 := gafCloud_preimage_ratio_GAF4_BAUGP L Z hΔ hΛ hsmall st sel hsel x hx p
-    (by rw [gafStageQ_starProjection_globalMap_BAUGP]; exact hpx)
-  have hsel' : ∀ w ∈ gafCloudEnlarged_BAUGP L Z st,
-      cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) (Function.update sel y q w) = w := by
+  have h7 := cloud_preimage_ratio L Z hΔ hΛ hsmall st sel hsel x hx p
+    (by rw [stage_target_star_projection_global_map]; exact hpx)
+  have hsel' : ∀ w ∈ stageCloudEnlarged L Z st,
+      projectedGlobalMap L Z (stageTags L Z st) (Function.update sel y q w) = w := by
     intro w hw
     by_cases hwy : w = y
     · rw [hwy, Function.update_self]
       exact hqy
     · rw [Function.update_of_ne hwy]
       exact hsel w hw
-  have h8 := gafCloud_preimage_ratio_GAF4_BAUGP L Z hΔ hΛ hsmall st (Function.update sel y q) hsel'
+  have h8 := cloud_preimage_ratio L Z hΔ hΛ hsmall st (Function.update sel y q) hsel'
       y hy
-    (sel y) (by rw [gafStageQ_starProjection_globalMap_BAUGP]; exact hsel y hyT)
+    (sel y) (by rw [stage_target_star_projection_global_map]; exact hsel y hyT)
   rw [Function.update_self] at h8
   linarith only [h5, h7, h8]
 
@@ -273,7 +273,7 @@ theorem zero_meet_absurd_PLN_BAUGP
     (hza : dist z a < Cr * ρ a) (hC : Λ * Cr ≤ 1 / 4)
     (hρa : 80 / 3 * ((P.zero.zero k hk).radius / T) < ρ a) : False := by
   have h1 := zero_cutoff_ratio_GAF_BAUGP P hT he hεr hk hz
-  have h2 := (scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a) hza hC).1
+  have h2 := (scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a) hza hC).1
   have h3 : 20 * (P.zero.zero k hk).radius / T = 20 * ((P.zero.zero k hk).radius / T) := by ring
   linarith only [h1, h2, h3, hρa]
 
@@ -296,22 +296,22 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
-        BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)}
-    (hpx : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
+        BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)}
+    (hpx : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
         P.zero 0) p =
-      x) (hx : x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0)
+      x) (hx : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
     (hρp : 200 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T < ρ p)
-    (hy : y ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0)
+    (hy : y ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    blockProjCLM_PLN (V
-        := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y =
+    blockProjCLM (V
+        := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y =
             0 ∧
-      A.plane y ≤ LinearMap.ker ((blockProjCLM_PLN (V
-          := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
-          BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] WithLp 2
+      A.plane y ≤ LinearMap.ker ((blockProjCLM (V
+          := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
+          BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
-                  BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                  BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -320,11 +320,11 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
-  have hqy' : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
+  have hqy' : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
       P.zero 0)
       q = y := hqy
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀
-    (cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0))
+  have hsel := A.toStagePlaneData.rsel_spec x₀
+    (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0))
     fun z => (A.rpre_spec z).2
   have hchain := zero_chain_PLN_BAUGP P.toLocalPacketsOnB P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
@@ -336,40 +336,40 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
     linarith only [hchain, hρp', hRT, this]
-  have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
+  have hsa := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
     (by nlinarith only [hLΛ, hΔ, hΛ] : Λ * (200) ≤ 1 / 4)
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
   · have hz := zsp01_original_zero_block_BAUGP P hT he hεr k hρq
-    rw [blockProjCLM_apply_PLN, ← hqy']
-    change blockRestrict _ (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q) _ = 0
+    rw [blockProjCLM_apply, ← hqy']
+    change blockRestrict _ (globalBlockMap P.toLocalPacketsOnB P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
     · exact hz
     · rfl
-  have habs : (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP P.toLocalPacketsOnB P.zero) ∉
-      tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1 := by
+  have habs : (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalPacketsOnB P.zero) ∉
+      listedBlockTags P.toLocalPacketsOnB P.zero a.1 := by
     intro h
     obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7_BAUGP (i := a.1)).mp h
     exact zero_meet_absurd_PLN_BAUGP P hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
-  rw [A.toStagePlaneData_PLN.plane_of_mem hy]
-  refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
+  rw [A.toStagePlaneData.plane_of_mem hy]
+  refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
     exact ((contDiff_tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
-        (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1)
-        (tcpListedEdges_BAUGP P.toLocalPacketsOnB a.1)
+        (listedBlockTags P.toLocalPacketsOnB P.zero a.1)
+        (listedEdgeTags P.toLocalPacketsOnB a.1)
         (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
   · beta_reduce
     rw [A.prune_eq a, A.model_eq a, Function.comp_apply, blockRestrict_apply]
     split_ifs
-    · change tcpModelComponent_BAUGP P.toLocalPacketsOnB P.zero a.1
-        (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1) (tcpListedEdges_BAUGP
+    · change modelComponent P.toLocalPacketsOnB P.zero a.1
+        (listedBlockTags P.toLocalPacketsOnB P.zero a.1) (listedEdgeTags
             P.toLocalPacketsOnB a.1)
         (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inr (.inr (.inr (.inl k)))) u = 0
-      simp only [tcpModelComponent_BAUGP, habs, ite_false]
+      simp only [modelComponent, habs, ite_false]
       rfl
     · rfl
 
@@ -382,7 +382,7 @@ theorem FirstStagePlanes_PLN_BAUGP.small_block_zero_BAUGP
     (hc : ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB c) ≤ ρ a.1 / 2) (u : ℝ²) :
     (A.prune a ∘ A.model a) u (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero c) = 0 := by
   rw [Function.comp_apply, A.prune_eq a, blockRestrict_apply,
-    ite_eq_right (firstKeep_marker_GAF5_BAUGP P.toLocalPacketsOnB P.zero c hc)]
+    ite_eq_right (first_keep_marker P.toLocalPacketsOnB P.zero c hc)]
 
 end C14
 

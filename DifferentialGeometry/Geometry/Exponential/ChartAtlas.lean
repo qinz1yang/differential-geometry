@@ -28,31 +28,31 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-def chartExp_S15 (c : M) (z : M × E) : M :=
+def chartExp (c : M) (z : M × E) : M :=
   expMapIntrinsic g hEnorm z.1 ((trivializationAt E (TangentSpace I) c).symmL ℝ z.1 z.2)
 
-def chartPsi_S15 (c : M) (z : E × E) : E :=
-  extChartAt I c (chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2))
+def chartPsi (c : M) (z : E × E) : E :=
+  extChartAt I c (chartExp g hEnorm c ((extChartAt I c).symm z.1, z.2))
 
-def chartDom_S15 (c : M) : Set (E × E) :=
+def chartDom (c : M) : Set (E × E) :=
   {z | z.1 ∈ (extChartAt I c).target ∧
-    chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2) ∈ (extChartAt I c).source}
+    chartExp g hEnorm c ((extChartAt I c).symm z.1, z.2) ∈ (extChartAt I c).source}
 
-theorem chartExp_contMDiffOn_S15 (c : M) :
-    ContMDiffOn (I.prod 𝓘(ℝ, E)) I ∞ (chartExp_S15 g hEnorm c)
+theorem chartExp_contMDiffOn (c : M) :
+    ContMDiffOn (I.prod 𝓘(ℝ, E)) I ∞ (chartExp g hEnorm c)
       (trivializationAt E (TangentSpace I) c).target :=
   contMDiffOn_expMapIntrinsic_trivialization g hEnorm _
 
-theorem chartExp_zero_S15 (c : M) (y : M) :
-    chartExp_S15 g hEnorm c (y, 0) = y := by
-  simp only [chartExp_S15, map_zero]
+theorem chartExp_zero (c : M) (y : M) :
+    chartExp g hEnorm c (y, 0) = y := by
+  simp only [chartExp, map_zero]
   exact expMapIntrinsic_zero g hEnorm y
 
-theorem baseSet_eq_source_S15 (c : M) :
+theorem baseSet_eq_source (c : M) :
     (trivializationAt E (TangentSpace I) c).baseSet = (extChartAt I c).source := by
   rw [TangentBundle.trivializationAt_baseSet, extChartAt_source]
 
-theorem chartLift_contMDiffOn_S15 (c : M) :
+theorem chartLift_contMDiffOn (c : M) :
     ContMDiffOn 𝓘(ℝ, E × E) (I.prod 𝓘(ℝ, E)) ∞
       (fun z : E × E => ((extChartAt I c).symm z.1, z.2)) ((extChartAt I c).target ×ˢ univ) := by
   have h1 : ContMDiffOn 𝓘(ℝ, E × E) I ∞ (fun z : E × E => (extChartAt I c).symm z.1)
@@ -61,34 +61,34 @@ theorem chartLift_contMDiffOn_S15 (c : M) :
       (fun z hz => hz.1)
   exact h1.prodMk (contDiff_snd.contMDiff.contMDiffOn)
 
-theorem chartLift_mapsTo_S15 (c : M) :
+theorem chartLift_mapsTo (c : M) :
     MapsTo (fun z : E × E => ((extChartAt I c).symm z.1, z.2)) ((extChartAt I c).target ×ˢ univ)
       (trivializationAt E (TangentSpace I) c).target := by
   intro z hz
-  rw [Bundle.Trivialization.target_eq, baseSet_eq_source_S15]
+  rw [Bundle.Trivialization.target_eq, baseSet_eq_source]
   exact ⟨(extChartAt I c).map_target hz.1, trivial⟩
 
-theorem chartDom_isOpen_S15 (c : M) : IsOpen (chartDom_S15 g hEnorm (I := I) c) := by
+theorem chartDom_isOpen (c : M) : IsOpen (chartDom g hEnorm (I := I) c) := by
   have hc : ContinuousOn (fun z : E × E =>
-      chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2))
+      chartExp g hEnorm c ((extChartAt I c).symm z.1, z.2))
       ((extChartAt I c).target ×ˢ univ) :=
-    ((chartExp_contMDiffOn_S15 g hEnorm c).comp (chartLift_contMDiffOn_S15 c)
-      (chartLift_mapsTo_S15 c)).continuousOn
+    ((chartExp_contMDiffOn g hEnorm c).comp (chartLift_contMDiffOn c)
+      (chartLift_mapsTo c)).continuousOn
   have := hc.isOpen_inter_preimage ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ)
     (isOpen_extChartAt_source (I := I) c)
   convert this using 1
   ext z
-  simp only [chartDom_S15, mem_setOf_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage]
+  simp only [chartDom, mem_setOf_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage]
 
-theorem chartPsi_contDiffOn_S15 (c : M) :
-    ContDiffOn ℝ ∞ (chartPsi_S15 g hEnorm c) (chartDom_S15 g hEnorm (I := I) c) := by
+theorem chartPsi_contDiffOn (c : M) :
+    ContDiffOn ℝ ∞ (chartPsi g hEnorm c) (chartDom g hEnorm (I := I) c) := by
   have h1 : ContMDiffOn 𝓘(ℝ, E × E) I ∞ (fun z : E × E =>
-      chartExp_S15 g hEnorm c ((extChartAt I c).symm z.1, z.2))
+      chartExp g hEnorm c ((extChartAt I c).symm z.1, z.2))
       ((extChartAt I c).target ×ˢ univ) :=
-    (chartExp_contMDiffOn_S15 g hEnorm c).comp (chartLift_contMDiffOn_S15 c)
-      (chartLift_mapsTo_S15 c)
-  have h2 : ContMDiffOn 𝓘(ℝ, E × E) 𝓘(ℝ, E) ∞ (chartPsi_S15 g hEnorm c)
-      (chartDom_S15 g hEnorm (I := I) c) := by
+    (chartExp_contMDiffOn g hEnorm c).comp (chartLift_contMDiffOn c)
+      (chartLift_mapsTo c)
+  have h2 : ContMDiffOn 𝓘(ℝ, E × E) 𝓘(ℝ, E) ∞ (chartPsi g hEnorm c)
+      (chartDom g hEnorm (I := I) c) := by
     have hext : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I c) (extChartAt I c).source :=
       by rw [extChartAt_source]; exact contMDiffOn_extChartAt
     refine hext.comp (h1.mono ?_) ?_
@@ -96,65 +96,65 @@ theorem chartPsi_contDiffOn_S15 (c : M) :
     · intro z hz; simpa [extChartAt_source] using hz.2
   exact contMDiffOn_iff_contDiffOn.mp h2
 
-theorem chartPsi_zero_S15 (c : M) {x : E} (hx : x ∈ (extChartAt I c).target) :
-    chartPsi_S15 g hEnorm c (x, 0) = x := by
-  simp only [chartPsi_S15, chartExp_zero_S15]
+theorem chartPsi_zero (c : M) {x : E} (hx : x ∈ (extChartAt I c).target) :
+    chartPsi g hEnorm c (x, 0) = x := by
+  simp only [chartPsi, chartExp_zero]
   exact (extChartAt I c).right_inv hx
 
-theorem chartDom_zero_S15 (c : M) {x : E} (hx : x ∈ (extChartAt I c).target) :
-    (x, (0 : E)) ∈ chartDom_S15 g hEnorm (I := I) c := by
+theorem chartDom_zero (c : M) {x : E} (hx : x ∈ (extChartAt I c).target) :
+    (x, (0 : E)) ∈ chartDom g hEnorm (I := I) c := by
   refine ⟨hx, ?_⟩
-  rw [chartExp_zero_S15]
+  rw [chartExp_zero]
   exact (extChartAt I c).map_target hx
 
-def secBundle_S15 (X : ∀ y : M, TangentSpace I y) : M → TangentBundle I M := fun y => ⟨y, X y⟩
+def secBundle (X : ∀ y : M, TangentSpace I y) : M → TangentBundle I M := fun y => ⟨y, X y⟩
 
-def coordSec_S15 (c : M) (X : ∀ y : M, TangentSpace I y) : E → E := fun x =>
-  ((trivializationAt E (TangentSpace I) c) (secBundle_S15 X ((extChartAt I c).symm x))).2
+def coordSec (c : M) (X : ∀ y : M, TangentSpace I y) : E → E := fun x =>
+  ((trivializationAt E (TangentSpace I) c) (secBundle X ((extChartAt I c).symm x))).2
 
-def scaledExp_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) : M → M :=
+def scaledExp (X : ∀ y : M, TangentSpace I y) (μ : ℝ) : M → M :=
   fun y => expMapIntrinsic g hEnorm y (μ • X y)
 
-theorem coordSec_contDiffOn_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
-    (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) :
-    ContDiffOn ℝ ∞ (coordSec_S15 c X) (extChartAt I c).target := by
+theorem coordSec_contDiffOn (c : M) (X : ∀ y : M, TangentSpace I y)
+    (hX : ContMDiff I I.tangent ∞ (secBundle X)) :
+    ContDiffOn ℝ ∞ (coordSec c X) (extChartAt I c).target := by
   have h1 : ContMDiffOn 𝓘(ℝ, E) I.tangent ∞
-      (fun x : E => secBundle_S15 X ((extChartAt I c).symm x)) (extChartAt I c).target :=
+      (fun x : E => secBundle X ((extChartAt I c).symm x)) (extChartAt I c).target :=
     hX.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)
   have he : ContMDiffOn I.tangent (I.prod 𝓘(ℝ, E)) ∞ (trivializationAt E (TangentSpace I) c)
       (trivializationAt E (TangentSpace I) c).source :=
     (trivializationAt E (TangentSpace I) c).contMDiffOn
   have h2 := he.comp h1 (fun x hx => by
     refine ((trivializationAt E (TangentSpace I) c).mem_source).mpr ?_
-    rw [baseSet_eq_source_S15]
+    rw [baseSet_eq_source]
     exact (extChartAt I c).map_target hx)
   have h3 := contMDiff_snd.comp_contMDiffOn h2
   exact contMDiffOn_iff_contDiffOn.mp h3
 
-theorem scaledExp_coord_S15 (c : M) (X : ∀ y : M, TangentSpace I y) (μ : ℝ) {x : E}
+theorem scaledExp_coord (c : M) (X : ∀ y : M, TangentSpace I y) (μ : ℝ) {x : E}
     (hx : x ∈ (extChartAt I c).target) :
-    scaledExp_S15 g hEnorm X μ ((extChartAt I c).symm x) =
-      chartExp_S15 g hEnorm c ((extChartAt I c).symm x, μ • coordSec_S15 c X x) := by
+    scaledExp g hEnorm X μ ((extChartAt I c).symm x) =
+      chartExp g hEnorm c ((extChartAt I c).symm x, μ • coordSec c X x) := by
   set p := (extChartAt I c).symm x with hp
   have hpb : p ∈ (trivializationAt E (TangentSpace I) c).baseSet := by
-    rw [baseSet_eq_source_S15]; exact (extChartAt I c).map_target hx
-  have hcoord : coordSec_S15 c X x = (trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ p (X p) := by
+    rw [baseSet_eq_source]; exact (extChartAt I c).map_target hx
+  have hcoord : coordSec c X x = (trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ p (X p) := by
     rw [Bundle.Trivialization.continuousLinearMapAt_apply_of_mem ℝ (trivializationAt E (TangentSpace I) c) hpb]; rfl
-  simp only [chartExp_S15, scaledExp_S15]
+  simp only [chartExp, scaledExp]
   rw [hcoord, ← map_smul, Bundle.Trivialization.symmL_continuousLinearMapAt _ hpb]
 
-theorem scaledExp_ext_S15 (c : M) (X : ∀ y : M, TangentSpace I y) (μ : ℝ) {x : E}
+theorem scaledExp_ext (c : M) (X : ∀ y : M, TangentSpace I y) (μ : ℝ) {x : E}
     (hx : x ∈ (extChartAt I c).target) :
-    extChartAt I c (scaledExp_S15 g hEnorm X μ ((extChartAt I c).symm x)) =
-      chartPsi_S15 g hEnorm c (x, μ • coordSec_S15 c X x) := by
-  rw [scaledExp_coord_S15 g hEnorm c X μ hx]; rfl
+    extChartAt I c (scaledExp g hEnorm X μ ((extChartAt I c).symm x)) =
+      chartPsi g hEnorm c (x, μ • coordSec c X x) := by
+  rw [scaledExp_coord g hEnorm c X μ hx]; rfl
 
-theorem contMDiff_scaledExp_fam_S15 (X : ∀ y : M, TangentSpace I y)
-    (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) (μ : ℝ) :
-    ContMDiff I I ∞ (scaledExp_S15 g hEnorm X μ) :=
-  contMDiff_scaledExp_S15 g hEnorm (secBundle_S15 X) (fun _ => μ) hX contMDiff_const
+theorem contMDiff_scaledExp_fam (X : ∀ y : M, TangentSpace I y)
+    (hX : ContMDiff I I.tangent ∞ (secBundle X)) (μ : ℝ) :
+    ContMDiff I I ∞ (scaledExp g hEnorm X μ) :=
+  contMDiff_scaledExp g hEnorm (secBundle X) (fun _ => μ) hX contMDiff_const
 
-theorem fderiv_injective_of_close_S15 {L : E →L[ℝ] E}
+theorem fderiv_injective_of_close {L : E →L[ℝ] E}
     (hLb : ‖L - ContinuousLinearMap.id ℝ E‖ ≤ 1 / 2) : Function.Injective L := by
   rw [injective_iff_map_eq_zero]
   intro v hv
@@ -168,23 +168,23 @@ theorem fderiv_injective_of_close_S15 {L : E →L[ℝ] E}
   have : ‖v‖ ≤ 0 := by linarith
   exact norm_le_zero_iff.mp this
 
-theorem scaledExp_immersion_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
-    (hX : ContMDiff I I.tangent ∞ (secBundle_S15 X)) (μ : ℝ) {x : E}
+theorem scaledExp_immersion (c : M) (X : ∀ y : M, TangentSpace I y)
+    (hX : ContMDiff I I.tangent ∞ (secBundle X)) (μ : ℝ) {x : E}
     (hx : x ∈ (extChartAt I c).target) {L : E →L[ℝ] E}
-    (hL : HasFDerivAt (fun y => chartPsi_S15 g hEnorm c (y, μ • coordSec_S15 c X y)) L x)
+    (hL : HasFDerivAt (fun y => chartPsi g hEnorm c (y, μ • coordSec c X y)) L x)
     (hLb : ‖L - ContinuousLinearMap.id ℝ E‖ ≤ 1 / 2)
-    (hq : scaledExp_S15 g hEnorm X μ ((extChartAt I c).symm x) ∈ (extChartAt I c).source) :
-    Function.Injective (mfderiv I I (scaledExp_S15 g hEnorm X μ) ((extChartAt I c).symm x)) := by
+    (hq : scaledExp g hEnorm X μ ((extChartAt I c).symm x) ∈ (extChartAt I c).source) :
+    Function.Injective (mfderiv I I (scaledExp g hEnorm X μ) ((extChartAt I c).symm x)) := by
   set p := (extChartAt I c).symm x with hp
-  set F := scaledExp_S15 g hEnorm X μ with hF
+  set F := scaledExp g hEnorm X μ with hF
   have hpS : p ∈ (extChartAt I c).source := (extChartAt I c).map_target hx
   have hFd : MDifferentiableAt I I F p :=
-    ((contMDiff_scaledExp_fam_S15 g hEnorm X hX μ) p).mdifferentiableAt (by simp)
+    ((contMDiff_scaledExp_fam g hEnorm X hX μ) p).mdifferentiableAt (by simp)
   have hqS : F p ∈ (chartAt H c).source := by rwa [extChartAt_source] at hq
   have hpS' : p ∈ (chartAt H c).source := by rwa [extChartAt_source] at hpS
   have hextq : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I c) (F p) := mdifferentiableAt_extChartAt hqS
   have hextp : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I c) p := mdifferentiableAt_extChartAt hpS'
-  set G : E → E := fun y => chartPsi_S15 g hEnorm c (y, μ • coordSec_S15 c X y) with hG
+  set G : E → E := fun y => chartPsi g hEnorm c (y, μ • coordSec c X y) with hG
   have hextpx : extChartAt I c p = x := (extChartAt I c).right_inv hx
   have hLd : HasFDerivAt G L (extChartAt I c p) := by rw [hextpx]; exact hL
   have hGd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) G (extChartAt I c p) := hLd.differentiableAt.mdifferentiableAt
@@ -193,7 +193,7 @@ theorem scaledExp_immersion_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
     mfderiv_comp p hextq hFd
   have hev : (fun y => extChartAt I c (F y)) =ᶠ[𝓝 p] (G ∘ extChartAt I c) := by
     filter_upwards [(isOpen_extChartAt_source (I := I) c).mem_nhds hpS] with y hy
-    have := scaledExp_ext_S15 g hEnorm c X μ (x := extChartAt I c y) ((extChartAt I c).map_source hy)
+    have := scaledExp_ext g hEnorm c X μ (x := extChartAt I c y) ((extChartAt I c).map_source hy)
     rw [(extChartAt I c).left_inv hy] at this
     exact this
   have h2 : mfderiv I 𝓘(ℝ, E) (fun y => extChartAt I c (F y)) p =
@@ -207,12 +207,12 @@ theorem scaledExp_immersion_S15 (c : M) (X : ∀ y : M, TangentSpace I y)
   have hinj2 : Function.Injective
       ((mfderiv I 𝓘(ℝ, E) (extChartAt I c) (F p)).comp (mfderiv I I F p)) := by
     rw [h1.symm.trans h2, hGm]
-    exact (fderiv_injective_of_close_S15 hLb).comp hinj1
+    exact (fderiv_injective_of_close hLb).comp hinj1
   exact Function.Injective.of_comp hinj2
 
 end Complete
 
-structure CkAtlas_S15 (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
+structure CkAtlas (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] where
   n : ℕ
   ctr : Fin n → M
@@ -220,18 +220,18 @@ structure CkAtlas_S15 (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpa
   closedBall_sub : ∀ i, closedBall (extChartAt I (ctr i) (ctr i)) (rad i) ⊆
     (extChartAt I (ctr i)).target
 
-def CkAtlas_S15.U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    (A : CkAtlas_S15 I M) (i : Fin A.n) : Set M :=
+def CkAtlas.U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    (A : CkAtlas I M) (i : Fin A.n) : Set M :=
   (extChartAt I (A.ctr i)).source ∩
     extChartAt I (A.ctr i) ⁻¹' ball (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i)
 
-def CkAtlas_S15.cover {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] (A : CkAtlas_S15 I M) : Set M := ⋃ i, A.U i
+def CkAtlas.cover {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] (A : CkAtlas I M) : Set M := ⋃ i, A.U i
 
-theorem CkAtlas_S15.isOpen_U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] (A : CkAtlas_S15 I M) (i : Fin A.n) : IsOpen (A.U i) :=
+theorem CkAtlas.isOpen_U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] (A : CkAtlas I M) (i : Fin A.n) : IsOpen (A.U i) :=
   by
-    unfold CkAtlas_S15.U
+    unfold CkAtlas.U
     rw [extChartAt_source]
     exact isOpen_extChartAt_preimage (I := I) (A.ctr i) isOpen_ball
 
@@ -243,24 +243,24 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-def CkSmall_S15 (A : CkAtlas_S15 I M) (X : ∀ y : M, TangentSpace I y) (k : ℕ) (ε : ℝ) : Prop :=
+def CkSmall (A : CkAtlas I M) (X : ∀ y : M, TangentSpace I y) (k : ℕ) (ε : ℝ) : Prop :=
   ∀ i, ∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
-    tanLen_S15 g (secBundle_S15 X ((extChartAt I (A.ctr i)).symm x)) < ε ∧
-    ∀ j ≤ k, ‖iteratedFDeriv ℝ j (coordSec_S15 (A.ctr i) X) x‖ < ε
+    tanLen g (secBundle X ((extChartAt I (A.ctr i)).symm x)) < ε ∧
+    ∀ j ≤ k, ‖iteratedFDeriv ℝ j (coordSec (A.ctr i) X) x‖ < ε
 
-theorem edist_scaledExp_le_S15 (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) :
-    Manifold.riemannianEDist I p (scaledExp_S15 g hEnorm X μ p) ≤
-      ENNReal.ofReal (|μ| * tanLen_S15 g (secBundle_S15 X p)) := by
+theorem edist_scaledExp_le (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) :
+    Manifold.riemannianEDist I p (scaledExp g hEnorm X μ p) ≤
+      ENNReal.ofReal (|μ| * tanLen g (secBundle X p)) := by
   have h := intrinsicGeodesic_riemannianEDist_le_radius (I := I) g hEnorm p (μ • X p)
     (t := 1) zero_le_one
-  have h2 : tanLen_S15 g (⟨p, μ • X p⟩ : TangentBundle I M) =
-      |μ| * tanLen_S15 g (secBundle_S15 X p) := tanLen_smul_S15 g p μ (X p)
+  have h2 : tanLen g (⟨p, μ • X p⟩ : TangentBundle I M) =
+      |μ| * tanLen g (secBundle X p) := tanLen_smul g p μ (X p)
   rw [mul_one] at h
-  simp only [scaledExp_S15, expMapIntrinsic_def]
+  simp only [scaledExp, expMapIntrinsic_def]
   refine h.trans (le_of_eq ?_)
   rw [← h2]; rfl
 
-theorem lebesgue_riemannian_S15 [RegularSpace M] {ι : Type*} {D : Set M} (hD : IsCompact D)
+theorem lebesgue_riemannian [RegularSpace M] {ι : Type*} {D : Set M} (hD : IsCompact D)
     {U : ι → Set M} (hU : ∀ i, IsOpen (U i)) (hDU : D ⊆ ⋃ i, U i) :
     ∃ δ : ℝ≥0∞, 0 < δ ∧ ∀ p ∈ D, ∀ q : M, Manifold.riemannianEDist I p q < δ →
       ∃ i, p ∈ U i ∧ q ∈ U i := by
@@ -289,39 +289,39 @@ theorem lebesgue_riemannian_S15 [RegularSpace M] {ι : Type*} {D : Set M} (hD : 
         _ < c x / 2 + c x / 2 := ENNReal.add_lt_add hpx (lt_of_lt_of_le hpq hle)
         _ = c x := ENNReal.add_halves _
 
-theorem exists_pos_forall_le_fin_S15 (n : ℕ) (e : Fin n → ℝ) (he : ∀ i, 0 < e i) :
+theorem exists_pos_forall_le_fin (n : ℕ) (e : Fin n → ℝ) (he : ∀ i, 0 < e i) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, ρ ≤ e i := by
-  obtain ⟨ρ, hρ, h⟩ := exists_pos_le_finset_S15 (Finset.univ : Finset (Fin n)) e he
+  obtain ⟨ρ, hρ, h⟩ := exists_pos_le_finset (Finset.univ : Finset (Fin n)) e he
   exact ⟨ρ, hρ, fun i => h i (Finset.mem_univ i)⟩
 
-theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompact D)
+theorem transfer_family_good (A : CkAtlas I M) {D : Set M} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ X : (∀ y : M, TangentSpace I y),
-      ContMDiff I I.tangent ∞ (secBundle_S15 X) → CkSmall_S15 g A X 1 ε →
+      ContMDiff I I.tangent ∞ (secBundle X) → CkSmall g A X 1 ε →
       ∀ μ : ℝ, |μ| ≤ 2 →
-        (∀ p ∈ A.cover, Function.Injective (mfderiv I I (scaledExp_S15 g hEnorm X μ) p)) ∧
-        InjOn (scaledExp_S15 g hEnorm X μ) D := by
+        (∀ p ∈ A.cover, Function.Injective (mfderiv I I (scaledExp g hEnorm X μ) p)) ∧
+        InjOn (scaledExp g hEnorm X μ) D := by
   have hcalc : ∀ i : Fin A.n, ∃ e : ℝ, 0 < e ∧ ∀ cc : E → E,
       ContDiffOn ℝ 1 cc (extChartAt I (A.ctr i)).target →
       (∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
         ‖cc x‖ ≤ e ∧ ‖fderiv ℝ cc x‖ ≤ e) → ∀ μ : ℝ, |μ| ≤ 2 →
       (∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
-        (x, μ • cc x) ∈ chartDom_S15 g hEnorm (I := I) (A.ctr i)) ∧
+        (x, μ • cc x) ∈ chartDom g hEnorm (I := I) (A.ctr i)) ∧
       (∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i), ∃ L : E →L[ℝ] E,
-        HasFDerivAt (fun y => chartPsi_S15 g hEnorm (A.ctr i) (y, μ • cc y)) L x ∧
+        HasFDerivAt (fun y => chartPsi g hEnorm (A.ctr i) (y, μ • cc y)) L x ∧
           ‖L - ContinuousLinearMap.id ℝ E‖ ≤ 1 / 2) ∧
       (∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
         ∀ y ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
-        ‖x - y‖ ≤ 2 * ‖chartPsi_S15 g hEnorm (A.ctr i) (x, μ • cc x) -
-          chartPsi_S15 g hEnorm (A.ctr i) (y, μ • cc y)‖) := fun i =>
-    calc_C1_small_S15 (chartDom_isOpen_S15 g hEnorm (A.ctr i)) (isOpen_extChartAt_target (A.ctr i))
-      ((chartPsi_contDiffOn_S15 g hEnorm (A.ctr i)).of_le (by exact_mod_cast le_top))
-      (A.closedBall_sub i) (fun x hx => chartPsi_zero_S15 g hEnorm (A.ctr i) hx)
-      (fun x hx => chartDom_zero_S15 g hEnorm (A.ctr i) hx)
+        ‖x - y‖ ≤ 2 * ‖chartPsi g hEnorm (A.ctr i) (x, μ • cc x) -
+          chartPsi g hEnorm (A.ctr i) (y, μ • cc y)‖) := fun i =>
+    calc_C1_small (chartDom_isOpen g hEnorm (A.ctr i)) (isOpen_extChartAt_target (A.ctr i))
+      ((chartPsi_contDiffOn g hEnorm (A.ctr i)).of_le (by exact_mod_cast le_top))
+      (A.closedBall_sub i) (fun x hx => chartPsi_zero g hEnorm (A.ctr i) hx)
+      (fun x hx => chartDom_zero g hEnorm (A.ctr i) hx)
   choose e he hcalc using hcalc
-  obtain ⟨ε0, hε0, hε0le⟩ := exists_pos_forall_le_fin_S15 A.n e he
-  obtain ⟨δ, hδ, hleb⟩ := lebesgue_riemannian_S15 (I := I) hD (fun i => A.isOpen_U i)
-    (by simpa [CkAtlas_S15.cover] using hDA)
+  obtain ⟨ε0, hε0, hε0le⟩ := exists_pos_forall_le_fin A.n e he
+  obtain ⟨δ, hδ, hleb⟩ := lebesgue_riemannian (I := I) hD (fun i => A.isOpen_U i)
+    (by simpa [CkAtlas.cover] using hDA)
   obtain ⟨δ0, hδ0, hδ0le⟩ : ∃ δ0 : ℝ, 0 < δ0 ∧ ENNReal.ofReal δ0 ≤ δ := by
     rcases eq_top_or_lt_top δ with h | h
     · exact ⟨1, one_pos, by simp [h]⟩
@@ -333,18 +333,18 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
   have hε1 : ε ≤ ε0 := min_le_left _ _
   have hε2 : ε ≤ δ0 / 8 := min_le_right _ _
   have hcoord : ∀ i, ∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i),
-      ‖coordSec_S15 (A.ctr i) X x‖ ≤ e i ∧ ‖fderiv ℝ (coordSec_S15 (A.ctr i) X) x‖ ≤ e i := by
+      ‖coordSec (A.ctr i) X x‖ ≤ e i ∧ ‖fderiv ℝ (coordSec (A.ctr i) X) x‖ ≤ e i := by
     intro i x hx
     have h0 := (hsmall i x hx).2 0 (by norm_num)
     have h1 := (hsmall i x hx).2 1 le_rfl
     rw [norm_iteratedFDeriv_zero] at h0
-    have h1' : ‖fderiv ℝ (coordSec_S15 (A.ctr i) X) x‖ < ε := by
-      have := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := coordSec_S15 (A.ctr i) X) (x := x) (n := 0)
+    have h1' : ‖fderiv ℝ (coordSec (A.ctr i) X) x‖ < ε := by
+      have := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := coordSec (A.ctr i) X) (x := x) (n := 0)
       rw [norm_iteratedFDeriv_zero] at this
       rw [this]; exact h1
     exact ⟨(h0.trans_le (hε1.trans (hε0le i))).le, (h1'.trans_le (hε1.trans (hε0le i))).le⟩
-  have hres := fun i => hcalc i (coordSec_S15 (A.ctr i) X)
-    ((coordSec_contDiffOn_S15 (A.ctr i) X hX).of_le (by exact_mod_cast le_top)) (hcoord i) μ hμ
+  have hres := fun i => hcalc i (coordSec (A.ctr i) X)
+    ((coordSec_contDiffOn (A.ctr i) X hX).of_le (by exact_mod_cast le_top)) (hcoord i) μ hμ
   constructor
   · intro p hp
     obtain ⟨i, hpi⟩ := mem_iUnion.mp hp
@@ -355,11 +355,11 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
     have hxT : x ∈ (extChartAt I (A.ctr i)).target := (extChartAt I (A.ctr i)).map_source hpS
     have hpx : (extChartAt I (A.ctr i)).symm x = p := (extChartAt I (A.ctr i)).left_inv hpS
     obtain ⟨L, hL, hLb⟩ := (hres i).2.1 x hxb
-    have hq : scaledExp_S15 g hEnorm X μ ((extChartAt I (A.ctr i)).symm x) ∈
+    have hq : scaledExp g hEnorm X μ ((extChartAt I (A.ctr i)).symm x) ∈
         (extChartAt I (A.ctr i)).source := by
-      rw [scaledExp_coord_S15 g hEnorm _ X μ hxT]
+      rw [scaledExp_coord g hEnorm _ X μ hxT]
       exact ((hres i).1 x hxb).2
-    have := scaledExp_immersion_S15 g hEnorm (A.ctr i) X hX μ hxT hL hLb hq
+    have := scaledExp_immersion g hEnorm (A.ctr i) X hX μ hxT hL hLb hq
     rwa [hpx] at this
   · intro p hpD q hqD hpq
     have hpA := hDA hpD
@@ -367,7 +367,7 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
     have hqA := hDA hqD
     obtain ⟨j2, hqj2⟩ := mem_iUnion.mp hqA
     have hlen : ∀ (k : Fin A.n) (y : M), y ∈ A.U k →
-        Manifold.riemannianEDist I y (scaledExp_S15 g hEnorm X μ y) ≤ ENNReal.ofReal (2 * ε) := by
+        Manifold.riemannianEDist I y (scaledExp g hEnorm X μ y) ≤ ENNReal.ofReal (2 * ε) := by
       intro k y hyk
       have hxb : extChartAt I (A.ctr k) y ∈
           closedBall (extChartAt I (A.ctr k) (A.ctr k)) (A.rad k) :=
@@ -375,14 +375,14 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
       have h1 := (hsmall k _ hxb).1
       have hli := (extChartAt I (A.ctr k)).left_inv hyk.1
       rw [hli] at h1
-      have hm : |μ| * tanLen_S15 g (secBundle_S15 X y) ≤ 2 * ε :=
+      have hm : |μ| * tanLen g (secBundle X y) ≤ 2 * ε :=
         mul_le_mul hμ h1.le (Real.sqrt_nonneg _) (by norm_num)
-      exact (edist_scaledExp_le_S15 g hEnorm X μ y).trans (ENNReal.ofReal_le_ofReal hm)
+      exact (edist_scaledExp_le g hEnorm X μ y).trans (ENNReal.ofReal_le_ofReal hm)
     have hd : Manifold.riemannianEDist I p q < δ := by
       have h4 : Manifold.riemannianEDist I p q ≤ ENNReal.ofReal (2 * ε) + ENNReal.ofReal (2 * ε) := by
         have htri : Manifold.riemannianEDist I p q ≤
-            Manifold.riemannianEDist I p (scaledExp_S15 g hEnorm X μ p) +
-              Manifold.riemannianEDist I (scaledExp_S15 g hEnorm X μ p) q :=
+            Manifold.riemannianEDist I p (scaledExp g hEnorm X μ p) +
+              Manifold.riemannianEDist I (scaledExp g hEnorm X μ p) q :=
           Manifold.riemannianEDist_triangle
         refine htri.trans ?_
         refine add_le_add (hlen j p hpj) ?_
@@ -400,16 +400,16 @@ theorem transfer_family_good_S15 (A : CkAtlas_S15 I M) {D : Set M} (hD : IsCompa
       (extChartAt I (A.ctr i)).map_source hpi.1
     have hTq : extChartAt I (A.ctr i) q ∈ (extChartAt I (A.ctr i)).target :=
       (extChartAt I (A.ctr i)).map_source hqi.1
-    have hep := scaledExp_ext_S15 g hEnorm (A.ctr i) X μ hTp
-    have heq2 := scaledExp_ext_S15 g hEnorm (A.ctr i) X μ hTq
+    have hep := scaledExp_ext g hEnorm (A.ctr i) X μ hTp
+    have heq2 := scaledExp_ext g hEnorm (A.ctr i) X μ hTq
     have hli1 := (extChartAt I (A.ctr i)).left_inv hpi.1
     have hli2 := (extChartAt I (A.ctr i)).left_inv hqi.1
     rw [hli1] at hep
     rw [hli2] at heq2
-    have hGeq : chartPsi_S15 g hEnorm (A.ctr i)
-          (extChartAt I (A.ctr i) p, μ • coordSec_S15 (A.ctr i) X (extChartAt I (A.ctr i) p)) =
-        chartPsi_S15 g hEnorm (A.ctr i)
-          (extChartAt I (A.ctr i) q, μ • coordSec_S15 (A.ctr i) X (extChartAt I (A.ctr i) q)) := by
+    have hGeq : chartPsi g hEnorm (A.ctr i)
+          (extChartAt I (A.ctr i) p, μ • coordSec (A.ctr i) X (extChartAt I (A.ctr i) p)) =
+        chartPsi g hEnorm (A.ctr i)
+          (extChartAt I (A.ctr i) q, μ • coordSec (A.ctr i) X (extChartAt I (A.ctr i) q)) := by
       rw [← hep, ← heq2, hpq]
     have hb := (hres i).2.2 _ hxp _ hxq
     rw [hGeq, sub_self, norm_zero, mul_zero] at hb

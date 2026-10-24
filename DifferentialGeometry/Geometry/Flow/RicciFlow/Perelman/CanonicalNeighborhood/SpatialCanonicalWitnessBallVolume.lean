@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentBallVolume
 import DifferentialGeometry.Geometry.Neck.BallVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

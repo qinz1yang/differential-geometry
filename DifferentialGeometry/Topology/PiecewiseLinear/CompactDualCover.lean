@@ -13,7 +13,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem compact_cut_primary_cover {K : Geometry.SimplicialComplex ℝ E3}
     (hcoface : ∀ s ∈ K.faces, ∃ t ∈ K.faces, s ⊆ t ∧ t.card = 4) (N : Set E3) :
-    N ∪ (⋃ t : Section34CompactSimplexIndex K 4,
+    N ∪ (⋃ t : CompactSimplexIndex K 4,
       closure (convexHull ℝ (t.1 : Set E3) \ N)) = K.space ∪ N := by
   classical
   apply Subset.antisymm
@@ -35,7 +35,7 @@ theorem IsCombinatorialManifoldWithBoundary.compact_dual_cut_cover
     (hK : IsCombinatorialManifoldWithBoundary 3 K) :
     let L := restrict K (section34CompactGraphSkeleton K)
     let N := ⋃ v ∈ K.vertices, (graphDualCell M L v).space
-    N ∪ (⋃ t : Section34CompactSimplexIndex K 4,
+    N ∪ (⋃ t : CompactSimplexIndex K 4,
       closure (convexHull ℝ (t.1 : Set E3) \ N)) = K.space ∪ N := by
   dsimp only
   exact compact_cut_primary_cover (fun _ hs => hK.exists_face_superset_card_eq hs) _

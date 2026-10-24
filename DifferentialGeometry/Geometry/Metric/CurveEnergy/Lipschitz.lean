@@ -4,6 +4,7 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
 
 section
 
@@ -14,38 +15,6 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem norm_sub_sq_le_length_mul_integral_deriv_sq
-    {ν : ℝ → ℝ} {C : ℝ≥0} (hν : LipschitzWith C ν) {a b : ℝ} (hab : a ≤ b) :
-    ‖ν b - ν a‖ ^ 2 ≤ (b - a) * ∫ t in Icc a b, ‖deriv ν t‖ ^ 2 := by
-  let μ : Measure ℝ := volume.restrict (Icc a b)
-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr isCompact_Icc.measure_lt_top.ne
-  have hd : MemLp (deriv ν) 2 μ := MemLp.of_bound (aestronglyMeasurable_deriv ν _) C
-    (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hν)
-  have hac := hν.lipschitzOnWith.absolutelyContinuousOnInterval (a := a) (b := b)
-  have hnorm : ‖ν b - ν a‖ ≤ ∫ t, ‖deriv ν t‖ ∂μ := by
-    rw [← hac.integral_deriv_eq_sub]
-    calc
-      _ ≤ ∫ t in uIoc a b, ‖deriv ν t‖ := intervalIntegral.norm_integral_le_integral_norm_uIoc
-      _ = ∫ t, ‖deriv ν t‖ ∂μ := by
-        rw [uIoc_of_le hab]
-        exact integral_Icc_eq_integral_Ioc.symm
-  have hholder : (∫ t, ‖deriv ν t‖ ∂μ) ≤
-      Real.sqrt (b - a) * Real.sqrt (∫ t, ‖deriv ν t‖ ^ 2 ∂μ) := by
-    have h := integral_mul_norm_le_Lp_mul_Lq (μ := μ) Real.HolderConjugate.two_two
-      (f := fun _ : ℝ => (1 : ℝ)) (g := fun t => ‖deriv ν t‖)
-      (by simpa using (memLp_const (p := 2) (μ := μ) (1 : ℝ)))
-      (by simpa using hd.norm)
-    simpa only [norm_one, norm_norm, one_mul, one_pow, integral_const, Measure.real, μ,
-      Measure.restrict_apply_univ, Real.volume_Icc,
-      ENNReal.toReal_ofReal (sub_nonneg.mpr hab), smul_eq_mul, mul_one,
-      Real.one_rpow, Real.rpow_two, ← Real.sqrt_eq_rpow] using h
-  have hnonneg : 0 ≤ ∫ t, ‖deriv ν t‖ ^ 2 ∂μ := integral_nonneg fun _ => sq_nonneg _
-  calc
-    ‖ν b - ν a‖ ^ 2 ≤
-        (Real.sqrt (b - a) * Real.sqrt (∫ t, ‖deriv ν t‖ ^ 2 ∂μ)) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) (hnorm.trans hholder) 2
-    _ = _ := by rw [mul_pow, Real.sq_sqrt (sub_nonneg.mpr hab), Real.sq_sqrt hnonneg]
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -88,7 +57,7 @@ theorem riemannianEDistOf_toReal_sq_le_interval_energy
   have hcompare : (∫ t in Icc a b, ‖deriv ν t‖ ^ 2) ≤
       ∫ t in Icc a b, (riemannianCurveSpeed g γ t) ^ 2 :=
     integral_mono_ae hd.norm.integrable_sq henergy (ae_restrict_of_ae hder)
-  have hscalar := norm_sub_sq_le_length_mul_integral_deriv_sq hν hab
+  have hscalar := DifferentialGeometry.Analysis.norm_sub_sq_le_length_mul_integral_deriv_sq hν hab
   rw [hνa, sub_zero, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg] at hscalar
   have hdist : ν b = (riemannianEDistOf g (γ a) (γ b)).toReal := by
     change (edist (γ b) (γ a)).toReal = (edist (γ a) (γ b)).toReal

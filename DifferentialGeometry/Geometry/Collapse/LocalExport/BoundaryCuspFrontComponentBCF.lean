@@ -17,7 +17,7 @@ section Generic
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem eq_connectedComponentIn_of_closed_split_BCF {H Q F : Set X} (hHc : IsClosed H)
+theorem eq_connectedComponentIn_of_closed_split {H Q F : Set X} (hHc : IsClosed H)
     (hQc : IsClosed Q) (hHQ : Disjoint H Q) (hH : IsPreconnected H) (hHF : H ⊆ F)
     (hF : F ⊆ H ∪ Q) {p : X} (hp : p ∈ H) : H = connectedComponentIn F p := by
   refine Subset.antisymm (hH.subset_connectedComponentIn hp hHF) ?_
@@ -29,13 +29,13 @@ theorem eq_connectedComponentIn_of_closed_split_BCF {H Q F : Set X} (hHc : IsClo
   · exact h
   · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
 
-theorem relInterior_subset_BCF {Y Z : Set X} : relInterior_BIF Y Z ⊆ Z := fun x hx => by
-  obtain ⟨hxY, O, -, hxO, hO⟩ := mem_relInterior_iff_BCF.mp hx
+theorem relInterior_subset {Y Z : Set X} : relInterior Y Z ⊆ Z := fun x hx => by
+  obtain ⟨hxY, O, -, hxO, hO⟩ := mem_relInterior_iff.mp hx
   exact hO ⟨hxO, hxY⟩
 
-theorem isClosed_sdiff_relInterior_BCF {M : Set X} (hM : IsClosed M) (A : Set X) :
-    IsClosed (M \ relInterior_BIF M A) := by
-  have h : M \ relInterior_BIF M A = Subtype.val '' (interior (Subtype.val ⁻¹' A : Set M))ᶜ := by
+theorem isClosed_sdiff_relInterior {M : Set X} (hM : IsClosed M) (A : Set X) :
+    IsClosed (M \ relInterior M A) := by
+  have h : M \ relInterior M A = Subtype.val '' (interior (Subtype.val ⁻¹' A : Set M))ᶜ := by
     ext x
     constructor
     · rintro ⟨hxM, hx⟩
@@ -47,8 +47,8 @@ theorem isClosed_sdiff_relInterior_BCF {M : Set X} (hM : IsClosed M) (A : Set X)
   rw [h]
   exact hM.isClosedEmbedding_subtypeVal.isClosedMap _ isOpen_interior.isClosed_compl
 
-theorem frontier_remainder_subset_BCF {M P : Set X} (hM : IsClosed M) (hP : IsClosed P) :
-    frontier (M \ relInterior_BIF M P) ⊆ frontier M ∪ P := by
+theorem frontier_remainder_subset {M P : Set X} (hM : IsClosed M) (hP : IsClosed P) :
+    frontier (M \ relInterior M P) ⊆ frontier M ∪ P := by
   intro x hx
   by_contra hne
   rw [mem_union, not_or] at hne
@@ -61,7 +61,7 @@ theorem frontier_remainder_subset_BCF {M P : Set X} (hM : IsClosed M) (hP : IsCl
   rw [mem_interior]
   refine ⟨interior M ∩ Pᶜ, ?_, isOpen_interior.inter hP.isOpen_compl, hxi, hxP⟩
   intro y hy
-  exact ⟨interior_subset hy.1, fun hr => hy.2 (relInterior_subset_BCF hr)⟩
+  exact ⟨interior_subset hy.1, fun hr => hy.2 (relInterior_subset hr)⟩
 
 end Generic
 
@@ -72,8 +72,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -83,55 +83,55 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM}
 
-namespace BoundaryActualZeroDomains_BIFc
+namespace BoundaryZeroDomains
 
-variable {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+variable {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-theorem isClosed_slimPieceOf_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
-    {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
-    (hK : IsCompact Kset) (hKB : Kset ⊆ Bs.base 2) : IsClosed (Bs.slimPieceOf_BIFc Kset) := by
-  have heq : Bs.slimPieceOf_BIFc Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.M₁_BIFc := by
+theorem isClosed_slimPieceOf (Z : BoundaryZeroDomains C Bs)
+    {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
+    (hK : IsCompact Kset) (hKB : Kset ⊆ Bs.base 2) : IsClosed (Bs.slimPieceOf Kset) := by
+  have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.M₁_BIFc := by
     ext q
     constructor
     · intro hq
-      exact ⟨⟨hq.1, hq.2.1⟩, Z.slimPieceOf_subset_M₁_BIF Kset hq⟩
+      exact ⟨⟨hq.1, hq.2.1⟩, Z.slimPieceOf_subset_M₁ Kset hq⟩
     · rintro ⟨⟨hqX, hqK⟩, hqM⟩
       exact ⟨hqX, hqK, q, ⟨hqM, hqX⟩, rfl⟩
   rw [heq]
-  exact ((Bs.proper 2 Kset hKB hK).inter_right C.isClosed_M₁_BCF).isClosed
+  exact ((Bs.proper 2 Kset hKB hK).inter_right C.isClosed_M₁).isClosed
 
-end BoundaryActualZeroDomains_BIFc
+end BoundaryZeroDomains
 
 variable {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem isConnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem isConnected_cuspFront {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    IsConnected (C.toChain.cuspFront_BIF i) := by
-  have hcomp := (C.bcg06_on_boundary_chain_BGR hrd hrd4 hrdc hprem hθ).1 i
-  have hfc : C.toChain.cuspFront_BIF i ⊆ C.toChain.cuspCore_BIF i := by
+    IsConnected (C.toChain.cuspFront i) := by
+  have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1 i
+  have hfc : C.toChain.cuspFront i ⊆ C.toChain.cuspCore i := by
     have h := hcomp.compact_core.isClosed.frontier_subset
     rw [hcomp.relative_frontier_eq] at h
     exact h
   obtain ⟨cs, hcs⟩ := hcomp.labelled_smooth_product
   let _ := cs
   obtain ⟨-, -, -, D, -, hD1⟩ := hcs
-  have hset : C.toChain.cuspFront_BIF i =
-      (fun p => ((D p : C.toChain.cuspCore_BIF i) : W.Carrier)) '' {p | (p.2 : ℝ) = 1} := by
+  have hset : C.toChain.cuspFront i =
+      (fun p => ((D p : C.toChain.cuspCore i) : W.Carrier)) '' {p | (p.2 : ℝ) = 1} := by
     ext x
     constructor
     · intro hx
       obtain ⟨p, hp⟩ := D.surjective ⟨x, hfc hx⟩
-      have hp' : ((D p : C.toChain.cuspCore_BIF i) : W.Carrier) = x := congrArg Subtype.val hp
+      have hp' : ((D p : C.toChain.cuspCore i) : W.Carrier) = x := congrArg Subtype.val hp
       exact ⟨p, (hD1 p).mp (by rw [hp']; exact hx), hp'⟩
     · rintro ⟨p, hp, rfl⟩
       exact (hD1 p).mpr hp
@@ -149,49 +149,49 @@ theorem isConnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 100
     exact isConnected_univ.prod isConnected_singleton
   exact hP.image _ (continuous_subtype_val.comp D.continuous).continuousOn
 
-theorem isPreconnected_cuspFront_BCF {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem isPreconnected_cuspFront {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    IsPreconnected (C.toChain.cuspFront_BIF i) :=
-  (C.isConnected_cuspFront_BCF hrd hrd4 hrdc hprem hθ i).isPreconnected
+    IsPreconnected (C.toChain.cuspFront i) :=
+  (C.isConnected_cuspFront hrd hrd4 hrdc hprem hθ i).isPreconnected
 
-theorem cuspFront_split_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem cuspFront_split {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100)
-    {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
-    (hK : BoundarySlimCut_BIFc Bs Kset) (i : Fin S.packet.cusp.count)
-    (hi : C.toChain.cuspFront_BIF i ∩ Bs.source 2 = ∅) :
-    ∃ Q : Set W.Carrier, IsClosed Q ∧ Disjoint (C.toChain.cuspFront_BIF i) Q ∧
-      Bs.slimPieceOf_BIFc Kset ⊆ Q ∧
-      C.toChain.cuspFront_BIF i ⊆ frontier (Bs.M₂Of_BIFc Kset) ∧
-      frontier (Bs.M₂Of_BIFc Kset) ⊆ C.toChain.cuspFront_BIF i ∪ Q := by
-  have hF4c := C.frontier_M₁_eq_iUnion_sum_BGR Z hrd hrd4 hrdc hprem hθ
-  obtain ⟨hcl, hdisj⟩ := C.faceFront_closed_disjoint_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4
+    {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
+    (hK : BoundarySlimCut Bs Kset) (i : Fin S.packet.cusp.count)
+    (hi : C.toChain.cuspFront i ∩ Bs.source 2 = ∅) :
+    ∃ Q : Set W.Carrier, IsClosed Q ∧ Disjoint (C.toChain.cuspFront i) Q ∧
+      Bs.slimPieceOf Kset ⊆ Q ∧
+      C.toChain.cuspFront i ⊆ frontier (Bs.M₂Of Kset) ∧
+      frontier (Bs.M₂Of Kset) ⊆ C.toChain.cuspFront i ∪ Q := by
+  have hF4c := C.frontier_M₁_eq_iUnion_sum Z hrd hrd4 hrdc hprem hθ
+  obtain ⟨hcl, hdisj⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4
     hrdc hprem hθ
-  have hSc : IsClosed (Bs.slimPieceOf_BIFc Kset) :=
-    Z.isClosed_slimPieceOf_BCF hK.isCompact hK.subset_base
-  have hHc : IsClosed (C.toChain.cuspFront_BIF i) := hcl (Sum.inr i)
-  have hQ1c : IsClosed (⋃ t : {t : S.ZeroIdx_BAUGC ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
-      Sum.elim C.toChain.actualZeroFace_BIFc C.toChain.cuspFront_BIF t.1) :=
+  have hSc : IsClosed (Bs.slimPieceOf Kset) :=
+    Z.isClosed_slimPieceOf hK.isCompact hK.subset_base
+  have hHc : IsClosed (C.toChain.cuspFront i) := hcl (Sum.inr i)
+  have hQ1c : IsClosed (⋃ t : {t : S.ZeroIdx ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
+      Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront t.1) :=
     isClosed_iUnion_of_finite fun t => hcl t.1
-  have hHQ1 : Disjoint (C.toChain.cuspFront_BIF i)
-      (⋃ t : {t : S.ZeroIdx_BAUGC ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
-        Sum.elim C.toChain.actualZeroFace_BIFc C.toChain.cuspFront_BIF t.1) :=
+  have hHQ1 : Disjoint (C.toChain.cuspFront i)
+      (⋃ t : {t : S.ZeroIdx ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
+        Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront t.1) :=
     Set.disjoint_iUnion_right.mpr fun t => hdisj (Ne.symm t.2)
-  have hHS : Disjoint (C.toChain.cuspFront_BIF i) (Bs.slimPieceOf_BIFc Kset) :=
+  have hHS : Disjoint (C.toChain.cuspFront i) (Bs.slimPieceOf Kset) :=
     Set.disjoint_left.mpr fun x hx hxS => by
-      have : x ∈ C.toChain.cuspFront_BIF i ∩ Bs.source 2 := ⟨hx, hxS.1⟩
+      have : x ∈ C.toChain.cuspFront i ∩ Bs.source 2 := ⟨hx, hxS.1⟩
       rw [hi] at this
       exact this
-  have hHf : C.toChain.cuspFront_BIF i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
+  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
     hF4c ▸ mem_iUnion.mpr ⟨Sum.inr i, hx⟩
-  obtain ⟨-, hG3, -⟩ := bcf01_faces_BCF01 Z hK
-  refine ⟨(⋃ t : {t : S.ZeroIdx_BAUGC ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
-      Sum.elim C.toChain.actualZeroFace_BIFc C.toChain.cuspFront_BIF t.1) ∪
-      Bs.slimPieceOf_BIFc Kset, hQ1c.union hSc, hHQ1.union_right hHS, subset_union_right, ?_, ?_⟩
+  obtain ⟨-, hG3, -⟩ := slimCut_faces Z hK
+  refine ⟨(⋃ t : {t : S.ZeroIdx ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},
+      Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront t.1) ∪
+      Bs.slimPieceOf Kset, hQ1c.union hSc, hHQ1.union_right hHS, subset_union_right, ?_, ?_⟩
   · intro x hx
     rw [hG3]
     exact Or.inl ⟨hHf hx, fun hxS => Set.disjoint_left.mp hHS hx hxS⟩
@@ -205,54 +205,54 @@ theorem cuspFront_split_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
       · exact Or.inr (Or.inl (mem_iUnion.mpr ⟨⟨t, hti⟩, ht⟩))
     · exact Or.inr (Or.inr (hSc.frontier_subset hx2))
 
-theorem cuspFront_component_frontier_M₂_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem cuspFront_component_frontier_M₂ {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100)
-    {Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
-    (hK : BoundarySlimCut_BIFc Bs Kset) (i : Fin S.packet.cusp.count)
-    (hi : C.toChain.cuspFront_BIF i ∩ Bs.source 2 = ∅) {p : W.Carrier}
-    (hp : p ∈ C.toChain.cuspFront_BIF i) :
-    C.toChain.cuspFront_BIF i ⊆ frontier (Bs.M₂Of_BIFc Kset) ∧
-      Disjoint (C.toChain.cuspFront_BIF i) (Bs.slimPieceOf_BIFc Kset) ∧
-      C.toChain.cuspFront_BIF i = connectedComponentIn (frontier (Bs.M₂Of_BIFc Kset)) p := by
-  obtain ⟨Q, hQc, hHQ, hSQ, hHF, hF⟩ := C.cuspFront_split_BCF Z hrd hrd4 hrdc hprem hθ hK i hi
-  obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc
+    {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
+    (hK : BoundarySlimCut Bs Kset) (i : Fin S.packet.cusp.count)
+    (hi : C.toChain.cuspFront i ∩ Bs.source 2 = ∅) {p : W.Carrier}
+    (hp : p ∈ C.toChain.cuspFront i) :
+    C.toChain.cuspFront i ⊆ frontier (Bs.M₂Of Kset) ∧
+      Disjoint (C.toChain.cuspFront i) (Bs.slimPieceOf Kset) ∧
+      C.toChain.cuspFront i = connectedComponentIn (frontier (Bs.M₂Of Kset)) p := by
+  obtain ⟨Q, hQc, hHQ, hSQ, hHF, hF⟩ := C.cuspFront_split Z hrd hrd4 hrdc hprem hθ hK i hi
+  obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
-  exact ⟨hHF, hHQ.mono_right hSQ, eq_connectedComponentIn_of_closed_split_BCF (hcl (Sum.inr i)) hQc
-    hHQ (C.isPreconnected_cuspFront_BCF hrd hrd4 hrdc hprem hθ i) hHF hF hp⟩
+  exact ⟨hHF, hHQ.mono_right hSQ, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) hQc
+    hHQ (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hHF hF hp⟩
 
-theorem cuspFront_component_frontier_remainder_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem cuspFront_component_frontier_remainder {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) (hPe : IsClosed Kc.edgePiece)
-    (i : Fin S.packet.cusp.count) (hi : C.toChain.cuspFront_BIF i ∩ Bs.source 2 = ∅)
-    (hdisk : Disjoint (C.toChain.cuspFront_BIF i) Kc.edgePiece) {p : W.Carrier}
-    (hp : p ∈ C.toChain.cuspFront_BIF i) :
-    p ∈ Kc.remainder ∧ C.toChain.cuspFront_BIF i = connectedComponentIn (frontier Kc.remainder) p ∧
-      Disjoint (C.toChain.cuspFront_BIF i) Kc.edgePiece := by
-  obtain ⟨Q, hQc, hHQ, hSQ, hHF, hF⟩ := C.cuspFront_split_BCF Z hrd hrd4 hrdc hprem hθ
-    Kc.slimCut_BIFc i hi
-  obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (hPe : IsClosed Kc.edgePiece)
+    (i : Fin S.packet.cusp.count) (hi : C.toChain.cuspFront i ∩ Bs.source 2 = ∅)
+    (hdisk : Disjoint (C.toChain.cuspFront i) Kc.edgePiece) {p : W.Carrier}
+    (hp : p ∈ C.toChain.cuspFront i) :
+    p ∈ Kc.remainder ∧ C.toChain.cuspFront i = connectedComponentIn (frontier Kc.remainder) p ∧
+      Disjoint (C.toChain.cuspFront i) Kc.edgePiece := by
+  obtain ⟨Q, hQc, hHQ, hSQ, hHF, hF⟩ := C.cuspFront_split Z hrd hrd4 hrdc hprem hθ
+    Kc.slimCut i hi
+  obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
-  have hM₂c : IsClosed Kc.M₂ := isClosed_sdiff_relInterior_BCF C.toChain.isClosed_M₁_BCF Kc.piece
-  have hRc : IsClosed Kc.remainder := isClosed_sdiff_relInterior_BCF hM₂c Kc.edgePiece
-  have hHM : C.toChain.cuspFront_BIF i ⊆ Kc.M₂ := fun x hx => hM₂c.frontier_subset (hHF hx)
-  have hHR : C.toChain.cuspFront_BIF i ⊆ Kc.remainder := fun x hx =>
-    ⟨hHM hx, fun hxr => Set.disjoint_left.mp hdisk hx (relInterior_subset_BCF hxr)⟩
-  have hHFR : C.toChain.cuspFront_BIF i ⊆ frontier Kc.remainder := fun x hx =>
+  have hM₂c : IsClosed Kc.M₂ := isClosed_sdiff_relInterior C.toChain.isClosed_M₁ Kc.piece
+  have hRc : IsClosed Kc.remainder := isClosed_sdiff_relInterior hM₂c Kc.edgePiece
+  have hHM : C.toChain.cuspFront i ⊆ Kc.M₂ := fun x hx => hM₂c.frontier_subset (hHF hx)
+  have hHR : C.toChain.cuspFront i ⊆ Kc.remainder := fun x hx =>
+    ⟨hHM hx, fun hxr => Set.disjoint_left.mp hdisk hx (relInterior_subset hxr)⟩
+  have hHFR : C.toChain.cuspFront i ⊆ frontier Kc.remainder := fun x hx =>
     ⟨subset_closure (hHR hx), fun hxi => (hHF hx).2 (interior_mono sdiff_subset hxi)⟩
-  have hFR : frontier Kc.remainder ⊆ C.toChain.cuspFront_BIF i ∪ (Q ∪ Kc.edgePiece) := by
+  have hFR : frontier Kc.remainder ⊆ C.toChain.cuspFront i ∪ (Q ∪ Kc.edgePiece) := by
     intro x hx
-    rcases frontier_remainder_subset_BCF hM₂c hPe hx with hx1 | hx2
+    rcases frontier_remainder_subset hM₂c hPe hx with hx1 | hx2
     · rcases hF hx1 with h | h
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr hx2)
-  exact ⟨hHR hp, eq_connectedComponentIn_of_closed_split_BCF (hcl (Sum.inr i)) (hQc.union hPe)
-    (hHQ.union_right hdisk) (C.isPreconnected_cuspFront_BCF hrd hrd4 hrdc hprem hθ i) hHFR hFR hp,
+  exact ⟨hHR hp, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) (hQc.union hPe)
+    (hHQ.union_right hdisk) (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hHFR hFR hp,
     hdisk⟩
 
 end BoundaryGaf02ChainE

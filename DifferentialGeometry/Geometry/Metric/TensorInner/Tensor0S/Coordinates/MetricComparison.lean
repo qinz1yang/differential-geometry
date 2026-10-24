@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 
 set_option autoImplicit false
 

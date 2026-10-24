@@ -38,7 +38,7 @@ private theorem fold_conormal_congr_R4C
   have h := congrArg₂ Q (heq hz) (fold_mfderivWithin_congr_R4C heq hz)
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
-theorem exists_better_competitor_of_fold_seam_R4C
+theorem exists_better_competitor_of_fold_seam
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) {L : ℝ≥0}
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)
     {W : Set M} (huW : Set.range u ⊆ W)
@@ -158,10 +158,10 @@ theorem exists_better_competitor_of_fold_seam_R4C
   have hpr : ‖(p : ℂ)‖ + r < 1 :=
     (_root_.add_le_add (le_refl ‖(p : ℂ)‖) hrR).trans_lt hpR
   obtain ⟨d', K', hd'Lip, hd'trace, hd'W, hd'out, hd'area⟩ :=
-    exists_disk_area_lt_of_fold_divergence_neg_local_R4B g d hdLip Φ hΦ hΦzero Y hY hvelocity
+    exists_disk_area_lt_of_fold_divergence_neg_local g d hdLip Φ hΦ hΦzero Y hY hvelocity
       p r hpr hfix hdW hΦW (hUi.mono hopen) (hUri.mono hopen) hi' hir' hneg
   have hrB : Metric.closedBall (p : ℂ) r ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun z hz => hHB z (Metric.closedBall_subset_closedBall hrR hz)
+    fun z hz => hHB z (_root_.Metric.closedBall_subset_closedBall hrR hz)
   have hboundary : ∀ z ∈ Metric.sphere (0 : ℂ) 1,
       diskExtension d' z = diskExtension u (χ z) := by
     intro z hz
@@ -209,7 +209,7 @@ theorem exists_better_competitor_of_fold_seam_R4C
   · rw [hvarea]
     linarith only [hd'area, hdarea]
 
-theorem fold_seam_conormal_sum_eq_zero_of_minimal_R4C
+theorem fold_seam_conormal_sum_eq_zero_of_minimal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) {L : ℝ≥0}
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)
     {W : Set M} (huW : Set.range u ⊆ W)
@@ -247,7 +247,7 @@ theorem fold_seam_conormal_sum_eq_zero_of_minimal_R4C
         (inwardConormalWithin g (diskExtension u ∘ χ ∘ conj) (closedHalfDisk p R) (p : ℂ)) = 0 := by
   by_contra hfold
   obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvW, hvarea⟩ :=
-    exists_better_competitor_of_fold_seam_R4C g u huLip huW χ hsrc hinside U₀ ψ₁ ψ₂ hU₀ hconf₀
+    exists_better_competitor_of_fold_seam g u huLip huW χ hsrc hinside U₀ ψ₁ ψ₂ hU₀ hconf₀
       htension₀ hR hpR hU hUr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hpW hfold
   exact absurd (hmin v hvtrace hvW ⟨K, hvLip⟩) (not_le.mpr hvarea)
 

@@ -9,7 +9,7 @@ open Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def unitClosedThresholdsV4 : ClosedThresholdsV4 unitClosedEarlyData where
+def unitClosedThresholdsStagedExtended : ClosedStaticThresholds unitClosedEarlyData where
   Nb := fun _ => 0
   Nb_nonneg := fun _ => le_rfl
   cw := fun _ => 0
@@ -50,33 +50,33 @@ def unitClosedThresholdsV4 : ClosedThresholdsV4 unitClosedEarlyData where
   H_tendsto := tendsto_natCast_atTop_atTop
 
 theorem nonempty_unit_closedRegisterV4_VAL6 :
-    Nonempty (ClosedRegisterV4 unitClosedEarlyData unitClosedThresholdsV4) :=
-  exists_closedRegisterV4 unitClosedEarlyData unitClosedThresholdsV4
+    Nonempty (ClosedStaticRegister unitClosedEarlyData unitClosedThresholdsStagedExtended) :=
+  exists_closedRegisterV4 unitClosedEarlyData unitClosedThresholdsStagedExtended
 
 theorem unit_closedRegisterV4_facts_VAL6 :
-    ∃ R : ClosedRegisterV4 unitClosedEarlyData unitClosedThresholdsV4,
+    ∃ R : ClosedStaticRegister unitClosedEarlyData unitClosedThresholdsStagedExtended,
       5 * R.later.excl.β₂ + R.later.split.b + R.later.err.s < 1 / 1000 ∧
       R.β 1 < R.later.err.co.ζ ∧ R.later.err.σcol < 1 ∧
       400 * R.later.split.V < R.later.Lmax ∧
-      R.later.circle.γc < unitClosedThresholdsV4.circleUp R.stage (R.β 3) R.later.circle.θs
+      R.later.circle.γc < unitClosedThresholdsStagedExtended.circleUp R.stage (R.β 3) R.later.circle.θs
         R.later.circle.θe R.later.circle.θ₂ ∧
       3 * R.later.circle.βc ≤ R.β 2 := by
   obtain ⟨R⟩ := nonempty_unit_closedRegisterV4_VAL6
-  refine ⟨R, R.later.edgeError_lt_obstruction_VAL6, ?_, R.later.σcol_lt_one_VAL6,
-    R.later.Lmax_gt_VAL6, ?_, R.three_mul_βc_le_β_two_VAL6⟩
-  · rw [ClosedRegisterV4.β_one_VAL6]
-    exact R.later.β₁_lt_ζ_VAL6
-  · rw [ClosedRegisterV4.β_three_VAL6]
+  refine ⟨R, R.later.edgeError_lt_obstruction, ?_, R.later.σcol_lt_one,
+    R.later.Lmax_gt_VAL6, ?_, R.three_mul_βc_le_β_two⟩
+  · rw [ClosedStaticRegister.β_one]
+    exact R.later.β₁_lt_ζ
+  · rw [ClosedStaticRegister.β_three]
     exact R.later.γc_lt
 
-def unitBoundaryThresholdsV4 : BoundaryThresholdsV4 unitBoundaryEarlyDataV2 where
+def unitBoundaryThresholdsStagedExtended : BoundaryStaticThresholds unitBoundaryEarlyData where
   ϑUp := fun _ => 1
   ϑUp_pos := fun _ => one_pos
   shortUp := fun _ _ => 1
   shortUp_pos := fun _ _ => one_pos
   bcgUp := fun _ _ => 1
   bcgUp_pos := fun _ _ => one_pos
-  interior := fun _ _ _ => unitClosedThresholdsV4
+  interior := fun _ _ _ => unitClosedThresholdsStagedExtended
   cuspUp := fun _ _ _ _ _ => 1
   cuspUp_pos := fun _ _ _ _ _ => one_pos
   cuspRadii := fun _ _ _ _ _ _ => 0
@@ -86,9 +86,9 @@ def unitBoundaryThresholdsV4 : BoundaryThresholdsV4 unitBoundaryEarlyDataV2 wher
   fixedConstants := ∅
 
 theorem unit_boundaryRegisterV4_facts_VAL6 :
-    ∃ R : BoundaryRegisterV4 unitBoundaryEarlyDataV2 unitBoundaryThresholdsV4,
+    ∃ R : BoundaryStaticRegister unitBoundaryEarlyData unitBoundaryThresholdsStagedExtended,
       R.later.scale.w < boundaryVolumeCap ∧ R.cuspQuality < R.later.split.β₁ := by
-  obtain ⟨R⟩ := exists_boundaryRegisterV4 unitBoundaryEarlyDataV2 unitBoundaryThresholdsV4
-  exact ⟨R, R.w_lt_cap_VAL6, R.cuspQuality_lt_β₁_VAL6⟩
+  obtain ⟨R⟩ := exists_boundary_static_register unitBoundaryEarlyData unitBoundaryThresholdsStagedExtended
+  exact ⟨R, R.w_lt_cap, R.cuspQuality_lt_β₁⟩
 
 end DifferentialGeometry.Geometry.Collapse

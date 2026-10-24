@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
+import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Metric Set Module
@@ -100,15 +101,9 @@ theorem euclideanStandardSimplexBoundarySphereClass_eq_classOf :
     integralSingularHomologyMap_integralHomologyClassOf]
   rfl
 
-theorem integralChainHom_squareSphereFundamentalChain_boundary :
-    integralChainHom 2 squareSphereFundamentalChain ≫
-      (integralSingularChains (liftedHomotopySphere.{u} 1)).d 2 1 = 0 := by
-  rw [integralChainHom_d 1 squareSphereFundamentalChain, squareSphereFundamentalChain_boundary,
-    integralChainHom_zero]
-
 theorem squareSphereFundamentalClass_eq_classOf :
     integralHomologyClassOf 1 (integralChainHom 2 squareSphereFundamentalChain)
-        integralChainHom_squareSphereFundamentalChain_boundary =
+        SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary =
       squareSphereFundamentalClass.{u} := rfl
 
 def SimplexBoundarySphereAlignment : Prop :=
@@ -131,20 +126,13 @@ theorem simplexBoundarySphereAlignment_of_filling (h : SimplexBoundarySphereFill
   · left
     refine (integralHomologyClassOf_eq_of_sub_eq 1 simplexBoundaryLiftedChain
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain_boundary
-      integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans ?_
+      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans ?_
     exact squareSphereFundamentalClass_eq_classOf.symm
   · left
     exact (integralHomologyClassOf_eq_of_sub_eq 1
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain
-      integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
+      SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
       z hz.symm).symm.trans squareSphereFundamentalClass_eq_classOf
-
-theorem isSphereHomologyGenerator_neg (n : ℕ)
-    {c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n)}
-    (h : IsSphereHomologyGenerator n c) : IsSphereHomologyGenerator n (-c) := by
-  obtain ⟨e, he⟩ := h
-  refine ⟨e.trans (LinearEquiv.neg ℤ), ?_⟩
-  simp [LinearEquiv.trans_apply, he]
 
 theorem isSphereHomologyGenerator_of_simplexBoundarySphereAlignment
     (halign : SimplexBoundarySphereAlignment.{u})
@@ -154,7 +142,7 @@ theorem isSphereHomologyGenerator_of_simplexBoundarySphereAlignment
   rcases halign with h | h
   · rwa [h]
   · rw [h]
-    exact isSphereHomologyGenerator_neg 1 hg
+    exact SimplexDegree.isSphereHomologyGenerator_neg 1 hg
 
 theorem euclideanStandardSimplexClassGenerator_of_simplexBoundarySphereAlignment
     (halign : SimplexBoundarySphereAlignment.{u})

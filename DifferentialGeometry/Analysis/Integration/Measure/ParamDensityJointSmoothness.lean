@@ -4,7 +4,7 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Function.Jacobian
 import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
 
 noncomputable section
 

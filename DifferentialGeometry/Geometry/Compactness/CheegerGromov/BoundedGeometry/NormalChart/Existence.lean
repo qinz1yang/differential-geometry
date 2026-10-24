@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -216,7 +216,7 @@ theorem nonempty_intrinsic_ball_chart_data
     have hr : 0 < r := hd.normal_chart_radius_pos hr₁ k x
     have hr₁' : r < r₁ := hd.normal_chart_radius_lt hreal hr₁ k x
     have hsub : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) r₀ :=
-      Metric.ball_subset_ball (hr₁'.le.trans hr₁_le_r₀)
+      _root_.Metric.ball_subset_ball (hr₁'.le.trans hr₁_le_r₀)
     have hloc :
         IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
           (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
@@ -279,7 +279,7 @@ theorem nonempty_intrinsic_ball_chart_data
         hd.normalChartRadius r₁ k x < r₁ :=
       hd.normal_chart_radius_lt hreal hr₁ k x
     exact (hcontrol k x).1 z
-      (Metric.ball_subset_ball (hr₁'.le.trans hr₁_le_r₀) hz) v
+      (_root_.Metric.ball_subset_ball (hr₁'.le.trans hr₁_le_r₀) hz) v
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -13,29 +13,29 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance diskCharts_GCVP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_GCVP : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem EdgeComponentsLink.range_handle_subset_edgePiece_GCVP {P : EdgeBundle W}
+theorem EdgeComponentsLink.range_handle_subset_edgePiece {P : EdgeBundle W}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (h : Fin H.handleCount) : range (H.handle h).map ⊆ P.edgePiece := by
   rw [← L.iUnion_ranges_eq_edgePiece]
   exact fun x hx => Or.inl (mem_iUnion.2 ⟨h, hx⟩)
 
-theorem EdgeComponentsLink.range_edgeCircle_subset_edgePiece_GCVP {P : EdgeBundle W}
+theorem EdgeComponentsLink.range_edgeCircle_subset_edgePiece {P : EdgeBundle W}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (j : Fin H.edgeCircleCount) : range (H.edgeCircle j).piece.map ⊆ P.edgePiece := by
   rw [← L.iUnion_ranges_eq_edgePiece]
   exact fun x hx => Or.inr (mem_iUnion.2 ⟨j, hx⟩)
 
-theorem CircleBundle.fibre_nonempty_GCVP (R : CircleBundle W) (c : R.Base) :
+theorem CircleBundle.fibre_nonempty (R : CircleBundle W) (c : R.Base) :
     (R.fibre c).Nonempty := by
   let x := (R.trivialization c).symm (⟨c, R.mem_neighborhood c⟩, (1 : Circle))
   have h := R.projection_trivialization c x
@@ -43,17 +43,17 @@ theorem CircleBundle.fibre_nonempty_GCVP (R : CircleBundle W) (c : R.Base) :
     (R.trivialization c).apply_symm_apply _] at h
   exact ⟨x.1.1, x.1, h.symm, rfl⟩
 
-theorem EdgeBundle.rim_subset_vertical_GCVP (P : EdgeBundle W) {c : P.Base} (hc : c ∈ P.cbase) :
+theorem EdgeBundle.rim_subset_vertical (P : EdgeBundle W) {c : P.Base} (hc : c ∈ P.cbase) :
     P.rim c ⊆ P.vertical := by
   rintro _ ⟨x, ⟨hx, hx'⟩, rfl⟩
   exact ⟨x, ⟨hx ▸ hc, hx'⟩, rfl⟩
 
-theorem FC39RowsV2.vertical_subset_region_GCVP (Rw : FC39RowsV2 W E) :
+theorem Rows.vertical_subset_region (Rw : Rows W E) :
     Rw.edge.vertical ⊆ Rw.circle.region := by
   rw [← Rw.junctions.edge_region]
   exact inter_subset_right
 
-theorem CircleRestrictionLink.exists_fibre_eq_GCVP {R : CircleBundle W} {circ : CircleRegion W}
+theorem CircleRestrictionLink.exists_fibre_eq {R : CircleBundle W} {circ : CircleRegion W}
     (cl : CircleRestrictionLink R circ) {c : R.Base} {x : W.Carrier} (hx : x ∈ R.fibre c)
     (hxd : x ∈ (circ.domain : Set W.Carrier)) :
     ∃ b : circ.Base, Subtype.val '' (circ.proj ⁻¹' {b}) = R.fibre c := by
@@ -80,7 +80,7 @@ theorem CircleRestrictionLink.exists_fibre_eq_GCVP {R : CircleBundle W} {circ : 
     rw [← hwι, ← hcι]
     exact hwc
 
-theorem coverLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (V : VertexLayer W)
+theorem coverLayer_of_links (Rw : Rows W E) (V : VertexLayer W)
     (vlink : VertexModelLink Rw V) (H : EdgeLayer W)
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (circ : CircleRegion W)
     (cl : CircleRestrictionLink Rw.circle circ) : CoverLayer W V H circ where
@@ -92,7 +92,7 @@ theorem coverLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (V : VertexLayer W)
     obtain ⟨a, ha⟩ := mem_iUnion.1 hx
     rcases a with i | (_ | _)
     · refine Or.inl (Or.inl (Or.inl (mem_iUnion.2 ⟨vlink.index.symm i, ?_⟩)))
-      rw [vlink.image_eq_G1, Equiv.apply_symm_apply]
+      rw [vlink.image_eq, Equiv.apply_symm_apply]
       exact ha
     · change x ∈ Rw.circle.region at ha
       rw [← cl.region_eq] at ha
@@ -104,50 +104,50 @@ theorem coverLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (V : VertexLayer W)
       · exact Or.inl (Or.inr h2)
   vertex_disjoint k k' hne := by
     change Disjoint (interior (V.vertex k).image) (interior (V.vertex k').image)
-    rw [vlink.image_eq_G1, vlink.image_eq_G1]
+    rw [vlink.image_eq, vlink.image_eq]
     exact Rw.junctions.interiors_disjoint (i := .inl (vlink.index k))
       (j := .inl (vlink.index k')) fun h => hne (vlink.index.injective (Sum.inl_injective h))
   handle_disjoint h h' hne :=
     (L.handle_ranges_disjoint_of_components hne).mono interior_subset interior_subset
   edgeCircle_disjoint := L.edgeCircle_ranges_disjoint_of_components
   vertex_handle_disjoint k h := by
-    rw [vlink.image_eq_G1]
+    rw [vlink.image_eq]
     exact (Rw.junctions.interiors_disjoint (i := .inl (vlink.index k)) (j := .inr true)
-      Sum.inl_ne_inr).mono_right (interior_mono (L.range_handle_subset_edgePiece_GCVP h))
+      Sum.inl_ne_inr).mono_right (interior_mono (L.range_handle_subset_edgePiece h))
   edgeCircle_vertex_disjoint e k := by
-    rw [vlink.image_eq_G1]
+    rw [vlink.image_eq]
     exact (Rw.junctions.interiors_disjoint (i := .inr true) (j := .inl (vlink.index k))
-      Sum.inr_ne_inl).mono_left (interior_mono (L.range_edgeCircle_subset_edgePiece_GCVP e))
+      Sum.inr_ne_inl).mono_left (interior_mono (L.range_edgeCircle_subset_edgePiece e))
   edgeCircle_handle_disjoint e h :=
     (L.handle_edgeCircle_disjoint_of_components h e).symm.mono interior_subset interior_subset
   circ_vertex_disjoint k := by
-    rw [vlink.image_eq_G1, cl.region_eq]
+    rw [vlink.image_eq, cl.region_eq]
     exact Rw.junctions.interiors_disjoint (i := .inr false) (j := .inl (vlink.index k))
       Sum.inr_ne_inl
   circ_handle_disjoint h := by
     rw [cl.region_eq]
     exact (Rw.junctions.interiors_disjoint (i := .inr false) (j := .inr true)
-      (by simp)).mono_right (interior_mono (L.range_handle_subset_edgePiece_GCVP h))
+      (by simp)).mono_right (interior_mono (L.range_handle_subset_edgePiece h))
   circ_edgeCircle_disjoint e := by
     rw [cl.region_eq]
     exact (Rw.junctions.interiors_disjoint (i := .inr false) (j := .inr true)
-      (by simp)).mono_right (interior_mono (L.range_edgeCircle_subset_edgePiece_GCVP e))
+      (by simp)).mono_right (interior_mono (L.range_edgeCircle_subset_edgePiece e))
 
-theorem coverLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
+theorem coverLayer_of_adapted (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) : CoverLayer W V A.edges A.circ :=
-  coverLayer_of_links_GCVP Pr.rows V vlink A.edges A.components A.circ A.circle
+  coverLayer_of_links Pr.rows V vlink A.edges A.components A.circ A.circle
 
-theorem verticalLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (H : EdgeLayer W)
+theorem verticalLayer_of_links (Rw : Rows W E) (H : EdgeLayer W)
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (circ : CircleRegion W)
     (cl : CircleRestrictionLink Rw.circle circ) : VerticalLayer W H circ where
   vertical_fibre h t := by
     have hc : Rw.edgeModels.intervalBase (L.handleEquiv h) t ∈ Rw.edge.cbase := by
-      apply ActualComponent.subset
+      apply Component.subset
       rw [← Rw.edgeModels.intervalBase_range]
       exact mem_range_self t
     rw [L.handle_rim h t]
-    obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GCVP
+    obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty
       (Rw.junctions.rimBase (Rw.edgeModels.intervalBase (L.handleEquiv h) t))
     have hxr : x ∈ Rw.edge.rim (Rw.edgeModels.intervalBase (L.handleEquiv h) t) := by
       rw [Rw.junctions.rim_fibre _ hc]
@@ -155,14 +155,14 @@ theorem verticalLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (H : EdgeLayer W)
     have hxd : x ∈ (circ.domain : Set W.Carrier) := by
       apply circ.region_subset_domain
       rw [cl.region_eq]
-      exact Rw.vertical_subset_region_GCVP (Rw.edge.rim_subset_vertical_GCVP hc hxr)
-    obtain ⟨b, hb⟩ := cl.exists_fibre_eq_GCVP hx hxd
+      exact Rw.vertical_subset_region (Rw.edge.rim_subset_vertical hc hxr)
+    obtain ⟨b, hb⟩ := cl.exists_fibre_eq hx hxd
     exact ⟨b, by rw [Rw.junctions.rim_fibre _ hc, hb]⟩
   edgeCircle_vertical e := by
     rintro _ ⟨q, hq, rfl⟩
     have hz : Rw.edgeModels.circleBase (L.circleEquiv e) ((H.edgeCircle e).proj q) ∈
         Rw.edge.cbase := by
-      apply ActualComponent.subset
+      apply Component.subset
       rw [← Rw.edgeModels.circleBase_range]
       exact mem_range_self _
     have hr : (H.edgeCircle e).piece.map q ∈
@@ -170,18 +170,18 @@ theorem verticalLayer_of_links_GCVP (Rw : FC39RowsV2 W E) (H : EdgeLayer W)
       rw [← L.circle_rim]
       exact ⟨q, ⟨rfl, hq⟩, rfl⟩
     rw [cl.region_eq]
-    exact Rw.vertical_subset_region_GCVP (Rw.edge.rim_subset_vertical_GCVP hz hr)
+    exact Rw.vertical_subset_region (Rw.edge.rim_subset_vertical hz hr)
 
-theorem verticalLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
+theorem verticalLayer_of_adapted (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe) :
     VerticalLayer W A.edges A.circ :=
-  verticalLayer_of_links_GCVP Pr.rows A.edges A.components A.circ A.circle
+  verticalLayer_of_links Pr.rows A.edges A.components A.circ A.circle
 
-theorem CuspCores.collar_subset_interior_GCVP (C : CuspCores W E) (i : Fin n) :
+theorem CuspCores.collar_subset_interior (C : CuspCores W E) (i : Fin n) :
     (E.collar i).target ⊆ interior (range (C.piece i).map) :=
   interior_maximal (C.collar_owned i) (E.collar i).open_target
 
-theorem disjoint_collar_handle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
+theorem disjoint_collar_handle (Rw : Rows W E) {H : EdgeLayer W}
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (i : Fin n) (h : Fin H.handleCount) :
     Disjoint (E.collar i).target (range (H.handle h).map) := by
   refine Set.disjoint_left.2 fun x hx hxh => ?_
@@ -191,10 +191,10 @@ theorem disjoint_collar_handle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
   obtain ⟨w, hwO, hwH⟩ := exists_mem_inter_interior_range (I := (𝓡∂ 2).prod (𝓡∂ 1)) hdim
     (H.handle h).smooth (H.handle h).mfderiv_bijective (E.collar i).open_target hx
   exact Set.disjoint_left.1 (Rw.junctions.interiors_disjoint (i := .inl (.inr (.inl i)))
-    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior_GCVP i hwO)
-    (interior_mono (L.range_handle_subset_edgePiece_GCVP h) hwH)
+    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior i hwO)
+    (interior_mono (L.range_handle_subset_edgePiece h) hwH)
 
-theorem disjoint_collar_edgeCircle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
+theorem disjoint_collar_edgeCircle (Rw : Rows W E) {H : EdgeLayer W}
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (i : Fin n) (j : Fin H.edgeCircleCount) :
     Disjoint (E.collar i).target (range (H.edgeCircle j).piece.map) := by
   refine Set.disjoint_left.2 fun x hx hxh => ?_
@@ -203,18 +203,18 @@ theorem disjoint_collar_edgeCircle_GCVP (Rw : FC39RowsV2 W E) {H : EdgeLayer W}
     (H.edgeCircle j).piece.smooth (H.edgeCircle j).piece.mfderiv_bijective
     (E.collar i).open_target hx
   exact Set.disjoint_left.1 (Rw.junctions.interiors_disjoint (i := .inl (.inr (.inl i)))
-    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior_GCVP i hwO)
-    (interior_mono (L.range_edgeCircle_subset_edgePiece_GCVP j) hwH)
+    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior i hwO)
+    (interior_mono (L.range_edgeCircle_subset_edgePiece j) hwH)
 
-theorem disjoint_collar_region_GCVP (Rw : FC39RowsV2 W E) (i : Fin n) :
+theorem disjoint_collar_region (Rw : Rows W E) (i : Fin n) :
     Disjoint (E.collar i).target Rw.circle.region := by
   rw [← Rw.junctions.region_eq]
   refine Set.disjoint_left.2 fun x hx hx3 => ?_
   have h1 : x ∈ regionM1 Rw.zero Rw.cusp := hx3.1.1
   exact h1 (interior_mono (fun y hy => Or.inr (mem_iUnion.2 ⟨i, hy⟩))
-    (Rw.cusp.collar_subset_interior_GCVP i hx))
+    (Rw.cusp.collar_subset_interior i hx))
 
-theorem SeamFacesLink.torus_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : VertexLayer W}
+theorem SeamFacesLink.torus_target_subset {Rw : Rows W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} {circ : CircleRegion W}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
     {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier} (sf : SeamFacesLink Rw V vlink O S F N)
@@ -222,7 +222,7 @@ theorem SeamFacesLink.torus_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : Vertex
     (S.torusSeam c).collar.target ⊆ closure (N (sf.torusEquiv c).1 : Set W.Carrier) :=
   subset_closure.trans ((sf.torus_closure c).trans subset_closure)
 
-theorem SeamFacesLink.sphere_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : VertexLayer W}
+theorem SeamFacesLink.sphere_target_subset {Rw : Rows W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} {circ : CircleRegion W}
     {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
     {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier} (sf : SeamFacesLink Rw V vlink O S F N)
@@ -230,14 +230,14 @@ theorem SeamFacesLink.sphere_target_subset_GCVP {Rw : FC39RowsV2 W E} {V : Verte
     (S.sphereSeam c).collar.target ⊆ closure (N (sf.sphereEquiv c).1 : Set W.Carrier) :=
   subset_closure.trans ((sf.sphere_closure c).trans subset_closure)
 
-theorem AdaptedEdgeRimData.rim_target_subset_GCVP {Pr : FC39Prepared W E}
+theorem AdaptedEdgeRimData.rim_target_subset {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆
       closure (safe.corner (A.labelled.edgeLink.endOfHandle h b)) :=
   subset_closure.trans ((A.rim_closure_in_safe h b).trans subset_closure)
 
-theorem protectionLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
+theorem protectionLayer_of_adapted (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
     (S : SeamLayer W V A.circ) {F : FaceLayer W E V S O}
@@ -245,36 +245,36 @@ theorem protectionLayer_of_adapted_GCVP (Pr : FC39Prepared W E)
     ProtectionLayer W E A.edges A.circ S A.rims where
   external_region_disjoint i := by
     rw [A.circle.region_eq]
-    exact disjoint_collar_region_GCVP Pr.rows i
-  external_handle_disjoint i h := disjoint_collar_handle_GCVP Pr.rows A.components i h
-  external_edgeCircle_disjoint i e := disjoint_collar_edgeCircle_GCVP Pr.rows A.components i e
+    exact disjoint_collar_region Pr.rows i
+  external_handle_disjoint i h := disjoint_collar_handle Pr.rows A.components i h
+  external_edgeCircle_disjoint i e := disjoint_collar_edgeCircle Pr.rows A.components i e
   external_torusSeam_disjoint i c :=
-    ((safe.shared_safe.off_external _ i).mono_left (sf.torus_target_subset_GCVP c)).symm
+    ((safe.shared_safe.off_external _ i).mono_left (sf.torus_target_subset c)).symm
   external_sphereSeam_disjoint i c :=
-    ((safe.shared_safe.off_external _ i).mono_left (sf.sphere_target_subset_GCVP c)).symm
+    ((safe.shared_safe.off_external _ i).mono_left (sf.sphere_target_subset c)).symm
   rim_external_disjoint h b i :=
-    (safe.corner_off_external _ i).mono_left (A.rim_target_subset_GCVP h b)
+    (safe.corner_off_external _ i).mono_left (A.rim_target_subset h b)
   rim_torusSeam_disjoint h b c :=
-    (safe.corner_off_shared _ _).mono (A.rim_target_subset_GCVP h b)
-      (sf.torus_target_subset_GCVP c)
+    (safe.corner_off_shared _ _).mono (A.rim_target_subset h b)
+      (sf.torus_target_subset c)
   rim_sphereSeam_disjoint h b c :=
-    (safe.corner_off_shared _ _).mono (A.rim_target_subset_GCVP h b)
-      (sf.sphere_target_subset_GCVP c)
+    (safe.corner_off_shared _ _).mono (A.rim_target_subset h b)
+      (sf.sphere_target_subset c)
   sphereSeam_region_disjoint c := by
     rw [A.circle.region_eq]
-    exact (safe.shared_safe.off_region _).mono_left (sf.sphere_target_subset_GCVP c)
+    exact (safe.shared_safe.off_region _).mono_left (sf.sphere_target_subset c)
   sphereSeam_handle_disjoint c h :=
-    (safe.shared_safe.off_edge _).mono (sf.sphere_target_subset_GCVP c)
-      (A.components.range_handle_subset_edgePiece_GCVP h)
+    (safe.shared_safe.off_edge _).mono (sf.sphere_target_subset c)
+      (A.components.range_handle_subset_edgePiece h)
 
-theorem cover_vertical_protection_GCVP (Pr : FC39Prepared W E)
+theorem cover_vertical_protection (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
     CoverLayer W V A.edges A.circ ∧ VerticalLayer W A.edges A.circ ∧
       ProtectionLayer W E A.edges A.circ S A.rims :=
-  ⟨coverLayer_of_adapted_GCVP Pr safe A V vlink, verticalLayer_of_adapted_GCVP Pr safe A,
-    protectionLayer_of_adapted_GCVP Pr safe A S sf⟩
+  ⟨coverLayer_of_adapted Pr safe A V vlink, verticalLayer_of_adapted Pr safe A,
+    protectionLayer_of_adapted Pr safe A S sf⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

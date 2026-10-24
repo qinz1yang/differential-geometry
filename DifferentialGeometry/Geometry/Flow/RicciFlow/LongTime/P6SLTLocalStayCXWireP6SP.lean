@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_trace_transport_P6SP {H : ObservedHistory.{u}} {f l l' : Fin (H.eventCount + 1)}
+theorem exists_trace_transport {H : ObservedHistory.{u}} {f l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
     ∃ A' : BackwardPointTrace H f l' hle' x', ∀ (m : Fin (H.eventCount + 1)) (h1 : f ≤ m)
@@ -26,7 +26,7 @@ theorem exists_trace_transport_P6SP {H : ObservedHistory.{u}} {f l l' : Fin (H.e
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ => rfl⟩
 
-theorem ofPrefix_point_heq_P6SP (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
+theorem ofPrefix_point_heq (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {first last : Fin ((K.prefixAt k).eventCount + 1)} {hle : first ≤ last}
     {x : ((K.prefixAt k).stage last).Carrier}
     (Btr : BackwardPointTrace (K.prefixAt k).toHistory first last hle x)
@@ -41,7 +41,7 @@ theorem ofPrefix_point_heq_P6SP (K : RetainedCoreHistory.{u}) (k : Fin (K.eventC
   subst hm'
   rfl
 
-theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem ObservedHistory.stay_cstar_prefix_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T Kc ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (hσt : (σ : ℝ) = t) (haT : aSeed ≤ Tn)
@@ -135,12 +135,12 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} 
   intro x hx
   subst hσt
   have hact : K.toHistory.activeStage σ = j.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6JG3H j σ hjt.le htj
+    K.activeStage_eq_of_mem_slab j σ hjt.le htj
   let z' : (K.toHistory.stageAt σ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) z
   have hz' : HEq z' z := cast_heq _ _
-  have hsc := K.scalar_of_incoming_P6JG3H j hact.symm (σ : ℝ) z z' hz'
-  have hzy := K.mem_ball_of_incoming_P6JG3H j hact.symm (σ : ℝ) _ z yG z' y hz' hyG hz
+  have hsc := K.scalar_of_incoming j hact.symm (σ : ℝ) z z' hz'
+  have hzy := K.mem_ball_of_incoming j hact.symm (σ : ℝ) _ z yG z' y hz' hyG hz
   have hQbdef' : Qb = max (max (metricScalarAt (K.toHistory.stageMetric
       (K.toHistory.activeStage σ) σ) z' / R) Cg) 1 := by
     rw [hsc]
@@ -154,7 +154,7 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} 
     exact Fin.castSucc_lt_last j
   have hvact : K.toHistory.activeStage v' =
       (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i).castSucc :=
-    K.activeStage_eq_of_mem_slab_P6JG3H _ v' hv1.le hv2
+    K.activeStage_eq_of_mem_slab _ v' hv1.le hv2
   have hfn : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) first ≤
       K.toHistory.activeStage v' := by
     rw [hvact, Fin.le_iff_val_le_val]
@@ -170,16 +170,16 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP {eps C1' C2' : ℝ} 
     exact Fin.ext rfl
   let B1 := K.backwardPointTraceOfPrefix j.castSucc Btr
   let B2 := B1.restrictFirst hfn hnl
-  obtain ⟨A, hA⟩ := exists_trace_transport_P6SP (K.toHistory.activeStage_mono hvs) z' hl
+  obtain ⟨A, hA⟩ := exists_trace_transport (K.toHistory.activeStage_mono hvs) z' hl
     hz'.symm B2
-  have hd := K.toHistory.stay_cstar_of_firstExit_P6SP hC2 hCg haT hsmall hclock seedTrace ha₀
+  have hd := K.toHistory.stay_cstar_of_firstExit hC2 hCg haT hsmall hclock seedTrace ha₀
     hpin hσT has y L hR hgood hav hvs hσlast haL hRa hQbdef' hTdef hguard' A hℓ hKℓ hℓr hKr hKC
     hℓρ hρL hT₀ records hOld hcan hacc hDm (hprotC z' hz' A) hzy hdσ hnum v' le_rfl hvs
   have e1 := hA (K.toHistory.activeStage v') (K.toHistory.activeStage_mono le_rfl) hnl
     (K.toHistory.activeStage_mono hvs)
   have hAx : HEq (A.point (K.toHistory.activeStage v') (K.toHistory.activeStage_mono le_rfl)
       (K.toHistory.activeStage_mono hvs)) (Btr.point i.castSucc hf (Fin.le_last _)) :=
-    (heq_of_eq e1).trans (ofPrefix_point_heq_P6SP K j.castSucc Btr i.castSucc hf
+    (heq_of_eq e1).trans (ofPrefix_point_heq K j.castSucc Btr i.castSucc hf
       (Fin.le_last _) _ (by rw [hvact]; rfl) (hfn.trans (K.toHistory.activeStage_mono le_rfl))
       hnl)
   have hxA := eq_of_heq (hx.trans hAx.symm)

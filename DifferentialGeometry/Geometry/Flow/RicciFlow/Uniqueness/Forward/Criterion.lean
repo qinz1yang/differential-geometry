@@ -138,13 +138,10 @@ structure ForwardUniqueSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       (n := (∞ : WithTop ℕ∞)) 5)
     (rem : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
     (a c C_A C_R C_Ric C_V C_U C_rem : Real) : Prop where
-
   fluxLe : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 5 (Uflux t x) ≤
     C_U * forwardUniqueDensity (I := I) g₁ g₂ t x
-
   remLe : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 4 (rem t x) ≤
     C_rem * forwardUniqueDensity (I := I) g₁ g₂ t x
-
   reactLe : ∀ t ∈ Ioo a c, ∀ x,
     movingReact0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x)
         (metricDiffAt (I := I) (g₁ t) (g₂ t) x) +
@@ -153,15 +150,12 @@ structure ForwardUniqueSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       movingReact0S (I := I) (g₁ t) x 4 (metricRicciAt (I := I) (g₁ t) x)
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) ≤
     C_R * forwardUniqueDensity (I := I) g₁ g₂ t x
-
   ricciLe : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 2
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x) ≤
     C_Ric * forwardUniqueDensity (I := I) g₁ g₂ t x
-
   adotLe : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 3 (Adot t x) ≤
     C_A * (forwardUniqueDensity (I := I) g₁ g₂ t x +
       normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) (Sfield t) x))
-
   volLe : ∀ t ∈ Ioo a c, ∀ x, (1 / 2 : Real) * traceTimeDerivMetric (I := I) g₁ t x ≤ C_V
 
 structure ForwardUniquenessAssumptions (g₁ g₂ : Real → SmoothRiemannianMetric I M)
@@ -176,7 +170,6 @@ structure ForwardUniquenessAssumptions (g₁ g₂ : Real → SmoothRiemannianMet
       (n := (∞ : WithTop ℕ∞)) 5)
     (rem : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
     (a b : Real) : Prop where
-
   gamma : ∀ t ∈ Ioo a b, ∀ x : M, ∀ i j k : Fin (Module.finrank Real E),
     HasDerivAt
       (fun r : Real =>
@@ -186,57 +179,42 @@ structure ForwardUniquenessAssumptions (g₁ g₂ : Real → SmoothRiemannianMet
             (metricCov (I := I) (g₂ r)) (chartFrame I x) (chartFrame_isFrame I x) x i j k)
       ((chartFrame_isFrame I x).coeff k x
         ((Avec t x (chartFrame I x j x)) (chartFrame I x i x))) t
-
   rm : ∀ t ∈ Ioo a b, ∀ (x : M) (X Y Z : TangentSpace I x),
     HasDerivAt (fun r : Real => ((rmDiffVec (I := I) (g₁ r) (g₂ r) x X) Y) Z)
       (((Svec t x X) Y) Z) t
-
   car : ∀ t ∈ Ioo a b, ∀ x, Sfield t x = rmDiffLowAt (I := I) (g₁ t) (g₂ t) x
-
   sdec : ∀ t ∈ Ioo a b, ∀ x, rmSpeed (I := I) g₁ g₂ Svec t x =
     roughLap0SField (I := I) (g₁ t) (Sfield t) x +
       covDiv0SField (I := I) (g₁ t) (Uflux t) x + rem t x
-
   bounds : ∀ c ∈ Ioo a b, ∃ C_A C_R C_Ric C_V C_U C_rem : Real,
     ForwardUniqueSlab (I := I) g₁ g₂ (connSpeed (I := I) g₁ g₂ Avec) Sfield Uflux rem
       a c C_A C_R C_Ric C_V C_U C_rem
-
   dens : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
     (fun p : Real × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
     (Ioo a b ×ˢ (univ : Set M))
-
   energyCont : ContinuousOn (forwardUniqueEnergy (I := I) (M := M) g₁ g₂) (Ico a b)
-
   densInt : ∀ t ∈ Ico a b, Integrable (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   densCont : ∀ t ∈ Ico a b, Continuous (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
-
   restInt : ∀ t ∈ Ioo a b, Integrable
     (fun x => rateRest (I := I) g₁ g₂ (connSpeed (I := I) g₁ g₂ Avec) t x)
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   pairInt : ∀ t ∈ Ioo a b, Integrable
     (fun x => 2 * inner0S (I := I) (g₁ t) x 4 (rmSpeed (I := I) g₁ g₂ Svec t x)
       (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   lapInt : ∀ t ∈ Ioo a b, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
       (roughLap0SField (I := I) (g₁ t) (Sfield t) x) (Sfield t x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   divInt : ∀ t ∈ Ioo a b, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
       (covDiv0SField (I := I) (g₁ t) (Uflux t) x) (Sfield t x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   remInt : ∀ t ∈ Ioo a b, Integrable
     (fun x => inner0S (I := I) (g₁ t) x 4 (rem t x) (Sfield t x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   nabInt : ∀ t ∈ Ioo a b, Integrable (fun x => inner0S (I := I) (g₁ t) x 5
       (metricNabla0S (I := I) (g₁ t) (Sfield t) x) (Uflux t x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-
   disInt : ∀ t ∈ Ioo a b, Integrable (fun x => normSq0S (I := I) (g₁ t) x 5
       (metricNabla0S (I := I) (g₁ t) (Sfield t) x))
     (riemannianMeasureFamily (I := I) (M := M) g₁ t)

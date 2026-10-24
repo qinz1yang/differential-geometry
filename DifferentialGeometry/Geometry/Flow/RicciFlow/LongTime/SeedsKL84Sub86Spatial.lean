@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84VolumeDeficit
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
+theorem scalar_le_of_almost_euclidean (C1 C2 : ℝ) :
     ∃ A : ℝ, 1 ≤ A ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
         [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric I3 M),
@@ -29,7 +31,7 @@ theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
         (∀ z ∈ riemannianBallOf g x0 r0, ∀ b : ℝ, 0 < b → b ≤ r0 →
           ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b) →
         ∀ y ∈ riemannianBallOf g x0 (3 * r0 / 4), metricScalarAt g y ≤ max Λ (A / r0 ^ 2) := by
-  obtain ⟨L, hL, hV⟩ := canonical_volume_deficit_O10.{u} C1 C2
+  obtain ⟨L, hL, hV⟩ := canonical_volume_deficit.{u} C1 C2
   refine ⟨256 * L ^ 2 + 1, by nlinarith, ?_⟩
   intro M _ _ _ _ _ g hg eps heps Λ hcan ε hε x0 r0 hr0 hEuc y hy
   by_contra hcon
@@ -76,7 +78,7 @@ theorem scalar_le_of_almost_euclidean_O10 (C1 C2 : ℝ) :
     nlinarith
   exact absurd (hle.trans hE) (not_le.mpr hvol)
 
-theorem slice_scalar_le_of_almost_euclidean_O10 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_scalar_le_of_almost_euclidean {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ t : ℝ, 0 ≤ t →
       ∀ (x0 : (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier) {r0 : ℝ}, 0 < r0 →
@@ -87,7 +89,7 @@ theorem slice_scalar_le_of_almost_euclidean_O10 {P : OrientedThreeStage.{u}} {g 
             ballVolume (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) z b) →
         ∀ y ∈ riemannianBallOf (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x0 (3 * r0 / 4),
           metricScalarAt (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) y ≤ A / r0 ^ 2 := by
-  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean_O10.{u} Hp.C1 Hp.C2
+  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean.{u} Hp.C1 Hp.C2
   refine ⟨A, hA, ?_⟩
   intro t ht x0 r0 hr0 hrad ε hε hEuc y hy
   have hg : RiemannianMetricComplete (I := I3) (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) :=

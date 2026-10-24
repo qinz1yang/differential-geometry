@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [CompactSpace Q]
   [TopologicalSpace Wt] [TopologicalSpace H]
 
-theorem exists_open_fibre_subset_of_chart_G6C {X : Set Wt} {f : Wt → H} {Bs : Set H} {y : H}
+theorem exists_open_fibre_subset_of_chart {X : Set Wt} {f : Wt → H} {Bs : Set H} {y : H}
     {σ : E → H} {φ : E × Q → Wt} {O : Set H} {x₀ : E} (hx₀ : σ x₀ = y) (hσ : IsEmbedding σ)
     (hO : IsOpen O) (hσr : range σ = Bs ∩ O) (hφc : Continuous φ)
     (hφr : range φ = X ∩ f ⁻¹' range σ) (hφf : ∀ x z, f (φ (x, z)) = σ x) {U : Set Wt}

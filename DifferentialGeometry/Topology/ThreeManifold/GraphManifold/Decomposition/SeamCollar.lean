@@ -6,6 +6,8 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.Isolated
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Isolation
 
 set_option autoImplicit false
 
@@ -26,7 +28,7 @@ abbrev interiorSeamRechart : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] MorseModel 3 :
 abbrev interiorSeamModel : ModelWithCorners ℝ (MorseModel 3) (EuclideanSpace ℝ (Fin 3)) :=
   𝓘(ℝ, EuclideanSpace ℝ (Fin 3)).transContinuousLinearEquiv interiorSeamRechart
 
-instance interiorSeamModel_boundaryless_ASMB2 : interiorSeamModel.Boundaryless where
+instance interiorSeamModel_boundaryless : interiorSeamModel.Boundaryless where
   range_eq_univ := by
     rw [ModelWithCorners.transContinuousLinearEquiv_range, ModelWithCorners.range_eq_univ,
       image_univ]
@@ -173,190 +175,10 @@ theorem exists_signedCollar_of_isolated_level (W : CompactCarrier.{u})
     ∃ (δ : ℝ) (_ : 0 < δ)
       (Φ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) W.model (S × ℝ) W.Carrier ∞),
       Φ.source = univ ×ˢ Ioo (-1) 1 ∧ Φ.target ⊆ W.pieceInterior O ∧
-      (∀ z, Φ (z, 0) = param z) ∧ ∀ p ∈ Φ.source, f (Φ p) = c + δ * p.2 := by
-  classical
-  let O' := W.pieceInterior O
-  let _ := interiorSeamCharts W O
-  let _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ O' := interiorSeamCharts_isManifold W O
-  let f' : O' → ℝ := fun x => f x
-  have hfat : ∀ x : O', ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ f x :=
-    fun x => hf.contMDiffAt (O'.isOpen.mem_nhds x.2)
-  have hf' : ContMDiff interiorSeamModel 𝓘(ℝ, ℝ) ∞ f' :=
-    fun x => (hfat x).comp x (contMDiff_val_interiorSeamModel W O x)
-  let pO : S → O' := fun z => ⟨param z, hSO (mem_range_self z)⟩
-  have hpO : ContMDiff IS interiorSeamModel ∞ pO :=
-    contMDiff_codRestrict_interiorSeamModel W O hparam.contMDiff (fun z => hSO (mem_range_self z))
-  have hlevO : ∀ x : O', f' x = c → ∃ z, pO z = x := by
-    intro x hx
-    obtain ⟨z, hz⟩ := hlev x x.2 hx
-    exact ⟨z, Subtype.ext hz⟩
-  have hK : IsCompact {x : O' | f' x = c} := by
-    have hset : {x : O' | f' x = c} = range pO := by
-      ext x
-      constructor
-      · intro hx
-        obtain ⟨z, hz⟩ := hlevO x hx
-        exact ⟨z, hz⟩
-      · rintro ⟨z, rfl⟩
-        exact hc z
-    rw [hset]
-    exact isCompact_range hpO.continuous
-  have hr : ∀ x : O', f' x = c → mfderiv interiorSeamModel 𝓘(ℝ, ℝ) f' x ≠ 0 := by
-    intro x hx
-    obtain ⟨z, rfl⟩ := hlevO x hx
-    exact mfderiv_interiorSeamModel_ne_zero W O (pO z) (hfat (pO z)) (hreg z)
-  obtain ⟨r, hr0, U', F, hF, e, hfwd, hback, htime, hval, hzero⟩ :=
-    DifferentialGeometry.Manifold.RegularLevel.exists_flowCollar_of_compact_regularLevel_manifold
-      interiorSeamModel hf' c hK hr
-  have hτ : ∀ s ∈ Ioo (-1 : ℝ) 1, -(r * s) ∈ Ioo (-r) r := by
-    intro s hs
-    constructor <;> nlinarith [hs.1, hs.2]
-  let lvl : S → {x : O' // f' x = c} := fun z => ⟨pO z, hc z⟩
-  let toFun : S × ℝ → W.Carrier := fun p => (F (pO p.1, -(r * p.2)) : O').val
-  have hFe : ∀ (z : S) (s : ℝ) (hs : s ∈ Ioo (-1 : ℝ) 1),
-      F (pO z, -(r * s)) = (e (lvl z, ⟨-(r * s), hτ s hs⟩) : O') := by
-    intro z s hs
-    rw [hfwd]
-  let x₀ : O' := pO (Classical.arbitrary S)
-  let toO : W.Carrier → O' := fun y => if h : y ∈ O' then ⟨y, h⟩ else x₀
-  have htoO : ∀ x : O', toO x.val = x := fun x => by
-    simp [toO, x.2]
-  let back : O' → W.Carrier := fun x => (F (x, f' x - c)).val
-  have hbackU : ∀ w : U', back (w : O') = (((e.symm w).1 : O') : W.Carrier) := by
-    intro w
-    simp only [back]
-    rw [hback w]
-  have hbackR : ∀ w : U', back (w : O') ∈ range param := by
-    intro w
-    obtain ⟨z, hz⟩ := hlevO _ (e.symm w).1.2
-    exact ⟨z, by rw [hbackU w, ← hz]⟩
-  let invFun : W.Carrier → S × ℝ := fun y => (Function.invFun param (back (toO y)), (f y - c) / r)
-  have hinj : Injective param := hparam.isEmbedding.injective
-  have hmapS : ∀ p ∈ (univ ×ˢ Ioo (-1 : ℝ) 1 : Set (S × ℝ)),
-      toFun p ∈ Subtype.val '' (U' : Set O') := by
-    rintro ⟨z, s⟩ ⟨-, hs⟩
-    refine ⟨(e (lvl z, ⟨-(r * s), hτ s hs⟩) : O'), (e _).2, ?_⟩
-    simp only [toFun]
-    rw [hFe z s hs]
-  have hmapT : ∀ y ∈ Subtype.val '' (U' : Set O'),
-      invFun y ∈ (univ ×ˢ Ioo (-1 : ℝ) 1 : Set (S × ℝ)) := by
-    rintro y ⟨x, hxU, rfl⟩
-    refine ⟨mem_univ _, ?_⟩
-    have ht := htime ⟨x, hxU⟩
-    have hb := (e.symm ⟨x, hxU⟩).2.2
-    rw [ht] at hb
-    change -r < c - f x ∧ c - f x < r at hb
-    change -1 < (f x - c) / r ∧ (f x - c) / r < 1
-    constructor
-    · rw [lt_div_iff₀ hr0]
-      linarith [hb.2]
-    · rw [div_lt_iff₀ hr0]
-      linarith [hb.1]
-  have hleft : ∀ p ∈ (univ ×ˢ Ioo (-1 : ℝ) 1 : Set (S × ℝ)), invFun (toFun p) = p := by
-    rintro ⟨z, s⟩ ⟨-, hs⟩
-    let q : {x : O' // f' x = c} × Ioo (-r) r := (lvl z, ⟨-(r * s), hτ s hs⟩)
-    have hy : toFun (z, s) = ((e q : O') : W.Carrier) := by
-      simp only [toFun]
-      rw [hFe z s hs]
-    have hb : back (toO (toFun (z, s))) = param z := by
-      rw [hy, htoO, hbackU, e.symm_apply_apply]
-    have hv : f (toFun (z, s)) = c + r * s := by
-      rw [hy]
-      have := hval q
-      change f ((e q : O') : W.Carrier) = c - -(r * s) at this
-      rw [this]
-      ring
-    simp only [invFun]
-    rw [hb, hv, Function.leftInverse_invFun hinj z]
-    congr 1
-    field_simp
-    ring
-  have hright : ∀ y ∈ Subtype.val '' (U' : Set O'), toFun (invFun y) = y := by
-    rintro y ⟨x, hxU, rfl⟩
-    let w : U' := ⟨x, hxU⟩
-    let q := e.symm w
-    have hz₀ : param (Function.invFun param (back (toO x.val))) = back (toO x.val) := by
-      rw [htoO]
-      exact Function.invFun_eq (hbackR w)
-    have hpq : pO (Function.invFun param (back (toO x.val))) = (q.1 : O') := by
-      apply Subtype.ext
-      change param _ = _
-      rw [hz₀, htoO]
-      exact hbackU w
-    have hsq : -(r * ((f x - c) / r)) = (q.2 : ℝ) := by
-      rw [htime w]
-      field_simp
-      ring
-    simp only [toFun, invFun]
-    rw [hpq, hsq, ← hfwd q]
-    change ((e (e.symm w) : O') : W.Carrier) = x
-    rw [e.apply_symm_apply]
-  have hbackS : ContMDiff interiorSeamModel W.model ∞ back :=
-    (contMDiff_val_interiorSeamModel W O).comp
-      (hF.comp (contMDiff_id.prodMk (hf'.sub contMDiff_const)))
-  have htoFun : ContMDiff (IS.prod 𝓘(ℝ, ℝ)) W.model ∞ toFun := by
-    have hs : ContMDiff (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun p : S × ℝ => -(r * p.2)) :=
-      ((contDiff_const.mul contDiff_id).neg : ContDiff ℝ ∞ (fun s : ℝ => -(r * s))).contMDiff.comp
-        contMDiff_snd
-    exact (contMDiff_val_interiorSeamModel W O).comp (hF.comp ((hpO.comp contMDiff_fst).prodMk hs))
-  have hinvOn : ContMDiffOn W.model (IS.prod 𝓘(ℝ, ℝ)) ∞ invFun (Subtype.val '' (U' : Set O')) := by
-    rintro y ⟨x, hxU, rfl⟩
-    apply ContMDiffAt.contMDiffWithinAt
-    refine contMDiffAt_of_interiorSeamModel (K := IS.prod 𝓘(ℝ, ℝ)) (g := invFun) W O x ?_
-    have hcomp : invFun ∘ Subtype.val =
-        fun x' : O' => (Function.invFun param (back x'), (f' x' - c) / r) := by
-      funext x'
-      simp only [Function.comp_apply, invFun, htoO]
-      rfl
-    rw [hcomp]
-    have heq : (param ∘ fun x' : O' => Function.invFun param (back x')) =ᶠ[𝓝 x] back := by
-      filter_upwards [U'.isOpen.mem_nhds hxU] with x' hx'
-      exact Function.invFun_eq (hbackR ⟨x', hx'⟩)
-    have hG : ContMDiffAt interiorSeamModel IS ∞ (fun x' : O' => Function.invFun param (back x')) x := by
-      refine (ContMDiffAt.iff_comp_isImmersionAt
-        (f := fun x' : O' => Function.invFun param (back x')) (φ := param) (x := x)
-        (hparam.isImmersion.isImmersionAt (Function.invFun param (back x)))).mpr ⟨?_, ?_⟩
-      · apply hparam.isEmbedding.isInducing.continuousAt_iff.mpr
-        exact hbackS.continuous.continuousAt.congr heq.symm
-      · exact (hbackS x).congr_of_eventuallyEq heq
-    have hD : ContMDiffAt interiorSeamModel 𝓘(ℝ, ℝ) ∞ (fun x' : O' => (f' x' - c) / r) x :=
-      (((contDiff_id.sub contDiff_const).div_const r :
-        ContDiff ℝ ∞ (fun t : ℝ => (t - c) / r)).contMDiff.comp
-        hf') x
-    exact hG.prodMk hD
-  let Φ0 : PartialEquiv (S × ℝ) W.Carrier :=
-    { toFun := toFun
-      invFun := invFun
-      source := univ ×ˢ Ioo (-1) 1
-      target := Subtype.val '' (U' : Set O')
-      map_source' := hmapS
-      map_target' := hmapT
-      left_inv' := hleft
-      right_inv' := hright }
-  let Φ : PartialDiffeomorph (IS.prod 𝓘(ℝ, ℝ)) W.model (S × ℝ) W.Carrier ∞ :=
-    { toPartialEquiv := Φ0
-      open_source := isOpen_univ.prod isOpen_Ioo
-      open_target := O'.isOpen.isOpenMap_subtype_val _ U'.isOpen
-      contMDiffOn_toFun := htoFun.contMDiffOn
-      contMDiffOn_invFun := hinvOn }
-  refine ⟨r, hr0, Φ, rfl, ?_, ?_, ?_⟩
-  · rintro y ⟨x, -, rfl⟩
-    exact x.2
-  · intro z
-    change toFun (z, 0) = param z
-    have h0 := hzero (lvl z)
-    rw [hfwd] at h0
-    have h0' : F (pO z, 0) = pO z := h0
-    simp only [toFun, mul_zero, neg_zero]
-    rw [h0']
-  · rintro ⟨z, s⟩ ⟨-, hs⟩
-    change f (toFun (z, s)) = c + r * s
-    simp only [toFun]
-    rw [hFe z s hs]
-    have := hval (lvl z, ⟨-(r * s), hτ s hs⟩)
-    change f ((e (lvl z, ⟨-(r * s), hτ s hs⟩) : O') : W.Carrier) = c - -(r * s) at this
-    rw [this]
-    ring
+      (∀ z, Φ (z, 0) = param z) ∧ ∀ p ∈ Φ.source, f (Φ p) = c + δ * p.2 :=
+  DifferentialGeometry.Manifold.RegularLevel.exists_signed_collar_of_isolated_level
+    (m := 2) interiorSeamRechart (W.pieceInterior O) f c hf param hparam hSO
+    (fun x hx => ⟨hlev x hx, by rintro ⟨z, rfl⟩; exact hc z⟩) hreg
 
 end Core
 
@@ -374,92 +196,18 @@ theorem exists_isolating_open_of_regular_level (hdim : Module.finrank ℝ ES = 2
     (hreg : ∀ z, mfderiv W.model 𝓘(ℝ, ℝ) f (param z) ≠ 0) :
     ∃ V₀ : Set W.Carrier, IsOpen V₀ ∧ range param ⊆ V₀ ∧
       ∀ x ∈ V₀ ∩ W.pieceInterior U, f x = c → x ∈ range param := by
-  classical
-  let O' := W.pieceInterior U
-  let _ := interiorSeamCharts W U
-  let _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ O' := interiorSeamCharts_isManifold W U
-  let f' : O' → ℝ := fun x => f x
-  have hfat : ∀ x : O', ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ f x :=
-    fun x => hf.contMDiffAt (O'.isOpen.mem_nhds x.2)
-  have hf' : ContMDiff interiorSeamModel 𝓘(ℝ, ℝ) ∞ f' :=
-    fun x => (hfat x).comp x (contMDiff_val_interiorSeamModel W U x)
-  let pO : S → O' := fun z => ⟨param z, hSU (mem_range_self z)⟩
-  have hpO : ContMDiff IS interiorSeamModel ∞ pO :=
-    contMDiff_codRestrict_interiorSeamModel W U hparam.contMDiff (fun z => hSU (mem_range_self z))
-  obtain ⟨Rset, hRopen, hKR, Vf, -, -, hdf⟩ :=
-    DifferentialGeometry.Manifold.RegularLevel.exists_unitSpeed_near_compact_regularSet_manifold
-      interiorSeamModel hf' (isCompact_range hpO.continuous)
-      (by
-        rintro x ⟨z, rfl⟩
-        exact mfderiv_interiorSeamModel_ne_zero W U (pO z) (hfat (pO z)) (hreg z))
-  let R : TopologicalSpace.Opens O' := ⟨Rset, hRopen⟩
-  let f'' : R → ℝ := fun y => f' y
-  have hf'' : ContMDiff interiorSeamModel 𝓘(ℝ, ℝ) ∞ f'' := hf'.comp contMDiff_subtype_val
-  have hderiv : ∀ y : R,
-      mfderiv interiorSeamModel 𝓘(ℝ, ℝ) f'' y = mfderiv interiorSeamModel 𝓘(ℝ, ℝ) f' y := by
-    intro y
-    have hc := mfderiv_comp (I' := interiorSeamModel) y ((hf' (y : O')).mdifferentiableAt (by simp))
-      (((contMDiff_subtype_val (I := interiorSeamModel) (n := ∞)) y).mdifferentiableAt (by simp))
-    change mfderiv interiorSeamModel 𝓘(ℝ, ℝ) (f' ∘ Subtype.val) y = _
-    rw [hc, DifferentialGeometry.mfderiv_subtype_val (I := interiorSeamModel)]
-    rfl
-  have hr'' : ∀ y : R, f'' y = c → mfderiv interiorSeamModel 𝓘(ℝ, ℝ) f'' y ≠ 0 := by
-    intro y _ hz
-    have h1 := hdf (y : O') y.2
-    rw [← hderiv y, hz] at h1
-    change (0 : ℝ) = -1 at h1
-    norm_num at h1
-  let _ := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace interiorSeamModel hf'' hr''
-  let _ : IsManifold 𝓘(ℝ, MorseModel 2) ∞ {y : R // f'' y = c} :=
-    DifferentialGeometry.Manifold.RegularLevel.levelIsManifold interiorSeamModel hf'' hr''
-  let pR : S → R := fun z => ⟨pO z, hKR (mem_range_self z)⟩
-  have hpR : ContMDiff IS interiorSeamModel ∞ pR :=
-    (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff R pR).mp hpO
-  let pL : S → {y : R // f'' y = c} := fun z => ⟨pR z, hlev z⟩
-  have hpL : ContMDiff IS 𝓘(ℝ, MorseModel 2) ∞ pL :=
-    DifferentialGeometry.Manifold.RegularLevel.contMDiff_level_factor interiorSeamModel hf'' hr'' hpR
-      (fun z => hlev z)
-  have hincl := DifferentialGeometry.Manifold.RegularLevel.contMDiff_level_inclusion
-    interiorSeamModel hf'' hr''
-  have hvalR : ContMDiff interiorSeamModel W.model ∞ (fun y : R => ((y : O') : W.Carrier)) :=
-    (contMDiff_val_interiorSeamModel W U).comp contMDiff_subtype_val
-  have himm : ∀ z, Injective (mfderiv IS 𝓘(ℝ, MorseModel 2) pL z) := by
-    intro z
-    have hP : Injective (mfderiv IS W.model param z) :=
-      (hparam.isImmersion.isImmersionAt z).mfderiv_injective (by simp)
-    have hfac : param = (fun y : R => ((y : O') : W.Carrier)) ∘ Subtype.val ∘ pL := rfl
-    have hc1 := mfderiv_comp z (((hvalR.comp hincl) (pL z)).mdifferentiableAt (by simp))
-      ((hpL z).mdifferentiableAt (by simp))
-    rw [hfac] at hP
-    change Injective (mfderiv IS W.model
-      (((fun y : R => ((y : O') : W.Carrier)) ∘ Subtype.val) ∘ pL) z) at hP
-    rw [hc1] at hP
-    exact Injective.of_comp hP
-  have hdim' : Module.finrank ℝ ES = Module.finrank ℝ (MorseModel 2) := by
+  let _ : FiniteDimensional ℝ ES := Module.finite_of_finrank_eq_succ (n := 1) (by rw [hdim])
+  have hdim' : Module.finrank ℝ ES + 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     rw [hdim]
-    simp [MorseModel]
-  have hopen := DifferentialGeometry.Topology.Manifold.isOpenEmbedding_of_injective_immersion
-    pL hpL (fun z₁ z₂ h => hparam.isEmbedding.injective
-      (congrArg (fun y : {y : R // f'' y = c} => ((y.1 : O') : W.Carrier)) h)) himm hdim'
-  obtain ⟨G, hG, hGeq⟩ := isOpen_induced_iff.mp hopen.isOpen_range
-  refine ⟨Subtype.val '' (Subtype.val '' G : Set O'),
-    O'.isOpen.isOpenMap_subtype_val _ (R.isOpen.isOpenMap_subtype_val _ hG), ?_, ?_⟩
-  · rintro x ⟨z, rfl⟩
-    have hz : pL z ∈ Subtype.val ⁻¹' G := by
-      rw [hGeq]
-      exact mem_range_self z
-    exact ⟨(pR z : O'), ⟨pR z, hz, rfl⟩, rfl⟩
-  · rintro x ⟨⟨_, ⟨g, hgG, rfl⟩, rfl⟩, -⟩ hx
-    have hgL : (⟨g, hx⟩ : {y : R // f'' y = c}) ∈ Subtype.val ⁻¹' G := hgG
-    rw [hGeq] at hgL
-    obtain ⟨z, hz⟩ := hgL
-    exact ⟨z, congrArg (fun y : {y : R // f'' y = c} => ((y.1 : O') : W.Carrier)) hz⟩
+    simp
+  exact DifferentialGeometry.Manifold.RegularLevel.exists_isOpen_superset_of_isCompact_embedded_level
+    (m := 2) interiorSeamRechart (W.pieceInterior U) f c hf param hparam hSU hlev hreg hdim'
 
 end Isolation
 
 section Frozen
 
-instance closureSphere_nonempty_ASMB2 : Nonempty ClosureSphere.{u} :=
+instance closureSphere_nonempty : Nonempty ClosureSphere.{u} :=
   ⟨ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩⟩
 
 theorem univ_prod_Ioo_eq_signedCollarSource :

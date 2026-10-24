@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,28 +17,28 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem historyCanonicalSupply_mono_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1' C2' : ℝ}
-    (h : HistoryCanonicalSupply_C11S F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    HistoryCanonicalSupply_C11S F ρ ε C1' C2' := by
+    (h : HistoryCanonicalSupply F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
+    HistoryCanonicalSupply F ρ ε C1' C2' := by
   intro n t x hx
   obtain ⟨W, hW⟩ := h n t x hx
   exact ⟨W.enlargeConstants h1 h2, hW.enlarge_constants h1 h2⟩
 
-theorem largerBallCanonicalLateSupply_mono_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallCanonicalLateSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 C1' C2' : ℝ}
-    (h : LargerBallCanonicalLateSupply_C11E F ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    LargerBallCanonicalLateSupply_C11E F ε C1' C2' := by
+    (h : LargerBallCanonicalLateSupply F ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
+    LargerBallCanonicalLateSupply F ε C1' C2' := by
   intro A hA
   obtain ⟨K₁, T, hK₁, hT, hS⟩ := h A hA
   refine ⟨K₁, T, hK₁, hT, fun s hs p r hr hpc hvol y hy hK => ?_⟩
   obtain ⟨W, hW⟩ := hS s hs p r hr hpc hvol y hy hK
   exact ⟨W.enlargeConstants h1 h2, hW.enlarge_constants h1 h2⟩
 
-theorem strongCanonicalSupplyV2_mono_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1' C2' : ℝ}
-    (h : StrongCanonicalSupplyV2_C11E F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    StrongCanonicalSupplyV2_C11E F ρ ε C1' C2' := by
+    (h : strongCanonicalSupply F ρ ε C1 C2) (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
+    strongCanonicalSupply F ρ ε C1' C2' := by
   obtain ⟨T, hT⟩ := h
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hW, hn⟩ := hT s hs x hR
@@ -56,19 +57,19 @@ theorem strongCanonicalSupplyV2_mono_C12X {P : OrientedThreeStage.{u}} {g : P.Me
     rw [halt] at hnk
     cases hnk
 
-theorem sharedCanonicalSupplies_max_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sharedCanonicalSupplies_max {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 C1s C2s : ℝ}
-    (h4 : CanonicalConstantsSupply_C11S ε C1 C2) (h5 : HistoryCanonicalSupply_C11S F ρ ε C1 C2)
-    (h15 : LargerBallCanonicalLateSupply_C11E F ε C1 C2)
-    (h16 : StrongCanonicalSupplyV2_C11E F ρ ε C1s C2s) :
-    CanonicalConstantsSupply_C11S ε (max C1 C1s) (max C2 C2s) ∧
-      HistoryCanonicalSupply_C11S F ρ ε (max C1 C1s) (max C2 C2s) ∧
-      LargerBallCanonicalLateSupply_C11E F ε (max C1 C1s) (max C2 C2s) ∧
-      StrongCanonicalSupplyV2_C11E F ρ ε (max C1 C1s) (max C2 C2s) :=
-  ⟨canonicalConstantsSupply_mono_C11RD h4 (le_max_left _ _) (le_max_left _ _),
-    historyCanonicalSupply_mono_C12X h5 (le_max_left _ _) (le_max_left _ _),
-    largerBallCanonicalLateSupply_mono_C12X h15 (le_max_left _ _) (le_max_left _ _),
-    strongCanonicalSupplyV2_mono_C12X h16 (le_max_right _ _) (le_max_right _ _)⟩
+    (h4 : CanonicalConstantsSupply ε C1 C2) (h5 : HistoryCanonicalSupply F ρ ε C1 C2)
+    (h15 : LargerBallCanonicalLateSupply F ε C1 C2)
+    (h16 : strongCanonicalSupply F ρ ε C1s C2s) :
+    CanonicalConstantsSupply ε (max C1 C1s) (max C2 C2s) ∧
+      HistoryCanonicalSupply F ρ ε (max C1 C1s) (max C2 C2s) ∧
+      LargerBallCanonicalLateSupply F ε (max C1 C1s) (max C2 C2s) ∧
+      strongCanonicalSupply F ρ ε (max C1 C1s) (max C2 C2s) :=
+  ⟨canonicalConstantsSupply_mono h4 (le_max_left _ _) (le_max_left _ _),
+    historyCanonicalSupply_mono h5 (le_max_left _ _) (le_max_left _ _),
+    largerBallCanonicalLateSupply_mono h15 (le_max_left _ _) (le_max_left _ _),
+    strongCanonicalSupply_mono h16 (le_max_right _ _) (le_max_right _ _)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
 

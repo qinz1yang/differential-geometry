@@ -23,7 +23,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem Gaf02Chain.fc33_adjusted_RFC
+theorem Gaf02Chain.map_close_to_original
     {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
     {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {cadj : ℝ}
     (hc : c 2 < cadj) :
@@ -38,8 +38,8 @@ theorem Gaf02Chain.fc33_adjusted_RFC
   exact ⟨rfl, C.stage_smooth.2.2, fun p => (C.stage_error_lt.2.2 p).trans_le
     (mul_le_mul_of_nonneg_right hc.le (hρ p).le), Hd, hHd.trans hc, hD⟩
 
-theorem Gaf02ChainE.fc33_adjusted_RFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.adjusted
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {cadj : ℝ} (hc : c 2 < cadj) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
@@ -48,6 +48,6 @@ theorem Gaf02ChainE.fc33_adjusted_RFC
       ∃ Hd : ℝ, Hd < cadj ∧ ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) C.E p w -
         mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
           Hd * Real.sqrt (g.inner p w w) :=
-  (C.toChain.fc33_adjusted_RFC hc).2
+  (C.toChain.map_close_to_original hc).2
 
 end DifferentialGeometry.Geometry.Collapse

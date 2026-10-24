@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+import DifferentialGeometry.Analysis.Calculus.MeanValueInequality
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Basic
 
 noncomputable section
 
@@ -338,98 +340,33 @@ theorem integral_diffQuot_mul_eq_neg_integral_mul_diffQuot
     ∫ x, diffQuot i h f x * g x ∂(volume : Measure E) =
       -∫ x, f x * diffQuot i (-h) g x ∂(volume : Measure E) := by
   set e : E := EuclideanSpace.single i (1 : ℝ) with he
-  have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-  have hfg_int : Integrable (fun x => f x * g x) volume :=
-    integrable_mul_of_memLp_two (d := d) hf hg
-  have hf_translate_memLp : MemLp (translate i h f) 2 volume :=
-    memLp_translate (d := d) (p := 2) i h hf
-  have hg_translate_memLp : MemLp (translate i (-h) g) 2 volume :=
-    memLp_translate (d := d) (p := 2) i (-h) hg
-  have hf_translate_int :
-      Integrable (fun x => translate i h f x * g x) volume :=
-    integrable_mul_of_memLp_two (d := d) hf_translate_memLp hg
-  have hg_translate_int :
-      Integrable (fun x => f x * translate i (-h) g x) volume :=
-    integrable_mul_of_memLp_two (d := d) hf hg_translate_memLp
-  have hLHS_pointwise : ∀ x : E,
-      diffQuot i h f x * g x =
-        (translate i h f x * g x - f x * g x) / h := by
+  let T : E ≃ᵐ E := MeasurableEquiv.addRight (h • e)
+  have hT : MeasurePreserving T volume volume := by
+    change MeasurePreserving (fun x : E => x + h • e) volume volume
+    exact measurePreserving_add_right volume _
+  have hT_apply : ∀ x : E, T x = x + h • e := fun x => rfl
+  have hTsymm_apply : ∀ x : E, T.symm x = x - h • e := by
     intro x
-    rw [diffQuot_apply_of_ne (d := d) i hh f x]
-    change (f (x + h • e) - f x) / h * g x =
-      (translate i h f x * g x - f x * g x) / h
-    change (f (x + h • e) - f x) / h * g x =
-      (f (x + h • e) * g x - f x * g x) / h
-    rw [div_mul_eq_mul_div, sub_mul]
-  have hRHS_pointwise : ∀ x : E,
-      f x * diffQuot i (-h) g x =
-        (f x * translate i (-h) g x - f x * g x) / (-h) := by
+    simp [T, sub_eq_add_neg]
+  have hpoint1 : ∀ x : E, diffQuot i h f x = (f (T x) - f x) / h := by
     intro x
-    rw [diffQuot_apply_of_ne (d := d) i hnh g x]
-    change f x * ((g (x + (-h) • e) - g x) / (-h)) =
-      (f x * translate i (-h) g x - f x * g x) / (-h)
-    change f x * ((g (x + (-h) • e) - g x) / (-h)) =
-      (f x * g (x + (-h) • e) - f x * g x) / (-h)
-    rw [mul_div_assoc', mul_sub]
-  have hLHS_decomp :
-      ∫ x, diffQuot i h f x * g x ∂(volume : Measure E) =
-        ((∫ x, translate i h f x * g x ∂(volume : Measure E)) -
-            ∫ x, f x * g x ∂(volume : Measure E)) / h := by
-    have heq_fun : (fun x => diffQuot i h f x * g x) =
-        (fun x => (translate i h f x * g x - f x * g x) / h) := by
-      ext x; exact hLHS_pointwise x
-    rw [heq_fun, integral_div, integral_sub hf_translate_int hfg_int]
-  have hRHS_decomp :
-      ∫ x, f x * diffQuot i (-h) g x ∂(volume : Measure E) =
-        ((∫ x, f x * translate i (-h) g x ∂(volume : Measure E)) -
-            ∫ x, f x * g x ∂(volume : Measure E)) / (-h) := by
-    have heq_fun : (fun x => f x * diffQuot i (-h) g x) =
-        (fun x => (f x * translate i (-h) g x - f x * g x) / (-h)) := by
-      ext x; exact hRHS_pointwise x
-    rw [heq_fun, integral_div, integral_sub hg_translate_int hfg_int]
-  have h_subst :
-      ∫ x, f (x + h • e) * g x ∂(volume : Measure E) =
-        ∫ x, f x * g (x + (-h) • e) ∂(volume : Measure E) := by
-    have hint :=
-      integral_add_right_eq_self
-        (μ := (volume : Measure E))
-        (f := fun x : E => f (x + h • e) * g x)
-        ((-h) • e)
-    have hsimp : ∀ x : E,
-        f ((x + (-h) • e) + h • e) * g (x + (-h) • e) =
-          f x * g (x + (-h) • e) := by
-      intro x
-      have hsmul : (-h) • e + h • e = (0 : E) := by
-        rw [← add_smul]; simp
-      have hcoll : (x + (-h) • e) + h • e = x := by
-        rw [add_assoc, hsmul, add_zero]
-      rw [hcoll]
-    rw [show (∫ x, f (x + h • e) * g x ∂(volume : Measure E)) =
-        ∫ x, f ((x + (-h) • e) + h • e) * g (x + (-h) • e)
-          ∂(volume : Measure E) from hint.symm]
-    refine integral_congr_ae ?_
-    filter_upwards with x using hsimp x
-  have hLHS_subst :
-      ∫ x, translate i h f x * g x ∂(volume : Measure E) =
-        ∫ x, f x * translate i (-h) g x ∂(volume : Measure E) := by
-    have h1 :
-        ∫ x, translate i h f x * g x ∂(volume : Measure E) =
-          ∫ x, f (x + h • e) * g x ∂(volume : Measure E) := by
-      refine integral_congr_ae ?_
-      filter_upwards with x
-      change f (x + h • EuclideanSpace.single i 1) * g x = f (x + h • e) * g x
-      rfl
-    have h2 :
-        ∫ x, f x * translate i (-h) g x ∂(volume : Measure E) =
-          ∫ x, f x * g (x + (-h) • e) ∂(volume : Measure E) := by
-      refine integral_congr_ae ?_
-      filter_upwards with x
-      change f x * g (x + (-h) • EuclideanSpace.single i 1) =
-        f x * g (x + (-h) • e)
-      rfl
-    rw [h1, h2, h_subst]
-  rw [hLHS_decomp, hRHS_decomp, hLHS_subst]
-  rw [div_neg, neg_neg]
+    rw [diffQuot_apply_of_ne (d := d) i hh f x, hT_apply]
+  have hpoint2 : ∀ x : E, diffQuot i (-h) g x = (g x - g (T.symm x)) / h := by
+    intro x
+    rw [diffQuot_apply_of_ne (d := d) i (neg_ne_zero.mpr hh) g x, hTsymm_apply]
+    simp only [neg_smul, sub_eq_add_neg]
+    field_simp
+    ring
+  have hgen := MeasureTheory.integral_slope_mul_eq_neg_integral_mul_slope T hT hf hg hh
+  rw [show (fun x => diffQuot i h f x * g x) =
+      (fun x => ((f (T x) - f x) / h) * g x) from by
+    funext x
+    rw [hpoint1]]
+  rw [show (fun x => f x * diffQuot i (-h) g x) =
+      (fun x => f x * ((g x - g (T.symm x)) / h)) from by
+    funext x
+    rw [hpoint2]]
+  exact hgen
 
 omit [NeZero d] in
 lemma diffQuot_eq_integral_partialDeriv
@@ -527,45 +464,31 @@ lemma sq_diffQuot_le_integral_sq_partialDeriv
         ((fderiv ℝ v (x + (s * h) • EuclideanSpace.single i 1))
           (EuclideanSpace.single i 1)) ^ 2 := by
   set e : E := EuclideanSpace.single i (1 : ℝ) with he
-  set γ : ℝ → E := fun s => x + (s * h) • e with hγ_def
-  set f : ℝ → ℝ := fun s => (fderiv ℝ v (γ s)) e with hf_def
-  have hμprob :
-      IsProbabilityMeasure ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) := by
-    refine ⟨?_⟩
-    rw [Measure.restrict_apply MeasurableSet.univ]
-    simp [Real.volume_Ioc]
-  have hfd_cont : Continuous (fun y : E => fderiv ℝ v y) :=
-    hv.continuous_fderiv one_ne_zero
-  have hγ_cont : Continuous γ :=
-    continuous_const.add ((continuous_id.mul continuous_const).smul continuous_const)
-  have hf_cont : Continuous f := by
-    change Continuous (fun s => (fderiv ℝ v (γ s)) e)
-    exact (hfd_cont.comp hγ_cont).clm_apply continuous_const
-  have hf_int :
-      Integrable f ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) :=
-    hf_cont.integrableOn_Ioc (a := 0) (b := 1)
-  have hf2_int :
-      Integrable (fun s => f s ^ 2)
-        ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) := by
-    have hcont : Continuous (fun s : ℝ => f s ^ 2) := hf_cont.pow 2
-    exact hcont.integrableOn_Ioc (a := 0) (b := 1)
-  have hFTC : diffQuot i h v x = ∫ s in Set.Ioc (0 : ℝ) 1, f s :=
-    diffQuot_eq_integral_partialDeriv (d := d) hv i hh x
-  have hsq_convex : ConvexOn ℝ Set.univ (fun t : ℝ => t ^ 2) := by
-    refine Even.convexOn_pow (n := 2) ?_
-    exact ⟨1, by ring⟩
-  have hcont_on : ContinuousOn (fun t : ℝ => t ^ 2) Set.univ :=
-    (continuous_pow 2).continuousOn
-  have hfs :
-      ∀ᵐ s : ℝ ∂((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)),
-        f s ∈ (Set.univ : Set ℝ) := by
-    filter_upwards with s using mem_univ _
-  have hJensen :
-      (∫ s in Set.Ioc (0 : ℝ) 1, f s) ^ 2 ≤
-        ∫ s in Set.Ioc (0 : ℝ) 1, (f s) ^ 2 :=
-    hsq_convex.map_integral_le hcont_on isClosed_univ hfs hf_int hf2_int
-  rw [hFTC]
-  exact hJensen
+  have hmain :=
+    DifferentialGeometry.Analysis.Calculus.sq_slope_le_integral_sq_fderiv
+      (f := v) hv (x := x) (v := h • e)
+  have hLHS : (v (x + h • e) - v x) ^ 2 = h ^ 2 * (diffQuot i h v x) ^ 2 := by
+    rw [diffQuot_apply_of_ne (d := d) i hh v x]
+    field_simp
+    ring
+  have hRHS : (∫ t in (0 : ℝ)..1, ‖(fderiv ℝ v (x + t • (h • e))) (h • e)‖ ^ 2) =
+      h ^ 2 * ∫ s in Set.Ioc (0 : ℝ) 1,
+        ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2 := by
+    have hcongr : (∫ t in (0 : ℝ)..1, ‖(fderiv ℝ v (x + t • (h • e))) (h • e)‖ ^ 2) =
+        ∫ t in (0 : ℝ)..1, h ^ 2 * ((fderiv ℝ v (x + (t * h) • e)) e) ^ 2 := by
+      refine intervalIntegral.integral_congr (fun t _ => ?_)
+      have ht : t • (h • e) = (t * h) • e := by rw [smul_smul]
+      rw [ht]
+      have hmap : (fderiv ℝ v (x + (t * h) • e)) (h • e) =
+          h • ((fderiv ℝ v (x + (t * h) • e)) e) :=
+        ContinuousLinearMap.map_smul (fderiv ℝ v (x + (t * h) • e)) h e
+      rw [hmap, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, sq_abs, sq_abs]
+    rw [hcongr, intervalIntegral.integral_const_mul]
+    congr 1
+    exact intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)
+  rw [hLHS, hRHS] at hmain
+  have hh2 : (0 : ℝ) < h ^ 2 := by positivity
+  exact (mul_le_mul_iff_of_pos_left hh2).mp hmain
 
 omit [NeZero d] in
 lemma sq_diffQuot_le_integral_indicator
@@ -873,5 +796,48 @@ theorem hasWeakPartialDeriv_of_diffQuot_tendsto_inner
     -∫ x in Set.univ, g x * φ x
   rw [setIntegral_univ, setIntegral_univ]
   linarith [h_eq_limits]
+
+omit [NeZero d] in
+private lemma eLpNorm_translate_eq {p : ℝ≥0∞} (i : Fin d) (h : ℝ) (f : E → ℝ) :
+    eLpNorm (translate i h f) p (volume : Measure E) = eLpNorm f p (volume : Measure E) := by
+  by_cases hf : AEStronglyMeasurable f (volume : Measure E)
+  · exact eLpNorm_comp_measurePreserving hf (measurePreserving_translate i h)
+  · have hemb : MeasurableEmbedding (fun x : E => x + h • EuclideanSpace.single i 1) :=
+      (Homeomorph.addRight (h • EuclideanSpace.single i 1)).measurableEmbedding
+    have hnot : ¬ AEStronglyMeasurable (translate i h f) (volume : Measure E) := by
+      rw [show translate i h f =
+        f ∘ (fun x : E => x + h • EuclideanSpace.single i 1) from rfl]
+      rw [(measurePreserving_translate i h).aestronglyMeasurable_comp_iff hemb]
+      exact hf
+    rw [eLpNorm_of_not_aestronglyMeasurable hnot, eLpNorm_of_not_aestronglyMeasurable hf]
+
+omit [NeZero d] in
+theorem eLpNorm_diffQuot_le {p : ℝ≥0∞} (hp : 1 ≤ p)
+    (i : Fin d) {h : ℝ} (hh : h ≠ 0) (f : E → ℝ) :
+    eLpNorm (diffQuot i h f) p (volume : Measure E) ≤
+      (2 / ENNReal.ofReal |h|) * eLpNorm f p (volume : Measure E) := by
+  have hdq : diffQuot i h f = h⁻¹ • (translate i h f - f) := by
+    funext x
+    rw [diffQuot_apply_of_ne (d := d) i hh f x]
+    simp only [Pi.smul_apply, Pi.sub_apply, translate, div_eq_mul_inv, smul_eq_mul]
+    ring
+  have hsub : eLpNorm (translate i h f - f) p (volume : Measure E) ≤
+      eLpNorm (translate i h f) p (volume : Measure E) +
+        eLpNorm f p (volume : Measure E) :=
+    eLpNorm_sub_le hp
+  rw [eLpNorm_translate_eq i h f] at hsub
+  have hcoef : (‖(h⁻¹ : ℝ)‖ₑ : ℝ≥0∞) = (ENNReal.ofReal |h|)⁻¹ := by
+    rw [Real.enorm_eq_ofReal_abs, abs_inv]
+    exact ENNReal.ofReal_inv_of_pos (abs_pos.mpr hh)
+  rw [hdq, eLpNorm_const_smul, hcoef]
+  calc (ENNReal.ofReal |h|)⁻¹ * eLpNorm (translate i h f - f) p (volume : Measure E)
+      ≤ (ENNReal.ofReal |h|)⁻¹ *
+          (eLpNorm f p (volume : Measure E) + eLpNorm f p (volume : Measure E)) := by
+        gcongr
+    _ = (2 / ENNReal.ofReal |h|) * eLpNorm f p (volume : Measure E) := by
+        rw [ENNReal.div_eq_inv_mul,
+          show eLpNorm f p (volume : Measure E) + eLpNorm f p (volume : Measure E) =
+            2 * eLpNorm f p (volume : Measure E) from (two_mul _).symm]
+        ring
 
 end DifferentialGeometry.Analysis.Sobolev

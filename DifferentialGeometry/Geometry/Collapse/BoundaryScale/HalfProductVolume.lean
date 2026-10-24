@@ -78,8 +78,7 @@ theorem torus_halfProduct_volume_eq (Hc : HyperbolicCusp) (x : Topology.Torus) {
       (measure_lt_ofReal_monotone μT (riemannianEDistOf Hc.torusMetric x) hst)
   change (μ₀ S).toReal = ∫ y in max (-r) (-z₁)..r, (B y).toReal
   rcases le_or_gt (max (-r) (-z₁)) r with hle | hlt
-  ·
-    have hind : (fun y => (Ici (-z₁)).indicator B y) =
+  · have hind : (fun y => (Ici (-z₁)).indicator B y) =
         fun y => (Icc (max (-r) (-z₁)) r).indicator B y := by
       funext y
       by_cases hy : y ∈ Icc (max (-r) (-z₁)) r
@@ -105,8 +104,7 @@ theorem torus_halfProduct_volume_eq (Hc : HyperbolicCusp) (x : Topology.Torus) {
         hmeasB.aestronglyMeasurable, hlin]
     congr 1
     exact lintegral_congr fun y => (ENNReal.ofReal_toReal (hBtop y)).symm
-  ·
-    have hz : r < -z₁ := by
+  · have hz : r < -z₁ := by
       rcases max_choice (-r) (-z₁) with h | h
       · rw [h] at hlt; linarith
       · rwa [h] at hlt

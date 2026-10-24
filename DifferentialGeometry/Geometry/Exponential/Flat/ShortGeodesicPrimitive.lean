@@ -24,7 +24,7 @@ theorem phiC_zero : phiC 0 = 1 := by
   rw [phiC, AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero
 
-theorem exists_homeo_of_lattice_cover_CPA2 (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
+theorem exists_homeo_of_lattice_cover (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
     (hF : Continuous F) (hFs : Surjective F) (hli : LinearIndependent ℝ ![v₁, v₂])
     (hfib : ∀ y z, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) :
     ∃ h : Torus ≃ₜ Torus, ∀ s : ℝ,
@@ -91,7 +91,7 @@ theorem exists_homeo_of_lattice_cover_CPA2 (F : TorusPlane → Torus) (v₁ v₂
       have h2 := congrArg Prod.snd h
       simp only [Prod.fst_sub, Prod.snd_sub] at h1 h2
       exact Prod.ext ((hψeq _ _).mpr ⟨m, h1⟩) ((hψeq _ _).mpr ⟨n, h2⟩)
-  obtain ⟨h, hh⟩ := exists_homeo_of_same_fibres_CPA2 Q F hQq hF hFs hQfib
+  obtain ⟨h, hh⟩ := exists_homeo_of_same_fibres Q F hQq hF hFs hQfib
   refine ⟨h, fun s => ?_⟩
   rw [← hh (s • v₁)]
   have hLs : L (s • v₁) = (s, 0) := by

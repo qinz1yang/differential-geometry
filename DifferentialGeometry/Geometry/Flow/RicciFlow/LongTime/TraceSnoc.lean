@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def snoc_S140 {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
+def snoc {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
     (hfi : first ≤ i.castSucc) {y : (H.stage i.castSucc).Carrier}
     (A : BackwardPointTrace H first i.castSucc hfi y) {y' : (H.stage i.succ).Carrier}
     (hc : (H.event i).RegularCrossing y y') :
@@ -39,7 +39,7 @@ def snoc_S140 {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fi
       rw [hy]
       exact hc
 
-theorem forward_trace_exists_S140 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem forward_trace_exists (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (Φ : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {y₀ : (H.stage j).Carrier} (h0 : Φ j y₀)
     (hstep : ∀ i : Fin H.eventCount, j ≤ i.castSucc → ∀ y : (H.stage i.castSucc).Carrier,
@@ -60,8 +60,8 @@ theorem forward_trace_exists_S140 (H : ObservedHistory.{u}) (j : Fin (H.eventCou
       by_cases hji : j ≤ i.castSucc
       · obtain ⟨y, A, hA, hΦ⟩ := ih hji
         obtain ⟨y', hc, hΦ'⟩ := hstep i hji y hΦ
-        refine ⟨y', snoc_S140 i hji A hc, ?_, hΦ'⟩
-        simp only [snoc_S140, hji, dite_true]
+        refine ⟨y', snoc i hji A hc, ?_, hΦ'⟩
+        simp only [snoc, hji, dite_true]
         exact hA
       · have hje : j = i.succ := le_antisymm hjm (Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hji))
         subst hje

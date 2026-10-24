@@ -24,10 +24,10 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-theorem edp06_rim_eq_whole_fibre_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem rim_eq_whole_fibre {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    (PZ : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
-    (C : Gaf02ChainEJA PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
     type_of% (C.edp06_rim_eq_whole_fibre_EFE hβ hd) :=
   C.edp06_rim_eq_whole_fibre_EFE hβ hd

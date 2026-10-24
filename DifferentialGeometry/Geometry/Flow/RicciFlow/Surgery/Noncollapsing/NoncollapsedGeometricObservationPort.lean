@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -183,7 +184,7 @@ private theorem joint_observation_step
     rw [htime] at h
     exact h
   have hsingE : E.incoming.SingularEndpoint := hEG.symm ▸ hsing
-  have hfuture : H.horizon < s := actual_singular_event_after_horizon H E hinitE hsingE
+  have hfuture : H.horizon < s := singular_event_after_horizon H E hinitE hsingE
   obtain ⟨A', hA⟩ := marked_singular_event_extension H A E hinitE hsingE
   obtain ⟨records, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck, hNewStatic⟩ :=
     H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter E.incoming.lt E hinitE

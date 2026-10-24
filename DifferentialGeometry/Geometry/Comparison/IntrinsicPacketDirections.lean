@@ -44,7 +44,7 @@ theorem exists_endpoint_representatives_of_intrinsic_eight_comparison
   rw [hang 1 (by norm_num)] at hbound
   simpa only [hcenter, dist_comm] using hbound
 
-theorem PairedComparisonPacket.exists_directions_of_intrinsic_eight_comparison
+theorem PairedAngleComparison.exists_directions_of_intrinsic_eight_comparison
     {X ι : Type*} [MetricSpace X] [CompleteSpace X]
     (hcurves : ∀ x y : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
@@ -57,7 +57,7 @@ theorem PairedComparisonPacket.exists_directions_of_intrinsic_eight_comparison
         (intrinsicBallMetricSpace hcurves p (by positivity : 0 < 8 * R)) 1 Ω ∧ z ∈ Ω)
     {q : X} (hq : q ∈ ball p (R / 2)) {a b : ι → X}
     (ha : ∀ i, a i ∈ ball p R) (hb : ∀ i, b i ∈ ball p R)
-    {δ : ℝ} (hpacket : PairedComparisonPacket δ {q} a b)
+    {δ : ℝ} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : δ < Real.pi / 2) :
     letI : HasAnglesAt q := by
       apply hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p

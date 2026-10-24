@@ -21,19 +21,19 @@ section Init
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X] [T2Space X]
 
-theorem inner_equiv_of_half_S122 (G g : SmoothRiemannianMetric (𝓡 3) X) (y : X)
+theorem inner_equiv_of_half (G g : SmoothRiemannianMetric (𝓡 3) X) (y : X)
     (h : metricDerivNorm 0 g G G y ≤ 1 / 2) (v : TangentSpace (𝓡 3) y) :
     (2 : ℝ)⁻¹ * G.inner y v v ≤ g.inner y v v ∧ g.inner y v v ≤ 2 * G.inner y v v := by
   obtain ⟨hl, hu⟩ := inner_bounds_of_metricDerivNorm_le G g y h v
   have h0 := metric_inner_self_nonneg G y v
   constructor <;> nlinarith
 
-theorem sqrt_iterCov_eq_curvDerivNorm_S122 (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ) (y : X) :
+theorem sqrt_iterCov_eq_curvDerivNorm (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ) (y : X) :
     Real.sqrt (normSq0S g y (4 + s) (iterCov g 4 (metricRm04 g) s y)) = curvDerivNorm s g y := by
   unfold curvDerivNorm curvDerivNormSq
   rw [curvCovDeriv_normSq_eq]
 
-theorem exists_initCurv_S122 [BoundarylessManifold (𝓡 3) X] (j : ℕ) (A : ℝ) (hA : 0 ≤ A) :
+theorem exists_initCurv [BoundarylessManifold (𝓡 3) X] (j : ℕ) (A : ℝ) (hA : 0 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∀ (G g : SmoothRiemannianMetric (𝓡 3) X) (x : X),
       metricDerivNorm 0 g G G x ≤ 1 / 2 → (∀ s ≤ j + 2, metricDerivNorm s g G G x ≤ 1) →
       (∀ s ≤ j, Real.sqrt (normSq0S G x (4 + s) (iterCov G 4 (metricRm04 G) s x)) ≤ A) →
@@ -52,7 +52,7 @@ theorem exists_initCurv_S122 [BoundarylessManifold (𝓡 3) X] (j : ℕ) (A : �
       | succ s => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
     have herr : metricDerivNorm s g G G x ≤ 1 := hs s hs'
     exact (covNorm_le_add s g G G x).trans (add_le_add hself herr)
-  exact hbound G g x (fun v => inner_equiv_of_half_S122 G g x h0 v) hjets hR
+  exact hbound G g x (fun v => inner_equiv_of_half G g x h0 v) hjets hR
 
 end Init
 
@@ -60,10 +60,10 @@ section Ref
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-theorem exists_refCurv_S122 (ρ : ℝ) (j : ℕ) :
+theorem exists_refCurv (ρ : ℝ) (j : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ z : H.Carrier, riemannianEDistOf H.metric H.basepoint z ≤ ENNReal.ofReal ρ →
       ∀ s ≤ j, curvDerivNorm s H.metric z ≤ A := by
-  have hK := isCompact_closedBall_S98 H ρ
+  have hK := isCompact_closedBall H ρ
   have hb : ∀ s : ℕ, ∃ C : ℝ, ∀ z ∈ {x : H.Carrier | riemannianEDistOf H.metric H.basepoint x ≤
       ENNReal.ofReal ρ}, ‖curvDerivNorm s H.metric z‖ ≤ C := fun s => by
     have hcont : Continuous (fun z => curvDerivNorm s H.metric z) := by
@@ -85,32 +85,32 @@ section Ball
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
-theorem isCompact_closedBall_scaled_S122 {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
-    (g : SmoothRiemannianMetric (𝓡 3) (ballU_S98 H R))
-    (hcomp : ∀ (y : ballU_S98 H R) (v : TangentSpace (𝓡 3) y),
-      (H.metric.restrictOpen (ballU_S98 H R)).inner y v v ≤ 2 * g.inner y v v)
-    (x : ballU_S98 H R)
+theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
+    (g : SmoothRiemannianMetric (𝓡 3) (ballU H R))
+    (hcomp : ∀ (y : ballU H R) (v : TangentSpace (𝓡 3) y),
+      (H.metric.restrictOpen (ballU H R)).inner y v v ≤ 2 * g.inner y v v)
+    (x : ballU H R)
     (hx : (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ρ)) :
-    IsCompact {y : ballU_S98 H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} := by
-  have hKc : IsCompact {y : ballU_S98 H R | riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
+    IsCompact {y : ballU H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} := by
+  have hKc : IsCompact {y : ballU H R | riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
       ENNReal.ofReal (2 * R - ρ / 2)} := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert isCompact_closedBall_S98 H (2 * R - ρ / 2) using 1
+    convert isCompact_closedBall H (2 * R - ρ / 2) using 1
     ext y
     constructor
     · rintro ⟨z, hz, rfl⟩; exact hz
     · intro hy
       refine ⟨⟨y, ?_⟩, hy, rfl⟩
       exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.2 (by linarith))
-  have hclosed : IsClosed {y : ballU_S98 H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} :=
+  have hclosed : IsClosed {y : ballU H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} :=
     isClosed_le (by unfold riemannianEDistOf; exact continuous_riemannianEDist g x) continuous_const
   refine hKc.of_isClosed_subset hclosed ?_
   intro y hy
   change riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4) at hy
   change riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤ ENNReal.ofReal (2 * R - ρ / 2)
-  have h1 := riemannianEDistOf_le_of_inner_le_S50 g (H.metric.restrictOpen (ballU_S98 H R))
+  have h1 := riemannianEDistOf_le_of_inner_le g (H.metric.restrictOpen (ballU H R))
     (c := 2) (by norm_num) hcomp x y
-  have h2 := riemannianEDistOf_le_restrictOpen H.metric (ballU_S98 H R) x y
+  have h2 := riemannianEDistOf_le_restrictOpen H.metric (ballU H R) x y
   have h3 : riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) ≤ ENNReal.ofReal (ρ / 2) := by
     refine h2.trans (h1.trans ?_)
     calc ENNReal.ofReal (Real.sqrt 2) * riemannianEDistOf g x y

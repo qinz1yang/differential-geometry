@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax : ℝ} {U₁ U₂ : Set X}
 
-theorem active_count_of_buffer_BCNT
+theorem active_count_of_buffer
     (L : ChartFamilyQOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax U₁ U₂)
     (hΛ : 0 ≤ Λ) {J : Set X} (hJ : J.Finite) (hJU : J ⊆ U₁) (S : X → Set X) {C₀ Δc : ℝ}
     (hΔ : 1 ≤ Δc) (hC₀ : 0 ≤ C₀) (hbudget : Λ * max 10 (C₀ * Δc) ≤ 1 / 4)
@@ -54,7 +54,7 @@ theorem active_count_of_buffer_BCNT
   set Q : ℝ := 4 * (10 + 2 * (C₀ * Δc) + Δc / 3) with hQdef
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := by rw [hQdef]; positivity
-  have h := fc08_count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
+  have h := count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
     (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget) le_rfl hQΔ
     (fun j hj => hS j (hJ.mem_toFinset.mp hj))
     (by
@@ -72,7 +72,7 @@ theorem active_count_of_buffer_BCNT
   rw [hset]
   exact h
 
-theorem whole_count_of_buffer_BCNT
+theorem whole_count_of_buffer
     (L : ChartFamilyQOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax U₁ U₂)
     (hΛ : 0 ≤ Λ) {J : Set X} (hJ : J.Finite) (hJU : J ⊆ U₁) (S : X → Set X) {R C Δc : ℝ}
     (hΔc : 0 < Δc) (hR : 0 ≤ R) (hC : 0 ≤ C) (hbudget : Λ * max (R * Δc) (C * Δc) ≤ 1 / 4)
@@ -96,7 +96,7 @@ theorem whole_count_of_buffer_BCNT
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := hΔc.trans_le hQΔ
   have hcore : ∀ x : X, 1 / 3 * Δc * ρ x = Δc * ρ x / 3 := fun x => by ring
-  have h := X81Sol.ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound g hEnorm
+  have h := VolumeComparison.ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound g hEnorm
     hJ.toFinset id S L.lipschitz_scale hρ (R := R) (C := C) (a := 1 / 3) (q := 1) hΔc hR hC
     (by norm_num) zero_le_one (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget)
     (fun j hj => hS j (hJ.mem_toFinset.mp hj))
@@ -144,12 +144,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-def zeroMeetingListOn_BCNT (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+def zeroMeetingListOn (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (p : X) (ℓ : ℝ) : Set X :=
   {k | ∃ hk : k ∈ Z.centres, (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
     ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty}
 
-theorem zero_cutoff_tsupport_band_BCNT
+theorem zero_cutoff_tsupport_subset_annulus
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (he : e < 1 / 40) {k : X} (hk : k ∈ Z.centres) {x : X}
     (hx : x ∈ tsupport (fun y =>
@@ -167,20 +167,20 @@ theorem zero_cutoff_tsupport_band_BCNT
   rw [inv_mul_lt_iff₀ hR] at h2
   constructor <;> nlinarith
 
-theorem ncard_zeroMeetingListOn_le_one_BCNT
+theorem ncard_zeroMeetingListOn_le_one
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
-    (zeroMeetingListOn_BCNT Z p ℓ).ncard ≤ 1 := by
+    (zeroMeetingListOn Z p ℓ).ncard ≤ 1 := by
   have hshell : ∀ k (hk : k ∈ Z.centres),
       (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty →
       ∀ x ∈ ball p (ℓ * ρ p), 3 / 20 * (Z.zero k hk).radius < dist k x ∧
         dist k x < 19 / 20 * (Z.zero k hk).radius := fun k hk hmeet =>
     zero_support_shell_of_lipschitz hρL (hρ k) hℓ hT (Z.radius_mem k hk).1 hsmall
-      (fun x hx => zero_cutoff_tsupport_band_BCNT Z he hk hx) hmeet
+      (fun x hx => zero_cutoff_tsupport_subset_annulus Z he hk hx) hmeet
   have hp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ (hρ p))
-  have hfin : (zeroMeetingListOn_BCNT Z p ℓ).Finite :=
+  have hfin : (zeroMeetingListOn Z p ℓ).Finite :=
     Z.finite_centres.subset fun k hk => hk.choose
   refine (Set.ncard_le_one hfin).mpr ?_
   rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩
@@ -204,50 +204,50 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def bdCircleList_BCNT
+def bdCircleList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
   {j | j ∈ F.circle.centres ∧ (tsupport (F.circle.cutoff j) ∩ ball p r).Nonempty}
 
-def bdEdgeBList_BCNT
+def bdEdgeBList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
-  {j | j ∈ F.edgeB.centres ∧ (tsupport (F.edgeB.cutoff_BAUGA j) ∩ ball p r).Nonempty}
+  {j | j ∈ F.edgeB.centres ∧ (tsupport (F.edgeB.cutoff j) ∩ ball p r).Nonempty}
 
-def bdSlimList_BCNT
+def bdSlimList
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
-  {j | j ∈ F.slim.centres ∧ (tsupport (F.slim.cutoff_BCNT j) ∩ ball p r).Nonempty}
+  {j | j ∈ F.slim.centres ∧ (tsupport (F.slim.cutoff j) ∩ ball p r).Nonempty}
 
 namespace LocalPacketsOnB
 
 variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
-theorem bdCircleList_finite_BCNT (p : X) (r : ℝ) : (bdCircleList_BCNT F p r).Finite :=
+theorem bdCircleList_finite (p : X) (r : ℝ) : (bdCircleList F p r).Finite :=
   F.circle.finite_centres.subset fun _ hj => hj.1
 
-theorem bdEdgeBList_finite_BCNT (p : X) (r : ℝ) : (bdEdgeBList_BCNT F p r).Finite :=
+theorem bdEdgeBList_finite (p : X) (r : ℝ) : (bdEdgeBList F p r).Finite :=
   F.edgeB.finite_centres.subset fun _ hj => hj.1
 
-theorem bdSlimList_finite_BCNT (p : X) (r : ℝ) : (bdSlimList_BCNT F p r).Finite :=
+theorem bdSlimList_finite (p : X) (r : ℝ) : (bdSlimList F p r).Finite :=
   F.slim.finite_centres.subset fun _ hj => hj.1
 
-theorem tsupport_edgeB_cutoff_subset_closedBall_BCNT (hΔ : 0 < Δ) (j : X) :
-    tsupport (F.edgeB.cutoff_BAUGA j) ⊆ closedBall j (100 * Δ * ρ j) := by
+theorem tsupport_edgeB_cutoff_subset_closedBall (hΔ : 0 < Δ) (j : X) :
+    tsupport (F.edgeB.cutoff j) ⊆ closedBall j (100 * Δ * ρ j) := by
   refine closure_minimal (fun x hx => ball_subset_closedBall ?_) isClosed_closedBall
   by_contra hxb
-  exact hx (F.edgeB.cutoff_eq_zero_of_notMem_ball_BAUGA hΔ hxb)
+  exact hx (F.edgeB.cutoff_eq_zero_of_notMem_ball hΔ hxb)
 
-theorem edgeB_centre_mem_U₁_BCNT (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.edgeB.centres) : j ∈ U₁ :=
+theorem edgeB_centre_mem_U₁ (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.edgeB.centres) : j ∈ U₁ :=
   F.edgeB_domain j hj (mem_ball_self (by have := hρ j; positivity))
 
-theorem circle_count_BCNT (hΛ : 0 ≤ Λ) (hΛb : Λ * 200 ≤ 1 / 4)
+theorem circle_count (hΛ : 0 ≤ Λ) (hΛb : Λ * 200 ≤ 1 / 4)
     (hL : 4 * (10 + 2 * 200 + 1 / 3) ≤ Lmax) (p : X) :
-    ((bdCircleList_BCNT F p (10 * ρ p)).ncard : ℝ) ≤
+    ((bdCircleList F p (10 * ρ p)).ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 200 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  refine F.toChartFamilyQOn.active_count_of_buffer_BCNT (Δc := 1) hΛ F.circle.finite_centres
+  refine F.toChartFamilyQOn.active_count_of_buffer (Δc := 1) hΛ F.circle.finite_centres
     (fun _ hj => (F.circle.centres_subset hj).1) (fun j => tsupport (F.circle.cutoff j)) le_rfl
     (by norm_num) ?_ (by simpa using hL) ?_ ?_ p
   · rw [mul_one, max_eq_right (by norm_num)]
@@ -259,118 +259,118 @@ theorem circle_count_BCNT (hΛ : 0 ≤ Λ) (hΛb : Λ * 200 ≤ 1 / 4)
     have h := F.circle.disjoint_centres hi hj hij
     simpa only [one_mul] using h
 
-theorem slim_count_BCNT (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (2000000 * Δ) ≤ 1 / 4)
+theorem slim_count (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (2000000 * Δ) ≤ 1 / 4)
     (hL : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (p : X) :
-    ((bdSlimList_BCNT F p (10 * ρ p)).ncard : ℝ) ≤
+    ((bdSlimList F p (10 * ρ p)).ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 2000000 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  refine F.toChartFamilyQOn.active_count_of_buffer_BCNT hΛ F.slim.finite_centres
-    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff_BCNT j)) hΔ
+  refine F.toChartFamilyQOn.active_count_of_buffer hΛ F.slim.finite_centres
+    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff j)) hΔ
     (by norm_num) ?_ hL ?_ F.slim.disjoint_centres p
   · rw [max_eq_right (by nlinarith)]
     exact hΛb
   · intro j _
-    refine (F.slim.tsupport_cutoff_subset_BCNT j).trans (closedBall_subset_closedBall ?_)
+    refine (F.slim.tsupport_cutoff_subset j).trans (_root_.Metric.closedBall_subset_closedBall ?_)
     have hr := hρ j
     nlinarith
 
-theorem edgeB_count_BCNT (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (100 * Δ) ≤ 1 / 4)
+theorem edgeB_count (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛb : Λ * (100 * Δ) ≤ 1 / 4)
     (hL : 4 * (10 + 2 * (100 * Δ) + Δ / 3) ≤ Lmax) (p : X) :
-    ((bdEdgeBList_BCNT F p (10 * ρ p)).ncard : ℝ) ≤
+    ((bdEdgeBList F p (10 * ρ p)).ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 100 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   have hΔ0 : 0 < Δ := by linarith
-  refine F.toChartFamilyQOn.active_count_of_buffer_BCNT hΛ F.edgeB.finite_centres
-    (fun _ hj => F.edgeB_centre_mem_U₁_BCNT hΔ0 hj) (fun j => tsupport (F.edgeB.cutoff_BAUGA j))
-    hΔ (by norm_num) ?_ hL (fun j _ => F.tsupport_edgeB_cutoff_subset_closedBall_BCNT hΔ0 j)
+  refine F.toChartFamilyQOn.active_count_of_buffer hΛ F.edgeB.finite_centres
+    (fun _ hj => F.edgeB_centre_mem_U₁ hΔ0 hj) (fun j => tsupport (F.edgeB.cutoff j))
+    hΔ (by norm_num) ?_ hL (fun j _ => F.tsupport_edgeB_cutoff_subset_closedBall hΔ0 j)
     F.edgeB.disjoint_centres p
   rw [max_eq_right (by nlinarith)]
   exact hΛb
 
-theorem whole_support_count_BCNT (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem whole_support_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (p : X) :
-    (bdCircleList_BCNT F p (10 * ρ p)).ncard + (bdEdgeBList_BCNT F p (10 * ρ p)).ncard +
-      (bdSlimList_BCNT F p (10 * ρ p)).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound_CNT
+    (bdCircleList F p (10 * ρ p)).ncard + (bdEdgeBList F p (10 * ρ p)).ncard +
+      (bdSlimList F p (10 * ρ p)).ncard ≤ tcp01SupportBound := by
+  apply nat_le_tcp01SupportBound
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg (by linarith) hΛ
-  have hc := F.circle_count_BCNT hΛ (by nlinarith) (by nlinarith) p
-  have hs := F.slim_count_BCNT hΔ hΛ (by nlinarith) hLmax p
-  have he := F.edgeB_count_BCNT hΔ hΛ (by nlinarith) (by nlinarith) p
+  have hc := F.circle_count hΛ (by nlinarith) (by nlinarith) p
+  have hs := F.slim_count hΔ hΛ (by nlinarith) hLmax p
+  have he := F.edgeB_count hΔ hΛ (by nlinarith) (by nlinarith) p
   unfold tcp01SupportBoundReal
   push_cast
   linarith
 
-theorem egp02_whole_count_BCNT (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem whole_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (i : X) :
-    (bdEdgeBList_BCNT F i (20 * Δ * ρ i)).ncard + (bdSlimList_BCNT F i (20 * Δ * ρ i)).ncard ≤
+    (bdEdgeBList F i (20 * Δ * ρ i)).ncard + (bdSlimList F i (20 * Δ * ρ i)).ncard ≤
       tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound_CNT
+  apply nat_le_tcp01SupportBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hE := F.toChartFamilyQOn.whole_count_of_buffer_BCNT hΛ F.edgeB.finite_centres
-    (fun _ hj => F.edgeB_centre_mem_U₁_BCNT hΔ0 hj) (fun j => tsupport (F.edgeB.cutoff_BAUGA j))
+  have hE := F.toChartFamilyQOn.whole_count_of_buffer hΛ F.edgeB.finite_centres
+    (fun _ hj => F.edgeB_centre_mem_U₁ hΔ0 hj) (fun j => tsupport (F.edgeB.cutoff j))
     (R := 20) (C := 100) hΔ0 (by norm_num) (by norm_num)
     (by rw [max_eq_right (by nlinarith)]; nlinarith) (by nlinarith)
-    (fun j _ => F.tsupport_edgeB_cutoff_subset_closedBall_BCNT hΔ0 j) F.edgeB.disjoint_centres i
-  have hS := F.toChartFamilyQOn.whole_count_of_buffer_BCNT hΛ F.slim.finite_centres
-    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff_BCNT j))
+    (fun j _ => F.tsupport_edgeB_cutoff_subset_closedBall hΔ0 j) F.edgeB.disjoint_centres i
+  have hS := F.toChartFamilyQOn.whole_count_of_buffer hΛ F.slim.finite_centres
+    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff j))
     (R := 20) (C := 910000) hΔ0 (by norm_num) (by norm_num)
     (by rw [max_eq_right (by nlinarith)]; nlinarith) (by nlinarith)
-    (fun j _ => (F.slim.tsupport_cutoff_subset_BCNT j).trans
-      (closedBall_subset_closedBall (by have := hρ j; nlinarith)))
+    (fun j _ => (F.slim.tsupport_cutoff_subset j).trans
+      (_root_.Metric.closedBall_subset_closedBall (by have := hρ j; nlinarith)))
     F.slim.disjoint_centres i
-  have hE' := hE.trans (fc08Ratio_mono_CNT (r := 4 * (20 + 2 * 100 + 1 / 3))
+  have hE' := hE.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 100 + 1 / 3))
     (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num) (by norm_num))
-  have hS' := hS.trans (fc08Ratio_mono_CNT (r := 4 * (20 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
-  have h3 := fc08Ratio_nonneg_CNT (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
   unfold tcp01SupportBoundReal
   push_cast
-  unfold bdEdgeBList_BCNT bdSlimList_BCNT
+  unfold bdEdgeBList bdSlimList
   linarith
 
 theorem sgp01_whole_count_BCNT (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (i : X) :
-    (bdSlimList_BCNT F i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound_CNT
+    (bdSlimList F i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound := by
+  apply nat_le_tcp01SupportBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hS := F.toChartFamilyQOn.whole_count_of_buffer_BCNT hΛ F.slim.finite_centres
-    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff_BCNT j))
+  have hS := F.toChartFamilyQOn.whole_count_of_buffer hΛ F.slim.finite_centres
+    (fun _ hj => (F.slim.centres_subset hj).1) (fun j => tsupport (F.slim.cutoff j))
     (R := 950000) (C := 910000) hΔ0 (by norm_num) (by norm_num)
     (by rw [max_eq_left (by nlinarith)]; nlinarith) (by nlinarith)
-    (fun j _ => (F.slim.tsupport_cutoff_subset_BCNT j).trans
-      (closedBall_subset_closedBall (by have := hρ j; nlinarith)))
+    (fun j _ => (F.slim.tsupport_cutoff_subset j).trans
+      (_root_.Metric.closedBall_subset_closedBall (by have := hρ j; nlinarith)))
     F.slim.disjoint_centres i
-  have hS' := hS.trans (fc08Ratio_mono_CNT (r := 4 * (950000 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (950000 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
-  have h1 := fc08Ratio_nonneg_CNT (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
-  have h3 := fc08Ratio_nonneg_CNT (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  have h1 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
+  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
   unfold tcp01SupportBoundReal
-  unfold bdSlimList_BCNT
+  unfold bdSlimList
   linarith
 
-theorem lpa06_pointwise_le_BCNT (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem pointwise_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (x : X) :
     (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard +
-      (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff_BCNT j)}).ncard +
-      (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff_BAUGA j)}).ncard ≤
+      (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard +
+      (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard ≤
         tcp01SupportBound := by
   have hx : x ∈ ball x (10 * ρ x) := mem_ball_self (by have := hρ x; positivity)
   have hc : (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard ≤
-      (bdCircleList_BCNT F x (10 * ρ x)).ncard :=
-    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdCircleList_finite_BCNT x _)
-  have hs : (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff_BCNT j)}).ncard ≤
-      (bdSlimList_BCNT F x (10 * ρ x)).ncard :=
-    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdSlimList_finite_BCNT x _)
-  have he : (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff_BAUGA j)}).ncard ≤
-      (bdEdgeBList_BCNT F x (10 * ρ x)).ncard :=
-    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdEdgeBList_finite_BCNT x _)
-  have h := F.whole_support_count_BCNT hΛ hΔ hLΛ hLmax x
+      (bdCircleList F x (10 * ρ x)).ncard :=
+    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdCircleList_finite x _)
+  have hs : (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard ≤
+      (bdSlimList F x (10 * ρ x)).ncard :=
+    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdSlimList_finite x _)
+  have he : (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard ≤
+      (bdEdgeBList F x (10 * ρ x)).ncard :=
+    Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩) (F.bdEdgeBList_finite x _)
+  have h := F.whole_support_count hΛ hΔ hLΛ hLmax x
   omega
 
 end LocalPacketsOnB
@@ -389,14 +389,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem zero_list_le_one_BFRZ
+theorem zero_list_le_one
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ) (hℓΔ : ℓ ≤ 950000 * Δ) :
-    (zeroMeetingListOn_BCNT F.zero p ℓ).ncard ≤ 1 := by
+    (zeroMeetingListOn F.zero p ℓ).ncard ≤ 1 := by
   have hTpos : 0 < T := by nlinarith
-  refine ncard_zeroMeetingListOn_le_one_BCNT F.zero F.lipschitz_scale he hTpos p hℓ ?_
+  refine ncard_zeroMeetingListOn_le_one F.zero F.lipschitz_scale he hTpos p hℓ ?_
   rw [Real.coe_toNNReal _ hΛ]
   have h1 : ℓ / T ≤ 1 / 1000 := by
     rw [div_le_iff₀ hTpos]
@@ -404,52 +404,52 @@ theorem zero_list_le_one_BFRZ
   have h2 : ℓ * Λ ≤ 1 / 100000 := by nlinarith
   linarith
 
-theorem tcp01_support_count_BFRZ
+theorem support_count
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) :
-    (bdCircleList_BCNT F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-        (bdEdgeBList_BCNT F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-        (bdSlimList_BCNT F.toLocalPacketsOnB p (10 * ρ p)).ncard ≤ tcp01SupportBound ∧
-      (zeroMeetingListOn_BCNT F.zero p 10).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.whole_support_count_BCNT hΛ hΔ hLΛ hLmax p,
-    zero_list_le_one_BFRZ F hΛ hΔ hLΛ he hT p (by norm_num) (by linarith)⟩
+    (bdCircleList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
+        (bdEdgeBList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
+        (bdSlimList F.toLocalPacketsOnB p (10 * ρ p)).ncard ≤ tcp01SupportBound ∧
+      (zeroMeetingListOn F.zero p 10).ncard ≤ 1 :=
+  ⟨F.toLocalPacketsOnB.whole_support_count hΛ hΔ hLΛ hLmax p,
+    zero_list_le_one F hΛ hΔ hLΛ he hT p (by norm_num) (by linarith)⟩
 
-theorem egp02_whole_count_BFRZ
+theorem whole_count
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
-    (bdEdgeBList_BCNT F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard +
-        (bdSlimList_BCNT F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
-      (zeroMeetingListOn_BCNT F.zero i (20 * Δ)).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.egp02_whole_count_BCNT hΛ hΔ hLΛ hLmax i,
-    zero_list_le_one_BFRZ F hΛ hΔ hLΛ he hT i (by linarith) (by linarith)⟩
+    (bdEdgeBList F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard +
+        (bdSlimList F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
+      (zeroMeetingListOn F.zero i (20 * Δ)).ncard ≤ 1 :=
+  ⟨F.toLocalPacketsOnB.whole_count hΛ hΔ hLΛ hLmax i,
+    zero_list_le_one F hΛ hΔ hLΛ he hT i (by linarith) (by linarith)⟩
 
-theorem sgp01_whole_count_BFRZ
+theorem slim_count_le
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
-    (bdSlimList_BCNT F.toLocalPacketsOnB i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
-      (zeroMeetingListOn_BCNT F.zero i (950000 * Δ)).ncard ≤ 1 :=
+    (bdSlimList F.toLocalPacketsOnB i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
+      (zeroMeetingListOn F.zero i (950000 * Δ)).ncard ≤ 1 :=
   ⟨F.toLocalPacketsOnB.sgp01_whole_count_BCNT hΛ hΔ hLΛ hLmax i,
-    zero_list_le_one_BFRZ F hΛ hΔ hLΛ he hT i (by linarith) le_rfl⟩
+    zero_list_le_one F hΛ hΔ hLΛ he hT i (by linarith) le_rfl⟩
 
-theorem lpa06_pointwise_le_BFRZ
+theorem pointwise_le
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (x : X) :
     (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard +
-      (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff_BCNT j)}).ncard +
-      (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff_BAUGA j)}).ncard ≤
+      (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard +
+      (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard ≤
         tcp01SupportBound :=
-  F.toLocalPacketsOnB.lpa06_pointwise_le_BCNT hΛ hΔ hLΛ hLmax x
+  F.toLocalPacketsOnB.pointwise_le hΛ hΔ hLΛ hLmax x
 
 end BFRZ
 

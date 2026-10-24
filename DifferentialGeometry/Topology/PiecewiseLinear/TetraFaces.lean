@@ -42,14 +42,14 @@ theorem mem_convexHull_inter_of_mem_segment {s : Finset Ea} (hs : s ∈ K.faces)
 open Classical in
 theorem section34Incident_of_subset_segment {e s : Finset Ea} {u v : Ea}
     (he : convexHull ℝ (e : Set Ea) ⊆ segment ℝ u v) (hu : u ∈ s) (hv : v ∈ s) :
-    Section34Incident e s := fun _ hz =>
+    Incident e s := fun _ hz =>
   (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hu) (subset_convexHull ℝ _ hv)
     (he (subset_convexHull ℝ _ hz))
 
 open Classical in
 theorem not_section34Incident_of_notMem_left {e s : Finset Ea} (hs : s ∈ K.faces) {u : Ea}
     (huK : ({u} : Finset Ea) ∈ K.faces) (hue : u ∈ e) (hus : u ∉ s) :
-    ¬ Section34Incident e s := by
+    ¬ Incident e s := by
   classical
   intro h
   have hu : u ∈ convexHull ℝ (s : Set Ea) := h (Finset.mem_coe.mpr hue)
@@ -62,7 +62,7 @@ theorem not_section34Incident_of_notMem_left {e s : Finset Ea} (hs : s ∈ K.fac
 open Classical in
 theorem not_section34Incident_of_notMem_right {e s : Finset Ea} (hs : s ∈ K.faces)
     {u v x : Ea} (huv : ({u, v} : Finset Ea) ∈ K.faces) (hx : x ∈ e) (hxseg : x ∈ segment ℝ u v)
-    (hxu : x ≠ u) (hvs : v ∉ s) : ¬ Section34Incident e s := by
+    (hxu : x ≠ u) (hvs : v ∉ s) : ¬ Incident e s := by
   classical
   intro h
   have hxs : x ∈ convexHull ℝ (s : Set Ea) := h (Finset.mem_coe.mpr hx)
@@ -86,8 +86,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
 open Classical in
 theorem section34SimplexIndex_eq_of_incident {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
     {a b c d : Ea} (htabcd : t = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (s : Section34SimplexIndex 𝒦 3)
-    (hs : Section34Incident s.1 t) :
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (s : SimplexIndex 𝒦 3)
+    (hs : Incident s.1 t) :
     s.1 = {a, c, d} ∨ s.1 = {a, b, c} ∨ s.1 = {b, c, d} ∨ s.1 = {a, b, d} := by
   classical
   have hsub : s.1 ⊆ t := by

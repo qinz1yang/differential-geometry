@@ -24,7 +24,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-theorem exists_small_hyperbolic_model_CX6
+theorem exists_small_hyperbolic_model
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) [ConnectedSpace L.M]
     (O : ManifoldOrientation ThreeModel L.M 3)
     (hc : MetricComplete L) (hcurv : hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)))
@@ -77,17 +77,17 @@ theorem exists_small_hyperbolic_model_CX6
         exact hvol }
   exact ⟨H, e, e.apply_symm_apply _, rfl⟩
 
-theorem exists_ulift_hyperbolic_model_CX6
+theorem exists_ulift_hyperbolic_model
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) [ConnectedSpace L.M]
     (O : ManifoldOrientation ThreeModel L.M 3)
     (hc : MetricComplete L) (hcurv : hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)))
     (hvol : Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric univ < ⊤) :
     ∃ H : FiniteVolumeHyperbolicModel.{0},
-      ∃ e : (uliftModel_S13.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M,
-        e (uliftModel_S13.{u} H).basepoint = L.basepoint ∧
-        (uliftModel_S13.{u} H).metric = Diffeomorph.pullbackMetricCross L.metric e := by
-  obtain ⟨H, e, hp, hg⟩ := exists_small_hyperbolic_model_CX6 L O hc hcurv hvol
-  let d : (uliftModel_S13.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ H.Carrier :=
+      ∃ e : (uliftModel.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M,
+        e (uliftModel.{u} H).basepoint = L.basepoint ∧
+        (uliftModel.{u} H).metric = Diffeomorph.pullbackMetricCross L.metric e := by
+  obtain ⟨H, e, hp, hg⟩ := exists_small_hyperbolic_model L O hc hcurv hvol
+  let d : (uliftModel.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ H.Carrier :=
     (uliftDiffeomorph ThreeModel H.Carrier).symm
   refine ⟨H, d.trans e, ?_, ?_⟩
   · exact hp

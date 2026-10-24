@@ -39,7 +39,7 @@ local instance instMetricC'_ZERO
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_lc73_inputs_ZERO
+theorem zero_shell_inputs
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {Λz : ℝ} (hΛz : 20 * Λz ≤ T)
@@ -50,10 +50,10 @@ theorem zero_lc73_inputs_ZERO
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
   intro x hx
   obtain ⟨-, -, h3, h4, h5⟩ :=
-    (zero_meeting_clauses_ZERO P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
+    (zero_meeting_clauses P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
   exact ⟨h3, h4, by linarith⟩
 
-theorem sgp01_zero_lc73_inputs_ZERO
+theorem slim_zero_shell_inputs
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
@@ -62,10 +62,10 @@ theorem sgp01_zero_lc73_inputs_ZERO
       ((P.zero.zero k hk).radial y)) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty) :
     ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
-  exact zero_lc73_inputs_ZERO P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
+  exact zero_shell_inputs P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
 
-theorem tcp01_zero_lc73_inputs_ZERO
+theorem circle_zero_shell_inputs
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
@@ -81,9 +81,9 @@ theorem tcp01_zero_lc73_inputs_ZERO
       nlinarith
     have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith
     linarith
-  exact zero_lc73_inputs_ZERO P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
+  exact zero_shell_inputs P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
 
-theorem egp02_zero_lc73_inputs_ZERO
+theorem edge_zero_shell_inputs
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
@@ -100,6 +100,6 @@ theorem egp02_zero_lc73_inputs_ZERO
       nlinarith
     have hΛ1 : 20 * Δ * Λ ≤ 1 / 5000000000 := by nlinarith
     linarith
-  exact zero_lc73_inputs_ZERO P hΛ he hT0 i (by positivity) hsmall hΛz hk hmeet
+  exact zero_shell_inputs P hΛ he hT0 i (by positivity) hsmall hΛz hk hmeet
 
 end DifferentialGeometry.Geometry.Collapse

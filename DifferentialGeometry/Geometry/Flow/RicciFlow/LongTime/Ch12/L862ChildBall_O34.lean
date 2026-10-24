@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,30 +16,30 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem child_ball_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem child_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation)
-    (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (x z : ((sliceTowerHistory_CX2 s).stageAt u).Carrier) {r θ ε : ℝ}
+    (u : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (x z : ((sliceTowerHistory s).stageAt u).Carrier) {r θ ε : ℝ}
     (hr : 0 < r) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
-    (hz : z ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x (r / 2))
-    (hsec : (∀ q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x (r),
-      SectionalBoundedBelowAt ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) q (-((r) ^ 2)⁻¹)))
-    (hvol : (∀ w ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x (r),
+    (hz : z ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (r / 2))
+    (hsec : (∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (r),
+      SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) q (-((r) ^ 2)⁻¹)))
+    (hvol : (∀ w ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (r),
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
-        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) w ρ)) :
-    (∀ q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) z (θ * r),
-      SectionalBoundedBelowAt ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) q (-((θ * r) ^ 2)⁻¹)) ∧
-    (∀ w ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) z (θ * r),
+        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ)) :
+    (∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r),
+      SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) q (-((θ * r) ^ 2)⁻¹)) ∧
+    (∀ w ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r),
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ θ * r →
-        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) w ρ) := by
-  have hin : ∀ q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) z (θ * r), q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x r := by
+        ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤ ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) w ρ) := by
+  have hin : ∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z (θ * r), q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x r := by
     intro q hq
-    have hz' : riemannianEDistOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x z < ENNReal.ofReal (r / 2) := hz
-    have hq' : riemannianEDistOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) z q < ENNReal.ofReal (θ * r) := hq
-    have h1 := riemannianEDistOf_triangle ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x z q
+    have hz' : riemannianEDistOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x z < ENNReal.ofReal (r / 2) := hz
+    have hq' : riemannianEDistOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) z q < ENNReal.ofReal (θ * r) := hq
+    have h1 := riemannianEDistOf_triangle ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x z q
     have h2 : ENNReal.ofReal (r / 2) + ENNReal.ofReal (θ * r) ≤ ENNReal.ofReal r := by
       rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
       exact ENNReal.ofReal_le_ofReal (by nlinarith)
-    change riemannianEDistOf ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u) x q < ENNReal.ofReal r
+    change riemannianEDistOf ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x q < ENNReal.ofReal r
     exact lt_of_le_of_lt h1 (lt_of_lt_of_le (ENNReal.add_lt_add hz' hq') h2)
   have hθr : θ * r ≤ r := mul_le_of_le_one_left hr.le (by linarith)
   have hsq : (θ * r) ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (by positivity) hθr 2

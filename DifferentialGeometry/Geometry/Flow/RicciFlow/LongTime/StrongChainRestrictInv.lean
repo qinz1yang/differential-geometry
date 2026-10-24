@@ -1,5 +1,6 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,15 +21,15 @@ universe u
 
 namespace ObservedHistory
 
-theorem historyStrongNeckFull_of_restrict_C12X (H : ObservedHistory.{u})
+theorem historyStrongNeckFull_of_restrict (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {eps : ℝ}
     {y : ((H.restrict b).stage k).Carrier} {t : ℝ}
-    (h : (H.restrict b).HistoryStrongNeckFull_C12X k G eps y t) :
-    H.HistoryStrongNeckFull_C12X
+    (h : (H.restrict b).HistoryStrongNeckFull k G eps y t) :
+    H.HistoryStrongNeckFull
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k) G eps y t := by
   obtain ⟨first', hle', hb⟩ := ObservedHistory.s16d_full_iff_rawBody.mp h
-  have hO := H.backwardSurvivorDomain_restrict_C12X b first' k hle'
+  have hO := H.backwardSurvivorDomain_restrict b first' k hle'
   refine ObservedHistory.s16d_full_iff_rawBody.mpr
     ⟨Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first',
     Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hle'), ?_⟩
@@ -61,7 +62,7 @@ theorem historyStrongNeckFull_of_restrict_C12X (H : ObservedHistory.{u})
     (H.backwardSurvivorMap_eq_point _ _ _ j.castSucc hj (j.castSucc_lt_succ.le.trans hl)
       ⟨x.val, hO.symm ▸ x.property⟩ (ObservedHistory.s16d_traceOfRestrict H b A)).symm
 
-theorem incomingAgree_of_restrict_C12X (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
+theorem incomingAgree_of_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {t : ℝ}
     (hdom : ∀ τ ∈ Icc ((H.restrict b).time k) t, τ ∈ (H.restrict b).stageDomain k)
@@ -74,7 +75,7 @@ theorem incomingAgree_of_restrict_C12X (H : ObservedHistory.{u}) (b : Icc (0 : �
   rw [hagree τ hτ]
   exact eq_of_heq (H.restrict_stageMetric b k τ (hdom τ hτ))
 
-theorem incomingAgree_of_samePresentation_C12X {H K : ObservedHistory.{u}}
+theorem incomingAgree_of_samePresentation {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)}
     (hk : k.val = k'.val) {s t : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
     {G' : (K.stage k').IncomingSlab (K.time k') s} (hG : HEq G G')

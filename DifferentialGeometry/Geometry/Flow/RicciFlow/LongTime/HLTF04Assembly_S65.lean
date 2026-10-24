@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftFs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,24 +19,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (_hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v L : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
+    (hneg : EventuallyNegativeScalar F)
+    (_hLTF03 : ∀ (S : LatePointSequence F) (a v L : ℝ),
+      SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v L)
     (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
       ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
+      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
-          (s.history.activeStage (sliceTop_S8 s)) s.time) p r →
+          (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
+        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
     (_hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -55,7 +56,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δ') →
+            metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
           ∀ s ∈ Icc t (2 * t),
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : s < b)
@@ -74,7 +75,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
               ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ioo a b),
                 (r : ℝ) ∈ Icc t (2 * t) →
                 ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                  ckErr_S45 H ((F.tower.history n).toHistory.stageMetric
+                  metricPullbackError H ((F.tower.history n).toHistory.stageMetric
                     ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                     (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -88,7 +89,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k + 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δ') →
+            metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
           ∀ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : 2 * t < b)
             (_ : b ≤ (F.tower.history n).horizon)
@@ -106,7 +107,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ioo a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                ckErr_S45 H ((F.tower.history n).toHistory.stageMetric
+                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -114,7 +115,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ioo a b),
               (r : ℝ) ∈ Icc t (2 * t) → ∀ j : ℕ, j ≤ k →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                ckErr_S45 H ((F.tower.history n).toHistory.stageMetric
+                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -128,14 +129,14 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k + 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δ') →
+          metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H.metric H.basepoint R, fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
             (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-              ckErr_S45 H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
+              metricPullbackError H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -159,10 +160,10 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
   have htA : TA ≤ t := le_trans (le_max_left _ _) htT
   have htB : TB ≤ t := le_trans (le_max_right _ _) htT
   have herrA : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δA :=
+      metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δA :=
     fun j hj p hp => lt_of_lt_of_le (herr0 j (by omega) p hp) (min_le_left _ _)
   have herrB : ∀ j : ℕ, j ≤ k + 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p < δB :=
+      metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δB :=
     fun j hj p hp => lt_of_lt_of_le (herr0 j hj p hp) (min_le_right _ _)
   obtain ⟨n, first, last, ordered, a, b, hat, htb, hbh, stages, φ, hφ, hIC, h0⟩ :=
     hA t ht0 htA U f hU hsm hemb herrA (2 * t) ⟨by linarith, le_rfl⟩
@@ -173,7 +174,7 @@ theorem hLTF04_S65 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
     intro p hp q hq hpq
     have := hemb.isEmbedding.injective (a₁ := (⟨p, hU (hball hp)⟩ : U)) (a₂ := ⟨q, hU (hball hq)⟩) hpq
     exact congrArg Subtype.val this
-  exact exists_fs_of_global_lift_S65 H R ε k t ht0 f hinj n first last ordered a b hat htb hbh
+  exact exists_fs_of_global_lift H R ε k t ht0 f hinj n first last ordered a b hat htb hbh
     stages φ hφ hIC hk
 
 end DifferentialGeometry.RicciFlow.LongTime

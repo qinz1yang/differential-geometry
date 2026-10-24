@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsRegression_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsRegression : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}}
@@ -52,7 +52,7 @@ theorem EdgeComponentsLink.dryEdgeLink {P : EdgeBundle W} {M : EdgeComponentMode
   refine ⟨L.iUnion_ranges_eq_edgePiece, fun h b =>
     ⟨(L.endOfHandle h b).1, (L.endOfHandle h b).2, L.endDisk_eq h b⟩, fun h t =>
     ⟨M.intervalBase (L.handleEquiv h) t, ?_, L.handle_rim h t⟩⟩
-  apply ActualComponent.subset
+  apply Component.subset
   rw [← M.intervalBase_range]
   exact mem_range_self t
 
@@ -182,7 +182,7 @@ theorem isEmpty_faceLayer_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n
   exact hy
 
 theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori W n}
-    (Rw : FC39RowsV2 W E) {V : VertexLayer W} (VL : VertexModelLink Rw V) (O : PortLayer W E V)
+    (Rw : Rows W E) {V : VertexLayer W} (VL : VertexModelLink Rw V) (O : PortLayer W E V)
     {circ : CircleRegion W} (S : SeamLayer W V circ) (F : FaceLayer W E V S O)
     (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier) (c : Fin S.sphereSeamCount) (b : Bool)
     (hk : (𝓡∂ 3).boundary (V.vertex (S.sphereSide c b)).piece.Piece = ∅) :
@@ -193,7 +193,7 @@ theorem isEmpty_seamFacesLink_of_side_boundary_empty {n : ℕ} {E : BoundaryTori
   exact hx
 
 theorem SeamFacesLink.sphereSeamCount_eq_zero {n : ℕ} {E : BoundaryTori W n}
-    {Rw : FC39RowsV2 W E} {V : VertexLayer W} {VL : VertexModelLink Rw V} {O : PortLayer W E V}
+    {Rw : Rows W E} {V : VertexLayer W} {VL : VertexModelLink Rw V} {O : PortLayer W E V}
     {circ : CircleRegion W} {S : SeamLayer W V circ} {F : FaceLayer W E V S O}
     {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier} (L : SeamFacesLink Rw V VL O S F N)
     (h : Rw.slim.count = 0) : S.sphereSeamCount = 0 := by
@@ -207,7 +207,7 @@ theorem regressionB (P : EdgeBundle W) (R : CircleBundle W) (E : BoundaryTori W 
     (c : Fin S.sphereSeamCount) (b : Bool)
     (hk : (𝓡∂ 3).boundary (V.vertex (S.sphereSide c b)).piece.Piece = ∅) :
     DrySeamLink P R E S ∧ IsEmpty (FaceLayer W E V S O) ∧
-      ∀ (Rw : FC39RowsV2 W E) (VL : VertexModelLink Rw V) (F : FaceLayer W E V S O)
+      ∀ (Rw : Rows W E) (VL : VertexModelLink Rw V) (F : FaceLayer W E V S O)
         (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier),
         IsEmpty (SeamFacesLink Rw V VL O S F N) :=
   ⟨drySeamLink_of_empty P R E S hP hR hT, isEmpty_faceLayer_of_side_boundary_empty S O c b hk,
@@ -355,7 +355,7 @@ theorem not_rimVertex_swap {H : EdgeLayer W} {circ : CircleRegion W} (K : RimCha
   have h2 := (hv' hp').1 h1
   norm_num at h2
 
-theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E}
+theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) :
     IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) := by
@@ -375,7 +375,7 @@ theorem isEmpty_labelled_swap {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepare
   simp only [mul_one, mul_zero] at h2
   exact hscale.ne' h2
 
-theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E} {H : EdgeLayer W}
+theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E} {H : EdgeLayer W}
     {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     (V₀ : Set W.Carrier) (θ : Circle)
@@ -387,4 +387,4 @@ theorem regressionC {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Prepared W E} {H 
       IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) :=
   ⟨DryCircleLink.swapAxes, ⟨K.swap⟩, not_rimVertex_swap K h b V₀ θ hv, isEmpty_labelled_swap L h⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

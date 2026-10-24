@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.ParameterFamily
+import DifferentialGeometry.Geometry.Bundle.ParameterFamily
 import DifferentialGeometry.Topology.VectorField.Transport
 
 set_option autoImplicit false

@@ -31,7 +31,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
 
-theorem active_count_of_buffer_LC87
+theorem active_count_of_buffer
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΛ : 0 ≤ Λ) {J : Set X} (hJ : J.Finite) (S : X → Set X) {C₀ Δc : ℝ} (hΔ : 1 ≤ Δc)
     (hC₀ : 0 ≤ C₀) (hbudget : Λ * max 10 (C₀ * Δc) ≤ 1 / 4)
@@ -55,7 +55,7 @@ theorem active_count_of_buffer_LC87
   set Q : ℝ := 4 * (10 + 2 * (C₀ * Δc) + Δc / 3) with hQdef
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := by rw [hQdef]; positivity
-  have h := fc08_count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
+  have h := count_of_sectional g hEnorm hJ.toFinset id S L.lipschitz_scale hρ hΔ hC₀
     (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget) le_rfl hQΔ
     (fun j hj => hS j (hJ.mem_toFinset.mp hj))
     (by
@@ -80,7 +80,7 @@ theorem circle_active_count
         (tsupport (L.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 200 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  refine L.active_count_of_buffer_LC87 (Δc := 1) hΛ L.circle.finite_centres
+  refine L.active_count_of_buffer (Δc := 1) hΛ L.circle.finite_centres
     (fun j => tsupport (L.circle.cutoff j)) le_rfl (by norm_num) ?_ (by simpa using hL) ?_ ?_ p
   · rw [mul_one, max_eq_right (by norm_num)]
     exact hΛb
@@ -99,7 +99,7 @@ theorem slim_active_count
         (tsupport (L.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 2000000 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  refine L.active_count_of_buffer_LC87 hΛ L.slim.finite_centres
+  refine L.active_count_of_buffer hΛ L.slim.finite_centres
     (fun j => tsupport (L.slim.cutoff j)) hΔ (by norm_num) ?_ hL ?_ L.slim.disjoint_centres p
   · rw [max_eq_right (by nlinarith)]
     exact hΛb
@@ -108,7 +108,7 @@ theorem slim_active_count
       unfold SlimFamily.cutoff
       rw [dite_eq_left hj]
       exact (L.slim.centre j hj).tsupport_cutoff_subset
-    refine hS.trans (closedBall_subset_closedBall ?_)
+    refine hS.trans (_root_.Metric.closedBall_subset_closedBall ?_)
     have hr := hρ j
     nlinarith
 
@@ -120,7 +120,7 @@ theorem edge_active_count
         (tsupport (L.edge.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 100 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  refine L.active_count_of_buffer_LC87 hΛ L.edge.finite_centres
+  refine L.active_count_of_buffer hΛ L.edge.finite_centres
     (fun j => tsupport (L.edge.cutoff j)) hΔ (by norm_num) ?_ hL
     (fun j _ => L.edge.tsupport_cutoff_subset j) L.edge.disjoint_centres p
   rw [max_eq_right (by nlinarith)]

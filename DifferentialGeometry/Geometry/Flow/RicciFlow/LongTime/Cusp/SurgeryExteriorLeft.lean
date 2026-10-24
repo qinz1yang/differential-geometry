@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem notMem_region_iff_CPD8 {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
+theorem not_mem_region_iff {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (t : ℝ) (ht : E.start ≤ t) (o : (postStage F.observation t).Carrier) :
     o ∉ E.region t ↔ ∃ (i : Fin L.cores.count) (c : (E.truncation i).core.Carrier),
       c ∈ ((E.truncation i).core.interior : Set (E.truncation i).core.Carrier) ∧
@@ -27,7 +28,7 @@ theorem notMem_region_iff_CPD8 {L : LateCutFamily F K slices} (E : PersistentCus
   · rintro ⟨i, c, hc, rfl⟩
     exact ⟨i, _, ⟨c, hc, rfl⟩, rfl⟩
 
-theorem continuous_cuspZero_CPD8 {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
+theorem continuous_cuspZero {L : LateCutFamily F K slices} (E : PersistentCuspExterior L.cores)
     (i : Fin L.cores.count) (q : Fin (E.truncation i).count) :
     Continuous fun x : Torus => (E.truncation i).cuspMap q (x, halfZero) := by
   have := ((E.truncation i).cuspEmbedding q).contMDiff.continuous

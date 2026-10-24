@@ -14,8 +14,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor

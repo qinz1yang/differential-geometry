@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
@@ -34,6 +34,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductN
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set

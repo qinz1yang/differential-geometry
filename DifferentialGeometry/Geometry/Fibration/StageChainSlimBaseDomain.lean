@@ -27,9 +27,9 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-def halfChartRestrict_ZSP35 {Bs T A : Set H}
-    (d : DifferentialGeometry.Topology.HalfChart_BCF Bs T) {Oc : Set H} (hOc : IsOpen Oc)
-    (hOcA : Oc ∩ Bs ⊆ A) : DifferentialGeometry.Topology.HalfChart_BCF Bs (T ∩ A) :=
+def halfChartRestrict {Bs T A : Set H}
+    (d : DifferentialGeometry.Topology.HalfChart Bs T) {Oc : Set H} (hOc : IsOpen Oc)
+    (hOcA : Oc ∩ Bs ⊆ A) : DifferentialGeometry.Topology.HalfChart Bs (T ∩ A) :=
   { d with
     V := d.V ∩ (d.W ∩ d.π ⁻¹' Oc)
     O := d.O ∩ Oc
@@ -50,21 +50,20 @@ def halfChartRestrict_ZSP35 {Bs T A : Set H}
           exact ⟨t, ⟨htV, ht0⟩, rfl⟩
         exact ⟨⟨hz.1, hOcA ⟨htOc, d.mem t htW⟩⟩, hz.2, htOc⟩ }
 
-theorem halfChartRestrict_O_ZSP35 {Bs T A : Set H}
-    (d : DifferentialGeometry.Topology.HalfChart_BCF Bs T) {Oc : Set H} (hOc : IsOpen Oc)
-    (hOcA : Oc ∩ Bs ⊆ A) : (halfChartRestrict_ZSP35 d hOc hOcA).O = d.O ∩ Oc := rfl
+theorem halfChartRestrict_O {Bs T A : Set H}
+    (d : DifferentialGeometry.Topology.HalfChart Bs T) {Oc : Set H} (hOc : IsOpen Oc)
+    (hOcA : Oc ∩ Bs ⊆ A) : (halfChartRestrict d hOc hOcA).O = d.O ∩ Oc := rfl
 
 end Generic
 
-theorem exists_sign_halfline_ZSP35 {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : IsOpen U)
+theorem exists_sign_halfline {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : IsOpen U)
     (ht₀ : t₀ ∈ U) (hg : ContDiffOn ℝ 1 g U) (h0 : g t₀ = 0) (hne : deriv g t₀ ≠ 0) :
     ∃ σ δ : ℝ, σ * σ = 1 ∧ 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∧
       ∀ t ∈ Ioo (-δ) δ, (0 ≤ g (t₀ + σ * t) ↔ 0 ≤ t) := by
   have hdc : ContinuousOn (deriv g) U := hg.continuousOn_deriv_of_isOpen hU le_rfl
   have hgc : ContinuousOn g U := hg.continuousOn
   rcases lt_or_gt_of_ne hne with hneg | hpos
-  ·
-    have hset : U ∩ deriv g ⁻¹' Iio 0 ∈ 𝓝 t₀ :=
+  · have hset : U ∩ deriv g ⁻¹' Iio 0 ∈ 𝓝 t₀ :=
       (hdc.isOpen_inter_preimage hU isOpen_Iio).mem_nhds ⟨ht₀, hneg⟩
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
     have hsub : Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∩ deriv g ⁻¹' Iio 0 := fun t ht =>
@@ -113,75 +112,75 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem exists_face_halfChart_ZSP35
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem exists_face_halfChart
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {Tb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     {y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hyF : y ∈ C.slimFacePoints_ZSP35)
-    (hyT : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs_ZSP35)) :
-    ∃ d : DifferentialGeometry.Topology.HalfChart_BCF C.slimBs_ZSP35 (Tb ∩ C.slimC3_ZSP35),
+    (hyF : y ∈ C.slimFacePoints)
+    (hyT : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs)) :
+    ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
       y ∈ d.O := by
   obtain ⟨k, q, ⟨hqF, hqU⟩, rfl⟩ := mem_iUnion.mp hyF
-  have hfr := (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).2.2.1
-  have hqF' : q ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E := hfr ▸ hqF
-  obtain ⟨i, hY, hloc, -, hne, h0⟩ := C.slim_face_chart_ZSP35 hεr k hqF' hqU
-  obtain ⟨N, hN, hqN, hNdom⟩ := C.zsp03_slim_local_domain_ZSP35 hεr k hqF
+  have hfr := (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.1
+  have hqF' : q ∈ zspFace P.toLocalChartFamily P.zero k C.E := hfr ▸ hqF
+  obtain ⟨i, hY, hloc, -, hne, h0⟩ := C.slim_face_chart hεr k hqF' hqU
+  obtain ⟨N, hN, hqN, hNdom⟩ := C.slim_local_domain hεr k hqF
   obtain ⟨-, OT, hOT, hyOT, hOTT⟩ :=
     DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hyT
-  obtain ⟨G, hG, hGB⟩ := C.slimAtlas_ZSP35.piece_relOpen i
-  set t₀ := C.toChain.gaf07SlimCoord_GAFC i q with ht₀
-  have hψq : C.slimParam_ZSP35 i t₀ = C.slimMap_ZSP35 q := (hloc q hY).2
-  have hψs := (C.slimParam_spec_ZSP35 i).1
-  set U : Set ℝ := C.slimAtlas_ZSP35.dom i ∩ C.slimParam_ZSP35 i ⁻¹'
+  obtain ⟨G, hG, hGB⟩ := C.slimAtlas.piece_relOpen i
+  set t₀ := C.toChain.gaf07SlimCoord i q with ht₀
+  have hψq : C.slimParam i t₀ = C.slimMap q := (hloc q hY).2
+  have hψs := (C.slimParam_spec i).1
+  set U : Set ℝ := C.slimAtlas.dom i ∩ C.slimParam i ⁻¹'
     (G ∩ OT ∩ N ∩ {w | (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0}) with hU
   have hvopen : IsOpen {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) |
       (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0} :=
     isOpen_ne_fun (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).continuous continuous_const
-  have hUo : IsOpen U := (C.slimAtlas_ZSP35.continuousOn_param_BCF i).isOpen_inter_preimage
-    (C.slimAtlas_ZSP35.isOpen_dom i) (((hG.inter hOT).inter hN).inter hvopen)
+  have hUo : IsOpen U := (C.slimAtlas.continuousOn_param i).isOpen_inter_preimage
+    (C.slimAtlas.isOpen_dom i) (((hG.inter hOT).inter hN).inter hvopen)
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨-, -, -, -, -, -, O, -, hFO, hOprop, -⟩ := C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k
-  have hvq : (C.slimMap_ZSP35 q (.inr (.inr (.inr (.inl k))))).snd ≠ 0 := by
+  obtain ⟨-, -, -, -, -, -, O, -, hFO, hOprop, -⟩ := C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k
+  have hvq : (C.slimMap q (.inr (.inr (.inr (.inl k))))).snd ≠ 0 := by
     change ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q)
       (.inr (.inr (.inr (.inl k))))).snd ≠ 0
-    rw [gafStageQ_starProjection_zeroTag_GAF8 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 2 k]
+    rw [gafStageQ_starProjection_zeroTag P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections 2 k]
     have := (hOprop q (hFO hqF')).1
     change (C.E q (.inr (.inr (.inr (.inl k))))).snd ≠ 0
     nlinarith
-  have hdom : t₀ ∈ C.slimAtlas_ZSP35.dom i := by
+  have hdom : t₀ ∈ C.slimAtlas.dom i := by
     refine ⟨(hloc q hY).1, ?_⟩
-    change C.slimParam_ZSP35 i t₀ ∈
-      gaf07SlimRatio_G47 P.toLocalChartPacketsC14D.toLocalChartPacketsC14.toLocalChartPackets
+    change C.slimParam i t₀ ∈
+      gaf07SlimRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets
     rw [hψq]
     exact hqU.2
-  have hqG : C.slimMap_ZSP35 q ∈ G := by
-    have : C.slimParam_ZSP35 i t₀ ∈ G ∩ C.slimBs_ZSP35 := by
+  have hqG : C.slimMap q ∈ G := by
+    have : C.slimParam i t₀ ∈ G ∩ C.slimBs := by
       rw [hGB]
       exact ⟨t₀, hdom, rfl⟩
     rw [hψq] at this
     exact this.1
   have ht₀U : t₀ ∈ U := ⟨hdom, by rw [mem_preimage, hψq]; exact ⟨⟨⟨hqG, hyOT⟩, hqN⟩, hvq⟩⟩
-  have hsm : ContDiffOn ℝ 1 (fun t => zspBaseFun_ZSP35
-      P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k (C.slimParam_ZSP35 i t)) U := by
+  have hsm : ContDiffOn ℝ 1 (fun t => zspBaseFun
+      P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k (C.slimParam i t)) U := by
     intro t ht
-    have hb := zero_base_function_smooth_ZSP35 (.inr (.inr (.inr (.inl k))) :
-      CGPTag P.toLocalChartFamily P.zero) (C.slimParam_ZSP35 i t) ht.2.2
-    have hψt : ContDiffAt ℝ ∞ (C.slimParam_ZSP35 i) t :=
+    have hb := zero_base_function_smooth (.inr (.inr (.inr (.inl k))) :
+      CGPTag P.toLocalChartFamily P.zero) (C.slimParam i t) ht.2.2
+    have hψt : ContDiffAt ℝ ∞ (C.slimParam i) t :=
       hψs.contDiffAt (isOpen_ball.mem_nhds ht.1.1)
     exact ((hb.comp t hψt).of_le (by simp)).contDiffWithinAt
-  obtain ⟨σ, δ', hσ, hδ', hIooU, hsign⟩ := exists_sign_halfline_ZSP35 hUo ht₀U hsm h0 hne
+  obtain ⟨σ, δ', hσ, hδ', hIooU, hsign⟩ := exists_sign_halfline hUo ht₀U hsm h0 hne
   have hσ' : σ = 1 ∨ σ = -1 := by
     have : (σ - 1) * (σ + 1) = 0 := by linear_combination hσ
     rcases mul_eq_zero.mp this with h | h
     · exact Or.inl (by linarith only [h])
     · exact Or.inr (by linarith only [h])
-  have hC3B := (C.zsp03_slim_saturated_ZSP35 hεr).2.1
-  refine ⟨C.slimAtlas_ZSP35.halfChart_BCF i σ t₀ hσ (Ioo (-δ') δ')
-    (G ∩ OT ∩ N ∩ C.slimAtlas_ZSP35.coord i ⁻¹' Ioo (t₀ - δ') (t₀ + δ')) isOpen_Ioo ?_ ?_ ?_,
+  have hC3B := (C.slim_saturated hεr).2.1
+  refine ⟨C.slimAtlas.halfChart i σ t₀ hσ (Ioo (-δ') δ')
+    (G ∩ OT ∩ N ∩ C.slimAtlas.coord i ⁻¹' Ioo (t₀ - δ') (t₀ + δ')) isOpen_Ioo ?_ ?_ ?_,
     ⟨⟨⟨hqG, hyOT⟩, hqN⟩, ?_⟩⟩
   · intro t ht
     refine (hIooU ?_).1
@@ -189,16 +188,16 @@ theorem exists_face_halfChart_ZSP35
     · exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
     · exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
   · exact ((hG.inter hOT).inter hN).inter
-      ((C.slimAtlas_ZSP35.coord i).continuous.isOpen_preimage _ isOpen_Ioo)
+      ((C.slimAtlas.coord i).continuous.isOpen_preimage _ isOpen_Ioo)
   · ext z
     constructor
     · rintro ⟨⟨hzT, hzC⟩, ⟨⟨hzG, hzOT⟩, hzN⟩, hzco⟩
-      have hzB : z ∈ C.slimBs_ZSP35 := hC3B hzC
-      have hz : z ∈ G ∩ C.slimBs_ZSP35 := ⟨hzG, hzB⟩
+      have hzB : z ∈ C.slimBs := hC3B hzC
+      have hz : z ∈ G ∩ C.slimBs := ⟨hzG, hzB⟩
       rw [hGB] at hz
       obtain ⟨u, hu, rfl⟩ := hz
-      have hco : C.slimAtlas_ZSP35.coord i (C.slimAtlas_ZSP35.param i u) = u :=
-        C.slimAtlas_ZSP35.coord_param i u hu
+      have hco : C.slimAtlas.coord i (C.slimAtlas.param i u) = u :=
+        C.slimAtlas.coord_param i u hu
       rw [mem_preimage, hco] at hzco
       have hb := (hNdom _ ⟨hzN, hzB⟩).mp hzC
       refine ⟨σ * (u - t₀), ⟨?_, ?_⟩, ?_⟩
@@ -213,7 +212,7 @@ theorem exists_face_halfChart_ZSP35
         have he : t₀ + σ * (σ * (u - t₀)) = u := by linear_combination (u - t₀) * hσ
         rw [he]
         exact hb
-      · change C.slimAtlas_ZSP35.param i (t₀ + σ * (σ * (u - t₀))) = C.slimAtlas_ZSP35.param i u
+      · change C.slimAtlas.param i (t₀ + σ * (σ * (u - t₀))) = C.slimAtlas.param i u
         congr 1
         linear_combination (u - t₀) * hσ
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
@@ -222,63 +221,63 @@ theorem exists_face_halfChart_ZSP35
         · exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
         · exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
       have hsU := hIooU hs
-      have hpB : C.slimAtlas_ZSP35.param i (t₀ + σ * t) ∈ C.slimBs_ZSP35 :=
-        C.slimAtlas_ZSP35.param_mem_BCF hsU.1
+      have hpB : C.slimAtlas.param i (t₀ + σ * t) ∈ C.slimBs :=
+        C.slimAtlas.param_mem hsU.1
       obtain ⟨⟨⟨hpG, hpOT⟩, hpN⟩, -⟩ := hsU.2
       refine ⟨⟨hOTT ⟨hpOT, hpB⟩, (hNdom _ ⟨hpN, hpB⟩).mpr ((hsign t ht).mpr ht0)⟩,
         ⟨⟨hpG, hpOT⟩, hpN⟩, ?_⟩
-      rw [mem_preimage, C.slimAtlas_ZSP35.coord_param i _ hsU.1]
+      rw [mem_preimage, C.slimAtlas.coord_param i _ hsU.1]
       exact hs
-  · change C.slimAtlas_ZSP35.coord i (C.slimMap_ZSP35 q) ∈ Ioo (t₀ - δ') (t₀ + δ')
-    have hc : C.slimAtlas_ZSP35.coord i (C.slimParam_ZSP35 i t₀) = t₀ :=
-      C.slimAtlas_ZSP35.coord_param i t₀ hdom
+  · change C.slimAtlas.coord i (C.slimMap q) ∈ Ioo (t₀ - δ') (t₀ + δ')
+    have hc : C.slimAtlas.coord i (C.slimParam i t₀) = t₀ :=
+      C.slimAtlas.coord_param i t₀ hdom
     rw [← hψq, hc]
     exact ⟨by linarith only [hδ'], by linarith only [hδ']⟩
 
-theorem zsp04_D3_ZSP35
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem exists_compact_slim_base_and_interior_domain
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-      D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35 ∧
-      C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∧
+    ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
+      D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
+      C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
       Disjoint (K₃.carrier \
-          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-        C.slimFacePoints_ZSP35 ∧
+          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+        C.slimFacePoints ∧
       D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)) ∧
-      D₃.carrier \ Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)) ∧
+      D₃.carrier \ Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
         ((K₃.carrier \
-              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-            Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-          (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-            C.slimFacePoints_ZSP35) := by
-  obtain ⟨-, hC3B, -, -, hfront⟩ := C.zsp03_slim_saturated_ZSP35 hεr
-  obtain ⟨-, hbd⟩ := C.zsp03_slim_boundary_eq_ZSP35 hεr
-  obtain ⟨-, hI, -⟩ := C.toChain.zsp04_slab_image_ZSP35
-  have hFfin := (C.zsp03_slim_face_points_ZSP35 hεr).2
-  have hFB : C.slimFacePoints_ZSP35 ⊆ C.slimBs_ZSP35 := by
+              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+            Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+          (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+            C.slimFacePoints) := by
+  obtain ⟨-, hC3B, -, -, hfront⟩ := C.slim_saturated hεr
+  obtain ⟨-, hbd⟩ := C.slim_boundary_eq hεr
+  obtain ⟨-, hI, -⟩ := C.toChain.slab_image
+  have hFfin := (C.slim_face_points hεr).2
+  have hFB : C.slimFacePoints ⊆ C.slimBs := by
     intro w hw
     obtain ⟨k, p, ⟨-, hpU⟩, rfl⟩ := mem_iUnion.mp hw
     exact hpU
   obtain ⟨n, c', a, b', hab, hgen, hcpt, hTB, hcov, hreg⟩ :=
-    C.slimAtlas_ZSP35.exists_cover_union_generic_BCF (hI.union hFfin.isCompact)
-      (union_subset C.slimSlabImage_subset_slimBs_ZSP35 hFB) hFfin
-      (C.zsp03_slim_regular_ZSP35 hεr) (hfront.trans subset_union_right)
-  set Tb := ⋃ r, C.slimAtlas_ZSP35.param (c' r) '' Icc (a r) (b' r) with hTb
-  have hch : ∀ y : Tb, ∃ d : DifferentialGeometry.Topology.HalfChart_BCF C.slimBs_ZSP35 Tb,
+    C.slimAtlas.exists_cover_union_generic (hI.union hFfin.isCompact)
+      (union_subset C.slimSlabImage_subset_slimBs hFB) hFfin
+      (C.slim_regular hεr) (hfront.trans subset_union_right)
+  set Tb := ⋃ r, C.slimAtlas.param (c' r) '' Icc (a r) (b' r) with hTb
+  have hch : ∀ y : Tb, ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs Tb,
       (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
-    C.slimAtlas_ZSP35.exists_halfChart_of_cover_BCF (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
+    C.slimAtlas.exists_halfChart_of_cover (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
   choose ch hch using hch
-  obtain ⟨K₃, hK₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain_BCF ⟨ch, hch⟩ hcpt
-  have hKF : Disjoint (Tb \ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35 := by
+  obtain ⟨K₃, hK₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain ⟨ch, hch⟩ hcpt
+  have hKF : Disjoint (Tb \ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs))
+      C.slimFacePoints := by
     rw [Set.disjoint_left]
     rintro y ⟨hyT, hyI⟩ hyF
     obtain ⟨r, t, ht, rfl⟩ := mem_iUnion.mp hyT
     by_cases hto : t ∈ Ioo (a r) (b' r)
-    · exact hyI (C.slimAtlas_ZSP35.image_Ioo_subset_relInterior_BCF (hab r).2.1
-        (subset_iUnion (fun r => C.slimAtlas_ZSP35.param (c' r) '' Icc (a r) (b' r)) r)
+    · exact hyI (C.slimAtlas.image_Ioo_subset_relInterior (hab r).2.1
+        (subset_iUnion (fun r => C.slimAtlas.param (c' r) '' Icc (a r) (b' r)) r)
         ⟨t, hto, rfl⟩)
     · have hend : t = a r ∨ t = b' r := by
         by_contra h
@@ -287,28 +286,28 @@ theorem zsp04_D3_ZSP35
       rcases hend with rfl | rfl
       · exact (hab r).2.2.1 hyF
       · exact (hab r).2.2.2 hyF
-  have hch' : ∀ y : ↥(Tb ∩ C.slimC3_ZSP35),
-      ∃ d : DifferentialGeometry.Topology.HalfChart_BCF C.slimBs_ZSP35 (Tb ∩ C.slimC3_ZSP35),
+  have hch' : ∀ y : ↥(Tb ∩ C.slimC3),
+      ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
         (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
     rintro ⟨y, hyT, hyC⟩
-    by_cases hyi : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 :
-        Set C.slimBs_ZSP35)
+    by_cases hyi : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 :
+        Set C.slimBs)
     · obtain ⟨-, Oc, hOc, hyOc, hOcC⟩ :=
         DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hyi
-      obtain ⟨d, hyd⟩ := C.slimAtlas_ZSP35.exists_halfChart_of_cover_BCF
+      obtain ⟨d, hyd⟩ := C.slimAtlas.exists_halfChart_of_cover
         (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen hyT
-      exact ⟨halfChartRestrict_ZSP35 d hOc hOcC, hyd, hyOc⟩
-    · have hyF : y ∈ C.slimFacePoints_ZSP35 := hbd ▸ ⟨hyC, hyi⟩
-      exact C.exists_face_halfChart_ZSP35 hεr hyF (hcov (Or.inr hyF))
+      exact ⟨halfChartRestrict d hOc hOcC, hyd, hyOc⟩
+    · have hyF : y ∈ C.slimFacePoints := hbd ▸ ⟨hyC, hyi⟩
+      exact C.exists_face_halfChart hεr hyF (hcov (Or.inr hyF))
   choose ch' hch' using hch'
-  obtain ⟨hSeq, hSc, -, himg, -⟩ := C.slimPiece_spec_ZSP35 hεr hcpt hTB
+  obtain ⟨hSeq, hSc, -, himg, -⟩ := C.slimPiece_spec hεr hcpt hTB
     (subset_union_right.trans hcov) hreg
-  have hDc : IsCompact (Tb ∩ C.slimC3_ZSP35) := by
+  have hDc : IsCompact (Tb ∩ C.slimC3) := by
     rw [← himg]
-    exact hSc.image C.continuous_slimMap_ZSP35
-  obtain ⟨D₃, hD₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain_BCF
+    exact hSc.image C.continuous_slimMap
+  obtain ⟨D₃, hD₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain
     ⟨ch', hch'⟩ hDc
-  obtain ⟨h1, -, -, -⟩ := C.zsp04_SF_ZSP35 hεr hcpt hTB hKF
+  obtain ⟨h1, -, -, -⟩ := C.slim_piece_frontier_eq hεr hcpt hTB hKF
   rw [hbd] at h1
   refine ⟨K₃, D₃, by rw [hD₃, hK₃], hK₃ ▸ hcov, hK₃ ▸ hKF, hD₃ ▸ hreg, ?_⟩
   rw [hD₃, hK₃]
@@ -316,17 +315,17 @@ theorem zsp04_D3_ZSP35
 
 end Gaf02ChainEJA
 
-theorem zsp04_D3_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem exists_compact_slim_base {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-      D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35 ∧
-      C.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∧
+    ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
+      D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
+      C.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
       IsCompact D₃.carrier := by
-  obtain ⟨K₃, D₃, hD, hKs, -⟩ := C.zsp04_D3_ZSP35 hεr
-  exact ⟨K₃, D₃, hD, subset_union_left.trans hKs, D₃.isCompact_carrier_BCF⟩
+  obtain ⟨K₃, D₃, hD, hKs, -⟩ := C.exists_compact_slim_base_and_interior_domain hεr
+  exact ⟨K₃, D₃, hD, subset_union_left.trans hKs, D₃.isCompact_carrier⟩
 
 end DifferentialGeometry.Geometry.Collapse

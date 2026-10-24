@@ -3,9 +3,9 @@ import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

@@ -10,10 +10,10 @@ open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology BigOperators
 namespace DifferentialGeometry.Analysis
 
-def completeEndpointTowerBound (c K T : ℝ) (A : ℕ → ℝ) : ℕ → ℝ
+def endpointTowerBoundWithGradient (c K T : ℝ) (A : ℕ → ℝ) : ℕ → ℝ
   | 0 => K ^ 2
   | n + 1 =>
-    let L := completeEndpointTowerBound c K T A n
+    let L := Analysis.endpointTowerBoundWithGradient c K T A n
     let a := ((n + 2 : ℕ) : ℝ) * c * (K + L)
     let b := ((n + 1 : ℕ) : ℝ) * c * (K + L) * (L + 1)
     L + Real.exp (a * T) *
@@ -21,23 +21,23 @@ def completeEndpointTowerBound (c K T : ℝ) (A : ℕ → ℝ) : ℕ → ℝ
 
 theorem completeEndpointTowerBound_nonneg (c K T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (hT : 0 ≤ T) (n : ℕ) :
-    0 ≤ completeEndpointTowerBound c K T A n := by
+    0 ≤ endpointTowerBoundWithGradient c K T A n := by
   induction n with
   | zero => exact sq_nonneg K
   | succ n ih =>
-    simp only [completeEndpointTowerBound]
+    simp only [endpointTowerBoundWithGradient]
     positivity
 
 theorem completeEndpointTowerBound_congr_initial (c K T : ℝ) (A B : ℕ → ℝ) (N : ℕ)
     (hAB : ∀ k ≤ N, A k = B k) :
-    completeEndpointTowerBound c K T A N = completeEndpointTowerBound c K T B N := by
-  have hh : ∀ n, n ≤ N → completeEndpointTowerBound c K T A n = completeEndpointTowerBound c K T B n := by
+    endpointTowerBoundWithGradient c K T A N = endpointTowerBoundWithGradient c K T B N := by
+  have hh : ∀ n, n ≤ N → endpointTowerBoundWithGradient c K T A n = endpointTowerBoundWithGradient c K T B n := by
     intro n
     induction n with
     | zero => intro _; rfl
     | succ n ih =>
       intro hn
-      simp only [completeEndpointTowerBound, ih (by omega), hAB (n + 1) hn, hAB n (by omega)]
+      simp only [endpointTowerBoundWithGradient, ih (by omega), hAB (n + 1) hn, hAB n (by omega)]
   exact hh N le_rfl
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -124,9 +124,9 @@ theorem endpoint_tower_bound_complete
       (G.metric t).inner x (gradientFun (I := I) (G.metric t) (w k t) x)
         (gradientFun (I := I) (G.metric t) (w k t) x) ≤ 4 * w k t x * w (k + 1) t x)
     (hcut : ∀ O : M, Nonempty (ParabolicBarrierCutoffSequence G T O)) :
-    ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x, w k t x ≤ completeEndpointTowerBound c K T A N := by
+    ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x, w k t x ≤ endpointTowerBoundWithGradient c K T A N := by
   have hlevels : ∀ n, n ≤ N → ∀ k ≤ n, ∀ t ∈ Icc 0 T, ∀ x,
-      w k t x ≤ completeEndpointTowerBound c K T A n := by
+      w k t x ≤ endpointTowerBoundWithGradient c K T A n := by
     intro n
     induction n with
     | zero =>
@@ -136,7 +136,7 @@ theorem endpoint_tower_bound_complete
       exact hwzero t ht x
     | succ n ih =>
       intro hn
-      let L := completeEndpointTowerBound c K T A n
+      let L := endpointTowerBoundWithGradient c K T A n
       let a := ((n + 2 : ℕ) : ℝ) * c * (K + L)
       let b := ((n + 1 : ℕ) : ℝ) * c * (K + L) * (L + 1)
       let B := a + 18 * b + 90 * L

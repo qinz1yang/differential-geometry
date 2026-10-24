@@ -12,27 +12,27 @@ attribute [local instance] uliftChartedSpace isManifold_ulift
 
 universe u
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismConjugateRawX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismConjugateRaw
 
-open DifferentialGeometry.Geometry.QuaternionPrismX127R3
-open DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 
-def prismConjugateLiftDiffeomorph_X127 (n : ℕ) [NeZero n]
+def prismConjugateLiftDiffeomorph (n : ℕ) [NeZero n]
     (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) :
-    (spaceForm_X127 n).manifold.ulift.{0, u}.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (conjSphericalSpaceFormGroup (spaceForm_X127 n) φ).manifold.ulift.{0, u}.Carrier :=
-  ((uliftDiffeomorph.{0, u} (𝓡 3) (spaceForm_X127 n).manifold.Carrier).symm.trans
-    (conjOrbitDiffeomorph (spaceForm_X127 n) φ)).trans
+    (spaceForm n).manifold.ulift.{0, u}.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
+      (conjSphericalSpaceFormGroup (spaceForm n) φ).manifold.ulift.{0, u}.Carrier :=
+  ((uliftDiffeomorph.{0, u} (𝓡 3) (spaceForm n).manifold.Carrier).symm.trans
+    (conjOrbitDiffeomorph (spaceForm n) φ)).trans
       (uliftDiffeomorph.{0, u} (𝓡 3)
-        (conjSphericalSpaceFormGroup (spaceForm_X127 n) φ).manifold.Carrier)
+        (conjSphericalSpaceFormGroup (spaceForm n) φ).manifold.Carrier)
 
-theorem nonempty_rawGraphPresentation_conjugatePrism_X127 (n : ℕ) [NeZero n]
+theorem nonempty_rawGraphPresentation_conjugatePrism (n : ℕ) [NeZero n]
     (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) :
     Nonempty (RawGraphPresentation (NoCuts.carrier
-      (conjSphericalSpaceFormGroup (spaceForm_X127 n) φ).manifold.ulift.{0, u})) :=
+      (conjSphericalSpaceFormGroup (spaceForm n) φ).manifold.ulift.{0, u})) :=
 by
-  obtain ⟨R⟩ := prismHopfRawPresentation_ulift_X127 n
+  obtain ⟨R⟩ := prismHopfRawPresentation_ulift n
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
-    (prismConjugateLiftDiffeomorph_X127 n φ)
+    (prismConjugateLiftDiffeomorph n φ)
 
-end DifferentialGeometry.Geometry.QuaternionPrismConjugateRawX127
+end DifferentialGeometry.Geometry.QuaternionPrismConjugateRaw

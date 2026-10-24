@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 noncomputable section
 open Set

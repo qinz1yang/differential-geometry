@@ -20,9 +20,9 @@ private theorem mem_ball_self_P6M (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hr
 
-theorem hseed_of_pre841_P6M {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
+theorem hseed_of_pre841 {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
     {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K H t y R hR) {r₀ : ℝ} (hr₀ : 0 < r₀)
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data H t y R hR) {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hctrl : ∀ᶠ n in atTop,
       (H n).isParabolicallyRmControlledBall (t n) (y n) (r₀ / Real.sqrt (R n))) :
     ∀ᶠ n in atTop,
@@ -44,7 +44,7 @@ theorem hseed_of_pre841_P6M {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
   exact (Geometry.Collapse.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
-theorem hseed_of_tracedKappa_P6M {Hs : ℕ → ObservedHistory.{u}}
+theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) {κ : ℝ} (ρnc : ℕ → ℝ)
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop)

@@ -126,7 +126,7 @@ theorem oneForm_pair_coordFrame_product_rule
     funext y
     simp
   rw [hsum_fun]
-  rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
+  rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
     (f := fun j y => zfun j y * afun j y) (x := x₀) (v := X x₀)]
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [oneForm_mvfderiv_mul (I := I) (f := zfun j) (g := afun j) (x := x₀)

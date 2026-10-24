@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

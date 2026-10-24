@@ -39,54 +39,54 @@ namespace Gaf02ChainEJA
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem fc37_row_final_FCW
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem edge_disk_bundle_row
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (edgeM2_EFE C K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ})) :
-    type_of% (C.fc37_row_edp05_FCW A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (edgeM2 C K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
+    type_of% (C.row_edp05 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
     type_of% (C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt) ∧
-    type_of% (C.edgeRow_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+    type_of% (C.edgeRow A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt) ∧
-    (∀ (x : C.edgeSource_EFE) (hx : C.edgeHeight_EFE x = 4 * Δ),
-      type_of% (C.toGaf02ChainE.edge_rank_two_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx)) ∧
-    (∀ (x : C.edgeSource_EFE) (hx : C.edgeHeight_EFE x = 4 * Δ),
-      type_of% (C.toGaf02ChainE.edge_corner_independence_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1
+    (∀ (x : C.edgeSource) (hx : C.edgeHeight x = 4 * Δ),
+      type_of% (C.toGaf02ChainE.edge_rank_two A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx)) ∧
+    (∀ (x : C.edgeSource) (hx : C.edgeHeight x = 4 * Δ),
+      type_of% (C.toGaf02ChainE.edge_corner_independence A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1
         x hx)) :=
-  ⟨C.fc37_row_edp05_FCW A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg
+  ⟨C.row_edp05 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg
       hdD hcpt,
     C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hcpt,
-    C.edgeRow_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
+    C.edgeRow A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hcpt,
-    fun x hx => C.toGaf02ChainE.edge_rank_two_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx,
-    fun x hx => C.toGaf02ChainE.edge_corner_independence_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1
+    fun x hx => C.toGaf02ChainE.edge_rank_two A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx,
+    fun x hx => C.toGaf02ChainE.edge_corner_independence A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1
       x hx⟩
 
 end Final

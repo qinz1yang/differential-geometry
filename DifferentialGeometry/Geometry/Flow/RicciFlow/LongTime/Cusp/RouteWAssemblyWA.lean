@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWGlueWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierIF
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,8 +21,8 @@ section Top
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem false_of_top_routeW_WA {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
-    (M : PrescribedCuspMeridianTop_CPQ cores)
+theorem false_of_top_routeW {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+    (M : PrescribedCuspMeridianTop cores)
     (hcmp : ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
       (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
@@ -94,7 +95,7 @@ theorem false_of_top_routeW_WA {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F 
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     False := by
-  obtain ⟨T₀, h₀, -, h1, hmin⟩ := exists_smooth_minimizer_HC2_WA M 0
+  obtain ⟨T₀, h₀, -, h1, hmin⟩ := exists_smooth_minimizer M 0
   obtain ⟨T₁, -, hW⟩ := hwin
   obtain ⟨T₂, -, hB⟩ := hbar
   obtain ⟨T₃, -, hRt⟩ := hrightE
@@ -122,10 +123,9 @@ theorem false_of_top_routeW_WA {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F 
     exact ⟨v, hvs, hvt, hvW, hvA.le⟩
   have hc : 0 < T + H.scalarShift :=
     add_pos (zero_lt_one.trans_le (h1.trans hT₀)) H.scalarShift_pos
-  refine false_of_morreyAreaS_transport_IF F.observation M.exterior.region T γ H.scalarShift hc
-    F.observation.eventTimes (countable_eventTimes_WA F.observation) ?_ ?_ ?_
-  ·
-    intro t₀ ht₀ ε hε
+  refine false_of_morreyAreaS_transport F.observation M.exterior.region T γ H.scalarShift hc
+    F.observation.eventTimes (countable_eventTimes F.observation) ?_ ?_ ?_
+  · intro t₀ ht₀ ε hε
     by_cases hE : t₀ ∈ F.observation.eventTimes
     · obtain ⟨η, hη, hd⟩ := hLt t₀ (hTs.trans ht₀) (hT₄.trans ht₀) hE ε hε
       refine ⟨η, hη, fun s hs hlo hhi => ?_⟩
@@ -135,17 +135,15 @@ theorem false_of_top_routeW_WA {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F 
         hvK, hK, hφ, hφW, hγφ, hmet⟩
     · obtain ⟨I, G, D, Φ, hI, ht₀I, hG, hD, hG₀, hΦ, hΦ₀, hι⟩ :=
         hW t₀ (hTs.trans ht₀) (hT₁.trans ht₀) hE
-      exact ht_left_of_window_WA F.observation M.exterior.region T γ ht₀ hmin' hI ht₀I hG₀
+      exact ht_left_of_window F.observation M.exterior.region T γ ht₀ hmin' hI ht₀I hG₀
         (fun t ht ht' => hι t ht (hTs.trans ht'))
         (hcmp t₀ G D hG hD I hI ht₀I Φ hΦ hΦ₀) ε hε
-  ·
-    intro t₀ hE ht₀ ε hε
-    exact ht_right_of_transport_WA F.observation M.exterior.region T γ ht₀ (hmin' t₀ ht₀)
+  · intro t₀ hE ht₀ ε hε
+    exact ht_right_of_transport F.observation M.exterior.region T γ ht₀ (hmin' t₀ ht₀)
       (fun ε hε => by
         obtain ⟨η, hη, hd⟩ := hRt t₀ (hTs.trans ht₀) (hT₃.trans ht₀) hE ε hε
         exact ⟨η, hη, fun s hs hlo hhi => hd s (hTs.trans hs) hlo hhi⟩) ε hε
-  ·
-    rintro t ⟨ht, hE⟩
+  · rintro t ⟨ht, hE⟩
     obtain ⟨V, B, d, hV, htV, hBd, hBt, hle, hd⟩ := hB t (hTs.trans ht) (hT₂.trans ht) hE
     refine ⟨V, B, d, hV, htV, hBd, by rw [hA t ht]; exact hBt, ?_, by rw [hA t ht]; exact hd⟩
     rintro s ⟨hsV, hs⟩
@@ -156,7 +154,7 @@ end Top
 
 section Main
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
+theorem hasAttainedExteriorAreaObstructionAfter_of_routeW
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -176,7 +174,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
           (G t₀).inner p w w ≤ Real.exp ε *
             (G s).inner (Φ s p) (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w)
               (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w))
-    (hwin : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hwin : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (I : Set ℝ) (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (D : RealTimeInterval)
@@ -193,7 +191,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
             G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             (fun p => ι (Φ t p)) '' M.exterior.region t₀ = M.exterior.region t)
-    (hbar : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hbar : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (V : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt B d t₀ ∧
         B t₀ = morreyLeastAreaS (postMetric F.observation t₀) (M.exterior.region t₀)
@@ -203,7 +201,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
             (M.transported s hs) ≤ B s) ∧
         d < 3 * morreyLeastAreaS (postMetric F.observation t₀) (M.exterior.region t₀)
           (M.transported t₀ ht₀) / (4 * (t₀ + H.scalarShift)) - Real.pi)
-    (hrightE : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hrightE : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s),
         t₀ < s → s < t₀ + η →
@@ -214,7 +212,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
             (postMetric F.observation s).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w)
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation t₀).inner p w w)
-    (hleftE : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hleftE : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
         t₀ - η < s → s < t₀ →
@@ -234,12 +232,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_injective_RB F (L.decomposition j C) fun s x => by
+  hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C) fun s x => by
     by_contra hcomp
-    obtain ⟨M⟩ := exists_primitive_meridian_top_CPA3 K hK δ ⟨H⟩ hdec L j hj C s x hcomp
-    exact false_of_top_routeW_WA H M hcmp (hwin M) (hbar M) (hrightE M) (hleftE M)
+    obtain ⟨M⟩ := exists_primitive_meridian_top K hK δ ⟨H⟩ hdec L j hj C s x hcomp
+    exact false_of_top_routeW H M hcmp (hwin M) (hbar M) (hrightE M) (hleftE M)
 
-theorem hasExteriorAreaObstructionAfter_of_routeW_WA
+theorem hasExteriorAreaObstructionAfter_of_routeW
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -259,7 +257,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA
           (G t₀).inner p w w ≤ Real.exp ε *
             (G s).inner (Φ s p) (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w)
               (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w))
-    (hwin : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hwin : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (I : Set ℝ) (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (D : RealTimeInterval)
@@ -276,7 +274,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA
             G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             (fun p => ι (Φ t p)) '' M.exterior.region t₀ = M.exterior.region t)
-    (hbar : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hbar : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (V : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt B d t₀ ∧
         B t₀ = morreyLeastAreaS (postMetric F.observation t₀) (M.exterior.region t₀)
@@ -286,7 +284,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA
             (M.transported s hs) ≤ B s) ∧
         d < 3 * morreyLeastAreaS (postMetric F.observation t₀) (M.exterior.region t₀)
           (M.transported t₀ ht₀) / (4 * (t₀ + H.scalarShift)) - Real.pi)
-    (hrightE : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hrightE : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s),
         t₀ < s → s < t₀ + η →
@@ -297,7 +295,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA
             (postMetric F.observation s).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w)
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation t₀).inner p w w)
-    (hleftE : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hleftE : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
         t₀ - η < s → s < t₀ →
@@ -317,7 +315,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA K hK δ H hdec L j hj C hcmp hwin hbar
+  (hasAttainedExteriorAreaObstructionAfter_of_routeW K hK δ H hdec L j hj C hcmp hwin hbar
     hrightE hleftE).toObstruction
 
 end Main

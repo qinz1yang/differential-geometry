@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -41,16 +41,16 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_stageGeometry_embedded_edgeFacts_OBD
-    (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_stageGeometry_embedded_edgeFacts
+    (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))
     (zc : BoundaryZeroCuspExit74b C.toChain dec) :
     ∃ P : BoundaryStageGeometry74b zc,
-      IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+      IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count)) ∞ P.ιcircle ∧ EdgeCutFacts74 P.stageGeometry P.cut := by
-  obtain ⟨P, -, hιe, hιc⟩ := C.exists_stageGeometry74b_embedded_OBD dec geom hint zc
-  exact ⟨P, hιc, C.edgeCutFacts_OBD P hιe.contMDiff geom⟩
+  obtain ⟨P, -, hιe, hιc⟩ := C.exists_stageGeometry74b_embedded dec geom hint zc
+  exact ⟨P, hιc, C.edgeCutFacts P hιe.contMDiff geom⟩
 
 end BoundaryGaf02ChainE
 

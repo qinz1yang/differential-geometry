@@ -15,24 +15,24 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereHandleEndLayerV2_GGFF :
     HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimDataV2_GGFF.edges
       sphereFaceLayer :=
-  sphereJointAdaptedEdgeRimDataV2_GGFF.handleEndLayer_GHR sphereVertexModelLinkW
+  sphereJointAdaptedEdgeRimDataV2_GGFF.handleEndLayer sphereVertexModelLinkW
     sphereSeamFacesLinkW
 
-theorem sphereHandleEndLayerV2_GGFF_eq : sphereHandleEndLayerV2_GGFF = sphereHandleEndLayer_GHR :=
+theorem sphereHandleEndLayer_GGFF_eq : sphereHandleEndLayerV2_GGFF = sphereHandleEndLayer_GHR :=
   rfl
 
-theorem sphereHandleEndLayerV2_GGFF_index (h : Fin 2) (b : Bool) :
+theorem sphereHandleEndLayer_GGFF_index (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW.index (sphereHandleEndLayerV2_GGFF.handleEnd h b) =
       sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.handleEndOwner h b :=
   sphereJointAdaptedEdgeRimDataV2_GGFF.handleEndLayer_GHR_index sphereVertexModelLinkW
     sphereSeamFacesLinkW h b
 
-theorem sphereHandleEndLayerV2_GGFF_handleEnd (h : Fin 2) (b : Bool) :
+theorem sphereHandleEndLayer_GGFF_handleEnd (h : Fin 2) (b : Bool) :
     sphereHandleEndLayerV2_GGFF.handleEnd h b = sphereHandleEnd h b :=
   sphereHandleEndLayer_GHR_handleEnd h b
 
@@ -71,14 +71,14 @@ def sphereStrongCertificateV2_GGFF : StrongCertificate sphereW (BoundaryTori.emp
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
     sphereHandleEndLayer sphereRimRegionLayer sphereArcLayer
 
-theorem sphereStrongCertificateV2_GGFF_eq : sphereStrongCertificateV2_GGFF = sphereStrongCertificate :=
+theorem sphereStrongCertificate_GGFF_eq : sphereStrongCertificateV2_GGFF = sphereStrongCertificate :=
   rfl
 
-theorem sphereStrongCertificateV2_GGFF_handleCount :
+theorem sphereStrongCertificate_GGFF_handleCount :
     sphereStrongCertificateV2_GGFF.1.handleCount = 2 :=
   rfl
 
-theorem sphereStrongCertificateV2_GGFF_handleEnd (h : Fin 2) (b : Bool) :
+theorem sphereStrongCertificate_GGFF_handleEnd (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW.index (sphereStrongCertificateV2_GGFF.1.handleEnd h b) =
       sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.handleEndOwner h b :=
   strongCertificateOfLayers_GGFF_handleEnd_index (spherePreparedV2_GGFF sphereJunctions)
@@ -86,8 +86,7 @@ theorem sphereStrongCertificateV2_GGFF_handleEnd (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
     sphereHandleEndLayer sphereRimRegionLayer sphereArcLayer h b
 
-
-theorem sphereRegressionCV2_GGFF (h : Fin 2) (b : Bool) :
+theorem sphereRegression (h : Fin 2) (b : Bool) :
     DryCircleLink sphereEdgeBundle sphereCircleBundle sphereCircleRegion ∧
       DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
       Nonempty (RimChartLayer sphereW sphereEdgeLayer (swapAxesRegion sphereCircleRegion)) ∧
@@ -100,4 +99,4 @@ theorem sphereRegressionCV2_GGFF (h : Fin 2) (b : Bool) :
   regressionC_projected_GGFF sphereRimLayer (sphereLabelledCompatibilityV2_GGFF sphereJunctions)
     h b _ 1 (circRim_vertex_side sphereJunctions h b)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

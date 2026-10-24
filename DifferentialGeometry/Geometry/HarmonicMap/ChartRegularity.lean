@@ -171,8 +171,8 @@ theorem exists_smooth_centered_chart_of_local_minimality
   have hsr₀ : s < r₀ := half_lt_self hr₀
   have hsR : s < R := hsr₀.trans hr₀R
   have hclosed : closedBall (0 : V) s ⊆ ball 0 R := closedBall_subset_ball hsR
-  have hsub : ball (0 : V) s ⊆ ball 0 R := ball_subset_ball hsR.le
-  have hsub₀ : ball (0 : V) s ⊆ ball 0 r₀ := ball_subset_ball hsr₀.le
+  have hsub : ball (0 : V) s ⊆ ball 0 R := _root_.Metric.ball_subset_ball hsR.le
+  have hsub₀ : ball (0 : V) s ⊆ ball 0 r₀ := _root_.Metric.ball_subset_ball hsr₀.le
   let hzs (i : Fin (Module.finrank ℝ E)) := (hz i).restrict isOpen_ball hsub
   have hEL : ∀ φ : V → H, ContDiff ℝ ∞ φ → tsupport φ ⊆ ball (0 : V) s →
       (∫ x in ball (0 : V) s, ∑ j : Fin 2,
@@ -218,7 +218,7 @@ theorem exists_smooth_centered_chart_of_local_minimality
     hW (hmap.mono_left hsub) A hA hdiv
   refine ⟨r, hr, hrs.trans hsR, hzsm, ?_⟩
   intro k
-  exact (hdiv k).restrict (ball_subset_ball hrs.le)
+  exact (hdiv k).restrict (_root_.Metric.ball_subset_ball hrs.le)
 
 end DifferentialGeometry.Geometry
 

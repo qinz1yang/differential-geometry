@@ -18,12 +18,12 @@ namespace DifferentialGeometry.Geometry
 
 universe u
 
-abbrev sphere2_R12 : Set (EuclideanSpace ℝ (Fin 3)) := Metric.sphere 0 1
+abbrev sphere2 : Set (EuclideanSpace ℝ (Fin 3)) := Metric.sphere 0 1
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-def HasReparametrizedFold_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : C(closedDisk, M))
+def HasReparametrizedFold (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : C(closedDisk, M))
     (U₀ : ℂ → M) : Prop :=
   ∃ (p R : ℝ) (ψ₁ ψ₂ : ℂ → ℂ), 0 < R ∧ ‖(p : ℂ)‖ + R < 1 ∧
     ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension a) (closedHalfDisk p R) ∧
@@ -44,14 +44,14 @@ def HasReparametrizedFold_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : C
       tangentSpaceCast 𝓘(ℝ, E) ((diskExtension a ∘ conj) (p : ℂ)) (diskExtension a (p : ℂ))
         (inwardConormalWithin g (diskExtension a ∘ conj) (closedHalfDisk p R) (p : ℂ)) ≠ 0
 
-theorem top_caps_force_injective_R12 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
+theorem top_caps_force_injective {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
     {f : C(closedDisk, M)} (hf : IsMorreyDisk g Γ f)
     (hR4r : ∀ {U₀ : ℂ → M}, ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₀ (Metric.ball (0 : ℂ) 1) →
       (∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U₀ z) →
       (∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g U₀ z = 0) →
       ∀ a : C(closedDisk, M),
         (∃ L : ℝ≥0, ∀ z w : closedDisk, riemannianEDistOf g (a z) (a w) ≤ (L : ℝ≥0∞) * edist z w) →
-        HasReparametrizedFold_R12 g a U₀ →
+        HasReparametrizedFold g a U₀ →
         ∃ v : C(closedDisk, M),
           (∃ K : ℝ≥0, ∀ z w : closedDisk,
             riemannianEDistOf g (v z) (v w) ≤ (K : ℝ≥0∞) * edist z w) ∧
@@ -63,8 +63,8 @@ theorem top_caps_force_injective_R12 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       riemannianDiskArea g ap + riemannianDiskArea g am ≤ 2 * riemannianDiskArea g f ∧
       ((∃ x y : closedDisk, x ≠ y ∧ f x = f y) →
         riemannianDiskArea g ap + riemannianDiskArea g am < 2 * riemannianDiskArea g f ∨
-          HasReparametrizedFold_R12 g ap (diskExtension f) ∨
-            HasReparametrizedFold_R12 g am (diskExtension f))) :
+          HasReparametrizedFold g ap (diskExtension f) ∨
+            HasReparametrizedFold g am (diskExtension f))) :
     Function.Injective f := by
   obtain ⟨ap, am, hLp, hLm, htp, htm, hsum, hfold⟩ := hcaps
   intro x y hxy
@@ -73,7 +73,7 @@ theorem top_caps_force_injective_R12 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hm := hf.minimizesLipschitz am htm hLm
   have key : ∀ a : C(closedDisk, M), DiskWeakJordanTrace Γ a →
       (∃ L : ℝ≥0, ∀ z w : closedDisk, riemannianEDistOf g (a z) (a w) ≤ (L : ℝ≥0∞) * edist z w) →
-      HasReparametrizedFold_R12 g a (diskExtension f) →
+      HasReparametrizedFold g a (diskExtension f) →
       riemannianDiskArea g f < riemannianDiskArea g a := by
     intro a ht hL hF
     obtain ⟨v, hvL, hvtr, hvA⟩ := hR4r hf.smoothInterior hf.conformal hf.harmonic a hL hF
@@ -88,7 +88,7 @@ theorem top_caps_force_injective_R12 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   · have := key am htm hLm hF
     linarith
 
-theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
+theorem prepared_least_area_embedded (hdim : Module.finrank ℝ E = 3)
     (RelNbhd : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
       [T2Space M], C(closedDisk, M) → (ℂ → M) → _root_.Geometry.SimplicialComplex ℝ ℂ →
       (ℂ → ℂ) → Set M → (M → M) → Prop)
@@ -101,7 +101,7 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       IsMorreyDisk g Γ f → ∀ {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ}
       {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
       {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M},
-      IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h →
+      IsPreparedSheetComplex (E := E) f F T α N A φ h →
       ∃ (Nb : Set M) (R : M → M), RelNbhd f F T α Nb R)
     (hcaps : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
       [T2Space M], Module.finrank ℝ E = 3 →
@@ -109,9 +109,9 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       IsMorreyDisk g Γ f → ∀ {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ}
       {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
       {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M},
-      IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h →
+      IsPreparedSheetComplex (E := E) f F T α N A φ h →
       ∀ {Nb : Set M} {R : M → M}, RelNbhd f F T α Nb R →
-      Nonempty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2_R12) →
+      Nonempty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2) →
       ∃ ap am : C(closedDisk, M),
         (∃ L : ℝ≥0, ∀ z w : closedDisk,
           riemannianEDistOf g (ap z) (ap w) ≤ (L : ℝ≥0∞) * edist z w) ∧
@@ -121,8 +121,8 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
         riemannianDiskArea g ap + riemannianDiskArea g am ≤ 2 * riemannianDiskArea g f ∧
         ((∃ x y : closedDisk, x ≠ y ∧ f x = f y) →
           riemannianDiskArea g ap + riemannianDiskArea g am < 2 * riemannianDiskArea g f ∨
-            HasReparametrizedFold_R12 g ap (diskExtension f) ∨
-              HasReparametrizedFold_R12 g am (diskExtension f)))
+            HasReparametrizedFold g ap (diskExtension f) ∨
+              HasReparametrizedFold g am (diskExtension f)))
     (hR4r : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
       [T2Space M] (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U₀ : ℂ → M},
       ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₀ (Metric.ball (0 : ℂ) 1) →
@@ -130,7 +130,7 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       (∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g U₀ z = 0) →
       ∀ a : C(closedDisk, M),
         (∃ L : ℝ≥0, ∀ z w : closedDisk, riemannianEDistOf g (a z) (a w) ≤ (L : ℝ≥0∞) * edist z w) →
-        HasReparametrizedFold_R12 g a U₀ →
+        HasReparametrizedFold g a U₀ →
         ∃ v : C(closedDisk, M),
           (∃ K : ℝ≥0, ∀ z w : closedDisk,
             riemannianEDistOf g (v z) (v w) ≤ (K : ℝ≥0∞) * edist z w) ∧
@@ -142,9 +142,9 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       [Finite T.faces] {α : ℂ → ℂ} {N : ℕ}
       {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
       {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M},
-      IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h →
+      IsPreparedSheetComplex (E := E) f F T α N A φ h →
       ∀ {Nb : Set M} {R : M → M}, RelNbhd f F T α Nb R →
-      IsEmpty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2_R12) →
+      IsEmpty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2) →
       ∃ (O : TopologicalSpace.Opens M) (M' : Type u) (_ : TopologicalSpace M')
         (_ : ChartedSpace E M') (_ : IsManifold 𝓘(ℝ, E) ∞ M') (_ : T2Space M') (pr : M' → M)
         (hπ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ pr)
@@ -163,7 +163,7 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
         (∃ (F' : ℂ → M') (N' : ℕ)
           (A' : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
           (φ' : ℂ → EuclideanSpace ℝ (Fin N')) (h' : EuclideanSpace ℝ (Fin N') → M'),
-          IsPreparedSheetComplex_FIX (E := E) f' F' T α N' A' φ' h') ∧
+          IsPreparedSheetComplex (E := E) f' F' T α N' A' φ' h') ∧
         vertexCollisionPairs T (diskExtension f' ∘ α) ⊂
           vertexCollisionPairs T (diskExtension f ∘ α))
     (hR14 : ∀ {M M' : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -173,7 +173,7 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       IsMorreyDisk g Γ f → ∀ {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ}
       {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
       {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M},
-      IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h →
+      IsPreparedSheetComplex (E := E) f F T α N A φ h →
       ∀ (O : TopologicalSpace.Opens M) (pr : M' → M) (_ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ pr),
       (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) pr x)) →
       IsCoveringMapOn pr (O : Set M) → Set.range pr = O → Set.range f ⊆ O →
@@ -187,14 +187,14 @@ theorem prepared_least_area_embedded_R12 (hdim : Module.finrank ℝ E = 3)
       {T : _root_.Geometry.SimplicialComplex ℝ ℂ} [Finite T.faces] {α : ℂ → ℂ} {N : ℕ}
       {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
       {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M},
-      IsMorreyDisk g Γ f → IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h →
+      IsMorreyDisk g Γ f → IsPreparedSheetComplex (E := E) f F T α N A φ h →
       (vertexCollisionPairs T (diskExtension f ∘ α)).card ≤ n → Function.Injective f := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro M _ _ _ _ g Γ f F T _ α N A φ h hf hprep hcard
   obtain ⟨Nb, R, hN⟩ := hR10 hdim hf hprep
-  by_cases hs : Nonempty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2_R12)
-  · exact top_caps_force_injective_R12 hf (hR4r g) (hcaps hdim hf hprep hN hs)
+  by_cases hs : Nonempty (connectedComponentIn (frontier Nb) (f (diskBoundary 0)) ≃ₜ sphere2)
+  · exact top_caps_force_injective hf (hR4r g) (hcaps hdim hf hprep hN hs)
   · obtain ⟨O, M', _, _, _, _, pr, hpr, himm, τ, f', Γ', hNO, -, -, hrange, hcov, -, -,
       hτ₁, hτ₂, hτ₃, hfib, -, hlift, -, hf', ⟨F', N', A', φ', h', hprep'⟩, hlt⟩ :=
       hR11 hdim hf hprep hN (not_nonempty_iff.mp hs)

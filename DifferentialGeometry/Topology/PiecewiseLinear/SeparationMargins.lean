@@ -16,10 +16,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {Cp CpBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Cp CpBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn : EdgeIndex 𝒦 𝒦' → Set M₁}
 
 theorem exists_section34_separation_margins
     (hh : Topology.IsEmbedding (U.domRestrict h))
@@ -36,9 +36,9 @@ theorem exists_section34_separation_margins
     (hSnBd : ∀ e w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint (Sn e) (CpBd w))
     (hSnSn : ∀ e d, e ≠ d → Disjoint (Sn e) (Sn d))
     (hforeign : ∀ w w', w ≠ w' → Disjoint (Cp w') (simplexBody 𝒦' w.1))
-    (cap : Section34VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
-    (margin : Section34EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
-    ∃ ε : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
+    (margin : EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
+    ∃ ε : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       (∀ e, ε (ends e).1 + ε (ends e).2 < margin e) ∧
       (∀ e w, w = (ends e).1 ∨ w = (ends e).2 → ∀ x ∈ Sn e,
@@ -55,19 +55,19 @@ theorem exists_section34_separation_margins
         ε (ends e).1 + ε w < dist (h x) (h y)) ∧
       ∀ w w', w ≠ w' → ∀ x ∈ Cp w', ∀ y ∈ simplexBody 𝒦' w.1,
         ε w' < dist (h x) (h y) := by
-  let P (w : Section34VertexIndex 𝒦 𝒦') := simplexBody 𝒦' w.1
-  let J := Section34VertexIndex 𝒦 𝒦' ⊕ Section34VertexIndex 𝒦 𝒦' ⊕
-    Section34VertexIndex 𝒦 𝒦' ⊕ Section34VertexIndex 𝒦 𝒦' ⊕ Section34EdgeIndex 𝒦 𝒦'
+  let P (w : VertexIndex 𝒦 𝒦') := simplexBody 𝒦' w.1
+  let J := VertexIndex 𝒦 𝒦' ⊕ VertexIndex 𝒦 𝒦' ⊕
+    VertexIndex 𝒦 𝒦' ⊕ VertexIndex 𝒦 𝒦' ⊕ EdgeIndex 𝒦 𝒦'
   let F : J → Set M₁ := Sum.elim Cp (Sum.elim CpBd (Sum.elim Kcore (Sum.elim P Sn)))
-  let iCp (w : Section34VertexIndex 𝒦 𝒦') : J := .inl w
-  let iBd (w : Section34VertexIndex 𝒦 𝒦') : J := .inr (.inl w)
-  let iK (w : Section34VertexIndex 𝒦 𝒦') : J := .inr (.inr (.inl w))
-  let iP (w : Section34VertexIndex 𝒦 𝒦') : J := .inr (.inr (.inr (.inl w)))
-  let iSn (e : Section34EdgeIndex 𝒦 𝒦') : J := .inr (.inr (.inr (.inr e)))
-  have hBdCp (w : Section34VertexIndex 𝒦 𝒦') : CpBd w ⊆ Cp w := (hcp w).boundary_subset
-  have hKCp (w : Section34VertexIndex 𝒦 𝒦') : Kcore w ⊆ Cp w :=
+  let iCp (w : VertexIndex 𝒦 𝒦') : J := .inl w
+  let iBd (w : VertexIndex 𝒦 𝒦') : J := .inr (.inl w)
+  let iK (w : VertexIndex 𝒦 𝒦') : J := .inr (.inr (.inl w))
+  let iP (w : VertexIndex 𝒦 𝒦') : J := .inr (.inr (.inr (.inl w)))
+  let iSn (e : EdgeIndex 𝒦 𝒦') : J := .inr (.inr (.inr (.inr e)))
+  have hBdCp (w : VertexIndex 𝒦 𝒦') : CpBd w ⊆ Cp w := (hcp w).boundary_subset
+  have hKCp (w : VertexIndex 𝒦 𝒦') : Kcore w ⊆ Cp w :=
     (hcore w).2.2.trans sdiff_subset
-  have hPCp (w : Section34VertexIndex 𝒦 𝒦') : P w ⊆ Cp w :=
+  have hPCp (w : VertexIndex 𝒦 𝒦') : P w ⊆ Cp w :=
     (hcore w).2.1.trans (hKCp w)
   have hFC : ∀ i, IsCompact (F i) := by
     rintro (w | w | w | w | e)
@@ -107,7 +107,7 @@ theorem exists_section34_separation_margins
     rintro z ⟨a, ha, haz⟩ ⟨b, hb, hbz⟩
     have hab : a = b := hinj (hFU i ha) (hFU j hb) (haz.trans hbz.symm)
     exact Set.disjoint_left.mp hd ha (hab.symm ▸ hb)
-  let c (w : Section34VertexIndex 𝒦 𝒦') :=
+  let c (w : VertexIndex 𝒦 𝒦') :=
     min (cap w) (min (r (iCp w)) (min (r (iBd w)) (min (r (iK w)) (r (iP w)))))
   have hc : ∀ w, 0 < c w := fun w =>
     lt_min (hcap w) (lt_min (hr _) (lt_min (hr _) (lt_min (hr _) (hr _))))

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem incompressible_of_shifted_area_barriers
     {C : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier} {G : DifferentialGeometry.Topology.ThreeManifold.TorusGluing C}
-    (S : DifferentialGeometry.Topology.ThreeManifold.SmoothAssembly G)
+    (S : DifferentialGeometry.Topology.ThreeManifold.Smooth G)
     {P : ConnectedClosedOrientedManifold 3} (r : S.Reconstruction P)
     (harea : ∀ i : Fin G.count, ∀ x : DifferentialGeometry.Topology.Torus,
       ¬ Function.Injective (FundamentalGroup.map (S.torusInPrime r i) x) →

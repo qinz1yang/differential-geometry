@@ -31,7 +31,7 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimens
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
 
-theorem regularLevel_diffeomorph_of_param_ZSP35 (f : M → ℝ) (c : ℝ)
+theorem regularLevel_diffeomorph_of_param (f : M → ℝ) (c : ℝ)
     (hf : ContMDiff I3 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = c → Surjective (mfderiv I3 𝓘(ℝ, ℝ) f x)) {e : S → M}
     (he : IsSmoothEmbedding IS I3 ∞ e) (hr : range e = {x | f x = c})
@@ -53,7 +53,7 @@ theorem regularLevel_diffeomorph_of_param_ZSP35 (f : M → ℝ) (c : ℝ)
   have hval := contMDiff_regularFiberInclusion f c hf hreg
   have hdê : ∀ s, Injective (mfderiv IS 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
       ê s) := fun s =>
-    mfderiv_injective_of_comp_ZSP35 (f := ê) (g := Subtype.val) (hê.mdifferentiableAt horder)
+    mfderiv_injective_of_comp (f := ê) (g := Subtype.val) (hê.mdifferentiableAt horder)
       (hval.mdifferentiableAt horder) (he.isImmersion.mfderiv_injective horder s)
   have hloc := isLocalDiffeomorph_of_injective_mfderiv ê hê hdê hdim
   have hbij : Bijective ê := by
@@ -79,7 +79,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
 
-theorem image_frontier_discCore_ZSP35
+theorem image_frontier_discCore
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Nc ∞) {T₀ : ℝ} (hT₀ : 0 < T₀)
     (Ψ : PartialDiffeomorph I3 I3 M Nc ∞) {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source)
     (hΨA : Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀}) :
@@ -99,7 +99,7 @@ section Match
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}
 
-theorem PointSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
+theorem PointSoulCoreSublevel.frontier_model_boundary (hA : IsClosed A) (h :
     PointSoulCoreSublevel Nc A) :
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
     (_ : FiniteDimensional ℝ F) (V : (Fin 0 → ℝ) → Type)
@@ -120,9 +120,9 @@ theorem PointSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h
       ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ ‖(Φ y).val‖ = 1 := by
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA,
-      image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
+      image_frontier_discCore D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-theorem CircleSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
+theorem CircleSoulCoreSublevel.frontier_model_boundary (hA : IsClosed A) (h :
     CircleSoulCoreSublevel Nc A) :
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
     (_ : FiniteDimensional ℝ F) (V : AddCircle (1 : ℝ) → Type)
@@ -144,9 +144,9 @@ theorem CircleSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (
           ‖(D.symm (Φ y).val).2‖ = T₀ := by
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA,
-      image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
+      image_frontier_discCore D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-theorem ProjectiveSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
+theorem ProjectiveSoulCoreSublevel.frontier_model_boundary (hA : IsClosed A) (h :
     ProjectiveSoulCoreSublevel Nc A) :
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
     (_ : CompactSpace B) (_ : T2Space B) (_ : ConnectedSpace B),
@@ -170,9 +170,9 @@ theorem ProjectiveSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed 
   obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
       Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
-      Ψ, hAs, hΨA, image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
+      Ψ, hAs, hΨA, image_frontier_discCore D hT₀ Ψ hA hAs hΨA, hrest⟩
 
-theorem KleinSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h :
+theorem KleinSoulCoreSublevel.frontier_model_boundary (hA : IsClosed A) (h :
     KleinSoulCoreSublevel Nc A) :
   ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B) (_ : IsManifold (𝓡 2) ∞ B)
     (_ : CompactSpace B) (_ : T2Space B) (_ : ConnectedSpace B),
@@ -194,7 +194,7 @@ theorem KleinSoulCoreSublevel.frontier_model_boundary_ZSP35 (hA : IsClosed A) (h
   obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
       Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
-      Ψ, hAs, hΨA, image_frontier_discCore_ZSP35 D hT₀ Ψ hA hAs hΨA, hrest⟩
+      Ψ, hAs, hΨA, image_frontier_discCore D hT₀ Ψ hA hAs hΨA, hrest⟩
 
 end Match
 

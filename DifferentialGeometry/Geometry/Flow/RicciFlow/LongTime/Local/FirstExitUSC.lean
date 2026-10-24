@@ -6,6 +6,8 @@ import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_abs_ricci_bound_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem exists_abs_ricci_bound {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : Icc a b ⊆ D.carrier) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ q ∈ Icc a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace ThreeModel z,
@@ -37,13 +39,13 @@ theorem exists_abs_ricci_bound_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeIn
   rw [← hquad]
   exact hbound q hq z (mem_univ z) ξ
 
-theorem edist_lt_near_left_P6L4 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem edist_lt_near_left {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a s₀ : ℝ} (has : a < s₀) (hreg : Icc a s₀ ⊆ D.regular) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (S.base.metric s₀) p q < X) :
     ∃ s₁ : ℝ, a ≤ s₁ ∧ s₁ < s₀ ∧
       ∀ s ∈ Icc s₁ s₀, riemannianEDistOf (S.base.metric s) p q < X := by
-  obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound_P6L4 S hS
+  obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound S hS
     (hreg.trans D.regular_subset)
   have hpde : ∀ r ∈ Icc a s₀, ∀ z : P.Carrier, ∀ v : TangentSpace ThreeModel z,
       HasDerivWithinAt (fun u => (S.base.metric u).inner z v v)

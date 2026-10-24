@@ -37,22 +37,22 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.exists_vertex_ball_of_connected_avoiding_split_disks
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.exists_vertex_ball_of_connected_avoiding_split_disks
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src)) {A : Set E3} (hA : IsConnected A)
     (hAN : A ⊆ ⋃ v, section34CompactVertexBallImage src f₁ v)
-    (hAE : ∀ e : Section34CompactEdgeIndex K K',
+    (hAE : ∀ e : CompactEdgeIndex K K',
       Disjoint A (section34CompactSplitDiskImage src f₁ e)) :
-    ∃ w : Section34CompactVertexIndex K K', A ⊆ section34CompactVertexBallImage src f₁ w := by
+    ∃ w : CompactVertexIndex K K', A ⊆ section34CompactVertexBallImage src f₁ w := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
   have hV : ∀ w, IsClosed (section34CompactVertexBallImage src f₁ w) :=
     fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed
   obtain ⟨p, hp⟩ := hA.nonempty
   obtain ⟨w, hpw⟩ := mem_iUnion.mp (hAN hp)
-  let U := ⋃ v ∈ {v : Section34CompactVertexIndex K K' | v ≠ w},
+  let U := ⋃ v ∈ {v : CompactVertexIndex K K' | v ≠ w},
     section34CompactVertexBallImage src f₁ v
   have hU : IsClosed U := (Set.toFinite _).isClosed_biUnion fun v _ => hV v
   have hcover : A ⊆ section34CompactVertexBallImage src f₁ w ∪ U := by
@@ -72,15 +72,15 @@ theorem Section34CompactCutFrame.exists_vertex_ball_of_connected_avoiding_split_
   · exact ⟨w, hw⟩
   · exact (Set.notMem_empty p (hdis ▸ ⟨hp, hpw, hU' hp⟩)).elim
 
-theorem Section34CompactCutFrame.exists_vertex_boundary_of_arc_avoiding_split_disks
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.exists_vertex_boundary_of_arc_avoiding_split_disks
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src)) {B : Set E3} {η : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B)
     (hBN : B ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-    (hBE : ∀ e : Section34CompactEdgeIndex K K',
+    (hBE : ∀ e : CompactEdgeIndex K K',
       Disjoint (B \ {η 0, η 1}) (section34CompactSplitDiskImage src f₁ e)) :
-    ∃ w : Section34CompactVertexIndex K K', B ⊆ section34CompactVertexBallImage srcBd f₁ w := by
+    ∃ w : CompactVertexIndex K K', B ⊆ section34CompactVertexBallImage srcBd f₁ w := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
   have hN : IsClosed (⋃ v, section34CompactVertexBallImage src f₁ v) :=
     isClosed_iUnion_of_finite fun v => (hcut.isPLCellOn_vertexBallImage hf₁ v).isCompact.isClosed

@@ -28,45 +28,27 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.CoordinateSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -80,7 +62,7 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem conorm_perturb_EDP6 {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
+theorem conorm_perturb {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
     {c ε : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
     (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
     ∃ W ∈ S, c - ε < inner ℝ (b W) ξ := by
@@ -95,7 +77,7 @@ theorem conorm_perturb_EDP6 {T : Type*} (S : Set T) (a b : T → EuclideanSpace 
   have h4 := (abs_le.mp h2).1
   linarith [hab W hW]
 
-theorem surjective_of_conorm_pos_EDP6 {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem surjective_of_conorm_pos {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
     (h : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W, 0 < inner ℝ (A W) ξ) :
     Function.Surjective A := by
@@ -111,12 +93,12 @@ theorem surjective_of_conorm_pos_EDP6 {V : Type*} [AddCommGroup V] [Module ℝ V
     Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self A W) hζK
   linarith
 
-theorem edp03_collar_mem_band_EDP6 {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 5 * Δ)
+theorem collar_mem_band {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 5 * Δ)
     (ht1 : 39 / 10 * Δ < t) (ht2 : t < 41 / 10 * Δ) :
     |η| ≤ 10 * Δ ∧ Δ / 10 ≤ t ∧ t ≤ 10 * Δ :=
   ⟨by linarith, by linarith, by linarith⟩
 
-theorem edp06_band_mem_band_EDP6 {Δ η t h : ℝ} (hΔ : 1 ≤ Δ) (hh : h ≤ 1 / 1000)
+theorem band_mem_band {Δ η t h : ℝ} (hΔ : 1 ≤ Δ) (hh : h ≤ 1 / 1000)
     (hη : |η| < 401 / 100 * Δ) (ht : |t - 4 * Δ| < h) :
     |η| ≤ 10 * Δ ∧ Δ / 10 ≤ t ∧ t ≤ 10 * Δ := by
   have h1 := (abs_lt.mp ht).1
@@ -136,7 +118,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem EdgeChart.collar_ratio_EDP6 {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g}
+theorem EdgeChart.collar_ratio {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g}
     {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ} (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F)
     {x : M} (hx : x ∈ ball c.center (100 * Δ)) (hη : |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ F x / ρ x) (hF2 : F x / ρ x ≤ 10 * Δ) :
@@ -144,7 +126,7 @@ theorem EdgeChart.collar_ratio_EDP6 {g : SmoothRiemannianMetric I M} {hEnorm : I
   obtain ⟨hq, -⟩ := c.collar x hx hη hF1 hF2
   exact hq
 
-theorem EdgeChart.collar_conorm_anchor_EDP6 {g : SmoothRiemannianMetric I M}
+theorem EdgeChart.collar_conorm_anchor {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm g} {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
     (c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F) (hγ : 0 < γ) (hγ1 : γ ≤ 1 / 100)
     (hβ1 : β ≤ 1 / 100000) {x : M} (hx : x ∈ ball c.center (100 * Δ)) (hη : |c.coord x| ≤ 10 * Δ)
@@ -155,8 +137,8 @@ theorem EdgeChart.collar_conorm_anchor_EDP6 {g : SmoothRiemannianMetric I M}
         (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ ∧
       9 / 10 < inner ℝ (mvfderiv (I := I)
         (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
-  have hq := c.collar_ratio_EDP6 hx hη hF1 hF2
-  obtain ⟨W, hW, hlow, -⟩ := c.collar_singular_margin_FAM hγ hγ1 hβ1 hx hη hF1 hF2 hy ξ hξ
+  have hq := c.collar_ratio hx hη hF1 hF2
+  obtain ⟨W, hW, hlow, -⟩ := c.collar_singular_margin hγ hγ1 hβ1 hx hη hF1 hF2 hy ξ hξ
   have hρx : 0 < ρ x := by linarith [hq.1]
   have hsc : inner ℝ (ρ x • mvfderiv (I := I)
       (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ =

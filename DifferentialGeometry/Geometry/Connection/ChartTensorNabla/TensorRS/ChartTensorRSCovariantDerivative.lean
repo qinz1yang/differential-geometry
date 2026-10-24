@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 noncomputable section
 

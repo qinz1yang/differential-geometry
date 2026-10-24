@@ -3,6 +3,7 @@ import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
 import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 namespace DifferentialGeometry.Topology
 
@@ -13,17 +14,13 @@ theorem nonempty_of_homotopyEquiv {X Y : Type*} [TopologicalSpace X] [Topologica
     [Nonempty Y] (e : X ≃ₕ Y) : Nonempty X :=
   ⟨e.invFun (Classical.arbitrary Y)⟩
 
-theorem simplyConnectedSpace_sphere {k : ℕ} (hk : 2 ≤ k) :
-    SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :=
-  simplyConnectedSpace_sphere_of_two_le hk
-
 theorem isChartDisk.simplyConnectedSpace_image_diskSphere {n : ℕ} (hn : 3 ≤ n) {M : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     {e : Disk n → M} (he : isChartDisk e) : SimplyConnectedSpace (e '' diskSphere n) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   have hk : 2 ≤ k := by omega
   obtain ⟨φ⟩ := he.nonempty_homeomorph_image_diskSphere
-  have := simplyConnectedSpace_sphere hk
+  have := simplyConnectedSpace_sphere_of_two_le hk
   exact φ.toHomotopyEquiv.simplyConnectedSpace
 
 theorem isPathConnected_compl_chartDisks {n : ℕ} (hn : 3 ≤ n) {M : Type*} [TopologicalSpace M]
@@ -112,7 +109,7 @@ theorem hcobordism_input_of_homotopy_sphere {n : ℕ} (hn : 3 ≤ n) {M : Type*}
       relHomologyVanishes ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M)
         (Subtype.val ⁻¹' (e₀ '' diskSphere n)) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  have := simplyConnectedSpace_sphere (by omega : 2 ≤ k + 1)
+  have := simplyConnectedSpace_sphere_of_two_le (by omega : 2 ≤ k + 1)
   have : SimplyConnectedSpace M := e.simplyConnectedSpace
   exact ⟨simplyConnectedSpace_compl_chartDisks hn h₀ h₁ hdisj,
     relHomologyVanishes_compl_chartDisks hn e h₀ h₁ hdisj⟩

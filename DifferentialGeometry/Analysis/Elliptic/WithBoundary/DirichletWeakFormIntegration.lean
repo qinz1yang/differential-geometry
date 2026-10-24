@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 noncomputable section
 
@@ -115,7 +116,7 @@ theorem dirichletWeakForm_eq_integral_adjoint
   have hΔ : Integrable (fun x => u.toFun x *
       ΔGWithBoundary (I := I_half n) h v.smooth v.interior_support x)
       (riemannianVolumeMeasure (I := I_half n) (M := M) h) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
       (u.smooth.continuous.mul
         (Δ_g_with_boundary_continuous (I := I_half n) h v.smooth v.interior_support))
       (HasCompactSupport.of_compactSpace _)
@@ -123,7 +124,7 @@ theorem dirichletWeakForm_eq_integral_adjoint
       (tangentSectionAction (I := I_half n) X v.toFun x +
         divergence (I := I_half n) (leviCivitaConnectionOfMetric (I := I_half n) h) X x *
           v.toFun x)) (riemannianVolumeMeasure (I := I_half n) (M := M) h) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
       (u.smooth.continuous.mul
         ((tangentSectionAction_continuous_of_interior_support X v.smooth v.interior_support).add
           ((leviCivita_divergence_contMDiff h X).continuous.mul v.smooth.continuous)))
@@ -141,7 +142,7 @@ theorem dirichletWeakForm_eq_integral_adjoint
     ring
   have hm : Integrable (fun x => u.toFun x * v.toFun x)
       (riemannianVolumeMeasure (I := I_half n) (M := M) h) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
       (u.smooth.continuous.mul v.smooth.continuous) (HasCompactSupport.of_compactSpace _)
   have hsub := integral_sub (hΔ.sub hX) (hm.const_mul a)
   simp only [Pi.sub_apply] at hsub

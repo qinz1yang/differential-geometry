@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
+theorem ZeroModelFamilyOn.shell_rank {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
         [SigmaCompactSpace M] [ConnectedSpace M] (g : SmoothRiemannianMetric I3 M),
@@ -38,7 +38,7 @@ theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h�
         dist c q ≤ 10 * (F.zero c hc).radius →
         @HasEuclideanSplitting.{0, 0} M (mM.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1 (β 1) ∧
           @splittingRank.{0, 0} M (mM.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0 := by
-  refine Exists.elim (ZeroModelFamilyOn.shell_split_BZ1 hβ hβone) fun δ' hδ'Λ' => ?_
+  refine Exists.elim (Collapse.ZeroModelFamilyOn.shell_split hβ hβone) fun δ' hδ'Λ' => ?_
   refine Exists.elim hδ'Λ' fun Λ' hδ'Λ'h => ?_
   have h := hδ'Λ'h.2.2
   refine ⟨δ', Λ', hδ'Λ'h.1, hδ'Λ'h.2.1, ?_⟩
@@ -52,7 +52,7 @@ theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h�
     (by norm_num) hs
   omega
 
-theorem ZeroModelFamilyOn.adapted_value_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
+theorem ZeroModelFamilyOn.adapted_value {β : ℕ → ℝ} (hβ : 0 < β 1) {ζ : ℝ}
     (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T3Space M]
@@ -75,7 +75,7 @@ theorem ZeroModelFamilyOn.adapted_value_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) 
           |lam * ((F.zero c hc).radial x - (F.zero c hc).radial q)| ≤
             (1 + ζ) * @dist M ((mM.rescale ((F.zero c hc).radius)⁻¹
               (inv_pos.mpr (F.zero c hc).radius_pos)).rescale lam hlam).toDist x q := by
-  refine Exists.elim (ZeroModelFamilyOn.adapted_BZ1 hβ hβζ hζone) fun ε hεδ'Λ' => ?_
+  refine Exists.elim (Collapse.ZeroModelFamilyOn.adapted hβ hβζ hζone) fun ε hεδ'Λ' => ?_
   refine Exists.elim hεδ'Λ' fun δ' hεδ'Λ'h => ?_
   refine Exists.elim hεδ'Λ'h fun Λ' hεδ'Λ'h' => ?_
   have h := hεδ'Λ'h'.2.2.2.2

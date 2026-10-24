@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvJ10AdaptDJ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthExtendCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10CeilP6JG
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem drvSlots_K_of_J10_DJ
+theorem exists_isTracedRegion_and_depthExtendable_of_crossingDepth
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -142,21 +143,21 @@ theorem drvSlots_K_of_J10_DJ
           M * R (σs i)) →
       DepthExtendable (fun n => (K n).toHistory) σ yK R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) := by
-  have hceilQ := hceilQ_of_firstExit_sep_P6JG (eps := eps) (C1' := C1') (C2' := C2')
+  have hceilQ := forall_scalar_ceil_of_firstExit_sep (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') (Cg := Cg) hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT
     hsmall hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX
     hOldX hcanX hDmX haccX hmX hsepX hfinX
-  have hextE := crossingDepthHI_extend_noJ10_CXJP hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+  have hextE := depthExtendable_add_of_crossingTracedHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar
     hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
     hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
   refine ⟨Ctime' * Real.toNNReal (max Cg 1) + Ctime' * Real.toNNReal (max Cg 1),
-    hsurvive_K_of_eventPrefix_DJ hHsK hσ hysK ?_,
-    hextend_K_of_eventPrefix_DJ hHsK hσ hysK (hextend_lower_P6JG Hs ts ys R hR hextE)⟩
+    hsurvive_K_of_eventPrefix hHsK hσ hysK ?_,
+    hextend_K_of_eventPrefix hHsK hσ hysK (hextend_lower Hs ts ys R hR hextE)⟩
   intro A T Q hA hT hQ hstep
-  exact RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
+  exact RetainedCoreHistory.hsurvive_no (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys
-    hRn hRlim (le_max_right _ _) (hceilQ Q hQ) A T hA hT (sideCond_noJ10_P6JG hQ hT hstep)
+    hRn hRlim (le_max_right _ _) (hceilQ Q hQ) A T hA hT (sideCond_no hQ hT hstep)
 
 end ObservedHistory
 

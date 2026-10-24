@@ -125,7 +125,7 @@ theorem exists_orientedDiffeomorph_finiteConnectedSum_cappedCutPieceSummands
       (forall₂_self (fun A =>
         ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl A.toClosedOrientedManifold⟩) K))
 
-def cutComponentPieceAssembly (S : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
+def cutComponentPiece (S : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   ∀ (C : ConnectedComponents M.Carrier), E.cutIndices C ≠ ∅ → ∃ b : ℕ,
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (M.component C).toClosedOrientedManifold
@@ -134,15 +134,15 @@ def cutComponentPieceAssembly (S : ConnectedClosedOrientedManifold.{u} 3) : Prop
 
 theorem cutComponentPieceAssembly_of_cutComponentPieceGluing
     (S : ConnectedClosedOrientedManifold.{u} 3) (h : E.cutComponentPieceGluing S) :
-    E.cutComponentPieceAssembly S := by
+    E.cutComponentPiece S := by
   intro C hC
   obtain ⟨b, ⟨ρ⟩⟩ := h C hC
   obtain ⟨σ⟩ := E.exists_orientedDiffeomorph_finiteConnectedSum_cappedCutPieceSummands C
     (List.replicate b S)
   exact ⟨b, ⟨ρ.trans σ.symm⟩⟩
 
-theorem cutComponentPieceGluing_of_cutComponentPieceAssembly
-    (S : ConnectedClosedOrientedManifold.{u} 3) (h : E.cutComponentPieceAssembly S) :
+theorem cutComponentPieceGluing_of_cutComponentPiece
+    (S : ConnectedClosedOrientedManifold.{u} 3) (h : E.cutComponentPiece S) :
     E.cutComponentPieceGluing S := by
   intro C hC
   obtain ⟨b, ⟨ρ⟩⟩ := h C hC
@@ -152,14 +152,14 @@ theorem cutComponentPieceGluing_of_cutComponentPieceAssembly
 
 theorem cutComponentPieceAssembly_iff_cutComponentPieceGluing
     (S : ConnectedClosedOrientedManifold.{u} 3) :
-    E.cutComponentPieceAssembly S ↔ E.cutComponentPieceGluing S :=
-  ⟨E.cutComponentPieceGluing_of_cutComponentPieceAssembly S,
+    E.cutComponentPiece S ↔ E.cutComponentPieceGluing S :=
+  ⟨E.cutComponentPieceGluing_of_cutComponentPiece S,
     E.cutComponentPieceAssembly_of_cutComponentPieceGluing S⟩
 
-theorem sphericalSummandCompletion_of_cutComponentPieceAssembly
+theorem sphericalSummandCompletion_of_cutComponentPiece
     (S : ConnectedClosedOrientedManifold.{u} 3) (C : ConnectedComponents M.Carrier)
     (hinj : Function.Injective (E.cappedFactor C)) (hC : E.cutIndices C ≠ ∅)
-    (h : E.cutComponentPieceAssembly S) : ∃ b : ℕ,
+    (h : E.cutComponentPiece S) : ∃ b : ℕ,
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (M.component C).toClosedOrientedManifold
         (finiteConnectedSum (E.canonicalEnumeration C ++
@@ -170,21 +170,21 @@ theorem sphericalSummandCompletion_of_cutComponentPieceAssembly
 theorem cutComponentPieceAssembly_iff_sphericalSummandCompletion
     (S : ConnectedClosedOrientedManifold.{u} 3)
     (hinj : ∀ C : ConnectedComponents M.Carrier, Function.Injective (E.cappedFactor C)) :
-    E.cutComponentPieceAssembly S ↔ E.sphericalSummandCompletion S :=
+    E.cutComponentPiece S ↔ E.sphericalSummandCompletion S :=
   (E.cutComponentPieceAssembly_iff_cutComponentPieceGluing S).trans
     (E.sphericalSummandCompletion_iff_cutComponentPieceGluing S hinj).symm
 
 theorem cutComponentPieceAssembly_of_cutSphericalGraphSumRealization
     (S : ConnectedClosedOrientedManifold.{u} 3)
     (hinj : ∀ C : ConnectedComponents M.Carrier, Function.Injective (E.cappedFactor C))
-    (h : E.cutSphericalGraphSumRealization S) : E.cutComponentPieceAssembly S :=
+    (h : E.cutSphericalGraphSumRealization S) : E.cutComponentPiece S :=
   (E.cutComponentPieceAssembly_iff_cutComponentPieceGluing S).mpr
     (E.cutComponentPieceGluing_of_cutSphericalGraphSumRealization S hinj h)
 
 theorem cutSphericalGraphSumRealization_of_cutComponentPieceAssembly_of_exponentDetermined
     (S : ConnectedClosedOrientedManifold.{u} 3)
     (hinj : ∀ C : ConnectedComponents M.Carrier, Function.Injective (E.cappedFactor C))
-    (h : E.cutComponentPieceAssembly S) (hdet : E.sphericalSummandExponentDetermined S) :
+    (h : E.cutComponentPiece S) (hdet : E.sphericalSummandExponentDetermined S) :
     E.cutSphericalGraphSumRealization S :=
   E.cutSphericalGraphSumRealization_of_cutComponentPieceGluing_of_exponentDetermined S hinj
     ((E.cutComponentPieceAssembly_iff_cutComponentPieceGluing S).mp h) hdet
@@ -192,11 +192,11 @@ theorem cutSphericalGraphSumRealization_of_cutComponentPieceAssembly_of_exponent
 theorem cutComponentPieceAssembly_of_forall_cutIndices_eq_empty
     (S : ConnectedClosedOrientedManifold.{u} 3)
     (h : ∀ C : ConnectedComponents M.Carrier, E.cutIndices C = ∅) :
-    E.cutComponentPieceAssembly S :=
+    E.cutComponentPiece S :=
   fun C hC => absurd (h C) hC
 
 theorem cutComponentPieceAssembly_of_isEmpty_index [IsEmpty E.tubes.Index]
-    (S : ConnectedClosedOrientedManifold.{u} 3) : E.cutComponentPieceAssembly S :=
+    (S : ConnectedClosedOrientedManifold.{u} 3) : E.cutComponentPiece S :=
   E.cutComponentPieceAssembly_of_forall_cutIndices_eq_empty S
     fun C => E.cutIndices_eq_empty_of_isEmpty_index C
 
@@ -204,7 +204,7 @@ theorem cutComponentPieceAssembly_iff_of_orientedDiffeomorph
     {S S' : ConnectedClosedOrientedManifold.{u} 3}
     (h : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       S.toClosedOrientedManifold S'.toClosedOrientedManifold)) :
-    E.cutComponentPieceAssembly S ↔ E.cutComponentPieceAssembly S' :=
+    E.cutComponentPiece S ↔ E.cutComponentPiece S' :=
   (E.cutComponentPieceAssembly_iff_cutComponentPieceGluing S).trans
     ((E.cutComponentPieceGluing_iff_of_orientedDiffeomorph h).trans
       (E.cutComponentPieceAssembly_iff_cutComponentPieceGluing S').symm)
@@ -430,7 +430,7 @@ theorem cutComponentPieceAssembly_of_singleTube_dichotomy
         Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
           (M.component C).toClosedOrientedManifold
           (finiteConnectedSum (E.cappedCutPieceSummands C)).toClosedOrientedManifold)) :
-    E.cutComponentPieceAssembly S := by
+    E.cutComponentPiece S := by
   intro C hC
   obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hC
   have h1 := hcard C hC

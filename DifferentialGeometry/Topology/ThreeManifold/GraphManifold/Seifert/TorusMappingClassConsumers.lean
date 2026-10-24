@@ -20,12 +20,12 @@ theorem isotopic_iff_torusMatrix_eq_unconditional
     IsotopicDiffeomorph φ ψ ↔ torusMatrix φ = torusMatrix ψ :=
   isotopic_iff_torusMatrix_eq torusMappingClassLinear_holds
 
-theorem moveMerge_unconditional : MoveMerge.{u} :=
+theorem moveMerge : MoveMerge.{u} :=
   moveMerge' torusMappingClassLinear_holds
 
 theorem progress_of_split_of_terminal (hS : MoveSplit.{u}) (hT : MoveTerminal.{u}) :
     Progress.{u} :=
-  progress_of_moves moveMerge_unconditional hS moveAbsorb hT
+  progress_of_moves moveMerge hS moveAbsorb hT
 
 theorem seifertRefinement_of_elementarizeClosed_of_split_of_terminal
     (hE : ElementarizeClosed.{u}) (hS : MoveSplit.{u}) (hT : MoveTerminal.{u}) :
@@ -53,14 +53,14 @@ theorem exists_hasLinearSeams_unconditional (E : ElementaryPresentation W) :
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem exists_solidExtension_of_meridianStabilizer_unconditional
+theorem exists_solidExtension_of_meridianStabilizer
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hf : torusUnit f • meridianSlope = meridianSlope) :
     ∃ D : (UnitDisc.{0} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), (𝓡∂ 2).prod (𝓡 1)⟯
         UnitDisc.{0} × Circle,
       ∀ t v : Circle, D (fillingDiscBoundary t, v) =
         (fillingDiscBoundary (f (t, v)).1, (f (t, v)).2) :=
-  exists_solidExtension_of_meridianStabilizer torusMappingClassLinear_holds f hf
+  Seifert.exists_solidExtension_of_meridianStabilizer torusMappingClassLinear_holds f hf
 
 theorem exists_fillingSelectedCharts_unconditional
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
@@ -82,7 +82,7 @@ theorem exists_fillingProductDiffeomorph_unconditional
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) :=
   exists_fillingProductDiffeomorph torusMappingClassLinear_holds E j b h hk3
 
-theorem exists_fillingProduct_of_hostKind_eq_three_unconditional
+theorem exists_fillingProduct_of_hostKind_eq_three
     (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) :
@@ -92,7 +92,7 @@ theorem exists_fillingProduct_of_hostKind_eq_three_unconditional
   E.exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear
     torusMappingClassLinear_holds j b h hk3
 
-theorem exists_planarBase_diffeomorph_merge_unconditional
+theorem exists_planarBase_diffeomorph_merge
     (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
@@ -106,7 +106,7 @@ theorem exists_planarBase_diffeomorph_merge_unconditional
   E.exists_planarBase_diffeomorph_merge_of_torusMappingClassLinear
     torusMappingClassLinear_holds j b h hf
 
-theorem exists_merge_of_selfSeamFree_unconditional
+theorem exists_merge_of_selfSeamFree
     (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
@@ -201,11 +201,7 @@ theorem goodBlockUnionGeometry_or_closedSmallBlock_unconditional
         Nonempty (SeifertBlock (NoCuts.carrier Q) d) :=
   goodBlockUnionGeometry_or_closedSmallBlock torusMappingClassLinear_holds hA hC Q hQ
 
-theorem goodBlockUnionGeometry_unconditional (hA : FilledPantsBlockGeometry.{u})
-    (hC : ClosedTriangleBlockGeometry.{u}) : GoodBlockUnionGeometry.{u} :=
-  goodBlockUnionGeometry torusMappingClassLinear_holds hA hC
-
-theorem exists_meridianPreserving_solidTorusDiffeomorph_unconditional
+theorem exists_meridianPreserving_solidTorusDiffeomorph
     (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hμ : torusUnit φ • meridianSlope = meridianSlope) :
     ∃ (F : solidTorusSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidTorusSet.{u}) (δ : ℝ),
@@ -214,7 +210,7 @@ theorem exists_meridianPreserving_solidTorusDiffeomorph_unconditional
   exists_meridianPreserving_solidTorusDiffeomorph_of_mappingClassLinear
     torusMappingClassLinear_holds φ hμ
 
-theorem SolidTorusPiece.exists_comparison_germ_unconditional
+theorem SolidTorusPiece.exists_comparison_germ
     {W : CompactCarrier.{u}} {T : TorusPresentation W} {i : Fin T.components.count}
     {V : CompactCarrier.{v}} {E : TorusPresentation V} {l : Fin E.components.count}
     (P : SolidTorusPiece T i) (Q : SolidTorusPiece E l)
@@ -226,7 +222,7 @@ theorem SolidTorusPiece.exists_comparison_germ_unconditional
         H (T.pieceCollar i (P.port 0) p) = E.pieceCollar l (Q.port 0) (φ p.1, p.2) :=
   P.exists_comparison_germ_of_mappingClassLinear torusMappingClassLinear_holds Q φ hμ
 
-theorem exists_primitiveFillingComparison_unconditional
+theorem exists_primitiveFillingComparison
     {W W' : CompactCarrier.{u}} {n r : ℕ}
     (B : PrimitiveFillingPresentation W n r) (B' : PrimitiveFillingPresentation W' n r)
     (ψ : Fin r ⊕ Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
@@ -268,7 +264,7 @@ theorem exists_primitiveFillingComparison_unconditional
   exists_primitiveFillingComparison_of_mappingClassLinear torusMappingClassLinear_holds
     B B' ψ h ho δ₀ hδ₀ hδ₀1 hgerm hslope
 
-theorem exists_collarFillingDiffeomorph_unconditional
+theorem exists_collarFillingDiffeomorph
     {W W' : CompactCarrier.{u}} {d : SeifertData}
     (B : SeifertBlock W d) (B' : SeifertBlock W' d) (hport : B.port = B'.port)
     (ho : (B.product.pieceDiffeomorph B'.product).preservesOrientation

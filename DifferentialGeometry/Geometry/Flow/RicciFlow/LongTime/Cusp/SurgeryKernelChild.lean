@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem injective_clopen_subtype_CPD2 {Y : Type*} [TopologicalSpace Y] (S : Set Y)
+theorem injective_clopen_subtype {Y : Type*} [TopologicalSpace Y] (S : Set Y)
     (hS : IsClopen S) (x : S) :
     Function.Injective (FundamentalGroup.map (subsetToAmbient S) x) := by
   classical
@@ -36,18 +37,18 @@ section Child
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-theorem isClopen_component_CPD2 (c : ConnectedComponents Q.Carrier) :
+theorem isClopen_component (c : ConnectedComponents Q.Carrier) :
     IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
   have : LocallyConnectedSpace Q.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
   have : DiscreteTopology (ConnectedComponents Q.Carrier) := inferInstance
   exact (isClopen_discrete ({c} : Set (ConnectedComponents Q.Carrier))).preimage
     ConnectedComponents.continuous_coe
 
-def childCoreToQ_CPD2 (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
+def childCoreToQ (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
   ⟨fun y => (E.childCoreInclusion c y).1,
     continuous_subtype_val.comp (E.childCoreInclusion c).continuous⟩
 
-theorem injective_childCoreInclusion_CPD2 (c : ConnectedComponents Q.Carrier)
+theorem injective_childCoreInclusion (c : ConnectedComponents Q.Carrier)
     (x : E.ChildCore c) :
     Function.Injective (FundamentalGroup.map (E.childCoreInclusion c) x) := by
   classical
@@ -65,7 +66,7 @@ theorem injective_childCoreInclusion_CPD2 (c : ConnectedComponents Q.Carrier)
     E.childCoreInclusionRestrict c (E.range_childCoreInclusion_subset_childCoreNeighborhood c hr1)
   have hU : Function.Injective (FundamentalGroup.map
       (subsetToAmbient (E.childCoreNeighborhood c r)) (j x)) :=
-    injective_of_thin_overlap_CPD2 (E.childCoreNeighborhood c r)
+    injective_of_thin_overlap (E.childCoreNeighborhood c r)
       (⋃ b : E.ChildCapBoundary c, E.childCapInterior c b)
       (E.isOpen_childCoreNeighborhood c r)
       (isOpen_iUnion fun b => E.isOpen_childCapInterior c b)
@@ -79,14 +80,14 @@ theorem injective_childCoreInclusion_CPD2 (c : ConnectedComponents Q.Carrier)
     injective_fundamentalGroup_map_of_leftInverse _
       (E.childCoreNeighborhoodRetraction c hr hr1)
       (fun y => E.childCoreNeighborhoodRetraction_childCoreInclusion c hr hr1 y) x
-  exact injective_comp_CPD2 j (subsetToAmbient (E.childCoreNeighborhood c r)) x hH hU
+  exact injective_comp j (subsetToAmbient (E.childCoreNeighborhood c r)) x hH hU
 
-theorem injective_childCoreToQ_CPD2 (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
-    Function.Injective (FundamentalGroup.map (childCoreToQ_CPD2 E c) x) := by
-  have h1 := injective_childCoreInclusion_CPD2 E c x
-  have h2 := injective_clopen_subtype_CPD2 {y : Q.Carrier | ConnectedComponents.mk y = c}
-    (isClopen_component_CPD2 c) (E.childCoreInclusion c x)
-  exact injective_comp_CPD2 (E.childCoreInclusion c)
+theorem injective_childCoreToQ (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
+    Function.Injective (FundamentalGroup.map (childCoreToQ E c) x) := by
+  have h1 := injective_childCoreInclusion E c x
+  have h2 := injective_clopen_subtype {y : Q.Carrier | ConnectedComponents.mk y = c}
+    (isClopen_component c) (E.childCoreInclusion c x)
+  exact injective_comp (E.childCoreInclusion c)
     (subsetToAmbient {y : Q.Carrier | ConnectedComponents.mk y = c}) x h1 h2
 
 end Child

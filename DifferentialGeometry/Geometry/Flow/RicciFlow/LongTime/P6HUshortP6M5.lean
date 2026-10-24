@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.IncomingSlab.scalar_le_of_reciprocal_window_P6M5
+theorem OrientedThreeStage.IncomingSlab.scalar_le_of_reciprocal_window
     {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.IncomingSlab a b) {C : ℝ≥0} {q A B' s v : ℝ}
     (hq : 0 < q) (z : P.Carrier)
     (hbound : ∀ t ∈ Ioo a b, q < G.flow.scalar t z →
@@ -36,7 +37,7 @@ theorem OrientedThreeStage.IncomingSlab.scalar_le_of_reciprocal_window_P6M5
     linarith
   exact (le_max_right _ _).trans ((inv_le_inv₀ hB' hms).mp hlow)
 
-theorem OrientedThreeStage.IncomingSlab.scalar_le_two_mul_window_P6M5
+theorem OrientedThreeStage.IncomingSlab.scalar_le_two_mul_window
     {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.IncomingSlab a b) {C : ℝ≥0}
     {q C₀ Q B s v : ℝ} (hq : 0 < q) (z : P.Carrier)
     (hbound : ∀ t ∈ Ioo a b, q < G.flow.scalar t z →
@@ -45,7 +46,7 @@ theorem OrientedThreeStage.IncomingSlab.scalar_le_two_mul_window_P6M5
     (hs : s ∈ Ioo a b) (hv : v ∈ Ioo a b) (hsv : s ≤ v) (hsB : v - B / Q ≤ s)
     (hend : G.flow.scalar v z ≤ C₀ * Q) : G.flow.scalar s z ≤ 2 * (C₀ * Q) := by
   have hCQ : 0 < C₀ * Q := mul_pos hC₀ hQ
-  refine G.scalar_le_of_reciprocal_window_P6M5 hq z hbound hqA (by positivity) hs hv hend ?_
+  refine G.scalar_le_of_reciprocal_window hq z hbound hqA (by positivity) hs hv hend ?_
   have h1 : (C : ℝ) * |v - s| ≤ C * (B / Q) := by
     apply mul_le_mul_of_nonneg_left _ C.2
     rw [abs_of_nonneg (sub_nonneg.mpr hsv)]
@@ -59,13 +60,13 @@ theorem OrientedThreeStage.IncomingSlab.scalar_le_two_mul_window_P6M5
   rw [h2]
   exact h1.trans h3
 
-theorem RetainedCoreHistory.hder_of_eventSlabsDerivative_P6M5 (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.hder_of_eventSlabsDerivative (K : RetainedCoreHistory.{u})
     {Ctime : ℝ≥0} {q : ℝ} (h : K.EventSlabsDerivative Ctime q (Fin.last K.eventCount))
     (j' : Fin K.eventCount) :
     (K.toHistory.event j').incoming.DerivativeBoundBefore Ctime q (K.toHistory.time j'.succ) :=
   h j' (Fin.castSucc_lt_last j')
 
-def ObservedHistory.HUshort_P6M5 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.HUshort (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -99,7 +100,7 @@ def ObservedHistory.HUshort_P6M5 (Kh : ℕ → ObservedHistory.{u})
           C₀ * ((Kh n).event j').incoming.flow.scalar v w →
       ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         (Kh n).time j'.castSucc < s →
-        ObservedHistory.ExitGuard_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
+        Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
         ∀ z : ((Kh n).stage j'.castSucc).Carrier,
           riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
               ENNReal.ofReal
@@ -107,7 +108,7 @@ def ObservedHistory.HUshort_P6M5 (Kh : ℕ → ObservedHistory.{u})
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w
 
-theorem ObservedHistory.HUshort_of_HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.has_short_scalar_control_of_has_scalar_control (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -115,8 +116,8 @@ theorem ObservedHistory.HUshort_of_HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (Ctime : ℝ≥0) (C₀ B : ℝ)
-    (h : ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
-    ObservedHistory.HUshort_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B := by
+    (h : Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    Topology.ObservedHistory.HUshort Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B := by
   intro _ _ _ Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨C, hC, hev⟩ := h Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨C, hC, hev.mono ?_⟩
@@ -125,7 +126,7 @@ theorem ObservedHistory.HUshort_of_HU_P6M5 (Kh : ℕ → ObservedHistory.{u})
   exact hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2
       w hwseed hwnear hRw x hx s hs1 hsv hs3 hg z hz
 
-theorem ObservedHistory.HU_P6M5_of_short_P6M5 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.has_scalar_control_of_has_short_scalar_control_and_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -133,7 +134,7 @@ theorem ObservedHistory.HU_P6M5_of_short_P6M5 (Kh : ℕ → ObservedHistory.{u})
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (Ctime : ℝ≥0) (C₀ B : ℝ) (hB : 0 ≤ B) (hC₀ : 0 < C₀) (hbud : 2 * Ctime * C₀ * B ≤ 1)
-    (hshort : ObservedHistory.HUshort_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B)
+    (hshort : Topology.ObservedHistory.HUshort Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B)
     (htop : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
       ∀ᶠ n in atTop,
     ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
@@ -157,7 +158,7 @@ theorem ObservedHistory.HU_P6M5_of_short_P6M5 (Kh : ℕ → ObservedHistory.{u})
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
         ((Kh n).event j').incoming.flow.scalar v x ≤
           C₀ * ((Kh n).event j').incoming.flow.scalar v w) :
-    ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
+    Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
   intro Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨C, hC, hev⟩ := hshort hB hC₀ hbud Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨C, hC, ?_⟩
@@ -168,7 +169,7 @@ theorem ObservedHistory.HU_P6M5_of_short_P6M5 (Kh : ℕ → ObservedHistory.{u})
       w hwseed hwnear hRw x hx (ht j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2
       w hwseed hwnear hRw x hx) s hs1 hsv hs3 hg z hz
 
-theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.HUshort_of_time_space (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -204,14 +205,14 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
           C₀ * ((Kh n).event j').incoming.flow.scalar v w →
       ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         (Kh n).time j'.castSucc < s →
-        ObservedHistory.ExitGuard_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
+        Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
         ∀ z : ((Kh n).stage j'.castSucc).Carrier,
           riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
               ENNReal.ofReal
                 (1 / Real.sqrt (Cb * ((Kh n).event j').incoming.flow.scalar v w)) →
             ((Kh n).event j').incoming.flow.scalar v z ≤
               5 / 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w)) :
-    ObservedHistory.HUshort_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B := by
+    Topology.ObservedHistory.HUshort Kh Tn aSeed σ haT hsT has pT seedTrace y R L Ctime C₀ B := by
   intro _ hC₀ hbud Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨Cb, hCb, hev⟩ := hspace Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨max Cb (4 * C₀), le_max_of_le_left hCb, ?_⟩
@@ -254,7 +255,7 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
         (4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w))⁻¹ := by
     rw [h2]
     exact h1.trans h3
-  have htime := ((Kh n).event j').incoming.scalar_le_of_reciprocal_window_P6M5 (hqpos n) z
+  have htime := ((Kh n).event j').incoming.scalar_le_of_reciprocal_window (hqpos n) z
     (fun t ht hqt => hder n j' z t ht hqt) hqA
     (by positivity : 0 < 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w)) hsb hvb hend hlt
   have hmax := mul_le_mul_of_nonneg_right (le_max_right Cb (4 * C₀)) hQ.le

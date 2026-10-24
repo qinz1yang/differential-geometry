@@ -27,11 +27,11 @@ local instance diskCharts_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCe
 local instance diskSmooth_ASML1d : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance ballChartsSucc_ASML1d :
+local instance ballChartsSucc :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance diskChartsSucc_ASML1d :
+local instance diskChartsSucc :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 

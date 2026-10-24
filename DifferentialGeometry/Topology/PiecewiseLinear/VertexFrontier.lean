@@ -20,13 +20,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.frontier_eventually_eq_vertex_pair
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.frontier_eventually_eq_vertex_pair
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (a b : Section34VertexIndex 𝒦 𝒦') {x : M₂}
+    (a b : VertexIndex 𝒦 𝒦') {x : M₂}
     (hx : x ∈ ⋃ w, section34VertexBallImage src f₁ w)
     (hother : ∀ w, w ≠ a → w ≠ b → x ∉ section34VertexBallImage src f₁ w) :
     ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ w, section34VertexBallImage src f₁ w) ↔
@@ -43,12 +43,12 @@ theorem Section34CutFrame.frontier_eventually_eq_vertex_pair
     hO hxO hfin a b hother
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.frontier_eventually_eq_vertexBallBoundary
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.frontier_eventually_eq_vertexBallBoundary
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (w : Section34VertexIndex 𝒦 𝒦') {x : M₂}
+    (w : VertexIndex 𝒦 𝒦') {x : M₂}
     (hxw : x ∈ section34VertexBallImage src f₁ w)
-    (hxE : ∀ e : Section34EdgeIndex 𝒦 𝒦', x ∉ section34SplitDiskImage src f₁ e) :
+    (hxE : ∀ e : EdgeIndex 𝒦 𝒦', x ∉ section34SplitDiskImage src f₁ e) :
     ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ v, section34VertexBallImage src f₁ v) ↔
       y ∈ section34VertexBallImage srcBd f₁ w := by
   have hlocal := hcut.frontier_eventually_eq_vertex_pair hf₁ w w
@@ -59,16 +59,16 @@ theorem Section34CutFrame.frontier_eventually_eq_vertexBallBoundary
   simpa only [union_self, ← (hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_eq_frontier]
     using hlocal
 
-theorem Section34CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (e : Section34EdgeIndex 𝒦 𝒦') :
+    (e : EdgeIndex 𝒦 𝒦') :
     section34SplitDiskImage srcBd f₁ e ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨a, b, -, heab, heq⟩ := hends e
   obtain ⟨Bd, hpair⟩ := hcut.exists_vertex_pair_cell hf₁ a b e heq.symm
-  have hN (w : Section34VertexIndex 𝒦 𝒦') :
+  have hN (w : VertexIndex 𝒦 𝒦') :
       src (.vertexBall w) ⊆ section34CutNeighborhood src :=
     subset_iUnion (fun w => src (.vertexBall w)) w
   have hinter : section34VertexBallImage src f₁ a ∩ section34VertexBallImage src f₁ b =
@@ -92,17 +92,17 @@ theorem Section34CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
     · exact hwb hw)
   exact hlocal.self_of_nhds.mpr (hfr hx)
 
-theorem Section34CutFrame.splitDiskImage_sdiff_subset_interior_vertexBallImages
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.splitDiskImage_sdiff_subset_interior_vertexBallImages
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (e : Section34EdgeIndex 𝒦 𝒦') :
+    (e : EdgeIndex 𝒦 𝒦') :
     section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
       interior (⋃ w, section34VertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨a, b, -, -, heq⟩ := hends e
   obtain ⟨Bd, hpair⟩ := hcut.exists_vertex_pair_cell hf₁ a b e heq.symm
-  have hN (w : Section34VertexIndex 𝒦 𝒦') :
+  have hN (w : VertexIndex 𝒦 𝒦') :
       src (.vertexBall w) ⊆ section34CutNeighborhood src :=
     subset_iUnion (fun w => src (.vertexBall w)) w
   have hinter : section34VertexBallImage src f₁ a ∩ section34VertexBallImage src f₁ b =

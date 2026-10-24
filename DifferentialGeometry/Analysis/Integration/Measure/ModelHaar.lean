@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 open MeasureTheory Set Bundle Manifold DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff

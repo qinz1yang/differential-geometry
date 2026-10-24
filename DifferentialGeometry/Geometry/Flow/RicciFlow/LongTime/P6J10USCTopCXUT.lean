@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,13 +14,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem edist_lt_near_left_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem edist_lt_near_left_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (G.flow.base.metric b) p q < X) :
     ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.base.metric s) p q < X := by
   have hcar : Icc a b ⊆ (RealTimeInterval.closed a b G.lt.le).carrier := subset_rfl
   have hreg : Ioo a b ⊆ (RealTimeInterval.closed a b G.lt.le).regular := subset_rfl
-  obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound_P6L4 G.flow G.equation (a := a) (b := b) hcar
+  obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound G.flow G.equation (a := a) (b := b) hcar
   have hpde := metricPDE_Icc G.flow G.equation hcar hreg
   have hd : riemannianEDistOf (G.flow.base.metric b) p q ≠ ⊤ := ne_top_of_lt hX
   have hcont : Continuous fun s : ℝ => ENNReal.ofReal (Real.exp (K * |s - b|)) :=
@@ -39,25 +40,25 @@ theorem edist_lt_near_left_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : �
   rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hs.2)]
   linarith only [h2, hε]
 
-theorem hUSCtop_of_closedSlab_CXUT {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem hUSCtop_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)
     (h : riemannianEDistOf (G.flow.base.metric σ) p q < X') :
     ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ σ, riemannianEDistOf (G.flow.base.metric s') p q < X' := by
   subst hσ
-  exact edist_lt_near_left_closedSlab_CXUT G p q h
+  exact edist_lt_near_left_closedSlab G p q h
 
 namespace ObservedHistory
 
-theorem hUSCtop_of_finalClosedSlab_CXUT (H : ObservedHistory.{u})
+theorem hUSCtop_of_finalClosedSlab (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) :
     (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
       riemannianEDistOf ((H.finalSlab hfT).flow.base.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
         riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s') p q < X' :=
-  fun hσ hfT p q X' h => hUSCtop_of_closedSlab_CXUT (H.finalSlab hfT) hσ p q X' h
+  fun hσ hfT p q X' h => hUSCtop_of_closedSlab (H.finalSlab hfT) hσ p q X' h
 
-theorem exists_top_ceiling_general_CXUT :
+theorem exists_top_ceiling_general :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
@@ -120,13 +121,13 @@ theorem exists_top_ceiling_general_CXUT :
           (A.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
             (KH.toHistory.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_top_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_top_ceiling.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 KH Tn aSeed a σ haT pT r hsmall hclock
     seedTrace a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ haL hdepth hRa z hz A hℓ hKℓ
     hℓr hKr hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
   exact h hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb hstep haS haσ
-    (hUSCtop_of_finalClosedSlab_CXUT KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
+    (hUSCtop_of_finalClosedSlab KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
     hℓρ hρL hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
 
 end ObservedHistory

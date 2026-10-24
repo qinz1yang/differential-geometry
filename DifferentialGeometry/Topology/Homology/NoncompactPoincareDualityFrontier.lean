@@ -92,7 +92,7 @@ theorem noncompactPoincareDualityTwoOne_sphereThree_compl_singleton (v : SphereT
     noncompactPoincareDualityTwoOne ({v}ᶜ : Set SphereThree) :=
   @noncompactPoincareDualityTwoOne_of_subsingleton
     ({v}ᶜ : Set SphereThree) inferInstance
-    (subsingleton_integralSingularHomology_two_sphereThree_compl_singleton v)
+    (DifferentialGeometry.Topology.subsingleton_integralSingularHomology_two_sphereThree_compl_singleton v)
     (@subsingleton_integralCompactSupportCohomologyOne_compl_singleton SphereThree _ _ _ v
       (integralSingularCohomology_one_subsingleton (X := SphereThree)))
 

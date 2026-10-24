@@ -135,7 +135,7 @@ variable {m : ℕ} {M : Type*} [TopologicalSpace M]
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-theorem exists_boundarySublevel_embedding_of_boundary_param_OCX [T2Space M] [CompactSpace M]
+theorem exists_boundarySublevel_embedding_of_boundary_param [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m + 1)
     (Λ : (F × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (m + 1 + 1)))
     (hΛ : ∀ v, Λ v + 0 ∈ range (𝓡∂ (m + 1 + 1)) ↔ v ∈ range (J.prod (𝓡∂ 1)))
@@ -159,8 +159,8 @@ theorem exists_boundarySublevel_embedding_of_boundary_param_OCX [T2Space M] [Com
   have _ := boundarySublevel_isManifold f r hf (fun x hx => hreg x hx.le) hint
   obtain ⟨D, hDf, hDj⟩ := exists_boundarySublevel_diffeomorph_of_boundary_param_OCX
     (m := m + 1) hdim har hf hreg hr hk hj hjinj hjd hjbd hja hjrange
-  have hval := boundarySublevel_isSmoothEmbedding_val_OCX f r hf (fun x hx => hreg x hx.le) hint
-  refine ⟨(fun x : {x : M // f x ≤ r} => x.1) ∘ D, hval.comp_diffeomorph_linear_OCX Λ hΛ D,
+  have hval := boundarySublevel_isSmoothEmbedding_val f r hf (fun x hx => hreg x hx.le) hint
+  refine ⟨(fun x : {x : M // f x ≤ r} => x.1) ∘ D, hval.comp_diffeomorph_linear Λ hΛ D,
     ?_, hDf, hDj⟩
   ext x
   constructor
@@ -170,7 +170,7 @@ theorem exists_boundarySublevel_embedding_of_boundary_param_OCX [T2Space M] [Com
     obtain ⟨p, hp⟩ := D.surjective ⟨x, hx⟩
     exact ⟨p, congrArg Subtype.val hp⟩
 
-theorem exists_boundarySublevel_product_embedding_full_OCX [T2Space M] [CompactSpace M]
+theorem exists_boundarySublevel_product_embedding_full [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m + 1)
     (Λ : (F × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (m + 1 + 1)))
     (hΛ : ∀ v, Λ v + 0 ∈ range (𝓡∂ (m + 1 + 1)) ↔ v ∈ range (J.prod (𝓡∂ 1)))
@@ -203,9 +203,9 @@ theorem exists_boundarySublevel_product_embedding_full_OCX [T2Space M] [CompactS
   have _ := boundarySublevel_isManifold f r hf hreg' hint
   obtain ⟨D, hDf, hDj⟩ := exists_boundarySublevel_diffeomorph_of_boundary_param_OCX
     (m := m + 1) hdim har hf hreg hr hk hj hjinj hjd hjbd hja hjrange
-  have hval := boundarySublevel_isSmoothEmbedding_val_OCX f r hf hreg' hint
+  have hval := boundarySublevel_isSmoothEmbedding_val f r hf hreg' hint
   refine ⟨_, inferInstance, boundarySublevel_contMDiff_val f r hf hreg' hint, fun y => ?_, D, hDf,
-    hDj, hval.comp_diffeomorph_linear_OCX Λ hΛ D⟩
+    hDj, hval.comp_diffeomorph_linear Λ hΛ D⟩
   rw [boundarySublevel_isBoundaryPoint_iff hf hreg' hint]
   constructor
   · rintro (h | h)

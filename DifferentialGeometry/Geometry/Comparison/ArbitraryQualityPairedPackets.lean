@@ -20,7 +20,7 @@ theorem exists_global_rank_paired_packets_of_local_comparison_and_dimH
       ∀ ε : ℝ, 0 < ε → ∀ O : Set X, IsOpen O → O.Nonempty →
         ∃ q ∈ O, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison 1 Ω ∧ q ∈ Ω ∧
           ∃ a b : Fin m → X, range a ∪ range b ⊆ Ω ∧
-            PairedComparisonPacket ε {q} a b := by
+            PairedAngleComparison ε {q} a b := by
   obtain ⟨m, hmn, hglobal, hopen⟩ :=
     exists_global_integer_dimH_of_local_comparison_and_dimH hcurves hdim hlocal
   refine ⟨m, hmn, hglobal, hopen, ?_⟩

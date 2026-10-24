@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
+import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +17,7 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sectionalBoundedBelow_of_metricComparison {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (hC0 : ∃ T₀ : ℝ, ∀ t (ht : B.start ≤ t), T₀ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
@@ -43,7 +45,7 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hCle : ∀ i, C i ≤ Cs := fun i => by
     have := Finset.single_le_sum (f := C) (fun j _ => (hCpos j).le) (Finset.mem_univ i)
     linarith
-  obtain ⟨T₁, -, hT₁⟩ := accuracy_inv_large_S29 B 10000
+  obtain ⟨T₁, -, hT₁⟩ := eventually_accuracy_inv_large B 10000
   refine ⟨min 1 (1 / Cs), lt_min one_pos (by positivity), max T₀ T₁, fun t ht hT i y hy q hq => ?_⟩
   have hn : (10000 : ℝ) ≤ (B.accuracy t)⁻¹ := hT₁ t ((le_max_right _ _).trans hT)
   have hpos : 0 < B.accuracy t := B.accuracy_pos t ht
@@ -75,7 +77,7 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (B.accuracy t)⁻¹) :=
           ENNReal.ofReal_le_ofReal (by linarith)
-  have hcap := ambient_ball_subset_image_S35 B i t ht
+  have hcap := riemannianBallOf_subset_image_closedBall_of_inner_le B i t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource
     (hT₀C t ht ((le_max_left _ _).trans hT) i y hy)
@@ -97,7 +99,7 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (B.accuracy t)⁻¹) :=
           ENNReal.ofReal_le_ofReal (by linarith)
-  obtain ⟨q', hq', hiff⟩ := bufferedMap_curvature_bridge_S41 B i t ht
+  obtain ⟨q', hq', hiff⟩ := exists_metric_pullbackGerm_and_derivNorm_lt B i t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
     (fun w => by
       ext a b
@@ -107,7 +109,7 @@ theorem hLow_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
       metricRm04StandardAt (B.model i).metric z a b b a =
         -(1 / 4 : ℝ) * ((B.model i).metric.inner z a a * (B.model i).metric.inner z b b -
           (B.model i).metric.inner z a b ^ 2) := fun a b => by
-    rw [metricRm_eq_neg_quarter_S26 (B.model i) z a b]; ring
+    rw [metricRm_eq_neg_quarter (B.model i) z a b]; ring
   have hnorm := normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     (B.model i).metric z (-(1 / 4 : ℝ)) hsec
   have hrank : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3 := by simp

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem cfs04_single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x₀)
+theorem single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x₀)
     (P : H → Submodule ℝ H) {ℓ : ℝ} (hℓ : 0 < ℓ) :
     let V : Submodule ℝ H := ⨆ (i ∈ ({x₀} : Finset H)) (_ : (closedBall i (20 * ℓ * r i) ∩
       ball x₀ (ℓ * r x₀)).Nonempty), (ℝ ∙ (i - x₀)) ⊔ P i
@@ -30,11 +30,11 @@ theorem cfs04_single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x
     ∀ z ∈ ball x₀ (ℓ * r x₀), (∀ y ∈ Vᗮ, (Q z).starProjection y = y) ∧
       Vᗮ.starProjection ((Q z).starProjection (z - ∑ i ∈ ({x₀} : Finset H), w i z • i)) =
         Vᗮ.starProjection (z - x₀) :=
-  cfs04_orthogonal_span_clause (I := {x₀}) (ℓ := ℓ) (x₀ := x₀) (v := x₀)
+  orthogonal_span_clause (I := {x₀}) (ℓ := ℓ) (x₀ := x₀) (v := x₀)
     r (fun i hi => by rw [Finset.mem_singleton.mp hi]; exact hr)
     P hℓ (Finset.mem_singleton_self x₀) (mem_ball_self (by positivity))
 
-theorem cfs04_span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
+theorem span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
     (hz : z ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) (1 / 100)) :
     let V : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) :=
       ⨆ (i ∈ ({0} : Finset (EuclideanSpace ℝ (Fin 2))))
@@ -47,7 +47,7 @@ theorem cfs04_span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
           (⊥ : Submodule ℝ (EuclideanSpace ℝ (Fin 2)))ᗮ.starProjection).toLinearMap
         μ).starProjection y = y := by
   intro V y hy
-  exact (cfs04_single_centre_span_clause (ℓ := 1) (0 : EuclideanSpace ℝ (Fin 2)) (fun _ => 1) one_pos
+  exact (single_centre_span_clause (ℓ := 1) (0 : EuclideanSpace ℝ (Fin 2)) (fun _ => 1) one_pos
     (fun _ => ⊥) one_pos z (mem_ball.mpr
       (lt_trans (mem_ball.mp hz) (by norm_num : (1 : ℝ) / 100 < 1 * 1)))).1 y hy
 

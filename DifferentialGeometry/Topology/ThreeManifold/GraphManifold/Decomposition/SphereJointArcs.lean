@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -28,7 +28,7 @@ theorem sphereCircleEquiv_arcBaseE (σ : Bool) (s : ℝ) :
   · change circEndVal σ + s * 0 = circEndVal σ
     ring
 
-theorem circEndVal_mem_wide_JOINT2 (σ : Bool) : circEndVal σ ∈ sphereCircleWide := by
+theorem circEndVal_mem_wide (σ : Bool) : circEndVal σ ∈ sphereCircleWide := by
   cases σ
   · change (1 : ℝ) / 2 < 1 ∧ (1 : ℝ) < 8
     norm_num
@@ -39,7 +39,7 @@ theorem sphereArcBaseE_mem (σ : Bool) (s : Icc (0 : ℝ) 1) :
     sphereArcBaseE σ s ∈ sphereCircleBaseOpens := by
   change sphereArcBaseE σ s ∈ sphereCircleBaseSet
   rw [mem_sphereCircleBaseSet, sphereCircleEquiv_arcBaseE]
-  refine ⟨?_, circEndVal_mem_wide_JOINT2 σ⟩
+  refine ⟨?_, circEndVal_mem_wide σ⟩
   change (1 : ℝ) / 2 < 1 + 3 * (s : ℝ) ∧ 1 + 3 * (s : ℝ) < 8
   constructor <;> linarith [s.2.1, s.2.2]
 
@@ -372,7 +372,7 @@ theorem sphere_arcBase_end (j : Fin 2) (e : Bool) :
       circCorner (sphereHandleCorner (finTwoEquiv.symm e) (e != finTwoEquiv j)) (0, 0) := by
   rw [sphere_corner_eq_arcBase, sphere_arcEnd_label, Equiv.apply_symm_apply]
 
-theorem iUnion_fin_zero_JOINT2 {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
+theorem iUnion_fin_zero {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
     (⋃ (j : Fin 0) (_ : P j), s j) = ∅ :=
   iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : P j), s j)
 
@@ -409,11 +409,11 @@ def sphereArcLayer :
   arc_loop_disjoint _ j := j.elim0
   face_partition f hf := by
     obtain ⟨σ, rfl⟩ := exists_labelFace_of_partitioned hf
-    rw [iUnion_fin_zero_JOINT2, union_empty]
+    rw [iUnion_fin_zero, union_empty]
     exact sphere_face_partition σ
   face_region_inter f hf := by
     obtain ⟨σ, rfl⟩ := exists_labelFace_of_partitioned hf
-    rw [iUnion_fin_zero_JOINT2, union_empty]
+    rw [iUnion_fin_zero, union_empty]
     exact sphere_face_region_inter σ
   handleArc h b := finTwoEquiv.symm (edgeEndLabel (h, b))
   handleArc_owner _ _ := congrArg sphereLabelFace (Equiv.apply_symm_apply _ _)
@@ -432,4 +432,4 @@ def sphereArcLayer :
 theorem sphereArcLayer_arcFaceCount : sphereArcLayer.arcFaceCount = 2 :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

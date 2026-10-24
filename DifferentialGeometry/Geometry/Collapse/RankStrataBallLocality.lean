@@ -14,7 +14,7 @@ section BallLocality
 
 variable {X : Type u} {X' : Type u'} {Y : Type v} [MetricSpace X] [MetricSpace X'] [MetricSpace Y]
 
-def KleinerLottApprox.pullback_BDRY1 {p : X} {q : Y} {δ : ℝ} (f : KleinerLottApprox p q δ)
+def KleinerLottApprox.pullback {p : X} {q : Y} {δ : ℝ} (f : KleinerLottApprox p q δ)
     (φ : X' → X) {p' : X'} (hp : φ p' = p)
     (hdist : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
     (honto : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) : KleinerLottApprox p' q δ where
@@ -35,7 +35,7 @@ def KleinerLottApprox.pullback_BDRY1 {p : X} {q : Y} {δ : ℝ} (f : KleinerLott
     rw [image_comp]
     exact image_mono honto
 
-theorem ballIsometry_mono_BDRY1 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R r : ℝ}
+theorem ballIsometry_mono (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R r : ℝ}
     (hrR : r ≤ R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (honto : ball p R ⊆ φ '' ball p' R) :
@@ -49,16 +49,16 @@ theorem ballIsometry_mono_BDRY1 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = 
   rw [mem_ball, ← hdist x hx p' hpR, hp]
   exact hz
 
-theorem hasEuclideanSplitting_of_ballIsometry_BDRY1 (φ : X' → X) {p' : X'} {p : X}
+theorem hasEuclideanSplitting_of_ballIsometry (φ : X' → X) {p' : X'} {p : X}
     (hp : φ p' = p) {R : ℝ}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (honto : ball p R ⊆ φ '' ball p' R) {k : ℕ} {ε : ℝ} (hεR : ε⁻¹ ≤ R)
     (h : HasEuclideanSplitting.{u, v} p k ε) : HasEuclideanSplitting.{u', v} p' k ε := by
   obtain ⟨Y, mY, q, ⟨f⟩⟩ := h
-  obtain ⟨hd, ho⟩ := ballIsometry_mono_BDRY1 φ hp hεR hdist honto
-  exact ⟨Y, mY, q, ⟨f.pullback_BDRY1 φ hp hd ho⟩⟩
+  obtain ⟨hd, ho⟩ := ballIsometry_mono φ hp hεR hdist honto
+  exact ⟨Y, mY, q, ⟨f.pullback φ hp hd ho⟩⟩
 
-theorem ballIsometry_symm_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
+theorem ballIsometry_symm [Nonempty X'] (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
     (hR : 0 < R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (himage : φ '' ball p' R = ball p R) :
@@ -83,17 +83,17 @@ theorem ballIsometry_symm_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X} 
   · rw [← hdist _ (hmem x hx).1 _ (hmem y hy).1, (hmem x hx).2, (hmem y hy).2]
   · exact ⟨φ x, himage ▸ mem_image_of_mem φ hx, hleft x hx⟩
 
-theorem splittingRank_eq_of_ballIsometry_BDRY1 [Nonempty X'] (φ : X' → X) {p' : X'} {p : X}
+theorem splittingRank_eq_of_ballIsometry [Nonempty X'] (φ : X' → X) {p' : X'} {p : X}
     (hp : φ p' = p) {R : ℝ} (hR : 0 < R)
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (himage : φ '' ball p' R = ball p R) (β : ℕ → ℝ) (N : ℕ)
     (hβR : ∀ k ≤ N, (β k)⁻¹ ≤ R) :
     splittingRank.{u', v} p' β N = splittingRank.{u, v} p β N := by
-  obtain ⟨hψp, hψd, hψo⟩ := ballIsometry_symm_BDRY1 φ hp hR hdist himage
+  obtain ⟨hψp, hψd, hψo⟩ := ballIsometry_symm φ hp hR hdist himage
   have hiff : ∀ k ≤ N, HasEuclideanSplitting.{u', v} p' k (β k) ↔
       HasEuclideanSplitting.{u, v} p k (β k) := fun k hk =>
-    ⟨hasEuclideanSplitting_of_ballIsometry_BDRY1 (invFunOn φ (ball p' R)) hψp hψd hψo (hβR k hk),
-      hasEuclideanSplitting_of_ballIsometry_BDRY1 φ hp hdist himage.symm.subset (hβR k hk)⟩
+    ⟨hasEuclideanSplitting_of_ballIsometry (invFunOn φ (ball p' R)) hψp hψd hψo (hβR k hk),
+      hasEuclideanSplitting_of_ballIsometry φ hp hdist himage.symm.subset (hβR k hk)⟩
   obtain ⟨hkN, hks, hkmax⟩ :=
     (splittingRank_eq_iff p β N (splittingRank.{u, v} p β N)).mp rfl
   exact (splittingRank_eq_iff p' β N _).mpr ⟨hkN, fun h0 => (hiff _ hkN).mpr (hks h0),
@@ -105,14 +105,14 @@ section Scaled
 
 variable {M : Type u} {M' : Type u'}
 
-theorem rescale_inv_ball_BDRY1 (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
+theorem rescale_inv_ball (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
     @ball M (m.rescale c⁻¹ (inv_pos.mpr hc)).toPseudoMetricSpace p R =
       @ball M m.toPseudoMetricSpace p (R * c) := by
   ext x
   change c⁻¹ * @dist M m.toDist x p < R ↔ @dist M m.toDist x p < R * c
   rw [inv_mul_lt_iff₀ hc, mul_comm]
 
-theorem scaledSplittingRank_eq_of_ballIsometry_BDRY1 (m : MetricSpace M) (m' : MetricSpace M')
+theorem scaledSplittingRank_eq_of_ballIsometry (m : MetricSpace M) (m' : MetricSpace M')
     (φ : M' → M) {p' : M'} {p : M} (hp : φ p' = p) (ρ : M → ℝ) (hρ : ∀ x, 0 < ρ x)
     (ρ' : M' → ℝ) (hρ' : ∀ x, 0 < ρ' x) (hρp : ρ' p' = ρ p) (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R)
     (hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ R)
@@ -127,11 +127,11 @@ theorem scaledSplittingRank_eq_of_ballIsometry_BDRY1 (m : MetricSpace M) (m' : M
   let mR' := m'.rescale (ρ' p')⁻¹ (inv_pos.mpr (hρ' p'))
   have hN : Nonempty M' := ⟨p'⟩
   have hballR : @ball M mR.toPseudoMetricSpace p R = @ball M m.toPseudoMetricSpace p (R * ρ p) :=
-    rescale_inv_ball_BDRY1 m (hρ p) p R
+    rescale_inv_ball m (hρ p) p R
   have hballR' : @ball M' mR'.toPseudoMetricSpace p' R =
       @ball M' m'.toPseudoMetricSpace p' (R * ρ p) := by
-    rw [rescale_inv_ball_BDRY1 m' (hρ' p') p' R, hρp]
-  refine @splittingRank_eq_of_ballIsometry_BDRY1 M M' mR mR' hN φ p' p hp R hR ?_ ?_ β 3 hβR
+    rw [rescale_inv_ball m' (hρ' p') p' R, hρp]
+  refine @splittingRank_eq_of_ballIsometry M M' mR mR' hN φ p' p hp R hR ?_ ?_ β 3 hβR
   · intro x hx y hy
     rw [hballR'] at hx hy
     change (ρ p)⁻¹ * @dist M m.toDist (φ x) (φ y) = (ρ' p')⁻¹ * @dist M' m'.toDist x y

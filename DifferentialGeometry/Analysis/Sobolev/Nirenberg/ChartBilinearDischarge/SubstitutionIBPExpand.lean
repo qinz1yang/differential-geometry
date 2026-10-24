@@ -144,7 +144,7 @@ theorem chart_bilinear_identity_h1_0_smooth_seq
       simp
     rw [h_eq]
     exact tendsto_const_nhds
-  exact chart_bilinear_identity_h1_0 (I := I) (M := M) D
+  exact chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
     h_thick_compact h_thick ψ weak_partial_ψ hψ_lp hψ_grad_lp ψ_seq
     hψ_seq_smooth hψ_seq_cs hψ_seq_support hψ_seq_l2 hψ_seq_grad_l2
 
@@ -212,7 +212,7 @@ theorem variational_identity_at_v_h
     (nirenbergTestFunction_smooth_seq hη hη_support k hh hu_seq_smooth n).1
   have h_v_seq_cs : ∀ n, HasCompactSupport (v_h_seq n) := fun n =>
     (nirenbergTestFunction_smooth_seq hη hη_support k hh hu_seq_smooth n).2
-  exact chart_bilinear_identity_h1_0 (I := I) (M := M) D
+  exact chart_bilinear_identity_of_weak_partial (I := I) (M := M) D
     h_thick_compact h_thick v_h weak_partial_v_h hv_h_lp hv_h_grad_lp
     v_h_seq h_v_seq_smooth h_v_seq_cs h_v_seq_support h_v_seq_l2
     h_v_seq_grad_l2

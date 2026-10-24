@@ -17,7 +17,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem ballVolume_recentre_far_O30 (g : SmoothRiemannianMetric ThreeModel M)
+theorem ballVolume_recentre_far (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p x : M)
     {r w s : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ 17 * r / 32)
     (hx : x ∈ riemannianBallOf g p (15 * r / 32))
@@ -34,7 +34,7 @@ theorem ballVolume_recentre_far_O30 (g : SmoothRiemannianMetric ThreeModel M)
   have hv1 : ENNReal.ofReal ((w / 10) * (r / 4) ^ 3) ≤ ballVolume g p (r / 4) := by
     have he : (w / 10) * (r / 4) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
     rw [he]; exact hvol
-  have h1 := ballVolume_small_of_sec_component_CX11 g hg p (q := r⁻¹) (s := r / 16)
+  have h1 := ballVolume_small_of_sec_component g hg p (q := r⁻¹) (s := r / 16)
     (R := r / 4) (inv_nonneg.mpr hr.le) (by positivity) (by linarith)
     (fun z hz => hsecq z (hquarter hz)) hv1
   have he1 : 2 * r⁻¹ * (r / 4) = (1 / 2 : ℝ) := by field_simp; norm_num
@@ -62,7 +62,7 @@ theorem ballVolume_recentre_far_O30 (g : SmoothRiemannianMetric ThreeModel M)
         w / 10 * (r / 16) ^ 3 / Real.exp (1 / 2) := by ring
     rw [he]
     exact h1.trans (MeasureTheory.measure_mono hsub)
-  have h3 := ballVolume_small_of_sec_component_CX11 g hg x (q := r⁻¹) (s := s)
+  have h3 := ballVolume_small_of_sec_component g hg x (q := r⁻¹) (s := s)
     (R := 17 * r / 32) (inv_nonneg.mpr hr.le) hs hsr (fun z hz => hsecq z (hbig hz)) hv2
   have he3 : 2 * r⁻¹ * (17 * r / 32) = (17 / 16 : ℝ) := by field_simp; norm_num
   rw [he3] at h3

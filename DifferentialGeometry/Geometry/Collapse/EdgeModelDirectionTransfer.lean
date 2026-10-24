@@ -4,6 +4,22 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -409,7 +425,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     mem_ball.mpr ((mem_closedBall.mp (hxq k)).trans_lt
       (mul_lt_mul_of_pos_right (by norm_num) hΔ))
   have hx100 : ∀ k, x k ∈ ball q (100 * Δ) := fun k =>
-    ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hx18 k)
+    _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hx18 k)
   have hxsrc : ∀ k, x k ∈ (j (ψ k)).source := fun k => (hfact k).1 (hxq k)
   have hjx : ∀ k, dist (j (ψ k) (x k)) (j (ψ k) q) < 18 * Δ := fun k => by
     have h1 := (abs_lt.mp ((hfact k).2.1 (x k) (hx18 k) q hq18)).2
@@ -452,7 +468,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   choose w hw using harm
   have hbY : ∀ k, |(Q (ψ k) (y k)).snd - dist (Φ (yt k)).snd z₀| ≤ h' * Δ := fun k => by
     have h1 := (hfact k).2.2.1 (yt k)
-      (ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hyt k))
+      (_root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hyt k))
     rwa [hjyt k] at h1
   have haY : ∀ k, |infDist (y k) (A (ψ k)) - (Q (ψ k) (y k)).snd| ≤ 2 * (τ * Δ) := fun k =>
     coarseBorder_abs_infDist_sub_height_le hΔ hτ1 (hQp _) (hQdist _) (hheight _) (hpA _)
@@ -524,9 +540,9 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     obtain ⟨k₁, hk₁⟩ := eventually_atTop.mp (hψι.tendsto_atTop.eventually (hdist (72 * Δ) ε hε))
     refine ⟨k₁, fun k hk => ?_⟩
     have hxk : x (ι k) ∈ ball q (72 * Δ) :=
-      ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hx18 (ι k))
+      _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hx18 (ι k))
     have hyk : yt (ι k) ∈ ball q (72 * Δ) :=
-      ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hyt (ι k))
+      _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num) hΔ.le) (hyt (ι k))
     have h1 := hk₁ k hk (x (ι k)) hxk (yt (ι k)) hyk
     rw [hjyt] at h1
     rwa [Real.dist_eq, sub_zero]

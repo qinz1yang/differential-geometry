@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-theorem EdgeComponentModels.exists_intervalBase_twoSidedCoordinate_GRIM {P : EdgeBundle W}
+theorem EdgeComponentModels.exists_intervalBase_twoSidedCoordinate {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (φ : P.Base → ℝ) (ε : ℝ), IsOpen V ∧ 0 < ε ∧
       range (M.intervalBase i) ⊆ V ∧ ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V ∧
@@ -24,8 +24,8 @@ theorem EdgeComponentModels.exists_intervalBase_twoSidedCoordinate_GRIM {P : Edg
       (∀ c ∈ V, Surjective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c)) ∧
       φ '' V = Ioo (-ε) (1 + ε) ∧
       ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-ε) (1 + ε) → IsCompact (V ∩ φ ⁻¹' K) :=
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.exists_axialCoordinate_GRIM (M.intervalBase i) (M.intervalBase_embedding i).contMDiff
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.exists_axialCoordinate (M.intervalBase i) (M.intervalBase_embedding i).contMDiff
     (M.intervalBase_embedding i).isEmbedding.injective
     (fun t => (M.intervalBase_embedding i).isImmersion.mfderiv_injective (by simp) t)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

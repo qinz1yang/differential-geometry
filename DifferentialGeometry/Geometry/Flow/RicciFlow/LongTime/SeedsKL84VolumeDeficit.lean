@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -33,7 +35,7 @@ private theorem cylinder_metric_zero_eq_round_O10 (C : CylinderReference) :
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem spatialNeck_ball_volume_lt_O10 {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+theorem spatialNeck_ball_volume_lt {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) <
       ENNReal.ofReal ((30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
@@ -120,7 +122,7 @@ private theorem neck_case_O10 {g : SmoothRiemannianMetric I3 M} {eps C1 C2 L : �
   have hRv0 : 0 < metricScalarAt g v := nk.Q_pos
   have hsRv : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr hRv0
   refine ⟨v, 30 / Real.sqrt (metricScalarAt g v), ?_, div_pos (by norm_num) hsRv, ?_,
-    spatialNeck_ball_volume_lt_O10 nk heps⟩
+    spatialNeck_ball_volume_lt nk heps⟩
   · exact hdist.trans (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hL2 hsR.le))
   · have hRR : metricScalarAt g x ≤ C2 * metricScalarAt g v := by
       have := mul_le_mul_of_nonneg_left hRv hC2.le
@@ -140,7 +142,7 @@ private theorem mem_ball_mono_O10 {g : SmoothRiemannianMetric I3 M} {x y : M} {r
     (hy : y ∈ riemannianBallOf g x r) (hrs : r ≤ s) : y ∈ riemannianBallOf g x s :=
   lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal hrs)
 
-theorem ballVolume_le_modelVolume_component_O10 (g : SmoothRiemannianMetric I3 M)
+theorem ballVolume_le_modelVolume_component (g : SmoothRiemannianMetric I3 M)
     (hg : RiemannianMetricComplete (I := I3) g) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
     (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
     ballVolume g x s ≤ ENNReal.ofReal (VolumeComparison.modelVolume (-κ) 3 s) := by
@@ -159,7 +161,7 @@ theorem ballVolume_le_modelVolume_component_O10 (g : SmoothRiemannianMetric I3 M
   have hsecC : ∀ q ∈ riemannianBallOf (g.restrictOpen C) xC s,
       SectionalBoundedBelowAt (g.restrictOpen C) q (-κ) := by
     intro q hq
-    rw [sectionalBoundedBelowAt_restrictOpen_iff_T2]
+    rw [sectionalBoundedBelowAt_restrictOpen_iff]
     rw [← hballC] at hq
     exact hsec q hq
   have hBG := ballVolume_le_modelVolume_of_sectional_three (g.restrictOpen C) hgC hdim xC
@@ -219,7 +221,7 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric I3 M}
     rw [Real.sq_sqrt hC2R]
     exact sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le g q (W.rm_bound q hqd)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hBG := ballVolume_le_modelVolume_component_O10 g hg x
+  have hBG := ballVolume_le_modelVolume_component g hg x
     (κ := Real.sqrt (C2 * R) ^ 2) (by positivity) hspos hsec
   have hmodel := modelVolume_neg_sq_three_le (Real.sqrt_nonneg (C2 * R)) hspos.le
   have hqs : 2 * Real.sqrt (C2 * R) * s = 4 * C1 * Real.sqrt C2 := by
@@ -252,7 +254,7 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric I3 M}
     _ < ENNReal.ofReal ((L / Real.sqrt R) ^ 3) :=
       (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey
 
-theorem canonical_volume_deficit_O10 (C1 C2 : ℝ) :
+theorem canonical_volume_deficit (C1 C2 : ℝ) :
     ∃ L : ℝ, 0 < L ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
         [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric I3 M),

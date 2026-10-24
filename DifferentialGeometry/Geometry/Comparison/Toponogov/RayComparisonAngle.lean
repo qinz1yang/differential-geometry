@@ -42,7 +42,7 @@ theorem tendsto_comparisonAngle_zero_of_rays_near_common_points
       comparisonAngle_scale (r i) (r i) (dist (c (r i)) (d (r i)))
         (inv_pos.mpr hrpos)
   have hzero : comparisonAngle 1 1 0 = 0 := by
-    simpa only [sub_self, abs_zero] using comparisonAngle_abs_sub zero_lt_one zero_lt_one
+    simpa only [sub_self, abs_zero] using DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_abs_sub zero_lt_one zero_lt_one
   change Tendsto (fun i => comparisonAngle 1 1 (dist (c (r i)) (d (r i)) / (r i : ℝ)))
     f (𝓝 (comparisonAngle 1 1 0)) at hangle
   rw [hzero] at hangle

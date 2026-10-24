@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ variable [T2Space M] [SigmaCompactSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianBallOf_subset_of_inner_le_mul_on_P6L2
+theorem riemannianBallOf_subset_of_inner_le_mul_on
     (g h : SmoothRiemannianMetric I M) (p : M) {r Q : ℝ} (hQ : 0 < Q) (hr : 0 < r) (Ω : Set M)
     (hΩ : riemannianBallOf h p (Real.sqrt Q * r) ⊆ Ω)
     (hlocal : ∀ q ∈ Ω, ∀ v : TangentSpace I q, h.inner q v v ≤ Q * g.inner q v v) :
@@ -158,7 +159,7 @@ private theorem scalar_le_of_normSq_le_P6L2 {M : Type*} [TopologicalSpace M]
   push_cast at h1
   nlinarith
 
-theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{u})
+theorem scalar_le_on_ball_of_isTracedRegion_sameSlab (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
     (hrad : r + Real.exp (9 * K * θ) * ℓ ≤ ρ)
@@ -226,7 +227,7 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (H : ObservedHistory.{
       _ = ENNReal.ofReal (r + Real.exp (9 * K * θ) * ℓ) :=
           (ENNReal.ofReal_add hr0.le (by positivity)).symm
       _ ≤ ENNReal.ofReal ρ := ENNReal.ofReal_le_ofReal hrad
-  have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on_P6L2
+  have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on
     (H.stageMetric (H.activeStage s) τ) (H.stageMetric (H.activeStage s) s) x (by positivity) hℓ
     _ hΩ hQ hz)
   have h := scalar_le_of_normSq_le_P6L2 (H.stageMetric (H.activeStage s) τ) z

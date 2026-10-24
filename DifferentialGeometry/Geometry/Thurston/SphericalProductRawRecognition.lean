@@ -99,7 +99,7 @@ theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift :
   exact RawUniverseLift.nonempty_rawGraphPresentation_ulift.{u}
     SphericalSpaceFormGroup.antipodal.manifold R
 
-theorem rawGraphPresentation_of_sphericalProduct_proved
+theorem rawGraphPresentation_of_sphericalProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (hboundary : W.model.boundary W.Carrier = ∅)
     (G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier)

@@ -19,28 +19,28 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34NormalPlus.residual_inter_vertexBallImage_eq_empty
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {t : Section34SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
-    (hfr : frontier R ⊆ (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w) ∪
-      ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s)
-    (hint : Disjoint (interior R) (⋃ (w : Section34VertexIndex 𝒦 𝒦')
-      (_ : Section34Incident w.1 t.1), section34VertexBallImage src f₁ w))
-    (hRH : R ⊆ H t.1) {w' : Section34VertexIndex 𝒦 𝒦'}
-    (hw' : ¬ Section34Incident w'.1 t.1) :
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
+    (hRH : R ⊆ H t.1) {w' : VertexIndex 𝒦 𝒦'}
+    (hw' : ¬ Incident w'.1 t.1) :
     R ∩ section34VertexBallImage src f₁ w' = ∅ := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
@@ -59,10 +59,10 @@ theorem Section34NormalPlus.residual_inter_vertexBallImage_eq_empty
       (by rw [(hVball u).sdiff_boundary_eq_interior]) interior_subset
   obtain ⟨hD1, -, -, -, -, -, -, hD8, -⟩ := hdisk
   have hDc : ∀ s, IsClosed (tgtD s) := fun s => (hD1 s).isCompact.isClosed
-  have hnot : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
-      ¬ Section34Incident w'.1 s.1 := fun s hs hws =>
+  have hnot : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+      ¬ Incident w'.1 s.1 := fun s hs hws =>
     hw' fun z hz => convexHull_min hs (convex_convexHull ℝ _) (hws hz)
-  have hDV : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+  have hDV : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       ∀ z ∈ section34VertexBallImage src f₁ w', z ∉ tgtD s := by
     intro s hs z hzV hzD
     have h0 : z ∈ tgtD s ∩ section34VertexBallImage src f₁ w' := ⟨hzD, hzV⟩
@@ -167,18 +167,18 @@ theorem Section34NormalPlus.residual_inter_vertexBallImage_eq_empty
     exact hDV s hs z hzV hzs
 
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace E3 M₂] in
-theorem Section34CutFrame.residual_inter_splitDiskImage_eq_empty
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.residual_inter_splitDiskImage_eq_empty
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : InjOn f₁ (section34CutNeighborhood src))
-    {t : Section34SimplexIndex 𝒦 4} {R : Set M₂}
-    (h7 : ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 t.1 →
+    {t : SimplexIndex 𝒦 4} {R : Set M₂}
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
       R ∩ section34VertexBallImage src f₁ w = ∅)
-    {e : Section34EdgeIndex 𝒦 𝒦'} (he : ¬ Section34Incident e.1 t.1) :
+    {e : EdgeIndex 𝒦 𝒦'} (he : ¬ Incident e.1 t.1) :
     R ∩ section34SplitDiskImage src f₁ e = ∅ := by
   obtain ⟨a, b, -, habe, hE⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   rw [hE]
-  by_cases ha : Section34Incident a.1 t.1
-  · by_cases hb : Section34Incident b.1 t.1
+  by_cases ha : Incident a.1 t.1
+  · by_cases hb : Incident b.1 t.1
     · refine absurd ?_ he
       change (e.1 : Set Ea) ⊆ _
       rw [habe]

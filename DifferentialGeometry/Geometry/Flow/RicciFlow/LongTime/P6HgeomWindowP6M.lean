@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_of_window_dichotomy_P6M :
+theorem exists_hgeom_of_window_dichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -162,8 +162,8 @@ theorem exists_hgeom_of_window_dichotomy_P6M :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨η₃, Cup, Lc, h1, h2, h3, hscalW⟩ := ObservedHistory.hscal_of_window_dichotomy_P6L.{u}
-  obtain ⟨ε₀, hε₀, hG⟩ := exists_hgeom_of_K0_pinching_C11G.{u}
+  obtain ⟨η₃, Cup, Lc, h1, h2, h3, hscalW⟩ := ObservedHistory.hscal_of_window_dichotomy.{u}
+  obtain ⟨ε₀, hε₀, hG⟩ := exists_hgeom_of_K0_pinching.{u}
   refine ⟨η₃, Cup, Lc, h1, h2, h3, ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin hW
   exact hG Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin

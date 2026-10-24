@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_uniform_anySeed_C11G3 :
+theorem exists_hgeom_uniform_anySeed :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -133,12 +133,12 @@ theorem exists_hgeom_uniform_anySeed_C11G3 :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Tk aK haTk pk seedTraceK s sK hsK hsTk haK aSeed has pe
     seedTrace y R r hR hpe hhalf htime hsmallK hclockK hclock hRr a₀ ha₀ hpinK hscal q T₀ recordsK
     hcanK hacc0 hm hDm hsepWK
-  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haTk n) (pk n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth (haTk n) (pk n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTraceK n) (sK n) (haK n) (hsTk n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by

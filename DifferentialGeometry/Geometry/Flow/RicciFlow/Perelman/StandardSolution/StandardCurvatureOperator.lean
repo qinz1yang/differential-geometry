@@ -208,12 +208,33 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
   intro t ht x
   exact neg_nonpos.mp (hnonpos t ht x)
 
+theorem PartialStandardSolution.curvatureOperator_nonnegative_of_initial
+    (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T)
+    (hTl : ENNReal.ofReal T < S.lifetime) :
+    ∀ t ∈ Icc 0 T, ∀ x : E3,
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
+        algebraicCurvatureOperatorNonnegativeCone := by
+  intro t ht x
+  exact S.curvatureOperator_nonneg_of_leastUpperRicciAt_nonneg t x
+    (least_upperRicci_nonneg_closed S T hT hTl t ht x)
+
 theorem PartialStandardSolution.leastUpperRicciAt_nonneg
     (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : E3) :
     0 ≤ leastUpperRicciAt (S.metric t) x := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   by_cases hp : 0 < t
-  · exact least_upperRicci_nonneg_closed S t hp htime.2 t ⟨hp.le, le_rfl⟩ x
+  · have hcone :=
+      S.curvatureOperator_nonnegative_of_initial t hp htime.2 t ⟨hp.le, le_rfl⟩ x
+    have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
+      finrank_euclideanSpace_fin
+    have hupper := ricci_upper_bound_of_metric_curvature_operator_nonnegative
+      S.toSolutionOn (t := t) (x := x) hdim hcone
+    apply leastUpperRicciAt_nonneg_of_ricci_upper
+    intro v
+    have h := hupper v
+    change metricRicciAt (S.metric t) x (vec2 (I := 𝓡 3) v v) ≤
+      (metricScalarAt (S.metric t) x / 2) * (S.metric t).inner x v v at h
+    rwa [metricRicciAt_apply_eq_ricciTensor (S.metric t) x v v] at h
   · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
     rw [hz]
     exact S.leastUpperRicciAt_zero_nonneg x
@@ -221,7 +242,13 @@ theorem PartialStandardSolution.leastUpperRicciAt_nonneg
 theorem PartialStandardSolution.curvatureOperator_nonnegative
     (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : E3) :
     metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
-      algebraicCurvatureOperatorNonnegativeCone :=
-  S.curvatureOperator_nonneg_of_leastUpperRicciAt_nonneg t x
-    (S.leastUpperRicciAt_nonneg t ht x)
+      algebraicCurvatureOperatorNonnegativeCone := by
+  have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
+  by_cases hp : 0 < t
+  · exact S.curvatureOperator_nonnegative_of_initial t hp htime.2 t
+      ⟨hp.le, le_rfl⟩ x
+  · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
+    rw [hz, S.initial]
+    exact DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x
+
 end DifferentialGeometry.RicciFlow

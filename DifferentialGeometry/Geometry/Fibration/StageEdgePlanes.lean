@@ -25,7 +25,7 @@ local instance instMetricNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -34,7 +34,7 @@ local instance instChartedNC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -43,7 +43,7 @@ local instance instMetricCC14_PLNe {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -56,8 +56,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-theorem edgeStagePlanes_of_row_PLN
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem edgeStagePlanes_of_row
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {Γ Sg eg : ℝ}
     (hrow :
@@ -134,7 +134,7 @@ theorem edgeStagePlanes_of_row_PLN
               ball (cgpProjMap P.toLocalChartFamily P.zero
                 (cgpQ2Tags P.toLocalChartFamily P.zero) p) (Sg * ρ p' / Γ)) ≤
             ENNReal.ofReal (Γ * (Sg * ρ p'))) :
-    Nonempty (EdgeStagePlanes_PLN P Γ Sg eg) := by
+    Nonempty (EdgeStagePlanes P Γ Sg eg) := by
   have hΔ0 : 0 ≤ Δ := zero_le_one.trans hΔ
   have hΔ78 : 7 * Δ ≤ 8 * Δ :=
     mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8) hΔ0
@@ -162,7 +162,7 @@ theorem edgeStagePlanes_of_row_PLN
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
   try clear hrp
-  let D : StagePlaneData_PLN X (BlockSpace
+  let D : StagePlaneData X (BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.edge.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) :=
@@ -174,7 +174,7 @@ theorem edgeStagePlanes_of_row_PLN
         (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) : ℝ →ₗ[ℝ]
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => by
     exact D.plane_of_mem hx
-  refine ⟨{ toStagePlaneData_PLN := D
+  refine ⟨{ toStagePlaneData := D
             sgn := sgnf
             trans := cf
             model_eq := fun a => rfl
@@ -192,11 +192,11 @@ theorem edgeStagePlanes_of_row_PLN
               have hlow := (hspec (ref ⟨x, hx⟩)).2.2.2.1
                 (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩))
               have hmem := (hspec (ref ⟨x, hx⟩)).2.2.2.2.1
-              exact ⟨finrank_range_fderiv_eq_one_GAF3
+              exact ⟨finrank_range_fderiv_eq_one
                   (egpModelGraph P.toLocalChartFamily P.zero (ref ⟨x, hx⟩).1
                     (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
                   (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) hlow,
-                range_fderiv_le_range_blockRestrict_GAF3
+                range_fderiv_le_range_blockRestrict
                   (cgpQ2Tags P.toLocalChartFamily P.zero)
                   (egpModelGraph P.toLocalChartFamily P.zero (ref ⟨x, hx⟩).1
                     (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
@@ -216,9 +216,9 @@ theorem edgeStagePlanes_of_row_PLN
               have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.1 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
                 (le_trans (hpre ⟨x, hx⟩).2.1 hΔ78) (le_trans (hpre ⟨x, hx⟩).2.2.1 hΔ78) q
                 (hq.trans hpx.symm)
-              change egpNormalSpec_PLN P eg (D.plane x) (ref ⟨x, hx⟩).1 q
+              change egpNormalSpec P eg (D.plane x) (ref ⟨x, hx⟩).1 q
               rw [hDpl x hx]
-              unfold egpNormalSpec_PLN
+              unfold egpNormalSpec
               run_tac do
                 let g ← Lean.Elab.Tactic.getMainGoal
                 let mut hFvar? : Option Lean.FVarId := none
@@ -231,12 +231,12 @@ theorem edgeStagePlanes_of_row_PLN
             small_pp := fun x hx q hq a ha => by
               have hpx := (hpre ⟨x, hx⟩).2.2.2
               rw [hDpl x hx]
-              exact edge_pp_point_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩)
+              exact edge_pp_point P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩)
                 (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩))
                 (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 q
                 (hq.trans hpx.symm) a ha }⟩
 
-theorem exists_edgeStagePlanes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem exists_edgeStagePlanes {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -246,7 +246,7 @@ theorem exists_edgeStagePlanes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -257,12 +257,12 @@ theorem exists_edgeStagePlanes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        Nonempty (EdgeStagePlanes_PLN P Γ Sg eg) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+        Nonempty (EdgeStagePlanes P Γ Sg eg) := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  exact edgeStagePlanes_of_row_PLN P hΔ hΛ hLΛ
+  exact edgeStagePlanes_of_row P hΔ hΛ hLΛ
     (hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb hs
       hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr)
 

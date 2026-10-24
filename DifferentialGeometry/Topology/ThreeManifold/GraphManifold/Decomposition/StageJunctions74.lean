@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -19,7 +19,7 @@ theorem relInt_subset_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X} : relI
   rintro _ ⟨x, hx, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' S) hx
 
-theorem interior_subset_relInt_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X}
+theorem interior_subset_relInt {X : Type*} [TopologicalSpace X] {A S : Set X}
     (h : S ⊆ A) : interior S ⊆ relInt A S := by
   intro x hx
   refine ⟨⟨x, h (interior_subset hx)⟩, ?_, rfl⟩
@@ -39,7 +39,7 @@ theorem union_eq : S.pieces.union = D.slimSet := by
     obtain ⟨h, hmem⟩ := (S.piece_range j ▸ hj : x ∈ _)
     exact ⟨h, (S.componentEquiv j).subset hmem⟩
   · rintro ⟨h, hd⟩
-    refine mem_iUnion.2 ⟨S.componentEquiv.symm (ActualComponent.of hd), ?_⟩
+    refine mem_iUnion.2 ⟨S.componentEquiv.symm (Component.of hd), ?_⟩
     rw [S.piece_range]
     refine ⟨h, ?_⟩
     rw [S.componentEquiv.apply_symm_apply]
@@ -70,45 +70,45 @@ section Pieces
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (H : StageCutGeometry74 A D)
 
-theorem slimRange_subset_slimSet_JN74 (j : Fin H.rows.slimPieces.count) :
+theorem slimRange_subset_slimSet (j : Fin H.rows.slimPieces.count) :
     range (H.rows.slimPieces.piece j).map ⊆ D.slimSet := by
   rw [← H.rows.slim.union_eq]
   exact subset_iUnion (fun j => range (H.rows.slimPieces.piece j).map) j
 
-theorem edgePiece_subset_M₂_JN74 : H.rows.edge.edgePiece ⊆ D.M₂ := by
+theorem edgePiece_subset_M₂ : H.rows.edge.edgePiece ⊆ D.M₂ := by
   rw [H.rows.edgePiece_eq]
   exact H.cover.edgeSet_subset_M₂
 
-theorem region_eq_M₃_JN74 : H.rows.circle.region = D.M₃ :=
+theorem region_eq_M₃ : H.rows.circle.region = D.M₃ :=
   D.region_circleBundle74_eq_M₃ H.rows.circleFacts
 
-theorem region_subset_M₂_JN74 : H.rows.circle.region ⊆ D.M₂ := by
-  rw [region_eq_M₃_JN74 H]
+theorem region_subset_M₂ : H.rows.circle.region ⊆ D.M₂ := by
+  rw [region_eq_M₃ H]
   exact D.M₃_subset_M₂
 
-theorem disjoint_zero_interior_JN74 (i : Fin A.zero.count) {Y : Set W.Carrier}
+theorem disjoint_zero_interior (i : Fin A.zero.count) {Y : Set W.Carrier}
     (hY : Y ⊆ regionM1 A.zero A.cusp) : Disjoint (interior (range (A.zero.piece i).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => ?_
   refine hY hxY (interior_mono ?_ hx)
   exact (subset_iUnion (fun i => range (A.zero.piece i).map) i).trans subset_union_left
 
-theorem disjoint_cusp_interior_JN74 (b : Fin n) {Y : Set W.Carrier}
+theorem disjoint_cusp_interior (b : Fin n) {Y : Set W.Carrier}
     (hY : Y ⊆ regionM1 A.zero A.cusp) : Disjoint (interior (range (A.cusp.piece b).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => ?_
   refine hY hxY (interior_mono ?_ hx)
   exact (subset_iUnion (fun b => range (A.cusp.piece b).map) b).trans subset_union_right
 
-theorem disjoint_slim_interior_JN74 (j : Fin H.rows.slimPieces.count) {Y : Set W.Carrier}
+theorem disjoint_slim_interior (j : Fin H.rows.slimPieces.count) {Y : Set W.Carrier}
     (hY : Y ⊆ D.M₂) : Disjoint (interior (range (H.rows.slimPieces.piece j).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
-  exact interior_subset_relInt_JN74 H.cover.slimSet_subset_M₁
-    (interior_mono (slimRange_subset_slimSet_JN74 H j) hx)
+  exact interior_subset_relInt H.cover.slimSet_subset_M₁
+    (interior_mono (slimRange_subset_slimSet H j) hx)
 
-theorem disjoint_edge_interior_JN74 {Y : Set W.Carrier} (hY : Y ⊆ D.M₃) :
+theorem disjoint_edge_interior {Y : Set W.Carrier} (hY : Y ⊆ D.M₃) :
     Disjoint (interior H.rows.edge.edgePiece) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
   rw [H.rows.edgePiece_eq] at hx
-  exact interior_subset_relInt_JN74 H.cover.edgeSet_subset_M₂ hx
+  exact interior_subset_relInt H.cover.edgeSet_subset_M₂ hx
 
 end Pieces
 
@@ -116,7 +116,7 @@ section Junctions
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (H : StageCutGeometry74 A D)
 
-theorem cover_JN74 : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circle a) = univ := by
+theorem cover : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circle a) = univ := by
   refine eq_univ_of_univ_subset fun x _ => ?_
   have hx : x ∈ (((⋃ i, range (A.zero.piece i).map) ∪ ⋃ b, range (A.cusp.piece b).map) ∪
       D.slimSet) ∪ D.M₂ := by
@@ -137,65 +137,65 @@ theorem cover_JN74 : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circ
       exact relInt_subset_JN74 hrel
     · refine mem_iUnion.2 ⟨Sum.inr false, ?_⟩
       change x ∈ H.rows.circle.region
-      rw [region_eq_M₃_JN74 H]
+      rw [region_eq_M₃ H]
       exact ⟨hm, hrel⟩
 
-theorem interiors_disjoint_JN74 : Pairwise fun a a' =>
+theorem interiors_disjoint : Pairwise fun a a' =>
     Disjoint (interior (allPieces H.rows.slimPieces H.rows.edge H.rows.circle a))
       (interior (allPieces H.rows.slimPieces H.rows.edge H.rows.circle a')) := by
   have hSlM1 : ∀ j, range (H.rows.slimPieces.piece j).map ⊆ regionM1 A.zero A.cusp :=
-    fun j => (slimRange_subset_slimSet_JN74 H j).trans H.cover.slimSet_subset_M₁
-  have hEdM2 := edgePiece_subset_M₂_JN74 H
-  have hReM2 := region_subset_M₂_JN74 H
+    fun j => (slimRange_subset_slimSet H j).trans H.cover.slimSet_subset_M₁
+  have hEdM2 := edgePiece_subset_M₂ H
+  have hReM2 := region_subset_M₂ H
   have hM2M1 : D.M₂ ⊆ regionM1 A.zero A.cusp := D.M₂_subset_M₁
-  have hReM3 : H.rows.circle.region ⊆ D.M₃ := (region_eq_M₃_JN74 H).subset
+  have hReM3 : H.rows.circle.region ⊆ D.M₃ := (region_eq_M₃ H).subset
   intro a a' hne
   rcases a with ((i | b | j) | c) <;> rcases a' with ((i' | b' | j') | c')
   · exact (A.zero.disjoint (fun h => hne (congrArg (fun k => Sum.inl (Sum.inl k)) h))).mono
       interior_subset interior_subset
   · exact (H.cover.zero_cusp_disjoint i b').mono interior_subset interior_subset
-  · exact (disjoint_zero_interior_JN74 i (hSlM1 j')).mono_right interior_subset
+  · exact (disjoint_zero_interior i (hSlM1 j')).mono_right interior_subset
   · rcases c' with _ | _
-    · exact (disjoint_zero_interior_JN74 i (hReM2.trans hM2M1)).mono_right interior_subset
-    · exact (disjoint_zero_interior_JN74 i (hEdM2.trans hM2M1)).mono_right interior_subset
+    · exact (disjoint_zero_interior i (hReM2.trans hM2M1)).mono_right interior_subset
+    · exact (disjoint_zero_interior i (hEdM2.trans hM2M1)).mono_right interior_subset
   · exact ((H.cover.zero_cusp_disjoint i' b).mono interior_subset interior_subset).symm
   · exact (A.cusp.disjoint (fun h => hne (congrArg (fun k => Sum.inl (Sum.inr (Sum.inl k)))
       h))).mono interior_subset interior_subset
-  · exact (disjoint_cusp_interior_JN74 b (hSlM1 j')).mono_right interior_subset
+  · exact (disjoint_cusp_interior b (hSlM1 j')).mono_right interior_subset
   · rcases c' with _ | _
-    · exact (disjoint_cusp_interior_JN74 b (hReM2.trans hM2M1)).mono_right interior_subset
-    · exact (disjoint_cusp_interior_JN74 b (hEdM2.trans hM2M1)).mono_right interior_subset
-  · exact ((disjoint_zero_interior_JN74 i' (hSlM1 j)).mono_right interior_subset).symm
-  · exact ((disjoint_cusp_interior_JN74 b' (hSlM1 j)).mono_right interior_subset).symm
+    · exact (disjoint_cusp_interior b (hReM2.trans hM2M1)).mono_right interior_subset
+    · exact (disjoint_cusp_interior b (hEdM2.trans hM2M1)).mono_right interior_subset
+  · exact ((disjoint_zero_interior i' (hSlM1 j)).mono_right interior_subset).symm
+  · exact ((disjoint_cusp_interior b' (hSlM1 j)).mono_right interior_subset).symm
   · exact (H.rows.slimPieces.disjoint (fun h => hne (congrArg (fun k =>
       Sum.inl (Sum.inr (Sum.inr k))) h))).mono interior_subset interior_subset
   · rcases c' with _ | _
-    · exact (disjoint_slim_interior_JN74 H j hReM2).mono_right interior_subset
-    · exact (disjoint_slim_interior_JN74 H j hEdM2).mono_right interior_subset
+    · exact (disjoint_slim_interior H j hReM2).mono_right interior_subset
+    · exact (disjoint_slim_interior H j hEdM2).mono_right interior_subset
   · rcases c with _ | _
-    · exact ((disjoint_zero_interior_JN74 i' (hReM2.trans hM2M1)).mono_right
+    · exact ((disjoint_zero_interior i' (hReM2.trans hM2M1)).mono_right
         interior_subset).symm
-    · exact ((disjoint_zero_interior_JN74 i' (hEdM2.trans hM2M1)).mono_right
-        interior_subset).symm
-  · rcases c with _ | _
-    · exact ((disjoint_cusp_interior_JN74 b' (hReM2.trans hM2M1)).mono_right
-        interior_subset).symm
-    · exact ((disjoint_cusp_interior_JN74 b' (hEdM2.trans hM2M1)).mono_right
+    · exact ((disjoint_zero_interior i' (hEdM2.trans hM2M1)).mono_right
         interior_subset).symm
   · rcases c with _ | _
-    · exact ((disjoint_slim_interior_JN74 H j' hReM2).mono_right interior_subset).symm
-    · exact ((disjoint_slim_interior_JN74 H j' hEdM2).mono_right interior_subset).symm
+    · exact ((disjoint_cusp_interior b' (hReM2.trans hM2M1)).mono_right
+        interior_subset).symm
+    · exact ((disjoint_cusp_interior b' (hEdM2.trans hM2M1)).mono_right
+        interior_subset).symm
+  · rcases c with _ | _
+    · exact ((disjoint_slim_interior H j' hReM2).mono_right interior_subset).symm
+    · exact ((disjoint_slim_interior H j' hEdM2).mono_right interior_subset).symm
   · rcases c with _ | _ <;> rcases c' with _ | _
     · exact (hne rfl).elim
-    · exact ((disjoint_edge_interior_JN74 H hReM3).mono_right interior_subset).symm
-    · exact (disjoint_edge_interior_JN74 H hReM3).mono_right interior_subset
+    · exact ((disjoint_edge_interior H hReM3).mono_right interior_subset).symm
+    · exact (disjoint_edge_interior H hReM3).mono_right interior_subset
     · exact (hne rfl).elim
 
-def junctions_of_actual_decomposition74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
+def junctions_of_decomposition74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
     (H : StageCutGeometry74 A D) :
-    JunctionsV2 W E A.zero A.cusp H.rows.slimPieces H.rows.edge H.rows.circle where
-  cover := cover_JN74 H
-  interiors_disjoint := interiors_disjoint_JN74 H
+    Junctions W E A.zero A.cusp H.rows.slimPieces H.rows.edge H.rows.circle where
+  cover := cover H
+  interiors_disjoint := interiors_disjoint H
   shared_eq := H.rows.slim.shared_eq
   zero_cusp_disjoint := H.cover.zero_cusp_disjoint
   horizontal := H.faces.horizontal
@@ -207,16 +207,16 @@ def junctions_of_actual_decomposition74 (A : SmoothStageGeometry74 W E) (D : Sta
   rimBase_smooth := H.rims.rimBase_smooth
   rim_fibre := H.rims.rim_fibre
   edge_region := by
-    rw [H.rows.edgePiece_eq, region_eq_M₃_JN74 H]
+    rw [H.rows.edgePiece_eq, region_eq_M₃ H]
     exact H.rims.edge_region
   local_faces := H.rims.local_faces
   region_eq := by
-    rw [H.rows.regionM3_eq, region_eq_M₃_JN74 H]
+    rw [H.rows.regionM3_eq, region_eq_M₃ H]
   frontier_M2 := by
     rw [H.rows.regionM2_eq]
     exact H.faces.frontier_M2
   region_boundary := by
-    rw [region_eq_M₃_JN74 H]
+    rw [region_eq_M₃ H]
     exact H.faces.region_boundary
   slim_M2 := by
     rw [H.rows.slim.union_eq, H.rows.regionM2_eq]
@@ -227,4 +227,4 @@ def junctions_of_actual_decomposition74 (A : SmoothStageGeometry74 W E) (D : Sta
 
 end Junctions
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

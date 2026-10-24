@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem range_le_of_not_transverse_F4A (L K : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
+theorem range_le_of_not_transverse (L K : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
     (hL : Function.Injective L) (hnot : ¬ Function.Surjective (L.coprod (-K))) :
     LinearMap.range K.toLinearMap ≤ LinearMap.range L.toLinearMap := by
   let S := LinearMap.range (L.coprod (-K)).toLinearMap
@@ -36,7 +36,7 @@ theorem range_le_of_not_transverse_F4A (L K : ℂ →L[ℝ] E) (hd3 : Module.fin
       omega)
   exact hKS.trans hEq.ge
 
-theorem fderiv_symm_fderiv_F4A {e : OpenPartialHomeomorph ℂ ℂ}
+theorem fderiv_symm_fderiv {e : OpenPartialHomeomorph ℂ ℂ}
     (hei : ContDiffOn ℝ ∞ e.symm e.target) {z : ℂ} (hz : z ∈ e.source)
     (hdiff : DifferentiableAt ℝ e z) (v : ℂ) :
     fderiv ℝ e.symm (e z) (fderiv ℝ e z v) = v := by
@@ -51,7 +51,7 @@ theorem fderiv_symm_fderiv_F4A {e : OpenPartialHomeomorph ℂ ℂ}
     (hasFDerivAt_id z).congr_of_eventuallyEq (by filter_upwards [h1] with x hx using hx)
   exact congrArg (fun L : ℂ →L[ℝ] ℂ => L v) (hc.unique hid)
 
-theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem fderiv_height_diff_eq_zero (hd3 : Module.finrank ℝ E = 3)
     {X : ℂ → E} {s : Set ℂ} (hXd : ∀ z ∈ s, DifferentiableAt ℝ X z)
     (hrank : ∀ z ∈ s, Function.Injective (fderiv ℝ X z))
     {proj : E →L[ℝ] ℂ} {N : E} {lift : ℂ →L[ℝ] E} {Q : E →L[ℝ] E →L[ℝ] ℝ} {x₀ : E} {y₀ : ℂ}
@@ -75,7 +75,7 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
     (hei₁.contDiffAt (e₁.open_target.mem_nhds (hO₁ hy))).differentiableAt (by simp)
   have hsd₂ : DifferentiableAt ℝ e₂.symm y :=
     (hei₂.contDiffAt (e₂.open_target.mem_nhds (hO₂ hy))).differentiableAt (by simp)
-  have hrange := range_le_of_not_transverse_F4A _ _ hd3 (hrank _ (he₁s hz₁)) hnot
+  have hrange := range_le_of_not_transverse _ _ hd3 (hrank _ (he₁s hz₁)) hnot
   have key : ∀ (e' : OpenPartialHomeomorph ℂ ℂ) (hsub : e'.source ⊆ s)
       (hd : DifferentiableAt ℝ e'.symm y) (hOe : O ⊆ e'.target)
       (hr : ∀ y ∈ O, X (e'.symm y) = x₀ + lift (y - y₀) + (Q N (X (e'.symm y) - x₀)) • N),
@@ -150,7 +150,7 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
     have hu' : fderiv ℝ X (e₁.symm y) u = N := hu
     rw [hu', hPN]
   have hu0 : u = 0 := by
-    have := fderiv_symm_fderiv_F4A hei₁ hz₁ hdiffe₁ u
+    have := fderiv_symm_fderiv hei₁ hz₁ hdiffe₁ u
     rw [hu1, map_zero] at this
     exact this.symm
   have hN0 : N = 0 := by
@@ -159,7 +159,7 @@ theorem fderiv_height_diff_eq_zero_F4A (hd3 : Module.finrank ℝ E = 3)
   rw [hN0] at hNN
   simp at hNN
 
-theorem surjective_coprod_of_fderiv_height_diff_ne_zero_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem surjective_coprod_of_fderiv_height_diff_ne_zero (hd3 : Module.finrank ℝ E = 3)
     {X : ℂ → E} {s : Set ℂ} (hXd : ∀ z ∈ s, DifferentiableAt ℝ X z)
     (hrank : ∀ z ∈ s, Function.Injective (fderiv ℝ X z))
     {proj : E →L[ℝ] ℂ} {N : E} {lift : ℂ →L[ℝ] E} {Q : E →L[ℝ] E →L[ℝ] ℝ} {x₀ : E} {y₀ : ℂ}
@@ -175,7 +175,7 @@ theorem surjective_coprod_of_fderiv_height_diff_ne_zero_F4A (hd3 : Module.finran
     (hdw : fderiv ℝ (fun y => Q N (X (e₁.symm y) - x₀) - Q N (X (e₂.symm y) - x₀)) y ≠ 0) :
     Function.Surjective ((fderiv ℝ X (e₁.symm y)).coprod (-(fderiv ℝ X (e₂.symm y)))) := by
   by_contra hns
-  exact hdw (fderiv_height_diff_eq_zero_F4A hd3 hXd hrank hNN hPN he₁ he₁s he₂s hei₁ hei₂ hOo
+  exact hdw (fderiv_height_diff_eq_zero hd3 hXd hrank hNN hPN he₁ he₁s he₂s hei₁ hei₂ hOo
     hO₁ hO₂ hrecon hy hns)
 
 end DifferentialGeometry.Geometry

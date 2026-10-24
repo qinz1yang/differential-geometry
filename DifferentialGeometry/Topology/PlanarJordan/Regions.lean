@@ -50,6 +50,44 @@ theorem frontier_closure_inside {C : Set Plane} (hC : IsSeparating C) :
 
 end Schoenflies.IsSeparating
 
+namespace Schoenflies
+
+theorem closure_interior_frontier_inside_iff_of_local_graph
+    {C U : Set Plane} {g : Plane → ℝ} (hC : IsSeparating C)
+    (hgraph : ∀ p ∈ U, p ∈ C ↔ g p = 0)
+    (hside : ∀ p ∈ U, p ∈ inside C ↔ g p < 0) :
+    ∀ p ∈ U,
+      (p ∈ closure (inside C) ↔ g p ≤ 0) ∧
+      (p ∈ interior (closure (inside C)) ↔ g p < 0) ∧
+      (p ∈ frontier (closure (inside C)) ↔ g p = 0) := by
+  intro p hp
+  have hw : p ∈ closure (inside C) ↔ g p ≤ 0 := by
+    rw [(IsRegionOf.inside C).closure_eq hC, mem_union, hside p hp, hgraph p hp]
+    exact le_iff_lt_or_eq.symm
+  have hi : p ∈ interior (closure (inside C)) ↔ g p < 0 := by
+    constructor
+    · intro hpint
+      have hpcl : p ∈ closure (inside C) := interior_subset hpint
+      have hpc : p ∉ C := by
+        rw [← hC.frontier_closure_inside]
+        exact (mem_interior_iff_notMem_frontier hpcl).mp hpint
+      have hpout : p ∉ outside C := by
+        rw [hC.outside_eq_compl_closure_inside]
+        simpa using hpcl
+      have hpin : p ∈ inside C := by
+        have hunion : p ∈ inside C ∪ outside C := by
+          rw [inside_union_outside]
+          exact hpc
+        exact hunion.resolve_right hpout
+      exact (hside p hp).mp hpin
+    · intro hg
+      exact hC.isOpen_inside.subset_interior_closure ((hside p hp).mpr hg)
+  refine ⟨hw, hi, ?_⟩
+  rw [hC.frontier_closure_inside]
+  exact hgraph p hp
+
+end Schoenflies
+
 namespace DifferentialGeometry.Topology.PlanarJordan
 
 theorem eq_or_eq_of_isArcBetween_subset_isCutPair {J A B C : Set Schoenflies.Plane}

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowStdCompLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.capWindow_branch_late_P6L3 (C : ℝ≥0) :
+theorem RetainedCoreHistory.capWindow_branch_late (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
     ∃ Rr : ℝ, D₂ + 1 < Rr ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧
@@ -55,7 +56,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_P6L3 (C : ℝ≥0) :
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
             (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
-    RetainedCoreHistory.exists_capWindow_embedding_standard_close_late_P6LL.{u} C
+    Topology.RetainedCoreHistory.exists_capWindow_embedding_standard_close_late.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩
   obtain ⟨Rr, hRr, m₀, hm₀, ζ₀, δ₀, hζ₀, hδ₀, hP'⟩ := hP Dw D₂ η hDw hD₂ hη
   refine ⟨Rr, hRr, m₀, hm₀, ζ₀, δ₀, hζ₀, hδ₀, ?_⟩
@@ -67,7 +68,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_P6L3 (C : ℝ≥0) :
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-theorem RetainedCoreHistory.slice_dichotomy_late_P6L3
+theorem RetainedCoreHistory.slice_dichotomy_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -153,11 +154,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_P6L3
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_P6L3.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_P6L2 hεle κ C1 C2 hκ Ctime Cgrad
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint hεle κ C1 C2 hκ Ctime Cgrad
       hphi (2 * Dd * Real.sqrt A + 1) hAB 4
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ section Events
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem countable_eventTimes_WA (O : ObservationTower P g) : O.eventTimes.Countable := by
+theorem countable_eventTimes (O : ObservationTower P g) : O.eventTimes.Countable := by
   have hcov : O.eventTimes ⊆ ⋃ k : ℕ, O.eventTimes ∩ Icc (-(k : ℝ)) k := by
     intro x hx
     obtain ⟨k, hk⟩ := exists_nat_ge |x|
@@ -32,7 +33,7 @@ section Minimizer
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem exists_smooth_minimizer_HC2_WA (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem exists_smooth_minimizer (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀, tmin ≤ T₀ ∧ 1 ≤ T₀ ∧
       ∀ (T : ℝ) (hT : T₀ ≤ T) (t : ℝ) (ht : T ≤ t),
         ∃ v : C(closedDisk, (postStage F.observation t).Carrier),
@@ -42,7 +43,7 @@ theorem exists_smooth_minimizer_HC2_WA (M : PrescribedCuspMeridianTop_CPQ cores)
           riemannianDiskArea (postMetric F.observation t) v =
             morreyAreaS F.observation M.exterior.region T
               (fun s hs => M.transported s ((h₀.trans hT).trans hs)) t := by
-  obtain ⟨a, ha, T₀, h₀, htmin, h1, hHC⟩ := M.exists_eventual_confined_morrey_disk_HC2 tmin
+  obtain ⟨a, ha, T₀, h₀, htmin, h1, hHC⟩ := M.exists_eventual_confined_morrey_disk tmin
   refine ⟨T₀, h₀, htmin, h1, fun T hT t ht => ?_⟩
   obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, -⟩ := hHC T hT t ht
   have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
@@ -50,7 +51,7 @@ theorem exists_smooth_minimizer_HC2_WA (M : PrescribedCuspMeridianTop_CPQ cores)
   refine ⟨_,
     (hQ.comp ⟨Subtype.val, continuous_subtype_val⟩ contMDiff_subtype_val).smoothUpToBoundary,
     hweak, hrange, ?_⟩
-  exact (morreyAreaS_eq_area_HC_AT F.observation M.exterior.region T
+  exact (morreyAreaS_eq_area F.observation M.exterior.region T
     (fun s hs => M.transported s ((h₀.trans hT).trans hs)) t ht a ha ρ hρ hreg γU q hγ hsm hMor
     hrange).symm
 
@@ -62,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
 
-theorem pullbackMetricCross_trans_inner_WA (h : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
+theorem pullbackMetricCross_trans_inner (h : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
     (Φ : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ X) (ι : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Y) (q : X)
     (w w' : TangentSpace 𝓘(ℝ, E) q) :
     (Diffeomorph.pullbackMetricCross h (Φ.trans ι)).inner q w w' =
@@ -85,7 +86,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
-theorem ht_left_of_window_WA {t₀ : ℝ} (ht₀ : T ≤ t₀)
+theorem ht_left_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     (hmin : ∀ (s : ℝ) (hs : T ≤ s), ∃ v : C(closedDisk, (postStage O s).Carrier),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
       DiskWeakJordanTrace (γ s hs) v ∧ range v ⊆ W s ∧
@@ -141,14 +142,14 @@ theorem ht_left_of_window_WA {t₀ : ℝ} (ht₀ : T ≤ t₀)
     rw [← hγι θ, ← hψ, ψ.symm_apply_apply]
   · intro p _ w
     have key := hcs (ψ.symm p) (mfderiv (𝓡 3) (𝓡 3) ψ.symm p w)
-    rw [hG₀, hGι, ← pullbackMetricCross_trans_inner_WA] at key
+    rw [hG₀, hGι, ← pullbackMetricCross_trans_inner] at key
     have hgs : Diffeomorph.pullbackMetricCross
         (Diffeomorph.pullbackMetricCross (postMetric O s) ψ) ψ.symm = postMetric O s :=
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
     conv_rhs => rw [← hgs, Diffeomorph.pullbackMetricCross_inner]
     exact key
 
-theorem ht_right_of_transport_WA {t₀ : ℝ} (ht₀ : T ≤ t₀)
+theorem ht_right_of_transport {t₀ : ℝ} (ht₀ : T ≤ t₀)
     (hmin₀ : ∃ v : C(closedDisk, (postStage O t₀).Carrier),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
       DiskWeakJordanTrace (γ t₀ ht₀) v ∧ range v ⊆ W t₀ ∧

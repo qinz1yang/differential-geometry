@@ -590,7 +590,6 @@ theorem mixedCoeff_backgroundDifference_eq_pairTrace
   refine Finset.sum_congr rfl fun b _ => ?_
   ring
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_smul_b (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (c : ℝ) (v : TensorRSSpace r s I x) :
@@ -1092,8 +1091,6 @@ lemma slotInsertEndoCc_add_endo_c (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
   rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
   rw [slotInsertEndoFib_add_left, add_apply]
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma operatorFieldComposition_sub_left_cc (g₀ : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ₁ Φ₂ : SmoothCcTensor g₀ b c) (W : SmoothCcTensor g₀ a b) :
@@ -1245,7 +1242,6 @@ lemma toModel_cons_sum_smul {n : ℕ}
   rw [h1, h2]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
-
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma orthoFrame_center_repr (g : SmoothRiemannianMetric I M) (x : M)
@@ -1644,7 +1640,7 @@ lemma pairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
-theorem riemannCoeff_eq_pairTrace_L11 (g₀ g₁ : SmoothRiemannianMetric I M) :
+theorem riemannCoeff_eq_pairTrace (g₀ g₁ : SmoothRiemannianMetric I M) :
     ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ =
       (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₁)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
@@ -1706,7 +1702,7 @@ theorem riemannCoeff_eq_pairTrace_L11 (g₀ g₁ : SmoothRiemannianMetric I M) :
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
-theorem riemannMixedCoeff_eq_pairTrace_L01 (g₀ g₁ : SmoothRiemannianMetric I M) :
+theorem riemannMixedCoeff_eq_pairTrace (g₀ g₁ : SmoothRiemannianMetric I M) :
     ricciOrderZeroRiemannMixedCoeff (I := I) (M := M) g₀ g₁ =
       (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0

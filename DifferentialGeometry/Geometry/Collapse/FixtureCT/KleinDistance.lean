@@ -14,44 +14,44 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] kleinMS_OFT
+attribute [local instance] kleinMS
 
-def perDist_OFT (c u : ℝ) : ℝ := |u - c * round (u / c)|
+def perDist (c u : ℝ) : ℝ := |u - c * round (u / c)|
 
-theorem perDist_nonneg_OFT (c u : ℝ) : 0 ≤ perDist_OFT c u := abs_nonneg _
+theorem perDist_nonneg (c u : ℝ) : 0 ≤ perDist c u := abs_nonneg _
 
-theorem perDist_le_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (n : ℤ) :
-    perDist_OFT c u ≤ |u - (n : ℝ) * c| := by
+theorem perDist_le {c : ℝ} (hc : 0 < c) (u : ℝ) (n : ℤ) :
+    perDist c u ≤ |u - (n : ℝ) * c| := by
   have h := round_le (u / c) n
   have e1 : u - c * (round (u / c) : ℝ) = c * (u / c - (round (u / c) : ℝ)) := by
     field_simp
   have e2 : u - (n : ℝ) * c = c * (u / c - (n : ℝ)) := by
     field_simp
-  rw [perDist_OFT, e1, e2, abs_mul, abs_mul, abs_of_pos hc]
+  rw [perDist, e1, e2, abs_mul, abs_mul, abs_of_pos hc]
   exact mul_le_mul_of_nonneg_left h hc.le
 
-theorem perDist_le_half_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) : perDist_OFT c u ≤ c / 2 := by
+theorem perDist_le_half {c : ℝ} (hc : 0 < c) (u : ℝ) : perDist c u ≤ c / 2 := by
   have h := abs_sub_round (u / c)
   have e1 : u - c * (round (u / c) : ℝ) = c * (u / c - (round (u / c) : ℝ)) := by
     field_simp
-  rw [perDist_OFT, e1, abs_mul, abs_of_pos hc]
+  rw [perDist, e1, abs_mul, abs_of_pos hc]
   have hmul := mul_le_mul_of_nonneg_left h hc.le
   linarith only [hmul]
 
-theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
-    |perDist_OFT c u - perDist_OFT c v| ≤ |u - v| := by
-  have h1 : perDist_OFT c u ≤ |u - v| + perDist_OFT c v := by
-    have := perDist_le_OFT hc u (round (v / c))
+theorem perDist_lipschitz {c : ℝ} (hc : 0 < c) (u v : ℝ) :
+    |perDist c u - perDist c v| ≤ |u - v| := by
+  have h1 : perDist c u ≤ |u - v| + perDist c v := by
+    have := perDist_le hc u (round (v / c))
     have h' : |u - (round (v / c) : ℝ) * c| ≤ |u - v| + |v - c * (round (v / c) : ℝ)| := by
       have e : (round (v / c) : ℝ) * c = c * (round (v / c) : ℝ) := mul_comm _ _
       have := abs_sub_le u v ((round (v / c) : ℝ) * c)
       rw [e] at this
       rw [e]
       exact this
-    unfold perDist_OFT at this ⊢
+    unfold perDist at this ⊢
     linarith only [this, h']
-  have h2 : perDist_OFT c v ≤ |u - v| + perDist_OFT c u := by
-    have := perDist_le_OFT hc v (round (u / c))
+  have h2 : perDist c v ≤ |u - v| + perDist c u := by
+    have := perDist_le hc v (round (u / c))
     have h' : |v - (round (u / c) : ℝ) * c| ≤ |v - u| + |u - c * (round (u / c) : ℝ)| := by
       have e : (round (u / c) : ℝ) * c = c * (round (u / c) : ℝ) := mul_comm _ _
       have := abs_sub_le v u ((round (u / c) : ℝ) * c)
@@ -59,32 +59,32 @@ theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
       rw [e]
       exact this
     rw [abs_sub_comm v u] at h'
-    unfold perDist_OFT at this ⊢
+    unfold perDist at this ⊢
     linarith only [this, h']
   rw [abs_sub_le_iff]
   constructor <;> linarith only [h1, h2]
 
-theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s = 1)
-    (hs' : s = 1 ∨ s = -1) (n : ℤ) : perDist_OFT c (s * u + (n : ℝ) * c) = perDist_OFT c u := by
+theorem perDist_shift {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s = 1)
+    (hs' : s = 1 ∨ s = -1) (n : ℤ) : perDist c (s * u + (n : ℝ) * c) = perDist c u := by
   have hsabs : |s| = 1 := by rcases hs' with h | h <;> simp [h]
   apply le_antisymm
   · rcases hs' with h | h
-    · have := perDist_le_OFT hc (s * u + (n : ℝ) * c) (round (u / c) + n)
+    · have := perDist_le hc (s * u + (n : ℝ) * c) (round (u / c) + n)
       rw [h] at this ⊢
       push_cast at this
-      unfold perDist_OFT
+      unfold perDist
       calc |1 * u + (n : ℝ) * c - c * (round ((1 * u + (n : ℝ) * c) / c) : ℝ)|
           ≤ |1 * u + (n : ℝ) * c - ((round (u / c) : ℝ) + n) * c| := by
-            have := perDist_le_OFT hc (1 * u + (n : ℝ) * c) (round (u / c) + n)
+            have := perDist_le hc (1 * u + (n : ℝ) * c) (round (u / c) + n)
             push_cast at this
             exact this
         _ = |u - c * (round (u / c) : ℝ)| := by
             rw [show 1 * u + (n : ℝ) * c - ((round (u / c) : ℝ) + n) * c =
               u - c * (round (u / c) : ℝ) by ring]
-    · unfold perDist_OFT
+    · unfold perDist
       calc |s * u + (n : ℝ) * c - c * (round ((s * u + (n : ℝ) * c) / c) : ℝ)|
           ≤ |s * u + (n : ℝ) * c - ((-round (u / c) + n : ℤ) : ℝ) * c| :=
-            perDist_le_OFT hc (s * u + (n : ℝ) * c) (-round (u / c) + n)
+            perDist_le hc (s * u + (n : ℝ) * c) (-round (u / c) + n)
         _ = |u - c * (round (u / c) : ℝ)| := by
             rw [h]
             push_cast
@@ -99,22 +99,22 @@ theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s
       · exact ⟨-n, by rw [h]; push_cast; ring⟩
       · exact ⟨n, by rw [h]; ring⟩
     obtain ⟨m, hm⟩ := hint
-    have key : ∀ (z : ℝ) (k : ℤ), perDist_OFT c (s * z + (k : ℝ) * c) ≤ perDist_OFT c z := by
+    have key : ∀ (z : ℝ) (k : ℤ), perDist c (s * z + (k : ℝ) * c) ≤ perDist c z := by
       intro z k
       rcases hs' with h | h
-      · calc perDist_OFT c (s * z + (k : ℝ) * c)
+      · calc perDist c (s * z + (k : ℝ) * c)
             ≤ |s * z + (k : ℝ) * c - ((round (z / c) + k : ℤ) : ℝ) * c| :=
-              perDist_le_OFT hc _ _
-          _ = perDist_OFT c z := by
-              rw [h, perDist_OFT]
+              perDist_le hc _ _
+          _ = perDist c z := by
+              rw [h, perDist]
               push_cast
               rw [show 1 * z + (k : ℝ) * c - ((round (z / c) : ℝ) + k) * c =
                 z - c * (round (z / c) : ℝ) by ring]
-      · calc perDist_OFT c (s * z + (k : ℝ) * c)
+      · calc perDist c (s * z + (k : ℝ) * c)
             ≤ |s * z + (k : ℝ) * c - ((-round (z / c) + k : ℤ) : ℝ) * c| :=
-              perDist_le_OFT hc _ _
-          _ = perDist_OFT c z := by
-              rw [h, perDist_OFT]
+              perDist_le hc _ _
+          _ = perDist c z := by
+              rw [h, perDist]
               push_cast
               rw [show -1 * z + (k : ℝ) * c - (-(round (z / c) : ℝ) + k) * c =
                 -(z - c * (round (z / c) : ℝ)) by ring, abs_neg]
@@ -122,65 +122,65 @@ theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s
     rw [hm, ← hu] at this
     exact this
 
-theorem kSign_one_OFT : kSign_OFT 1 = -1 := by simp [kSign_OFT]
+theorem kSign_one : kSign 1 = -1 := by simp [kSign]
 
-theorem kSign_two_mul_OFT (j : ℤ) : kSign_OFT (2 * j) = 1 := by
-  simp [kSign_OFT, Int.negOnePow_two_mul]
+theorem kSign_two_mul (j : ℤ) : kSign (2 * j) = 1 := by
+  simp [kSign, Int.negOnePow_two_mul]
 
-theorem kSign_cases_OFT (k : ℤ) : (kSign_OFT k : ℝ) = 1 ∨ (kSign_OFT k : ℝ) = -1 := by
+theorem kSign_cases (k : ℤ) : (kSign k : ℝ) = 1 ∨ (kSign k : ℝ) = -1 := by
   rcases Int.isUnit_iff.mp (Int.negOnePow k).isUnit with h | h
   · left
-    rw [kSign_OFT, h]
+    rw [kSign, h]
     norm_num
   · right
-    rw [kSign_OFT, h]
+    rw [kSign, h]
     norm_num
 
-theorem norm_sq_three_OFT (w : E3) : ‖w‖ ^ 2 = w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 := by
+theorem norm_sq_three (w : E3) : ‖w‖ ^ 2 = w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
 
-theorem collapsed_le_norm_sub_smul_OFT (P : KleinPeriods_OFT) (u v : E3) (g : KleinGroup_OFT P) :
-    Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
-  rw [← Real.sqrt_sq (norm_nonneg (u - g • v)), norm_sq_three_OFT]
+theorem collapsed_le_norm_sub_smul (P : KleinPeriods) (u v : E3) (g : KleinGroup P) :
+    Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
+  rw [← Real.sqrt_sq (norm_nonneg (u - g • v)), norm_sq_three]
   apply Real.sqrt_le_sqrt
-  simp only [PiLp.sub_apply, kleinSmul_zero_OFT, kleinSmul_one_OFT, kleinSmul_two_OFT]
-  have h0 : perDist_OFT P.a (u 0 - v 0) ≤ |u 0 - (v 0 + (g.m : ℝ) * P.a)| := by
-    have := perDist_le_OFT P.a_pos (u 0 - v 0) g.m
+  simp only [PiLp.sub_apply, kleinSmul_zero, kleinSmul_one, kleinSmul_two]
+  have h0 : perDist P.a (u 0 - v 0) ≤ |u 0 - (v 0 + (g.m : ℝ) * P.a)| := by
+    have := perDist_le P.a_pos (u 0 - v 0) g.m
     rwa [show u 0 - v 0 - (g.m : ℝ) * P.a = u 0 - (v 0 + (g.m : ℝ) * P.a) by ring] at this
-  have hY : perDist_OFT P.b ((kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b) =
-      perDist_OFT P.b (v 1) :=
-    perDist_shift_OFT P.b_pos (v 1) _ (kSign_real_mul_self_OFT g.k) (kSign_cases_OFT g.k) g.n
-  have h1 := perDist_lipschitz_OFT P.b_pos (u 1)
-    ((kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)
+  have hY : perDist P.b ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b) =
+      perDist P.b (v 1) :=
+    perDist_shift P.b_pos (v 1) _ (kSign_real_mul_self g.k) (kSign_cases g.k) g.n
+  have h1 := perDist_lipschitz P.b_pos (u 1)
+    ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)
   rw [hY] at h1
-  have hp0 := perDist_nonneg_OFT P.a (u 0 - v 0)
-  have s0 : perDist_OFT P.a (u 0 - v 0) ^ 2 ≤ (u 0 - (v 0 + (g.m : ℝ) * P.a)) ^ 2 := by
+  have hp0 := perDist_nonneg P.a (u 0 - v 0)
+  have s0 : perDist P.a (u 0 - v 0) ^ 2 ≤ (u 0 - (v 0 + (g.m : ℝ) * P.a)) ^ 2 := by
     rw [← sq_abs (u 0 - (v 0 + (g.m : ℝ) * P.a))]
     exact pow_le_pow_left₀ hp0 h0 2
-  have s1 : (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 ≤
-      (u 1 - ((kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)) ^ 2 := by
-    rw [← sq_abs (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)),
-      ← sq_abs (u 1 - ((kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b))]
+  have s1 : (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 ≤
+      (u 1 - ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)) ^ 2 := by
+    rw [← sq_abs (perDist P.b (u 1) - perDist P.b (v 1)),
+      ← sq_abs (u 1 - ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b))]
     exact pow_le_pow_left₀ (abs_nonneg _) h1 2
   have hC : (0 : ℝ) ≤ (u 2 - (v 2 + (g.k : ℝ) * (P.L / 2))) ^ 2 := sq_nonneg _
   linarith only [s0, s1, hC]
 
-theorem le_dist_kleinPi_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
-    Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2) ≤
-      dist (kleinPi_OFT P u) (kleinPi_OFT P v) :=
-  le_dist_kleinPi_OFT P u v _ (collapsed_le_norm_sub_smul_OFT P u v)
+theorem le_dist_kleinPi_collapsed (P : KleinPeriods) (u v : E3) :
+    Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2) ≤
+      dist (kleinPi P u) (kleinPi P v) :=
+  le_dist_kleinPi P u v _ (collapsed_le_norm_sub_smul P u v)
 
-theorem exists_strip_match_OFT (c u v : ℝ) :
+theorem exists_strip_match (c u v : ℝ) :
     ∃ k₀ : ℤ, (k₀ = 0 ∨ k₀ = 1) ∧ ∃ n : ℤ,
-      |u - ((kSign_OFT k₀ : ℝ) * v + (n : ℝ) * c)| = |perDist_OFT c u - perDist_OFT c v| := by
+      |u - ((kSign k₀ : ℝ) * v + (n : ℝ) * c)| = |perDist c u - perDist c v| := by
   set ru := round (u / c)
   set rv := round (v / c)
-  have h0 : (kSign_OFT 0 : ℝ) = 1 := by rw [kSign_zero_OFT]; norm_num
-  have h1 : (kSign_OFT 1 : ℝ) = -1 := by rw [kSign_one_OFT]; norm_num
-  unfold perDist_OFT
+  have h0 : (kSign 0 : ℝ) = 1 := by rw [kSign_zero]; norm_num
+  have h1 : (kSign 1 : ℝ) = -1 := by rw [kSign_one]; norm_num
+  unfold perDist
   rcases le_or_gt 0 (u - c * ru) with hu | hu <;> rcases le_or_gt 0 (v - c * rv) with hv | hv
   · refine ⟨0, Or.inl rfl, ru - rv, ?_⟩
     rw [h0, abs_of_nonneg hu, abs_of_nonneg hv]
@@ -201,10 +201,10 @@ theorem exists_strip_match_OFT (c u v : ℝ) :
     rw [show u - (1 * v + ((ru : ℝ) - rv) * c) = -(-(u - c * ru) - -(v - c * rv)) by ring,
       abs_neg]
 
-theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
-    ∃ g : KleinGroup_OFT P, ‖u - g • v‖ ≤ Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
-  obtain ⟨k₀, hk₀, n, hn⟩ := exists_strip_match_OFT P.b (u 1) (v 1)
+theorem exists_smul_norm_le_collapsed (P : KleinPeriods) (u v : E3) :
+    ∃ g : KleinGroup P, ‖u - g • v‖ ≤ Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
+  obtain ⟨k₀, hk₀, n, hn⟩ := exists_strip_match P.b (u 1) (v 1)
   have hL := P.L_pos
   set j : ℤ := round ((u 2 - v 2 - (k₀ : ℝ) * (P.L / 2)) / P.L)
   have hj : |u 2 - (v 2 + ((k₀ + 2 * j : ℤ) : ℝ) * (P.L / 2))| ≤ P.L / 2 := by
@@ -219,38 +219,38 @@ theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
     linarith only [hmul]
   set m : ℤ := round ((u 0 - v 0) / P.a)
   refine ⟨⟨m, n, k₀ + 2 * j⟩, ?_⟩
-  rw [← Real.sqrt_sq (norm_nonneg _), norm_sq_three_OFT]
+  rw [← Real.sqrt_sq (norm_nonneg _), norm_sq_three]
   apply Real.sqrt_le_sqrt
-  simp only [PiLp.sub_apply, kleinSmul_zero_OFT, kleinSmul_one_OFT, kleinSmul_two_OFT]
-  have hks : kSign_OFT (k₀ + 2 * j) = kSign_OFT k₀ := by
-    rw [kSign_add_OFT, kSign_two_mul_OFT, mul_one]
+  simp only [PiLp.sub_apply, kleinSmul_zero, kleinSmul_one, kleinSmul_two]
+  have hks : kSign (k₀ + 2 * j) = kSign k₀ := by
+    rw [kSign_add, kSign_two_mul, mul_one]
   have e0 : u 0 - (v 0 + (m : ℝ) * P.a) = (u 0 - v 0) - P.a * (round ((u 0 - v 0) / P.a) : ℝ) := by
     ring
   rw [e0, hks]
   have s0 : ((u 0 - v 0) - P.a * (round ((u 0 - v 0) / P.a) : ℝ)) ^ 2 =
-      perDist_OFT P.a (u 0 - v 0) ^ 2 := by
-    rw [perDist_OFT, sq_abs]
-  have s1 : (u 1 - ((kSign_OFT k₀ : ℝ) * v 1 + (n : ℝ) * P.b)) ^ 2 =
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 := by
+      perDist P.a (u 0 - v 0) ^ 2 := by
+    rw [perDist, sq_abs]
+  have s1 : (u 1 - ((kSign k₀ : ℝ) * v 1 + (n : ℝ) * P.b)) ^ 2 =
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 := by
     rw [← sq_abs, hn, sq_abs]
   have s2 : (u 2 - (v 2 + ((k₀ + 2 * j : ℤ) : ℝ) * (P.L / 2))) ^ 2 ≤ (P.L / 2) ^ 2 := by
     rw [← sq_abs]
     exact pow_le_pow_left₀ (abs_nonneg _) hj 2
   linarith only [s0, s1, s2]
 
-theorem dist_kleinPi_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
-    dist (kleinPi_OFT P u) (kleinPi_OFT P v) ≤ Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
-  obtain ⟨g, hg⟩ := exists_smul_norm_le_collapsed_OFT P u v
-  exact (dist_kleinPi_le_smul_OFT P u v g).trans hg
+theorem dist_kleinPi_le_collapsed (P : KleinPeriods) (u v : E3) :
+    dist (kleinPi P u) (kleinPi P v) ≤ Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
+  obtain ⟨g, hg⟩ := exists_smul_norm_le_collapsed P u v
+  exact (dist_kleinPi_le_smul P u v g).trans hg
 
-theorem abs_dist_kleinPi_sub_collapsed_le_OFT (P : KleinPeriods_OFT) (u v : E3) :
-    |dist (kleinPi_OFT P u) (kleinPi_OFT P v) - Real.sqrt (perDist_OFT P.a (u 0 - v 0) ^ 2 +
-      (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
-  have hlo := le_dist_kleinPi_collapsed_OFT P u v
-  have hup := dist_kleinPi_le_collapsed_OFT P u v
+theorem abs_dist_kleinPi_sub_collapsed_le (P : KleinPeriods) (u v : E3) :
+    |dist (kleinPi P u) (kleinPi P v) - Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
+      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
+  have hlo := le_dist_kleinPi_collapsed P u v
+  have hup := dist_kleinPi_le_collapsed P u v
   have hL := half_pos P.L_pos
-  set A := perDist_OFT P.a (u 0 - v 0) ^ 2 + (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2
+  set A := perDist P.a (u 0 - v 0) ^ 2 + (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2
   have hA : 0 ≤ A := add_nonneg (sq_nonneg _) (sq_nonneg _)
   have hsq : Real.sqrt (A + (P.L / 2) ^ 2) ≤ Real.sqrt A + P.L / 2 := by
     rw [Real.sqrt_le_left (add_nonneg (Real.sqrt_nonneg A) hL.le)]
@@ -260,33 +260,33 @@ theorem abs_dist_kleinPi_sub_collapsed_le_OFT (P : KleinPeriods_OFT) (u v : E3) 
   rw [abs_le]
   constructor <;> linarith
 
-theorem abs_perDist_sub_le_dist_OFT (P : KleinPeriods_OFT) (u v : E3) :
-    |perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)| ≤ dist (kleinPi_OFT P u) (kleinPi_OFT P v) := by
-  refine le_trans ?_ (le_dist_kleinPi_collapsed_OFT P u v)
+theorem abs_perDist_sub_le_dist (P : KleinPeriods) (u v : E3) :
+    |perDist P.b (u 1) - perDist P.b (v 1)| ≤ dist (kleinPi P u) (kleinPi P v) := by
+  refine le_trans ?_ (le_dist_kleinPi_collapsed P u v)
   rw [← Real.sqrt_sq_eq_abs]
   apply Real.sqrt_le_sqrt
-  have hp : (0 : ℝ) ≤ perDist_OFT P.a (u 0 - v 0) ^ 2 := sq_nonneg _
+  have hp : (0 : ℝ) ≤ perDist P.a (u 0 - v 0) ^ 2 := sq_nonneg _
   linarith only [hp]
 
-theorem kleinUnit_strip_dist_OFT :
-    1 / 4 ≤ dist (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 0, 0]))
-        (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 1 / 4, 0])) ∧
-      dist (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 0, 0]))
-        (kleinPi_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 1 / 4, 0])) ≤
+theorem kleinUnit_strip_dist :
+    1 / 4 ≤ dist (kleinPi kleinUnit (WithLp.toLp 2 ![0, 0, 0]))
+        (kleinPi kleinUnit (WithLp.toLp 2 ![0, 1 / 4, 0])) ∧
+      dist (kleinPi kleinUnit (WithLp.toLp 2 ![0, 0, 0]))
+        (kleinPi kleinUnit (WithLp.toLp 2 ![0, 1 / 4, 0])) ≤
         Real.sqrt (1 / 16 + 1 / 4) := by
   have hr : round ((1 / 4 : ℝ) / 1) = 0 := by
     rw [round_eq_zero_iff]
     norm_num
-  have hY0 : perDist_OFT 1 0 = 0 := by simp [perDist_OFT]
-  have hY1 : perDist_OFT 1 (1 / 4) = 1 / 4 := by
-    rw [perDist_OFT, hr]
+  have hY0 : perDist 1 0 = 0 := by simp [perDist]
+  have hY1 : perDist 1 (1 / 4) = 1 / 4 := by
+    rw [perDist, hr]
     norm_num
-  have hx : perDist_OFT 1 (0 - 0) = 0 := by simp [perDist_OFT]
-  have hlo := le_dist_kleinPi_collapsed_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 0, 0])
+  have hx : perDist 1 (0 - 0) = 0 := by simp [perDist]
+  have hlo := le_dist_kleinPi_collapsed kleinUnit (WithLp.toLp 2 ![0, 0, 0])
     (WithLp.toLp 2 ![0, 1 / 4, 0])
-  have hup := dist_kleinPi_le_collapsed_OFT kleinUnit_OFT (WithLp.toLp 2 ![0, 0, 0])
+  have hup := dist_kleinPi_le_collapsed kleinUnit (WithLp.toLp 2 ![0, 0, 0])
     (WithLp.toLp 2 ![0, 1 / 4, 0])
-  simp only [kleinUnit_OFT, Matrix.cons_val_zero, Matrix.cons_val_one] at hlo hup
+  simp only [kleinUnit, Matrix.cons_val_zero, Matrix.cons_val_one] at hlo hup
   rw [hx, hY0, hY1] at hlo hup
   refine ⟨?_, ?_⟩
   · refine le_trans (le_of_eq ?_) hlo

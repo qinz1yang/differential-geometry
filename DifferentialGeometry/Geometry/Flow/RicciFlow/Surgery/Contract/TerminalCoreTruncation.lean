@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 import DifferentialGeometry.Topology.Embedding.CompactFrontier
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import DifferentialGeometry.Topology.ProperMap.HalfCylinderTruncation
 
 set_option autoImplicit false
 noncomputable section
@@ -28,13 +29,9 @@ theorem truncatedCore_isCompact
     (c : ConnectedComponents D.slab.terminalRegularOpen) (hc : c ∈ P.component)
     (t : P.hornIndex c → ℝ) : IsCompact (P.truncatedCore c t) := by
   let : Finite (P.hornIndex c) := P.hornIndex_finite c
-  apply (P.core_isCompact c hc).union
-  apply isCompact_iUnion
-  intro e
-  apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
-  apply (P.horn_smooth c e).continuousOn.mono
-  rintro p ⟨hp, ht⟩
-  exact ⟨hp, ht.1⟩
+  simpa only [TerminalCorePresentation.truncatedCore] using
+    DifferentialGeometry.Topology.isCompact_union_halfCylinderTruncations (K := P.core c) (h := fun e => P.horn c e)
+      (P.core_isCompact c hc) (fun e => P.horn_proper c e) t
 
 theorem hornTail_isClosed
     (c : ConnectedComponents D.slab.terminalRegularOpen)
@@ -104,25 +101,23 @@ theorem truncatedCore_frontier_subset_slices
   let : Finite (P.hornIndex c) := P.hornIndex_finite c
   let : LocallyPathConnectedSpace D.slab.terminalRegularOpen :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
-  have hopen : IsOpen {x : D.slab.terminalRegularOpen | ConnectedComponents.mk x = c} :=
+  let C : Set D.slab.terminalRegularOpen := {x | ConnectedComponents.mk x = c}
+  have hopen : IsOpen C :=
     (isOpen_discrete ({c} : Set (ConnectedComponents D.slab.terminalRegularOpen))).preimage
       ConnectedComponents.continuous_coe
-  have hclosed : IsClosed (⋃ e, P.hornTail c e (t e)) :=
-    isClosed_iUnion_of_finite fun e => P.hornTail_isClosed c e (t e) (ht e).le
-  intro x hx
-  have hxK := (P.truncatedCore_isCompact c hc t).isClosed.frontier_subset hx
-  have hxc := P.truncatedCore_subset_component c hc t hxK
-  by_contra hxS
-  have hxT : x ∉ ⋃ e, P.hornTail c e (t e) := by
-    intro hxT
-    obtain ⟨e, he⟩ := mem_iUnion.mp hxT
-    exact hxS (mem_iUnion.mpr ⟨e, P.truncatedCore_inter_tail_subset_slice c t ht e ⟨hxK, he⟩⟩)
-  have hsub : {x : D.slab.terminalRegularOpen | ConnectedComponents.mk x = c} ∩
-      (⋃ e, P.hornTail c e (t e))ᶜ ⊆ P.truncatedCore c t := by
-    rintro y ⟨hyc, hyT⟩
-    exact (P.component_subset_truncatedCore_union_tails c hc t hyc).resolve_right hyT
-  exact hx.2 (mem_interior_iff_mem_nhds.mpr
-    (Filter.mem_of_superset ((hopen.inter hclosed.isOpen_compl).mem_nhds ⟨hxc, hxT⟩) hsub))
+  have hclosed : IsClosed C :=
+    (isClosed_discrete ({c} : Set (ConnectedComponents D.slab.terminalRegularOpen))).preimage
+      ConnectedComponents.continuous_coe
+  have hgen := DifferentialGeometry.Topology.isCompact_union_halfCylinderTruncation
+    (C := C) (K := P.core c) (h := fun e => P.horn c e) ⟨hclosed, hopen⟩
+    (P.core_isCompact c hc) (fun e => P.horn_proper c e) (fun e => P.horn_injOn c e)
+    (fun e e' hne => P.horn_range_disjoint c e e' hne) (fun e => P.horn_meets_core c e)
+    (P.horn_covers_component c hc) t ht
+  have hslice : (⋃ e, P.horn c e '' (univ ×ˢ ({t e} : Set ℝ))) =
+      ⋃ e, range (fun y : Sphere 2 => P.horn c e (y, t e)) := by
+    ext x
+    simp
+  simpa only [TerminalCorePresentation.truncatedCore, C, hslice] using hgen.2
 
 end TerminalCorePresentation
 

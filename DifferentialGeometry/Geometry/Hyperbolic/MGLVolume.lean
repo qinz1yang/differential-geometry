@@ -166,7 +166,7 @@ private theorem mglB_exists_partialDiffeomorph {ε ρ : ℝ} (hρ0 : 0 < ρ) (h�
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mglB_volume_image_ball_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε)
+theorem mglB_volume_image_ball {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
     (hmetric : ∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
@@ -199,7 +199,7 @@ theorem mglB_volume_image_ball_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mglB_image_ball_subset_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε) (hρ1 : 2 * ρ ≤ 1)
+theorem mglB_image_ball_subset {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε) (hρ1 : 2 * ρ ≤ 1)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
     (hmetric : ∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
@@ -246,7 +246,7 @@ theorem mglB_image_ball_subset_C12X {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_ballVolume_lower_of_thick_C12X {ε : ℝ} (hε : 0 < ε) :
+theorem exists_ballVolume_lower_of_thick {ε : ℝ} (hε : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1))
       (e : Q[Γ] ≃ₜ H.Carrier),
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) →
@@ -278,8 +278,8 @@ theorem exists_ballVolume_lower_of_thick_C12X {ε : ℝ} (hε : 0 < ε) :
   calc min V 1 ≤ V := min_le_left _ _
     _ = riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         ((e ∘ π[Γ]) '' Metric.ball x (min (ε / 2) (1 / 4 : ℝ))) :=
-      (mglB_volume_image_ball_C12X hρ0 hρε H Γ e he hmetric hx).symm
+      (mglB_volume_image_ball hρ0 hρε H Γ e he hmetric hx).symm
     _ ≤ ballVolume H.metric (e (π[Γ] x)) 1 :=
-      measure_mono (mglB_image_ball_subset_C12X hρ0 hρε hρ1 H Γ e he hmetric hx)
+      measure_mono (mglB_image_ball_subset hρ0 hρε hρ1 H Γ e he hmetric hx)
 
 end DifferentialGeometry.RicciFlow.LongTime.External

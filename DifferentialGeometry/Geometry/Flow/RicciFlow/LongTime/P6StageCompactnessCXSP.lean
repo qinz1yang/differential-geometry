@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageVolumeFromJetsCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_stage_pointed_convergence_of_jets_CXSP
+theorem exists_stage_pointed_convergence_of_jets
     (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ} (hrho : 0 < rho)
@@ -57,7 +58,7 @@ theorem exists_stage_pointed_convergence_of_jets_CXSP
             (1 + eps) * L.metric.inner x v v := by
   intro X hjets
   refine exists_pointed_convergence_with_uniform_metric_bounds_on_base_components X hrho ?_
-    hjets (stage_volume_window_of_jets_CXSP P g Q hQ x ε C1 C2 hcan hjets)
+    hjets (stage_volume_window_of_jets P g Q hQ x ε C1 C2 hcan hjets)
   intro R _hR _hRrho
   exact Eventually.of_forall fun n =>
     (Geometry.Metric.isClosed_riemannianClosedBallOf (X.obj n).metric

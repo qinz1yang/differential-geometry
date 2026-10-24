@@ -84,7 +84,7 @@ theorem warp_raisedKoszul_apply (p0 p1 p2 : E →L[ℝ] ℝ)
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem warp_curve_geodesic_CPF3 (p0 p1 p2 : E →L[ℝ] ℝ)
+theorem warp_curve_geodesic (p0 p1 p2 : E →L[ℝ] ℝ)
     (hcoord : ∀ v : E, p0 v = 0 → p1 v = 0 → p2 v = 0 → v = 0)
     (g : SmoothRiemannianMetric I M) {F : E → M} {U : Set E} (hU : IsOpen U)
     (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U)
@@ -213,7 +213,7 @@ theorem scH''_eq {R : ℝ} (hR : 0 < R) (τ : ℝ) :
   rw [this]
   field_simp
 
-theorem exists_semicircle_CPF3 {s ℓ : ℝ} (hs : 0 < s) (hℓ : 0 < ℓ) :
+theorem exists_semicircle {s ℓ : ℝ} (hs : 0 < s) (hℓ : 0 < ℓ) :
     ∃ a R : ℝ, 0 < a ∧ 0 < R ∧ scF R a = ℓ / 2 ∧ scH R a = s ∧ scH R (-a) = s ∧
       (∀ τ ∈ Set.Icc (-a) a, s ≤ scH R τ) ∧ s < scH R 0 := by
   set z0 : ℝ := Real.exp (s / 2) with hz0

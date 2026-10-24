@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInter
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+import DifferentialGeometry.Geometry.Fibration.CircleGram
 
 set_option autoImplicit false
 
@@ -59,7 +60,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem exists_rescaled_minimizing_SGP2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem exists_rescaled_minimizing_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x y : X) :
     ∃ v : TangentSpace 𝓘(ℝ, E3) x, g.inner x v v = dist x y ^ 2 ∧
       ∀ (R : ℝ) (hR : 0 < R),
@@ -103,11 +104,11 @@ theorem exists_rescaled_minimizing_SGP2_BAUGP (g : SmoothRiemannianMetric 𝓘(�
 
 theorem SlimCentreOn.abs_coord_sub_le_SGP2_BAUGP {β₁ : ℝ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) (y z : X) :
-    |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
+    |S.coord y - S.coord z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
   have hr := hρ j
   have hK : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) = 1 + σs := Real.coe_toNNReal _ (by linarith)
-  suffices h' : |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
-    calc |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
+  suffices h' : |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
+    calc |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
       _ = (1 + σs) * (ρ j)⁻¹ * dist y z := by ring
   let P := S.packet
   let iZ := S.instZ
@@ -123,17 +124,17 @@ theorem SlimCentreOn.abs_coord_sub_le_SGP2_BAUGP {β₁ : ℝ} {j : X}
   rw [hK, Real.dist_eq] at h
   exact h
 
-theorem SlimCentreOn.abs_mvfderiv_le_SGP2_BAUGP {β₁ : ℝ} {j : X}
+theorem SlimCentreOn.abs_mvfderiv_le {β₁ : ℝ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (z : TangentSpace 𝓘(ℝ, E3) x) :
-    |mvfderiv 𝓘(ℝ, E3) S.coord_BCG2 x z| ≤ (1 + σs) * (ρ j)⁻¹ * Real.sqrt (g.inner x z z) := by
-  have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) S.coord_BCG2 x :=
-    (S.contMDiffOn_coord_BAUGA.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
+    |mvfderiv 𝓘(ℝ, E3) S.coord x z| ≤ (1 + σs) * (ρ j)⁻¹ * Real.sqrt (g.inner x z z) := by
+  have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) S.coord x :=
+    (S.contMDiffOn_coord.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have hM : CompleteSpace X := ‹CompleteSpace X›
   exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hdiff
     (fun y _ z _ => S.abs_coord_sub_le_SGP2_BAUGP hσs y z) z
 
-theorem SlimCentreOn.test_phys_SGP2_BAUGP {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
+theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x y : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hy : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j))
     (hxy : 10 ^ 6 * Δ * ρ j < dist x y) {v : TangentSpace 𝓘(ℝ, E3) x}
     (hvv : g.inner x v v = dist x y ^ 2)
@@ -150,12 +151,12 @@ theorem SlimCentreOn.test_phys_SGP2_BAUGP {β₁ : ℝ} {j : X} (S : SlimCentreO
         scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y) :
-    |mvfderiv 𝓘(ℝ, E3) S.coord_BCG2 x v - ((sgpSplitMap_BAUGP S y).fst - (sgpSplitMap_BAUGP S x).fst)| <
+    |mvfderiv 𝓘(ℝ, E3) S.coord x v - ((splitMap S y).fst - (splitMap S x).fst)| <
       σs * ((ρ j)⁻¹ * dist x y) := by
   have hr := hρ j
   have hL : 0 < 10 ^ 6 * Δ * ρ j := pos_of_mem_ball hx
-  have hx' : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hx
-  have hy' : (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ / σs := inv_mul_dist_lt_of_mem_ball_LC87 hr hy
+  have hx' : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball hr hx
+  have hy' : (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ / σs := inv_mul_dist_lt_of_mem_ball hr hy
   have hxy' : 10 ^ 6 * Δ < (ρ j)⁻¹ * dist x y := by
     rw [lt_inv_mul_iff₀ hr]
     linarith
@@ -168,13 +169,13 @@ theorem SlimCentreOn.test_phys_SGP2_BAUGP {β₁ : ℝ} {j : X} (S : SlimCentreO
   have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
     rw [gInner_smul_self, hvv]
     field_simp [hr.ne', hd.ne']
-  have hsm : mvfderiv 𝓘(ℝ, E3) S.coord_BCG2 x ((ρ j / d) • v) =
-      r⁻¹ * mvfderiv 𝓘(ℝ, E3) S.coord_BCG2 x v := by
+  have hsm : mvfderiv 𝓘(ℝ, E3) S.coord x ((ρ j / d) • v) =
+      r⁻¹ * mvfderiv 𝓘(ℝ, E3) S.coord x v := by
     rw [map_smul, smul_eq_mul, hcr]
-  suffices hT' : |mvfderiv 𝓘(ℝ, E3) S.coord_BCG2 x ((ρ j / d) • v) -
-      ((sgpSplitMap_BAUGP S y).fst - (sgpSplitMap_BAUGP S x).fst) / r| < σs by
+  suffices hT' : |mvfderiv 𝓘(ℝ, E3) S.coord x ((ρ j / d) • v) -
+      ((splitMap S y).fst - (splitMap S x).fst) / r| < σs by
     rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized_SGP2 hrpos hT'
+    exact abs_sub_lt_of_normalized hrpos hT'
   let P := S.packet
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -203,25 +204,25 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
     (ha : a = 1 ∨ a = -1) :
     ∃ y ∈ ball i (21 * (1000000 * Δ) * ρ i),
       |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δ ∧
-      10 * (1000000 * Δ) - δ < a * (sgpRaw_BAUGP S i y - sgpRaw_BAUGP S i x) := by
+      10 * (1000000 * Δ) - δ < a * (slimRaw S i y - slimRaw S i x) := by
   have hri := hρ i
   have hΔ0 : 0 < Δ := by linarith
   have hL0 : 0 < 1000000 * Δ * ρ i := by positivity
   have hLp : 0 < 1000000 * Δ := by positivity
-  obtain ⟨-, hdist, hlift⟩ := sgp02_reference_tests_BAUGP S hΔ hβ hi
+  obtain ⟨-, hdist, hlift⟩ := reference_comparison S hΔ hβ hi
   let iZ := (S.centre i hi).instZ
-  set F := sgpSplitMap_BAUGP (S.centre i hi) with hF
+  set F := splitMap (S.centre i hi) with hF
   have hdist' : ∀ x ∈ ball i (100 * (1000000 * Δ) * ρ i),
       ∀ x' ∈ ball i (100 * (1000000 * Δ) * ρ i),
       |dist (F x) (F x') - (ρ i)⁻¹ * dist x x'| ≤ δ := hdist
   have hlift' : ∀ y, dist y (F i) < 20 * (1000000 * Δ) →
       ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (F x) < δ := hlift
   have hx100 : x ∈ ball i (100 * (1000000 * Δ) * ρ i) :=
-    ball_subset_ball (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hLp.le) hri.le) hx
+    _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hLp.le) hri.le) hx
   have hi100 : i ∈ ball i (100 * (1000000 * Δ) * ρ i) := mem_ball_self (by positivity)
   have hxi := hdist' x hx100 i hi100
   have hxi' : (ρ i)⁻¹ * dist x i < 95 / 100 * (1000000 * Δ) :=
-    inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+    inv_mul_dist_lt_of_mem_ball hri hx
   have ha2 : a * a = 1 := by rcases ha with rfl | rfl <;> norm_num
   have haabs : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   let ystar : WithLp 2 (ℝ × (S.centre i hi).Z) :=
@@ -229,7 +230,7 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := dist_toLp_same_snd_SGP2 _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_same_snd_KA2 _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]
@@ -240,7 +241,7 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
     nlinarith only [h1, h2, hxi', hδ1, hΔ, hLp, hL0, hri]
   obtain ⟨y, hy, hyd⟩ := hlift' ystar hys
   have hy100 : y ∈ ball i (100 * (1000000 * Δ) * ρ i) :=
-    ball_subset_ball (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hLp.le) hri.le) hy
+    _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hLp.le) hri.le) hy
   have hxy := hdist' x hx100 y hy100
   have hFxy : |dist (F x) (F y) - 10 * (1000000 * Δ)| < δ := by
     have t1 := dist_triangle (F x) ystar (F y)
@@ -258,7 +259,7 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
   · rw [abs_lt] at hFxy ⊢
     rw [abs_le] at hxy
     constructor <;> linarith [hxy.1, hxy.2, hFxy.1, hFxy.2]
-  · simp only [sgpRaw_of_mem_BAUGP S hi]
+  · simp only [slim_raw_of_mem S hi]
     have he : a * ((F y).fst - (F x).fst) =
         a * ((F y).fst - ((F x).fst + 10 * (1000000 * Δ) * a)) +
           10 * (1000000 * Δ) * (a * a) := by ring
@@ -268,18 +269,18 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
     rw [he, ha2, mul_one]
     linarith [neg_abs_le (a * ((F y).fst - ((F x).fst + 10 * (1000000 * Δ) * a)))]
 
-theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {θ E δ : ℝ}
+theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {θ E δ : ℝ}
     (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E) (hEθ : E < θ ^ 2 / 10 ^ 6)
     (hδ : 0 < δ) (hδθ : δ < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs) (hσθ : σs < θ ^ 2 / 10 ^ 6)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i j : X} (hi : i ∈ S.centres)
     (hj : j ∈ S.centres) (hs1 : 99 / 100 < ρ j / ρ i) (hs2 : ρ j / ρ i < 101 / 100)
     (hdij : dist i j < 2 * (1000000 * Δ) * ρ i) {a : ℝ} (ha : a = 1 ∨ a = -1)
     (hRA : ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
-      |ρ j / ρ i * sgpRaw_BAUGP S j x - a * sgpRaw_BAUGP S i x - ρ j / ρ i * sgpRaw_BAUGP S j i| < E)
+      |ρ j / ρ i * slimRaw S j x - a * slimRaw S i x - ρ j / ρ i * slimRaw S j i| < E)
     {x : X} (hxi : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i))
     (hxj : x ∈ ball j (1000000 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x w -
-        a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x w| ≤
+    |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x w -
+        a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x w| ≤
       θ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
   have hrj := hρ j
@@ -296,7 +297,7 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
     rw [div_lt_iff₀ hri] at hs2
     linarith only [hs2]
   obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2_BAUGP S hΔ hδ1 hβ hi hxi ha
-  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2_BAUGP g hmetric x y
+  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_geodesic g hmetric x y
   set d := dist x y with hd
   set r := (ρ i)⁻¹ * d with hr
   have hr1 : 10 * (1000000 * Δ) - 2 * δ < r := by linarith only [(abs_lt.mp hdxy).1]
@@ -307,43 +308,43 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith only [hΔ]
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hxi
+    refine _root_.Metric.ball_subset_ball ?_ hxi
     simpa only [one_mul] using
-      (mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le)
+      (mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le)
   have hσ24 : σs * 24 ≤ 1 := by linarith only [hσθ, hθ2]
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hy21
+    refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (sgp03_num_outer_SGP2 hLpos.le hσs (by linarith only [hσ24])) hri.le
+      (num_outer hLpos.le hσs (by linarith only [hσ24])) hri.le
   have hxyi : 10 ^ 6 * Δ * ρ i < d := by
     rw [h106, hdeq]
-    exact sgp03_num_far_SGP2 hL6 hδ1 hri (by linarith only [hri]) hr1
-  have Ti := (S.centre i hi).test_phys_SGP2_BAUGP hxLi hyLi hxyi hvv (hgeo (ρ i) hri)
+    exact num_far hL6 hδ1 hri (by linarith only [hri]) hr1
+  have Ti := (S.centre i hi).test_phys hxLi hyLi hxyi hvv (hgeo (ρ i) hri)
   have hxLj : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by rw [h106]; exact hxj
   have hyLj : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) := by
     rw [h106, mem_ball]
     have hyi : dist y i < 21 * (1000000 * Δ) * ρ i := hy21
     have htri := dist_triangle y i j
-    have h24 := mul_le_mul_of_nonneg_right (sgp03_num_outer_SGP2 hLpos.le hσs hσ24) hrj.le
-    have hl := sgp03_num_lift_SGP2 hLpos hri hij hyi hdij
+    have h24 := mul_le_mul_of_nonneg_right (num_outer hLpos.le hσs hσ24) hrj.le
+    have hl := num_lift hLpos hri hij hyi hdij
     exact htri.trans_lt (hl.trans_le h24)
   have hxyj : 10 ^ 6 * Δ * ρ j < d := by
     rw [h106, hdeq]
-    exact sgp03_num_far_SGP2 hL6 hδ1 hri hji.le hr1
-  have Tj := (S.centre j hj).test_phys_SGP2_BAUGP hxLj hyLj hxyj hvv (hgeo (ρ j) hrj)
+    exact num_far hL6 hδ1 hri hji.le hr1
+  have Tj := (S.centre j hj).test_phys hxLj hyLj hxyj hvv (hgeo (ρ j) hrj)
   have hrj' : (ρ j)⁻¹ * d = r / (ρ j / ρ i) := by rw [hr]; field_simp [hri.ne', hrj.ne']
   rw [hrj'] at Tj
-  have hRx := hRA x (ball_subset_ball
-    (mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 30) (by norm_num) hLpos.le hri.le) hxi)
-  have hRy := hRA y (ball_subset_ball
-    (mul_mul_le_mul_mul_SGP2 (k := 21) (k' := 30) (by norm_num) hLpos.le hri.le) hy21)
-  simp only [sgpRaw_of_mem_BAUGP S hj, sgpRaw_of_mem_BAUGP S hi] at hRx hRy hay
-  set uix := (sgpSplitMap_BAUGP (S.centre i hi) x).fst
-  set uiy := (sgpSplitMap_BAUGP (S.centre i hi) y).fst
-  set ujx := (sgpSplitMap_BAUGP (S.centre j hj) x).fst
-  set ujy := (sgpSplitMap_BAUGP (S.centre j hj) y).fst
-  set c := (sgpSplitMap_BAUGP (S.centre j hj) i).fst
+  have hRx := hRA x (_root_.Metric.ball_subset_ball
+    (mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (by norm_num) hLpos.le hri.le) hxi)
+  have hRy := hRA y (_root_.Metric.ball_subset_ball
+    (mul_mul_le_mul_mul (k := 21) (k' := 30) (by norm_num) hLpos.le hri.le) hy21)
+  simp only [slim_raw_of_mem S hj, slim_raw_of_mem S hi] at hRx hRy hay
+  set uix := (splitMap (S.centre i hi) x).fst
+  set uiy := (splitMap (S.centre i hi) y).fst
+  set ujx := (splitMap (S.centre j hj) x).fst
+  set ujy := (splitMap (S.centre j hj) y).fst
+  set c := (splitMap (S.centre j hj) i).fst
   have hinc : |ρ j / ρ i * (ujy - ujx) - a * (uiy - uix)| < 2 * E := by
     have he : ρ j / ρ i * (ujy - ujx) - a * (uiy - uix) =
         (ρ j / ρ i * ujy - a * uiy - ρ j / ρ i * c) -
@@ -357,7 +358,7 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
   obtain ⟨ε, hεdef, hε0, hσε, hε1, hεθ⟩ : ∃ ε : ℝ,
       ε = σs + (3 * δ + 2 * E) / (10 * (1000000 * Δ) - 2 * δ) ∧ 0 ≤ ε ∧ σs ≤ ε ∧ ε ≤ 1 / 2 ∧
         2 * ε + 12 * Real.sqrt ε ≤ θ :=
-    ⟨_, rfl, sgp03_budget_SGP2 hθ hθ1 hσs.le hσθ hδ.le hδθ hE hEθ hL6⟩
+    ⟨_, rfl, budget hθ hθ1 hσs.le hσθ hδ.le hδθ hE hEθ hL6⟩
   let B : E3 →L[ℝ] E3 →L[ℝ] ℝ := ((ρ i)⁻¹ ^ 2) • (g.inner x : E3 →L[ℝ] E3 →L[ℝ] ℝ)
   have hB : ∀ z z' : E3, B z z' = (ρ i)⁻¹ ^ 2 * g.inner x z z' := fun _ _ => rfl
   have hsqrt : ∀ z : E3, Real.sqrt (B z z) = (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := by
@@ -369,20 +370,20 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
   have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
     rw [hB]
     exact mul_nonneg (sq_nonneg _) (gInner_self_nonneg g x z)
-  let f : E3 →L[ℝ] ℝ := (ρ j / ρ i) • (mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x : E3 →L[ℝ] ℝ)
-  let h : E3 →L[ℝ] ℝ := a • (mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x : E3 →L[ℝ] ℝ)
-  have hfapp : ∀ z : E3, f z = ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x z :=
+  let f : E3 →L[ℝ] ℝ := (ρ j / ρ i) • (mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x : E3 →L[ℝ] ℝ)
+  let h : E3 →L[ℝ] ℝ := a • (mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x : E3 →L[ℝ] ℝ)
+  have hfapp : ∀ z : E3, f z = ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x z :=
     fun _ => rfl
-  have happ : ∀ z : E3, h z = a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x z := fun _ => rfl
+  have happ : ∀ z : E3, h z = a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x z := fun _ => rfl
   have haabs : |a| = 1 := by rcases ha with ha | ha <;> rw [ha] <;> norm_num
   have hf : ∀ z, |f z| ≤ (1 + ε) * Real.sqrt (B z z) := by
     intro z
-    have hb := (S.centre j hj).abs_mvfderiv_le_SGP2_BAUGP hσs.le hxLj z
+    have hb := (S.centre j hj).abs_mvfderiv_le hσs.le hxLj z
     have hg0 := Real.sqrt_nonneg (g.inner x z z)
     rw [hfapp, abs_mul, abs_of_pos hsj, hsqrt]
     have hk : ρ j / ρ i * ((1 + σs) * (ρ j)⁻¹ * Real.sqrt (g.inner x z z)) =
         (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by field_simp [hri.ne', hrj.ne']
-    calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x z|
+    calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x z|
         ≤ ρ j / ρ i * ((1 + σs) * (ρ j)⁻¹ * Real.sqrt (g.inner x z z)) :=
           mul_le_mul_of_nonneg_left hb hsj.le
       _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := hk
@@ -391,9 +392,9 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
           (mul_nonneg (inv_nonneg.mpr hri.le) (Real.sqrt_nonneg _))
   have hh : ∀ z, |h z| ≤ (1 + ε) * Real.sqrt (B z z) := by
     intro z
-    have hb := (S.centre i hi).abs_mvfderiv_le_SGP2_BAUGP hσs.le hxLi z
+    have hb := (S.centre i hi).abs_mvfderiv_le hσs.le hxLi z
     rw [happ, abs_mul, haabs, one_mul, hsqrt]
-    calc |mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x z|
+    calc |mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x z|
         ≤ (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := hb
       _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by ring
       _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by
@@ -405,20 +406,20 @@ theorem sgp03_derivative_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
     rw [gInner_smul_self, hvv, hdeq]
     field_simp [hri.ne', hrpos.ne']
   have hfw : 1 - ε ≤ f ((ρ i / d) • v) := by
-    change 1 - ε ≤ ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x ((ρ i / d) • v)
+    change 1 - ε ≤ ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x ((ρ i / d) • v)
     rw [map_smul, smul_eq_mul, hcr]
     have hV : 10 * (1000000 * Δ) - 2 * δ + δ < a * (uiy - uix) := by linarith only [hay]
     rw [hεdef]
-    exact sgp03_lower_j_SGP2 hsj hD hr1 hr2 Tj hinc hV
+    exact lower_j hsj hD hr1 hr2 Tj hinc hV
   have hhw : 1 - ε ≤ h ((ρ i / d) • v) := by
-    change 1 - ε ≤ a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x ((ρ i / d) • v)
+    change 1 - ε ≤ a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x ((ρ i / d) • v)
     rw [map_smul, smul_eq_mul, hcr]
     have hV : 10 * (1000000 * Δ) - 2 * δ + δ < a * (uiy - uix) := by linarith only [hay]
     rw [hεdef]
-    exact sgp03_lower_i_SGP2 ha hD hr1 hr2 hE Ti hV
-  have key := abs_sub_le_of_form_saturation_SGP2 B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
-  have key' : |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord_BCG2 x w -
-      a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord_BCG2 x w| ≤
+    exact lower_i ha hD hr1 hr2 hE Ti hV
+  have key := abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key' : |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x w -
+      a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x w| ≤
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
@@ -428,10 +429,10 @@ theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β �
     (hdij : dist i j < 2 * (1000000 * Δ) * ρ i) {a : ℝ} (ha : a = 1 ∨ a = -1)
     (hE1 : E < 1 / 100) (hvs1 : vs < 1 / 100)
     (hRA : ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
-      |ρ j / ρ i * sgpRaw_BAUGP S j x - a * sgpRaw_BAUGP S i x - ρ j / ρ i * sgpRaw_BAUGP S j i| < E)
-    (hval : ∀ x ∈ ball i (10 ^ 6 * Δ * ρ i), |(S.centre i hi).coord_BCG2 x - sgpRaw_BAUGP S i x| < vs)
+      |ρ j / ρ i * slimRaw S j x - a * slimRaw S i x - ρ j / ρ i * slimRaw S j i| < E)
+    (hval : ∀ x ∈ ball i (10 ^ 6 * Δ * ρ i), |(S.centre i hi).coord x - slimRaw S i x| < vs)
     {x : X} (hxi : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i))
-    (hf : slimCutoffProfile_LC87 ((a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i) /
+    (hf : slimCutoffProfile ((a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i) /
       (ρ j / ρ i * (100000 * Δ))) ≠ 0) :
     x ∈ ball j (91 / 100 * (1000000 * Δ) * ρ j) := by
   have hri := hρ i
@@ -443,7 +444,7 @@ theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β �
     rw [lt_div_iff₀ hri] at hs1
     linarith only [hs1]
   have haabs : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
-  set t := (a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i) /
+  set t := (a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i) /
     (ρ j / ρ i * (100000 * Δ)) with ht
   have htl : -(89 / 10) < t := by
     by_contra hle
@@ -452,45 +453,45 @@ theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β �
     by_contra hle
     exact hf (intervalPlateauProfile_zero_right (by norm_num) (by linarith only [not_lt.mp hle]))
   have hden : 0 < ρ j / ρ i * (100000 * Δ) := by positivity
-  have hlam : |a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i| <
+  have hlam : |a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i| <
       89 / 10 * (ρ j / ρ i * (100000 * Δ)) := by
     rw [abs_lt]
     rw [ht, lt_div_iff₀ hden] at htl
     rw [ht, div_lt_iff₀ hden] at htr
     constructor <;> linarith only [htl, htr]
-  have hRx := hRA x (ball_subset_ball (by linarith only [mul_pos hLpos hri]) hxi)
-  have hvx := hval x (ball_subset_ball (by linarith only [mul_pos hLpos hri]) hxi)
-  have huj : |sgpRaw_BAUGP S j x| < 89 / 10 * (100000 * Δ) + 1 := by
-    have he : ρ j / ρ i * sgpRaw_BAUGP S j x =
-        (a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i) +
-          a * (sgpRaw_BAUGP S i x - (S.centre i hi).coord_BCG2 x) +
-          (ρ j / ρ i * sgpRaw_BAUGP S j x - a * sgpRaw_BAUGP S i x - ρ j / ρ i * sgpRaw_BAUGP S j i) := by ring
-    have hb : |ρ j / ρ i * sgpRaw_BAUGP S j x| < 89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E := by
+  have hRx := hRA x (_root_.Metric.ball_subset_ball (by linarith only [mul_pos hLpos hri]) hxi)
+  have hvx := hval x (_root_.Metric.ball_subset_ball (by linarith only [mul_pos hLpos hri]) hxi)
+  have huj : |slimRaw S j x| < 89 / 10 * (100000 * Δ) + 1 := by
+    have he : ρ j / ρ i * slimRaw S j x =
+        (a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i) +
+          a * (slimRaw S i x - (S.centre i hi).coord x) +
+          (ρ j / ρ i * slimRaw S j x - a * slimRaw S i x - ρ j / ρ i * slimRaw S j i) := by ring
+    have hb : |ρ j / ρ i * slimRaw S j x| < 89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E := by
       rw [he]
-      have h1 := abs_add_le (a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i +
-        a * (sgpRaw_BAUGP S i x - (S.centre i hi).coord_BCG2 x))
-        (ρ j / ρ i * sgpRaw_BAUGP S j x - a * sgpRaw_BAUGP S i x - ρ j / ρ i * sgpRaw_BAUGP S j i)
-      have h2 := abs_add_le (a * (S.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP S j i)
-        (a * (sgpRaw_BAUGP S i x - (S.centre i hi).coord_BCG2 x))
-      have h3 : |a * (sgpRaw_BAUGP S i x - (S.centre i hi).coord_BCG2 x)| < vs := by
+      have h1 := abs_add_le (a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i +
+        a * (slimRaw S i x - (S.centre i hi).coord x))
+        (ρ j / ρ i * slimRaw S j x - a * slimRaw S i x - ρ j / ρ i * slimRaw S j i)
+      have h2 := abs_add_le (a * (S.centre i hi).coord x + ρ j / ρ i * slimRaw S j i)
+        (a * (slimRaw S i x - (S.centre i hi).coord x))
+      have h3 : |a * (slimRaw S i x - (S.centre i hi).coord x)| < vs := by
         rw [abs_mul, haabs, one_mul, abs_sub_comm]
         exact hvx
       linarith only [h1, h2, h3, hlam, hRx]
     rw [abs_mul, abs_of_pos hsj] at hb
     have hvE : vs + E < ρ j / ρ i := by
-      have := abs_nonneg ((S.centre i hi).coord_BCG2 x - sgpRaw_BAUGP S i x)
+      have := abs_nonneg ((S.centre i hi).coord x - slimRaw S i x)
       linarith only [hE1, hvs1, hs1]
     have hq : (89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E) / (ρ j / ρ i) <
         89 / 10 * (100000 * Δ) + 1 := by
       rw [div_lt_iff₀ hsj]
       nlinarith only [hvE]
-    calc |sgpRaw_BAUGP S j x| = ρ j / ρ i * |sgpRaw_BAUGP S j x| / (ρ j / ρ i) := by field_simp [hsj.ne']
+    calc |slimRaw S j x| = ρ j / ρ i * |slimRaw S j x| / (ρ j / ρ i) := by field_simp [hsj.ne']
       _ < (89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E) / (ρ j / ρ i) :=
           div_lt_div_of_pos_right hb hsj
       _ < _ := hq
-  obtain ⟨-, hdist, -⟩ := sgp02_reference_tests_BAUGP S hΔ hβ hj
+  obtain ⟨-, hdist, -⟩ := reference_comparison S hΔ hβ hj
   let iZ := (S.centre j hj).instZ
-  set F := sgpSplitMap_BAUGP (S.centre j hj) with hF
+  set F := splitMap (S.centre j hj) with hF
   have hdist' : ∀ x ∈ ball j (100 * (1000000 * Δ) * ρ j),
       ∀ x' ∈ ball j (100 * (1000000 * Δ) * ρ j),
       |dist (F x) (F x') - (ρ j)⁻¹ * dist x x'| ≤ δ := hdist
@@ -500,11 +501,11 @@ theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β �
     have htri := dist_triangle x i j
     nlinarith only [hxi', htri, hdij, hij, hΔ0, hri, hrj]
   have hxj := hdist' x hx100 j (mem_ball_self (by positivity))
-  have hFj : F j = WithLp.toLp 2 ((0 : ℝ), (S.centre j hj).z) := sgpSplitMap_center_BAUGP _
+  have hFj : F j = WithLp.toLp 2 ((0 : ℝ), (S.centre j hj).z) := split_map_center _
   have hFx : |(F x).fst| < 89 / 10 * (100000 * Δ) + 1 := by
-    rw [← sgpRaw_of_mem_BAUGP S hj]
+    rw [← slim_raw_of_mem S hj]
     exact huj
-  have hd := dist_le_fst_add_snd_SGP2 (F x) (F j)
+  have hd := dist_le_fst_add_snd (F x) (F j)
   rw [hFj] at hd
   have hd1 : dist (F x).fst (WithLp.toLp 2 ((0 : ℝ), (S.centre j hj).z)).fst = |(F x).fst| := by
     rw [Real.dist_eq]
@@ -521,7 +522,7 @@ theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β �
   rw [inv_mul_lt_iff₀ hrj] at hdj
   linarith only [hdj]
 
-theorem sgp03_row_BAUGP {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
+theorem exists_slim_chart_derivative_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
     (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -533,24 +534,24 @@ theorem sgp03_row_BAUGP {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
-        ∀ i (hi : i ∈ P.slim.centres), ∀ j (hj : j ∈ sgpSlimList_BAUGP P.slim i), ∃ a : ℝ,
+        ∀ i (hi : i ∈ P.slim.centres), ∀ j (hj : j ∈ slimList P.slim i), ∃ a : ℝ,
           (a = 1 ∨ a = -1) ∧
           (∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
-            |ρ j / ρ i * sgpRaw_BAUGP P.slim j x - a * sgpRaw_BAUGP P.slim i x -
-              ρ j / ρ i * sgpRaw_BAUGP P.slim j i| < E) ∧
+            |ρ j / ρ i * slimRaw P.slim j x - a * slimRaw P.slim i x -
+              ρ j / ρ i * slimRaw P.slim j i| < E) ∧
           (∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), x ∈ ball j (1000000 * Δ * ρ j) →
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-              |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj.1).coord_BCG2 x w -
-                a * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x w| ≤
+              |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj.1).coord x w -
+                a * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| ≤
                 θ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) ∧
           (∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i),
-            slimCutoffProfile_LC87 ((a * (P.slim.centre i hi).coord_BCG2 x +
-              ρ j / ρ i * sgpRaw_BAUGP P.slim j i) / (ρ j / ρ i * (100000 * Δ))) ≠ 0 →
+            slimCutoffProfile ((a * (P.slim.centre i hi).coord x +
+              ρ j / ρ i * slimRaw P.slim j i) / (ρ j / ρ i * (100000 * Δ))) ≠ 0 →
             x ∈ ball j (91 / 100 * (1000000 * Δ) * ρ j)) ∧
           ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), x ∈ ball j (1000000 * Δ * ρ j) →
-            |ρ j / ρ i * (P.slim.centre j hj.1).coord_BCG2 x -
-              (a * (P.slim.centre i hi).coord_BCG2 x + ρ j / ρ i * sgpRaw_BAUGP P.slim j i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hRArow⟩ := sgp02_row_BAUGP hΔ hβ₂ hβ₂1 hE
+            |ρ j / ρ i * (P.slim.centre j hj.1).coord x -
+              (a * (P.slim.centre i hi).coord x + ρ j / ρ i * slimRaw P.slim j i)| < θ := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hRArow⟩ := exists_raw_alignment hΔ hβ₂ hβ₂1 hE
   have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hδr0 : (0 : ℝ) < θ ^ 2 / (2 * 10 ^ 6) := by positivity
@@ -568,26 +569,26 @@ theorem sgp03_row_BAUGP {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
     hβ1.trans (min_le_right _ _)
   obtain ⟨a, ha, hRA⟩ := hRArow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂
     Ue₁ Ue₂ P.toLocalPacketsOnB hβ2 hβη hLmax hΛ hLΛ i hi j hj
-  obtain ⟨-, hs1, hs2, hdij⟩ := sgpSlimList_bounds_BAUGP P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj
+  obtain ⟨-, hs1, hs2, hdij⟩ := slim_list_bounds P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj
   have hri := hρ i
   have hii : i ∈ ball i (10 ^ 6 * Δ * ρ i) := mem_ball_self (by positivity)
-  have hvs0 : 0 ≤ vs := (abs_nonneg _).trans (P.slim_value_sgpRaw_BAUGP hi hii).le
+  have hvs0 : 0 ≤ vs := (abs_nonneg _).trans (P.slim_value_sgpRaw hi hii).le
   have hEθ' : E < θ / 100 := by nlinarith only [hEθ, hθ, hθ1]
   refine ⟨a, ha, hRA, fun x hxi hxj w => ?_, fun x hxi hf => ?_, fun x hxi hxj => ?_⟩
-  · exact sgp03_derivative_SGP2_BAUGP P.slim hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs hσθ hβref hi hj.1 hs1
+  · exact coordinate_derivative P.slim hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs hσθ hβref hi hj.1 hs1
       hs2 hdij ha hRA hxi hxj w
   · exact sgp03_model_support_SGP2_BAUGP P.slim hΔ hδr1 hβref hi hj.1 hs1 hdij ha (by linarith only [hEθ', hθ1])
-      (by linarith only [hvθ, hθ1]) hRA (fun x hx => P.slim_value_sgpRaw_BAUGP hi hx) hxi hf
+      (by linarith only [hvθ, hθ1]) hRA (fun x hx => P.slim_value_sgpRaw hi hx) hxi hf
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
-      refine ball_subset_ball ?_ hxi
-      have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
+      refine _root_.Metric.ball_subset_ball ?_ hxi
+      have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
         (by positivity) hri.le
       norm_num at this ⊢
       linarith only [this]
     have hxj' : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by norm_num; exact hxj
-    have h := sgp03_value_arith_SGP2 (div_pos (hρ j) hri) ha (P.slim_value_sgpRaw_BAUGP hj.1 hxj')
-      (P.slim_value_sgpRaw_BAUGP hi hxL) (hRA x (ball_subset_ball (by
-        have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 30) (L := 1000000 * Δ)
+    have h := abs_mul_sub_add_lt_of_abs_sub_lt (div_pos (hρ j) hri) ha (P.slim_value_sgpRaw hj.1 hxj')
+      (P.slim_value_sgpRaw hi hxL) (hRA x (_root_.Metric.ball_subset_ball (by
+        have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (L := 1000000 * Δ)
           (by norm_num) (by positivity) hri.le
         linarith only [this]) hxi))
     exact h.trans (slim_value_comparison hs2 hvs0 hvθ hEθ')

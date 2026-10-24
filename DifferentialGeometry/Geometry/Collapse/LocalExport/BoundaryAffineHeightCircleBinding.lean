@@ -21,10 +21,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -72,7 +72,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
               x u) 0| ≤
             θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
               x u u) := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_circle_differential_of_split_BCG7 hθ hθ1 hν hν1
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := circle_differential_of_split hθ hθ1 hν hν1
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n Lb ĝ hK
     hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ10 hν3 hβ3 hβ2 hσL hγθ hβθ hεθ hwθ hLb hB5 hn130 hcN
@@ -95,7 +95,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
     linarith only [this, hβ3pos]
-  obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 11) (C := 10)
+  obtain ⟨hρ2, hband⟩ := P.reference_domain hεB4 hρ hΛ hlip hsmall (L := 11) (C := 10)
     (by norm_num) (by norm_num) (by linarith only [hΛ10] : Λ * 10 ≤ 1 / 2)
     (by nlinarith only [hβ13] : β 1 ^ 3 / 1000 * (1000 * 11) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (10 * ρ j) := by
@@ -118,7 +118,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
     rw [hq₀j]
     linarith only [hη91]
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+  have hKL := P.exists_kleinerLott_height hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
@@ -126,8 +126,8 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.circle.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -175,7 +175,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
         ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j η⁻¹ := by
     rw [hq₀j]
     exact himg
-  let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
+  let φ := @KleinerLottApprox.transportBall (W.pieceInterior ⊤) W.Carrier
     (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
@@ -194,7 +194,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       mul_le_mul_of_nonneg_left (by linarith only [hLb]) (by positivity)
     linarith only [h, h1, sq_nonneg θ]
   have h4C : 4 * 130 * ρ j ≤ 1 := by linarith only [hρθ, hθ2]
-  obtain ⟨-, hdist130⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := 130)
+  obtain ⟨-, hdist130⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := 130)
     (by norm_num) hbcp hn130 j hj5
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 10 * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
@@ -217,9 +217,9 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
     (fun x hx u => by
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hx
       have hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x :=
-        le_of_lt (lt_distanceToBoundary_of_consumer_BCG7 W g ĝ heq ρ hρ (C := 130) (by norm_num)
+        le_of_lt (lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ (C := 130) (by norm_num)
           hbcp hn130 j hj5 h4C x (by linarith only [hx, hρj]))
-      exact abs_mvfderiv_affineHeight_completion_le_BCG7 W g ĝ P hK hε1000 heq bb hp
+      exact abs_mvfderiv_affineHeight_completion_le W g ĝ P hK hε1000 heq bb hp
         (by linarith only [hz19]) (by linarith only [hz91]) x hpx.symm hD (P.height bb j) hρj u)
     (by
       dsimp only
@@ -232,13 +232,13 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       have hρℓ : ρ j * ℓ ≤ 500 * ρ j := by
         have := mul_le_mul_of_nonneg_left hℓ500 hρj.le
         linarith only [this]
-      exact bcg02_taylor_test_BCG7 W g ĝ P hK hε1000 heq ρ hρ (C := 130) (by norm_num) hbcp hn130
+      exact taylor_test W g ĝ P hK hε1000 heq ρ hρ (C := 130) (by norm_num) hbcp hn130
         bb (a := P.height bb j) hρj hcN j hj5 h4C x w hw _ rfl ℓ hℓ
         (by linarith only [hxj, hρℓ, hρj]) p hpx (by linarith only [hz19, hρℓ, h4C])
         (by linarith only [hz91, hρℓ, h4C]))
   exact ⟨Ab, hAb, hval, hdiff⟩
 
-theorem abs_le_of_differential_clause_BCG7 {V : Type*} (q : V → ℝ) (f h : V → ℝ) {θ C : ℝ}
+theorem abs_le_of_differential_clause {V : Type*} (q : V → ℝ) (f h : V → ℝ) {θ C : ℝ}
     (hq : ∀ u, 0 ≤ q u) (hdiff : ∃ θ' < θ, ∀ u, |f u - h u| ≤ θ' * q u)
     (hh : ∀ u, |h u| ≤ C * q u) (u : V) : |f u| ≤ (C + θ) * q u := by
   obtain ⟨θ', hθ', hle⟩ := hdiff

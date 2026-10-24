@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem exists_grid_le_P6BB {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
+theorem exists_grid_le {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
     ∃ j : ℕ, v ≤ σ - j * β / R ∧ σ - j * β / R - v ≤ β / R := by
   have h0 : 0 ≤ (σ - v) * R / β := div_nonneg (mul_nonneg (by linarith) hR.le) hβ.le
   refine ⟨⌊(σ - v) * R / β⌋₊, ?_, ?_⟩
@@ -33,7 +33,7 @@ theorem exists_grid_le_P6BB {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ 
         (⌊(σ - v) * R / β⌋₊ : ℝ) * β / R + β / R := by ring
     linarith
 
-theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M Qb β : ℝ}
+theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M Qb β : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -76,7 +76,7 @@ theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
         (A.point (H.activeStage v) (H.activeStage_mono hav)
           (H.activeStage_mono hvσ)) ≤ 2 * (Qb * R) := by
   intro v hav hvσ hgoodV
-  obtain ⟨j, hj1, hj2⟩ := exists_grid_le_P6BB hβ hR (show (v : ℝ) ≤ σ from hvσ)
+  obtain ⟨j, hj1, hj2⟩ := exists_grid_le hβ hR (show (v : ℝ) ≤ σ from hvσ)
   have hv0 : (0 : ℝ) ≤ v := v.2.1
   have hjnn : 0 ≤ (j : ℝ) * β / R := by positivity
   let w : Icc (0 : ℝ) H.horizon := ⟨(σ : ℝ) - j * β / R, hv0.trans hj1, by linarith [σ.2.2]⟩
@@ -89,7 +89,7 @@ theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   let A'' := (A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ)).restrictLast
     (H.activeStage_mono hvw) (H.activeStage_mono hwσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 (Cball := M) H haT hσT has seedTrace y L
+  have hceil := scalar_le_two_mul_stopped_ceiling (Cball := M) H haT hσT has seedTrace y L
     hR hgood hQb hstep hvw hwσ
     (haS.trans hav) (haL.trans hav) hj2 hanc A'' ?_ v le_rfl hvw
   · exact hceil
@@ -98,7 +98,7 @@ theorem hballT_grid_of_depthInduction_P6BB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
     refine hg.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
 
-theorem hstopE_body_deep_P6BB :
+theorem hstopE_body_deep :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
@@ -182,7 +182,7 @@ theorem hstopE_body_deep_P6BB :
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ ρb β hC2 KH H hKH Tn aSeed σ haT pT r hsmall hclock
     seedTrace
@@ -227,16 +227,16 @@ theorem hstopE_body_deep_P6BB :
   have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (le_of_lt (by simpa only [hσi] using haσ))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hscI := fun b => hscale i hiT₀ b (by simpa only [hσi] using haσ)
-  have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
+  have hseedS := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
   have hseedO : metricScalarAt (H.event i).outputMetric (seedTrace.point i.succ h1s h2i) ≤
       3 / r ^ 2 := by
-    rw [← H.stageMetric_succ_time_C11G i, ← hσi]
+    rw [← H.stageMetric_succ_time i, ← hσi]
     exact hseedS
-  obtain ⟨hdσ_eq, hRσ_eq, -⟩ := H.transport_at_stage_P6JW haT seedTrace has hsT hσact hσi y q'
+  obtain ⟨hdσ_eq, hRσ_eq, -⟩ := H.transport_at_stage haT seedTrace has hsT hσact hσi y q'
     hyq h1s h2i
   have hqS : metricScalarAt (H.event i).outputMetric q' = R := by
-    rw [← H.stageMetric_succ_time_C11G i, ← hRσ_eq, hRy]
+    rw [← H.stageMetric_succ_time i, ← hRσ_eq, hRy]
   have hpprot := hprot i hiT₀ (seedTrace.point i.succ h1s h2i) (fun b => by
     have hscaleB := hscI b
     have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
@@ -257,7 +257,7 @@ theorem hstopE_body_deep_P6BB :
   have hsum : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) +
       ENNReal.ofReal (L / 2 / Real.sqrt R) = X + ENNReal.ofReal (L / Real.sqrt R) := fun X => by
     rw [add_assoc, hhalf]
-  have hshift := H.surgery_no_shortcut_C11D i (records i hiT₀).static (hOld i hiT₀) (hcan i hiT₀)
+  have hshift := H.surgery_no_shortcut i (records i hiT₀).static (hOld i hiT₀) (hcan i hiT₀)
     (hacc.trans (min_le_right _ _)) hDm (seedTrace.crossing i h1i h2i) hcross hpprot hqprot hδ
   have hcs : H.time i.castSucc < H.time i.succ := H.time_strictMono Fin.castSucc_lt_succ
   have hLR : 0 < L ^ 2 / R := div_pos (pow_pos hLpos 2) hR
@@ -269,11 +269,11 @@ theorem hstopE_body_deep_P6BB :
   have ht1 : H.time i.castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have ht2 : (σ : ℝ) - 3 / 4 * (L ^ 2 / R) < t := lt_of_le_of_lt (le_max_right _ _) hti.1
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab_P6F3 i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
+    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
-  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt_P6JW he p'
-  obtain ⟨hdtt, -, hballT⟩ := H.transport_at_stage_P6JW haT seedTrace haStt httT he htt y' p' hy'
+  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'
+  obtain ⟨hdtt, -, hballT⟩ := H.transport_at_stage haT seedTrace haStt httT he htt y' p' hy'
     h1i h2c
   have hdy : riemannianEDistOf (H.stageMetric (H.activeStage tt) tt)
         (seedTrace.point (H.activeStage tt) (H.activeStage_mono haStt) (H.activeStage_mono httT))
@@ -304,9 +304,9 @@ theorem hstopE_body_deep_P6BB :
   have hdepth : (tt : ℝ) - a ≤ T / R := by linarith only [hlo, htt]
   have haS'' : (aSeed : ℝ) ≤ a := haS'
   have hRa' : 1 ≤ R * a := hRa.trans (mul_le_mul_of_nonneg_left haS'' hR.le)
-  obtain ⟨zc, hzc⟩ := H.exists_heq_stage_P6JW he z'
+  obtain ⟨zc, hzc⟩ := H.exists_heq_stage he z'
   have hzball := hP zc hzc
-  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage_P6JW haT seedTrace haStt httT he htt z' zc
+  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage haT seedTrace haStt httT he htt z' zc
     hzc h1i h2c
   have hzy : z' ∈ riemannianBallOf (H.stageMetric (H.activeStage tt) tt) y'
       (ρb / Real.sqrt R) := by
@@ -344,11 +344,11 @@ theorem hstopE_body_deep_P6BB :
   have hQQ : max (max Qb Cg) 1 ≤ Qb :=
     max_le (max_le le_rfl ((le_max_right _ _).trans ((le_max_left _ _).trans hQb)))
       ((le_max_right _ _).trans hQb)
-  have hscalC := hballT_grid_of_depthInduction_P6BB KH.toHistory haT seedTrace httT haStt y'
+  have hscalC := hballT_grid_of_depthInduction KH.toHistory haT seedTrace httT haStt y'
     (L / 2) hR (div_nonneg hL (by norm_num)) hgood' hβ hβs hQQ haS' hat haL A hgrid0
-  have hprotC := hprotC_scalC_CXJP KH haT hsmall hclock seedTrace httT haStt y' (L / 2) haS' hat A
+  have hprotC := hprotC_scalC KH haT hsmall hclock seedTrace httT haStt y' (L / 2) haS' hat A
     hscalC records hDm hnc (fun e he' b hlt => hscale e he' b (lt_of_le_of_lt haS'' hlt))
-  have hres := hgoodV_scalC_CXJP hC2 KH haT hsmall hclock seedTrace ha₀ hpin httT haStt y' (L / 2)
+  have hres := hgoodV_scalC hC2 KH haT hsmall hclock seedTrace ha₀ hpin httT haStt y' (L / 2)
     hR hgood' hQb' haS' hat (fun h => absurd h (ne_of_lt httH)) haL hdepth hRa' A hscalC hℓ hKℓ hℓr
     hKr hKC hℓρ hρL (hT₀.trans haS'') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC
     hzy hdfin hnum v hav hvt

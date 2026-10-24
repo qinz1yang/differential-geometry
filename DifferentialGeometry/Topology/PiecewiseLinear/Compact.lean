@@ -23,9 +23,9 @@ section Leaves
 variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {env : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 end Leaves
 
@@ -34,39 +34,39 @@ section Descent
 variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {tgtV tgtVBd : Section34CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-  {tgtE tgtEBd : Section34CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {tgtV tgtVBd : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {tgtE tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem exists_compactTerminalFaceBalls (hK : K.faces.Finite)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    (hcomp : ∀ (g gBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-      (s : Section34CompactSimplexIndex K 3),
-      Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
-      Section34CompactCompression K K' tgtVBd tgtE g gBd s →
-      ∃ g' gBd' : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-        Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
+    {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    (hcomp : ∀ (g gBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
+      (s : CompactSimplexIndex K 3),
+      CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
+      CompactCompression K K' tgtVBd tgtE g gBd s →
+      ∃ g' gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
+        CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
         section34CompactFaceBallRank tgtV tgtEBd gBd' s <
           section34CompactFaceBallRank tgtV tgtEBd gBd s)
-    (hslide : ∀ (g gBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-      (s : Section34CompactSimplexIndex K 3),
-      Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
-      Section34CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd gBd s →
-      ∃ g' gBd' : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-        Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
+    (hslide : ∀ (g gBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
+      (s : CompactSimplexIndex K 3),
+      CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
+      CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd gBd s →
+      ∃ g' gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
+        CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
         section34CompactFaceBallRank tgtV tgtEBd gBd' s <
           section34CompactFaceBallRank tgtV tgtEBd gBd s) :
-    ∃ fbl' fblBd' : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-      Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
-      (∀ s, ¬ Section34CompactCompression K K' tgtVBd tgtE fbl' fblBd' s) ∧
-      ∀ s, ¬ Section34CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd fblBd' s := by
+    ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
+      CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
+      (∀ s, ¬ CompactCompression K K' tgtVBd tgtE fbl' fblBd' s) ∧
+      ∀ s, ¬ CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd fblBd' s := by
   classical
   have hfin := finite_section34CompactSimplexIndex hK 3
-  let _ : Fintype (Section34CompactSimplexIndex K 3) := Fintype.ofFinite _
-  have hdrop : ∀ (gBd gBd' : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-      (s : Section34CompactSimplexIndex K 3), (∀ s', s' ≠ s → gBd' s' = gBd s') →
+  let _ : Fintype (CompactSimplexIndex K 3) := Fintype.ofFinite _
+  have hdrop : ∀ (gBd gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
+      (s : CompactSimplexIndex K 3), (∀ s', s' ≠ s → gBd' s' = gBd s') →
       section34CompactFaceBallRank tgtV tgtEBd gBd' s <
         section34CompactFaceBallRank tgtV tgtEBd gBd s →
       ∑ s', section34CompactFaceBallRank tgtV tgtEBd gBd' s' <
@@ -78,23 +78,23 @@ theorem exists_compactTerminalFaceBalls (hK : K.faces.Finite)
       exact hlt.le
     · exact (section34CompactFaceBallRank_congr (hoff s' hs)).le
   suffices key : ∀ n : ℕ,
-      ∀ g gBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
+      ∀ g gBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
         ∑ s', section34CompactFaceBallRank tgtV tgtEBd gBd s' = n →
-        Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
-        ∃ fbl' fblBd' : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-          Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
-          (∀ s, ¬ Section34CompactCompression K K' tgtVBd tgtE fbl' fblBd' s) ∧
-          ∀ s, ¬ Section34CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd fblBd' s from
+        CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
+        ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
+          CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
+          (∀ s, ¬ CompactCompression K K' tgtVBd tgtE fbl' fblBd' s) ∧
+          ∀ s, ¬ CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd fblBd' s from
     key _ fbl fblBd rfl hinv
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro g gBd hn hg
-    by_cases hc : ∃ s, Section34CompactCompression K K' tgtVBd tgtE g gBd s
+    by_cases hc : ∃ s, CompactCompression K K' tgtVBd tgtE g gBd s
     · obtain ⟨s, hs⟩ := hc
       obtain ⟨g', gBd', hinv', hoff, hlt⟩ := hcomp g gBd s hg hs
       exact ih _ (hn ▸ hdrop gBd gBd' s (fun s' hs' => (hoff s' hs').2) hlt) g' gBd' rfl hinv'
-    · by_cases hb : ∃ s, Section34CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd gBd s
+    · by_cases hb : ∃ s, CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd gBd s
       · obtain ⟨s, hs⟩ := hb
         obtain ⟨g', gBd', hinv', hoff, hlt⟩ := hslide g gBd s hg hs
         exact ih _ (hn ▸ hdrop gBd gBd' s (fun s' hs' => (hoff s' hs').2) hlt) g' gBd' rfl
@@ -106,7 +106,7 @@ end Descent
 section Extension
 
 variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem exists_compactApproximation_of_cellDiagram (hK : K.faces.Finite)
     (hK' : K'.faces.Finite)
@@ -114,7 +114,7 @@ theorem exists_compactApproximation_of_cellDiagram (hK : K.faces.Finite)
     (hsbd : ∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m)
     (hsinter : ∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k)
     (hsdim : ∀ l m, src m ⊆ src l → m = l ∨ section34BoundedDim m < section34BoundedDim l)
-    {tc tcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    {tc tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
     (htcell : ∀ l, IsPLCellOn (section34BoundedDim l) (tc l) (tcBd l))
     (htbd : ∀ l, tcBd l = ⋃ m ∈ section34Face src l \ {l}, tc m)
     (htinter : ∀ l m, tc l ∩ tc m = ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k) :
@@ -163,10 +163,10 @@ theorem moise341OnNeighborhood (h331 : Moise331OnTube) :
   obtain ⟨hcarS, hcarDiam, -⟩ := id hcar
   obtain ⟨-, hf₁, -, -, -, -, -, -, -, hcarV, -⟩ := id hgraph
   obtain ⟨-, -, henvAvoid, henvOverlap, henvCar, -, henvExt⟩ := id henv
-  have hrim : ∀ s : Section34CompactSimplexIndex K 3,
+  have hrim : ∀ s : CompactSimplexIndex K 3,
       h '' section34CompactSimplexRim s.1 ⊆ interior (fbl₁ s) := fun s =>
     (image_mono (section34CompactSimplexRim_subset s.1)).trans (hfam₁ s).2.1
-  have hinv₁ : Section34CompactFaceBallInvariants K K' h H
+  have hinv₁ : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl₁ fblBd₁ := by
     refine ⟨fun s => (hfam₁ s).1, hrim, fun s w hw => ?_, fun s s' hss => ?_, hgp₁, hgp₂,
@@ -195,10 +195,10 @@ theorem moise341OnNeighborhood (h331 : Moise331OnTube) :
   obtain ⟨tgtR, tgtRBd, tgtX, tgtXBd, tgtI, tgtIBd, tgtO, tgtOBd, tgtQ, tgtQBd, hres⟩ :=
     exists_compactResidualBalls hcut hcar hgraph hinv htrace hdisk
   have hface := compactSourceFace_iff_cutLe hcut
-  set tc : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
+  set tc : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
     section34BoundedCell (section34CompactVertexBallImage src f₁) tgtR
       (section34CompactSplitDiskImage src f₁) tgtD tgtX tgtA tgtI tgtP tgtO tgtQ with htcdef
-  set tcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
+  set tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
     section34BoundedCell (section34CompactVertexBallImage srcBd f₁) tgtRBd
       (section34CompactSplitDiskImage srcBd f₁) tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅)
       tgtOBd tgtQBd with htcbddef
@@ -207,10 +207,10 @@ theorem moise341OnNeighborhood (h331 : Moise331OnTube) :
   obtain ⟨hDcell, -, -, -, -, hAcell, -, -, hPcell, -, -, -⟩ := id hdisk
   obtain ⟨hRcell, hXcell, hIcell, hOcell, hQcell, -, -, -, -, -, -, -, -, -, -, -, -, hresCar,
     -, -, -, -, -, -⟩ := id hres
-  have hsubV : ∀ w : Section34CompactVertexIndex K K',
+  have hsubV : ∀ w : CompactVertexIndex K K',
       src (.vertexBall w) ⊆ section34CompactCutNeighborhood src := fun w =>
-    subset_iUnion (fun v : Section34CompactVertexIndex K K' => src (.vertexBall v)) w
-  have hsubE : ∀ e : Section34CompactEdgeIndex K K',
+    subset_iUnion (fun v : CompactVertexIndex K K' => src (.vertexBall v)) w
+  have hsubE : ∀ e : CompactEdgeIndex K K',
       src (.splitDisk e) ⊆ section34CompactCutNeighborhood src := by
     intro e
     obtain ⟨w, w', -, -, heq⟩ := hends e

@@ -42,7 +42,7 @@ private theorem PartialStandardSolution.terminal_edist_le
     simpa only [PartialStandardSolution.toSolutionOn_metric, one_mul] using
       hanti ⟨le_rfl, hat⟩ ⟨hat, le_rfl⟩ hat
   have h := edistOf_le_of_quad (S.metric a) (S.metric t) zero_lt_one hquad x y
-  simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+  simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
 
 theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
     {tau T r R : ℝ} (htau : 0 < tau) (hT : 0 < T)

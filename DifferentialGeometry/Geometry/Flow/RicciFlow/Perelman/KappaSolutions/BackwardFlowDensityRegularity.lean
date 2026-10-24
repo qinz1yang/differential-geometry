@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatEquation
 import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open Set Filter MeasureTheory

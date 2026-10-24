@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Tensor.BilinearForm.PositiveSemidefinite
+import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
 
 noncomputable section
 

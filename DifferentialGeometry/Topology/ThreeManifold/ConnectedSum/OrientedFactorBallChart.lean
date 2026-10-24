@@ -162,7 +162,7 @@ theorem exists_orientedBallChart_inr
       rightChart c.toBallChart d.toBallChart a.1.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel
         (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph) :=
-      OrientationAssembly.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_rightChart c.toBallChart d.toBallChart a.1 g hLmem
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -283,12 +283,12 @@ theorem exists_orientedBallChart_inr
         Filter.EventuallyEq.mfderiv_eq hι]
       rfl
     erw [hkey]
-    erw [← OrientationAssembly.orientation_map_map_trans
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
       ((PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
           d'.chart hx').mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (((smoothConnectedSum M N c d a).interiorRight_localDiffeomorph.mfderivToContinuousLinearEquiv
-        (by simp) ⟨d'.chart x, hxW.2⟩)).toLinearEquiv (OrientationAssembly.stdOrientation x)]
-    erw [← OrientationAssembly.orientation_eq_map_chartTangentEquiv d' hx']
+        (by simp) ⟨d'.chart x, hxW.2⟩)).toLinearEquiv (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv d' hx']
     rw [hval x hxW]
     exact (smoothConnectedSum M N c d a).interiorRight_preserves_orientation ⟨d'.chart x, hxW.2⟩
   · intro x hx
@@ -357,7 +357,7 @@ theorem exists_orientedBallChart_inl
       leftChart c.toBallChart d.toBallChart a.1.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel
         (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph) :=
-      OrientationAssembly.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_leftChart c.toBallChart d.toBallChart a.1 g hLmem
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -478,12 +478,12 @@ theorem exists_orientedBallChart_inl
         Filter.EventuallyEq.mfderiv_eq hι]
       rfl
     erw [hkey]
-    erw [← OrientationAssembly.orientation_map_map_trans
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
       ((PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
           c'.chart hx').mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (((smoothConnectedSum M N c d a).interiorLeft_localDiffeomorph.mfderivToContinuousLinearEquiv
-        (by simp) ⟨c'.chart x, hxW.2⟩)).toLinearEquiv (OrientationAssembly.stdOrientation x)]
-    erw [← OrientationAssembly.orientation_eq_map_chartTangentEquiv c' hx']
+        (by simp) ⟨c'.chart x, hxW.2⟩)).toLinearEquiv (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
+    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' hx']
     rw [hval x hxW]
     exact (smoothConnectedSum M N c d a).interiorLeft_preserves_orientation ⟨c'.chart x, hxW.2⟩
   · intro x hx

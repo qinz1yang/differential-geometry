@@ -24,30 +24,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34_removal_step_of_interior_disk_filling
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e₀)
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e₀)
     {D F C : Set M₂} (hD : IsPLCellOn 2 D (Pg e₀ i)) (hF : IsPLCellOn 2 F (Pg e₀ i))
     (hFA : F ⊆ G (ends e₀).1 '' Aa e₀) (hC : IsPLCellOn 3 C (D ∪ F))
     (hCT : C ⊆ interior (Tp e₀)) (hmeet : G (ends e₀).1 '' CpBd (ends e₀).1 ∩ C = F)
     (htrace : D ∩ G (ends e₀).1 '' CpBd (ends e₀).1 = Pg e₀ i)
     (hDB : D ⊆ G (ends e₀).2 '' CpBd (ends e₀).2) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt' Pg' G' ∧ cnt' e₀ < cnt e₀ ∧
         (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧
@@ -86,17 +86,17 @@ theorem exists_section34_removal_step_of_interior_disk_filling
     (fun j => hKR.mono_right (subset_iUnion (fun k : I => Pg e₀ k.1.val) j)) hcancel
 
 theorem exists_section34_removal_step_of_interior_disk_pair
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e₀)
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e₀)
     {D F : Set M₂} (hD : IsPLCellOn 2 D (Pg e₀ i)) (hF : IsPLCellOn 2 F (Pg e₀ i))
     (hDT : D ⊆ G (ends e₀).2 '' Bb e₀ ∩ interior (Tp e₀))
     (hFT : F ⊆ G (ends e₀).1 '' Aa e₀ ∩ interior (Tp e₀))
     (htrace : D ∩ G (ends e₀).1 '' CpBd (ends e₀).1 = Pg e₀ i) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt' Pg' G' ∧ cnt' e₀ < cnt e₀ ∧
         (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧

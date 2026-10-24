@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 import DifferentialGeometry.Geometry.Metric.Subbundle
 

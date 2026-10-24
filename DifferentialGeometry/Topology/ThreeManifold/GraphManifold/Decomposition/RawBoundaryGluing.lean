@@ -326,7 +326,7 @@ theorem exists_rawBoundaryGluing
     · exact ⟨GD.transport eD hposD⟩
   let R : ∀ i, RawGraphPresentation (T.Component i) := fun i => Classical.choice (hR i)
   obtain ⟨port, ψ, Φ, hΦ, ε, hε, hε1, hzero, hgerm, hfull, G, hG, edge,
-    hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFacesAssembly T R
+    hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFaces T R
   let j : Fin T.pairing.count := ⟨0, by rw [hcount]; exact Nat.one_pos⟩
   exact ⟨N, hN, hconn, G, hG.trans hn, edge (.inl j),
     (hmatch j).trans (hmatching j)⟩

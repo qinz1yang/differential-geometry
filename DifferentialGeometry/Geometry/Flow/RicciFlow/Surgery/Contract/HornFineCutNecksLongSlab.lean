@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingToSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationFrontierScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -118,7 +120,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-theorem exists_terminal_scalar_bound_on_ball_of_final_slab :
+theorem exists_terminal_scalar_bound_on_ball_of_slab :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
       Perelman.AdmissiblePinchingFunction phi → ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
@@ -142,7 +144,7 @@ theorem exists_terminal_scalar_bound_on_ball_of_final_slab :
             metricScalarAt L.metric z ≤ 2 * Q * metricScalarAt L.metric x := by
   refine ⟨coneAccuracy, coneAccuracy_pos, fun κ C1 C2 hκ Ctime Cgrad phi hphi ε hε A hA => ?_⟩
   obtain ⟨Q, Λ, hQ1, hΛ1, hQ⟩ :=
-    exists_scalar_bound_at_distance_of_final_slab_window_of_le_coneAccuracy.{u} hε κ C1 C2 hκ
+    exists_scalar_bound_at_distance_of_slab_window_of_le_coneAccuracy.{u} hε κ C1 C2 hκ
       Ctime Cgrad hphi (6 * A) (by positivity)
   refine ⟨Q, Λ, hQ1, hΛ1, ?_⟩
   intro H hend s G L hG q ρ hq1 hρ hderivH hderivG hgradG hpinchH hpinchG hcan hnc x hxq
@@ -341,7 +343,7 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
   obtain ⟨eta, heta, hthr⟩ :=
     exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt.{u}
   obtain ⟨εcone, hεcone, hballs⟩ :=
-    RetainedCoreHistory.exists_terminal_scalar_bound_on_ball_of_final_slab.{u}
+    RetainedCoreHistory.exists_terminal_scalar_bound_on_ball_of_slab.{u}
   refine ⟨eta, εcone, heta, hεcone, ?_⟩
   intro κ ρ hκ hρ C1 C2 Ctime Cgrad phi hphi εbar hεbar εc hεc hεc2
   obtain ⟨A, Q₀, θB, hA, hQ₀, hθB, hstrong⟩ :=

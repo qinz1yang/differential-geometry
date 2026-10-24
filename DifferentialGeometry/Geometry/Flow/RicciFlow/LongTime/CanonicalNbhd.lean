@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,31 +16,31 @@ universe u
 
 theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
-    (hP6 : P6_S23 Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
       ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
+      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
-          (s.history.activeStage (sliceTop_S8 s)) s.time) p r →
+          (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (C / r ^ 2)) :
+        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2)) :
     ∀ a v L : ℝ, 0 < a → 0 < v → 0 < L → ∃ C T : ℝ, 1 ≤ C ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ p : s.stage.Carrier,
-        HasNormalizedSeed_S13 s p a v →
+        HasNormalizedSeed s p a v →
         ∀ y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time),
           C / s.time ≤ metricScalarAt s.metric y →
           ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
             W.capTubeHasNeckChart Hp.epsilon := by
   intro a v L ha hv hL
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
   obtain ⟨T1, Λ, b, τ, C, hT1, hΛ, hb, hτ, hC, hτb, hW⟩ := hW2 (csd * v) (mul_pos hcsd hv)
   set b1 : ℝ := min a b with hb1
   have hb1pos : 0 < b1 := lt_min ha hb
@@ -83,7 +84,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]; exact Real.sqrt_le_sqrt h1s
   have hstpos : 0 < Real.sqrt s.time := lt_of_lt_of_le zero_lt_one hst
   have hsq : Real.sqrt s.time ^ 2 = s.time := Real.sq_sqrt ht.le
-  obtain ⟨hsec0, hvol0⟩ := physSeed_S23 s p ha hseed
+  obtain ⟨hsec0, hvol0⟩ := physSeed s p ha hseed
   set ρ : ℝ := a * Real.sqrt s.time with hρ
   set r : ℝ := b1 * Real.sqrt s.time with hr
   set r0 : ℝ := c3 * r with hr0
@@ -98,7 +99,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hr0sq : r0 ^ 2 = q * b1 ^ 2 * s.time := by
     rw [hr0, hr, mul_pow, mul_pow, hc3sq, hsq]; ring
   have hgen : ∀ (j : Fin (s.history.eventCount + 1))
-      (hj : s.history.activeStage (sliceTop_S8 s) = j) (p : (s.history.stage j).Carrier),
+      (hj : s.history.activeStage (sliceTop s) = j) (p : (s.history.stage j).Carrier),
       (∀ q' ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q' (-(ρ ^ 2)⁻¹)) →
       ENNReal.ofReal (v * ρ ^ 3) ≤ ballVolume (s.history.stageMetric j s.time) p ρ →
@@ -135,7 +136,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         nlinarith only [hqC']
       rw [e, mul_inv, div_eq_mul_inv]
       exact mul_le_mul_of_nonneg_right hCq (by positivity)
-    have hsmall := hasSmall_of_traced_S23 htr hr0pos
+    have hsmall := hasSmall_of_traced htr hr0pos
       (hr0r.trans (by linarith only [hrpos]))
       (by rw [hr0sq']; exact mul_le_mul_of_nonneg_right hqτ (by positivity)) (div_nonneg hC.le (by positivity)) hKinv
     have hlt : 2 * r0 ^ 2 < s.time := by
@@ -151,7 +152,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have := inv_anti₀ (by positivity : 0 < 1 / (csd * (csd * v))) h1
       rwa [one_div, inv_inv] at this
     have hvolA : ENNReal.ofReal (A⁻¹ * r0 ^ 3) ≤ ballVolume (s.history.stageMetric
-        (s.history.activeStage (sliceTop_S8 s)) s.time) p r0 := by
+        (s.history.activeStage (sliceTop s)) s.time) p r0 := by
       refine le_trans (ENNReal.ofReal_le_ofReal ?_) hv2
       exact mul_le_mul_of_nonneg_right hAinv (by positivity)
     have hr0c2 : r0 = c2 * Real.sqrt s.time := by rw [hr0, hr, hc2]; ring
@@ -162,7 +163,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [div_le_iff₀ hc2pos] at h1; exact h1
     have hyA := riemannianBallOf_mono _ _ hLA hy
     have hscal : K1 * (r0 ^ 2)⁻¹ ≤ metricScalarAt (s.history.stageMetric
-        (s.history.activeStage (sliceTop_S8 s)) s.time) y := by
+        (s.history.activeStage (sliceTop s)) s.time) y := by
       refine le_trans ?_ hRy
       rw [hr0sq]
       have : K1 * (q * b1 ^ 2 * s.time)⁻¹ = (K1 / (q * b1 ^ 2)) / s.time := by

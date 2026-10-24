@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredCurvatureBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfEuclideanScale
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -159,7 +160,7 @@ theorem seedRescaledFlowSeq_unitVolume
   have hcancel : ENNReal.ofReal (Real.sqrt Q) ^ 3 *
       ENNReal.ofReal ((delta i) ^ 3) = 1 := by
     rw [ENNReal.ofReal_pow (hdelta i).le, ← mul_pow,
-      ← ENNReal.ofReal_mul (Real.sqrt_nonneg Q), hsqrt, ENNReal.ofReal_one, one_pow]
+      ← ENNReal.ofReal_mul (Real.sqrt_nonneg Q), hsqrt, _root_.ENNReal.ofReal_one, one_pow]
   calc
     _ = (euclideanUnitBallVolume 3 / 2) *
       (ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal ((delta i) ^ 3)) := by ac_rfl

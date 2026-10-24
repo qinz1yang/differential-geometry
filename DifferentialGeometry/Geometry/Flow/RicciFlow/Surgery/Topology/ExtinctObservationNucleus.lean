@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -157,6 +158,6 @@ theorem HasExtinctObservationNucleus.exists_eventCount_pos {P : OrientedThreeSta
     {g : P.Metric} [Nonempty P.Carrier] (h : HasExtinctObservationNucleus P g) :
     ∃ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H), 0 < H.eventCount := by
   obtain ⟨H, A, _, _, _, hempty⟩ := h
-  exact ⟨H, A, @ObservedHistory.eventCount_pos_of_final_empty H A.initial_nonempty hempty⟩
+  exact ⟨H, A, @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

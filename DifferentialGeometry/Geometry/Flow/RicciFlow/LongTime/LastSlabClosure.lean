@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def ObservedHistory.ExitGuardFinal_P6M6 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.ExitGuard (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -31,7 +31,7 @@ def ObservedHistory.ExitGuardFinal_P6M6 (Kh : ℕ → ObservedHistory.{u})
           ((Kh n).activeStage_mono (hsT n))) (y n) +
       ENNReal.ofReal (L n / Real.sqrt (R n))
 
-def ObservedHistory.HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.lastSlabLongDepthAdmission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -64,7 +64,7 @@ def ObservedHistory.HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
           (Rad / Real.sqrt (metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w)),
       ∀ s : ℝ, v - B / metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w ≤ s →
         s ≤ v → (Kh n).time (Fin.last (Kh n).eventCount) < s →
-        ObservedHistory.ExitGuardFinal_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n h1 h2
+        Topology.ObservedHistory.ExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n h1 h2
           s x →
         ∀ z : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier,
           riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) s) x z <
@@ -74,14 +74,14 @@ def ObservedHistory.HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
             metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) s) z ≤
               C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w
 
-theorem ObservedHistory.hscalUF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.last_slab_scalar_bound_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
-    (hU : ∀ B : ℝ, ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    (hU : ∀ B : ℝ, Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
       ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
@@ -125,7 +125,7 @@ theorem ObservedHistory.hscalUF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
                 C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w :=
   fun Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd => hU B Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
 
-theorem ObservedHistory.hclosGF_of_firstExit_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosGF_of_firstExit (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -263,7 +263,7 @@ theorem ObservedHistory.hclosGF_of_firstExit_final_P6M6 (Kh : ℕ → ObservedHi
     hrn hLn hwseed hx hτ hτv hτ1 hv2 haτ hvT hQτ
     (hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx)
 
-theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.last_slab_closure_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -279,7 +279,7 @@ theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
-    (hU : ∀ B : ℝ, ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    (hU : ∀ B : ℝ, Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd →
       ∀ᶠ n in atTop,
       ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
@@ -314,11 +314,11 @@ theorem ObservedHistory.hclosGF_of_HU_final_P6M6 (Kh : ℕ → ObservedHistory.{
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  ObservedHistory.hclosGF_of_firstExit_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
+  Topology.ObservedHistory.hclosGF_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
     hL hsmall hclock hRr hwin hlate ha₀ hpin
-    (ObservedHistory.hscalUF_of_HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU)
+    (Topology.ObservedHistory.last_slab_scalar_bound_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU)
 
-theorem ObservedHistory.HU_final_P6M6.mono (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.lastSlabLongDepthAdmission.mono (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -326,8 +326,8 @@ theorem ObservedHistory.HU_final_P6M6.mono (Kh : ℕ → ObservedHistory.{u})
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {B B' : ℝ} (hBB : B ≤ B')
-    (h : ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
-    ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
+    (h : Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B') :
+    Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B := by
   intro Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨C, hC, hev⟩ := h Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   refine ⟨C, hC, hev.mono ?_⟩
@@ -341,7 +341,7 @@ theorem ObservedHistory.HU_final_P6M6.mono (Kh : ℕ → ObservedHistory.{u})
   exact hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx s
     (hle.trans hs1) hsv hs3 hg z hz
 
-theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.lastSlabLongDepthAdmission.scalar_le_at_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -349,7 +349,7 @@ theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHis
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop) {B : ℝ} (hB : 0 ≤ B)
-    (h : ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
+    (h : Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B)
     (Rad σ₁ σ₂ : ℝ) (h12 : σ₁ ≤ σ₂) (hσ₂ : σ₂ < 0) (Dw Dd : ℝ) (hDw : 0 < Dw) (hDd : 0 < Dd) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
@@ -403,9 +403,9 @@ theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHis
     have := le_max_right Rad 0
     have : 0 ≤ L n := by linarith
     positivity
-  have hguard : ObservedHistory.ExitGuardFinal_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L n
+  have hguard : Topology.ObservedHistory.ExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n
       h1 h2 v x := by
-    unfold ObservedHistory.ExitGuardFinal_P6M6
+    unfold Topology.ObservedHistory.ExitGuard
     calc riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
           ((seedTrace n).point (Fin.last (Kh n).eventCount) h1 h2) x
         ≤ riemannianEDistOf ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v)
@@ -437,7 +437,7 @@ theorem ObservedHistory.HU_final_P6M6.scalar_le_at_top (Kh : ℕ → ObservedHis
   exact hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx v
     (by linarith) le_rfl hv1 hguard x hxx
 
-def ObservedHistory.hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+def ObservedHistory.hscalW (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -462,7 +462,7 @@ def ObservedHistory.hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
             ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n
 
-theorem ObservedHistory.hscalW_of_hscalW_final_P6M6 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.anchor_scalar_bound_of_last_slab (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -470,7 +470,7 @@ theorem ObservedHistory.hscalW_of_hscalW_final_P6M6 (Kh : ℕ → ObservedHistor
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ)
     (hσfin : ∀ n, (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount)
-    (h : ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L) :
+    (h : Topology.ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L) :
     ∀ D T : ℝ, 0 < D → 0 < T → ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (D / Real.sqrt (R n)),

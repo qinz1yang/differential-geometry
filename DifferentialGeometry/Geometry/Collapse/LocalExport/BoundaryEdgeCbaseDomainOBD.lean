@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -37,10 +37,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section CbaseDomain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
+  {dec : BoundaryDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
 theorem BoundaryStageGeometry74b.mem_C₂_iff_OBD {P : BoundaryStageGeometry74b zc}
@@ -63,8 +63,8 @@ theorem BoundaryStageGeometry74b.mem_C₂_iff_OBD {P : BoundaryStageGeometry74b 
     rw [← P.edge_ident.emb.injective hcc]
     exact hc'
 
-theorem BoundaryStageGeometry74b.faceFun_continuousAt_OBD
-    (ℓ : dec.slim.EdgeFaceLabel_BIFc) (c : P.edge.Base) :
+theorem BoundaryStageGeometry74b.faceFun_continuousAt
+    (ℓ : dec.slim.EdgeFaceLabel) (c : P.edge.Base) :
     ContinuousAt (fun c' : P.edge.Base => dec.edge.faceFun ℓ (P.ιedge c')) c := by
   have hy : P.ιedge c ∈ dec.bases.base 1 := P.edge_range ⟨c, rfl⟩
   obtain ⟨σ, φ, O, h0, -, hσe, -, hO, hrσ, hφ, hrange, hf, -⟩ := dec.fibres.edge_chart _ hy
@@ -108,7 +108,7 @@ theorem BoundaryStageGeometry74b.faceFun_continuousAt_OBD
     exact hon.comp hg₁
   exact hcontN.continuousAt (hN.mem_nhds hcN)
 
-theorem BoundaryStageGeometry74b.exists_zero_label_OBD
+theorem BoundaryStageGeometry74b.exists_zero_label
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen))
     {c : P.cut.edgeBaseOpen}
     (hc : c ∈ frontier (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen)) :
@@ -125,14 +125,14 @@ theorem BoundaryStageGeometry74b.exists_zero_label_OBD
     intro ℓ
     have h1 : ContinuousAt (fun c' : P.cut.edgeBaseOpen =>
         dec.edge.faceFun ℓ (P.ιedge c'.1)) c :=
-      (P.faceFun_continuousAt_OBD ℓ c.1).comp (f := Subtype.val) continuous_subtype_val.continuousAt
+      (P.faceFun_continuousAt ℓ c.1).comp (f := Subtype.val) continuous_subtype_val.continuousAt
     exact h1.eventually (lt_mem_nhds (hpos ℓ))
   have hint : (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) ∈ 𝓝 c :=
     hev.mono fun c' h => (hmem c'.1).2 fun ℓ => (h ℓ).le
   exact hc.2 (mem_interior_iff_mem_nhds.2 hint)
 
-theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
-    (ℓ : dec.slim.EdgeFaceLabel_BIFc) (c : P.cut.edgeBaseOpen)
+theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero
+    (ℓ : dec.slim.EdgeFaceLabel) (c : P.cut.edgeBaseOpen)
     (hℓ : dec.edge.faceFun ℓ (P.ιedge c.1) = 0)
     (hdiff : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ)
       (fun c' : P.cut.edgeBaseOpen => dec.edge.faceFun ℓ (P.ιedge c'.1)) c) :
@@ -166,7 +166,7 @@ theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
   have hlhs : mvfderiv W.model ((fun c' : P.cut.edgeBaseOpen =>
       dec.edge.faceFun ℓ (P.ιedge c'.1)) ∘ Pj) x₀ =
       mvfderiv W.model (fun q => dec.edge.faceFun ℓ (C.stageMap 1 q)) p :=
-    mvfderiv_comp_subtype_val_EFE P.cut.edgeSource
+    mvfderiv_comp_subtype_val P.cut.edgeSource
       (f := fun q => dec.edge.faceFun ℓ (C.stageMap 1 q))
       (g := (fun c' : P.cut.edgeBaseOpen => dec.edge.faceFun ℓ (P.ιedge c'.1)) ∘ Pj)
       (fun z => congrArg (dec.edge.faceFun ℓ)
@@ -187,8 +187,8 @@ theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
   exact hreg (hlhs.symm.trans h1)
 
-theorem BoundaryStageGeometry74b.edge_cbase_domain_OBD
-    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+theorem BoundaryStageGeometry74b.edge_cbase_domain
+    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge)
     (hS : IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen))
     (geom : BoundaryGeometricExports74b C dec) :
@@ -199,7 +199,7 @@ theorem BoundaryStageGeometry74b.edge_cbase_domain_OBD
           (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
   intro c hc
   have hmem := fun c' : P.edge.Base => BoundaryStageGeometry74b.mem_C₂_iff_OBD (P := P) (x := c')
-  obtain ⟨ℓ, hℓ⟩ := P.exists_zero_label_OBD hS hc
+  obtain ⟨ℓ, hℓ⟩ := P.exists_zero_label hS hc
   have hcS : c ∈ (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) :=
     hS.isClosed.frontier_subset hc
   have hy : P.ιedge c.1 ∈ dec.bases.base 1 := P.edge_range ⟨c.1, rfl⟩
@@ -209,9 +209,9 @@ theorem BoundaryStageGeometry74b.edge_cbase_domain_OBD
     exact this
   obtain ⟨O₁, hO₁, hyO₁, hloc⟩ := dec.edge.local_single _ hyPiece ℓ hℓ
   obtain ⟨O₂, hO₂, hyO₂, hsm⟩ := geom.edgeFacesSmooth ℓ _ hy hℓ
-  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
+  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
     fun c' => P.ιedge c'.1
-  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ ιV :=
     hι.comp (contMDiff_subtype_val (I := 𝓡 1) (U := P.cut.edgeBaseOpen))
   let U : TopologicalSpace.Opens P.cut.edgeBaseOpen :=
@@ -221,7 +221,7 @@ theorem BoundaryStageGeometry74b.edge_cbase_domain_OBD
     (hsm.contMDiffOn).comp hιV.contMDiffOn (fun c' hc' => hc'.2)
   have hcU : c ∈ U := ⟨hyO₁, hyO₂⟩
   refine ⟨U, hcU, fun c' => dec.edge.faceFun ℓ (P.ιedge c'.1), hφU, hℓ, ?_, ?_⟩
-  · exact P.mfderiv_faceFun_ne_zero_OBD ℓ c hℓ
+  · exact P.mfderiv_faceFun_ne_zero ℓ c hℓ
       ((hφU.contMDiffAt (U.isOpen.mem_nhds hcU)).mdifferentiableAt (by simp))
   · ext c'
     constructor

@@ -9,12 +9,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem edgeBundle74_models_EIM (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
+theorem edgeBundle74_models (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
     (F : EdgeCutFacts74 A D) : Nonempty (EdgeComponentModels (edgeBundle74 A D F)) :=
-  (edgeBundle74 A D F).exists_edgeComponentModels_EIM
+  (edgeBundle74 A D F).exists_edgeComponentModels
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

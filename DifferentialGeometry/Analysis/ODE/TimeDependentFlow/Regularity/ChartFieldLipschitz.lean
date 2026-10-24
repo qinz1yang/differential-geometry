@@ -27,10 +27,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -38,32 +39,13 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Metric
-open scoped Manifold Topology ContDiff NNReal
+open scoped Manifold ContDiff NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-  [IsManifold I ∞ M] [ChartedSpace H M] in
-private lemma lipschitzOnWith_of_tendsto
-    {β : Type*} [PseudoMetricSpace β] (g : ℝ → E → β) (g0 : E → β) (K : ℝ≥0)
-    (S : Set E) (l : Filter ℝ) [l.NeBot]
-    (hlip : ∀ᶠ t in l, LipschitzOnWith K (g t) S)
-    (hconv : ∀ z ∈ S, Filter.Tendsto (fun t => g t z) l (nhds (g0 z))) :
-    LipschitzOnWith K g0 S := by
-  rw [lipschitzOnWith_iff_dist_le_mul]
-  intro x hx y hy
-  have hdist_tendsto : Filter.Tendsto (fun t => dist (g t x) (g t y)) l
-      (nhds (dist (g0 x) (g0 y))) :=
-    (continuous_dist.tendsto (g0 x, g0 y)).comp ((hconv x hx).prodMk_nhds (hconv y hy))
-  refine le_of_tendsto hdist_tendsto ?_
-  filter_upwards [hlip] with t ht
-  rw [lipschitzOnWith_iff_dist_le_mul] at ht
-  exact ht x hx y hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
@@ -90,7 +72,7 @@ private lemma differentiableAt_chartTrivRepr_of_contMDiff_section
     have hsrc : (extChartAt I α).symm w ∈ (chartAt H α).source := by
       rw [← extChartAt_source (I := I)]; exact (extChartAt I α).map_target hwt
     exact ⟨⟨(extChartAt I α).symm w, ⟨hsrc, hsrc⟩, (extChartAt I α).right_inv hwt⟩, hwt⟩
-  have hSnhds : S ∈ 𝓝 z :=
+  have hSnhds : S ∈ nhds z :=
     Filter.mem_of_superset (isOpen_interior.mem_nhds hz_int) hsubset
   have hdw : DifferentiableWithinAt ℝ
       (chartESectionRepr (I := I) α (X t) ∘ (extChartAt I α).symm) S z :=
@@ -217,10 +199,11 @@ theorem chart_triv_repr_lipschitz_on_ball
     rcases eq_or_lt_of_le ht.1 with h0 | h0
     · subst h0
       have : (nhdsWithin (0:ℝ) (Set.Ioo (0:ℝ) L)).NeBot := left_nhdsWithin_Ioo_neBot hL_pos
-      refine lipschitzOnWith_of_tendsto
-        (fun s => fun y : E => chartTrivRepr (I := I) α (X s) y)
-        (fun y : E => chartTrivRepr (I := I) α (X 0) y) (Real.toNNReal C)
-        (Metric.closedBall center r) (nhdsWithin 0 (Set.Ioo (0:ℝ) L)) ?_ ?_
+      refine LipschitzOnWith.of_tendsto
+        (g := fun s => fun y : E => chartTrivRepr (I := I) α (X s) y)
+        (g₀ := fun y : E => chartTrivRepr (I := I) α (X 0) y)
+        (K := Real.toNNReal C) (S := Metric.closedBall center r)
+        (l := nhdsWithin 0 (Set.Ioo (0:ℝ) L)) ?_ ?_
       · filter_upwards [self_mem_nhdsWithin] with s hs
         exact hLipPos s ⟨hs.1, le_of_lt hs.2⟩
       · intro z hz

@@ -74,7 +74,7 @@ theorem galerkin_span
       (fun s : Real ↦ scalarGalerkinPert (I := I) (M := M) S T s)
       (Set.Icc (0 : Real) h) := by
     change ContinuousOn (fun s : Real =>
-      lapDiffA20 (I := I) (M := M) S.family.metric T s +
+      lapDiff (I := I) (M := M) S.family.metric T s +
         (conjA1 (I := I) (M := M) S T s).comp Inc) (Set.Icc 0 h)
     exact hcont2.add hPot
   have hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨h⟩ :=

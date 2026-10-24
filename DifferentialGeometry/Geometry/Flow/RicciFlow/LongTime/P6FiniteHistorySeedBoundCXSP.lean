@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.P6SeedArithmeticCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedScaleP6A
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -59,7 +60,7 @@ private theorem finite_seed_radius_budget_CXSP
       field_simp [hr.ne']
     rw [heq]
     nlinarith
-  · rw [sqrt_seed_scale_CXSP (by norm_num : (0 : ℝ) < 4) hr]
+  · rw [sqrt_seed_scale (by norm_num : (0 : ℝ) < 4) hr]
     have hs4 : Real.sqrt (4 : ℝ) = 2 := by norm_num
     rw [hs4, ← mul_div_assoc]
     apply (le_div_iff₀ hr).mpr
@@ -115,7 +116,7 @@ private theorem final_stage_scalar_bound_CXSP (V : RetainedCoreHistory.{u}) :
     rw [ObservedHistory.stageMetric_last_of_le (H := V.toHistory) (le_of_not_gt hfinal)]
     exact (hB ⟨x, mem_univ x, rfl⟩).trans (le_max_right _ _)
 
-theorem exists_finite_history_low_base_scalar_bound_CXSP
+theorem exists_finite_history_low_base_scalar_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
     (pCut : CutoffParameters)
@@ -173,7 +174,7 @@ theorem exists_finite_history_low_base_scalar_bound_CXSP
   obtain ⟨phi, hphi, hpinSource⟩ := exists_pinching_certificates_for_identified_histories P g
   have hpin : V.EventSlabsPinched phi := (hpinSource V IV pCut records).1
   obtain ⟨B, L, hB, hL, hbcad⟩ :=
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_final_slab_window_of_le_coneAccuracy
+    RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le_coneAccuracy
       hepsCone kappa C C hkappa Cn Cn hphi (4 * A) (by positivity)
   let dj : Fin V.eventCount → ℝ := fun j => (V.time j.succ - V.time j.castSucc) / 2
   have hdj (j : Fin V.eventCount) : 0 < dj j := by
@@ -285,7 +286,7 @@ theorem exists_finite_history_low_base_scalar_bound_CXSP
       have hseed4 : metricScalarAt (G.flow.base.metric t) p ≤ 4 * (r ^ 2)⁻¹ := by
         change G.flow.scalar t p ≤ 4 * (r ^ 2)⁻¹
         linarith
-      have hbound := scalar_le_of_threshold_points_P6A (G.flow.base.metric t) p
+      have hbound := scalar_le_of_threshold_points (G.flow.base.metric t) p
         (q := 4 * (r ^ 2)⁻¹) (K := B) (mul_pos hA hr) hseed4
         (fun y _hy hyQ z hz => by
           have hyQ' : Sl.flow.scalar t y = 4 * (r ^ 2)⁻¹ := hyQ
@@ -298,7 +299,7 @@ theorem exists_finite_history_low_base_scalar_bound_CXSP
             rw [hyQ']
             simpa only [show Real.sqrt (4 : ℝ) = 2 by norm_num,
               show (2 : ℝ) * A * 2 = 4 * A by ring] using
-              seed_distance_normalization_CXSP A (by norm_num : (0 : ℝ) < 4) hr
+              seed_distance_normalization A (by norm_num : (0 : ℝ) < 4) hr
           have hthreshold : L * q < Sl.flow.scalar t y := hscale.trans_eq hyQ'.symm
           have htest : L ≤ rho * Real.sqrt (Sl.flow.scalar t y) :=
             hrscale.trans_eq (congrArg (fun z => rho * Real.sqrt z) hyQ').symm
@@ -320,7 +321,7 @@ theorem exists_finite_history_low_base_scalar_bound_CXSP
   exact hstage (V.toHistory.activeStage t) t (V.toHistory.activeStage_mem t)
     p x r hr hrr hseed hx
 
-theorem exists_finite_history_seed_scalar_bound_CXSP
+theorem exists_finite_history_seed_scalar_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
     (pCut : CutoffParameters)
@@ -335,7 +336,7 @@ theorem exists_finite_history_seed_scalar_bound_CXSP
           (V.toHistory.stageMetric (V.toHistory.activeStage t) t) p (A * r),
           metricScalarAt (V.toHistory.stageMetric (V.toHistory.activeStage t) t) x ≤
             K * (r ^ 2)⁻¹ := by
-  obtain ⟨r0, K, hr0, hK, hbound⟩ := exists_finite_history_low_base_scalar_bound_CXSP
+  obtain ⟨r0, K, hr0, hK, hbound⟩ := exists_finite_history_low_base_scalar_bound
     V IV pCut records kappa rho hkappa hrho hnc A hA
   refine ⟨r0, K, hr0, hK, ?_⟩
   intro t p r hrr hsmall x hx
@@ -346,7 +347,7 @@ theorem exists_finite_history_seed_scalar_bound_CXSP
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hseed := (le_abs_self _).trans
-    (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hpmem)
+    (hasSmallParabolicCurvature_scalar_abs_le hsmall hpmem)
   exact hbound t p r hr hrr hseed x hx
 
 end DifferentialGeometry.RicciFlow.LongTime

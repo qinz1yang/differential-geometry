@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HorizonExtP6S2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-theorem post_cover_event_P6S2 (hold : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
+theorem post_cover_event (hold : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
     (∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨
       ∃ p : P.Carrier, E.RegularCrossing p q := by
@@ -59,7 +60,7 @@ theorem post_cover_event_P6S2 (hold : E.old = E.transition.trace.retainedCore) (
     exact (Sum.inl_injective (h2.symm.trans hpres))
   · exact absurd hC' hq'
 
-theorem retainedBoundary_of_cap_P6S2 {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
+theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
     {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) :
     E.RetainedBoundary b := by
@@ -89,20 +90,20 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-theorem postCover_P6S2 (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrier) :
+theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrier) :
     (∃ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
         q = (R.static b).inclusion ((R.static b).witness.cap x)) ∨
       ∃ p' : (H.stage i.castSucc).Carrier, (H.event i).RegularCrossing p' q := by
-  rcases (H.event i).post_cover_event_P6S2 R.old_eq_retained q with ⟨b, x, h⟩ | h
+  rcases (H.event i).post_cover_event R.old_eq_retained q with ⟨b, x, h⟩ | h
   · left
-    have hb := (H.event i).retainedBoundary_of_cap_P6S2 h
+    have hb := (H.event i).retainedBoundary_of_cap h
     refine ⟨⟨b, hb⟩, x, ?_⟩
     exact Sum.inl_injective (h.symm.trans ((R.static ⟨b, hb⟩).cap_eq x))
   · exact Or.inr h
 
 end GeometricCutoffRecord
 
-theorem left_dichotomy_P6S2 (B : ℝ → Prop) (σ : ℝ) :
+theorem left_dichotomy (B : ℝ → Prop) (σ : ℝ) :
     (∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v) ∨
       ∃ δ : ℝ, 0 < δ ∧ ∀ v : ℝ, σ - δ < v → v < σ → ¬ B v := by
   by_cases h : ∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v
@@ -114,13 +115,13 @@ theorem left_dichotomy_P6S2 (B : ℝ → Prop) (σ : ℝ) :
 
 namespace ObservedHistory
 
-theorem left_dichotomy_good_P6S2 (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem left_dichotomy_good (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (σ : ℝ) :
     (∀ δ : ℝ, 0 < δ → ∃ v : Icc (0 : ℝ) H.horizon, σ - δ < v ∧ (v : ℝ) < σ ∧
       ∃ z : (H.stageAt v).Carrier, ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) ∨
     ∃ δ : ℝ, 0 < δ ∧ ∀ v : Icc (0 : ℝ) H.horizon, σ - δ < v → (v : ℝ) < σ →
       ∀ z : (H.stageAt v).Carrier, H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
-  rcases left_dichotomy_P6S2 (fun v => ∃ hv : 0 ≤ v ∧ v ≤ H.horizon,
+  rcases left_dichotomy (fun v => ∃ hv : 0 ≤ v ∧ v ≤ H.horizon,
       ∃ z : (H.stageAt ⟨v, hv⟩).Carrier,
         ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime ⟨v, hv⟩ z) σ with h | ⟨δ, hδ, h⟩
   · refine Or.inl fun δ hδ => ?_
@@ -136,7 +137,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-theorem spatial_of_post_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
+theorem spatial_of_post_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart eps)
@@ -150,11 +151,11 @@ theorem spatial_of_post_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : 
     congrArg H.stage (H.activeStage_stageTime i.succ)
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx_P6S2 H (H.activeStage_stageTime i.succ) _).trans
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact (ObservedHistory.spatial_iff_heq_P6S2 hP hg hy).mpr (hcapW b x)
+  exact (ObservedHistory.spatial_iff_heq hP hg hy).mpr (hcapW b x)
 
-theorem false_of_stage_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem false_of_stage_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart eps)
@@ -163,11 +164,11 @@ theorem false_of_stage_cap_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : �
     (hy : HEq y ((R.static b).inclusion ((R.static b).witness.cap x)))
     (hsel : ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime (H.stageTime i.succ) y) :
     False :=
-  hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary_P6S
-    (Or.inl (H.boundary_of_stageTime_P6S i.succ))).mpr
-      (R.spatial_of_post_cap_P6S2 hcapW b x hy))
+  hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+    (Or.inl (H.boundary_of_stageTime i.succ))).mpr
+      (R.spatial_of_post_cap hcapW b x hy))
 
-theorem stage_class_left_bad_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
+theorem stage_class_left_bad (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
@@ -190,22 +191,22 @@ theorem stage_class_left_bad_P6S2 (R : GeometricCutoffRecord H i p) {eps C1 C2 :
     ⟨cast (congrArg OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx_P6S2 H (H.activeStage_stageTime i.succ) _).trans
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  rcases R.postCover_P6S2 q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
-  · exact (R.false_of_stage_cap_P6S2 hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
-  · rcases ObservedHistory.left_dichotomy_good_P6S2 H (eps := eps) (C1 := C1) (C2 := C2)
+  rcases R.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
+  · exact (R.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
+  · rcases ObservedHistory.left_dichotomy_good H (eps := eps) (C1 := C1) (C2 := C2)
         (Ctime := Ctime) (H.time i.succ) with h | h
     · exact h
-    · exact (hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary_P6S
-        (Or.inl (H.boundary_of_stageTime_P6S i.succ))).mpr
-          ((ObservedHistory.spatial_iff_heq_P6S2 hP hg hq).mpr (hstab p' q hcross h)))).elim
+    · exact (hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+        (Or.inl (H.boundary_of_stageTime i.succ))).mpr
+          ((ObservedHistory.spatial_iff_heq hP hg hq).mpr (hstab p' q hcross h)))).elim
 
 end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem leftShift_params_P6S2 {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R') (hL : 0 ≤ L)
+theorem leftShift_params {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R') (hL : 0 ≤ L)
     (hshift : σ - σ' ≤ L ^ 2 / (2 * R)) :
     4 * R ≤ 8 * R' ∧ σ - L ^ 2 / R ≤ σ' - (L / 2) ^ 2 / R' ∧
       (L / 2) / Real.sqrt R' ≤ (3 / 4) * (L / Real.sqrt R) := by
@@ -234,17 +235,17 @@ theorem leftShift_params_P6S2 {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 �
   rw [this]
   nlinarith
 
-theorem eventually_half_le_P6S2 {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
+theorem eventually_half_le {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (h : Tendsto (fun n => R' n / R n) atTop (𝓝 1)) : ∀ᶠ n in atTop, R n / 2 ≤ R' n := by
   filter_upwards [h.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))] with n hn
   have := (lt_div_iff₀ (hR n)).1 hn
   linarith
 
-theorem rerun_dist_le_P6S2 {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
+theorem rerun_dist_le {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
     {D0 D1 d : ℝ≥0∞} (hcen : D1 ≤ D0 + ENNReal.ofReal (L / (4 * Real.sqrt R)))
     (hd : d ≤ D1 + ENNReal.ofReal ((L / 2) / Real.sqrt R')) :
     d ≤ D0 + ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨-, -, h3⟩ := leftShift_params_P6S2 (σ := 0) (σ' := 0) hR hRR' hL
+  obtain ⟨-, -, h3⟩ := leftShift_params (σ := 0) (σ' := 0) hR hRR' hL
     (by simp only [sub_self]; positivity)
   have ha : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   refine hd.trans ((add_le_add hcen le_rfl).trans ?_)
@@ -254,7 +255,7 @@ theorem rerun_dist_le_P6S2 {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R 
   rw [this]
   linarith
 
-theorem leftShift_rerun_P6S2 {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem leftShift_rerun {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T aSeed σ σ' : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : σ ≤ T) (has : aSeed ≤ σ)
     (hσσ : σ' ≤ σ) (has' : aSeed ≤ σ') {pT : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -293,11 +294,11 @@ theorem leftShift_rerun_P6S2 {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime 
         8 * R' ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
         H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
   intro v hav hvs hwin z hd hq
-  obtain ⟨h4, hw, -⟩ := leftShift_params_P6S2 (σ := (σ : ℝ)) (σ' := (σ' : ℝ)) hR hRR' hL hshift
+  obtain ⟨h4, hw, -⟩ := leftShift_params (σ := (σ : ℝ)) (σ' := (σ' : ℝ)) hR hRR' hL hshift
   exact hgood v hav (hvs.trans hσσ) (hw.trans hwin) z
-    (rerun_dist_le_P6S2 hR hL hRR' hcen hd) (h4.trans hq)
+    (rerun_dist_le hR hL hRR' hcen hd) (h4.trans hq)
 
-theorem left_bad_sequence_of_stage_class_P6S2 {Kh : ℕ → ObservedHistory.{u}}
+theorem left_bad_sequence_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
     (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : ThreeBall),
@@ -326,7 +327,7 @@ theorem left_bad_sequence_of_stage_class_P6S2 {Kh : ℕ → ObservedHistory.{u}}
       (Kh n).time_strictMono (Fin.castSucc_lt_succ (i := i n))
     have hδ : 0 < min (1 / ((n : ℝ) + 1)) ((Kh n).time (i n).succ - (Kh n).time (i n).castSucc) :=
       lt_min (by positivity) (sub_pos.mpr hlt)
-    obtain ⟨v, h1, h2, z, hz⟩ := (R n).stage_class_left_bad_P6S2 (hcapW n) (hstab n)
+    obtain ⟨v, h1, h2, z, hz⟩ := (R n).stage_class_left_bad (hcapW n) (hstab n)
       (hsel n) _ hδ
     have hm1 := min_le_left (1 / ((n : ℝ) + 1))
       ((Kh n).time (i n).succ - (Kh n).time (i n).castSucc)

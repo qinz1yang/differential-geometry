@@ -1,4 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+import DifferentialGeometry.Topology.ThreeManifold.Homology
 
 noncomputable section
 
@@ -11,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
-theorem rfs_actual_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem rfs_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (G : GeometricCutoffRecord H i parameters)
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)

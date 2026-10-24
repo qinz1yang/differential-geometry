@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem traces_to_bottom_O71 (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horizon}
+theorem traces_to_bottom (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.horizon}
     (het : ae ≤ t) {τ r K : ℝ} (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2) (hwin : (t : ℝ) - ae ≤ τ * r ^ 2)
     {y : (H.stageAt t).Carrier}
@@ -52,7 +52,7 @@ theorem traces_to_bottom_O71 (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.h
       have h9 := mul_le_mul_of_nonneg_left hτvle (by positivity : (0 : ℝ) ≤ 9 * K)
       exact lt_of_le_of_lt (Real.exp_le_exp.mpr h9) hexp
     let Yv := Y.restrictLast (H.activeStage_mono hev) (H.activeStage_mono hvt)
-    have hTR := traced_family_of_trace_S130 H hev hτv0 hr hK hexpv Yv
+    have hTR := traced_family_of_trace H hev hτv0 hr hK hexpv Yv
       (fun w haw hwv q hq => hbound w haw (hwv.trans hvt) q hq)
       (fun i hf hl U hU => hbar i hf (hl.trans (H.activeStage_mono hvt)) U hU)
       v (by rw [hτvr]; linarith) le_rfl
@@ -65,7 +65,7 @@ theorem traces_to_bottom_O71 (H : ObservedHistory.{u}) {ae t : Icc (0 : ℝ) H.h
     subst hve
     exact ⟨BackwardPointTrace.singleton H (H.activeStage v) z⟩
 
-theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
+theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
     (ha'e : a' ≤ ae) (het : ae ≤ t) (hta : t ≤ a) (ha' : a' ≤ a)
     {y : (H.stageAt a).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a') (H.activeStage a) (H.activeStage_mono ha') y)
@@ -101,7 +101,7 @@ theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
   have hB'0 : 0 < B' := lt_of_lt_of_le one_pos hB'1
   set C : ℝ := 3 * B' * c with hCdef
   have hC : 0 < C := by positivity
-  let Yt := traceRestrict_O30 (Y.restrictLast (H.activeStage_mono (ha'e.trans het))
+  let Yt := traceRestrict (Y.restrictLast (H.activeStage_mono (ha'e.trans het))
     (H.activeStage_mono hta)) (H.activeStage_mono ha'e) (H.activeStage_mono het)
   set dt := (riemannianEDistOf (H.stageMetric (H.activeStage t) t)
     (Y.point (H.activeStage t) (H.activeStage_mono (ha'e.trans het))
@@ -156,7 +156,7 @@ theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
     intro w haw hwt hlt z hz x
     have hb := hRm w (ha'e.trans haw) (hwt.trans hta) z hz
     obtain ⟨hB0, hB2⟩ := Real.sqrt_le_iff.mp hb
-    have hR := ricci_le_of_rm_S111 (H.stageMetric (H.activeStage w) w) z hB0 hB2 x
+    have hR := ricci_le_of_rm (H.stageMetric (H.activeStage w) w) z hB0 hB2 x
     have hg := metric_inner_self_nonneg (H.stageMetric (H.activeStage w) w) z x
     have hsub : 0 < (w : ℝ) - ae := sub_pos.mpr hlt
     have hcoef : 3 * (B / r ^ 2) ≤ C / ((w : ℝ) - ae) := by
@@ -170,7 +170,7 @@ theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
       have h3 : 3 * B * c ≤ 3 * B' * c := by nlinarith
       linarith
     exact hR.trans (mul_le_mul_of_nonneg_right hcoef hg)
-  have hboot := dist_trace_boot_S68 H het Yt Q hC (by linarith) hq' hroom hR0
+  have hboot := dist_trace_boot H het Yt Q hC (by linarith) hq' hroom hR0
     (fun w haw hwt z hz => hTr w haw hwt z hz) hRic v hev hvt
   have hsv := Real.sqrt_nonneg ((v : ℝ) - ae)
   have hsC : 0 ≤ 16 * Real.sqrt (C / 3) := by positivity
@@ -180,7 +180,7 @@ theorem boot_O71 (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
   rw [mul_sub]
   linarith
 
-theorem ball_subset_O71 (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
+theorem ball_subset (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     {p z : (H.stageAt v).Carrier} {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (h : riemannianEDistOf (H.stageMetric (H.activeStage v) v) p z < ENNReal.ofReal α)
     (hγ : α + β ≤ γ) :

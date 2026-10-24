@@ -253,8 +253,7 @@ theorem tendsto_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y
     Tendsto (fun t : ℝ≥0 => dist (γ (a * t)) (σ (b * t)) / (t : ℝ)) atTop
       (𝓝 (Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * rayChordLimit γ σ ^ 2))) := by
   rcases (zero_le : (0 : ℝ≥0) ≤ min a b).eq_or_lt with hm | hm
-  ·
-    have key : ∀ t : ℝ≥0, 0 < t → dist (γ (a * t)) (σ (b * t)) / (t : ℝ) =
+  · have key : ∀ t : ℝ≥0, 0 < t → dist (γ (a * t)) (σ (b * t)) / (t : ℝ) =
         Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * rayChordLimit γ σ ^ 2) := by
       intro t ht
       have htR : (0 : ℝ) < t := ht

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_boot_error_O36 {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
+theorem boot_error {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
     16 * Real.sqrt (3 * T / 3) * Real.sqrt (T / Q) + Real.sqrt (3 * (T / Q) / (3 * T)) =
       (16 * T + 1) / Real.sqrt Q := by
   rw [show 3 * T / 3 = T by ring, show 3 * (T / Q) / (3 * T) = 1 / Q by field_simp,
@@ -28,7 +28,7 @@ theorem kl82_boot_error_O36 {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
       (16 * (Real.sqrt T * Real.sqrt T) + 1) / Real.sqrt Q := by ring
   rw [h, hT']
 
-theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
+theorem blowup_traced (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 K : ℝ} (hr0 : 0 < r0)
@@ -68,7 +68,7 @@ theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) 
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hT3 : 0 < 3 * T := by positivity
   have hδ : 0 < Aa / Real.sqrt Q := div_pos hAa hsQ
-  have herr := kl82_boot_error_O36 hQ hT
+  have herr := boot_error hQ hT
   rw [← hwin] at herr
   have hsq0 : 0 ≤ Real.sqrt (3 * ((ts : ℝ) - as) / (3 * T)) := Real.sqrt_nonneg _
   have hsplit : (Aa + 16 * T + 1) / Real.sqrt Q = Aa / Real.sqrt Q + (16 * T + 1) / Real.sqrt Q := by
@@ -78,7 +78,7 @@ theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) 
   have hR0r : R0 < r0 := by linarith
   have hprod : 0 ≤ 16 * Real.sqrt (3 * T / 3) * Real.sqrt ((ts : ℝ) - as) := by positivity
   have hR0pos : 0 < R0 := by linarith
-  let Xb := (traceRestrict_O30 X (H.activeStage_mono has)
+  let Xb := (traceRestrict X (H.activeStage_mono has)
       (H.activeStage_mono (hast.trans hts))).restrictLast (H.activeStage_mono hast)
       (H.activeStage_mono hts)
   have hΛC : (4 * Q / 2 + (r0 ^ 2)⁻¹) * ((ts : ℝ) - as) ≤ 3 * T := by
@@ -97,12 +97,12 @@ theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) 
           (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) <
           ENNReal.ofReal R0 := by
     intro q hq Y v hav hvt
-    have h := kl82_trace_buffer_O30.{u} dist_trace_boot_S68.{u} H hast Xb Y
+    have h := trace_buffer.{u} dist_trace_boot.{u} H hast Xb Y
       (r0 := r0) (Λ := 4 * Q) (C := 3 * T) (d := ds) (δ := Aa / Real.sqrt Q) (ρ := r0)
       (R0 := R0) (by positivity) hT3 hr0 hds hΛC hR0r.le hy hq (by linarith) (by linarith)
       (fun v' hav' hvt' z hz => by
         obtain ⟨A, -⟩ := hSF v' (has.trans hav') (hvt'.trans hts) z hz
-        exact ⟨traceRestrict_O30 A (H.activeStage_mono has) (H.activeStage_mono hav')⟩)
+        exact ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hav')⟩)
       (fun v' hav' hvt' z hz => hsec v' (has.trans hav') (hvt'.trans hts) z hz)
       (fun v' hav' hvt' _ z hz => hscal v' hav' hvt' z hz) v hav hvt
     exact lt_of_le_of_lt h ((ENNReal.ofReal_lt_ofReal_iff hR0pos).mpr hlt)
@@ -127,15 +127,15 @@ theorem kl82_blowup_traced_O36 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) 
         mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 16) (Real.sqrt_nonneg (3 * T / 3)))
           (Real.sqrt_nonneg ((ts : ℝ) - as))]
     obtain ⟨A, -⟩ := hSF ts (has.trans hast) hts q hqr0
-    refine ⟨traceRestrict_O30 A (H.activeStage_mono has) (H.activeStage_mono hast), ?_⟩
-    apply isRmBoundedBy_of_stage_O36
+    refine ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hast), ?_⟩
+    apply isRmBoundedBy_of_stage
     intro s has' hst'
-    have hd := hbuf q hq (traceRestrict_O30 A (H.activeStage_mono has)
+    have hd := hbuf q hq (traceRestrict A (H.activeStage_mono has)
       (H.activeStage_mono hast)) s has' hst'
     have hR := hscal s has' hst' _ hd
     have hs := hsec s (has.trans has') (hst'.trans hts) _
       (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
-    refine (rm_normSq_le_of_sec_O30 _ _ (by positivity) (by positivity) hs hR).trans ?_
+    refine (rm_normSq_le_of_sec _ _ (by positivity) (by positivity) hs hR).trans ?_
     have h3 : 0 ≤ 2 * Real.sqrt 3 := by positivity
     have hle : 2 * Real.sqrt 3 * (4 * Q / 2 + 2 * (r0 ^ 2)⁻¹) ≤ 8 * Real.sqrt 3 * Q := by
       have := mul_le_mul_of_nonneg_left

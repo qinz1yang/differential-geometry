@@ -14,14 +14,14 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
-theorem Section34CompactCutFrame.splitDiskBoundary_is_essential
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.splitDiskBoundary_is_essential
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : Section34CompactSimplexIndex K 3)
-    (e : Section34CompactEdgeIndex K K') (he : Section34Incident e.1 s.1) :
+      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3)
+    (e : CompactEdgeIndex K K') (he : Incident e.1 s.1) :
     IsConnected (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \
       section34CompactSplitDiskImage srcBd f₁ e) ∧
       ¬ ∃ (D : Set E3) (r : (Fin 3 → ℝ) → E3),
@@ -50,17 +50,17 @@ theorem Section34CompactCutFrame.splitDiskBoundary_is_essential
   rwa [hU, ← hqb] at hess
 
 theorem split_disks_form_marked_meridian_system
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (s : Section34CompactSimplexIndex K 3) :
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) :
     ∃ (J Q : Set E3) (f : E3 × E3 → E3)
-      (p : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1} → E3),
+      (p : {e : CompactEdgeIndex K K' // Incident e.1 s.1} → E3),
       IsPLSphere 1 J ∧ IsPLSphere 1 Q ∧
       IsPLHomeomorphOn f (J ×ˢ Q)
         (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) ∧
       (∀ e, p e ∈ Q) ∧ Function.Injective p ∧
       (∀ e, section34CompactSplitDiskImage srcBd f₁ e.1 = f '' (J ×ˢ {p e})) ∧
-      ∀ e : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1},
+      ∀ e : {e : CompactEdgeIndex K K' // Incident e.1 s.1},
         section34CompactSplitDiskImage src f₁ e.1 ⊆
             section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s ∧
           frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩
@@ -72,7 +72,7 @@ theorem split_disks_form_marked_meridian_system
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 2
   obtain ⟨-, hf₁, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨-, -, -, -, hT, -⟩ := hnest s
-  let I := {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1}
+  let I := {e : CompactEdgeIndex K K' // Incident e.1 s.1}
   let _ : Fintype I := Fintype.ofFinite I
   obtain ⟨n, v, -, hv, -⟩ := exists_cycle_order_compact_face_vertex_balls hcut hf₁ s
   have hv0 := (hv (v 0)).mpr ⟨0, rfl⟩

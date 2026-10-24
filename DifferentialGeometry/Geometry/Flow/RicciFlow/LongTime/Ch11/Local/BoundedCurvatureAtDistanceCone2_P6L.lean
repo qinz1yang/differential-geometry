@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -29,7 +31,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L
+theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_on_region
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -122,11 +124,11 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_sc
               (mfderiv ThreeModel ThreeModel (F'.map n) z v)
               (mfderiv ThreeModel ThreeModel (F'.map n) z v) ≤
             (1 + eps) * P.metric.inner z v v := by
-  have hvol := RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_P6L
+  have hvol := Topology.RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_on_region
     Phi hPhi H s G L hinit hs x q Q hq hqQ hQ U hderiv hfinal hpinch hpinchFinal
       hU hbuffer σ hκ hσ₀ hσQ htested
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
+    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_on_region
       Phi hPhi (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) s G L hinit
       x q Q hq hqQ hQ U (fun n j first _ hf _ => hderiv n j first hf) hfinal
       (fun n j _ => hpinch n j) hpinchFinal hrho hU (by

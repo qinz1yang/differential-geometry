@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem blowup_volume_of_local_O30 {M : Type*} [TopologicalSpace M]
+theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {Q c D r1 r2 : ℝ} (hQ : 0 < Q)
     (hy : riemannianEDistOf g p y < ENNReal.ofReal (r1 - D / Real.sqrt Q))

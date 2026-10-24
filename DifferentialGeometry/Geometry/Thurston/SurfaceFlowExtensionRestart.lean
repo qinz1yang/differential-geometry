@@ -1,6 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 set_option autoImplicit false
 noncomputable section

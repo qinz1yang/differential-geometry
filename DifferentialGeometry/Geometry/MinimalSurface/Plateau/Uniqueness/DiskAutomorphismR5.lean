@@ -4,6 +4,7 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -13,17 +14,10 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem normSq_one_sub_conj_mul_sub_normSq_R5 (a z : ℂ) :
-    Complex.normSq (1 - conj a * z) - Complex.normSq (z - a) =
-      (1 - Complex.normSq a) * (1 - Complex.normSq z) := by
-  simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.mul_re,
-    Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.one_re, Complex.one_im]
-  ring
-
-theorem norm_diskMobius_lt_one_R5 {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz : ‖z‖ < 1) :
-    ‖diskMobius_R5 a c z‖ < 1 := by
-  have hden := one_sub_conj_mul_ne_zero_R5 ha hz.le
-  have hkey := normSq_one_sub_conj_mul_sub_normSq_R5 a z
+theorem norm_diskMobius_lt_one {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz : ‖z‖ < 1) :
+    ‖diskMobius a c z‖ < 1 := by
+  have hden := one_sub_conj_mul_ne_zero ha hz.le
+  have hkey := Complex.normSq_diskMoebius_identity a z
   have ha2 : Complex.normSq a < 1 := by
     rw [Complex.normSq_eq_norm_sq]
     nlinarith [norm_nonneg a]
@@ -38,13 +32,13 @@ theorem norm_diskMobius_lt_one_R5 {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖
     exact hlt
   have hnorm : ‖z - a‖ < ‖1 - conj a * z‖ :=
     lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) hsq
-  unfold diskMobius_R5
+  unfold diskMobius
   rw [norm_div, norm_mul, hc, one_mul, div_lt_one (norm_pos_iff.mpr hden)]
   exact hnorm
 
-theorem diskMobius_neg_comp_R5 {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
-    diskMobius_R5 (-a) 1 (diskMobius_R5 a 1 z) = z := by
-  have hD := one_sub_conj_mul_ne_zero_R5 ha hz
+theorem diskMobius_neg_comp {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
+    diskMobius (-a) 1 (diskMobius a 1 z) = z := by
+  have hD := one_sub_conj_mul_ne_zero ha hz
   have h1a : (1 : ℂ) - conj a * a ≠ 0 := by
     rw [Complex.conj_mul']
     intro h
@@ -52,7 +46,7 @@ theorem diskMobius_neg_comp_R5 {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 
     nlinarith [norm_nonneg a]
   have key : 1 * (z - a) / (1 - conj a * z) * (1 - conj a * z) = z - a := by
     rw [one_mul, div_mul_cancel₀ _ hD]
-  unfold diskMobius_R5
+  unfold diskMobius
   rw [map_neg]
   have hE : 1 - -conj a * (1 * (z - a) / (1 - conj a * z)) =
       (1 - conj a * a) / (1 - conj a * z) := by
@@ -64,24 +58,24 @@ theorem diskMobius_neg_comp_R5 {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 
     linear_combination key
   rw [hE, hN, div_div_div_cancel_right₀ hD, mul_div_assoc, div_self h1a, mul_one]
 
-theorem diskMobius_self_R5 (a c : ℂ) : diskMobius_R5 a c a = 0 := by
-  simp [diskMobius_R5]
+theorem diskMobius_self (a c : ℂ) : diskMobius a c a = 0 := by
+  simp [diskMobius]
 
-theorem diskMobius_neg_zero_R5 (a : ℂ) : diskMobius_R5 (-a) 1 0 = a := by
-  simp [diskMobius_R5]
+theorem diskMobius_neg_zero (a : ℂ) : diskMobius (-a) 1 0 = a := by
+  simp [diskMobius]
 
-theorem differentiableOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
-    DifferentiableOn ℂ (diskMobius_R5 a c) (ball 0 1) := by
+theorem differentiableOn_diskMobius {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
+    DifferentiableOn ℂ (diskMobius a c) (ball 0 1) := by
   intro z hz
   have hz' : ‖z‖ ≤ 1 := (mem_ball_zero_iff.mp hz).le
   apply DifferentiableAt.differentiableWithinAt
-  unfold diskMobius_R5
+  unfold diskMobius
   apply DifferentiableAt.div
   · fun_prop
   · fun_prop
-  · exact one_sub_conj_mul_ne_zero_R5 ha hz'
+  · exact one_sub_conj_mul_ne_zero ha hz'
 
-theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
+theorem eq_const_mul_of_bijOn_ball_of_map_zero {ψ : ℂ → ℂ}
     (hd : DifferentiableOn ℂ ψ (ball 0 1)) (hmaps : MapsTo ψ (ball 0 1) (ball 0 1))
     (hinj : InjOn ψ (ball 0 1)) (hsurj : SurjOn ψ (ball 0 1) (ball 0 1)) (h0 : ψ 0 = 0) :
     ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ z ∈ ball (0 : ℂ) 1, ψ z = c * z := by
@@ -228,28 +222,28 @@ theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}
   intro z hz
   exact han.eqOn_of_preconnected_of_eventuallyEq hlin hBc (hUB hcU) hloc hz
 
-theorem diskMobius_of_bijOn_ball_R5 {φ : ℂ → ℂ}
+theorem diskMobius_of_bijOn_ball {φ : ℂ → ℂ}
     (hd : DifferentiableOn ℂ φ (ball 0 1)) (hmaps : MapsTo φ (ball 0 1) (ball 0 1))
     (hinj : InjOn φ (ball 0 1)) (hsurj : SurjOn φ (ball 0 1) (ball 0 1)) :
-    ∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧ EqOn φ (diskMobius_R5 a c) (ball 0 1) := by
+    ∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧ EqOn φ (diskMobius a c) (ball 0 1) := by
   obtain ⟨b, hbB, hb0⟩ := hsurj (mem_ball_self one_pos)
   have hb : ‖b‖ < 1 := mem_ball_zero_iff.mp hbB
   have hnb : ‖-b‖ < 1 := by rwa [norm_neg]
-  let m : ℂ → ℂ := diskMobius_R5 (-b) 1
-  let m' : ℂ → ℂ := diskMobius_R5 b 1
+  let m : ℂ → ℂ := diskMobius (-b) 1
+  let m' : ℂ → ℂ := diskMobius b 1
   have hmB : MapsTo m (ball 0 1) (ball 0 1) := fun z hz =>
-    mem_ball_zero_iff.mpr (norm_diskMobius_lt_one_R5 hnb norm_one (mem_ball_zero_iff.mp hz))
+    mem_ball_zero_iff.mpr (norm_diskMobius_lt_one hnb norm_one (mem_ball_zero_iff.mp hz))
   have hm'B : MapsTo m' (ball 0 1) (ball 0 1) := fun z hz =>
-    mem_ball_zero_iff.mpr (norm_diskMobius_lt_one_R5 hb norm_one (mem_ball_zero_iff.mp hz))
+    mem_ball_zero_iff.mpr (norm_diskMobius_lt_one hb norm_one (mem_ball_zero_iff.mp hz))
   have hmm' : ∀ z ∈ ball (0 : ℂ) 1, m (m' z) = z := fun z hz =>
-    diskMobius_neg_comp_R5 hb (mem_ball_zero_iff.mp hz).le
+    diskMobius_neg_comp hb (mem_ball_zero_iff.mp hz).le
   have hm'm : ∀ z ∈ ball (0 : ℂ) 1, m' (m z) = z := by
     intro z hz
-    have h := diskMobius_neg_comp_R5 hnb (mem_ball_zero_iff.mp hz).le
+    have h := diskMobius_neg_comp hnb (mem_ball_zero_iff.mp hz).le
     rwa [neg_neg] at h
   let ψ : ℂ → ℂ := fun z => φ (m z)
   have hψd : DifferentiableOn ℂ ψ (ball 0 1) :=
-    hd.comp (differentiableOn_diskMobius_R5 hnb 1) hmB
+    hd.comp (differentiableOn_diskMobius hnb 1) hmB
   have hψmaps : MapsTo ψ (ball 0 1) (ball 0 1) := fun z hz => hmaps (hmB hz)
   have hψinj : InjOn ψ (ball 0 1) := by
     intro x hx y hy hxy
@@ -260,15 +254,15 @@ theorem diskMobius_of_bijOn_ball_R5 {φ : ℂ → ℂ}
     obtain ⟨x, hx, rfl⟩ := hsurj hw
     exact ⟨m' x, hm'B hx, by change φ (m (m' x)) = φ x; rw [hmm' x hx]⟩
   have hψ0 : ψ 0 = 0 := by
-    change φ (diskMobius_R5 (-b) 1 0) = 0
-    rw [diskMobius_neg_zero_R5, hb0]
+    change φ (diskMobius (-b) 1 0) = 0
+    rw [diskMobius_neg_zero, hb0]
   obtain ⟨c, hc, hψc⟩ :=
-    eq_const_mul_of_bijOn_ball_of_map_zero_R5 hψd hψmaps hψinj hψsurj hψ0
+    eq_const_mul_of_bijOn_ball_of_map_zero hψd hψmaps hψinj hψsurj hψ0
   refine ⟨b, c, hb, hc, fun w hw => ?_⟩
   have h := hψc (m' w) (hm'B hw)
   change φ (m (m' w)) = c * m' w at h
   rw [hmm' w hw] at h
   rw [h]
-  simp only [m', diskMobius_R5, one_mul, mul_div_assoc]
+  simp only [m', diskMobius, one_mul, mul_div_assoc]
 
 end DifferentialGeometry.Geometry

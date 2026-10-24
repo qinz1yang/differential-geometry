@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -212,45 +213,6 @@ theorem normGradSq_time {x : M} {t : Real}
           else gradientFun (I := I) (g t) (f t) x) +
         2 * (g t).inner x
           (gradientFun (I := I) (g t) ft x)
-          (gradientFun (I := I) (g t) (f t) x)) t := by
-  let A : Real -> Tensor0SSpace 1 I x := fun r =>
-    differential1FormFun (I := I) (f r) x
-  let Adot : Tensor0SSpace 1 I x := differential1FormFun (I := I) ft x
-  have hA (X : TangentSpace I x) :
-      HasDerivAt
-        (fun r : Real => A r (fun _ : Fin 1 => X))
-        (Adot (fun _ : Fin 1 => X)) t := by
-    simpa only [A, Adot, differential1FormFun_apply_eq_mvfderiv] using hdf X
-  have hbase := hasDerivAt_normSq0S_one_of_metric_variation (I := I) g Q A Adot hg hA
-  have hsharp (m : SmoothRiemannianMetric I M) (u : M -> Real) :
-      cotangentSharp (I := I) m x (differential1FormFun (I := I) u x) =
-        gradientFun (I := I) m u x := by
-    apply tangentFlatLinear_injective (I := I) m x
-    ext X
-    change m.inner x
-        (cotangentSharp (I := I) m x (differential1FormFun (I := I) u x)) X =
-      m.inner x (gradientFun (I := I) m u x) X
-    rw [cotangentSharp_inner, cotangentToDual_apply]
-    exact differential1FormFun_apply_eq_inner_gradientFun (I := I) m u x X
-  have hnorm (m : SmoothRiemannianMetric I M) (u : M -> Real) :
-      normSq0S (I := I) m x 1 (differential1FormFun (I := I) u x) =
-        m.inner x
-          (gradientFun (I := I) m u x)
-          (gradientFun (I := I) m u x) := by
-    rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
-      hsharp]
-  have hcross :
-      inner0S (I := I) (g t) x 1
-          (differential1FormFun (I := I) ft x)
-          (differential1FormFun (I := I) (f t) x) =
-        (g t).inner x
-          (gradientFun (I := I) (g t) ft x)
-          (gradientFun (I := I) (g t) (f t) x) := by
-    rw [inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
-      hsharp (g t) ft, hsharp (g t) (f t)]
-  dsimp only [A, Adot] at hbase
-  rw [hsharp (g t) (f t), hcross] at hbase
-  exact hbase.congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun r => (hnorm (g r) (f r)).symm)
+          (gradientFun (I := I) (g t) (f t) x)) t := hasDerivAt_normGradSq g f ft Q hg hdf
 
 end DifferentialGeometry.Geometry.Operator

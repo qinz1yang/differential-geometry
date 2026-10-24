@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -241,7 +242,7 @@ theorem abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w
   change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
   rw [← sub_im, ← mul_sub, ← map_sub]
   refine le_trans (Complex.abs_im_le_norm _) ?_
-  rw [norm_mul, norm_exp_mul_I, one_mul, Complex.norm_conj]
+  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
 
 theorem wallSide_one_pos_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : 0 < σ.wallSide 1 z := by

@@ -9,6 +9,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 import DifferentialGeometry.Geometry.Operator.Family.Gram.KineticEnergy
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

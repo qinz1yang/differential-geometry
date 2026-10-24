@@ -14,7 +14,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem polar_root_arcs_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
+theorem polar_root_arcs {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (hW : ContDiffOn ℝ ∞ W {q : ℝ × ℝ | |q.1| < ε})
     (hper : ∀ r : ℝ, |r| < ε → Function.Periodic (fun θ => W (r, θ)) (2 * Real.pi))
     {k : ℕ} (hk : 1 ≤ k) {c θ₀ : ℝ} (hc : c ≠ 0)
@@ -63,7 +63,7 @@ theorem polar_root_arcs_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     exact mul_ne_zero hc (mul_ne_zero this hkpos.ne')
   have hη : (0 : ℝ) < Real.pi / (2 * k) := by positivity
   have hloc := fun m : Fin (2 * k) =>
-    exists_simple_root_arc_R3AW hε hW (hzero_m m) (hderiv_m m) hη
+    exists_simple_root_arc hε hW (hzero_m m) (hderiv_m m) hη
   choose η' hη'pos hη'le δ hδpos hδε ϑ hϑ0 hϑC hϑprop huniq using hloc
   set a₀ : ℝ := θ₀ - Real.pi / (2 * k) with ha₀
   have hp2 : (0 : ℝ) < 2 * Real.pi := by positivity

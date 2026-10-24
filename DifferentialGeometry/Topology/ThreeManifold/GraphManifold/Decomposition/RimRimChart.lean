@@ -14,15 +14,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-theorem CircleBundle.isConnected_fibre_GRIM (R : CircleBundle W) (c : R.Base) :
+theorem CircleBundle.isConnected_fibre (R : CircleBundle W) (c : R.Base) :
     IsConnected (R.fibre c) := by
   have hK : ({c} : Set R.Base) ⊆ R.neighborhood c :=
     singleton_subset_iff.mpr (R.mem_neighborhood c)
-  have h := R.tube_eq_image_GSAFE c hK
+  have h := R.tube_eq_image c hK
   change R.tube {c} = _ at h
   have hfib : R.fibre c = R.tube {c} := rfl
   rw [hfib, h]
@@ -37,15 +37,15 @@ theorem CircleBundle.isConnected_fibre_GRIM (R : CircleBundle W) (c : R.Base) :
       rw [hx]
   rw [hpt]
   exact (isConnected_singleton.prod isConnected_univ).image _
-    (R.continuous_trivInv_GSAFE c).continuousOn
+    (R.continuous_trivInv c).continuousOn
 
-theorem CircleBundle.range_eq_fibre_GRIM (R : CircleBundle W) {S : Type*} [TopologicalSpace S]
+theorem CircleBundle.range_eq_fibre (R : CircleBundle W) {S : Type*} [TopologicalSpace S]
     [CompactSpace S] [Nonempty S] (f : S → W.Carrier) (hf : Continuous f) {c : R.Base}
     (hfib : range f ⊆ R.fibre c) {T : Set W.Carrier} (hT : IsOpen T) (hfT : range f ⊆ T)
     (hTf : R.fibre c ∩ T ⊆ range f) : range f = R.fibre c := by
   refine Subset.antisymm hfib ?_
   have hA : IsClosed (range f) := (isCompact_range hf).isClosed
-  have hpc := (R.isConnected_fibre_GRIM c).isPreconnected
+  have hpc := (R.isConnected_fibre c).isPreconnected
   rw [isPreconnected_iff_subset_of_disjoint] at hpc
   have hcov : R.fibre c ⊆ T ∪ (range f)ᶜ := by
     intro x _
@@ -63,17 +63,17 @@ theorem CircleBundle.range_eq_fibre_GRIM (R : CircleBundle W) {S : Type*} [Topol
     obtain ⟨s⟩ := ‹Nonempty S›
     exact h (hfib ⟨s, rfl⟩) ⟨s, rfl⟩
 
-def rimReparam_GRIM (lam : ℝ) (τ : ℝ → ℝ) (b : Bool) (p : Circle × (ℝ × ℝ)) :
+def rimReparam (lam : ℝ) (τ : ℝ → ℝ) (b : Bool) (p : Circle × (ℝ × ℝ)) :
     Circle × (ℝ × ℝ) :=
   (p.1, (lam * p.2.1, endCoord b (τ p.2.2)))
 
-theorem contDiff_endCoord_comp_GRIM {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (b : Bool) :
+theorem contDiff_endCoord_comp {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (b : Bool) :
     ContDiff ℝ ∞ (fun y => endCoord b (τ y)) := by
   cases b
   · exact hτ
   · exact contDiff_const.sub hτ
 
-theorem hasDerivAt_endCoord_comp_GRIM {τ : ℝ → ℝ} {τ' y : ℝ} (hτ : HasDerivAt τ τ' y) (b : Bool) :
+theorem hasDerivAt_endCoord_comp {τ : ℝ → ℝ} {τ' y : ℝ} (hτ : HasDerivAt τ τ' y) (b : Bool) :
     HasDerivAt (fun y => endCoord b (τ y)) (if b then -τ' else τ') y := by
   cases b
   · exact hτ
@@ -81,22 +81,22 @@ theorem hasDerivAt_endCoord_comp_GRIM {τ : ℝ → ℝ} {τ' y : ℝ} (hτ : Ha
     rw [zero_sub] at h
     exact h
 
-theorem contMDiff_rimReparam_GRIM (lam : ℝ) {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (b : Bool) :
-    ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞ (rimReparam_GRIM lam τ b) := by
+theorem contMDiff_rimReparam (lam : ℝ) {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (b : Bool) :
+    ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞ (rimReparam lam τ b) := by
   have hA : ContDiff ℝ ∞ (fun v : ℝ × ℝ => (lam * v.1, endCoord b (τ v.2))) :=
-    (contDiff_const.mul contDiff_fst).prodMk ((contDiff_endCoord_comp_GRIM hτ b).comp contDiff_snd)
+    (contDiff_const.mul contDiff_fst).prodMk ((contDiff_endCoord_comp hτ b).comp contDiff_snd)
   exact contMDiff_fst.prodMk (hA.contMDiff.comp contMDiff_snd)
 
-theorem rimReparam_injOn_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ)
+theorem rimReparam_injOn {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ)
     {a : ℝ} (hτd : ∀ y ∈ Icc (-a) a, 0 < deriv τ y) (b : Bool) :
-    InjOn (rimReparam_GRIM lam τ b) {p | p.2 ∈ rimBox a} := by
+    InjOn (rimReparam lam τ b) {p | p.2 ∈ rimBox a} := by
   have hmono : StrictMonoOn τ (Icc (-a) a) := by
     refine strictMonoOn_of_deriv_pos (convex_Icc (-a) a) hτ.continuous.continuousOn
       fun y hy => ?_
     rw [interior_Icc] at hy
     exact hτd y ⟨hy.1.le, hy.2.le⟩
   rintro p hp p' hp' h
-  simp only [rimReparam_GRIM, Prod.mk.injEq] at h
+  simp only [rimReparam, Prod.mk.injEq] at h
   obtain ⟨h1, h2, h3⟩ := h
   have hx : p.2.1 = p'.2.1 := mul_left_cancel₀ hlam h2
   have hτy : τ p.2.2 = τ p'.2.2 := by
@@ -109,15 +109,15 @@ theorem rimReparam_injOn_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ} 
       ⟨by linarith [(abs_lt.mp hp'.2).1], (abs_lt.mp hp'.2).2.le⟩ hτy
   exact Prod.ext h1 (Prod.ext hx hy)
 
-theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ}
+theorem rimReparam_mfderiv_injective {lam : ℝ} (hlam : lam ≠ 0) {τ : ℝ → ℝ}
     (hτ : ContDiff ℝ ∞ τ) (b : Bool) (p : Circle × (ℝ × ℝ)) (hτp : deriv τ p.2.2 ≠ 0) :
     Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
-      (rimReparam_GRIM lam τ b) p) := by
+      (rimReparam lam τ b) p) := by
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
   set A : ℝ × ℝ → ℝ × ℝ := fun v => (lam * v.1, endCoord b (τ v.2)) with hAdef
   have hAc : ContDiff ℝ ∞ A :=
-    (contDiff_const.mul contDiff_fst).prodMk ((contDiff_endCoord_comp_GRIM hτ b).comp contDiff_snd)
-  have hprod : rimReparam_GRIM lam τ b = Prod.map id A := rfl
+    (contDiff_const.mul contDiff_fst).prodMk ((contDiff_endCoord_comp hτ b).comp contDiff_snd)
+  have hprod : rimReparam lam τ b = Prod.map id A := rfl
   have hidd : MDifferentiableAt (𝓡 1) (𝓡 1) (id : Circle → Circle) p.1 := mdifferentiableAt_id
   have hAd : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) A p.2 :=
     (hAc.contMDiff p.2).mdifferentiableAt hn
@@ -130,7 +130,7 @@ theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : �
     · exact hτp
   have hτD : HasDerivAt τ (deriv τ p.2.2) p.2.2 :=
     ((hτ.differentiable (by simp)) p.2.2).hasDerivAt
-  have hE := hasDerivAt_endCoord_comp_GRIM hτD b
+  have hE := hasDerivAt_endCoord_comp hτD b
   have hAF : HasFDerivAt A ((lam • ContinuousLinearMap.fst ℝ ℝ ℝ).prod
       (d • ContinuousLinearMap.snd ℝ ℝ ℝ)) p.2 := by
     refine HasFDerivAt.prodMk ?_ ?_
@@ -148,7 +148,7 @@ theorem rimReparam_mfderiv_injective_GRIM {lam : ℝ} (hlam : lam ≠ 0) {τ : �
   obtain ⟨h1, h2, h3⟩ := h'
   exact Prod.ext h1 (Prod.ext (mul_left_cancel₀ hlam h2) (mul_left_cancel₀ hd0 h3))
 
-theorem deriv_pos_of_nonneg_right_GRIM {q : ℝ → ℝ} (hq : DifferentiableAt ℝ q 0) (hq0 : q 0 = 0)
+theorem deriv_pos_of_nonneg_right {q : ℝ → ℝ} (hq : DifferentiableAt ℝ q 0) (hq0 : q 0 = 0)
     (hne : deriv q 0 ≠ 0) (hpos : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 ≤ q s) : 0 < deriv q 0 := by
   rcases lt_or_gt_of_ne hne with hlt | hgt
   · exfalso
@@ -162,7 +162,7 @@ theorem deriv_pos_of_nonneg_right_GRIM {q : ℝ → ℝ} (hq : DifferentiableAt 
     linarith
   · exact hgt
 
-theorem deriv_comp_ne_zero_of_coordinate_GRIM {N : Type*} [TopologicalSpace N]
+theorem deriv_comp_ne_zero_of_coordinate {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] {γ : ℝ → N} {φ d : N → ℝ} {s₀ : ℝ}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) γ s₀)
     (hφ : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) φ (γ s₀))
@@ -215,4 +215,4 @@ theorem deriv_comp_ne_zero_of_coordinate_GRIM {N : Type*} [TopologicalSpace N]
     rfl
   exact h3
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

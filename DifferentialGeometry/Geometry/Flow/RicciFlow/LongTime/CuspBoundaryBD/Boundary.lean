@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.BoundaryIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Transported
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.boundary_integral_le_BD (M : PrescribedCuspMeridian cores) :
+theorem PrescribedCuspMeridian.boundary_integral_le (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t), cores.accuracy t < 1 →
       ∀ (U : ℂ → (postStage F.observation t).Carrier) {s : Set ℂ}, IsOpen s →
       ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 3) ∞ U s → Metric.closedBall (0 : ℂ) 1 ⊆ s →
@@ -27,12 +28,12 @@ theorem PrescribedCuspMeridian.boundary_integral_le_BD (M : PrescribedCuspMeridi
       |∫ θ in -π..π, diskMapTraceBoundaryDensity (postMetric F.observation t) U
         (loopLift (M.transported t ht)) φ θ| ≤
         Kc * (Real.sqrt (t * (1 + cores.accuracy t)) * L) := by
-  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le_BD
+  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le
   refine ⟨L, hL0, hL1, fun t ht hacc U s hs hU hDs hconf φ hφ hmono hdeg htrace Kc hK => ?_⟩
-  have hγ := M.transported_contMDiff_BD t ht
-  have hi := M.transported_velocity_ne_zero_BD t ht hacc
-  have h1 := abs_integral_diskMapTraceBoundaryDensity_le_BD (postMetric F.observation t) hs hU
-    hDs hconf hγ hi (M.transported_periodic_BD t ht) hφ hmono hdeg htrace hK
+  have hγ := M.transported_contMDiff t ht
+  have hi := M.transported_velocity_ne_zero t ht hacc
+  have h1 := abs_integral_diskMapTraceBoundaryDensity_le (postMetric F.observation t) hs hU
+    hDs hconf hγ hi (M.transported_periodic t ht) hφ hmono hdeg htrace hK
   have hKc : 0 ≤ Kc := (Real.sqrt_nonneg _).trans (hK 0)
   have hcont : Continuous (riemannianCurveSpeed (postMetric F.observation t)
       (loopLift (M.transported t ht))) := (contDiff_riemannianCurveSpeed _ hγ hi).continuous

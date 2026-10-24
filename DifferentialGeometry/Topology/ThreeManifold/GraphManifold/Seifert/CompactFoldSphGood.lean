@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -32,23 +33,29 @@ theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : �
   have hγ : HasDerivAt (sphCirc a z) (sphRayDir a z * I) 0 := by
     have := hasDerivAt_sphCirc ha
     rwa [sphCirc_deriv_eq] at this
-  have key := det_fderiv_polar (c := (c : ℂ))
-    (S := fun d : ℝ => 3 / 2 + compactProfileSlope * sphCanonF τ d)
-    (ρ := fun u => ‖sphMoeb a u‖) (Θ := Θ) (N := sphRayDir a z) hSd hρ hΘ hγ (sphCirc_zero ha)
-    (eventually_norm_sphMoeb_sphCirc ha) hΘγ (hasDerivAt_norm_sphMoeb_ray ha hne)
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘ)
-  rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir a z ≠ 0 := by
     intro h0
     have := sphRayDir_mul (a := a) ha
     rw [h0, mul_zero] at this
     exact hne this.symm
+  have hcross : 0 < (sphRayDir a z).re * (sphRayDir a z * I).im -
+      (sphRayDir a z * I).re * (sphRayDir a z).im := by
+    rw [EuclidShape.cross_mul_I]
+    exact pow_pos (norm_pos_iff.mpr hN) 2
   have hm := norm_pos_iff.2 hne
   have hκ : (0 : ℝ) < compactProfileSlope := by unfold compactProfileSlope; norm_num
   have hS' : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + ‖sphMoeb a z‖ * τ) ^ 2) :=
     mul_pos hκ (div_pos (by positivity) (by positivity))
-  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key
-    (mul_pos (mul_pos (mul_pos hS hS') hD) hm)
+  have hsign : 0 < (3 / 2 + compactProfileSlope * sphCanonF τ ‖sphMoeb a z‖) *
+      (compactProfileSlope * ((1 + τ ^ 2) / (1 + ‖sphMoeb a z‖ * τ) ^ 2)) * D *
+        ‖sphMoeb a z‖ :=
+    mul_pos (mul_pos (mul_pos hS hS') hD) hm
+  exact DifferentialGeometry.Analysis.det_fderiv_polar_pos (c := (c : ℂ))
+    (S := fun d : ℝ => 3 / 2 + compactProfileSlope * sphCanonF τ d)
+    (ρ := fun u => ‖sphMoeb a u‖) (Θ := Θ) (N := sphRayDir a z) hSd hρ hΘ hγ (sphCirc_zero ha)
+    (eventually_norm_sphMoeb_sphCirc ha) hΘγ (hasDerivAt_norm_sphMoeb_ray ha hne)
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘ)
+    hcross hsign
 
 namespace CompactShape
 

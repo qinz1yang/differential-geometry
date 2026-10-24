@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciHessian
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Tensor.Coordinates.Field
+import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
 
 set_option autoImplicit false
 noncomputable section
@@ -93,7 +94,7 @@ private theorem chartRmComponent_eq (g : SmoothRiemannianMetric I M) (p : M)
     (mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source (I := I) p _).2
       ((extChartAt I p).map_target hy)
   dsimp only [chartTensorComponent]
-  rw [metricRm04_apply, rm04_coord_eq g p slots hx, (extChartAt I p).right_inv hy]
+  rw [metricRm04_apply, coord_eq g p slots hx, (extChartAt I p).right_inv hy]
   rfl
 
 omit [SigmaCompactSpace M] in

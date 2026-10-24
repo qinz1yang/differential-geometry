@@ -16,7 +16,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem hasDerivAt_eval_parallel_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
+theorem hasDerivAt_eval_parallel {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (γ : ℝ → M) (t : ℝ) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (V : Fin s → (r : ℝ) → TangentSpace I (γ r))
@@ -35,7 +35,7 @@ theorem hasDerivAt_eval_parallel_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem landau_geodesic_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
+theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
     (hB : ∀ x, B x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
@@ -83,7 +83,7 @@ theorem landau_geodesic_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
   have hf : ∀ t ∈ Icc (0 : ℝ) ℓ, HasDerivWithinAt (fun r => A (γ r) (fun a => V a r))
       (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (LeviCivita (I := I) g) A
         (γ t) (Fin.cons (W t) (fun a => V a t))) (Icc 0 ℓ) t := fun t ht =>
-    (hasDerivAt_eval_parallel_S75 g A γ t (hmd t ht) V (fun a => hV a t ht)
+    (hasDerivAt_eval_parallel g A γ t (hmd t ht) V (fun a => hV a t ht)
       (fun a => hpar a t ht)).hasDerivWithinAt
   have hf' : ∀ t ∈ Icc (0 : ℝ) ℓ, HasDerivWithinAt
       (fun r => totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
@@ -101,7 +101,7 @@ theorem landau_geodesic_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
       exact (B (γ t)).map_update_zero _ a
     rw [Finset.sum_eq_zero (fun a _ => hz a), add_zero, hXt t] at h
     exact h.hasDerivWithinAt
-  have key := landau_1d_S66 (E := ℝ) hℓ hf hf' (M0 := α) (M2 := β)
+  have key := landau_1d (E := ℝ) hℓ hf hf' (M0 := α) (M2 := β)
     (fun t ht => by simpa [Real.norm_eq_abs] using h0 t ht)
     (fun t ht => by simpa [Real.norm_eq_abs] using h2 t ht) 0 ⟨le_rfl, hℓ.le⟩
   simpa [Real.norm_eq_abs] using key

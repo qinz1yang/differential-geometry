@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalCon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10FullP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRoutePrefixNoJ10P6JG
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,16 +20,16 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
 theorem false_of_selection_eventSlab_lateHI_prefix_full_dec_P6JA {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
-    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁) :
+    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁) :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
@@ -267,9 +268,9 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec_P6JA {η₁ : ℝ}
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False := by
   obtain ⟨-, hB⟩ := Classical.choose_spec
-    ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 η₁ hη.1 hη.2)
+    ((Classical.choose_spec ancientWitness_decoupled.{u}).2 η₁ hη.1 hη.2)
   have hB' := hB ε hε hεW
-  rw [p6CoarseC_eq_C11GT6 hη] at hC1 hC2 hCt
+  rw [LongTime.p6CoarseC_eq hη] at hC1 hC2 hCt
   intro Ctime phi hphi K j t hjt htj D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hnot hT₀ hRt hanchor0 Kh hKh
   subst hKh
@@ -293,7 +294,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec_P6JA {η₁ : ℝ}
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_P6JA
+  obtain ⟨ψ, hψ, hall⟩ := exists_strictMono_forall_depthExtendable_of_crossingDepth
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -301,27 +302,27 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec_P6JA {η₁ : ℝ}
     hscale hbirthA hθcap hpinch hslab hjt htj hderG hnot hT₀ hRt hanchor0 Hs ts ys R rfl
     HEq.rfl hys
     hRn
-    hr₀ hw (hseed_seq_of_eventPrefix_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
-    (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
+    hr₀ hw (hseed_seq_of_eventPrefix hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq_of_eventPrefix hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq_of_eventPrefix hHs' hσ' hysK hwitC)
+    (hbcadC_seq_of_eventPrefix hHs' hσ' hysK hbcadC)
     hR hRlim TnE aE haTE hsTE hasE pTE seedE L hL
-    (hgood_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
+    (hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood)
-    (hwinE_of_clock_P6JA hsTE (fun _ => rfl) hrX hclock hRlim)
-    (hdistC_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
+    (hwinE_of_clock hsTE (fun _ => rfl) hrX hclock hRlim)
+    (hdistC_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hdistC)
     hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
-    fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
+    fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)
+  have hscalE := scal_of_extendAt (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
+    (scalar_eq_of_eventPrefix (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
@@ -337,7 +338,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec_P6JA {η₁ : ℝ}
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  exact false_of_not_good_of_eventually_good_decoupled_P6P le_rfl hη.2 hC1 hC2 hCt
+  exact false_of_not_good_of_eventually_good_decoupled le_rfl hη.2 hC1 hC2 hCt
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 

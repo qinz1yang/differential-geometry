@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,26 +13,26 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem cover_regular_of_done_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cover_regular_of_done {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (start : Fin count → ℝ)
     (map : ∀ i (t : ℝ), start i ≤ t → (model i).Carrier → (postStage F.observation t).Carrier)
     (w : ℝ)
-    (hdone : ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    (hdone : ∀ S : LatePointSequence F, IsWThickSequence S w →
       ¬ ∀ (i : Fin count) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : start i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
+        S.point j ∉ sliceCast (S.slices j) ''
           (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R)) :
     ∃ N : ℕ, ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
         ∃ (i : Fin count) (hi : start i ≤ s.time),
-          p ∈ sliceCast_CX4 s '' (map i s.time hi ''
+          p ∈ sliceCast s '' (map i s.time hi ''
             riemannianBallOf (model i).metric (model i).basepoint N) := by
   by_contra hcon
   push Not at hcon
   choose s hs p r hr hcr hth hno using fun n : ℕ => hcon n n
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := s
       times_tendsto := tendsto_atTop_mono (fun n => hs n) tendsto_natCast_atTop_atTop
       point := p }

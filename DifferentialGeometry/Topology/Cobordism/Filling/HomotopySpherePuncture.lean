@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
 import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
 import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 namespace DifferentialGeometry.Topology
 
@@ -30,7 +31,7 @@ theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
     (hSphere : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     Nonempty (SmoothSpherePuncture n M) := by
   have : SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
-    simplyConnectedSpace_sphere (by omega)
+    simplyConnectedSpace_sphere_of_two_le (by omega)
   have : Nonempty M := nonempty_of_homotopyEquiv hSphere
   obtain ⟨e₀, e, f, he₀, he, -, hf, hf₀, hf₁, -, hfi, -, hfz, hreg⟩ :=
     exists_chartDisks_and_strip (M := M) (by omega : 1 ≤ n)

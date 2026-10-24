@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBoun
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalSlabCeilingCXJF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceGuardedFinalLocalP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateCgFinalLocalP6SD
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCF
 
 namespace RetainedCoreHistory
 
-theorem hbound_of_slabs_finalT_KFP (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
+theorem hbound_of_slabs_finalT (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {tK : ℝ} (hslab : ∀ e : Fin K.eventCount,
       (K.toHistory.event e).incoming.DerivativeBoundBefore C q (min (K.time e.succ) tK))
@@ -85,11 +87,11 @@ theorem hbound_of_slabs_finalT_KFP (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
           C * metricScalarAt (K.toHistory.stageMetric m v) (A.point m h1 h2) ^ 2 := by
       intro m hm h1 h2 htm hqm
       subst hm
-      simp only [K.stageMetric_last_restrict_P6HF hfin] at hqm ⊢
+      simp only [K.stageMetric_last_restrict hfin] at hqm ⊢
       exact hderF _ v ⟨htm, lt_min hvH (lt_of_le_of_lt hvt htK)⟩ hqm
     exact hgen _ hm _ _ htv hq
 
-theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem slabDeriv {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
@@ -214,8 +216,7 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
       hderF
   by_cases hA : max Nn Q < (K.toHistory.event i).incoming.flow.scalar v'
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le)
-  ·
-    exact hslabQ i _ v' ⟨hv'.1, lt_min hv'.2 (hv'v.trans hvtK)⟩ hA
+  · exact hslabQ i _ v' ⟨hv'.1, lt_min hv'.2 (hv'v.trans hvtK)⟩ hA
   push Not at hA
   let vJ : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, h0v, hvσ.trans σ.2.2⟩
   let vI : Icc (0 : ℝ) K.toHistory.horizon := ⟨v', h0, (hv'v.le.trans hvσ).trans σ.2.2⟩
@@ -227,27 +228,26 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   have hactJ : K.toHistory.activeStage vJ = Fin.last K.eventCount :=
     K.toHistory.activeStage_eq_last_of_time_last_le vJ hv1.le
   have hactI : K.toHistory.activeStage vI = i.castSucc :=
-    K.toHistory.activeStage_eq_of_slab_P6L3 i vI hv'.1.le hv'.2
+    K.toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
   let z' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) z
   have hz' : HEq z' z := cast_heq _ _
   have hfn : first ≤ K.toHistory.activeStage vI := by rw [hactI]; exact hf
   have hnl : K.toHistory.activeStage vI ≤ Fin.last K.eventCount := Fin.le_last _
   let B2 := Btr.restrictFirst hfn hnl
-  obtain ⟨A, hA'⟩ := exists_trace_transport_P6SP (K.toHistory.activeStage_mono hvIJ) z'
+  obtain ⟨A, hA'⟩ := exists_trace_transport (K.toHistory.activeStage_mono hvIJ) z'
     hactJ.symm hz'.symm B2
   have hAx : HEq (A.point (K.toHistory.activeStage vI) le_rfl (K.toHistory.activeStage_mono hvIJ))
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) := by
     have e1 := hA' (K.toHistory.activeStage vI) le_rfl hnl (K.toHistory.activeStage_mono hvIJ)
     rw [e1]
-    exact point_heq_of_eq_P6M2 Btr hactI _ _ _ _
+    exact point_heq_of_eq Btr hactI _ _ _ _
   have hscJ : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) z' =
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z :=
-    K.scalar_stage_eq_last_P6HF hfin hactJ (vJ : ℝ) z' z hz'
+    K.scalar_stage_eq_last hfin hactJ (vJ : ℝ) z' z hz'
   by_cases hB : 2 * max Nn Q <
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z
-  ·
-    exfalso
+  · exfalso
     have hRz : (v - v') * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z
         ≤ 1 / (2 * max (Ctime' : ℝ) 1) :=
       (mul_le_mul_of_nonneg_left (le_max_right _ _) htv0).trans hg
@@ -258,10 +258,10 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
       change (Ctime' : ℝ) * _ * (v - v') ≤ 1 / 2
       have h1' := mul_le_mul_of_nonneg_left hRz Ctime'.coe_nonneg
       nlinarith only [h1', hCc]
-    have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_P6SB2 hvIJ A hQ0
-      (K.hbound_of_slabs_finalT_KFP hfin hslabQ hderQ hvIJ hvtK A) (by rw [hscJ]; exact hB) htime vI
+    have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvIJ A hQ0
+      (K.hbound_of_slabs_finalT hfin hslabQ hderQ hvIJ hvtK A) (by rw [hscJ]; exact hB) htime vI
       le_rfl hvIJ
-    have hsc2 := K.scalar_of_incoming_P6JG3H i hactI.symm (vI : ℝ)
+    have hsc2 := K.scalar_of_incoming i hactI.symm (vI : ℝ)
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) _ hAx
     rw [hsc2] at hlow
     exact absurd hlow (not_lt.mpr hA)
@@ -330,7 +330,7 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   let w' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) w
   have hww : HEq w' w := cast_heq _ _
-  have hsJ := point_heq_of_eq_P6M2 seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+  have hsJ := point_heq_of_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
     (K.toHistory.activeStage_mono hvJT) h1 h2
   have hwJ : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ)
         (seedTrace.point (K.toHistory.activeStage vJ)
@@ -339,7 +339,7 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / 2 / Real.sqrt R) :=
-    (K.edist_stage_eq_last_P6HF hfin hactJ (vJ : ℝ) _ w' _ w hsJ hww).trans_le hwseed
+    (K.edist_stage_eq_last hfin hactJ (vJ : ℝ) _ w' _ w hsJ hww).trans_le hwseed
   have hc' : 0 ≤ L / 2 / Real.sqrt R :=
     div_nonneg (div_nonneg hL0 (by norm_num)) (Real.sqrt_nonneg _)
   have hbud : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ)
@@ -358,9 +358,9 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   have hzy : z' ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) w'
       (D / Real.sqrt R) := by
     change riemannianEDistOf _ w' z' < _
-    rw [K.edist_stage_eq_last_P6HF hfin hactJ (vJ : ℝ) w' z' w z hww hz']
+    rw [K.edist_stage_eq_last hfin hactJ (vJ : ℝ) w' z' w z hww hz']
     exact hz
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP (Qb := Qb) (R := R)
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (Qb := Qb) (R := R)
     (Rad := D) (L := L / 2) hrX hρ hc0 hQb1 hR1 hκdef (by linarith only [hLρ])
     (by linarith only [hLc])
   have hTeq : Tt / R = 1 / (2 * max (Ctime' : ℝ) 1) / Qb / R := by rw [hTdef]
@@ -386,19 +386,19 @@ theorem slabDeriv_final_D1T_KFP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
     fun e he => hOldX e (hT₀Xv.trans he)
   have hcan' : ∀ (e : Fin K.eventCount) (he : (vI : ℝ) ≤ K.toHistory.time e.succ) b,
       ((rec' e he).static b).hasCanonicalWindow := fun e he b => hcanK e (hT₀v.trans he) b
-  have hprot := ObservedHistory.hprotC_gen_of_ceiling_CXJF K haT hsmall hclock seedTrace hvJT hvJa
+  have hprot := ObservedHistory.hprotC_gen_of_ceiling K haT hsmall hclock seedTrace hvJT hvJa
     w' (L / 2) hR (by linarith only [hL0]) hgood' hQb hstep hvIa hvIJ haL hdepth hzc A rec' hDm
     (fun e he w'' hw'' => hncK e (hT₀v.trans he) w'' hw'')
     (fun e he b hve => hscale' e (hT₀v.trans he) b hve)
-  have hstop := ObservedHistory.hstop_final_CXJF hC2 K haT hsmall hclock seedTrace haP hpin hvJT
+  have hstop := ObservedHistory.hstop hC2 K haT hsmall hclock seedTrace haP hpin hvJT
     hvJa w' (L / 2) hR hgood' hQb hstep hvIa hvIJ hv2 haL hdepth hRa' hzc A hℓ hKℓ hℓr hKr hKC
     hℓρ hρL le_rfl rec' hOld' hcan' hacc hDm hprot hzy hdw hnum vI le_rfl hvIJ
   have h1I : K.toHistory.activeStage aSeed ≤ i.castSucc :=
     hactI ▸ K.toHistory.activeStage_mono hvIa
   have h2I : i.castSucc ≤ K.toHistory.activeStage Tn := (Fin.castSucc_lt_last i).le.trans h2
-  have hseedI := point_heq_of_eq_P6M2 seedTrace hactI (K.toHistory.activeStage_mono hvIa)
+  have hseedI := point_heq_of_eq seedTrace hactI (K.toHistory.activeStage_mono hvIa)
     (K.toHistory.activeStage_mono (hvIJ.trans hvJT)) h1I h2I
-  have e := edist_stage_eq_P6L2 (H := K.toHistory) i hactI (vI : ℝ)
+  have e := edist_stage_eq (H := K.toHistory) i hactI (vI : ℝ)
     (seedTrace.point (K.toHistory.activeStage vI) (K.toHistory.activeStage_mono hvIa)
       (K.toHistory.activeStage_mono (hvIJ.trans hvJT)))
     (A.point (K.toHistory.activeStage vI) le_rfl (K.toHistory.activeStage_mono hvIJ))
@@ -596,7 +596,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
                 (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le)) (Iic v') v'| ≤
               Ctime' * ((K n).toHistory.event i).incoming.flow.scalar v'
                 (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records_P6SB2.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
   obtain ⟨Cc, hCcdef⟩ : ∃ Cc : ℝ, Cc = max (max 1 (6 * Cg))
       (2 * Cg / localPropagationRadius C2' ^ 2) := ⟨_, rfl⟩
@@ -651,13 +651,13 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
   have hwinB : ∀ τ : ℝ, v - B / (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
     le_rfl).flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
-    obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
+    obtain ⟨e1, e2⟩ := window hRn hRw hvσ1 hτ le_rfl hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
       linarith [le_max_right B 0]
-    obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
+    obtain ⟨e1, e2⟩ := window (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hCg0 : 0 < Cg := lt_of_lt_of_le one_pos hCg
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -686,7 +686,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud_P6HK (Ctime'.coe_nonneg) hCg0
+  have hbudP := pa_bud (Ctime'.coe_nonneg) hCg0
   have hwseed2 : riemannianEDistOf ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).flow.base.metric v)
       ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
@@ -698,7 +698,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
     have e1 := le_max_right Rad 0
     have e2 := Real.sqrt_nonneg MC
     have e3 : L n / 4 + Dd ≤ L n / 2 := by linarith only [hLbig, hρg0, e1, hMC1, e2]
-    exact budget_mono_P6HK e3 hwseed hsR.le
+    exact budget_mono e3 hwseed hsR.le
   have hrrx : Rad / Real.sqrt ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).flow.scalar v w) ≤ max Rad 0 / Real.sqrt (R n) :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
@@ -719,10 +719,10 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
     have hMpos : 0 < max (Cg * R n) ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
         le_rfl).flow.scalar v x) :=
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
-    have hlow := pa_lower_P6HK (σ := (σ n : ℝ)) hRn (pa_q_ge_P6HK
+    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (pa_q_ge
       (X := (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar v x)
           hCg0 hRn) hβ0 hβ1 hvσ1 (le_max_right B 0)
-    exact ⟨hwn.trans hlow, (pa_L_P6HK hRn hLX hX1).trans hlow, pa_window_P6HK hCg0 hMpos hg⟩
+    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, pa_window hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin
       n) le_rfl).flow.base.metric v) w
       (Rad / Real.sqrt ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
@@ -754,25 +754,25 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
       linarith only [hLbig, hρg0, hDd, e1, hMC1, e2]
     have e5 : 0 ≤ L n / 4 + Dd := by linarith only [hL0, hDd]
     have e4 : 0 ≤ (L n / 4 + Dd) / Real.sqrt (R n) := div_nonneg e5 hsR.le
-    have hxG := budget_add_P6HK hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
-    exact RetainedCoreHistory.windowSeed_pointAnchor_final_P6GWF hC2 (K n) (hfin n) (haT n)
+    have hxG := budget_add hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
+    exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) (hfin n) (haT n)
       (hsT n) (has n) (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) h1
-      h2 hv2 (pa_q_ge_P6HK hCg0 hRn) hCg0 (pa_CgL_P6HK hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
-      hvσ hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv_P6HK hCg0) τ hwτ
+      h2 hv2 (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
+      hvσ hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv hCg0) τ hwτ
       hτv hτ1
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x hx hRx
-    exact (K n).witness_of_hgood_final_P6HF (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).witness_of_hgood (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v hv1 hwin0.1 hvσ hwin0.2 h1 h2 x
-      (seed_triangle_metric_P6HF _ _ w x _ hRn hRw hL0 hRad hwseed2 hx) hRx.le
+      (seed_triangle_metric _ _ w x _ hRn hRw hL0 hRad hwseed2 hx) hRx.le
   · intro x hx v' hv' hBv' hRx hg ξ
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).gradient_of_hgood_final_P6HF hC2 (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
+    exact (K n).gradient_of_hgood hC2 (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) (R n) (L n) (hgood n) v' hv'.1 ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le ξ
   · intro τ _ hτv hτ1 hτ2 z hz hg
     obtain ⟨-, hσL, hwτ⟩ := hwlow z τ hg
-    exact (K n).regionalKappa_of_closure_final_P6HF (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
+    exact (K n).regionalKappa_of_closure (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) hRn hL0 hκn hdσ {x | x ∈ riemannianBallOf ((((K n).finalSlab (hfin
           n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.base.metric v) w
           (Rad / Real.sqrt ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
@@ -781,7 +781,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
             le_rfl).flow.scalar v x) ≤ 1 / (2 * max (Ctime' : ℝ) 1)}
       τ v ((hroom n).trans (hσL.trans hwτ)) (hvσ.trans (hsT n)) h1 h2
       (fun τ' haτ hτv' hτ1' _ x hx => hcl' x hx.1 τ'
-        (cstar_guard_mono_P6HK (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
+        (cstar_guard_mono (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
@@ -796,13 +796,13 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (K n).toHistory.activeStage vI = i.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab_P6L3 i vI hv'.1.le hv'.2
+      (K n).toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
     have h1' : (K n).toHistory.activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)
     have h2' : i.castSucc ≤ (K n).toHistory.activeStage (Tn n) :=
       (Fin.castSucc_lt_last i).le.trans h2
-    obtain ⟨e1, -⟩ := window_P6L3 hRn hRw hvσ1 hBv' le_rfl hX1 hLX
+    obtain ⟨e1, -⟩ := window hRn hRw hvσ1 hBv' le_rfl hX1 hLX
     have hR1 : (1 : ℝ) ≤ R n := by
       have e2 := hRn1 n
       have e3 : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -834,7 +834,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_KFP {eps C1' C2' : ℝ} 
         rw [add_div, mul_div_assoc, div_pow]
         ring
       linarith only [hvσ1, hdiv, heq, hs]
-    exact RetainedCoreHistory.slabDeriv_final_D1T_KFP hC2 hCg (K n) (hfin n) (haT n) (hsT n)
+    exact RetainedCoreHistory.slabDeriv hC2 hCg (K n) (hfin n) (haT n) (hsT n)
       (has n) (seedTrace n) (y n) hR1 (hgood n) (recordsK n) (hcanK n) hncK
       (hacc1.trans (min_le_right _ _)) hDm' h9 (hscaleK n) (hslabK n) hderFn hrX hr6 (hsmall n)
       (hclock n) (haP n) (hpin n) (hOldX n)
@@ -1118,7 +1118,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_KFP
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
-    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK hεle
+    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG hεle
     κ C1
     C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hbounds⟩ := hP A Dd hA hDd
@@ -1210,8 +1210,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_KFP
     rw [add_assoc, ← ENNReal.ofReal_add hL0 (div_nonneg hDd.le (Real.sqrt_nonneg _)),
       ← add_div]
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
-  ·
-    have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
+  · have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
       exact h
@@ -1222,12 +1221,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_KFP
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
-    have hs := point_heq_of_eq_P6M2 (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
+    have hs := point_heq_of_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
       ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
     have hfn : (K n).toHistory.activeStage v ≤ Fin.last (K n).eventCount := le_of_eq hlastF
     have hjσ : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (σ n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
-    have hzj := point_heq_of_eq_P6M2 tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
+    have hzj := point_heq_of_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
@@ -1274,19 +1273,19 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localGT_KFP
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
     hQpos (fun x => (hHI n x).1)
     (fun x => (hHI n x).2) e5 j'
     (fun i hi y' t' ht hR' => hslabK n i y' t' ⟨ht.1, lt_min ht.2 (ht.2.trans_le
-      ((time_succ_le_of_castSucc_lt_A6K (K n) hi).trans (ht1.le.trans hvtK)))⟩
+      ((time_succ_le_of_castSucc_lt (K n) hi).trans (ht1.le.trans hvtK)))⟩
       ((le_max_right _ _).trans_lt hR')) v ht1 ht2
     (fun y' t' ht hR' => hslabK n j' y' t' ⟨ht.1, lt_min (ht.2.trans ht2) (ht.2.trans_le hvtK)⟩
       ((le_max_right _ _).trans_lt hR'))
@@ -1569,7 +1568,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localGT_KFP
               hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
+    Topology.ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
     have h1 := hRn1 n
     have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -1757,7 +1756,7 @@ theorem ObservedHistory.hbcadC_final_of_guarded2T_KFP
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_guarded_A6K (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_guarded (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hTnK hT₀ hrX hsmall hclock
     aP haP hpin hRa T₀X hT₀X hOldX

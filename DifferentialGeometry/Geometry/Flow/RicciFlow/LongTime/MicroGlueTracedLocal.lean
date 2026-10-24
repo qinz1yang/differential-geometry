@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
 set_option autoImplicit false
 
@@ -38,9 +42,9 @@ private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpac
     scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
+  subst c
+  exact (congrArg (fun f => f z v w)
+    (DifferentialGeometry.scaleMetric_mul a b ha hb g)).symm
 
 private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
     {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
@@ -49,27 +53,8 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
     (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
     IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
+  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
+    hK hcover hr hd
 
 private theorem endpoint_scalar_eq_limit {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
@@ -254,7 +239,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_local_O3
     intro R hR hRrho
     obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
     exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
-  have hvolLoc := normalized_inner_ball_volume_local_O3
+  have hvolLoc := exists_normalized_inner_ball_volume_of_local
     (M := fun i => (G (ind i)).terminalRegularOpen) (fun i => (L (ind i)).metric)
     (fun i => x (ind i)) (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
     (fun i => hQ (ind i)) hκ (fun i => σ (ind i)) (hσlim.comp hind.tendsto_atTop)
@@ -453,7 +438,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
   have hbuffer₂ :=
-    RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
+    RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => hW (f (k m))) hqy hθ₂ (fun m => htrace m (k m) (hk.id_le m))
@@ -485,7 +470,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b) := by
     intro m
-    exact local_shift_O3 (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
+    exact local_ball_property_of_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
       (fun z b => ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b))
@@ -525,7 +510,7 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_local_O3
         (by linarith only [hm] : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    exists_nonnegative_local_flow_with_comparison_local_O3
+    exists_nonnegative_local_flow_with_comparison_of_local_volume_test
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim hPhi (fun m => hpinch _)
@@ -798,7 +783,7 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3
     exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, -, hφnear⟩ := exists_reindex_near_O3 F M hcanonical hradial hcompactP
+  obtain ⟨φ, -, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hrhoP : 0 ≤ rhoP :=
     (ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le (hradial Pl.basepoint))).le

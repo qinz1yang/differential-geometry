@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

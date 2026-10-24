@@ -180,45 +180,8 @@ theorem isIrreducible_of_hyperbolicStructure (P : ConnectedClosedOrientedManifol
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_hyperbolic P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
-theorem isPrime_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
-    IsPrime P :=
-  isPrime_of_isIrreducible P (isIrreducible_of_hyperbolicStructure P g hg)
-
 def HyperbolicStructurePrime : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3,
     ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .hyperbolic → IsPrime P
-
-theorem hyperbolicStructurePrime : HyperbolicStructurePrime.{u} :=
-  fun P g hg => isPrime_of_hyperbolicStructure P g hg
-
-theorem geometricDecomposition_of_hyperbolicStructure
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
-    ∃ D : PrimeDecomposition P,
-      ∀ i : Fin D.factors.length, Nonempty (GeometricDecomposition (D.factors.get i)) := by
-  refine ⟨PrimeDecomposition.ofIsPrime P (isPrime_of_hyperbolicStructure P g hg), ?_⟩
-  rintro ⟨_ | n, hn⟩
-  · exact ⟨NoCuts.geometricDecomposition P g⟩
-  · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
-
-theorem geometrizes_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
-    Geometrizes P := by
-  obtain ⟨D, hD⟩ := geometricDecomposition_of_hyperbolicStructure P g hg
-  exact ⟨{ primeData := D, geometricFactors := fun i => Classical.choice (hD i) }⟩
-
-theorem exists_prime_geometric_decomposition_of_hyperbolic_torusDecomposition
-    (M : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) M.Carrier) (hg : g.model = .hyperbolic)
-    (D : DifferentialGeometry.Topology.TorusDecomposition M)
-    (incompressible : D.reconstructionAtlas.Incompressible D.reconstruction)
-    (geometry : D.components.Geometry) :
-    ∃ P : PrimeDecomposition M,
-      ∀ i : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get i)) := by
-  refine ⟨PrimeDecomposition.ofIsPrime M (isPrime_of_hyperbolicStructure M g hg), ?_⟩
-  rintro ⟨_ | n, hn⟩
-  · exact ⟨D.toGeometricDecomposition incompressible geometry⟩
-  · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
 
 end DifferentialGeometry.Topology.ThreeManifold

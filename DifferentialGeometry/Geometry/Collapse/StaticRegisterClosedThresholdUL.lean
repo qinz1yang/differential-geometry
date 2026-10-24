@@ -18,38 +18,38 @@ namespace ClosedModel
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   (M : ClosedModel W g)
 
-theorem psi_bij_UL (x : M.X) :
+theorem psi_bij (x : M.X) :
     Function.Bijective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model M.ψ x) :=
   (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective
 
 def orientation_UL : ManifoldOrientation (𝓡 3) M.X 3 :=
   Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model finrank_euclideanSpace_fin M.ψ
-    M.ψ.contMDiff M.psi_bij_UL W.orientation
+    M.ψ.contMDiff M.psi_bij W.orientation
 
-abbrev carrier_UL : CompactCarrier.{0} where
+abbrev carrier : CompactCarrier.{0} where
   kind := .closed
   Carrier := M.X
   orientation := M.orientation_UL
 
-def psi_UL : M.carrier_UL.Carrier ≃ₘ⟮M.carrier_UL.model, W.model⟯ W.Carrier := M.ψ
+def psi : M.carrier.Carrier ≃ₘ⟮M.carrier.model, W.model⟯ W.Carrier := M.ψ
 
 theorem psi_UL_preservesOrientation :
-    M.psi_UL.preservesOrientation M.carrier_UL.orientation W.orientation := by
+    M.psi.preservesOrientation M.carrier.orientation W.orientation := by
   rintro (x : M.X)
   refine Eq.trans ?_ (Topology.Manifold.orientation_map_manifoldOrientationPullback (𝓡 3)
-    W.model finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff M.psi_bij_UL W.orientation x)
+    W.model finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff M.psi_bij W.orientation x)
   exact congrArg (fun L : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x ≃ₗ[ℝ]
       TangentSpace W.model (M.ψ x) => Orientation.map (Fin 3) L (M.orientation_UL.orientation x))
     (LinearEquiv.ext fun v => rfl)
 
-theorem curvatureRadius_ne_top_UL (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p : M.X) :
+theorem curvatureRadius_ne_top (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p : M.X) :
     curvatureRadius M.gX p ≠ ⊤ := by
   rw [M.curvatureRadius_eq]
   exact hfin _
 
-theorem closedCollapseHypotheses_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
-    (h : closedCollapseHypotheses W g K A w₀) :
-    closedCollapseHypotheses M.carrier_UL M.gX K A w₀ := by
+theorem closedCollapseHypotheses {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
+    (h : Collapse.closedCollapseHypotheses W g K A w₀) :
+    Collapse.closedCollapseHypotheses M.carrier M.gX K A w₀ := by
   refine ⟨?_, ?_, ?_⟩
   · have hb := M.ψ.preimage_boundary (n := ∞) (by simp)
     rw [h.1] at hb
@@ -73,7 +73,7 @@ theorem closedCollapseHypotheses_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
 
 end ClosedModel
 
-theorem closed_aux_univ_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
+theorem closed_aux_univ {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier),
       (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
@@ -86,27 +86,13 @@ theorem closed_aux_univ_UL {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     Nonempty (RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
         Riemannian.SectionalBoundedBelow g' 0) := by
-  obtain ⟨M⟩ := nonempty_closedModel_VAL W g ⟨hcol.1, inferInstance⟩
-  have : ConnectedSpace M.carrier_UL.Carrier :=
+  obtain ⟨M⟩ := nonempty_closedModel W g ⟨hcol.1, inferInstance⟩
+  have : ConnectedSpace M.carrier.Carrier :=
     M.ψ.toHomeomorph.connectedSpace_iff.mpr inferInstance
-  rcases hDI M.carrier_UL M.gX (M.curvatureRadius_ne_top_UL hfin)
-      (M.closedCollapseHypotheses_UL hcol) with ⟨⟨G₀⟩⟩ | ⟨-, g₀, hg₀⟩
-  · exact Or.inl ⟨G₀.liftAlong_UL M.psi_UL M.psi_UL_preservesOrientation⟩
-  · exact Or.inr ⟨hcol.1, Diffeomorph.pullbackMetricCross g₀ M.psi_UL.symm,
-      sectionalBoundedBelow_pullbackMetricCross g₀ M.psi_UL.symm hg₀⟩
-
-theorem a02_closed_univ_UL (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
-      ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-        (g : SmoothRiemannianMetric W.model W.Carrier),
-        (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-          Nonempty (RawGraphPresentation W) ∨
-            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
-              G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  obtain ⟨w₀, hw₀, hwu, hDI⟩ := pbr03_threshold_final_FCW K hK (fun w => max (A w) 1)
-    (fun _ _ => lt_max_of_lt_right one_pos)
-  exact ⟨w₀, hw₀, hwu, fun W _ g hfin hcol => finite_scales_disj_of_raw_or_aux_nonneg
-    (closed_aux_univ_UL hDI) W g hfin
-    (closedCollapseHypotheses_mono_control_A01 (fun w => le_max_left (A w) 1) hcol)⟩
+  rcases hDI M.carrier M.gX (M.curvatureRadius_ne_top hfin)
+      (M.closedCollapseHypotheses hcol) with ⟨⟨G₀⟩⟩ | ⟨-, g₀, hg₀⟩
+  · exact Or.inl ⟨G₀.liftAlong M.psi M.psi_UL_preservesOrientation⟩
+  · exact Or.inr ⟨hcol.1, Diffeomorph.pullbackMetricCross g₀ M.psi.symm,
+      sectionalBoundedBelow_pullbackMetricCross g₀ M.psi.symm hg₀⟩
 
 end DifferentialGeometry.Geometry.Collapse

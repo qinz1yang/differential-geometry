@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalBounds
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 noncomputable section

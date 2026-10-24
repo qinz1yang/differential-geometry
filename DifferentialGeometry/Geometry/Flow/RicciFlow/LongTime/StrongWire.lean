@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem hstrong_of_stateStrong_C11SG {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem hstrong_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g) :
     ∀ n : ℕ, ∀ t : Icc (0 : ℝ) (S.state n).history.toHistory.horizon,
       (t : ℝ) < preparedSpatialHorizon n →
@@ -26,8 +28,8 @@ theorem hstrong_of_stateStrong_C11SG {pBase : CutoffParameters} {C : ClosedBirth
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
         ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
-            ((S.state n).history.toHistory.activeStage t) t) C.epsilon (C1ceil_C11SC.{u} C)
-            (C2ceil_C11SC.{u} C) x,
+            ((S.state n).history.toHistory.activeStage t) t) C.epsilon (C1ceil.{u} C)
+            (C2ceil.{u} C) x,
           W.capTubeHasNeckChart C.epsilon ∧
           ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
@@ -37,14 +39,14 @@ theorem hstrong_of_stateStrong_C11SG {pBase : CutoffParameters} {C : ClosedBirth
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
                 G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
-              (S.state n).history.toHistory.HistoryStrongNeckFull_C12X
+              (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t := by
   intro n t ht hreg x hx
-  have h : StrongAtC11SG (S.state n).history.toHistory C.epsilon (S.state n).C1S
+  have h : StrongAt (S.state n).history.toHistory C.epsilon (S.state n).C1S
       (S.state n).C2S t x := (S.state n).strong t ht hreg x hx
-  exact strongAtIdx_transport_C11SG rfl HEq.rfl HEq.rfl
-    ((S.state n).C1S_le.trans (strongC1_le_C1ceil_C11SC C))
-    ((S.state n).C2S_le.trans (strongC2_le_C2ceil_C11SC C))
+  exact strongAtIdx_transport rfl HEq.rfl HEq.rfl
+    ((S.state n).C1S_le.trans (strongC1_le C))
+    ((S.state n).C2S_le.trans (strongC2_le C))
     (fun s' G hagree hN => ⟨s', G, hagree, hN⟩) h
 
 end DifferentialGeometry.RicciFlow.LongTime

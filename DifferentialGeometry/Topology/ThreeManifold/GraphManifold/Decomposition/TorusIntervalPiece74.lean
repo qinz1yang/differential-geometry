@@ -18,11 +18,11 @@ abbrev TorusIccModel74 : Type :=
 def torusIccCoordinates74 :
     ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3) :=
-  (FC39P0.torusModelLinearEquiv_GSF.prodCongr (ContinuousLinearEquiv.refl ℝ _)).trans
+  (Decomposition.torusModelLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ _)).trans
     euclideanHalfSpaceProdCoordinates
 
 def torusIccHomeomorph74 : TorusIccModel74 ≃ₜ EuclideanHalfSpace 3 :=
-  (FC39P0.torusModelHomeomorph_GSF.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).trans
+  (Decomposition.torusModelHomeomorph.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).trans
     euclideanHalfSpaceProdHomeomorph
 
 theorem torusIccHomeomorph74_compat (x : TorusIccModel74) :
@@ -56,11 +56,11 @@ def torusIccProdDiffeomorph74 :
 
 section TorusIntervalPiece
 
-local instance torusIccCharts_R74 :
+local instance torusIccCharts :
     ChartedSpace (EuclideanHalfSpace 3) (Torus × Icc (0 : ℝ) 1) :=
   torusIccChartedSpace74
 
-local instance torusIccSmooth_R74 : IsManifold (𝓡∂ 3) ∞ (Torus × Icc (0 : ℝ) 1) :=
+local instance torusIccSmooth : IsManifold (𝓡∂ 3) ∞ (Torus × Icc (0 : ℝ) 1) :=
   torusIcc_isManifold74
 
 variable {W : CompactCarrier.{0}} (F : Torus × Icc (0 : ℝ) 1 → W.Carrier)

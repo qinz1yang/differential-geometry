@@ -12,14 +12,14 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-structure BoundaryEarlyOverXBA_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ ν : ℝ)
-    (χ : BoundaryChainThresholds_BSTD2) extends BoundaryEarlyOverBA_BSTD2 Θ θ ν,
-    BoundaryEarlyOverX_BSTD2 Θ.toBoundaryProducerThresholds_BSTD1 χ
+structure BoundaryEarlyOverXBA (Θ : BoundaryProducerThresholdsBA) (θ ν : ℝ)
+    (χ : BoundaryChainThresholds) extends BoundaryEarlyOverBA Θ θ ν,
+    BoundaryEarlyOverX Θ.toBoundaryProducerThresholds χ
 
-def C14PreScale.toBdryParamsScale_BSTD2 (p : C14PreScale) : BdryParamsScale_BSTD1 :=
+def C14PreScale.toBdryParamsScale (p : C14PreScale) : BdryParamsScale :=
   ⟨⟨p.γ, p.βc, p.γc⟩, p.β₂, p.Δ⟩
 
-def baRequests_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ : ℝ) (hθ : 0 < θ) :
+def baRequests (Θ : BoundaryProducerThresholdsBA) (θ : ℝ) (hθ : 0 < θ) :
     C14StagedRequestsSTG where
   γ _ := θ ^ 2 / 10000000
   γc _ := 1
@@ -35,14 +35,14 @@ def baRequests_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ : ℝ) (hθ :
   s' _ := 1
   Λ _ := 1
   w _ := 1
-  b p := min (Θ.SE (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale) / 3)
+  b p := min (Θ.SE (C14PreScale.toBdryParamsScale p.toC14PreScale) / 3)
     (min (1 / (2 * (421 * p.Δ + 1))) (θ ^ 2 / 10000000))
   σs _ := θ ^ 2 / 10000000
   vs _ := θ / 4
   ζ _ := 1
-  β₁ p := min (Θ.ηC / 2) (min (Θ.HE (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale) / 2)
-    (min (Θ.HS (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale) / 2)
-      (min (Θ.SS (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale) / 3)
+  β₁ p := min (Θ.ηC / 2) (min (Θ.HE (C14PreScale.toBdryParamsScale p.toC14PreScale) / 2)
+    (min (Θ.HS (C14PreScale.toBdryParamsScale p.toC14PreScale) / 2)
+      (min (Θ.SS (C14PreScale.toBdryParamsScale p.toC14PreScale) / 3)
         (min (1 / (2 * (1950002 * p.Δ + 1))) (θ ^ 2 / 10000000)))))
   cap _ := 1
   T _ := 0
@@ -61,7 +61,7 @@ def baRequests_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ : ℝ) (hθ :
   s'_pos _ := one_pos
   Λ_pos _ := one_pos
   w_pos _ := one_pos
-  b_pos p := lt_min (div_pos (Θ.SE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+  b_pos p := lt_min (div_pos (Θ.SE_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
     (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
         (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
       (div_pos (pow_pos hθ 2) (by norm_num)))
@@ -69,51 +69,51 @@ def baRequests_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ : ℝ) (hθ :
   vs_pos _ := div_pos hθ (by norm_num)
   ζ_pos _ := one_pos
   β₁_pos p := lt_min (div_pos Θ.ηC_pos (by norm_num))
-    (lt_min (div_pos (Θ.HE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
-      (lt_min (div_pos (Θ.HS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
-        (lt_min (div_pos (Θ.SS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+    (lt_min (div_pos (Θ.HE_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
+      (lt_min (div_pos (Θ.HS_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
+        (lt_min (div_pos (Θ.SS_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
           (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
               (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
             (div_pos (pow_pos hθ 2) (by norm_num))))))
   cap_pos _ := one_pos
   e_pos _ := one_pos
 
-theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2)
+theorem exists_boundaryEarlyOverXBA_staged (Θ : BoundaryProducerThresholdsBA)
     {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100)
-    (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds_BSTD2)
+    (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds)
     (hθχ : θ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverXBA_BSTD2 Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : C14PreFinal,
-      Rq.toC14.Meets P ∧ E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
-  obtain ⟨E, hEϑ, P, hM', hEP⟩ := exists_boundaryEarlyOverX_staged_layer_BSTD2
-    Θ.toBoundaryProducerThresholds_BSTD1 χ hθ hθ1 hθχ ((baRequests_BSTD2 Θ θ hθ).inf Rq)
+    ∃ E : BoundaryEarlyOverXBA Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : C14Pre,
+      Rq.toStagedRequests.Meets P ∧ E.toBoundaryEarlyParams = P.toBdryParams := by
+  obtain ⟨E, hEϑ, P, hM', hEP⟩ := exists_boundaryEarlyOverX_staged_layer
+    Θ.toBoundaryProducerThresholds χ hθ hθ1 hθχ ((baRequests Θ θ hθ).inf Rq)
   rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (baRequests_BSTD2 Θ θ hθ).toC14.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toC14.Meets P := C14StagedRequests.Meets.inf_right hM'
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γ) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.μ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β) hEP
-  have esc : E.toBdryParamsScale_BSTD1 =
-      C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
-    congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
+  have hM : (baRequests Θ θ hθ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
+  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
+  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams => q.μ) hEP
+  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams => q.b) hEP
+  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams => q.σs) hEP
+  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
+  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
+  have esc : E.toBdryParamsScale =
+      C14PreScale.toBdryParamsScale P.toC14PreScale :=
+    congrArg (fun q : BoundaryEarlyParams => q.toBdryParamsScale) hEP
   have hΔ : 0 < P.Δ := (by norm_num : (0 : ℝ) < 1000000).trans P.Δ_gt6
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
   have hσc : P.σc ≤ θ ^ 2 / 10000000 := hM.σc_le
   have hμ : P.μ ≤ θ / (4 * P.Δ) := hM.μ_le
-  have hb : P.b ≤ min (Θ.SE (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 3)
+  have hb : P.b ≤ min (Θ.SE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
       (min (1 / (2 * (421 * P.Δ + 1))) (θ ^ 2 / 10000000)) := hM.b_le
   have hσs : P.σs ≤ θ ^ 2 / 10000000 := hM.σs_le
   have hvs : P.vs ≤ θ / 4 := hM.vs_le
   have hβ₁ : P.β 1 ≤ min (Θ.ηC / 2)
-      (min (Θ.HE (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 2)
-        (min (Θ.HS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 2)
-          (min (Θ.SS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 3)
+      (min (Θ.HE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
+        (min (Θ.HS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
+          (min (Θ.SS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
             (min (1 / (2 * (1950002 * P.Δ + 1))) (θ ^ 2 / 10000000))))) := hM.β₁_le
   have hβ₁pos : 0 < P.β 1 := by rw [← eβ]; exact E.β₁_pos
   have hβ₁lt : P.β 1 < 1 := by rw [← eβ]; exact E.β₁_lt

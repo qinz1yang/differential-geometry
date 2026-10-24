@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
@@ -18,14 +18,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 private theorem eq_halfZero_C4 {q : EuclideanHalfSpace 1} (h : q.val 0 = 0) : q = halfZero := by
   apply Subtype.ext
   ext i
   fin_cases i
   exact h
 
-theorem halfCollar_interior_C4 {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
+theorem halfCollar_interior {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
     halfCollarModel.IsInteriorPoint p := by
   change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
   rw [ModelWithCorners.interior_prod]
@@ -35,14 +34,14 @@ theorem halfCollar_interior_C4 {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
     interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
     modelWithCornersEuclideanHalfSpace_apply] using hpos
 
-theorem interior_of_pos_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
+theorem interior_of_pos {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
     (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hpos : 0 < p.2.val 0) :
     W.model.IsInteriorPoint (toFun p) := by
   let ψ := extChartAt halfCollarModel p
   let φ := extChartAt W.model (toFun p)
   have hψp : ψ p ∈ interior ψ.target :=
-    halfCollarModel.isInteriorPoint_iff.mp (halfCollar_interior_C4 hpos)
+    halfCollarModel.isInteriorPoint_iff.mp (halfCollar_interior hpos)
   have hV : IsOpen (cuspDomain ∩ toFun ⁻¹' φ.source) :=
     hcont.isOpen_inter_preimage DifferentialGeometry.Geometry.Collapse.isOpen_cuspDomain (isOpen_extChartAt_source (toFun p))
   have hU : IsOpen (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) :=
@@ -89,7 +88,7 @@ theorem interior_of_pos_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W
     (hopen.subset_interior_iff.mpr hsub) ⟨ψ p, hmem, hFp⟩
   exact hint
 
-theorem boundary_preimage_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
+theorem boundary_preimage {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
     (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
     (hslice : ∀ t : Topology.Torus, toFun (t, halfZero) ∈ W.model.boundary W.Carrier) :
     ∀ {p : CuspHalfSpace}, p ∈ cuspDomain →
@@ -100,7 +99,7 @@ theorem boundary_preimage_C4 {W : CompactCarrier.{u}} {toFun : CuspHalfSpace →
     by_contra hne
     have hnn : 0 ≤ p.2.val 0 := p.2.property
     have hpos : 0 < p.2.val 0 := lt_of_le_of_ne hnn (Ne.symm hne)
-    have hi := interior_of_pos_C4 hcont hinj hp hpos
+    have hi := interior_of_pos hcont hinj hp hpos
     exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
   · intro h0
     have : p = (p.1, halfZero) := Prod.ext rfl (eq_halfZero_C4 h0)

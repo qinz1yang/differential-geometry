@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -348,7 +349,7 @@ theorem foldRel_TT {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
     (liftP_mem_closedDomain_of_T C hc h3 hχ D hT' h0'' h1' h2') h
   exact foldRel_of_liftP_eq C hc h3 hχ D L hx hT h0' hT' h0'' hL
 
-theorem foldRel_CC {x x' : ModelCoordinates} (hT : conj (planeOf x) ∈ (𝒦).σ.triangle)
+theorem foldRel {x x' : ModelCoordinates} (hT : conj (planeOf x) ∈ (𝒦).σ.triangle)
     (h0' : conj (planeOf x) ≠ 0) (h1 : conj (planeOf x) ≠ (𝒦).σ.vertexOne)
     (h2 : conj (planeOf x) ≠ (𝒦).σ.vertexTwo)
     (hT' : conj (planeOf x') ∈ (𝒦).σ.triangle) (h0'' : conj (planeOf x') ≠ 0)
@@ -383,13 +384,13 @@ theorem conj_rotOne_of_wallTwo {z : ℂ} (hT : z ∈ (𝒦).σ.triangle) (hw : (
   have hs := (𝒦).hσ
   have h1 := CompactShape.one_add_conj_vertexOne_ne_sph hs hT
   have h2' := CompactShape.one_add_vertexTwo_ne_sph hs hT
-  have h2 : 1 + conj (𝒦).σ.vertexTwo * z ≠ 0 := by rwa [conj_vertexTwo_sph]
+  have h2 : 1 + conj (𝒦).σ.vertexTwo * z ≠ 0 := by rwa [CompactShape.conj_vertexTwo_sph]
   have key := CompactShape.wallSide_two_eq_rotOne_sph hs h1 h2
   have hR2 : ((𝒦).σ.rotTwo z).im = 0 := by
     have e := (𝒦).σ.wallSide_two_eq z
     rw [hw] at e
     have hN : Complex.normSq (1 - (𝒦).σ.eps * conj (𝒦).σ.vertexTwo * z) ≠ 0 := by
-      rw [SphLayout.eps_eq, conj_vertexTwo_sph]
+      rw [SphLayout.eps_eq, CompactShape.conj_vertexTwo_sph]
       push_cast
       rw [show (1 : ℂ) - -1 * (𝒦).σ.vertexTwo * z = 1 + (𝒦).σ.vertexTwo * z by ring]
       exact (normSq_pos.2 h2').ne'
@@ -444,7 +445,7 @@ private theorem liftM_eq_liftP_of_wallZero {x x' : ModelCoordinates}
     rw [hpx']; exact ((𝒦).D.re_f_wallZero ⟨hT, hwi⟩ h0' h2).2
   have hsl : 1 + conj (𝒦).σ.vertexTwo * planeOf x' ∈ slitPlane := by
     obtain ⟨r, hr0, -, hrz⟩ := (𝒦).σ.eq_real_of_wallZero hT hwi
-    rw [hpx', hrz, conj_vertexTwo_sph, CompactShape.vertexTwo_eq_real]
+    rw [hpx', hrz, CompactShape.conj_vertexTwo_sph, CompactShape.vertexTwo_eq_real]
     refine mem_slitPlane_iff.2 (Or.inl ?_)
     simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
     have := (𝒦).σ.sideTanTwo_pos
@@ -573,7 +574,7 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
   have finish : ∀ x₁ : ModelCoordinates, ℛ (hopfParam x) (hopfParam x₁) →
       conj (planeOf x₁) = z → ℛ (hopfParam x) (hopfParam x') := by
     intro x₁ hr hp
-    refine hr.trans (foldRel_CC C hc h3 hχ D L (hp ▸ hT) (hp ▸ h0') (hp ▸ h1) (hp ▸ h2) hT' h0''
+    refine hr.trans (foldRel C hc h3 hχ D L (hp ▸ hT) (hp ▸ h0') (hp ▸ h1) (hp ▸ h2) hT' h0''
       h1' h2' ?_)
     rw [map_eq_of_foldRel C hc h3 hχ D L hr]
     exact h₀
@@ -652,7 +653,7 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ sphReducedSet (
     · exact foldRel_TT C hc h3 hχ D L a b c e a' b' c' e' h
     · exact foldRel_TC C hc h3 hχ D L a b c e a' b' c' e' h
     · exact (foldRel_TC C hc h3 hχ D L a' b' c' e' a b c e h.symm).symm
-    · exact foldRel_CC C hc h3 hχ D L a b c e a' b' c' e' h
+    · exact foldRel C hc h3 hχ D L a b c e a' b' c' e' h
 
 theorem foldRel_of_sphFoldMap_eq {y y' : ModelCoordinates} (hy : planeOf y ∈ sphBase L)
     (hy' : planeOf y' ∈ sphBase L) (h : (𝒢) y = (𝒢) y') : ℛ (hopfParam y) (hopfParam y') := by

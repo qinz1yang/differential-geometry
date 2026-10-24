@@ -1,4 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
+import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
+import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
+import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 
 set_option autoImplicit false
 

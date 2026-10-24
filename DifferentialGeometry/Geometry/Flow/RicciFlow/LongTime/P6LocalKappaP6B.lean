@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StatementP6A
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def LocalKappaAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (A κ : ℝ) : Prop :=
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -27,11 +28,11 @@ def LocalKappaAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ r → H.isParabolicallyRmControlledBall t x ρ' →
       ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-def LocalKappaSupply_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
-  ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaAt_P6B F δ α nr A κ
+  ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaAt F δ α nr A κ
 
-def LocalKappaLateAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaLateAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (nr : ℝ → ℝ) (A κ : ℝ) : Prop :=
   ∃ T : ℝ, 0 < T ∧
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -44,11 +45,11 @@ def LocalKappaLateAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ r → H.isParabolicallyRmControlledBall t x ρ' →
       ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-def LocalKappaLateSupply_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaLateSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (nr : ℝ → ℝ) : Prop :=
-  ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaLateAt_P6B F nr A κ
+  ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaLateAt F nr A κ
 
-def LocalKappaWindowAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWindowAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (nr : ℝ → ℝ) (A κ : ℝ) : Prop :=
   ∃ T : ℝ, 0 < T ∧
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -68,10 +69,10 @@ def LocalKappaWindowAt_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ρ' : ℝ, nr v / 100 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
       ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ'
 
-theorem LocalKappaLateAt_P6B.mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LocalKappaLateAt.mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A A' κ κ' : ℝ}
-    (h : LocalKappaLateAt_P6B F nr A κ) (hA' : 0 < A') (hAA : A' ≤ A) (hκ : κ' ≤ κ) :
-    LocalKappaLateAt_P6B F nr A' κ' := by
+    (h : LocalKappaLateAt F nr A κ) (hA' : 0 < A') (hAA : A' ≤ A) (hκ : κ' ≤ κ) :
+    LocalKappaLateAt F nr A' κ' := by
   obtain ⟨T, hT, hK⟩ := h
   refine ⟨T, hT, ?_⟩
   intro n H t p r hTt hr hsmall hvol x hx ρ' hlow hup hball
@@ -85,25 +86,25 @@ theorem LocalKappaLateAt_P6B.mono {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hκ (by positivity))).trans
     (hK n t p r hTt hr hsmall hvol' x hx' ρ' hlow hup hball)
 
-theorem localKappaLateAt_of_envelope_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaLateAt_of_envelope {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ} {A κ : ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hA : 0 < A)
-    (h : LocalKappaAt_P6B F δ α nr A κ) : LocalKappaLateAt_P6B F nr A κ := by
+    (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
+    (h : LocalKappaAt F δ α nr A κ) : LocalKappaLateAt F nr A κ := by
   refine ⟨A, hA, ?_⟩
   intro n H t p r hT hr hsmall hvol x hx ρ' hlow hup hball
-  exact h n t p r hr (accuracy_on_late_half_P6A hacc hA hT) hsmall hvol x hx ρ' hlow hup hball
+  exact h n t p r hr (accuracy_on_late_half hacc hA hT) hsmall hvol x hx ρ' hlow hup hball
 
-theorem localKappaLateSupply_of_envelope_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaLateSupply_of_envelope {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (h : LocalKappaSupply_P6B F δ α nr) :
-    LocalKappaLateSupply_P6B F nr := by
+    (hacc : LargerBallAccuracySupply δ α) (h : LocalKappaSupply F δ α nr) :
+    LocalKappaLateSupply F nr := by
   intro A hA
   obtain ⟨κ, hκ, hK⟩ := h A hA
-  exact ⟨κ, hκ, localKappaLateAt_of_envelope_P6B hacc hA hK⟩
+  exact ⟨κ, hκ, localKappaLateAt_of_envelope hacc hA hK⟩
 
-theorem localKappaLateAt_of_le_quarter_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaLateAt_of_le_quarter {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (nr : ℝ → ℝ) {A : ℝ} (hA : 0 < A) (hA4 : A ≤ 1 / 4) :
-    LocalKappaLateAt_P6B F nr A (A⁻¹ * Real.exp (-3) / 4096) := by
+    LocalKappaLateAt F nr A (A⁻¹ * Real.exp (-3) / 4096) := by
   refine ⟨1, one_pos, ?_⟩
   intro n H t p r _ _ hsmall hvol x hx ρ' _ hup hball
   have hr : 0 < r := hsmall.1
@@ -113,7 +114,7 @@ theorem localKappaLateAt_of_le_quarter_P6B {P : OrientedThreeStage.{u}} {g : P.M
   set c : ℝ := A⁻¹ * Real.exp (-3) / 512 with hc
   have hc0 : 0 ≤ c := by positivity
   have hnear := fun (s : ℝ) (hs : 0 < s) (hsr : s ≤ r / 2) =>
-    volume_lower_of_nearby_center_P6B hsmall hvol hx4 hs hsr
+    volume_lower_of_nearby_center hsmall hvol hx4 hs hsr
   have hcoef : A⁻¹ * Real.exp (-3) / 4096 = c / 8 := by rw [hc]; ring
   rw [hcoef]
   rcases le_or_gt ρ' (r / 2) with hρr | hρr
@@ -128,10 +129,10 @@ theorem localKappaLateAt_of_le_quarter_P6B {P : OrientedThreeStage.{u}} {g : P.M
     calc c / 8 * ρ' ^ 3 ≤ c / 8 * r ^ 3 := this
       _ = c * (r / 2) ^ 3 := by ring
 
-theorem localKappaWindow_of_late_P6B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWindow_of_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ}
-    (h : LocalKappaLateSupply_P6B F nr) :
-    ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaWindowAt_P6B F nr A κ := by
+    (h : LocalKappaLateSupply F nr) :
+    ∀ A, 0 < A → ∃ κ, 0 < κ ∧ LocalKappaWindowAt F nr A κ := by
   intro A hA
   set A' : ℝ := 51200 * Real.exp 57 * A with hA'
   have hA'0 : 0 < A' := by positivity

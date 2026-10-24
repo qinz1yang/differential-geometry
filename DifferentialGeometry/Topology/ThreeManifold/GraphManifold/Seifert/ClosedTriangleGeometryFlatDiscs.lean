@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -36,10 +37,10 @@ omit D in
 theorem sProd_le_one : sProd σ ≤ 1 := by
   unfold sProd
   have h12 : Real.sin σ.θ₁ * Real.sin σ.θ₂ ≤ 1 * 1 :=
-    mul_le_mul (Real.sin_le_one σ.θ₁) (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₂_pos)
+    mul_le_mul (_root_.Real.sin_le_one σ.θ₁) (_root_.Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₂_pos)
       (by norm_num)
   have h123 : Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 * 1 * 1 :=
-    mul_le_mul h12 (Real.sin_le_one σ.θ₃) (le_of_lt σ.sin_θ₃_pos) (by norm_num)
+    mul_le_mul h12 (_root_.Real.sin_le_one σ.θ₃) (le_of_lt σ.sin_θ₃_pos) (by norm_num)
   simpa using h123
 
 omit D in
@@ -52,7 +53,7 @@ theorem sProd_le_sin23 : sProd σ ≤ Real.sin σ.θ₂ * Real.sin σ.θ₃ := b
   unfold sProd
   rw [mul_assoc]
   simpa using
-    mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁)
+    mul_le_mul_of_nonneg_right (_root_.Real.sin_le_one σ.θ₁)
       (le_of_lt (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos))
 
 omit D in
@@ -60,33 +61,33 @@ theorem sProd_le_sin13 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₃ := b
   unfold sProd
   simpa only [mul_one] using
     mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
+      (mul_le_mul_of_nonneg_left (_root_.Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
       (le_of_lt σ.sin_θ₃_pos)
 
 omit D in
 theorem sProd_le_sin12 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
   unfold sProd
   simpa only [mul_one] using
-    mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₃)
+    mul_le_mul_of_nonneg_left (_root_.Real.sin_le_one σ.θ₃)
       (le_of_lt (mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos))
 
 omit D in
 theorem sProd_le_sin1 : sProd σ ≤ Real.sin σ.θ₁ :=
   (sProd_le_sin12 (σ := σ)).trans (by
     simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
+      mul_le_mul_of_nonneg_left (_root_.Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
 
 omit D in
 theorem sProd_le_sin2 : sProd σ ≤ Real.sin σ.θ₂ :=
   (sProd_le_sin12 (σ := σ)).trans (by
     simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₂_pos))
+      mul_le_mul_of_nonneg_right (_root_.Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₂_pos))
 
 omit D in
 theorem sProd_le_sin3 : sProd σ ≤ Real.sin σ.θ₃ :=
   (sProd_le_sin13 (σ := σ)).trans (by
     simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₃_pos))
+      mul_le_mul_of_nonneg_right (_root_.Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₃_pos))
 
 theorem radOne_pos : 0 < radOne D :=
   lt_min (lt_min rhoZero_pos (D.apexRadius_pos 0)) (by norm_num)
@@ -220,13 +221,13 @@ theorem abs_wallSide_sub_le (i : Fin 3) (z w : ℂ) :
   · change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
     rw [← sub_im, ← mul_sub, ← map_sub]
     refine (abs_im_le_norm _).trans ?_
-    rw [norm_mul, EuclidShape.norm_exp_mul_I, one_mul, Complex.norm_conj]
+    rw [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
   · change |(σ.rotTwo z).im - (σ.rotTwo w).im| ≤ _
     rw [← sub_im]
     refine (abs_im_le_norm _).trans ?_
     have : σ.rotTwo z - σ.rotTwo w = -(exp ((σ.θ₂ : ℂ) * I) * (z - w)) := by
       simp only [EuclidShape.rotTwo]; ring
-    rw [this, norm_neg, norm_mul, EuclidShape.norm_exp_mul_I, one_mul]
+    rw [this, norm_neg, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem mem_discOneMirror_iff {z : ℂ} : z ∈ discOneMirror D ↔ conj z ∈ discOne D := by
   simp only [discOneMirror, discOne, mem_ofPred_eq]
@@ -357,10 +358,10 @@ theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) (h0 : z ≠ 0) :
 theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖z - σ.vertexOne‖ := by
   rw [EuclidShape.rotOne, norm_neg, norm_mul]
   rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-    EuclidShape.norm_exp_mul_I, one_mul]
+    Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖z - σ.vertexTwo‖ := by
-  rw [EuclidShape.rotTwo, norm_neg, norm_mul, EuclidShape.norm_exp_mul_I, one_mul]
+  rw [EuclidShape.rotTwo, norm_neg, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
 
 end Discs
 

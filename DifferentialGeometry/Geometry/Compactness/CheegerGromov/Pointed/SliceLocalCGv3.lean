@@ -27,14 +27,14 @@ variable {LM : Type*} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
   {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
 
-theorem isCompact_closedBall_of_le_O59 (gL : SmoothRiemannianMetric ThreeModel LM) {O : LM}
+theorem isCompact_closedBall_of_le (gL : SmoothRiemannianMetric ThreeModel LM) {O : LM}
     {R R' : ℝ} (hcpt : IsCompact (riemannianClosedBallOf gL O R)) (hR : R' ≤ R) :
     IsCompact (riemannianClosedBallOf gL O R') :=
   hcpt.of_isClosed_subset
     (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf gL O R')
     (fun _ hz => le_trans hz (ENNReal.ofReal_le_ofReal hR))
 
-theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
+theorem dist_two_sided (gL : SmoothRiemannianMetric ThreeModel LM)
     (h : SmoothRiemannianMetric ThreeModel N)
     (Φ : PartialDiffeomorph ThreeModel ThreeModel LM N ∞) {O x : LM} {ε R D : ℝ}
     (hε0 : 0 < ε) (hε1 : ε < 1)
@@ -84,7 +84,7 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   have hstep : ∀ η : ℝ, 0 < η → (a + η) / c + 2 * η ≤ R → d ≤ (a + η) / c + 2 * η := by
     intro η hη hηR
     set R' := (a + η) / c + 2 * η with hR'_def
-    have hcpt' := isCompact_closedBall_of_le_O59 gL hcpt hηR
+    have hcpt' := isCompact_closedBall_of_le gL hcpt hηR
     have hsub' : riemannianClosedBallOf gL O R' ⊆ Φ.source :=
       fun z hz => hsub (le_trans hz (ENNReal.ofReal_le_ofReal hηR))
     have hlower : ∀ z ∈ riemannianClosedBallOf gL O R', ∀ v : TangentSpace ThreeModel z,
@@ -144,7 +144,7 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   · nlinarith only [hau', hεd]
   · nlinarith only [hal, hεd]
 
-theorem exists_radius_of_compact_O59 (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM)
+theorem exists_radius_of_compact (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM)
     {K : Set LM} (hK : IsCompact K) {ρ : ℝ} (hρ : 0 < ρ)
     (hKρ : ∀ x ∈ K, riemannianEDistOf gL x₀ x < ENNReal.ofReal ρ) :
     ∃ r₁ : ℝ, 0 ≤ r₁ ∧ r₁ < ρ ∧ ∀ x ∈ K, riemannianEDistOf gL x₀ x ≤ ENNReal.ofReal r₁ := by
@@ -161,7 +161,7 @@ theorem exists_radius_of_compact_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   · rw [ENNReal.ofReal_toReal hfin]
     exact hmax hx
 
-theorem exists_eps_O59 {r R ε' : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hε' : 0 < ε') :
+theorem exists_eps {r R ε' : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hε' : 0 < ε') :
     ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ (1 + ε) * r < (1 - ε) * R ∧ ε * r < ε' := by
   have hR : 0 < R := lt_of_le_of_lt hr hrR
   set ε := min (min (1 / 2) (ε' / (r + 1))) ((R - r) / (2 * (R + r) + 1)) with hε
@@ -205,7 +205,7 @@ private theorem nonneg_of_scaled_lower_O59 {s P : ℝ} (hP : 0 ≤ P)
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
   linarith only [h1, h2]
 
-theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
+theorem sliceLocalCGv3 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
     [∀ n, T2Space (TangentBundle ThreeModel (M n))]
@@ -304,9 +304,9 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
             (F'.map k x)).toReal - (riemannianEDistOf L.metric L.basepoint x).toReal| < ε' := by
     intro K hK ε' hε'
     obtain ⟨r₁, hr₁0, hr₁, hKr⟩ :=
-      exists_radius_of_compact_O59 L.metric L.basepoint hK hRb (fun x _ => hradial x)
+      exists_radius_of_compact L.metric L.basepoint hK hRb (fun x _ => hradial x)
     obtain ⟨ε, hε0, hε1, hεR, hεr⟩ :=
-      exists_eps_O59 hr₁0 (by linarith only [hr₁] : r₁ < (r₁ + Rb) / 2) hε'
+      exists_eps hr₁0 (by linarith only [hr₁] : r₁ < (r₁ + Rb) / 2) hε'
     filter_upwards [hsrc _ (hcl ((r₁ + Rb) / 2) (by linarith only [hr₁])),
       hbounds ε hε0] with k hk hkb
     intro x hx
@@ -317,7 +317,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     have hle : (riemannianEDistOf L.metric L.basepoint x).toReal ≤ r₁ := by
       have := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hKr x hx)
       rwa [ENNReal.toReal_ofReal hr₁0] at this
-    have key := dist_two_sided_O59 L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
+    have key := dist_two_sided L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
       (F'.partialDiffeomorph k) hε0 hε1
       (hcl ((r₁ + Rb) / 2) (by linarith only [hr₁])) hk
       (fun z hz v => hkb z hz v) hxs hfin hle hεR
@@ -328,8 +328,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     f, hf, fun k => F'.map k, fun k => F'.source k, ⟨fun k => F'.source_open k, hsrc,
       fun k => F'.base_mem k, fun k => (F'.partialDiffeomorph k).contMDiffOn⟩,
     fun k => F'.basepoint_map k, hradial, hcl, ?_, hbounds, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro R hR
+  · intro R hR
     have hev : ∀ᶠ k in atTop, R < r k :=
       (tendsto_order.mp hrlim).1 R hR
     filter_upwards [hev] with k hk
@@ -340,8 +339,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     exact ⟨(F'.partialDiffeomorph k).symm w,
       (F'.partialDiffeomorph k).toPartialEquiv.map_target hwt,
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
-  ·
-    intro K hK ε hε
+  · intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
@@ -350,18 +348,16 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       metricScalarAt L.metric x| < ε at h
     rw [metricScalarAt_scaleMetric] at h
     rwa [div_eq_inv_mul]
-  ·
-    intro K hK ε hε
+  · intro K hK ε hε
     filter_upwards [hrad K hK ε hε] with k hk x hx
     exact (hk x hx).2
-  ·
-    intro K hK hK3 ε' hε'
+  · intro K hK hK3 ε' hε'
     obtain ⟨r₁, hr₁0, hr₁, hKr⟩ :=
-      exists_radius_of_compact_O59 L.metric L.basepoint hK (by linarith only [hRb]) hK3
+      exists_radius_of_compact L.metric L.basepoint hK (by linarith only [hRb]) hK3
     set R := (r₁ + Rb) / 2 with hR_def
     set R₂ := (3 * r₁ + Rb) / 2 with hR₂_def
     obtain ⟨ε, hε0, hε1, hεR, hεr⟩ :=
-      exists_eps_O59 (by linarith only [hr₁0] : 0 ≤ 2 * r₁)
+      exists_eps (by linarith only [hr₁0] : 0 ≤ 2 * r₁)
         (by linarith only [hr₁, hR_def] : 2 * r₁ < R) hε'
     filter_upwards [hsrc _ (hcl R₂ (by linarith only [hr₁, hR₂_def])),
       hbounds ε hε0] with k hk hkb
@@ -391,12 +387,11 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     have hle : (riemannianEDistOf L.metric x x').toReal ≤ 2 * r₁ := by
       have := ENNReal.toReal_mono ENNReal.ofReal_ne_top htri
       rwa [ENNReal.toReal_ofReal (by linarith only [hr₁0])] at this
-    have key := dist_two_sided_O59 L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
+    have key := dist_two_sided L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
       (F'.partialDiffeomorph k) hε0 hε1 hcpt (hball.trans hk)
       (fun z hz v => hkb z hz v) hxs' hfin hle hεR
     exact lt_of_le_of_lt key.2 hεr
-  ·
-    intro x v w
+  · intro x v w
     have hconv : ∀ K : Set L.M, IsCompact K →
         metricSourceConvergesOn (I := ThreeModel) F'
           (CanonicalMetricCompactness.canonicalSourceData F') K 2 := by
@@ -448,8 +443,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       nonneg_of_scaled_lower_O59 hgram hge
     rw [zero_mul]
     exact h0
-  ·
-    intro r₀ hr₀
+  · intro r₀ hr₀
     have hcont : Continuous (fun x : L.M => metricScalarAt L.metric x) :=
       (metricScalar_smooth L.metric).continuous
     obtain ⟨Cb, hCb⟩ := (hcl r₀ hr₀).exists_bound_of_continuousOn hcont.continuousOn

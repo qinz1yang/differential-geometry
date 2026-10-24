@@ -57,13 +57,6 @@ theorem eLpNorm_le_wkpNorm
   rwa [wkpNorm_zero (d := d) p u Ω] at h0
 
 omit [NeZero d] in
-theorem wkpNorm_chosenWeakPartial_le
-    (k : ℕ) {p : ℝ≥0∞} {Ω : Set E} (u : E → ℝ) (i : Fin d) :
-    iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω :=
-  wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u i
-
-omit [NeZero d] in
 theorem MemWkp.finset_sum
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {ι : Type*} (s : Finset ι) (f : ι → E → ℝ)

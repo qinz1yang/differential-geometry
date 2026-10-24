@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem slice_post_bridge_S141 (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon)
+theorem slice_post_bridge (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.history.horizon)
     (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage v = j) :
     postStage F.observation v = s.history.stage j ∧
       HEq (postMetric F.observation v) (s.history.stageMetric j v) := by
@@ -45,7 +47,7 @@ theorem slice_post_bridge_S141 (s : RegularSlice F.observation) (v : Icc (0 : �
   subst hj
   exact ⟨hst', hm'⟩
 
-theorem ball_scalar_le_four_S141 (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
+theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) {N r : ℝ} (hN : 0 < N)
     (hq : (Hp.parameters.neckRadius v ^ 2)⁻¹ ≤ N) (hr : Hp.C2 * r * Real.sqrt N ≤ 1 / 4)
     (y : (s.history.stage (s.history.activeStage v)).Carrier)
@@ -63,7 +65,7 @@ theorem ball_scalar_le_four_S141 (Hp : AnalyticSurgeryProfile F δ) (s : Regular
             Real.sqrt (metricScalarAt (s.history.stageMetric j v) x) *
             Real.sqrt ((s.history.stageMetric j v).inner x w w) := by
     intro j hj
-    obtain ⟨hst, hm⟩ := slice_post_bridge_S141 s v j hj
+    obtain ⟨hst, hm⟩ := slice_post_bridge s v j hj
     exact stageMetric_transport_O3 hst hm
       (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
         ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤

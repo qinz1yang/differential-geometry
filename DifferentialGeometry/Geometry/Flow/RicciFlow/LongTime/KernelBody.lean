@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyTruncP6KT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,13 +19,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
-  p6FineEta_le_C11GT6)
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 epsW_CXOU2_pos)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
+
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos)
 
 namespace ObservedHistory
 
-def FinalBodyCT_P6FC (ε C : ℝ) : Prop :=
+def BodyCT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -256,10 +257,10 @@ def FinalBodyCT_P6FC (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : FinalBodyCT_P6FC.{u} ε C) :
-    FinalBodyT_P6KT.{u} ε C := by
-  unfold FinalBodyCT_P6FC at h
-  unfold FinalBodyT_P6KT
+theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : BodyCT.{u} ε C) :
+    BodyT.{u} ε C := by
+  unfold BodyCT at h
+  unfold BodyT
   intro
     a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25
     a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48
@@ -273,29 +274,29 @@ theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : FinalBodyCT_P6FC.{u} ε C) :
       Filter.Eventually.filter_mono hφ.tendsto_atTop (a69 D T hD hT))
     a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82
 
-def FinalKernelExpCT_P6FC : Prop :=
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
+def KernelExpCT : Prop :=
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    FinalBodyCT_P6FC.{u} ε (p6CoarseC_C11GT6.{u} ε)
+    BodyCT.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem finalKernelExpT_of_CT_P6FC (h : FinalKernelExpCT_P6FC.{u}) : FinalKernelExpT_P6KT.{u} :=
+theorem finalKernelExpT_of_CT_P6FC (h : KernelExpCT.{u}) : KernelExpT.{u} :=
   fun ε hε h11 hW hX hN hc =>
-    @finalBodyT_of_CT_P6FC.{u} ε (p6CoarseC_C11GT6.{u} ε) (h ε hε h11 hW hX hN hc)
+    @finalBodyT_of_CT_P6FC.{u} ε (LongTime.p6CoarseC.{u} ε) (h ε hε h11 hW hX hN hc)
 
-def FinalKernelDecCT_P6FC : Prop :=
+def KernelDecCT : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -529,10 +530,10 @@ def FinalKernelDecCT_P6FC : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem finalKernelDecT_of_CT_P6FC (h : FinalKernelDecCT_P6FC.{u}) :
-    FinalKernelDecT_P6KT2.{u} := by
-  unfold FinalKernelDecCT_P6FC at h
-  unfold FinalKernelDecT_P6KT2
+theorem finalKernelDecT_of_CT_P6FC (h : KernelDecCT.{u}) :
+    KernelDecT.{u} := by
+  unfold KernelDecCT at h
+  unfold KernelDecT
   intro
     a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25
     a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48

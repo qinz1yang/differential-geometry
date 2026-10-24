@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem fc18_edge_support_of_link_BAUGP
+theorem tsupport_cutoff_subset_of_link
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
     {j : X} (hj : j ∈ L.edgeB.centres) {τ : ℝ} (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 100)
@@ -42,15 +42,15 @@ theorem fc18_edge_support_of_link_BAUGP
     (hQlow : ∀ z ∈ closure {y : X | @isEdgePoint.{0, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'},
       (ρ j)⁻¹ * dist z j < 120 * Δ → (Q z).snd < Δ / 10)
-    (hlink : ∀ x, (ρ j)⁻¹ * dist x j < 100 * Δ → |L.edgeB.coord_BAUGA j x - (Q x).fst| ≤ Δ / 100) :
-    tsupport (L.edgeB.cutoff_BAUGA j) ⊆ closedBall j (14 * Δ * ρ j) ∧
+    (hlink : ∀ x, (ρ j)⁻¹ * dist x j < 100 * Δ → |L.edgeB.coord j x - (Q x).fst| ≤ Δ / 100) :
+    tsupport (L.edgeB.cutoff j) ⊆ closedBall j (14 * Δ * ρ j) ∧
       closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) ∧
-      tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j) := by
+      tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := by
   have hrj := hρ j
-  have hpE := L.edgeB.mem_closure_weakEdge_BDRY5 hj
-  have hpt : ∀ x, L.edgeB.cutoff_BAUGA j x ≠ 0 → dist x j ≤ 14 * Δ * ρ j := by
+  have hpE := L.edgeB.mem_closure_weakEdge hj
+  have hpt : ∀ x, L.edgeB.cutoff j x ≠ 0 → dist x j ≤ 14 * Δ * ρ j := by
     intro x hx
-    obtain ⟨-, hball, hcoord, hheight⟩ := L.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hx
+    obtain ⟨-, hball, hcoord, hheight⟩ := L.edgeB.mem_of_cutoff_ne_zero hΔ hx
     have hrx := hρ x
     have hdxj : dist x j < 100 * Δ * ρ j := by
       rw [inv_mul_lt_iff₀ hrj] at hball
@@ -73,9 +73,9 @@ theorem fc18_edge_support_of_link_BAUGP
       have := mul_pos hΔ hrj
       linarith [(abs_lt.mp hval).1]
     obtain ⟨z, hz, hxz⟩ := (infDist_lt_iff ⟨j, hpE⟩).mp hinf
-    have hk := @fc18_edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ
+    have hk := @edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ
         j))).toPseudoMetricSpace
-      Q (L.edgeB.coord_BAUGA j) (closure {y : X | @isEdgePoint.{0, 0} X
+      Q (L.edgeB.coord j) (closure {y : X | @isEdgePoint.{0, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}) j Δ (τ * Δ) hΔ
       (by nlinarith) hQ0 hQnn (fun x hx y hy => hQdist x y hx hy)
       (fun z hz => hQlow z hz.1 hz.2) (fun x hx => hlink x hx) x hball hcoord
@@ -84,12 +84,12 @@ theorem fc18_edge_support_of_link_BAUGP
     have hk' : (ρ j)⁻¹ * dist x j < 14 * Δ := hk
     rw [inv_mul_lt_iff₀ hrj] at hk'
     linarith
-  have hS : tsupport (L.edgeB.cutoff_BAUGA j) ⊆ closedBall j (14 * Δ * ρ j) :=
+  have hS : tsupport (L.edgeB.cutoff j) ⊆ closedBall j (14 * Δ * ρ j) :=
     closure_minimal (fun x hx => mem_closedBall.mpr (hpt x hx)) isClosed_closedBall
   have hpos := mul_pos hΔ hrj
   have hB : closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) :=
     closedBall_subset_ball (by nlinarith)
-  refine ⟨hS, hB, hS.trans (hB.trans (ball_subset_ball (by nlinarith)))⟩
+  refine ⟨hS, hB, hS.trans (hB.trans (_root_.Metric.ball_subset_ball (by nlinarith)))⟩
 
 end Link
 
@@ -107,11 +107,11 @@ theorem fc18_edge_rowE_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edgeB.centres) :
-    tsupport (L.edgeB.cutoff_BAUGA j) ⊆ closedBall j (14 * Δ * ρ j) ∧
+    tsupport (L.edgeB.cutoff j) ⊆ closedBall j (14 * Δ * ρ j) ∧
       closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) ∧
-      tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j) := by
-  obtain ⟨Q, h0, hnn, hdist, hlow, hlink⟩ := L.exists_edgeB_link_BAUGA hΔ hμ (by linarith) hj
-  exact fc18_edge_support_of_link_BAUGP L hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
+      tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := by
+  obtain ⟨Q, h0, hnn, hdist, hlow, hlink⟩ := L.exists_edgeB_link hΔ hμ (by linarith) hj
+  exact tsupport_cutoff_subset_of_link L hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
     hdist hlow hlink
 
 theorem edge_margin_rowE_BAUGP
@@ -119,7 +119,7 @@ theorem edge_margin_rowE_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
-    ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
+    ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
   (fc18_edge_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 theorem fc12_edge_rowE_BAUGP
@@ -128,14 +128,14 @@ theorem fc12_edge_rowE_BAUGP
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edgeB.centres) {p : X} {R : ℝ}
     (hR : 0 < R) (hbudget : Λ * max R (14 * Δ) ≤ 1 / 4) (hgap : 4 * R < 100 * Δ - 14 * Δ)
-    (hmeet : (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball p (R * ρ p)).Nonempty) :
+    (hmeet : (tsupport (L.edgeB.cutoff j) ∩ ball p (R * ρ p)).Nonempty) :
     ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (R + 2 * (14 * Δ)) * ρ p ∧
       ball p (R * ρ p) ⊆ ball j ((14 * Δ + 4 * R) * ρ j) ∧
       ball j ((14 * Δ + 4 * R) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (100 * Δ * ρ j))ᶜ.Nonempty →
         (100 * Δ - 14 * Δ - 4 * R) * ρ j ≤ infDist x (ball j (100 * Δ * ρ j))ᶜ := by
   have hS := (fc18_edge_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ hj).1
-  have hS' : tsupport (L.edgeB.cutoff_BAUGA j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
+  have hS' : tsupport (L.edgeB.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS
   exact DifferentialGeometry.Geometry.Fibration.finite_packet_support_scale_buffer
@@ -162,8 +162,8 @@ theorem cgp01_rowE_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞
-      (cgpGlobalMap_BAUGP L Z) :=
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+      (globalBlockMap L Z) :=
   contMDiff_cgpGlobalMap_BAUGP L Z hΔ he (edge_margin_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ)
 
 end CGP01E

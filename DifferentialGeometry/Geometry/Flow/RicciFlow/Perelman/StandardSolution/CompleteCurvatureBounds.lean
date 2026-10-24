@@ -16,7 +16,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 def completeCurvatureEndpointBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
-  Real.sqrt (DifferentialGeometry.Analysis.completeEndpointTowerBound
+  Real.sqrt (DifferentialGeometry.Analysis.endpointTowerBoundWithGradient
     (∑ k ∈ Finset.range (N + 1), rmTowerCost n k) K T A N) +
       ∑ k ∈ Finset.range (N + 1), |A k|
 

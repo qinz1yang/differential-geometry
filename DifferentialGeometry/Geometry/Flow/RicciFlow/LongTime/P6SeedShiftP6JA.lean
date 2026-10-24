@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasSmallParabolicCurvature_shift_P6JA
+theorem hasSmallParabolicCurvature_shift
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -123,7 +123,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
+theorem hsmall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -168,7 +168,7 @@ theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidxτ) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x p' x' hp hxx r hx
+  have hx' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x p' x' hp hxx r hx
   obtain ⟨A', hA'⟩ := htr x' hx'
   let A : BackwardPointTrace (K.eventPrefix j T hjT hTj).toHistory
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage a)
@@ -178,7 +178,7 @@ theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
         A'.point (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) m)
           (hfL m hf) (hlL m hl)
       endpoint_eq := by
-        have e1 := RetainedCoreHistory.point_heq_P6JA A' hidxτ
+        have e1 := RetainedCoreHistory.point_heq A' hidxτ
           (hfL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hat)) (hlL _ le_rfl)
           (K.toHistory.activeStage_mono hat') le_rfl
         exact eq_of_heq (e1.trans ((heq_of_eq A'.endpoint_eq).trans hxx.symm))
@@ -200,10 +200,10 @@ theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     have hidx : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) = K.toHistory.activeStage s' :=
       Fin.ext (K.eventPrefix_activeStage_val j hjT hTj s s' rfl)
-    have hP := RetainedCoreHistory.pt_index_P6JA K.toHistory
+    have hP := RetainedCoreHistory.pt_index K.toHistory
       (fun m pt => (Real.sqrt 3 * r) ^ 4 * normSq0S (K.toHistory.stageMetric m s) pt 4
         (metricRm04At (K.toHistory.stageMetric m s) pt) ≤ 1) hidx
-      (RetainedCoreHistory.point_heq_P6JA A' hidx
+      (RetainedCoreHistory.point_heq A' hidx
         (hfL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono has))
         (hlL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hst))
         (K.toHistory.activeStage_mono has') (K.toHistory.activeStage_mono hst'))
@@ -223,7 +223,7 @@ theorem hsmall_of_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
         simp only [Fin.val_succ] at this
         omega))
 
-theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
+theorem exists_seed_hsmall_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -251,8 +251,8 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
     nlinarith [sq_nonneg r]
   have ha2 : (τ : ℝ) - (r / 100) ^ 2 ≤ τ := sub_le_self _ (sq_nonneg _)
   obtain ⟨aE, haTE, pTE, seedE, haa, hseed⟩ :=
-    K.exists_seed_eventPrefix_P6JA j hjT hTj E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
-  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
+    K.exists_seed_eventPrefix j hjT hTj E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
+  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift haTK pTK r hclockK hsmallK seedK
     τ' hasK hsTK hhalf
   have hp : HEq pTE (seedK.point (K.toHistory.activeStage τ') (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) :=
@@ -260,9 +260,9 @@ theorem exists_seed_hsmall_eventPrefix_P6JA (j : Fin K.eventCount) {T : ℝ}
       (hseed τ τ' hττ (E.activeStage_mono haTE) le_rfl (K.toHistory.activeStage_mono hasK)
         (K.toHistory.activeStage_mono hsTK))
   exact ⟨aE, haTE, pTE, seedE, ha1.trans_eq haa.symm, hseed,
-    K.hsmall_of_eventPrefix_P6JA j hjT hTj E hE τ τ' hττ pTE _ hp hsh, haa⟩
+    K.hsmall_of_eventPrefix j hjT hTj E hE τ τ' hττ pTE _ hp hsh, haa⟩
 
-theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
+theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -293,13 +293,13 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
           ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
           hTs).toHistory.activeStage a).val :=
-    (K.activeStage_val_final_P6M hfin hT hTs a a' rfl).symm
+    (K.activeStage_val hfin hT hTs a a' rfl).symm
   have hvt : (K.toHistory.activeStage τ').val =
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
           ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
           hTs).toHistory.activeStage τ).val :=
-    (K.activeStage_val_final_P6M hfin hT hTs τ τ' hττ).symm
-  have hidxτ := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+    (K.activeStage_val hfin hT hTs τ τ' hττ).symm
+  have hidxτ := K.activeStage hfin hT hTs τ τ' hττ
   have hfL : ∀ m : Fin (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory.eventCount + 1),
@@ -344,7 +344,7 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         A'.point (m)
           (hfL m hf) (hlL m hl)
       endpoint_eq := by
-        have e1 := RetainedCoreHistory.point_heq_P6JA A' hidxτ
+        have e1 := RetainedCoreHistory.point_heq A' hidxτ
           (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
               ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
               hTs).toHistory.activeStage_mono hat)) (hlL _ le_rfl)
@@ -365,11 +365,11 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     let s' : Icc (0 : ℝ) K.toHistory.horizon := ⟨s, s.2.1, s.2.2.trans hTH⟩
     have has' : a' ≤ s' := show (a' : ℝ) ≤ s from has
     have hst' : s' ≤ τ' := show (s : ℝ) ≤ τ' from hττ ▸ hst
-    have hidx := K.activeStage_final_P6M hfin hT hTs s s' rfl
-    have hP := RetainedCoreHistory.pt_index_P6JA K.toHistory
+    have hidx := K.activeStage hfin hT hTs s s' rfl
+    have hP := RetainedCoreHistory.pt_index K.toHistory
       (fun m pt => (Real.sqrt 3 * r) ^ 4 * normSq0S (K.toHistory.stageMetric m s) pt 4
         (metricRm04At (K.toHistory.stageMetric m s) pt) ≤ 1) hidx
-      (RetainedCoreHistory.point_heq_P6JA A' hidx
+      (RetainedCoreHistory.point_heq A' hidx
         (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
             ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
             hTs).toHistory.activeStage_mono has))
@@ -378,7 +378,7 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
             hTs).toHistory.activeStage_mono hst))
         (K.toHistory.activeStage_mono has') (K.toHistory.activeStage_mono hst'))
       (hA'.1 s' has' hst')
-    have hmet := K.stageMetric_final_P6M hfin hT hTs
+    have hmet := K.stageMetric hfin hT hTs
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
           ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
           hTs).toHistory.activeStage s) s
@@ -395,7 +395,7 @@ theorem hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         simp only [Fin.val_succ] at this
         omega))
 
-theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K.horizon)
+theorem exists_seed_hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -426,8 +426,8 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
     nlinarith [sq_nonneg r]
   have ha2 : (τ : ℝ) - (r / 100) ^ 2 ≤ τ := sub_le_self _ (sq_nonneg _)
   obtain ⟨aE, haTE, pTE, seedE, haa, hseed⟩ :=
-    K.exists_seed_final_P6JA hfin hT hTs E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
-  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift_P6JA haTK pTK r hclockK hsmallK seedK
+    K.exists_seed hfin hT hTs E hE τ τ' hττ TnK aK haTK hsTK pTK seedK _ ha1 ha2
+  have hsh := DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature_shift haTK pTK r hclockK hsmallK seedK
     τ' hasK hsTK hhalf
   have hp : HEq pTE (seedK.point (K.toHistory.activeStage τ') (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) :=
@@ -435,13 +435,13 @@ theorem exists_seed_hsmall_final_P6JA (hfin : K.time (Fin.last K.eventCount) < K
       (hseed τ τ' hττ (E.activeStage_mono haTE) le_rfl (K.toHistory.activeStage_mono hasK)
         (K.toHistory.activeStage_mono hsTK))
   exact ⟨aE, haTE, pTE, seedE, ha1.trans_eq haa.symm, hseed,
-    K.hsmall_final_P6JA hfin hT hTs E hE τ τ' hττ pTE _ hp hsh, haa⟩
+    K.hsmall hfin hT hTs E hE τ τ' hττ pTE _ hp hsh, haa⟩
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.{u}}
+theorem exists_seedSeq_hsmall_eventPrefix {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
     {Hs : ℕ → ObservedHistory.{u}}
@@ -472,13 +472,13 @@ theorem exists_seedSeq_hsmall_eventPrefix_P6JA {K : ℕ → RetainedCoreHistory.
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
       (∀ n, (aE n : ℝ) = (ts n : ℝ) - (r / 100) ^ 2) := by
   choose aE haTE pTE seedE h using fun n =>
-    (K n).exists_seed_hsmall_eventPrefix_P6JA (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
+    (K n).exists_seed_hsmall_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
       (hσ n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (hclockK n) (hsmallK n)
       (hhalf n)
   exact ⟨aE, haTE, pTE, seedE, fun n => (h n).1, fun n => (h n).2.1, fun n => (h n).2.2.1,
     fun n => (h n).2.2.2⟩
 
-theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+theorem exists_seedSeq_hsmall {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n} {htK : ∀ n, t n < (K n).horizon}
     {Hs : ℕ → ObservedHistory.{u}}
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
@@ -511,7 +511,7 @@ theorem exists_seedSeq_hsmall_final_P6JA {K : ℕ → RetainedCoreHistory.{u}} {
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Hs n) (ts n) (pTE n) (r / 100)) ∧
       (∀ n, (aE n : ℝ) = (ts n : ℝ) - (r / 100) ^ 2) := by
   choose aE haTE pTE seedE h using fun n =>
-    (K n).exists_seed_hsmall_final_P6JA ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
+    (K n).exists_seed_hsmall ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
       (ts n) (σ n) (hσ n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n)
       (hclockK n) (hsmallK n) (hhalf n)
   exact ⟨aE, haTE, pTE, seedE, fun n => (h n).1, fun n => (h n).2.1, fun n => (h n).2.2.1,

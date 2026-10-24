@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,12 +13,12 @@ open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem GeometricCutoffRecord.deepNecks_restrictModelWindow_C12X {H : ObservedHistory.{u}}
+theorem GeometricCutoffRecord.deepNecks_restrictModelWindow {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} {D ε θ : ℝ} {m : ℕ}
     (R : GeometricCutoffRecord H i p) (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
-    (hε : p.modelAccuracy ≤ ε) (h : R.DeepNecks_C12X θ) :
-    (R.restrictModelWindow hR hD hDp hm hε).DeepNecks_C12X θ :=
+    (hε : p.modelAccuracy ≤ ε) (h : R.DeepNecks θ) :
+    (R.restrictModelWindow hR hD hDp hm hε).DeepNecks θ :=
   h
 
 private theorem metric_event_heq_C12X
@@ -59,13 +60,13 @@ private theorem deep_join_family_aux_C12X
   cases eq_of_heq hnom
   exact fun α => T (F α) (F α) _ HEq.rfl (h α)
 
-theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X {H J : RetainedCoreHistory.{u}}
+theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix {H J : RetainedCoreHistory.{u}}
     (I : RawInitialPrefix H J) {θ : ℝ} {p p' : CutoffParameters} (i : Fin H.eventCount)
     (old : GeometricCutoffRecord H.toHistory i p)
     (R : GeometricCutoffRecord J.toHistory (i.castLE I.count_le) p')
     (hnom : HEq R.nominalRadius old.nominalRadius) (hd : HEq R.delta old.delta)
     (ho : HEq R.order old.order) (hN : HEq R.neck old.neck)
-    (h : old.DeepNecks_C12X θ) : R.DeepNecks_C12X θ := by
+    (h : old.DeepNecks θ) : R.DeepNecks θ := by
   have hevent (j : Fin H.eventCount) :
       HEq (J.toHistory.event (j.castLE I.count_le)) (H.toHistory.event j) :=
     metric_event_heq_C12X (I.stage_eq j.castSucc) (I.stage_eq j.succ)
@@ -73,20 +74,20 @@ theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X {H J : RetainedCor
   exact deep_join_family_aux_C12X (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (hevent i)
     old.nominalRadius R.nominalRadius old.neck R.neck hnom hd ho hN
-    (fun N r => Nonempty (IncomingBackwardNeckDeep_C12X H.toHistory i N r θ))
-    (fun N' r => Nonempty (IncomingBackwardNeckDeep_C12X J.toHistory (i.castLE I.count_le) N' r θ))
-    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X
+    (fun N r => Nonempty (IncomingBackwardNeckDeep H.toHistory i N r θ))
+    (fun N' r => Nonempty (IncomingBackwardNeckDeep J.toHistory (i.castLE I.count_le) N' r θ))
+    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
       (H := H.toHistory) (J := J.toHistory) I.count_le I.time_eq I.stage_eq hevent hN'))
     h
 
-theorem GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X {K J : RetainedCoreHistory.{u}}
+theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHistory.{u}}
     {c : ℝ} {offset : ℕ} (A : AffineEventPrefix K J c offset (Fin.last K.eventCount))
     (hc : 0 ≤ c) {θ : ℝ} {p p' : CutoffParameters} (i : Fin K.eventCount)
     (tail : GeometricCutoffRecord K.toHistory i p)
     (R : GeometricCutoffRecord J.toHistory (A.eventIndex i) p')
     (hnom : HEq R.nominalRadius tail.nominalRadius) (hd : HEq R.delta tail.delta)
     (ho : HEq R.order tail.order) (hN : HEq R.neck tail.neck)
-    (h : tail.DeepNecks_C12X θ) : R.DeepNecks_C12X θ := by
+    (h : tail.DeepNecks θ) : R.DeepNecks θ := by
   have hE : HEq (J.toHistory.event (A.eventIndex i))
       (translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent :=
     metric_event_heq_C12X (A.stage_eq i.castSucc) (A.stage_eq i.succ)
@@ -102,13 +103,13 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X {K J : RetainedCo
     (A.time_eq i.castSucc) (A.time_eq i.succ) hE
     tail.nominalRadius R.nominalRadius F R.neck hnom hd ho (hN.trans hFK.symm)
     (fun {δ} {k} N r => ∃ N₀ : NormalizedNeck (K.coreEvent i).terminal.metric δ k,
-      HEq N N₀ ∧ Nonempty (IncomingBackwardNeckDeep_C12X K.toHistory i N₀ r θ))
-    (fun N' r => Nonempty (IncomingBackwardNeckDeep_C12X J.toHistory (A.eventIndex i) N' r θ))
+      HEq N N₀ ∧ Nonempty (IncomingBackwardNeckDeep K.toHistory i N₀ r θ))
+    (fun N' r => Nonempty (IncomingBackwardNeckDeep J.toHistory (A.eventIndex i) N' r θ))
     (fun _ _ _ hN' ⟨_, h₀, hD⟩ =>
-      hD.map (AffineEventPrefix.translateBackwardNeckDeep_C12X A hc (hN'.trans h₀)))
+      hD.map (AffineEventPrefix.translateBackwardNeckDeep A hc (hN'.trans h₀)))
     (fun α => ⟨tail.neck α, translate_terminal_neck_heq (K.coreEvent i) c (tail.neck α), h α⟩)
 
-theorem deepNecks_join_C12X {H K J : RetainedCoreHistory.{u}} {c : ℝ}
+theorem deepNecks_join {H K J : RetainedCoreHistory.{u}} {c : ℝ}
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount)) (hc : 0 ≤ c)
     (I : RawInitialPrefix H J) (hn : H.eventCount ≤ J.eventCount) {θ : ℝ}
     {pH pK q : CutoffParameters}
@@ -125,12 +126,12 @@ theorem deepNecks_join_C12X {H K J : RetainedCoreHistory.{u}} {c : ℝ}
       HEq (records (A.eventIndex i)).delta (tail i).delta ∧
       HEq (records (A.eventIndex i)).order (tail i).order ∧
       HEq (records (A.eventIndex i)).neck (tail i).neck)
-    (hold : ∀ i, (old i).DeepNecks_C12X θ) (htail : ∀ i, (tail i).DeepNecks_C12X θ) :
-    ∀ j, (records j).DeepNecks_C12X θ := by
+    (hold : ∀ i, (old i).DeepNecks θ) (htail : ∀ i, (tail i).DeepNecks θ) :
+    ∀ j, (records j).DeepNecks θ := by
   rintro ⟨j, hj⟩
   by_cases hjH : j < H.eventCount
   · let i : Fin H.eventCount := ⟨j, hjH⟩
-    exact GeometricCutoffRecord.deepNecks_rawInitialPrefix_C12X I i (old i) (records ⟨j, hj⟩)
+    exact GeometricCutoffRecord.deepNecks_rawInitialPrefix I i (old i) (records ⟨j, hj⟩)
       (hOld i).1 (hOld i).2.1 (hOld i).2.2.1 (hOld i).2.2.2 (hold i)
   · have hcount := A.count_eq
     have hjK : j - H.eventCount < K.eventCount := by
@@ -142,7 +143,7 @@ theorem deepNecks_join_C12X {H K J : RetainedCoreHistory.{u}} {c : ℝ}
       change H.eventCount + (j - H.eventCount) = j
       omega
     rw [← hji]
-    exact GeometricCutoffRecord.deepNecks_affineEventPrefix_C12X A hc i (tail i)
+    exact GeometricCutoffRecord.deepNecks_affineEventPrefix A hc i (tail i)
       (records (A.eventIndex i)) (hTail i).1 (hTail i).2.1 (hTail i).2.2.1 (hTail i).2.2.2
       (htail i)
 

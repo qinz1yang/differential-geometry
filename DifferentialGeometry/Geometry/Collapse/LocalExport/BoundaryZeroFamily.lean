@@ -24,13 +24,13 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem lpa02_total_witnesses_boundary_BDRY3 :
+theorem total_witnesses_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
@@ -106,7 +106,7 @@ theorem lpa02_total_witnesses_boundary_BDRY3 :
                   ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
                     ∃ Ψ : PartialDiffeomorph I3 I3 ((W n).pieceInterior ⊤) Ns ∞,
                       Ψ.source = Metric.ball p (ρ' * (s * ρ p)) ∧ Ψ.target = univ) := by
-  obtain ⟨δ1, hδ1, hP3b⟩ := lpa02_uniform_joint_zero_witnesses_boundary_BDRY2
+  obtain ⟨δ1, hδ1, hP3b⟩ := uniform_joint_zero_witnesses_boundary
   refine ⟨δ1, hδ1, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc εr δ' e T hεr hεr1 hδ' he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ
     hcomp heq
@@ -127,7 +127,7 @@ theorem lpa02_total_witnesses_boundary_BDRY3 :
     exact ⟨s, hsI, hs, N, mN, q, hprop, hfour, hseg, C, mC, o, hRCD, hCp, hcone, Ns, tNs, cNs,
       hNs, hhom, fun h => (hp h).elim⟩
 
-theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
+theorem ofReal_ten_lt_of_near_zero_stratum :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ) {A : ℝ → ℝ},
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ (B : NearlyCuspidalBoundary W g K δ),
@@ -149,7 +149,7 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
       ∀ v z : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g z →
         z ∈ scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 0 →
         dist v z < V * ρ v → ENNReal.ofReal 10 < distanceToBoundary W g v := by
-  obtain ⟨δ2, hδ2, hpair⟩ := bsa06_pair_BDRY2.{0}
+  obtain ⟨δ2, hδ2, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   refine ⟨δ2, hδ2, ?_⟩
   intro W _ g K δ A hK hδ0 hδS B hcoll hder hA ĝ heq hle β hβ hβ1 hδβ hδ6408 n w' V hn3 hδn16
     hnw hwc hV0 hnV hn32 ρ hρ hρw hsmall
@@ -184,28 +184,28 @@ theorem ofReal_ten_lt_of_near_zero_stratum_BDRY3 :
       z ∈ scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 0 →
       ENNReal.ofReal 85 < distanceToBoundary W g z := by
     intro z hz10 hz0
-    have hbud := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp
+    have hbud := ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp
       (C := 4 * Rβ / 3) (by positivity) (by linarith) z.val (h510.trans hz10)
     have hq : ENNReal.ofReal (4 * (Rβ * ρ z) + 4) ≤ distanceToBoundary W g z := by
       have he : 3 * (4 * Rβ / 3) * ρ z + 4 = 4 * (Rβ * ρ z) + 4 := by ring
       rw [← he]
       exact hbud.le
-    have heqr := scaledSplittingRank_cut_eq_BDRY1 W g ĝ (by norm_num) heq ρ hρ β hRβ0 hβR z hq
+    have heqr := scaledSplittingRank_cut_eq W g ĝ (by norm_num) heq ρ hρ β hRβ0 hβR z hq
     have h0 : @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρ β z.val = 0 := by
       rw [← heqr]
       exact hz0
-    exact ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3 P ρ hρ β hβ hβ1 hδβ (min_le_right _ _)
+    exact ofReal_eightyFive_lt_of_rank_eq_zero P ρ hρ β hβ hβ1 hδβ (min_le_right _ _)
       hsmall' z.val hz10 h0
   intro v z hz10 hz0 hvz
-  obtain ⟨s0, hs0, hs0D⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g v
+  obtain ⟨s0, hs0, hs0D⟩ := exists_pos_ofReal_le_distanceToBoundary W g v
   have hvpos : 0 < distanceToBoundary W g v := lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hs0) hs0D
   have hVρ : 0 ≤ V * ρ v := mul_nonneg hV0 (hρ v).le
-  refine ofReal_ten_lt_of_near_far_zero_BDRY3 W g ĝ hle v z (hρ v) (V := V) (n := n) hV0 hnV
+  refine ofReal_ten_lt_of_near_far_zero W g ĝ hle v z (hρ v) (V := V) (n := n) hV0 hnV
     (hbcp v hvpos) (hfar z hz10 hz0) ?_
   rw [inducedMetricSpace_hmetric ĝ v z]
   exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hvz)).mpr hvz
 
-theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
+theorem eventually_zeroModelFamilyOn_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 →
@@ -237,13 +237,13 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
             (fun x => hρ x) β N C o δ εr e T V
             {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}) := by
-  obtain ⟨δ1, hδ1, htot⟩ := lpa02_total_witnesses_boundary_BDRY3
-  obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum_BDRY3
+  obtain ⟨δ1, hδ1, htot⟩ := total_witnesses_boundary
+  obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1
   have instNZ_BDRY3 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := exists_selected_zero_family_envelope_BDRY3 (E := E3)
+  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := exists_selected_zero_family_envelope (E := E3)
     (H := E3) (I := I3) finrank_euclideanSpace_fin hβ hβ1
   refine ⟨δs, Λs, hδs, hΛs, ?_⟩
   intro εr hεr hεr1 T hT hTΛ e he he1 Λ w hΛ hw hwc δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ hcomp heq
@@ -303,8 +303,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
-  ·
-    refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
+  · refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => 0, ⟨{
         centres := ∅
         finite_centres := finite_empty
@@ -338,7 +337,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.le.trans hTV))
   have instP_BDRY3 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
-  have hKc := isCompact_le_distanceToBoundary_BDRY1 (W n) (g n) (by norm_num : (0 : ℝ) < 10)
+  have hKc := isCompact_le_distanceToBoundary (W n) (g n) (by norm_num : (0 : ℝ) < 10)
   have hS : TotallyBounded (cthickening (V * ρ pmax)
       {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ distanceToBoundary (W n) (g n) x}) :=
     hKc.cthickening.totallyBounded
@@ -389,7 +388,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     covers_stratum := fun _ hx => hcover hx
     one_end := fun c hc => hend c hc }⟩⟩
 
-theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3 :
+theorem eventually_zeroModelFamilyOn_gBalls_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 →
@@ -424,8 +423,8 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3 :
           ∀ z (hz : z ∈ F.centres),
             Subtype.val '' Metric.ball z (F.zero z hz).radius =
               riemannianBallOf (g n) z.val (F.zero z hz).radius := by
-  obtain ⟨δ1, hδ1, hfam⟩ := eventually_zeroModelFamilyOn_boundary_BDRY3
-  obtain ⟨δ2, hδ2, hpair⟩ := bsa06_pair_BDRY2.{0}
+  obtain ⟨δ1, hδ1, hfam⟩ := eventually_zeroModelFamilyOn_boundary
+  obtain ⟨δ2, hδ2, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1
   obtain ⟨δ', Λ', hδ', hΛ', h⟩ := hfam K hK A hA hβ hβ1
@@ -464,7 +463,7 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3 :
   have hz5 : ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) z :=
     h510.trans (F.centres_subset hz)
   have hV0 : 0 ≤ V := by linarith
-  have hbud := ofReal_buffer_lt_distanceToBoundary_BDRY1 (W n) (g n) ρ hρ hbcp (C := V / 3)
+  have hbud := ofReal_buffer_lt_distanceToBoundary (W n) (g n) ρ hρ hbcp (C := V / 3)
     (by positivity) (by linarith) z.val hz5
   have hR := (F.radius_mem z hz).2
   have hR0 := (F.zero z hz).radius_pos
@@ -473,6 +472,6 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3 :
     have he : 3 * (V / 3) * ρ z = V * ρ z := by ring
     linarith
   rw [inducedMetricSpace_ball (ĝ n)]
-  exact image_val_riemannianBallOf_cut_BDRY1 (W n) (g n) (ĝ n) (by norm_num) (heq n) z hR0.le hq
+  exact image_val_riemannianBallOf_cut (W n) (g n) (ĝ n) (by norm_num) (heq n) z hR0.le hq
 
 end DifferentialGeometry.Geometry.Collapse

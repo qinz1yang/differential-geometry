@@ -9,9 +9,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_FibreTestsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -21,130 +21,130 @@ local instance carrierSmooth_FibreTestsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carri
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-theorem mem_vertLike_STR (T : Set Base1_STR) (hT : T = Subtype.val ⁻¹' edgeC2_STR)
+theorem mem_vertLike (T : Set Base1) (hT : T = Subtype.val ⁻¹' edgeC2)
     {x : Wc.Carrier} :
-    x ∈ Subtype.val '' {y : rows_STR.edge.source | rows_STR.edge.proj y ∈ T ∧
-      rows_STR.edge.height y = rows_STR.edge.level} ↔
-      uW_STR x ≤ 4 / 5 ∧ X135Radial.height x = -(7 / 8 : ℝ) := by
+    x ∈ Subtype.val '' {y : rows.edge.source | rows.edge.proj y ∈ T ∧
+      rows.edge.height y = rows.edge.level} ↔
+      uW_STR x ≤ 4 / 5 ∧ RadialBand.height x = -(7 / 8 : ℝ) := by
   subst hT
   constructor
   · rintro ⟨y, ⟨hc, hh⟩, rfl⟩
-    have hy : y.val ∈ edgeParent_STR :=
-      (stageGeometry_STR ballZeroDomainsL_STR).edge.restrictParent_le _ y.2
-    have hc' : edgeProj_STR ⟨y.val, hy⟩ ∈ edgeC2_STR := hc
-    have h0 : tOf_STR (sphereSecond y.val.val) ∈ Icc (0 : ℝ) 1 := by
-      rw [edgeProj_eq_single_STR hy] at hc'
-      simpa [edgeC2_STR] using hc'
+    have hy : y.val ∈ edgeParent :=
+      (stageGeometry ballZeroDomainsL).edge.restrictParent_le _ y.2
+    have hc' : edgeProj ⟨y.val, hy⟩ ∈ edgeC2 := hc
+    have h0 : tOf (sphereSecond y.val.val) ∈ Icc (0 : ℝ) 1 := by
+      rw [edgeProj_eq_single hy] at hc'
+      simpa [edgeC2] using hc'
     have hh' : ‖sphereFirst y.val.val‖ ^ 2 = 1 / 16 := hh
     refine ⟨?_, ?_⟩
     · have := (t_mem_iff_STR hy).1 h0
       exact this
-    · rw [height_eq_of_first_STR]
+    · rw [height_eq_of_first]
       linarith
   · rintro ⟨hu, hh⟩
     have hs : ‖sphereFirst x.val‖ ^ 2 = 1 / 16 := by
-      rw [height_eq_of_first_STR] at hh
+      rw [height_eq_of_first] at hh
       linarith
-    have hy : x ∈ edgeParent_STR := mem_edgeParent_of_STR hu hh.le
-    refine ⟨⟨x, (stageGeometry_STR ballZeroDomainsL_STR).edge.mem_restrictParent_of hy trivial⟩,
+    have hy : x ∈ edgeParent := mem_edgeParent_of_STR hu hh.le
+    refine ⟨⟨x, (stageGeometry ballZeroDomainsL).edge.mem_restrictParent_of hy trivial⟩,
       ⟨?_, hs⟩, rfl⟩
     have h1 := (t_mem_iff_STR hy).2 hu
-    change edgeProj_STR ⟨x, hy⟩ ∈ edgeC2_STR
-    rw [edgeProj_eq_single_STR hy]
-    simpa [edgeC2_STR] using h1
+    change edgeProj ⟨x, hy⟩ ∈ edgeC2
+    rw [edgeProj_eq_single hy]
+    simpa [edgeC2] using h1
 
-theorem mem_vertical_STR {x : Wc.Carrier} :
-    x ∈ rows_STR.edge.vertical ↔ uW_STR x ≤ 4 / 5 ∧ X135Radial.height x = -(7 / 8 : ℝ) :=
-  mem_vertLike_STR (Subtype.val ⁻¹' edgeC2_STR) rfl
+theorem mem_vertical {x : Wc.Carrier} :
+    x ∈ rows.edge.vertical ↔ uW_STR x ≤ 4 / 5 ∧ RadialBand.height x = -(7 / 8 : ℝ) :=
+  mem_vertLike (Subtype.val ⁻¹' edgeC2) rfl
 
-theorem mem_wholeVertical_STR (C : rows_STR.edge.EdgeBaseComponent) {x : Wc.Carrier} :
-    x ∈ rows_STR.edge.wholeVertical C ↔
-      uW_STR x ≤ 4 / 5 ∧ X135Radial.height x = -(7 / 8 : ℝ) := by
-  have hC : C.1 = (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
-    rw [actualComponent_eq_STR C]
-    exact cbaseComp_val_STR
-  exact mem_vertLike_STR C.1 hC
+theorem mem_wholeVertical (C : rows.edge.EdgeBaseComponent) {x : Wc.Carrier} :
+    x ∈ rows.edge.wholeVertical C ↔
+      uW_STR x ≤ 4 / 5 ∧ RadialBand.height x = -(7 / 8 : ℝ) := by
+  have hC : C.1 = (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
+    rw [actualComponent_eq C]
+    exact cbaseComp_val
+  exact mem_vertLike C.1 hC
 
-theorem edge_region_STR : (cutChoice_STR ballZeroDomainsL_STR).edgeSet ∩
-    (cutChoice_STR ballZeroDomainsL_STR).M₃ = rows_STR.edge.vertical := by
+theorem edge_region : (cutChoice ballZeroDomainsL).edgeSet ∩
+    (cutChoice ballZeroDomainsL).M₃ = rows.edge.vertical := by
   ext p
-  rw [mem_vertical_STR, M3_eq_STR, edgeSet_eq_STR]
+  rw [mem_vertical, M3_eq, edgeSet_eq]
   constructor
   · rintro ⟨⟨hu, hh⟩, ⟨-, h1, -⟩⟩
     exact ⟨hu, le_antisymm hh h1⟩
   · rintro ⟨hu, hh⟩
     exact ⟨⟨hu, hh.le⟩, hu, hh.ge, by rw [hh]; norm_num⟩
 
-theorem re_q_STR (c : rows_STR.circle.Base) : (qOfBase_STR c.1).re = reL_STR (vOf_STR c) := rfl
+theorem re_q (c : rows.circle.Base) : (qOfBase c.1).re = reL (vOf c) := rfl
 
-theorem mem_cbase_STR {c : rows_STR.circle.Base} :
-    c ∈ rows_STR.circle.cbase ↔ phiCusp_STR c ≤ 0 ∧ phiVert_STR c ≤ 0 ∧ phiBall_STR c ≤ 0 := by
-  have hn := norm_q_sq_STR c
-  have hr := re_q_STR c
-  change (5 / 8 ≤ ‖qOfBase_STR c.1‖ ^ 2 ∧ ‖qOfBase_STR c.1‖ ^ 2 ≤ 15 / 16 ∧
-    (qOfBase_STR c.1).re ≤ 4 / 5) ↔ _
+theorem mem_cbase {c : rows.circle.Base} :
+    c ∈ rows.circle.cbase ↔ phiCusp c ≤ 0 ∧ phiVert c ≤ 0 ∧ phiBall c ≤ 0 := by
+  have hn := norm_q_sq c
+  have hr := re_q c
+  change (5 / 8 ≤ ‖qOfBase c.1‖ ^ 2 ∧ ‖qOfBase c.1‖ ^ 2 ≤ 15 / 16 ∧
+    (qOfBase c.1).re ≤ 4 / 5) ↔ _
   rw [hn, hr]
-  simp only [phiCusp_STR, phiVert_STR, phiBall_STR, gCusp_STR, gVert_STR, gBall_STR]
+  simp only [phiCusp, phiVert, phiBall, gCusp, gVert, gBall]
   constructor
   · rintro ⟨h1, h2, h3⟩
     exact ⟨by linarith, by linarith, by linarith⟩
   · rintro ⟨h1, h2, h3⟩
     exact ⟨by linarith, by linarith, by linarith⟩
 
-theorem fibre_cusp_iff_STR {c : rows_STR.circle.Base} :
-    rows_STR.circle.fibre c ⊆ rows_STR.slimPieces.residualSet cuspRes_STR ↔ phiCusp_STR c = 0 := by
-  have hn := norm_q_sq_STR c
-  rw [rows_residualSet_cusp_STR]
-  simp only [phiCusp_STR, gCusp_STR]
+theorem fibre_cusp_iff_STR {c : rows.circle.Base} :
+    rows.circle.fibre c ⊆ rows.slimPieces.residualSet cuspRes ↔ phiCusp c = 0 := by
+  have hn := norm_q_sq c
+  rw [rows_residualSet_cusp]
+  simp only [phiCusp, gCusp]
   constructor
   · intro h
-    obtain ⟨x, hx⟩ := fibre_nonempty_STR c
-    have h1 : X135Radial.height x = -(1 / 4 : ℝ) := h hx
-    rw [fibre_height_STR c x hx] at h1
+    obtain ⟨x, hx⟩ := fibre_nonempty c
+    have h1 : RadialBand.height x = -(1 / 4 : ℝ) := h hx
+    rw [fibre_height c x hx] at h1
     linarith
   · intro h x hx
-    change X135Radial.height x = -(1 / 4 : ℝ)
-    rw [fibre_height_STR c x hx]
+    change RadialBand.height x = -(1 / 4 : ℝ)
+    rw [fibre_height c x hx]
     linarith
 
-theorem fibre_ball_iff_STR {c : rows_STR.circle.Base} :
-    rows_STR.circle.fibre c ⊆ rows_STR.slimPieces.residualSet ballRes_STR ↔ phiBall_STR c = 0 := by
-  have hr := re_q_STR c
-  rw [rows_residualSet_ball_STR]
-  simp only [phiBall_STR, gBall_STR]
+theorem fibre_ball_iff_STR {c : rows.circle.Base} :
+    rows.circle.fibre c ⊆ rows.slimPieces.residualSet ballRes ↔ phiBall c = 0 := by
+  have hr := re_q c
+  rw [rows_residualSet_ball]
+  simp only [phiBall, gBall]
   constructor
   · intro h
-    obtain ⟨x, hx⟩ := fibre_nonempty_STR c
+    obtain ⟨x, hx⟩ := fibre_nonempty c
     have h1 : uW_STR x = 4 / 5 := h hx
-    rw [fibre_re_STR c x hx, hr] at h1
+    rw [fibre_re c x hx, hr] at h1
     linarith
   · intro h x hx
     change uW_STR x = 4 / 5
-    rw [fibre_re_STR c x hx, hr]
+    rw [fibre_re c x hx, hr]
     linarith
 
-theorem fibre_vert_iff_STR {c : rows_STR.circle.Base} (hc : c ∈ rows_STR.circle.cbase)
-    (C : rows_STR.edge.EdgeBaseComponent) :
-    rows_STR.circle.fibre c ⊆ rows_STR.edge.wholeVertical C ↔ phiVert_STR c = 0 := by
-  have hn := norm_q_sq_STR c
-  have hb := mem_cbase_STR.1 hc
-  have hr := re_q_STR c
-  simp only [phiVert_STR, gVert_STR]
+theorem fibre_vert_iff_STR {c : rows.circle.Base} (hc : c ∈ rows.circle.cbase)
+    (C : rows.edge.EdgeBaseComponent) :
+    rows.circle.fibre c ⊆ rows.edge.wholeVertical C ↔ phiVert c = 0 := by
+  have hn := norm_q_sq c
+  have hb := mem_cbase.1 hc
+  have hr := re_q c
+  simp only [phiVert, gVert]
   constructor
   · intro h
-    obtain ⟨x, hx⟩ := fibre_nonempty_STR c
-    have h1 := ((mem_wholeVertical_STR C).1 (h hx)).2
-    rw [fibre_height_STR c x hx] at h1
+    obtain ⟨x, hx⟩ := fibre_nonempty c
+    have h1 := ((mem_wholeVertical C).1 (h hx)).2
+    rw [fibre_height c x hx] at h1
     linarith
   · intro h x hx
-    rw [mem_wholeVertical_STR]
+    rw [mem_wholeVertical]
     have hu : uW_STR x ≤ 4 / 5 := by
-      rw [fibre_re_STR c x hx, hr]
+      rw [fibre_re c x hx, hr]
       have := hb.2.2
-      simp only [phiBall_STR, gBall_STR] at this
+      simp only [phiBall, gBall] at this
       linarith
     refine ⟨hu, ?_⟩
-    rw [fibre_height_STR c x hx]
+    rw [fibre_height c x hx]
     linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

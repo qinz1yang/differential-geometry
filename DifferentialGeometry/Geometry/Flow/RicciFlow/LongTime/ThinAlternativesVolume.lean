@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ namespace LateCutFamily
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem boundaryVolumeCollapsed_of_ambient_S27
+theorem boundaryVolumeCollapsed_of_ambient
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (w : ℝ)
     (hAmb : ∃ N₀ : ℕ, ∀ j, N₀ ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
@@ -30,13 +31,13 @@ theorem boundaryVolumeCollapsed_of_ambient_S27
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       boundaryVolumeCollapsed ((L.decomposition j C).component i) (L.metric j C i) w := by
   obtain ⟨N₀, hA⟩ := hAmb
-  obtain ⟨N₁, hN⟩ := eventually_interior_scale_ambient_T2 L (collarNegativePlane_S16 K)
+  obtain ⟨N₁, hN⟩ := interior_scale_ambient L (collarNegativePlane K)
   refine ⟨max N₀ N₁, fun j hj C i hi p hD r hr0 hcr => ?_⟩
   obtain ⟨-, -, hrad, hr⟩ := hN j ((le_max_right _ _).trans hj) C i hi p hD
   rw [(hr r hr0 hcr.ge).2.1]
   exact hA j ((le_max_left _ _).trans hj) C i hi p hD r hr0 (hrad.trans hcr)
 
-theorem hasThinVolumeGeometry_of_ambient_S27
+theorem hasThinVolumeGeometry_of_ambient
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (w : ℝ)
     (hAmb : ∃ N₀ : ℕ, ∀ j, N₀ ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
@@ -51,7 +52,7 @@ theorem hasThinVolumeGeometry_of_ambient_S27
           (L.metric j C i) (K + 4) w)) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       hasThinVolumeGeometry ((L.decomposition j C).component i) (L.metric j C i) K w := by
-  obtain ⟨N, hN⟩ := boundaryVolumeCollapsed_of_ambient_S27 L w hAmb
+  obtain ⟨N, hN⟩ := boundaryVolumeCollapsed_of_ambient L w hAmb
   refine ⟨N, fun j hj C i hi => ?_⟩
   have hv := hN j hj C i hi
   by_cases hb : ((L.decomposition j C).component i).model.boundary

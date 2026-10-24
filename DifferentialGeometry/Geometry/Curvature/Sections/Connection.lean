@@ -40,7 +40,7 @@ def rm04RealizesConnection
       g.inner x (W x) ((connectionRiemannCurvatureField (I := I) cov
         (fun p : M => X p) (fun p : M => Y p) (fun p : M => Z p)) x)
 
-theorem rm04_eq_of_realizes [T2Space M]
+theorem eq_of_realizes [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     {A B : Tensor04Section (I := I) (M := M)}
@@ -87,7 +87,7 @@ def scalarSectionRealizesRicciTraceInFrame
   DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceInFrame (I := I)
     scalar (tensor02ToField (I := I) Ric) gInv frame
 
-theorem rm04_comp_eq_connection
+theorem comp_eq_connection
     {Idx : Type*}
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -162,7 +162,7 @@ theorem rm13_comp_eq_connection
   DifferentialGeometry.Geometry.Curvature.rm13_comp_eq_connection (I := I) cov K.rm13 frame hframe
     hRm x a b c d
 
-theorem rm04_comp_eq_connection
+theorem comp_eq_connection
     {Idx : Type*}
     (K : CurvatureSections (I := I) (M := M))
     (g : SmoothRiemannianMetric I M)
@@ -173,7 +173,7 @@ theorem rm04_comp_eq_connection
     rm04Comp (I := I) K.rm04 (fun i y => frame i y) x a b c d =
       g.inner x (frame d x) ((connectionRiemannCurvatureField (I := I) cov
         (fun y => frame a y) (fun y => frame b y) (fun y => frame c y)) x) :=
-  DifferentialGeometry.Geometry.Curvature.rm04_comp_eq_connection (I := I) g cov K.rm04 frame hRm x
+  DifferentialGeometry.Geometry.Curvature.comp_eq_connection (I := I) g cov K.rm04 frame hRm x
     a b c d
 
 theorem ricci_comp_eq_trace
@@ -209,7 +209,7 @@ theorem ricci_comp_eq_connection_trace
     (fun i y => frame i y) hRic x i j]
   refine Finset.sum_congr rfl fun k _ => ?_
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [DifferentialGeometry.Geometry.Curvature.rm04_comp_eq_connection (I := I) g cov K.rm04 frame
+  rw [DifferentialGeometry.Geometry.Curvature.comp_eq_connection (I := I) g cov K.rm04 frame
     hRm x k i j l]
 
 theorem scalar_eq_trace

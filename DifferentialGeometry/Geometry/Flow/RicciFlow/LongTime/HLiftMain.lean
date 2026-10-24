@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N]
     (gN : SmoothRiemannianMetric (𝓡 3) N) (U : Opens H.Carrier) (U' : Opens H'.Carrier)
@@ -32,9 +33,9 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (hbase : f H.basepoint = φ H'.basepoint)
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R + 2),
-      ckErr_O19 H gN 1 f 0 p < 1 / 8)
+      ckErr H gN 1 f 0 p < 1 / 8)
     (hck' : ∀ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8),
-      ckErr_O19 H' gN 1 φ 0 q < 1 / 8) :
+      ckErr H' gN 1 φ 0 q < 1 / 8) :
     ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
       ∃ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8), φ q = f p := by
   intro p hp
@@ -48,17 +49,17 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B := hfU.mono hBU
   have hφB' : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ B' := hφU'.mono hB'U'
   have hinjfB : ∀ y ∈ B, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
-    injective_mfderiv_of_embedding_S86 f U hfU hfemb y (hBU hy)
+    injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hBU hy)
   have hinjφB' : ∀ y ∈ B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := fun y hy =>
-    injective_mfderiv_of_embedding_S86 φ U' hφU' hφemb y (hB'U' hy)
-  have spf := speed_comparison_S86 H gN f B hfB hinjfB hck
-  have spφ := speed_comparison_S86 H' gN φ B' hφB' hinjφB' hck'
+    injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb y (hB'U' hy)
+  have spf := speed_comparison H gN f B hfB hinjfB hck
+  have spφ := speed_comparison H' gN φ B' hφB' hinjφB' hck'
   set F : B' → N := fun z => φ z with hFdef
-  have hFsm : ContMDiff (𝓡 3) (𝓡 3) ∞ F := contMDiff_restrict_C4 φ B' hφB'
+  have hFsm : ContMDiff (𝓡 3) (𝓡 3) ∞ F := contMDiff_restrict φ B' hφB'
   have hFinj : ∀ x : B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) F x) :=
     fun z v w hvw => hinjφB' z z.2
-      ((mfderiv_comp_val_C4 φ B' hφB' z v).symm.trans
-        (hvw.trans (mfderiv_comp_val_C4 φ B' hφB' z w)))
+      ((mfderiv_comp_val φ B' hφB' z v).symm.trans
+        (hvw.trans (mfderiv_comp_val φ B' hφB' z w)))
   have hFld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F :=
     isLocalDiffeomorph_of_injective_mfderiv F hFsm hFinj rfl
   let rbH : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
@@ -81,7 +82,7 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         2 * gN.inner (F x) (mfderiv (𝓡 3) (𝓡 3) F x v) (mfderiv (𝓡 3) (𝓡 3) F x v) := by
     intro x v
     have h1 := (spφ x x.2 v).2
-    have e := mfderiv_comp_val_C4 φ B' hφB' x v
+    have e := mfderiv_comp_val φ B' hφB' x v
     change _ ≤ 2 * gN.inner (φ x) (mfderiv (𝓡 3) (𝓡 3) (fun z : B' => φ z) x v)
       (mfderiv (𝓡 3) (𝓡 3) (fun z : B' => φ z) x v)
     rw [e]
@@ -137,7 +138,7 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         ((2 : NNReal) : ENNReal) * ‖mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ0 s 1‖ₑ :=
     (MeasureTheory.ae_restrict_mem measurableSet_Ioo).mono fun s hs => by
       rw [hnN, hnH]
-      exact ofReal_sqrt_le_two_mul_S86 _ _ (spf _ (hγB s (Ioo_subset_Icc_self hs)) _).1
+      exact ofReal_sqrt_le_two_mul _ _ (spf _ (hγB s (Ioo_subset_Icc_self hs)) _).1
   have hlenγ : pathELength (𝓡 3) (f ∘ γ0) 0 1 ≤ ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) γ0 0 1 :=
     pathELength_comp_le_of_enorm_mfderiv_le f 2 hγd hfd hnf
   obtain ⟨η, hη⟩ := exists_isPathLiftOn_of_isCompact (F := F) hFld.isLocalHomeomorph zero_le_one
@@ -155,11 +156,11 @@ theorem hlift_S86 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) (f ∘ γ0) 0 1 := by
         calc pathELength (𝓡 3) η 0 t
             ≤ ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) (F ∘ η) 0 t :=
-              pathELength_le_comp_S86 F 2 hηd
+              pathELength_le_comp F 2 hηd
                 (Filter.Eventually.of_forall fun s => (hFsm (η s)).mdifferentiableAt hinf)
                 (Filter.Eventually.of_forall fun s => by
                   rw [hnX, hnN]
-                  exact ofReal_sqrt_le_two_mul_S86 _ _ (hspX _ _))
+                  exact ofReal_sqrt_le_two_mul _ _ (hspX _ _))
           _ = ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) (f ∘ γ0) 0 t := by
               exact congrArg (fun L => ((2 : NNReal) : ENNReal) * L)
                 (pathELength_congr (fun s hs => hη.2.2 s hs))

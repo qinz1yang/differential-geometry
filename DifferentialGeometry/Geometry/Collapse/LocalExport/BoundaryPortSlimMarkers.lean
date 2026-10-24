@@ -21,25 +21,25 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 omit [Fintype κ] in
-theorem norm_inl_sub_le_augIntProj_BPS (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
-    ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖augIntProjCLM_BAUGC (y - x)‖ := by
-  have h : augIntProjCLM_BAUGC (y - x) t = y (Sum.inl t) - x (Sum.inl t) := by
-    rw [augIntProjCLM_apply_BAUGC]
+theorem norm_inl_sub_le_augIntProj (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
+    ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖augIntProjCLM (y - x)‖ := by
+  have h : augIntProjCLM (y - x) t = y (Sum.inl t) - x (Sum.inl t) := by
+    rw [augIntProjCLM_apply]
     rfl
   rw [← h]
   exact PiLp.norm_apply_le _ _
 
-theorem norm_inl_sub_le_BPS (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
+theorem norm_inl_sub_le (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
     ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖y - x‖ :=
-  (norm_inl_sub_le_augIntProj_BPS y x t).trans (norm_augIntProj_le_BAUGC (y - x))
+  (norm_inl_sub_le_augIntProj y x t).trans (norm_augIntProj_le (y - x))
 
 end Generic
 
@@ -54,49 +54,49 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-theorem boundaryOriginalMap_inl_BPS (x : W.pieceInterior ⊤) (t : S.IntTag_BAUGA) :
-    S.boundaryOriginalMap x.val (Sum.inl t) = S.interiorMapOn_BAUGA x t := by
-  change S.interiorMapW_BAUGA x.val t = _
-  rw [S.interiorMapW_val_BAUGA x]
+theorem boundaryOriginalMap_inl (x : W.pieceInterior ⊤) (t : S.IntTag) :
+    S.boundaryOriginalMap x.val (Sum.inl t) = S.interiorMapOn x t := by
+  change S.interiorMapW x.val t = _
+  rw [S.interiorMapW_val x]
 
-theorem augIntProj_stageTwo_BPS (x : W.pieceInterior ⊤) :
-    augIntProjCLM_BAUGC ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap x.val)) =
-      blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x) := by
+theorem augIntProj_stageTwo (x : W.pieceInterior ⊤) :
+    augIntProjCLM ((actualSlots S).stageProj 2 (S.boundaryOriginalMap x.val)) =
+      blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
   refine PiLp.ext fun t => ?_
-  rw [augIntProjCLM_apply_BAUGC]
-  simp only [BoundaryInteriorSlots_BIF.stageProj, BoundaryInteriorSlots_BIF.stageTagsAug,
-    blockRestrict_apply, Finset.inl_mem_disjSum, actualSlotsV2_stageTags_BAUGD]
+  rw [augIntProjCLM_apply]
+  simp only [BoundaryInteriorSlots.stageProj, BoundaryInteriorSlots.stageTagsAug,
+    blockRestrict_apply, Finset.inl_mem_disjSum, actualSlots_stageTags]
   split_ifs
-  · exact S.boundaryOriginalMap_inl_BPS x t
+  · exact S.boundaryOriginalMap_inl x t
   · rfl
 
-theorem slimMarker_stageTwo_BPS (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
-    S.slimMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)) =
+theorem slimMarker_stageTwo (j : S.SlimIdx) (q : W.pieceInterior ⊤) :
+    S.slimMarker j ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val)) =
       S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
         letI := S.completion.complete
-        S.family.slim.cutoff_BCNT j.1 q) := by
-  rw [slimMarker_stageProj_BAUGD S 2 j, (S.slimBlock_boundaryOriginalMap_BAUGP2 j q.val).2,
-    S.slimCutoffW_val_BAUGP2]
+        S.family.slim.cutoff j.1 q) := by
+  rw [slimMarker_stageProj S 2 j, (S.slimBlock_boundaryOriginalMap j q.val).2,
+    S.slimCutoffW_val]
 
-theorem slimVector_stageTwo_BPS (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤) :
-    S.slimVector_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)) =
+theorem slimVector_stageTwo (j : S.SlimIdx) (q : W.pieceInterior ⊤) :
+    S.slimVector j ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val)) =
       (S.rho j.1 * (letI := inducedMetricSpace S.completion.metric
         letI := S.completion.complete
-        S.family.slim.cutoff_BCNT j.1 q)) • planeAxis (S.slimEta_BIF j.1 q) := by
-  rw [slimVector_stageProj_BAUGD S 2 j, (S.slimBlock_boundaryOriginalMap_BAUGP2 j q.val).1,
-    S.slimCutoffW_val_BAUGP2, S.slimCoordW_val_BAUGP2, S.slimEta_eq_coord_BAUGP2]
+        S.family.slim.cutoff j.1 q)) • planeAxis (S.slimEta j.1 q) := by
+  rw [slimVector_stageProj S 2 j, (S.slimBlock_boundaryOriginalMap j q.val).1,
+    S.slimCutoffW_val, S.slimCoordW_val, S.slimEta_eq_coord]
 
-theorem slim_cutoff_eq_one_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
+theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1)
-    (hη : |S.slimEta_BIF j.1 q| ≤ 8 * (100000 * Δ)) :
+    (hη : |S.slimEta j.1 q| ≤ 8 * (100000 * Δ)) :
     (letI := inducedMetricSpace S.completion.metric
      letI := S.completion.complete
-     S.family.slim.cutoff_BCNT j.1 q) = 1 := by
+     S.family.slim.cutoff j.1 q) = 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.family.slim.cutoff_BCNT_of_mem hj]
-  rw [S.slimEta_eq_coord_BAUGP2] at hη
+  rw [S.slimEta_eq_coord] at hη
   refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_
     (by linarith only [hη])
   rw [mem_ball]
@@ -104,106 +104,106 @@ theorem slim_cutoff_eq_one_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   rw [h]
   exact hd
 
-theorem slim_dist_le_of_cutoff_ne_zero_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
+theorem slim_dist_le_of_cutoff_ne_zero (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (hq : (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
-      S.family.slim.cutoff_BCNT j.1 q) ≠ 0) :
+      S.family.slim.cutoff j.1 q) ≠ 0) :
     letI := inducedMetricSpace S.completion.metric
     dist q j.1 ≤ 910000 * Δ * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have h := S.family.slim.tsupport_cutoff_subset_BCNT j.1 (subset_tsupport _ hq)
+  have h := S.family.slim.tsupport_cutoff_subset j.1 (subset_tsupport _ hq)
   rw [mem_closedBall] at h
   have he : 91 / 100 * (10 ^ 6 * Δ) * S.rho j.1 = 910000 * Δ * S.rho j.1 := by ring
   rw [he] at h
   exact h
 
-theorem exists_core_of_mem_stageCloud_two_BPS {x : BoundaryAmbient_BIF S.IntTag_BAUGA
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloud 2) :
-    ∃ (j : S.SlimIdx_BAUGD) (p : W.pieceInterior ⊤),
+theorem exists_core_of_mem_stageCloud_two {x : BoundaryAmbient S.IntTag
+    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 2) :
+    ∃ (j : S.SlimIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1) ∧
-      |S.slimEta_BIF j.1 p| ≤ 7 * (100000 * Δ) ∧
-      (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) = x := by
+      |S.slimEta j.1 p| ≤ 7 * (100000 * Δ) ∧
+      (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val) = x := by
   obtain ⟨p, hp, rfl⟩ := hx
-  rw [actualSlotsV2_stageCore_BAUGD, mem_iUnion₂] at hp
+  rw [actualSlots_stageCore, mem_iUnion₂] at hp
   obtain ⟨m, hm, hpm⟩ := hp
   rcases m with j | j | j
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
   · exact ⟨j, p, hpm.1, hpm.2, rfl⟩
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
 
-theorem exists_core_of_mem_stageCloudEnlarged_two_BPS {x : BoundaryAmbient_BIF S.IntTag_BAUGA
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2) :
-    ∃ (j : S.SlimIdx_BAUGD) (p : W.pieceInterior ⊤),
+theorem exists_core_of_mem_stageCloudEnlarged_two {x : BoundaryAmbient S.IntTag
+    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 2) :
+    ∃ (j : S.SlimIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1) ∧
-      |S.slimEta_BIF j.1 p| ≤ 8 * (100000 * Δ) ∧
-      (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) = x := by
+      |S.slimEta j.1 p| ≤ 8 * (100000 * Δ) ∧
+      (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val) = x := by
   obtain ⟨p, hp, rfl⟩ := hx
-  rw [actualSlotsV2_stageEnlargement_BAUGD, mem_iUnion₂] at hp
+  rw [actualSlots_stageEnlargement, mem_iUnion₂] at hp
   obtain ⟨m, hm, hpm⟩ := hp
   rcases m with j | j | j
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
   · exact ⟨j, p, hpm.1, hpm.2, rfl⟩
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
 
-theorem stageProj_mem_stageCloudEnlarged_two_BPS (j : S.SlimIdx_BAUGD) {p : W.pieceInterior ⊤}
+theorem stageProj_mem_stageCloudEnlarged_two (j : S.SlimIdx) {p : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1)
-    (hη : |S.slimEta_BIF j.1 p| ≤ 8 * (100000 * Δ)) :
-    (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 :=
+    (hη : |S.slimEta j.1 p| ≤ 8 * (100000 * Δ)) :
+    (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
+      (actualSlots S).stageCloudEnlarged 2 :=
   ⟨p, mem_iUnion₂.mpr ⟨.inr (.inl j), rfl, hd, hη⟩, rfl⟩
 
-theorem stageProj_mem_stageCloud_two_BPS (j : S.SlimIdx_BAUGD) {p : W.pieceInterior ⊤}
+theorem stageProj_mem_stageCloud_two (j : S.SlimIdx) {p : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1)
-    (hη : |S.slimEta_BIF j.1 p| ≤ 7 * (100000 * Δ)) :
-    (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloud 2 :=
+    (hη : |S.slimEta j.1 p| ≤ 7 * (100000 * Δ)) :
+    (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
+      (actualSlots S).stageCloud 2 :=
   ⟨p, mem_iUnion₂.mpr ⟨.inr (.inl j), rfl, hd, hη⟩, rfl⟩
 
-theorem slim_full_marker_BPS {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hx : x ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2) :
-    ∃ j : S.SlimIdx_BAUGD, S.slimMarker_BAUGD j x = S.rho j.1 := by
-  obtain ⟨j, p, hd, hη, rfl⟩ := S.exists_core_of_mem_stageCloudEnlarged_two_BPS hx
+theorem slim_full_marker {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hx : x ∈ (actualSlots S).stageCloudEnlarged 2) :
+    ∃ j : S.SlimIdx, S.slimMarker j x = S.rho j.1 := by
+  obtain ⟨j, p, hd, hη, rfl⟩ := S.exists_core_of_mem_stageCloudEnlarged_two hx
   refine ⟨j, ?_⟩
-  rw [S.slimMarker_stageTwo_BPS j p, S.slim_cutoff_eq_one_BPS j hd hη, mul_one]
+  rw [S.slimMarker_stageTwo j p, S.slim_cutoff_eq_one j hd hη, mul_one]
 
-theorem slim_marker_scale_BPS (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
-    (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤)
-    (hpos : 0 < S.slimMarker_BAUGD j
-      ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val))) :
+theorem slim_marker_scale (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
+    (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (j : S.SlimIdx) (q : W.pieceInterior ⊤)
+    (hpos : 0 < S.slimMarker j
+      ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val))) :
     3 * S.rho j.1 / 4 ≤ S.rho q.val ∧ S.rho q.val ≤ 5 * S.rho j.1 / 4 := by
-  rw [slimMarker_stageProj_BAUGD S 2 j, (S.slimBlock_boundaryOriginalMap_BAUGP2 j q.val).2] at hpos
+  rw [slimMarker_stageProj S 2 j, (S.slimBlock_boundaryOriginalMap j q.val).2] at hpos
   have hrj := S.rho_pos j.1
-  have hc : 0 < S.slimCutoffW_BAUGP2 j q.val := pos_of_mul_pos_right hpos hrj.le
-  obtain ⟨h1, h2, -⟩ := S.slim_scale_comparable_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
+  have hc : 0 < S.slimCutoffW j q.val := pos_of_mul_pos_right hpos hrj.le
+  obtain ⟨h1, h2, -⟩ := S.slim_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
   simpa only [div_mul_eq_mul_div] using (And.intro h1 h2)
 
-theorem lipschitzWith_slimMarker_BPS (j : S.SlimIdx_BAUGD) :
-    LipschitzWith 1 (S.slimMarker_BAUGD j) :=
+theorem lipschitzWith_slimMarker (j : S.SlimIdx) :
+    LipschitzWith 1 (S.slimMarker j) :=
   ContinuousLinearMap.lipschitzWith_of_opNorm_le (by
     rw [NNReal.coe_one]
     exact norm_blockMarkerCLM_le _)
 
-theorem slim_scale_ratio_BPS (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
+theorem slim_scale_ratio (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {σ L' : ℝ} (hσ : 0 ≤ σ) (hL' : 0 ≤ L')
     (hLσ : L' * σ ≤ 1 / 5) {p q : W.pieceInterior ⊤}
-    (hp : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloudEnlarged 2)
-    (hq : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloudEnlarged 2)
-    (hd : dist ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val))
-        ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val)) ≤
+    (hp : (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val) ∈
+      (actualSlots S).stageCloudEnlarged 2)
+    (hq : (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
+      (actualSlots S).stageCloudEnlarged 2)
+    (hd : dist ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val))
+        ((actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val)) ≤
       L' * max (σ * S.rho q.val) (σ * S.rho p.val)) :
     3 / 5 * S.rho p.val ≤ S.rho q.val ∧ S.rho q.val ≤ 5 / 3 * S.rho p.val := by
-  obtain ⟨i, hi⟩ := S.slim_full_marker_BPS hp
-  obtain ⟨j, hj⟩ := S.slim_full_marker_BPS hq
-  exact scale_ratio_of_any_preimages_KA3
+  obtain ⟨i, hi⟩ := S.slim_full_marker hp
+  obtain ⟨j, hj⟩ := S.slim_full_marker hq
+  exact scale_ratio_of_any_preimages
     (fun p : W.pieceInterior ⊤ =>
-      (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val))
-    (fun p : W.pieceInterior ⊤ => S.rho p.val) (fun j : S.SlimIdx_BAUGD => S.slimMarker_BAUGD j)
-    (fun j : S.SlimIdx_BAUGD => S.rho j.1) (fun j => S.rho_pos j.1)
-    (fun j => S.lipschitzWith_slimMarker_BPS j)
-    (fun j q h => S.slim_marker_scale_BPS hΛ hΔ1 hΛΔ hV hβ1 hb j q h) hσ hL' hLσ
+      (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val))
+    (fun p : W.pieceInterior ⊤ => S.rho p.val) (fun j : S.SlimIdx => S.slimMarker j)
+    (fun j : S.SlimIdx => S.rho j.1) (fun j => S.rho_pos j.1)
+    (fun j => S.lipschitzWith_slimMarker j)
+    (fun j q h => S.slim_marker_scale hΛ hΔ1 hΛΔ hV hβ1 hb j q h) hσ hL' hLσ
     (p := p) (q := q) (i := i) (j := j) hi hj hd
 
 end BoundarySupply

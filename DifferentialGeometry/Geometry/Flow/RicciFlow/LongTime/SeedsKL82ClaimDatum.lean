@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
+theorem blowup_datum (N : ℝ) (hN : 1 ≤ N) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
       ∀ (w : ℝ) (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -65,7 +65,7 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
   classical
   have hN0 : 0 < N := by linarith only [hN]
   obtain ⟨τw, hτw, hτw1, hV⟩ :=
-    kl82_selected_volume_O30.{u} dist_trace_boot_S68.{u} N N hN0.le hN0.le
+    selected_volume.{u} dist_trace_boot.{u} N N hN0.le hN0.le
   refine ⟨τw, hτw, hτw1, ?_⟩
   intro w H top x0 r0 τ K a hat X hw hr0 hτ hττ ha hSF hsec hvol hbad
   have hκ : 0 < (r0 ^ 2)⁻¹ := by positivity
@@ -77,7 +77,7 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
         metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ Rmax := by
     intro v hav hvt z hz
     obtain ⟨A, hA⟩ := hSF v hav hvt z hz
-    exact (le_abs_self _).trans ((scalar_abs_le_of_bounded_trace_CX11 H A hA).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_of_bounded_trace H A hA).trans
       (le_max_left _ _))
   let good : ℝ → Prop := fun s => ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
     s < (v : ℝ) → ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -85,9 +85,9 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
         (3 * r0 / 8),
       metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ N * (r0 ^ 2)⁻¹ + N * ((v : ℝ) - s)⁻¹
   have hη : 0 < N / (2 * Rmax) := by positivity
-  obtain ⟨a', ha'a, ha'top, hbad', hgood⟩ := exists_late_bad_start_O30 good hη
+  obtain ⟨a', ha'a, ha'top, hbad', hgood⟩ := exists_late_bad_start good hη
     (show (a : ℝ) ≤ top from hat)
-    (fun s s' hss hs => kl82_good_mono_O30 H top a hat X hN0.le hss hs)
+    (fun s s' hss hs => window_claim_mono H top a hat X hN0.le hss hs)
     (fun v _ hvt hlt => absurd hvt (not_le.mpr hlt))
     (fun hg => by
       obtain ⟨v, hav, hvt, hav', q, hq, hlt⟩ := hbad
@@ -111,7 +111,7 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
     ENNReal.ofReal_le_ofReal (by linarith only [hr0])
   have hTT : ∀ p ∈ TT, a' < tm p ∧ 0 ≤ dd p ∧ dd p < 7 * r0 / 16 :=
     fun p hp => ⟨hp.1, ENNReal.toReal_nonneg, ENNReal.toReal_lt_of_lt_ofReal hp.2.2.2⟩
-  have hsel := kl82_select_O30 TT T0 tm RR dd (a := a') (κ := (r0 ^ 2)⁻¹) (C := N) (B := N)
+  have hsel := exists_weighted_radial_selection TT T0 tm RR dd (a := a') (κ := (r0 ^ 2)⁻¹) (C := N) (B := N)
     (r := 7 * r0 / 16) (m := r0 / 16) hκ hN0 hN0 (by positivity)
     (fun p hp => ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.trans_le
       (ENNReal.ofReal_le_ofReal (by linarith only [hr0]))⟩) hTT
@@ -247,7 +247,7 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
         rw [hedv]
         exact ENNReal.toReal_le_of_le_ofReal (by linarith only [hds0, hds7]) hz.le
       exact hs4 ⟨v, z⟩ hvT htime hdist
-    exact kl82_blowup_traced_O36 H hat X hr0 hSF hsec has hast hxt1 hQ hκQ hT hAa hds0
+    exact blowup_traced H hat X hr0 hSF hsec has hast hxt1 hQ hκQ hT hAa hds0
       hwin hyds hmarg hR0 hscal'
   · intro D hQ' hD hND x' hx' s hs hsD
     have hvolx := hV H top x0 r0 τ K w a hat X hw hr0 hτ hττ ha hSF hsec hvol x.1 hxa1 hxt1
@@ -267,7 +267,7 @@ theorem kl82_blowup_datum_O36 (N : ℝ) (hN : 1 ≤ N) :
         Real.sqrt_sq (mul_nonneg (mul_nonneg (by linarith only [hr0]) (Real.sqrt_nonneg Q))
           (by norm_num) : (0 : ℝ) ≤ r0 / 32 * Real.sqrt Q * 32)] at h2
       linarith only [h2]
-    refine blowup_volume_of_local_O30 (H.stageMetric (H.activeStage x.1) x.1)
+    refine blowup_volume_of_local (H.stageMetric (H.activeStage x.1) x.1)
       (X.point (H.activeStage x.1) (H.activeStage_mono hxa1) (H.activeStage_mono hxt1))
       x.2 (c := w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16)) (r1 := 15 * r0 / 32)
       (r2 := 17 * r0 / 32) hQ'

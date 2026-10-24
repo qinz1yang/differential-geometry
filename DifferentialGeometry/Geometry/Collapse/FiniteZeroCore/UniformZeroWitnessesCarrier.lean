@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFu
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrier
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -90,7 +91,7 @@ theorem closedCore_admissible_rescale_mul {M : Type*} [mM : MetricSpace M] [Char
     exact hW2 x hx1 hx2
   exact ⟨k1, k2, Wi, hW1, k3, hW3⟩
 
-theorem lpa02_uniform_joint_zero_witnesses_withCarrier
+theorem uniform_joint_zero_witnesses_withCarrier
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, CompactSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
@@ -272,12 +273,12 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
     (by
       intro a ha z
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
-        lpa02_normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
+        normalized_sequence_hypotheses (finrank_euclideanSpace_fin) g hmetric hα hstand K A
           hA hder hΛ hw hwc a ha (fun j => (z j).1.1) (fun j => (z j).1.2) (fun j => (z j).2.1)
           (fun j => (z j).2.2)
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
           hcone, Ns, tNs, cNs, hNs, hhom, R₃, hR₃, h3, hcar⟩ :=
-        @lfr49_finite_model_ball_type_all_scales_withCarrier K hK 1 _ one_pos hv0
+        @finite_model_ball_type_all_scales_withCarrier K hK 1 _ one_pos hv0
           (fun R => (2 : ℝ) ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
           (fun j => X (a j))
           (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))

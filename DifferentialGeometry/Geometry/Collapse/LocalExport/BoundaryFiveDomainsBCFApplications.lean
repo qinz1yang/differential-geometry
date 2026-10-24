@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,9 +33,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
+variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
   (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
@@ -44,16 +44,16 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c c
     S.family.zero.centres = ∅)
 
 theorem emptyDecomposition_five_domains_BCF03 :
-    (C.emptyInitialCores_BIF hz0).union ∪ C.cuspCores_BIF ∪
+    (C.emptyInitialCores hz0).union ∪ C.cuspCores ∪
         (C.emptySlimChoice_BIF hc hF hz0).piece ∪ (C.emptySlimChoice_BIF hc hF hz0).edgePiece ∪
         (C.emptySlimChoice_BIF hc hF hz0).remainder = univ ∧
-      Disjoint (interior ((C.emptyInitialCores_BIF hz0).union ∪ C.cuspCores_BIF))
+      Disjoint (interior ((C.emptyInitialCores hz0).union ∪ C.cuspCores))
         (interior (C.emptySlimChoice_BIF hc hF hz0).piece) ∧
       Disjoint (interior (C.emptySlimChoice_BIF hc hF hz0).edgePiece)
         (interior (C.emptySlimChoice_BIF hc hF hz0).remainder) :=
   ⟨(C.emptySlimChoice_BIF hc hF hz0).five_domains_cover_BCF03,
     (BoundaryCompactSlimChoice.five_domains_interiors_BCF03
-      (Z := C.emptyInitialCoresSat_BCF hc hF hz0) (C.emptySlimChoice_BIF hc hF hz0)).1,
+      (Z := C.emptyInitialCoresSat hc hF hz0) (C.emptySlimChoice_BIF hc hF hz0)).1,
     (C.emptySlimChoice_BIF hc hF hz0).disjoint_interior_edgePiece_remainder_BCF03⟩
 
 end BoundaryGaf02Chain

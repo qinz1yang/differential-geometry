@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem record_seed_tracedRegion_CX2 (H : ObservedHistory.{u}) (params : CutoffParameters)
+theorem record_seed_tracedRegion (H : ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
     {a t : Icc (0 : ℝ) H.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)
@@ -36,19 +36,19 @@ theorem record_seed_tracedRegion_CX2 (H : ObservedHistory.{u}) (params : CutoffP
     H.isTracedRegion t p (2 * r) (τ * r ^ 2) (K / r ^ 2) := by
   have hdepth : 0 < τ * r ^ 2 := by positivity
   have hat' : a < t := show a.val < t.val from by rw [ha]; linarith
-  have hroom : pathBudget_CX2 (K / r ^ 2) r t a < 20 * r := by
+  have hroom : pathBudget (K / r ^ 2) r t a < 20 * r := by
     have he : 9 * (K / r ^ 2) * (t.val - a.val) = 9 * K * τ := by
       rw [ha]
       field_simp
       ring
-    unfold pathBudget_CX2
+    unfold pathBudget
     rw [he]
-    exact (six_radius_length_CX2 hr hexp).1.trans (six_radius_length_CX2 hr hexp).2
+    exact (six_radius_length hr hexp).1.trans (six_radius_length hr hexp).2
   refine ⟨by positivity, hdepth, a, hat, ha, ?_⟩
   intro x hx
-  apply bounded_trace_of_seed_path_CX2 H hat' hregular Y hr (by positivity) hy hroom hbound ?_ x hx
+  apply bounded_trace_of_seed_path H hat' hregular Y hr (by positivity) hy hroom hbound ?_ x hx
   intro i hf hl γ hγ hclip hRm q hcross
-  exact lift_global_outgoing_path_CX2 (records i) hr hΛ hKΛ (hδ i hf hl) (hnom i hf hl)
+  exact lift_global_outgoing_path (records i) hr hΛ hKΛ (hδ i hf hl) (hnom i hf hl)
     γ hγ hclip hRm q hcross
 
 end DifferentialGeometry.RicciFlow.LongTime

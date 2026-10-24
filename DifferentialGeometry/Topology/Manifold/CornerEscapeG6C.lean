@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem eventually_lt_of_hasDerivAt_pos_G6C {f : ℝ → ℝ} {d : ℝ} (hf : HasDerivAt f d 0)
+theorem eventually_lt_of_hasDerivAt_pos {f : ℝ → ℝ} {d : ℝ} (hf : HasDerivAt f d 0)
     (hd : 0 < d) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f 0 < f t := by
   have hs := (hasDerivAt_iff_tendsto_slope.mp hf).eventually_const_lt hd
   have hs' : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope f 0 t :=
@@ -27,7 +27,7 @@ theorem eventually_lt_of_hasDerivAt_pos_G6C {f : ℝ → ℝ} {d : ℝ} (hf : Ha
   have := (div_pos_iff_of_pos_right htp).mp ht
   linarith
 
-theorem exists_escape_of_surjective_G6C {g T : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
+theorem exists_escape_of_surjective {g T : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g p) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T p)
     (hsurj : Surjective fun v : TangentSpace I p => (mvfderiv I g p v, mvfderiv I T p v))
     {N : Set M} (hN : N ∈ 𝓝 p) : ∃ q ∈ N, g p < g q ∧ T p < T q := by
@@ -60,8 +60,8 @@ theorem exists_escape_of_surjective_G6C {g T : M → ℝ} {p : M} (hp : I.IsInte
       exact h5.symm.trans h4.symm
     rw [← hval]
     exact hdiff.hasDerivAt
-  have hg' := eventually_lt_of_hasDerivAt_pos_G6C (hder g hg) (by rw [hv1]; norm_num)
-  have hT' := eventually_lt_of_hasDerivAt_pos_G6C (hder T hT) (by rw [hv2]; norm_num)
+  have hg' := eventually_lt_of_hasDerivAt_pos (hder g hg) (by rw [hv1]; norm_num)
+  have hT' := eventually_lt_of_hasDerivAt_pos (hder T hT) (by rw [hv2]; norm_num)
   have hsmall : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Icc (-ε) ε :=
     mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds (by linarith) hε)
   obtain ⟨t, ht1, ht2, ht3⟩ := (hg'.and (hT'.and hsmall)).exists

@@ -22,10 +22,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 open Classical in
 theorem exists_section34Edge_triangle
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (e : Section34EdgeIndex 𝒦 𝒦') :
-    ∃ s : Section34SimplexIndex 𝒦 3, Section34Incident e.1 s.1 := by
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (e : EdgeIndex 𝒦 𝒦') :
+    ∃ s : SimplexIndex 𝒦 3, Incident e.1 s.1 := by
   classical
   have hman := hframe.1
   have hsub := hframe.2.1
@@ -59,32 +59,32 @@ theorem exists_section34Edge_triangle
 
 open Classical in
 theorem exists_section34Edge_common_chart
-    {h : M₁ → M₂} {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {ct : Section34SimplexIndex 𝒦 3 →
+    {h : M₁ → M₂} {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ct : SimplexIndex 𝒦 3 →
       OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-    {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-    {ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
+    {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (e : Section34EdgeIndex 𝒦 𝒦') :
-    ∃ s : Section34SimplexIndex 𝒦 3,
-      Section34Incident e.1 s.1 ∧
-      Section34Incident (ends e).1.1 s.1 ∧
-      Section34Incident (ends e).2.1 s.1 ∧
+    (e : EdgeIndex 𝒦 𝒦') :
+    ∃ s : SimplexIndex 𝒦 3,
+      Incident e.1 s.1 ∧
+      Incident (ends e).1.1 s.1 ∧
+      Incident (ends e).2.1 s.1 ∧
       ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
       Q (ends e).1 ∪ Q (ends e).2 ⊆ (ct s).source := by
   obtain ⟨s, hse⟩ := exists_section34Edge_triangle hframe e
-  have hs₁ : Section34Incident (ends e).1.1 s.1 := by
+  have hs₁ : Incident (ends e).1.1 s.1 := by
     change ((ends e).1.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     have hsub : ((ends e).1.1 : Set Ea) ⊆ (e.1 : Set Ea) := by
       rw [hends e]
       exact subset_union_left
     exact hsub.trans hse
-  have hs₂ : Section34Incident (ends e).2.1 s.1 := by
+  have hs₂ : Incident (ends e).2.1 s.1 := by
     change ((ends e).2.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     have hsub : ((ends e).2.1 : Set Ea) ⊆ (e.1 : Set Ea) := by
       rw [hends e]

@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem selection_step_retained_P6R2 (H : ObservedHistory.{u}) (q : CutoffParameters)
+theorem selection_step_retained (H : ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -75,10 +75,10 @@ theorem selection_step_retained_P6R2 (H : ObservedHistory.{u}) (q : CutoffParame
   obtain ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, -, hwin, -, hball, hgood⟩ :=
     H.exists_localized_canonical_time_control_point_selection q hC1 hC2 hCtime hanti
       hcanonical hderivative T p r A _ hr hA hL aSeed haT haSeed seedTrace x hx hR hbad
-      (selection_htime_P6X hR) (selection_hspace_P6X hR hr)
+      (selection_htime hR) (selection_hspace hR hr)
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hball, hgood⟩
 
-theorem selection_of_bad_sequence_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}}
+theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -137,19 +137,19 @@ theorem selection_of_bad_sequence_retained_P6R2 {Kh : ℕ → ObservedHistory.{u
       (∀ n, y n ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
         ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) ((A + 1) * r n)) := by
-  have key := fun n => selection_step_retained_P6R2 (Kh n) (q n) hC1 hC2 hCtime (hanti n)
+  have key := fun n => selection_step_retained (Kh n) (q n) hC1 hC2 hCtime (hanti n)
     (hcanonical n) (hderivative n) (Tn n) (pT n) (r n) A (hr n) hA (aSeed n) (haT n) (haSeed n)
     (seedTrace n) (x n) (hx n) (hR n) (hbad n)
   choose σ has hsT y hsel hQ hRQ hQρ hwin hball hgood using key
   set R0 : ℕ → ℝ := fun n =>
     metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (x n) with hR0def
   have hL : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 4) atTop atTop :=
-    tendsto_sqrt_div_P6X hdiv (by norm_num)
+    tendsto_sqrt_div hdiv (by norm_num)
   have hwin' : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T /
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n) := by
     intro T hT
     filter_upwards [hL.eventually_ge_atTop (max 1 T)] with n hn
-    exact window_of_large_L_P6X (hQ n) (hwin n) hn
+    exact window_of_large_L (hQ n) (hwin n) hn
   refine ⟨σ, y, fun n => metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
     (y n), hsT, has, fun n => Real.sqrt (R0 n * r n ^ 2) / 4,
     ⟨fun _ => rfl, hQ, hRQ, hQρ, hL, hsel, hgood, ?_, hwin', ?_, ?_⟩, fun _ => rfl, hwin, hball⟩
@@ -159,14 +159,14 @@ theorem selection_of_bad_sequence_retained_P6R2 {Kh : ℕ → ObservedHistory.{u
     rw [haSeed n]
     linarith
   · refine tendsto_atTop_mono (fun n => ?_) (hL.atTop_mul_atTop₀ hL)
-    exact window_room_P6X (hQ n) (hwin n)
+    exact window_room (hQ n) (hwin n)
   · have h200 : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 200) atTop atTop :=
-      tendsto_sqrt_div_P6X hdiv (by norm_num)
+      tendsto_sqrt_div hdiv (by norm_num)
     refine tendsto_atTop_mono (fun n => ?_) h200
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=
       Real.sqrt_le_sqrt (hRQ n)
-    rw [sqrt_mul_sq_P6X (hR n).le (hr n)]
+    rw [sqrt_mul_sq (hR n).le (hr n)]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 

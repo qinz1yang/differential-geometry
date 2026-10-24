@@ -33,7 +33,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.Co
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
 import DifferentialGeometry.Geometry.Neck.Naturality
 import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Homology.RayComplementCoverEvaluation
 import DifferentialGeometry.Topology.LoopSpace.FamilySphere
@@ -58,7 +58,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem le_div_one_sub_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
+theorem le_div_one_sub_of_ceilingODE {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
     (hB : 0 < B) (hqB : qsel ≤ B) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, qsel < f s → HasDerivAt f (f' s) s)
     (hb : ∀ s ∈ Ioo a t₀, qsel < f s → |f' s| ≤ C * f s ^ 2) (hat : a ≤ t₀)
@@ -87,7 +87,7 @@ theorem le_div_one_sub_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B :
     linarith
   exact (le_max_right _ _).trans hle
 
-theorem le_two_mul_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
+theorem le_two_mul_of_ceilingODE {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ} {C : ℝ≥0}
     (hB : 0 < B) (hqB : qsel ≤ B) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, qsel < f s → HasDerivAt f (f' s) s)
     (hb : ∀ s ∈ Ioo a t₀, qsel < f s → |f' s| ≤ C * f s ^ 2) (hat : a ≤ t₀)
@@ -97,12 +97,12 @@ theorem le_two_mul_of_ceilingODE_CXJT0 {f f' : ℝ → ℝ} {a t₀ qsel B : ℝ
   have hCB : 0 ≤ (C : ℝ) * B := mul_nonneg C.coe_nonneg hB.le
   have hx : C * B * (t₀ - s) ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_left (by linarith [hs.1]) hCB).trans htime
-  have h := le_div_one_sub_of_ceilingODE_CXJT0 hB hqB hc hd hb hat hend s hs (by linarith)
+  have h := le_div_one_sub_of_ceilingODE hB hqB hc hd hb hat hend s hs (by linarith)
   refine h.trans ?_
   rw [div_le_iff₀ (by linarith)]
   nlinarith
 
-theorem le_two_mul_of_ceilingODE_scaled_CXJT0 {f f' : ℝ → ℝ} {a t₀ Rs Cg Cball Qb T : ℝ}
+theorem le_two_mul_of_ceilingODE_scaled {f f' : ℝ → ℝ} {a t₀ Rs Cg Cball Qb T : ℝ}
     {C : ℝ≥0} (hRs : 0 < Rs) (hQb : max (max Cball Cg) 1 ≤ Qb) (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, Cg * Rs < f s → HasDerivAt f (f' s) s)
     (hb : ∀ s ∈ Ioo a t₀, Cg * Rs < f s → |f' s| ≤ C * f s ^ 2) (hat : a ≤ t₀)
@@ -111,7 +111,7 @@ theorem le_two_mul_of_ceilingODE_scaled_CXJT0 {f f' : ℝ → ℝ} {a t₀ Rs Cg
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hCg : Cg ≤ Qb := ((le_max_right _ _).trans (le_max_left _ _)).trans hQb
   have hCb : Cball ≤ Qb := ((le_max_left _ _).trans (le_max_left _ _)).trans hQb
-  refine le_two_mul_of_ceilingODE_CXJT0 (mul_pos (by linarith) hRs)
+  refine le_two_mul_of_ceilingODE (mul_pos (by linarith) hRs)
     (mul_le_mul_of_nonneg_right hCg hRs.le) hc hd hb hat
     (hend.trans (mul_le_mul_of_nonneg_right hCb hRs.le)) ?_
   have hCQ : 0 ≤ (C : ℝ) * (Qb * Rs) := mul_nonneg C.coe_nonneg (by nlinarith)
@@ -121,20 +121,20 @@ theorem le_two_mul_of_ceilingODE_scaled_CXJT0 {f f' : ℝ → ℝ} {a t₀ Rs Cg
     field_simp
   linarith
 
-theorem le_two_mul_of_ceilingODE_scaled_doubled_CXJT0 {f f' : ℝ → ℝ}
+theorem le_two_mul_of_ceilingODE_scaled_doubled {f f' : ℝ → ℝ}
     {a t₀ Rs Cg Cball Qb T : ℝ} {C : ℝ≥0} (hRs : 0 < Rs) (hQb : max (max Cball Cg) 1 ≤ Qb)
     (hc : ContinuousOn f (Icc a t₀))
     (hd : ∀ s ∈ Ioo a t₀, Cg * Rs < f s → HasDerivAt f (f' s) s)
     (hb : ∀ s ∈ Ioo a t₀, Cg * Rs < f s → |f' s| ≤ (2 * C : ℝ≥0) * f s ^ 2) (hat : a ≤ t₀)
     (hend : f t₀ ≤ Cball * Rs) (hdepth : t₀ - a ≤ T / Rs) (hstep : 4 * C * Qb * T ≤ 1) :
     ∀ s ∈ Icc a t₀, f s ≤ 2 * (Qb * Rs) :=
-  le_two_mul_of_ceilingODE_scaled_CXJT0 hRs hQb hc hd hb hat hend hdepth (by
+  le_two_mul_of_ceilingODE_scaled hRs hQb hc hd hb hat hend hdepth (by
     push_cast
     linarith)
 
 namespace BackwardPointTrace
 
-theorem scalar_le_two_mul_ceiling_trace_CXJT0
+theorem scalar_le_two_mul_ceiling_trace
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -157,7 +157,7 @@ theorem scalar_le_two_mul_ceiling_trace_CXJT0
   BackwardPointTrace.scalar_le_two_mul_of_time_local_derivative_control hat A hM
     (fun v hav hvt h1 h2 hR => hbound v hav hvt h1 h2 (hqM.trans_lt hR)) hscalar htime
 
-theorem scalar_le_two_mul_ceiling_trace_scaled_CXJT0
+theorem scalar_le_two_mul_ceiling_trace_scaled
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -180,7 +180,7 @@ theorem scalar_le_two_mul_ceiling_trace_scaled_CXJT0
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hCg : Cg ≤ Qb := ((le_max_right _ _).trans (le_max_left _ _)).trans hQb
   have hCb : Cball ≤ Qb := ((le_max_left _ _).trans (le_max_left _ _)).trans hQb
-  refine scalar_le_two_mul_ceiling_trace_CXJT0 hat A (mul_pos (by linarith) hRs)
+  refine scalar_le_two_mul_ceiling_trace hat A (mul_pos (by linarith) hRs)
     (mul_le_mul_of_nonneg_right hCg hRs.le) hbound
     (hscalar.trans (mul_le_mul_of_nonneg_right hCb hRs.le)) ?_
   have hCQ : 0 ≤ (Ctime : ℝ) * (Qb * Rs) := mul_nonneg Ctime.coe_nonneg (by nlinarith)

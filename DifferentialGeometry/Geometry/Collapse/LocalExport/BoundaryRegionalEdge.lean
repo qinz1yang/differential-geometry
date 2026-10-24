@@ -23,7 +23,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
+theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc < γc / 1000)
     (hγc : 0 < γc) (hγc1 : γc < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ < 1 / 100 → 100 / β₂ < Δ → Δ₀ ≤ Δ →
@@ -143,7 +143,7 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
       (by rw [hΛc]; exact hΛ44) β hβ2 hβ1 p hpS hnonslim C c σ hCseg hCdim hCcomp hσa₀ hf).1
     exact ⟨a, ⟨hmargin p hpU a hd, ha⟩, by rwa [dist_comm]⟩
   obtain ⟨Je, hJeE, hJefin, hJedisj, hcov, hcovE⟩ :=
-    exists_finite_strong_edge_selection_of_compact_BDRY3 hKc (E := Es) (N := N) (W := ∅)
+    exists_finite_strong_edge_selection_of_compact hKc (E := Es) (N := N) (W := ∅)
       (fun a ha => hU₁ ha.1) hρlip hρpos hΔ1 hsmall hN (fun p hp => absurd hp (notMem_empty p))
   have hJeU : ∀ j ∈ Je, j ∈ U₁ := fun j hj => (hJeE hj).1
   have hJeS : ∀ j ∈ Je,
@@ -175,7 +175,7 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
            disjoint_centres := hJedisj
            covers_strong := fun a ha hE => hcovE a ⟨ha, hE⟩
            covers_nonslim := fun p hp hns => hcov p (Or.inl ⟨hp.1, hp.2, hns⟩)
-           multiplicity := fun x => ncard_disjoint_family_balls_le_proper_BDRY3 g hEnorm
+           multiplicity := fun x => ncard_disjoint_family_balls_le_proper g hEnorm
              finrank_euclideanSpace_fin hρlip hρpos hΔpos hbudgetM hJefin hJedisj
              (fun j hj => hsecM j (hJeU j hj)) x
            smoothing := F

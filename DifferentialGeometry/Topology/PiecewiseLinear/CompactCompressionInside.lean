@@ -15,22 +15,22 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
 theorem exists_compactCompression_of_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
-      fbl fblBd) (s : Section34CompactSimplexIndex K 3)
-    {w : Section34CompactVertexIndex K K'} {Dj Jd : Set E3}
+      fbl fblBd) (s : CompactSimplexIndex K 3)
+    {w : CompactVertexIndex K K'} {Dj Jd : Set E3}
     (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd)
     (hDE : ∀ e, Disjoint Dj (section34CompactSplitDiskImage src f₁ e)) (hDs : Dj ⊆ fbl s) :
-    ∃ fbl' fblBd' : Section34CompactSimplexIndex K 3 → Set E3,
-      Section34CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
+    ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
+      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
         (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
@@ -40,7 +40,7 @@ theorem exists_compactCompression_of_subset
   classical
   obtain ⟨hfcell, hfrim, -, -, hf5, -, hf7, -, -, -, -⟩ := id hinv
   obtain ⟨-, hf₁, -, -, -, -, -, hrimT, hnest, -⟩ := id hgraph
-  let _ : Finite (Section34CompactEdgeIndex K K') :=
+  let _ : Finite (CompactEdgeIndex K K') :=
     finite_section34CompactGraphIndex hcut.2.2.1 _ 2
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
@@ -166,7 +166,7 @@ theorem exists_compactCompression_of_subset
     rw [hqJ]
     exact (nonempty_stdSimplexBoundary_of_pos (by decide : 0 < 2)).image q
   have hy₀G : y₀ ∉ G := fun hy => disjoint_left.mp hGD hy (hJdD hy₀)
-  have hr : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+  have hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∧
         ContinuousOn r ((section34CompactTetraObstacle
@@ -175,7 +175,7 @@ theorem exists_compactCompression_of_subset
           fbl t)ᶜ \ Y)
           (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∪ ∅)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
-        ∀ v : Section34CompactVertexIndex K K', ¬ Section34Incident v.1 t.1 →
+        ∀ v : CompactVertexIndex K K', ¬ Incident v.1 t.1 →
           ∀ y ∈ h '' (v.1 : Set E3), r y = y := by
     intro t _
     refine ⟨id, ∅, ∅, isCompact_empty, Bornology.isBounded_empty, by simp, continuousOn_id, ?_,

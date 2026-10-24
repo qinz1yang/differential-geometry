@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

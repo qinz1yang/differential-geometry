@@ -24,7 +24,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
 
-theorem lc45_disc_cores_and_normal_flow_coordinate [CompactSpace B] {m : ℕ}
+theorem disc_cores_and_normal_flow_coordinate [CompactSpace B] {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) :
     Continuous (fun x : N => ‖(e.symm x).2‖) ∧
     IsProperMap (fun x : N => ‖(e.symm x).2‖) ∧

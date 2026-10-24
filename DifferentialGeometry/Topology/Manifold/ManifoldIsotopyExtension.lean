@@ -408,26 +408,26 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
   have hbVb : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.chart.target ∩ Cᶜ :=
     fun z ⟨x, hx, hzx⟩ =>
       ⟨hzx ▸ PartialEquiv.map_source b.chart.toPartialEquiv
-          (b.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)),
+          (b.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)),
         Set.disjoint_left.mp hdisj ⟨x, hx, hzx⟩⟩
   have hVdopen : IsOpen (b'.chart.target ∩ Cᶜ) :=
     b'.chart.open_target.inter hC.isClosed.isOpen_compl
   have hdVd : b'.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target ∩ Cᶜ :=
     fun z ⟨x, hx, hzx⟩ =>
       ⟨hzx ▸ PartialEquiv.map_source b'.chart.toPartialEquiv
-          (b'.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)),
+          (b'.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)),
         Set.disjoint_left.mp hdisj' ⟨x, hx, hzx⟩⟩
   obtain ⟨A, hAc, hAi, hA0, hArad, KA, hKAc, hKAV, -, hKAfix⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorphs_contracting_embedded_closedBall
       b.chart (r := 1) (by norm_num)
       (fun z hz => b.closedBall_subset_source
-        (Metric.closedBall_subset_closedBall (by norm_num) hz))
+        (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz))
       hVbopen hbVb
   obtain ⟨Df, hDfc, hDfi, hDf0, hDfrad, KD, hKDc, hKDV, -, hKDfix⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorphs_contracting_embedded_closedBall
       b'.chart (r := 1) (by norm_num)
       (fun z hz => b'.closedBall_subset_source
-        (Metric.closedBall_subset_closedBall (by norm_num) hz))
+        (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz))
       hVdopen hdVd
   set s : ℝ := max 0 (Real.log (2 / ε)) with hsdef
   have hsnn : 0 ≤ s := le_max_left _ _
@@ -452,16 +452,16 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_tube
     have := hexple
     linarith
   have hsrcρ : Metric.closedBall (0 : ThreeSpace) ρ ⊆ b.chart.source := fun z hz =>
-    b.closedBall_subset_source (Metric.closedBall_subset_closedBall (by linarith) hz)
+    b.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by linarith) hz)
   have hsrcρ' : Metric.closedBall (0 : ThreeSpace) ρ ⊆ b'.chart.source := fun z hz =>
-    b'.closedBall_subset_source (Metric.closedBall_subset_closedBall (by linarith) hz)
+    b'.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by linarith) hz)
   have hcmpρ : b.chart '' Metric.closedBall (0 : ThreeSpace) ρ ⊆ b'.chart.target :=
     fun z ⟨x, hx, hzx⟩ =>
-      hεcmp ⟨x, Metric.closedBall_subset_closedBall hρε hx, hzx⟩
+      hεcmp ⟨x, _root_.Metric.closedBall_subset_closedBall hρε hx, hzx⟩
   have hdisjρ : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) ρ) C :=
-    hdisj.mono_left (Set.image_mono (Metric.closedBall_subset_closedBall hρ1))
+    hdisj.mono_left (Set.image_mono (_root_.Metric.closedBall_subset_closedBall hρ1))
   have hdisjρ' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) ρ) C :=
-    hdisj'.mono_left (Set.image_mono (Metric.closedBall_subset_closedBall hρ1))
+    hdisj'.mono_left (Set.image_mono (_root_.Metric.closedBall_subset_closedBall hρ1))
   obtain ⟨G, KG, hKGc, hKGdisj, hG0, hGc, hGi, hGfix, hGfixi, hGact⟩ :=
     ballChartIsotopicAwayFromCompactOnClosedBall_of_closedBallComparison_and_tube
       b.toBallChart b'.toBallChart C hρpos hsrcρ hsrcρ' hC hcmpρ hdisjρ hdisjρ' hdet htube
@@ -633,7 +633,7 @@ theorem orientedBallChartIsotopicAwayFromCompact_centerComparison_hypotheses_sat
   have hbimg : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.chart.target :=
     fun z ⟨x, hx, hzx⟩ =>
       hzx ▸ PartialEquiv.map_source b.chart.toPartialEquiv
-        (b.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx))
+        (b.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx))
   have hev : (fun x : ThreeSpace => b.chart.symm (b.chart x)) =ᶠ[𝓝 (0 : ThreeSpace)] id := by
     filter_upwards [b.chart.open_source.mem_nhds h0src] with y hy
     exact PartialDiffeomorph.symm_apply_apply b.chart hy

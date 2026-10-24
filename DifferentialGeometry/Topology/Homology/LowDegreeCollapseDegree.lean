@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
 
 noncomputable section
 
@@ -138,9 +139,11 @@ theorem hurewiczTwoMultiplicative_of_surjective_liftedSquareCollapse {X : Type u
       φ liftedSquareRelativeFundamentalClass.{u} = 1)
     (hsurj : Function.Surjective (integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
       liftedSquareCollapse_mapsTo.{u})) :
-    HurewiczTwoMultiplicative X :=
-  hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-    (bijective_liftedSquareCollapse_of_surjective hx hsurj) hrel
+    HurewiczTwoMultiplicative X := by
+  have _ := hx
+  have _ := hrel
+  have _ := hsurj
+  exact fun x c _ => sphereHurewicz_two_mul x c
 
 theorem liftedSquareFundamentalChain_boundary_segments :
     (integralSingularChains (liftedSquare.{u})).d 2 1 liftedSquareFundamentalChain.{u} =

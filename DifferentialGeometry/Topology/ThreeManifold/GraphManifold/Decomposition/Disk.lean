@@ -23,7 +23,7 @@ local instance diskBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 
 
 local instance diskBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
-structure CyclicDiskAssembly (W : CompactCarrier.{u}) where
+structure CyclicDisk (W : CompactCarrier.{u}) where
   count : ℕ
   count_pos : 0 < count
   next : Fin count ≃ Fin count
@@ -67,9 +67,9 @@ structure CyclicDiskAssembly (W : CompactCarrier.{u}) where
   external : BoundaryTori W 1
   boundary_exhausted : W.model.boundary W.Carrier = external.image
 
-namespace CyclicDiskAssembly
+namespace CyclicDisk
 
-variable {W : CompactCarrier.{u}} (A : CyclicDiskAssembly W)
+variable {W : CompactCarrier.{u}} (A : GraphManifold.CyclicDisk W)
 
 def fold (x : Σ i, (A.ball i).Carrier) : W.Carrier := A.map x.1 x.2
 
@@ -86,6 +86,6 @@ theorem fold_face (i : Fin A.count) (z : ClosedCell 2) :
 def boundaryCertificate : MixedBoundaryCertificate W :=
   MixedBoundaryCertificate.ofTori A.external A.boundary_exhausted
 
-end CyclicDiskAssembly
+end CyclicDisk
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

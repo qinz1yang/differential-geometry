@@ -25,22 +25,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_section34BigonSlide_of_model_move
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {w v : Section34VertexIndex 𝒦 𝒦'}
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    (s : SimplexIndex 𝒦 3) {w v : VertexIndex 𝒦 𝒦'}
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hfc : fbl s ⊆ c.source) (hTc : section34FaceTorus tgtV s ⊆ c.source)
     {O : Set M₂} (hOc : O ⊆ c.source)
     (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
     (hOT : O ∩ section34FaceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
-    (hOH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+    (hOH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s'))
     (hOrim : Disjoint O (h '' simplexRim 𝒦 s.1))
-    (hforeign : ∀ z : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident z.1 s.1 →
+    (hforeign : ∀ z : VertexIndex 𝒦 𝒦', ¬ Incident z.1 s.1 →
       Disjoint O (tgtV z))
     (Φ : E3 ≃ₜ E3) (hΦ : IsPLHomeomorphOn Φ univ univ)
     {K : Set E3} (hK : IsCompact K) (hKO : K ⊆ c '' O) (hfix : EqOn Φ id Kᶜ)
@@ -56,8 +56,8 @@ theorem exists_section34BigonSlide_of_model_move
       ((c '' fblBd s) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source))) \ K)
     (hdrop : ((Φ '' (c '' fblBd s)) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source))).ncard + 2 =
       ((c '' fblBd s) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source))).ncard) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34TraceCount tgtV fblBd' s = section34TraceCount tgtV fblBd s ∧
       section34CrossingCount tgtEBd fblBd' s + 2 =

@@ -1,7 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+import Mathlib.Analysis.InnerProductSpace.NormDet
 
 set_option autoImplicit false
 

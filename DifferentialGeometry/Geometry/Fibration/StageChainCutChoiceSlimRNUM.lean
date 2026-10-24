@@ -13,11 +13,11 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-namespace SmoothCompactOneDomain_BCF
+namespace SmoothCompactOneDomain
 
-variable {Bs : Set H} (D : SmoothCompactOneDomain_BCF Bs)
+variable {Bs : Set H} (D : SmoothCompactOneDomain Bs)
 
-theorem subset_closure_relInterior_RNUM :
+theorem subset_closure_relInterior :
     D.carrier ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs)) := by
   have hrel : ∀ x, (∃ G : Set H, IsOpen G ∧ x ∈ G ∧ G ∩ Bs ⊆ D.carrier) → x ∈ Bs →
       x ∈ Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs) := by
@@ -51,7 +51,7 @@ theorem subset_closure_relInterior_RNUM :
     rw [D.carrier_eq]
     exact Or.inr (mem_iUnion.mpr ⟨j, hy⟩)
 
-end SmoothCompactOneDomain_BCF
+end SmoothCompactOneDomain
 
 end DifferentialGeometry.Topology
 
@@ -78,24 +78,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem cutChoice_slim_spec_RNUM
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem cutChoice_slim_spec
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (D : CutChoiceOn74 C.toGaf02ChainE) :
-    D.slimSet = (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' D.K₃.carrier ∧
+    D.slimSet = (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' D.K₃.carrier ∧
       IsCompact D.slimSet ∧ closure (interior D.slimSet) = D.slimSet ∧
-      D.slimSet ∩ frontier (interior C.zeroUnion_ZSP35)ᶜ ⊆
+      D.slimSet ∩ frontier (interior C.zeroUnion)ᶜ ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' D.slimSet :
-          Set ↥(interior C.zeroUnion_ZSP35)ᶜ) ∧
-      C.zeroUnion_ZSP35 ∪ D.slimSet ∪ D.M₂ = univ := by
-  have hreg : D.K₃.carrier ∩ C.slimC3_ZSP35 ⊆ closure (Subtype.val '' interior
-      (Subtype.val ⁻¹' (D.K₃.carrier ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35)) := by
+          Set ↥(interior C.zeroUnion)ᶜ) ∧
+      C.zeroUnion ∪ D.slimSet ∪ D.M₂ = univ := by
+  have hreg : D.K₃.carrier ∩ C.slimC3 ⊆ closure (Subtype.val '' interior
+      (Subtype.val ⁻¹' (D.K₃.carrier ∩ C.slimC3) : Set C.slimBs)) := by
     rw [← D.D₃_eq]
-    exact D.D₃.subset_closure_relInterior_RNUM
-  obtain ⟨hSeq, hSc, hSreg, -, hcollar, -, -, hcov, -⟩ := C.slimPiece_spec_ZSP35 hεr
-    D.K₃.isCompact_carrier_BCF D.K₃.subset_base (subset_union_right.trans D.K₃_req) hreg
+    exact D.D₃.subset_closure_relInterior
+  obtain ⟨hSeq, hSc, hSreg, -, hcollar, -, -, hcov, -⟩ := C.slimPiece_spec hεr
+    D.K₃.isCompact_carrier D.K₃.subset_base (subset_union_right.trans D.K₃_req) hreg
   rw [← D.slimSet_eq] at hSeq hSc hSreg hcollar hcov
   refine ⟨hSeq, hSc, hSreg, hcollar, ?_⟩
   rw [D.M₂_eq]

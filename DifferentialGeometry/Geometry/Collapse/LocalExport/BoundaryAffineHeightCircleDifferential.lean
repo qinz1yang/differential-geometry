@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -70,7 +70,7 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
                 letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord) x u) 0| ≤
             θ' * Real.sqrt
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
-  obtain ⟨σ, hσ, hσ1, hpair⟩ := tcp02_pair_complete_BCG1 (E₀ := θ ^ 2 / 10000000)
+  obtain ⟨σ, hσ, hσ1, hpair⟩ := pair_complete (E₀ := θ ^ 2 / 10000000)
     (by positivity) hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hpair⟩ := hpair 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
@@ -80,14 +80,14 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
   have hjU : j ∈ U₁ := (F.circle.centres_subset hj).1
   let Ad := F.circleAdapted j hj
   let _ := Ad.instY
-  obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 φ
-  have hsec := F.sectional_BCG1 hσ (by linarith only [hσ1]) hσL hjU
-  have hno := F.circle.no_three_BCG1 hj hν3 hβ3
+  obtain ⟨φ', hφ'⟩ := exists_finOne_split φ
+  have hsec := F.sectional hσ (by linarith only [hσ1]) hσL hjU
+  have hno := F.circle.no_three hj hν3 hβ3
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'
   obtain ⟨A, hA, hal⟩ := hpair X g hmetric j j (ρ j) (ρ j) hρj hρj (by rw [hr1]; norm_num)
     (by rw [hr1]; norm_num) (by rw [dist_self, zero_mul]) hsec hno Tm Ad.Y t₀ Ad.a hε₁ hβ2 φ'
     Ad.split
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 A hA
+  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hφj : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
       φ j).fst = 0 := by
     rw [@KleinerLottApprox.basepoint X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ]
@@ -101,7 +101,7 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
     intro y hy
     have hmain := hal y hy
     rw [hr1, one_smul, one_smul, hφ' y, hφ' j, hφj, hs0, sub_zero, hU y,
-      norm_single_sub_BCG7] at hmain
+      norm_single_sub] at hmain
     exact hmain
   have hcj : (let c := F.circle.chart j hj;
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj); c.coord j) = 0 := by
@@ -119,8 +119,7 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
       norm_num)
     exact lt_of_le_of_lt (norm_nonneg _) h
   refine ⟨A, hA, fun y hy => ?_, fun x hx => ?_⟩
-  ·
-    have hyR : y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j 200 := by
+  · have hyR : y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j 200 := by
       change @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toDist y j < 200
       rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hρj]
       linarith only [hy, hρj]
@@ -134,7 +133,7 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
     set cy := (let c := F.circle.chart j hj;
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj); c.coord y)
     have h1 : ‖EuclideanSpace.single 0 (U y) - A ψy‖ < θ ^ 2 / 10000000 := by
-      rw [norm_single_sub_BCG7]
+      rw [norm_single_sub]
       exact hraw y (by linarith only [hy, hρj])
     have h2 : ‖A (ψy - cy)‖ ≤ ‖ψy - cy‖ := by
       calc ‖A (ψy - cy)‖ ≤ ‖A‖ * ‖ψy - cy‖ := A.le_opNorm _
@@ -150,8 +149,7 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
       _ ≤ ‖EuclideanSpace.single 0 (U y) - A ψy‖ + ‖A (ψy - cy)‖ := norm_add_le _ _
       _ < θ ^ 2 / 10000000 + γ := add_lt_add h1 (lt_of_le_of_lt h2 h3)
       _ ≤ θ := by linarith only [hγθ, hθ2, hθ]
-  ·
-    let c := F.circle.chart j hj
+  · let c := F.circle.chart j hj
     have hc := F.circle.chart_center j hj
     let cc : X → ℝ² := (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj); c.coord)
     have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j 10 := by
@@ -212,14 +210,14 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
           rw [inv_mul_lt_iff₀ hρj]
           linarith only [hy, hρj]
         exact ((hcm.contMDiffAt (hopen.mem_nhds hyR)).mdifferentiableAt (by simp))
-      exact norm_mvfderiv_le_of_lipschitz_rescale_BCG7 g hmetric isOpen_ball hyb hdiff
+      exact norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb hdiff
         (by linarith only [hγpos]) hρj hlip u
     have htest := Ad.test
     let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    exact @bcg02_differential_normalized_circle_BCG7 E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
+    exact @differential_normalized_circle E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) instC instM instS
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
@@ -229,8 +227,8 @@ theorem bcg02_circle_differential_of_split_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (h�
       hγpos.le (by positivity) hδN0 hρj.le hγθ le_rfl hβθ hδN hρθ hraw' htest hnc' hnU'
       (fun y hy w hw ℓ hℓ hℓ' => htay y hy w hw ℓ hℓ (by linarith only [hℓ'])) x hxR
 
-theorem bcg02_circle_value_real_BCG7 {θ : ℝ} (A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1)) (u : ℝ)
+theorem circle_value_real {θ : ℝ} (A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1)) (u : ℝ)
     (d : ℝ²) (h : ‖EuclideanSpace.single 0 u - A d‖ < θ) : |u - A d 0| < θ := by
-  rwa [norm_single_sub_BCG7] at h
+  rwa [norm_single_sub] at h
 
 end DifferentialGeometry.Geometry.Collapse

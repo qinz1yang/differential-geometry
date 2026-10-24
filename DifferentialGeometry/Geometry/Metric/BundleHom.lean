@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Bundle.OrthonormalFrame
+import DifferentialGeometry.Geometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
 import DifferentialGeometry.Geometry.Metric.BundlePullback
 import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
 import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology

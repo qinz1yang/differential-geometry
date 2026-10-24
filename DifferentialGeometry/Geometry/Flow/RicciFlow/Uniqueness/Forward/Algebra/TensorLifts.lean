@@ -16,7 +16,7 @@ open DifferentialGeometry.TensorMetric (raiseAt)
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff BigOperators Topology
+open scoped Manifold ContDiff BigOperators _root_.Topology
 
 section NormedBase
 

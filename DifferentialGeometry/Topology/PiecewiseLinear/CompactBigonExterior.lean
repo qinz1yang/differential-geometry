@@ -24,18 +24,18 @@ private theorem not_isBounded_image_homeomorph (Ψ : E3 ≃ₜ E3) {S : Set E3}
   exact ⟨Ψ x, subset_closure (mem_image_of_mem Ψ hx), Ψ.symm_apply_apply x⟩
 
 open Classical in
-theorem Section34CompactExterior.update_image_of_supported
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {fbl : Section34CompactSimplexIndex K 3 → Set E3}
-    (hext : Section34CompactExterior K K' h tgtV fbl)
-    (hmarkers : ∀ z : Section34CompactVertexIndex K K', h '' (z.1 : Set E3) ⊆ tgtV z)
-    {s : Section34CompactSimplexIndex K 3} {w v : Section34CompactVertexIndex K K'}
-    (hwi : Section34Incident w.1 s.1) (hvi : Section34Incident v.1 s.1)
+theorem CompactExterior.update_image_of_supported
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {fbl : CompactSimplexIndex K 3 → Set E3}
+    (hext : CompactExterior K K' h tgtV fbl)
+    (hmarkers : ∀ z : CompactVertexIndex K K', h '' (z.1 : Set E3) ⊆ tgtV z)
+    {s : CompactSimplexIndex K 3} {w v : CompactVertexIndex K K'}
+    (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (Ψ : E3 ≃ₜ E3) {O : Set E3} (hfix : EqOn Ψ id Oᶜ)
     (hV : Ψ '' (⋃ z, tgtV z) = ⋃ z, tgtV z)
     (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s')) :
-    Section34CompactExterior K K' h tgtV (Function.update fbl s (Ψ '' fbl s)) := by
+    CompactExterior K K' h tgtV (Function.update fbl s (Ψ '' fbl s)) := by
   let fbl' := Function.update fbl s (Ψ '' fbl s)
   have hO : Ψ '' O = O := image_eq_of_homeomorph_eqOn_compl_of_subset Ψ hfix Subset.rfl
   have hΨO : ∀ x, Ψ x ∈ O ↔ x ∈ O := by
@@ -57,18 +57,18 @@ theorem Section34CompactExterior.update_image_of_supported
     · subst s'
       simp [fbl']
     · simp [fbl', hs', hother s' hs']
-  have hverts : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
-      Ψ '' (⋃ (a : Section34CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2) =
-        ⋃ (a : Section34CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2 := by
+  have hverts : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
+      Ψ '' (⋃ (a : CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2) =
+        ⋃ (a : CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2 := by
     intro t hst
-    let Vt := ⋃ (a : Section34CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2
+    let Vt := ⋃ (a : CompactPatchIndex K K') (_ : a.1.1 = t), tgtV a.1.2
     have hpair : tgtV w ∪ tgtV v ⊆ Vt := by
       refine union_subset ?_ ?_
       · exact subset_iUnion₂
-          (s := fun (a : Section34CompactPatchIndex K K') (_ : a.1.1 = t) => tgtV a.1.2)
+          (s := fun (a : CompactPatchIndex K K') (_ : a.1.1 = t) => tgtV a.1.2)
           ⟨⟨t, w⟩, hwi.trans (convexHull_min hst (convex_convexHull ℝ _))⟩ rfl
       · exact subset_iUnion₂
-          (s := fun (a : Section34CompactPatchIndex K K') (_ : a.1.1 = t) => tgtV a.1.2)
+          (s := fun (a : CompactPatchIndex K K') (_ : a.1.1 = t) => tgtV a.1.2)
           ⟨⟨t, v⟩, hvi.trans (convexHull_min hst (convex_convexHull ℝ _))⟩ rfl
     have hsub : Vt ⊆ ⋃ z, tgtV z := by
       rintro x hx
@@ -91,12 +91,12 @@ theorem Section34CompactExterior.update_image_of_supported
         rw [Ψ.apply_symm_apply, hfix hxO]
         rfl
       rw [hxi]
-  have hobs : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+  have hobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       Ψ '' section34CompactTetraObstacle tgtV fbl t =
         section34CompactTetraObstacle tgtV fbl' t := by
     intro t hst
     simp only [section34CompactTetraObstacle, image_union, image_iUnion, hverts t hst, hface]
-  have hunchanged : ∀ t : Section34CompactSimplexIndex K 4, ¬ Section34Incident s.1 t.1 →
+  have hunchanged : ∀ t : CompactSimplexIndex K 4, ¬ Incident s.1 t.1 →
       section34CompactTetraObstacle tgtV fbl' t = section34CompactTetraObstacle tgtV fbl t := by
     intro t hst
     unfold section34CompactTetraObstacle
@@ -107,7 +107,7 @@ theorem Section34CompactExterior.update_image_of_supported
     simp [fbl', hne]
   intro t z hzt y hy
   have hunbounded := hext t z hzt y hy
-  by_cases hst : Section34Incident s.1 t.1
+  by_cases hst : Incident s.1 t.1
   · have hyobs : y ∈ (section34CompactTetraObstacle tgtV fbl t)ᶜ := by
       by_contra hyobs
       rw [connectedComponentIn_eq_empty hyobs] at hunbounded

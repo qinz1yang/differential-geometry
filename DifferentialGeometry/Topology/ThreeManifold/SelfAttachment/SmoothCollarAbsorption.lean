@@ -113,7 +113,7 @@ private theorem radial_first_core_mem (p : stretchedCollarInterior) (hp : 1 < co
       apply c.closedBall_subset_source
       rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)]
       exact (profile_mem p).2.le
-    have hxs := c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx)
+    have hxs := c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx)
     have hxval := c.chart.injOn hxs hsrc he
     have hnorm := mem_closedBall_zero_iff.mp hx
     rw [hxval, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)] at hnorm
@@ -122,7 +122,7 @@ private theorem radial_first_core_mem (p : stretchedCollarInterior) (hp : 1 < co
       ⟨collarStretch p.val.2 • p.val.1.val, by
         rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)]
         exact (profile_mem p).2.le, rfl⟩
-      ⟨x, Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx, he⟩
+      ⟨x, _root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx, he⟩
 
 private theorem lower_local_of_lt (p : stretchedCollarInterior) (hp : collarStretch p.val.2 < 1) :
     let _ := s.charts
@@ -413,13 +413,13 @@ private theorem radial_chart_mem_coreInterior (p : stretchedCollarInterior) :
   intro h
   rcases h with ⟨x, hx, he⟩ | ⟨x, hx, he⟩
   · have hxs := c.closedBall_subset_source
-      (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx)
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx)
     have hxval := c.chart.injOn hxs (c.closedBall_subset_source hball) he
     have hnorm := mem_closedBall_zero_iff.mp hx
     rw [hxval, BallChart.norm_radial p.val.1 hr] at hnorm
     exact (not_le.mpr p.property.2.1) hnorm
   · exact Set.disjoint_left.mp hcd ⟨_, hball, rfl⟩
-      ⟨x, Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx, he⟩
+      ⟨x, _root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx, he⟩
 
 def firstRadialInteriorMap (p : stretchedCollarInterior) : coreInterior c d :=
   ⟨c.chart (p.val.2 • p.val.1.val), radial_chart_mem_coreInterior c d hcd p⟩
@@ -517,7 +517,7 @@ theorem coreToBand_eventually_eq_coreInteriorInclusion
       IsClosed (e.chart '' Metric.closedBall 0 (7 / 4)) :=
     ((isCompact_closedBall (0 : E3) (7 / 4)).image_of_continuousOn
       (e.chart.contMDiffOn_toFun.continuousOn.mono (fun y hy =>
-        e.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hy)))).isClosed
+        e.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hy)))).isClosed
   have he : ∀ᶠ y : coreInterior c d in 𝓝 x,
       y.val ∈ (c.chart '' Metric.closedBall 0 (7 / 4) ∪
         d.chart '' Metric.closedBall 0 (7 / 4))ᶜ :=
@@ -552,7 +552,7 @@ private theorem exists_coreInterior_exterior :
     rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial z (by norm_num)]
   have hc : c.chart ((2 : ℝ) • z.val) ∉ c.chart '' Metric.closedBall 0 (7 / 4) := by
     rintro ⟨w, hw, heq⟩
-    have hw2 := Metric.closedBall_subset_closedBall (by norm_num : (7 / 4 : ℝ) ≤ 2) hw
+    have hw2 := _root_.Metric.closedBall_subset_closedBall (by norm_num : (7 / 4 : ℝ) ≤ 2) hw
     have hweq := c.chart.toPartialEquiv.injOn (c.closedBall_subset_source hw2)
       (c.closedBall_subset_source hz) heq
     rw [hweq, Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial z (by norm_num)] at hw
@@ -560,11 +560,11 @@ private theorem exists_coreInterior_exterior :
   have hd : c.chart ((2 : ℝ) • z.val) ∉ d.chart '' Metric.closedBall 0 (7 / 4) := by
     intro h
     exact Set.disjoint_left.mp hcd ⟨_, hz, rfl⟩
-      (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num)) h)
+      (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
   refine ⟨⟨c.chart ((2 : ℝ) • z.val), ?_⟩, hc, hd⟩
   rintro (h | h)
-  · exact hc (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num)) h)
-  · exact hd (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num)) h)
+  · exact hc (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
+  · exact hd (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
 
 variable (s : SmoothSelfAttachment c d hcd a)
 

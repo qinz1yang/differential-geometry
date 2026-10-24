@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -81,7 +82,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
         H.stageRegularizedLagrangian_last hfinal T, ?_⟩
       · intro t
         simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfinal]
-      · exact H.regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+      · exact H.regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
           first hfinal hu huv (by simpa only [H.stageEndTime_last] using hupper)
           hpast hscalar gamma hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
     | cast i =>

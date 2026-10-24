@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Es
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSlabUniformBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

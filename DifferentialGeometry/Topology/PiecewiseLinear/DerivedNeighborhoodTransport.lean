@@ -82,7 +82,7 @@ theorem IsGlueIso.barycentricSubdivision (h : IsGlueIso K K' φ ψ) :
       ((barycentricSubdivision_isSubdivision K').space_eq.subset hvBK')
 
 theorem IsGlueIso.secondDerived (h : IsGlueIso K K' φ ψ) :
-    IsGlueIso (secondDerived K) (secondDerived K')
+    IsGlueIso (PiecewiseLinear.secondDerived K) (PiecewiseLinear.secondDerived K')
       (simplicialMap
         (DifferentialGeometry.Topology.PiecewiseLinear.barycentricSubdivision K)
         (simplicialMap K φ))

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatumOrder
 import DifferentialGeometry.Geometry.Neck.ScalarCutReindex
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter

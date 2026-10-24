@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyLocalP6SD
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -67,13 +68,13 @@ theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
       Ctime' * (H.event j).incoming.flow.scalar τ x ^ 2 := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   let xm : (H.stage (H.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (H.stageMetric (H.activeStage τI) τI)
       (seedTrace.point (H.activeStage τI) (H.activeStage_mono hav)
@@ -82,9 +83,9 @@ theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq_P6L2 j hact τ _ xm _ x hs hxm).trans_le hd
+    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq_P6L2 j hact τ xm x hxm).symm
+    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
   have htv : H.time (H.activeStage τI) < (τI : ℝ) := by
     rw [hact]
     exact hτ1
@@ -254,7 +255,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_local_P6SD
   intro A Dd hA hDd
   subst hKh
   have hSD :=
-    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_P6SD hεle κ C1 C2 hκ Ctime Cgrad Cg
+    RetainedCoreHistory.slice_dichotomy_late_Cg_window_local hεle κ C1 C2 hκ Ctime Cgrad Cg
       (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
   choose Cbirth hCbirth hP using hSD
   have hPd := hP A Dd hA hDd
@@ -350,12 +351,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_local_P6SD
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -399,7 +400,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_local_P6SD
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local_P6SD
+theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -584,7 +585,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local_P6SD
   rw [sub_eq_add_neg, ← neg_div]
   linarith only [h1, hv]
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
+theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -733,8 +734,8 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3.{u}
-  have hsl := ObservedHistory.hsliceRC_lateHI_of_slice_data_local_P6SD hεle hκ hphi hCg hη₃ hLc htj
+    Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
+  have hsl := Topology.ObservedHistory.hsliceRC_lateHI_of_slice_data_local hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1
     hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
@@ -748,7 +749,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hUVC_of_selection_Cg_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -960,28 +961,28 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Cti
     linarith only [hvσ2, div_neg_of_neg_of_pos hσ₂ hRn]
   have hwinB : ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
-    obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
+    obtain ⟨e1, e2⟩ := window hRn hRw hvσ1 hτ le_rfl hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
       linarith only [le_max_right B 0]
-    obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1
+    obtain ⟨e1, e2⟩ := window (B := 0) (τ := v) hRn hRw hvσ1
       (by rw [zero_div, sub_zero]) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x hx hRx
-    exact (Kh n).witness_of_hgood_slab_Cg_P6LS3 (haT n) (hsT n) (has n) (seedTrace n) (y n) (R n)
+    exact (Kh n).witness_of_hgood_slab_Cg (haT n) (hsT n) (has n) (seedTrace n) (y n) (R n)
       (L n) (hgood n) j' v hv1 hv2 hwin0.1 hvσ hwin0.2 h1 h2 x
-      (seed_triangle_P6L3 (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
+      (seed_triangle (Kh n) j' v _ w x _ hRn hRw hL0 hRad hwseed hx) hRx.le
   · intro x hx v' hv' hBv' hRx ξ
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (Kh n).gradient_of_hgood_slab_Cg_P6LS3 hC2 (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).gradient_of_hgood_slab_Cg hC2 (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le ξ
   · have ha : (Tn n : ℝ) - r n ^ 2 / 2 ≤ v - B / ((Kh n).event j').incoming.flow.scalar v w :=
       (hroom n).trans (hwinB _ le_rfl).2
-    exact regionalKappa_of_closure_P6L3 (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
+    exact regionalKappa_of_closure (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
       hκn hdσ j' _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
@@ -1000,7 +1001,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Cti
     have h0 : (0 : ℝ) ≤ v' := ((Kh n).time_nonneg _).trans hv'.1.le
     let vI : Icc (0 : ℝ) (Kh n).horizon := ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (Kh n).activeStage vI = i.castSucc :=
-      (Kh n).activeStage_eq_of_slab_P6L3 i vI hv'.1.le hv'.2
+      (Kh n).activeStage_eq_of_slab i vI hv'.1.le hv'.2
     have h1' : (Kh n).activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (Kh n).activeStage_mono (show aSeed n ≤ vI from ha)
@@ -1009,7 +1010,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Cti
       (R n) (L n) (hgood n) i v' hv'.1 hv'.2 ha (hv'v.le.trans hvσ) hLτ h1' h2' _
       (hst' i first hf hij z hz Btr v' hv' hBv' hg hRx h1' h2') hRx.le
 
-theorem ObservedHistory.hbcadC_of_hclosC_local_P6SD
+theorem ObservedHistory.hbcadC_of_hclosC_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -1200,11 +1201,11 @@ theorem ObservedHistory.hbcadC_of_hclosC_local_P6SD
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  refine ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
+  refine Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_local
     (C1 := C1) (C2 := C2) (Cgrad := C2.toNNReal) hεle hκ hphi hCg htj recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC ?_
-  exact ObservedHistory.hUVC_of_selection_Cg_local_P6SD (Ctime' := Ctime') (Cg := Cg) hC2 Kh
+  exact Topology.ObservedHistory.hUVC_of_selection_Cg_local (Ctime' := Ctime') (Cg := Cg) hC2 Kh
     Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
     hstaySlC
 

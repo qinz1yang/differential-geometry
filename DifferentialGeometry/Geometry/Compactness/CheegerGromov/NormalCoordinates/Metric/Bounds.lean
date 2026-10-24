@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -131,12 +131,10 @@ structure NormalCoordMetricBounds
   metricC_nonneg : forall p : Nat, 0 <= metricC p
   radius : forall k : Nat, (X.obj k).M -> Real
   radius_pos : forall (k : Nat) (x : (X.obj k).M), 0 < radius k x
-
   metric_equiv :
     forall (k : Nat) (x : (X.obj k).M),
       NormalCoordMetricEquivOn (I := I) (X.obj k) x
         (Metric.ball (0 : E) (radius k x))
-
   metric_deriv :
     forall (k p : Nat) (x : (X.obj k).M),
       NormalCoordMetricDerivBound (I := I) (X.obj k) x

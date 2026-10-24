@@ -33,83 +33,13 @@ private theorem slit_map_closedBall {R : ℝ} (hR : 0 < R) :
   · rw [scaledSlitMap_eq_self_of_notMem hr.ne' hs]
     exact hz
 
-private theorem slit_composite_lipschitz_ball {Y : Type*} [PseudoEMetricSpace Y]
-    {f : ℂ → Y} {R : ℝ} (hR : 0 < R) {K : ℝ≥0}
-    (hf : LipschitzOnWith K f (Metric.closedBall (0 : ℂ) R))
-    (hpair : ∀ t ∈ Icc (0 : ℝ) (R / 8), f (t : ℂ) = f (-(t : ℂ))) :
-    ∃ C : ℝ≥0, LipschitzOnWith C (f ∘ scaledSlitMap (R / 4))
-      (Metric.closedBall (0 : ℂ) R) := by
-  classical
-  let r := R / 4
-  have hr : 0 < r := by dsimp [r]; linarith
-  have hsq : scaledSquare r ⊆ Metric.closedBall (0 : ℂ) R := by
-    intro z hz
-    have hn := slit_square_norm_le hr hz
-    simp only [Metric.mem_closedBall, dist_zero_right]
-    dsimp [r] at hn
-    linarith
-  have hp : ∀ t ∈ Icc (0 : ℝ) (r / 2), f (t : ℂ) = f (-(t : ℂ)) := by
-    intro t ht
-    apply hpair t
-    simpa only [r, div_div, show (4 : ℝ) * 2 = 8 by norm_num] using ht
-  obtain ⟨L, hL⟩ := lipschitzOnWith_comp_scaledSlitMap hr (hf.mono hsq) hp
-  let outer : Set ℂ := {z | r ≤ |z.re| ∨ r ≤ |z.im|}
-  have hsqClosed : IsClosed (scaledSquare r) := by
-    have heq : scaledSquare r = {z : ℂ | |z.re| ≤ r} ∩ {z : ℂ | |z.im| ≤ r} := by
-      ext z
-      exact slit_square_mem_iff hr z
-    rw [heq]
-    exact (isClosed_le Complex.continuous_re.abs continuous_const).inter
-      (isClosed_le Complex.continuous_im.abs continuous_const)
-  have houterClosed : IsClosed outer :=
-    (isClosed_le continuous_const Complex.continuous_re.abs).union
-      (isClosed_le continuous_const Complex.continuous_im.abs)
-  have houter (z : ℂ) (hz : z ∈ outer) : scaledSlitMap r z = z := by
-    by_cases hs : z ∈ scaledSquare r
-    · have hs' := (slit_square_mem_iff hr z).mp hs
-      apply scaledSlitMap_eq_self_on_outer hr
-      rcases hz with hz | hz
-      · exact Or.inl (le_antisymm hs'.1 hz)
-      · exact Or.inr (le_antisymm hs'.2 hz)
-    · exact scaledSlitMap_eq_self_of_notMem hr.ne' hs
-  let cells : Bool → Set ℂ := fun b => if b then outer else scaledSquare r
-  let constants : Bool → ℝ≥0 := fun b => if b then K else L
-  have hclosed : ∀ b, IsClosed ((Subtype.val : Metric.closedBall (0 : ℂ) R → ℂ) ⁻¹'
-      cells b) := by
-    intro b
-    cases b
-    · exact hsqClosed.preimage continuous_subtype_val
-    · exact houterClosed.preimage continuous_subtype_val
-  have hcover : ∀ z ∈ Metric.closedBall (0 : ℂ) R, ∃ b, z ∈ cells b := by
-    intro z _
-    by_cases hs : z ∈ scaledSquare r
-    · exact ⟨false, hs⟩
-    · refine ⟨true, ?_⟩
-      change r ≤ |z.re| ∨ r ≤ |z.im|
-      by_cases hx : |z.re| ≤ r
-      · exact Or.inr (le_of_lt (lt_of_not_ge (fun hy =>
-          hs ((slit_square_mem_iff hr z).mpr ⟨hx, hy⟩))))
-      · exact Or.inl (le_of_lt (lt_of_not_ge hx))
-  have hcellLip : ∀ b, LipschitzOnWith (constants b) (f ∘ scaledSlitMap r)
-      (Metric.closedBall (0 : ℂ) R ∩ cells b) := by
-    intro b
-    cases b
-    · exact hL.mono inter_subset_right
-    · intro z hz w hw
-      change edist (f (scaledSlitMap r z)) (f (scaledSlitMap r w)) ≤ _
-      rw [houter z hz.2, houter w hw.2]
-      exact hf hz.1 hw.1
-  exact ⟨Finset.univ.sup constants,
-    DifferentialGeometry.Analysis.lipschitzOnWith_of_finite_closed_cover
-      (convex_closedBall (0 : ℂ) R) cells hclosed hcover constants hcellLip⟩
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_actual_branch_slit_filling
+theorem exists_branch_slit_filling
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
       (L : ℝ≥0∞) * edist z w)
@@ -208,7 +138,7 @@ theorem exists_actual_branch_slit_filling
   have hpair' : ∀ t ∈ Icc (0 : ℝ) (R / 8), f (t : ℂ) = f (-(t : ℂ)) := by
     intro t ht
     exact hpair t ⟨ht.1, by linarith [ht.2]⟩
-  obtain ⟨Bq, hq⟩ := slit_composite_lipschitz_ball hR hf hpair'
+  obtain ⟨Bq, hq⟩ := DifferentialGeometry.Topology.Planar.lipschitzOnWith_comp_scaledSlitMap_closedBall hR hf hpair'
   have hmul : LipschitzWith ‖(R : ℂ)‖₊ (fun z : ℂ => (R : ℂ) * z) := by
     apply LipschitzWith.of_dist_le_mul
     intro z w

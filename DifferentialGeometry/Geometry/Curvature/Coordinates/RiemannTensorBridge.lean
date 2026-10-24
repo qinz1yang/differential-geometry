@@ -39,7 +39,7 @@ theorem metricRm04StandardAt_eq_chartRiemannCLM
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem rm04_eq_inner_riem
+theorem eq_inner_riem
     (g : SmoothRiemannianMetric I M) (x : M)
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
@@ -70,7 +70,7 @@ theorem metricScalarAt_eq_zero_of_metricRm04At_eq_zero
       riemannOp (LeviCivita (I := I) g) x u v w = 0 := by
     let R := riemannOp (LeviCivita (I := I) g) x u v w
     have hinner : g.inner x R R = 0 := by
-      rw [← DifferentialGeometry.rm04_eq_inner_riem (I := I) g x u v w R]
+      rw [← DifferentialGeometry.eq_inner_riem (I := I) g x u v w R]
       rw [metricRm04StandardAt_apply, hRm]
       rfl
     by_contra hR

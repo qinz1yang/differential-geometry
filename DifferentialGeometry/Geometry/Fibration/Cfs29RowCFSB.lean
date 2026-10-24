@@ -31,7 +31,7 @@ theorem starProjection_kerOrth_eq_zero_iff_CFSB {v : H →L[ℝ] ℝ} {w : H} :
     LinearMap.mem_ker]
   rfl
 
-theorem cfs29_scalar_step_CFSB {M A : Type*}
+theorem scalar_step {M A : Type*}
     (Q : Submodule ℝ H) (Pst : H → H) (hP : ∀ z, Pst z ∈ Q) (ψ : H → ℝ)
     (F f : M → H) (ρ : M → ℝ) (v : A → H →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ i, 0 < R i)
     (hsupport : ∀ i q, 0 < v i (Q.starProjection (F q)) →
@@ -68,21 +68,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem small_cutoff_eq_zero_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem small_cutoff_eq_zero (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (a : CGPMarkerIndex P.toLocalChartFamily) (p : X)
     (ha : ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ p / 16) :
     cgpMarkerCutoff P.toLocalChartFamily a p = 0 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, hσs, hσs1, -⟩ := C.std
-  have hdat := gafMarker_data_GAF7 P hΛ hΔ hLΛ hσs hσs1
+  have hdat := gafMarker_data P hΛ hΔ hLΛ hσs hσs1
   refine le_antisymm ?_ (hdat.1 a p)
   by_contra hpos
   have h := hdat.2.2 a p (lt_of_not_ge hpos)
   have hR := hρ (cgpMarkerCentre P.toLocalChartFamily a)
   linarith [h.2]
 
-theorem cfs29_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem small_marker_preservation (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (hloc : ∀ p, f p ∈ tsupport (gafStageCutoff_BAS P st) →
+    (hloc : ∀ p, f p ∈ tsupport (gafStageCutoff P st) →
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero st)
     (herr : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 3 * S st / 10 * ρ p)
@@ -96,29 +96,29 @@ theorem cfs29_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero st)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
-            ((C.slot st).map y)) (gafStageCutoff_BAS P st) (f p)) = 0 := by
+            ((C.slot st).map y)) (gafStageCutoff P st) (f p)) = 0 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, -, -, -⟩ := C.std
   obtain ⟨hnum, -⟩ := C.numbers
   obtain ⟨hΞ, hsg, hmo, -⟩ := hnum st
-  have hin' := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ st (C.sel st) (C.hsel st)
-  have hnear := gafStage_hnear_GAF4 P hΔ hΛ hLΛ st (C.sel st) (C.hsel st) hsg hΞ hmo (C.plane st)
-    (plane_le_ker_marker_BAS C st) (C.slot st).map
+  have hin' := gafStage_marker_inputs P hΔ hΛ hLΛ st (C.sel st) (C.hsel st)
+  have hnear := gafStage_hnear P hΔ hΛ hLΛ st (C.sel st) (C.hsel st) hsg hΞ hmo (C.plane st)
+    (plane_le_ker_marker C st) (C.slot st).map
     (fun x hx z hz => ((C.slot st).bounds x hx z hz).2.2.2)
-  have hsupp : ∀ p, gafStageCutoff_BAS P st (f p) ≠ 0 → f p ∈ tsupport (gafStageCutoff_BAS P st) :=
+  have hsupp : ∀ p, gafStageCutoff P st (f p) ≠ 0 → f p ∈ tsupport (gafStageCutoff P st) :=
     fun p hp => subset_tsupport _ hp
   intro p a _ ha
-  exact cfs29_scalar_step_CFSB (gafStageQ P.toLocalChartFamily P.zero st)
+  exact scalar_step (gafStageQ P.toLocalChartFamily P.zero st)
     (fun y => (gafStageQ P.toLocalChartFamily P.zero st).starProjection ((C.slot st).map y))
-    (fun z => Submodule.starProjection_apply_mem _ _) (gafStageCutoff_BAS P st)
+    (fun z => Submodule.starProjection_apply_mem _ _) (gafStageCutoff P st)
     (cgpGlobalMap P.toLocalChartFamily P.zero) f ρ
     (fun a => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a)) (fun _ => hρ _) hin'.2.1
     (fun q hq => hin'.2.2.1 q (hloc q (hsupp q hq))) (gafCloud P.toLocalChartFamily P.zero st)
     (C.sel st) hin'.2.2.2 hsg le_rfl (fun q hq => hloc q (hsupp q hq)) (fun q _ => herr q)
-    hnear hin'.1 (fun q b hb => hin q b (C.small_cutoff_eq_zero_CFSB b q hb) hb) p a ha
+    hnear hin'.1 (fun q b hb => hin q b (C.small_cutoff_eq_zero b q hb) hb) p a ha
 
-theorem cfs29_chain_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem chain (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∀ p (a : CGPMarkerIndex P.toLocalChartFamily),
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ p / 16 →
@@ -128,7 +128,7 @@ theorem cfs29_chain_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (C.g₂ p) = 0 ∧
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (C.E p) = 0 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, hσs, hσs1, -⟩ := C.std
-  have hdat := gafMarker_data_GAF7 P hΛ hΔ hLΛ hσs hσs1
+  have hdat := gafMarker_data P hΛ hΔ hLΛ hσs hσs1
   have hm := C.stage_small_markers
   intro p a h0 ha
   refine ⟨?_, hm.1 p a ha, hm.2.1 p a ha, hm.2.2 p a ha⟩

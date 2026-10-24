@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -116,7 +116,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff Manifold
 open CheegerGromovCompactness
 
@@ -237,7 +237,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff Manifold
 open CheegerGromovCompactness
 
@@ -456,7 +456,7 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
       ‖iteratedFDeriv Real p ((nc i k).metric (g (τ k))) z‖ ≤ C i p := by
     intro i p
     filter_upwards [hτ.tendsto_atTop.eventually (hjets i p)] with k hk
-    exact fun z hz => hk z (Metric.ball_subset_ball hbuffer hz)
+    exact fun z hz => hk z (_root_.Metric.ball_subset_ball hbuffer hz)
   obtain ⟨psi, Jinf, Jbarinf, hpsi, hlim⟩ :=
     NormalBallChart.exists_finite_transition_limit_subsequence_of_eventually_bounded
       (fun k => g (τ k)) (fun a : P => fun k => x a.1.1 (τ k))
@@ -467,11 +467,11 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
       (fun _ => Metric.ball (0 : E) (3 * ρ / 4))
       (fun _ => Metric.isOpen_ball) (fun _ => Metric.isOpen_ball)
       (fun _ => Metric.isOpen_ball) (fun _ => Metric.isOpen_ball)
-      (fun _ => Metric.ball_subset_ball hsub) (fun _ => Metric.ball_subset_ball hsub)
-      (fun _ _ => Metric.ball_subset_ball hbuffer)
-      (fun _ _ => Metric.ball_subset_ball hbuffer) hovl hovlrev hmap hmaprev
-      (fun a k z hz v => hequiv a.1.1 (τ k) z (Metric.ball_subset_ball hbuffer hz) v)
-      (fun a k z hz v => hequiv a.1.2 (τ k) z (Metric.ball_subset_ball hbuffer hz) v)
+      (fun _ => _root_.Metric.ball_subset_ball hsub) (fun _ => _root_.Metric.ball_subset_ball hsub)
+      (fun _ _ => _root_.Metric.ball_subset_ball hbuffer)
+      (fun _ _ => _root_.Metric.ball_subset_ball hbuffer) hovl hovlrev hmap hmaprev
+      (fun a k z hz v => hequiv a.1.1 (τ k) z (_root_.Metric.ball_subset_ball hbuffer hz) v)
+      (fun a k z hz v => hequiv a.1.2 (τ k) z (_root_.Metric.ball_subset_ball hbuffer hz) v)
       (fun a => C a.1.1) (fun a => C a.1.2) (fun a => hC a.1.1) (fun a => hC a.1.2)
       (fun a => hjetτ a.1.1) (fun a => hjetτ a.1.2)
   refine ⟨τ ∘ psi, hτ.comp hpsi, near, fun k => hclass (psi k), ?_, Jinf, Jbarinf, hlim⟩

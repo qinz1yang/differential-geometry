@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hdistW_of_firstExit_P6DW (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistW_of_firstExit (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -95,13 +95,13 @@ theorem ObservedHistory.hdistW_of_firstExit_P6DW (Kh : ℕ → ObservedHistory.{
     rw [e1] at h3
     rw [e2] at h4
     linarith
-  exact (Kh n).distW_transport_P6DW (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀ (hpin n)
+  exact (Kh n).distW_transport (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀ (hpin n)
     hvσ e he ((Kh n).activeStage_mono hav) ((Kh n).activeStage_mono (hvs.trans (hsT n)))
     ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))
     ((Kh n).activeStage_mono hvs) (y n) x tr (ENNReal.ofReal_toReal htop).symm
     ENNReal.toReal_nonneg hRn hC hrn hLn hx hvT hvσ' hv1 hσdom.2 hav' (hsT n) hRv (hn x hx)
 
-theorem ObservedHistory.hdistW_top_P6DW (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistW_top (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

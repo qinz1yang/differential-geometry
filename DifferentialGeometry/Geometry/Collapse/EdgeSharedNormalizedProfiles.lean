@@ -1,4 +1,25 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -189,14 +210,12 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     exact h
   refine ⟨hCOR, div_self hr.ne', hρR, hFLR, ?_, ?_, fun x hx => hgradR x (hCC hx), ?_, ?_, ?_, ?_,
     ?_⟩
-  ·
-    intro x
+  · intro x
     rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
       div_lt_iff₀ hr]
     have h := hval x
     linarith only [h]
-  ·
-    intro x y
+  · intro x y
     rw [hinfR, hinfR, hdR, div_eq_inv_mul, div_eq_inv_mul, ← mul_sub, ← mul_sub, ← mul_sub,
       abs_mul, abs_of_pos hri]
     have h := hdiff x y
@@ -204,13 +223,11 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
           (F y - @infDist M m.toPseudoMetricSpace y A)| ≤
         (ρ p)⁻¹ * (ε * @dist M m.toDist x y) := mul_le_mul_of_nonneg_left h hri.le
       _ = ε * ((ρ p)⁻¹ * @dist M m.toDist x y) := by ring
-  ·
-    intro x hx
+  · intro x hx
     have hxC := hCC hx
     obtain ⟨-, hq⟩ := hquot x hxC
     exact radialScaled_quotient_clause g hr (hFd x hxC) hq
-  ·
-    intro x hx hxA
+  · intro x hx hxA
     simp only [hη]
     apply hcore x
     · change @dist M m.toDist x p < 20 * (Δ * ρ p)

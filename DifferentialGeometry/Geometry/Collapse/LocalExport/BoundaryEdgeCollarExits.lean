@@ -33,9 +33,9 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_eligible_BC7C
       ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
   refine ⟨F.edgeB.centres_subset hj, fun x hx => ?_⟩
   have hd := dist_nonneg (x := x) (y := j)
-  exact F.toLocalPacketsOnBFR.edgeB_domain_no_three_BCG5 j hj x (by linarith)
+  exact F.toLocalPacketsOnBFR.edgeB_domain_no_three j hj x (by linarith)
 
-theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_BC7C
+theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1)
     {j : X} (hj : j ∈ F.edgeB.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -52,10 +52,10 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_BC7C
       |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ F.edgeB.smoothing x / ρ x) (hF2 : F.edgeB.smoothing x / ρ x ≤ 10 * Δ) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
-  F.edgeB.collar_two_stratum_BCG4 h3βc hβ2 hj hx hη hF1 hF2
+  F.edgeB.collar_two_stratum h3βc hβ2 hj hx hη hF1 hF2
     ((F.edgeB_collar_eligible_BC7C hj).2 x hx).2
 
-theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_BC7C
+theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ)
     {j : X} (hj : j ∈ F.edgeB.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -77,11 +77,11 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_BC7C
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
        ‖c.coord x‖ < 2 * (1 + γ)) ∧ F.circle.cutoff a x = 1 := by
   have hxU := ((F.edgeB_collar_eligible_BC7C hj).2 x hx).1
-  have h2 := F.edgeB_collar_twoStratum_BC7C h3βc hβ2 hj hx hη hF1 hF2
-  obtain ⟨a, ha, hsub, hxa, hc⟩ := F.toLocalPacketsOn.circle_chart_of_two_BCG4 hγ hxU h2
+  have h2 := F.edgeB_collar_twoStratum h3βc hβ2 hj hx hη hF1 hF2
+  obtain ⟨a, ha, hsub, hxa, hc⟩ := F.toLocalPacketsOn.circle_chart_of_two hγ hxU h2
   exact ⟨hxU, a, ha, hsub, hxa, hc, F.circle.plateau a ha x (mem_ball.mpr hxa)⟩
 
-theorem LocalPacketsOnBFRZ.edgeB_edp06Band_twoStratum_BC7C
+theorem LocalPacketsOnBFRZ.edgeB_edp06Band_twoStratum
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hΔ : 1 ≤ Δ) {h : ℝ}
     (hh : h ≤ 1 / 1000) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
@@ -99,10 +99,10 @@ theorem LocalPacketsOnBFRZ.edgeB_edp06Band_twoStratum_BC7C
       |c.coord x| < 401 / 100 * Δ)
     (ht : |F.edgeB.smoothing x / ρ x - 4 * Δ| < h) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 := by
-  obtain ⟨hη', hF1, hF2⟩ := edp06_band_mem_band_EDP6 hΔ hh hη ht
-  exact F.edgeB_collar_twoStratum_BC7C h3βc hβ2 hj hx hη' hF1 hF2
+  obtain ⟨hη', hF1, hF2⟩ := band_mem_band hΔ hh hη ht
+  exact F.edgeB_collar_twoStratum h3βc hβ2 hj hx hη' hF1 hF2
 
-theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_BC7C
+theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ)
     (hΔ : 1 ≤ Δ) {h : ℝ} (hh : h ≤ 1 / 1000) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
@@ -124,7 +124,7 @@ theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_BC7C
       (let c := F.circle.chart a ha
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
        ‖c.coord x‖ < 2 * (1 + γ)) ∧ F.circle.cutoff a x = 1 := by
-  obtain ⟨hη', hF1, hF2⟩ := edp06_band_mem_band_EDP6 hΔ hh hη ht
-  exact F.edgeB_collar_coveredByCircle_BC7C h3βc hβ2 hγ hj hx hη' hF1 hF2
+  obtain ⟨hη', hF1, hF2⟩ := band_mem_band hΔ hh hη ht
+  exact F.edgeB_collar_coveredByCircle h3βc hβ2 hγ hj hx hη' hF1 hF2
 
 end DifferentialGeometry.Geometry.Collapse

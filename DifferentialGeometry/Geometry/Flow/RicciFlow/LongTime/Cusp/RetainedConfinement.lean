@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
 import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,7 @@ section Top
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ cores) {s : ℝ}
+theorem range_subset_of_retained_bands (M : PrescribedCuspMeridianTop cores) {s : ℝ}
     (hs : M.exterior.start ≤ s) {ιb : Type*}
     (e : ιb → Set (postStage F.observation s).Carrier)
     (Nb : ιb → Set (postStage F.observation s).Carrier)
@@ -61,13 +62,13 @@ theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ co
       (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
         ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
       ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-        IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+        IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-        (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+        (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-        (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+        (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
           ((⟨Subtype.val, continuous_subtype_val⟩ :
           C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
           ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension
@@ -95,10 +96,10 @@ theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ co
         C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀ := by
   intro U G γU q hsm hMor hloc htr hW hint himm
   have hg := h6 U G γU q hsm hMor hloc htr hW hint himm
-  have hv := diskSmoothInterior_comp_val_IM6 (E := EuclideanSpace ℝ (Fin 3)) hMor.smoothInterior
-  refine confined_in_survivor_of_neck_exclusion_IM6 _ Nb Zb hUs hV hUV hsep hUK
+  have hv := diskSmoothInterior_comp_val (E := EuclideanSpace ℝ (Fin 3)) hMor.smoothInterior
+  refine confined_in_survivor_of_neck_exclusion _ Nb Zb hUs hV hUV hsep hUK
     (fun θ => hcrit _ (hγι θ) fun b =>
-      transported_not_mem_of_scalar_nonneg_IM6 M hs hneg e hslab θ b) htr fun b => ?_
+      transported_not_mem_of_scalar_nonneg M hs hneg e hslab θ b) htr fun b => ?_
   obtain ⟨c, hc, hN, hZ, hcl, hdz, hR⟩ := hband b
   have hS : ∀ p ∈ {p | p ∈ Nb b ∧ |Zb b p| < 20},
       0 ≤ metricScalarAt (postMetric F.observation s) p := by
@@ -106,13 +107,13 @@ theorem range_subset_of_retained_bands_WA2 (M : PrescribedCuspMeridianTop_CPQ co
     have h1 := hR p hp.1 hp.2
     rw [metricScalarAt_scaleMetric] at h1
     exact (mul_nonneg_iff_of_pos_left (inv_pos.mpr hc)).1 (by linarith)
-  exact not_mem_middle_sphere_of_stability_bound_NK (scaleMetric c hc (postMetric F.observation s))
+  exact not_mem_middle_sphere_of_stability_bound (scaleMetric c hc (postMetric F.observation s))
     hv hN hZ hcl hdz hR
-    (diskTrace_not_mem_of_weakTrace_IM6 htr fun θ =>
-      transported_not_mem_closure_of_scalar_nonneg_IM6 M hs hneg hS θ)
-    (ims05_radius_bound_scale_IM6 c hc _ hg (by norm_num))
+    (diskTrace_not_mem_of_weakTrace htr fun θ =>
+      transported_not_mem_closure_of_scalar_nonneg M hs hneg hS θ)
+    (radius_bound_scale c hc _ hg (by norm_num))
 
-theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores) (N : ℕ)
+theorem exists_retained_confinement (M : PrescribedCuspMeridianTop cores) (N : ℕ)
     (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.observation.history N) i p)
     (hcol : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
@@ -127,14 +128,14 @@ theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores
       ∀ (s : ℝ) (hs : M.exterior.start ≤ s) (hsJ : s ∈ J)
         (hact : (F.observation.history N).activeStage ⟨s, (hJh s hsJ).1, (hJh s hsJ).2⟩ =
           i.castSucc),
-        let e := sliceHomeo_SG2 F.observation N i s (hJh s hsJ).1 (hJh s hsJ).2 hact
+        let e := sliceHomeo F.observation N i s (hJh s hsJ).1 (hJh s hsJ).2 hact
         (∀ θ, M.transported s hs θ ∈
-          range (windowEmbed_SG F.observation N i.castSucc i.succ hFL J hJh hst s hsJ)) →
+          range (windowEmbed F.observation N i.castSucc i.succ hFL J hJh hst s hsJ)) →
         (∀ p ∈ cores.map M.model s (M.exterior.after_cores.trans hs) ''
           riemannianBallOf (cores.model M.model).metric (cores.model M.model).basepoint
             (cores.accuracy s)⁻¹, metricScalarAt (postMetric F.observation s) p < 0) →
         (∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
-          ∀ x ∈ e '' neckSlab_SG2 R b (Icc 0 50),
+          ∀ x ∈ e '' neckSlab R b (Icc 0 50),
             0 ≤ metricScalarAt (postMetric F.observation s) x) →
         (∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
           ∃ (Nb : Set (postStage F.observation s).Carrier)
@@ -146,7 +147,7 @@ theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores
               4 * (scaleMetric c hc (postMetric F.observation s)).inner x w w) ∧
           (∀ x ∈ Nb, |Zb x| < 20 →
             1 / 2 ≤ metricScalarAt (scaleMetric c hc (postMetric F.observation s)) x) ∧
-          e '' neckSlab_SG2 R b {50} ⊆ {x | x ∈ Nb ∧ Zb x = 0}) →
+          e '' neckSlab R b {50} ⊆ {x | x ∈ Nb ∧ Zb x = 0}) →
         (∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
           (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U) (q : C(closedDisk, U)),
           IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γU →
@@ -165,13 +166,13 @@ theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores
           (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
               ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension
@@ -197,14 +198,14 @@ theorem exists_retained_confinement_WA2 (M : PrescribedCuspMeridianTop_CPQ cores
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           range ((⟨Subtype.val, continuous_subtype_val⟩ :
             C(U, (postStage F.observation s).Carrier)).comp q) ⊆
-            windowEmbed_SG F.observation N i.castSucc i.succ hFL J hJh hst s hsJ ''
+            windowEmbed F.observation N i.castSucc i.succ hFL J hJh hst s hsJ ''
               interior KD := by
-  obtain ⟨KD, hKD, h⟩ := exists_window_separation_SG2 F.observation N i hFL J hJh hst R hcol
+  obtain ⟨KD, hKD, h⟩ := exists_window_separation F.observation N i hFL J hJh hst R hcol
   refine ⟨KD, hKD, ?_⟩
   intro s hs hsJ hact e hγι hneg hslab hband h6
   obtain ⟨Us, V, hUo, hVo, hUV, hUK, hsep, hcrit⟩ := h s hsJ hact
   choose Nb Zb c hc hN hZ hcl hdz hR hcut using hband
-  exact range_subset_of_retained_bands_WA2 M hs (fun b => e '' neckSlab_SG2 R b (Icc 0 50)) Nb Zb
+  exact range_subset_of_retained_bands M hs (fun b => e '' neckSlab R b (Icc 0 50)) Nb Zb
     hUo hVo hUV (fun x hx => hsep x fun b hb => hx b (hcut b hb)) hUK hcrit hγι hneg hslab
     (fun b => ⟨c b, hc b, hN b, hZ b, hcl b, hdz b, hR b⟩) h6
 

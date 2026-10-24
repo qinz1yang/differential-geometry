@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

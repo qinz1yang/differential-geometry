@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6A12TopV8FnActualS14CXW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,20 +15,20 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem a12EnhancedFull_of_v8_collar_actual_S14CXW_CHN (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → (Rn Γf ≤ pB.modelRadius ∧ mn Γf ≤ pB.modelOrder) →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
@@ -47,29 +49,29 @@ theorem a12EnhancedFull_of_v8_collar_actual_S14CXW_CHN (P : OrientedThreeStage.{
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ) (p6CtimeHN_CHN.{u} Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
+        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
+          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hp :
       ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
         (∀ Γ Γf, 0 < εP6 Γ Γf) ∧
-        ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-        Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} → ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-          (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-        (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
+        ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
+        Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} → ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
+          (T : BlockTower pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve),
+        (∀ j, BudgetCertificate pB.recenterConstant Γf.Ctime j (T.block j) (T.lookahead j)
           (T.request j)) →
-        SameConstructionRetentionSupplyPlus_C11GT6 T →
+        SameConstructionRetentionSupplyPlus T →
         ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-        DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q →
-        pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
-        2 ≤ pB.modelOrder → collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+          q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
+        DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q →
+        pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
+        2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
-        CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ) (p6CtimeHN_CHN.{u} Γ)) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_gaps_v8Collar_actual_S14CXW P g p6X1HN_CHN.{u} p6X2HN_CHN.{u}
-    p6CtimeHN_CHN.{u} Rn mn hspine hp
+        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
+          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ)) :
+    A12EnhancedFullConclusion P g :=
+  a12EnhancedFull_of_gaps_v8Collar P g extendedFirstCeilingTerm.{u} extendedSecondCeilingTerm.{u}
+    extendedTimeCeiling.{u} Rn mn hspine hp
 end DifferentialGeometry.RicciFlow.LongTime
 end V8Engine

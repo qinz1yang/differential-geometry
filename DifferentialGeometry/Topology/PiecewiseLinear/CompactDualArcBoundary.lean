@@ -15,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem compact_subset_of_incident (K : Geometry.SimplicialComplex ℝ E3)
     {s t : Finset E3} (hs : s ∈ K.faces) (ht : t ∈ K.faces)
-    (h : Section34Incident s t) : s ⊆ t := by
+    (h : Incident s t) : s ⊆ t := by
   intro v hv
   have hvK := K.down_closed hs (Finset.singleton_subset_iff.mpr hv)
     (Finset.singleton_nonempty v)
@@ -33,12 +33,12 @@ private theorem compact_edge_other_vertex (e : Finset E3) (hc : e.card = 2)
 
 open Classical in
 private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3)
-    (i : Section34CompactEdgeArcIndex K K) :
-    ∃ s f : Section34CompactSimplexIndex K 3, s ≠ f ∧
-      Section34Incident i.1.2.1 s.1 ∧ Section34Incident i.1.2.1 f.1 ∧
-      Section34Incident s.1 i.1.1.1 ∧ Section34Incident f.1 i.1.1.1 ∧
-      ∀ g : Section34CompactSimplexIndex K 3,
-        Section34Incident i.1.2.1 g.1 → Section34Incident g.1 i.1.1.1 → g = s ∨ g = f := by
+    (i : CompactEdgeArcIndex K K) :
+    ∃ s f : CompactSimplexIndex K 3, s ≠ f ∧
+      Incident i.1.2.1 s.1 ∧ Incident i.1.2.1 f.1 ∧
+      Incident s.1 i.1.1.1 ∧ Incident f.1 i.1.1.1 ∧
+      ∀ g : CompactSimplexIndex K 3,
+        Incident i.1.2.1 g.1 → Incident g.1 i.1.1.1 → g = s ∨ g = f := by
   let t := i.1.1
   let e := i.1.2
   have het : e.1 ⊆ t.1 := compact_subset_of_incident K e.2.1 t.2.1 i.2
@@ -55,9 +55,9 @@ private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3
   have hfv : insert v e.1 ⊆ t.1 := Finset.insert_subset_iff.mpr ⟨hvt, het⟩
   have hsc : (insert u e.1).card = 3 := by rw [Finset.card_insert_of_notMem hue, e.2.2.1]
   have hfc : (insert v e.1).card = 3 := by rw [Finset.card_insert_of_notMem hve, e.2.2.1]
-  let s : Section34CompactSimplexIndex K 3 :=
+  let s : CompactSimplexIndex K 3 :=
     ⟨insert u e.1, K.down_closed t.2.1 hsu (Finset.insert_nonempty _ _), hsc⟩
-  let f : Section34CompactSimplexIndex K 3 :=
+  let f : CompactSimplexIndex K 3 :=
     ⟨insert v e.1, K.down_closed t.2.1 hfv (Finset.insert_nonempty _ _), hfc⟩
   have hsf : s ≠ f := by
     intro h
@@ -66,7 +66,7 @@ private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3
     rcases Finset.mem_insert.mp humem with huv' | hue'
     · exact huv huv'
     · exact hue hue'
-  have hinc {a b : Finset E3} (hab : a ⊆ b) : Section34Incident a b :=
+  have hinc {a b : Finset E3} (hab : a ⊆ b) : Incident a b :=
     (Finset.coe_subset.mpr hab).trans (subset_convexHull ℝ _)
   refine ⟨s, f, hsf, hinc (Finset.subset_insert _ _), hinc (Finset.subset_insert _ _),
     hinc hsu, hinc hfv, ?_⟩
@@ -97,10 +97,10 @@ private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3
 open Classical in
 theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K) :
     compactDualCutBoundary M K hKM (.faceArc a) =
-      ⋃ (p : Section34CompactMarkIndex K K)
-        (_ : Section34CompactCutStep (.markedPoint p) (.faceArc a)),
+      ⋃ (p : CompactMarkIndex K K)
+        (_ : CompactCutStep (.markedPoint p) (.faceArc a)),
           compactDualCutCell M K hKM (.markedPoint p) := by
   obtain ⟨e, f, hef, hes, hfs, hwe, hwf, hall⟩ :=
     exists_section34CompactEdgeIndex_pair_of_incident (IsSubdivision.refl K)
@@ -120,10 +120,10 @@ theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
     apply hef
     apply Subtype.ext
     rw [heu, hfz, h]
-  let p : Section34CompactMarkIndex K K := ⟨(a.1.1, e), hes⟩
-  let q : Section34CompactMarkIndex K K := ⟨(a.1.1, f), hfs⟩
-  have hpstep : Section34CompactCutStep (.markedPoint p) (.faceArc a) := ⟨rfl, hwe⟩
-  have hqstep : Section34CompactCutStep (.markedPoint q) (.faceArc a) := ⟨rfl, hwf⟩
+  let p : CompactMarkIndex K K := ⟨(a.1.1, e), hes⟩
+  let q : CompactMarkIndex K K := ⟨(a.1.1, f), hfs⟩
+  have hpstep : CompactCutStep (.markedPoint p) (.faceArc a) := ⟨rfl, hwe⟩
+  have hqstep : CompactCutStep (.markedPoint q) (.faceArc a) := ⟨rfl, hwf⟩
   have hbd : compactDualCutBoundary M K hKM (.faceArc a) =
       compactDualCutCell M K hKM (.markedPoint p) ∪
         compactDualCutCell M K hKM (.markedPoint q) := by
@@ -139,7 +139,7 @@ theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
       (subset_iUnion₂_of_subset q hqstep subset_rfl)
   · refine iUnion₂_subset fun r hr => ?_
     change r.1.1 = a.1.1 ∧ a.1.2.1 ⊆ r.1.2.1 at hr
-    have hin : Section34Incident r.1.2.1 a.1.1.1 := by simpa only [hr.1] using r.2
+    have hin : Incident r.1.2.1 a.1.1.1 := by simpa only [hr.1] using r.2
     rcases hall r.1.2 hin hr.2 with he | hf
     · have hrp : r = p := Subtype.ext (Prod.ext hr.1 he)
       rw [hrp]
@@ -151,16 +151,16 @@ theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
 open Classical in
 theorem compactDualCutBoundary_edgeArc_eq_iUnion_markedPoint
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (i : Section34CompactEdgeArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (i : CompactEdgeArcIndex K K) :
     compactDualCutBoundary M K hKM (.edgeArc i) =
-      ⋃ (p : Section34CompactMarkIndex K K)
-        (_ : Section34CompactCutStep (.markedPoint p) (.edgeArc i)),
+      ⋃ (p : CompactMarkIndex K K)
+        (_ : CompactCutStep (.markedPoint p) (.edgeArc i)),
           compactDualCutCell M K hKM (.markedPoint p) := by
   obtain ⟨s, f, hsf, hes, hef, hst, hft, hall⟩ := compact_triangles_at_edge K i
-  let p : Section34CompactMarkIndex K K := ⟨(s, i.1.2), hes⟩
-  let q : Section34CompactMarkIndex K K := ⟨(f, i.1.2), hef⟩
-  have hpstep : Section34CompactCutStep (.markedPoint p) (.edgeArc i) := ⟨rfl, hst⟩
-  have hqstep : Section34CompactCutStep (.markedPoint q) (.edgeArc i) := ⟨rfl, hft⟩
+  let p : CompactMarkIndex K K := ⟨(s, i.1.2), hes⟩
+  let q : CompactMarkIndex K K := ⟨(f, i.1.2), hef⟩
+  have hpstep : CompactCutStep (.markedPoint p) (.edgeArc i) := ⟨rfl, hst⟩
+  have hqstep : CompactCutStep (.markedPoint q) (.edgeArc i) := ⟨rfl, hft⟩
   have hbd : compactDualCutBoundary M K hKM (.edgeArc i) =
       compactDualCutCell M K hKM (.markedPoint p) ∪
         compactDualCutCell M K hKM (.markedPoint q) := by
@@ -174,8 +174,8 @@ theorem compactDualCutBoundary_edgeArc_eq_iUnion_markedPoint
   · exact union_subset (subset_iUnion₂_of_subset p hpstep subset_rfl)
       (subset_iUnion₂_of_subset q hqstep subset_rfl)
   · refine iUnion₂_subset fun r hr => ?_
-    change r.1.2 = i.1.2 ∧ Section34Incident r.1.1.1 i.1.1.1 at hr
-    have hin : Section34Incident i.1.2.1 r.1.1.1 := by simpa only [hr.1] using r.2
+    change r.1.2 = i.1.2 ∧ Incident r.1.1.1 i.1.1.1 at hr
+    have hin : Incident i.1.2.1 r.1.1.1 := by simpa only [hr.1] using r.2
     rcases hall r.1.1 hin hr.2 with hs | hf
     · have hrp : r = p := Subtype.ext (Prod.ext hs hr.1)
       rw [hrp]

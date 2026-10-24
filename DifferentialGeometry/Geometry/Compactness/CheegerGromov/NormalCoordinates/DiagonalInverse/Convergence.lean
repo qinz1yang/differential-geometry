@@ -139,7 +139,7 @@ theorem HasDiagPairConvergence.congr_stage
     apply hforward.congr Metric.isOpen_ball
     · intro n z hz
       have hzStage : z ∈ Metric.ball (0 : E × E) qStage :=
-        Metric.ball_subset_ball hqInfStageReal.le hz
+        _root_.Metric.ball_subset_ball hqInfStageReal.le hz
       have hzSource : z ∈ (e n).source := by
         rw [(hnormal n).1]
         exact hzStage
@@ -170,7 +170,7 @@ theorem HasDiagPairConvergence.congr_stage
       Metric.ball 0 qInf := by
     intro z hz
     exact himage (Set.image_mono
-      (Metric.closedBall_subset_closedBall hdelta1lt0.le) hz)
+      (_root_.Metric.closedBall_subset_closedBall hdelta1lt0.le) hz)
   have hstageMap' : Filter.Eventually
       (fun n : Nat ↦ Set.MapsTo (e' n).symm
         (Metric.closedBall 0 delta1) (Metric.ball 0 qInf))
@@ -178,9 +178,9 @@ theorem HasDiagPairConvergence.congr_stage
     filter_upwards [hstageMap] with n hn
     intro w hw
     have hw0 : w ∈ Metric.closedBall (0 : E × E) delta0 :=
-      Metric.closedBall_subset_closedBall hdelta1lt0.le hw
+      _root_.Metric.closedBall_subset_closedBall hdelta1lt0.le hw
     have hwStage : w ∈ Metric.closedBall (0 : E × E) deltaStage :=
-      Metric.closedBall_subset_closedBall hdelta1ltStage.le hw
+      _root_.Metric.closedBall_subset_closedBall hdelta1ltStage.le hw
     have hwTarget : w ∈ (e n).target :=
       (hnormal n).2.2.2.1 hwStage
     rw [← (heq n).symm_eqOn_target hwTarget]
@@ -189,13 +189,13 @@ theorem HasDiagPairConvergence.congr_stage
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
     intro K hK hKU p
     exact hinv K hK
-      (hKU.trans (Metric.ball_subset_ball hdelta1lt0.le)) p
+      (hKU.trans (_root_.Metric.ball_subset_ball hdelta1lt0.le)) p
   have hinv' : MapCInfConvergenceOnCompacts (Metric.ball 0 delta1)
       (fun n ↦ ((e' n).symm : E × E → E × E)) eInf.symm := by
     apply hinvSmall.congr Metric.isOpen_ball
     · intro n w hw
       have hwStage : w ∈ Metric.closedBall (0 : E × E) deltaStage :=
-        Metric.closedBall_subset_closedBall hdelta1ltStage.le
+        _root_.Metric.closedBall_subset_closedBall hdelta1ltStage.le
           (Metric.ball_subset_closedBall hw)
       have hwTarget : w ∈ (e n).target :=
         (hnormal n).2.2.2.1 hwStage
@@ -241,13 +241,13 @@ theorem HasDiagPairConvergence.exists_inverse_convergence_radius
       Metric.ball (0 : E × E) delta0 ⊆ (e n).target := by
     intro n z hz
     exact (hnormal n).2.2.2.1
-      (Metric.closedBall_subset_closedBall hdeltaStage
+      (_root_.Metric.closedBall_subset_closedBall hdeltaStage
         (Metric.ball_subset_closedBall hz))
   have hInfTarget0 :
       Metric.ball (0 : E × E) delta0 ⊆ eInf.target := by
     intro z hz
     exact hInfTarget
-      (Metric.closedBall_subset_closedBall hdeltaInf
+      (_root_.Metric.closedBall_subset_closedBall hdeltaInf
         (Metric.ball_subset_closedBall hz))
   exact ⟨delta0, hdelta0,
     fun n ↦ (hnormal n).2.2.2.2.1.mono (hstageTarget n),
@@ -443,11 +443,11 @@ theorem exists_diagInv_convergence
       Metric.closedBall (0 : E × E) (min delta deltaInf) ⊆
         (e n).target := by
     intro n
-    exact (Metric.closedBall_subset_closedBall (min_le_left delta deltaInf)).trans
+    exact (_root_.Metric.closedBall_subset_closedBall (min_le_left delta deltaInf)).trans
       (hdiag n).2.2.2.1
   have htargetInf : Metric.closedBall (0 : E × E)
       (min delta deltaInf) ⊆ eInf.target :=
-    (Metric.closedBall_subset_closedBall (min_le_right delta deltaInf)).trans hInf_target
+    (_root_.Metric.closedBall_subset_closedBall (min_le_right delta deltaInf)).trans hInf_target
   have hInf_cd' : ContDiffOn Real ∞
       (eInf : E × E → E × E) (interior eInf.source) :=
     hInf_cd.mono interior_subset
@@ -455,7 +455,7 @@ theorem exists_diagInv_convergence
       (Metric.ball (0 : E × E) (min delta deltaInf)) :=
     hInf_symm_cd.mono <|
       Metric.ball_subset_closedBall.trans <|
-        (Metric.closedBall_subset_closedBall
+        (_root_.Metric.closedBall_subset_closedBall
           (min_le_right delta deltaInf)).trans hInf_target
   have hzero_source : (0 : E × E) ∈ eInf.source := by
     rw [hInf_source]

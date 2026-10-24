@@ -10,75 +10,75 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
-def extportGF_XPI : GlobalFaceFunctionsV2 extportRowsW_XPI :=
-  exists_globalFaces_XPI.some
+def extportGF : GlobalFaceFunctionsV2 extportRowsW :=
+  exists_globalFaces.some
 
-def extportPrepared_XPI : FC39PreparedV2 carrierW_XPI portsE_XPI :=
-  preparedOf_XPI extportGF_XPI
+def extportPrepared : PreparedGraphManifoldRows carrierW portsE :=
+  preparedOf extportGF
 
-def extportSafe_XPI : ProducerSafeNeighbourhoods extportRowsW_XPI :=
-  exists_safe_XPI.some
+def extportSafe : ProducerSafeNeighbourhoods extportRowsW :=
+  exists_safe.some
 
-def extportAdaptedG_XPI : AdaptedEdgeRimDataV2 extportPrepared_XPI extportSafe_XPI :=
-  extportAdapted_XPI extportGF_XPI extportSafe_XPI
+def extportAdaptedG : AdaptedEdgeRimDataV2 extportPrepared extportSafe :=
+  extportAdapted extportGF extportSafe
 
-def extportCertificate_XPI : StrongCertificate carrierW_XPI portsE_XPI :=
-  strongCertificateOfAdapted_GFIN extportPrepared_XPI extportSafe_XPI extportAdaptedG_XPI
+def extportCertificate : StrongCertificate carrierW portsE :=
+  strongCertificateOfAdapted extportPrepared extportSafe extportAdaptedG
 
-theorem extport_exists_strongCertificate_XPI : Nonempty (StrongCertificate carrierW_XPI portsE_XPI) :=
-  ⟨extportCertificate_XPI⟩
+theorem extport_exists_strongCertificate : Nonempty (StrongCertificate carrierW portsE) :=
+  ⟨extportCertificate⟩
 
-theorem exists_strongCertificate_of_globalFaces_XPI (GF : GlobalFaceFunctionsV2 extportRowsW_XPI)
-    (safe : ProducerSafeNeighbourhoods extportRowsW_XPI) :
-    Nonempty (StrongCertificate carrierW_XPI portsE_XPI) :=
-  strongCertificate_of_adapted_at_GFIN (preparedOf_XPI GF) safe (extportAdapted_XPI GF safe)
+theorem exists_strongCertificate_of_globalFaces (GF : GlobalFaceFunctionsV2 extportRowsW)
+    (safe : ProducerSafeNeighbourhoods extportRowsW) :
+    Nonempty (StrongCertificate carrierW portsE) :=
+  exists_rimProductCertificate_of_adapted_at (preparedOf GF) safe (extportAdapted GF safe)
 
-theorem extportCertificate_circ_XPI :
-    extportCertificate_XPI.1.circ = extportCirc_XPI extportGF_XPI :=
+theorem extportCertificate_circ :
+    extportCertificate.1.circ = extportCirc extportGF :=
   strongCertificateOfAdapted_GFIN_circ _ _ _
 
-theorem extportCertificate_base_XPI : extportCertificate_XPI.1.circ.Base = extportGF_XPI.base :=
+theorem extportCertificate_base : extportCertificate.1.circ.Base = extportGF.base :=
   rfl
 
-theorem extportCertificate_defining_XPI (l : Fin 2) (c : extportGF_XPI.base) :
-    extportCertificate_XPI.1.circ.defining l c = extportGF_XPI.fn (faceIdx_XPI extportGF_XPI l) c.val :=
+theorem extportCertificate_defining (l : Fin 2) (c : extportGF.base) :
+    extportCertificate.1.circ.defining l c = extportGF.fn (faceIdx extportGF l) c.val :=
   rfl
 
-theorem extportCertificate_faceOfDefining_XPI (l : Fin 2) :
-    (extportFaceLink_XPI extportGF_XPI).faceOfDefining l = circleFaceEquiv_XPI l :=
-  actualFace_faceIdx_XPI extportGF_XPI l
+theorem extportCertificate_faceOfDefining (l : Fin 2) :
+    (extportFaceLink extportGF).faceOfDefining l = circleFaceEquiv l :=
+  actualFace_faceIdx extportGF l
 
-theorem extportCertificate_counts_XPI :
-    extportCertificate_XPI.1.circ.definingCount = 2 ∧ extportCertificate_XPI.1.circ.cornerCount = 0 :=
+theorem extportCertificate_counts :
+    extportCertificate.1.circ.definingCount = 2 ∧ extportCertificate.1.circ.cornerCount = 0 :=
   ⟨rfl, rfl⟩
 
-theorem extportCertificate_region_XPI :
-    extportCertificate_XPI.1.circ.region = {x | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} :=
-  (extportCircLink_XPI extportGF_XPI).region_eq.trans extportCircle_region_XPI
+theorem extportCertificate_region :
+    extportCertificate.1.circ.region = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} :=
+  (extportCircLink extportGF).region_eq.trans extportCircle_region
 
-theorem extportCertificate_handles_XPI :
-    extportCertificate_XPI.1.handleCount = 0 ∧ extportCertificate_XPI.1.edgeCircleCount = 0 :=
+theorem extportCertificate_handles :
+    extportCertificate.1.handleCount = 0 ∧ extportCertificate.1.edgeCircleCount = 0 :=
   ⟨rfl, rfl⟩
 
-theorem extportCertificate_vertexCount_XPI : extportCertificate_XPI.1.vertexCount = 3 :=
-  vertexCount_XPI (exists_vertexLayer_portLayer_G1 extportRowsW_XPI).choose_spec.choose
+theorem extportCertificate_vertexCount : extportCertificate.1.vertexCount = 3 :=
+  vertexCount (exists_vertexLayer_portLayer extportRowsW).choose_spec.choose
 
-theorem extportCertificate_seams_faces_XPI :
-    extportCertificate_XPI.1.torusSeamCount = 1 ∧ extportCertificate_XPI.1.sphereSeamCount = 0 ∧
-      extportCertificate_XPI.1.faceCount = 6 := by
-  let hVO := exists_vertexLayer_portLayer_G1 extportRowsW_XPI
-  let hSF := exists_seams_faces_GSF extportRowsW_XPI hVO.choose hVO.choose_spec.choose
-    extportAdaptedG_XPI.circ hVO.choose_spec.choose_spec.choose
-    hVO.choose_spec.choose_spec.choose_spec extportSafe_XPI.shared extportSafe_XPI.shared_safe
-  exact ⟨torusSeamCount_XPI hSF.choose_spec.choose_spec.some,
-    sphereSeamCount_XPI hSF.choose_spec.choose_spec.some,
-    faceCount_XPI hSF.choose_spec.choose_spec.some⟩
+theorem extportCertificate_seams_faces :
+    extportCertificate.1.torusSeamCount = 1 ∧ extportCertificate.1.sphereSeamCount = 0 ∧
+      extportCertificate.1.faceCount = 6 := by
+  let hVO := exists_vertexLayer_portLayer extportRowsW
+  let hSF := exists_seams_faces extportRowsW hVO.choose hVO.choose_spec.choose
+    extportAdaptedG.circ hVO.choose_spec.choose_spec.choose
+    hVO.choose_spec.choose_spec.choose_spec extportSafe.shared extportSafe.shared_safe
+  exact ⟨torusSeamCount hSF.choose_spec.choose_spec.some,
+    sphereSeamCount hSF.choose_spec.choose_spec.some,
+    faceCount hSF.choose_spec.choose_spec.some⟩
 
-theorem extportCertificate_ports_XPI :
-    extportCertificate_XPI.1.externalOwner 0 ≠ extportCertificate_XPI.1.externalOwner 1 := by
-  let hVO := exists_vertexLayer_portLayer_G1 extportRowsW_XPI
+theorem extportCertificate_ports :
+    extportCertificate.1.externalOwner 0 ≠ extportCertificate.1.externalOwner 1 := by
+  let hVO := exists_vertexLayer_portLayer extportRowsW
   intro h
   have h2 := congrArg hVO.choose_spec.choose.index h
   change hVO.choose_spec.choose.index (hVO.choose_spec.choose_spec.choose.externalOwner 0) =
@@ -87,12 +87,12 @@ theorem extportCertificate_ports_XPI :
     hVO.choose_spec.choose_spec.choose_spec.owner_index] at h2
   simp at h2
 
-theorem arcFaceCount_eq_zero_of_handleCount_XPI {W : CompactCarrier} {n : ℕ} {E : BoundaryTori W n}
+theorem arcFaceCount_eq_zero_of_handleCount {W : CompactCarrier} {n : ℕ} {E : BoundaryTori W n}
     (D : DecompositionCertificate W E) (hH : D.handleCount = 0) : D.arcFaceCount = 0 := by
   by_contra hne
   exact (Fin.cast hH (D.arcEnd ⟨0, Nat.pos_of_ne_zero hne⟩ false).1).elim0
 
-theorem extportCertificate_arcFaceCount_XPI : extportCertificate_XPI.1.arcFaceCount = 0 :=
-  arcFaceCount_eq_zero_of_handleCount_XPI _ extportCertificate_handles_XPI.1
+theorem extportCertificate_arcFaceCount : extportCertificate.1.arcFaceCount = 0 :=
+  arcFaceCount_eq_zero_of_handleCount _ extportCertificate_handles.1
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

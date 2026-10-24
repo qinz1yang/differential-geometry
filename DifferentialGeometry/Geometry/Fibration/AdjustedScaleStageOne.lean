@@ -28,21 +28,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 local instance instMetricNC14SO_GAFS2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNC14SO_GAFS2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCC14SO_GAFS2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp01_value_arith_GAFS2 {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ * ρj)
+theorem value_arith {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ * ρj)
     (hp : |ρp - ρj| ≤ 10 * Λ * ρj) (hΛ : 0 ≤ Λ) (hΛ10 : 10 * Λ ≤ 1 / 4) (hρj : 0 < ρj) :
     |z - ρp| ≤ 80 / 3 * Λ * ρp := by
   have hlow : 3 / 4 * ρj ≤ ρp := by
@@ -57,7 +57,7 @@ theorem edp01_value_arith_GAFS2 {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ
         linarith
     _ = 80 / 3 * Λ * ρp := by ring
 
-theorem edp01_deriv_arith_GAFS2 {A w cw Λ ρj ρp sg L t : ℝ}
+theorem deriv_arith {A w cw Λ ρj ρp sg L t : ℝ}
     (hA : A ≤ 2 * cw * (10 * Λ * ρj) / (sg * ρp)) (hA0 : 0 ≤ A) (hw : w ≤ L * t) (hw0 : 0 ≤ w)
     (hcw : 0 ≤ cw) (hΛ : 0 ≤ Λ) (hsg : 0 < sg) (hρp : 0 < ρp) (hL : 0 ≤ L) (ht : 0 ≤ t)
     (hlow : 3 / 4 * ρj ≤ ρp) :
@@ -77,8 +77,8 @@ theorem edp01_deriv_arith_GAFS2 {A w cw Λ ρj ρp sg L t : ℝ}
     ring
   linarith
 
-theorem edp01_stage_one_zrho_step_GAFS2
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem stage_one_zrho_step
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -122,10 +122,10 @@ theorem edp01_stage_one_zrho_step_GAFS2
       ∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) zρ p v| ≤
         80 * cw * gafDerivativeBound / (3 * sg) * Λ * Real.sqrt (g.inner p v v) := by
   intro χ zρ p hp
-  obtain ⟨-, -, -, hsupp, -⟩ := edp01_cutoff_GAFS P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he
+  obtain ⟨-, -, -, hsupp, -⟩ := source_cutoff_derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he
     hT hσs hσs1 hσc hγc hεr
   obtain ⟨j, hpj, hηj⟩ := hsupp p hp
-  have hFall := gaf01_derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT
+  have hFall := derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT
     ⟨hσs, by linarith⟩ hσc hγc hεr
   have hℓF : ∀ q, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpScaleTag P.toLocalChartFamily P.zero)
@@ -136,7 +136,7 @@ theorem edp01_stage_one_zrho_step_GAFS2
     intro y hy
     have h := hsel y (gafCloud_subset_enlarged P.toLocalChartFamily P.zero (by linarith) 0 hy)
     rwa [show gafStageTags P.toLocalChartFamily P.zero 0 = Finset.univ from rfl,
-      cgpProjMap_univ_GAF] at h
+      cgpProjMap_univ] at h
   have hρsel : ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q ∈
       gafCloud P.toLocalChartFamily P.zero 0 →
       ρ (sel (cgpGlobalMap P.toLocalChartFamily P.zero q)) = ρ q := by
@@ -145,7 +145,7 @@ theorem edp01_stage_one_zrho_step_GAFS2
   have hp7 : p ∈ fc04Set P.toLocalChartFamily P.zero 7 := ⟨j, hpj, by linarith⟩
   have hx : cgpGlobalMap P.toLocalChartFamily P.zero p ∈
       gafCloud P.toLocalChartFamily P.zero 0 := by
-    rw [gafCloud_zero_GAF4]
+    rw [gafCloud_zero]
     exact ⟨p, hp7, rfl⟩
   have hρp := hρ p
   have hρj := hρ j.1
@@ -166,18 +166,18 @@ theorem edp01_stage_one_zrho_step_GAFS2
         10 * Λ * ρ j.1 := by
     intro i hi hmeet
     have hi' := hi
-    rw [gafCloud_zero_GAF4] at hi'
+    rw [gafCloud_zero] at hi'
     obtain ⟨q, hq, rfl⟩ := hi'
     rw [hρsel q hi, hρsel p hx] at hmeet
     rw [hℓF q]
-    exact (edp01_contributor_scale_GAFS P.toLocalChartPacketsR hΔ hΛ hsmall hεc hsg.le hsgε j hpj
+    exact (contributor_scale P.toLocalChartPacketsR hΔ hΛ hsmall hεc hsg.le hsgε j hpj
       (by linarith) (fc04Set_mono _ _ (by norm_num) hq) hmeet).1
   have hmn := hmean _ hx _ hzball
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpScaleTag P.toLocalChartFamily P.zero))
     (fun i hi _ => hscale i hi) (ρ j.1) (10 * Λ * ρ j.1) hβ
   have hpR : |ρ p - ρ j.1| ≤ 10 * Λ * ρ j.1 :=
-    abs_scale_sub_le_of_coord_GAFS P.toLocalChartPacketsR hΛ j hpj (by linarith)
+    abs_scale_sub_le_of_coord P.toLocalChartPacketsR hΛ j hpj (by linarith)
   have hΛ10 : 10 * Λ ≤ 1 / 4 := by nlinarith
   have hlow : 3 / 4 * ρ j.1 ≤ ρ p := by
     have := (abs_le.mp hpR).1
@@ -196,7 +196,7 @@ theorem edp01_stage_one_zrho_step_GAFS2
   have hzeq : zρ = (fun y => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpScaleTag P.toLocalChartFamily P.zero) (a y)) ∘
       cgpGlobalMap P.toLocalChartFamily P.zero := rfl
-  refine ⟨?_, edp01_value_arith_GAFS2 hmn.1 hpR hΛ hΛ10 hρj, fun v => ?_⟩
+  refine ⟨?_, value_arith hmn.1 hpR hΛ hΛ10 hρj, fun v => ?_⟩
   · rw [hzeq]
     exact hΨ.comp_mdifferentiableAt hFm
   · have hchain : mvfderiv 𝓘(ℝ, E3) zρ p v =
@@ -205,7 +205,7 @@ theorem edp01_stage_one_zrho_step_GAFS2
           (cgpGlobalMap P.toLocalChartFamily P.zero p)
           (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p v) := by
       rw [hzeq]
-      exact mvfderiv_comp_apply_of_differentiableAt_GAF3 hFm hΨ v
+      exact mvfderiv_comp_apply_of_differentiableAt hFm hΨ v
     have hcomp : fderiv ℝ
         (fun y => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (cgpScaleTag P.toLocalChartFamily P.zero) (a y))
@@ -220,7 +220,7 @@ theorem edp01_stage_one_zrho_step_GAFS2
     have hd' := hmn.2
     rw [hrx] at hd'
     refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
-    exact edp01_deriv_arith_GAFS2 hd' (norm_nonneg _) (hFall.2 p v) (norm_nonneg _) hcw hΛ hsg hρp
+    exact deriv_arith hd' (norm_nonneg _) (hFall.2 p v) (norm_nonneg _) hcw hΛ hsg hρp
       (le_trans zero_le_one one_le_gafDerivativeBound) (Real.sqrt_nonneg _) hlow
 
 end DifferentialGeometry.Geometry.Collapse

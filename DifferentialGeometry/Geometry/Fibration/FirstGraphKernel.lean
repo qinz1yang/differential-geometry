@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {κ : Type*} [Fi
   {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)]
 
 omit [Fintype κ] in
-theorem fderiv_orthogonalBlocks_apply_KA6 [Finite κ] {φ : ∀ t, E → V t}
+theorem fderiv_orthogonalBlocks_apply [Finite κ] {φ : ∀ t, E → V t}
     (hφ : ∀ t, Differentiable ℝ (φ t)) (a x : E) (t : κ) :
     fderiv ℝ (orthogonalBlocks φ) a x t = fderiv ℝ (φ t) a x := by
   have := Fintype.ofFinite κ
@@ -34,7 +34,7 @@ theorem fderiv_orthogonalBlocks_apply_KA6 [Finite κ] {φ : ∀ t, E → V t}
   rw [h.fderiv]
   rfl
 
-theorem orthogonalBlocks_support_bounds_KA6 {φ : ∀ t, E → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t))
+theorem orthogonalBlocks_support_bounds {φ : ∀ t, E → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t))
     (s : Finset κ) {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
     (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
     (h2 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (fderiv ℝ (φ t)) a‖ ≤ B) (a : E) :
@@ -53,7 +53,7 @@ theorem orthogonalBlocks_support_bounds_KA6 {φ : ∀ t, E → V t} (hφ : ∀ t
     have hfun : (Cπ ∘ fderiv ℝ (orthogonalBlocks φ)) = fderiv ℝ (φ t) := by
       funext b
       refine ContinuousLinearMap.ext fun z => ?_
-      exact fderiv_orthogonalBlocks_apply_KA6 hφd b z t
+      exact fderiv_orthogonalBlocks_apply hφd b z t
     have h := Cπ.hasFDerivAt.comp a (hDΦ a).hasFDerivAt
     rw [hfun] at h
     rw [h.fderiv]
@@ -70,10 +70,10 @@ theorem orthogonalBlocks_support_bounds_KA6 {φ : ∀ t, E → V t} (hφ : ∀ t
   constructor
   · refine ContinuousLinearMap.norm_le_sqrt_active_blocks _ s hB (fun x t ht => ?_)
       (fun x t ht => ?_)
-    · rw [fderiv_orthogonalBlocks_apply_KA6 hφd]
+    · rw [fderiv_orthogonalBlocks_apply hφd]
       exact ((fderiv ℝ (φ t) a).le_opNorm x).trans
         (mul_le_mul_of_nonneg_right (h1 t ht a) (norm_nonneg x))
-    · rw [fderiv_orthogonalBlocks_apply_KA6 hφd, hzero1 t ht a]
+    · rw [fderiv_orthogonalBlocks_apply hφd, hzero1 t ht a]
       rfl
   · refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
     have hBx : 0 ≤ B * ‖x‖ := mul_nonneg hB (norm_nonneg x)
@@ -96,7 +96,7 @@ section Compositions
 variable {E F' G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F']
   [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem affine_comp_bounds_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (hB : 0 ≤ B)
+theorem affine_comp_bounds {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
     (A : E →L[ℝ] F') (hA : ‖A‖ ≤ c) (y₀ : F') (a : E) :
     ‖fderiv ℝ (fun a => W (A a + y₀)) a‖ ≤ c * B ∧
@@ -128,7 +128,7 @@ theorem affine_comp_bounds_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ
           mul_le_mul (h2 _) hA2 (sq_nonneg _) hB
       _ = c ^ 2 * B := mul_comm _ _
 
-theorem clm_comp_bounds_KA6 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem clm_comp_derivative_bounds {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : E → G} (hh : ContDiff ℝ 2 h) {B : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : E) :
     ‖fderiv ℝ (L ∘ h) a‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ (L ∘ h)) a‖ ≤ B := by
@@ -151,7 +151,7 @@ theorem clm_comp_bounds_KA6 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ 
     rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
     exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
-theorem comp_c1_pointwise_KA6 {W : F' → G} (hW : ContDiff ℝ 2 W) {A₁ A₂ ε L ν : ℝ}
+theorem comp_c1_pointwise {W : F' → G} (hW : ContDiff ℝ 2 W) {A₁ A₂ ε L ν : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ A₂)
     (y₁ y₂ d₁ d₂ : F') (hy : ‖y₁ - y₂‖ ≤ ε) (hd : ‖d₁ - d₂‖ ≤ ε * ν) (hd₂ : ‖d₂‖ ≤ L * ν) :
     ‖W y₁ - W y₂‖ ≤ A₁ * ε ∧
@@ -186,15 +186,15 @@ end Compositions
 
 section Profiles
 
-theorem exists_circleBump_bounds_KA6 : ∃ P : ℝ, 1 ≤ P ∧
-    ∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ P ∧
-      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) v‖ ≤ P := by
-  have hsm : ContDiff ℝ ∞ (circleCutoffBump_LC87 : ℝ² → ℝ) := circleCutoffBump_LC87.contDiff
-  have hcs : HasCompactSupport (circleCutoffBump_LC87 : ℝ² → ℝ) :=
-    circleCutoffBump_LC87.hasCompactSupport
-  have hD : ContDiff ℝ 1 (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) :=
+theorem exists_circleBump_bounds : ∃ P : ℝ, 1 ≤ P ∧
+    ∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v‖ ≤ P ∧
+      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) v‖ ≤ P := by
+  have hsm : ContDiff ℝ ∞ (circleCutoffBump : ℝ² → ℝ) := circleCutoffBump.contDiff
+  have hcs : HasCompactSupport (circleCutoffBump : ℝ² → ℝ) :=
+    circleCutoffBump.hasCompactSupport
+  have hD : ContDiff ℝ 1 (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
     hsm.fderiv_right (by simp)
-  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ))) :=
+  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ))) :=
     hD.fderiv_right (by simp)
   obtain ⟨A, hA⟩ := hD.continuous.norm.bddAbove_range_of_hasCompactSupport
     (hcs.fderiv (𝕜 := ℝ)).norm
@@ -206,11 +206,11 @@ theorem exists_circleBump_bounds_KA6 : ∃ P : ℝ, 1 ≤ P ∧
 
 theorem exists_tcpProfileBound : ∃ P : ℝ, 1 ≤ P ∧ sgpProfileBound ≤ P ∧
     zeroProfileBound ≤ P ∧
-    (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ P ∧
-      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) v‖ ≤ P) ∧
+    (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v‖ ≤ P ∧
+      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) v‖ ≤ P) ∧
     ∀ f ∈ ({edgeCoordinateProfile, edgeHeightProfile, cgpEdgeH, edgeSumProfile} :
       Set (ℝ → ℝ)), (∀ x, ‖fderiv ℝ f x‖ ≤ P) ∧ ∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ P := by
-  obtain ⟨Pc, hPc, hc⟩ := exists_circleBump_bounds_KA6
+  obtain ⟨Pc, hPc, hc⟩ := exists_circleBump_bounds
   obtain ⟨Ph, hPh, hDh, hDDh⟩ := exists_derivative_bounds_of_constant_tails (a := 1 / 5)
     (b := 9) (cgpEdgeH_contDiff.of_le (by simp) : ContDiff ℝ 2 cgpEdgeH)
     (fun x hx => cgpEdgeH_eq_zero_of_le hx) (fun x hx => cgpEdgeH_eq_zero_of_ge hx)
@@ -237,8 +237,8 @@ def tcpProfileBound : ℝ := Classical.choose exists_tcpProfileBound
 
 theorem tcpProfileBound_spec : 1 ≤ tcpProfileBound ∧ sgpProfileBound ≤ tcpProfileBound ∧
     zeroProfileBound ≤ tcpProfileBound ∧
-    (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v‖ ≤ tcpProfileBound ∧
-      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) v‖ ≤ tcpProfileBound) ∧
+    (∀ v : ℝ², ‖fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v‖ ≤ tcpProfileBound ∧
+      ‖fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) v‖ ≤ tcpProfileBound) ∧
     ∀ f ∈ ({edgeCoordinateProfile, edgeHeightProfile, cgpEdgeH, edgeSumProfile} :
       Set (ℝ → ℝ)), (∀ x, ‖fderiv ℝ f x‖ ≤ tcpProfileBound) ∧
         ∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ tcpProfileBound :=

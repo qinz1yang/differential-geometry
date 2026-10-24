@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardControl
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,10 +19,6 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RoundComponent)
 
 universe u v
-
-private instance roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 theorem constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree :
     constantPositiveSectionalCurvatureMetric
@@ -38,44 +37,6 @@ theorem constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree :
     DifferentialGeometry.Geometry.roundMetric_sec_value]
   field_simp [ne_of_gt hden]
 
-theorem constantPositiveSectionalCurvatureMetric_pullback
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N)
-    (hg : constantPositiveSectionalCurvatureMetric g)
-    (Φ : Diffeomorph ThreeModel ThreeModel M N ∞) :
-    constantPositiveSectionalCurvatureMetric (Diffeomorph.pullbackMetric g Φ) := by
-  obtain ⟨κ, hκ, hsec⟩ := (constantPositiveSectionalCurvatureMetric_iff g).1 hg
-  apply (constantPositiveSectionalCurvatureMetric_iff _).2
-  refine ⟨κ, hκ, fun x v w hLI => ?_⟩
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullback
-    (I := ThreeModel) (g := g) (Φ := Φ) (x := x) (v := v) (w := w)]
-  refine hsec (Φ x) _ _ ?_
-  let e := Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
-  have hcle : (e : TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel (Φ x)) =
-      mfderiv ThreeModel ThreeModel (Φ : M → N) x :=
-    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) _
-  have hA : LinearIndependent ℝ ![e v, e w] := by
-    have h := hLI.map' e.toLinearMap (by
-      rw [LinearMap.ker_eq_bot]
-      exact e.injective)
-    have hfun : (fun i : Fin 2 =>
-        (e : TangentSpace ThreeModel x → TangentSpace ThreeModel (Φ x)) (![v, w] i)) =
-        ![e v, e w] := by
-      funext i
-      fin_cases i <;> rfl
-    have h' : LinearIndependent ℝ (fun i : Fin 2 =>
-        (e : TangentSpace ThreeModel x → TangentSpace ThreeModel (Φ x)) (![v, w] i)) := h
-    rwa [hfun] at h'
-  have hv : e v = mfderiv ThreeModel ThreeModel (Φ : M → N) x v :=
-    congrArg (fun f : TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel (Φ x) => f v) hcle
-  have hw : e w = mfderiv ThreeModel ThreeModel (Φ : M → N) x w :=
-    congrArg (fun f : TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel (Φ x) => f w) hcle
-  rwa [show ![e v, e w] = ![(mfderiv ThreeModel ThreeModel (Φ : M → N) x) v,
-      (mfderiv ThreeModel ThreeModel (Φ : M → N) x) w] by rw [hv, hw]] at hA
-
 theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (e : Diffeomorph ThreeModel ThreeModel M.Carrier
@@ -86,30 +47,6 @@ theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
     constantPositiveSectionalCurvatureMetric_pullback
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
       constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree e⟩
-
-private noncomputable def diffeomorphOfPartialDiffeomorphUniv
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
-    (Φ : PartialDiffeomorph I I M N ∞)
-    (hs : Φ.source = Set.univ) (ht : Φ.target = Set.univ) :
-    Diffeomorph I I M N ∞ where
-  toEquiv :=
-    { toFun := Φ
-      invFun := Φ.symm
-      left_inv := fun x => Φ.left_inv' (by rw [hs]; exact Set.mem_univ x)
-      right_inv := fun y => Φ.right_inv' (by rw [ht]; exact Set.mem_univ y) }
-  contMDiff_toFun := by
-    have h : ContMDiff I I ∞ (⇑Φ) := by
-      rw [← contMDiffOn_univ, ← hs]
-      exact Φ.contMDiffOn_toFun
-    simpa using h
-  contMDiff_invFun := by
-    have h : ContMDiff I I ∞ (⇑Φ.symm) := by
-      rw [← contMDiffOn_univ, ← ht]
-      exact Φ.contMDiffOn_invFun
-    simpa using h
 
 theorem admitsConstantPositiveSectionalCurvature_of_roundComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)

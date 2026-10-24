@@ -20,147 +20,147 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def cuspInterior_C4 : Opens CuspHalfSpace :=
+def cuspInterior : Opens CuspHalfSpace :=
   ⟨{p | 0 < p.2.val 0 ∧ p.2.val 0 < 100},
     (isOpen_lt continuous_const ((EuclideanSpace.proj 0).continuous.comp
       (continuous_subtype_val.comp continuous_snd))).inter
     (isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
       (continuous_subtype_val.comp continuous_snd)) continuous_const)⟩
 
-theorem cuspInterior_subset_C4 {p : CuspHalfSpace} (hp : p ∈ cuspInterior_C4) :
+theorem cuspInterior_subset {p : CuspHalfSpace} (hp : p ∈ cuspInterior) :
     p ∈ cuspDomain := hp.2
 
-instance sigmaCompact_halfSpace_C4 : SigmaCompactSpace (EuclideanHalfSpace 1) :=
+instance sigmaCompact_halfSpace : SigmaCompactSpace (EuclideanHalfSpace 1) :=
   _root_.EuclideanHalfSpace.sigmaCompactSpace 1
 
-instance t2_halfSpace_C4 : T2Space (EuclideanHalfSpace 1) :=
+instance t2_halfSpace : T2Space (EuclideanHalfSpace 1) :=
   _root_.EuclideanHalfSpace.t2Space 1
 
-instance sigmaCompact_cuspInterior_C4 : SigmaCompactSpace cuspInterior_C4 :=
+instance sigmaCompact_cuspInterior : SigmaCompactSpace cuspInterior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel cuspInterior_C4.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel cuspInterior.isOpen)
 
 section Interior
 
 variable {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbolicModel.{u}}
   (T : HyperbolicTruncation H) (i : Fin T.count)
 
-theorem cuspMap_immersion_C4 (x : CuspHalfSpace) :
+theorem cuspMap_immersion (x : CuspHalfSpace) :
     Function.Injective (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) x) :=
   ((T.cuspEmbedding i).isImmersion.isImmersionAt x).mfderiv_injective (by simp)
 
-theorem finrank_cusp_C4 : Module.finrank ℝ
+theorem finrank_cusp : Module.finrank ℝ
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
   simp [Module.finrank_prod]
 
-def cuspInteriorMap_C4 : cuspInterior_C4 → H.Carrier := fun x => T.cuspMap i x
+def cuspInteriorMap : cuspInterior → H.Carrier := fun x => T.cuspMap i x
 
-theorem contMDiff_cuspInteriorMap_C4 :
-    ContMDiff halfCollarModel (𝓡 3) ∞ (cuspInteriorMap_C4 T i) :=
+theorem contMDiff_cuspInteriorMap :
+    ContMDiff halfCollarModel (𝓡 3) ∞ (cuspInteriorMap T i) :=
   (T.cuspEmbedding i).contMDiff.comp
-    (contMDiff_subtype_val (I := halfCollarModel) (U := cuspInterior_C4))
+    (contMDiff_subtype_val (I := halfCollarModel) (U := cuspInterior))
 
-theorem mfderiv_cuspInteriorMap_C4 (x : cuspInterior_C4) (v : TangentSpace halfCollarModel x) :
-    mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap_C4 T i) x v =
+theorem mfderiv_cuspInteriorMap (x : cuspInterior) (v : TangentSpace halfCollarModel x) :
+    mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap T i) x v =
       mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (x : CuspHalfSpace) v :=
-  mfderiv_comp_val_C4 (T.cuspMap i) cuspInterior_C4 (T.cuspEmbedding i).contMDiff.contMDiffOn x v
+  mfderiv_comp_val (T.cuspMap i) cuspInterior (T.cuspEmbedding i).contMDiff.contMDiffOn x v
 
-theorem cuspInteriorMap_immersion_C4 (x : cuspInterior_C4) :
-    Function.Injective (mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap_C4 T i) x) := by
+theorem cuspInteriorMap_immersion (x : cuspInterior) :
+    Function.Injective (mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap T i) x) := by
   intro v w h
-  exact cuspMap_immersion_C4 T i x
-    ((mfderiv_cuspInteriorMap_C4 T i x v).symm.trans (h.trans (mfderiv_cuspInteriorMap_C4 T i x w)))
+  exact cuspMap_immersion T i x
+    ((mfderiv_cuspInteriorMap T i x v).symm.trans (h.trans (mfderiv_cuspInteriorMap T i x w)))
 
-theorem cuspInteriorMap_injective_C4 : Function.Injective (cuspInteriorMap_C4 T i) :=
+theorem cuspInteriorMap_injective : Function.Injective (cuspInteriorMap T i) :=
   fun _ _ h => Subtype.ext ((T.cuspEmbedding i).isEmbedding.injective h)
 
-theorem isLocalDiffeomorph_cuspInterior_C4 :
-    IsLocalDiffeomorph halfCollarModel (𝓡 3) ∞ (cuspInteriorMap_C4 T i) := fun x =>
+theorem isLocalDiffeomorph_cuspInterior :
+    IsLocalDiffeomorph halfCollarModel (𝓡 3) ∞ (cuspInteriorMap T i) := fun x =>
   isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
-    (contMDiff_cuspInteriorMap_C4 T i)
-    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior_C4 x.2.1))
-    (finrank_cusp_C4) (cuspInteriorMap_immersion_C4 T i x)
+    (contMDiff_cuspInteriorMap T i)
+    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior x.2.1))
+    (finrank_cusp) (cuspInteriorMap_immersion T i x)
 
-def cuspInteriorDiffeo_C4 :
-    cuspInterior_C4 ≃ₘ⟮halfCollarModel, 𝓡 3⟯ (isLocalDiffeomorph_cuspInterior_C4 T i).image :=
-  diffeomorphOntoImage (cuspInteriorMap_C4 T i) (isLocalDiffeomorph_cuspInterior_C4 T i)
-    (cuspInteriorMap_injective_C4 T i)
+def cuspInteriorDiffeo :
+    cuspInterior ≃ₘ⟮halfCollarModel, 𝓡 3⟯ (isLocalDiffeomorph_cuspInterior T i).image :=
+  diffeomorphOntoImage (cuspInteriorMap T i) (isLocalDiffeomorph_cuspInterior T i)
+    (cuspInteriorMap_injective T i)
 
-theorem mfderiv_cuspInteriorDiffeo_C4 (y : cuspInterior_C4) (v : TangentSpace halfCollarModel y) :
-    (mfderiv halfCollarModel (𝓡 3) (cuspInteriorDiffeo_C4 T i) y v :
-        TangentSpace (𝓡 3) ((cuspInteriorDiffeo_C4 T i y : H.Carrier))) =
+theorem mfderiv_cuspInteriorDiffeo (y : cuspInterior) (v : TangentSpace halfCollarModel y) :
+    (mfderiv halfCollarModel (𝓡 3) (cuspInteriorDiffeo T i) y v :
+        TangentSpace (𝓡 3) ((cuspInteriorDiffeo T i y : H.Carrier))) =
       mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (y : CuspHalfSpace) v := by
-  have hD : MDifferentiableAt halfCollarModel (𝓡 3) (cuspInteriorDiffeo_C4 T i) y :=
-    ((cuspInteriorDiffeo_C4 T i).contMDiff).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+  have hD : MDifferentiableAt halfCollarModel (𝓡 3) (cuspInteriorDiffeo T i) y :=
+    ((cuspInteriorDiffeo T i).contMDiff).mdifferentiableAt DifferentialGeometry.infty_ne_zero
   have hval : MDifferentiableAt (𝓡 3) (𝓡 3)
-      (Subtype.val : (isLocalDiffeomorph_cuspInterior_C4 T i).image → H.Carrier)
-      (cuspInteriorDiffeo_C4 T i y) :=
+      (Subtype.val : (isLocalDiffeomorph_cuspInterior T i).image → H.Carrier)
+      (cuspInteriorDiffeo T i y) :=
     (contMDiff_subtype_val (I := 𝓡 3)
-      (U := (isLocalDiffeomorph_cuspInterior_C4 T i).image)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+      (U := (isLocalDiffeomorph_cuspInterior T i).image)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
   have hcomp := mfderiv_comp (I := halfCollarModel) (I' := 𝓡 3) (I'' := 𝓡 3) y hval hD
-  have hfun : ((Subtype.val : (isLocalDiffeomorph_cuspInterior_C4 T i).image → H.Carrier) ∘
-      (cuspInteriorDiffeo_C4 T i)) = cuspInteriorMap_C4 T i := rfl
+  have hfun : ((Subtype.val : (isLocalDiffeomorph_cuspInterior T i).image → H.Carrier) ∘
+      (cuspInteriorDiffeo T i)) = cuspInteriorMap T i := rfl
   rw [hfun] at hcomp
-  refine Eq.trans ?_ (mfderiv_cuspInteriorMap_C4 T i y v)
+  refine Eq.trans ?_ (mfderiv_cuspInteriorMap T i y v)
   rw [hcomp]
   exact (DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓡 3)
-    (isLocalDiffeomorph_cuspInterior_C4 T i).image (cuspInteriorDiffeo_C4 T i y)
-    (mfderiv halfCollarModel (𝓡 3) (cuspInteriorDiffeo_C4 T i) y v)).symm
+    (isLocalDiffeomorph_cuspInterior T i).image (cuspInteriorDiffeo T i y)
+    (mfderiv halfCollarModel (𝓡 3) (cuspInteriorDiffeo T i) y v)).symm
 
-theorem interior_rawNorm_eq_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
+theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
     (f : H.Carrier → W.Carrier) (Uo : Opens H.Carrier)
     (hrange : ∀ p ∈ cuspDomain, T.cuspMap i p ∈ Uo)
     (hf : ContMDiffOn (𝓡 3) W.model ∞ f Uo)
     (himm : ∀ y ∈ Uo, Function.Injective (mfderiv (𝓡 3) W.model f y)) (k : ℕ)
-    (x : cuspInterior_C4) :
+    (x : cuspInterior) :
     tensor0SFiberNorm (T.cusp i).metric (x : CuspHalfSpace) (2 + k)
         (iteratedMetricCovariantDerivative (T.cusp i).metric 2
-          (rawPullbackError_C4 g (T.cusp i).metric (f ∘ T.cuspMap i)) k (x : CuspHalfSpace)) =
+          (rawPullbackError g (T.cusp i).metric (f ∘ T.cuspMap i)) k (x : CuspHalfSpace)) =
       tensor0SFiberNorm H.metric (T.cuspMap i x) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError_C4 g H.metric f) k (T.cuspMap i x)) := by
+          (rawPullbackError g H.metric f) k (T.cuspMap i x)) := by
   classical
-  let D := cuspInteriorDiffeo_C4 T i
-  let hl := isLocalDiffeomorph_cuspInterior_C4 T i
+  let D := cuspInteriorDiffeo T i
+  let hl := isLocalDiffeomorph_cuspInterior T i
   let V := hl.image
   have hVU : (V : Set H.Carrier) ⊆ Uo := by
-    have hco : (V : Set H.Carrier) = Set.range (cuspInteriorMap_C4 T i) := hl.image_coe
+    have hco : (V : Set H.Carrier) = Set.range (cuspInteriorMap T i) := hl.image_coe
     rw [hco]
     rintro _ ⟨y, rfl⟩
-    exact hrange _ (cuspInterior_subset_C4 y.2)
-  have hfe : ContMDiffOn halfCollarModel W.model ∞ (f ∘ T.cuspMap i) cuspInterior_C4 :=
+    exact hrange _ (cuspInterior_subset y.2)
+  have hfe : ContMDiffOn halfCollarModel W.model ∞ (f ∘ T.cuspMap i) cuspInterior :=
     hf.comp (T.cuspEmbedding i).contMDiff.contMDiffOn
-      (fun y hy => hrange y (cuspInterior_subset_C4 hy))
-  have himme : ∀ y ∈ (cuspInterior_C4 : Set CuspHalfSpace),
+      (fun y hy => hrange y (cuspInterior_subset hy))
+  have himme : ∀ y ∈ (cuspInterior : Set CuspHalfSpace),
       Function.Injective (mfderiv halfCollarModel W.model (f ∘ T.cuspMap i) y) := by
     intro y hy v w h
-    have hyU : T.cuspMap i y ∈ Uo := hrange y (cuspInterior_subset_C4 hy)
+    have hyU : T.cuspMap i y ∈ Uo := hrange y (cuspInterior_subset hy)
     have hfd : MDifferentiableAt (𝓡 3) W.model f (T.cuspMap i y) :=
       (hf.contMDiffAt (Uo.isOpen.mem_nhds hyU)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
     have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) y :=
       (T.cuspEmbedding i).contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
     rw [mfderiv_comp y hfd hφd] at h
-    exact cuspMap_immersion_C4 T i y (himm _ hyU h)
-  rw [rawNorm_eq_metricDerivNorm_C4 g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior_C4 hfe
+    exact cuspMap_immersion T i y (himm _ hyU h)
+  rw [rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior hfe
     himme k x]
   have hfV : ContMDiffOn (𝓡 3) W.model ∞ f V := hf.mono hVU
   have himmV : ∀ y ∈ (V : Set H.Carrier), Function.Injective (mfderiv (𝓡 3) W.model f y) :=
     fun y hy => himm y (hVU hy)
-  have hH := rawNorm_eq_metricDerivNorm_C4 g H.metric f V hfV himmV k (D x)
+  have hH := rawNorm_eq_metricDerivNorm g H.metric f V hfV himmV k (D x)
   have hpt : T.cuspMap i x = ((D x : V) : H.Carrier) := rfl
   rw [hpt, hH]
-  haveI : IsManifold halfCollarModel 1 cuspInterior_C4 := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold halfCollarModel 2 cuspInterior_C4 := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold halfCollarModel ((∞ : WithTop ℕ∞) + 1) cuspInterior_C4 := by
-    simpa using (inferInstance : IsManifold halfCollarModel ∞ cuspInterior_C4)
+  haveI : IsManifold halfCollarModel 1 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold halfCollarModel 2 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold halfCollarModel ((∞ : WithTop ℕ∞) + 1) cuspInterior := by
+    simpa using (inferInstance : IsManifold halfCollarModel ∞ cuspInterior)
   haveI : IsManifold (𝓡 3) 1 V := IsManifold.of_le (n := ∞) (by decide)
   haveI : IsManifold (𝓡 3) 2 V := IsManifold.of_le (n := ∞) (by decide)
   haveI : IsManifold (𝓡 3) ((∞ : WithTop ℕ∞) + 1) V := by
     simpa using (inferInstance : IsManifold (𝓡 3) ∞ V)
-  have main : ∀ (qe : SmoothRiemannianMetric halfCollarModel cuspInterior_C4)
+  have main : ∀ (qe : SmoothRiemannianMetric halfCollarModel cuspInterior)
       (qv : SmoothRiemannianMetric (𝓡 3) V)
-      (hP : SmoothRiemannianMetric halfCollarModel cuspInterior_C4)
+      (hP : SmoothRiemannianMetric halfCollarModel cuspInterior)
       (hV : SmoothRiemannianMetric (𝓡 3) V),
       (∀ y v w, qe.inner y v w = qv.inner (D y) (mfderiv halfCollarModel (𝓡 3) D y v)
         (mfderiv halfCollarModel (𝓡 3) D y w)) →
@@ -178,14 +178,14 @@ theorem interior_rawNorm_eq_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
     exact metricDerivNorm_pullbackCross qv hV hV D k x
   refine main _ _ _ _ ?_ ?_
   · intro y v w
-    have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := contMDiff_restrict_C4 f V hfV
+    have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := contMDiff_restrict f V hfV
     have hDd : MDifferentiableAt halfCollarModel (𝓡 3) D y := D.contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
-    have hc : mfderiv halfCollarModel W.model (fun z : cuspInterior_C4 => (f ∘ T.cuspMap i) z) y =
+    have hc : mfderiv halfCollarModel W.model (fun z : cuspInterior => (f ∘ T.cuspMap i) z) y =
         (mfderiv (𝓡 3) W.model (fun z : V => f z) (D y)).comp
           (mfderiv halfCollarModel (𝓡 3) D y) :=
       mfderiv_comp y (hF2.mdifferentiableAt DifferentialGeometry.infty_ne_zero) hDd
     change localPullInner (I := halfCollarModel) (J := W.model) g
-        (fun z : cuspInterior_C4 => (f ∘ T.cuspMap i) z) y v w =
+        (fun z : cuspInterior => (f ∘ T.cuspMap i) z) y v w =
       localPullInner (I := 𝓡 3) (J := W.model) g (fun z : V => f z) (D y)
         (mfderiv halfCollarModel (𝓡 3) D y v) (mfderiv halfCollarModel (𝓡 3) D y w)
     rw [localPullInner_apply, localPullInner_apply, hc]
@@ -193,7 +193,7 @@ theorem interior_rawNorm_eq_C4 (g : SmoothRiemannianMetric W.model W.Carrier)
   · intro y v w
     change (T.cusp i).metric.inner (y : CuspHalfSpace) v w = H.metric.inner (D y : H.Carrier)
       (mfderiv halfCollarModel (𝓡 3) D y v) (mfderiv halfCollarModel (𝓡 3) D y w)
-    rw [mfderiv_cuspInteriorDiffeo_C4 T i y v, mfderiv_cuspInteriorDiffeo_C4 T i y w]
+    rw [mfderiv_cuspInteriorDiffeo T i y v, mfderiv_cuspInteriorDiffeo T i y w]
     exact (T.cuspIsometry i (y : CuspHalfSpace) v w).symm
 
 end Interior

@@ -1,6 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 set_option autoImplicit false
 

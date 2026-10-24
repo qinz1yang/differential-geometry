@@ -248,7 +248,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
       ∫ z in ball (0 : ℂ) R, S z * φ z := by
     intro φ hφ hc hs
     exact branch_weak_laplacian_mono hballΩ v S hweak φ (hφ.of_le (by simp)) hc hs
-  obtain ⟨hcontinuous, hintegral⟩ := actual_planarGradientSection_inverse_gauge_weak_equation
+  obtain ⟨hcontinuous, hintegral⟩ := planarGradientSection_inverse_gauge_weak_equation
     0 R hR P P₀ A hPrep hAmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hAbound
     (fun φ hφ hc hs => (hPweak φ hφ hc hs).2) v S (hv.mono hballΩ) hSR hscalar
     (fun z hz => hAeq z (hballΩ hz))

@@ -4,7 +4,7 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Separation.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.TensorRSBundleTransition
+import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleTransition
 
 noncomputable section
 

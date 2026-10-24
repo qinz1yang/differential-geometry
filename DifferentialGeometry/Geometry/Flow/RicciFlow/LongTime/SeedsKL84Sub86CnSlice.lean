@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86CnSpread
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem slice_canonical_S63 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
@@ -53,7 +54,7 @@ theorem slice_canonical_S63 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurge
       obtain ⟨W, -⟩ := Hp.canonical v hv0 x hx
       exact ⟨W⟩)
 
-theorem slice_scalar_spread_S63 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem slice_scalar_spread {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon)
     (x : (s.history.stage (s.history.activeStage v)).Carrier) {Mb : ℝ} (hMb : 0 < Mb)
@@ -62,6 +63,6 @@ theorem slice_scalar_spread_S63 {F : DifferentialGeometry.RicciFlow.Surgery.RawS
     ∀ y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v) x
         (Real.sqrt (2 * Hp.C2 * Mb))⁻¹,
       metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) y < 2 * Hp.C2 * Mb :=
-  cn_scalar_spread_S63 _ Hp.C2_ge_one (slice_canonical_S63 Hp s v) x hMb hNM hx
+  cn_scalar_spread _ Hp.C2_ge_one (slice_canonical Hp s v) x hMb hNM hx
 
 end DifferentialGeometry.RicciFlow.LongTime

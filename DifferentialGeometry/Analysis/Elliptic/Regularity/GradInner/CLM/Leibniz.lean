@@ -220,7 +220,7 @@ theorem leibnizLhsCLM_eq_leibnizRhsCLM
   exact congr_fun h_eq_funs u_h
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInner_leibniz_H1Compl
+theorem gradInner_leibniz
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) (u_h : H1Compl g) :
     smoothMulLp (I := I) (M := M) g ρα
         (gradInnerCLM (I := I) (M := M) g ρα u_h) =
@@ -364,7 +364,7 @@ private lemma chartPushedRawLpFromLp_smoothMulLp_coeFn
   rw [← hy_F]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartPushedRawLpFromLp_gradInner_leibniz_H1Compl
+theorem chartPushedRawLpFromLp_gradInner_leibniz
     (g : SmoothRiemannianMetric I M) (_h : NeZero (Module.finrank ℝ E))
     (α : M) (ρα : C^∞⟮I, M; ℝ⟯)
     (u_h : H1Compl g) :
@@ -389,7 +389,7 @@ theorem chartPushedRawLpFromLp_gradInner_leibniz_H1Compl
           (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) y) := by
   let := _h
   classical
-  have h_M_eq := gradInner_leibniz_H1Compl (I := I) (M := M) g ρα u_h
+  have h_M_eq := gradInner_leibniz (I := I) (M := M) g ρα u_h
   rw [h_M_eq]
   have h_sub_chartPushed := chartPushedRawLpFromLp_coeFn_sub
     (I := I) (M := M) g α
@@ -431,7 +431,7 @@ theorem chartPushedRawLpFromLp_gradInner_leibniz_smoothToH1Compl
           (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) y) := by
   let := _h
   classical
-  have h_gen := chartPushedRawLpFromLp_gradInner_leibniz_H1Compl
+  have h_gen := chartPushedRawLpFromLp_gradInner_leibniz
     (I := I) (M := M) g inferInstance α ρα
       (smoothToH1Compl (I := I) (M := M) g v)
   have h_grad_smooth : gradInnerCLM (I := I) (M := M) g ρα

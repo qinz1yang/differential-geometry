@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,21 +33,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Zero
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-theorem BoundaryActualZeroDomains_BIFc.exists_zeroDomains_union_OBD
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-    (Z : BoundaryActualZeroDomains_BIFc C Bs)
-    (Q : ∀ k : S.ZeroIdx_BAUGC,
-      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ 2 / 5}) :
+theorem BoundaryZeroDomains.exists_zeroDomains_union
+    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+    (Z : BoundaryZeroDomains C Bs)
+    (Q : ∀ k : S.ZeroIdx,
+      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5}) :
     ∃ zero : ZeroDomains W,
-      (⋃ j, range (zero.piece j).map) = ⋃ k, C.actualZeroDomain_BIFc k ∧
-      ∀ j, ∃ k, C.actualZeroFace_BIFc k = {x | zero.ratio j x = 0} ∧
-        ∀ x ∈ C.actualZeroFace_BIFc k, mfderiv W.model 𝓘(ℝ, ℝ) (zero.ratio j) x ≠ 0 := by
-  obtain ⟨zero, σ, hz⟩ := Z.exists_zeroDomains_OBD Q
+      (⋃ j, range (zero.piece j).map) = ⋃ k, C.actualZeroDomain k ∧
+      ∀ j, ∃ k, C.actualZeroFace k = {x | zero.ratio j x = 0} ∧
+        ∀ x ∈ C.actualZeroFace k, mfderiv W.model 𝓘(ℝ, ℝ) (zero.ratio j) x ≠ 0 := by
+  obtain ⟨zero, σ, hz⟩ := Z.exists_zeroDomains Q
   refine ⟨zero, ?_, fun j => ⟨σ j, ?_, fun x hx => zero.ratio_regular j x ?_⟩⟩
-  · rw [← σ.surjective.iUnion_comp (fun k => C.actualZeroDomain_BIFc k)]
+  · rw [← σ.surjective.iUnion_comp (fun k => C.actualZeroDomain k)]
     exact iUnion_congr fun j => (hz j).1
   · rw [← (hz j).2.2.1]
     exact zero.boundary_eq j
@@ -58,15 +58,15 @@ end Zero
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem BoundaryGaf02ChainE.boundary_graphPresentation_of_actual_decomposition74b_OBD
+theorem BoundaryGaf02ChainE.boundary_graphPresentation_of_decomposition74b
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-    (dec : BoundaryActualDecompositionV2b C.toChain)
+    (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
-    (Q : ∀ k : S.ZeroIdx_BAUGC,
-      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ 2 / 5})
+    (Q : ∀ k : S.ZeroIdx,
+      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5})
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -77,7 +77,7 @@ theorem BoundaryGaf02ChainE.boundary_graphPresentation_of_actual_decomposition74
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.packet.cusp.component i := by
   obtain ⟨Et, hEt, Rw, -⟩ :=
-    C.boundary_rows_of_actual_decomposition74b_OBD dec geom Q hrd hrd4 hrdc hprem hθ hlift
-  exact boundary_graphPresentation_of_rows_BCF04 S Rw hEt
+    C.boundary_rows_of_decomposition74b dec geom Q hrd hrd4 hrdc hprem hθ hlift
+  exact boundary_graphPresentation_of_rows S Rw hEt
 
 end DifferentialGeometry.Geometry.Collapse

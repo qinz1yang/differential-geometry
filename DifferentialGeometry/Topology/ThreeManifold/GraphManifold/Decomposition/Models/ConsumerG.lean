@@ -4,81 +4,81 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.General_X143.Consumer
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere.Consumer
 
-def firstHandle_X143 : Fin sphereAdapted_X143.edges.handleCount :=
-  ⟨0, by rw [← sphereCertificate_handleCount_X143, sphereCertificate_twoHandles_X143]; decide⟩
+def firstHandle : Fin sphereAdapted.edges.handleCount :=
+  ⟨0, by rw [← sphereCertificate_handleCount, sphereCertificate_twoHandles]; decide⟩
 
-def secondHandle_X143 : Fin sphereAdapted_X143.edges.handleCount :=
-  ⟨1, by rw [← sphereCertificate_handleCount_X143, sphereCertificate_twoHandles_X143]; decide⟩
+def secondHandle : Fin sphereAdapted.edges.handleCount :=
+  ⟨1, by rw [← sphereCertificate_handleCount, sphereCertificate_twoHandles]; decide⟩
 
-theorem distinctHandles_X143 : firstHandle_X143 ≠ secondHandle_X143 := by
+theorem distinctHandles : firstHandle ≠ secondHandle := by
   intro h
   have hv := congrArg Fin.val h
   change (0 : ℕ) = 1 at hv
   exact Nat.zero_ne_one hv
 
-def middleTime_X143 : Icc (0 : ℝ) 1 := ⟨1 / 2, by norm_num, by norm_num⟩
+def middleTime : Icc (0 : ℝ) 1 := ⟨1 / 2, by norm_num, by norm_num⟩
 
-theorem centre_mem_registeredDisk_X143 :
-    (sphereCertificate_X143.1.handle firstHandle_X143).map (closedCellCenter 2, middleTime_X143) ∈
-      spherePrepared_X143.rows.edge.disk (spherePrepared_X143.rows.edgeModels.intervalBase
-        (sphereAdapted_X143.components.handleEquiv firstHandle_X143) middleTime_X143) := by
-  rw [← sphereCertificate_disk_X143 firstHandle_X143 middleTime_X143]
+theorem centre_mem_registeredDisk :
+    (sphereCertificate.1.handle firstHandle).map (closedCellCenter 2, middleTime) ∈
+      spherePrepared.rows.edge.disk (spherePrepared.rows.edgeModels.intervalBase
+        (sphereAdapted.components.handleEquiv firstHandle) middleTime) := by
+  rw [← sphereCertificate_disk firstHandle middleTime]
   exact mem_range_self (closedCellCenter 2)
 
-theorem distinctComponents_X143 :
-    spherePrepared_X143.rows.edgeModels.componentEquiv (.inl
-      (sphereAdapted_X143.components.handleEquiv firstHandle_X143)) ≠
-      spherePrepared_X143.rows.edgeModels.componentEquiv (.inl
-        (sphereAdapted_X143.components.handleEquiv secondHandle_X143)) := by
+theorem distinctComponents :
+    spherePrepared.rows.edgeModels.componentEquiv (.inl
+      (sphereAdapted.components.handleEquiv firstHandle)) ≠
+      spherePrepared.rows.edgeModels.componentEquiv (.inl
+        (sphereAdapted.components.handleEquiv secondHandle)) := by
   intro h
-  apply distinctHandles_X143
-  exact sphereAdapted_X143.components.handleEquiv.injective
-    (Sum.inl_injective (spherePrepared_X143.rows.edgeModels.componentEquiv.injective h))
+  apply distinctHandles
+  exact sphereAdapted.components.handleEquiv.injective
+    (Sum.inl_injective (spherePrepared.rows.edgeModels.componentEquiv.injective h))
 
-theorem distinctEnds_X143 :
-    sphereAdapted_X143.components.endOfHandle firstHandle_X143 false ≠
-      sphereAdapted_X143.components.endOfHandle firstHandle_X143 true := by
+theorem distinctEnds :
+    sphereAdapted.components.endOfHandle firstHandle false ≠
+      sphereAdapted.components.endOfHandle firstHandle true := by
   intro h
-  have hp : (firstHandle_X143, false) = (firstHandle_X143, true) :=
-    sphereAdapted_X143.components.endOfHandle_injective h
+  have hp : (firstHandle, false) = (firstHandle, true) :=
+    sphereAdapted.components.endOfHandle_injective h
   have hb := congrArg Prod.snd hp
   exact Bool.false_ne_true hb
 
-theorem product_and_fibre_X143 : sphereCertificate_X143.1.RimProduct ∧
-  sphereCertificate_X143.1.EdgeCircleFibreCompatible :=
-  ⟨sphereCertificate_rimProduct_X143, sphereCertificate_fibre_X143⟩
+theorem product_and_fibre : sphereCertificate.1.RimProduct ∧
+  sphereCertificate.1.EdgeCircleFibreCompatible :=
+  ⟨sphereCertificate_rimProduct, sphereCertificate_fibre⟩
 
-theorem firstMiddleRim_X143 : ∃ b : sphereCertificate_X143.1.circ.Base,
-    (fun w => (sphereCertificate_X143.1.handle firstHandle_X143).map (w, middleTime_X143)) ''
+theorem firstMiddleRim : ∃ b : sphereCertificate.1.circ.Base,
+    (fun w => (sphereCertificate.1.handle firstHandle).map (w, middleTime)) ''
       diskRim =
-      Subtype.val '' (sphereCertificate_X143.1.circ.proj ⁻¹' {b}) :=
-  sphereCertificate_X143.1.vertical_fibre firstHandle_X143 middleTime_X143
+      Subtype.val '' (sphereCertificate.1.circ.proj ⁻¹' {b}) :=
+  sphereCertificate.1.vertical_fibre firstHandle middleTime
 
-theorem firstVerticalRegistration_X143 :
-    sphereAdapted_X143.labelled.globalFaces.faceOfDefining
-      (sphereCertificate_X143.1.circ.cornerFirst
-        (sphereCertificate_X143.1.handleCorner firstHandle_X143 false)) =
-      .vertical (sphereAdapted_X143.labelled.edgeLink.componentOfHandle firstHandle_X143) :=
-  sphereAdapted_X143.labelled.first_label firstHandle_X143 false
+theorem firstVerticalRegistration :
+    sphereAdapted.labelled.globalFaces.faceOfDefining
+      (sphereCertificate.1.circ.cornerFirst
+        (sphereCertificate.1.handleCorner firstHandle false)) =
+      .vertical (sphereAdapted.labelled.edgeLink.componentOfHandle firstHandle) :=
+  sphereAdapted.labelled.first_label firstHandle false
 
-theorem firstHorizontalRegistration_X143 :
-    sphereAdapted_X143.labelled.globalFaces.faceOfDefining
-      (sphereCertificate_X143.1.circ.cornerSecond
-        (sphereCertificate_X143.1.handleCorner firstHandle_X143 false)) =
-      .horizontal (spherePrepared_X143.rows.junctions.horizontal
-        (sphereAdapted_X143.labelled.edgeLink.endOfHandle firstHandle_X143 false)) :=
-  sphereAdapted_X143.labelled.second_label firstHandle_X143 false
+theorem firstHorizontalRegistration :
+    sphereAdapted.labelled.globalFaces.faceOfDefining
+      (sphereCertificate.1.circ.cornerSecond
+        (sphereCertificate.1.handleCorner firstHandle false)) =
+      .horizontal (spherePrepared.rows.junctions.horizontal
+        (sphereAdapted.labelled.edgeLink.endOfHandle firstHandle false)) :=
+  sphereAdapted.labelled.second_label firstHandle false
 
-theorem firstRimFullTarget_X143 :
-    (sphereCertificate_X143.1.rimChart firstHandle_X143 false).target =
-      Subtype.val '' (sphereCertificate_X143.1.circ.proj ⁻¹'
-        (sphereCertificate_X143.1.circ.cornerChart
-          (sphereCertificate_X143.1.handleCorner firstHandle_X143 false)).target) :=
-  sphereAdapted_X143.labelled.target_full firstHandle_X143 false
+theorem firstRimFullTarget :
+    (sphereCertificate.1.rimChart firstHandle false).target =
+      Subtype.val '' (sphereCertificate.1.circ.proj ⁻¹'
+        (sphereCertificate.1.circ.cornerChart
+          (sphereCertificate.1.handleCorner firstHandle false)).target) :=
+  sphereAdapted.labelled.target_full firstHandle false
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.General_X143.Consumer
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere.Consumer

@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 
 universe u
 
-theorem exists_trace_of_eq_first_P6L3 (H : ObservedHistory.{u})
+theorem exists_trace_of_eq_first (H : ObservedHistory.{u})
     {f f' l : Fin (H.eventCount + 1)} (h : f = f') (hle : f ≤ l) (hle' : f' ≤ l)
     {x : (H.stage l).Carrier} (A : BackwardPointTrace H f l hle x) :
     ∃ A' : BackwardPointTrace H f' l hle' x,
@@ -22,7 +22,7 @@ theorem exists_trace_of_eq_first_P6L3 (H : ObservedHistory.{u})
   subst h
   exact ⟨A, HEq.rfl⟩
 
-theorem seed_closure_of_survival_P6L3 (H : ObservedHistory.{u})
+theorem seed_trace_edist_le_of_traced_ball_survival (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -69,16 +69,16 @@ theorem seed_closure_of_survival_P6L3 (H : ObservedHistory.{u})
     j.castSucc hjσ tr v hvθ hvσ hdom x hz
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
-  obtain ⟨A', hA'⟩ := exists_trace_of_eq_first_P6L3 H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
+  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)
   have h := hdist x' hx' τI hav hvs hτθ A'
-  rw [edist_stage_eq_P6L2 j hact τ _ _ _ x hs hpt] at h
+  rw [edist_stage_eq j hact τ _ _ _ x hs hpt] at h
   exact h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

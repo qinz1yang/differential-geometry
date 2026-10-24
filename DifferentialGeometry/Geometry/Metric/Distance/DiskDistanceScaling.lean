@@ -14,43 +14,42 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-theorem diskSegLength_scaleMetric_IM6 (c : ℝ) (hc : 0 < c)
+theorem diskSegLength_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (p p' : ℂ) :
-    diskSegLength_NK (scaleMetric c hc g) q p p' =
-      ENNReal.ofReal (Real.sqrt c) * diskSegLength_NK g q p p' := by
-  unfold diskSegLength_NK riemannianCurveELength
+    diskSegLength (scaleMetric c hc g) q p p' =
+      ENNReal.ofReal (Real.sqrt c) * diskSegLength g q p p' := by
+  unfold diskSegLength riemannianCurveELength
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   refine lintegral_congr fun t => ?_
-  rw [DifferentialGeometry.RicciFlow.LongTime.riemannianCurveSpeed_scaleMetric_BD, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
+  rw [DifferentialGeometry.RicciFlow.LongTime.riemannianCurveSpeed_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
-theorem diskEDist_scaleMetric_IM6 (c : ℝ) (hc : 0 < c)
+theorem diskEDist_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (z w : ℂ) :
-    diskEDist_NK (scaleMetric c hc g) q z w =
-      ENNReal.ofReal (Real.sqrt c) * diskEDist_NK g q z w := by
+    diskEDist (scaleMetric c hc g) q z w =
+      ENNReal.ofReal (Real.sqrt c) * diskEDist g q z w := by
   have h0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 := by
     simpa using Real.sqrt_pos.mpr hc
-  unfold diskEDist_NK
-  simp_rw [diskSegLength_scaleMetric_IM6, ← Finset.mul_sum,
+  unfold diskEDist
+  simp_rw [diskSegLength_scaleMetric, ← Finset.mul_sum,
     ENNReal.mul_iInf_of_ne h0 ENNReal.ofReal_ne_top]
 
-theorem ims05_radius_bound_scale_IM6 [FiniteDimensional ℝ E]
+theorem radius_bound_scale [FiniteDimensional ℝ E]
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist_NK g q z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK g q z₀ z = ENNReal.ofReal r) →
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK g q z₀ z ≤ ENNReal.ofReal r →
+        diskEDist g q z₀ z ≤ ENNReal.ofReal r} →
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z = ENNReal.ofReal r) →
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)))
     {σ : ℝ} (hσ : 0 < σ) :
     ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist_NK (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} →
+        diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} →
       (∃ z ∈ Metric.ball (0 : ℂ) 1,
-        diskEDist_NK (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r) →
+        diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r) →
       (∀ z ∈ Metric.ball (0 : ℂ) 1,
-        diskEDist_NK (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r →
+        diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (scaleMetric c hc g) (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) := by
   intro z₀ r h₀ hr hK hS hR
@@ -60,18 +59,18 @@ theorem ims05_radius_bound_scale_IM6 [FiniteDimensional ℝ E]
   have hat : a ≠ ⊤ := ENNReal.ofReal_ne_top
   have hr' : ENNReal.ofReal r = a * ENNReal.ofReal (r / Real.sqrt c) := by
     rw [ha, ← ENNReal.ofReal_mul hsc.le, mul_div_cancel₀ _ hsc.ne']
-  have hle : ∀ z, diskEDist_NK (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r ↔
-      diskEDist_NK g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c) := by
+  have hle : ∀ z, diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r ↔
+      diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c) := by
     intro z
-    rw [diskEDist_scaleMetric_IM6, hr', ENNReal.mul_le_mul_iff_right ha0 hat]
-  have heq : ∀ z, diskEDist_NK (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r ↔
-      diskEDist_NK g q z₀ z = ENNReal.ofReal (r / Real.sqrt c) := by
+    rw [diskEDist_scaleMetric, hr', ENNReal.mul_le_mul_iff_right ha0 hat]
+  have heq : ∀ z, diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r ↔
+      diskEDist g q z₀ z = ENNReal.ofReal (r / Real.sqrt c) := by
     intro z
-    rw [diskEDist_scaleMetric_IM6, hr', ENNReal.mul_right_inj ha0 hat]
+    rw [diskEDist_scaleMetric, hr', ENNReal.mul_right_inj ha0 hat]
   have hset : {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-      diskEDist_NK (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} =
+      diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} =
       {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist_NK g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c)} := by
+        diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c)} := by
     ext z
     exact and_congr_right fun _ => hle z
   have key := hg (c * σ) (mul_pos hc hσ) z₀ (r / Real.sqrt c) h₀ (div_pos hr hsc) (hset ▸ hK)

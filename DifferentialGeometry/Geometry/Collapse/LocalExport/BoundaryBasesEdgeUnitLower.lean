@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.lift_BBP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
+theorem EdgeFamilyOn.lift (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
     ∃ y, |(ρ j)⁻¹ * dist x y - t| ≤ 3 * b ∧
@@ -37,12 +37,12 @@ theorem EdgeFamilyOn.lift_BBP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ 
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2_BAUGP F hj
-  obtain ⟨f', hf'⟩ := exists_finOne_split_KA3 f
+  obtain ⟨f', hf'⟩ := exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift_KA4 X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
+  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
     f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
@@ -56,12 +56,12 @@ theorem EdgeFamilyOn.lift_BBP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ 
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-theorem EdgeFamilyOn.unit_lower_BBP
+theorem EdgeFamilyOn.unit_lower
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     (hΔ : 1 ≤ Δ) (hb0 : 0 < b) (hb : b ≤ 1 / (1000 * Δ)) {j : X} (hj : j ∈ F.centres) {x : X}
     (hx : x ∈ ball j (100 * Δ * ρ j)) :
     ∃ v : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x v v = 1 ∧
-      1 - (σc + b) ≤ mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v := by
+      1 - (σc + b) ≤ mvfderiv 𝓘(ℝ, E3) (F.coord j) x v := by
   have hrj := hρ j
   have hb1 : b ≤ 1 / 1000 := by
     refine hb.trans ?_
@@ -72,7 +72,7 @@ theorem EdgeFamilyOn.unit_lower_BBP
     have : b ≤ (1000 * Δ)⁻¹ := by simpa [one_div] using hb
     exact this
   have hxj : dist x j < 100 * Δ * ρ j := mem_ball.mp hx
-  obtain ⟨y, h1, h2, h3⟩ := F.lift_BBP hj (Rx := 100 * Δ) (t := 200 * Δ) hxj
+  obtain ⟨y, h1, h2, h3⟩ := F.lift hj (Rx := 100 * Δ) (t := 200 * Δ) hxj
     (by linarith only [hΔ]) (by linarith only [hbinv, hb1, hΔ])
   have hd1 : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by
     linarith only [(abs_le.mp h1).1]
@@ -90,16 +90,16 @@ theorem EdgeFamilyOn.unit_lower_BBP
     nlinarith only [hxy, mul_pos (by linarith only [hΔ] : (0 : ℝ) < Δ) hrj]
   obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hrj hne
   refine ⟨v, hv, ?_⟩
-  have hT := F.test_at_scale_KC2_BAUGP hj hrj hx hyj hxy v hv hgeo
+  have hT := F.test_at_scale hj hrj hx hyj hxy v hv hgeo
   rw [div_self hrj.ne', one_mul, one_mul] at hT
   have hDpos : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hd1, hb1, hΔ]
   have hq : 1 / (200 * Δ + 3 * b) ≤ ((ρ j)⁻¹ * dist x y)⁻¹ := by
     rw [one_div]
     exact inv_anti₀ hDpos hd2
-  have hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v -
+  have hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v -
       ((ρ j)⁻¹ * dist x y)⁻¹ * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x)| < σc := by
     simpa only [div_eq_inv_mul] using hT
-  exact long_test_scalar_KA4 (by linarith only [hΔ]) hb0.le hb1 hq
+  exact long_test_scalar (by linarith only [hΔ]) hb0.le hb1 hq
     (by linarith only [hb0, (abs_lt.mp h2).1]) hT'
 
 end EdgeLowerBBP

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem curvatureRadius_le_sub_one_of_negative_planes_T2 {W : CompactCarrier.{u}}
+theorem curvatureRadius_le_sub_one_of_negative_planes {W : CompactCarrier.{u}}
     (h : SmoothRiemannianMetric W.model W.Carrier) (p : W.Carrier)
     (hD : ENNReal.ofReal 10 < distanceToBoundary W h p)
     (hneg : ∀ η : ℝ, 0 < η → ∃ q : W.Carrier,
@@ -32,7 +33,7 @@ theorem curvatureRadius_le_sub_one_of_negative_planes_T2 {W : CompactCarrier.{u}
     exact this
   have hDeq : D = ENNReal.ofReal D.toReal := (ENNReal.ofReal_toReal htop).symm
   have hsub : D - 1 = ENNReal.ofReal (D.toReal - 1) := by
-    rw [hDeq, ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by norm_num)]
+    rw [hDeq, ← _root_.ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by norm_num)]
     simp
   rw [hsub]
   apply ENNReal.le_of_forall_pos_le_add
@@ -60,7 +61,7 @@ namespace LateCutFamily
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem cutPiece_interior_scale_ambient_T2 (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
+theorem cutPiece_interior_scale_ambient (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (i : Fin (L.decomposition j C).components.count)
     (p : ((L.decomposition j C).component i).Carrier)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -125,7 +126,7 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
       (fun v hv hR => hcurrent i x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
         (hqcan.trans_lt hR))
 
-theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window_P6N
+theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window
     {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
     (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t a : ℝ}
     (hq : 0 < q) (hqcan : qcan ≤ q) (htk : K.time k ≤ t)
@@ -208,7 +209,7 @@ private theorem lt_time_succ_of_activeStage_eq_P6N (t : Icc (0 : ℝ) H.toHistor
   rw [he] at h
   exact h
 
-theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N
+theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window
     {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
@@ -244,7 +245,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N
         (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
           (H.toHistory.activeStage_mono hvt)) ≤ 2 * M := by
   intro v huv hvt
-  have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window_P6N hM hqcan
+  have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window hM hqcan
     (H.toHistory.activeStage_time_le t)
     (fun i hi => H.lt_time_succ_of_activeStage_eq_P6N t i hi) t.2.2 hslabs hcurrent hfinal
     (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)

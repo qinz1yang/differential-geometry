@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Measure.BallComparison
 import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

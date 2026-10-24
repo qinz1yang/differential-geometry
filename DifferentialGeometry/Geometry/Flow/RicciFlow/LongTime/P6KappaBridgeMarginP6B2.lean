@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaBridgeP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventually_window_of_margin_P6B2 {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n)
+theorem eventually_window_of_margin {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hmargin : Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n := by
   intro T _
@@ -23,7 +24,7 @@ theorem eventually_window_of_margin_P6B2 {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n 
     linarith
   linarith
 
-theorem tendsto_margin_of_eventually_window_P6B2 {t s r Q : ℕ → ℝ}
+theorem tendsto_margin_of_eventually_window {t s r Q : ℕ → ℝ}
     (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n) :
     Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop := by
@@ -33,12 +34,12 @@ theorem tendsto_margin_of_eventually_window_P6B2 {t s r Q : ℕ → ℝ}
   rw [div_le_iff₀ hq] at h
   linarith [le_max_left b 1]
 
-theorem tendsto_margin_iff_window_P6B2 {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n) :
+theorem tendsto_margin_iff_window {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n) :
     Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop ↔
       ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n :=
-  ⟨eventually_window_of_margin_P6B2 hQ, tendsto_margin_of_eventually_window_P6B2 hQ⟩
+  ⟨eventually_window_of_margin hQ, tendsto_margin_of_eventually_window hQ⟩
 
-theorem tendsto_margin_of_eventually_selection_P6B2 {T s r Q L : ℕ → ℝ}
+theorem tendsto_margin_of_eventually_selection {T s r Q L : ℕ → ℝ}
     (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hsel : ∀ᶠ n in atTop, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n)
     (hL : Tendsto L atTop atTop) :
@@ -51,9 +52,9 @@ theorem tendsto_margin_of_eventually_selection_P6B2 {T s r Q L : ℕ → ℝ}
   calc L n ^ 2 = Q n * (L n ^ 2 / Q n) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left h hq.le
 
-theorem tracedKappa_of_window_margin_P6B2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ Astar κ : ℝ} (hA₀ : 0 < A₀) (hA₀le : A₀ ≤ Astar)
-    (hW : LocalKappaWindowAt_P6B F (fun _ => 0) Astar κ) (ind : ℕ → ℕ)
+    (hW : LocalKappaWindowAt F (fun _ => 0) Astar κ) (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)
@@ -112,14 +113,14 @@ theorem tracedKappa_of_window_margin_P6B2 {P : OrientedThreeStage.{u}} {g : P.Me
             ((F.tower.history (ind n)).toHistory.activeStage v) v)
             (tr.point ((F.tower.history (ind n)).toHistory.activeStage v) le_rfl
               ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) r'' :=
-  tracedKappa_of_window_P6B hW ind t p r hlate htime hsmall
+  tracedKappa_of_window hW ind t p r hlate htime hsmall
     (fun n => (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (inv_anti₀ hA₀ hA₀le)
       (pow_nonneg (hsmall n).1.le 3))).trans (hvol n))
     aSeed haT hclock seedTrace s hst y R
-    (eventually_window_of_margin_P6B2 (t := fun n => (t n : ℝ)) (s := fun n => (s n : ℝ))
+    (eventually_window_of_margin (t := fun n => (t n : ℝ)) (s := fun n => (s n : ℝ))
       hR hmargin) hdist
 
-theorem hdist_fixed_of_D1_P6B2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem distance_bound_of_sublinear_error {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)

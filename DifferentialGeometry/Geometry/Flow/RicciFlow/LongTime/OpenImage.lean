@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem openImage_O82 {M D : Type u} [TopologicalSpace M]
+theorem openImage {M D : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
     [TopologicalSpace D] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) D] [IsManifold (𝓡 3) ∞ D]
     (Θ : ℝ × M → D) (U : Opens (ℝ × M)) (hΘ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ Θ U)
@@ -32,12 +33,12 @@ theorem openImage_O82 {M D : Type u} [TopologicalSpace M]
     contMDiff_const.prodMk contMDiff_id
   have hΘ1 : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => Θ (σ1, x)) N :=
     hΘ.comp hsl.contMDiffOn (fun _ hy => hy)
-  have hsm := contMDiff_restrict_C4 (fun x => Θ (σ1, x)) N hΘ1
+  have hsm := contMDiff_restrict (fun x => Θ (σ1, x)) N hΘ1
   let z0 : N := ⟨x1, hx1⟩
   have hinj' : Function.Injective
       (mfderiv (𝓡 3) (𝓡 3) (fun z : N => (fun x => Θ (σ1, x)) (z : M)) z0) := by
     intro a b hab
-    have h := mfderiv_comp_val_C4 (fun x => Θ (σ1, x)) N hΘ1 z0
+    have h := mfderiv_comp_val (fun x => Θ (σ1, x)) N hΘ1 z0
     rw [h a, h b] at hab
     exact hinj hab
   have hloc := isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv hsm (x := z0)
@@ -59,7 +60,7 @@ theorem openImage_O82 {M D : Type u} [TopologicalSpace M]
   exact ⟨((hloc.localInverse (Θ q) : N) : M), hqV, (hloc.localInverse (Θ q)).2,
     hloc.localInverse_right_inv hqs⟩
 
-theorem bsm_heq_O82 (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
+theorem bsm_heq (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (hle : first ≤ last) {k₁ k₂ : Fin (K.eventCount + 1)} (hk : k₁ = k₂)
     (hf₁ : first ≤ k₁) (hl₁ : k₁ ≤ last) (hf₂ : first ≤ k₂) (hl₂ : k₂ ≤ last)
     (y : K.backwardSurvivorDomain first last hle) :
@@ -75,8 +76,8 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
 
-theorem patch_rr_O82 {t : ℝ} {z₀ : Hold.Carrier}
-    (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t z₀) (hi : start ≤ t)
+theorem patch_rr {t : ℝ} {z₀ : Hold.Carrier}
+    (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t z₀) (hi : start ≤ t)
     (hinj : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x' => p.map (t, x')) z₀))
     {V : Set Hold.Carrier} (hV : V ∈ 𝓝 z₀) :
     ∀ᶠ q : ℝ × Hold.Carrier in 𝓝 (t, z₀), t ≤ q.1 → ∀ (hs : start ≤ q.1)
@@ -93,8 +94,8 @@ theorem patch_rr_O82 {t : ℝ} {z₀ : Hold.Carrier}
   have hVN : V ∩ p.neighborhood ∈ 𝓝 z₀ :=
     Filter.inter_mem hV (p.neighborhood.isOpen.mem_nhds p.mem_neighborhood)
   obtain ⟨δr, hδr, hconst⟩ :=
-    exists_right_const_activeStage_CPD7 (F.tower.history p.n).toHistory ht0 hth
-  have himg := openImage_O82 p.map U p.smooth hU hinj hVN
+    exists_right_const_activeStage (F.tower.history p.n).toHistory ht0 hth
+  have himg := openImage p.map U p.smooth hU hinj hVN
   have hUn : (U : Set (ℝ × Hold.Carrier)) ∈ 𝓝 (t, z₀) := U.isOpen.mem_nhds hU
   have hδn : {q : ℝ × Hold.Carrier | q.1 < t + δr} ∈ 𝓝 (t, z₀) :=
     (isOpen_lt continuous_fst continuous_const).mem_nhds (show t < t + δr by linarith)
@@ -110,7 +111,7 @@ theorem patch_rr_O82 {t : ℝ} {z₀ : Hold.Carrier}
     hconst q.1 hq0 hqh htq hqδ
   have h1 := p.agrees τs hτs hs q.2 hqU.2
   have h2 := p.agrees τt hτt hi x'' hx''N
-  have h3 := bsm_heq_O82 (F.tower.history p.n).toHistory p.first p.last p.ordered hact
+  have h3 := bsm_heq (F.tower.history p.n).toHistory p.first p.last p.ordered hact
     (p.stages τs hτs).1 (p.stages τs hτs).2 (p.stages τt hτt).1 (p.stages τt hτt).2 (p.map q)
   have hmap' : p.map ((τt : ℝ), x'') = p.map q := hmap
   rw [hmap'] at h2

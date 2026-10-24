@@ -21,7 +21,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice
+theorem IMS03Embeddedness.ConsumerAudit.morrey_oriented_forward_phase_splice
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)
     (aOrig : C(closedDisk, M)) {Lq La : ℝ≥0}

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileCapJets
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,9 +22,9 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp�
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem late_linked_witness_S48 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP3 : P3_O2 Hp) (Dbig : ℝ) (hDbig : 0 < Dbig) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
+    (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (Dbig : ℝ) (hDbig : 0 < Dbig) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ T : ℝ, ∀ (H : RetainedCoreHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters)
       (R : GeometricCutoffRecord H.toHistory i p)
       (b : (H.toHistory.event i).RetainedBoundaryIndex),
@@ -101,7 +102,7 @@ theorem late_linked_witness_S48 (Hp : DifferentialGeometry.RicciFlow.LongTime.An
         (mfderiv ThreeModel ThreeModel (TopologicalSpace.Opens.inclusion hsub) x) :=
     mfderiv_comp x hwin hinc
   have hid := mfderiv_opens_incl (I := ThreeModel) hsub x
-  have hw2 := windowMetric_inner_eq_of_lowerOrder_O2 d hk' w'' (w₁.restrictWindow hDbig hD) x v z
+  have hw2 := windowMetric_inner_eq_of_lowerOrder d hk' w'' (w₁.restrictWindow hDbig hD) x v z
   rw [hw2, DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
   have h2x := h2 (TopologicalSpace.Opens.inclusion hsub x) v z
   have hout := H.event_output i

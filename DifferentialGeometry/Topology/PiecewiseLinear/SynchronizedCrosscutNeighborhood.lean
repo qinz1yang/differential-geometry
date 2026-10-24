@@ -8,10 +8,10 @@ open Set
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
+theorem SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
     {Z : Set M} (hZ : IsClosed Z) (hZsheet : Z ⊆ As ∪ Bs)
     (hZfaces : Disjoint Z (D ∪ F)) :
     ∃ (P V : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
@@ -141,10 +141,10 @@ theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
     exact ⟨hr k, he k, (hcenter k).trans (hγzero k), hsource k, hcurve k, haxis k⟩
 
 open Classical in
-theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood
+theorem SeamMarkedBandFilling.exists_crosscut_neighborhood
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
     ∃ (P V : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (N X Y : Set (ℝ × ℝ)) (H : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3))
       (δ ε : ℝ → ℝ × ℝ) (p : Fin 2 → ℝ × ℝ)

@@ -163,7 +163,7 @@ theorem exists_opposite_axial_coordinates_threshold
       · rw [abs_of_nonpos hk, abs_of_nonpos hl, neg_sub_neg, abs_sub_comm]
     have hc' : |k - l| / L = |(|k|) / L - (|l|) / L| := by
       rw [← sub_div, abs_div, abs_of_pos hL, hsame]
-    rw [hscale, hc', comparisonAngle_abs_sub (div_pos hkpos hL) (div_pos hlpos hL),
+    rw [hscale, hc', DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_abs_sub (div_pos hkpos hL) (div_pos hlpos hL),
       sub_zero] at hclose
     exact (not_lt_of_ge htheta') ((le_abs_self _).trans_lt hclose)
   refine ⟨hopposite, ?_, ?_⟩ <;> dsimp only [L₀] at hLL <;> linarith [le_abs_self H]

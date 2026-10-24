@@ -11,27 +11,27 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance ballChartsFaces_FC39P0c : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsFaces : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothFaces_FC39P0c : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothFaces : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance boundaryNonempty_FC39P0c :
+local instance boundaryNonempty :
     Nonempty (Integral.DivergenceTheorem.WithBoundary.HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
   show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
-local instance boundaryCharts_FC39P0c {M : Type*} [TopologicalSpace M]
+local instance boundaryCharts {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2))
       (Integral.DivergenceTheorem.WithBoundary.BoundaryManifold (𝓡∂ 3) M) :=
   Integral.DivergenceTheorem.WithBoundary.BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 
-local instance boundarySmooth_FC39P0c {M : Type*} [TopologicalSpace M]
+local instance boundarySmooth {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     IsManifold (𝓡 2) ∞ (Integral.DivergenceTheorem.WithBoundary.BoundaryManifold (𝓡∂ 3) M) :=
   Integral.DivergenceTheorem.WithBoundary.BoundaryManifold.isManifold (I := 𝓡∂ 3)
@@ -58,10 +58,10 @@ theorem sphereSlimEnd_set (b : Bool) :
     sphereSlimPieces.endSet (sphereSlimEnd b) = {x | sphereHeight x = slimEndHeight b} :=
   image_slimMap_end b
 
-def sphereSharedFace : ActualSharedFace sphereSlimPieces :=
+def sphereSharedFace : SharedFace sphereSlimPieces :=
   ⟨sphereSlimEnd false, rfl⟩
 
-theorem eq_sphereSharedFace (σ : ActualSharedFace sphereSlimPieces) : σ = sphereSharedFace := by
+theorem eq_sphereSharedFace (σ : SharedFace sphereSlimPieces) : σ = sphereSharedFace := by
   obtain ⟨e, he⟩ := σ
   obtain ⟨b, rfl⟩ := sphereSlimEnd_surjective e
   cases b
@@ -80,14 +80,14 @@ theorem sphereSharedFace_neighbour :
   rfl
 
 def sphereSharedSphereEquiv :
-    Fin 1 ≃ {σ : ActualSharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .sphere} where
+    Fin 1 ≃ {σ : SharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .sphere} where
   toFun _ := ⟨sphereSharedFace, sphereSharedFace_shape⟩
   invFun _ := 0
   left_inv _ := Subsingleton.elim _ _
   right_inv σ := Subtype.ext (eq_sphereSharedFace σ.1).symm
 
 def sphereSharedTorusEquiv :
-    Fin 0 ≃ {σ : ActualSharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .torus} where
+    Fin 0 ≃ {σ : SharedFace sphereSlimPieces // sphereSlimPieces.endShape σ.1 = .torus} where
   toFun i := i.elim0
   invFun σ := absurd σ.2 (by rw [eq_sphereSharedFace σ.1]; exact fun h => FaceShape.noConfusion h)
   left_inv i := i.elim0
@@ -264,7 +264,7 @@ theorem residualOwner_sphereResidual_true :
 theorem sphere_boundaryM2 :
     sphereSlimPieces.boundaryM2 = {x | sphereHeight x = -3 / 5} ∪ {x | sphereHeight x = 3 / 5} := by
   ext x
-  simp only [SlimPiecesV2.boundaryM2, mem_iUnion, mem_union]
+  simp only [SlimPieces.boundaryM2, mem_iUnion, mem_union]
   constructor
   · rintro ⟨F, hF⟩
     obtain ⟨b, rfl⟩ := sphereResidual_surjective F
@@ -362,4 +362,4 @@ theorem range_sideParam_map :
   · rintro ⟨p, ⟨z, rfl⟩, rfl⟩
     exact ⟨z, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

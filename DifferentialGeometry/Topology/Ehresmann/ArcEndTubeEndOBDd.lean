@@ -14,7 +14,7 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
 theorem exists_arc_end_tube_endpoint_OBDd
-    (P : ProperSmoothSurfaceSubmersion_EFE I M ι Bs) (γ : SmoothEmbeddedBaseArc_EFE Bs)
+    (P : ProperSmoothSurfaceSubmersion I M ι Bs) (γ : SmoothEmbeddedBaseArc Bs)
     {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :
     ∃ (U : Set M) (h : M → ℝ) (a : H → ℝ), IsOpen U ∧ P.toFun ⁻¹' {γ.toFun t₀} ⊆ U ∧
       U ⊆ P.toFun ⁻¹' Bs ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ h U ∧
@@ -25,7 +25,7 @@ theorem exists_arc_end_tube_endpoint_OBDd
   have hTB : γ.toFun '' Icc 0 1 ⊆ Bs := fun z ⟨t, hmem, hz⟩ => hz ▸ γ.mapsTo hmem
   rcases ht with rfl | rfl
   · obtain ⟨U, h, a, hUo, hfU, hUB, -, hh, hsurj, hlev, hside, ha, hha⟩ :=
-      exists_end_defining_function_descent_EFE P γ.smooth.continuousOn γ.injOn
+      exists_end_defining_function_descent P γ.smooth.continuousOn γ.injOn
         (T := γ.toFun '' Icc 0 1) subset_rfl hTB ⟨univ, isOpen_univ, trivial, fun _ h => h.1⟩
         (E' := ∅) isClosed_empty (notMem_empty _)
     exact ⟨U, h, a, hUo, hfU, hUB, hh, hsurj, hlev, hside, ha, hha⟩
@@ -45,7 +45,7 @@ theorem exists_arc_end_tube_endpoint_OBDd
         ⟨by linarith [ht.2], by linarith [ht.1]⟩ hst
       linarith
     obtain ⟨U, h, a, hUo, hfU, hUB, -, hh, hsurj, hlev, hside, ha, hha⟩ :=
-      exists_end_defining_function_descent_EFE P hcont hinj (T := γ.toFun '' Icc 0 1)
+      exists_end_defining_function_descent P hcont hinj (T := γ.toFun '' Icc 0 1)
         (by rw [hrev]) hTB ⟨univ, isOpen_univ, trivial, fun _ h => hrev ▸ h.1⟩
         (E' := ∅) isClosed_empty (notMem_empty _)
     refine ⟨U, h, a, hUo, ?_, hUB, hh, hsurj, ?_, hside, ha, hha⟩

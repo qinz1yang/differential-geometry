@@ -135,11 +135,11 @@ theorem exists_uniform_complete_normal_charts_with_metric_laws (n K : ℕ) (hn :
       Φ.toOpenPartialHomeomorph
       (Φ.contMDiffOn_toFun.of_le (by decide))
       (Φ.contMDiffOn_invFun.of_le (by decide)) ha
-    · exact (Metric.ball_subset_ball (by linarith)).trans hsrc'
+    · exact (_root_.Metric.ball_subset_ball (by linarith)).trans hsrc'
     · exact (hgeom.2.1 a (by linarith)).trans
         (congrArg (fun y => Metric.ball y a) hzero.symm)
     · intro z hz
-      have h := hgeom.1 z (Metric.ball_subset_ball (by linarith) hz)
+      have h := hgeom.1 z (_root_.Metric.ball_subset_ball (by linarith) hz)
       rw [← hzero] at h
       exact h
     · intro z hz

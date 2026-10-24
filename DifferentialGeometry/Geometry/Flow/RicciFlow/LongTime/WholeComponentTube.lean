@@ -20,7 +20,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-theorem cutTubeDisjoint_of_wholeComponent_CXHB2 (Rc : GeometricCutoffRecord H i pp)
+theorem cutTubeDisjoint_of_wholeComponent (Rc : GeometricCutoffRecord H i pp)
     {eps η C1w C2w : ℝ} (heps : eps < 1 / 11) (hdelta : ∀ j, Rc.delta j ≤ eps)
     (hsmall : eps * (10 * C1w * Real.sqrt C2w) ≤ 1)
     {p' : (H.stage i.castSucc).Carrier} {v : ℕ → ℝ}
@@ -37,8 +37,8 @@ theorem cutTubeDisjoint_of_wholeComponent_CXHB2 (Rc : GeometricCutoffRecord H i 
   have hi : (11 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
     linarith
-  refine (disjoint_slab_of_wholeComponent_CXHB2 W
-    (domain_eq_component_of_posOrRound_CXHB2 W hW) nk hsmall).mono_right ?_
+  refine (disjoint_slab_of_wholeComponent W
+    (domain_eq_component_of_posOrRound W hW) nk hsmall).mono_right ?_
   rintro _ ⟨z, rfl⟩
   refine ⟨(z.1, z.2.val), ⟨mem_univ _, ?_, ?_⟩, hmap z⟩ <;> linarith [z.2.2.1, z.2.2.2]
 
@@ -48,11 +48,11 @@ namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-theorem htrans_event_record_CXHB2 (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
+theorem htrans_event_record (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
     (heps : eps < 1 / 11) (hdelta : ∀ j, Rc.delta j ≤ eps)
     {p : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p q)
-    {ε C1f C2f m : ℝ} {kk : ℕ} (D : (H.event i).BufferedFootprintData_P6ST2 p q ε C1f C2f m kk)
+    {ε C1f C2f m : ℝ} {kk : ℕ} (D : (H.event i).BufferedFootprintData p q ε C1f C2f m kk)
     {η₁ C1₁ C2₁ C1 C2 : ℝ} (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -66,7 +66,7 @@ theorem htrans_event_record_CXHB2 (Rc : GeometricCutoffRecord H i pp) {eps : ℝ
   have hlt : neckModelTolerance (ε / 2) < 1 / 11 := by
     have := neckModelTolerance_le (ε / 2)
     linarith [D.ηout_lt]
-  have hA := MetricCutCapEvent.frequently_not_fineMargin_P6ST2 D
+  have hA := MetricCutCapEvent.frequently_not_fineMargin D
     (le_refl (neckModelTolerance (ε / 2))) h1 h2 hnot
   intro hev
   have hev' : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
@@ -76,13 +76,13 @@ theorem htrans_event_record_CXHB2 (Rc : GeometricCutoffRecord H i pp) {eps : ℝ
       ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
       (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
-    exact alt_posOrRound_of_not_fineMarginGood_CXHT
+    exact alt_posOrRound_of_not_fineMarginGood
       (g := (H.event i).incoming.flow.base.metric (D.v n)) hη (by linarith) hC1f hC2f hm hm'
       hbad W hW
   have hvt : Tendsto D.v atTop (𝓝[<] H.time i.succ) :=
     tendsto_nhdsWithin_iff.mpr ⟨D.v_tendsto, Eventually.of_forall fun n => (D.v_mem n).2⟩
-  have htube := Rc.cutTubeDisjoint_of_wholeComponent_CXHB2 heps hdelta hδ hvt hposround
-  exact MetricCutCapEvent.htrans_event_CXHT hcross htube D hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f
+  have htube := Rc.cutTubeDisjoint_of_wholeComponent heps hdelta hδ hvt hposround
+  exact MetricCutCapEvent.htrans_event hcross htube D hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f
     hm hm' h1 h2 hnot hev
 
 end ObservedHistory

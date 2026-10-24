@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,43 +28,43 @@ theorem exists_late_cut_family_of_cores_v4_S59 {P : OrientedThreeStage.{u}} {g :
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hNCB : ∀ (T : ℝ) (hT : B.start ≤ T) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j)
-      (hball : ∀ j, ⌈(B.restart_S30 T hT).start⌉₊ ≤ j → ∀ i (q : Fin (base i).count) (p : CuspHalfSpace),
+      (hball : ∀ j, ⌈(B.restart T hT).start⌉₊ ≤ j → ∀ i (q : Fin (base i).count) (p : CuspHalfSpace),
         p.2.val 0 ≤ level j + 200 →
-          (base i).cuspMap q p ∈ riemannianBallOf ((B.restart_S30 T hT).model i).metric ((B.restart_S30 T hT).model i).basepoint
-            (2 * ((B.restart_S30 T hT).accuracy (slices j).time)⁻¹))
-      (_hcore : ∀ j, ⌈(B.restart_S30 T hT).start⌉₊ ≤ j → ∀ i : Fin (B.restart_S30 T hT).count,
-        Set.range (trunc_S24 (B.restart_S30 T hT) base level two_le j i).inclusion ⊆
-          riemannianBallOf ((B.restart_S30 T hT).model i).metric ((B.restart_S30 T hT).model i).basepoint
-            ((B.restart_S30 T hT).accuracy (slices j).time)⁻¹)
+          (base i).cuspMap q p ∈ riemannianBallOf ((B.restart T hT).model i).metric ((B.restart T hT).model i).basepoint
+            (2 * ((B.restart T hT).accuracy (slices j).time)⁻¹))
+      (_hcore : ∀ j, ⌈(B.restart T hT).start⌉₊ ≤ j → ∀ i : Fin (B.restart T hT).count,
+        Set.range (trunc (B.restart T hT) base level two_le j i).inclusion ⊆
+          riemannianBallOf ((B.restart T hT).model i).metric ((B.restart T hT).model i).basepoint
+            ((B.restart T hT).accuracy (slices j).time)⁻¹)
       ,
       (∀ j, (B.accuracy (slices j).time)⁻¹ / 2 ≤ level j) →
-      (∀ j, ⌈(B.restart_S30 T hT).start⌉₊ ≤ j → ∀ i : Fin (B.restart_S30 T hT).count,
-        riemannianClosedBallOf ((B.restart_S30 T hT).model i).metric
-            ((B.restart_S30 T hT).model i).basepoint
-            (((B.restart_S30 T hT).accuracy (slices j).time)⁻¹ / 2) ⊆
-          interior (Set.range (trunc_S24 (B.restart_S30 T hT) base level two_le j i).inclusion)) →
-      ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈(B.restart_S30 T hT).start⌉₊ ≤ j), N ≤ j →
-      ∀ C (i : Fin (realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).components.count),
-        (∀ c : Fin (B.restart_S30 T hT).count,
+      (∀ j, ⌈(B.restart T hT).start⌉₊ ≤ j → ∀ i : Fin (B.restart T hT).count,
+        riemannianClosedBallOf ((B.restart T hT).model i).metric
+            ((B.restart T hT).model i).basepoint
+            (((B.restart T hT).accuracy (slices j).time)⁻¹ / 2) ⊆
+          interior (Set.range (trunc (B.restart T hT) base level two_le j i).inclusion)) →
+      ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈(B.restart T hT).start⌉₊ ≤ j), N ≤ j →
+      ∀ C (i : Fin (realDec (B.restart T hT) base level two_le slices htimes hball j C).components.count),
+        (∀ c : Fin (B.restart T hT).count,
           Disjoint
-            ((fun x => (((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).reconstruction.val
-                ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
+            ((fun x => (((realDec (B.restart T hT) base level two_le slices htimes hball j C).reconstruction.val
+                ((realDec (B.restart T hT) base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
                   (slices j).stage.Carrier)) ''
-              ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).carrier.pieceInterior
-                ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).components.piece i) :
+              ((realDec (B.restart T hT) base level two_le slices htimes hball j C).carrier.pieceInterior
+                ((realDec (B.restart T hT) base level two_le slices htimes hball j C).components.piece i) :
                   Set _))
-            ((fun x => sliceCast_CX4 (slices j)
-                ((B.restart_S30 T hT).toCores.map c (slices j).time (ceil_le_time_S31 (B.restart_S30 T hT) slices htimes j hj)
-                  ((trunc_S24 (B.restart_S30 T hT) base level two_le j c).inclusion x))) ''
-              ((trunc_S24 (B.restart_S30 T hT) base level two_le j c).core.interior : Set _))) →
-        ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).component i).model.boundary
-            ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
+            ((fun x => sliceCast (slices j)
+                ((B.restart T hT).toCores.map c (slices j).time (ceil_le_time (B.restart T hT) slices htimes j hj)
+                  ((trunc (B.restart T hT) base level two_le j c).inclusion x))) ''
+              ((trunc (B.restart T hT) base level two_le j c).core.interior : Set _))) →
+        ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).model.boundary
+            ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
-          ((realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C).component i)
-          (cutMetric_S25 ((slices j).componentMetric C)
-            (realDec_S31 (B.restart_S30 T hT) base level two_le slices htimes hball j C) i) (K + 4) w)) :
+          ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
+          (cutMetric ((slices j).componentMetric C)
+            (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w)) :
     Nonempty (LateCutFamily F K slices) :=
   exists_late_cut_family_of_cores_v3_S47 F K hK δ hadm hdec slices htimes hnonempty B base hNCB
-    (hNC_S59 slices htimes B base)
+    (hNC slices htimes B base)
 
 end DifferentialGeometry.RicciFlow.LongTime

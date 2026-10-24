@@ -1,0 +1,56 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseAccuracy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+open scoped NNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem capWindow_ge_smallvol_C12X :
+    4 * StandardCap.transitionEnd + 6 ≤ capWindowRadius + 1 := by
+  have hte := StandardCap.transitionEnd_pos
+  unfold capWindowRadius
+  linarith
+
+theorem exists_chain_localKappaWindow_C12X :
+    ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
+    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ (pBase : CutoffParameters) (S : PreparedSpatialChain pBase C P g),
+      pBase.fixed = fixed ∧ ModelConstraintsSupply pBase εProf.{u} ∧
+      capWindowRadius + 1 ≤ pBase.modelRadius ∧
+      ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = S.tower ∧
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) ∧
+        (LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
+          ∀ A : ℝ, 0 < A → ∃ κ'' : ℝ, 0 < κ'' ∧
+            LocalKappaWindowAt F (fun _ => 0) A κ'') := by
+  have hD := capWindow_ge_smallvol_C12X
+  let Nof : ∀ P : OrientedThreeStage.{u}, ℕ :=
+    fun P => (exists_uniform_stageDegreeBound P).choose
+  let chainEntry := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+    localKappaWindow_of_chain.{u} (capWindowRadius + 1) hD C (Nof P)
+      (exists_uniform_stageDegreeBound P).choose_spec.1
+  let ε₀ : ClosedBirthConstants → ∀ P : OrientedThreeStage.{u}, P.Metric → ℝ := fun C P _ =>
+    Classical.choose (chainEntry C P)
+  let εSpec := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+    Classical.choose_spec (chainEntry C P)
+  have hε₀ : ∀ C P g, 0 < ε₀ C P g := fun C P _ => (εSpec C P).1
+  obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_pBase_acc_C12X.{u} ε₀ hε₀
+  refine ⟨fixed, C, fun P g => ?_⟩
+  obtain ⟨pBase, base, hfixed, hprof, hacc, hrad, -, -, hS⟩ := hex P g
+  obtain ⟨S, -, -⟩ := hS (fun _ _ _ _ => 1) (fun _ _ _ _ => one_pos)
+  refine ⟨pBase, S, hfixed, hprof, hrad, ?_⟩
+  exact (εSpec C P).2 S hrad hacc hprof.2.1
+    (fun F n j => (exists_uniform_stageDegreeBound P).choose_spec.2 F n j)
+
+end DifferentialGeometry.RicciFlow.LongTime

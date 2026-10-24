@@ -25,8 +25,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem edp04_original_slab_C14
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem original_slab
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a₀ b₀ : ℝ}
     (ha₀ : -(4 * Δ) < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀) (hb₀ : b₀ < 4 * Δ) :
     ∃ Φ : {p : X // p ∈ ball j (100 * Δ * ρ j) ∧ L.edge.coord j p = 0 ∧
@@ -75,7 +75,7 @@ theorem edp04_original_slab_C14
     have hcen : P.center = j := (congrArg EdgeChart.center hP).trans hcc
     rw [hcen, ← hball y]
     rfl
-  obtain ⟨Φn, h1, h2, h3⟩ := P.slab_homeomorph_EDP3 hΔ ha₀ h0 hb₀
+  obtain ⟨Φn, h1, h2, h3⟩ := P.slab_homeomorph hΔ ha₀ h0 hb₀
   have hZ : {y : X | y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
       edgeRowHeight Δ (fun x => Fs x / ρ j) (fun x => ρ x / ρ j) y ≤ 4 * Δ} =
       {p : X | p ∈ Bp ∧ η p = 0 ∧ Fs p / ρ p ≤ 4 * Δ} := by
@@ -96,8 +96,8 @@ theorem edp04_original_slab_C14
     rw [hH4, hH4] at h
     exact h
 
-theorem edp04_fibre_closedCell_phys_EDP3
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem fibre_closedCell_phys
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * Δ) :
     Nonempty ({p : X // p ∈ ball j (100 * Δ * ρ j) ∧ L.edge.coord j p = a ∧
         L.edge.smoothing p / ρ p ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧
@@ -141,7 +141,7 @@ theorem edp04_fibre_closedCell_phys_EDP3
     have hcen : P.center = j := (congrArg EdgeChart.center hP).trans hcc
     rw [hcen, ← hball y]
     rfl
-  obtain ⟨⟨ψ⟩, -, hconn⟩ := P.fibre_closedCell_EDP3 hΔ ha
+  obtain ⟨⟨ψ⟩, -, hconn⟩ := P.fibre_closedCell hΔ ha
   have hF : {y : X | y ∈ ball P.center (100 * Δ) ∧ P.coord y = a ∧
       edgeRowHeight Δ (fun x => Fs x / ρ j) (fun x => ρ x / ρ j) y ≤ 4 * Δ} =
       {p : X | p ∈ Bp ∧ η p = a ∧ Fs p / ρ p ≤ 4 * Δ} := by
@@ -153,8 +153,8 @@ theorem edp04_fibre_closedCell_phys_EDP3
   exact ⟨⟨eF.symm.trans ψ⟩, (eF.symm.trans ψ).symm.compactSpace,
     (eF.symm.trans ψ).symm.connectedSpace_iff.mp hcell⟩
 
-theorem edp04_original_fibre_C14
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem original_fibre
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * Δ) :
     Nonempty ({p : X // p ∈ ball j (100 * Δ * ρ j) ∧ L.edge.coord j p = a ∧
         L.edge.smoothing p / ρ p ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧
@@ -173,7 +173,7 @@ theorem edp04_original_fibre_C14
     ⟨by linarith, by linarith⟩
   have haI : a ∈ Ioo (-((|a| + 4 * Δ) / 2)) ((|a| + 4 * Δ) / 2) :=
     ⟨by linarith [neg_abs_le a], by linarith [le_abs_self a]⟩
-  obtain ⟨Φ, hcoord, -, hrim⟩ := edp04_original_slab_C14 L hΔ hj (by linarith) h0 (by linarith)
+  obtain ⟨Φ, hcoord, -, hrim⟩ := original_slab L hΔ hj (by linarith) h0 (by linarith)
   let φ : {p : X // p ∈ ball j (100 * Δ * ρ j) ∧ L.edge.coord j p = 0 ∧
         L.edge.smoothing p / ρ p ≤ 4 * Δ} ≃ₜ
       {p : X // p ∈ ball j (100 * Δ * ρ j) ∧ L.edge.coord j p = a ∧
@@ -198,11 +198,11 @@ theorem edp04_original_fibre_C14
         (continuous_id.prodMk continuous_const)).subtype_mk _
       continuous_invFun := continuous_fst.comp
         (Φ.symm.continuous.comp (continuous_subtype_val.subtype_mk _)) }
-  obtain ⟨hcell, hc, hconn⟩ := edp04_fibre_closedCell_phys_EDP3 L hΔ hj ha
+  obtain ⟨hcell, hc, hconn⟩ := fibre_closedCell_phys L hΔ hj ha
   exact ⟨hcell, hc, hconn, φ, fun x => hrim _⟩
 
-theorem edp04_initial_fibre_EDP3
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem initial_fibre
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) {j : X} (hj : j ∈ L.edge.centres) {a : ℝ}
@@ -223,7 +223,7 @@ theorem edp04_initial_fibre_EDP3
   have hΔ0 : 0 < Δ := by linarith
   have hab := abs_nonneg a
   obtain ⟨-, -, -, -, Q, hQc, hQY, hQi⟩ :=
-    edp03_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
+    edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
   have hFa41 : Fa ⊆ {p | p ∈ ball j (100 * Δ * ρ j) ∧ |η p| ≤ 41 / 10 * Δ ∧
       t p ≤ 41 / 10 * Δ} := fun p hp => by
     refine ⟨hp.1, ?_, by linarith [hp.2.2]⟩
@@ -235,7 +235,7 @@ theorem edp04_initial_fibre_EDP3
   have hH4 : ∀ p, H₀ p = 4 * Δ ↔ t p = 4 * Δ := fun p => edgeRowHeight_eq_four_iff_EDP3 hΔ0
   have hYa : ∀ p, p ∈ ball j (100 * Δ * ρ j) → η p = a → t p ≤ 4 * Δ → p ∈ Y :=
     fun p hp he ht => ⟨hp, by rw [he]; linarith, by linarith⟩
-  obtain ⟨hcell, hcpt, hconn⟩ := edp04_fibre_closedCell_phys_EDP3 L hΔ0 hj ha
+  obtain ⟨hcell, hcpt, hconn⟩ := fibre_closedCell_phys L hΔ0 hj ha
   refine ⟨?_, ?_, fun p hp => ?_, ⟨Q, hQc, hQY, hQi, hFa41.trans hQi⟩, hcell,
     isCompact_iff_compactSpace.mpr hcpt, isConnected_iff_connectedSpace.mpr hconn⟩
   · ext p
@@ -251,11 +251,11 @@ theorem edp04_initial_fibre_EDP3
     · rintro ⟨⟨hp, he, ht⟩, ht4⟩
       exact ⟨hYa p hp he ht, he, (hH4 p).mpr ht4⟩
   · have h41 := hFa41 hp
-    exact (L.edge_enclosure_KC hΔ0 hμ hτ hlam hj (by norm_num) (by norm_num) hp.1 h41.2.1
+    exact (L.edge_enclosure hΔ0 hμ hτ hlam hj (by norm_num) (by norm_num) hp.1 h41.2.1
       h41.2.2).2 (by norm_num)
 
-theorem edp04_initial_fibre_staged_EDP3 (P : C14PreFinal)
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
+theorem initial_fibre_staged (P : C14Pre)
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)
     {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * P.Δ) :
     let η := L.edge.coord j
@@ -271,6 +271,6 @@ theorem edp04_initial_fibre_staged_EDP3 (P : C14PreFinal)
         interior Q ∧ Fa ⊆ interior Q) ∧
     Nonempty (Fa ≃ₜ ClosedCell 2) ∧ IsCompact Fa ∧ IsConnected Fa := by
   obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, -, -, -⟩ := c14_edp03_params_EDP3 P.toC14PreSplit
-  exact edp04_initial_fibre_EDP3 L hΔ hμ hτ hlam hσc hb hj ha
+  exact initial_fibre L hΔ hμ hτ hlam hσc hb hj ha
 
 end DifferentialGeometry.Geometry.Collapse

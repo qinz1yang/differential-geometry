@@ -2,6 +2,7 @@ import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
 import DifferentialGeometry.Topology.VanKampen.TwoCoverChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

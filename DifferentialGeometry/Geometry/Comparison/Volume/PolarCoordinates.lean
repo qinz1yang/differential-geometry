@@ -837,7 +837,6 @@ private theorem lintegral_volumeIoiPow_indicator_ray
     · exact ENNReal.measurable_ofReal.comp (measurable_subtype_coe.pow_const n)
     · exact ((hW.mul (ENNReal.measurable_ofReal.comp hD)).indicator hU).comp
         (measurable_subtype_coe.smul measurable_const)
-
   run_tac do Lean.logInfo m!"PTR_PROFILE_HELPER_END {(← IO.monoMsNow)}"
   exact hprofile
 

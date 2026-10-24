@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalScalarDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorNormalizedPinching
 import DifferentialGeometry.Geometry.Neck.NormalizedLift
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set Bundle Manifold

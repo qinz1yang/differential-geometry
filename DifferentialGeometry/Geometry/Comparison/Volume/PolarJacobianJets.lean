@@ -1,15 +1,26 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+import DifferentialGeometry.Geometry.Exponential.GaussLemma.FirstJet
+import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold Matrix
-open scoped Topology Manifold ContDiff BigOperators
+open scoped Topology Manifold ContDiff BigOperators Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+private theorem iteratedDeriv_two_eq_of_hasDerivAt
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {G B : ℝ → V} {C : V} {x : ℝ}
+    (hG : ∀ t, HasDerivAt G (B t) t) (hB : HasDerivAt B C x) :
+    iteratedDeriv 2 G x = C := by
+  have hderiv : deriv G = B := funext fun t ↦ (hG t).deriv
+  rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one, hderiv]
+  exact hB.deriv
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
@@ -32,14 +43,23 @@ theorem matrixCurve_det_sqrt_jets_at_identity
       iteratedDeriv 2 (fun t ↦ Real.sqrt (G t).det) 0 =
         (1 / 2 : ℝ) * Matrix.trace C := by
   classical
+  have hGBmat : ∀ t, HasDerivAt G (B t) t := by
+    intro t
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hGB t i j
+  have hBCmat : HasDerivAt B C 0 := by
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hBC i j
   have hdet (t : ℝ) : HasDerivAt (fun s ↦ (G s).det)
       (Matrix.trace ((G t).adjugate * B t)) t :=
     DifferentialGeometry.Integral.Measure.hasDerivAt_det_eq_trace_adjugate_mul
       G (B t) t (hGB t)
-  have hdet_deriv : deriv (fun t ↦ (G t).det) =
-      fun t ↦ Matrix.trace ((G t).adjugate * B t) := by
-    funext t
-    exact (hdet t).deriv
   have hadj : ∀ i j, DifferentiableAt ℝ (fun t ↦ (G t).adjugate i j) 0 := by
     intro i j
     exact (DifferentialGeometry.Analysis.contDiff_adjugate_of_entries G hG i j).differentiable
@@ -67,13 +87,10 @@ theorem matrixCurve_det_sqrt_jets_at_identity
       simpa only [Matrix.one_mul] using hsum
     exact HasDerivAt.fun_sum houter
   have hdetTwo : iteratedDeriv 2 (fun t ↦ (G t).det) 0 =
-      Matrix.trace C := by
-    rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one,
-      hdet_deriv]
-    exact htrace.deriv
+      Matrix.trace C :=
+    iteratedDeriv_two_eq_of_hasDerivAt hdet htrace
   have hdetOneDeriv : deriv (fun t ↦ (G t).det) 0 = 0 := by
-    rw [hdet_deriv]
-    change Matrix.trace ((G 0).adjugate * B 0) = 0
+    rw [(hdet 0).deriv]
     rw [hG0, hB0]
     simp
   have hdetOne : iteratedDeriv 1 (fun t ↦ (G t).det) 0 = 0 := by
@@ -95,24 +112,24 @@ theorem matrixCurve_det_sqrt_jets_at_identity
       simpa only [Matrix.mul_zero, Matrix.trace_zero, mul_zero, zero_mul]
         using hsqrtOneHas
     exact this.deriv
-  have hdetCont : ContDiff ℝ ∞ (fun t ↦ (G t).det) :=
-    DifferentialGeometry.Analysis.contDiff_det_of_entries G hG
-  have hsqrt : ContDiffAt ℝ 2 Real.sqrt ((G 0).det) := by
-    rw [hdetZero]
-    exact Real.contDiffAt_sqrt one_ne_zero
-  have hcomp := iteratedDeriv_comp_two (g := Real.sqrt)
-    (f := fun t ↦ (G t).det) (x := (0 : ℝ)) hsqrt
-    (hdetCont.contDiffAt.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞))
-  change iteratedDeriv 2 (Real.sqrt ∘ fun t ↦ (G t).det) 0 = _ at hcomp
-  rw [hdetZero, hdetOneDeriv, zero_pow (by norm_num : (2 : ℕ) ≠ 0),
-    mul_zero, zero_add, hdetTwo] at hcomp
-  have hsqrtDeriv : deriv Real.sqrt 1 = (1 / 2 : ℝ) := by
-    simpa using (Real.hasDerivAt_sqrt one_ne_zero).deriv
-  rw [hsqrtDeriv] at hcomp
+  have hG2 : ContDiffAt ℝ 2 G 0 := by
+    have hpi : ContDiffAt ℝ 2
+        (fun t : ℝ => fun i : Fin n => fun j : Fin n => G t i j) 0 := by
+      rw [contDiffAt_pi]
+      intro i
+      rw [contDiffAt_pi]
+      intro j
+      exact (hG i j).contDiffAt.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)
+    exact hpi
+  have hzero : deriv G 0 = 0 :=
+    (hGBmat 0).deriv.trans (by rw [hB0])
+  have hCeq : iteratedDeriv 2 G 0 = C :=
+    iteratedDeriv_two_eq_of_hasDerivAt hGBmat hBCmat
   have hsqrtTwo : iteratedDeriv 2
       (fun t ↦ Real.sqrt (G t).det) 0 = (1 / 2 : ℝ) * Matrix.trace C := by
-    change iteratedDeriv 2 (Real.sqrt ∘ fun t ↦ (G t).det) 0 = _
-    exact hcomp
+    have hmain :=
+      Matrix.iteratedDeriv_two_sqrt_det_of_deriv_eq_zero hG2 hzero hpos
+    simpa [hG0, hCeq] using hmain
   exact ⟨hdetOne, hdetTwo, hsqrtOne, hsqrtTwo⟩
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -138,38 +155,27 @@ theorem intrinsicFrameMetric_first_jet_swap_last
         (fun _ ↦ a) b c =
       iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) c b := by
-  have hfun : (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z b c) =
-      (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z c b) := by
+  have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
+  have hsym : ∀ z b c,
+      intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
     let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
       fun x v ↦ hEnorm x v
-    funext z
     change intrinsicFrameMetric (I := I) g hNorm p z b c =
       intrinsicFrameMetric (I := I) g hNorm p z c b
     rw [intrinsicFrameMetric_apply]
     exact g.symm _ _ _
-  have h := congrArg (fun f : E → ℝ ↦
-      iteratedFDeriv ℝ 1 f 0 (fun _ ↦ a)) hfun
-  have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hmetric_b := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ b))
-  have hmetric_c := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ c))
-  have hb :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z b c) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) b c := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_b (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  have hc :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z c b) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) c b := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_c (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  exact hb.symm.trans (h.trans hc)
+  have hbc :=
+    DifferentialGeometry.Geometry.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a b c
+  have hcb :=
+    DifferentialGeometry.Geometry.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a c b
+  exact hbc.trans hcb.symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -182,69 +188,22 @@ theorem intrinsicFrameMetric_first_jet_diag_first
     (a c : E) :
     iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) a c = 0 := by
-  have hline : (fun t : ℝ ↦
-      intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) =
-      (fun _ : ℝ ↦ Inner.inner ℝ a c) := by
-    funext t
-    by_cases ht : t = 0
-    · subst t
-      rw [zero_smul]
-      change intrinsicFrameMetric (I := I) g (fun x v ↦ hEnorm x v) p 0 a c =
-        Inner.inner ℝ a c
-      have hz := intrinsicFrameMetric_zero (I := I) g
-        (fun x v ↦ hEnorm x v) p
-      calc
-        intrinsicFrameMetric (I := I) g (fun x v ↦ hEnorm x v) p 0 a c =
-            (innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ) a c :=
-          congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ ↦ A a c) hz
-        _ = Inner.inner ℝ a c := rfl
-    · have hrad := intrinsicFrameMetric_radial (I := I) g hEnorm p (t • a) c
-      have hmul : t * intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c =
-          t * Inner.inner ℝ a c := by
-        simpa only [map_smul, _root_.smul_apply, smul_eq_mul,
-          real_inner_smul_left] using hrad
-      exact (mul_left_cancel₀ ht hmul)
-  have h := congrArg (fun f : ℝ → ℝ ↦
-      iteratedFDeriv ℝ 1 f 0 (fun _ ↦ (1 : ℝ))) hline
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hmetric_a := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ a))
-  have hbridge :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z a c) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) a c := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_a (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ a
-  have hscalar :
-      iteratedFDeriv ℝ 1 (fun t : ℝ ↦
-          intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) 0
-          (fun _ ↦ (1 : ℝ)) =
-        iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z a c) 0 (fun _ ↦ a) := by
-    have hscalarCont : ContDiff ℝ ∞ (fun z : E ↦
-        intrinsicFrameMetric (I := I) g hEnorm p z a c) :=
-      (hmetric.clm_apply
-        (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ a))).clm_apply
-        (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ c))
-    have hcomp := L.iteratedFDeriv_comp_right hscalarCont 0
-      (i := 1) (by simp)
-    have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
-    have hL :
-        (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z a c) ∘ L =
-          (fun t : ℝ ↦ intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) := by
-      funext t
-      simp only [Function.comp_apply, L,
-        ContinuousLinearMap.toSpanSingleton_apply]
-    rw [hL] at happ
-    simpa only [L, ContinuousLinearMap.toSpanSingleton_apply, zero_smul,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply, one_smul]
-      using happ
-  rw [← hbridge, ← hscalar]
-  rw [iteratedFDeriv_const_of_ne (by norm_num)
-    (Inner.inner ℝ a c)] at h
-  simpa using h
+  have hsym : ∀ z b c,
+      intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change intrinsicFrameMetric (I := I) g hNorm p z b c =
+      intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
+  exact
+    DifferentialGeometry.Geometry.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a a c
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -257,67 +216,22 @@ theorem intrinsicFrameMetric_first_jet_zero
     (a b c : E) :
     iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) b c = 0 := by
-  let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
-    fun x v ↦ hEnorm x v
-  change iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-    (fun _ ↦ a) b c = 0
-  let T : E → E → E → ℝ := fun x y z ↦
-    iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-      (fun _ ↦ x) y z
-  have hanti : ∀ x y z : E, T x y z + T y x z = 0 := by
-    intro x y z
-    have hdiag := intrinsicFrameMetric_first_jet_diag_first
-      (I := I) g hNorm p (x + y) z
-    change T (x + y) (x + y) z = 0 at hdiag
-    have htuple : (fun _ : Fin 1 ↦ x + y) =
-        (fun _ : Fin 1 ↦ x) + (fun _ : Fin 1 ↦ y) := by
-      funext i
-      rfl
-    dsimp only [T] at hdiag ⊢
-    rw [htuple] at hdiag
-    have hmap :
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-            ((fun _ : Fin 1 ↦ x) + (fun _ : Fin 1 ↦ y)) =
-          iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-              (fun _ : Fin 1 ↦ x) +
-            iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-              (fun _ : Fin 1 ↦ y) := by
-      let F := iteratedFDeriv ℝ 1
-        (intrinsicFrameMetric (I := I) g hNorm p) 0
-      have hmap' := F.map_update_add (fun _ : Fin 1 ↦ (0 : E)) (0 : Fin 1) x y
-      have hconst (z : E) : Function.update (fun _ : Fin 1 ↦ (0 : E)) 0 z =
-          (fun _ : Fin 1 ↦ z) := by
-        funext i
-        have hi : i = 0 := Fin.eq_zero i
-        subst i
-        simp
-      rw [hconst (x + y), hconst x, hconst y] at hmap'
-      exact hmap'
-    rw [hmap] at hdiag
-    simp only [_root_.add_apply] at hdiag
-    have hxmap :=
-      ((iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0)
-        (fun _ : Fin 1 ↦ x)).map_add x y
-    have hymap :=
-      ((iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0)
-        (fun _ : Fin 1 ↦ y)).map_add x y
-    rw [hxmap, hymap] at hdiag
-    simp only [_root_.add_apply] at hdiag
-    rw [intrinsicFrameMetric_first_jet_diag_first (I := I) g hNorm p x z,
-      intrinsicFrameMetric_first_jet_diag_first (I := I) g hNorm p y z] at hdiag
-    linarith
-  have hsab : T a b c = T a c b :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p a b c
-  have hsca : T c a b = T c b a :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p c a b
-  have hsba : T b a c = T b c a :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p b a c
-  have hac := hanti a c b
-  have hcb := hanti c b a
-  have hba := hanti b a c
-  change T a b c = 0
-  linarith
+  have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
+  have hsym : ∀ z b c,
+      intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change intrinsicFrameMetric (I := I) g hNorm p z b c =
+      intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
+  exact
+    DifferentialGeometry.Geometry.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a b c
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -338,13 +252,27 @@ theorem intrinsicFrameGram_radial_first_jet_zero
     (hmetric.clm_apply
       (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))).clm_apply
       (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ej))
+  have hsym : ∀ z b c,
+      intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change intrinsicFrameMetric (I := I) g hNorm p z b c =
+      intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
   have hambient : iteratedFDeriv ℝ 1 F 0 (fun _ ↦ u) = 0 := by
     dsimp only [F]
     rw [iteratedFDeriv_clm_apply_const_apply
         (hmetric.clm_apply
           (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))) (by simp),
       iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-    exact intrinsicFrameMetric_first_jet_zero (I := I) g hEnorm p u ei ej
+    exact
+      DifferentialGeometry.Geometry.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+        (intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+        (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) u ei ej
   let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ u
   have hcomp := L.iteratedFDeriv_comp_right hF 0 (i := 1) (by simp)
   have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
@@ -532,30 +460,19 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
     intrinsicMetricJet (I := I) g hEnorm p 0 a b 2 0 at hmetricJet
   have hexpand := intrinsicMetricJet_two_zero_of_launch_jets
     (I := I) g hEnorm p a b (hone a b) (htwo a b)
-  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ u
-  have hcomp := L.iteratedFDeriv_comp_right hF 0 (i := 2) (by norm_cast)
-  have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
-  have hFL : F ∘ L = (fun t : ℝ ↦
-      intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) := by
-    funext t
-    simp only [Function.comp_apply, F, L,
-      ContinuousLinearMap.toSpanSingleton_apply, intrinsicFrameGram, e]
-  rw [hFL] at happ
-  have hrhs :
-      ((iteratedFDeriv ℝ 2 F (L 0)).compContinuousLinearMap
-          (fun _ ↦ L)) (fun _ ↦ (1 : ℝ)) =
-        iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) := by
-    simp only [L, map_zero,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousLinearMap.toSpanSingleton_apply, one_smul]
-  rw [iteratedDeriv_eq_iteratedFDeriv]
+  have hline :=
+    DifferentialGeometry.iteratedDeriv_line_eq_iteratedFDeriv
+      (F := F) (U := Set.univ) (n := 2) isOpen_univ
+      (hF.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)).contDiffOn
+      (u := u) (t := 0) (by simp)
   calc
-    iteratedFDeriv ℝ 2
-        (fun t : ℝ ↦ intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0
-        (fun _ ↦ (1 : ℝ)) = iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) :=
-      happ.trans hrhs
-    _ = iteratedFDeriv ℝ 2
-        (intrinsicFrameMetric (I := I) g hEnorm p) 0 (fun _ ↦ u) e e := hambient
+    iteratedDeriv 2 (fun t : ℝ ↦
+        intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0 =
+        iteratedDeriv 2 (fun s : ℝ ↦ F (s • u)) 0 := rfl
+    _ = iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) := by
+      simpa only [zero_smul] using hline
+    _ = iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+        (fun _ ↦ u) e e := hambient
     _ = intrinsicMetricJet (I := I) g hEnorm p 0 a b 2 0 := hmetricJet
     _ = -(2 / 3 : ℝ) * g.inner p
         (riemannOp (LeviCivita (I := I) g) p
@@ -568,8 +485,7 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
           (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
           (normalFrame (I := I) g p u)
           (normalFrame (I := I) g p u))
-        (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i)) := by
-      rfl
+        (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]

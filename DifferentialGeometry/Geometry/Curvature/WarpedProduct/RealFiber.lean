@@ -298,7 +298,7 @@ theorem metricRm04StandardAt_warpedProduct_real_mixed [I.Boundaryless]
     (LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
     X.contMDiff U.contMDiff U.contMDiff (x := (x, r))
   rw [riemannSec_warped_real_vertical] at hR
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   have hX : X (x, r) = (u, 0) := Prod.ext hY rfl
   have hU : U (x, r) = (0, 1) := rfl
   rw [hX, hU, hY] at hR

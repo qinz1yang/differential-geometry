@@ -1,9 +1,10 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
+import DifferentialGeometry.Analysis.ODE.Flow.LipschitzBounds
 
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -38,48 +39,15 @@ theorem exists_uniform_chart_lipschitz_of_spatialC1
         LipschitzOnWith (Real.toNNReal K)
           (fun y : E => (X t ((chartAt H α).symm (I.symm y)) : E))
           (Metric.ball (I ((chartAt H α) α)) r') := by
-  set c : E := I ((chartAt H α) α) with hc_def
-  set Box : Set (ℝ × E) := Set.Icc (0 : ℝ) L ×ˢ Metric.closedBall c r with hBox
-  have hBoxCompact : IsCompact Box := by
-    rw [hBox]
-    exact (isCompact_Icc).prod (isCompact_closedBall c r)
-  have hBoxNonempty : Box.Nonempty := by
-    refine ⟨(0, c), ?_⟩
-    rw [hBox]
-    exact ⟨⟨le_refl 0, hL.le⟩, Metric.mem_closedBall_self hr.le⟩
-  have hNormCont : ContinuousOn (fun p : ℝ × E => ‖Function.uncurry Df p‖) Box :=
-    hDerCont.norm
-  obtain ⟨pmax, hpmaxMem, hpmaxMax⟩ :=
-    hBoxCompact.exists_isMaxOn hBoxNonempty hNormCont
-  set K : ℝ := ‖Function.uncurry Df pmax‖ with hK_def
-  have hK_nonneg : 0 ≤ K := by rw [hK_def]; exact norm_nonneg _
-  have hKbound : ∀ t ∈ Set.Icc (0 : ℝ) L, ∀ y ∈ Metric.closedBall c r,
-      ‖Df t y‖ ≤ K := by
-    intro t ht y hy
-    have hmem : (t, y) ∈ Box := by rw [hBox]; exact ⟨ht, hy⟩
-    have := hpmaxMax hmem
-    simpa [Function.uncurry, hK_def] using this
-  refine ⟨L, K, r, hL, hr, hK_nonneg, ?_⟩
-  intro t ht
-  have hconv : Convex ℝ (Metric.ball c r) := convex_ball c r
-  have hKcoe : (Real.toNNReal K : ℝ) = K := Real.coe_toNNReal K hK_nonneg
-  have hder_open : ∀ y ∈ Metric.ball c r,
-      HasFDerivWithinAt
-        (fun z : E => (X t ((chartAt H α).symm (I.symm z)) : E))
-        (Df t y) (Metric.ball c r) y := by
-    intro y hy
-    have hy_closed : y ∈ Metric.closedBall c r :=
-      Metric.ball_subset_closedBall hy
-    exact (hHasDeriv t ht y hy_closed).mono Metric.ball_subset_closedBall
-  have hbound_open : ∀ y ∈ Metric.ball c r,
-      ‖Df t y‖₊ ≤ Real.toNNReal K := by
-    intro y hy
-    have hy_closed : y ∈ Metric.closedBall c r :=
-      Metric.ball_subset_closedBall hy
-    have hnorm := hKbound t ht y hy_closed
-    rw [← NNReal.coe_le_coe, coe_nnnorm, hKcoe]
-    exact hnorm
-  exact hconv.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le hder_open hbound_open
+  classical
+  let f : ℝ → E → E := fun t y => (X t ((chartAt H α).symm (I.symm y)) : E)
+  have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) L, ∀ y ∈ Metric.closedBall (I ((chartAt H α) α)) r,
+      HasFDerivWithinAt (f t) (Df t y) (Metric.closedBall (I ((chartAt H α) α)) r) y :=
+    fun t ht y hy => hHasDeriv t ht y hy
+  obtain ⟨Lout, K, r', hLout, hK, hr', hr'le, hLip⟩ :=
+    exists_lipschitzOnWith_of_hasFDerivWithin (f := f) (Df := Df)
+      (x₀ := I ((chartAt H α) α)) (T := L) (r₀ := r) hL hr hderiv hDerCont
+  exact ⟨Lout, K, r', hLout, hr', hK, fun t ht => hLip t ht⟩
 
 omit [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

@@ -11,20 +11,20 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsBase_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsBase : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-def ActualComponent {X : Type*} [TopologicalSpace X] (S : Set X) : Type _ :=
+def Component {X : Type*} [TopologicalSpace X] (S : Set X) : Type _ :=
   { C : Set X // ∃ x ∈ S, C = connectedComponentIn S x }
 
-def ActualComponent.of {X : Type*} [TopologicalSpace X] {S : Set X} {x : X} (hx : x ∈ S) :
-    ActualComponent S :=
+def Component.of {X : Type*} [TopologicalSpace X] {S : Set X} {x : X} (hx : x ∈ S) :
+    Component S :=
   ⟨connectedComponentIn S x, x, hx, rfl⟩
 
-theorem ActualComponent.eq_of_mem {X : Type*} [TopologicalSpace X] {S : Set X}
-    {C C' : ActualComponent S} {z : X} (hz : z ∈ C.1) (hz' : z ∈ C'.1) : C = C' := by
+theorem Component.eq_of_mem {X : Type*} [TopologicalSpace X] {S : Set X}
+    {C C' : Component S} {z : X} (hz : z ∈ C.1) (hz' : z ∈ C'.1) : C = C' := by
   obtain ⟨x, -, hx⟩ := C.2
   obtain ⟨x', -, hx'⟩ := C'.2
   apply Subtype.ext
@@ -33,12 +33,12 @@ theorem ActualComponent.eq_of_mem {X : Type*} [TopologicalSpace X] {S : Set X}
   rw [hx'] at hz'
   rw [connectedComponentIn_eq hz, connectedComponentIn_eq hz']
 
-theorem ActualComponent.disjoint_of_ne {X : Type*} [TopologicalSpace X] {S : Set X}
-    {C C' : ActualComponent S} (h : C ≠ C') : Disjoint C.1 C'.1 :=
-  Set.disjoint_left.2 fun _ hz hz' => h (ActualComponent.eq_of_mem hz hz')
+theorem Component.disjoint_of_ne {X : Type*} [TopologicalSpace X] {S : Set X}
+    {C C' : Component S} (h : C ≠ C') : Disjoint C.1 C'.1 :=
+  Set.disjoint_left.2 fun _ hz hz' => h (Component.eq_of_mem hz hz')
 
-theorem ActualComponent.subset {X : Type*} [TopologicalSpace X] {S : Set X}
-    (C : ActualComponent S) : C.1 ⊆ S := by
+theorem Component.subset {X : Type*} [TopologicalSpace X] {S : Set X}
+    (C : Component S) : C.1 ⊆ S := by
   obtain ⟨x, -, hx⟩ := C.2
   rw [hx]
   exact connectedComponentIn_subset S x
@@ -113,10 +113,10 @@ def EdgeEnd : Type u :=
   {c : P.Base // c ∈ frontier P.cbase}
 
 abbrev EdgeBaseComponent : Type u :=
-  ActualComponent P.cbase
+  Component P.cbase
 
-abbrev EdgeActualComponent : Type u :=
-  ActualComponent P.edgePiece
+abbrev EdgeComponent : Type u :=
+  Component P.edgePiece
 
 def wholeComponent (C : P.EdgeBaseComponent) : Set W.Carrier :=
   Subtype.val '' {x : P.source | P.proj x ∈ C.1 ∧ P.height x ≤ P.level}
@@ -128,7 +128,7 @@ theorem frontier_cbase_subset : frontier P.cbase ⊆ P.cbase :=
   P.cbase_compact.isClosed.frontier_subset
 
 def EdgeEnd.component {P : EdgeBundle W} (e : P.EdgeEnd) : P.EdgeBaseComponent :=
-  ActualComponent.of (P.frontier_cbase_subset e.2)
+  Component.of (P.frontier_cbase_subset e.2)
 
 theorem disk_disjoint {c c' : P.Base} (h : c ≠ c') : Disjoint (P.disk c) (P.disk c') := by
   refine Set.disjoint_left.2 ?_
@@ -143,7 +143,7 @@ theorem wholeComponent_disjoint {C C' : P.EdgeBaseComponent} (h : C ≠ C') :
   rintro _ ⟨x, ⟨hx, -⟩, rfl⟩ ⟨y, ⟨hy, -⟩, hxy⟩
   have : y = x := Subtype.ext hxy
   subst this
-  exact h (ActualComponent.eq_of_mem hx hy)
+  exact h (Component.eq_of_mem hx hy)
 
 end EdgeBundle
 
@@ -182,7 +182,7 @@ def CircleBundle.tube {W : CompactCarrier.{u}} (R : CircleBundle W) (V : Set R.B
   Subtype.val '' (R.proj ⁻¹' V)
 
 abbrev ModelBoundaryFace {W : CompactCarrier.{u}} (P : PieceEmbedding W) : Type u :=
-  ActualComponent ((𝓡∂ 3).boundary P.Piece)
+  Component ((𝓡∂ 3).boundary P.Piece)
 
 structure CuspCores (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
   ports : W.model.boundary W.Carrier = E.image
@@ -245,7 +245,7 @@ def SlimEnd {W : CompactCarrier.{u}} {count : ℕ} {piece : Fin count → PieceE
     (model : ∀ j, SlimModel (piece j)) : Type :=
   {e : Fin count × Bool // slimModelIsInterval (model e.1)}
 
-structure SlimPiecesV2 (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
+structure SlimPieces (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
     (Z : ZeroDomains W) (C : CuspCores W E) where
   count : ℕ
   piece : Fin count → PieceEmbedding W
@@ -267,10 +267,10 @@ structure SlimPiecesV2 (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
   endFn_eq : ∀ e, range (piece e.1.1.1).map ∩ endNear e =
     {x | x ∈ endNear e ∧ endFn e x ≤ 0}
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-  {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+  {C : CuspCores W E} (S : Decomposition.SlimPieces W Z C)
 
 abbrev End : Type :=
   SlimEnd S.model
@@ -287,10 +287,10 @@ def endShape (e : S.End) : FaceShape :=
 def union : Set W.Carrier :=
   ⋃ j, range (S.piece j).map
 
-end SlimPiecesV2
+end SlimPieces
 
-def ActualSharedFace {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-    {C : CuspCores W E} (S : SlimPiecesV2 W Z C) : Type :=
+def SharedFace {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
+    {C : CuspCores W E} (S : SlimPieces W Z C) : Type :=
   { e : S.End // (S.endKind e).isSome }
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

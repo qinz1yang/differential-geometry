@@ -42,7 +42,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
@@ -279,7 +279,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem eseg_path_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
+theorem eseg_path (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
     (hE : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E) (p : H.Carrier) {η : ℝ}
     (hspd : ∀ μ ∈ Icc (0 : ℝ) 1,
       let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => E (r, p)) μ
@@ -305,25 +305,25 @@ theorem eseg_path_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carri
     have hmem : φ s ∈ Icc (0 : ℝ) 1 := by
       obtain ⟨hs0, hs1⟩ := hs
       constructor <;> nlinarith [h₁.1, h₁.2, h₂.1, h₂.2]
-    have h := mfderiv_curve_comp_scalar_CX5 (hu.mdifferentiableAt (by simp) : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) u (φ s)) (hφ s)
+    have h := mfderiv_curve_comp_scalar (hu.mdifferentiableAt (by simp) : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) u (φ s)) (hφ s)
     have h1 := hspd (φ s) hmem
     simp only at h1
     have hc : (μ₂ - μ₁) ^ 2 ≤ 1 := by nlinarith [h₁.1, h₁.2, h₂.1, h₂.2]
-    change H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector_CX5 s))
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector_CX5 s)) ≤ _
+    change H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector s))
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector s)) ≤ _
     rw [h]
     change H.metric.inner _ ((μ₂ - μ₁) • _) ((μ₂ - μ₁) • _) ≤ _
     simp only [map_smul, smul_apply, smul_eq_mul]
-    have hn := metric_inner_self_nonneg H.metric (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s)))
-    calc (μ₂ - μ₁) * ((μ₂ - μ₁) * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s)))
-          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s))))
-        = (μ₂ - μ₁) ^ 2 * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s)))
-          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s))) := by ring
-      _ ≤ 1 * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s)))
-          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector_CX5 (φ s))) := mul_le_mul_of_nonneg_right hc hn
+    have hn := metric_inner_self_nonneg H.metric (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
+    calc (μ₂ - μ₁) * ((μ₂ - μ₁) * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
+          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s))))
+        = (μ₂ - μ₁) ^ 2 * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
+          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s))) := by ring
+      _ ≤ 1 * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
+          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s))) := mul_le_mul_of_nonneg_right hc hn
       _ ≤ η ^ 2 := by rw [one_mul]; exact h1
 
-theorem E_mem_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier) {ρ' : ℝ}
+theorem E_mem_ball (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier) {ρ' : ℝ}
     (hbij : ∀ μ, Function.Bijective (fun p => E (μ, p)))
     (hsupp : ∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint ρ' → E (μ, p) = p) (μ : ℝ) {p : H.Carrier}
     (hp : p ∈ riemannianBallOf H.metric H.basepoint ρ') :
@@ -333,7 +333,7 @@ theorem E_mem_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carr
   have h2 : E (μ, p) = p := (hbij μ).1 h1
   exact hy (by rw [h2]; exact hp)
 
-theorem eseg_path_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
+theorem eseg_path_ball (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
     (hE : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E) {ρ' : ℝ}
     (hbij : ∀ μ, Function.Bijective (fun p => E (μ, p)))
     (hsupp : ∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint ρ' → E (μ, p) = p) {p : H.Carrier}
@@ -347,7 +347,7 @@ theorem eseg_path_ball_S101 (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.
       (∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ riemannianBallOf H.metric H.basepoint ρ') ∧
       ∀ s ∈ Ioo (0 : ℝ) 1, H.metric.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ η ^ 2 := by
-  obtain ⟨γ, hγ, h0, h1, hform, hspeed⟩ := eseg_path_S101 H E hE p hspd h₁ h₂
-  exact ⟨γ, hγ, h0, h1, fun s hs => (hform s hs) ▸ E_mem_ball_S101 H E hbij hsupp _ hp, hspeed⟩
+  obtain ⟨γ, hγ, h0, h1, hform, hspeed⟩ := eseg_path H E hE p hspd h₁ h₂
+  exact ⟨γ, hγ, h0, h1, fun s hs => (hform s hs) ▸ E_mem_ball H E hbij hsupp _ hp, hspeed⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -41,7 +41,7 @@ theorem circVerticalComponent_injective : Injective circVerticalComponent := by
     exact ⟨_, rfl⟩
   change edgeInterval b (iccEnd false) ∈ range (edgeInterval b') at hm
   rw [range_edgeInterval, mem_preimage, edgeBaseCoord_interval,
-    edgeShift_mem_Icc_iff (mem_Ioo_of_Icc_FC39P0b _)] at hm
+    edgeShift_mem_Icc_iff (mem_Ioo_of_Icc _)] at hm
   exact hm.1
 
 theorem circVerticalComponent_surjective (C : sphereEdgeBundle.EdgeBaseComponent) :
@@ -53,12 +53,12 @@ theorem circVerticalComponent_surjective (C : sphereEdgeBundle.EdgeBaseComponent
   · exact ⟨false, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
   · exact ⟨true, Subtype.ext (connectedComponentIn_edgeCbase hx).symm⟩
 
-def circActualFaceFun :
+def circFaceFun :
     Bool × Bool → CircleFaceLabel sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent
   | (false, b) => .vertical (circVerticalComponent b)
   | (true, σ) => .horizontal (sphereResidual σ)
 
-theorem circActualFaceFun_bijective : Bijective circActualFaceFun := by
+theorem circFaceFun_bijective : Bijective circFaceFun := by
   constructor
   · rintro ⟨_ | _, b⟩ ⟨_ | _, b'⟩ h
     · injection h with h'
@@ -73,26 +73,26 @@ theorem circActualFaceFun_bijective : Bijective circActualFaceFun := by
     · obtain ⟨b, rfl⟩ := circVerticalComponent_surjective C
       exact ⟨(false, b), rfl⟩
 
-def circActualFace :
+def circFace :
     Fin 4 ≃ CircleFaceLabel sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent :=
-  circFaceEquiv.symm.trans (Equiv.ofBijective _ circActualFaceFun_bijective)
+  circFaceEquiv.symm.trans (Equiv.ofBijective _ circFaceFun_bijective)
 
-theorem circActualFace_apply (p : Bool × Bool) :
-    circActualFace (circFaceEquiv p) = circActualFaceFun p := by
-  simp [circActualFace]
+theorem circFace_apply (p : Bool × Bool) :
+    circFace (circFaceEquiv p) = circFaceFun p := by
+  simp [circFace]
 
-theorem circActualFace_symm (p : Bool × Bool) :
-    circActualFace.symm (circActualFaceFun p) = circFaceEquiv p := by
-  rw [Equiv.symm_apply_eq, circActualFace_apply]
+theorem circFace_symm (p : Bool × Bool) :
+    circFace.symm (circFaceFun p) = circFaceEquiv p := by
+  rw [Equiv.symm_apply_eq, circFace_apply]
 
-theorem sphereCircleChart_source_mem_CIRCC (c : sphereCircleBaseOpens) (s : Circle) :
+theorem sphereCircleChart_source_mem (c : sphereCircleBaseOpens) (s : Circle) :
     (c.val, s) ∈ sphereCircleChart.source := by
   rw [sphereCircleChart_source]
   exact ⟨c.2, mem_univ _⟩
 
 theorem sphereHeight_chart_base (c : sphereCircleBaseOpens) (s : Circle) :
     sphereHeight (sphereCircleChart (c.val, s)) = circHeight (circCoordL true c.val) := by
-  have hp := sphereCircleChart_source_mem_CIRCC c s
+  have hp := sphereCircleChart_source_mem c s
   have h := sphereHeight_circDomain ⟨_, sphereCircleChart_mem_domain hp⟩
   have hc : sphereCircleProj ⟨_, sphereCircleChart_mem_domain hp⟩ = c :=
     Subtype.ext (sphereCircleProj_chart hp)
@@ -121,7 +121,7 @@ theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
     constructor <;> intro h <;> linarith
 
 def circRimDir (b : Bool) (w : E2) : Circle :=
-  bif b then circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm w))
+  bif b then circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm w))
   else unitOf (Complex.orthonormalBasisOneI.repr.symm w)
 
 theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1) (t : Icc (0 : ℝ) 1) :
@@ -172,7 +172,7 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
       have := norm_nonneg w.val
       nlinarith
     rw [handle_eq_circle b w hn t] at hwt
-    have hR := cycleHandleRadius_mem_Icc_CIRCA (handleRadiusParam_mem_Icc b t.2)
+    have hR := cycleHandleRadius_mem_Icc (handleRadiusParam_mem_Icc b t.2)
     have hsrc : (sphereCircleEquiv.symm (circEndVal b, cycleHandleRadius (handleRadiusParam b t)),
         circRimDir b w.val) ∈ sphereCircleChart.source := by
       rw [sphereCircleChart_source]
@@ -180,7 +180,7 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
       cases b <;> constructor <;> norm_num [circEndVal]
     have heq := (sphereCircleChart.left_inv hsrc).symm.trans
       ((congrArg sphereCircleChart.symm hwt).trans
-        (sphereCircleChart.left_inv (sphereCircleChart_source_mem_CIRCC c 1)))
+        (sphereCircleChart.left_inv (sphereCircleChart_source_mem c 1)))
     have h1 : sphereCircleEquiv.symm (circEndVal b, cycleHandleRadius (handleRadiusParam b t)) =
         c.val := congrArg Prod.fst heq
     rw [← h1, circCoordL_symm]
@@ -188,32 +188,32 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
   · intro hψ s
     obtain ⟨⟨t₀, ht₀⟩, htr, -⟩ := cycleHandleRadius_inverse hc.2
     have htr' : cycleHandleRadius t₀ = (sphereCircleEquiv c.val).2 := htr
-    let θ₀ : Circle := bif b then circleAntipode_CIRCA s else s
+    let θ₀ : Circle := bif b then circleAntipode s else s
     have hθ : circRimDir b (planeOfCircle θ₀) = s := by
       cases b
-      · exact unitOf_planeOfCircle_CIRCB s
-      · change circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm
-          (planeOfCircle (circleAntipode_CIRCA s)))) = s
-        rw [unitOf_planeOfCircle_CIRCB, circleAntipode_antipode_CIRCA]
-    let w : ClosedCell 2 := ⟨planeOfCircle θ₀, (planeOfCircle_norm_CIRCA θ₀).le⟩
+      · exact unitOf_planeOfCircle s
+      · change circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm
+          (planeOfCircle (circleAntipode s)))) = s
+        rw [unitOf_planeOfCircle, circleAntipode_antipode]
+    let w : ClosedCell 2 := ⟨planeOfCircle θ₀, (planeOfCircle_norm θ₀).le⟩
     let t : Icc (0 : ℝ) 1 := ⟨handleRadiusParam b t₀, handleRadiusParam_mem_Icc b ht₀⟩
     have hc' : c.val = sphereCircleEquiv.symm
         (circEndVal b, cycleHandleRadius (handleRadiusParam b (handleRadiusParam b t₀))) := by
-      rw [handleRadiusParam_involutive_CIRCC, htr', ← hψ]
+      rw [handleRadiusParam_involutive, htr', ← hψ]
       exact (sphereCircleEquiv.symm_apply_apply c.val).symm
     have hx : sphereCircleChart (c.val, s) = (cycleS3Handle b).map (w, t) := by
-      rw [handle_eq_circle b w (planeOfCircle_norm_CIRCA θ₀) t]
+      rw [handle_eq_circle b w (planeOfCircle_norm θ₀) t]
       congr 1
       exact Prod.ext hc' hθ.symm
     rw [hx]
-    exact handle_mem_wholeVertical b w (planeOfCircle_norm_CIRCA θ₀) t
+    exact handle_mem_wholeVertical b w (planeOfCircle_norm θ₀) t
 
 theorem circDefining_face_eq (f : Fin 4) :
     {c | c ∈ sphereCircleCbase ∧ circDefining f c = 0} =
       {c | c ∈ sphereCircleCbase ∧ sphereCircleBundle.fibre c ⊆
-        circleFaceSet sphereSlimPieces sphereEdgeBundle (circActualFace f)} := by
+        circleFaceSet sphereSlimPieces sphereEdgeBundle (circFace f)} := by
   obtain ⟨⟨a, σ⟩, rfl⟩ := circFaceEquiv.surjective f
-  rw [circDefining_face, circActualFace_apply]
+  rw [circDefining_face, circFace_apply]
   ext c
   refine and_congr_right fun hc => ?_
   cases a
@@ -229,10 +229,10 @@ theorem circDefining_ncard_le (c : sphereCircleBaseOpens) :
   rw [h, Set.ncard_coe_finset]
   exact circDefining_depth c
 
-variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-def sphereRowsOf : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
+def sphereRowsOf : Rows sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces
@@ -245,10 +245,10 @@ def sphereRowsOf : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
 theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4) (hne : f ≠ f')
     (h : circDefining f c = 0) (h' : circDefining f' c = 0) :
     ∃ e : sphereEdgeBundle.EdgeEnd, c = J.rimBase e.1 ∧
-      ((circActualFace f = .vertical e.component ∧
-          circActualFace f' = .horizontal (J.horizontal e)) ∨
-        (circActualFace f = .horizontal (J.horizontal e) ∧
-          circActualFace f' = .vertical e.component)) ∧
+      ((circFace f = .vertical e.component ∧
+          circFace f' = .horizontal (J.horizontal e)) ∨
+        (circFace f = .horizontal (J.horizontal e) ∧
+          circFace f' = .vertical e.component)) ∧
       ∀ f'', f'' ≠ f → f'' ≠ f' → circDefining f'' c < 0 := by
   obtain ⟨k, rfl⟩ := circCorner_center c f f' hne h h'
   let e := sphereEdgeEndEquiv (finTwoEquiv.symm (circCornerEquiv.symm k).1,
@@ -259,7 +259,7 @@ theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4
   have hcenter : circCorner k (0, 0) = J.rimBase e.1 := by
     rw [rimBase_eq_circCorner J e, hside, hend]
     rfl
-  have h0 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.rimBox_two_zero_GARC
+  have h0 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.rimBox_two_zero
   have hother : ∀ l, l ≠ circCornerFirst k → l ≠ circCornerSecond k →
       circDefining l (circCorner k (0, 0)) < 0 := fun l h1 h2 => circCorner_other k l _ h1 h2 h0
   have hmem : ∀ l, circDefining l (circCorner k (0, 0)) = 0 →
@@ -267,11 +267,11 @@ theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4
     intro l hl
     by_contra hcon
     exact (hother l (fun h1 => hcon (Or.inl h1)) (fun h2 => hcon (Or.inr h2))).ne hl
-  have hlab1 : circActualFace (circCornerFirst k) = .vertical e.component := by
-    rw [circCornerFirst, circActualFace_apply, component_eq_circVerticalComponent, hside]
+  have hlab1 : circFace (circCornerFirst k) = .vertical e.component := by
+    rw [circCornerFirst, circFace_apply, component_eq_circVerticalComponent, hside]
     rfl
-  have hlab2 : circActualFace (circCornerSecond k) = .horizontal (J.horizontal e) := by
-    rw [circCornerSecond, circActualFace_apply, horizontal_eq_circEndLabel J e, circEndLabel,
+  have hlab2 : circFace (circCornerSecond k) = .horizontal (J.horizontal e) := by
+    rw [circCornerSecond, circFace_apply, horizontal_eq_circEndLabel J e, circEndLabel,
       hside, hend]
     rfl
   rcases hmem f h with rfl | rfl <;> rcases hmem f' h' with rfl | rfl
@@ -281,19 +281,19 @@ theorem circDefining_double_registered (c : sphereCircleBaseOpens) (f f' : Fin 4
   · exact absurd rfl hne
 
 theorem circDefining_canonical (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircleBaseOpens) :
-    circDefining (circActualFace.symm (.vertical e.component)) c = -(circTubeChart e c).1 ∧
-      circDefining (circActualFace.symm (.horizontal (J.horizontal e))) c =
+    circDefining (circFace.symm (.vertical e.component)) c = -(circTubeChart e c).1 ∧
+      circDefining (circFace.symm (.horizontal (J.horizontal e))) c =
         -(circTubeChart e c).2 := by
   have h1 : (CircleFaceLabel.vertical e.component : CircleFaceLabel sphereSlimPieces.ResidualFace
-      sphereEdgeBundle.EdgeBaseComponent) = circActualFaceFun (false, circEndSide e) := by
+      sphereEdgeBundle.EdgeBaseComponent) = circFaceFun (false, circEndSide e) := by
     rw [component_eq_circVerticalComponent]
     rfl
   have h2 : (CircleFaceLabel.horizontal (J.horizontal e) : CircleFaceLabel
       sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent) =
-        circActualFaceFun (true, circEndLabel e) := by
+        circFaceFun (true, circEndLabel e) := by
     rw [horizontal_eq_circEndLabel J e]
     rfl
-  rw [h1, h2, circActualFace_symm, circActualFace_symm, circDefining_face, circDefining_face,
+  rw [h1, h2, circFace_symm, circFace_symm, circDefining_face, circDefining_face,
     circTubeChart_apply]
   exact ⟨rfl, rfl⟩
 
@@ -302,7 +302,7 @@ def sphereGlobalFaces : GlobalFaceFunctions (sphereRowsOf J) where
   cbase_subset _ _ := trivial
   Face := Fin 4
   finite := inferInstance
-  actualFace := circActualFace
+  actualFace := circFace
   fn := circDefining
   smooth f := (circDefining_smooth f).contMDiffOn
   zero_regular f c _ _ := circDefining_regular f c
@@ -318,7 +318,7 @@ def sphereGlobalFaces : GlobalFaceFunctions (sphereRowsOf J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonical J e c
 
-def spherePrepared : FC39Prepared sphereW (BoundaryTori.empty sphereW) where
+def spherePrepared : Prepared sphereW (BoundaryTori.empty sphereW) where
   rows := sphereRowsOf J
   globalFaces := sphereGlobalFaces J
 
@@ -348,17 +348,17 @@ theorem sphere_corner_center (k : Fin 4) : circCorner k (0, 0) = J.rimBase (circ
     Equiv.apply_symm_apply]
   rfl
 
-theorem circActualFace_first (h : Fin 2) (b : Bool) :
-    circActualFace (circCornerFirst (sphereHandleCorner h b)) =
+theorem circFace_first (h : Fin 2) (b : Bool) :
+    circFace (circCornerFirst (sphereHandleCorner h b)) =
       .vertical (circVerticalComponent (finTwoEquiv h)) := by
-  rw [circCornerFirst, sphereHandleCorner, Equiv.symm_apply_apply, circActualFace_apply]
+  rw [circCornerFirst, sphereHandleCorner, Equiv.symm_apply_apply, circFace_apply]
   rfl
 
-theorem circActualFace_second (h : Fin 2) (b : Bool) :
-    circActualFace (circCornerSecond (sphereHandleCorner h b)) =
+theorem circFace_second (h : Fin 2) (b : Bool) :
+    circFace (circCornerSecond (sphereHandleCorner h b)) =
       .horizontal (J.horizontal (sphereEdgeEndEquiv (h, b))) := by
   rw [horizontal_eq_circEndLabel J, circEndLabel_apply, circCornerSecond, sphereHandleCorner,
-    Equiv.symm_apply_apply, circActualFace_apply]
+    Equiv.symm_apply_apply, circFace_apply]
   rfl
 
 theorem circRim_tube_point (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
@@ -433,8 +433,8 @@ def sphereLabelledCompatibility :
   endOfCorner := circEndOfCorner
   corner_center k := sphere_corner_center J k
   endpoint_label h b := (circEndOfCorner_handle h b).symm
-  first_label h b := circActualFace_first h b
-  second_label h b := circActualFace_second J h b
+  first_label h b := circFace_first h b
+  second_label h b := circFace_second J h b
   height_eq h b _ hp := circRim_height (finTwoEquiv h) b ((mem_circRim_source _ _).1 hp)
   horizontal_eq h b _ hp := circRim_horizontal J h b ((mem_circRim_source _ _).1 hp)
   target_full h b := sphereRim_target_full h b
@@ -467,4 +467,4 @@ theorem sphereRegressionC (h : Fin 2) (b : Bool) :
   regressionC_projected sphereRimLayer (sphereLabelledCompatibility J) h b _ 1
     (circRim_vertex_side J h b)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

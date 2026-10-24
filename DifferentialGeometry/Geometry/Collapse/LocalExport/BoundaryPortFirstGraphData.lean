@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupp
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 import DifferentialGeometry.Geometry.Fibration.FirstGraphData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
 set_option autoImplicit false
 
@@ -41,45 +42,45 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def tcpListedPred_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : CGPTag_BAUGP L Z →
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
         Prop
   | .inl j => j.1 = i ∨ (tsupport (L.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
-  | .inr (.inl j) => (tsupport (L.slim.cutoff_BCNT j.1) ∩ ball i (10 * ρ i)).Nonempty
+  | .inr (.inl j) => (tsupport (L.slim.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
   | .inr (.inr (.inl _)) => False
   | .inr (.inr (.inr (.inl k))) =>
-      (tsupport (cgpCutoff_BAUGP L Z (.inr (.inr (.inr (.inl k))))) ∩ ball i (10 * ρ i)).Nonempty
+      (tsupport (blockCutoff L Z (.inr (.inr (.inr (.inl k))))) ∩ ball i (10 * ρ i)).Nonempty
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
-def tcpListedTags_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def listedBlockTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : Finset
-        (CGPTag_BAUGP L Z) :=
+        (BlockTag L Z) :=
   Finset.univ.filter (tcpListedPred_BAUGP L Z i)
 
 open Classical in
-def tcpListedEdges_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def listedEdgeTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Finset L.edgeB.finite_centres.toFinset :=
-  Finset.univ.filter fun j => (tsupport (L.edgeB.cutoff_BAUGA j.1) ∩ ball i (10 * ρ i)).Nonempty
+  Finset.univ.filter fun j => (tsupport (L.edgeB.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
 
 theorem mem_tcpListedTags_KA7_BAUGP
     {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂}
-    {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂} {i : X} {t : CGPTag_BAUGP L
+    {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂} {i : X} {t : BlockTag L
         Z} :
-    t ∈ tcpListedTags_BAUGP L Z i ↔ tcpListedPred_BAUGP L Z i t := by
+    t ∈ listedBlockTags L Z i ↔ tcpListedPred_BAUGP L Z i t := by
   classical
-  simp [tcpListedTags_BAUGP]
+  simp [listedBlockTags]
 
 theorem mem_tcpListedEdges_KA7_BAUGP
     {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂} {i : X}
     {j : L.edgeB.finite_centres.toFinset} :
-    j ∈ tcpListedEdges_BAUGP L i ↔ (tsupport (L.edgeB.cutoff_BAUGA j.1) ∩ ball i (10 * ρ
+    j ∈ listedEdgeTags L i ↔ (tsupport (L.edgeB.cutoff j.1) ∩ ball i (10 * ρ
         i)).Nonempty := by
   classical
-  simp [tcpListedEdges_BAUGP]
+  simp [listedEdgeTags]
 
 open Classical in
 theorem tcpListed_card_KA7_BAUGP
@@ -89,18 +90,18 @@ theorem tcpListed_card_KA7_BAUGP
     (hcount : ({j | j ∈ L.circle.centres ∧
           (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard : ℝ) +
         {j | j ∈ L.slim.centres ∧
-          (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
+          (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ L.edgeB.centres ∧
-          (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
+          (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         (zeroMeetingList_BAUGP Z i 10).ncard ≤ fc07ActiveBound) :
-    ((tcpListedTags_BAUGP L Z i).card : ℝ) + (tcpListedEdges_BAUGP L i).card ≤ fc07ActiveBound + 1 ∧
-      ((tcpListedEdges_BAUGP L i).card : ℝ) ≤ fc07ActiveBound := by
+    ((listedBlockTags L Z i).card : ℝ) + (listedEdgeTags L i).card ≤ fc07ActiveBound + 1 ∧
+      ((listedEdgeTags L i).card : ℝ) ≤ fc07ActiveBound := by
   set Sown : Finset L.circle.finite_centres.toFinset := Finset.univ.filter (fun j => j.1 = i)
     with hSown
   set Sc : Finset L.circle.finite_centres.toFinset := Finset.univ.filter
     (fun j => (tsupport (L.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty) with hSc
   set Ss : Finset L.slim.finite_centres.toFinset := Finset.univ.filter
-    (fun j => (tsupport (L.slim.cutoff_BCNT j.1) ∩ ball i (10 * ρ i)).Nonempty) with hSs
+    (fun j => (tsupport (L.slim.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty) with hSs
   set Sz : Finset Z.finite_centres.toFinset := Finset.univ.filter
     (fun k => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y)) ∩
@@ -109,26 +110,26 @@ theorem tcpListed_card_KA7_BAUGP
     Subtype.ext ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
   have hcSc : (Sc.card : ℝ) = {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSc, card_filter_toFinset_eq_ncard'_KA7 L.circle.finite_centres
+    rw [hSc, card_filter_toFinset_eq_ncard' L.circle.finite_centres
       (fun j => (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSs : (Ss.card : ℝ) = {j | j ∈ L.slim.centres ∧
-      (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSs, card_filter_toFinset_eq_ncard'_KA7 L.slim.finite_centres
-      (fun j => (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty)]
-  have hcSe : ((tcpListedEdges_BAUGP L i).card : ℝ) = {j | j ∈ L.edgeB.centres ∧
-      (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [tcpListedEdges_BAUGP, card_filter_toFinset_eq_ncard'_KA7 L.edgeB.finite_centres
-      (fun j => (tsupport (L.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty)]
+      (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
+    rw [hSs, card_filter_toFinset_eq_ncard' L.slim.finite_centres
+      (fun j => (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
+  have hcSe : ((listedEdgeTags L i).card : ℝ) = {j | j ∈ L.edgeB.centres ∧
+      (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
+    rw [listedEdgeTags, card_filter_toFinset_eq_ncard' L.edgeB.finite_centres
+      (fun j => (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSz : (Sz.card : ℝ) = (zeroMeetingList_BAUGP Z i 10).ncard := by
-    rw [hSz, card_filter_toFinset_eq_ncard_KA7 Z.finite_centres
+    rw [hSz, card_filter_toFinset_eq_ncard Z.finite_centres
       (fun k hk => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
     rfl
-  have hsub : tcpListedTags_BAUGP L Z i ⊆
-      ((Sown.image (fun j => (.inl j : CGPTag_BAUGP L Z)) ∪ Sc.image (fun j => (.inl j :
-          CGPTag_BAUGP L Z))) ∪
-        Ss.image (fun j => (.inr (.inl j) : CGPTag_BAUGP L Z))) ∪
-        Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z)) := by
+  have hsub : listedBlockTags L Z i ⊆
+      ((Sown.image (fun j => (.inl j : BlockTag L Z)) ∪ Sc.image (fun j => (.inl j :
+          BlockTag L Z))) ∪
+        Ss.image (fun j => (.inr (.inl j) : BlockTag L Z))) ∪
+        Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : BlockTag L Z)) := by
     intro t ht
     rw [mem_tcpListedTags_KA7_BAUGP] at ht
     simp only [Finset.mem_union, Finset.mem_image]
@@ -142,29 +143,29 @@ theorem tcpListed_card_KA7_BAUGP
     · exact ht.elim
   have hcard := Finset.card_le_card hsub
   have h1 := Finset.card_union_le
-    ((Sown.image (fun j => (.inl j : CGPTag_BAUGP L Z)) ∪ Sc.image (fun j => (.inl j : CGPTag_BAUGP
+    ((Sown.image (fun j => (.inl j : BlockTag L Z)) ∪ Sc.image (fun j => (.inl j : BlockTag
         L Z))) ∪
-      Ss.image (fun j => (.inr (.inl j) : CGPTag_BAUGP L Z)))
-    (Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z)))
+      Ss.image (fun j => (.inr (.inl j) : BlockTag L Z)))
+    (Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : BlockTag L Z)))
   have h2 := Finset.card_union_le
-    (Sown.image (fun j => (.inl j : CGPTag_BAUGP L Z)) ∪ Sc.image (fun j => (.inl j : CGPTag_BAUGP
+    (Sown.image (fun j => (.inl j : BlockTag L Z)) ∪ Sc.image (fun j => (.inl j : BlockTag
         L Z)))
-    (Ss.image (fun j => (.inr (.inl j) : CGPTag_BAUGP L Z)))
-  have h3 := Finset.card_union_le (Sown.image (fun j => (.inl j : CGPTag_BAUGP L Z)))
-    (Sc.image (fun j => (.inl j : CGPTag_BAUGP L Z)))
-  have i1 := Finset.card_image_le (s := Sown) (f := fun j => (.inl j : CGPTag_BAUGP L Z))
-  have i2 := Finset.card_image_le (s := Sc) (f := fun j => (.inl j : CGPTag_BAUGP L Z))
-  have i3 := Finset.card_image_le (s := Ss) (f := fun j => (.inr (.inl j) : CGPTag_BAUGP L Z))
+    (Ss.image (fun j => (.inr (.inl j) : BlockTag L Z)))
+  have h3 := Finset.card_union_le (Sown.image (fun j => (.inl j : BlockTag L Z)))
+    (Sc.image (fun j => (.inl j : BlockTag L Z)))
+  have i1 := Finset.card_image_le (s := Sown) (f := fun j => (.inl j : BlockTag L Z))
+  have i2 := Finset.card_image_le (s := Sc) (f := fun j => (.inl j : BlockTag L Z))
+  have i3 := Finset.card_image_le (s := Ss) (f := fun j => (.inr (.inl j) : BlockTag L Z))
   have i4 := Finset.card_image_le (s := Sz)
-    (f := fun k => (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z))
-  have htot : (tcpListedTags_BAUGP L Z i).card ≤ 1 + Sc.card + Ss.card + Sz.card := by omega
-  have htotR : ((tcpListedTags_BAUGP L Z i).card : ℝ) ≤ 1 + Sc.card + Ss.card + Sz.card := by
+    (f := fun k => (.inr (.inr (.inr (.inl k))) : BlockTag L Z))
+  have htot : (listedBlockTags L Z i).card ≤ 1 + Sc.card + Ss.card + Sz.card := by omega
+  have htotR : ((listedBlockTags L Z i).card : ℝ) ≤ 1 + Sc.card + Ss.card + Sz.card := by
     exact_mod_cast htot
   have h0 : (0 : ℝ) ≤ (zeroMeetingList_BAUGP Z i 10).ncard := Nat.cast_nonneg _
   have h0c : (0 : ℝ) ≤ {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := Nat.cast_nonneg _
   have h0s : (0 : ℝ) ≤ {j | j ∈ L.slim.centres ∧
-      (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := Nat.cast_nonneg _
+      (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := Nat.cast_nonneg _
   constructor
   · rw [hcSc, hcSs, hcSz] at htotR
     rw [hcSe]
@@ -206,14 +207,14 @@ def tcpAcOf_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Acf : X → ℝ² →L[ℝ] ℝ²) : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²
+    (Acf : X → ℝ² →L[ℝ] ℝ²) : BlockTag L Z → ℝ² →L[ℝ] ℝ²
   | .inl j => Acf j.1
   | .inr _ => 0
 
 def tcpCcOf_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (i : X) : CGPTag_BAUGP P P.zero → ℝ²
+    (i : X) : BlockTag P P.zero → ℝ²
   | .inl j => (ρ j.1 / ρ i) • circleRaw_KA3_BAUGP P j.1 i
   | .inr _ => 0
 
@@ -222,7 +223,7 @@ def tcpA1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (i : X) (Asf Aef Azf : X → ℝ² →L[ℝ] ℝ¹) : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ
+    (i : X) (Asf Aef Azf : X → ℝ² →L[ℝ] ℝ¹) : BlockTag L Z → ℝ² →L[ℝ] ℝ
   | .inl _ => 0
   | .inr (.inl j) => (EuclideanSpace.proj (0 : Fin 1)).comp (Asf j.1)
   | .inr (.inr (.inl j)) => (ρ j.1 / ρ i)⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp (Aef j.1)
@@ -234,7 +235,7 @@ def tcpC1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (i : X) : CGPTag_BAUGP L Z → ℝ
+    (i : X) : BlockTag L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRaw_KA3_BAUGP L j.1 i
   | .inr (.inr (.inl j)) => edgeRaw_KA3_BAUGP L j.1 i
@@ -258,48 +259,48 @@ theorem tcp05_height_data_KA7_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
-    (hball : ∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ
+    (hball : ∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ
         i)).Nonempty →
       ball i (10 * ρ i) ⊆ ball j (100 * Δ * ρ j))
-    (hH : ((∀ j ∈ P.edgeB.centres, ¬ (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ
+    (hH : ((∀ j ∈ P.edgeB.centres, ¬ (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ
         i)).Nonempty) →
-          ∀ j, ∀ x ∈ ball i (10 * ρ i), P.edgeB.cutoff_BAUGA j x = 0) ∧
-        ((∃ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty) →
+          ∀ j, ∀ x ∈ ball i (10 * ρ i), P.edgeB.cutoff j x = 0) ∧
+        ((∃ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty) →
           (∀ x ∈ ball i (10 * ρ i), P.edgeB.smoothing x / ρ x < 3 * Δ / 20 ∧
             ∀ j ∈ P.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) →
-              P.edgeB.cutoff_BAUGA j x = edgeCoordinateProfile (P.edgeB.coord_BAUGA j x / Δ)) ∨
+              P.edgeB.cutoff j x = edgeCoordinateProfile (P.edgeB.coord j x / Δ)) ∨
           ∃ B : ℝ² →L[ℝ] ℝ¹, B.comp (ContinuousLinearMap.adjoint B) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x ∈ ball i (10 * ρ i),
               Δ / 10 ≤ P.edgeB.smoothing x / ρ x ∧ P.edgeB.smoothing x / ρ x ≤ 181 * Δ / 20 ∧
               ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => P.edgeB.smoothing y / ρ y) x ∧
               ‖EuclideanSpace.single 0 (P.edgeB.smoothing x / ρ x - P.edgeB.smoothing i / ρ i) -
-                  B (cgpCircleCoord_BAUGP P i hi x -
-                    cgpCircleCoord_BAUGP P i hi i)‖ ≤ θ / 2 ∧
+                  B (circleCoord P i hi x -
+                    circleCoord P i hi i)‖ ≤ θ / 2 ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x,
                 ‖EuclideanSpace.single 0
                       (mvfderiv 𝓘(ℝ, E3) (fun y => P.edgeB.smoothing y / ρ y) x w) -
-                    B (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)‖ ≤
+                    B (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
                   θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) ∧
                 |mvfderiv 𝓘(ℝ, E3) (fun y => P.edgeB.smoothing y / ρ y) x w| ≤
                   2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))) :
     ∃ τf : X → ℝ, ∃ Bτ : ℝ² →L[ℝ] ℝ, ∃ cτ : ℝ, ‖Bτ‖ ≤ 1 ∧
-      (∀ y ∈ ball i (10 * ρ i), ∀ k ∈ tcpListedEdges_BAUGP P i,
-        P.edgeB.cutoff_BAUGA k.1 y =
-          edgeCoordinateProfile (P.edgeB.coord_BAUGA k.1 y / Δ) * edgeHeightProfile (τf y / Δ)) ∧
-      (∀ y ∈ ball i (10 * ρ i), τf y = cgpHeight_BAUGP P y ∨
-        (τf y = 0 ∧ cgpEdgeMarker_BAUGP P y = 0)) ∧
+      (∀ y ∈ ball i (10 * ρ i), ∀ k ∈ listedEdgeTags P i,
+        P.edgeB.cutoff k.1 y =
+          edgeCoordinateProfile (P.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τf y / Δ)) ∧
+      (∀ y ∈ ball i (10 * ρ i), τf y = edgeHeight P y ∨
+        (τf y = 0 ∧ edgeMarker P y = 0)) ∧
       ∀ x ∈ ball i (10 * ρ i), ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ τf x ∧
-        |τf x - (Bτ (cgpCircleCoord_BAUGP P i hi x) + cτ)| ≤ θ / 2 ∧
+        |τf x - (Bτ (circleCoord P i hi x) + cτ)| ≤ θ / 2 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, |mvfderiv 𝓘(ℝ, E3) τf x w -
-          Bτ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)| ≤
+          Bτ (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)| ≤
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hg0 : edgeHeightProfile 0 = 1 := descendingIntervalProfile_one (by norm_num) (by norm_num)
   have hconst : ∀ x ∈ ball i (10 * ρ i), ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun _ : X => (0 : ℝ)) x ∧
-      |(fun _ : X => (0 : ℝ)) x - ((0 : ℝ² →L[ℝ] ℝ) (cgpCircleCoord_BAUGP P i hi x) +
+      |(fun _ : X => (0 : ℝ)) x - ((0 : ℝ² →L[ℝ] ℝ) (circleCoord P i hi x) +
         0)| ≤ θ / 2 ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, |mvfderiv 𝓘(ℝ, E3) (fun _ : X => (0 : ℝ)) x w -
-        (0 : ℝ² →L[ℝ] ℝ) (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)| ≤
+        (0 : ℝ² →L[ℝ] ℝ) (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)| ≤
         θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
     intro x _
     refine ⟨contMDiffAt_const, ?_, fun w => ?_⟩
@@ -308,7 +309,7 @@ theorem tcp05_height_data_KA7_BAUGP
     · rw [mvfderiv_const]
       simp only [zero_apply, sub_zero, abs_zero]
       positivity
-  by_cases hex : ∃ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ
+  by_cases hex : ∃ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ
       i)).Nonempty
   · rcases hH.2 hex with hlow | ⟨B, hB, hhigh⟩
     · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
@@ -319,32 +320,32 @@ theorem tcp05_height_data_KA7_BAUGP
       · intro y hy
         right
         refine ⟨rfl, ?_⟩
-        rw [cgpEdgeMarker_BAUGP, cgpEdgeH_eq_zero_of_le, zero_mul]
+        rw [edgeMarker, cgpEdgeH_eq_zero_of_le, zero_mul]
         have h1 := (hlow y hy).1
-        rw [cgpHeight_BAUGP, div_le_iff₀ hΔ0]
+        rw [edgeHeight, div_le_iff₀ hΔ0]
         linarith only [h1, hΔ0]
     · refine ⟨fun y => P.edgeB.smoothing y / ρ y, (EuclideanSpace.proj (0 : Fin 1)).comp B,
         P.edgeB.smoothing i / ρ i -
-          (EuclideanSpace.proj (0 : Fin 1)).comp B (cgpCircleCoord_BAUGP P i hi i),
-        norm_proj_comp_le_KA7 B
+          (EuclideanSpace.proj (0 : Fin 1)).comp B (circleCoord P i hi i),
+        norm_proj_comp_le B
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
         have hkl := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hk
         have hkc := (Set.Finite.mem_toFinset _).mp k.2
-        exact P.edgeB.cutoff_eq_formula_BAUGA hkc (hball k.1 hkc hkl hy)
+        exact P.edgeB.cutoff_eq_formula hkc (hball k.1 hkc hkl hy)
       · obtain ⟨-, -, hsm, hval, hder⟩ := hhigh x hx
         refine ⟨hsm, ?_, fun w => ?_⟩
         · have h := hval
-          rw [norm_single_sub_eq_KA5, map_sub] at h
+          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub] at h
           have he : P.edgeB.smoothing x / ρ x -
               ((EuclideanSpace.proj (0 : Fin 1)).comp B
-                  (cgpCircleCoord_BAUGP P i hi x) +
+                  (circleCoord P i hi x) +
                 (P.edgeB.smoothing i / ρ i - (EuclideanSpace.proj (0 : Fin 1)).comp B
-                  (cgpCircleCoord_BAUGP P i hi i))) =
+                  (circleCoord P i hi i))) =
               P.edgeB.smoothing x / ρ x - P.edgeB.smoothing i / ρ i -
-                (B (cgpCircleCoord_BAUGP P i hi x) -
-                  B (cgpCircleCoord_BAUGP P i hi i)) 0 := by
+                (B (circleCoord P i hi x) -
+                  B (circleCoord P i hi i)) 0 := by
             have hp : ∀ v : ℝ¹, (EuclideanSpace.proj (0 : Fin 1) : ℝ¹ →L[ℝ] ℝ) v = v 0 :=
               fun v => rfl
             simp only [ContinuousLinearMap.comp_apply, hp, PiLp.sub_apply]
@@ -352,7 +353,7 @@ theorem tcp05_height_data_KA7_BAUGP
           rw [he]
           exact h
         · have h := (hder w).1
-          rw [norm_single_sub_eq_KA5] at h
+          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
           exact h
   · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
     · intro y _ k hk
@@ -362,12 +363,12 @@ theorem tcp05_height_data_KA7_BAUGP
       right
       refine ⟨rfl, ?_⟩
       have hnone : ∀ j ∈ P.edgeB.centres,
-          ¬ (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty :=
+          ¬ (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty :=
         fun j hj hm => hex ⟨j, hj, hm⟩
-      have hsum : cgpEdgeSum_BAUGP P y = 0 := by
-        unfold cgpEdgeSum_BAUGP
+      have hsum : edgeCutoffSum P y = 0 := by
+        unfold edgeCutoffSum
         exact Finset.sum_eq_zero fun j _ => hH.1 hnone j.1 y hy
-      rw [cgpEdgeMarker_BAUGP, hsum,
+      rw [edgeMarker, hsum,
         cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num) (by norm_num),
         mul_zero]
 

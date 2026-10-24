@@ -19,7 +19,7 @@ variable {E : Type*} {E'' : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {f : M → N}
 
-theorem exists_partialDiffeomorph_of_open_injOn_immersion_HCOL [Nonempty M] {S : Set M}
+theorem exists_partialDiffeomorph_of_open_injOn_immersion [Nonempty M] {S : Set M}
     (hS : IsOpen S) (hf : ∀ y ∈ S, IsImmersionAt I J ∞ f y)
     (hopen : ∀ y ∈ S, 𝓝 (f y) ≤ Filter.map f (𝓝 y)) (hinj : InjOn f S) :
     ∃ d : PartialDiffeomorph I J M N ∞,

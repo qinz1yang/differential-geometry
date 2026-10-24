@@ -9,13 +9,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-theorem exists_prime_decomposition_of_rawGraphPresentation_unconditional
+theorem exists_prime_decomposition_of_rawGraphPresentation
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (G : RawGraphPresentation (NoCuts.carrier M)) :
     ∃ D : PrimeDecomposition M,
       ∀ i : Fin D.factors.length,
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
-  endpoint_prime_decomposition_of_sideData_proved
-    (fun _ E _ _ h hlin _ hT _ K a => E.exists_sideData_proved h hlin hT K a) M G
+  exists_prime_decomposition_of_rawGraphPresentation_of_cappedSolidTori
+    (fun _ E _ _ h hlin _ hT _ K a => E.exists_sideData h hlin hT K a) M G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H]
 
-theorem exists_open_nbhd_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
+theorem exists_open_nbhd_image_fibreProj {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧
@@ -60,7 +60,7 @@ theorem exists_open_nbhd_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C :
       exact hyC
     · exact hsub ⟨hxN, hz₁M⟩
 
-theorem exists_open_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
+theorem exists_open_image_fibreProj {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧
@@ -68,7 +68,7 @@ theorem exists_open_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set 
     {U' : Set Wt} (hU' : IsOpen U') :
     ∃ V : Set H, IsOpen V ∧ V ∩ C = f '' ((X ∩ f ⁻¹' C) ∩ U') := by
   choose! V hVo hqV hVsub using fun q (hq : q ∈ (X ∩ f ⁻¹' C) ∩ U') =>
-    exists_open_nbhd_image_fibreProj_BCF hCB hchart hU' hq
+    exists_open_nbhd_image_fibreProj hCB hchart hU' hq
   refine ⟨⋃ q ∈ (X ∩ f ⁻¹' C) ∩ U', V q, isOpen_biUnion fun q hq => hVo q hq, ?_⟩
   ext y
   constructor
@@ -78,7 +78,7 @@ theorem exists_open_image_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set 
   · rintro ⟨q, hq, rfl⟩
     exact ⟨mem_biUnion hq (hqV q hq), hq.1.2⟩
 
-theorem isOpenMap_restrict_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set H}
+theorem isOpenMap_restrict_fibreProj {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧
@@ -86,7 +86,7 @@ theorem isOpenMap_restrict_fibreProj_BCF {X : Set Wt} {f : Wt → H} {Bs C : Set
     IsOpenMap (fun q : (X ∩ f ⁻¹' C : Set Wt) => (⟨f q, q.2.2⟩ : C)) := by
   intro G hG
   obtain ⟨U', hU', rfl⟩ := isOpen_induced_iff.mp hG
-  obtain ⟨V, hV, hVeq⟩ := exists_open_image_fibreProj_BCF hCB hchart (X := X) (f := f) hU'
+  obtain ⟨V, hV, hVeq⟩ := exists_open_image_fibreProj hCB hchart (X := X) (f := f) hU'
   have : (fun q : (X ∩ f ⁻¹' C : Set Wt) => (⟨f q, q.2.2⟩ : C)) '' (Subtype.val ⁻¹' U') =
       Subtype.val ⁻¹' V := by
     ext ⟨y, hyC⟩

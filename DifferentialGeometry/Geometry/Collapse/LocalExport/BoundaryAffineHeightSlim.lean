@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem bcg02_slim_value_of_split_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
+theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -37,7 +37,7 @@ theorem bcg02_slim_value_of_split_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 
           (WithLp.toLp 2 (0, t₀)) ε₁,
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ y, dist y j < 950000 * Δ * ρ j →
         |(@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ φ y).fst -
-          a * ((F.slim.centre j hj).coord_BCG2 y - (F.slim.centre j hj).coord_BCG2 j)| < θ := by
+          a * ((F.slim.centre j hj).coord y - (F.slim.centre j hj).coord j)| < θ := by
   set H : ℝ := 950000 * Δ with hH
   have hH0 : 0 < H := by rw [hH]; linarith
   set τ' : ℝ := min (θ / 200) (1 / (2 * (H + 1))) with hτdef
@@ -51,7 +51,7 @@ theorem bcg02_slim_value_of_split_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
     rw [le_inv_comm₀ (by linarith) hτ]
     rwa [one_div] at hτH
-  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν hν1 ha ha2
+  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete hτ hτ1 hν hν1 ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂
@@ -91,8 +91,8 @@ theorem bcg02_slim_value_of_split_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 
   set u := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ y).fst
   set p := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
     c.split y).fst
-  set cy := (F.slim.centre j hj).coord_BCG2 y
-  set cj := (F.slim.centre j hj).coord_BCG2 j
+  set cy := (F.slim.centre j hj).coord y
+  set cj := (F.slim.centre j hj).coord j
   have hv1 : |cy - p| < vs := F.slim_value j hj y hyL
   have hv2 : |cj - 0| < vs := by
     have h := F.slim_value j hj j hjL
@@ -112,10 +112,10 @@ theorem bcg02_slim_value_of_split_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 
     _ < 50 * τ' + vs + vs := by linarith
     _ ≤ θ := by linarith
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
+theorem slim_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -146,8 +146,8 @@ theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         ∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * ((F.slim.centre j hj).coord_BCG2 y - (F.slim.centre j hj).coord_BCG2 j)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_slim_value_of_split_BCG4 hθ hν hν1 hΔ
+            a * ((F.slim.centre j hj).coord y - (F.slim.centre j hj).coord j)| < θ := by
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := slim_value_of_split hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs ĝ hK hΛ
     hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛC hβΔ hν2 hβ2 hσL h3β hβH hvs hcN U₁ U₂ Ue₁ Ue₂ hU₁ F j
@@ -169,7 +169,7 @@ theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
     linarith only [this, hβ3pos]
-  obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 1000000 * Δ)
+  obtain ⟨hρ2, hband⟩ := P.reference_domain hεB4 hρ hΛ hlip hsmall (L := 1000000 * Δ)
     (C := 950000 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ])
     (by linarith only [hΛC] : Λ * (950000 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (1000000 * Δ)) < 1) hmeet
@@ -193,7 +193,7 @@ theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
     rw [hq₀j]
     linarith only [hη91]
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+  have hKL := P.exists_kleinerLott_height hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
@@ -201,8 +201,8 @@ theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.slim.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -250,7 +250,7 @@ theorem bcg02_slim_value_BCG4 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (h�
         ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j η⁻¹ := by
     rw [hq₀j]
     exact himg
-  let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
+  let φ := @KleinerLottApprox.transportBall (W.pieceInterior ⊤) W.Carrier
     (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'

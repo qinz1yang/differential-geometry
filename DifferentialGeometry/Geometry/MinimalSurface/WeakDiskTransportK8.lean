@@ -20,7 +20,7 @@ theorem DiskWeakJordanTrace.map_K8 {M₁ M₂ : Type*} [TopologicalSpace M₁] [
   change w (diskBoundary θ) = γ₂ (σ θ)
   rw [hw, h1, hγ]
 
-theorem range_map_subset_K8 {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
+theorem range_map_subset {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
     {φ : M₁ → M₂} {S : Set M₁} {W₂ : Set M₂}
     {v : C(closedDisk, M₁)} {w : C(closedDisk, M₂)} (hw : ∀ z, w z = φ (v z))
     (hvS : range v ⊆ S) (hW : MapsTo φ S W₂) : range w ⊆ W₂ := by
@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M₂] [ChartedSpace E M₂] [IsManifold 𝓘(ℝ, E) ∞ M₂]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M₁] [IsManifold 𝓘(ℝ, E) ∞ M₂] in
-theorem SmoothDiskExtension.map_contMDiffOn_K8 {v : C(closedDisk, M₁)} {U : ℂ → M₁}
+theorem SmoothDiskExtension.map_contMDiffOn {v : C(closedDisk, M₁)} {U : ℂ → M₁}
     (hU : SmoothDiskExtension (E := E) v U) {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V)
     (hrange : range v ⊆ V) (hφ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ V)
     {w : C(closedDisk, M₂)} (hw : ∀ z, w z = φ (v z)) :
@@ -50,7 +50,7 @@ theorem SmoothDiskExtension.map_contMDiffOn_K8 {v : C(closedDisk, M₁)} {U : �
 
 variable [CompleteSpace E]
 
-theorem exists_smoothCompetitor_map_K8
+theorem exists_smoothCompetitor_map
     (g₁ : SmoothRiemannianMetric 𝓘(ℝ, E) M₁) (g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M₂)
     {W₂ : Set M₂} {γ₁ : freeLoop M₁} {γ₂ : freeLoop M₂} {φ : M₁ → M₂}
     (hγ : ∀ θ, φ (γ₁ θ) = γ₂ θ) {v : C(closedDisk, M₁)}
@@ -69,9 +69,9 @@ theorem exists_smoothCompetitor_map_K8
     hφ.continuousOn.comp_continuous v.continuous (fun z => hrange ⟨z, rfl⟩)
   have hw : ∀ z, (⟨fun z => φ (v z), hcont⟩ : C(closedDisk, M₂)) z = φ (v z) := fun z => rfl
   exact ⟨⟨fun z => φ (v z), hcont⟩, hw,
-    ⟨(hU.map_contMDiffOn_K8 hV hrange hφ hw).smoothUpToBoundary,
-      DiskWeakJordanTrace.map_K8 hγ hw hv, range_map_subset_K8 hw hS hW⟩,
-    riemannianDiskArea_map_le_K8 g₁ g₂ hU hV hrange hφ hS hc hmetric _ hw⟩
+    ⟨(hU.map_contMDiffOn hV hrange hφ hw).smoothUpToBoundary,
+      DiskWeakJordanTrace.map_K8 hγ hw hv, range_map_subset hw hS hW⟩,
+    riemannianDiskArea_map_le g₁ g₂ hU hV hrange hφ hS hc hmetric _ hw⟩
 
 end Local
 
@@ -81,7 +81,7 @@ variable {M₀ M₁ : Type*}
   [TopologicalSpace M₀] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₀] [IsManifold (𝓡 3) ∞ M₀]
   [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [IsManifold (𝓡 3) ∞ M₁]
 
-theorem smoothCompetitor_transport_K8
+theorem smoothCompetitor_transport
     (g₀ : SmoothRiemannianMetric (𝓡 3) M₀) (g₁ : SmoothRiemannianMetric (𝓡 3) M₁)
     {W₀ : Set M₀} {W₁ : Set M₁} {γ₀ : freeLoop M₀} {γ₁ : freeLoop M₁} {φ : M₀ → M₁}
     {K : Set M₀} {c : ℝ} (hc : 0 < c) (hK : IsOpen K)
@@ -96,7 +96,7 @@ theorem smoothCompetitor_transport_K8
       (DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) w ∧ DiskWeakJordanTrace γ₁ w ∧
         range w ⊆ W₁) ∧
       riemannianDiskArea g₁ w ≤ c * riemannianDiskArea g₀ v :=
-  exists_smoothCompetitor_map_K8 g₀ g₁ hγ hvs hv hK hvK hφ (S := K ∩ W₀)
+  exists_smoothCompetitor_map g₀ g₁ hγ hvs hv hK hvK hφ (S := K ∩ W₀)
     (fun _ hx => ⟨hvK hx, hvW hx⟩) hW hc (fun p hp => hmetric p hp.1)
 
 end Frozen

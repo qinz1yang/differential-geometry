@@ -20,42 +20,42 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 open Classical in
-theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    {ea eb ec ed : Section34EdgeIndex 𝒦 𝒦'}
+    {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
     (hea₁ : a ∈ ea.1) (hea₂ : convexHull ℝ (ea.1 : Set Ea) ⊆ segment ℝ a d)
-    (hea : ∀ e : Section34EdgeIndex 𝒦 𝒦', a ∈ e.1 →
+    (hea : ∀ e : EdgeIndex 𝒦 𝒦', a ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ a d → e = ea)
     (heb₁ : b ∈ eb.1) (heb₂ : convexHull ℝ (eb.1 : Set Ea) ⊆ segment ℝ b c)
-    (heb : ∀ e : Section34EdgeIndex 𝒦 𝒦', b ∈ e.1 →
+    (heb : ∀ e : EdgeIndex 𝒦 𝒦', b ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ b c → e = eb)
     (hec₁ : c ∈ ec.1) (hec₂ : convexHull ℝ (ec.1 : Set Ea) ⊆ segment ℝ c a)
-    (hec : ∀ e : Section34EdgeIndex 𝒦 𝒦', c ∈ e.1 →
+    (hec : ∀ e : EdgeIndex 𝒦 𝒦', c ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ c a → e = ec)
     (hed₁ : d ∈ ed.1) (hed₂ : convexHull ℝ (ed.1 : Set Ea) ⊆ segment ℝ d b)
-    (hed : ∀ e : Section34EdgeIndex 𝒦 𝒦', d ∈ e.1 →
+    (hed : ∀ e : EdgeIndex 𝒦 𝒦', d ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ d b → e = ed)
-    {sacd sabc sbcd sabd : Section34SimplexIndex 𝒦 3} (hsacd : sacd.1 = {a, c, d})
+    {sacd sabc sbcd sabd : SimplexIndex 𝒦 3} (hsacd : sacd.1 = {a, c, d})
     (hsabc : sabc.1 = {a, b, c}) (hsbcd : sbcd.1 = {b, c, d}) (hsabd : sabd.1 = {a, b, d})
     {chart : OpenPartialHomeomorph M₂ E3}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hVchart : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 t →
+    (hVchart : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
       section34VertexBallImage src f₁ w ⊆ chart.source)
-    (hDchart : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t →
+    (hDchart : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t →
       tgtD s ⊆ chart.source) :
     let C₁ := chart '' section34ClawBall (section34VertexBallImage src f₁) a b c d
     let C₂ := chart '' section34ClawBall (section34VertexBallImage src f₁) d c a b
@@ -80,8 +80,8 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
   set B₂ := section34ClawBall V d c a b
   let C₁ := chart '' B₁
   let C₂ := chart '' B₂
-  let eH : Fin 4 → Section34EdgeIndex 𝒦 𝒦' := ![ec, eb, ed, ea]
-  let F : Fin 4 → Section34SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
+  let eH : Fin 4 → EdgeIndex 𝒦 𝒦' := ![ec, eb, ed, ea]
+  let F : Fin 4 → SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
   let E : Fin 4 → Set M₂ := fun k => section34SplitDiskImage src f₁ (eH k)
   let Eb : Fin 4 → Set M₂ := fun k => section34SplitDiskImage srcBd f₁ (eH k)
   let DH : Fin 4 → Set E3 := fun k => chart '' E k
@@ -98,7 +98,7 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
     intro x y x' y' hx hy hx' hy' z hz
     obtain ⟨w, ⟨p, hwp, hpc⟩, hzw⟩ := mem_iUnion₂.mp hz
     refine hVchart w ?_ hzw
-    rw [Section34Incident, hwp, Finset.coe_singleton, singleton_subset_iff]
+    rw [Incident, hwp, Finset.coe_singleton, singleton_subset_iff]
     rcases hpc with h | ⟨h, -⟩ | ⟨h, -⟩
     · exact hsegt hx hy h
     · exact hsegt hx hx' h
@@ -115,7 +115,7 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
   have hEsrc : ∀ k, E k ⊆ chart.source :=
     fun k => (hH₁M k).trans (hB₁closed.frontier_subset.trans hB₁src)
   have htri : ∀ {s : Finset Ea} {x y z : Ea}, s = {x, y, z} →
-      x ∈ t → y ∈ t → z ∈ t → Section34Incident s t := by
+      x ∈ t → y ∈ t → z ∈ t → Incident s t := by
     intro s x y z hs hx hy hz u hu
     rw [hs] at hu
     simp only [Finset.coe_insert, Finset.coe_singleton, mem_insert_iff, mem_singleton_iff] at hu
@@ -123,7 +123,7 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
     · exact subset_convexHull ℝ _ hx
     · exact subset_convexHull ℝ _ hy
     · exact subset_convexHull ℝ _ hz
-  have hFt : ∀ k, Section34Incident (F k).1 t := by
+  have hFt : ∀ k, Incident (F k).1 t := by
     intro k
     fin_cases k
     exacts [htri hsacd ha hc hd, htri hsabc ha hb hc, htri hsbcd hb hc hd, htri hsabd ha hb hd]
@@ -173,7 +173,7 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
           (interior_subset.trans (union_subset hB₁src hB₂src)))
     rw [image_union] at hi
     exact hi (mem_image_of_mem chart hxi)
-  have hne : ∀ {s s' : Section34SimplexIndex 𝒦 3} {u : Ea}, u ∈ s.1 → u ∉ s'.1 →
+  have hne : ∀ {s s' : SimplexIndex 𝒦 3} {u : Ea}, u ∈ s.1 → u ∉ s'.1 →
       s ≠ s' := fun hu hu' h => hu' (h ▸ hu)
   have hmem : ∀ {s : Finset Ea} {x y z u : Ea}, s = {x, y, z} → (u = x ∨ u = y ∨ u = z) →
       u ∈ s := by
@@ -228,7 +228,7 @@ theorem Section34NormalPlus.exists_isPLBall_of_tetra_in_chart
       hintM k, image_pair]
   have hBV : ∀ x y x' y' : Ea, section34ClawBall V x y x' y' ⊆ ⋃ w, V w :=
     fun _ _ _ _ => iUnion₂_subset fun w _ => subset_iUnion V w
-  have hDfrM : ∀ (s : Section34SimplexIndex 𝒦 3) {B : Set M₂}, B ⊆ ⋃ w, V w →
+  have hDfrM : ∀ (s : SimplexIndex 𝒦 3) {B : Set M₂}, B ⊆ ⋃ w, V w →
       tgtD s ∩ B ⊆ frontier B := by
     intro s B hB z hz
     have hzDb : z ∈ tgtDBd s := by

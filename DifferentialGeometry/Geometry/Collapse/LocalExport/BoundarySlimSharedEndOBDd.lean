@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,7 +34,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -42,18 +42,18 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem cuspFront_eq_neighbourSet_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem cuspFront_eq_neighbourSet (dec : BoundaryDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (i : Fin S.packet.cusp.count) :
-    ∃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F = C.toChain.cuspFront_BIF i :=
+    ∃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F = C.toChain.cuspFront i :=
   ⟨Sum.inr ⟨i, ⟨zc.cusp.internalModelFace i, rfl⟩⟩, by
     change (zc.cusp.piece i).map '' (zc.cusp.internalModelFace i).1 = _
     rw [zc.cusp.internalModelFace_eq i, ← (zc.cusp_link i).2.1, ← range_comp]
     rfl⟩
 
 include C in
-theorem zeroFace_neighbourFace_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    (zc : BoundaryZeroCuspExit74b C.toChain dec) (k : S.ZeroIdx_BAUGC) {s : Set W.Carrier}
-    (hs : IsPreconnected s) (hne : s.Nonempty) (hk : s = C.toChain.actualZeroFace_BIFc k) :
+theorem zeroFace_neighbourFace (dec : BoundaryDecompositionV2b C.toChain)
+    (zc : BoundaryZeroCuspExit74b C.toChain dec) (k : S.ZeroIdx) {s : Set W.Carrier}
+    (hs : IsPreconnected s) (hne : s.Nonempty) (hk : s = C.toChain.actualZeroFace k) :
     ∃ F : NeighbourFace zc.zero zc.cusp, s = neighbourSet F := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
   refine exists_zeroFace_of_preconnected74 (σ.symm k) hs hne ?_
@@ -63,11 +63,11 @@ theorem zeroFace_neighbourFace_OBDd (dec : BoundaryActualDecompositionV2b C.toCh
   rw [h2]
 
 include C in
-theorem exists_neighbourFace_of_face_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_neighbourFace_of_face (dec : BoundaryDecompositionV2b C.toChain)
     (zc : BoundaryZeroCuspExit74b C.toChain dec) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (hθ : θ < 1 / 100) {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))
     (hs : IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y})) :
     ∃ F : NeighbourFace zc.zero zc.cusp,
@@ -75,27 +75,27 @@ theorem exists_neighbourFace_of_face_OBDd (dec : BoundaryActualDecompositionV2b 
   obtain ⟨p, ⟨hpf, hpX⟩, rfl⟩ := hy
   have hne : (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {C.toChain.stageMap 2 p}).Nonempty :=
     ⟨p, hpX, rfl⟩
-  rw [C.frontier_M₁_BGR dec.zero hrd hrd4 hrdc hprem hθ] at hpf
+  rw [C.frontier_M₁ dec.zero hrd hrd4 hrdc hprem hθ] at hpf
   rcases hpf with hz | hc
   · obtain ⟨k, hk⟩ := mem_iUnion.1 hz
-    obtain ⟨y', -, hfib⟩ := C.zeroFace_eq_slimFibre_direct_V2b_BGR dec.fibres hεr k ⟨p, hk, hpX⟩
+    obtain ⟨y', -, hfib⟩ := C.zeroFace_eq_slimFibre_direct dec.fibres hεr k ⟨p, hk, hpX⟩
     have hpy : p ∈ dec.bases.fibre 2 y' := hfib ▸ hk
     have hy' : C.toChain.stageMap 2 p = y' := hpy.2
     have hfy : dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {C.toChain.stageMap 2 p} =
-        C.toChain.actualZeroFace_BIFc k := by
+        C.toChain.actualZeroFace k := by
       rw [hfib, hy']
       rfl
-    exact C.zeroFace_neighbourFace_OBDd dec zc k hs hne hfy
+    exact C.zeroFace_neighbourFace dec zc k hs hne hfy
   · obtain ⟨i, hi⟩ := mem_iUnion.1 hc
-    obtain ⟨y', -, hfib⟩ := C.cuspFront_eq_slimFibre_direct_V2b_BGR dec.fibres hrd hrd4 hrdc hprem
+    obtain ⟨y', -, hfib⟩ := C.cuspFront_eq_fibre_of_nonempty_inter_source dec.fibres hrd hrd4 hrdc hprem
       hθ i ⟨p, hi, hpX⟩
     have hpy : p ∈ dec.bases.fibre 2 y' := hfib ▸ hi
     have hy' : C.toChain.stageMap 2 p = y' := hpy.2
     have hfy : dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {C.toChain.stageMap 2 p} =
-        C.toChain.cuspFront_BIF i := by
+        C.toChain.cuspFront i := by
       rw [hfib, hy']
       rfl
-    obtain ⟨F, hF⟩ := C.cuspFront_eq_neighbourSet_OBDd dec zc i
+    obtain ⟨F, hF⟩ := C.cuspFront_eq_neighbourSet dec zc i
     exact ⟨F, hfy.trans hF.symm⟩
 
 end BoundaryGaf02ChainE

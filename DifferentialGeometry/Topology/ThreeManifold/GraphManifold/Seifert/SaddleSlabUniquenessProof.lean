@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelMatch
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Matching
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Setup
+import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+import DifferentialGeometry.Topology.Morse.CriticalPoint
 
 set_option autoImplicit false
 

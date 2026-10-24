@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem surjective_base_differential_BCF {EM HM M : Type*} [NormedAddCommGroup EM]
+theorem surjective_base_differential {EM HM M : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [FiniteDimensional ℝ EM] [TopologicalSpace HM]
     {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M] {ι : Type*}
     (F : ι → M → ℝ) (Ψ : ι → E2 → ℝ) (φ : E2 × Circle → M)

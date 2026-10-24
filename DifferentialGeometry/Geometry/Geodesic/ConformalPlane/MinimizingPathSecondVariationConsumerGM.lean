@@ -9,7 +9,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_sphere_minimizer_second_variation_GM {Ω : Set ℂ} (hΩ : IsOpen Ω)
+theorem exists_sphere_minimizer_second_variation {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {lam u d : ℂ → ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)
     (hseg : ∀ x y : ℂ, segment ℝ x y ⊆ Ω →
@@ -32,18 +32,18 @@ theorem exists_sphere_minimizer_second_variation_GM {Ω : Set ℂ} (hΩ : IsOpen
         ∀ a < L, (∀ s ∈ Icc a L, X s = 0) → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Icc (-ε₀) ε₀,
           ∀ s ∈ Ico 0 L, c s + ε • X s ∈ Ω ∧ d (c s + ε • X s) < r := by
   obtain ⟨c, L, ρt, V, hV, hKV, hVΩ, -, -, hρtV, -, hc, hreg, hc0, hcL, hrL, hcK, hfirst,
-    -, hmin⟩ := exists_minimizing_path_to_sphere_GM hΩ hlam hu hlam0 hu0 hd hseg hp hdp hr hK
+    -, hmin⟩ := exists_minimizing_path_to_sphere hΩ hlam hu hlam0 hu0 hd hseg hp hdp hr hK
   have hL : 0 ≤ L := hr.le.trans hrL
   have hc1 : ContDiff ℝ 1 c := hc.of_le (by simp)
   have hcV : ∀ s ∈ Icc 0 L, c s ∈ V := fun s hs => hKV (hcK s hs)
-  have hloc := weightedLength_le_local_GM hρtV hL hcV hmin
+  have hloc := weightedLength_le_local hρtV hL hcV hmin
   refine ⟨c, L, hc0, hcL, hrL, fun X hX hX0 hXL => ?_⟩
-  obtain ⟨-, hlm, -, h2⟩ := second_variation_nonneg_of_minimizing_GM (ρ := fun z =>
+  obtain ⟨-, hlm, -, h2⟩ := second_variation_nonneg_of_minimizing (ρ := fun z =>
     u z * Real.sqrt (lam z)) hV (fun _ => rfl) ((hu.mono hVΩ).of_le (by simp))
     ((hlam.mono hVΩ).of_le (by simp)) (fun z hz => hlam0 z (hVΩ hz)) hL hc1 hcV
     (fun s _ => hreg s) hloc hX hX0 hXL
   refine ⟨hlm, h2, fun a haL hXa => ?_⟩
-  exact variation_mem_ball_GM hΩ hd haL hc1 hX (fun s _ => hreg s)
+  exact variation_mem_ball hΩ hd haL hc1 hX (fun s _ => hreg s)
     (fun s hs => ⟨(hcK s (Ico_subset_Icc_self hs)).1, hfirst s hs⟩) hXa |>.imp
     fun ε₀ h => ⟨h.1, fun ε hε => (h.2 ε hε).1⟩
 

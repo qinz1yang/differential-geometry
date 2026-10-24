@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem step_thick_O50 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem step_thick {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
@@ -23,7 +24,7 @@ theorem step_thick_O50 {P : OrientedThreeStage.{u}} {g : P.Metric}
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -37,7 +38,7 @@ theorem step_thick_O50 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
       ∀ E : ℝ × H.Carrier → H.Carrier, (∀ μ, Function.Bijective (fun p => E (μ, p))) →
         (∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * R) → E (μ, p) = p) →
         (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧

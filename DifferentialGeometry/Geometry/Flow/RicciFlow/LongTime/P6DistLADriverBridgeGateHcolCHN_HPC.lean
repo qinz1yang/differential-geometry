@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLADriverBridgeGateHCTD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 
 set_option autoImplicit false
 
@@ -17,45 +21,44 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
-  SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
-  p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN p6BadCHN_CHN htransMBadHN_CHN)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN htransMBadHN_CHN)
 
-theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+
+theorem neckScaleLowerBound_and_tracedRegion_of_driver :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
       (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ), (∀ Γ Γf, εP6 Γ Γf ≤ ε₀) →
-    (∀ Γ Γf, εP6 Γ Γf ≤ min DifferentialGeometry.RicciFlow.LongTime.εProf_C11E.{u}
-      (DifferentialGeometry.RicciFlow.LongTime.epsilon0_C11FR Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1_C11KD Γf)
-        (DifferentialGeometry.RicciFlow.LongTime.chainC2_C11KD Γf) P)) →
+    (∀ Γ Γf, εP6 Γ Γf ≤ min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
+      (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf)
+        (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) →
     (
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
+      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
       pF.modelAccuracy = pB.modelAccuracy →
       (∀ t : ℝ, 0 ≤ t → pF.delta t = q.delta t ∧ pF.neckRadius t = q.neckRadius t) →
       (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
-      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow_C12X) →
+      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow) →
       (∀ n e b, ((records n e).static b).witness.HasRadialCoordinates) →
       (∀ n e, ((F.tower.history n).toHistory.event e).old =
         ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
@@ -67,7 +70,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -102,13 +105,13 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
         ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale)∧
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale)∧
       ∃ (Cst : ℝ≥0) (r₀ w κ : ℝ) (Phi : ℝ → ℝ), 0 < r₀ ∧ 0 < w ∧ 0 < κ ∧
       Perelman.AdmissiblePinchingFunction Phi ∧
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -174,7 +177,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -251,7 +254,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -317,7 +320,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -391,7 +394,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -463,7 +466,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -543,30 +546,30 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n)
     ) →
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
-      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos →
+      DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
       pF.modelAccuracy = pB.modelAccuracy →
       (∀ t : ℝ, 0 ≤ t → pF.delta t = q.delta t ∧ pF.neckRadius t = q.neckRadius t) →
       (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
-      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow_C12X) →
+      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow) →
       (∀ n e b, ((records n e).static b).witness.HasRadialCoordinates) →
       (∀ n e, ((F.tower.history n).toHistory.event e).old =
         ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
@@ -578,7 +581,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -613,12 +616,12 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
         ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale)∧
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale)∧
       ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -662,7 +665,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
                 ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                   ((Kh k).activeStage_mono (hsT k))) (y k) +
               ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -671,7 +674,7 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate_HCT.{u}
+  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g εP6 hle hεP6' hpk
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime
@@ -679,27 +682,27 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
   obtain ⟨hsep, Cst, r₀, w, κ, Phi, hr₀, hw, hκ, hPhi, hsurv, hext, hseed, hkap, hpin,
     hbcad⟩ := hpk hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol hε hC1 hC2 hCt
       pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
-  have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
+  have hte : StandardCap.transitionEnd + 10 < LongTime.capWindowRadius + 1 := by
     have := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold LongTime.capWindowRadius
     linarith
-  have hεs : ε ≤ εStrong_C12X.{u} := by rw [hε]; exact hs
-  have hcw : εStrong_C12X.{u} ≤ crossingWindowNeckAccuracy.{u} := by
-    unfold εStrong_C12X
+  have hεs : ε ≤ εStrong.{u} := by rw [hε]; exact hs
+  have hcw : εStrong.{u} ≤ crossingWindowNeckAccuracy.{u} := by
+    unfold εStrong
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hcn : εStrong_C12X.{u} ≤ crossingNeckAccuracy.{u} := by
-    unfold εStrong_C12X
+  have hcn : εStrong.{u} ≤ crossingNeckAccuracy.{u} := by
+    unfold εStrong
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hcone : εStrong_C12X.{u} ≤ coneAccuracy := by
-    unfold εStrong_C12X
+  have hcone : εStrong.{u} ≤ coneAccuracy := by
+    unfold εStrong
     exact min_le_left _ _
   have hε0 : 0 < ε := by rw [hε]; exact Γ.epsilon_pos
   have hC2' : 0 ≤ C2 := by
     rw [hC2]
-    exact (zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ))
+    exact (zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ))
   obtain ⟨F₀, q₀, -, recQ, ⟨h1, h2, -⟩, -, -, ⟨-, hanti, hδ₀⟩, ⟨-, hrecQ, -, -⟩, -, hTD₀, -, -,
     h9⟩ := hS
-  obtain rfl : F = F₀ := (DifferentialGeometry.RicciFlow.LongTime.rawSurgery_eq_of_tower_eq_C11KW (h1.trans hF.symm)).symm
+  obtain rfl : F = F₀ := (DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (h1.trans hF.symm)).symm
   have hfineK : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
@@ -712,12 +715,12 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
     refine ⟨T₀, fun n => ?_⟩
     obtain ⟨p, -, -, -, -, hD, hζ', hm, rec', hlink', hrel⟩ := hT n
     exact ⟨p, hD, hζ', hm, rec', fun i hi b =>
-      DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink' i hi b),
+      DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _ (hlink' i hi b),
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
-  have hTD := timeDerivativeSupply_mono_HCTD hTD₀
-    (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime_A6K.{u} hfine).trans
+  have hTD := timeDerivativeSupply_mono hTD₀
+    (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans
       (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN_CHN.{u} Γ)).trans_eq hCt.symm)
-  have hsupA := DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv_P6JA (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
+  have hsupA := DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
     hacc hrad hord
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>
     (h2 x hx).2.trans (hq x hx).2.symm
@@ -738,8 +741,8 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CHN_HPC :
     exact hnrG k x hx1 hx2
   · intro k
     have h0 : 0 ≤ c k * (Tn k : ℝ) := mul_nonneg (hc k).le (Tn k).2.1
-    have e : (q₀.rescale_P6N (c k) (hc k)).neckRadius (Tn k) =
-        (q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) := by
+    have e : (q₀.rescale (c k) (hc k)).neckRadius (Tn k) =
+        (q.rescale (c k) (hc k)).neckRadius (Tn k) := by
       change q₀.neckRadius (c k * (Tn k : ℝ)) / Real.sqrt (c k) =
         q.neckRadius (c k * (Tn k : ℝ)) / Real.sqrt (c k)
       rw [hdq _ h0]

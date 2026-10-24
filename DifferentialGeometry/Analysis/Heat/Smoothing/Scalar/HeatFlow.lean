@@ -4561,7 +4561,7 @@ private lemma isOpen_forcingSmoothDomain {U : Set ℝ} (hU : IsOpen U) :
   have hδ'_le : δ' ≤ t / 2 := min_le_right δ (t / 2)
   have hball' : Metric.ball t δ' ⊆ U := by
     intro s hs
-    exact hball (Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
+    exact hball (_root_.Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
   refine ⟨δ', hδ', ?_⟩
   intro s hs
   have hs_pos : 0 < s := by
@@ -4721,7 +4721,7 @@ private lemma scalarForcedCoeff_hasDerivAt_on
   have hδ' : 0 < δ' := lt_min hδ (by positivity)
   have hball' : Metric.ball t δ' ⊆ U := by
     intro s hs
-    exact hball (Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
+    exact hball (_root_.Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
   have hsub_nhds : ∀ s : ℝ, s ∈ Set.Ioo (t - δ') (t + δ') → Set.Icc (0 : ℝ) s ⊆ U := by
     intro s hs
     have hs_pos : 0 < s := by

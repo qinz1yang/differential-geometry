@@ -1,6 +1,20 @@
 import DifferentialGeometry.Geometry.Neck.SpatialCollar
 import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
 import DifferentialGeometry.Topology.MetricSpace.SeparatedCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Geometry.Neck.Chart
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
 set_option autoImplicit false
 

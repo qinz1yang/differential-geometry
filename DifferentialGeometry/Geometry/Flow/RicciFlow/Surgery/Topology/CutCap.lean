@@ -20,10 +20,8 @@ def sphereToThreeBall : C(Sphere 2, ThreeBall) :=
 abbrev TubeDomain := Sphere 2 × Icc (-2 : ℝ) 2
 
 structure TubeSystem (M : Type*) [TopologicalSpace M] where
-
   Index : Type
   finiteIndex : Fintype Index
-
   tube : Index → C(TubeDomain, M)
   embedding : ∀ a, Topology.IsEmbedding (tube a)
   disjoint : Pairwise fun a b => Disjoint (Set.range (tube a)) (Set.range (tube b))
@@ -80,7 +78,6 @@ structure Capping {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
   coreEmbedding : Topology.IsEmbedding coreInclusion
   cap : T.Boundary → C(ThreeBall, N)
   capEmbedding : ∀ b, Topology.IsEmbedding (cap b)
-
   attaching : T.Boundary → Sphere 2 ≃ₜ Sphere 2
   boundary_eq : ∀ b y,
     cap b (sphereToThreeBall y) = coreInclusion (T.coreBoundarySphere b (attaching b y))

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem H_envelope_eventually_bbr03_IDX3 :
+theorem H_envelope_eventually_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -40,7 +40,7 @@ theorem H_envelope_eventually_bbr03_IDX3 :
     exists_boundary_counterexample_sequence_of_no_threshold K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2, hP hδ₀ hδ₀S K hK W g B (fun n => (hseq n).1)⟩
 
-theorem H_bsa05_eventually_bbr03_IDX3 :
+theorem scale_row_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -69,7 +69,7 @@ theorem H_bsa05_eventually_bbr03_IDX3 :
     exists_boundary_counterexample_sequence_of_no_threshold K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2, hP hδ₀ hδ₀S K hK W g B (fun n => (hseq n).1)⟩
 
-theorem bsa04_row_counterexample_bbr03_IDX3 :
+theorem row_counterexample_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -96,7 +96,7 @@ theorem bsa04_row_counterexample_bbr03_IDX3 :
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem bsa06_row_eventually_bbr03_IDX3 :
+theorem row_eventually_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -149,7 +149,7 @@ theorem bsa06_row_eventually_bbr03_IDX3 :
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A hA W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem eventually_strict_scale_boundary_bbr03_IDX3 :
+theorem eventually_strict_scale_boundary_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -191,10 +191,10 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem lpa02_witnesses_at_scale_boundary_bbr03_IDX3 :
+theorem witnesses_at_scale_boundary_bbr03 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
@@ -227,7 +227,7 @@ theorem lpa02_witnesses_at_scale_boundary_bbr03_IDX3 :
             Nonempty (@KleinerLottApprox ((W n).pieceInterior ⊤) C
               ((inducedMetricSpace (ĝ n)).rescale (s * ρ p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ p))))
               mC p o δ) := by
-  obtain ⟨δS, hδS, hP⟩ := lpa02_witnesses_at_scale_boundary_BDRY3_IDX
+  obtain ⟨δS, hδS, hP⟩ := exists_model_witness_at_scale_on_completion_succ
   refine ⟨δS, hδS, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc δ' T hδ' δ₀ hδ₀ hδ₀S Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=

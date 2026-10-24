@@ -219,7 +219,7 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
     (negativeHalfDeTurckRHS (I := I) (M := M) g_bg g t)
     (negativeHalfDeTurckRHS_symm (I := I) (M := M) g_bg g t)
   intro x u hu
-  rw [negativeHalfDeTurckRHS, tensor02Bilin_apply, eval02_self]
+  rw [negativeHalfDeTurckRHS, tensor02Bilin_apply, self]
   simpa only [hu, mul_one] using hdiag t ht x u
 
 omit [NeZero (Module.finrank ℝ E)]

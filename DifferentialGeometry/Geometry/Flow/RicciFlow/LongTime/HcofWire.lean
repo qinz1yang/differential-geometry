@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -46,7 +48,7 @@ private theorem preparedSpatialPhysicalQualityRequest_cofinal_C11HC
     (add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) zero_lt_one) hζ).2
     (hζX.trans (le_add_of_nonneg_right zero_le_one))
 
-theorem hcof_of_cofinal_request_C11HC {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem hcof_of_cofinal_request {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
     (hCof : ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →

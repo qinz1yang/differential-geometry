@@ -105,7 +105,7 @@ private theorem cap_balls_exhaust : ExhaustsByOpen (fun j => Metric.ball (0 : E3
   isOpen := fun _ => Metric.isOpen_ball
   mono_step := by
     intro j
-    apply Metric.ball_subset_ball
+    apply _root_.Metric.ball_subset_ball
     simp only [compactCapApproximationRadius, Nat.cast_add, Nat.cast_one]
     linarith
   subset := by
@@ -114,7 +114,7 @@ private theorem cap_balls_exhaust : ExhaustsByOpen (fun j => Metric.ball (0 : E3
     obtain ⟨j₀, hj₀⟩ := exists_nat_gt (r - (max transitionEnd 2 + 2) - 1)
     refine ⟨j₀, ?_⟩
     intro j hj
-    apply hrK.trans (Metric.ball_subset_ball ?_)
+    apply hrK.trans (_root_.Metric.ball_subset_ball ?_)
     have hcast : (j₀ : ℝ) ≤ j := by exact_mod_cast hj
     dsimp only [compactCapApproximationRadius]
     linarith

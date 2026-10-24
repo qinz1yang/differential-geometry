@@ -157,7 +157,7 @@ theorem dihedralEnd_ball_edist_eq (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : 
       hsource hupper hxT hyT
   have hix : jm.symm.toPartialEquiv (jm.toPartialEquiv x) = x := jm.left_inv hxsrc
   have hiy : jm.symm.toPartialEquiv (jm.toPartialEquiv y) = y := jm.left_inv hysrc
-  rw [hix, hiy, ENNReal.ofReal_one, one_mul] at hinv
+  rw [hix, hiy, _root_.ENNReal.ofReal_one, one_mul] at hinv
   have heq := le_antisymm hinv (hfwd x y)
   simpa only [hfun] using heq
 theorem dihedralEnd_ball_image (ε L r : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : Bool)
@@ -210,7 +210,7 @@ theorem dihedralEnd_ball_image (ε L r : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : B
       have hi := edistOf_map_le_of_metric_upper_on_ball gQ gM jm.symm (jm p) q
         (by positivity : 0 < 2 * r) (by norm_num : (0 : ℝ) < 1) hsource hupper hq2
       have hip : jm.symm.toPartialEquiv (jm.toPartialEquiv p) = p := jm.left_inv hpm
-      rw [hip, ENNReal.ofReal_one, one_mul] at hi
+      rw [hip, _root_.ENNReal.ofReal_one, one_mul] at hi
       exact ⟨jm.symm q, hi.trans_lt hq, jm.right_inv' hqt⟩
   simpa only [hfun] using himage
 theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0 < L)

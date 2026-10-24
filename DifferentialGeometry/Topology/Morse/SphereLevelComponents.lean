@@ -51,7 +51,7 @@ theorem isConnected_superlevel_of_no_critical_values_above_minimum (m : ℕ)
   have hmb : f p < b := by dsimp [b]; nlinarith [sq_pos_of_pos hr₀]
   have hba : b < a := by dsimp [b]; nlinarith [sq_nonneg r₀]
   have hr₀src : closedBall 0 r₀ ⊆ χ₀.source :=
-    (closedBall_subset_closedBall hr₀R).trans hsrc₀
+    (_root_.Metric.closedBall_subset_closedBall hr₀R).trans hsrc₀
   let u := fun x : ClosedCell (m + 1) => χ₀ (r₀ • x.val)
   have hu : IsSmoothEmbedding (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞ u :=
     isSmoothEmbedding_scaled_closedCell_sphere_chart m χ₀ hr₀ hr₀src

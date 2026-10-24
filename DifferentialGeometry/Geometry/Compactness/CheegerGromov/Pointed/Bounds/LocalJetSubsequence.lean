@@ -12,7 +12,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
@@ -76,7 +76,7 @@ theorem exists_strictMono_forall_le_cons_of_forall_eventually
   exact ⟨φ, hφ, fun m => (h 0 m (Nat.zero_le m)).2, fun n m hnm => (h n m hnm).1 n le_rfl⟩
 
 open Bundle Set Manifold Metric
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 

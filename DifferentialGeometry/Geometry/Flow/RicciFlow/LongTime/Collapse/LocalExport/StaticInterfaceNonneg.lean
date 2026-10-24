@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
 
 set_option autoImplicit false
 

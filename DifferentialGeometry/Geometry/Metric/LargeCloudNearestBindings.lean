@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
 import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
+import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 
 set_option autoImplicit false
 noncomputable section
@@ -212,7 +213,7 @@ theorem exists_uniform_retained_marker_cloud_nearest_finite_budget
     have hs := mul_le_mul_of_nonneg_left hσsmall (by positivity : 0 ≤ 128 * ε⁻¹)
     have heq : (128 * ε⁻¹) * (ε / 640) = 1 / 5 := by field_simp; ring
     exact hs.trans_eq heq
-  have hscale := retained_marker_selected_cloud_control f ρ marker Rmarker
+  have hscale := DifferentialGeometry.MetricGeometry.markerChosenRadius_local_scale_control f ρ marker Rmarker
     hR hmarker hfull hsupport T select hselect r hr hσ.le (by positivity) hsmall
   exact hproduce H S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hδsmall
     hinterior hscale hcloud

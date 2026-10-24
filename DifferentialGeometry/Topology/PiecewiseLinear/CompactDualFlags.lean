@@ -30,7 +30,7 @@ theorem compactDualCutCell_flag_incidence
       m = l ∨ section34BoundedDim m < section34BoundedDim l := by
   have hbd := compactDualCutBoundary_eq_iUnion_step M K hKM hM hK hint
   have hcell := isPLCellOn_compactDualCutCell M K hKM hM hK hint
-  have hstep (m l : Section34CompactLabelOf K K) (h : Section34CompactCutStep m l) :
+  have hstep (m l : CompactLabelOf K K) (h : CompactCutStep m l) :
       compactDualCutCell M K hKM m ⊆ compactDualCutBoundary M K hKM l := by
     rw [hbd l]
     exact subset_iUnion₂_of_subset m h subset_rfl

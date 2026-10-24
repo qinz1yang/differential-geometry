@@ -29,11 +29,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-theorem not_zero_of_mem_M1_EFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem not_mem_zero_stratum_of_mem_remainder
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
     (hq : q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     q ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
   intro h0
   obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
@@ -41,7 +41,7 @@ theorem not_zero_of_mem_M1_EFC
   simp only [mem_iUnion] at hcov
   obtain ⟨z, hz, hqz⟩ := hcov
   have hqz' : dist q z < (P.zero.zero z hz).radius / 10 := hqz
-  have hfar := Ĉ.zero_far_of_mem_M1_EFC hεr hq z hz
+  have hfar := Ĉ.zero_far_of_mem hεr hq z hz
   have hR := (P.zero.zero z hz).radius_pos
   have h1 : (P.zero.zero z hz).radius / 10 ≤ (381 / 1000 - e) * (P.zero.zero z hz).radius := by
     have : (1 : ℝ) / 10 ≤ 381 / 1000 - e := by linarith
@@ -52,8 +52,8 @@ end Gaf02ChainE
 
 namespace Gaf02ChainEJA
 
-theorem remainder_subset_X₁_EFC {cadj : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem remainder_subset_X₁ {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 3 / 4) {M₂ A : Set X}
     (hzero : ∀ x ∈ M₂, x ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0)
@@ -68,17 +68,17 @@ theorem remainder_subset_X₁_EFC {cadj : ℝ}
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) ⊆ A) :
     M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) ⊆
       {x | (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) ∈
-        C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets} := by
+        C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} := by
   obtain ⟨-, hΔ1, -, -, -, -, -, -, hσs0, hσs1, -⟩ := C.toChain.std
   rintro x ⟨hxM, hxA⟩
-  rcases C.toGaf02ChainE.fdc03_coverage_FDC hσc x with h0 | ⟨j, hj, hx⟩ | ⟨j, hj, hx⟩ | hint
+  rcases C.toGaf02ChainE.coverage_by_zero_circle_slim_or_interior hσc x with h0 | ⟨j, hj, hx⟩ | ⟨j, hj, hx⟩ | hint
   · exact absurd h0 (hzero x hxM)
-  · exact C.circle_ball_mem_X₁_FDC hγ hγ1 ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hx
+  · exact C.circle_ball_mem_X₁ hγ hγ1 ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hx
   · exfalso
     have hrj := hρ j
     have hd : dist x j < 2 * (Δ * ρ j) := mem_ball.mp hx
-    have hlip := (P.slim.centre j hj).abs_coord_sub_le_SGP2 hσs0 x j
-    rw [(P.slim.centre j hj).coord_self_FDC1, sub_zero] at hlip
+    have hlip := (P.slim.centre j hj).abs_coord_sub_le hσs0 x j
+    rw [(P.slim.centre j hj).coord_self, sub_zero] at hlip
     have h2 : (ρ j)⁻¹ * dist x j < 2 * Δ := by
       rw [inv_mul_lt_iff₀ hrj]
       linarith

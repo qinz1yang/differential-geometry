@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproxi
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -653,8 +654,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       innerCollarBlend_of_cutoff_one (innerCollarCutoff_of_le hτ
         (hρσ _ (by rw [hzt]; exact hσ.le)).le),
       hρX _ ((Set.ext_iff.mp e.boundary_image _).mp ⟨t, rfl⟩), zero_sub]
-  ·
-    obtain ⟨p, hp95, rfl⟩ := hlow x hx
+  · obtain ⟨p, hp95, rfl⟩ := hlow x hx
     have hxO : e.toFun p ∈ e.toFun '' {p : CuspHalfSpace | p.2.val 0 < 98} := hO p (by linarith)
     have hN : F =ᶠ[𝓝 (e.toFun p)] innerCollarBlend ρ η τ₁ τ₂ c := by
       have hNo : IsOpen ({y | ρ y < τ₁} ∪ {y | η y < 96}) :=
@@ -673,8 +673,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       · rw [innerCollarTopCutoff_of_le (le_of_lt h), mul_zero]
     intro h0
     rcases le_or_gt (p.2.val 0) σ with h | h
-    ·
-      have hρd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ρ (e.toFun p) :=
+    · have hρd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ρ (e.toFun p) :=
         (hρ _).mdifferentiableAt (by simp)
       have hloc : innerCollarBlend ρ η τ₁ τ₂ c =ᶠ[𝓝 (e.toFun p)] fun y => ρ y - c := by
         filter_upwards [(isOpen_lt hρ.continuous continuous_const).mem_nhds (hρσ p h)]
@@ -690,8 +689,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
       rw [sub_zero, h1] at h2
       norm_num at h2
     · rcases le_or_gt (p.2.val 0) s₀ with h' | h'
-      ·
-        have hbd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (innerCollarBlend ρ η τ₁ τ₂ c)
+      · have hbd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (innerCollarBlend ρ η τ₁ τ₂ c)
             (e.toFun p) :=
           ((hη _).add ((((contDiff_innerCollarCutoff τ₁ τ₂).contMDiff.comp hρ) _).mul
             (((hρ _).sub contMDiffAt_const).sub (hη _)))).mdifferentiableAt (by simp)
@@ -713,8 +711,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
           hd.symm
         rw [hz] at hpos
         exact lt_irrefl _ hpos
-      ·
-        have hloc : innerCollarBlend ρ η τ₁ τ₂ c =ᶠ[𝓝 (e.toFun p)] η := by
+      · have hloc : innerCollarBlend ρ η τ₁ τ₂ c =ᶠ[𝓝 (e.toFun p)] η := by
           filter_upwards [(isOpen_lt continuous_const hρ.continuous).mem_nhds
             (hρs₀ p h'.le (by linarith))] with y hy
           exact innerCollarBlend_of_cutoff_zero (innerCollarCutoff_of_ge hτ (le_of_lt hy))
@@ -722,8 +719,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
           (hN.trans hloc)).mfderiv
         rw [h0] at hd
         exact hηreg p h.le (by linarith) hd.symm
-  ·
-    have hlift : ∀ s : ℝ, 0 ≤ s → (halfSpaceOneLift s).1 0 = s := fun s hs => by
+  · have hlift : ∀ s : ℝ, 0 ≤ s → (halfSpaceOneLift s).1 0 = s := fun s hs => by
       rw [halfSpaceOneLift_val_zero, max_eq_left hs]
     set f : ℝ → ℝ := fun s => F (e.toFun (t₀, halfSpaceOneLift s)) with hf
     have hfc : ContinuousOn f (Icc 3 95) := by
@@ -756,8 +752,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
     obtain ⟨s, -, hs⟩ := intermediate_value_Icc (by norm_num : (3 : ℝ) ≤ 95) hfc
       ⟨hf3.le, hf95.le⟩
     exact ⟨_, hs⟩
-  ·
-    obtain ⟨p, hp95, rfl⟩ := hlow x hFx
+  · obtain ⟨p, hp95, rfl⟩ := hlow x hFx
     have hp0 := (e.boundary_preimage (hdom p (by linarith))).mp hx
     rw [cusp_eq_halfZero_of_height_eq_zero hp0]
     exact (Set.ext_iff.mp e.boundary_image _).mp ⟨p.1, rfl⟩

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBoundBlockC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBoundBlock
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroScalarBound_P6L2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
+theorem exists_local_pointed_flow_limits_of_depth_schedule_kS
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ k, 0 < τ k)
@@ -234,7 +235,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
   intro X
   obtain ⟨W, h, hblock, hlipW, hscalW, hlowW, hpinchW, -, f, hf, P, F, hCd, hPc, hconn, hballF,
       V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hG, hGcompat, ψ, hψ, hconv⟩ :=
-    exists_local_pointed_flow_limits_of_depth_schedule_P6L H t y R hR hRlim τ hτ htraced hr₀ hw
+    exists_local_pointed_flow_limits_of_depth_schedule H t y R hR hRlim τ hτ htraced hr₀ hw
       hseed hκ (fun _ => 0) (fun _ _ _ _ => Eventually.of_forall fun _ _ _ _ _ _ _ _ hr'' hρ _ =>
         (lt_irrefl (0 : ℝ) (hr''.trans_le hρ)).elim) hPhi hpinch
   have hncB : ∀ k : ℕ, ∀ᶠ n in atTop,
@@ -251,7 +252,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
     intro σ hσ z r hr hrρ hsub hcpt hcurv
     have hlow := (hsub ⟨le_rfl, by nlinarith only [sq_nonneg r]⟩).1
     obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.1
-    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
+    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n) (hR n)
       a hat ha f hf hinj hc hlast hp hκ.le ?_ hr hrρ hlow hσ.2 z hcpt hcurv
     intro x v hvt hav tr r'' hr'' hρ hpc
     have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈
@@ -269,7 +270,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
   filter_upwards [hblock k, hncB k] with n hn hnc
   exact ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1, hnc⟩
 
-theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
+theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {σ : ℕ → ℕ} (hσ : StrictMono σ) {Tstar : ℝ}
@@ -391,7 +392,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     (hcex (-s) (by linarith only [hs.1])).imp fun _ hk => by linarith only [hk]
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, hncW, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hGsol, hGcompat, ψ₁, hψ₁, hconv⟩ :=
-    exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
+    exists_local_pointed_flow_limits_of_depth_schedule_kS
       (fun m => Hs (σ m)) (fun m => ts (σ m)) (fun m => ys (σ m)) (fun m => R (σ m)) hRpos hRσ
       (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) hτs0
       (fun k => hext _ (hτs0 k) (hτsT k) _ (by positivity))
@@ -498,7 +499,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
         (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) K (by positivity) (hτs0 k) hK
         (Filter.eventually_map.mpr htrK)))
     (fun m s hs hsE => (hEs m s hs hsE).2)
-  have happrox := survivor_blocks_scalar_le_at_distance_block_P6L2
+  have happrox := survivor_blocks_scalar_le_at_distance_block
     (Hs := fun m => Hs (σ m)) (ts := fun m => ts (σ m)) (ys := fun m => ys (σ m))
     (hR := hRpos) (W := W) (h := h) (τ := (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)))
     (fun k => (hblock k).mono fun _ hn => hn.1) (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1)
@@ -540,7 +541,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1) hf F Cd hcan hPc hV hφF
     (fun k => (hcτ k).le) hcmono hcT hψ₁ hconvG hC₀ hT' hT'T hA
 
-theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
+theorem exists_subseq_forall_depthExtendable_kappaC
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -714,7 +715,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
       (hτs0 k) hK (Filter.eventually_map.mpr hev))
   have hqsN : ∀ n, qs n ≤ R n * Cs := fun n => (hqs n).trans_eq (mul_comm _ _)
   obtain ⟨ψ, hψ, C₀, -, hball⟩ :=
-    exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
+    exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
     Hs ts ys R hR hRlim (fun k => 1 / (4 * ((Cst : ℝ) + 1) * Q k)) hτs0 hτs1 htr hr₀ hw hseed hκ
     (fun _ => 0) (fun _ _ _ _ => Eventually.of_forall fun _ _ _ _ _ _ _ _ hr'' hρ _ =>
       (lt_irrefl (0 : ℝ) (hr''.trans_le hρ)).elim) hPhi hpinch hε hεN hqsN hwitB
@@ -739,10 +740,9 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     ⟨ψ, hψ, _, by positivity, hbase⟩
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · exact ⟨id ∘ ψ', strictMono_id.comp hψ', hall⟩
-  ·
-    exfalso
+  · exfalso
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
-      exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
+      exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
       Hs ts ys R hR hRlim (strictMono_id.comp hψ') hT hall hr₀ hw hseed hκ ρnc hradii hkappaC hPhi
       hpinch hε hεX hqs hwitC hqcan hderivC hbcadC
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))
@@ -750,7 +750,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     exact hextend ((id ∘ ψ') ∘ ψ₂) ((strictMono_id.comp hψ').comp hψ₂) Tstar M hT hM
       (fun T hT0 hTT => DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-theorem exists_subseq_forall_depthExtendable_bcadC_viaKappaC_P6KA
+theorem exists_subseq_forall_depthExtendable_bcadC_viaKappaC
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -872,7 +872,7 @@ theorem exists_subseq_forall_depthExtendable_bcadC_viaKappaC_P6KA
           metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
-  exact exists_subseq_forall_depthExtendable_kappaC_P6KA Hs ts ys R hR hRlim hsurvive hanchor0
+  exact exists_subseq_forall_depthExtendable_kappaC Hs ts ys R hR hRlim hsurvive hanchor0
     hextend hr₀ hw hseed hκ ρnc hradii
     (fun φ hφ D T _ hD hT _ _ =>
       Filter.eventually_map.mpr (hφ.tendsto_atTop.eventually (hkappa D T hD hT)))

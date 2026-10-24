@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Order.Monotone
 
 set_option autoImplicit false
 
@@ -13,9 +15,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem xclauses_of_supply_sep_P6XS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem xclauses_of_supply_sep {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q params : CutoffParameters) (C : ℝ≥0)
-    (hTD : TimeDerivativeSupply_C11E F q.neckRadius C) (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (hTD : TimeDerivativeSupply F q.neckRadius C) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
       GeometricCutoffRecord (F.tower.history n).toHistory e params)
     (Cbirth Rmod : ℝ) (n : ℕ) (t : ℝ) (e₁ e₂ : Fin (F.tower.history n).eventCount)
@@ -45,10 +47,8 @@ theorem xclauses_of_supply_sep_P6XS {P : OrientedThreeStage.{u}} {g : P.Metric}
       (q.neckRadius τ ^ 2)⁻¹ ≤ Cbirth * ((records n e₁).static b).neck.scale := by
     intro τ h0 hτt
     have ht0 : 0 ≤ t := h0.trans hτt
-    have hpos : 0 < q.neckRadius t := q.neckRadius_pos t ht0
-    have hle : q.neckRadius t ≤ q.neckRadius τ :=
-      hanti (Set.mem_Ici.mpr h0) (Set.mem_Ici.mpr ht0) hτt
-    exact (inv_anti₀ (pow_pos hpos 2) (pow_le_pow_left₀ hpos.le hle 2)).trans hsep
+    exact (DifferentialGeometry.Analysis.Order.monotoneOn_inv_sq_of_antitoneOn hanti
+      q.neckRadius_pos (Set.mem_Ici.mpr h0) (Set.mem_Ici.mpr ht0) hτt).trans hsep
   have htime0 : ∀ j : Fin ((F.tower.history n).eventCount + 1), 0 ≤ (F.tower.history n).time j :=
     fun j => H.time_nonneg j
   refine ⟨fun _ => univ, fun _ => isOpen_univ, fun _ _ _ _ _ _ => mem_univ _, ?_, ?_⟩

@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,24 +31,24 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem boundary_graphPresentation_of_product_BCF04 (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
+theorem boundary_graphPresentation_of_product (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (h : S.LabelledWholeProduct_BIF) :
+    (h : S.LabelledWholeProduct) :
     ∃ Et : BoundaryTori W S.packet.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.packet.cusp.component i := by
   obtain ⟨-, -, -, D, -, -⟩ := h
-  exact FC39P0.exists_certificate_of_product_strong S.packet.cusp
+  exact Decomposition.exists_certificate_of_product_strong S.packet.cusp
     (annulusCircleCarrierDiffeomorphTorusInterval.{0}.trans D)
 
-theorem BoundaryGeometricOutput.graphPresentation_of_product_BCF04
+theorem BoundaryGeometricOutput.graphPresentation_of_product
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
-      W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
+      W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
     {bcut bder κ : ℝ} {O : BoundaryGeometricOutput S Φ Kj Ξ Sg eg c cw bcut bder κ}
-    {cert : S.LabelledWholeProduct_BIF} (_hO : O = .product cert) :
+    {cert : S.LabelledWholeProduct} (_hO : O = .product cert) :
     ∃ Et : BoundaryTori W S.packet.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.packet.cusp.component i :=
-  boundary_graphPresentation_of_product_BCF04 S cert
+  boundary_graphPresentation_of_product S cert
 
 end DifferentialGeometry.Geometry.Collapse

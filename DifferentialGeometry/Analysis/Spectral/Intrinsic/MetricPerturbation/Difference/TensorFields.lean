@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.CovariantSmoothness
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.Jets
-import DifferentialGeometry.Tensor.Mixed.Field
-import DifferentialGeometry.Tensor.Multilinear.Curry.FiniteNorm
+import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

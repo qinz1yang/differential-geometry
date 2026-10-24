@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradien
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
 import DifferentialGeometry.Geometry.Metric.CylinderAxial
 import DifferentialGeometry.Geometry.Operator.Laplacian.Isometry
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

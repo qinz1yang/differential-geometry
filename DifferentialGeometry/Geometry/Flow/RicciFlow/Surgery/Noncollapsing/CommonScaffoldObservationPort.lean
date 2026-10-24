@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformScaffoldSurgeryStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -80,8 +81,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (∀ i : Fin K.eventCount, (K.toHistory.event i).HasUniformDistanceScalar Cdist) ∧
         HistoryEventControl K ∧ K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records ∧
         (∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-          ((records i).static b).hasLinkedCanonicalWindow_C12X) ∧
-        RecordHypFar_C12X (5 / 4) K records ∧
+          ((records i).static b).hasLinkedCanonicalWindow) ∧
+        RecordHypFar (5 / 4) K records ∧
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
@@ -157,8 +158,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound old →
         (∀ i b, ((old i).static b).witness.HasRadialCoordinates ∧
-          ((old i).static b).hasLinkedCanonicalWindow_C12X) →
-        RecordHypFar_C12X (5 / 4) H old →
+          ((old i).static b).hasLinkedCanonicalWindow) →
+        RecordHypFar (5 / 4) H old →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -184,8 +185,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
             (H.appendEvent E.incoming.lt E hinit).IsCanonicalCutoffRecordFamily
               p₀ δbound ρbound records ∧
             (∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-          ((records i).static b).hasLinkedCanonicalWindow_C12X) ∧
-            RecordHypFar_C12X (5 / 4) (H.appendEvent E.incoming.lt E hinit) records ∧
+          ((records i).static b).hasLinkedCanonicalWindow) ∧
+            RecordHypFar (5 / 4) (H.appendEvent E.incoming.lt E hinit) records ∧
             (∀ i : Fin H.eventCount,
               HEq (records i.castSucc).nominalRadius (old i).nominalRadius ∧
               HEq (records i.castSucc).delta (old i).delta ∧
@@ -242,7 +243,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     let new : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinitE).toHistory
         (Fin.last H.eventCount) q := new
     have hsingE : E.incoming.SingularEndpoint := hEG.symm ▸ hsing
-    have hfuture : H.horizon < s := actual_singular_event_after_horizon H E hinitE hsingE
+    have hfuture : H.horizon < s := singular_event_after_horizon H E hinitE hsingE
     obtain ⟨A', hA⟩ := marked_singular_event_extension H A E hinitE hsingE
     obtain ⟨records, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck, hNewStatic⟩ :=
       H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter E.incoming.lt E hinitE
@@ -256,7 +257,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (H.toHistory.appendEvent_event_castSucc_heq
           E.incoming.lt E.toMetricCutCapEvent hinitE i)
     have hcoordinates : ∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-        ((records i).static b).hasLinkedCanonicalWindow_C12X := by
+        ((records i).static b).hasLinkedCanonicalWindow := by
       intro i
       cases i using Fin.lastCases with
       | last =>
@@ -267,7 +268,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
             (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
             (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
             new.static (records (Fin.last H.eventCount)).static hNewStatic hcoordinatesNew b
-        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
+        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
             rfl rfl rfl rfl HEq.rfl
             (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
             (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
@@ -286,7 +287,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
             htime₁ (hE i)
             rfl rfl rfl rfl (old i).static (records i.castSucc).static
             (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).1) b
-        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
+        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
             hstage₀
             hstage₁
             htime₀
@@ -295,8 +296,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
             (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).2) b
     have hradial : ∀ i b, ((records i).static b).witness.HasRadialCoordinates :=
       fun i b => (hcoordinates i b).1
-    have hdeep : RecordHypFar_C12X (5 / 4) (H.appendEvent E.incoming.lt E hinitE) records :=
-      RecordHypFar_C12X.appendEvent_family_C12X H E.incoming.lt E hinitE old new records hOld
+    have hdeep : RecordHypFar (5 / 4) (H.appendEvent E.incoming.lt E hinitE) records :=
+      RecordHypFar.appendEvent_family H E.incoming.lt E hinitE old new records hOld
         hNewNominal hNewDelta hNewOrder hNewNeck hdeepOld.1 hdeepNew hradial
     exact ⟨Q, E, hinitE, A', q, new, records, hEG, hfuture, hA, ⟨hqf, hqD, hqm, hqε, hqc⟩,
       hδnew, hρnew, (fun b => (hwinNew b).hasCanonicalWindow), hfamily, hcoordinates, hdeep,
@@ -316,8 +317,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       (∀ i : Fin K.eventCount, (K.toHistory.event i).HasUniformDistanceScalar Cdist) ∧
       HistoryEventControl K ∧ K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records ∧
       (∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-          ((records i).static b).hasLinkedCanonicalWindow_C12X) ∧
-      RecordHypFar_C12X (5 / 4) K records ∧
+          ((records i).static b).hasLinkedCanonicalWindow) ∧
+      RecordHypFar (5 / 4) K records ∧
       ∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
           riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
@@ -389,7 +390,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
     exact ⟨K, A', p, records', rfl, hA.trans hAA', hDistance,
       history_control_extend J hcontrol hJB G hG, hclass', hcoordinates,
-      RecordHypFar_C12X.extendHorizon_C12X B hJB G hG hdeep,
+      RecordHypFar.extendHorizon B hJB G hG hdeep,
       hnoncollapse K A' p records' le_rfl hclass', hdebit⟩
 
 theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates :
@@ -409,8 +410,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         K.horizon = B ∧ (InitialIdentification.atZero P g).IsPrefixOf A ∧
         HistoryEventControl K ∧ K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records ∧
         (∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-          ((records i).static b).hasLinkedCanonicalWindow_C12X) ∧
-        RecordHypFar_C12X (5 / 4) K records ∧
+          ((records i).static b).hasLinkedCanonicalWindow) ∧
+        RecordHypFar (5 / 4) K records ∧
         K.NoncollapsedBefore κ ε B ∧
         ∀ i : Fin K.eventCount,
           ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧

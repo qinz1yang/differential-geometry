@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian
 open Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
   {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

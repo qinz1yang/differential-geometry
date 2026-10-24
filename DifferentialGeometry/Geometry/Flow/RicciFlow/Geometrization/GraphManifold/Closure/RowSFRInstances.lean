@@ -34,11 +34,11 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholdsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSetApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleVerticalApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksMasterApplications
+import DifferentialGeometry.Geometry.Collapse.BindingThresholdsApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CycleUnionSetApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVerticalApplications
+import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
 
 set_option autoImplicit false
 
@@ -51,15 +51,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-open FC39P0 FC39P0.X136 FC39P0.X137
+open Decomposition Decomposition.Configuration Decomposition.LoopCycle
 
-theorem fc41_row_sphere_raw_SFR : Nonempty (RawGraphPresentation sphereW) :=
+theorem row_sphere_raw : Nonempty (RawGraphPresentation sphereW) :=
   nonempty_rawGraphPresentation_of_fc41_row_SFR.{0} sphereW sphereStrongCertificate.1
-    sphereStrongCertificate_vertex_ne_closedZero_E2E sphereStrongCertificate.2
+    sphereStrongCertificate_vertex_ne_closedZero sphereStrongCertificate.2
 
-
-
-theorem fc41_row_configuration_closedGeometric_SFR (b : Bool) :
+theorem row_configuration_closedGeometric (b : Bool) :
     Nonempty (RawGraphPresentation (configurationW b)) ∨
       ((configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure (configurationW b).model
@@ -68,7 +66,7 @@ theorem fc41_row_configuration_closedGeometric_SFR (b : Bool) :
   exists_rawGraphPresentation_or_closedGeometric_of_fc41_row_SFR.{0} (configurationW b)
     (configurationStrong b).1 (configurationStrong b).2
 
-theorem fc41_row_zero_closedGeometric_SFR :
+theorem row_zero_closedGeometric :
     Nonempty (RawGraphPresentation zeroW) ∨
       (zeroW.model.boundary zeroW.Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure zeroW.model zeroW.Carrier,

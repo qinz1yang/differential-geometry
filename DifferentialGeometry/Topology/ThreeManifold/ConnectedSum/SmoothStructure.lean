@@ -11,6 +11,7 @@ import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
+import DifferentialGeometry.Analysis.Calculus.NormDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -64,8 +65,8 @@ theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     intro y
     exact (contMDiffAt_subtype_iff (U := U) (f := fun z : csModel => (‖z‖)⁻¹ • z)
       (x := y)).mpr (contMDiffAt_iff_contDiffAt.mpr
-      (((contDiffAt_norm ℝ y.2).inv (norm_ne_zero_iff.mpr y.2)).smul
-        (contDiffAt_id (x := (y : csModel)))))
+      ((DifferentialGeometry.Analysis.contDiffOn_normalize).contDiffAt
+        (isOpen_ne.mem_nhds y.2)))
   have hmem : ∀ y : U, (‖(y : csModel)‖)⁻¹ • (y : csModel) ∈ Metric.sphere (0 : csModel) 1 := by
     intro y
     rw [Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv,

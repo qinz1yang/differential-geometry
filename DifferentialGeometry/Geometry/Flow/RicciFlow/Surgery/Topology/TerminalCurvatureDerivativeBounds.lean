@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapBallCurvature
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set DifferentialGeometry

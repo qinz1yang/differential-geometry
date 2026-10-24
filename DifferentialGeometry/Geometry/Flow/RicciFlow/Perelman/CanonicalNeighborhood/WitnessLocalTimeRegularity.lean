@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 
 set_option autoImplicit false
 noncomputable section

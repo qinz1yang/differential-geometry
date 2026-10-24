@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,9 +15,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem localKappaWindow_zero_of_window_and_small_seedScale_C11V5 {P : OrientedThreeStage.{u}}
+theorem localKappaWindow_zero_of_window_and_small_seedScale {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
-    (hW : LocalKappaWindowAt_P6B F nr A κ)
+    (hW : LocalKappaWindowAt F nr A κ)
     (hsmall : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),

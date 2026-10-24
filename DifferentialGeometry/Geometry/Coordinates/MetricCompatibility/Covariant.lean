@@ -113,42 +113,6 @@ theorem metricComp_mdiffAt
   simpa [metricCompForMetricInFrame] using htotal.2
 
 omit [FiniteDimensional ℝ E] in
-theorem metricCompForMetricInFrame_mvfderiv_eq_christoffel
-    (g : SmoothRiemannianMetric I M)
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u)
-    (d a b : Idx) :
-    mvfderiv (I := I)
-        (fun y : M => metricCompForMetricInFrame (I := I) g frame y a b)
-        x (frame d x) =
-      (∑ p : Idx,
-        christoffelSymbolInFrame cov frame hframe x d a p *
-          metricCompForMetricInFrame (I := I) g frame x p b) +
-      (∑ p : Idx,
-        christoffelSymbolInFrame cov frame hframe x d b p *
-          metricCompForMetricInFrame (I := I) g frame x a p) := by
-  classical
-  have ha := metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
-  have hb := metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
-  have hmetric :=
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-      (I := I) hmc (frame d x) ha hb
-  have hmetric' :
-      mvfderiv (I := I)
-          (fun y : M => metricCompForMetricInFrame (I := I) g frame y a b)
-          x (frame d x) =
-        g.inner x ((cov (frame a) x) (frame d x)) (frame b x) +
-          g.inner x (frame a x) ((cov (frame b) x) (frame d x)) := by
-    simpa [metricCompForMetricInFrame] using hmetric
-  rw [hmetric']
-  rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d a]
-  rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d b]
-  simp [metricCompForMetricInFrame, map_sum]
-
-omit [FiniteDimensional ℝ E] in
 theorem metricComp_extDeriv_tangent
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -181,9 +145,22 @@ theorem metricComp_extDeriv_tangent
           x (frame d x) =
         (∑ p : Idx, Γ d a p * G p b) +
           (∑ p : Idx, Γ d b p * G a p) := by
-    simpa [Γ, G] using
-      metricCompForMetricInFrame_mvfderiv_eq_christoffel
-        (I := I) g cov hmc frame hframe hu hx d a b
+    have ha := metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
+    have hb := metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
+    have hmetric :=
+      DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
+        (I := I) hmc (frame d x) ha hb
+    have hmetric' :
+        mvfderiv (I := I)
+            (fun y : M => metricCompForMetricInFrame (I := I) g frame y a b)
+            x (frame d x) =
+          g.inner x ((cov (frame a) x) (frame d x)) (frame b x) +
+            g.inner x (frame a x) ((cov (frame b) x) (frame d x)) := by
+      simpa [metricCompForMetricInFrame] using hmetric
+    rw [hmetric']
+    rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d a]
+    rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d b]
+    simp [Γ, G, metricCompForMetricInFrame, map_sum]
   have hAlongA (p : Idx) :
       christoffelAlongInFrame cov frame hframe x X a p =
         ∑ d : Idx, c d * Γ d a p := by
@@ -265,6 +242,26 @@ theorem metricComp_extDeriv_tangent
             rw [hAlongB p]
 
 omit [FiniteDimensional ℝ E] in
+theorem metricCompForMetricInFrame_mvfderiv_eq_christoffel
+    (g : SmoothRiemannianMetric I M)
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (hu : IsOpen u) {x : M} (hx : x ∈ u)
+    (d a b : Idx) :
+    mvfderiv (I := I)
+        (fun y : M => metricCompForMetricInFrame (I := I) g frame y a b)
+        x (frame d x) =
+      (∑ p : Idx,
+        christoffelSymbolInFrame cov frame hframe x d a p *
+          metricCompForMetricInFrame (I := I) g frame x p b) +
+      (∑ p : Idx,
+        christoffelSymbolInFrame cov frame hframe x d b p *
+          metricCompForMetricInFrame (I := I) g frame x a p) := by
+  exact metricComp_extDeriv_tangent (I := I) g cov hmc frame hframe hu hx (frame d x) a b
+
+omit [FiniteDimensional ℝ E] in
 theorem metricCompForMetricInFrame_mvfderiv_eq_christoffelAlong
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -283,30 +280,7 @@ theorem metricCompForMetricInFrame_mvfderiv_eq_christoffelAlong
       (∑ p : Idx,
         christoffelAlongInFrame cov frame hframe x (X x) b p *
           metricCompForMetricInFrame (I := I) g frame x a p) := by
-  classical
-  have ha := metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
-  have hb := metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
-  have hmetric :=
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-      (I := I) hmc (X x) ha hb
-  have hmetric' :
-      mvfderiv (I := I)
-          (fun y : M => metricCompForMetricInFrame (I := I) g frame y a b)
-          x (X x) =
-        g.inner x ((cov (frame a) x) (X x)) (frame b x) +
-          g.inner x (frame a x) ((cov (frame b) x) (X x)) := by
-    simpa [metricCompForMetricInFrame] using hmetric
-  rw [hmetric']
-  have hcov_a :
-      (cov (frame a) x) (X x) =
-        ∑ p : Idx, christoffelAlongInFrame cov frame hframe x (X x) a p • frame p x :=
-    hframe.coeff_sum_eq (fun y => (cov (frame a) y) (X y)) hx
-  have hcov_b :
-      (cov (frame b) x) (X x) =
-        ∑ p : Idx, christoffelAlongInFrame cov frame hframe x (X x) b p • frame p x :=
-    hframe.coeff_sum_eq (fun y => (cov (frame b) y) (X y)) hx
-  rw [hcov_a, hcov_b]
-  simp [metricCompForMetricInFrame, map_sum]
+  exact metricComp_extDeriv_tangent (I := I) g cov hmc frame hframe hu hx (X x) a b
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mdiffAt_finset_sum_real

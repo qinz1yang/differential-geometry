@@ -37,20 +37,20 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
 theorem exists_section34CompactBigonBall
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
-      fbl fblBd) (s : Section34CompactSimplexIndex K 3)
-    (hop : Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+      fbl fblBd) (s : CompactSimplexIndex K 3)
+    (hop : CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
-    ∃ (w v : Section34CompactVertexIndex K K') (e : Section34CompactEdgeIndex K K')
+    ∃ (w v : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
       (B B' Bb Dj Jd : Set E3),
       IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
       Bb ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧
@@ -60,7 +60,7 @@ theorem exists_section34CompactBigonBall
         frontier (⋃ z, section34CompactVertexBallImage src f₁ z) ∧ Jd = B ∪ B' ∧
       (∀ s', Disjoint (Dj \ Jd) (fblBd s')) ∧ w ≠ v ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3) ∧
-      Section34Incident w.1 s.1 ∧ Section34Incident v.1 s.1 ∧ Section34Incident e.1 s.1 ∧
+      Incident w.1 s.1 ∧ Incident v.1 s.1 ∧ Incident e.1 s.1 ∧
       section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ v ∧
       IsPLBall 3 (section34CompactVertexBallImage src f₁ w ∪
@@ -85,7 +85,7 @@ theorem exists_section34CompactBigonBall
   have hxe := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset (hBbe hx)
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hxe hxw
   obtain ⟨a, d, had, head, hEad⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-  have hp : ∃ v : Section34CompactVertexIndex K K', w ≠ v ∧
+  have hp : ∃ v : CompactVertexIndex K K', w ≠ v ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3) ∧
       section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ v := by
@@ -93,18 +93,18 @@ theorem exists_section34CompactBigonBall
     · exact ⟨d, had, head, hEad⟩
     · exact ⟨a, had.symm, head.trans (union_comm _ _), hEad.trans (inter_comm _ _)⟩
   obtain ⟨v, hwv, hewv, hinter⟩ := hp
-  have hinc : ∀ z : Section34CompactVertexIndex K K',
-      x ∈ section34CompactVertexBallImage src f₁ z → Section34Incident z.1 s.1 := by
+  have hinc : ∀ z : CompactVertexIndex K K',
+      x ∈ section34CompactVertexBallImage src f₁ z → Incident z.1 s.1 := by
     intro z hxz
     by_contra hz
     exact notMem_empty x ((hfavoid s z hz) ▸ ⟨hxF, hxz⟩)
   have hwi := hinc w hxw
   have hvi := hinc v (hinter ▸ hxe).2
-  have hei : Section34Incident e.1 s.1 := by
+  have hei : Incident e.1 s.1 := by
     change (e.1 : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
     rw [hewv]
     exact union_subset hwi hvi
-  have hEbd : ∀ z : Section34CompactVertexIndex K K',
+  have hEbd : ∀ z : CompactVertexIndex K K',
       section34CompactSplitDiskImage src f₁ e ⊆ section34CompactVertexBallImage src f₁ z →
       section34CompactSplitDiskImage src f₁ e ⊆
         frontier (section34CompactVertexBallImage src f₁ z) := by

@@ -17,15 +17,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 theorem section34_splitDisk_subset_vertex_boundary
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     (hinc : w = (ends e).1 ∨ w = (ends e).2) :
     src (.splitDisk e) ⊆ srcBd (.vertexBall w) := by
   have hsub : src (.splitDisk e) ⊆ src (.vertexBall w) := by
@@ -40,17 +40,17 @@ theorem section34_splitDisk_subset_vertex_boundary
   exact subset_iUnion₂_of_subset (.splitDisk e) ⟨hsub, by simp⟩ Subset.rfl
 
 theorem section34_source_vertex_boundary_disks
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (w : Section34VertexIndex 𝒦 𝒦') :
-    (∀ i : {e : Section34EdgeIndex 𝒦 𝒦' //
+    (w : VertexIndex 𝒦 𝒦') :
+    (∀ i : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2},
       IsPLCellOn 2 (src (.splitDisk i.1)) (srcBd (.splitDisk i.1))) ∧
-    (∀ i : {e : Section34EdgeIndex 𝒦 𝒦' //
+    (∀ i : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2},
       src (.splitDisk i.1) ⊆ srcBd (.vertexBall w)) ∧
-    Pairwise (fun i j : {e : Section34EdgeIndex 𝒦 𝒦' //
+    Pairwise (fun i j : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2} =>
       Disjoint (src (.splitDisk i.1)) (src (.splitDisk j.1))) := by
   refine ⟨fun i => hframe.2.2.2.1 (.splitDisk i.1),
@@ -61,19 +61,19 @@ theorem section34_source_vertex_boundary_disks
   exact hij (Subtype.ext h)
 
 theorem section34_target_vertex_boundary_disks
-    {DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
+    {DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+    {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDdBd : ∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2)
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
-    (w : Section34VertexIndex 𝒦 𝒦') :
-    (∀ i : {e : Section34EdgeIndex 𝒦 𝒦' //
+    (w : VertexIndex 𝒦 𝒦') :
+    (∀ i : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2},
       IsPLCellOn 2 (Dd i.1) (DdBd i.1)) ∧
-    (∀ i : {e : Section34EdgeIndex 𝒦 𝒦' //
+    (∀ i : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2},
       Dd i.1 ⊆ DvBd w) ∧
-    Pairwise (fun i j : {e : Section34EdgeIndex 𝒦 𝒦' //
+    Pairwise (fun i j : {e : EdgeIndex 𝒦 𝒦' //
         w = (ends e).1 ∨ w = (ends e).2} =>
       Disjoint (Dd i.1) (Dd j.1)) := by
   refine ⟨fun i => hDd i.1, ?_, ?_⟩

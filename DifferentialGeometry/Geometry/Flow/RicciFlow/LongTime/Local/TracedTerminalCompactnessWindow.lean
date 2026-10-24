@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,16 +17,16 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem age_comp_C11KS2 {g : ℕ → ℝ} {φ : ℕ → ℕ}
+theorem age_comp {g : ℕ → ℝ} {φ : ℕ → ℕ}
     (h : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i) (hφ : Tendsto φ atTop atTop) :
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g (φ i) :=
   h.imp fun _ hβ => ⟨hβ.1, hφ.eventually hβ.2⟩
 
-theorem age_of_tendsto_C11KS2 {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
+theorem age_of_tendsto {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i :=
   ⟨1, one_pos, h.eventually_ge_atTop 1⟩
 
-theorem window_start_le_of_age_C11KS2 {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
+theorem window_start_le_of_age {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
     (ha : β ≤ Q * (s - a)) : a ≤ s - θ / Q := by
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
   linarith
@@ -103,7 +105,7 @@ private theorem
       ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)), y.val ∈ U := by
     rw [houter, ← hball]; exact hKU
   have hbound :=
-    H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA
+    H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window
     first last hle G L hinit x (mul_nonneg ha (Real.sqrt_nonneg _))
     (mul_pos hr (Real.sqrt_pos.mpr hAp)) hq hqAQ hAQ (mul_pos hAp hθ)
     (by rw [houter, ← hball]; exact hcompact) U hKUL hPhi
@@ -132,7 +134,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact
 
 theorem
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_age_C11KS2
+    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_age
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -205,21 +207,21 @@ theorem
   have hQn : 0 < Q n := zero_lt_one.trans_le (hQ n)
   have hstart : (H n).time first ≤ s n - θ / Q n :=
     hstart₁.trans (by linarith [div_le_div_of_nonneg_right hθθ₁ hQn.le])
-  have hwn : a n ≤ s n - θ / Q n := window_start_le_of_age_C11KS2 hQn hθβ hθn
+  have hwn : a n ≤ s n - θ / Q n := window_start_le_of_age hQn hθβ hθn
   have hsub : Ici (s n - θ / Q n) ⊆ Ici (a n) := Ici_subset_Ici.mpr hwn
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)
     (fun y hy => hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hRr (hR.trans hRrho) hy))
+      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy))
     (fun j hf hl z hz A t ht hct => hderiv n j first hle hf hl z hz A t ht (hwn.trans hct))
     (fun y hy t ht hct => hfinal n y hy t ht (hwn.trans hct))
-    (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch n j hj)
+    (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j hj)
       (inter_subset_inter_right _ hsub))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal n)
+    (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11KS2
+theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_age
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -317,7 +319,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11K
         (Geometry.Riemannian.continuous_riemannianEDist (X.obj n).metric (X.obj n).basepoint)
         continuous_const) (riemannianClosedBallOf_mono _ _ (by linarith))
   have hjets :=
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_age_C11KS2
+    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_age
     Phi hPhi H last s G L hinit x q Q hq hqQ hQ U a hQa hderiv hfinal hpinch hpinchFinal hU hbuffer
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧

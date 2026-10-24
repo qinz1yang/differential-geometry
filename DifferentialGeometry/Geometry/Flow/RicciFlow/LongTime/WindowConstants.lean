@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_window_constants_CX2 {c b₀ ρ₀ K : ℝ}
+theorem exists_window_constants {c b₀ ρ₀ K : ℝ}
     (hc : 0 < c) (hb₀ : 0 < b₀) (hρ₀ : 0 < ρ₀) (hK : 0 < K) :
     ∃ b τ : ℝ, 0 < b ∧ 0 < τ ∧ b ≤ b₀ ∧ 2 * b ≤ ρ₀ ∧ τ ≤ c ∧
       τ * b ^ 2 < 1 / 2 ∧ Real.exp (9 * K * τ) < 2 := by
@@ -33,7 +34,7 @@ theorem exists_window_constants_CX2 {c b₀ ρ₀ K : ℝ}
     have hexponent : 9 * K * τ < Real.log 2 := by nlinarith
     exact (Real.exp_lt_exp.mpr hexponent).trans_eq (Real.exp_log (by norm_num))
 
-theorem window_time_and_radius_CX2 {b τ ρ₀ t r v : ℝ}
+theorem window_time_and_radius {b τ ρ₀ t r v : ℝ}
     (hb : 0 < b) (hτ : 0 < τ) (hscale : 2 * b ≤ ρ₀)
     (hwindow : τ * b ^ 2 < 1 / 2) (ht : 0 < t) (hr : 0 < r)
     (hrb : r ≤ b * Real.sqrt t) (hv : v ∈ Icc (t - τ * r ^ 2) t) :
@@ -56,13 +57,13 @@ theorem window_time_and_radius_CX2 {b τ ρ₀ t r v : ℝ}
     _ = (2 * b) * Real.sqrt v := by ring
     _ ≤ ρ₀ * Real.sqrt v := mul_le_mul_of_nonneg_right hscale (Real.sqrt_nonneg v)
 
-theorem six_radius_length_CX2 {K τ r : ℝ} (hr : 0 < r)
+theorem six_radius_length {K τ r : ℝ} (hr : 0 < r)
     (hτ : Real.exp (9 * K * τ) < 2) :
     3 * r * Real.exp (9 * K * τ) < 6 * r ∧ 6 * r < 20 * r := by
   have h := mul_lt_mul_of_pos_left hτ (by positivity : 0 < 3 * r)
   constructor <;> nlinarith
 
-theorem recent_nominal_mono_CX2
+theorem recent_nominal_mono
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {Λ₀ Λ t r : ℝ} (hΛ : Λ₀ ≤ Λ)
     (hrec : ∀ n (i : Fin (F.tower.history n).eventCount),

@@ -1,5 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
 
 set_option autoImplicit false
 noncomputable section
@@ -127,8 +134,8 @@ theorem exists_prepared_spatial_base_with_small_test_margin
     C2S := 1
     C1S_ge_one := le_rfl
     C2S_ge_one := le_rfl
-    C1S_le := one_le_strongC1_C11SC C.C1_ge_one _
-    C2S_le := one_le_strongC2_C11SC C.C2_ge_one _ _
+    C1S_le := one_le_strongC1 C.C1_ge_one _
+    C2S_le := one_le_strongC2 C.C2_ge_one _ _
     strong_threshold_le := by
       rw [hqStrong]
       exact (le_max_right _ _).trans hthreshold

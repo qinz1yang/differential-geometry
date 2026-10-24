@@ -34,7 +34,7 @@ private local instance coreS18Borel (P : PointedRiemannianManifold.{u, uE, uH} I
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-theorem exists_seed_at_limit_point_S18
+theorem exists_seed_at_limit_point
     (F : PointedRiemannianConvergenceMaps X P phi) (C : MetricConvergenceData F)
     (hcan : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (x : P.M) :
@@ -53,7 +53,7 @@ theorem exists_seed_at_limit_point_S18
   obtain ⟨R0, hR0, hcpt0, -⟩ :=
     Geometry.Metric.exists_pos_isCompact_riemannianClosedBallOf_subset_of_mem_nhds
       P.metric x (univ_mem : (univ : Set P.M) ∈ 𝓝 x)
-  obtain ⟨Λ, hΛ, hsec⟩ := exists_eventually_sectional_lower_on_compact_S18 hconv hcpt0
+  obtain ⟨Λ, hΛ, hsec⟩ := exists_eventually_sectional_lower_on_compact hconv hcpt0
   let a : ℝ := min (R0 / 3) (1 / (Λ + 1))
   have hΛ1 : 0 < Λ + 1 := by linarith
   have ha : 0 < a := lt_min (by linarith) (by positivity)
@@ -67,9 +67,9 @@ theorem exists_seed_at_limit_point_S18
       rw [le_inv_comm₀ hΛ1 hpos, ← one_div]
       exact ha2
     linarith
-  have hball := F.eventually_ball_subset_image_local_S18 C href x (A := a) (R := R0) (L := 2)
+  have hball := F.eventually_ball_subset_image_local C href x (A := a) (R := R0) (L := 2)
     one_lt_two (by linarith) hcpt0
-  have hedist := F.eventually_edist_map_le_local_S18 C href x (r := a / 4) (R := R0) (L := 2)
+  have hedist := F.eventually_edist_map_le_local C href x (r := a / 4) (R := R0) (L := 2)
     (by positivity) (by linarith) one_lt_two hcpt0
   let K1 := riemannianClosedBallOf P.metric x (a / 4)
   have hK1 : IsCompact K1 :=

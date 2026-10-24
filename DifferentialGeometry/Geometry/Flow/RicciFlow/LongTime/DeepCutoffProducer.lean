@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -110,6 +110,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private exists_selected_neck_of_event_heq NormalizedNeck.lowerOrder_oriented_rotatedDatum from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
@@ -134,7 +136,7 @@ private local instance deepCutoffSigmaCompact_C12X :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
 
-theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X
+theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions
     {δ r θ : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
     (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
     (hδ : ∀ j, eps j ≤ δ) (hδ1 : δ < 1) (hm : ∀ j, m ≤ order j)
@@ -148,18 +150,18 @@ theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X
     (hN : ∀ j, Nrecord (e j) =
       (((O j).monoDelta (hδ j) hδ1).rotatedDatum (rotation j) (hmark j)
         (side j)).oriented.toNormalizedNeck.lowerOrder (hm j))
-    (hB : ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X H i
+    (hB : ∀ j, Nonempty (IncomingBackwardNeckDeep H i
       (((O j).monoDelta (hδ j) hδ1).lowerOrder (hm j)) r θ)) :
-    ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X H i (Nrecord j) r θ) := by
+    ∀ j, Nonempty (IncomingBackwardNeckDeep H i (Nrecord j) r θ) := by
   intro j
   obtain ⟨B⟩ := hB (e.symm j)
   have he := hN (e.symm j)
   rw [e.apply_symm_apply] at he
   rw [he, ← NormalizedNeck.lowerOrder_oriented_rotatedDatum]
-  exact ⟨IncomingBackwardNeckDeep_C12X.oriented_C12X _
+  exact ⟨IncomingBackwardNeckDeep.oriented_C12X _
     (B.rotatedDatum_C12X (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
 
-theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X {p : CutoffParameters}
+theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions {p : CutoffParameters}
     {θ δ Q : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
     (O : ∀ j, NormalizedNeck (H.event i).terminal.metric (eps j) (order j))
     (hδ : ∀ j, eps j ≤ δ) (hδ1 : δ < 1) (hm : ∀ j, m ≤ order j)
@@ -173,13 +175,13 @@ theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X {p : Cutof
     (hN : ∀ j, Nrecord (e j) =
       (((O j).monoDelta (hδ j) hδ1).rotatedDatum (rotation j) (hmark j)
         (side j)).oriented.toNormalizedNeck.lowerOrder (hm j))
-    (hB : ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X H i
+    (hB : ∀ j, Nonempty (IncomingBackwardNeckDeep H i
       (((O j).monoDelta (hδ j) hδ1).lowerOrder (hm j)) (Real.sqrt Q⁻¹) θ))
     (G : GeometricCutoffRecord H i p) (hGδ : G.delta = fun _ => δ) (hGm : G.order = fun _ => m)
     (hGN : HEq G.neck Nrecord) (hGscale : ∀ α, (G.neck α).scale = Q) :
-    G.DeepNecks_C12X θ :=
-  G.deepNecks_of_neck_heq_C12X Nrecord hGδ hGm hGN hGscale
-    (nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions_C12X O hδ hδ1 hm rotation
+    G.DeepNecks θ :=
+  G.deepNecks_of_neck_heq Nrecord hGδ hGm hGN hGscale
+    (nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions O hδ hδ1 hm rotation
       hmark side Nrecord e hN hB)
 
 end Record
@@ -191,7 +193,7 @@ private local instance deepCutoffSlabSigmaCompact_C12X {P : OrientedThreeStage.{
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem nonempty_selected_restriction_retained_appendDeep_C12X
+theorem nonempty_selected_restriction_retained_appendDeep
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s) (hOld : E.old = E.transition.trace.retainedCore)
@@ -207,10 +209,10 @@ theorem nonempty_selected_restriction_retained_appendDeep_C12X
           (E.toRetainedCoreEvent hOld).toMetricCutCapEvent hinit).event
         (Fin.last H.eventCount)).terminal.metric δ k,
         HEq N0 ((O0.monoDelta hprec hδ).lowerOrder horder) ∧
-        Nonempty (IncomingBackwardNeckDeep_C12X (H.toHistory.appendEvent E.incoming.lt
+        Nonempty (IncomingBackwardNeckDeep (H.toHistory.appendEvent E.incoming.lt
           (E.toRetainedCoreEvent hOld).toMetricCutCapEvent hinit)
           (Fin.last H.eventCount) N0 (Real.sqrt O0.scale⁻¹) θ)) :
-    Nonempty (IncomingBackwardNeckDeep_C12X
+    Nonempty (IncomingBackwardNeckDeep
       (H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit).toHistory
       (Fin.last H.eventCount) ((O.monoDelta hprec hδ).lowerOrder horder)
       (Real.sqrt O.scale⁻¹) θ) := by
@@ -232,12 +234,12 @@ theorem nonempty_selected_restriction_retained_appendDeep_C12X
   obtain ⟨N0, hN0, ⟨B⟩⟩ := hback O0 hO0 hscale
   have hneck : HEq ((O.monoDelta hprec hδ).lowerOrder horder) N0 :=
     htarget.symm.trans hN0.symm
-  have B' := IncomingBackwardNeckDeep_C12X.ofInitialEmbedding_C12X (H := J) (J := K.toHistory)
+  have B' := IncomingBackwardNeckDeep.ofInitialEmbedding_C12X (H := J) (J := K.toHistory)
     le_rfl (fun _ => rfl) (fun _ => rfl) heq hneck B
   rw [hscale] at B'
   exact ⟨B'⟩
 
-theorem exists_uniform_selected_neck_retained_append_backwardDeep_C12X
+theorem exists_uniform_selected_neck_retained_append_backwardDeep
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
     (hr : StandardCap.transitionEnd + tol⁻¹ + 1 < r)
@@ -304,11 +306,11 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep_C12X
         (Fin.last H.eventCount)).terminal.metric η m),
     ∀ (hη : η ≤ ηstar) (hm : mstar ≤ m), Λq * max q₀ 1 ≤ O.scale →
     let N := (O.monoDelta (hη.trans hηδ) hδ1).lowerOrder (hkm.trans hm)
-    Nonempty (IncomingBackwardNeckDeep_C12X
+    Nonempty (IncomingBackwardNeckDeep
       (H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit).toHistory
       (Fin.last H.eventCount) N (Real.sqrt N.scale⁻¹) θ) := by
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hthreshold⟩ :=
-    exists_threshold_uniform_selected_neck_append_backwardDeep_C12X D r tol a₀ Ctime ha₀ htol
+    exists_threshold_uniform_selected_neck_append_backwardDeep D r tol a₀ Ctime ha₀ htol
       htolsmall hr hfit hθ hθ'
   refine ⟨ε₀, δ₀, hε₀, hδ₀, ?_⟩
   intro δ hδ hδ1 k a ha phi hphi
@@ -318,7 +320,7 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep_C12X
   intro q0 hq0 H s Qstage E hOld hinit hsa parameters records hfixed hlower hdelta haccuracy
     hmargin horder hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig
     hzero hmark η m O hη hm hscale
-  apply nonempty_selected_restriction_retained_appendDeep_C12X H E hOld hinit O (hη.trans hηδ)
+  apply nonempty_selected_restriction_retained_appendDeep H E hOld hinit O (hη.trans hηδ)
     hδ1 (hkm.trans hm)
   intro O0 hO0 hOscale
   have hlarge : Λq * max q0 1 ≤ O0.scale := by rw [hOscale]; exact hscale

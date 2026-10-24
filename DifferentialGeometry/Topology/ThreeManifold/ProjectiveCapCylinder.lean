@@ -59,7 +59,7 @@ private theorem exists_outerPunctured_iff_of_scaled (x : M.Carrier) :
     have hx' : x ∉ c.chart '' ball (0 : E3) (5 / 4) := by
       rwa [chart_image_ball_five_fourths_eq_of_scaled c b hchart]
     have hp : x ∉ c.chart '' ball (0 : E3) 1 := by
-      exact fun h => hx' ((image_mono (ball_subset_ball (by norm_num))) h)
+      exact fun h => hx' ((image_mono (_root_.Metric.ball_subset_ball (by norm_num))) h)
     exact ⟨⟨⟨x,hp⟩,hx'⟩,rfl⟩
 
 private theorem range_outerPunctured_val_of_scaled :
@@ -304,14 +304,14 @@ namespace DifferentialGeometry.Topology.Manifold
 private theorem compl_image_ball_subset {E Z : Type*} [PseudoMetricSpace E]
     (b : E → Z) (c : E) {r R : ℝ} (h : r ≤ R) :
     (b '' ball c R)ᶜ ⊆ (b '' ball c r)ᶜ :=
-  compl_subset_compl.mpr (image_mono (ball_subset_ball h))
+  compl_subset_compl.mpr (image_mono (_root_.Metric.ball_subset_ball h))
 
 private theorem compl_image_ball_eq_union_annulus {E Z : Type*} [PseudoMetricSpace E]
     (b : E → Z) (c : E) {r R : ℝ} (h : r ≤ R)
     (hb : InjOn b (closedBall c R)) :
     (b '' ball c r)ᶜ = (b '' ball c R)ᶜ ∪ b '' (closedBall c R \ ball c r) := by
   have hsub : ball c r ⊆ closedBall c R :=
-    (ball_subset_ball h).trans ball_subset_closedBall
+    (_root_.Metric.ball_subset_ball h).trans ball_subset_closedBall
   rw [hb.image_sdiff_subset hsub]
   ext z
   constructor
@@ -390,9 +390,9 @@ private theorem sphere_image_mem_ball_complement
     b w ∈ (b '' ball (0 : E) 1)ᶜ := by
   rintro ⟨u, hu, heq⟩
   have hus : u ∈ b.source :=
-    hb ((closedBall_subset_closedBall hR) (ball_subset_closedBall hu))
+    hb ((_root_.Metric.closedBall_subset_closedBall hR) (ball_subset_closedBall hu))
   have hws : w ∈ b.source :=
-    hb ((closedBall_subset_closedBall hR) (sphere_subset_closedBall hw))
+    hb ((_root_.Metric.closedBall_subset_closedBall hR) (sphere_subset_closedBall hw))
   have huw := b.injOn hus hws heq
   have hlt := mem_ball_zero_iff.mp hu
   rw [huw, mem_sphere_zero_iff_norm.mp hw] at hlt
@@ -416,7 +416,7 @@ private theorem ballComplementRadialCollar_time_eq_zero_of_mem_outer_complement
       ⟨mem_univ _, hq⟩).2
   rcases hmem with ⟨y, hy, heq⟩
   have hys : y ∈ F.source := hF (fun hy1 =>
-    hy ((image_mono (ball_subset_ball hR.le)) hy1))
+    hy ((image_mono (_root_.Metric.ball_subset_ball hR.le)) hy1))
   have hyq := F.injOn hys hqs heq
   by_contra hne
   have ht : 0 < q.2 := lt_of_le_of_ne hq.1 (Ne.symm hne)
@@ -445,7 +445,7 @@ private theorem ballComplementRadialCollar_time_eq_one_of_mem_inner_sphere
       ⟨mem_univ _, hq⟩).2
   rcases hmem with ⟨_, ⟨w, hw, rfl⟩, heq⟩
   have hws : w ∈ b.source :=
-    hb ((closedBall_subset_closedBall hR.le) (sphere_subset_closedBall hw))
+    hb ((_root_.Metric.closedBall_subset_closedBall hR.le) (sphere_subset_closedBall hw))
   have hbqs : (R + (1 - R) * q.2) • (q.1 : E) ∈ b.source := by
     apply hb
     rw [mem_closedBall_zero_iff, hn]
@@ -465,7 +465,7 @@ private theorem disjoint_image_outer_ball_complement_image_inner_sphere
   rw [disjoint_left]
   rintro _ ⟨y, hy, rfl⟩ ⟨_, ⟨w, hw, rfl⟩, heq⟩
   have hys : y ∈ F.source := hF (fun hy1 =>
-    hy ((image_mono (ball_subset_ball hR.le)) hy1))
+    hy ((image_mono (_root_.Metric.ball_subset_ball hR.le)) hy1))
   have hwy := F.injOn (hF (sphere_image_mem_ball_complement b le_rfl hb hw)) hys heq
   apply hy
   rw [← hwy]
@@ -534,15 +534,15 @@ theorem isPoincareStandard_of_projective_ball_complement_cover
   let : CompactSpace Z₁ := e₁.toHomeomorph.compactSpace
   let : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
   have hb₀1 : closedBall (0 : E3) 1 ⊆ b₀.source :=
-    (closedBall_subset_closedBall (by norm_num)).trans hb₀
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hb₀
   have hb₁1 : closedBall (0 : E3) 1 ⊆ b₁.source :=
-    (closedBall_subset_closedBall (by norm_num)).trans hb₁
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hb₁
   have hfr₀ := frontier_ball_complement_image b₀ F₀ hb₀1 hF₀
   have hfr₁ := frontier_ball_complement_image b₁ F₁ hb₁1 hF₁
   obtain ⟨R,hR,bR,hbRsrc,hbR,hbRapply,hbRball,hbRsphere⟩ :=
     PartialDiffeomorph.exists_scaled_ball_chart b₀ hb₀
   have hb₀R : closedBall (0 : E3) R ⊆ b₀.source :=
-    (closedBall_subset_closedBall (by linarith)).trans hbRsrc
+    (_root_.Metric.closedBall_subset_closedBall (by linarith)).trans hbRsrc
   have hsub : (b₀ '' ball (0 : E3) R)ᶜ ⊆ (b₀ '' ball (0 : E3) 1)ᶜ :=
     Manifold.compl_image_ball_subset b₀ 0 hR.le
   have hFR : (bR '' ball (0 : E3) 1)ᶜ ⊆ F₀.source := by

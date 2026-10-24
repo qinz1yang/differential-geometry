@@ -17,19 +17,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
 theorem exists_section34_component_stability_scales_of_connected_buffers
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    {K₀ K₁ R : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+    {K₀ K₁ R : EdgeIndex 𝒦 𝒦' → Set M₁}
     (hK₀ : ∀ e, IsCompact (K₀ e) ∧ IsConnected (K₀ e))
     (hK₁ : ∀ e, IsCompact (K₁ e) ∧ IsConnected (K₁ e))
     (hR : ∀ e, IsCompact (R e))
@@ -39,9 +39,9 @@ theorem exists_section34_component_stability_scales_of_connected_buffers
     (hinside : ∀ e, K₀ e ⊆ interior (Cp (ends e).1))
     (houtside : ∀ e, Disjoint (K₁ e) (Cp (ends e).1))
     (hRT : ∀ e, R e ⊆ interior (Tn e)) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         (∀ e, ∃ y₀ ∈ G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1,
@@ -84,7 +84,7 @@ theorem exists_section34_component_stability_scales_of_connected_buffers
   have hclose₁ : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < d₁ w :=
     fun w x hx => (hclose w x hx).trans_le
       ((min_le_right _ _).trans (min_le_right _ _))
-  have hcomponents (e : Section34EdgeIndex 𝒦 𝒦') :=
+  have hcomponents (e : EdgeIndex 𝒦 𝒦') :=
     piercing_components_of_connected_buffers (hK₀ e).2 (hK₁ e).2 (hK₀B e) (hK₁B e)
       (hcover e) ((hG _).continuousOn.mono (hBbb e))
       ((hstable₀ G hG hclose₀ e).trans interior_subset) (show

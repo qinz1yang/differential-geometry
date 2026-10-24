@@ -19,11 +19,11 @@ variable {E' G : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
   {J : ModelWithCorners ℝ E' G} {N₀ N : Type*} [TopologicalSpace N₀] [ChartedSpace G N₀]
   [TopologicalSpace N] [ChartedSpace G N]
 
-theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX [IsManifold J ∞ N]
+theorem IsImmersionAtOfComplement.partialDiffeomorph_comp [IsManifold J ∞ N]
     {f : M → N₀} {x : M} (hf : IsImmersionAtOfComplement F I J ∞ f x)
     (Θ : PartialDiffeomorph J J N₀ N ∞) (hsrc : ∀ y, f y ∈ Θ.source) :
     IsImmersionAtOfComplement F I J ∞ (Θ ∘ f) x := by
-  let ψ := Θ.symm.trans (chartPartialDiffeomorph_OCX hf.codChart hf.codChart_mem_maximalAtlas)
+  let ψ := Θ.symm.trans (chartPartialDiffeomorph hf.codChart hf.codChart_mem_maximalAtlas)
   have hleft : ∀ y, Θ.symm (Θ (f y)) = f y := fun y => Θ.left_inv (hsrc y)
   have hψ : ∀ y, f y ∈ hf.codChart.source → Θ (f y) ∈ ψ.source := by
     intro y hy
@@ -33,20 +33,20 @@ theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_OCX [IsManifold J ∞ 
     exact hy
   apply IsImmersionAtOfComplement.mk_of_charts hf.equiv hf.domChart ψ.toOpenPartialHomeomorph
     hf.mem_domChart_source (hψ x hf.mem_codChart_source) hf.domChart_mem_maximalAtlas
-    ψ.mem_maximalAtlas_OCX (fun y hy => hψ y (hf.source_subset_preimage_source hy))
+    ψ.mem_maximalAtlas (fun y hy => hψ y (hf.source_subset_preimage_source hy))
   intro u hu
   change J (hf.codChart (Θ.symm (Θ (f ((hf.domChart.extend I).symm u))))) = hf.equiv (u, 0)
   rw [hleft]
   exact hf.writtenInCharts hu
 
-theorem IsImmersion.partialDiffeomorph_comp_OCX [IsManifold J ∞ N] {f : M → N₀}
+theorem IsImmersion.partialDiffeomorph_comp [IsManifold J ∞ N] {f : M → N₀}
     (hf : IsImmersion I J ∞ f) (Θ : PartialDiffeomorph J J N₀ N ∞)
     (hsrc : ∀ y, f y ∈ Θ.source) : IsImmersion I J ∞ (Θ ∘ f) := by
   obtain ⟨F, hFg, hFs, hF⟩ := hf
   let _ := hFg
   let _ := hFs
   exact IsImmersionOfComplement.isImmersion
-    (fun x => (hF x).partialDiffeomorph_comp_OCX Θ hsrc)
+    (fun x => (hF x).partialDiffeomorph_comp Θ hsrc)
 
 end Same
 
@@ -56,16 +56,16 @@ variable {n : ℕ} [NeZero n]
   {N₀ : Type*} [TopologicalSpace N₀] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
+theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀} {x : M}
     (hf : IsImmersionAtOfComplement F I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f x)
     (Θ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) N₀ N ∞)
     (hsrc : ∀ y, f y ∈ Θ.source) :
     IsImmersionAtOfComplement F I (𝓡∂ n) ∞ (Θ ∘ f) x := by
-  let β := Θ.symm.trans (chartPartialDiffeomorph_OCX hf.codChart hf.codChart_mem_maximalAtlas)
+  let β := Θ.symm.trans (chartPartialDiffeomorph hf.codChart hf.codChart_mem_maximalAtlas)
   have hleft : ∀ y, Θ.symm (Θ (f y)) = f y := fun y => Θ.left_inv (hsrc y)
-  refine isImmersionAtOfComplement_halfSpace_of_affine_OCX s₀ hs₀ hs₀I hf.domChart
+  refine isImmersionAtOfComplement_halfSpace_of_affine s₀ hs₀ hs₀I hf.domChart
     hf.domChart_mem_maximalAtlas hf.mem_domChart_source β ?_ hf.equiv 0 ?_
   · intro y hy
     refine ⟨Θ.map_source (hsrc y), ?_⟩
@@ -77,7 +77,7 @@ theorem IsImmersionAtOfComplement.partialDiffeomorph_comp_toHalfSpace_OCX [IsMan
     rw [hleft, add_zero]
     exact hf.writtenInCharts hu
 
-theorem IsImmersion.partialDiffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
+theorem IsImmersion.partialDiffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}
     (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
@@ -87,7 +87,7 @@ theorem IsImmersion.partialDiffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
   let _ := hFg
   let _ := hFs
   exact IsImmersionOfComplement.isImmersion
-    (fun x => (hF x).partialDiffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I Θ hsrc)
+    (fun x => (hF x).partialDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I Θ hsrc)
 
 end HalfSpace
 

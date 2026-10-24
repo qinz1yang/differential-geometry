@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateGoodCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGoodWindowCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,9 +17,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem lateGoodAt_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateGoodAt_of_timeCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
+    (h : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -29,9 +30,9 @@ theorem lateGoodAt_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y :=
   h A hA
 
-theorem seedGoodWindow_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedGoodWindow_of_timeCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
+    (h : CanonicalLateTimeCore F ε C1 C2 Ctime) {A : ℝ} (hA : 0 < A) :
     ∃ KG TG : ℝ, 0 < KG ∧ 0 < TG ∧
       ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -49,13 +50,13 @@ theorem seedGoodWindow_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metr
           (10000 * KG) * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime v y := by
   obtain ⟨KG, TG, hKG, hTG, hB⟩ := h (51200 * Real.exp 57 * A) (by positivity)
-  exact ⟨KG, TG, hKG, hTG, seedGoodWindow_of_lateGood_CXSP hA hB⟩
+  exact ⟨KG, TG, hKG, hTG, seedGoodWindow_of_lateGood hA hB⟩
 
-theorem canonicalLateTimeCore_of_selected_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateTimeCore_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -90,10 +91,10 @@ theorem canonicalLateTimeCore_of_selected_P6TC {P : OrientedThreeStage.{u}} {g :
         (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - r k ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
         Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - r k ^ 2 / 2))) atTop atTop →
         Tendsto (fun k => r k / 200 * Real.sqrt (R k)) atTop atTop → False) :
-    CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
+    CanonicalLateTimeCore F ε C1 C2 Ctime := by
   intro A hA
   have hA2 : 1 < max A 2 := lt_of_lt_of_le one_lt_two (le_max_right _ _)
-  exact lateTimeCoreAt_mono_P6TC (lateGoodAt_of_selected_CXSP hanti hcan hder hA2 (hP6 _ hA2)) hA
+  exact lateTimeCoreAt_mono (lateGoodAt_of_selected hanti hcan hder hA2 (hP6 _ hA2)) hA
     (le_max_left _ _)
 
 end DifferentialGeometry.RicciFlow.LongTime

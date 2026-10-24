@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
 import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
+import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
 
 set_option autoImplicit false
 
@@ -16,28 +17,17 @@ theorem crystallographic_fixedVector_uniqueLine (L : E3 ≃ₗᵢ[ℝ] E3)
     (ho : orderOf L = 2 ∨ orderOf L = 3 ∨ orderOf L = 4 ∨ orderOf L = 6)
     (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
     (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
-  have hn : L ≠ 1 := by
-    intro he
-    rcases ho with h | h | h | h <;> simp [he] at h
-  have hs (hh : orderOf L = 4 ∨ orderOf L = 6) : L ^ 2 ≠ 1 := by
-    intro hp
-    have hd := orderOf_dvd_of_pow_eq_one hp
-    rcases hh with h | h <;> norm_num [h] at hd
-  have hq2 : (L ^ 2) q = q := by change L (L q) = q; rw [hfixq, hfixq]
-  have hv2 : (L ^ 2) v = v := by change L (L v) = v; rw [hfixv, hfixv]
-  have hpos2 : 0 < LinearMap.det (L ^ 2).toLinearMap := by
-    change 0 < LinearMap.det (L.toLinearMap ^ 2)
-    rw [map_pow]
-    exact pow_pos hpos 2
-  rcases ho with h | h | h | h
-  · exact involution_fixedVector_uniqueLine L (by simpa only [h] using pow_orderOf_eq_one L) hn hpos
-      q v hq hfixq hfixv
-  · exact orderThree_fixedVector_uniqueLine L (by simpa only [h] using pow_orderOf_eq_one L) hn hpos
-      q v hq hfixq hfixv
-  · have hp : (L ^ 2) ^ 2 = 1 := by rw [← pow_mul]; simpa only [h] using pow_orderOf_eq_one L
-    exact involution_fixedVector_uniqueLine (L ^ 2) hp (hs (Or.inl h)) hpos2 q v hq hq2 hv2
-  · have hp : (L ^ 2) ^ 3 = 1 := by rw [← pow_mul]; simpa only [h] using pow_orderOf_eq_one L
-    exact orderThree_fixedVector_uniqueLine (L ^ 2) hp (hs (Or.inr h)) hpos2 q v hq hq2 hv2
+  have hrank :=
+    DifferentialGeometry.Geometry.Affine.finrank_fixedSpace_eq_one_of_order_mem L ho hpos
+  have hqmem : q ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
+    LinearMap.mem_ker.mpr (by simp [hfixq])
+  have hvmem : v ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
+    LinearMap.mem_ker.mpr (by simp [hfixv])
+  have hspan : LinearMap.ker (L.toLinearMap - LinearMap.id) = Submodule.span ℝ {q} :=
+    eq_span_singleton_of_mem_of_finrank_eq_one hrank hqmem hq
+  rw [hspan] at hvmem
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvmem
+  exact ⟨a, ha.symm⟩
 
 theorem crystallographic_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
     (ho : orderOf L = 2 ∨ orderOf L = 3 ∨ orderOf L = 4 ∨ orderOf L = 6)

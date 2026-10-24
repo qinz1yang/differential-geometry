@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorOpen
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hbcad_of_slice_data_P6M2
+theorem ObservedHistory.hbcad_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -118,8 +119,8 @@ theorem ObservedHistory.hbcad_of_slice_data_P6M2
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ := ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2.{u}
-  have hsl := ObservedHistory.hsliceR_of_slice_data_P6M2 hεle hκ hphi hη₃ hLc htj hrecK hqcan hpar
+  obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ := Topology.ObservedHistory.hbcad_of_slice_dichotomy_open.{u}
+  have hsl := Topology.ObservedHistory.hsliceR_of_slice_data hεle hκ hphi hη₃ hLc htj hrecK hqcan hpar
     hscaleK hpinchK0 hslabK ha₀ hHI0 hlow0 Kh hKh σ y R hσ hRpos hqR hRt Tn aSeed haT hsT has pT
     seedTrace L hL hwin hdistQ ρV hρV hUV
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by

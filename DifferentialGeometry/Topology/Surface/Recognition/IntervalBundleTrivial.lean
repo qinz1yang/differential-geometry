@@ -14,7 +14,7 @@ section Pair
 
 variable {B : Type*} [TopologicalSpace B]
 
-theorem exists_trivPair_of_homeomorph_RWS [Nonempty F] (p : E → B) {U : Set B}
+theorem exists_trivPair_of_homeomorph [Nonempty F] (p : E → B) {U : Set B}
     (hU : U.Nonempty) (e : p ⁻¹' U ≃ₜ U × F) (he : ∀ x : p ⁻¹' U, ((e x).1 : B) = p x) :
     ∃ (φ : E → F) (ψ : B → F → E), ContinuousOn φ (p ⁻¹' U) ∧
       ContinuousOn (uncurry ψ) (U ×ˢ univ) ∧ (∀ t ∈ U, ∀ f, p (ψ t f) = t) ∧
@@ -58,7 +58,7 @@ theorem exists_trivPair_of_homeomorph_RWS [Nonempty F] (p : E → B) {U : Set B}
       Subtype.ext (hψ t ht f)
     rw [hsub, e.apply_symm_apply]
 
-theorem trivPair_mono_RWS {p : E → B} {S T : Set B} (hST : S ⊆ T) {φ : E → F} {ψ : B → F → E}
+theorem trivPair_mono {p : E → B} {S T : Set B} (hST : S ⊆ T) {φ : E → F} {ψ : B → F → E}
     (h : ContinuousOn φ (p ⁻¹' T) ∧ ContinuousOn (uncurry ψ) (T ×ˢ univ) ∧
       (∀ t ∈ T, ∀ f, p (ψ t f) = t) ∧ (∀ x, p x ∈ T → ψ (p x) (φ x) = x) ∧
       (∀ t ∈ T, ∀ f, φ (ψ t f) = f)) :
@@ -71,7 +71,7 @@ theorem trivPair_mono_RWS {p : E → B} {S T : Set B} (hST : S ⊆ T) {φ : E �
 
 end Pair
 
-theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a ≤ b) (a₀ : I)
+theorem glue_trivPair {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a ≤ b) (a₀ : I)
     (ha₀ : (a₀ : ℝ) = a) {φ₁ φ₂ : E → F} {ψ₁ ψ₂ : I → F → E}
     (h₁ : ContinuousOn φ₁ (p ⁻¹' {t | (t : ℝ) ≤ a}) ∧
       ContinuousOn (uncurry ψ₁) ({t : I | (t : ℝ) ≤ a} ×ˢ univ) ∧
@@ -204,7 +204,7 @@ theorem glue_trivPair_RWS {p : E → I} (hp : Continuous p) {a b : ℝ} (hab : a
       rw [hψt, h32 t ht2 _, ite_eq_right hta, h52 t ht2 _]
       exact hgg' f
 
-theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp : Continuous p)
+theorem exists_homeomorph_unitInterval_prod [Nonempty F] (p : E → I) (hp : Continuous p)
     (hloc : ∀ t, ∃ U ∈ 𝓝 t, ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ x : p ⁻¹' U, ((e x).1 : I) = p x) :
     ∃ Θ : E ≃ₜ I × F, ∀ x, (Θ x).1 = p x := by
   choose U hU e he using hloc
@@ -214,7 +214,7 @@ theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp :
   have hpair : ∀ t, ∃ (φ : E → F) (ψ : I → F → E), ContinuousOn φ (p ⁻¹' U t) ∧
       ContinuousOn (uncurry ψ) (U t ×ˢ univ) ∧ (∀ s ∈ U t, ∀ f, p (ψ s f) = s) ∧
       (∀ x, p x ∈ U t → ψ (p x) (φ x) = x) ∧ (∀ s ∈ U t, ∀ f, φ (ψ s f) = f) := fun t =>
-    exists_trivPair_of_homeomorph_RWS p ⟨t, mem_of_mem_nhds (hU t)⟩ (e t) (he t)
+    exists_trivPair_of_homeomorph p ⟨t, mem_of_mem_nhds (hU t)⟩ (e t) (he t)
   have hstep : ∀ n, ∃ (φ : E → F) (ψ : I → F → E),
       ContinuousOn φ (p ⁻¹' {s | (s : ℝ) ≤ T n}) ∧
       ContinuousOn (uncurry ψ) ({s : I | (s : ℝ) ≤ T n} ×ˢ univ) ∧
@@ -226,7 +226,7 @@ theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp :
     | zero =>
       obtain ⟨i, hi⟩ := hTsub 0
       obtain ⟨φ, ψ, hP⟩ := hpair i
-      refine ⟨φ, ψ, trivPair_mono_RWS (fun s hs => ?_) hP⟩
+      refine ⟨φ, ψ, trivPair_mono (fun s hs => ?_) hP⟩
       have hs0 : s = T 0 := by
         rw [hT0]
         exact Subtype.ext (le_antisymm (by rw [hT0] at hs; exact hs) s.2.1)
@@ -235,15 +235,15 @@ theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp :
       obtain ⟨φ₁, ψ₁, h₁⟩ := ih
       obtain ⟨i, hi⟩ := hTsub n
       obtain ⟨φ₂, ψ₂, hP⟩ := hpair i
-      have h₂ := trivPair_mono_RWS (S := {s : I | (T n : ℝ) ≤ s ∧ (s : ℝ) ≤ T (n + 1)})
+      have h₂ := trivPair_mono (S := {s : I | (T n : ℝ) ≤ s ∧ (s : ℝ) ≤ T (n + 1)})
         (fun s hs => interior_subset (hi ⟨hs.1, hs.2⟩)) hP
-      exact glue_trivPair_RWS hp (hTm (Nat.le_succ n)) (T n) rfl h₁ h₂
+      exact glue_trivPair hp (hTm (Nat.le_succ n)) (T n) rfl h₁ h₂
   obtain ⟨φ, ψ, hP⟩ := hstep m
   have huniv : (univ : Set I) ⊆ {s : I | (s : ℝ) ≤ T m} := fun s _ => by
     change (s : ℝ) ≤ T m
     rw [hm m le_rfl]
     exact s.2.2
-  obtain ⟨hφ, hψ, h3, h4, h5⟩ := trivPair_mono_RWS huniv hP
+  obtain ⟨hφ, hψ, h3, h4, h5⟩ := trivPair_mono huniv hP
   rw [preimage_univ, continuousOn_univ] at hφ
   rw [univ_prod_univ, continuousOn_univ] at hψ
   exact ⟨{ toFun := fun x => (p x, φ x)
@@ -253,7 +253,7 @@ theorem exists_homeomorph_unitInterval_prod_RWS [Nonempty F] (p : E → I) (hp :
            continuous_toFun := hp.prodMk hφ
            continuous_invFun := hψ }, fun _ => rfl⟩
 
-theorem exists_homeomorph_prod_of_homeomorph_unitInterval_RWS [Nonempty F] {C : Type*}
+theorem exists_homeomorph_prod_of_homeomorph_unitInterval [Nonempty F] {C : Type*}
     [TopologicalSpace C] (φC : C ≃ₜ I) (p : E → C) (hp : Continuous p)
     (hloc : ∀ c, ∃ U ∈ 𝓝 c, ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ x : p ⁻¹' U, ((e x).1 : C) = p x) :
     ∃ Θ : E ≃ₜ C × F, ∀ x, (Θ x).1 = p x := by
@@ -271,7 +271,7 @@ theorem exists_homeomorph_prod_of_homeomorph_unitInterval_RWS [Nonempty F] {C : 
       (e.trans ((φC.image U).prodCongr (Homeomorph.refl F))), fun x => ?_⟩
     change φC ((e ⟨x.1, _⟩).1 : C) = φC (p x.1)
     rw [he]
-  obtain ⟨Θ', hΘ'⟩ := exists_homeomorph_unitInterval_prod_RWS (φC ∘ p) (φC.continuous.comp hp)
+  obtain ⟨Θ', hΘ'⟩ := exists_homeomorph_unitInterval_prod (φC ∘ p) (φC.continuous.comp hp)
     hloc'
   refine ⟨Θ'.trans (φC.symm.prodCongr (Homeomorph.refl F)), fun x => ?_⟩
   change φC.symm (Θ' x).1 = p x

@@ -138,7 +138,7 @@ theorem SimplexAttachment.skeletalCovered {K : SimplicialComplex ℝ E}
     {A C : Set E} {V B : Finset E} {q : ℕ}
     (h : SimplexAttachment C V B) (hV : V ∈ K.faces)
     (hAC : A ⊆ C) (hcard : V.card ≤ q + 2) :
-    SimplexAttachment (skeletalCovered K A C q) V B := by
+    SimplexAttachment (Engulfing.skeletalCovered K A C q) V B := by
   refine ⟨h.independent, h.properRoof, ?_⟩
   apply Subset.antisymm
   · rintro x ⟨hx, hxV⟩
@@ -149,8 +149,8 @@ theorem SimplexAttachment.skeletalCovered {K : SimplicialComplex ℝ E}
       hroof.2⟩
 
 theorem FiniteSimplexExpansionIn.isSubcomplexSpace {K : SimplicialComplex ℝ E}
-    {A C : Set E} (h : FiniteSimplexExpansionIn K A C) (hA : isSubcomplexSpace K A) :
-    isSubcomplexSpace K C := by
+    {A C : Set E} (h : FiniteSimplexExpansionIn K A C) (hA : Engulfing.isSubcomplexSpace K A) :
+    Engulfing.isSubcomplexSpace K C := by
   induction h with
   | refl => exact hA
   | snoc _ hV _ ih => exact ih.union (.face hV)

@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitShiftedTransfer
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 
 set_option autoImplicit false
 
@@ -55,29 +58,37 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
       |derivWithin (fun v => metricScalarAt (G v) x) (Iic t) t| ≤
         16 * max Ctime 0 * metricScalarAt (G t) x ^ 2 := by
   intro t ht x hxq
-  set a := metricScalarAt (G t) x with ha_def
-  set K := max Ctime 0 with hK_def
-  have hK : 0 ≤ K := le_max_right _ _
-  have hq1 : 1 ≤ max q 1 := le_max_right _ _
-  have hqq : q ≤ max q 1 := le_max_left _ _
-  have ha : 0 < a := by linarith
   obtain ⟨k₁, hk₁⟩ := hVcover x
   obtain ⟨l, hl⟩ := hcT t ⟨ht.1, ht.2.le⟩
   set k := max k₁ l with hk_def
   have hxk : x ∈ V k := hVmono (le_max_left _ _) hk₁
   have htk : -c k < t := lt_of_le_of_lt (neg_le_neg (hcmono (le_max_right k₁ l))) hl
   have hckτ := hcτ k
-  set δ := min (min (1 / (8 * (K + 1) * a)) ((t + c k) / 2)) (-t / 2)
-    with hδ_def
-  have hδ1 : δ ≤ 1 / (8 * (K + 1) * a) := (min_le_left _ _).trans (min_le_left _ _)
-  have hδ2 : δ ≤ (t + c k) / 2 := (min_le_left _ _).trans (min_le_right _ _)
-  have hδ3 : δ ≤ -t / 2 := min_le_right _ _
-  have hδ : 0 < δ := lt_min (lt_min (by positivity) (by linarith)) (by linarith [ht.2])
-  let J := Icc (t - δ) (t + δ)
-  have hJwin : J ⊆ Icc (-c k) 0 :=
-    fun s hs => ⟨by linarith [hs.1], by linarith [hs.2, ht.2]⟩
-  have hJreg : J ⊆ Ioo (-τ k) 0 := fun s hs =>
-    ⟨by linarith [hs.1], by linarith [hs.2, ht.2]⟩
+  have hmin : -t < min T (c k) := lt_min (by linarith [ht.1]) (by linarith)
+  set T' := (-t + min T (c k)) / 2 with hT'_def
+  have hT'pos : 0 < T' := by
+    have hsum : 0 < -t + min T (c k) := by linarith [hmin, ht.2]
+    rw [hT'_def]
+    exact half_pos hsum
+  have hT'leT : T' ≤ T := by
+    have hle : min T (c k) ≤ T := min_le_left _ _
+    rw [hT'_def]
+    linarith
+  have hT'leck : T' ≤ c k := by
+    have hle : min T (c k) ≤ c k := min_le_right _ _
+    rw [hT'_def]
+    linarith
+  have htT' : t ∈ Ioo (-T') 0 := by
+    constructor
+    · rw [hT'_def]
+      linarith
+    · exact ht.2
+  have hsubT : Ioo (-T') 0 ⊆ Ioo (-T) 0 := by
+    intro s hs
+    exact ⟨by linarith [hs.1, hT'leT], hs.2⟩
+  have hsubck : Ioo (-T') 0 ⊆ Ioo (-c k) 0 := by
+    intro s hs
+    exact ⟨by linarith [hs.1, hT'leck], hs.2⟩
   let _ : SigmaCompactSpace (V k) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I3 (V k).isOpen)
   let xk : V k := ⟨x, hxk⟩
@@ -106,80 +117,74 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
     change metricScalarAt (if hi : N k ≤ ψ i then _ else _) xk = _
     rw [dite_eq_left hi, metricScalarAt_localPull]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  have hta : Tendsto (fun i => F i t) atTop (𝓝 a) := hlim t ⟨htk.le, ht.2.le⟩
-  have hev : ∀ᶠ i in atTop, ∃ hi : N k ≤ ψ i,
-      IsSolutionOn ({ base.metric := h k (f (ψ i)) } : SolutionOn (I := I3)
-        (M := W k (f (ψ i))) (RealTimeInterval.closed (-τ k) 0
-          (neg_nonpos.mpr (hτ k).le))) ∧
-      (∀ s ∈ Ioo (-τ k) 0, s ∉ E (f (ψ i)) → ∀ z : W k (f (ψ i)),
-        q < metricScalarAt (h k (f (ψ i)) s) z →
+  have hsolψ : ∀ᶠ i in atTop, IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
+      SolutionOn (I := I3) (M := W k (f (ψ i)))
+        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) :=
+    hfψ.eventually (hsol k)
+  have hhi : ∀ᶠ i in atTop, N k ≤ ψ i :=
+    hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k))
+  have hconv' : ∀ s ∈ Ioo (-T') 0,
+      Tendsto (fun i => F i s) atTop (𝓝 (metricScalarAt (G s) x)) := by
+    intro s hs
+    exact hlim s ⟨(hsubck hs).1.le, hs.2.le⟩
+  have hdiff' : ∀ᶠ i in atTop, ∀ s ∈ Ioo (-T') 0,
+      DifferentiableAt ℝ (F i) s := by
+    filter_upwards [hsolψ, hhi] with i hsi hhii
+    intro s hs
+    have hsτ : s ∈ Ioo (-τ k) 0 := ⟨by linarith [hT'leck, hs.1, hckτ], hs.2⟩
+    have hfi : F i =
+        fun v => metricScalarAt (h k (f (ψ i)) v) (φ k (ψ i) hhii xk) :=
+      funext (hFeq i hhii)
+    rw [hfi]
+    have h := hsi.scalarTime (K := Ioo (-τ k) 0) (t := s) hsτ
+      (fun u hu => ⟨hu.1.le, hu.2.le⟩) (φ k (ψ i) hhii xk)
+    exact h.differentiableAt (Ioo_mem_nhds hsτ.1 hsτ.2)
+  have hderψ : ∀ᶠ i in atTop,
+      ∀ s ∈ Ioo (-τ k) 0, s ∉ E (f (ψ i)) →
+        ∀ z : W k (f (ψ i)), q < metricScalarAt (h k (f (ψ i)) s) z →
           |derivWithin (fun v => metricScalarAt (h k (f (ψ i)) v) z) (Iic s) s| ≤
-            Ctime * metricScalarAt (h k (f (ψ i)) s) z ^ 2) ∧
-      a / 2 ≤ F i t ∧ F i t ≤ 2 * a ∧ ζ (f (ψ i)) < -(t + δ) := by
-    filter_upwards [hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k)),
-      hfψ.eventually (hsol k), hfψ.eventually (hderiv k),
-      hta.eventually (Icc_mem_nhds (by linarith : a / 2 < a) (by linarith : a < 2 * a)),
-      hfψ.eventually (hζ.eventually (gt_mem_nhds (show (0 : ℝ) < -(t + δ) by linarith [ht.2])))]
-      with i hi hs hd hF hζi
-    exact ⟨hi, hs, hd, hF.1, hF.2, hζi⟩
-  have hlip_i : ∀ᶠ i in atTop, ∀ s ∈ J, ∀ s' ∈ J,
-      |F i s - F i s'| ≤ K * (2 * (2 * a)) ^ 2 * |s - s'| := by
-    filter_upwards [hev] with i ⟨hi, hs, hd, hlow, hup, hζi⟩
-    have hFe := hFeq i hi
-    set z := φ k (ψ i) hi xk
-    have hfun : (fun v => F i v) = fun v => metricScalarAt (h k (f (ψ i)) v) z :=
-      funext fun v => hFe v
-    have hdiff : ∀ s ∈ J, DifferentiableAt ℝ (fun v => F i v) s := by
-      intro s hsJ
-      have h1 := hs.scalarTime (K := Ioo (-τ k) 0) (t := s) (hJreg hsJ)
-        Ioo_subset_Icc_self z
-      rw [hfun]
-      exact h1.differentiableAt (Ioo_mem_nhds (hJreg hsJ).1 (hJreg hsJ).2)
-    have hder : ∀ s ∈ J, s ∉ E (f (ψ i)) \ Icc (-(ζ (f (ψ i)))) 0 → a / 2 / 2 < F i s →
-        |deriv (fun v => F i v) s| ≤ K * F i s ^ 2 := by
-      intro s hsJ hsE' hs2
-      have hsE : s ∉ E (f (ψ i)) := fun hsE =>
-        hsE' ⟨hsE, fun hsI => by linarith [hsI.1, (show s ∈ J from hsJ).2]⟩
-      have hderiv' : deriv (fun v => F i v) s =
-          derivWithin (fun v => metricScalarAt (h k (f (ψ i)) v) z) (Iic s) s := by
-        have hd' := hdiff s hsJ
-        rw [hfun] at hd' ⊢
-        exact (hd'.derivWithin (uniqueDiffWithinAt_Iic s)).symm
-      rw [hderiv', hFe s]
-      rw [hFe s] at hs2
-      exact (hd s (hJreg hsJ) hsE z (by linarith)).trans
-        (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))
-    have hlen : K * (t + δ - (t - δ)) ≤ 1 / (2 * (2 * a)) := by
-      have h1 : K * (t + δ - (t - δ)) = 2 * K * δ := by ring
-      rw [h1]
-      have h2 : 2 * K * δ ≤ 2 * (K + 1) * (1 / (8 * (K + 1) * a)) :=
-        mul_le_mul (by linarith) hδ1 hδ.le (by positivity)
-      have h3 : 2 * (K + 1) * (1 / (8 * (K + 1) * a)) = 1 / (4 * a) := by
-        field_simp
-        ring
-      have h4 : 1 / (2 * (2 * a)) = 1 / (4 * a) := by ring
-      linarith
-    exact abs_sub_le_of_abs_deriv_le_mul_sq_of_finite (u := fun v => F i v) (A := a / 2)
-      (B := 2 * a) (hE (f (ψ i))) (by positivity) (by linarith) hK hdiff hder
-      ⟨by linarith, by linarith⟩ hlow hup hlen
-  have hlip : ∀ s ∈ J, ∀ s' ∈ J, |metricScalarAt (G s) x - metricScalarAt (G s') x| ≤
-      K * (2 * (2 * a)) ^ 2 * |s - s'| := by
-    intro s hs s' hs'
-    have ht1 := ((hlim s (hJwin hs)).sub (hlim s' (hJwin hs'))).abs
-    exact le_of_tendsto ht1 (hlip_i.mono fun i hi => hi s hs s' hs')
-  have hLip : LipschitzOnWith (Real.toNNReal (K * (2 * (2 * a)) ^ 2))
-      (fun v => metricScalarAt (G v) x) J := by
-    refine LipschitzOnWith.of_dist_le_mul fun s hs s' hs' => ?_
-    rw [Real.dist_eq, Real.dist_eq, Real.coe_toNNReal _ (by positivity)]
-    exact hlip s hs s' hs'
-  have hnorm := norm_deriv_le_of_lipschitzOn
-    (Icc_mem_nhds (show t - δ < t by linarith) (show t < t + δ by linarith)) hLip
-  have hdiffG : DifferentiableAt ℝ (fun v => metricScalarAt (G v) x) t := by
-    have h := hG.scalarTime (K := Ioo (-T) 0) (t := t) ht (fun s hs => ⟨hs.1, hs.2.le⟩) x
-    exact h.differentiableAt (Ioo_mem_nhds ht.1 ht.2)
-  rw [hdiffG.derivWithin (uniqueDiffWithinAt_Iic t)]
-  rw [Real.norm_eq_abs, Real.coe_toNNReal _ (by positivity)] at hnorm
-  exact hnorm.trans (le_of_eq (by ring))
+            Ctime * metricScalarAt (h k (f (ψ i)) s) z ^ 2 :=
+    hfψ.eventually (hderiv k)
+  have hderiv' : ∀ᶠ i in atTop,
+      ∀ s ∈ Ioo (-T') 0, s ∉ E (f (ψ i)) → q < F i s →
+        |deriv (F i) s| ≤ Ctime * (F i s) ^ 2 := by
+    filter_upwards [hsolψ, hderψ, hhi] with i hsi hdi hhii
+    intro s hs hsE hq
+    have hsτ : s ∈ Ioo (-τ k) 0 := ⟨by linarith [hT'leck, hs.1, hckτ], hs.2⟩
+    have hfi : F i =
+        fun v => metricScalarAt (h k (f (ψ i)) v) (φ k (ψ i) hhii xk) :=
+      funext (hFeq i hhii)
+    have hdm : DifferentiableAt ℝ
+        (fun v => metricScalarAt (h k (f (ψ i)) v) (φ k (ψ i) hhii xk)) s := by
+      have h := hsi.scalarTime (K := Ioo (-τ k) 0) (t := s) hsτ
+        (fun u hu => ⟨hu.1.le, hu.2.le⟩) (φ k (ψ i) hhii xk)
+      exact h.differentiableAt (Ioo_mem_nhds hsτ.1 hsτ.2)
+    have hd : DifferentiableAt ℝ (fun v => F i v) s := by
+      rw [hfi]
+      exact hdm
+    have hderEq : deriv (fun v => F i v) s =
+        derivWithin (fun v => metricScalarAt (h k (f (ψ i)) v)
+          (φ k (ψ i) hhii xk)) (Iic s) s := by
+      rw [hfi]
+      exact (hdm.derivWithin (uniqueDiffWithinAt_Iic s)).symm
+    have hq' : q < metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hhii xk) := by
+      rw [← hFeq i hhii s]
+      exact hq
+    rw [hderEq]
+    simpa only [hFeq i hhii s] using
+      hdi s hsτ hsE (φ k (ψ i) hhii xk) hq'
+  have hf0 : DifferentiableOn ℝ (fun s => metricScalarAt (G s) x) (Ioo (-T') 0) := by
+    intro s hs
+    have hsT : s ∈ Ioo (-T) 0 := hsubT hs
+    have h := hG.scalarTime (K := Ioo (-T) 0) (t := s) hsT
+      (fun u hu => ⟨hu.1, hu.2.le⟩) x
+    exact (h.differentiableAt (Ioo_mem_nhds hsT.1 hsT.2)).differentiableWithinAt
+  exact DifferentialGeometry.Analysis.abs_derivWithin_le_of_eventually_abs_deriv_le_sq
+    (f := F) (f₀ := fun s => metricScalarAt (G s) x)
+    (E := fun i => E (f (ψ i))) (ζ := fun i => ζ (f (ψ i)))
+    (C := Ctime) (q := q) (T := T')
+    hT'pos hconv' (fun i => hE (f (ψ i))) (hζ.comp hfψ) hdiff' hderiv' hf0
+    t htT' hxq
 
 theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_window
     {X : PointedRiemannianSeq.{w, 0, 0} I3} {P : PointedRiemannianManifold.{w, 0, 0} I3}

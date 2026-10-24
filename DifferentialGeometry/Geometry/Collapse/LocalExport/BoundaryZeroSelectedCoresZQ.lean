@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,9 +37,9 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-theorem nonempty_selectedCore74_zeroSublevel_ZQ (k : S.ZeroIdx_BAUGC) {a : ℝ}
+theorem nonempty_selectedCore74_zeroSublevel (k : S.ZeroIdx) {a : ℝ}
     (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
-    Nonempty (SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ a}) := by
+    Nonempty (SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ a}) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -53,19 +53,19 @@ theorem nonempty_selectedCore74_zeroSublevel_ZQ (k : S.ZeroIdx_BAUGC) {a : ℝ}
   · exact nonempty_selectedCore74_ofProjectiveSoul h
   · exact nonempty_selectedCore74_ofKleinSoul h
 
-theorem nonempty_selectedCore74_zero_ZQ (k : S.ZeroIdx_BAUGC) :
+theorem nonempty_selectedCore74_zero (k : S.ZeroIdx) :
     Nonempty
-      (SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ 2 / 5}) :=
-  S.nonempty_selectedCore74_zeroSublevel_ZQ k ⟨by norm_num, by norm_num⟩
+      (SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5}) :=
+  S.nonempty_selectedCore74_zeroSublevel k ⟨by norm_num, by norm_num⟩
 
-def zeroSelectedCores_ZQ (k : S.ZeroIdx_BAUGC) :
-    SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ 2 / 5} :=
-  (S.nonempty_selectedCore74_zero_ZQ k).some
+def zeroSelectedCores (k : S.ZeroIdx) :
+    SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5} :=
+  (S.nonempty_selectedCore74_zero k).some
 
-theorem nonempty_zeroSelectedCores_ZQ :
-    Nonempty (∀ k : S.ZeroIdx_BAUGC,
-      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial_BIFc k q ≤ 2 / 5}) :=
-  ⟨S.zeroSelectedCores_ZQ⟩
+theorem nonempty_zeroSelectedCores :
+    Nonempty (∀ k : S.ZeroIdx,
+      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5}) :=
+  ⟨S.zeroSelectedCores⟩
 
 end BoundarySupply
 

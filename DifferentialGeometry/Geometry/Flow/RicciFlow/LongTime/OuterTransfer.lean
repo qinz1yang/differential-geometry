@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ theorem accuracy_lt_quarter_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / 4) (by norm_num)
   exact ⟨T, fun t _ ht => hT t ht⟩
 
-theorem hC0_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_metricComparison_on_closedBall {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T₀ : ℝ, ∀ t (ht : B.start ≤ t), T₀ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
@@ -37,12 +38,12 @@ theorem hC0_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [le_inv_comm₀ (by norm_num) (B.accuracy_pos t ht)]
     norm_num
     exact hδ.le
-  have hlow := bufferedMap_metric_lower_S40 B i t ht x
-    (closedBall_subset_buffer_S40 B i t ht y hy hn4 hx) v
+  have hlow := inner_le_pullback_inner B i t ht x
+    (closedBall_subset_riemannianBallOf_of_le B i t ht y hy hn4 hx) v
   have hnn := metric_inner_self_nonneg (B.model i).metric x v
   nlinarith
 
-theorem hTrans_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_transfer_of_curvatureBounds {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (hUp : ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
       ∀ y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹,
@@ -74,10 +75,10 @@ theorem hTrans_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact hTl t ht ((le_max_left _ _).trans ((le_max_left _ _).trans hT)) i y hy
   · exact hTu t ht ((le_max_right _ _).trans ((le_max_left _ _).trans hT)) i y hy
   · intro r hr hr8
-    exact bufferedMap_ballVolume_le_S40 B i t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
+    exact ballVolume_le_of_ball_subset_image B i t ht y hy (hTv t ht ((le_max_right _ _).trans hT)).le
       hr hr8
 
-theorem outerThin_ambient_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem outerThin_ambient_of_curv {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hUp : ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
@@ -99,6 +100,6 @@ theorem outerThin_ambient_of_curv_S40 {P : OrientedThreeStage.{u}} {g : P.Metric
           volumeCollapsedAtCurvatureScale
             (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
               (postMetric F.observation t)) w x :=
-  outerThin_ambient_v2_S35 B base (hTrans_of_curv_S40 B hUp hLow)
+  volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages B base (exists_transfer_of_curvatureBounds B hUp hLow)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalCone
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -57,7 +59,7 @@ private theorem endpoint_scalar_eq_limit_O23 {P : OrientedThreeStage.{u}} {a s :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-theorem exists_pointed_convergence_at_scalar_escape_kcan_O23
+theorem exists_pointed_convergence_at_scalar_escape_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
@@ -232,7 +234,7 @@ theorem exists_pointed_convergence_at_scalar_escape_kcan_O23
             (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric)
           (riemannianBallOf (scaleMetric ((A (ind n)).flow.scalar (time (ind n)) (x (ind n)).val)
             (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric) y a) :=
-    hvol_of_buffer_centre_O23 Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
+    hvol_of_buffer_centre Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
       (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i)) (fun i => x (ind i))
       (fun i => q (ind i)) (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
       (fun i => hq (ind i)) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
@@ -271,7 +273,7 @@ theorem exists_pointed_convergence_at_scalar_escape_kcan_O23
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23
+theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
@@ -458,7 +460,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23
             (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric)
           (riemannianBallOf (scaleMetric ((A (ind n)).flow.scalar (time (ind n)) (x (ind n)).val)
             (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric) y a) :=
-    hvol_of_buffer_centre_O23 Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
+    hvol_of_buffer_centre Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
       (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i)) (fun i => x (ind i))
       (fun i => q (ind i)) (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
       (fun i => hq (ind i)) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
@@ -532,7 +534,7 @@ private local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace 
     IsManifold ThreeModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
+theorem exists_nonnegative_local_flow_with_comparison_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -630,7 +632,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
               (riemannianEDistOf (g 0) a b).toReal| < eta := by
   let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
   let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
-  have hconv := exists_normalized_terminal_pointed_convergence_kcan_O23
+  have hconv := exists_normalized_terminal_pointed_convergence_kcan
     Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal one_pos
     hbuffer hκ ha₀ hvx
   dsimp only at hconv

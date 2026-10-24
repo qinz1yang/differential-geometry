@@ -11,23 +11,23 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-def CircleBundle.sectionAt_JN74 (R : CircleBundle W) (c : R.Base) :
+def CircleBundle.sectionAt (R : CircleBundle W) (c : R.Base) :
     R.neighborhood c → W.Carrier :=
   fun b => (((R.trivialization c).symm (b, (1 : Circle))).1 : R.domain).1
 
-theorem CircleBundle.proj_sectionAt_JN74 (R : CircleBundle W) (c : R.Base) (b : R.neighborhood c) :
-    ∃ h : R.sectionAt_JN74 c b ∈ R.domain, R.proj ⟨R.sectionAt_JN74 c b, h⟩ = b.1 := by
+theorem CircleBundle.proj_sectionAt (R : CircleBundle W) (c : R.Base) (b : R.neighborhood c) :
+    ∃ h : R.sectionAt c b ∈ R.domain, R.proj ⟨R.sectionAt c b, h⟩ = b.1 := by
   refine ⟨((R.trivialization c).symm (b, (1 : Circle))).1.2, ?_⟩
   have h := R.projection_trivialization c ((R.trivialization c).symm (b, (1 : Circle)))
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 
-theorem CircleBundle.contMDiff_sectionAt_JN74 (R : CircleBundle W) (c : R.Base) :
-    ContMDiff (𝓡 2) W.model ∞ (R.sectionAt_JN74 c) := by
+theorem CircleBundle.contMDiff_sectionAt (R : CircleBundle W) (c : R.Base) :
+    ContMDiff (𝓡 2) W.model ∞ (R.sectionAt c) := by
   have h1 : ContMDiff (𝓡 2) ((𝓡 2).prod (𝓡 1)) ∞
       (fun b : R.neighborhood c => ((b, (1 : Circle)) : R.neighborhood c × Circle)) :=
     contMDiff_id.prodMk contMDiff_const
@@ -35,7 +35,7 @@ theorem CircleBundle.contMDiff_sectionAt_JN74 (R : CircleBundle W) (c : R.Base) 
   exact (contMDiff_subtype_val (I := W.model)).comp
     ((contMDiff_subtype_val (I := W.model)).comp h2)
 
-theorem exists_descended_of_fibreConst_JN74 (R : CircleBundle W)
+theorem exists_descended_of_fibreConst (R : CircleBundle W)
     (N : TopologicalSpace.Opens R.Base) (f : W.Carrier → ℝ)
     (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (R.tube (N : Set R.Base)))
     (hconst : ∀ x y : R.domain, R.proj x ∈ N → R.proj y = R.proj x → f x.1 = f y.1) :
@@ -58,21 +58,21 @@ theorem exists_descended_of_fibreConst_JN74 (R : CircleBundle W)
   refine ContMDiffAt.contMDiffWithinAt ?_
   have hopen : IsOpen (R.tube (N : Set R.Base)) :=
     R.domain.isOpen.isOpenMap_subtype_val _ (N.isOpen.preimage R.proj.continuous)
-  have hsm : ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun x : R.neighborhood b₀ => f (R.sectionAt_JN74 b₀ x))
+  have hsm : ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun x : R.neighborhood b₀ => f (R.sectionAt b₀ x))
       ⟨b, hb'.2⟩ := by
-    obtain ⟨h, hproj⟩ := R.proj_sectionAt_JN74 b₀ ⟨b, hb'.2⟩
-    have hmem : R.sectionAt_JN74 b₀ ⟨b, hb'.2⟩ ∈ R.tube (N : Set R.Base) :=
+    obtain ⟨h, hproj⟩ := R.proj_sectionAt b₀ ⟨b, hb'.2⟩
+    have hmem : R.sectionAt b₀ ⟨b, hb'.2⟩ ∈ R.tube (N : Set R.Base) :=
       ⟨⟨_, h⟩, by
         change R.proj ⟨_, h⟩ ∈ N
         rw [hproj]
         exact hb'.1, rfl⟩
     exact ((hf.contMDiffAt (hopen.mem_nhds hmem)).comp _
-      ((R.contMDiff_sectionAt_JN74 b₀) ⟨b, hb'.2⟩))
-  have hev : (fun x : R.neighborhood b₀ => f (R.sectionAt_JN74 b₀ x)) =ᶠ[nhds ⟨b, hb'.2⟩]
+      ((R.contMDiff_sectionAt b₀) ⟨b, hb'.2⟩))
+  have hev : (fun x : R.neighborhood b₀ => f (R.sectionAt b₀ x)) =ᶠ[nhds ⟨b, hb'.2⟩]
       fun x : R.neighborhood b₀ => hb x := by
     have hN : IsOpen {x : R.neighborhood b₀ | x.1 ∈ N} := N.isOpen.preimage continuous_subtype_val
     filter_upwards [hN.mem_nhds hb'.1] with x hx
-    obtain ⟨h, hproj⟩ := R.proj_sectionAt_JN74 b₀ x
+    obtain ⟨h, hproj⟩ := R.proj_sectionAt b₀ x
     have := hspec ⟨_, h⟩ (by
       rw [hproj]
       exact hx)
@@ -86,7 +86,7 @@ section Corner
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem cornerT_descends_JN74 (R : StageCutRows74 A D) (N : TopologicalSpace.Opens R.circle.Base)
+theorem cornerT_descends (R : StageCutRows74 A D) (N : TopologicalSpace.Opens R.circle.Base)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source)
     (hconst : ∀ x y : R.circle.domain, R.circle.proj x ∈ N → R.circle.proj y = R.circle.proj x →
       R.cornerT x = R.cornerT y) :
@@ -110,7 +110,7 @@ theorem cornerT_descends_JN74 (R : StageCutRows74 A D) (N : TopologicalSpace.Ope
       rw [this]
       exact ((R.edge.height_smooth ⟨x.1, hxs⟩).sub contMDiffAt_const)
     exact (contMDiffAt_subtype_iff (U := R.edge.source) (x := ⟨x.1, hxs⟩)).mp hsm
-  obtain ⟨Tb, hTb, hdesc⟩ := exists_descended_of_fibreConst_JN74 R.circle N f hf
+  obtain ⟨Tb, hTb, hdesc⟩ := exists_descended_of_fibreConst R.circle N f hf
     (fun x y hx hy => by
       rw [← hcT x (hsrc x hx), ← hcT y (hsrc y (by rw [hy]; exact hx))]
       exact hconst x y hx hy)
@@ -118,4 +118,4 @@ theorem cornerT_descends_JN74 (R : StageCutRows74 A D) (N : TopologicalSpace.Ope
 
 end Corner
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -22,10 +22,10 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
 
-theorem defectSet_localPullMetric_CX8 (g : SmoothRiemannianMetric ThreeModel N)
+theorem defectSet_localPullMetric (g : SmoothRiemannianMetric ThreeModel N)
     (f : M → N) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (x : M) :
-    defectSet_O5 (localPullMetric g f hf) x = defectSet_O5 g (f x) := by
-  unfold defectSet_O5
+    defectSet (localPullMetric g f hf) x = defectSet g (f x) := by
+  unfold defectSet
   ext r
   constructor
   · rintro ⟨v, w, hv, hw, hr⟩
@@ -49,11 +49,11 @@ theorem defectSet_localPullMetric_CX8 (g : SmoothRiemannianMetric ThreeModel N)
     · rw [ricciTensor_localPullMetric, localPullMetric_inner, hvd, hwd]
       exact hr
 
-theorem defectSet_restrictOpen_CX8 (g : SmoothRiemannianMetric ThreeModel M)
+theorem defectSet_restrictOpen (g : SmoothRiemannianMetric ThreeModel M)
     (U : Opens M) (x : U) :
-    defectSet_O5 (g.restrictOpen U) x = defectSet_O5 g (x : M) := by
+    defectSet (g.restrictOpen U) x = defectSet g (x : M) := by
   rw [← localPullMetric_subtype_val]
-  exact defectSet_localPullMetric_CX8 g _ (isLocalDiffeomorph_subtype_val U) x
+  exact defectSet_localPullMetric g _ (isLocalDiffeomorph_subtype_val U) x
 
 end Transport
 
@@ -62,19 +62,19 @@ section Limit
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem eventually_defect_lt_of_einstein_limit_CX8
+theorem eventually_defect_lt_of_einstein_limit
     (g : SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → SmoothRiemannianMetric ThreeModel M) (q : M)
     (hE : ∀ v w : TangentSpace ThreeModel q,
       ricciTensor g q v w = -(1 / 2) * g.inner q v w)
     (hconv : ∀ η : ℝ, 0 < η → ∀ᶠ n in atTop, ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k (L n) g g q < η) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, sSup (defectSet_O5 (L n) q) < ε := by
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, sSup (defectSet (L n) q) < ε := by
   intro ε hε
   let η := min (1 / 2) (ε / 5764)
   have hη : 0 < η := lt_min (by norm_num) (by positivity)
   filter_upwards [hconv η hη] with n hn
-  have hle := defect_le_of_close_einstein_O7 (L n) g q hE hη.le
+  have hle := defect_le_of_close_einstein (L n) g q hE hη.le
     (min_le_left _ _) (fun k hk => (hn k hk).le)
   have hηε : η ≤ ε / 5764 := min_le_right _ _
   exact hle.trans_lt (by nlinarith)

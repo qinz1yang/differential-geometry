@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChartIdentity
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChristoffelLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityLeibniz
+import DifferentialGeometry.Geometry.Connection.WeakCovariantDerivative
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -684,18 +685,6 @@ theorem eigenvectorCovGrad_pou_chartComponent_ae_eq
       (chartLebesgueMeasure (I := I) (M := M) β) := fun n =>
     covDerivLowerOrderTerm_pouSmul_memLp (I := I) (M := M) g r s i β
       (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0) n
-  have hfA : ∀ n : ℕ, MemLp
-      (tensorChartComponent (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor) β Q'.1 Q'.2) 2
-      (chartLebesgueMeasure (I := I) (M := M) β) := fun n =>
-    tensorChartComponent_memLp (I := I) (M := M) g r (s + 1)
-      (covGrad (I := I) (M := M) g r s
-        (eigenvectorSmoothApprox (I := I) (M := M)
-          g r s i n).toCcTensor) β Q'.1 Q'.2
-  have h_tendsto_A :=
-    covGrad_chartComponent_tendsto (I := I) (M := M) g r s i β Q'
   have h_term : ∀ n : ℕ,
       (i.fst.val)⁻¹ •
           tensorL2ChartComponent (I := I) (M := M) g r (s + 1)
@@ -771,15 +760,6 @@ theorem eigenvectorCovGrad_pou_chartComponent_ae_eq
     refine h_lhs.trans (Filter.EventuallyEq.trans ?_ h_rhs.symm)
     filter_upwards [h_decomp] with y hy_decomp
     rw [hy_decomp]
-  rw [show (fun n => (i.fst.val)⁻¹ •
-        tensorL2ChartComponent (I := I) (M := M) g r (s + 1)
-          ((covGrad (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M)
-              g r s i n).toCcTensor :
-            SmoothCcTensor g r (s + 1)) : TensorL2 r (s + 1) g) β Q') =
-      (fun n => ((i.fst.val)⁻¹ • (hf1 n).toLp _ -
-          (i.fst.val)⁻¹ • (hf2 n).toLp _) +
-        (i.fst.val)⁻¹ • (hf3 n).toLp _) from funext h_term] at h_tendsto_A
   have h_lim1 := principalTerm_tendsto (I := I) (M := M)
     g r s i β Q' hf1
   have h_lim2 := covGradPouLeibnizCrossLimit_tendsto (I := I) (M := M)
@@ -794,44 +774,34 @@ theorem eigenvectorCovGrad_pou_chartComponent_ae_eq
           g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)))) := by
     refine h_lim2.congr (fun n => ?_)
     congr 1
-  have h_lim_sum :
-      Filter.Tendsto
-        (fun n => ((i.fst.val)⁻¹ • (hf1 n).toLp _ -
-            (i.fst.val)⁻¹ • (hf2 n).toLp _) +
-          (i.fst.val)⁻¹ • (hf3 n).toLp _) atTop
-        (𝓝 ((eigenvectorChartPartialLp (I := I) (M := M)
-              g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0) -
-            (covGradPouLeibnizCrossLimit_memLp (I := I) (M := M)
-              g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp
-              (covGradPouLeibnizCrossLimit (I := I) (M := M)
-                g r s i β (Q'.1, Matrix.vecTail Q'.2)
-                (Q'.2 0))) +
-          (covGradChristoffelLimit_memLp (I := I) (M := M)
-            g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp
-            (covGradChristoffelLimit (I := I) (M := M)
-              g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)))) :=
-    (h_lim1.sub h_lim2').add h_lim3
-  have h_eq := tendsto_nhds_unique h_tendsto_A h_lim_sum
-  apply Lp.ext_iff.mp at h_eq
-  refine h_eq.trans ?_
-  have h_w := MemLp.coeFn_toLp (covGradPouLeibnizCrossLimit_memLp
-    (I := I) (M := M) g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0))
-  have h_c := MemLp.coeFn_toLp (covGradChristoffelLimit_memLp
-    (I := I) (M := M) g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0))
-  filter_upwards [Lp.coeFn_add
-      (eigenvectorChartPartialLp (I := I) (M := M) g r s i β
-        (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0) -
-      (covGradPouLeibnizCrossLimit_memLp (I := I) (M := M)
-        g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp _)
-      ((covGradChristoffelLimit_memLp (I := I) (M := M)
-        g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp _),
-    Lp.coeFn_sub
+  have hmain :=
+    DifferentialGeometry.Geometry.Connection.covariantDerivative_chartComponent_ae_eq
+      (I := I) (M := M) g r s
+      (eigenvectorResolvent (I := I) (M := M) g r s i) β Q'
+      (fun n => eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
+      (eigenvectorSmoothApprox_tendsto (I := I) (M := M) g r s i)
+      (i.fst.val)⁻¹
       (eigenvectorChartPartialLp (I := I) (M := M) g r s i β
         (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0))
       ((covGradPouLeibnizCrossLimit_memLp (I := I) (M := M)
-        g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp _),
-    h_w, h_c] with y hy_add hy_sub hy_w hy_c
-  rw [hy_add, Pi.add_apply, hy_sub, Pi.sub_apply, hy_w, hy_c]
+        g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp
+        (covGradPouLeibnizCrossLimit (I := I) (M := M)
+          g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)))
+      ((covGradChristoffelLimit_memLp (I := I) (M := M)
+        g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)).toLp
+        (covGradChristoffelLimit (I := I) (M := M)
+          g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)))
+      (fun n => (i.fst.val)⁻¹ • (hf1 n).toLp _)
+      (fun n => (i.fst.val)⁻¹ • (hf2 n).toLp _)
+      (fun n => (i.fst.val)⁻¹ • (hf3 n).toLp _)
+      h_lim1 h_lim2' h_lim3 h_term
+  refine hmain.trans ?_
+  filter_upwards [MemLp.coeFn_toLp (covGradPouLeibnizCrossLimit_memLp
+      (I := I) (M := M) g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0)),
+    MemLp.coeFn_toLp (covGradChristoffelLimit_memLp
+      (I := I) (M := M) g r s i β (Q'.1, Matrix.vecTail Q'.2) (Q'.2 0))]
+    with y hy_cross hy_christ
+  rw [hy_cross, hy_christ]
   rfl
 
 end TensorSpectral

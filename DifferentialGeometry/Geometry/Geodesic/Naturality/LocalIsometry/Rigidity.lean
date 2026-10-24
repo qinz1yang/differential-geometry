@@ -12,7 +12,7 @@ namespace Geometry
 namespace Riemannian
 
 open Bundle Filter Manifold Set TopologicalSpace
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 open Geodesic Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

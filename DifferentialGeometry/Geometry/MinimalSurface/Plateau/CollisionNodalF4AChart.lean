@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.Re
 import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 
 set_option autoImplicit false
 
@@ -30,70 +31,70 @@ open DifferentialGeometry.Geometry.Analytic DifferentialGeometry.Analysis.Ellipt
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem exists_localModelMetric_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem exists_localModelMetric (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {c : E}
     (hc : c ∈ e.target) :
     ∃ (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (r : ℝ), 0 < r ∧ closedBall c r ⊆ e.target ∧
-      ∀ y ∈ closedBall c r, ∀ v w, g'.inner y v w = metricCoeff_F3A G e v w y := by
+      ∀ y ∈ closedBall c r, ∀ v w, g'.inner y v w = metricCoeff G e v w y := by
   obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.mp e.open_target c hc
   have hr' : 0 < ε / 2 := half_pos hε
   have hsub : closedBall c (ε / 2) ⊆ e.target :=
     (closedBall_subset_ball (half_lt_self hε)).trans hεsub
-  obtain ⟨b, hb, hsymm, hpos, hbeq⟩ := exists_cutoff_form_F4A e.open_target (c := c)
+  obtain ⟨b, hb, hsymm, hpos, hbeq⟩ := exists_cutoff_form e.open_target (c := c)
     (r := ε / 4) (r' := ε / 2) (by linarith) (by linarith) hsub
-    (b₀ := metricForm_F3C G e)
-    (fun y hy => (contDiffAt_metricForm_F3C G he hy).contDiffWithinAt)
+    (b₀ := metricForm G e)
+    (fun y hy => (contDiffAt_metricForm G he hy).contDiffWithinAt)
     (fun y _ v w => metricForm_F3C_symm G e y v w)
     (fun y hy v hv => by
       rw [metricForm_F3C_apply]
-      exact metricCoeff_pos_F3C G he hy hv)
-  obtain ⟨g', hg'⟩ := exists_modelMetric_F4A b hb hsymm hpos
-  refine ⟨g', ε / 4, by linarith, (closedBall_subset_closedBall (by linarith)).trans hsub, ?_⟩
+      exact metricCoeff_pos G he hy hv)
+  obtain ⟨g', hg'⟩ := exists_modelMetric b hb hsymm hpos
+  refine ⟨g', ε / 4, by linarith, (_root_.Metric.closedBall_subset_closedBall (by linarith)).trans hsub, ?_⟩
   intro y hy v w
   rw [hg', hbeq y hy]
   exact metricForm_F3C_apply G e y v w
 
 omit [FiniteDimensional ℝ E] in
-theorem christoffel_F3A_congr_F4A {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
+theorem christoffel_F3A_congr {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
     [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (G' : SmoothRiemannianMetric 𝓘(ℝ, E) M') (e' : OpenPartialHomeomorph M' E)
     (b : Module.Basis ι ℝ E) {y : E}
-    (h : ∀ ξ η : E, metricCoeff_F3A G e ξ η =ᶠ[𝓝 y] metricCoeff_F3A G' e' ξ η) (i j k : ι) :
-    christoffel_F3A G e b i j k y = christoffel_F3A G' e' b i j k y := by
-  have hgram : metricGram_F3A G e b y = metricGram_F3A G' e' b y := by
+    (h : ∀ ξ η : E, metricCoeff G e ξ η =ᶠ[𝓝 y] metricCoeff G' e' ξ η) (i j k : ι) :
+    christoffel G e b i j k y = christoffel G' e' b i j k y := by
+  have hgram : metricGram G e b y = metricGram G' e' b y := by
     ext a c
     exact (h (b a) (b c)).self_of_nhds
-  unfold christoffel_F3A
+  unfold christoffel
   rw [hgram]
   congr 1
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [(h (b l) (b j)).fderiv_eq, (h (b l) (b i)).fderiv_eq, (h (b i) (b j)).fderiv_eq]
 
-theorem christoffelBilin_F3C_congr_F4A {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
+theorem christoffelBilin_F3C_congr {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
     [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (G' : SmoothRiemannianMetric 𝓘(ℝ, E) M') (e' : OpenPartialHomeomorph M' E)
     (b : Module.Basis ι ℝ E) {y : E}
-    (h : ∀ ξ η : E, metricCoeff_F3A G e ξ η =ᶠ[𝓝 y] metricCoeff_F3A G' e' ξ η) :
-    christoffelBilin_F3C G e b y = christoffelBilin_F3C G' e' b y := by
-  unfold christoffelBilin_F3C
+    (h : ∀ ξ η : E, metricCoeff G e ξ η =ᶠ[𝓝 y] metricCoeff G' e' ξ η) :
+    christoffelBilin G e b y = christoffelBilin G' e' b y := by
+  unfold christoffelBilin
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => ?_
-  rw [christoffel_F3A_congr_F4A G e G' e' b h]
+  rw [christoffel_F3A_congr G e G' e' b h]
 
 omit [FiniteDimensional ℝ E] in
-theorem metricCoeff_F3A_model_F4A (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (a : E) (ξ η y : E) :
-    metricCoeff_F3A g' (chartAt E a) ξ η y = g'.inner y ξ η := by
+theorem metricCoeff_F3A_model (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (a : E) (ξ η y : E) :
+    metricCoeff g' (chartAt E a) ξ η y = g'.inner y ξ η := by
   have h1 : (⇑(chartAt E a).symm : E → E) = id := by
     rw [chartAt_self_eq]
     rfl
-  unfold metricCoeff_F3A
+  unfold metricCoeff
   rw [h1, mfderiv_id]
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderiv_symm_comp_F4A {e : OpenPartialHomeomorph M E}
+theorem mfderiv_symm_comp {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {F : ℂ → M} {z : ℂ}
     (hF : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hz : F z ∈ e.source) (v : ℂ) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm (e (F z)) (fderiv ℝ (e ∘ F) z v) =
@@ -119,17 +120,17 @@ theorem mfderiv_symm_comp_F4A {e : OpenPartialHomeomorph M E}
   exact congrArg _ h3.symm
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_eq_metricCoeff_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem inner_eq_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : ℂ → M} {z : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hz : F z ∈ e.source)
     (v w : ℂ) :
     G.inner (F z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z v) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z w) =
-      metricCoeff_F3A G e (fderiv ℝ (e ∘ F) z v) (fderiv ℝ (e ∘ F) z w) (e (F z)) := by
-  unfold metricCoeff_F3A
-  rw [mfderiv_symm_comp_F4A he hF hz, mfderiv_symm_comp_F4A he hF hz, e.left_inv hz]
+      metricCoeff G e (fderiv ℝ (e ∘ F) z v) (fderiv ℝ (e ∘ F) z w) (e (F z)) := by
+  unfold metricCoeff
+  rw [mfderiv_symm_comp he hF hz, mfderiv_symm_comp he hF hz, e.left_inv hz]
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic in
-theorem diskMapTension_eq_zero_of_hzero_F4A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem diskMapTension_eq_zero_of_hzero (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z) {p : M}
     (hsrc : U z ∈ (chartAt E p).source)
     (hzero : Laplacian.laplacian (extChartAt 𝓘(ℝ, E) p ∘ U) z +
@@ -149,7 +150,7 @@ theorem diskMapTension_eq_zero_of_hzero_F4A (g : SmoothRiemannianMetric 𝓘(ℝ
   exact hchart.trans hzero
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates in
-theorem chart_transfer_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem chart_transfer (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (hFs : ∀ z ∈ s, F z ∈ e.source)
     (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F s)
@@ -164,7 +165,7 @@ theorem chart_transfer_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     intro z hz
     have hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z := hF.contMDiffAt (hs.mem_nhds hz)
     exact ((contMDiffAt_of_mem_maximalAtlas he (hFs z hz)).comp z hU).contMDiffWithinAt
-  obtain ⟨g', r, hr, hrsub, hg'⟩ := exists_localModelMetric_F4A G he (e.map_source (hFs x₀ hx₀))
+  obtain ⟨g', r, hr, hrsub, hg'⟩ := exists_localModelMetric G he (e.map_source (hFs x₀ hx₀))
   have hcont : ContinuousOn (e ∘ F) s := hXs.continuousOn
   refine ⟨g', s ∩ (e ∘ F) ⁻¹' (ball (e (F x₀)) r), hcont.isOpen_inter_preimage hs isOpen_ball,
     ⟨hx₀, mem_ball_self hr⟩, inter_subset_left, hXs.mono inter_subset_left, ?_, ?_, ?_⟩
@@ -177,7 +178,7 @@ theorem chart_transfer_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
         G.inner (F z) (diskMapPartial F z v) (diskMapPartial F z w) := by
       intro v w
       rw [diskMapPartial, diskMapPartial, diskMapPartial, diskMapPartial,
-        inner_eq_metricCoeff_F4A G he hU (hFs z hzs)]
+        inner_eq_metricCoeff G he hU (hFs z hzs)]
       have h3 : ∀ u : ℂ, mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (e ∘ F) z u = fderiv ℝ (e ∘ F) z u := by
         intro u
         rw [mfderiv_eq_fderiv]
@@ -192,24 +193,24 @@ theorem chart_transfer_F4A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     have hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z := hF.contMDiffAt (hs.mem_nhds hzs)
     have hXz : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (e ∘ F) z :=
       (contMDiffAt_of_mem_maximalAtlas he (hFs z hzs)).comp z hU
-    have hF3 := laplacian_chart_eq_christoffelBilin_F3C G he (chartModelBasis E) hU
+    have hF3 := laplacian_chart_eq_christoffelBilin G he (chartModelBasis E) hU
       (hFs z hzs) (hharm z hzs)
     set p : E := (e ∘ F) z with hp
     have hY : extChartAt 𝓘(ℝ, E) p ∘ (e ∘ F) = e ∘ F := by
       rw [extChartAt_model_space_eq_id]
       rfl
-    have hbeq : christoffelBilin_F3C g' (chartAt E p) (chartModelBasis E) p =
-        christoffelBilin_F3C G e (chartModelBasis E) p := by
-      refine (christoffelBilin_F3C_congr_F4A G e g' (chartAt E p) (chartModelBasis E) ?_).symm
+    have hbeq : christoffelBilin g' (chartAt E p) (chartModelBasis E) p =
+        christoffelBilin G e (chartModelBasis E) p := by
+      refine (christoffelBilin_F3C_congr G e g' (chartAt E p) (chartModelBasis E) ?_).symm
       intro ξ η
       filter_upwards [isOpen_ball.mem_nhds hz.2] with y hy
-      rw [metricCoeff_F3A_model_F4A]
+      rw [metricCoeff_F3A_model]
       exact (hg' y (ball_subset_closedBall hy) ξ η).symm
-    refine diskMapTension_eq_zero_of_hzero_F4A g' (hXz.of_le two_le_infty_F3C) (p := p)
+    refine diskMapTension_eq_zero_of_hzero g' (hXz.of_le DifferentialGeometry.Topology.MorseExistence.two_le_infty) (p := p)
       (by simp [chartAt_self_eq]) ?_
     rw [hY]
-    rw [chartChristoffelContraction_eq_christoffelBilin_F3C g' p (by simp [chartAt_self_eq]),
-      chartChristoffelContraction_eq_christoffelBilin_F3C g' p (by simp [chartAt_self_eq]), hbeq]
+    rw [chartChristoffelContraction_eq_christoffelBilin g' p (by simp [chartAt_self_eq]),
+      chartChristoffelContraction_eq_christoffelBilin g' p (by simp [chartAt_self_eq]), hbeq]
     have hpe : p = e (F z) := rfl
     rw [hF3, hpe]
     abel

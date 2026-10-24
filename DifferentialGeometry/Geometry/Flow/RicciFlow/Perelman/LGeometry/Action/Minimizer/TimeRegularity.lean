@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,14 +19,14 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem late_sequence_complete_CX6 (S : LatePointSequence_S13 F) : SeqMetricComplete S.pointedSeq := by
+theorem late_sequence_complete (S : LatePointSequence F) : SeqMetricComplete S.pointedSeq := by
   constructor
   intro n
   let : CompactSpace (S.pointedSeq.obj n).M := (inferInstance : CompactSpace (S.slices n).stage.Carrier)
   unfold MetricComplete
   infer_instance
 
-theorem exists_actual_canonical_limit_CX6 (S : LatePointSequence_S13 F)
+theorem exists_canonical_limit (S : LatePointSequence F)
     (hjets : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ n in atTop, HasLocalCurvDerivBound
         (S.pointedSeq.connectedComponent.obj n) (S.pointedSeq.connectedComponent.obj n).basepoint R p C)
@@ -41,7 +42,7 @@ theorem exists_actual_canonical_limit_CX6 (S : LatePointSequence_S13 F)
       (∀ n, closure (Q.maps.source n) ⊆ Q.maps.source (n + 1)) := by
   obtain ⟨Q, hcan, _, hconn, hcpt, hsrcconn, hnest⟩ :=
     exists_canonical_metric_compact_limit_with_source_geometry_of_local_curvature_injectivity
-      S.pointedSeq.connectedComponent (late_sequence_complete_CX6 S).connectedComponent
+      S.pointedSeq.connectedComponent (late_sequence_complete S).connectedComponent
       (fun n => (S.pointedSeq.obj n).connectedComponent_connected) hjets hinj
   let U : ∀ n, Opens (S.pointedSeq.obj n).M :=
     fun n => connectedComponentOpen (I := ThreeModel) (S.pointedSeq.obj n).basepoint
@@ -57,7 +58,7 @@ theorem exists_actual_canonical_limit_CX6 (S : LatePointSequence_S13 F)
       convergence := ⟨C⟩ }
   exact ⟨R, hC, hconn, hcpt, hsrcconn, hnest⟩
 
-theorem actual_limit_oriented_CX6 (S : LatePointSequence_S13 F) (σ : ℕ → ℕ)
+theorem limit_oriented (S : LatePointSequence F) (σ : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ)
     (hconn : ∀ n, IsConnected (Φ.source n))

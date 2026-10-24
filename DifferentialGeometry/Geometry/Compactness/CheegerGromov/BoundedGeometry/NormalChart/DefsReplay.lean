@@ -9,8 +9,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Filter Topology
-open scoped Manifold ContDiff Topology Bundle
+open Bundle Set Filter _root_.Topology
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -78,7 +78,7 @@ theorem exists_metricDerivBound_of_lt_radius
   let U : Set E := Metric.ball (0 : E) σ'
   have hU : IsOpen U := Metric.isOpen_ball
   have hUrad : U ⊆ Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball hσ'rad.le
+    _root_.Metric.ball_subset_ball hσ'rad.le
   have hcont : ContDiffOn Real (⊤ : ℕ∞) ((d.chart j x).metric (X.obj j).metric) U :=
     (d.chart j x).metric_cont_diff_on (X.obj j).metric hU
       ((d.chart j x).smooth_to.mono hUrad)
@@ -119,7 +119,7 @@ theorem exists_metricBounds_of_lt_radius
     exact ENNReal.ofReal_le_ofReal hn
   intro σ hσpos hσ
   have hsub : Metric.ball (0 : E) σ ⊆ Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball hσ.le
+    _root_.Metric.ball_subset_ball hσ.le
   refine ⟨
     { C := fun q => if n + q ≤ j then d.metricC n q
         else max 0 (Classical.choose

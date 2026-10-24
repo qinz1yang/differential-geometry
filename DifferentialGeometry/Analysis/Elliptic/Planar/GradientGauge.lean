@@ -10,7 +10,7 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-theorem actual_planarGradientSection_inverse_gauge_weak_equation
+theorem planarGradientSection_inverse_gauge_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, (ℂ × ℂ) →L[ℂ] ℂ × ℂ))
     (P₀ A : ℂ → (ℂ × ℂ) →L[ℂ] ℂ × ℂ)

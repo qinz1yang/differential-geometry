@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepT_sep4_of_sepRho_ceiling_A2B {N Q R S θ₀ Cg Ct : ℝ} (hR : 0 < R) (hRQ : R ≤ Q)
+theorem sepT_sep4_of_sepRho_ceiling {N Q R S θ₀ Cg Ct : ℝ} (hR : 0 < R) (hRQ : R ≤ Q)
     (hS : N * max N Q ≤ S) (hN4 : 4 * max (max 1 Cg) 1 < N)
     (hNθ : θ₀ * (max (max 1 Cg) 1 * (2 * max Ct 1)) ≤ N) :
     θ₀ * R ≤ 1 / (2 * max Ct 1) / max (max 1 Cg) 1 * S ∧
@@ -38,7 +38,7 @@ theorem sepT_sep4_of_sepRho_ceiling_A2B {N Q R S θ₀ Cg Ct : ℝ} (hR : 0 < R)
   · have h3 : 4 * max (max 1 Cg) 1 * R < N * R := mul_lt_mul_of_pos_right hN4 hR
     linarith
 
-theorem hsepT_hsep4_ev_of_sepRho_A2B {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
+theorem hsepT_hsep4_ev_of_sepRho {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -66,29 +66,29 @@ theorem hsepT_hsep4_ev_of_sepRho_A2B {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   intro i hi b hij hy
   have hX1 : 4 * max (max 1 Cg) 1 ≤ X := le_max_left _ _
   have hX2 : θ₀ * (max (max 1 Cg) 1 * (2 * max (Ctime' : ℝ) 1)) ≤ X := le_max_right _ _
-  exact sepT_sep4_of_sepRho_ceiling_A2B (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
+  exact sepT_sep4_of_sepRho_ceiling (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
-theorem hRa_of_hPN_A2B (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
+theorem hRa_of_hPN (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     (ha : ∀ n, 1 ≤ a n) : ∀ n, 1 ≤ R n * a n := fun n => by
   have h1 := hR n
   have h2 := ha n
   have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
   nlinarith
 
-theorem hT₀X_of_hPN_A2B (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (h : ∀ n, T₀ n ≤ c n * a n) :
+theorem hT₀X_of_hPN (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (h : ∀ n, T₀ n ≤ c n * a n) :
     ∀ n, T₀ n / c n ≤ a n := fun n => by
   rw [div_le_iff₀ (hc n)]
   linarith [h n]
 
-theorem hRr_of_hRn1_A2B (R : ℕ → ℝ) (hR1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {rX : ℝ}
+theorem hRr_of_hRn1 (R : ℕ → ℝ) (hR1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {rX : ℝ}
     (hrX : 0 < rX) : Tendsto (fun n => R n * rX ^ 2) atTop atTop := by
   have hT : Tendsto R atTop atTop :=
     tendsto_atTop_mono (fun n => (le_add_of_nonneg_right zero_le_one).trans (hR1 n))
       tendsto_natCast_atTop_atTop
   exact hT.atTop_mul_const (pow_pos hrX 2)
 
-theorem hlate_of_hwin_hRa_A2B (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
+theorem hlate_of_hwin_hRa (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ s n - T / R n)
     (hRa : ∀ n, 1 ≤ R n * a n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * (s n - T / R n) := by
@@ -96,7 +96,7 @@ theorem hlate_of_hwin_hRa_A2B (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
   filter_upwards [hwin T hT] with n hn
   exact (hRa n).trans (mul_le_mul_of_nonneg_left hn (hR n).le)
 
-theorem ObservedHistory.hclosC_of_HU_kernel_A2B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosC_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -111,7 +111,7 @@ theorem ObservedHistory.hclosC_of_HU_kernel_A2B (Kh : ℕ → ObservedHistory.{u
     (hRa : ∀ n, 1 ≤ R n * aSeed n) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (a₀ + s) x)
-    (hU : ∀ B : ℝ, ObservedHistory.HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+    (hU : ∀ B : ℝ, Topology.ObservedHistory.longDepthCurvatureAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -143,14 +143,14 @@ theorem ObservedHistory.hclosC_of_HU_kernel_A2B (Kh : ℕ → ObservedHistory.{u
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  ObservedHistory.hclosC_of_hclosG_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    (ObservedHistory.hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1_A2B R hRn1 hrX) hwin
-      (hlate_of_hwin_hRa_A2B R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+  Topology.ObservedHistory.hclosC_of_hclosG Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+    (Topology.ObservedHistory.hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1 R hRn1 hrX) hwin
+      (hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
       ha₀ hpin
-      (ObservedHistory.hscalU_of_HU_P6M5 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
+      (Topology.ObservedHistory.scalar_bound_first_exit_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
 
-theorem ObservedHistory.hclosCF_of_HU_final_kernel_A2B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosCF_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -166,7 +166,7 @@ theorem ObservedHistory.hclosCF_of_HU_final_kernel_A2B (Kh : ℕ → ObservedHis
     (hpin : ∀ n (s : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt s).Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage s) s) (a₀ + s) x)
     (hUF : ∀ B : ℝ,
-      ObservedHistory.HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
+      Topology.ObservedHistory.lastSlabLongDepthAdmission Kh Tn aSeed σ haT hsT has pT seedTrace y R L B) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -203,10 +203,10 @@ theorem ObservedHistory.hclosCF_of_HU_final_kernel_A2B (Kh : ℕ → ObservedHis
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  ObservedHistory.hclosCF_of_hclosGF_P6DP3 Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    (ObservedHistory.hclosGF_of_HU_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1_A2B R hRn1 hrX) hwin
-      (hlate_of_hwin_hRa_A2B R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+  Topology.ObservedHistory.hclosCF_of_hclosGF Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+    (Topology.ObservedHistory.last_slab_closure_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1 R hRn1 hrX) hwin
+      (hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
       ha₀ hpin hUF)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

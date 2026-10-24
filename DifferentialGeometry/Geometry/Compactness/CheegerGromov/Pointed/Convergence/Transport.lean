@@ -21,7 +21,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def pullback_limit_maps_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+def pullback_limit_maps {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
     (e : N.M ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) :
@@ -45,35 +45,35 @@ def pullback_limit_maps_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     change Φ.map n (e N.basepoint) = (X.obj (σ n)).basepoint
     rw [hp]; exact Φ.basepoint_map n
 
-theorem pullback_limit_source_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+theorem pullback_limit_source {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
     (e : N.M ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) (n : ℕ) :
-    (pullback_limit_maps_CX6 Φ e hp).source n = e ⁻¹' Φ.source n := by
+    (pullback_limit_maps Φ e hp).source n = e ⁻¹' Φ.source n := by
   ext x
   change (x ∈ univ ∧ e x ∈ Φ.source n) ↔ e x ∈ Φ.source n
   simp
 
-theorem exists_canonical_pullback_limit_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+theorem exists_canonical_pullback_limit {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     (e : N.M ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint)
     (hg : N.metric = Diffeomorph.pullbackMetricCross L.metric e) :
-    ∃ C' : MetricConvergenceData (pullback_limit_maps_CX6 Φ e hp),
-      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (pullback_limit_maps_CX6 Φ e hp) n := by
-  let Ψ := pullback_limit_maps_CX6 Φ e hp
+    ∃ C' : MetricConvergenceData (pullback_limit_maps Φ e hp),
+      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (pullback_limit_maps Φ e hp) n := by
+  let Ψ := pullback_limit_maps Φ e hp
   obtain ⟨C', hC', _⟩ := exists_metricConvergenceData_canonicalSourceData Ψ (by
     intro K hK p ε hε
     obtain ⟨n₀, hn₀⟩ := C.converges (e '' K) (hK.image e.continuous) p ε hε
     refine ⟨n₀, fun n hn => ?_⟩
     have hsrc : K ⊆ Ψ.source n := by
-      rw [pullback_limit_source_CX6]
+      rw [pullback_limit_source]
       exact fun x hx => (hn₀ n hn).1 ⟨x, hx, rfl⟩
     let U := metricSourceOpenSubset Ψ n
     have hU : e '' (U : Set N.M) ⊆ Φ.source n := by
       rintro _ ⟨x, hx, rfl⟩
-      exact (show x ∈ e ⁻¹' Φ.source n from (pullback_limit_source_CX6 Φ e hp n) ▸ hx)
+      exact (show x ∈ e ⁻¹' Φ.source n from (pullback_limit_source Φ e hp n) ▸ hx)
     let A := immersionInducedMetric (X.obj (σ n)).metric
       (pointedMaps_restrict_isSmoothEmbedding Φ e U n hU).isImmersion
     have hA : ∀ (x : U) (v w : TangentSpace ThreeModel x),
@@ -97,7 +97,7 @@ theorem exists_canonical_pullback_limit_CX6 {X : PointedRiemannianSeq.{u, 0, 0} 
     exact (hn₀ n hn).2)
   exact ⟨C', hC'⟩
 
-def sequence_subseq_maps_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+def sequence_subseq_maps {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) :
     PointedRiemannianConvergenceMaps (X.subseq σ) L id where
@@ -106,15 +106,15 @@ def sequence_subseq_maps_CX6 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
   base_mem := Φ.base_mem
   basepoint_map := Φ.basepoint_map
 
-theorem exists_canonical_subseq_convergence_CX6
+theorem exists_canonical_subseq_convergence
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
-    ∃ C' : MetricConvergenceData (sequence_subseq_maps_CX6 Φ),
-      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (sequence_subseq_maps_CX6 Φ) n := by
+    ∃ C' : MetricConvergenceData (sequence_subseq_maps Φ),
+      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (sequence_subseq_maps Φ) n := by
   obtain ⟨C', hC', _⟩ := exists_metricConvergenceData_canonicalSourceData
-    (sequence_subseq_maps_CX6 Φ) (by
+    (sequence_subseq_maps Φ) (by
       intro K hK p ε hε
       obtain ⟨n₀, hn₀⟩ := C.converges K hK p ε hε
       refine ⟨n₀, fun n hn => ?_⟩

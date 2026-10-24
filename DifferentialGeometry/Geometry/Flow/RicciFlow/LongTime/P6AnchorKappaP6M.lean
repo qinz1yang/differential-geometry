@@ -41,7 +41,7 @@ private theorem activeStage_eq_of_mem_slab_P6M (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-theorem tested_kappa_window_of_tracedKappa_P6M (K : RetainedCoreHistory.{u})
+theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
     (y : (K.toHistory.stageAt σ).Carrier) (yG : (K.stage j.castSucc).Carrier) (hyG : HEq y yG)
@@ -93,7 +93,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hnc_window_of_tracedKappa_P6M {K : ℕ → RetainedCoreHistory.{u}}
+theorem hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -141,7 +141,7 @@ theorem hnc_window_of_tracedKappa_P6M {K : ℕ → RetainedCoreHistory.{u}}
   intro Rad B
   filter_upwards [hkappa (max Rad 1) (max B 1) (by positivity) (by positivity)] with n hn
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hsingle := (K n).tested_kappa_window_of_tracedKappa_P6M (j n) (hjt n) (htj n) (σ n) (hσ n)
+  have hsingle := (K n).tested_kappa_window_of_tracedKappa (j n) (hjt n) (htj n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n) hκ.le hn
   have hU : ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
       (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
@@ -150,7 +150,7 @@ theorem hnc_window_of_tracedKappa_P6M {K : ℕ → RetainedCoreHistory.{u}}
     intro z hz
     rw [← hRn n] at hz
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hz
-  have hbridge := (K n).tested_noncollapse_eventPrefix_P6M (j n) (a := t n - max B 1 / R n)
+  have hbridge := (K n).tested_noncollapse_eventPrefix (j n) (a := t n - max B 1 / R n)
     (t := t n) (ρ := ρnc n)
     (riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))

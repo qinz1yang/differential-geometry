@@ -10,7 +10,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance sphereSecondCountable_SlimX135 : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
@@ -203,4 +203,4 @@ def slimPiece : GraphManifold.PieceEmbedding carrier where
   mfderiv_bijective := slimToCarrier_mfderiv
   injective := slimToCarrier_injective
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

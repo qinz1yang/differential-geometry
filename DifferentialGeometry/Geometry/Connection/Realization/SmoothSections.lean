@@ -7,9 +7,9 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Derivation.Lie
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Bundle.Dual
-import DifferentialGeometry.Bundle.Frame
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Geometry.Bundle.Dual
+import DifferentialGeometry.Geometry.Bundle.Frame
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

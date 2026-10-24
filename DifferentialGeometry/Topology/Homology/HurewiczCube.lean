@@ -11,6 +11,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
 import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+import Mathlib.Data.List.Permutation
 
 noncomputable section
 

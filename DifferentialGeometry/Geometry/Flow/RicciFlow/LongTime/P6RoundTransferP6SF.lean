@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -26,7 +28,7 @@ variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifo
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-theorem exists_tensor0SField_eq_partialPullback_P6SF (G : PartialDiffeomorph I3 I3 L P ∞)
+theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph I3 I3 L P ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
     (A : Tensor0SField (I := I3) (M := P) (n := ∞) 2) :
     ∃ B : Tensor0SField (I := I3) (M := L) (n := ∞) 2, ∀ y ∈ K,
@@ -46,7 +48,7 @@ theorem exists_tensor0SField_eq_partialPullback_P6SF (G : PartialDiffeomorph I3 
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-def partialTower_P6SF [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
+def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
     (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric I3 L)
     (G : PartialDiffeomorph I3 I3 L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
@@ -57,7 +59,7 @@ def partialTower_P6SF [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
       (backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)) := by
   have hKG : (univ : Set L) ⊆ G.source := hsrc ▸ subset_rfl
   choose B hB using fun (b : ℕ) (s : ℝ) =>
-    exists_tensor0SField_eq_partialPullback_P6SF G isCompact_univ hKG (c.jet b s)
+    exists_tensor0SField_eq_partialPullback G isCompact_univ hKG (c.jet b s)
   exact
     { tower := B
       zero_eq := fun s y _ v => hB 0 s y (mem_univ y) v
@@ -108,7 +110,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] in
-theorem SpatialRoundComponent.transport_P6SF {g : SmoothRiemannianMetric I3 P}
+theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric I3 P}
     {g' : SmoothRiemannianMetric I3 N} {epsR : ℝ} {x : P} {U : Set P}
     (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph I3 I3 P N ∞)
     (hQ' : 0 < metricScalarAt g' (F x)) {order' : ℕ} {eps : ℝ}
@@ -141,7 +143,7 @@ theorem SpatialRoundComponent.transport_P6SF {g : SmoothRiemannianMetric I3 P}
   have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt I3 I3 (F : P → N) (R.map y) :=
     fun y _ => F.mdifferentiableAt (by decide) (hUF (hV y))
   have hcc := hc₁.trans cmp
-    (partialTower_P6SF cmp (fun _ => R.metric) R.map R.source_eq hc₁ hV horder heps hepsR
+    (partialTower cmp (fun _ => R.metric) R.map R.source_eq hc₁ hV horder heps hepsR
       hepsR_small) (fun y _ => hV y) hG hF (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
   have hcc' := hcc.mono (subset_refl _) horder' (by linarith)
   have htgt : R.map.target ⊆ F.source := by
@@ -186,7 +188,7 @@ theorem SpatialRoundComponent.transport_P6SF {g : SmoothRiemannianMetric I3 P}
     · calc _ ≤ (1 + eps') * R.metric.inner z v v := hcf.2
         _ ≤ 2 * R.metric.inner z v v := mul_le_mul_of_nonneg_right h2 hnn
 
-theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow : 0 < Rlow)
+theorem round_weight_real {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow : 0 < Rlow)
     (hRq : Rlow ≤ q) (hq'2 : q' ≤ 2 * q) (hδ0 : 0 ≤ δ)
     (hclose : |q' - q| ≤ 243 * (δ + δ * (3 * (C2 * q)))) (ha : a ≤ order') :
     Real.sqrt (q⁻¹ ^ (a + 2)) * q' * δ + |q' / q - 1| * Real.sqrt 3 ≤
@@ -224,7 +226,7 @@ theorem round_weight_real_P6SF {q q' δ C2 Rlow : ℝ} {a order' : ℕ} (hRlow :
     mul_le_mul_of_nonneg_right hT2 hs3
   nlinarith
 
-theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
+theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     {order' : ℕ} {epsc : ℝ}
@@ -290,14 +292,14 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
   set r' := max ((1 + δ) * W.radius) (Real.sqrt Q')⁻¹ with hr'def
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
-    exact image_connectedComponent_P6ST4 F hcK hsrc
+    exact image_connectedComponent F hcK hsrc
   have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
-    exact riemannianBallOf_subset_connectedComponent_P6ST4 g' (F x) r'
+    exact riemannianBallOf_subset_connectedComponent g' (F x) r'
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
-      riemannianClosedBallOf_subset_connectedComponent_P6ST4 g x _
+      riemannianClosedBallOf_subset_connectedComponent g x _
     have hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
@@ -339,7 +341,7 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
-    exact scalar_bounds_real_P6ST4 hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
+    exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
@@ -365,9 +367,9 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
     norm_num
   have cmp := (C.staticRescale (mem_singleton 0) Q Q' hQ hQ' hepsc (fun a ha => by
     rw [hdim]
-    exact (round_weight_real_P6SF hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc)).mono
+    exact (round_weight_real hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc)).mono
       (le_of_eq whole) le_rfl le_rfl
-  obtain ⟨R'⟩ := R.transport_P6SF F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
+  obtain ⟨R'⟩ := R.transport F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
     horder' heps'half hdomF
   have heps'0 : 0 < eps' := by
     have : 0 ≤ backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc :=
@@ -387,7 +389,7 @@ theorem exists_round_wholeComponent_transport_P6SF {C1 C2 Rlow δ : ℝ} (hC1 : 
       center_inside := hxint
       radius := r'
       radius_lower := le_max_right _ _
-      radius_upper := radius_upper_real_P6ST4 hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
+      radius_upper := radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
       ball_inside := hin
       inside_ball := hout
       scalar_bounds := hsc
@@ -410,7 +412,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-theorem exists_roundDelta_P6SF {C2 Rlow epsc : ℝ} (order' : ℕ) (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
+theorem exists_roundDelta {C2 Rlow epsc : ℝ} (order' : ℕ) (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
     (hepsc : 0 < epsc) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 10 ∧ δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2) ∧
       40 * δ ≤ C2 * Rlow ∧
@@ -439,7 +441,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem gradient_bound_of_frequently_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem gradient_bound_of_frequently (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C2 C2out : ℝ}
     (hC : C2 ≤ C2out)
@@ -453,8 +455,8 @@ theorem gradient_bound_of_frequently_P6SF (E : MetricCutCapEvent P Q a s) {p : P
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
   intro w
-  obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing_P6ST3 hcross hv hvt w
-  have hsc := E.scalar_tendsto_of_regularCrossing_P6ST3 hcross hv hvt
+  obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing hcross hv hvt w
+  have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hR := ((tendsto_const_nhds (x := C2)).mul hsc).mul hsc.sqrt
   have hpair := (hu1.abs).prodMk_nhds (hR.mul hu2.sqrt)
   have hmem := (isClosed_le continuous_fst continuous_snd).mem_of_frequently_of_tendsto
@@ -463,7 +465,7 @@ theorem gradient_bound_of_frequently_P6SF (E : MetricCutCapEvent P Q a s) {p : P
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
 
-theorem wholeComponent_round_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -477,8 +479,8 @@ theorem wholeComponent_round_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : 
     ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q ∧
       ∃ wh R, W.alternative = .round wh R := by
-  obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor_P6ST3 hcross
-    (E.connectedComponent_subset_interior_old_P6ST4 hcross htube)
+  obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor hcross
+    (E.connectedComponent_subset_interior_old hcross htube)
   set order := ⌈ηout⁻¹⌉₊ with horderdef
   set K := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
   have hK : 0 < K := mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
@@ -487,22 +489,22 @@ theorem wholeComponent_round_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : 
   have hge : K * epsc ≤ ηout - ηfine := by
     rw [hepscdef, mul_div_cancel₀ _ hK.ne']
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδc⟩ :=
-    exists_roundDelta_P6SF (max 2 order) hC2 (half_pos hQ) hepsc
-  have hgrad := E.gradient_bound_of_frequently_P6SF hcross hv hvt hQ (by linarith : C2 ≤ C2out)
+    exists_roundDelta (max 2 order) hC2 (half_pos hQ) hepsc
+  have hgrad := E.gradient_bound_of_frequently hcross hv hvt hQ (by linarith : C2 ≤ C2out)
     (hfine.mono fun n ⟨W, _⟩ => W.gradient)
-  have hcmpn := (tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually (hcmp (max 2 order) δ hδ)
-  have hsc := E.scalar_tendsto_of_regularCrossing_P6ST3 hcross hv hvt
+  have hcmpn := (tendsto_nhdsLT_of_slab hv hvt).eventually (hcmp (max 2 order) δ hδ)
+  have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
       metricScalarAt (E.incoming.flow.base.metric (v n)) p :=
     hsc.eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨n, ⟨W, hround⟩, ⟨C⟩, hlo⟩ := (hfine.and_eventually (hcmpn.and hlow)).exists
   have horderR : order ≤ ⌈ηfine⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
   subst hJ
-  exact exists_round_wholeComponent_transport_P6SF hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
+  exact exists_round_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
     _ p W hround hlo E.outputMetric J (le_max_left _ _) hsub C order horderR hη0 hsmall
     (le_max_right _ _) hge le_rfl hηhalf h1 h2 hgrad
 
-theorem wholeComponent_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem wholeComponent_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -518,7 +520,7 @@ theorem wholeComponent_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carr
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q := by
   by_cases hR : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
       ηfine C1 C2 p, ∃ wh R, W.alternative = .round wh R
-  · obtain ⟨W, hW, hdom, -⟩ := E.wholeComponent_round_transfer_P6SF hcross htube hv hvt hQ hC1
+  · obtain ⟨W, hW, hdom, -⟩ := E.wholeComponent_round_transfer hcross htube hv hvt hQ hC1
       hC2 hR hη0 hηlt hηhalf hsmall h1 h2
     exact ⟨W, hW, hdom⟩
   · rw [not_frequently] at hR
@@ -530,11 +532,11 @@ theorem wholeComponent_transfer_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carr
       rcases hW with hpos | hrd
       · exact ⟨W, hpos⟩
       · exact absurd ⟨W, hrd⟩ hnR
-    obtain ⟨W, hW, hdom, -⟩ := E.wholeComponent_positive_transfer_P6ST4 hcross htube hv hvt hQ
+    obtain ⟨W, hW, hdom, -⟩ := E.wholeComponent_positive_transfer hcross htube hv hvt hQ
       hC1 hC2 hP (hη0.trans hηlt) (by linarith) h1 h2
     exact ⟨W, hW, hdom⟩
 
-theorem frequently_not_wholeComponent_P6SF (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem frequently_not_wholeComponent (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -549,7 +551,7 @@ theorem frequently_not_wholeComponent_P6SF (E : MetricCutCapEvent P Q a s) {p : 
       ηfine C1 C2 p, (∃ wh d sc, W.alternative = .positive wh d sc) ∨
         ∃ wh R, W.alternative = .round wh R := by
   intro hev
-  obtain ⟨W, hW, -⟩ := E.wholeComponent_transfer_P6SF hcross htube hv hvt hQ hC1 hC2
+  obtain ⟨W, hW, -⟩ := E.wholeComponent_transfer hcross htube hv hvt hQ hC1 hC2
     (hev.mono fun _ hn => not_not.mp hn) hη0 hηlt hηhalf hsmall h1 h2
   exact hnot ⟨W, hW⟩
 

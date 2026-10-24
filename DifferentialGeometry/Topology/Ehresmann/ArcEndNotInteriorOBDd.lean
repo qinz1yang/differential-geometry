@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ → H}
+theorem arc_end_not_mem_relInterior (At : GraphAtlas1 ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1)) {T : Set H}
     (hT : γ '' Icc 0 1 ⊆ T) (hTB : T ⊆ Bs)
     (hiso : ∃ N : Set H, IsOpen N ∧ γ 0 ∈ N ∧ T ∩ N ⊆ γ '' Icc 0 1) :
@@ -21,7 +21,7 @@ theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ 
   obtain ⟨-, O, hOo, hγO, hOT⟩ := mem_image_interior_preimage_val_iff.1 hint
   choose V hVo hV using At.piece_relOpen
   obtain ⟨i, σ, ε, V', hσ, hε, hdom, hV'o, hV'B, -, -, hγV', hside⟩ :=
-    exists_arc_end_chart_ZSP35 At V hVo (fun y hy => by
+    exists_arc_end_chart At V hVo (fun y hy => by
       have : y ∈ ⋃ j, At.param j '' At.dom j := by rw [← At.cover]; exact hy
       obtain ⟨j, hj⟩ := mem_iUnion.1 this
       exact mem_iUnion.2 ⟨j, ((Set.ext_iff.1 (hV j) y).2 hj).1⟩)
@@ -63,7 +63,7 @@ theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ 
   have hbO : At.param i b ∈ O := hηO (by
     rw [Real.dist_eq, hb, abs_lt]
     rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith)
-  have hpB : At.param i b ∈ Bs := At.param_mem_BCF hbdom
+  have hpB : At.param i b ∈ Bs := At.param_mem hbdom
   have hpT : At.param i b ∈ T := hOT ⟨hbO, hpB⟩
   have hs := (hside b hbmem).1 hpT
   rw [hb] at hs
@@ -73,7 +73,7 @@ theorem arc_end_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ 
   rw [this] at hs
   linarith
 
-theorem arc_end_one_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : ℝ → H}
+theorem arc_end_one_not_mem_relInterior (At : GraphAtlas1 ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1)) {T : Set H}
     (hT : γ '' Icc 0 1 ⊆ T) (hTB : T ⊆ Bs)
     (hiso : ∃ N : Set H, IsOpen N ∧ γ 1 ∈ N ∧ T ∩ N ⊆ γ '' Icc 0 1) :
@@ -87,7 +87,7 @@ theorem arc_end_one_not_mem_relInterior_OBDd (At : GraphAtlas1_BCF ι Bs) {γ : 
       exact ⟨1 - t, hrev t ht, rfl⟩
     · rintro ⟨t, ht, rfl⟩
       exact ⟨1 - t, hrev t ht, by simp⟩
-  have := arc_end_not_mem_relInterior_OBDd At (γ := fun t => γ (1 - t))
+  have := arc_end_not_mem_relInterior At (γ := fun t => γ (1 - t))
     (hγc.comp (continuous_const.sub continuous_id).continuousOn (fun t ht => hrev t ht))
     (fun t ht t' ht' h => by
       have := hinj (hrev t ht) (hrev t' ht') h

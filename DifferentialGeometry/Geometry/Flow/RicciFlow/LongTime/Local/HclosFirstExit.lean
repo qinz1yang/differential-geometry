@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
+theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
@@ -44,7 +44,7 @@ theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
     have hle := not_lt.mp hneg
     nlinarith
   let τI : Icc (0 : ℝ) H.horizon := ⟨s, hs0.le, hsT.trans Tn.2.2⟩
-  have hk : H.activeStage τI = j.castSucc := H.activeStage_eq_castSucc_C11G j τI hs1.le hs2
+  have hk : H.activeStage τI = j.castSucc := H.activeStage_eq_castSucc j τI hs1.le hs2
   have hK : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric s) z 4
       (metricRm04At ((H.event j).incoming.flow.base.metric s) z)) ≤ K := by
     rcases hz with hz | hz
@@ -52,15 +52,15 @@ theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal (r / 50) := by
         rw [ObservedHistory.stageMetric_castSucc_apply]
         exact hz.trans_le (ENNReal.ofReal_le_ofReal hℓr)
-      have h := H.seed_rmNorm_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τI has hsT
+      have h := H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τI has hsT
         j.castSucc hk h1 h2 z hzr
       rw [ObservedHistory.stageMetric_castSucc_apply] at h
       exact h.trans hKr
-    · have hfix := H.inFixedHI_stage_C11G hpin τI j.castSucc hk z
+    · have hfix := H.inFixedHI_stage hpin τI j.castSucc hk z
       rw [ObservedHistory.stageMetric_castSucc_apply] at hfix
       have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric s) z ≤ C * Q :=
         hscal z hz
-      exact (sqrt_rmNormSq_le_of_HI_scalar_C11G _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
+      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ ((H.event j).incoming.flow.base.metric s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
@@ -68,13 +68,13 @@ theorem ObservedHistory.ricci_seed_or_scal_P6L4 (H : ObservedHistory.{u})
     exact hKℓ
   calc ricciTensor ((H.event j).incoming.flow.base.metric s) z ξ ξ ≤
         3 * K * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ :=
-        ricciTensor_le_of_sqrt_rmNormSq_le_C11D _ z hK ξ
+        ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
     _ ≤ (3 / ℓ ^ 2) * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ := by
       apply mul_le_mul_of_nonneg_right _ hg
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-theorem drift_le_P6L4 {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R ≤ Q)
+theorem drift_le {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R ≤ Q)
     (hτB : v - B / Q ≤ τ) :
     8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) ≤ 8 * Real.sqrt K * max B 0 / Real.sqrt R := by
   have hQ : 0 < Q := hR.trans_le hRQ
@@ -100,7 +100,7 @@ theorem drift_le_P6L4 {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R �
         div_le_div_of_nonneg_left (by have := le_max_right B 0; positivity) hsR
           (Real.sqrt_le_sqrt hRQ)
 
-theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
+theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
@@ -144,7 +144,7 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * K ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds_C11G hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -162,7 +162,7 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR hRQ hτB
+  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=
@@ -210,8 +210,8 @@ theorem ObservedHistory.seed_closure_firstExit_P6L4 (H : ObservedHistory.{u})
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  have hfe := H.firstExit_distance_P6M4 j hℓ hτv hτ1 hv2 (seedTrace.point j.castSucc h1 h2) x
-    hmargin (fun s hs hgood => H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin j
+  have hfe := H.firstExit_distance j hℓ hτv hτ1 hv2 (seedTrace.point j.castSucc h1 h2) x
+    hmargin (fun s hs hgood => H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin j
       h1 h2 x hQ hℓ hKℓ hℓr hKr hC hKC (hτ1.trans hs.1) (hs.2.trans hv2)
       (haτ.trans hs.1.le) (hs.2.le.trans hvT)
       (hQτ.trans (mul_le_mul_of_nonneg_left hs.1.le hQ.le))

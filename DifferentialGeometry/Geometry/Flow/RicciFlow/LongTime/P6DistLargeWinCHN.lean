@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLargeWinDLW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,41 +17,40 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6 epsW_CXOU2)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower_C11W capWindowRadius_C11E FineOf_C11G2 BudgetCertificate_C11GT2
-  SameConstructionRetentionSupplyPlus_C11GT6 chainDiagonal_C11A C1P6_C11GT6 C2P6_C11GT6
-  p6X1HN_CHN p6X2HN_CHN p6CtimeHN_CHN p6BadCHN_CHN htransMBadHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN htransMBadHN_CHN)
+
 open Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem hdistLA_win_of_TRs_DLW_CHN :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
       (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ), (∀ Γ Γf, εP6 Γ Γf ≤ ε₀) →
     (
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
       pF.modelAccuracy = pB.modelAccuracy →
       (∀ t : ℝ, 0 ≤ t → pF.delta t = q.delta t ∧ pF.neckRadius t = q.neckRadius t) →
       (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
-      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow_C12X) →
+      (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow) →
       (∀ n e b, ((records n e).static b).witness.HasRadialCoordinates) →
       (∀ n e, ((F.tower.history n).toHistory.event e).old =
         ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
@@ -61,7 +62,7 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -96,11 +97,11 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
         ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale)∧
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale)∧
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -140,27 +141,27 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k)
     ) →
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ epsW_CXOU2.{u} →
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γf.Ctime j
+        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
+      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
         (T.block j) (T.lookahead j) (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      LongTime.SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ →
-      C2 = C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ →
-      Ctime = p6CtimeHN_CHN.{u} Γ →
+      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let Kh : ℕ → ObservedHistory.{u} := fun k =>
-            ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+            ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
           ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -218,7 +219,7 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
                   riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
-  obtain ⟨ε₀, hε₀, hG1⟩ := hdistL_large_win_DLW.{u}
+  obtain ⟨ε₀, hε₀, hG1⟩ := hdistL_large_win.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g εP6 hle hTRs
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
@@ -228,13 +229,13 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
   obtain ⟨hsep, hcon⟩ := hTRs hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
-  obtain ⟨Ktr, hK, hTRf⟩ := exists_fun_of_forall_exists_DLW hcon
+  obtain ⟨Ktr, hK, hTRf⟩ := exists_fun_of_forall_exists hcon
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ
-  have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ
+  have hte : StandardCap.transitionEnd + 10 < LongTime.capWindowRadius + 1 := by
     have := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold LongTime.capWindowRadius
     linarith
   intro _Aseed _hA T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm _hvol _h2 _hneck
     seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdist i hi
@@ -246,12 +247,12 @@ theorem hdistLA_win_of_TRs_DLW_CHN :
     hroom hradii i hi hfinE
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood haS hTnS hroom hradii
-  refine ⟨fun _ => 0, fun _ => 0, fun k e _ => (records (ind k) e).rescale_P6M (c k) (hc k),
+  refine ⟨fun _ => 0, fun _ => 0, fun k e _ => (records (ind k) e).rescale (c k) (hc k),
     fun _ => le_rfl,
-    fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x,
+    fun k τ x => ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x,
     fun k => (aSeed k).2.1,
-    fun k e _ => ((records (ind k) e).rescale_P6M (c k) (hc k)).old_eq_retained,
-    fun k e _ b => ((records (ind k) e).static b).hasCanonicalWindow_rescale_P6M (hcan (ind k) e b)
+    fun k e _ => ((records (ind k) e).rescale (c k) (hc k)).old_eq_retained,
+    fun k e _ b => ((records (ind k) e).static b).hasCanonicalWindow_rescale (hcan (ind k) e b)
       (c k) (hc k), ?_⟩
   intro i hi T hT C hC
   exact (hsep

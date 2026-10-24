@@ -10,33 +10,33 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem sphere_safeNeighbourhoods_GSAFE :
+theorem sphere_safeNeighbourhoods :
     Nonempty (ProducerSafeNeighbourhoods (spherePreparedW sphereJunctions).rows) :=
-  exists_safeNeighbourhoods_GSAFE _
+  exists_safeNeighbourhoods _
 
-theorem sphere_edgeEnd_card_GSAFE :
+theorem sphere_edgeEnd_card :
     Nat.card (spherePreparedW sphereJunctions).rows.edge.EdgeEnd = 4 := by
   rw [← Nat.card_congr (spherePreparedW sphereJunctions).rows.edgeModels.endpointEquiv]
   change Nat.card (Fin 2 × Bool) = 4
   simp
 
-theorem sphere_rimBase_injective_GSAFE :
+theorem sphere_rimBase_injective :
     Injective fun e : (spherePreparedW sphereJunctions).rows.edge.EdgeEnd =>
       (spherePreparedW sphereJunctions).rows.junctions.rimBase e.1 :=
-  FC39RowsV2.rimBase_injective_GSAFE _
+  Rows.rimBase_injective _
 
-theorem sphere_sharedSet_disjoint_edgePiece_GSAFE :
+theorem sphere_sharedSet_disjoint_edgePiece :
     Disjoint ((spherePreparedW sphereJunctions).rows.sharedSet sphereSharedFace)
       (spherePreparedW sphereJunctions).rows.edge.edgePiece :=
-  FC39RowsV2.sharedSet_disjoint_edgePiece_GSAFE (spherePreparedW sphereJunctions).rows
+  Rows.sharedSet_disjoint_edgePiece (spherePreparedW sphereJunctions).rows
     sphereSharedFace
 
-theorem sphere_sharedSet_disjoint_region_GSAFE :
+theorem sphere_sharedSet_disjoint_region :
     Disjoint ((spherePreparedW sphereJunctions).rows.sharedSet sphereSharedFace)
       (spherePreparedW sphereJunctions).rows.circle.region :=
-  FC39RowsV2.sharedSet_disjoint_region_GSAFE (spherePreparedW sphereJunctions).rows
+  Rows.sharedSet_disjoint_region (spherePreparedW sphereJunctions).rows
     sphereSharedFace
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

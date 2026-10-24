@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -38,9 +39,6 @@ theorem negHalfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
     0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
   ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
 
-
-
-
 theorem im_polar_nonneg_sph {c S Θ : ℝ} (hS : 0 ≤ S) (hΘ : 0 ≤ Θ ∧ Θ ≤ Real.pi) :
     0 ≤ ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
   rw [im_real_add_polar]
@@ -58,7 +56,6 @@ theorem norm_polar_le_sph (c : ℝ) {S : ℝ} (Θ : ℝ) (hS : 0 ≤ S) :
     _ = |c| + S := by
       rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
         abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
 
 theorem mul_mem_Ioo_sph {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 < ψ)
     (h1 : ψ < θ) : 0 < (p : ℝ) * ψ ∧ (p : ℝ) * ψ < Real.pi := by
@@ -134,7 +131,6 @@ theorem im_rot_sphMoeb_real_sph (θ t : ℝ) {ζ : ℂ} (h : 1 + (t : ℂ) * ζ 
   have e2 := re_sphMoeb_real_sph t h
   rw [neg_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
   linear_combination (-Real.cos θ) * e1 - Real.sin θ * e2
-
 
 namespace CompactShape
 
@@ -402,9 +398,6 @@ theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul_sph d0 d1
   rw [im_outerGerm_eq_sph hψ]
   exact mul_pos (by linarith only [hp1]) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
-
-
-
 
 theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -691,14 +684,14 @@ theorem rotTwo_sphChartTwo {ζ : ℂ}
     (hd : 1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) ≠ 0) :
     σ.rotTwo (σ.sphChartTwo ζ) = ζ := by
   rw [rotTwo_eq_mul_sph hs, sphChartTwo, sphMoeb_sphMoebInv hd]
-  linear_combination ζ * exp_mul_exp_neg_sph σ.θ₂
+  linear_combination ζ * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
 
 theorem sphChartTwo_rotTwo {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
     σ.sphChartTwo (σ.rotTwo z) = z := by
   rw [sphChartTwo, rotTwo_eq_mul_sph hs]
   have e : -exp (-((σ.θ₂ : ℂ) * I)) * (-exp ((σ.θ₂ : ℂ) * I) * sphMoeb σ.vertexTwo z) =
       sphMoeb σ.vertexTwo z := by
-    linear_combination sphMoeb σ.vertexTwo z * exp_mul_exp_neg_sph σ.θ₂
+    linear_combination sphMoeb σ.vertexTwo z * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   rw [e]
   exact sphMoebInv_sphMoeb (by rwa [conj_vertexTwo_sph])
 

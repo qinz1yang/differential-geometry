@@ -3,6 +3,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.DistanceComparison
 import DifferentialGeometry.Geometry.Metric.Comparison.Finiteness
 import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+import DifferentialGeometry.Analysis.Parabolic.Operator
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Family.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 
@@ -13,7 +29,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
 

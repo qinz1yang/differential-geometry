@@ -225,8 +225,7 @@ theorem axisMinimizingDirection_eq_mfderiv_horizontal {N W S : Type} [MetricSpac
   refine ⟨u, ⟨hu1, ?_⟩, ?_⟩
   · rw [infDist_singleton, hdist]
     exact mem_singleton_iff.mpr (((hσexp d hdmem).2).symm.trans hσd)
-  ·
-    set p : TangentBundle (𝓡 2) S := ⟨s, u⟩ with hp
+  · set p : TangentBundle (𝓡 2) S := ⟨s, u⟩ with hp
     have hD1 : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) c 0 ((1 : ℝ →L[ℝ] ℝ).smulRight v) := by
       have hcflow : c = fun τ => (G.geodesicFlow (⟨x, v⟩ : TangentBundle 𝓘(ℝ, E3) N) τ).proj :=
         funext fun τ => G.expMap_smul_eq_proj_geodesicFlow hr1 x v τ (hdomG _)

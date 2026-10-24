@@ -129,21 +129,4 @@ theorem exists_unique_local_integral_curve_of_jointC1 [CompleteSpace E]
 
 variable [CompactSpace M] [SigmaCompactSpace M]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
-    [CompactSpace M] [SigmaCompactSpace M] in
-theorem exists_diffeomorphism_family_of_integral_curves
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (T : ℝ) (Φ : ℝ → M → M)
-    (hdiffeo : ∀ t, 0 < t → t < T → ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x : M, d x = Φ t x)
-    (hflow : ∀ t, 0 < t → t < T → ∀ x : M,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => Φ s x) (Ici 0) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (Φ t x)))) :
-    ∃ (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)),
-      Φ_fam 0 = Diffeomorph.refl I M ∞ ∧
-      (∀ t : ℝ, 0 < t → t < T → ∀ x : M, Φ_fam t x = Φ t x) ∧
-      (∀ s : ℝ, 0 < s → s < T → ∀ x : M,
-        HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ_fam u x) (Ici 0) s
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x)))) :=
-  time_dependent_vf_manifold_integral_flow_family X T Φ hdiffeo hflow
-
 end DifferentialGeometry.Analysis.ODE

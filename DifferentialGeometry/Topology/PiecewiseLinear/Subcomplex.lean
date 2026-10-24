@@ -117,7 +117,7 @@ theorem exists_isSubdivision_restrict_isSubdivision [FiniteDimensional ℝ E]
 
 theorem IsSubdivision.restrict {R : Geometry.SimplicialComplex ℝ E}
     (hR : IsSubdivision R K) (L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces) :
-    IsSubdivision (restrict R L.space) L :=
+    IsSubdivision (PiecewiseLinear.restrict R L.space) L :=
   restrict_isSubdivision L fun _ ht => hR.convexHull_eq_biUnion (hLK ht)
 
 theorem exists_isSubdivision_subcomplexes_closedStars_subset_cover [FiniteDimensional ℝ E]

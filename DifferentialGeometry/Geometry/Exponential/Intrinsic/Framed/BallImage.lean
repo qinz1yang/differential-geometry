@@ -59,7 +59,7 @@ theorem IntrinsicBallChart.image_ball
     {r R : ℝ} (c : IntrinsicBallChart g hEnorm p R) (hrR : r ≤ R) :
     c.hom '' Metric.ball (0 : E) r = Metric.eball p (ENNReal.ofReal r) := by
   rw [← intrinsicFramedExp_image_ball g hEnorm p]
-  exact image_congr (fun z hz => c.hom_eq (Metric.ball_subset_ball hrR hz))
+  exact image_congr (fun z hz => c.hom_eq (_root_.Metric.ball_subset_ball hrR hz))
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

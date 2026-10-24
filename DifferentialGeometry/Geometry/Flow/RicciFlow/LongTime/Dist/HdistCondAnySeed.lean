@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdistC_of_traced_anySeed_C11G3 :
+theorem hdistC_of_traced_anySeed :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (_hjt : ∀ n, (K n).time (j n).castSucc < t n) (_htj : ∀ n, t n < (K n).time (j n).succ),
@@ -64,13 +64,13 @@ theorem hdistC_of_traced_anySeed_C11G3 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_C11G3.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth (haT n) (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by

@@ -36,7 +36,7 @@ theorem exists_rank_one_packet_in_open_set
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {O : Set X} (hO : IsOpen O) (hne : O.Nonempty) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) :
     ∃ x ∈ O, ∃ y ∈ O, ∃ z ∈ O, 0 < dist x y ∧
-      PairedComparisonPacket β {z} (fun _ : Fin 1 => x) (fun _ : Fin 1 => y) := by
+      PairedAngleComparison β {z} (fun _ : Fin 1 => x) (fun _ : Fin 1 => y) := by
   obtain ⟨x, hx⟩ := hne
   obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp hO x hx
   obtain ⟨y, hL, hLsmall⟩ := exists_nearby_point_of_arbitrarily_short_curves hcurves x

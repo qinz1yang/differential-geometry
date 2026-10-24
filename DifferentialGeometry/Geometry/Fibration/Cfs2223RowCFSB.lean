@@ -34,7 +34,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem slimTag_mem_stageTags_CFSB (j : L.slim.finite_centres.toFinset) :
+theorem slimTag_mem_stageTags (j : L.slim.finite_centres.toFinset) :
     (.inr (.inl j) : CGPTag L Z) ∈ gafStageTags L Z 1 ∧
       (.inr (.inl j) : CGPTag L Z) ∈ gafStageTags L Z 2 := by
   constructor
@@ -44,14 +44,14 @@ theorem slimTag_mem_stageTags_CFSB (j : L.slim.finite_centres.toFinset) :
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 open Classical in
-theorem gafSlim_stageQ_CFSB (j : L.slim.finite_centres.toFinset) {st : Fin 3}
+theorem gafSlim_stageQ (j : L.slim.finite_centres.toFinset) {st : Fin 3}
     (hst : st = 1 ∨ st = 2) (z : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     gafSlimVector L Z j ((gafStageQ L Z st).starProjection z) = gafSlimVector L Z j z ∧
       gafSlimMarker L Z j ((gafStageQ L Z st).starProjection z) = gafSlimMarker L Z j z := by
   have hmem : (.inr (.inl j) : CGPTag L Z) ∈ gafStageTags L Z st := by
     rcases hst with rfl | rfl
-    · exact (slimTag_mem_stageTags_CFSB L Z j).1
-    · exact (slimTag_mem_stageTags_CFSB L Z j).2
+    · exact (slimTag_mem_stageTags L Z j).1
+    · exact (slimTag_mem_stageTags L Z j).2
   rw [gafStageQ_starProjection]
   constructor
   · change (blockRestrict (gafStageTags L Z st) z (.inr (.inl j))).fst = (z (.inr (.inl j))).fst
@@ -59,15 +59,15 @@ theorem gafSlim_stageQ_CFSB (j : L.slim.finite_centres.toFinset) {st : Fin 3}
   · change (blockRestrict (gafStageTags L Z st) z (.inr (.inl j))).snd = (z (.inr (.inl j))).snd
     simp only [blockRestrict_apply, hmem, ↓reduceIte]
 
-theorem gafStageThreeCutoff_factor_CFSB :
+theorem gafStageThreeCutoff_factor :
     gafStageThreeCutoff L Z ∘ (gafStageQ L Z 2).starProjection = gafStageThreeCutoff L Z ∧
       gafStageThreeCutoff L Z ∘ (gafStageQ L Z 1).starProjection = gafStageThreeCutoff L Z :=
   ⟨cfsUniformAxisCutoff_comp_of_factor _ _ _ _ _ _
-      (fun j z => (gafSlim_stageQ_CFSB L Z j (Or.inr rfl) z).1)
-      (fun j z => (gafSlim_stageQ_CFSB L Z j (Or.inr rfl) z).2),
+      (fun j z => (gafSlim_stageQ L Z j (Or.inr rfl) z).1)
+      (fun j z => (gafSlim_stageQ L Z j (Or.inr rfl) z).2),
     cfsUniformAxisCutoff_comp_of_factor _ _ _ _ _ _
-      (fun j z => (gafSlim_stageQ_CFSB L Z j (Or.inl rfl) z).1)
-      (fun j z => (gafSlim_stageQ_CFSB L Z j (Or.inl rfl) z).2)⟩
+      (fun j z => (gafSlim_stageQ L Z j (Or.inl rfl) z).1)
+      (fun j z => (gafSlim_stageQ L Z j (Or.inl rfl) z).2)⟩
 
 end Factor
 
@@ -81,7 +81,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem prior_contract_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem prior_contract (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q) ∧
     (∀ q, ‖C.g₂ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q) ∧
     (∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
@@ -92,9 +92,9 @@ theorem prior_contract_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨-, -, -, k4, k5, -, -, -, -, -, -, -, k13, k14, -, -⟩ := C.core_analytic
   exact ⟨fun q => (k4 q).le.trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le),
     fun q => (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le),
-    (gaf02_familyZM_GAF7 P _ k13).1, (gaf02_familyZM_GAF7 P _ k14).2⟩
+    (familyZM P _ k13).1, (familyZM P _ k14).2⟩
 
-theorem cfs22_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem uniform_slim_cutoff (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ (j : P.slim.finite_centres.toFinset) p,
       gafSlimVector P.toLocalChartFamily P.zero j (cgpGlobalMap P.toLocalChartFamily P.zero p) =
           (ρ j.1 * P.slim.cutoff j.1 p) •
@@ -137,34 +137,34 @@ theorem cfs22_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
-  obtain ⟨-, hpert, -, hZM⟩ := C.prior_contract_CFSB
+  obtain ⟨-, hpert, -, hZM⟩ := C.prior_contract
   obtain ⟨-, -, b1, b2, b3, b4, b5⟩ := C.cutoff_bindings
-  have hfac := gafStageThreeCutoff_factor_CFSB P.toLocalChartFamily P.zero
-  refine ⟨gafSlim_block_GAF2 P.toLocalChartFamily P.zero, fun j p => ⟨?_, fun hp => ?_⟩,
-    gafSlim_count_GAF2 P hΛ hΔ hμ hτ hLΛ hLmax he hT, fun j p hpos => ?_, fun j p hp hη => ?_,
+  have hfac := gafStageThreeCutoff_factor P.toLocalChartFamily P.zero
+  refine ⟨gafSlim_block P.toLocalChartFamily P.zero, fun j p => ⟨?_, fun hp => ?_⟩,
+    gafSlim_count P hΛ hΔ hμ hτ hLΛ hLmax he hT, fun j p hpos => ?_, fun j p hp hη => ?_,
     hpert, hZM, b1, b2, b3, b4, b5, hfac.1, hfac.2, rfl, rfl⟩
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
     exact (P.slim.centre j.1 hj).cutoff_mem_Icc p
   · by_contra h
     exact hp (cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inl j)) p h)
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+    obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
       hsmall (.inr (.inl j)) p hpos
     change 3 * ρ j.1 / 4 ≤ ρ p at h1
     change ρ p ≤ 5 * ρ j.1 / 4 at h2
     have hpos' : 0 < (P.slim.centre j.1 hj).cutoff p := by
-      rw [← slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+      rw [← slimFamily_cutoff_eq P.toLocalChartFamily hj]
       exact hpos
     have h3 := (P.slim.centre j.1 hj).abs_coord_le_of_mem_tsupport (subset_tsupport _ hpos'.ne')
     refine ⟨by linarith, by linarith, by linarith⟩
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
     refine (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ (by linarith)
     convert hp using 2
     norm_num
 
-theorem cfs23_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem uniform_edge_cutoff (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ (j : P.edge.finite_centres.toFinset) p,
       gafEdgeVector P.toLocalChartFamily P.zero j (cgpGlobalMap P.toLocalChartFamily P.zero p) =
           (ρ j.1 * P.edge.cutoff j.1 p) • planeAxis (P.edge.coord j.1 p) ∧
@@ -214,18 +214,18 @@ theorem cfs23_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
-  obtain ⟨hpert, -, hZM, -⟩ := C.prior_contract_CFSB
+  obtain ⟨hpert, -, hZM, -⟩ := C.prior_contract
   obtain ⟨-, ⟨b1, b2, b3, b4, b5⟩, -⟩ := C.cutoff_bindings
-  refine ⟨gafEdge_block_GAF2 P.toLocalChartFamily P.zero, fun j p => ⟨cgpEdgeCutoff_mem_Icc
+  refine ⟨gafEdge_block P.toLocalChartFamily P.zero, fun j p => ⟨cgpEdgeCutoff_mem_Icc
     P.toLocalChartFamily hΔ0 j.1 p, fun hp => ?_⟩,
-    gafEdge_count_GAF2 P hΛ hΔ hμ hτ hLΛ hLmax he hT, fun j p hpos => ?_,
-    gafScaleMarker_globalMap_GAF2 P.toLocalChartFamily P.zero,
-    gafHeight_block_GAF2 P.toLocalChartFamily P.zero,
-    fun j p hp hη => cgp01_edge_identity P.toLocalChartFamily ((Set.Finite.mem_toFinset _).mp j.2)
+    gafEdge_count P hΛ hΔ hμ hτ hLΛ hLmax he hT, fun j p hpos => ?_,
+    gafScaleMarker_globalMap P.toLocalChartFamily P.zero,
+    gafHeight_block P.toLocalChartFamily P.zero,
+    fun j p hp hη => edge_identity P.toLocalChartFamily ((Set.Finite.mem_toFinset _).mp j.2)
       hp hη hΔ0, hpert, hZM, b1, b2, b3, b4, b5, rfl, rfl⟩
   · by_contra h
     exact hp (cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) p h)
-  · obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+  · obtain ⟨h1, h2⟩ := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
       hsmall (.inr (.inr j)) p hpos
     obtain ⟨-, -, h3, -⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hpos.ne'
     change 3 * ρ j.1 / 4 ≤ ρ p at h1

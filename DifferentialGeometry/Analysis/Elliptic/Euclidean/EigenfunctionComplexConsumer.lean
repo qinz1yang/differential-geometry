@@ -10,14 +10,14 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "D" => Metric.ball (0 : ℂ) 1
 
-theorem exists_positive_dirichlet_eigenfunction_complex_ball_EG :
+theorem exists_positive_dirichlet_eigenfunction_complex_ball :
     ∃ (u : ℂ → ℝ) (μ : ℝ), ContDiffOn ℝ (⊤ : ℕ∞) u D ∧ (∀ z ∈ D, 0 < u z) ∧ 0 ≤ μ ∧
       (∫ z in D, u z ^ 2) = 1 ∧ (∀ z ∈ D, -Laplacian.laplacian u z = μ * u z) ∧
       ∀ φ : ℂ → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ D →
         μ * (∫ z in D, φ z ^ 2) ≤
           ∫ z in D, ((fderiv ℝ φ z 1) ^ 2 + (fderiv ℝ φ z Complex.I) ^ 2) := by
   obtain ⟨u, μ, hu, hpos, hμ, hN, hEq, hmin⟩ :=
-    exists_positive_first_eigenfunction_complex_EG (Ω := D) (U := Set.univ)
+    exists_positive_first_eigenfunction_complex (Ω := D) (U := Set.univ)
       Metric.isOpen_ball Metric.isBounded_ball (convex_ball _ _).isPreconnected
       ⟨0, Metric.mem_ball_self one_pos⟩ isOpen_univ (Set.subset_univ _)
       (ρ := fun _ => (1 : ℝ)) (W := fun _ => (0 : ℝ)) contDiffOn_const contDiffOn_const

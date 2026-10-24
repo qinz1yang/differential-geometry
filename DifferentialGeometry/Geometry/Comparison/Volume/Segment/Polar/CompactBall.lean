@@ -191,7 +191,7 @@ theorem riemannianVolumeMeasure_ball_eq_lintegral_polar_euclideanNormalFrame
         ((L ⁻¹' extendibleMinimizingDomain (I := I) g p) ∩
           (L ⁻¹' (show Set E from gBall (I := I) g p A))) ∩ Metric.ball (0 : F₀) t
     rw [hball t, hball A, inter_assoc,
-      inter_eq_right.mpr (Metric.ball_subset_ball htA)]
+      inter_eq_right.mpr (_root_.Metric.ball_subset_ball htA)]
   have hcptt : @IsCompact M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
       (Metric.closedEBall p (ENNReal.ofReal t)) := by
     let : TopologicalSpace M := PseudoEMetricSpace.toUniformSpace.toTopologicalSpace

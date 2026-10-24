@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]
 
-theorem diskMapPartial_eq_re_im_R7A (U : ℂ → M) (x v : ℂ) :
+theorem diskMapPartial_eq_re_im (U : ℂ → M) (x v : ℂ) :
     diskMapPartial (E := E) U x v =
       v.re • diskMapPartial (E := E) U x 1 + v.im • diskMapPartial (E := E) U x Complex.I := by
   have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
@@ -25,7 +25,7 @@ theorem diskMapPartial_eq_re_im_R7A (U : ℂ → M) (x v : ℂ) :
   erw [← map_smul, ← map_smul, ← map_add]
   exact congrArg (fun q : ℂ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x q : E)) hv
 
-theorem diskMapPartial_comp_mul_R7A (U : ℂ → M) {c : ℂ} (hc : c ≠ 0) (z v : ℂ) :
+theorem diskMapPartial_comp_mul (U : ℂ → M) {c : ℂ} (hc : c ≠ 0) (z v : ℂ) :
     diskMapPartial (E := E) (fun w => U (c * w)) z v =
       diskMapPartial (E := E) U (c * z) (c * v) := by
   have ha : HasFDerivAt (fun w : ℂ => c * w) (ContinuousLinearMap.mul ℝ ℂ c) z :=
@@ -53,7 +53,7 @@ theorem diskMapPartial_comp_mul_R7A (U : ℂ → M) {c : ℂ} (hc : c ≠ 0) (z 
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem diskMapEnergyDensity_comp_mul_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
+theorem diskMapEnergyDensity_comp_mul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     {c : ℂ} (hc : ‖c‖ = 1) (z : ℂ) :
     diskMapEnergyDensity g (fun w => U (c * w)) z = diskMapEnergyDensity g U (c * z) := by
   have hc0 : c ≠ 0 := by
@@ -64,20 +64,20 @@ theorem diskMapEnergyDensity_comp_mul_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, 
     rw [hc, Complex.normSq_apply] at this
     nlinarith
   unfold diskMapEnergyDensity
-  rw [diskMapPartial_comp_mul_R7A U hc0, diskMapPartial_comp_mul_R7A U hc0,
-    mul_one, diskMapPartial_eq_re_im_R7A U (c * z) c,
-    diskMapPartial_eq_re_im_R7A U (c * z) (c * Complex.I)]
+  rw [diskMapPartial_comp_mul U hc0, diskMapPartial_comp_mul U hc0,
+    mul_one, diskMapPartial_eq_re_im U (c * z) c,
+    diskMapPartial_eq_re_im U (c * z) (c * Complex.I)]
   simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one,
     map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
   linear_combination (1 / 2 * (g.inner (U (c * z)) (diskMapPartial U (c * z) 1)
     (diskMapPartial U (c * z) 1) + g.inner (U (c * z)) (diskMapPartial U (c * z) Complex.I)
     (diskMapPartial U (c * z) Complex.I))) * hn
 
-theorem integral_diskMapEnergyDensity_comp_mul_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem integral_diskMapEnergyDensity_comp_mul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) {c : ℂ} (hc : ‖c‖ = 1) (s : Set ℂ) :
     (∫ z in s, diskMapEnergyDensity g (fun w => U (c * w)) z) =
       ∫ z in (fun w => c * w) '' s, diskMapEnergyDensity g U z := by
-  simp_rw [diskMapEnergyDensity_comp_mul_R7A g U hc]
+  simp_rw [diskMapEnergyDensity_comp_mul g U hc]
   let r : Circle := ⟨c, mem_sphere_zero_iff_norm.mpr hc⟩
   have hmp := (rotation r).measurePreserving
   have h := hmp.setIntegral_image_emb (rotation r).toHomeomorph.measurableEmbedding
@@ -86,7 +86,7 @@ theorem integral_diskMapEnergyDensity_comp_mul_R7A (g : SmoothRiemannianMetric �
   simp only [hrot] at h
   exact h.symm
 
-theorem one_sub_mul_exp_eq_R7A {ρ a : ℝ} (hρ : ρ = 2 * Real.cos a) :
+theorem one_sub_mul_exp_eq {ρ a : ℝ} (hρ : ρ = 2 * Real.cos a) :
     1 - (ρ : ℂ) * Complex.exp ((a : ℂ) * Complex.I) =
       Complex.exp (((2 * a - Real.pi : ℝ) : ℂ) * Complex.I) := by
   have hre : (Complex.exp (((2 * a - Real.pi : ℝ) : ℂ) * Complex.I)).re =
@@ -109,7 +109,7 @@ theorem one_sub_mul_exp_eq_R7A {ρ a : ℝ} (hρ : ρ = 2 * Real.cos a) :
     rw [Real.sin_two_mul, hρ]
     ring
 
-theorem kappa_bounds_R7A {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
+theorem kappa_bounds {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
     ρ / (2 * Real.pi) ≤ 1 / 2 - Real.arccos (ρ / 2) / Real.pi ∧
       1 / 2 - Real.arccos (ρ / 2) / Real.pi ≤ ρ / 4 := by
   have hpi := Real.pi_pos
@@ -136,7 +136,7 @@ theorem kappa_bounds_R7A {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
       nlinarith
     nlinarith
 
-theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos a)
+theorem rotated_crosscut_endpoints {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos a)
     (hκ : 2 * Real.pi * κ = Real.pi - 2 * a) (s₀ : ℝ) :
     (-(Complex.exp (((2 * Real.pi * s₀ : ℝ) : ℂ) * Complex.I))) * circleMap (-1) ρ a =
         Complex.exp (((2 * Real.pi * (s₀ - κ) : ℝ) : ℂ) * Complex.I) ∧
@@ -148,7 +148,7 @@ theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos 
     simp only [circleMap]
     ring
   constructor
-  · rw [hcm, one_sub_mul_exp_eq_R7A hρ, neg_mul_neg, ← Complex.exp_add]
+  · rw [hcm, one_sub_mul_exp_eq hρ, neg_mul_neg, ← Complex.exp_add]
     congr 1
     have : 2 * Real.pi * (s₀ - κ) = 2 * Real.pi * s₀ + (2 * a - Real.pi) := by nlinarith
     rw [this]
@@ -157,7 +157,7 @@ theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos 
   · have hρ' : ρ = 2 * Real.cos (-a) := by rw [Real.cos_neg]; exact hρ
     have hκC : (2 * (Real.pi : ℂ) * (κ : ℂ)) = (Real.pi : ℂ) - 2 * (a : ℂ) := by
       exact_mod_cast hκ
-    rw [hcm, one_sub_mul_exp_eq_R7A hρ', neg_mul_neg, ← Complex.exp_add,
+    rw [hcm, one_sub_mul_exp_eq hρ', neg_mul_neg, ← Complex.exp_add,
       Complex.exp_eq_exp_iff_exists_int]
     refine ⟨-1, ?_⟩
     push_cast
@@ -165,7 +165,7 @@ theorem rotated_crosscut_endpoints_R7A {ρ a κ : ℝ} (hρ : ρ = 2 * Real.cos 
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem courant_lebesgue_crosscut (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) u Q) {Λ : ℝ}
     (hΛ0 : 0 ≤ Λ)
     (hΛ : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z) ≤ Λ)
@@ -201,7 +201,7 @@ theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
       diskMapEnergyDensity g U' z) ≤ Λ + 1 := by
     change (∫ z in {z : ℂ | dist z (-1) ∈ Icc δ (Real.sqrt δ)} ∩ Metric.closedBall (0 : ℂ) 1,
       diskMapEnergyDensity g (fun w => diskExtension u (c * w)) z) ≤ _
-    rw [integral_diskMapEnergyDensity_comp_mul_R7A g (diskExtension u) hc]
+    rw [integral_diskMapEnergyDensity_comp_mul g (diskExtension u) hc]
     refine (setIntegral_mono_set hI (Eventually.of_forall hnn) (Eventually.of_forall ?_)).trans
       (hΛ.trans (by linarith))
     rintro _ ⟨w, ⟨_, hw⟩, rfl⟩
@@ -217,8 +217,8 @@ theorem courant_lebesgue_crosscut_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hκ : 2 * Real.pi * (1 / 2 - Real.arccos (ρ / 2) / Real.pi) =
       Real.pi - 2 * Real.arccos (ρ / 2) := by
     field_simp
-  obtain ⟨hκlo, hκhi⟩ := kappa_bounds_R7A hρ0 hρ2
-  have hend := rotated_crosscut_endpoints_R7A hρcos hκ s₀
+  obtain ⟨hκlo, hκhi⟩ := kappa_bounds hρ0 hρ2
+  have hend := rotated_crosscut_endpoints hρcos hκ s₀
   have hlog : Real.log (Real.sqrt δ / δ) = Real.log (1 / δ) / 2 := by
     rw [Real.log_div (Real.sqrt_pos.mpr hδ0).ne' hδ0.ne', Real.log_sqrt hδ0.le, one_div,
       Real.log_inv]

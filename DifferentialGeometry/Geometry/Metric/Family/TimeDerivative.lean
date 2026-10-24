@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 

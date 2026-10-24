@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Set
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -242,7 +242,7 @@ theorem innerBall_subset_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   | none => simp [innerBall, hatBall, hcenter]
   | some c =>
       simp only [innerBall, hatBall, hcenter]
-      apply Metric.ball_subset_ball
+      apply _root_.Metric.ball_subset_ball
       have hpos : 0 < L.lamInf (γ : Nat) := hd.lambda_pos hD (L.rInf (γ : Nat))
       nlinarith
 

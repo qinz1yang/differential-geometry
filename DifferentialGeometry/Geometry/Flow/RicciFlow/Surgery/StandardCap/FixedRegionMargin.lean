@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Closure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
+import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -9,23 +10,6 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riem
 open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-
-private theorem radialBilinearField_gram (a : ℝ → ℝ) {x : E3} (hx : x ≠ 0) (u v : E3) :
-    let r := ‖x‖
-    let uT := u - (⟪x, u⟫_ℝ / r ^ 2) • x
-    let vT := v - (⟪x, v⟫_ℝ / r ^ 2) • x
-    radialBilinearField a x u u * radialBilinearField a x v v -
-      radialBilinearField a x u v ^ 2 =
-      a r ^ 2 / r ^ 4 * ‖⟪x, u⟫_ℝ • v - ⟪x, v⟫_ℝ • u‖ ^ 2 +
-        a r ^ 4 / r ^ 4 * (‖uT‖ ^ 2 * ‖vT‖ ^ 2 - ⟪uT, vT⟫_ℝ ^ 2) := by
-  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  dsimp only
-  simp only [radialBilinearField_apply, ← real_inner_self_eq_norm_sq,
-    inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
-  simp only [real_inner_comm]
-  rw [real_inner_self_eq_norm_sq x]
-  field_simp
-  ring
 
 theorem metricRm04_round_region {x : E3} (hx : ‖x‖ < transitionStart) (u v : E3) :
     metricRm04StandardAt metric x u v v u = (1 / 2 : ℝ) *
@@ -46,7 +30,7 @@ theorem metricRm04_round_region {x : E3} (hx : ‖x‖ < transitionStart) (u v :
       (div_eq_iff (pow_ne_zero 2 ha)).mp htang
     have hnum := metricRm04StdAt_radialBilinearField_plane metric (metric_eventually_radial hx0)
       contDiff_warpingFunction hx0 ha u v
-    have hgram := radialBilinearField_gram warpingFunction hx0 u v
+    have hgram := DifferentialGeometry.Geometry.Metric.radialBilinearField_gramDet warpingFunction hx0 u v
     rw [metric_inner_of_ne_zero hx0, metric_inner_of_ne_zero hx0, metric_inner_of_ne_zero hx0]
     rw [hgram]
     erw [hnum]
@@ -110,7 +94,7 @@ private theorem insertedMetric_Rm_inner {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A
   have hc := DifferentialGeometry.Geometry.Curvature.metricRm04StdAt_eq_of_eqOn_closure
     (insertedMetric hA hAB hη h) (scaleMetric η hη (metric.restrictOpen (insertionBall B)))
     U heq x (subset_closure hx) u v w z
-  rw [metricRmStandard_scale, metricRm04StandardAt_restrictOpen, mfderiv_subtype_val] at hc
+  rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04StandardAt_restrictOpen, mfderiv_subtype_val] at hc
   exact hc
 
 theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
@@ -169,7 +153,7 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     (div_eq_iff hG).mp ((sectionalCurvature_eq_metricRm04StandardAt_div metric x.val (D u) (D v)).symm.trans hs)
   have hn : metricRm04StandardAt out p u v v u =
       c * metricRm04StandardAt metric x.val (D u) (D v) (D v) (D u) := by
-    have hscale := metricRmStandard_scale Q⁻¹ (inv_pos.mpr hQ)
+    have hscale := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale Q⁻¹ (inv_pos.mpr hQ)
       (insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u
     have hp := metricRm04Standard_pullback (insertedMetric hA hAB hη d.controlledMetric) e p u v v u
     have hb := insertedMetric_Rm_inner hA hAB hη d.controlledMetric (e p) hinner (D u) (D v) (D v) (D u)

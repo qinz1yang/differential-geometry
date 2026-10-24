@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,7 +27,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem escape_sec_nonneg_O47
+theorem escape_sec_nonneg
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
@@ -49,33 +51,33 @@ theorem escape_sec_nonneg_O47
     Pl F M hcanonical hQlim z v w
   simpa only [zero_mul] using h
 
-theorem slice_escape_sec_nonneg_O47 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+theorem slice_escape_sec_nonneg {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     {Fs : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g₀} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile Fs δ)
     (sl : ℕ → RegularSlice Fs.observation)
-    (x : ∀ i, ((sliceSlabR_O3 Fs (sl i)).restrictIncoming le_rfl
-      (sliceSlabR_O3 Fs (sl i)).lt le_rfl).terminalRegularOpen)
-    (hQ : ∀ i, 1 ≤ (sliceSlabR_O3 Fs (sl i)).flow.scalar (sl i).time (x i).val)
+    (x : ∀ i, ((sliceSlab Fs (sl i)).restrictIncoming le_rfl
+      (sliceSlab Fs (sl i)).lt le_rfl).terminalRegularOpen)
+    (hQ : ∀ i, 1 ≤ (sliceSlab Fs (sl i)).flow.scalar (sl i).time (x i).val)
     {f : ℕ → ℕ} (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
-          { M := ((sliceSlabR_O3 Fs (sl i)).restrictIncoming le_rfl
-              (sliceSlabR_O3 Fs (sl i)).lt le_rfl).terminalRegularOpen
+          { M := ((sliceSlab Fs (sl i)).restrictIncoming le_rfl
+              (sliceSlab Fs (sl i)).lt le_rfl).terminalRegularOpen
             basepoint := x i
-            metric := scaleMetric ((sliceSlabR_O3 Fs (sl i)).flow.scalar (sl i).time (x i).val)
-              (zero_lt_one.trans_le (hQ i)) ((sliceSlabR_O3 Fs (sl i)).endpointTerminalLimitMetric
-                ((sliceHistoryR_O3 Fs (sl i)).stage
-                  (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))).metric } } :
+            metric := scaleMetric ((sliceSlab Fs (sl i)).flow.scalar (sl i).time (x i).val)
+              (zero_lt_one.trans_le (hQ i)) ((sliceSlab Fs (sl i)).endpointTerminalLimitMetric
+                ((sliceHistory Fs (sl i)).stage
+                  (Fin.last (sliceHistory Fs (sl i)).eventCount))).metric } } :
         PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
     (M : MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hQlim : Tendsto (fun n => (sliceSlabR_O3 Fs (sl (f n))).flow.scalar (sl (f n)).time
+    (hQlim : Tendsto (fun n => (sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time
       (x (f n)).val) atTop atTop) :
     ∀ z : Pl.M, SectionalBoundedBelowAt Pl.metric z 0 := by
-  obtain ⟨phi, hadm, hphi⟩ := slice_pinching_O3 Hp
-  exact escape_sec_nonneg_O47
-    (fun i => (sliceHistoryR_O3 Fs (sl i)).stage (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))
-    (fun i => (sliceHistoryR_O3 Fs (sl i)).time (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))
-    (fun i => (sl i).time) (fun i => sliceSlabR_O3 Fs (sl i)) x hQ hadm
+  obtain ⟨phi, hadm, hphi⟩ := slice_pinching Hp
+  exact escape_sec_nonneg
+    (fun i => (sliceHistory Fs (sl i)).stage (Fin.last (sliceHistory Fs (sl i)).eventCount))
+    (fun i => (sliceHistory Fs (sl i)).time (Fin.last (sliceHistory Fs (sl i)).eventCount))
+    (fun i => (sl i).time) (fun i => sliceSlab Fs (sl i)) x hQ hadm
     (fun i => (hphi (sl i)).2.2) Pl F M hcanonical hQlim
 
 end DifferentialGeometry.RicciFlow.LongTime

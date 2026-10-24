@@ -20,7 +20,7 @@ section Real
 
 variable {F : Type*} [PseudoEMetricSpace F]
 
-theorem edist_eq_add_of_between_AREA {s c t : ℝ} (h₁ : s ≤ c) (h₂ : c ≤ t) :
+theorem edist_eq_add_of_between {s c t : ℝ} (h₁ : s ≤ c) (h₂ : c ≤ t) :
     edist s t = edist s c + edist c t := by
   rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add dist_nonneg dist_nonneg,
     Real.dist_eq, Real.dist_eq, Real.dist_eq, abs_of_nonpos (by linarith),
@@ -28,7 +28,7 @@ theorem edist_eq_add_of_between_AREA {s c t : ℝ} (h₁ : s ≤ c) (h₂ : c �
   congr 1
   ring
 
-theorem lipschitzOnWith_Icc_glue_AREA {g : ℝ → F} {K : ℝ≥0} {a c b : ℝ}
+theorem lipschitzOnWith_Icc_glue {g : ℝ → F} {K : ℝ≥0} {a c b : ℝ}
     (hA : LipschitzOnWith K g (Icc a c)) (hB : LipschitzOnWith K g (Icc c b)) :
     LipschitzOnWith K g (Icc a b) := by
   have key : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s ≤ t → edist (g s) (g t) ≤ K * edist s t := by
@@ -41,14 +41,14 @@ theorem lipschitzOnWith_Icc_glue_AREA {g : ℝ → F} {K : ℝ≥0} {a c b : ℝ
           _ ≤ K * edist s c + K * edist c t :=
             add_le_add (hA ⟨hs.1, hsc⟩ ⟨hs.1.trans hsc, le_rfl⟩)
               (hB ⟨le_rfl, hct.trans ht.2⟩ ⟨hct, ht.2⟩)
-          _ = K * edist s t := by rw [edist_eq_add_of_between_AREA hsc hct, mul_add]
+          _ = K * edist s t := by rw [edist_eq_add_of_between hsc hct, mul_add]
   intro s hs t ht
   rcases le_total s t with hst | hts
   · exact key s hs t ht hst
   · rw [edist_comm (g s), edist_comm s]
     exact key t ht s hs hts
 
-theorem lipschitzOnWith_Icc_of_closed_cover_AREA {ι : Type*} {J : ι → Set ℝ}
+theorem lipschitzOnWith_Icc_of_closed_cover {ι : Type*} {J : ι → Set ℝ}
     (hJc : ∀ i, IsClosed (J i)) (hJo : ∀ i, (J i).OrdConnected) {g : ℝ → F} {K : ℝ≥0}
     (hg : ∀ i, LipschitzOnWith K g (J i)) (S : Finset ι) :
     ∀ {a b : ℝ}, Icc a b ⊆ ⋃ i ∈ S, J i → LipschitzOnWith K g (Icc a b) := by
@@ -84,7 +84,7 @@ theorem lipschitzOnWith_Icc_of_closed_cover_AREA {ι : Type*} {J : ι → Set �
         have hcov' : Icc c b ⊆ ⋃ j ∈ S.erase i₀, J j := by
           rw [← closure_Ioc hclt.ne]
           exact closure_minimal hsub hcl
-        exact lipschitzOnWith_Icc_glue_AREA hAc
+        exact lipschitzOnWith_Icc_glue hAc
           (ih (S.erase i₀) (Finset.erase_ssubset hi₀S) hcov')
 
 end Real
@@ -94,7 +94,7 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [PseudoEMetricSpace F]
 
-theorem lipschitz_of_piecewise_lipschitz_AREA {f : E → F} {D : Set E} (hD : Convex ℝ D)
+theorem lipschitz_of_piecewise_lipschitz {f : E → F} {D : Set E} (hD : Convex ℝ D)
     {ι : Type*} [Finite ι] {s : ι → Set E} (hs_closed : ∀ i, IsClosed (s i))
     (hs_convex : ∀ i, Convex ℝ (s i)) (hcover : D ⊆ ⋃ i, s i) {K : ℝ≥0}
     (hf : ∀ i, LipschitzOnWith K f (s i)) : LipschitzOnWith K f D := by
@@ -113,7 +113,7 @@ theorem lipschitz_of_piecewise_lipschitz_AREA {f : E → F} {D : Set E} (hD : Co
     intro t ht
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover (hγmem t ht))
     exact mem_iUnion₂.mpr ⟨i, Finset.mem_univ i, hi⟩
-  have h01 := lipschitzOnWith_Icc_of_closed_cover_AREA hJc hJo hJl Finset.univ hcov
+  have h01 := lipschitzOnWith_Icc_of_closed_cover hJc hJo hJl Finset.univ hcov
     ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩
   have h0 : γ 0 = x := AffineMap.lineMap_apply_zero x y
   have h1 : γ 1 = y := AffineMap.lineMap_apply_one x y

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

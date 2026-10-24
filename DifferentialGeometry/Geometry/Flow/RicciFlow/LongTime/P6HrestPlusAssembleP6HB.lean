@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdAssembleP6HB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestFinalPlusP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestNormalizeSP6HR
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,18 +23,18 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem canonicalLateCore_of_normalizedS_plus_P6HB :
+theorem canonicalLateCore_of_normalizedS_plus :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime →
       (hgapSS : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
@@ -100,7 +102,7 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -184,7 +186,7 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
                   C * ((Kh n).event j').incoming.flow.scalar v w)) →
       (hgapF : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -260,7 +262,7 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -395,7 +397,7 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) →
       (hbd : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -429,10 +431,10 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
         ((∀ k, ∃ i : Fin (Kh k).eventCount, (σ k : ℝ) = (Kh k).time i.succ) ∨
           (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon ∧
             (σ k : ℝ) = (Kh k).horizon)) → False) →
-      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
-  have hH := canonicalLateCore_of_normalizedS_hclos_P6X3.{u}
-  have hE := eventBranch_normalizedS_P6HR.{u}
-  have hF := finalBranch_lateHI_plus_P6HF.{u}
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
+  have hH := canonicalLateCore_of_normalizedS_hclos.{u}
+  have hE := eventBranch_normalizedS.{u}
+  have hF := finalBranch_lateHI_plus.{u}
   refine ⟨min hH.choose (min hE.choose hF.choose),
     lt_min hH.choose_spec.1 (lt_min hE.choose_spec.1 hF.choose_spec.1),
     fun ε hε hsm hεW hεX hεN hεc => ?_⟩
@@ -453,7 +455,7 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
   have t3 := (Real.toNNReal_le_toNNReal m3).trans hCt
   intro P g F q hanti hcan hder hgapSS hgapF hbd
   refine gH.choose_spec.2 (m1.trans hC1) (m1.trans hC2) t1 hanti hcan
-    hder hgapSS (hrestS_of_branches_P6HR (P := P) (g := g) (F := F) (ε := ε)
+    hder hgapSS (hrestS_of_branches (P := P) (g := g) (F := F) (ε := ε)
       (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (gE.choose_spec.2 (m2.trans hC1) (m2.trans hC2) t2 hgapSS)
       ?_ ?_ ?_)
@@ -475,18 +477,18 @@ private theorem mapExistsAnd_P6HB {α : Type} {P Q R : α → Prop}
     (h : ∃ a, P a ∧ Q a) (f : ∀ a, Q a → R a) : ∃ a, P a ∧ R a :=
   ⟨h.choose, h.choose_spec.1, f h.choose h.choose_spec.2⟩
 
-theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
+theorem canonicalLateCore_of_normalizedS_plus_hbd :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime →
       (hgapSS : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
@@ -554,7 +556,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -638,7 +640,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
                   C * ((Kh n).event j').incoming.flow.scalar v w)) →
       (hgapF : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -714,7 +716,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -850,7 +852,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
       ∀ {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0},
       (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -858,23 +860,23 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε) →
       (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) →
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk)) →
       (htrans : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
-        ∀ D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+        ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
         (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁) →
       (hseedFP : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -899,7 +901,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old))) →
       (hcen : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -923,7 +925,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
           Subtype.val '' riemannianClosedBallOf (I := ThreeModel) (H.event i).terminal.metric
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old)) →
-        ∀ (D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
+        ∀ (D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
         ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) H.horizon) (z : (H.stageAt t).Carrier),
           (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed ≤ t) (hvt : t ≤ Tn),
           riemannianEDistOf (H.stageMetric (H.activeStage t) t)
@@ -936,7 +938,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
       (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -970,7 +972,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
         (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) → (∀ k : ℕ, (k : ℝ) + 1 < R k) → False) →
       (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -980,7 +982,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -996,7 +998,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
       (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -1029,8 +1031,8 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).horizon) → False) →
-      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
-  obtain ⟨epsW, hepsW, hH⟩ := canonicalLateCore_of_normalizedS_plus_P6HB.{u}
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
+  obtain ⟨epsW, hepsW, hH⟩ := canonicalLateCore_of_normalizedS_plus.{u}
   refine ⟨epsW, hepsW, fun ε hε hsm hεW hεX hεN hεc => ?_⟩
   obtain ⟨C, hC, gH⟩ := hH ε hε hsm hεW hεX hεN hεc
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
@@ -1038,7 +1040,7 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
     hseedFP hcen hrerunE8 hlocH hrerunF8
   exact gH (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     hC1 hC2 hCt hanti hcan hder hgapSS hgapF
-    (hbd_P6HB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+    (hbd (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
       (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := η₁)
       (C1₁ := C1₁) (C2₁ := C2₁) (kk := kk) (Ctime₁ := Ctime₁)
       hcapWL hfoot htrans hseedFP hcen hrerunE8 hlocH hrerunF8)

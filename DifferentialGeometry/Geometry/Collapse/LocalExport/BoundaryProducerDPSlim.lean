@@ -22,12 +22,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem exists_boundarySlimTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
+theorem exists_boundarySlimTable {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
-    (hsgC : sg < Γ ^ 3 / (125 * (sgpGraphBound + 2 * bmConst_BAUGC)))
+    (hsgC : sg < Γ ^ 3 / (125 * (sgpGraphBound + 2 * bmConst)))
     (heg : 0 < eg) (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) :
     ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 → ∀ Δ : ℝ, 1200 ≤ Δ →
     ∃ θs : ℝ, 0 < θs ∧ θs < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -44,12 +44,12 @@ theorem exists_boundarySlimTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
       0 < ζ → ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
       εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-      0 ≤ θ → 16 * bmConst_BAUGC * θ ≤ eg →
-      S.SeparatedCollarZero_BIF →
-      ∃ R : BoundaryStageReferences_BIF (actualSlotsV2_BAUGD S) 2 ℝ S.slimEta_BIF
-        S.slimRow_BIF, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+      0 ≤ θ → 16 * bmConst * θ ≤ eg →
+      S.SeparatedCollarZero →
+      ∃ R : BoundaryStageReferences (actualSlots S) 2 ℝ S.slimEta
+        S.slimRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
   intro β₂ hβ₂ hβ₂1 Δ hΔ
-  have hport := port_slim_interior_table_transfer_BPS hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
+  have hport := port_slim_interior_table_transfer hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, h⟩ := hport
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨θs, hθs, hθs1, Lc, min η₀ (1 / (2 * (1000000 * Δ))), hLc,
@@ -73,11 +73,11 @@ theorem exists_boundarySlimTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
   have hσs1 : σs ≤ 1 := by
     have hθs2 : θs ^ 2 < 1 := by nlinarith only [hθs, hθs1]
     exact (hσsθ.trans_le (div_le_self (sq_nonneg θs) (by norm_num))).le.trans hθs2.le
-  exact S.exists_boundarySlimSpec_of_port_BAUGC hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ
+  exact S.exists_boundarySlimSpec_of_port hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ
     (by linarith only [hΔ]) hμ hτ
     hΔΛ hV hβ1 hb he hΛΔ' hreq hσs.le hσs1 hθ h16 hsep
     (h S hΛ hμ hτ hΛΔ he40 hT hΛz hβ2 (hβ1η.trans (min_le_left _ _)) hLcL hσs hσsθ hvs hζ hζθ hζΔ
       hεr hεr0 hΔ0' hΔΛ hV hβ1 hb he hsep)
-    (port_slim_cloud_scale_BAUGP Δ hΔ S hΛ hμ hτ hΛΔ he40 hT hΛz hΔ0' hΔΛ hV hβ1 hb he hsep)
+    (port_slim_cloud_scale Δ hΔ S hΛ hμ hτ hΛΔ he40 hT hΛz hΔ0' hΔΛ hV hβ1 hb he hsep)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-structure EmbeddedFacePartition_BCF (Y : Type*) [TopologicalSpace Y] where
+structure EmbeddedFacePartition (Y : Type*) [TopologicalSpace Y] where
   diskCount : ℕ
   pieceCount : ℕ
   disk : Fin diskCount → Set Y
@@ -32,9 +32,9 @@ structure EmbeddedFacePartition_BCF (Y : Type*) [TopologicalSpace Y] where
   circle_base : ∀ j, (Finset.univ.filter (fun i => side i = j)).card = 0 →
     ∃ p : piece j → Circle, Continuous p ∧ IsOpenMap p
 
-namespace EmbeddedFacePartition_BCF
+namespace EmbeddedFacePartition
 
-variable {Y : Type*} [TopologicalSpace Y] (P : EmbeddedFacePartition_BCF Y)
+variable {Y : Type*} [TopologicalSpace Y] (P : Surface.EmbeddedFacePartition Y)
 
 theorem pieceCount_eq_one_and_diskCount [ConnectedSpace Y] :
     P.pieceCount = 1 ∧ (P.diskCount = 0 ∨ P.diskCount = 2) := by
@@ -73,6 +73,6 @@ theorem exists_piece_eq_univ_of_torus (φ : Y ≃ₜ Circle × Circle) : ∃ j, 
   have : ConnectedSpace Y := φ.symm.surjective.connectedSpace φ.symm.continuous
   exact P.exists_piece_eq_univ_of_diskCount_eq_zero (P.diskCount_eq_zero_of_torus φ)
 
-end EmbeddedFacePartition_BCF
+end EmbeddedFacePartition
 
 end DifferentialGeometry.Topology.Surface

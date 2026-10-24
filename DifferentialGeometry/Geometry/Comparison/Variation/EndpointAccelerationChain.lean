@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms

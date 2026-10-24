@@ -71,7 +71,7 @@ private theorem sheet_flux_from_harmonic_reparametrization
     exact DifferentialGeometry.Geometry.inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
       (openHalfDisk p r) g U F ψ hU hψ hmaps hbij hFinterior hiFinterior
       heq hconf htension z
-  exact integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
+  exact integral_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hiF hFinterior hmean Y hY havoid
 
 private theorem uniqueMDiffOn_closed_halfdisk {r : ℝ} (hr : 0 < r) :

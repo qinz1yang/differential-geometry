@@ -8,6 +8,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Coordin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoordinateConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
 import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
 
 set_option autoImplicit false
 
@@ -20,32 +23,6 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Topology Manifold ContDiff BigOperators
-
-private theorem abs_sub_sum_three_le
-    {J : Type*} [Fintype J] (c f g : J → J → J → ℝ) {A : ℝ}
-    (h : ∀ i j k, |f i j k - g i j k| ≤ A) :
-    |(∑ i, ∑ j, ∑ k, c i j k * f i j k) -
-      (∑ i, ∑ j, ∑ k, c i j k * g i j k)| ≤
-      (∑ i, ∑ j, ∑ k, |c i j k|) * A := by
-  simp only [← Finset.sum_sub_distrib, ← mul_sub]
-  calc
-    |∑ i, ∑ j, ∑ k, c i j k * (f i j k - g i j k)|
-        ≤ ∑ i, ∑ j, ∑ k, |c i j k * (f i j k - g i j k)| := by
-      apply (Finset.abs_sum_le_sum_abs _ _).trans
-      apply Finset.sum_le_sum
-      intro i _
-      apply (Finset.abs_sum_le_sum_abs _ _).trans
-      exact Finset.sum_le_sum fun j _ => Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i, ∑ j, ∑ k, |c i j k| * A := by
-      apply Finset.sum_le_sum
-      intro i _
-      apply Finset.sum_le_sum
-      intro j _
-      apply Finset.sum_le_sum
-      intro k _
-      rw [abs_mul]
-      exact mul_le_mul_of_nonneg_left (h i j k) (abs_nonneg _)
-    _ = _ := by simp_rw [Finset.sum_mul]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -100,7 +77,7 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_right_endpoint
     (C := (∑ p, ∑ q, ∑ r, |c p q r|) * C) hab
   intro s hs t ht y hy
   rw [Real.dist_eq, hbridge s y hy, hbridge t y hy]
-  exact (abs_sub_sum_three_le c
+  exact (DifferentialGeometry.Analysis.abs_sum_sub_sum_le_of_abs_sub_le c
     (fun p q r => γ s ((extChartAt I α).symm y) q p r)
     (fun p q r => γ t ((extChartAt I α).symm y) q p r)
     (fun p q r => hLip s hs t ht _ (hUK hy) q p r)).trans_eq (mul_assoc _ _ _).symm
@@ -237,7 +214,7 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
     exact HasDerivAt.fun_sum fun p _ => HasDerivAt.fun_sum fun q _ =>
       HasDerivAt.fun_sum fun r _ => (hd t ht _ (hUK hy) q p r).const_mul (c p q r)
   · intro t ht y hy
-    have h := abs_sub_sum_three_le c
+    have h := DifferentialGeometry.Analysis.abs_sum_sub_sum_le_of_abs_sub_le c
       (fun p q r => d t ((extChartAt I α).symm y) q p r) (fun _ _ _ => 0)
       (fun p q r => by simpa only [sub_zero] using hb t ht _ (hUK hy) q p r)
     simpa only [D, L, mul_zero, Finset.sum_const_zero, sub_zero, Real.norm_eq_abs,

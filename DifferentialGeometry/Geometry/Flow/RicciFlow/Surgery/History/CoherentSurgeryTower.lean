@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -59,7 +60,7 @@ theorem general_retained_core_tower_control (P : OrientedThreeStage.{u}) (g : P.
 
 theorem general_retained_core_tower_geometry (P : OrientedThreeStage.{u}) (g : P.Metric)
     (n : ℕ) (i : Fin ((general_retained_core_tower P g).history n).eventCount) :
-    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry
       (((general_retained_core_tower P g).history n).coreEvent i).toMetricCutCapEvent :=
   controlled_event_geometry _ (general_retained_core_tower_control P g n i)
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section
@@ -215,7 +217,7 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
         have hwk : w < k := hw.2.trans_lt hdk
         have hsq := (sq_lt_sq₀ (ha.le.trans hw.1) (ha.le.trans hak)).mpr hwk
         exact ⟨by linarith only [(hclock k ⟨hak, le_rfl⟩).1, hsq], (hclock w hww).2⟩
-      have hlocal := H.lowerSemicontinuousOn_regularizedCost_clock_past_endpoint
+      have hlocal := H.lowerSemicontinuousOn_regularizedCost
         first last hle T B a d ha had hupper hstrict
         (hrestrict d ⟨had, hdk.le⟩) x (z.1.val, z.2) ⟨⟨z.1.property.1, hvd.le⟩, mem_univ _⟩
         bound hbound

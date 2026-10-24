@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmers
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem trim_collar_of_HC_clauses_MR1
+theorem trim_collar_of_HC_clauses
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -30,10 +31,10 @@ theorem trim_collar_of_HC_clauses_MR1
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -59,10 +60,10 @@ theorem trim_collar_of_HC_clauses_MR1
         ∃ m : ℕ, ∀ p : (postStage F.observation t).Carrier,
           ((ι.comp q) ⁻¹' {p}).Finite ∧ ((ι.comp q) ⁻¹' {p}).ncard ≤ m) := by
   intro U δ hδ hU G ι γU q hsm hMor hbd hneg
-  obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses_KP t a ha ρ hρ hcvx γU q hsm hMor hbd
+  obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd
   obtain ⟨hQι, hrank⟩ := hall Q hQ
   have hγzero : ∀ θ : loopCircle, ρ (γU θ : (postStage F.observation t).Carrier) = 0 :=
-    fun θ => boundary_zero_of_weak_trace_KP
+    fun θ => boundary_zero_of_weak_trace
       (fun x : U => ρ (x : (postStage F.observation t).Carrier)) hMor.trace hbd θ
   have hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γU θ := by
     intro z hz θ hqz
@@ -75,17 +76,17 @@ theorem trim_collar_of_HC_clauses_MR1
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := fun z hz => (hrank z hz).1
   have hrankA : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (Subtype.val ∘ Q) z) := fun z hz => (hrank z hz).2
-  have hsingle := hQ.boundary_singleton_MR1 hsm hMor.trace
+  have hsingle := hQ.boundary_singleton hsm hMor.trace
     (fun z hz => hrankU z (Metric.sphere_subset_closedBall hz)) hsep
   refine ⟨?_, ?_⟩
   · obtain ⟨ρ₀, hρ₀, hρ₀1, hcol, htrim, hε, hm⟩ :=
-      lemma_R1_MR1 hMor hsm hQ hrankU hsep
+      exists_collar_trim_radius hMor hsm hQ hrankU hsep
     exact ⟨ρ₀, hρ₀, hρ₀1, hcol, htrim, hε, hm⟩
   · have hsingleA : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → ∀ w, (ι.comp q) w = (ι.comp q) z → w = z :=
       fun z hz w hw => hsingle z hz w (Subtype.val_injective hw)
-    obtain ⟨ρ₀, hρ₀, hρ₀1, hcol⟩ := hQι.exists_singleton_collar_MR1 hsingleA hrankA
-    exact ⟨ρ₀, hρ₀, hρ₀1, hcol, hQι.collision_separation_MR1 hrankA,
-      hQι.fiber_card_le_MR1 hrankA⟩
+    obtain ⟨ρ₀, hρ₀, hρ₀1, hcol⟩ := hQι.exists_singleton_collar hsingleA hrankA
+    exact ⟨ρ₀, hρ₀, hρ₀1, hcol, hQι.collision_separation hrankA,
+      hQι.fiber_card_le hrankA⟩
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}

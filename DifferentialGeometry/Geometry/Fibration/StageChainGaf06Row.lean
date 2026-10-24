@@ -26,7 +26,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
 theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
@@ -51,7 +51,7 @@ theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
         blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero i)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p) →
-      ‖(axisCoordCLM_BAS.comp (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero =>
+      ‖(axisCoordCLM.comp (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero =>
           ℝ²) (cgpMarkerTag P.toLocalChartFamily P.zero i)))
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p)‖ ≤
         4 * ℓ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -60,7 +60,7 @@ theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
       0 < cgpMarkerCutoff P.toLocalChartFamily i p ∧
         p ∈ ball (cgpMarkerCentre P.toLocalChartFamily i)
           (cgpMarkerDomain P.toLocalChartFamily i * ρ (cgpMarkerCentre P.toLocalChartFamily i)) ∧
-        ‖axisCoordCLM_BAS
+        ‖axisCoordCLM
           (cgpCoord P.toLocalChartFamily P.zero (cgpMarkerTag P.toLocalChartFamily P.zero i) p)‖ <
           401 / 100 * ℓ) ∧
     (∀ (j : P.toLocalChartFamily.circle.finite_centres.toFinset) (p : X), ∀ t ∈ Icc (0 : ℝ) 1,
@@ -76,7 +76,7 @@ theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     (∀ (j : P.toLocalChartFamily.slim.finite_centres.toFinset) (p : X), ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ j.1 < gafSlimMarker P.toLocalChartFamily P.zero j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p) →
-      ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p)‖ ≤
         4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p) →
@@ -87,17 +87,17 @@ theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     ∀ (j : P.toLocalChartFamily.edge.finite_centres.toFinset) (p : X), ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ j.1 < gafEdgeMarker P.toLocalChartFamily P.zero j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p) →
-      ‖(axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p)‖ ≤
         4 * Δ * gafEdgeMarker P.toLocalChartFamily P.zero j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • C.toChain.E p) →
       0 < P.toLocalChartFamily.edge.cutoff j.1 p ∧ p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.toLocalChartFamily.edge.coord j.1 p| < 401 / 100 * Δ :=
-  ⟨fun _ hℓ i => C.toChain.gaf06_G47 C.c_two_lt hℓ i,
-    fun _ hℓ i => C.toChain.gaf06_axis_GAFD C.c_two_lt hℓ i,
-    fun j => C.toChain.gaf06_circle_G47 C.c_two_lt j,
-    fun j => C.toChain.gaf06_slim_axis_GAFD C.c_two_lt j,
-    fun j => C.toChain.gaf06_edge_axis_GAFD C.c_two_lt j⟩
+  ⟨fun _ hℓ i => C.toChain.coordinate_lt_of_ratio_on_segment C.c_two_lt hℓ i,
+    fun _ hℓ i => C.toChain.axis_coordinate_lt_of_ratio_on_segment C.c_two_lt hℓ i,
+    fun j => C.toChain.circle C.c_two_lt j,
+    fun j => C.toChain.slim_axis C.c_two_lt j,
+    fun j => C.toChain.edge_axis C.c_two_lt j⟩
 
 end Gaf02ChainEJA
 

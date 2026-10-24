@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointFrames
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteTraceEnergy
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

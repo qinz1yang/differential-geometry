@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -9,33 +10,33 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def deepenTruncationOf_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
+def deepenTruncationOf {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {b : ℝ} (hb : 2 ≤ b) : HyperbolicTruncation H :=
-  deepenTruncation_CPA2 T (isClosed_range_cuspMap_CPA2 T) hb
+  deepenTruncation T (isClosed_range_cuspMap T) hb
 
 open DifferentialGeometry.RicciFlow.LongTime in
-def deepExteriorOf_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def deepExteriorOf {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) : PersistentCuspExterior cores :=
-  deepExterior_CPA2 E (fun i q => isClosed_range_cuspMap_CPA2 (E.truncation i) q) hb
+  deepExterior E (fun i q => isClosed_range_cuspMap (E.truncation i) q) hb
 
 open DifferentialGeometry.RicciFlow.LongTime in
-theorem exists_short_meridian_deepExteriorOf_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_short_meridian_deepExteriorOf {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores) (i : Fin cores.count) (q : Fin (E.truncation i).count) :
     ∃ (b : ℝ) (hb : 2 ≤ b) (loop : freeLoop Torus),
-      E.start ≤ (deepExteriorOf_CPA2 E hb).start ∧
+      E.start ≤ (deepExteriorOf E hb).start ∧
       _root_.Topology.IsEmbedding loop ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
       DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
-        (((deepExteriorOf_CPA2 E hb).truncation i).cusp q).torusMetric (loopLift loop) ∧
+        (((deepExteriorOf E hb).truncation i).cusp q).torusMetric (loopLift loop) ∧
       (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
       ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
         let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1;
-        (((deepExteriorOf_CPA2 E hb).truncation i).cusp q).torusMetric.inner
+        (((deepExteriorOf E hb).truncation i).cusp q).torusMetric.inner
           (loopLift loop s) v v ≤ L ^ 2 :=
-  exists_short_meridian_deepExterior_CPA2 E
-    (fun i q => isClosed_range_cuspMap_CPA2 (E.truncation i) q) i q
+  exists_short_meridian_deepExterior E
+    (fun i q => isClosed_range_cuspMap (E.truncation i) q) i q
 
 end DifferentialGeometry.RicciFlow.LongTime

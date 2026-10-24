@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciRHS
 import DifferentialGeometry.Geometry.Metric.ConeChart.Coordinates
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

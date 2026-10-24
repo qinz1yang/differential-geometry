@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -41,7 +41,7 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_arcProduct_decArc_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_arcProduct_decArc (dec : BoundaryDecompositionV2b C.toChain)
     (k : Fin dec.slim.arcCount) :
     (∃ m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → W.Carrier,
       ContMDiff ((𝓡 2).prod (𝓡∂ 1)) W.model ∞ m ∧ Injective m ∧
@@ -59,8 +59,8 @@ theorem exists_arcProduct_decArc_OBDd (dec : BoundaryActualDecompositionV2b C.to
         C.toChain.stageMap 2 ⁻¹' (dec.slim.arc k '' Icc 0 1) ∧
       ∀ b, range (fun z => m (z, iccEnd b)) =
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {dec.slim.arc k (iccEnd b)}) := by
-  obtain ⟨P, hP⟩ := C.exists_slimSubmersion_OBDd dec
-  exact C.exists_arcProduct_OBDd dec P hP
+  obtain ⟨P, hP⟩ := C.exists_slimSubmersion dec
+  exact C.exists_arcProduct dec P hP
     { toFun := dec.slim.arc k
       smooth := dec.slim.arc_smooth k
       injOn := dec.slim.arc_injOn k

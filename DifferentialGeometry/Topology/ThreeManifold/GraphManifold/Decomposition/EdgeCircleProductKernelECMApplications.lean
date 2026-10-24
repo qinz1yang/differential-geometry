@@ -12,13 +12,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsKernelApp_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsKernelApp : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothKernelApp_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothKernelApp : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-theorem nonempty_solidTorus_of_product_kernel_ECM {M : Type u} [TopologicalSpace M]
+theorem nonempty_solidTorus_of_product_kernel {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
     [ConnectedSpace M] (oM : ManifoldOrientation (𝓡∂ 3) M 3) {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
@@ -32,7 +32,7 @@ theorem nonempty_solidTorus_of_product_kernel_ECM {M : Type u} [TopologicalSpace
     (fibre : ClosedCell 2 → M) (hfibre_sm : ContMDiff (𝓡∂ 2) (𝓡∂ 3) ∞ fibre)
     (hφ : IsSmoothEmbedding (𝓡∂ 2) J' ∞ (ι ∘ fibre)) (hrange : range fibre = p ⁻¹' {1}) :
     Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯ M) := by
-  obtain ⟨T, -⟩ := edge_circle_product_kernel_ECM oM ι hι p hp hsub hbd fibre hfibre_sm hφ hrange
+  obtain ⟨T, -⟩ := edge_circle_product_kernel oM ι hι p hp hsub hbd fibre hfibre_sm hφ hrange
   exact ⟨(solidTorusDiscCircle.{u}.trans
     ((closedCellUnitDiscDiffeomorph.{u}.symm).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))).trans
       T⟩

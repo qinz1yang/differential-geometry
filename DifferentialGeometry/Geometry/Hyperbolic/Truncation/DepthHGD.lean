@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-theorem range_inclusion_eq_of_compl_tail_HGD {H : FiniteVolumeHyperbolicModel.{u}}
+theorem range_inclusion_eq_of_compl_tail {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr₀ Tr : HyperbolicTruncation H) {S : ℝ} (hS : 0 ≤ S)
     (h : (range Tr.inclusion)ᶜ =
       ⋃ i, Tr₀.cuspMap i '' {p : CuspHalfSpace | S < p.2.val 0}) :
@@ -48,16 +48,16 @@ theorem range_inclusion_eq_of_compl_tail_HGD {H : FiniteVolumeHyperbolicModel.{u
       subst hpq
       linarith
 
-theorem exists_truncation_depth_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem exists_truncation_depth (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ Tr₀ : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       Tr.count = Tr₀.count ∧
       (range Tr.inclusion)ᶜ = ⋃ i, Tr₀.cuspMap i '' {p : CuspHalfSpace | S < p.2.val 0} ∧
       range Tr.inclusion =
         range Tr₀.inclusion ∪ ⋃ i, Tr₀.cuspMap i '' {p : CuspHalfSpace | p.2.val 0 ≤ S} := by
-  obtain ⟨Tr₀, hT⟩ := exists_depth_tower_HGD H
+  obtain ⟨Tr₀, hT⟩ := exists_depth_tower H
   refine ⟨Tr₀, fun S hS => ?_⟩
   obtain ⟨Tr, hTr⟩ := hT S hS
-  refine ⟨Tr, ?_, hTr, range_inclusion_eq_of_compl_tail_HGD Tr₀ Tr hS hTr⟩
+  refine ⟨Tr, ?_, hTr, range_inclusion_eq_of_compl_tail Tr₀ Tr hS hTr⟩
   have h := Tr.endCount_eq_count.symm.trans Tr₀.endCount_eq_count
   exact_mod_cast h
 

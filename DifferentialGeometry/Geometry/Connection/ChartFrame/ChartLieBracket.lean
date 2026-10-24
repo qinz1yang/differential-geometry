@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
 noncomputable section

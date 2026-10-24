@@ -1,5 +1,16 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdUL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThresholdUL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThresholdUL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterClosedThresholdUL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.GraphManifold
+import DifferentialGeometry.Geometry.Collapse.Parameters
+import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Thurston.Atlas
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 
@@ -23,7 +34,7 @@ theorem exists_closed_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have _ := hA
   exact exists_closed_graph_threshold_disj_of_finite_scales_disj
-    (a02_closed_univ_UL.{u} K hK A)
+    (a02_closed_univ.{u} K hK A)
 
 theorem exists_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder ≤ K)
     (A : ℝ → ℝ) (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -36,6 +47,6 @@ theorem exists_graph_threshold_disj (K : ℕ) (hK : staticDerivativeOrder ≤ K)
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   exists_graph_threshold_disj_of_closed_disj (exists_closed_graph_threshold_disj K hK A hA)
-    (a01_boundary_univ_UL.{u} K hK A hA)
+    (a01_boundary_univ.{u} K hK A hA)
 
 end DifferentialGeometry.Geometry.Collapse

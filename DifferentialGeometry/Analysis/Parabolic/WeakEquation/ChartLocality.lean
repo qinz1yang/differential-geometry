@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
 import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
+import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
 
 noncomputable section
 
@@ -29,26 +30,25 @@ private theorem tsupport_time_spatial_derivative_subset
     (A : ∀ z : ℝ × M, (TangentSpace I z.2 →L[ℝ] ℝ) →L[ℝ] ℝ) (t : ℝ) :
     tsupport (fun x => w (t, x) * deriv (fun r => f (r, x)) t +
       A (t, x) (mvfderiv I (fun y => f (t, y)) x)) ⊆ K := by
-  apply closure_minimal _ hK
-  intro x hx
-  by_contra hxK
-  have hz (r : ℝ) : f (r, x) = 0 :=
-    Function.notMem_support.mp (fun hf => hxK (hfK r hf))
-  have ht : (fun r => f (r, x)) = fun _ => (0 : ℝ) := funext hz
-  have heq : (fun y => f (t, y)) =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) := by
-    filter_upwards [hK.isOpen_compl.mem_nhds hxK] with y hy
-    exact Function.notMem_support.mp (fun hf => hy (hfK t hf))
-  have hd : mvfderiv I (fun y => f (t, y)) x = 0 := by
-    have hmf := heq.mfderiv_eq (I := I) (I' := 𝓘(ℝ))
-    simp only [mfderiv_const] at hmf
-    rw [mvfderiv, hmf]
-    ext v
-    change NormedSpace.fromTangentSpace (𝕜 := ℝ) (f (t, x)) 0 = 0
-    exact map_zero _
-  apply hx
-  change w (t, x) * deriv (fun r => f (r, x)) t +
-    A (t, x) (mvfderiv I (fun y => f (t, y)) x) = 0
-  rw [ht, deriv_const, hd, map_zero, mul_zero, add_zero]
+  let L : ℝ × M → ℝ := fun z => w z * deriv (fun r => f (r, z.2)) z.1 +
+    A z (mvfderiv I (fun y => f (z.1, y)) z.2)
+  have hgen : tsupport L ⊆ tsupport f :=
+    DifferentialGeometry.Analysis.Calculus.tsupport_differentialOperator_subset_of_linearFunctional w f
+      (fun z φ => A z φ) (fun z => map_zero _)
+  have hslice : tsupport (fun x => L (t, x)) ⊆ Prod.snd '' tsupport L := by
+    intro x hx
+    refine ⟨(t, x), ?_, rfl⟩
+    exact tsupport_comp_subset_preimage (f := fun x : M => (t, x)) L
+      (continuous_const.prodMk continuous_id) hx
+  have hproj : Prod.snd '' tsupport f ⊆ K := by
+    have hsupp : Prod.snd '' Function.support f ⊆ K := by
+      rintro x ⟨z, hz, rfl⟩
+      exact hfK z.1 hz
+    calc
+      Prod.snd '' tsupport f ⊆ closure (Prod.snd '' Function.support f) :=
+        image_closure_subset_closure_image continuous_snd
+      _ ⊆ K := closure_minimal hsupp hK
+  exact hslice.trans ((Set.image_mono hgen).trans hproj)
 
 theorem integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
     (ρ : SmoothPartitionOfUnity M I M univ)

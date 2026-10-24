@@ -82,27 +82,27 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafCloud_first_radius_eq_CFSA
+theorem gafCloud_first_radius_eq
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z 0, cgpProjMap L Z (gafStageTags L Z 0) (sel x) = x)
     {x : BlockSpace (fun _ : CGPTag L Z => ℝ²)} (hx : x ∈ gafCloudEnlarged L Z 0) {p : X}
     (hp : (gafStageQ L Z 0).starProjection (cgpGlobalMap L Z p) = x) : ρ (sel x) = ρ p := by
   rw [gafStageQ_starProjection_globalMap] at hp
-  have huniv := cgpProjMap_univ_GAF L Z
+  have huniv := cgpProjMap_univ L Z
   have hp' : cgpGlobalMap L Z p = x := by
     rw [← huniv]
     exact hp
   have hs' : cgpGlobalMap L Z (sel x) = x := by
     rw [← huniv]
     exact hsel x hx
-  have hr := (fc04_first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
+  have hr := (first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
   have h1 := hr p
   have h2 := hr (sel x)
   rw [hp'] at h1
   rw [hs'] at h2
   linarith
 
-theorem gafCloud_radius_ineq_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem gafCloud_radius_ineq (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -118,14 +118,14 @@ theorem gafCloud_radius_ineq_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hρx := mul_nonneg hsg (hρ (sel x)).le
   have hd := dist_nonneg (x := x) (y := y)
   fin_cases st
-  · have huniv := cgpProjMap_univ_GAF L Z
+  · have huniv := cgpProjMap_univ L Z
     have hx' : cgpGlobalMap L Z (sel x) = x := by
       rw [← huniv]
       exact hsx
     have hy' : cgpGlobalMap L Z (sel y) = y := by
       rw [← huniv]
       exact hsy
-    obtain ⟨hr, hlip, -⟩ := fc04_first_cloud_scale L Z (L' := 0) (sg := sg) hsg (by norm_num)
+    obtain ⟨hr, hlip, -⟩ := first_cloud_scale L Z (L' := 0) (sg := sg) hsg (by norm_num)
     have h1 := hlip y x
     rw [← hx', ← hy', hr, hr, hx', hy'] at h1
     have h2 : sg * dist y x ≤ 2 * dist x y := by
@@ -134,20 +134,20 @@ theorem gafCloud_radius_ineq_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     linarith
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hxe
     have hy8 : y ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hye
-    have h := (fc27_edge_cloud_scale L Z hΔ hΛ hsmall).2.2.1 sg hsg hsg2 (sel x) (sel y)
+    have h := (edge_cloud_scale L Z hΔ hΛ hsmall).2.2.1 sg hsg hsg2 (sel x) (sel y)
       (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) (sel y) = y from hsy]; exact hy8)
     rwa [show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx,
       show cgpProjMap L Z (cgpQ2Tags L Z) (sel y) = y from hsy] at h
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hxe
     have hy8 : y ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hye
-    have h := (fc27_slim_cloud_scale L Z hΔ hΛ hsmall).2.2.1 sg hsg hsg2 (sel x) (sel y)
+    have h := (slim_cloud_scale L Z hΔ hΛ hsmall).2.2.1 sg hsg hsg2 (sel x) (sel y)
       (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) (sel y) = y from hsy]; exact hy8)
     rwa [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx,
       show cgpProjMap L Z (cgpQ3Tags L Z) (sel y) = y from hsy] at h
 
-theorem cfs16_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem cloud_tube_row (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {sg : ℝ} (hsg : 0 < sg) (p : X) (x : BlockSpace (fun _ : CGPTag L Z => ℝ²))
@@ -162,13 +162,13 @@ theorem cfs16_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000
         ball x (sg * ρ (sel x)) ⊆ ⋃ x' ∈ gafCloud L Z st, ball x' (sg * ρ (sel x')) ∧
         segment ℝ x ((gafStageQ L Z st).starProjection (f p)) ⊆ ball x (sg * ρ (sel x)) := by
   have hΔ0 : 0 ≤ Δ := by linarith
-  have hratio := gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel x hx p hpx
+  have hratio := gafCloud_preimage_ratio_two L Z hΔ hΛ hsmall st sel hsel x hx p hpx
   have hρp := hρ p
   have hρx : 0 < ρ (sel x) := by linarith [hratio.1]
   have hr : 0 < sg * ρ (sel x) := mul_pos hsg hρx
   refine ⟨by nlinarith [hratio.1], by nlinarith [hratio.2], fun h0 => ?_, ?_⟩
   · subst h0
-    rw [gafCloud_first_radius_eq_CFSA L Z sel hsel (gafCloud_subset_enlarged L Z hΔ0 0 hx) hpx]
+    rw [gafCloud_first_radius_eq L Z sel hsel (gafCloud_subset_enlarged L Z hΔ0 0 hx) hpx]
   intro f e he hf
   have hyx : ‖(gafStageQ L Z st).starProjection (f p) - x‖ ≤ sg * ρ (sel x) / 2 := by
     have heq : (gafStageQ L Z st).starProjection (f p) - x =
@@ -196,7 +196,7 @@ local instance instMetricNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -205,7 +205,7 @@ local instance instChartedNC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -214,16 +214,16 @@ local instance instMetricCC14T_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs05_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem cloud_inputs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -243,19 +243,19 @@ theorem cfs05_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     have h1 : 128 * (640 : ℝ)⁻¹ * sg ≤ 128 * (640 : ℝ)⁻¹ * (1 / 2) :=
       mul_le_mul_of_nonneg_left hsg2 (by norm_num)
     linarith [show 128 * (640 : ℝ)⁻¹ * (1 / 2) = 1 / 10 by norm_num]
-  have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel
+  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel
     (by norm_num : (0 : ℝ) < 640) hsg hmo
-  exact ⟨hin.1, hin.2.1, hin.2.2.1, gafCloud_radius_ineq_CFSA P.toLocalChartFamily P.zero
+  exact ⟨hin.1, hin.2.1, hin.2.2.1, gafCloud_radius_ineq P.toLocalChartFamily P.zero
     (hρ := hρ) hΔ hΛ hsmall st sel hsel hsg.le hsg2⟩
 
-theorem cfs05_actual_cover_CFSA (st : Fin 3) :
+theorem cloud_cover (st : Fin 3) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
@@ -282,7 +282,7 @@ theorem cfs05_actual_cover_CFSA (st : Fin 3) :
   refine ⟨δ₀, hδ₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsg2 plane hdim δc hδc hδcd hcloud
-  have hin := cfs05_actual_inputs_CFSA P hΛ hΔ hμ hτ he hLΛ st sel hsel hsg hsg2
+  have hin := cloud_inputs P hΛ hΔ hμ hτ he hLΛ st sel hsel hsg hsg2
   have h3 := hin.2.2.1
   obtain ⟨rmin, h3'⟩ := h3
   obtain ⟨R, h3''⟩ := h3'

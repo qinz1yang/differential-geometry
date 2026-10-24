@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Bundle.Orientation.CompatibleSection
+import DifferentialGeometry.Topology.VectorBundle.Orientation.CompatibleSection
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph

@@ -1,4 +1,22 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR54
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowLFR52Applications
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Topology.Attachment.Defs
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+import DifferentialGeometry.Topology.VectorBundle.Homotopy
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
 
 set_option autoImplicit false
 
@@ -20,10 +38,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-local instance ballChartsBd_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsBd : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothBd_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothBd : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 section Boundary
@@ -97,7 +115,7 @@ theorem nonempty_homeomorph_unitSphere_of_unit_map [T2Space (TotalSpace F V)] {X
 
 end Boundary
 
-theorem lfr54_discCore_types_with_boundary :
+theorem discCore_types_with_boundary :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
@@ -166,7 +184,7 @@ theorem lfr54_discCore_types_with_boundary :
           {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
         ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
         Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ T2))) := by
-  obtain ⟨hP, hC, -, -⟩ := lfr54_classified_finite_zero_packet.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
+  obtain ⟨hP, hC, -, -⟩ := classified_finite_zero_packet.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
   refine ⟨?_, ?_, ?_⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT
     let csCore_LFR54ROW := discCoreChartedSpace e hd T hT
@@ -236,7 +254,7 @@ theorem lfr54_discCore_types_with_boundary :
   · intro F _ _ _ B _ _ _ V _ _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ _ hd oN n hn k hK e hLC77 T hT
     let contMetric_LFR54ROW : IsContinuousRiemannianBundle F V :=
       RankOneQuotient.isContinuousRiemannianBundle_of_contMDiff (EB := E2)
-    rcases lfr52_lc77_surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77 with
+    rcases surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77 with
       ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
     · left
       refine ⟨exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj

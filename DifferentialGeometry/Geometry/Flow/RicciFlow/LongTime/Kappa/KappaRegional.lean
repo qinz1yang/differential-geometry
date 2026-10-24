@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def RegionalKappa_C11Q3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+def RegionalKappa (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (U : Set (K.stage j.castSucc).Carrier) (a t ρ κ : ℝ) : Prop :=
   ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
     K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -26,9 +27,9 @@ def RegionalKappa_C11Q3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)
 
-theorem regionalKappa_of_window_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
-    (hW : LocalKappaWindowAt_P6B F (fun _ => 0) A κ) :
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
     ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
       T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
@@ -45,7 +46,7 @@ theorem regionalKappa_of_window_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric
             riemannianEDistOf (H.stageMetric (H.activeStage τ) τ)
               (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
                 (H.activeStage_mono hvt)) zz < ENNReal.ofReal (A * r)) →
-        RegionalKappa_C11Q3 (F.tower.history n) j U a t ρ κ := by
+        RegionalKappa (F.tower.history n) j U a t ρ κ := by
   obtain ⟨T, hT, hK⟩ := hW
   refine ⟨T, hT, ?_⟩
   intro n H t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j U a t ρ ha ht hρ hU τ haτ hτt _ _

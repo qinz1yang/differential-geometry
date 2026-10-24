@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteConePackage
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

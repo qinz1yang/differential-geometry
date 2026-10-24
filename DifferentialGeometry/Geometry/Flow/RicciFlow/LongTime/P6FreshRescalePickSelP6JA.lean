@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -29,8 +30,8 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-theorem pickedCenterNeighborhood_of_hgood_freshOrig_P6JA
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterNeighborhood_of_hgood_freshOrig
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θ qthr ρ κ ℓ A r : ℝ} {Cgrad : ℝ≥0}
     (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
@@ -60,7 +61,7 @@ theorem pickedCenterNeighborhood_of_hgood_freshOrig_P6JA
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWS : PickedCenterWindowSeed_C11PT Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
+    (hWS : PickedCenterWindowSeed Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
       (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
            (σ n))
          ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -69,9 +70,9 @@ theorem pickedCenterNeighborhood_of_hgood_freshOrig_P6JA
         ENNReal.ofReal (L n / Real.sqrt (R n))))
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ind : ℕ → ℕ} {c : ℕ → ℝ} (hc : ∀ k, 0 < c k)
-    (hK : ∀ k, K k = (F.tower.history (ind k)).rescale_P6N (c k) (hc k))
+    (hK : ∀ k, K k = (F.tower.history (ind k)).rescale (c k) (hc k))
     {nr₀ : ℝ → ℝ} {Tf : ℝ}
-    (hsup : ∀ m, KappaSeedWindowFwd_C11PK nr₀ A κ Tf (F.tower.history m).toHistory)
+    (hsup : ∀ m, KappaSeedWindowFwd nr₀ A κ Tf (F.tower.history m).toHistory)
     (hTκ : Tf / c n ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
@@ -107,12 +108,12 @@ theorem pickedCenterNeighborhood_of_hgood_freshOrig_P6JA
             ENNReal.ofReal ℓ) →
         ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
           (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
-    PickedCenterNeighborhood_C11PT Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
+    PickedCenterNeighborhood Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
       (y n) := by
-  have hW : KappaSeedWindowFwd_C11PK (fun w => nr₀ (c n * w) / Real.sqrt (c n)) A κ (Tf / c n)
+  have hW : KappaSeedWindowFwd (fun w => nr₀ (c n * w) / Real.sqrt (c n)) A κ (Tf / c n)
       (K n).toHistory :=
-    (hK n).symm ▸ DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup ind c hc n
-  exact pickedCenterNeighborhood_of_hgood_fresh_P6PS hgood n hRn hDc hθ hℓ hLR hTL haS hq hC2 hdl O
+    (hK n).symm ▸ DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc n
+  exact pickedCenterNeighborhood_of_hgood_fresh hgood n hRn hDc hθ hℓ hLR hTL haS hq hC2 hdl O
     hO hWS hW hTκ htime hsmall hvol hnr hclock hwinF hρ hκ hdσ hRic
 
 end PerCenter

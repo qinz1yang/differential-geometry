@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 
 variable {M H Λ : Type*} [TopologicalSpace H] [Finite Λ]
 
-theorem circleBase_labels_BCF {f : M → H} {X Rc Bd M₂ : Set M} {B₀ : Set H} {F : Λ → Set M}
+theorem circleBase_labels {f : M → H} {X Rc Bd M₂ : Set M} {B₀ : Set H} {F : Λ → Set M}
     {V : Set M} (hRcM : Rc ⊆ M₂) (hRsat : ∀ q ∈ X, f q ∈ f '' Rc → q ∈ Rc)
     (hRcX : Rc ⊆ X) (hB : ∀ q ∈ X, f q ∈ B₀)
     (hdisj : ∀ ℓ ℓ', ℓ ≠ ℓ' → Disjoint (F ℓ ∩ M₂) (F ℓ' ∩ M₂)) (hFBd : ∀ ℓ, F ℓ ∩ M₂ ⊆ Bd)

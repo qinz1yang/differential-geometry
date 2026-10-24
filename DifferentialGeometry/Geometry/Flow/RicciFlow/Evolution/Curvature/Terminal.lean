@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

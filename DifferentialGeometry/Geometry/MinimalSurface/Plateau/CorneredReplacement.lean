@@ -14,15 +14,15 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem BilipschitzOn_R13.lipschitzOnWith {b : ℂ → ℂ} {S : Set ℂ} (hb : BilipschitzOn_R13 b S) :
+theorem BilipschitzOn.lipschitzOnWith {b : ℂ → ℂ} {S : Set ℂ} (hb : BilipschitzOn b S) :
     ∃ K : ℝ≥0, LipschitzOnWith K b S ∧
       ∀ x ∈ S, ∀ y ∈ S, dist x y ≤ K * dist (b x) (b y) := by
   obtain ⟨K, hK⟩ := hb
   exact ⟨K, LipschitzOnWith.of_dist_le_mul fun x hx y hy => (hK x hx y hy).1,
     fun x hx y hy => (hK x hx y hy).2⟩
 
-theorem BilipschitzOn_R13.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set ℂ}
-    (hb : BilipschitzOn_R13 b S) (hbij : BijOn b S T) :
+theorem BilipschitzOn.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set ℂ}
+    (hb : BilipschitzOn b S) (hbij : BijOn b S T) :
     ∃ K : ℝ≥0, LipschitzOnWith K b S ∧ LipschitzOnWith K (Function.invFunOn b S) T := by
   obtain ⟨K, hK⟩ := hb
   refine ⟨K, LipschitzOnWith.of_dist_le_mul fun x hx y hy => (hK x hx y hy).1,
@@ -32,7 +32,7 @@ theorem BilipschitzOn_R13.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set 
   have h := (hK _ hx' _ hy').2
   rwa [hbij.surjOn.rightInvOn_invFunOn hx, hbij.surjOn.rightInvOn_invFunOn hy] at h
 
-theorem image_interior_of_bijOn_frontier_R13 {B : ℂ → ℂ} {K₁ K₂ : Set ℂ}
+theorem image_interior_of_bijOn_frontier {B : ℂ → ℂ} {K₁ K₂ : Set ℂ}
     (hK₂ : IsClosed K₂) (hBK : BijOn B K₂ K₁)
     (hBfr : BijOn B (frontier K₂) (frontier K₁)) : B '' interior K₂ = interior K₁ := by
   rw [← self_sdiff_frontier K₂, ← self_sdiff_frontier K₁]
@@ -53,13 +53,13 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_bilipschitz_paired_replacement_R13
+theorem exists_bilipschitz_paired_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
     {K₁ K₂ : Set ℂ} (hK₂ : IsCompact K₂)
     (hinside₁ : K₁ ⊆ Metric.ball (0 : ℂ) 1) (hinside₂ : K₂ ⊆ Metric.ball (0 : ℂ) 1)
     (hnull₁ : volume (frontier K₁) = 0) (hnull₂ : volume (frontier K₂) = 0)
-    {B : ℂ → ℂ} (hB : BilipschitzOn_R13 B K₂) (hBK : BijOn B K₂ K₁)
+    {B : ℂ → ℂ} (hB : BilipschitzOn B K₂) (hBK : BijOn B K₂ K₁)
     (hBfr : BijOn B (frontier K₂) (frontier K₁))
     (hboundary : ∀ z ∈ frontier K₂, diskExtension u (B z) = diskExtension u z)
     {W : Set M} (huW : Set.range u ⊆ W) :
@@ -86,7 +86,7 @@ theorem exists_bilipschitz_paired_replacement_R13
     have h := hψLip (hBmaps hx) (hBmaps hy)
     rwa [hψB x hx, hψB y hy] at h
   have hBinterior : B '' interior K₂ = interior K₁ :=
-    image_interior_of_bijOn_frontier_R13 hK₂.isClosed hBK hBfr
+    image_interior_of_bijOn_frontier hK₂.isClosed hBK hBfr
   have hmatch : EqOn (U ∘ B) U (frontier K₂) := fun z hz => hboundary z hz
   obtain ⟨C, hC⟩ := hUext.lipschitz g
   have hULip : LipschitzWith C U := diskExtension_riemannian_lipschitz g hC

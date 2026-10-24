@@ -37,13 +37,13 @@ theorem chart_not_mem_ball (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 ≤ ‖v‖) (hv2 : ‖v‖ ≤ 2) :
     c v ∉ c '' Metric.ball 0 1 := by
   rw [chart_mem_image_iff hc hv2 (Metric.ball_subset_closedBall.trans
-    (Metric.closedBall_subset_closedBall (by norm_num)))]
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)))]
   exact fun h => absurd (mem_ball_zero_iff.mp h) (not_lt.mpr hv1)
 
 theorem chart_not_mem_closedBall (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 < ‖v‖) (hv2 : ‖v‖ ≤ 2) :
     c v ∉ c '' Metric.closedBall 0 1 := by
-  rw [chart_mem_image_iff hc hv2 (Metric.closedBall_subset_closedBall (by norm_num))]
+  rw [chart_mem_image_iff hc hv2 (_root_.Metric.closedBall_subset_closedBall (by norm_num))]
   exact fun h => absurd (mem_closedBall_zero_iff.mp h) (not_le.mpr hv1)
 
 theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
@@ -77,17 +77,17 @@ end ChartPoints
 
 section SphereIntervalPiece
 
-local instance closureSphereConnected_ASMNRM4 : ConnectedSpace ClosureSphere.{u} :=
+local instance closureSphereConnected : ConnectedSpace ClosureSphere.{u} :=
   have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
-local instance sphereIccCharts_ASMNRM4 :
+local instance sphereIccCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosureSphere.{u} × Icc (0 : ℝ) 1) :=
   DifferentialGeometry.Manifold.euclideanHalfSpaceProdChartedSpace _
 
-local instance sphereIccSmooth_ASMNRM4 :
+local instance sphereIccSmooth :
     IsManifold (𝓡∂ 3) ∞ (ClosureSphere.{u} × Icc (0 : ℝ) 1) :=
   DifferentialGeometry.Manifold.euclideanHalfSpaceProd_isManifold _
 
@@ -169,7 +169,7 @@ theorem isInteriorPoint_of_not_mem (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) 
   · exact h
   · exact absurd (image_mono Metric.sphere_subset_closedBall
       ((isBoundaryPoint_iff_mem_image_sphere c hf
-        ((Metric.closedBall_subset_closedBall (by norm_num)).trans hc) hr).mp h)) hq
+        ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc) hr).mp h)) hq
 
 theorem transfer_mem_interior (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
@@ -447,7 +447,7 @@ theorem injective_pushedMap : Injective (P.pushedMap f c η) := by
   intro q q' h
   have hm : ∀ q : P.Piece, chartPush c η (f q) ∈ range f := fun q =>
     mem_range_of_not_mem hr fun h' => chartPush_not_mem_ball hc hr hB hη hηB hη4 q
-      (image_mono (Metric.ball_subset_ball (by linarith only [hη])) h')
+      (image_mono (_root_.Metric.ball_subset_ball (by linarith only [hη])) h')
   have h1 := injOn_transfer hf (hm q) (hm q') h
   have h2 := injOn_chartPush hc hB hη.le hηB (not_mem_closedBall_half hr q)
     (not_mem_closedBall_half hr q') h1
@@ -676,7 +676,7 @@ include hf hc hr hη hη4 in
 theorem image_boundary_eq_shellMap_zero :
     P.map '' (𝓡∂ 3).boundary P.Piece = range fun z => P.shellMap f c η (z, iccZero) := by
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
-    (Metric.closedBall_subset_closedBall (by norm_num)).trans hc
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc
   have hbd : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
     isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
   have hz : ∀ z : ClosureSphere.{u}, pushShellRadial η (z.down, iccZero) = z.down := by
@@ -735,7 +735,7 @@ theorem mem_range_pushedMap_iff {x : W.Carrier} :
     refine ⟨transfer_mem_range _, ?_⟩
     have hn := chartPush_not_mem_ball hc hr hB hη hηB hη4 q
     have hm : chartPush c η (f q) ∈ range f := mem_range_of_not_mem hr fun h' =>
-      hn (image_mono (Metric.ball_subset_ball (by linarith only [hη])) h')
+      hn (image_mono (_root_.Metric.ball_subset_ball (by linarith only [hη])) h')
     unfold pushedMap
     rw [pushHeight_transfer hf hm]
     exact not_lt.mp fun h => hn ((chartRadius_lt_iff hc (by linarith only [hη4])).mp h)
@@ -754,7 +754,7 @@ theorem image_boundary_pushedMap :
     P.pushedMap f c η '' (𝓡∂ 3).boundary P.Piece =
       range fun z => P.shellMap f c η (z, iccOne) := by
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
-    (Metric.closedBall_subset_closedBall (by norm_num)).trans hc
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc
   have hbd : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
     isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
   have hz : ∀ w : EuclideanSpace ℝ (Fin 3), ‖w‖ = 1 →

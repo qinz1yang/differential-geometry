@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem boundaryCounterexampleRatio_succ_mul_le_IDX (δ₀ : ℝ) (n : ℕ) :
+theorem boundaryCounterexampleRatio_succ_mul_le (δ₀ : ℝ) (n : ℕ) :
     boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) ≤ 1 := by
   have h := boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n)
   have hn4 : (n : ℝ) ^ 4 ≤ ((n + 1 : ℕ) : ℝ) ^ 4 :=
@@ -24,7 +24,7 @@ theorem boundaryCounterexampleRatio_succ_mul_le_IDX (δ₀ : ℝ) (n : ℕ) :
   · exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hn4 (by norm_num)) hr).trans h
   · exact (mul_le_mul_of_nonneg_right hr h0).trans (by simp)
 
-theorem boundaryCounterexampleRatio_succ_le_IDX (δ₀ : ℝ) {n : ℕ} (hn : 1 ≤ n) :
+theorem boundaryCounterexampleRatio_succ_le (δ₀ : ℝ) {n : ℕ} (hn : 1 ≤ n) :
     boundaryCounterexampleRatio δ₀ (n + 1) ≤ boundaryCounterexampleRatio δ₀ n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have h4 : 16 * (n : ℝ) ^ 4 ≤ 16 * ((n + 1 : ℕ) : ℝ) ^ 4 := by
@@ -36,7 +36,7 @@ theorem boundaryCounterexampleRatio_succ_le_IDX (δ₀ : ℝ) {n : ℕ} (hn : 1 
   unfold boundaryCounterexampleRatio
   exact min_le_min_left _ (min_le_min_left _ hdiv)
 
-theorem eventually_boundaryCounterexampleRatio_tail_succ_IDX {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {Λ w : ℝ}
+theorem eventually_boundaryCounterexampleRatio_tail_succ {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {Λ w : ℝ}
     (hΛ : 0 < Λ) (hw : 0 < w) :
     ∀ᶠ n : ℕ in atTop, 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
       (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) ∧ 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) ∧
@@ -45,10 +45,10 @@ theorem eventually_boundaryCounterexampleRatio_tail_succ_IDX {δ₀ : ℝ} (hδ�
         w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 := by
   have htail := eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw
   filter_upwards [htail, (tendsto_add_atTop_nat 1).eventually htail] with n hn hn1
-  exact ⟨hn.1, hn.2.1, hn.2.2.1, hn1.2.2.2.1, boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n,
+  exact ⟨hn.1, hn.2.1, hn.2.2.1, hn1.2.2.2.1, boundaryCounterexampleRatio_succ_mul_le δ₀ n,
     hn1.2.2.2.2.2⟩
 
-theorem eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX {δ₀ : ℝ}
+theorem eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt {δ₀ : ℝ}
     (hδ₀ : 0 < δ₀) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, 1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 < c :=
   (tendsto_add_atTop_nat 1).eventually
@@ -69,13 +69,13 @@ theorem H_bsa05_eventually_strict_BDRY4_IDX :
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δStar, hδStar, hS⟩ := H_smooth_scale_strict_BDRY4.{u}
+  obtain ⟨δStar, hδStar, hS⟩ := H_smooth_scale_strict.{u}
   refine ⟨min δStar (1 / 100), lt_min hδStar (by norm_num), ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
   have hδle (n : ℕ) : boundaryCounterexampleRatio δ₀ (n + 1) ≤ min δStar (1 / 100) :=
     (boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S
-  have htail := eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw
+  have htail := eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw
   have hex : ∀ n : ℕ, ∃ ρ : (W n).Carrier → ℝ,
       (3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧ (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) ∧
         0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) ∧
@@ -103,7 +103,7 @@ theorem H_bsa05_eventually_strict_BDRY4_IDX :
     exact hρ n hn
   · have hc : 0 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 :=
       mul_pos hw' (pow_pos (lt_min (by norm_num) (by positivity)) 2)
-    filter_upwards [htail, eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX hδ₀ hc]
+    filter_upwards [htail, eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt hδ₀ hc]
       with n hn hsmall
     intro i p hp
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
@@ -149,7 +149,7 @@ theorem bsa06_row_eventually_strict_BDRY4_IDX :
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
   obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually_strict_BDRY4_IDX.{u}
-  obtain ⟨δC, hδC, hC⟩ := bsa06_clauses_of_scale.{u}
+  obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
@@ -163,7 +163,7 @@ theorem bsa06_row_eventually_strict_BDRY4_IDX :
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
     exact (div_lt_self hw hS).trans
       (hwc.trans (div_lt_self euclideanThreeUnitBallVolume_pos (by norm_num)))
-  have htail := eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw
+  have htail := eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw
   refine (hev.and htail).mono ?_
   intro n hn
   exact ⟨hn.1.2.1, hn.1.1, hn.1.2.2.1, hn.1.2.2.2,

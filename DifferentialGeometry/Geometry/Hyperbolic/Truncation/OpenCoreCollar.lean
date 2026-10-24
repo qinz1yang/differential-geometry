@@ -14,38 +14,38 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def halfIntervalLift_CX1 : Ico (0 : ℝ) 1 → EuclideanHalfSpace 1 :=
+def halfIntervalLift : Ico (0 : ℝ) 1 → EuclideanHalfSpace 1 :=
   fun t => halfSpaceOneLift t.val
 
-theorem halfIntervalLift_height_CX1 (t : Ico (0 : ℝ) 1) :
-    (halfIntervalLift_CX1 t).val 0 = t.val := by
+theorem halfIntervalLift_height (t : Ico (0 : ℝ) 1) :
+    (halfIntervalLift t).val 0 = t.val := by
   change max t.val 0 = t.val
   exact max_eq_left t.property.1
 
-theorem halfIntervalLift_smooth_CX1 :
+theorem halfIntervalLift_smooth :
     let := halfClosedIntervalChartedSpace (show (0 : ℝ) < 1 by norm_num)
-    ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ halfIntervalLift_CX1 := by
+    ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ halfIntervalLift := by
   let := halfClosedIntervalChartedSpace (show (0 : ℝ) < 1 by norm_num)
   exact contMDiffOn_halfSpaceOneLift.comp_contMDiff
     (isSmoothEmbedding_halfClosedInterval_inclusion (show (0 : ℝ) < 1 by norm_num)).contMDiff
     (fun t => t.property.1)
 
-theorem halfIntervalLift_injective_mfderiv_CX1 (t : Ico (0 : ℝ) 1) :
+theorem halfIntervalLift_injective_mfderiv (t : Ico (0 : ℝ) 1) :
     let := halfClosedIntervalChartedSpace (show (0 : ℝ) < 1 by norm_num)
-    Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) halfIntervalLift_CX1 t) := by
+    Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) halfIntervalLift t) := by
   let := halfClosedIntervalChartedSpace (show (0 : ℝ) < 1 by norm_num)
   have h := ((isSmoothEmbedding_halfClosedInterval_inclusion
     (show (0 : ℝ) < 1 by norm_num)).isImmersion.isImmersionAt t).mfderiv_injective (by simp)
-  have heq : (fun q : EuclideanHalfSpace 1 => q.val 0) ∘ halfIntervalLift_CX1 =
-      (Subtype.val : Ico (0 : ℝ) 1 → ℝ) := funext halfIntervalLift_height_CX1
+  have heq : (fun q : EuclideanHalfSpace 1 => q.val 0) ∘ halfIntervalLift =
+      (Subtype.val : Ico (0 : ℝ) 1 → ℝ) := funext halfIntervalLift_height
   rw [← heq, mfderiv_comp t
     (contMDiff_halfSpaceOneCoordinate.mdifferentiableAt (by simp))
-    (halfIntervalLift_smooth_CX1.mdifferentiableAt (by simp))] at h
+    (halfIntervalLift_smooth.mdifferentiableAt (by simp))] at h
   exact fun v w hvw => h (congrArg
     (mfderiv (𝓡∂ 1) 𝓘(ℝ) (fun q : EuclideanHalfSpace 1 => q.val 0)
-      (halfIntervalLift_CX1 t)) hvw)
+      (halfIntervalLift t)) hvw)
 
-theorem exists_cusp_bicollar_CX1 {H : FiniteVolumeHyperbolicModel.{u}}
+theorem exists_cusp_bicollar {H : FiniteVolumeHyperbolicModel.{u}}
     (T : HyperbolicTruncation H) (i : Fin T.count) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3)
         (fun x => T.cuspMap i (x, halfZero)),
@@ -53,15 +53,15 @@ theorem exists_cusp_bicollar_CX1 {H : FiniteVolumeHyperbolicModel.{u}}
         d.toFun p = T.cuspMap i (p.1, halfSpaceOneLift p.2.val) := by
   let := halfClosedIntervalChartedSpace (show (0 : ℝ) < 1 by norm_num)
   let c : Torus × Ico (0 : ℝ) 1 → H.Carrier :=
-    fun p => T.cuspMap i (p.1, halfIntervalLift_CX1 p.2)
-  have hz : halfIntervalLift_CX1 ⟨0, le_rfl, by norm_num⟩ = halfZero := by
+    fun p => T.cuspMap i (p.1, halfIntervalLift p.2)
+  have hz : halfIntervalLift ⟨0, le_rfl, by norm_num⟩ = halfZero := by
     apply Subtype.ext
     ext j
     rw [Subsingleton.elim j 0]
-    exact halfIntervalLift_height_CX1 _
+    exact halfIntervalLift_height _
   have hc : ContMDiff halfCollarModel (𝓡 3) ∞ c :=
     (T.cuspEmbedding i).contMDiff.comp
-      (contMDiff_id.prodMap halfIntervalLift_smooth_CX1)
+      (contMDiff_id.prodMap halfIntervalLift_smooth)
   have hinj : Injective (fun s => c (s, ⟨0, le_rfl, by norm_num⟩)) := by
     intro x y h
     exact congrArg Prod.fst ((T.cuspEmbedding i).isEmbedding.injective h)
@@ -71,13 +71,13 @@ theorem exists_cusp_bicollar_CX1 {H : FiniteVolumeHyperbolicModel.{u}}
     let p : Torus × Ico (0 : ℝ) 1 := (s, ⟨0, le_rfl, by norm_num⟩)
     have hD : Injective (mfderiv halfCollarModel (𝓡 3) c p) := by
       change Injective (mfderiv halfCollarModel (𝓡 3)
-        (T.cuspMap i ∘ Prod.map id halfIntervalLift_CX1) p)
+        (T.cuspMap i ∘ Prod.map id halfIntervalLift) p)
       rw [mfderiv_comp p ((T.cuspEmbedding i).contMDiff.mdifferentiableAt (by simp))
-        ((contMDiff_id.prodMap halfIntervalLift_smooth_CX1).mdifferentiableAt (by simp)),
+        ((contMDiff_id.prodMap halfIntervalLift_smooth).mdifferentiableAt (by simp)),
         mfderiv_prodMap mdifferentiableAt_id
-          (halfIntervalLift_smooth_CX1.mdifferentiableAt (by simp)), mfderiv_id]
+          (halfIntervalLift_smooth.mdifferentiableAt (by simp)), mfderiv_id]
       exact ((T.cuspEmbedding i).isImmersion.isImmersionAt _).mfderiv_injective
-        (by simp) |>.comp (injective_id.prodMap (halfIntervalLift_injective_mfderiv_CX1 p.2))
+        (by simp) |>.comp (injective_id.prodMap (halfIntervalLift_injective_mfderiv p.2))
     exact (mfderiv halfCollarModel (𝓡 3) c p).toLinearMap.linearEquivOfInjective
       hD (by
         change Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×

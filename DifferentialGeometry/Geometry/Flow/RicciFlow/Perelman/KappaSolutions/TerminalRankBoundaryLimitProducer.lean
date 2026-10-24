@@ -16,7 +16,8 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
 
 set_option autoImplicit false
 
@@ -38,31 +39,8 @@ theorem finrank_range_le_of_continuousWithinAt_of_forall_lt_le
     (A : ℝ → V →L[ℝ] W) (hA : ContinuousWithinAt A (Iio 0) 0) {q : ℕ}
     (hbound : ∀ t < (0 : ℝ),
       Module.finrank ℝ (LinearMap.range (A t : V →ₗ[ℝ] W)) ≤ q) :
-    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) ≤ q := by
-  by_contra hle
-  rw [not_le] at hle
-  have hopen : IsOpen {f : V →L[ℝ] W |
-      ((q + 1 : ℕ) : Cardinal) ≤ (f : V →ₗ[ℝ] W).rank} :=
-    isOpen_setOfPred_nat_le_rank (𝕜 := ℝ) (E := V) (F := W) (q + 1)
-  have hev : ∀ᶠ t in 𝓝[<] (0 : ℝ),
-      A t ∈ {f : V →L[ℝ] W |
-        ((q + 1 : ℕ) : Cardinal) ≤ (f : V →ₗ[ℝ] W).rank}ᶜ := by
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    simp only [mem_compl_iff, Set.mem_ofPred_eq, not_le]
-    have hrank : (A t : V →ₗ[ℝ] W).rank ≤ ((q : ℕ) : Cardinal) := by
-      rw [LinearMap.rank, ← Module.finrank_eq_rank]
-      exact Nat.cast_le.mpr (hbound t ht)
-    rw [Nat.cast_add, Nat.cast_one]
-    exact Cardinal.lt_natCast_add_one_iff.mpr hrank
-  have hmem := hopen.isClosed_compl.mem_of_tendsto hA hev
-  have hlt : (A 0 : V →ₗ[ℝ] W).rank < ((q + 1 : ℕ) : Cardinal) := by
-    simpa only [mem_compl_iff, Set.mem_ofPred_eq, not_le] using hmem
-  have hrank0 : (A 0 : V →ₗ[ℝ] W).rank =
-      ((Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) : ℕ) : Cardinal) := by
-    rw [LinearMap.rank, Module.finrank_eq_rank]
-  rw [hrank0] at hlt
-  have : Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) < q + 1 := Nat.cast_lt.mp hlt
-  omega
+    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) ≤ q :=
+  LinearMap.finrank_range_le_of_continuousWithinAt A hA hbound
 
 theorem finrank_range_le_of_continuousWithinAt_of_forall_lt_eq
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -70,32 +48,21 @@ theorem finrank_range_le_of_continuousWithinAt_of_forall_lt_eq
     (A : ℝ → V →L[ℝ] W) (hA : ContinuousWithinAt A (Iio 0) 0) {q : ℕ}
     (hq : ∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : V →ₗ[ℝ] W)) = q) :
     Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) ≤ q :=
-  finrank_range_le_of_continuousWithinAt_of_forall_lt_le A hA fun t ht => (hq t ht).le
+  LinearMap.finrank_range_le_of_continuousWithinAt A hA fun t ht => (hq t ht).le
 
 theorem finrank_range_le_of_ker_le
     {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
     [AddCommGroup W] [Module ℝ W]
     {A B : V →ₗ[ℝ] W} (hker : A.ker ≤ B.ker) :
-    Module.finrank ℝ B.range ≤ Module.finrank ℝ A.range := by
-  have h1 : Module.finrank ℝ A.range + Module.finrank ℝ A.ker = Module.finrank ℝ V :=
-    LinearMap.finrank_range_add_finrank_ker A
-  have h2 : Module.finrank ℝ B.range + Module.finrank ℝ B.ker = Module.finrank ℝ V :=
-    LinearMap.finrank_range_add_finrank_ker B
-  have h3 : Module.finrank ℝ A.ker ≤ Module.finrank ℝ B.ker := Submodule.finrank_mono hker
-  have h5 : Module.finrank ℝ V - Module.finrank ℝ B.ker ≤
-      Module.finrank ℝ V - Module.finrank ℝ A.ker := Nat.sub_le_sub_left h3 _
-  have h6 : Module.finrank ℝ V - Module.finrank ℝ B.ker = Module.finrank ℝ B.range := by
-    rw [← h2, Nat.add_sub_cancel]
-  have h7 : Module.finrank ℝ V - Module.finrank ℝ A.ker = Module.finrank ℝ A.range := by
-    rw [← h1, Nat.add_sub_cancel]
-  rwa [h6, h7] at h5
+    Module.finrank ℝ B.range ≤ Module.finrank ℝ A.range :=
+  LinearMap.finrank_range_le_of_ker_le hker
 
 theorem finrank_range_le_of_range_le
     {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
     [AddCommGroup W] [Module ℝ W]
     {A B : V →ₗ[ℝ] W} (h : A.range ≤ B.range) :
     Module.finrank ℝ A.range ≤ Module.finrank ℝ B.range :=
-  Submodule.finrank_mono h
+  LinearMap.finrank_range_le_of_range_le h
 
 theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_ker_le
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -103,10 +70,8 @@ theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_ker_le
     (A : ℝ → V →L[ℝ] W) (hA : ContinuousWithinAt A (Iio 0) 0) {q : ℕ}
     (hq : ∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : V →ₗ[ℝ] W)) = q)
     (hker : ∀ t < (0 : ℝ), (A 0 : V →ₗ[ℝ] W).ker ≤ (A t : V →ₗ[ℝ] W).ker) :
-    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) = q := by
-  refine le_antisymm (finrank_range_le_of_continuousWithinAt_of_forall_lt_eq A hA hq) ?_
-  rw [← hq (-1) (by norm_num)]
-  exact finrank_range_le_of_ker_le (hker (-1) (by norm_num))
+    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) = q :=
+  LinearMap.finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_ker_le A hA hq hker
 
 theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_range_le
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -114,10 +79,8 @@ theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_range_le
     (A : ℝ → V →L[ℝ] W) (hA : ContinuousWithinAt A (Iio 0) 0) {q : ℕ}
     (hq : ∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : V →ₗ[ℝ] W)) = q)
     (hnest : ∀ t < (0 : ℝ), (A t : V →ₗ[ℝ] W).range ≤ (A 0 : V →ₗ[ℝ] W).range) :
-    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) = q := by
-  refine le_antisymm (finrank_range_le_of_continuousWithinAt_of_forall_lt_eq A hA hq) ?_
-  rw [← hq (-1) (by norm_num)]
-  exact finrank_range_le_of_range_le (hnest (-1) (by norm_num))
+    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) = q :=
+  LinearMap.finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_range_le A hA hq hnest
 
 theorem exists_continuousWithinAt_forall_lt_finrank_range_eq :
     ∃ A : ℝ → ℝ →L[ℝ] ℝ, Continuous A ∧

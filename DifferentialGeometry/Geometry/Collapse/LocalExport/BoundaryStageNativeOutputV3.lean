@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,9 +35,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Stage
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S}
 
-theorem BoundaryAugmentedData.EnhancedPlaneSpecV3.stage_inputs_BAUGC (D : BoundaryAugmentedData S Φ)
+theorem BoundaryAugmentedData.EnhancedPlaneSpecV3.stage_inputs (D : BoundaryAugmentedData S Φ)
     {Γs sgs egs : Fin 3 → ℝ} {st : Fin 3} (h : D.EnhancedPlaneSpecV3 Γs sgs egs st) :
     Φ.stageCore st ⊆ Φ.stageEnlargement st ∧
     (∀ L' : ℝ, 0 ≤ L' → L' * sgs st ≤ 1 / 5 →
@@ -51,7 +51,7 @@ theorem BoundaryAugmentedData.EnhancedPlaneSpecV3.stage_inputs_BAUGC (D : Bounda
     ∀ x ∈ Φ.stageCloud st,
       hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (D.stageRadius st (sgs st) x / Γs st))
         ((AffineSubspace.mk' x (D.stagePlane st x) :
-            Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) ∩
+            Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) ∩
           ball x (D.stageRadius st (sgs st) x / Γs st)) ≤
         ENNReal.ofReal (Γs st * D.stageRadius st (sgs st) x) := by
   fin_cases st
@@ -86,12 +86,12 @@ theorem boundary_cfs14_stage_inputs_V3_BAUGC (D : BoundaryAugmentedData S Φ) {�
       dist y x ≤ 128 * εa⁻¹ * max (D.stageRadius st (sgs st) y) (D.stageRadius st (sgs st) x) →
       D.stageRadius st (sgs st) x / (5 / 3) ≤ D.stageRadius st (sgs st) y ∧
         D.stageRadius st (sgs st) y ≤ 5 / 3 * D.stageRadius st (sgs st) x := by
-  have hsp := h.stage_inputs_BAUGC
+  have hsp := h.stage_inputs
   have hsub := hsp.1
   have hcont : Continuous fun q : W.Carrier => Φ.stageProj st (S.boundaryOriginalMap q) :=
     (Φ.stageProj st).continuous.comp
       (S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 S.rho S.scale_spec.1.continuous S.rho_pos
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds S.rho S.scale_spec.1.continuous S.rho_pos
   refine ⟨Set.image_mono hsub, (isCompact_range hcont).totallyBounded.subset ?_,
     ⟨sgs st * m, sgs st * M, mul_pos hsg hm,
       fun x _ => mul_le_mul_of_nonneg_left (hmM _).1 hsg.le,
@@ -103,7 +103,7 @@ theorem boundary_cfs14_stage_inputs_V3_BAUGC (D : BoundaryAugmentedData S Φ) {�
 end Stage
 
 theorem boundaryStage_output_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
-    (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
+    (hat : Cfs15ModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -113,14 +113,14 @@ theorem boundaryStage_output_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (
         {B : NearlyCuspidalBoundary W g K δn}
         {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
         {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-          Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} (D : BoundaryAugmentedData S Φ),
+          Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} (D : BoundaryAugmentedData S Φ),
         0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 →
         0 < b → e ≤ 1 / 10 →
         ∀ Γs sgs egs : Fin 3 → ℝ, Γs st = Γ → 0 < sgs st → 128 * (Ξ Γ)⁻¹ * sgs st ≤ 1 / 5 →
         D.EnhancedPlaneSpecV3 Γs sgs egs st →
         Nonempty (Cfs15StageOutput (gafStageDim st) Kj (Ξ Γ) cw (Φ.stageCloud st)
           (Φ.stageCloudEnlarged st) (D.stageRadius st (sgs st)) (D.stagePlane st)) := by
-  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAtV2_C15 hΓ hat hint
+  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAt hΓ hat hint
   refine ⟨cw, hcw, ?_⟩
   intro K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     Φ D hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he Γs sgs egs hΓs hsg hmo h
@@ -129,15 +129,15 @@ theorem boundaryStage_output_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (
     rw [hm]
     positivity
   have hin := boundary_cfs14_stage_inputs_V3_BAUGC D h hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hεa hsg hmo
-  have hsp := h.stage_inputs_BAUGC
+  have hsp := h.stage_inputs
   obtain ⟨rmin, R, hr, hlo, hhi⟩ := hin.2.2.1
   subst hΓs
-  exact hout (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (Φ.stageCloud st)
+  exact hout (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) (Φ.stageCloud st)
     (Φ.stageCloudEnlarged st) hin.1 hin.2.1 (D.stageRadius st (sgs st)) (D.stagePlane st)
     hsp.2.2.2.1 rmin R hr hlo hhi hin.2.2.2 hsp.2.2.2.2
 
 theorem boundaryStage_slot_with_mean_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3)
-    (hΓ : 0 < Γ) (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
+    (hΓ : 0 < Γ) (hat : Cfs15ModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -147,45 +147,45 @@ theorem boundaryStage_slot_with_mean_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ 
         {B : NearlyCuspidalBoundary W g K δn}
         {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
         {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-          Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} (D : BoundaryAugmentedData S Φ),
+          Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} (D : BoundaryAugmentedData S Φ),
         0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 →
         0 < b → e ≤ 1 / 10 →
         ∀ Γs sgs egs : Fin 3 → ℝ, Γs st = Γ → 0 < sgs st → 128 * (Ξ Γ)⁻¹ * sgs st ≤ 1 / 5 →
         D.EnhancedPlaneSpecV3 Γs sgs egs st →
         ∃ O : Cfs15StageOutput (gafStageDim st) Kj (Ξ Γ) cw (Φ.stageCloud st)
             (Φ.stageCloudEnlarged st) (D.stageRadius st (sgs st)) (D.stagePlane st),
-          (BoundaryStageSlot_BIF.active O :
-              BoundaryStageSlot_BIF D st Kj (Ξ Γ) (sgs st) cw).map = O.ambient ∧
+          (BoundaryStageSlot.active O :
+              BoundaryStageSlot D st Kj (Ξ Γ) (sgs st) cw).map = O.ambient ∧
           (∀ x ∈ Φ.stageCloud st,
-            ∀ (Kk : Submodule ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
-              (c : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+            ∀ (Kk : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+              (c : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
               (∀ i ∈ Φ.stageCloud st,
                 (closedBall i (80 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) i) ∩
                   ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x)).Nonempty →
                 Kk.starProjection i = c ∧ D.stagePlane st i ≤ Kkᗮ) →
               (∀ z ∈ ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x),
-                Kk.starProjection (cfs15Section_C15 (Ξ Γ) (D.stageRadius st (sgs st))
+                Kk.starProjection (cfs15Section (Ξ Γ) (D.stageRadius st (sgs st))
                   (D.stagePlane st) O.hI z) = Kk.starProjection z - c) ∧
               (∀ w ∈ O.Z ∩ ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x),
                 Kk.starProjection w = c) ∧
               (∀ z ∈ ball x (D.stageRadius st (sgs st) x), Kk.starProjection (O.ambient z) = c)) ∧
-          (∀ (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-            (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ),
+          (∀ (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+            (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ),
               (∀ i ∈ Φ.stageCloud st,
                 (closedBall i (80 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) i) ∩
                   ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x)).Nonempty →
                 D.stagePlane st i ≤ LinearMap.ker
-                  (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) →
+                  (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) →
               ∀ w ∈ O.Z ∩ ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x),
                 ℓ w = ∑ i ∈ O.hI.toFinset,
-                  cfs15Weight_C15 (Ξ Γ) (D.stageRadius st (sgs st)) O.hI i w * ℓ i) ∧
+                  cfs15Weight (Ξ Γ) (D.stageRadius st (sgs st)) O.hI i w * ℓ i) ∧
           ∀ x ∈ Φ.stageCloud st,
-            ∀ ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ,
+            ∀ ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
               (∀ i ∈ Φ.stageCloud st,
                 (closedBall i (80 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) i) ∩
                   ball x (8 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) x)).Nonempty →
                 D.stagePlane st i ≤ LinearMap.ker
-                  (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) →
+                  (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) →
               ∀ R₀ βm : ℝ,
               (∀ i ∈ Φ.stageCloud st,
                 (closedBall i (80 * (Ξ Γ)⁻¹ * D.stageRadius st (sgs st) i) ∩
@@ -201,10 +201,10 @@ theorem boundaryStage_slot_with_mean_V3_BAUGC {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ 
   refine (h1.2 D hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he Γs sgs egs hΓs hsg hmo h).elim fun O => ?_
   refine ⟨O, rfl, ?_, ?_, ?_⟩
   · intro x hx Kk c hc
-    exact O.locality_of_cloud_C15 hx Kk c hc
+    exact O.locality_of_cloud hx Kk c hc
   · intro x ℓ hpl
-    exact O.mean_of_cloud_C15 (x := x) ℓ hpl
+    exact O.mean_of_cloud (x := x) ℓ hpl
   · intro x hx ℓ hpl R₀ βm hβ
-    exact O.smv_of_cloud_C15 hx ℓ hpl R₀ βm hβ
+    exact O.smv_of_cloud hx ℓ hpl R₀ βm hβ
 
 end DifferentialGeometry.Geometry.Collapse

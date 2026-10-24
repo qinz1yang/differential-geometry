@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,7 +34,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -42,14 +42,14 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_slimD3Products_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_slimD3Products (dec : BoundaryDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ (N : ℕ) (γ : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)),
+    ∃ (N : ℕ) (γ : Fin N → SmoothEmbeddedBaseArc (dec.bases.base 2)),
       (Pairwise fun i j => Disjoint ((γ i).toFun '' Icc 0 1) ((γ j).toFun '' Icc 0 1)) ∧
-      (⋃ i, (γ i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc) ∧
+      (⋃ i, (γ i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain) ∧
       ∀ i, (∃ m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → W.Carrier,
         ContMDiff ((𝓡 2).prod (𝓡∂ 1)) W.model ∞ m ∧ Injective m ∧
         (∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) W.model m z)) ∧
@@ -66,13 +66,13 @@ theorem exists_slimD3Products_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
           C.toChain.stageMap 2 ⁻¹' ((γ i).toFun '' Icc 0 1) ∧
         ∀ b, range (fun z => m (z, iccEnd b)) =
           dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ i).toFun (iccEnd b)}) := by
-  have harcs := C.exists_slimD3Arcs_OBDd dec hεr hrd hrd4 hrdc hprem hθ
+  have harcs := C.exists_slimD3Arcs dec hεr hrd hrd4 hrdc hprem hθ
   obtain ⟨N, γ, hdisj, hunion, -, -⟩ := harcs
-  have hsub := C.exists_slimSubmersion_OBDd dec
+  have hsub := C.exists_slimSubmersion dec
   obtain ⟨P, hP⟩ := hsub
   refine ⟨N, γ, hdisj, hunion, ?_⟩
   intro i
-  exact C.exists_arcProduct_OBDd dec P hP (γ i)
+  exact C.exists_arcProduct dec P hP (γ i)
 
 end BoundaryGaf02ChainE
 

@@ -231,7 +231,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form_of_one_saddle
     hRbox, hkR, hRboxU, ?_, σ, hσ, ?_⟩
   · intro z hz t ht
     exact hbox z hz t (by
-      simpa using (closedBall_subset_closedBall (min_le_right δ₀ tbox)) ht)
+      simpa using (_root_.Metric.closedBall_subset_closedBall (min_le_right δ₀ tbox)) ht)
   intro τ hτ
   dsimp only
   let a := c + s + τ

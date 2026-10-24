@@ -17,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_stage_castSucc_of_heq_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem scalar_stage_castSucc_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
     (p' : (H.stage i.castSucc).Carrier) (x : (H.stage m).Carrier) (hx : HEq x p') :
     metricScalarAt (H.stageMetric m v) x =
@@ -26,7 +26,7 @@ theorem scalar_stage_castSucc_of_heq_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.
   obtain rfl := eq_of_heq hx
   rw [stageMetric_castSucc_apply]
 
-theorem eventually_centerScalar_lt_of_regularCrossing_P6SB2 (H : ObservedHistory.{u})
+theorem eventually_centerScalar_lt_of_regularCrossing (H : ObservedHistory.{u})
     (i : Fin H.eventCount) {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p' q) {C : ℝ}
     (hC : metricScalarAt (H.event i).outputMetric q < C) :
@@ -47,10 +47,10 @@ theorem eventually_centerScalar_lt_of_regularCrossing_P6SB2 (H : ObservedHistory
       simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
         (show (tt : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) from
           ⟨htt ▸ hts.1.le, htt ▸ hts.2⟩))
-  rw [H.scalar_stage_castSucc_of_heq_P6SB2 i hact.symm tt p' y' hy', htt]
+  rw [H.scalar_stage_castSucc_of_heq i hact.symm tt p' y' hy', htt]
   exact ht
 
-theorem towerScale_eq_output_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem towerScale_eq_output (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
     (q : (H.stage i.succ).Carrier) (hyq : HEq y q) :
     metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
@@ -62,9 +62,9 @@ theorem towerScale_eq_output_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCou
     rw [he]
     exact h
   rw [hσ]
-  exact scalar_output_of_stage_P6SB H i hact y q hyq
+  exact scalar_output_of_stage H i hact y q hyq
 
-theorem hanchor0_driver_of_kernel_comparable_P6SB2 (Hs : ℕ → ObservedHistory.{u})
+theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
     {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
     {j : ∀ n, Fin (K n).eventCount} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -86,16 +86,16 @@ theorem hanchor0_driver_of_kernel_comparable_P6SB2 (Hs : ℕ → ObservedHistory
           (A / Real.sqrt (R n)),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Q * R n := by
   subst hHs
-  have h' := hanchor0_obs_of_kernel_P6SB (t := fun n => (ts n : ℝ)) hjt htj ts (fun _ => rfl) ys yG
+  have h' := hanchor0_obs_of_kernel (t := fun n => (ts n : ℝ)) hjt htj ts (fun _ => rfl) ys yG
     hyG Rc hRcn hK
-  refine hanchor0_rescale_P6SB2 (H := fun n => (K n).toHistory) hR hRc hC ?_ h'
+  refine hanchor0_rescale (H := fun n => (K n).toHistory) hR hRc hC ?_ h'
   filter_upwards [hle] with n hn
   have hact : (K n).toHistory.activeStage (ts n) = (j n).castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6SB (j n) (ts n) (hjt n).le (htj n)
   rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hn
   exact hn
 
-theorem exists_badTime_comparable_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem exists_badTime_comparable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
     {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier} (hyq : HEq y q)
     (hcross : (H.event i).RegularCrossing p' q)
@@ -105,12 +105,12 @@ theorem exists_badTime_comparable_P6SB2 (H : ObservedHistory.{u}) (i : Fin H.eve
       ∀ y' : (H.stageAt tt).Carrier, HEq y' p' →
         metricScalarAt (H.stageMetric (H.activeStage tt) tt) y' <
           2 * metricScalarAt (H.stageMetric (H.activeStage σ) σ) y := by
-  have hR := H.towerScale_eq_output_P6SB2 i σ hσ y q hyq
+  have hR := H.towerScale_eq_output i σ hσ y q hyq
   rw [hR] at hRpos ⊢
   have hlt : metricScalarAt (H.event i).outputMetric q <
       2 * metricScalarAt (H.event i).outputMetric q := by linarith
   exact (hbad.and_eventually
-    (H.eventually_centerScalar_lt_of_regularCrossing_P6SB2 i hcross hlt)).exists
+    (H.eventually_centerScalar_lt_of_regularCrossing i hcross hlt)).exists
 
 end ObservedHistory
 

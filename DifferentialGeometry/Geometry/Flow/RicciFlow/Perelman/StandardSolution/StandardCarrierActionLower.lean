@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
 
 set_option autoImplicit false
 
@@ -36,32 +38,16 @@ theorem PartialStandardSolution.lRegAction_lower
     lRegLag_integrable_on_carrier S.toSolutionOn S.isSolutionOn.smoothMetric
       ⟨S.isSolutionOn.scalarCont⟩ T 0 b alpha halpha
       (fun s hs ↦ hback s (by simpa only [uIcc_of_le hb] using hs))
-  have hpotInt : IntervalIntegrable (fun s : ℝ ↦ 2 * s ^ 2) volume 0 b :=
-    (continuous_const.mul (continuous_id.pow 2)).intervalIntegrable 0 b
-  have hpoint (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
-      2 * s ^ 2 ≤ lRegularizedLagrangian S.toSolutionOn T alpha s := by
-    have hscalar : 1 ≤ S.toSolutionOn.scalar (T - s ^ 2) (alpha s) := by
-      change 1 ≤ metricScalarAt (S.metric (T - s ^ 2)) (alpha s)
-      exact S.one_le_scalar (T - s ^ 2) (hback s hs) (alpha s)
-    have hkin : 0 ≤ (S.toSolutionOn.base.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := 𝓡 3) alpha s) (lVelocity (I := 𝓡 3) alpha s) := by
-      by_cases hv : lVelocity (I := 𝓡 3) alpha s = 0
-      · rw [hv]
-        simp
-      · exact ((S.toSolutionOn.base.metric (T - s ^ 2)).pos (alpha s) _ hv).le
-    have hpot := mul_le_mul_of_nonneg_left hscalar
-      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg s))
-    change 2 * s ^ 2 ≤
-      (1 / 2 : ℝ) * (S.toSolutionOn.base.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := 𝓡 3) alpha s) (lVelocity (I := 𝓡 3) alpha s) +
-        2 * s ^ 2 * S.toSolutionOn.scalar (T - s ^ 2) (alpha s)
-    nlinarith only [hkin, hpot]
-  have hmono := intervalIntegral.integral_mono_on hb hpotInt hLag hpoint
-  have hpoly : (∫ s in (0 : ℝ)..b, 2 * s ^ 2) = (2 / 3 : ℝ) * b ^ 3 := by
-    rw [intervalIntegral.integral_const_mul, integral_pow]
+  have h := lRegularizedAction_ge_of_scalar_lower_bound (S := S.toSolutionOn)
+    (T := T) (a := 0) (b := b) (B := -1) hb alpha
+    (fun s hs ↦ by
+      have hscalar : 1 ≤ S.toSolutionOn.scalar (T - s ^ 2) (alpha s) := by
+        change 1 ≤ metricScalarAt (S.metric (T - s ^ 2)) (alpha s)
+        exact S.one_le_scalar (T - s ^ 2) (hback s ⟨hs.1.le, hs.2.le⟩) (alpha s)
+      linarith only [hscalar]) hLag
+  have hleft : -(2 * (-1 : ℝ) / 3) * (b ^ 3 - 0 ^ 3) = (2 / 3 : ℝ) * b ^ 3 := by
     ring
-  rw [hpoly] at hmono
-  exact hmono
+  rwa [hleft] at h
 
 theorem PartialStandardSolution.lCost_competitors_bddBelow
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)

@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.OrientedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCylinderBuffered
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedDiagonalBuffered
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNoncompactPositiveBuffered
+import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 section
 set_option autoImplicit false

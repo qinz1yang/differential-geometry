@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -894,7 +895,7 @@ private theorem finite_history_concatenation_with_presentations
         ((heq_of_eq (K.final_initial ht)).trans L.metric_heq.symm)))
     let J := L.history.extendHorizon (K.horizon + c) hhor S hi
     refine ⟨J, ⟨A.extendHorizon _ hhor S hi⟩, ⟨I.extendHorizon _ hhor S hi⟩,
-      L.isPrefix.trans (actual_closed_extension_preserves_prefix L.history hhor S hi),
+      L.isPrefix.trans (closed_extension_preserves_prefix L.history hhor S hi),
       rfl, history_control_extend L.history L.control hhor S hi, ?_⟩
     intro t
     have hlast : J.toHistory.time (Fin.last J.eventCount) < J.toHistory.horizon := by
@@ -1362,7 +1363,7 @@ private theorem concatenation_event_time_gt_horizon
   have hE : SurgeryEventControl E := event_control_transport _ _ _ _ E₀
     (event_control_translate (K.coreEvent i) (hK i) c)
   exact L.isPrefix.horizon_le.trans_lt
-    (actual_singular_event_after_horizon L.history E hinit hE.1)
+    (singular_event_after_horizon L.history E hinit hE.1)
 
 theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
     (H K : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) (hK : HistoryEventControl K)

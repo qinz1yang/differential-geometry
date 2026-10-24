@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 set_option autoImplicit false
 
@@ -46,16 +47,11 @@ theorem one_add_conj_mul_ne_zero {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 
   have h := one_sub_conj_mul_ne_zero ha (show ‖-w‖ < 1 by rwa [norm_neg])
   rwa [mul_neg, sub_neg_eq_add] at h
 
-theorem normSq_one_sub_conj_mul_sub (a z : ℂ) :
-    normSq (1 - conj a * z) - normSq (z - a) = (1 - normSq a) * (1 - normSq z) := by
-  simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re, one_im]
-  ring
-
 theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     1 - normSq (mob a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
   have hp : normSq (1 - conj a * z) ≠ 0 := normSq_eq_zero.not.2 h
   rw [mob, map_div₀, eq_div_iff hp, sub_mul, div_mul_cancel₀ _ hp, one_mul,
-    ← normSq_one_sub_conj_mul_sub]
+    ← Complex.normSq_diskMoebius_identity]
 
 theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) : normSq (mob a z) < 1 := by
   have h := one_sub_normSq_mob (one_sub_conj_mul_ne_zero ha hz)
@@ -230,7 +226,7 @@ theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
     normSq (W * exp ((t : ℂ) * I) - p) =
       normSq W - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p := by
   have hn : normSq (exp ((t : ℂ) * I)) = 1 := by
-    rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]
+    rw [Complex.normSq_eq_norm_sq, _root_.Complex.norm_exp_ofReal_mul_I]
     norm_num
   have e : normSq (W * exp ((t : ℂ) * I) - p) =
       normSq (W * exp ((t : ℂ) * I)) - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p := by
@@ -242,7 +238,7 @@ theorem normSq_one_sub_circle (p W : ℂ) (t : ℝ) :
     normSq (1 - conj p * (W * exp ((t : ℂ) * I))) =
       1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p * normSq W := by
   have hn : normSq (exp ((t : ℂ) * I)) = 1 := by
-    rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]
+    rw [Complex.normSq_eq_norm_sq, _root_.Complex.norm_exp_ofReal_mul_I]
     norm_num
   have e : normSq (1 - conj p * (W * exp ((t : ℂ) * I))) =
       1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re +
@@ -293,7 +289,7 @@ theorem hasDerivAt_normSq_mob_circle {p W : ℂ} (h : 1 - conj p * W ≠ 0) :
   rw [e1, e2]
   have hp : normSq (1 - conj p * W) ≠ 0 := normSq_eq_zero.not.2 h
   rw [div_eq_div_iff (pow_ne_zero 2 hp) (pow_ne_zero 2 hp)]
-  have := normSq_one_sub_conj_mul_sub p W
+  have := Complex.normSq_diskMoebius_identity p W
   simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re,
     one_im] at this ⊢
   linear_combination (-(2 * (p.re * W.im - p.im * W.re)) *

@@ -60,7 +60,7 @@ def concatenation_step
     L.history.appendEvent_time_last E.incoming.lt E hinit
   exact {
     history := J
-    isPrefix := L.isPrefix.trans (actual_singular_event_preserves_prefix L.history E hinit hE.1)
+    isPrefix := L.isPrefix.trans (singular_event_preserves_prefix L.history E hinit hE.1)
     count_eq := by
       change L.history.eventCount+1 = H.eventCount+i.succ.val
       rw [L.count_eq]

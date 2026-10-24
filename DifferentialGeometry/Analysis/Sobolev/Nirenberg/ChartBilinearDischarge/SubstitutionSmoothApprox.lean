@@ -22,13 +22,15 @@ import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Field
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
+import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
 noncomputable section
 
@@ -336,222 +338,25 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
       (fun x => (fderiv ℝ χ x) (EuclideanSpace.single i 1) * D.uChart x +
         χ x * D.weakPartial i x)
       (fun x => χ x * D.uChart x) Set.univ := by
-  classical
-  intro ψ hψ_smooth hψ_support _hψ_sub
-  set ei : EuclN := EuclideanSpace.single i (1 : ℝ) with hei_def
-  have h_chart_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_chart_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    h_chart_open.measurableSet
-  have hχψ_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => χ x * ψ x) :=
-    hχ_smooth.mul hψ_smooth
-  have hχψ_cs : HasCompactSupport (fun x => χ x * ψ x) :=
-    hχ_cs.mul_right
-  have hχψ_support_in_χ : tsupport (fun x => χ x * ψ x) ⊆ tsupport χ :=
-    tsupport_smul_subset_left χ ψ
-  have hχψ_support : tsupport (fun x => χ x * ψ x) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    hχψ_support_in_χ.trans hχ_support_in
-  have h_ibp_chart :=
-    D.weak_partial_isWeakPartial i (fun y => χ y * ψ y)
-      hχψ_smooth hχψ_cs hχψ_support
-  have hχ_diff : Differentiable ℝ χ := hχ_smooth.differentiable (by simp)
-  have hψ_diff : Differentiable ℝ ψ := hψ_smooth.differentiable (by simp)
-  have h_fderiv_prod : ∀ x : EuclN,
-      (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-        χ x * (fderiv ℝ ψ x) ei + ψ x * (fderiv ℝ χ x) ei := by
-    intro x
-    rw [fderiv_fun_mul (hχ_diff.differentiableAt) (hψ_diff.differentiableAt)]
-    simp [add_apply, smul_apply,
-      smul_eq_mul]
-  have hχ_cont : Continuous χ := hχ_smooth.continuous
-  have hψ_cont : Continuous ψ := hψ_smooth.continuous
-  have h_top_ne_zero : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0 := by decide
-  have h_dχ_cont : Continuous (fun y : EuclN => (fderiv ℝ χ y) ei) :=
-    (hχ_smooth.continuous_fderiv h_top_ne_zero).clm_apply continuous_const
-  have h_dψ_cont : Continuous (fun y : EuclN => (fderiv ℝ ψ y) ei) :=
-    (hψ_smooth.continuous_fderiv h_top_ne_zero).clm_apply continuous_const
-  set G : EuclN → ℝ := fun x =>
-    (fderiv ℝ χ x) ei * D.uChart x + χ x * D.weakPartial i x with hG_def
-  have h_LHS_eq :
-      ∫ x in (Set.univ : Set EuclN), χ x * D.uChart x * (fderiv ℝ ψ x) ei =
-      ∫ x in tsupport χ,
-        χ x * D.uChart x * (fderiv ℝ ψ x) ei := by
-    rw [setIntegral_univ]
-    refine (setIntegral_eq_integral_of_forall_compl_eq_zero
-      (s := tsupport χ)
-      (f := fun x => χ x * D.uChart x * (fderiv ℝ ψ x) ei)
-      (fun x hx => ?_)).symm
-    have hx_notin_χ : x ∉ tsupport χ := hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx_notin_χ
-    change χ x * D.uChart x * (fderiv ℝ ψ x) ei = 0
-    simp [hχx]
-  have h_RHS_eq :
-      ∫ x in (Set.univ : Set EuclN), G x * ψ x =
-      ∫ x in tsupport χ, G x * ψ x := by
-    rw [setIntegral_univ]
-    refine (setIntegral_eq_integral_of_forall_compl_eq_zero
-      (s := tsupport χ)
-      (f := fun x => G x * ψ x) (fun x hx => ?_)).symm
-    have hx_notin_χ : x ∉ tsupport χ := hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx_notin_χ
-    have h_partial_χ_support_subset :
-        tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) ⊆ tsupport χ := by
-      rw [hei_def]
-      exact tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)
-    have hx_notin_dχ : x ∉ tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) :=
-      fun h => hx_notin_χ (h_partial_χ_support_subset h)
-    have hdχx :
-        (fun y : EuclN => (fderiv ℝ χ y) ei) x = 0 :=
-      image_eq_zero_of_notMem_tsupport
-        (f := fun y : EuclN => (fderiv ℝ χ y) ei) hx_notin_dχ
-    have hdχx' : (fderiv ℝ χ x) ei = 0 := hdχx
-    simp [hG_def, hχx, hdχx']
-  change ∫ x in (Set.univ : Set EuclN), χ x * D.uChart x * (fderiv ℝ ψ x) ei =
-      -∫ x in (Set.univ : Set EuclN), G x * ψ x
-  rw [h_LHS_eq, h_RHS_eq]
-  have h_support_compact : IsCompact (tsupport χ) := hχ_cs
-  have h_support_meas : MeasurableSet (tsupport χ) :=
-    (isClosed_tsupport χ).measurableSet
-  have hu_l2_support : MemLp D.uChart 2
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
-      D.u_chart_memLp_weighted h_support_compact h_support_meas hχ_support_in
-  have hwp_l2_support : MemLp (D.weakPartial i) 2
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    D.weak_partial_locally_memLp i (tsupport χ) h_support_compact hχ_support_in
-  have h_finite_meas_fact :
-      Fact ((volume : Measure EuclN) (tsupport χ) < (⊤ : ℝ≥0∞)) :=
-    Fact.mk h_support_compact.measure_lt_top
-  have h_restrict_finite : IsFiniteMeasure
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    Restrict.isFiniteMeasure (volume : Measure EuclN)
-  have hu_l1_support : Integrable D.uChart
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hu_l2_support.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have hwp_l1_support : Integrable (D.weakPartial i)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hwp_l2_support.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_integrable_mul_continuous (f a : EuclN → ℝ)
-      (hf : Integrable f ((volume : Measure EuclN).restrict (tsupport χ)))
-      (ha : Continuous a) :
-      Integrable (fun x => f x * a x)
-        ((volume : Measure EuclN).restrict (tsupport χ)) := by
-    obtain ⟨C, _hC_nn, hC_bd⟩ : ∃ C : ℝ, 0 ≤ C ∧
-        ∀ x ∈ tsupport χ, |a x| ≤ C := by
-      by_cases hSupport_nonempty : (tsupport χ).Nonempty
-      · obtain ⟨xMax, _hxMax_in, hxMax_max⟩ :=
-          h_support_compact.exists_isMaxOn hSupport_nonempty ha.abs.continuousOn
-        refine ⟨|a xMax|, abs_nonneg _, ?_⟩
-        intro x hx
-        exact hxMax_max hx
-      · refine ⟨0, le_refl _, ?_⟩
-        intro x hx
-        exact absurd ⟨x, hx⟩ hSupport_nonempty
-    have ha_aesm : AEStronglyMeasurable a
-        ((volume : Measure EuclN).restrict (tsupport χ)) :=
-      ha.aestronglyMeasurable.restrict
-    refine hf.mul_bdd (c := C) ha_aesm ?_
-    rw [ae_restrict_iff' h_support_meas]
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    rw [Real.norm_eq_abs]
-    exact hC_bd x hx
-  have h_term1_int : Integrable
-      (fun x => D.uChart x * (χ x * (fderiv ℝ ψ x) ei))
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_integrable_mul_continuous D.uChart (fun x => χ x * (fderiv ℝ ψ x) ei)
-      hu_l1_support (hχ_cont.mul h_dψ_cont)
-  have h_term2_int : Integrable
-      (fun x => D.weakPartial i x * (χ x * ψ x))
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_integrable_mul_continuous (D.weakPartial i) (fun x => χ x * ψ x)
-      hwp_l1_support (hχ_cont.mul hψ_cont)
-  have h_term3_int : Integrable
-      (fun x => D.uChart x * (ψ x * (fderiv ℝ χ x) ei))
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_integrable_mul_continuous D.uChart (fun x => ψ x * (fderiv ℝ χ x) ei)
-      hu_l1_support (hψ_cont.mul h_dχ_cont)
-  have h_integrand_term2_zero_outside :
-      ∀ x, x ∉ tsupport χ → D.weakPartial i x * (χ x * ψ x) = 0 := by
-    intro x hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-    rw [hχx, zero_mul, mul_zero]
-  have h_term2_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
-        D.weakPartial i x * (χ x * ψ x) =
-      ∫ x in tsupport χ, D.weakPartial i x * (χ x * ψ x) :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in
-      (fun x hx => h_integrand_term2_zero_outside x hx.2)
-  have h_ibp_chart_LHS_split :
-      ∫ x in tsupport χ,
-        D.uChart x * (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-      (∫ x in tsupport χ, D.uChart x * (χ x * (fderiv ℝ ψ x) ei)) +
-      ∫ x in tsupport χ, D.uChart x * (ψ x * (fderiv ℝ χ x) ei) := by
-    rw [← MeasureTheory.integral_add h_term1_int h_term3_int]
-    refine MeasureTheory.integral_congr_ae ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x
-    have h_pt := h_fderiv_prod x
-    calc D.uChart x * (fderiv ℝ (fun y => χ y * ψ y) x) ei
-        = D.uChart x * (χ x * (fderiv ℝ ψ x) ei + ψ x * (fderiv ℝ χ x) ei) := by
-          rw [h_pt]
-      _ = D.uChart x * (χ x * (fderiv ℝ ψ x) ei) +
-          D.uChart x * (ψ x * (fderiv ℝ χ x) ei) :=
-        mul_add (D.uChart x) (χ x * (fderiv ℝ ψ x) ei)
-          (ψ x * (fderiv ℝ χ x) ei)
-  have h_ibp_chart_LHS_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
-        D.uChart x * (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-      ∫ x in tsupport χ,
-        D.uChart x * (fderiv ℝ (fun y => χ y * ψ y) x) ei := by
-    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in (fun x hx => ?_)
-    have hx_notin_χψ : x ∉ tsupport (fun y => χ y * ψ y) :=
-      fun h => hx.2 (hχψ_support_in_χ h)
-    have hχψ_partial_support :
-        tsupport (fun y : EuclN => (fderiv ℝ (fun z => χ z * ψ z) y) ei) ⊆
-          tsupport χ :=
-      (tsupport_fderiv_apply_subset ℝ ei).trans hχψ_support_in_χ
-    have hx_notin :
-        x ∉ tsupport (fun y : EuclN => (fderiv ℝ (fun z => χ z * ψ z) y) ei) :=
-      fun h => hx.2 (hχψ_partial_support h)
-    have hdχψx :
-        (fun y : EuclN => (fderiv ℝ (fun z => χ z * ψ z) y) ei) x = 0 :=
-      image_eq_zero_of_notMem_tsupport
-        (f := fun y : EuclN => (fderiv ℝ (fun z => χ z * ψ z) y) ei) hx_notin
-    have hdχψx' : (fderiv ℝ (fun z => χ z * ψ z) x) ei = 0 := hdχψx
-    rw [hdχψx', mul_zero]
-  rw [h_ibp_chart_LHS_chart_to_support, h_term2_chart_to_support] at h_ibp_chart
-  rw [h_ibp_chart_LHS_split] at h_ibp_chart
-  have h_mul_swap (a b c : ℝ) : a * b * c = b * (a * c) :=
-    (mul_assoc a b c).trans (mul_left_comm a b c)
-  have h_LHS_pt :
-      ∫ x in tsupport χ, χ x * D.uChart x * (fderiv ℝ ψ x) ei =
-      ∫ x in tsupport χ, D.uChart x * (χ x * (fderiv ℝ ψ x) ei) := by
-    refine MeasureTheory.integral_congr_ae ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x
-    exact h_mul_swap (χ x) (D.uChart x) ((fderiv ℝ ψ x) ei)
-  have h_RHS_split :
-      ∫ x in tsupport χ, G x * ψ x =
-      (∫ x in tsupport χ, D.uChart x * (ψ x * (fderiv ℝ χ x) ei)) +
-      ∫ x in tsupport χ, D.weakPartial i x * (χ x * ψ x) := by
-    rw [← MeasureTheory.integral_add h_term3_int h_term2_int]
-    refine MeasureTheory.integral_congr_ae ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x
-    change ((fderiv ℝ χ x) ei * D.uChart x + χ x * D.weakPartial i x) * ψ x =
-      D.uChart x * (ψ x * (fderiv ℝ χ x) ei) + D.weakPartial i x * (χ x * ψ x)
-    exact (add_mul _ _ _).trans (congrArg₂ (fun a b : ℝ => a + b)
-      ((h_mul_swap ((fderiv ℝ χ x) ei) (D.uChart x) (ψ x)).trans
-        (congrArg (fun t : ℝ => D.uChart x * t)
-          (mul_comm ((fderiv ℝ χ x) ei) (ψ x))))
-      (h_mul_swap (χ x) (D.weakPartial i x) (ψ x)))
-  rw [h_LHS_pt, h_RHS_split]
-  apply eq_neg_iff_add_eq_zero.mpr
-  rw [← add_assoc, h_ibp_chart, neg_add_cancel]
+  obtain ⟨U, hU_open, hK_sub, hU_closure_sub, hU_closure_compact⟩ :=
+    exists_open_between_and_isCompact_closure hχ_cs
+      (chartTargetEuclid_isOpen (I := I) (M := M) α) hχ_support_in
+  have hU_closure_meas : MeasurableSet (closure U) :=
+    isClosed_closure.measurableSet
+  have hu_lp : MemLp D.uChart 2 ((volume : Measure EuclN).restrict U) :=
+    (memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+      D.u_chart_memLp_weighted hU_closure_compact hU_closure_meas
+      hU_closure_sub).mono_measure (Measure.restrict_mono subset_closure le_rfl)
+  have hg_lp : MemLp (D.weakPartial i) 2 ((volume : Measure EuclN).restrict U) :=
+    (D.weak_partial_locally_memLp i (closure U) hU_closure_compact
+      hU_closure_sub).mono_measure (Measure.restrict_mono subset_closure le_rfl)
+  have hweak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
+      (D.weakPartial i) D.uChart U :=
+    (D.weak_partial_isWeakPartial i).restrict hU_open
+      (subset_closure.trans hU_closure_sub)
+  have hmain := hasWeakPartialDeriv_mul_cutoff_univ (d := Module.finrank ℝ E)
+    hU_open hu_lp hg_lp i hweak hχ_smooth hχ_cs hK_sub
+  simpa only [add_comm] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weak_partials_cutoff_uChart
@@ -732,81 +537,13 @@ theorem nirenbergTestFunction_smooth_seq
       (d := Module.finrank ℝ E) hη_support k h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_translate_eq_local (k : Fin (Module.finrank ℝ E)) (h : ℝ)
-    (F : EuclN → ℝ) :
-    eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-      (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) =
-      eLpNorm F 2 (volume : Measure EuclN) := by
-  set τ : EuclN ≃ₜ EuclN :=
-    Homeomorph.addRight (h • EuclideanSpace.single k 1) with hτ_def
-  have hMP : MeasurePreserving τ volume volume := by
-    rw [show (τ : EuclN → EuclN) = fun x => x + h • EuclideanSpace.single k 1
-      from rfl]
-    exact measurePreserving_add_right volume _
-  have hτ_emb : MeasurableEmbedding τ := τ.measurableEmbedding
-  have h_eq :
-      DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F = F ∘ (τ : EuclN → EuclN) := rfl
-  rw [h_eq]
-  rw [show eLpNorm F 2 (volume : Measure EuclN) =
-      eLpNorm F 2 (Measure.map τ volume) from by rw [hMP.map_eq]]
-  exact (hτ_emb.eLpNorm_map_measure (g := F) (p := 2)).symm
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_diffQuot_le_local
     (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) {F : EuclN → ℝ} :
     eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
       (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) ≤
       (2 / ENNReal.ofReal |h|) * eLpNorm F 2 (volume : Measure EuclN) := by
-  have h_dq_eq : DifferentialGeometry.Analysis.Sobolev.diffQuot
-      (d := Module.finrank ℝ E) k h F =
-      fun x => h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F x - F x) := by
-    funext x
-    rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-      (d := Module.finrank ℝ E) k hh F x]
-    change (F (x + h • EuclideanSpace.single k 1) - F x) / h =
-      h⁻¹ * (F (x + h • EuclideanSpace.single k 1) - F x)
-    field_simp
-  rw [h_dq_eq]
-  have h_eq_pi : (fun x => h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F x - F x)) =
-      h⁻¹ • (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F - F) := by
-    funext x
-    simp [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  rw [h_eq_pi]
-  rw [eLpNorm_const_smul h⁻¹]
-  have h_minkowski :
-      eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN) ≤
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) +
-          eLpNorm F 2 (volume : Measure EuclN) :=
-    eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  rw [eLpNorm_translate_eq_local k h F] at h_minkowski
-  have h_step : eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-      (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN) ≤
-      2 * eLpNorm F 2 (volume : Measure EuclN) := by
-    rw [two_mul]; exact h_minkowski
-  have h_inv_abs : |h⁻¹| = |h|⁻¹ := abs_inv _
-  have habs_h_pos : 0 < |h| := abs_pos.mpr hh
-  have h_ofReal_inv :
-      ENNReal.ofReal |h⁻¹| = (ENNReal.ofReal |h|)⁻¹ := by
-    rw [h_inv_abs]
-    exact ENNReal.ofReal_inv_of_pos habs_h_pos
-  have h_enorm_abs : (‖(h⁻¹ : ℝ)‖ₑ : ℝ≥0∞) = ENNReal.ofReal |h⁻¹| := by
-    rw [Real.enorm_eq_ofReal_abs]
-  rw [h_enorm_abs, h_ofReal_inv]
-  calc (ENNReal.ofReal |h|)⁻¹ *
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN)
-      ≤ (ENNReal.ofReal |h|)⁻¹ *
-          (2 * eLpNorm F 2 (volume : Measure EuclN)) := by gcongr
-    _ = 2 / ENNReal.ofReal |h| * eLpNorm F 2 (volume : Measure EuclN) := by
-        rw [← mul_assoc]
-        congr 1
-        rw [ENNReal.div_eq_inv_mul]
+  exact DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
+    (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh F
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma nirenbergTestFunction_sub
@@ -814,25 +551,8 @@ private lemma nirenbergTestFunction_sub
     (nirenbergTestFunction (d := Module.finrank ℝ E) k h η u₁) -
         (nirenbergTestFunction (d := Module.finrank ℝ E) k h η u₂) =
       nirenbergTestFunction (d := Module.finrank ℝ E) k h η (u₁ - u₂) := by
-  unfold nirenbergTestFunction
-  have h_inner_sub :
-      (fun y => (η y)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h (u₁ - u₂) y) =
-      (fun y => (η y)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u₁ y) -
-      (fun y => (η y)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u₂ y) := by
-    funext y
-    rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_sub
-      (d := Module.finrank ℝ E) k h]
-    simp [Pi.sub_apply]
-    ring
-  rw [h_inner_sub]
-  rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_sub
-    (d := Module.finrank ℝ E) k (-h)]
+  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub
+    (d := Module.finrank ℝ E) k h η u₁ u₂
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nirenbergTestFunction_seq_tendsto_eLpNorm
@@ -980,21 +700,6 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         (volume : Measure EuclN) :=
       cutoff_uChart_memLp_two_univ (I := I) (M := M) D
         hχ_smooth hχ_cs hχ_support_in
-    have h_aesm_diff : ∀ n,
-        AEStronglyMeasurable (uSeq n - fun x => χ x * D.uChart x)
-          (volume : Measure EuclN) := by
-      intro n
-      have h_uSeq_aesm : AEStronglyMeasurable (uSeq n)
-          (volume : Measure EuclN) :=
-        (hu_seq_smooth n).continuous.aestronglyMeasurable
-      exact h_uSeq_aesm.sub h_χu_lp.aestronglyMeasurable
-    have h_diff_lp : ∀ n,
-        MemLp (uSeq n - fun x => χ x * D.uChart x) 2
-          (volume : Measure EuclN) := by
-      intro n
-      have h_uSeq_lp : MemLp (uSeq n) 2 (volume : Measure EuclN) :=
-        (hu_seq_smooth n).continuous.memLp_of_hasCompactSupport (hu_seq_cs n)
-      exact h_uSeq_lp.sub h_χu_lp
     have h_bound : ∀ n,
         eLpNorm (nirenbergTestFunction (d := Module.finrank ℝ E) k h η
           (uSeq n - fun x => χ x * D.uChart x)) 2
@@ -1004,31 +709,17 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
             eLpNorm (uSeq n - fun x => χ x * D.uChart x) 2
               (volume : Measure EuclN)) := by
       intro n
+      have h_uSeq_lp : MemLp (uSeq n) 2 (volume : Measure EuclN) :=
+        (hu_seq_smooth n).continuous.memLp_of_hasCompactSupport (hu_seq_cs n)
       have h_test_bound :=
-        eLpNorm_nirenbergTestFunction_le (d := Module.finrank ℝ E)
-          k hh hη_cont (h_aesm_diff n) hM_η_nn hM_η_bd
+        eLpNorm_nirenbergTestFunction_sub_le (d := Module.finrank ℝ E)
+          k hh hη_cont hM_η_nn hM_η_bd h_uSeq_lp h_χu_lp
       have h_dq_bound :=
-        eLpNorm_diffQuot_le_local k hh (F := uSeq n - fun x => χ x * D.uChart x)
-      have h_step1 :
-          eLpNorm (nirenbergTestFunction (d := Module.finrank ℝ E) k h η
-            (uSeq n - fun x => χ x * D.uChart x)) 2
-            (volume : Measure EuclN) ≤
-          (2 / ENNReal.ofReal |h|) * ENNReal.ofReal (M_η^2) *
-            eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h
-              (uSeq n - fun x => χ x * D.uChart x)) 2
-            (volume : Measure EuclN) := h_test_bound
-      have h_step2 :
-          (2 / ENNReal.ofReal |h|) * ENNReal.ofReal (M_η^2) *
-            eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h
-              (uSeq n - fun x => χ x * D.uChart x)) 2
-            (volume : Measure EuclN) ≤
-          (2 / ENNReal.ofReal |h|) * ENNReal.ofReal (M_η^2) *
-            ((2 / ENNReal.ofReal |h|) *
-              eLpNorm (uSeq n - fun x => χ x * D.uChart x) 2
-                (volume : Measure EuclN)) := by gcongr
-      exact h_step1.trans h_step2
+        DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
+          (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh
+          (uSeq n - fun x => χ x * D.uChart x)
+      rw [← nirenbergTestFunction_sub]
+      exact h_test_bound.trans (mul_le_mul' le_rfl h_dq_bound)
     have h_diff_eLp_eq : ∀ n,
         eLpNorm (fun x => uSeq n x - χ x * D.uChart x) 2
           (volume : Measure EuclN) =

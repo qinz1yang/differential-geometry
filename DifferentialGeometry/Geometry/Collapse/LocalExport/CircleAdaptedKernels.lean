@@ -5,6 +5,27 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
 import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -37,7 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem rescaled_rankTwo_tests_LC87 (g : SmoothRiemannianMetric I M)
+theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
     {ε R : ℝ}
@@ -107,7 +128,7 @@ theorem rescaled_rankTwo_tests_LC87 (g : SmoothRiemannianMetric I M)
 
 end Transport
 
-def circleProductRescale_LC87 {Y : Type*} [mY : MetricSpace Y]
+def circleProductRescale {Y : Type*} [mY : MetricSpace Y]
     (c : ℝ) (hc : 0 < c) :
     @IsometryEquiv (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
       ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoEMetricSpace
@@ -181,7 +202,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
     M m instChart instManifold instSigma instComplete instRB instRiem instContinuous
     g hEnorm Y mY q a β hβ F hsec
   have htransport := fun (ηc : M → ℝ²) (ε' R : ℝ) =>
-    rescaled_rankTwo_tests_LC87 (I := I) g hEnorm F ηc (ε := ε') (R := R)
+    rescaled_rankTwo_tests (I := I) g hEnorm F ηc (ε := ε') (R := R)
   have hβp : 0 < β := F.error_pos
   have hβsmall : β ≤ 1 / 1000 := hβ.trans (min_le_right _ _)
   let ν : ℝ := 804 * β
@@ -203,7 +224,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let original := F.toFun
   let Fc := F.recenterRescale q (by norm_num : (0 : ℝ) < (201 : ℝ)⁻¹)
     hbudget hνone hdomain
-  let e := circleProductRescale_LC87 (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
+  let e := circleProductRescale (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
   have hbase : e (F.toFun q) = WithLp.toLp 2 ((0 : ℝ²), a) := by
     rw [F.basepoint]
     change WithLp.toLp 2 ((201 : ℝ)⁻¹ • (0 : ℝ²), a) = _
@@ -250,11 +271,11 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   have hsm : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (@ball M m.toPseudoMetricSpace q 200) :=
     ((show ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x : M => (201 : ℝ)) (ball q 3)
       from contMDiffOn_const).smul hc).mono (fun x hx =>
-      ball_subset_ball (by norm_num) (h200 x hx))
+      _root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))
   have hder (x : M) (hx : x ∈ @ball M m.toPseudoMetricSpace q 200) :
       mvfderiv (I := I) η x = (201 : ℝ) • mvfderiv (I := I) ηc x := by
-    have hmd := (hc x (ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
-      (isOpen_ball.mem_nhds (ball_subset_ball (by norm_num) (h200 x hx)))
+    have hmd := (hc x (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
+      (isOpen_ball.mem_nhds (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx)))
       |>.mdifferentiableAt (by simp)
     simpa [η, mvfderiv_const] using
       (mvfderiv_fun_smul (I := I) (a := fun x : M => (201 : ℝ)) mdifferentiableAt_const hmd)

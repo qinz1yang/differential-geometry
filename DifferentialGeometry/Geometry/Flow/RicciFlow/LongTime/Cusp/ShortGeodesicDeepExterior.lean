@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepTruncation
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +11,7 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_ball_of_isCompact_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} {S : Set H.Carrier}
+theorem exists_ball_of_isCompact {H : FiniteVolumeHyperbolicModel.{u}} {S : Set H.Carrier}
     (hS : IsCompact S) : ∃ R : ℝ, 0 < R ∧ S ⊆ riemannianBallOf H.metric H.basepoint R := by
   let B : ℕ → Set H.Carrier := fun n => riemannianBallOf H.metric H.basepoint (n : ℝ)
   have hcover : S ⊆ ⋃ n, B n := by
@@ -30,20 +32,20 @@ theorem exists_ball_of_isCompact_CPA2 {H : FiniteVolumeHyperbolicModel.{u}} {S :
   exact riemannianBallOf_mono _ _ (by linarith)
 
 open DifferentialGeometry.RicciFlow.LongTime in
-theorem exists_deepStart_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_deepStart {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     {b : ℝ} (hb : 2 ≤ b) :
     ∃ s : ℝ, E.start ≤ s ∧ ∀ i t, s ≤ t →
-      range (deepenTruncation_CPA2 (E.truncation i) (hclosed i) hb).inclusion ⊆
+      range (deepenTruncation (E.truncation i) (hclosed i) hb).inclusion ⊆
         riemannianBallOf (cores.model i).metric (cores.model i).basepoint (cores.accuracy t)⁻¹ := by
   classical
   let D : (i : Fin cores.count) → HyperbolicTruncation (cores.model i) := fun i =>
-    deepenTruncation_CPA2 (E.truncation i) (hclosed i) hb
+    deepenTruncation (E.truncation i) (hclosed i) hb
   have hball : ∀ i, ∃ R : ℝ, 0 < R ∧ range (D i).inclusion ⊆
       riemannianBallOf (cores.model i).metric (cores.model i).basepoint R := fun i =>
-    exists_ball_of_isCompact_CPA2 (isCompact_range (D i).inclusion.continuous)
+    exists_ball_of_isCompact (isCompact_range (D i).inclusion.continuous)
   choose R hRpos hRball using hball
   let R₀ : ℝ := ∑ i, R i
   have hR₀ : ∀ i, R i ≤ R₀ := fun i =>
@@ -60,23 +62,23 @@ theorem exists_deepStart_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (hRball i).trans (riemannianBallOf_mono _ _ (by linarith [hR₀ i]))
 
 open DifferentialGeometry.RicciFlow.LongTime in
-def deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def deepExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     {b : ℝ} (hb : 2 ≤ b) : PersistentCuspExterior cores where
-  truncation := fun i => deepenTruncation_CPA2 (E.truncation i) (hclosed i) hb
-  start := Classical.choose (exists_deepStart_CPA2 E hclosed hb)
-  after_cores := E.after_cores.trans (Classical.choose_spec (exists_deepStart_CPA2 E hclosed hb)).1
+  truncation := fun i => deepenTruncation (E.truncation i) (hclosed i) hb
+  start := Classical.choose (exists_deepStart E hclosed hb)
+  after_cores := E.after_cores.trans (Classical.choose_spec (exists_deepStart E hclosed hb)).1
   in_ball := fun i t ht =>
-    (Classical.choose_spec (exists_deepStart_CPA2 E hclosed hb)).2 i t ht
+    (Classical.choose_spec (exists_deepStart E hclosed hb)).2 i t ht
 
 open DifferentialGeometry.RicciFlow.LongTime in
-theorem deepExterior_start_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem deepExterior_start {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
-    {b : ℝ} (hb : 2 ≤ b) : E.start ≤ (deepExterior_CPA2 E hclosed hb).start :=
-  (Classical.choose_spec (exists_deepStart_CPA2 E hclosed hb)).1
+    {b : ℝ} (hb : 2 ≤ b) : E.start ≤ (deepExterior E hclosed hb).start :=
+  (Classical.choose_spec (exists_deepStart E hclosed hb)).1
 
 end DifferentialGeometry.RicciFlow.LongTime

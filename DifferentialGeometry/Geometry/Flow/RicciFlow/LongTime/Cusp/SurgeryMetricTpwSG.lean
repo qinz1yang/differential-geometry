@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricWindowSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportSG
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.QuadraticComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -15,20 +17,20 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) 
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
 
-def windowMetric_SG (t : ℝ) (ht : t ∈ J) :
+def windowMetric (t : ℝ) (ht : t ∈ J) :
     SmoothRiemannianMetric (𝓡 3) ((T.history N).backwardSurvivorDomain Fs Ls hFL) :=
   DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph
-    (postMetric T t) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht)
-    (windowEmbed_isLocalDiffeomorph_SG T N Fs Ls hFL J hJh hst t ht)
-    (windowEmbed_injective_SG T N Fs Ls hFL J hJh hst t ht)
+    (postMetric T t) (windowEmbed T N Fs Ls hFL J hJh hst t ht)
+    (windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst t ht)
+    (windowEmbed_injective T N Fs Ls hFL J hJh hst t ht)
 
-theorem windowMetric_inner_SG (t : ℝ) (ht : t ∈ J)
+theorem windowMetric_inner (t : ℝ) (ht : t ∈ J)
     (x : (T.history N).backwardSurvivorDomain Fs Ls hFL) (u : TangentSpace (𝓡 3) x) :
-    (windowMetric_SG T N Fs Ls hFL J hJh hst t ht).inner x u u =
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht x u :=
+    (windowMetric T N Fs Ls hFL J hJh hst t ht).inner x u u =
+      windowQuad T N Fs Ls hFL J hJh hst t ht x u :=
   DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph_inner _ _ _ _ x u u
 
-theorem window_hmetric_left_D_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
+theorem window_hmetric_left_D {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hself : ∀ s y, Φ s s y = y)
@@ -37,30 +39,30 @@ theorem window_hmetric_left_D_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ �
     {KD : Set ((T.history N).backwardSurvivorDomain Fs Ls hFL)} (hKD : IsCompact KD)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ s (hs : s ∈ J), s < τ₀ → |s - τ₀| < η → ∀ x ∈ KD, ∀ u : TangentSpace (𝓡 3) x,
-      windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ (Φ s τ₀ x)
+      windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ (Φ s τ₀ x)
           (mfderiv (𝓡 3) (𝓡 3) (Φ s τ₀) x u) ≤
-        Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst s hs x u := by
+        Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst s hs x u := by
   have hε2 : 0 < ε / 2 := by linarith
   have hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : ℝ × (T.history N).backwardSurvivorDomain Fs Ls hFL => Φ q.1 τ₀ q.2) :=
     hsm.comp ((contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd)
-  obtain ⟨δ1, hδ1, h1⟩ := exists_near_id_quadratic_SG
-    (windowMetric_SG T N Fs Ls hFL J hJh hst τ₀ hτ) (fun q => Φ q.1 τ₀ q.2) hf τ₀
+  obtain ⟨δ1, hδ1, h1⟩ := DifferentialGeometry.Geometry.Metric.exists_eventually_quadratic_le_of_eq_id
+    (windowMetric T N Fs Ls hFL J hJh hst τ₀ hτ) (fun q => Φ q.1 τ₀ q.2) hf τ₀
     (hself τ₀) hKD hε2
-  obtain ⟨δ2, hδ2, h2⟩ := window_quad_close_SG T N Fs Ls hFL J hJh hst hτ0 hτ hJo hKD hε2
+  obtain ⟨δ2, hδ2, h2⟩ := window_quad_close T N Fs Ls hFL J hJh hst hτ0 hτ hJo hKD hε2
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, fun s hs hlt hd x hx u => ?_⟩
   have a := h1 s (lt_of_lt_of_le hd (min_le_left _ _)) x hx u
-  rw [windowMetric_inner_SG, windowMetric_inner_SG] at a
+  rw [windowMetric_inner, windowMetric_inner] at a
   have b := (h2 s hs (lt_of_lt_of_le hd (min_le_right _ _)) x hx u).2
   have hexp : Real.exp ε = Real.exp (ε / 2) * Real.exp (ε / 2) := by
     rw [← Real.exp_add]; congr 1; ring
   rw [hexp]
-  calc _ ≤ Real.exp (ε / 2) * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u := a
-    _ ≤ Real.exp (ε / 2) * (Real.exp (ε / 2) * windowQuad_SG T N Fs Ls hFL J hJh hst s hs x u) :=
+  calc _ ≤ Real.exp (ε / 2) * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u := a
+    _ ≤ Real.exp (ε / 2) * (Real.exp (ε / 2) * windowQuad T N Fs Ls hFL J hJh hst s hs x u) :=
       mul_le_mul_of_nonneg_left b (Real.exp_pos _).le
     _ = _ := by ring
 
-theorem window_hmetric_right_D_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
+theorem window_hmetric_right_D {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hself : ∀ s y, Φ s s y = y)
@@ -69,9 +71,9 @@ theorem window_hmetric_right_D_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     {KD : Set ((T.history N).backwardSurvivorDomain Fs Ls hFL)} (hKD : IsCompact KD)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ t (ht : t ∈ J), τ₀ ≤ t → |t - τ₀| < η → ∀ x ∈ KD, ∀ u : TangentSpace (𝓡 3) x,
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht (Φ τ₀ t x)
+      windowQuad T N Fs Ls hFL J hJh hst t ht (Φ τ₀ t x)
           (mfderiv (𝓡 3) (𝓡 3) (Φ τ₀ t) x u) ≤
-        Real.exp ε * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u := by
+        Real.exp ε * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u := by
   have hε2 : 0 < ε / 2 := by linarith
   have hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : ℝ × (T.history N).backwardSurvivorDomain Fs Ls hFL => Φ τ₀ q.1 q.2) :=
@@ -79,24 +81,24 @@ theorem window_hmetric_right_D_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
   have hKc : IsCompact ((fun q : ℝ × (T.history N).backwardSurvivorDomain Fs Ls hFL =>
       Φ τ₀ q.1 q.2) '' (Icc τ₀ (τ₀ + 1) ×ˢ KD)) :=
     (isCompact_Icc.prod hKD).image hf.continuous
-  obtain ⟨δ1, hδ1, h1⟩ := exists_near_id_quadratic_SG
-    (windowMetric_SG T N Fs Ls hFL J hJh hst τ₀ hτ) (fun q => Φ τ₀ q.1 q.2) hf τ₀
+  obtain ⟨δ1, hδ1, h1⟩ := DifferentialGeometry.Geometry.Metric.exists_eventually_quadratic_le_of_eq_id
+    (windowMetric T N Fs Ls hFL J hJh hst τ₀ hτ) (fun q => Φ τ₀ q.1 q.2) hf τ₀
     (hself τ₀) hKD hε2
-  obtain ⟨δ2, hδ2, h2⟩ := window_quad_right_close_SG T N Fs Ls hFL J hJh hst hτ hKc hε2
+  obtain ⟨δ2, hδ2, h2⟩ := window_quad_right_close T N Fs Ls hFL J hJh hst hτ hKc hε2
   refine ⟨min (min δ1 δ2) 1, lt_min (lt_min hδ1 hδ2) one_pos, fun t ht hle hd x hx u => ?_⟩
   have hd1 : |t - τ₀| < δ1 := lt_of_lt_of_le hd ((min_le_left _ _).trans (min_le_left _ _))
   have hd2 : |t - τ₀| < δ2 := lt_of_lt_of_le hd ((min_le_left _ _).trans (min_le_right _ _))
   have hd3 : t - τ₀ < 1 := lt_of_le_of_lt (le_abs_self _) (lt_of_lt_of_le hd (min_le_right _ _))
   have a := h1 t hd1 x hx u
-  rw [windowMetric_inner_SG, windowMetric_inner_SG] at a
+  rw [windowMetric_inner, windowMetric_inner] at a
   have b := (h2 t ht hle hd2 _ ⟨(t, x), ⟨⟨hle, by linarith⟩, hx⟩, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (Φ τ₀ t) x u)).1
   have hexp : Real.exp ε = Real.exp (ε / 2) * Real.exp (ε / 2) := by
     rw [← Real.exp_add]; congr 1; ring
   rw [hexp]
-  calc _ ≤ Real.exp (ε / 2) * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ (Φ τ₀ t x)
+  calc _ ≤ Real.exp (ε / 2) * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ (Φ τ₀ t x)
           (mfderiv (𝓡 3) (𝓡 3) (Φ τ₀ t) x u) := b
-    _ ≤ Real.exp (ε / 2) * (Real.exp (ε / 2) * windowQuad_SG T N Fs Ls hFL J hJh hst τ₀ hτ x u) :=
+    _ ≤ Real.exp (ε / 2) * (Real.exp (ε / 2) * windowQuad T N Fs Ls hFL J hJh hst τ₀ hτ x u) :=
       mul_le_mul_of_nonneg_left a (Real.exp_pos _).le
     _ = _ := by ring
 
@@ -106,7 +108,7 @@ theorem inner_congr_point_SG {X : OrientedThreeStage.{u}} (m : X.Metric) {a b : 
   subst h
   rfl
 
-theorem window_transport_mfderiv_SG
+theorem window_transport_mfderiv
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
@@ -114,41 +116,41 @@ theorem window_transport_mfderiv_SG
     (s t : ℝ) (hs : s ∈ J) (ht : t ∈ J)
     (w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (x : (T.history N).backwardSurvivorDomain Fs Ls hFL) (u : TangentSpace (𝓡 3) x) :
-    mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-        (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x)
-        (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) x u) =
-      mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) (Φ s t x)
+    mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+        (windowEmbed T N Fs Ls hFL J hJh hst s hs x)
+        (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x u) =
+      mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst t ht) (Φ s t x)
         (mfderiv (𝓡 3) (𝓡 3) (Φ s t) x u) := by
-  have hPs := windowTransport_contMDiffOn_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ hsm
+  have hPs := windowTransport_contMDiffOn T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ hsm
   have hP : MDifferentiableAt (𝓡 3) (𝓡 3)
-      (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-      (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x) :=
+      (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+      (windowEmbed T N Fs Ls hFL J hJh hst s hs x) :=
     (hPs.contMDiffAt
-      ((windowEmbed_isOpenEmbedding_SG T N Fs Ls hFL J hJh hst s hs).isOpen_range.mem_nhds
+      ((windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst s hs).isOpen_range.mem_nhds
         ⟨x, rfl⟩)).mdifferentiableAt (by simp)
-  have hιs : MDifferentiableAt (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) x :=
-    ((windowEmbed_contMDiff_SG T N Fs Ls hFL J hJh hst s hs).contMDiffAt).mdifferentiableAt
+  have hιs : MDifferentiableAt (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x :=
+    ((windowEmbed_contMDiff T N Fs Ls hFL J hJh hst s hs).contMDiffAt).mdifferentiableAt
       (by simp)
-  have hιt : MDifferentiableAt (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht)
+  have hιt : MDifferentiableAt (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst t ht)
       (Φ s t x) :=
-    ((windowEmbed_contMDiff_SG T N Fs Ls hFL J hJh hst t ht).contMDiffAt).mdifferentiableAt
+    ((windowEmbed_contMDiff T N Fs Ls hFL J hJh hst t ht).contMDiffAt).mdifferentiableAt
       (by simp)
   have hΦx : MDifferentiableAt (𝓡 3) (𝓡 3) (Φ s t) x :=
-    ((isotopy_slice_contMDiff_SG T N Fs Ls hFL Φ s t hsm).contMDiffAt).mdifferentiableAt
+    ((isotopy_slice_contMDiff T N Fs Ls hFL Φ s t hsm).contMDiffAt).mdifferentiableAt
       (by simp)
-  have hfun : (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀) ∘
-      (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) =
-      (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) ∘ (Φ s t) :=
-    funext fun y => windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ y
+  have hfun : (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀) ∘
+      (windowEmbed T N Fs Ls hFL J hJh hst s hs) =
+      (windowEmbed T N Fs Ls hFL J hJh hst t ht) ∘ (Φ s t) :=
+    funext fun y => windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ y
   have h1 := mfderiv_comp x hP hιs
-  have h2 : mfderiv (𝓡 3) (𝓡 3) ((windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) ∘ (Φ s t)) x =
-      (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) (Φ s t x)).comp
+  have h2 : mfderiv (𝓡 3) (𝓡 3) ((windowEmbed T N Fs Ls hFL J hJh hst t ht) ∘ (Φ s t)) x =
+      (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst t ht) (Φ s t x)).comp
         (mfderiv (𝓡 3) (𝓡 3) (Φ s t) x) := mfderiv_comp x hιt hΦx
   rw [hfun] at h1
   have h3 := congrArg (fun L => L u) (h1.symm.trans h2)
   exact h3
 
-theorem window_transport_quad_SG
+theorem window_transport_quad
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
@@ -157,29 +159,29 @@ theorem window_transport_quad_SG
     (w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (x : (T.history N).backwardSurvivorDomain Fs Ls hFL) (u : TangentSpace (𝓡 3) x) :
     (postMetric T t).inner
-        (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀
-          (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x))
-        (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-          (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x)
-          (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) x u))
-        (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-          (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x)
-          (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) x u)) =
-      windowQuad_SG T N Fs Ls hFL J hJh hst t ht (Φ s t x) (mfderiv (𝓡 3) (𝓡 3) (Φ s t) x u) := by
-  rw [window_transport_mfderiv_SG T N Fs Ls hFL J hJh hst Φ hsm s t hs ht w₀ x u]
+        (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀
+          (windowEmbed T N Fs Ls hFL J hJh hst s hs x))
+        (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+          (windowEmbed T N Fs Ls hFL J hJh hst s hs x)
+          (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x u))
+        (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+          (windowEmbed T N Fs Ls hFL J hJh hst s hs x)
+          (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x u)) =
+      windowQuad T N Fs Ls hFL J hJh hst t ht (Φ s t x) (mfderiv (𝓡 3) (𝓡 3) (Φ s t) x u) := by
+  rw [window_transport_mfderiv T N Fs Ls hFL J hJh hst Φ hsm s t hs ht w₀ x u]
   exact inner_congr_point_SG (postMetric T t)
-    (windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ x) _
+    (windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ x) _
 
-theorem window_mfderiv_surj_SG (s : ℝ) (hs : s ∈ J)
+theorem window_mfderiv_surj (s : ℝ) (hs : s ∈ J)
     (x : (T.history N).backwardSurvivorDomain Fs Ls hFL)
-    (w : TangentSpace (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs x)) :
+    (w : TangentSpace (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs x)) :
     ∃ u : TangentSpace (𝓡 3) x,
-      mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) x u = w := by
-  have hl := windowEmbed_isLocalDiffeomorph_SG T N Fs Ls hFL J hJh hst s hs
+      mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x u = w := by
+  have hl := windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst s hs
   let e := hl.mfderivToContinuousLinearEquiv (by decide) x
   exact ⟨e.symm w, e.apply_symm_apply w⟩
 
-theorem window_tpw_metric_left_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
+theorem window_tpw_metric_left {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ ∈ J) (hJo : IsOpen J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hself : ∀ s y, Φ s s y = y)
@@ -189,21 +191,21 @@ theorem window_tpw_metric_left_SG {τ₀ : ℝ} (hτ0 : 0 < τ₀) (hτ : τ₀ 
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ s (hs : s ∈ J), s < τ₀ → |s - τ₀| < η →
       ∀ w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL,
-      ∀ p ∈ windowEmbed_SG T N Fs Ls hFL J hJh hst s hs '' KD, ∀ w : TangentSpace (𝓡 3) p,
-        (postMetric T τ₀).inner (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀ p)
-            (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀) p w)
-            (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀) p
+      ∀ p ∈ windowEmbed T N Fs Ls hFL J hJh hst s hs '' KD, ∀ w : TangentSpace (𝓡 3) p,
+        (postMetric T τ₀).inner (windowTransport T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀ p)
+            (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀) p w)
+            (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ s τ₀ hs hτ w₀) p
               w) ≤
           Real.exp ε * (postMetric T s).inner p w w := by
-  obtain ⟨η, hη, h⟩ := window_hmetric_left_D_SG T N Fs Ls hFL J hJh hst hτ0 hτ hJo Φ hself hsm
+  obtain ⟨η, hη, h⟩ := window_hmetric_left_D T N Fs Ls hFL J hJh hst hτ0 hτ hJo Φ hself hsm
     hKD hε
   refine ⟨η, hη, fun s hs hlt hd w₀ p hp w => ?_⟩
   obtain ⟨x, hx, rfl⟩ := hp
-  obtain ⟨u, rfl⟩ := window_mfderiv_surj_SG T N Fs Ls hFL J hJh hst s hs x w
-  rw [window_transport_quad_SG T N Fs Ls hFL J hJh hst Φ hsm s τ₀ hs hτ w₀ x u]
+  obtain ⟨u, rfl⟩ := window_mfderiv_surj T N Fs Ls hFL J hJh hst s hs x w
+  rw [window_transport_quad T N Fs Ls hFL J hJh hst Φ hsm s τ₀ hs hτ w₀ x u]
   exact h s hs hlt hd x hx u
 
-theorem window_tpw_metric_right_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
+theorem window_tpw_metric_right {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (hself : ∀ s y, Φ s s y = y)
@@ -213,17 +215,17 @@ theorem window_tpw_metric_right_SG {τ₀ : ℝ} (hτ : τ₀ ∈ J)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ t (ht : t ∈ J), τ₀ ≤ t → |t - τ₀| < η →
       ∀ w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL,
-      ∀ p ∈ windowEmbed_SG T N Fs Ls hFL J hJh hst τ₀ hτ '' KD, ∀ w : TangentSpace (𝓡 3) p,
-        (postMetric T t).inner (windowTransport_SG T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀ p)
-            (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀) p w)
-            (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀) p
+      ∀ p ∈ windowEmbed T N Fs Ls hFL J hJh hst τ₀ hτ '' KD, ∀ w : TangentSpace (𝓡 3) p,
+        (postMetric T t).inner (windowTransport T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀ p)
+            (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀) p w)
+            (mfderiv (𝓡 3) (𝓡 3) (windowTransport T N Fs Ls hFL J hJh hst Φ τ₀ t hτ ht w₀) p
               w) ≤
           Real.exp ε * (postMetric T τ₀).inner p w w := by
-  obtain ⟨η, hη, h⟩ := window_hmetric_right_D_SG T N Fs Ls hFL J hJh hst hτ Φ hself hsm hKD hε
+  obtain ⟨η, hη, h⟩ := window_hmetric_right_D T N Fs Ls hFL J hJh hst hτ Φ hself hsm hKD hε
   refine ⟨η, hη, fun t ht hle hd w₀ p hp w => ?_⟩
   obtain ⟨x, hx, rfl⟩ := hp
-  obtain ⟨u, rfl⟩ := window_mfderiv_surj_SG T N Fs Ls hFL J hJh hst τ₀ hτ x w
-  rw [window_transport_quad_SG T N Fs Ls hFL J hJh hst Φ hsm τ₀ t hτ ht w₀ x u]
+  obtain ⟨u, rfl⟩ := window_mfderiv_surj T N Fs Ls hFL J hJh hst τ₀ hτ x w
+  rw [window_transport_quad T N Fs Ls hFL J hJh hst Φ hsm τ₀ t hτ ht w₀ x u]
   exact h t ht hle hd x hx u
 
 end DifferentialGeometry.RicciFlow.LongTime

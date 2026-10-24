@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceFieldSecondDerivative
 import DifferentialGeometry.Geometry.Geodesic.Local
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 
@@ -32,7 +35,7 @@ private local instance supportBoundSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance supportBoundT2 : T2Space F.M := F.t2
 private local instance supportBoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_final_tails
+theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
     {δ T a₀ μ Λ A B K₀ C N U : ℝ} (hδ : 0 < δ)
     (ha₀ : a₀ < Real.sqrt δ)
     (hμ : 0 ≤ μ) (hΛ : 0 ≤ Λ) (hA : 0 ≤ A) :
@@ -258,7 +261,7 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_time_i
         (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
         deriv (deriv phi) 0 ≤ D := by
   obtain ⟨D, hD, hsupport⟩ :=
-    exists_uniform_redLength_upper_support_second_derivative_bound_on_final_tails
+    exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
       (δ := δ) (T := T) (a₀ := 0) (B := B) (K₀ := K₀) (C := C) (N := N) (U := U)
       hδ (Real.sqrt_pos.mpr hδ) hμ hΛ hA
   refine ⟨D, hD, ?_⟩

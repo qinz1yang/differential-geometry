@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set MeasureTheory

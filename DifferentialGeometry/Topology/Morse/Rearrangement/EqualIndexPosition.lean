@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.Morse.Strip.Terminal
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
   morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split

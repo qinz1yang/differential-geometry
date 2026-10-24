@@ -10,9 +10,9 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedComparisonPacket.exists_extension_of_near_coordinates
+theorem PairedAngleComparison.exists_extension_of_near_coordinates
     {δ β : ℝ} {V Ω : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))
@@ -26,7 +26,7 @@ theorem PairedComparisonPacket.exists_extension_of_near_coordinates
     (hcoord : ∀ i, |dist x (a i) - dist y (a i)| ≤ (β / (100 * Real.pi)) ^ 2 * dist x y) :
     ∃ z ∈ V, dist x z = dist y z ∧ dist x y / 2 ≤ dist x z ∧
       dist x z < 3 * dist x y / 4 ∧
-      PairedComparisonPacket β {z} (fun i : Option ι => i.elim x a) (fun i : Option ι => i.elim y b) ∧
+      PairedAngleComparison β {z} (fun i : Option ι => i.elim x a) (fun i : Option ι => i.elim y b) ∧
       range (fun i : Option ι => i.elim x a) ∪ range (fun i : Option ι => i.elim y b) ⊆ Ω := by
   have hx : x ∈ V := hball (mem_closedBall_self hL.le)
   have hy : y ∈ V := hball (by rw [mem_closedBall, dist_comm y x])

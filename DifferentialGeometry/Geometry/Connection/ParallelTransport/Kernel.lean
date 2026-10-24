@@ -1,67 +1,20 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Bundle.SmoothSubbundle.Range
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Contraction
-import DifferentialGeometry.Tensor.Alternating.ContractionSubbundle
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
+import DifferentialGeometry.Geometry.TensorField.Alternating.ContractionSubbundle
+import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
 
 set_option autoImplicit false
 
 noncomputable section
-
-namespace LinearEquiv
-
-variable {V W : Type*} [AddCommGroup V] [Module ℝ V]
-  [AddCommGroup W] [Module ℝ W]
-  {source : V →ₗ[ℝ] V} {target : W →ₗ[ℝ] W}
-
-private theorem map_ker_eq_ker_of_intertwining (e : V ≃ₗ[ℝ] W)
-    (h : e.toLinearMap.comp source =
-      target.comp e.toLinearMap) :
-    Submodule.map e.toLinearMap source.ker = target.ker := by
-  apply le_antisymm
-  · rintro y ⟨v, hv, rfl⟩
-    apply LinearMap.mem_ker.mpr
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L v) h
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.mem_ker.mp hv] at hz
-    simpa using hz.symm
-  · intro y hy
-    let v : V := e.symm y
-    have hv : source v = 0 := by
-      apply e.injective
-      have hmapv : e v = y := by simp [v]
-      calc
-        e (source v) = target (e v) := by
-          simpa [LinearMap.comp_apply] using
-            congrArg (fun L : V →ₗ[ℝ] W => L v) h
-        _ = target y := by rw [hmapv]
-        _ = 0 := LinearMap.mem_ker.mp hy
-        _ = e 0 := by simp
-    exact ⟨v, hv, by simp [v]⟩
-
-private theorem map_range_eq_range_of_intertwining (e : V ≃ₗ[ℝ] W)
-    (h : e.toLinearMap.comp source =
-      target.comp e.toLinearMap) :
-    Submodule.map e.toLinearMap source.range = target.range := by
-  apply le_antisymm
-  · rintro y ⟨v, ⟨z, rfl⟩, rfl⟩
-    refine ⟨e z, ?_⟩
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L z) h
-    simpa [LinearMap.comp_apply] using hz.symm
-  · intro y hy
-    rcases hy with ⟨w, rfl⟩
-    let z : V := e.symm w
-    refine ⟨source z, ⟨z, rfl⟩, ?_⟩
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L z) h
-    simpa [z, LinearMap.comp_apply] using hz
-
-end LinearEquiv
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -82,16 +35,18 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 theorem map_ker_eq_ker (h : LinearIsometryKernelIntertwining V W source target) :
     Submodule.map h.map.toLinearMap source.ker = target.ker := by
-  exact h.map.toLinearEquiv.map_ker_eq_ker_of_intertwining h.intertwining
+  exact h.map.toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 theorem finrank_ker_eq (h : LinearIsometryKernelIntertwining V W source target) :
-    Module.finrank ℝ source.ker = Module.finrank ℝ target.ker := by
-  rw [← h.map_ker_eq_ker]
-  exact (Submodule.equivMapOfInjective h.map.toLinearMap h.map.injective source.ker).finrank_eq
+    Module.finrank ℝ source.ker = Module.finrank ℝ target.ker :=
+  h.map.toLinearEquiv.finrank_ker_eq_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 theorem map_range_eq_range (h : LinearIsometryKernelIntertwining V W source target) :
     Submodule.map h.map.toLinearMap source.range = target.range := by
-  exact h.map.toLinearEquiv.map_range_eq_range_of_intertwining h.intertwining
+  exact h.map.toLinearEquiv.map_range_eq_range_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 end LinearIsometryKernelIntertwining
 
@@ -243,54 +198,44 @@ theorem fixed_kernel_transport (h : UhlenbeckKernelTransfer V base fixedOperator
     (x : X) :
     Submodule.map (P.transport base x).toLinearMap fixedOperator.ker =
       (physicalOperator x).ker := by
-  exact (P.transport base x).toLinearEquiv.map_ker_eq_ker_of_intertwining
-    (h.baseIntertwining x)
+  exact (P.transport base x).toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_kernel_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x y : X) :
     Submodule.map (P.transport x y).toLinearMap (physicalOperator x).ker =
       (physicalOperator y).ker := by
-  exact (P.transport x y).toLinearEquiv.map_ker_eq_ker_of_intertwining
+  exact (P.transport x y).toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    (physicalOperator x).toLinearMap (physicalOperator y).toLinearMap
     (h.pathIntertwining x y)
 
 theorem fixed_range_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
     Submodule.map (P.transport base x).toLinearMap fixedOperator.range =
       (physicalOperator x).range := by
-  exact (P.transport base x).toLinearEquiv.map_range_eq_range_of_intertwining
-    (h.baseIntertwining x)
+  exact (P.transport base x).toLinearEquiv.map_range_eq_range_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_range_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x y : X) :
     Submodule.map (P.transport x y).toLinearMap (physicalOperator x).range =
       (physicalOperator y).range := by
-  exact (P.transport x y).toLinearEquiv.map_range_eq_range_of_intertwining
+  exact (P.transport x y).toLinearEquiv.map_range_eq_range_of_comp_eq
+    (physicalOperator x).toLinearMap (physicalOperator y).toLinearMap
     (h.pathIntertwining x y)
 
 theorem physical_kernel_finrank_eq (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
-    Module.finrank ℝ fixedOperator.ker = Module.finrank ℝ (physicalOperator x).ker := by
-  calc
-    Module.finrank ℝ fixedOperator.ker =
-        Module.finrank ℝ (Submodule.map (P.transport base x).toLinearMap fixedOperator.ker) := by
-      exact (Submodule.equivMapOfInjective (P.transport base x).toLinearMap
-        (P.transport base x).injective fixedOperator.ker).finrank_eq
-    _ = Module.finrank ℝ (physicalOperator x).ker := by
-      exact congrArg (fun S : Submodule ℝ (V x) => Module.finrank ℝ S)
-        (fixed_kernel_transport (V := V) h x)
+    Module.finrank ℝ fixedOperator.ker = Module.finrank ℝ (physicalOperator x).ker :=
+  (P.transport base x).toLinearEquiv.finrank_ker_eq_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_range_finrank_eq (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
     Module.finrank ℝ fixedOperator.range =
-      Module.finrank ℝ (physicalOperator x).range := by
-  calc
-    Module.finrank ℝ fixedOperator.range =
-        Module.finrank ℝ (Submodule.map (P.transport base x).toLinearMap fixedOperator.range) := by
-      exact (Submodule.equivMapOfInjective (P.transport base x).toLinearMap
-        (P.transport base x).injective fixedOperator.range).finrank_eq
-    _ = Module.finrank ℝ (physicalOperator x).range := by
-      exact congrArg (fun S : Submodule ℝ (V x) => Module.finrank ℝ S)
-        (fixed_range_transport (V := V) h x)
+      Module.finrank ℝ (physicalOperator x).range :=
+  (P.transport base x).toLinearEquiv.finrank_range_eq_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_kernel_is_transport_invariant
     (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P) :

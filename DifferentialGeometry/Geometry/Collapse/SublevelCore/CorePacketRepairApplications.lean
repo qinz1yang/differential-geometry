@@ -35,7 +35,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-theorem lc48_repaired_packet_soul_sublevel_type {N : Type*} [TopologicalSpace N]
+theorem repaired_packet_soul_sublevel_type {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -103,7 +103,7 @@ theorem lc48_repaired_packet_soul_sublevel_type {N : Type*} [TopologicalSpace N]
     change riemannianEDistOf gN n z ≤ _
     exact h.le.trans (ENNReal.ofReal_le_ofReal (by norm_num))
   obtain ⟨-, -, -, -, -, j₁, hj₁s, -, hj₁n, hj₁D, -, hAD, hDb, hdef₁⟩ :=
-    lc48_source_collar_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
+    source_collar_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
       he hclose hlip hW hCW hηW hgrad hDNc hin hout hO Vf hV hdef hWc hfrWc hWcO hpWc hZB hdir
       hmargin
   refine ⟨j₁, hj₁s, hj₁n, hj₁D, fun ρ hρ => ?_⟩
@@ -116,7 +116,7 @@ theorem lc48_repaired_packet_soul_sublevel_type {N : Type*} [TopologicalSpace N]
         g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x) := by
     rw [hj₁n]; exact hgrad
   obtain ⟨f, hf, hr, hle, -, -, Hs, -, -, -, -, hΦ⟩ :=
-    lc38_noncompact_sublevel_diffeomorph g hEnorm hε1 he hclose₁ hlip₁ hW hCW₁ hηW hgrad₁ j₁ eN
+    noncompact_sublevel_diffeomorph g hEnorm hε1 he hclose₁ hlip₁ hW hCW₁ hηW hgrad₁ j₁ eN
       hdisc (by rw [hj₁s]; exact hDN10.trans hsrc) hAD hDb
       (fun q hq => by
         obtain ⟨L, hL, hqL, f', hf', hset, h1⟩ := hdef₁ q hq

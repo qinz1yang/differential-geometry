@@ -173,7 +173,7 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
   have hmetric := vector_adapted_metric_clauses_riemannian g hEnorm hχx hχL hχI hχI' hD hgrad
   refine ⟨?_, hmetric.1, hmetric.2.1, hmetric.2.2, ?_⟩
   · intro y hy
-    have hy300 : y ∈ ball x 300 := ball_subset_ball (by norm_num) hy
+    have hy300 : y ∈ ball x 300 := _root_.Metric.ball_subset_ball (by norm_num) hy
     let : InnerProductSpace ℝ (TangentSpace I y) :=
       Bundle.instInnerProductSpaceReal (E := fun z : M => TangentSpace I z) y
     let : CompleteSpace (TangentSpace I y) := FiniteDimensional.complete ℝ _
@@ -189,8 +189,8 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
     · exact (hder y hy300).trans_lt (by linarith only [hgg])
   · intro y hy z hz hlen w hw
     have hz' : z ∈ ball x (400 / γ) :=
-      ball_subset_ball (div_le_div_of_nonneg_right (by norm_num) hγ.le) hz
-    have hdw := hDJ y (ball_subset_ball (by norm_num) hy) w
+      _root_.Metric.ball_subset_ball (div_le_div_of_nonneg_right (by norm_num) hγ.le) hz
+    have hdw := hDJ y (_root_.Metric.ball_subset_ball (by norm_num) hy) w
     rw [hw.1, Real.sqrt_one, mul_one] at hdw
     exact norm_sub_lt_of_derivative_perturbation hγ hdw (hχtest y hy z hz' hlen w hw)
 

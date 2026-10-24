@@ -57,7 +57,7 @@ variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
     (fun p => boundaryPortRightCollar C D hC hD E2 0 (f p.1, p.2)))
 
 set_option backward.isDefEq.respectTransparency false in
-theorem exists_rawBoundaryAssembly
+theorem exists_rawBoundary
     (hbC : C.model.boundary C.Carrier = E1.image)
     (hbD : D.model.boundary D.Carrier = E2.image)
     (GC : RawGraphPresentation C) (GD : RawGraphPresentation D) :
@@ -105,7 +105,7 @@ theorem exists_rawBoundaryAssembly
     exists_rawBoundaryTorusPresentation C D hC hD E1 E2 f hrev hbC hbD
   obtain ⟨R⟩ := rawBoundaryAssemblyPieces C D T hc eC eD hposC hposD GC GD
   obtain ⟨port, ψ, Φ, hΦ, ε, hε, hε1, hzero, hgerm, hfull, G, hG, edge,
-    hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFacesAssembly T R
+    hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFaces T R
   refine ⟨N, hN, hconn, T, δ, hδ, hδ1, hcut, hn, hc, hcomponents, hpairing,
     hexternal, hcoarseCount, hmatching, howners, hexowner, eC, eD, hposC, hposD,
     e, hsquare, hport, R, ε, hε, hε1, G, hG.trans hn, edge, ?_, hold, ?_⟩

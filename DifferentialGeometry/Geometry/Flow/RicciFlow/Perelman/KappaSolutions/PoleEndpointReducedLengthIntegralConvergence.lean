@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthContinuity
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

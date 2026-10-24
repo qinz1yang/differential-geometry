@@ -20,15 +20,15 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSharedV4 K)) :
-    ∃ U' : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyRefinesV4 U' U ∧
-      ∀ T : ClosedThresholdsV4 (earlyDataSharedV4 K), ClosedStrategyBelowV4 T U' →
-      ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T,
+theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataShared K)) :
+    ∃ U' : ClosedStaticThresholds (earlyDataShared K), ClosedStrategyRefinesV4 U' U ∧
+      ∀ T : ClosedStaticThresholds (earlyDataShared K), ClosedStrategyBelow T U' →
+      ∀ R : ClosedStaticRegister (earlyDataShared K) T,
       ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
         {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
         {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Kf : ℕ} {δ εr Λz : ℝ}
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
           R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
           R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
           R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr
@@ -38,75 +38,75 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
         20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
           R.later.split.b R.later.split.β₁ →
         ∀ x₀ : X,
-        ∃ C : Gaf02ChainEJA P K (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ
-            R.stage.Sig R.stage.e R.stage.c (stageCwAt_V4C R.stage) (registerCadj_RGC K),
+        ∃ C : Gaf02ChainEJA P K (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ
+            R.stage.Sig R.stage.e R.stage.c (stageCwAt R.stage) (registerCadj K),
           C.x₀ = x₀ := by
   classical
-  have hfirstP := fun (st : ClosedStage (earlyDataSharedV4 K)) (ν : ℝ) (hν : 0 < ν)
+  have hfirstP := fun (st : ClosedStage (earlyDataShared K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
-    exists_firstStagePlanes_PLN (st.chain_ranges_RGC 0).1 (st.chain_ranges_RGC 0).2.1
-      (st.chain_ranges_RGC 0).2.2.1 (st.chain_ranges_RGC 0).2.2.2.1
-      (st.chain_ranges_RGC 0).2.2.2.2.1 (st.chain_ranges_RGC 0).2.2.2.2.2.1
-      (st.chain_ranges_RGC 0).2.2.2.2.2.2.1 (st.chain_ranges_RGC 0).2.2.2.2.2.2.2.1 hν hν1
+    exists_firstStagePlanes (st.chain_ranges 0).1 (st.chain_ranges 0).2.1
+      (st.chain_ranges 0).2.2.1 (st.chain_ranges 0).2.2.2.1
+      (st.chain_ranges 0).2.2.2.2.1 (st.chain_ranges 0).2.2.2.2.2.1
+      (st.chain_ranges 0).2.2.2.2.2.2.1 (st.chain_ranges 0).2.2.2.2.2.2.2.1 hν hν1
   choose! σP hσP hσP1 hfirstP' using hfirstP
   choose! η₂P γ₀P ηcP θP hη₂P hγ₀P hηcP hθP hθP1 hrowP using hfirstP'
   choose! η₁P hη₁P hrowP' using hrowP
-  have hfirstT := fun (st : ClosedStage (earlyDataSharedV4 K)) (ν : ℝ) (hν : 0 < ν)
+  have hfirstT := fun (st : ClosedStage (earlyDataShared K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
-    tcp05_row_out_VAL3 (st.chain_ranges_RGC 0).2.2.2.2.2.1
-      (st.chain_ranges_RGC 0).2.2.2.2.2.2.1 hν hν1
+    tcp05_row_out_VAL3 (st.chain_ranges 0).2.2.2.2.2.1
+      (st.chain_ranges 0).2.2.2.2.2.2.1 hν hν1
   choose! σT hσT hσT1 hfirstT' using hfirstT
   choose! η₂T γ₀T ηcT θT hη₂T hγ₀T hηcT hθT hθT1 hrowT using hfirstT'
   choose! η₁T hη₁T hrowT' using hrowT
-  have hedgeP := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
+  have hedgeP := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) =>
-    exists_edgeStagePlanes_PLN (Γ := st.Γ 1) (Sg := st.Sig 1) (eg := st.e 1) hΔ hβ₂ hβ₂1
-      ⟨(st.chain_ranges_RGC 1).1, (st.chain_ranges_RGC 1).2.1⟩ (st.chain_ranges_RGC 1).2.2.1
-      (lt_min (st.chain_ranges_RGC 1).2.2.2.1 (st.chain_ranges_RGC 1).2.2.2.2.1)
-      (st.chain_ranges_RGC 1).2.2.2.2.2.1
-      (lt_min (st.chain_ranges_RGC 1).2.2.2.2.2.2.1
-        (lt_min (st.chain_ranges_RGC 1).2.2.2.2.2.2.2.1
-          (st.chain_ranges_RGC 1).2.2.2.2.2.2.2.2.1))
+    exists_edgeStagePlanes (Γ := st.Γ 1) (Sg := st.Sig 1) (eg := st.e 1) hΔ hβ₂ hβ₂1
+      ⟨(st.chain_ranges 1).1, (st.chain_ranges 1).2.1⟩ (st.chain_ranges 1).2.2.1
+      (lt_min (st.chain_ranges 1).2.2.2.1 (st.chain_ranges 1).2.2.2.2.1)
+      (st.chain_ranges 1).2.2.2.2.2.1
+      (lt_min (st.chain_ranges 1).2.2.2.2.2.2.1
+        (lt_min (st.chain_ranges 1).2.2.2.2.2.2.2.1
+          (st.chain_ranges 1).2.2.2.2.2.2.2.2.1))
   choose! LcE η₀E hLcE hη₀E hrowE using hedgeP
-  have hedgeG := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
+  have hedgeG := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) =>
-    egp06_row_out_VAL3 (eg := st.e 1) hΔ hβ₂ hβ₂1 (st.chain_ranges_RGC 1).2.2.2.2.2.1
-      (st.chain_ranges_RGC 1).2.2.2.2.2.2.1
+    egp06_row_out_VAL3 (eg := st.e 1) hΔ hβ₂ hβ₂1 (st.chain_ranges 1).2.2.2.2.2.1
+      (st.chain_ranges 1).2.2.2.2.2.2.1
   choose! LcG η₀G hLcG hη₀G hrowG using hedgeG
-  have hslimP := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
+  have hslimP := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) =>
-    exists_slimStagePlanes_PLN (Γ := st.Γ 2) (sg := st.Sig 2) (eg := st.e 2) hΔ hβ₂ hβ₂1
-      (st.chain_ranges_RGC 2).1 (st.chain_ranges_RGC 2).2.1 (st.chain_ranges_RGC 2).2.2.1
-      (st.chain_ranges_RGC 2).2.2.2.1 (st.chain_ranges_RGC 2).2.2.2.2.1
-      (st.chain_ranges_RGC 2).2.2.2.2.2.1 (st.chain_ranges_RGC 2).2.2.2.2.2.2.1
-      (st.chain_ranges_RGC 2).2.2.2.2.2.2.2.1
+    exists_slimStagePlanes (Γ := st.Γ 2) (sg := st.Sig 2) (eg := st.e 2) hΔ hβ₂ hβ₂1
+      (st.chain_ranges 2).1 (st.chain_ranges 2).2.1 (st.chain_ranges 2).2.2.1
+      (st.chain_ranges 2).2.2.2.1 (st.chain_ranges 2).2.2.2.2.1
+      (st.chain_ranges 2).2.2.2.2.2.1 (st.chain_ranges 2).2.2.2.2.2.2.1
+      (st.chain_ranges 2).2.2.2.2.2.2.2.1
   choose! θS hθS hθS1 LcS η₀S hLcS hη₀S hrowS using hslimP
-  have hslimR := fun (st : ClosedStage (earlyDataSharedV4 K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
+  have hslimR := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) =>
-    sgp04_row_out_VAL3 (eg := st.e 2) hΔ hβ₂ hβ₂1 (st.chain_ranges_RGC 2).2.2.2.2.2.1
-      (st.chain_ranges_RGC 2).2.2.2.2.2.2.1
+    sgp04_row_out_VAL3 (eg := st.e 2) hΔ hβ₂ hβ₂1 (st.chain_ranges 2).2.2.2.2.2.1
+      (st.chain_ranges 2).2.2.2.2.2.2.1
   choose! θR hθR hθR1 LcR η₀R hLcR hη₀R hrowR using hslimR
-  refine ⟨U.withChainCaps_RGC (fun st ν => min (σP st ν) (σT st ν))
+  refine ⟨U.withChainCaps (fun st ν => min (σP st ν) (σT st ν))
     (fun st ν => min (η₂P st ν) (η₂T st ν)) (fun st ν => min (γ₀P st ν) (γ₀T st ν))
     (fun st ν => min (ηcP st ν) (ηcT st ν)) (fun st ν => min (θP st ν) (θT st ν))
     (fun st ν Δ => min (η₁P st ν Δ) (η₁T st ν Δ)) (fun st Δ β₂ => max (LcE st Δ β₂) (LcG st Δ β₂))
     (fun st Δ β₂ => min (η₀E st Δ β₂) (η₀G st Δ β₂)) (fun st Δ β₂ => min (θS st Δ β₂) (θR st Δ β₂))
     (fun st Δ β₂ => max (LcS st Δ β₂) (LcR st Δ β₂))
     (fun st Δ β₂ => min (η₀S st Δ β₂) (η₀R st Δ β₂)),
-    U.withChainCaps_refines_RGC _ _ _ _ _ _ _ _ _ _ _, ?_⟩
+    U.withChainCaps_refines _ _ _ _ _ _ _ _ _ _ _, ?_⟩
   intro T hT R X _ _ _ _ g hmetric ρ hρ Kf δ εr Λz P hεr0 hεr hΛz x₀
   have hβ₃ := R.later.β₃_pos
   have hβ₃1 : R.later.excl.β₃ < 1 :=
     R.later.β₃_lt.trans_le (hT.lc18_le.trans (min_le_right _ _))
   have hν : 0 < R.later.excl.β₃ / 3 := by positivity
   have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃1]
-  have hΔ0 := R.later.Δ_pos_VAL6
+  have hΔ0 := R.later.Δ_pos
   have hΔbig : 10 ^ 6 < R.later.excl.Δ := (le_max_left _ _).trans_lt R.later.Δ_gt
   have hΔ1200 : 1200 ≤ R.later.excl.Δ := by linarith only [hΔbig]
   have hΔ1 : 1 ≤ R.later.excl.Δ := by linarith only [hΔbig]
   have hβ₂ := R.later.β₂_pos
   have hβ₂a : R.later.excl.β₂ < 1 / 1000000 := by
-    have := R.later.β₂_lt_audit_VAL6
+    have := R.later.β₂_lt_audit
     norm_num at this ⊢
     exact this
   have hβ₂1 : R.later.excl.β₂ < 1 := by linarith only [hβ₂a]
@@ -117,7 +117,7 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     lt_min (hθS R.stage R.later.excl.Δ R.later.excl.β₂ hΔ1 hβ₂ hβ₂1) (hθR R.stage R.later.excl.Δ
       R.later.excl.β₂ hΔ1 hβ₂ hβ₂1)
   obtain ⟨-, hσβ, hηβ, hγγ, hγcγ, hγc1, hβcη, herr, hμc, hbη, hβ₁η, hσT₀, hL₁T, hL₂T⟩ :=
-    ClosedRegisterV4.chainCaps_RGC hT R
+    ClosedStaticRegister.chainCaps hT R
       (lt_min (hσP R.stage (R.later.excl.β₃ / 3) hν hν1) (hσT R.stage (R.later.excl.β₃ / 3) hν
         hν1)) (lt_min (hη₂P R.stage (R.later.excl.β₃ / 3) hν hν1) (hη₂T R.stage (R.later.excl.β₃ /
           3) hν hν1))
@@ -131,18 +131,18 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
       (lt_min (hη₀S R.stage R.later.excl.Δ R.later.excl.β₂ hΔ1 hβ₂ hβ₂1) (hη₀R R.stage
         R.later.excl.Δ R.later.excl.β₂ hΔ1 hβ₂ hβ₂1))
   obtain ⟨hqe1, hqeθ, -, hqeE, -, -, -, -, -, -, -⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.qe (by simp))
+    lt_of_lt_chainErrCap (herr R.later.err.co.qe (by simp))
   obtain ⟨-, hqsθ, -, hqsE, -, -, -, hqsS, -, -, -⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.qs (by simp))
+    lt_of_lt_chainErrCap (herr R.later.err.co.qs (by simp))
   obtain ⟨-, -, hveθ, -, hveE, -, -, -, hveS, -, -⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ve (by simp))
+    lt_of_lt_chainErrCap (herr R.later.err.co.ve (by simp))
   obtain ⟨hε1, -, -, -, -, -, -, -, -, -, -⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ε (by simp))
+    lt_of_lt_chainErrCap (herr R.later.err.co.ε (by simp))
   obtain ⟨-, hζθ, -, hζE, -, hζΔ, -, hζS, -, hζΔ', -⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ζ (by simp))
+    lt_of_lt_chainErrCap (herr R.later.err.co.ζ (by simp))
   obtain ⟨-, -, hε₀θ, -, -, -, hε₀E, -, -, -, hε₀S⟩ :=
-    lt_of_lt_chainErrCap_RGC (herr R.later.err.co.ε₀ (by simp))
-  obtain ⟨hμθ, hμE⟩ := mul_lt_of_lt_chainSectionCap_RGC hΔ0 hμc
+    lt_of_lt_chainErrCap (herr R.later.err.co.ε₀ (by simp))
+  obtain ⟨hμθ, hμE⟩ := mul_lt_of_lt_chainSectionCap hΔ0 hμc
   have hθP' := min_le_left (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3))
   have hθT' := min_le_right (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3))
   have hθP2 : min (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3)) ^ 2 ≤ θP
@@ -177,13 +177,13 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     norm_num at h ⊢
     linarith only [h]
   have hT₀ : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
-    have h := R.later.longLength_le_T₀_VAL6
+    have h := R.later.longLength_le_T₀
     unfold closedLongLength at h
     norm_num at h ⊢
     linarith only [h]
-  have hTV := R.later.T₀_le_V_VAL6
+  have hTV := R.later.T₀_le_V
   have hVL := R.later.Lmax_gt_VAL6
-  have hT₀p := R.later.T₀_pos_VAL6
+  have hT₀p := R.later.T₀_pos
   have hT₀L : R.later.split.T₀ ≤ R.later.Lmax := by linarith only [hTV, hVL, hT₀p]
   have h5 : 4 * (10 + 2 * (2000000 * R.later.excl.Δ) + R.later.excl.Δ / 3) ≤ R.later.Lmax := by
     linarith only [hT₀, hT₀L, hΔbig]
@@ -192,27 +192,27 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   have h31 : 1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ < R.stage.e 0 := by
     have h := R.later.regScale_e
     have hC : (0 : ℝ) < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
-    have hC' : (earlyDataSharedV4 K).C 0 = tcpGraphConst := rfl
+    have hC' : (earlyDataShared K).C 0 = tcpGraphConst := rfl
     rw [hC', lt_div_iff₀ (by positivity)] at h
     linarith only [h]
-  have hβ3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by rw [R.β_three_VAL6]; linarith only
-  have hβ3' : R.β 3 < 1 := by rw [R.β_three_VAL6]; exact hβ₃1
-  have hβ2 : R.β 2 = R.later.excl.β₂ := R.β_two_VAL6
+  have hβ3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by rw [R.β_three]; linarith only
+  have hβ3' : R.β 3 < 1 := by rw [R.β_three]; exact hβ₃1
+  have hβ2 : R.β 2 = R.later.excl.β₂ := R.β_two
   have hb₁ : R.later.split.b < min (η₁P R.stage (R.later.excl.β₃ / 3) R.later.excl.Δ) (η₁T R.stage
     (R.later.excl.β₃ / 3) R.later.excl.Δ) := hbη.trans_le (min_le_left _ _)
   have hb₀ : R.later.split.b < min (η₀E R.stage R.later.excl.Δ R.later.excl.β₂) (η₀G R.stage
     R.later.excl.Δ R.later.excl.β₂) := hbη.trans_le (min_le_right _ _)
   have hq₁ : R.β 1 < min (η₁P R.stage (R.later.excl.β₃ / 3) R.later.excl.Δ) (η₁T R.stage
     (R.later.excl.β₃ / 3) R.later.excl.Δ) := by
-    rw [R.β_one_VAL6]; exact hβ₁η.trans_le (min_le_left _ _)
+    rw [R.β_one]; exact hβ₁η.trans_le (min_le_left _ _)
   have hq₀₁ : R.β 1 < min (η₀E R.stage R.later.excl.Δ R.later.excl.β₂) (η₀G R.stage R.later.excl.Δ
     R.later.excl.β₂) := by
-    rw [R.β_one_VAL6]; exact hβ₁η.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+    rw [R.β_one]; exact hβ₁η.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hq₀₂ : R.β 1 < min (η₀S R.stage R.later.excl.Δ R.later.excl.β₂) (η₀R R.stage R.later.excl.Δ
     R.later.excl.β₂) := by
-    rw [R.β_one_VAL6]; exact hβ₁η.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+    rw [R.β_one]; exact hβ₁η.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have hs6 : R.later.err.s < 1 / 1000000 := by
-    have := R.later.s_lt_audit_VAL6
+    have := R.later.s_lt_audit
     norm_num at this ⊢
     exact this
   have hσTL : (min (σP R.stage (R.later.excl.β₃ / 3)) (σT R.stage (R.later.excl.β₃ / 3)))⁻¹ ≤
@@ -285,23 +285,23 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.ζ_pos (hζS.trans_le (div_mono hθR2 (by norm_num))) hζΔ'
     (hεrS.trans_le (div_le_div_of_nonneg_right hθR' hD))
   have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith only [he₀]
-  have O₀ := (R.stage.stageOutput_RGC 0 P hΛ hΔ1 hμ hτ he8 h4 (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1
+  have O₀ := (R.stage.stageOutput 0 P hΛ hΔ1 hμ hτ he8 h4 (A₀.rsel x₀) (A₀.stage_plane_inputs x₀).1
     A₀.plane (fun x hx => (A₀.dimension x hx).1)
-    (A₀.cloudy (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1)).some
-  have O₁ := (R.stage.stageOutput_RGC 1 P hΛ hΔ1 hμ hτ he8 h4 (A₁.rsel x₀) (A₁.cfs15_inputs x₀).1
+    (A₀.cloudy (A₀.rsel x₀) (A₀.stage_plane_inputs x₀).1)).some
+  have O₁ := (R.stage.stageOutput 1 P hΛ hΔ1 hμ hτ he8 h4 (A₁.rsel x₀) (A₁.stage_plane_inputs x₀).1
     A₁.plane (fun x hx => (A₁.dimension x hx).1)
-    (A₁.cloudy (A₁.rsel x₀) (A₁.cfs15_inputs x₀).1)).some
-  have O₂ := (R.stage.stageOutput_RGC 2 P hΛ hΔ1 hμ hτ he8 h4 (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1
+    (A₁.cloudy (A₁.rsel x₀) (A₁.stage_plane_inputs x₀).1)).some
+  have O₂ := (R.stage.stageOutput 2 P hΛ hΔ1 hμ hτ he8 h4 (A₂.rsel x₀) (A₂.stage_plane_inputs x₀).1
     A₂.plane (fun x hx => (A₂.dimension x hx).1)
-    (A₂.cloudy (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1)).some
+    (A₂.cloudy (A₂.rsel x₀) (A₂.stage_plane_inputs x₀).1)).some
   have hεr1 : εr ≤ 1 := by
     have := R.later.ε₀_lt.trans_le (min_le_left _ _)
     linarith only [hεr, this]
-  obtain ⟨hos, hone, hrank, hsig, hcw⟩ := R.stage.choice_RGC
-  obtain ⟨C, hC⟩ := gaf02_chainE_mk_GAF8 P
-    ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le, R.later.qs_le_hundredth_VAL6,
-      ⟨R.later.qe_pos.le, R.later.qe_lt_one_VAL6.le⟩, ⟨R.later.γc_pos.le, hγc1⟩, ⟨hεr0, hεr1⟩⟩
-    R.stage.chain_numbers_RGC x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig hcw
-  exact ⟨C.withRegisterJA_RGC R.stage, hC⟩
+  obtain ⟨hos, hone, hrank, hsig, hcw⟩ := R.stage.choice
+  obtain ⟨C, hC⟩ := chainE_mk P
+    ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le, R.later.qs_le_hundredth,
+      ⟨R.later.qe_pos.le, R.later.qe_lt_one.le⟩, ⟨R.later.γc_pos.le, hγc1⟩, ⟨hεr0, hεr1⟩⟩
+    R.stage.chain_numbers x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig hcw
+  exact ⟨C.withRegisterJA R.stage, hC⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -777,7 +777,7 @@ theorem IsWeakEvolutionSolution.ae_memWkp_two_chartInverse
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   apply DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_two_of_hasWeakPartialDeriv
     (by norm_num) hΩ₀
-    ((memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs (u t)).memLp.mono_measure
+    ((memWkp_chartInverse q α hΩ hΩc hΩs (u t)).memLp.mono_measure
       (Measure.restrict_mono hsub le_rfl)) (g := fun i z => g i z)
   · intro i
     refine ⟨(Lp.memLp (g i)).mono_measure (Measure.restrict_mono hsub le_rfl), ?_⟩

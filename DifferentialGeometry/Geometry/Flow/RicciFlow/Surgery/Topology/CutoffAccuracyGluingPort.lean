@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
+import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
 
 set_option autoImplicit false
 
@@ -13,11 +14,9 @@ theorem diagonal_delta_antitone (p : ℕ → CutoffParameters)
     (hcompat : ∀ m n : ℕ, m ≤ n → ∀ t ∈ Icc (0 : ℝ) (m : ℝ),
       (p m).delta t = (p n).delta t)
     (hanti : ∀ n : ℕ, AntitoneOn (p n).delta (Icc (0 : ℝ) (n : ℝ))) :
-    AntitoneOn (diagonal p).delta (Ici 0) := by
-  intro s hs t ht hst
-  change (p (Nat.ceil t)).delta t ≤ (p (Nat.ceil s)).delta s
-  rw [hcompat (Nat.ceil s) (Nat.ceil t) (Nat.ceil_mono hst) s ⟨hs, Nat.le_ceil s⟩]
-  exact hanti (Nat.ceil t) ⟨hs, hst.trans (Nat.le_ceil t)⟩ ⟨ht, Nat.le_ceil t⟩ hst
+    AntitoneOn (diagonal p).delta (Ici 0) :=
+  DifferentialGeometry.Analysis.Calculus.antitoneOn_diagonal
+    (p := fun n => (p n).delta) hcompat hanti
 
 theorem spliceAfter_delta_antitone (p q : CutoffParameters) (T : ℝ)
     (hp : AntitoneOn p.delta (Icc 0 T))

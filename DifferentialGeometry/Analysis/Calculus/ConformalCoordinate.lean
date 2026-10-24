@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import DifferentialGeometry.Geometry.Neck.CapProfile
+import DifferentialGeometry.Analysis.Calculus.InverseAntiderivative
 
 set_option autoImplicit false
 noncomputable section
@@ -13,6 +14,15 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 def conformalCoordinate (r : ℝ) : ℝ :=
   Real.sqrt 2 * ∫ t in transitionEnd..r, (warpingFunction t)⁻¹
+
+private theorem conformalCoordinate_eq_antiderivative (r : ℝ) :
+    conformalCoordinate r =
+      ∫ t in transitionEnd..r, (warpingFunction t / Real.sqrt 2)⁻¹ := by
+  rw [conformalCoordinate, ← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_congr
+  intro t _ht
+  have hs : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
+  field_simp [hs]
 
 private theorem contDiffOn_inv_warpingFunction :
     ContDiffOn ℝ ∞ (fun r => (warpingFunction r)⁻¹) (Ioi 0) :=
@@ -86,6 +96,68 @@ private theorem conformalCoordinate_le_log {r : ℝ} (hr : 0 < r) (hrL : r ≤ t
   have hm := mul_le_mul_of_nonneg_left hle (Real.sqrt_nonneg 2)
   nlinarith
 
+private theorem tendsto_conformalCoordinate_atTop :
+    Tendsto conformalCoordinate atTop atTop := by
+  apply tendsto_atTop.2
+  intro b
+  filter_upwards [eventually_ge_atTop (max transitionEnd (b + transitionEnd))] with r hr
+  rw [conformalCoordinate_cylindrical ((le_max_left _ _).trans hr)]
+  linarith [le_max_right transitionEnd (b + transitionEnd)]
+
+private theorem tendsto_conformalCoordinate_atBot :
+    Tendsto conformalCoordinate (𝓝[>] 0) atBot := by
+  apply tendsto_atBot.2
+  intro b
+  have hlog : Tendsto Real.log (𝓝[>] 0) atBot := Real.tendsto_log_nhdsGT_zero
+  have hIio : Iio transitionEnd ∈ 𝓝[>] (0 : ℝ) :=
+    nhdsWithin_le_nhds (Iio_mem_nhds transitionEnd_pos)
+  filter_upwards [self_mem_nhdsWithin, hIio,
+    hlog.eventually (eventually_le_atBot (b / Real.sqrt 2 + Real.log transitionEnd))]
+    with r hrpos hrt hle
+  have hbound := conformalCoordinate_le_log hrpos hrt.le
+  have hs : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h' : Real.log r - Real.log transitionEnd ≤ b / Real.sqrt 2 := by linarith
+  have hmul : Real.sqrt 2 * (Real.log r - Real.log transitionEnd) ≤ b := by
+    calc
+      Real.sqrt 2 * (Real.log r - Real.log transitionEnd) ≤
+          Real.sqrt 2 * (b / Real.sqrt 2) := mul_le_mul_of_nonneg_left h' hs.le
+      _ = b := by field_simp
+  exact hbound.trans hmul
+
+private theorem exists_conformalRadius :
+    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ StrictMono g ∧ (∀ z, 0 < g z) ∧
+      (∀ z, deriv g z = warpingFunction (g z) / Real.sqrt 2) ∧
+      (∀ r > 0, g (conformalCoordinate r) = r) := by
+  have htop : Tendsto (fun r : ℝ =>
+      ∫ t in transitionEnd..r, (warpingFunction t / Real.sqrt 2)⁻¹) atTop atTop := by
+    exact tendsto_conformalCoordinate_atTop.congr conformalCoordinate_eq_antiderivative
+  have hbot : Tendsto (fun r : ℝ =>
+      ∫ t in transitionEnd..r, (warpingFunction t / Real.sqrt 2)⁻¹) (𝓝[>] 0) atBot := by
+    exact tendsto_conformalCoordinate_atBot.congr conformalCoordinate_eq_antiderivative
+  obtain ⟨g, hc, hm, hp, hd, hi⟩ :=
+    DifferentialGeometry.Analysis.exists_contDiff_strictMono_inverse_antiderivative
+      transitionEnd transitionEnd_pos
+      (contDiff_warpingFunction.div_const (Real.sqrt 2))
+      (fun r hr => div_pos (warpingFunction_pos hr) (Real.sqrt_pos.mpr (by norm_num)))
+      htop hbot
+  refine ⟨g, hc, hm, hp, ?_, ?_⟩
+  · intro z
+    exact hd z
+  · intro r hr
+    have h := hi r hr
+    rwa [← conformalCoordinate_eq_antiderivative] at h
+
+private noncomputable def conformalRadiusWitness : ℝ → ℝ :=
+  Classical.choose exists_conformalRadius
+
+private theorem conformalRadiusWitness_spec :
+    ContDiff ℝ ∞ conformalRadiusWitness ∧ StrictMono conformalRadiusWitness ∧
+      (∀ z, 0 < conformalRadiusWitness z) ∧
+      (∀ z, deriv conformalRadiusWitness z =
+        warpingFunction (conformalRadiusWitness z) / Real.sqrt 2) ∧
+      (∀ r > 0, conformalRadiusWitness (conformalCoordinate r) = r) :=
+  Classical.choose_spec exists_conformalRadius
+
 private def logConformalCoordinate (t : ℝ) : ℝ := conformalCoordinate (Real.exp t)
 
 private theorem contDiff_logConformalCoordinate : ContDiff ℝ ∞ logConformalCoordinate := by
@@ -150,12 +222,18 @@ def conformalRadius (z : ℝ) : ℝ := Real.exp (logConformalHomeomorph.symm z)
 
 theorem conformalRadius_pos (z : ℝ) : 0 < conformalRadius z := Real.exp_pos _
 
-theorem contDiff_conformalRadius : ContDiff ℝ ∞ conformalRadius :=
-  Real.contDiff_exp.comp contDiff_logConformalHomeomorph_symm
-
 @[simp] theorem conformalCoordinate_conformalRadius (z : ℝ) :
     conformalCoordinate (conformalRadius z) = z :=
   logConformalHomeomorph.apply_symm_apply z
+
+private theorem conformalRadiusWitness_eq : conformalRadiusWitness = conformalRadius := by
+  funext z
+  have h := conformalRadiusWitness_spec.2.2.2.2 (conformalRadius z) (conformalRadius_pos z)
+  rwa [conformalCoordinate_conformalRadius] at h
+
+theorem contDiff_conformalRadius : ContDiff ℝ ∞ conformalRadius := by
+  rw [← conformalRadiusWitness_eq]
+  exact conformalRadiusWitness_spec.1
 
 @[simp] theorem conformalRadius_conformalCoordinate {r : ℝ} (hr : 0 < r) :
     conformalRadius (conformalCoordinate r) = r := by
@@ -167,13 +245,8 @@ theorem contDiff_conformalRadius : ContDiff ℝ ∞ conformalRadius :=
   rw [conformalRadius, h, Real.exp_log hr]
 
 theorem strictMono_conformalRadius : StrictMono conformalRadius := by
-  intro x y hxy
-  apply lt_of_not_ge
-  intro hge
-  have h := strictMonoOn_conformalCoordinate.monotoneOn
-    (conformalRadius_pos y) (conformalRadius_pos x) hge
-  rw [conformalCoordinate_conformalRadius, conformalCoordinate_conformalRadius] at h
-  exact (not_le.mpr hxy) h
+  rw [← conformalRadiusWitness_eq]
+  exact conformalRadiusWitness_spec.2.1
 
 @[simp] theorem conformalRadius_zero : conformalRadius 0 = transitionEnd := by
   rw [← conformalCoordinate_transitionEnd, conformalRadius_conformalCoordinate transitionEnd_pos]
@@ -187,12 +260,12 @@ theorem conformalRadius_cylindrical {z : ℝ} (hz : 0 ≤ z) :
 
 theorem hasDerivAt_conformalRadius (z : ℝ) :
     HasDerivAt conformalRadius (warpingFunction (conformalRadius z) / Real.sqrt 2) z := by
-  have h := HasDerivAt.of_local_left_inverse contDiff_conformalRadius.continuous.continuousAt
-    (hasDerivAt_conformalCoordinate (conformalRadius_pos z))
-    (div_pos (Real.sqrt_pos.mpr (by norm_num))
-      (warpingFunction_pos (conformalRadius_pos z))).ne'
-    (Filter.Eventually.of_forall conformalCoordinate_conformalRadius)
-  simpa only [inv_div] using h
+  have hd : deriv conformalRadius z =
+      warpingFunction (conformalRadius z) / Real.sqrt 2 := by
+    rw [← conformalRadiusWitness_eq]
+    exact conformalRadiusWitness_spec.2.2.2.1 z
+  simpa only [hd] using
+    (contDiff_conformalRadius.differentiable (by simp) z).hasDerivAt
 
 theorem deriv_conformalRadius (z : ℝ) :
     deriv conformalRadius z = warpingFunction (conformalRadius z) / Real.sqrt 2 :=

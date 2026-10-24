@@ -14,25 +14,25 @@ universe u
 section Survivor
 variable (K : ObservedHistory.{u}) {f₁ l₁ f l : Fin (K.eventCount + 1)}
 
-def survivorRestrict_S49 (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f) (hl : l ≤ l₁)
+def survivorRestrict (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f) (hl : l ≤ l₁)
     (x : K.backwardSurvivorDomain f₁ l₁ h₁) : K.backwardSurvivorDomain f l h :=
   ⟨K.backwardSurvivorMap f₁ l₁ h₁ l (hf.trans h) hl x,
    ⟨((Classical.choice x.property).restrictLast (hf.trans h) hl).restrictFirst hf h⟩⟩
 
-theorem backwardSurvivorMap_survivorRestrict_S49 (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f)
+theorem backwardSurvivorMap_survivorRestrict (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f)
     (hl : l ≤ l₁) (j : Fin (K.eventCount + 1)) (hj : f ≤ j) (hjl : j ≤ l)
     (x : K.backwardSurvivorDomain f₁ l₁ h₁) :
-    K.backwardSurvivorMap f l h j hj hjl (survivorRestrict_S49 K h₁ h hf hl x) =
+    K.backwardSurvivorMap f l h j hj hjl (survivorRestrict K h₁ h hf hl x) =
       K.backwardSurvivorMap f₁ l₁ h₁ j (hf.trans hj) (hjl.trans hl) x :=
   (K.backwardSurvivorMap_eq_point f l h j hj hjl _
     (((Classical.choice x.property).restrictLast (hf.trans h) hl).restrictFirst hf h)).trans rfl
 
-theorem contMDiff_survivorRestrict_S49 (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f)
-    (hl : l ≤ l₁) : ContMDiff (𝓡 3) (𝓡 3) ∞ (survivorRestrict_S49 K h₁ h hf hl) :=
-  (ContMDiff.subtypeVal_comp_iff (K.backwardSurvivorDomain f l h) (survivorRestrict_S49 K h₁ h hf hl)).mp
+theorem contMDiff_survivorRestrict (h₁ : f₁ ≤ l₁) (h : f ≤ l) (hf : f₁ ≤ f)
+    (hl : l ≤ l₁) : ContMDiff (𝓡 3) (𝓡 3) ∞ (survivorRestrict K h₁ h hf hl) :=
+  (ContMDiff.subtypeVal_comp_iff (K.backwardSurvivorDomain f l h) (survivorRestrict K h₁ h hf hl)).mp
     (K.backwardSurvivorMap_isLocalDiffeomorph f₁ l₁ h₁ l (hf.trans h) hl).contMDiff
 
-theorem survivor_join_S49 (h : f ≤ l) (j : Fin (K.eventCount + 1)) (hj : f ≤ j) (hjl : j ≤ l)
+theorem survivor_join (h : f ≤ l) (j : Fin (K.eventCount + 1)) (hj : f ≤ j) (hjl : j ≤ l)
     {Q : Type u} (x y : K.backwardSurvivorDomain f l h) (u v : Q)
     (hx : HEq (K.backwardSurvivorMap f l h j hj hjl x) u)
     (hy : HEq (K.backwardSurvivorMap f l h j hj hjl y) v) (huv : u = v) : x = y := by
@@ -43,79 +43,79 @@ end Survivor
 
 section Windows
 
-theorem exists_windows_S49 {T t₀ : ℝ} (hT : 0 < T) (ht₀ : T < t₀) {a₀ b₀ : ℝ}
+theorem exists_windows {T t₀ : ℝ} (hT : 0 < T) (ht₀ : T < t₀) {a₀ b₀ : ℝ}
     (ha₀ : a₀ < t₀) (hb₀ : t₀ < b₀) :
     ∃ (j : ℕ) (a b : ℝ), T < a ∧ a₀ ≤ a ∧ a < t₀ ∧ t₀ < b ∧ b ≤ b₀ ∧
-      dyadicTime_CX5 T j < t₀ ∧ t₀ ≤ dyadicTime_CX5 T (j + 1) ∧
-      ((t₀ < dyadicTime_CX5 T (j + 1) ∧
-        (∀ k : ℕ, dyadicTime_CX5 T k < b → a < dyadicTime_CX5 T (k + 1) → k = j) ∧
-        (∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → dyadicTime_CX5 T (k + 1) < b → False)) ∨
-       (t₀ = dyadicTime_CX5 T (j + 1) ∧
-        (∀ k : ℕ, dyadicTime_CX5 T k < b → a < dyadicTime_CX5 T (k + 1) → k = j ∨ k = j + 1) ∧
-        (∀ k : ℕ, a < dyadicTime_CX5 T (k + 1) → dyadicTime_CX5 T (k + 1) < b → k = j))) := by
+      dyadicTime T j < t₀ ∧ t₀ ≤ dyadicTime T (j + 1) ∧
+      ((t₀ < dyadicTime T (j + 1) ∧
+        (∀ k : ℕ, dyadicTime T k < b → a < dyadicTime T (k + 1) → k = j) ∧
+        (∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → False)) ∨
+       (t₀ = dyadicTime T (j + 1) ∧
+        (∀ k : ℕ, dyadicTime T k < b → a < dyadicTime T (k + 1) → k = j ∨ k = j + 1) ∧
+        (∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → k = j))) := by
   classical
-  have hmono := dyadicTime_strictMono_CX5 hT
-  have hex : ∃ m : ℕ, t₀ ≤ dyadicTime_CX5 T m := by
-    have htend : Tendsto (dyadicTime_CX5 T) atTop atTop :=
+  have hmono := dyadicTime_strictMono hT
+  have hex : ∃ m : ℕ, t₀ ≤ dyadicTime T m := by
+    have htend : Tendsto (dyadicTime T) atTop atTop :=
       (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const hT
     exact (htend.eventually (eventually_ge_atTop t₀)).exists
-  have hm0 : ¬ t₀ ≤ dyadicTime_CX5 T 0 := by
-    rw [dyadicTime_zero_CX5]; exact not_le.2 ht₀
+  have hm0 : ¬ t₀ ≤ dyadicTime T 0 := by
+    rw [dyadicTime_zero]; exact not_le.2 ht₀
   have hfind := Nat.find_spec hex
   have hne : Nat.find hex ≠ 0 := fun h0 => hm0 (h0 ▸ hfind)
   obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hne
-  have hup : t₀ ≤ dyadicTime_CX5 T (j + 1) := by
+  have hup : t₀ ≤ dyadicTime T (j + 1) := by
     have h := hfind
     rw [hj] at h
     exact h
-  have hlow : dyadicTime_CX5 T j < t₀ := by
+  have hlow : dyadicTime T j < t₀ := by
     have := Nat.find_min hex (show j < Nat.find hex by omega)
     exact not_le.1 this
-  have hTj : T ≤ dyadicTime_CX5 T j := by
+  have hTj : T ≤ dyadicTime T j := by
     have := hmono.monotone (Nat.zero_le j)
     simpa using this
-  have hj1 : dyadicTime_CX5 T (j + 1) < dyadicTime_CX5 T (j + 2) := hmono (by omega)
+  have hj1 : dyadicTime T (j + 1) < dyadicTime T (j + 2) := hmono (by omega)
   rcases hup.lt_or_eq with hlt | heq
-  · refine ⟨j, max a₀ ((dyadicTime_CX5 T j + t₀) / 2), min b₀ ((t₀ + dyadicTime_CX5 T (j + 1)) / 2),
+  · refine ⟨j, max a₀ ((dyadicTime T j + t₀) / 2), min b₀ ((t₀ + dyadicTime T (j + 1)) / 2),
       ?_, le_max_left _ _, ?_, ?_, min_le_left _ _, hlow, hup, Or.inl ⟨hlt, ?_, ?_⟩⟩
     · exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
     · exact max_lt ha₀ (by linarith)
     · exact lt_min hb₀ (by linarith)
     · intro k hkb hka
-      have h1 : dyadicTime_CX5 T k < dyadicTime_CX5 T (j + 1) :=
+      have h1 : dyadicTime T k < dyadicTime T (j + 1) :=
         hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime_CX5 T j < dyadicTime_CX5 T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime_CX5 T j + t₀) / 2)]) hka.le
+      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
+        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
       have := hmono.lt_iff_lt.1 h1
       have := hmono.lt_iff_lt.1 h2
       omega
     · intro k hka hkb
-      have h1 : dyadicTime_CX5 T (k + 1) < dyadicTime_CX5 T (j + 1) :=
+      have h1 : dyadicTime T (k + 1) < dyadicTime T (j + 1) :=
         hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime_CX5 T j < dyadicTime_CX5 T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime_CX5 T j + t₀) / 2)]) hka.le
+      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
+        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
       have := hmono.lt_iff_lt.1 h1
       have := hmono.lt_iff_lt.1 h2
       omega
-  · have hlt2 : t₀ < dyadicTime_CX5 T (j + 2) := heq ▸ hj1
-    refine ⟨j, max a₀ ((dyadicTime_CX5 T j + t₀) / 2), min b₀ ((t₀ + dyadicTime_CX5 T (j + 2)) / 2),
+  · have hlt2 : t₀ < dyadicTime T (j + 2) := heq ▸ hj1
+    refine ⟨j, max a₀ ((dyadicTime T j + t₀) / 2), min b₀ ((t₀ + dyadicTime T (j + 2)) / 2),
       ?_, le_max_left _ _, ?_, ?_, min_le_left _ _, hlow, hup, Or.inr ⟨heq, ?_, ?_⟩⟩
     · exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
     · exact max_lt ha₀ (by linarith)
     · exact lt_min hb₀ (by linarith)
     · intro k hkb hka
-      have h1 : dyadicTime_CX5 T k < dyadicTime_CX5 T (j + 2) :=
+      have h1 : dyadicTime T k < dyadicTime T (j + 2) :=
         hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime_CX5 T j < dyadicTime_CX5 T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime_CX5 T j + t₀) / 2)]) hka.le
+      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
+        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
       have := hmono.lt_iff_lt.1 h1
       have := hmono.lt_iff_lt.1 h2
       omega
     · intro k hka hkb
-      have h1 : dyadicTime_CX5 T (k + 1) < dyadicTime_CX5 T (j + 2) :=
+      have h1 : dyadicTime T (k + 1) < dyadicTime T (j + 2) :=
         hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime_CX5 T j < dyadicTime_CX5 T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime_CX5 T j + t₀) / 2)]) hka.le
+      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
+        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
       have := hmono.lt_iff_lt.1 h1
       have := hmono.lt_iff_lt.1 h2
       omega

@@ -45,7 +45,7 @@ abbrev CGPMarkerIndex_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs
 def cgpMarkerTag_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
-    CGPMarkerIndex_BAUGP L → CGPTag_BAUGP L Z
+    CGPMarkerIndex_BAUGP L → BlockTag L Z
   | .inl j => .inl j
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
@@ -68,13 +68,13 @@ def cgpMarkerCutoff_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     CGPMarkerIndex_BAUGP L → X → ℝ
   | .inl j => L.circle.cutoff j
-  | .inr (.inl j) => L.slim.cutoff_BCNT j
-  | .inr (.inr j) => L.edgeB.cutoff_BAUGA j
+  | .inr (.inl j) => L.slim.cutoff j
+  | .inr (.inr j) => L.edgeB.cutoff j
 
 def cgpMarker_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
-    (y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : ℝ :=
+    (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
   (y (cgpMarkerTag_BAUGP L Z i)).snd
 
 theorem lipschitzWith_cgpMarker_BAUGP
@@ -83,7 +83,7 @@ theorem lipschitzWith_cgpMarker_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
         :
     LipschitzWith 1 (cgpMarker_BAUGP L Z i) :=
-  lipschitzWith_blockSnd_KA2 (cgpMarkerTag_BAUGP L Z i)
+  lipschitzWith_blockSnd (cgpMarkerTag_BAUGP L Z i)
 
 theorem cgpMarkerCutoff_ne_zero_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -98,12 +98,12 @@ theorem cgpMarkerCutoff_ne_zero_BAUGP
     change dist p j.1 < 200 * ρ j.1
     linarith
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    obtain ⟨h1, h2, h3, -⟩ := fc18_slim_row_BAUGP L hΔ hj
+    obtain ⟨h1, h2, h3, -⟩ := slim_support L hΔ hj
     have h := h3 (h2 (h1 (subset_tsupport _ hp)))
     change p ∈ ball j.1 (1000000 * Δ * ρ j.1)
     convert h using 2
     norm_num
-  · obtain ⟨-, hball, -, -⟩ := L.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hp
+  · obtain ⟨-, hball, -, -⟩ := L.edgeB.mem_of_cutoff_ne_zero hΔ hp
     rw [inv_mul_lt_iff₀ (hρ j.1)] at hball
     change dist p j.1 < 100 * Δ * ρ j.1
     linarith
@@ -113,11 +113,11 @@ theorem cgpMarker_globalMap_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
     (i : CGPMarkerIndex_BAUGP L) (p : X) :
-    cgpMarker_BAUGP L Z i (cgpGlobalMap_BAUGP L Z p) = ρ (cgpMarkerCentre_BAUGP L i) *
+    cgpMarker_BAUGP L Z i (globalBlockMap L Z p) = ρ (cgpMarkerCentre_BAUGP L i) *
       (Subtype.val : ball (cgpMarkerCentre_BAUGP L i)
         (cgpMarkerDomain_BAUGP L i * ρ (cgpMarkerCentre_BAUGP L i)) → X).extend
         (fun z => cgpMarkerCutoff_BAUGP L i z.1) 0 p := by
-  rw [extend_val_restrict_eq_KA2 (cgpMarkerCutoff_ne_zero_BAUGP L hΔ i) p]
+  rw [extend_val_restrict_eq (cgpMarkerCutoff_ne_zero_BAUGP L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
 end DifferentialGeometry.Geometry.Collapse

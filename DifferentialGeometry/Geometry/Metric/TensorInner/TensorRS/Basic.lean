@@ -14,12 +14,12 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.Field
 
 open DifferentialGeometry.Geometry.Curvature
 

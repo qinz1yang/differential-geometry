@@ -123,7 +123,7 @@ theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W 
       ≤ ∫⁻ _ in Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (1 + δ)) :=
         setLIntegral_mono' measurableSet_Ioo hpt
     _ = ENNReal.ofReal (Real.sqrt (1 + δ)) := by
-        rw [setLIntegral_const, Real.volume_Ioo, sub_zero, ENNReal.ofReal_one, mul_one]
+        rw [setLIntegral_const, Real.volume_Ioo, sub_zero, _root_.ENNReal.ofReal_one, mul_one]
 
 theorem NearlyCuspidalBoundary.distanceToBoundary_lt_top (B : NearlyCuspidalBoundary W g K δ)
     [ConnectedSpace W.Carrier] (p : W.Carrier) : distanceToBoundary W g p < ⊤ := by

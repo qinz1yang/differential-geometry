@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -166,7 +166,7 @@ theorem deriv_circTau_pos (σ : Bool) {y : ℝ} (hy : |y| < 1) : 0 < deriv (circ
     rw [lt_neg, neg_zero]
     exact div_neg_of_neg_of_pos (by linarith) hden
 
-theorem unitOf_smul_planeOfCircle_CIRCB {r : ℝ} (hr : 0 < r) (θ : Circle) :
+theorem unitOf_smul_planeOfCircle {r : ℝ} (hr : 0 < r) (θ : Circle) :
     unitOf (Complex.orthonormalBasisOneI.repr.symm (r • planeOfCircle θ)) = θ := by
   rw [map_smul, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
   have hne : (r • (θ : ℂ)) ≠ 0 := smul_ne_zero hr.ne' (Circle.coe_ne_zero θ)
@@ -174,13 +174,13 @@ theorem unitOf_smul_planeOfCircle_CIRCB {r : ℝ} (hr : 0 < r) (θ : Circle) :
   rw [coe_unitOf hne, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le, smul_smul,
     inv_mul_cancel₀ hr.ne', one_smul]
 
-theorem unitOf_smul_neg_planeOfCircle_CIRCB {r : ℝ} (hr : 0 < r) (θ : Circle) :
+theorem unitOf_smul_neg_planeOfCircle {r : ℝ} (hr : 0 < r) (θ : Circle) :
     unitOf (Complex.orthonormalBasisOneI.repr.symm (r • -planeOfCircle θ)) =
-      circleAntipode_CIRCA θ := by
+      circleAntipode θ := by
   rw [smul_neg, map_neg, map_smul, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
   have hne : -(r • (θ : ℂ)) ≠ 0 := neg_ne_zero.2 (smul_ne_zero hr.ne' (Circle.coe_ne_zero θ))
   apply Circle.ext
-  rw [coe_unitOf hne, coe_circleAntipode_CIRCA, norm_neg, norm_smul, Circle.norm_coe, mul_one,
+  rw [coe_unitOf hne, coe_circleAntipode, norm_neg, norm_smul, Circle.norm_coe, mul_one,
     Real.norm_of_nonneg hr.le, smul_neg, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
 
 theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
@@ -252,7 +252,7 @@ theorem circRim_rimProductAt (b e : Bool) :
     have hx2 : |x| < 2 := by linarith
     have hy2 : |y| < 2 := abs_lt.2 ⟨by linarith, by linarith⟩
     have hρ := circRho_pos x
-    rw [circRim_apply, cycleS3Handle_map, cycleHandleChart_eq_FC39P0]
+    rw [circRim_apply, cycleS3Handle_map, cycleHandleChart_eq]
     dsimp only
     rw [hw, ht]
     simp only [circPlaneMap]
@@ -263,8 +263,8 @@ theorem circRim_rimProductAt (b e : Bool) :
         id_eq]
     · simp only [circRimIsometry, ↓reduceIte, LinearIsometryEquiv.coe_neg, smul_neg]
       have hs := sphereCircleChart_neg (circCornerInv_pos false false hx2)
-        (cycleHandleRadius (1 - endCoord e (circTau (true ^^ e) y))) (circleAntipode_CIRCA θ)
-      rw [circleAntipode_antipode_CIRCA, planeOfCircle_antipode_CIRCA] at hs
+        (cycleHandleRadius (1 - endCoord e (circTau (true ^^ e) y))) (circleAntipode θ)
+      rw [circleAntipode_antipode, planeOfCircle_antipode] at hs
       simp only [smul_neg] at hs
       exact hs.symm
 
@@ -272,4 +272,4 @@ theorem sphereRimLayer_rimProduct (h : Fin sphereEdgeLayer.handleCount) (b : Boo
     RimProductAt (sphereRimLayer.rimChart h b) (sphereEdgeLayer.handle h) b :=
   circRim_rimProductAt (finTwoEquiv h) b
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

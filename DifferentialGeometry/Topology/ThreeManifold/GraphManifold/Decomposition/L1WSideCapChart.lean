@@ -52,7 +52,7 @@ theorem inner_sphereDirection_north_neg {x : EuclideanSpace ℝ (Fin 3)} (hx : x
   have hxs : 0 < ⟪x, ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3))⟫_ℝ := hx
   rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection _ hx0, inner_smul_left]
-  simp only [RCLike.conj_to_real]
+  simp only [_root_.RCLike.conj_to_real]
   rw [inner_south_eq_neg_inner_north] at hxs
   have hpos : 0 < ‖x‖⁻¹ := inv_pos.mpr (norm_pos_iff.mpr hx0)
   nlinarith
@@ -101,7 +101,7 @@ theorem inner_southCapInv_south_pos {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq 
   obtain ⟨hq1, hq2⟩ := hq
   rw [southCapInv, inner_smul_left, inner_south_eq_neg_inner_north,
     DifferentialGeometry.Topology.Handle.inner_stereoChart_symm]
-  simp only [RCLike.conj_to_real]
+  simp only [_root_.RCLike.conj_to_real]
   have hpos : (0 : ℝ) < ‖q.1‖ ^ 2 + 4 := by positivity
   have hlt : ‖q.1‖ ^ 2 < 4 := by nlinarith [norm_nonneg q.1]
   have h1 : 0 < 1 + q.2 := by linarith

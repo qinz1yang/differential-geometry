@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cap_scalar_ge_of_nominal_S74 {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem cap_scalar_ge_of_nominal {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
@@ -50,7 +50,7 @@ theorem cap_scalar_ge_of_nominal_S74 {H : ObservedHistory.{u}} {j : Fin H.eventC
   rw [hse] at hst
   linarith
 
-theorem exists_regularCrossing_of_scalar_lt_S74 {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem exists_regularCrossing_of_scalar_lt {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
@@ -63,6 +63,6 @@ theorem exists_regularCrossing_of_scalar_lt_S74 {H : ObservedHistory.{u}} {j : F
     ∃ p' : (H.stage j.castSucc).Carrier, (H.event j).RegularCrossing p' q := by
   rcases R.exists_regularCrossing_or_exists_cap q with h | ⟨b, z, rfl⟩
   · exact h
-  · exact absurd (cap_scalar_ge_of_nominal_S74 R hC₁ hr0 hscale hrc hnom b z) (not_le.mpr hq)
+  · exact absurd (cap_scalar_ge_of_nominal R hC₁ hr0 hscale hrc hnom b z) (not_le.mpr hq)
 
 end DifferentialGeometry.RicciFlow.LongTime

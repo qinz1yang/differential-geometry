@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointFinalP6CK
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,26 +20,25 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
-  p6FineEta_le_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
 
-theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
+theorem false_of_jointPrefixN_eventRerun8_no
     (hkerJ :
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -220,11 +221,11 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False) {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy)
-    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2' : 0 ≤ C2)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
@@ -239,11 +240,11 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -273,7 +274,7 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -434,11 +435,11 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
           let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
           let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
           let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-            (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+            (Ho k).castRescale (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
             (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -468,7 +469,7 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
             (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
             Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
             Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-            (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+            (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
             (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
             (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
               ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -485,7 +486,7 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hev hlt
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
+  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale.{u}
   obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
     hscaleK,
     hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
@@ -504,7 +505,7 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
     exact ⟨0 + (v : ℝ), by linarith [h1 n],
-      (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
+      (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
     have := hRr n
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -518,15 +519,15 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
     calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
       _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
-  have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+  have hclosG := hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
-    (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
+    (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
   refine hkerJ hη hε hεW hεX
     hεN hεcone hC1 hC2 hCt hC2' hPhi (K := K) (Q := fun n => c n * Qs n)
-    (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
-    (pF := fun n => (pF n).rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
-    (recordsK := fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
-    (fun n i => (recordsF n i).rescale_P6M (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
+    (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale (c n) (hc n))
+    (pF := fun n => (pF n).rescale (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
+    (recordsK := fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
+    (fun n i => (recordsF n i).rescale (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
     hbirthA' hpinch' hslab' Kh rfl σ y hev R hRdef hRpos hlt
     (fun n j' yG' hy hjt' htj' hcw => ?_) hκd hvolK one_pos hpinL Tn aSeed haT hsT has hT₀' pT
     seedTrace L hL 8 (by norm_num)
@@ -534,29 +535,29 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
     hsel
   obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
   have hi' : T₀g n ≤ (Ho n).time i.succ :=
-    RetainedCoreHistory.le_time_of_rescale_P6X3 (hc n) (t := (Ho n).time i.succ) hi
-  refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale_P6N (c n) (hc n) A', b, x,
+    RetainedCoreHistory.le_time_of_rescale (hc n) (t := (Ho n).time i.succ) hi
+  refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale (c n) (hc n) A', b, x,
     ?_, hx,
     ?_⟩
   · exact hA'.trans (congrArg (fun w => w x)
-      (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
+      (((recordsK n i hi').static b).rescale_window (c n) (hc n)))
   · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
-      (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+      (((recordsK n i hi').static b).rescale_scale (c n) (hc n)))
 
-theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
+theorem false_of_jointPrefixV_eventRerun8_no :
     (∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -744,10 +745,10 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < δ₀ C n ∧ δ₀ C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ Rn C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ m₀ C n) ∧
     ∀ {η₁ : ℝ}, 0 < η₁ ∧ η₁ < 1 / 11 → ∀ {ε : ℝ}, 0 < ε →
-    ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u} →
+    ε ≤ Classical.choose ancientWitness_decoupled.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}, p6CoarseC_C11GT6.{u} η₁ ≤ C1₁ →
-    p6CoarseC_C11GT6.{u} η₁ ≤ C2₁ → (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁ →
+    ∀ {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}, LongTime.p6CoarseC.{u} η₁ ≤ C1₁ →
+    LongTime.p6CoarseC.{u} η₁ ≤ C2₁ → (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁ →
     ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, 0 ≤ C2 →
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
@@ -762,11 +763,11 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -796,7 +797,7 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -832,15 +833,15 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
           (∀ n, (Ho n).EventSlabsDerivative Ctime₀ (Qs n) (Fin.last (Ho n).eventCount)) ∧
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -944,11 +945,11 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
               ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
           let c : ℕ → ℝ := fun k => r k ^ 2
           let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
           let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
           let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-            (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+            (Ho k).castRescale (hc k) (Tno k) (pTo k)
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
             (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
             (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -978,7 +979,7 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
             (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
             Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
             Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-            (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+            (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
             (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
             (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
               ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -993,12 +994,12 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
   intro hkerJ
-  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
+  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hC1 hC2 hCt C1 C2 Ctime hC2' P g F q Ctime₀ T₀
     Qt hgap
-  refine false_of_jointPrefixN_eventRerun8_noJ10_P6JB
+  refine false_of_jointPrefixN_eventRerun8_no
     (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     hkerJ hη hε hεW hεX hεN hεcone hC1 hC2 hCt
       hC2' Ctime₀ T₀
@@ -1014,9 +1015,9 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
       hdistσ hev hlt
   clear hgap hsel hgood hwin' hroomT hradii hball hdistσ hsmallo hvolo hQR hlt
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
-    RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
+    RetainedCoreHistory.eventInterior_data (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
-  have hcTn : ∀ n, c n * (Tn n : ℝ) = Tno n := fun n => (Ho n).mul_rescaleTime_P6X (hc n) (Tno n)
+  have hcTn : ∀ n, c n * (Tn n : ℝ) = Tno n := fun n => (Ho n).mul_rescaleTime (hc n) (Tno n)
   have hTnoT : Tendsto (fun n => (Tno n : ℝ)) atTop atTop :=
     tendsto_atTop_mono hlate (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   have hjtO : ∀ n, (Ho n).time (jc n).castSucc < c n * σ n := fun n => by
@@ -1033,7 +1034,7 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
       ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) := fun n => by
     have e : ((K n).toHistory.event (jc n)).incoming.flow.scalar (σ n) (yGc n) =
         c n * ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) :=
-      RetainedCoreHistory.rescale_scalar_P6N ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
+      RetainedCoreHistory.rescale_scalar ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
         (σ n) (yGc n)
     rw [(hRdef n).trans (hscc n), e, mul_div_cancel_left₀ _ (hc n).ne']
   have hhalfO : ∀ n, (Tno n : ℝ) - r n ^ 2 / 2 ≤ c n * σ n := fun n => by
@@ -1071,13 +1072,13 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
     obtain ⟨T, -, hTsm⟩ := hsmO ε hε
     filter_upwards [hTnoT.eventually_ge_atTop T] with n hn i hti hi h
     exact hTsm _ hn n i hti hi h
-  have hsepEv := sepK_eventually_of_smallAtTn_P6SN (K := Ho) (j := jc) (recordsK := recordsK)
+  have hsepEv := sepK_eventually_of_smallAtTn (K := Ho) (j := jc) (recordsK := recordsK)
     (t := fun n => c n * σ n) (Tn := fun n => (Tno n : ℝ)) (r := r) (R := fun n => R n / c n)
     (ρn := fun n => q.neckRadius (Tno n)) hjtO htTO hhalfO htime
     (fun n => div_pos (hRpos n) (hc n)) hsel4O
     ⟨1, one_pos, Eventually.of_forall fun n =>
       (le_add_of_nonneg_left (n.cast_nonneg : (0 : ℝ) ≤ n)).trans (hlate n)⟩
-    (fun n i hi b => hscaleK_of_diag_P6SN (hCb Ctime₀ n).2
+    (fun n i hi b => hscaleK_of_diag (hCb Ctime₀ n).2
       ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b))
     hδO hsmO' hc₀
   obtain ⟨N, hN⟩ := eventually_atTop.1 hsepEv
@@ -1149,34 +1150,34 @@ theorem false_of_jointPrefixV_eventRerun8_noJ10_P6JB :
     refine hTnoT.congr fun n => ?_
     rw [hcTn n]
   have hσev : ∀ n, ∃ e : Fin (Kh n).eventCount, (Kh n).activeStage (σ n) = e.castSucc :=
-    fun n => (hev n).imp fun j hj => (Kh n).activeStage_eq_castSucc_C11G j (σ n) hj.1.le hj.2
+    fun n => (hev n).imp fun j hj => (Kh n).activeStage_eq_castSucc j (σ n) hj.1.le hj.2
   refine ⟨p, pF, Qs, T₀g, fun n i hi => recordsK n i ((hT₀g_ge n).trans hi), fun _ => a₀, hT₀',
     ⟨recordsF⟩, fun _ => ha₀, hHI, fun n i hi b => hcanK n i _ b,
     fun n i hi => (hδF n i ((hT₀g_ge n).trans hi)).trans (hδ₀ Ctime₀ n).2,
     fun n => (hacc n).trans (hζ Ctime₀ n).2, fun n => (hRn Ctime₀ n).trans (hrad n),
     fun n => (hm₀ Ctime₀ n).trans (hord n), fun n i hi b => hscaleK n i _ b,
     Eventually.of_forall fun n i hi b => hbirthA n i _ b, hslabK, ?_,
-    ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) hc σ y R hRpos hO⟩,
-    hdistC_rescaled_P6CK (Ho := Ho) hc (fun n i hi => recordsK n i ((hT₀g_ge n).trans hi))
+    ⟨κd, hκd, hvolK_of_orig (Ho := Ho) hc σ y R hRpos hO⟩,
+    hdistC_rescaled (Ho := Ho) hc (fun n i hi => recordsK n i ((hT₀g_ge n).trans hi))
       recordsF (fun _ => ha₀) hHI (fun n i hi b => hcanK n i _ b)
       (fun n => (hacc n).trans (hζ Ctime₀ n).2) (fun n => (hRn Ctime₀ n).trans (hrad n))
       (fun n => (hm₀ Ctime₀ n).trans (hord n)) σ y R hRpos hev Tn aSeed haT hsT has pT seedTrace
       L hL hroom htime' hsm hclock (fun n => hRr n) hT₀' hQρ hTno hδK
       (fun ε hε => (hsmO ε hε).imp fun T hT => ⟨hT.1, fun τ hτ n i hti hi h =>
         hT.2 τ hτ n i hti _ h⟩),
-    ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+    ObservedHistory.hdistW_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => 1) hL hsm hclock hRr1 hwin le_rfl
-      (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW,
+      (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW,
     hκg, hscalU⟩
   clear hδK hsmO hscalW hκg hscalU hO hL hδF hacc hrad hord hscaleK hbirth hbirthA hcanK
     hslabK hHI ha₀
   intro n j' yG' hy h1' h2' hcw
   obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
-  have hj : jc n = j' := event_eq_of_mem_P6CK (K n).toHistory (hjtc n) (htjc n) h1' h2'
+  have hj : jc n = j' := event_eq_of_mem (K n).toHistory (hjtc n) (htjc n) h1' h2'
   cases hj
   cases eq_of_heq ((hyGc n).symm.trans hy)
   exact hnotKo n ⟨i, hi, hl, A', b, x, hA', hx,
-    time_conv_P6CK (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht⟩
+    time_conv (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht⟩
 
 end ObservedHistory
 

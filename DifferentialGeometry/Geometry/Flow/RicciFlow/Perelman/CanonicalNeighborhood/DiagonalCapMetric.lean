@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Sobolev.Solutions.SobolevToCinftyRep
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
@@ -50,6 +50,8 @@ import DifferentialGeometry.Topology.Morse.CriticalPoint
 import DifferentialGeometry.Topology.Morse.HalfSpaceModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 section
 noncomputable section
@@ -141,7 +143,7 @@ theorem cylinderDiagonalQuotientMap_edist_le
     roundThreeCylinderShrinkerMetric cylinderDiagonalQuotientMetric
     cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph
     zero_lt_one hquad z w
-  simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+  simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
 
 theorem exists_cylinderDiagonalQuotient_distance_upper_constant :
     ∃ B : ℝ, 0 < B ∧ ∀ z w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ,

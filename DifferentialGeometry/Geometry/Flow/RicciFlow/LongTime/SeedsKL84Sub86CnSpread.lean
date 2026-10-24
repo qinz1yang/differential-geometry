@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cn_scalar_spread_S63 {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem cn_scalar_spread {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I3 M) {ε C1 C2 : ℝ} (hC2 : 1 ≤ C2) {N : ℝ}
     (hcn : ∀ y, N < metricScalarAt g y → Nonempty (SpatialCanonicalWitness g ε C1 C2 y))

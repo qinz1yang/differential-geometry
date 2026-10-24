@@ -11,7 +11,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_monotone_lift_of_three_fixed_R7C {σ : C(loopCircle, loopCircle)}
+theorem exists_monotone_lift_of_three_fixed {σ : C(loopCircle, loopCircle)}
     (hσ : IsWeaklyMonotoneOnce σ) (θ : Fin 3 → loopCircle) (hθ : Function.Injective θ)
     (hfix : ∀ j, σ (θ j) = θ j) :
     ∃ ψ : ℝ → ℝ, Continuous ψ ∧ (∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle)) ∧
@@ -19,11 +19,11 @@ theorem exists_monotone_lift_of_three_fixed_R7C {σ : C(loopCircle, loopCircle)}
   obtain ⟨t₀, ht₀⟩ := QuotientAddGroup.mk_surjective (θ 0)
   obtain ⟨t₁, ht₁⟩ := QuotientAddGroup.mk_surjective (θ 1)
   obtain ⟨t₂, ht₂⟩ := QuotientAddGroup.mk_surjective (θ 2)
-  set σ' : C(loopCircle, loopCircle) := (loopShift_R7C (-t₀)).comp (σ.comp (loopShift_R7C t₀))
+  set σ' : C(loopCircle, loopCircle) := (loopShift (-t₀)).comp (σ.comp (loopShift t₀))
     with hσ'
   have hσ'w : IsWeaklyMonotoneOnce σ' :=
-    (isWeaklyMonotoneOnce_loopShift_R7C (-t₀)).comp
-      (hσ.comp (isWeaklyMonotoneOnce_loopShift_R7C t₀))
+    (isWeaklyMonotoneOnce_loopShift (-t₀)).comp
+      (hσ.comp (isWeaklyMonotoneOnce_loopShift t₀))
   have hσ'apply : ∀ x : ℝ,
       σ' (x : loopCircle) = σ ((x + t₀ : ℝ) : loopCircle) - (t₀ : loopCircle) := by
     intro x
@@ -103,7 +103,7 @@ theorem exists_monotone_lift_of_three_fixed_R7C {σ : C(loopCircle, loopCircle)}
     rw [show t + 1 - t₀ = (t - t₀) + 1 by ring, hψ'p]
     ring
 
-theorem lift_increment_lt_of_circle_modulus_R7C {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
+theorem lift_increment_lt_of_circle_modulus {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψc : Continuous ψ) (hψl : ∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
     {η ε : ℝ} (hε : ε ≤ 1 / 2)
     (hmod : ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε) :
@@ -127,12 +127,12 @@ theorem lift_increment_lt_of_circle_modulus_R7C {σ : C(loopCircle, loopCircle)}
   obtain ⟨t, ht, hteq⟩ := intermediate_value_Icc hab hcont hmem
   simp only at hteq
   have hdt : dist (t : loopCircle) (a : loopCircle) < η := by
-    rw [dist_coe_eq_norm_R7A]
-    refine (norm_coe_le_abs_R7A _).trans_lt ?_
+    rw [dist_coe_eq_norm]
+    refine (norm_coe_le_abs _).trans_lt ?_
     rw [abs_of_nonpos (by linarith [ht.1])]
     linarith [ht.2]
   have hd := hmod _ _ hdt
-  rw [← hψl, ← hψl, dist_coe_eq_norm_R7A] at hd
+  rw [← hψl, ← hψl, dist_coe_eq_norm] at hd
   have hnorm : ‖((ψ a - ψ t : ℝ) : loopCircle)‖ = ε := by
     have hx : ψ a - ψ t = -ε := by linarith
     rw [hx]

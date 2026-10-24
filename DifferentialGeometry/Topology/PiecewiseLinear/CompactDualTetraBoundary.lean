@@ -54,13 +54,13 @@ theorem compactDualResidualCell_inter_convexHull
 open Classical in
 theorem exists_compact_faceDisk_of_tetra_inter
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces] (hKM : K.faces ⊆ M.faces)
-    (s t : Section34CompactSimplexIndex K 4) (hst : s ≠ t) {x : E3}
+    (s t : CompactSimplexIndex K 4) (hst : s ≠ t) {x : E3}
     (hx : x ∈ compactDualResidualCell M K s.1 ∩ compactDualResidualCell M K t.1) :
-    ∃ f : Section34CompactSimplexIndex K 3, Section34Incident f.1 s.1 ∧
-      Section34Incident f.1 t.1 ∧ x ∈ compactDualResidualCell M K f.1 := by
+    ∃ f : CompactSimplexIndex K 3, Incident f.1 s.1 ∧
+      Incident f.1 t.1 ∧ x ∈ compactDualResidualCell M K f.1 := by
   let : DecidableEq E3 := Classical.decEq E3
   let r := s.1 ∩ t.1
-  have hsub (u : Section34CompactSimplexIndex K 4) :
+  have hsub (u : CompactSimplexIndex K 4) :
       compactDualResidualCell M K u.1 ⊆ convexHull ℝ (u.1 : Set E3) :=
     closure_minimal sdiff_subset (u.1.finite_toSet.isCompact_convexHull ℝ).isClosed
   have hxr : x ∈ convexHull ℝ (r : Set E3) := by
@@ -98,7 +98,7 @@ theorem exists_compact_faceDisk_of_tetra_inter
     change x ∈ closure (convexHull ℝ (r : Set E3) \ compactDualNeighborhood M K) at hxR
     rw [sdiff_eq_empty.mpr hconvN, closure_empty] at hxR
     exact hxR
-  let f : Section34CompactSimplexIndex K 3 := ⟨r, hrK, by omega⟩
+  let f : CompactSimplexIndex K 3 := ⟨r, hrK, by omega⟩
   exact ⟨f, (Finset.coe_subset.mpr Finset.inter_subset_left).trans (subset_convexHull ℝ _),
     (Finset.coe_subset.mpr Finset.inter_subset_right).trans (subset_convexHull ℝ _), hxR⟩
 
@@ -106,11 +106,11 @@ open Classical in
 theorem compactDualCutBoundary_tetraBall_eq_union
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (t : Section34CompactSimplexIndex K 4) :
+    (t : CompactSimplexIndex K 4) :
     compactDualCutBoundary M K hKM (.tetraBall t) =
-      (⋃ (s : Section34CompactSimplexIndex K 3) (_ : Section34Incident s.1 t.1),
+      (⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1),
         compactDualCutCell M K hKM (.faceDisk s)) ∪
-      ⋃ (p : Section34CompactPatchIndex K K) (_ : p.1.1 = t),
+      ⋃ (p : CompactPatchIndex K K) (_ : p.1.1 = t),
         compactDualCutCell M K hKM (.patch p) := by
   let : DecidableEq E3 := Classical.decEq E3
   let R := compactDualResidualCell M K t.1
@@ -136,7 +136,7 @@ theorem compactDualCutBoundary_tetraBall_eq_union
   · intro x hxF
     have hxR := hRc.frontier_subset hxF
     by_cases hxN : x ∈ N
-    · have hxV : x ∈ ⋃ w : Section34CompactVertexIndex K K, compactDualVertexBall M K w :=
+    · have hxV : x ∈ ⋃ w : CompactVertexIndex K K, compactDualVertexBall M K w :=
         (iUnion_compactDualVertexBall M K).symm ▸ hxN
       obtain ⟨w, hxw⟩ := mem_iUnion.mp hxV
       let v := w.1.centroid ℝ id
@@ -147,13 +147,13 @@ theorem compactDualCutBoundary_tetraBall_eq_union
         by_contra hvt
         have h := graphDualCell_space_inter_convexHull_eq_empty L hvM (hKM t.2.1) hvt
         exact (h ▸ (show x ∈ (graphDualCell M L v).space ∩ T from ⟨hxw, hRT hxR⟩)).elim
-      have hwt : Section34Incident w.1 t.1 := by
+      have hwt : Incident w.1 t.1 := by
         rw [← singleton_centroid_eq_compactVertexIndex w]
         intro z hz
         have hzv : z = v := by simpa only [Finset.coe_singleton, mem_singleton_iff] using hz
         subst z
         exact subset_convexHull ℝ _ hvt
-      let p : Section34CompactPatchIndex K K := ⟨(t, w), hwt⟩
+      let p : CompactPatchIndex K K := ⟨(t, w), hwt⟩
       exact Or.inr (mem_iUnion₂.mpr ⟨p, rfl, hxR, hxw⟩)
     · have hxFT : x ∈ frontier T := by
         refine ⟨subset_closure (hRT hxR), ?_⟩
@@ -171,8 +171,8 @@ theorem compactDualCutBoundary_tetraBall_eq_union
       have hsc : (t.1.erase v).card = 3 := by rw [Finset.card_erase_of_mem hvt, t.2.2]
       have hsK : t.1.erase v ∈ K.faces := K.down_closed t.2.1 (Finset.erase_subset _ _)
         (Finset.card_pos.mp (by rw [hsc]; decide))
-      let s : Section34CompactSimplexIndex K 3 := ⟨t.1.erase v, hsK, hsc⟩
-      have hst : Section34Incident s.1 t.1 :=
+      let s : CompactSimplexIndex K 3 := ⟨t.1.erase v, hsK, hsc⟩
+      have hst : Incident s.1 t.1 :=
         (Finset.coe_subset.mpr (Finset.erase_subset _ _)).trans (subset_convexHull ℝ _)
       have hxs : x ∈ compactDualResidualCell M K s.1 :=
         (compactDualResidualCell_inter_convexHull M K hKM t.2.1 hsK

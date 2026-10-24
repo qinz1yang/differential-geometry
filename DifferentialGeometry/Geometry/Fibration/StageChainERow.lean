@@ -25,7 +25,7 @@ local instance instMetricNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -34,7 +34,7 @@ local instance instChartedNC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -43,16 +43,16 @@ local instance instMetricCC14_GAF8R {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem chainE_mk {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
     4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
@@ -69,22 +69,22 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
     ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
         Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2)
-    (x₀ : X) (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
-    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1)) (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))
+    (x₀ : X) (A₀ : FirstStagePlanes P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1)) (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))
     (O₀ : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (A₀.rsel x₀ x)) A₀.plane)
     (O₁ : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (A₁.rsel x₀ x)) A₁.plane)
     (O₂ : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (A₂.rsel x₀ x)) A₂.plane)
-    (hT05 : Tcp05OutV2 P (eg 0)) (hE06 : Egp06OutV2 P.toLocalChartPacketsRVZ (eg 1))
-    (hS04 : Sgp04OutV2 P.toLocalChartPacketsRVZ (eg 2))
-    (hos : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega_BAS + 1)) ∧ eg j < S j / 1000 ∧
-      2 * eg j < 1 / (48 * gafGraphOmega_BAS))
+    (hT05 : Tcp05Out P (eg 0)) (hE06 : Egp06Out P.toLocalChartPacketsRVZ (eg 1))
+    (hS04 : Sgp04Out P.toLocalChartPacketsRVZ (eg 2))
+    (hos : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega + 1)) ∧ eg j < S j / 1000 ∧
+      2 * eg j < 1 / (48 * gafGraphOmega))
     (hone : ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * S j * Rr ≤ rx →
-      (2 * eg j + 25 / 12 * (1 + gafGraphOmega_BAS) * Ξ j * S j) * Rr < S j * Rr / 100 ∧
-        S j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega_BAS))
-    (hrank : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega_BAS))
+      (2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξ j * S j) * Rr < S j * Rr / 100 ∧
+        S j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega))
+    (hrank : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega))
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j) :
     ∃ C : Gaf02ChainE P Kj Ξ Γ S eg c cw, C.x₀ = x₀ := by
   let sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X :=
@@ -97,9 +97,9 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         (sel st x) = x := by
     intro st
     fin_cases st
-    · exact (A₀.cfs15_inputs x₀).1
-    · exact (A₁.cfs15_inputs x₀).1
-    · exact (A₂.cfs15_inputs x₀).1
+    · exact (A₀.stage_plane_inputs x₀).1
+    · exact (A₁.stage_plane_inputs x₀).1
+    · exact (A₂.stage_plane_inputs x₀).1
   let O : ∀ st, Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st)
@@ -123,7 +123,7 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         · intro x hx
           refine ⟨A₀.ref ⟨x, hx⟩, ?_⟩
           intro q hq
-          rw [← tcpNormalSpec_PLN]
+          rw [← tcpNormalSpec]
           exact A₀.normal x hx q hq
         · exact A₀.scale_zero
         · exact A₀.small_pp
@@ -135,7 +135,7 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           let i := A₁.ref ⟨x, hx⟩
           refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
           intro q hq
-          rw [← egpNormalSpec_PLN]
+          rw [← egpNormalSpec]
           exact A₁.normal x hx q hq
         · exact A₁.small_pp
       test2 := by
@@ -145,7 +145,7 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         · intro x hx
           refine ⟨A₂.ref ⟨x, hx⟩, ?_⟩
           intro q hq
-          rw [← sgpNormalSpec_PLN]
+          rw [← sgpNormalSpec]
           exact A₂.normal x hx q hq
         · exact A₂.small_pp
       slot := fun st => .active (O st) }
@@ -157,10 +157,10 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     plane_eq := ⟨rfl, rfl, rfl⟩
     rough := ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩ }, rfl⟩
 
-theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
+theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ 0 < eg j ∧ eg j < Γ j * S j / 100 ∧ 0 < c j ∧ 0 ≤ cw j) ∧
       c 0 ≤ c 1 ∧ c 1 ≤ c 2 ∧ c 2 < cadj ∧
       ∃ σ η₂ γ₀ ηc θt : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ 0 < η₂ ∧ 0 < γ₀ ∧ γ₀ ≤ 1 ∧ 0 < ηc ∧
@@ -173,7 +173,7 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
         {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
         {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
         {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -191,7 +191,7 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
         ∀ x₀ : X, ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, hchoice⟩ :=
-    gaf02_chain_choice_full_GAF8 Kj hcadj
+    chain_choice_full Kj hcadj
   have hj := hchoice.1
   have hSC₀ := hchoice.2.1
   have hSC₁ := hchoice.2.2.1
@@ -232,9 +232,9 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
   have he₂ := hj₂.2.2.2.2.2.2.2.2.2.2.1
   have he1₂ := hj₂.2.2.2.2.2.2.2.2.2.2.2.1
   have heΓ₂ := hj₂.2.2.2.2.2.2.2.2.2.2.2.2.1
-  obtain ⟨cw₀, hcw₀, hout₀⟩ := gafStage_output_GAF8 0 hΓ₀ hat₀ hint₀
-  obtain ⟨cw₁, hcw₁, hout₁⟩ := gafStage_output_GAF8 1 hΓ₁ hat₁ hint₁
-  obtain ⟨cw₂, hcw₂, hout₂⟩ := gafStage_output_GAF8 2 hΓ₂ hat₂ hint₂
+  obtain ⟨cw₀, hcw₀, hout₀⟩ := gafStage_output 0 hΓ₀ hat₀ hint₀
+  obtain ⟨cw₁, hcw₁, hout₁⟩ := gafStage_output 1 hΓ₁ hat₁ hint₁
+  obtain ⟨cw₂, hcw₂, hout₂⟩ := gafStage_output 2 hΓ₂ hat₂ hint₂
   have hmo : ∀ j, 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 1 / 5 := fun j => (hnum.1 j).2.2.1
   have hcw : ∀ j, 0 ≤ (![cw₀, cw₁, cw₂] : Fin 3 → ℝ) j := by
     intro j
@@ -243,7 +243,7 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
     · exact hcw₁
     · exact hcw₂
   obtain ⟨σP, hσP, hσP1, η₂P, γ₀P, ηcP, θP, hη₂P, hγ₀P, hηcP, hθP, hθP1, hrowP⟩ :=
-    exists_firstStagePlanes_PLN hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
+    exists_firstStagePlanes hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
   obtain ⟨σT, hσT, -, η₂T, γ₀T, ηcT, θT, hη₂T, hγ₀T, hηcT, hθT, -, hrowT⟩ :=
     tcp05_row_out_VAL3 he₀ he1₀ hν hν1
   refine ⟨θ, Ξ, c, Γ, S, eg, ![cw₀, cw₁, cw₂], fun j => ?_, hc01, hc12, hc2, min σP σT,
@@ -256,12 +256,12 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
   obtain ⟨η₁P, hη₁P, hrowP'⟩ := hrowP Δ hΔ
   obtain ⟨η₁T, hη₁T, hrowT'⟩ := hrowT Δ hΔ
   have hΔ1 : 1 ≤ Δ := (by norm_num : (1 : ℝ) ≤ 1200).trans hΔ
-  obtain ⟨LcE, η₀E, hLcE, hη₀E, hrowE⟩ := exists_edgeStagePlanes_PLN (Γ := Γ 1) (Sg := S 1)
+  obtain ⟨LcE, η₀E, hLcE, hη₀E, hrowE⟩ := exists_edgeStagePlanes (Γ := Γ 1) (Sg := S 1)
     (eg := eg 1) hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁ (lt_min he1₁ (lt_min heΓ₁
         heS₁))
   obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := egp06_row_out_VAL3 (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
   obtain ⟨θS, hθS, hθS1, LcS, η₀S, hLcS, hη₀S, hrowS⟩ :=
-    exists_slimStagePlanes_PLN hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
+    exists_slimStagePlanes hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
         heΓ₂
   obtain ⟨θR, hθR, -, LcR, η₀R, -, hη₀R, hrowR⟩ :=
     sgp04_row_out_VAL3 (eg := eg 2) hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) he₂ he1₂
@@ -320,15 +320,15 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
     f7 f29 f23 (m4.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) (m5.trans_le (div_le_div_of_nonneg_right hθRl (by norm_num))) f26
     (m6.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) m7 (m8.trans_le (div_le_div_of_nonneg_right hθRl hD))
   have he8 : e ≤ 1 / 8 := f6.le.trans (by norm_num)
-  have O₀ := (hout₀ P f1 hΔ1 f2 f3 he8 f4 (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1 (S 0) hS₀
+  have O₀ := (hout₀ P f1 hΔ1 f2 f3 he8 f4 (A₀.rsel x₀) (A₀.stage_plane_inputs x₀).1 (S 0) hS₀
     (hmo 0) A₀.plane (fun x hx => (A₀.dimension x hx).1)
-    (A₀.cloudy (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1)).some
-  have O₁ := (hout₁ P f1 hΔ1 f2 f3 he8 f4 (A₁.rsel x₀) (A₁.cfs15_inputs x₀).1 (S 1) hS₁
+    (A₀.cloudy (A₀.rsel x₀) (A₀.stage_plane_inputs x₀).1)).some
+  have O₁ := (hout₁ P f1 hΔ1 f2 f3 he8 f4 (A₁.rsel x₀) (A₁.stage_plane_inputs x₀).1 (S 1) hS₁
     (hmo 1) A₁.plane (fun x hx => (A₁.dimension x hx).1)
-    (A₁.cloudy (A₁.rsel x₀) (A₁.cfs15_inputs x₀).1)).some
-  have O₂ := (hout₂ P f1 hΔ1 f2 f3 he8 f4 (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1 (S 2) hS₂
+    (A₁.cloudy (A₁.rsel x₀) (A₁.stage_plane_inputs x₀).1)).some
+  have O₂ := (hout₂ P f1 hΔ1 f2 f3 he8 f4 (A₂.rsel x₀) (A₂.stage_plane_inputs x₀).1 (S 2) hS₂
     (hmo 2) A₂.plane (fun x hx => (A₂.dimension x hx).1)
-    (A₂.cloudy (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1)).some
+    (A₂.cloudy (A₂.rsel x₀) (A₂.stage_plane_inputs x₀).1)).some
   have hθt2 : min θP θT ^ 2 < 1 := by
     have hθlt : min θP θT < 1 := (min_le_left θP θT).trans_lt hθP1
     calc
@@ -336,7 +336,7 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
       _ < min θP θT * 1 := mul_lt_mul_of_pos_left hθlt hθm
       _ = min θP θT := mul_one _
       _ < 1 := hθlt
-  exact gaf02_chainE_mk_GAF8 P ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num))).trans (by norm_num),
+  exact chainE_mk P ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num))).trans (by norm_num),
     ⟨f10, (f11.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num))).trans (by norm_num)⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
     ⟨hεr0, (f28.trans (div_le_div_of_nonneg_right (hθPl.trans hθP1.le) (by norm_num))).trans (by norm_num)⟩⟩ hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04
     (fun j => ⟨(hfull j).1, (hfull j).2.1, (hfull j).2.2.1⟩) (fun j => (hfull j).2.2.2.2.2.2.2)

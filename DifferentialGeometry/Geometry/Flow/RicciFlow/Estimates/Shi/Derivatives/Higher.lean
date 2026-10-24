@@ -244,7 +244,6 @@ structure BernsteinTower
   heatOperator_eq : ∀ k : ℕ, ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
     DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
       (fun _y : M => (0 : TangentSpace I _y)) (w k t) x = wLap k t x
-
   continuous : ∀ k : ℕ, ContinuousOn (fun p : Real × M => w k p.1 p.2)
     (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T)
   spatial_differentiable : ∀ k : ℕ, ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ y : M,

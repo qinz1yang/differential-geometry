@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 import DifferentialGeometry.Geometry.Connection.AlongCurveHom
 import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 

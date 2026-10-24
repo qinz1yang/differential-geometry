@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmoothST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 
 set_option autoImplicit false
 noncomputable section
@@ -16,18 +18,18 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem activeStage_eq_of_no_event_right_ST (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
+theorem activeStage_eq_of_no_event_right (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
     (ha : 0 ≤ a) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ}
     (ht : t ∈ Ico a b) (ht' : t' ∈ Ico a b) (htt : t ≤ t') (ht0 : 0 ≤ t) (ht'0 : 0 ≤ t')
     (htn : t ≤ n) (ht'n : t' ≤ n) :
-    (O.history n).activeStage (timeIn_ST O n ht0 htn) =
-      (O.history n).activeStage (timeIn_ST O n ht'0 ht'n) := by
+    (O.history n).activeStage (timeIn O n ht0 htn) =
+      (O.history n).activeStage (timeIn O n ht'0 ht'n) := by
   refine le_antisymm ((O.history n).activeStage_mono htt) ?_
   refine (O.history n).le_activeStage _ _ ?_
   by_contra hlt
   rw [not_le] at hlt
-  have hj := (O.history n).activeStage_time_le (timeIn_ST O n ht'0 ht'n)
-  generalize (O.history n).activeStage (timeIn_ST O n ht'0 ht'n) = j at hlt hj
+  have hj := (O.history n).activeStage_time_le (timeIn O n ht'0 ht'n)
+  generalize (O.history n).activeStage (timeIn O n ht'0 ht'n) = j at hlt hj
   cases j using Fin.cases with
   | zero =>
     rw [(O.history n).time_zero] at hlt
@@ -36,7 +38,7 @@ theorem activeStage_eq_of_no_event_right_ST (O : ObservationTower P g) (n : ℕ)
     have hmem : (O.history n).time i.succ ∈ O.eventTimes := Set.mem_iUnion.2 ⟨n, i, rfl⟩
     exact hno _ hmem ⟨ht.1.trans_lt hlt, hj.trans_lt ht'.2⟩
 
-theorem postStage_eq_of_no_event_right_ST (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem postStage_eq_of_no_event_right (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ} (ht : t ∈ Ico a b)
     (ht' : t' ∈ Ico a b) : postStage O t = postStage O t' := by
   have key : ∀ {t t' : ℝ}, t ∈ Ico a b → t' ∈ Ico a b → t ≤ t' →
@@ -46,21 +48,21 @@ theorem postStage_eq_of_no_event_right_ST (O : ObservationTower P g) {a b : ℝ}
     have ht'0 : 0 ≤ t' := ha.trans ht'.1
     have htn : t ≤ (⌈b⌉₊ : ℕ) := ht.2.le.trans (Nat.le_ceil b)
     have ht'n : t' ≤ (⌈b⌉₊ : ℕ) := ht'.2.le.trans (Nat.le_ceil b)
-    rw [postStage_eq_history_ST O ⌈b⌉₊ ht0 htn, postStage_eq_history_ST O ⌈b⌉₊ ht'0 ht'n,
-      activeStage_eq_of_no_event_right_ST O ⌈b⌉₊ ha hno ht ht' htt ht0 ht'0 htn ht'n]
+    rw [postStage_eq_history O ⌈b⌉₊ ht0 htn, postStage_eq_history O ⌈b⌉₊ ht'0 ht'n,
+      activeStage_eq_of_no_event_right O ⌈b⌉₊ ha hno ht ht' htt ht0 ht'0 htn ht'n]
   rcases le_total t t' with h | h
   · exact key ht ht' h
   · exact (key ht' ht h).symm
 
-theorem postStage_eq_outgoing_ST (O : ObservationTower P g) (n : ℕ)
+theorem postStage_eq_outgoing (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
     postStage O ((O.history n).time i.succ) = (O.history n).stage i.succ := by
-  have h := postStage_eq_activeStage_ST O n
+  have h := postStage_eq_activeStage O n
     ⟨(O.history n).time i.succ, (O.history n).time_nonneg _, hn⟩
   exact h.trans (congrArg (O.history n).stage ((O.history n).activeStage_at_time i.succ))
 
-theorem postMetric_heq_outgoing_initial_ST (O : ObservationTower P g) (n : ℕ)
+theorem postMetric_heq_outgoing_initial (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
     HEq (postMetric O ((O.history n).time i.succ)) ((O.history n).initialMetric i.succ) := by
@@ -72,17 +74,17 @@ theorem postMetric_heq_outgoing_initial_ST (O : ObservationTower P g) (n : ℕ)
         ((O.history n).initialMetric i.succ) := by
     intro j hj
     subst hj
-    exact heq_of_eq (stageMetric_time_ST (O.history n) _)
+    exact heq_of_eq (ObservedHistory.stageMetric_initial (O.history n) _)
   exact h.trans (key _ hact)
 
-theorem postMetric_heq_outputMetric_ST (O : ObservationTower P g) (n : ℕ)
+theorem postMetric_heq_outputMetric (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
     HEq (postMetric O ((O.history n).time i.succ)) ((O.history n).event i).outputMetric := by
   rw [(O.history n).event_output i]
-  exact postMetric_heq_outgoing_initial_ST O n i hn
+  exact postMetric_heq_outgoing_initial O n i hn
 
-theorem exists_contDiffAt_ext_inner_ST (Q : OrientedThreeStage.{u}) (m : ℝ → Q.Metric)
+theorem exists_contDiffAt_ext_inner (Q : OrientedThreeStage.{u}) (m : ℝ → Q.Metric)
     (J : Set ℝ) (hsm : Q.MetricSmoothUpTo m J) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (x : Q.Carrier)
     (v w : TangentSpace ThreeModel x) :
     ∃ F : ℝ → ℝ, ContDiffAt ℝ ∞ F t₁ ∧ ∀ᶠ s in 𝓝 t₁, s ∈ J → (m s).inner x v w = F s := by
@@ -100,11 +102,11 @@ theorem exists_contDiffAt_ext_inner_ST (Q : OrientedThreeStage.{u}) (m : ℝ →
         A (s, x) i j,
     ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => contDiffAt_const.mul (hA' i j), ?_⟩
   filter_upwards [hV.mem_nhds ht₁V] with s hs hsJ
-  rw [inner_eq_sum_chartVector_ST Q x x (hbase hxU) (m s) v w]
+  rw [inner_eq_sum_chartVector Q x x (hbase hxU) (m s) v w]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [heq s ⟨hs, hsJ⟩ x hxU i j]
 
-theorem hasDerivWithinAt_ricci_right_ST {Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := Q.Carrier) D) (hS : IsSolutionOn S)
     (hsm : Q.MetricSmoothUpTo S.base.metric D.carrier) {a b : ℝ} (hab : a < b)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : Q.Carrier)
@@ -112,7 +114,7 @@ theorem hasDerivWithinAt_ricci_right_ST {Q : OrientedThreeStage.{u}} {D : RealTi
     HasDerivWithinAt (fun r : ℝ => (S.base.metric r).inner x A B)
       (-2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B) (Ici a) a := by
   have haD : a ∈ D.carrier := hcar ⟨le_rfl, hab⟩
-  obtain ⟨F, hF, hev⟩ := exists_contDiffAt_ext_inner_ST Q S.base.metric D.carrier hsm haD x A B
+  obtain ⟨F, hF, hev⟩ := exists_contDiffAt_ext_inner Q S.base.metric D.carrier hsm haD x A B
   have hFd : HasDerivAt F (deriv F a) a := (hF.differentiableAt (by simp)).hasDerivAt
   have hIco : Ico a b ∈ 𝓝[Ici a] a := Ico_mem_nhdsGE hab
   have hevw : (fun r : ℝ => (S.base.metric r).inner x A B) =ᶠ[𝓝[Ici a] a] F := by
@@ -150,7 +152,7 @@ theorem hasDerivWithinAt_ricci_right_ST {Q : OrientedThreeStage.{u}} {D : RealTi
   rw [← h2]
   exact hFd.hasDerivWithinAt.congr_of_eventuallyEq hevw hfa
 
-theorem exists_stage_flow_right_ST (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {a b : ℝ} (hab : a < b) (hj : H.time j ≤ a)
     (hnext : ∀ i : Fin H.eventCount, j = i.castSucc → b ≤ H.time i.succ)
     (hlast : j = Fin.last H.eventCount → b ≤ H.horizon) :
@@ -181,7 +183,7 @@ theorem exists_stage_flow_right_ST (H : ObservedHistory.{u}) (j : Fin (H.eventCo
     · intro s _
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
 
-theorem exists_flow_transfer_right_ST {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
+theorem exists_flow_transfer_right {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
     (J R : Set ℝ) (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
     (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q'.Carrier) D),
       IsSolutionOn S ∧ Q'.MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.carrier ∧
@@ -193,13 +195,13 @@ theorem exists_flow_transfer_right_ST {Q Q' : OrientedThreeStage.{u}} (e : Q = Q
   rintro ⟨D, S, hS, hsm, hJ, hR, hmeq⟩
   exact ⟨D, S, hS, hsm, hJ, hR, fun s hs => (hmeq s hs).trans (eq_of_heq (hm s hs)).symm⟩
 
-theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : ℝ}
+theorem exists_stageFlow_right_of_no_event (O : ObservationTower P g) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) :
     ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O a).Carrier) D),
       IsSolutionOn S ∧ MetricFamilySmoothOn D S.base.metric ∧
       (postStage O a).MetricSmoothUpTo S.base.metric D.carrier ∧
       Ico a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular ∧
-      (∀ s ∈ Ico a b, S.base.metric s = postMetricAt_ST O a s) ∧
+      (∀ s ∈ Ico a b, S.base.metric s = postMetricAt O a s) ∧
       S.base.metric a = postMetric O a ∧
       (∀ s ∈ Ioo a b, ∀ (x : (postStage O a).Carrier) (A B : TangentSpace ThreeModel x),
         HasDerivAt (fun r : ℝ => (S.base.metric r).inner x A B)
@@ -208,11 +210,11 @@ theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : 
         HasDerivWithinAt (fun r : ℝ => (S.base.metric r).inner x A B)
           (-2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B) (Ici a) a) := by
   have han : a ≤ (⌈b⌉₊ : ℕ) := hab.le.trans (Nat.le_ceil b)
-  set j₀ := (O.history ⌈b⌉₊).activeStage (timeIn_ST O ⌈b⌉₊ ha han) with hj₀
+  set j₀ := (O.history ⌈b⌉₊).activeStage (timeIn O ⌈b⌉₊ ha han) with hj₀
   have hpost : postStage O a = (O.history ⌈b⌉₊).stage j₀ :=
-    postStage_eq_history_ST O ⌈b⌉₊ ha han
+    postStage_eq_history O ⌈b⌉₊ ha han
   have hj : (O.history ⌈b⌉₊).time j₀ ≤ a :=
-    (O.history ⌈b⌉₊).activeStage_time_le (timeIn_ST O ⌈b⌉₊ ha han)
+    (O.history ⌈b⌉₊).activeStage_time_le (timeIn O ⌈b⌉₊ ha han)
   have hnext : ∀ i : Fin (O.history ⌈b⌉₊).eventCount, j₀ = i.castSucc →
       b ≤ (O.history ⌈b⌉₊).time i.succ := by
     intro i hi
@@ -220,7 +222,7 @@ theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : 
     rw [not_le] at hlt
     by_cases hle : (O.history ⌈b⌉₊).time i.succ ≤ a
     · have h1 : i.succ ≤ j₀ :=
-        (O.history ⌈b⌉₊).le_activeStage (timeIn_ST O ⌈b⌉₊ ha han) i.succ hle
+        (O.history ⌈b⌉₊).le_activeStage (timeIn O ⌈b⌉₊ ha han) i.succ hle
       rw [hi] at h1
       exact absurd h1 (not_le.mpr (Fin.castSucc_lt_succ (i := i)))
     · exact hno _ (Set.mem_iUnion.2 ⟨⌈b⌉₊, i, rfl⟩) ⟨not_le.mp hle, hlt⟩
@@ -228,19 +230,19 @@ theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : 
     intro _
     rw [O.horizon_eq]
     exact Nat.le_ceil b
-  have hflow := exists_stage_flow_right_ST (O.history ⌈b⌉₊) j₀ hab hj hnext hlast
+  have hflow := exists_stage_flow_right (O.history ⌈b⌉₊) j₀ hab hj hnext hlast
   obtain ⟨D, S, hS, hsm, hcar, hreg, hmeq⟩ :=
-    exists_flow_transfer_right_ST hpost (Ico a b) (Ioo a b) (postMetricAt_ST O a)
+    exists_flow_transfer_right hpost (Ico a b) (Ioo a b) (postMetricAt O a)
       (fun s => (O.history ⌈b⌉₊).stageMetric j₀ s)
       (fun s hs => by
         have hps : postStage O a = postStage O s :=
-          postStage_eq_of_no_event_right_ST O ha hno ⟨le_rfl, hab⟩ hs
-        have h := postMetric_heq_history_gen_ST O ⌈b⌉₊ (ha.trans hs.1)
+          postStage_eq_of_no_event_right O ha hno ⟨le_rfl, hab⟩ hs
+        have h := postMetric_heq_history_gen O ⌈b⌉₊ (ha.trans hs.1)
           (hs.2.le.trans (Nat.le_ceil b))
-        have hact := activeStage_eq_of_no_event_right_ST O ⌈b⌉₊ ha hno ⟨le_rfl, hab⟩ hs hs.1
+        have hact := activeStage_eq_of_no_event_right O ⌈b⌉₊ ha hno ⟨le_rfl, hab⟩ hs hs.1
           ha (ha.trans hs.1) han (hs.2.le.trans (Nat.le_ceil b))
         rw [← hact] at h
-        exact (heq_postMetricAt_ST O hps).trans h) hflow
+        exact (heq_postMetricAt O hps).trans h) hflow
   refine ⟨D, S, hS, hS.smoothMetric, hsm, hcar, hreg, hmeq,
     (hmeq a ⟨le_rfl, hab⟩).trans (postMetricAt_ST_self O a), ?_, ?_⟩
   · intro s hs x A B
@@ -251,9 +253,9 @@ theorem exists_stageFlow_right_of_no_event_ST (O : ObservationTower P g) {a b : 
     rw [hric] at hd
     exact hd
   · intro x A B
-    exact hasDerivWithinAt_ricci_right_ST S hS hsm hab hcar hreg x A B
+    exact hasDerivWithinAt_ricci_right S hS hsm hab hcar hreg x A B
 
-theorem exists_noEvent_right_interval_ST (O : ObservationTower P g) (t₀ : ℝ) :
+theorem exists_noEvent_right_interval (O : ObservationTower P g) (t₀ : ℝ) :
     ∃ b : ℝ, t₀ < b ∧ ∀ s ∈ O.eventTimes, s ∉ Ioo t₀ b := by
   have hfin : ((O.eventTimes ∩ Icc t₀ (t₀ + 1)) \ {t₀}).Finite :=
     (O.eventTimes_finite_Icc t₀ (t₀ + 1)).subset Set.sdiff_subset

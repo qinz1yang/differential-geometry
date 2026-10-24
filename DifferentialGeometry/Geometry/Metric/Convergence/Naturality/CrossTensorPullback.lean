@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 
 set_option autoImplicit false
 noncomputable section

@@ -18,13 +18,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-structure LocalChartPacketsC14D (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
+structure LocalChartFamilyWithWeakEdgeDensity (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
     extends
-      LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         vs ζ Λz
     where
   weak_edge_density : ∀ p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1,
@@ -43,8 +43,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem LocalChartPacketsC14D.weak_edge_centre_FAM3
-    (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithWeakEdgeDensity.weak_edge_centre
+    (P : LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     {p : X} (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hns : ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -71,8 +71,8 @@ theorem LocalChartPacketsC14D.weak_edge_centre_FAM3
     _ < ρ a + Δ * ρ j := add_lt_add hqa haj
     _ ≤ (Δ + 2) * ρ j := by nlinarith
 
-theorem LocalChartPacketsC14D.weak_edge_centre_two_FAM3
-    (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithWeakEdgeDensity.weak_edge_centre_two
+    (P : LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hΔ : 2 ≤ Δ)
     {p : X} (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hns : ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -82,7 +82,7 @@ theorem LocalChartPacketsC14D.weak_edge_centre_two_FAM3
     {q : X} (hq : @isEdgePoint.{0, 0} X (mX.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q Δ b' s')
     (hqp : dist q p < 10 * Δ * ρ p) :
     ∃ j ∈ P.edge.centres, dist q j < 2 * Δ * ρ j := by
-  obtain ⟨-, -, -, j, hj, -, hqj⟩ := P.weak_edge_centre_FAM3 hΛ hΔΛ hp hns hq hqp
+  obtain ⟨-, -, -, j, hj, -, hqj⟩ := P.weak_edge_centre hΛ hΔΛ hp hns hq hqp
   refine ⟨j, hj, hqj.trans_le ?_⟩
   have hρj := hρ j
   nlinarith

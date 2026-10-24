@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pair_ball_gradient_of_spatial_CXSP
+theorem pair_ball_gradient_of_spatial
     {P : OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier)
     {ε C1 C2 q B ℓ ρ : ℝ} (hℓ : 0 < ℓ)
     (hd : riemannianEDistOf g p x < ENNReal.ofReal B) (hregion : B + 2 * ℓ ≤ ρ)

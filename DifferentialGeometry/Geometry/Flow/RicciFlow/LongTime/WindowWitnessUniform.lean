@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialCanonicalMargins
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowBallPlacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowComparison
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ private local instance standardWindowSigmaCompactP6HN (D : ℝ) :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem exists_window_spatialCanonicalWitness_uniform_P6HN {ε Θ : ℝ} (hε : 0 < ε)
+theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) (hΘ : Θ < 1) :
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ r ρ : ℝ, ∃ (D : ℝ) (N : ℕ) (e : ℝ), r + ρ < D ∧ 0 < e ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →

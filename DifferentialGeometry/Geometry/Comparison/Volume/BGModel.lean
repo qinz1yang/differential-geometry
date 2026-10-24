@@ -16,14 +16,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem sec_model_O81 (H : FiniteVolumeHyperbolicModel.{u}) (q : H.Carrier) :
+theorem sec_model (H : FiniteVolumeHyperbolicModel.{u}) (q : H.Carrier) :
     SectionalBoundedBelowAt H.metric q (-(1 / 4 : ℝ)) := by
   intro v w
-  rw [metricRm_eq_neg_quarter_S26 H q v w]
+  rw [metricRm_eq_neg_quarter H q v w]
   apply le_of_eq
   ring
 
-theorem bishopGromov_model_O81 (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carrier) {s R : ℝ}
+theorem bishopGromov_model (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carrier) {s R : ℝ}
     (hs : 0 < s) (hsR : s ≤ R) :
     ballVolume H.metric p R * ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 s) ≤
       ENNReal.ofReal (modelVolume (-(1 / 4 : ℝ)) 3 R) * ballVolume H.metric p s := by
@@ -42,7 +42,7 @@ theorem bishopGromov_model_O81 (H : FiniteVolumeHyperbolicModel.{u}) (p : H.Carr
   have hEnorm : IsMetricNorm (I := 𝓡 3) H.metric :=
     isMetricNorm_of_riemannianBundle (I := 𝓡 3) H.metric
   have hcross := localBishopGromov_cross_endpoint_sectional_three H.metric hEnorm (by simp) p
-    (κ := 1 / 4) (by norm_num) hs hsR (fun q _ => sec_model_O81 H q)
+    (κ := 1 / 4) (by norm_num) hs hsR (fun q _ => sec_model H q)
   rwa [← collapseBallVolume_eq_comparison H.metric hEnorm,
     ← collapseBallVolume_eq_comparison H.metric hEnorm] at hcross
 

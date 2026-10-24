@@ -15,7 +15,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_le_of_normSq_le_P6E {M : Type*} [TopologicalSpace M]
+theorem scalar_le_of_normSq_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
     (h : normSq0S g x 4 (metricRm04At g x) ≤ C ^ 2) : metricScalarAt g x ≤ 9 * |C| := by
@@ -31,7 +31,7 @@ theorem scalar_le_of_normSq_le_P6E {M : Type*} [TopologicalSpace M]
   push_cast at h1
   nlinarith
 
-theorem scalar_le_crossEvent_of_isTracedRegion_P6E (H : ObservedHistory.{u})
+theorem scalar_le_crossEvent_of_isTracedRegion (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
     (hrad : r + Real.exp (9 * K * θ) * ℓ ≤ ρ)
@@ -56,10 +56,10 @@ theorem scalar_le_crossEvent_of_isTracedRegion_P6E (H : ObservedHistory.{u})
     exact ⟨hlo.le, hhi⟩
   obtain ⟨-, -, -, -, -, hRm⟩ := H.survives_of_traced_ball_P6E s y htr hK hℓ hrad x hx
     e.castSucc hjs (tr.restrictFirst h3 hjs) t' (by linarith) ht's hdom z hz
-  have h := scalar_le_of_normSq_le_P6E (H.stageMetric e.castSucc t') z hRm
+  have h := scalar_le_of_normSq_le (H.stageMetric e.castSucc t') z hRm
   rwa [abs_of_nonneg hK] at h
 
-theorem hscal_crossEvent_of_traced_P6E {Hs : ℕ → ObservedHistory.{u}}
+theorem hscal_crossEvent_of_traced {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ}
     {l : Filter ℕ} (hR : ∀ᶠ n in l, 0 < R n) {D T K ℓ₀ : ℝ} (hK : 0 ≤ K) (hℓ₀ : 0 < ℓ₀)
@@ -92,11 +92,11 @@ theorem hscal_crossEvent_of_traced_P6E {Hs : ℕ → ObservedHistory.{u}}
     rw [hexp, show Real.exp (9 * K * T) * (ℓ₀ / Real.sqrt (R n)) =
       ℓ₀ * Real.exp (9 * K * T) / Real.sqrt (R n) by ring, ← add_div]
     exact div_le_div_of_nonneg_right (by linarith) hsq.le
-  have h := scalar_le_crossEvent_of_isTracedRegion_P6E (Hs n) (s n) (y n) hn
+  have h := scalar_le_crossEvent_of_isTracedRegion (Hs n) (s n) (y n) hn
     (mul_nonneg hK hRn.le) (div_pos hℓ₀ hsq) hrad x hx v hvs hvT tr e h3 h4 t' b1 b2 b3 z hz
   linarith
 
-theorem exists_hscal_of_isTracedRegion_P6E {Hs : ℕ → ObservedHistory.{u}}
+theorem exists_hscal_of_isTracedRegion {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} (hR : ∀ᶠ n in atTop, 0 < R n)
     {D T K ℓ₀ : ℝ} (hK : 0 ≤ K) (hℓ₀ : 0 < ℓ₀) (hℓD : ℓ₀ * Real.exp (9 * K * T) ≤ D)
@@ -125,8 +125,8 @@ theorem exists_hscal_of_isTracedRegion_P6E {Hs : ℕ → ObservedHistory.{u}}
               (tr.point e.castSucc h3 (e.castSucc_lt_succ.le.trans h4)) z <
             ENNReal.ofReal (ℓ₀ / Real.sqrt (R n)) →
           metricScalarAt ((Hs n).stageMetric e.castSucc t') z ≤ C * R n) :=
-  exists_hscal_of_isTracedRegion_of_crossEvent_P6M2 (aSeed := aSeed) (C₂ := 9 * K) hR hK hℓ₀ hℓD
-    htr (hscal_crossEvent_of_traced_P6E (aSeed := aSeed) hR hK hℓ₀ hℓD htr)
+  exists_hscal_of_isTracedRegion_of_crossEvent (aSeed := aSeed) (C₂ := 9 * K) hR hK hℓ₀ hℓD
+    htr (hscal_crossEvent_of_traced (aSeed := aSeed) hR hK hℓ₀ hℓD htr)
 
 end ObservedHistory
 

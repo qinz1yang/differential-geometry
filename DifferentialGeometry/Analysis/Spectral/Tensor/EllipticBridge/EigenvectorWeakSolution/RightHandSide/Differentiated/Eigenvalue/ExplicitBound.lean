@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.FiniteOrderBound
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -985,7 +986,7 @@ private lemma sharpDiffBdd_recursion_at_target
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖ := by
         intro i a b
-        have h_chosen := wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E)
+        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))) b
@@ -1068,7 +1069,7 @@ private lemma sharpDiffBdd_recursion_at_target
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖ := by
         intro i
-        have h_chosen := wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E)
+        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
           (eigenvectorChartRHSDiff (I := I) (M := M)
             g r s i α P₀ m (Fin.init l)) (l (Fin.last m))

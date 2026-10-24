@@ -188,8 +188,6 @@ theorem cross_I_mul (N : ℂ) : N.re * (I * N).im - (I * N).re * N.im = ‖N‖ 
   simp only [mul_im, mul_re, I_re, I_im]
   ring
 
-
-
 theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1)
     (hne : mob v z ≠ 0) :
     HasDerivAt (fun t : ℝ => ‖mob v (z + t * hrad v z)‖) ‖mob v z‖ 0 := by
@@ -199,8 +197,6 @@ theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ofReal_re]
   have : ‖mob v z‖ ≠ 0 := norm_ne_zero_iff.2 hne
   field_simp
-
-
 
 theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
     2 * (mob (t : ℂ) W).im / (1 - normSq (mob (t : ℂ) W)) = 2 * W.im / (1 - normSq W) := by
@@ -286,7 +282,7 @@ theorem lensCoord_eq_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
   have hn : normSq (σ.rotOne z) = normSq (mob (sideOneTwo σ : ℂ) (σ.rotTwo z)) := by
     rw [← normSq_neg (mob _ _), ← e, map_mul, Complex.normSq_eq_norm_sq (exp _),
       show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
-      Complex.norm_exp_ofReal_mul_I]
+      _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   rw [lensCoord, hn, e, neg_im, ← lensForm_mob (sideOneTwo_pos h) (sideOneTwo_lt_one h)
     (norm_rotTwo_lt_one h hz)]
@@ -307,7 +303,7 @@ theorem hasDerivAt_lensCoord_hcircOne {z : ℂ} (hz : ‖z‖ < 1) :
         (1 - normSq (σ.rotOne z))) := by
     funext t
     rw [lensCoord_eq_rotOne h (norm_hcirc_lt_one hv1 hz t), rotOne_hcirc h hz, map_mul,
-      Complex.normSq_eq_norm_sq (exp _), Complex.norm_exp_ofReal_mul_I]
+      Complex.normSq_eq_norm_sq (exp _), _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   rw [e]
   exact (((hasDerivAt_im_rot_circle _ _).const_mul 2).div_const _).neg
@@ -319,7 +315,7 @@ theorem hasDerivAt_lensCoord_hcircTwo {z : ℂ} (hz : ‖z‖ < 1) :
       2 * ((1 : ℂ) * (σ.rotTwo z * exp ((t : ℂ) * I))).im / (1 - normSq (σ.rotTwo z)) := by
     funext t
     rw [lensCoord, rotTwo_hcirc h hz, one_mul, map_mul, Complex.normSq_eq_norm_sq (exp _),
-      Complex.norm_exp_ofReal_mul_I]
+      _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   rw [e]
   have := ((hasDerivAt_im_rot_circle 1 (σ.rotTwo z)).const_mul 2).div_const

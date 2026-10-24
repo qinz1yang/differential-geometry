@@ -42,7 +42,7 @@ local instance instMetricCZ_ZERO
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_shell_split_of_meets_ZERO
+theorem zero_shell_split_of_meets
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
@@ -62,11 +62,11 @@ theorem zero_shell_split_of_meets_ZERO
             (Function.const (Fin 1) ((ρ x)⁻¹ * (dist k y - dist k x))) := by
   intro x hx
   obtain ⟨-, -, h3, h4, -⟩ :=
-    (zero_meeting_clauses_ZERO P.toLocalChartPacketsR hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1
+    (zero_meeting_clauses P.toLocalChartPacketsR hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1
       x hx
   exact P.zero_shell_split k hk x h3 h4
 
-theorem sgp01_zero_shell_split_ZERO
+theorem zero_shell_split
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -84,10 +84,10 @@ theorem sgp01_zero_shell_split_ZERO
             (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) inferInstance
             x (WithLp.toLp 2 (0, z)) (β 1) F y).fst = WithLp.toLp 2
             (Function.const (Fin 1) ((ρ x)⁻¹ * (dist k y - dist k x))) := by
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
-  exact zero_shell_split_of_meets_ZERO P hΛ he hT0 i hℓ hsmall hk hmeet
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
+  exact zero_shell_split_of_meets P hΛ he hT0 i hℓ hsmall hk hmeet
 
-theorem zero_adapted_ratio_ZERO
+theorem zero_adapted_ratio
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (hΛz : 20 * Λz ≤ T) (p : X) {ℓ : ℝ}
@@ -99,10 +99,10 @@ theorem zero_adapted_ratio_ZERO
       Λz ≤ (P.zero.zero k hk).radius / ρ x := by
   intro x hx
   obtain ⟨h1, h2, h3⟩ :=
-    zero_lc73_inputs_ZERO P.toLocalChartPacketsR hΛ he hT p hℓ hsmall hΛz hk hmeet x hx
+    zero_shell_inputs P.toLocalChartPacketsR hΛ he hT p hℓ hsmall hΛz hk hmeet x hx
   exact ⟨h1, h2, div_pos (P.zero.zero k hk).radius_pos (hρ x), h3⟩
 
-theorem zero_adapted_coordinate_ZERO
+theorem zero_adapted_coordinate
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (hΛz : 20 * Λz ≤ T) (p : X) {ℓ : ℝ}
@@ -123,7 +123,7 @@ theorem zero_adapted_coordinate_ZERO
             inferInstance x (WithLp.toLp 2 ((0 : ℝ), z)) (β 1) κ y).fst =
               (ρ x)⁻¹ * (dist k y - dist k x) := by
   intro x hx
-  obtain ⟨h1, h2, h3, h4⟩ := zero_adapted_ratio_ZERO P hΛ he hT hΛz p hℓ hsmall hk hmeet x hx
+  obtain ⟨h1, h2, h3, h4⟩ := zero_adapted_ratio P hΛ he hT hΛz p hℓ hsmall hk hmeet x hx
   obtain ⟨-, Zf, mZ, z, κ, hκ, -⟩ := P.zero_adapted k hk x h1 h2 _ h3 h4
   refine ⟨Zf, mZ, z, κ, fun y => ?_⟩
   rw [hκ y]

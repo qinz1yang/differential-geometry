@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphStraightening
 
 open Set Topology
 
@@ -15,6 +16,9 @@ private noncomputable def piercingHeight (s a t : ℝ) : ℝ :=
 
 noncomputable def piercingHeightMove {E : Type*} (g : E → ℝ) (a : ℝ)
     (x : E × ℝ) : E × ℝ := (x.1, piercingHeight (g x.1) a x.2)
+
+private theorem piercingHeightMove_eq_graphStraightening {E : Type*} (g : E → ℝ) (a : ℝ) :
+    piercingHeightMove g a = graphStraightening g a := rfl
 
 private theorem piercingHeight_strictMono (s a : ℝ) : StrictMono (piercingHeight s a) := by
   intro t u htu
@@ -55,16 +59,13 @@ theorem piercingHeightMove_strictMono {E : Type*} (g : E → ℝ) (a : ℝ) (x :
 
 theorem piercingHeightMove_injective {E : Type*} (g : E → ℝ) (a : ℝ) :
     Function.Injective (piercingHeightMove g a) := by
-  intro x y hxy
-  have hfst : x.1 = y.1 := by
-    simpa only [piercingHeightMove] using congrArg Prod.fst hxy
-  apply Prod.ext hfst
-  apply (piercingHeight_strictMono (g x.1) a).injective
-  simpa only [piercingHeightMove, hfst] using congrArg Prod.snd hxy
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_injective g a
 
 theorem piercingHeightMove_eq_self {E : Type*} (g : E → ℝ) {a : ℝ} {x : E × ℝ}
-    (hx : x.2 ≤ -a ∨ a ≤ x.2) : piercingHeightMove g a x = x :=
-  Prod.ext rfl (piercingHeight_eq_self _ hx)
+    (hx : x.2 ≤ -a ∨ a ≤ x.2) : piercingHeightMove g a x = x := by
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_eq_self g hx
 
 theorem piercingHeightMove_image_diff_slab {E : Type*} (g : E → ℝ) (a : ℝ)
     (S : Set (E × ℝ)) :
@@ -83,35 +84,16 @@ theorem piercingHeightMove_image_diff_slab {E : Type*} (g : E → ℝ) (a : ℝ)
     exact ⟨⟨y, hy, hfixed y hyslab⟩, hyslab⟩
 
 theorem piercingHeightMove_apply_zero {E : Type*} {g : E → ℝ} {a : ℝ} (ha : 0 ≤ a)
-    {x : E} (hx : |g x| ≤ a / 2) : piercingHeightMove g a (x, 0) = (x, g x) :=
-  Prod.ext rfl (piercingHeight_zero ha hx)
+    {x : E} (hx : |g x| ≤ a / 2) : piercingHeightMove g a (x, 0) = (x, g x) := by
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_apply_zero ha hx
 
 theorem isPiecewiseAffineOn_piercingHeightMove {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {g : E → ℝ}
     (hg : IsPiecewiseAffineOn g univ) (a : ℝ) :
     IsPiecewiseAffineOn (piercingHeightMove g a) univ := by
-  have hfst : IsPiecewiseAffineOn (Prod.fst : E × ℝ → E) univ :=
-    isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ E ℝ).toAffineMap isOpen_univ
-  have hsnd : IsPiecewiseAffineOn (Prod.snd : E × ℝ → ℝ) univ :=
-    isPiecewiseAffineOn_of_affine (LinearMap.snd ℝ E ℝ).toAffineMap isOpen_univ
-  have hgfst : IsPiecewiseAffineOn (fun x : E × ℝ => g x.1) univ := by
-    simpa only [preimage_univ, inter_univ, Function.comp_def] using hg.comp hfst
-  have haff (c d : ℝ) : IsPiecewiseAffineOn (fun x : E × ℝ => c * x.2 + d) univ :=
-    isPiecewiseAffineOn_of_affine
-      (c • (LinearMap.snd ℝ E ℝ).toAffineMap + AffineMap.const ℝ (E × ℝ) d) isOpen_univ
-  have hlow : IsPiecewiseAffineOn (fun x : E × ℝ => (x.2 - a) / 2) univ := by
-    convert haff (1 / 2) (-a / 2) using 1
-    ext x
-    ring
-  have hhigh : IsPiecewiseAffineOn (fun x : E × ℝ => (x.2 + a) / 2) univ := by
-    convert haff (1 / 2) (a / 2) using 1
-    ext x
-    ring
-  have htwolow : IsPiecewiseAffineOn (fun x : E × ℝ => 2 * x.2 - a) univ := by
-    simpa only [sub_eq_add_neg] using haff 2 (-a)
-  exact hfst.prod_mk
-    ((hsnd.min (hlow.max htwolow)).max
-      ((hsnd.add hgfst).min (hsnd.max ((haff 2 a).min hhigh))))
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact isPiecewiseAffineOn_graphStraightening hg a
 
 private theorem piercingHeight_continuous (s a : ℝ) : Continuous (piercingHeight s a) := by
   unfold piercingHeight
@@ -126,60 +108,29 @@ theorem piercingHeightMove_image_lower {E : Type*} {g : E → ℝ} {a : ℝ}
     (ha : 0 < a) (ha1 : a ≤ 1) {P : Set E} (hg : ∀ x ∈ P, |g x| ≤ a / 2) :
     piercingHeightMove g a '' (P ×ˢ Icc (-1 : ℝ) 0) =
       {y : E × ℝ | y.1 ∈ P ∧ -1 ≤ y.2 ∧ y.2 ≤ g y.1} := by
-  have himage (x : E) (hx : x ∈ P) :
-      piercingHeight (g x) a '' Icc (-1 : ℝ) 0 = Icc (-1) (g x) := by
-    rw [piercingHeight_image_Icc _ _ _ _ (by norm_num),
-      piercingHeight_eq_self _ (Or.inl (by linarith)), piercingHeight_zero ha.le (hg x hx)]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨hx.1, (himage x.1 hx.1).subset ⟨x.2, hx.2, rfl⟩⟩
-  · rintro ⟨hy, hz⟩
-    obtain ⟨t, ht, hty⟩ := (himage y.1 hy).superset hz
-    exact ⟨(y.1, t), ⟨hy, ht⟩, Prod.ext rfl hty⟩
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_image_lower ha ha1 hg
 
 theorem piercingHeightMove_image_upper {E : Type*} {g : E → ℝ} {a : ℝ}
     (ha : 0 < a) (ha1 : a ≤ 1) {P : Set E} (hg : ∀ x ∈ P, |g x| ≤ a / 2) :
     piercingHeightMove g a '' (P ×ˢ Icc (0 : ℝ) 1) =
       {y : E × ℝ | y.1 ∈ P ∧ g y.1 ≤ y.2 ∧ y.2 ≤ 1} := by
-  have himage (x : E) (hx : x ∈ P) :
-      piercingHeight (g x) a '' Icc (0 : ℝ) 1 = Icc (g x) 1 := by
-    rw [piercingHeight_image_Icc _ _ _ _ (by norm_num),
-      piercingHeight_zero ha.le (hg x hx),
-      piercingHeight_eq_self _ (Or.inr ha1)]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨hx.1, (himage x.1 hx.1).subset ⟨x.2, hx.2, rfl⟩⟩
-  · rintro ⟨hy, hz⟩
-    obtain ⟨t, ht, hty⟩ := (himage y.1 hy).superset hz
-    exact ⟨(y.1, t), ⟨hy, ht⟩, Prod.ext rfl hty⟩
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_image_upper ha ha1 hg
 
 theorem piercingHeightMove_image_prism {E : Type*} (g : E → ℝ) {a : ℝ}
     (ha1 : a ≤ 1) (P : Set E) :
     piercingHeightMove g a '' (P ×ˢ Icc (-1 : ℝ) 1) = P ×ˢ Icc (-1 : ℝ) 1 := by
-  have himage (x : E) :
-      piercingHeight (g x) a '' Icc (-1 : ℝ) 1 = Icc (-1 : ℝ) 1 := by
-    rw [piercingHeight_image_Icc _ _ _ _ (by norm_num),
-      piercingHeight_eq_self _ (Or.inl (by linarith)),
-      piercingHeight_eq_self _ (Or.inr ha1)]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨hx.1, (himage x.1).subset ⟨x.2, hx.2, rfl⟩⟩
-  · rintro ⟨hy, hz⟩
-    obtain ⟨t, ht, hty⟩ := (himage y.1).superset hz
-    exact ⟨(y.1, t), ⟨hy, ht⟩, Prod.ext rfl hty⟩
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact graphStraightening_image_prism g ha1 P
 
 theorem isPLHomeomorphOn_piercingHeightMove {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {g : E → ℝ}
     (hg : IsPiecewiseAffineOn g univ) (a : ℝ) {P : Set E} (hP : IsPolyhedron P)
     (l r : ℝ) : IsPLHomeomorphOn (piercingHeightMove g a) (P ×ˢ Icc l r)
       (piercingHeightMove g a '' (P ×ˢ Icc l r)) := by
-  have hprod : IsPolyhedron (P ×ˢ Icc l r) := hP.prod isHPolytope_Icc.isPolyhedron
-  exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hprod
-    ((isPiecewiseAffineOn_piercingHeightMove hg a).mono_of_isPolyhedron hprod (subset_univ _))
-    (piercingHeightMove_injective g a).injOn.bijOn_image
+  rw [piercingHeightMove_eq_graphStraightening]
+  exact isPLHomeomorphOn_graphStraightening hg a hP l r
 
 theorem isPLHomeomorphOn_piercingHeightMove_self {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {g : E → ℝ}

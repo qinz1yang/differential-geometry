@@ -47,8 +47,7 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
   have hzI₂ : z ∈ Icc b d := ⟨(hbp.trans (hpq.trans (hqc.trans hzc))).le, hz.2⟩
   have hxI₁ : x ∈ Icc a c := ⟨hx.1, (hbx.trans (hbp.trans (hpq.trans hqc))).le⟩
   rcases lt_or_ge y q with hyq | hqy
-  ·
-    have hA := h₁.slope_mono_adjacent hxI₁ hqI₁ hxy hyq
+  · have hA := h₁.slope_mono_adjacent hxI₁ hqI₁ hxy hyq
     have hqz : q < z := hqc.trans hzc
     have hB : (f q - f y) / (q - y) ≤ (f z - f q) / (z - q) := by
       by_cases hby : b ≤ y
@@ -61,8 +60,7 @@ theorem convexOn_Icc_union {f : ℝ → ℝ} {a b c d : ℝ} (hbc : b < c)
         have h2 := h₂.slope_mono_adjacent hpI₂ hzI₂ hpq hqz
         exact h1.trans h2
     exact hA.trans (slope_le_slope_and_slope_le_of_adjacent hyq hqz hB).1
-  ·
-    have hpy : p < y := hpq.trans_le hqy
+  · have hpy : p < y := hpq.trans_le hqy
     have hxp : x < p := hbx.trans hbp
     have hA := h₂.slope_mono_adjacent hpI₂ hzI₂ hpy hyz
     have hB : (f p - f x) / (p - x) ≤ (f y - f p) / (y - p) := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionComposition
 import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.VerticalInverse
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionRecovery
 
 noncomputable section
 
@@ -49,8 +50,12 @@ theorem inverse_partialFDeriv₂_secondDerivative_sub_remainder
             (fderiv ℝ (fun x => targetCoordinates (I := I) g p (x, v x))) z a b -
           secondDerivativeRemainder (I := I) g p v z a b) =
       fderiv ℝ (fderiv ℝ v) z a b := by
-  simpa only [secondDerivativeRemainder] using
-    sectionD2_cancel (targetCoordinates (I := I) g p) v z a b hF hv hJ
+  obtain ⟨r, hr, hrec⟩ :=
+    DifferentialGeometry.Analysis.exists_secondDerivative_recovery_on_ball
+      (F := targetCoordinates (I := I) g p) (p := z) (x := v z) hF hJ
+  have hz : (z, v z) ∈ Metric.closedBall (z, v z) r :=
+    Metric.mem_closedBall_self (le_of_lt hr)
+  simpa only [secondDerivativeRemainder] using hrec v z a b hz hF hv
 
 theorem exists_secondDerivative_recovery_on_closedBall
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -74,9 +79,15 @@ theorem exists_secondDerivative_recovery_on_closedBall
   obtain ⟨r, hr, hcompact, hinv, hcont⟩ :=
     exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall (I := I) g p
   refine ⟨r, hr, hcompact, hcont, ?_⟩
-  intro v z a b hstate hF hv
-  exact inverse_partialFDeriv₂_secondDerivative_sub_remainder (I := I) g p v z a b hF hv
-    (hinv (z, v z) hstate)
+  intro v z a b hz hF hv
+  have hJ : (partialFDeriv₂ (targetCoordinates (I := I) g p) z (v z)).IsInvertible :=
+    hinv (z, v z) hz
+  obtain ⟨r', hr', hrec⟩ :=
+    DifferentialGeometry.Analysis.exists_secondDerivative_recovery_on_ball
+      (F := targetCoordinates (I := I) g p) (p := z) (x := v z) hF hJ
+  have hz' : (z, v z) ∈ Metric.closedBall (z, v z) r' :=
+    Metric.mem_closedBall_self (le_of_lt hr')
+  simpa only [secondDerivativeRemainder] using hrec v z a b hz' hF hv
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
 

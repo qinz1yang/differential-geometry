@@ -67,7 +67,7 @@ theorem eventually_circle_cutoff_family_two_stratum (hdim : Module.finrank ℝ E
   refine le_trans ?_ (hmult x)
   have hsub : J ∩ {j | x ∈ tsupport (ζ j)} ⊆ J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
     rintro j ⟨hj, hx⟩
-    refine ⟨hj, ball_subset_ball ?_ ((hζ j hj).2.2.2.2 hx)⟩
+    refine ⟨hj, _root_.Metric.ball_subset_ball ?_ ((hζ j hj).2.2.2.2 hx)⟩
     linarith only [hρpos j]
   exact Nat.cast_le.mpr (Set.ncard_le_ncard hsub (hfin.subset inter_subset_left))
 

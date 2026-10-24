@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem geodesicFlowDomain_univ_of_complete_OX124
+theorem geodesicFlowDomain_univ_of_complete
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G) :
     G.geodesicFlowDomain = univ := by
   let _bundle : RiemannianBundle (fun x : E => TangentSpace 𝓘(ℝ, E) x) :=
@@ -41,7 +41,7 @@ theorem geodesicFlowDomain_univ_of_complete_OX124
   exact Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ_of_isMetricNorm G
     (isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G)
 
-theorem boundaryPoleFlowFamily_complete_OX124
+theorem boundaryPoleFlowFamily_complete
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G)
     (y v : E) :
     (∀ t : ℝ, ((⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E), t) ∈ G.geodesicFlowDomain) ∧
@@ -53,7 +53,7 @@ theorem boundaryPoleFlowFamily_complete_OX124
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (boundaryPoleFlowFamily G y v) t 1)
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (boundaryPoleFlowFamily G y v) t 1) =
       G.inner y v v := by
-  have hdom := geodesicFlowDomain_univ_of_complete_OX124 G hcomplete
+  have hdom := geodesicFlowDomain_univ_of_complete G hcomplete
   have hmem (t : ℝ) : ((⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E), t) ∈ G.geodesicFlowDomain := by
     rw [hdom]
     exact mem_univ _
@@ -87,7 +87,7 @@ section Frame
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [DecidableEq ι]
 
-theorem exists_pole_parallel_normal_frame_of_basis_OX124
+theorem exists_pole_parallel_normal_frame_of_basis
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (τ : ℝ → E) (L : ℝ)
     (hL : 0 < L) (hτ : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) ∞ τ)
     (hgeo : IsGeodesicOn (I := 𝓘(ℝ, E)) G τ (Icc 0 L))
@@ -154,7 +154,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem cornerRayFrame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-theorem originalCorner_pole_frame_of_basis_OX124
+theorem originalCorner_pole_frame_of_basis
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
     (hG : ∀ y ∈ (O : Set E) ∩ range I, ∀ v w : E,
@@ -231,7 +231,7 @@ theorem originalCorner_pole_frame_of_basis_OX124
     dsimp [J]
     constructor <;> linarith
   obtain ⟨Z, hZ0, hZbundle, hZpar, hZON, hZperp⟩ :=
-    exists_pole_parallel_normal_frame_of_basis_OX124 G τ L hL hτ hgeo e heON heperp
+    exists_pole_parallel_normal_frame_of_basis G τ L hL hτ hgeo e heON heperp
   let W : ι → ∀ s, TangentSpace 𝓘(ℝ, E) (τ (s + a)) := fun i s => Z i (s + a)
   have htime (s : ℝ) (hs : s ∈ J) : s + a ∈ Icc (0 : ℝ) L := by
     dsimp [J] at hs
@@ -379,7 +379,7 @@ private theorem cornerRayBinding_transfer_frame
       ((congrArg (fun w : E => k.inner (c r) (F i r) w) hvel).symm)).trans
         (hperp r hr i)
 
-theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric I M) (p : M)
+theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       cornerRayBinding_infty_ne_zero (M := M)
@@ -540,7 +540,7 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   intro hunit e heON heperp
   let y := extChartAt I p p
   have hy : y = extChartAt I p p := rfl
-  have hcompleteFlow := boundaryPoleFlowFamily_complete_OX124 G hcomplete y v
+  have hcompleteFlow := boundaryPoleFlowFamily_complete G hcomplete y v
   have _hmem := hcompleteFlow.1
   have hτ := hcompleteFlow.2.1
   have hgeo := hcompleteFlow.2.2.1
@@ -590,7 +590,7 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   have heperp' : ∀ i, G.inner (τ 0) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ 0 1) (e i) = 0 :=
     fun i => (congrArg₂ (fun x w : E => G.inner x w (e i)) hτ0 hτ'0).trans (heperp i)
   obtain ⟨Φ, Z, hframe⟩ :=
-    originalCorner_pole_frame_of_basis_OX124 g p G O hG a L hpos haL
+    originalCorner_pole_frame_of_basis g p G O hG a L hpos haL
       (fun r => boundaryPhasePoint k σ v r) τ hρchart hcoord hρO hτ
       (fun t _ => hgeo t (mem_univ t)) hunitτ (fun i => e i) heON' heperp'
   have hsrc := hframe.1

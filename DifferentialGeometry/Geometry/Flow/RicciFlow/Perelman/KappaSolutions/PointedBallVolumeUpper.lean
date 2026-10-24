@@ -35,7 +35,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
@@ -302,7 +302,7 @@ theorem pointed_ball_volume_upper_of_eventually
     have hcoef : Tendsto
         (fun j => ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ E)))
         atTop (𝓝 (1 : ℝ≥0∞)) := by
-      simpa only [ENNReal.ofReal_one, Function.comp_def] using
+      simpa only [_root_.ENNReal.ofReal_one, Function.comp_def] using
         ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
     have hright : Tendsto (fun j =>
         ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ E)) * V)

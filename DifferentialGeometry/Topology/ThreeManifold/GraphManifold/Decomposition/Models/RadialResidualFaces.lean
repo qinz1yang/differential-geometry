@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def radialNewEnd : radialSlims.NewEnd := ⟨⟨⟨(0 : Fin 1), true⟩, trivial⟩, rfl⟩
 
@@ -42,14 +42,14 @@ theorem radial_neighbour_unique (F : NeighbourFace radialZeros radialCuspCores) 
     subst face
     rfl
 
-theorem radial_shared_false (e : ActualSharedFace radialSlims) : e.val.val.2 = false := by
+theorem radial_shared_false (e : SharedFace radialSlims) : e.val.val.2 = false := by
   have he := e.property
   change (radialSlimKind e.val).isSome at he
   cases hb : e.val.val.2
   · rfl
   · simp [radialSlimKind, hb] at he
 
-theorem radial_shared_removed (e : ActualSharedFace radialSlims) :
+theorem radial_shared_removed (e : SharedFace radialSlims) :
     radialSlims.endSet e.val ⊆ relInt (regionM1 radialZeros radialCuspCores)
       radialSlims.union := by
   intro p hp
@@ -73,7 +73,7 @@ theorem radial_residual_height (F : radialSlims.ResidualFace) :
 
 theorem radial_boundary_height : radialSlims.boundaryM2 =
     {p | height p = -(1 / 2 : ℝ)} := by
-  unfold SlimPiecesV2.boundaryM2
+  unfold SlimPieces.boundaryM2
   ext p
   constructor
   · intro hp
@@ -90,7 +90,7 @@ theorem radial_frontier_boundary : frontier (regionM2 radialSlims) =
     radialSlims.boundaryM2 := by
   rw [radial_M2_frontier, radial_boundary_height]
 
-theorem radial_slim_M2 : radialSlims.union ∩ regionM2 radialSlims =
+theorem radial_slim : radialSlims.union ∩ regionM2 radialSlims =
     ⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val := by
   have he : (⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val) =
       {p | height p = -(1 / 2 : ℝ)} := by
@@ -162,4 +162,4 @@ theorem radial_edge_residual_disjoint (F : radialSlims.ResidualFace) :
   rw [hf] at he
   exact absurd he (by norm_num)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

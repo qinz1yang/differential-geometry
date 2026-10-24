@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWeightedMin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventLocalWeightedTemporalSupportPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,14 +18,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def cutoffBarrierConst_C11Q3 (A : ℝ) : ℝ :=
+def cutoffBarrierConst (A : ℝ) : ℝ :=
   DifferentialGeometry.Analysis.SingularBarrier.bound
     (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
 
-theorem cutoffMin_le_of_noEventWindow_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cutoffMin_le_of_noEventWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     {params : CutoffParameters} (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
-    {Bf : ℝ} (hBf : ScalarFloor_C11Q R Bf)
+    {Bf : ℝ} (hBf : ScalarFloor R Bf)
     (t : Icc (0 : ℝ) R.toHistory.horizon) (p x : (R.toHistory.stageAt t).Carrier) {r A : ℝ}
     (hA : 1 ≤ A) (hT : 2 * r ^ 2 < (t : ℝ)) (hseed : hasSmallParabolicCurvature R.toHistory t p r)
     {b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) (hb : (b : ℝ) = (t : ℝ) - r ^ 2)
@@ -34,8 +35,8 @@ theorem cutoffMin_le_of_noEventWindow_C11Q3 {P : OrientedThreeStage.{u}} {g : P.
     {ϱ₀ : ℝ} (hball : R.toHistory.isParabolicallyRmControlledBall t x ϱ₀)
     (hage : R.toHistory.time (R.toHistory.activeStage t) < (t : ℝ) - r ^ 2 / 2) :
     ∀ w ∈ Ioc 0 (r / Real.sqrt 2),
-      cutoffMin_C11Q R Bf r A hbt seedTrace x w ≤
-        ((2 * r * w * Real.exp (cutoffBarrierConst_C11Q3 A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
+      cutoffMin R Bf r A hbt seedTrace x w ≤
+        ((2 * r * w * Real.exp (cutoffBarrierConst A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
           WithTop ℝ) := by
   have hr : 0 < r := hseed.1
   obtain ⟨a₀, ha₀, hinit⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
@@ -50,12 +51,12 @@ theorem cutoffMin_le_of_noEventWindow_C11Q3 {P : OrientedThreeStage.{u}} {g : P.
     rw [div_pow, Real.sq_sqrt (by norm_num)]
   have hDP := ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
     a₀ params.recenterConstant 0 ha₀ request hSupport R.toHistory params records le_rfl
-    hstart.1 hstart.2 t p x r A hr hA hT (isParabolicallyRmControlledBall_of_seed_C11Q hseed)
+    hstart.1 hstart.2 t p x r A hr hA hT (isParabolicallyRmControlledBall_of_seed hseed)
     b hbt hb seedTrace ϱ₀ (r / Real.sqrt 2) (div_pos hr hs2) hb2.le (by rw [hb2]; exact hage)
     hball hx
   have hbound : ∀ w ∈ Ioc (0 : ℝ) (r / Real.sqrt 2),
       R.toHistory.tracedPhysicalWeightedMinimum b t hbt p x seedTrace (3 / a₀) r A w ≤
-        ((2 * r * w * Real.exp (cutoffBarrierConst_C11Q3 A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
+        ((2 * r * w * Real.exp (cutoffBarrierConst A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
           WithTop ℝ) := by
     intro w hw
     have h1 := hDP.1 w hw
@@ -65,28 +66,28 @@ theorem cutoffMin_le_of_noEventWindow_C11Q3 {P : OrientedThreeStage.{u}} {g : P.
     rw [← hm] at hle ⊢
     rw [WithTop.untopD_coe] at hle
     exact WithTop.coe_le_coe.mpr hle
-  exact weightedMinBound_of_traced_C11Q2 R identification records ha₀ hinit hBf hbt seedTrace hb
+  exact weightedMinBound_of_traced R identification records ha₀ hinit hBf hbt seedTrace hb
     x hT hbound
 
-theorem halfClock_shift_zero_C11Q3 {r : ℝ} (hr : 0 < r) :
+theorem halfClock_shift_zero {r : ℝ} (hr : 0 < r) :
     1 - 2 * (r / Real.sqrt 2) ^ 2 / r ^ 2 = 0 := by
   rw [div_pow, Real.sq_sqrt (by norm_num)]
   field_simp
   ring
 
-theorem cutoffMin_halfClock_eq_C11Q3 (R : RetainedCoreHistory.{u}) {Bf r : ℝ} (hr : 0 < r)
+theorem cutoffMin_halfClock_eq (R : RetainedCoreHistory.{u}) {Bf r : ℝ} (hr : 0 < r)
     (A A' : ℝ) {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t)
     {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
       (R.toHistory.activeStage t) (R.toHistory.activeStage_mono hbt) p)
     (x : (R.toHistory.stageAt t).Carrier) :
-    cutoffMin_C11Q R Bf r A hbt seedTrace x (r / Real.sqrt 2) =
-      cutoffMin_C11Q R Bf r A' hbt seedTrace x (r / Real.sqrt 2) := by
-  have h0 := halfClock_shift_zero_C11Q3 hr
-  unfold cutoffMin_C11Q cutoffValue_C11Q ObservedHistory.physicalWeightedCost
+    cutoffMin R Bf r A hbt seedTrace x (r / Real.sqrt 2) =
+      cutoffMin R Bf r A' hbt seedTrace x (r / Real.sqrt 2) := by
+  have h0 := halfClock_shift_zero hr
+  unfold cutoffMin cutoffValue ObservedHistory.physicalWeightedCost
   simp only [h0, mul_zero]
 
-def WeightedMinBoundEnd_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def WeightedMinBoundEnd {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
@@ -99,27 +100,27 @@ def WeightedMinBoundEnd_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (H.activeStage_mono hbt) p,
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-    ∀ Bf : ℝ, ScalarFloor_C11Q R Bf →
-      cutoffMin_C11Q R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
+    ∀ Bf : ℝ, ScalarFloor R Bf →
+      cutoffMin R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
         ((2 * r * (r / Real.sqrt 2) *
           Real.exp (C A * (r / Real.sqrt 2) ^ 2 / r ^ 2 + 32 * (r / Real.sqrt 2) / r) : ℝ) :
           WithTop ℝ)
 
-theorem WeightedMinBound_C11Q2.toEnd {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem WeightedMinBound.toEnd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C : ℝ → ℝ}
-    (hW : WeightedMinBound_C11Q2 F δ α nr C) : WeightedMinBoundEnd_C11Q3 F δ α nr C := by
+    (hW : WeightedMinBound F δ α nr C) : WeightedMinBoundEnd F δ α nr C := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf
   have hr0 : 0 < r := hsmall.1
   have hs2 : 0 < Real.sqrt 2 := by positivity
   exact hW A hA n t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf
     (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
 
-theorem boundedReducedLength_of_weightedMinBoundEnd_C11Q3 {P : OrientedThreeStage.{u}}
+theorem boundedReducedLength_of_weightedMinBoundEnd {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEnd_C11Q3 F δ α nr C)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A) :
-    BoundedReducedLengthNearSeed_C11Q F δ α nr (weightedMinLengthConst_C11Q2 C) := by
+    {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEnd F δ α nr C)
+    (hK3 : SurgeryActionBarrier F δ α nr Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A) :
+    BoundedReducedLengthNearSeed F δ α nr (weightedMinLengthConst C) := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball₀ Bf hBf s₁ hbs₁
     hs₁t hs₁
   have hr0 : 0 < r := hsmall.1
@@ -129,7 +130,7 @@ theorem boundedReducedLength_of_weightedMinBoundEnd_C11Q3 {P : OrientedThreeStag
   have hv₁mem : v₁ ∈ Ioc 0 (r / Real.sqrt 2) := ⟨hv₁pos, le_rfl⟩
   have hv₁sq : v₁ ^ 2 = r ^ 2 / 2 := by
     rw [hv₁, div_pow, Real.sq_sqrt (by norm_num)]
-  obtain ⟨-, hval, hsq, -, hslice⟩ := halfClock_slice_facts_C11Q2 R hr hb hv₁mem
+  obtain ⟨-, hval, hsq, -, hslice⟩ := halfClock_slice_facts R hr hb hv₁mem
   set E : ℝ := Real.exp (C A / 2 + 32 / Real.sqrt 2) with hE
   have hexp : C A * v₁ ^ 2 / r ^ 2 + 32 * v₁ / r = C A / 2 + 32 / Real.sqrt 2 := by
     rw [hv₁sq, hv₁]
@@ -141,30 +142,30 @@ theorem boundedReducedLength_of_weightedMinBoundEnd_C11Q3 {P : OrientedThreeStag
   have hΛA : E + 1 ≤ Λ A := hΛ A hA
   have hEpos : 0 < E := Real.exp_pos _
   have h2rv : 0 < 2 * r * v₁ := by positivity
-  have hlt : cutoffMin_C11Q R Bf r A hbt seedTrace x v₁ <
+  have hlt : cutoffMin R Bf r A hbt seedTrace x v₁ <
       ((Λ A * (2 * r * v₁) : ℝ) : WithTop ℝ) :=
     lt_of_le_of_lt hM (WithTop.coe_lt_coe.mpr (by nlinarith))
   obtain ⟨q, hq⟩ := hK3'.2 hlt
-  have hfin : cutoffMin_C11Q R Bf r A hbt seedTrace x v₁ ≠ ⊤ :=
+  have hfin : cutoffMin R Bf r A hbt seedTrace x v₁ ≠ ⊤ :=
     ne_top_of_le_ne_top WithTop.coe_ne_top hM
   obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp hfin
   have hmle : m ≤ 2 * r * v₁ * E := by
     rw [← hm] at hM
     exact WithTop.coe_le_coe.mp hM
   obtain ⟨hreg, L, hL, hX⟩ :=
-    cutoffValue_spec_C11Q R hbt seedTrace x hr0 hslice q (hq.trans hm.symm)
+    cutoffValue_spec R hbt seedTrace x hr0 hslice q (hq.trans hm.symm)
   have hLb : L ≤ (E - 1) * r := by
     have hmax : max m 0 ≤ 2 * r * v₁ * E := max_le hmle (by positivity)
     have h2v : 0 < 2 * v₁ := by positivity
     have h1 : 2 * v₁ * L ≤ 2 * v₁ * ((E - 1) * r) := by nlinarith
     exact le_of_mul_le_mul_left h1 h2v
-  have hcostL : sliceCost_C11Q R Bf t (clockSlice_C11Q R t v₁) x q = L := by
-    unfold sliceCost_C11Q
+  have hcostL : sliceCost R Bf t (clockSlice R t v₁) x q = L := by
+    unfold sliceCost
     rw [dite_eq_left (H.activeStage_mono hslice.2), hsq]
     exact hL
-  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v₁) x q :=
+  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v₁) x q :=
     hK3'.1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr (by nlinarith))
-  have hs₁eq : clockSlice_C11Q R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
+  have hs₁eq : clockSlice R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
   subst hs₁eq
   refine ⟨q, ?_, hregq, ?_⟩
   · change riemannianEDistOf _ _ q < ENNReal.ofReal (r / 10)
@@ -176,15 +177,15 @@ theorem boundedReducedLength_of_weightedMinBoundEnd_C11Q3 {P : OrientedThreeStag
     exact hreg
   · rw [hcostL, hsq]
     refine WithTop.coe_le_coe.mpr ?_
-    have hconst : 2 * weightedMinLengthConst_C11Q2 C A * v₁ = (E - 1) * r := by
-      rw [weightedMinLengthConst_C11Q2, hv₁, ← hE]
+    have hconst : 2 * weightedMinLengthConst C A * v₁ = (E - 1) * r := by
+      rw [weightedMinLengthConst, hv₁, ← hE]
       field_simp
       rw [Real.sq_sqrt (by norm_num)]
       ring
     rw [hconst]
     exact hLb
 
-theorem weightedMinBoundEnd_of_noEvent_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEnd_of_noEvent {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -198,13 +199,13 @@ theorem weightedMinBoundEnd_of_noEvent_C11Q3 {P : OrientedThreeStage.{u}} {g : P
           (H.activeStage_mono hbt) p,
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-        ∀ Bf : ℝ, ScalarFloor_C11Q R Bf →
+        ∀ Bf : ℝ, ScalarFloor R Bf →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-          cutoffMin_C11Q R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
+          cutoffMin R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
             ((2 * r * (r / Real.sqrt 2) * Real.exp
-              (cutoffBarrierConst_C11Q3 (max A 1) * (r / Real.sqrt 2) ^ 2 / r ^ 2 +
+              (cutoffBarrierConst (max A 1) * (r / Real.sqrt 2) ^ 2 / r ^ 2 +
                 32 * (r / Real.sqrt 2) / r) : ℝ) : WithTop ℝ)) :
-    WeightedMinBoundEnd_C11Q3 F δ α nr (fun A => cutoffBarrierConst_C11Q3 (max A 1)) := by
+    WeightedMinBoundEnd F δ α nr (fun A => cutoffBarrierConst (max A 1)) := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf
   rcases lt_or_ge (H.time (H.activeStage t)) ((t : ℝ) - r ^ 2 / 2) with hage | hev
   · have hr0 : 0 < r := hsmall.1
@@ -214,9 +215,9 @@ theorem weightedMinBoundEnd_of_noEvent_C11Q3 {P : OrientedThreeStage.{u}} {g : P
       change riemannianEDistOf _ p x < ENNReal.ofReal (max A 1 * r)
       exact hx.trans_le (ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (le_max_left _ _) hr0.le))
-    have h := cutoffMin_le_of_noEventWindow_C11Q3 R (F.tower.initial n) (records n) hBf t p x hA1
+    have h := cutoffMin_le_of_noEventWindow R (F.tower.initial n) (records n) hBf t p x hA1
       hr hsmall hbt hb seedTrace hx' hball hage (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
-    rw [cutoffMin_halfClock_eq_C11Q3 R hr0 A (max A 1) hbt seedTrace x]
+    rw [cutoffMin_halfClock_eq R hr0 A (max A 1) hbt seedTrace x]
     exact h
   · exact hEvent A hA n t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf hev
 

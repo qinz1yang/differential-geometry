@@ -3,30 +3,11 @@ import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
+import DifferentialGeometry.Topology.Covering.RealLiftSides
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-theorem eventually_sub_eq_of_circle_lifts {X : Type*} [TopologicalSpace X]
-    {Q : Set X} {g h : X → ℝ} (hg : ContinuousOn g Q) (hh : ContinuousOn h Q)
-    (hcoe : ∀ y ∈ Q, (g y : loopCircle) = (h y : loopCircle)) {x : X} (hx : x ∈ Q) :
-    ∀ᶠ y in 𝓝[Q] x, g y - g x = h y - h x := by
-  have hcov : IsCoveringMap (fun t : ℝ => (t : loopCircle)) :=
-    AddCircle.isCoveringMap_coe (1 : ℝ)
-  obtain ⟨U, hU, hxU, hinj⟩ := hcov.isLocalHomeomorph.isLocallyInjective (g x)
-  have ht : ContinuousWithinAt (fun y => h y + g x - h x) Q x :=
-    ((hh x hx).add continuousWithinAt_const).sub continuousWithinAt_const
-  have htU : ∀ᶠ y in 𝓝[Q] x, h y + g x - h x ∈ U := by
-    apply ht.preimage_mem_nhdsWithin
-    exact hU.mem_nhds (by simpa only [add_sub_cancel_left] using hxU)
-  filter_upwards [(hg x hx).preimage_mem_nhdsWithin (hU.mem_nhds hxU), htU,
-    self_mem_nhdsWithin] with y hyU hyU' hyQ
-  have hycoe : (g y : loopCircle) = ((h y + g x - h x : ℝ) : loopCircle) := by
-    rw [AddCircle.coe_sub, AddCircle.coe_add, hcoe y hyQ, hcoe x hx,
-      add_sub_cancel_right]
-  have hy := hinj hyU hyU' hycoe
-  linarith
 
 theorem mem_closure_height_sides_of_circle_lifts {X : Type*} [TopologicalSpace X]
     {Q : Set X} {g h : X → ℝ} (hg : ContinuousOn g Q) (hh : ContinuousOn h Q)
@@ -35,7 +16,8 @@ theorem mem_closure_height_sides_of_circle_lifts {X : Type*} [TopologicalSpace X
     (habove : x ∈ closure (Q ∩ {y | h x < h y})) :
     x ∈ closure (Q ∩ {y | g y < g x}) ∧
       x ∈ closure (Q ∩ {y | g x < g y}) := by
-  have heq := eventually_nhdsWithin_iff.mp (eventually_sub_eq_of_circle_lifts hg hh hcoe hx)
+  have heq := eventually_nhdsWithin_iff.mp
+    (ContinuousOn.eventually_sub_eq_of_circleProjection_eq hg hh hcoe hx)
   constructor
   · apply mem_closure_iff_frequently.mpr
     apply ((mem_closure_iff_frequently.mp hbelow).and_eventually heq).mono

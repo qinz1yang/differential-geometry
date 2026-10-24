@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteHICondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem tracedC_final_P6FC
+theorem tracedC
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -35,11 +37,11 @@ theorem tracedC_final_P6FC
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {F : Filter ℕ} {ρ δ C : ℕ → ℝ}
     (h : ∀ᶠ n in F, (Hs n).isTracedRegion (ts n) (ys n) (ρ n) (δ n) (C n)) :
     ∀ᶠ n in F, (K n).toHistory.isTracedRegion (σ n) (y n) (ρ n) (δ n) (C n) :=
-  h.mono fun n hn => (K n).isTracedRegion'_final_P6M ((htl n).trans (htK n)) (htl n) (htK n)
+  h.mono fun n hn => (K n).isTracedRegion' ((htl n).trans (htK n)) (htl n) (htK n)
     (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hwitC_seq_final_P6FC
+theorem hwitC_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -77,12 +79,12 @@ theorem hwitC_seq_final_P6FC
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart ε := by
   intro φ hφ D T Kc hD hT hKc htr
-  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC_final_P6FC hHs hσ hys htr)] with n hn
-  exact (K n).hwit_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
+  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC hHs hσ hys htr)] with n hn
+  exact (K n).hwit ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hbcadC_seq_final_P6FC
+theorem hbcadC_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -142,8 +144,8 @@ theorem hbcadC_seq_final_P6FC
   obtain ⟨C, hC⟩ := hK A Dd hA hDd
   refine ⟨C, fun φ hφ σ' hσ' Dw hDw T Kc hT hKc htr => ?_⟩
   filter_upwards [hC φ hφ σ' hσ' Dw hDw T Kc hT hKc
-    (tracedC_final_P6FC hHs hσ hys htr)] with n hn
-  exact (K n).hbcad_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
+    (tracedC hHs hσ hys htr)] with n hn
+  exact (K n).hbcad ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
@@ -170,13 +172,13 @@ private theorem scalar_eq_final_P6FCH (K : RetainedCoreHistory.{u})
         metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
   intro E τ τ' hττ p p' hp
   have hidx : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
   have hmet : E.stageMetric (E.activeStage τ) τ' =
-      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric_final_P6M hfin hT hTs _ _
+      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
   rw [hττ]
   exact scalar_congr_P6FCH K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
+theorem false_of_selection_finalSlab_lateHI_prefix_cond :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -341,7 +343,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨epsW, hepsW, hB⟩ :=
-    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{u}
+    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW
   refine ⟨C, hC, fun hC1 hC2 hCt => ?_⟩
@@ -363,7 +365,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
-    (K n).activeStage_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (K n).activeStage ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
   let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
@@ -372,7 +374,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond_P6CD
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -380,12 +382,12 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys
-    R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq_final_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_final_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_final_P6FC hHs' hσ' hysK hwitC)
-    (hbcadC_seq_final_P6FC hHs' hσ' hysK hbcadC)
+    R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq hHs' hσ' hysK hwitC)
+    (hbcadC_seq hHs' hσ' hysK hbcadC)
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
-    fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
+    fun T hT => depthExtendable hHs' hσ' hysK (hall T hT)
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -393,7 +395,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
     linarith [hqcan n, hqR n]
-  have hscalE := scal_of_extendAt_P6D2
+  have hscalE := scal_of_extendAt
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -417,7 +419,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_P6FC :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
+  exact false_of_not_good_of_eventually_good hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory

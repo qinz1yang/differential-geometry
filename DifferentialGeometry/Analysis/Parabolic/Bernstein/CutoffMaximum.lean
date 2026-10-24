@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -264,7 +265,7 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
           (fun y : M => low.phi t0 y * F t0 y) x0 = 0 := by
         have hneg : gradientFun (I := I) (G.metric t0)
             (fun y : M => -(low.phi t0 y * F t0 y)) x0 = 0 :=
-          gradientFun_eq_zero_at_spatial_min (I := I) (G.metric t0)
+          gradientFun_eq_zero_of_isLocalMin (I := I) (G.metric t0)
             hspace_max.neg hprod_sp.self_of_nhds.neg
         have hrw : gradientFun (I := I) (G.metric t0)
             (fun y : M => -(low.phi t0 y * F t0 y)) x0 =

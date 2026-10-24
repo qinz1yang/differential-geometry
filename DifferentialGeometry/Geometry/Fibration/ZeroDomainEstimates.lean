@@ -20,11 +20,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem planeAxis_apply_zero_GAF2 (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
+theorem planeAxis_apply_zero (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
   rw [planeAxis_apply]
   simp
 
-theorem abs_block_components_le_GAF2 (w : WithLp 2 (ℝ² × ℝ)) :
+theorem abs_block_components_le (w : WithLp 2 (ℝ² × ℝ)) :
     |(w.fst : ℝ²) 0| ≤ ‖w‖ ∧ |w.snd| ≤ ‖w‖ := by
   refine ⟨?_, ?_⟩
   · have h1 : |(w.fst : ℝ²) 0| ≤ ‖w.fst‖ := by
@@ -42,7 +42,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem cgpGlobalMap_zeroBlock_GAF2
+theorem cgpGlobalMap_zeroBlock
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (p : X) :
@@ -60,9 +60,9 @@ theorem cgpGlobalMap_zeroBlock_GAF2
       Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p)) •
       planeAxis ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) : ℝ²) 0 = _
-  rw [PiLp.smul_apply, planeAxis_apply_zero_GAF2, smul_eq_mul]
+  rw [PiLp.smul_apply, planeAxis_apply_zero, smul_eq_mul]
 
-theorem zsp02_original_radial
+theorem original_radial
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
@@ -81,14 +81,14 @@ theorem zsp02_original_radial
           |(Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p - 4 / 10| < 2 / 1000) := by
   intro p hv9
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock_GAF2 L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le_GAF2 (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock L Z k p
+  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
     cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1] at hc1
   rw [WithLp.sub_snd, hF2] at hc2
   exact zero_domain_radial_bounds hR hδ₀ (hc1.trans_lt (hZE p)) (hc2.trans_lt (hZE p)) hv9
 
-theorem zsp02_original_annulus
+theorem original_annulus
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
@@ -109,8 +109,8 @@ theorem zsp02_original_annulus
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) = 1 :=
     Calculus.annularCutoff_eq_one (fun _ ht => Calculus.cutoffProfile_eq_one ht)
       ⟨h3, by linarith⟩
-  obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock_GAF2 L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le_GAF2 (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock L Z k p
+  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
     cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1, hone, mul_one] at hc1
   rw [WithLp.sub_snd, hF2, hone, mul_one] at hc2

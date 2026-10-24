@@ -2,6 +2,7 @@ import Mathlib.Order.Filter.Finite
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalInverseCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornScalar
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 open Filter Set

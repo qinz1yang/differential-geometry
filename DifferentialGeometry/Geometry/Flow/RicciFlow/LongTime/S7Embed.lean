@@ -42,7 +42,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
@@ -286,7 +286,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isSmoothEmbedding_restrict_open_S86 {M N : Type u}
+theorem isSmoothEmbedding_restrict_open {M N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (f : M → N) (U V : Opens M) (hVU : V ≤ U)
@@ -306,7 +306,7 @@ theorem isSmoothEmbedding_restrict_open_S86 {M N : Type u}
       contMDiff_subtype_val
   exact (IsSmoothEmbedding.comp (g := fun x : U => f x) (f := i) hf hiemb hn :)
 
-theorem injective_mfderiv_of_embedding_S86 {M N : Type u}
+theorem injective_mfderiv_of_isSmoothEmbedding {M N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M]
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
@@ -316,10 +316,10 @@ theorem injective_mfderiv_of_embedding_S86 {M N : Type u}
   intro y hy v w hvw
   have h0 := hemb.isImmersion.mfderiv_injective (by simp) (⟨y, hy⟩ : U)
   apply h0
-  exact (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ v).trans
-    (hvw.trans (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ w).symm)
+  exact (mfderiv_comp_val f U hF ⟨y, hy⟩ v).trans
+    (hvw.trans (mfderiv_comp_val f U hF ⟨y, hy⟩ w).symm)
 
-theorem restrictOpen_eq_pullback_val_S86 {M : Type u}
+theorem restrictOpen_eq_pullback_val {M : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M] (g : SmoothRiemannianMetric (𝓡 3) M) (W : Opens M) :
     g.restrictOpen W = g.pullbackOfImmersion (I := 𝓡 3) (Subtype.val : W → M)
@@ -330,7 +330,7 @@ theorem restrictOpen_eq_pullback_val_S86 {M : Type u}
   change g.inner (y : M) v w = localPullInner (I := 𝓡 3) (J := 𝓡 3) g (Subtype.val : W → M) y v w
   rw [localPullInner_apply, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
 
-theorem pullbackOfImmersion_eq_cross_S86 {P Q N : Type u}
+theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
     [TopologicalSpace P] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) P] [IsManifold (𝓡 3) ∞ P]
     [T2Space P]
     [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q] [IsManifold (𝓡 3) ∞ Q]

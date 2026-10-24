@@ -7,7 +7,7 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped ContDiff BigOperators Topology
+open scoped ContDiff BigOperators _root_.Topology
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
 

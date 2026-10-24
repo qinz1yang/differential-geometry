@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+import DifferentialGeometry.Geometry.Neck.RicciActionExpression
 
 set_option autoImplicit false
 noncomputable section

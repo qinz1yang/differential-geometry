@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
+import Mathlib.Algebra.Module.ZLattice.Summable
 
 set_option autoImplicit false
 noncomputable section
@@ -278,18 +279,13 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
 
 structure IsSliceDefiningFamilyOn (g : SmoothRiemannianMetric I M) (C : Set M)
     {m : ℕ} (F : Fin m → M → ℝ) (W : Set M) : Prop where
-
   isOpen : IsOpen W
-
   contMDiff : ∀ i : Fin m, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i)
-
   locallyConstant : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ i : Fin m,
     ∀ᶠ z' in 𝓝 z, z' ∈ maxSliceLocus I C → F i z' = F i z
-
   mem_iff : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ v : TangentSpace I z,
     (v ∈ sliceTangent I (maxSliceLocus I C) z ↔
       ∀ i : Fin m, g.inner z (gradFun (I := I) g (F i) z) v = 0)
-
   indep : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ c : Fin m → ℝ,
     (∑ i : Fin m, c i • gradFun (I := I) g (F i) z) = 0 → c = 0
 

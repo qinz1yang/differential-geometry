@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 set_option autoImplicit false
 
@@ -25,8 +27,6 @@ theorem contMDiff_mobiusBlowDown : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ
   have h : ContDiff ℝ ∞ (fun p : ℂ × ℂ => p.1 + ((Real.sqrt 2 / 2 : ℝ) : ℂ) * Complex.I *
       (p.2 + 1)) := by fun_prop
   exact h.contMDiff.comp (contMDiff_mobiusVec.prodMk_space contMDiff_mobiusSq)
-
-theorem sqrt_two_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
 
 theorem mobiusBlowDown_cover (t : Circle) (y : ℝ) :
     mobiusBlowDown (mobiusBandCover (t, y)) =

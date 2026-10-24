@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_history_pinching_of_records_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_history_pinching_of_records (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) {params : CutoffParameters}
         (_records : ∀ e : Fin (F.tower.history n).eventCount,

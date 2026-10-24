@@ -26,8 +26,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalChartPacketsC14Z.nonempty_selectedCore74
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.nonempty_selectedCore74
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
     Nonempty (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SelectedSmoothCore74.{0, 0}
       {x | (P.zero.zero c hc).radial x ≤ a}) := by

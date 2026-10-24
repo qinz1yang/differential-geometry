@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,11 +12,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regularCrossing_samePresentation_CPD6 {P Q P' Q' : OrientedThreeStage.{u}}
+theorem regularCrossing_samePresentation {P Q P' Q' : OrientedThreeStage.{u}}
     {a s a' s' : ℝ} {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
-    F.RegularCrossing (carrierHomeo_CPD2 R.incomingStage_eq p)
-      (carrierHomeo_CPD2 R.outgoingStage_eq q) := by
+    F.RegularCrossing (carrierHomeo R.incomingStage_eq p)
+      (carrierHomeo R.outgoingStage_eq q) := by
   obtain ⟨hP, hQ, ha, hs, hd, hc, ht, -, -, -, -, hold, hch, -, hout⟩ := R
   subst hP hQ ha hs
   cases E

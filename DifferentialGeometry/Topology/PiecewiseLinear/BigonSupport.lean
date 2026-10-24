@@ -48,14 +48,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {H : Finset Ea → Set M₂} {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {H : Finset Ea → Set M₂} {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem section34Bigon_disjoint_other_faceBall
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    {s s' : Section34SimplexIndex 𝒦 3} (hss' : s ≠ s')
-    {e : Section34EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    {s s' : SimplexIndex 𝒦 3} (hss' : s ≠ s')
+    {e : EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
     (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ tgtEBd e) (hBB' : B ∩ B' = Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDS : Dj ⊆ frontier (⋃ w, tgtV w))
@@ -131,11 +131,11 @@ theorem section34Bigon_disjoint_other_faceBall
     ⟨x, hBD hxB, fun hxf => disjoint_left.mp hBavoid hxB hxf⟩ hfr
   exact disjoint_left.mpr fun x hxD hxf => hsub hxD hxf
 
-theorem Section34Exterior.locallyFinite_faceBall
-    (hext : Section34Exterior 𝒦 𝒦' h H tgtV fbl)
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H) :
+theorem Exterior.locallyFinite_faceBall
+    (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H) :
     (∀ s, fbl s ⊆ h '' U) ∧
       LocallyFinite (fun s => (Subtype.val : h '' U → M₂) ⁻¹' fbl s) := by
   classical
@@ -144,13 +144,13 @@ theorem Section34Exterior.locallyFinite_faceBall
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hcof⟩ := hcut
   choose ts hts using hcof
-  have hsub : ∀ s : Section34SimplexIndex 𝒦 3, fbl s ⊆ H (ts s).1 := by
+  have hsub : ∀ s : SimplexIndex 𝒦 3, fbl s ⊆ H (ts s).1 := by
     intro s x hx
     apply interior_subset (hext1 (ts s) ?_)
     exact Or.inr (mem_iUnion₂.mpr ⟨s, hts s, hx⟩)
   refine ⟨fun s => (hsub s).trans (hHU (ts s).1 (ts s).2.1), ?_⟩
   apply locallyFinite_subtype_of_subset_carriers (h '' U) fbl
-    (fun t : Section34SimplexIndex 𝒦 4 => H t.1) ts hsub
+    (fun t : SimplexIndex 𝒦 4 => H t.1) ts hsub
   · intro t
     refine (finite_setOf_section34Incident t).subset ?_
     intro s hs
@@ -163,16 +163,16 @@ theorem Section34Exterior.locallyFinite_faceBall
     exact ⟨t.2.1, htV⟩
 
 theorem exists_isOpen_section34FaceBall_avoiding
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (s : Section34SimplexIndex 𝒦 3) {D : Set M₂} (hDU : D ⊆ h '' U)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (s : SimplexIndex 𝒦 3) {D : Set M₂} (hDU : D ⊆ h '' U)
     (havoid : ∀ s', s' ≠ s → Disjoint D (fbl s')) :
     ∃ O : Set M₂, IsOpen O ∧ D ⊆ O ∧ Disjoint O (⋃ s' ≠ s, fbl s') := by
   obtain ⟨hfcell, -, -, -, -, -, -, -, -, hext⟩ := hinv
   obtain ⟨hfU, hlf⟩ := hext.locallyFinite_faceBall hcut hctrl
-  let F : {s' : Section34SimplexIndex 𝒦 3 // s' ≠ s} → Set (h '' U) :=
+  let F : {s' : SimplexIndex 𝒦 3 // s' ≠ s} → Set (h '' U) :=
     fun s' => Subtype.val ⁻¹' fbl s'.1
   have hFc : IsClosed (⋃ s', F s') :=
     (hlf.comp_injective Subtype.val_injective).isClosed_iUnion
@@ -194,7 +194,7 @@ theorem exists_isOpen_section34FaceBall_avoiding
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 private theorem isCompact_image_section34SimplexRim (hh : ContinuousOn h U)
-    (s : Section34SimplexIndex 𝒦 3) : IsCompact (h '' simplexRim 𝒦 s.1) := by
+    (s : SimplexIndex 𝒦 3) : IsCompact (h '' simplexRim 𝒦 s.1) := by
   have hfin : {t : Finset Ea | t ⊂ s.1}.Finite :=
     s.1.powerset.finite_toSet.subset fun t ht => Finset.mem_powerset.mpr ht.le
   have hcont : ContinuousOn (h ∘ 𝒦.map) 𝒦.complex.space :=
@@ -210,14 +210,14 @@ private theorem isCompact_image_section34SimplexRim (hh : ContinuousOn h U)
 
 theorem exists_isOpen_section34BigonSupport
     (hh : IsEmbedding (U.domRestrict h))
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
-    {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
+    {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {D : Set M₂} (hDw : D ⊆ section34VertexBallImage src f₁ w)
     (hDS : D ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
     (havoid : ∀ s', s' ≠ s → Disjoint D (fbl s')) :

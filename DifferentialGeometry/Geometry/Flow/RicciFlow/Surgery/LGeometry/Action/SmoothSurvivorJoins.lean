@@ -1,6 +1,9 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Isometry.Local
 
 set_option autoImplicit false
 
@@ -50,7 +53,11 @@ private theorem exists_directed_local_joins_of_pullback_germ
         (lVelocity (I := ThreeModel) beta r) : ThreeSpace) = lVelocity (I := ThreeModel) alpha r ∧
       A.scalar (T - r ^ 2) (alpha r) = B.scalar (T - r ^ 2) (beta r) ∧
       lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
-  obtain ⟨F, hsource, hEq⟩ := hf (alpha r)
+  obtain ⟨F, hEq, hsource, hforward, hscalarPoint⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.IsLocalDiffeomorph.exists_partialDiffeomorph_isometry
+      (g := A.base.metric (T - r ^ 2)) (h := B.base.metric (T - r ^ 2)) hf
+      (Eventually.of_forall fun x v w => by
+        rw [hmetric, localPullMetric_inner])
   have hstay : ∀ᶠ t in 𝓝 r, alpha t ∈ F.source :=
     halpha.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds hsource)
   have hcenter : F ∘ alpha =ᶠ[𝓝 r] beta := by
@@ -66,19 +73,6 @@ private theorem exists_directed_local_joins_of_pullback_germ
     change F.symm (beta t) = alpha t
     rw [← hct]
     exact F.left_inv ht
-  have hderiv (x : X) (hx : x ∈ F.source) :
-      (mfderiv ThreeModel ThreeModel f x : ThreeSpace →L[ℝ] ThreeSpace) =
-        mfderiv ThreeModel ThreeModel (F : X → Y) x := by
-    exact (Filter.eventuallyEq_of_mem (F.open_source.mem_nhds hx) hEq).mfderiv_eq
-  have hforward (x : X) (hx : x ∈ F.source) (V W : TangentSpace ThreeModel x) :
-      (A.base.metric (T - r ^ 2)).inner x V W =
-        (B.base.metric (T - r ^ 2)).inner (F x)
-          (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
-          (mfderiv ThreeModel ThreeModel (F : X → Y) x W) := by
-    rw [hmetric, localPullMetric_inner, hderiv x hx]
-    exact congrArg (fun y : Y => (B.base.metric (T - r ^ 2)).inner y
-      (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
-      (mfderiv ThreeModel ThreeModel (F : X → Y) x W)) (hEq hx)
   have hinverse (y : Y) (hy : y ∈ F.symm.source) (V W : TangentSpace ThreeModel y) :
       (B.base.metric (T - r ^ 2)).inner y V W =
         (A.base.metric (T - r ^ 2)).inner (F.symm y)
@@ -146,8 +140,7 @@ private theorem exists_directed_local_joins_of_pullback_germ
   have hscalar : A.scalar (T - r ^ 2) (alpha r) = B.scalar (T - r ^ 2) (beta r) := by
     change metricScalarAt (A.base.metric (T - r ^ 2)) (alpha r) =
       metricScalarAt (B.base.metric (T - r ^ 2)) (beta r)
-    rw [hmetric, metricScalarAt_localPull]
-    exact congrArg (metricScalarAt (B.base.metric (T - r ^ 2))) hcurve.self_of_nhds
+    simpa only [hpoint] using hscalarPoint
   have hLag : lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
     calc
       lRegularizedLagrangian A T alpha r =

@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def slimW : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
 
@@ -70,7 +70,7 @@ theorem slimSphereMap_derivative (z : ClosureSphere.{0}) :
 
 theorem slimSphereMap_embedding : IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ slimSphereMap := by
   apply
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
     (by simp) slimSphereMap_smooth
     (slimProduct.symm.toHomeomorph.isEmbedding.comp
       (slimSphereSection_embedding.isEmbedding.comp slimSphereDown.toHomeomorph.isEmbedding))
@@ -104,4 +104,4 @@ def slimModel : SlimModel slimPiece :=
   .overCircle slimProjection slimProjection_smooth slimProjection_submersion slimFibre
     (wholePiece_boundary sphereTwoTimesCircleLift)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

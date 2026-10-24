@@ -112,8 +112,7 @@ theorem exists_real_flow_translating {a b m₁ m₂ : ℝ} (ha : a < m₁) (hm :
     intro s u hu hus
     rcases le_total 0 s with hs | hs
     · exact htrans_nonneg s u hs hu hus
-    ·
-      have hback := htrans_nonneg (-s) (u + s) (by linarith) hus (by simpa using hu)
+    · have hback := htrans_nonneg (-s) (u + s) (by linarith) hus (by simpa using hu)
       have hcalc : φ s (φ (-s) (u + s)) = φ (-s + s) (u + s) := (hadd (-s) s (u + s)).symm
       rw [hback, neg_add_cancel, hzero] at hcalc
       simp only [add_neg_cancel_right] at hcalc

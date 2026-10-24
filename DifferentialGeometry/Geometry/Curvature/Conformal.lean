@@ -215,7 +215,7 @@ theorem metricRm04StdAt_conformalMetric_plane
   dsimp only at hq
   simp only [map_sub] at hq hi
   rw [hq] at hi
-  rw [rm04_eq_inner_riem, conformalMetricOfContDiff_inner, rm04_eq_inner_riem, hi]
+  rw [eq_inner_riem, conformalMetricOfContDiff_inner, eq_inner_riem, hi]
   ring
 
 theorem sectionalCurvature_conformalMetric_of_unit_orthogonal

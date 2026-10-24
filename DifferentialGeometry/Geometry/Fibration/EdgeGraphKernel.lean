@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem hasMFDerivAt_clm_comp_scaled_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} {c : M → ℝ} {x : M}
+theorem hasMFDerivAt_clm_comp_scaled (Lf : G →L[ℝ] F) {W : ℝ → G} {c : M → ℝ} {x : M}
     (r s : ℝ) (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x)) :
     HasMFDerivAt I 𝓘(ℝ, F) (fun y => r • Lf (W (s * c y))) x
       ((r • Lf.comp ((fderiv ℝ W (s * c x)).comp (s • ContinuousLinearMap.id ℝ ℝ))).comp
@@ -36,7 +36,7 @@ theorem hasMFDerivAt_clm_comp_scaled_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} {c
   have h4 := h3.hasMFDerivAt.comp x hc.hasMFDerivAt
   exact h4
 
-theorem mvfderiv_split_KC4 (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {c ψ : M → ℝ} {x : M}
+theorem mvfderiv_split (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {c ψ : M → ℝ} {x : M}
     {r s R : ℝ} (hB : ∀ᶠ y in 𝓝 x, B y = r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y))))
     (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x))
     (hW₀ : DifferentiableAt ℝ W₀ (c x)) (hψ : MDifferentiableAt I 𝓘(ℝ, ℝ) ψ x) (hψ0 : ψ x = 0)
@@ -44,7 +44,7 @@ theorem mvfderiv_split_KC4 (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → 
     B x = r • Lf (W (s * c x)) ∧
       mvfderiv I B x w = r • Lf (fderiv ℝ W (s * c x) (s * mvfderiv I c x w)) := by
   have hBx := Filter.Eventually.self_of_nhds hB
-  have hV := hasMFDerivAt_clm_comp_scaled_KC4 Lf r s hc hW
+  have hV := hasMFDerivAt_clm_comp_scaled Lf r s hc hW
   have hE : MDifferentiableAt I 𝓘(ℝ, F) (fun y => R • Lf (W₀ (c y))) x := by
     have h3 := ((Lf.hasFDerivAt.comp (c x) hW₀.hasFDerivAt).const_smul R).hasMFDerivAt.comp x
       hc.hasMFDerivAt
@@ -65,12 +65,12 @@ theorem mvfderiv_split_KC4 (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → 
   refine ⟨by rw [hBx, hψ0, zero_smul, add_zero], ?_⟩
   have step1 : mvfderiv I B x w =
       mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w := by
-    rw [mvfderiv_apply_LC, mvfderiv_apply_LC, hcongr]
+    rw [mvfderiv_apply, mvfderiv_apply, hcongr]
     rfl
   have step2 : mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w =
       mvfderiv I (fun y => r • Lf (W (s * c y))) x w := by
     rw [hsum, add_apply, hprod, zero_apply, add_zero]
-  rw [step1, step2, mvfderiv_apply_LC, hV.mfderiv]
+  rw [step1, step2, mvfderiv_apply, hV.mfderiv]
   rfl
 
 theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -80,47 +80,47 @@ theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [Normed
   have h := Lc.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
   have hfun : (Lc ∘ f) = fun y => Lc (f y) := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv]
+  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
   rfl
 
 end ManifoldGeneric
 
 section Algebra
 
-theorem withLp_prod_ext_KC4 {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
+theorem withLp_prod_ext {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
     (h2 : u.snd = v.snd) : u = v :=
   WithLp.ofLp_injective 2 (Prod.ext h1 h2)
 
-theorem block_split_KC4 (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s = R) (ζ c : ℝ) :
+theorem block_split (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s = R) (ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
-      r • blockLift_KC3 (scaledCutoffBlock s φ (s * c)) +
-        (ζ - φ c) • (R • blockLift_KC3 (WithLp.toLp 2 (c, 1))) := by
+      r • blockLift (scaledCutoffBlock s φ (s * c)) +
+        (ζ - φ c) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
   have hsc : s⁻¹ • (s * c) = c := by
     rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hs, one_mul]
   have hP : ∀ a : ℝ, planeAxis a = a • planeAxis 1 := fun a => by
     rw [← map_smul, smul_eq_mul, mul_one]
-  refine withLp_prod_ext_KC4 ?_ ?_
-  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply_KC3,
+  refine withLp_prod_ext ?_ ?_
+  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply,
       scaledCutoffBlock, hsc]
     rw [hP (φ c • (s * c)), hP c, smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul]
     congr 1
     rw [smul_eq_mul, ← hrs]
     ring
-  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply_KC3,
+  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply,
       scaledCutoffBlock, hsc, smul_eq_mul]
     rw [← hrs]
     ring
 
-theorem own_block_split_KC4 (R ζ c : ℝ) :
+theorem own_block_split (R ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
-      R • blockLift_KC3 (WithLp.toLp 2 (1 * c, 1)) +
-        (ζ - 1) • (R • blockLift_KC3 (WithLp.toLp 2 (c, 1))) := by
-  refine withLp_prod_ext_KC4 ?_ ?_
-  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply_KC3, one_mul]
+      R • blockLift (WithLp.toLp 2 (1 * c, 1)) +
+        (ζ - 1) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
+  refine withLp_prod_ext ?_ ?_
+  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply, one_mul]
     rw [smul_smul, ← add_smul]
     congr 1
     ring
-  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply_KC3,
+  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply,
       smul_eq_mul]
     ring
 
@@ -131,7 +131,7 @@ section Compare
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem fderiv_lift_affine_apply_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : Differentiable ℝ W)
+theorem fderiv_lift_affine_apply (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : Differentiable ℝ W)
     (σ c a v : ℝ) :
     fderiv ℝ (fun a => Lf (W (σ * a + c))) a v = Lf (fderiv ℝ W (σ * a + c) (σ * v)) := by
   have h1 : HasFDerivAt (fun a : ℝ => σ * a + c) (σ • ContinuousLinearMap.id ℝ ℝ) a := by
@@ -145,7 +145,7 @@ theorem fderiv_lift_affine_apply_KC4 (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : 
   simp only [ContinuousLinearMap.comp_apply, smul_apply, ContinuousLinearMap.id_apply,
     smul_eq_mul]
 
-theorem block_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
+theorem block_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
     {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r u du σ c a da : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
     (hr : r ≠ 0) (hu : |u - (σ * a + c)| ≤ θ) (hdu : |du - σ * da| ≤ θ) (hσ : |σ| ≤ 1)
@@ -160,7 +160,7 @@ theorem block_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m,
   rw [hb, hdb, inv_smul_smul₀ hr, inv_smul_smul₀ hr, ← map_sub, ← map_sub, hLf, hLf]
   exact ⟨hv, hd⟩
 
-theorem tag_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
+theorem tag_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
     {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r s u du σ c a da : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
     (hr : r ≠ 0) (hu : |s * u - (σ * a + c)| < θ) (hdu : |s * du - σ * da| < θ) (hσ : |σ| ≤ 1)
@@ -169,10 +169,10 @@ theorem tag_compare_KC4 (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, �
     ‖r⁻¹ • b - comp a‖ ≤ 4 * B * θ ∧ ‖r⁻¹ • db - fderiv ℝ comp a da‖ ≤ 4 * B * θ := by
   have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
   subst hcomp
-  rw [fderiv_lift_affine_apply_KC4 Lf hWd]
-  exact block_compare_KC4 Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
+  rw [fderiv_lift_affine_apply Lf hWd]
+  exact block_compare Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
 
-theorem norm_le_card_mul_of_blocks_KC4 {κ : Type*} [Fintype κ] {V : κ → Type*}
+theorem norm_le_card_mul_of_blocks {κ : Type*} [Fintype κ] {V : κ → Type*}
     [∀ t, NormedAddCommGroup (V t)] (v : PiLp 2 V)
     (S : Finset κ) {δ : ℝ} (hδ : 0 ≤ δ) (h1 : ∀ t ∈ S, ‖v t‖ ≤ δ) (h0 : ∀ t, t ∉ S → v t = 0) :
     ‖v‖ ≤ (S.card : ℝ) * δ := by

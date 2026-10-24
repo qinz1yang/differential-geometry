@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 
 set_option autoImplicit false
 

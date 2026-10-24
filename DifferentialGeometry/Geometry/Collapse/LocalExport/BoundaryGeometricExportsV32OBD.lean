@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,16 +33,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Labels
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-def CircleBaseCornersV32 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    {Bs : BoundaryGaf02BasesV2 C} (Kc : BoundaryCompactSlimChoiceV2 Bs) : Prop :=
+def CircleBaseCorners {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+    {Bs : Bases C} (Kc : CompactSlimChoice Bs) : Prop :=
   ∀ y ∈ C.stageMap 0 '' Kc.remainder,
-    y ∉ relInterior_BIF (Bs.base 0) (C.stageMap 0 '' Kc.remainder) →
-    ∃ (O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
+    y ∉ relInterior (Bs.base 0) (C.stageMap 0 '' Kc.remainder) →
+    ∃ (O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
       (L : Finset (CircleFaceLabel74 Kc))
-      (φ : CircleFaceLabel74 Kc → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ),
+      (φ : CircleFaceLabel74 Kc → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),
       IsOpen O ∧ y ∈ O ∧ 1 ≤ L.card ∧ L.card ≤ 2 ∧
       (∀ f ∈ L, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0 ∧
         {y' | y' ∈ O ∧ y' ∈ C.stageMap 0 '' Kc.remainder ∧ φ f y' = 0} =
@@ -53,35 +53,35 @@ def CircleBaseCornersV32 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ
       (C.stageMap 0 '' Kc.remainder) ∩ O = {y' | y' ∈ O ∩ Bs.base 0 ∧ ∀ f ∈ L, φ f y' ≤ 0} ∧
       (∀ f : CircleFaceLabel74 Kc, Bs.fibre 0 y ⊆ circleFaceSet74 Kc f → f ∈ L)
 
-theorem CircleBaseCornersV32.toCorners74 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    {Bs : BoundaryGaf02BasesV2 C} {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    (h : CircleBaseCornersV32 Kc) : CircleBaseCorners74 Kc := by
+theorem CircleBaseCorners.toCorners74 {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+    {Bs : Bases C} {Kc : CompactSlimChoice Bs}
+    (h : CircleBaseCorners Kc) : CircleBaseCorners74 Kc := by
   intro y hy hyr
   obtain ⟨O, L, φ, hO, hyO, h1, h2, hf, hs, hc, -⟩ := h y hy hyr
   exact ⟨O, L, φ, hO, hyO, h1, h2, hf, hs, hc⟩
 
 structure BoundaryGeometricExports74V32 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (dec : BoundaryActualDecompositionV2b C) : Prop where
+    (dec : BoundaryDecompositionV2b C) : Prop where
   edgeFacesSmooth : ∀ ℓ, ∀ y ∈ dec.bases.base 1, dec.edge.faceFun ℓ y = 0 →
-    ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧
+    ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧
       ContDiffOn ℝ ∞ (dec.edge.faceFun ℓ) O
-  zeroSlim : ∀ k : S.ZeroIdx_BAUGC, (C.actualZeroFace_BIFc k ∩ dec.bases.source 2).Nonempty →
-    ∃ y ∈ dec.bases.base 2, C.actualZeroFace_BIFc k = dec.bases.fibre 2 y
-  cusp : BoundaryCollarPacket.BoundaryCuspCoreSpec_BCG6K S.packet.toBoundaryCollarPacket
-    (chainBoundaryU_BCG6K C.E) (chainBoundaryV_BCG6K C.E) S.zeroBall_BCG6K
+  zeroSlim : ∀ k : S.ZeroIdx, (C.actualZeroFace k ∩ dec.bases.source 2).Nonempty →
+    ∃ y ∈ dec.bases.base 2, C.actualZeroFace k = dec.bases.fibre 2 y
+  cusp : BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+    (chainBoundaryU C.E) (chainBoundaryV C.E) S.zeroBall
   cuspProduct : ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
-    IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧ range Φ = C.cuspCore_BIF i ∧
+    IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧ range Φ = C.cuspCore i ∧
     (range fun t => Φ (t, iccEnd false)) = S.packet.cusp.component i ∧
-    (range fun t => Φ (t, iccEnd true)) = C.cuspFront_BIF i
+    (range fun t => Φ (t, iccEnd true)) = C.cuspFront i
   cuspCollar : ∀ i : Fin S.packet.cusp.count, ∃ U : Set W.Carrier, IsOpen U ∧
-    S.packet.cusp.component i ⊆ U ∧ U ⊆ C.cuspCore_BIF i ∧ Disjoint (closure U) (C.cuspFront_BIF i)
+    S.packet.cusp.component i ⊆ U ∧ U ⊆ C.cuspCore i ∧ Disjoint (closure U) (C.cuspFront i)
   diskRim : ∀ y ∈ dec.bases.base 1, ∀ p ∈ dec.bases.fibre 1 y, C.heightRatio p = 4 * Δ →
     p ∈ dec.bases.source 0 ∧ dec.bases.fibre 1 y ∩ {q | C.heightRatio q = 4 * Δ} =
       dec.bases.fibre 0 (C.stageMap 0 p)
   buffer : C.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p}
-  frontierM₁ : frontier C.M₁_BIFc = (⋃ k, C.actualZeroFace_BIFc k) ∪ ⋃ i, C.cuspFront_BIF i
-  frontSlim : ∀ i : Fin S.packet.cusp.count, (C.cuspFront_BIF i ∩ dec.bases.source 2).Nonempty →
-    ∃ y ∈ dec.bases.base 2, C.cuspFront_BIF i = dec.bases.fibre 2 y
+  frontierM₁ : frontier C.M₁_BIFc = (⋃ k, C.actualZeroFace k) ∪ ⋃ i, C.cuspFront i
+  frontSlim : ∀ i : Fin S.packet.cusp.count, (C.cuspFront i ∩ dec.bases.source 2).Nonempty →
+    ∃ y ∈ dec.bases.base 2, C.cuspFront i = dec.bases.fibre 2 y
   faces : dec.slim.piece ∩ dec.slim.M₂ = frontier dec.slim.piece \ frontier C.M₁_BIFc ∧
     frontier dec.slim.M₂ = (frontier C.M₁_BIFc \ dec.slim.piece) ∪
       (frontier dec.slim.piece \ frontier C.M₁_BIFc) ∧
@@ -91,13 +91,13 @@ structure BoundaryGeometricExports74V32 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c 
     dec.slim.remainder ⊆ dec.bases.source 0 ∧
     dec.slim.edgePiece ∩ dec.slim.remainder = dec.slim.verticalFace ∧
     dec.slim.remainder ∩ frontier dec.slim.M₂ =
-      frontier dec.slim.M₂ \ relInterior_BIF (frontier dec.slim.M₂) dec.slim.horizontalFace ∧
+      frontier dec.slim.M₂ \ relInterior (frontier dec.slim.M₂) dec.slim.horizontalFace ∧
     dec.slim.remainder =
       dec.bases.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' dec.slim.remainder) ∧
     ∀ p ∈ dec.slim.verticalFace ∩ dec.slim.horizontalFace,
       ∃! ℓ, dec.edge.faceFun ℓ (C.stageMap 1 p) = 0
-  circleCorners : CircleBaseCornersV32 dec.slim
-  partition : ∀ x ∈ frontier dec.slim.M₂, ∃ P : Surface.EmbeddedFacePartition_BCF
+  circleCorners : CircleBaseCorners dec.slim
+  partition : ∀ x ∈ frontier dec.slim.M₂, ∃ P : Surface.EmbeddedFacePartition
       (connectedComponentIn (frontier dec.slim.M₂) x),
     (∀ i, ∃ y ∈ C.stageMap 1 '' dec.slim.horizontalFace,
       Subtype.val '' P.disk i =
@@ -105,14 +105,14 @@ structure BoundaryGeometricExports74V32 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c 
     Subtype.val '' (⋃ j, P.piece j) =
       connectedComponentIn (frontier dec.slim.M₂) x ∩ dec.slim.remainder
   cuspFace : ∀ i : Fin S.packet.cusp.count,
-    (∃ y ∈ dec.bases.base 2, C.cuspFront_BIF i = dec.bases.fibre 2 y ∧
-      C.cuspFront_BIF i ⊆ dec.slim.piece) ∨
-    (∃ x ∈ dec.slim.remainder, C.cuspFront_BIF i =
+    (∃ y ∈ dec.bases.base 2, C.cuspFront i = dec.bases.fibre 2 y ∧
+      C.cuspFront i ⊆ dec.slim.piece) ∨
+    (∃ x ∈ dec.slim.remainder, C.cuspFront i =
         connectedComponentIn (frontier dec.slim.remainder) x ∧
-      Disjoint (C.cuspFront_BIF i) dec.slim.edgePiece)
+      Disjoint (C.cuspFront i) dec.slim.edgePiece)
 
 theorem BoundaryGeometricExports74V32.toExports74b
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2b C}
+    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryDecompositionV2b C}
     (geom : BoundaryGeometricExports74V32 C dec) : BoundaryGeometricExports74b C dec where
   edgeFacesSmooth := geom.edgeFacesSmooth
   zeroSlim := geom.zeroSlim
@@ -129,9 +129,9 @@ theorem BoundaryGeometricExports74V32.toExports74b
   partition := geom.partition
   cuspFace := geom.cuspFace
 
-theorem BoundaryGeometricExports74V32.ofExports74b_OBD
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryActualDecompositionV2b C}
-    (geom : BoundaryGeometricExports74b C dec) (hV32 : CircleBaseCornersV32 dec.slim) :
+theorem BoundaryGeometricExports74V32.ofExports74b
+    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryDecompositionV2b C}
+    (geom : BoundaryGeometricExports74b C dec) (hV32 : CircleBaseCorners dec.slim) :
     BoundaryGeometricExports74V32 C dec where
   edgeFacesSmooth := geom.edgeFacesSmooth
   zeroSlim := geom.zeroSlim
@@ -148,9 +148,9 @@ theorem BoundaryGeometricExports74V32.ofExports74b_OBD
   partition := geom.partition
   cuspFace := geom.cuspFace
 
-theorem circleBaseCornersV32_of_remainder_empty_OBD
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} (h : Kc.remainder = ∅) : CircleBaseCornersV32 Kc := by
+theorem circleBaseCorners_of_remainder_empty
+    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+    {Kc : CompactSlimChoice Bs} (h : Kc.remainder = ∅) : CircleBaseCorners Kc := by
   intro y hy
   rw [h, image_empty] at hy
   exact absurd hy (notMem_empty y)

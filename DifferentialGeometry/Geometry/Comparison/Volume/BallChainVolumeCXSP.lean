@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Convex.Cone.InnerDual
 import Mathlib.Analysis.Convex.Exposed
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 
 set_option autoImplicit false
@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem ball_volume_lower_of_nearby_center_CXSP
+theorem ball_volume_lower_of_nearby_center
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (x y : M) {q r : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hxy : riemannianEDistOf g x y ≤ ENNReal.ofReal r)
@@ -59,7 +59,7 @@ theorem ball_volume_lower_of_nearby_center_CXSP
   rw [hcoef] at hbase
   exact (mul_le_mul' le_rfl (measure_mono hsub)).trans hbase
 
-theorem ball_volume_lower_of_chain_CXSP
+theorem ball_volume_lower_of_chain
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (points : ℕ → M) (N : ℕ) {q r : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hstep : ∀ k < N, riemannianEDistOf g (points k) (points (k + 1)) ≤ ENNReal.ofReal r)
@@ -84,7 +84,7 @@ theorem ball_volume_lower_of_chain_CXSP
     | succ k ih =>
       intro hk
       have hkn : k < N := Nat.lt_of_succ_le hk
-      have hnext := ball_volume_lower_of_nearby_center_CXSP g hg (points k)
+      have hnext := ball_volume_lower_of_nearby_center g hg (points k)
         (points (k + 1)) hq hr (hstep k hkn) (hRic k hkn)
       calc
         _ = ENNReal.ofReal c * (ENNReal.ofReal (c ^ k) *

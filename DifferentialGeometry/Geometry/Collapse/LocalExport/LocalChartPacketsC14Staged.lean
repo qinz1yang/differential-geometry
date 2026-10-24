@@ -209,7 +209,7 @@ structure C14PreZero extends C14PreBeta where
   δ'_pos : 0 < δ'
   Λz_pos : 0 < Λz
 
-structure C14PreFinal extends C14PreZero where
+structure C14Pre extends C14PreZero where
   T : ℝ
   e : ℝ
   T_pos : 0 < T
@@ -242,7 +242,7 @@ structure C14StagedRequests where
   cap : C14PreBeta → ℝ
   T : C14PreZero → ℝ
   e : C14PreZero → ℝ
-  Lmax : C14PreFinal → ℝ → ℝ
+  Lmax : C14Pre → ℝ → ℝ
   γ_pos : ∀ p, 0 < γ p
   γc_pos : ∀ p, 0 < γc p
   βc_pos : ∀ p, 0 < βc p
@@ -264,7 +264,7 @@ structure C14StagedRequests where
   cap_pos : ∀ p, 0 < cap p
   e_pos : ∀ p, 0 < e p
 
-structure C14StagedRequests.Meets (Rq : C14StagedRequests) (P : C14PreFinal) : Prop where
+structure C14StagedRequests.Meets (Rq : C14StagedRequests) (P : C14Pre) : Prop where
   γ_le : P.γ ≤ Rq.γ P.toC14Tol
   γc_le : P.γc ≤ Rq.γc P.toC14PreCirc
   βc_le : P.βc ≤ Rq.βc P.toC14PreCirc
@@ -378,7 +378,7 @@ def C14StagedRequests.inf (R₁ R₂ : C14StagedRequests) : C14StagedRequests wh
   cap_pos p := lt_min (R₁.cap_pos p) (R₂.cap_pos p)
   e_pos p := lt_min (R₁.e_pos p) (R₂.e_pos p)
 
-theorem C14StagedRequests.Meets.inf_left {R₁ R₂ : C14StagedRequests} {P : C14PreFinal}
+theorem C14StagedRequests.Meets.inf_left {R₁ R₂ : C14StagedRequests} {P : C14Pre}
     (h : (R₁.inf R₂).Meets P) : R₁.Meets P where
   γ_le := h.γ_le.trans (min_le_left _ _)
   γc_le := h.γc_le.trans (min_le_left _ _)
@@ -403,7 +403,7 @@ theorem C14StagedRequests.Meets.inf_left {R₁ R₂ : C14StagedRequests} {P : C1
   T_ge := (le_max_left _ _).trans h.T_ge
   e_le := h.e_le.trans (min_le_left _ _)
 
-theorem C14StagedRequests.Meets.inf_right {R₁ R₂ : C14StagedRequests} {P : C14PreFinal}
+theorem C14StagedRequests.Meets.inf_right {R₁ R₂ : C14StagedRequests} {P : C14Pre}
     (h : (R₁.inf R₂).Meets P) : R₂.Meets P where
   γ_le := h.γ_le.trans (min_le_right _ _)
   γc_le := h.γc_le.trans (min_le_right _ _)
@@ -428,40 +428,40 @@ theorem C14StagedRequests.Meets.inf_right {R₁ R₂ : C14StagedRequests} {P : C
   T_ge := (le_max_right _ _).trans h.T_ge
   e_le := h.e_le.trans (min_le_right _ _)
 
-theorem C14StagedRequests.inf_Lmax_left (R₁ R₂ : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem C14StagedRequests.inf_Lmax_left (R₁ R₂ : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     R₁.Lmax P V ≤ (R₁.inf R₂).Lmax P V :=
   le_max_left _ _
 
-theorem C14StagedRequests.inf_Lmax_right (R₁ R₂ : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem C14StagedRequests.inf_Lmax_right (R₁ R₂ : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     R₂.Lmax P V ≤ (R₁.inf R₂).Lmax P V :=
   le_max_right _ _
 
-def c14Lmax (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) : ℝ :=
+def c14Lmax (Rq : C14StagedRequests) (P : C14Pre) (V : ℝ) : ℝ :=
   1 + max 1 (max (400 * V) (Rq.Lmax P V))
 
-theorem c14Lmax_gt (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem c14Lmax_gt (Rq : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     400 * V < c14Lmax Rq P V := by
   unfold c14Lmax
   have := (le_max_left (400 * V) (Rq.Lmax P V)).trans (le_max_right 1 _)
   linarith
 
-theorem c14Lmax_ge (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem c14Lmax_ge (Rq : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     Rq.Lmax P V ≤ c14Lmax Rq P V := by
   unfold c14Lmax
   have := (le_max_right (400 * V) (Rq.Lmax P V)).trans (le_max_right 1 _)
   linarith
 
-theorem c14Lmax_gt_one (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem c14Lmax_gt_one (Rq : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     1 < c14Lmax Rq P V := by
   unfold c14Lmax
   have := le_max_left 1 (max (400 * V) (Rq.Lmax P V))
   linarith
 
-theorem c14Lmax_pos (Rq : C14StagedRequests) (P : C14PreFinal) (V : ℝ) :
+theorem c14Lmax_pos (Rq : C14StagedRequests) (P : C14Pre) (V : ℝ) :
     0 < c14Lmax Rq P V :=
   one_pos.trans (c14Lmax_gt_one Rq P V)
 
-theorem c14_stage_circ_FAM2b (t : C14Tol) {a₂ r : ℝ} (ha₂ : 0 < a₂) (hr : 0 < r)
+theorem c14_stage_circ (t : C14Tol) {a₂ r : ℝ} (ha₂ : 0 < a₂) (hr : 0 < r)
     {Q : ℝ → ℝ → Prop}
     (h : ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧ Q γ β₀) :
     ∃ p : C14PreCirc, p.toC14Tol = t ∧ p.a₂ = a₂ ∧ p.γ ≤ r ∧ Q p.γ p.β₀ := by
@@ -482,7 +482,7 @@ theorem c14_stage_circ_FAM2b (t : C14Tol) {a₂ r : ℝ} (ha₂ : 0 < a₂) (hr 
     β₀_pos := hβ₀
     β₀_le := hβ₀a }, rfl, rfl, min_le_left _ _, hQ⟩
 
-theorem c14_stage_collar_FAM2b (p : C14PreCirc) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
+theorem c14_stage_collar (p : C14PreCirc) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
       ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ Q βc γc σ₀ Δ₀) :
@@ -507,7 +507,7 @@ theorem c14_stage_collar_FAM2b (p : C14PreCirc) {r₁ r₂ : ℝ} (hr₁ : 0 < r
     σ₀_pos := hσ₀
     Δ₀_pos := hΔ₀ }, rfl, min_le_left _ _, min_le_left _ _, hQ⟩
 
-theorem c14_stage_excl_FAM2b (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
+theorem c14_stage_excl (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ p.β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → p.Δ₀ ≤ Δ → Q β₂ Δ) :
     ∃ q : C14PreExcl, q.toC14PreCollar = p ∧ q.β₂ ≤ r ∧
       ∀ Δ : ℝ, 100 / q.β₂ < Δ → q.Δ₀ ≤ Δ → Q q.β₂ Δ := by
@@ -529,7 +529,7 @@ theorem c14_stage_excl_FAM2b (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ 
     rfl, (min_le_right _ _).trans (min_le_left _ _), fun Δ hΔ hΔ₀ => ?_⟩
   exact h _ Δ hβ (min_le_left _ _) hβ1 hΔ hΔ₀
 
-theorem c14_stage_scale_FAM2b (p : C14PreExcl) (r : ℝ) {Q : ℝ → ℝ → ℝ → Prop}
+theorem c14_stage_scale (p : C14PreExcl) (r : ℝ) {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ Δ : ℝ, 100 / p.β₂ < Δ → p.Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧ Q Δ τ₀ bc₀) :
     ∃ q : C14PreScale, q.toC14PreExcl = p ∧ r ≤ q.Δ ∧ Q q.Δ q.τ₀ q.bc₀ := by
@@ -558,7 +558,7 @@ theorem c14_stage_scale_FAM2b (p : C14PreExcl) (r : ℝ) {Q : ℝ → ℝ → �
     τ₀_pos := hτ₀
     bc₀_pos := hbc₀ }, rfl, h3, hQ⟩
 
-theorem c14_tau_sqrt_FAM2b {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ : τ < (ε ^ 2 / 2800) ^ 2) :
+theorem sqrt_lt_of_lt_sq_div {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ : τ < (ε ^ 2 / 2800) ^ 2) :
     140 * Real.sqrt τ < ε ^ 2 / 20 := by
   have h : Real.sqrt τ < ε ^ 2 / 2800 := by
     rw [show ε ^ 2 / 2800 = Real.sqrt ((ε ^ 2 / 2800) ^ 2) by
@@ -566,14 +566,14 @@ theorem c14_tau_sqrt_FAM2b {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ :
     exact Real.sqrt_lt_sqrt hτ0 hτ
   linarith
 
-theorem c14_tau_delta_FAM2b {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
+theorem c14_tau_delta {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
     (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
   have h := (le_div_iff₀ (by positivity)).mp hτ
   nlinarith only [h, hβ₂]
 
-theorem c14_half_FAM2b {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
+theorem c14_half {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
 
-theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : ℝ} (hrσc : 0 < rσc)
+theorem c14_stage_edge (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : ℝ} (hrσc : 0 < rσc)
     (hrε : 0 < rε) (hrμ : 0 < rμ) (hrτ : 0 < rτ) (hrs : 0 < rs) (hrb' : 0 < rb') (hrs' : 0 < rs')
     {Q : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ σc ε μ τ : ℝ, 0 < σc → σc ≤ p.σ₀ → σc < 1 → 0 < ε → ε < 1 / 100 → 0 < μ →
@@ -636,12 +636,12 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
         exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
         ((min_le_right _ _).trans (min_le_left _ _))))
     have hK : 0 < (ε ^ 2 / 2800) ^ 2 := pow_pos (div_pos (pow_pos hε _) (by norm_num)) _
-    exact c14_half_FAM2b hK this
+    exact c14_half hK this
   have hτΔ : 4 * τ * p.Δ < p.β₂ := by
-    refine c14_tau_delta_FAM2b hΔ hβ₂ ?_
+    refine c14_tau_delta hΔ hβ₂ ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
-  have hθ := c14_tau_sqrt_FAM2b hε hτ.le hτε
+  have hθ := sqrt_lt_of_lt_sq_div hε hτ.le hτε
   let b' : ℝ := min rb' (min (1 / (2 * (1000000 * p.Δ)))
     (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
   have hb' : 0 < b' :=
@@ -649,13 +649,13 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
       (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
   have hb'R : b' ≤ rb' := by exact min_le_left _ _
   have hb'D : b' < 1 / (1000000 * p.Δ) := by
-    refine c14_half_lt_FAM one_pos (by positivity) ?_
+    refine c14_half_lt one_pos (by positivity) ?_
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hb'E : b' < τ * p.Δ / 1000000000 := by
-    refine c14_half_lt_FAM (by positivity) (by norm_num) ?_
+    refine c14_half_lt (by positivity) (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hb'8 : b' < 1 / 10 ^ 8 := by
-    refine c14_half_lt_FAM one_pos (by norm_num) ?_
+    refine c14_half_lt one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   let s' : ℝ := min rs' (min (1 / (2 * (1000000 * p.Δ)))
     (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
@@ -664,29 +664,29 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
       (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
   have hs'R : s' ≤ rs' := by exact min_le_left _ _
   have hs'D : s' < 1 / (1000000 * p.Δ) := by
-    refine c14_half_lt_FAM one_pos (by positivity) ?_
+    refine c14_half_lt one_pos (by positivity) ?_
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hs'E : s' < τ * p.Δ / 1000000000 := by
-    refine c14_half_lt_FAM (by positivity) (by norm_num) ?_
+    refine c14_half_lt (by positivity) (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hs'8 : s' < 1 / 10 ^ 8 := by
-    refine c14_half_lt_FAM one_pos (by norm_num) ?_
+    refine c14_half_lt one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   let s : ℝ := min rs (min (min b' s' / (2 * 100000)) (1 / (2 * 10 ^ 6)))
   have hs : 0 < s :=
     lt_min hrs (lt_min (div_pos (lt_min hb' hs') (by norm_num)) (by norm_num))
   have hsR : s ≤ rs := by exact min_le_left _ _
   have hs6 : s < 1 / 10 ^ 6 := by
-    refine c14_half_lt_FAM one_pos (by norm_num) ?_
+    refine c14_half_lt one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans (min_le_right _ _)
   have hs1 : s < 1 / 100 := hs6.trans (by norm_num)
   have hsm : s ≤ min b' s' / (2 * 100000) := by
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hsb' : s < b' / 100000 :=
-    c14_half_lt_FAM hb' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_left _ _)
+    c14_half_lt hb' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_left _ _)
       (by norm_num)))
   have hss' : s < s' / 100000 :=
-    c14_half_lt_FAM hs' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_right _ _)
+    c14_half_lt hs' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_right _ _)
       (by norm_num)))
   obtain ⟨a₀, b₁, ha₀, hb₁, hQ⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ6 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hs1 hsb' hss' hb'D hs'D hb'E hs'E
@@ -745,7 +745,7 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
     hQ _ hσ ((min_le_left _ _).trans (min_le_left _ _))
       ((min_le_left _ _).trans (min_le_right _ _)) (min_le_right _ _)⟩
 
-theorem c14_staged_budget_FAM2b {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε < γc / 8000)
+theorem c14_staged_budget {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε < γc / 8000)
     (hΔ : 504000 * (4000 / γc) ^ 2 < Δ) (hΛ : Λ < γc / (1200000 * Δ)) (hτ0 : 0 ≤ τ)
     (hτ : τ < (γc / 4000) ^ 2 / 3780) :
     2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 := by
@@ -765,7 +765,7 @@ theorem c14_staged_budget_FAM2b {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : 
     nlinarith only [hdiv]
   nlinarith only [hε, h4, h3, hγc]
 
-theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
+theorem c14_stage_lip (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ Λ : ℝ, 0 < Λ → p.Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * p.Δ) →
         100 * p.Δ * Λ ≤ 1 / 1000000 →
         2 * p.ε + 300 * p.Δ * Λ + Real.sqrt (504000 / p.Δ + 3780 * p.τ) < p.γc / 1000 →
@@ -804,9 +804,9 @@ theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ →
   have hc2 : Λ < 1 / (1000000 * p.Δ) :=
     hΛ12.trans_lt (div_lt_div_of_pos_left one_pos (by positivity) (by nlinarith only [hΔ]))
   have hc3 : 100 * p.Δ * Λ ≤ 1 / 1000000 := by nlinarith only [hΔΛ]
-  have hroot : Λ < p.γc / (1200000 * p.Δ) := c14_half_lt_FAM hγc (by positivity) hΛγ
-  have hbudget := c14_staged_budget_FAM2b hγc p.ε_root p.Δ_root hroot p.τ_pos.le p.τ_root
-  have hc5 : Λ < p.s' / (100000000 * p.Δ ^ 2) := c14_half_lt_FAM hs'p (by positivity) hΛs
+  have hroot : Λ < p.γc / (1200000 * p.Δ) := c14_half_lt hγc (by positivity) hΛγ
+  have hbudget := c14_staged_budget hγc p.ε_root p.Δ_root hroot p.τ_pos.le p.τ_root
+  have hc5 : Λ < p.s' / (100000000 * p.Δ ^ 2) := c14_half_lt hs'p (by positivity) hΛs
   have hc6 : 100 * p.Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
   have hL : 1000000 * p.Δ * Λ < 1 / 100000 := by nlinarith only [hΔΛ]
   have h8 : 100 * p.Δ * Λ < 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
@@ -838,7 +838,7 @@ theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ →
     ΔΛ_lt_one := hone
     w₀_pos := hw₀ }, rfl, hΛR, hQ⟩
 
-theorem c14_stage_vol_FAM2b (p : C14PreLip) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
+theorem c14_stage_vol (p : C14PreLip) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ w : ℝ, 0 < w → w < p.w₀ → w < 4 * Real.pi / 3 → ∃ bd₀ : ℝ, 0 < bd₀ ∧ Q w bd₀) :
     ∃ q : C14PreVol, q.toC14PreLip = p ∧ q.w ≤ r ∧ Q q.w q.bd₀ := by
   have hw₀ := p.w₀_pos
@@ -857,7 +857,7 @@ theorem c14_stage_vol_FAM2b (p : C14PreLip) {r : ℝ} (hr : 0 < r) {Q : ℝ → 
     w_lt_pi := hwπ
     bd₀_pos := hbd₀ }, rfl, min_le_left _ _, hQ⟩
 
-theorem c14_stage_split_FAM2b (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ → Prop}
+theorem c14_stage_split (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ → Prop}
     (h : ∀ b : ℝ, 0 < b → b < p.s / 100000 → b < p.bc₀ → b < p.b₁ → 100 * p.Δ < b⁻¹ →
       b < p.bd₀ → Q b) :
     ∃ q : C14PreSplit, q.toC14PreVol = p ∧ q.b ≤ r ∧ Q q.b := by
@@ -872,28 +872,28 @@ theorem c14_stage_split_FAM2b (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ �
   have hb : 0 < b := by rw [hbd]; positivity
   have hbR : b ≤ r := by rw [hbd]; exact min_le_left _ _
   have hbs : b < p.s / 100000 := by
-    refine c14_half_lt_FAM hs (by norm_num) ?_
+    refine c14_half_lt hs (by norm_num) ?_
     rw [hbd]; exact (min_le_right _ _).trans (min_le_left _ _)
   have hbc : b < p.bc₀ := by
-    refine c14_half_FAM2b hbc₀ ?_
+    refine c14_half hbc₀ ?_
     rw [hbd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbb₁ : b < p.b₁ := by
-    refine c14_half_FAM2b hb₁ ?_
+    refine c14_half hb₁ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_left _ _)))
   have hbbd : b < p.bd₀ := by
-    refine c14_half_FAM2b hbd₀ ?_
+    refine c14_half hbd₀ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_left _ _))))
   have hinv : 100 * p.Δ < b⁻¹ := by
-    refine c14_b_inv_FAM hb hΔ ?_
+    refine c14_b_inv hb hΔ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))
   have hb6 : b < 1 / 10 ^ 6 := by
-    refine c14_half_lt_FAM one_pos (by norm_num) ?_
+    refine c14_half_lt one_pos (by norm_num) ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))))
@@ -908,7 +908,7 @@ theorem c14_stage_split_FAM2b (p : C14PreVol) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     b_lt_bd₀ := hbbd
     b_lt6 := hb6 }, rfl, hbR, h b hb hbs hbc hbb₁ hinv hbbd⟩
 
-theorem c14_stage_slim_FAM2b (p : C14PreSplit) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
+theorem c14_stage_slim (p : C14PreSplit) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧ Q σs vs b₀) :
     ∃ q : C14PreSlim, q.toC14PreSplit = p ∧ q.σs ≤ r₁ ∧ q.vs ≤ r₂ ∧ Q q.σs q.vs q.b₀ := by
@@ -924,7 +924,7 @@ theorem c14_stage_slim_FAM2b (p : C14PreSplit) {r₁ r₂ : ℝ} (hr₁ : 0 < r�
     vs_pos := hr₂
     b₀_pos := hb₀ }, rfl, min_le_left _ _, le_rfl, hQ⟩
 
-theorem c14_stage_beta_FAM2b (p : C14PreSlim) {rζ rβ : ℝ} (hrζ : 0 < rζ) (hrβ : 0 < rβ)
+theorem c14_stage_beta (p : C14PreSlim) {rζ rβ : ℝ} (hrζ : 0 < rζ) (hrβ : 0 < rβ)
     {Q : (ℕ → ℝ) → ℝ → ℝ → Prop}
     (h : ∀ β : ℕ → ℝ, β 2 = p.β₂ → 0 < β 1 → β 1 < p.b₀ → β 1 < 1 →
         β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
@@ -965,7 +965,7 @@ theorem c14_stage_beta_FAM2b (p : C14PreSlim) {rζ rβ : ℝ} (hrζ : 0 < rζ) (
     β_three := hβ3
     β₁_lt_ζ := h3 }, rfl, hζR, h5, fun cap hcap => hQ ζ cap h3 hζ1 hcap⟩
 
-theorem c14_stage_zero_FAM2b (p : C14PreBeta) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → ℝ → Prop}
+theorem c14_stage_zero (p : C14PreBeta) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → ℝ → Prop}
     (h : ∀ cap : ℝ, 0 < cap → ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧
       0 < Λ' ∧ Q εr δ' Λ') :
     ∃ q : C14PreZero, q.toC14PreBeta = p ∧ q.cap ≤ r ∧ Q q.εr q.δ' q.Λz := by
@@ -985,10 +985,10 @@ theorem c14_stage_zero_FAM2b (p : C14PreBeta) {r : ℝ} (hr : 0 < r) {Q : ℝ �
     δ'_pos := hδ'
     Λz_pos := hΛz }, rfl, min_le_left _ _, hQ⟩
 
-theorem c14_stage_final_FAM2b (p : C14PreZero) (rT : ℝ) {re : ℝ} (hre : 0 < re)
+theorem c14_stage (p : C14PreZero) (rT : ℝ) {re : ℝ} (hre : 0 < re)
     {Q : ℝ → ℝ → Prop}
     (h : ∀ T : ℝ, 0 < T → 20 * p.Λz ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 → Q T e) :
-    ∃ q : C14PreFinal, q.toC14PreZero = p ∧ rT ≤ q.T ∧ q.e ≤ re ∧ Q q.T q.e := by
+    ∃ q : C14Pre, q.toC14PreZero = p ∧ rT ≤ q.T ∧ q.e ≤ re ∧ Q q.T q.e := by
   have hΛz := p.Λz_pos
   obtain ⟨T, hTd⟩ : ∃ T : ℝ, T = max (max (20 * p.Λz) rT) (1600 * (1000000 * p.Δ)) := ⟨_, rfl⟩
   have hTΛ : 20 * p.Λz ≤ T := by rw [hTd]; exact (le_max_left _ _).trans (le_max_left _ _)
@@ -1009,118 +1009,16 @@ theorem c14_stage_final_FAM2b (p : C14PreZero) (rT : ℝ) {re : ℝ} (hre : 0 < 
     e_lt := he1
     e_lt3 := he3 }, rfl, hTR, min_le_left _ _, h T hT hTΛ _ he he1⟩
 
-theorem C14PreFinal.cgp01_numerics_FAM2b (P : C14PreFinal) :
+theorem C14Pre.numerics (P : C14Pre) :
     0 ≤ P.Λ ∧ 0 < P.Δ ∧ P.μ ≤ 1 / 100 ∧ P.τ ≤ 1 / 100 ∧ 100 * P.Δ * P.Λ ≤ 1 / 100 ∧
       P.e ≤ 1 / 8 := by
   refine ⟨P.Λ_pos.le, by linarith [P.Δ_gt6], P.μ_le.trans (by norm_num),
     P.τ_le30.trans (by norm_num), P.Λ_c3.trans (by norm_num), ?_⟩
   linarith [P.e_lt]
 
-theorem C14PreFinal.gram_numerics_FAM2b (P : C14PreFinal) :
+theorem C14Pre.gram_numerics (P : C14Pre) :
     0 < P.γT ∧ P.γT ≤ 1 ∧ P.γ ≤ P.γT / 20 ∧ P.β 2 ≤ 1 / 10000000 ∧ P.β 2 ≤ P.γT / 20 := by
   rw [P.β_two]
   exact ⟨P.γT_pos, P.γT_le, P.γ_le_γT, P.β₂_le7, P.β₂_le_γT⟩
-
-theorem exists_c14_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
-    (Rq : C14StagedRequests) :
-    ∃ P : C14PreFinal, P.toC14Tol = t ∧ Rq.Meets P ∧
-      ∀ (X : ℕ → Type) [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
-        [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
-        (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
-        (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-        (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
-        (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
-          ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
-            curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
-        (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
-      ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
-        400 * V < c14Lmax Rq P V ∧ Rq.Lmax P V ≤ c14Lmax Rq P V ∧
-        ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p P.w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3))) ∧
-        Nonempty (LocalChartPacketsC14 (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
-          P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc (c14Lmax Rq P V) P.τ P.γ δ P.εr
-          P.e P.T V P.vs P.ζ P.Λz) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartPacketsC14 K hK A hA
-  obtain ⟨p1, hp1t, hp1a, h1γ, h⟩ := c14_stage_circ_FAM2b t ha₂ (Rq.γ_pos t) h
-  rw [← hp1a] at h
-  obtain ⟨p2, hp2, h2βc, h2γc, h⟩ := c14_stage_collar_FAM2b p1 (Rq.βc_pos p1) (Rq.γc_pos p1) h
-  rw [← hp2] at h
-  obtain ⟨p3, hp3, h3β₂, h⟩ := c14_stage_excl_FAM2b p2 (Rq.β₂_pos p2) h
-  rw [← hp3] at h
-  obtain ⟨p4, hp4, h4Δ, h⟩ := c14_stage_scale_FAM2b p3 (Rq.Δ p3) h
-  rw [← hp4] at h
-  obtain ⟨p5, hp5, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h⟩ := c14_stage_edge_FAM2b p4
-    (Rq.σc_pos p4) (Rq.ε_pos p4) (Rq.μ_pos p4) (Rq.τ_pos p4) (Rq.s_pos p4) (Rq.b'_pos p4)
-    (Rq.s'_pos p4) h
-  rw [← hp5] at h
-  obtain ⟨p6, hp6, h6Λ, h⟩ := c14_stage_lip_FAM2b p5 (Rq.Λ_pos p5) h
-  rw [← hp6] at h
-  obtain ⟨p7, hp7, h7w, h⟩ := c14_stage_vol_FAM2b p6 (Rq.w_pos p6) h
-  rw [← hp7] at h
-  obtain ⟨p8, hp8, h8b, h⟩ := c14_stage_split_FAM2b p7 (Rq.b_pos p7) h
-  rw [← hp8] at h
-  obtain ⟨p9, hp9, h9σs, h9vs, h⟩ := c14_stage_slim_FAM2b p8 (Rq.σs_pos p8) (Rq.vs_pos p8) h
-  rw [← hp9] at h
-  obtain ⟨p10, hp10, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9 (Rq.ζ_pos p9) (Rq.β₁_pos p9) h
-  rw [← hp10] at h
-  obtain ⟨p11, hp11, h11cap, h⟩ := c14_stage_zero_FAM2b p10 (Rq.cap_pos p10) h
-  rw [← hp11] at h
-  obtain ⟨P, hp12, h12T, h12e, h⟩ := c14_stage_final_FAM2b p11 (Rq.T p11) (Rq.e_pos p11) h
-  rw [← hp12] at h
-  have hpre10 : P.toC14PreBeta = p10 :=
-    (congrArg C14PreZero.toC14PreBeta hp12).trans hp11
-  have hpre9 : P.toC14PreSlim = p9 :=
-    (congrArg C14PreBeta.toC14PreSlim hpre10).trans hp10
-  have hpre8 : P.toC14PreSplit = p8 :=
-    (congrArg C14PreSlim.toC14PreSplit hpre9).trans hp9
-  have hpre7 : P.toC14PreVol = p7 :=
-    (congrArg C14PreSplit.toC14PreVol hpre8).trans hp8
-  have hpre6 : P.toC14PreLip = p6 :=
-    (congrArg C14PreVol.toC14PreLip hpre7).trans hp7
-  have hpre5 : P.toC14PreEdge = p5 :=
-    (congrArg C14PreLip.toC14PreEdge hpre6).trans hp6
-  have hpre4 : P.toC14PreScale = p4 :=
-    (congrArg C14PreEdge.toC14PreScale hpre5).trans hp5
-  have hpre3 : P.toC14PreExcl = p3 :=
-    (congrArg C14PreScale.toC14PreExcl hpre4).trans hp4
-  have hpre2 : P.toC14PreCollar = p2 :=
-    (congrArg C14PreExcl.toC14PreCollar hpre3).trans hp3
-  have hpre1 : P.toC14PreCirc = p1 :=
-    (congrArg C14PreCollar.toC14PreCirc hpre2).trans hp2
-  have hpre0 : P.toC14Tol = t :=
-    (congrArg C14PreCirc.toC14Tol hpre1).trans hp1t
-  refine ⟨P, hpre0, ⟨
-    by simpa only [← hpre0, ← hpre1] using h1γ,
-    by simpa only [← hpre1, ← hpre2] using h2γc,
-    by simpa only [← hpre1, ← hpre2] using h2βc,
-    by simpa only [← hpre2, ← hpre3] using h3β₂,
-    by simpa only [← hpre3, ← hpre4] using h4Δ,
-    by simpa only [← hpre4, ← hpre5] using h5σc,
-    by simpa only [← hpre4, ← hpre5] using h5ε,
-    by simpa only [← hpre4, ← hpre5] using h5μ,
-    by simpa only [← hpre4, ← hpre5] using h5τ,
-    by simpa only [← hpre4, ← hpre5] using h5s,
-    by simpa only [← hpre4, ← hpre5] using h5b',
-    by simpa only [← hpre4, ← hpre5] using h5s',
-    by simpa only [← hpre5, ← hpre6] using h6Λ,
-    by simpa only [← hpre6, ← hpre7] using h7w,
-    by simpa only [← hpre7, ← hpre8] using h8b,
-    by simpa only [← hpre8, ← hpre9] using h9σs,
-    by simpa only [← hpre8, ← hpre9] using h9vs,
-    by simpa only [← hpre9, ← hpre10] using h10ζ,
-    by simpa only [← hpre9, ← hpre10] using h10β,
-    by simpa only [← hpre10, ← hp12] using h11cap,
-    by simpa only [← hp12] using h12T,
-    by simpa only [← hp12] using h12e⟩, ?_⟩
-  intro X _ _ _ _ g hmetric α hα hstand hder hor
-  obtain ⟨V, hTV, δ, hδ, hδδ', hV⟩ := h X g hmetric α hα hstand hder hor
-  exact ⟨V, hTV, δ, hδ, hδδ', c14Lmax_gt Rq P V, c14Lmax_ge Rq P V,
-    hV _ (c14Lmax_pos Rq P V)⟩
 
 end DifferentialGeometry.Geometry.Collapse

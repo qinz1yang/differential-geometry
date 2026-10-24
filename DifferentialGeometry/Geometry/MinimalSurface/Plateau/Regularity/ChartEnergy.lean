@@ -96,7 +96,7 @@ theorem exists_chart_weak_energy_decay_of_exponent_lt_two
   let En := fun s => ∑ k, ∫ x in Metric.ball b s, ‖(hz k).weakGrad x‖ ^ 2
   have hstep (s : ℝ) (hs : 0 < s) (hsR : s ≤ R) : En (θ * s) ≤ θ ^ q * En s := by
     have hsB : Metric.ball b s ⊆ Metric.ball x₀ ρ :=
-      (Metric.ball_subset_ball hsR).trans hball
+      (_root_.Metric.ball_subset_ball hsR).trans hball
     obtain ⟨h, hh, _, hEuler, herr⟩ := happ b s hs (by linarith) hsB
     let hzs (k : Fin (Module.finrank ℝ E)) :=
       DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hsB (hz k)
@@ -221,9 +221,9 @@ theorem exists_chart_weak_gradient_power_bound_of_exponent_lt_two
     intro s hs t ht hst
     apply Finset.sum_le_sum
     intro k hk
-    exact setIntegral_mono_set ((hI k).mono_set ((Metric.ball_subset_ball ht.2).trans hball))
+    exact setIntegral_mono_set ((hI k).mono_set ((_root_.Metric.ball_subset_ball ht.2).trans hball))
       (Eventually.of_forall fun x => sq_nonneg _)
-      (Eventually.of_forall (Metric.ball_subset_ball hst))
+      (Eventually.of_forall (_root_.Metric.ball_subset_ball hst))
   have hEM : En η ≤ M := Finset.sum_le_sum fun k _ =>
     setIntegral_mono_set (hI k) (Eventually.of_forall fun x => sq_nonneg _)
       (Eventually.of_forall hball)

@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.FixedPoints
+import Mathlib.Analysis.Complex.Trigonometric
 
 noncomputable section
 
@@ -131,7 +132,7 @@ theorem rayTo_boundaryPairPoint_val (ξ η : BoundaryH n) (hne : ξ ≠ η) (t :
   have hplus : Real.exp t = Real.cosh t + Real.sinh t := by
     rw [Real.cosh_eq, Real.sinh_eq]
     ring
-  have hminus : Real.exp (-t) = Real.cosh t - Real.sinh t := (cosh_sub_sinh t).symm
+  have hminus : Real.exp (-t) = Real.cosh t - Real.sinh t := (Real.cosh_sub_sinh t).symm
   rw [hplus, hminus]
   change Real.cosh t • ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val + η.val)) +
     Real.sinh t • ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val - η.val)) = _

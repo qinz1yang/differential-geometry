@@ -41,35 +41,35 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def tcpEdgeActual_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeInput (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
     EuclideanSpace ℝ (Option Se) :=
-  WithLp.toLp 2 (fun o => Option.elim o (τ y) fun k => L.edgeB.coord_BAUGA k.1.1 y)
+  WithLp.toLp 2 (fun o => Option.elim o (τ y) fun k => L.edgeB.coord k.1.1 y)
 
 theorem tcpEdgeActual_some_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) (k : Se) :
-    tcpEdgeActual_BAUGP L Se τ y (some k) = L.edgeB.coord_BAUGA k.1.1 y :=
+    edgeInput L Se τ y (some k) = L.edgeB.coord k.1.1 y :=
   rfl
 
 theorem tcpEdgeActual_none_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
-    tcpEdgeActual_BAUGP L Se τ y none = τ y :=
+    edgeInput L Se τ y none = τ y :=
   rfl
 
-def tcpEdgeLinear_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
+    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
-def tcpEdgeOffset_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeOffset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (c1 : CGPTag_BAUGP L Z → ℝ) (cτ : ℝ) :
+    (Se : Finset L.edgeB.finite_centres.toFinset) (c1 : BlockTag L Z → ℝ) (cτ : ℝ) :
     EuclideanSpace ℝ (Option Se) :=
   WithLp.toLp 2 (fun q : Option Se => Option.elim q cτ fun j : Se => c1 (.inr (.inr (.inl j.1))))
 
@@ -79,37 +79,37 @@ theorem edge_block_eq_network_KA7_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
     (j : L.edgeB.finite_centres.toFinset) (hj : j ∈ Se)
-    (hy : L.edgeB.cutoff_BAUGA j.1 y =
-      edgeCoordinateProfile (L.edgeB.coord_BAUGA j.1 y / Δ) * edgeHeightProfile (τ y / Δ)) :
-    cgpGlobalMap_BAUGP L Z y (.inr (.inr (.inl j))) =
-      ρ i • blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeActual_BAUGP L Se τ y)
+    (hy : L.edgeB.cutoff j.1 y =
+      edgeCoordinateProfile (L.edgeB.coord j.1 y / Δ) * edgeHeightProfile (τ y / Δ)) :
+    globalBlockMap L Z y (.inr (.inr (.inl j))) =
+      ρ i • blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (edgeInput L Se τ y)
         (some ⟨j, hj⟩)) := by
   have hri := hρ i
-  set φ := edgeCoordinateProfile (L.edgeB.coord_BAUGA j.1 y / Δ) * edgeHeightProfile (τ y / Δ) with
+  set φ := edgeCoordinateProfile (L.edgeB.coord j.1 y / Δ) * edgeHeightProfile (τ y / Δ) with
       hφ
-  change WithLp.toLp 2 ((ρ j.1 * L.edgeB.cutoff_BAUGA j.1 y) • planeAxis (L.edgeB.coord_BAUGA j.1
+  change WithLp.toLp 2 ((ρ j.1 * L.edgeB.cutoff j.1 y) • planeAxis (L.edgeB.coord j.1
       y),
-    ρ j.1 * L.edgeB.cutoff_BAUGA j.1 y) = _
-  rw [hy, tcpNetwork_some_apply_KA7, tcpEdgeActual_some_BAUGP, tcpEdgeActual_none_BAUGP,
-    scalar_block_eq_KA6 (ρ i) (ρ j.1) φ (L.edgeB.coord_BAUGA j.1 y) hri.ne']
+    ρ j.1 * L.edgeB.cutoff j.1 y) = _
+  rw [hy, tcpNetwork_some_apply, tcpEdgeActual_some_BAUGP, tcpEdgeActual_none_BAUGP,
+    scalar_block_eq (ρ i) (ρ j.1) φ (L.edgeB.coord j.1 y) hri.ne']
   congr 2
   rw [← div_eq_inv_mul, ← div_eq_inv_mul]
-  change WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edgeB.coord_BAUGA j.1 y), ρ j.1 / ρ i * φ) =
-    WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edgeB.coord_BAUGA j.1 y), φ * (ρ j.1 / ρ i))
+  change WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edgeB.coord j.1 y), ρ j.1 / ρ i * φ) =
+    WithLp.toLp 2 (φ * (ρ j.1 / ρ i * L.edgeB.coord j.1 y), φ * (ρ j.1 / ρ i))
   rw [mul_comm (ρ j.1 / ρ i) φ]
 
 theorem cgpEdgeSum_eq_network_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {y : X}
-    (hcut : ∀ k ∈ Se, L.edgeB.cutoff_BAUGA k.1 y =
-      edgeCoordinateProfile (L.edgeB.coord_BAUGA k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
-    (hoff : ∀ k ∉ Se, L.edgeB.cutoff_BAUGA k.1 y = 0) :
-    cgpEdgeSum_BAUGP L y = ∑ k : Se, edgeCoordinateProfile (Δ⁻¹ * tcpEdgeActual_BAUGP L Se τ y
+    (hcut : ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
+      edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
+    (hoff : ∀ k ∉ Se, L.edgeB.cutoff k.1 y = 0) :
+    edgeCutoffSum L y = ∑ k : Se, edgeCoordinateProfile (Δ⁻¹ * edgeInput L Se τ y
         (some k)) *
-      edgeHeightProfile (Δ⁻¹ * tcpEdgeActual_BAUGP L Se τ y none) := by
+      edgeHeightProfile (Δ⁻¹ * edgeInput L Se τ y none) := by
   classical
-  unfold cgpEdgeSum_BAUGP
+  unfold edgeCutoffSum
   rw [← Finset.sum_subset (Finset.subset_univ Se) (fun k _ hk => hoff k hk)]
   rw [← Finset.sum_coe_sort Se]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -121,36 +121,36 @@ theorem edgeMarker_block_eq_network_KA7_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
-    (hcut : ∀ k ∈ Se, L.edgeB.cutoff_BAUGA k.1 y =
-      edgeCoordinateProfile (L.edgeB.coord_BAUGA k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
-    (hoff : ∀ k ∉ Se, L.edgeB.cutoff_BAUGA k.1 y = 0)
-    (hτ : τ y = cgpHeight_BAUGP L y ∨ (τ y = 0 ∧ cgpEdgeMarker_BAUGP L y = 0)) :
-    cgpGlobalMap_BAUGP L Z y (cgpEdgeTag_BAUGP L Z) =
-      (ρ i * (ρ y / ρ i)) • blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
-        (tcpEdgeActual_BAUGP L Se τ y) none) := by
+    (hcut : ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
+      edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
+    (hoff : ∀ k ∉ Se, L.edgeB.cutoff k.1 y = 0)
+    (hτ : τ y = edgeHeight L y ∨ (τ y = 0 ∧ edgeMarker L y = 0)) :
+    globalBlockMap L Z y (cgpEdgeTag_BAUGP L Z) =
+      (ρ i * (ρ y / ρ i)) • blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+        (edgeInput L Se τ y) none) := by
   have hri := hρ i
   have hR : ρ i * (ρ y / ρ i) = ρ y := by field_simp
-  rw [hR, tcpNetwork_none_apply_KA7, tcpEdgeActual_none_BAUGP]
+  rw [hR, tcpNetwork_none_apply, tcpEdgeActual_none_BAUGP]
   set z := cgpEdgeH (Δ⁻¹ * τ y) * edgeSumProfile (∑ k : Se,
-    edgeCoordinateProfile (Δ⁻¹ * tcpEdgeActual_BAUGP L Se τ y (some k)) *
+    edgeCoordinateProfile (Δ⁻¹ * edgeInput L Se τ y (some k)) *
       edgeHeightProfile (Δ⁻¹ * τ y)) with hz
   have hsm : ∀ (c : ℝ) (u : ℝ²) (t : ℝ),
       c • (WithLp.toLp 2 (u, t) : WithLp 2 (ℝ² × ℝ)) = WithLp.toLp 2 (c • u, c * t) :=
     fun c u t => rfl
-  have hrhs : ρ y • blockLift_KC3 (z • WithLp.toLp 2 (1 * τ y, (1 : ℝ))) =
+  have hrhs : ρ y • blockLift (z • WithLp.toLp 2 (1 * τ y, (1 : ℝ))) =
       WithLp.toLp 2 ((ρ y * z) • planeAxis (τ y), ρ y * z) := by
-    change ρ y • blockLift_KC3 (WithLp.toLp 2 (z * (1 * τ y), z * 1)) = _
-    rw [blockLift_apply_KC3, hsm, planeAxis_apply, planeAxis_apply]
+    change ρ y • blockLift (WithLp.toLp 2 (z * (1 * τ y), z * 1)) = _
+    rw [blockLift_apply, hsm, planeAxis_apply, planeAxis_apply]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, smul_smul]
     ring_nf
   rw [hrhs]
-  change WithLp.toLp 2 ((ρ y * cgpEdgeMarker_BAUGP L y) • planeAxis (cgpHeight_BAUGP L y),
-    ρ y * cgpEdgeMarker_BAUGP L y) = _
+  change WithLp.toLp 2 ((ρ y * edgeMarker L y) • planeAxis (edgeHeight L y),
+    ρ y * edgeMarker L y) = _
   rcases hτ with hτ | ⟨hτ0, hm⟩
-  · have hmz : cgpEdgeMarker_BAUGP L y = z := by
-      rw [cgpEdgeMarker_BAUGP, hz, cgpEdgeSum_eq_network_KA7_BAUGP L Se τ hcut hoff,
+  · have hmz : edgeMarker L y = z := by
+      rw [edgeMarker, hz, cgpEdgeSum_eq_network_KA7_BAUGP L Se τ hcut hoff,
           tcpEdgeActual_none_BAUGP,
-        edgeSumProfile_eq_cfsRamp_KA7, ← hτ, div_eq_inv_mul]
+        edgeSumProfile_eq_cfsRamp, ← hτ, div_eq_inv_mul]
     rw [hmz, hτ]
   · have hz0 : z = 0 := by
       rw [hz, hτ0, mul_zero, cgpEdgeH_eq_zero_of_le (by norm_num), zero_mul]
@@ -160,11 +160,11 @@ theorem mvfderiv_tcpEdgeActual_apply_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {x : X}
-    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdgeActual_BAUGP L Se
+    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
     (w : TangentSpace 𝓘(ℝ, E3) x) (q : Option Se) :
-    mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w q =
-      mvfderiv 𝓘(ℝ, E3) (fun y => tcpEdgeActual_BAUGP L Se τ y q) x w := by
+    mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w q =
+      mvfderiv 𝓘(ℝ, E3) (fun y => edgeInput L Se τ y q) x w := by
   have h := mvfderiv_comp_hasFDerivAt hV
     ((EuclideanSpace.proj q : EuclideanSpace ℝ (Option Se) →L[ℝ] ℝ).hasFDerivAt) w
   exact h.symm
@@ -174,10 +174,10 @@ theorem contMDiffAt_tcpEdgeActual_KA7_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {x : X}
     (hτ : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ τ x)
-    (hc : ∀ k ∈ Se, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.edgeB.coord_BAUGA k.1) x) :
-    ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) ∞ (tcpEdgeActual_BAUGP L Se τ) x := by
+    (hc : ∀ k ∈ Se, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.edgeB.coord k.1) x) :
+    ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) ∞ (edgeInput L Se τ) x := by
   have hpi : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, Option Se → ℝ) ∞
-      (fun y => fun q : Option Se => Option.elim q (τ y) fun k => L.edgeB.coord_BAUGA k.1.1 y)
+      (fun y => fun q : Option Se => Option.elim q (τ y) fun k => L.edgeB.coord k.1.1 y)
           x := by
     rw [contMDiffAt_pi_space]
     intro q
@@ -218,12 +218,12 @@ private theorem tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
     have h := norm_tcpEdgeRows_le A (by norm_num) hrows
     rwa [hcard] at h
   refine ⟨?_, fun w => ?_, fun w => ?_⟩
-  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option ι => ℝ)
+  · have h := norm_le_of_active_blocks (V := fun _ : Option ι => ℝ)
       (u - (tcpEdgeRows A a + c)) Finset.univ hθ (fun q _ => by
         rw [PiLp.sub_apply, PiLp.add_apply, tcpEdgeRows_apply, Real.norm_eq_abs]
         exact hval q) (fun q hq => (hq (Finset.mem_univ q)).elim)
     rwa [hcardU] at h
-  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option ι => ℝ)
+  · have h := norm_le_of_active_blocks (V := fun _ : Option ι => ℝ)
       (du w - tcpEdgeRows A (da w)) Finset.univ (mul_nonneg hθ (hν w))
       (fun q _ => by
         rw [PiLp.sub_apply, tcpEdgeRows_apply, Real.norm_eq_abs]
@@ -241,36 +241,36 @@ theorem tcp_edgeActual_compare_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) {x : X} (η : X → ℝ²)
+    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) {x : X} (η : X → ℝ²)
     (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) (hν : ∀ w, 0 ≤ ν w) {θ : ℝ} (hθ : 0 ≤ θ)
-    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdgeActual_BAUGP L Se
+    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
-    (hk : ∀ k : Se, |L.edgeB.coord_BAUGA k.1.1 x - (A1 (.inr (.inr (.inl k.1))) (η x) +
+    (hk : ∀ k : Se, |L.edgeB.coord k.1.1 x - (A1 (.inr (.inr (.inl k.1))) (η x) +
         c1 (.inr (.inr (.inl k.1))))| ≤ θ ∧
-      ∀ w, |mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA k.1.1) x w -
+      ∀ w, |mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord k.1.1) x w -
         A1 (.inr (.inr (.inl k.1))) (mvfderiv 𝓘(ℝ, E3) η x w)| ≤ θ * ν w)
     (hτ : |τ x - (Bτ (η x) + cτ)| ≤ θ ∧
       ∀ w, |mvfderiv 𝓘(ℝ, E3) τ x w - Bτ (mvfderiv 𝓘(ℝ, E3) η x w)| ≤ θ * ν w)
     (hrows : ∀ k : Se, ‖A1 (.inr (.inr (.inl k.1)))‖ ≤ 2) (hB : ‖Bτ‖ ≤ 2)
     (hη : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) η x w‖ ≤ 2 * ν w) :
-    ‖tcpEdgeActual_BAUGP L Se τ x -
-        (tcpEdgeLinear_BAUGP L Z Se A1 Bτ (η x) + tcpEdgeOffset_BAUGP L Z Se c1 cτ)‖ ≤
+    ‖edgeInput L Se τ x -
+        (edgeLinear L Z Se A1 Bτ (η x) + edgeOffset L Z Se c1 cτ)‖ ≤
         Real.sqrt ((Se.card : ℝ) + 1) * θ ∧
-      (∀ w, ‖mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w -
-        tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+      (∀ w, ‖mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w -
+        edgeLinear L Z Se A1 Bτ
           (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ Real.sqrt ((Se.card : ℝ) + 1) * θ * ν w) ∧
-      ∀ w, ‖tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+      ∀ w, ‖edgeLinear L Z Se A1 Bτ
           (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ 4 * Real.sqrt ((Se.card : ℝ) + 1) * ν w := by
   classical
   have hcard : (Fintype.card (Option Se) : ℝ) = (Se.card : ℝ) + 1 := by
     rw [Fintype.card_option, Fintype.card_coe, Nat.cast_add, Nat.cast_one]
   refine tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
-    (tcpEdgeActual_BAUGP L Se τ x)
-    (fun w => mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w)
+    (edgeInput L Se τ x)
+    (fun w => mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w)
     (η x) (fun w => mvfderiv 𝓘(ℝ, E3) η x w)
     (fun q : Option Se => Option.elim q Bτ fun k : Se => A1 (.inr (.inr (.inl k.1))))
-    (tcpEdgeOffset_BAUGP L Z Se c1 cτ) ν hν hθ hcard ?_ ?_ ?_ hη
+    (edgeOffset L Z Se c1 cτ) ν hν hθ hcard ?_ ?_ ?_ hη
   · intro q
     cases q with
     | none => exact hτ.1
@@ -327,28 +327,28 @@ theorem tg_edge_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) {i x : X}
+    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))
-    (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edgeB.cutoff_BAUGA k.1 y =
-      edgeCoordinateProfile (L.edgeB.coord_BAUGA k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
+    (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
+      edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
     (hcard : (Se.card : ℝ) ≤ fc07ActiveBound) (j : L.edgeB.finite_centres.toFinset) (hj : j ∈ Se)
-    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdgeActual_BAUGP L Se
+    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
     (η : X → ℝ²) (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) {ε₀ Lc : ℝ}
-    (hval : ‖tcpEdgeActual_BAUGP L Se τ x - tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
-    (hder : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w -
-      tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+    (hval : ‖edgeInput L Se τ x - tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
+    (hder : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w -
+      edgeLinear L Z Se A1 Bτ
         (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ ε₀ * ν w)
-    (hbd : ∀ w, ‖tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+    (hbd : ∀ w, ‖edgeLinear L Z Se A1 Bτ
       (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ Lc * ν w) :
-    ‖(ρ i)⁻¹ • cgpGlobalMap_BAUGP L Z x (.inr (.inr (.inl j))) -
-        blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+    ‖(ρ i)⁻¹ • globalBlockMap L Z x (.inr (.inr (.inl j))) -
+        blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)) (some ⟨j, hj⟩))‖ ≤ tcpBlockBound * ε₀ ∧
-      ∀ w, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap_BAUGP L Z y (.inr (.inr (.inl j))))
+      ∀ w, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (.inr (.inr (.inl j))))
           x w -
-        fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+        fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) (some ⟨j, hj⟩))) (η x) (mvfderiv 𝓘(ℝ, E3) η x
               w)‖ ≤
         (tcpBlockBound + tcpBlockBound * Lc) * ε₀ * ν w := by
@@ -357,47 +357,47 @@ theorem tg_edge_tag_KA7_BAUGP
   have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
     rw [Fintype.card_coe]
     exact hcard
-  have hb := tcp_networkBlock_bounds_KA7 hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT
+  have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT
     (some ⟨j, hj⟩)
-  have hf : (fun y => cgpGlobalMap_BAUGP L Z y (.inr (.inr (.inl j)))) =ᶠ[𝓝 x]
-      fun y => ρ i • (fun v => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) v
-        (some ⟨j, hj⟩))) (tcpEdgeActual_BAUGP L Se τ y) := by
+  have hf : (fun y => globalBlockMap L Z y (.inr (.inr (.inl j)))) =ᶠ[𝓝 x]
+      fun y => ρ i • (fun v => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) v
+        (some ⟨j, hj⟩))) (edgeInput L Se τ y) := by
     filter_upwards [isOpen_ball.mem_nhds hx] with y hy
     exact edge_block_eq_network_KA7_BAUGP L Z Se τ j hj (hcut y hy j hj)
-  exact tg_block_pointwise_KA6 (I := 𝓘(ℝ, E3))
-    ((contDiff_tcpNetworkBlock_KA7 Δ _ _).of_le (by simp)) (fun y => (hb y).1)
+  exact tg_block_pointwise (I := 𝓘(ℝ, E3))
+    ((contDiff_tcpNetworkBlock Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV η _ _ ν hval hder hbd
 
 theorem tg_edgeMarker_tag_KA7_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {i x : X}
+    (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))
-    (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edgeB.cutoff_BAUGA k.1 y =
-      edgeCoordinateProfile (L.edgeB.coord_BAUGA k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
-    (hoff : ∀ y ∈ ball i (10 * ρ i), ∀ k ∉ Se, L.edgeB.cutoff_BAUGA k.1 y = 0)
-    (hτ : ∀ y ∈ ball i (10 * ρ i), τ y = cgpHeight_BAUGP L y ∨ (τ y = 0 ∧ cgpEdgeMarker_BAUGP L y =
+    (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
+      edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
+    (hoff : ∀ y ∈ ball i (10 * ρ i), ∀ k ∉ Se, L.edgeB.cutoff k.1 y = 0)
+    (hτ : ∀ y ∈ ball i (10 * ρ i), τ y = edgeHeight L y ∨ (τ y = 0 ∧ edgeMarker L y =
         0))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
     (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
-    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdgeActual_BAUGP L Se
+    (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
     (η : X → ℝ²) {ε₀ Lc : ℝ}
-    (hval : ‖tcpEdgeActual_BAUGP L Se τ x - tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
-    (hder : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w -
-      tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+    (hval : ‖edgeInput L Se τ x - tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
+    (hder : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w -
+      edgeLinear L Z Se A1 Bτ
         (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ ε₀ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
-    (hbd : ∀ w, ‖tcpEdgeLinear_BAUGP L Z Se A1 Bτ
+    (hbd : ∀ w, ‖edgeLinear L Z Se A1 Bτ
       (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ Lc * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
-    ‖(ρ i)⁻¹ • cgpGlobalMap_BAUGP L Z x (cgpEdgeTag_BAUGP L Z) -
-        blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+    ‖(ρ i)⁻¹ • globalBlockMap L Z x (cgpEdgeTag_BAUGP L Z) -
+        blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ (η x)) none)‖ ≤
         10 * Λ * (20 * Real.sqrt ((Se.card : ℝ) + 1) * Δ) + tcpBlockBound * ε₀ ∧
-      ∀ w, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap_BAUGP L Z y (cgpEdgeTag_BAUGP L Z))
+      ∀ w, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (cgpEdgeTag_BAUGP L Z))
           x w -
-        fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+        fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) none)) (η x) (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤
         (Λ * (20 * Real.sqrt ((Se.card : ℝ) + 1) * Δ) + 10 * Λ * (tcpBlockBound * (Lc + ε₀)) +
           (tcpBlockBound + tcpBlockBound * Lc) * ε₀) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
@@ -406,25 +406,25 @@ theorem tg_edgeMarker_tag_KA7_BAUGP
   have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
     rw [Fintype.card_coe]
     exact hcard
-  have hb := tcp_networkBlock_bounds_KA7 hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT none
+  have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT none
   obtain ⟨hσd, hσ0, hσ1⟩ := scale_ratio_bounds_KA7_BAUGP (hρ := hρ) (g := g) (hmetric := hmetric) L
       hΛ hx
-  have hf : (fun y => cgpGlobalMap_BAUGP L Z y (cgpEdgeTag_BAUGP L Z)) =ᶠ[𝓝 x]
-      fun y => (ρ i * (ρ y / ρ i)) • (fun v => blockLift_KC3 (tcpNetwork Δ
-        (fun k : Se => ρ k.1.1 / ρ i) v none)) (tcpEdgeActual_BAUGP L Se τ y) := by
+  have hf : (fun y => globalBlockMap L Z y (cgpEdgeTag_BAUGP L Z)) =ᶠ[𝓝 x]
+      fun y => (ρ i * (ρ y / ρ i)) • (fun v => blockLift (tcpNetwork Δ
+        (fun k : Se => ρ k.1.1 / ρ i) v none)) (edgeInput L Se τ y) := by
     filter_upwards [isOpen_ball.mem_nhds hx] with y hy
     exact edgeMarker_block_eq_network_KA7_BAUGP L Z Se τ (hcut y hy) (hoff y hy) (hτ y hy)
-  have hGm : ‖(fun v => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) v none))
-      (tcpEdgeActual_BAUGP L Se τ x)‖ ≤ 20 * Real.sqrt ((Se.card : ℝ) + 1) * Δ := by
-    change ‖blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
-      (tcpEdgeActual_BAUGP L Se τ x) none)‖ ≤ _
-    rw [norm_blockLift_apply_KC3]
+  have hGm : ‖(fun v => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) v none))
+      (edgeInput L Se τ x)‖ ≤ 20 * Real.sqrt ((Se.card : ℝ) + 1) * Δ := by
+    change ‖blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+      (edgeInput L Se τ x) none)‖ ≤ _
+    rw [norm_blockLift_apply]
     refine (PiLp.norm_apply_le _ none).trans ?_
-    have h := norm_tcpNetwork_le_KA7 hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI
-      (tcpEdgeActual_BAUGP L Se τ x)
+    have h := norm_tcpNetwork_le hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI
+      (edgeInput L Se τ x)
     rwa [Fintype.card_coe] at h
-  exact tg_scaled_block_pointwise_KA6 (I := 𝓘(ℝ, E3))
-    ((contDiff_tcpNetworkBlock_KA7 Δ _ _).of_le (by simp)) (fun y => (hb y).1)
+  exact tg_scaled_block_pointwise (I := 𝓘(ℝ, E3))
+    ((contDiff_tcpNetworkBlock Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV hσd η _ _ _ hval hder hbd hσ0 hσ1 hGm
 
 end Errors

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesse
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem lpa05_selected_zero_packets_with_witnesses
+theorem selected_zero_packets_with_witnesses
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
     ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
@@ -147,7 +148,7 @@ theorem lpa05_selected_zero_packets_with_witnesses
   refine ⟨min εa ε₄, min δa δ₄, max Λa Λ₄, hεpos, (min_le_left _ _).trans_lt hεa4,
     lt_min hδa hδ₄, lt_max_of_lt_left hΛa, ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
-  obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K
+  obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := uniform_joint_zero_witnesses g hmetric hα hstand K
     hK A hA hder hΛ hw hwc (ε := min εa ε₄) (δ' := min δa δ₄) (e := e) (T := T) hεpos
     (by linarith [min_le_left εa ε₄]) (lt_min hδa hδ₄) he he1
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩

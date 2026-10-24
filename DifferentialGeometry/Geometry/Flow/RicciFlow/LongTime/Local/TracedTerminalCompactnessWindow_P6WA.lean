@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -85,7 +87,7 @@ private theorem
       ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)), y.val ∈ U := by
     rw [houter, ← hball]; exact hKU
   have hbound :=
-    H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_P6WA
+    H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window
     first last hle G L hinit x (mul_nonneg ha (Real.sqrt_nonneg _))
     (mul_pos hr (Real.sqrt_pos.mpr hAp)) hq hqAQ hAQ (mul_pos hAp hθ)
     (by rw [houter, ← hball]; exact hcompact) U hKUL hPhi
@@ -114,7 +116,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact
 
 theorem
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window_P6WA
+    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -186,16 +188,16 @@ theorem
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)
     (fun y hy => hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hRr (hR.trans hRrho) hy))
+      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy))
     (fun j hf hl z hz A t ht hct => hderiv n j first hle hf hl z hz A t ht (hwn.trans hct))
     (fun y hy t ht hct => hfinal n y hy t ht (hwn.trans hct))
-    (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch n j hj)
+    (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j hj)
       (inter_subset_inter_right _ hsub))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal n)
+    (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P6WA
+theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
@@ -293,7 +295,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window_P
         (Geometry.Riemannian.continuous_riemannianEDist (X.obj n).metric (X.obj n).basepoint)
         continuous_const) (riemannianClosedBallOf_mono _ _ (by linarith))
   have hjets :=
-    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window_P6WA
+    exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_window
     Phi hPhi H last s G L hinit x q Q hq hqQ hQ U a hQa hderiv hfinal hpinch hpinchFinal hU hbuffer
   have hvolX : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
@@ -309,7 +311,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem exists_window_start_P6WA (s Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) :
+theorem exists_window_start (s Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) :
     ∃ a : ℕ → ℝ, (∀ n, a n < s n) ∧ Tendsto (fun n => Q n * (s n - a n)) atTop atTop := by
   refine ⟨fun n => s n - ((n : ℝ) + 1) / Q n, fun n => ?_, ?_⟩
   · have : 0 < ((n : ℝ) + 1) / Q n := div_pos (by positivity) (hQ n)

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback

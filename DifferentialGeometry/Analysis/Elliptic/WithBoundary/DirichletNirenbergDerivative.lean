@@ -54,7 +54,7 @@ theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g : EuStd → ℝ) x +
     2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) *
       DifferentialGeometry.Analysis.Sobolev.diffQuot k h v x)
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have hf : MemWkp 1 2 f Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hηs).mono_set
       (by norm_num) hΩ (subset_univ _)

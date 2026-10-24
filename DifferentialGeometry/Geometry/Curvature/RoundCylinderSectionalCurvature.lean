@@ -22,7 +22,7 @@ theorem metricRm04StandardAt_prodEuclidean_axis
       ((0 : TangentSpace I x.1), (1 : ℝ)) u = 0 := by
   let T : TangentSpace (I.prod 𝓘(ℝ, ℝ)) x := ((0 : TangentSpace I x.1), (1 : ℝ))
   change metricRm04StandardAt (g.prod (euclideanMetric (E := ℝ))) x u T T u = 0
-  have hinner := rm04_eq_inner_riem (g.prod (euclideanMetric (E := ℝ))) x u T T u
+  have hinner := eq_inner_riem (g.prod (euclideanMetric (E := ℝ))) x u T T u
   have hzero : riemannOp
       (DifferentialGeometry.Geometry.Connection.LeviCivita
         (g.prod (euclideanMetric (E := ℝ)))) x u T T = 0 :=

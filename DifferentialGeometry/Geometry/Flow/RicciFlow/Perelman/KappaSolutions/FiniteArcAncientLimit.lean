@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -116,7 +118,6 @@ theorem exists_strictMono_forall_shift_of_forall_exists_subseq
     exact (hτspec k).symm
   rw [htail]
   exact hsub n (F n).1 τ ((F n).2.2 n le_rfl) hτmono
-
 
 theorem exists_strictMono_forall_shift_ne :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by

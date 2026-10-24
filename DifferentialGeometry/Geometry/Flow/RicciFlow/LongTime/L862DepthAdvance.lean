@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem depth_advance_O57 (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0 : ℝ) ∈ 𝒟)
+theorem depth_advance (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0 : ℝ) ∈ 𝒟)
     (hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟)
     (hstep : ∀ d ∈ 𝒟, d < τ₀ → ∃ e ∈ 𝒟, d + c ≤ e) :
     ∀ d : ℝ, 0 ≤ d → d < τ₀ → d ∈ 𝒟 := by
@@ -40,7 +40,7 @@ theorem depth_advance_O57 (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0
   obtain ⟨n, hn⟩ := Archimedean.arch d hc
   exact key n d hd0 (by simpa [nsmul_eq_mul] using hn) hdτ
 
-theorem child_select_O57 {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
+theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧
       ∀ (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)
         (r : ℝ), 0 < r →
@@ -57,7 +57,7 @@ theorem child_select_O57 {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
               ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
                 ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
                   ballVolume (H.stageMetric (H.activeStage v) v) z ρ) := by
-  obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball_CX7.{u} (w / 10) (by positivity) ε hε
+  obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball.{u} (w / 10) (by positivity) ε hε
   refine ⟨min (1 / 4) (θ₀ / 4), lt_min (by norm_num) (by positivity), min_le_left _ _, ?_⟩
   intro H v p r hr hsec hvol
   set g := H.stageMetric (H.activeStage v) v
@@ -81,7 +81,7 @@ theorem child_select_O57 {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     intro r' h
     have := mul_le_mul_of_nonneg_right (min_le_left (1 / 4 : ℝ) (θ₀ / 4)) hr.le
     linarith
-  refine ⟨y, hysub (mem_riemannianBallOf_self_S33 g y (by positivity)), fun r' hr' hr'θ => ⟨?_, ?_⟩⟩
+  refine ⟨y, hysub (mem_riemannianBallOf_self g y (by positivity)), fun r' hr' hr'θ => ⟨?_, ?_⟩⟩
   · intro q hq
     have hq1 : q ∈ riemannianBallOf g y (θ₀ * (r / 4)) :=
       riemannianBallOf_mono g y (hθr r' hr'θ) hq

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -55,7 +57,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_C11SP {W : Type*} [Metr
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-theorem guard_cone_flow_exclusion_C11SP
+theorem guard_cone_flow_exclusion
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W)
     (hflow : ∀ (xW : ℕ → W) (R₀ : ℝ), 0 < R₀ →
@@ -301,7 +303,7 @@ theorem guard_cone_flow_exclusion_C11SP
     rw [hdistH, hdistP] at h
     exact h
 
-theorem guard_regime_false_C11SP
+theorem guard_regime_false
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hconeA1 : ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ)
       (hrho : 0 < rho),
@@ -344,10 +346,10 @@ theorem guard_regime_false_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -423,10 +425,10 @@ theorem guard_regime_false_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -454,7 +456,7 @@ theorem guard_regime_false_C11SP
       hbad hguard hratio
   obtain ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxW, hQW, c, hc, hlower, B, hB⟩ :=
     hconeA1 Pl rho hrho ⟨ray, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
-  exact guard_cone_flow_exclusion_C11SP Pl W hWc (hflowPl W) qW delta hdelta hK hcover hcone
+  exact guard_cone_flow_exclusion Pl W hWc (hflowPl W) qW delta hdelta hK hcover hcone
     xW hxW hQW c hc hlower ⟨B, hB⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

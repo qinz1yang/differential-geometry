@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricConvergence.StageJet
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -13,8 +14,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Set Filter _root_.Topology Bundle Manifold
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
@@ -416,9 +417,9 @@ theorem HasStageJetConvergence.inv_chart_convergence
       have hzU : z ∈ U alpha := hIntU (hWint hz)
       have hwU : w ∈ U alpha := hIntU (hWint hw)
       have hzT : chiK.symm z ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hz)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hz)
       have hwT : chiK.symm w ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hw)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hw)
       have hFzSource : F (chiK.symm z) ∈ chiL.source := by
         exact hsmallTarget _ (hjet z hz).1
       have hFwSource : F (chiK.symm w) ∈ chiL.source := by

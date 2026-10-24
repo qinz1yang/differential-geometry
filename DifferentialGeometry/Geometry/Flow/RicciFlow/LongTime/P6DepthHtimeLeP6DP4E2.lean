@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistCFinalP6DC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HdistQCWireP6HQ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem earlier_seed_on_half_depth_le_P6DP4E2
+theorem earlier_seed_on_half_depth_of_two_mul_sq_le
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ))
@@ -89,7 +90,7 @@ theorem earlier_seed_on_half_depth_le_P6DP4E2
       _ ≤ (10 : ℝ) ^ 2 := by norm_num
   have hmargin : R < (3 * r / 4) / (10 : ℝ) := by dsimp only [R]; linarith
   obtain ⟨b0, hb0v, hb0, htraces⟩ :=
-    H.exists_past_seed_core_traces_P6B T v hvT p r clock hball
+    H.exists_past_seed_core_traces T v hvT p r clock hball
       hclockNonneg hclockLe hclockEq
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       R 10 (by norm_num) hdistortion hmargin
@@ -130,14 +131,14 @@ theorem earlier_seed_on_half_depth_le_P6DP4E2
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (by positivity)
     have hvStart : (T : ℝ) - r ^ 2 ≤ (v : ℝ) := by rw [← hclock]; exact hav
-    have hvol := (volume_lower_along_nearby_trace_P6B hseed hvolume hp v hvT hvStart).2
+    have hvol := (hasSmallParabolicCurvature.volume_lower_along_nearby_trace hseed hvolume hp v hvT hvStart).2
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       R hR (by dsimp only [R]; linarith)
     exact hvol
   · dsimp only [R]
     nlinarith [sq_nonneg r, mul_pos hr hr]
 
-theorem earlier_seed_on_half_depth_le_C11G3_P6DP4E2
+theorem earlier_seed_on_half_depth_le
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -167,7 +168,7 @@ theorem earlier_seed_on_half_depth_le_C11G3_P6DP4E2
   have h : hasSmallParabolicCurvature H v O R ∧
       ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * R ^ 3) ≤
         ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
-    earlier_seed_on_half_depth_le_P6DP4E2 haT p r A htime hclock hseed hvolume seedTrace v hav
+    earlier_seed_on_half_depth_of_two_mul_sq_le haT p r A htime hclock hseed hvolume seedTrace v hav
       hvT hv
   obtain ⟨hsmall, hvol, hR2⟩ := h
   have hr : 0 < r := hseed.1
@@ -188,7 +189,7 @@ theorem earlier_seed_on_half_depth_le_C11G3_P6DP4E2
       (H.activeStage_mono (hav'.trans hvT))).restrictLast (H.activeStage_mono hav')
       (H.activeStage_mono hvT), rfl, hsmall, hvol, hR2, fun u hau huv => rfl⟩
 
-theorem earlier_seed_small_on_half_depth_le_P6DP4E2
+theorem earlier_seed_small_on_half_depth_le
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (htime : 2 * r ^ 2 ≤ (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -211,7 +212,7 @@ theorem earlier_seed_small_on_half_depth_le_P6DP4E2
             (H.activeStage_mono (huv.trans hvT)) := by
   intro O R
   obtain ⟨a', haa', hav', tr, hclk, hsmall, -, hR2, hpt⟩ :=
-    earlier_seed_on_half_depth_le_C11G3_P6DP4E2 haT p r 0 htime hclock hseed (by simp) seedTrace
+    earlier_seed_on_half_depth_le haT p r 0 htime hclock hseed (by simp) seedTrace
       v hav hvT hv
   exact ⟨a', haa', hav', tr, hclk, hsmall, hR2, hpt⟩
 
@@ -227,7 +228,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdistC_anyPos_le_P6DP4E2 :
+theorem hdistC_anyPos_le :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
     let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
@@ -274,13 +275,13 @@ theorem hdistC_anyPos_le_P6DP4E2 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_final_P6DC2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := riemannianEDist_le_add_of_isTracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hhalf htime hR hL
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_le_P6DP4E2 (haT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_le (haT n)
     (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
@@ -317,7 +318,7 @@ theorem hdistC_anyPos_le_P6DP4E2 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
+theorem hwitC_hderivC_of_hPN_anyPos_le :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}),
@@ -397,18 +398,18 @@ theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos_le_P6DP4E2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos_le.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1') (C2' := C2')
+  refine ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (hhalf.and (htime.and (hsmall.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hhalf.and (htime.and (hsmall.and
     (hclock.and (hpin.and (hcan.and (hacc.and (hord.and hrad))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
+  refine eventually_map_of_shift hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
     (fun n => haT (n + N)) (fun n => hsT (n + N)) (fun n => has (n + N)) (fun n => pT (n + N))
@@ -420,6 +421,6 @@ theorem hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2 :
     (fun n => (hN n).2.2.2.2.2.2.1) (fun n => (hN n).2.2.2.2.2.2.2.1)
     (fun n => (hN n).2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
-    (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+    (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

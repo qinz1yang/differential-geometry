@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -56,8 +57,7 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
   by_cases hcpt : CompactSpace N
-  ·
-    obtain ⟨D₀, hD₀⟩ := (isCompact_univ (X := N)).isBounded.subset_closedBall n
+  · obtain ⟨D₀, hD₀⟩ := (isCompact_univ (X := N)).isBounded.subset_closedBall n
     set D : ℝ := max D₀ 0 with hDdef
     have hD0 : 0 ≤ D := le_max_right _ _
     have hdist : ∀ x, dist x n ≤ D := fun x =>

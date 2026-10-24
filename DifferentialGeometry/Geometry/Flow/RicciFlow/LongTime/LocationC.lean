@@ -1,6 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem location_of_forward_dist_S147 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem location_of_forward_dist {P : OrientedThreeStage.{u}} (g : P.Metric)
     {p q yf : P.Carrier} {ρ θ' K τ c : ℝ} (hρ : 0 < ρ) (hθ' : 0 < θ') (hc : 0 ≤ c)
     (hθc : 3 * c * θ' ≤ 1) (hτK : 9 * K * τ ≤ 1) (hq : q ∈ riemannianBallOf g p ρ)
     (hyf : riemannianEDistOf g q yf ≤
@@ -36,12 +37,12 @@ theorem location_of_forward_dist_S147 {P : OrientedThreeStage.{u}} (g : P.Metric
   change riemannianEDistOf g p yf < ENNReal.ofReal (2 * ρ)
   rwa [two_mul, ENNReal.ofReal_add hρ.le hρ.le]
 
-theorem location_of_forward_dist20_S147 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem location_of_forward_dist20 {P : OrientedThreeStage.{u}} (g : P.Metric)
     {p q yf : P.Carrier} {ρ θ' K τ : ℝ} (hρ : 0 < ρ) (hθ' : 0 < θ') (hθ60 : θ' ≤ 1 / 60)
     (hτK : 9 * K * τ ≤ 1) (hq : q ∈ riemannianBallOf g p ρ)
     (hyf : riemannianEDistOf g q yf ≤
       ENNReal.ofReal (Real.exp (9 * K * τ) * (20 * (θ' * ρ)))) :
     yf ∈ riemannianBallOf g p (2 * ρ) :=
-  location_of_forward_dist_S147 g hρ hθ' (by norm_num) (by linarith only [hθ60]) hτK hq hyf
+  location_of_forward_dist g hρ hθ' (by norm_num) (by linarith only [hθ60]) hτK hq hyf
 
 end DifferentialGeometry.RicciFlow.LongTime

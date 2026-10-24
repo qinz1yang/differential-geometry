@@ -45,8 +45,8 @@ local instance instMetricC_EDPEb
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp04_trace_compact_C14_EDPE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem trace_compact
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -73,8 +73,8 @@ theorem edp04_trace_compact_C14_EDPE
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
   obtain ⟨-, hηs, hHs, -, Q, hQc, hQY, hQi⟩ :=
-    edp03_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
-  have htr := C.edge_trace_EDPE hcw hSΞ hc hϑ hε0 hε hj
+    edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
+  have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj
   obtain ⟨-, -, hT, hg⟩ := (C.final_smooth_EDPE).2
   have hint : ∀ a : ℝ, |a| < 4 * Δ → ∀ θ ∈ Icc (0 : ℝ) 1, ∀ p ∈ Y,
       (1 - θ) * η p + θ * gq p = a → (1 - θ) * H₀ p + θ * Tq p ≤ 4 * Δ → p ∈ interior Q := by
@@ -109,8 +109,8 @@ theorem edp04_trace_compact_C14_EDPE
   · rintro ⟨⟨⟨hqQ, hqI⟩, hfib⟩, hH⟩
     exact ⟨hQY hqQ, hqI, hfib, hH⟩
 
-theorem edge_vertical_rank_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {L : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -128,7 +128,7 @@ theorem edge_vertical_rank_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3
           ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E z)) / ρ j,
         fun z => EuclideanSpace.proj (0 : Fin 2)
           (gafHeightVector L.toLocalChartFamily L.zero (C.E z)) / C.scale z]) p) :=
-  (Gaf02Chain.edge_vertical_rank_EDPE (L := L.toLocalChartPacketsC14D.toLocalChartPacketsC14) C
+  (Gaf02Chain.edge_vertical_rank (L := L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C
     hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj p hp hη ht hg hT4).2.2.2.1
 
 end Family
@@ -148,7 +148,7 @@ theorem eventually_edp06_final_rim_circle_EDPE {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀
         ∀ (Λ : ℝ) (βY : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → 3 * βc ≤ βY 2 → βY 2 < 1 → 0 ≤ γ →
-        ∀ L : LocalChartPacketsC14 (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ L : LocalChartFamilyWithZeroCurvatureAndEdgeSections (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz,
         ∀ (Kj : ℕ) (Ξ Γ S eg cA cw : Fin 3 → ℝ)
           (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg cA cw),
@@ -173,8 +173,8 @@ theorem eventually_edp06_final_rim_circle_EDPE {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀
   intro ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz hβ3 h3βc
     hβ2 hγ L Kj Ξ Γ S eg cA cw C hcw hSΞ hc hϑ hε0 hε j hj x hx hη ht hg hT4
   obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨hhs, -, -⟩ := C.edge_height_EH_EDPE hcw hSΞ hc hϑ hε0 hε hj
-  have htr := C.edge_trace_EDPE hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ x hx hη ht _ hg
+  obtain ⟨hhs, -, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
+  have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ x hx hη ht _ hg
     (by ring) (by rw [sub_self, zero_mul, zero_add, one_mul]; exact le_of_eq hT4)
   obtain ⟨hη401, -, hrim⟩ := htr
   obtain ⟨hband, -, -⟩ := hrim (by rw [sub_self, zero_mul, zero_add, one_mul]; exact hT4)

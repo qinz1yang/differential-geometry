@@ -11,7 +11,7 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε) (hK : 0 < K)
+theorem interior_decay_of_hole_filling_generic {ε K Λ : ℝ} (hε : 0 < ε) (hK : 0 < K)
     (hΛ : 0 ≤ Λ) :
     ∃ N : ℕ, ∀ f : ℂ → ℝ, (∀ z, 0 ≤ f z) → IntegrableOn f (closedBall (0 : ℂ) 1) →
       (∫ z in closedBall (0 : ℂ) 1, f z) ≤ Λ →
@@ -20,7 +20,7 @@ theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε
         (∫ z in closedBall b r, f z) ≤ K * ∫ z in {z : ℂ | dist z b ∈ Icc r (2 * r)}, f z) →
       ∀ (b : ℂ) (R : ℝ), 0 < R → ‖b‖ + R < 1 → ∀ k : ℕ,
         (∫ z in closedBall b (R / 2 ^ (N + k)), f z) ≤ (K / (1 + K)) ^ k * (ε / 2) := by
-  obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling_R7C (half_pos hε) hK hΛ
+  obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling (half_pos hε) hK hΛ
   refine ⟨N, fun f hf0 hint hΛf hhole b R hR hbR k => ?_⟩
   let e : ℕ → ℝ := fun j => ∫ z in closedBall b (R / 2 ^ j), f z
   have hrad : ∀ j : ℕ, 0 < R / 2 ^ j := fun j => div_pos hR (pow_pos (by norm_num) j)
@@ -41,7 +41,7 @@ theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε
   have he0 : ∀ j, 0 ≤ e j := fun j => integral_nonneg hf0
   have heanti : Antitone e := fun i j hij =>
     setIntegral_mono_set (hint.mono_set (hball i)) (Eventually.of_forall hf0)
-      (Eventually.of_forall (closedBall_subset_closedBall (hradanti hij)))
+      (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall (hradanti hij)))
   have heΛ : e 0 ≤ Λ := (setIntegral_mono_set hint (Eventually.of_forall hf0)
     (Eventually.of_forall (hball 0))).trans hΛf
   have hdrop : ∀ j, e j - e (j + 1) < ε / 2 → e (j + 1) ≤ K * (e j - e (j + 1)) := by
@@ -49,7 +49,7 @@ theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε
     have hstep : R / 2 ^ j = 2 * (R / 2 ^ (j + 1)) := by
       rw [pow_succ]
       field_simp
-    have hann := integral_annulus_eq_sub_closedBall_R7C (b := b)
+    have hann := integral_annulus_eq_sub_closedBall (b := b)
       (r := R / 2 ^ (j + 1)) (R := 2 * (R / 2 ^ (j + 1))) (le_mul_of_one_le_left (hrad (j + 1)).le (by norm_num))
       (by rw [← hstep]; exact hint.mono_set (hball j))
     rw [← hstep] at hann
@@ -180,7 +180,7 @@ private theorem exists_uniform_energy_power_bound_R7C
       rw [hDdef, mem_closedBall, dist_zero_right]
       linarith only [h3, h2, hxs]
     have h2half : 2 * (s / 2) = s := by ring
-    have hann := integral_annulus_eq_sub_closedBall_R7C (b := x) (r := s / 2) (R := 2 * (s / 2))
+    have hann := integral_annulus_eq_sub_closedBall (b := x) (r := s / 2) (R := 2 * (s / 2))
       (le_mul_of_one_le_left (half_pos hs).le (by norm_num)) (by rw [h2half]; exact (hint n).mono_set hxD)
     rw [h2half] at hann
     have hsm := hsmall n hn x s hs hsδ hxs
@@ -251,7 +251,7 @@ private theorem exists_uniform_energy_power_bound_R7C
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTopology M]
+theorem eventually_truncated_ball_power_bound [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {B C : Set M} (hC : IsCompact C)
     (hCB : C ⊆ interior B)
@@ -272,9 +272,9 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     div_nonneg (add_nonneg (metric_inner_self_nonneg G _ _) (metric_inner_self_nonneg G _ _))
       (by norm_num)
   obtain ⟨Kb, θb, εb, sb, hθb0, hθb1, hεb, hsb, hsb8, hbev⟩ :=
-    eventually_boundary_dyadic_decay_R7C hdim hC hCB hrel hΓ θ hθ hu huC huθ hΛ0 hA
+    eventually_boundary_dyadic_decay hdim hC hCB hrel hΓ θ hθ hu huC huθ hΛ0 hA
   obtain ⟨W, Ghat, O, _, hCO, hOW, hWB, _, hHR, hGle, hgerm⟩ :=
-    exists_completion_buffer_R7C hdim G hC hCB
+    exists_completion_buffer hdim G hC hCB
   have hagree : ∀ x : W, (x : M) ∈ O → Ghat.inner x = G.inner x := by
     intro x hx
     have h := (hgerm x hx).self_of_nhds
@@ -282,8 +282,8 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     ext v w
     exact SmoothRiemannianMetric.restrictOpen_inner G W x v w
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
-  obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := interior_hole_filling_R7C W Ghat hHR hOW hagree
-  obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic_R7C hεh hKh
+  obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := interior_hole_filling W Ghat hHR hOW hagree
+  obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic hεh hKh
     (show (0 : ℝ) ≤ 2 * Λ from mul_nonneg (by norm_num) hΛ0)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hbev.and (hrel (1 / 2) (by norm_num)))
   have hint : ∀ n, IntegrableOn (f n) D := by
@@ -293,10 +293,10 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     obtain ⟨σ, _, htr⟩ := (hu n).trace
     obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk (Gn n) hΓ (u n)
       (hu n).smoothInterior (hu n).conformal (hu n).harmonic σ htr
-    obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen_ADP hQ huW
+    obtain ⟨V, hV, _⟩ := smoothDiskExtension_liftToOpen hQ huW
     obtain ⟨L, hL⟩ := hV.lipschitz Ghat
     exact (integrable_diskMapEnergyDensity Ghat hL).congr_fun
-      (fun z _ => diskMapEnergyDensity_lift_eq_R7C W Ghat hagree huO _ (fun _ => rfl) z)
+      (fun z _ => diskMapEnergyDensity_lift_eq W Ghat hagree huO _ (fun _ => rfl) z)
       measurableSet_closedBall
   have hcmp : ∀ n, N₀ ≤ n →
       (∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), (Gn n).inner x v v ≤ 2 * Ghat.inner x v v) ∧
@@ -328,7 +328,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
       unfold riemannianDiskArea riemannianArea
       apply integral_congr_ae
       filter_upwards [ae_disk_interior] with z hz
-      exact diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A (Gn n) ((hu n).conformal z hz)
+      exact diskMapEnergyDensity_eq_areaDensity_of_conformal (Gn n) ((hu n).conformal z hz)
     calc (∫ z in D, f n z)
         ≤ ∫ z in D, 2 * diskMapEnergyDensity (Gn n) (diskExtension (u n)) z :=
           integral_mono_of_nonneg (Eventually.of_forall (hf0 n))
@@ -350,7 +350,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     (fun nc r => ∫ z in closedBall (nc.2 : ℂ) r ∩ D, f nc.1 z) hδb hθb0 hθb1 hεb.le
     (fun nc a _ b _ hab => setIntegral_mono_set ((hint nc.1).mono_set inter_subset_right)
       (Eventually.of_forall (hf0 nc.1))
-      (Eventually.of_forall (inter_subset_inter_left _ (closedBall_subset_closedBall hab))))
+      (Eventually.of_forall (inter_subset_inter_left _ (_root_.Metric.closedBall_subset_closedBall hab))))
     (fun nc k => by
       have h := (hN₀ nc.1.1 nc.1.2).1 nc.2 nc.2.2 k
       have hr : δb / (2 : ℝ) ^ k = sb / 2 ^ (Kb + k) := by

@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 theorem sphereSlimReq74 : (SlimStage74.empty zeroW).slabImage ∪
     (SlimStage74.empty zeroW).facePoints ⊆ interior (∅ : Set (SlimStage74.empty zeroW).Base) := by
@@ -59,4 +59,4 @@ def sphereCutGeometry74 : StageCutGeometry74 sphereStageGeometry74 sphereCutChoi
     (fun _ b => b.elim0)
     (configurationResidualEmpty false) (configurationSharedEmpty false)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

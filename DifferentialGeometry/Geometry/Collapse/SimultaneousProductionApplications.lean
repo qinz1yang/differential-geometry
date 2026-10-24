@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

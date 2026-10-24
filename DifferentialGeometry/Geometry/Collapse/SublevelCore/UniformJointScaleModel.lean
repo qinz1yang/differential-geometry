@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

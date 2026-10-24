@@ -18,18 +18,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 theorem intrinsic_trace_circle_inter_splitDiskBoundary_nonempty
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
     (hJ : IsPLSphere 1 J) (hJΘ : J ⊆ frontier P)
     (hcarry : CarriesFirstHomologyOnto (u '' J)
       (section34FaceTorus (section34VertexBallImage src f₁) s))
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : Section34Incident e.1 s.1) :
+    (e : EdgeIndex 𝒦 𝒦') (he : Incident e.1 s.1) :
     ((u '' J) ∩ section34SplitDiskImage srcBd f₁ e).Nonempty := by
   obtain ⟨M, Q, f, hf, p, eJ, eQ, -, hQ, -, hmarked, honto, -⟩ :=
     exists_primitive_intrinsic_marked_meridian_coordinates hcut hf₁ s hP hu hUP hJ hJΘ hcarry

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open Monoid
 
-theorem amalgam_injective_CPB {P Q A : Type u} [Group P] [Group Q] [Group A]
+theorem amalgam_injective {P Q A : Type u} [Group P] [Group Q] [Group A]
     (f : A →* P) (g : A →* Q) (hf : Function.Injective f) (hg : Function.Injective g) :
     ∃ (R : Type u) (_ : Group R) (p : P →* R) (q : Q →* R),
       Function.Injective p ∧ Function.Injective q ∧ p.comp f = q.comp g := by
@@ -24,7 +24,7 @@ theorem amalgam_injective_CPB {P Q A : Type u} [Group P] [Group Q] [Group A]
   have h2 := PushoutI.of_apply_eq_base φ true a
   exact h1.trans h2.symm
 
-theorem hnn_injective_CPB {P : Type u} [Group P] (A B : Subgroup P) (φ : A ≃* B) :
+theorem hnn_injective {P : Type u} [Group P] (A B : Subgroup P) (φ : A ≃* B) :
     ∃ (R : Type u) (_ : Group R) (p : P →* R) (x : R),
       Function.Injective p ∧ ∀ a : A, x * p (a : P) = p (φ a : P) * x :=
   ⟨HNNExtension P A B φ, inferInstance, HNNExtension.of, HNNExtension.t,
@@ -36,7 +36,7 @@ variable {n : ℕ} (Gv : Fin (n + 1) → Type u) [∀ v, Group (Gv v)]
   (T : Fin n → Type u) [∀ k, Group (T k)] (par : Fin n → Fin (n + 1))
   (ta : ∀ k, T k →* Gv (par k)) (tb : ∀ k, T k →* Gv k.succ)
 
-theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
+theorem tree_model (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k)) :
     ∀ m : ℕ, m ≤ n + 1 → ∃ (P : Type u) (_ : Group P) (ι : ∀ v, Gv v →* P),
       (∀ v : Fin (n + 1), v.val < m → Function.Injective (ι v)) ∧
@@ -89,9 +89,8 @@ theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
           rw [Function.update_of_ne hpk, Function.update_of_ne h]
           simp [hrel k hlt a]
     by_cases h0 : m = 0
-    ·
-      let w : Fin (n + 1) := ⟨m, hm⟩
-      obtain ⟨Q, instQ, p, q, hp, hq, _⟩ := amalgam_injective_CPB
+    · let w : Fin (n + 1) := ⟨m, hm⟩
+      obtain ⟨Q, instQ, p, q, hp, hq, _⟩ := amalgam_injective
         (A := PUnit) (1 : PUnit →* P) (1 : PUnit →* Gv w)
         (fun x y _ => Subsingleton.elim x y) (fun x y _ => Subsingleton.elim x y)
       refine build w rfl Q instQ p q hp hq ?_
@@ -103,7 +102,7 @@ theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
     · obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero h0
       have hk : m' < n := by omega
       let k : Fin n := ⟨m', hk⟩
-      obtain ⟨Q, instQ, p, q, hp, hq, hc⟩ := amalgam_injective_CPB
+      obtain ⟨Q, instQ, p, q, hp, hq, hc⟩ := amalgam_injective
         ((ι (par k)).comp (ta k)) (tb k)
         ((hinj (par k) (by have := hpar k; rw [Fin.lt_def] at this; simpa [k] using this)).comp
           (hta k)) (htb k)
@@ -114,7 +113,7 @@ theorem tree_model_CPB (hpar : ∀ k, par k < k.succ)
       have := congrArg (fun φ => φ a) hc
       simpa using this
 
-theorem nontree_model_CPB {N : Type*} [DecidableEq N]
+theorem nontree_model {N : Type*} [DecidableEq N]
     (E : N → Type u) [∀ e, Group (E e)] (src tgt : N → Fin (n + 1))
     (ea : ∀ e, E e →* Gv (src e)) (eb : ∀ e, E e →* Gv (tgt e))
     (hea : ∀ e, Function.Injective (ea e)) (heb : ∀ e, Function.Injective (eb e))
@@ -158,7 +157,7 @@ theorem nontree_model_CPB {N : Type*} [DecidableEq N]
         simp only [hee, ite_false, MonoidHom.comp_apply]
         rw [← map_mul, ← map_mul, hrel e he' a]
 
-theorem exists_faithful_model_CPB (hpar : ∀ k, par k < k.succ)
+theorem exists_faithful_model (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k))
     {N : Type*} [Finite N]
     (E : N → Type u) [∀ e, Group (E e)] (src tgt : N → Fin (n + 1))
@@ -170,16 +169,16 @@ theorem exists_faithful_model_CPB (hpar : ∀ k, par k < k.succ)
       (∀ e a, x e * f (src e) (ea e a) = f (tgt e) (eb e a) * x e) := by
   classical
   have := Fintype.ofFinite N
-  obtain ⟨P, instP, ι, hinj, hrel⟩ := tree_model_CPB Gv T par ta tb hpar hta htb (n + 1) le_rfl
+  obtain ⟨P, instP, ι, hinj, hrel⟩ := tree_model Gv T par ta tb hpar hta htb (n + 1) le_rfl
   have hinj' : ∀ v, Function.Injective (ι v) := fun v => hinj v (by omega)
   have hrel' : ∀ (k : Fin n) a, ι (par k) (ta k a) = ι k.succ (tb k a) :=
     fun k a => hrel k (by omega) a
   obtain ⟨Q, instQ, ι', x, h1, h2, h3⟩ :=
-    nontree_model_CPB Gv T par ta tb E src tgt ea eb hea heb P instP ι hinj' Finset.univ
+    nontree_model Gv T par ta tb E src tgt ea eb hea heb P instP ι hinj' Finset.univ
   exact ⟨Q, instQ, ι', x, h1, fun k a => h2 k a (hrel' k a),
     fun e a => h3 e (Finset.mem_univ e) a⟩
 
-theorem vertex_injective_CPB (hpar : ∀ k, par k < k.succ)
+theorem vertex_injective (hpar : ∀ k, par k < k.succ)
     (hta : ∀ k, Function.Injective (ta k)) (htb : ∀ k, Function.Injective (tb k))
     {N : Type*} [Finite N]
     (E : N → Type u) [∀ e, Group (E e)] (src tgt : N → Fin (n + 1))
@@ -192,7 +191,7 @@ theorem vertex_injective_CPB (hpar : ∀ k, par k < k.succ)
       ∃ h : G →* K, ∀ v, h.comp (ι v) = f v)
     (v : Fin (n + 1)) : Function.Injective (ι v) := by
   obtain ⟨K, instK, f, x, hf, ht, hn⟩ :=
-    exists_faithful_model_CPB Gv T par ta tb hpar hta htb E src tgt ea eb hea heb
+    exists_faithful_model Gv T par ta tb hpar hta htb E src tgt ea eb hea heb
   obtain ⟨h, hh⟩ := hU K f x ht hn
   have : Function.Injective (h.comp (ι v)) := by rw [hh v]; exact hf v
   exact Function.Injective.of_comp this

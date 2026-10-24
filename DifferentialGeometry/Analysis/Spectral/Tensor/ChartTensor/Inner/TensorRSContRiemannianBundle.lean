@@ -5,7 +5,7 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.Tensor0SBundleLocalityIdentities
+import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
 
 noncomputable section
 

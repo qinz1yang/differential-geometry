@@ -16,7 +16,7 @@ universe u
 
 section WindowScal
 
-theorem le_two_mul_of_abs_inv_max_sub_le_C11SC {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
+theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
     (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
     (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
   rw [max_eq_left hRt] at hrec
@@ -29,23 +29,23 @@ theorem le_two_mul_of_abs_inv_max_sub_le_C11SC {M R Rt Δ : ℝ} {C : ℝ≥0} (
   exact (le_max_right M R).trans
     ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
 
-theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound_C11SC (H : ObservedHistory.{u})
+theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
     {v M s : ℝ} (hM : 0 < M) (hqcan : qcan ≤ M) (hv2 : v < H.time j.succ)
     (hs1 : H.time j.castSucc ≤ s) (hsv : s ≤ v) (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2)
     (y : (H.stage j.castSucc).Carrier) (hy : (H.event j).incoming.flow.scalar v y ≤ M) :
     (H.event j).incoming.flow.scalar s y ≤ 2 * M := by
-  have hL := (H.event j).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L
+  have hL := (H.event j).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point
     hM hqcan hv2 y (fun r hr hR => hder y r ⟨hr.1, hr.2.trans hv2⟩ hR)
   have hd := hL.dist_le_mul s ⟨hs1, hsv⟩ v ⟨hs1.trans hsv, le_rfl⟩
   have hsv' : |s - v| = v - s := by
     rw [abs_sub_comm]
     exact abs_of_nonneg (sub_nonneg.mpr hsv)
   rw [Real.dist_eq, Real.dist_eq, hsv'] at hd
-  exact le_two_mul_of_abs_inv_max_sub_le_C11SC hM hy hd hbud
+  exact le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
 
-theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
+theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
       InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
@@ -84,7 +84,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
   have hode : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r y ≤ 2 * (Λ * q) := by
     intro y hy r hr
-    refine H.scalar_le_two_mul_of_derivativeBound_C11SC j hder hΛq hqcan hv2
+    refine H.scalar_le_two_mul_of_derivativeBound j hder hΛq hqcan hv2
       (hs0.le.trans hr.1) hr.2 ?_ y (htop y hy)
     have hvr : q * (v - r) ≤ β :=
       (mul_le_mul_of_nonneg_left (sub_le_sub_left hr.1 v) hq.le).trans hqvs
@@ -101,15 +101,15 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     let τI : Icc (0 : ℝ) H.horizon :=
       ⟨r, hr0.le, hr.2.trans (hv2.le.trans (H.time_le_horizon_at _))⟩
     have hk : H.activeStage τI = j.castSucc :=
-      H.activeStage_eq_castSucc_C11G j τI (hs0.le.trans hr.1) (lt_of_le_of_lt hr.2 hv2)
-    have hfix := H.inFixedHI_stage_C11G hpin τI j.castSucc hk y
+      H.activeStage_eq_castSucc j τI (hs0.le.trans hr.1) (lt_of_le_of_lt hr.2 hv2)
+    have hfix := H.inFixedHI_stage hpin τI j.castSucc hk y
     rw [ObservedHistory.stageMetric_castSucc_apply] at hfix ⊢
     have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric r) y ≤ (2 * Λ) * q := by
       have h := hode y hy r hr
       change (H.event j).incoming.flow.scalar r y ≤ (2 * Λ) * q
       simpa only [mul_assoc] using h
     have hqr : 1 ≤ q * r := hqs.trans (mul_le_mul_of_nonneg_left hr.1 hq.le)
-    have h := sqrt_rmNormSq_le_of_HI_scalar_C11G _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
+    have h := sqrt_rmNormSq_le_of_HI_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
     have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
         (metricRm04At ((H.event j).incoming.flow.base.metric r) y)) ≤ Kr * q := h
     have hN := Real.sqrt_nonneg (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
@@ -182,7 +182,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
           Real.exp (9 * Kr * β) * (1 / Real.sqrt (C * q))) :=
           (ENNReal.ofReal_add hr0.le (by positivity)).symm
       _ ≤ ENNReal.ofReal (A / Real.sqrt q) := ENNReal.ofReal_le_ofReal hb
-  have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on_P6L2
+  have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on
     ((H.event j).incoming.flow.base.metric s) ((H.event j).incoming.flow.base.metric v) x
     (by positivity) hℓ _ hΩ hQ hz)
   have hzs := hode z hzΩ s ⟨le_rfl, hsv⟩
@@ -193,7 +193,7 @@ end WindowScal
 
 section SeedClosure
 
-theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeedAll_of_firstExit (K : RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
@@ -222,8 +222,8 @@ theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     (hlate : 1 ≤ R * (v - β / (K.toHistory.event j).incoming.flow.scalar v w))
     (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
-    (htop : PickedBallTop_C11PB Λ A K j v w) :
-    PickedBallWindowSeedAll_C11PB β Rad K j v w (seedTrace.point j.castSucc h1 h2)
+    (htop : PickedBallTop Λ A K j v w) :
+    PickedBallWindowSeedAll β Rad K j v w (seedTrace.point j.castSucc h1 h2)
       (dσ + ENNReal.ofReal (L / Real.sqrt R)) := by
   intro x hx v' hwin hv'v hv'1
   have hq : 0 < (K.toHistory.event j).incoming.flow.scalar v w := hR.trans_le hRq
@@ -243,13 +243,13 @@ theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     have h2' : R * s ≤ (K.toHistory.event j).incoming.flow.scalar v w * s :=
       mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
     exact hlate.trans (h1'.trans h2')
-  exact K.toHistory.seed_closure_firstExit_P6L4 haT hsmall hclock seedTrace ha₀ hpin j h1 h2 w x
+  exact K.toHistory.seed_closure_firstExit haT hsmall hclock seedTrace ha₀ hpin j h1 h2 w x
     hdσ ENNReal.toReal_nonneg hR hRq hC1 hRr hL hwv hx hwin hv'v hv'1 hv2 (hav.trans hwin)
     hvT (hlate' v' hwin)
-    (fun s hs1 hsv hs0 _ z hz => K.toHistory.windowScal_of_pickedTop_C11SC ha₀ hpin j hder hv2 hq
+    (fun s hs1 hsv hs0 _ z hz => K.toHistory.windowScal_of_pickedTop ha₀ hpin j hder hv2 hq
       hΛ hqcan hbud hC1 hΛC hrad w x htop hx s hs1 hsv hs0 (hlate' s hs1) z hz)
 
-theorem pickedBallWindowSeed_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeed_of_firstExit (K : RetainedCoreHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
@@ -278,13 +278,13 @@ theorem pickedBallWindowSeed_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     (hlate : 1 ≤ R * (v - β / (K.toHistory.event j).incoming.flow.scalar v w))
     (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
-    (htop : PickedBallTop_C11PB Λ A K j v w) :
-    PickedBallWindowSeed_C11PB β Rad qthr K j v w (seedTrace.point j.castSucc h1 h2)
+    (htop : PickedBallTop Λ A K j v w) :
+    PickedBallWindowSeed β Rad qthr K j v w (seedTrace.point j.castSucc h1 h2)
       (dσ + ENNReal.ofReal (L / Real.sqrt R)) :=
-  (pickedBallWindowSeedAll_of_firstExit_C11SC K haT hsmall hclock seedTrace ha₀ hpin j h1 h2 hder v
+  (pickedBallWindowSeedAll_of_firstExit K haT hsmall hclock seedTrace ha₀ hpin j h1 h2 hder v
     hv2 w hR hRq hΛ hqcan hbud hC1 hΛC hrad hRr hL hav hvT hlate hwv htop).toWindowSeed
 
-theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
+theorem pickedBallGrad_of_firstExit {Cg β : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -293,7 +293,7 @@ theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) (n : ℕ) {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
@@ -328,10 +328,10 @@ theorem pickedBallGrad_of_firstExit_C11SC {Cg β : ℝ} {Cgrad : ℝ≥0}
               ((K n).toHistory.activeStage_mono (has n))
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)))
-    (htop : PickedBallTop_C11PB Λ A (K n) j v w) :
-    PickedBallGrad_C11PB β Rad (Cg * R n) Cgrad (K n) j v w :=
-  pickedBallGrad_of_hgood_C11PB K hgood hC2 n j v hv2 h1 h2 w hav hvs hvL
-    (pickedBallWindowSeed_of_firstExit_C11SC (K n) (haT n) hsmall hclock (seedTrace n) ha₀ hpin j
+    (htop : PickedBallTop Λ A (K n) j v w) :
+    PickedBallGrad β Rad (Cg * R n) Cgrad (K n) j v w :=
+  pickedBallGrad_of_hgood K hgood hC2 n j v hv2 h1 h2 w hav hvs hvL
+    (pickedBallWindowSeed_of_firstExit (K n) (haT n) hsmall hclock (seedTrace n) ha₀ hpin j
       h1 h2 hder v hv2 w hR hRq hΛ hqcan hbud hC1 hΛC hrad hRr hL hav (hvs.trans (hsT n)) hlate
       hwv htop)
 

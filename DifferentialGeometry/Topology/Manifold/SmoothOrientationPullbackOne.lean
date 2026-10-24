@@ -18,7 +18,7 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable [TopologicalSpace K] (J : ModelWithCorners ℝ F K)
 variable [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
 
-theorem continuousAt_coordinateDifferentialEquiv_one_SSTD (f : M → N)
+theorem continuousAt_coordinateDifferentialEquiv_one (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (p : M) :
     ContinuousAt (fun x : ↥((chartAt H p).source ∩ f ⁻¹' (chartAt K (f p)).source) =>
       (coordinateDifferentialEquiv I J f hbij p x : E →L[ℝ] F))
@@ -36,7 +36,7 @@ theorem continuousAt_coordinateDifferentialEquiv_one_SSTD (f : M → N)
   rw [he]
   exact h'
 
-theorem pullbackTangentOrientation_localRepresentations_one_SSTD (f : M → N)
+theorem pullbackTangentOrientation_localRepresentations_one (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x))
     (o : SmoothOrientation J N) (p : M) :
     ∃ U : Opens M, ∃ hU : (U : Set M) ⊆ (chartAt H p).source,
@@ -51,7 +51,7 @@ theorem pullbackTangentOrientation_localRepresentations_one_SSTD (f : M → N)
       (pullbackTangentOrientation I J f hbij o.val x.val)
   let C : S → E ≃L[ℝ] F := coordinateDifferentialEquiv I J f hbij p
   have hc : ContinuousAt (fun x : S => (C x : E →L[ℝ] F)) pS :=
-    continuousAt_coordinateDifferentialEquiv_one_SSTD I J f hf hbij p
+    continuousAt_coordinateDifferentialEquiv_one I J f hf hbij p
   let tgt : S → Orientation ℝ F (Fin (Module.finrank ℝ F)) := fun x =>
     Orientation.map _ (preferredChartTangentEquiv J (f p) (f x.val) x.property.2).toLinearEquiv
       (o.val (f x.val))
@@ -67,26 +67,26 @@ theorem pullbackTangentOrientation_localRepresentations_one_SSTD (f : M → N)
   obtain ⟨U, hU, hpU, hg⟩ := locallyConstant_neighborhood_of_eventually_eq S pS g h
   exact ⟨U, fun y hy => (hU hy).1, hpU, hg⟩
 
-def pullbackSmoothOrientationOne_SSTD (f : M → N) (hf : ContMDiff I J 1 f)
+def pullbackSmoothOrientationOne (f : M → N) (hf : ContMDiff I J 1 f)
     (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (o : SmoothOrientation J N) :
     SmoothOrientation I M :=
   smoothOrientationOfLocalRepresentations I (pullbackTangentOrientation I J f hbij o.val)
-    (pullbackTangentOrientation_localRepresentations_one_SSTD I J f hf hbij o)
+    (pullbackTangentOrientation_localRepresentations_one I J f hf hbij o)
 
 theorem pullbackSmoothOrientationOne_SSTD_apply (f : M → N) (hf : ContMDiff I J 1 f)
     (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (o : SmoothOrientation J N) (x : M) :
-    (pullbackSmoothOrientationOne_SSTD I J f hf hbij o).val x =
+    (pullbackSmoothOrientationOne I J f hf hbij o).val x =
       tangentOrientationEquiv (differentialEquivOfBijective I J f hbij x).symm.toLinearEquiv
         (o.val (f x)) := rfl
 
-theorem nonempty_manifoldOrientation_pullback_one_SSTD {n : ℕ} (f : M → N)
+theorem nonempty_manifoldOrientation_pullback_one {n : ℕ} (f : M → N)
     (hf : ContMDiff I J 1 f) (hbij : ∀ x : M, Bijective (mfderiv I J f x))
     (oN : DifferentialGeometry.ManifoldOrientation J N n) (hE : Module.finrank ℝ E = n) :
     Nonempty (DifferentialGeometry.ManifoldOrientation I M n) := by
   have hF := oN.dimension_eq
   subst hF
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation I
-    (pullbackSmoothOrientationOne_SSTD I J f hf hbij
+    (pullbackSmoothOrientationOne I J f hf hbij
       (smoothOrientationOfManifoldOrientation J oN))
   exact ⟨hE ▸ O⟩
 

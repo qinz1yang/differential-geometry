@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem continuous_cast_S145 {A B : OrientedThreeStage.{u}} (h : A = B) :
+theorem continuous_cast {A B : OrientedThreeStage.{u}} (h : A = B) :
     Continuous (cast (congrArg OrientedThreeStage.Carrier h)) := by
   subst h
   exact continuous_id
@@ -27,27 +28,27 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hold.Carrier}
 
-theorem liftMap_map_eq_mold_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem liftMap_map_eq_mold (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     (hT : start ≤ (τ : ℝ)) {x : Hold.Carrier} (hx : x ∈ p.neighborhood) :
-    liftMap_S65 (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1 (p.stages τ hτ).2
+    liftMap (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1 (p.stages τ hτ).2
       (p.map ((τ : ℝ), x)) = mold τ hT x :=
-  eq_of_heq ((liftMap_heq_S65 (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1
+  eq_of_heq ((liftMap_heq (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1
     (p.stages τ hτ).2 (p.map ((τ : ℝ), x))).symm.trans (p.agrees τ hτ hT x hx))
 
-theorem liftMap_continuous_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem liftMap_continuous (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b) :
-    Continuous (liftMap_S65 (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1 (p.stages τ hτ).2) :=
-  (continuous_cast_S145 (postStage_eq_stage_active_CPD2 F.observation p.n τ).symm).comp
-    (backwardSurvivorMap_contMDiff_S110 (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _).continuous
+    Continuous (liftMap (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1 (p.stages τ hτ).2) :=
+  (continuous_cast (postStage_eq_stage_active F.observation p.n τ).symm).comp
+    (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _).continuous
 
-theorem patch_flowline2_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem patch_flowline2 (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (y : (F.tower.history p.n).toHistory.backwardSurvivorDomain p.first p.last p.ordered)
     (W : Set ℝ) (w₀ : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier) :
     ∃ w₂ : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier,
       (∀ (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
         (hτW : (τ : ℝ) ∈ W),
-        w₂ τ hτW = liftMap_S65 (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1
+        w₂ τ hτW = liftMap (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1
           (p.stages τ hτ).2 y) ∧
       (∀ s : ℝ, p.a < s → s < p.b → ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -63,13 +64,13 @@ theorem patch_flowline2_S145 (p : PersistentModelPatch F Hold start α (sourceSl
   classical
   let w₂ : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier := fun s hsW =>
     if h : s ∈ Ioo p.a p.b then
-      liftMap_S65 (F := F) p.n p.first p.last p.ordered
+      liftMap (F := F) p.n p.first p.last p.ordered
         ⟨s, p.a_nonneg.trans h.1.le, h.2.le.trans p.horizon⟩
         (p.stages ⟨s, p.a_nonneg.trans h.1.le, h.2.le.trans p.horizon⟩ h).1
         (p.stages ⟨s, p.a_nonneg.trans h.1.le, h.2.le.trans p.horizon⟩ h).2 y
     else w₀ s hsW
   have hval : ∀ (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
-      (hτW : (τ : ℝ) ∈ W), w₂ τ hτW = liftMap_S65 (F := F) p.n p.first p.last p.ordered τ
+      (hτW : (τ : ℝ) ∈ W), w₂ τ hτW = liftMap (F := F) p.n p.first p.last p.ordered τ
         (p.stages τ hτ).1 (p.stages τ hτ).2 y := by
     intro τ hτ hτW
     change (if h : (τ : ℝ) ∈ Ioo p.a p.b then _ else _) = _
@@ -79,18 +80,18 @@ theorem patch_flowline2_S145 (p : PersistentModelPatch F Hold start α (sourceSl
   refine ⟨p.n, p.first, p.last, p.ordered, p.a, p.b, hsa, hsb, p.horizon, p.stages, y, ?_⟩
   intro r hr hrW
   rw [hval r hr hrW]
-  exact liftMap_heq_S65 (F := F) p.n p.first p.last p.ordered r (p.stages r hr).1 (p.stages r hr).2 y
+  exact liftMap_heq (F := F) p.n p.first p.last p.ordered r (p.stages r hr).1 (p.stages r hr).2 y
 
 end Patch
 
-theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem closed_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
-    (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-      Nonempty (PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t x))
+      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
+    (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice Ω t,
+      Nonempty (PersistentModelPatch F Hold start α (sourceSlice Ω) mold t x))
     (R r : ℝ) (hr : start ≤ r) (hRα : ∀ s, r ≤ s → R < 2 * (α s)⁻¹)
     (t : ℝ) (W : Set ℝ) (w : ∀ s : ℝ, s ∈ W → (postStage F.observation s).Carrier) (hW : Icc r t ⊆ W)
     (hlift : ∀ s ∈ Icc r t, ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -145,20 +146,20 @@ theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differ
   let τs : Icc (0 : ℝ) (F.tower.history p.n).horizon :=
     ⟨s, p.a_nonneg.trans hsab.1.le, hsab.2.le.trans p.horizon⟩
   let Fm : ℝ × Hold.Carrier → (postStage F.observation s).Carrier := fun q =>
-    liftMap_S65 (F := F) p.n p.first p.last p.ordered τs (p.stages τs hsab).1 (p.stages τs hsab).2 (p.map q)
+    liftMap (F := F) p.n p.first p.last p.ordered τs (p.stages τs hsab).1 (p.stages τs hsab).2 (p.map q)
   have hk3 : ∀ k, σ k ∈ Ioo p.a p.b → x k ∈ p.neighborhood → w s (hW hs) = Fm (σ k, x k) := by
     intro k hk1 hk2
-    obtain ⟨w₂, hw₂val, hw₂lift⟩ := patch_flowline2_S145 p (p.map (σ k, x k)) W w
+    obtain ⟨w₂, hw₂val, hw₂lift⟩ := patch_flowline2 p (p.map (σ k, x k)) W w
     have hσk := hσs k
     have hIcc : Icc s (σ k) ⊆ W := fun u hu => hW ⟨hs.1.trans hu.1, hu.2.trans (hσt _)⟩
     have hab : ∀ u ∈ Icc s (σ k), u ∈ Ioo p.a p.b := fun u hu =>
       ⟨lt_of_lt_of_le p.before hu.1, lt_of_le_of_lt hu.2 hk1.2⟩
-    have hfl := flowline_unique_Icc_S115 F W w w₂ s (σ k) hs0 hσk.le hIcc
+    have hfl := flowline_unique_Icc F W w w₂ s (σ k) hs0 hσk.le hIcc
       (fun u hu => hlift u ⟨hs.1.trans hu.1, hu.2.trans (hσt _)⟩)
       (fun u hu => hw₂lift u (hab u hu).1 (hab u hu).2)
       (by
         rw [hw₂val ⟨σ k, p.a_nonneg.trans hk1.1.le, hk1.2.le.trans p.horizon⟩ hk1 (hIcc ⟨hσk.le, le_rfl⟩)]
-        rw [liftMap_map_eq_mold_S145 p ⟨σ k, p.a_nonneg.trans hk1.1.le, hk1.2.le.trans p.horizon⟩ hk1
+        rw [liftMap_map_eq_mold p ⟨σ k, p.a_nonneg.trans hk1.1.le, hk1.2.le.trans p.horizon⟩ hk1
           (hr.trans (hs.1.trans hσk.le)) hk2]
         exact (hxm k).symm)
     rw [hfl s ⟨le_rfl, hσk.le⟩, hw₂val τs hsab (hIcc ⟨le_rfl, hσk.le⟩)]
@@ -166,7 +167,7 @@ theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differ
     (p.smooth.contMDiffAt ((isOpen_Ioo.prod p.neighborhood.isOpen).mem_nhds
       ⟨hsab, p.mem_neighborhood⟩)).continuousAt
   have hFc : ContinuousAt Fm (s, a) :=
-    ((liftMap_continuous_S145 p τs hsab).continuousAt).comp hmapc
+    ((liftMap_continuous p τs hsab).continuousAt).comp hmapc
   have hall : ∀ V ∈ nhds (Fm (s, a)), w s (hW hs) ∈ V := by
     intro V hV
     obtain ⟨U1, hU1, U2, hU2, hsub⟩ := mem_nhds_prod_iff.1 (hFc.preimage_mem_nhds hV)
@@ -182,6 +183,6 @@ theorem closed_step_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differ
     exact (pure_le_iff.2 hall : pure (w s (hW hs)) ≤ nhds (Fm (s, a)))
   refine ⟨a, ?_, hda⟩
   rw [← hz]
-  exact (liftMap_map_eq_mold_S145 p τs hsab hss p.mem_neighborhood).symm
+  exact (liftMap_map_eq_mold p τs hsab hss p.mem_neighborhood).symm
 
 end DifferentialGeometry.RicciFlow.LongTime

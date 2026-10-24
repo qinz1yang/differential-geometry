@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,15 +32,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem mfderiv_eventually_mul_ne_zero_BGR {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+theorem mfderiv_eventually_mul_ne_zero {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     {F r a : M → ℝ} {y : M} (hev : F =ᶠ[𝓝 y] fun z => r z * a z)
     (hr : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y) (ha : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) a y)
     (h0 : r y = 0) (hapos : a y ≠ 0) (hreg : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y ≠ 0) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F y ≠ 0 := by
-  rw [hev.mfderiv_eq, mfderiv_mul_of_eq_zero_ZSP35 hr ha h0]
+  rw [hev.mfderiv_eq, mfderiv_mul_of_eq_zero hr ha h0]
   exact smul_ne_zero hapos hreg
 
 private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
@@ -57,7 +57,7 @@ private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
     (contMDiffAt_const.mul (hv y)).mdifferentiableAt (by decide)
   have hr0 : u y / v y - q = 0 := by
     rw [hface, mul_div_assoc, div_self hvpos.ne', mul_one, sub_self]
-  exact mfderiv_eventually_mul_ne_zero_BGR hev hrd hbd hr0
+  exact mfderiv_eventually_mul_ne_zero hev hrd hbd hr0
     (mul_pos (inv_pos.mpr hR) hvpos).ne' hreg
 
 private theorem marker_band_lt_BGR {d R m : ℝ} (hδ : d < 1 / 1000) (hR : 0 < R)
@@ -70,12 +70,12 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem delta_zero_nonneg_E_BGR : 0 ≤ 200 * c 2 / T := by
-  have hc := C.toChain.c_two_pos_BCG6K
-  have hT := C.T_ge_one_BGR
+theorem delta_zero_nonneg_E : 0 ≤ 200 * c 2 / T := by
+  have hc := C.toChain.c_two_pos
+  have hT := C.T_ge_one
   exact div_nonneg (mul_nonneg (by norm_num) hc.le) (by linarith only [hT])
 
-theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
+theorem zeroMarker_pos_band (k : S.ZeroIdx) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
@@ -84,15 +84,15 @@ theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
     ∀ z, 39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z →
       (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100 →
       99 / 100 * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
-        (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd := by
+        (C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).snd := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   intro z h1 h2
-  let fz : WithLp 2 (ℝ² × ℝ) := C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))
-  let gz : WithLp 2 (ℝ² × ℝ) := cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z
+  let fz : WithLp 2 (ℝ² × ℝ) := C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))
+  let gz : WithLp 2 (ℝ² × ℝ) := globalBlockMap S.family.toLocalPacketsOnB S.family.zero z
     (.inr (.inr (.inr (.inl k))))
   have hR : 0 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hband : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∈
@@ -102,14 +102,14 @@ theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
       ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) := rfl
   have hd : |fz.snd - gz.snd| ≤ ‖fz - gz‖ := by
     rw [← WithLp.sub_snd]
-    exact (abs_block_components_le_GAF2 (fz - gz)).2
+    exact (abs_block_components_le (fz - gz)).2
   rw [hg, hone, mul_one] at hd
-  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
+  have hZE := C.toChain.zeroBind (lt_of_lt_of_le zero_lt_one C.T_ge_one) C.e_lt_E k
   have hlt := (abs_lt.mp (hd.trans_lt (hZE z))).1
   have hlow : (1 - 200 * c 2 / T) * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius < fz.snd := by
     linarith only [hlt]
-  exact marker_band_lt_BGR C.delta_zero_lt_E_BGR hR hlow
-theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
+  exact marker_band_lt_BGR C.delta_zero_lt_E hR hlow
+theorem zspDefiner_sub_eventually (k : S.ZeroIdx) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
@@ -117,47 +117,47 @@ theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
     letI := S.family.instMetricC
     ∀ y, 39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y →
       (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y < 41 / 100 →
-      (fun z => zspDefiner_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-        C.toChain.zeroBindMap_BGR z - 2 / 5) =ᶠ[𝓝 y] fun z =>
-        (((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-          (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) *
+      (fun z => definer S.family.toLocalPacketsOnB S.family.zero k
+        C.toChain.zeroBindMap z - 2 / 5) =ᶠ[𝓝 y] fun z =>
+        (((C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
+          (C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) *
         (((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
-          (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd) := by
+          (C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).snd) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   intro y h1 h2
-  have hηc := (zsp_radial_facts_ZSP35_BGR S.family.zero k).1
+  have hηc := (radial_facts S.family.zero k).1
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   filter_upwards [((isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)).mem_nhds
     ⟨h1, h2⟩] with z hz
-  have hvz := C.zeroMarker_pos_band_BGR k z hz.1 hz.2
-  rw [zspDefiner_sub_eq_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.toChain.zeroBindMap_BGR hz.1 hz.2 (by linarith only [hvz, hR])]
+  have hvz := C.zeroMarker_pos_band k z hz.1 hz.2
+  rw [definer_sub_eq S.family.toLocalPacketsOnB S.family.zero k
+    C.toChain.zeroBindMap hz.1 hz.2 (by linarith only [hvz, hR])]
   ring
-theorem contMDiff_zeroCoord_marker_E_BGR (k : S.ZeroIdx_BAUGC) :
+theorem contMDiff_zeroCoord_marker_E (k : S.ZeroIdx) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-      (fun z => ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) ∧
+      (fun z => ((C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-      (fun z => (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd) := by
-  have hsm := C.contMDiff_zeroBindMap_E_BGR
+      (fun z => (C.toChain.zeroBindMap z (.inr (.inr (.inr (.inl k))))).snd) := by
+  have hsm := C.contMDiff_zeroBindMap_E
   exact ⟨((EuclideanSpace.proj (0 : Fin 2)).comp (blockVectorCLM
-      (V := fun _ : S.IntTag_BAUGA => ℝ²)
+      (V := fun _ : S.IntTag => ℝ²)
         (.inr (.inr (.inr (.inl k)))))).contDiff.comp_contMDiff hsm,
-    (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA => ℝ²)
+    (blockMarkerCLM (V := fun _ : S.IntTag => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hsm⟩
 
-theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
+theorem mfderiv_zspDefiner_ne_zero (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    ∀ y ∈ zspFace_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k C.toChain.zeroBindMap_BGR,
-      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => zspDefiner_ZSP35_BGR S.family.toLocalPacketsOnB
-        S.family.zero k C.toChain.zeroBindMap_BGR z - 2 / 5) y ≠ 0 := by
+    ∀ y ∈ zeroFace S.family.toLocalPacketsOnB S.family.zero k C.toChain.zeroBindMap,
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => definer S.family.toLocalPacketsOnB
+        S.family.zero k C.toChain.zeroBindMap z - 2 / 5) y ≠ 0 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -165,18 +165,18 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   let _ := S.family.instMetricC
   intro y hy
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  have hδ := C.delta_zero_lt_E_BGR
-  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
-  have hrad := zsp02_original_radial_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.toChain.zeroBindMap_BGR hδ hZE
+  have hδ := C.delta_zero_lt_E
+  have hZE := C.toChain.zeroBind (lt_of_lt_of_le zero_lt_one C.T_ge_one) C.e_lt_E k
+  have hrad := zeroModel_radial_bounds S.family.toLocalPacketsOnB S.family.zero k
+    C.toChain.zeroBindMap hδ hZE
   have hyη := abs_lt.mp ((hrad y hy.1).2.2
     (hy.2.trans (by rw [show (4 / 10 : ℝ) = 2 / 5 by norm_num])))
-  have hvy := C.zeroMarker_pos_band_BGR k y (by linarith only [hyη.1]) (by linarith only [hyη.2])
-  have hvd := (C.contMDiff_zeroCoord_marker_E_BGR k).2
+  have hvy := C.zeroMarker_pos_band k y (by linarith only [hyη.1]) (by linarith only [hyη.2])
+  have hvd := (C.contMDiff_zeroCoord_marker_E k).2
   have hvpos := (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR).trans hvy
   exact mfderiv_eventually_ratio_mul_ne_zero_BGR
-    (C.zspDefiner_sub_eventually_BGR k y (by linarith only [hyη.1]) (by linarith only [hyη.2]))
-    hvd hR hvpos hy.2 (C.zeroRatio_regular_BGR hεr k y hy)
+    (C.zspDefiner_sub_eventually k y (by linarith only [hyη.1]) (by linarith only [hyη.2]))
+    hvd hR hvpos hy.2 (C.zeroRatio_regular hεr k y hy)
 private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
     {H : W.pieceInterior ⊤ → ℝ} {φ : W.pieceInterior ⊤ → W.Carrier} {y : W.pieceInterior ⊤}
     (hfun : H = F ∘ φ) (hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) F (φ y))
@@ -187,28 +187,28 @@ private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
   rw [hfun, mfderiv_comp y hF hφ, hd] at hne
   exact hne (ContinuousLinearMap.ext fun v => rfl)
 
-theorem zeroDefinerW_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
-    ∀ p, C.toChain.zeroDefinerW_BGR k p = 0 →
-      mfderiv W.model 𝓘(ℝ, ℝ) (C.toChain.zeroDefinerW_BGR k) p ≠ 0 := by
+theorem zeroDefinerW_regular (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
+    ∀ p, C.toChain.zeroDefinerW k p = 0 →
+      mfderiv W.model 𝓘(ℝ, ℝ) (C.toChain.zeroDefinerW k) p ≠ 0 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, he, hT, -⟩ := C.std
-  have hT1 : 1 ≤ T := C.T_ge_one_BGR
+  have hT1 : 1 ≤ T := C.T_ge_one
   intro p hp
-  have hpf : p ∈ C.toChain.actualZeroFace_BIFc k := by
-    rw [← C.toChain.zeroDefinerW_eq_zero_iff_BGR hΔ hT he k]
+  have hpf : p ∈ C.toChain.actualZeroFace k := by
+    rw [← C.toChain.zeroDefiner_eq_zero_iff hΔ hT he k]
     exact hp
-  rw [C.toChain.actualZeroFace_eq_image_BGR hT1 he k] at hpf
+  rw [C.toChain.actualZeroFace_eq_image hT1 he k] at hpf
   obtain ⟨y, hy, rfl⟩ := hpf
   intro hd
-  have hG := (C.contMDiff_zeroDefinerW_BGR k).mdifferentiableAt (n := ∞) (by decide) (x := y.val)
-  have hfun := funext fun z => (C.toChain.zeroDefinerW_val_BGR k z).symm
-  have hne := C.mfderiv_zspDefiner_ne_zero_BGR hεr k y hy
+  have hG := (C.contMDiff_zeroDefinerW k).mdifferentiableAt (n := ∞) (by decide) (x := y.val)
+  have hfun := funext fun z => (C.toChain.zeroDefinerW_val k z).symm
+  have hne := C.mfderiv_zspDefiner_ne_zero hεr k y hy
   exact mfderiv_comp_ne_zero_of_eq_comp_BGR (φ := Subtype.val) hfun hG
-    (mdifferentiableAt_val_BCG7 W y) hne hd
+    (mdifferentiableAt_val W y) hne hd
 
 end BoundaryGaf02ChainE
 

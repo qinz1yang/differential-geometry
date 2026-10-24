@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 section
 

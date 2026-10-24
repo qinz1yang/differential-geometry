@@ -1,5 +1,8 @@
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
+import DifferentialGeometry.Analysis.Integration.Integral.FiniteCover
 
 set_option autoImplicit false
 
@@ -688,9 +691,26 @@ theorem mem_regularizedActionValues_split_at_parameter {first last : Fin (H.even
     A ∈ H.regularizedActionValues first last hle T B u v p q ↔
       ∃ x : (H.stage k).Carrier, ∃ A₁ A₂ : WithTop ℝ,
         A₁ ∈ H.regularizedActionValues k last hkl T B u c p x ∧
-        A₂ ∈ H.regularizedActionValues first k hfk T B c v x q ∧ A₁ + A₂ = A :=
-  ⟨H.split_parameter_forward hle k hfk hkl hu huc hcv hupper hlower hc hscalar p q,
-    H.split_parameter_backward hle k hfk hkl hu huc hcv hupper hlower hc hscalar p q⟩
+        A₂ ∈ H.regularizedActionValues first k hfk T B c v x q ∧ A₁ + A₂ = A := by
+  have h :=
+    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.actionValues_eq_iUnion_image2_add
+      (H.regularizedActionValues first last hle T B u v p q)
+      (fun x : (H.stage k).Carrier => H.regularizedActionValues k last hkl T B u c p x)
+      (fun x : (H.stage k).Carrier => H.regularizedActionValues first k hfk T B c v x q)
+      (fun A hA => by
+        obtain ⟨x, A₁, A₂, h1, h2, rfl⟩ :=
+          H.split_parameter_forward hle k hfk hkl hu huc hcv hupper hlower hc hscalar p q hA
+        exact ⟨x, A₁, h1, A₂, h2, rfl⟩)
+      (fun x A₁ h1 A₂ h2 =>
+        H.split_parameter_backward hle k hfk hkl hu huc hcv hupper hlower hc hscalar p q
+          ⟨x, A₁, A₂, h1, h2, rfl⟩)
+  rw [h]
+  simp only [Set.mem_iUnion, Set.mem_image2]
+  constructor
+  · rintro ⟨x, A₁, h1, A₂, h2, rfl⟩
+    exact ⟨x, A₁, A₂, h1, h2, rfl⟩
+  · rintro ⟨x, A₁, A₂, h1, h2, rfl⟩
+    exact ⟨x, A₁, h1, A₂, h2, rfl⟩
 
 theorem mem_Icc_of_mem_regularizedStage_Icc {first last : Fin (H.eventCount + 1)}
     {T u v s : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
@@ -959,24 +979,15 @@ private theorem intervalIntegrable_stage_iff
       IntervalIntegrable (lRegularizedLagrangian W.S T γ) volume W.a W.b := by
   have hb (j : H.StageInterval lo hi) :=
     (H.regularizedStage_bounds W.nonneg W.lt.le W.upper_mem_Icc W.lower j).2.1
-  constructor
-  · intro hall
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le W.lt.le]
-    have hU : IntegrableOn (lRegularizedLagrangian W.S T γ) (⋃ j : H.StageInterval lo hi,
-        Icc (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val)) :=
-      integrableOn_finite_iUnion.2 fun j => (integrableOn_Icc_iff_integrableOn_Ioo
-        (f := lRegularizedLagrangian W.S T γ)).2
-        (((intervalIntegrable_iff_integrableOn_Ioo_of_le (hb j)).1 (hall j)).congr_fun_ae
-          (W.stageRegularizedLagrangian_ae_eq α γ hγ heq j))
-    exact hU.mono_set fun s hs => mem_iUnion.2 (W.exists_mem_piece hs)
-  · intro hint j
-    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le (hb j)]
-    have hsub : uIcc (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val) ⊆
-        uIcc W.a W.b := by
-      rw [uIcc_of_le (hb j), uIcc_of_le W.lt.le]
-      exact W.piece_subset j
-    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le (hb j)).1
-      (hint.mono_set hsub)).congr_fun_ae (W.stageRegularizedLagrangian_ae_eq α γ hγ heq j).symm
+  exact (DifferentialGeometry.Analysis.intervalIntegrable_iff_forall_finiteCover
+    (fun j : H.StageInterval lo hi => H.regularizedStageStart T W.a j.val)
+    (fun j : H.StageInterval lo hi => H.regularizedStageEnd T W.b j.val)
+    (lRegularizedLagrangian W.S T γ)
+    (fun j : H.StageInterval lo hi => H.stageRegularizedLagrangian j.val T (α j))
+    W.lt.le (fun j => hb j) (fun j => W.piece_subset j)
+    (fun s hs => Set.mem_iUnion.2 (W.exists_mem_piece hs))
+    (fun j => (W.stageRegularizedLagrangian_ae_eq α γ hγ heq j).symm)).symm
+
 
 theorem regularizedExtendedAction_eq_coe {B : ℝ}
     (hscalar : ∀ j : H.StageInterval lo hi,

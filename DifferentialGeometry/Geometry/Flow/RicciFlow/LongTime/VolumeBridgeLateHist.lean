@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,12 +16,12 @@ private local instance sigmaCompactTRO_L {Q : OrientedThreeStage.{u}} {a s : ℝ
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem stageMetric_castSucc_S10 (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
+theorem stageMetric_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
     H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
   unfold ObservedHistory.stageMetric
   rw [Fin.lastCases_castSucc]
 
-theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
+theorem history_late_chain (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
       -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
@@ -46,12 +47,11 @@ theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     exact absurd this (by simp [Fin.le_def])
   by_cases hl : k0 = Fin.last H.eventCount
   · subst hl
-    have h := closed_slab_step_gen_S10 (H.finalSlab hlt) hc (H.time_nonneg _) T0 hk0 hT0
+    have h := closed_slab_step_gen (H.finalSlab hlt) hc (H.time_nonneg _) T0 hk0 hT0
       (hRfin)
     rw [ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) T0]
     exact h
-  ·
-    have hstep0 : ∀ i : Fin H.eventCount, k0 = i.castSucc →
+  · have hstep0 : ∀ i : Fin H.eventCount, k0 = i.castSucc →
         (riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.initialMetric i.succ) univ).toReal /
             (H.time i.succ + c) ^ (3 / 2 : ℝ) ≤
           (riemannianVolumeMeasure ThreeModel (H.stage i.castSucc).Carrier (H.stageMetric i.castSucc T0) univ).toReal /
@@ -59,8 +59,8 @@ theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
       intro i hi
       subst hi
       have hnx := hnext i rfl
-      have h := event_step_gen_S10 (H.event i) hc T0 hk0 hnx (H.time_nonneg _) (hRev i) (hB i hnx)
-      rw [H.event_output i, stageMetric_castSucc_S10] at *
+      have h := event_step_gen (H.event i) hc T0 hk0 hnx (H.time_nonneg _) (hRev i) (hB i hnx)
+      rw [H.event_output i, stageMetric_castSucc] at *
       exact h
     let Vb : ℝ := (riemannianVolumeMeasure ThreeModel (H.stage k0).Carrier (H.stageMetric k0 T0) univ).toReal /
         (T0 + c) ^ (3 / 2 : ℝ)
@@ -88,13 +88,13 @@ theorem history_late_chain_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
             by_contra hn
             exact h2 (hmax _ (not_lt.mp hn))
           have hnx : T0 < H.time i.succ := h3.trans (H.time_strictMono (Fin.castSucc_lt_succ))
-          have h := event_step_S10 (H.event i) hc (H.time_nonneg _) (hRev i) (hB i hnx)
+          have h := event_step (H.event i) hc (H.time_nonneg _) (hRev i) (hB i hnx)
           rw [H.event_output i, H.event_initial i] at h
           simp only [u, h1, h2, if_false]
           exact h
     have h0 : u (Fin.last H.eventCount) ≤ u 0 := hu (Fin.zero_le _)
     have hz : u 0 = Vb := by simp [u, Fin.zero_le]
-    have hfin := closed_slab_step_S10 (H.finalSlab hlt) hc (H.time_nonneg _) hRfin
+    have hfin := closed_slab_step (H.finalSlab hlt) hc (H.time_nonneg _) hRfin
     rw [H.final_initial hlt] at hfin
     have hlast : ¬ Fin.last H.eventCount ≤ k0 := fun h => hl (le_antisymm (Fin.le_last _) h)
     have hul : u (Fin.last H.eventCount) =

@@ -99,7 +99,7 @@ theorem exists_unified_chartFlow
     apply hΦ_cd_V4.mono
     intro w hw
     refine ⟨?_, ?_⟩
-    · exact (Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
+    · exact (_root_.Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
     · refine ⟨?_, ?_⟩
       · linarith [hw.2.1]
       · linarith [hw.2.2]
@@ -139,7 +139,7 @@ theorem exists_unified_chartFlow
     have h_inner_le_outer : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
     have h_in_outer : Φ (((x₀, v) : E × E), s) ∈
         Metric.closedBall ((x₀, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
+      _root_.Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
     exact hb_sub h_in_outer
   have hΦ_phase : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T) T,
       HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))

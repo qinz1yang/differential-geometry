@@ -35,7 +35,7 @@ theorem fc23_edgebase_lift_RFC (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b
     (hΔ : 1 ≤ Δ) (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ F.centres) {x : X}
     (hx : x ∈ ball i (20 * Δ * ρ i)) {a : ℝ} (ha : a = 1 ∨ a = -1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |egpRaw F i y - egpRaw F i x - 400 * Δ * a| < 2 * b ∧
       (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
       y ∈ ball i (441 * Δ * ρ i) ∧ x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧
@@ -53,11 +53,11 @@ theorem fc23_edgebase_lift_RFC (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b
     linarith
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
   have hb1 : 5 * b ≤ Δ := by linarith
-  have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+  have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball hri hx
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have h400 : |400 * Δ * a| = 400 * Δ := by
     rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Bi
+  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a) (by
       change |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]
@@ -82,7 +82,7 @@ theorem fc23_edgebase_lift_RFC (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b
   have hsep : 100 * Δ * ρ i < dist x y := by nlinarith
   have hdpos : 0 < dist x y := lt_of_le_of_lt (by positivity) hsep
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
   rw [hyy] at hgy
@@ -97,7 +97,7 @@ theorem fc23_edgebase_edge_tests_RFC
     {x : X} (hx : x ∈ ball i (20 * Δ * ρ i)) (hxj : x ∈ ball j (57 * Δ * ρ j)) {a : ℝ}
     (ha : a = 1 ∨ a = -1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |egpRaw F i y - egpRaw F i x - 400 * Δ * a| < 2 * b ∧
       (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
       x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧ 100 * Δ * ρ i < dist x y ∧
@@ -139,7 +139,7 @@ theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
     (hj : j ∈ L.slim.centres) (hs1 : 99 / 100 < ρ j / ρ i) {x : X}
     (hx : x ∈ ball i (20 * Δ * ρ i)) (hxj : x ∈ ball j (92 / 100 * (10 ^ 6 * Δ) * ρ j)) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |slimRaw_KA3 L j y - slimRaw_KA3 L j x - 10 * (10 ^ 6 * Δ)| < 2 * β 1 ∧
       (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
       dist x y ≤ (10 * (10 ^ 6 * Δ) + 3 * β 1) * ρ j ∧
@@ -148,7 +148,7 @@ theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
       x ∈ ball i (100 * Δ * ρ i) ∧ 100 * Δ * ρ i < 200 * Δ * ρ i ∧
       200 * Δ * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
       ∃ z : X, dist x z = 200 * Δ * ρ i ∧ dist z y = dist x y - 200 * Δ * ρ i ∧
-        z ∈ ball i (220 * Δ * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z := by
+        z ∈ ball i (220 * Δ * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z := by
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   have hrj := hρ j
@@ -166,7 +166,7 @@ theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
   have hb1 : β 1 ≤ 1 / 1000 := hβL.trans (by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith)
   have hxjd : dist x j < 92 / 100 * (10 ^ 6 * Δ) * ρ j := mem_ball.mp hxj
-  obtain ⟨y, hdxy, hlift, hyj⟩ := slim_lift_KA5 L hj (t := 10 * (10 ^ 6 * Δ)) hxjd
+  obtain ⟨y, hdxy, hlift, hyj⟩ := slim_lift L hj (t := 10 * (10 ^ 6 * Δ)) hxjd
     (by positivity) (by linarith)
   have hD1 : (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y := by
     have h' : 10 * (10 ^ 6 * Δ) - 3 * β 1 ≤ (ρ j)⁻¹ * dist x y := by
@@ -183,7 +183,7 @@ theorem fc23_edgebase_slim_tests_RFC {Λ : ℝ} {σs : ℝ} {K : ℕ}
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
   have h200 : 200 * Δ * ρ i ≤ dist x y := by linarith
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (200 * Δ * ρ i) (by positivity) h200
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
@@ -213,7 +213,7 @@ theorem fc23_edgebase_zero_tests_RFC
     (hx : x ∈ ball i (20 * Δ * ρ i)) (hρx1 : 99 / 100 * ρ i < ρ x) (hρx2 : ρ x < 101 / 100 * ρ i)
     {a₀ : ℝ} (ha₀ : a₀ = 1 ∨ a₀ = -1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |egpRaw F i y - egpRaw F i x - 400 * Δ * a₀| < 2 * b ∧
       (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
       x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧ 100 * Δ * ρ i < dist x y ∧
@@ -265,7 +265,7 @@ theorem fc23_slimbase_lift_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {
     (hσs : 0 < σs) (hσs24 : σs * 24 ≤ 1) {i : X} (hi : i ∈ S.centres) {x : X}
     (hxi : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) {a : ℝ} (ha : a = 1 ∨ a = -1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       y ∈ ball i (21 * (1000000 * Δ) * ρ i) ∧
       |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δ ∧
       10 * (1000000 * Δ) - δ < a * (sgpRaw S i y - sgpRaw S i x) ∧
@@ -277,33 +277,33 @@ theorem fc23_slimbase_lift_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {
   have h106 : (10 : ℝ) ^ 6 * Δ = 1000000 * Δ := by norm_num
   have hLpos : 0 < 1000000 * Δ := by positivity
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith
-  obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2 S hΔ hδ1 hβ hi hxi ha
+  obtain ⟨y, hy21, hdxy, hay⟩ := reference_lift S hΔ hδ1 hβ hi hxi ha
   have hr1 : 10 * (1000000 * Δ) - 2 * δ < (ρ i)⁻¹ * dist x y := by
     linarith [(abs_lt.mp hdxy).1]
   have hD : 0 < 10 * (1000000 * Δ) - 2 * δ := by nlinarith
   have hdeq : dist x y = ρ i * ((ρ i)⁻¹ * dist x y) := by field_simp
   have hxyi : 10 ^ 6 * Δ * ρ i < dist x y := by
     rw [h106, hdeq]
-    exact sgp03_num_far_SGP2 hL6 hδ1 hri (by linarith) hr1
+    exact num_far hL6 hδ1 hri (by linarith) hr1
   have hdpos : 0 < dist x y := lt_of_le_of_lt (by positivity) hxyi
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
   rw [hyy] at hgy
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hxi
-    have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    refine _root_.Metric.ball_subset_ball ?_ hxi
+    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hy21
+    refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (sgp03_num_outer_SGP2 hLpos.le hσs (by linarith)) hri.le
+      (num_outer hLpos.le hσs (by linarith)) hri.le
   exact ⟨y, w₀, hw₀, hgy, hy21, hdxy, hay, hxLi, hyLi, hxyi,
-    ball_subset_ball (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hxi,
-    ball_subset_ball (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hy21⟩
+    _root_.Metric.ball_subset_ball (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi,
+    _root_.Metric.ball_subset_ball (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21⟩
 
 theorem fc23_slimbase_slim_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
@@ -312,7 +312,7 @@ theorem fc23_slimbase_slim_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σ
     (hdij : dist i j < 2 * (1000000 * Δ) * ρ i) {a : ℝ} (ha : a = 1 ∨ a = -1) {x : X}
     (hxi : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) (hxj : x ∈ ball j (1000000 * Δ * ρ j)) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δ ∧
       10 * (1000000 * Δ) - δ < a * (sgpRaw S i y - sgpRaw S i x) ∧
       x ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) ∧
@@ -342,12 +342,12 @@ theorem fc23_slimbase_slim_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σ
     rw [h106, mem_ball]
     have hyi : dist y i < 21 * (1000000 * Δ) * ρ i := hy21
     have htri := dist_triangle y i j
-    have h24 := mul_le_mul_of_nonneg_right (sgp03_num_outer_SGP2 hLpos.le hσs hσs24) hrj.le
-    have hl := sgp03_num_lift_SGP2 hLpos hri hij hyi hdij
+    have h24 := mul_le_mul_of_nonneg_right (num_outer hLpos.le hσs hσs24) hrj.le
+    have hl := num_lift hLpos hri hij hyi hdij
     linarith
   have hxyj : 10 ^ 6 * Δ * ρ j < dist x y := by
     rw [h106, hdeq]
-    exact sgp03_num_far_SGP2 hL6 hδ1 hri hji.le hr1
+    exact num_far hL6 hδ1 hri hji.le hr1
   exact ⟨y, w₀, hw₀, hgy, hdxy, hay, hxLi, hyLi, hxyi, hxLj, hyLj, hxyj, hx30, hy30⟩
 
 theorem fc23_slimbase_zero_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ ζ : ℝ}
@@ -357,7 +357,7 @@ theorem fc23_slimbase_zero_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σ
     (hρx1 : 99 / 100 * ρ i < ρ x) (hρx2 : ρ x < 101 / 100 * ρ i) {a₀ : ℝ}
     (ha₀ : a₀ = 1 ∨ a₀ = -1) :
     ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-      ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
       |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δ ∧
       10 * (1000000 * Δ) - δ < a₀ * (sgpRaw S i y - sgpRaw S i x) ∧
       x ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) ∧
@@ -374,7 +374,7 @@ theorem fc23_slimbase_zero_tests_RFC (S : SlimFamily X g hmetric ρ hρ β Δ σ
   have hr2 : (ρ i)⁻¹ * dist x y < 10 * (1000000 * Δ) - 2 * δ + 4 * δ := by
     linarith [(abs_lt.mp hdxy).2]
   have hdeq : dist x y = ρ i * ((ρ i)⁻¹ * dist x y) := by field_simp
-  obtain ⟨hz1, hz2⟩ := sgp03_zero_range_SGP3 hL6 hδ1 hζ hζL hri hρx1 hρx2 hr1 hr2 hdeq
+  obtain ⟨hz1, hz2⟩ := zero_range hL6 hδ1 hζ hζL hri hρx1 hρx2 hr1 hr2 hdeq
   exact ⟨y, w₀, hw₀, hgy, hdxy, hay, hxLi, hyLi, hxyi, hx30, hy30, hz1, hz2⟩
 
 end SlimBase
@@ -418,7 +418,7 @@ theorem fc23_items12_edgebase_RFC
     (∀ j ∈ egpEdgeList P.toLocalChartFamily i, ∀ x ∈ ball i (20 * Δ * ρ i), ∀ a : ℝ,
       (a = 1 ∨ a = -1) →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         |egpRaw P.edge i y - egpRaw P.edge i x - 400 * Δ * a| < 2 * b ∧
         (400 * Δ - 3 * b) * ρ i < dist x y ∧ dist x y < (400 * Δ + 3 * b) * ρ i ∧
         x ∈ ball i (100 * Δ * ρ i) ∧ y ∈ ball i (1000 * Δ * ρ i) ∧ 100 * Δ * ρ i < dist x y ∧
@@ -427,7 +427,7 @@ theorem fc23_items12_edgebase_RFC
     (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∀ x ∈ ball i (20 * Δ * ρ i),
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         |slimRaw_KA3 P.toLocalChartFamily j y - slimRaw_KA3 P.toLocalChartFamily j x -
           10 * (10 ^ 6 * Δ)| < 2 * β 1 ∧
         (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
@@ -437,8 +437,8 @@ theorem fc23_items12_edgebase_RFC
         x ∈ ball i (100 * Δ * ρ i) ∧ 100 * Δ * ρ i < 200 * Δ * ρ i ∧
         200 * Δ * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
         ∃ z : X, dist x z = 200 * Δ * ρ i ∧ dist z y = dist x y - 200 * Δ * ρ i ∧
-          z ∈ ball i (220 * Δ * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z) := by
-  obtain ⟨-, -, hE, hS, -⟩ := egp02_row P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hLΛ he hT hi
+          z ∈ ball i (220 * Δ * ρ i) ∧ ScaledGeodesicReaches g hmetric x w₀ z) := by
+  obtain ⟨-, -, hE, hS, -⟩ := edge_comparison_list_bounds P.toLocalChartFamilyE P.zero hΛ hΔ hμ hτ hLΛ he hT hi
   have h106 : (10 : ℝ) ^ 6 * Δ = 1000000 * Δ := by norm_num
   refine ⟨fun j hj x hx a ha => ?_, fun j hj hmeet x hx => ?_⟩
   · obtain ⟨hs1, hs2, hdij, hsub, -⟩ := hE j hj
@@ -456,7 +456,7 @@ theorem fc23_items12_slimbase_RFC
     ∀ j ∈ sgpSlimList P.slim i, ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i),
       x ∈ ball j (1000000 * Δ * ρ j) → ∀ a : ℝ, (a = 1 ∨ a = -1) →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         |(ρ i)⁻¹ * dist x y - 10 * (1000000 * Δ)| < 2 * δr ∧
         10 * (1000000 * Δ) - δr < a * (sgpRaw P.slim i y - sgpRaw P.slim i x) ∧
         x ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) ∧
@@ -464,7 +464,7 @@ theorem fc23_items12_slimbase_RFC
         x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) ∧
         10 ^ 6 * Δ * ρ j < dist x y ∧
         x ∈ ball i (30 * (1000000 * Δ) * ρ i) ∧ y ∈ ball i (30 * (1000000 * Δ) * ρ i) := by
-  obtain ⟨-, -, hL, -⟩ := sgp01_row P hΛ hΔ hLΛ he hT hσs.le hσs1 hi
+  obtain ⟨-, -, hL, -⟩ := slim_comparison_list P hΛ hΔ hLΛ he hT hσs.le hσs1 hi
   intro j hj x hxi hxj a ha
   obtain ⟨hs1, hs2, hdij⟩ := hL j hj
   exact fc23_slimbase_slim_tests_RFC P.slim hΔ hδ1 hβ hσs (by linarith) hi hs1 hs2 hdij ha hxi hxj

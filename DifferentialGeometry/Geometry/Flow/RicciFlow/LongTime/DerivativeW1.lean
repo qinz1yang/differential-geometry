@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformNormalizedDerivativeBounds
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_normalized_bound_of_physical_W1 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_normalized_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ)
     (hb : ∀ w : ℝ, 0 < w → 0 < b w)

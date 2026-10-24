@@ -49,7 +49,7 @@ theorem integral_smoothTransition :
       ∫ x in (0 : ℝ)..1, Real.smoothTransition x := by
     simpa only [sub_self, sub_zero] using
       intervalIntegral.integral_comp_sub_left Real.smoothTransition 1 (a := 0) (b := 1)
-  simp_rw [smoothTransition_one_sub] at href
+  simp_rw [DifferentialGeometry.Analysis.smoothTransition_one_sub] at href
   rw [intervalIntegral.integral_sub intervalIntegrable_const hi] at href
   norm_num at href
   linarith

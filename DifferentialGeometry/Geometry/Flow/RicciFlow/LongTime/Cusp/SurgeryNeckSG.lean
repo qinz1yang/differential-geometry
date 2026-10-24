@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,14 +15,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem neck_chart_isOpenEmbedding_SG {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+theorem neck_chart_isOpenEmbedding {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck h δ k) : Topology.IsOpenEmbedding N.chart :=
   ⟨N.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
     (by simp [ThreeSpace]) N.chart_smooth⟩
 
-def collarOpen_SG (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
+def collarOpen (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
 
-theorem isOpen_collarOpen_SG (δ : ℝ) : IsOpen (collarOpen_SG δ) :=
+theorem isOpen_collarOpen (δ : ℝ) : IsOpen (collarOpen δ) :=
   (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
     (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)
 
@@ -32,31 +33,31 @@ section Event
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
 
-theorem collar_image_subset_retained_SG :
-    Subtype.val '' ((R.static b).neck.chart '' collarOpen_SG (R.static b).delta) ⊆
+theorem collar_image_subset_retained :
+    Subtype.val '' ((R.static b).neck.chart '' collarOpen (R.static b).delta) ⊆
       Subtype.val '' (H.event i).transition.trace.retainedCore := by
   rintro _ ⟨q, ⟨y, hy, rfl⟩, rfl⟩
   let x : neckRetainedCollar (R.static b).delta := ⟨y.1, hy.1.le, hy.2⟩
   have h := (R.static b).retained_point_eq x y.2
   exact ⟨(R.static b).retainedPoint x |>.1, (R.static b).retainedPoint x |>.2, h⟩
 
-theorem collar_mem_interior_retained_SG (y : neckBuffer (R.static b).delta)
-    (hy : y ∈ collarOpen_SG (R.static b).delta) :
+theorem collar_mem_interior_retained (y : neckBuffer (R.static b).delta)
+    (hy : y ∈ collarOpen (R.static b).delta) :
     ((R.static b).neck.chart y).1 ∈
       interior (Subtype.val '' (H.event i).transition.trace.retainedCore) := by
-  have hO : IsOpen (Subtype.val '' ((R.static b).neck.chart '' collarOpen_SG (R.static b).delta)) :=
+  have hO : IsOpen (Subtype.val '' ((R.static b).neck.chart '' collarOpen (R.static b).delta)) :=
     (H.event i).incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
-      ((neck_chart_isOpenEmbedding_SG (R.static b).neck).isOpenMap _
-        (isOpen_collarOpen_SG _))
-  exact interior_maximal (collar_image_subset_retained_SG R b) hO ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+      ((neck_chart_isOpenEmbedding (R.static b).neck).isOpenMap _
+        (isOpen_collarOpen _))
+  exact interior_maximal (collar_image_subset_retained R b) hO ⟨_, ⟨y, hy, rfl⟩, rfl⟩
 
-theorem collar_regularCrossing_SG (y : neckBuffer (R.static b).delta)
-    (hy : y ∈ collarOpen_SG (R.static b).delta) :
+theorem collar_regularCrossing (y : neckBuffer (R.static b).delta)
+    (hy : y ∈ collarOpen (R.static b).delta) :
     (H.event i).RegularCrossing ((R.static b).neck.chart y).1
       ((R.static b).inclusion ((R.static b).witness.retained ⟨y.1, hy.1.le, hy.2⟩)) := by
   obtain ⟨z, hz, hcross, hpres⟩ :=
     (H.event i).exists_oldTerminal_eq_of_mem_interior_retained R.old_eq_retained
-      ((R.static b).neck.chart y) (collar_mem_interior_retained_SG R b y hy)
+      ((R.static b).neck.chart y) (collar_mem_interior_retained R b y hy)
   let x : neckRetainedCollar (R.static b).delta := ⟨y.1, hy.1.le, hy.2⟩
   have hpt : z.1 = ((R.static b).retainedPoint x).1 := by
     apply Subtype.ext
@@ -70,11 +71,11 @@ theorem collar_regularCrossing_SG (y : neckBuffer (R.static b).delta)
   rw [← hout]
   exact hcross
 
-theorem exists_collar_partialDiffeomorph_SG :
+theorem exists_collar_partialDiffeomorph :
     ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.stage i.succ).Carrier ∞,
-      F.source = (R.static b).neck.chart '' collarOpen_SG (R.static b).delta ∧
-      (∀ (y : neckBuffer (R.static b).delta) (hy : y ∈ collarOpen_SG (R.static b).delta),
+      F.source = (R.static b).neck.chart '' collarOpen (R.static b).delta ∧
+      (∀ (y : neckBuffer (R.static b).delta) (hy : y ∈ collarOpen (R.static b).delta),
         F ((R.static b).neck.chart y) =
           (R.static b).inclusion ((R.static b).witness.retained ⟨y.1, hy.1.le, hy.2⟩)) ∧
       ∀ x ∈ F.source, ∀ v w : TangentSpace ThreeModel x,
@@ -85,26 +86,26 @@ theorem exists_collar_partialDiffeomorph_SG :
   let δ := (R.static b).delta
   have hδ : 0 < δ := N.delta_pos
   let W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen :=
-    ⟨N.chart '' collarOpen_SG δ, (neck_chart_isOpenEmbedding_SG N).isOpenMap _
-      (isOpen_collarOpen_SG δ)⟩
+    ⟨N.chart '' collarOpen δ, (neck_chart_isOpenEmbedding N).isOpenMap _
+      (isOpen_collarOpen δ)⟩
   let y₀ : neckBuffer δ := ⟨(N.sphereMark, δ⁻¹ / 2), by
     have := inv_pos.mpr hδ
     constructor <;> simp only <;> linarith⟩
-  have hy₀ : y₀ ∈ collarOpen_SG δ := by
+  have hy₀ : y₀ ∈ collarOpen δ := by
     have := inv_pos.mpr hδ
     constructor <;> simp only [y₀] <;> linarith
   have hW : ∀ x ∈ W, x.val ∈ interior (Subtype.val '' (H.event i).old) := by
     rintro _ ⟨y, hy, rfl⟩
     rw [R.old_eq_retained]
-    exact collar_mem_interior_retained_SG R b y hy
+    exact collar_mem_interior_retained R b y hy
   obtain ⟨F, hsrc, hcross, -, hmetric⟩ :=
     (H.event i).exists_survivor_partialDiffeomorph W ⟨N.chart y₀, y₀, hy₀, rfl⟩ hW
   refine ⟨F, hsrc, ?_, fun x hx v w => hmetric x (by rwa [hsrc] at hx) v w⟩
   intro y hy
   exact (H.event i).regularCrossing_right_unique (hcross _ ⟨y, hy, rfl⟩)
-    (collar_regularCrossing_SG R b y hy)
+    (collar_regularCrossing R b y hy)
 
-theorem collar_length_gt_SG
+theorem collar_length_gt
     (hδ : p.recenterConstant * p.delta (H.time i.succ) < 1 / 100) :
     100 < ((R.static b).delta)⁻¹ := by
   have h1 : (R.static b).delta = p.recenterConstant * R.delta b.1.1 := R.recenter_delta b
@@ -125,7 +126,7 @@ section Late
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem exists_late_collar_SG (pr : AnalyticSurgeryProfile F δ)
+theorem exists_late_collar (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ B : ℝ, ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
@@ -134,7 +135,7 @@ theorem exists_late_collar_SG (pr : AnalyticSurgeryProfile F δ)
   have hc : 0 < pr.parameters.recenterConstant := by
     linarith [pr.parameters.recenterConstant_ge_four]
   obtain ⟨B, hB⟩ := hdec (1 / (100 * pr.parameters.recenterConstant)) (by positivity)
-  refine ⟨B, fun n i b hbt => collar_length_gt_SG (pr.records n i) b ?_⟩
+  refine ⟨B, fun n i b hbt => collar_length_gt (pr.records n i) b ?_⟩
   have h := hB _ hbt
   rw [pr.accuracy_eq]
   calc pr.parameters.recenterConstant * δ _
@@ -142,20 +143,20 @@ theorem exists_late_collar_SG (pr : AnalyticSurgeryProfile F δ)
         mul_lt_mul_of_pos_left h hc
     _ = 1 / 100 := by field_simp
 
-theorem exists_late_neck_unchanged_SG (pr : AnalyticSurgeryProfile F δ)
+theorem exists_late_neck_unchanged (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ B : ℝ, ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
       B < (F.tower.history n).toHistory.time i.succ →
         (∀ y : neckBuffer ((pr.records n i).static b).delta, 0 < y.1.2 → y.1.2 < 100 →
-          y ∈ collarOpen_SG ((pr.records n i).static b).delta) ∧
+          y ∈ collarOpen ((pr.records n i).static b).delta) ∧
         ∃ Fd : PartialDiffeomorph ThreeModel ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.stage i.succ).Carrier ∞,
           Fd.source = ((pr.records n i).static b).neck.chart ''
-              collarOpen_SG ((pr.records n i).static b).delta ∧
+              collarOpen ((pr.records n i).static b).delta ∧
           (∀ (y : neckBuffer ((pr.records n i).static b).delta)
-            (hy : y ∈ collarOpen_SG ((pr.records n i).static b).delta),
+            (hy : y ∈ collarOpen ((pr.records n i).static b).delta),
             Fd (((pr.records n i).static b).neck.chart y) =
               ((pr.records n i).static b).inclusion
                 (((pr.records n i).static b).witness.retained ⟨y.1, hy.1.le, hy.2⟩)) ∧
@@ -164,9 +165,9 @@ theorem exists_late_neck_unchanged_SG (pr : AnalyticSurgeryProfile F δ)
                 (mfderiv ThreeModel ThreeModel (Fd : _ → _) x v)
                 (mfderiv ThreeModel ThreeModel (Fd : _ → _) x w) =
               ((F.tower.history n).toHistory.event i).terminal.metric.inner x v w := by
-  obtain ⟨B, hB⟩ := exists_late_collar_SG pr hdec
+  obtain ⟨B, hB⟩ := exists_late_collar pr hdec
   refine ⟨B, fun n i b hbt => ⟨fun y h0 h1 => ⟨h0, h1.trans (hB n i b hbt)⟩, ?_⟩⟩
-  exact exists_collar_partialDiffeomorph_SG (pr.records n i) b
+  exact exists_collar_partialDiffeomorph (pr.records n i) b
 
 end Late
 

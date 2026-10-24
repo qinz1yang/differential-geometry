@@ -22,7 +22,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [CompactSpace X]
 
 omit [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
-theorem ball_rescale_eq_FC19 {R : ℝ} (hR : 0 < R) (p : X) (L : ℝ) :
+theorem ball_rescale_eq {R : ℝ} (hR : 0 < R) (p : X) (L : ℝ) :
     @ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L = ball p (L * R) := by
   ext x
   change R⁻¹ * dist x p < L ↔ dist x p < L * R
@@ -44,7 +44,7 @@ theorem centered_c1_of_pointwise_derivative (g : SmoothRiemannianMetric 𝓘(ℝ
   have hconn : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric p
   set S : Set X := ball p (L * R) with hS
   have hball : @ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L = S :=
-    ball_rescale_eq_FC19 hR p L
+    ball_rescale_eq hR p L
   have hdist : ∀ x, R⁻¹ * dist p x = dist p x / R := fun x => by rw [div_eq_inv_mul]
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
@@ -68,7 +68,7 @@ theorem centered_c1_of_pointwise_derivative (g : SmoothRiemannianMetric 𝓘(ℝ
     intro x hx
     rw [hball'] at hx
     refine ContinuousLinearMap.opNorm_le_bound _ hc fun w => ?_
-    rw [norm_tangent_radialScaled_KA4 g hR x w]
+    rw [norm_tangent_radialScaled g hR x w]
     exact hd x hx w
   have hh := Fibration.centered_affine_c1_of_mfderiv_bound gR hnR F G A p hL hc hF' hG' hd'
   intro x hx
@@ -98,7 +98,7 @@ local instance instMetricC_FC19
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp03_circle_centered {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_centered {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -122,14 +122,14 @@ theorem tcp03_circle_centered {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν 
               ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
                   A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  obtain ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, H⟩ := tcp03_circle_row hθ hθ1 hν hν1
+  obtain ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, H⟩ := circle_row hθ hθ1 hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
     hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hγ hσL i hi j hj hmeet
   obtain ⟨A, hA, -, hTC⟩ := H P hΛ hΔ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hγ hσL i hi j hj
     hmeet
   refine ⟨A, hA, fun x hx => ⟨?_, (hTC x hx).2⟩⟩
-  obtain ⟨-, hcirc, -, -, -, -⟩ := fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨-, hcirc, -, -, -, -⟩ := input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   obtain ⟨-, -, hsub1, hsub2, -⟩ := hcirc j hj hmeet
   have hri := hρ i
   have hFsm : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) 1
@@ -140,7 +140,7 @@ theorem tcp03_circle_centered {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν 
   have hGsm : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) 1 (cgpCircleCoord P.toLocalChartFamily i hi)
       (ball i (10 * ρ i)) :=
     ((cgpCircleCoord_contMDiffOn P.toLocalChartFamily hi).mono
-      (ball_subset_ball (by nlinarith))).of_le (by norm_num)
+      (_root_.Metric.ball_subset_ball (by nlinarith))).of_le (by norm_num)
   have hd : ∀ y ∈ ball i (10 * ρ i), ∀ w : TangentSpace 𝓘(ℝ, E3) y,
       ‖mvfderiv 𝓘(ℝ, E3) (fun y => (ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj y) y w -
           A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) y w)‖ ≤

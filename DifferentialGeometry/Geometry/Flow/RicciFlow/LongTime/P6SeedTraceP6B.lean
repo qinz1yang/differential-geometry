@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -47,7 +48,7 @@ private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_P6B
           metricRm04At g x (vec4 (b i) w w (b i)) := by
         rw [hrepr]
         change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← rm04_eq_inner, metricRm04StandardAt_apply]
+        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
       rw [heval]
       have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
       have hprod : (∏ a : Fin 4,
@@ -72,7 +73,7 @@ private theorem sqrt_le_inv_sq_of_scale_bound_P6B {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
-theorem exists_past_seed_core_traces_P6B
+theorem exists_past_seed_core_traces
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
     (hball : H.isParabolicallyRmControlledBall t p r)
@@ -356,7 +357,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion_P6B
       ENNReal.ofReal (Real.exp (27 * K * τ)) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
     rw [show -27 * K * τ + 27 * K * τ = 0 by ring,
-      Real.exp_zero, ENNReal.ofReal_one]
+      Real.exp_zero, _root_.ENNReal.ofReal_one]
   have hlower := mul_le_mul' (le_refl (ENNReal.ofReal (Real.exp (-27 * K * τ)))) hupper
   have hcancelVolume : ENNReal.ofReal (Real.exp (-27 * K * τ)) *
       (ENNReal.ofReal (Real.exp (27 * K * τ)) *

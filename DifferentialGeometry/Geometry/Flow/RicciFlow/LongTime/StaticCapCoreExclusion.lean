@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem range_mem_nhds_of_isLocalDiffeomorphAt_C11SP
+theorem range_mem_nhds_of_isLocalDiffeomorphAt
     {E F H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
@@ -28,7 +29,7 @@ theorem range_mem_nhds_of_isLocalDiffeomorphAt_C11SP
   filter_upwards [hT] with y hy
   exact ⟨Φ.symm y, (heq (Φ.map_target hy)).trans (Φ.right_inv hy)⟩
 
-theorem exists_removedBand_near_boundarySphere_C11SP {M : Type*} [TopologicalSpace M]
+theorem exists_removedBand_near_boundarySphere {M : Type*} [TopologicalSpace M]
     (T : TubeSystem M) (b : T.Boundary) (y : Sphere 2) {U : Set M}
     (hU : U ∈ 𝓝 (T.boundarySphere b y)) : ∃ p ∈ U, p ∉ T.core := by
   let lvl : ℝ := (TubeSystem.boundaryLevel b.2 : ℝ)
@@ -75,7 +76,7 @@ theorem exists_removedBand_near_boundarySphere_C11SP {M : Type*} [TopologicalSpa
   rw [hval]
   rcases hlvl with h | h <;> rw [h] <;> constructor <;> linarith only [hs0, hs1]
 
-theorem window_ne_of_regularCrossing_of_radial_C11SP
+theorem window_ne_of_regularCrossing_of_radial
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m η b) (hrad : S.witness.HasRadialCoordinates)
@@ -110,13 +111,13 @@ theorem window_ne_of_regularCrossing_of_radial_C11SP
   have hloc :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_isImmersion
       E.old_induced.isImmersion hw rfl
-  have hnhds := range_mem_nhds_of_isLocalDiffeomorphAt_C11SP hloc
+  have hnhds := range_mem_nhds_of_isLocalDiffeomorphAt hloc
   have hpt : (w.1.1 : P.Carrier) = E.transition.trace.tubes.boundarySphere b.1 y := by
     rw [← hwy]
     rfl
   rw [hpt] at hnhds
   obtain ⟨p, ⟨x, rfl⟩, hpcore⟩ :=
-    exists_removedBand_near_boundarySphere_C11SP E.transition.trace.tubes b.1 y hnhds
+    exists_removedBand_near_boundarySphere E.transition.trace.tubes b.1 y hnhds
   exact hpcore x.1.2
 
 end DifferentialGeometry.RicciFlow.LongTime

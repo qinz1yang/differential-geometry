@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallK
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,21 +20,21 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem microWholeBallK_of_microWholeBall_S46 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (K : ℕ) (h : MicroWholeBall_O2 Hp) : MicroWholeBallK_S44 Hp K := by
+theorem microWholeBallK_of_microWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    (K : ℕ) (h : MicroWholeBall Hp) : MicroWholeBallK Hp K := by
   intro w hw Λ hΛ
   obtain ⟨b, T, A, hb, h'⟩ := h w hw Λ hΛ
   exact ⟨b, T, A, hb, fun s hs p ρ hρ hρb hrec hneg hsec hvol k _ q hq =>
     h' s hs p ρ hρ hρb hrec hneg hsec hvol k q hq⟩
 
-theorem hW1_of_enhanced_K_S46 (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+theorem hW1_of_enhanced_K (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP1 : P1_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP3 : P3_O2 Hp) (hP4 : P4_O2 Hp)
-    (hW3 : MacroWholeBall_O2 Hp)
-    (hMicroK : P2_O2 Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → W4Output_O2 Hp κ Ctime Cgrad phi) →
-      (∀ N : ℕ, capWindowJets_O2 Hp N) → MicroWholeBallK_S44 Hp K) :
+    (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
+    (hW3 : MacroWholeBall Hp)
+    (hMicroK : hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
+        Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi) →
+      (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBallK Hp K) :
     ∃ (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
         T w ≤ s.time → ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -45,9 +47,9 @@ theorem hW1_of_enhanced_K_S46 (F : DifferentialGeometry.RicciFlow.Surgery.RawSur
           curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹ := by
   classical
   have hW4 : ∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-      Perelman.AdmissiblePinchingFunction phi → W4Output_O2 Hp κ Ctime Cgrad phi :=
-    fun κ hκ Cgrad _ hphi => W4_scalar_bound_O2 Hp hP4 κ hκ Ctime Cgrad hphi
-  have hW5 : ∀ N : ℕ, capWindowJets_O2 Hp N := fun N => late_cap_window_jets_O2 Hp hdec hP1 hP3 N
+      Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi :=
+    fun κ hκ Cgrad _ hphi => W4_scalar_bound Hp hP4 κ hκ Ctime Cgrad hphi
+  have hW5 : ∀ N : ℕ, capWindowJets Hp N := fun N => late_cap_window_jets Hp hdec hP1 hP3 N
   have hmicro := hMicroK hP2 hW4 hW5
   have key : ∀ w : ℝ, 0 < w → ∃ (b T : ℝ) (A : ℕ → ℝ), 0 < b ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssemblyWA3
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (hbarW : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (I : Set ℝ) (D : RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
@@ -46,10 +47,10 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t₀) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -60,7 +61,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -81,7 +82,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
                     (diskMapInwardConormal (Gw t₀) (Subtype.val ∘ Q) (circleMap 0 1 θ)) *
                       Real.sqrt (diskMapConformalCoefficient (Gw t₀) (Subtype.val ∘ Q)
                         (circleMap 0 1 θ))) < Real.pi)
-    (hpkt : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hpkt : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
         t₀ - η < s → s < t₀ →
@@ -116,7 +117,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) := by
   exact hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3
     (P := P) (g := g) (F := F) (slices := slices) K hK δ H hdec L j hj C hbarW
-    (fun M => ht_left_at_event_IM6 (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores) M (hpkt M))
+    (fun M => ht_left_at_event (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores) M (hpkt M))
 
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -124,7 +125,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (hbarW : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (I : Set ℝ) (D : RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
@@ -150,10 +151,10 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t₀) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -164,7 +165,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -185,7 +186,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA4
                     (diskMapInwardConormal (Gw t₀) (Subtype.val ∘ Q) (circleMap 0 1 θ)) *
                       Real.sqrt (diskMapConformalCoefficient (Gw t₀) (Subtype.val ∘ Q)
                         (circleMap 0 1 θ))) < Real.pi)
-    (hpkt : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hpkt : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
         t₀ - η < s → s < t₀ →

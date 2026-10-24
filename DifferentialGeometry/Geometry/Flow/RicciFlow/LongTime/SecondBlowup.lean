@@ -75,10 +75,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -102,7 +104,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem scaleMetric_mul_eq_C11SP {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
     scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
@@ -112,7 +114,7 @@ theorem scaleMetric_mul_eq_C11SP {M : Type*} [TopologicalSpace M] [ChartedSpace 
   rw [habc]
   ring
 
-theorem exists_strictMono_ge_prefix_C11SP (N : ℕ → ℕ) :
+theorem exists_strictMono_ge_prefix (N : ℕ → ℕ) :
     ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
   let η : ℕ → ℕ := fun n => n + ∑ m ∈ Finset.range (n + 1), N m
   have hη : StrictMono η := strictMono_nat_of_lt_succ fun n => by
@@ -126,7 +128,7 @@ theorem exists_strictMono_ge_prefix_C11SP (N : ℕ → ℕ) :
   change N m ≤ n + ∑ i ∈ Finset.range (n + 1), N i
   omega
 
-theorem secondBlowup_flow_of_traced_C11SP
+theorem secondBlowup_flow_of_traced
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -205,13 +207,13 @@ theorem secondBlowup_flow_of_traced_C11SP
                   (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                   (C n a) (C n b)).toReal -
                 (riemannianEDistOf (gV 0) a b).toReal| < eta := by
-  have hconv := exists_stage_pointed_convergence_of_jets_CXSP
+  have hconv := exists_stage_pointed_convergence_of_jets
     (fun n => (F.tower.history (idx n)).toHistory.stageAt (t n))
     (fun n => (F.tower.history (idx n)).toHistory.stageMetric
       ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))
     R hR y ε C1 C2 one_pos hcan
     (fun Rr hRr hRr1 k => by
-      obtain ⟨J, hJ, hin⟩ := exists_inner_jets_of_traced_region_CXSP Rr 1 θ K0 hRr.le hRr1 hθ hK0
+      obtain ⟨J, hJ, hin⟩ := exists_inner_jets_of_traced_region Rr 1 θ K0 hRr.le hRr1 hθ hK0
       refine ⟨J k, zero_le_one.trans (hJ k), Eventually.of_forall fun n => ?_⟩
       have htr : (F.tower.history (idx n)).toHistory.isTracedRegion (t n) (y n)
           (1 / Real.sqrt (R n)) (θ / R n) (K0 * R n) := by
@@ -231,7 +233,7 @@ theorem secondBlowup_flow_of_traced_C11SP
       rw [metricScalarAt_scaleMetric, hRy (j n), inv_mul_cancel₀ (hR (j n)).ne'])
   obtain ⟨V, hp, hpath, _hcptV, N₀, _hsrc, G, hG0, hsol, hnn, C, hC, r, hr, hcpt, hcap,
       hdist⟩ :=
-    guard_stageLocalFlow_endComparison_C11SP chain F hTower θ K0 hθ hK0 idx t y R hR htrace
+    guard_stageLocalFlow_endComparison chain F hTower θ K0 hθ hK0 idx t y R hR htrace
       hage j hj P₂ _ M2 hcan2
       (fun n => scaleMetric (qc (j n)) (hqc (j n)) (Pl.metric.restrictOpen W))
       (fun n => xW (j n)) (fun n => B (j n)) hR₀ (fun n => hBsource (j n))
@@ -300,11 +302,11 @@ private theorem scalar_scale_cancel_C11SP {M : Type*} [TopologicalSpace M]
     metricScalarAt g x = metricScalarAt (scaleMetric Q hQ g) x * Q := by
   rw [metricScalarAt_scaleMetric, inv_mul_eq_div, div_mul_cancel₀ _ hQ.ne']
 
-theorem secondBlowup_assemble_C11SP
+theorem secondBlowup_assemble
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (hTower : F.tower = S.tower) (hb : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
+    (hTower : F.tower = S.tower) (hb : CanonicalLateTimeCore F ε C1 C2 Ctime)
     (A : ℝ) (hA : 0 < A) (Hbase : ℝ) (hHpos : 0 < Hbase) (rho : ℝ)
     (hrhoH : rho / Real.sqrt Hbase ≤ A + 1 / 2)
     (idx : ℕ → ℕ)
@@ -389,13 +391,13 @@ theorem secondBlowup_assemble_C11SP
         ((F.tower.history (idx (f n))).toHistory.activeStage (t (f n))) (t (f n)))
         (p (f n)) (Phi.map n (xW (m + N) : Pl.M)) ≤
       ENNReal.ofReal ((A + rho / Real.sqrt Hbase) * r (f n)) := fun m =>
-    eventually_stage_pointed_seed_distance_CXSP
+    eventually_stage_pointed_seed_distance
       (fun i => (F.tower.history (idx i)).toHistory.stageAt (t i))
       (fun i => (F.tower.history (idx i)).toHistory.stageMetric
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i))
       Q hQ anchor Pl Phi M hcanonical p r hr hHpos hA.le hQeq hanchor _ (hradial _)
   choose Nm hNm using fun m => eventually_atTop.mp (hψ.tendsto_atTop.eventually (htail m))
-  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge_prefix_C11SP Nm
+  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge_prefix Nm
   have hδ : StrictMono (fun n => ψ (η n)) := hψ.comp hη
   have hcan' : ∀ n, (M.compSubseq (fun n => ψ (η n)) hδ).domain n =
       CanonicalMetricCompactness.canonicalSourceData (Phi.compSubseq (fun n => ψ (η n)) hδ) n := by
@@ -432,7 +434,7 @@ theorem secondBlowup_assemble_C11SP
     scalar_scale_cancel_C11SP (gS m) (yF m) (Q (iF m)) (hQ (iF m))
   have hmeq : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric (qc m) (hqc m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
-    scaleMetric_mul_eq_C11SP (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
+    scaleMetric_mul_eq (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
   have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' := hratio
   have hqtop : Tendsto qc atTop atTop :=
@@ -452,7 +454,7 @@ theorem secondBlowup_assemble_C11SP
     tendsto_const_nhds.div_atTop
       (tendsto_atTop_add_const_right atTop 2 tendsto_natCast_atTop_atTop)
   obtain ⟨j, hj, A₂, hA₂, hrat, hflow⟩ :=
-    secondBlowup_flow_of_traced_C11SP S F hTower θ K0 hθ hK0 ε C1 C2
+    secondBlowup_flow_of_traced S F hTower θ K0 hθ hK0 ε C1 C2
       (fun m => idx (iF m)) (fun m => t (iF m)) yF R₂ hR₂ (fun _ => rfl)
       (fun m => (hpay' m).2)
       (by
@@ -473,7 +475,7 @@ theorem secondBlowup_assemble_C11SP
           rw [hReq m, hQeq (iF m)]
           exact scalar_cutoff_lower_bound_C11SP (max Kb (4 * max C2 1)) (qc m) Hbase
             (r (iF m)) hHpos hq (hr (iF m))
-        obtain ⟨Wc, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP (hsmall (iF m)) hyball
+        obtain ⟨Wc, hchart, hpcomp, hgap⟩ := exists_seed_volume_base (hsmall (iF m)) hyball
           hhigh (fun z hz hzR => (hcanTC (idx (iF m)) (t (iF m)) (p (iF m)) (r (iF m)) hT
             (htime _) (hsmall _) (hvolF _) z hz hzR).1)
         exact ⟨Wc, hchart, p (iF m), hpcomp, hgap⟩)
@@ -492,17 +494,17 @@ theorem secondBlowup_assemble_C11SP
         exact compare_inner_of_error_C11SP _ _ _ _ hm hg hh)
   exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, hflow⟩
 
-theorem guard_secondBlowupFlow_C11SP
+theorem guard_secondBlowupFlow
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₁ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₁ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ A : ℝ, 0 < A → ∀ Hbase : ℝ, 4 ≤ Hbase → ∀ rho : ℝ, 0 < rho →
         rho + 2 ≤ A * Real.sqrt Hbase + 3 →
       ∀ (idx : ℕ → ℕ)
@@ -566,7 +568,7 @@ theorem guard_secondBlowupFlow_C11SP
                       (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                       (C n a) (C n b)).toReal -
                     (riemannianEDistOf (g 0) a b).toReal| < eta := by
-  obtain ⟨ε₀, hε₀, hG64⟩ := exists_prepared_time_triangular_mapped_jets_CXSP P g
+  obtain ⟨ε₀, hε₀, hG64⟩ := exists_prepared_time_triangular_mapped_jets P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb A hA Hbase hHbase rho hrho
     hrhoB idx t p anchor r hr htlim htime hsmall hvol hguard hanchor Q hQ hQeq f hf Pl Phi M
@@ -598,14 +600,14 @@ theorem guard_secondBlowupFlow_C11SP
   have hvolF : ∀ i, ENNReal.ofReal ((2 * A + 3)⁻¹ * r i ^ 3) ≤
       ballVolume ((F.tower.history (idx i)).toHistory.stageMetric
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i)) (p i) (r i) :=
-    fun i => seed_volume_of_parameter_le_CXSP (hsmall i) hA (by linarith only [hA]) (hvol i)
+    fun i => seed_volume_of_parameter_le (hsmall i) hA (by linarith only [hA]) (hvol i)
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hQWlim.eventually_ge_atTop (L0 / (Hbase / H0)))
   have hlevel := fun m =>
     le_mul_of_div_le_C11SP hχ (fun j => hN (j + N) (Nat.le_add_left N j)) m
   obtain ⟨ψ, hψ, _htri, hpay⟩ := hG64B (Hbase / H0) hχ rho A hrho hA.le hfit idx t p r hr htlim
     htime hsmall hvolF hguard anchor hanchor Q hQ hscale' f hf Pl Phi M hcanonical
     (fun m => (xW (m + N) : Pl.M)) (fun m => hradial _) hlevel
-  exact secondBlowup_assemble_C11SP S F hTower hb A hA Hbase hHpos rho hrhoH idx t p anchor r hr
+  exact secondBlowup_assemble S F hTower hb A hA Hbase hHpos rho hrhoH idx t p anchor r hr
     htlim htime hsmall hvolF hanchor Q hQ hQeq f hf Pl Phi M hcanonical hradial W xW R₀ hR₀ hQW
     hQWlim hcompactW N θ K0 hθ hK0 ψ hψ
     (fun k hk m => ⟨(hpay k hk m).1, (hpay k hk m).2.1⟩)

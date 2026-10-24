@@ -649,7 +649,7 @@ def actualTimeAcceleration
   covDerivAlong g (fun t => F (t, z))
     (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => F (r, z)) t (1 : ℝ)) 0
 
-theorem integral_actual_acceleration_eq_zero
+theorem integral_acceleration_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F (0, q)))
@@ -671,7 +671,7 @@ theorem integral_actual_acceleration_eq_zero
   exact centralVariationAcceleration_eq_zero_of_eventually_constant g
     (fun t (_ : ℝ) => F (t, z)) 0 (F (0, z)) (hfix z hz)
 
-theorem integral_actual_acceleration_eq_zero_of_interior_mean
+theorem integral_acceleration_eq_zero_of_interior_mean
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F (0, q)))
@@ -1487,7 +1487,7 @@ theorem boundary_stress_integral_eq_outward_conormal_flux
   rw [← integral_neg]
   exact integral_congr_ae (Eventually.of_forall hpoint)
 
-theorem integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux
+theorem integral_halfdisk_ambient_divergence_eq_outward_conormal_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (p : ℝ) {r : ℝ} (hr : 0 < r)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U (closedHalfDisk p r))

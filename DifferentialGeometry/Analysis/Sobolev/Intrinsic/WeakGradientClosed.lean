@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Integration.L2Convergence
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -141,7 +142,7 @@ theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
       |g.inner x (V n x - G x) (X x)| ≤
           Real.sqrt (g.inner x (V n x - G x) (V n x - G x)) *
             Real.sqrt (g.inner x (X x) (X x)) :=
-        EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt g x (V n x - G x) (X x)
+        _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (V n x - G x) (X x)
       _ ≤ Real.sqrt (g.inner x (V n x - G x) (V n x - G x)) * C := by
         apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
         simpa only [Real.norm_of_nonneg (Real.sqrt_nonneg _)] using hC x (mem_univ x)

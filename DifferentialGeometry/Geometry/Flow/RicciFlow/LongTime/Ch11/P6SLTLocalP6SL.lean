@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hslabsLoc_of_hslabs_P6SL {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
+theorem hslabsLoc_of_hslabs {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
@@ -52,7 +53,7 @@ theorem hslabsLoc_of_hslabs_P6SL {Ctime : ℝ≥0} {s t q : ℕ → ℝ} {H : �
   fun Rad B _ => (hslabs Rad B).mono fun _ hn j first hf z hz Btr v hv hB _ hR =>
     hn j first hf z hz Btr v hv hB hR
 
-theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL
+theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -230,7 +231,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6S
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
+theorem RetainedCoreHistory.hanchor0_lateW_local
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -409,7 +410,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
     linarith only [this]
   have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (Nat.le_add_left 2 n) (hpar n).2.2.2.1
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL
+  obtain ⟨Q, hQ, hev⟩ := Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local
     hWBloc
     (Ctime := Ctime) (Cq := Cq) hεle hκ hphi one_half_pos H hend s G hGi t
     hat hts y q ρ hq hqC hR hRt T₀ hT₀
@@ -424,7 +425,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
 
 namespace ObservedHistory
 
-theorem hanchor0_eventSlab_local_P6SL
+theorem hanchor0_eventSlab_local
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -611,17 +612,17 @@ theorem hanchor0_eventSlab_local_P6SL
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hvolK
   cases hKh
-  have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
+  have hnc := hnc_window_of_tracedKappa hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_of_selection_Cg_P6M3 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_of_selection_Cg hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
+  have hgrad := hgrad_of_selection_sameSlab_Cg hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
-  have hder := hderSel_of_selection_sameSlab_Cg_P6JG3 hjt htj σ hσ y yG hyG R hRpos hRn Tn
+  have hder := hderSel_of_selection_sameSlab_Cg hjt htj σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
   have hRlim : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
       atTop atTop :=
@@ -633,7 +634,7 @@ theorem hanchor0_eventSlab_local_P6SL
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
-  exact RetainedCoreHistory.hanchor0_lateW_local_P6SL
+  exact RetainedCoreHistory.hanchor0_lateW_local
     (ε := ε) (κ := κd) (C1 := C1') (C2 := C2') (Ctime := Ctime') hWBloc
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)

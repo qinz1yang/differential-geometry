@@ -15,13 +15,13 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
 theorem isPLBall_section34SourceTetra_union_faceTorus_model
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4)
-    (hst : Section34Incident s.1 t.1) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4)
+    (hst : Incident s.1 t.1) :
     IsPLBall 3 (𝒦.complex.space ∩ 𝒦.map ⁻¹'
       (src (.tetraBall t) ∪ section34FaceTorus (fun w => src (.vertexBall w)) s)) := by
   classical
@@ -36,15 +36,15 @@ theorem isPLBall_section34SourceTetra_union_faceTorus_model
   let R := 𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.tetraBall t)
   let C : Fin (n + 3) → Set Ea := fun i =>
     𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall (v i))
-  have hsrcU (l : Section34CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
+  have hsrcU (l : CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
     rw [← hcoverU]
     exact subset_iUnion src l
-  have hvt (i : Fin (n + 3)) : Section34Incident (v i).1 t.1 :=
+  have hvt (i : Fin (n + 3)) : Incident (v i).1 t.1 :=
     ((hvinc _).mpr ⟨i, rfl⟩).trans (convexHull_min hst (convex_convexHull ℝ _))
   have hR : IsPLBall 3 R := 𝒦.isPLBall_preimage_of_isPLCellOn
     (hcell (.tetraBall t)) (hsrcU (.tetraBall t))
   have hCR (i : Fin (n + 3)) : IsPLBall 2 (C i ∩ R) := by
-    let p : Section34PatchIndex 𝒦 𝒦' := ⟨(t, v i), hvt i⟩
+    let p : PatchIndex 𝒦 𝒦' := ⟨(t, v i), hvt i⟩
     have hP := 𝒦.isPLBall_preimage_of_isPLCellOn (hcell (.patch p)) (hsrcU (.patch p))
     have hPset : C i ∩ R = 𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.patch p) := by
       rw [hpatch p]
@@ -63,7 +63,7 @@ theorem isPLBall_section34SourceTetra_union_faceTorus_model
     obtain ⟨x, hxi, hxj⟩ := hmeet
     obtain ⟨e, heij, hend⟩ := exists_section34Edge_of_vertex_inter_nonempty hcut ends hends'
       (fun heq => hne (hv heq)) ⟨𝒦.map x, hxi.2, hxj.2⟩
-    have het : Section34Incident e.1 t.1 := by
+    have het : Incident e.1 t.1 := by
       change (e.1 : Set Ea) ⊆ convexHull ℝ (t.1 : Set Ea)
       rw [hends' e]
       rcases hend with ⟨hi, hj⟩ | ⟨hi, hj⟩
@@ -71,7 +71,7 @@ theorem isPLBall_section34SourceTetra_union_faceTorus_model
         exact union_subset (hvt i) (hvt j)
       · rw [← hi, ← hj]
         exact union_subset (hvt j) (hvt i)
-    let a : Section34EdgeArcIndex 𝒦 𝒦' := ⟨(t, e), het⟩
+    let a : EdgeArcIndex 𝒦 𝒦' := ⟨(t, e), het⟩
     have hA := 𝒦.isPLBall_preimage_of_isPLCellOn (hcell (.edgeArc a))
       (hsrcU (.edgeArc a))
     have hAset : (C i ∩ R) ∩ C j = 𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.edgeArc a) := by

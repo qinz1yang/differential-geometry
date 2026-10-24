@@ -30,14 +30,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz}
 
 namespace Gaf02ChainE
 
-theorem edgeBase_eq_inter_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
+theorem edgeBase_eq_inter (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     ∃ O : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
-      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase_BAS 1 ∩ O := by
+      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase 1 ∩ O := by
   refine ⟨⋃ k : L.edge.finite_centres.toFinset,
     {w | 9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) w ∧
@@ -54,21 +54,21 @@ theorem edgeBase_eq_inter_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     simp only [mem_inter_iff, mem_iUnion, mem_ofPred_eq]
     exact Iff.rfl
 
-theorem edgeBase_patch_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
+theorem edgeBase_patch_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (i : L.edge.finite_centres.toFinset) :
-    {w | w ∈ Ĉ.toChain.finalBase_BAS 1 ∧
+    {w | w ∈ Ĉ.toChain.finalBase 1 ∧
       9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) w ∧
       ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) w‖ <
         4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl i))) w} =
-      (Ĉ.toChain.finalBase_BAS 1 ∩ markedCondition_BPRE
-        (axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero i))
+      (Ĉ.toChain.finalBase 1 ∩ markedCondition
+        (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero i))
         (gafEdgeMarker L.toLocalChartFamily L.zero i) (ρ i.1) Δ) ∩
         {w | ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl i))) w‖ < 4 * Δ * ρ i.1} ∧
-    ∀ w ∈ {w | w ∈ Ĉ.toChain.finalBase_BAS 1 ∧
+    ∀ w ∈ {w | w ∈ Ĉ.toChain.finalBase 1 ∧
       9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) w ∧
       ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
@@ -77,11 +77,11 @@ theorem edgeBase_patch_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2
           (.inr (.inr (.inl i))) w},
       blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) w = ρ i.1 := by
-  refine ⟨?_, fun w hw => (Ĉ.edgeBase_mem_patch_EDP23 hΔ i hw.1 hw.2.1 hw.2.2).2.1⟩
+  refine ⟨?_, fun w hw => (Ĉ.edgeBase_mem_patch hΔ i hw.1 hw.2.1 hw.2.2).2.1⟩
   ext w
   constructor
   · rintro ⟨hW, hv, hu⟩
-    obtain ⟨hmem, -, hu'⟩ := Ĉ.edgeBase_mem_patch_EDP23 hΔ i hW hv hu
+    obtain ⟨hmem, -, hu'⟩ := Ĉ.edgeBase_mem_patch hΔ i hW hv hu
     exact ⟨hmem, hu'⟩
   · rintro ⟨hmem, hu⟩
     obtain ⟨hB, hm⟩ := Ĉ.edgeBase_patch_iff_EDP23 i hmem hu
@@ -93,8 +93,8 @@ theorem edgeBase_patch_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2
     · rw [hm]
       exact hu
 
-theorem edgeTotal_eq_witnessed_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
-    Ĉ.edgeTotal_EDP23 =
+theorem edgeTotal_eq_witnessed (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
+    Ĉ.edgeTotal =
       {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} ∩
       {x | ∃ k : L.edge.finite_centres.toFinset,
@@ -102,7 +102,7 @@ theorem edgeTotal_eq_witnessed_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (h�
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 ∧
         ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ < 4 * Δ * ρ k.1} := by
-  have hV := Ĉ.toChain.vertical_eq_FDC
+  have hV := Ĉ.toChain.vertical_eq
   ext x
   constructor
   · rintro ⟨⟨hW, k, hv, hu⟩, hxV⟩
@@ -110,9 +110,9 @@ theorem edgeTotal_eq_witnessed_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (h�
         L.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} := hV ▸ hxV
     have hv' := hv
     have hu' := hu
-    rw [gafStageQ_edgeMarker_FDC] at hv' hu'
-    rw [gafStageQ_edgeVector_FDC] at hu'
-    have hm := Ĉ.marker_eq_of_ratio_ge_EFC hΔ k hv'.le hu' hxV
+    rw [gafStageQ_edgeMarker] at hv' hu'
+    rw [gafStageQ_edgeVector] at hu'
+    have hm := Ĉ.marker_eq_of_ratio_ge hΔ k hv'.le hu' hxV
     refine ⟨hT, k, hm, ?_⟩
     rw [hm] at hu'
     exact hu'
@@ -121,32 +121,32 @@ theorem edgeTotal_eq_witnessed_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (h�
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} :=
       Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hT⟩
-    obtain ⟨hW, h9, h4⟩ := Ĉ.toChain.stageTwo_mem_base_FDC k hm hu hxV
+    obtain ⟨hW, h9, h4⟩ := Ĉ.toChain.stageTwo_mem_base k hm hu hxV
     exact ⟨⟨hW, k, h9, h4⟩, hxV⟩
 
-theorem edgeTotal_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
+theorem edgeTotal_fibre_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (k : L.edge.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
-    (hw : w ∈ Ĉ.toChain.finalBase_BAS 1 ∩ markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
+    (hw : w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
+      (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
       (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ)
     (hu : ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) w‖ < 4 * Δ * ρ k.1) :
-    {x | x ∈ Ĉ.edgeTotal_EDP23 ∧ (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
+    {x | x ∈ Ĉ.edgeTotal ∧ (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
         (Ĉ.toChain.E x) = w} =
       {x | x ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |L.edge.coord k.1 x| < 5 * Δ ∧
         L.edge.smoothing x / ρ x < 5 * Δ ∧
         EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero k
           (Ĉ.toChain.E x)) / ρ k.1 =
-          ((ρ k.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero k)) w ∧
+          ((ρ k.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k)) w ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} := by
   have hΔ0 : 0 < Δ := by linarith
   have hrk := hρ k.1
   have hmark : gafEdgeMarker L.toLocalChartFamily L.zero k w = ρ k.1 :=
-    Ĉ.gaf05_edgeBase_marker_GAFD k w hw
+    Ĉ.edgeBase_marker k w hw
   have hwB : w ∈ Ĉ.edgeBase_EDP23 := (Ĉ.edgeBase_patch_iff_EDP23 k hw hu).1
-  set a : ℝ := ((ρ k.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily
+  set a : ℝ := ((ρ k.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily
     L.zero k)) w with ha_def
   have ha_eq : a = (ρ k.1)⁻¹ * EuclideanSpace.proj (0 : Fin 2)
       (blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
@@ -163,11 +163,11 @@ theorem edgeTotal_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 :
         (.inr (.inr (.inl k))) ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection
           (Ĉ.toChain.E x)) = blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero
             => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) :=
-      gafStageQ_edgeVector_FDC L.toLocalChartPackets k (Ĉ.toChain.E x)
+      gafStageQ_edgeVector L.toLocalChartPackets k (Ĉ.toChain.E x)
     constructor
     · rintro ⟨hp, hη, ht, hga⟩
-      have hmem := Ĉ.toChain.final_submersion_edge_BAS Ĉ.rough k hp hη ht
-      refine ((Ĉ.gaf05_edgeBase_chart_GAFD k).2.1).injOn hmem.1 hw ?_
+      have hmem := Ĉ.toChain.submersion_edge Ĉ.rough k hp hη ht
+      refine ((Ĉ.edgeBase_chart k).2.1).injOn hmem.1 hw ?_
       change (ρ k.1)⁻¹ * EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ :
         CGPTag L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k)))
           ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))) = a
@@ -189,7 +189,7 @@ theorem edgeTotal_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 :
           (.inr (.inr (.inl k))) w‖ < 4 * Δ * gafEdgeMarker L.toLocalChartFamily L.zero k w
         rw [hmark]
         exact hu
-      obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.stageTwo_ratio_localization_FDC hΔ2 k hv hu'
+      obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.stageTwo_ratio_localization hΔ2 k hv hu'
         (Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hTx⟩)
       refine ⟨hball, by linarith, by linarith, ?_⟩
       rw [hxw] at hvec
@@ -197,7 +197,7 @@ theorem edgeTotal_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 :
         CGPTag L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)) /
           ρ k.1 = a
       rw [← hvec, ha_eq, div_eq_inv_mul]
-  have hVeq := Ĉ.toChain.vertical_eq_FDC
+  have hVeq := Ĉ.toChain.vertical_eq
   ext x
   constructor
   · rintro ⟨⟨-, hxV⟩, hxw⟩
@@ -220,12 +220,12 @@ theorem edgeTotal_fibre_eq_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 :
       Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hT⟩
     exact ⟨⟨hxB, hxV⟩, hxw⟩
 
-theorem edp02_row_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
+theorem row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     (∃ O : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
-      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase_BAS 1 ∩ O) ∧
-    (∀ i : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeBase_patch_eq_EDP23 hΔ i)) ∧
-    type_of% (Ĉ.edgeBase_ge_eq_base_EDP23 hΔ) ∧
-    (∀ q ∈ Ĉ.edgeTotal_EDP23, ∀ i : L.edge.finite_centres.toFinset,
+      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase 1 ∩ O) ∧
+    (∀ i : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeBase_patch_eq hΔ i)) ∧
+    type_of% (Ĉ.edgeBase_ge_eq_base hΔ) ∧
+    (∀ q ∈ Ĉ.edgeTotal, ∀ i : L.edge.finite_centres.toFinset,
       9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl i))) ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection
           (Ĉ.toChain.E q)) →
@@ -239,34 +239,34 @@ theorem edp02_row_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
         L.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ L.edge.cutoff i.1 q = 1) ∧
     (∀ (k : L.edge.finite_centres.toFinset) (x : X), x ∈ ball k.1 (100 * Δ * ρ k.1) →
       |L.edge.coord k.1 x| ≤ 35 / 10 * Δ → L.edge.smoothing x / ρ x ≤ 35 / 10 * Δ →
-      x ∈ interior Ĉ.edgeTotal_EDP23) ∧
-    Ĉ.edgeTotal_EDP23 = {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
+      x ∈ interior Ĉ.edgeTotal) ∧
+    Ĉ.edgeTotal = {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
         (Ĉ.toChain.E x) ∈ Ĉ.edgeBase_EDP23} ∩
       {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} ∧
-    type_of% (Ĉ.edgeTotal_eq_witnessed_EDP23 hΔ) ∧
+    type_of% (Ĉ.edgeTotal_eq_witnessed hΔ) ∧
     (∀ (k : L.edge.finite_centres.toFinset)
       (w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)),
-      w ∈ Ĉ.toChain.finalBase_BAS 1 ∩ markedCondition_BPRE
-        (axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
+      w ∈ Ĉ.toChain.finalBase 1 ∩ markedCondition
+        (axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k))
         (gafEdgeMarker L.toLocalChartFamily L.zero k) (ρ k.1) Δ →
       ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) w‖ < 4 * Δ * ρ k.1 →
-      {x | x ∈ Ĉ.edgeTotal_EDP23 ∧ (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
+      {x | x ∈ Ĉ.edgeTotal ∧ (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
           (Ĉ.toChain.E x) = w} =
         {x | x ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |L.edge.coord k.1 x| < 5 * Δ ∧
           L.edge.smoothing x / ρ x < 5 * Δ ∧
           EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero k
             (Ĉ.toChain.E x)) / ρ k.1 =
-            ((ρ k.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero k)) w ∧
+            ((ρ k.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily L.zero k)) w ∧
           EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
             (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ}) := by
-  refine ⟨Ĉ.edgeBase_eq_inter_EDP23, fun i => Ĉ.edgeBase_patch_eq_EDP23 hΔ i,
-    Ĉ.edgeBase_ge_eq_base_EDP23 hΔ, fun q hq i hv hu => ?_,
-    fun k x hball hη ht => Ĉ.smaller_set_interior_X2_EFC k hball hη ht, ?_,
-    Ĉ.edgeTotal_eq_witnessed_EDP23 hΔ, fun k w hw hu => Ĉ.edgeTotal_fibre_eq_EDP23 hΔ k hw hu⟩
-  · exact Ĉ.toChain.stageTwo_ratio_localization_FDC hΔ i hv hu hq.2
-  · exact Ĉ.edgeBase_eq_heightSublevel_EFC
+  refine ⟨Ĉ.edgeBase_eq_inter, fun i => Ĉ.edgeBase_patch_eq hΔ i,
+    Ĉ.edgeBase_ge_eq_base hΔ, fun q hq i hv hu => ?_,
+    fun k x hball hη ht => Ĉ.smallerSet_subset_interior_edgeBase k hball hη ht, ?_,
+    Ĉ.edgeTotal_eq_witnessed hΔ, fun k w hw hu => Ĉ.edgeTotal_fibre_eq hΔ k hw hu⟩
+  · exact Ĉ.toChain.stageTwo_ratio_localization hΔ i hv hu hq.2
+  · exact Ĉ.edgeBase_eq_heightSublevel
 
 end Gaf02ChainE
 

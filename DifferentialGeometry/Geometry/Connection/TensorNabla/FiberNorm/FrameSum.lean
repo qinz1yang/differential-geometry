@@ -20,7 +20,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

@@ -3,7 +3,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
 import DifferentialGeometry.Geometry.Metric.Comparison.GeometricCurveEnergy
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

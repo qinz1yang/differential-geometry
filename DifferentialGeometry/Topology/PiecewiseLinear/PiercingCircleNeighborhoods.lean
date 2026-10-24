@@ -40,22 +40,22 @@ theorem exists_section34_piercing_circle_neighborhoods
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hU : IsOpen U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
-    (Cp CpBd Cc Kcore : Section34VertexIndex 𝒦 𝒦' → Set M)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc Kcore : VertexIndex 𝒦 𝒦' → Set M)
     (hCp : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCpU : ∀ w, Cp w ⊆ U)
     (hCc : ∀ w, Cp w ⊆ interior (Cc w))
     (hcover : graphSkeletonSpace 𝒦 ⊆ ⋃ w, interior (Cp w))
     (hLF : LocallyFinite fun w => {x : U | (x : M) ∈ Cp w})
     (hcore : ∀ w, IsCompact (Kcore w) ∧ Kcore w ⊆ interior (Cp w))
-    (hnonadj : ∀ w w', w ≠ w' → (¬ ∃ e : Section34EdgeIndex 𝒦 𝒦',
+    (hnonadj : ∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
       (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
       Disjoint (Cp w) (Cp w'))
-    (O : Section34EdgeIndex 𝒦 𝒦' → Set M) (hO : ∀ e, IsOpen (O e))
+    (O : EdgeIndex 𝒦 𝒦' → Set M) (hO : ∀ e, IsOpen (O e))
     (hOLF : LocallyFinite fun e => {x : U | (x : M) ∈ O e})
     (hdisj : Pairwise (Disjoint on O))
     (hlens : ∀ e, Cp (ends e).1 ∩ Cp (ends e).2 ⊆ O e) :
-    ∃ V : Section34EdgeIndex 𝒦 𝒦' → Set M,
+    ∃ V : EdgeIndex 𝒦 𝒦' → Set M,
       (∀ e, IsOpen (V e)) ∧ (∀ e, CpBd (ends e).1 ∩ CpBd (ends e).2 ⊆ V e) ∧
       (∀ e, V e ⊆ O e ∩ (interior (Cc (ends e).1) ∩ interior (Cc (ends e).2))) ∧
       (∀ e, V e ⊆ U) ∧ (LocallyFinite fun e => {x : U | (x : M) ∈ V e}) ∧

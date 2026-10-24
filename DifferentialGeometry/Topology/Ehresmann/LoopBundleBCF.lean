@@ -14,7 +14,7 @@ section Connected
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
-theorem preconnectedSpace_of_isOpenMap_fibres_BCF [PreconnectedSpace β] {g : α → β}
+theorem preconnectedSpace_of_isOpenMap_fibres [PreconnectedSpace β] {g : α → β}
     (hg : IsOpenMap g) (hs : Surjective g) (hfib : ∀ b, IsPreconnected (g ⁻¹' {b})) :
     PreconnectedSpace α := by
   refine ⟨fun u v hu hv huv ⟨x, _, hxu⟩ ⟨y, _, hyv⟩ => ?_⟩
@@ -56,7 +56,7 @@ section Loop
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H] [T2Space H] {X : Set Wt} {f : Wt → H} {Bs : Set H} {l : Circle → H}
 
-theorem exists_circleBase_of_loop_BCF (hlc : Continuous l) (hli : Injective l)
+theorem exists_circleBase_of_loop (hlc : Continuous l) (hli : Injective l)
     (hlB : range l ⊆ Bs) (hfc : ContinuousOn f X)
     (hchart : ∀ y ∈ range l, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧
@@ -66,7 +66,7 @@ theorem exists_circleBase_of_loop_BCF (hlc : Continuous l) (hli : Injective l)
   have hemb : IsEmbedding l := (hlc.isClosedEmbedding hli).isEmbedding
   let g : Circle ≃ₜ range l := hemb.toHomeomorph
   let π : (X ∩ f ⁻¹' range l : Set Wt) → range l := fun q => ⟨f q, q.2.2⟩
-  have hπo : IsOpenMap π := isOpenMap_restrict_fibreProj_BCF hlB hchart
+  have hπo : IsOpenMap π := isOpenMap_restrict_fibreProj hlB hchart
   have hπc : Continuous π :=
     (hfc.comp_continuous continuous_subtype_val fun q => q.2.1).subtype_mk _
   refine ⟨fun q => g.symm (π q), g.symm.continuous.comp hπc, g.symm.isOpenMap.comp hπo, ?_⟩
@@ -75,7 +75,7 @@ theorem exists_circleBase_of_loop_BCF (hlc : Continuous l) (hli : Injective l)
   exact h
 
 omit [T2Space H] in
-theorem isPreconnected_preimage_loop_BCF (hlc : Continuous l) (hlB : range l ⊆ Bs)
+theorem isPreconnected_preimage_loop (hlc : Continuous l) (hlB : range l ⊆ Bs)
     (hchart : ∀ y ∈ range l, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧
       range φ = X ∩ f ⁻¹' range σ ∧ ∀ x z, f (φ (x, z)) = σ x)
@@ -83,7 +83,7 @@ theorem isPreconnected_preimage_loop_BCF (hlc : Continuous l) (hlB : range l ⊆
     (hfib : ∀ y ∈ range l, IsPreconnected (X ∩ f ⁻¹' {y})) :
     IsPreconnected (X ∩ f ⁻¹' range l) := by
   let π : (X ∩ f ⁻¹' range l : Set Wt) → range l := fun q => ⟨f q, q.2.2⟩
-  have hπo : IsOpenMap π := isOpenMap_restrict_fibreProj_BCF hlB hchart
+  have hπo : IsOpenMap π := isOpenMap_restrict_fibreProj hlB hchart
   have : PreconnectedSpace (range l) := Subtype.preconnectedSpace (isPreconnected_range hlc)
   have hπs : Surjective π := by
     rintro ⟨y, hy⟩
@@ -103,7 +103,7 @@ theorem isPreconnected_preimage_loop_BCF (hlc : Continuous l) (hlB : range l ⊆
         exact ⟨⟨q, hqX, by rw [mem_preimage, hqy']; exact hy⟩, Subtype.ext hqy', rfl⟩
     exact (Topology.IsInducing.subtypeVal.isPreconnected_image).mp (himg ▸ hfib y hy)
   have hP : PreconnectedSpace (X ∩ f ⁻¹' range l : Set Wt) :=
-    preconnectedSpace_of_isOpenMap_fibres_BCF hπo hπs hfib'
+    preconnectedSpace_of_isOpenMap_fibres hπo hπs hfib'
   have := (isPreconnected_univ (α := (X ∩ f ⁻¹' range l : Set Wt))).image Subtype.val
     continuous_subtype_val.continuousOn
   rwa [image_univ, Subtype.range_coe] at this

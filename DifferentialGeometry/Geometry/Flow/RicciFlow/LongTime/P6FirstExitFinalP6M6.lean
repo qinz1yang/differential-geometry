@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.edist_le_add_of_final_ricci_P6M6 (H : ObservedHistory.{u})
+theorem ObservedHistory.edist_le_add_of_ricci (H : ObservedHistory.{u})
     {s t ℓ : ℝ} (hℓ : 0 < ℓ) (hst : s ≤ t) (hs : H.time (Fin.last H.eventCount) ≤ s)
     (ht : t ≤ H.horizon) (p q : (H.stage (Fin.last H.eventCount)).Carrier)
     (hRic : ∀ r ∈ Ioo s t, ∀ z : (H.stage (Fin.last H.eventCount)).Carrier,
@@ -24,7 +24,7 @@ theorem ObservedHistory.edist_le_add_of_final_ricci_P6M6 (H : ObservedHistory.{u
     riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s) p q ≤
       riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  H.smooth_distance_distortion_C11D (Fin.last H.eventCount) hℓ hst hs
+  H.smooth_distance_distortion (Fin.last H.eventCount) hℓ hst hs
     (fun e he => absurd he (Fin.castSucc_lt_last e).ne') ht p q hRic
 
 theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
@@ -49,7 +49,7 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
         riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
-    exact H.edist_le_add_of_final_ricci_P6M6 hℓ hst (ha.le.trans has) ht.le p q
+    exact H.edist_le_add_of_ricci hℓ hst (ha.le.trans has) ht.le p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X}
@@ -84,7 +84,7 @@ theorem ObservedHistory.firstExit_distance_final_P6M6 (H : ObservedHistory.{u})
     have hstar_lt' : riemannianEDistOf ((H.finalSlab hlt).flow.base.metric (sInf S)) p q < X := by
       rw [← ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt)]
       exact hstar_lt
-    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.finalSlab hlt).flow
+    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.finalSlab hlt).flow
       (H.finalSlab hlt).equation hlt'
       (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hstart) ht⟩) p q hstar_lt'
     have hs₁S : s₁ ∈ S := by
@@ -139,13 +139,13 @@ theorem ObservedHistory.ricci_seed_or_scal_final_P6M6 (H : ObservedHistory.{u})
     · have hzr : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) τI)
           (seedTrace.point (Fin.last H.eventCount) h1 h2) z < ENNReal.ofReal (r / 50) :=
         hz.trans_le (ENNReal.ofReal_le_ofReal hℓr)
-      have h := H.seed_rmNorm_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τI has hsT
+      have h := H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τI has hsT
         (Fin.last H.eventCount) hk h1 h2 z hzr
       exact h.trans hKr
-    · have hfix := H.inFixedHI_stage_C11G hpin τI (Fin.last H.eventCount) hk z
+    · have hfix := H.inFixedHI_stage hpin τI (Fin.last H.eventCount) hk z
       have hsc : metricScalarAt (H.stageMetric (Fin.last H.eventCount) s) z ≤ C * Q :=
         hscal z hz
-      exact (sqrt_rmNormSq_le_of_HI_scalar_C11G _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
+      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ (H.stageMetric (Fin.last H.eventCount) s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
@@ -153,7 +153,7 @@ theorem ObservedHistory.ricci_seed_or_scal_final_P6M6 (H : ObservedHistory.{u})
     exact hKℓ
   calc ricciTensor (H.stageMetric (Fin.last H.eventCount) s) z ξ ξ ≤
         3 * K * (H.stageMetric (Fin.last H.eventCount) s).inner z ξ ξ :=
-        ricciTensor_le_of_sqrt_rmNormSq_le_C11D _ z hK ξ
+        ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
     _ ≤ (3 / ℓ ^ 2) * (H.stageMetric (Fin.last H.eventCount) s).inner z ξ ξ := by
       apply mul_le_mul_of_nonneg_right _ hg
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
@@ -207,7 +207,7 @@ theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * K ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds_C11G hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -225,7 +225,7 @@ theorem ObservedHistory.seed_closure_firstExit_final_P6M6 (H : ObservedHistory.{
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR hRQ hτB
+  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=

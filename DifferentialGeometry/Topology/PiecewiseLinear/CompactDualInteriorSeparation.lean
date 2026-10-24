@@ -22,9 +22,9 @@ theorem compactDualCutCell_inter_subset_boundaries
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
     (hint : K.space ⊆ interior M.space)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (l m : Section34CompactLabelOf K K) (hne : l ≠ m) :
+    (l m : CompactLabelOf K K) (hne : l ≠ m) :
     compactDualCutCell M K hKM l ∩ compactDualCutCell M K hKM m ⊆
       compactDualCutBoundary M K hKM l ∪ compactDualCutBoundary M K hKM m := by
   classical
@@ -109,7 +109,7 @@ theorem compactDualCutCell_inter_subset_boundaries
         (.patch p) (by simp [section34BoundedDim]) hne.symm)
     | patch p' =>
       exact compactDualPatch_inter_patch_subset_boundary M K hKM hstep p p'
-        (fun h => hne (congrArg Section34BoundedLabel.patch h))
+        (fun h => hne (congrArg BoundedLabel.patch h))
     | faceArc a =>
       exact compactDualPatch_inter_faceArc_subset_boundary M K hKM hstep p a
     | edgeArc i =>
@@ -151,7 +151,7 @@ theorem compactDualCutCell_inter_subset_boundaries
         (compactDualPatch_inter_faceArc_subset_boundary M K hKM hstep p a)
     | faceArc a' =>
       exact compactDualFaceArc_inter_faceArc_subset_boundary M K hKM hstep a a'
-        (fun h => hne (congrArg Section34BoundedLabel.faceArc h))
+        (fun h => hne (congrArg BoundedLabel.faceArc h))
     | edgeArc i =>
       exact compactDualFaceArc_inter_edgeArc_subset_boundary M K hKM hstep a i
     | markedPoint q =>
@@ -194,7 +194,7 @@ theorem compactDualCutCell_inter_subset_boundaries
         (compactDualFaceArc_inter_edgeArc_subset_boundary M K hKM hstep a i)
     | edgeArc i' =>
       exact compactDualEdgeArc_inter_edgeArc_subset_boundary M K hKM hstep i i'
-        (fun h => hne (congrArg Section34BoundedLabel.edgeArc h))
+        (fun h => hne (congrArg BoundedLabel.edgeArc h))
     | markedPoint q =>
       exact compactDualEdgeArc_inter_markedPoint_subset_boundary M K hKM hstep i q
   | markedPoint q =>
@@ -238,6 +238,6 @@ theorem compactDualCutCell_inter_subset_boundaries
         (compactDualEdgeArc_inter_markedPoint_subset_boundary M K hKM hstep i q)
     | markedPoint q' =>
       exact compactDualMarkedPoint_inter_markedPoint_subset_boundary M K hKM q q'
-        (fun h => hne (congrArg Section34BoundedLabel.markedPoint h))
+        (fun h => hne (congrArg BoundedLabel.markedPoint h))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

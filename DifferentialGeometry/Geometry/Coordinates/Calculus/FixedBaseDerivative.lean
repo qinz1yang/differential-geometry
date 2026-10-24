@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 
 set_option autoImplicit false

@@ -32,12 +32,12 @@ theorem inr_mem_chart_closedBall_iff (x : e.Punctured) :
       x.val ∈ c.chart '' Metric.closedBall 0 1 := by
   constructor
   · rintro ⟨z, hz, heq⟩
-    obtain ⟨hz', hmap⟩ := hc' z (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
+    obtain ⟨hz', hmap⟩ := hc' z (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
     rw [hmap] at heq
     exact ⟨z, hz, congrArg (fun x : e.Punctured => x.val)
       (inr_injective m.toBallChart e.toBallChart a.val.toHomeomorph heq)⟩
   · rintro ⟨z, hz, heq⟩
-    obtain ⟨hz', hmap⟩ := hc' z (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
+    obtain ⟨hz', hmap⟩ := hc' z (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
     exact ⟨z, hz, hmap.trans (congrArg (inr m.toBallChart e.toBallChart a.val.toHomeomorph) (Subtype.ext heq))⟩
 
 include hc' in
@@ -45,13 +45,13 @@ theorem inl_not_mem_chart_closedBall
     (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
     (x : m.Punctured) : inl m.toBallChart e.toBallChart a.val.toHomeomorph x ∉ c'.chart '' Metric.closedBall 0 1 := by
   rintro ⟨z, hz, heq⟩
-  obtain ⟨hz', hmap⟩ := hc' z (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
+  obtain ⟨hz', hmap⟩ := hc' z (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hz)
   rw [hmap] at heq
   obtain ⟨w, _, heq'⟩ := (inl_eq_inr_iff m.toBallChart e.toBallChart a.val.toHomeomorph x ⟨c.chart z, hz'⟩).mp heq.symm
   have hv := congrArg (fun x : e.Punctured => x.val) heq'
   exact Set.disjoint_left.mp hec
-    ⟨a.val w, Metric.closedBall_subset_closedBall (by norm_num) (Metric.sphere_subset_closedBall (a.val w).property), hv⟩
-    ⟨z, Metric.closedBall_subset_closedBall (by norm_num) hz, rfl⟩
+    ⟨a.val w, _root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.sphere_subset_closedBall (a.val w).property), hv⟩
+    ⟨z, _root_.Metric.closedBall_subset_closedBall (by norm_num) hz, rfl⟩
 
 include hc' hd' in
 theorem interiorRight_mem_pairCore_iff (x : e.interior) :

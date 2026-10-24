@@ -5,7 +5,7 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ M₂ M₃ : Set M)
+theorem relative_removal_third {M : Type*} [TopologicalSpace M] (Z S A M₁ M₂ M₃ : Set M)
     (hM₁ : M₁ = (interior Z)ᶜ)
     (hM₂ : M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁))
     (hM₃ : M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂))
@@ -110,7 +110,7 @@ theorem relative_removal_third_FDC {M : Type*} [TopologicalSpace M] (Z S A M₁ 
     rw [hM₃] at hx3
     exact hx3.2 (hintA hxA)
 
-theorem isCompact_relative_removal_third_FDC {M : Type*} [TopologicalSpace M] [CompactSpace M]
+theorem isCompact_relative_removal_third {M : Type*} [TopologicalSpace M] [CompactSpace M]
     (Z S A M₁ M₂ M₃ : Set M) (hM₁ : M₁ = (interior Z)ᶜ)
     (hM₂ : M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁))
     (hM₃ : M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂))
@@ -118,6 +118,6 @@ theorem isCompact_relative_removal_third_FDC {M : Type*} [TopologicalSpace M] [C
     (hcollar : S ∩ frontier (interior Z)ᶜ ⊆
       Subtype.val '' interior (Subtype.val ⁻¹' S : Set ↥(interior Z)ᶜ))
     (hA : A ⊆ M₂) : IsCompact M₃ :=
-  (relative_removal_third_FDC Z S A M₁ M₂ M₃ hM₁ hM₂ hM₃ hSM hreg hcollar hA).1.isCompact
+  (relative_removal_third Z S A M₁ M₂ M₃ hM₁ hM₂ hM₃ hSM hreg hcollar hA).1.isCompact
 
 end DifferentialGeometry.Topology

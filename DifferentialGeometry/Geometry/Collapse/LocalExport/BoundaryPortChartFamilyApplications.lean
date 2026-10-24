@@ -56,9 +56,9 @@ namespace EdgeFamilyOn
 
 variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem tsupport_cutoff_subset_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc
+theorem tsupport_cutoff_subset (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc
     U₁ U₂)
-    (j : X) : tsupport (F.cutoff_BAUGA j) ⊆ closedBall j (100 * Δ * ρ j) := by
+    (j : X) : tsupport (F.cutoff j) ⊆ closedBall j (100 * Δ * ρ j) := by
   by_cases hj : j ∈ F.centres
   · refine (closure_mono ?_).trans closure_ball_subset_closedBall
     intro x hx
@@ -71,7 +71,7 @@ theorem tsupport_cutoff_subset_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ 
       rw [mem_ball]
       linarith
     have hc := F.chart_center j hj
-    unfold cutoff_BAUGA
+    unfold cutoff
     rw [dite_eq_left hj]
     let C := F.chart j hj
     let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -90,8 +90,8 @@ theorem tsupport_cutoff_subset_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ 
     have hx' : x ∈ ball C.center (100 * Δ) := ha ▸ a.2
     rw [hc'] at hx'
     exact hx'
-  · have h0 : F.cutoff_BAUGA j = 0 := by
-      unfold cutoff_BAUGA
+  · have h0 : F.cutoff j = 0 := by
+      unfold cutoff
       rw [dite_eq_right hj]
     rw [h0, tsupport_zero]
     exact empty_subset _

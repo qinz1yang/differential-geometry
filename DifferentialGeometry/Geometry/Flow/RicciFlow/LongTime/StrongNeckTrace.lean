@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
@@ -234,11 +234,11 @@ theorem atStage_isLocalDiffeomorph (E : RegularOpenBackwardTrace_O31 H first U)
     IsLocalDiffeomorph ThreeModel ThreeModel ∞ (E.atStage j hj hl) :=
   E.localDiffeo j hj hl
 
-theorem atStage_last_O31 (E : RegularOpenBackwardTrace_O31 H first U) (x : U) :
+theorem atStage_last (E : RegularOpenBackwardTrace_O31 H first U) (x : U) :
     E.atStage (Fin.last H.eventCount) (Fin.le_last first) le_rfl x = x.1 :=
   H.backwardSurvivorMap_last first (Fin.last H.eventCount) (Fin.le_last first) _
 
-theorem atStage_crossing_O31 (E : RegularOpenBackwardTrace_O31 H first U) (i : Fin H.eventCount)
+theorem atStage_crossing (E : RegularOpenBackwardTrace_O31 H first U) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (hl : i.succ ≤ Fin.last H.eventCount) (x : U) :
     (H.event i).RegularCrossing
       (E.atStage i.castSucc hf ((Fin.castSucc_lt_succ (i := i)).le.trans hl) x)
@@ -247,7 +247,7 @@ theorem atStage_crossing_O31 (E : RegularOpenBackwardTrace_O31 H first U) (i : F
 
 end RegularOpenBackwardTrace_O31
 
-theorem ofBot_O31 (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
+theorem ofBot (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
     RegularOpenBackwardTrace_O31 H first ⊥ where
   survive x hx := absurd hx (by simp)
   localDiffeo j hj hl x := by
@@ -255,7 +255,7 @@ theorem ofBot_O31 (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
     rw [← SetLike.mem_coe, TopologicalSpace.Opens.coe_bot] at hx
     exact absurd hx (Set.notMem_empty _)
 
-theorem ofLast_O31 (H : ObservedHistory.{u})
+theorem ofLast (H : ObservedHistory.{u})
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) :
     RegularOpenBackwardTrace_O31 H (Fin.last H.eventCount) U where
   survive x _ := ⟨BackwardPointTrace.singleton H (Fin.last H.eventCount) x⟩

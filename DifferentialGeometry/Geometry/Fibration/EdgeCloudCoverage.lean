@@ -18,7 +18,7 @@ section Trimming
 
 variable {H : Type*} [PseudoMetricSpace H]
 
-theorem hausdorffEDist_ball_le_of_closedBall_KC5 {S A : Set H} {x : H} (hxS : x ∈ S)
+theorem hausdorffEDist_ball_le_of_closedBall {S A : Set H} {x : H} (hxS : x ∈ S)
     (hxA : x ∈ A) {R : ℝ} {E : ℝ≥0∞}
     (hE : ∀ r, 0 < r → r < R →
       hausdorffEDist (S ∩ closedBall x r) (A ∩ closedBall x r) ≤ E) :
@@ -42,7 +42,7 @@ theorem hausdorffEDist_ball_le_of_closedBall_KC5 {S A : Set H} {x : H} (hxS : x 
   rw [hausdorffEDist_comm]
   exact hE r hr hrR
 
-theorem hausdorffEDist_le_ofReal_KC5 {S A : Set H} {x : H} (hxS : x ∈ S) (hxA : x ∈ A)
+theorem hausdorffEDist_le_ofReal {S A : Set H} {x : H} (hxS : x ∈ S) (hxA : x ∈ A)
     {R c : ℝ} (hS : S ⊆ closedBall x R) (hA : A ⊆ closedBall x R) (hc : hausdorffDist S A ≤ c) :
     hausdorffEDist S A ≤ ENNReal.ofReal c := by
   have hne : hausdorffEDist S A ≠ ⊤ :=
@@ -58,7 +58,7 @@ section Plane
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-theorem image_tangent_eq_mk'_KC5 (T : E →L[ℝ] F) (x : F) :
+theorem image_tangent_eq_mk' (T : E →L[ℝ] F) (x : F) :
     (fun v => x + T v) '' (univ : Set E) =
       (AffineSubspace.mk' x (LinearMap.range (T : E →ₗ[ℝ] F)) : Set F) := by
   ext y
@@ -76,11 +76,11 @@ section Physical
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem contDiff_physGraph_KC5 {Φ : ℝ → F} {n : WithTop ℕ∞} (hΦ : ContDiff ℝ n Φ) (ρ : ℝ) :
+theorem contDiff_physGraph {Φ : ℝ → F} {n : WithTop ℕ∞} (hΦ : ContDiff ℝ n Φ) (ρ : ℝ) :
     ContDiff ℝ n (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) :=
   (hΦ.comp (contDiff_const_smul ρ⁻¹)).const_smul ρ
 
-theorem fderiv_physGraph_KC5 {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ : DifferentiableAt ℝ Φ a) :
+theorem fderiv_physGraph {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ : DifferentiableAt ℝ Φ a) :
     fderiv ℝ (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) (ρ * a) = fderiv ℝ Φ a := by
   have ha : ρ⁻¹ • (ρ * a) = a := by
     rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρ, one_mul]
@@ -95,7 +95,7 @@ theorem fderiv_physGraph_KC5 {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ
   simp only [smul_apply, ContinuousLinearMap.coe_comp, comp_apply,
     ContinuousLinearMap.coe_id', id_eq, map_smul, smul_smul, mul_inv_cancel₀ hρ, one_smul]
 
-theorem norm_iteratedFDeriv_physGraph_KC5 {Φ : ℝ → F} {ρ : ℝ} (hρ : 0 < ρ)
+theorem norm_iteratedFDeriv_physGraph {Φ : ℝ → F} {ρ : ℝ} (hρ : 0 < ρ)
     (hΦ : ContDiff ℝ 2 Φ) (u : ℝ) :
     ‖iteratedFDeriv ℝ 2 (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) u‖ =
       ρ⁻¹ * ‖iteratedFDeriv ℝ 2 Φ (ρ⁻¹ • u)‖ := by
@@ -110,24 +110,24 @@ section OwnCoordinate
 
 variable {κ : Type*}
 
-def blockAxisCoord_KC5 (τ : κ) : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ :=
+def blockAxisCoord (τ : κ) : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2)).comp
     ((WithLp.fstL 2 ℝ ℝ² ℝ).comp (PiLp.proj 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ)) τ))
 
-theorem blockAxisCoord_apply_KC5 (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
-    blockAxisCoord_KC5 τ z = (z τ).fst 0 :=
+theorem blockAxisCoord_apply (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
+    blockAxisCoord τ z = (z τ).fst 0 :=
   rfl
 
-theorem norm_blockAxisCoord_le_KC5 [Fintype κ] (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
-    ‖blockAxisCoord_KC5 τ z‖ ≤ ‖z‖ := by
-  rw [blockAxisCoord_apply_KC5]
+theorem norm_blockAxisCoord_le [Fintype κ] (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
+    ‖blockAxisCoord τ z‖ ≤ ‖z‖ := by
+  rw [blockAxisCoord_apply]
   calc ‖(z τ).fst 0‖ ≤ ‖(z τ).fst‖ := PiLp.norm_apply_le _ _
     _ ≤ ‖z τ‖ := WithLp.norm_fst_le (x := z τ)
     _ ≤ ‖z‖ := PiLp.norm_apply_le _ _
 
-theorem blockAxisCoord_axis_KC5 (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) {a m : ℝ}
-    (hz : z τ = WithLp.toLp 2 (planeAxis a, m)) : blockAxisCoord_KC5 τ z = a := by
-  rw [blockAxisCoord_apply_KC5, hz, planeAxis_apply]
+theorem blockAxisCoord_axis (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) {a m : ℝ}
+    (hz : z τ = WithLp.toLp 2 (planeAxis a, m)) : blockAxisCoord τ z = a := by
+  rw [blockAxisCoord_apply, hz, planeAxis_apply]
   simp
 
 end OwnCoordinate
@@ -152,7 +152,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q : X}
+theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hηp : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (htp : cgpHeight L p ≤ 8 * Δ) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1 / 100)
     (hpq : dist (cgpProjMap L Z (cgpQ2Tags L Z) q) (cgpProjMap L Z (cgpQ2Tags L Z) p) ≤
@@ -168,7 +168,7 @@ theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFin
   have he'0 : 0 < e' := by rw [he'def]; linarith
   have he'R : R < e' := by rw [he'def]; linarith
   have he'1 : e' < 1 / 100 := by rw [he'def]; linarith
-  have hblk := dist_block_le_projMap_GAF L Z (edge_mem_cgpQ2Tags L Z j) q p
+  have hblk := dist_block_le_projMap L Z (edge_mem_cgpQ2Tags L Z j) q p
   have hblk' : dist (WithLp.toLp 2 ((ρ j.1 * L.edge.cutoff j.1 q) •
       planeAxis (L.edge.coord j.1 q), ρ j.1 * L.edge.cutoff j.1 q))
       (WithLp.toLp 2 ((ρ j.1 * 1) • planeAxis (L.edge.coord j.1 p), ρ j.1 * 1)) <
@@ -176,7 +176,7 @@ theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFin
     rw [← hcutp]
     exact lt_of_le_of_lt (hblk.trans hpq)
       ((mul_lt_mul_of_pos_right he'R hrj).trans_eq (mul_comm _ _))
-  rw [dist_block_scale_GAF hrj, one_smul] at hblk'
+  rw [dist_block_scale hrj, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (L.edge.cutoff j.1 q • planeAxis (L.edge.coord j.1 q),
       L.edge.cutoff j.1 q)) (WithLp.toLp 2 (planeAxis (L.edge.coord j.1 p), (1 : ℝ))) < e' :=
     lt_of_mul_lt_mul_left hblk' hrj.le
@@ -197,17 +197,17 @@ theorem egp07_localization_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFin
     linarith
   exact ⟨hdom', hv', hqη⟩
 
-theorem blockAxisCoord_projMap_KC5 (j : L.edge.finite_centres.toFinset) {q : X}
+theorem blockAxisCoord_projMap (j : L.edge.finite_centres.toFinset) {q : X}
     (hq : L.edge.cutoff j.1 q = 1) :
-    blockAxisCoord_KC5 (cgpEdgeBlockTag L Z j) (cgpProjMap L Z (cgpQ2Tags L Z) q) =
+    blockAxisCoord (cgpEdgeBlockTag L Z j) (cgpProjMap L Z (cgpQ2Tags L Z) q) =
       ρ j.1 * L.edge.coord j.1 q := by
-  apply blockAxisCoord_axis_KC5 _ _ (m := ρ j.1 * 1)
+  apply blockAxisCoord_axis _ _ (m := ρ j.1 * 1)
   rw [cgpProjMap_apply_of_mem L Z (a := cgpEdgeBlockTag L Z j) (edge_mem_cgpQ2Tags L Z j) q]
   change WithLp.toLp 2 ((ρ j.1 * L.edge.cutoff j.1 q) • planeAxis (L.edge.coord j.1 q),
     ρ j.1 * L.edge.cutoff j.1 q) = _
   rw [hq, mul_one, ← map_smul, smul_eq_mul]
 
-theorem egp07_closed_test_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
+theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     (Φ : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1)) {Cd eg : ℝ}
     (hCd : 0 ≤ Cd) (heg : 0 ≤ eg) (hD2 : ∀ a, ‖iteratedFDeriv ℝ 2 Φ a‖ ≤ Cd)
@@ -237,33 +237,33 @@ theorem egp07_closed_test_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFins
   have hcutp : L.edge.cutoff j.1 p = 1 :=
     L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (show cgpHeight L p ≤ 8 * Δ by linarith)
   have hp8 : p ∈ fc27EdgeSet L 8 := ⟨j, hp, by linarith, by linarith⟩
-  have hPx := blockAxisCoord_projMap_KC5 L Z j hcutp
-  have hPΦ : ∀ u : ℝ, blockAxisCoord_KC5 (cgpEdgeBlockTag L Z j)
+  have hPx := blockAxisCoord_projMap L Z j hcutp
+  have hPΦ : ∀ u : ℝ, blockAxisCoord (cgpEdgeBlockTag L Z j)
       ((fun u : ℝ => ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) u) = u := fun u => by
-    change blockAxisCoord_KC5 (cgpEdgeBlockTag L Z j) (ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) = u
-    rw [map_smul, blockAxisCoord_axis_KC5 _ _ (hown _), smul_eq_mul, smul_eq_mul, ← mul_assoc,
+    change blockAxisCoord (cgpEdgeBlockTag L Z j) (ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) = u
+    rw [map_smul, blockAxisCoord_axis _ _ (hown _), smul_eq_mul, smul_eq_mul, ← mul_assoc,
       mul_inv_cancel₀ hrj.ne', one_mul]
   have hHD := hausdorffDist_coordinate_graph_coverage_le (cgpProjMap L Z (cgpQ2Tags L Z))
     (fun q => ρ j.1 * L.edge.coord j.1 q)
     {q : X | q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 q| ≤ 8 * Δ ∧
       cgpHeight L q ≤ 8 * Δ}
-    (fun u : ℝ => ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) (blockAxisCoord_KC5 (cgpEdgeBlockTag L Z j))
-    (norm_blockAxisCoord_le_KC5 _) hPΦ (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8)
+    (fun u : ℝ => ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) (blockAxisCoord (cgpEdgeBlockTag L Z j))
+    (norm_blockAxisCoord_le _) hPΦ (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8)
     (cgpProjMap L Z (cgpQ2Tags L Z) p) ⟨p, hp8, rfl⟩ hr (div_nonneg hCd hrj.le)
     (mul_nonneg hrj.le heg)
-    (fun u _ => (contDiff_physGraph_KC5 hsm (ρ j.1)).contDiffAt)
+    (fun u _ => (contDiff_physGraph hsm (ρ j.1)).contDiffAt)
     (fun u _ => by
-      rw [norm_iteratedFDeriv_physGraph_KC5 hrj hsm u, div_eq_inv_mul]
+      rw [norm_iteratedFDeriv_physGraph hrj hsm u, div_eq_inv_mul]
       exact mul_le_mul_of_nonneg_left (hD2 _) (inv_nonneg.mpr hrj.le))
     (fun y hy => by
       obtain ⟨⟨q, hq8, rfl⟩, hyr⟩ := hy
       obtain ⟨-, -, -, htq⟩ := hq8
-      have hloc := egp07_localization_KC5 L Z hΔ j hp hηp (by linarith) hR0 hR
+      have hloc := localization L Z hΔ j hp hηp (by linarith) hR0 hR
         ((mem_closedBall.mp hyr).trans hrR)
       obtain ⟨hq100, -, hqη⟩ := hloc
       have hcutq : L.edge.cutoff j.1 q = 1 :=
         L.edge.cutoff_eq_one_of_le hΔ0 hj hq100 hqη.le htq
-      exact ⟨q, ⟨hq100, hqη.le, htq⟩, rfl, blockAxisCoord_projMap_KC5 L Z j hcutq⟩)
+      exact ⟨q, ⟨hq100, hqη.le, htq⟩, rfl, blockAxisCoord_projMap L Z j hcutq⟩)
     (fun q hq => by
       obtain ⟨hq100, hqη, htq⟩ := hq
       have h := hEG q hq100 hqη htq
@@ -298,13 +298,13 @@ theorem egp07_closed_test_KC5 (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFins
       have htq8 : cgpHeight L q ≤ 8 * Δ := by linarith
       refine ⟨q, ⟨hq100, hqη, htq8⟩, ?_, ⟨q, ⟨j, hq100, hqη, htq8⟩, rfl⟩⟩
       rw [hqu, ← mul_assoc, mul_inv_cancel₀ hrj.ne', one_mul])
-  rw [hPx, fderiv_physGraph_KC5 hrj.ne' (hsm.differentiable (by norm_num) _),
-    image_tangent_eq_mk'_KC5] at hHD
-  refine hausdorffEDist_le_ofReal_KC5 ?_ ?_ inter_subset_right inter_subset_right hHD
+  rw [hPx, fderiv_physGraph hrj.ne' (hsm.differentiable (by norm_num) _),
+    image_tangent_eq_mk'] at hHD
+  refine hausdorffEDist_le_ofReal ?_ ?_ inter_subset_right inter_subset_right hHD
   · exact ⟨⟨p, hp8, rfl⟩, mem_closedBall_self hr.le⟩
   · exact ⟨AffineSubspace.self_mem_mk' _ _, mem_closedBall_self hr.le⟩
 
-theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem coverage_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {Γ Sg eg Cd : ℝ} (hΓ : 0 < Γ) (hS : 0 < Sg)
     (hSΓ : Sg < Γ / 200) (hCd : 0 < Cd) (hSC : Cd * Sg < Γ ^ 3 / 100) (heg : 0 ≤ eg)
     (hegΓ : eg < Γ * Sg / 100) (j : L.edge.finite_centres.toFinset)
@@ -339,7 +339,7 @@ theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         ρ j.1 * L.edge.cutoff j.1 p := (cgpGlobalMap_edgeBlock L Z j p).2
     rw [hblk, hcutp, mul_one]
     exact hrj
-  obtain ⟨hAS, -, -, -⟩ := fc27_edge_cloud_scale L Z hΔ hΛ hsmall
+  obtain ⟨hAS, -, -, -⟩ := edge_cloud_scale L Z hΔ hΛ hsmall
   obtain ⟨hρ1, hρ2⟩ := hAS j p' hmk
   obtain ⟨rh, hrh⟩ : ∃ rh, rh = Sg * ρ p' / ρ j.1 := ⟨_, rfl⟩
   have hrh1 : 3 * Sg / 4 ≤ rh := by
@@ -360,11 +360,11 @@ theorem egp07_coverage_point_KC5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have : 0 < rh := by linarith
     positivity
   rw [hRmax]
-  refine le_trans (hausdorffEDist_ball_le_of_closedBall_KC5 (x := cgpProjMap L Z (cgpQ2Tags L Z) p)
+  refine le_trans (hausdorffEDist_ball_le_of_closedBall (x := cgpProjMap L Z (cgpQ2Tags L Z) p)
     (E := ENNReal.ofReal (3 * (2 * (ρ j.1 * eg) + Cd / ρ j.1 * (rh / Γ * ρ j.1) ^ 2 / 2)))
     ?_ (AffineSubspace.self_mem_mk' _ _) fun r hr hrR => ?_) ?_
   · exact ⟨p, hp8, rfl⟩
-  · refine (egp07_closed_test_KC5 L Z hΔ j Φ hsm hown hCd.le heg hD2 hEG hsec hp hηp htp hRh hr
+  · refine (closed_test L Z hΔ j Φ hsm hown hCd.le heg hD2 hEG hsec hp hηp htp hRh hr
       hrR.le).trans (ENNReal.ofReal_le_ofReal ?_)
     have h2 : r ^ 2 ≤ (rh / Γ * ρ j.1) ^ 2 := pow_le_pow_left₀ hr.le hrR.le 2
     have h3 : Cd / ρ j.1 * r ^ 2 ≤ Cd / ρ j.1 * (rh / Γ * ρ j.1) ^ 2 :=

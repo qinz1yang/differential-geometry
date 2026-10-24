@@ -26,7 +26,7 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem eventually_fc37_row_final_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
+theorem eventually_edge_disk_bundle_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -47,35 +47,35 @@ theorem eventually_fc37_row_final_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         (hμ : μ ≤ 1 / 10 ^ 8) → (hτ : τ ≤ 1 / 10 ^ 8) → (hσc : σc ≤ 1 / 10 ^ 12) →
         μ * Δ < 1 / 10 ^ 4 → (hεr : εr < 1 / 2) → e ≤ 1 / 1000 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ)
-          (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw
+          (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
             cadj),
         (hc : c 2 < 1 / 100000) →
         (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
           1 / 1000000) → (hε0 : 0 ≤ ε) → (hε : ε < 1) → (hb' : b * (1000 * Δ) ≤ 1) →
         (hγc : 0 < γc) → (hγc1 : γc ≤ 1 / 100) → (hβc1 : βc ≤ 1 / 100000) →
         ∀ A : SmoothStageBasesOn74 C.toChain,
-        ∀ K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-          (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35) →
-          (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) →
+        ∀ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
+          (hD : D₃.carrier = K₃.carrier ∩ C.slimC3) →
+          (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) →
           (hKF : Disjoint (K₃.carrier \
-              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-            C.slimFacePoints_ZSP35) →
+              Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+            C.slimFacePoints) →
           (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-            (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35))) →
+            (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs))) →
           (hdD : D₃.carrier \ Subtype.val '' interior
-              (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+              (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
             ((K₃.carrier \ Subtype.val '' interior
-                  (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-                Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-              (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-                C.slimFacePoints_ZSP35)) →
-          ∃ hcpt : IsCompact (C.edgeM2_EFE K₃ ∩
-              Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}),
-            type_of% (C.fc37_row_final_FCW A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
+                  (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+                Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+              (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+                C.slimFacePoints)) →
+          ∃ hcpt : IsCompact (C.edgeM2 K₃ ∩
+              Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}),
+            type_of% (C.edge_disk_bundle_row A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
               (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt) := by
   refine (eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀).imp fun Lc h1 => h1.imp fun η₀ h2 =>
     ⟨h2.1, h2.2.1, h2.2.2.imp fun w₀ h3 => ⟨h3.1, ?_⟩⟩
@@ -86,23 +86,23 @@ theorem eventually_fc37_row_final_C14Z_FCW {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw cadj C hc hϑ hε0 hε hb' hγc hγc1 hβc1
     A K₃ D₃ hD hKs hKF hDreg hdD
   have hΔ2 : 2 ≤ Δ := by linarith
-  have hSeq : C.slimPiece_ZSP35 K₃.carrier =
-      (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' K₃.carrier :=
-    (C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg).2.1
-  have hS' : ∀ q ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier, ∀ k (hk : k ∈ P.slim.centres),
+  have hSeq : C.slimPiece K₃.carrier =
+      (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' K₃.carrier :=
+    (C.slim_piece_facts hεr K₃ D₃ hD hKs hKF hDreg).2.1
+  have hS' : ∀ q ∈ C.toGaf02ChainE.cutM2 K₃.carrier, ∀ k (hk : k ∈ P.slim.centres),
       dist q k < 9 * Δ * ρY k → 10 * Δ ≤ |(P.slim.centre k hk).coord q| := fun q hq k hk hd =>
-    C.toGaf02ChainE.slim_far_of_relint_EFC (fun w hw => hKs (Or.inl hw))
-      (M₁ := (interior C.zeroUnion_ZSP35)ᶜ)
+    C.toGaf02ChainE.slim_far_of_relint (fun w hw => hKs (Or.inl hw))
+      (M₁ := (interior C.zeroUnion)ᶜ)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) hq hk hd
   have hM := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw C.toGaf02ChainE
-    C.zeroUnion_ZSP35 (C.slimPiece_ZSP35 K₃.carrier) (interior C.zeroUnion_ZSP35)ᶜ
-    (C.toGaf02ChainE.cutM2_R74 K₃.carrier) rfl rfl rfl hS'
-  have hcpt : IsCompact (C.toGaf02ChainE.cutM2_R74 K₃.carrier ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ}) := by
-    rw [C.toGaf02ChainE.edgePiece_eq_EFE hΔ2, hM.1]
+    C.zeroUnion (C.slimPiece K₃.carrier) (interior C.zeroUnion)ᶜ
+    (C.toGaf02ChainE.cutM2 K₃.carrier) rfl rfl rfl hS'
+  have hcpt : IsCompact (C.toGaf02ChainE.cutM2 K₃.carrier ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}) := by
+    rw [C.toGaf02ChainE.edgePiece_eq hΔ2, hM.1]
     exact hM.2.1
-  exact ⟨hcpt, C.fc37_row_final_FCW A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb'
+  exact ⟨hcpt, C.edge_disk_bundle_row A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb'
     hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt⟩
 
 end DifferentialGeometry.Geometry.Collapse

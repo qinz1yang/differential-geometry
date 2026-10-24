@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10P6JG
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
+theorem scalar_le_before_firstExit_of_smallParabolicCurvature {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -90,9 +91,9 @@ theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling.{u}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQ1 hr
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQ1 hr
   intro D T hD hT hstep
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ ε₀ :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hε₀)
@@ -118,7 +119,7 @@ theorem hceil_of_firstExit_extendAt_ev_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     (hcan n) (hDm n) ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hsc e he b (lt_of_le_of_lt haS hlt)) hx (hfin n) hmarg v hwv hvσ
 
-theorem two_max_le_sep_P6JG {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1 ≤ x) :
+theorem two_max_le_sep {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1 ≤ x) :
     2 * max (3 / r ^ 2) (2 * (Qb * x)) ≤ (2 * (3 / r ^ 2) + 4 * Qb) * x := by
   have ha : 0 < 3 / r ^ 2 := by positivity
   have h1 : 0 ≤ 3 / r ^ 2 * (x - 1) := mul_nonneg ha.le (by linarith)
@@ -129,7 +130,7 @@ theorem two_max_le_sep_P6JG {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1
   · rw [max_eq_left h]
     nlinarith
 
-theorem hscale_ev_of_sep_P6JG {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
+theorem hscale_ev_of_sep {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
     (Hs : ℕ → ObservedHistory.{u}) (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop) (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ)
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
@@ -142,9 +143,9 @@ theorem hscale_ev_of_sep_P6JG {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
       2 * max (3 / r ^ 2) (2 * (Qb * R n)) < ((recordsX n e he).static b).neck.scale := by
   filter_upwards [hsepX (2 * (3 / r ^ 2) + 4 * Qb), hRlim.eventually_ge_atTop 1] with n hn hR1
   intro e he b hlt
-  exact (two_max_le_sep_P6JG hr hQb hR1).trans_lt (hn e he b hlt)
+  exact (two_max_le_sep hr hQb hR1).trans_lt (hn e he b hlt)
 
-theorem hceilQ_of_firstExit_sep_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
+theorem forall_scalar_ceil_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -214,12 +215,12 @@ theorem hceilQ_of_firstExit_sep_P6JG {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Q Cg) 1 * R n) := by
   intro Q hQ
   have hQb0 : (0 : ℝ) ≤ max (max Q Cg) 1 := le_trans zero_le_one (le_max_right _ _)
-  exact hceil_of_firstExit_extendAt_ev_P6JG (Cball := Q) hC2 hr hend hGi hat hts Kh hKh Tn aSeed σ
+  exact scalar_le_before_firstExit_of_smallParabolicCurvature (Cball := Q) hC2 hr hend hGi hat hts Kh hKh Tn aSeed σ
     haT hsT has pT hsmall hclock seedTrace a₀ ha₀ hpin y R L hR hRlim hL hgood le_rfl hwin hRa q T₀
     hT₀ records hOld hcan hDm hacc hm
-    (hscale_ev_of_sep_P6JG hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
+    (hscale_ev_of_sep hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
 
-theorem kRouteHICond_noJ10_firstExit_P6JG
+theorem exists_strictMono_forall_depthExtendable_of_scalarCeiling
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -410,11 +411,11 @@ theorem kRouteHICond_noJ10_firstExit_P6JG
           M * R (σ i)) →
       DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Cext : ℝ) + 1) * (M + 1)))) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T :=
-  kRouteHICond_noJ10_P6JG hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+  kRouteHICond_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt hanchor0 Hs ts ys R hHs hts' hys hRn hr₀ hw hseed hκ ρnc hradii
     hkappa hε hεX hεN hqs hwitC hbcadC hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin
     hdistC
-    (hceilQ_of_firstExit_sep_P6JG hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
+    (forall_scalar_ceil_of_firstExit_sep hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
       hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX hOldX
       hcanX hDmX haccX hmX hsepX hfinX) hextend
 

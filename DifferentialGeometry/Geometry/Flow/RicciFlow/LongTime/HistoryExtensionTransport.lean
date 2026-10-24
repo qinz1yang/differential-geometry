@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem activeStage_val_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem activeStage_val (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -40,16 +41,16 @@ theorem activeStage_val_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hor
       exact K.toHistory.activeStage_time_le τ')
   exact le_antisymm (Fin.le_def.mp h1) (Fin.le_def.mp h2)
 
-theorem activeStage_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem activeStage (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory
     ∀ (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon), (τ : ℝ) = τ' →
       @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ) (K.toHistory.activeStage τ') :=
-  fun τ τ' hττ => Fin.ext (K.activeStage_val_final_P6M hfin hT hTs τ τ' hττ)
+  fun τ τ' hττ => Fin.ext (K.activeStage_val hfin hT hTs τ τ' hττ)
 
-theorem stageMetric_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem stageMetric (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -107,7 +108,7 @@ private theorem isTracedRegion_of_stage_index_final_P6M (H : ObservedHistory.{u}
   obtain ⟨B, hobs, hseam⟩ := htrace x hx
   exact ⟨B.restrictFirst hfirst (H.activeStage_mono hat), hobs, fun i hi hil => hseam i hi hil⟩
 
-theorem isTracedRegion_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem isTracedRegion (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {ρ δ C : ℝ} :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -119,9 +120,9 @@ theorem isTracedRegion_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hori
   obtain ⟨hρ, hδ, a, hat, ha, htr⟩ := h
   let a' : Icc (0 : ℝ) K.toHistory.horizon := ⟨a, a.2.1, a.2.2.trans hTs.le⟩
   have hAτ : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
   have hAa : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage a)
-      (K.toHistory.activeStage a') := K.activeStage_final_P6M hfin hT hTs a a' rfl
+      (K.toHistory.activeStage a') := K.activeStage hfin hT hTs a a' rfl
   have hka := E.activeStage_mono hat
   have hat' : a' ≤ τ' := show (a : ℝ) ≤ τ' from hττ ▸ hat
   have ha' : (a' : ℝ) = (τ' : ℝ) - δ := by
@@ -132,7 +133,7 @@ theorem isTracedRegion_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hori
     hp hρ hδ a' hat' ha' (E.activeStage a) hAa.le hka ?_
   intro x hx
   have hm : E.stageMetric (E.activeStage τ) τ =
-      K.toHistory.stageMetric (E.activeStage τ) τ := K.stageMetric_final_P6M hfin hT hTs _ _
+      K.toHistory.stageMetric (E.activeStage τ) τ := K.stageMetric hfin hT hTs _ _
   have hx' : x ∈ riemannianBallOf (E.stageMetric (E.activeStage τ) τ) p ρ := by
     rw [hm, hττ]
     exact hx
@@ -142,12 +143,12 @@ theorem isTracedRegion_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hori
     have hvT : (v : ℝ) ≤ T := (show (v : ℝ) ≤ τ' from hvt).trans (hττ ▸ τ.2.2)
     let vK : Icc (0 : ℝ) E.horizon := ⟨v, v.2.1, hvT⟩
     have hAv : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage vK)
-        (K.toHistory.activeStage v) := K.activeStage_final_P6M hfin hT hTs vK v rfl
+        (K.toHistory.activeStage v) := K.activeStage hfin hT hTs vK v rfl
     have hav' : a ≤ vK := show (a : ℝ) ≤ v from hav
     have hvt' : vK ≤ τ := show (v : ℝ) ≤ τ from hττ ▸ hvt
     have hb := hA1 vK hav' hvt'
     have hmv : E.stageMetric (E.activeStage vK) vK =
-        K.toHistory.stageMetric (E.activeStage vK) vK := K.stageMetric_final_P6M hfin hT hTs _ _
+        K.toHistory.stageMetric (E.activeStage vK) vK := K.stageMetric hfin hT hTs _ _
     rw [hmv] at hb
     exact rm_sq_bound_of_stage_eq_final_P6M _ (m' := E.activeStage vK)
       (m := K.toHistory.activeStage v) hAv _ _ (E.activeStage_mono hav')
@@ -155,7 +156,7 @@ theorem isTracedRegion_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hori
   · intro i hi hil
     exact hA2 i (hAa.le.trans hi) hil
 
-theorem isParabolicallyRmControlledBall_final_P6M
+theorem isParabolicallyRmControlledBall
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {r : ℝ} :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -167,7 +168,7 @@ theorem isParabolicallyRmControlledBall_final_P6M
         K.toHistory.isParabolicallyRmControlledBall τ' p' r := by
   intro E τ τ' hττ p p' hp h
   exact (K.toHistory.isParabolicallyRmControlledBall_iff_isTracedRegion τ' p' r).2
-    (K.isTracedRegion_final_P6M hfin hT hTs τ τ' hττ p p' hp
+    (K.isTracedRegion hfin hT hTs τ τ' hττ p p' hp
       ((E.isParabolicallyRmControlledBall_iff_isTracedRegion τ p r).1 h))
 
 private theorem volume_ball_congr_final_P6M (H : ObservedHistory.{u})
@@ -182,7 +183,7 @@ private theorem volume_ball_congr_final_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hp
   rfl
 
-theorem tested_noncollapse_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon)
+theorem tested_noncollapse (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {κ ρ a t : ℝ} (U : Set (K.stage (Fin.last K.eventCount)).Carrier)
     (hK : ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time (Fin.last K.eventCount) < τ → (τ : ℝ) < K.horizon →
@@ -214,16 +215,16 @@ theorem tested_noncollapse_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.
   intro T hT hTs hTt haT B tm z hz yy hyy b hb hbρ hball
   let τ' : Icc (0 : ℝ) K.toHistory.horizon := ⟨T, tm.2.1, hTs.le⟩
   have hidx : @Eq (Fin (K.toHistory.eventCount + 1)) (B.toHistory.activeStage tm)
-      (K.toHistory.activeStage τ') := K.activeStage_final_P6M hfin hT hTs tm τ' rfl
+      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs tm τ' rfl
   let zz : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) yy
   have hzz : HEq zz yy := cast_heq _ _
-  have hball' := K.isParabolicallyRmControlledBall_final_P6M hfin hT hTs tm τ' rfl yy zz
+  have hball' := K.isParabolicallyRmControlledBall hfin hT hTs tm τ' rfl yy zz
     hzz.symm hball
   have h := hK τ' haT hTt hT hTs z hz zz (hzz.trans hyy) b hb hbρ hball'
   have hmet : B.toHistory.stageMetric (B.toHistory.activeStage tm) T =
       K.toHistory.stageMetric (B.toHistory.activeStage tm) T :=
-    K.stageMetric_final_P6M hfin hT hTs _ _
+    K.stageMetric hfin hT hTs _ _
   refine h.trans (le_of_eq ?_)
   exact (volume_ball_congr_final_P6M K.toHistory hidx T
     (B.toHistory.stageMetric (B.toHistory.activeStage tm) T) hmet yy zz hzz.symm b).symm
@@ -255,7 +256,7 @@ private theorem trace_index₂_final_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx₂
   exact hK A₁ A₂
 
-theorem forall_trace_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem forall_trace (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -272,12 +273,12 @@ theorem forall_trace_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizo
       P (E.activeStage v) (tr.point (E.activeStage v) le_rfl (E.activeStage_mono hvτ)) := by
   intro E τ v hvτ τ' v' hττ hvv x x' hx P hK tr
   have hvτ' : v' ≤ τ' := show (v' : ℝ) ≤ τ' from hvv ▸ hττ ▸ hvτ
-  exact trace_index_final_P6M K.toHistory P (K.activeStage_final_P6M hfin hT hTs v v' hvv)
-    (K.activeStage_final_P6M hfin hT hTs τ τ' hττ) hx
+  exact trace_index_final_P6M K.toHistory P (K.activeStage hfin hT hTs v v' hvv)
+    (K.activeStage hfin hT hTs τ τ' hττ) hx
     (show BackwardPointTrace K.toHistory (E.activeStage v) (E.activeStage τ)
       (E.activeStage_mono hvτ) x from ⟨tr.point, tr.endpoint_eq, tr.crossing⟩) (hK hvτ')
 
-theorem forall_trace₂_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem forall_trace₂ (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -303,8 +304,8 @@ theorem forall_trace₂_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hor
         (tr₂.point (E.activeStage v) le_rfl (E.activeStage_mono hvτ)) := by
   intro E τ v hvτ τ' v' hττ hvv x₁ x₂ x₁' x₂' hx₁ hx₂ P hK tr₁ tr₂
   have hvτ' : v' ≤ τ' := show (v' : ℝ) ≤ τ' from hvv ▸ hττ ▸ hvτ
-  exact trace_index₂_final_P6M K.toHistory P (K.activeStage_final_P6M hfin hT hTs v v' hvv)
-    (K.activeStage_final_P6M hfin hT hTs τ τ' hττ) hx₁ hx₂
+  exact trace_index₂_final_P6M K.toHistory P (K.activeStage hfin hT hTs v v' hvv)
+    (K.activeStage hfin hT hTs τ τ' hττ) hx₁ hx₂
     (show BackwardPointTrace K.toHistory (E.activeStage v) (E.activeStage τ)
       (E.activeStage_mono hvτ) x₁ from ⟨tr₁.point, tr₁.endpoint_eq, tr₁.crossing⟩)
     (show BackwardPointTrace K.toHistory (E.activeStage v) (E.activeStage τ)
@@ -333,13 +334,13 @@ theorem mem_ball_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {
         x' ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' b := by
   intro E τ τ' hττ p x p' x' hp hx b h
   have hAτ : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
   have hmet : E.stageMetric (E.activeStage τ) τ' =
-      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric_final_P6M hfin hT hTs _ _
+      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
   rw [hττ] at h
   exact mem_ball_congr_final_P6M K.toHistory hAτ τ' _ hmet p x p' x' hp hx b h
 
-theorem hwit_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem hwit (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -371,25 +372,25 @@ theorem hwit_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : 
   subst hE
   intro x hx v hvt hθ hvτ hage tr hq
   let v' : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, v.2.1, v.2.2.trans hTs.le⟩
-  have hidx := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+  have hidx := K.activeStage hfin hT hTs τ τ' hττ
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
   have hx' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
-  have h := K.forall_trace_final_P6M hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
+  have h := K.forall_trace hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => K.time m < v → qs < metricScalarAt (K.toHistory.stageMetric m v) pt →
       ∃ Wt : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1s C2s pt,
         Wt.capTubeHasNeckChart ε)
     (fun hvτ' tr' hage' hq' => hK x' hx' v' hvτ' (by rw [← hττ]; exact hθ)
       (by rw [← hττ]; exact hvτ) hage' tr' hq') tr
-  have hmet := K.stageMetric_final_P6M hfin hT hTs
+  have hmet := K.stageMetric hfin hT hTs
     (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory.activeStage v) v
   rw [hmet] at hq ⊢
   exact h hage hq
 
-theorem hkappa_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -420,12 +421,12 @@ theorem hkappa_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T 
   subst hE
   intro x hx v hvt hθ tr r'' hr hrρ hball
   let v' : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, v.2.1, v.2.2.trans hTs.le⟩
-  have hidx := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+  have hidx := K.activeStage hfin hT hTs τ τ' hττ
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
   have hx' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
-  have h := K.forall_trace_final_P6M hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
+  have h := K.forall_trace hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => (∀ pt' : (K.toHistory.stageAt v').Carrier, HEq pt' pt →
         K.toHistory.isParabolicallyRmControlledBall v' pt' r'') →
       ENNReal.ofReal (κ * r'' ^ 3) ≤
@@ -440,15 +441,15 @@ theorem hkappa_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T 
         ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
         hTs).toHistory.activeStage_mono hvt)) →
       K.toHistory.isParabolicallyRmControlledBall v' pt' r'' := fun pt' hpt =>
-    K.isParabolicallyRmControlledBall_final_P6M hfin hT hTs v v' rfl _ pt' hpt.symm hball
-  have hmet := K.stageMetric_final_P6M hfin hT hTs
+    K.isParabolicallyRmControlledBall hfin hT hTs v v' rfl _ pt' hpt.symm hball
+  have hmet := K.stageMetric hfin hT hTs
     (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory.activeStage v) v
   rw [hmet]
   exact h hc
 
-theorem hbcad_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem hbcad (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -491,7 +492,7 @@ theorem hbcad_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T :
   subst hE
   intro x₁ hx₁ x₂ hx₂ v hvt hv tr₁ tr₂ hA hD
   let v' : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, v.2.1, v.2.2.trans hTs.le⟩
-  have hidx := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+  have hidx := K.activeStage hfin hT hTs τ τ' hττ
   let x₁' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x₁
   let x₂' : (K.toHistory.stageAt τ').Carrier :=
@@ -500,21 +501,21 @@ theorem hbcad_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T :
   have hxx₂ : HEq x₂ x₂' := (cast_heq _ _).symm
   have hx₁' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x₁ p' x₁' hp hxx₁ ρ hx₁
   have hx₂' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x₂ p' x₂' hp hxx₂ ρ hx₂
-  have h := K.forall_trace₂_final_P6M hfin hT hTs τ v hvt τ' v' hττ rfl x₁ x₂ x₁' x₂'
+  have h := K.forall_trace₂ hfin hT hTs τ v hvt τ' v' hττ rfl x₁ x₂ x₁' x₂'
     hxx₁ hxx₂
     (fun m p₁ p₂ => metricScalarAt (K.toHistory.stageMetric m v) p₁ ≤ A' →
       riemannianEDistOf (K.toHistory.stageMetric m v) p₁ p₂ < ENNReal.ofReal Dd' →
       metricScalarAt (K.toHistory.stageMetric m v) p₂ ≤ C')
     (fun hvτ' tr₁' tr₂' => hK x₁' hx₁' x₂' hx₂' v' hvτ' (by rw [← hττ]; exact hv) tr₁' tr₂')
     tr₁ tr₂
-  have hmet := K.stageMetric_final_P6M hfin hT hTs
+  have hmet := K.stageMetric hfin hT hTs
     (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory.activeStage v) v
   rw [hmet] at hA hD ⊢
   exact h hA hD
 
-theorem volume_ball_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem volume_ball (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -529,8 +530,8 @@ theorem volume_ball_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon
         (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
         (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' b) := by
   subst hE
-  have hidx := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
-  have hmet := K.stageMetric_final_P6M hfin hT hTs
+  have hidx := K.activeStage hfin hT hTs τ τ' hττ
+  have hmet := K.stageMetric hfin hT hTs
     (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
       hTs).toHistory.activeStage τ) τ
@@ -538,7 +539,7 @@ theorem volume_ball_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon
   rw [hττ]
   exact volume_ball_congr_final_P6M K.toHistory hidx τ' _ hmet p p' hp b
 
-theorem isTracedRegion'_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem isTracedRegion' (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -547,7 +548,7 @@ theorem isTracedRegion'_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.hor
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : E.isTracedRegion τ p ρ δ C) : K.toHistory.isTracedRegion τ' p' ρ δ C := by
   subst hE
-  exact K.isTracedRegion_final_P6M hfin hT hTs τ τ' hττ p p' hp h
+  exact K.isTracedRegion hfin hT hTs τ τ' hττ p p' hp h
 
 end RetainedCoreHistory
 
@@ -559,7 +560,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem hwit_seq_final_P6M
+theorem hwit_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -594,10 +595,10 @@ theorem hwit_seq_final_P6M
             Wt.capTubeHasNeckChart ε := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
-  exact (K n).hwit_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n) (σ n)
+  exact (K n).hwit ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n) (σ n)
     (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hkappa_seq_final_P6M
+theorem hkappa_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -632,10 +633,10 @@ theorem hkappa_seq_final_P6M
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
-  exact (K n).hkappa_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
+  exact (K n).hkappa ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hbcad_seq_final_P6M
+theorem hbcad_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -689,10 +690,10 @@ theorem hbcad_seq_final_P6M
   obtain ⟨C, hC⟩ := hK A Dd hA hDd
   refine ⟨C, fun σ' hσ' Dw hDw => ?_⟩
   filter_upwards [hC σ' hσ' Dw hDw] with n hn
-  exact (K n).hbcad_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
+  exact (K n).hbcad ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hseed_seq_final_P6M
+theorem hseed_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -711,11 +712,11 @@ theorem hseed_seq_final_P6M
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
   filter_upwards [hK] with n hn
-  rw [(K n).volume_ball_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
+  rw [(K n).volume_ball ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
     (σ n) (hσ n) (ys n) (y n) (hys n)]
   exact hn
 
-theorem depthExtendable_final_P6M
+theorem depthExtendable
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -727,7 +728,7 @@ theorem depthExtendable_final_P6M
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩
   filter_upwards [hev] with i hi
-  exact (K (ψ i)).isTracedRegion'_final_P6M ((htl (ψ i)).trans (htK (ψ i))) (htl (ψ i))
+  exact (K (ψ i)).isTracedRegion' ((htl (ψ i)).trans (htK (ψ i))) (htl (ψ i))
     (htK (ψ i)) (Hs (ψ i)) (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i))
     (hys (ψ i)) hi
 

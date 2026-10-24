@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelClassification
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -280,7 +281,6 @@ theorem exists_canonicalWitness_of_constantCurvature
     rw [h]
     simp
 
-
 noncomputable def roundSphereQuotientUnitMetric
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
     SmoothRiemannianMetric (𝓡 3) Dq.Q :=
@@ -317,7 +317,7 @@ theorem exists_canonicalWitness_roundSphereQuotient
           ((roundSphereQuotientUnitMetric Dq).inner z v w) ^ 2) := by
     intro z v w
     rw [← metricRm04StandardAt_apply, roundSphereQuotientUnitMetric,
-      metricRmStandard_scale, hcspec.2 z v w]
+      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, hcspec.2 z v w]
     simp only [scaleMetric_inner]
     ring
   exact exists_canonicalWitness_of_constantCurvature (roundSphereQuotientUnitMetric Dq)

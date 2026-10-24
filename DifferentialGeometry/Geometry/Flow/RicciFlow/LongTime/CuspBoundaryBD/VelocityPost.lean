@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Velocity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.velocity_postMetric_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.velocity_postMetric (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
     ∃ P : PersistentModelPatch F (cores.model M.model) cores.start cores.accuracy
         (cores.domain M.model) (cores.map M.model) t
@@ -28,25 +29,25 @@ theorem PrescribedCuspMeridian.velocity_postMetric_BD (M : PrescribedCuspMeridia
             cores.accuracy t ^ 2 / t ∧
           Real.sqrt ((postMetric F.observation t).inner (loopLift (M.transported t ht) s) v v) *
             Real.sqrt t < cores.accuracy t := by
-  obtain ⟨P, hI, hm, hheq, hsp, hscaled⟩ := M.velocity_transported_BD t ht s
+  obtain ⟨P, hI, hm, hheq, hsp, hscaled⟩ := M.velocity_transported t ht s
   refine ⟨P, hI, hm, ?_⟩
-  have hinner := inner_eq_of_heq_ST (postStage_eq_stageAt_tower_ST F P.n ⟨t, hI⟩)
-    (postMetric_heq_stageMetric_tower_ST F P.n ⟨t, hI⟩) (loopLift (M.transported t ht) s)
+  have hinner := inner_eq_of_heq (postStage_eq_stageAt_tower F P.n ⟨t, hI⟩)
+    (postMetric_heq_stageMetric_tower F P.n ⟨t, hI⟩) (loopLift (M.transported t ht) s)
   intro history track v
   have hcast : cast (congrArg OrientedThreeStage.Carrier
-      (postStage_eq_stageAt_tower_ST F P.n ⟨t, hI⟩)) (loopLift (M.transported t ht) s) =
+      (postStage_eq_stageAt_tower F P.n ⟨t, hI⟩)) (loopLift (M.transported t ht) s) =
       track (t, (M.exterior.truncation M.model).cuspMap M.port
         (loopLift M.loop s, halfZero)) := cast_eq_iff_heq.mpr hheq.symm
   rw [hinner v v, hcast]
   exact ⟨hsp, hscaled⟩
 
-theorem mul_le_of_scaled_BD {a sp r acc c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (h1 : a * r < acc)
+theorem mul_le_of_scaled {a sp r acc c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (h1 : a * r < acc)
     (hsp : sp ≤ r * c) : a * sp ≤ acc * c := by
   calc a * sp ≤ a * (r * c) := mul_le_mul_of_nonneg_left hsp ha
     _ = (a * r) * c := by ring
     _ ≤ acc * c := mul_le_mul_of_nonneg_right h1.le hc
 
-theorem PrescribedCuspMeridian.flux_integrand_le_BD (M : PrescribedCuspMeridian cores) :
+theorem PrescribedCuspMeridian.flux_integrand_le (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ),
       ∃ P : PersistentModelPatch F (cores.model M.model) cores.start cores.accuracy
           (cores.domain M.model) (cores.map M.model) t
@@ -60,15 +61,15 @@ theorem PrescribedCuspMeridian.flux_integrand_le_BD (M : PrescribedCuspMeridian 
           Real.sqrt ((postMetric F.observation t).inner (loopLift (M.transported t ht) s) v v) *
             riemannianCurveSpeed (postMetric F.observation t) (loopLift (M.transported t ht)) s ≤
           cores.accuracy t * Real.sqrt (1 + cores.accuracy t) * L := by
-  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le_BD
+  obtain ⟨L, hL0, hL1, hsp⟩ := M.speed_transported_le
   refine ⟨L, hL0, hL1, fun t ht s => ?_⟩
-  obtain ⟨P, hI, hm, h1, h2⟩ := M.velocity_postMetric_BD t ht s
+  obtain ⟨P, hI, hm, h1, h2⟩ := M.velocity_postMetric t ht s
   refine ⟨P, hI, hm, ?_⟩
   have htpos : 0 < t := cores.start_pos.trans_le (M.exterior.after_cores.trans ht)
   have hspeed := hsp t ht s
   rw [Real.sqrt_mul htpos.le, mul_assoc] at hspeed
   rw [mul_assoc]
-  exact mul_le_of_scaled_BD (Real.sqrt_nonneg _)
+  exact DifferentialGeometry.RicciFlow.LongTime.mul_le_of_scaled (Real.sqrt_nonneg _)
     (mul_nonneg (Real.sqrt_nonneg _) hL0.le) h2 hspeed
 
 end DifferentialGeometry.RicciFlow.LongTime

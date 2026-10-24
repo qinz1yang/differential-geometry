@@ -12,13 +12,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsCapBallApp_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsCapBallApp : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothCapBallApp_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothCapBallApp : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance sphereDimFourCapBallApp_ASMSPH :
+local instance sphereDimFourCapBallApp :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 

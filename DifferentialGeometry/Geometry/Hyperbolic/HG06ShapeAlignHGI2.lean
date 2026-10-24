@@ -19,11 +19,9 @@ private theorem curvature_identity_HGI2 (H : FiniteVolumeHyperbolicModel)
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
-
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hg06_endCount_form_HGI2
+theorem endCount_form
     (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
     letI : PseudoMetricSpace H.Carrier := H.metric.toPseudoMetricSpace

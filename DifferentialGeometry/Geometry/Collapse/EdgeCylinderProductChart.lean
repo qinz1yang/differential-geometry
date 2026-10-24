@@ -69,8 +69,7 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
       splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       IsometryEquiv.apply_symm_apply]
     rfl
-  ·
-    have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
+  · have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
     let dφ := mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2
     let L := (ContinuousLinearMap.fst ℝ ℝ E2).prod
       (dφ.comp (ContinuousLinearMap.snd ℝ ℝ E2))

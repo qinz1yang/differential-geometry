@@ -11,7 +11,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem exists_nhds_component_iff_JN74 {Y : Type*} [TopologicalSpace Y]
+theorem exists_nhds_component_iff {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] [IsManifold (𝓡 1) ∞ Y] {C : Set Y} {e : Y}
     {U : TopologicalSpace.Opens Y} (heU : e ∈ U) {b : Y → ℝ}
     (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U) (hb0 : b e = 0)
@@ -112,7 +112,7 @@ end DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -124,7 +124,7 @@ theorem EdgeBundle.exists_endpoint_chart_JN74 {W : CompactCarrier.{u}} (P : Edge
       P.cbase ∩ U = {c | c ∈ U ∧ 0 ≤ b c} ∧
       ∀ c ∈ U, (c ∈ e.component.1 ↔ 0 ≤ b c) := by
   obtain ⟨U, heU, φ, hφ, hφ0, hreg, hcU⟩ := P.cbase_domain e.1 e.2
-  obtain ⟨U', heU', hU'U, hcomp⟩ := exists_nhds_component_iff_JN74 (C := P.cbase) heU hφ hφ0 hreg
+  obtain ⟨U', heU', hU'U, hcomp⟩ := exists_nhds_component_iff (C := P.cbase) heU hφ hφ0 hreg
     hcU
   refine ⟨φ, U', heU', hφ.mono hU'U, hφ0, hreg, ?_, hcomp⟩
   ext c
@@ -134,4 +134,4 @@ theorem EdgeBundle.exists_endpoint_chart_JN74 {W : CompactCarrier.{u}} (P : Edge
   · rintro ⟨hcU', hc0⟩
     exact ⟨((Set.ext_iff.1 hcU c).2 ⟨hU'U hcU', hc0⟩).1, hcU'⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

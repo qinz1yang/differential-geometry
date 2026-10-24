@@ -63,6 +63,7 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Analysis.Order.Approximation
 
 noncomputable section
 
@@ -107,10 +108,11 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_areaUpperApproximation
       ∃ w : SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta) ∧
           diskArea g w.map ≤ diskArea g v.1.map + ε) :
-    ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map := by
-  intro v
-  refine le_of_forall_pos_le_add fun ε hε => ?_
-  obtain ⟨w, hw, hle⟩ := hupper v ε hε
-  exact (hmin w hw).trans hle
+    ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map :=
+  DifferentialGeometry.Analysis.Order.le_of_forall_epsilon_le_of_dense
+    (fun v : DiskCompetitor g γ.toContinuousLoop => diskArea g v.1.map)
+    (fun w : SmoothDisk (I := I) (Q := Q) => diskArea g w.map)
+    {w | ∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta}
+    (diskArea g u.map) (fun w hw => hmin w hw) hupper
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

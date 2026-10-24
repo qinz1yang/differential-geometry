@@ -221,7 +221,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
   set e := trivializationAt E (TangentSpace I) b with he
   have hκ2 : 1 < κ ^ 2 := by nlinarith only [hκ]
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (eventually_chart_metric_comparison g b hκ2)
-  refine ⟨ε / 3, by positivity, fun z hz => (hball (Metric.ball_subset_ball (by linarith only [hε]) hz)).1,
+  refine ⟨ε / 3, by positivity, fun z hz => (hball (_root_.Metric.ball_subset_ball (by linarith only [hε]) hz)).1,
     fun x hx x' hx' => ?_⟩
   have hκpos : 0 < κ := lt_trans zero_lt_one hκ
   set D := dist x x' with hD

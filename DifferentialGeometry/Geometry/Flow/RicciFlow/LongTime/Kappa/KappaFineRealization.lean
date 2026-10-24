@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FineCapRealization
 
 set_option autoImplicit false
 
@@ -19,53 +22,24 @@ section Mono
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-theorem FineCapRealization_C11Q5.mono {S : E.PresentedStaticCap fixed D m ε b}
-    {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization_C11Q5 S D' m' ε')
+theorem FineCapRealization.mono {S : E.PresentedStaticCap fixed D m ε b}
+    {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization S D' m' ε')
     (hD'' : 0 < D'') (hDD : D'' ≤ D') (hcap : StandardCap.transitionEnd < D'' + 1)
-    (hm : m'' ≤ m') (hε : ε' ≤ ε'') : FineCapRealization_C11Q5 S D'' m'' ε'' := by
-  obtain ⟨x₀, δ, k, d, w, J, hJ, hscale, hmetric, hcover⟩ := h
-  let hsub : standardCapWindow D'' ≤ standardCapWindow D' :=
-    fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1))
-  refine ⟨x₀, δ, k, d, (w.weakenOrderAccuracy hm hε).restrictWindow hD'' hDD,
-    J ∘ TopologicalSpace.Opens.inclusion hsub,
-    hJ.comp (isSmoothEmbedding_opens_inclusion hsub) (by simp), hscale, ?_, ?_⟩
-  · intro x v z
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
-      StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric]
-    refine (hmetric (TopologicalSpace.Opens.inclusion hsub x) v z).trans ?_
-    have hmd : MDifferentiableAt ThreeModel ThreeModel J
-        (TopologicalSpace.Opens.inclusion hsub x) :=
-      hJ.contMDiff.mdifferentiableAt (by simp)
-    have hmd' : MDifferentiableAt ThreeModel ThreeModel (TopologicalSpace.Opens.inclusion hsub) x :=
-      (contMDiff_inclusion (I := ThreeModel) (n := ∞) hsub).contMDiffAt.mdifferentiableAt
-        (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    rw [mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub) (g := J) hmd hmd' v,
-      mfderiv_comp_apply x (f := TopologicalSpace.Opens.inclusion hsub) (g := J) hmd hmd' z,
-      mfderiv_opens_incl (I := ThreeModel) hsub x]
-    rfl
-  · intro z
-    obtain ⟨x, hx, hpoint⟩ := hcover z
-    refine ⟨⟨x.val, hx.trans_lt hcap⟩, hx, ?_⟩
-    change J ⟨x.val, (hx.trans_lt hcap).trans_le (add_le_add hDD (le_refl 1))⟩ = _
-    exact hpoint
+    (hm : m'' ≤ m') (hε : ε' ≤ ε'') : FineCapRealization S D'' m'' ε'' := by
+  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.FineCapRealization.mono
+    h hD'' hDD hcap hm hε
 
-theorem fineCapRealization_of_sameCap_C11Q5 (S : E.PresentedStaticCap fixed D m ε b)
+theorem fineCapRealization_of_sameCap (S : E.PresentedStaticCap fixed D m ε b)
     {D' ε' : ℝ} {m' : ℕ} (S' : E.PresentedStaticCap fixed D' m' ε' b)
     (hS' : S'.hasCanonicalWindow) (hscale : S'.neck.scale = S.neck.scale)
     (hcap : ∀ z, S'.inclusion (S'.witness.cap z) = S.inclusion (S.witness.cap z)) :
-    FineCapRealization_C11Q5 S D' m' ε' := by
-  obtain ⟨x₀, δ, k, d, w, hsc, hmetric, hcover⟩ := hS'
-  refine ⟨x₀, δ, k, d, w, S'.window, S'.window_smooth, hsc.trans hscale, ?_, ?_⟩
-  · intro x v z
-    rw [← hscale]
-    exact hmetric x v z
-  · intro z
-    obtain ⟨x, hx, hpoint⟩ := hcover z
-    exact ⟨x, hx, hpoint.trans (hcap z)⟩
+    FineCapRealization S D' m' ε' := by
+  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+    S S' hS' hscale hcap
 
 end Mono
 
-theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_fineReal {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr Λ : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -90,21 +64,21 @@ theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g :
       (t : ℝ) / 2 ≤ (F.tower.history n).toHistory.time i.succ →
       (F.tower.history n).toHistory.time i.succ < t →
       ∃ (D' ε' : ℝ) (m' : ℕ),
-        (fineKappaConsts_C11Q5 P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.1
+        (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.1
           ≤ D' ∧
-        (fineKappaConsts_C11Q5 P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.2
+        (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.2.2
           ≤ m' ∧
-        ε' ≤ (fineKappaConsts_C11Q5 P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.1 ∧
-        FineCapRealization_C11Q5 ((records n i).static b) D' m' ε')
+        ε' ≤ (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).2.1 ∧
+        FineCapRealization ((records n i).static b) D' m' ε')
     (hfineδ : ∀ A, 0 < A → ∀ t, 0 < t → ∀ s ∈ Icc (t / 2) t,
-      α A s ≤ (fineKappaConsts_C11Q5 P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).1) :
-    SurgeryActionBarrier_C11Q F δ α nr Λ := by
+      α A s ≤ (fineKappaConsts P g (Λ A) params.recenterConstant Eb r₀ qcan ρbar Ctime t).1) :
+    SurgeryActionBarrier F δ α nr Λ := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf v hv
   have hr0 : 0 < r := hsmall.1
   have ht0 : 0 < (t : ℝ) := by nlinarith
   have hid : Nonempty (InitialIdentification P g R.toHistory) := ⟨F.tower.initial n⟩
-  obtain ⟨hv2, -, hsq, hvE, hslice⟩ := halfClock_slice_facts_C11Q2 R hr hb hv
-  refine ⟨?_, fun _ => cutoffValue_attained_C11Q2 R hid (records n) hBf hbt seedTrace x hr0
+  obtain ⟨hv2, -, hsq, hvE, hslice⟩ := halfClock_slice_facts R hr hb hv
+  refine ⟨?_, fun _ => cutoffValue_attained R hid (records n) hBf hbt seedTrace x hr0
     hv.1 hv2 hr hslice⟩
   intro q hq
   have hΛrec : 0 < params.recenterConstant :=
@@ -117,11 +91,11 @@ theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g :
     ring
   have hball' : H.isParabolicallyRmControlledBall t x (r₀ t) :=
     ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀t (hr₀nr.trans hϱ₀)
-  have hspec := fineBarrierConsts_spec_C11Q5 P g (A := Λ A * Eb t) Ctime hE0 hr₀t (hqcan t ht0)
+  have hspec := fineBarrierConsts_spec P g (A := Λ A * Eb t) Ctime hE0 hr₀t (hqcan t ht0)
     hΛrec (hρbar t ht0)
   have hα := hfineδ A hA t ht0
   have hrt : r ≤ Real.sqrt ((t : ℝ) / 2) := Real.le_sqrt_of_sq_le (by nlinarith)
-  refine fineWindowBarrier_slice_C11Q5 (A := Λ A * Eb t) R hid params (records n) Ctime hE0 hr₀t
+  refine fineWindowBarrier_slice (A := Λ A * Eb t) R hid params (records n) Ctime hE0 hr₀t
     (hqcan t ht0) (hρbar t ht0) t (Real.sqrt ((t : ℝ) / 2)) hEt ?_ ?_ ?_ ?_ x hball' hBf _ q ?_ ?_
   · intro j hj1 hj2
     rw [hE2] at hj1
@@ -137,7 +111,8 @@ theorem surgeryActionBarrier_of_fineReal_C11Q5 {P : OrientedThreeStage.{u}} {g :
     rw [hE2] at hi1
     obtain ⟨D', ε', m', hD', hm', hε', hfine⟩ := hreal A hA n t ht0 i b hi1 hi2
     have hR := hspec.2.2.1
-    exact hfine.mono (StandardCap.transitionEnd_pos.trans hR) hD' (by linarith) hm' hε'
+    exact DifferentialGeometry.PDE.RicciFlow.StandardCap.FineCapRealization.mono hfine
+      (StandardCap.transitionEnd_pos.trans hR) hD' (by linarith) hm' hε'
   · rw [hsq]
     exact hvE
   · refine lt_of_le_of_lt hq (WithTop.coe_lt_coe.mpr ?_)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 
@@ -13,29 +14,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-def nablaRicField_S82 (g h : SmoothRiemannianMetric I M) (p : ℕ) :
+def nablaRicField (g h : SmoothRiemannianMetric I M) (p : ℕ) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (p + 2) :=
   Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (acEquiv p) (ricCovTower (I := I) g h p)
 
-def defectJetField_S82 (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) :
+def defectJetField (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (j + 2) :=
-  metricCovDeriv (I := I) g h j + (2 * r) • nablaRicField_S82 g h j
+  metricCovDeriv (I := I) g h j + (2 * r) • nablaRicField g h j
 
 omit [CompleteSpace E] in
-theorem nablaRicField_apply_S82 (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
+theorem nablaRicField_apply (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric I M) (p i : ℕ) (s : ℝ) (x : M) :
-    nablaRicReal (I := I) gSeq h p i s x = nablaRicField_S82 (gSeq i s) h p x := by
-  rw [nablaRicField_S82, Tensor0SField.domDomCongr_apply]
+    nablaRicReal (I := I) gSeq h p i s x = nablaRicField (gSeq i s) h p x := by
+  rw [nablaRicField, Tensor0SField.domDomCongr_apply]
   rfl
 
-theorem defectJet_eq_field_S82 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem defectJet_eq_field {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
-    defectJet_S57 S h j r x = defectJetField_S82 (S.base.metric r) h j r x := by
-  have := nablaRicField_apply_S82 (I := I) (fun _ s => S.base.metric s) h j 0 r x
-  simp only [defectJet_S57, defectJetField_S82, this]
+    defectJet S h j r x = defectJetField (S.base.metric r) h j r x := by
+  have := nablaRicField_apply (I := I) (fun _ s => S.base.metric s) h j 0 r x
+  simp only [defectJet, defectJetField, this]
   rfl
 
-theorem metricCovDeriv_succ_apply_S82 [IsManifold I 2 M]
+theorem metricCovDeriv_succ_apply [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     metricCovDeriv (I := I) g h (j + 1) x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
@@ -45,35 +46,35 @@ theorem metricCovDeriv_succ_apply_S82 [IsManifold I 2 M]
   rw [this, metricCovDerivStep_apply]
   rfl
 
-theorem nablaRicField_succ_apply_S82 [IsManifold I 1 M] [IsManifold I 2 M]
+theorem nablaRicField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
-    nablaRicField_S82 g h (p + 1) x =
+    nablaRicField g h (p + 1) x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (p + 2)
-        (LeviCivita (I := I) h) (nablaRicField_S82 g h p) x := by
-  unfold nablaRicField_S82
+        (LeviCivita (I := I) h) (nablaRicField g h p) x := by
+  unfold nablaRicField
   rw [Tensor0SField.domDomCongr_apply, totalNabla0SFun_domDomCongr]
   have h1 : ricCovTower (I := I) g h (p + 1) x =
       covStep (I := I) h (2 + p) (ricCovTower (I := I) g h p) x := rfl
   rw [h1, covStep_apply]
   rfl
 
-theorem defectJetField_succ_apply_S82 [IsManifold I 1 M] [IsManifold I 2 M]
+theorem defectJetField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
-    defectJetField_S82 g h (j + 1) r x =
+    defectJetField g h (j + 1) r x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (LeviCivita (I := I) h) (defectJetField_S82 g h j r) x := by
-  have e1 : defectJetField_S82 g h (j + 1) r x =
-      metricCovDeriv (I := I) g h (j + 1) x + (2 * r) • nablaRicField_S82 g h (j + 1) x := rfl
-  rw [e1, metricCovDeriv_succ_apply_S82, nablaRicField_succ_apply_S82]
-  unfold defectJetField_S82
+        (LeviCivita (I := I) h) (defectJetField g h j r) x := by
+  have e1 : defectJetField g h (j + 1) r x =
+      metricCovDeriv (I := I) g h (j + 1) x + (2 * r) • nablaRicField g h (j + 1) x := rfl
+  rw [e1, metricCovDeriv_succ_apply, nablaRicField_succ_apply]
+  unfold defectJetField
   rw [totalNabla0SFun_add, totalNabla0SFun_smul]
 
-theorem defectJet_succ_eq_totalNabla_S82 [IsManifold I 1 M] [IsManifold I 2 M]
+theorem defectJet_succ_eq_totalNabla [IsManifold I 1 M] [IsManifold I 2 M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
-    defectJet_S57 S h (j + 1) r x =
+    defectJet S h (j + 1) r x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (LeviCivita (I := I) h) (defectJetField_S82 (S.base.metric r) h j r) x := by
-  rw [defectJet_eq_field_S82, defectJetField_succ_apply_S82]
+        (LeviCivita (I := I) h) (defectJetField (S.base.metric r) h j r) x := by
+  rw [defectJet_eq_field, defectJetField_succ_apply]
 
 end DifferentialGeometry.RicciFlow.LongTime

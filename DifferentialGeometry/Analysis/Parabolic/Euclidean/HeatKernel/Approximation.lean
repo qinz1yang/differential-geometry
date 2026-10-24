@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.HolderNorm
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
+import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
 
 noncomputable section
 
@@ -128,72 +129,33 @@ variable {V F : Type*}
   [Nontrivial V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
-  [BorelSpace V] [Nontrivial V] [NormedSpace ℝ F] [CompleteSpace F] in
-private theorem holder_half {K : ℝ≥0} {u : V → F}
-    (hu : HolderWith K (1 / 2 : ℝ≥0) u) (x y : V) :
-    ‖u (x - y) - u x‖ ≤ (K : ℝ) * Real.sqrt ‖y‖ := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hu.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  simpa [Real.sqrt_eq_rpow] using h
-
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [CompleteSpace F] in
-omit [FiniteDimensional ℝ V] in
-private theorem approx_integrand {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
-    {u : V → F} (hu : HolderWith K (1 / 2 : ℝ≥0) u) (x y : V) :
-    ‖heatKernel t y • (u (x - y) - u x)‖ ≤
-      (K : ℝ) * heatHalf t y := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (heatKernel_nonneg ht y)]
-  calc
-    heatKernel t y * ‖u (x - y) - u x‖
-        ≤ heatKernel t y * ((K : ℝ) * Real.sqrt ‖y‖) :=
-      mul_le_mul_of_nonneg_left (holder_half hu x y) (heatKernel_nonneg ht y)
-    _ = (K : ℝ) * heatHalf t y := by
-      rw [heatHalf_eq ht]
-      ring
-
 theorem heatSup_id_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
     {u : BoundedContinuousFunction V F} (hu : HolderWith K (1 / 2 : ℝ≥0) u) (x : V) :
     ‖heatSup t u x - u x‖ ≤
       (K : ℝ) * Real.sqrt (heatScale t) * heatC0Half V := by
-  have hdiff : Integrable
-      (fun y : V => heatKernel t y • (u (x - y) - u x)) := by
-    refine ((heatHalf_int (V := V) ht).const_mul (K : ℝ)).mono' ?_ ?_
-    · apply Continuous.aestronglyMeasurable
-      unfold heatKernel baseHeat baseHeatMass heatScale
-      fun_prop
-    filter_upwards with y
-    exact approx_integrand ht hu x y
-  have hraw := supKernel_int (heatKernel_int (V := V) ht) u x
-  have hconst := (heatKernel_int (V := V) ht).smul_const (u x)
-  have heq : heatSup t u x - u x =
-      ∫ y : V, heatKernel t y • (u (x - y) - u x) := by
-    unfold heatSup supKernel
-    calc
-      (∫ y : V, heatKernel t y • u (x - y)) - u x =
-          (∫ y : V, heatKernel t y • u (x - y)) -
-            ∫ y : V, heatKernel t y • u x := by
-        rw [integral_smul_const, integral_heatKernel ht, one_smul]
-      _ = ∫ y : V,
-          heatKernel t y • u (x - y) - heatKernel t y • u x :=
-        (integral_sub hraw hconst).symm
-      _ = ∫ y : V, heatKernel t y • (u (x - y) - u x) := by
-        apply integral_congr_ae
-        filter_upwards with y
-        rw [smul_sub]
-  rw [heq]
+  have hfun : (fun y : V => ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * heatKernel t y) =
+      heatHalf t := by
+    funext y
+    rw [show ((1 / 2 : ℝ≥0) : ℝ) = 1 / 2 by norm_num, ← Real.sqrt_eq_rpow]
+    exact (heatHalf_eq ht y).symm
+  have hmom : Integrable
+      (fun y : V => ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * heatKernel t y) :=
+    hfun.symm ▸ heatHalf_int (V := V) ht
+  have hmoment : (∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * heatKernel t y) =
+      Real.sqrt (heatScale t) * heatC0Half V := by
+    rw [hfun, integral_heatHalf ht]
+  have hmain := MeasureTheory.norm_convolution_sub_le_holder_moment
+    (V := V) (F := F) (eta := heatKernel t) (heta := heatKernel_int (V := V) ht)
+    (heta0 := heatKernel_nonneg ht) (heta1 := integral_heatKernel ht)
+    (α := 1 / 2) (K := K) (hu_cont := u.continuous) (hu := hu) (x := x) hmom
+  rw [heatSup, supKernel]
   calc
-    ‖∫ y : V, heatKernel t y • (u (x - y) - u x)‖
-        ≤ ∫ y : V, (K : ℝ) * heatHalf t y :=
-      norm_integral_le_of_norm_le ((heatHalf_int (V := V) ht).const_mul (K : ℝ))
-        (Filter.Eventually.of_forall fun y => approx_integrand ht hu x y)
-    _ = (K : ℝ) * (Real.sqrt (heatScale t) * heatC0Half V) := by
-      rw [integral_const_mul, integral_heatHalf ht]
-    _ = (K : ℝ) * Real.sqrt (heatScale t) * heatC0Half V := by ring
+    ‖(∫ y : V, heatKernel t y • u (x - y)) - u x‖
+        ≤ (K : ℝ) * ∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * heatKernel t y :=
+      hmain
+    _ = (K : ℝ) * Real.sqrt (heatScale t) * heatC0Half V := by
+      rw [hmoment]
+      ring
 
 def baseHeatHolder (alpha : NNReal) (x : V) : Real :=
   ‖x‖ ^ (alpha : Real) * baseHeat x
@@ -298,78 +260,35 @@ theorem integral_heatHolder (alpha : NNReal) {t : Real} (ht : 0 < t) :
   simp only [smul_eq_mul]
   field_simp [hr.ne']
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
-  [BorelSpace V] [Nontrivial V] [NormedSpace ℝ F] [CompleteSpace F] in
-private theorem holder_shift {alpha K : NNReal} {u : V → F}
-    (hu : HolderWith K alpha u) (x y : V) :
-    ‖u (x - y) - u x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hu.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  exact h
-
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [CompleteSpace F] in
-omit [FiniteDimensional ℝ V] in
-private theorem holder_approx_integrand {alpha K : NNReal}
-    {t : Real} (ht : 0 < t) {u : V → F} (hu : HolderWith K alpha u)
-    (x y : V) :
-    ‖heatKernel t y • (u (x - y) - u x)‖ ≤
-      (K : Real) * heatHolder alpha t y := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (heatKernel_nonneg ht y)]
-  calc
-    heatKernel t y * ‖u (x - y) - u x‖ ≤
-        heatKernel t y * ((K : Real) * ‖y‖ ^ (alpha : Real)) :=
-      mul_le_mul_of_nonneg_left (holder_shift hu x y) (heatKernel_nonneg ht y)
-    _ = (K : Real) * heatHolder alpha t y := by
-      rw [heatHolder_eq alpha ht]
-      ring
-
 theorem heatSup_id_norm_of_holder {alpha K : NNReal}
     (halpha : alpha ≤ 1) {t : Real} (ht : 0 < t)
     {u : BoundedContinuousFunction V F} (hu : HolderWith K alpha u) (x : V) :
     ‖heatSup t u x - u x‖ ≤
       (K : Real) * (heatScale t) ^ (alpha : Real) *
         heatC0Holder (V := V) alpha := by
-  have hdiff : Integrable
-      (fun y : V => heatKernel t y • (u (x - y) - u x)) := by
-    refine ((heatHolder_int (V := V) halpha ht).const_mul (K : Real)).mono' ?_ ?_
-    · apply Continuous.aestronglyMeasurable
-      unfold heatKernel baseHeat baseHeatMass heatScale
-      fun_prop
-    filter_upwards with y
-    exact holder_approx_integrand ht hu x y
-  have hraw := supKernel_int (heatKernel_int (V := V) ht) u x
-  have hconst := (heatKernel_int (V := V) ht).smul_const (u x)
-  have heq : heatSup t u x - u x =
-      ∫ y : V, heatKernel t y • (u (x - y) - u x) := by
-    unfold heatSup supKernel
-    calc
-      (∫ y : V, heatKernel t y • u (x - y)) - u x =
-          (∫ y : V, heatKernel t y • u (x - y)) -
-            ∫ y : V, heatKernel t y • u x := by
-        rw [integral_smul_const, integral_heatKernel ht, one_smul]
-      _ = ∫ y : V,
-          heatKernel t y • u (x - y) - heatKernel t y • u x :=
-        (integral_sub hraw hconst).symm
-      _ = ∫ y : V, heatKernel t y • (u (x - y) - u x) := by
-        apply integral_congr_ae
-        filter_upwards with y
-        rw [smul_sub]
-  rw [heq]
+  have hfun : (fun y : V => ‖y‖ ^ (alpha : Real) * heatKernel t y) =
+      heatHolder alpha t := by
+    funext y
+    exact (heatHolder_eq alpha ht y).symm
+  have hmom : Integrable
+      (fun y : V => ‖y‖ ^ (alpha : Real) * heatKernel t y) :=
+    hfun.symm ▸ heatHolder_int (V := V) halpha ht
+  have hmoment : (∫ y : V, ‖y‖ ^ (alpha : Real) * heatKernel t y) =
+      (heatScale t) ^ (alpha : Real) * heatC0Holder (V := V) alpha := by
+    rw [hfun, integral_heatHolder alpha ht]
+  have hmain := MeasureTheory.norm_convolution_sub_le_holder_moment
+    (V := V) (F := F) (eta := heatKernel t) (heta := heatKernel_int (V := V) ht)
+    (heta0 := heatKernel_nonneg ht) (heta1 := integral_heatKernel ht)
+    (α := alpha) (K := K) (hu_cont := u.continuous) (hu := hu) (x := x) hmom
+  rw [heatSup, supKernel]
   calc
-    ‖∫ y : V, heatKernel t y • (u (x - y) - u x)‖ ≤
-        ∫ y : V, (K : Real) * heatHolder alpha t y :=
-      norm_integral_le_of_norm_le
-        ((heatHolder_int (V := V) halpha ht).const_mul (K : Real))
-        (Filter.Eventually.of_forall fun y => holder_approx_integrand ht hu x y)
-    _ = (K : Real) *
-        ((heatScale t) ^ (alpha : Real) * heatC0Holder (V := V) alpha) := by
-      rw [integral_const_mul, integral_heatHolder alpha ht]
+    ‖(∫ y : V, heatKernel t y • u (x - y)) - u x‖
+        ≤ (K : Real) * ∫ y : V, ‖y‖ ^ (alpha : Real) * heatKernel t y :=
+      hmain
     _ = (K : Real) * (heatScale t) ^ (alpha : Real) *
-        heatC0Holder (V := V) alpha := by ring
+        heatC0Holder (V := V) alpha := by
+      rw [hmoment]
+      ring
 
 theorem heatSup_zero_of_holder {alpha K : NNReal} (halpha0 : 0 < alpha)
     (halpha1 : alpha ≤ 1) (u : BoundedContinuousFunction V F)

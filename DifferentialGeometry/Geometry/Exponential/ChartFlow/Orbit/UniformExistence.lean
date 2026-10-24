@@ -491,7 +491,7 @@ theorem exists_uniform_existence_interval
     have h_inner_le_outer : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
     have h_in_outer : Φ (((extChartAt I p p, v) : E × E), s) ∈
         Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
+      _root_.Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
     exact hb_sub h_in_outer
   refine ⟨ρ, T, Φ, hρ_pos, hT_pos, ?_, ?_, ?_, ?_⟩
   · exact hΦ_initial

@@ -36,7 +36,7 @@ theorem sphericalMetric_complete [CompactSpace M]
     RiemannianMetricComplete (sphericalMetric S) :=
   RiemannianMetricComplete.of_compact (sphericalMetric S)
 
-theorem complete_spherical_metric_on_actual_carrier [CompactSpace M]
+theorem complete_spherical_metric_on_carrier [CompactSpace M]
     (S : SphericalSpaceFormQuotientModel (𝓡 3) M) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) M, RiemannianMetricComplete g ∧
       ∀ (x : M) (v w : TangentSpace (𝓡 3) x),

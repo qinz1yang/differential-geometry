@@ -7,7 +7,7 @@ noncomputable section
 open Set
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem gronwall_log_upper_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
+theorem gronwall_log_upper {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hφ : ∀ s ∈ Icc t u, HasDerivAt φ (d s) s) (hd : ∀ s ∈ Icc t u, d s ≤ η / s * φ s) :
     φ u ≤ (u / t) ^ η * φ t := by
   have hψ : ∀ s ∈ Icc t u, HasDerivAt (fun x => φ x * x ^ (-η))
@@ -39,7 +39,7 @@ theorem gronwall_log_upper_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) 
   rw [Real.div_rpow hupos.le ht.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
   linarith [key]
 
-theorem gronwall_log_lower_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
+theorem gronwall_log_lower {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hφ : ∀ s ∈ Icc t u, HasDerivAt φ (d s) s) (hd : ∀ s ∈ Icc t u, -(η / s * φ s) ≤ d s) :
     φ t ≤ (u / t) ^ η * φ u := by
   have hψ : ∀ s ∈ Icc t u, HasDerivAt (fun x => φ x * x ^ η)
@@ -70,7 +70,7 @@ theorem gronwall_log_lower_S45 {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) 
   rw [Real.div_rpow hupos.le ht.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
   linarith [key]
 
-theorem metric_variation_S45 {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
+theorem metric_variation {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hflow : ∀ s ∈ Icc t u, HasDerivAt gv (-2 * rv s) s)
     (hdef : ∀ s ∈ Icc t u, |2 * s * rv s + gv s| ≤ η * gv s) :
     gv t / t ≤ (u / t) ^ η * (gv u / u) ∧ gv u / u ≤ (u / t) ^ η * (gv t / t) := by
@@ -92,9 +92,9 @@ theorem metric_variation_S45 {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (
     calc |2 * s * rv s + gv s| ≤ η * gv s := h1
       _ = η / s * (gv s / s) * s ^ 2 := by field_simp
   constructor
-  · exact gronwall_log_lower_S45 ht htu hφ (fun s hs => by
+  · exact gronwall_log_lower ht htu hφ (fun s hs => by
       have := (abs_le.mp (hbd s hs)).1; linarith)
-  · exact gronwall_log_upper_S45 ht htu hφ (fun s hs => by
+  · exact gronwall_log_upper ht htu hφ (fun s hs => by
       have := (abs_le.mp (hbd s hs)).2; linarith)
 
 end DifferentialGeometry.RicciFlow.LongTime

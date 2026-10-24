@@ -30,7 +30,7 @@ private theorem chart_image_ball_eq (e : BallChart 3 (𝓡 3) M) (e' : BallChart
     F '' (e.chart '' Metric.ball 0 1) = e'.chart '' Metric.ball 0 1 := by
   rw [Set.image_image]
   exact Set.image_congr (fun x hx => he x (Metric.ball_subset_closedBall.trans
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hx))
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) hx))
 
 def coreHomeomorph : c.DoublePunctured d ≃ₜ c'.DoublePunctured d' :=
   F.subtype (fun x => by

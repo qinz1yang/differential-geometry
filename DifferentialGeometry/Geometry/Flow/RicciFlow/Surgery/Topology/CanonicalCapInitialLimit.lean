@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindowFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTimeConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedWindow
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

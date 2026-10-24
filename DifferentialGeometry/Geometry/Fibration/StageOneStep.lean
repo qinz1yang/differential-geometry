@@ -19,7 +19,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem normal_error_of_rank_GAF5 {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem normal_error_of_rank {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
     [W.HasOrthogonalProjection] (D : T →L[ℝ] H) {c : ℝ} (hc : 0 < c) (v : T) {eg n : ℝ}
     (h : ‖c • D v - ((W.orthogonalProjectionOnto.comp (c • D)) v : H)‖ ≤
@@ -53,7 +53,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafStageQ_zero_starProjection_GAF5 :
+theorem stageBlockTarget_zero_starProjection :
     (gafStageQ L Z 0).starProjection = ContinuousLinearMap.id ℝ _ := by
   classical
   ext1 v
@@ -87,7 +87,7 @@ local instance instMetricC_GAF5s
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageOne_loc_GAF5
+theorem stageOne_loc
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -97,11 +97,11 @@ theorem gaf02_stageOne_loc_GAF5
         (gafCircleMarker P))) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero 0 := by
-  have hcut := gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have hcut := stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
   obtain ⟨j, hj, hη⟩ := hcut.2.2.2.1 p hp
-  exact gafStage_core_zero_GAF5 P.toLocalChartFamily P.zero p ⟨j, hj, by linarith⟩
+  exact gafStage_core_zero P.toLocalChartFamily P.zero p ⟨j, hj, by linarith⟩
 
-theorem gaf02_stageOne_normal_GAF5
+theorem stageOne_normal
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) {eg : ℝ}
@@ -122,14 +122,14 @@ theorem gaf02_stageOne_normal_GAF5
       ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection
         (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w))‖ ≤
       eg * Real.sqrt (g.inner p w w) := by
-  have hQ := gafStageQ_zero_starProjection_GAF5 P.toLocalChartFamily P.zero
+  have hQ := stageBlockTarget_zero_starProjection P.toLocalChartFamily P.zero
   intro hx w
   rw [hQ, ContinuousLinearMap.id_apply] at hx ⊢
   rw [ContinuousLinearMap.id_apply]
   refine Exists.elim (hrank _ hx) (fun i hi => ?_)
-  exact normal_error_of_rank_GAF5 _ _ (inv_pos.mpr (hρ i.1)) w (hi p rfl w)
+  exact normal_error_of_rank _ _ (inv_pos.mpr (hρ i.1)) w (hi p rfl w)
 
-theorem gaf02_stageOne_step_GAF5
+theorem stageOne_step
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -174,10 +174,10 @@ theorem gaf02_stageOne_step_GAF5
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     rw [mul_comm Λ (1000000 * Δ)]
     exact hLΛ.le.trans (by norm_num)
-  have hcut := gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
+  have hcut := stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
     hεr
-  have hloc := gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p
+  have hloc := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p
   have hprior : ‖cgpGlobalMap P.toLocalChartFamily P.zero p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 0 * ρ p := by simp
   have hE : (0 : ℝ) ≤ 3 * sg / 10 := by positivity
@@ -185,12 +185,12 @@ theorem gaf02_stageOne_step_GAF5
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
     (hder.1 q).mdifferentiableAt (by simp)
-  have hnormal := gaf02_stageOne_normal_GAF5 P plane hrank p
-  have hval := gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
+  have hnormal := stageOne_normal P plane hrank p
+  have hval := gafStage_step_value P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
     plane Pst _ hcut.2.1 hΞ hsg le_rfl hE hPst
     (cgpGlobalMap P.toLocalChartFamily P.zero) p
     hloc hprior
-  have hdv := gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
+  have hdv := gafStage_step_deriv P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
     plane Pst _ hcut.2.1 hΞ hsg le_rfl hE gafCutoffConstant_nonneg
     (zero_le_one.trans one_le_gafDerivativeBound) le_rfl heg hPst hPd
     (cgpGlobalMap P.toLocalChartFamily P.zero) p

@@ -63,7 +63,7 @@ theorem exists_compatible_endpoint_model_parameters
   let := hcY
   obtain ⟨G, hG⟩ := hcancel p 0 z y β e
     ((hβ.trans (min_le_right _ _)).trans_lt (by linarith)) heξ F H (fun x => (hH x).symm)
-  rcases exists_nearby_endpoint_of_no_bounded_factor F G H hseg hYseg hYcomp hYdim
+  rcases exists_interval_or_ray_of_no_bounded_factor F G H hseg hYseg hYcomp hYdim
       hβ₂ hβ₂small hΔ heβ hηΔ hnoplane hnobounded with ⟨D, hD, fY, hy⟩ | ⟨fY, hy⟩
   · left
     let G' := G.mapTargetIsometry fY

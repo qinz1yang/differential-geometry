@@ -2,6 +2,19 @@ import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowSurface
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Topology.Attachment.Defs
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
+import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 
@@ -27,10 +40,10 @@ local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 local notation "RP2" =>
   DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient
 
-local instance ballCharts_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 section Point
@@ -99,7 +112,7 @@ theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
 
 end Circle
 
-theorem lfr51_oriented_finite_soul_bundle_types :
+theorem oriented_finite_soul_bundle_types :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]

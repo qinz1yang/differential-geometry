@@ -226,7 +226,7 @@ theorem metricRm_scale_one
             (scaleMetric (I := I) c hc g).inner x X Y *
               (scaleMetric (I := I) c hc g).inner x X Y) := by
     intro X Y
-    rw [metricRmStandard_scale (I := I) c hc g x X Y Y X, hsec X Y]
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I) c hc g x X Y Y X, hsec X Y]
     simp only [scaleMetric_inner, one_mul]
     ring
   simpa only [one_mul] using

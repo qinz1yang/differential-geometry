@@ -86,7 +86,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
   have houter_K : Metric.closedBall c (δ / 2) ⊆ K := by
     intro x hx
     rw [hK_eq]
-    exact Metric.closedBall_subset_closedBall (by linarith) hx
+    exact _root_.Metric.closedBall_subset_closedBall (by linarith) hx
   have houter_original :
       Metric.closedBall c (δ / 2) ⊆ Metric.ball c r :=
     houter_K.trans hK_ball

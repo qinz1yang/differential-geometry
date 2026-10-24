@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
+import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
 
 noncomputable section
 
@@ -180,71 +181,44 @@ theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
           (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
             (((1 : ℕ) : ℝ) + 1) T‖)) ∧
       P / 4 ≤ 1 / (2 * C) := by
-  let C : ℝ := 1 / P
-  refine ⟨C, one_div_pos.mpr hP, ?_, ?_⟩
-  · intro T
-    let n : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g₀
-      (((1 : ℕ) : ℝ) + 1) T‖
-    by_cases hn : n = 0
-    · have hTemb : smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) T = 0 := norm_eq_zero.mp hn
-      have hzero : smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) (0 : SmoothCcTensor g₀ 0 2) = 0 := by
-        simpa only [zero_smul] using
-          (smoothCcToTensorHs_smul (I := I) (M := M) g₀
-            (((1 : ℕ) : ℝ) + 1) (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2))
-      have hT0 : T = 0 :=
-        smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
-          (hTemb.trans hzero.symm)
-      subst T
-      simpa only [C, hzero, norm_zero, mul_zero] using
-        gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g₀
-    · have hnpos : 0 < n := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn)
-      let T₀ : SmoothCcTensor g₀ 0 2 := (P / n) • T
-      have hT₀norm : ‖smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) T₀‖ = P := by
-        dsimp only [T₀]
-        rw [smoothCcToTensorHs_smul, tensorHs_norm_smul,
-          abs_of_pos (div_pos hP hnpos)]
-        exact div_mul_cancel₀ P hn
-      have hb₀ := hreal T₀ hT₀norm.le
-      have hb := gFibreOpBound_ccTensorBilinSymm_smul
-        (I := I) (M := M) g₀ (n / P) T₀ hb₀
-      have hback : (n / P) • T₀ = T := by
-        dsimp only [T₀]
-        rw [smul_smul]
-        have hscalar : n / P * (P / n) = 1 := by
-          field_simp [ne_of_gt hP, ne_of_gt hnpos]
-        rw [hscalar, one_smul]
-      rw [hback] at hb
-      have hquot : 0 ≤ n / P := (div_pos hnpos hP).le
-      have hcoeff : |n / P| * δ ≤ C * n := by
-        rw [abs_of_pos (div_pos hnpos hP)]
-        calc
-          n / P * δ ≤ n / P * 1 := mul_le_mul_of_nonneg_left hδ hquot
-          _ = C * n := by simp only [C]; ring
-      intro x v w
-      refine le_trans (hb x v w) ?_
-      have hnn : 0 ≤ Real.sqrt (g₀.inner x v v) *
-          Real.sqrt (g₀.inner x w w) :=
-        mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-      calc
-        (|n / P| * δ) * Real.sqrt (g₀.inner x v v) *
-            Real.sqrt (g₀.inner x w w) =
-            (|n / P| * δ) * (Real.sqrt (g₀.inner x v v) *
-              Real.sqrt (g₀.inner x w w)) := by ring
-        _ ≤ (C * n) * (Real.sqrt (g₀.inner x v v) *
-              Real.sqrt (g₀.inner x w w)) :=
-          mul_le_mul_of_nonneg_right hcoeff hnn
-        _ = (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
-              (((1 : ℕ) : ℝ) + 1) T‖) *
-              Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
-          simp only [n]
-          ring
-  · have hrecip : 1 / (2 * (1 / P)) = P / 2 := by
-      field_simp [ne_of_gt hP]
-    simp only [C, hrecip]
-    linarith
+  let ν : SmoothCcTensor g₀ 0 2 → ℝ := fun T =>
+    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖
+  let B : SmoothCcTensor g₀ 0 2 → (x : M) →
+      TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
+    fun T => ccTensorBilinSymm (I := I) g₀ T
+  have hν_nonneg : ∀ T : SmoothCcTensor g₀ 0 2, 0 ≤ ν T := fun T => norm_nonneg _
+  have hν_pos : ∀ T : SmoothCcTensor g₀ 0 2, T ≠ 0 → 0 < ν T := by
+    intro T hT
+    have hne : smoothCcToTensorHs (I := I) (M := M) g₀
+        (((1 : ℕ) : ℝ) + 1) T ≠ 0 := by
+      intro h
+      apply hT
+      apply smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+      rw [h, smoothCcToTensorHs_zero]
+    exact norm_pos_iff.mpr hne
+  have hν_smul : ∀ (c : ℝ) (T : SmoothCcTensor g₀ 0 2), ν (c • T) = |c| * ν T := by
+    intro c T
+    calc
+      ν (c • T) = ‖smoothCcToTensorHs (I := I) (M := M) g₀
+          (((1 : ℕ) : ℝ) + 1) (c • T)‖ := rfl
+      _ = ‖c • smoothCcToTensorHs (I := I) (M := M) g₀
+          (((1 : ℕ) : ℝ) + 1) T‖ := by
+        rw [smoothCcToTensorHs_smul]
+      _ = |c| * ν T := by
+        rw [tensorHs_norm_smul]
+  have hB : ∀ (c : ℝ) (T : SmoothCcTensor g₀ 0 2) (x : M)
+      (v w : TangentSpace I x), B (c • T) x v w = c * B T x v w := by
+    intro c T x v w
+    simpa only [B] using ccTensorBilinSymm_smul (I := I) g₀ c T x v w
+  have hball : ∀ T : SmoothCcTensor g₀ 0 2, ν T ≤ P →
+      gFibreOpBound (I := I) (M := M) g₀ (B T) δ := by
+    intro T hT
+    exact hreal T hT
+  obtain ⟨C, hC, hbound, hrecip⟩ :=
+    DifferentialGeometry.Analysis.exists_linear_bound_of_ball_bound
+      (V := SmoothCcTensor g₀ 0 2) (ν := ν) hν_nonneg hν_pos hν_smul g₀
+      (B := B) hB hP hδ hball
+  exact ⟨C, hC, hbound, hrecip⟩
 
 def boundedDeTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)

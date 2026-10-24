@@ -20,7 +20,7 @@ theorem exists_compactGraphNeighborhoods
     (hstar : ∀ v ∈ K.vertices, ∀ x ∈ closedStar M v, dist (h x) (h v) < ε / 100) :
     let L := restrict K (section34CompactGraphSkeleton K)
     ∃ (H : Finset E3 → Set E3) (W : E3 → Set E3),
-      Section34CompactCarrierControl K h ε H ∧
+      CompactCarrierControl K h ε H ∧
       (∀ t ∈ K.faces, ∀ v ∈ t, h '' (graphDualCell M L v).space ⊆ interior (H t)) ∧
       (∀ v, IsOpen (W v)) ∧
       (∀ v ∈ K.vertices, h '' (graphDualCell M L v).space ⊆ W v) ∧

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorP6AN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalCondP6FCKRoute
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteCondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShortWindowC11KS
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ private local instance instManifoldOneOfInf_P6AN2 {M : Type u} [TopologicalSpace
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-def TopAnchorInputs_P6AN2 (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
+def TopAnchorInputs (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -105,7 +106,7 @@ def TopAnchorInputs_P6AN2 (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
             (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
           (G n).flow.scalar (t n) z ≤ Qcap * (G n).flow.scalar (t n) (y n))
 
-theorem hanchor0_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
+theorem scalar_bound_on_ball_of_short_slt_top_slice {β : ℝ} (hX : ShortSLT.{u} β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -114,7 +115,7 @@ theorem hanchor0_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
     (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
-    (hin : TopAnchorInputs_P6AN2 β H hend s G hGi t y) :
+    (hin : TopAnchorInputs β H hend s G hGi t y) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
@@ -142,7 +143,7 @@ theorem hanchor0_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
     hz).trans (mul_le_mul_of_nonneg_right ((le_max_left Q Qcap).trans (le_max_left _ 2)) hR0)
   exact (Classical.em _).elim hb1 hb2
 
-theorem notCWP_of_hnot_P6AN2 {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem notCWP_of_hnot {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ t Dsel θsel Dcap β : ℝ}
     {records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p}
     {y : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -164,11 +165,11 @@ theorem notCWP_of_hnot_P6AN2 {H : RetainedCoreHistory.{u}} {p : CutoffParameters
   exact hnot ⟨j, hT, hl, B, b, x, h1, by linarith,
     h3.trans (mul_le_mul_of_nonneg_right hβ (inv_nonneg.mpr (hscale j hT b).le))⟩
 
-theorem hanchor0_final_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
+theorem hanchor0_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     {yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier}
-    (hin : TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
+    (hin : TopAnchorInputs β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
@@ -182,18 +183,18 @@ theorem hanchor0_final_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u}
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) z ≤
           Q * (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) :=
-  hanchor0_of_shortSLT_top_P6AN2 hX
+  scalar_bound_on_ball_of_short_slt_top_slice hX
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
     (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK hin
 
-theorem hanchor0_event_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
+theorem hanchor0_event_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
-    (hin : TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (j n).castSucc)
+    (hin : TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
       (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
       yG) :
@@ -203,12 +204,12 @@ theorem hanchor0_event_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u}
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  hanchor0_of_shortSLT_top_P6AN2 hX (H := fun n => (K n).prefixAt (j n).castSucc)
+  scalar_bound_on_ball_of_short_slt_top_slice hX (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     hin
 
-theorem topAnchorInputs_of_local_P6AN2 {β : ℝ} {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
+theorem topAnchorInputs_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
@@ -290,7 +291,7 @@ theorem topAnchorInputs_of_local_P6AN2 {β : ℝ} {s t : ℕ → ℝ} {H : ℕ �
                   (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
                     yy b)) ∧
         Λ ≤ ρ * Real.sqrt ((G n).flow.scalar (t n) (y n))) :
-    TopAnchorInputs_P6AN2 β H hend s G hGi t y := by
+    TopAnchorInputs β H hend s G hGi t y := by
   obtain ⟨ε, hε, hlA1⟩ := hlocal
   obtain ⟨κ, C1, C2, hκ, hlA2⟩ := hlA1
   obtain ⟨Ctime, Cgrad, phi, hphi, Cq, hloc⟩ := hlA2
@@ -303,9 +304,9 @@ theorem topAnchorInputs_of_local_P6AN2 {β : ℝ} {s t : ℕ → ℝ} {H : ℕ �
   refine ⟨q, ρ, hq, hqC, hR1, hR2, ?_⟩
   refine ⟨p n, T₀ n, hT, records n, hcan n, hD.trans (hDrad n), hord n, hac, ?_⟩
   exact ⟨U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ,
-    fun hc => absurd hc (notCWP_of_hnot_P6AN2 (hscale n) (hD2.trans hD) hθn (hnot n))⟩
+    fun hc => absurd hc (notCWP_of_hnot (hscale n) (hD2.trans hD) hθn (hnot n))⟩
 
-theorem selectionSchedule_P6AN2 {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffParameters}
+theorem selectionSchedule {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffParameters}
     {D θcap qcan R : ℕ → ℝ} {δb : ℕ → ℝ}
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n) (hqR : ∀ n, qcan n < R n)
     (hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
@@ -329,7 +330,7 @@ theorem selectionSchedule_P6AN2 {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → Cut
 
 namespace ObservedHistory
 
-theorem exists_const_eventually_of_subseq_mono_P6AN2 {P : ℕ → ℝ → Prop} {G : ℕ → Prop}
+theorem exists_const_eventually_of_subseq_mono {P : ℕ → ℝ → Prop} {G : ℕ → Prop}
     (hvac : ∀ n, ¬ G n → ∀ C : ℝ, P n C)
     (hmono : ∀ n (C C' : ℝ), 1 ≤ C → C ≤ C' → P n C → P n C')
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ k, G (φ k)) → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
@@ -351,7 +352,7 @@ theorem exists_const_eventually_of_subseq_mono_P6AN2 {P : ℕ → ℝ → Prop} 
   have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
   exact hbad (ψ i) (hmono _ _ _ hC₀ (by linarith) hi)
 
-theorem hscalW_body_mono_P6AN2 (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
+theorem hscalW_body_mono (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
     (y o : (H.stageAt σ).Carrier) {R D T Lg C C' : ℝ} (hR : 0 < R) (hC : 1 ≤ C) (hCC : C ≤ C')
     (h : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (D / Real.sqrt R),
       ∀ s : ℝ, (σ : ℝ) - T / R < s → s < σ → H.time (H.activeStage σ) < s →
@@ -379,7 +380,7 @@ theorem hscalW_body_mono_P6AN2 (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.h
   exact (h x hx s hs1 hs2 hs3 hg z (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hle))).trans
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
-theorem hscalW_body_of_not_regularTop_P6AN2 (H : ObservedHistory.{u})
+theorem hscalW_body_of_not_regularTop (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R D T Lg C : ℝ}
     (hbirth : ¬ H.time (H.activeStage σ) < σ) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (D / Real.sqrt R),
@@ -394,7 +395,7 @@ theorem hscalW_body_of_not_regularTop_P6AN2 (H : ObservedHistory.{u})
   intro x _ s _ hs2 hs3
   exact absurd (hs3.trans hs2) hbirth
 
-theorem not_regularTop_iff_stageBirth_P6AN2 {H : ObservedHistory.{u}}
+theorem not_regularTop_iff_stageBirth {H : ObservedHistory.{u}}
     {σ : Icc (0 : ℝ) H.horizon} :
     ¬ H.time (H.activeStage σ) < σ ↔ H.time (H.activeStage σ) = σ := by
   have hle := H.activeStage_time_le σ
@@ -435,7 +436,7 @@ theorem hscalW_final_body_mono_P6AN2 (H : ObservedHistory.{u}) (σ : Icc (0 : �
   exact (h hfin x hx s hs1 hs2 hs3 hg z (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hle))).trans
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
-theorem hscalW_final_body_of_not_finalTop_P6AN2 (H : ObservedHistory.{u})
+theorem hscalW_body_of_not_finalTop (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R D T Lg C : ℝ}
     (hnt : ¬ (H.activeStage σ = Fin.last H.eventCount ∧ H.time (Fin.last H.eventCount) < σ)) :
     H.activeStage σ = Fin.last H.eventCount →
@@ -451,7 +452,7 @@ theorem hscalW_final_body_of_not_finalTop_P6AN2 (H : ObservedHistory.{u})
   intro hfin x _ s _ hs2 hs3
   exact absurd ⟨hfin, hs3.trans hs2⟩ hnt
 
-theorem hscalW_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHistory.{u})
+theorem hscalW_eventually_of_subseqDriver (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -477,7 +478,7 @@ theorem hscalW_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHistory.{u
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_mono_P6AN2
+  refine exists_const_eventually_of_subseq_mono
     (P := fun n C =>
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -494,8 +495,8 @@ theorem hscalW_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHistory.{u
                 ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n)
     (G := fun n => (Kh n).time ((Kh n).activeStage (σ n)) < σ n)
-    (fun n hn C => hscalW_body_of_not_regularTop_P6AN2 (Kh n) (σ n) (y n) _ hn)
-    (fun n C C' hC hCC h => hscalW_body_mono_P6AN2 (Kh n) (σ n) (y n) _ (hR n) hC hCC h) ?_
+    (fun n hn C => hscalW_body_of_not_regularTop (Kh n) (σ n) (y n) _ hn)
+    (fun n C C' hC hCC h => hscalW_body_mono (Kh n) (σ n) (y n) _ (hR n) hC hCC h) ?_
   intro φ hφ hreg
   obtain ⟨ψ, hψ, hdep⟩ := hdriver φ hφ hreg
   obtain ⟨K, hK, hev⟩ := hdep T hT (2 * D) (by positivity)
@@ -503,11 +504,11 @@ theorem hscalW_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHistory.{u
     (le_max_left _ _).trans (le_max_left _ _), ?_⟩
   filter_upwards [hev] with i hi
   intro x hx s hs1 hs2 hs3 _hguard z hz
-  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion_P6AN (σ (φ (ψ i))) (y (φ (ψ i)))
+  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion (σ (φ (ψ i))) (y (φ (ψ i)))
     (hR (φ (ψ i))) hD hK ((le_max_left _ _).trans (le_max_left _ _))
     ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _) hi x hx s hs1 hs2 hs3 z hz
 
-theorem hscalW_final_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHistory.{u})
+theorem eventually_scalar_bound_at_last_stage_of_subseq_driver (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -518,9 +519,9 @@ theorem hscalW_final_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHist
       (∀ k, (Kh (φ k)).activeStage (σ (φ k)) = Fin.last (Kh (φ k)).eventCount ∧
         (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < σ (φ k)) →
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :
-    ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
+    ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_mono_P6AN2
+  refine exists_const_eventually_of_subseq_mono
     (P := fun n C => (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount →
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -539,7 +540,7 @@ theorem hscalW_final_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHist
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n)
     (G := fun n => (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount ∧
       (Kh n).time (Fin.last (Kh n).eventCount) < σ n)
-    (fun n hn C => hscalW_final_body_of_not_finalTop_P6AN2 (Kh n) (σ n) (y n) _ hn)
+    (fun n hn C => hscalW_body_of_not_finalTop (Kh n) (σ n) (y n) _ hn)
     (fun n C C' hC hCC h => hscalW_final_body_mono_P6AN2 (Kh n) (σ n) (y n) _ (hR n) hC hCC h) ?_
   intro φ hφ hreg
   obtain ⟨ψ, hψ, hdep⟩ := hdriverF φ hφ hreg
@@ -551,11 +552,11 @@ theorem hscalW_final_eventually_of_subseqDriver_P6AN2 (Kh : ℕ → ObservedHist
   have hs3' : (Kh (φ (ψ i))).time ((Kh (φ (ψ i))).activeStage (σ (φ (ψ i)))) < s := by
     rw [hfin]
     exact hs3
-  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion_P6AN (σ (φ (ψ i))) (y (φ (ψ i)))
+  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion (σ (φ (ψ i))) (y (φ (ψ i)))
     (hR (φ (ψ i))) hD hK ((le_max_left _ _).trans (le_max_left _ _))
     ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _) hi x hx s hs1 hs2 hs3' z hz
 
-theorem exists_subseq_depth_toHistory_eventSlab_P6AN2 :
+theorem exists_subseq_depth_toHistory_eventSlab :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -692,24 +693,24 @@ theorem exists_subseq_depth_toHistory_eventSlab_P6AN2 :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_cond_P6CD
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_cond
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF ha₀ hHI
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hδF hqcan hpar
     hscale hθcap hpinch hslab hjt htj hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys R rfl HEq.rfl hys
     hRn
-    hr₀ hw (hseed_seq_of_eventPrefix_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
-    (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
-  exact ⟨ψ, hψ, fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)⟩
+    hr₀ hw (hseed_seq_of_eventPrefix hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq_of_eventPrefix hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq_of_eventPrefix hHs' hσ' hysK hwitC)
+    (hbcadC_seq_of_eventPrefix hHs' hσ' hysK hbcadC)
+  exact ⟨ψ, hψ, fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)⟩
 
-theorem natCast_le_strictMono_P6AN2 {φ : ℕ → ℕ} (hφ : StrictMono φ) (n : ℕ) :
+theorem natCast_le_strictMono {φ : ℕ → ℕ} (hφ : StrictMono φ) (n : ℕ) :
     (n : ℝ) ≤ (φ n : ℝ) := by
   exact_mod_cast hφ.id_le n
 
-theorem hdepth_toHistory_eventSlab_P6AN2 :
+theorem hdepth_toHistory_eventSlab :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -833,7 +834,7 @@ theorem hdepth_toHistory_eventSlab_P6AN2 :
     hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC φ hφ
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono_P6AN2 hφ
+  have hφn := natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
@@ -852,7 +853,7 @@ theorem hdepth_toHistory_eventSlab_P6AN2 :
     have hdiv : 1 / ((φ n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
       one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
     linarith [hθcap (φ n)]
-  obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_eventSlab_P6AN2 hε hεX hεN hphi
+  obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_eventSlab hε hεX hεN hphi
     (K := fun n => K (φ n)) (j := fun n => j (φ n)) (t := fun n => t (φ n))
     (fun n => hjt (φ n)) (fun n => htj (φ n)) (D := fun n => D (φ n))
     (θcap := fun n => θcap (φ n)) (qcan := fun n => qcan (φ n)) (T₀ := fun n => T₀ (φ n))
@@ -874,7 +875,7 @@ theorem hdepth_toHistory_eventSlab_P6AN2 :
       exact ⟨C, fun φ' hφ' => hC (φ ∘ φ') (hφ.comp hφ')⟩)
   exact ⟨ψ, hψ, hdep⟩
 
-theorem hscalW_eventSlab_of_supplies_P6AN2 :
+theorem hscalW_eventSlab_of_supplies :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1018,12 +1019,12 @@ theorem hscalW_eventSlab_of_supplies_P6AN2 :
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  exact hscalW_eventually_of_subseqDriver_P6AN2 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
-    (fun φ hφ _ => hdepth_toHistory_eventSlab_P6AN2 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan
+  exact hscalW_eventually_of_subseqDriver Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
+    (fun φ hφ _ => hdepth_toHistory_eventSlab hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan
       hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ hyG
       hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC φ hφ)
 
-theorem hscalW_eventSlab_of_shortSLT_top_P6AN2 :
+theorem hscalW_eventSlab_of_shortSLT_top :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1072,8 +1073,8 @@ theorem hscalW_eventSlab_of_shortSLT_top_P6AN2 :
         t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRt : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
-      {β : ℝ} → (hX : ShortSLT_C11KS.{u} β) →
-      (hin : TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (j n).castSucc)
+      {β : ℝ} → (hX : ShortSLT.{u} β) →
+      (hin : TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
         (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
         yG) →
@@ -1162,12 +1163,12 @@ theorem hscalW_eventSlab_of_shortSLT_top_P6AN2 :
   intro Ctime phi ε hε hεX hεN hphi K j t hjt htj D θcap qcan T₀ p pF δb records recordsF yG a₀ ha₀
     hHI hcan hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt β hX hin Kh hKh σ y R
     hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
-  exact hscalW_eventSlab_of_supplies_P6AN2 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
+  exact hscalW_eventSlab_of_supplies hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt
-    (hanchor0_event_of_shortSLT_top_P6AN2 hX hjt htj hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
+    (hanchor0_event_of_shortSLT_top hX hjt htj hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
     ρnc hradii hkappa hqs hwitC hbcadC
 
-theorem exists_subseq_depth_toHistory_finalSlab_P6AN2 :
+theorem exists_subseq_depth_toHistory_finalSlab :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1316,7 +1317,7 @@ theorem exists_subseq_depth_toHistory_finalSlab_P6AN2 :
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
-    (K n).activeStage_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (K n).activeStage ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
   let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
@@ -1325,7 +1326,7 @@ theorem exists_subseq_depth_toHistory_finalSlab_P6AN2 :
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond_P6CD
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -1333,13 +1334,13 @@ theorem exists_subseq_depth_toHistory_finalSlab_P6AN2 :
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys
-    R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq_final_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_final_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_final_P6FC hHs' hσ' hysK hwitC)
-    (hbcadC_seq_final_P6FC hHs' hσ' hysK hbcadC)
-  exact ⟨ψ, hψ, fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)⟩
+    R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq hHs' hσ' hysK hwitC)
+    (hbcadC_seq hHs' hσ' hysK hbcadC)
+  exact ⟨ψ, hψ, fun T hT => depthExtendable hHs' hσ' hysK (hall T hT)⟩
 
-theorem hdepth_toHistory_finalSlab_P6AN2 :
+theorem hdepth_toHistory_finalSlab :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1477,7 +1478,7 @@ theorem hdepth_toHistory_finalSlab_P6AN2 :
     σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC φ hφ
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono_P6AN2 hφ
+  have hφn := natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
@@ -1496,7 +1497,7 @@ theorem hdepth_toHistory_finalSlab_P6AN2 :
     have hdiv : 1 / ((φ n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
       one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
     linarith [hθcap (φ n)]
-  obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_finalSlab_P6AN2 hε hεX hεN hphi
+  obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_finalSlab hε hεX hεN hphi
     (K := fun n => K (φ n)) (t := fun n => t (φ n)) (fun n => htl (φ n)) (fun n => htK (φ n))
     (G := fun n => G (φ n)) (fun n => hG (φ n)) (D := fun n => D (φ n))
     (θcap := fun n => θcap (φ n)) (qcan := fun n => qcan (φ n)) (T₀ := fun n => T₀ (φ n))
@@ -1519,7 +1520,7 @@ theorem hdepth_toHistory_finalSlab_P6AN2 :
       exact ⟨C, fun φ' hφ' => hC (φ ∘ φ') (hφ.comp hφ')⟩)
   exact ⟨ψ, hψ, hdep⟩
 
-theorem hscalW_final_finalSlab_of_supplies_P6AN2 :
+theorem hscalW_finalSlab_of_supplies :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1655,7 +1656,7 @@ theorem hscalW_final_finalSlab_of_supplies_P6AN2 :
         (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
         (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)) (L : ℕ → ℝ),
-      ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
+      ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
   intro Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀
     hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh
     σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn
@@ -1663,12 +1664,12 @@ theorem hscalW_final_finalSlab_of_supplies_P6AN2 :
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  exact hscalW_final_eventually_of_subseqDriver_P6AN2 Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    hR (fun φ hφ _ => hdepth_toHistory_finalSlab_P6AN2 hε hεX hεN hphi htl htK hG recordsF hHI hcan
+  exact eventually_scalar_bound_at_last_stage_of_subseq_driver Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+    hR (fun φ hφ _ => hdepth_toHistory_finalSlab hε hεX hεN hphi htl htK hG recordsF hHI hcan
       hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R
       hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC φ hφ)
 
-theorem hscalW_final_finalSlab_of_shortSLT_top_P6AN2 :
+theorem hscalW_finalSlab_of_shortSLT_top :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1731,8 +1732,8 @@ theorem hscalW_final_finalSlab_of_shortSLT_top_P6AN2 :
         t n - B / (G n).flow.scalar (t n) (yG n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
-      {β : ℝ} → (hX : ShortSLT_C11KS.{u} β) →
-      (hin : TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
+      {β : ℝ} → (hX : ShortSLT.{u} β) →
+      (hin : TopAnchorInputs β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
         (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl)
@@ -1804,15 +1805,15 @@ theorem hscalW_final_finalSlab_of_shortSLT_top_P6AN2 :
         (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
         (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)) (L : ℕ → ℝ),
-      ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
+      ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
   intro Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀
     hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt β hX hin Kh hKh
     σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
-  exact hscalW_final_finalSlab_of_supplies_P6AN2 hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF
+  exact hscalW_finalSlab_of_supplies hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt
-    (hanchor0_final_of_shortSLT_top_P6AN2 hX htl htK hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
+    (hanchor0_of_shortSLT_top hX htl htK hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
     ρnc hradii hkappa hqs hwitC hbcadC
 
 end ObservedHistory

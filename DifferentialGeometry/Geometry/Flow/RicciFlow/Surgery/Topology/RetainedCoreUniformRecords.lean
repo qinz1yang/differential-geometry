@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
+import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -10,11 +13,6 @@ open Bundle Manifold
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
-
-def UpperRightDiniSlopeBound (W : ℝ → ℝ) (c t : ℝ) : Prop :=
-  ∃ m : ℝ, -3 / (4 * (t + c)) ≤ m ∧
-    ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
-      (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε
 
 theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t)
     (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
@@ -110,7 +108,7 @@ theorem ObservationTower.uniformRecordsAbove_iff_isEmpty_above_threshold
       ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
         IsEmpty ((T.observe b hb.le).stage
           (Fin.last (T.observe b hb.le).eventCount)).Carrier :=
-  ⟨fun h b hb hlt => (T.records_iff_final_empty_of_threshold_lt b hb.le hlt).mp (h b hb hlt),
+  ⟨fun h b hb hlt => (T.records_iff_empty_of_threshold_lt b hb.le hlt).mp (h b hb hlt),
     T.uniformRecordsAbove_of_records_vacuous⟩
 
 theorem ObservationTower.not_uniformRecordsAbove_of_nonempty_above_threshold

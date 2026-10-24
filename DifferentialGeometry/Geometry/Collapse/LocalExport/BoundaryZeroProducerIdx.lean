@@ -23,24 +23,24 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem boundaryCounterexampleRatio_tail_succ_BZ1_IDX2 {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {b : ℝ}
+theorem boundaryCounterexampleRatio_tail_succ {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {b : ℝ}
     (hb : 0 < b) {n : ℕ} (hn3 : (3 : ℝ) ≤ n) (hnM : 6408 + 1000 / b ^ 2 ≤ n) :
     1 ≤ n ∧ 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) ∧
       boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) ≤ 1 ∧
       boundaryCounterexampleRatio δ₀ (n + 1) ≤ 1 / 6408 ∧
       boundaryCounterexampleRatio δ₀ (n + 1) ≤ b ^ 2 / 1000 := by
-  have h := boundaryCounterexampleRatio_tail_BZ1 hδ₀ hb hn3 hnM
-  have hle := boundaryCounterexampleRatio_succ_le_IDX δ₀ h.1
+  have h := boundaryCounterexampleRatio_tail hδ₀ hb hn3 hnM
+  have hle := boundaryCounterexampleRatio_succ_le δ₀ h.1
   exact ⟨h.1, (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le,
-    boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n, hle.trans h.2.2.2.1, hle.trans h.2.2.2.2⟩
+    boundaryCounterexampleRatio_succ_mul_le δ₀ n, hle.trans h.2.2.2.1, hle.trans h.2.2.2.2⟩
 
-theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2 :
+theorem eventually_zeroModelFamilyOn_certified_boundary_succ :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -123,14 +123,14 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2 :
                   intrinsicGeodesic h hEnorm x u (dist x y) = y →
                   |mvfderiv (I := I3) ψ x u -
                     ((κ.toFun y).fst - (κ.toFun x).fst) / dist x y| < ζ := by
-  obtain ⟨δ1, hδ1, htot⟩ := lpa02_total_witnesses_boundary_BDRY3_IDX
-  obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum_BDRY3
+  obtain ⟨δ1, hδ1, htot⟩ := total_witnesses_boundary_succ
+  obtain ⟨δ2, hδ2, hcand0⟩ := ofReal_ten_lt_of_near_zero_stratum
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1 ζ cap hβζ hζone hcap
-  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := exists_selected_zero_family_envelope_loc_BZ1 (E := E3)
+  obtain ⟨δs, Λs, hδs, hΛs, hsel⟩ := exists_selected_zero_family_envelope_loc (E := E3)
     (H := E3) (I := I3) finrank_euclideanSpace_fin hβ hβ1
-  obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ := ZeroModelFamilyOn.shell_split_BZ1 hβ hβ1
-  obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, hΛ₄, h73⟩ := ZeroModelFamilyOn.adapted_BZ1 hβ hβζ hζone
+  obtain ⟨δ₃, Λ₃, hδ₃, hΛ₃, h82⟩ := ZeroModelFamilyOn.shell_split hβ hβ1
+  obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, hΛ₄, h73⟩ := ZeroModelFamilyOn.adapted hβ hβζ hζone
   set εr : ℝ := min (min ε₄ (1 / 8)) (cap / 2) with hεrdef
   have hεr0 : 0 < εr := lt_min (lt_min hε₄ (by norm_num)) (half_pos hcap)
   have hεr8 : εr ≤ 1 / 8 := (min_le_left _ _).trans (min_le_right _ _)
@@ -171,7 +171,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2 :
   let instM_BZ1 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
   obtain ⟨h1, hδn0, hδn16, hδ6408, hδβ⟩ :=
-    boundaryCounterexampleRatio_tail_succ_BZ1_IDX2 hδ₀ hβ hn3 hnM
+    boundaryCounterexampleRatio_tail_succ hδ₀ hβ hn3 hnM
   have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw'0).mpr hnw
   set Z : Set ((W n).pieceInterior ⊤) :=
@@ -190,8 +190,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2 :
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
-  ·
-    refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
+  · refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => 0, {
         centres := ∅
         finite_centres := finite_empty
@@ -227,7 +226,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2 :
     (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) hV0)
   have instP_BZ1 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
-  have hKc := isCompact_le_distanceToBoundary_BDRY1 (W n) (g n) (by norm_num : (0 : ℝ) < 10)
+  have hKc := isCompact_le_distanceToBoundary (W n) (g n) (by norm_num : (0 : ℝ) < 10)
   have hS : TotallyBounded (cthickening (V * ρ pmax)
       {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ distanceToBoundary (W n) (g n) x}) :=
     hKc.cthickening.totallyBounded

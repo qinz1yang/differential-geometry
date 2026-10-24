@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.MinimizingFamily
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -12,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Variation
@@ -267,7 +269,7 @@ theorem exists_contDiffOn_lRegularizedAction_family
     DifferentialGeometry.Analysis.Calculus.contDiffOn_paramIntervalIntegral G hG
   let U := Metric.ball A0 (eps / 2)
   refine ⟨U, Metric.isOpen_ball, by simpa [U] using half_pos heps,
-    fun A hA ↦ hball (Metric.ball_subset_ball (half_le_self heps.le) hA), ?_⟩
+    fun A hA ↦ hball (_root_.Metric.ball_subset_ball (half_le_self heps.le) hA), ?_⟩
   have heq : Set.EqOn Aact
       (fun A : E ↦ lRegularizedAction S T (fun s ↦ alpha (A, s)) a b) U := by
     intro A hAU
@@ -947,7 +949,7 @@ end DifferentialGeometry.RicciFlow.Perelman
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

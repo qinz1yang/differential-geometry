@@ -31,7 +31,7 @@ namespace Gaf02Chain
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
 
-theorem ratio_original_ge_EFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
+theorem ratio_original_ge (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 ≤ blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q))
@@ -44,7 +44,7 @@ theorem ratio_original_ge_EFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hc2 : c 2 ≤ 1 / 512 := C.numbers.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hc2pos : 0 < c 2 := by
-    obtain ⟨h0, h1, h2⟩ := C.accuracy_order_EDPE
+    obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith only [h0, h1, h2]
   have hrj := hρ j.1
   have hζI := cgpEdgeCutoff_mem_Icc P.toLocalChartFamily hΔ0 j.1 q
@@ -58,7 +58,7 @@ theorem ratio_original_ge_EFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) q hζ0
   have hρq : ρ q ≤ (1 + 1 / 10000) * ρ j.1 := by
-    have h1 := (abs_le.mp (scale_ratio_ball_EDPE P hΛ hball)).2
+    have h1 := (abs_le.mp (scale_ratio_ball P hΛ hball)).2
     have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by linarith only [hLΛ]
     have h4 : ρ q / ρ j.1 ≤ 1 + 1 / 10000 := by linarith only [h1, h2]
     rwa [div_le_iff₀ hrj] at h4
@@ -130,15 +130,15 @@ theorem ratio_original_ge_EFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤
       P.edge.cutoff j.1 q + 10001 / 5120000 := by linarith only [hav]
   have hu'' : U / ρ j.1 < 4 * Δ * ((v / ρ j.1 + (P.edge.cutoff j.1 q + 10001 / 5120000)) / 2) :=
     hu'.trans (mul_lt_mul_of_pos_left (by linarith only [hav]) hΔ0')
-  obtain ⟨h1, h2⟩ := fdc02_ratio_numbers_FDC hΔ le_rfl hav' hav'' hu'' hζη
+  obtain ⟨h1, h2⟩ := ratio_numbers hΔ le_rfl hav' hav'' hu'' hζη
   exact ⟨hball, h1, h2⟩
 
 end Gaf02Chain
 
 namespace Gaf02ChainE
 
-theorem marker_eq_of_ratio_ge_EFC
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem marker_eq_of_ratio_ge
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     (j : L.toLocalChartFamily.edge.finite_centres.toFinset) {q : X}
     (hv : 9 / 10 * ρ j.1 ≤ blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
@@ -151,17 +151,17 @@ theorem marker_eq_of_ratio_ge_EFC
         (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) :
     blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl j))) (Ĉ.toChain.E q) = ρ j.1 := by
-  obtain ⟨hball, hζ, hη⟩ := Ĉ.toChain.ratio_original_ge_EFC hΔ j hv hu
+  obtain ⟨hball, hζ, hη⟩ := Ĉ.toChain.ratio_original_ge hΔ j hv hu
   have hη8 : |L.edge.coord j.1 q| < 8 * Δ := by linarith only [hη, hΔ]
-  have ht := Ĉ.toChain.ratio_height_FDC j hball hη8 hζ hV
-  exact Ĉ.gaf05_edge_plateau_G47 j hball (by linarith only [hη, hΔ])
+  have ht := Ĉ.toChain.ratio_height j hball hη8 hζ hV
+  exact Ĉ.edge_plateau j hball (by linarith only [hη, hΔ])
     (by change L.edge.smoothing q / ρ q < 6 * Δ; linarith only [ht, hΔ])
 
-theorem edgeBase_ge_eq_EFC
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edgeBase_ge_eq
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.toChain.finalBase_BAS 1 ∧
+        Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 ≤ blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
@@ -176,7 +176,7 @@ theorem edgeBase_ge_eq_EFC
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) =
     {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.toChain.finalBase_BAS 1 ∧
+        Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
@@ -194,12 +194,12 @@ theorem edgeBase_ge_eq_EFC
   · rintro x ⟨⟨hW, k, hv, hu⟩, hV⟩
     have hv' := hv
     have hu' := hu
-    rw [gafStageQ_edgeMarker_FDC] at hv' hu'
-    rw [gafStageQ_edgeVector_FDC] at hu'
-    have hm := Ĉ.marker_eq_of_ratio_ge_EFC hΔ k hv' hu' hV
+    rw [gafStageQ_edgeMarker] at hv' hu'
+    rw [gafStageQ_edgeVector] at hu'
+    have hm := Ĉ.marker_eq_of_ratio_ge hΔ k hv' hu' hV
     have hrk := hρ k.1
     refine ⟨⟨hW, k, ?_, hu⟩, hV⟩
-    rw [gafStageQ_edgeMarker_FDC, hm]
+    rw [gafStageQ_edgeMarker, hm]
     linarith only [hrk]
   · rintro x ⟨⟨hW, k, hv, hu⟩, hV⟩
     exact ⟨⟨hW, k, hv.le, hu⟩, hV⟩

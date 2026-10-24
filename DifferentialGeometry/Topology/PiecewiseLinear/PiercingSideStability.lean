@@ -19,27 +19,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
 private theorem exists_vertex_scales_below_edge_bounds
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (cap : Section34VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
-    (d : Section34EdgeIndex 𝒦 𝒦' → ℝ) (hd : ∀ e, 0 < d e) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
+    (d : EdgeIndex 𝒦 𝒦' → ℝ) (hd : ∀ e, 0 < d e) :
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < cap w) ∧
       ∀ w e, w = (ends e).1 ∨ w = (ends e).2 → δ w < d e := by
   classical
-  have hw (w : Section34VertexIndex 𝒦 𝒦') :
+  have hw (w : VertexIndex 𝒦 𝒦') :
       ∃ r : ℝ, 0 < r ∧ r < cap w ∧
         ∀ e, w = (ends e).1 ∨ w = (ends e).2 → r < d e := by
-    let I := {e : Section34EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
+    let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
     let _ : Finite I := section34_incident_edges_finite hends w
     let b : Option I → ℝ := fun i => i.elim (cap w) (fun e => d e.1)
     have hb : ∀ i, 0 < b i := by
@@ -88,11 +88,11 @@ private theorem exists_pos_cthickening_inter_cthickening_subset {X : Type*}
 
 theorem exists_section34_inner_end_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         ∀ e, G (ends e).1 '' Ab₀ e ⊆ interior (G (ends e).2 '' Cp (ends e).2) := by
@@ -107,7 +107,7 @@ theorem exists_section34_inner_end_stability_scales
     intro x hx y hy hxy
     exact congrArg Subtype.val (hh.injective (show
       U.domRestrict h ⟨x, hx⟩ = U.domRestrict h ⟨y, hy⟩ from hxy))
-  have hedge (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hedge (e : EdgeIndex 𝒦 𝒦') :
       ∃ d > 0, ∀ F : M₁ → M₂, IsPLHomeomorphInto 3 F (Cp (ends e).2) →
         (∀ z ∈ Cp (ends e).2, dist (h z) (F z) < d) →
         Metric.cthickening d (h '' Ab₀ e) ⊆ interior (F '' Cp (ends e).2) := by
@@ -139,14 +139,14 @@ theorem exists_section34_inner_end_stability_scales
     (hGdist (ends e).1 x hxCc).trans (hδd _ e (Or.inl rfl))⟩
 
 private theorem exists_trace_interior_stability_scales_at_endpoint
-    (v : Section34EdgeIndex 𝒦 𝒦' → Section34VertexIndex 𝒦 𝒦')
+    (v : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦')
     (hv : ∀ e, v e = (ends e).1 ∨ v e = (ends e).2)
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         ∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆
@@ -165,7 +165,7 @@ private theorem exists_trace_interior_stability_scales_at_endpoint
   have hBdU : ∀ w, CpBd w ⊆ U := fun w => (hBdCc w).trans (hsubs w).2.2
   have hBdCompact : ∀ w, IsCompact (h '' CpBd w) := fun w =>
     (isCompact_cell_boundary (hcp w)).image_of_continuousOn (hcontU.mono (hBdU w))
-  have hedge (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hedge (e : EdgeIndex 𝒦 𝒦') :
       ∃ d > 0, ∀ F Ga Gb : M₁ → M₂, IsPLHomeomorphInto 3 F (Cc (v e)) →
         (∀ x ∈ Cc (v e), dist (F x) (h x) < d) →
         (∀ x ∈ Cc (ends e).1, dist (Ga x) (h x) < d) →
@@ -187,7 +187,7 @@ private theorem exists_trace_interior_stability_scales_at_endpoint
       (hBdCompact (ends e).1) (hBdCompact (ends e).2).isClosed
       Metric.isOpen_thickening hbase
     refine ⟨min r s, lt_min hr hs, fun F Ga Gb hF hFClose hGaClose hGbClose => ?_⟩
-    have himage (w : Section34VertexIndex 𝒦 𝒦') (F : M₁ → M₂)
+    have himage (w : VertexIndex 𝒦 𝒦') (F : M₁ → M₂)
         (hF : ∀ x ∈ Cc w, dist (F x) (h x) < min r s) :
         F '' CpBd w ⊆ Metric.cthickening s (h '' CpBd w) := by
       rintro y ⟨x, hx, rfl⟩
@@ -211,11 +211,11 @@ private theorem exists_trace_interior_stability_scales_at_endpoint
 
 theorem exists_section34_trace_interior_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         ∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆
@@ -225,11 +225,11 @@ theorem exists_section34_trace_interior_stability_scales
 
 theorem exists_section34_second_trace_interior_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         ∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆

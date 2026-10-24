@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BodyProducer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW p6CoarseC p6CoarseC_eq)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -24,11 +25,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 namespace ObservedHistory
 
-theorem notKBodyT_producer_coarse_A6K :
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
+theorem notKBodyT_producer_coarse :
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, p6CoarseC_C11GT6.{u} ε ≤ C1' → p6CoarseC_C11GT6.{u} ε ≤ C2' →
-      (p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime' →
+    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, LongTime.p6CoarseC.{u} ε ≤ C1' → LongTime.p6CoarseC.{u} ε ≤ C2' →
+      (LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
       {Q T₀ tK : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
@@ -219,11 +220,11 @@ theorem notKBodyT_producer_coarse_A6K :
       False := by
   intro ε hε h11 hεW hεX hεN hεcone
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
-    ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11)
-  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, h11⟩]
+    ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε h11)
+  rw [LongTime.p6CoarseC_eq.{u} ⟨hε, h11⟩]
   exact
-    notKBodyT_producer_noJ10_exp_A6K.{u}
-      epsW_CXOU2.{u} ε hε h11 hεW hεX hεN hεcone _ hC (hdec ε hε hεW)
+    notKBodyT_producer_noJ10_exp.{u}
+      LongTime.epsW.{u} ε hε h11 hεW hεX hεN hεcone _ hC (hdec ε hε hεW)
 
 end ObservedHistory
 

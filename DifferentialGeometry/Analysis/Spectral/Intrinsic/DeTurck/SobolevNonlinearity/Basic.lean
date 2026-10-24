@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.Te
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.Norm
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Sobolev
@@ -1626,11 +1627,11 @@ theorem deTurckSobolevNHa2Symm_eq_smoothN_of_symm (g₀ g_bg : SmoothRiemannianM
   have hEq : ccTensor02Symm (I := I) (M := M) g₀ T = T :=
     ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
   have h1 := deTurckSobolevNHa2Symm_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super T hδ_lt
-    (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ T hδ) hball
+    (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ T hδ) hball
   rw [h1]
   refine deTurckSmoothN_embedding_wellDefined (I := I) (M := M) g₀ g_bg a ha_super
     (ccTensor02Symm (I := I) (M := M) g₀ T) T hδ_lt
-      (fiberwiseOperatorNormBound_of_tensorSymmetrization (I := I) (M := M) g₀ T hδ)
+      (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ T hδ)
     hδ_lt hδ ?_
   rw [hEq]
 
@@ -1748,7 +1749,7 @@ theorem deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise
       change smoothCcTensorBilinForm (I := I) g₀ (_ • ccTensor02Symm (I := I) (M := M) g₀ Y) x v w =
           smoothCcTensorBilinForm (I := I) g₀ (_ • ccTensor02Symm (I := I) (M := M) g₀ Y) x w v
       rw [hccBilin_smul, hccBilin_smul,
-        bilinearForm_of_tensorSymmetrization_symm (I := I) (M := M) g₀ Y x v w]
+        smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M) g₀ Y x v w]
     set S := radialScaleSmooth (I := I) (M := M) g₀ a R₀
       (ccTensor02Symm (I := I) (M := M) g₀ T) with hS_def
     set S' := radialScaleSmooth (I := I) (M := M) g₀ a R₀

@@ -37,7 +37,7 @@ theorem inner_riemannOp_localPullMetric_le
         (riemannOp (LeviCivita (localPullMetric g f hf)) x X Y Y) :=
       (localPullMetric g f hf).symm x _ _
     _ = metricRm04StandardAt (localPullMetric g f hf) x X Y Y X :=
-      (rm04_eq_inner (localPullMetric g f hf) x X Y X).symm
+      (eq_inner (localPullMetric g f hf) x X Y X).symm
     _ = metricRm04StandardAt g (f x)
         (mfderiv I J f x X) (mfderiv I J f x Y)
         (mfderiv I J f x Y) (mfderiv I J f x X) :=
@@ -46,7 +46,7 @@ theorem inner_riemannOp_localPullMetric_le
         (riemannOp (LeviCivita g) (f x) (mfderiv I J f x X)
           (mfderiv I J f x Y) (mfderiv I J f x Y))
         (mfderiv I J f x X) := by
-      rw [rm04_eq_inner]
+      rw [eq_inner]
       exact g.symm _ _ _
     _ ≤ K * g.inner (f x) (mfderiv I J f x X) (mfderiv I J f x X) *
         g.inner (f x) (mfderiv I J f x Y) (mfderiv I J f x Y) := hbound

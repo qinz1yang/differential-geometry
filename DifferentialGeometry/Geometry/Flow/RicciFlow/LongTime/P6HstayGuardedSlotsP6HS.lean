@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BCDBootstrapBallP6BB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,13 +19,13 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hderivLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hstayStar :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -84,7 +85,7 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -184,7 +185,7 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
     let vv : Icc (0 : ℝ) (Kh k).horizon := ⟨v', hv0, hvH⟩
     have hav : aSeed k ≤ vv := show (aSeed k : ℝ) ≤ v' by linarith
     have hvs : vv ≤ σ k := show v' ≤ (σ k : ℝ) by linarith
-    exact (Kh k).deriv_incoming_of_hgood_P6F3 i' (B.point i'.castSucc hf hij.le) vv hv'.1 hv'.2
+    exact (Kh k).deriv_incoming_of_hgood i' (B.point i'.castSucc hf hij.le) vv hv'.1 hv'.2
       (q := 4 * R k) (lt_of_le_of_lt h4R hRv').le
       (fun zz hzz h4 => hgood k vv hav hvs (haL.trans hwin) zz
         (hstt first hfl z hz B i' hf hij.le v' hv' hlt hwin hg hRv' vv hav hvs rfl zz hzz) h4)
@@ -195,19 +196,19 @@ theorem hderivLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.M
     let vv : Icc (0 : ℝ) (Kh k).horizon := ⟨v', hv0, hvH⟩
     have hav : aSeed k ≤ vv := show (aSeed k : ℝ) ≤ v' by linarith
     have hvs : vv ≤ σ k := show v' ≤ (σ k : ℝ) by linarith [hv'.2]
-    exact (Kh k).deriv_incoming_of_hgood_P6F3 (i k) z vv hv'.1 hv2
+    exact (Kh k).deriv_incoming_of_hgood (i k) z vv hv'.1 hv2
       (q := 4 * R k) (lt_of_le_of_lt h4R hRv').le
       (fun zz hzz h4 => hgood k vv hav hvs (haL.trans hwin) zz
         (hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
           (i k) le_rfl le_rfl v' ⟨hv'.1, hv2⟩ hv'.2 hwin hg hRv' vv hav hvs rfl zz hzz) h4)
 
-theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hgradLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hstayStar :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -267,7 +268,7 @@ theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -349,11 +350,11 @@ theorem hgradLStar_of_hgood_stayStar_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
   have hav : aSeed k ≤ vv := show (aSeed k : ℝ) ≤ v' by linarith
   have hvs : vv ≤ σ k := show v' ≤ (σ k : ℝ) by linarith [hv'.2]
   have hact : (Kh k).activeStage vv = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) vv hv'.1.le hv2
-  obtain ⟨zz, hzz⟩ := exists_heq_stageAt_P6JW (Kh k) hact z
+    (Kh k).activeStage_eq_of_mem_slab (i k) vv hv'.1.le hv2
+  obtain ⟨zz, hzz⟩ := exists_heq_stageAt (Kh k) hact z
   have hd := hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
     (i k) le_rfl le_rfl v' ⟨hv'.1, hv2⟩ hv'.2 hwin hg hRv' vv hav hvs rfl zz hzz
-  have hsc := ObservedHistory.scalar_transport_P6BB hact (rfl : (vv : ℝ) = v') zz z hzz
+  have hsc := ObservedHistory.scalar_transport hact (rfl : (vv : ℝ) = v') zz z hzz
   have h4R' : 4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage vv) vv) zz := by
     rw [hsc, ObservedHistory.stageMetric_castSucc_apply]
     exact h4R.trans hRv'.le

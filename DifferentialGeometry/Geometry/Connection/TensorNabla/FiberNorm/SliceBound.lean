@@ -34,11 +34,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFra
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

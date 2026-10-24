@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,10 +22,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem pair_surjective_of_rank_two_OBD {U X Y : Type*} [AddCommGroup U] [Module ℝ U]
+theorem pair_surjective_of_rank_two {U X Y : Type*} [AddCommGroup U] [Module ℝ U]
     [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
     (L₁ : U →ₗ[ℝ] X) (L₂ : U →ₗ[ℝ] ℝ) (M : X →ₗ[ℝ] Y) (hX : Module.finrank ℝ X = 1)
     (h : Module.finrank ℝ (LinearMap.range (LinearMap.prod (M.comp L₁) L₂)) = 2) :
@@ -56,14 +56,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section RankTwo
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
+  {dec : BoundaryDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-theorem BoundaryStageGeometry74b.edge_rank_two_OBD
-    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+theorem BoundaryStageGeometry74b.edge_rank_two
+    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge) :
     ∀ x : P.cut.edgeSource, P.cut.edgeHeight x = P.stageGeometry.edge.level →
       Surjective fun v : TangentSpace W.model (x : W.Carrier) =>
@@ -78,24 +78,24 @@ theorem BoundaryStageGeometry74b.edge_rank_two_OBD
     have h1 : P.cut.edgeHeight x = C.heightRatio (x : W.Carrier) := P.edge_height _
     have h2 : P.stageGeometry.edge.level = 4 * Δ := P.edge_level
     rw [← h1, hx, h2]
-  have hrk : C.edgePairRank_BIFc (x : W.Carrier) = 2 :=
+  have hrk : C.edgePairRank (x : W.Carrier) = 2 :=
     dec.bases.parent.edgeParent_rank_two _ hxp hT
   let Pj := P.stageGeometry.edge.restrictProj P.cut.edgeBaseOpen
   have hPj : ContMDiff W.model (𝓡 1) ∞ Pj := P.stageGeometry.edge.restrictProj_smooth _
-  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
+  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
     fun c => P.ιedge c.1
-  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ ιV :=
     hι.comp (contMDiff_subtype_val (I := 𝓡 1) (U := P.cut.edgeBaseOpen))
-  let Ψ : P.cut.edgeSource → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ :=
+  let Ψ : P.cut.edgeSource → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) × ℝ :=
     fun z => (ιV (Pj z), P.cut.edgeHeight z)
-  have hΨ : ContMDiff W.model 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hΨ : ContMDiff W.model 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count) × ℝ) ∞ Ψ :=
     (hιV.comp hPj).prodMk_space P.cut.edgeHeight_smooth
   have hsm := dec.bases.parent.edgeParent_smooth _ hxp
   have hpair : mvfderiv W.model Ψ x = mvfderiv W.model
       (fun q => (C.stageMap 1 q, C.heightRatio q)) (x : W.Carrier) :=
-    mvfderiv_comp_subtype_val_EFE P.cut.edgeSource
+    mvfderiv_comp_subtype_val P.cut.edgeSource
       (f := fun q => (C.stageMap 1 q, C.heightRatio q)) (g := Ψ)
       (fun z => Prod.ext (P.edge_ident.proj_eq (P.stageGeometry.edge.restrictIncl _ z))
         (P.edge_height _)) x
@@ -111,7 +111,7 @@ theorem BoundaryStageGeometry74b.edge_rank_two_OBD
   have hfirst : ∀ v, mvfderiv W.model (fun z => ιV (Pj z)) x v =
       mvfderiv (𝓡 1) ιV (Pj x) (mfderiv W.model (𝓡 1) Pj x v) := fun v =>
     mvfderiv_comp_apply x (hιV.mdifferentiableAt (by simp)) (hPj.mdifferentiableAt (by simp)) v
-  let M : TangentSpace (𝓡 1) (Pj x) →ₗ[ℝ] BoundaryAmbient_BIF S.IntTag_BAUGA
+  let M : TangentSpace (𝓡 1) (Pj x) →ₗ[ℝ] BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count) := (mvfderiv (𝓡 1) ιV (Pj x)).toLinearMap
   let L₁ : TangentSpace W.model x →ₗ[ℝ] TangentSpace (𝓡 1) (Pj x) :=
     (mfderiv W.model (𝓡 1) Pj x).toLinearMap
@@ -130,7 +130,7 @@ theorem BoundaryStageGeometry74b.edge_rank_two_OBD
   have hrank : Module.finrank ℝ (LinearMap.range (LinearMap.prod (M.comp L₁) L₂)) = 2 := by
     rw [← hlin]
     exact hrk
-  exact pair_surjective_of_rank_two_OBD L₁ L₂ M hX hrank
+  exact pair_surjective_of_rank_two L₁ L₂ M hX hrank
 
 end RankTwo
 

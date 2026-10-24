@@ -1,6 +1,29 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -116,7 +139,7 @@ theorem eventually_fourPointComparison_rescaled_ball_buffer
     (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
     (p i) (inv_nonneg.mpr (sq_nonneg _)) fun y hy =>
       sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
-        y (ball_subset_ball hi hy)
+        y (_root_.Metric.ball_subset_ball hi hy)
 
 omit [∀ i, T2Space (TangentBundle I (X i))] in
 theorem eventually_fourPointComparison_rescaled_ball
@@ -140,7 +163,7 @@ theorem eventually_fourPointComparison_rescaled_ball
     (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
     (p i) zero_le_one fun y hy =>
       (sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
-        y (ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
+        y (_root_.Metric.ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
 
 theorem exists_arbitrarily_short_rescaled_curve
     (g : ∀ i, SmoothRiemannianMetric I (X i))

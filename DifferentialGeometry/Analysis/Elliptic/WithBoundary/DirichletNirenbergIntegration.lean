@@ -154,8 +154,8 @@ theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_of_mul_chartDensity
       intro z hz
       rw [image_eq_zero_of_notMem_tsupport (fun hs => hz (hηs (hFs hs))), mul_zero]
     _ = _ := integral_mul_nirenbergTestFunction_eq_local hΩ.measurableSet
-      (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
-      (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+      (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
+      (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
       hη.continuous hηc k h hηs
 
 theorem exists_smoothMap_integral_mul_dirichletNirenbergTest_eq

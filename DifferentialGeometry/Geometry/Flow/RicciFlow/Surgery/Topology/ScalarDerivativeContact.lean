@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.FirstContact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScalarDerivativeContactTime
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set

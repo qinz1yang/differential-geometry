@@ -1,5 +1,12 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Transport
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 set_option autoImplicit false
 

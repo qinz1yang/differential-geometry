@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularEndpointBlock
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,27 +19,27 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def ureRequest_C11Q3 (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ) (Cderiv : ℝ≥0) :
+def ureRequest (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ) (Cderiv : ℝ≥0) :
     ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ :=
   if hc : 0 < c then
     Classical.choose
       (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
-        (windowBarrierA₀_C11Q2 P₀ g₀) c StandardCap.transitionEnd Cderiv
-        (windowBarrierA₀_spec_C11Q2 P₀ g₀).1 hc le_rfl)
+        (windowBarrierA₀ P₀ g₀) c StandardCap.transitionEnd Cderiv
+        (windowBarrierA₀_spec P₀ g₀).1 hc le_rfl)
   else fun _ _ _ _ _ => (0, 0, 0, 0)
 
-def ureBlockD_C11Q3 (A : ℝ) : ℝ :=
+def ureBlockD (A : ℝ) : ℝ :=
   DifferentialGeometry.RicciFlow.Surgery.preparedSpatialPhysicalActionFactor (max A 1) + Real.exp (9 / 2) + 4
 
-def ureBlockKappa_C11Q3 (A : ℝ) : ℝ :=
+def ureBlockKappa (A : ℝ) : ℝ :=
   (max A 1)⁻¹ * Real.exp (-57) / (512 * (100 : ℝ) ^ 3)
 
-theorem ureBlockKappa_pos_C11Q3 (A : ℝ) : 0 < ureBlockKappa_C11Q3 A := by
+theorem ureBlockKappa_pos (A : ℝ) : 0 < ureBlockKappa A := by
   have h : 0 < max A 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  unfold ureBlockKappa_C11Q3
+  unfold ureBlockKappa
   positivity
 
-theorem sqrt_three_quarters_mul_C11Q3 (r : ℝ) :
+theorem sqrt_three_quarters_mul (r : ℝ) :
     Real.sqrt (3 / 4) * r = Real.sqrt 3 * r / 2 := by
   have h4 : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
@@ -48,7 +49,7 @@ theorem sqrt_three_quarters_mul_C11Q3 (r : ℝ) :
 theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
-    {Bf : ℝ} (hBf : ScalarFloor_C11Q R Bf) (Cderiv : ℝ≥0)
+    {Bf : ℝ} (hBf : ScalarFloor R Bf) (Cderiv : ℝ≥0)
     (t : Icc (0 : ℝ) R.toHistory.horizon) (p x : (R.toHistory.stageAt t).Carrier) {r A : ℝ}
     (hA : 0 < A) (hT : 2 * r ^ 2 < (t : ℝ))
     (hseed : hasSmallParabolicCurvature R.toHistory t p r)
@@ -64,14 +65,14 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
       (seedTrace.point (R.toHistory.activeStage s₁) (R.toHistory.activeStage_mono hbs₁)
         (R.toHistory.activeStage_mono hs₁t)) (r / 10))
     (hlow : IsLowActionEndpoint_C11Q R Bf t s₁ x
-      (weightedMinLengthConst_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A) q₁) :
+      (weightedMinLengthConst (fun A => cutoffBarrierConst (max A 1)) A) q₁) :
     ∀ (a : Icc (0 : ℝ) R.toHistory.horizon), a = projIcc 0 R.toHistory.horizon
       R.toHistory.horizon_nonneg ((t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2) →
     ∀ (_has : b ≤ a) (_hat : a ≤ t),
     ∀ (nodeA nodeE nodeR nodeQ nodeRho : Fin R.toHistory.eventCount → ℝ),
       (∀ (i : Fin R.toHistory.eventCount) (_hf : R.toHistory.activeStage a ≤ i.castSucc)
         (_hl : i.succ ≤ R.toHistory.activeStage t),
-        let req := ureRequest_C11Q3 P g params.recenterConstant Cderiv
+        let req := ureRequest P g params.recenterConstant Cderiv
           (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
         0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i ∧
         Real.sqrt 3 * r / 2 ≤ nodeE i ∧
@@ -94,39 +95,39 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
             S.neck.scale = ((records i).static b).neck.scale)) →
       (∀ (i : Fin R.toHistory.eventCount), R.toHistory.activeStage a ≤ i.castSucc →
         i.succ ≤ R.toHistory.activeStage t →
-        ureBlockD_C11Q3 A * r ≤ nodeA i) →
+        ureBlockD A * r ≤ nodeA i) →
       ∃ U : Set
-          (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t (Real.sqrt (3 / 4) * r)))).Carrier,
+          (R.stage (R.toHistory.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier,
         IsOpen U ∧
-        ENNReal.ofReal (ureBlockKappa_C11Q3 A * (Real.sqrt (3 / 4) * r) ^ 3) ≤
+        ENNReal.ofReal (ureBlockKappa A * (Real.sqrt (3 / 4) * r) ^ 3) ≤
           riemannianVolumeMeasure ThreeModel
             (R.stage (R.toHistory.activeStage
-              (clockSlice_C11Q R t (Real.sqrt (3 / 4) * r)))).Carrier
+              (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier
             (R.toHistory.stageMetric
-              (R.toHistory.activeStage (clockSlice_C11Q R t (Real.sqrt (3 / 4) * r)))
+              (R.toHistory.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))
               ((t : ℝ) - (Real.sqrt (3 / 4) * r) ^ 2)) U ∧
         ∀ y ∈ U,
-          IsLowActionEndpoint_C11Q R Bf t (clockSlice_C11Q R t (Real.sqrt (3 / 4) * r)) x
-            (ureBlockD_C11Q3 A) y := by
+          IsLowActionEndpoint_C11Q R Bf t (clockSlice R t (Real.sqrt (3 / 4) * r)) x
+            (ureBlockD A) y := by
   intro a ha has hat nodeA nodeE nodeR nodeQ nodeRho hdata hbud
   subst ha
   have hr : 0 < r := hseed.1
   have hs2 : 0 < Real.sqrt 2 := by positivity
   have hA' : 1 ≤ max A 1 := le_max_right _ _
   have hA'pos : 0 < max A 1 := lt_of_lt_of_le one_pos hA'
-  obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec_C11Q2 P g
-  set a₀ := windowBarrierA₀_C11Q2 P g with ha₀def
+  obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P g
+  set a₀ := windowBarrierA₀ P g with ha₀def
   have hstart := hinit R.toHistory identification
-  have hfloor := scalarFloor_min_C11Q2 R ha₀ hBf records hstart.1 hstart.2
+  have hfloor := scalarFloor_min R ha₀ hBf records hstart.1 hstart.2
   have hc : 0 < params.recenterConstant :=
     lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four
   have hspec := Classical.choose_spec
     (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
       a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ hc le_rfl)
-  have hreq : ureRequest_C11Q3 P g params.recenterConstant Cderiv = Classical.choose
+  have hreq : ureRequest P g params.recenterConstant Cderiv = Classical.choose
       (exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
         a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ hc le_rfl) := by
-    unfold ureRequest_C11Q3
+    unfold ureRequest
     rw [dite_eq_left hc]
   rw [← hreq] at hspec
   have hvol' : ENNReal.ofReal ((max A 1)⁻¹ * r ^ 3) ≤
@@ -139,15 +140,15 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
       rw [div_pow, Real.sq_sqrt (by norm_num)]; ring]
     exact Real.sqrt_sq (div_pos hr hs2).le
   obtain ⟨⟨hle₁, -⟩, hcost₁⟩ := hlow
-  unfold sliceCost_C11Q at hcost₁
+  unfold sliceCost at hcost₁
   rw [dite_eq_left hle₁, hv₁] at hcost₁
   rw [ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor _ _ hle₁ _
     (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))] at hcost₁
-  set E : ℝ := Real.exp (cutoffBarrierConst_C11Q3 (max A 1) / 2 + 32 / Real.sqrt 2) with hE
+  set E : ℝ := Real.exp (cutoffBarrierConst (max A 1) / 2 + 32 / Real.sqrt 2) with hE
   have hEpos : 0 < E := Real.exp_pos _
-  have hconst : 2 * weightedMinLengthConst_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A *
+  have hconst : 2 * weightedMinLengthConst (fun A => cutoffBarrierConst (max A 1)) A *
       (r / Real.sqrt 2) = (E - 1) * r := by
-    rw [weightedMinLengthConst_C11Q2, ← hE]
+    rw [weightedMinLengthConst, ← hE]
     field_simp
     rw [Real.sq_sqrt (by norm_num)]
     ring
@@ -177,28 +178,28 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
       exact not_top_lt hlt
   have hURE := ObservedHistory.exists_uniform_regular_endpoint_block_of_half_clock_action
     a₀ params.recenterConstant StandardCap.transitionEnd Cderiv ha₀ le_rfl
-    (ureRequest_C11Q3 P g params.recenterConstant Cderiv) hspec.2.1 R.toHistory params records
+    (ureRequest P g params.recenterConstant Cderiv) hspec.2.1 R.toHistory params records
     le_rfl hstart.1 hstart.2 t p x r (max A 1) hA' hT hseed hvol' b hbt hb seedTrace s₁ hbs₁
     hs₁t hs₁ q₁ hq₁ actionHalf hActionHalf hBudget has hat nodeA nodeE nodeR nodeQ nodeRho
     hdata hbud
   obtain ⟨U, -, hUopen, -, -, hv, hvt, -, hvolU, hU⟩ := hURE
-  have hw : Real.sqrt (3 / 4) * r = Real.sqrt 3 * r / 2 := sqrt_three_quarters_mul_C11Q3 r
+  have hw : Real.sqrt (3 / 4) * r = Real.sqrt 3 * r / 2 := sqrt_three_quarters_mul r
   rw [hw]
-  have hsv : Real.sqrt ((t : ℝ) - (clockSlice_C11Q R t (Real.sqrt 3 * r / 2) : ℝ)) =
+  have hsv : Real.sqrt ((t : ℝ) - (clockSlice R t (Real.sqrt 3 * r / 2) : ℝ)) =
       Real.sqrt 3 * r / 2 := by
-    rw [clockSlice_val_C11Q R t (by linarith),
+    rw [clockSlice_val R t (by linarith),
       show (t : ℝ) - ((t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2) = (Real.sqrt 3 * r / 2) ^ 2 by ring,
       Real.sqrt_sq hv.le]
   refine ⟨U, hUopen, hvolU, ?_⟩
   intro y hy
   obtain ⟨hyE, hyc⟩ := hU y hy
-  have hle : R.toHistory.activeStage (clockSlice_C11Q R t (Real.sqrt 3 * r / 2)) ≤
+  have hle : R.toHistory.activeStage (clockSlice R t (Real.sqrt 3 * r / 2)) ≤
       R.toHistory.activeStage t := R.toHistory.activeStage_mono hat
   refine ⟨⟨hle, ?_⟩, ?_⟩
   · rw [hsv, ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le hfloor _ _ hle
       _ (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))]
     exact hyE
-  · unfold sliceCost_C11Q
+  · unfold sliceCost
     rw [dite_eq_left hle, hsv, ObservedHistory.regularizedCost_eq_of_scalar_lower_bound_le hfloor
       _ _ hle _ (min_le_left Bf (3 / a₀)) (min_le_right Bf (3 / a₀))]
     exact hyc

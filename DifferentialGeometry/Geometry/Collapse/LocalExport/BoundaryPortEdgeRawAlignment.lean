@@ -77,7 +77,7 @@ theorem exists_edge_split_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ �
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq_KC2 hcen' C.split
+  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, fun x => ?_⟩
   rw [hraw, hf]
   rfl
@@ -92,7 +92,7 @@ theorem egpRaw_center_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b 
   · unfold egpRaw_BAUGP
     rw [dite_eq_right hj]
 
-theorem egp03_self_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x : X) :
+theorem self (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x : X) :
     ρ i / ρ i * egpRaw_BAUGP F i x - 1 * egpRaw_BAUGP F i x - ρ i / ρ i * egpRaw_BAUGP F i i = 0 := by
   rw [div_self (hρ i).ne', egpRaw_center_BAUGP]
   ring
@@ -111,7 +111,7 @@ theorem egp03_reference_tests_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ �
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2_BAUGP F hi
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests_SGP X Y
+  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
       x ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace i r := by
@@ -127,7 +127,7 @@ end Actual
 
 section Row
 
-theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem raw_alignment_edge {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -138,20 +138,20 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
         (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → ∀ i ∈ L.edgeB.centres,
-          (∀ j ∈ egpEdgeList_BAUGP L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * egpRaw_BAUGP L.edgeB j x - a * egpRaw_BAUGP L.edgeB i x -
                 ρ j / ρ i * egpRaw_BAUGP L.edgeB j i| < E) ∧
-          (∀ j ∈ egpSlimList_BAUGP L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ slimComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * sgpRaw_BAUGP L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
-                ρ j / ρ i * sgpRaw_BAUGP L.slim j i| < E) := by
+              |ρ j / ρ i * slimRaw L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
+                ρ j / ρ i * slimRaw L.slim j i| < E) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   set H : ℝ := 600 * Δ with hH
   set t : ℝ := min (E / 100) (1 / (2 * (H + 1))) with ht
-  obtain ⟨ht0, ht1, ha, ha2, htE⟩ := egp03_parameters_KC2 hΔ hE hH ht
+  obtain ⟨ht0, ht1, ha, ha2, htE⟩ := rawAlignment_parameters hΔ hE hH ht
   obtain ⟨σ, hσ, hσ1, hprop⟩ :=
-    exists_sign_raw_alignment_real_complete_BCG1 ht0 ht1 hβ₂ (by linarith only [hβ₂1]) ha ha2
+    exists_sign_raw_alignment_real_complete ht0 ht1 hβ₂ (by linarith only [hβ₂1]) ha ha2
   obtain ⟨η, hη, hal⟩ := hprop (1000000 * Δ) (by positivity)
   have hH1 : 0 < 1 / (2 * (H + 1)) := by positivity
   refine ⟨σ⁻¹, min η (min (σ / 3) (min (1 / (2 * (H + 1))) (1 / 10000000))), inv_pos.mpr hσ,
@@ -173,7 +173,7 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hsec := L.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i
-    (L.edgeB_centre_mem_U₁_BCNT hΔ0 hi)
+    (L.edgeB_centre_mem_U₁ hΔ0 hi)
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 β₂ :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s β₂ (L.edgeB.strong i hi) hb6 hs hβ₂1
@@ -184,11 +184,10 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
+    have h14 := (L.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hΔ0, hρ j]
     obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by
@@ -200,11 +199,10 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     have hmain := hlin x hx
     rw [hψx, hφx, hφx] at hmain
     linarith only [hmain, htE]
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have hsl1 : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
+    have hsl1 : tsupport (L.slim.cutoff j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
       rw [show (910000 * Δ) * ρ j = 91 / 100 * (10 ^ 6 * Δ) * ρ j by ring]
-      exact L.slim.tsupport_cutoff_subset_BCNT j
+      exact L.slim.tsupport_cutoff_subset j
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, -⟩ := support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ)
@@ -219,12 +217,12 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     refine ⟨a, ha1, fun x hx => ?_⟩
     have hmain := hlin x hx
     rw [hψx] at hmain
-    rw [sgpRaw_of_mem_BAUGP L.slim hjc, sgpRaw_of_mem_BAUGP L.slim hjc]
+    rw [slim_raw_of_mem L.slim hjc, slim_raw_of_mem L.slim hjc]
     exact lt_of_le_of_lt hmain (by linarith only [htE])
 
 end Row
 
-theorem egp03_increment_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -235,15 +233,15 @@ theorem egp03_increment_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → ∀ i ∈ L.edgeB.centres,
-          (∀ j ∈ egpEdgeList_BAUGP L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i), ∀ y ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * (egpRaw_BAUGP L.edgeB j x - egpRaw_BAUGP L.edgeB j y) -
                 a * (egpRaw_BAUGP L.edgeB i x - egpRaw_BAUGP L.edgeB i y)| < 2 * E) ∧
-          (∀ j ∈ egpSlimList_BAUGP L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ slimComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i), ∀ y ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * (sgpRaw_BAUGP L.slim j x - sgpRaw_BAUGP L.slim j y) -
+              |ρ j / ρ i * (slimRaw L.slim j x - slimRaw L.slim j y) -
                 a * (egpRaw_BAUGP L.edgeB i x - egpRaw_BAUGP L.edgeB i y)| < 2 * E) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := egp03_row_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := raw_alignment_edge hΔ hβ₂ hβ₂1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ L hb hs hβ1 hLmax hΛ hLΛ
     hμ hτ i hi
@@ -251,9 +249,9 @@ theorem egp03_increment_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
     hΛ hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine_KC2 (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
   · obtain ⟨a, ha, hER⟩ := hsl j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine_KC2 (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
 
 theorem egp03_self_increment_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -261,8 +259,8 @@ theorem egp03_self_increment_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
     {U₁ U₂ : Set X} (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x y : X) :
     |ρ i / ρ i * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) - 1 * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y)| = 0 := by
-  have hx := egp03_self_BAUGP F i x
-  have hy := egp03_self_BAUGP F i y
+  have hx := self F i x
+  have hy := self F i y
   have hsplit : ρ i / ρ i * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) - 1 * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) =
       (ρ i / ρ i * egpRaw_BAUGP F i x - 1 * egpRaw_BAUGP F i x - ρ i / ρ i * egpRaw_BAUGP F i i) -
         (ρ i / ρ i * egpRaw_BAUGP F i y - 1 * egpRaw_BAUGP F i y - ρ i / ρ i * egpRaw_BAUGP F i i) := by ring

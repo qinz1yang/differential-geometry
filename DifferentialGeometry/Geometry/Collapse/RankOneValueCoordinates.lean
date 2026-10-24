@@ -102,7 +102,7 @@ private theorem scaled_smoothed_anchor_coordinate
       _ < ε * dist x q + τ * L := add_lt_add_of_le_of_lt (hφanchor x) (hvalue x hx)
   · intro x hx z hz hxz w hw hwz
     have hx2 : x ∈ Metric.ball q (2 * L) :=
-      Metric.ball_subset_ball (by linarith) hx
+      _root_.Metric.ball_subset_ball (by linarith) hx
     have hxO : x ∈ O := hCO (Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx).le)
     have hFx := (hFO x hxO).contMDiffAt (hO.mem_nhds hxO)
     have hxY : 0 < Metric.infDist x ({a} : Set M) :=
@@ -206,9 +206,9 @@ theorem exists_rankOne_coordinate_value_tolerance {L T e σ : ℝ} (hL : 0 < L)
   obtain ⟨φ, O, hO, hCO, hφ, hφp, hφl, hφvalue, hφtest⟩ :=
     scaled_smoothed_anchor_coordinate g hEnorm α hL hε hτε haway hvalue hangle htest
   have hballR : Metric.ball p L ⊆ Metric.ball p (R * L) :=
-    Metric.ball_subset_ball (by rw [hRL]; linarith)
+    _root_.Metric.ball_subset_ball (by rw [hRL]; linarith)
   have hballT : Metric.ball p T ⊆ Metric.ball p (R * L) :=
-    Metric.ball_subset_ball (by rw [hRL]; linarith)
+    _root_.Metric.ball_subset_ball (by rw [hRL]; linarith)
   have hτL : τ * L ≤ ε * L / 8 := by dsimp [τ]; nlinarith
   have hφrad (x : M) : |φ x| ≤ (1 + ε) * dist x p := by
     have hl := hφl.dist_le_mul x p

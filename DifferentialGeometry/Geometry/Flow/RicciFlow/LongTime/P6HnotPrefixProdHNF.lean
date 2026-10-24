@@ -17,7 +17,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem hnotK_seq_a0_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hnotK_seq_a0 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -57,8 +57,8 @@ theorem hnotK_seq_a0_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ct₀, hCt₀, hDt⟩ := capWindow_trace_localDt_P6HN.{u}
-  obtain ⟨Cs, hCs, hWit⟩ := capWindow_trace_spatialWitness_P6HN.{u} hε hε'
+  obtain ⟨Ct₀, hCt₀, hDt⟩ := capWindow_trace_localDt.{u}
+  obtain ⟨Cs, hCs, hWit⟩ := capWindow_trace_spatialWitness.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C θ hθ => ?_⟩
   have hΘ0 : ∀ n, 0 < max (θ n) (1 / 2) := fun n =>
     lt_of_lt_of_le (by norm_num) (le_max_right _ _)
@@ -95,12 +95,12 @@ theorem hnotK_seq_a0_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) (hjt n).le (htj n)
   apply hsel n
-  refine ⟨(K n).spatialWitness_stage_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
+  refine ⟨(K n).spatialWitness_stage_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
     hW, fun _ _ => ?_⟩
-  exact (K n).stageDerivative_at_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
+  exact (K n).stageDerivative_at_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
     (hD.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _)))
 
-theorem hnot_prefix_J10_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hnot_prefix {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧ ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n) ∧ (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧
@@ -127,37 +127,37 @@ theorem hnot_prefix_J10_HNF {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}, (∀ n, HEq (y n) (yG n)) →
       (∀ n, ¬ (K n).toHistory.HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
     ∃ N : ℕ, ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
-      (hi : raiseT0_HNF K T₀ N n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
+      (hi : raiseT0 K T₀ N n ≤ ((K n).prefixAt (j n).castSucc).time i.succ)
       (hl : i.succ ≤ Fin.last ((K n).prefixAt (j n).castSucc).eventCount)
       (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (p n).modelRadius),
-      A.point i.succ le_rfl hl = (((K n).prefixLateRecords_P6N (j n).castSucc
-          (raiseRecords_HNF N recordsK n) i hi).static b).window x ∧
+      A.point i.succ le_rfl hl = (((K n).prefixLateRecords (j n).castSucc
+          (raiseRecords N recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
         (σ n : ℝ) - ((K n).prefixAt (j n).castSucc).time i.succ ≤ (1 - 1 / ((n : ℝ) + 2)) *
-          ((((K n).prefixLateRecords_P6N (j n).castSucc
-            (raiseRecords_HNF N recordsK n) i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := hnotK_seq_a0_HNF.{u} hε hε'
+          ((((K n).prefixLateRecords (j n).castSucc
+            (raiseRecords N recordsK n) i hi).static b).neck.scale)⁻¹ := by
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hRn, hζ, hδ, h⟩ :=
-    hall C (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) thetaCap_lt_one_HNF
+    hall C (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) thetaCap_lt_one
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hRn, hζ, hδ, ?_⟩
   intro C1' C2' Ctime' hC1 hC2 hCt K j σ hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF
     hacc hrad hord hQ hslab hbirth y yG hyG hsel
-  obtain ⟨N, hN⟩ := forall_raise_of_eventually_HNF (K := K) (T₀ := T₀)
+  obtain ⟨N, hN⟩ := forall_raise_of_eventually (K := K) (T₀ := T₀)
     (fun n i hi => ∀ b, Q n ≤ Cb n * ((recordsK n i hi).static b).neck.scale ∧
       1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale) hbirth
   refine ⟨N, ?_⟩
-  have hnotK := h (T₀ := raiseT0_HNF K T₀ N) (recordsK := raiseRecords_HNF N recordsK) hC1 hC2
+  have hnotK := h (T₀ := raiseT0 K T₀ N) (recordsK := raiseRecords N recordsK) hC1 hC2
     hCt σ hjt htj recordsF hHI (fun n i hi b => hcanK n i _ b)
-    (fun n i hi => hδF n i ((le_raiseT0_HNF K T₀ N n).trans hi)) hacc hrad hord hQ
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab n) le_rfl).1)
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab n) (htj n).le).2)
+    (fun n i hi => hδF n i ((le_raiseT0 K T₀ N n).trans hi)) hacc hrad hord hQ
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab n) le_rfl).1)
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab n) (htj n).le).2)
     (fun n i hi b _ _ => (hN n i hi b).1) (fun n i hi b _ _ => (hN n i hi b).2) y hyG hsel
-  exact hnot_prefix_of_hnotK_HNF (t := fun n => (σ n : ℝ)) (θ := fun n => 1 - 1 / ((n : ℝ) + 2))
-    (D := fun n => (n : ℝ) + 1) j (raiseRecords_HNF N recordsK) yG (fun _ => le_rfl)
+  exact hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ)) (θ := fun n => 1 - 1 / ((n : ℝ) + 2))
+    (D := fun n => (n : ℝ) + 1) j (raiseRecords N recordsK) yG (fun _ => le_rfl)
     (fun _ => le_rfl) hnotK
 
 end RetainedCoreHistory

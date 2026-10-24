@@ -49,14 +49,14 @@ theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
               ∀ p, D p ∈ (B n).component j ↔ p.2.1 = 1) ∧
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
         ∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) := by
-  obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled_INST.{0} K
-  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound_INST.{0}
-  obtain ⟨R, hR, _, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor_INST.{0}
-  obtain ⟨D, hD, hdiam⟩ := exists_standardCuspTorus_diameter_INST
+  obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled.{0} K
+  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{0}
+  obtain ⟨R, hR, _, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor.{0}
+  obtain ⟨D, hD, hdiam⟩ := exists_standardCuspTorus_diameter
   refine ⟨A, hA, fun δ₀ hδ₀ => ?_⟩
   have hd (n : ℕ) : 0 < boundaryCounterexampleRatio δ₀ (n + 1) :=
     boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)
-  have hscale (n : ℕ) := exists_doubleCuspStandingScale_INST hD hV hR (hd n)
+  have hscale (n : ℕ) := exists_doubleCuspStandingScale hD hV hR (hd n)
   choose a ha ha1 haD haV using hscale
   refine ⟨fun _ => annulusCircleCarrier.{0}, fun _ => connectedSpace_productSet (Or.inl rfl),
     fun n => doubleCuspMetric.{0} (a n) (ha n),
@@ -64,7 +64,7 @@ theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
       (boundaryCounterexampleRatio δ₀ (n + 1)) (haD n), fun _ => rfl,
     fun n => doubleCusp_product_alternative_INST2 _ rfl (fun _ => rfl), fun n => ?_,
     fun n => hctrl (a n) (ha n) (ha1 n) _ (hd n)⟩
-  exact boundaryVolumeCollapsed_of_floor_INST annulusCircleCarrier.{0}
+  exact boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{0}
     (doubleCuspMetric.{0} (a n) (ha n)) (hd n) hR (hfloor (a n) (ha n))
     ((hvol (a n) (ha n)).trans (ENNReal.ofReal_le_ofReal (haV n)))
 

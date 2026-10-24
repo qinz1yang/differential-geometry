@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGradient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityIntegrability
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

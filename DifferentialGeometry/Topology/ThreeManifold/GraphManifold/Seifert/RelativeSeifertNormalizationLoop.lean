@@ -108,7 +108,7 @@ theorem exists_loopDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
       ⋃ p, PairedBallGluing.flagMap N ep ch p '' ball (0 : E3) 1 := by
     intro h
     obtain ⟨p, z, hz, hzx⟩ := mem_iUnion.mp h
-    refine flagMap_ne_core E y hcoreA p (closedBall_subset_closedBall (by norm_num)
+    refine flagMap_ne_core E y hcoreA p (_root_.Metric.closedBall_subset_closedBall (by norm_num)
       (ball_subset_closedBall hz)) ?_
     rw [hzx, hxc]
   let xp : PairedBallGluing.PuncturedFactor N ep ch (ep a false) := ⟨xc, hpf⟩

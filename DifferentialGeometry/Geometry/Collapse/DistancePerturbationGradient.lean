@@ -69,7 +69,7 @@ theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
     have hinner : g.inner q (gradFun g F q) u ≤ -(1 - ε) := by
       have h := inner_gradientFun g F q u
       exact h.trans_le hD
-    have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g q (gradFun g F q) u
+    have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g q (gradFun g F q) u
     rw [hu, mul_one] at hcs
     rcases le_or_gt (1 - ε) 0 with hneg | hpos
     · exact hneg.trans (Real.sqrt_nonneg _)

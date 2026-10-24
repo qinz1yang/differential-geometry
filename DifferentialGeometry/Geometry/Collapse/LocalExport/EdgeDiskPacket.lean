@@ -30,7 +30,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_packet_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclidean_three_packet : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 section Packet

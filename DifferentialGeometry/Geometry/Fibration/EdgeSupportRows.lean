@@ -13,7 +13,7 @@ open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem fc18_edge_support_kernel {Y : Type*} [PseudoMetricSpace Y]
+theorem edge_support_kernel {Y : Type*} [PseudoMetricSpace Y]
     {Q : Y → WithLp 2 (ℝ × ℝ)} {η : Y → ℝ} {A : Set Y} {p : Y} {Δ δ : ℝ} (hΔ : 0 < Δ)
     (hδ : δ ≤ Δ / 100) (hQp : Q p = 0) (hQnn : ∀ x, 0 ≤ (Q x).snd)
     (hQdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -144,7 +144,7 @@ theorem EdgeFamily.mem_of_cutoff_ne_zero
     rw [le_div_iff₀ hΔ]
     linarith
 
-theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem edge_support_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
     (hend : Λ < s' / (100000000 * Δ ^ 2))
@@ -207,7 +207,7 @@ theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
     have hne : (closure {y : X | @isEdgePoint.{u, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}).Nonempty := ⟨j, hpE⟩
     obtain ⟨z, hz, hxz⟩ := (infDist_lt_iff hne).mp hinf
-    have hk := @fc18_edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace
+    have hk := @edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace
       Q (L.edge.coord j) (closure {y : X | @isEdgePoint.{u, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}) j Δ (τ * Δ) hΔ0
       (by nlinarith) h0 hnn hdist (fun z hz => hlow' z hz.1 hz.2) (fun x hx => hlink x hx) x
@@ -221,7 +221,7 @@ theorem fc18_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   have := mul_pos hΔ0 hrj
   nlinarith
 
-theorem fc12_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
     (hend : Λ < s' / (100000000 * Δ ^ 2))
@@ -238,7 +238,7 @@ theorem fc12_edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
             ball j ((14 * Δ + 4 * R) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
             ∀ x ∈ ball p (R * ρ p), (ball j (100 * Δ * ρ j))ᶜ.Nonempty →
               (100 * Δ - 14 * Δ - 4 * R) * ρ j ≤ infDist x (ball j (100 * Δ * ρ j))ᶜ) := by
-  obtain ⟨Q, h0, -, -, -, hsupp⟩ := fc18_edge_row L hΛ hj hΔ hτ hτsmall hscale hend hb'domain
+  obtain ⟨Q, h0, -, -, -, hsupp⟩ := edge_support_row L hΛ hj hΔ hτ hτsmall hscale hend hb'domain
     hs'domain hb'error hs'error hsb' hss' hbs hΔΛ hμ
   refine ⟨Q, h0, fun hlink p R hR hbudget hgap hmeet => ?_⟩
   have hS := (hsupp hlink).1

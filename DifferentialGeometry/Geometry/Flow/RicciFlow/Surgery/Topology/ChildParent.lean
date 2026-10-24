@@ -11,6 +11,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

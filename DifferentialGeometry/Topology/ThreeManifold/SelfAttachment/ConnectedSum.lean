@@ -35,17 +35,17 @@ theorem exists_smoothSelfAttachment_orientedDiffeomorph :
     intro x hx h
     rcases h with h | h
     · exact Set.disjoint_left.mp hec ⟨x, hx, rfl⟩
-        (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
     · exact Set.disjoint_left.mp hed ⟨x, hx, rfl⟩
-        (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
   obtain ⟨eQ, heQcore⟩ := s₀.exists_orientedBallChart_core e heavoid
   let eP := eQ.map F₀
   have heQ (x : E3) (_hx : x ∈ Metric.closedBall (0 : E3) 2) : F₀.val (eQ.chart x) = eP.chart x := rfl
   let m := orientedBallChart M
   obtain ⟨cS, dS, hcS, hdS, hcdS⟩ := ConnectedSumQuotient.exists_orientedBallChart_pair_inr
     m e boundaryAttachment c d
-    (hec.symm.mono_right (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))))
-    (hed.symm.mono_right (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)))) hcd
+    (hec.symm.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))))
+    (hed.symm.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)))) hcd
   let S := (smoothConnectedSum M standardThreeSphere m e boundaryAttachment).toConnectedClosedOrientedManifold
   obtain ⟨U⟩ := nonempty_orientedDiffeomorph_smoothConnectedSum_sphere_right M m e
   let cM := cS.map U

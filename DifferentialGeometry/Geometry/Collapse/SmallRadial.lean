@@ -23,7 +23,6 @@ theorem smallModel_radial_spec_back
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
         {x : S.Carrier | lo ≤ dist x center ∧ dist x center ≤ hi} ⊆ O ∧
-
         ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ radial O) ∧
       (∀ x, |radial x - Metric.infDist x {center}| < e) ∧
       (∀ x, x ∉ {x : S.Carrier | 1 / 20 < dist x center ∧ dist x center < 20} →
@@ -107,7 +106,6 @@ theorem smallModel_radial_spec_back
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
         {x : S.Carrier | lo ≤ dist x center ∧ dist x center ≤ hi} ⊆ O ∧
-
         ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ radial O) ∧
       (∀ x, |radial x - Metric.infDist x {center}| < e) ∧
       (∀ x, x ∉ {x : S.Carrier | 1 / 20 < dist x center ∧ dist x center < 20} →

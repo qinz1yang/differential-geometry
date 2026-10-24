@@ -101,7 +101,7 @@ theorem exists_carrierSurgeryOrientation_of_openCover
         ((o i).orientation x) = O.orientation ((e i) x) := by
   classical
   let s (i : ι) := smoothOrientationOfManifoldOrientation (I i)
-    (OrientationAssembly.reindexManifoldOrientation (I i) (finCongr (o i).dimension_eq.symm)
+    (ConnectedSum.SeamOrientation.reindexManifoldOrientation (I i) (finCongr (o i).dimension_eq.symm)
       (o i))
   let U (i : ι) : Opens Q := ⟨(e i).target, (e i).open_target⟩
   let a (i : ι) : SmoothOrientation J (U i) :=
@@ -145,7 +145,7 @@ theorem exists_carrierSurgeryOrientation_of_openCover
     exact hs
   let S := glueSmoothOrientations J U a hcover heq
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation J S
-  refine ⟨OrientationAssembly.reindexManifoldOrientation J (finCongr hdim) O, ?_⟩
+  refine ⟨ConnectedSum.SeamOrientation.reindexManifoldOrientation J (finCongr hdim) O, ?_⟩
   intro i x hx
   have htarget := (e i).toOpenPartialHomeomorph.map_source hx
   have hs : tangentOrientationEquiv (carrierSurgeryPatchTangentEquiv (e i) hx)

@@ -16,7 +16,7 @@ theorem norm_sphMoeb_eq_sqrt (b w : ℂ) : ‖sphMoeb b w‖ =
     Real.sqrt_sq (div_nonneg (norm_nonneg _) (norm_nonneg _))]
 
 theorem norm_mul_exp_I_sph (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
-  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem re_conj_mul_rot_sph (b ζ : ℂ) (t : ℝ) : (conj b * (ζ * exp ((t : ℂ) * I))).re =
     (conj b * ζ).re * Real.cos t - (conj b * ζ).im * Real.sin t := by

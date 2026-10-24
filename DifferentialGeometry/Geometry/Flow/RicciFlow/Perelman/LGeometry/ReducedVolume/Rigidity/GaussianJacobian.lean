@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

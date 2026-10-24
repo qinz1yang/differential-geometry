@@ -83,7 +83,7 @@ theorem eventually_open_ball_sublevel_type {m : ℕ} (hdim : Module.finrank ℝ 
     rw [Metric.mem_ball, dist_comm]
     linarith [h.1]
   have hDU : {x | ζ x ≤ 1} ⊆ U := fun x hx =>
-    hbuffer (Metric.closedBall_subset_closedBall (by norm_num : (2 : ℝ) ≤ 10)
+    hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num : (2 : ℝ) ≤ 10)
       (Metric.ball_subset_closedBall (hD2 hx)))
   refine ⟨T₁, hT₁, ?_⟩
   filter_upwards [hM, hη] with i hi hηi ρ hρ ρ' hρ'

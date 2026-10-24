@@ -180,16 +180,21 @@ lemma chartE_section_repr_contMDiffOn_goodSet
       (fun x : M => chartESectionRepr (I := I) α σ x)
       (chartLeviCivitaGoodSet (I := I) α) := by
   classical
-  set hgood_open : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
+  have hU : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_isOpen (I := I) α
-  intro x hx
-  have hx_base :
-      x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have hσ_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞ (T% σ) x :=
-    hσ.contMDiffAt (hgood_open.mem_nhds hx)
-  have h := (contMDiffAt_section_iff_chartE I α σ (k := (⊤ : ℕ∞)) hx_base).mp hσ_at
-  exact h.contMDiffWithinAt
+  have hsub : chartLeviCivitaGoodSet (I := I) α ⊆
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+    fun _ hx => chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
+  have h := (Bundle.Trivialization.contMDiffOn_section_iff
+    (e := trivializationAt E (TangentSpace I) α) hU hsub).mp hσ
+  change ContMDiffOn I 𝓘(ℝ, E) ∞
+    (fun x : M =>
+      (Bundle.Trivialization.continuousLinearMapAt ℝ
+        (trivializationAt E (TangentSpace I) α) x) (σ x))
+    (chartLeviCivitaGoodSet (I := I) α)
+  refine h.congr fun x hx => ?_
+  exact Bundle.Trivialization.continuousLinearMapAt_apply_of_mem
+    (R := ℝ) (e := trivializationAt E (TangentSpace I) α) (hsub hx) (σ x)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartE_section_repr_basis_component_contMDiffOn

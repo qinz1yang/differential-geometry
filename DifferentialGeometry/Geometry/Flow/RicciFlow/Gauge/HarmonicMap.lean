@@ -59,7 +59,7 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
   let W : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun s =>
     deTurckVF (I := I)
       (Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm) g_bg
-  refine ricci_pullback_DT (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
+  refine ricci_pullback (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
     hRF_deriv ?_ hsymm_joint hgram_RF
   intro x t ht
   refine symm_gauge_velocity (I := I) Ψ_fam W T ?_ hjoint hsymm_joint t ht x

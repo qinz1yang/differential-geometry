@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParametricEquationNaturality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TimeTranslation
+import DifferentialGeometry.Analysis.Calculus.InitialInterval
 
 open private
   ScalarVectorTimeCoefficients.radius
@@ -861,27 +862,8 @@ private theorem exists_common_initial_interval_norm_le
     (hW₁₀ : W₁ 0 = f₀) (hW₂₀ : W₂ 0 = f₀) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ T ∧ ∀ t ∈ Icc 0 δ,
       ‖L (W₁ t - f₀)‖ ≤ r ∧ ‖L (W₂ t - f₀)‖ ≤ r := by
-  let Φ : ℝ × ℝ → F × F := fun p => (L (W₁ p.2 - f₀), L (W₂ p.2 - f₀))
-  have h₁ : ContinuousOn (fun t => L (W₁ t - f₀)) (Icc 0 T) :=
-    L.continuous.comp_continuousOn (hW₁.sub continuousOn_const)
-  have h₂ : ContinuousOn (fun t => L (W₂ t - f₀)) (Icc 0 T) :=
-    L.continuous.comp_continuousOn (hW₂.sub continuousOn_const)
-  have hΦ : ContinuousOn Φ (({0} : Set ℝ) ×ˢ Icc 0 T) :=
-    (h₁.prodMk h₂).comp continuousOn_snd (fun _ hp => hp.2)
-  have hinit : ∀ x ∈ ({0} : Set ℝ),
-      Φ (x, 0) ∈ Metric.ball (0 : F) r ×ˢ Metric.ball (0 : F) r := by
-    intro x hx
-    simp only [Φ, hW₁₀, hW₂₀, sub_self, map_zero, mem_prod,
-      Metric.mem_ball, dist_self]
-    exact ⟨hr, hr⟩
-  obtain ⟨δ, hδ, hδT, hδΦ⟩ := IsCompact.exists_Icc_mapsTo_of_continuousOn
-    isCompact_singleton hT (Metric.isOpen_ball.prod Metric.isOpen_ball) hΦ hinit
-  refine ⟨δ, hδ, by simpa only [sub_zero] using hδT, ?_⟩
-  intro t ht
-  have hp := hδΦ 0 (mem_singleton 0) t (by simpa only [zero_add] using ht)
-  have hb : ‖L (W₁ t - f₀)‖ < r ∧ ‖L (W₂ t - f₀)‖ < r := by
-    simpa only [Φ, mem_prod, Metric.mem_ball, dist_zero_right] using hp
-  exact ⟨hb.1.le, hb.2.le⟩
+  exact DifferentialGeometry.Analysis.exists_pos_forall_mem_Icc_norm_apply_sub_le
+    hT hr L hW₁ hW₂ hW₁₀ hW₂₀
 end
 
 section

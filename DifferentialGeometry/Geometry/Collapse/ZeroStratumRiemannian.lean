@@ -2,6 +2,29 @@ import DifferentialGeometry.Geometry.Comparison.RiemannianFourPointApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffDimension
 import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -104,7 +127,7 @@ theorem exists_zero_stratum_small_core_cover_riemannian (hE : Module.finrank ℝ
   apply (hdata i hi).1 y
   have hsub : riemannianBallOf g i (8 * (21 * r i)) ⊆ riemannianBallOf g i (400 * r i) := by
     rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-    exact ball_subset_ball (by nlinarith)
+    exact _root_.Metric.ball_subset_ball (by nlinarith)
   exact hsub hy
 
 theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0 < β)
@@ -129,7 +152,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0
     apply hsec y
     have hsub : riemannianBallOf g p (8 * 7) ⊆ riemannianBallOf g p 400 := by
       rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-      exact ball_subset_ball (by norm_num)
+      exact _root_.Metric.ball_subset_ball (by norm_num)
     exact hsub hy
   intro δ o
   exact hK M (inducedMetricSpace_segments g)
@@ -181,7 +204,7 @@ theorem exists_selected_model_one_end_parameter_riemannian (hE : Module.finrank 
   apply hsec y
   have hsub : riemannianBallOf g i (8 * (21 * ri)) ⊆ riemannianBallOf g i (400 * ri) := by
     rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-    exact ball_subset_ball (by nlinarith)
+    exact _root_.Metric.ball_subset_ball (by nlinarith)
   exact hsub hy
 
 theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
@@ -236,6 +259,6 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
     intro y hy
     apply hsec y
     rw [← inducedMetricSpace_ball g] at hy ⊢
-    exact ball_subset_ball (by norm_num) hy
+    exact _root_.Metric.ball_subset_ball (by norm_num) hy
 
 end DifferentialGeometry.Geometry.Collapse

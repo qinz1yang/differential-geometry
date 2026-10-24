@@ -16,9 +16,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 omit [FiniteDimensional ℝ Ea] in
 theorem locallyFinite_section34CarrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) :
-    (∀ t : Finset Ea, Section34CarrierSupport 𝒦 t ⊆ U) ∧
+    (∀ t : Finset Ea, CarrierSupport 𝒦 t ⊆ U) ∧
       ∀ x ∈ U, ∃ V ∈ 𝓝 x, {t : Finset Ea | t ∈ 𝒦.complex.faces ∧
-        (Section34CarrierSupport 𝒦 t ∩ V).Nonempty}.Finite := by
+        (CarrierSupport 𝒦 t ∩ V).Nonempty}.Finite := by
   classical
   constructor
   · intro t y hy

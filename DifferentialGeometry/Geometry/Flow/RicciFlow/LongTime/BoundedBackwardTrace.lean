@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem innerJets_or_born_of_dichotomy_C11SP (Rr Rwide θ K0 : ℝ) (hRr : 0 ≤ Rr)
+theorem innerJets_or_born_of_dichotomy (Rr Rwide θ K0 : ℝ) (hRr : 0 ≤ Rr)
     (hRR : Rr < Rwide) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ k, 1 ≤ J k) ∧
       ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier)
@@ -28,7 +28,7 @@ theorem innerJets_or_born_of_dichotomy_C11SP (Rr Rwide θ K0 : ℝ) (hRr : 0 ≤
         ∀ k : ℕ, ∀ z ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y Rr,
           curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) z ≤ J k := by
-  obtain ⟨J, hJ, hin⟩ := exists_inner_jets_of_traced_region_CXSP Rr Rwide θ K0 hRr hRR hθ hK0
+  obtain ⟨J, hJ, hin⟩ := exists_inner_jets_of_traced_region Rr Rwide θ K0 hRr hRR hθ hK0
   refine ⟨J, hJ, ?_⟩
   intro H t y Q hQ a hat ha Born hdich
   by_cases hb : ∃ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) y

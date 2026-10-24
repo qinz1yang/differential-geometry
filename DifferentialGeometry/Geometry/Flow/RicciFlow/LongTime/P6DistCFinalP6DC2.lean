@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdistC_of_traced_final_P6DC2 :
+theorem riemannianEDist_le_add_of_isTracedRegion :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
     let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
@@ -62,17 +62,17 @@ theorem hdistC_of_traced_final_P6DC2 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hR hL hsmallK hclockK hRr a₀ ha₀ hpinK
     q T₀ recordsK hcanK hacc0 hm hDm hwin hlate hsepWK hT₀ φ hφ D T Kc hD hT hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  obtain ⟨ℓ₀, hℓ₀, hℓ₀1, hℓD⟩ := exists_radius_C11G3 (T := T) (Kc := Kc) hD
+  obtain ⟨ℓ₀, hℓ₀, hℓ₀1, hℓD⟩ := exists_radius (T := T) (Kc := Kc) hD
   have hRφ : ∀ᶠ m in atTop, 0 < R (φ m) := hφt.eventually hR
   have htrφ : ∀ᶠ m in atTop, (Kh (φ m)).isTracedRegion (σ (φ m)) (y (φ m))
       (2 * D / Real.sqrt (R (φ m))) (T / R (φ m)) (Kc * R (φ m)) :=
     Filter.eventually_map.mp htr
-  have hscal := ObservedHistory.exists_hscal_of_isTracedRegion_P6E
+  have hscal := ObservedHistory.exists_hscal_of_isTracedRegion
     (Hs := fun m => Kh (φ m)) (s := fun m => σ (φ m)) (y := fun m => y (φ m))
     (aSeed := fun m => aSeed (φ m)) (R := fun m => R (φ m)) hRφ hKc hℓ₀ hℓD htrφ
   have hmain := hC ℓ₀ hℓ₀ hℓ₀1 (fun m => Kh (φ m)) (fun m => Tn (φ m)) (fun m => pT (φ m))
@@ -86,7 +86,7 @@ theorem hdistC_of_traced_final_P6DC2 :
     (fun C hC' => hφt.eventually (hsepWK T hT C hC')) (hφt.eventually (hT₀ T hT))
   exact Filter.eventually_map.mpr hmain
 
-theorem hdistC_final_P6DC2 :
+theorem hdistC :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (t : ℕ → ℝ)
       (_htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -136,13 +136,13 @@ theorem hdistC_final_P6DC2 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_final_P6DC2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := riemannianEDist_le_add_of_isTracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K _t _htl _htK Kh σ y R r L Tn aSeed haT hsT has pT seedTrace _hσt hhalf htime hR hL
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth (haT n) (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by
@@ -178,7 +178,7 @@ theorem hdistC_final_P6DC2 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+theorem riemannianEDist_le_add_of_separation {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
     {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
@@ -228,8 +228,8 @@ theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t :
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_final_P6DC2.{u}
-  obtain ⟨N, hN⟩ := exists_tail_index_P6R2 hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC.{u}
+  obtain ⟨N, hN⟩ := exists_tail_index hε₀ (StandardCap.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]
@@ -249,7 +249,7 @@ theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t :
     have h1 : φ (a + N) < φ (b + N) := hφ (Nat.add_lt_add_right hab N)
     have h2 : a + N ≤ φ (a + N) := hφ.id_le (a + N)
     exact Nat.sub_lt_sub_right ((Nat.le_add_left N a).trans h2) h1
-  have htr' := (eventually_map_shift_P6CD N hφ).1 htr
+  have htr' := (eventually_map_shift N hφ).1 htr
   have key := hC (fun m => K (m + N)) (fun m => t (m + N)) (fun m => htl (m + N))
     (fun m => htK (m + N)) (fun m => σ (m + N)) (fun m => y (m + N))
     (fun m => R (m + N)) (fun m => r (m + N)) (fun m => L (m + N) / 4) (fun m => Tn (m + N))
@@ -262,10 +262,10 @@ theorem hdistC_of_sep_pin_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {t :
     (fun m => recordsK (m + N)) (fun m => hcanK (m + N)) hacc' hord' hrad'
     (fun T' hT' C hC' => (tendsto_add_atTop_nat N).eventually (hsepWK T' hT' C hC'))
     (fun T' _ => (tendsto_add_atTop_nat N).eventually (hT₀ T')) _ hφ' D T Kc hD hT hKc htr'
-  refine (eventually_map_shift_P6CD N hφ).2 ?_
+  refine (eventually_map_shift N hφ).2 ?_
   exact key
 
-theorem sepWK_of_smallAtTn_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem neck_scale_gt_of_nominal_radius_small {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -316,7 +316,7 @@ theorem sepWK_of_smallAtTn_final_P6DC2 {K : ℕ → RetainedCoreHistory.{u}} {T�
     have h3 := sq_nonneg (r n)
     linarith
   have hnom := hsmn i ⟨hti_lo, hti_hi⟩ hi ⟨b.1.1⟩
-  have hS := static_scale_ge_of_recenter_P6CD (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
+  have hS := static_scale_ge_of_recenter (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
   set rn := (recordsK n i hi).nominalRadius ⟨b.1.1⟩
   have hrn : 0 < rn := (recordsK n i hi).nominal_pos _
   set ρ0 := ρn n

@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -50,7 +50,7 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
     rw [le_inv_comm₀ (by linarith only [hH0]) hτ]
     rwa [one_div] at hτH
-  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
+  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete hτ hτ1 hν
     (by linarith only [hν1]) ha ha2
   obtain ⟨η, hη, hk⟩ := hk (36 * Δ) (by positivity)
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
@@ -68,8 +68,8 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s ν (F.edgeB.strong i hi) hb6 hs6 hν1
-  obtain ⟨Yj, mYj, qj, fj, hcj0, hvalj⟩ := F.edgeB.exists_split_BCG1 hj
-  obtain ⟨Yi, mYi, qi, fi, hci0, hvali⟩ := F.edgeB.exists_split_BCG1 hi
+  obtain ⟨Yj, mYj, qj, fj, hcj0, hvalj⟩ := F.edgeB.exists_split hj
+  obtain ⟨Yi, mYi, qi, fi, hci0, hvali⟩ := F.edgeB.exists_split hi
   obtain ⟨a, ha, hlin⟩ := hk X g hmetric ρ hρ i j hsec hno (by linarith) (by linarith)
     hdij.le Yj Yi qj qi hbη h3b hbH fj fi
   refine ⟨a, ha, fun x hx => ?_⟩
@@ -125,7 +125,7 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
       linarith only [hmain, b1, b2, b3]
     _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
-theorem egp04_edgeB_value_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edgeB_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -139,20 +139,20 @@ theorem egp04_edgeB_value_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
       μ * Δ < θ / 100 →
       ∀ (i : X) (hi : i ∈ F.edgeB.centres) (j : X) (hj : j ∈ F.edgeB.centres),
-      (tsupport (F.edgeB.cutoff_BAUGA j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+      (tsupport (F.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
         |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
           (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := egp04_edgeB_value_of_meet_BEC hθ hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value_of_meet hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂ F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ1 hτ hμ i hi j hj hm
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
-  obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ1 hτ hΔΛ hj
+  obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ1 hτ hΔΛ hj
   obtain ⟨y, hy1, hy2⟩ := hm
   have hm' : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-    refine ⟨y, closedBall_subset_closedBall ?_ (hsupp hy1), hy2⟩
+    refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ (hsupp hy1), hy2⟩
     nlinarith only [mul_pos hΔ0 (hρ j)]
   exact h F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ i hi j hj hm'
 
@@ -171,11 +171,11 @@ theorem egp04_edgeB_value_BFRZ {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
       μ * Δ < θ / 100 →
       ∀ (i : X) (hi : i ∈ F.edgeB.centres) (j : X) (hj : j ∈ F.edgeB.centres),
-      (tsupport (F.edgeB.cutoff_BAUGA j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+      (tsupport (F.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
         |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
           (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := egp04_edgeB_value_BEC hθ hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     U₁ U₂ Ue₁ Ue₂ oM F

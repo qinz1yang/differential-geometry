@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.Curvat
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
 import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 
 open DifferentialGeometry.Analysis.Elliptic
 
@@ -102,6 +103,15 @@ theorem exists_secondCovGrad_l2Norm_le_rawConnLap_add_self
   have hsq : nHess ^ 2 ≤ Cg * (nLap ^ 2 + nT ^ 2) := hbound T
   exact le_sqrt_mul_add_of_sq_le Cg nHess nLap nT hCg hnLap_nn hnT_nn hsq
 
+theorem exists_tensorPouSobolevHsNorm_one_le_sum_rawConnLapIter
+    (g : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ T : SmoothCcTensor g 0 2,
+        (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ≤
+          C * ∑ j ∈ Finset.range (1 + 1),
+            ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ :=
+  exists_tensorPouSobolevHsNorm_k_le_sum_rawConnLapIter (I := I) (M := M) g 2 1
+
 theorem exists_tensorPouSobolevHsNorm_one_le_rawConnLap_add_self
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -109,84 +119,10 @@ theorem exists_tensorPouSobolevHsNorm_one_le_rawConnLap_add_self
         (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ≤
           C * (‖SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2 T)‖ +
             ‖SmoothCcTensor.toL2 T‖) := by
-  classical
-  obtain ⟨Cb, hCb, hbridge⟩ :=
-    exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
-      (I := I) (M := M) g 0 2 1
-  obtain ⟨Cg, hCg, hHess⟩ :=
-    exists_secondCovGrad_l2Norm_le_rawConnLap_add_self (I := I) (M := M) g
-  refine ⟨Cb * (1 + Cg + 1), by positivity, fun T => ?_⟩
-  set nLap : ℝ := ‖SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2 T)‖ with hnLap_def
-  set nT : ℝ := ‖SmoothCcTensor.toL2 T‖ with hnT_def
-  have hnLap_nn : 0 ≤ nLap := norm_nonneg _
-  have hnT_nn : 0 ≤ nT := norm_nonneg _
-  have hnLap_eq : nLap =
-      tensorL2Norm (I := I) (M := M) g 0 2 (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun := by
-    rw [hnLap_def, SmoothCcTensor.norm_toL2,
-      tensorL2Norm_toFun_eq_norm (I := I) (M := M) g
-        (rawTensorConnLapSmooth (I := I) g 0 2 T)]
-  have hnT_eq : nT = tensorL2Norm (I := I) (M := M) g 0 2 T.toFun := by
-    rw [hnT_def, SmoothCcTensor.norm_toL2, tensorL2Norm_toFun_eq_norm (I := I) (M := M) g T]
-  set nGrad : ℝ := tensorL2Norm (I := I) (M := M) g 0 (2 + 1)
-    (iteratedCovGrad g 0 2 1 T).toFun with hnGrad_def
-  set nHess : ℝ := tensorL2Norm (I := I) (M := M) g 0 (2 + 1 + 1)
-    (iteratedCovGrad g 0 2 2 T).toFun with hnHess_def
-  have hnGrad_nn : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 (2 + 1) _
-  have hnHess_nn : 0 ≤ nHess := tensorL2Norm_nonneg (I := I) (M := M) g 0 (2 + 1 + 1) _
-  have hsum_eq :
-      (∑ j ∈ Finset.range (2 * 1 + 1),
-        tensorL2Norm (I := I) (M := M) g 0 (2 + j)
-          (iteratedCovGrad g 0 2 j T).toFun) = nT + nGrad + nHess := by
-    have h2 : (2 * 1 + 1 : ℕ) = 3 := by norm_num
-    rw [h2, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one,
-      iteratedCovGrad_zero]
-    rw [show tensorL2Norm (I := I) (M := M) g 0 (2 + 0) T.toFun = nT from by rw [hnT_eq]]
-  have hbridge_T := hbridge T
-  rw [hsum_eq] at hbridge_T
-  have hnGrad_cov : nGrad =
-      tensorL2Norm (I := I) (M := M) g 0 3 (covGrad (I := I) (M := M) g 0 2 T).toFun := by
-    rw [hnGrad_def, iteratedCovGrad_succ, iteratedCovGrad_zero]
-  have hnHess_cov : nHess =
-      tensorL2Norm (I := I) (M := M) g 0 (3 + 1)
-        (covGrad (I := I) (M := M) g 0 3 (covGrad (I := I) (M := M) g 0 2 T)).toFun := by
-    rw [hnHess_def, iteratedCovGrad_succ, iteratedCovGrad_succ, iteratedCovGrad_zero]
-  have horder1 : nGrad ^ 2 ≤
-      tensorL2Norm (I := I) (M := M) g 0 2 (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun *
-        tensorL2Norm (I := I) (M := M) g 0 2 T.toFun := by
-    rw [hnGrad_cov]
-    exact covGrad_l2NormSq_le_rawConnLap_mul_self (I := I) (M := M) g T
-  have horder1' : nGrad ^ 2 ≤ nLap * nT := by rw [hnLap_eq, hnT_eq]; exact horder1
-  have hgrad_le : nGrad ≤ (nLap + nT) / 2 := by
-    have hyoung : nLap * nT ≤ ((nLap + nT) / 2) ^ 2 := by nlinarith [sq_nonneg (nLap - nT)]
-    have hgrad_sq : nGrad ^ 2 ≤ ((nLap + nT) / 2) ^ 2 := le_trans horder1' hyoung
-    have hhalf_nn : 0 ≤ (nLap + nT) / 2 := by linarith
-    exact le_of_sq_le_sq hgrad_sq hhalf_nn
-  have hHess_le : nHess ≤ Cg * (nLap + nT) := by
-    have := hHess T
-    rw [← hnHess_cov, ← hnLap_eq, ← hnT_eq] at this
-    exact this
-  have hsum_le : nT + nGrad + nHess ≤ (1 + Cg + 1) * (nLap + nT) := by
-    have hnT_le : nT ≤ 1 * (nLap + nT) := by rw [one_mul]; linarith
-    have hgrad_le' : nGrad ≤ 1 * (nLap + nT) := by
-      rw [one_mul]; linarith [hgrad_le]
-    nlinarith [hnT_le, hgrad_le', hHess_le, hCg, hnLap_nn, hnT_nn]
-  calc (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal
-      ≤ Cb * (nT + nGrad + nHess) := hbridge_T
-    _ ≤ Cb * ((1 + Cg + 1) * (nLap + nT)) :=
-        mul_le_mul_of_nonneg_left hsum_le hCb
-    _ = Cb * (1 + Cg + 1) * (nLap + nT) := by ring
-
-theorem exists_tensorPouSobolevHsNorm_one_le_sum_rawConnLapIter
-    (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : SmoothCcTensor g 0 2,
-        (tensorPouSobolevHsNorm (I := I) (M := M) g 1 T).toReal ≤
-          C * ∑ j ∈ Finset.range (1 + 1),
-            ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ := by
   obtain ⟨C, hC, hbound⟩ :=
-    exists_tensorPouSobolevHsNorm_one_le_rawConnLap_add_self (I := I) (M := M) g
+    exists_tensorPouSobolevHsNorm_one_le_sum_rawConnLapIter (I := I) (M := M) g
   refine ⟨C, hC, fun T => ?_⟩
-  have hsum_eq :
+  have hsum :
       (∑ j ∈ Finset.range (1 + 1),
         ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖) =
       ‖SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2 T)‖ +
@@ -195,8 +131,9 @@ theorem exists_tensorPouSobolevHsNorm_one_le_sum_rawConnLapIter
       rawTensorConnLapIter_zero (I := I) (M := M) g 0 2 T,
       rawTensorConnLapIter_one (I := I) (M := M) g 0 2 T]
     ring
-  rw [hsum_eq]
-  exact hbound T
+  have h := hbound T
+  rw [hsum] at h
+  exact h
 
 end Elliptic
 end Analysis

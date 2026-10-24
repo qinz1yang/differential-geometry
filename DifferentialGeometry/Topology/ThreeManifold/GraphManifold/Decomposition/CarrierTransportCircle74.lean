@@ -59,7 +59,7 @@ end Generic
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -68,7 +68,7 @@ def CircleBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
   Base := R.Base
   domain := e.imageOpens74 R.domain
   domain_interior := by
-    rw [← image_interior_carrier_R74 e]
+    rw [← image_interior_carrier e]
     exact image_mono R.domain_interior
   proj := R.proj.comp ⟨e.restrictOpens74 R.domain, (e.restrictOpens74 R.domain).continuous⟩
   proj_smooth := R.proj_smooth.comp (e.restrictOpens74 R.domain).contMDiff
@@ -79,7 +79,7 @@ def CircleBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
       (e.restrictOpens74 R.domain).mdifferentiable (by simp) x
     change Surjective (mfderiv W₁.model (𝓡 2) (R.proj ∘ e.restrictOpens74 R.domain) x)
     rw [mfderiv_comp x hp hr]
-    exact (R.proj_submersion _).comp (mfderiv_diffeo_bijective_R74 _ x).2
+    exact (R.proj_submersion _).comp (mfderiv_diffeo_bijective _ x).2
   neighborhood := R.neighborhood
   mem_neighborhood := R.mem_neighborhood
   trivialization c := ((e.restrictOpens74 R.domain).restrictPreimage74
@@ -126,4 +126,4 @@ theorem CircleBundle.mapCarrier74_fibre (c : R.Base) :
 
 end CircleTransport
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -26,36 +26,36 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 
-abbrev Section34RemovalGood (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
-    (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
-    (Cp CpBd Cc : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁)
-    (Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂) (cnt₀ : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-    (G₀ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (S : Set (Section34EdgeIndex 𝒦 𝒦'))
-    (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-    (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) : Prop :=
-  Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
+abbrev RemovalGood (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc : VertexIndex 𝒦 𝒦' → Set M₁)
+    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+    (Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂) (cnt₀ : EdgeIndex 𝒦 𝒦' → ℕ)
+    (G₀ : VertexIndex 𝒦 𝒦' → M₁ → M₂) (S : Set (EdgeIndex 𝒦 𝒦'))
+    (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+    (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) : Prop :=
+  PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
       cnt Pg G ∧
     (∀ e ∈ S, cnt e = 1) ∧ (∀ e ∉ S, cnt e = cnt₀ e) ∧
     (∀ w, EqOn (G w) (G₀ w) {x ∈ Cc w | ∀ e, G₀ w x ∉ interior (Sp e)}) ∧
     ∀ w, EqOn (G w) (G₀ w) (simplexBody 𝒦' w.1)
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-abbrev Section34RemovalLe {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (Sp : Section34EdgeIndex 𝒦 𝒦' → Set M₂) (K : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (S₁ : Set (Section34EdgeIndex 𝒦 𝒦')) (G₁ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂)
-    (S₂ : Set (Section34EdgeIndex 𝒦 𝒦')) (G₂ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) : Prop :=
+abbrev RemovalLe {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    (Sp : EdgeIndex 𝒦 𝒦' → Set M₂) (K : VertexIndex 𝒦 𝒦' → Set M₂)
+    (S₁ : Set (EdgeIndex 𝒦 𝒦')) (G₁ : VertexIndex 𝒦 𝒦' → M₁ → M₂)
+    (S₂ : Set (EdgeIndex 𝒦 𝒦')) (G₂ : VertexIndex 𝒦 𝒦' → M₁ → M₂) : Prop :=
   S₁ ⊆ S₂ ∧ ∀ w, (∀ e ∈ S₂ \ S₁, ¬ (Sp e ∩ K w).Nonempty) → G₂ w = G₁ w
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem section34RemovalLe_trans {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {Sp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {K : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {S₁ S₂ S₃ : Set (Section34EdgeIndex 𝒦 𝒦')}
-    {G₁ G₂ G₃ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-    (h₁₂ : Section34RemovalLe Sp K S₁ G₁ S₂ G₂) (h₂₃ : Section34RemovalLe Sp K S₂ G₂ S₃ G₃) :
-    Section34RemovalLe Sp K S₁ G₁ S₃ G₃ := by
+    {Sp : EdgeIndex 𝒦 𝒦' → Set M₂} {K : VertexIndex 𝒦 𝒦' → Set M₂}
+    {S₁ S₂ S₃ : Set (EdgeIndex 𝒦 𝒦')}
+    {G₁ G₂ G₃ : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+    (h₁₂ : RemovalLe Sp K S₁ G₁ S₂ G₂) (h₂₃ : RemovalLe Sp K S₂ G₂ S₃ G₃) :
+    RemovalLe Sp K S₁ G₁ S₃ G₃ := by
   obtain ⟨hS₁₂, hG₁₂⟩ := h₁₂
   obtain ⟨hS₂₃, hG₂₃⟩ := h₂₃
   refine ⟨hS₁₂.trans hS₂₃, fun w hw => ?_⟩
@@ -64,23 +64,23 @@ theorem section34RemovalLe_trans {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPie
 
 variable {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂}
 
 theorem section34PiercingConditions_congr_of_eqOn
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ} {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-    {G₁ G₂ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂} (hG : ∀ w, EqOn (G₁ w) (G₂ w) (Cc w))
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    {cnt : EdgeIndex 𝒦 𝒦' → ℕ} {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+    {G₁ G₂ : VertexIndex 𝒦 𝒦' → M₁ → M₂} (hG : ∀ w, EqOn (G₁ w) (G₂ w) (Cc w))
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G₁) :
-    Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
+    PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
       cnt Pg G₂ := by
   obtain ⟨-, -, hsubs, -, hcp, hbody, -, -, -, -, -, htube, hSnCc, -, hAa, hBb, -⟩ := hprep
   have him : ∀ w (s : Set M₁), s ⊆ Cc w → G₂ w '' s = G₁ w '' s :=
@@ -145,28 +145,28 @@ theorem section34PiercingConditions_congr_of_eqOn
     exact p22 w w' hww'
 
 theorem exists_section34PiercingConditions_count_le_one_of_step
-    (hstep : ∀ (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
         Sp Tp cnt Pg G →
-      ∀ e₀ : Section34EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
-      ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-        (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-        Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      ∀ e₀ : EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
+      ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+        (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+        PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
             Sp Tp cnt' Pg' G' ∧
           cnt' e₀ < cnt e₀ ∧
           (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
           (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧
           ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
             G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') :
-    ∀ (n : ℕ) (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    (e₀ : EdgeIndex 𝒦 𝒦') :
+    ∀ (n : ℕ) (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
         Sp Tp cnt Pg G → cnt e₀ ≤ n →
-      ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-        (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-        Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+        (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+        PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
             Sp Tp cnt' Pg' G' ∧
           cnt' e₀ ≤ 1 ∧ (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
           ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)} := by
@@ -190,25 +190,25 @@ theorem exists_section34PiercingConditions_count_le_one_of_step
           exact hx.2
         exact (hoff₂ w hx2).trans hx1
 
-theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 𝒦' → Set M₂)
+theorem exists_section34RemovalGood_upperBound (K : VertexIndex 𝒦 𝒦' → Set M₂)
     (hKfin : ∀ w, {e | (Sp e ∩ K w).Nonempty}.Finite)
-    (cnt₀ : Section34EdgeIndex 𝒦 𝒦' → ℕ) (G₀ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂)
-    (c : Set (Set (Section34EdgeIndex 𝒦 𝒦') × (Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) ×
-      (Section34EdgeIndex 𝒦 𝒦' → ℕ) × (Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)))
+    (cnt₀ : EdgeIndex 𝒦 𝒦' → ℕ) (G₀ : VertexIndex 𝒦 𝒦' → M₁ → M₂)
+    (c : Set (Set (EdgeIndex 𝒦 𝒦') × (VertexIndex 𝒦 𝒦' → M₁ → M₂) ×
+      (EdgeIndex 𝒦 𝒦' → ℕ) × (EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)))
     (hcne : c.Nonempty)
-    (hgood : ∀ a ∈ c, Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hgood : ∀ a ∈ c, RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt₀ G₀ a.1 a.2.1 a.2.2.1 a.2.2.2)
-    (hchain : IsChain (fun a b : Set (Section34EdgeIndex 𝒦 𝒦') ×
-      (Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) × (Section34EdgeIndex 𝒦 𝒦' → ℕ) ×
-      (Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) => Section34RemovalLe Sp K a.1 a.2.1 b.1 b.2.1) c) :
-    ∃ (S : Set (Section34EdgeIndex 𝒦 𝒦')) (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂)
-      (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ) (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt₀ G₀
-        S G cnt Pg ∧ ∀ a ∈ c, Section34RemovalLe Sp K a.1 a.2.1 S G := by
+    (hchain : IsChain (fun a b : Set (EdgeIndex 𝒦 𝒦') ×
+      (VertexIndex 𝒦 𝒦' → M₁ → M₂) × (EdgeIndex 𝒦 𝒦' → ℕ) ×
+      (EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) => RemovalLe Sp K a.1 a.2.1 b.1 b.2.1) c) :
+    ∃ (S : Set (EdgeIndex 𝒦 𝒦')) (G : VertexIndex 𝒦 𝒦' → M₁ → M₂)
+      (cnt : EdgeIndex 𝒦 𝒦' → ℕ) (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt₀ G₀
+        S G cnt Pg ∧ ∀ a ∈ c, RemovalLe Sp K a.1 a.2.1 S G := by
   classical
-  have hcov : ∀ F : Finset (Section34EdgeIndex 𝒦 𝒦'),
-      (↑F : Set (Section34EdgeIndex 𝒦 𝒦')) ⊆ ⋃ a ∈ c, a.1 →
-        ∃ a ∈ c, (↑F : Set (Section34EdgeIndex 𝒦 𝒦')) ⊆ a.1 := by
+  have hcov : ∀ F : Finset (EdgeIndex 𝒦 𝒦'),
+      (↑F : Set (EdgeIndex 𝒦 𝒦')) ⊆ ⋃ a ∈ c, a.1 →
+        ∃ a ∈ c, (↑F : Set (EdgeIndex 𝒦 𝒦')) ⊆ a.1 := by
     intro F
     induction F using Finset.induction_on with
     | empty =>
@@ -242,10 +242,10 @@ theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 �
       · exact (hle.2 w fun e he hne' =>
           he.2 (hbF e (mem_iUnion₂.mpr ⟨A w, hA w, he.1⟩) hne')).symm
       · exact hle.2 w fun e he hne' => he.2 (hAsub w e (mem_iUnion₂.mpr ⟨b, hb, he.1⟩) hne')
-  let Gl : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂ := fun w => (A w).2.1 w
-  let cntl : Section34EdgeIndex 𝒦 𝒦' → ℕ := fun e => if e ∈ ⋃ a ∈ c, a.1 then 1 else cnt₀ e
-  have hagree : ∀ (L : Finset (Section34VertexIndex 𝒦 𝒦'))
-      (D : Finset (Section34EdgeIndex 𝒦 𝒦')),
+  let Gl : VertexIndex 𝒦 𝒦' → M₁ → M₂ := fun w => (A w).2.1 w
+  let cntl : EdgeIndex 𝒦 𝒦' → ℕ := fun e => if e ∈ ⋃ a ∈ c, a.1 then 1 else cnt₀ e
+  have hagree : ∀ (L : Finset (VertexIndex 𝒦 𝒦'))
+      (D : Finset (EdgeIndex 𝒦 𝒦')),
       ∃ a ∈ c, (∀ w ∈ L, a.2.1 w = Gl w) ∧ ∀ e ∈ D, a.2.2.1 e = cntl e := by
     intro L D
     obtain ⟨a, ha, hsub⟩ := hcov ((L.biUnion fun w => (hKfin w).toFinset.filter
@@ -266,13 +266,13 @@ theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 �
     · have hea : e ∉ a.1 := fun hea => heS (mem_iUnion₂.mpr ⟨a, ha, hea⟩)
       rw [hzero e hea]
       exact (ite_eq_right heS).symm
-  have hB : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ a ∈ c, (a.2.1 (ends e).1 = Gl (ends e).1 ∧
+  have hB : ∀ e : EdgeIndex 𝒦 𝒦', ∃ a ∈ c, (a.2.1 (ends e).1 = Gl (ends e).1 ∧
       a.2.1 (ends e).2 = Gl (ends e).2) ∧ a.2.2.1 e = cntl e := by
     intro e
     obtain ⟨a, ha, hL, hD⟩ := hagree {(ends e).1, (ends e).2} {e}
     exact ⟨a, ha, ⟨hL _ (by simp), hL _ (by simp)⟩, hD e (by simp)⟩
   choose B hBc hBG hBcnt using hB
-  let Pgl : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂ := fun e => (B e).2.2.2 e
+  let Pgl : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂ := fun e => (B e).2.2.2 e
   obtain ⟨a₀, ha₀⟩ := hcne
   obtain ⟨-, -, -, -, q5, q6, -, -, -, q10, -⟩ := (hgood a₀ ha₀).1
   refine ⟨⋃ a ∈ c, a.1, Gl, cntl, Pgl, ⟨⟨fun w => ?_, fun w => ?_, fun e => ?_, fun e => ?_, q5,
@@ -338,39 +338,39 @@ theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 �
     exact hw e ⟨he, hea⟩ hne
 
 theorem exists_section34RemovalGood_insert
-    (hstep : ∀ (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
         Sp Tp cnt Pg G →
-      ∀ e₀ : Section34EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
-      ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-        (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-        Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      ∀ e₀ : EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
+      ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+        (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+        PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
             Sp Tp cnt' Pg' G' ∧
           cnt' e₀ < cnt e₀ ∧
           (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
           (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧
           ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
             G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (K : Section34VertexIndex 𝒦 𝒦' → Set M₂) (hQK : ∀ w, Q w ⊆ K w)
-    (cnt₀ : Section34EdgeIndex 𝒦 𝒦' → ℕ) (G₀ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂)
-    {S : Set (Section34EdgeIndex 𝒦 𝒦')} {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-    {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ} {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-    (hgood : Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
+    (K : VertexIndex 𝒦 𝒦' → Set M₂) (hQK : ∀ w, Q w ⊆ K w)
+    (cnt₀ : EdgeIndex 𝒦 𝒦' → ℕ) (G₀ : VertexIndex 𝒦 𝒦' → M₁ → M₂)
+    {S : Set (EdgeIndex 𝒦 𝒦')} {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+    {cnt : EdgeIndex 𝒦 𝒦' → ℕ} {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+    (hgood : RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp
       cnt₀ G₀ S G cnt Pg)
-    {e₀ : Section34EdgeIndex 𝒦 𝒦'} (he₀ : e₀ ∉ S) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt₀ G₀
-        (insert e₀ S) G' cnt' Pg' ∧ Section34RemovalLe Sp K S G (insert e₀ S) G' := by
+    {e₀ : EdgeIndex 𝒦 𝒦'} (he₀ : e₀ ∉ S) :
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt₀ G₀
+        (insert e₀ S) G' cnt' Pg' ∧ RemovalLe Sp K S G (insert e₀ S) G' := by
   classical
   obtain ⟨hpc, hone, hzero, hoff, hbody⟩ := hgood
   obtain ⟨G₁, cnt₁, Pg₁, hpc₁, hle₁, hfix₁, hoff₁⟩ :=
     exists_section34PiercingConditions_count_le_one_of_step hstep e₀ (cnt e₀) G cnt Pg hpc le_rfl
   obtain ⟨-, hGQ, -, -, -, -, -, -, -, -, -, hmark, -⟩ := hpc
-  let G₂ : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂ :=
+  let G₂ : VertexIndex 𝒦 𝒦' → M₁ → M₂ :=
     fun w => if (Sp e₀ ∩ K w).Nonempty then G₁ w else G w
   have hG₂ : ∀ w, EqOn (G₁ w) (G₂ w) (Cc w) := by
     intro w x hx
@@ -405,31 +405,31 @@ theorem exists_section34RemovalGood_insert
     exact ite_eq_right hno
 
 theorem exists_section34ProtectedCircleRemoval_of_step
-    (hstep : ∀ (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
         Sp Tp cnt Pg G →
-      ∀ e₀ : Section34EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
-      ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-        (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-        Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      ∀ e₀ : EdgeIndex 𝒦 𝒦', 1 < cnt e₀ →
+      ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+        (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+        PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
             Sp Tp cnt' Pg' G' ∧
           cnt' e₀ < cnt e₀ ∧
           (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
           (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧
           ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
             G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-    {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    {G : VertexIndex 𝒦 𝒦' → M₁ → M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+    {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (K : Section34VertexIndex 𝒦 𝒦' → Set M₂)
+    (K : VertexIndex 𝒦 𝒦' → Set M₂)
     (hK : ∀ w, IsCompact (K w) ∧ Q w ⊆ K w ∧ K w ⊆ h '' U) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt' Pg' G' ∧
         (∀ e, cnt' e = 1) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | ∀ e, G w x ∉ interior (Sp e)}) ∧
@@ -450,16 +450,16 @@ theorem exists_section34ProtectedCircleRemoval_of_step
     refine (hlf.finite_nonempty_inter_compact hcpt).subset ?_
     rintro e ⟨y, hyS, hyK⟩
     exact ⟨⟨y, (hK w).2.2 hyK⟩, hyS, hyK⟩
-  have hinit : Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp
+  have hinit : RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp
       Tp cnt G ∅ G cnt Pg :=
     ⟨hpack, fun e he => (notMem_empty e he).elim, fun _ _ => rfl, fun w => eqOn_refl _ _,
       fun w => eqOn_refl _ _⟩
   obtain ⟨m, hm⟩ := exists_maximal_of_chains_bounded
-    (r := fun a b : {a : Set (Section34EdgeIndex 𝒦 𝒦') ×
-      (Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) × (Section34EdgeIndex 𝒦 𝒦' → ℕ) ×
-      (Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) // Section34RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd
+    (r := fun a b : {a : Set (EdgeIndex 𝒦 𝒦') ×
+      (VertexIndex 𝒦 𝒦' → M₁ → M₂) × (EdgeIndex 𝒦 𝒦' → ℕ) ×
+      (EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) // RemovalGood U 𝒦 𝒦' h Q ends Cp CpBd
         Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt G a.1 a.2.1 a.2.2.1 a.2.2.2} =>
-      Section34RemovalLe Sp K a.1.1 a.1.2.1 b.1.1 b.1.2.1)
+      RemovalLe Sp K a.1.1 a.1.2.1 b.1.1 b.1.2.1)
     (fun c hc => by
       rcases c.eq_empty_or_nonempty with hce | hce
       · exact ⟨⟨(∅, G, cnt, Pg), hinit⟩, fun a ha => by rw [hce] at ha; exact ha.elim⟩

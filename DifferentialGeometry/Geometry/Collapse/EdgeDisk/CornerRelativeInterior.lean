@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
 open DifferentialGeometry.Topology
 
-theorem relInterior_edge_iff_of_cornerTube_EFC {Y : Type*} [TopologicalSpace Y]
+theorem relInterior_edge_iff_of_cornerTube {Y : Type*} [TopologicalSpace Y]
     {M₂ Medge U : Set Y} (hU : IsOpen U) {F : Y → ℝ × ℝ} (hF : ContinuousOn F U)
     (hopen : ∀ p ∈ U, ∀ W ∈ 𝓝 p, F '' W ∈ 𝓝 (F p))
     (hM₂ : ∀ p ∈ U, p ∈ M₂ ↔ 0 ≤ (F p).2)
@@ -22,32 +22,8 @@ theorem relInterior_edge_iff_of_cornerTube_EFC {Y : Type*} [TopologicalSpace Y]
     (p ∈ M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' Medge : Set M₂) ↔
       0 ≤ (F p).1 ∧ 0 ≤ (F p).2) := by
   have key : p ∈ Subtype.val '' interior (Subtype.val ⁻¹' Medge : Set M₂) ↔
-      0 ≤ (F p).2 ∧ (F p).1 < 0 := by
-    rw [mem_image_interior_preimage_val_iff]
-    constructor
-    · rintro ⟨hpM, O, hO, hpO, hOE⟩
-      have hpE := (hE p hp).mp (hOE ⟨hpO, hpM⟩)
-      refine ⟨hpE.1, lt_of_le_of_ne hpE.2 fun h0 => ?_⟩
-      have hW : O ∩ U ∈ 𝓝 p := (hO.inter hU).mem_nhds ⟨hpO, hp⟩
-      obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hopen p hp _ hW)
-      have hv : ((F p).1 + r / 2, (F p).2) ∈ Metric.ball (F p) r := by
-        rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_self, abs_zero,
-          add_sub_cancel_left, abs_of_pos (half_pos hr)]
-        exact max_lt (half_lt_self hr) hr
-      obtain ⟨q, ⟨hqO, hqU⟩, hqF⟩ := hball hv
-      have hqM : q ∈ M₂ := by
-        rw [hM₂ q hqU, hqF]
-        exact hpE.1
-      have hqE := (hE q hqU).mp (hOE ⟨hqO, hqM⟩)
-      rw [hqF, ← h0] at hqE
-      have := hqE.2
-      simp only at this
-      linarith
-    · rintro ⟨hy, hx⟩
-      refine ⟨(hM₂ p hp).mpr hy, U ∩ F ⁻¹' {v | v.1 < 0},
-        hF.isOpen_inter_preimage hU (isOpen_lt continuous_fst continuous_const), ⟨hp, hx⟩, ?_⟩
-      rintro q ⟨⟨hqU, hqx⟩, hqM⟩
-      exact (hE q hqU).mpr ⟨(hM₂ q hqU).mp hqM, le_of_lt hqx⟩
+      0 ≤ (F p).2 ∧ (F p).1 < 0 :=
+    DifferentialGeometry.Topology.relInterior_edge_iff_of_cornerModel hU hF hopen hM₂ hE hp
   refine ⟨key, ?_⟩
   rw [Set.mem_sdiff, key, hM₂ p hp]
   constructor
@@ -64,7 +40,7 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
   [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
 
-theorem fdc03_relInterior_of_wholeCornerTube_EFC (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
+theorem relInterior_of_wholeCornerTube (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
     (hfc : Continuous f) (hfcl : IsClosedMap f) (hfo : IsOpenMap f) {c₀ : B} {T h : Y → ℝ}
     {V : TopologicalSpace.Opens B} (hc₀ : c₀ ∈ V) {Tb hb : B → ℝ}
     (hTb : ContMDiffOn IB 𝓘(ℝ) ∞ Tb V) (hhb : ContMDiffOn IB 𝓘(ℝ) ∞ hb V)
@@ -101,7 +77,7 @@ theorem fdc03_relInterior_of_wholeCornerTube_EFC (hEB : Module.finrank ℝ EB = 
   have hE' : ∀ q ∈ U', q ∈ Medge ↔ 0 ≤ (Φ (f q)).2 ∧ (Φ (f q)).1 ≤ 0 := by
     intro q hq
     exact (hside q hq).2.1
-  have hres := relInterior_edge_iff_of_cornerTube_EFC hU' hFc hopen hM₂' hE' hp
+  have hres := relInterior_edge_iff_of_cornerTube hU' hFc hopen hM₂' hE' hp
   rw [(hcoord p hp).1, (hcoord p hp).2] at hres
   exact hres
 

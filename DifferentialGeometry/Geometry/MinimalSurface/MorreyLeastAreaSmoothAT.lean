@@ -58,7 +58,7 @@ section OpenTarget
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
 
 omit [FiniteDimensional ℝ E] in
-theorem riemannianDiskArea_congr_inner_AT {G G' : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem riemannianDiskArea_congr_inner {G G' : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {u : closedDisk → M} (h : ∀ z : closedDisk, G.inner (u z) = G'.inner (u z)) :
     riemannianDiskArea G u = riemannianDiskArea G' u := by
   unfold riemannianDiskArea riemannianArea
@@ -68,23 +68,23 @@ theorem riemannianDiskArea_congr_inner_AT {G G' : SmoothRiemannianMetric 𝓘(�
   unfold riemannianAreaDensity tangentTwoJacobian
   rw [h']
 
-def liftToOpen_AT {U : TopologicalSpace.Opens N} (v : C(closedDisk, N))
+def liftToOpen {U : TopologicalSpace.Opens N} (v : C(closedDisk, N))
     (hU : Set.range v ⊆ U) : C(closedDisk, U) :=
   ⟨fun z => ⟨v z, hU (mem_range_self z)⟩, v.continuous.subtype_mk _⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ N] in
-theorem diskSmoothUpToBoundary_liftToOpen_AT {U : TopologicalSpace.Opens N}
+theorem diskSmoothUpToBoundary_liftToOpen {U : TopologicalSpace.Opens N}
     {v : C(closedDisk, N)} (hv : DiskSmoothUpToBoundary (E := E) v) (hU : Set.range v ⊆ U) :
-    DiskSmoothUpToBoundary (E := E) (liftToOpen_AT v hU) := by
+    DiskSmoothUpToBoundary (E := E) (liftToOpen v hU) := by
   intro z hz
   have h := hv z hz
   exact (contMDiffWithinAt_subtypeVal_comp_iff (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) U
-    (diskExtension (liftToOpen_AT v hU)) (Metric.closedBall (0 : ℂ) 1) z).mp h
+    (diskExtension (liftToOpen v hU)) (Metric.closedBall (0 : ℂ) 1) z).mp h
 
-theorem diskWeakJordanTrace_liftToOpen_AT {U : TopologicalSpace.Opens N}
+theorem diskWeakJordanTrace_liftToOpen {U : TopologicalSpace.Opens N}
     {γU : freeLoop U} {γ : freeLoop N} (hγγ : ∀ θ, (γU θ : N) = γ θ)
     {v : C(closedDisk, N)} (hw : DiskWeakJordanTrace γ v) (hU : Set.range v ⊆ U) :
-    DiskWeakJordanTrace γU (liftToOpen_AT v hU) := by
+    DiskWeakJordanTrace γU (liftToOpen v hU) := by
   obtain ⟨σ, hσ, htr⟩ := hw
   refine ⟨σ, hσ, ?_⟩
   ext θ
@@ -93,7 +93,7 @@ theorem diskWeakJordanTrace_liftToOpen_AT {U : TopologicalSpace.Opens N}
   change v (diskBoundary θ) = (γU (σ θ) : N)
   rw [h, hγγ]
 
-theorem diskWeakJordanTrace_comp_val_AT {U : TopologicalSpace.Opens N}
+theorem diskWeakJordanTrace_comp_val {U : TopologicalSpace.Opens N}
     {γU : freeLoop U} {γ : freeLoop N} (hγγ : ∀ θ, (γU θ : N) = γ θ)
     {q : C(closedDisk, U)} (hw : DiskWeakJordanTrace γU q) :
     DiskWeakJordanTrace γ
@@ -106,7 +106,7 @@ theorem diskWeakJordanTrace_comp_val_AT {U : TopologicalSpace.Opens N}
   change (q (diskBoundary θ) : N) = γ (σ θ)
   rw [h, hγγ]
 
-theorem morreyLeastAreaS_eq_area_open_AT [T3Space N]
+theorem morreyLeastAreaS_eq_area_open [T3Space N]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {W : Set N} (hWU : W ⊆ U)
     (hG : ∀ x : U, (x : N) ∈ W → G.inner x = (g.restrictOpen U).inner x)
@@ -120,32 +120,32 @@ theorem morreyLeastAreaS_eq_area_open_AT [T3Space N]
   obtain ⟨Q, hQ⟩ := hq.exists_smooth_extension G hd hγ
   have hQι : SmoothDiskExtension (E := E) (ι.comp q) (ι ∘ Q) := hQ.comp ι contMDiff_subtype_val
   have hqS := hQι.smoothUpToBoundary
-  have hweak : DiskWeakJordanTrace γ (ι.comp q) := diskWeakJordanTrace_comp_val_AT hγγ hq.trace
+  have hweak : DiskWeakJordanTrace γ (ι.comp q) := diskWeakJordanTrace_comp_val hγγ hq.trace
   have hareaq : riemannianDiskArea g (ι.comp q) = riemannianDiskArea G q := by
     have h1 : riemannianDiskArea G q = riemannianDiskArea (g.restrictOpen U) q :=
-      riemannianDiskArea_congr_inner_AT (fun z => hG (q z) (hqW ⟨z, rfl⟩))
+      riemannianDiskArea_congr_inner (fun z => hG (q z) (hqW ⟨z, rfl⟩))
     rw [h1, riemannianDiskArea_restrictOpen]
     rfl
   apply le_antisymm
   · refine le_csInf ⟨_, ι.comp q, ⟨hqS, hweak, hqW⟩, rfl⟩ ?_
     rintro _ ⟨v, ⟨hv, hw, hWv⟩, rfl⟩
     have hvU : Set.range v ⊆ U := fun x hx => hWU (hWv hx)
-    have hvS := diskSmoothUpToBoundary_liftToOpen_AT hv hvU
-    have hwU := diskWeakJordanTrace_liftToOpen_AT hγγ hw hvU
-    have h1 : riemannianDiskArea G q ≤ riemannianDiskArea G (liftToOpen_AT v hvU) :=
+    have hvS := diskSmoothUpToBoundary_liftToOpen hv hvU
+    have hwU := diskWeakJordanTrace_liftToOpen hγγ hw hvU
+    have h1 : riemannianDiskArea G q ≤ riemannianDiskArea G (liftToOpen v hvU) :=
       hq.minimizesLipschitz _ hwU (hvS.exists_lipschitz G)
-    have h2 : riemannianDiskArea G (liftToOpen_AT v hvU) = riemannianDiskArea g v := by
-      have h3 : riemannianDiskArea G (liftToOpen_AT v hvU) =
-          riemannianDiskArea (g.restrictOpen U) (liftToOpen_AT v hvU) :=
-        riemannianDiskArea_congr_inner_AT
-          (fun z => hG (liftToOpen_AT v hvU z) (hWv ⟨z, rfl⟩))
+    have h2 : riemannianDiskArea G (liftToOpen v hvU) = riemannianDiskArea g v := by
+      have h3 : riemannianDiskArea G (liftToOpen v hvU) =
+          riemannianDiskArea (g.restrictOpen U) (liftToOpen v hvU) :=
+        riemannianDiskArea_congr_inner
+          (fun z => hG (liftToOpen v hvU z) (hWv ⟨z, rfl⟩))
       rw [h3, riemannianDiskArea_restrictOpen]
       rfl
     rw [hareaq]
     exact h1.trans h2.le
   · exact morreyLeastAreaS_le g hqS hweak hqW
 
-theorem exists_attained_morreyLeastAreaS_open_AT [T3Space N]
+theorem exists_attained_morreyLeastAreaS_open [T3Space N]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {W : Set N} (hWU : W ⊆ U)
     (hG : ∀ x : U, (x : N) ∈ W → G.inner x = (g.restrictOpen U).inner x)
@@ -157,8 +157,8 @@ theorem exists_attained_morreyLeastAreaS_open_AT [T3Space N]
       Set.range v ⊆ W ∧ riemannianDiskArea g v = morreyLeastAreaS g W γ := by
   obtain ⟨Q, hQ⟩ := hq.exists_smooth_extension G hd hγ
   have hQι := hQ.comp (⟨Subtype.val, continuous_subtype_val⟩ : C(U, N)) contMDiff_subtype_val
-  exact ⟨_, hQι.smoothUpToBoundary, diskWeakJordanTrace_comp_val_AT hγγ hq.trace, hqW,
-    morreyLeastAreaS_eq_area_open_AT g U G hWU hG hd hγγ hγ hq hqW⟩
+  exact ⟨_, hQι.smoothUpToBoundary, diskWeakJordanTrace_comp_val hγγ hq.trace, hqW,
+    morreyLeastAreaS_eq_area_open g U G hWU hG hd hγγ hγ hq hqW⟩
 
 end OpenTarget
 

@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 
 noncomputable section
 

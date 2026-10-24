@@ -38,7 +38,7 @@ theorem resolvent_injective (g : SmoothRiemannianMetric I M) :
     rw [inner_zero_left] at h
     linarith
   have h_dense : DenseRange (H1ComplToLp (I := I) (M := M) g) :=
-    denseRange_H1ComplToLp (I := I) (M := M) g
+    denseRange (I := I) (M := M) g
   have h_inner_zero : ∀ w : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
       (innerSL ℝ f) w = 0 := by
     intro w

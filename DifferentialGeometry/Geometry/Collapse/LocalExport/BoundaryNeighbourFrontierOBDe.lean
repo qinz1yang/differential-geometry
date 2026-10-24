@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,19 +35,19 @@ section NeighbourFrontier
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} (zc : BoundaryZeroCuspExit74b C.toChain dec)
+  {dec : BoundaryDecompositionV2b C.toChain} (zc : BoundaryZeroCuspExit74b C.toChain dec)
 
 include C in
-theorem neighbourSet_subset_frontier_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem neighbourSet_subset_frontier (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : NeighbourFace zc.zero zc.cusp) :
     neighbourSet F ⊆ frontier (regionM1 zc.zero zc.cusp) := by
-  rw [C.regionM1_eq_OBD zc, geom.frontierM₁]
+  rw [C.regionM1_eq zc, geom.frontierM₁]
   intro x hxF
   rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩
   · obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -62,18 +62,18 @@ theorem neighbourSet_subset_frontier_OBDe (geom : BoundaryGeometricExports74b C.
     rw [dec.zero.face_eq (σ i), mem_ofPred_eq, ← (hσ i).2]
     exact hb
   · refine Or.inr (mem_iUnion.2 ⟨b, ?_⟩)
-    have hfr : neighbourSet (cuspFrontFace_OBDe zc.zero zc.cusp b) = cuspFront_OBDe zc.cusp b :=
-      neighbourSet_cuspFrontFace_OBDe zc.zero zc.cusp b
+    have hfr : neighbourSet (cuspFrontFace zc.zero zc.cusp b) = cuspFront zc.cusp b :=
+      neighbourSet_cuspFrontFace zc.zero zc.cusp b
     obtain ⟨Fm, hFm⟩ := Fb
     subst hFm
-    have hx' : x ∈ neighbourSet (cuspFrontFace_OBDe zc.zero zc.cusp b) := hxF
+    have hx' : x ∈ neighbourSet (cuspFrontFace zc.zero zc.cusp b) := hxF
     rw [hfr] at hx'
     exact ((zc.cusp_link b).2.1) ▸ hx'
 
 include C in
-theorem frontier_subset_neighbours_OBDe (geom : BoundaryGeometricExports74b C.toChain dec) :
+theorem frontier_subset_neighbours (geom : BoundaryGeometricExports74b C.toChain dec) :
     frontier (regionM1 zc.zero zc.cusp) ⊆ ⋃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F := by
-  rw [C.regionM1_eq_OBD zc, geom.frontierM₁]
+  rw [C.regionM1_eq zc, geom.frontierM₁]
   rintro x (hx | hx)
   · obtain ⟨k, hk⟩ := mem_iUnion.1 hx
     obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -86,11 +86,11 @@ theorem frontier_subset_neighbours_OBDe (geom : BoundaryGeometricExports74b C.to
     have hb : x ∈ pieceBoundary (zc.zero.piece i) := by
       rw [zc.zero.boundary_eq i, mem_ofPred_eq]
       exact h0
-    obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary_OBDe zc.zero i hb
+    obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary zc.zero i hb
     exact mem_iUnion.2 ⟨.inl ⟨i, Fm⟩, hFm⟩
   · obtain ⟨b, hb⟩ := mem_iUnion.1 hx
-    refine mem_iUnion.2 ⟨cuspFrontFace_OBDe zc.zero zc.cusp b, ?_⟩
-    rw [neighbourSet_cuspFrontFace_OBDe]
+    refine mem_iUnion.2 ⟨cuspFrontFace zc.zero zc.cusp b, ?_⟩
+    rw [neighbourSet_cuspFrontFace]
     change x ∈ range fun t => (zc.cusp.piece b).map (zc.cusp.product b (t, iccEnd true))
     exact ((zc.cusp_link b).2.1).symm ▸ hb
 

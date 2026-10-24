@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -58,7 +59,7 @@ theorem HasWeakRiemannianGradLp.pairing_integrable
   refine (integrable_mul_continuous hGn hX).mono' (hG.pairing_aestronglyMeasurable X) ?_
   filter_upwards with x
   rw [Real.norm_eq_abs]
-  exact EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt g x (G x) (X x)
+  exact _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (G x) (X x)
 
 theorem HasWeakRiemannianGradLp.pairing_memLp
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E} {p : ℝ≥0∞}
@@ -78,7 +79,7 @@ theorem HasWeakRiemannianGradLp.pairing_memLp
   rw [Real.norm_eq_abs, Real.norm_of_nonneg
     (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
   simpa only [mul_comm] using
-    EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt g x (G x) (X x)
+    _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (G x) (X x)
 
 theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}

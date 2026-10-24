@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseCom
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Geometry.Metric.Path.Composition
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Metric.Path.LengthComparison
 
 set_option autoImplicit false
 
@@ -22,24 +23,9 @@ theorem isPathLiftOn_contMDiffOn_C1_S86 {X Y : Type*}
     {F : X → Y} (hF : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F) {γ : ℝ → Y}
     {z : X} {a t : ℝ} {η : ℝ → X} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc a t))
     (hη : IsPathLiftOn F γ z a t η) : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 η (Icc a t) := by
-  intro s hs
-  obtain ⟨Φ, hsΦ, hfΦ⟩ := hF (η s)
-  have htarget : γ s ∈ Φ.target := by
-    rw [← hη.2.2 s hs, hfΦ hsΦ]
-    exact Φ.map_source hsΦ
-  have hsymm : ContMDiffAt (𝓡 3) (𝓡 3) 1 Φ.symm (γ s) :=
-    (Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds htarget)).of_le (by simp)
-  have hev : ∀ᶠ r in 𝓝[Icc a t] s, η r ∈ Φ.source :=
-    (hη.1 s hs).preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hsΦ)
-  have heq : η =ᶠ[𝓝[Icc a t] s] (Φ.symm ∘ γ) := by
-    filter_upwards [hev, self_mem_nhdsWithin] with r hr hrI
-    change η r = Φ.toPartialEquiv.symm (γ r)
-    rw [← hη.2.2 r hrI, hfΦ hr]
-    exact (Φ.toPartialEquiv.left_inv hr).symm
-  exact (hsymm.comp_contMDiffWithinAt s (hγ s hs)).congr_of_eventuallyEq heq
-    (heq.eq_of_nhdsWithin hs)
+  exact DifferentialGeometry.IsPathLiftOn.contMDiffOn_one hF hγ hη
 
-theorem pathELength_le_comp_S86 {X Y : Type*}
+theorem pathELength_le_comp {X Y : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
     [∀ x : X, ENorm (TangentSpace (𝓡 3) x)] [∀ y : Y, ENorm (TangentSpace (𝓡 3) y)]
@@ -50,17 +36,9 @@ theorem pathELength_le_comp_S86 {X Y : Type*}
       ‖mfderiv 𝓘(ℝ, ℝ) (𝓡 3) η t 1‖ₑ ≤
         (C : ENNReal) * ‖mfderiv (𝓡 3) (𝓡 3) F (η t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) η t 1)‖ₑ) :
     pathELength (𝓡 3) η a b ≤ (C : ENNReal) * pathELength (𝓡 3) (F ∘ η) a b := by
-  rw [pathELength_eq_lintegral_mfderiv_Ioo, pathELength_eq_lintegral_mfderiv_Ioo,
-    ← MeasureTheory.lintegral_const_mul' _ _ ENNReal.coe_ne_top]
-  apply MeasureTheory.lintegral_mono_ae
-  filter_upwards [hη, hF, hnorm] with t hηt hFt hnormt
-  have hcomp := mfderiv_comp t hFt hηt
-  change ‖mfderiv 𝓘(ℝ, ℝ) (𝓡 3) η t 1‖ₑ ≤
-    (C : ENNReal) * ‖mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (F ∘ η) t 1‖ₑ
-  rw [hcomp]
-  exact hnormt
+  exact Manifold.pathELength_le_comp_of_enorm_mfderiv_le F C hη hF hnorm
 
-theorem ofReal_sqrt_le_two_mul_S86 (a b : ℝ) (h : a ≤ 2 * b) :
+theorem ofReal_sqrt_le_two_mul (a b : ℝ) (h : a ≤ 2 * b) :
     ENNReal.ofReal (Real.sqrt a) ≤ ((2 : NNReal) : ENNReal) * ENNReal.ofReal (Real.sqrt b) := by
   have h1 : Real.sqrt a ≤ 2 * Real.sqrt b := by
     calc Real.sqrt a ≤ Real.sqrt (2 * b) := Real.sqrt_le_sqrt h

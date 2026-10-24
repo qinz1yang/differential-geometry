@@ -12,64 +12,64 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_boundaryEarlyOver_staged_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1) (t : C14Tol)
+theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C14Tol)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
     (N : ℕ) (hN : tcp01SupportBound + 1 ≤ N) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOver_BSTD1 Θ, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
-      ∃ P : C14PreFinal, P.toC14Tol = t ∧ Rq.toC14.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
-        E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
+    ∃ E : BoundaryEarlyOver Θ, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
+      ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+        E.toBoundaryEarlyParams = P.toBdryParams := by
   obtain ⟨a₂, ha₂e⟩ : ∃ a₂ : ℝ, Θ.a₂ = a₂ := ⟨_, rfl⟩
   have ha₂ : 0 < a₂ := ha₂e ▸ Θ.a₂_pos
-  have h0 := Θ.chain_BSTD1
+  have h0 := Θ.chain
   rw [ha₂e] at h0
-  let RqB := Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)
+  let RqB := Rq.withBdryCaps (ϑ 2) (hϑ 2)
   obtain ⟨p1, rfl, rfl, h1γ, e1, h⟩ :=
-    c14_stage_circ_FAM2b t ha₂ (RqB.γ_pos t) h0
+    c14_stage_circ t ha₂ (RqB.γ_pos t) h0
   obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := c14_stage_collar_STG p1
     (fun g => min (RqB.βc g.toC14PreCirc)
-      (c14β₂Value_STG RqB g / 3))
+      (c14β₂Value RqB g / 3))
     (fun g => lt_min (RqB.βc_pos _)
-      (div_pos (c14β₂Value_pos_STG _ g) zero_lt_three))
+      (div_pos (c14β₂Value_pos _ g) zero_lt_three))
     (RqB.γc_pos p1) h
-  have h2 : p2.βc ≤ min p2.β₀ (min (RqB.β₂ p2.toGc_STG)
+  have h2 : p2.βc ≤ min p2.β₀ (min (RqB.β₂ p2.toGc)
       (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
   obtain ⟨p3, rfl, h3β₂, h3v, h⟩ :=
-    c14_stage_excl_STG p2 (RqB.β₂_pos p2.toGc_STG) h
+    c14_stage_excl_STG p2 (RqB.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith only [h2]
   obtain ⟨p4, rfl, h4Δ, e4τ, e4bc, h⟩ :=
-    c14_stage_scale_FAM2b p3 (RqB.Δ p3) h
-  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', e5a, e5b, h⟩ := c14_stage_edge_FAM2b p4
+    c14_stage_scale p3 (RqB.Δ p3) h
+  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', e5a, e5b, h⟩ := c14_stage_edge p4
     (RqB.σc_pos p4) (RqB.ε_pos p4)
     (RqB.μ_pos p4) (RqB.τ_pos p4)
     (RqB.s_pos p4) (RqB.b'_pos p4)
     (RqB.s'_pos p4) h
   obtain ⟨p6, rfl, h6Λ, e6w, h⟩ :=
-    c14_stage_lip_FAM2b p5 (RqB.Λ_pos p5) h
+    c14_stage_lip p5 (RqB.Λ_pos p5) h
   obtain ⟨p7, rfl, h7w, e7bd, h⟩ :=
-    c14_stage_vol_FAM2b p6 (RqB.w_pos p6) h
+    c14_stage_vol p6 (RqB.w_pos p6) h
   obtain ⟨p8, rfl, h8b, h⟩ :=
-    c14_stage_split_FAM2b p7 (RqB.b_pos p7) h
-  obtain ⟨p9, rfl, h9σs, h9vs, e9b, h⟩ := c14_stage_slim_FAM2b p8
+    c14_stage_split p7 (RqB.b_pos p7) h
+  obtain ⟨p9, rfl, h9σs, h9vs, e9b, h⟩ := c14_stage_slim p8
     (RqB.σs_pos p8) (RqB.vs_pos p8)
     h
-  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9
+  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta p9
     (RqB.ζ_pos p9) (RqB.β₁_pos p9)
     h
   obtain ⟨p11, rfl, h11cap, e11r, e11d, e11z⟩ :=
-    c14_stage_zero_dep_BSTD1 p10 (RqB.cap_pos p10) h
-  obtain ⟨P, rfl, h12T, h12e, -⟩ := c14_stage_final_FAM2b p11
+    c14_stage_zero_dep p10 (RqB.cap_pos p10) h
+  obtain ⟨P, rfl, h12T, h12e, -⟩ := c14_stage p11
     (RqB.T p11) (RqB.e_pos p11)
     (Q := fun _ _ => True) (fun _ _ _ _ _ _ => trivial)
-  have hM : RqB.toC14.Meets P :=
+  have hM : RqB.toStagedRequests.Meets P :=
     ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s',
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
-  obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps_BSTG hM
+  obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps hM
   have hcap := boundaryVolumeCap_pos
   have hϑ2 := hϑ 2
-  refine ⟨{ toBoundaryEarlyParams_BSTD1 := P.toBdryParams_BSTD1
+  refine ⟨{ toBoundaryEarlyParams := P.toBdryParams
             γ_pos := P.γ_pos
             γ_lt := P.γ_lt
             βc_pos := P.βc_pos
@@ -148,11 +148,11 @@ theorem exists_boundaryEarlyOver_staged_BSTD2 (Θ : BoundaryProducerThresholds_B
             vs_lt_ϑ := hvs8.trans_lt (by linarith only [hϑ2]) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
     by rw [P.β_two]; exact h3βc, rfl⟩
 
-theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
-    (χ : BoundaryChainThresholds_BSTD2) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
+theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryProducerThresholds)
+    (χ : BoundaryChainThresholds) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
     (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverX_BSTD2 Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : C14PreFinal,
-      Rq.toC14.Meets P ∧ E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
+    ∃ E : BoundaryEarlyOverX Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : C14Pre,
+      Rq.toStagedRequests.Meets P ∧ E.toBoundaryEarlyParams = P.toBdryParams := by
   let t : C14Tol :=
     { γT := 1
       θs := 1 / 2
@@ -173,31 +173,31 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
       e₁_pos := one_pos
       C₁_pos := one_pos }
   obtain ⟨E, hEϑ, -, -, -, P, -, hM', -, hEP⟩ :=
-    exists_boundaryEarlyOver_staged_BSTD2 Θ t (fun _ => θ₀)
+    exists_boundaryEarlyOver_staged Θ t (fun _ => θ₀)
       (fun _ => hθ₀) 0 le_rfl 1 le_rfl (tcp01SupportBound + 1) le_rfl
-      ((chiRequests_BSTD2 χ).inf Rq)
+      ((chiRequests χ).inf Rq)
   rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (chiRequests_BSTD2 χ).toC14.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toC14.Meets P := C14StagedRequests.Meets.inf_right hM'
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γ) hEP
-  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.βc) hEP
-  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γc) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.μ) hEP
-  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Λ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β) hEP
-  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.ζ) hEP
-  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.cap) hEP
-  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.T) hEP
+  have hM : (chiRequests χ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
+  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams => q.βc) hEP
+  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams => q.γc) hEP
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
+  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
+  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams => q.μ) hEP
+  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams => q.Λ) hEP
+  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams => q.b) hEP
+  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams => q.σs) hEP
+  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
+  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
+  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams => q.ζ) hEP
+  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams => q.cap) hEP
+  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams => q.T) hEP
   have hΔ := P.Δ_gt6
   have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
-  have hC1 := egpGraphConst_pos_KC4
-  have hC2 := sgpGraphBound_pos_GAF8
+  have hC1 := edgeGraphBound_pos
+  have hC2 := slim_graph_bound_pos
   have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have he0 := χ.eg_pos 0
   have he1 := χ.eg_pos 1
@@ -215,8 +215,8 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
   have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
       (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
     hM.Λ_le
-  have hb : P.b ≤ min (bcf02Eta_BCF2K P.Δ)
-      (min (bcf02Sigma_BCF2K P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
+  have hb : P.b ≤ min (bcf02Eta P.Δ)
+      (min (bcf02Sigma P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
   have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
       (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
     hM.σs_le
@@ -263,7 +263,7 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
   have hϑ0 : E.ϑ 0 = θ₀ := by rw [hEϑ]
   have hϑ1 : E.ϑ 1 = θ₀ := by rw [hEϑ]
   have hϑ2 : E.ϑ 2 = θ₀ := by rw [hEϑ]
-  refine ⟨{ toBoundaryEarlyOver_BSTD1 := E
+  refine ⟨{ toBoundaryEarlyOver := E
             γ_le_γ₀ := by rw [eγ]; exact hγ
             γc_le_γ₀ := by rw [eγc]; exact hγc
             βc_le_ηc := by rw [eβc]; exact hβc
@@ -346,11 +346,11 @@ theorem exists_boundaryEarlyOverX_staged_layer_BSTD2 (Θ : BoundaryProducerThres
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact hθ₀ϑ }, hEϑ, P, hMR, hEP⟩
 
-theorem exists_boundaryEarlyOverX_staged_BSTD2 (Θ : BoundaryProducerThresholds_BSTD1)
-    (χ : BoundaryChainThresholds_BSTD2) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverX_BSTD2 Θ χ, ∃ P : C14PreFinal, Rq.toC14.Meets P ∧
-      E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
-  obtain ⟨E, -, P, hM, hEP⟩ := exists_boundaryEarlyOverX_staged_layer_BSTD2 Θ χ
+theorem exists_boundaryEarlyOverX_staged (Θ : BoundaryProducerThresholds)
+    (χ : BoundaryChainThresholds) (Rq : C14StagedRequestsSTG) :
+    ∃ E : BoundaryEarlyOverX Θ χ, ∃ P : C14Pre, Rq.toStagedRequests.Meets P ∧
+      E.toBoundaryEarlyParams = P.toBdryParams := by
+  obtain ⟨E, -, P, hM, hEP⟩ := exists_boundaryEarlyOverX_staged_layer Θ χ
     (θ₀ := min (1 / 200 : ℝ) χ.ϑ₀) (lt_min (by norm_num) χ.ϑ₀_pos)
     ((min_le_left _ _).trans_lt (by norm_num)) (min_le_right _ _) Rq
   exact ⟨E, P, hM, hEP⟩

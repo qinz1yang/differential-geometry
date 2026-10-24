@@ -29,7 +29,7 @@ theorem isOpen_cfsProjectedTube (π : H →L[ℝ] Hq) (F : X → H) (A : Set X) 
   rw [h]
   exact isOpen_biUnion fun p _ => isOpen_ball.preimage π.continuous
 
-theorem cfs25_closedSupport_neighborhood (π : H →L[ℝ] Hq) (F f : X → H) (A : Set X)
+theorem closedSupport_neighborhood (π : H →L[ℝ] Hq) (F f : X → H) (A : Set X)
     (r : X → ℝ) {O : Set H} (hO : IsOpen O) (hfO : ∀ p, f p ∈ O) {ψ : H → ℝ}
     (hψ : ContDiffOn ℝ ∞ ψ O)
     (hloc : ∀ p, f p ∈ tsupport ψ → p ∈ A ∧ π (f p) ∈ ball (π (F p)) (r p)) {h : H → H}
@@ -64,7 +64,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {Hq : Type*} [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-theorem cfs25_edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -101,7 +101,7 @@ theorem cfs25_edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
         segment ℝ (π (F p)) (π (f p)) ⊆ ball (π (F p)) (σ * ρ (sel p))) := by
   have hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p :=
     fun p => (herr p).trans (mul_le_mul_of_nonneg_right he4 (hρ p).le)
-  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := cfs23_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
+  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := bufferedEdgeCutoff_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
     hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h
     hhI hhg hxρF hedgeblock hedge
   refine ⟨hsmooth, hval, hplat, hseg, fun p hp => ?_⟩
@@ -124,7 +124,7 @@ theorem cfs25_edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
   exact ⟨⟨i, hpU, hη7, ht7⟩, hbuf.2.1, hbuf.2.2.1, hbuf.2.2.2.1, hbuf.2.2.2.2.1,
     hbuf.2.2.2.2.2⟩
 
-theorem cfs25_edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -165,12 +165,12 @@ theorem cfs25_edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (
           (fun z => z + cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
           (fun p => σ * ρ (sel p))) := by
-  obtain ⟨hsmooth, -, -, hseg, hloc⟩ := cfs25_edge_consumer hχ hχ0 hχ1 hχI hχmono hP1 hP N u v
+  obtain ⟨hsmooth, -, -, hseg, hloc⟩ := edge_consumer hχ hχ0 hχ1 hχI hχmono hP1 hP N u v
     xρ x1 x2 hu hv hxρ hx1 hx2 hΔ R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp π hπ m hm sel
     hsel hσ he4 he3 herr hZM t h hhI hhg hxρF hedgeblock hedge
   have hfO : ∀ p, f p ∈ {z | 0 < xρ z} := fun p => by
     simpa using (hseg p 1 ⟨zero_le_one, le_rfl⟩).1
-  refine cfs25_closedSupport_neighborhood π F f _ _ (isOpen_lt continuous_const xρ.continuous)
+  refine closedSupport_neighborhood π F f _ _ (isOpen_lt continuous_const xρ.continuous)
     hfO hsmooth (fun p hp => ?_) hk
   obtain ⟨hcore, -, -, hd, -, -⟩ := hloc p hp
   have hr : 0 < σ * ρ (sel p) := mul_pos hσ (hρ (sel p))
@@ -178,7 +178,7 @@ theorem cfs25_edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (
   rw [mem_ball, dist_eq_norm]
   linarith
 
-theorem cfs25_slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
     (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1) {X : Type*} {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (R : I → ℝ)
@@ -209,7 +209,7 @@ theorem cfs25_slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
         segment ℝ (π (F p)) (π (f p)) ⊆ ball (π (F p)) (σ * ρ (sel p))) := by
   have hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p :=
     fun p => (herr p).trans (mul_le_mul_of_nonneg_right he4 (hρ p).le)
-  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ
+  obtain ⟨hsmooth, hval, hplat, hsupp, hseg⟩ := uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ
     R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hplateau hpert hZM
   refine ⟨hsmooth, hval, hplat, hseg, fun p hp => ?_⟩
   have hcore := hsupp p hp
@@ -225,7 +225,7 @@ theorem cfs25_slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
     hsupport p (sel p) (hsel p).symm j hfullj σ e hσ he3 (herr p)
   exact ⟨hcore, hbuf.2.1, hbuf.2.2.1, hbuf.2.2.2.1, hbuf.2.2.2.2.1, hbuf.2.2.2.2.2⟩
 
-theorem cfs25_slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
     (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1) {X : Type*} {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (R : I → ℝ)
@@ -259,10 +259,10 @@ theorem cfs25_slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (
           (fun z => z + cfsUniformAxisCutoff χ ℓ R u v z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
           (fun p => σ * ρ (sel p))) := by
-  obtain ⟨hsmooth, -, -, -, hloc⟩ := cfs25_slim_consumer hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R
+  obtain ⟨hsmooth, -, -, -, hloc⟩ := slim_consumer hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R
     hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hplateau π hπ m hm hfull sel hsel hσ he4 he3
     herr hZM
-  refine cfs25_closedSupport_neighborhood π F f _ _ isOpen_univ (fun _ => mem_univ _)
+  refine closedSupport_neighborhood π F f _ _ isOpen_univ (fun _ => mem_univ _)
     hsmooth.contDiffOn (fun p hp => ?_) hk
   obtain ⟨hcore, -, -, hd, -, -⟩ := hloc p hp
   have hr : 0 < σ * ρ (sel p) := mul_pos hσ (hρ (sel p))
@@ -285,7 +285,7 @@ theorem cfsUniformAxisCutoff_comp_of_factor (χ : ℝ → ℝ) (ℓ : ℝ) (R : 
   funext z
   simp only [Function.comp_apply, cfsUniformAxisCutoff, cfsAxisGate, hu, hv]
 
-theorem cfs25_slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrthogonalProjection]
+theorem slim_adjustment_factor (Q₃ Q₂ : Submodule ℝ H) [Q₃.HasOrthogonalProjection]
     [Q₂.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {Pm : H → H} (hPm : ∀ z, Pm z ∈ Q₃)
     (χ : ℝ → ℝ) (ℓ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
     (hu : ∀ i z, u i (Q₂.starProjection z) = u i z)
@@ -323,7 +323,7 @@ theorem starProjection_adjustmentMap_eq_zero (Q V : Submodule ℝ H) [Q.HasOrtho
     rw [← hVQ', DifferentialGeometry.Analysis.starProjection_orthogonal_adjustmentMap Q hPm ψ z,
       hVQ', hz]
 
-theorem cfs25_zero_marker_of_locality (V : Submodule ℝ H) [V.HasOrthogonalProjection]
+theorem zero_marker_of_locality (V : Submodule ℝ H) [V.HasOrthogonalProjection]
     (Q : ℕ → Submodule ℝ H) [∀ k, (Q k).HasOrthogonalProjection]
     [∀ k, (Q k)ᗮ.HasOrthogonalProjection] (Pm : ℕ → H → H) (hPm : ∀ k z, Pm k z ∈ Q k)
     (ψ : ℕ → H → ℝ) {X : Type*} (g : ℕ → X → H)
@@ -352,7 +352,7 @@ end Factorization
 section Parameters
 
 open DifferentialGeometry.Analysis in
-theorem cfs25_parameter_choice (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
+theorem parameter_choice (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
     (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0)) {cadj L₀ Ω P : ℝ} (N : ℕ) (C : Fin 3 → ℝ)
     (hcadj : 0 < cadj) (hP1 : 1 ≤ P) (hL : 0 ≤ L₀) (hΩ : 1 ≤ Ω) (hC : ∀ j, 0 < C j) :
     ∃ c Γ S : Fin 3 → ℝ,

@@ -8,8 +8,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Polynomi
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 
 set_option autoImplicit false
 

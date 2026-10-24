@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] diskCharts_ASMCERT
+attribute [local instance] diskCharts
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -26,17 +26,17 @@ def EdgeHandle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
     have hd := (H.smooth p).mdifferentiableAt (by simp)
     have he : MDifferentiableAt W₀.model W₁.model e (H.map p) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (mfderiv_diffeo_bijective_R74 e (H.map p)).comp (H.mfderiv_bijective p)
+    exact (mfderiv_diffeo_bijective e (H.map p)).comp (H.mfderiv_bijective p)
   injective := e.injective.comp H.injective
   interior := by
-    rw [range_comp, ← image_interior_carrier_R74 e]
+    rw [range_comp, ← image_interior_carrier e]
     exact image_mono H.interior
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsEdges_FC39P0
+attribute [local instance] diskChartsEdges
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -99,7 +99,7 @@ def EdgeComponentModels.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁
     have he : MDifferentiableAt W₀.model W₁.model e (M.circleTriv j p) :=
       e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (mfderiv_diffeo_bijective_R74 e _).comp (M.circleTriv_mfderiv j p)
+    exact (mfderiv_diffeo_bijective e _).comp (M.circleTriv_mfderiv j p)
   circleTriv_injective j := e.injective.comp (M.circleTriv_injective j)
   circleTriv_range j := by
     have h := e.image_restrictOpens74 P.source
@@ -142,4 +142,4 @@ theorem EdgeComponentModels.mapCarrier74_circleTriv
       (M.mapCarrier74 e hk).circleCount = M.circleCount :=
   ⟨rfl, rfl, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

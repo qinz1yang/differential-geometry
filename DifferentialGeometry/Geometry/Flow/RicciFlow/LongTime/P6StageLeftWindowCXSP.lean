@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.exists_stage_left_window_CXSP
+theorem ObservedHistory.exists_stage_left_window
     (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     (hage : H.time (H.activeStage v) < (v : ℝ))
     (p q : (H.stageAt v).Carrier) {X : ℝ≥0∞}

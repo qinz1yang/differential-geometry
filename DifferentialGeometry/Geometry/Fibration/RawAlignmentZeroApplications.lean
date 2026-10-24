@@ -48,14 +48,14 @@ local instance instMetricCZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace 
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem single_zero_sub_KA5 (a b : ℝ) :
+theorem single_zero_sub (a b : ℝ) :
     EuclideanSpace.single (0 : Fin 1) a - EuclideanSpace.single 0 b =
       EuclideanSpace.single 0 (a - b) := by
   ext m
   fin_cases m
   simp
 
-theorem tcp02_zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -74,11 +74,11 @@ theorem tcp02_zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (h�
           A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           ∀ x y, dist x i < 1000 * ρ i → dist y i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k y)) -
-              A₀ (circleRaw_KA3 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+              A₀ (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
                   i x -
-                circleRaw_KA3 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+                circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
                   i y)‖ < 2 * E₀ := by
-  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := tcp02_rowZ hE hν hν1
+  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := rowZ hE hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩
@@ -87,13 +87,13 @@ theorem tcp02_zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (h�
   obtain ⟨A₀, hA₀, hal⟩ := (hrow' P hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hβ1 hb hσL i
     hi).2.2.2 k hk hmeet
   refine ⟨A₀, hA₀, fun x y hx hy => ?_⟩
-  have h := norm_sub_sub_lt_of_affine_KA3 A₀ (s := 1) (c := EuclideanSpace.single 0
+  have h := norm_sub_sub_lt_of_affine A₀ (s := 1) (c := EuclideanSpace.single 0
     ((ρ i)⁻¹ * dist k i))
     (a := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k x))
     (a' := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k y))
-    (by rw [one_smul, sub_right_comm, single_zero_sub_KA5, ← mul_sub]; exact hal x hx)
-    (by rw [one_smul, sub_right_comm, single_zero_sub_KA5, ← mul_sub]; exact hal y hy)
-  rw [one_smul, single_zero_sub_KA5, ← mul_sub] at h
+    (by rw [one_smul, sub_right_comm, single_zero_sub, ← mul_sub]; exact hal x hx)
+    (by rw [one_smul, sub_right_comm, single_zero_sub, ← mul_sub]; exact hal y hy)
+  rw [one_smul, single_zero_sub, ← mul_sub] at h
   exact h
 
 end DifferentialGeometry.Geometry.Collapse

@@ -3,6 +3,9 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.VolumeConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarConvergence
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Integration.UniformConvergence
+import DifferentialGeometry.Geometry.Metric.ChartDensity
 
 noncomputable section
 
@@ -49,18 +52,8 @@ private theorem continuousOn_chartDensity_of_gram
     (x : M) {S : Set (ℝ × E)} (hG : ContinuousOn (chartGramOp G x) S) :
     ContinuousOn (fun z : ℝ × E =>
       chartDensity (G.metric z.1) x ((extChartAt I x).symm z.2)) S := by
-  classical
-  let e := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-  let density : (E →L[ℝ] E) → ℝ := fun A =>
-    Real.sqrt (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
-      inner ℝ (A (e i)) (e j)).det
-  have hmatrix : Continuous (fun A : E →L[ℝ] E =>
-      Matrix.of fun i j : Fin (Module.finrank ℝ E) => inner ℝ (A (e i)) (e j)) :=
-    continuous_matrix fun i j =>
-      (continuous_id.clm_apply continuous_const).inner continuous_const
-  have hd : Continuous density := Real.continuous_sqrt.comp hmatrix.matrix_det
-  have hc := hd.comp_continuousOn hG
-  simpa only [density, Function.comp_def, e, chartDensity_eq_sqrt_det_chartGramOp] using hc
+  exact DifferentialGeometry.Geometry.Metric.continuousOn_chartDensity_of_continuousOn_chartGram
+    G x hG
 
 theorem continuousOn_poleEndpoint_chartDensity
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
@@ -204,59 +197,10 @@ theorem integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
         F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
         (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c) ha
   have hScalar₀ : ContinuousOn scalar₀ C := hScalar.continuousOn hScalarCont.frequently
-  have hSourceInt : ∀ᶠ k in atTop,
-      Integrable (fun z => w z * density k z * scalar k z) (ν.restrict C) :=
-    hScalarCont.mono fun k hk => ((hw.mul (hDensityCont k)).mul hk).integrableOn_compact hC
-  have hTargetInt : Integrable (fun z => w z * density₀ z * scalar₀ z) (ν.restrict C) :=
-    ((hw.mul hDensity₀).mul hScalar₀).integrableOn_compact hC
-  obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hDensity₀
-  obtain ⟨L, hL⟩ := hC.exists_bound_of_continuousOn hScalar₀
-  let BD := max B 0 + 1
-  let BS := max L 0 + 1
-  have hBD : 0 ≤ BD := by
-    dsimp [BD]
-    positivity
-  have hbound : ∀ᶠ k in atTop, ∀ᵐ z ∂ν.restrict C,
-      ‖w z * density k z * scalar k z‖ ≤ ‖w z‖ * BD * BS := by
-    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hDensity 1 zero_lt_one,
-      Metric.tendstoUniformlyOn_iff.mp hScalar 1 zero_lt_one] with k hd hs
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    have hdclose : ‖density k z - density₀ z‖ < 1 := by
-      simpa only [dist_eq_norm, norm_sub_rev] using hd z hz
-    have hsclose : ‖scalar k z - scalar₀ z‖ < 1 := by
-      simpa only [dist_eq_norm, norm_sub_rev] using hs z hz
-    have hdtriangle : ‖density k z‖ ≤ ‖density k z - density₀ z‖ + ‖density₀ z‖ := by
-      calc
-        ‖density k z‖ = ‖(density k z - density₀ z) + density₀ z‖ := by rw [sub_add_cancel]
-        _ ≤ ‖density k z - density₀ z‖ + ‖density₀ z‖ := norm_add_le _ _
-    have hstriangle : ‖scalar k z‖ ≤ ‖scalar k z - scalar₀ z‖ + ‖scalar₀ z‖ := by
-      calc
-        ‖scalar k z‖ = ‖(scalar k z - scalar₀ z) + scalar₀ z‖ := by rw [sub_add_cancel]
-        _ ≤ ‖scalar k z - scalar₀ z‖ + ‖scalar₀ z‖ := norm_add_le _ _
-    have hdB : ‖density k z‖ ≤ BD := by
-      dsimp only [BD]
-      apply hdtriangle.trans
-      exact (add_le_add hdclose.le ((hB z hz).trans (le_max_left B 0))).trans_eq
-        (add_comm 1 (max B 0))
-    have hsB : ‖scalar k z‖ ≤ BS := by
-      dsimp only [BS]
-      apply hstriangle.trans
-      exact (add_le_add hsclose.le ((hL z hz).trans (le_max_left L 0))).trans_eq
-        (add_comm 1 (max L 0))
-    rw [norm_mul, norm_mul]
-    exact mul_le_mul
-      (mul_le_mul_of_nonneg_left hdB (norm_nonneg _)) hsB (norm_nonneg _)
-      (mul_nonneg (norm_nonneg _) hBD)
-  have hDomInt : Integrable (fun z => ‖w z‖ * BD * BS) (ν.restrict C) :=
-    ((hw.norm.mul continuousOn_const).mul continuousOn_const).integrableOn_compact hC
-  have hPointwise : ∀ᵐ z ∂ν.restrict C,
-      Tendsto (fun k => w z * density k z * scalar k z) atTop
-        (𝓝 (w z * density₀ z * scalar₀ z)) := by
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    exact (tendsto_const_nhds.mul (hDensity.tendsto_at hz)).mul (hScalar.tendsto_at hz)
-  exact ⟨hTargetInt, hSourceInt,
-    tendsto_integral_filter_of_dominated_convergence (fun z => ‖w z‖ * BD * BS)
-      (hSourceInt.mono fun _ hk => hk.aestronglyMeasurable) hbound hDomInt hPointwise⟩
+  have hmain := DifferentialGeometry.Analysis.tendsto_integral_mul_of_tendstoUniformlyOn
+    (μ := ν) (s := C) hC hw hDensity hScalar
+    (Eventually.of_forall hDensityCont) hScalarCont
+  simpa only [density, scalar, ν, C] using hmain
 
 end HalfLineMetricConvergenceData
 

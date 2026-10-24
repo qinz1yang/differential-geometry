@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeUnconditional_S10
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,15 +16,15 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem thick_subsequence_CX6 {S : LatePointSequence_S13 F} {w : ℝ}
-    (h : IsWThickSequence_S13 S w) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
-    IsWThickSequence_S13 (S.subsequence σ hσ) w := fun j => h (σ j)
+theorem thick_subsequence {S : LatePointSequence F} {w : ℝ}
+    (h : IsWThickSequence S w) (σ : ℕ → ℕ) (hσ : StrictMono σ) :
+    IsWThickSequence (S.subsequence σ hσ) w := fun j => h (σ j)
 
-theorem eventually_no_thick_points_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+theorem eventually_no_thick_points {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F) (w : ℝ) (hw : 0 < w)
-    (hextract : ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
-    (hempty : ∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsActualWThickLimit_S13 F w M) :
+    (hneg : EventuallyNegativeScalar F) (w : ℝ) (hw : 0 < w)
+    (hextract : ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
+    (hempty : ∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsWThickLimit F w M) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T < s.time → ∀ p : s.stage.Carrier,
       ¬ ∃ r : ℝ, 0 < r ∧ curvatureRadius s.normalizedMetric p = ENNReal.ofReal r ∧
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r := by
@@ -31,27 +32,27 @@ theorem eventually_no_thick_points_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryP
   by_contra hn
   push Not at hn
   choose s hs p r hr hrad hvol using fun n : ℕ => hn (n : ℝ)
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := s
       times_tendsto := tendsto_atTop_mono (fun n => (hs n).le) tendsto_natCast_atTop_atTop
       point := p }
-  have hthick : IsWThickSequence_S13 S w := fun n => ⟨r n, hr n, hrad n, hvol n⟩
+  have hthick : IsWThickSequence S w := fun n => ⟨r n, hr n, hrad n, hvol n⟩
   obtain ⟨σ, hσ, M, hconv⟩ := hextract hw S hthick
-  exact hempty M ⟨S.subsequence σ hσ, thick_subsequence_CX6 hthick σ hσ, hconv⟩
+  exact hempty M ⟨S.subsequence σ hσ, thick_subsequence hthick σ hσ, hconv⟩
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem canonical_limit_volume_bound_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    ∃ V : ℝ, 0 < V ∧ ∀ (S : LatePointSequence_S13 F) (σ : ℕ → ℕ), StrictMono σ →
+theorem canonical_limit_volume_bound {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    ∃ V : ℝ, 0 < V ∧ ∀ (S : LatePointSequence F) (σ : ℕ → ℕ), StrictMono σ →
       ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ)
         (C : MetricConvergenceData Φ),
         (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) →
         Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric univ ≤ ENNReal.ofReal V := by
-  obtain ⟨V, hV, hvolume⟩ := normalizedVolumeBounded_S13_unconditional_S10 Hp
+  obtain ⟨V, hV, hvolume⟩ := normalizedVolumeBounded Hp
   refine ⟨V, hV, ?_⟩
   intro S σ hσ L Φ C hcan
   let ν := Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric
@@ -66,7 +67,7 @@ theorem canonical_limit_volume_bound_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurger
         (fun _ _ => (1 : ℝ≥0∞)) (fun _ => measurable_const) (f := fun _ => 1) (B := 1)
         ENNReal.one_ne_top (Eventually.of_forall fun _ _ _ => le_rfl)
         (fun _ _ => tendsto_const_nhds)
-      dsimp only [LatePointSequence_S13.pointedSeq] at h
+      dsimp only [LatePointSequence.pointedSeq] at h
       have h' : Tendsto (fun n => Integral.Measure.riemannianVolumeMeasure ThreeModel
           (S.slices (σ n)).stage.Carrier (S.slices (σ n)).normalizedMetric (Φ.map n '' K))
           atTop (𝓝 (∫⁻ _x in K, (1 : ℝ≥0∞) ∂ν)) :=

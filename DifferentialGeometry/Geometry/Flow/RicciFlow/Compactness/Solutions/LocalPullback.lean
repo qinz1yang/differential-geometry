@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 

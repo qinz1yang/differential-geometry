@@ -9,11 +9,11 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem cbaseDomain_congr_OCL {Y : Type*} [TopologicalSpace Y]
+theorem cbaseDomain_congr {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] {V V' : TopologicalSpace.Opens Y} (hV : V = V')
     {C : Set V} {C' : Set V'}
     (hC : ∀ y (hy : y ∈ V), (⟨y, hy⟩ : V) ∈ C ↔ (⟨y, hV ▸ hy⟩ : V') ∈ C')
@@ -33,131 +33,131 @@ theorem cbaseDomain_congr_OCL {Y : Type*} [TopologicalSpace Y]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem goodCut_edgeSet_EFE_OCL :
-    S.chain.toGaf02ChainE.cutM2_R74 (S.goodCut_OCL B hT hεr).K₃.carrier ∩
-        Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource_EFE |
-          S.chain.toGaf02ChainE.edgeHeight_EFE x ≤ 4 * R.later.excl.Δ} =
-      (S.goodCut_OCL B hT hεr).edgeSet := by
-  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel_R74
+theorem goodCut_edgeSet :
+    S.chain.toGaf02ChainE.cutM2 (S.goodCut B hT hεr).K₃.carrier ∩
+        Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource |
+          S.chain.toGaf02ChainE.edgeHeight x ≤ 4 * R.later.excl.Δ} =
+      (S.goodCut B hT hεr).edgeSet := by
+  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel
   ext x
   constructor
   · rintro ⟨hM, ⟨y, hy, rfl⟩⟩
     refine ⟨hM, ?_⟩
     rw [hreg]
-    exact ⟨S.chain.toGaf02ChainE.edgeSource_mem_EFE y.2, hy⟩
+    exact ⟨S.chain.toGaf02ChainE.edgeSource_mem y.2, hy⟩
   · intro hx
     have hx2 := hx.2
     rw [hreg] at hx2
-    have hh : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74 := by
-      rw [S.height_eq_OCL]
+    have hh : S.toE.toRowsSource.height x ≤ R.edgeLevel := by
+      rw [S.height_eq]
       exact hx2.2
-    have hU := S.goodCut_edge_local_OCL B hT hεr
-      ((S.goodCut_OCL B hT hεr).edgeBaseOpen_sub ⟨x, hx, rfl⟩) hh
+    have hU := S.goodCut_edge_local B hT hεr
+      ((S.goodCut B hT hεr).edgeBaseOpen_sub ⟨x, hx, rfl⟩) hh
     exact ⟨hx.1, ⟨x, ⟨hU, hx2.1.2⟩⟩, hx2.2, rfl⟩
 
-theorem goodCut_hcpt_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
-    IsCompact (S.chain.toGaf02ChainE.cutM2_R74 (S.goodCut_OCL B hT hεr).K₃.carrier ∩
-      Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource_EFE |
-        S.chain.toGaf02ChainE.edgeHeight_EFE x ≤ 4 * R.later.excl.Δ}) := by
-  rw [S.goodCut_edgeSet_EFE_OCL B hT hεr]
+theorem goodCut_hcpt (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
+    IsCompact (S.chain.toGaf02ChainE.cutM2 (S.goodCut B hT hεr).K₃.carrier ∩
+      Subtype.val '' {x : S.chain.toGaf02ChainE.edgeSource |
+        S.chain.toGaf02ChainE.edgeHeight x ≤ 4 * R.later.excl.Δ}) := by
+  rw [S.goodCut_edgeSet B hT hεr]
   exact Htail.edge_compact
 
 variable (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-theorem cut_C₂_EFE_OCL {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B : ClosedBases74 S}
-    {hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K))}
-    {hεr : εr < 1 / 2} {y : ↥(S.chain.toChain.finalBase_BAS 1)}
-    (hy : y ∈ S.chain.toGaf02ChainE.edgeBaseOpens_EFE) :
-    (y : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).C₂ ↔
-      (⟨y, hy⟩ : S.chain.toGaf02ChainE.edgeBaseOpens_EFE) ∈ S.chain.toGaf02ChainE.edgeProj_EFE ''
-        {x : S.chain.toGaf02ChainE.edgeSource_EFE |
-          (x : M.X) ∈ S.chain.toGaf02ChainE.cutM2_R74 (S.goodCut_OCL B hT hεr).K₃.carrier ∧
-            S.chain.toGaf02ChainE.edgeHeight_EFE x ≤ 4 * R.later.excl.Δ} := by
+theorem cut_C₂ {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
+    {hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K))}
+    {hεr : εr < 1 / 2} {y : ↥(S.chain.toChain.finalBase 1)}
+    (hy : y ∈ S.chain.toGaf02ChainE.edgeBaseOpens) :
+    (y : S.blockSpace) ∈ (S.goodCut B hT hεr).C₂ ↔
+      (⟨y, hy⟩ : S.chain.toGaf02ChainE.edgeBaseOpens) ∈ S.chain.toGaf02ChainE.edgeProj ''
+        {x : S.chain.toGaf02ChainE.edgeSource |
+          (x : M.X) ∈ S.chain.toGaf02ChainE.cutM2 (S.goodCut B hT hεr).K₃.carrier ∧
+            S.chain.toGaf02ChainE.edgeHeight x ≤ 4 * R.later.excl.Δ} := by
   constructor
   · rintro ⟨x', hx', hq⟩
-    have hx'' : x' ∈ (S.goodCut_OCL B hT hεr).edgeSet := hx'
-    rw [← S.goodCut_edgeSet_EFE_OCL B hT hεr] at hx''
+    have hx'' : x' ∈ (S.goodCut B hT hεr).edgeSet := hx'
+    rw [← S.goodCut_edgeSet B hT hεr] at hx''
     obtain ⟨hM, ⟨z, hz, rfl⟩⟩ := hx''
     exact ⟨z, ⟨hM, hz⟩, Subtype.ext (Subtype.ext hq)⟩
   · rintro ⟨z, ⟨hM, hz⟩, hzy⟩
-    have hz' : (z : M.X) ∈ (S.goodCut_OCL B hT hεr).edgeSet := by
-      rw [← S.goodCut_edgeSet_EFE_OCL B hT hεr]
+    have hz' : (z : M.X) ∈ (S.goodCut B hT hεr).edgeSet := by
+      rw [← S.goodCut_edgeSet B hT hεr]
       exact ⟨hM, ⟨z, hz, rfl⟩⟩
     refine ⟨z, hz', ?_⟩
-    have h1 := congrArg (fun c : S.chain.toGaf02ChainE.edgeBaseOpens_EFE =>
-      ((c : ↥(S.chain.toChain.finalBase_BAS 1)) : S.blockSpace_R74)) hzy
+    have h1 := congrArg (fun c : S.chain.toGaf02ChainE.edgeBaseOpens =>
+      ((c : ↥(S.chain.toChain.finalBase 1)) : S.blockSpace)) hzy
     exact h1
 
-theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
-    ∀ c ∈ frontier (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
-        Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen),
-      ∃ U : TopologicalSpace.Opens (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen, c ∈ U ∧
-        ∃ φ : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen → ℝ,
+theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
+    ∀ c ∈ frontier (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₂ :
+        Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen),
+      ∃ U : TopologicalSpace.Opens (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen, c ∈ U ∧
+        ∃ φ : (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen → ℝ,
           ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
-          (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
-            Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) ∩ U =
+          (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₂ :
+            Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) ∩ U =
             {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
-  by_cases hC2 : (S.goodCut_OCL B hT hεr).C₂ = ∅
+  by_cases hC2 : (S.goodCut B hT hεr).C₂ = ∅
   · intro c hc
     exfalso
-    have hCb : (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
-        Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) = ∅ := by
+    have hCb : (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₂ :
+        Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) = ∅ := by
       refine eq_empty_iff_forall_notMem.mpr fun c' hc' => ?_
-      let b : ↥(S.chain.toChain.finalBase_BAS 1) := c'.1
-      have h1 : (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).C₂ := hc'
+      let b : ↥(S.chain.toChain.finalBase 1) := c'.1
+      have h1 : (b : S.blockSpace) ∈ (S.goodCut B hT hεr).C₂ := hc'
       rw [hC2] at h1
       exact h1
     rw [hCb, frontier_empty] at hc
     exact hc
-  · have hV : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen =
-        S.chain.toGaf02ChainE.edgeBaseOpens_EFE := by
+  · have hV : (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen =
+        S.chain.toGaf02ChainE.edgeBaseOpens := by
       apply TopologicalSpace.Opens.ext
       ext w
-      let b : ↥(S.chain.toChain.finalBase_BAS 1) := w
-      change (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen ↔
-        (b : S.blockSpace_R74) ∈ edgeRatio_R74 S.F.family.toLocalChartPacketsC14
-      rw [(S.goodCut_bases_OCL B hT hεr).2.1 hC2]
+      let b : ↥(S.chain.toChain.finalBase 1) := w
+      change (b : S.blockSpace) ∈ (S.goodCut B hT hεr).edgeBaseOpen ↔
+        (b : S.blockSpace) ∈ edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
+      rw [(S.goodCut_bases B hT hεr).2.1 hC2]
       exact ⟨fun h => h.2, fun h => ⟨b.2, h⟩⟩
-    obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec_OCL hεr
-    have hE := R.edpE_numerics_RGC hT hNb hcw
-    have h := S.chain.edgeCompactDomain_EFE A hεr R.two_le_Δ_EDP23 hE.2.2.1 hE.2.2.2.1
+    obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
+    have hE := R.edpE_numerics hT hNb hcw
+    have h := S.chain.edgeCompactDomain A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
       hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
-      R.qe_le_thousandth_OCL (R.b_mul_le_OCL hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
-      hE.2.2.2.2.2.2.2.2 (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr) hD hKs hKF
-      (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr)
-      (S.goodCut_hcpt_OCL B hT hεr Htail)
-    exact cbaseDomain_congr_OCL hV
-      (fun y hy => cut_C₂_EFE_OCL (S := S) (B := B) (hT := hT) (hεr := hεr) (hV ▸ hy)) h.2.2
+      R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
+      hE.2.2.2.2.2.2.2.2 (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
+      (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr)
+      (S.goodCut_hcpt B hT hεr Htail)
+    exact cbaseDomain_congr hV
+      (fun y hy => cut_C₂ (S := S) (B := B) (hT := hT) (hεr := hεr) (hV ▸ hy)) h.2.2
 
-theorem edgeCutFactsAt2_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
-    (rank_two : ∀ x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource,
-      (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x =
-        (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level →
+theorem edgeCutFactsAt2 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+    (rank_two : ∀ x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource,
+      (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
+        (S.closedStagesAt B hT hεr A zero).A.edge.level →
       Surjective fun v : TangentSpace W.model (x : W.Carrier) =>
-        (mfderiv W.model (𝓡 1) ((S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
-            (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) x v,
-          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x v)) :
-    EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut :=
-  S.edgeCutFactsAt_OCL B hT hεr A zero hNb hcw Htail rank_two
+        (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
+            (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x v,
+          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x v)) :
+    EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut :=
+  S.edgeCutFactsAt B hT hεr A zero hNb hcw Htail rank_two
     (S.edge_cbase_domain_at_OCL B hT hεr A zero hNb hcw Htail)
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

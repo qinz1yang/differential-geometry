@@ -402,7 +402,7 @@ theorem exists_loop_split_smooth_atlas :
         (loopSecondChart N endpoint chart s hloop).toBallChart
         (disjoint_loop_charts N endpoint chart s hloop hdisj) a.val.toHomeomorph) := by
     rintro i _ ⟨x, hx, rfl⟩
-    obtain ⟨hx', hb'⟩ := hb i x (closedBall_subset_closedBall (by norm_num) hx)
+    obtain ⟨hx', hb'⟩ := hb i x (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
     exact ⟨⟨_, hx'⟩, hb'.symm⟩
   have hcore := loop_seamCore_isLocalDiffeomorph N endpoint chart s hloop hdisj a S F b hb C D H hH hR
   have hseam := loop_seamChart_isLocalDiffeomorph N endpoint chart s hloop hdisj a S F b hbcore D H hH

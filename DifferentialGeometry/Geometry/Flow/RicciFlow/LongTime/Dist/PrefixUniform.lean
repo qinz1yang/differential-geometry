@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_eventPrefix_uniform_C11G2 :
+theorem exists_hgeom_eventPrefix_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -129,23 +129,23 @@ theorem exists_hgeom_eventPrefix_uniform_C11G2 :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe
     hsmallK hclock
     hX hwin hlate a₀ ha₀ hpinK hscal q T₀ recordsK hcanK hacc0 hm hDm hsepWK
   exact hA ℓ₀ hℓ₀1 hℓ₀2 Hs Te pe aSeed haT seedTrace s hst has y R r hR
-    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix_C11G2 (j n) (hjt n) (htj n) (Te n) (Tk n)
+    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n) (Tk n)
       (hTe n) (pe n) (pk n) (hpe n) (hsmallK n))
     hclock hX hwin hlate ha₀
-    (fun n => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm
     (fun C hC T hT => (hsepWK C hC T hT).mono fun n hn e he b hwe =>
       hn (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) e) e.isLt he b hwe)
 
-theorem hrate_eventPrefix_uniform_C11G2 :
+theorem hrate_eventPrefix_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -235,7 +235,7 @@ theorem hrate_eventPrefix_uniform_C11G2 :
               ((seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
               (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
             ENNReal.ofReal (c * Real.sqrt (R n) * ((Hs n).time e.succ - τ))) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix_uniform.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe
     hsmallK hclock
@@ -244,14 +244,14 @@ theorem hrate_eventPrefix_uniform_C11G2 :
     hTe hpe
     hsmallK hclock hX hwin hlate ha₀ hpinK hscal q T₀ recordsK hcanK
     (fun n => (hacc0 n).trans (min_le_left _ _)) hm hDm hsepWK
-  exact hrate_of_endpoint_bounds_C11D Hs Te pe aSeed haT seedTrace s hst has y R hR q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
+  exact exists_distanceRate_of_endpointBounds Hs Te pe aSeed haT seedTrace s hst has y R hR q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n e he =>
-      ((K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n) e he).old_eq_retained)
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+      ((K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n) e he).old_eq_retained)
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     (fun n => (hacc0 n).trans (min_le_right _ _)) hDm hT₀ hgeom
 
-theorem hdist_Kdata_pointwise_eventPrefix_uniform_C11G2 :
+theorem hdist_Kdata_pointwise_eventPrefix_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -274,10 +274,10 @@ theorem hdist_Kdata_pointwise_eventPrefix_uniform_C11G2 :
       (∀ n, HEq (yE n) (y n)) → (∀ n, HEq (pe n) (pT n)) →
       (∀ n (m : Fin ((Hs n).eventCount + 1)) (h1 : (Hs n).activeStage (aE n) ≤ m)
         (h2 : m ≤ (Hs n).activeStage (Te n))
-        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m)
-        (h2' : (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
+        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx (j n) (hjt n) (htj n) m)
+        (h2' : (K n).eIdx (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
         (seedE n).point m h1 h2 =
-          (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
+          (seedTrace n).point ((K n).eIdx (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
@@ -338,19 +338,19 @@ theorem hdist_Kdata_pointwise_eventPrefix_uniform_C11G2 :
                 ((seedTrace n).point ((Kh n).activeStage (σ n))
                   ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Kh σ y R r L Tn aSeed haT hsT has pT seedTrace Te aE sE haTe
     hsTe hasE
     pe yE seedE hsE haE hTe hyE hpE hseed hR hL hsmallK hclockK hX a₀ ha₀ hpinK q T₀ recordsK hcanK
     hacc0 hm hDm D T hD hT hwin hlate hscal hsepWK hT₀
   have hdistE := hC ℓ₀ hℓ₀1 hℓ₀2 Hs Te pe aE haTe seedE sE hsTe hasE yE R r L hR hL
-    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix_C11G2 (j n) (hjt n) (htj n) (Te n)
+    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n)
       (Tn n) (hTe n) (pe n) (pT n) (hpE n) (hsmallK n))
     (fun n => by rw [haE n, hTe n]; exact hclockK n) hX ha₀
-    (fun n => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n) (hpinK n)) q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm D T hD hT
     (hwin.mono fun n h => by rw [haE n, hsE n]; exact h)
     (hlate.mono fun n h => by rw [hsE n]; exact h) hscal
@@ -359,10 +359,10 @@ theorem hdist_Kdata_pointwise_eventPrefix_uniform_C11G2 :
         (by rw [← hsE n]; exact hwe))
     (hT₀.mono fun n h => by rw [hsE n]; exact h)
   filter_upwards [hdistE] with n hn
-  exact (K n).hdist_of_eventPrefix_C11G2 (j n) (hjt n) (htj n) (haT n) (hsT n) (has n)
+  exact (K n).hdist_of_eventPrefix (j n) (hjt n) (htj n) (haT n) (hsT n) (has n)
     (seedTrace n) (haTe n) (hsTe n) (hasE n) (seedE n) (hsE n) (haE n) (hyE n) (hseed n) hn
 
-theorem hdist_Kdata_eventPrefix_uniform_C11G2 :
+theorem hdist_Kdata_eventPrefix_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
@@ -385,10 +385,10 @@ theorem hdist_Kdata_eventPrefix_uniform_C11G2 :
       (∀ n, HEq (yE n) (y n)) → (∀ n, HEq (pe n) (pT n)) →
       (∀ n (m : Fin ((Hs n).eventCount + 1)) (h1 : (Hs n).activeStage (aE n) ≤ m)
         (h2 : m ≤ (Hs n).activeStage (Te n))
-        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m)
-        (h2' : (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
+        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx (j n) (hjt n) (htj n) m)
+        (h2' : (K n).eIdx (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
         (seedE n).point m h1 h2 =
-          (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
+          (seedTrace n).point ((K n).eIdx (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
@@ -449,7 +449,7 @@ theorem hdist_Kdata_eventPrefix_uniform_C11G2 :
                 ((seedTrace n).point ((Kh n).activeStage (σ n))
                   ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hB⟩ := hdist_Kdata_pointwise_eventPrefix_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := hdist_Kdata_pointwise_eventPrefix_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Kh σ y R r L Tn aSeed haT hsT has pT seedTrace Te aE sE haTe
     hsTe hasE

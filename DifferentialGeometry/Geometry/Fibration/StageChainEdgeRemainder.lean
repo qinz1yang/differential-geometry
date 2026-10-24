@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem fdc03_height_numbers_FDC {Δ r F A s c₀ c₂ a : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
+theorem height_numbers {Δ r F A s c₀ c₂ a : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (ha : a ≤ 36 / 10) (hF : F ≤ a * Δ * r)
     (hA : A < F + c₂ * r) (hs : (1 - c₀) * r < s) : A < 4 * Δ * s := by
   have h1 : 4 * Δ * ((1 - c₀) * r) ≤ 4 * Δ * s := mul_le_mul_of_nonneg_left hs.le (by positivity)
@@ -47,7 +47,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem height_lt_of_low_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p : X}
+theorem height_lt_of_low (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p : X}
     (ht : P.edge.smoothing p / ρ p ≤ 36 / 10 * Δ) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
       C.scale p < 4 * Δ := by
@@ -61,9 +61,9 @@ theorem height_lt_of_low_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p : X}
   rw [div_lt_iff₀ hsp]
   have hF : P.edge.smoothing p ≤ 36 / 10 * Δ * ρ p := by
     rwa [div_le_iff₀ hrp] at ht
-  exact fdc03_height_numbers_FDC hΔ hrp hc0 hc2 le_rfl hF (C.heightAxis_value_EDPE p).2 hs
+  exact height_numbers hΔ hrp hc0 hc2 le_rfl hF (C.heightAxis_value p).2 hs
 
-theorem vertical_eq_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem vertical_eq (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ} =
@@ -74,11 +74,11 @@ theorem vertical_eq_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   simp only [mem_union, mem_ofPred_eq]
   constructor
   · rintro (h | h)
-    · exact (C.height_lt_of_low_FDC (by linarith)).le
+    · exact (C.height_lt_of_low (by linarith)).le
     · exact h.2
   · exact fun h => Or.inr ⟨(C.scale_pos p).2, h⟩
 
-theorem fibre_constancy_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p p' : X}
+theorem fibre_constancy (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p p' : X}
     (h : C.E p = C.E p') :
     C.scale p = C.scale p' ∧
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -111,11 +111,11 @@ theorem fibre_constancy_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {p p' : X}
         C.scale p' := by
     rw [h, hs]
   refine ⟨hs, hT, ?_, by rw [h]⟩
-  rw [C.vertical_eq_FDC]
+  rw [C.vertical_eq]
   simp only [mem_ofPred_eq]
   rw [hT]
 
-theorem edge_vector_lt_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edge_vector_lt (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hζ : P.edge.cutoff j.1 q = 1) :
     ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -123,11 +123,11 @@ theorem edge_vector_lt_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
   have hc2pos : 0 < c 2 := by
-    obtain ⟨h0, h1, h2⟩ := C.accuracy_order_EDPE
+    obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith
   have hrj := hρ j.1
   have hρq : ρ q ≤ (1 + 1 / 10000) * ρ j.1 := by
-    have h1 := (abs_le.mp (scale_ratio_ball_EDPE P hΛ hball)).2
+    have h1 := (abs_le.mp (scale_ratio_ball P hΛ hball)).2
     have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by nlinarith
     have h4 : ρ q / ρ j.1 ≤ 1 + 1 / 10000 := by linarith
     rwa [div_le_iff₀ hrj] at h4
@@ -163,10 +163,10 @@ end Gaf02Chain
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem isOpen_edgeCandidate_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+theorem isOpen_edgeCandidate (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     IsOpen ({x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (C.toChain.E x)) / C.toChain.scale x < 4 * Δ} ∩
       {x | ∃ k : P.toLocalChartFamily.edge.finite_centres.toFinset,
@@ -180,7 +180,7 @@ theorem isOpen_edgeCandidate_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
   have hxT' : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
       (C.toChain.E x)) / C.toChain.scale x < 4 * Δ := hxT
   have hk := (Set.Finite.mem_toFinset _).mp k.2
-  obtain ⟨hball, hη, ht, -⟩ := C.toChain.fdc02_limit_point_FDC k hv hu.le
+  obtain ⟨hball, hη, ht, -⟩ := C.toChain.limit_point k hv hu.le
     (Or.inr ⟨(C.toChain.scale_pos x).2, hxT'.le⟩)
   obtain ⟨-, hΔ, -⟩ := C.toChain.std
   refine ⟨{y | y ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |P.edge.coord k.1 y| < 6 * Δ ∧
@@ -190,16 +190,16 @@ theorem isOpen_edgeCandidate_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     {y | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (C.toChain.E y)) / C.toChain.scale y < 4 * Δ}, ?_, ?_, ?_⟩
   · rintro y ⟨⟨⟨hyb, hyη, -, hyt⟩, hyu⟩, hyT⟩
-    exact ⟨hyT, k, C.gaf05_edge_plateau_G47 k hyb hyη hyt, hyu⟩
-  · exact (((isOpen_edgeBand_EDPE P.toLocalChartPackets hk (6 * Δ) (-1) (6 * Δ)).inter
-      (isOpen_lt (C.toChain.continuous_edgeVector_FDC k) continuous_const)).inter
+    exact ⟨hyT, k, C.edge_plateau k hyb hyη hyt, hyu⟩
+  · exact (((isOpen_edgeBand P.toLocalChartPackets hk (6 * Δ) (-1) (6 * Δ)).inter
+      (isOpen_lt (C.toChain.continuous_edgeVector k) continuous_const)).inter
       (isOpen_lt hTc continuous_const))
   · refine ⟨⟨⟨hball, by linarith, ?_, by linarith⟩, hu⟩, hxT⟩
     have := cgpHeight_nonneg P.toLocalChartFamily x
     change -1 < cgpHeight P.toLocalChartFamily x
     linarith
 
-theorem smaller_set_interior_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem smaller_set_interior (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (k : P.toLocalChartFamily.edge.finite_centres.toFinset) {x : X}
     (hball : x ∈ ball k.1 (100 * Δ * ρ k.1)) (hη : |P.edge.coord k.1 x| ≤ 35 / 10 * Δ)
     (ht : P.edge.smoothing x / ρ x ≤ 35 / 10 * Δ) :
@@ -213,19 +213,19 @@ theorem smaller_set_interior_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   obtain ⟨-, hΔ, -⟩ := C.toChain.std
   have hΔ0 : 0 < Δ := by linarith
   have hk := (Set.Finite.mem_toFinset _).mp k.2
-  rw [C.isOpen_edgeCandidate_FDC.interior_eq]
-  have hζ := edge_cutoff_eq_one_EDPE P.toLocalChartPackets hΔ0 hk hball (by linarith)
+  rw [C.isOpen_edgeCandidate.interior_eq]
+  have hζ := edge_cutoff_eq_one P.toLocalChartPackets hΔ0 hk hball (by linarith)
     (by linarith)
-  have hu := C.toChain.edge_vector_lt_FDC k hball hζ
+  have hu := C.toChain.edge_vector_lt k hball hζ
   have hrk := hρ k.1
-  refine ⟨C.toChain.height_lt_of_low_FDC (by linarith), k,
-    C.gaf05_edge_plateau_G47 k hball (by linarith)
+  refine ⟨C.toChain.height_lt_of_low (by linarith), k,
+    C.edge_plateau k hball (by linarith)
       (by change P.edge.smoothing x / ρ x < 6 * Δ; linarith), ?_⟩
   have h1 : (|P.edge.coord k.1 x| + 10001 / 5120000) * ρ k.1 ≤ 4 * Δ * ρ k.1 :=
     mul_le_mul_of_nonneg_right (by linarith) hrk.le
   linarith
 
-theorem fdc03_coverage_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hσc : σc ≤ 1 / 2) (x : X) :
+theorem coverage_by_zero_circle_slim_or_interior (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hσc : σc ≤ 1 / 2) (x : X) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
       (∃ j ∈ P.circle.centres, x ∈ ball j (2 * ρ j)) ∨
       (∃ j ∈ P.slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
@@ -239,7 +239,7 @@ theorem fdc03_coverage_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hσc : σc �
   obtain ⟨hΛ, hΔ, hμ, -, hLΛ, -⟩ := C.toChain.std
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
-  rcases fdc03_edge_alternative_FDC1 P.toLocalChartFamily hΔ0 hσc hμ hΛ hΔΛ x with
+  rcases edge_alternative P.toLocalChartFamily hΔ0 hσc hμ hΛ hΔΛ x with
     h | h | h | ⟨j, hj, hd, hη, ht, -⟩
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
@@ -249,7 +249,7 @@ theorem fdc03_coverage_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hσc : σc �
       rw [mem_ball]
       have := hρ j
       nlinarith
-    exact C.smaller_set_interior_FDC ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hball
+    exact C.smaller_set_interior ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hball
       (by linarith) (by change cgpHeight P.toLocalChartFamily x ≤ 35 / 10 * Δ; linarith)
 
 end Gaf02ChainE

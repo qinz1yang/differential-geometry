@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,32 +17,32 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem fwd_scalar_lower_S134 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (s : RegularSlice F.observation) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) {q₀ : ℝ} (hq₀ : 0 < q₀)
+theorem fwd_scalar_lower (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    (s : RegularSlice F.observation) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) {q₀ : ℝ} (hq₀ : 0 < q₀)
     (hq : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ q₀)
-    (first : Fin ((sliceHistoryR_O3 F s).eventCount + 1))
-    (hle : first ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
+    (first : Fin ((sliceHistory F s).eventCount + 1))
+    (hle : first ≤ Fin.last (sliceHistory F s).eventCount)
     (y : s.stage.Carrier)
-    (A : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory first
-      (Fin.last (sliceHistoryR_O3 F s).eventCount) hle y) :
+    (A : BackwardPointTrace (sliceHistory F s).toHistory first
+      (Fin.last (sliceHistory F s).eventCount) hle y) :
     (max q₀ (metricScalarAt s.metric y))⁻¹ ≤
-      (max q₀ (metricScalarAt ((sliceHistoryR_O3 F s).initialMetric first) (A.point first le_rfl hle)))⁻¹ +
-        Ctime * (s.time - (sliceHistoryR_O3 F s).time first) := by
-  let G := (sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl
-  let L := (sliceSlabR_O3 F s).endpointTerminalLimitMetric
-    ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))
+      (max q₀ (metricScalarAt ((sliceHistory F s).initialMetric first) (A.point first le_rfl hle)))⁻¹ +
+        Ctime * (s.time - (sliceHistory F s).time first) := by
+  let G := (sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl
+  let L := (sliceSlab F s).endpointTerminalLimitMetric
+    ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))
   have hyG : y ∈ G.terminalRegularRegion := by
-    change y ∈ ((sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl).terminalRegularRegion
-    rw [(sliceSlabR_O3 F s).terminalRegularRegion_eq_univ _]; exact mem_univ _
+    change y ∈ ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularRegion
+    rw [(sliceSlab F s).terminalRegularRegion_eq_univ _]; exact mem_univ _
   let x' : G.terminalRegularOpen := ⟨y, hyG⟩
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
-    change ((sliceSlabR_O3 F s).flow.base.metric s.time).restrictOpen _ = _
+    change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
     rw [sliceSlabR_metric_time_O3 F s]
     rfl
-  have hder := sliceHistory_eventSlabsDerivative_O3 Hp s Ctime q₀ hP2 hq
-  have hfin := slice_hfinal_S53 Hp s Ctime q₀ hP2 hq
+  have hder := sliceHistory_eventSlabsDerivative Hp s Ctime q₀ hP2 hq
+  have hfin := slice_hfinal Hp s Ctime q₀ hP2 hq
   have h := BackwardPointTrace.inv_max_scalar_initial_sub_incoming_terminal_le
-    (H := (sliceHistoryR_O3 F s).toHistory) G L (sliceSlabR_initial_O3 F s) x' A (q := q₀) (C := Ctime)
+    (H := (sliceHistory F s).toHistory) G L (sliceSlab_initial F s) x' A (q := q₀) (C := Ctime)
     hq₀ (fun i hf hl τ hτ hqτ => hder i (lt_of_lt_of_le i.castSucc_lt_succ hl) _ _ hτ hqτ)
     (fun t ht hqt => hfin y t ht hqt)
   let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
@@ -56,7 +57,7 @@ theorem fwd_scalar_lower_S134 (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
   have h' := (abs_le.mp h).1
   linarith only [h']
 
-theorem maxlower_S134 {q₀ a b C T : ℝ} (ha : 0 < a) (hq₀ : 0 < q₀) (hC : 0 ≤ C)
+theorem maxlower {q₀ a b C T : ℝ} (ha : 0 < a) (hq₀ : 0 < q₀) (hC : 0 ≤ C)
     (haT : a * T ≤ 1) (h : (max q₀ b)⁻¹ ≤ (max q₀ a)⁻¹ + C * T) :
     a / (1 + C) ≤ max q₀ b := by
   have hM : 0 < max q₀ b := lt_max_of_lt_left hq₀

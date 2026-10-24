@@ -27,7 +27,7 @@ import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

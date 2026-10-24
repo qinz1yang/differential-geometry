@@ -12,7 +12,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_arcs_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_arcs
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -132,7 +132,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_a
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hdata⟩ :=
-      CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact_R3B
+      _root_.CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
   refine ⟨N, e₁, e₂, O, ?_⟩
   have hNN := hdata.1

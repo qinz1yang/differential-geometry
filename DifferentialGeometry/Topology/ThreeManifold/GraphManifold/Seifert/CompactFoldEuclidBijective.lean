@@ -62,7 +62,7 @@ theorem germ_wallOne {a : ℝ} (ha : 0 < a) :
     compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) = ((7 / 2 - a ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = a := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
-      Complex.norm_exp_ofReal_mul_I, mul_one]
+      _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hc : conj (exp ((σ.θ₃ : ℂ) * I)) = exp (-((σ.θ₃ : ℂ) * I)) := conj_exp_mul_I σ.θ₃
   have hq : conj ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) / ((a : ℝ) : ℂ) =
       exp (-((σ.θ₃ : ℂ) * I)) := by
@@ -240,7 +240,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
       rw [vertexOne, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hsp.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0,
-        Complex.norm_exp_ofReal_mul_I, mul_one]
+        _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
     have hFt : (F (g t)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
       rw [hgerm _ (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ), hgt, σ.germ_wallOne ha0,
         ofReal_re]

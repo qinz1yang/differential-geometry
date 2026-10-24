@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Poin
 import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -127,7 +128,7 @@ theorem false_of_harnack_terminal_normalized_metric_compactness
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I) g y).mpr
     intro v w
     dsimp only [g]
-    rw [parabolicTime_zero, metricRmStandard_scale]
+    rw [parabolicTime_zero, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     exact mul_nonneg (hQ i).le
       (((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
         (I := I) (F.S.base.metric 0) y).mp (hsecSource y)) v w)

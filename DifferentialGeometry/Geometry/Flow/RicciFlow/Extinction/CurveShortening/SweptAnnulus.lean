@@ -477,13 +477,13 @@ theorem loopFamilyLeastArea_le_exp_mul_add_integral_sweptDensity
 
 theorem RicciBackground.curveShorteningLeastAreaIntegratedBound
     (B : RicciBackground (I := I) (M := M) D a b) :
-    curveShorteningLeastAreaIntegratedBound B := by
+    CurveShortening.curveShorteningLeastAreaIntegratedBound B := by
   intro γ hγ _ s hs t ht
   exact loopFamilyLeastArea_le_exp_mul_add_integral_sweptDensity B γ hγ hs ht
 
 theorem RicciBackground.curveShorteningLeastAreaSlope
     (B : RicciBackground (I := I) (M := M) D a b) :
-    curveShorteningLeastAreaSlope B := by
+    CurveShortening.curveShorteningLeastAreaSlope B := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   exact curveShorteningLeastAreaSlope_of_integratedBound B B.curveShorteningLeastAreaIntegratedBound
 

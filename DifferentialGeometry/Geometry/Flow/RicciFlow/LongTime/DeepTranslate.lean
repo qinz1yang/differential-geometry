@@ -24,14 +24,14 @@ open private castStageMap castStageMap_smooth from
 open private translated_crossing_transport translated_metric_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 
-def AffineEventPrefix.translateBackwardNeckDeep_C12X
+def AffineEventPrefix.translateBackwardNeckDeep
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
     {i : Fin K.eventCount} {δ r θ : ℝ} {k : ℕ}
     {N : NormalizedNeck (K.coreEvent i).terminal.metric δ k}
     {N' : NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k}
-    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep_C12X K.toHistory i N r θ) :
-    IncomingBackwardNeckDeep_C12X J.toHistory (A.eventIndex i) N' r θ := by
+    (hneck : HEq N' N) (D : IncomingBackwardNeckDeep K.toHistory i N r θ) :
+    IncomingBackwardNeckDeep J.toHistory (A.eventIndex i) N' r θ := by
   have hcount := A.count_eq
   have htime (j : Fin K.eventCount) :
       J.time (A.eventIndex j).succ = K.time j.succ + c := A.time_eq j.succ

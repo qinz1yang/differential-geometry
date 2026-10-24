@@ -10,24 +10,24 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsEC_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEC : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothEC_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothEC : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance diskChartsEC'_GRIM : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell 2) :=
+local instance diskChartsEC' : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothEC'_GRIM : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell 2) :=
+local instance diskSmoothEC' : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {H Y : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel 3) H}
   [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y]
 
-theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
+theorem exists_polarEndCollar {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hT : ContMDiff I 𝓘(ℝ, ℝ) ∞ T) (hgr : ∀ y, g y = 0 → mfderiv I 𝓘(ℝ, ℝ) g y ≠ 0)
     (ι₀ : ClosedCell 2 → Y) (hι₀ : ContMDiff (𝓡∂ 2) I ∞ ι₀) (hι₀inj : Injective ι₀)
     (hι₀imm : ∀ w, Injective (mfderiv (𝓡∂ 2) I ι₀ w)) (hι₀g : ∀ w, g (ι₀ w) = 0) {c : ℝ}
@@ -229,4 +229,4 @@ theorem exists_polarEndCollar_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ,
   · intro w hw
     exact hDη w hw
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

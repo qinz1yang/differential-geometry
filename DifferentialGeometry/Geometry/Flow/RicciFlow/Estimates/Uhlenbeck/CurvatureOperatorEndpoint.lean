@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology RealInnerProductSpace
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 private theorem hasDerivAt_of_isOpen {W : Type*} [AddCommGroup W]
     [Module ℝ W] [TopologicalSpace W] [ContinuousSMul ℝ W]

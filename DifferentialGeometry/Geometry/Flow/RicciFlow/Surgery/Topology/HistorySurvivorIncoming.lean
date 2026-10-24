@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
@@ -18,13 +18,14 @@ import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 import DifferentialGeometry.Geometry.Metric.PullbackScaling
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
+import DifferentialGeometry.Topology.Embedding.Open
 
 noncomputable section
 open Set Filter Manifold Bundle TopologicalSpace
@@ -304,39 +305,32 @@ theorem image_preimage_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) :
     H.backwardSurvivorIncomingMap first last hle G ''
-      (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) = K := by
-  apply image_preimage_eq_of_subset
-  intro x hx
-  exact (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr (htrace x hx)
+      (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) = K :=
+  (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).image_preimage
+    (fun x hx => (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr
+      (htrace x hx))
 
 theorem isCompact_preimage_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen) (hK : IsCompact K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) :
-    IsCompact (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) := by
-  rw [(H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isEmbedding.isCompact_iff]
-  rw [H.image_preimage_backwardSurvivorIncomingMap first last hle G K htrace]
-  exact hK
+    IsCompact (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) :=
+  ((H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isCompact_preimage_iff
+    (fun x hx => (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr
+      (htrace x hx))).mpr hK
 
 theorem isConnected_preimage_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen) (hK : IsConnected K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) :
-    IsConnected (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) := by
-  have he := H.image_preimage_backwardSurvivorIncomingMap first last hle G K htrace
-  refine ⟨?_, ?_⟩
-  · have hne : (H.backwardSurvivorIncomingMap first last hle G ''
-        (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K)).Nonempty := he.symm ▸ hK.nonempty
-    exact hne.of_image
-  · apply (_root_.Topology.IsInducing.isPreconnected_image
-      (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isInducing).mp
-    simpa only [he] using hK.isPreconnected
+    IsConnected (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) :=
+  ((H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isConnected_preimage_iff
+    (fun x hx => (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr
+      (htrace x hx))).mpr hK
 
 theorem preimage_interior_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen) :
     H.backwardSurvivorIncomingMap first last hle G ⁻¹' interior K =
       interior (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) :=
-  IsOpenMap.preimage_interior_eq_interior_preimage
-    (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isOpenMap
-    (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).continuous K
+  (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).preimage_interior K
 
 def backwardSurvivorIncomingFootprint
     (K : Set G.terminalRegularOpen) :

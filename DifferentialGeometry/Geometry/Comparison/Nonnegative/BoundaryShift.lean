@@ -200,14 +200,14 @@ private theorem exists_uniform_cone_radius
     refine ⟨min (min ε₁ ε₂) (min ε₃ r₀) / 2, by positivity, ?_, ?_⟩
     · intro y hy v hv
       rw [hmul] at hy hv
-      exact hmin y (hb₁ (Metric.ball_subset_ball
+      exact hmin y (hb₁ (_root_.Metric.ball_subset_ball
         (le_trans (min_le_left _ _) (min_le_left _ _)) hy)) v
         (lt_of_lt_of_le hv (le_trans (min_le_right _ _) (min_le_right _ _)))
     · intro q hq p hp hqN hpC t ht
       rw [hmul] at hq hp
       exact hPQ (Set.mk_mem_prod
-        (hb₂ (Metric.ball_subset_ball (le_trans (min_le_left _ _) (min_le_right _ _)) hq))
-        (hb₃ (Metric.ball_subset_ball (le_trans (min_le_right _ _) (min_le_left _ _)) hp)))
+        (hb₂ (_root_.Metric.ball_subset_ball (le_trans (min_le_left _ _) (min_le_right _ _)) hq))
+        (hb₃ (_root_.Metric.ball_subset_ball (le_trans (min_le_right _ _) (min_le_left _ _)) hp)))
         hqN hpC t ht
   choose δ hδpos hδmin hδjoin using hloc
   obtain ⟨tt, _, hsub⟩ := hK.elim_nhds_subcover (fun c => Metric.ball c (δ c))
@@ -223,7 +223,7 @@ private theorem exists_uniform_cone_radius
     simpa only [mem_iUnion, exists_prop] using hsub hp
   have hδle : tt.inf' htne δ ≤ δ c := Finset.inf'_le δ hct
   have hpball : p ∈ Metric.ball c (2 * δ c) :=
-    Metric.ball_subset_ball (by linarith [hδpos c]) hpc
+    _root_.Metric.ball_subset_ball (by linarith [hδpos c]) hpc
   have hpq : dist p (expMapIntrinsic (I := I) g hEnorm p v) ≤ Real.sqrt (g.inner p v v) := by
     have h := shift_dist_le_radius (I := I) g hEnorm p v (show (0 : ℝ) ≤ 1 by norm_num)
     rwa [mul_one, ← expMapIntrinsic_def] at h

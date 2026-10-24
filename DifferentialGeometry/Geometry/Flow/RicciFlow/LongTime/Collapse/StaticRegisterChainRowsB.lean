@@ -1,0 +1,72 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRowsEZ
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+namespace ClosedChainEZRowsSource
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+
+end ClosedChainEZRowsSource
+
+namespace ClosedBases74
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {S : ClosedChainEZRowsSource K R M δ εr Λz}
+
+end ClosedBases74
+
+theorem register_yields_bases (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
+    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
+    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
+    ∃ T : ClosedStaticThresholds (earlyDataShared K),
+      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      T.Nb = maxNb ∧ T.cw = maxCw ∧
+      ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
+        ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
+          ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ B : ClosedBases74 S, B = S.bases74 ∧
+              (∀ j p, S.toE.toRowsSource.stageMap j p =
+                S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j p)) ∧
+              ∀ j, MapsTo (S.toE.toRowsSource.stageMap j)
+                (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j)
+                (S.chain.toChain.finalBase j) := by
+  obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ := exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
+  refine ⟨T, hTU, hv, hNb, hcw, fun R => ?_⟩
+  obtain ⟨εr, δ, Λz, ht⟩ := hR R
+  refine ⟨εr, δ, Λz, fun m hm => ?_⟩
+  obtain ⟨M, hne, hS⟩ := ht m hm
+  refine ⟨M, hne, fun x₀ => ?_⟩
+  obtain ⟨S, hS0⟩ := hS x₀
+  refine ⟨S, hS0, S.bases74, rfl, ?_, ?_⟩
+  · intro j p
+    exact S.bases74.stageMap_ident j p
+  · intro j
+    exact S.bases74.mapsTo j
+
+end DifferentialGeometry.Geometry.Collapse

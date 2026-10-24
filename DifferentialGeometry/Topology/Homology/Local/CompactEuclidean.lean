@@ -98,7 +98,7 @@ theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA
   refine ⟨β, ?_⟩
   have hmono : Mono (δ R (TopCat.of (EU n)) Aᶜ j) :=
     (les_exact₃ R (TopCat.of (EU n)) Aᶜ j).mono_g_iff.2
-      ((isZero_singularHomology_EU R n (j + 1) (by omega)).eq_zero_of_src _)
+      ((isZero_singularHomology R n (j + 1) (by omega)).eq_zero_of_src _)
   apply (ModuleCat.mono_iff_injective _).1 hmono
   rw [← ModuleCat.comp_apply, ← δ_natural R (𝟙 (TopCat.of (EU n))) _ j, ModuleCat.comp_apply,
     hβ]

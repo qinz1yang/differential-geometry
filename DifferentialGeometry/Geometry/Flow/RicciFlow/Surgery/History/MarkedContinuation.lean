@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem marking_of_actual_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem marking_of_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     {H K : ObservedHistory.{u}} (A : InitialIdentification P g H)
     (hp : H.IsPrefixOf K) : ∃ A' : InitialIdentification P g K, A.IsPrefixOf A' := by
   have hs : K.stage 0 = H.stage 0 := by
@@ -28,7 +29,7 @@ theorem marked_singular_event_extension {P Q : OrientedThreeStage.{u}} {g : P.Me
     (hs : E.incoming.SingularEndpoint) :
     ∃ A' : InitialIdentification P g (H.appendEvent E.incoming.lt E hi).toHistory,
       A.IsPrefixOf A' :=
-  marking_of_actual_prefix A (actual_singular_event_preserves_prefix H E hi hs)
+  marking_of_prefix A (singular_event_preserves_prefix H E hi hs)
 
 theorem marked_closed_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     (H : RetainedCoreHistory.{u}) (A : InitialIdentification P g H.toHistory)
@@ -39,6 +40,6 @@ theorem marked_closed_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ A' : InitialIdentification P g (H.extendHorizon T hT S hi).toHistory,
       A.IsPrefixOf A' :=
-  marking_of_actual_prefix A (actual_closed_extension_preserves_prefix H hT S hi)
+  marking_of_prefix A (closed_extension_preserves_prefix H hT S hi)
 
 end DifferentialGeometry.RicciFlow.Surgery

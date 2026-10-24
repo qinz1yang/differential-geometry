@@ -16,7 +16,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open Classical in
 theorem compactDualCutBoundary_faceArc_eq_pair
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K)
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K)
     {w z : E3} (hws : w ∈ a.1.1.1) (hzs : z ∈ a.1.1.1)
     (hvw : a.1.2.1.centroid ℝ id ≠ w) (hvz : a.1.2.1.centroid ℝ id ≠ z)
     (hwz : w ≠ z) :

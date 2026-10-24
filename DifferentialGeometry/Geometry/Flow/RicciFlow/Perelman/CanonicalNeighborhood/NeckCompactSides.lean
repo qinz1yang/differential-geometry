@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
 import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

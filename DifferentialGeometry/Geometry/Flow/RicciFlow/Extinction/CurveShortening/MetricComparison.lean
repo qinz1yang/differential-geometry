@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

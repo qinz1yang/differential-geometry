@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricTpwSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportTopSG
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,8 +16,8 @@ section Tpw
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
-    (M : PrescribedCuspMeridianTop_CPQ cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :
+theorem exists_tpw_Top (cores : PersistentHyperbolicCores F K)
+    (M : PrescribedCuspMeridianTop cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
       (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
       (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
@@ -41,24 +42,24 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
       ∀ KD : Set ((F.observation.history N).backwardSurvivorDomain Fs Ls hFL), IsCompact KD →
         ∀ ε : ℝ, 0 < ε → ∃ η > 0, ∀ (s : ℝ) (hs : s ∈ Icc a b), s < τ₀ → |s - τ₀| < η →
           ∀ w₀ : (F.observation.history N).backwardSurvivorDomain Fs Ls hFL,
-            IsOpen (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs) ''
+            IsOpen (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs) ''
               interior KD) ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞
-              (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀)
-              (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' interior KD) ∧
-            MapsTo (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀)
-              (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' interior KD ∩
+              (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀)
+              (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' interior KD) ∧
+            MapsTo (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀)
+              (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' interior KD ∩
                 M.exterior.region s) (M.exterior.region τ₀) ∧
-            (∀ θ, windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀
+            (∀ θ, windowTransport F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ w₀
                 (M.transported s (hE s hs) θ) = M.transported τ₀ (hE τ₀ hτab) θ) ∧
-            ∀ p ∈ windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' KD,
+            ∀ p ∈ windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs) '' KD,
               ∀ w : TangentSpace (𝓡 3) p,
                 (postMetric F.observation τ₀).inner
-                    (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ
+                    (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s τ₀ (hJab hs) hτJ
                       w₀ p)
-                    (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG F.observation N Fs Ls hFL J hJh hst
+                    (mfderiv (𝓡 3) (𝓡 3) (windowTransport F.observation N Fs Ls hFL J hJh hst
                       Φ s τ₀ (hJab hs) hτJ w₀) p w)
-                    (mfderiv (𝓡 3) (𝓡 3) (windowTransport_SG F.observation N Fs Ls hFL J hJh hst
+                    (mfderiv (𝓡 3) (𝓡 3) (windowTransport F.observation N Fs Ls hFL J hJh hst
                       Φ s τ₀ (hJab hs) hτJ w₀) p w) ≤
                   Real.exp ε * (postMetric F.observation s).inner p w w := by
   have hEs : M.exterior.start ≤ τ₀ := hτ₀.le
@@ -70,7 +71,7 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
       (M.exterior.in_ball i τ₀ hEs hy)
   obtain ⟨N, Fs, Ls, hFL, J, U, z, hJh, hst, hτJ, hJo, hJstart, hUo, hSU, hUd, hz, hag, hleft,
       hright⟩ :=
-    exists_tight_window_SG cores hcs (fun i => range (M.exterior.truncation i).inclusion)
+    exists_tight_window cores hcs (fun i => range (M.exterior.truncation i).inclusion)
       hSc hdom
   have hJ' : IsOpen (J ∩ Ioi M.exterior.start) := hJo.inter isOpen_Ioi
   obtain ⟨l, u, ⟨hl, hu⟩, hIoo⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hJ'.mem_nhds ⟨hτJ, hτ₀⟩)
@@ -81,7 +82,7 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
   have hJab : Icc a b ⊆ J := fun t ht => (hIcc ht).1
   have hE : ∀ t ∈ Icc a b, M.exterior.start ≤ t := fun t ht => (hIcc ht).2.le
   have hτab' : τ₀ ∈ Icc a b := ⟨hτab.1.le, hτab.2.le⟩
-  obtain ⟨Φ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ := exists_window_isotopy_SG cores N Fs Ls hFL
+  obtain ⟨Φ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ := exists_window_isotopy cores N Fs Ls hFL
     J hJh hst z U (fun i => range (M.exterior.truncation i).inclusion) hJo hJstart hUo hSc hSU hUd
     hz hag (a := a) (b := b) (hτab.1.le.trans hτab.2.le) hJab
   have hnon : Nonempty ((F.observation.history N).backwardSurvivorDomain Fs Ls hFL) :=
@@ -89,7 +90,7 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
   refine ⟨N, Fs, Ls, hFL, J, hJh, hst, hτJ, a, b, hJab, hτab', hE, Φ, C, hτab.1, hτab.2, hJo,
     hnon, hCc, hsm, hself, hcoc, hsupp, hleft, hright, ?_⟩
   intro KD hKD ε hε
-  obtain ⟨η, hη, hmet⟩ := window_tpw_metric_left_SG F.observation N Fs Ls hFL J hJh hst
+  obtain ⟨η, hη, hmet⟩ := window_tpw_metric_left F.observation N Fs Ls hFL J hJh hst
     (cores.start_pos.trans hcs) hτJ hJo Φ hself hsm hKD hε
   refine ⟨η, hη, fun s hs hlt hd w₀ => ?_⟩
   have hsJ : s ∈ J := hJab hs
@@ -97,24 +98,24 @@ theorem exists_tpw_Top_WA (cores : PersistentHyperbolicCores F K)
       Φ s τ₀ (z i (s, x)) = z i (τ₀, x) := fun i x hx => hmap i s hs τ₀ hτab' x hx
   have hΦ' : ∀ i, ∀ x ∈ range (M.exterior.truncation i).inclusion,
       Φ τ₀ s (z i (τ₀, x)) = z i (s, x) := fun i x hx => hmap i τ₀ hτab' s hs x hx
-  have hreg := windowTransport_region_SG cores N Fs Ls hFL J hJh hst z U
+  have hreg := windowTransport_region cores N Fs Ls hFL J hJh hst z U
     (fun i => range (M.exterior.truncation i).inclusion) hSU hag Φ s τ₀ hsJ hτJ w₀ M.exterior
     (fun _ _ hx => hx) hΦ hΦ' hself hcoc (hE s hs) hEs
-  have hsmooth := windowTransport_contMDiffOn_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ hsJ
+  have hsmooth := windowTransport_contMDiffOn F.observation N Fs Ls hFL J hJh hst Φ s τ₀ hsJ
     hτJ w₀ hsm
-  have hopen := (windowEmbed_isOpenEmbedding_SG F.observation N Fs Ls hFL J hJh hst s hsJ)
+  have hopen := (windowEmbed_isOpenEmbedding F.observation N Fs Ls hFL J hJh hst s hsJ)
   refine ⟨hopen.isOpenMap _ isOpen_interior, hsmooth.mono (image_subset_range _ _), ?_, ?_,
     hmet s hsJ hlt hd w₀⟩
   · intro p hp
     have hmem := mem_image_of_mem
-      (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s τ₀ hsJ hτJ w₀)
+      (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s τ₀ hsJ hτJ w₀)
       (show p ∈ M.exterior.region s ∩
-        range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hsJ) from
+        range (windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ) from
         ⟨hp.2, image_subset_range _ _ hp.1⟩)
     rw [hreg] at hmem
     exact hmem.1
   · intro θ
-    exact windowTransport_transported_Top_SG cores N Fs Ls hFL J hJh hst z U
+    exact windowTransport_transported_Top cores N Fs Ls hFL J hJh hst z U
       (fun i => range (M.exterior.truncation i).inclusion) hSU hag Φ s τ₀ hsJ hτJ w₀
       M (fun _ hx => hx) (hΦ M.model) (hE s hs) hEs θ
 

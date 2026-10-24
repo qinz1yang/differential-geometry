@@ -12,9 +12,9 @@ namespace DifferentialGeometry.Geometry.Collapse
 private theorem exists_pos_lt_RHB {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
   ⟨b / 2, half_pos hb, half_lt_self hb⟩
 
-theorem exists_closedLaterV4_smallW_RHB (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
+theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresholds D)
     (st : ClosedStage D) :
-    ∃ la : ClosedLaterV4 D T st, la.scale.w ≤ 3 / 10 * la.excl.β₂ := by
+    ∃ la : ClosedStaticChoices D T st, la.scale.w ≤ 3 / 10 * la.excl.β₂ := by
   have hC := D.C_pos
   have he := st.e_pos
   obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt_RHB T.lc18_pos
@@ -31,7 +31,7 @@ theorem exists_closedLaterV4_smallW_RHB (D : ClosedEarlyData) (T : ClosedThresho
   obtain ⟨E, hE, hEl⟩ := exists_pos_lt_RHB (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt_RHB (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   obtain ⟨γc, hγc, hγcl⟩ := exists_pos_lt_RHB hcu
-  let cp : ClosedCirclePrefixV4 := ⟨θs, θe, θ₂, γ, E, δ, γc⟩
+  let cp : ClosedCirclePrefix := ⟨θs, θe, θ₂, γ, E, δ, γc⟩
   obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt_RHB
     (lt_min (T.β₂Up_pos st cp β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt_RHB
@@ -54,20 +54,20 @@ theorem exists_closedLaterV4_smallW_RHB (D : ClosedEarlyData) (T : ClosedThresho
   obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_RHB
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
   obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt_RHB (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
-  let co : ClosedCoordErrorsV2 := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
+  let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
   obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_RHB
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_RHB
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
-  let bd : ClosedBorderV2 := ⟨τ, μ⟩
+  let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.lfr29W_pos st ci ex co bd
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt_RHB
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt_RHB
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  let wk : ClosedWeakV2 := ⟨b', s'⟩
+  let wk : ClosedWeak := ⟨b', s'⟩
   obtain ⟨s, hs, hsl⟩ := exists_pos_lt_RHB
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex co bd wk))

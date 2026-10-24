@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2EFwd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 
 set_option autoImplicit false
 
@@ -18,20 +21,20 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ}
-    (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
-    (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
+    (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
+    (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_ : F.tower = T.toChain.tower)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
-      (N.epsilon = Γ.epsilon ∧ N.C1 = chainC1_C11KD Γ ∧ N.C2 = chainC2_C11KD Γ ∧
+      (N.epsilon = Γ.epsilon ∧ N.C1 = chainC1 Γ ∧ N.C2 = chainC2 Γ ∧
         N.Ctime = Γ.Ctime ∧ N.params.fixed = pB.fixed ∧ N.params.modelRadius = pB.modelRadius ∧
         N.params.modelOrder = pB.modelOrder ∧ N.params.modelAccuracy = pB.modelAccuracy ∧
         N.params.recenterConstant = pB.recenterConstant) ∧
-      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        N.params.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
+      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
+        N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
       (∀ m, 0 < rad m) ∧ (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) ∧
       (∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
       preparedSpatialHorizon m < (F.tower.history n).toHistory.time j.succ ∧
@@ -41,7 +44,7 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
           (2 * (F.tower.history n).toHistory.time j.succ),
         rad (m + 1) ≤ N.params.neckRadius T) ∧
       (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
+        diagonalAccuracy N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
           (Df m) (mf m) (εf m) b',
@@ -49,30 +52,30 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
         ∀ z, raw.inclusion (raw.witness.cap z) =
           ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z)) ∧
       (∀ m : ℕ,
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
-      εf m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
+      εf m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+      cap m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
         Df (m + 1) ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
         mf (m + 1) ∧
       εf (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
       cap (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1) ∧
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1) ∧
       (∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) ∧
+        (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) ∧
       (∀ m : ℕ,
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) := by
+        (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2) := by
   have hQ := hcert
   let W : ∀ n, PreparedSpatialStepRetention (T.toChain.state n) (T.toChain.state (n + 1))
       (T.toChain.accuracy n) (1 / ((n : ℝ) + 2)) (T.request n).epsCut (T.request n).Dcut
@@ -81,21 +84,21 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
     (fun n => (T.request n).epsCut) (fun n => (T.request n).Dcut)
     (fun n => (T.request n).mcut) W (fun n => (T.extension n).shift_eq)
     (fun n => (T.extension n).offset_eq) (fun n => T.toChain_accuracy_le_quarter n)
-    (windowBarrierA₀_C11Q2 P g) (windowBarrierA₀_spec_C11Q2 P g).2.1
+    (windowBarrierA₀ P g) (windowBarrierA₀_spec P g).2.1
   obtain ⟨F, q, κ, records, hbig⟩ := hraw
   obtain ⟨⟨hW1, hdiag, -, -, hmi, -⟩, hblock⟩ := hbig
   obtain ⟨hTower, -, hStatic, -, -, hδanti, hρanti, hpref, -, hcan, hwin, -, -, hδlim, hrecent⟩ :=
     hW1
-  have hP2 := timeDerivativeSupply_of_astra_C12X T.toChain (fun n => (T.request n).epsCut)
+  have hP2 := timeDerivativeSupply_of_astra T.toChain (fun n => (T.request n).epsCut)
     (fun n => (T.request n).Dcut) (fun n => (T.request n).mcut) W
     (fun n => (T.extension n).shift_eq) (fun n => (T.extension n).offset_eq) F hTower q hρanti
     (fun v hv => (hdiag v hv).2)
-  let N := nativeDataOfSupplies_C11KD F q records Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ)
-    Γ.Ctime hρanti hδanti hδlim (canonicalConstantsSupply_of_closedBirthConstants_C11A Γ) hwin
+  let N := nativeDataOfSupplies F q records Γ.epsilon (chainC1 Γ) (chainC2 Γ)
+    Γ.Ctime hρanti hδanti hδlim (canonicalConstantsSupply_of_closedBirthConstants Γ) hwin
     hcan hP2 hrecent
   have hrc : N.params.recenterConstant = pB.recenterConstant := hStatic.2.2.2.2
-  have hdiagN : ∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-      N.params.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t := hdiag
+  have hdiagN : ∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
+      N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t := hdiag
   refine ⟨F, hTower, N, fun m => (T.block m).radius, fun m => (W m).fineParameters.modelRadius,
     fun m => (W m).fineParameters.modelAccuracy, fun m => T.accuracy m,
     fun m => (W m).fineParameters.modelOrder, ⟨rfl, rfl, rfl, rfl, hStatic.1, hStatic.2.1,
@@ -127,7 +130,7 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
     · intro A hA hlt
       rw [htime'] at hlt
       refine hAg A hA ?_
-      rw [diagonalLargerBallAccuracy_eq_C11Q6 T.toChain q (fun t ht => (hdiag t ht).1)]
+      rw [diagonalLargerBallAccuracy_eq T.toChain q (fun t ht => (hdiag t ht).1)]
       exact hlt
     · intro b'
       have hr := hrawc b'
@@ -167,28 +170,28 @@ theorem blockData_consts_of_certifiedTower_P6M6 {pB : CutoffParameters} {Γ : Cl
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-theorem gap2_of_consts_P6M6 {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory.{u}}
-    {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : Pre841NativeData_C11K H)
-    (hε : N.epsilon = Γ.epsilon) (hC1 : N.C1 = chainC1_C11KD Γ) (hC2 : N.C2 = chainC2_C11KD Γ)
+theorem gap2_of_consts {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory.{u}}
+    {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : Pre841NativeData H)
+    (hε : N.epsilon = Γ.epsilon) (hC1 : N.C1 = chainC1 Γ) (hC2 : N.C2 = chainC2 Γ)
     (hacc : N.params.modelAccuracy = pB.modelAccuracy)
-    (h : pB.modelAccuracy ≤ epsilon0_C11FR Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
-    N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P := by
+    (h : pB.modelAccuracy ≤ epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
+    N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P := by
   rw [hε, hC1, hC2, hacc]
   exact h
 
-theorem pre841Data_of_certifiedTower_fwd_gap2_P6M6 {pB : CutoffParameters}
+theorem pre841Data_of_certifiedTower_fwd_gap2 {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
-    {εReserve : ℝ} (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
-    (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
+    {εReserve : ℝ} (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
+    (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hF : F.tower = T.toChain.tower)
     (hacc₀ : pB.modelAccuracy ≤
-      epsilon0_C11FR Γ.epsilon (chainC1_C11KD Γ) (chainC2_C11KD Γ) P) :
-    ∃ N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory),
-      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        N.params.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
+      epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
+    ∃ N : Pre841NativeData (fun n => (F.tower.history n).toHistory),
+      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
+        N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -231,16 +234,16 @@ theorem pre841Data_of_certifiedTower_fwd_gap2_P6M6 {pB : CutoffParameters}
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ᶠ n in atTop, N.params.neckRadius (t n) ≤ r n) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F', hF', N, rad, Df, εf, cap, mf, hconst, hdiagN, hrad, hnr1, hev, hdomK3, hdomE,
-    hdomU⟩ := blockData_consts_of_certifiedTower_P6M6 T hcert
-  obtain rfl : F' = F := rawSurgery_eq_of_tower_eq_C11KW (hF'.trans hF.symm)
+    hdomU⟩ := blockData_consts_of_certifiedTower T hcert
+  obtain rfl : F' = F := rawSurgery_ext (hF'.trans hF.symm)
   refine ⟨N, hdiagN, ?_⟩
   intro A hA hP3 hprof ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
-  exact nonempty_pre841Data_of_retention_fwd_C11FR N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
+  exact nonempty_pre841Data_of_retention_fwd N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
     hdomU hA hP3 hprof
-    (gap2_of_consts_P6M6 N hconst.1 hconst.2.1 hconst.2.2.1 hconst.2.2.2.2.2.2.2.1 hacc₀) ind t p r
+    (gap2_of_consts N hconst.1 hconst.2.1 hconst.2.2.1 hconst.2.2.2.2.2.2.2.1 hacc₀) ind t p r
     hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hratio
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem exists_const_eventually_of_subseq_P6AN {P : ℕ → ℝ → Prop}
+theorem exists_const_eventually_of_subseq {P : ℕ → ℝ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ,
       ∀ᶠ i in atTop, ∀ C : ℝ, C₀ ≤ C → P (φ (ψ i)) C) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop, P n C := by
@@ -36,7 +37,7 @@ theorem exists_const_eventually_of_subseq_P6AN {P : ℕ → ℝ → Prop}
   have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
   exact hbad (ψ i) (hi _ (by linarith))
 
-theorem scalar_le_of_tracedRegion_P6AN (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
+theorem scalar_le_of_tracedRegion (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
     (y : (H.stageAt σ).Carrier) {R D T K C : ℝ} (hR : 0 < R) (hD : 0 < D) (hK : 0 ≤ K)
     (hC1 : 1 ≤ C) (hC9 : 9 * K ≤ C) (hCe : (Real.exp (9 * K * T) / D) ^ 2 ≤ C)
     (htr : H.isTracedRegion σ y (2 * D / Real.sqrt R) (T / R) (K * R))
@@ -70,14 +71,14 @@ theorem scalar_le_of_tracedRegion_P6AN (H : ObservedHistory.{u}) (σ : Icc (0 : 
         _ = D * (Real.sqrt C * Real.sqrt R) := by ring
     have h2 : 2 * D / Real.sqrt R = D / Real.sqrt R + D / Real.sqrt R := by ring
     linarith
-  have hb := H.scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 σ y htr
+  have hb := H.scalar_le_on_ball_of_isTracedRegion_sameSlab σ y htr
     (mul_nonneg hK hR.le) (one_div_pos.mpr (Real.sqrt_pos.mpr (mul_pos hC hR))) hrad x hx s hs1
     hs3 hs2 z hz
   calc metricScalarAt (H.stageMetric (H.activeStage σ) s) z ≤ 9 * (K * R) := hb
     _ = (9 * K) * R := by ring
     _ ≤ C * R := mul_le_mul_of_nonneg_right hC9 hR.le
 
-theorem hscalW_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem eventually_scalar_bound_of_depth_extendable (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -102,18 +103,18 @@ theorem hscalW_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_P6AN fun φ hφ => ?_
+  refine exists_const_eventually_of_subseq fun φ hφ => ?_
   obtain ⟨ψ, hψ, hdep⟩ := hdepth φ hφ
   obtain ⟨K, hK, hev⟩ := hdep T hT (2 * D) (by positivity)
   refine ⟨ψ, hψ, max (max 1 (9 * K)) ((Real.exp (9 * K * T) / D) ^ 2), ?_⟩
   filter_upwards [hev] with i hi C hC
   intro x hx s hs1 hs2 hs3 _hguard z hz
-  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion_P6AN (σ (φ (ψ i))) (y (φ (ψ i)))
+  exact (Kh (φ (ψ i))).scalar_le_of_tracedRegion (σ (φ (ψ i))) (y (φ (ψ i)))
     (hR (φ (ψ i))) hD hK ((le_max_left _ _).trans ((le_max_left _ _).trans hC))
     ((le_max_right _ _).trans ((le_max_left _ _).trans hC)) ((le_max_right _ _).trans hC)
     hi x hx s hs1 hs2 hs3 z hz
 
-theorem hscalW_final_of_hscalW_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem hscalW_of_hscalW (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -135,7 +136,7 @@ theorem hscalW_final_of_hscalW_P6AN (Kh : ℕ → ObservedHistory.{u})
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) x z <
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n) :
-    ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
+    ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
   intro D T hD hT
   obtain ⟨C, hC, hev⟩ := hscalW D T hD hT
   refine ⟨C, hC, hev.mono fun n hn hfin x hx s hs1 hs2 hs3 hg z hz => ?_⟩
@@ -144,7 +145,7 @@ theorem hscalW_final_of_hscalW_P6AN (Kh : ℕ → ObservedHistory.{u})
     exact hs3
   exact hn x hx s hs1 hs2 hs3' hg z hz
 
-theorem hscalW_final_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem hscalW_of_depthExtendable (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -153,11 +154,11 @@ theorem hscalW_final_of_depthExtendable_P6AN (Kh : ℕ → ObservedHistory.{u})
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hdepth : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :
-    ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L :=
-  hscalW_final_of_hscalW_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    (hscalW_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hdepth)
+    ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L :=
+  hscalW_of_hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+    (eventually_scalar_bound_of_depth_extendable Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hdepth)
 
-theorem hdepth_of_driver_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem hdepth_of_driver (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop)
@@ -283,7 +284,7 @@ theorem hdepth_of_driver_P6AN (Kh : ℕ → ObservedHistory.{u})
       ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T := by
   intro φ hφ
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  obtain ⟨ψ, hψ, hdep⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_bcadC_P6L2
+  obtain ⟨ψ, hψ, hdep⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_bcadC
     (fun n => Kh (φ n)) (fun n => σ (φ n)) (fun n => y (φ n)) (fun n => R (φ n))
     (fun n => hR (φ n)) (hRlim.comp hφt)
     (fun A T Q hA hT hQ hQT => by
@@ -304,7 +305,7 @@ theorem hdepth_of_driver_P6AN (Kh : ℕ → ObservedHistory.{u})
       exact ⟨C, fun φ' hφ' => hC (φ ∘ φ') (hφ.comp hφ')⟩)
   exact ⟨ψ, hψ, fun T hT => hdep T hT⟩
 
-theorem hscalW_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem eventually_scalar_bound_of_subseq_driver (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -445,11 +446,11 @@ theorem hscalW_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) x z <
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n :=
-  hscalW_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
-    (hdepth_of_driver_P6AN Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
+  eventually_scalar_bound_of_depth_extendable Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
+    (hdepth_of_driver Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
       hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hbcadC)
 
-theorem hscalW_final_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
+theorem hscalW_of_independent (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -575,9 +576,9 @@ theorem hscalW_final_of_independent_P6AN (Kh : ℕ → ObservedHistory.{u})
             ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) :
-    ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L :=
-  hscalW_final_of_depthExtendable_P6AN Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
-    (hdepth_of_driver_P6AN Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
+    ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L :=
+  hscalW_of_depthExtendable Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR
+    (hdepth_of_driver Kh σ y R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii
       hkappa hPhi hpinch hε hεX hεN hqs hwitC hqcan hderivC hbcadC)
 
 end ObservedHistory

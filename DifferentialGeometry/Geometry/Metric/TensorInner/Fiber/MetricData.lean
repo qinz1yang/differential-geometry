@@ -11,10 +11,10 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

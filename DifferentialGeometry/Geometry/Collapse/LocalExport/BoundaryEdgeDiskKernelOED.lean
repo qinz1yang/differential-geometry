@@ -24,7 +24,7 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
 section Coordinates
 
-def diskProdCoordinates_OED : (ℝ¹ × ℝ²) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 + 1)) :=
+def diskProdCoordinates : (ℝ¹ × ℝ²) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 + 1)) :=
   LinearEquiv.toContinuousLinearEquiv <|
     (LinearEquiv.prodCongr (EuclideanSpace.equiv (Fin 1) ℝ).toLinearEquiv
       (EuclideanSpace.equiv (Fin 2) ℝ).toLinearEquiv).trans <|
@@ -35,11 +35,11 @@ def diskProdCoordinates_OED : (ℝ¹ × ℝ²) ≃L[ℝ] EuclideanSpace ℝ (Fin
           (EuclideanSpace.equiv (Fin (2 + 1)) ℝ).toLinearEquiv.symm
 
 theorem diskProdCoordinates_OED_apply_zero (p : ℝ¹ × ℝ²) :
-    diskProdCoordinates_OED p 0 = p.2 0 := by
-  have h : diskProdCoordinates_OED p 0 =
+    diskProdCoordinates p 0 = p.2 0 := by
+  have h : diskProdCoordinates p 0 =
       (LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 1) ℝ ℝ).symm
         (p.2.ofLp, p.1.ofLp) ((finSumFinEquiv (m := 2) (n := 1)).symm 0) := by
-    simp only [diskProdCoordinates_OED]
+    simp only [diskProdCoordinates]
     rw [LinearEquiv.coe_toContinuousLinearEquiv']
     simp only [LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply,
       LinearEquiv.prodComm_apply, LinearEquiv.piCongrLeft'_apply, EuclideanSpace.equiv,
@@ -50,7 +50,7 @@ theorem diskProdCoordinates_OED_apply_zero (p : ℝ¹ × ℝ²) :
     LinearEquiv.sumArrowLequivProdArrow_symm_apply_inl]
 
 theorem diskProdCoordinates_OED_range {v : ℝ¹ × ℝ²} :
-    diskProdCoordinates_OED v + 0 ∈ range (𝓡∂ (2 + 1)) ↔ v ∈ range ((𝓡 1).prod (𝓡∂ 2)) := by
+    diskProdCoordinates v + 0 ∈ range (𝓡∂ (2 + 1)) ↔ v ∈ range ((𝓡 1).prod (𝓡∂ 2)) := by
   rw [add_zero, ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace,
     range_modelWithCornersEuclideanHalfSpace]
   simp only [mem_ofPred_eq, mem_prod, diskProdCoordinates_OED_apply_zero]
@@ -67,7 +67,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem surjective_mfderiv_sub_const_OED {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem surjective_mfderiv_sub_const {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M : Type} [TopologicalSpace M] [ChartedSpace HN M] {f : M → F} {x : M} (c : F)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
     Surjective (mfderiv I 𝓘(ℝ, F) (fun z => f z - c) x) := by
@@ -77,7 +77,7 @@ theorem surjective_mfderiv_sub_const_OED {F : Type} [NormedAddCommGroup F] [Norm
   rw [h]
   exact hs
 
-theorem exists_diskChart_of_sideBoundary_trivialization_OED
+theorem exists_diskChart_of_sideBoundary_trivialization
     (hdim : Module.finrank ℝ E = 1 + 1 + 1)
     (P : N → EuclideanSpace ℝ (Fin 1)) (Bh : N → ℝ)
     (hP : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ Bh)
@@ -111,7 +111,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
     exact hdim
   have hregV : ∀ y : V, 0 ≤ B' y → Surjective (mfderiv I 𝓘(ℝ, ℝ¹) P' y) := by
     intro y hy
-    exact surjective_mfderiv_sub_const_OED b₀
+    exact surjective_mfderiv_sub_const b₀
       (((hP.comp contMDiff_subtype_val) y).mdifferentiableAt (by simp))
       (Ehresmann.surjective_mfderiv_comp_opens_val V y ((hP y.1).mdifferentiableAt (by simp))
         (hreg y.1 y.2 hy))
@@ -120,7 +120,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
     intro y hy
     have h1 := Ehresmann.surjective_mfderiv_comp_opens_val V y
       (((hP.prodMk_space hB) y.1).mdifferentiableAt (by simp)) (hregb y.1 y.2 hy)
-    have h2 := surjective_mfderiv_sub_const_OED ((b₀, 0) : ℝ¹ × ℝ)
+    have h2 := surjective_mfderiv_sub_const ((b₀, 0) : ℝ¹ × ℝ)
       ((((hP.prodMk_space hB).comp contMDiff_subtype_val) y).mdifferentiableAt (by simp)) h1
     have heq : (fun z : V => (P' z, B' z)) =
         fun z : V => ((P z, Bh z) : ℝ¹ × ℝ) - (b₀, 0) := by
@@ -159,7 +159,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   let base : TopologicalSpace.Opens ℝ¹ := ⟨ball 0 (ε / 2), isOpen_ball⟩
   have hFb : IsSmoothEmbedding (𝓡∂ (1 + 1)) I ∞
       (Subtype.val : {y : V // P' y = 0 ∧ 0 ≤ B' y} → V) :=
-    regularSublevel_isSmoothEmbedding_val_OED hdim1 hP' hB' hreg0 hregb0
+    regularSublevel_isSmoothEmbedding_val hdim1 hP' hB' hreg0 hregb0
   have hι : IsSmoothEmbedding (𝓡∂ (1 + 1)) I ∞
       ((Subtype.val : V → N) ∘ (Subtype.val : {y : V // P' y = 0 ∧ 0 ≤ B' y} → V)) :=
     (IsSmoothEmbedding.of_opens V).comp_of_boundarylessManifold_middle hFb (by simp)
@@ -174,11 +174,11 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
       exact ⟨z.1.2, sub_eq_zero.mp z.2.1, z.2.2⟩
   let e₁ := hψ.diffeomorphOfRangeEq hι hrange1
   have he₁ : ∀ w, ((e₁ w).1 : N) = ψ w := hψ.comp_diffeomorphOfRangeEq hι hrange1
-  obtain ⟨hcsm, hcemb, hcrange, -, hcinj⟩ := univBall_data_BAUGD b₀ hε2
+  obtain ⟨hcsm, hcemb, hcrange, -, hcinj⟩ := univBall_data b₀ hε2
   let β : ℝ¹ → ℝ¹ := fun x => OpenPartialHomeomorph.univBall b₀ (ε / 2) x - b₀
   have hβemb : IsSmoothEmbedding 𝓘(ℝ, ℝ¹) 𝓘(ℝ, ℝ¹) ∞ β := by
     refine
-      DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+      DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
       (by simp) (hcsm.sub contDiff_const).contMDiff ?_ ?_
       (fun _ => BoundarylessManifold.isInteriorPoint)
     · exact (Homeomorph.subRight b₀).isEmbedding.comp hcemb
@@ -239,7 +239,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
   have := regularSublevel_isManifold hdim0 hΨ₀ hBw hreg₀ hregb₀
   have hS : IsSmoothEmbedding (𝓡∂ (2 + 1)) I ∞
       (Subtype.val : {y : W // Ψ₀ y = 0 ∧ 0 ≤ Bw y} → W) :=
-    regularSublevel_isSmoothEmbedding_val_OED hdim0 hΨ₀ hBw hreg₀ hregb₀
+    regularSublevel_isSmoothEmbedding_val hdim0 hΨ₀ hBw hreg₀ hregb₀
   have hval : IsSmoothEmbedding (𝓡∂ (2 + 1)) I ∞
       ((Subtype.val : W → N) ∘ (Subtype.val : {y : W // Ψ₀ y = 0 ∧ 0 ≤ Bw y} → W)) :=
     (IsSmoothEmbedding.of_opens W).comp_of_boundarylessManifold_middle hS (by simp)
@@ -298,7 +298,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization_OED
     ((Diffeomorph.prodComm 𝓘(ℝ, ℝ¹) (𝓡∂ (1 + 1)) base {y : V // P' y = 0 ∧ 0 ≤ B' y} ∞).trans Θ')
   have hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞
       (((Subtype.val : W → N) ∘ (Subtype.val : {y : W // Ψ₀ y = 0 ∧ 0 ≤ Bw y} → W)) ∘ D) :=
-    hval.comp_diffeomorph_linear_OCX diskProdCoordinates_OED
+    hval.comp_diffeomorph_linear diskProdCoordinates
       (fun _ => diskProdCoordinates_OED_range) D
   refine ⟨ε / 2, hε2, ball_subset_ball (half_le_self hε.le), _, hΦ, ?_, ?_, ?_⟩
   · ext x

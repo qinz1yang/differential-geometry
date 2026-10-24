@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem sign_row_comp_adjoint_BCG7 {a : ℝ} (ha : a = 1 ∨ a = -1) :
+theorem sign_row_comp_adjoint {a : ℝ} (ha : a = 1 ∨ a = -1) :
     (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).comp
         (ContinuousLinearMap.adjoint (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)))) =
       ContinuousLinearMap.id ℝ _ := by
@@ -27,10 +27,10 @@ theorem sign_row_comp_adjoint_BCG7 {a : ℝ} (ha : a = 1 ∨ a = -1) :
   ext v i
   rcases ha with rfl | rfl <;> simp
 
-theorem norm_single_BCG7 (c : ℝ) : ‖EuclideanSpace.single (0 : Fin 1) c‖ = |c| := by
+theorem norm_single (c : ℝ) : ‖EuclideanSpace.single (0 : Fin 1) c‖ = |c| := by
   simp
 
-theorem single_sub_smul_BCG7 (t u v ℓ : ℝ) :
+theorem single_sub_smul (t u v ℓ : ℝ) :
     EuclideanSpace.single (0 : Fin 1) t -
         ℓ⁻¹ • (EuclideanSpace.single (0 : Fin 1) u - EuclideanSpace.single (0 : Fin 1) v) =
       EuclideanSpace.single (0 : Fin 1) (t - (u - v) / ℓ) := by
@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem bcg02_differential_normalized_sign_BCG7 (g : SmoothRiemannianMetric I M)
+theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {a₀ : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a₀)) β) {a : ℝ} (ha : a = 1 ∨ a = -1)
     (φc : M → ℝ) (U : M → ℝ)
@@ -72,10 +72,10 @@ theorem bcg02_differential_normalized_sign_BCG7 (g : SmoothRiemannianMetric I M)
     (x : M) (hx : x ∈ ball p r) :
     ∃ θ' < θ, ∀ u : TangentSpace I x,
       |mvfderiv I U x u - a * mvfderiv I φc x u| ≤ θ' * Real.sqrt (g.inner x u u) := by
-  obtain ⟨ψ', hψ'⟩ := exists_finOne_split_KA3 ψ
+  obtain ⟨ψ', hψ'⟩ := exists_finOne_split ψ
   set A : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) with hAdef
-  have hA := sign_row_comp_adjoint_BCG7 ha
+  have hA := sign_row_comp_adjoint ha
   let S : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     ContinuousLinearMap.toSpanSingleton ℝ (EuclideanSpace.single 0 1)
   have hS : ∀ t : ℝ, S t = EuclideanSpace.single 0 t := fun t => by
@@ -88,14 +88,14 @@ theorem bcg02_differential_normalized_sign_BCG7 (g : SmoothRiemannianMetric I M)
     mvfderiv_clm_comp (hdiff y hy) S u
   have hrr : ∀ y ∈ ball p r, y ∈ ball p rx := fun y hy =>
     mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hy) hrx)
-  obtain ⟨θ', hθ', hle⟩ := bcg02_differential_normalized_BCG7 g hEnorm ψ' A hA
+  obtain ⟨θ', hθ', hle⟩ := differential_normalized g hEnorm ψ' A hA
     (fun z => S (φc z)) U hθ hθ1 hβ hL hLr hrx hfar hsep hγ hE hδN hR hbud
     (fun y hy => by rw [hψ' y, hAS]; exact hraw y hy)
     (fun x' hx' z hz hsep' w hw hgeo => by
-      rw [hDφ x' hx' w, hS, hψ' z, hψ' x', single_sub_smul_BCG7, norm_single_BCG7]
+      rw [hDφ x' hx' w, hS, hψ' z, hψ' x', single_sub_smul, norm_single]
       exact htest x' hx' z hz hsep' w hw hgeo)
     (fun y hy u => by
-      rw [hDφ y (hrr y hy) u, hS, norm_single_BCG7]
+      rw [hDφ y (hrr y hy) u, hS, norm_single]
       exact hnc y hy u)
     hnU htay x hx
   refine ⟨θ', hθ', fun u => ?_⟩
@@ -112,7 +112,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.exists_split_test_BCG7
+theorem EdgeFamilyOn.exists_split_test
     (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ E.centres) (hσc : 0 ≤ σc) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
@@ -162,7 +162,7 @@ theorem EdgeFamilyOn.exists_split_test_BCG7
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint_KA3 hcen' C.split
+  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, ?_, fun x hx => ?_, fun x y => ?_, fun x hx => ?_, ?_⟩
   · change C.coord j = 0
     have h0 := C.coord_center
@@ -278,7 +278,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
         θ ^ 2 / 100000 := by
     intro σc δN R b hδN hσc hR hb
     linarith only [hδN, hσc, hR, hτθ, hb, sq_nonneg θ]
-  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
+  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete hτ hτ1 hν
     (by linarith) ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
@@ -287,7 +287,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     hδN0 hδN hρθ hnorm htay
   have hρj := hρ j
   have hjU : j ∈ U₁ := hEU hj
-  obtain ⟨Y, mY, q, f, hc0, hval, hlipc, hdiffc, htestc⟩ := E.exists_split_test_BCG7 hj hσc0
+  obtain ⟨Y, mY, q, f, hc0, hval, hlipc, hdiffc, htestc⟩ := E.exists_split_test hj hσc0
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
@@ -308,8 +308,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     exact hmain
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   refine ⟨a, ha, fun y hy => ?_, fun x hx => ?_⟩
-  ·
-    have hv := hval y (lt_of_lt_of_le hy
+  · have hv := hval y (lt_of_lt_of_le hy
       (mul_le_mul_of_nonneg_right h20_100 hρj.le))
     rw [hc0, sub_zero]
     set fy := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
@@ -326,8 +325,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       _ ≤ |U y - a * fy| + |a * (fy - cy)| := abs_add_le _ _
       _ < 50 * τ' + μ * Δ := add_lt_add_of_le_of_lt hr h2
       _ ≤ θ := hvalue μ hμ
-  ·
-    have hbpos : 0 < b :=
+  · have hbpos : 0 < b :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f
     have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (20 * Δ) := by
@@ -359,7 +357,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
       have hyb : y ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr
         (lt_of_lt_of_le hy (mul_le_mul_of_nonneg_right h20_100 hρj.le))
-      have h := norm_mvfderiv_le_of_lipschitz_rescale_BCG7 g hmetric isOpen_ball hyb
+      have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
         (hdiffc y (mem_ball.mp hyb)) (L := 1 + σc)
         (add_nonneg (by norm_num) hσc0) hρj
         (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
@@ -378,7 +376,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    exact @bcg02_differential_normalized_sign_BCG7 E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
+    exact @differential_normalized_sign E3 _ _ _ _ E3 _ 𝓘(ℝ, E3) _ X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) instC instM instS
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
@@ -391,7 +389,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       (hbudget σc δN (ρ j) b hδN hσcθ hρθ hbθ) hraw' hdiff' htestc hnc' hnU'
       htay x hxR
 
-theorem bcg02_edge_differential_inherited_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+theorem edge_differential_inherited {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

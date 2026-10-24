@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StatementP6A
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,11 +15,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem largerBallCanonicalLate_of_scalarLarge_C11S15 {P : OrientedThreeStage.{u}}
+theorem largerBallCanonicalLate_of_scalarLarge {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ ρ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    {ε C1 C2 A : ℝ} (hacc : LargerBallAccuracySupply_C11S δ α) (hA : 0 < A)
-    (hS8 : LargerBallScalarAt_C11S F δ α A)
-    (hcanon : HistoryCanonicalSupply_C11S F ρ ε C1 C2) :
+    {ε C1 C2 A : ℝ} (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
+    (hS8 : LargerBallScalarAt F δ α A)
+    (hcanon : HistoryCanonicalSupply F ρ ε C1 C2) :
     ∃ rbar : ℝ, 0 < rbar ∧
       ((∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -31,7 +32,7 @@ theorem largerBallCanonicalLate_of_scalarLarge_C11S15 {P : OrientedThreeStage.{u
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
             ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε) →
-        LargerBallCanonicalLateAt_P6A F ε C1 C2 A) := by
+        LargerBallCanonicalLateAt F ε C1 C2 A) := by
   obtain ⟨rbar, K, hrbar, hK, hbody⟩ := hS8
   refine ⟨rbar, hrbar, ?_⟩
   rintro ⟨K₁, T, hK₁, hT, hband⟩
@@ -46,7 +47,7 @@ theorem largerBallCanonicalLate_of_scalarLarge_C11S15 {P : OrientedThreeStage.{u
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hinv.le).trans hKy
     by_cases hrs : r ≤ rbar * Real.sqrt t
     · exfalso
-      have hlate := accuracy_on_late_half_P6A hacc hA ((le_max_right T A).trans hTt)
+      have hlate := accuracy_on_late_half hacc hA ((le_max_right T A).trans hTt)
       have hbd := hbody n t p r h2 hlate hsmall hvol hrs y hy
       have hK1 : (K + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y :=
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hinv.le).trans hKy

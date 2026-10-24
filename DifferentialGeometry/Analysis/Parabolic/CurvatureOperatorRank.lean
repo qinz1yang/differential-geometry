@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
 import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Bundle.HomNorm
+import DifferentialGeometry.Topology.VectorBundle.HomNorm
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity

@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -24,24 +24,16 @@ variable [I.Boundaryless]
 
 structure MetricCompactSeedWithDivisor
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
-
   decay : InjectivityRadiusDecay (I := I) X
-
   packAll : ∀ D : Real, 0 < D → decay.PackingBound D
-
   D : Real
   divisor_pos : 0 < D
-
   pack : decay.PackingBound D
-
   volume : BallMultiplicityBound (I := I) X
-
   dist_eq : volume.dist = decay.dist
-
   covering_scale_le_volume_radius :
     max 4 (50 * Real.exp (decay.C * (20 * decay.lambda D 0))) *
       decay.lambda D 0 ≤ volume.r0
-
   realizes : decay.RealizesDistance
 
 structure MetricCompactSeed
@@ -341,21 +333,17 @@ end MetricCompactBase
 structure MetricCompactnessAssumptions
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
   decay : InjectivityRadiusDecay (I := I) X
-
   packAll : ∀ D : Real, 0 < D → decay.PackingBound D
-
   D : Real
   divisor_pos : 0 < D
   pack : decay.PackingBound D
   volume : BallMultiplicityBound (I := I) X
   dist_eq : volume.dist = decay.dist
-
   covering_scale_le_volume_radius :
     max 4 (50 * Real.exp (decay.C * (20 * decay.lambda D 0))) *
       decay.lambda D 0 <= volume.r0
   realizes : decay.RealizesDistance
   normalBounds : NormalCoordMetricBounds (I := I) X
-
   normalRadius : NormalRadiusProfile decay normalBounds
 
 namespace MetricCompactnessAssumptions

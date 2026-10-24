@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedConditional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RoomDistSigmaP6R2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem eventually_map_shift_P6CD {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
+theorem eventually_map_shift {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     (∀ᶠ n in map φ atTop, P n) ↔ ∀ᶠ k in map (fun m => φ (m + N) - N) atTop, P (k + N) := by
   have he : ∀ m, φ (m + N) - N + N = φ (m + N) := fun m =>
     Nat.sub_add_cancel ((Nat.le_add_left N m).trans (hφ.id_le (m + N)))
@@ -28,13 +29,13 @@ theorem eventually_map_shift_P6CD {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ
   exact ⟨fun h => (tendsto_add_atTop_nat N).eventually h,
     fun h => eventually_of_add_P6R2 (P := fun n => P (φ n)) N h⟩
 
-theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {Kh : ℕ → ObservedHistory.{u}} (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos)
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -76,8 +77,8 @@ theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed_C11G3.{u}
-  obtain ⟨N, hN⟩ := exists_tail_index_P6R2 hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
+  obtain ⟨N, hN⟩ := exists_tail_index hε₀ (StandardCap.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]
@@ -97,7 +98,7 @@ theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     have h1 : φ (a + N) < φ (b + N) := hφ (Nat.add_lt_add_right hab N)
     have h2 : a + N ≤ φ (a + N) := hφ.id_le (a + N)
     exact Nat.sub_lt_sub_right ((Nat.le_add_left N a).trans h2) h1
-  have htr' := (eventually_map_shift_P6CD N hφ).1 htr
+  have htr' := (eventually_map_shift N hφ).1 htr
   have key := hC (fun m => K (m + N)) (fun m => j (m + N)) (fun m => t (m + N))
     (fun m => hjt (m + N)) (fun m => htj (m + N)) (fun m => σ (m + N)) (fun m => y (m + N))
     (fun m => R (m + N)) (fun m => r (m + N)) (fun m => L (m + N) / 4) (fun m => Tn (m + N))
@@ -110,12 +111,12 @@ theorem hdistC_of_sep_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     (fun m => recordsK (m + N)) (fun m => hcanK (m + N)) hacc' hord' hrad'
     (fun T' hT' C hC' => (tendsto_add_atTop_nat N).eventually (hsepWK T' hT' C hC'))
     (fun T' _ => (tendsto_add_atTop_nat N).eventually (hT₀ T')) _ hφ' D T Kc hD hT hKc htr'
-  refine (eventually_map_shift_P6CD N hφ).2 ?_
+  refine (eventually_map_shift N hφ).2 ?_
   exact key
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
+theorem false_of_selection_eventSlab_late_closed_residual_cond :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -159,7 +160,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -273,7 +274,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_cond_P6CD.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_closed_cond.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -283,13 +284,13 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_P6CD :
     hdistW hsepK hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
   have hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
     tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hR0R n) (sq_nonneg _)) hdiv
-  have hnotK := RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn hcws hsepK
-  have hdistC := hdistC_of_sep_P6CD hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
+  have hnotK := RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn hcws hsepK
+  have hdistC := hdistC_of_sep hjt htj hKh σ y R hσ hRpos d Tn aSeed haT hsT has pT
     seedTrace r L hL hroom htime hsmallS hclock hRr recordsK hcanK hacc hrad hord hT₀ hsepWK
   exact hB' hC1 hC2 hCt hphi hjt htj recordsF ha₀ hHI hcanK hδF hacc hrad hord hscaleK hpinchK0
     hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg
     hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom
-    (hdistσ_of_retained_P6R2 (haT := haT) (hsT := hsT) (has := has) hA hAκ hr hR0 hR0R hLdef hdiv
+    (hdistσ_of_retained (haT := haT) (hsT := hsT) (has := has) hA hAκ hr hR0 hR0R hLdef hdiv
       hball) hκR hclosG hsel
 
 end ObservedHistory

@@ -13,7 +13,7 @@ namespace CheegerGromovCompactness
 
 open Analysis (norm_fderiv_implicit_le exists_hasFDerivAt_graph_block_comp
   norm_iteratedFDeriv_implicit_two_le)
-open scoped Topology
+open scoped _root_.Topology
 
 private theorem normalChartCenterOfMassEquation_second_derivative_norm_le_aux
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]

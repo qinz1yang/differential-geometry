@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +12,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem slice_canonical_above_neck_S22 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_canonical_above_neck {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier)
     (hy : (H.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric y) :
@@ -30,7 +31,7 @@ theorem slice_canonical_above_neck_S22 {P : OrientedThreeStage.{u}} {g : P.Metri
   exact key s.stage (postStage_regularSlice F.observation s) s.metric
     (postMetric_regularSlice F.observation s) y hy
 
-theorem k2_of_intermediate_S22 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem k2_of_intermediate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {Q : ℝ}
     (hmid : metricScalarAt s.metric y ≤ (H.parameters.neckRadius s.time ^ 2)⁻¹ →
@@ -41,7 +42,7 @@ theorem k2_of_intermediate_S22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∃ W : SpatialCanonicalWitness s.metric H.epsilon H.C1 H.C2 y,
       W.capTubeHasNeckChart H.epsilon := by
   by_cases h : (H.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric y
-  · exact slice_canonical_above_neck_S22 H s y h
+  · exact slice_canonical_above_neck H s y h
   · exact hmid (not_lt.mp h) hQ
 
 end DifferentialGeometry.RicciFlow.LongTime

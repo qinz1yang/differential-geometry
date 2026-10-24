@@ -1,6 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
-import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 open Set Manifold
@@ -20,7 +21,7 @@ open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_
   NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove
   NeckFrontierState.exists_step_at_of_neck_central NeckFrontierState.alive_nonempty
   NeckFrontierState.exists_saved_end_family_of_fair_process
-  NeckFrontierState.exists_proper_end_of_process from DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
+  NeckFrontierState.exists_proper_end_of_process from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

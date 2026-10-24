@@ -78,32 +78,32 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricNOn_BCF2K
+local instance instMetricNOn
     (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNOn_BCF2K
+local instance instChartedNOn
     (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCOn_BCF2K
+local instance instMetricCOn
     (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem EdgeFamilyOn.coord_self_BCF2K
+theorem EdgeFamilyOn.coord_self
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
-    (hj : j ∈ F.centres) : F.coord_BAUGA j j = 0 := by
-  obtain ⟨Y, mY, q, f, h0, -⟩ := F.exists_split_BCG1 hj
+    (hj : j ∈ F.centres) : F.coord j j = 0 := by
+  obtain ⟨Y, mY, q, f, h0, -⟩ := F.exists_split hj
   rw [F.coord_BAUGA_of_mem hj]
   exact h0
 
-theorem EdgeFamilyOn.coord_lipschitz_BCF2K
+theorem EdgeFamilyOn.coord_lipschitz
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
-    |F.coord_BAUGA j y - F.coord_BAUGA j z| ≤ max (1 + σc) 0 / ρ j * dist y z := by
+    |F.coord j y - F.coord j z| ≤ max (1 + σc) 0 / ρ j * dist y z := by
   have hrj := hρ j
   have he : ((Real.toNNReal (1 + σc) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       max (1 + σc) 0 / ρ j * dist y z := by
@@ -126,10 +126,10 @@ theorem EdgeFamilyOn.coord_lipschitz_BCF2K
   change |C.coord y - C.coord z| ≤ max (1 + σc) 0 / ρ j * @dist X mX.toDist y z
   linarith
 
-theorem SlimCentreOn.coord_self_BCF2K {β₁ : ℝ} {j : X}
-    (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : S.coord_BCG2 j = 0 := by
+theorem SlimCentreOn.coord_self {β₁ : ℝ} {j : X}
+    (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : S.coord j = 0 := by
   have hr := hρ j
-  unfold SlimCentreOn.coord_BCG2
+  unfold Collapse.SlimCentreOn.coord
   let P := S.packet
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -142,15 +142,15 @@ theorem SlimCentreOn.coord_self_BCF2K {β₁ : ℝ} {j : X}
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
   exact P.coord_center
 
-theorem SlimCentreOn.abs_coord_sub_le_BCF2K {β₁ : ℝ} {j : X}
+theorem SlimCentreOn.abs_coord_sub_le {β₁ : ℝ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) (y z : X) :
-    |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
+    |S.coord y - S.coord z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
   have hr := hρ j
   have hK : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) = 1 + σs := Real.coe_toNNReal _ (by linarith)
-  suffices h' : |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
-    calc |S.coord_BCG2 y - S.coord_BCG2 z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
+  suffices h' : |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
+    calc |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
       _ = (1 + σs) * (ρ j)⁻¹ * dist y z := by ring
-  unfold SlimCentreOn.coord_BCG2
+  unfold Collapse.SlimCentreOn.coord
   let P := S.packet
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -165,7 +165,7 @@ theorem SlimCentreOn.abs_coord_sub_le_BCF2K {β₁ : ℝ} {j : X}
   rw [hK, Real.dist_eq] at h
   exact h
 
-theorem LocalPacketsOn.bcf02_zero_exclusion_BCF2K
+theorem LocalPacketsOn.zero_exclusion
     (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T)
     {p q : X} (hpU : p ∈ U₁) (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0)
@@ -201,7 +201,7 @@ theorem LocalPacketsOn.bcf02_zero_exclusion_BCF2K
   have h3 := dist_triangle q p z
   linarith
 
-theorem ChartFamilyOn.bcf02_slim_exclusion_BCF2K
+theorem ChartFamilyOn.slim_exclusion
     (L : ChartFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc U₁ U₂)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {p q : X} (hpU : p ∈ U₁)
@@ -212,18 +212,18 @@ theorem ChartFamilyOn.bcf02_slim_exclusion_BCF2K
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))
     (hqp : dist q p < 6 * Δ * ρ p) :
     ∃ k, ∃ hk : k ∈ L.slim.centres, dist q k < 9 * Δ * ρ k ∧
-      |(L.slim.centre k hk).coord_BCG2 q| < 10 * Δ := by
+      |(L.slim.centre k hk).coord q| < 10 * Δ := by
   obtain ⟨k, hk, hsub⟩ := L.slim.covers p ⟨hpU, hp⟩ hsl
   have hscale := L.lipschitz_scale.dist_le_mul p k
   rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hscale
-  have hcoord := (L.slim.centre k hk).abs_coord_sub_le_BCF2K hσs q k
-  rw [(L.slim.centre k hk).coord_self_BCF2K, sub_zero] at hcoord
+  have hcoord := (L.slim.centre k hk).abs_coord_sub_le hσs q k
+  rw [(L.slim.centre k hk).coord_self, sub_zero] at hcoord
   exact ⟨k, hk, bcf02_slim_exclusion_scalar_BCF2K Δ Λ σs
-    (ρ p) (ρ k) (dist p k) (dist q p) (dist q k) ((L.slim.centre k hk).coord_BCG2 q)
+    (ρ p) (ρ k) (dist p k) (dist q p) (dist q k) ((L.slim.centre k hk).coord q)
     hΔ hΛ hΔΛ hσs1 (hρ k) hscale
     (hsub (mem_ball_self (mul_pos hΔ (hρ p)))) hqp (dist_triangle q p k) hcoord dist_nonneg⟩
 
-theorem LocalPacketsOnBFR.edgeB_centre_stratum_one_BCF2K
+theorem LocalPacketsOnBFR.edgeB_centre_stratum_one
     (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
     (hβ2 : β 2 < 1 / 1000000) {j : X} (hj : j ∈ F.edgeB.centres)
@@ -237,7 +237,7 @@ theorem LocalPacketsOnBFR.edgeB_centre_stratum_one_BCF2K
   change scaledSplittingRank.{0, 0} ρ hρ β j = 1
   omega
 
-theorem LocalPacketsOnBFR.bcf02_centre_decision_BCF2K
+theorem LocalPacketsOnBFR.centre_decision
     (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hb : b < 1 / 1000000)
@@ -245,7 +245,7 @@ theorem LocalPacketsOnBFR.bcf02_centre_decision_BCF2K
     (hqi : dist q i < 6 * Δ * ρ i)
     (hZ : ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z)
     (hS : ∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-      10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|) :
+      10 * Δ ≤ |(F.slim.centre k hk).coord q|) :
     i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 ∧
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
@@ -256,12 +256,12 @@ theorem LocalPacketsOnBFR.bcf02_centre_decision_BCF2K
   have h0 : i ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
     intro h0
     obtain ⟨z, hz, -, hqz⟩ :=
-      F.toLocalPacketsOn.bcf02_zero_exclusion_BCF2K hΔ hΛ hΔΛ hT hiU h0 hqi
+      F.toLocalPacketsOn.zero_exclusion hΔ hΛ hΔΛ hT hiU h0 hqi
     exact absurd (hZ z hz) (not_le.mpr hqz)
-  have h1 := F.edgeB_centre_stratum_one_BCF2K hΔ hb hs hβ2 hi h0
+  have h1 := F.edgeB_centre_stratum_one hΔ hb hs hβ2 hi h0
   refine ⟨h1, fun hsl => ?_⟩
   obtain ⟨k, hk, hqk, hηk⟩ :=
-    F.toChartFamilyOn.bcf02_slim_exclusion_BCF2K hΔ hΛ hΔΛ hσs hσs1 hiU h1 hsl hqi
+    F.toChartFamilyOn.slim_exclusion hΔ hΛ hΔΛ hσs hσs1 hiU h1 hsl hqi
   exact absurd (hS k hk hqk) (not_le.mpr hηk)
 
 end DifferentialGeometry.Geometry.Collapse

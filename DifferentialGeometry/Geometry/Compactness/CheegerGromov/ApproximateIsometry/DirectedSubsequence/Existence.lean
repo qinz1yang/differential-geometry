@@ -21,7 +21,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators ENNReal
+open scoped Manifold ContDiff _root_.Topology BigOperators ENNReal
 open Bundle Manifold Filter
 open DifferentialGeometry.Tensor0SBundle
 
@@ -324,14 +324,14 @@ private theorem exists_directed_approximations_on_buffered_balls
       have hU₁_source : (U₁ : Set (X.obj (σ s)).M) ⊆
           (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s l).source := by
         intro x hx
-        exact DforAcc.source_sub (Metric.ball_subset_ball hRmid_lt_Rcur.le hx)
+        exact DforAcc.source_sub (_root_.Metric.ball_subset_ball hRmid_lt_Rcur.le hx)
       have hK₂_source : (K₂ : Set (X.obj (σ (s + l))).M) ⊆ (Ψ (s + l)).source := by
         intro y hy
         exact hΨsource (s + l) (Metric.ball_subset_closedBall hy)
       have D₁mid : PartialDiffeomorphMetricApproximationBounds (I := I) (U₁ : Set (X.obj (σ s)).M) c0F covF p
           (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s l)
           (X.obj (σ s)).metric (X.obj (σ (s + l))).metric :=
-        DforAcc.mono (Metric.ball_subset_ball hRmid_lt_Rcur.le) le_rfl le_rfl
+        DforAcc.mono (_root_.Metric.ball_subset_ball hRmid_lt_Rcur.le) le_rfl le_rfl
       obtain ⟨DstepF⟩ := hΨdata (s + l)
       have hp_stepF : p ≤ s + l :=
         le_trans hpj (le_trans hs (Nat.le_add_right s l))
@@ -448,7 +448,7 @@ private theorem exists_directed_approximations_on_buffered_balls
           (U₁ : Set (X.obj (σ s)).M) ⊆
             Metric.closedBall ((X.obj (σ s)).basepoint) (R s) := by
         intro x hx
-        exact Metric.closedBall_subset_closedBall hRmid_le_step (Metric.ball_subset_closedBall hx)
+        exact _root_.Metric.closedBall_subset_closedBall hRmid_le_step (Metric.ball_subset_closedBall hx)
       have DstepRopen : PartialDiffeomorphMetricApproximationBounds (I := I) (U₁ : Set (X.obj (σ s)).M)
           δR δR p (Ψ s)
           (X.obj (σ s)).metric (X.obj (σ (s + 1))).metric := by
@@ -480,7 +480,7 @@ private theorem exists_directed_approximations_on_buffered_balls
             Metric.closedBall ((X.obj (σ s)).basepoint) (R s) := by
         dsimp [KmidE]
         rw [Metric.closedEBall_ofReal hRmid_pos.le]
-        exact Metric.closedBall_subset_closedBall hRmid_le_step
+        exact _root_.Metric.closedBall_subset_closedBall hRmid_le_step
       have hsrc_step_mid : KmidE ⊆ (Ψ s).source :=
         fun x hx => hΨsource s (hclosed_mid_step hx)
       have hstep_image_radius :

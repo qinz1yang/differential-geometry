@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteRegularity
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AccelerationPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.NormalizedSecondVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NormBounds
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

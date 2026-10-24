@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedResidualP6R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,22 +22,22 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem one_le_scaleTarget_P6WR (n : ℕ) (Q : ℝ) :
+theorem one_le_scaleTarget (n : ℕ) (Q : ℝ) :
     1 ≤ ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q := by
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) Q := le_max_left _ _
   nlinarith
 
-theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
+theorem false_of_selection_eventSlab_late_closed_residual_wired :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters},
       (hanti : AntitoneOn q.neckRadius (Ici 0)) →
-      (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q) →
+      (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) →
       (hδq : Tendsto q.delta atTop (𝓝 0)) →
-      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q →
+      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q →
       ∀ {pBase : CutoffParameters} {Cb : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
         (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cb P g) (εcut Dcut : ℕ → ℝ)
         (mcut : ℕ → ℕ),
@@ -47,9 +49,9 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
       F.tower = S.tower →
       ∀ (ind : ℕ → ℕ),
       let K : ℕ → RetainedCoreHistory.{u} := fun n => F.tower.history (ind n)
-      let Q : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (K n).horizon
-      let T₀ : ℕ → ℝ := lateThrFree_P6WR (fun n => ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n))
-        (fun n => one_le_scaleTarget_P6WR n (Q n)) hP5L hδq hanti
+      let Q : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (K n).horizon
+      let T₀ : ℕ → ℝ := lateThrFree (fun n => ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n))
+        (fun n => one_le_scaleTarget n (Q n)) hP5L hδq hanti
       {p : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i (p n)} →
@@ -83,7 +85,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -183,7 +185,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, h⟩ := false_of_selection_eventSlab_late_closed_residual_P6R2.{u}
+  obtain ⟨epsW, hepsW, h⟩ := false_of_selection_eventSlab_late_closed_residual.{u}
   refine ⟨epsW, hepsW, fun ε hε hs hW hX hN hc => ?_⟩
   obtain ⟨C, hC, h'⟩ := h ε hε hs hW hX hN hc
   refine ⟨C, hC, ?_⟩
@@ -192,14 +194,14 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
     η hcws Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood
     hwin κ Aκ hκ r ρV hρV hroom htime hsmallS hclock hsepWK htr hsepK hr A hA hAκ R0 hR0 hR0R hLdef
     hdiv hball hκR hclosG hsel
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  obtain ⟨phi, hphi, hP⟩ := exists_phi_eventSlabsPinched_P6D P g
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨phi, hphi, hP⟩ := exists_phi_eventSlabsPinched P g
   exact h' (K := K) (Q := Q) (T₀ := T₀) (Ctime := Cb.Ctime) (phi := phi) (a₀ := a₀)
     (pF := fun _ => q) (p := p) (recordsK := recordsK) (j := j) (t := t) (yG := yG)
     hC1 hC2 hCt hphi hjt htj (fun n i => records (ind n) i) ha₀ (fun n x => hHI (ind n) x)
     hcanK hδF hacc hrad hord hscaleK
     (fun n => hP (K n) ⟨F.tower.initial (ind n)⟩ q (records (ind n)))
-    (fun n => DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift
+    (fun n => DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift
       hoffset F hTower (ind n))
     hqR hcws Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg
     hgood hwin hκ r ρV hρV hroom htime hsmallS hclock hsepWK htr hsepK hr A hA hAκ R0 hR0 hR0R

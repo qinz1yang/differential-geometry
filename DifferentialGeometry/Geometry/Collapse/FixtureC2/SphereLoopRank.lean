@@ -15,7 +15,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
-attribute [local instance] loopMS3_FXC2
+attribute [local instance] loop
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,64 +23,64 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 section Rank
 
-variable (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : ℝ}
+variable (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : ℝ}
 
-theorem loopRank_eq_one_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
+theorem loopRank_eq_one (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hβ2 : β 2 ≤ 3 / 20) (hβ3 : β 3 ≤ 3 / 20)
-    (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) (p : LoopC_FXC2 ℓ) :
-    scaledSplittingRank.{0, 0} (fun _ : LoopC_FXC2 ℓ => R) (fun _ => hR) β p = 1 := by
+    (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) (p : LoopC ℓ) :
+    scaledSplittingRank.{0, 0} (fun _ : LoopC ℓ => R) (fun _ => hR) β p = 1 := by
   have hδ : 0 < β 1 / 2 := half_pos hβ1
   have hδ1 : β 1 / 2 < 1 := by linarith
   have hℓ' : 4 * R / (β 1 / 2) ≤ ℓ.1 := by
     have : 4 * R / (β 1 / 2) = 8 * R / β 1 := by field_simp; ring
     linarith
-  obtain ⟨Z, mZ, z, hZ, ⟨f⟩⟩ := loopKL_exists_FXC2 ℓ hR hδ hδ1 hℓ' hD0 p
-  exact scaledSplittingRank_eq_one_of_thin_line_only_SMR (hρ := fun _ => hR) (m := loopMS3_FXC2 ℓ)
+  obtain ⟨Z, mZ, z, hZ, ⟨f⟩⟩ := loopKL_exists ℓ hR hδ hδ1 hℓ' hD0 p
+  exact scaledSplittingRank_eq_one_of_thin_line_only (hρ := fun _ => hR) (m := loop ℓ)
     f hZ hthin (by linarith) hβ1' hβ2 hβ3
 
-theorem loopStratum_one_eq_univ_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0)
+theorem loopStratum_one_eq_univ (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0)
     (hβ1 : 0 < β 1) (hβ1' : β 1 < 1) (hβ2 : β 2 ≤ 3 / 20) (hβ3 : β 3 ≤ 3 / 20)
     (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) :
-    scaledSplittingStratum.{0, 0} (fun _ : LoopC_FXC2 ℓ => R) (fun _ => hR) β 1 = univ :=
-  eq_univ_of_forall fun p => loopRank_eq_one_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ p
+    scaledSplittingStratum.{0, 0} (fun _ : LoopC ℓ => R) (fun _ => hR) β 1 = univ :=
+  eq_univ_of_forall fun p => loopRank_eq_one ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ p
 
-theorem loopStratum_ne_one_empty_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0)
+theorem loopStratum_ne_one_empty (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0)
     (hβ1 : 0 < β 1) (hβ1' : β 1 < 1) (hβ2 : β 2 ≤ 3 / 20) (hβ3 : β 3 ≤ 3 / 20)
     (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) {k : Fin 4} (hk : k ≠ 1) :
-    scaledSplittingStratum.{0, 0} (fun _ : LoopC_FXC2 ℓ => R) (fun _ => hR) β k = ∅ := by
+    scaledSplittingStratum.{0, 0} (fun _ : LoopC ℓ => R) (fun _ => hR) β k = ∅ := by
   refine eq_empty_of_forall_notMem fun p hp => hk (Fin.ext ?_)
-  change scaledSplittingRank.{0, 0} (fun _ : LoopC_FXC2 ℓ => R) (fun _ => hR) β p = k.val at hp
-  rw [loopRank_eq_one_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ p] at hp
+  change scaledSplittingRank.{0, 0} (fun _ : LoopC ℓ => R) (fun _ => hR) β p = k.val at hp
+  rw [loopRank_eq_one ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ p] at hp
   exact hp.symm
 
-theorem loopNotEdge_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
+theorem loopNotEdge (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1)
-    {Δ b s : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (p : LoopC_FXC2 ℓ) :
-    ¬ @isEdgePoint.{0, 0} (LoopC_FXC2 ℓ) ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b
+    {Δ b s : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (p : LoopC ℓ) :
+    ¬ @isEdgePoint.{0, 0} (LoopC ℓ) ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b
       s := by
   have hδ : 0 < β 1 / 2 := half_pos hβ1
   have hδ1 : β 1 / 2 < 1 := by linarith
   have hℓ' : 4 * R / (β 1 / 2) ≤ ℓ.1 := by
     have : 4 * R / (β 1 / 2) = 8 * R / β 1 := by field_simp; ring
     linarith
-  exact @not_isEdgePoint_of_thin_line_FXC2.{0, 0, 0} (LoopC_FXC2 ℓ)
-    ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s (β 1 / 2) (D0 / R) hΔ hbs hthin
-    (loopKL_exists_FXC2 ℓ hR hδ hδ1 hℓ' hD0 p)
+  exact @not_isEdgePoint_of_thin_line.{0, 0, 0} (LoopC ℓ)
+    ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s (β 1 / 2) (D0 / R) hΔ hbs hthin
+    (loopKL_exists ℓ hR hδ hδ1 hℓ' hD0 p)
 
-theorem loopSlimFactor_FXC2 (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (hβ1 : 0 < β 1)
+theorem loopSlimFactor (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) {Δ : ℝ}
-    (hΔ : 1 ≤ Δ) (p : LoopC_FXC2 ℓ) :
+    (hΔ : 1 ≤ Δ) (p : LoopC ℓ) :
     ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ Metric.diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox (LoopC_FXC2 ℓ) (WithLp 2 (ℝ × Z))
-        ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _ p (WithLp.toLp 2 ((0 : ℝ), z))
+      Nonempty (@KleinerLottApprox (LoopC ℓ) (WithLp 2 (ℝ × Z))
+        ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _ p (WithLp.toLp 2 ((0 : ℝ), z))
         (β 1)) := by
   have hℓ' : 4 * R / β 1 ≤ ℓ.1 := by
     have : 4 * R / β 1 ≤ 8 * R / β 1 := by
       apply div_le_div_of_nonneg_right _ hβ1.le
       linarith
     linarith
-  obtain ⟨Z, mZ, z, hZ, hK⟩ := loopKL_exists_FXC2 ℓ hR hβ1 hβ1' hℓ' hD0 p
+  obtain ⟨Z, mZ, z, hZ, hK⟩ := loopKL_exists ℓ hR hβ1 hβ1' hℓ' hD0 p
   refine ⟨Z, mZ, z, Metric.isBounded_iff.mpr ⟨D0 / R, fun a _ b _ => hZ a b⟩, ?_, hK⟩
   have hD00 : 0 ≤ D0 / R := le_trans dist_nonneg (hZ z z)
   have : Metric.diam (univ : Set Z) ≤ D0 / R :=

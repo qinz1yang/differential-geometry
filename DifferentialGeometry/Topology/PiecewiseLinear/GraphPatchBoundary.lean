@@ -83,12 +83,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_isPLCellOn_section34GraphPatch_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦')
-    (hwt : Section34Incident w.1 t.1) :
+    (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦')
+    (hwt : Incident w.1 t.1) :
     ∃ B, IsPLCellOn 2 (section34GraphVertexCell 𝒦 𝒦' w ∩
         section34GraphResidualCell 𝒦 𝒦' t.1) B ∧
       B = (section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphResidualCell 𝒦 𝒦' t.1) ∩
-        (simplexRim 𝒦 t.1 ∪ ⋃ e : Section34EdgeIndex 𝒦 𝒦',
+        (simplexRim 𝒦 t.1 ∪ ⋃ e : EdgeIndex 𝒦 𝒦',
           section34GraphSplitCell 𝒦 𝒦' e) := by
   classical
   let S₀ := simplexComplex t.1 (𝒦.complex.indep t.2.1)
@@ -220,7 +220,7 @@ theorem exists_isPLCellOn_section34GraphPatch_boundary
     · exact Or.inl (hrim.subset (mem_image_of_mem _ (hSbd ▸ hyB)))
     · obtain ⟨e, hye⟩ := mem_iUnion.mp hyE
       have heS : e.1 ∈ S.faces := hGS e.2.1
-      let e' : Section34EdgeIndex 𝒦 𝒦' := ⟨e.1, heS.1, e.2.2.1, by
+      let e' : EdgeIndex 𝒦 𝒦' := ⟨e.1, heS.1, e.2.2.1, by
         rintro _ ⟨z, hz, rfl⟩
         exact e.2.1.1.2 hz⟩
       refine Or.inr (mem_iUnion.mpr ⟨e', ?_⟩)
@@ -234,7 +234,7 @@ theorem exists_isPLCellOn_section34GraphPatch_boundary
       have hzy' : z = y := 𝒦'.bijOn.injOn (hB₀K hz) (hPK hyP) hzy
       exact Or.inl (hSbd.symm ▸ hzy' ▸ hz)
     · obtain ⟨e, hye⟩ := mem_iUnion.mp hxE
-      have het : Section34Incident e.1 t.1 :=
+      have het : Incident e.1 t.1 :=
         (section34GraphSplitCell_inter_simplexBody_nonempty_iff hsub hmap e t.2.1).mp
           ⟨_, hye, section34GraphResidualCell_subset_simplexBody t.2.1 hxP.2⟩
       have hwe := vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty
@@ -256,7 +256,7 @@ theorem exists_isPLCellOn_section34GraphPatch_boundary
 open Classical in
 theorem isPLCellOn_section34GraphPatch_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : Section34PatchIndex 𝒦 𝒦') :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : PatchIndex 𝒦 𝒦') :
     IsPLCellOn 2 (section34GraphCutFamily 𝒦 𝒦' (.patch p))
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.patch p) \ {.patch p},
         section34GraphCutFamily 𝒦 𝒦' m) := by
@@ -268,7 +268,7 @@ theorem isPLCellOn_section34GraphPatch_proper_faces
     p.1.1 p.1.2 p.2
   have hcell : IsPLCellOn 2 (section34GraphCutFamily 𝒦 𝒦' (.patch p)) B := by
     simpa only [section34GraphCutFamily, inter_comm] using hB
-  have htriangle : ∀ s : Section34SimplexIndex 𝒦 3,
+  have htriangle : ∀ s : SimplexIndex 𝒦 3,
       (R s.1 ∩ R p.1.1.1).Nonempty → s.1 ⊆ p.1.1.1 := by
     intro s ⟨x, hx⟩
     have hxI := (section34GraphResidualCell_inter hsub hmap s.2.1 p.1.1.2.1).subset hx
@@ -283,7 +283,7 @@ theorem isPLCellOn_section34GraphPatch_proper_faces
     · rw [section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap
         (𝒦.complex.down_closed s.2.1 Finset.inter_subset_left hnon) hcard] at hxI
       exact hxI
-  have hrim (s : Section34SimplexIndex 𝒦 3) (hst : s.1 ⊆ p.1.1.1) :
+  have hrim (s : SimplexIndex 𝒦 3) (hst : s.1 ⊆ p.1.1.1) :
       R s.1 ⊆ simplexRim 𝒦 p.1.1.1 := by
     intro x hx
     have hproper : s.1 ⊂ p.1.1.1 := Finset.ssubset_iff_subset_ne.mpr ⟨hst, fun heq => by
@@ -314,10 +314,10 @@ theorem isPLCellOn_section34GraphPatch_proper_faces
         have hsmall : q.card ≤ 2 := by omega
         have hem := section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap hqK hsmall
         exact Set.notMem_empty x (hem ▸ hxRq)
-      let s : Section34SimplexIndex 𝒦 3 := ⟨q, hqK, hqcard⟩
+      let s : SimplexIndex 𝒦 3 := ⟨q, hqK, hqcard⟩
       have hws := (section34GraphVertexCell_inter_simplexBody_nonempty_iff
         hsub hmap p.1.2 hqK).mp ⟨x, hxC, hxq⟩
-      let a : Section34ArcIndex 𝒦 𝒦' := ⟨(s, p.1.2), hws⟩
+      let a : ArcIndex 𝒦 𝒦' := ⟨(s, p.1.2), hws⟩
       have hsubR : R q ⊆ R p.1.1.1 := section34GraphResidualCell_mono_of_incident
         fun y hy => subset_convexHull ℝ _ (hq.subset hy)
       exact mem_iUnion₂.mpr ⟨.faceArc a,
@@ -329,7 +329,7 @@ theorem isPLCellOn_section34GraphPatch_proper_faces
       have hwe := vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty
         hsub hmap p.1.2 e ⟨x, hxC, hxe⟩
       have heC := section34GraphSplitCell_subset_vertex_of_subset hsub hmap p.1.2 e hwe
-      let a : Section34EdgeArcIndex 𝒦 𝒦' := ⟨(p.1.1, e), het⟩
+      let a : EdgeArcIndex 𝒦 𝒦' := ⟨(p.1.1, e), het⟩
       exact mem_iUnion₂.mpr ⟨.edgeArc a,
         ⟨fun y hy => ⟨hy.1, heC hy.2⟩, by simp⟩, hxR, hxe⟩
   · refine iUnion₂_subset fun l hl => ?_

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyBranches
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,14 +17,14 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem point_heq_of_eq_P6M2 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem point_heq_of_eq {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
     {m m' : Fin (H.eventCount + 1)} (h : m = m') (h1 : first ≤ m) (h2 : m ≤ last)
     (h1' : first ≤ m') (h2' : m' ≤ last) : HEq (A.point m h1 h2) (A.point m' h1' h2') := by
   subst h
   rfl
 
-theorem ObservedHistory.hsliceR_of_slice_data_P6M2
+theorem ObservedHistory.hsliceR_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
@@ -141,7 +142,7 @@ theorem ObservedHistory.hsliceR_of_slice_data_P6M2
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_P6L2 hεle κ C1 C2 hκ Ctime
+  obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy hεle κ C1 C2 hκ Ctime
     Cgrad hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain⟩ :=
     hP A Dd hA hDd
@@ -222,7 +223,7 @@ theorem ObservedHistory.hsliceR_of_slice_data_P6M2
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=

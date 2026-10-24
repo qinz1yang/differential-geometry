@@ -107,7 +107,7 @@ theorem exists_rawGraphPresentation_of_slimCircle {W : CompactCarrier.{u}}
     cases fib with
     | sphere f hf hr' => exact Or.inr ⟨f, hf, hr'⟩
     | torus f hf hr' => exact Or.inl ⟨f, hf, hr'⟩
-  obtain ⟨G⟩ := exists_rawGraphPresentation_of_circleBundle P.toCarrier hcl p hp hsub hfibre
+  obtain ⟨G⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_rawGraphPresentation_of_circleBundle P.toCarrier hcl p hp hsub hfibre
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G
     (P.diffeomorphOfRangeEqUniv hr)
 

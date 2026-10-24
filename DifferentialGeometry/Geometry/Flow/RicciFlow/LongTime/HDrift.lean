@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem backward_induction_S145 (r t : ℝ) (hrt : r ≤ t) (S : Set ℝ) (ht : t ∈ S)
+theorem backward_induction (r t : ℝ) (hrt : r ≤ t) (S : Set ℝ) (ht : t ∈ S)
     (hopen : ∀ s ∈ S, r < s → s ≤ t → ∃ δ : ℝ, 0 < δ ∧ ∀ σ ∈ Ioc (s - δ) s, r ≤ σ → σ ∈ S)
     (hclosed : ∀ s ∈ Icc r t, (∀ σ ∈ Ioc s t, σ ∈ S) → s ∈ S) :
     ∀ s ∈ Icc r t, s ∈ S := by
@@ -47,7 +48,7 @@ theorem backward_induction_S145 (r t : ℝ) (hrt : r ≤ t) (S : Set ℝ) (ht : 
   have hrT : r ∈ T := hmeq ▸ hmT
   exact hrT.2 s hs
 
-theorem ball_add_S145 (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' : Hold.Carrier}
+theorem ball_add (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' : Hold.Carrier}
     (hq' : q' ∈ riemannianBallOf Hold.metric Hold.basepoint Rold) {ρ : ℝ} (hρ : ρ ≤ 1 / 2) :
     riemannianClosedBallOf Hold.metric q' ρ ⊆ riemannianBallOf Hold.metric Hold.basepoint (Rold + 1 / 2) := by
   intro y hy
@@ -62,22 +63,22 @@ theorem ball_add_S145 (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' 
       _ = ENNReal.ofReal (Rold + 1 / 2) := (ENNReal.ofReal_add hR0.le (by norm_num)).symm
   exact lt_of_le_of_lt h1 (lt_of_lt_of_le h2 h3)
 
-theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem hdrift_one {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start) (K : ℕ)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hαpos : ∀ t, start ≤ t → 0 < α t) (hanti : AntitoneOn α (Ici start))
     (hαlim : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
-    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice_CX5 Ω t))
+    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice Ω t))
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold t ht x))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold t ht x))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
-    (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-      Nonempty (PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t x))
+        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+    (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice Ω t,
+      Nonempty (PersistentModelPatch F Hold start α (sourceSlice Ω) mold t x))
     (Rold : ℝ) (ε : ℝ) (hε : 0 < ε) :
     ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : start ≤ r) (hti : start ≤ t),
         T0 ≤ r → ∀ (hrt : r ≤ t), t ≤ 2 * r →
@@ -97,7 +98,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
         w t (hW ⟨hrt, le_rfl⟩) = mold t hti q' →
         riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr (hstart.trans_le hri)) (postMetric F.observation r))
           (mold r hri q') (w r (hW ⟨le_rfl, hrt⟩)) < ENNReal.ofReal ε := by
-  obtain ⟨T1, hT1⟩ := nearIso_S128 F Hold K start hstart mold α Ω hαpos hαlim hsm hemb hball hck
+  obtain ⟨T1, hT1⟩ := nearIso F Hold K start hstart mold α Ω hαpos hαlim hsm hemb hball hck
     (Rold + 1 / 2) (1 / 2) (by norm_num)
   obtain ⟨Tα, hTα⟩ := hαlim (min (min (1 / 4) (ε / 4)) (1 / (|Rold| + 1))) (by positivity)
   refine ⟨max (max T1 Tα) start, ?_⟩
@@ -120,7 +121,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
     have hpos : 0 < (α s)⁻¹ := inv_pos.mpr hα0
     linarith only [h1, this, hpos]
   have hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-      ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t :=
+      metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t :=
     fun t ht q hq => hck t ht 0 (Nat.zero_le _) q hq
   have hrpos : 0 < r := hstart.trans_le hri
   have hαr0 := hαpos r hri
@@ -134,7 +135,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
       _ < 2 * α r * 1 := mul_lt_mul_of_pos_left hlog2 (mul_pos (by norm_num) hαr0)
       _ < 1 / 2 := by linarith only [hαr14]
   have hρ0 : 0 ≤ ρ := by positivity
-  have hρR := ball_add_S145 Hold Rold hq' hρ12.le
+  have hρR := ball_add Hold Rold hq' hρ12.le
   let S : Set ℝ := {s | ∃ (hs : s ∈ Icc r t) (x : Hold.Carrier),
     mold s (hri.trans hs.1) x = w s (hW hs) ∧
     riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal (2 * α r * Real.log (t / s))}
@@ -154,7 +155,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
         have := hlogle s hsI
         have h2 : 0 ≤ 2 * α r := by positivity
         exact mul_le_mul_of_nonneg_left this h2))
-    obtain ⟨δ, hδ, hδS⟩ := open_step_S145 F Hold start hstart mold α Ω hαpos hanti hck0 hball hpatch
+    obtain ⟨δ, hδ, hδS⟩ := open_step F Hold start hstart mold α Ω hαpos hanti hck0 hball hpatch
       (Rold + 1 / 2) r hri hα12 hRα t W w hW hlift (σ2 := s) ⟨hrs, hst⟩ (x2 := x) (hρR hxd') hxm
     refine ⟨δ, hδ, fun σ hσ hrσ => ?_⟩
     obtain ⟨x', hx'm, hx'd⟩ := hδS σ hσ hrσ
@@ -208,7 +209,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
     refine (?_ : ∃ x' : Hold.Carrier, mold s (hri.trans hsI.1) x' = w s (hW hsI) ∧
       riemannianEDistOf Hold.metric q' x' ≤ ENNReal.ofReal (2 * α r * Real.log (t / s))).elim
       (fun x' hx' => ⟨hsI, x', hx'⟩)
-    refine closed_step_S145 F Hold start hstart mold α Ω hball hpatch (Rold + 1 / 2) r hri hRα t W w hW
+    refine closed_step F Hold start hstart mold α Ω hball hpatch (Rold + 1 / 2) r hri hRα t W w hW
       hlift hsI q' ρ hρR (fun k => σ k) (fun k => (hσk k).1) (fun k => (hσk k).2) hσlim x
       (fun k => (hxk k).1) (fun k => 2 * α r * Real.log (t / σ k)) (2 * α r * Real.log (t / s))
       ?_ (fun k => ?_) (fun k => (hxk k).2)
@@ -219,7 +220,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
       have := hlogle (σ k) hkI
       have h2 : 0 ≤ 2 * α r := by positivity
       exact mul_le_mul_of_nonneg_left this h2
-  have hr_all := backward_induction_S145 r t hrt S htS hopen hclosed r hrIcc
+  have hr_all := backward_induction r t hrt S htS hopen hclosed r hrIcc
   obtain ⟨_, x, hxm, hxd⟩ := hr_all
   have hxd' : riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal ρ :=
     hxd.trans (ENNReal.ofReal_le_ofReal (by
@@ -251,7 +252,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differe
         have := mul_le_mul hsq hρle hρ0 (by norm_num)
         linarith only [this, hεα]
 
-theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem hdrift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ) :
@@ -259,16 +260,16 @@ theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
         (Ω : TopologicalSpace.Opens (ℝ × (Hold i').Carrier)),
       ((∀ t, sold i' ≤ t → 0 < α t) ∧ AntitoneOn α (Ici (sold i')) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : sold i' ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold i' t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold i' t ht x)) ∧
       (∀ t, sold i' ≤ t →
-        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : sold i' ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹),
-          ckErr_S45 (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
-      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice_CX5 Ω) (mold i') t x))) →
+          metricPullbackError (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
+      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice Ω t,
+        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice Ω) (mold i') t x))) →
       ∀ ε : ℝ, 0 < ε → ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : sold i' ≤ r) (hti : sold i' ≤ t),
         T0 ≤ r → ∀ (hrt : r ≤ t), t ≤ 2 * r →
         ∀ q' ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i'),
@@ -289,7 +290,7 @@ theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
           (mold i' r hri q') (w r (hW ⟨le_rfl, hrt⟩)) < ENNReal.ofReal ε := by
   intro i' hs K α Ω hb ε hε
   obtain ⟨hαpos, hanti, hαlim, hsm, hemb, hball, hck, hpat⟩ := hb
-  exact hdrift_one_S145 F (Hold i') (sold i') hs K (mold i') α Ω hαpos hanti hαlim hsm hemb hball hck hpat
+  exact hdrift_one F (Hold i') (sold i') hs K (mold i') α Ω hαpos hanti hαlim hsm hemb hball hck hpat
     (Rold i') ε hε
 
 end DifferentialGeometry.RicciFlow.LongTime

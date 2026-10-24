@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -385,18 +387,229 @@ theorem connectionRiemannCurvatureField_tangentConst_first_bianchi_of_torsionFre
       connectionRiemannCurvatureField (I := I) cov
         (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z)
         (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y) x = 0 := by
-  unfold DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Y Z X]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Z X Y]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x X Y Z]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Y Z X]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Z X Y]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x X Y Z]
-  have hJacobian := tangentConst_mlieBracket_jacobi_cyclic (I := I) x X Y Z
-  dsimp only at hJacobian
-  abel_nf
-  simpa [add_assoc] using hJacobian
+        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y) x = 0 :=
+  DifferentialGeometry.Geometry.Connection.first_bianchi_of_torsionFree cov hcov htf x X Y Z
+
+private lemma covApply_sub_eventuallyEq_mlieBracket
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
+    {A B : Π b : M, TangentSpace I b} {x : M}
+    (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)
+    (hBnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% B) b) :
+    ∀ᶠ b in 𝓝 x,
+      covApply cov A B b - covApply cov B A b = VectorField.mlieBracket I A B b := by
+  filter_upwards [hAnhd, hBnhd] with b hAb hBb
+  exact (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hAb hBb
+
+private lemma cov_covApply_sub_eq_cov_mlieBracket
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
+    {A B : Π b : M, TangentSpace I b} {x : M}
+    (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)
+    (hBnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% B) b)
+    (hcAB : MDiffAt (T% (covApply cov A B)) x)
+    (hcBA : MDiffAt (T% (covApply cov B A)) x)
+    (hbracket : MDiffAt (T% (VectorField.mlieBracket I A B)) x) :
+    cov.toFun (covApply cov A B) x - cov.toFun (covApply cov B A) x =
+      cov.toFun (VectorField.mlieBracket I A B) x := by
+  classical
+  set σ : Π b : M, TangentSpace I b := covApply cov A B - covApply cov B A with hσ_def
+  have hσ_eq : covApply cov A B = σ + covApply cov B A := by funext b; simp [σ]
+  have hσ_mdiff : MDiffAt (T% σ) x := by
+    have hneg : MDiffAt (T% (-(covApply cov B A))) x :=
+      mdifferentiableAt_neg_section hcBA
+    have := mdifferentiableAt_add_section hcAB hneg
+    convert this using 1
+    funext b; simp [σ, sub_eq_add_neg]
+  have hadd_at_x :
+      cov.toFun (covApply cov A B) x = cov.toFun σ x + cov.toFun (covApply cov B A) x := by
+    rw [hσ_eq]
+    exact cov.isCovariantDerivativeOnUniv.add hσ_mdiff hcBA
+  have hσ_val : cov.toFun σ x =
+      cov.toFun (covApply cov A B) x - cov.toFun (covApply cov B A) x := by
+    rw [hadd_at_x]; abel
+  have hsec_ev : ∀ᶠ b in 𝓝 x, σ b = VectorField.mlieBracket I A B b := by
+    have := covApply_sub_eventuallyEq_mlieBracket (cov := cov) htor hAnhd hBnhd
+    filter_upwards [this] with b hb
+    change (covApply cov A B - covApply cov B A) b = _
+    rw [Pi.sub_apply]; exact hb
+  have hcov_swap :
+      cov.toFun σ x = cov.toFun (VectorField.mlieBracket I A B) x :=
+    cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+      hσ_mdiff hbracket (Filter.univ_mem) hsec_ev
+  rw [← hcov_swap, hσ_val]
+
+theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (htor : cov.torsion = 0)
+    {X Y Z : Π b : M, TangentSpace I b} {x : M}
+    (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x)
+    (hXnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% X) b)
+    (hYnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Y) b)
+    (hZnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Z) b)
+    (hcXY : MDiffAt (T% (covApply cov X Y)) x)
+    (hcYX : MDiffAt (T% (covApply cov Y X)) x)
+    (hcXZ : MDiffAt (T% (covApply cov X Z)) x)
+    (hcZX : MDiffAt (T% (covApply cov Z X)) x)
+    (hcYZ : MDiffAt (T% (covApply cov Y Z)) x)
+    (hcZY : MDiffAt (T% (covApply cov Z Y)) x)
+    (hbrXY : MDiffAt (T% (VectorField.mlieBracket I X Y)) x)
+    (hbrYZ : MDiffAt (T% (VectorField.mlieBracket I Y Z)) x)
+    (hbrZX : MDiffAt (T% (VectorField.mlieBracket I Z X)) x)
+    (hX2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% X) x)
+    (hY2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Y) x)
+    (hZ2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Z) x) :
+    riemannSec cov X Y Z x +
+      riemannSec cov Y Z X x +
+      riemannSec cov Z X Y x = 0 := by
+  classical
+  have : IsManifold I (minSmoothness ℝ 3) M := by
+    rw [minSmoothness_of_isRCLikeNormedField]
+    infer_instance
+  unfold riemannSec
+  have hpairX :
+      cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by
+    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
+    have happ : (cov.toFun (covApply cov Y Z) x - cov.toFun (covApply cov Z Y) x) (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hpairY :
+      cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by
+    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
+    have happ : (cov.toFun (covApply cov Z X) x - cov.toFun (covApply cov X Z) x) (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hpairZ :
+      cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by
+    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
+    have happ : (cov.toFun (covApply cov X Y) x - cov.toFun (covApply cov Y X) x) (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hJacobi := VectorField.leibniz_identity_mlieBracket_apply (I := I)
+    (U := X) (V := Y) (W := Z) (x := x) hX2 hY2 hZ2
+  have hJacobian_cyc :
+      VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x +
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x +
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x = 0 := by
+    have hbr_XZ : VectorField.mlieBracket I X Z =
+        - VectorField.mlieBracket I Z X :=
+      VectorField.mlieBracket_swap (V := X) (W := Z)
+    have hab1 : VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x =
+        - VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x :=
+      VectorField.mlieBracket_swap_apply (V := VectorField.mlieBracket I X Y) (W := Z)
+    have hab2 : VectorField.mlieBracket I Y (VectorField.mlieBracket I X Z) x =
+        - VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+      conv_lhs => rw [hbr_XZ]
+      have hsmul : (-VectorField.mlieBracket I Z X) = (-1 : ℝ) • VectorField.mlieBracket I Z X := by
+        ext b; simp
+      rw [hsmul]
+      rw [VectorField.mlieBracket_const_smul_right (c := (-1 : ℝ)) (V := Y)
+        (W := VectorField.mlieBracket I Z X) (x := x) hbrZX]
+      simp
+    rw [hab1, hab2] at hJacobi
+    rw [hJacobi]; abel
+  have hpairXYZ :
+      cov.toFun (VectorField.mlieBracket I Y Z) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+      VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x := by
+    have htf : cov.toFun X x (VectorField.mlieBracket I Y Z x) -
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrYZ hX
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x =
+        - VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I Y Z) (W := X)
+    have : cov.toFun (VectorField.mlieBracket I Y Z) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hpairYZX :
+      cov.toFun (VectorField.mlieBracket I Z X) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+      VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+    have htf : cov.toFun Y x (VectorField.mlieBracket I Z X x) -
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrZX hY
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x =
+        - VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I Z X) (W := Y)
+    have : cov.toFun (VectorField.mlieBracket I Z X) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hpairZXY :
+      cov.toFun (VectorField.mlieBracket I X Y) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+      VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x := by
+    have htf : cov.toFun Z x (VectorField.mlieBracket I X Y x) -
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrXY hZ
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x =
+        - VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I X Y) (W := Z)
+    have : cov.toFun (VectorField.mlieBracket I X Y) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hgoal :
+      (cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x)) =
+      (VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x +
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x +
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x) := by
+    have e1 : cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := hpairX
+    have e2 : cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := hpairY
+    have e3 : cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := hpairZ
+    have h1 : cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+        VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x := by
+      rw [e1]; exact hpairXYZ
+    have h2 : cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+      rw [e2]; exact hpairYZX
+    have h3 : cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x := by
+      rw [e3]; exact hpairZXY
+    have hLHS : ((cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x))) =
+      (cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) := by abel
+    rw [hLHS, h1, h2, h3]
+  rw [hgoal]
+  exact hJacobian_cyc
+
 
 def curvCovDerivOpAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

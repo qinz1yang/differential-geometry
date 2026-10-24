@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ universe u
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem restart_ident_C11W {j : ℕ} (X : BlockState_C11W pBase C P g j) :
+theorem restart_ident {j : ℕ} (X : BlockState pBase C P g j) :
     X.history.time (Fin.last X.history.eventCount) =
         X.native.time (Fin.last X.native.eventCount) + X.shift ∧
       X.history.stage (Fin.last X.history.eventCount) =
@@ -33,13 +34,13 @@ theorem restart_ident_C11W {j : ℕ} (X : BlockState_C11W pBase C P g j) :
   rw [e1, e2] at ht hs hm
   exact ⟨ht, hs, hm⟩
 
-theorem shift_eq_restart_C11W {j : ℕ} {X : BlockState_C11W pBase C P g j}
-    {Y : BlockState_C11W pBase C P g (j + 1)} {ℓ : BlockLookahead_C11W X}
-    {req : BlockRequest_C11W} {d : ℝ} (hPE : PhysicalExtension_C11W X Y ℓ req d) :
+theorem shift_eq_restart {j : ℕ} {X : BlockState pBase C P g j}
+    {Y : BlockState pBase C P g (j + 1)} {ℓ : BlockLookahead X}
+    {req : BlockRequest} {d : ℝ} (hPE : PhysicalExtension X Y ℓ req d) :
     Y.shift = X.native.time (Fin.last X.native.eventCount) + X.shift :=
-  hPE.shift_eq.trans (restart_ident_C11W X).1
+  hPE.shift_eq.trans (restart_ident X).1
 
-theorem restart_le_horizon_C11W {j : ℕ} (X : BlockState_C11W pBase C P g j) :
+theorem restart_le_horizon {j : ℕ} (X : BlockState pBase C P g j) :
     X.history.time (Fin.last X.history.eventCount) ≤ preparedSpatialHorizon j := by
   have h := X.history.toHistory.time_le_horizon_at (Fin.last X.history.eventCount)
   have hE : X.history.toHistory.horizon = preparedSpatialHorizon j := X.horizon_eq

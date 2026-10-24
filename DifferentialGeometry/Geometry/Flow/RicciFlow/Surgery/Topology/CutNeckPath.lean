@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
-import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.RelativeNeckPath
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

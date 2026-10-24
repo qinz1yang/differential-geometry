@@ -20,13 +20,14 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Field
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -51,38 +52,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private lemma lip_mul_bdd
-    {X : Type*} [PseudoMetricSpace X]
-    {s : Set X} {ρ u : X → ℝ} {Kρ Ku B : ℝ≥0}
-    (hρ : LipschitzOnWith Kρ ρ s)
-    (hu : LipschitzOnWith Ku u s)
-    (hρ0 : ∀ x ∈ s, dist (ρ x) 0 ≤ (1 : ℝ))
-    (hu0 : ∀ x ∈ s, dist (u x) 0 ≤ (B : ℝ)) :
-    LipschitzOnWith (Ku + Kρ * B) (fun x => ρ x * u x) s := by
-  refine LipschitzOnWith.of_dist_le_mul (fun x hx y hy => ?_)
-  calc
-    dist (ρ x * u x) (ρ y * u y)
-        ≤ dist (ρ x * u x) (ρ x * u y) +
-            dist (ρ x * u y) (ρ y * u y) :=
-      dist_triangle _ _ _
-    _ ≤ dist (ρ x) 0 * dist (u x) (u y) +
-          dist (ρ x) (ρ y) * dist (u y) 0 := by
-      exact add_le_add
-        (by simpa only [smul_eq_mul] using
-          (dist_smul_pair (ρ x) (u x) (u y)))
-        (by simpa only [smul_eq_mul] using
-          (dist_pair_smul (ρ x) (ρ y) (u y)))
-    _ ≤ 1 * ((Ku : ℝ) * dist x y) +
-          ((Kρ : ℝ) * dist x y) * (B : ℝ) := by
-      exact add_le_add
-        (mul_le_mul (hρ0 x hx) (hu.dist_le_mul x hx y hy)
-          dist_nonneg zero_le_one)
-        (mul_le_mul (hρ.dist_le_mul x hx y hy) (hu0 y hy)
-          dist_nonneg (mul_nonneg (NNReal.coe_nonneg Kρ) dist_nonneg))
-    _ = ((Ku + Kρ * B : ℝ≥0) : ℝ) * dist x y := by
-      simp only [NNReal.coe_add, NNReal.coe_mul, one_mul]
-      ring
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -238,9 +207,15 @@ theorem chart_pou_lip
         rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u (hwΩ hz), Real.dist_eq, sub_zero,
           ← Real.norm_eq_abs, ← coe_nnnorm, NNReal.coe_le_coe]
         exact hB _
+      have hρ0' : ∀ z ∈ w, |ρE z| ≤ 1 := by
+        intro z hz
+        simpa only [Real.dist_eq, sub_zero] using hρ0 z hz
+      have hraw0' : ∀ z ∈ w, |raw z| ≤ B := by
+        intro z hz
+        simpa only [Real.dist_eq, sub_zero] using hraw0 z hz
       have hprod : LipschitzOnWith ((L * C * D) + Kρ * B)
           (fun z => ρE z * raw z) w :=
-        lip_mul_bdd hρw hraw_w hρ0 hraw0
+        LipschitzOnWith.mul_of_bounded hρw hraw_w hρ0' hraw0'
       refine ⟨(L * C * D) + Kρ * B, w, hw, ?_⟩
       intro a ha b hb
       have hfac (z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem depthExtendable_add_of_windowAnchorBound_lateHI_P6LL
+theorem depthExtendable_add_of_windowAnchorBound_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -110,7 +111,7 @@ theorem depthExtendable_add_of_windowAnchorBound_lateHI_P6LL
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI_P6LL
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI
       hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
       hqR hnot hT₀
       (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0

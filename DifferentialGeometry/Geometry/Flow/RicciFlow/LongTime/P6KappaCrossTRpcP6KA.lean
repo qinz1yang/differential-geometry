@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayTRpcP6KA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,20 +21,20 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem hkappaC_tower_of_fresh_P6KA :
+theorem hkappaC_tower_of_fresh :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {qp : CutoffParameters} {Ktr : ℝ → ℝ → ℝ}
       {Aseed : ℝ} {nr : ℝ → ℝ} {κ Tf : ℝ},
     0 < Aseed → 0 < κ →
-    (∀ n, KappaSeedWindowFwd_C11PK nr (Aseed + 7) κ Tf (F.tower.history n).toHistory) →
+    (∀ n, KappaSeedWindowFwd nr (Aseed + 7) κ Tf (F.tower.history n).toHistory) →
     0 ≤ C2 → StandardCap.transitionEnd + 10 < qp.modelRadius → qp.modelAccuracy ≤ ε₀ →
     2 ≤ qp.modelOrder → Tendsto qp.delta atTop (𝓝 0) →
     (∀ r T, 0 ≤ Ktr r T) →
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -66,7 +67,7 @@ theorem hkappaC_tower_of_fresh_P6KA :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -79,13 +80,13 @@ theorem hkappaC_tower_of_fresh_P6KA :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -149,19 +150,19 @@ theorem hkappaC_tower_of_fresh_P6KA :
                 ENNReal.ofReal (κ * b ^ 3) ≤
                   Geometry.Collapse.ballVolume ((Kh k).stageMetric ((Kh k).activeStage v) v)
                     (tr.point ((Kh k).activeStage v) le_rfl ((Kh k).activeStage_mono hvt)) b := by
-  obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_pc_P6KA.{u}
+  obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_pc.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr κ Tf hAs hκ hsup hC2 hDm hacc hm hδlim hK hfamT
     T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R
     hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
-  have hb := betaStar_P6BB (Ctime := Ctime) (Cball := fun _ => 0)
+  have hb := betaStar (Ctime := Ctime) (Cball := fun _ => 0)
     (Cgrid := fun r T => 9 * Ktr r T)
   have hstay := hST (Cball := fun _ => 0) (Cgrid := fun r T => 9 * Ktr r T)
-    (β := fun r T => gridStep_P6BB Ctime (fun _ => 0) (fun r T => 9 * Ktr r T) r T)
+    (β := fun r T => gridStep Ctime (fun _ => 0) (fun r T => 9 * Ktr r T) r T)
     hC2 hDm hacc hm hδlim hb.1 hb.2 hK (fun _ _ => le_rfl) hfamT
     T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos
     hRr hL hsel hgood haS hTnS hroom hradii i hi
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter_P6JA hsup
+  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup
   refine ⟨fun _ => 1 / 200, hradii, ?_⟩
   have hTf : ∀ᶠ k in atTop, Tf ≤ c k * (Tn k : ℝ) := by
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with k hk
@@ -184,7 +185,7 @@ theorem hkappaC_tower_of_fresh_P6KA :
   have ht1 : (Kh k).time (i k).castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have htσ0 : (σ k : ℝ) - T / R k < t := lt_of_le_of_lt (le_max_right _ _) hti.1
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt (by rw [htt]; exact ht1.le)
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt (by rw [htt]; exact ht1.le)
       (by rw [htt]; exact hti.2)
   have htσ : tt ≤ σ k := by
     change (tt : ℝ) ≤ σ k
@@ -205,7 +206,7 @@ theorem hkappaC_tower_of_fresh_P6KA :
       z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
         (r / Real.sqrt (R k)) := by
     intro z hz
-    have h1 := (ObservedHistory.ball_transport_P6BB he htt x y' z p' hz hy').mp hx
+    have h1 := (ObservedHistory.ball_transport he htt x y' z p' hz hy').mp hx
     rwa [ObservedHistory.stageMetric_castSucc_apply] at h1
   have hd := hst hTRat tt htt htσ v haS' hvt hvT' x hP tr v le_rfl hvt
   have hvTn : v ≤ Tn k := (hvt.trans htσ).trans (hsT k)

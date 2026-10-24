@@ -29,14 +29,8 @@ import DifferentialGeometry.Geometry.Connection.ModelNorm
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
@@ -44,7 +38,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialO
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
@@ -65,6 +59,36 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
+import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
+import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+import DifferentialGeometry.Geometry.Neck.CapProfile
+import DifferentialGeometry.Topology.Manifold.ModelTransport
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 
@@ -183,8 +207,8 @@ noncomputable def capChartPlaneApprox {x : E3}
     have hy100 : y ∈ ball x 100 := by simpa using hy
     have hz100 : z ∈ ball x 100 := by simpa using hz
     have hywide : y ∈ ball x 10000 :=
-      ball_subset_ball (by norm_num) hy100
-    have hzw : z ∈ ball x 10000 := ball_subset_ball (by norm_num) hz100
+      _root_.Metric.ball_subset_ball (by norm_num) hy100
+    have hzw : z ∈ ball x 10000 := _root_.Metric.ball_subset_ball (by norm_num) hz100
     have hfy := native_comparison_buffer capChartCenter x y hxcenter hywide
     have hfz := native_comparison_buffer capChartCenter x z hxcenter hzw
     have hmargy := collar_ball_margin x y hxF hywide
@@ -220,7 +244,7 @@ noncomputable def capChartPlaneApprox {x : E3}
     obtain ⟨y, hy, hcover⟩ := centredPlane_ball_cover x 100
       (by norm_num) hR v hv100
     have hywide : y ∈ ball x 10000 :=
-      ball_subset_ball (by norm_num) hy
+      _root_.Metric.ball_subset_ball (by norm_num) hy
     have hmap := native_comparison_buffer capChartCenter x y hxcenter hywide
     have heq : f y = v := by
       change planeComparisonMap physicalPlane capChartCenter x capExampleDelta 1 y = v
@@ -346,7 +370,7 @@ theorem capChart_disk_subset :
         (fun x => capThreeCoord x.val) capExampleF (fun _ => 1) := by
   intro x hx
   have h100 : x ∈ ball capChartCenter (100 * capExampleDelta) :=
-    ball_subset_ball (by nlinarith [capExampleDelta_large]) hx
+    _root_.Metric.ball_subset_ball (by nlinarith [capExampleDelta_large]) hx
   have hcoord := capChart_radius_lipschitz_smallball hx
   have hheight := capChart_height_smallball hx
   change ∃ hx100 : x ∈ ball capChartCenter (100 * capExampleDelta),
@@ -367,7 +391,7 @@ theorem capChart_cutoff_eq_one :
     have h := capExampleDelta_large
     linarith
   have h100 : x ∈ ball capChartCenter (100 * capExampleDelta) :=
-    ball_subset_ball (by nlinarith [capExampleDelta_large]) hx
+    _root_.Metric.ball_subset_ball (by nlinarith [capExampleDelta_large]) hx
   have hcoord := capChart_radius_lipschitz_smallball hx
   have hheight := capChart_height_smallball hx
   have hscaled : |capThreeCoord x / capExampleDelta| < 3 := by
@@ -679,7 +703,7 @@ noncomputable def capExampleEdgeChart :
     have hΔ := capExampleDelta_large
     nlinarith
   · intro x hx x' hx' hfar W hW hgeo
-    have hsec := actual_coord_geodesic_secant x x' W hW (by
+    have hsec := coord_geodesic_secant x x' W hW (by
       have hΔ := capExampleDelta_large
       linarith) hgeo
     have hsplitX : (capChartSplitApprox.toFun x).fst = capThreeCoord x := by
@@ -763,7 +787,7 @@ noncomputable def capExampleEdgeChart :
         have hrad : dist z x < 5000 := by nlinarith
         have hz10000 : z ∈ ball x 10000 :=
           lt_of_lt_of_le hrad (by norm_num)
-        have hnative := actual_native_geodesic_test capChartCenter x y z hx
+        have hnative := native_geodesic_test capChartCenter x y z hx
           hlowF hy100 hz10000 (by simpa using hsep) W hW hgeo
         change ‖1 • mvfderiv (I := 𝓡 3) J y W -
           (dist y z / 1)⁻¹ •
@@ -1176,7 +1200,7 @@ noncomputable def capExampleEdgeDiskPacket :
             4 * capExampleDelta + r' := by
       dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
       constructor <;> intro h <;> linarith
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actual_native_R2 a b ha h0 hb
+    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.exists_flow_trivialization a b ha h0 hb
   · have hcut :
         (Subtype.val : ball capExampleEdgeChart.center
             (100 * capExampleDelta) → E3).extend

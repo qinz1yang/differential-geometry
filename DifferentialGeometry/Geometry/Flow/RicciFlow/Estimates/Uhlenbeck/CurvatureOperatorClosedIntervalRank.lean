@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank.ClosedInter
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.CurvatureOperatorRank.ClosedInterval
 
 noncomputable section
 
@@ -12,7 +13,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology RealInnerProductSpace
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

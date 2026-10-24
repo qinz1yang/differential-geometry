@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -213,21 +215,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [IsManifold I 1 N] [T2Space N] [SigmaCompactSpace N]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem metricRm04At_restrictOpen (g : SmoothRiemannianMetric I M)
-    (U : TopologicalSpace.Opens M) [T2Space U] [IsManifold I 1 U]
-    (y : U) :
-    metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y =
-      metricRm04At (I := I) (M := M) g (y : M) := by
-  ext w
-  have hw : w = vec4 (I := I) (w 0) (w 1) (w 2) (w 3) := by
-    funext i
-    fin_cases i <;> rfl
-  rw [hw]
-  have h := metricRm04StandardAt_restrictOpen (I := I) g U y (w 0) (w 1) (w 2) (w 3)
-  simp only [mfderiv_subtype_val_apply] at h
-  exact h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rmNormSq_restrictOpen (g : SmoothRiemannianMetric I M)

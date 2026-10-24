@@ -140,7 +140,7 @@ theorem eventually_core_isotopy_of_collar_margin
   have hd (x y : N) : riemannianEDistOf g x y = edist x y := by
     rw [riemannianEDistOf_eq_riemannianEDist g hNorm, ← IsRiemannianManifold.out (I := I)]
   have hWU : closure W ⊆ (U : Set N) := fun x hx =>
-    hbuffer (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (3 : ℝ) ≤ 10)
+    hbuffer (Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball (by norm_num : (3 : ℝ) ≤ 10)
       ((hWnear hx).1.1)))
   let C : Set U := Subtype.val ⁻¹' closure W
   have hC : IsCompact C := by
@@ -175,7 +175,7 @@ theorem eventually_core_isotopy_of_collar_margin
     intro z hz
     have hz2 : (z : N) ∈ Metric.ball (n : N) 2 := hout hz
     have hz3 : (z : N) ∈ Metric.ball (n : N) 3 :=
-      Metric.ball_subset_ball (by norm_num) hz2
+      _root_.Metric.ball_subset_ball (by norm_num) hz2
     change riemannianEDistOf hInf n z < ENNReal.ofReal 2
     rw [bufferedOpen_restricted_edist_eq g hNorm U n z hbuffer hz3, edist_dist]
     apply (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).2
@@ -270,14 +270,14 @@ theorem exists_collar_constants_core_isotopy
   have hnD : (n : N) ∉ frontier D := fun h =>
     h.2 (hin (Metric.mem_closedBall_self (by norm_num)))
   have hC₀n : frontier D ⊆ Metric.ball (n : N) 3 \ {(n : N)} := fun x hx =>
-    ⟨Metric.ball_subset_ball (by norm_num) (hout (hfrD hx)),
+    ⟨_root_.Metric.ball_subset_ball (by norm_num) (hout (hfrD hx)),
       fun h => hnD (by rw [mem_singleton_iff] at h; rwa [← h])⟩
   obtain ⟨α, B, hα, hB, W, hW, hfrW, hWcpt, hWsub, hbounds⟩ :=
     exists_uniform_collar_of_strict_point_directions g hNorm (n : N)
       (hDc.of_isClosed_subset isClosed_frontier hfrD) hC₀n hO hDO V hV.continuousOn hneg
   refine ⟨α, B, hα, hB, W, hW, hfrW, ?_, ?_⟩
   · have hWU : closure W ⊆ (U : Set N) := fun x hx =>
-      hbuffer (Metric.ball_subset_closedBall (Metric.ball_subset_ball
+      hbuffer (Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball
         (by norm_num : (3 : ℝ) ≤ 10) ((hWsub hx).1.1)))
     have hC : IsCompact (Subtype.val ⁻¹' closure W : Set U) := by
       rw [Subtype.isCompact_iff,

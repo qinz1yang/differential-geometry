@@ -27,10 +27,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg02_joint_BA_of_data_BIND {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem joint_BA_of_data {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) :
     ∃ σC : ℝ, 0 < σC ∧ ∃ ηC : ℝ, 0 < ηC ∧
     ∀ Δ νS : ℝ, 1 ≤ Δ → 0 < νS → νS < 1 →
@@ -112,22 +112,22 @@ theorem bcg02_joint_BA_of_data_BIND {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
         ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
           (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →
             |(P.height bb y - P.height bb j) / ρ j -
-              a * ((F.slim.centre j hj).coord_BCG2 y -
-                (F.slim.centre j hj).coord_BCG2 j)| < θ) ∧
+              a * ((F.slim.centre j hj).coord y -
+                (F.slim.centre j hj).coord j)| < θ) ∧
           ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ θ' < θ,
             ∀ u : TangentSpace 𝓘(ℝ, E3) x,
             |mvfderiv 𝓘(ℝ, E3)
                 (fun y : W.pieceInterior ⊤ =>
                   (P.height bb y - P.height bb j) / ρ j) x u -
-              a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord_BCG2 x u| ≤
+              a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord x u| ≤
               θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                 (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u) := by
-  refine (bcg02_circle_differential_BCG7 hθ hθ1 hν (by linarith only [hν1])).elim fun σC c1 => ?_
+  refine (circle_differential hθ hθ1 hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine ⟨σC, c1.1, ηC, c2.1, fun Δ νS hΔ1 hνS hνS1 => ?_⟩
   refine (bcg02_edge_differential_on_BCG7 hθ hθ1 hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
-  refine (bcg02_slim_differential_BCG8 hθ hθ1 hνS hνS1 hΔ1).elim fun σS s1 => ?_
+  refine (slim_differential hθ hθ1 hνS hνS1 hΔ1).elim fun σS s1 => ?_
   refine s1.2.2.elim fun ηS s2 => ?_
   refine ⟨σE, e1.1, ηE, e2.1, σS, s1.1, ηS, s2.1, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz n ĝ
@@ -151,15 +151,12 @@ theorem bcg02_joint_BA_of_data_BIND {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
   have hn106 : 32 * (106 * Δ) ≤ n := by linarith only [hnL, hΔ1]
   have hLb0 : (0 : ℝ) ≤ 1000000 * Δ := mul_nonneg (by norm_num) (le_of_lt hΔ0)
   refine ⟨fun j hj bb hmeet => ?_, fun j hj bb hmeet => ?_, fun j hj bb hmeet => ?_⟩
-  ·
-    exact c2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnC hβ1 hβηC hwβ hεβ hΛ10 hν3 hβ31 hβ2σ
+  · exact c2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnC hβ1 hβηC hwβ hεβ hΛ10 hν3 hβ31 hβ2σ
       hσCL hγθ hβ2θ hεθ hwθ hLb0 hB5 hn130 hcN U₁ U₂ hU₁ F.toLocalPacketsOn j hj bb hmeet
-  ·
-    exact e2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnE hβ1 hβηE hwβ hεβ hΛ20 hβΔ hσEL h3b
+  · exact e2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnE hβ1 hβηE hwβ hεβ hΛ20 hβΔ hσEL h3b
       hbH hb6 hs6 hμθ hσc0 hσcθ hbθ hεθ hwθ le_rfl hB5 hn106 hcN U₁ U₂ Ue₁ Ue₂ hU₁
-      F.toLocalPacketsOn F.edgeB (F.edgeB_centres_subset_BCG3 hΔ0) j hj bb hmeet
-  ·
-    exact s2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnS hβ1 hβηS hwβ hεβ hΛC hβL hν2 hβ2'
+      F.toLocalPacketsOn F.edgeB (F.edgeB_centres_subset hΔ0) j hj bb hmeet
+  · exact s2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnS hβ1 hβηS hwβ hεβ hΛC hβL hν2 hβ2'
       hσSL h3βS hβH hvs hσs0 hσsθ hβθ hεθ hwθ le_rfl hB5 hnL hcN U₁ U₂ Ue₁ Ue₂ hU₁
       F.toLocalPacketsOnB j hj bb hmeet
 

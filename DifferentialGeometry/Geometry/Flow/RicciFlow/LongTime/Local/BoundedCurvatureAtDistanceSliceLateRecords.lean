@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -78,7 +79,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_l
   subst hk
   intro j hj z hz
   by_contra hne
-  exact hnot (H.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late_P6N
+  exact hnot (H.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late
     records hcan hscale hacc hphi hut hTu hpinch h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) U hchainU hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ
     hwin)
@@ -92,7 +93,7 @@ private theorem sum_range_ite_add_late_P6N {Nc N : ℕ} (a b : ℕ → ℝ) :
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
-theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N
+theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_late
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -262,7 +263,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N
   have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_late_P6N H' records'
     (θcap := θ) (fun i hi b => hcan i hi b) (fun i hi b w => hscale i hi b w) hacc hphi hut
     (hTa.trans haτ)
-    (fun j => phiAlmostNonnegative_mono_P6N (hpinch j)
+    (fun j => phiAlmostNonnegative_mono (hpinch j)
       (inter_subset_inter_right _ (Ici_subset_Ici.mpr haτ))) hh hlastA hfp
     (Fin.last H.eventCount) hlastA P Δ hΔ hchainP U hchainUP
     (fun i first _ hf _ z hz A v hv huv hR =>

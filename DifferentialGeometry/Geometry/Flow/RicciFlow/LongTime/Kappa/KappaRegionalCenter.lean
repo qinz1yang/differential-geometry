@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegional
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem edist_lt_of_center_C11Q4 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem edist_lt_of_center {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {O c z : M}
     {ρU R : ℝ} (hz : riemannianEDistOf g c z < ENNReal.ofReal ρU)
     (hc : riemannianEDistOf g O c + ENNReal.ofReal ρU ≤ ENNReal.ofReal R) :
@@ -28,15 +29,15 @@ theorem edist_lt_of_center_C11Q4 {M : Type*} [TopologicalSpace M] [ChartedSpace 
     _ < riemannianEDistOf g O c + ENNReal.ofReal ρU := ENNReal.add_lt_add_left hfin hz
     _ ≤ ENNReal.ofReal R := hc
 
-theorem ball_subset_of_center_C11Q4 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem ball_subset_of_center {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {O c : M}
     {ρU R : ℝ} (hc : riemannianEDistOf g O c + ENNReal.ofReal ρU ≤ ENNReal.ofReal R) :
     riemannianBallOf g c ρU ⊆ riemannianBallOf g O R :=
-  fun _ hz => edist_lt_of_center_C11Q4 g hz hc
+  fun _ hz => edist_lt_of_center g hz hc
 
-theorem regionalKappa_of_window_center_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_window_center {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
-    (hW : LocalKappaWindowAt_P6B F (fun _ => 0) A κ) :
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
     ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
       T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
@@ -60,7 +61,7 @@ theorem regionalKappa_of_window_center_C11Q4 {P : OrientedThreeStage.{u}} {g : P
                 (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
                   (H.activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
               ENNReal.ofReal (A * r)) →
-        RegionalKappa_C11Q3 (F.tower.history n) j U a t ρ κ := by
+        RegionalKappa (F.tower.history n) j U a t ρ κ := by
   obtain ⟨T, hT, hK⟩ := hW
   refine ⟨T, hT, ?_⟩
   intro n H t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j c U a t ρ ρU ha ht hρ hUc
@@ -74,16 +75,16 @@ theorem regionalKappa_of_window_center_C11Q4 {P : OrientedThreeStage.{u}} {g : P
     change (τ : ℝ) ≤ (t₀ : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := edist_lt_of_center_C11Q4 (H.stageMetric (H.activeStage τ) τ)
+  have hx := edist_lt_of_center (H.stageMetric (H.activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc) (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
   have h := hK n t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace τ hav hvt (by linarith)
     zz hx b (by simpa using hb.le) (hbρ.trans_lt hρ) hball
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem regionalKappa_of_window_center_half_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_window_center_half {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
-    (hW : LocalKappaWindowAt_P6B F (fun _ => 0) A κ) :
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
     ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
       T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
@@ -107,8 +108,8 @@ theorem regionalKappa_of_window_center_half_C11Q4 {P : OrientedThreeStage.{u}} {
                 (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
                   (H.activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
               ENNReal.ofReal (A * r)) →
-        RegionalKappa_C11Q3 (F.tower.history n) j U a t (r / 200) κ := by
-  obtain ⟨T, hT, hK⟩ := regionalKappa_of_window_center_C11Q4 hκ hW
+        RegionalKappa (F.tower.history n) j U a t (r / 200) κ := by
+  obtain ⟨T, hT, hK⟩ := regionalKappa_of_window_center hκ hW
   refine ⟨T, hT, ?_⟩
   intro n H t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j c U a t ρU ha ht hUc hdistV
   have hr0 : 0 < r := hsmall.1

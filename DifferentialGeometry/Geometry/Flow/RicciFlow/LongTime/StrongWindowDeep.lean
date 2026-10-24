@@ -21,7 +21,7 @@ universe u
 
 variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
-structure IncomingBackwardNeckDeep_C12X {δ : ℝ} {k : ℕ}
+structure IncomingBackwardNeckDeep {δ : ℝ} {k : ℕ}
     (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r θ : ℝ)
     extends IncomingBackwardNeck H i neck r where
   one_le_depth : 1 ≤ θ
@@ -82,9 +82,9 @@ structure IncomingBackwardNeckDeep_C12X {δ : ℝ} {k : ℕ}
 
 variable {H i}
 
-def IncomingBackwardNeck.toDeepOne_C12X {δ : ℝ} {k : ℕ}
+def IncomingBackwardNeck.toDeepOne {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
-    (N : IncomingBackwardNeck H i neck r) : IncomingBackwardNeckDeep_C12X H i neck r 1 where
+    (N : IncomingBackwardNeck H i neck r) : IncomingBackwardNeckDeep H i neck r 1 where
   toIncomingBackwardNeck := N
   one_le_depth := le_rfl
   deep_left_nonneg := by simpa only [one_mul] using N.left_nonneg
@@ -99,24 +99,24 @@ def IncomingBackwardNeck.toDeepOne_C12X {δ : ℝ} {k : ℕ}
   deep_closeness := N.parabolic_closeness
   deep_metric_smooth := N.metric_smooth
 
-namespace IncomingBackwardNeckDeep_C12X
+namespace IncomingBackwardNeckDeep
 
 variable {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-theorem start_le (D : IncomingBackwardNeckDeep_C12X H i neck r θ) :
+theorem start_le (D : IncomingBackwardNeckDeep H i neck r θ) :
     H.time i.succ - θ * r ^ 2 ≤ H.time i.succ - r ^ 2 := by
   have h1 := D.one_le_depth
   have h2 : r ^ 2 ≤ θ * r ^ 2 := le_mul_of_one_le_left (sq_nonneg r) h1
   linarith
 
-theorem deepChart_apply (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (j : Fin H.eventCount)
+theorem deepChart_apply (D : IncomingBackwardNeckDeep H i neck r θ) (j : Fin H.eventCount)
     (hj : j.val ≤ i.val) (ha : H.time i.succ - r ^ 2 < H.time j.succ) (x : neckBuffer δ) :
     D.deepChart j hj (lt_of_le_of_lt D.start_le ha) x = D.stageChart j hj ha x := by
   rw [D.deepChart_eq j hj ha]
 
-end IncomingBackwardNeckDeep_C12X
+end IncomingBackwardNeckDeep
 
-theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar_C12X {p : CutoffParameters}
+theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) (α : (H.event i).transition.trace.tubes.Index) :
     (R.nominalRadius ⟨α⟩) ^ 2 =
       (metricScalarAt (H.event i).terminal.metric (R.neck α).center)⁻¹ := by
@@ -124,7 +124,7 @@ theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar_C12X {p : CutoffPar
     (congrArg (fun x : ℝ => x⁻¹)
       ((R.scale_eq α).symm.trans (R.neck α).scale_scalar))
 
-theorem window_fits_of_depth_C12X {t₀ t r R θ : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
+theorem window_fits_of_depth {t₀ t r R θ : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
     (hθ : 1 ≤ θ * R * r ^ 2) : t₀ - θ * r ^ 2 ≤ t - R⁻¹ := by
   have hinv : R⁻¹ ≤ θ * r ^ 2 := by
     have h := mul_le_mul_of_nonneg_left hθ (inv_pos.mpr hR).le
@@ -133,11 +133,11 @@ theorem window_fits_of_depth_C12X {t₀ t r R θ : ℝ} (hR : 0 < R) (ht : t₀ 
     linarith
   linarith
 
-theorem window_fits_two_C12X {t₀ t r R : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
+theorem window_fits_two {t₀ t r R : ℝ} (hR : 0 < R) (ht : t₀ ≤ t)
     (hhalf : 1 / 2 ≤ R * r ^ 2) : t₀ - 2 * r ^ 2 ≤ t - R⁻¹ :=
-  window_fits_of_depth_C12X hR ht (by nlinarith)
+  window_fits_of_depth hR ht (by nlinarith)
 
-theorem window_starts_before_of_lt_C12X {t₀ t r R : ℝ} (ht : t - t₀ < R⁻¹ - r ^ 2) :
+theorem window_starts_before_of_lt {t₀ t r R : ℝ} (ht : t - t₀ < R⁻¹ - r ^ 2) :
     t - R⁻¹ < t₀ - r ^ 2 := by
   linarith
 

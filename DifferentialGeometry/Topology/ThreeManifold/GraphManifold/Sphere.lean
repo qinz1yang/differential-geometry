@@ -129,7 +129,7 @@ theorem solidTorus_interior_eq_image :
     congrFun (solidTorusDiscCircle.{u}.toHomeomorph.image_symm) _]
   ext a
   change cliffordHeight a.val < 0 ↔ ‖(discOfSolidTorus a).down.val‖ ^ 2 < 1 ∧ True
-  rw [discOfSolidTorus_val, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, sqrt_two_sq,
+  rw [discOfSolidTorus_val, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq,
     norm_sphereFirst_sq_eq, and_true]
   constructor <;> intro h <;> linarith
 

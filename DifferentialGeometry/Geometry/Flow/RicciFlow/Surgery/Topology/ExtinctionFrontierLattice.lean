@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmbeddedCoreExtinctionTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctObservationNucleus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionLevel
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -229,7 +230,7 @@ theorem HasExtinctObservationNucleusOfCutCapCompletion.exists_eventCount_pos
     (h : HasExtinctObservationNucleusOfCutCapCompletion P g) :
     ∃ (H : ObservedHistory.{u}) (_ : InitialIdentification P g H), 0 < H.eventCount := by
   obtain ⟨H, A, _, _, _, hempty⟩ := h
-  exact ⟨H, A, @ObservedHistory.eventCount_pos_of_final_empty H A.initial_nonempty hempty⟩
+  exact ⟨H, A, @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty⟩
 
 theorem isEmpty_carrier_frontier_collapse (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) :

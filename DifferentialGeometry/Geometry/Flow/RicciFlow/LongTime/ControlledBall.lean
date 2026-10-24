@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureKDataP6M
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem controlledBall_radius_arith_P6M2 {T K₀ R r : ℝ} (hK₀ : 0 ≤ K₀) (hR : 0 < R)
+theorem controlledBall_radius_arith {T K₀ R r : ℝ} (hK₀ : 0 ≤ K₀) (hR : 0 < R)
     (hr : 0 < r) (hrm : r ≤ Real.sqrt (min 1 (min T (1 / (K₀ + 1))))) :
     r / Real.sqrt R ≤ 1 / Real.sqrt R ∧ (r / Real.sqrt R) ^ 2 ≤ T / R ∧
       K₀ * R ≤ ((r / Real.sqrt R) ^ 2)⁻¹ := by
@@ -49,7 +51,7 @@ theorem controlledBall_radius_arith_P6M2 {T K₀ R r : ℝ} (hK₀ : 0 ≤ K₀)
     have h2 : 0 ≤ r ^ 2 := sq_nonneg r
     nlinarith
 
-theorem exists_hctrl_of_anchor0_P6M2
+theorem exists_hctrl_of_anchor0
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -104,7 +106,7 @@ theorem exists_hctrl_of_anchor0_P6M2
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
+  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG)
@@ -118,7 +120,7 @@ theorem exists_hctrl_of_anchor0_P6M2
   have hstep : 4 * (Ctime : ℝ) * Q * (1 / (4 * (Ctime : ℝ) * Q + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by linarith)]
     linarith
-  obtain ⟨K₀, hK₀, hev⟩ := hsurvive_of_extendAt_P6D2
+  obtain ⟨K₀, hK₀, hev⟩ := hsurvive_of_extendAt
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi hinit
@@ -134,15 +136,15 @@ theorem exists_hctrl_of_anchor0_P6M2
   have hR : 0 < R n := by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith_P6M2 hK₀ hR hr hrm
+  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith hK₀ hR hr hrm
   have htr := hn hb
   have hE : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r / Real.sqrt (R n)) :=
     ((Hs n).isParabolicallyRmControlledBall_iff_isTracedRegion (ts n) (ys n) _).2
       (htr.mono (by positivity) h1 (by positivity) h2 (by positivity) h3)
-  exact (K n).isParabolicallyRmControlledBall_of_eventPrefix_P6M (j n) (hjt n) (htj n) (ts n)
+  exact (K n).isParabolicallyRmControlledBall_of_eventPrefix (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
+theorem exists_hctrl_of_Kdata {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
     (hC20 : 0 ≤ C2') :
       ∀ {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : Perelman.AdmissiblePinchingFunction phi) →
@@ -171,7 +173,7 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -240,16 +242,16 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
       ((K n).prefixRecords (j n).castSucc (recordsK n))
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (yG n) (t n) (D n) (θcap n) :=
     fun n h => hnotK n ((K n).capWindowPoint_of_prefixAt (j n) (recordsK n) h)
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq d.volume_ge
   subst hKh
-  have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
+  have hnc := hnc_window_of_tracedKappa hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
     hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_of_selection_P6M hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_of_selection hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_of_selection_P6M hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
+  have hgrad := hgrad_of_selection hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist
   have hq2 : ∀ n, 2 * qcan n ≤ 4 * R n := fun n => by
     have h1 := hqR n
@@ -260,19 +262,19 @@ theorem exists_hctrl_of_Kdata_P6M2 {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcon
   have hqC : ∀ n, 4 * R n ≤
       4 * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
-  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window_q_P6M
+  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window_q
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hrec hqcan hpar
     hθcap hpinch hslab hjt htj hderG hqR hnot hRt (Cq := 4) (fun n => 4 * R n) hq2 hqC hW hgrad
     hnc hρ
-  exact exists_hctrl_of_anchor0_P6M2
+  exact exists_hctrl_of_anchor0
     (records := fun n => (K n).prefixRecords (j n).castSucc (recordsK n)) hphi hjt htj hinit hrec
     hqcan hpar (fun n i b => hscaleK n _ b) hθcap hpinch hslab hderG hqR hnot hRt hanchor0
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn
 
-theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
+theorem false_of_selection_eventSlab_Kdata_ctrl :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -304,7 +306,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -375,7 +377,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_Kdata_P6M.{u}
+    false_of_selection_eventSlab_Kdata.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -384,7 +386,7 @@ theorem false_of_selection_eventSlab_Kdata_ctrl_P6M2 :
     hpar hscaleK hθcap hpinchK0 hslabK hqR hnotK hRt Kh hKh σ y R hσ hyG hRn hRpos d Tn aSeed haT
     hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
   have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
-  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_of_Kdata_P6M2 hεcone hC20 hphi hjt htj hinit hrecK hqcan
+  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_of_Kdata hεcone hC20 hphi hjt htj hinit hrecK hqcan
     hpar hscaleK hθcap hpinchK0 hslabK hqR hnotK hRt Kh hKh σ y R hσ hyG hRn hRpos d Tn aSeed haT
     hsT has pT seedTrace L hL hgood hwin hdist
   exact hB' hC1 hC2 hCt hphi hjt htj hinit hrecK hqcan hpar hscaleK hθcap hpinchK0 hslabK hqR

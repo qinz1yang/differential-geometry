@@ -24,7 +24,7 @@ theorem isClosed_outerPunctured : IsClosed (outerPunctured c) := by
   have hs : ball (0 : E3) (5 / 4) ⊆ c.chart.source := by
     intro x hx
     apply c.closedBall_subset_source
-    exact (ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))) hx
+    exact (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hx
   have h := c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball hs
   exact h.isClosed_compl.preimage continuous_subtype_val
 
@@ -44,7 +44,7 @@ private theorem radialMap_mem_outerPunctured_iff
     exact h ⟨r • z.val, hx, rfl⟩
   · intro h ⟨x, hx, heq⟩
     have hxs : x ∈ c.chart.source := c.closedBall_subset_source
-      ((ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))) hx)
+      ((ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hx)
     have he := c.chart.injOn hxs hsrc heq
     rw [he, mem_ball_zero_iff, BallChart.norm_radial z hr0] at hx
     exact (not_lt_of_ge h) hx

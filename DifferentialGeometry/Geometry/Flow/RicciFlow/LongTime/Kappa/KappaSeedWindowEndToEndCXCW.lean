@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockDataBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2ESeedWindowCXCW
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,13 +18,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_pre841Data_of_retention_seedWindow_bridge_CXCW (P : OrientedThreeStage.{u})
+theorem exists_pre841Data_of_retention_seedWindow_bridge (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
       N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -67,13 +68,13 @@ theorem exists_pre841Data_of_retention_seedWindow_bridge_CXCW (P : OrientedThree
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ᶠ n in atTop, N.params.neckRadius ((t n : ℝ) - r n ^ 2 / 2) ≤ r n) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU, hbridge⟩ :=
-    exists_blockData_nrBridge_C11ND P g
+    exists_blockData_nrBridge P g
   refine ⟨F, N, rad, hbridge, ?_⟩
   intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hseedWin
-  exact nonempty_pre841Data_of_retention_seedWindow_CXCW N rad Df εf cap mf hrad hnr1 hev hdomK3
+  exact nonempty_pre841Data_of_retention_seedWindow N rad Df εf cap mf hrad hnr1 hev hdomK3
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
     hseedWin

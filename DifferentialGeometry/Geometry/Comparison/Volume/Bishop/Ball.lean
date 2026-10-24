@@ -719,7 +719,7 @@ theorem exists_radius_normalBallVolume_mul_hyperbolicRadialVolume_le
           ∫⁻ u : sphere (0 : E) 1, ENNReal.ofReal (A u s)
             ∂(modelHaar (E := E)).toSphere := by
       rw [normalBallVolume, framedBall_polar (I := I) g p hs
-        ((Metric.ball_subset_ball hsρ.le).trans hsource)]
+        ((_root_.Metric.ball_subset_ball hsρ.le).trans hsource)]
       apply lintegral_congr
       intro u
       exact radial_lintegral_eq (P u) d hs

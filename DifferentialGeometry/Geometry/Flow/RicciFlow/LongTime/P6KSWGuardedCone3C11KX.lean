@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedTCC11KX
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -79,7 +81,7 @@ private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)}
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 theorem
-    exists_eventually_historical_solution_guarded_C11KX
+    exists_eventually_historical_solution_guarded
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
@@ -117,14 +119,14 @@ theorem
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      GuardKX (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
         C * ((H n).event j).incoming.flow.scalar t
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
     (hfinal : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (last n)) (s n), c n ≤ t → q n < (G n).flow.scalar t y →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t y →
+      GuardKX (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
@@ -238,7 +240,7 @@ theorem
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
     (x (phi i)) (R + r)
   have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
-    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hRr hrho hy)
+    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
   let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
   have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
     apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V
@@ -286,8 +288,8 @@ theorem
   let U' : Set ((H (phi i)).stage (last (phi i))).Carrier :=
     {z | z ∈ U (phi i) ∧ Rtop (phi i) z ≤ 2 * (A * Q (phi i))}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s (phi i) → s (phi i) - θ / Q (phi i) ≤ t →
-      GuardKX_C11KX (Rtop (phi i)) (q (phi i)) C (s (phi i)) t z :=
-    fun z hz t hts hst => guardKX_of_ceiling_C11KX C.coe_nonneg hz.2 hqM hts hst hMc
+      GuardKX (Rtop (phi i)) (q (phi i)) C (s (phi i)) t z :=
+    fun z hz t hts hst => guardKX_of_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
   have hjs : ∀ j : Fin (H (phi i)).eventCount, j.succ ≤ last (phi i) →
       (H (phi i)).time j.succ ≤ s (phi i) :=
     fun j hl => ((H (phi i)).time_strictMono.monotone hl).trans (G (phi i)).lt.le
@@ -296,7 +298,7 @@ theorem
     refine ⟨hKU y hy, ?_⟩
     rw [← hRtop (phi i) y]
     exact hscalar y hy
-  have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA
+  have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
     first (last (phi i)) hle (G (phi i)) (L (phi i)) (hinit (phi i)) K gflow hslabs hlast Ψ hΨ S
     (C := C)
     hr (hq (phi i)) hqAQ (hQ (phi i)) hA hθ (fun t _ => hmetric t) z
@@ -306,9 +308,9 @@ theorem
       (hwi.trans hct) hqt (hgd z hz t (ht.2.le.trans (hjs j hl)) hct))
     (fun y hy t ht hct hqt => hfinal (phi i) y.val (hKU y hy) t ht (hwi.trans hct) hqt
       (hgd y.val (hKU' y hy) t ht.2.le hct))
-    (fun j _ hl => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (phi i) j hl)
+    (fun j _ hl => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch (phi i) j hl)
       (inter_subset_inter_right _ hIci))
-    (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal (phi i))
+    (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal (phi i))
       (inter_subset_inter_right _ hIci)) hscalar htrace hstart
     (by nlinarith only [htime])
   exact h m t ht
@@ -372,7 +374,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 theorem
-    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded_C11KX
+    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -396,14 +398,14 @@ theorem
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      GuardKX (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).toHistory.event j).incoming.flow.scalar v
         (A.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         C * ((H n).toHistory.event j).incoming.flow.scalar t
           (A.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t y → GuardKX_C11KX (Rtop n) (q n) C (s n) t y →
+      q n < (G n).flow.scalar t y → GuardKX (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount,
       Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
@@ -433,7 +435,7 @@ theorem
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
       let time : Icc (0 : ℝ) A.horizon := ⟨t, (H n).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U n, GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      ∀ z ∈ U n, GuardKX (Rtop n) (q n) C (s n) t z →
       ∀ (y : (A.toHistory.stageAt time).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
@@ -472,14 +474,14 @@ theorem
               (mfderiv ThreeModel ThreeModel (F'.map n) z v) ≤
             (1 + eps) * P.metric.inner z v v := by
   have hvol :=
-    guardedConeLeaf_C11KX
-    Phi hPhi H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto_C11KS2 hQc) hderiv
+    guardedConeLeaf
+    Phi hPhi H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto hQc) hderiv
       hfinal hpinch hpinchFinal
       hU hbuffer σ hκ hσ₀ hσQ htested
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
-    ObservedHistory.guardedTTCLeaf_C11KX
+    ObservedHistory.guardedTTCLeaf
       Phi hPhi (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) s G L hinit
-      x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto_C11KS2 hQc) (fun n j first _ hf _ => hderiv n
+      x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto hQc) (fun n j first _ hf _ => hderiv n
           j first hf) hfinal
       (fun n j _ => hpinch n j) hpinchFinal hrho hU (by
         intro R hR hRrho
@@ -513,14 +515,14 @@ private theorem localPullMetric_restrict_inner_C11KX {M N : Type*} [TopologicalS
   rfl
 
 open ObservedHistory in
-theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
+theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
   intro H s A hinit Ctime q hq U c hderiv hfinal x Q hQ hqQ hQlim hQc hU Phi hPhi hpinch hpinchFinal
     hbuffer hs hscale κ σ₀ σ hκ hσ₀ hσQ htested N _ _ _ _ Hn xN B R hR hBsource hBbase hcapture
     hBconv
   let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
   let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
   have hconv :=
-    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded_C11KX
+    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded
     Phi hPhi H s G L hinit hs x q Q (fun n => (A n).flow.scalar (s n))
     (fun n y => metricScalarAt_restrictOpen _ _ _) hscale hq hqQ hQ U c hQc hderiv hfinal hpinch
         hpinchFinal
@@ -587,7 +589,7 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
     exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htr, hst⟩
   open ObservedHistory in
   obtain ⟨Rr, rr, Amax, θ, hθ, Bd, _, _, _, _, _, hBd, hev⟩ :=
-    exists_eventually_historical_solution_guarded_C11KX
+    exists_eventually_historical_solution_guarded
       (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) G x L hinit q Q hq hqQ hQ
       (fun n => (A n).flow.scalar (s n)) (fun n y => metricScalarAt_restrictOpen _ _ _) F
       one_pos hradial hcompact hupper Phi hPhi U c (hQc.comp hf₂.tendsto_atTop) hU
@@ -626,16 +628,16 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
       (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
-    phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window_P6WA
+    phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window
       (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
       (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
       (riemannianClosedBallOf (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ _))
         (L (f₂ (j + N))).metric) (x (f₂ (j + N))) (Rr + rr))
       (gflow j) (hslabs j) (hlast j) hPhi.contDiff.continuous (hstart j)
       (sub_lt_self _ (div_pos hθ (zero_lt_one.trans_le (hQ (f₂ (j + N))))))
-      (fun jj _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (f₂ (j + N)) jj)
+      (fun jj _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch (f₂ (j + N)) jj)
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr (hwin' j))))
-      (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal (f₂ (j + N)))
+      (RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal (f₂ (j + N)))
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr (hwin' j))))
       (zero_lt_one.trans_le (hQ (f₂ (j + N)))) le_rfl (Ψ j) (hΨ j) (S j)
       (fun v _ => hmetric j v)
@@ -671,7 +673,7 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, half_pos hθ, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem shortSLT_guarded_C11KX {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded_C11KX.{u} θ :=
-  shortSLT_guarded_of_cone3_C11KX guardedCone3Leaf_C11KX hθ
+theorem shortSLT_guarded {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
+  shortSLT_guarded_of_cone3 guardedCone3Leaf hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

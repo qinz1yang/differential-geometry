@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -22,7 +22,7 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-theorem localFaces_assemble_loc_OBDe (F : JunctionFaceFacts74 A D R)
+theorem localFaces_assemble_loc (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -58,15 +58,15 @@ theorem localFaces_assemble_loc_OBDe (F : JunctionFaceFacts74 A D R)
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
         R.circle.cbase ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} := by
   intro c hc
-  rcases R.frontier_classification_JN74 F rimBase hrim hreg hsub hc with
+  rcases R.frontier_classification F rimBase hrim hreg hsub hc with
     ⟨c', hc', hnf, rfl⟩ | ⟨e, rfl⟩ | ⟨x₀, Fl, hx₀, hx₀F, hnoE⟩
-  · exact R.localFaces_vertical_JN74 F rimBase hrim hreg hsub hconstT hc' hnf
+  · exact R.localFaces_vertical F rimBase hrim hreg hsub hconstT hc' hnf
   · obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := hprim e
-    exact R.localFaces_corner_loc_OBDe F cov hKR rimBase hrim hreg hsub hconstT e
+    exact R.localFaces_corner_loc F cov hKR rimBase hrim hreg hsub hconstT e
       (Ω (F.horizontal e)) (hΩ _) (hΩF _) (hconstH (F.horizontal e)) b U heU hb hbreg hCU hNeq
-  · exact R.localFaces_horizontal_loc_OBDe F cov hKR Fl (Ω Fl) (hΩ Fl) (hΩF Fl) (hconstH Fl) hx₀
+  · exact R.localFaces_horizontal_loc F cov hKR Fl (Ω Fl) (hΩ Fl) (hΩF Fl) (hconstH Fl) hx₀
       hx₀F hnoE
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-local instance instMetricNZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricNZ' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -30,7 +30,7 @@ local instance instMetricNZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedNZ' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -39,7 +39,7 @@ local instance instChartedNZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricCZ' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -48,13 +48,13 @@ local instance instMetricCZ'_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem toLp_const_eq_realFinOneIso_ZERO (t : ℝ) :
-    WithLp.toLp 2 (Function.const (Fin 1) t) = realFinOneIso_SGP t := by
+theorem toLp_const_eq_realFinOneIso (t : ℝ) :
+    WithLp.toLp 2 (Function.const (Fin 1) t) = realFinOneIso t := by
   ext a
   change t = (OrthonormalBasis.singleton (Fin 1) ℝ).repr t a
   rw [OrthonormalBasis.singleton_repr]
 
-theorem zero_raw_alignment_ZERO {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : ℝ}
+theorem zero_raw_alignment {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : ℝ}
     (hτ : 0 < τz) (hτ1 : τz < 1) (hν : 0 < ν) (hν1 : ν < 1) (ha0 : 0 < a)
     (ha : 20 * τz ≤ a) (ha2 : 2 * a ≤ τz⁻¹) :
     ∃ σ η : ℝ, 0 < σ ∧ σ < 1 ∧ 0 < η ∧
@@ -113,7 +113,7 @@ theorem zero_raw_alignment_ZERO {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν
   have hmetq : mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp) =
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).rescale (ρ p / ρ p)⁻¹ (inv_pos.mpr hc1) :=
     (MetricSpace.rescale_inv_ratio mX hrp hrp).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq F
+  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq F
   have hcpt :
       @CompactSpace X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace mX _ _
@@ -144,7 +144,7 @@ theorem zero_raw_alignment_ZERO {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν
   rw [hz, sub_zero] at hmain
   exact hmain.trans_eq (by push_cast; ring)
 
-theorem zero_alignment_parameters_ZERO {E H τz : ℝ} (hH : 3 ≤ H) (hE : 0 < E)
+theorem zero_alignment_parameters {E H τz : ℝ} (hH : 3 ≤ H) (hE : 0 < E)
     (hτ : τz = min (E / 100) (1 / (2 * (H + 1)))) :
     0 < τz ∧ τz < 1 ∧ 0 < H + 1 ∧ 20 * τz ≤ H + 1 ∧ 2 * (H + 1) ≤ τz⁻¹ ∧
       50 * τz < E ∧ H < τz⁻¹ := by
@@ -160,7 +160,7 @@ theorem zero_alignment_parameters_ZERO {E H τz : ℝ} (hH : 3 ≤ H) (hE : 0 < 
     linarith
   refine ⟨hτ0, by nlinarith, by linarith, by nlinarith, hinv, by linarith, by linarith⟩
 
-theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem zero_alignment_supplier {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -180,9 +180,9 @@ theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
   set H : ℝ := 30 * (1000000 * Δ) with hH
   set τz : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτz
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ :=
-    zero_alignment_parameters_ZERO (by rw [hH]; nlinarith) hE hτz
+    zero_alignment_parameters (by rw [hH]; nlinarith) hE hτz
   obtain ⟨σ, η, hσ, hσ1, hη, hsupp⟩ :=
-    zero_raw_alignment_ZERO (k := 1) le_rfl (by norm_num) hτ0 hτ1 hβ₂ hβ₂1 ha0 ha ha2
+    zero_raw_alignment (k := 1) le_rfl (by norm_num) hτ0 hτ1 hβ₂ hβ₂1 ha0 ha ha2
   have hH1 : 0 < 1 / (2 * (H + 1)) := by positivity
   refine ⟨σ⁻¹, min η (min (σ / 3) (1 / (2 * (H + 1)))), inv_pos.mpr hσ,
     lt_min hη (lt_min (by positivity) hH1), ?_⟩
@@ -198,7 +198,7 @@ theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
   have hii : i ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i) :=
     mem_ball_self (by have := hρ i; positivity)
   obtain ⟨-, -, h1, h2, -⟩ :=
-    ((sgp01_zero_clauses P.toLocalChartPacketsR hΛ hΔ hLΛ he hT i).2 k hk hmeet).2.1 i hii
+    ((zero_clauses P.toLocalChartPacketsR hΛ hΔ hLΛ he hT i).2 k hk hmeet).2.1 i hii
   have hstrat := (P.slim.centres_subset hi).1
   have hrank := (scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
   rw [hβ2] at hrank
@@ -206,10 +206,10 @@ theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
   let _ := Si.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso_SGP Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
   obtain ⟨A₀, hA₀, hal⟩ := hsupp X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V ζ Λz P hLc hβη i k hk h1 h2 hrank Si.Z Si.z hβσ ψ
-  obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one_SGP A₀ hA₀
+  obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one A₀ hA₀
   refine ⟨a₀, ha₀, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
@@ -240,7 +240,7 @@ theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
       linarith
     linarith [(abs_le.mp hdist).2]
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
-      ψ x).fst = realFinOneIso_SGP (sgpRaw P.slim i x) := by
+      ψ x).fst = realFinOneIso (sgpRaw P.slim i x) := by
     rw [sgpRaw_of_mem P.slim hi]
     rfl
   have hnorm : ‖(@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
@@ -248,7 +248,7 @@ theorem sgp02_zero_supplier_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
     rw [hψx, LinearIsometryEquiv.norm_map, Real.norm_eq_abs]
     exact hui
   have hmain := hal x (hxR.trans hHτ) hnorm
-  rw [hψx, hlin, toLp_const_eq_realFinOneIso_ZERO, ← map_sub, LinearIsometryEquiv.norm_map,
+  rw [hψx, hlin, toLp_const_eq_realFinOneIso, ← map_sub, LinearIsometryEquiv.norm_map,
     Real.norm_eq_abs] at hmain
   exact hmain.trans_lt hτE
 

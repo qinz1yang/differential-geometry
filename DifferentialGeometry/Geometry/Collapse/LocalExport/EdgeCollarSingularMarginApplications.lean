@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarSingularMargin
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.collar_singular_margin_FAM
+theorem EdgeFamily.collar_singular_margin
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :
     let c := Fe.chart j hj
@@ -59,7 +60,7 @@ theorem EdgeFamily.collar_singular_margin_FAM
   have hx' : x ∈ ball c.center (100 * Δ) := by
     rw [hcc]
     exact hx
-  obtain ⟨W, hW, -, h⟩ := c.collar_singular_margin_FAM hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
+  obtain ⟨W, hW, -, h⟩ := c.collar_singular_margin hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
   exact ⟨W, hW, h⟩
 
 end DifferentialGeometry.Geometry.Collapse

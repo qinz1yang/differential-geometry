@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -44,7 +46,7 @@ private theorem initialMetric_inner_le_exp_of_normSq_le_at_P6LL (K : ObservedHis
     ⟨le_rfl, hta⟩ ⟨hta, le_rfl⟩ w
   rwa [K.stageMetric_initial, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hta)] at h
 
-theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL
+theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late
     {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow)
@@ -287,7 +289,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL
           ((t : ℝ) - H.toHistory.time j.succ))) * r) := hz''
     rw [hexp] at h3
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     exact h3.le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * r) <
@@ -300,14 +302,14 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   obtain ⟨x, hxn', hxeq⟩ :=
-    RetainedCoreHistory.exists_window_point_of_edist_le_record_P6N H (records j hj) (hcan j hj)
+    RetainedCoreHistory.exists_window_point_of_edist_le_record H (records j hj) (hcan j hj)
       hacc b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
       (mul_nonneg (Real.exp_pos _).le hr.le) hwin'
   have hzxc : As.point j.succ le_rfl hlj = ((records j hj).static b).window xz := hzc.trans hxz.symm
   exact ⟨j, hj, hlj, Classical.choice (htr y hyB), b, zs, As, x, xz, hzs, hnos, hzxc, hxzn,
     hxeq.symm, hxn', hnear.trans (ENNReal.ofReal_le_ofReal hdd'), hsM, hu'u⟩
 
-theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late_P6LL :
+theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
@@ -358,7 +360,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late_P
           (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
           A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
             (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hC⟩ := exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL.{u}
+  obtain ⟨c, hc, hC⟩ := exists_capWindow_age_bound_of_scalar_le_along_trace_late.{u}
   refine ⟨c, hc, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨Cbirth, hCb, hC⟩ := hC Θ hΘ hΘ1 C
   refine ⟨Cbirth, hCb, fun Dstar hDs => ?_⟩
@@ -388,7 +390,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late_P
     push Not at htr
     obtain ⟨z, hz, hzt⟩ := htr
     obtain ⟨j, hj, hl, A, b, -, -, x, -, -, -, -, -, hx, hxn, -, -, huj⟩ :=
-      H.exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late_P6LL records hcan hscale
+      H.exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late records hcan hscale
         hacc hphi hpinch hut hT₀u hlast y z hz hzt hM hscal hDc hradius hwin
     refine ⟨j, hj, hl, A, b, x, hx, by linarith, ?_⟩
     have hyB :
@@ -431,7 +433,7 @@ private theorem two_mul_mul_one_sub_le_of_le_P6LL {c T Q R θcap : ℝ} (hc : 0 
     _ = c / 4 := h3
     _ ≤ c * θcap := by nlinarith
 
-theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late_P6LL :
+theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
@@ -485,7 +487,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late_P6LL :
           A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
             (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ := by
   obtain ⟨c, hc, hD⟩ :=
-    exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late_P6LL.{u}
+    exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_late.{u}
   refine ⟨c, hc, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨Cbirth, hCb, hD⟩ := hD Θ hΘ hΘ1 C
   refine ⟨Cbirth, hCb, fun Dstar hDs => ?_⟩

@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal Topology
+open scoped ContDiff Manifold NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -108,7 +108,7 @@ theorem mono
   rcases h with ⟨hq, e, he, hfence, hclosed, hδdom, htransport⟩
   refine ⟨hq, e, he, hfence, ?_, hδdom, htransport⟩
   intro w hw
-  exact hclosed w (Metric.closedBall_subset_closedBall hρ hw)
+  exact hclosed w (_root_.Metric.closedBall_subset_closedBall hρ hw)
 
 theorem toDom
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))

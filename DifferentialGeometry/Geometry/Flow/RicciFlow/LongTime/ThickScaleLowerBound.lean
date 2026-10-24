@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
@@ -197,6 +197,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -215,7 +216,7 @@ section Geometry
 
 variable (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric)
 
-theorem closedBall_subset_closure_ball_S37 (p : Q.Carrier) {r : ℝ} (hr : 0 < r) :
+theorem closedBall_subset_closure_ball (p : Q.Carrier) {r : ℝ} (hr : 0 < r) :
     riemannianClosedBallOf ĝ p r ⊆ closure (riemannianBallOf ĝ p r) := by
   intro x hx
   by_cases hxr : x ∈ riemannianBallOf ĝ p r
@@ -239,7 +240,7 @@ theorem closedBall_subset_closure_ball_S37 (p : Q.Carrier) {r : ℝ} (hr : 0 < r
   simpa only [zero_sub, abs_neg, abs_of_nonneg hs.1] using
     (ENNReal.ofReal_lt_ofReal_iff hr).mpr hs.2
 
-theorem exists_gt_ball_subset_of_closedBall_subset_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
+theorem exists_gt_ball_subset_of_closedBall_subset (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     {U : Set Q.Carrier} (hU : IsOpen U) (hsub : riemannianClosedBallOf ĝ p ρ ⊆ U) :
     ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U := by
   have hcont : Continuous (fun y => riemannianEDistOf ĝ p y) := continuous_riemannianEDist ĝ p
@@ -260,7 +261,7 @@ theorem exists_gt_ball_subset_of_closedBall_subset_S37 (p : Q.Carrier) {ρ : ℝ
     by_contra hyU
     exact hne ⟨y, hyU⟩
 
-theorem sec_lower_on_ball_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
+theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∀ q ∈ riemannianBallOf ĝ p ρ, SectionalBoundedBelowAt ĝ q (-(ρ ^ 2)⁻¹) := by
   intro q hq v w
@@ -307,7 +308,7 @@ theorem sec_lower_on_ball_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ
   have hsec := hP q hqr' v w
   linarith
 
-theorem exists_negative_plane_of_curvatureRadius_S37 (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
+theorem exists_negative_plane_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt ĝ z 0 := by
   by_contra hno

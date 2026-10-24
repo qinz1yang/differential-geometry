@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.CompatibleSection
+import DifferentialGeometry.Topology.VectorBundle.Orientation.CompatibleSection
 import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
 import DifferentialGeometry.Topology.Covering.SectionSplit
 import DifferentialGeometry.Topology.FiberBundle.FiniteClosed

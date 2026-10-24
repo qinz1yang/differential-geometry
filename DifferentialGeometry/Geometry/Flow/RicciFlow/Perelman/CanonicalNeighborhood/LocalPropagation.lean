@@ -1,5 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.GradientBallBound
+import DifferentialGeometry.Analysis.Calculus.NoCrossing
+import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
 
 set_option autoImplicit false
 
@@ -24,68 +29,7 @@ theorem forall_le_of_no_crossing {a b B C : Real} {f : Real → Real}
     (hno : ∀ u v : Real, a ≤ u → u ≤ v → v ≤ b →
       (∀ w ∈ Set.Icc u v, B ≤ f w) → f u ≤ max B (f a) → C ≤ f v → False) :
     ∀ t ∈ Set.Icc a b, f t ≤ C := by
-  intro t ht
-  by_contra hcon
-  push Not at hcon
-  have hat : a ≤ t := ht.1
-  have htb : t ≤ b := ht.2
-  have hsubT : Set.Icc a t ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl htb
-  have hTclosed : IsClosed (Set.Icc a t ∩ f ⁻¹' Set.Ici C) :=
-    (hcont.mono hsubT).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hTcompact : IsCompact (Set.Icc a t ∩ f ⁻¹' Set.Ici C) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hTclosed Set.inter_subset_left
-  have hTne : (Set.Icc a t ∩ f ⁻¹' Set.Ici C).Nonempty := ⟨t, ⟨hat, le_rfl⟩, hcon.le⟩
-  obtain ⟨t0, ht0mem, ht0min⟩ := hTcompact.exists_isMinOn hTne continuousOn_id
-  have ht0a : a ≤ t0 := ht0mem.1.1
-  have ht0t : t0 ≤ t := ht0mem.1.2
-  have ht0b : t0 ≤ b := le_trans ht0t htb
-  have ht0C : C ≤ f t0 := ht0mem.2
-  have hUclosed : IsClosed (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) :=
-    (hcont.mono (Set.Icc_subset_Icc le_rfl ht0b)).preimage_isClosed_of_isClosed
-      isClosed_Icc isClosed_Iic
-  have hUcompact : IsCompact (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hUclosed Set.inter_subset_left
-  rcases Set.eq_empty_or_nonempty (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) with hUe | hUne
-  · refine hno a t0 le_rfl ht0a ht0b ?_ (le_max_right _ _) ht0C
-    intro w hw
-    by_contra hlt
-    push Not at hlt
-    have hmem : w ∈ Set.Icc a t0 ∩ f ⁻¹' Set.Iic B := ⟨hw, hlt.le⟩
-    rw [hUe] at hmem
-    exact hmem.elim
-  · obtain ⟨t1, ht1mem, ht1max⟩ := hUcompact.exists_isMaxOn hUne continuousOn_id
-    have ht1a : a ≤ t1 := ht1mem.1.1
-    have ht1t0 : t1 ≤ t0 := ht1mem.1.2
-    have ht1B : f t1 ≤ B := ht1mem.2
-    have ht1lt : t1 < t0 := by
-      rcases lt_or_eq_of_le ht1t0 with h | h
-      · exact h
-      · rw [h] at ht1B
-        linarith
-    have habove : ∀ w : Real, t1 < w → w ≤ t0 → B < f w := by
-      intro w h1 h2
-      by_contra hw
-      push Not at hw
-      have hle : w ≤ t1 :=
-        isMaxOn_iff.mp ht1max w ⟨⟨le_trans ht1a h1.le, h2⟩, hw⟩
-      linarith
-    have hBt1 : B ≤ f t1 := by
-      have hsubIoc : Set.Ioc t1 t0 ⊆ Set.Icc a b := by
-        intro w hw
-        exact ⟨le_trans ht1a hw.1.le, le_trans hw.2 ht0b⟩
-      have hcw : Filter.Tendsto f (nhdsWithin t1 (Set.Ioc t1 t0)) (nhds (f t1)) :=
-        (hcont t1 ⟨ht1a, le_trans ht1t0 ht0b⟩).mono hsubIoc
-      have hmem : Set.Ioc t1 t0 ∈ nhdsWithin t1 (Set.Ioi t1) := Ioc_mem_nhdsGT ht1lt
-      have htend : Filter.Tendsto f (nhdsWithin t1 (Set.Ioi t1)) (nhds (f t1)) :=
-        hcw.mono_left (nhdsWithin_le_of_mem hmem)
-      refine ge_of_tendsto htend ?_
-      filter_upwards [hmem] with w hw using (habove w hw.1 hw.2).le
-    refine hno t1 t0 ht1a ht1t0 ht0b ?_ (le_trans ht1B (le_max_left _ _)) ht0C
-    intro w hw
-    rcases eq_or_lt_of_le hw.1 with h | h
-    · rw [← h]
-      exact hBt1
-    · exact (habove w h hw.2).le
+  exact DifferentialGeometry.Analysis.le_of_no_crossing hBC hcont hno
 
 end Crossing
 
@@ -150,56 +94,8 @@ theorem abs_sub_le_of_hasDerivAt_of_lintegral_le
     (hbd : ∀ w ∈ Set.Icc a b, |fp w| ≤ K * v w)
     (hint : (∫⁻ w in Set.Icc c d, ENNReal.ofReal (v w)) ≤ ENNReal.ofReal B) :
     |f b - f a| ≤ K * B := by
-  have hderiv' : ∀ w ∈ Set.uIcc a b, HasDerivAt f (deriv f w) w := by
-    intro w hw
-    rw [Set.uIcc_of_le hab] at hw
-    have h := hderiv w hw
-    rw [h.deriv]
-    exact h
-  have hbd' : ∀ w ∈ Set.Icc a b, |deriv f w| ≤ K * v w := by
-    intro w hw
-    rw [(hderiv w hw).deriv]
-    exact hbd w hw
-  have hmono : (∫⁻ w in Set.Ioc a b, ‖deriv f w‖ₑ) ≤
-      ENNReal.ofReal K * ENNReal.ofReal B := by
-    have h1 : (∫⁻ w in Set.Ioc a b, ‖deriv f w‖ₑ) ≤
-        ∫⁻ w in Set.Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w) := by
-      refine lintegral_mono_ae ?_
-      filter_upwards [self_mem_ae_restrict measurableSet_Ioc] with w hw
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hK]
-      exact ENNReal.ofReal_le_ofReal (hbd' w (Set.Ioc_subset_Icc_self hw))
-    have h2 : (∫⁻ w in Set.Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w)) =
-        ENNReal.ofReal K * ∫⁻ w in Set.Ioc a b, ENNReal.ofReal (v w) :=
-      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    have h3 : (∫⁻ w in Set.Ioc a b, ENNReal.ofReal (v w)) ≤ ENNReal.ofReal B :=
-      le_trans (lintegral_mono_set (Set.Ioc_subset_Icc_self.trans hsub)) hint
-    calc (∫⁻ w in Set.Ioc a b, ‖deriv f w‖ₑ)
-        ≤ ∫⁻ w in Set.Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w) := h1
-      _ = ENNReal.ofReal K * ∫⁻ w in Set.Ioc a b, ENNReal.ofReal (v w) := h2
-      _ ≤ ENNReal.ofReal K * ENNReal.ofReal B := mul_le_mul' le_rfl h3
-  have hfin : HasFiniteIntegral (deriv f) (volume.restrict (Set.Ioc a b)) := by
-    rw [hasFiniteIntegral_iff_enorm]
-    exact lt_of_le_of_lt hmono (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)
-  have hintg : IntervalIntegrable (deriv f) volume a b :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).2
-      ⟨(stronglyMeasurable_deriv f).aestronglyMeasurable, hfin⟩
-  have hFTC : ∫ w in a..b, deriv f w = f b - f a :=
-    intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv' hintg
-  have hnorm : ‖f b - f a‖ ≤
-      (∫⁻ w in Set.Ioc a b, ENNReal.ofReal ‖deriv f w‖).toReal := by
-    rw [← hFTC, intervalIntegral.integral_of_le hab]
-    exact norm_integral_le_lintegral_norm _
-  have heq : (∫⁻ w in Set.Ioc a b, ENNReal.ofReal ‖deriv f w‖) =
-      ∫⁻ w in Set.Ioc a b, ‖deriv f w‖ₑ := by
-    refine lintegral_congr fun w => ?_
-    rw [ofReal_norm]
-  rw [heq] at hnorm
-  have htoReal : (∫⁻ w in Set.Ioc a b, ‖deriv f w‖ₑ).toReal ≤ K * B := by
-    have h := ENNReal.toReal_mono
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top).ne hmono
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hK, ENNReal.toReal_ofReal hB] at h
-  rw [Real.norm_eq_abs] at hnorm
-  linarith
+  exact DifferentialGeometry.Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
+    hab hsub hK hB hderiv hbd hint
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -339,113 +235,14 @@ theorem scalar_le_on_ball_of_gradient_bound
     (hy : y ∈ riemannianClosedBallOf (S.base.metric s) z
       (localPropagationRadius CStar / Real.sqrt Q)) :
     S.scalar s y ≤ 3 * Q := by
-  have hcpos : 0 < localPropagationRadius CStar := localPropagationRadius_pos hCStar
-  have hcsmall : CStar * localPropagationRadius CStar < 1 / 20 :=
-    mul_localPropagationRadius_lt hCStar
-  have hradpos : 0 < localPropagationRadius CStar / Real.sqrt Q :=
-    div_pos hcpos (Real.sqrt_pos.2 hQ)
-  have hsqP : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
-  obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) (S.base.metric s)
-      hradpos.le hradpos hy
-  have hspeed2 := hspeed.le
-  rw [show localPropagationRadius CStar / Real.sqrt (Q) +
-        localPropagationRadius CStar / Real.sqrt (Q) =
-      2 * (localPropagationRadius CStar / Real.sqrt (Q)) from by ring] at hspeed2
-  have hbudnn : (0 : Real) ≤ 2 * (localPropagationRadius CStar / Real.sqrt (Q)) := by
-    positivity
-  have hstep1 : S.scalar s y ≤ 3 * (Q) := by
-    have hcont : ContinuousOn (fun sig : Real => S.scalar s (gam sig)) (Set.Icc 0 1) :=
-      (((scalarSmoothOfSolution (I := I) S s).continuous).comp hgam.continuous).continuousOn
-    have hkey : ∀ t ∈ Set.Icc (0 : Real) 1,
-        (fun sig : Real => S.scalar s (gam sig)) t ≤ 3 * (Q) := by
-      refine forall_le_of_no_crossing (B := 2 * Q) (by linarith) hcont ?_
-      intro uu vv h0u huv hv1 hge hstart hend
-      have hsub : Set.Icc uu vv ⊆ Set.Icc (0 : Real) 1 := Set.Icc_subset_Icc h0u hv1
-      have hpos : ∀ w ∈ Set.Icc uu vv, 0 < S.scalar s (gam w) := by
-        intro w hw
-        exact lt_of_lt_of_le (by linarith) (hge w hw)
-      have hderiv : ∀ w ∈ Set.Icc uu vv,
-          HasDerivAt (fun sig : Real => (Real.sqrt (S.scalar s (gam sig)))⁻¹)
-            (-(1 / (2 * Real.sqrt (S.scalar s (gam w))) *
-                scalarDifferential (I := I) S s (gam w)
-                  (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) /
-                Real.sqrt (S.scalar s (gam w)) ^ 2) w := by
-        intro w hw
-        exact hasDerivAt_inv_sqrt (hasDerivAt_scalar_comp (I := I) S s hgam w) (hpos w hw)
-      have hbdd : ∀ w ∈ Set.Icc uu vv,
-          |-(1 / (2 * Real.sqrt (S.scalar s (gam w))) *
-              scalarDifferential (I := I) S s (gam w)
-                (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) /
-              Real.sqrt (S.scalar s (gam w)) ^ 2| ≤
-            CStar * Real.sqrt ((S.base.metric s).inner (gam w)
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) := by
-        intro w hw
-        refine abs_deriv_inv_sqrt_le (hpos w hw) ?_
-        have hgd := hgrad (gam w) (hge w hw)
-          (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-        have hring : 2 * (CStar * Real.sqrt ((S.base.metric s).inner (gam w)
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w)))) *
-            (S.scalar s (gam w) * Real.sqrt (S.scalar s (gam w))) =
-          2 * CStar * (S.scalar s (gam w) * Real.sqrt (S.scalar s (gam w))) *
-            Real.sqrt ((S.base.metric s).inner (gam w)
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-              (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) := by
-          ring
-        rw [hring]
-        exact hgd
-      have hbud : |(Real.sqrt (S.scalar s (gam vv)))⁻¹ -
-          (Real.sqrt (S.scalar s (gam uu)))⁻¹| ≤
-            CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q))) :=
-        abs_sub_le_of_hasDerivAt_of_lintegral_le
-          (f := fun sig : Real => (Real.sqrt (S.scalar s (gam sig)))⁻¹)
-          (a := uu) (b := vv)
-          (v := fun w : Real => Real.sqrt ((S.base.metric s).inner (gam w)
-            (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-            (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))))
-          huv hsub hCStar hbudnn hderiv hbdd hspeed2
-      have huupos : 0 < S.scalar s (gam uu) := hpos uu (Set.left_mem_Icc.2 huv)
-      have hstart' : S.scalar s (gam uu) ≤ max (2 * Q) (S.scalar s (gam 0)) := hstart
-      rw [hgam0] at hstart'
-      have hend' : 3 * (Q) ≤ S.scalar s (gam vv) := hend
-      have hstart2 : S.scalar s (gam uu) ≤ 2 * Q := by
-        exact hstart'.trans (max_le le_rfl (hz.trans (by linarith)))
-      have hA : (Real.sqrt (2 * (Q)))⁻¹ ≤ (Real.sqrt (S.scalar s (gam uu)))⁻¹ := by
-        have h2 := one_div_le_one_div_of_le (Real.sqrt_pos.2 huupos)
-          (Real.sqrt_le_sqrt hstart2)
-        rwa [one_div, one_div] at h2
-      have hB : (Real.sqrt (S.scalar s (gam vv)))⁻¹ ≤ (Real.sqrt (3 * (Q)))⁻¹ := by
-        have h2 := one_div_le_one_div_of_le
-          (Real.sqrt_pos.2 (by linarith : (0 : Real) < 3 * (Q)))
-          (Real.sqrt_le_sqrt hend')
-        rwa [one_div, one_div] at h2
-      have hgapEq : (Real.sqrt (2 * (Q)))⁻¹ - (Real.sqrt (3 * (Q)))⁻¹ =
-          ((Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹) * (Real.sqrt (Q))⁻¹ := by
-        rw [Real.sqrt_mul (by norm_num : (0 : Real) ≤ 2),
-          Real.sqrt_mul (by norm_num : (0 : Real) ≤ 3), mul_inv, mul_inv]
-        ring
-      have hbudEq : CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q))) =
-          2 * (CStar * localPropagationRadius CStar) * (Real.sqrt (Q))⁻¹ := by
-        rw [div_eq_mul_inv]
-        ring
-      have hnum : 2 * (CStar * localPropagationRadius CStar) <
-          (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-        linarith [one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three]
-      have hfin : CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q))) <
-          (Real.sqrt (2 * (Q)))⁻¹ - (Real.sqrt (3 * (Q)))⁻¹ := by
-        rw [hgapEq, hbudEq]
-        exact mul_lt_mul_of_pos_right hnum (inv_pos.2 hsqP)
-      have hdrop : (Real.sqrt (2 * (Q)))⁻¹ - (Real.sqrt (3 * (Q)))⁻¹ ≤
-          CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q))) := by
-        refine le_trans ?_ hbud
-        linarith [hA, hB, neg_le_abs ((Real.sqrt (S.scalar s (gam vv)))⁻¹ -
-          (Real.sqrt (S.scalar s (gam uu)))⁻¹)]
-      linarith
-    have h1 : S.scalar s (gam 1) ≤ 3 * (Q) := hkey 1 ⟨by norm_num, le_rfl⟩
-    rwa [hgam1] at h1
-  exact hstep1
+  exact DifferentialGeometry.Geometry.Metric.le_three_mul_of_gradient_bound_on_ball
+    (g := S.base.metric s) (f := fun x => S.scalar s x)
+    (hf := scalarSmoothOfSolution (I := I) S s) hCStar hQ
+    (by
+      intro w hw v
+      simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
+        scalarDifferential] using hgrad w hw v)
+    hz y (by simpa only [localPropagationRadius] using hy)
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_good_locus
@@ -493,11 +290,16 @@ theorem scalar_le_of_good_locus
     have h2 := hw.1
     linarith only [h1, h2, hshift, hhalf]
   have hstep1 : S.scalar s y ≤ 3 * (Q * L) := by
-    apply scalar_le_on_ball_of_gradient_bound S hCStar hP
-    · intro w hw v
-      exact (hbnd w s (hgood w s hsJ (by linarith only [hw, hQL]))).1 v
-    · nlinarith only [hz, hQ]
-    · exact hy
+    exact DifferentialGeometry.Geometry.Metric.le_three_mul_of_gradient_bound_on_ball
+      (g := S.base.metric s) (f := fun x => S.scalar s x)
+      (hf := scalarSmoothOfSolution (I := I) S s) hCStar hP
+      (by
+        intro w hw v
+        simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
+          scalarDifferential] using
+          (hbnd w s (hgood w s hsJ (by linarith only [hw, hQL]))).1 v)
+      (by nlinarith only [hz, hQ])
+      y (by simpa only [localPropagationRadius] using hy)
   have hvs : v ≤ s := hv.2
   have hsv : (0 : Real) ≤ s - v := sub_nonneg.mpr hvs
   have hsvle : s - v ≤ localPropagationRadius CStar / (Q * L) := by
@@ -615,34 +417,14 @@ theorem scalar_bounds_on_ball_of_threshold_gradient_bound
     (hy : y ∈ riemannianClosedBallOf (S.base.metric s) x
       (localPropagationRadius (C / 2) / Real.sqrt Q)) :
     Q / 4 ≤ S.scalar s y ∧ S.scalar s y ≤ 3 * Q := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have hg (P : ℝ) (hP : Q / 4 ≤ P) (z : M) (hz : 2 * P ≤ S.scalar s z)
-      (v : TangentSpace I z) :
-      |scalarDifferential (I := I) S s z v| ≤
-        2 * (C / 2) * (S.scalar s z * Real.sqrt (S.scalar s z)) *
-          Real.sqrt ((S.base.metric s).inner z v v) := by
-    have hqz : q < S.scalar s z := by linarith
-    convert hgrad z hqz v using 1
-    ring
-  have hupper := scalar_le_on_ball_of_gradient_bound S (by positivity : 0 ≤ C / 2) hQ
-    (hg Q (by linarith)) hx.le hy
-  refine ⟨?_, hupper⟩
-  by_contra hlower
-  have hlow : S.scalar s y ≤ Q / 4 := (lt_of_not_ge hlower).le
-  have hrad : localPropagationRadius (C / 2) / Real.sqrt Q ≤
-      localPropagationRadius (C / 2) / Real.sqrt (Q / 4) :=
-    div_le_div_of_nonneg_left (localPropagationRadius_pos (by positivity : 0 ≤ C / 2)).le
-      (Real.sqrt_pos.mpr (by positivity)) (Real.sqrt_le_sqrt (by linarith))
-  have hyx : x ∈ riemannianClosedBallOf (S.base.metric s) y
-      (localPropagationRadius (C / 2) / Real.sqrt (Q / 4)) := by
-    change riemannianEDistOf (S.base.metric s) y x ≤ _
-    rw [riemannianEDistOf_comm]
-    exact hy.trans (ENNReal.ofReal_le_ofReal hrad)
-  have hreverse := scalar_le_on_ball_of_gradient_bound S (by positivity : 0 ≤ C / 2)
-    (by positivity : 0 < Q / 4) (hg (Q / 4) le_rfl) hlow hyx
-  rw [hx] at hreverse
-  linarith
+  exact DifferentialGeometry.Geometry.Metric.threshold_bounds_of_gradient_bound_on_ball
+    (g := S.base.metric s) (f := fun x => S.scalar s x)
+    (hf := scalarSmoothOfSolution (I := I) S s) hC hQ hq
+    (by
+      intro z hz v
+      simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
+        scalarDifferential] using hgrad z hz v)
+    hx y (by simpa only [localPropagationRadius] using hy)
 
 end ThresholdGradient
 

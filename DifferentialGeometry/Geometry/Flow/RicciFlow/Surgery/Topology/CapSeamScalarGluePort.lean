@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapBoundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAnnulusControlPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 import DifferentialGeometry.Topology.MetricSpace.BallPasting
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -130,7 +131,7 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     · exact (S.neck.truncatedAnnulusDistance_lipschitzOn p R hx₀).mono inter_subset_left
     · exact hseam.mono inter_subset_right
 
-theorem exists_actual_local_scalar_glue
+theorem exists_local_scalar_glue_on_cap
     (hOld : E.old = E.transition.trace.retainedCore)
     (hcoord : S.witness.HasRadialCoordinates)
     (p : E.incoming.terminalRegularOpen) (R : ℝ≥0) :

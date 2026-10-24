@@ -8,7 +8,7 @@ open Set Metric
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_preimage_of_local_descent_O8 {X V : Type*} [MetricSpace X]
+theorem exists_preimage_of_local_descent {X V : Type*} [MetricSpace X]
     [NormedAddCommGroup V] {f : X → V} {q : X} {ρ κ : ℝ} {w : V}
     (hκ : 0 < κ) (hK : IsCompact (closedBall q ρ))
     (hf : ContinuousOn f (closedBall q ρ))

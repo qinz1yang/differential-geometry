@@ -11,7 +11,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem restriction_pair_critical_values_locally_finite_B2
+theorem restriction_pair_critical_values_locally_finite
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -26,7 +26,7 @@ theorem restriction_pair_critical_values_locally_finite_B2
     ∃ V : Set M, IsOpen V ∧ y ∈ V ∧ V ⊆ (Set.range (diskTrace (affineSubdisk u a r)))ᶜ ∧
       ((diskInteriorCriticalValues (E := E) (affineSubdisk u a r) ∪
         diskInteriorCriticalValues (E := E) qAlt) ∩ V).Finite :=
-  (IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_pair_critical_values_away_trace
+  (IMS03Embeddedness.ConsumerAudit.proper_restriction_pair_critical_values_away_trace
     hu QOriginal hQOriginal a r hr hinside hloop qAlt hqAlt).2 y hy
 
 theorem pullback_area_iff_B2

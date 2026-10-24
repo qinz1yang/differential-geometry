@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A12GapTopV6C11GT6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P5LNominalSupplyP6NI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2EFwd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 
 set_option autoImplicit false
 
@@ -18,12 +21,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LocalKappaWideFwdSupply_C11FR.congr_C11GT6 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LocalKappaWideFwdSupply.congr {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
-    (h : LocalKappaWideFwdSupply_C11FR F δ α nr)
+    (h : LocalKappaWideFwdSupply F δ α nr)
     (hδ : ∀ s, 0 ≤ s → δ s = δ' s) (hα : ∀ A s, 0 ≤ s → α A s = α' A s)
     (hnr : ∀ t, 0 ≤ t → nr t = nr' t) :
-    LocalKappaWideFwdSupply_C11FR F δ' α' nr' := by
+    LocalKappaWideFwdSupply F δ' α' nr' := by
   intro A L hA hL
   obtain ⟨κ, hκ, hW⟩ := h A L hA hL
   refine ⟨κ, hκ, ?_⟩
@@ -39,21 +42,21 @@ theorem LocalKappaWideFwdSupply_C11FR.congr_C11GT6 {P : OrientedThreeStage.{u}} 
   · rw [hnr t ht0]
     exact hlow
 
-theorem localKappaWideFwd_of_certifiedTower_C11GT6 {pB : CutoffParameters}
+theorem localKappaWideFwd_of_certifiedTower {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
-    {εReserve : ℝ} (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
-    (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
+    {εReserve : ℝ} (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
+    (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
-    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-      q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) :
-    LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius := by
+    (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+      q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) :
+    LocalKappaWideFwdSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius := by
   obtain ⟨F', hF', N, rad, Df, εf, cap, mf, hdiagN, hrad, hnr1, hev, hdomK3, hdomE, hdomU⟩ :=
-    blockData_of_certifiedTower_C11KW T hcert
-  obtain rfl : F' = F := rawSurgery_eq_of_tower_eq_C11KW (hF'.trans hF.symm)
+    blockData_of_certifiedTower T hcert
+  obtain rfl : F' = F := rawSurgery_ext (hF'.trans hF.symm)
   obtain ⟨v, hK5⟩ :=
-    seedReducedVolumeFwd_of_retention_C11FR N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
-  refine (localKappaWideFwd_of_reducedVolumeFwd_C11FR hK5).congr_C11GT6 (fun s hs => ?_)
+    seedReducedVolumeFwd_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
+  refine (localKappaWideFwd_of_reducedVolumeFwd hK5).congr (fun s hs => ?_)
     (fun A s _ => ?_) (fun t ht => ?_)
   · exact (hdiagN s hs).1.trans (hq s hs).1.symm
   · have hm : 0 ≤ max 0 (A / 4) := le_max_left _ _
@@ -61,32 +64,32 @@ theorem localKappaWideFwd_of_certifiedTower_C11GT6 {pB : CutoffParameters}
     rw [(hdiagN _ hm).1.trans (hq _ hm).1.symm]
   · exact (hdiagN t ht).2.trans (hq t ht).2.symm
 
-def SameConstructionRetentionSupplyPlus_C11GT6 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+def SameConstructionRetentionSupplyPlus {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve) : Prop :=
+    (T : BlockTower pB Γ P g Cdist cMax Dstar εReserve) : Prop :=
   ∃ (F₀ : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q₀ : CutoffParameters) (κ : ℝ → ℝ)
-    (records : CutoffRecords_C11S F₀ q₀),
+    (records : CutoffRecords F₀ q₀),
     (F₀.tower = T.toChain.tower ∧
-      (∀ t : ℝ, 0 ≤ t → q₀.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q₀.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
+      (∀ t : ℝ, 0 ≤ t → q₀.delta t = (chainDiagonal T.toChain).delta t ∧
+        q₀.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
       (q₀.fixed = pB.fixed ∧ q₀.modelRadius = pB.modelRadius ∧
         q₀.modelOrder = pB.modelOrder ∧ q₀.modelAccuracy = pB.modelAccuracy ∧
         q₀.recenterConstant = pB.recenterConstant)) ∧
     ((∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
       ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
         (F₀.tower.history n).NoncollapsedBefore (κ t) Γ.epsilon t) ∧
-    LocalKappaWideScaledSupply_C11Q4b F₀ q₀.delta (diagonalAccuracy_C11S q₀.delta)
+    LocalKappaWideScaledSupply F₀ q₀.delta (diagonalAccuracy q₀.delta)
       q₀.neckRadius ∧
     (AntitoneOn q₀.delta (Ici 0) ∧ AntitoneOn q₀.neckRadius (Ici 0) ∧
       Tendsto q₀.delta atTop (𝓝 0)) ∧
-    ((∀ n i b, ((records n i).static b).hasCanonicalWindow) ∧ RecentCutoffSupply_C11S records ∧
-      LinkedWindowsSupply_C11E records ∧ LateLinkedRecordsSupply_C11E F₀ q₀) ∧
-    HistoryCanonicalSupply_C11S F₀ q₀.neckRadius Γ.epsilon (max Γ.C1s Γ.Cbirth)
+    ((∀ n i b, ((records n i).static b).hasCanonicalWindow) ∧ RecentCutoffSupply records ∧
+      LinkedWindowsSupply records ∧ LateLinkedRecordsSupply F₀ q₀) ∧
+    HistoryCanonicalSupply F₀ q₀.neckRadius Γ.epsilon (max Γ.C1s Γ.Cbirth)
       (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) ∧
-    TimeDerivativeSupply_C11E F₀ q₀.neckRadius Γ.Ctime ∧
-    LocalKappaWideFwdSupply_C11FR F₀ q₀.delta (diagonalAccuracy_C11S q₀.delta) q₀.neckRadius ∧
+    TimeDerivativeSupply F₀ q₀.neckRadius Γ.Ctime ∧
+    LocalKappaWideFwdSupply F₀ q₀.delta (diagonalAccuracy q₀.delta) q₀.neckRadius ∧
     (∀ n, (F₀.tower.history n).EventSlabsDerivative Γ.Ctime
-      (qcanSup_P6WR T.toChain (F₀.tower.history n).horizon)
+      (qcanSup T.toChain (F₀.tower.history n).horizon)
       (Fin.last (F₀.tower.history n).eventCount)) ∧
     ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       p.delta = q₀.delta ∧ p.neckRadius = q₀.neckRadius ∧
@@ -95,7 +98,7 @@ def SameConstructionRetentionSupplyPlus_C11GT6 {pB : CutoffParameters} {Γ : Clo
       ∃ records' : ∀ i : Fin (F₀.tower.history n).eventCount,
           T₀ ≤ (F₀.tower.history n).time i.succ →
           GeometricCutoffRecord (F₀.tower.history n).toHistory i p,
-        (∀ i hi b, linkedCanonicalWindow_C11E ((records' i hi).static b)) ∧
+        (∀ i hi b, linkedCanonicalWindow ((records' i hi).static b)) ∧
         ∀ i hi, (records' i hi).nominalRadius = (records n i).nominalRadius ∧
           (records' i hi).delta = (records n i).delta ∧
           (records' i hi).order = (records n i).order ∧
@@ -105,27 +108,27 @@ def SameConstructionRetentionSupplyPlus_C11GT6 {pB : CutoffParameters} {Γ : Clo
             ((records' i hi).static b).inclusion (((records' i hi).static b).witness.cap z) =
               ((records n i).static b).inclusion (((records n i).static b).witness.cap z)
 
-theorem scrs_of_plus_C11GT6 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem scrs_of_plus {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
-    (h : SameConstructionRetentionSupplyPlus_C11GT6 T) :
-    SameConstructionRetentionSupply_C11GT6 T := by
+    {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
+    (h : SameConstructionRetentionSupplyPlus T) :
+    SameConstructionRetentionSupply T := by
   obtain ⟨F₀, q₀, κ, records, h1, h2, h3, h4, h5, h6, h7, -, -, -⟩ := h
   exact ⟨F₀, q₀, κ, records, h1, h2, h3, h4, h5, h6, h7⟩
 
-theorem sameConstructionRetentionSupplyPlus_of_tower_C11GT6 (P : OrientedThreeStage.{u})
+theorem sameConstructionRetentionSupplyPlus_of_tower (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ εS : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εS Γ) ∧
     ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
-      (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
-        (T.request j) ∧ RequestCofinal_C11W4 j (T.request j)) →
-      pB.modelAccuracy ≤ εS Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      SameConstructionRetentionSupplyPlus_C11GT6 T := by
-  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers_C11KW P g
+      (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
+      (∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
+        (T.request j) ∧ RequestCofinal j (T.request j)) →
+      pB.modelAccuracy ≤ εS Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      SameConstructionRetentionSupplyPlus T := by
+  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers P g
   refine ⟨εκ, hεκ, ?_⟩
   intro pB Γ Cdist εReserve T hQ haccκ hradB hordB
-  obtain ⟨a₀, hctrl⟩ := exists_initialControl_C11GT P g
+  obtain ⟨a₀, hctrl⟩ := exists_initialControl P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
   obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
@@ -141,57 +144,57 @@ theorem sameConstructionRetentionSupplyPlus_of_tower_C11GT6 (P : OrientedThreeSt
     W hshift hoffset (fun n => T.toChain_accuracy_le_quarter n) a₀ hctrl
   obtain ⟨⟨hTower, -, ⟨hfixed, hradq, hordq, haccq, hrc⟩, hκ, hκanti, hδanti, hρanti, hpref,
     hrecHEq, hcan, hwin, hnc, -, hδlim, hrecent⟩, hdiag, -, -, hmi, -⟩ := hOld
-  have hlinkS : LinkedWindowsSupply_C11E records :=
-    (hlinkfine_of_chain_C11GT3 T.toChain).hlinkS10 F q records hTower
+  have hlinkS : LinkedWindowsSupply records :=
+    (hlinkfine_of_chain T.toChain).hlinkS10 F q records hTower
       ⟨hfixed, hradq, hordq, haccq, hrc⟩ (fun n i j hij => hrecHEq n i j hij)
   have hguard : ∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
       q.delta ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) <
-        diagonalAccuracy_C11S q.delta A
+        diagonalAccuracy q.delta A
           ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) →
       A < 12 * (3 : ℝ) ^ m := by
     intro m i A hA hlt
     obtain ⟨-, -, -, -, hAg, -⟩ := hmi m i
-    exact lt_of_accuracyGuard_C11Q6 T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
-  have hwide : LocalKappaWideScaledSupply_C11Q4b F q.delta (diagonalAccuracy_C11S q.delta)
+    exact lt_of_accuracyGuard T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
+  have hwide : LocalKappaWideScaledSupply F q.delta (diagonalAccuracy q.delta)
       q.neckRadius :=
     hKp Cdist _ T (fun j => (hQ j).1) F q hTower hdiag hguard haccκ hradB hordB
-  have hwideF : LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta)
+  have hwideF : LocalKappaWideFwdSupply F q.delta (diagonalAccuracy q.delta)
       q.neckRadius :=
-    localKappaWideFwd_of_certifiedTower_C11GT6 T (fun j => (hQ j).1) F q hTower hdiag
-  have hTD := timeDerivativeSupply_of_astra_C12X T.toChain _ _ _ W hshift hoffset F hTower q
-    hρanti (diagonal_neckRadius_of_prefix_C12X T.toChain q (fun n t ht => (hpref n t ht).2.1))
+    localKappaWideFwd_of_certifiedTower T (fun j => (hQ j).1) F q hTower hdiag
+  have hTD := timeDerivativeSupply_of_astra T.toChain _ _ _ W hshift hoffset F hTower q
+    hρanti (diagonal_neckRadius_of_prefix T.toChain q (fun n t ht => (hpref n t ht).2.1))
   have hcof : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder := by
     intro D ζ m hζ
     obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1
-      (tower_fine_request_eventually_C11W4 T (fun j => (hQ j).2) hζ D m)
+      (tower_fine_request_eventually T (fun j => (hQ j).2) hζ D m)
     refine ⟨k₀, fun k hk => ?_⟩
     obtain ⟨h1, h2, h3⟩ := hk₀ k hk (W k)
     exact ⟨h2, h1, h3⟩
-  have hlate := lateLinkedRecordsSupply_of_outer_C12X T.toChain W F q records hfixed hrc hmi hRaw
-    hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
-  have hnom := lateLinkedRecordsSupplyNom_of_outer_P6NI T.toChain W F q records hfixed hrc hmi
-    hRaw hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
-  have hSCRS : SameConstructionRetentionSupplyPlus_C11GT6 T :=
+  have hlate := lateLinkedRecordsSupply_of_outer T.toChain W F q records hfixed hrc hmi hRaw
+    hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+  have hnom := lateLinkedRecordsSupplyNom_of_outer T.toChain W F q records hfixed hrc hmi
+    hRaw hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+  have hSCRS : SameConstructionRetentionSupplyPlus T :=
     ⟨F, q, κ, records, ⟨hTower, hdiag, hfixed, hradq, hordq, haccq, hrc⟩, ⟨hκ, hκanti, hnc⟩,
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
-      fun n => eventSlabsDerivative_qcanSup_P6WR T.toChain _ _ _ W hshift hoffset F hTower n,
+      fun n => eventSlabsDerivative_qcanSup T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
   exact hSCRS
 
-theorem pre841Data_of_certifiedTower_fwd_C11GT6 {pB : CutoffParameters}
+theorem pre841Data_of_certifiedTower_fwd {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
-    {εReserve : ℝ} (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve)
-    (hcert : ∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j)
+    {εReserve : ℝ} (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
+    (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j))
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hF : F.tower = T.toChain.tower) :
-    ∃ N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory),
-      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        N.params.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
-      N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P →
+    ∃ N : Pre841NativeData (fun n => (F.tower.history n).toHistory),
+      (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
+        N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
+      N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -234,28 +237,28 @@ theorem pre841Data_of_certifiedTower_fwd_C11GT6 {pB : CutoffParameters}
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ᶠ n in atTop, N.params.neckRadius (t n) ≤ r n) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F', hF', N, rad, Df, εf, cap, mf, hdiagN, hrad, hnr1, hev, hdomK3, hdomE, hdomU⟩ :=
-    blockData_of_certifiedTower_C11KW T hcert
-  obtain rfl : F' = F := rawSurgery_eq_of_tower_eq_C11KW (hF'.trans hF.symm)
+    blockData_of_certifiedTower T hcert
+  obtain rfl : F' = F := rawSurgery_ext (hF'.trans hF.symm)
   refine ⟨N, hdiagN, ?_⟩
   intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
-  exact nonempty_pre841Data_of_retention_fwd_C11FR N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
+  exact nonempty_pre841Data_of_retention_fwd N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
     hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
 
-theorem s8_of_smallVolFwd_C11GT6 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem s8_of_smallVolFwd (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {pBase q : CutoffParameters},
-      CollarWindowSupply_C11E.{u} pBase → ModelConstraintsSupply_C11E pBase εProf_C11E.{u} →
+      CollarWindowSupply.{u} pBase → ModelConstraintsSupply pBase εProf.{u} →
       q.fixed = pBase.fixed → q.modelRadius = pBase.modelRadius →
       q.modelOrder = pBase.modelOrder → q.modelAccuracy = pBase.modelAccuracy →
-      pBase.modelAccuracy ≤ epsilon0_C11FR ε C1 C2 P →
-      ∀ records : CutoffRecords_C11S F q, LinkedWindowsSupply_C11E records →
+      pBase.modelAccuracy ≤ epsilon0 ε C1 C2 P →
+      ∀ records : CutoffRecords F q, LinkedWindowsSupply records →
       AntitoneOn q.delta (Ici 0) → AntitoneOn q.neckRadius (Ici 0) →
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      LocalKappaWideScaledSupply_C11Q4b F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius →
-      LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius →
+      HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
+      LocalKappaWideScaledSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
+      LocalKappaWideFwdSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
       (∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -275,17 +278,17 @@ theorem s8_of_smallVolFwd_C11GT6 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A) →
-      LargerBallScalarLargeSupply_C11S F q.delta (diagonalAccuracy_C11S q.delta) := by
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) →
+      LargerBallScalarLargeSupply F q.delta (diagonalAccuracy q.delta) := by
   intro g F pBase q hP3 hprof hfixed hrad hord hacc hacc₀ records hlink hδanti hρanti hcanon hwideS
     hwideF hspine A hA
   have hA0 : 0 < A := zero_lt_one.trans hA
-  have hP3q : CollarWindowSupply_C11E.{u} q := by
+  have hP3q : CollarWindowSupply.{u} q := by
     refine ⟨?_, ?_⟩
-    · exact collarAdmitsAllOrders_congr_C11KW _ _ _ _ (by rw [hfixed]) hP3.1
+    · exact collarAdmitsAllOrders_congr _ _ _ _ (by rw [hfixed]) hP3.1
     · rw [hrad]
       exact hP3.2
-  have hprofq : ModelConstraintsSupply_C11E q εProf_C11E.{u} := by
+  have hprofq : ModelConstraintsSupply q εProf.{u} := by
     refine ⟨?_, ?_, ?_⟩
     · rw [hacc]
       exact hprof.1
@@ -293,15 +296,15 @@ theorem s8_of_smallVolFwd_C11GT6 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
       exact hprof.2.1
     · rw [hrad]
       exact hprof.2.2
-  have hq : q.modelAccuracy ≤ epsilon0_C11FR ε C1 C2 P := by
+  have hq : q.modelAccuracy ≤ epsilon0 ε C1 C2 P := by
     rw [hacc]
     exact hacc₀
-  have hS7 := largerBallAccuracySupply_diagonal_C11S q hδanti
-  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late_P6B
-    (localKappaLateSupply_of_envelope_P6B hS7 (localKappaP6B_of_wideScaled_C11KW hwideS)) A hA0
-  obtain ⟨κ', hκ', hsmall⟩ := (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose_spec.2
-    hA0 hP3q hprofq hq records (hwin_of_linkedWindows_C11V3 hlink) hδanti hρanti hcanon hwideF
-  obtain ⟨T, hT, hK⟩ := localKappaWindow_zero_of_window_and_smallFwd_C11FR hW₁ hsmall
+  have hS7 := largerBallAccuracySupply_diagonal q hδanti
+  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
+    (localKappaLateSupply_of_envelope hS7 (localKappaP6B_of_wideScaled hwideS)) A hA0
+  obtain ⟨κ', hκ', hsmall⟩ := (hsmallSeedFwd_of_wideFwdSupply.{u} ε C1 C2 P).choose_spec.2
+    hA0 hP3q hprofq hq records (hwin_of_linkedWindows hlink) hδanti hρanti hcanon hwideF
+  obtain ⟨T, hT, hK⟩ := localKappaWindow_zero_of_window_and_smallFwd hW₁ hsmall
   refine hspine A hA ⟨min κ₁ κ', lt_min hκ₁ hκ', T, hT, ?_⟩
   intro n H t p r hTt hr hcurv hvol hnt aSeed haT hclock seedTrace v hav hvt hv x hx ρ' hρ0 hρr
     hball
@@ -311,15 +314,15 @@ theorem s8_of_smallVolFwd_C11GT6 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
   have hle : (t : ℝ) ≤ 4 * w / 3 := by linarith
   exact (hρanti (Set.mem_Ici.mpr ht0) (Set.mem_Ici.mpr (ht0.trans hle)) hle).trans hnt
 
-theorem a12EnhancedFull_of_gaps_v6fwd_gen_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12EnhancedFull_of_gaps_v6fwd_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -339,54 +342,54 @@ theorem a12EnhancedFull_of_gaps_v6fwd_gen_C11GT6 (P : OrientedThreeStage.{u}) (g
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-          (C2P6_C11GT6.{u} X2 Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
+        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
+          (C2P6.{u} X2 Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
+        (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
+      (∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-        (C2P6_C11GT6.{u} X2 Γ)) :
-    A12EnhancedFullConclusion_C11F P g := by
-  obtain ⟨Cdist, Γ, hmake⟩ := hpbase_of_provider_C11GT3 P g
-  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers_C11KW P g
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      CanonicalLateCore F Γ.epsilon (C1P6.{u} X1 Γ)
+        (C2P6.{u} X2 Γ)) :
+    A12EnhancedFullConclusion P g := by
+  obtain ⟨Cdist, Γ, hmake⟩ := hpbase_of_provider P g
+  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers P g
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine
   obtain ⟨εP6, hεP6, hP6p⟩ := hP6b
-  obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling_C11SC P g
-  have hε₀ := epsilon0_pos_C11FR.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
+  obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
+  have hε₀ := epsilon0_pos.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
     (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P
-  have hεR : 0 < min εProf_C11E.{u} (min (εK_threshold_C11GT2 εκ εsp εP6 εfull Γ)
-      (epsilon0_C11FR.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
+  have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ)
+      (epsilon0.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P)) :=
-    lt_min εProf_pos_C11E (lt_min (εK_threshold_pos_C11GT2 hεκ hεsp hεP6 hεfull Γ) hε₀)
+    lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
-  obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
-  have haccProf : pB.modelAccuracy ≤ εProf_C11E.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold_C11GT2 εκ εsp εP6 εfull Γ :=
+  obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
+  have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
+  have haccT : pB.modelAccuracy ≤ εK_threshold εκ εsp εP6 εfull Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le_C11GT2 εκ εsp εP6 εfull Γ haccT
-  have hacc₀ : pB.modelAccuracy ≤ epsilon0_C11FR.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le εκ εsp εP6 εfull Γ haccT
+  have hacc₀ : pB.modelAccuracy ≤ epsilon0.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
       (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P :=
     hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hP3 : CollarWindowSupply_C11E.{u} pB := ⟨hcollar, hradB⟩
-  have hprof : ModelConstraintsSupply_C11E pB εProf_C11E.{u} := by
+  have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
+  have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨haccProf, hordB, ?_⟩
     have hte := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E at hradB
+    unfold capWindowRadius at hradB
     linarith
-  obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base_C11W Cdist 1 (capWindowRadius_C11E + 1) _
+  obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base Cdist 1 (capWindowRadius + 1) _
     one_pos prepared hbase hdist hres
   have hΛ : 0 < pB.recenterConstant := lt_of_lt_of_le (by norm_num) pB.recenterConstant_ge_four
-  obtain ⟨T, hQ⟩ := exists_budget_tower_C11GT2 hΛ Γ.Ctime (1 / 8646) (by norm_num) hstep X₀ hX₀
+  obtain ⟨T, hQ⟩ := exists_budget_tower hΛ Γ.Ctime (1 / 8646) (by norm_num) hstep X₀ hX₀
     hhist hrad₀
-  obtain ⟨a₀, hctrl⟩ := exists_initialControl_C11GT P g
+  obtain ⟨a₀, hctrl⟩ := exists_initialControl P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
   obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
@@ -402,79 +405,79 @@ theorem a12EnhancedFull_of_gaps_v6fwd_gen_C11GT6 (P : OrientedThreeStage.{u}) (g
     W hshift hoffset (fun n => T.toChain_accuracy_le_quarter n) a₀ hctrl
   obtain ⟨⟨hTower, -, ⟨hfixed, hradq, hordq, haccq, hrc⟩, hκ, hκanti, hδanti, hρanti, hpref,
     hrecHEq, hcan, hwin, hnc, -, hδlim, hrecent⟩, hdiag, -, -, hmi, -⟩ := hOld
-  have hconst := canonicalConstantsSupply_mono_C11RD
-    (canonicalConstantsSupply_of_closedBirthConstants_C11A Γ) (oldC1_le_C1P6_C11GT6.{u} X1 Γ)
-    (oldC2_le_C2P6_C11GT6.{u} X2 Γ)
-  have hdelta : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t :=
+  have hconst := canonicalConstantsSupply_mono
+    (canonicalConstantsSupply_of_closedBirthConstants Γ) (oldC1_le.{u} X1 Γ)
+    (oldC2_le.{u} X2 Γ)
+  have hdelta : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t :=
     fun t ht => (hdiag t ht).1
-  have hlinkS : LinkedWindowsSupply_C11E records :=
-    (hlinkfine_of_chain_C11GT3 T.toChain).hlinkS10 F q records hTower
+  have hlinkS : LinkedWindowsSupply records :=
+    (hlinkfine_of_chain T.toChain).hlinkS10 F q records hTower
       ⟨hfixed, hradq, hordq, haccq, hrc⟩ (fun n i j hij => hrecHEq n i j hij)
   have hguard : ∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
       q.delta ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) <
-        diagonalAccuracy_C11S q.delta A
+        diagonalAccuracy q.delta A
           ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) →
       A < 12 * (3 : ℝ) ^ m := by
     intro m i A hA hlt
     obtain ⟨-, -, -, -, hAg, -⟩ := hmi m i
-    exact lt_of_accuracyGuard_C11Q6 T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
-  have hwide : LocalKappaWideScaledSupply_C11Q4b F q.delta (diagonalAccuracy_C11S q.delta)
+    exact lt_of_accuracyGuard T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
+  have hwide : LocalKappaWideScaledSupply F q.delta (diagonalAccuracy q.delta)
       q.neckRadius :=
     hKp Cdist _ T (fun j => (hQ j).1) F q hTower hdiag hguard haccκ hradB hordB
-  have hwideF : LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta)
+  have hwideF : LocalKappaWideFwdSupply F q.delta (diagonalAccuracy q.delta)
       q.neckRadius :=
-    localKappaWideFwd_of_certifiedTower_C11GT6 T (fun j => (hQ j).1) F q hTower hdiag
-  have hTD := timeDerivativeSupply_of_astra_C12X T.toChain _ _ _ W hshift hoffset F hTower q
-    hρanti (diagonal_neckRadius_of_prefix_C12X T.toChain q (fun n t ht => (hpref n t ht).2.1))
+    localKappaWideFwd_of_certifiedTower T (fun j => (hQ j).1) F q hTower hdiag
+  have hTD := timeDerivativeSupply_of_astra T.toChain _ _ _ W hshift hoffset F hTower q
+    hρanti (diagonal_neckRadius_of_prefix T.toChain q (fun n t ht => (hpref n t ht).2.1))
   have hcof : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder := by
     intro D ζ m hζ
     obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1
-      (tower_fine_request_eventually_C11W4 T (fun j => (hQ j).2.1) hζ D m)
+      (tower_fine_request_eventually T (fun j => (hQ j).2.1) hζ D m)
     refine ⟨k₀, fun k hk => ?_⟩
     obtain ⟨h1, h2, h3⟩ := hk₀ k hk (W k)
     exact ⟨h2, h1, h3⟩
-  have hlate := lateLinkedRecordsSupply_of_outer_C12X T.toChain W F q records hfixed hrc hmi hRaw
-    hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
-  have hnom := lateLinkedRecordsSupplyNom_of_outer_P6NI T.toChain W F q records hfixed hrc hmi
-    hRaw hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
-  have hSCRS : SameConstructionRetentionSupplyPlus_C11GT6 T :=
+  have hlate := lateLinkedRecordsSupply_of_outer T.toChain W F q records hfixed hrc hmi hRaw
+    hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+  have hnom := lateLinkedRecordsSupplyNom_of_outer T.toChain W F q records hfixed hrc hmi
+    hRaw hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+  have hSCRS : SameConstructionRetentionSupplyPlus T :=
     ⟨F, q, κ, records, ⟨hTower, hdiag, hfixed, hradq, hordq, haccq, hrc⟩, ⟨hκ, hκanti, hnc⟩,
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
-      fun n => eventSlabsDerivative_qcanSup_P6WR T.toChain _ _ _ W hshift hoffset F hTower n,
+      fun n => eventSlabsDerivative_qcanSup T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
-  have hP6 : LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-      (C2P6_C11GT6.{u} X2 Γ) :=
-    largerBallCanonicalLateSupply_of_core_C11GT2
+  have hP6 : LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
+      (C2P6.{u} X2 Γ) :=
+    largerBallCanonicalLateSupply_of_core
       (hP6p Cdist _ T (fun j => (hQ j).1) hSCRS F q hTower hdiag haccP6 hradB hordB)
-  have hcanP6 := historyCanonicalSupply_mono_C12X hcan (oldC1_le_C1P6_C11GT6.{u} X1 Γ)
-    (oldC2_le_C2P6_C11GT6.{u} X2 Γ)
-  have hS8 : LargerBallScalarLargeSupply_C11S F q.delta (diagonalAccuracy_C11S q.delta) :=
-    s8_of_smallVolFwd_C11GT6.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
+  have hcanP6 := historyCanonicalSupply_mono hcan (oldC1_le.{u} X1 Γ)
+    (oldC2_le.{u} X2 Γ)
+  have hS8 : LargerBallScalarLargeSupply F q.delta (diagonalAccuracy q.delta) :=
+    s8_of_smallVolFwd.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
       (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P hP3 hprof hfixed hradq hordq haccq hacc₀
       records hlinkS hδanti hρanti hcan hwide hwideF
       (fun A hA hw => hspinep T.toChain F q hTower hdiag haccsp hradB hordB A hA hw hP6)
-  have hStrong := strongCanonicalSupplyV2_mono_C12X (strongCanonicalSupplyV2_of_towerFull_C12X
+  have hStrong := strongCanonicalSupply_mono (strongCanonicalSupplyV2_of_towerFull_C12X
     (hfullp T.toChain F q hTower hdiag haccfull hradB hordB)) (C1ceil_le_C1P6_C11GT6.{u} X1 Γ)
     (C2ceil_le_C2P6_C11GT6.{u} X2 Γ)
   have hacc17 : ∀ n, T.toChain.accuracy n ≤ 1 / 8646 :=
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
-  have hS17 := compatibleCapsSupply_of_eventDelta_C12X records
-    (eventDelta_of_accuracy_C12X T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_C12X hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
-    C1P6_C11GT6.{u} X1 Γ, C2P6_C11GT6.{u} X2 Γ, hTower, rfl,
+  have hS17 := compatibleCapsSupply_of_eventDelta records
+    (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
+  exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
+    C1P6.{u} X1 Γ, C2P6.{u} X2 Γ, hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti, hcanP6, hnc, hδlim,
-    hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull_C12X F q⟩
+    hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
-theorem a12EnhancedFull_of_gaps_v6fwd_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12EnhancedFull_of_gaps_v6fwd (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -494,33 +497,33 @@ theorem a12EnhancedFull_of_gaps_v6fwd_C11GT6 (P : OrientedThreeStage.{u}) (g : P
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
+        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
+          (C2P6.{u} p6X2std.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
+        (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
+      (∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-        (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_gaps_v6fwd_gen_C11GT6 P g p6X1std_C11GT6.{u} p6X2std_C11GT6.{u} hspine hP6b
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      CanonicalLateCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
+        (C2P6.{u} p6X2std.{u} Γ)) :
+    A12EnhancedFullConclusion P g :=
+  a12EnhancedFull_of_gaps_v6fwd_gen P g p6X1std.{u} p6X2std.{u} hspine hP6b
 
-theorem hspineNrt_of_hspineOld_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hspineNrt_of_hspineOld (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -540,16 +543,16 @@ theorem hspineNrt_of_hspineOld_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-          (C2P6_C11GT6.{u} X2 Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A) :
+        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
+          (C2P6.{u} X2 Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) :
     ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      pB.modelAccuracy ≤ εsp Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
@@ -569,43 +572,43 @@ theorem hspineNrt_of_hspineOld_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-          (C2P6_C11GT6.{u} X2 Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A := by
+        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
+          (C2P6.{u} X2 Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A := by
   obtain ⟨εsp, hεsp, hp⟩ := hspine
   refine ⟨εsp, hεsp, fun S F q hT hd ha hr ho A hA hw hb => hp S F q hT hd ha hr ho A hA ?_ hb⟩
   obtain ⟨κ'', hκ'', T, hT, hK⟩ := hw
   refine ⟨κ'', hκ'', T, hT, fun n t p r hTt htr hcurv hvol hold => ?_⟩
   exact hK n t p r hTt htr hcurv hvol (hold t (by nlinarith [sq_nonneg r]) le_rfl)
 
-theorem hP6bPlus_of_hP6b_C11GT6 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem hP6bPlus_of_hP6b (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
+        (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
+      (∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      SameConstructionRetentionSupply_C11GT6 T →
+      SameConstructionRetentionSupply T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-        (C2P6_C11GT6.{u} X2 Γ)) :
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      CanonicalLateCore F Γ.epsilon (C1P6.{u} X1 Γ)
+        (C2P6.{u} X2 Γ)) :
     ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : BlockTower_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve),
-      (∀ j, BudgetCertificate_C11GT2 pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
+        (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
+      (∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j) (T.lookahead j)
         (T.request j)) →
-      SameConstructionRetentionSupplyPlus_C11GT6 T →
+      SameConstructionRetentionSupplyPlus T →
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius_C11E + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
-        (C2P6_C11GT6.{u} X2 Γ) := by
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
+      pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
+      CanonicalLateCore F Γ.epsilon (C1P6.{u} X1 Γ)
+        (C2P6.{u} X2 Γ) := by
   obtain ⟨εP6, hεP6, hp⟩ := hP6b
   exact ⟨εP6, hεP6, fun Cdist εReserve T hB hS F q hT hd ha hr ho =>
-    hp Cdist εReserve T hB (scrs_of_plus_C11GT6 hS) F q hT hd ha hr ho⟩
+    hp Cdist εReserve T hB (scrs_of_plus hS) F q hT hd ha hr ho⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

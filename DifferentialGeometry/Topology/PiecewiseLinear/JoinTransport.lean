@@ -88,7 +88,7 @@ theorem IsGlueIso.joinComplex [DecidableEq E] [DecidableEq E'] [DecidableEq F] [
     {L₁ : Geometry.SimplicialComplex ℝ F} {L₂ : Geometry.SimplicialComplex ℝ F'} {φ : E → E'}
     {φ' : E' → E} {ψ : F → F'} {ψ' : F' → F} (h₁ : IsGlueIso K₁ K₂ φ φ')
     (h₂ : IsGlueIso L₁ L₂ ψ ψ') :
-    IsGlueIso (joinComplex K₁ L₁) (joinComplex K₂ L₂) (joinVertexMap φ ψ)
+    IsGlueIso (PiecewiseLinear.joinComplex K₁ L₁) (PiecewiseLinear.joinComplex K₂ L₂) (joinVertexMap φ ψ)
       (joinVertexMap φ' ψ') where
   image₁ _ hs := image_joinVertexMap_mem_joinComplex h₁.image₁ h₂.image₁ hs
   image₂ _ ht := image_joinVertexMap_mem_joinComplex h₁.image₂ h₂.image₂ ht
@@ -104,7 +104,7 @@ theorem isGlueIso_id [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E) :
 
 theorem IsSubdivision.joinComplex_right [DecidableEq E] [DecidableEq F]
     {K : Geometry.SimplicialComplex ℝ E} {L' L : Geometry.SimplicialComplex ℝ F}
-    (h : IsSubdivision L' L) : IsSubdivision (joinComplex K L') (joinComplex K L) := by
+    (h : IsSubdivision L' L) : IsSubdivision (PiecewiseLinear.joinComplex K L') (PiecewiseLinear.joinComplex K L) := by
   refine ⟨by rw [joinComplex_space, joinComplex_space, h.space_eq], ?_⟩
   rintro t ⟨σ, τ', hσ, hτ', hne, rfl⟩
   rcases hτ' with rfl | hτ'
@@ -123,7 +123,7 @@ theorem IsSubdivision.joinComplex_right [DecidableEq E] [DecidableEq F]
 theorem IsSubdivision.joinComplex [DecidableEq E] [DecidableEq F]
     {K' K : Geometry.SimplicialComplex ℝ E} {L' L : Geometry.SimplicialComplex ℝ F}
     (hK : IsSubdivision K' K) (hL : IsSubdivision L' L) :
-    IsSubdivision (joinComplex K' L') (joinComplex K L) :=
+    IsSubdivision (PiecewiseLinear.joinComplex K' L') (PiecewiseLinear.joinComplex K L) :=
   (IsSubdivision.joinComplex_left K L' hK).trans (IsSubdivision.joinComplex_right hL)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

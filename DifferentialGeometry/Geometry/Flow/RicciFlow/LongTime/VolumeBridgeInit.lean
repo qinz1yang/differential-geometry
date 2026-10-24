@@ -7,6 +7,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +17,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem initial_volume_eq_S10 {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+theorem initial_volume_eq {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
     (A : InitialIdentification P g H) :
     riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) univ =
       riemannianVolumeMeasure ThreeModel P.Carrier g univ := by

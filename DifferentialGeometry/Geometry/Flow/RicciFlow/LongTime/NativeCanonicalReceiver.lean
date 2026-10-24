@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Analysis.Order.Monotone
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem canonical_strict_of_slabs_C11RD {K : RetainedCoreHistory.{u}} {ε C1s C2s qs : ℝ}
+theorem canonical_strict_of_slabs {K : RetainedCoreHistory.{u}} {ε C1s C2s qs : ℝ}
     (hev : ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qs (K.time j.succ))
     (hfin : ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
@@ -45,7 +46,7 @@ theorem canonical_strict_of_slabs_C11RD {K : RetainedCoreHistory.{u}} {ε C1s C2
     rw [ObservedHistory.stageMetric_castSucc_apply] at hx ⊢
     exact hev i x t ⟨hbirth, hdom.2⟩ hx
 
-theorem canonical_native_overlap_C11RD {A : ObservedHistory.{u}} {K : RetainedCoreHistory.{u}}
+theorem canonical_native_overlap {A : ObservedHistory.{u}} {K : RetainedCoreHistory.{u}}
     {tA : Icc (0 : ℝ) A.horizon} {tK : Icc (0 : ℝ) K.horizon}
     (hstage : A.stageAt tA = K.toHistory.stageAt tK)
     (hmetric : HEq (A.stageMetric (A.activeStage tA) tA)
@@ -74,7 +75,7 @@ theorem canonical_native_overlap_C11RD {A : ObservedHistory.{u}} {K : RetainedCo
   have hZeroAll : Qzero ≤ Qall := by
     rw [hQall]
     exact le_max_right _ _
-  refine canonical_of_overlap_C11RD hstage hmetric ?_
+  refine canonical_of_overlap hstage hmetric ?_
   intro xK hxK
   by_cases hbirth : K.time (K.toHistory.activeStage tK) = (tK : ℝ)
   · have hmetricBirth :
@@ -104,7 +105,7 @@ theorem canonical_native_overlap_C11RD {A : ObservedHistory.{u}} {K : RetainedCo
     exact ⟨WK.enlargeConstants (le_max_left _ _) (le_max_left _ _),
       hWK.enlarge_constants (le_max_left _ _) (le_max_left _ _)⟩
 
-theorem closed_of_native_overlap_C11RD (J K : RetainedCoreHistory.{u}) (b : ℝ)
+theorem closed_of_native_overlap (J K : RetainedCoreHistory.{u}) (b : ℝ)
     {ε C1s C2s Cbirth Cgrad qs Qbirth Qzero Qall : ℝ} (hqs : qs ≤ Qbirth)
     (hQall : Qall = max Qbirth Qzero)
     (hzero : ∀ y : (K.stage 0).Carrier, metricScalarAt (K.initialMetric 0) y < Qzero)
@@ -138,10 +139,10 @@ theorem closed_of_native_overlap_C11RD (J K : RetainedCoreHistory.{u}) (b : ℝ)
             W.capTubeHasNeckChart ε := by
   intro T hT t hbt
   obtain ⟨tK, htop, hstage, hmetric⟩ := hshift T hT t hbt
-  exact canonical_native_overlap_C11RD hstage hmetric hqs hQall hzero (hBirth tK htop)
+  exact canonical_native_overlap hstage hmetric hqs hQall hzero (hBirth tK htop)
     (hStrict tK htop)
 
-theorem closed_of_native_slabs_C11RD (J K : RetainedCoreHistory.{u}) (b : ℝ)
+theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
     {ε C1s C2s Cbirth Cgrad qs Qbirth Qzero Qall : ℝ} (hqs : qs ≤ Qbirth)
     (hQall : Qall = max Qbirth Qzero)
     (hzero : ∀ y : (K.stage 0).Carrier, metricScalarAt (K.initialMetric 0) y < Qzero)
@@ -171,15 +172,15 @@ theorem closed_of_native_slabs_C11RD (J K : RetainedCoreHistory.{u}) (b : ℝ)
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε :=
-  closed_of_native_overlap_C11RD J K b hqs hQall hzero hBirth
-    (fun tK htop hbirth => canonical_strict_of_slabs_C11RD hev hfin tK htop hbirth) hshift
+  closed_of_native_overlap J K b hqs hQall hzero hBirth
+    (fun tK htop hbirth => canonical_strict_of_slabs hev hfin tK htop hbirth) hshift
 
-theorem threshold_of_antitone_C11RD {ρ : ℝ → ℝ} {Q r E : ℝ} (hE : 0 ≤ E)
+theorem threshold_of_antitone {ρ : ℝ → ℝ} {Q r E : ℝ} (hE : 0 ≤ E)
     (hanti : AntitoneOn ρ (Ici 0)) (hρpos : ∀ t : ℝ, 0 ≤ t → 0 < ρ t) (hρE : ρ E = r)
     (hQ : Q ≤ (r ^ 2)⁻¹) : ∀ t : ℝ, E ≤ t → Q ≤ (ρ t ^ 2)⁻¹ := by
   intro t ht
-  have h0 : 0 ≤ t := hE.trans ht
-  have hle : ρ t ≤ r := hρE ▸ hanti (mem_Ici.2 hE) (mem_Ici.2 h0) ht
-  exact hQ.trans (inv_anti₀ (pow_pos (hρpos t h0) 2) (pow_le_pow_left₀ (hρpos t h0).le hle 2))
+  have hQ' : Q ≤ (ρ E ^ 2)⁻¹ := by simpa [hρE] using hQ
+  exact hQ'.trans (DifferentialGeometry.Analysis.Order.monotoneOn_inv_sq_of_antitoneOn
+    hanti hρpos (mem_Ici.mpr hE) (mem_Ici.mpr (hE.trans ht)) ht)
 
 end DifferentialGeometry.RicciFlow.LongTime

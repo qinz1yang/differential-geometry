@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
 import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
 import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
 import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
+import Mathlib.Analysis.Convolution
 
 noncomputable section
 

@@ -15,7 +15,7 @@ import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenReflectionExtension
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.IteratedTower
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
@@ -29,10 +29,10 @@ import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 noncomputable section
 
@@ -55,7 +55,7 @@ private abbrev I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-theorem exists_weakly_convergent_subsequence_timeL2_H1ComplDirichlet
+theorem exists_weakly_convergent_subsequence_timeL2
     (q : SmoothRiemannianMetric (I_half n) M) {T C : ℝ}
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
     (hU : ∀ m, ‖U m‖ ≤ C) :

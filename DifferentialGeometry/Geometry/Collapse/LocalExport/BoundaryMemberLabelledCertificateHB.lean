@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,7 +32,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem labelledCertificate_of_packetLabels_HB (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
+theorem labelledCertificate_of_packetLabels (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (h : ∃ Et : BoundaryTori W S.packet.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
@@ -43,73 +43,6 @@ theorem labelledCertificate_of_packetLabels_HB (S : BoundarySupply K A β βd ε
   rw [← S.cusp_eq]
   exact h
 
-attribute [local instance] BoundaryStandingSequence_BSTD1.conn
-
-theorem member_separated_to_labelled_certificate_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
-    {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
-    (Sq : BoundaryStandingSequence_BSTD1 K A
-      (bdryThresholdsBA_BSTD2 K hK A hA EW.θ EW.νBA).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverXBA_BSTD2 EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputXBA_BSTD2 Sq m R)
-    {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
-    (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
-      EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
-      EW.early.γc EW.early.βc R.Lmax EW.early.τ EW.early.γ R.δlocal EW.early.εr EW.early.e
-      EW.early.T V EW.early.vs EW.early.ζ EW.early.Λz EW.θ (Sq.W m) (Sq.g m)
-      (boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
-    {Γ Sg eg Ξ c cw : Fin 3 → ℝ} {Kj : ℕ} {bcut bder κ cadj : ℝ}
-    (rr : RegisterRowReady_RNUM R.toBoundaryRegisterOver_BSTD1 (c 2))
-    {DP : BoundaryAugmentedDataPV3 Sup (actualSlotsV2_BAUGD Sup) Γ Sg eg}
-    (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-    (dec : BoundaryActualDecompositionV2b C.toChain)
-    (geom : BoundaryGeometricExports74V32 C.toChain dec)
-    (Q : ∀ k : Sup.ZeroIdx_BAUGC,
-      SelectedSmoothCore74.{0, 0} {q : (Sq.W m).pieceInterior ⊤ | Sup.zeroRadial_BIFc k q ≤ 2 / 5})
-    (hlift : ∀ zc : BoundaryZeroCuspExit74b C.toChain dec,
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
-    letI := Sq.conn m
-    ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
-      Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
-  labelledCertificate_of_packetLabels_HB Sup
-    (C.boundary_graphPresentation_of_actual_decomposition_V32_BCF04_OBD dec geom Q R.rd_pos
-      R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM rr.rd_mul
-      (memberPremise_RNUM hm) EW.θ_lt hlift)
-
-theorem member_output_to_labelled_certificate_HB {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
-    {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf)
-    (Sq : BoundaryStandingSequence_BSTD1 K A
-      (bdryThresholdsBA_BSTD2 K hK A hA EW.θ EW.νBA).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverXBA_BSTD2 EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputXBA_BSTD2 Sq m R)
-    {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
-    (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
-      EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
-      EW.early.γc EW.early.βc R.Lmax EW.early.τ EW.early.γ R.δlocal EW.early.εr EW.early.e
-      EW.early.T V EW.early.vs EW.early.ζ EW.early.Λz EW.θ (Sq.W m) (Sq.g m)
-      (boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
-    {Γ Sg eg Ξ c cw : Fin 3 → ℝ} {Kj : ℕ} {bcut bder κ cadj : ℝ}
-    (rr : RegisterRowReady_RNUM R.toBoundaryRegisterOver_BSTD1 (c 2))
-    (Q : ∀ k : Sup.ZeroIdx_BAUGC,
-      SelectedSmoothCore74.{0, 0} {q : (Sq.W m).pieceInterior ⊤ | Sup.zeroRadial_BIFc k q ≤ 2 / 5})
-    (hlift : ∀ (DP : BoundaryAugmentedDataPV3 Sup (actualSlotsV2_BAUGD Sup) Γ Sg eg)
-      (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-      (dec : BoundaryActualDecompositionV2b C.toChain) (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc)
-    (O : Sup.LabelledWholeProduct_BIF ∨
-      ∃ (DP : BoundaryAugmentedDataPV3 Sup (actualSlotsV2_BAUGD Sup) Γ Sg eg)
-        (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-        (dec : BoundaryActualDecompositionV2b C.toChain),
-        BoundaryGeometricExports74V32 C.toChain dec) :
-    letI := Sq.conn m
-    ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
-      Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = (Sq.B m).component i := by
-  rcases O with h | ⟨DP, C, dec, geom⟩
-  · exact labelledCertificate_of_product_HB Sup h
-  · exact member_separated_to_labelled_certificate_HB EW Sq R hm Sup rr C dec geom Q
-      (hlift DP C dec)
+attribute [local instance] BoundaryStandingSequence.conn
 
 end DifferentialGeometry.Geometry.Collapse

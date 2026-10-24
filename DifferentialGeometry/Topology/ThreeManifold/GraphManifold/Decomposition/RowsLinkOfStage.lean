@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {X : Type v} {Bs : Type w} [TopologicalSpace Bs] {W : CompactCarrier.{u}}
 
-def EdgeLinkU_LND74 (ψ : X ≃ W.Carrier) (P : EdgeBundle W) (q : X → Bs) (Hs : X → ℝ) (lvl : ℝ)
+def EdgeLinkU (ψ : X ≃ W.Carrier) (P : EdgeBundle W) (q : X → Bs) (Hs : X → ℝ) (lvl : ℝ)
     (baseOpen cb : Set Bs) (U edgeSet : Set X) : Prop :=
   ∃ ι : P.Base → Bs, Topology.IsEmbedding ι ∧ range ι = baseOpen ∧ ι '' P.cbase = cb ∧
     (P.source : Set W.Carrier) = ψ '' (U ∩ q ⁻¹' baseOpen) ∧
@@ -26,14 +26,14 @@ def EdgeLinkU_LND74 (ψ : X ≃ W.Carrier) (P : EdgeBundle W) (q : X → Bs) (Hs
     (∀ c, P.rim c = ψ '' (U ∩ {p | q p = ι c ∧ Hs p = lvl})) ∧
     P.edgePiece = ψ '' edgeSet
 
-structure StageIdentU_LND74 {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
+structure StageIdentU {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
     (ι : Q.Base → Bs) (U : Set X) : Prop where
   emb : Topology.IsEmbedding ι
   proj_eq : ∀ x : Q.parent, ι (Q.proj x) = q (ψ.symm x)
   parent_eq : (Q.parent : Set W.Carrier) = ψ '' U
 
-theorem stageSetU_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
-    {ι : Q.Base → Bs} {U : Set X} (h : StageIdentU_LND74 ψ Q q ι U) (S : Set Q.Base) :
+theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
+    {ι : Q.Base → Bs} {U : Set X} (h : StageIdentU ψ Q q ι U) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (U ∩ q ⁻¹' (ι '' S)) := by
   ext x
   constructor
@@ -57,10 +57,10 @@ theorem stageSetU_LND74 {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {
 section Edge
 
 variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A} {Rw : FC39RowsV2 W E} {q : X → Bs} {ι : A.edge.Base → Bs}
+  {D : StageCutChoice74 A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ} {U : Set X}
 
-theorem edgeSetWU_of_stage_LND74 (hid : StageIdentU_LND74 ψ A.edge.toStageProj74 q ι U)
+theorem edgeSetWU_of_stage (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x)) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) : D.edgeSet = ψ '' (U ∩ (q ⁻¹' Cc ∩ {p | Hs p ≤ lvl})) := by
   ext x
@@ -96,8 +96,8 @@ theorem edgeSetWU_of_stage_LND74 (hid : StageIdentU_LND74 ψ A.edge.toStageProj7
       rw [h3, hlvl]
       exact hh
 
-theorem edgeLevelSetU_LND74 (L : EdgeLink74 A D Rw)
-    (hid : StageIdentU_LND74 ψ A.edge.toStageProj74 q ι U)
+theorem edgeLevelSetU (L : EdgeLink74 A D Rw)
+    (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl) :
     ∃ ι' : Rw.edge.Base → Bs, Topology.IsEmbedding ι' ∧ range ι' = Vc ∧
@@ -120,7 +120,7 @@ theorem edgeLevelSetU_LND74 (L : EdgeLink74 A D Rw)
     · rintro ⟨z, hz, rfl⟩
       exact ⟨e.symm ⟨z, hz⟩, by simp⟩
   have hsrcX : (Rw.edge.source : Set W.Carrier) = ψ '' (U ∩ q ⁻¹' Vc) := by
-    rw [hsrc, ← hV, ← stageSetU_LND74 hid]
+    rw [hsrc, ← hV, ← stageSetU hid]
     ext x
     exact A.edge.mem_restrictParent
   have h5 : ∀ x : Rw.edge.source,
@@ -157,14 +157,14 @@ theorem edgeLevelSetU_LND74 (L : EdgeLink74 A D Rw)
     simp only [Equiv.symm_apply_apply] at hx5
     exact ⟨⟨ψ p, hmem⟩, ⟨by rw [hx5.1]; exact hP, by rw [hx5.2]; exact hφ⟩, rfl⟩
 
-theorem edgeLinkU_of_stage_LND74 (L : EdgeLink74 A D Rw)
-    (hid : StageIdentU_LND74 ψ A.edge.toStageProj74 q ι U)
+theorem edgeLinkU_of_stage (L : EdgeLink74 A D Rw)
+    (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) (hCV : Cc ⊆ Vc) {edgeSetc : Set X}
     (hE : edgeSetc = U ∩ (q ⁻¹' Cc ∩ {p | Hs p ≤ lvl})) :
-    EdgeLinkU_LND74 ψ Rw.edge q Hs lvl Vc Cc U edgeSetc := by
-  obtain ⟨ι', hemb, hrange, hcb, hsrc, h5, hlv, hgen⟩ := edgeLevelSetU_LND74 L hid hH hV hlvl
+    EdgeLinkU ψ Rw.edge q Hs lvl Vc Cc U edgeSetc := by
+  obtain ⟨ι', hemb, hrange, hcb, hsrc, h5, hlv, hgen⟩ := edgeLevelSetU L hid hH hV hlvl
   refine ⟨ι', hemb, hrange, hcb.trans hC, hsrc, h5, hlv, fun c => ?_, fun c => ?_, ?_⟩
   · have h := hgen (fun y => y = ι' c) (fun h => h ≤ lvl)
       (fun y hy => hrange ▸ hy ▸ mem_range_self c)
@@ -191,4 +191,4 @@ theorem edgeLinkU_of_stage_LND74 (L : EdgeLink74 A D Rw)
 
 end Edge
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

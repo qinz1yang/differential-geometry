@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Displacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Bernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
@@ -44,16 +45,16 @@ theorem curvatureSq_sub_le_arcLength (c : CurveMap M) (g : ℝ → SmoothRiemann
     rw [he, abs_mul, abs_of_pos hv]
     have hh := mul_le_mul_of_nonneg_left (hdf z hz) hv.le
     linarith only [hh]
-  have hh := DifferentialGeometry.Analysis.norm_sub_le_integral_norm_deriv_of_mem_Icc
-    hf.continuous.continuousOn (hf.differentiable (by simp)).differentiableOn
-    (hfd.continuous.norm.intervalIntegrable (μ := volume) p q) hx hy
-  have hm := intervalIntegral.integral_mono_on (hx.1.trans hx.2)
-    (hfd.continuous.norm.intervalIntegrable (μ := volume) p q)
-    ((show Continuous (fun z => 2 * Real.sqrt Λ * Real.sqrt N * c.speed g z t) from
-      continuous_const.mul hsp).intervalIntegrable (μ := volume) p q)
-    (fun z hz => by simpa only [Real.norm_eq_abs] using hbound z hz)
-  rw [intervalIntegral.integral_const_mul] at hm
-  simpa only [Real.norm_eq_abs, CurveMap.arcLength] using hh.trans hm
+  have hspi : IntervalIntegrable (fun z => c.speed g z t) volume p q :=
+    ContinuousOn.intervalIntegrable_of_Icc (hx.1.trans hx.2)
+      (hsp.continuousOn.mono (Set.subset_univ _))
+  have h := DifferentialGeometry.Analysis.abs_sub_le_mul_integral_of_abs_deriv_le_mul
+    (f := fun z => c.curvatureSq g z t) (v := fun z => c.speed g z t)
+    (a := p) (b := q) (C := 2 * Real.sqrt Λ * Real.sqrt N)
+    (hx.1.trans hx.2) hf.continuous.continuousOn (hf.differentiable (by simp)).differentiableOn
+    hspi (fun z _ => c.speed_nonneg g z t) (by positivity)
+    (fun z hz => hbound z (Ioo_subset_Icc_self hz)) hx hy
+  simpa only [CurveMap.arcLength] using h
 
 theorem exists_arcTotalCurvature_ge_of_curvatureSq_bounds
     (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -64,30 +65,28 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_bounds
     (hderiv : ∀ z ∈ Icc p q, c.normSq g (c.Ds g (c.curvatureVector g)) z t ≤ N)
     (hpeak : κ ^ 2 + 2 * Real.sqrt Λ * Real.sqrt N * ell ≤ c.curvatureSq g p t) :
     ∃ v ∈ Icc p q, c.arcLength g p v t = ell ∧ κ * ell ≤ c.arcTotalCurvature g p v t := by
-  have hsp := (c.speed_contDiff g J hc hi t ht).continuous
-  have himage : ell ∈ (fun v => c.arcLength g p v t) '' Icc p q := by
-    apply intermediate_value_Icc hpq (intervalIntegral.differentiable_integral_of_continuous hsp).continuous.continuousOn
-    exact ⟨by simpa only [CurveMap.arcLength, intervalIntegral.integral_same] using hell, hlen⟩
-  obtain ⟨v, hv, heq⟩ := himage
-  change c.arcLength g p v t = ell at heq
-  refine ⟨v, hv, heq, ?_⟩
-  have hsub : Icc p v ⊆ Icc p q := Icc_subset_Icc le_rfl hv.2
-  have hk (z : ℝ) (hz : z ∈ Icc p v) : κ ≤ c.curvature g z t := by
-    have hh := c.curvatureSq_sub_le_arcLength g hc hi ht hz ⟨le_rfl, hv.1⟩
-      (fun w hw => hcurv w (hsub hw)) (fun w hw => hderiv w (hsub hw))
-    rw [heq] at hh
-    have hlow : κ ^ 2 ≤ c.curvatureSq g z t := by
-      linarith only [(abs_le.mp hh).1, hpeak]
-    exact (Real.sqrt_sq hκ).symm.le.trans (Real.sqrt_le_sqrt hlow)
-  have hccont : Continuous (fun z => c.curvature g z t) :=
-    (c.curvatureSq_contDiff g J hc hi t ht).continuous.sqrt
-  have hm := intervalIntegral.integral_mono_on hv.1
-    ((show Continuous (fun z => κ * c.speed g z t) from continuous_const.mul hsp).intervalIntegrable (μ := volume) p v)
-    ((show Continuous (fun z => c.curvature g z t * c.speed g z t) from hccont.mul hsp).intervalIntegrable (μ := volume) p v)
-    (fun z hz => mul_le_mul_of_nonneg_right (hk z hz) (c.speed_nonneg g z t))
-  rw [intervalIntegral.integral_const_mul] at hm
-  change κ * c.arcLength g p v t ≤ c.arcTotalCurvature g p v t at hm
-  rwa [heq] at hm
+  have hlip : ∀ z ∈ Icc p q, c.curvatureSq g p t -
+      (2 * Real.sqrt Λ * Real.sqrt N) * ∫ w in p..z, c.speed g w t ≤
+      c.curvatureSq g z t := by
+    intro z hz
+    have hh := c.curvatureSq_sub_le_arcLength g hc hi ht (p := p) (q := z)
+      (x := p) (y := z) ⟨le_rfl, hz.1⟩ ⟨hz.1, le_rfl⟩
+      (fun w hw => hcurv w (Icc_subset_Icc le_rfl hz.2 hw))
+      (fun w hw => hderiv w (Icc_subset_Icc le_rfl hz.2 hw))
+    have hle := (abs_le.mp hh).2
+    rw [CurveMap.arcLength] at hle
+    linarith
+  obtain ⟨v, hv, hveq, hbound⟩ :=
+    DifferentialGeometry.Analysis.exists_integral_sqrt_mul_ge_of_lipschitz_of_peak
+      (f := fun z => c.curvatureSq g z t) (g := fun z => c.speed g z t)
+      hpq (by positivity) hκ hell
+      (c.curvatureSq_contDiff g J hc hi t ht).continuous.continuousOn
+      (c.speed_contDiff g J hc hi t ht).continuous.continuousOn
+      (fun z _ => c.speed_nonneg g z t) hlip
+      (by simpa only [CurveMap.arcLength] using hlen) hpeak
+  refine ⟨v, hv, ?_, ?_⟩
+  · simpa only [CurveMap.arcLength] using hveq
+  · simpa only [CurveMap.arcTotalCurvature, CurveMap.curvature] using hbound
 
 theorem exists_arcTotalCurvature_ge_of_curvatureSq_peak
     (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)

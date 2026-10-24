@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 open private capCore_diagonalSlab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore

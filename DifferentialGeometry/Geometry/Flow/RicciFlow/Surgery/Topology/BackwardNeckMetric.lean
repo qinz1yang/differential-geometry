@@ -13,6 +13,7 @@ import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
 import DifferentialGeometry.Geometry.Neck.Recentering
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

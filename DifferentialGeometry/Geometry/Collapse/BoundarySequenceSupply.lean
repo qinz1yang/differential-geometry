@@ -16,19 +16,19 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-structure BoundaryAnalyticSupplyV3_BQ3 (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEarlyData)
+structure BoundaryAnalyticSupply (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEarlyData)
     (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
     (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1)))
     where
-  models : ∀ n, BoundaryModelV2_BQ3 (W n) (g n) (B n)
+  models : ∀ n, BoundaryCuspModel (W n) (g n) (B n)
   thresholds : BoundaryThresholdsV2 D
   valid : PartialBoundaryThresholdValidityV3_BQ2 K D thresholds
-  outputs : BoundaryProducerOutputs_BQ2 D
+  outputs : BoundaryProducerOutputs D
   family : @PartialBoundaryFamilyAtSeqV3_BQ2 K A D (fun n => (models n).W₀)
     (fun n => (models n).connected₀) (fun n => (models n).g₀) (fun n => (models n).B₀) thresholds
     outputs
 
-def BoundarySupplyV3_BQ3 (K : ℕ) (A : ℝ → ℝ) : Prop :=
+def boundarySupply (K : ℕ) (A : ℝ → ℝ) : Prop :=
   ∃ D : BoundaryEarlyData,
     ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -36,25 +36,15 @@ def BoundarySupplyV3_BQ3 (K : ℕ) (A : ℝ → ℝ) : Prop :=
         (boundaryCounterexampleRatio D.δStar (n + 1))),
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
         curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1))) →
-      Nonempty (BoundaryAnalyticSupplyV3_BQ3 K A D W g B)
+      Nonempty (BoundaryAnalyticSupply K A D W g B)
 
-theorem boundarySupplyV3_holds_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
-    BoundarySupplyV3_BQ3.{u} K A := by
-  obtain ⟨δ, hδ, h⟩ := exists_sourced_boundary_sequence_supply_BQ3 K hK A hA
-  refine ⟨boundaryEarlyDataSrc_BQ2 K δ hδ, fun W _ g B hs => ?_⟩
-  obtain ⟨M, hM⟩ := exists_boundaryModelsV2_standing_BQ3 K A _ W g B hs
-  have : ∀ n, ConnectedSpace (M n).W₀.Carrier := fun n => (M n).connected₀
-  obtain ⟨P, T, hv, hF⟩ := h (fun n => (M n).W₀) (fun n => (M n).g₀) (fun n => (M n).B₀) hM
-  exact ⟨{ models := M, thresholds := T, valid := hv, outputs := P, family := hF }⟩
-
-namespace BoundaryAnalyticSupplyV3_BQ3
+namespace BoundaryAnalyticSupply
 
 variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {W : ℕ → CompactCarrier.{u}}
   {g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier}
   {B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1))}
 
-theorem standing_models_BQ3 (S : BoundaryAnalyticSupplyV3_BQ3 K A D W g B)
+theorem standing_models (S : BoundaryAnalyticSupply K A D W g B)
     (hs : ∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
       curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1)))
     (n : ℕ) :
@@ -65,13 +55,13 @@ theorem standing_models_BQ3 (S : BoundaryAnalyticSupplyV3_BQ3 K A D W g B)
   ⟨BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr (hs n).1,
     BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr (hs n).2⟩
 
-theorem exists_packet_rest_BQ3 (S : BoundaryAnalyticSupplyV3_BQ3 K A D W g B)
+theorem exists_packet_rest (S : BoundaryAnalyticSupply K A D W g B)
     (R : BoundaryRegisterV2 D S.thresholds) :
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       letI := (S.models n).connected₀
       ∃ Pk : BoundaryExportPacket (S.models n).W₀ (S.models n).g₀ K A
           (boundaryCounterexampleRatio D.δStar (n + 1))
-          (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+          (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
             R.cuspQuality),
         Pk.cusp = (S.models n).B₀ ∧
         BoundaryPacketRestBFR_BQ2 (S.models n).W₀ (S.models n).g₀ K A
@@ -91,8 +81,8 @@ theorem exists_packet_rest_BQ3 (S : BoundaryAnalyticSupplyV3_BQ3 K A D W g B)
   obtain ⟨-, -, -, -, -, -, -, -, hn⟩ := S.family R
   refine ⟨R.tail, le_rfl, fun n hN => ?_⟩
   have : ConnectedSpace (S.models n).W₀.Carrier := (S.models n).connected₀
-  exact boundaryPacketsOutBFR_iff_rest_BQ2.mp (hn n hN)
+  exact boundaryPacketsOutBFR_iff_rest.mp (hn n hN)
 
-end BoundaryAnalyticSupplyV3_BQ3
+end BoundaryAnalyticSupply
 
 end DifferentialGeometry.Geometry.Collapse

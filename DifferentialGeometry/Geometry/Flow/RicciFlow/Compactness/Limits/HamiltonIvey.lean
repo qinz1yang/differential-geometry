@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Parabo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -12,11 +13,11 @@ universe u uE uH
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter Topology
+open Bundle Filter _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

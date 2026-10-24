@@ -18,7 +18,7 @@ section Cutoff
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem exists_smooth_cutoff_extension_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
+theorem exists_smooth_cutoff_extension {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ (f : E → F) (χ : E → ℝ), ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧
       (∃ W : Set E, IsOpen W ∧ K ⊆ W ∧ ∀ x ∈ W, f x = g x) ∧ (∀ x, x ∉ U → f x = 0) ∧
@@ -58,28 +58,28 @@ section Main
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem tendstoUniformly_gaussMollify_seq_F3B1 {h : E → F} (hc : Continuous h)
+theorem tendstoUniformly_gaussMollify_seq {h : E → F} (hc : Continuous h)
     (hs : HasCompactSupport h) :
     TendstoUniformly (fun n : ℕ => gaussMollifyF3B1 (1 / ((n : ℝ) + 1)) h) h atTop := by
   have hδ : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] (0 : ℝ)) :=
     tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
       Eventually.of_forall fun n => Set.mem_Ioi.2 (by positivity)⟩
-  have h := tendstoUniformly_gaussMollify_F3B1 hc hs
+  have h := tendstoUniformly_gaussMollify hc hs
   rw [Metric.tendstoUniformly_iff] at h ⊢
   exact fun ε hε => hδ.eventually (h ε hε)
 
-theorem functional_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hf : Continuous f)
+theorem functional_gaussMollify (δ : ℝ) {f : E → F} (hf : Continuous f)
     (hs : HasCompactSupport f) (L : F →L[ℝ] ℝ) (hL : ∀ y, L (f y) = 0) (x : E) :
     L (gaussMollifyF3B1 δ f x) = 0 := by
   obtain ⟨B, hB⟩ := hs.exists_bound_of_continuous hf
   have hint : Integrable (fun w : E => gaussProfileF3B1 w • f (x - δ • w)) :=
-    integrable_gaussProfile_smul_F3B1
+    integrable_gaussProfile_smul
       (hf.comp (continuous_const.sub (continuous_const.smul continuous_id))) fun w => hB _
   unfold gaussMollifyF3B1
   rw [← L.integral_comp_comm hint]
   simp [hL]
 
-theorem exists_analytic_approx_on_compact_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
+theorem exists_analytic_approx_on_compact {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ gn : ℕ → E → F, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧
       TendstoUniformlyOn gn g atTop K ∧
@@ -87,29 +87,29 @@ theorem exists_analytic_approx_on_compact_F3B1 {U : Set E} (hU : IsOpen U) {K : 
         (iteratedFDeriv ℝ k g) atTop K) ∧
       ∀ L : F →L[ℝ] ℝ, (∀ x ∈ U, L (g x) = 0) → ∀ n x, L (gn n x) = 0 := by
   obtain ⟨f, χ, hfd, hfs, ⟨W, hWo, hKW, hfW⟩, hf0, hfχ⟩ :=
-    exists_smooth_cutoff_extension_F3B1 hU hK hKU hg
+    exists_smooth_cutoff_extension hU hK hKU hg
   have hfc : Continuous f := hfd.continuous
   refine ⟨fun n => gaussMollifyF3B1 (1 / ((n : ℝ) + 1)) f, fun n => ?_, ?_, fun k => ?_,
     fun L hL n x => ?_⟩
-  · exact analyticOnNhd_gaussMollify_F3B1 (by positivity) hfc hfs
-  · refine ((tendstoUniformly_gaussMollify_seq_F3B1 hfc hfs).tendstoUniformlyOn
+  · exact analyticOnNhd_gaussMollify (by positivity) hfc hfs
+  · refine ((tendstoUniformly_gaussMollify_seq hfc hfs).tendstoUniformlyOn
       (s := K)).congr_right fun x hx => (hfW x (hKW hx))
-  · have h0 := (tendstoUniformly_iteratedFDeriv_gaussMollify_seq_F3B1 hfd hfs k).tendstoUniformlyOn
+  · have h0 := (tendstoUniformly_iteratedFDeriv_gaussMollify_seq hfd hfs k).tendstoUniformlyOn
       (s := K)
     refine h0.congr_right fun x hx => ?_
     have hev : f =ᶠ[𝓝 x] g := Filter.eventuallyEq_of_mem (hWo.mem_nhds (hKW hx)) hfW
     exact ((hev.iteratedFDeriv ℝ k).self_of_nhds)
-  · refine functional_gaussMollify_F3B1 _ hfc hfs L (fun y => ?_) x
+  · refine functional_gaussMollify _ hfc hfs L (fun y => ?_) x
     by_cases hy : y ∈ U
     · rw [hfχ y, map_smul, hL y hy, smul_zero]
     · rw [hf0 y hy, map_zero]
 
-theorem exists_analytic_approx_eps_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
+theorem exists_analytic_approx_eps {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → F} (hg : ContDiffOn ℝ ∞ g U) (ε : ℝ)
     (hε : 0 < ε) (k : ℕ) :
     ∃ g' : E → F, AnalyticOnNhd ℝ g' univ ∧
       ∀ j ≤ k, ∀ x ∈ K, ‖iteratedFDeriv ℝ j g' x - iteratedFDeriv ℝ j g x‖ < ε := by
-  obtain ⟨gn, hga, -, hgk, -⟩ := exists_analytic_approx_on_compact_F3B1 hU hK hKU hg
+  obtain ⟨gn, hga, -, hgk, -⟩ := exists_analytic_approx_on_compact hU hK hKU hg
   have h : ∀ j ∈ Finset.range (k + 1), ∀ᶠ n in atTop, ∀ x ∈ K,
       dist (iteratedFDeriv ℝ j g x) (iteratedFDeriv ℝ j (gn n) x) < ε :=
     fun j _ => (Metric.tendstoUniformlyOn_iff.1 (hgk j)) ε hε
@@ -118,14 +118,14 @@ theorem exists_analytic_approx_eps_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
   have := hn j (Finset.mem_range.2 (Nat.lt_succ_of_le hj)) x hx
   rwa [dist_comm, dist_eq_norm] at this
 
-theorem exists_analytic_approx_of_contDiff_F3B1 {K : Set E} (hK : IsCompact K) {g : E → F}
+theorem exists_analytic_approx_of_contDiff {K : Set E} (hK : IsCompact K) {g : E → F}
     (hg : ContDiff ℝ ∞ g) :
     ∃ gn : ℕ → E → F, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧
       TendstoUniformlyOn gn g atTop K ∧
       (∀ k : ℕ, TendstoUniformlyOn (fun n => iteratedFDeriv ℝ k (gn n))
         (iteratedFDeriv ℝ k g) atTop K) ∧
       ∀ L : F →L[ℝ] ℝ, (∀ x, L (g x) = 0) → ∀ n x, L (gn n x) = 0 := by
-  obtain ⟨gn, h1, h2, h3, h4⟩ := exists_analytic_approx_on_compact_F3B1 isOpen_univ hK
+  obtain ⟨gn, h1, h2, h3, h4⟩ := exists_analytic_approx_on_compact isOpen_univ hK
     (subset_univ K) hg.contDiffOn
   exact ⟨gn, h1, h2, h3, fun L hL => h4 L fun x _ => hL x⟩
 
@@ -135,7 +135,7 @@ section PosBound
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem exists_pos_lower_bound_F3B1 {K : Set E} (hK : IsCompact K)
+theorem exists_pos_lower_bound {K : Set E} (hK : IsCompact K)
     {g : E → E →L[ℝ] E →L[ℝ] ℝ} (hg : ContinuousOn g K)
     (hpos : ∀ x ∈ K, ∀ v : E, v ≠ 0 → 0 < g x v v) :
     ∃ c : ℝ, 0 < c ∧ ∀ x ∈ K, ∀ v : E, c * ‖v‖ ^ 2 ≤ g x v v := by
@@ -182,7 +182,7 @@ section Bilinear
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-theorem exists_analytic_approx_bilinear_F3B1 {U : Set E} (hU : IsOpen U) {K : Set E}
+theorem exists_analytic_approx_bilinear {U : Set E} (hU : IsOpen U) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) {g : E → E →L[ℝ] E →L[ℝ] ℝ} (hg : ContDiffOn ℝ ∞ g U) :
     ∃ gn : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ, (∀ n, AnalyticOnNhd ℝ (gn n) univ) ∧
       (∀ k : ℕ, TendstoUniformlyOn (fun n => iteratedFDeriv ℝ k (gn n))
@@ -190,14 +190,14 @@ theorem exists_analytic_approx_bilinear_F3B1 {U : Set E} (hU : IsOpen U) {K : Se
       ((∀ x ∈ U, ∀ v w : E, g x v w = g x w v) → ∀ n x (v w : E), gn n x v w = gn n x w v) ∧
       ((∀ x ∈ K, ∀ v : E, v ≠ 0 → 0 < g x v v) →
         ∀ᶠ n in atTop, ∀ x ∈ K, ∀ v : E, v ≠ 0 → 0 < gn n x v v) := by
-  obtain ⟨gn, hga, hC0, hCk, hL⟩ := exists_analytic_approx_on_compact_F3B1 hU hK hKU hg
+  obtain ⟨gn, hga, hC0, hCk, hL⟩ := exists_analytic_approx_on_compact hU hK hKU hg
   refine ⟨gn, hga, hCk, fun hsymm n x v w => ?_, fun hpos => ?_⟩
   · let ev : E → E → (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ := fun a b =>
       (ContinuousLinearMap.apply ℝ ℝ b).comp (ContinuousLinearMap.apply ℝ (E →L[ℝ] ℝ) a)
     have h := hL (ev v w - ev w v) (fun y hy => by
       simp [ev, hsymm y hy v w]) n x
     simpa [ev, sub_eq_zero] using h
-  · obtain ⟨c, hc, hcb⟩ := exists_pos_lower_bound_F3B1 hK (hg.continuousOn.mono hKU) hpos
+  · obtain ⟨c, hc, hcb⟩ := exists_pos_lower_bound hK (hg.continuousOn.mono hKU) hpos
     filter_upwards [(Metric.tendstoUniformlyOn_iff.1 hC0) c hc] with n hn x hx v hv
     have hd : ‖gn n x - g x‖ < c := by
       have := hn x hx

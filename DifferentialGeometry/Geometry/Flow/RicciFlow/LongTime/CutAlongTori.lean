@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCollar
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,33 +11,33 @@ open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-structure CollaredTorusFamily_C2a (N : Type*) [TopologicalSpace N]
+structure CollaredTorusFamily (N : Type*) [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] where
   count : ℕ
   collar : Fin count → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) N ∞
   source_eq : ∀ i, (collar i).source = signedCollarSource
   disjoint : Pairwise fun i j => Disjoint (collar i).target (collar j).target
 
-namespace CollaredTorusFamily_C2a
+namespace CollaredTorusFamily
 
 def empty (N : Type*) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] :
-    CollaredTorusFamily_C2a N where
+    CollaredTorusFamily N where
   count := 0
   collar := fun i => i.elim0
   source_eq := fun i => i.elim0
   disjoint := fun i => i.elim0
 
 def ofLevel {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) {S : ℝ}
-    (hS : 2 ≤ S) : CollaredTorusFamily_C2a H.Carrier where
+    (hS : 2 ≤ S) : CollaredTorusFamily H.Carrier where
   count := T.count
-  collar := levelSignedCollar_C2a T S
-  source_eq := levelSignedCollar_source_C2a T hS
-  disjoint := fun _ _ hij => levelSignedCollar_disjoint_C2a T hij
+  collar := levelSignedCollar T S
+  source_eq := levelSignedCollar_source T hS
+  disjoint := fun _ _ hij => levelSignedCollar_disjoint T hij
 
-end CollaredTorusFamily_C2a
+end CollaredTorusFamily
 
-theorem cutAlongTori_empty_C2a (M : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CollaredTorusFamily_C2a M.Carrier) (h0 : F.count = 0) :
+theorem cutAlongTori_empty (M : ConnectedClosedOrientedManifold.{u} 3)
+    (F : CollaredTorusFamily M.Carrier) (h0 : F.count = 0) :
     ∃ (D : DifferentialGeometry.Topology.TorusDecomposition M) (e : Fin F.count ≃ Fin D.boundary.count),
       (∀ i (t : Torus), D.reconstructionAtlas.torusInPrime D.reconstruction (e i) t =
         F.collar i (t, 0)) ∧
@@ -46,7 +47,7 @@ theorem cutAlongTori_empty_C2a (M : ConnectedClosedOrientedManifold.{u} 3)
       fun i => i.elim0⟩,
     fun i => absurd i.2 (by omega), rfl⟩
 
-structure TruncatedCutData_IF4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure TruncatedCutData {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : DifferentialGeometry.RicciFlow.LongTime.PersistentHyperbolicCores F K)
     (t : ℝ) where
   base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i)
@@ -55,41 +56,41 @@ structure TruncatedCutData_IF4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   deep_domain : ∀ i (q : Fin (base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ level + 200 →
     (base i).cuspMap q p ∈ (cores.domain i t : Set (cores.model i).Carrier)
 
-namespace TruncatedCutData_IF4
+namespace TruncatedCutData
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : DifferentialGeometry.RicciFlow.LongTime.PersistentHyperbolicCores F K} {t : ℝ}
 
-def truncation (D : TruncatedCutData_IF4 cores t) (i : Fin cores.count) :
+def truncation (D : TruncatedCutData cores t) (i : Fin cores.count) :
     HyperbolicTruncation (cores.model i) :=
-  truncationAtLevel_C1 (D.base i) D.two_le
+  truncationAtLevel (D.base i) D.two_le
 
 def ofNoCusps (base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i))
-    (h0 : ∀ i, (base i).count = 0) : TruncatedCutData_IF4 cores t where
+    (h0 : ∀ i, (base i).count = 0) : TruncatedCutData cores t where
   base := base
   level := 2
   two_le := le_rfl
   deep_domain := fun i q => absurd q.2 (by have := h0 i; omega)
 
-def ofEmpty (h : cores.count = 0) : TruncatedCutData_IF4 cores t :=
+def ofEmpty (h : cores.count = 0) : TruncatedCutData cores t :=
   ofNoCusps (fun i => absurd i.2 (by omega)) (fun i => absurd i.2 (by omega))
 
-theorem truncation_count (D : TruncatedCutData_IF4 cores t) (i : Fin cores.count) :
+theorem truncation_count (D : TruncatedCutData cores t) (i : Fin cores.count) :
     (D.truncation i).count = (D.base i).count := rfl
 
-def collar (D : TruncatedCutData_IF4 cores t) (i : Fin cores.count) (q : Fin (D.base i).count) :=
-  levelSignedCollar_C2a (D.base i) D.level q
+def collar (D : TruncatedCutData cores t) (i : Fin cores.count) (q : Fin (D.base i).count) :=
+  levelSignedCollar (D.base i) D.level q
 
-theorem collar_target_subset_domain (D : TruncatedCutData_IF4 cores t) (i : Fin cores.count)
+theorem collar_target_subset_domain (D : TruncatedCutData cores t) (i : Fin cores.count)
     (q : Fin (D.base i).count) :
     (D.collar i q).target ⊆ (cores.domain i t : Set (cores.model i).Carrier) := by
   intro y hy
-  obtain ⟨p, hp, rfl⟩ := levelSignedCollar_height_C2a (D.base i) D.two_le q hy
+  obtain ⟨p, hp, rfl⟩ := levelSignedCollar_height (D.base i) D.two_le q hy
   exact D.deep_domain i q p (by linarith)
 
-def modelFamily (D : TruncatedCutData_IF4 cores t) (i : Fin cores.count) :
-    CollaredTorusFamily_C2a (cores.model i).Carrier :=
-  CollaredTorusFamily_C2a.ofLevel (D.base i) D.two_le
+def modelFamily (D : TruncatedCutData cores t) (i : Fin cores.count) :
+    CollaredTorusFamily (cores.model i).Carrier :=
+  CollaredTorusFamily.ofLevel (D.base i) D.two_le
 
-end TruncatedCutData_IF4
+end TruncatedCutData
 
 end DifferentialGeometry.RicciFlow.LongTime

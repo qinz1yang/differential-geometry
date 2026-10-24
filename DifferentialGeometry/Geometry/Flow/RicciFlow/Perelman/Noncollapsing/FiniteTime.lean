@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Set
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -69,7 +69,7 @@ theorem no_local_collapsing
     calc
       mu Set.univ ≤ riemannianVolumeMeasure (I := I) (M := M)
           (S.base.metric (time : ℝ)) Set.univ := by
-        simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using
+        simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
           hmeasure Set.univ
       _ = B.volume := by
         simp only [FlowMetricBall.volume, volumeMeasureOn_eq_metric,

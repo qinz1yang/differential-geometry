@@ -214,7 +214,7 @@ theorem ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
     (cov : CovariantDerivative I F₂ V₂)
     [ContMDiffCovariantDerivative cov ∞] :
     ContMDiffCovariantDerivative
-      (pullbackFiberwiseLinearEquiv φ (hφ.of_le (by norm_num)) cov) ∞ where
+      (CovariantDerivative.pullbackFiberwiseLinearEquiv φ (hφ.of_le (by norm_num)) cov) ∞ where
   contMDiff := by
     constructor
     intro σ hσ

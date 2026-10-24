@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Reg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -51,7 +52,7 @@ private theorem inner_symm_O77
   rw [hd v, hd w] at hh
   exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
 
-theorem exists_smaller_ball_O77 (g : SmoothRiemannianMetric I M) (c z : M) {ρ : ℝ}
+theorem exists_smaller_ball (g : SmoothRiemannianMetric I M) (c z : M) {ρ : ℝ}
     (hz : z ∈ riemannianBallOf g c ρ) :
     ∃ ρ' : ℝ, 0 < ρ' ∧ ρ' < ρ ∧ z ∈ riemannianBallOf g c ρ' := by
   obtain ⟨ρ', hρ'0, hzρ', hρ'ρ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hz
@@ -67,11 +68,11 @@ theorem closedBall_subset_ball_O77 (g : SmoothRiemannianMetric I M) (c : M) {R r
 
 end helper
 
-theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
+theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     (E : MetricCutCapEvent P Q s₀ s₁) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) {r : ℝ}
     (hball : riemannianBallOf E.outputMetric q r ⊆ interior (range E.oldOutput)) :
-    RegEvent_O77 E p q r := by
+    RegEvent E p q r := by
   have hcross0 := hcross
   obtain ⟨z, -, hzp, -⟩ := hcross0
   set p' : E.incoming.terminalRegularOpen := E.oldTerminal z
@@ -117,7 +118,7 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
     have h2 : F (F.symm y) = y := F.right_inv' hy
     exact (congrArg (fun w => E.RegularCrossing (F.symm y).val w) h2).mp hc
   refine ⟨p', hp'val, hball, fun ρ hρ hρr => ⟨fun w hw => ?_, fun y hy => ?_⟩, fun ρ hρ0 hρr => ?_⟩
-  · obtain ⟨ρ', hρ'0, hρ'ρ, hwρ'⟩ := exists_smaller_ball_O77 E.terminal.metric p' w hw
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hwρ'⟩ := exists_smaller_ball E.terminal.metric p' w hw
     rw [← himage ρ' hρ'0 (hρ'ρ.trans_le hρr)] at hwρ'
     obtain ⟨y, hy, rfl⟩ := hwρ'
     have hyt : y ∈ F.target :=
@@ -125,7 +126,7 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
     have hws : F.symm y ∈ F.source := F.map_target hyt
     rw [hsource] at hws
     exact ⟨hws, y, riemannianBallOf_mono E.outputMetric q hρ'ρ.le hy, hcrossF y hyt⟩
-  · obtain ⟨ρ', hρ'0, hρ'ρ, hyρ'⟩ := exists_smaller_ball_O77 E.outputMetric q y hy
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hyρ'⟩ := exists_smaller_ball E.outputMetric q y hy
     have hyt : y ∈ F.target :=
       htarget (riemannianBallOf_mono E.outputMetric q (hρ'ρ.trans_le hρr).le hyρ')
     have hmem : F.symm y ∈ riemannianBallOf E.terminal.metric p' ρ' := by
@@ -138,7 +139,7 @@ theorem regEvent_of_outgoing_O77 {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ
     exact E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p' q hc' hρ0 hρR
       ((closedBall_subset_ball_O77 E.outputMetric q hRr hr).trans hball)
 
-theorem reg_of_outgoing_O77 (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
+theorem reg_of_outgoing (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
     {x : (N.stageAt u).Carrier}
     (X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x)
     {r : ℝ}
@@ -155,24 +156,24 @@ theorem reg_of_outgoing_O77 (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.hor
       riemannianBallOf (N.event i).outputMetric
           (X.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) r ⊆
         interior (range (N.event i).oldOutput)) :
-    Reg_O77 N hau X r :=
+    Reg N hau X r :=
   ⟨hsec, hfin, fun i hf hl =>
-    regEvent_of_outgoing_O77 (N.event i) (X.crossing i hf hl) (hout i hf hl)⟩
+    regEvent_of_outgoing (N.event i) (X.crossing i hf hl) (hout i hf hl)⟩
 
-theorem reg_outgoing_O77 {N : ObservedHistory.{u}} {a u : Icc (0 : ℝ) N.horizon} {hau : a ≤ u}
+theorem reg_outgoing {N : ObservedHistory.{u}} {a u : Icc (0 : ℝ) N.horizon} {hau : a ≤ u}
     {x : (N.stageAt u).Carrier}
     {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
-    {r : ℝ} (h : Reg_O77 N hau X r) {ρ : ℝ} (hρ : ρ ≤ r) :
+    {r : ℝ} (h : Reg N hau X r) {ρ : ℝ} (hρ : ρ ≤ r) :
     ∀ (i : Fin N.eventCount) (hf : N.activeStage a ≤ i.castSucc) (hl : i.succ ≤ N.activeStage u),
       riemannianBallOf (N.event i).outputMetric
           (X.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) ρ ⊆
         interior (range (N.event i).oldOutput) := fun i hf hl =>
   (riemannianBallOf_mono _ _ hρ).trans (h.2.2 i hf hl).choose_spec.2.1
 
-theorem regInput_of_reg_O77 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
+theorem regInput_of_reg (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
-    {r0 : ℝ} (h : Reg_O77 H hat X r0) :
+    {r0 : ℝ} (h : Reg H hat X r0) :
     (∀ ρ : ℝ, ρ ≤ r0 → ∀ (i : Fin H.eventCount) (hai : H.activeStage a ≤ i.castSucc)
         (hit : i.succ ≤ H.activeStage top),
       riemannianBallOf (H.initialMetric i.succ)
@@ -189,7 +190,7 @@ theorem regInput_of_reg_O77 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.h
   refine ⟨fun ρ hρ i hai hit y hy => ?_, h.2.1, h.1⟩
   rw [← H.event_output i] at hy
   obtain ⟨z, hz⟩ := (H.event i).exists_terminal_regularCrossing_of_mem_interior_oldOutput y
-    (reg_outgoing_O77 h hρ i hai hit hy)
+    (reg_outgoing h hρ i hai hit hy)
   exact ⟨(BackwardPointTrace.singleton H i.succ y).prepend z.val hz⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

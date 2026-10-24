@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Topology
+open Filter _root_.Topology
 
 section HCGNormalCoord
 

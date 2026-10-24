@@ -15,17 +15,17 @@ namespace DifferentialGeometry.Geometry
 variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
 
-def loopShift_R7C (d : ℝ) : C(loopCircle, loopCircle) :=
+def loopShift (d : ℝ) : C(loopCircle, loopCircle) :=
   ⟨fun t => t + (d : loopCircle), continuous_id.add continuous_const⟩
 
-theorem isWeaklyMonotoneOnce_loopShift_R7C (d : ℝ) :
-    IsWeaklyMonotoneOnce (loopShift_R7C d) := by
+theorem isWeaklyMonotoneOnce_loopShift (d : ℝ) :
+    IsWeaklyMonotoneOnce (loopShift d) := by
   refine ⟨fun t => t + d, continuous_id.add continuous_const, fun t => ?_,
     Or.inl ⟨fun a b hab => by linarith, fun t => by ring⟩⟩
   change ((t + d : ℝ) : loopCircle) = (t : loopCircle) + (d : loopCircle)
   rfl
 
-theorem rotation_exp_neg_cancel_R7C (d : ℝ) (z : ℂ) :
+theorem rotation_exp_neg_cancel (d : ℝ) (z : ℂ) :
     rotation (Circle.exp (2 * Real.pi * -d)) (rotation (Circle.exp (2 * Real.pi * d)) z) = z := by
   rw [rotation_apply, rotation_apply, ← mul_assoc, Circle.coe_exp, Circle.coe_exp,
     ← Complex.exp_add]
@@ -34,21 +34,21 @@ theorem rotation_exp_neg_cancel_R7C (d : ℝ) (z : ℂ) :
     ring
   rw [h, Complex.exp_zero, one_mul]
 
-theorem rotation_exp_cancel_neg_R7C (d : ℝ) (z : ℂ) :
+theorem rotation_exp_cancel_neg (d : ℝ) (z : ℂ) :
     rotation (Circle.exp (2 * Real.pi * d)) (rotation (Circle.exp (2 * Real.pi * -d)) z) = z := by
-  have h := rotation_exp_neg_cancel_R7C (-d) z
+  have h := rotation_exp_neg_cancel (-d) z
   rwa [neg_neg] at h
 
-theorem rotatedDiskMap_rotatedDiskMap_neg_R7C (w : C(closedDisk, N)) (d : ℝ) :
+theorem rotatedDiskMap_rotatedDiskMap_neg (w : C(closedDisk, N)) (d : ℝ) :
     rotatedDiskMap (rotatedDiskMap w (Circle.exp (2 * Real.pi * -d)))
       (Circle.exp (2 * Real.pi * d)) = w := by
   ext z
   rw [rotatedDiskMap_apply, rotatedDiskMap_apply]
   congr 1
   apply Subtype.ext
-  exact rotation_exp_neg_cancel_R7C d z
+  exact rotation_exp_neg_cancel d z
 
-theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
+theorem rotated_local_quasi_min (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
     (u : C(closedDisk, N)) {Λ : ℝ}
     (hqm : ∀ (c : ℂ) (s : ℝ) (w : C(closedDisk, N)) (Lw : ℝ≥0),
       (∀ z z', riemannianEDistOf g (w z) (w z') ≤ (Lw : ℝ≥0∞) * edist z z') →
@@ -74,7 +74,7 @@ theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) 
   have hw'L := riemannian_lipschitz_rotatedDiskMap g hwL ζ'
   have hw'Γ : DiskWeakJordanTrace γ w' := by
     obtain ⟨σ, hσ, htr⟩ := hwΓ
-    refine ⟨σ.comp (loopShift_R7C (-d)), hσ.comp (isWeaklyMonotoneOnce_loopShift_R7C (-d)), ?_⟩
+    refine ⟨σ.comp (loopShift (-d)), hσ.comp (isWeaklyMonotoneOnce_loopShift (-d)), ?_⟩
     ext θ
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
     change w' (diskBoundary (t : loopCircle)) = γ (σ ((t : loopCircle) + ((-d : ℝ) : loopCircle)))
@@ -90,13 +90,13 @@ theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) 
     rw [hw', rotatedDiskMap_apply]
     have hd : s ≤ dist (rotation ζ' (z : ℂ)) c := by
       have hiso := (rotation ζ').isometry.dist_eq (z : ℂ) (rotation ζ c)
-      rw [hζ', hζ, rotation_exp_neg_cancel_R7C] at hiso
+      rw [hζ', hζ, rotation_exp_neg_cancel] at hiso
       rw [hζ']
       linarith
     rw [hwout _ hd, rotatedDiskMap_apply]
     congr 1
     apply Subtype.ext
-    exact rotation_exp_cancel_neg_R7C d z
+    exact rotation_exp_cancel_neg d z
   have hmain := hqm (rotation ζ c) s w' Lw hw'L hw'Γ hw'out
   have hpre : rotation ζ ⁻¹' (closedBall (0 : ℂ) 1 ∩ closedBall (rotation ζ c) s) =
       closedBall (0 : ℂ) 1 ∩ closedBall c s := by
@@ -108,7 +108,7 @@ theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) 
   have hu := integral_diskMapEnergyDensity_rotatedDiskMap_preimage g u ζ hsub
   have hw := integral_diskMapEnergyDensity_rotatedDiskMap_preimage g w' ζ hsub
   rw [hpre] at hu hw
-  rw [hw', rotatedDiskMap_rotatedDiskMap_neg_R7C] at hw
+  rw [hw', rotatedDiskMap_rotatedDiskMap_neg] at hw
   rw [hu, hw]
   exact hmain
 

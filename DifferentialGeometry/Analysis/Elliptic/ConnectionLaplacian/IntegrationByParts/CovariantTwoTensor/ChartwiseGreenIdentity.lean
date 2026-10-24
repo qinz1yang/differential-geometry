@@ -134,7 +134,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private lemma perDir_integrable_of_continuous
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f) :
     Integrable f (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+  DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     (I := I) g hf (HasCompactSupport.of_compactSpace _)
 
 private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support

@@ -118,8 +118,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
       ((hb a).mono inter_subset_left) (fun S hS hSV => hconv a S hS (hSV.trans inter_subset_left))
       hQ hQU
     refine hmain.congr (hUo (a, k)) hQU (fun i u hu => ?_) ?_
-    ·
-      have hgerm : ((j i : N → Y i) ∘ c) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ σ a) ∘ τ) := by
+    · have hgerm : ((j i : N → Y i) ∘ c) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ σ a) ∘ τ) := by
         filter_upwards [(hUo (a, k)).mem_nhds hu] with y hy
         have hr : σ a ((σ a).symm (c y)) = c y := (σ a).toPartialEquiv.right_inv hy.2.1
         change j i (c y) = j i (σ a ((σ a).symm (c y)))

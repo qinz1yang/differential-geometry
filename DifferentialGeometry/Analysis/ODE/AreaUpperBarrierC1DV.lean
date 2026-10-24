@@ -8,7 +8,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem not_nonnegative_of_C1_upper_barriers_div_time_DV
+theorem not_nonnegative_of_C1_upper_barriers_div_time
     (A : ℝ → ℝ) (T c k b : ℝ) (hT : 0 < T + c) (hk : k ≤ 1) (hb : 0 < b)
     (hc : ContinuousOn A (Ici T)) (hn : ∀ t ∈ Ici T, 0 ≤ A t)
     (hs : ∀ t ∈ Ici T, ∃ (U : Set ℝ) (B : ℝ → ℝ) (d : ℝ),
@@ -75,7 +75,7 @@ theorem not_nonnegative_of_C1_upper_barriers_div_time_DV
   dsimp only [F] at hlast hlog'
   linarith
 
-theorem not_nonnegative_of_C1_majorants_shift_DV
+theorem not_nonnegative_of_C1_majorants_shift
     (A : ℝ → ℝ) (T c D : ℝ) (hT : 0 < T + c)
     (_hD : 0 < D) (hDpi : D < 2 * Real.pi)
     (hcontinuous : ContinuousOn A (Ici T))
@@ -84,7 +84,7 @@ theorem not_nonnegative_of_C1_majorants_shift_DV
       IsOpen U ∧ t ∈ U ∧ HasDerivAt B d t ∧ B t = A t ∧
         (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
         d < 3 * A t / (4 * (t + c)) - 2 * Real.pi + D) : False := by
-  apply not_nonnegative_of_C1_upper_barriers_div_time_DV A T c (3 / 4) (2 * Real.pi - D)
+  apply not_nonnegative_of_C1_upper_barriers_div_time A T c (3 / 4) (2 * Real.pi - D)
     hT (by norm_num) (by linarith) hcontinuous hnonnegative
   intro t ht
   obtain ⟨U, B, d, hU, htU, hB, heq, hle, hd⟩ := hmaj t ht
@@ -93,7 +93,7 @@ theorem not_nonnegative_of_C1_majorants_shift_DV
   rw [div_mul_eq_div_div]
   ring
 
-theorem not_nonnegative_of_C1_majorants_pi_shift_DV
+theorem not_nonnegative_of_C1_majorants_pi_shift
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
     (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -101,14 +101,14 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_DV
       IsOpen U ∧ t ∈ U ∧ HasDerivAt B d t ∧ B t = A t ∧
         (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
         d < 3 * A t / (4 * (t + c)) - Real.pi) : False := by
-  apply not_nonnegative_of_C1_majorants_shift_DV A T c Real.pi hT
+  apply not_nonnegative_of_C1_majorants_shift A T c Real.pi hT
     Real.pi_pos (by linarith [Real.pi_pos]) hcontinuous hnonnegative
   intro t ht
   obtain ⟨U, B, d, hU, htU, hB, heq, hle, hd⟩ := hmaj t ht
   refine ⟨U, B, d, hU, htU, hB, heq, hle, ?_⟩
   linarith
 
-theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn_DV
+theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
     (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
@@ -116,7 +116,7 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn_DV
       IsOpen U ∧ t ∈ U ∧ DifferentiableOn ℝ B U ∧ B t = A t ∧
         (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
         deriv B t < 3 * A t / (4 * (t + c)) - Real.pi) : False := by
-  apply not_nonnegative_of_C1_majorants_pi_shift_DV A T c hT hcontinuous hnonnegative
+  apply not_nonnegative_of_C1_majorants_pi_shift A T c hT hcontinuous hnonnegative
   intro t ht
   obtain ⟨U, B, hU, htU, hB, heq, hle, hd⟩ := hmaj t ht
   exact ⟨U, B, deriv B t, hU, htU, ((hB t htU).differentiableAt (hU.mem_nhds htU)).hasDerivAt,
@@ -129,9 +129,9 @@ theorem not_nonnegative_area_upper_barriers_pi_shift_via_C1_DV
     (hbarrier : ∀ t ∈ Ici T,
       hasLocalSmoothUpperBarrier A (Ici T) t
         (3 * A t / (4 * (t + c)) - Real.pi)) : False := by
-  apply not_nonnegative_of_C1_majorants_pi_shift_DV A T c hT hcontinuous hnonnegative
+  apply not_nonnegative_of_C1_majorants_pi_shift A T c hT hcontinuous hnonnegative
   intro t ht
   obtain ⟨U, F, hU, htU, hF, heq, hle, hd⟩ := hbarrier t ht
-  exact ⟨U, F, deriv F t, hU, htU, hasDerivAt_of_contDiffOn_infty_DV hU htU hF, heq, hle, hd⟩
+  exact ⟨U, F, deriv F t, hU, htU, hasDerivAt_of_contDiffOn_infty hU htU hF, heq, hle, hd⟩
 
 end DifferentialGeometry.Analysis

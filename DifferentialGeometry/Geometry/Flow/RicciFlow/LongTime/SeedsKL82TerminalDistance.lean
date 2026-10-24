@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82ComponentDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem incoming_dist_le_terminal_of_ricci_CX11
+theorem incoming_dist_le_terminal_of_ricci
     {P : OrientedThreeStage.{u}} {b e a c C ℓ : ℝ}
     (G : P.IncomingSlab b e) (L : G.TerminalLimitMetric)
     (hbc : b ≤ c) (hce : c < e) (hac : a ≤ c) (hC : 0 < C) (hℓ : 0 ≤ ℓ)
@@ -53,7 +54,7 @@ theorem incoming_dist_le_terminal_of_ricci_CX11
       have hh := edistOf_le_metricPathELength (G.flow.base.metric v) zero_le_one hγ'.contMDiffOn
       simpa only [γ', Function.comp_apply, hγ0, hγ1] using hh
     have hlenfin (v : ℝ) : metricPathELength (G.flow.base.metric v) γ' 0 1 ≠ ⊤ := by
-      rw [pathLength_eq_ofReal_arcLength_CX2 _ hγ']
+      rw [pathLength_eq_ofReal_arcLength _ hγ']
       exact ENNReal.ofReal_ne_top
     have hfin (v : ℝ) : riemannianEDistOf (G.flow.base.metric v) x.val y.val ≠ ⊤ :=
       ne_top_of_le_ne_top (hlenfin v) (hdist v)
@@ -61,16 +62,16 @@ theorem incoming_dist_le_terminal_of_ricci_CX11
       apply edistOf_ball_subset_connCompOpen (G.flow.base.metric c) x.val
         ((riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal + 1)
       exact (ENNReal.lt_ofReal_iff_toReal_lt (hfin c)).mpr (by linarith)
-    let S := terminalPathSolution_CX2 L
-    have hS := terminalPathSolution_isSolution_CX2 L
-    have hcont := continuousOn_pathLength_CX2 S hS
+    let S := terminalPathSolution L
+    have hS := terminalPathSolution_isSolution L
+    have hcont := continuousOn_pathLength S hS
       (a := c) (b := e) (fun _ hv => ⟨hbc.trans hv.1, hv.2⟩) hγ
     have hcR : ContinuousOn (fun v => (metricPathELength (S.base.metric v) γ 0 1).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v - a)) (Icc c e) := by
       apply ContinuousOn.add
       · intro v hv
         have hfin' : metricPathELength (S.base.metric v) γ 0 1 ≠ ⊤ := by
-          rw [pathLength_eq_ofReal_arcLength_CX2 _ hγ]
+          rw [pathLength_eq_ofReal_arcLength _ hγ]
           exact ENNReal.ofReal_ne_top
         exact (ENNReal.continuousAt_toReal hfin').comp_continuousWithinAt
           (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
@@ -81,14 +82,14 @@ theorem incoming_dist_le_terminal_of_ricci_CX11
           (metricPathELength (S.base.metric v) γ 0 1).toReal +
             16 * Real.sqrt (C / 3) * Real.sqrt (v - a) := by
       intro v hv
-      have hh := dist_le_of_ricci_inv_time_component_CX11 G.flow G.equation hC hac hv.1.le
+      have hh := dist_le_of_ricci_inv_time_component G.flow G.equation hC hac hv.1.le
         (fun z hz => ⟨hbc.trans hz.1, hz.2.trans_lt hv.2⟩)
         (fun z hz => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
         (fun _ _ => RiemannianMetricComplete.of_compact _) x.val y.val hyc
         (fun z hz => hRic z ⟨hz.1, hz.2.trans_lt hv.2⟩)
       have hmetric : S.base.metric v = (G.flow.base.metric v).restrictOpen G.terminalRegularOpen :=
         L.extendedMetric_before hv.2
-      rw [hmetric, pathLength_restrictOpen_CX2 _ _ _ hγ]
+      rw [hmetric, pathLength_restrictOpen _ _ _ hγ]
       exact hh.trans (add_le_add (ENNReal.toReal_mono (hlenfin v) (hdist v)) le_rfl)
     have hclosed := le_on_closure hbound continuousOn_const
       (by rw [closure_Ioo hce.ne]; exact hcR)

@@ -20,7 +20,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDiffe
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
@@ -30,6 +30,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 section
 

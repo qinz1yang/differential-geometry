@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTimeJets
+import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 
 set_option autoImplicit false
 noncomputable section

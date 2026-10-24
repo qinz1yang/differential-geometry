@@ -3,8 +3,8 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverB
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative

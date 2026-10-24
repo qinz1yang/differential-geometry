@@ -18,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem subset_of_section34Incident {K : Geometry.SimplicialComplex ℝ E3}
     {e s : Finset E3} (he : e ∈ K.faces) (hs : s ∈ K.faces)
-    (h : Section34Incident e s) : e ⊆ s := by
+    (h : Incident e s) : e ⊆ s := by
   classical
   intro v hv
   have hvK := K.down_closed he (Finset.singleton_subset_iff.mpr hv)
@@ -28,7 +28,7 @@ private theorem subset_of_section34Incident {K : Geometry.SimplicialComplex ℝ 
 open Classical in
 theorem exists_subcomplex_compactDualFaceArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K) :
     ∃ G : Geometry.SimplicialComplex ℝ E3, G.faces ⊆ (secondDerived M).faces ∧
       G.space = compactDualCutCell M K hKM (.faceArc a) ∧ IsPLBall 1 G.space := by
   let s := a.1.1
@@ -101,7 +101,7 @@ theorem exists_subcomplex_compactDualFaceArc
 open Classical in
 theorem exists_subcomplex_compactDualEdgeArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (i : Section34CompactEdgeArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (i : CompactEdgeArcIndex K K) :
     ∃ G : Geometry.SimplicialComplex ℝ E3, G.faces ⊆ (secondDerived M).faces ∧
       G.space = compactDualCutCell M K hKM (.edgeArc i) ∧ IsPLBall 1 G.space := by
   let t := i.1.1
@@ -166,7 +166,7 @@ theorem exists_subcomplex_compactDualEdgeArc
 open Classical in
 theorem compactDualCutCell_markedPoint_eq_singleton
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (p : Section34CompactMarkIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (p : CompactMarkIndex K K) :
     compactDualCutCell M K hKM (.markedPoint p) =
       {({p.1.2.1.centroid ℝ id, p.1.1.1.centroid ℝ id} : Finset E3).centroid ℝ id} := by
   let s := p.1.1
@@ -200,7 +200,7 @@ theorem compactDualCutCell_markedPoint_eq_singleton
 open Classical in
 theorem isPLCellOn_compactDualFaceArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K) :
     IsPLCellOn 1 (compactDualCutCell M K hKM (.faceArc a))
       (compactDualCutBoundary M K hKM (.faceArc a)) := by
   obtain ⟨G, hGM, hG, hball⟩ := exists_subcomplex_compactDualFaceArc M K hKM a
@@ -210,7 +210,7 @@ theorem isPLCellOn_compactDualFaceArc
 open Classical in
 theorem isPLCellOn_compactDualEdgeArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (i : Section34CompactEdgeArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (i : CompactEdgeArcIndex K K) :
     IsPLCellOn 1 (compactDualCutCell M K hKM (.edgeArc i))
       (compactDualCutBoundary M K hKM (.edgeArc i)) := by
   obtain ⟨G, hGM, hG, hball⟩ := exists_subcomplex_compactDualEdgeArc M K hKM i
@@ -220,7 +220,7 @@ theorem isPLCellOn_compactDualEdgeArc
 open Classical in
 theorem isPLCellOn_compactDualMarkedPoint
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (p : Section34CompactMarkIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (p : CompactMarkIndex K K) :
     IsPLCellOn 0 (compactDualCutCell M K hKM (.markedPoint p))
       (compactDualCutBoundary M K hKM (.markedPoint p)) := by
   have hP := compactDualCutCell_markedPoint_eq_singleton M K hKM p

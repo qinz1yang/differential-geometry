@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_1_part1_of_claim_O11 (H : ObservedHistory.{u})
+theorem quarter_ball_scalar_le_of_scalar_claim (H : ObservedHistory.{u})
     {top a : Icc (0 : ℝ) H.horizon} (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 τ C₀ B₀ : ℝ} (hr0 : 0 < r0) (hτ : 0 < τ) (hτ1 : τ ≤ 1) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀)

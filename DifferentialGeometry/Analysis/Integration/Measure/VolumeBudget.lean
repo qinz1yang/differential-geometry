@@ -7,7 +7,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hg09_card_mul_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
+theorem card_mul_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) (v V : ℝ≥0∞) (hA : ∀ i ∈ s, MeasurableSet (A i))
     (hdisj : (s : Set ι).PairwiseDisjoint A) (hv : ∀ i ∈ s, v ≤ μ (A i))
     (hV : μ Set.univ ≤ V) :
@@ -18,12 +18,12 @@ theorem hg09_card_mul_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {�
     _ ≤ μ Set.univ := measure_mono (Set.subset_univ _)
     _ ≤ V := hV
 
-theorem hg09_card_le_O15 {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
+theorem card_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) {v V : ℝ} (hv0 : 0 < v) (hV0 : 0 ≤ V)
     (hA : ∀ i ∈ s, MeasurableSet (A i)) (hdisj : (s : Set ι).PairwiseDisjoint A)
     (hv : ∀ i ∈ s, ENNReal.ofReal (v / 2) ≤ μ (A i)) (hV : μ Set.univ ≤ ENNReal.ofReal V) :
     (s.card : ℝ) ≤ 2 * V / v := by
-  have h := hg09_card_mul_le_O15 μ s A (ENNReal.ofReal (v / 2)) (ENNReal.ofReal V) hA hdisj hv hV
+  have h := card_mul_le μ s A (ENNReal.ofReal (v / 2)) (ENNReal.ofReal V) hA hdisj hv hV
   have hcast : (s.card : ℝ≥0∞) = ENNReal.ofReal (s.card : ℝ) := by
     rw [ENNReal.ofReal_natCast]
   rw [hcast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _),

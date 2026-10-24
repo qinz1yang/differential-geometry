@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSepConstP6SB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSepP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,10 +19,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
+theorem sliceBCBD_kernel_fresh_sep_ev
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -132,7 +132,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -166,7 +166,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
   have hinv : ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ 1 / ((m : ℝ) + 1) := fun m =>
     one_div_le_one_div_of_le (by positivity) (hcast1 m)
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep_P6SB
+  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep
     (K := fun m => K (m + N)) (j := fun m => j (m + N)) (t := fun m => t (m + N)) (T₀ := fun m =>
     T₀ (m + N)) (p := fun m => p (m + N)) (recordsK := fun m => recordsK (m + N)) (yG := fun m =>
     yG (m + N)) (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := fun m => hjt
@@ -199,7 +199,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev_P6SB2
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
             Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N hev⟩
 
-theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
+theorem sliceBCBD_kernel_fresh_sepSN
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -310,7 +310,7 @@ theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -333,10 +333,10 @@ theorem sliceBCBD_kernel_fresh_sepSN_P6SB2
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  sliceBCBD_kernel_fresh_sep_ev_P6SB2 hεcone hC20 hphi hθ₀ hjt htj hcanK hacc hrad2 hord hpinchK0 Kh
+  sliceBCBD_kernel_fresh_sep_ev hεcone hC20 hphi hθ₀ hjt htj hcanK hacc hrad2 hord hpinchK0 Kh
     hKh σ hσ y hyG R hRpos hRn hRlt hT₀ Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin hdistW
     hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X hT₀X recordsX hOldX hcanX haccX hDmX hprotC hdσ hκ hWK
-    hTκ htimeS hvolS hnrS hwinF hgate (sepSB_ev_of_sepSN_P6SB2 hθ₀ hθ1 hSN)
+    hTκ htimeS hvolS hnrS hwinF hgate (sepSB_ev_of_sepSN hθ₀ hθ1 hSN)
 
 end ObservedHistory
 

@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -46,13 +46,13 @@ theorem cuspClause_of_exit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hθ : θ < 1 / 100) :
     ∃ (Et : BoundaryTori W S.packet.cusp.count) (cc : CuspCores W Et),
       (∀ i, range (Et.torusMap i) = S.packet.cusp.component i) ∧
-      ∀ Rw : FC39RowsV2 W Et, Rw.cusp = cc → ∀ i,
-        range (Rw.cusp.piece i).map = C.toChain.cuspCore_BIF i ∧
+      ∀ Rw : Rows W Et, Rw.cusp = cc → ∀ i,
+        range (Rw.cusp.piece i).map = C.toChain.cuspCore i ∧
         (range fun t => (Rw.cusp.piece i).map (Rw.cusp.product i (t, iccEnd true))) =
-          C.toChain.cuspFront_BIF i ∧
+          C.toChain.cuspFront i ∧
         ∀ x ∈ Rw.cusp.near i, Rw.cusp.cuspFn i x =
-          chainBoundaryU_BCG6K C.toChain.E i x - 40 * chainBoundaryV_BCG6K C.toChain.E i x := by
-  obtain ⟨Et, cc, hlab, hcc⟩ := C.exists_cuspExit_OBD hrd hrd4 hrdc hprem hθ
+          chainBoundaryU C.toChain.E i x - 40 * chainBoundaryV C.toChain.E i x := by
+  obtain ⟨Et, cc, hlab, hcc⟩ := C.exists_cuspExit hrd hrd4 hrdc hprem hθ
   refine ⟨Et, cc, hlab, fun Rw hRw => ?_⟩
   rw [hRw]
   exact hcc

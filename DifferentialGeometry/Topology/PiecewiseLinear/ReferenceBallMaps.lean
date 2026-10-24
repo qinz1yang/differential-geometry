@@ -45,25 +45,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ :
-    Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
+    EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
 
 theorem exists_section34_reference_ball_maps
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDdBd : ∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2)
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d)) :
-    ∃ R : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+    ∃ R : VertexIndex 𝒦 𝒦' → M₁ → M₂,
       (∀ w, IsPLHomeomorphInto 3 (R w) (src (.vertexBall w))) ∧
       (∀ w, R w '' src (.vertexBall w) = Dv w) ∧
       (∀ w, R w '' srcBd (.vertexBall w) = DvBd w) ∧
@@ -71,7 +71,7 @@ theorem exists_section34_reference_ball_maps
         R w '' src (.splitDisk e) = Dd e := by
   obtain ⟨b, hb, hbBd, hbD⟩ := exists_section34_reference_sphere_maps
     hframe hprep hDv hDd hDdBd hDddisj
-  have hext (w : Section34VertexIndex 𝒦 𝒦') :
+  have hext (w : VertexIndex 𝒦 𝒦') :
       ∃ R : M₁ → M₂, IsPLHomeomorphInto 3 R (src (.vertexBall w)) ∧
         R '' src (.vertexBall w) = Dv w ∧ EqOn R (b w) (srcBd (.vertexBall w)) := by
     obtain ⟨A, r, u, hr, hu, hS, hSB⟩ := hframe.2.2.2.1 (.vertexBall w)

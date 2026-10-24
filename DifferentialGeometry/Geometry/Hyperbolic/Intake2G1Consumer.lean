@@ -6,7 +6,7 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-theorem raw_thinness_tolerances_pos_HGI2 {H : FiniteVolumeHyperbolicModel.{u}}
+theorem raw_thinness_tolerances_pos {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (o : H.Carrier) : ∃ η δ : ℝ, 0 < η ∧ 0 < δ := by
   obtain ⟨η, hη, δ, hδ, -⟩ :=
     HyperbolicTruncation.exists_volume_superlevel_preimage_subset_ball_of_raw_pullback_derivatives.{

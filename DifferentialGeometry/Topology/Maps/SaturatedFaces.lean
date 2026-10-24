@@ -114,4 +114,49 @@ theorem exists_isOpen_inter_preimage_eq_singleton_of_hasDerivAt {g : ℝ → ℝ
   · rintro rfl
     exact ⟨haO, rfl⟩
 
+theorem mem_interior_of_forall_pos_of_frontier_exists_eq_zero {X : Type*} [TopologicalSpace X]
+    {ι : Type*} {M C : Set X} {f : ι → X → ℝ}
+    (hsub : M ∩ C = {x | x ∈ C ∧ ∀ i, 0 ≤ f i x})
+    (hfront : ∀ x ∈ frontier M ∩ C, ∃ i, f i x = 0)
+    {x : X} (hx : x ∈ C) (hpos : ∀ i, 0 < f i x) : x ∈ interior M := by
+  have hxM : x ∈ M := by
+    have hmem : x ∈ M ∩ C := by
+      rw [hsub]
+      exact ⟨hx, fun i => (hpos i).le⟩
+    exact hmem.1
+  by_contra hxint
+  obtain ⟨i, hi⟩ := hfront x ⟨⟨subset_closure hxM, hxint⟩, hx⟩
+  exact (hpos i).ne' hi
+
+theorem subset_of_isClosed_of_locally_saturated_fibre
+    {X B : Type*} [TopologicalSpace X] {p : X → B} {F : Set X} (hF : IsClosed F)
+    (hloc : ∀ x ∈ F, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ p ⁻¹' {p x} ⊆ F)
+    {c : B} (hne : (p ⁻¹' {c} ∩ F).Nonempty) (hconn : IsPreconnected (p ⁻¹' {c})) :
+    p ⁻¹' {c} ⊆ F := by
+  let s : Set X := p ⁻¹' {c}
+  let A : Set s := Subtype.val ⁻¹' F
+  have hAcl : IsClosed A := hF.preimage continuous_subtype_val
+  have hAop : IsOpen A := by
+    rw [isOpen_iff_forall_mem_open]
+    intro x hx
+    obtain ⟨O, hO, hxO, hOF⟩ := hloc x.1 hx
+    refine ⟨Subtype.val ⁻¹' O, ?_, hO.preimage continuous_subtype_val, hxO⟩
+    intro y hy
+    have hyp : p y = p x := by
+      rw [y.2, x.2]
+    exact hOF ⟨hy, hyp⟩
+  have hne' : A.Nonempty := by
+    obtain ⟨x, hxs, hxF⟩ := hne
+    exact ⟨⟨x, hxs⟩, hxF⟩
+  have hpre : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hconn
+  rcases @isClopen_iff s _ hpre A |>.mp ⟨hAcl, hAop⟩ with h | h
+  · rw [h] at hne'
+    obtain ⟨x, hx⟩ := hne'
+    simp only [mem_empty_iff_false] at hx
+  · intro x hx
+    have hxA : (⟨x, hx⟩ : s) ∈ A := by
+      rw [h]
+      exact mem_univ _
+    exact hxA
+
 end DifferentialGeometry.Topology

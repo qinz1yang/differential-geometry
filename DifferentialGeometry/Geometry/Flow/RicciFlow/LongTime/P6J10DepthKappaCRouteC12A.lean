@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthExtendCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10CeilP6JG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDriverCondP6KA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem kRouteHICond_noJ10_kappaC_CXJP_C12A
+theorem kRouteHICond_noJ10_kappaC
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -196,26 +197,26 @@ theorem kRouteHICond_noJ10_kappaC_CXJP_C12A
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤)
     : ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
-  refine exists_subseq_forall_depthExtendable_kappaC_P6KA Hs ts ys R hR hRlim
+  refine exists_subseq_forall_depthExtendable_kappaC Hs ts ys R hR hRlim
     (Cst := Ctime' * Real.toNNReal (max Cg 1) + Ctime' * Real.toNNReal (max Cg 1))
     (fun A T Q hA hT hQ hstep => ?_)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_lower_P6JG Hs ts ys R hR
-      (crossingDepthHI_extend_noJ10_CXJP hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+    (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
+    (hextend_lower Hs ts ys R hR
+      (depthExtendable_add_of_crossingTracedHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar
         hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
         hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
         hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX))
     hr₀ hw hseed hκ ρnc hradii hkappaC hphi
-    (hpinch_of_extendAt_win_P6LT hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
+    (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
     hε hεX hεN hqs hwitC (Ctime := Ctime') (Cq := Cg) (qcan := fun n => Cg * R n) (fun _ => le_rfl)
     (hwitC_hderivC_of_hdistC_Cg_P6CD Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
       hwin hdistC).2 hbcadC
-  exact RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
+  exact RetainedCoreHistory.hsurvive_no (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys
     hRn hRlim (le_max_right _ _)
-    (hceilQ_of_firstExit_sep_P6JG hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
+    (forall_scalar_ceil_of_firstExit_sep hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
       hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX hOldX
-      hcanX hDmX haccX hmX hsepX hfinX Q hQ) A T hA hT (sideCond_noJ10_P6JG hQ hT hstep)
+      hcanX hDmX haccX hmX hsepX hfinX Q hQ) A T hA hT (sideCond_no hQ hT hstep)
 
 end ObservedHistory
 

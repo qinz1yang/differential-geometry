@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Fraction
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.Laplacian.RankZero
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Tensor.RSTensor.RankZero
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs

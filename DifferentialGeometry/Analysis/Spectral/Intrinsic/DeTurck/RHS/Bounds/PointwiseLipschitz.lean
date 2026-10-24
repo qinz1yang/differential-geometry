@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
 import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
 import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
-import DifferentialGeometry.Tensor.Mixed.Fiber
+import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
 
 open DifferentialGeometry.Geometry.Curvature
 

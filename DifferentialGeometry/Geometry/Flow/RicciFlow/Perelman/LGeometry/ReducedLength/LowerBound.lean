@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Es
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Injectivity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 
@@ -9,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH
 

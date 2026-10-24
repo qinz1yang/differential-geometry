@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -240,7 +240,7 @@ theorem tensor02_quadForm_abs_le_normSq0S
     _ = (Module.finrank Real (TangentSpace I x) : Real)
           * Real.sqrt (normSq0S (I := I) g x 2 T) * g.inner x v v := by ring
 
-theorem exists_rm04_bound [T2Space M] [CompactSpace M]
+theorem exists_normSq_metricRm04_bound [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     ∃ K : Real, 0 ≤ K ∧ ∀ x : M,
       normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x) ≤ K := by
@@ -262,7 +262,7 @@ theorem exists_ricci_bound
     ∃ C : Real, 0 ≤ C ∧ ∀ (x : M) (v : TangentSpace I x),
       |ricciTensor (I := I) g x v v| ≤ C * g.inner x v v := by
   classical
-  obtain ⟨K, hK_nonneg, hK⟩ := exists_rm04_bound (I := I) (M := M) g
+  obtain ⟨K, hK_nonneg, hK⟩ := exists_normSq_metricRm04_bound (I := I) (M := M) g
   let C : Real := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K
   have hC_nonneg : 0 ≤ C :=
     mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)

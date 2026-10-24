@@ -6,19 +6,19 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance carrierCharts_BundleX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
-local instance carrierSmooth_BundleX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance carrierSmooth : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
-local instance carrierCompact_BundleX135 : CompactSpace carrier.Carrier := carrier.compact
-local instance cellCharts_BundleX135 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance carrierCompact : CompactSpace carrier.Carrier := carrier.compact
+local instance cellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
-local instance cellSmooth_BundleX135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance cellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
 def carrierDiscCircle : carrier.Carrier ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯
@@ -132,4 +132,4 @@ theorem edgeBundle_fibre_disk (c : Circle) :
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
     exact ⟨hc, hh⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

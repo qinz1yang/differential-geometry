@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalAncientLimitP6B
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -32,7 +34,7 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
+theorem exists_local_ancient_limit_kappa_noncollapsed
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop)
@@ -92,7 +94,7 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_P6B
   intro X
   obtain ⟨W, h, hblock, f, hf, P, F, -, hPc, hconn, -, V, N, hV, hVF, φ, hφ, hφF, G, hG0, hG,
     ψ, hψ, hconv⟩ :=
-    exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed_P6B H t y R hR htraced
+    exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed H t y R hR htraced
       hr₀ hw hseed hκ.le ρnc hkappa
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)

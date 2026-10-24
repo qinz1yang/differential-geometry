@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem exists_preconnected_of_convex_chart_FCP {E : Type*} [NormedAddCommGroup E]
+theorem exists_preconnected_of_convex_chart {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X} {x : X} (e : OpenPartialHomeomorph X E) (hxs : x ∈ s)
     (hxe : x ∈ e.source) {K : Set E} (hK : Convex ℝ K)
     (hKe : e '' (s ∩ e.source) = K ∩ e.target) {U : Set X} (hU : U ∈ 𝓝 x) :
@@ -64,7 +64,7 @@ section Faces
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B]
   [IsManifold (𝓡 2) ∞ B]
 
-theorem exists_chart_face_map_FCP {c : B} {U : Set B} (hU : IsOpen U) (hcU : c ∈ U)
+theorem exists_chart_face_map {c : B} {U : Set B} (hU : IsOpen U) (hcU : c ∈ U)
     {ι : Type*} (L : Finset ι) (φ : ι → B → ℝ)
     (hφ : ∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U)
     (hsurj : Surjective fun w : TangentSpace (𝓡 2) c =>
@@ -105,7 +105,7 @@ theorem exists_chart_face_map_FCP {c : B} {U : Set B} (hU : IsOpen U) (hcU : c �
   rw [hdf f]
   exact congrFun hw f
 
-theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (hU : IsOpen U)
+theorem exists_preconnected_nhds_of_faces {S : Set B} {c : B} {U : Set B} (hU : IsOpen U)
     (hcU : c ∈ U) (hcS : c ∈ S) {ι : Type*} (L : Finset ι) (φ : ι → B → ℝ)
     (hφ : ∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U)
     (hsurj : Surjective fun w : TangentSpace (𝓡 2) c =>
@@ -113,7 +113,7 @@ theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (h
     (hS : S ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0}) {U' : Set B} (hU' : U' ∈ 𝓝 c) :
     ∃ V : Set B, V ∈ 𝓝[S] c ∧ IsPreconnected V ∧ V ⊆ S ∩ U' := by
   classical
-  obtain ⟨G, hGd, hGeq, hGs⟩ := exists_chart_face_map_FCP hU hcU L φ hφ hsurj
+  obtain ⟨G, hGd, hGeq, hGs⟩ := exists_chart_face_map hU hcU L φ hφ hsurj
   let ψ := extChartAt (𝓡 2) c
   have hstrict : HasStrictFDerivAt G (fderiv ℝ G (ψ c)) (ψ c) :=
     ContDiffAt.hasStrictFDerivAt hGd (by simp)
@@ -141,7 +141,7 @@ theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (h
     have h1 : (Ψ (χ z)).1 = G (χ z) :=
       hstrict.implicitToOpenPartialHomeomorphOfComplemented_fst hrange hker (χ z)
     rw [h1, hGeq, hψχ', χ.left_inv hz.1.1]
-  refine exists_preconnected_of_convex_chart_FCP e hcS hce
+  refine exists_preconnected_of_convex_chart e hcS hce
     (K := {y : (L → ℝ) × (fderiv ℝ G (ψ c)).ker | ∀ f : L, y.1 f ≤ 0}) ?_ ?_ hU'
   · intro y hy y' hy' a b ha hb hab f
     have h1 := hy f
@@ -166,7 +166,7 @@ theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (h
       rw [← this]
       exact hyK ⟨f, hf⟩
 
-theorem finite_components_of_local_faces_FCP {ι : Type*} {S : Set B} (hS : IsCompact S)
+theorem finite_components_of_local_faces {ι : Type*} {S : Set B} (hS : IsCompact S)
     (h : ∀ c ∈ frontier S, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
       ∃ (L : Finset ι) (φ : ι → B → ℝ),
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U) ∧
@@ -180,17 +180,17 @@ theorem finite_components_of_local_faces_FCP {ι : Type*} {S : Set B} (hS : IsCo
   have hlc : LocallyConnectedSpace B :=
     ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) B
   have : LocallyConnectedSpace S := by
-    refine locallyConnectedSpace_of_forall_exists_preconnected_FCP fun x hx U hU => ?_
+    refine locallyConnectedSpace_of_forall_exists_preconnected fun x hx U hU => ?_
     by_cases hfr : x ∈ frontier S
     · obtain ⟨U0, hxU0, L, φ, hφ, hsurj, hS0⟩ := h x hfr
-      exact exists_preconnected_nhds_of_faces_FCP U0.isOpen hxU0 hx L φ hφ hsurj hS0 hU
+      exact exists_preconnected_nhds_of_faces U0.isOpen hxU0 hx L φ hφ hsurj hS0 hU
     · have hxi : x ∈ interior S := by
         by_contra hxi
         exact hfr ⟨subset_closure hx, hxi⟩
       obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.mp hlc x
         (U ∩ interior S) (inter_mem hU (isOpen_interior.mem_nhds hxi))
       exact ⟨V, nhdsWithin_le_nhds hV, hVc, fun z hz => ⟨interior_subset (hVU hz).2, (hVU hz).1⟩⟩
-  exact exists_finite_components_of_isCompact_locallyConnected_FCP hS
+  exact exists_finite_components_of_isCompact_locallyConnected hS
 
 end Faces
 

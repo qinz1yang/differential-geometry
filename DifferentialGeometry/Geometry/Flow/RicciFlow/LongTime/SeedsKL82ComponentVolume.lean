@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 import DifferentialGeometry.Geometry.Comparison.Volume.SeedsKL82BallVolume
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem ballVolume_small_of_sec_component_CX11 (g : SmoothRiemannianMetric ThreeModel M)
+theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
@@ -46,14 +47,14 @@ theorem ballVolume_small_of_sec_component_CX11 (g : SmoothRiemannianMetric Three
   have hsecC : ∀ z ∈ riemannianBallOf (g.restrictOpen C) pC R,
       SectionalBoundedBelowAt (g.restrictOpen C) z (-(q ^ 2)) := by
     intro z hz
-    rw [sectionalBoundedBelowAt_restrictOpen_iff_T2]
+    rw [sectionalBoundedBelowAt_restrictOpen_iff]
     rw [← hball] at hz
     exact hsec z hz
   rw [← hvolume R] at hvol
   rw [← hvolume s]
-  exact ballVolume_small_of_sec_O11 _ hgC (by simp [ThreeSpace]) pC hq hs hsR hsecC hvol
+  exact ballVolume_small_of_sec _ hgC (by simp [ThreeSpace]) pC hq hs hsR hsecC hvol
 
-theorem ballVolume_recenter_lower_CX11 (g : SmoothRiemannianMetric ThreeModel M)
+theorem ballVolume_recenter_lower (g : SmoothRiemannianMetric ThreeModel M)
     (hg : RiemannianMetricComplete g) (p x : M)
     {r w s : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ 5 * r / 8)
     (hx : x ∈ riemannianBallOf g p (3 * r / 8))
@@ -84,7 +85,7 @@ theorem ballVolume_recenter_lower_CX11 (g : SmoothRiemannianMetric ThreeModel M)
     have he : (4 * w / 625) * (5 * r / 8) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
     rw [he]
     exact hvol.trans (MeasureTheory.measure_mono hsub)
-  have hh := ballVolume_small_of_sec_component_CX11 g hg x (q := r⁻¹) (inv_nonneg.mpr hr.le)
+  have hh := ballVolume_small_of_sec_component g hg x (q := r⁻¹) (inv_nonneg.mpr hr.le)
     hs hsr (fun z hz => by simpa only [inv_pow] using hsec z (hbig hz)) hv
   have he : 2 * r⁻¹ * (5 * r / 8) = (5 / 4 : ℝ) := by field_simp; norm_num
   rwa [he] at hh

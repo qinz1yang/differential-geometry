@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.lt_time_succ_of_le_castSucc_P6SB2 (H : ObservedHistory.{u})
+theorem ObservedHistory.lt_time_succ_of_le_castSucc (H : ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
     (v : ℝ) < H.time e.succ := by
   have hlt : (H.activeStage v : ℕ) < H.eventCount :=
@@ -29,14 +29,14 @@ theorem ObservedHistory.lt_time_succ_of_le_castSucc_P6SB2 (H : ObservedHistory.{
   simp only [Fin.val_castSucc] at this
   omega
 
-theorem ObservedHistory.activeStage_eq_of_mem_P6SB2 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem ObservedHistory.activeStage_eq_of_mem (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
   (H.mem_stageDomain_iff v e.castSucc).mp (by
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
+theorem ObservedHistory.hprotC_of_ceiling_guarded
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -93,7 +93,7 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
   intro e h1 h2 h3 h4 he hgoodE b
   have hτσ : H.time e.succ ≤ σ :=
     (H.time_strictMono.monotone h4).trans (H.activeStage_time_le σ)
-  have haτ : (a : ℝ) < H.time e.succ := ObservedHistory.lt_time_succ_of_le_castSucc_P6SB2 H a e h3
+  have haτ : (a : ℝ) < H.time e.succ := Topology.ObservedHistory.lt_time_succ_of_le_castSucc H a e h3
   let τI : Icc (0 : ℝ) H.horizon := ⟨H.time e.succ, H.time_nonneg _, hτσ.trans σ.2.2⟩
   have haτI : a ≤ τI := haτ.le
   have hτIσ : τI ≤ σ := hτσ
@@ -102,14 +102,14 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
     rw [← he2]
     exact H.time_strictMono e2.castSucc_lt_succ
   have hact : H.activeStage τI = e.succ :=
-    (ObservedHistory.activeStage_eq_of_mem_P6SB2 H e2 τI (by rw [he2]) hlt).trans he2
+    (Topology.ObservedHistory.activeStage_eq_of_mem H e2 τI (by rw [he2]) hlt).trans he2
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
       X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>
     add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (div_le_self hL (by norm_num : (1 : ℝ) ≤ 2)) hsR.le))
   let A' := A.restrictFirst (H.activeStage_mono haτI) (H.activeStage_mono hτIσ)
-  have hceil := ObservedHistory.scalar_le_two_mul_stopped_ceiling_CXJT0
+  have hceil := Topology.ObservedHistory.scalar_le_two_mul_stopped_ceiling
     H haT hσT has seedTrace y L hR hgood hQb
     hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le)
     (by
@@ -123,11 +123,11 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
     subst hm
     exact hceil τI le_rfl hτIσ
   have hA := key e.succ hact (h3.trans e.castSucc_lt_succ.le) h4
-  rw [ObservedHistory.stageMetric_succ_time_C11G] at hA
-  have hS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τI
+  rw [Topology.ObservedHistory.stageMetric_succ_time] at hA
+  have hS := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace τI
     (haS.trans haτI) (hτIσ.trans hσT) e.succ hact (h1.trans e.castSucc_lt_succ.le) h2
   change metricScalarAt (H.stageMetric e.succ (H.time e.succ)) _ ≤ _ at hS
-  rw [ObservedHistory.stageMetric_succ_time_C11G] at hS
+  rw [Topology.ObservedHistory.stageMetric_succ_time] at hS
   have hsc := fun b' => hscale e he b' haτ h4
   have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
   have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
@@ -144,7 +144,7 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
   exact ⟨fun ⟨x, hx, hzx⟩ => hn1 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩,
     fun ⟨x, hx, hzx⟩ => hn2 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩⟩
 
-theorem exists_hnc_of_records_P6SB2 :
+theorem exists_hnc_of_records :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {q : CutoffParameters} {T₀ : ℝ}
         (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q),
@@ -156,14 +156,14 @@ theorem exists_hnc_of_records_P6SB2 :
             ((records e he).static b).neck.scale / 2) →
           ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
             w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
-  have hna := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  have hna := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨hna.choose, hna.choose_spec.1, ?_⟩
   intro H q T₀ records hacc hm hcan e he w hw
   have h := hna.choose_spec.2 (records e he) hacc hm (hcan e he) (Dcap := q.modelRadius - 1)
     (by simp only [sub_add_cancel, le_refl]) w hw
   simpa only [sub_add_cancel] using h
 
-theorem lt_scale_of_age_dichotomy_P6SB2 {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 < θ₀) (hsi : 0 < si)
+theorem lt_scale_of_age_dichotomy {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 < θ₀) (hsi : 0 < si)
     (hse : 0 < se) (haei : ae ≤ ai) (hai : ai ≤ θ₀ * si⁻¹) (hMi : M < si)
     (hMe : ae ≤ θ₀ * se⁻¹ → M < se) : M < se := by
   by_cases h : ae ≤ θ₀ * se⁻¹
@@ -173,7 +173,7 @@ theorem lt_scale_of_age_dichotomy_P6SB2 {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 
     have h3 : si < se := (inv_lt_inv₀ hse hsi).mp h2
     exact hMi.trans h3
 
-theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
+theorem ObservedHistory.capCeiling_of_firstExit_sep
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -246,7 +246,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
       t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ →
       metricScalarAt ((K n).toHistory.event i).outputMetric (A.point i.succ le_rfl hl) ≤
         2 * (max (max 1 Cg) 1 * R n) := by
-  have hnh := exists_hnc_of_records_P6SB2.{u}
+  have hnh := exists_hnc_of_records.{u}
   let ε₀ := hnh.choose
   obtain ⟨hε₀, hnc0⟩ := hnh.choose_spec
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
@@ -325,13 +325,13 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hRa' : 1 ≤ R n * a :=
     (hRa n).trans (mul_le_mul_of_nonneg_left haSr (hR n).le)
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
-    (K n).activeStage_eq_succ_P6SB i (j n) hl a haval
+    (K n).activeStage_eq_succ i (j n) hl a haval
   have hact_σ : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).eventCount := by
     rw [hact_σ]
     exact Fin.castSucc_lt_last (j n)
-  have htr := trace_transport_both_P6SB ((K n).toHistory.activeStage_mono haσ) (y n)
+  have htr := trace_transport_both ((K n).toHistory.activeStage_mono haσ) (y n)
     hact_a.symm hact_σ.symm (hyG n).symm A
   let A' := htr.choose
   have hA' := htr.choose_spec
@@ -344,7 +344,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     change riemannianEDistOf _ (y n) (y n) < ENNReal.ofReal (1 / Real.sqrt (R n))
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos one_pos (Real.sqrt_pos.mpr (hR n)))
-  have hcst := cstar_numerics_P6SP
+  have hcst := cstar_numerics
     (Qb := Qb) (R := R n) (Rad := 1) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith only [hL4])
     (by linarith only [hL5])
   have hℓ := hcst.1
@@ -377,7 +377,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     have hej := hact_j e he4
     have hse : 0 < ((rec' e he).static b').neck.scale := ((rec' e he).static b').neck.scale_pos
     have hM : 2 * (2 * (Qb * R n)) < ((rec' e he).static b').neck.scale :=
-      lt_scale_of_age_dichotomy_P6SB2 hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
+      lt_scale_of_age_dichotomy hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
         (hsep4 n i hi b hl hage) (hsep4 n e (hi.trans he) b' hej)
     have hRQ : R n ≤ Qb * R n := le_mul_of_one_le_left (hR n).le hQb1
     have h6 : 2 * (3 / r ^ 2) < ((rec' e he).static b').neck.scale := by
@@ -389,10 +389,10 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     · rw [max_eq_left hm]
       exact h6
   have hL0 : 0 ≤ L n := le_trans zero_le_one hL6
-  have hprotC' := ObservedHistory.hprotC_of_ceiling_guarded_P6SB2 (K n).toHistory (haT n)
+  have hprotC' := Topology.ObservedHistory.hprotC_of_ceiling_guarded (K n).toHistory (haT n)
     (hsmall n) (hclock n) (seedTrace n) (hsT n) (has n) (y n) (L n) (hR n) hL0 (hgood n) hQb hstep
     haS haσ hσlast haL hdepth hz A' rec' hDm' hnc' hscale'
-  have hceil := ObservedHistory.scalar_le_two_mul_crossSlab_ceiling_CXJD (Cball := 1) (Qb := Qb)
+  have hceil := Topology.ObservedHistory.scalar_le_two_mul_crossSlab_ceiling (Cball := 1) (Qb := Qb)
     (T := T) (K := Qb * R n / κ ^ 2) (ℓ := κ / Real.sqrt (Qb * R n)) (D := 1) hC2
     (K n).toHistory (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n)
     (y n) (L n) (hR n) (hgood n) hQb hstep haS haσ hσlast haL hdepth hRa' hz A' hℓ hKℓ hℓr hKr
@@ -400,10 +400,10 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     (hdσ n) hnum a le_rfl haσ
   have hpt := hA' i.succ ((K n).toHistory.activeStage a) hact_a.symm le_rfl hl
     ((K n).toHistory.activeStage_mono (le_refl a)) ((K n).toHistory.activeStage_mono haσ)
-  rw [scalar_output_of_stage_P6SB (K n).toHistory i hact_a _ _ hpt] at hceil
+  rw [scalar_output_of_stage (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
-theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
+theorem ObservedHistory.hnotKev_of_firstExit_sep
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -477,10 +477,10 @@ theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
       A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
         t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  have hcw := exists_capWindow_scalar_lower_C11G.{u}
+  have hcw := exists_capWindow_scalar_lower.{u}
   let ε₀ := hcw.choose
   obtain ⟨hε₀, hlow⟩ := hcw.choose_spec
-  have hceil := ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
+  have hceil := Topology.ObservedHistory.capCeiling_of_firstExit_sep
     hC2 hjt htj σ hσ y yG hyG R hR hR1 hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall
     hclock a₀ ha₀ hpin hRa T₀ hT₀ hOld hdσ hwin recordsK hsepT hθ₀ hRlt hcanK haccK hradK hordK
     hsep4

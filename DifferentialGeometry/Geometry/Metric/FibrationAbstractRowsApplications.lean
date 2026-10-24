@@ -16,7 +16,7 @@ open Set Metric
 
 namespace DifferentialGeometry.Analysis
 
-theorem fc46_two_node_chain :
+theorem two_node_chain :
     ∃ f : Fin 2 → ℝ, (∀ i, 0 < f i) ∧ f 0 < 1 ∧ 1 / f 0 < f 1 := by
   let r : Fin 2 → Fin 2 → Prop := fun j i => j < i
   have hr : ∀ i, ¬ Relation.TransGen r i i := by
@@ -38,7 +38,7 @@ theorem fc46_two_node_chain :
   · have h1 : 0 < f 1 ∧ (f 0)⁻¹ < f 1 := by simpa [A] using hf 1
     simpa using h1.2
 
-theorem fc06_identity_graph_onto :
+theorem identity_graph_onto :
     let T : ℝ →L[ℝ] WithLp 2 (ℝ × ℝ) :=
       (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.toContinuousLinearMap.comp
         ((ContinuousLinearMap.id ℝ ℝ).prod 0)
@@ -51,18 +51,18 @@ theorem fc06_identity_graph_onto :
     (T.comp (ContinuousLinearMap.id ℝ ℝ)) (by simp) one_pos
   exact h.1
 
-theorem fc05_zero_cutoff_pointwise (y₁ y₂ : ℝ) (a b : ℝ →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε)
+theorem zero_cutoff_pointwise (y₁ y₂ : ℝ) (a b : ℝ →L[ℝ] ℝ) {ε : ℝ} (hε : 0 ≤ ε)
     (hclose : ‖y₁ - y₂‖ ≤ ε) (hDclose : ‖a - b‖ ≤ ε) :
     max ‖scaledCutoffBlock 1 (fun _ : ℝ => (0 : ℝ)) y₁ - scaledCutoffBlock 1 (fun _ => 0) y₂‖
       ‖(fderiv ℝ (scaledCutoffBlock 1 (fun _ : ℝ => (0 : ℝ))) y₁).comp a -
         (fderiv ℝ (scaledCutoffBlock 1 (fun _ : ℝ => (0 : ℝ))) y₂).comp b‖ ≤ ε := by
-  have h := fc05_row_pointwise (φ := fun _ : ℝ => (0 : ℝ)) contDiff_const (s := 1) (C := 0)
+  have h := row_pointwise (φ := fun _ : ℝ => (0 : ℝ)) contDiff_const (s := 1) (C := 0)
     (L₁ := 0) (L₂ := 0) one_pos le_rfl le_rfl le_rfl (fun _ => by simp)
     (by simp) (fun _ => by simp) (fun _ => by simp)
     y₁ y₂ a b hε (norm_nonneg b) hclose hDclose le_rfl
   simpa using h
 
-theorem fc32_trivial_adjustment (y : ℝ) :
+theorem trivial_adjustment (y : ℝ) :
     (⊤ : Submodule ℝ ℝ)ᗮ.starProjection
         (adjustmentMap ⊤ id ((fun _ : ℝ => (0 : ℝ)) ∘ (⊤ : Submodule ℝ ℝ).starProjection) y) =
       (⊤ : Submodule ℝ ℝ)ᗮ.starProjection y :=

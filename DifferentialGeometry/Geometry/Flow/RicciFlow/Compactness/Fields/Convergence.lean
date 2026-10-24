@@ -132,14 +132,12 @@ structure FlowMetricConvergenceData
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (β ψ : Real) where
-
   φ : Nat -> Nat
   strictMono : StrictMono φ
   gInf : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     Real -> SmoothRiemannianMetric I P.M
-
   convergence : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -150,7 +148,6 @@ structure FlowMetricConvergenceData
         forall t, t ∈ Set.Icc β ψ ->
           metricDerivNormSupOn (I := I) K p
             (gSeqExt (I := I) Φ R bf hsrc htgt (φ k) t) (gInf t) R < ε
-
   convergencePt : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Cobordism.HomotopySphere
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 namespace DifferentialGeometry.Topology
 
@@ -140,7 +141,7 @@ theorem simplyConnected_acyclic_compl_chartDisk_of_homotopy_sphere {n : ℕ} (hn
     SimplyConnectedSpace ((d '' diskInterior n)ᶜ : Set M) ∧
       SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of ((d '' diskInterior n)ᶜ : Set M)) := by
   have : SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
-    simplyConnectedSpace_sphere (by omega)
+    simplyConnectedSpace_sphere_of_two_le (by omega)
   have : SimplyConnectedSpace M := e.simplyConnectedSpace
   exact ⟨simplyConnectedSpace_compl_chartDisk hn hd,
     SingularPair.acyclic_compl_image_diskInterior_integerCoefficients (by omega) e hd⟩

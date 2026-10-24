@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFourthBcadP6AN4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFourthFinalHgoodP6AN4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowT1FinalP6TF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section T0
 
-theorem ObservedHistory.hbcadC_final_of_pickedCenter_P6TF
+theorem ObservedHistory.hbcadC_of_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -96,8 +97,8 @@ theorem ObservedHistory.hbcadC_final_of_pickedCenter_P6TF
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
       PickedCenterNeighborhood_final_C11PT1 Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1
         C2 Cgrad (K n) (G n) (σ n) (y n)) :
-    ObservedHistory.ShallowBcadC_C11SH (fun n => (K n).toHistory) σ y R := by
-  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := shallowBcadC_of_sliceRC_any_P6AN4.{u}
+    Topology.ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R := by
+  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := shallowBcadC_of_sliceRC_any.{u}
   refine hT0 K σ y R hRpos ?_ ?_
   · refine Eventually.of_forall fun n => ?_
     have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -111,7 +112,7 @@ end T0
 
 section Anchor4Final
 
-theorem hdistW_finalSlab_of_pickedCenter_P6TF :
+theorem hdistW_finalSlab_of_pickedCenter :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -235,7 +236,7 @@ theorem hdistW_finalSlab_of_pickedCenter_P6TF :
           ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+      ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
           seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
@@ -356,10 +357,10 @@ theorem hdistW_finalSlab_of_pickedCenter_P6TF :
   have hRpos : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  exact hdistW_finalSlab_of_hgood_local_P6AN4 hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF
+  exact hdistW_finalSlab_of_hgood_local hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hβ2
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC
-    (ObservedHistory.hbcadC_final_of_pickedCenter_P6TF (C1 := C1K) (C2 := C2K) (Cgrad := CgradK)
+    (ObservedHistory.hbcadC_of_pickedCenter (C1 := C1K) (C2 := C2K) (Cgrad := CgradK)
       hθ₀ hεK hκ hphiK hCgK (fun n => (htl n).trans (htK n)) hG recordsFK hHIK hcanK hδFK haccK
       hradK hordK hscaleK hbirthAK hpinchK0 hslabK hpinchFK hderFK σ y R hRpos hqRK hT₀K Tn aSeed
       haT hsT has pT seedTrace L hL hwin ρnc hradii hdistQC hPCF)

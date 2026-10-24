@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
 

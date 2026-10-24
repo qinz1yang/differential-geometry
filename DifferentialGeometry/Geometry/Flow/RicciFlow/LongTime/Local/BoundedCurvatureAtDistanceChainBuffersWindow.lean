@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_window_P6WB
+theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_window
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (c : ℝ) (hc : c < T)
@@ -47,7 +49,7 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
       exact hz.le)
   rwa [hL] at h
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB
+theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_window
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (c : ℝ) (hc : c < T)
@@ -62,8 +64,8 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
     (hp : A.flow.scalar T p ≤ Mb) :
     ∀ z ∈ riemannianBallOf (A.flow.base.metric T) p
       (localPropagationRadius C / (2 * Real.sqrt (2 * Mb))), A.flow.scalar T z ≤ 6 * Mb :=
-  A.scalar_le_six_mul_on_ball_of_gradient_bound_window_P6WB C hMb hqMb U c hc hgradient p
-    (A.eventually_moving_ball_subset_of_terminal_ball_P6L U p
+  A.scalar_le_six_mul_on_ball_of_gradient_bound_window C hMb hqMb U c hc hgradient p
+    (A.eventually_moving_ball_subset_of_terminal_ball U p
       (by have := localPropagationRadius_pos C.coe_nonneg; positivity) hUT) hp
 
 private theorem two_mul_lt_of_mul_sub_one_lt_P6WB {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
@@ -138,7 +140,7 @@ private theorem four_mul_le_of_depth_P6WB {M τ K₃ θ₂ θ : ℝ} (hτ : M * 
   rw [this]
   linarith
 
-theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_window_P6WB
+theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_window
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -229,7 +231,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_wi
     (fun k hk z hz => by
       rcases lt_or_eq_of_le hk with hlt | heq
       · rw [hδlt k hlt] at hz
-        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static_window_P6WB Cgrad hMb hqMb U
+        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static_window Cgrad hMb hqMb U
           a ha hgradient (p k) (hchainU k hlt) (hpR k hlt) z hz).trans hM6
       · subst heq
         rw [hδN] at hz
@@ -244,7 +246,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_wi
       exact hz)
   exact ⟨first, hfirst, fun z hz => hS z hz⟩
 
-theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_window_P6WB
+theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_window
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -343,7 +345,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_wind
     rw [hMbdef, show 2 * ((K + 1) * L * Q) = 2 * ((K + 1) * L) * Q by ring,
       Real.sqrt_mul (by positivity)]
     field_simp
-  refine RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_window_P6WB H A x U
+  refine Topology.RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_window H A x U
     a ha htrace hgradient p hp0 hMb (hqQ.trans ?_) hpR hchainU (fun k hk => ?_) hRnpos hlast hlastU
     hM6 hMC hMK hM1 hθ₂0.le ?_ (ctime_mul_le_half_P6WB Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
     (four_mul_le_of_depth_P6WB hτ hθ₂a hK₃1) ?_

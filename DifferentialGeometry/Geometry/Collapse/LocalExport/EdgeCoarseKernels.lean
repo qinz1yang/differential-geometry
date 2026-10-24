@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem normalized_coarse_border_LC87 {M : Type*} [m : MetricSpace M] {p : M} {r Δ τ : ℝ}
+theorem normalized_coarse_border {M : Type*} [m : MetricSpace M] {p : M} {r Δ τ : ℝ}
     {A : Set M} (Q : M → WithLp 2 (ℝ × ℝ)) (hr : 0 < r) (h0 : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * (Δ * r)), ∀ y ∈ ball p (200 * (Δ * r)),
       |dist (Q x) (Q y) - dist x y| ≤ τ * (Δ * r))
@@ -249,7 +250,7 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
   have hr : 0 < ρ p := hρpos p
   obtain ⟨Y, mY, q, Fp, hrel⟩ := (hQ p hp).2.2.2.2.2.2.2
   refine ⟨Y, mY, q, Fp, fun z => (ρ p)⁻¹ • Q p z, fun z => ?_,
-    normalized_coarse_border_LC87 (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
+    normalized_coarse_border (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
       (hQ p hp).2.2.2.1 (hQ p hp).2.2.2.2.2.1 (hQ p hp).2.2.2.2.2.2.1, ?_⟩
   · change (ρ p)⁻¹ * (Q p z).fst = _
     rw [hrel z, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]

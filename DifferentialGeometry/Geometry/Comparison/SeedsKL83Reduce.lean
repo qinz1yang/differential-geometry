@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem modelVolume_neg_one_ratio_O6 {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε : 0 < ε) :
+theorem modelVolume_neg_one_ratio {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ ∀ s t : ℝ, σ₀ ≤ s → s ≤ 1 / 2 → 0 ≤ t → t ≤ δ →
       modelVolume (-((1 : ℝ) ^ 2)) 3 (s + t) ≤ (1 + ε) * modelVolume (-((1 : ℝ) ^ 2)) 3 s := by
   set f := fun x : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 x with hf
@@ -33,7 +33,7 @@ theorem modelVolume_neg_one_ratio_O6 {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε 
     (by rw [Real.dist_eq]; rw [abs_of_nonneg (by linarith)]; linarith)
   rw [Real.dist_eq] at hd
   have hlow : euclideanUnitBallVolume 3 * σ₀ ^ 3 ≤ f s := by
-    have h1 := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1) zero_le_one hs0
+    have h1 := euclid_le_modelVolume_neg_sq_three (q := 1) zero_le_one hs0
     have h2 : σ₀ ^ 3 ≤ s ^ 3 := pow_le_pow_left₀ hσ₀.le hs 3
     calc euclideanUnitBallVolume 3 * σ₀ ^ 3 ≤ euclideanUnitBallVolume 3 * s ^ 3 := by gcongr
       _ ≤ f s := h1
@@ -41,7 +41,7 @@ theorem modelVolume_neg_one_ratio_O6 {σ₀ ε : ℝ} (hσ₀ : 0 < σ₀) (hε 
   change f (s + t) ≤ (1 + ε) * f s
   nlinarith [hlow]
 
-theorem almost_euclidean_subball_of_core_O6
+theorem almost_euclidean_subball_of_core
     (hcore : ∀ w : ℝ, 0 < w → ∀ ε₁ : ℝ, 0 < ε₁ → ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
@@ -62,7 +62,7 @@ theorem almost_euclidean_subball_of_core_O6
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b := by
   intro w hw ε hε
   obtain ⟨σ₀, hσ₀, hc⟩ := hcore w hw (ε / 2) (by positivity)
-  obtain ⟨δ, hδ, hδ2, hratio⟩ := modelVolume_neg_one_ratio_O6 hσ₀ (by positivity : 0 < ε / 2)
+  obtain ⟨δ, hδ, hδ2, hratio⟩ := modelVolume_neg_one_ratio hσ₀ (by positivity : 0 < ε / 2)
   refine ⟨min (σ₀ / 2) δ, by positivity, ?_⟩
   intro X _ _ _ _ _ g p r hr hsec hvol
   set θ := min (σ₀ / 2) δ with hθ
@@ -148,7 +148,7 @@ theorem almost_euclidean_subball_of_core_O6
   have hs0 : σ₀ ≤ σ / r := (le_div_iff₀ hr).mpr hσ
   have hs2 : σ / r ≤ 1 / 2 := (div_le_iff₀ hr).mpr (by linarith)
   have hrat := hratio (σ / r) θ hs0 hs2 hθpos.le (min_le_right _ _)
-  have hV1pos : 0 < V1 (σ / r) := modelVolume_neg_one_pos_O3 (by positivity)
+  have hV1pos : 0 < V1 (σ / r) := modelVolume_neg_one_pos (by positivity)
   have hVσρ_le : V (σ + ρ) ≤ (1 + ε / 2) * V σ := by
     rw [hVσρ, hVσ]
     have hr3 : 0 < r ^ 3 := by positivity
@@ -157,9 +157,9 @@ theorem almost_euclidean_subball_of_core_O6
       _ = (1 + ε / 2) * (r ^ 3 * V1 (σ / r)) := by ring
   have hVσpos : 0 < V σ := by rw [hVσ]; positivity
   have hVσρpos : 0 < V (σ + ρ) := by
-    rw [hVσρ]; exact mul_pos (by positivity) (modelVolume_neg_one_pos_O3 (by positivity))
+    rw [hVσρ]; exact mul_pos (by positivity) (modelVolume_neg_one_pos (by positivity))
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ V b := by
-    have h := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1 / r) (by positivity) hb.le
+    have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
   have hchain : ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b) ≤

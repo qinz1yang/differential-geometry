@@ -9,7 +9,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-theorem abs_sub_le_of_sq_FXC1 {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hd : 0 ≤ d) (he : 0 ≤ e)
+theorem abs_sub_le_of_sq {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hd : 0 ≤ d) (he : 0 ≤ e)
     (hP2 : P ^ 2 = A ^ 2 + d ^ 2) (hQ2 : Q ^ 2 = A ^ 2 + e ^ 2) : |P - Q| ≤ |d - e| := by
   have key : ∀ {P Q d e : ℝ}, 0 ≤ P → 0 ≤ Q → 0 ≤ d → 0 ≤ e → P ^ 2 = A ^ 2 + d ^ 2 →
       Q ^ 2 = A ^ 2 + e ^ 2 → e ≤ d → P - Q ≤ d - e ∧ Q ≤ P := by
@@ -32,7 +32,7 @@ theorem abs_sub_le_of_sq_FXC1 {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (h
     rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
     linarith
 
-theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSpace X] {p : X}
+theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X] {p : X}
     {β Δ b s : ℝ} (hβ : β ≤ 3 / 20) (h2 : HasEuclideanSplitting.{u, v} p 2 β) (hb : b ≤ 1 / 6)
     (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) : ¬ isEdgePoint.{u, v} p Δ b s := by
   rintro ⟨Y, mY, q, C, hC, -, ⟨F⟩, ⟨G⟩⟩
@@ -79,7 +79,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSp
             ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ)] := by
         ext i
         fin_cases i <;> simp [π]
-      rw [this, norm_sq_mk_SMR]
+      rw [this, norm_sq_mk]
     have hd1 : dist (F.toFun x).fst (F.toFun y).fst ^ 2 =
         ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
       rw [Real.dist_eq, sq_abs]
@@ -87,7 +87,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSp
     generalize hg2 : ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ) = g₂ at hnorm hGd
     generalize hdd : dist (F.toFun x).snd (F.toFun y).snd = d at hsq hGd
     have hd0 : 0 ≤ d := hdd ▸ dist_nonneg
-    have hP := abs_sub_le_of_sq_FXC1 (P := dist (F.toFun x) (F.toFun y))
+    have hP := abs_sub_le_of_sq (P := dist (F.toFun x) (F.toFun y))
       (Q := ‖π x - π y‖) (A := (F.toFun x).fst - (F.toFun y).fst) (d := d) (e := |g₁ - g₂|)
       dist_nonneg (norm_nonneg _) hd0 (abs_nonneg _) (by rw [hsq, hd1]) (by rw [hnorm, sq_abs])
     have hGd' : |(d - |g₁ - g₂|)| ≤ s := by
@@ -106,7 +106,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two_FXC1 {X : Type u} [MetricSp
       fin_cases i <;> simp [π, hFp, hGq]
     rw [this, norm_zero]
     norm_num
-  exact not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR hβ (by linarith) π hπ hH hp0
+  exact not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ (by linarith) π hπ hH hp0
     (n := 2) le_rfl q' ⟨f⟩
 
 end DifferentialGeometry.MetricGeometry

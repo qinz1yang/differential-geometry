@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal NNReal
+open scoped _root_.Topology Manifold ContDiff ENNReal NNReal
 open DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -964,7 +964,7 @@ theorem points_target_tail
     hdata hcomplete hconn q δ
     (fun gamma => hqdata gamma)
 
-theorem actual_cm_tail
+theorem cm_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (d : SeqBallNormalChartData (I := I) X inp.decay)
     (CB : Nat → Real) (hCB : ∀ p : Nat, 0 ≤ CB p)
@@ -1097,7 +1097,7 @@ theorem actual_cm_tail
               (chiL.inv (centerOfMass (I := I) Yl.metric (mu z)
                 points join p rad hcm))
               z ≤ 4 * rad := by
-  exact BoundedGeometryNormalChartData.actual_cm_tail inp
+  exact BoundedGeometryNormalChartData.cm_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys P L hr phi hphi U C0 C1 aInf Jinf Jbarinf
     hdata hcomplete hconn q δ

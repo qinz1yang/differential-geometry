@@ -7,7 +7,7 @@ open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometr
 open scoped BigOperators ContDiff Manifold
 namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
-theorem two_center_cloud_has_actual_nearest_stationarity :
+theorem two_center_cloud_has_nearest_stationarity :
     dist (center false) (center true) = 1 ∧
       offset ∈ (domain false : Set H) ∩ (domain true : Set H) ∧
     let S : Set H := range center
@@ -64,6 +64,6 @@ theorem two_center_cloud_has_actual_nearest_stationarity :
   letI := hcs
   refine ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hnormal, ?_⟩
-  exact nearestMap_residual_mem_actual_normal _ q hemb (fun z => (hnearest z).1)
+  exact nearestMap_residual_mem_normal _ q hemb (fun z => (hnearest z).1)
 
 end DifferentialGeometry.MetricGeometry.NearestJetsExamples

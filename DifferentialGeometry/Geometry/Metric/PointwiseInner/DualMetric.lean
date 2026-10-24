@@ -6,8 +6,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

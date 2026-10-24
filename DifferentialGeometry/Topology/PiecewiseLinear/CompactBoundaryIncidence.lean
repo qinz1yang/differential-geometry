@@ -12,22 +12,22 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
 
 private theorem source_subset_boundary_of_ne
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    {m l : Section34CompactLabelOf K K'} (hml : src m ⊆ src l) (hne : m ≠ l) :
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) (hne : m ≠ l) :
     src m ⊆ srcBd l := by
   obtain ⟨-, -, -, -, -, -, -, hbd, -⟩ := hcut
   rw [hbd l]
   exact subset_iUnion₂_of_subset m ⟨hml, hne⟩ subset_rfl
 
-theorem Section34CompactCutFrame.tetra_eq_of_boundary_triangle
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (s : Section34CompactSimplexIndex K 3)
+theorem CompactCutFrame.tetra_eq_of_boundary_triangle
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (s : CompactSimplexIndex K 3)
     (hs : convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space)
-    {t u : Section34CompactSimplexIndex K 4}
-    (hst : Section34Incident s.1 t.1) (hsu : Section34Incident s.1 u.1) : t = u := by
+    {t u : CompactSimplexIndex K 4}
+    (hst : Incident s.1 t.1) (hsu : Incident s.1 u.1) : t = u := by
   classical
   let _ : DecidableEq E3 := Classical.decEq E3
   obtain ⟨-, hK, -, hman, -⟩ := hcut
@@ -39,7 +39,7 @@ theorem Section34CompactCutFrame.tetra_eq_of_boundary_triangle
     rw [← hfront]
     exact hs (s.1.centroid_mem_convexHull (K.nonempty_of_mem_faces s.2.1))
   obtain ⟨v, hv⟩ := (hman.mem_boundaryComplex_iff_unique_coface K s.2.2).mp hsBd
-  have huniq (a : Section34CompactSimplexIndex K 4) (hsa : Section34Incident s.1 a.1) :
+  have huniq (a : CompactSimplexIndex K 4) (hsa : Incident s.1 a.1) :
       a.1 = insert v s.1 := by
     have hsub : s.1 ⊆ a.1 := face_subset_of_mem_openSimplex_of_mem_convexHull K s.2.1 a.2.1
       (centroid_mem_openSimplex (K.nonempty_of_mem_faces s.2.1))
@@ -53,12 +53,12 @@ theorem Section34CompactCutFrame.tetra_eq_of_boundary_triangle
     rw [← hwa, hwv]
   exact Subtype.ext ((huniq t hst).trans (huniq u hsu).symm)
 
-theorem Section34CompactCutFrame.exists_tetra_pair_of_not_boundary_triangle
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (s : Section34CompactSimplexIndex K 3)
+theorem CompactCutFrame.exists_tetra_pair_of_not_boundary_triangle
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (s : CompactSimplexIndex K 3)
     (hs : ¬ convexHull ℝ (s.1 : Set E3) ⊆ frontier K.space) :
-    ∃ t u : Section34CompactSimplexIndex K 4, t ≠ u ∧
-      Section34Incident s.1 t.1 ∧ Section34Incident s.1 u.1 := by
+    ∃ t u : CompactSimplexIndex K 4, t ≠ u ∧
+      Incident s.1 t.1 ∧ Incident s.1 u.1 := by
   classical
   let _ : DecidableEq E3 := Classical.decEq E3
   obtain ⟨-, hK, -, hman, -⟩ := hcut
@@ -74,9 +74,9 @@ theorem Section34CompactCutFrame.exists_tetra_pair_of_not_boundary_triangle
     hpair.symm.subset (mem_insert v {w})
   have hw : w ∉ s.1 ∧ insert w s.1 ∈ K.faces :=
     hpair.symm.subset (mem_insert_of_mem v (mem_singleton w))
-  let t : Section34CompactSimplexIndex K 4 :=
+  let t : CompactSimplexIndex K 4 :=
     ⟨insert v s.1, hv.2, by rw [Finset.card_insert_of_notMem hv.1, s.2.2]⟩
-  let u : Section34CompactSimplexIndex K 4 :=
+  let u : CompactSimplexIndex K 4 :=
     ⟨insert w s.1, hw.2, by rw [Finset.card_insert_of_notMem hw.1, s.2.2]⟩
   refine ⟨t, u, ?_, ?_, ?_⟩
   · intro htu
@@ -88,9 +88,9 @@ theorem Section34CompactCutFrame.exists_tetra_pair_of_not_boundary_triangle
   · exact (Finset.coe_subset.mpr (Finset.subset_insert v s.1)).trans (subset_convexHull ℝ _)
   · exact (Finset.coe_subset.mpr (Finset.subset_insert w s.1)).trans (subset_convexHull ℝ _)
 
-theorem Section34CompactCutFrame.faceArc_subset_outerFace_iff
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (a : Section34CompactArcIndex K K') (o : Section34CompactOuterVertexIndex K K') :
+theorem CompactCutFrame.faceArc_subset_outerFace_iff
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (a : CompactArcIndex K K') (o : CompactOuterVertexIndex K K') :
     src (.faceArc a) ⊆ src (.outerFace o) ↔ a.1.2 = o.1 ∧
       convexHull ℝ (a.1.1.1 : Set E3) ⊆ frontier K.space := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, harc, -, hpatch, -, -, -, -, -, -, -, -, -, -, -,
@@ -99,18 +99,18 @@ theorem Section34CompactCutFrame.faceArc_subset_outerFace_iff
     rw [harc a]
     exact inter_subset_left
   have hABd := source_subset_boundary_of_ne hcut hAV (by simp)
-  let p (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident a.1.1.1 t.1) :
-      Section34CompactPatchIndex K K' :=
+  let p (t : CompactSimplexIndex K 4) (ht : Incident a.1.1.1 t.1) :
+      CompactPatchIndex K K' :=
     ⟨(t, a.1.2), a.2.trans (convexHull_min ht (convex_convexHull ℝ _))⟩
-  have hpV (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident a.1.1.1 t.1) :
+  have hpV (t : CompactSimplexIndex K 4) (ht : Incident a.1.1.1 t.1) :
       src (.patch (p t ht)) ⊆ src (.vertexBall a.1.2) := by
     rw [hpatch (p t ht)]
     exact inter_subset_right
-  have hAp (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident a.1.1.1 t.1) :
+  have hAp (t : CompactSimplexIndex K 4) (ht : Incident a.1.1.1 t.1) :
       src (.faceArc a) ⊆ src (.patch (p t ht)) := by
     rw [hpatch (p t ht)]
     exact subset_inter ((hcut.faceArc_subset_tetraBall_iff a t).2 ht) hAV
-  have hpBd (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident a.1.1.1 t.1) :
+  have hpBd (t : CompactSimplexIndex K 4) (ht : Incident a.1.1.1 t.1) :
       src (.patch (p t ht)) ⊆ srcBd (.vertexBall a.1.2) :=
     source_subset_boundary_of_ne hcut (hpV t ht) (by simp)
   have hoV := (hcut.outerFace_subset_vertexBall_iff o o.1).2 rfl
@@ -129,10 +129,10 @@ theorem Section34CompactCutFrame.faceArc_subset_outerFace_iff
     have hA := hall (.patch (p t ht)) rfl (hAp t ht) (hpBd t ht)
     have hB := hall (.patch (p u hu)) rfl (hAp u hu) (hpBd u hu)
     have hO := hall (.outerFace o) rfl hAO hoBd
-    have hne : (.patch (p t ht) : Section34CompactLabelOf K K') ≠ .patch (p u hu) := by
+    have hne : (.patch (p t ht) : CompactLabelOf K K') ≠ .patch (p u hu) := by
       intro h
-      exact htu (congrArg (fun x : Section34CompactPatchIndex K K' => x.1.1)
-        (Section34BoundedLabel.patch.inj h))
+      exact htu (congrArg (fun x : CompactPatchIndex K K' => x.1.1)
+        (BoundedLabel.patch.inj h))
     rcases hA with hA | hA <;> rcases hB with hB | hB <;> rcases hO with hO | hO
     all_goals first
       | exact hne (hA.trans hB.symm)
@@ -142,7 +142,7 @@ theorem Section34CompactCutFrame.faceArc_subset_outerFace_iff
     obtain ⟨t, ht⟩ := hex a.1.1
     obtain ⟨f, g, hfg, hdf, hdg, hAf, hf, hAg, hg, hall⟩ :=
       CompactSourceFaceProbe.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
-    obtain ⟨c, hcP, hdc, hAc, hcBd⟩ : ∃ c : Section34CompactLabelOf K K',
+    obtain ⟨c, hcP, hdc, hAc, hcBd⟩ : ∃ c : CompactLabelOf K K',
         c ≠ .patch (p t ht) ∧ section34BoundedDim c = 2 ∧
           src (.faceArc a) ⊆ src c ∧ src c ⊆ srcBd (.vertexBall a.1.2) := by
       rcases hall (.patch (p t ht)) rfl (hAp t ht) (hpBd t ht) with hPf | hPg
@@ -162,16 +162,16 @@ theorem Section34CompactCutFrame.faceArc_subset_outerFace_iff
       have hxs := (hcut.faceArc_subset_tetraBall_iff a x.1.1).1 hAT
       have hxt := hcut.tetra_eq_of_boundary_triangle a.1.1 hs hxs ht
       have hxp : x = p t ht := Subtype.ext (Prod.ext hxt hxw)
-      exact (hcP (congrArg Section34BoundedLabel.patch hxp)).elim
+      exact (hcP (congrArg BoundedLabel.patch hxp)).elim
     | outerFace o' =>
       have hoo : o' = o := Subtype.ext
         (((hcut.outerFace_subset_vertexBall_iff o' a.1.2).1 hcV).trans hwo)
       simpa only [hoo] using hAc
     | _ => simp [section34BoundedDim] at hdc
 
-theorem Section34CompactCutFrame.markedPoint_subset_outerArc_iff
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (p : Section34CompactMarkIndex K K') (q : Section34CompactOuterEdgeIndex K K') :
+theorem CompactCutFrame.markedPoint_subset_outerArc_iff
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (p : CompactMarkIndex K K') (q : CompactOuterEdgeIndex K K') :
     src (.markedPoint p) ⊆ src (.outerArc q) ↔ p.1.2 = q.1 ∧
       convexHull ℝ (p.1.1.1 : Set E3) ⊆ frontier K.space := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, -, hmark, -, hedge, -, -, -, -, -, -, -, -, -,
@@ -180,17 +180,17 @@ theorem Section34CompactCutFrame.markedPoint_subset_outerArc_iff
     rw [hmark p]
     exact inter_subset_left
   have hQD := hcut.outerArc_subset_splitDisk q
-  let i (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident p.1.1.1 t.1) :
-      Section34CompactEdgeArcIndex K K' :=
+  let i (t : CompactSimplexIndex K 4) (ht : Incident p.1.1.1 t.1) :
+      CompactEdgeArcIndex K K' :=
     ⟨(t, p.1.2), p.2.trans (convexHull_min ht (convex_convexHull ℝ _))⟩
-  have hPi (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident p.1.1.1 t.1) :
+  have hPi (t : CompactSimplexIndex K 4) (ht : Incident p.1.1.1 t.1) :
       src (.markedPoint p) ⊆ src (.edgeArc (i t ht)) :=
     (hcut.markedPoint_subset_edgeArc_iff p (i t ht)).2 ⟨rfl, ht⟩
-  have hiD (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident p.1.1.1 t.1) :
+  have hiD (t : CompactSimplexIndex K 4) (ht : Incident p.1.1.1 t.1) :
       src (.edgeArc (i t ht)) ⊆ src (.splitDisk p.1.2) := by
     rw [hedge (i t ht)]
     exact inter_subset_right
-  have hiBd (t : Section34CompactSimplexIndex K 4) (ht : Section34Incident p.1.1.1 t.1) :
+  have hiBd (t : CompactSimplexIndex K 4) (ht : Incident p.1.1.1 t.1) :
       src (.edgeArc (i t ht)) ⊆ srcBd (.splitDisk p.1.2) :=
     source_subset_boundary_of_ne hcut (hiD t ht) (by simp)
   constructor
@@ -211,10 +211,10 @@ theorem Section34CompactCutFrame.markedPoint_subset_outerArc_iff
     have hA := hall (.edgeArc (i t ht)) rfl (hPi t ht) (hiBd t ht)
     have hB := hall (.edgeArc (i u hu)) rfl (hPi u hu) (hiBd u hu)
     have hO := hall (.outerArc q) rfl hPQ hQBd
-    have hne : (.edgeArc (i t ht) : Section34CompactLabelOf K K') ≠ .edgeArc (i u hu) := by
+    have hne : (.edgeArc (i t ht) : CompactLabelOf K K') ≠ .edgeArc (i u hu) := by
       intro h
-      exact htu (congrArg (fun x : Section34CompactEdgeArcIndex K K' => x.1.1)
-        (Section34BoundedLabel.edgeArc.inj h))
+      exact htu (congrArg (fun x : CompactEdgeArcIndex K K' => x.1.1)
+        (BoundedLabel.edgeArc.inj h))
     rcases hA with hA | hA <;> rcases hB with hB | hB <;> rcases hO with hO | hO
     all_goals first
       | exact hne (hA.trans hB.symm)
@@ -224,7 +224,7 @@ theorem Section34CompactCutFrame.markedPoint_subset_outerArc_iff
     obtain ⟨t, ht⟩ := hex p.1.1
     obtain ⟨f, g, hfg, hdf, hdg, hPf, hf, hPg, hg, hall⟩ :=
       CompactSourceFaceProbe.split_disk_boundary_thin hcut p.1.2 p ((hPi t ht).trans (hiBd t ht))
-    obtain ⟨c, hci, hdc, hPc, hcBd⟩ : ∃ c : Section34CompactLabelOf K K',
+    obtain ⟨c, hci, hdc, hPc, hcBd⟩ : ∃ c : CompactLabelOf K K',
         c ≠ .edgeArc (i t ht) ∧ section34BoundedDim c = 1 ∧
           src (.markedPoint p) ⊆ src c ∧ src c ⊆ srcBd (.splitDisk p.1.2) := by
       rcases hall (.edgeArc (i t ht)) rfl (hPi t ht) (hiBd t ht) with hif | hig
@@ -238,11 +238,11 @@ theorem Section34CompactCutFrame.markedPoint_subset_outerArc_iff
       have hsj := ((hcut.markedPoint_subset_edgeArc_iff p j).1 hPc).2
       have hjt := hcut.tetra_eq_of_boundary_triangle p.1.1 hs hsj ht
       have hji : j = i t ht := Subtype.ext (Prod.ext hjt hje)
-      exact (hci (congrArg Section34BoundedLabel.edgeArc hji)).elim
+      exact (hci (congrArg BoundedLabel.edgeArc hji)).elim
     | outerArc q' =>
       have hqe : q'.1 = p.1.2 := hstep
       have hqq : q' = q := Subtype.ext (hqe.trans he)
       simpa only [hqq] using hPc
-    | _ => simp [Section34CompactCutStep] at hstep
+    | _ => simp [CompactCutStep] at hstep
 
 end DifferentialGeometry.Topology.PiecewiseLinear

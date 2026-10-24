@@ -20,7 +20,7 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 def gaussConstF3B1 : ℝ := (∫ v : E, Real.exp (-‖v‖ ^ 2))⁻¹
 
-theorem integrable_exp_neg_sq_norm_F3B1 : Integrable (fun v : E => Real.exp (-‖v‖ ^ 2)) := by
+theorem integrable_exp_neg_sq_norm : Integrable (fun v : E => Real.exp (-‖v‖ ^ 2)) := by
   have h := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (V := E) (b := 1)
     (by simp) 0 0).norm
   refine h.congr (Eventually.of_forall fun v => ?_)
@@ -28,14 +28,14 @@ theorem integrable_exp_neg_sq_norm_F3B1 : Integrable (fun v : E => Real.exp (-�
     rw [← Complex.ofReal_pow, Complex.ofReal_re]
   simp [Complex.norm_exp, hre]
 
-theorem integral_exp_neg_sq_norm_pos_F3B1 : 0 < ∫ v : E, Real.exp (-‖v‖ ^ 2) := by
+theorem integral_exp_neg_sq_norm_pos : 0 < ∫ v : E, Real.exp (-‖v‖ ^ 2) := by
   have h := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := E) (b := 1) one_pos
   simp only [neg_mul, one_mul, div_one] at h
   rw [h]
   exact Real.rpow_pos_of_pos Real.pi_pos _
 
 theorem gaussConstF3B1_pos : 0 < gaussConstF3B1 E :=
-  inv_pos.2 (integral_exp_neg_sq_norm_pos_F3B1 E)
+  inv_pos.2 (integral_exp_neg_sq_norm_pos E)
 
 variable {E}
 
@@ -49,11 +49,11 @@ theorem continuous_gaussProfileF3B1 : Continuous (gaussProfileF3B1 (E := E)) := 
   fun_prop
 
 theorem integrable_gaussProfileF3B1 : Integrable (gaussProfileF3B1 (E := E)) :=
-  (integrable_exp_neg_sq_norm_F3B1 E).const_mul _
+  (integrable_exp_neg_sq_norm E).const_mul _
 
 theorem integral_gaussProfileF3B1 : ∫ w : E, gaussProfileF3B1 w = 1 := by
   unfold gaussProfileF3B1 gaussConstF3B1
-  rw [integral_const_mul, inv_mul_cancel₀ (integral_exp_neg_sq_norm_pos_F3B1 E).ne']
+  rw [integral_const_mul, inv_mul_cancel₀ (integral_exp_neg_sq_norm_pos E).ne']
 
 end Kernel
 
@@ -85,7 +85,7 @@ section Factor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem exp_neg_mul_sq_norm_sub_F3B1 (s : ℝ) (x y : E) :
+theorem exp_neg_mul_sq_norm_sub (s : ℝ) (x y : E) :
     Real.exp (-s * ‖x - y‖ ^ 2) =
       Real.exp (-s * ‖x‖ ^ 2) * Real.exp (⟪(2 * s) • x, y⟫) * Real.exp (-s * ‖y‖ ^ 2) := by
   rw [← Real.exp_add, ← Real.exp_add, norm_sub_sq_real, real_inner_smul_left]
@@ -99,7 +99,7 @@ section Analytic
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem analyticOnNhd_gaussMollify_F3B1 {δ : ℝ} (hδ : δ ≠ 0) {f : E → F} (hf : Continuous f)
+theorem analyticOnNhd_gaussMollify {δ : ℝ} (hδ : δ ≠ 0) {f : E → F} (hf : Continuous f)
     (hc : HasCompactSupport f) : AnalyticOnNhd ℝ (gaussMollifyF3B1 δ f) univ := by
   set s : ℝ := (δ⁻¹) ^ 2 with hs
   set c : ℝ := gaussConstF3B1 E with hcdef
@@ -108,7 +108,7 @@ theorem analyticOnNhd_gaussMollify_F3B1 {δ : ℝ} (hδ : δ ≠ 0) {f : E → F
     refine Continuous.smul ?_ hf
     fun_prop
   have hgs : HasCompactSupport g := hc.smul_left
-  have hL := analyticOnNhd_integral_exp_inner_smul_F3B1 (volume : Measure E) hgc hgs
+  have hL := analyticOnNhd_integral_exp_inner_smul (volume : Measure E) hgc hgs
   have hkey : ∀ x, gaussMollifyF3B1 δ f x =
       (|(δ ^ Module.finrank ℝ E)⁻¹| * (c * Real.exp (-s * ‖x‖ ^ 2))) •
         ∫ y, Real.exp (⟪(2 * s) • x, y⟫) • g y := by
@@ -121,7 +121,7 @@ theorem analyticOnNhd_gaussMollify_F3B1 {δ : ℝ} (hδ : δ ≠ 0) {f : E → F
       have e1 : gaussProfileF3B1 (δ⁻¹ • (x - y)) =
           c * (Real.exp (-s * ‖x‖ ^ 2) * Real.exp (⟪(2 * s) • x, y⟫) *
             Real.exp (-s * ‖y‖ ^ 2)) := by
-        rw [← exp_neg_mul_sq_norm_sub_F3B1, gaussProfileF3B1, hn, neg_mul]
+        rw [← exp_neg_mul_sq_norm_sub, gaussProfileF3B1, hn, neg_mul]
       rw [e1, hg]
       simp only [smul_smul]
       congr 1

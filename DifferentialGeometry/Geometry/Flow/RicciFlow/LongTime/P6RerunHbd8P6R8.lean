@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdAssembleP6HB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RerunEvent8P6R8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RerunFinal8P6R8
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,22 +20,22 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC)
 
 namespace ObservedHistory
 
-theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd8 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
-    (hεcone : ε ≤ coneAccuracy) (hK1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (hK2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁) (hKt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (hεcone : ε ≤ coneAccuracy) (hK1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (hK2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hKt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     (hC2' : 0 ≤ C2)
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -41,23 +43,23 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk))
     (htrans : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
-        ∀ D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+        ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
         (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁)
     (hseedFP : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -82,7 +84,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old)))
     (hcen : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -106,7 +108,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           Subtype.val '' riemannianClosedBallOf (I := ThreeModel) (H.event i).terminal.metric
             ⟨o, hco.mem_terminalRegularRegion (H.event i)⟩ r ⊆
               interior (Subtype.val '' (H.event i).old)) →
-        ∀ (D : (H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
+        ∀ (D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk) (η : ℝ), 0 < η →
         ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) H.horizon) (z : (H.stageAt t).Carrier),
           (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed ≤ t) (hvt : t ≤ Tn),
           riemannianEDistOf (H.stageMetric (H.activeStage t) t)
@@ -118,7 +120,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ENNReal.ofReal η)
     (hgapSS8 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
@@ -186,7 +188,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -269,7 +271,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w))
     (hlocH : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
           (H.activeStage_mono haT) pT)
@@ -279,7 +281,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
         0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y →
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
-        LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+        LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
           (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
@@ -294,7 +296,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (H.activeStage_mono hsT)) y))
     (hgapF8 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -370,7 +372,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -505,7 +507,7 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -539,11 +541,11 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((∀ k, ∃ i : Fin (Kh k).eventCount, (σ k : ℝ) = (Kh k).time i.succ) ∨
           (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon ∧
             (σ k : ℝ) = (Kh k).horizon)) → False :=
-  @hbd_P6HB P g F ε C1 C2 Ctime C1f C2f m η₁ C1₁ C2₁ kk Ctime₁
+  @hbd P g F ε C1 C2 Ctime C1f C2f m η₁ C1₁ C2₁ kk Ctime₁
     hcapWL hfoot htrans hseedFP hcen
-    (@hrerunE8_P6R8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+    (@hrerunE8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
       hC2' P g F hgapSS8) hlocH
-    (@hrerunF8_P6R8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+    (@hrerunF8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
       hC2' P g F hgapF8)
 
 end ObservedHistory

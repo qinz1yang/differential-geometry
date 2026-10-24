@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalLimit
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -33,7 +35,7 @@ private local instance pointedLimitRegular_O3c (L : PointedRiemannianManifold.{u
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem exists_normalized_scalar_bound_local_O3
+theorem exists_normalized_scalar_bound_of_local_volume_test
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -97,7 +99,7 @@ theorem exists_normalized_scalar_bound_local_O3
             (A i).flow.scalar (time i) (x i).val ≤ B := by
   intro R hR
   by_contra hB
-  have hL1 := exists_pointed_convergence_at_scalar_escape_local_O3
+  have hL1 := exists_pointed_convergence_at_scalar_escape_of_local_volume_test
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ σ hκ hσlim hloc
   dsimp only at hL1
@@ -180,23 +182,19 @@ private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3 {M : Type*} [To
     (hc : c ∈ Icc (f y) (f z)) :
     ∃ x, f x = c ∧ riemannianEDistOf g x z < ENNReal.ofReal r := by
   have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
-  have hconn := (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected
   have hy : y ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z y < _
-    rwa [riemannianEDistOf_comm]
+    simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_comm] using hyz
   have hz : z ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z z < _
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hr
-  obtain ⟨x, hx, hfx⟩ := hconn.intermediate_value hy hz hf.continuousOn hc
-  refine ⟨x, hfx, ?_⟩
-  have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
-  rwa [riemannianEDistOf_comm]
+    simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_self] using ENNReal.ofReal_pos.mpr hr
+  obtain ⟨x, hx, hfx⟩ :=
+    (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected.intermediate_value
+      hy hz hf.continuousOn hc
+  exact ⟨x, hfx, by simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_comm] using hx⟩
 
-theorem exists_scalar_bound_at_distance_local_O3
+theorem scalar_bound_at_distance_of_local_volume_test
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
-    ∀ ε : ℝ, ε ≤ εKL70_O2 → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
+    ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
@@ -392,7 +390,7 @@ theorem exists_scalar_bound_at_distance_local_O3
     rw [heq]
     exact hv
   obtain ⟨B, hB⟩ :=
-    exists_normalized_scalar_bound_local_O3
+    exists_normalized_scalar_bound_of_local_volume_test
     H t S hS (fun n => by rw [← hend n]; exact (S n).lt) Ctime Cgrad q hq
     (fun n j y' t' ht hqy' => hderiv n j (Fin.castSucc_lt_last j) y' t' ht hqy')
     hfinal hgrad x hQ hqQ hQlim one_pos hwindow hphi

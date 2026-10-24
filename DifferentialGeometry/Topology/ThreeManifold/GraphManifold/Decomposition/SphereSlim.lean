@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+import DifferentialGeometry.Analysis.Real.StereographicHeight
+import DifferentialGeometry.Topology.Connected.Products
 
 set_option autoImplicit false
 
@@ -10,14 +12,14 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance ballChartsSlim_FC39P0c : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsSlim : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance closureSphereConnected_FC39P0c : ConnectedSpace ClosureSphere.{0} :=
+local instance closureSphereConnected : ConnectedSpace ClosureSphere.{0} :=
   have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
@@ -128,11 +130,8 @@ theorem sphereHeight_slimMap (p : ClosureSphere.{0} × Icc (0 : ℝ) 1) :
   sphereHeight_ambient_false _
 
 theorem le_stereoHeight_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    c ≤ (t - 4) / (t + 4) ↔ 4 * (1 + c) / (1 - c) ≤ t := by
-  have hpos : (0 : ℝ) < t + 4 := by linarith
-  have h1c : (0 : ℝ) < 1 - c := by linarith
-  rw [le_div_iff₀ hpos, div_le_iff₀ h1c]
-  constructor <;> intro h <;> nlinarith
+    c ≤ (t - 4) / (t + 4) ↔ 4 * (1 + c) / (1 - c) ≤ t :=
+  DifferentialGeometry.Analysis.Real.le_stereoHeight_iff (a := 4) (by norm_num) ht hc
 
 theorem exists_ambient_of_height_lt {x : sphereW.Carrier} (hx : sphereHeight x < 1) :
     ∃ y, cycleBallAmbient false y = x ∧ sphereHeight x = (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
@@ -258,60 +257,36 @@ theorem slim_boundary_eq :
 theorem connectedComponentIn_slimEnd (b : Bool) {x : ClosureSphere.{0} × Icc (0 : ℝ) 1}
     (hx : x ∈ slimEndSet b) :
     connectedComponentIn (slimEndSet false ∪ slimEndSet true) x = slimEndSet b := by
-  have hpre : IsPreconnected (slimEndSet b) :=
-    isPreconnected_range (continuous_id.prodMk continuous_const)
-  have hsub : slimEndSet b ⊆ slimEndSet false ∪ slimEndSet true := by
-    cases b
-    exacts [subset_union_left, subset_union_right]
-  refine Subset.antisymm ?_ (hpre.subset_connectedComponentIn hx hsub)
-  have hcont : Continuous fun p : ClosureSphere.{0} × Icc (0 : ℝ) 1 => (p.2 : ℝ) :=
-    continuous_subtype_val.comp continuous_snd
-  have hUV : Disjoint {p : ClosureSphere.{0} × Icc (0 : ℝ) 1 | (p.2 : ℝ) < 1 / 2}
-      {p | 1 / 2 < (p.2 : ℝ)} :=
-    Set.disjoint_left.2 fun p (h1 : (p.2 : ℝ) < 1 / 2) (h2 : 1 / 2 < (p.2 : ℝ)) =>
-      lt_asymm h1 h2
-  have hend : ∀ {p : ClosureSphere.{0} × Icc (0 : ℝ) 1} (c : Bool), p ∈ slimEndSet c →
-      (p.2 : ℝ) = bif c then 1 else 0 := by
-    intro p c hp
-    rw [mem_slimEndSet] at hp
-    rw [hp]
-    cases c <;> rfl
-  have hcov : connectedComponentIn (slimEndSet false ∪ slimEndSet true) x ⊆
-      {p | (p.2 : ℝ) < 1 / 2} ∪ {p | 1 / 2 < (p.2 : ℝ)} := by
-    intro p hp
-    rcases connectedComponentIn_subset _ _ hp with h | h
-    · left
-      change (p.2 : ℝ) < 1 / 2
-      rw [hend false h]
-      norm_num
-    · right
-      change 1 / 2 < (p.2 : ℝ)
-      rw [hend true h]
-      norm_num
-  have hxmem := mem_connectedComponentIn (hsub hx)
-  have hxb := hend b hx
-  rcases isPreconnected_connectedComponentIn.subset_or_subset (isOpen_lt hcont continuous_const)
-    (isOpen_lt continuous_const hcont) hUV hcov with h | h
-  · cases b
-    · intro p hp
-      rcases connectedComponentIn_subset _ _ hp with h' | h'
-      · exact h'
-      · have h1 : (p.2 : ℝ) < 1 / 2 := h hp
-        rw [hend true h'] at h1
-        norm_num at h1
-    · have h1 : (x.2 : ℝ) < 1 / 2 := h hxmem
-      rw [hxb] at h1
-      norm_num at h1
-  · cases b
-    · have h1 : 1 / 2 < (x.2 : ℝ) := h hxmem
-      rw [hxb] at h1
-      norm_num at h1
-    · intro p hp
-      rcases connectedComponentIn_subset _ _ hp with h' | h'
-      · have h1 : 1 / 2 < (p.2 : ℝ) := h hp
-        rw [hend false h'] at h1
-        norm_num at h1
-      · exact h'
+  have hx2 : x.2 = iccEnd b := mem_slimEndSet.mp hx
+  have hxeq : x = (x.1, iccEnd b) := Prod.ext rfl hx2
+  have hset : slimEndSet false ∪ slimEndSet true =
+      (Set.univ : Set ClosureSphere.{0}) ×ˢ ({iccEnd false, iccEnd true} : Set (Icc (0 : ℝ) 1)) := by
+    ext p
+    constructor
+    · rintro (hp | hp)
+      · rcases hp with ⟨z, rfl⟩
+        exact Set.mk_mem_prod (mem_univ z) (by simp)
+      · rcases hp with ⟨z, rfl⟩
+        exact Set.mk_mem_prod (mem_univ z) (by simp)
+    · rintro ⟨-, hp⟩
+      rcases hp with hp | hp
+      · left
+        exact ⟨p.1, Prod.ext rfl hp.symm⟩
+      · right
+        exact ⟨p.1, Prod.ext rfl hp.symm⟩
+  rw [hxeq, hset]
+  rw [DifferentialGeometry.Topology.connectedComponentIn_prod_of_preconnected
+    (A := ClosureSphere.{0}) (B := Icc (0 : ℝ) 1)
+    (s := ({iccEnd false, iccEnd true} : Set (Icc (0 : ℝ) 1)))
+    (a := x.1) (b := iccEnd b) isPreconnected_univ (by cases b <;> simp)]
+  ext p
+  constructor
+  · rintro ⟨-, hp⟩
+    rw [Set.mem_singleton_iff] at hp
+    exact ⟨p.1, Prod.ext rfl hp.symm⟩
+  · rintro ⟨z, hz⟩
+    rw [← hz]
+    exact Set.mk_mem_prod (mem_univ z) (by simp)
 
 def slimSpherePoint : ClosureSphere.{0} :=
   ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩
@@ -403,7 +378,7 @@ theorem image_slimMap_end (b : Bool) :
   · rintro ⟨z, rfl⟩
     exact ⟨(z, iccEnd b), ⟨z, rfl⟩, rfl⟩
 
-def sphereSlimPieces : SlimPiecesV2 sphereW sphereZeroDomains sphereCuspCores where
+def sphereSlimPieces : SlimPieces sphereW sphereZeroDomains sphereCuspCores where
   count := 1
   piece _ := sphereSlimPiece
   model _ := sphereSlimModel
@@ -464,4 +439,4 @@ theorem sphereSlim_shared_eq (e : sphereSlimPieces.End)
     constructor <;> intro hx <;> linarith
   · exact absurd h.symm (Option.some_ne_none F)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

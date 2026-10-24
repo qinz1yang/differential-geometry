@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set
-open scoped Manifold ContDiff ENNReal NNReal Topology Bundle
+open scoped Manifold ContDiff ENNReal NNReal _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -58,7 +58,7 @@ theorem phaseRadius_metric
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   change d.phaseRadius R ≤ (d.chart k x).radius
   rw [d.radius_eq]
   exact (div_le_self (mul_nonneg d.ratio_pos.le (hd.mu_nonneg R))
@@ -82,7 +82,7 @@ theorem phaseRadius_chart
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   rw [d.radius_eq]
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (hd.mu_antitone hx) d.ratio_pos.le)

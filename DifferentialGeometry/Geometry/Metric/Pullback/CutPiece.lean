@@ -12,13 +12,13 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem inj_of_isInvertible_S25 {E₁ E₂ : Type*} [TopologicalSpace E₁] [AddCommMonoid E₁] [Module ℝ E₁]
+theorem inj_of_isInvertible {E₁ E₂ : Type*} [TopologicalSpace E₁] [AddCommMonoid E₁] [Module ℝ E₁]
     [TopologicalSpace E₂] [AddCommMonoid E₂] [Module ℝ E₂] {f : E₁ →L[ℝ] E₂} (h : f.IsInvertible) :
     Function.Injective f := by
   obtain ⟨A, rfl⟩ := h
   exact A.injective
 
-theorem mfderiv_injective_cutPieceMap_aux_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem mfderiv_injective_cutPieceMap_aux {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (x : D.components.piece i) :
     Function.Injective (mfderiv D.carrier.model (𝓡 3)
@@ -31,7 +31,7 @@ theorem mfderiv_injective_cutPieceMap_aux_S25 {M : ConnectedClosedOrientedManifo
     isLocalDiffeomorph_subtype_val (I := D.carrier.model) (D.components.piece i)
   have hvalx : Function.Injective (mfderiv D.carrier.model D.carrier.model
       (Subtype.val : D.components.piece i → D.carrier.Carrier) x) :=
-    inj_of_isInvertible_S25 ((hval x).isInvertible_mfderiv hn)
+    inj_of_isInvertible ((hval x).isInvertible_mfderiv hn)
   have hq : MDifferentiableAt D.carrier.model (𝓡 3) D.boundary.quotientMap x.val :=
     (D.reconstructionAtlas.quotient_smooth x.val).mdifferentiableAt hn
   have hv : MDifferentiableAt D.carrier.model D.carrier.model
@@ -74,22 +74,22 @@ theorem mfderiv_injective_cutPieceMap_aux_S25 {M : ConnectedClosedOrientedManifo
   apply hQ
   exact EquivLike.injective A ((hAe _).trans (hab.trans (hAe _).symm))
 
-theorem mfderiv_injective_cutPieceMap_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem mfderiv_injective_cutPieceMap {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (x : (D.component i).Carrier) :
     Function.Injective (mfderiv (D.component i).model (𝓡 3) (cutPieceMap D i) x) :=
-  mfderiv_injective_cutPieceMap_aux_S25 D i x
+  mfderiv_injective_cutPieceMap_aux D i x
 
-def cutMetric_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
+def cutMetric {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count) :
     SmoothRiemannianMetric (D.component i).model (D.component i).Carrier :=
-  g.pullback (cutPieceMap D i) (contMDiff_cutPieceMap D i) (mfderiv_injective_cutPieceMap_S25 D i)
+  g.pullback (cutPieceMap D i) (contMDiff_cutPieceMap D i) (mfderiv_injective_cutPieceMap D i)
 
-theorem isInducedCutMetric_cutMetric_S25 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem isInducedCutMetric_cutMetric {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (D : TorusDecomposition M) (i : Fin D.components.count) :
-    isInducedCutMetric g D i (cutMetric_S25 g D i) :=
+    isInducedCutMetric g D i (cutMetric g D i) :=
   fun _ _ _ => rfl
 
 end DifferentialGeometry.RicciFlow.LongTime

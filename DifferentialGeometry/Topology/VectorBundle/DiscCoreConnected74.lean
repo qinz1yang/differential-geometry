@@ -15,7 +15,7 @@ variable {B : Type*} [TopologicalSpace B] [ConnectedSpace B]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, NormedSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-theorem isPreconnected_closedDiscBundle_R74 (T : ℝ) :
+theorem isPreconnected_closedDiscBundle (T : ℝ) :
     IsPreconnected {z : TotalSpace F V | ‖z.2‖ ≤ T} := by
   obtain ⟨b₀⟩ := (inferInstance : Nonempty B)
   rcases lt_or_ge T 0 with hT | hT
@@ -51,12 +51,12 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N] [ChartedSpace HB B]
 
-theorem connectedSpace_discCore_R74
+theorem connectedSpace_discCore
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) {T : ℝ} (hT : 0 ≤ T) :
     ConnectedSpace {x : N // ‖(e.symm x).2‖ ≤ T} := by
   obtain ⟨b₀⟩ := (inferInstance : Nonempty B)
   have hpre : PreconnectedSpace {z : TotalSpace F V // ‖z.2‖ ≤ T} :=
-    Subtype.preconnectedSpace (isPreconnected_closedDiscBundle_R74 T)
+    Subtype.preconnectedSpace (isPreconnected_closedDiscBundle T)
   have hne : Nonempty {z : TotalSpace F V // ‖z.2‖ ≤ T} :=
     ⟨⟨zeroSection F V b₀, by
       change ‖(0 : V b₀)‖ ≤ T

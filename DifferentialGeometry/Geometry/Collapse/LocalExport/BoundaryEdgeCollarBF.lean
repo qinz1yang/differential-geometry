@@ -27,7 +27,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.collar_plane_BCG4
+theorem EdgeFamilyOn.collar_plane
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
     (hη : let c := Fe.chart j hj
@@ -77,10 +77,10 @@ theorem EdgeFamilyOn.collar_plane_BCG4
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @KleinerLottApprox.nonempty_of_le_EDP6 X (WithLp 2 (ℝ × ℝ))
+  exact @KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
-theorem EdgeFamilyOn.collar_two_stratum_BCG4
+theorem EdgeFamilyOn.collar_two_stratum
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (h3βc : 3 * βc ≤ β 2)
     (hβ2 : β 2 < 1) {j : X} (hj : j ∈ Fe.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
     (hη : let c := Fe.chart j hj
@@ -98,11 +98,11 @@ theorem EdgeFamilyOn.collar_two_stratum_BCG4
     (h3 : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
   mem_scaledSplittingStratum_two_of_plane_approx hρ
-    (Fe.collar_plane_BCG4 h3βc hβ2 hj hx hη hF1 hF2) h3
+    (Fe.collar_plane h3βc hβ2 hj hx hη hF1 hF2) h3
 
 variable {Λ : ℝ} {σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
-theorem LocalPacketsOn.circle_chart_of_two_BCG4
+theorem LocalPacketsOn.circle_chart_of_two
     (L : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       U₁ U₂)
     (hγ : 0 ≤ γ) {x : X} (hxU : x ∈ U₁) (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2) :
@@ -148,7 +148,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnBF.edgeB_collar_circle_cover_BCG4
+theorem LocalPacketsOnBF.edgeB_collar_circle_cover
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hγ : 0 ≤ γ) :
     ∀ j ∈ F.edgeB.centres, j ∈ Ue₁ ∧ ∀ x, dist x j < 1000 * Δ * ρ j →
@@ -160,9 +160,9 @@ theorem LocalPacketsOnBF.edgeB_collar_circle_cover_BCG4
          ‖c.coord x‖ < 2 * (1 + γ)) := fun j hj =>
   ⟨F.edgeB.centres_subset hj, fun _ hx h2 =>
     ⟨F.edgeB_domain j hj (mem_ball.mpr hx),
-      F.toLocalPacketsOn.circle_chart_of_two_BCG4 hγ (F.edgeB_domain j hj (mem_ball.mpr hx)) h2⟩⟩
+      F.toLocalPacketsOn.circle_chart_of_two hγ (F.edgeB_domain j hj (mem_ball.mpr hx)) h2⟩⟩
 
-theorem LocalPacketsOnBF.edgeB_collar_circle_BCG4
+theorem LocalPacketsOnBF.edgeB_collar_circle
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (hΔ : 1 ≤ Δ)
     {j : X} (hj : j ∈ F.edgeB.centres) {x : X} (hx : dist x j < 100 * Δ * ρ j)
@@ -185,12 +185,12 @@ theorem LocalPacketsOnBF.edgeB_collar_circle_BCG4
         (let c := F.circle.chart a ha
          letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
          ‖c.coord x‖ < 2 * (1 + γ)) := by
-  have h2 := F.edgeB.collar_two_stratum_BCG4 h3βc hβ2 hj hx hη hF1 hF2 h3
+  have h2 := F.edgeB.collar_two_stratum h3βc hβ2 hj hx hη hF1 hF2 h3
   have hρj := hρ j
   have hx' : dist x j < 1000 * Δ * ρ j := by
     have : 0 < Δ * ρ j := mul_pos (by linarith) hρj
     nlinarith
-  exact ⟨h2, (F.edgeB_collar_circle_cover_BCG4 hγ j hj).2 x hx' h2⟩
+  exact ⟨h2, (F.edgeB_collar_circle_cover hγ j hj).2 x hx' h2⟩
 
 end Final
 

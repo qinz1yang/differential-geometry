@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
+import DifferentialGeometry.Geometry.Coordinates.StereographicDerivatives
 
 set_option autoImplicit false
 noncomputable section
@@ -35,12 +36,18 @@ theorem hasFDerivAt_capDenInv (v : E3) :
     HasFDerivAt ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient)
       (ContinuousLinearMap.toSpanSingleton ℝ (-(standardNeckCapDenAmbient v ^ 2)⁻¹) ∘SL
         ((2 * standardNeckCapAmbientRadius ^ 2) • innerSL ℝ v)) v := by
-  have hden : HasFDerivAt (fun w : E3 => standardNeckCapDenAmbient w)
-      ((2 * standardNeckCapAmbientRadius ^ 2) • innerSL ℝ v) v := by
-    simpa only [standardNeckCapDenAmbient_eq] using hasFDerivAt_capDen v
-  have hne : standardNeckCapDenAmbient v ≠ 0 :=
-    fun hzero => standardNeckCapDenNe v (by simpa only [standardNeckCapDenAmbient_eq] using hzero)
-  exact (hasFDerivAt_inv hne).comp v hden
+  have h := DifferentialGeometry.Geometry.hasFDerivAt_inv_one_add_mul_norm_sq
+    (E := E3) standardNeckCapAmbientRadius standardNeckCapRadius_pos v
+  have hfun : ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient) =
+      fun w : E3 => (1 + standardNeckCapAmbientRadius ^ 2 * ‖w‖ ^ 2)⁻¹ := by
+    funext w
+    rw [Function.comp_apply, standardNeckCapDenAmbient_eq]
+  rw [hfun]
+  convert h using 1
+  ext w
+  simp [ContinuousLinearMap.toSpanSingleton_apply, standardNeckCapDenAmbient_eq,
+    div_eq_mul_inv]
+  ring
 
 theorem hasFDerivAt_capNumT (v : E3) :
     HasFDerivAt (fun w : E3 => 1 - standardNeckCapAmbientRadius ^ 2 * ‖w‖ ^ 2)

@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 
 set_option autoImplicit false
 noncomputable section
@@ -57,20 +58,6 @@ theorem extChartAt_opens_symm_coe (U : TopologicalSpace.Opens M) (p : U) {y : E}
   change ((chartAt H p).symm (I.symm y) : U) = (chartAt H (p : M)).symm (I.symm y)
   rw [TopologicalSpace.Opens.chartAt_eq] at hyTarget ⊢
   exact OpenPartialHomeomorph.subtypeRestr_symm_apply _ _ hyTarget
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem extChartAt_opens_target_subset (U : TopologicalSpace.Opens M) (p : U) :
-    (extChartAt I p).target ⊆ (extChartAt I (p : M)).target := by
-  intro y hy
-  have hz := (extChartAt I p).map_target hy
-  have hzM : (((extChartAt I p).symm y : U) : M) ∈ (extChartAt I (p : M)).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hz ⊢
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hz
-    exact hz
-  have hxy : extChartAt I (p : M) (((extChartAt I p).symm y : U) : M) = y :=
-    (extChartAt I p).right_inv hy
-  rw [← hxy]
-  exact (extChartAt I (p : M)).map_source hzM
 
 theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [T2Space U] (p : U) {y : E}

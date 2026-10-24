@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

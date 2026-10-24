@@ -119,4 +119,70 @@ theorem indexed_replacement_eq_subtype_of_inactive
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hxA
       exact Or.inr (mem_iUnion.mpr ⟨i, hi⟩)
 
+theorem isCompact_replacement_of_local_eq {X : Type*} [TopologicalSpace X]
+    {D N K R : Set X} (hD : IsCompact D) (hN : IsOpen N) (hK : IsCompact K)
+    (hR : IsClosed R) (hNK : N ⊆ K)
+    (heq : ∀ p, p ∈ K → p ∉ N → (p ∈ R ↔ p ∈ D)) :
+    IsCompact ((D \ N) ∪ (K ∩ R)) ∧
+      (∀ p, p ∈ N → (p ∈ (D \ N) ∪ (K ∩ R) ↔ p ∈ R)) ∧
+      (∀ p, p ∉ N → (p ∈ (D \ N) ∪ (K ∩ R) ↔ p ∈ D)) := by
+  refine ⟨(hD.diff hN).union (hK.inter_right hR), ?_, ?_⟩
+  · intro p hp
+    constructor
+    · rintro (⟨_, hn⟩ | ⟨_, hr⟩)
+      · exact False.elim (hn hp)
+      · exact hr
+    · intro hr
+      exact Or.inr ⟨hNK hp, hr⟩
+  · intro p hp
+    constructor
+    · rintro (⟨hd, _⟩ | ⟨hk, hr⟩)
+      · exact hd
+      · exact (heq p hk hp).mp hr
+    · intro hd
+      exact Or.inl ⟨hd, hp⟩
+
+theorem exists_pairwise_disjoint_open_neighborhoods_avoiding_compacts
+    {X ι : Type*} [TopologicalSpace X] [T2Space X] [Finite ι]
+    (x : ι → X) (hx : Function.Injective x) (K O : ι → Set X)
+    (hK : ∀ i, IsCompact (K i)) (hxK : ∀ i j, i ≠ j → x i ∉ K j)
+    (hO : ∀ i, IsOpen (O i)) (hxO : ∀ i, x i ∈ O i) :
+    ∃ U : ι → Set X,
+      (∀ i, IsOpen (U i) ∧ x i ∈ U i ∧ U i ⊆ O i) ∧
+      Pairwise (fun i j => Disjoint (U i) (U j)) ∧
+      ∀ i j, i ≠ j → Disjoint (U i) (K j) := by
+  classical
+  obtain ⟨A, hA, hAdisj⟩ := (Set.finite_range x).t2_separation
+  have hsep (i : ι) : ∃ W : Set X, IsOpen W ∧ x i ∈ W ∧
+      Disjoint W (⋃ j : {j : ι // j ≠ i}, K j) := by
+    have hC : IsCompact (⋃ j : {j : ι // j ≠ i}, K j) :=
+      isCompact_iUnion fun j => hK j
+    have hxi : x i ∉ ⋃ j : {j : ι // j ≠ i}, K j := by
+      intro h
+      obtain ⟨j, hj⟩ := mem_iUnion.mp h
+      exact hxK i j j.property.symm hj
+    obtain ⟨W, V, hW, hV, hxW, hCV, hWV⟩ :=
+      SeparatedNhds.of_isCompact_isCompact isCompact_singleton hC
+        (Set.disjoint_singleton_left.mpr hxi)
+    exact ⟨W, hW, hxW (mem_singleton _), hWV.mono_right hCV⟩
+  let W : ι → Set X := fun i => Classical.choose (hsep i)
+  have hW (i) : IsOpen (W i) := (Classical.choose_spec (hsep i)).1
+  have hxW (i) : x i ∈ W i := (Classical.choose_spec (hsep i)).2.1
+  have hWK (i) : Disjoint (W i) (⋃ j : {j : ι // j ≠ i}, K j) :=
+    (Classical.choose_spec (hsep i)).2.2
+  refine ⟨fun i => A (x i) ∩ W i ∩ O i, ?_, ?_, ?_⟩
+  · intro i
+    refine ⟨((hA (x i)).2.inter (hW i)).inter (hO i), ?_, inter_subset_right⟩
+    exact ⟨⟨(hA (x i)).1, by simpa using hxW i⟩, hxO i⟩
+  · intro i j hij
+    exact (hAdisj (mem_range_self i) (mem_range_self j)
+      (fun he => hij (hx he))).mono
+      (inter_subset_left.trans inter_subset_left)
+      (inter_subset_left.trans inter_subset_left)
+  · intro i j hij
+    have hsub : A (x i) ∩ W i ∩ O i ⊆ W i :=
+      inter_subset_left.trans inter_subset_right
+    exact ((hWK i).mono_left hsub).mono_right
+      (subset_iUnion (fun l : {j : ι // j ≠ i} => K l) ⟨j, hij.symm⟩)
+
 end Set

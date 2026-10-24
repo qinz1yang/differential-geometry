@@ -47,7 +47,7 @@ theorem ZeroModelFamily.disjoint_tsupport_cutoff {ρ : M → ℝ} {hρ : ∀ p, 
         ball k (F.zero k hk).radius := fun k hk => by
     refine (ZeroModelBall.tsupport_cutoff_subset_ball (F.zero k hk)).trans ?_
     rw [F.zero_center k hk]
-    exact ball_subset_ball (by nlinarith [(F.zero k hk).radius_pos])
+    exact _root_.Metric.ball_subset_ball (by nlinarith [(F.zero k hk).radius_pos])
   exact (F.disjoint i hi j hj hij).mono (hsub i hi) (hsub j hj)
 
 theorem ZeroModelFamily.exists_mem_tenth_ball {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ}

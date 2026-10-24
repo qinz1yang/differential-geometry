@@ -16,7 +16,7 @@ theorem exists_rank_three_packet_near_of_dimH_gt_two
     (hcomp : fourPointComparison 0 (univ : Set X))
     (hdimlo : 2 < dimH (univ : Set X)) (hdimhi : dimH (univ : Set X) ≤ 3)
     (x : X) {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
-    ∃ q ∈ ball x r, ∃ a b : Fin 3 → X, PairedComparisonPacket ε {q} a b := by
+    ∃ q ∈ ball x r, ∃ a b : Fin 3 → X, PairedAngleComparison ε {q} a b := by
   classical
   have : Nontrivial X := by
     by_contra h

@@ -10,16 +10,16 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-local instance diskChartsRim_JOINT : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsRim : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-theorem cycleHandleRadius_mem_wide_JOINT {s : ℝ} (hs : s ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
+theorem cycleHandleRadius_mem_wide {s : ℝ} (hs : s ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     cycleHandleRadius s ∈ sphereCircleWide := by
-  have hmono := cycleHandleRadius_strictMonoOn_FC39P0
+  have hmono := cycleHandleRadius_strictMonoOn
   have hq : (1 / 4 : ℝ) ∈ Ioo (-1 / 2 : ℝ) (3 / 2) := by constructor <;> norm_num
   have h3q : (3 / 4 : ℝ) ∈ Ioo (-1 / 2 : ℝ) (3 / 2) := by constructor <;> norm_num
   have e1 : cycleHandleRadius (1 / 4) = 5 / 4 := by
@@ -63,11 +63,11 @@ theorem sphereRimBaseE_mem (c : edgeBaseOpens) :
   · have h2 : edgeBaseCoord c < 2 := by linarith [hc.2]
     simp only [h2, ite_true]
     exact sphereCircleEquiv_symm_mem ⟨by norm_num, by norm_num⟩
-      (cycleHandleRadius_mem_wide_JOINT hc)
+      (cycleHandleRadius_mem_wide hc)
   · have h2 : ¬ edgeBaseCoord c < 2 := by linarith [hc.1]
     simp only [h2, ite_false]
     exact sphereCircleEquiv_symm_mem ⟨by norm_num, by norm_num⟩
-      (cycleHandleRadius_mem_wide_JOINT ⟨by linarith [hc.2], by linarith [hc.1]⟩)
+      (cycleHandleRadius_mem_wide ⟨by linarith [hc.2], by linarith [hc.1]⟩)
 
 def sphereRimBase (c : edgeBaseOpens) : sphereCircleBaseOpens :=
   ⟨sphereRimBaseE (edgeBaseCoord c), sphereRimBaseE_mem c⟩
@@ -101,7 +101,7 @@ theorem contDiffAt_sphereRimBaseE {τ : ℝ} (hτ : τ ∈ edgeBaseReal) :
     have hs' : ¬ s < 2 := by linarith
     simp only [sphereRimBaseE, sphereRimPsi, sphereRimRadius, hs', ite_false]
 
-theorem contMDiff_edgeBaseCoord_JOINT : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ edgeBaseCoord :=
+theorem contMDiff_edgeBaseCoord : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ edgeBaseCoord :=
   edgeLineEquiv.symm.contDiff.contMDiff.comp contMDiff_subtype_val
 
 theorem contMDiff_sphereRimBase : ContMDiff (𝓡 1) (𝓡 2) ∞ sphereRimBase := by
@@ -109,7 +109,7 @@ theorem contMDiff_sphereRimBase : ContMDiff (𝓡 1) (𝓡 2) ∞ sphereRimBase 
     sphereRimBase]
   intro c
   exact (contDiffAt_sphereRimBaseE (edgeBaseCoord_mem c)).contMDiffAt.comp c
-    (contMDiff_edgeBaseCoord_JOINT c)
+    (contMDiff_edgeBaseCoord c)
 
 theorem sphereRimBase_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     ((sphereRimBase (edgeInterval b t) : sphereCircleBaseOpens) : E2) =
@@ -145,24 +145,24 @@ theorem sphereHandle_rim_eq_fibre (b : Bool) (t : Icc (0 : ℝ) 1) :
       change _ = cycleHandleChart false (w.val, t.val)
       rw [cycleHandleChart_false_eq_circle, h1]
       rfl
-    · refine ⟨circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm w.val)), ?_⟩
+    · refine ⟨circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm w.val)), ?_⟩
       change _ = cycleHandleChart true (w.val, t.val)
       rw [cycleHandleChart_true_eq_circle hw0, h1, div_one]
       rfl
   · rintro ⟨s, rfl⟩
     cases b
-    · refine ⟨⟨planeOfCircle s, (planeOfCircle_norm_CIRCA s).le⟩,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm_CIRCA s), ?_⟩
+    · refine ⟨⟨planeOfCircle s, (planeOfCircle_norm s).le⟩,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm s), ?_⟩
       change cycleHandleChart false (planeOfCircle s, t.val) = _
-      rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm_CIRCA, unitOf_planeOfCircle_CIRCB]
+      rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm, unitOf_planeOfCircle]
       rfl
-    · refine ⟨⟨planeOfCircle (circleAntipode_CIRCA s),
-        (planeOfCircle_norm_CIRCA _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm_CIRCA _), ?_⟩
-      have hw0 : planeOfCircle (circleAntipode_CIRCA s) ≠ 0 :=
-        norm_ne_zero_iff.1 (by rw [planeOfCircle_norm_CIRCA]; norm_num)
-      change cycleHandleChart true (planeOfCircle (circleAntipode_CIRCA s), t.val) = _
-      rw [cycleHandleChart_true_eq_circle hw0, planeOfCircle_norm_CIRCA,
-        unitOf_planeOfCircle_CIRCB, circleAntipode_antipode_CIRCA, div_one]
+    · refine ⟨⟨planeOfCircle (circleAntipode s),
+        (planeOfCircle_norm _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm _), ?_⟩
+      have hw0 : planeOfCircle (circleAntipode s) ≠ 0 :=
+        norm_ne_zero_iff.1 (by rw [planeOfCircle_norm]; norm_num)
+      change cycleHandleChart true (planeOfCircle (circleAntipode s), t.val) = _
+      rw [cycleHandleChart_true_eq_circle hw0, planeOfCircle_norm,
+        unitOf_planeOfCircle, circleAntipode_antipode, div_one]
       rfl
 
 theorem sphereRim_fibre (c : edgeBaseOpens) (hc : c ∈ sphereEdgeBundle.cbase) :
@@ -179,4 +179,4 @@ theorem sphereRim_fibre (c : edgeBaseOpens) (hc : c ∈ sphereEdgeBundle.cbase) 
   · exact key false t
   · exact key true t
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

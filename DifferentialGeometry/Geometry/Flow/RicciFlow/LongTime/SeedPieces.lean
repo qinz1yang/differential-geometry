@@ -16,14 +16,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sectional_seed_S107 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s η a : ℝ}
+theorem sectional_seed (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s η a : ℝ}
     (hs : 0 < s) (hη : η ≤ 1) (q : (K.stage j).Carrier)
-    (hdef : ∀ V : TangentSpace ThreeModel q, DefectAt_S85 K j q V η s) (ha : 0 < a)
+    (hdef : ∀ V : TangentSpace ThreeModel q, DefectAt K j q V η s) (ha : 0 < a)
     (ha2 : 189 * a ^ 2 ≤ 1) :
     SectionalBoundedBelowAt (scaleMetric s⁻¹ (inv_pos.mpr hs) (K.stageMetric j s)) q
       (-(a ^ 2)⁻¹) := by
   rw [sectionalBoundedBelowAt_scaleMetric_iff (inv_pos.mpr hs)]
-  have hrm := sqrt_normSq0S_rm_le_of_defect_S70 (K.stageMetric j s) q hs hη hdef
+  have hrm := sqrt_normSq_riemann_le_of_ricci_defect (K.stageMetric j s) q hs hη hdef
   have hC : 189 / s ≤ (a ^ 2)⁻¹ * s⁻¹ := by
     have ha2' : 189 ≤ (a ^ 2)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (by positivity), ← one_div, le_div_iff₀ (by norm_num)]

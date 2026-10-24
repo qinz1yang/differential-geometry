@@ -1,8 +1,17 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Compat.Ch567.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
 import DifferentialGeometry.Topology.Manifold.Interval.Interior
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+import DifferentialGeometry.Topology.Attachment.Defs
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
 
 set_option autoImplicit false
 

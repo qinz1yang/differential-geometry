@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_backwardTrace_of_step_S74 (H : ObservedHistory.{u})
+theorem exists_backwardTrace_of_step (H : ObservedHistory.{u})
     (Good : ∀ j : Fin (H.eventCount + 1), (H.stage j).Carrier → Prop)
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {y : (H.stage last).Carrier}
     (hy : Good last y)

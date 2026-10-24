@@ -32,25 +32,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δX εrX eX TX VX : ℝ}
   {LmaxX τX γX vsX : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem zspDomain_subset_ball_BGR
+theorem zspDomain_subset_ball
     (L : LocalPacketsOnB X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))
+    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
-        cgpGlobalMap_BAUGP L Z p (.inr (.inr (.inr (.inl k))))‖ <
+        globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) :
-    zspDomain_ZSP35_BGR L Z k f ⊆ ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
+    zeroDomain L Z k f ⊆ ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       ((402 / 1000 + eX) * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨-, hcl, -⟩ := zsp_radial_facts_ZSP35_BGR Z k
+  obtain ⟨-, hcl, -⟩ := radial_facts Z k
   have he0 : 0 < eX := lt_of_le_of_lt (abs_nonneg _) (hcl (Z.zero k.1
     ((Set.Finite.mem_toFinset _).mp k.2)).center)
-  have hrad := zsp02_original_radial_BGR L Z k f hδ₀ hZE
+  have hrad := zeroModel_radial_bounds L Z k f hδ₀ hZE
   have h45 : (4 / 10 : ℝ) = 2 / 5 := by norm_num
   rintro z (hz | ⟨hv, hu⟩)
-  · refine ball_subset_ball ?_ hz
+  · refine _root_.Metric.ball_subset_ball ?_ hz
     nlinarith
   · have hη := (hrad z hv).2.1 (by rw [h45]; exact hu)
     have hd := abs_lt.mp (hcl z)
@@ -61,21 +61,21 @@ theorem zspDomain_subset_ball_BGR
     rw [inv_mul_lt_iff₀ hR] at h3
     linarith
 
-theorem closedBall_subset_interior_zspDomain_BGR
+theorem closedBall_subset_interior_zspDomain
     (L : LocalPacketsOnB X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))
+    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
-        cgpGlobalMap_BAUGP L Z p (.inr (.inr (.inr (.inl k))))‖ <
+        globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) :
     closedBall (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         ((381 / 1000 - eX) * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ⊆
-      interior (zspDomain_ZSP35_BGR L Z k f) := by
+      interior (zeroDomain L Z k f) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨hηc, hcl, -⟩ := zsp_radial_facts_ZSP35_BGR Z k
-  have hann := zsp02_original_annulus_BGR L Z k f hδ₀ hZE
+  obtain ⟨hηc, hcl, -⟩ := radial_facts Z k
+  have hann := zeroModel_annulus_bounds L Z k f hδ₀ hZE
   have h45 : (4 / 10 : ℝ) = 2 / 5 := by norm_num
   have hUo : IsOpen (ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
@@ -105,26 +105,26 @@ theorem closedBall_subset_interior_zspDomain_BGR
       rw [h45] at hu
       exact Or.inr ⟨by linarith, hu.le⟩
 
-theorem isClosed_zspDomain_BGR
+theorem isClosed_zspDomain
     (L : LocalPacketsOnB X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X gX ρ hρ βX N C o δX εrX eX TX VX U₁ U₂)
-    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞ f)
+    (k : Z.finite_centres.toFinset) (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
-        cgpGlobalMap_BAUGP L Z p (.inr (.inr (.inr (.inl k))))‖ <
+        globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) (he : eX < 1 / 40) :
-    IsClosed (zspDomain_ZSP35_BGR L Z k f) := by
-  obtain ⟨hsub, -⟩ := zsp_sublevel_eq_ZSP35_BGR L Z k f hδ₀ hZE he
+    IsClosed (zeroDomain L Z k f) := by
+  obtain ⟨hsub, -⟩ := zeroDomain_eq_sublevel_and_face L Z k f hδ₀ hZE he
   rw [← hsub]
-  exact isClosed_le ((contMDiff_zspH0_ZSP35_BGR Z k).add
-    (contMDiff_zspK_ZSP35_BGR L Z k f hf)).continuous continuous_const
+  exact isClosed_le ((contMDiff_referenceLevel Z k).add
+    (contMDiff_correction L Z k f hf)).continuous continuous_const
 
 end Generic
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -133,7 +133,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (_root_.DifferentialGeometry.Geometry.Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
 namespace BoundaryGaf02Chain
@@ -141,18 +141,18 @@ namespace BoundaryGaf02Chain
 variable (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
-theorem delta_zero_lt_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T) :
+theorem delta_zero_lt (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T) :
     200 * c 2 / T < 1 / 1000 := by
   have hT0 : 0 < T := by nlinarith only [hT, hΔ]
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
-  have hc20 : 0 ≤ c 2 := (C.c_pos_mono_V3_BGR.1.le.trans C.c_pos_mono_V3_BGR.2.1).trans
-    C.c_pos_mono_V3_BGR.2.2
+  have hc20 : 0 ≤ c 2 := (C.c_pos_mono.1.le.trans C.c_pos_mono.2.1).trans
+    C.c_pos_mono.2.2
   rw [div_lt_iff₀ hT0]
   nlinarith only [hc2, hc20, hT, hΔ]
 
-theorem actualZeroDomain_subset_ball_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
-    (he : e < 1 / 40) (k : S.ZeroIdx_BAUGC) :
-    C.actualZeroDomain_BIFc k ⊆ riemannianBallOf g k.1.val (S.zeroRadius_BAUGC k) := by
+theorem actualZeroDomain_subset_ball (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (he : e < 1 / 40) (k : S.ZeroIdx) :
+    C.actualZeroDomain k ⊆ riemannianBallOf g k.1.val (S.zeroRadius k) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -163,27 +163,27 @@ theorem actualZeroDomain_subset_ball_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hc : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center = k.1 :=
     S.family.zero.zero_center k.1 _
-  rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
+  rw [C.actualZeroDomain_eq_image hT1 he k]
   rintro _ ⟨x, hx, rfl⟩
   have hsub := by
     with_reducible
-      exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
-        (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
+      exact zspDomain_subset_ball S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap
+        (C.delta_zero_lt hΔ hT) (C.zeroBind hT0 he k)
   have hb := hsub hx
   rw [hc, mem_ball] at hb
-  have hlt : dist x k.1 < S.zeroRadius_BAUGC k := by
+  have hlt : dist x k.1 < S.zeroRadius k := by
     change dist x k.1 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
     nlinarith
-  have h1 := riemannianEDistOf_val_le_completion_BDRY1 W g S.completion.metric
+  have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
     S.completion.inner_le k.1 x
   rw [inducedMetricSpace_hmetric S.completion.metric, dist_comm] at h1
   exact lt_of_le_of_lt h1 ((ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hlt)).mpr hlt)
 
-theorem actualZeroDomain_cover_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
-    (he : e ≤ 1 / 1000) (k : S.ZeroIdx_BAUGC) (q : W.pieceInterior ⊤)
+theorem actualZeroDomain_cover (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (he : e ≤ 1 / 1000) (k : S.ZeroIdx) (q : W.pieceInterior ⊤)
     (hq : (letI := inducedMetricSpace S.completion.metric; dist q k.1) <
-      38 / 100 * S.zeroRadius_BAUGC k) :
-    q.val ∈ interior (C.actualZeroDomain_BIFc k) := by
+      38 / 100 * S.zeroRadius k) :
+    q.val ∈ interior (C.actualZeroDomain k) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -197,27 +197,27 @@ theorem actualZeroDomain_cover_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) 
     S.family.zero.zero_center k.1 _
   have hin := by
     with_reducible
-      exact closedBall_subset_interior_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k
-        C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he40 k)
+      exact closedBall_subset_interior_zspDomain S.family.toLocalPacketsOnB S.family.zero k
+        C.zeroBindMap (C.delta_zero_lt hΔ hT) (C.zeroBind hT0 he40 k)
   rw [hc] at hin
-  have hqin : q ∈ interior (zspDomain_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-      C.zeroBindMap_BGR) := by
+  have hqin : q ∈ interior (zeroDomain S.family.toLocalPacketsOnB S.family.zero k
+      C.zeroBindMap) := by
     refine hin (mem_closedBall.mpr ?_)
-    have h38 : (38 / 100 : ℝ) * S.zeroRadius_BAUGC k ≤ (381 / 1000 - e) *
+    have h38 : (38 / 100 : ℝ) * S.zeroRadius k ≤ (381 / 1000 - e) *
         (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius := by
       change (38 / 100 : ℝ) * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
         ≤ _
       nlinarith
     exact (le_of_lt hq).trans h38
-  rw [C.actualZeroDomain_eq_image_BGR hT1 he40 k]
+  rw [C.actualZeroDomain_eq_image hT1 he40 k]
   have hopen : IsOpenMap (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
     (W.pieceInterior ⊤).isOpen.isOpenMap_subtype_val
   exact hopen.image_interior_subset _ ⟨q, hqin, rfl⟩
 
-theorem isCompact_actualZeroDomain_BGR (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
+theorem isCompact_actualZeroDomain (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
-    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (k : S.ZeroIdx_BAUGC) :
-    IsCompact (C.actualZeroDomain_BIFc k) := by
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (k : S.ZeroIdx) :
+    IsCompact (C.actualZeroDomain k) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -233,21 +233,21 @@ theorem isCompact_actualZeroDomain_BGR (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : 
   have he10 : e ≤ 1 / 10 := by linarith only [he]
   have hcl := by
     with_reducible
-      exact isClosed_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
-        (C.contMDiff_zeroBindMap_BGR hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he10)
-        (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) he
+      exact isClosed_zspDomain S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap
+        (C.contMDiff_zeroBindMap hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he10)
+        (C.delta_zero_lt hΔ hT) (C.zeroBind hT0 he k) he
   have hsub := by
     with_reducible
-      exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
-        C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
-  have hK : IsCompact (zspDomain_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-      C.zeroBindMap_BGR) :=
+      exact zspDomain_subset_ball S.family.toLocalPacketsOnB S.family.zero k
+        C.zeroBindMap (C.delta_zero_lt hΔ hT) (C.zeroBind hT0 he k)
+  have hK : IsCompact (zeroDomain S.family.toLocalPacketsOnB S.family.zero k
+      C.zeroBindMap) :=
     (isCompact_closedBall _ _).of_isClosed_subset hcl (hsub.trans ball_subset_closedBall)
-  rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
+  rw [C.actualZeroDomain_eq_image hT1 he k]
   exact hK.image continuous_subtype_val
 
-theorem actualZeroDomain_pairwise_disjoint_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
-    (he : e < 1 / 40) : Pairwise (Disjoint on C.actualZeroDomain_BIFc) := by
+theorem actualZeroDomain_pairwise_disjoint (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (he : e < 1 / 40) : Pairwise (Disjoint on C.actualZeroDomain) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -255,18 +255,18 @@ theorem actualZeroDomain_pairwise_disjoint_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (10
   let _ := S.family.instMetricC
   have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ]
   have hT0 : 0 < T := by linarith only [hT1]
-  have hsub : ∀ k : S.ZeroIdx_BAUGC, C.actualZeroDomain_BIFc k ⊆ Subtype.val ''
+  have hsub : ∀ k : S.ZeroIdx, C.actualZeroDomain k ⊆ Subtype.val ''
       ball k.1 (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius := by
     intro k
     have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
     have hc : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center = k.1 :=
       S.family.zero.zero_center k.1 _
-    with_reducible_and_instances rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
+    with_reducible_and_instances rw [C.actualZeroDomain_eq_image hT1 he k]
     refine image_mono fun x hx => ?_
     have hsub := by
       with_reducible_and_instances
-        exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
-          C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
+        exact zspDomain_subset_ball S.family.toLocalPacketsOnB S.family.zero k
+          C.zeroBindMap (C.delta_zero_lt hΔ hT) (C.zeroBind hT0 he k)
     have hb := hsub hx
     rw [hc, mem_ball] at hb
     rw [mem_ball]

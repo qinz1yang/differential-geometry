@@ -5,8 +5,8 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
-local instance complexDim_LoopX135 : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+local instance complexDim : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 
 def radialLoopScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
   toFun z := seamSecond (-(1 / 2 : ℝ)) • z
@@ -49,7 +49,7 @@ theorem radialLoopBase_embedding : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ radia
   have he : Topology.IsEmbedding radialLoopBase :=
     radialBaseComplex_embedding.of_comp_iff.mp radialLoop_complex_embedding.isEmbedding
   apply
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
     (by simp) radialLoopBase_smooth he
   · intro c
     have hc := mfderiv_comp c
@@ -110,4 +110,4 @@ theorem radialLoopFace_eq : Subtype.val '' (radialCircleProjection ⁻¹' range 
     rw [hp] at hh
     linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

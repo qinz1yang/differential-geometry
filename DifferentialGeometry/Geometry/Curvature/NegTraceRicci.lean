@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationCurvature
+import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Curvature.DiskGauss
+import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
 set_option autoImplicit false
 
@@ -72,7 +80,7 @@ private theorem neg_trace_eq_of_scaling_GB
     rw [hscaled, mul_add, mul_comm (b v v) (k v w),
       ← mul_div_assoc, mul_comm (b v v) S]
 
-theorem neg_ricci_trace_eq_GB
+theorem neg_ricci_trace_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
     (hvw : g.inner x v w = 0) (heq : g.inner x v v = g.inner x w w) :
@@ -87,7 +95,7 @@ theorem neg_ricci_trace_eq_GB
     (Curvature.ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal
       g x hdim) v w hvw heq
 
-theorem neg_trace_ricci_le_GB
+theorem neg_trace_ricci_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
     (hv : g.inner x v v = 1) (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0)
@@ -105,7 +113,7 @@ theorem neg_trace_ricci_le_GB
   rw [h]
   linarith
 
-theorem neg_ricci_trace_eq_neg_half_scalar_sub_sectional_GB
+theorem neg_ricci_trace_eq_neg_half_scalar_sub_sectional
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (v w : TangentSpace 𝓘(ℝ, E) x)
     (hv : g.inner x v v = 1) (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0) :
@@ -119,7 +127,7 @@ theorem neg_ricci_trace_eq_neg_half_scalar_sub_sectional_GB
 
 variable {U : ℂ → M} {z : ℂ}
 
-theorem diskMap_neg_ricci_trace_eq_GB
+theorem diskMap_neg_ricci_trace_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3)
     (hconf : DiskMapConformalAt g U z) :
     -(ricciTensor (I := 𝓘(ℝ, E)) g (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) +
@@ -127,10 +135,10 @@ theorem diskMap_neg_ricci_trace_eq_GB
           (diskMapPartial U z Complex.I)) =
       -(diskMapSectionalDensity g U z +
         metricScalarAt (I := 𝓘(ℝ, E)) g (U z) * diskMapConformalCoefficient g U z / 2) := by
-  rw [neg_ricci_trace_eq_GB g (U z) hdim _ _ hconf.1 hconf.2]
+  rw [neg_ricci_trace_eq g (U z) hdim _ _ hconf.1 hconf.2]
   rw [diskMapSectionalDensity, diskMapConformalCoefficient]
 
-theorem diskMap_neg_ricci_trace_le_GB
+theorem diskMap_neg_ricci_trace_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3) {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hconf : ∀ q ∈ s, DiskMapConformalAt g U q)
@@ -142,7 +150,7 @@ theorem diskMap_neg_ricci_trace_le_GB
       -(metricScalarAt (I := 𝓘(ℝ, E)) g (U z) * diskMapConformalCoefficient g U z / 2) -
         (-(1 / 2 : ℝ) *
           Laplacian.laplacian (fun q => Real.log (diskMapConformalCoefficient g U q)) z) := by
-  rw [diskMap_neg_ricci_trace_eq_GB g hdim (hconf z hz)]
+  rw [diskMap_neg_ricci_trace_eq g hdim (hconf z hz)]
   have hle := diskMap_curvature_density_le_sectional g hs hU hconf hharm hz ha
   rw [diskMapSectionalDensity]
   linarith

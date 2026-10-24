@@ -24,7 +24,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 structure Gaf02RoughDataJA
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (cadj : ℝ) : Prop
     extends Gaf02RoughData C where
@@ -33,7 +33,7 @@ structure Gaf02RoughDataJA
 
 namespace Gaf02RoughDataJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {cadj : ℝ}
 
@@ -49,7 +49,7 @@ end Gaf02RoughDataJA
 section Object
 
 structure Gaf02ChainEJA
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Type
     extends Gaf02ChainE P Kj Ξ Γ S eg c cw where
   c_lt_adj : c 2 < cadj
@@ -59,21 +59,21 @@ end Object
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem roughJA_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem roughJA (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     Gaf02RoughDataJA C.toChain cadj :=
   { C.rough with c_lt_adj := C.c_lt_adj, c_two_lt := C.c_two_lt }
 
 theorem c_two_lt_512_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
-  C.roughJA_GAFC.c_two_lt_512_GAFC
+  C.roughJA.c_two_lt_512_GAFC
 
 theorem ja_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
-  C.roughJA_GAFC.ja_GAFC
+  C.roughJA.ja_GAFC
 
-theorem toGaf02ChainE_E_scale_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem toGaf02ChainE_E_scale (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     C.toGaf02ChainE.E = C.toChain.E ∧ C.toGaf02ChainE.scale = C.toChain.scale :=
   ⟨rfl, rfl⟩
 
@@ -81,15 +81,15 @@ end Gaf02ChainEJA
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-def withJA_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (R : Gaf02RoughDataJA C.toChain cadj) :
+def withJA (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (R : Gaf02RoughDataJA C.toChain cadj) :
     Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj :=
   { C with c_lt_adj := R.c_lt_adj, c_two_lt := R.c_two_lt }
 
-theorem withJA_toGaf02ChainE_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughDataJA C.toChain cadj) : (C.withJA_GAFC R).toGaf02ChainE = C :=
+theorem withJA_toGaf02ChainE (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+    (R : Gaf02RoughDataJA C.toChain cadj) : (C.withJA R).toGaf02ChainE = C :=
   rfl
 
 end Gaf02ChainE

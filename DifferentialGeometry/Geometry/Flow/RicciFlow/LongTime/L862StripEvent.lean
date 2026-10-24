@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84CapExclude
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regularCrossing_of_budget_O70 {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem regularCrossing_of_budget {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
@@ -27,9 +28,9 @@ theorem regularCrossing_of_budget_O70 {H : ObservedHistory.{u}} {j : Fin H.event
   have hlt : B / r ^ 2 < C₀ ^ 2 / (4 * r ^ 2) := by
     rw [div_lt_div_iff₀ hr2 (by positivity)]
     nlinarith [mul_pos (sub_pos.mpr hbud) hr2]
-  exact exists_regularCrossing_of_scalar_lt_S74 R hC₀ hr hscale hrc hnom q (lt_of_le_of_lt hq hlt)
+  exact exists_regularCrossing_of_scalar_lt R hC₀ hr hscale hrc hnom q (lt_of_le_of_lt hq hlt)
 
-theorem ball_subset_interior_range_O70 {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem ball_subset_interior_range {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
@@ -43,7 +44,7 @@ theorem ball_subset_interior_range_O70 {H : ObservedHistory.{u}} {j : Fin H.even
     riemannianBallOf (H.event j).outputMetric c ρ ⊆ interior (range (H.event j).oldOutput) := by
   apply interior_maximal _ (isOpen_riemannianBallOf _ c ρ)
   intro q hq
-  obtain ⟨p', hcross⟩ := regularCrossing_of_budget_O70 R hC₀ hr hbud hscale hrc hnom q (hball q hq)
+  obtain ⟨p', hcross⟩ := regularCrossing_of_budget R hC₀ hr hbud hscale hrc hnom q (hball q hq)
   obtain ⟨x, -, -, hx⟩ := hcross
   exact ⟨x, hx⟩
 

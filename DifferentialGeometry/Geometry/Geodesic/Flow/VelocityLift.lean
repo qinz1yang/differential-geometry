@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.VelocityLift
+import DifferentialGeometry.Geometry.Bundle.VelocityLift
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 

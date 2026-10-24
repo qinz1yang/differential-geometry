@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem hstop_of_firstExit_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hstop_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -115,8 +115,8 @@ theorem hstop_of_firstExit_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have : L / 2 / Real.sqrt R ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hsR.le
       linarith
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  have hfe := H.edist_trace_le_of_firstExit_CXJD haT seedTrace haS haσ hσT hσlast A hℓ hT₀ records
-    hOld hcan hacc hDm hprotC (hRicC_of_hgood_ceiling_CXJD hC2 H haT hsmall hclock seedTrace ha₀
+  have hfe := H.edist_trace_le_of_firstExit haT seedTrace haS haσ hσT hσlast A hℓ hT₀ records
+    hOld hcan hacc hDm hprotC (hRicC_of_hgood_ceiling hC2 H haT hsmall hclock seedTrace ha₀
       hpin hσT has y L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ
       hρL) hmargin
   intro v hav hvt
@@ -126,7 +126,7 @@ theorem hstop_of_firstExit_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   exact hv.trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdv)).trans
     (hmargin.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hL))))
 
-theorem scalar_le_two_mul_crossSlab_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem scalar_le_two_mul_crossSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -193,8 +193,8 @@ theorem scalar_le_two_mul_crossSlab_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : �
       metricScalarAt (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
         2 * (Qb * R) :=
-  scalar_le_two_mul_stopped_ceiling_CXJT0 H haT hσT has seedTrace y L hR hgood hQb hstep haσ le_rfl
-    haS haL hdepth hz A (hstop_of_firstExit_CXJD hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT
+  scalar_le_two_mul_stopped_ceiling H haT hσT has seedTrace y L hR hgood hQb hstep haσ le_rfl
+    haS haL hdepth hz A (hstop_of_firstExit hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT
       has y L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀
       records hOld hcan hacc hDm
       hprotC hzy hdσ hnum)

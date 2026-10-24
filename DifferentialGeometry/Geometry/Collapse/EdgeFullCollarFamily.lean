@@ -2,6 +2,28 @@ import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -355,7 +377,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
     exists_shared_low_collar_smoothing g hEnorm hA hP hρpos hΔpos hτ hτsmall hQp hdist hheight
       hcover hpA hborder hbordercover hκ hκΔ
       (fun p hp z hz => hsec p hp z
-        (ball_subset_ball (by nlinarith only [hΔpos, hρpos p]) hz))
+        (_root_.Metric.ball_subset_ball (by nlinarith only [hΔpos, hρpos p]) hz))
       hε hε1 hμ (by linarith only [hμ1]) hθ hρ hρs (by linarith only [hlam])
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   obtain ⟨-, hCO, hgrad, -⟩ := hcent p hp
@@ -388,7 +410,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
     rw [hQα z hz, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
   have hfval' : ∀ x ∈ ball p (100 * Δ), |f x - ((fun z => (ρ p)⁻¹ • Q p z) x).fst| ≤ μ * Δ := by
     intro z hz
-    rw [hQα' z (ball_subset_ball (by linarith only [hΔpos]) hz)]
+    rw [hQα' z (_root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hz)]
     exact hfval z hz
   exact hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1 (hττ₀.trans (min_le_left _ _)) hκ
     (hκκ₀.trans (min_le_left _ _)) hb hbb₀ hlam hbudget E H I M gR hnR Y p y₀ α

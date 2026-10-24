@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1DV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-theorem SmoothDiskExtension.exists_C1_barrier_of_area_two_parameter_DV
+theorem SmoothDiskExtension.exists_C1_barrier_of_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -42,7 +43,7 @@ theorem SmoothDiskExtension.exists_C1_barrier_of_area_two_parameter_DV
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  have hd := (hu.hasDerivAt_area_two_parameter_DV hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
+  have hd := (hu.hasDerivAt_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
   obtain ⟨O, hOsub, hO, hO₀⟩ := _root_.mem_nhds_iff.mp hdom
   have hcomp : (⟨Φ t₀, (Φ t₀).contMDiff.continuous⟩ : C(M, M)).comp u = u := by
     ext z
@@ -62,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-theorem SmoothDiskExtension.area_comp_pullbackMetricCross_DV
+theorem SmoothDiskExtension.area_comp_pullbackMetricCross
     (Ψ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Q) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
     riemannianDiskArea g ((⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)).comp w) =
@@ -83,7 +84,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem exteriorDiskArea_le_of_isExteriorSpanningDisk_DV (O : ObservationTower P g)
+theorem exteriorDiskArea_le_of_isExteriorSpanningDisk (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {s : ℝ} (hs : T ≤ s)
     {v : C(closedDisk, (postStage O s).Carrier)} (hv : isExteriorSpanningDisk (W s) (γ s hs) v) :
@@ -91,7 +92,7 @@ theorem exteriorDiskArea_le_of_isExteriorSpanningDisk_DV (O : ObservationTower P
   rw [exteriorDiskArea_eq O W T γ s hs]
   exact leastExteriorDiskArea_le _ _ _ _ hv
 
-theorem exists_C1_barrier_of_transport_DV
+theorem exists_C1_barrier_of_transport
     (O : ObservationTower P g) {A : ℝ → ℝ} {S : Set ℝ}
     {Cls : (s : ℝ) → C(closedDisk, (postStage O s).Carrier) → Prop}
     (hle : ∀ s ∈ S, ∀ v : C(closedDisk, (postStage O s).Carrier), Cls s v →
@@ -122,7 +123,7 @@ theorem exists_C1_barrier_of_transport_DV
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter_DV hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
+  refine hu.exists_C1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
     (A := A) (S := S) ?_ hmin hb
   filter_upwards [hspan] with s hs hsS
   have hw : SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3))
@@ -134,9 +135,9 @@ theorem exists_C1_barrier_of_transport_DV
     _ = riemannianDiskArea (G s)
         ((⟨Φ s, (Φ s).contMDiff.continuous⟩ : C(N, N)).comp u) := by
         rw [hGdef s]
-        exact SmoothDiskExtension.area_comp_pullbackMetricCross_DV (e s) (postMetric O s) hw
+        exact SmoothDiskExtension.area_comp_pullbackMetricCross (e s) (postMetric O s) hw
 
-theorem exists_C1_barrier_exteriorDiskArea_of_transport_DV
+theorem exists_C1_barrier_exteriorDiskArea_of_transport
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {t₀ : ℝ}
     {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -166,23 +167,23 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport_DV
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = exteriorDiskArea O W T γ t₀ ∧
       (∀ s ∈ V ∩ Set.Ici T, exteriorDiskArea O W T γ s ≤ F s) ∧ d < b := by
-  refine exists_C1_barrier_of_transport_DV O (A := exteriorDiskArea O W T γ) (S := Set.Ici T)
+  refine exists_C1_barrier_of_transport O (A := exteriorDiskArea O W T γ) (S := Set.Ici T)
     (Cls := fun s v => ∃ hs : T ≤ s, isExteriorSpanningDisk (W s) (γ s hs) v) ?_ e hGdef hG ht₀
     hTn hTn₀ hΦ hΦ₀ hu hconf hharm ?_ hmin hb
   · rintro s hsS v ⟨hs, hv⟩
-    exact exteriorDiskArea_le_of_isExteriorSpanningDisk_DV O W T γ hs hv
+    exact exteriorDiskArea_le_of_isExteriorSpanningDisk O W T γ hs hv
   · filter_upwards [hspan] with s hs hsS
     exact ⟨hsS, hs hsS⟩
 
-theorem lt_barrier_bound_of_estimate_DV {d A t₀ c β D : ℝ}
+theorem lt_barrier_bound_of_estimate {d A t₀ c β D : ℝ}
     (hd : d ≤ 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + β) (hβ : β < D) :
     d < 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + D := by linarith
 
-theorem lt_pi_shift_bound_of_estimate_DV {d A t₀ c β : ℝ}
+theorem lt_pi_shift_bound_of_estimate {d A t₀ c β : ℝ}
     (hd : d ≤ 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + β) (hβ : β < Real.pi) :
     d < 3 * A / (4 * (t₀ + c)) - Real.pi := by linarith
 
-theorem not_nonnegative_exteriorDiskArea_of_C1_barriers_DV (O : ObservationTower P g)
+theorem not_nonnegative_exteriorDiskArea_of_C1_barriers (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T c : ℝ) (hT : 0 < T + c)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
     (hcont : ContinuousOn (exteriorDiskArea O W T γ) (Set.Ici T))
@@ -190,7 +191,7 @@ theorem not_nonnegative_exteriorDiskArea_of_C1_barriers_DV (O : ObservationTower
       HasDerivAt F d t ∧ F t = exteriorDiskArea O W T γ t ∧
       (∀ s ∈ V ∩ Set.Ici T, exteriorDiskArea O W T γ s ≤ F s) ∧
       d < 3 * exteriorDiskArea O W T γ t / (4 * (t + c)) - Real.pi) : False :=
-  DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_pi_shift_DV
+  DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_pi_shift
     (exteriorDiskArea O W T γ) T c hT hcont
     (fun t _ => exteriorDiskArea_nonneg O W T γ t) hbar
 

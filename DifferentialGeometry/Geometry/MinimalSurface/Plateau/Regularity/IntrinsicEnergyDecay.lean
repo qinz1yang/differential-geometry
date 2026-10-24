@@ -66,7 +66,7 @@ theorem exists_eventually_dyadic_energy_bound_of_minimizing_sequence
         dsimp only [e]
         rw [pow_zero, div_one]
         exact setIntegral_mono_set hi (Eventually.of_forall hnonneg)
-          (Eventually.of_forall (closedBall_subset_closedBall hjle))
+          (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall hjle))
       exact hmono.trans_lt (he0.trans_lt (half_lt_self hε))
     have h := hcontract γ (u n) (hu n) b (r / 2 ^ j) hjpos (by linarith) hsmall
     simpa only [e, pow_succ, div_mul_eq_div_div] using h

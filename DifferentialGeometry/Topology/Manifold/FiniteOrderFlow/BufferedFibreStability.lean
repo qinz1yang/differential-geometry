@@ -121,7 +121,7 @@ theorem exists_isotopy_fibre_ENat {n : ℕ∞} (hn : 1 ≤ n) {m : WithTop ℕ�
   · rw [himgb' 1]
     simp only [h1]
 
-theorem lfr03_exists_isotopy_fibre {r : ℕ} (hr : 2 ≤ r)
+theorem exists_isotopy_fibre {r : ℕ} (hr : 2 ≤ r)
     {F : ℝ × M → E'} (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
     {X Xb : Set E'} (hX : X = {y | φ y = 0 ∧ 0 ≤ β y}) (hXb : Xb = {y | φ y = 0 ∧ β y = 0})
@@ -146,7 +146,7 @@ theorem lfr03_exists_isotopy_fibre {r : ℕ} (hr : 2 ≤ r)
   exact exists_isotopy_fibre_ENat (n := ((r - 1 : ℕ) : ℕ∞)) (by exact_mod_cast (by omega : 1 ≤ r - 1))
     hcast.le hF hφ hβ hX hXb htrans htransb hQ hencl hN hNsub
 
-theorem lc82_exists_smooth_isotopy_fibre
+theorem exists_smooth_isotopy_fibre
     {F : ℝ × M → E'} (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') ∞ F (Icc 0 1 ×ˢ univ))
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
     {X Xb : Set E'} (hX : X = {y | φ y = 0 ∧ 0 ≤ β y}) (hXb : Xb = {y | φ y = 0 ∧ β y = 0})

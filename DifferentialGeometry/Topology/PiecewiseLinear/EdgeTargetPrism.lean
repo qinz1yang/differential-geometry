@@ -20,18 +20,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set E3}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
+  {Sd : SimplexIndex 𝒦 3 → Set E3}
 
 open Classical in
 theorem exists_section34_edge_target_centered_prism
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
@@ -39,12 +39,12 @@ theorem exists_section34_edge_target_centered_prism
     (hDmeet : ∀ e, Dv (ends e).1 ∩ Dv (ends e).2 = Dd e)
     (hDdBd : ∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2)
     (hDvQ : ∀ w, Dv w ⊆ Q w)
-    (e : Section34EdgeIndex 𝒦 𝒦') :
-    ∃ (s : Section34SimplexIndex 𝒦 3)
+    (e : EdgeIndex 𝒦 𝒦') :
+    ∃ (s : SimplexIndex 𝒦 3)
       (r : (Fin 3 → ℝ) → E3) (ρ : (Fin 3 → ℝ) × ℝ → E3),
-      Section34Incident e.1 s.1 ∧
-      Section34Incident (ends e).1.1 s.1 ∧
-      Section34Incident (ends e).2.1 s.1 ∧
+      Incident e.1 s.1 ∧
+      Incident (ends e).1.1 s.1 ∧
+      Incident (ends e).2.1 s.1 ∧
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ct s '' Dd e) ∧
       IsPLHomeomorphOn ρ
         (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-1 : ℝ) 1)

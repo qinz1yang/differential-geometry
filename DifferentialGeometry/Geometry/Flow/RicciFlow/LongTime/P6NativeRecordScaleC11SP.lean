@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_late_seed_record_scale_of_ratio_C11SP
+theorem exists_late_seed_record_scale_of_ratio
     (histories : ℕ → ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ n, ∀ e : Fin (histories n).eventCount,
       GeometricCutoffRecord (histories n) e params)
@@ -28,7 +28,7 @@ theorem exists_late_seed_record_scale_of_ratio_C11SP
         ∀ (r M : ℝ), 0 < r → params.neckRadius t ≤ Λ * r → M * r ^ 2 ≤ L →
         ∀ b, 4 * M < ((records n e).static b).neck.scale := by
   obtain ⟨T₀, hT₀, hsep⟩ :=
-    exists_late_seed_record_scale_CXSP histories params records hdecay hrecent (Λ ^ 2 * L)
+    exists_late_seed_record_scale histories params records hdecay hrecent (Λ ^ 2 * L)
   refine ⟨T₀, hT₀, fun t ht n e he r M hr hnr hML b => ?_⟩
   have hML' : M * (Λ * r) ^ 2 ≤ Λ ^ 2 * L := by
     have h : M * (Λ * r) ^ 2 = Λ ^ 2 * (M * r ^ 2) := by ring

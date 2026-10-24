@@ -12,7 +12,7 @@ structure GeometricDecomposition (P : ConnectedClosedOrientedManifold.{u} 3) whe
   carrier : CompactCarrier.{u}
   components : carrier.Components
   boundary : TorusGluing carrier
-  assembly : SmoothAssembly boundary
+  assembly : Smooth boundary
   reconstruction : assembly.Reconstruction P
   incompressible : assembly.Incompressible reconstruction
   leftPiece : Fin boundary.count → Fin components.count

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationNumerics
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardAlignedA2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,10 +19,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S
+theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -81,7 +81,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ᶠ n in atTop, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -113,7 +113,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hKh
-  have hsepEv := hsepT_hsep4_ev_of_sepRho_A2B (Ctime' := Ctime') (Cg := Cg) (θ₀ := θ₀)
+  have hsepEv := hsepT_hsep4_ev_of_sepRho (Ctime' := Ctime') (Cg := Cg) (θ₀ := θ₀)
     (recordsK := recordsK) R hRpos ρs hceil hsepρ
   obtain ⟨N0, hN⟩ := Filter.eventually_atTop.1
     (hsepEv.and (hacc.and (hrad.and (hord.and hTκ))))
@@ -145,7 +145,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev_G9S
     rw [hρinv]
     exact max_eq_right ((hcast0 m).trans (le_max_left _ _))
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep_noProtC_alignedG_A2B
+  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep_noProtC_alignedG
     (K := fun m => K (m + N)) (j := fun m => j (m + N)) (t := fun m => t (m + N))
     (T₀ := fun m => T₀ (m + N)) (p := fun m => p (m + N))
     (recordsK := fun m => recordsK (m + N)) (yG := fun m => yG (m + N))

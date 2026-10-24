@@ -13,17 +13,17 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsFEH_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsFEH : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothFEH_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothFEH : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_edgeHandle_of_immersion_GRIM {Y : Type*} [TopologicalSpace Y]
+theorem exists_edgeHandle_of_immersion {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y] (ι : Y → W.Carrier) (hι : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ∞ ι)
     (hιinj : Injective ι)
     (hιd : ∀ y, Injective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ι y))
@@ -51,7 +51,7 @@ theorem exists_edgeHandle_of_immersion_GRIM {Y : Type*} [TopologicalSpace Y]
     simp
   exact ⟨hinjd, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinjd⟩
 
-theorem pieceInterior_val_immersion_GRIM (O : TopologicalSpace.Opens W.Carrier) :
+theorem pieceInterior_val_immersion (O : TopologicalSpace.Opens W.Carrier) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior O)
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ∞ (Subtype.val : W.pieceInterior O → W.Carrier) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model
@@ -74,60 +74,60 @@ theorem pieceInterior_val_immersion_GRIM (O : TopologicalSpace.Opens W.Carrier) 
   rw [hfac, mfderiv_comp y hvald hΨd, DifferentialGeometry.mfderiv_subtype_val]
   exact hΨinj
 
-theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
+theorem EdgeComponentModels.exists_flowEdgeHandle {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (hV : IsOpen V) (φ : P.Base → ℝ) (ε : ℝ), 0 < ε ∧
       range (M.intervalBase i) ⊆ V ∧ ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V ∧
       (∀ t, φ (M.intervalBase i t) = t) ∧ InjOn φ V ∧
       (∀ c ∈ V, Surjective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c)) ∧ φ '' V = Ioo (-ε) (1 + ε) ∧
       let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
-        (M := W.pieceInterior (edgeSlab_GRIM P V hV))
+        (M := W.pieceInterior (edgeSlab P V hV))
       ∃ (H : EdgeHandle W)
-        (Hm : ClosedCell 2 × Icc (0 : ℝ) 1 → W.pieceInterior (edgeSlab_GRIM P V hV)),
+        (Hm : ClosedCell 2 × Icc (0 : ℝ) 1 → W.pieceInterior (edgeSlab P V hV)),
         (∀ p, H.map p = (Hm p : W.Carrier)) ∧
         range H.map = P.wholeComponent (M.componentEquiv (.inl i)) ∧
         (∀ w t, ∃ hx : H.map (w, t) ∈ P.source,
           P.proj ⟨H.map (w, t), hx⟩ = M.intervalBase i t) ∧
         (∀ t, range (fun w => H.map (w, t)) = P.disk (M.intervalBase i t)) ∧
         (∀ t, (fun w => H.map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) ∧
-        ∃ (δ r' : ℝ) (U : TopologicalSpace.Opens (W.pieceInterior (edgeSlab_GRIM P V hV)))
+        ∃ (δ r' : ℝ) (U : TopologicalSpace.Opens (W.pieceInterior (edgeSlab P V hV)))
           (Fl : ℝ → U ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin 3)), 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ U)
-          (C : EuclideanSpace ℝ (Fin 2) → W.pieceInterior (edgeSlab_GRIM P V hV)),
+          (C : EuclideanSpace ℝ (Fin 2) → W.pieceInterior (edgeSlab P V hV)),
           0 < δ ∧ δ < 1 ∧ δ ≤ r' ∧
           ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
             ∞ (fun q : ℝ × U => Fl q.1 q.2) ∧
           Fl 0 = Diffeomorph.refl _ U ∞ ∧ (∀ s t, (Fl s).trans (Fl t) = Fl (s + t)) ∧
-          (∀ z : U, φ (P.proj (edgeSlabIncl_GRIM P V hV z)) = 0 →
-            -r' ≤ P.level - P.height (edgeSlabIncl_GRIM P V hV z) →
+          (∀ z : U, φ (P.proj (edgeSlabIncl P V hV z)) = 0 →
+            -r' ≤ P.level - P.height (edgeSlabIncl P V hV z) →
             ∀ t ∈ Ioo (-(ε / 2)) (1 + ε / 2),
-              φ (P.proj (edgeSlabIncl_GRIM P V hV (Fl t z))) = t) ∧
-          (∀ (z : U) (t : ℝ), |P.level - P.height (edgeSlabIncl_GRIM P V hV z)| < r' →
-            P.level - P.height (edgeSlabIncl_GRIM P V hV (Fl t z)) =
-              P.level - P.height (edgeSlabIncl_GRIM P V hV z)) ∧
+              φ (P.proj (edgeSlabIncl P V hV (Fl t z))) = t) ∧
+          (∀ (z : U) (t : ℝ), |P.level - P.height (edgeSlabIncl P V hV z)| < r' →
+            P.level - P.height (edgeSlabIncl P V hV (Fl t z)) =
+              P.level - P.height (edgeSlabIncl P V hV z)) ∧
           ContMDiffOn (𝓡 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ C {z | |‖z‖ - 1| < δ} ∧
           InjOn C {z | |‖z‖ - 1| < δ} ∧
           (∀ z, |‖z‖ - 1| < δ →
             Injective (mfderiv (𝓡 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) C z)) ∧
-          (∀ z, |‖z‖ - 1| < δ → φ (P.proj (edgeSlabIncl_GRIM P V hV (C z))) = 0 ∧
-            P.level - P.height (edgeSlabIncl_GRIM P V hV (C z)) = 1 - ‖z‖) ∧
+          (∀ z, |‖z‖ - 1| < δ → φ (P.proj (edgeSlabIncl P V hV (C z))) = 0 ∧
+            P.level - P.height (edgeSlabIncl P V hV (C z)) = 1 - ‖z‖) ∧
           (∀ z, |‖z‖ - 1| < δ → C z ∈ U) ∧
           ∀ (w : ClosedCell 2) (t : Icc (0 : ℝ) 1), 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ →
             ∃ hw : C w ∈ U,
-              Hm (w, t) = ((Fl (t : ℝ) ⟨C w, hw⟩ : U) : W.pieceInterior (edgeSlab_GRIM P V hV)) := by
+              Hm (w, t) = ((Fl (t : ℝ) ⟨C w, hw⟩ : U) : W.pieceInterior (edgeSlab P V hV)) := by
   obtain ⟨V, φ, ε, hV, hε, hrange, hφ, hφβ, hφinj, hφs, hφV, hK⟩ :=
-    M.exists_intervalBase_twoSidedCoordinate_GRIM i
+    M.exists_intervalBase_twoSidedCoordinate i
   refine ⟨V, hV, φ, ε, hε, hrange, hφ, hφβ, hφinj, hφs, hφV, ?_⟩
   intro _
-  have _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab_GRIM P V hV)) :=
+  have _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab P V hV)) :=
     DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
-  obtain ⟨hP, hB, hreg, hregb, hprop⟩ := edgeSlab_transportHypotheses_GRIM P hV hφ hφs hK
+  obtain ⟨hP, hB, hreg, hregb, hprop⟩ := edgeSlab_transportHypotheses P hV hφ hφs hK
   obtain ⟨δ, hδ0, -, D, hD, hDinj, hDimm, hD0, hDsurj, hpol, hrim, C, hC, hCinj, hCimm, hCP,
     hDC⟩ :=
-    edgeSlab_polarEndDisk_GRIM M i hV hφ hφs hφinj hφβ hrange one_pos
+    edgeSlab_polarEndDisk M i hV hφ hφs hφinj hφβ hrange one_pos
       (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 1 + 1 + Module.finrank ℝ ℝ := by
     simp
-  have hDr : range D = {y | φ (P.proj (edgeSlabIncl_GRIM P V hV y)) = 0 ∧ 0 ≤ (P.level - P.height (edgeSlabIncl_GRIM P V hV y))} := by
+  have hDr : range D = {y | φ (P.proj (edgeSlabIncl P V hV y)) = 0 ∧ 0 ≤ (P.level - P.height (edgeSlabIncl P V hV y))} := by
     ext y
     constructor
     · rintro ⟨w, rfl⟩
@@ -135,26 +135,26 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
     · rintro ⟨hy0, hyB⟩
       exact hDsurj y hy0 (by linarith)
   have hpolB : ∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ →
-      (P.level - P.height (edgeSlabIncl_GRIM P V hV (D w))) = 1 * (1 - ‖(w : EuclideanSpace ℝ (Fin 2))‖) := by
+      (P.level - P.height (edgeSlabIncl P V hV (D w))) = 1 * (1 - ‖(w : EuclideanSpace ℝ (Fin 2))‖) := by
     intro w hw
     rw [hpol w hw]
     ring
   obtain ⟨Hm, hHm, hinj, himm, hPB, hrangeHm, -, -, -, -, -, r', hr', U, Fl, hFl, hFl0, hgrp,
     hDU, hHmFl, hFlP, hFlB⟩ :=
-    exists_flowHandle_polar_GRIM hdim hP hB (a := -ε) (b := 1 + ε) (fun y _ _ => hreg y)
+    exists_flowHandle_polar hdim hP hB (a := -ε) (b := 1 + ε) (fun y _ _ => hreg y)
       (fun y _ hy => hregb y hy) hprop (a₀ := -(ε / 2)) (b₀ := 1 + ε / 2) (by linarith)
       (by linarith) (by linarith) (by linarith) D hD hDinj hDimm hDr one_pos hδ0 hpolB
-  obtain ⟨hvalsm, hvalimm⟩ := pieceInterior_val_immersion_GRIM (edgeSlab_GRIM P V hV)
-  obtain ⟨H, hH⟩ := exists_edgeHandle_of_immersion_GRIM
-    (Subtype.val : W.pieceInterior (edgeSlab_GRIM P V hV) → W.Carrier) hvalsm Subtype.val_injective
+  obtain ⟨hvalsm, hvalimm⟩ := pieceInterior_val_immersion (edgeSlab P V hV)
+  obtain ⟨H, hH⟩ := exists_edgeHandle_of_immersion
+    (Subtype.val : W.pieceInterior (edgeSlab P V hV) → W.Carrier) hvalsm Subtype.val_injective
     hvalimm (by rintro _ ⟨y, rfl⟩; exact y.2.2) Hm hHm hinj himm
-  have hpV : ∀ y : (W.pieceInterior (edgeSlab_GRIM P V hV)), P.proj (edgeSlabIncl_GRIM P V hV y) ∈ V := fun y => y.2.1.snd
+  have hpV : ∀ y : (W.pieceInterior (edgeSlab P V hV)), P.proj (edgeSlabIncl P V hV y) ∈ V := fun y => y.2.1.snd
   have hβV : ∀ t, M.intervalBase i t ∈ V := fun t => hrange (mem_range_self t)
-  have hbase : ∀ (y : (W.pieceInterior (edgeSlab_GRIM P V hV))) (t : Icc (0 : ℝ) 1), φ (P.proj (edgeSlabIncl_GRIM P V hV y)) = t →
-      P.proj (edgeSlabIncl_GRIM P V hV y) = M.intervalBase i t := fun y t hy =>
+  have hbase : ∀ (y : (W.pieceInterior (edgeSlab P V hV))) (t : Icc (0 : ℝ) 1), φ (P.proj (edgeSlabIncl P V hV y)) = t →
+      P.proj (edgeSlabIncl P V hV y) = M.intervalBase i t := fun y t hy =>
     hφinj (hpV y) (hβV t) (by rw [hφβ]; exact hy)
   have hslab : ∀ (x : P.source) (t : Icc (0 : ℝ) 1), P.proj x = M.intervalBase i t →
-      ∃ y : (W.pieceInterior (edgeSlab_GRIM P V hV)), (y : W.Carrier) = x ∧ edgeSlabIncl_GRIM P V hV y = x ∧ φ (P.proj (edgeSlabIncl_GRIM P V hV y)) = t := by
+      ∃ y : (W.pieceInterior (edgeSlab P V hV)), (y : W.Carrier) = x ∧ edgeSlabIncl P V hV y = x ∧ φ (P.proj (edgeSlabIncl P V hV y)) = t := by
     intro x t hx
     have hxV : P.proj x ∈ V := hx ▸ hβV t
     refine ⟨⟨x.1, ⟨x.2, hxV⟩, P.source_interior x.2⟩, rfl, rfl, ?_⟩
@@ -174,7 +174,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       obtain ⟨hx, hxp⟩ := hproj w t
       refine ⟨⟨_, hx⟩, ⟨hxp, ?_⟩, rfl⟩
       have h := (hPB (w, t)).2
-      have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl_GRIM P V hV (Hm (w, t)) :=
+      have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl P V hV (Hm (w, t)) :=
         Subtype.ext (hHmap _)
       rw [hc]
       linarith
@@ -195,8 +195,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       change H.map (w, t') = x
       rw [hHmap, hwt, hyx]
   refine ⟨H, Hm, hHmap, ?_, hproj, hdisk, ?_, ?_⟩
-  ·
-    ext x
+  · ext x
     constructor
     · rintro ⟨⟨w, t⟩, rfl⟩
       have hx : H.map (w, t) ∈ P.disk (M.intervalBase i t) := by
@@ -217,8 +216,7 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       rw [← hdisk t] at hx
       obtain ⟨w, hw⟩ := hx
       exact ⟨(w, t), hw⟩
-  ·
-    intro t
+  · intro t
     ext x
     constructor
     · rintro ⟨w, hw, rfl⟩
@@ -226,20 +224,20 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       refine ⟨⟨_, hx⟩, ⟨hxp, ?_⟩, rfl⟩
       obtain ⟨hDw, hHw⟩ := hHmFl (w, t)
       have hn1 : ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 := mem_diskRim_iff.mp hw
-      have hBD : (P.level - P.height (edgeSlabIncl_GRIM P V hV (D w))) = 0 := by
+      have hBD : (P.level - P.height (edgeSlabIncl P V hV (D w))) = 0 := by
         rw [hpolB w (by rw [hn1]; linarith), hn1]
         ring
-      have hBHm : (P.level - P.height (edgeSlabIncl_GRIM P V hV (Hm (w, t)))) = 0 := by
+      have hBHm : (P.level - P.height (edgeSlabIncl P V hV (Hm (w, t)))) = 0 := by
         rw [hHw]
-        rw [show ((Fl ((w, t).2 : ℝ) ⟨D (w, t).1, hDw⟩ : U) : (W.pieceInterior (edgeSlab_GRIM P V hV))) =
-          ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab_GRIM P V hV))) from rfl]
+        rw [show ((Fl ((w, t).2 : ℝ) ⟨D (w, t).1, hDw⟩ : U) : (W.pieceInterior (edgeSlab P V hV))) =
+          ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab P V hV))) from rfl]
         have h := hFlB ⟨D w, hDw⟩ t (by
-          change |(P.level - P.height (edgeSlabIncl_GRIM P V hV (D w)))| < r'
+          change |(P.level - P.height (edgeSlabIncl P V hV (D w)))| < r'
           rw [hBD, abs_zero]
           exact hr')
-        change (P.level - P.height (edgeSlabIncl_GRIM P V hV ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab_GRIM P V hV))))) = 0
-        rw [show (P.level - P.height (edgeSlabIncl_GRIM P V hV ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab_GRIM P V hV))))) = (P.level - P.height (edgeSlabIncl_GRIM P V hV (D w))) from h, hBD]
-      have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl_GRIM P V hV (Hm (w, t)) :=
+        change (P.level - P.height (edgeSlabIncl P V hV ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab P V hV))))) = 0
+        rw [show (P.level - P.height (edgeSlabIncl P V hV ((Fl (t : ℝ) ⟨D w, hDw⟩ : U) : (W.pieceInterior (edgeSlab P V hV))))) = (P.level - P.height (edgeSlabIncl P V hV (D w))) from h, hBD]
+      have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl P V hV (Hm (w, t)) :=
         Subtype.ext (hHmap _)
       rw [hc]
       linarith
@@ -249,39 +247,38 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       obtain ⟨w, hw⟩ := hx
       refine ⟨w, ?_, hw⟩
       obtain ⟨hDw, hHw⟩ := hHmFl (w, t)
-      have hBy : (P.level - P.height (edgeSlabIncl_GRIM P V hV (Hm (w, t)))) = 0 := by
-        have hc : edgeSlabIncl_GRIM P V hV (Hm (w, t)) = x := Subtype.ext ((hHmap _).symm.trans hw)
+      have hBy : (P.level - P.height (edgeSlabIncl P V hV (Hm (w, t)))) = 0 := by
+        have hc : edgeSlabIncl P V hV (Hm (w, t)) = x := Subtype.ext ((hHmap _).symm.trans hw)
         rw [hc, hxl, sub_self]
       set z : U := Fl (t : ℝ) ⟨D w, hDw⟩ with hz
-      have hzB : (P.level - P.height (edgeSlabIncl_GRIM P V hV z)) = 0 := by
+      have hzB : (P.level - P.height (edgeSlabIncl P V hV z)) = 0 := by
         rw [← hBy, hHw]
       have hback : Fl (-(t : ℝ)) z = ⟨D w, hDw⟩ := by
         have h := congrArg (fun F : U ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin 3)),
           𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ U => F ⟨D w, hDw⟩) (hgrp (t : ℝ) (-(t : ℝ)))
         simp only [Diffeomorph.coe_trans, comp_apply, add_neg_cancel, hFl0, Diffeomorph.coe_refl, id_eq] at h
         exact h
-      have hBD : (P.level - P.height (edgeSlabIncl_GRIM P V hV (D w))) = 0 := by
+      have hBD : (P.level - P.height (edgeSlabIncl P V hV (D w))) = 0 := by
         have h := hFlB z (-(t : ℝ)) (by
           rw [hzB, abs_zero]
           exact hr')
-        change (P.level - P.height (edgeSlabIncl_GRIM P V hV ((Fl (-(t : ℝ)) z : U) : (W.pieceInterior (edgeSlab_GRIM P V hV))))) = (P.level - P.height (edgeSlabIncl_GRIM P V hV z)) at h
+        change (P.level - P.height (edgeSlabIncl P V hV ((Fl (-(t : ℝ)) z : U) : (W.pieceInterior (edgeSlab P V hV))))) = (P.level - P.height (edgeSlabIncl P V hV z)) at h
         rw [hback, hzB] at h
         exact h
-      have hlev : P.height (edgeSlabIncl_GRIM P V hV (D w)) = P.level := by
+      have hlev : P.height (edgeSlabIncl P V hV (D w)) = P.level := by
         linarith
       exact mem_diskRim_iff.mpr (hrim w hlev)
-  ·
-    have hann_open : ∀ η : ℝ, IsOpen {z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < η} := fun η =>
+  · have hann_open : ∀ η : ℝ, IsOpen {z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < η} := fun η =>
       isOpen_lt ((continuous_norm.sub continuous_const).abs) continuous_const
     have hOopen : IsOpen ({z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < δ} ∩
-        C ⁻¹' ((Subtype.val : U → (W.pieceInterior (edgeSlab_GRIM P V hV))) '' univ)) := by
-      have hUY : (Subtype.val : U → (W.pieceInterior (edgeSlab_GRIM P V hV))) '' univ = (U : Set (W.pieceInterior (edgeSlab_GRIM P V hV))) := by
+        C ⁻¹' ((Subtype.val : U → (W.pieceInterior (edgeSlab P V hV))) '' univ)) := by
+      have hUY : (Subtype.val : U → (W.pieceInterior (edgeSlab P V hV))) '' univ = (U : Set (W.pieceInterior (edgeSlab P V hV))) := by
         rw [image_univ, Subtype.range_coe]
       rw [hUY]
       exact hC.continuousOn.isOpen_inter_preimage (hann_open δ) U.isOpen
     have hsph : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ⊆
         {z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < δ} ∩
-          C ⁻¹' ((Subtype.val : U → (W.pieceInterior (edgeSlab_GRIM P V hV))) '' univ) := by
+          C ⁻¹' ((Subtype.val : U → (W.pieceInterior (edgeSlab P V hV))) '' univ) := by
       intro z hz
       have hz1 : ‖z‖ = 1 := by simpa using hz
       refine ⟨by simp [hz1, hδ0], ?_⟩
@@ -340,4 +337,4 @@ theorem EdgeComponentModels.exists_flowEdgeHandle_GRIM {P : EdgeBundle W}
       congr 2
       exact Subtype.ext hCw.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
   {D ε ε' : ℝ} {m m' : ℕ}
 
-def weakenOrderAccuracy_C11RB (w : CanonicalStaticInsertionWitness d A hA D m ε)
+def weaken (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
     CanonicalStaticInsertionWitness d A hA D m' ε' where
   data := w.data
@@ -33,12 +35,12 @@ def weakenOrderAccuracy_C11RB (w : CanonicalStaticInsertionWitness d A hA D m ε
 @[simp] theorem weakenOrderAccuracy_C11RB_data
     (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
-    (w.weakenOrderAccuracy_C11RB hm hε).data = w.data := rfl
+    (w.weaken hm hε).data = w.data := rfl
 
 @[simp] theorem weakenOrderAccuracy_C11RB_windowMetric
     (w : CanonicalStaticInsertionWitness d A hA D m ε)
     (hm : m' ≤ m) (hε : ε ≤ ε') :
-    (w.weakenOrderAccuracy_C11RB hm hε).windowMetric = w.windowMetric := rfl
+    (w.weaken hm hε).windowMetric = w.windowMetric := rfl
 
 end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
@@ -67,7 +69,7 @@ private theorem restricted_window_closeness_C11RB
   have heq : w.windowMetric = S.witness.windowMetric :=
     SmoothRiemannianMetric.ext_inner fun x v z =>
       (hmetric x v z).trans (S.window_inner x v z).symm
-  have hclose := ((w.weakenOrderAccuracy_C11RB hm hε).restrictWindow hD' hD'D).window_closeness
+  have hclose := ((w.weaken hm hε).restrictWindow hD' hD'D).window_closeness
   rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
     StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_C11RB_windowMetric,
     heq] at hclose
@@ -178,12 +180,12 @@ variable (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
         (fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1)) :
           standardCapWindow D' ≤ standardCapWindow D) := rfl
 
-theorem hasCanonicalWindow_restrictCanonicalWindow_C11RB
+theorem hasCanonicalWindow_restrict
     (hcap : StandardCap.transitionEnd < D' + 1) :
     (S.restrictCanonicalWindow_C11RB hS hD' hD'D hm hε).hasCanonicalWindow := by
   have hSdata := hS
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcover⟩ := hSdata
-  let w' := (w.weakenOrderAccuracy_C11RB hm hε).restrictWindow hD' hD'D
+  let w' := (w.weaken hm hε).restrictWindow hD' hD'D
   have heq : w.windowMetric = S.witness.windowMetric :=
     SmoothRiemannianMetric.ext_inner fun x v z =>
       (hmetric x v z).trans (S.window_inner x v z).symm

@@ -1,0 +1,96 @@
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Scaling
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow
+
+open Bundle
+open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
+
+section MetricRescaling
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M]
+
+omit [SigmaCompactSpace M] in
+theorem sectionalBoundedBelowAt_scaleMetric
+    {g : SmoothRiemannianMetric I M} {Ksec : Real} {x : M}
+    (hsec : Geometry.Riemannian.SectionalBoundedBelowAt (I := I) g x Ksec)
+    (c : Real) (hc : 0 < c) :
+    Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
+      (scaleMetric (I := I) c hc g) x (Ksec / c) := by
+  intro v w
+  have h := hsec v w
+  have hcne : c ≠ 0 := ne_of_gt hc
+  simp only [scaleMetric_inner, metricRmStandard_scale (I := I) c hc g x v w w v]
+  have hLHS :
+      Ksec / c * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
+        c * (Ksec * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by
+    field_simp
+  rw [hLHS]
+  exact mul_le_mul_of_nonneg_left h hc.le
+
+end MetricRescaling
+
+section CurvatureScale
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
+variable [I.Boundaryless]
+variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
+variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
+
+end CurvatureScale
+
+section Corollary
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
+variable [I.Boundaryless]
+variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
+variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
+
+end Corollary
+
+end DifferentialGeometry.RicciFlow
+
+end

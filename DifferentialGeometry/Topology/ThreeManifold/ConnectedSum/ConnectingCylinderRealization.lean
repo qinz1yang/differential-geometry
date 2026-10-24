@@ -58,7 +58,7 @@ private theorem isClosed_outer_closedBall_image :
   apply IsCompact.isClosed
   apply (isCompact_closedBall (0 : E3) (5 / 4)).image_of_continuousOn
   apply c.chart.contMDiffOn_toFun.continuousOn.mono
-  exact (closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source
+  exact (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source
 
 private theorem eventually_outerPunctured (x : outerPunctured c)
     (hx : x ∉ range (outerLeftBoundary c)) :
@@ -148,7 +148,7 @@ private theorem radial_outer (z : S2) {r : ℝ} (hlo : 5 / 4 ≤ r) (hhi : r ≤
   intro hx
   obtain ⟨y,hy,he⟩ := hx
   have hys : y ∈ c.chart.source := c.closedBall_subset_source
-    ((ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))) hy)
+    ((ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hy)
   have hrs : r • z.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
     simpa only [mem_closedBall_zero_iff, BallChart.norm_radial z (by linarith : 0 ≤ r)] using hhi
@@ -371,7 +371,7 @@ private theorem exists_outerPunctured_of_not_mem_ball_image (x : M.Carrier)
     (hx : x ∉ c.chart '' ball (0 : E3) (5 / 4)) :
     ∃ y : outerPunctured c, y.val.val = x := by
   refine ⟨⟨⟨x, ?_⟩, hx⟩, rfl⟩
-  exact fun h => hx ((image_mono (ball_subset_ball (by norm_num))) h)
+  exact fun h => hx ((image_mono (_root_.Metric.ball_subset_ball (by norm_num))) h)
 
 private theorem exists_outer_caps_cylinder_germ_matching
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)

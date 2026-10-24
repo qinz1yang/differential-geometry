@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.RingTheory.Noetherian.Orzech
 import DifferentialGeometry.Topology.Homology.LiftedSphere
 import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+import DifferentialGeometry.Topology.Homology.Hurewicz
 
 open Set
 open scoped ContinuousMap
@@ -59,41 +60,11 @@ theorem IsTopologicalSolidTorus.hurewiczOne_bijective
   let _ : PathConnectedSpace S1 := circleSphereHomeomorph.surjective.pathConnectedSpace
     circleSphereHomeomorph.continuous
   let _ : PathConnectedSpace T := φ.symm.surjective.pathConnectedSpace φ.symm.continuous
-  let eG := hT.fundamentalGroupEquivInt x
-  let eH := hT.integralSingularHomologyOneEquivInt.toAddEquiv.toMultiplicative
-  let F := eH.toMonoidHom.comp ((hurewiczOne x).comp eG.symm.toMonoidHom)
-  let f : ℤ →+ ℤ := MonoidHom.toAdditiveRight F
-  have heHsurj : Function.Surjective
-      (eH : Multiplicative (integralSingularHomology 1 T) ≃* Multiplicative ℤ) :=
-    eH.surjective
-  have heGsurj : Function.Surjective
-      (eG.symm : Multiplicative ℤ ≃* FundamentalGroup T x) := eG.symm.surjective
-  have huresurj : Function.Surjective (hurewiczOne x) := hurewiczOne_surjective x
-  have hFsurj : Function.Surjective F := by
-    intro z
-    obtain ⟨h, hh⟩ := heHsurj z
-    obtain ⟨g, hg⟩ := huresurj h
-    obtain ⟨a, ha⟩ := heGsurj g
-    refine ⟨a, ?_⟩
-    change eH (hurewiczOne x (eG.symm a)) = z
-    rw [ha, hg, hh]
-  have hf : Function.Surjective f := by
-    intro z
-    obtain ⟨a, ha⟩ := hFsurj (Multiplicative.ofAdd z)
-    refine ⟨Multiplicative.toAdd a, ?_⟩
-    change Multiplicative.toAdd (F a) = z
-    exact congrArg Multiplicative.toAdd ha
-  have hfi : Function.Injective f :=
-    IsNoetherian.injective_of_surjective_endomorphism f.toIntLinearMap hf
-  have hFi : Function.Injective F := by
-    intro a b hab
-    apply Multiplicative.toAdd.injective
-    exact hfi (congrArg Multiplicative.toAdd hab)
-  refine ⟨?_, hurewiczOne_surjective x⟩
-  intro a b hab
-  apply eG.injective
-  apply hFi
-  simpa [F] using congrArg eH hab
+  let e : T ≃ₕ loopCircle :=
+    (solidTorusCircleHomotopyEquiv hT).trans
+      ((circleSphereHomeomorph.symm.toHomotopyEquiv).trans
+        (AddCircle.homeomorphCircle one_ne_zero).symm.toHomotopyEquiv)
+  exact hurewiczOne_bijective_of_homotopyEquiv_circle ⟨e⟩ x
 
 theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_hurewiczOne_injective
     {Y : Type u} [TopologicalSpace Y] {G T : Set Y} (hH : CarriesFirstHomologyOnto G T)

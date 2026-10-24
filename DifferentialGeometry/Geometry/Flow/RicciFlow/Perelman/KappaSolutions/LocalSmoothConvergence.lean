@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalSmoothConvergence
 
 set_option autoImplicit false
 noncomputable section
@@ -12,26 +13,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 
 section Calculus
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem mapCInfConvOnCompacts_of_locally {U : Set E} {f : ℕ → E → F} {f₀ : E → F}
-    (hloc : ∀ x ∈ U, ∃ W : Set E, IsOpen W ∧ x ∈ W ∧ MapCInfConvergenceOnCompacts W f f₀) :
-    MapCInfConvergenceOnCompacts U f f₀ := by
-  classical
-  intro K hK hKU m ε hε
-  choose W hW hxW hconv using fun x : K => hloc x.val (hKU x.property)
-  have hcompact (x : K) : ∃ L : Set E, IsCompact L ∧ {x.val} ⊆ interior L ∧ L ⊆ W x :=
-    exists_compact_between isCompact_singleton (hW x) (singleton_subset_iff.mpr (hxW x))
-  choose L hL hxL hLW using hcompact
-  obtain ⟨T, hcover⟩ := hK.elim_finite_subcover (fun x : K => interior (L x))
-    (fun _ => isOpen_interior)
-    (fun y hy => mem_iUnion.mpr ⟨⟨y, hy⟩, hxL ⟨y, hy⟩ (mem_singleton y)⟩)
-  choose N hN using fun x : K => hconv x (L x) (hL x) (hLW x) m ε hε
-  refine ⟨T.sup N, fun n hn r hr y hy => ?_⟩
-  obtain ⟨x, hxT, hyL⟩ := mem_iUnion₂.mp (hcover hy)
-  exact hN x n ((Finset.le_sup hxT).trans hn) r hr y (interior_subset hyL)
 
 end Calculus
 

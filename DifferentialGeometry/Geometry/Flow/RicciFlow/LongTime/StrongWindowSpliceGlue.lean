@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurvive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {θ : ℝ}
+theorem hwinFar_of_splicePost {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {θ : ℝ}
     (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1)
     (hPost : ∀ (r : ℕ) {η : ℝ}, 0 < η → ∀ {L : ℝ}, 0 ≤ L →
       ∃ D₀ : ℝ, 0 < D₀ ∧
@@ -40,12 +41,12 @@ theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 1
         Gk.flow.base.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
       ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s →
-      ∀ d : H.WindowDatum_C12X records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
+      ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
         t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
-      ∀ {θ : ℝ} (D : IncomingBackwardNeckDeep_C12X H.toHistory d.j ((records d.j).neck d.b.1.1)
+      ∀ {θ : ℝ} (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
           ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
-        (Sv : H.toHistory.SpliceSurvivor_C12X D k d.hl)
-        (P : H.toHistory.SurvivorNeckPackage_C12X k Gk Sv.first Sv.hle) (u : Sv.U)
+        (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+        (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
         (ys : neckBuffer ((records d.j).static d.b).delta)
         (hys : 0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹),
         ((records d.j).static d.b).witness.window d.x =
@@ -58,14 +59,14 @@ theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 1
           ∃ hw : w ∈ Sv.U, ∀ q ≤ r,
             metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
                 (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
-              (((cylFam_C12X τ).restrictOpen
+              (((cylFam τ).restrictOpen
                 (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
-              (((cylFam_C12X τ).restrictOpen
+              (((cylFam τ).restrictOpen
                 (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
               ⟨w, hw⟩ < η) :
-    ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar_C12X (RecordHypFar_C12X.{u} θ) ε θ₀ D₀ CS := by
+    ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar (RecordHypFar.{u} θ) ε θ₀ D₀ CS := by
   obtain ⟨η, hη, pp, δ₁, hδ₁, hpt⟩ :=
-    RetainedCoreHistory.far_full_of_splice_C12X.{u} hε hε11 hθ hθ₀
+    RetainedCoreHistory.far_full_of_splice.{u} hε hε11 hθ hθ₀
   obtain ⟨Cs, hCs, hW⟩ :=
     RetainedCoreHistory.exists_uniform_capWindowPoint_spatialCanonicalWitness.{u} hε hε11
   obtain ⟨D₁, hD₁, hP⟩ := hPost pp hη (L := 2 * (ε⁻¹ + 1)) (by positivity)
@@ -86,19 +87,19 @@ theorem hwinFar_of_splicePost_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 1
     (hδb.trans ((min_le_left _ _).trans (min_le_left _ _))) (hρb.trans (min_le_left _ _))
     H hId hΛδ p records hrec k s Gk hinit hderiv t ht.1 ht.2
     (Gk.derivativeBoundBefore_mono ht.2.le hderG) y
-    (RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum_C12X.mpr ⟨d⟩) hRy
+    (RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum.mpr ⟨d⟩) hRy
     (hgrad y t ht hRy)
   refine ⟨W, hWc, fun _ => ?_⟩
   have hfar' : StandardCap.transitionEnd < ‖d.x.val‖ := by
     have := le_max_right D₁ StandardCap.transitionEnd
     linarith
-  obtain ⟨D⟩ := RecordHypFar_C12X.deep hdeep d.j d.b.1.1
+  obtain ⟨D⟩ := RecordHypFar.deep hdeep d.j d.b.1.1
   obtain ⟨Sv, P, u, ys, hys, hyu, -, hwin, hu⟩ :=
-    RetainedCoreHistory.exists_spliceSurvivor_C12X hrec Gk hinit d hfar' D
+    RetainedCoreHistory.exists_spliceSurvivor hrec Gk hinit d hfar' D
   obtain ⟨hsc, hpost⟩ := hP p₀ δbound ρbound (hacc.trans (min_le_right _ _))
     ((le_max_right _ _).trans hrad) ((le_max_right _ _).trans hmc)
     (hδb.trans ((min_le_left _ _).trans (min_le_right _ _))) (hρb.trans (min_le_right _ _))
-    H hId hΛδ p records hrec (RecordHypFar_C12X.radial hdeep) k s Gk hinit hderiv hderG y t ht
+    H hId hΛδ p records hrec (RecordHypFar.radial hdeep) k s Gk hinit hderiv hderG y t ht
     d (by have := le_max_left D₁ StandardCap.transitionEnd; linarith) hT D Sv P u ys hys hwin hu
   exact hpt hrec (hδb.trans (min_le_right _ _)) ((le_max_right _ _).trans hord) Gk ht d hT D Sv
     P u ys hys hyu hu hsc hpost

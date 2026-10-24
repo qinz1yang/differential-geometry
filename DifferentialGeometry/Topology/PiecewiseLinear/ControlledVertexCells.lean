@@ -21,27 +21,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M}
 
 noncomputable def section34GraphVertexCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
-    (w : Section34VertexIndex 𝒦 𝒦') : Set M := by
+    (w : VertexIndex 𝒦 𝒦') : Set M := by
   classical
   exact 𝒦'.map '' (graphDualCell 𝒦'.complex
     (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)) (w.1.centroid ℝ id)).space
 
 noncomputable def section34GraphVertexBoundary (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
-    (w : Section34VertexIndex 𝒦 𝒦') : Set M := by
+    (w : VertexIndex 𝒦 𝒦') : Set M := by
   classical
   exact 𝒦'.map '' (boundaryComplex 3 (graphDualCell 𝒦'.complex
     (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)) (w.1.centroid ℝ id))).space
 
 open Classical in
 theorem section34VertexIndex_eq_singleton_centroid
-    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : Section34VertexIndex 𝒦 𝒦') :
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : VertexIndex 𝒦 𝒦') :
     w.1 = {w.1.centroid ℝ id} := by
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w.2.2.1
   simp only [hp, Finset.centroid_singleton, id_eq]
 
 open Classical in
 theorem singleton_centroid_mem_section34GraphCore
-    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : Section34VertexIndex 𝒦 𝒦') :
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : VertexIndex 𝒦 𝒦') :
     {w.1.centroid ℝ id} ∈
       (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)).faces := by
   rw [← section34VertexIndex_eq_singleton_centroid w]
@@ -49,7 +49,7 @@ theorem singleton_centroid_mem_section34GraphCore
 
 open Classical in
 theorem iUnion_section34GraphVertexCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    (⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) =
+    (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) =
       𝒦'.map '' (derivedNeighborhood 𝒦'.complex
         (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦))).space := by
   classical
@@ -63,18 +63,18 @@ theorem iUnion_section34GraphVertexCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 
       ⟨w.1.centroid ℝ id, singleton_centroid_mem_section34GraphCore w, hx⟩, rfl⟩
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx
-    let w : Section34VertexIndex 𝒦 𝒦' :=
+    let w : VertexIndex 𝒦 𝒦' :=
       ⟨{v}, hv.1, by simp, by rintro _ ⟨z, hz, rfl⟩; exact hv.2 hz⟩
     apply mem_iUnion.mpr ⟨w, ?_⟩
     exact ⟨x, by simpa only [w, Finset.centroid_singleton, id_eq] using hxv, rfl⟩
 
 theorem locallyFinite_section34GraphVertexCell
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : Section34VertexIndex 𝒦 𝒦' |
+    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : VertexIndex 𝒦 𝒦' |
       (section34GraphVertexCell 𝒦 𝒦' w ∩ V).Nonempty}.Finite := by
   classical
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
-  let f : Section34VertexIndex 𝒦 𝒦' → 𝒦'.complex.vertices := fun w =>
+  let f : VertexIndex 𝒦 𝒦' → 𝒦'.complex.vertices := fun w =>
     ⟨w.1.centroid ℝ id, (singleton_centroid_mem_section34GraphCore w).1⟩
   have hf : Function.Injective f := by
     intro w z hwz
@@ -87,8 +87,8 @@ theorem locallyFinite_section34GraphVertexCell
   exact ⟨V, hV, hfin.preimage (f := f) hf.injOn⟩
 
 theorem section34GraphVertexCell_subset_carrierSupport
-    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : Section34VertexIndex 𝒦 𝒦') :
-    section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦' w.1 := by
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : VertexIndex 𝒦 𝒦') :
+    section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦' w.1 := by
   classical
   have hv := (singleton_centroid_mem_section34GraphCore w).1
   have h := image_graphDualCell_subset_section34CarrierSupport
@@ -99,7 +99,7 @@ theorem section34GraphVertexCell_subset_carrierSupport
     ← section34VertexIndex_eq_singleton_centroid w] using h
 
 theorem simplexBody_subset_section34GraphVertexCell
-    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : Section34VertexIndex 𝒦 𝒦') :
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U} (w : VertexIndex 𝒦 𝒦') :
     simplexBody 𝒦' w.1 ⊆ section34GraphVertexCell 𝒦 𝒦' w := by
   classical
   have hv := singleton_centroid_mem_section34GraphCore w
@@ -114,7 +114,7 @@ theorem isPLCellOn_section34GraphVertexCell [FiniteDimensional ℝ Ea]
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦'.complex)
-    (w : Section34VertexIndex 𝒦 𝒦') :
+    (w : VertexIndex 𝒦 𝒦') :
     IsPLCellOn 3 (section34GraphVertexCell 𝒦 𝒦' w)
       (section34GraphVertexBoundary 𝒦 𝒦' w) := by
   classical
@@ -128,7 +128,7 @@ theorem iUnion_section34GraphVertexCell_mem_nhdsSet
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) :
-    (⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) ∈
+    (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) ∈
       nhdsSet (graphSkeletonSpace 𝒦) := by
   classical
   rw [iUnion_section34GraphVertexCell]
@@ -141,9 +141,9 @@ theorem iUnion_section34GraphVertexCell_mem_nhdsSet
 theorem section34GraphVertexCell_inter_simplexBody_nonempty_iff
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w : Section34VertexIndex 𝒦 𝒦') {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
+    (w : VertexIndex 𝒦 𝒦') {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
     (section34GraphVertexCell 𝒦 𝒦' w ∩ simplexBody 𝒦 t).Nonempty ↔
-      Section34Incident w.1 t := by
+      Incident w.1 t := by
   classical
   have h := image_graphDualCell_inter_simplexBody_nonempty_iff hsub hmap _
     (restrict_faces_subset _ _) (singleton_centroid_mem_section34GraphCore w) ht
@@ -155,9 +155,9 @@ theorem section34GraphVertexCell_inter_simplexBody_nonempty_iff
 theorem section34GraphVertexCell_subset_incident_carrierSupport
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w : Section34VertexIndex 𝒦 𝒦') {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
-    (hwt : Section34Incident w.1 t) :
-    section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦 t := by
+    (w : VertexIndex 𝒦 𝒦') {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
+    (hwt : Incident w.1 t) :
+    section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 t := by
   classical
   apply image_graphDualCell_subset_section34CarrierSupport hsub hmap _
     (singleton_centroid_mem_section34GraphCore w).1 ht
@@ -170,34 +170,34 @@ theorem exists_section34_controlled_graph_vertex_cells [FiniteDimensional ℝ Ea
     {h : M → M₂} {W : Set M} (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M U) (h𝒦 : IsCombinatorialManifold 3 𝒦.complex)
     (H : Finset Ea → Set M₂)
-    (hH : ∀ t ∈ 𝒦.complex.faces, h '' Section34CarrierSupport 𝒦 t ⊆ interior (H t))
+    (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))
     (hW : IsOpen W) (hΓW : graphSkeletonSpace 𝒦 ⊆ W)
     (ψ : M → ℝ) (hψc : ContinuousOn ψ U) (hψpos : ∀ x ∈ U, 0 < ψ x) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea)
-      (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea)
+      (Q : VertexIndex 𝒦 𝒦' → Set M₂),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
       (∀ w, IsPLCellOn 3 (section34GraphVertexCell 𝒦 𝒦' w)
         (section34GraphVertexBoundary 𝒦 𝒦' w)) ∧
       (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) ∈ nhdsSet (graphSkeletonSpace 𝒦) ∧
       (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) ⊆ W ∧
-      (∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : Section34VertexIndex 𝒦 𝒦' |
+      (∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : VertexIndex 𝒦 𝒦' |
         (section34GraphVertexCell 𝒦 𝒦' w ∩ V).Nonempty}.Finite) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ section34GraphVertexCell 𝒦 𝒦' w) ∧
-      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦' w.1) ∧
+      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦' w.1) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
       ∀ w, IsOpen (Q w) ∧ h '' section34GraphVertexCell 𝒦 𝒦' w ⊆ interior (Q w) ∧
         Q w ⊆ H (car w) ∧
         (∀ x ∈ section34GraphVertexCell 𝒦 𝒦' w, ∀ y ∈ Q w, ∀ z ∈ Q w,
           dist y z < ψ x) ∧
-        (∀ s : Section34SimplexIndex 𝒦 3,
-          (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Section34Incident w.1 s.1) ∧
-        ∀ s : Section34SimplexIndex 𝒦 3,
-          Section34Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
+        (∀ s : SimplexIndex 𝒦 3,
+          (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1) ∧
+        ∀ s : SimplexIndex 𝒦 3,
+          Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
   classical
   obtain ⟨𝒦', car, hsub, hmap, hman, hcar, hbody, hsupp, hfinite, hW', hsmall⟩ :=
     exists_graph_subdivision_with_image_diameter_control hU 𝒦 h𝒦 hW hΓW
@@ -205,11 +205,11 @@ theorem exists_section34_controlled_graph_vertex_cells [FiniteDimensional ℝ Ea
   let C := section34GraphVertexCell 𝒦 𝒦'
   have hcell : ∀ w, IsPLCellOn 3 (C w) (section34GraphVertexBoundary 𝒦 𝒦' w) :=
     isPLCellOn_section34GraphVertexCell hsub hmap hman.isCombinatorialManifoldWithBoundary
-  have hCsupp : ∀ w, C w ⊆ Section34CarrierSupport 𝒦' w.1 :=
+  have hCsupp : ∀ w, C w ⊆ CarrierSupport 𝒦' w.1 :=
     section34GraphVertexCell_subset_carrierSupport
   have hCU : ∀ w, C w ⊆ U := fun w =>
     (hCsupp w).trans ((locallyFinite_section34CarrierSupport 𝒦').1 w.1)
-  have hCcar : ∀ w, C w ⊆ Section34CarrierSupport 𝒦 (car w) :=
+  have hCcar : ∀ w, C w ⊆ CarrierSupport 𝒦 (car w) :=
     fun w => (hCsupp w).trans (hsupp w)
   obtain ⟨Q, hQ⟩ := exists_section34_graph_cell_carrier_neighborhoods hU hh hH C
     (fun w => (hcell w).isCompact) hCU

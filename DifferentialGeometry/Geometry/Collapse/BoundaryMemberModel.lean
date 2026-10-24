@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [T2Space M]
   [IsManifold J ∞ N] in
-theorem mfderiv_apply_symm_comp_BQ3 (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
+theorem mfderiv_apply_symm_comp (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
     (a : TangentSpace I' x) :
     mfderiv I J ψ ((ψ.symm ∘ f) x) (mfderiv I' I (ψ.symm ∘ f) x a) = mfderiv I' J f x a := by
   by_cases hd : MDifferentiableAt I' I (ψ.symm ∘ f) x
@@ -46,13 +46,13 @@ theorem mfderiv_apply_symm_comp_BQ3 (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x
     rfl
 
 omit [FiniteDimensional ℝ F] in
-theorem localPullInner_pullbackMetricCross_symm_comp_BQ3 (g : SmoothRiemannianMetric J N)
+theorem localPullInner_pullbackMetricCross_symm_comp (g : SmoothRiemannianMetric J N)
     (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X) :
     localPullInner (I := I') (J := I) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
       localPullInner (I := I') (J := J) g f x := by
   ext a b
   rw [localPullInner_apply, localPullInner_apply, Diffeomorph.pullbackMetricCross_inner,
-    mfderiv_apply_symm_comp_BQ3, mfderiv_apply_symm_comp_BQ3]
+    mfderiv_apply_symm_comp, mfderiv_apply_symm_comp]
   have hx : ψ ((ψ.symm ∘ f) x) = f x := by simp
   rw [hx]
 
@@ -76,7 +76,7 @@ private local instance measurableTargetBQ3 : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M₀] [T2Space M] [SigmaCompactSpace M] in
-theorem paramDensity_pullbackMetricCross_BQ3 (g : SmoothRiemannianMetric I M)
+theorem paramDensity_pullbackMetricCross (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (f : E → M) :
     paramDensity (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) =
       paramDensity (I := I) g f := by
@@ -86,12 +86,12 @@ theorem paramDensity_pullbackMetricCross_BQ3 (g : SmoothRiemannianMetric I M)
     ext i j
     have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) w →L[ℝ] TangentSpace 𝓘(ℝ, E) w →L[ℝ] ℝ =>
       L (Tensor.Coordinates.chartModelBasis E i) (Tensor.Coordinates.chartModelBasis E j))
-      (localPullInner_pullbackMetricCross_symm_comp_BQ3 (I' := 𝓘(ℝ, E)) g ψ f w)
+      (localPullInner_pullbackMetricCross_symm_comp (I' := 𝓘(ℝ, E)) g ψ f w)
     rw [paramGramMatrix_apply, paramGramMatrix_apply]
     exact h
   rw [paramDensity_apply, paramDensity_apply, hG]
 
-theorem riemannianVolumeMeasure_preimage_patch_BQ3 (g : SmoothRiemannianMetric I M)
+theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)
     (hBs : B ⊆ (chartAt H α).source ∩ I.interior M) :
     riemannianVolumeMeasure I₀ M₀ (Diffeomorph.pullbackMetricCross g ψ) (ψ ⁻¹' B) =
@@ -139,23 +139,23 @@ theorem riemannianVolumeMeasure_preimage_patch_BQ3 (g : SmoothRiemannianMetric I
   have h2 := riemannianVolumeMeasure_image_eq (Diffeomorph.pullbackMetricCross g ψ) hUo hK hKU
     hf₀ hinj₀
   rw [himg] at h1
-  rw [himg₀, paramDensity_pullbackMetricCross_BQ3] at h2
+  rw [himg₀, paramDensity_pullbackMetricCross] at h2
   rw [h1, h2]
 
 end Volume
 
 variable {W₀ : CompactCarrier.{v}} {W : CompactCarrier.{u}}
 
-theorem cuspMetricError_pullback_BQ3 (g : SmoothRiemannianMetric W.model W.Carrier)
+theorem cuspMetricError_pullback (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (Hc : HyperbolicCusp)
     (f : CuspHalfSpace → W.Carrier) :
     cuspMetricError (Diffeomorph.pullbackMetricCross g ψ) Hc (ψ.symm ∘ f) =
       cuspMetricError g Hc f := by
   funext p
   unfold cuspMetricError
-  rw [localPullInner_pullbackMetricCross_symm_comp_BQ3]
+  rw [localPullInner_pullbackMetricCross_symm_comp]
 
-def CuspEmbedding.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
+def CuspEmbedding.pullback {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (e : CuspEmbedding W g K δ X) :
     CuspEmbedding W₀ (Diffeomorph.pullbackMetricCross g ψ) K δ (ψ ⁻¹' X) where
@@ -186,10 +186,10 @@ def CuspEmbedding.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K
     rfl
   metric_error := by
     unfold cuspMetricErrorBound
-    rw [cuspMetricError_pullback_BQ3]
+    rw [cuspMetricError_pullback]
     exact e.metric_error
 
-def NearlyCuspidalBoundary.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
+def NearlyCuspidalBoundary.pullback {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     {δ : ℝ} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) (B : NearlyCuspidalBoundary W g K δ) :
     NearlyCuspidalBoundary W₀ (Diffeomorph.pullbackMetricCross g ψ) K δ where
   count := B.count
@@ -202,7 +202,7 @@ def NearlyCuspidalBoundary.pullback_BQ3 {g : SmoothRiemannianMetric W.model W.Ca
   diameter i x hx y hy := by
     rw [riemannianEDistOf_pullbackMetricCross]
     exact B.diameter i _ hx _ hy
-  collar i := (B.collar i).pullback_BQ3 ψ
+  collar i := (B.collar i).pullback ψ
 
 section CarrierVolume
 
@@ -212,7 +212,7 @@ private local instance measurableSmallCarrierBQ3 : MeasurableSpace W₀.Carrier 
   borel W₀.Carrier
 private local instance borelSmallCarrierBQ3 : BorelSpace W₀.Carrier := ⟨rfl⟩
 
-theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
+theorem map_riemannianVolumeMeasure_pullbackMetricCross
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) :
     Measure.map ψ (riemannianVolumeMeasure W₀.model W₀.Carrier
@@ -257,11 +257,11 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
         μ.restrict ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) B
       rw [Measure.restrict_apply hB, Measure.restrict_apply hB,
         Measure.map_apply ψ.continuous.measurable (hB.inter hs)]
-      exact riemannianVolumeMeasure_preimage_patch_BQ3 g ψ α.1 (hB.inter hs) inter_subset_right
+      exact riemannianVolumeMeasure_preimage_patch g ψ α.1 (hB.inter hs) inter_subset_right
 
 end CarrierVolume
 
-structure BoundaryModelV2_BQ3 (W : CompactCarrier.{u})
+structure BoundaryCuspModel (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) extends BoundaryModel W g B where
   collar_toFun : ∀ i, (ψ : W₀.Carrier → W.Carrier) ∘ (B₀.collar i).toFun =
@@ -278,39 +278,39 @@ private local instance borelMemberBQ3 : BorelSpace W.Carrier := ⟨rfl⟩
 private local instance measurableModelBQ3 : MeasurableSpace M.W₀.Carrier := borel M.W₀.Carrier
 private local instance borelModelBQ3 : BorelSpace M.W₀.Carrier := ⟨rfl⟩
 
-theorem edist_eq_BQ3 (a b : M.W₀.Carrier) :
+theorem edist_eq (a b : M.W₀.Carrier) :
     riemannianEDistOf M.g₀ a b = riemannianEDistOf g (M.ψ a) (M.ψ b) := by
   rw [M.metric_eq]
   exact riemannianEDistOf_pullbackMetricCross g M.ψ a b
 
-theorem inner_eq_BQ3 (x : M.W₀.Carrier) (a b : TangentSpace M.W₀.model x) :
+theorem inner_eq (x : M.W₀.Carrier) (a b : TangentSpace M.W₀.model x) :
     M.g₀.inner x a b =
       g.inner (M.ψ x) (mfderiv M.W₀.model W.model M.ψ x a)
         (mfderiv M.W₀.model W.model M.ψ x b) := by
   rw [M.metric_eq]
   exact Diffeomorph.pullbackMetricCross_inner g M.ψ x a b
 
-theorem ball_eq_preimage_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
+theorem ball_eq_preimage (p : M.W₀.Carrier) (r : ℝ) :
     riemannianBallOf M.g₀ p r = M.ψ ⁻¹' riemannianBallOf g (M.ψ p) r := by
   ext x
   change riemannianEDistOf M.g₀ p x < ENNReal.ofReal r ↔
     riemannianEDistOf g (M.ψ p) (M.ψ x) < ENNReal.ofReal r
-  rw [M.edist_eq_BQ3]
+  rw [M.edist_eq]
 
-theorem ballVolume_eq_BQ3 (p : M.W₀.Carrier) (r : ℝ) :
+theorem ballVolume_eq (p : M.W₀.Carrier) (r : ℝ) :
     ballVolume M.g₀ p r = ballVolume g (M.ψ p) r := by
   have hmeas : MeasurableSet (riemannianBallOf g (M.ψ p) r) :=
     (isOpen_lt (Riemannian.continuous_riemannianEDist g (M.ψ p)) continuous_const).measurableSet
-  rw [ballVolume, ballVolume, M.ball_eq_preimage_BQ3, M.metric_eq,
+  rw [ballVolume, ballVolume, M.ball_eq_preimage, M.metric_eq,
     ← Measure.map_apply M.ψ.continuous.measurable hmeas,
-    map_riemannianVolumeMeasure_pullbackMetricCross_BQ3]
+    map_riemannianVolumeMeasure_pullbackMetricCross]
 
-theorem firstVolumeScale_eq_BQ3 (p : M.W₀.Carrier) (w : ℝ) :
+theorem firstVolumeScale_eq (p : M.W₀.Carrier) (w : ℝ) :
     firstVolumeScale M.g₀ p w = firstVolumeScale g (M.ψ p) w := by
   unfold firstVolumeScale
-  simp only [M.ballVolume_eq_BQ3]
+  simp only [M.ballVolume_eq]
 
-theorem curvatureRadius_eq_BQ3 (p : M.W₀.Carrier) :
+theorem curvatureRadius_eq (p : M.W₀.Carrier) :
     curvatureRadius M.g₀ p = curvatureRadius g (M.ψ p) := by
   have hback : Diffeomorph.pullbackMetricCross M.g₀ M.ψ.symm = g := by
     rw [M.metric_eq, Diffeomorph.pullbackMetricCross_trans, Diffeomorph.symm_trans_self,
@@ -323,7 +323,7 @@ theorem curvatureRadius_eq_BQ3 (p : M.W₀.Carrier) :
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹) := by
       intro y hy
       have hyS : M.ψ.symm y ∈ riemannianBallOf M.g₀ p r := by
-        rw [M.ball_eq_preimage_BQ3]
+        rw [M.ball_eq_preimage]
         simpa only [mem_preimage, Diffeomorph.apply_symm_apply] using hy
       have hbS := hb (M.ψ.symm y) hyS
       simpa only [hback, Diffeomorph.apply_symm_apply] using
@@ -337,39 +337,39 @@ theorem curvatureRadius_eq_BQ3 (p : M.W₀.Carrier) :
       intro y hy
       rw [M.metric_eq]
       apply sectionalBoundedBelowAt_pullbackMetricCross g M.ψ y
-      exact hb (M.ψ y) ((M.ball_eq_preimage_BQ3 p r).le hy)
+      exact hb (M.ψ y) ((M.ball_eq_preimage p r).le hy)
     exact le_iSup_of_le hbd le_rfl
 
-theorem curvatureDerivativeNorm_eq_BQ3 (k : ℕ) (p : M.W₀.Carrier) :
+theorem curvatureDerivativeNorm_eq (k : ℕ) (p : M.W₀.Carrier) :
     curvatureDerivativeNorm M.g₀ k p = curvatureDerivativeNorm g k (M.ψ p) :=
   curvatureDerivativeNorm_of_injective_local_isometry M.g₀ g M.ψ M.ψ.isLocalDiffeomorph
-    M.ψ.injective M.inner_eq_BQ3 k p
+    M.ψ.injective M.inner_eq k p
 
-theorem preimage_boundary_BQ3 :
+theorem preimage_boundary :
     M.ψ ⁻¹' W.model.boundary W.Carrier = M.W₀.model.boundary M.W₀.Carrier :=
   M.ψ.preimage_boundary (by simp)
 
-theorem distanceToBoundary_eq_BQ3 (p : M.W₀.Carrier) :
+theorem distanceToBoundary_eq (p : M.W₀.Carrier) :
     distanceToBoundary M.W₀ M.g₀ p = distanceToBoundary W g (M.ψ p) := by
   let e : M.W₀.model.boundary M.W₀.Carrier ≃ W.model.boundary W.Carrier :=
     M.ψ.toEquiv.subtypeEquiv fun x => by
-      rw [← M.preimage_boundary_BQ3]
+      rw [← M.preimage_boundary]
       rfl
   unfold distanceToBoundary
   rw [← e.iInf_comp]
-  exact iInf_congr fun q => M.edist_eq_BQ3 p q
+  exact iInf_congr fun q => M.edist_eq p q
 
 variable {M} in
 theorem volumeCollapsedAtCurvatureScale_iff_BQ3 {w : ℝ} {p : M.W₀.Carrier} :
     volumeCollapsedAtCurvatureScale M.g₀ w p ↔ volumeCollapsedAtCurvatureScale g w (M.ψ p) := by
-  simp only [volumeCollapsedAtCurvatureScale, M.curvatureRadius_eq_BQ3, M.ballVolume_eq_BQ3]
+  simp only [volumeCollapsedAtCurvatureScale, M.curvatureRadius_eq, M.ballVolume_eq]
 
 variable {M} in
 theorem boundaryVolumeCollapsed_iff_BQ3 {w : ℝ} :
     boundaryVolumeCollapsed M.W₀ M.g₀ w ↔ boundaryVolumeCollapsed W g w := by
   unfold boundaryVolumeCollapsed
   rw [M.ψ.surjective.forall]
-  simp only [Diffeomorph.coe_toEquiv, M.distanceToBoundary_eq_BQ3,
+  simp only [Diffeomorph.coe_toEquiv, M.distanceToBoundary_eq,
     volumeCollapsedAtCurvatureScale_iff_BQ3]
 
 variable {M} in
@@ -378,8 +378,8 @@ theorem curvatureDerivativesControlled_iff_BQ3 {k₀ : ℕ} {A : ℝ → ℝ} {w
   unfold curvatureDerivativesControlled
   rw [M.ψ.surjective.forall]
   refine forall_congr' fun p => ?_
-  simp only [Diffeomorph.coe_toEquiv, M.curvatureRadius_eq_BQ3, M.ballVolume_eq_BQ3,
-    M.ball_eq_preimage_BQ3, mem_preimage, M.curvatureDerivativeNorm_eq_BQ3]
+  simp only [Diffeomorph.coe_toEquiv, M.curvatureRadius_eq, M.ballVolume_eq,
+    M.ball_eq_preimage, mem_preimage, M.curvatureDerivativeNorm_eq]
   constructor
   · intro h w r hw hw' hr hrad hvol k hk q hq
     simpa only [Diffeomorph.apply_symm_apply] using
@@ -387,12 +387,12 @@ theorem curvatureDerivativesControlled_iff_BQ3 {k₀ : ℕ} {A : ℝ → ℝ} {w
   · intro h w r hw hw' hr hrad hvol k hk q hq
     exact h w r hw hw' hr hrad hvol k hk (M.ψ q) hq
 
-theorem component_eq_preimage_BQ3 (i : Fin M.B₀.count) :
+theorem component_eq_preimage (i : Fin M.B₀.count) :
     M.B₀.component i = M.ψ ⁻¹' B.component (Fin.cast M.count_eq i) := by
   rw [← M.component_eq i]
   exact (preimage_image_eq _ M.ψ.injective).symm
 
-theorem image_sublevel_BQ3 (F : M.W₀.Carrier → ℝ) (c : ℝ) :
+theorem image_sublevel (F : M.W₀.Carrier → ℝ) (c : ℝ) :
     M.ψ '' {x | F x ≤ c} = {y | F (M.ψ.symm y) ≤ c} := by
   ext y
   constructor
@@ -403,35 +403,35 @@ theorem image_sublevel_BQ3 (F : M.W₀.Carrier → ℝ) (c : ℝ) :
 
 end BoundaryModel
 
-namespace BoundaryModelV2_BQ3
+namespace BoundaryCuspModel
 
 variable {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
-  {B : NearlyCuspidalBoundary W g K δ} (M : BoundaryModelV2_BQ3 W g B)
+  {B : NearlyCuspidalBoundary W g K δ} (M : BoundaryCuspModel W g B)
 
-theorem collar_apply_BQ3 (i : Fin M.B₀.count) (q : CuspHalfSpace) :
+theorem collar_apply (i : Fin M.B₀.count) (q : CuspHalfSpace) :
     M.ψ ((M.B₀.collar i).toFun q) = (B.collar (Fin.cast M.count_eq i)).toFun q :=
   congrFun (M.collar_toFun i) q
 
-theorem collar_toFun_eq_BQ3 (i : Fin M.B₀.count) :
+theorem collar_toFun_eq (i : Fin M.B₀.count) :
     (M.B₀.collar i).toFun = M.ψ.symm ∘ (B.collar (Fin.cast M.count_eq i)).toFun := by
   funext q
-  rw [Function.comp_apply, ← M.collar_apply_BQ3 i q, Diffeomorph.symm_apply_apply]
+  rw [Function.comp_apply, ← M.collar_apply i q, Diffeomorph.symm_apply_apply]
 
-theorem image_collar_image_BQ3 (i : Fin M.B₀.count) (S : Set CuspHalfSpace) :
+theorem image_collar_image (i : Fin M.B₀.count) (S : Set CuspHalfSpace) :
     M.ψ '' ((M.B₀.collar i).toFun '' S) = (B.collar (Fin.cast M.count_eq i)).toFun '' S := by
   rw [← image_comp, M.collar_toFun i]
 
-theorem torusMetric_eq_BQ3 (i : Fin M.B₀.count) :
+theorem torusMetric_eq (i : Fin M.B₀.count) :
     (M.B₀.collar i).cusp.torusMetric = (B.collar (Fin.cast M.count_eq i)).cusp.torusMetric := by
   rw [M.collar_cusp i]
 
-theorem invFunOn_collar_eq_BQ3 (i : Fin M.B₀.count) (x : M.W₀.Carrier) :
+theorem invFunOn_collar_eq (i : Fin M.B₀.count) (x : M.W₀.Carrier) :
     Function.invFunOn (M.B₀.collar i).toFun cuspDomain x =
       Function.invFunOn (B.collar (Fin.cast M.count_eq i)).toFun cuspDomain (M.ψ x) := by
   have hpred : (fun a => a ∈ cuspDomain ∧ (M.B₀.collar i).toFun a = x) =
       (fun a => a ∈ cuspDomain ∧ (B.collar (Fin.cast M.count_eq i)).toFun a = M.ψ x) := by
     funext a
-    rw [← M.collar_apply_BQ3 i a]
+    rw [← M.collar_apply i a]
     exact propext (and_congr_right' ⟨fun h => by rw [h], fun h => M.ψ.injective h⟩)
   have key : ∀ (P Q : CuspHalfSpace → Prop), P = Q → ∀ (hP : ∃ a, P a) (hQ : ∃ a, Q a),
       Classical.choose hP = Classical.choose hQ := by
@@ -447,11 +447,11 @@ theorem invFunOn_collar_eq_BQ3 (i : Fin M.B₀.count) (x : M.W₀.Carrier) :
     exact key _ _ hpred hc (hiff.mp hc)
   · rw [dite_eq_right hc, dite_eq_right (mt hiff.mpr hc)]
 
-end BoundaryModelV2_BQ3
+end BoundaryCuspModel
 
-theorem nonempty_boundaryModelV2_BQ3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+theorem nonempty_boundaryModel (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {δ : ℝ}
-    (B : NearlyCuspidalBoundary W g K δ) : Nonempty (BoundaryModelV2_BQ3 W g B) := by
+    (B : NearlyCuspidalBoundary W g K δ) : Nonempty (BoundaryCuspModel W g B) := by
   let S : SmallManifoldModel (I := W.model) W.Carrier := smallManifoldModel
   have kS : CompactSpace S.Carrier := S.diffeo.toHomeomorph.symm.compactSpace
   obtain ⟨o₀, -⟩ := S.exists_orientation W.orientation
@@ -464,7 +464,7 @@ theorem nonempty_boundaryModelV2_BQ3 (W : CompactCarrier.{u}) [ConnectedSpace W.
     ψ := ψ
     g₀ := Diffeomorph.pullbackMetricCross g ψ
     metric_eq := rfl
-    B₀ := B.pullback_BQ3 ψ
+    B₀ := B.pullback ψ
     count_eq := rfl
     component_eq := fun i => image_preimage_eq _ ψ.surjective
     collar_toFun := fun i => by
@@ -472,17 +472,17 @@ theorem nonempty_boundaryModelV2_BQ3 (W : CompactCarrier.{u}) [ConnectedSpace W.
       exact ψ.apply_symm_apply _
     collar_cusp := fun i => rfl }⟩
 
-theorem exists_boundaryModelsV2_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
+theorem exists_boundaryModels_standing (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
     (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
     (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
     (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1)))
     (hs : ∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
       curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) :
-    ∃ M : ∀ n, BoundaryModelV2_BQ3 (W n) (g n) (B n),
+    ∃ M : ∀ n, BoundaryCuspModel (W n) (g n) (B n),
       ∀ n, boundaryVolumeCollapsed (M n).W₀ (M n).g₀
           (boundaryCounterexampleRatio δStar (n + 1)) ∧
         curvatureDerivativesControlled (M n).g₀ K A (boundaryCounterexampleRatio δStar (n + 1)) :=
-  ⟨fun n => (nonempty_boundaryModelV2_BQ3 (W n) (g n) (B n)).some, fun n =>
+  ⟨fun n => (nonempty_boundaryModel (W n) (g n) (B n)).some, fun n =>
     ⟨BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr (hs n).1,
       BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr (hs n).2⟩⟩
 
@@ -497,7 +497,7 @@ theorem exists_boundaryModels_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar :
           (boundaryCounterexampleRatio δStar (n + 1)) ∧
         curvatureDerivativesControlled (M n).g₀ K A
           (boundaryCounterexampleRatio δStar (n + 1)) := by
-  obtain ⟨M, hM⟩ := exists_boundaryModelsV2_standing_BQ3 K A δStar W g B hs
+  obtain ⟨M, hM⟩ := exists_boundaryModels_standing K A δStar W g B hs
   exact ⟨fun n => (M n).toBoundaryModel, hM⟩
 
 end DifferentialGeometry.Geometry.Collapse

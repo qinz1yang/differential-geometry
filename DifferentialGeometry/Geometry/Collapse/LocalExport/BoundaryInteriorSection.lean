@@ -9,7 +9,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_section_of_surjective_fderiv_RM1 {E F : Type*} [NormedAddCommGroup E]
+theorem exists_section_of_surjective_fderiv {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {g : E → F} {x : E} (hg : ContDiffAt ℝ 1 g x)
     (hs : Surjective (fderiv ℝ g x)) {N : Set E} (hN : N ∈ 𝓝 x) :
@@ -45,7 +45,7 @@ variable {E F HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complete
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem exists_section_of_surjective_mvfderiv_RM1 {f : M → F} {p : M} (hp : I.IsInteriorPoint p)
+theorem exists_section_of_surjective_mvfderiv {f : M → F} {p : M} (hp : I.IsInteriorPoint p)
     (hf : ContMDiffAt I 𝓘(ℝ, F) 1 f p) (hs : Surjective (mvfderiv I f p)) {N : Set M}
     (hN : N ∈ 𝓝 p) :
     ∃ V : Set F, IsOpen V ∧ f p ∈ V ∧ ∃ s : F → M, ContinuousOn s V ∧
@@ -66,18 +66,18 @@ theorem exists_section_of_surjective_mvfderiv_RM1 {f : M → F} {p : M} (hp : I.
     refine (continuousAt_extChartAt_symm p).preimage_mem_nhds ?_
     rw [(extChartAt I p).left_inv (mem_extChartAt_source p)]
     exact hN
-  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_fderiv_RM1 hgc hsg hN'
+  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_fderiv hgc hsg hN'
   have hfp : f ((extChartAt I p).symm (extChartAt I p p)) = f p := by
     rw [(extChartAt I p).left_inv (mem_extChartAt_source p)]
   refine ⟨V, hV, hfp ▸ hVp, fun y => (extChartAt I p).symm (s y), ?_, fun y hy => ?_⟩
   · exact (continuousOn_extChartAt_symm p).comp hsc fun y hy => (hspec y hy).1.1
   · exact ⟨(hspec y hy).1.2, (hspec y hy).2⟩
 
-theorem exists_section_of_ne_zero_mvfderiv_RM1 {t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
+theorem exists_section_of_ne_zero_mvfderiv {t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (ht : ContMDiffAt I 𝓘(ℝ, ℝ) 1 t p) (hne : mvfderiv I t p ≠ 0) {N : Set M} (hN : N ∈ 𝓝 p) :
     ∃ V : Set ℝ, IsOpen V ∧ t p ∈ V ∧ ∃ s : ℝ → M, ContinuousOn s V ∧
       ∀ y ∈ V, s y ∈ N ∧ t (s y) = y := by
-  refine exists_section_of_surjective_mvfderiv_RM1 hp ht ?_ hN
+  refine exists_section_of_surjective_mvfderiv hp ht ?_ hN
   obtain ⟨v, hv⟩ : ∃ v, mvfderiv I t p v ≠ 0 := by
     by_contra h
     exact hne (ContinuousLinearMap.ext fun v => by_contra fun hv => h ⟨v, hv⟩)
@@ -87,7 +87,7 @@ theorem exists_section_of_ne_zero_mvfderiv_RM1 {t : M → ℝ} {p : M} (hp : I.I
   change y / mvfderiv I t p v * mvfderiv I t p v = y
   field_simp
 
-theorem exists_section_of_surjective_pair_RM1 {u t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
+theorem exists_section_of_surjective_pair {u t : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (hu : ContMDiffAt I 𝓘(ℝ, ℝ) 1 u p) (ht : ContMDiffAt I 𝓘(ℝ, ℝ) 1 t p)
     (hs : Surjective fun v : TangentSpace I p => (mvfderiv I u p v, mvfderiv I t p v))
     {N : Set M} (hN : N ∈ 𝓝 p) :
@@ -99,8 +99,8 @@ theorem exists_section_of_surjective_pair_RM1 {u t : M → ℝ} {p : M} (hp : I.
   have hsurj : Surjective (mvfderiv I (fun x => (u x, t x)) p) := by
     intro w
     obtain ⟨v, hv⟩ := hs w
-    exact ⟨v, (mvfderiv_pair_BAUGD hmu hmt v).trans hv⟩
-  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_mvfderiv_RM1 hp hf hsurj hN
+    exact ⟨v, (mvfderiv_pair hmu hmt v).trans hv⟩
+  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_mvfderiv hp hf hsurj hN
   refine ⟨V, hV, hVp, s, hsc, fun y hy => ⟨(hspec y hy).1, ?_, ?_⟩⟩
   · exact congrArg Prod.fst (hspec y hy).2
   · exact congrArg Prod.snd (hspec y hy).2

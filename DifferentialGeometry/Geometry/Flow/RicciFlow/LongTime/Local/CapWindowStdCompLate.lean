@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem exists_standard_comparison_of_cap_window_trace_late_P6LL
+theorem exists_standard_comparison_of_cap_window_trace_late
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧
     ∀ (D ε η : ℝ) (hD : 0 < D), 0 < ε → 0 < η → ∀ N : ℕ,
@@ -171,7 +172,7 @@ theorem exists_standard_comparison_of_cap_window_trace_late_P6LL
     Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric pF recordsF hHI hlow
     hdeltas hslabs hfinal htime ⟨x.val, hxD⟩ y A hanchor'
 
-theorem exists_capWindow_embedding_standard_close_late_P6LL (C : ℝ≥0) :
+theorem exists_capWindow_embedding_standard_close_late (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ ε : ℝ), 0 < Dw → Dw < D₂ → 0 < ε →
     ∃ R : ℝ, D₂ + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧
@@ -212,7 +213,7 @@ theorem exists_capWindow_embedding_standard_close_late_P6LL (C : ℝ≥0) :
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
             (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
   obtain ⟨Pb, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} (1 / 2) C (by norm_num)
+    exists_standard_comparison_of_cap_window_trace_late.{u} (1 / 2) C (by norm_num)
       (by norm_num)
   refine ⟨Cbirth, hCbirth, ?_⟩
   intro Dw D₂ ε hDw hD₂ hε

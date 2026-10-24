@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TimeSecondaryBallCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceRmFromScalarCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,17 +17,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_time_traced_region_CXSP
+theorem exists_prepared_time_traced_region
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, 0 < θ ∧ 0 < K0 ∧
@@ -43,12 +45,12 @@ theorem exists_prepared_time_traced_region_CXSP
         let Rn := metricScalarAt (H.stageMetric (H.activeStage t) t) y
         Q * (L - 1) < Rn → Rn < Q * (L + 1) →
         H.isTracedRegion t y (Real.sqrt Rn)⁻¹ (θ / Rn) (K0 * Rn) := by
-  obtain ⟨ε₀, hε₀, hsecondary⟩ := exists_prepared_time_secondary_ball_CXSP P g
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨ε₀, hε₀, hsecondary⟩ := exists_prepared_time_secondary_ball P g
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨params, records, _hmodelR, _hmodelO, _hmodelA, _hparams, _hcan, _hOld,
-    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    _hdecay, _hrecent⟩ := exists_records_of_prepared_chain S F hTower q hdiag
   obtain ⟨H0, L0, hH0, hL0, hsecondaryA⟩ :=
     hsecondary S F q hTower hdiag hacc hrad hord hb Afac hA
   refine ⟨H0, L0, hH0, hL0, ?_⟩
@@ -88,7 +90,7 @@ theorem exists_prepared_time_traced_region_CXSP
     simpa only [mul_comm] using hlower
   have hdepth : θ / Rn < (β0 / (C * L + 1)) / Q := by
     rw [hθeq]
-    exact (secondary_depth_lt_uniform_window_CXSP hC hL3 hQ hratio hβ0).2
+    exact (secondary_depth_lt_uniform_window hC hL3 hQ hratio hβ0).2
   have habound : (a : ℝ) ≤ (t : ℝ) - θ / Rn := by
     rw [haClock]
     exact (sub_lt_sub_left hdepth _).le

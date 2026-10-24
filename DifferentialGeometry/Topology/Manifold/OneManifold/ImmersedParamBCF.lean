@@ -18,20 +18,20 @@ section Arc
 
 variable (ι : M → H) (ψ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ M)
 
-theorem arc_contDiffOn_BCF (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
+theorem arc_contDiffOn (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
     ContDiffOn ℝ ∞ (fun t => ι (ψ (projIcc 0 1 zero_le_one t))) (Icc 0 1) := by
   have hg : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (ι ∘ ψ) := hι.comp ψ.contMDiff
   exact contMDiffOn_iff_contDiffOn.mp (contMDiffOn_comp_projIcc_iff.mpr hg)
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem arc_injOn_BCF (hinj : Injective ι) :
+theorem arc_injOn (hinj : Injective ι) :
     InjOn (fun t => ι (ψ (projIcc 0 1 zero_le_one t))) (Icc 0 1) := by
   intro s hs t ht hst
   have h := ψ.injective (hinj hst)
   rw [projIcc_of_mem _ hs, projIcc_of_mem _ ht] at h
   exact congrArg Subtype.val h
 
-theorem arc_derivWithin_ne_zero_BCF
+theorem arc_derivWithin_ne_zero
     (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) (hd : ∀ x, Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ι x))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     derivWithin (fun t => ι (ψ (projIcc 0 1 zero_le_one t))) (Icc 0 1) t ≠ 0 := by
@@ -63,20 +63,20 @@ section Loop
 
 variable (ι : M → H) (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ M)
 
-theorem loop_contDiff_BCF (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
+theorem loop_contDiff (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) :
     ContDiff ℝ ∞ (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) := by
   have hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, H) ∞ (ι ∘ ψ ∘ AddCircle.diffeomorphCircle) :=
     hι.comp (ψ.contMDiff.comp AddCircle.diffeomorphCircle.contMDiff)
   exact contMDiff_iff_contDiff.mp (hf.comp AddCircle.contMDiff_coe)
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem loop_periodic_BCF :
+theorem loop_periodic :
     Periodic (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) 1 := by
   intro t
   simp only [AddCircle.coe_add_period]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem loop_injOn_BCF (hinj : Injective ι) :
+theorem loop_injOn (hinj : Injective ι) :
     InjOn (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) (Ico 0 1) := by
   intro s hs t ht hst
   have h := AddCircle.diffeomorphCircle.injective (ψ.injective (hinj hst))
@@ -84,7 +84,7 @@ theorem loop_injOn_BCF (hinj : Injective ι) :
   have ht' : t ∈ Ico (0 : ℝ) (0 + 1) := by rwa [zero_add]
   exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hs' ht').mp h
 
-theorem loop_deriv_ne_zero_BCF
+theorem loop_deriv_ne_zero
     (hι : ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ ι) (hd : ∀ x, Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ι x))
     (t : ℝ) :
     deriv (fun t : ℝ => ι (ψ (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))))) t ≠ 0 := by

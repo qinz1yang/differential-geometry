@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A] {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]

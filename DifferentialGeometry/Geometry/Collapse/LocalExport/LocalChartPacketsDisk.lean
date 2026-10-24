@@ -110,7 +110,7 @@ theorem normalized_volume_and_derivatives_LC87 {X : Type} [mX : MetricSpace X] [
     rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
     exact hd
 
-theorem edgeDiskFamily_on_tail_LC87 {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
+theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
     (Acurv : ℝ → ℝ)
     (hE :
       ∀ (M : Type) [m : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]

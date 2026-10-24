@@ -26,31 +26,31 @@ local instance metricSpacePEmpty_FAMZ : MetricSpace PEmpty.{1} :=
 local instance chartedSpacePEmpty_FAMZ : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-def manifoldOrientationPEmpty_FAMZ : ManifoldOrientation 𝓘(ℝ, E3) PEmpty.{1} 3 where
+def manifoldOrientationPEmpty : ManifoldOrientation 𝓘(ℝ, E3) PEmpty.{1} 3 where
   dimension_eq := finrank_euclideanSpace_fin
   orientation x := x.elim
   locally_constant p := p.elim
 
-theorem nonempty_localChartPacketsC14Z_pempty_FAMZ
+theorem nonempty_localChartPacketsC14Z_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) PEmpty.{1} 3) :
-    Nonempty (LocalChartPacketsC14Z PEmpty.{1} metricPEmpty_FAM (fun a => a.elim)
+    Nonempty (ChartPacketsWithZeroSublevelTypes PEmpty.{1} metricPEmpty (fun a => a.elim)
       (fun a => a.elim) (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz oM) := by
-  obtain ⟨P⟩ := nonempty_localChartPacketsC14_pempty_FAM Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+  obtain ⟨P⟩ := nonempty_localChartPacketsC14_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs ζ Λz
-  exact ⟨{ toLocalChartPacketsC14 := P
+  exact ⟨{ toLocalChartFamilyWithZeroCurvatureAndEdgeSections := P
            weak_edge_density := fun p => p.elim
            zero_sublevel_types := fun c => c.elim }⟩
 
-theorem nonempty_localChartPacketsC14D_pempty_FAMZ
+theorem nonempty_localChartPacketsC14D_pempty
     (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) :
-    Nonempty (LocalChartPacketsC14D PEmpty.{1} metricPEmpty_FAM (fun a => a.elim)
+    Nonempty (LocalChartFamilyWithWeakEdgeDensity PEmpty.{1} metricPEmpty (fun a => a.elim)
       (fun a => a.elim) (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz) :=
-  (nonempty_localChartPacketsC14Z_pempty_FAMZ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-    T V vs ζ Λz manifoldOrientationPEmpty_FAMZ).map LocalChartPacketsC14Z.toLocalChartPacketsC14D
+  (nonempty_localChartPacketsC14Z_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    T V vs ζ Λz manifoldOrientationPEmpty).map ChartPacketsWithZeroSublevelTypes.toLocalChartFamilyWithWeakEdgeDensity
 
 end DifferentialGeometry.Geometry.Collapse

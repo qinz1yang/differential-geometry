@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-theorem firstVolumeScale_lt_iff_RHB {g : SmoothRiemannianMetric I M}
+theorem firstVolumeScale_lt_iff {g : SmoothRiemannianMetric I M}
     (hdim : Module.finrank ℝ E = 3) {p : M} {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     {c : ℝ} :
     firstVolumeScale g p w < c ↔
@@ -32,7 +32,7 @@ theorem firstVolumeScale_lt_iff_RHB {g : SmoothRiemannianMetric I M}
     have hcs : c ≤ firstVolumeScale g p w := not_lt.mp hcon
     exact absurd (hbefore r hr (hrc.trans_le hcs)) (not_lt.mpr hV)
 
-theorem lt_firstVolumeScale_iff_RHB {g : SmoothRiemannianMetric I M}
+theorem lt_firstVolumeScale_iff {g : SmoothRiemannianMetric I M}
     (hdim : Module.finrank ℝ E = 3) {p : M} {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     {c : ℝ} :
     c < firstVolumeScale g p w ↔
@@ -48,26 +48,26 @@ theorem lt_firstVolumeScale_iff_RHB {g : SmoothRiemannianMetric I M}
     rw [heq] at h2
     exact lt_irrefl _ h2
 
-theorem rhoWindow_iff_RHB {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
+theorem firstVolumeScale_window_iff {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
     {p : M} {w w' : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w')
     (hw'c : w' < 4 * Real.pi / 3) {ρ : ℝ} :
     (firstVolumeScale g p w / 2 < ρ ∧ ρ < 2 * firstVolumeScale g p w') ↔
       ((∃ r, 0 < r ∧ r < 2 * ρ ∧ (ballVolume g p r).toReal ≤ w * r ^ 3) ∧
         ∀ r, 0 < r → r ≤ ρ / 2 → w' * r ^ 3 < (ballVolume g p r).toReal) := by
-  rw [← firstVolumeScale_lt_iff_RHB (g := g) (p := p) (c := 2 * ρ) hdim hw hwc,
-    ← lt_firstVolumeScale_iff_RHB (g := g) (p := p) (c := ρ / 2) hdim hw' hw'c]
+  rw [← firstVolumeScale_lt_iff (g := g) (p := p) (c := 2 * ρ) hdim hw hwc,
+    ← lt_firstVolumeScale_iff (g := g) (p := p) (c := ρ / 2) hdim hw' hw'c]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
-theorem rhoWindowOne_iff_RHB {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
+theorem firstVolumeScale_window_one_iff {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
     {p : M} {w w' : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w')
     (hw'c : w' < 4 * Real.pi / 3) :
     (firstVolumeScale g p w / 2 < 1 ∧ 1 < 2 * firstVolumeScale g p w') ↔
       ((∃ r, 0 < r ∧ r < 2 ∧ (ballVolume g p r).toReal ≤ w * r ^ 3) ∧
         ∀ r, 0 < r → r ≤ 1 / 2 → w' * r ^ 3 < (ballVolume g p r).toReal) := by
-  have h := rhoWindow_iff_RHB (g := g) (p := p) (ρ := 1) hdim hw hwc hw' hw'c
+  have h := firstVolumeScale_window_iff (g := g) (p := p) (ρ := 1) hdim hw hwc hw' hw'c
   rwa [mul_one] at h
 
-theorem firstVolumeScale_mem_window_RHB (g : SmoothRiemannianMetric I M)
+theorem firstVolumeScale_mem_window (g : SmoothRiemannianMetric I M)
     (hdim : Module.finrank ℝ E = 3) (p : M) {w w' : ℝ} (hw' : 0 < w') (hw'w : w' < w)
     (hwc : w < 4 * Real.pi / 3) :
     firstVolumeScale g p w / 2 < firstVolumeScale g p w' ∧
@@ -82,7 +82,7 @@ end Abstract
 
 section Register
 
-theorem closedWPrime_lt_cube_RHB (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
+theorem closedWPrime_lt_cube (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
     closedWPrime sc < sc.w * sc.Λ ^ 3 / 16 := by
   unfold closedWPrime
   have h1 : 2 * sc.Λ⁻¹ < 1 + 2 * sc.Λ⁻¹ := by linarith
@@ -102,12 +102,12 @@ theorem closedWPrime_lt_cube_RHB (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 <
     norm_num
   linarith
 
-theorem closedWPrime_pos_RHB (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
+theorem closedWPrime_pos (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
     0 < closedWPrime sc := by
   unfold closedWPrime
   positivity
 
-theorem closedWPrime_lt_half_RHB (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
+theorem closedWPrime_lt_half (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 < sc.w) :
     closedWPrime sc < sc.w / 2 := by
   unfold closedWPrime
   have h1 : 1 < (1 + 2 * sc.Λ⁻¹) ^ 3 := by
@@ -116,10 +116,10 @@ theorem closedWPrime_lt_half_RHB (sc : ClosedScales) (hΛ : 0 < sc.Λ) (hw : 0 <
   rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
   nlinarith
 
-variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
-  (L : ClosedLaterV4 D T st)
+variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
+  (L : ClosedStaticChoices D T st)
 
-theorem ClosedLaterV4.lambda_lt_beta2_RHB : L.scale.Λ < L.excl.β₂ / 10 ^ 12 := by
+theorem ClosedStaticChoices.lambda_lt_beta2 : L.scale.Λ < L.excl.β₂ / 10 ^ 12 := by
   have hβ := L.β₂_pos
   have hΛ := L.Λ_pos
   have hΔ : 100 / L.excl.β₂ < L.excl.Δ := by
@@ -135,17 +135,17 @@ theorem ClosedLaterV4.lambda_lt_beta2_RHB : L.scale.Λ < L.excl.β₂ / 10 ^ 12 
     nlinarith
   exact lt_of_mul_lt_mul_right key hΔpos.le
 
-theorem ClosedLaterV4.w_lt_unitBall_RHB : L.scale.w < 4 * Real.pi / 3 :=
+theorem ClosedStaticChoices.w_lt_unitBall : L.scale.w < 4 * Real.pi / 3 :=
   (L.w_lt.trans_le (min_le_right _ _)).trans_eq rfl
 
-theorem ClosedLaterV4.wPrime_lt_beta2_cube_RHB :
+theorem ClosedStaticChoices.wPrime_lt_beta2_cube :
     closedWPrime L.scale < L.excl.β₂ ^ 3 / 10 ^ 36 := by
   have hβ := L.β₂_pos
   have hΛ := L.Λ_pos
   have hw := L.w_pos
-  have hwc := L.w_lt_unitBall_RHB
-  have h1 := closedWPrime_lt_cube_RHB L.scale hΛ hw
-  have h2 := L.lambda_lt_beta2_RHB
+  have hwc := L.w_lt_unitBall
+  have h1 := closedWPrime_lt_cube L.scale hΛ hw
+  have h2 := L.lambda_lt_beta2
   have h3 : L.scale.Λ ^ 3 < (L.excl.β₂ / 10 ^ 12) ^ 3 := pow_lt_pow_left₀ h2 hΛ.le (by norm_num)
   have h4 : (L.excl.β₂ / 10 ^ 12) ^ 3 = L.excl.β₂ ^ 3 / 10 ^ 36 := by
     rw [div_pow]; norm_num
@@ -158,14 +158,14 @@ theorem ClosedLaterV4.wPrime_lt_beta2_cube_RHB :
     nlinarith
   linarith
 
-theorem ClosedLaterV4.wPrime_lt_w_beta2_cube_RHB :
+theorem ClosedStaticChoices.wPrime_lt_w_beta2_cube :
     closedWPrime L.scale < L.scale.w * L.excl.β₂ ^ 3 / 10 ^ 36 := by
   have hβ := L.β₂_pos
   have hΛ := L.Λ_pos
   have hw := L.w_pos
-  have h1 := closedWPrime_lt_cube_RHB L.scale hΛ hw
+  have h1 := closedWPrime_lt_cube L.scale hΛ hw
   have h3 : L.scale.Λ ^ 3 < (L.excl.β₂ / 10 ^ 12) ^ 3 :=
-    pow_lt_pow_left₀ L.lambda_lt_beta2_RHB hΛ.le (by norm_num)
+    pow_lt_pow_left₀ L.lambda_lt_beta2 hΛ.le (by norm_num)
   have h4 : (L.excl.β₂ / 10 ^ 12) ^ 3 = L.excl.β₂ ^ 3 / 10 ^ 36 := by
     rw [div_pow]; norm_num
   have h5 : 0 < L.excl.β₂ ^ 3 / 10 ^ 36 := by positivity
@@ -189,21 +189,21 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u
 
-theorem ClosedFamilyInstanceC14ZV4.rhoWindow_RHB {K : ℕ} {D : ClosedEarlyData}
-    {T : ClosedThresholdsV4 D} {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+theorem ClosedFamilyInstanceOriented.rhoWindow {K : ℕ} {D : ClosedEarlyData}
+    {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceC14ZV4 K R M δ εr Λz) (p : M.X) :
+    (F : ClosedFamilyInstanceOriented K R M δ εr Λz) (p : M.X) :
     (∃ r, 0 < r ∧ r < 2 * F.ρ p ∧
         (ballVolume M.gX p r).toReal ≤ R.later.scale.w * r ^ 3) ∧
       ∀ r, 0 < r → r ≤ F.ρ p / 2 →
         closedWPrime R.later.scale * r ^ 3 < (ballVolume M.gX p r).toReal := by
   have hΛ := R.later.Λ_pos
   have hw := R.later.w_pos
-  have hwc := R.later.w_lt_unitBall_RHB
+  have hwc := R.later.w_lt_unitBall
   have hw'c : closedWPrime R.later.scale < 4 * Real.pi / 3 :=
-    ((closedWPrime_lt_half_RHB R.later.scale hΛ hw).trans (by linarith)).trans hwc
-  exact (rhoWindow_iff_RHB (g := M.gX) (p := p) (ρ := F.ρ p) finrank_euclideanSpace_fin hw hwc
-    (closedWPrime_pos_RHB R.later.scale hΛ hw) hw'c).mp (F.ρ_bounds p)
+    ((closedWPrime_lt_half R.later.scale hΛ hw).trans (by linarith)).trans hwc
+  exact (firstVolumeScale_window_iff (g := M.gX) (p := p) (ρ := F.ρ p) finrank_euclideanSpace_fin hw hwc
+    (closedWPrime_pos R.later.scale hΛ hw) hw'c).mp (F.ρ_bounds p)
 
 end Instance
 

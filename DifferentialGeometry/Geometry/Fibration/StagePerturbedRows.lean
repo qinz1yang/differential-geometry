@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.StageSmooth
 import DifferentialGeometry.Geometry.Fibration.StageStepApplications
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
 
 set_option autoImplicit false
 
@@ -18,9 +19,9 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient_CFSA {k K : ℕ} {ε cw : ℝ} {S T : Set H}
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) {y : H}
-    (hy : y ∈ cfs15Omega_C15 S r) :
+    (hy : y ∈ cfs15Omega S r) :
     let _ := O.cs
     LinearMap.range (fderiv ℝ O.ambient y).toLinearMap =
         actualZeroSetTangentSpace k O.Z (O.p ⟨y, hy⟩) ∧
@@ -30,9 +31,9 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv
   let A : (Fin k → ℝ) →L[ℝ] H :=
     mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : O.Z → H) (O.p ⟨y, hy⟩)
   let B : H →L[ℝ] (Fin k → ℝ) := mfderiv 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) O.p ⟨y, hy⟩
-  have hchain : mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : cfs15Omega_C15 S r => (O.p z : H)) ⟨y, hy⟩ =
+  have hchain : mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : cfs15Omega S r => (O.p z : H)) ⟨y, hy⟩ =
       A.comp B := by
-    exact mfderiv_comp (⟨y, hy⟩ : cfs15Omega_C15 S r)
+    exact mfderiv_comp (⟨y, hy⟩ : cfs15Omega S r)
       (O.embedding.contMDiff.mdifferentiableAt (by simp))
       (O.p.contMDiff.mdifferentiableAt (by simp))
   have hBsurj : Function.Surjective B :=
@@ -48,7 +49,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv
     calc _ = Module.finrank ℝ (Fin k → ℝ) := LinearMap.finrank_range_of_inj hAinj
       _ = k := by simp
 
-theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K : ℕ} {ε cw : ℝ}
+theorem range_eq_tangent_space_of_bounded_below (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K : ℕ} {ε cw : ℝ}
     {S T : Set H} (sel : H → M) (ρ : M → ℝ) {sg : ℝ} {plane : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw S T (fun x => sg * ρ (sel x)) plane)
     (F f : M → H) {p : M} {E L₀ H₀ μ : ℝ} (hsg : 0 < sg) (hE : E ≤ 3 * sg / 10) (hρp : 0 < ρ p)
@@ -64,16 +65,16 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
     (hVlow : ∀ v ∈ V, μ * Nw v ≤
       ‖(plane (Q.starProjection (F p))).starProjection (Q.starProjection (mvfderiv I F p v))‖)
     (hgap : ε * (L₀ + H₀) + H₀ < μ) :
-    ∃ hy : Q.starProjection (f p) ∈ cfs15Omega_C15 S (fun x => sg * ρ (sel x)),
+    ∃ hy : Q.starProjection (f p) ∈ cfs15Omega S (fun x => sg * ρ (sel x)),
       let _ := O.cs
       LinearMap.range (mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p).toLinearMap =
           actualZeroSetTangentSpace k O.Z (O.p ⟨Q.starProjection (f p), hy⟩) ∧
         Module.finrank ℝ (actualZeroSetTangentSpace k O.Z (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
-  have hyball := stage_step_mem_ball_GAF6 Q S sel ρ hsg hE F f hρp hxS hratio hprior
-  have hyΩ := mem_cfs15Omega_of_mem_C15 (r := fun x => sg * ρ (sel x)) hxS hyball
+  have hyball := stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior
+  have hyΩ := mem_cfs15Omega_of_mem (r := fun x => sg * ρ (sel x)) hxS hyball
   refine ⟨hyΩ, ?_⟩
   let _ := O.cs
-  obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient_CFSA hyΩ
+  obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient hyΩ
   have hvd := O.ambient_value_deriv hxS hyball
   have hε := O.eps_pos
   have hΨd : DifferentiableAt ℝ (fun z => O.ambient (Q.starProjection z)) (f p) :=
@@ -84,7 +85,7 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
   have hchain : ∀ w, mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p w =
       fderiv ℝ O.ambient (Q.starProjection (f p)) (Q.starProjection (mvfderiv I f p w)) := by
     intro w
-    have h := mvfderiv_comp_apply_of_differentiableAt_GAF3 (I := I) (f := f)
+    have h := mvfderiv_comp_apply_of_differentiableAt (I := I) (f := f)
       (Ψ := fun z => O.ambient (Q.starProjection z)) hf hΨd w
     rw [hDΨ] at h
     exact h
@@ -94,13 +95,19 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
   have hle : LinearMap.range Bm.toLinearMap ≤ LinearMap.range Da.toLinearMap := by
     rintro _ ⟨w, rfl⟩
     exact ⟨Q.starProjection (mvfderiv I f p w), (hchain w).symm⟩
-  have hinj : ∀ v ∈ V, Bm v = 0 → v = 0 := by
-    intro v hv hBv
-    by_contra hne
-    have hpos := hVpos v hv hne
-    have hdiff : Bm v - Pxp (Q.starProjection (mvfderiv I F p v)) =
+  let C : TangentSpace I p →L[ℝ] H :=
+    Pxp.comp (Q.starProjection.comp (mvfderiv I F p))
+  have hC : ∀ v ∈ V, μ * Nw v ≤ ‖C v‖ := by
+    intro v hv
+    simpa only [C, ContinuousLinearMap.comp_apply] using hVlow v hv
+  have hclose : ∀ v ∈ V, ‖Bm v - C v‖ ≤ (ε * (L₀ + H₀) + H₀) * Nw v := by
+    intro v hv
+    have hdiff : Bm v - C v =
         (Da - Pxp) (Q.starProjection (mvfderiv I f p v)) +
           Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v)) := by
+      change Bm v - Pxp (Q.starProjection (mvfderiv I F p v)) =
+        (Da - Pxp) (Q.starProjection (mvfderiv I f p v)) +
+          Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v))
       rw [hchain v]
       simp only [sub_apply, map_sub]
       abel
@@ -117,26 +124,23 @@ theorem cfs17_rank_CFSA (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K :
       have h5 := hpriorD v
       rw [add_mul]
       linarith
-    have hlow := hVlow v hv
-    have htri := norm_sub_le (Bm v) (Bm v - Pxp (Q.starProjection (mvfderiv I F p v)))
-    rw [sub_sub_cancel, hdiff, hBv, norm_zero, zero_add] at htri
-    have hadd := norm_add_le ((Da - Pxp) (Q.starProjection (mvfderiv I f p v)))
-      (Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v)))
-    have hεb : ε * ‖mvfderiv I f p v‖ ≤ ε * ((L₀ + H₀) * Nw v) :=
-      mul_le_mul_of_nonneg_left h3 hε.le
-    have hgapN : (ε * (L₀ + H₀) + H₀) * Nw v < μ * Nw v := mul_lt_mul_of_pos_right hgap hpos
-    have hexp : (ε * (L₀ + H₀) + H₀) * Nw v = ε * ((L₀ + H₀) * Nw v) + H₀ * Nw v := by ring
-    linarith
-  have hdom : Function.Injective (Bm.toLinearMap.domRestrict V) := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro v hv
-    exact Subtype.ext (hinj v v.2 hv)
-  have hk : k ≤ Module.finrank ℝ (LinearMap.range Bm.toLinearMap) := by
-    rw [← hV, ← LinearMap.finrank_range_of_inj hdom]
-    exact Submodule.finrank_mono (LinearMap.range_domRestrict_le_range _ _)
+    calc
+      ‖Bm v - C v‖ ≤
+          ‖(Da - Pxp) (Q.starProjection (mvfderiv I f p v))‖ +
+            ‖Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v))‖ := by
+            rw [hdiff]
+            exact norm_add_le _ _
+      _ ≤ ε * ‖mvfderiv I f p v‖ + H₀ * Nw v := add_le_add h1 h2
+      _ ≤ ε * ((L₀ + H₀) * Nw v) + H₀ * Nw v := by
+            exact add_le_add (mul_le_mul_of_nonneg_left h3 hε.le) le_rfl
+      _ = (ε * (L₀ + H₀) + H₀) * Nw v := by ring
+  have hAfin : Module.finrank ℝ (LinearMap.range Da.toLinearMap) = k := by
+    rw [hTS, hfin]
   have heq : LinearMap.range Bm.toLinearMap = LinearMap.range Da.toLinearMap :=
-    Submodule.eq_of_le_of_finrank_le hle (by rw [hTS, hfin]; exact hk)
+    ContinuousLinearMap.range_eq_of_le_of_bounded_below_of_close_of_close_to_comparison
+      Da Bm C Nw V hAfin hV hVpos hC hclose hle hgap
   exact ⟨heq.trans hTS, hfin⟩
+
 
 end Generic
 
@@ -161,7 +165,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem cfs17_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem perturbed_projection_estimate (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {Kj : ℕ} {εa cw sg : ℝ} (hsg : 0 < sg)
@@ -200,7 +204,7 @@ theorem cfs17_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000
             ((gafStageQ L Z st).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p v))‖) →
         εa * (L₀ + H₀) + H₀ < μ →
         ∃ hy : (gafStageQ L Z st).starProjection (f p) ∈
-            cfs15Omega_C15 (gafCloud L Z st) (fun x => sg * ρ (sel x)),
+            cfs15Omega (gafCloud L Z st) (fun x => sg * ρ (sel x)),
           let _ := O.cs
           LinearMap.range (mvfderiv 𝓘(ℝ, E3)
               (fun q => O.ambient ((gafStageQ L Z st).starProjection (f q))) p).toLinearMap =
@@ -215,18 +219,18 @@ theorem cfs17_row_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000
   have hpd : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
       DifferentiableAt ℝ O.ambient z ∧ ‖fderiv ℝ O.ambient z - (plane x).starProjection‖ ≤ εa :=
     fun x hx z hz => (O.ambient_value_deriv hx hz).2
-  refine ⟨gafStage_step_value_GAF5 L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg
+  refine ⟨gafStage_step_value L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg
       hE0 hE hpst f p hloc hprior,
-    (gafStage_step_deriv_GAF5 L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg hE0
+    (gafStage_step_deriv L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg hE0
       hE hbc hL₀ hH₀ hν hpst hpd f p hloc hprior hf hψd Nw hN hfirst hnormal hpriorD).2, ?_⟩
   intro h1 μ' Vs hV hVpos hVlow hgap
   have hsupp : f p ∈ tsupport ψ :=
     subset_tsupport _ (by rw [Function.mem_support, h1]; exact one_ne_zero)
-  exact cfs17_rank_CFSA (gafStageQ L Z st) sel ρ O (cgpGlobalMap L Z) f hsg hE (hρ p)
-    (hloc hsupp) (gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel) hprior hf Nw
+  exact range_eq_tangent_space_of_bounded_below (gafStageQ L Z st) sel ρ O (cgpGlobalMap L Z) f hsg hE (hρ p)
+    (hloc hsupp) (gafCloud_preimage_ratio_two L Z hΔ hΛ hsmall st sel hsel) hprior hf Nw
     hfirst hpriorD Vs hV hVpos hVlow hgap
 
-theorem cfs17_unperturbed_value_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem unperturbed_value (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -241,7 +245,7 @@ theorem cfs17_unperturbed_value_CFSA (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     ‖adjustmentMap (gafStageQ L Z st) O.ambient ψ (cgpGlobalMap L Z p) - cgpGlobalMap L Z p‖ ≤
       5 / 3 * εa * sg * ρ p := by
   have hεa := O.eps_pos
-  have h := gafStage_step_value_GAF5 L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg
+  have h := gafStage_step_value L Z hΔ hΛ hsmall st sel hsel plane O.ambient ψ hψI hεa.le hsg
     le_rfl (by positivity) (fun x hx z hz => (O.ambient_value_deriv hx hz).1)
     (cgpGlobalMap L Z) p hloc (by simp)
   have heq : (0 + (5 / 3 * εa * sg + (1 + εa) * 0)) * ρ p = 5 / 3 * εa * sg * ρ p := by ring

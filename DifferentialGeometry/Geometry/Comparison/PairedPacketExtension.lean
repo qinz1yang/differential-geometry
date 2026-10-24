@@ -8,12 +8,12 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedComparisonPacket.extend {β : ℝ} {z x y : X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket β {z} a b)
+theorem PairedAngleComparison.extend {β : ℝ} {z x y : X} {a b : ι → X}
+    (hpacket : PairedAngleComparison β {z} a b)
     (hnew : Real.pi - β < comparisonAngleNegCurvature 1 (dist z x) (dist z y) (dist x y))
     (hcross : ∀ i, ∀ u ∈ ({a i, b i} : Set X), ∀ v ∈ ({x, y} : Set X),
       Real.pi / 2 - β < comparisonAngleNegCurvature 1 (dist z u) (dist z v) (dist u v)) :
-    PairedComparisonPacket β {z} (fun i : Option ι => i.elim x a)
+    PairedAngleComparison β {z} (fun i : Option ι => i.elim x a)
       (fun i : Option ι => i.elim y b) := by
   constructor
   · intro p hp i

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabStartSliceBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.DerivRight
 
 set_option autoImplicit false
 
@@ -29,31 +32,27 @@ theorem hasDerivAt_scalar_scalarEvolutionRate {t : ℝ} (ht : t ∈ Ioo a s) (y 
     SolutionOn.family_metric]
   rfl
 
-private theorem tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier → ℝ}
-    {T : Set ℝ} (hT : T ∈ 𝓝[>] a) (y : P.Carrier)
-    (hf : ContinuousWithinAt f (T ×ˢ univ) (a, y)) :
-    Tendsto (fun t => f (t, y)) (𝓝[>] a) (𝓝 (f (a, y))) := by
-  have hpath : ContinuousWithinAt (fun t : ℝ => (t, y)) T a :=
-    (continuous_id.prodMk continuous_const).continuousWithinAt
-  exact (ContinuousWithinAt.comp (f := fun t : ℝ => (t, y)) hf hpath
-    fun t ht => ⟨ht, mem_univ y⟩).mono_of_mem_nhdsWithin hT
-
 theorem derivWithin_Ici_scalar_at_start_eq_scalarEvolutionRate (y : P.Carrier) :
     derivWithin (fun v => G.flow.scalar v y) (Ici a) a =
       scalarEvolutionRate (G.flow.base.metric a) y := by
-  have hIoo : Ioo a s ∈ 𝓝[>] a := Ioo_mem_nhdsGT G.lt
-  have hL := tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
-    ((G.continuousWithinAt_derivWithin_Ici_scalar_at_start y).mono
-      (prod_mono Ioi_subset_Ici_self subset_rfl))
-  have hR : Tendsto (fun t => scalarEvolutionRate (G.flow.base.metric t) y) (𝓝[>] a)
-      (𝓝 (scalarEvolutionRate (G.flow.base.metric a) y)) :=
-    ((continuousWithinAt_scalarEvolutionRate_of_chartGramFamilySmoothWithinOn
-      G.flow.base.metric y (G.chartGramFamilySmoothWithinOn_Ico y)
-        ⟨le_rfl, G.lt⟩)).mono_of_mem_nhdsWithin (mem_of_superset hIoo Ioo_subset_Ico_self)
-  refine tendsto_nhds_unique hL (hR.congr' ?_)
-  filter_upwards [hIoo] with t ht
-  exact ((G.hasDerivAt_scalar_scalarEvolutionRate ht y).hasDerivWithinAt.derivWithin
-    (uniqueDiffWithinAt_Ici t)).symm
+  have hcontIco : ContinuousWithinAt (fun t => G.flow.scalar t y) (Ico a s) a := by
+    have hjoint : ContinuousWithinAt (fun q : ℝ × P.Carrier => G.flow.scalar q.1 q.2)
+        (Ico a s ×ˢ (univ : Set P.Carrier)) (a, y) :=
+      G.equation.scalarCont.continuousWithinAt ⟨⟨le_rfl, G.lt⟩, mem_univ y⟩
+    have hpath : ContinuousWithinAt (fun t : ℝ => (t, y)) (Ico a s) a :=
+      (continuous_id.prodMk continuous_const).continuousWithinAt
+    exact hjoint.comp (f := fun t : ℝ => (t, y)) hpath (fun t ht => ⟨ht, mem_univ y⟩)
+  have hcont : ContinuousWithinAt (fun t => G.flow.scalar t y) (Ioo a s) a :=
+    hcontIco.mono Ioo_subset_Ico_self
+  have hgIco : ContinuousWithinAt (fun t => scalarEvolutionRate (G.flow.base.metric t) y)
+      (Ico a s) a :=
+    continuousWithinAt_scalarEvolutionRate_of_chartGramFamilySmoothWithinOn
+      G.flow.base.metric y (G.chartGramFamilySmoothWithinOn_Ico y) ⟨le_rfl, G.lt⟩
+  have hg : ContinuousWithinAt (fun t => scalarEvolutionRate (G.flow.base.metric t) y)
+      (Ioo a s) a :=
+    hgIco.mono Ioo_subset_Ico_self
+  exact DifferentialGeometry.Analysis.derivWithin_Ici_eq_of_tendsto_deriv G.lt
+    (fun t ht => G.hasDerivAt_scalar_scalarEvolutionRate ht y) hcont hg
 
 theorem TerminalLimitMetric.abs_scalarEvolutionRate_le (L : G.TerminalLimitMetric) {C : ℝ≥0}
     {q : ℝ} (hder : G.DerivativeBoundBefore C q s) (x : G.terminalRegularOpen)

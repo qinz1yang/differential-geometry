@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 
 noncomputable section

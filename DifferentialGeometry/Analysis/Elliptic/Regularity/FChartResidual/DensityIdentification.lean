@@ -39,7 +39,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-theorem exists_smoothApprox_chartW22
+theorem exists_smoothApprox_wkpNormChart_two_two
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
@@ -66,7 +66,7 @@ noncomputable def smoothApproxSeq
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (n : ℕ) : SmoothScalar g :=
-  (exists_smoothApprox_chartW22 (I := I) (M := M) g hu_h
+  (exists_smoothApprox_wkpNormChart_two_two (I := I) (M := M) g hu_h
     (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))).choose
 
 theorem smoothApproxSeq_wkpNormChart_le
@@ -79,7 +79,7 @@ theorem smoothApproxSeq_wkpNormChart_le
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
         (smoothApproxSeq (I := I) (M := M) g hu_h n).toFun x) ≤
       ENNReal.ofReal (1 / ((n : ℝ) + 1)) :=
-  (exists_smoothApprox_chartW22 (I := I) (M := M) g hu_h
+  (exists_smoothApprox_wkpNormChart_two_two (I := I) (M := M) g hu_h
     (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))).choose_spec
 
 theorem smoothApproxSeq_wkpNormChart_diff_le

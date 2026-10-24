@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,7 +31,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (st : Fin 3)
@@ -39,27 +39,27 @@ abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   Module.finrank ℝ (LinearMap.range
     ((mvfderiv W.model (C.toChain.stageMap st) p :
         TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
       TangentSpace W.model p →ₗ[ℝ]
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
 
 theorem BoundaryGaf02ChainE.stage_ranks_BBP
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) :
-    (∀ (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤),
+    (∀ (j : S.CircleIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) →
-      ‖S.circleEta_BIF j.1 q‖ < 6 → stageRankAt_BBP C 0 q.val = 2) ∧
-    (∀ (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤),
+      ‖S.circleEta j.1 q‖ < 6 → stageRankAt_BBP C 0 q.val = 2) ∧
+    (∀ (j : S.EdgeIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1) →
-      |S.edgeEta_BIF j.1 q| < 6 * Δ → S.edgeHeightRaw q < 6 * Δ →
+      |S.edgeEta j.1 q| < 6 * Δ → S.edgeHeightRaw q < 6 * Δ →
       stageRankAt_BBP C 1 q.val = 1) ∧
-    (∀ (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤),
+    (∀ (j : S.SlimIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric;
         dist q j.1 < 1000000 * Δ * S.rho j.1) →
-      |S.slimEta_BIF j.1 q| < 6 * (10 ^ 5 * Δ) → stageRankAt_BBP C 2 q.val = 1) :=
-  ⟨fun j q hq hη => C.stage_rank_eq_circle_BBP hβ2 hγ j (q := q) hq hη,
-    fun j q hq hη hh => C.stage_rank_eq_edge_BBP hσ hb j (q := q) hq hη hh,
-    fun j q hq hη => C.stage_rank_eq_slim_BBP j (q := q) hq hη⟩
+      |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ) → stageRankAt_BBP C 2 q.val = 1) :=
+  ⟨fun j q hq hη => C.stage_rank_eq_circle hβ2 hγ j (q := q) hq hη,
+    fun j q hq hη hh => C.stage_rank_eq_edge hσ hb j (q := q) hq hη hh,
+    fun j q hq hη => C.stage_rank_eq_slim j (q := q) hq hη⟩
 
 end DifferentialGeometry.Geometry.Collapse

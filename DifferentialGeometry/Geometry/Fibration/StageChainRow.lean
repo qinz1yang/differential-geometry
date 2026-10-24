@@ -27,7 +27,7 @@ local instance instMetricNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -36,7 +36,7 @@ local instance instChartedNC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -45,19 +45,19 @@ local instance instMetricCC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgpGraphBound_pos_GAF8 : 0 < sgpGraphBound := by
+theorem slim_graph_bound_pos : 0 < sgpGraphBound := by
   have h1 : 0 < max sgpProfileBound zeroProfileBound + 1 := by
     linarith [le_max_left sgpProfileBound zeroProfileBound, sgpProfileBound_spec.1]
-  have h2 : 0 < egp02SlimCount + 2 := by linarith [egp02SlimCount_pos_SGP4]
+  have h2 : 0 < egp02SlimCount + 2 := by linarith [egp02SlimCount_pos]
   rw [sgpGraphBound]
   exact mul_pos (mul_pos (by norm_num) h2) h1
 
-theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
-    (hat : Cfs15ModulusAtV2 (gafStageDim st) Kj (5 / 3) Ξ Γ)
+theorem gafStage_output {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
+    (hat : Cfs15ModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
     (hint : Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -65,7 +65,7 @@ theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 
         {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
         {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
         {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 → 1000000 * Δ * Λ < 1 / 100000 →
         ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
@@ -89,11 +89,11 @@ theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 
     obtain ⟨⟨m, hm⟩, -⟩ := hat
     rw [hm]
     positivity
-  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAtV2_C15 hΓ hat hint
+  obtain ⟨cw, hcw, hout⟩ := cfs15StageOutput_of_modulusAt hΓ hat hint
   refine ⟨cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hmo plane hdim hcloud
-  have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hε hsg
+  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hε hsg
     hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
   exact hout (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (gafCloud
@@ -102,10 +102,10 @@ theorem gafStage_output_GAF8 {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 
         hdim _ _ hR.1
     hR.2.1 hR.2.2 hin.2.2.2 hcloud
 
-theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
+theorem chain_choice (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξ j (Γ j))⁻¹ + 2) < 1 ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ S j < Γ j / 200 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
         eg j < Γ j * S j / 100 ∧ eg j < S j / 1000 ∧ 0 < c j) ∧
@@ -128,13 +128,13 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
   run_tac do
     let now ← IO.monoMsNow
     Lean.logInfo m!"PTR_PHASE choice_start {now}"
-  obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_shared_GAFS4 Kj
+  obtain ⟨θ, Ξ, hnear, hchoice⟩ := row_nearest_shared Kj
   have hCg : ∀ j, 0 < (![tcpGraphConst, egpGraphConst, sgpGraphBound] : Fin 3 → ℝ) j := by
     intro j
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
-    · exact egpGraphConst_pos_KC4
-    · exact sgpGraphBound_pos_GAF8
+    · exact edgeGraphBound_pos
+    · exact slim_graph_bound_pos
   obtain ⟨c, Γ, S, eg, hA, hB, hC, hj⟩ := hchoice _ hCg cadj hcadj
   run_tac do
     let now ← IO.monoMsNow
@@ -224,11 +224,11 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
       heΓ,
     heS, hcj⟩
 
-theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hβ₂ : 0 < β₂)
+theorem chain_row (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ 0 < eg j ∧ eg j < Γ j * S j / 100 ∧ 0 < c j ∧ 0 ≤ cw j) ∧
       c 0 ≤ c 1 ∧ c 1 ≤ c 2 ∧ c 2 < cadj ∧
       ∃ σ η₂ γ₀ ηc θt : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ 0 < η₂ ∧ 0 < γ₀ ∧ γ₀ ≤ 1 ∧ 0 < ηc ∧
@@ -240,7 +240,7 @@ theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (h�
         {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
         {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
         {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -264,16 +264,16 @@ theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (h�
           C.sel = sel := by
   classical
   obtain ⟨θ, Ξ, c, Γ, S, eg, hj, hSC₀, hSC₁, hSC₂, hc01, hc12, hc2, hnum⟩ :=
-    gaf02_chain_choice_GAF8 Kj hcadj
+    chain_choice Kj hcadj
   obtain ⟨-, hΓ₀, -, hΓ1₀, -, hat₀, hint₀, hS₀, -, hSΓ₀, he₀, he1₀, heΓ₀, -, -⟩ := hj 0
   obtain ⟨-, hΓ₁, -, hΓ1₁, -, hat₁, hint₁, hS₁, -, hSΓ₁, he₁, he1₁, heΓ₁, heS₁, -⟩ := hj 1
   obtain ⟨-, hΓ₂, -, hΓ1₂, -, hat₂, hint₂, hS₂, -, hSΓ₂, he₂, he1₂, heΓ₂, -, -⟩ := hj 2
-  obtain ⟨cw₀, hcw₀, hout₀⟩ := gafStage_output_GAF8 0 hΓ₀ hat₀ hint₀
-  obtain ⟨cw₁, hcw₁, hout₁⟩ := gafStage_output_GAF8 1 hΓ₁ hat₁ hint₁
-  obtain ⟨cw₂, hcw₂, hout₂⟩ := gafStage_output_GAF8 2 hΓ₂ hat₂ hint₂
+  obtain ⟨cw₀, hcw₀, hout₀⟩ := gafStage_output 0 hΓ₀ hat₀ hint₀
+  obtain ⟨cw₁, hcw₁, hout₁⟩ := gafStage_output 1 hΓ₁ hat₁ hint₁
+  obtain ⟨cw₂, hcw₂, hout₂⟩ := gafStage_output 2 hΓ₂ hat₂ hint₂
   have hmo : ∀ j, 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 1 / 5 := fun j => (hnum.1 j).2.2.1
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hrow1⟩ :=
-    fc27_first_test_pps_GAF5 hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
+    first_test_pps hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
   refine ⟨θ, Ξ, c, Γ, S, eg, ![cw₀, cw₁, cw₂], fun j => ?_, hc01, hc12, hc2, σ, η₂, min γ₀ 1, ηc,
     θt, hσ, hσ1, hη₂, lt_min hγ₀ one_pos, min_le_right _ _, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
   · obtain ⟨hθ, hΓ, hθΓ, -, hΞ, hat, -, hS, hSΞ, -, he, -, heΓ, -, hcj⟩ := hj j
@@ -282,10 +282,10 @@ theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (h�
       Fin.cases hcw₁ (fun k => Fin.cases hcw₂ (fun l => Fin.elim0 l) k) i) j
   obtain ⟨η₁, hη₁, hrow1'⟩ := hrow1 Δ hΔ
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
-  obtain ⟨Lc₁, η₀₁, hLc₁, hη₀₁, hrowE⟩ := fc27_edge_test_pp_GAF4 (Γ := Γ 1) (Sg := S 1) (eg := eg 1)
+  obtain ⟨Lc₁, η₀₁, hLc₁, hη₀₁, hrowE⟩ := edge_test_pp (Γ := Γ 1) (Sg := S 1) (eg := eg 1)
     hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁ (lt_min he1₁ (lt_min heΓ₁ heS₁))
   obtain ⟨θs, hθs, hθs1, Lc₂, η₀₂, hLc₂, hη₀₂, hrowS⟩ :=
-    fc27_slim_test_pp_C14_GAF4 hΔ1 hβ₂ (by linarith only [hβ₂1]) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
+    slim_test_pp hΔ1 hβ₂ (by linarith only [hβ₂1]) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
         heΓ₂
   refine ⟨η₁, Lc₁, η₀₁, θs, Lc₂, η₀₂, hη₁, hLc₁, hη₀₁, hθs, hθs1, hLc₂, hη₀₂, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
@@ -459,12 +459,12 @@ theorem gaf02_chain_row_GAF8 (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (h�
   } : Gaf02Chain P.toLocalChartPackets Kj
       (fun j => Ξ j (Γ j)) Γ S eg c ![cw₀, cw₁, cw₂]), rfl⟩
 
-theorem gaf02_core_of_chain_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem core_of_chain {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.E ∧

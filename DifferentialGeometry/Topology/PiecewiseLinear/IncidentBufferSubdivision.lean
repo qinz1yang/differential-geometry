@@ -17,7 +17,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M}
 
 theorem graphSkeletonSpace_inter_simplexBody_eq_simplexRim
-    (𝒦 : LocallyFinitePLPieceIn Ea 3 M U) (s : Section34SimplexIndex 𝒦 3) :
+    (𝒦 : LocallyFinitePLPieceIn Ea 3 M U) (s : SimplexIndex 𝒦 3) :
     graphSkeletonSpace 𝒦 ∩ simplexBody 𝒦 s.1 = simplexRim 𝒦 s.1 := by
   classical
   apply Subset.antisymm
@@ -49,27 +49,27 @@ theorem exists_graph_subdivision_with_incident_buffer_control
     (hU : IsOpen U) (𝒦 : LocallyFinitePLPieceIn Ea 3 M U)
     (h𝒦 : IsCombinatorialManifold 3 𝒦.complex) (hW : IsOpen W)
     (hΓW : graphSkeletonSpace 𝒦 ⊆ W)
-    (B : Section34SimplexIndex 𝒦 3 → Set M) (hB : ∀ s, IsOpen (B s))
+    (B : SimplexIndex 𝒦 3 → Set M) (hB : ∀ s, IsOpen (B s))
     (hrim : ∀ s, simplexRim 𝒦 s.1 ⊆ B s)
     (O : ι → Set M) (hO : ∀ i, IsOpen (O i)) (hcover : U ⊆ ⋃ i, O i) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
-      (∀ s ∈ 𝒦'.complex.faces, ∃ i, Section34CarrierSupport 𝒦' s ⊆ O i) ∧
+      (∀ s ∈ 𝒦'.complex.faces, ∃ i, CarrierSupport 𝒦' s ⊆ O i) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, Section34CarrierSupport 𝒦' w.1 ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, CarrierSupport 𝒦' w.1 ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
-      (∀ w : Section34VertexIndex 𝒦 𝒦', Section34CarrierSupport 𝒦' w.1 ⊆ W) ∧
-      ∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-        Section34Incident w.1 s.1 → Section34CarrierSupport 𝒦' w.1 ⊆ B s := by
+      (∀ w : VertexIndex 𝒦 𝒦', CarrierSupport 𝒦' w.1 ⊆ W) ∧
+      ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+        Incident w.1 s.1 → CarrierSupport 𝒦' w.1 ⊆ B s := by
   classical
-  let F : Section34SimplexIndex 𝒦 3 → Set U := fun s =>
+  let F : SimplexIndex 𝒦 3 → Set U := fun s =>
     (Subtype.val : U → M) ⁻¹' simplexBody 𝒦 s.1
   let C : Set U := (Subtype.val : U → M) ⁻¹' graphSkeletonSpace 𝒦
   have hF : LocallyFinite F := by
-    let f : Section34SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
+    let f : SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
     apply (locallyFinite_simplexBody_subtype 𝒦).comp_injective (g := f)
     intro s t h
     exact Subtype.ext (congrArg (fun r : 𝒦.complex.faces => r.1) h)
@@ -100,7 +100,7 @@ theorem exists_graph_subdivision_with_incident_buffer_control
     obtain ⟨p, hp⟩ := 𝒦'.complex.nonempty_of_mem_faces w.2.1
     have hpbody : 𝒦'.map p ∈ simplexBody 𝒦' w.1 :=
       mem_image_of_mem _ (subset_convexHull ℝ _ hp)
-    have hpsupp : 𝒦'.map p ∈ Section34CarrierSupport 𝒦' w.1 :=
+    have hpsupp : 𝒦'.map p ∈ CarrierSupport 𝒦' w.1 :=
       mem_iUnion₂.mpr ⟨p, hp, mem_iUnion₂.mpr ⟨w.1, ⟨w.2.1, hp⟩, hpbody⟩⟩
     obtain ⟨q, hqV, hq⟩ := (hj hpsupp).1
     have hqC : q ∈ C := by

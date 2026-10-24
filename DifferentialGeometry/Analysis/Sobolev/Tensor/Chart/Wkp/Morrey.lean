@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -76,9 +77,9 @@ private theorem weak2_norm_le
     iteratedWeakSobolevNorm (d := d) 1 p (iterWeakPartial (d := d) p 2 β u Ω) Ω ≤
       iteratedWeakSobolevNorm (d := d) 3 p u Ω := by
   rw [iterWeakPartial_succ, iterWeakPartial_succ, iterWeakPartial_zero]
-  exact (wkpNorm_chosenWeakPartial_le (d := d) 1
+  exact (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) 1
     (chosenWeakPartialOrZero p (β 0) u Ω) (β (Fin.succ 0))).trans
-      (wkpNorm_chosenWeakPartial_le (d := d) 2 u (β 0))
+      (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) 2 u (β 0))
 
 omit [NeZero d] in
 private theorem weakGrad_real_le

@@ -1,6 +1,32 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimArcEnds74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimBundleEFE
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimBundleEFE
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
+import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusIntervalPiece74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 
@@ -12,7 +38,7 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometr
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -60,45 +86,45 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_arcEnd74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-    {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
+    {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
-    (hSD : C.slimPiece_ZSP35 K₃.carrier = C.slimMap_ZSP35 ⁻¹' D₃.carrier)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
+    (hSD : C.slimPiece K₃.carrier = C.slimMap ⁻¹' D₃.carrier)
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \
-            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hfz : C.slimPiece_ZSP35 K₃.carrier ∩ frontier C.zeroUnion_ZSP35 =
-      C.slimMap_ZSP35 ⁻¹' (K₃.carrier ∩ C.slimFacePoints_ZSP35))
-    (hfp : frontier (C.slimPiece_ZSP35 K₃.carrier) = C.slimMap_ZSP35 ⁻¹' (D₃.carrier \
-      Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
-    (hz : ∀ y ∈ C.slimFacePoints_ZSP35,
-      IsPreconnected (φ '' (C.slimMap_ZSP35 ⁻¹' {y})) →
-      (φ '' (C.slimMap_ZSP35 ⁻¹' {y})).Nonempty →
-      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap_ZSP35 ⁻¹' {y}) = neighbourSet F)
+            Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hfz : C.slimPiece K₃.carrier ∩ frontier C.zeroUnion =
+      C.slimMap ⁻¹' (K₃.carrier ∩ C.slimFacePoints))
+    (hfp : frontier (C.slimPiece K₃.carrier) = C.slimMap ⁻¹' (D₃.carrier \
+      Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
+    (hz : ∀ y ∈ C.slimFacePoints,
+      IsPreconnected (φ '' (C.slimMap ⁻¹' {y})) →
+      (φ '' (C.slimMap ⁻¹' {y})).Nonempty →
+      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap ⁻¹' {y}) = neighbourSet F)
     (k : Fin D₃.m) (b : Bool)
-    (hconn : IsPreconnected (φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)})))
-    (hne : (φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)})).Nonempty) :
+    (hconn : IsPreconnected (φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)})))
+    (hne : (φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)})).Nonempty) :
     ∃ (kd : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
       (near : TopologicalSpace.Opens W.Carrier),
-      (∀ F, kd = some F → φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)}) = neighbourSet F) ∧
+      (∀ F, kd = some F → φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)}) = neighbourSet F) ∧
       (kd = none → (near : Set W.Carrier) ⊆ W.interior) ∧
       (kd = none → ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ fn near) ∧
       (kd = none → ∀ x ∈ near, fn x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) fn x ≠ 0) ∧
-      (kd = none → φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)}) =
+      (kd = none → φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)}) =
         {x | x ∈ near ∧ fn x = 0}) ∧
-      (kd = none → φ '' (C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1)) ∩ near =
+      (kd = none → φ '' (C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1)) ∩ near =
         {x | x ∈ near ∧ fn x ≤ 0}) := by
   have hyk : D₃.arc k (iccEnd b) = D₃.arc k 0 ∨ D₃.arc k (iccEnd b) = D₃.arc k 1 := by
     cases b
@@ -106,7 +132,7 @@ theorem slim_arcEnd74
     · exact Or.inr rfl
   have hyS : D₃.arc k (iccEnd b) ∈ ({D₃.arc k 0, D₃.arc k 1} :
       Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) := hyk
-  rcases C.slim_arc_end_kinds_ZSP35 K₃ D₃ hKF hSD hdD hfz hfp k hyS with
+  rcases C.slim_arc_end_kinds K₃ D₃ hKF hSD hdD hfz hfp k hyS with
     ⟨hyF, -, -⟩ | ⟨-, hyC, -, -⟩
   · obtain ⟨F, hF⟩ := hz _ hyF hconn hne
     exact ⟨some F, fun _ => 0, ⊥, fun F' hF' => (Option.some.inj hF') ▸ hF,
@@ -114,7 +140,7 @@ theorem slim_arcEnd74
       fun h => absurd h (Option.some_ne_none _), fun h => absurd h (Option.some_ne_none _),
       fun h => absurd h (Option.some_ne_none _)⟩
   · obtain ⟨U, h, hUo, hfU, -, -, hh, hsurj, hlev, hside⟩ :=
-      C.slim_free_end_tube_ZSP35 hεr D₃ ⟨k, hyk⟩ hyC
+      C.slim_free_end_tube hεr D₃ ⟨k, hyk⟩ hyC
     have hRc : IsClosed (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i') :=
       D₃.isClosed_others74 (Sum.inl k)
     have hyR : D₃.arc k (iccEnd b) ∉
@@ -123,18 +149,18 @@ theorem slim_arcEnd74
       obtain ⟨i', hmem, hy'⟩ := mem_iUnion₂.mp hyR
       have hyk' : D₃.arc k (iccEnd b) ∈ D₃.piece74 (Sum.inl k) := ⟨iccEnd b, (iccEnd b).2, rfl⟩
       exact Set.disjoint_left.mp (D₃.disjoint_piece74 (Ne.symm hmem)) hyk' hy'
-    have hU'o : IsOpen (U ∩ C.slimMap_ZSP35 ⁻¹'
+    have hU'o : IsOpen (U ∩ C.slimMap ⁻¹'
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) :=
-      hUo.inter (hRc.isOpen_compl.preimage C.continuous_slimMap_ZSP35)
-    have hfU' : C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)} ⊆ U ∩ C.slimMap_ZSP35 ⁻¹'
+      hUo.inter (hRc.isOpen_compl.preimage C.continuous_slimMap)
+    have hfU' : C.slimMap ⁻¹' {D₃.arc k (iccEnd b)} ⊆ U ∩ C.slimMap ⁻¹'
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ := fun x hx =>
       ⟨hfU hx, by
-        have hxy : C.slimMap_ZSP35 x = D₃.arc k (iccEnd b) := hx
+        have hxy : C.slimMap x = D₃.arc k (iccEnd b) := hx
         rw [mem_preimage, hxy]
         exact hyR⟩
-    have hlev' : {x | x ∈ (U ∩ C.slimMap_ZSP35 ⁻¹'
+    have hlev' : {x | x ∈ (U ∩ C.slimMap ⁻¹'
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) ∧ h x = 0} =
-        C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)} := by
+        C.slimMap ⁻¹' {D₃.arc k (iccEnd b)} := by
       ext x
       constructor
       · rintro ⟨hxU', hx0⟩
@@ -143,17 +169,17 @@ theorem slim_arcEnd74
       · intro hx
         have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
         exact ⟨hfU' hx, hx'.2⟩
-    have hside' : C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1) ∩ (U ∩ C.slimMap_ZSP35 ⁻¹'
+    have hside' : C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1) ∩ (U ∩ C.slimMap ⁻¹'
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) =
-        {x | x ∈ (U ∩ C.slimMap_ZSP35 ⁻¹'
+        {x | x ∈ (U ∩ C.slimMap ⁻¹'
           (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) ∧ h x ≤ 0} := by
       ext x
       constructor
       · rintro ⟨hxA, hxU'⟩
-        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier := by
+        have hxD : C.slimMap x ∈ D₃.carrier := by
           rw [D₃.carrier_eq_iUnion_piece74]
           exact mem_iUnion.mpr ⟨Sum.inl k, hxA⟩
-        have hmem : x ∈ U ∩ C.slimMap_ZSP35 ⁻¹' D₃.carrier := ⟨hxU'.1, hxD⟩
+        have hmem : x ∈ U ∩ C.slimMap ⁻¹' D₃.carrier := ⟨hxU'.1, hxD⟩
         rw [hside] at hmem
         exact ⟨hxU', hmem.2⟩
       · rintro ⟨hxU', hx0⟩
@@ -172,99 +198,99 @@ theorem slim_arcEnd74
       fun _ => h2, fun _ => h3, fun _ => h4, fun _ => h5⟩
 
 theorem slim_arcEnds_of_product74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-    {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
+    {Cu : CuspCores W E} (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
-    (hSD : C.slimPiece_ZSP35 K₃.carrier = C.slimMap_ZSP35 ⁻¹' D₃.carrier)
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
+    (hSD : C.slimPiece K₃.carrier = C.slimMap ⁻¹' D₃.carrier)
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hfz : C.slimPiece_ZSP35 K₃.carrier ∩ frontier C.zeroUnion_ZSP35 =
-      C.slimMap_ZSP35 ⁻¹' (K₃.carrier ∩ C.slimFacePoints_ZSP35))
-    (hfp : frontier (C.slimPiece_ZSP35 K₃.carrier) = C.slimMap_ZSP35 ⁻¹' (D₃.carrier \
-      Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
-    (hz : ∀ y ∈ C.slimFacePoints_ZSP35,
-      IsPreconnected (φ '' (C.slimMap_ZSP35 ⁻¹' {y})) →
-      (φ '' (C.slimMap_ZSP35 ⁻¹' {y})).Nonempty →
-      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap_ZSP35 ⁻¹' {y}) = neighbourSet F)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hfz : C.slimPiece K₃.carrier ∩ frontier C.zeroUnion =
+      C.slimMap ⁻¹' (K₃.carrier ∩ C.slimFacePoints))
+    (hfp : frontier (C.slimPiece K₃.carrier) = C.slimMap ⁻¹' (D₃.carrier \
+      Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
+    (hz : ∀ y ∈ C.slimFacePoints,
+      IsPreconnected (φ '' (C.slimMap ⁻¹' {y})) →
+      (φ '' (C.slimMap ⁻¹' {y})).Nonempty →
+      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap ⁻¹' {y}) = neighbourSet F)
     (k : Fin D₃.m) {F : Type} [TopologicalSpace F] [ConnectedSpace F] {EF HF : Type*}
     [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
     {IF : ModelWithCorners ℝ EF HF} [ChartedSpace HF F]
-    {F₀ : StandardWholeSurfaceFibre_EFE C.slimSubmersion_EFE IF F (D₃.arc k 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE C.slimSubmersion_EFE (D₃.arc_EFE k) F₀) :
+    {F₀ : StandardWholeSurfaceFibre C.slimSubmersion IF F (D₃.arc k 0)}
+    (Wp : WholeSurfaceIntervalProduct C.slimSubmersion (D₃.toRegularEmbeddedArc k) F₀) :
     Nonempty (ArcEnds74 Z Cu (range (φ ∘ Wp.map))
       fun b => range fun z => (φ ∘ Wp.map) (z, iccEnd b)) := by
   have hcont : ∀ b : Bool, Continuous fun z : F => (φ ∘ Wp.map) (z, iccEnd b) := fun b =>
     φ.continuous.comp (Wp.smooth.continuous.comp (continuous_id.prodMk continuous_const))
   have hrange : ∀ b : Bool, range (fun z : F => (φ ∘ Wp.map) (z, iccEnd b)) =
-      φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)}) := fun b =>
+      φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)}) := fun b =>
     wholeProduct_range_end_comp74 Wp φ b
-  refine arcEnds_of_sets74 (A := φ '' (C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1)))
-    (fun b => φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)}))
+  refine arcEnds_of_sets74 (A := φ '' (C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1)))
+    (fun b => φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)}))
     (wholeProduct_range_comp74 Wp φ) hrange fun b => ?_
   exact C.slim_arcEnd74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k b
     (by rw [← hrange b]; exact isPreconnected_range (hcont b))
     (by rw [← hrange b]; exact range_nonempty _)
 
 theorem slim_arc_exit74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) {W : CompactCarrier.{0}}
     (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) {n : ℕ}
     {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hz : ∀ y ∈ C.slimFacePoints_ZSP35,
-      IsPreconnected (φ '' (C.slimMap_ZSP35 ⁻¹' {y})) →
-      (φ '' (C.slimMap_ZSP35 ⁻¹' {y})).Nonempty →
-      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap_ZSP35 ⁻¹' {y}) = neighbourSet F)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hz : ∀ y ∈ C.slimFacePoints,
+      IsPreconnected (φ '' (C.slimMap ⁻¹' {y})) →
+      (φ '' (C.slimMap ⁻¹' {y})).Nonempty →
+      ∃ F : NeighbourFace Z Cu, φ '' (C.slimMap ⁻¹' {y}) = neighbourSet F)
     (k : Fin D₃.m) :
     ∃ x : SlimPieceExit74 Z Cu,
-      range x.piece.map = φ '' (C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1)) ∧
+      range x.piece.map = φ '' (C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1)) ∧
       ((∃ a : SphereArcExit74 Z Cu, x = .sphereArc a ∧
-          (∀ z, C.slimMap_ZSP35 (φ.symm (a.F z)) = D₃.arc k z.2) ∧
+          (∀ z, C.slimMap (φ.symm (a.F z)) = D₃.arc k z.2) ∧
           ∀ b, range (fun z => a.F (z, iccEnd b)) =
-            φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)})) ∨
+            φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)})) ∨
         (∃ a : TorusArcExit74 Z Cu, x = .torusArc a ∧
-          (∀ z, C.slimMap_ZSP35 (φ.symm (a.F z)) = D₃.arc k z.2) ∧
+          (∀ z, C.slimMap (φ.symm (a.F z)) = D₃.arc k z.2) ∧
           ∀ b, range (fun z => a.F (z, iccEnd b)) =
-            φ '' (C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)}))) := by
-  obtain ⟨hSD, -, -, -, -, -, hfz, -, hfp⟩ := C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg
-  rcases C.slim_arc_product_EFE hK (D₃.arc_EFE k) with ⟨F₀, ⟨Wp⟩⟩ | ⟨F₀, ⟨Wp⟩⟩
+            φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)}))) := by
+  obtain ⟨hSD, -, -, -, -, -, hfz, -, hfp⟩ := C.slim_piece_facts hεr K₃ D₃ hD hKs hKF hDreg
+  rcases C.slim_arc_product hK (D₃.toRegularEmbeddedArc k) with ⟨F₀, ⟨Wp⟩⟩ | ⟨F₀, ⟨Wp⟩⟩
   · obtain ⟨ends⟩ := C.slim_arcEnds_of_product74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k Wp
     let a : SphereArcExit74 Z Cu :=
       SphereArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     exact ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
       a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inl ⟨a, rfl,
-      fun z => (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
+      fun z => (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
       fun b => wholeProduct_range_end_comp74 Wp φ b⟩⟩
   · obtain ⟨ends⟩ := C.slim_arcEnds_of_product74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k Wp
     let a : TorusArcExit74 Z Cu :=
       TorusArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     exact ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
       a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inr ⟨a, rfl,
-      fun z => (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
+      fun z => (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
       fun b => wholeProduct_range_end_comp74 Wp φ b⟩⟩
 
 end Gaf02ChainEJA

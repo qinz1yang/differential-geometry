@@ -17,39 +17,39 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {R η t a₀ v T' : ℝ}
     (hR : 0 < R) (hη1 : η ≤ 1) (ht0 : 0 < t) (h2t : 2 * t ≤ K.horizon)
-    (hj0 : actS_S70 K t = j0) (ha₀ : 0 < a₀) (ha₀R : a₀ ≤ R / 8) (ha₀1 : 189 * a₀ ^ 2 ≤ 1)
+    (hj0 : actS K t = j0) (ha₀ : 0 < a₀) (ha₀R : a₀ ≤ R / 8) (ha₀1 : 189 * a₀ ^ 2 ≤ 1)
     (hv : ENNReal.ofReal (v * a₀ ^ 3) ≤
       ENNReal.ofReal (1 / 8) * ballVolume H.metric H.basepoint (a₀ / 2))
     (hJ : ContMDiffOn ThreeModel ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hJinj : Set.InjOn J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      ckErr_S45 H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2)
+      metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2)
     (hTt : T' ≤ t)
-    (hK : ∀ s' : ℝ, T' ≤ s' → ∀ hs' : 0 < s', s' ≤ K.horizon → K.time (actS_S70 K s') < s' →
-      ∀ p' : (K.stage (actS_S70 K s')).Carrier,
+    (hK : ∀ s' : ℝ, T' ≤ s' → ∀ hs' : 0 < s', s' ≤ K.horizon → K.time (actS K s') < s' →
+      ∀ p' : (K.stage (actS K s')).Carrier,
         (∀ q ∈ riemannianBallOf
-            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS_S70 K s') s')) p' a₀,
+            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' a₀,
           SectionalBoundedBelowAt
-            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS_S70 K s') s')) q
+            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) q
             (-(a₀ ^ 2)⁻¹)) →
         ENNReal.ofReal (v * a₀ ^ 3) ≤
-          ballVolume (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS_S70 K s') s')) p' a₀ →
+          ballVolume (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' a₀ →
         ∀ q ∈ riemannianBallOf
-            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS_S70 K s') s')) p' (4 * R),
+            (scaleMetric s'⁻¹ (inv_pos.mpr hs') (K.stageMetric (actS K s') s')) p' (4 * R),
           ∀ V : TangentSpace ThreeModel q,
-            |2 * s' * ricciTensor (K.stageMetric (actS_S70 K s') s') q V V +
-                (K.stageMetric (actS_S70 K s') s').inner q V V| ≤
-              (η / 2) * (K.stageMetric (actS_S70 K s') s').inner q V V) :
-    ∀ s ∈ Icc t (2 * t), K.time (actS_S70 K s) < s →
+            |2 * s' * ricciTensor (K.stageMetric (actS K s') s') q V V +
+                (K.stageMetric (actS K s') s').inner q V V| ≤
+              (η / 2) * (K.stageMetric (actS K s') s').inner q V V) :
+    ∀ s ∈ Icc t (2 * t), K.time (actS K s) < s →
       (∀ r ∈ Icc t s,
-        WeakAt_S85 K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) η r) →
-      WeakAt_S85 K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) s := by
+        WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) η r) →
+      WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) s := by
   intro s hs hreg hW
   have hBopen : IsOpen (riemannianBallOf H.metric H.basepoint (2 * R)) :=
-    isOpen_riemannianBallOf_S61 H _
+    isOpen_riemannianBallOf H _
   have hs0 : 0 < s := ht0.trans_le hs.1
   have hsh : s ≤ K.horizon := hs.2.trans h2t
   have hnon : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty := by
@@ -58,28 +58,28 @@ theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (mul_pos two_pos hR)
   have hWs := hW s ⟨hs.1, le_rfl⟩
-  obtain ⟨hle, φ, hφ, hφall⟩ := exists_lift_of_surv_S93 H K j0 J
+  obtain ⟨hle, φ, hφ, hφall⟩ := exists_lift_of_surv H K j0 J
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hJ hnon hWs.1
-  have hcmp := metric_compare_S107 H K j0 J ht0 hs.1 hs.2 hsh hη1 hj0 (last := actS_S70 K s) rfl hle
+  have hcmp := metric_compare H K j0 J ht0 hs.1 hs.2 hsh hη1 hj0 (last := actS K s) rfl hle
     hBopen (fun r hr => (hW r hr).2) φ hφ (fun p hp => (hφall p hp).1) hck
-  let f : H.Carrier → (K.stage (actS_S70 K s)).Carrier := fun p => (φ p).val
-  let gb := scaleMetric s⁻¹ (inv_pos.mpr hs0) (K.stageMetric (actS_S70 K s) s)
+  let f : H.Carrier → (K.stage (actS K s)).Carrier := fun p => (φ p).val
+  let gb := scaleMetric s⁻¹ (inv_pos.mpr hs0) (K.stageMetric (actS K s) s)
   have hdf : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), ∀ w : TangentSpace (𝓡 3) p,
       mfderiv (𝓡 3) (𝓡 3) f p w = mfderiv (𝓡 3) (𝓡 3) φ p w := by
     intro p hp w
     have hφd : MDifferentiableAt (𝓡 3) (𝓡 3) φ p :=
       (hφ.contMDiffAt (hBopen.mem_nhds hp)).mdifferentiableAt (by decide)
-    have hval := (hasMFDerivAt_subtype_val (I := 𝓡 3) (K.backwardSurvivorDomain j0 (actS_S70 K s) hle)
+    have hval := (hasMFDerivAt_subtype_val (I := 𝓡 3) (K.backwardSurvivorDomain j0 (actS K s) hle)
       (φ p)).mdifferentiableAt
     have hc : mfderiv (𝓡 3) (𝓡 3) f p =
-        (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : K.backwardSurvivorDomain j0 (actS_S70 K s) hle → _)
+        (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : K.backwardSurvivorDomain j0 (actS K s) hle → _)
           (φ p)).comp (mfderiv (𝓡 3) (𝓡 3) φ p) := mfderiv_comp p hval hφd
     rw [hc]
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     rfl
   have hgb : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), ∀ w : TangentSpace (𝓡 3) p,
       gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) =
-        s⁻¹ * (K.stageMetric (actS_S70 K s) s).inner (φ p).val
+        s⁻¹ * (K.stageMetric (actS K s) s).inner (φ p).val
           (mfderiv ThreeModel ThreeModel φ p w) (mfderiv ThreeModel ThreeModel φ p w) := by
     intro p hp w
     rw [hdf p hp w]
@@ -104,18 +104,18 @@ theorem hreg_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     intro p hp q hq hpq
     have h1 : φ p = φ q := Subtype.ext hpq
     exact hJinj hp hq (by rw [← (hφall p hp).1, ← (hφall q hq).1, h1])
-  obtain ⟨hcov, hvol, hlip⟩ := seed_geom_S117 H gb f
+  obtain ⟨hcov, hvol, hlip⟩ := seed_geom H gb f
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hf hinj hlow hup ha₀ ha₀R subset_rfl
   have hsect : ∀ q ∈ riemannianBallOf gb (f H.basepoint) a₀,
       SectionalBoundedBelowAt gb q (-(a₀ ^ 2)⁻¹) := by
     intro q hq
     obtain ⟨p, hp, rfl⟩ := hcov hq
-    exact sectional_seed_S107 K (actS_S70 K s) hs0 hη1 (f p)
+    exact sectional_seed K (actS K s) hs0 hη1 (f p)
       (fun V => hWs.2 hle p hp (φ p).val (hφall p hp).2 V) ha₀ ha₀1
   have hK3 := hK s (hTt.trans hs.1) hs0 hsh hreg (f H.basepoint) hsect (hv.trans hvol)
   refine ⟨⟨hle, fun x hx => ⟨_, (hφall x hx).2⟩⟩, ?_⟩
   intro h' x hx z hz V
-  have hzf : z = f x := tracked_unique_S70 K h' J x hz (hφall x hx).2
+  have hzf : z = f x := tracked_unique K h' J x hz (hφall x hx).2
   subst hzf
   exact hK3 (f x) (hlip x hx) V
 

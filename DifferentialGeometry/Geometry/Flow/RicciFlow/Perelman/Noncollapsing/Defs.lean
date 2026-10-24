@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

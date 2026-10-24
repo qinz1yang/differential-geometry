@@ -90,7 +90,7 @@ theorem denseRange_smoothToLpDirichlet_smoothDirichletH1DenseSeq
     (g : SmoothRiemannianMetric (I_half n) M) :
     DenseRange (fun i => smoothToLpDirichlet g (smoothDirichletH1DenseSeq g i)) := by
   simpa only [Function.comp_def, H1ComplDirichletToLp_smoothToH1ComplDirichlet] using
-    (denseRange_H1ComplDirichletToLp g).comp
+    (denseRange g).comp
       (denseRange_smoothToH1ComplDirichlet_smoothDirichletH1DenseSeq g)
       (H1ComplDirichletToLp g).continuous
 

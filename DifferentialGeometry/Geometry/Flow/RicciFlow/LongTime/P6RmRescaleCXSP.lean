@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem weighted_rm_sq_scale_inv_CXSP
+theorem weighted_rm_sq_scale_inv
     {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (c : ℝ) (hc : 0 < c) (r : ℝ) (x : X) :
@@ -55,7 +56,7 @@ private theorem rm_sq_eq_of_open_heq_CXSP {P : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hx
   rfl
 
-theorem TerminalLimitMetric.weighted_rm_sq_rescale_CXSP
+theorem TerminalLimitMetric.weighted_rm_sq_rescale
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) (c : ℝ) (hc : 0 < c) (r : ℝ)
     (xScaled : (G.rescale c hc).terminalRegularOpen) (x : G.terminalRegularOpen)
@@ -65,8 +66,8 @@ theorem TerminalLimitMetric.weighted_rm_sq_rescale_CXSP
       r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) := by
   have hnorm := rm_sq_eq_of_open_heq_CXSP (G.rescale_terminalRegularOpen c hc)
     (L.rescale c hc).metric (scaleMetric c⁻¹ (inv_pos.mpr hc) L.metric)
-    (L.rescale_metric_heq_P6N c hc) xScaled x hx
+    (L.rescale_metric_heq c hc) xScaled x hx
   rw [hnorm]
-  exact weighted_rm_sq_scale_inv_CXSP L.metric c hc r x
+  exact weighted_rm_sq_scale_inv L.metric c hc r x
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

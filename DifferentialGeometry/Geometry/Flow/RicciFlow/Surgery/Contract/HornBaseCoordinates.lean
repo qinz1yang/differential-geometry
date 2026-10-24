@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCompone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 import DifferentialGeometry.Topology.Connected.CoverBySides
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 
 set_option autoImplicit false
 noncomputable section

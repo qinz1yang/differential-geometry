@@ -7,6 +7,7 @@ import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
+import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 
 open Set Topology
 
@@ -113,7 +114,7 @@ theorem exists_boundary_loop_of_buffered_homotopy
     exact hc.symm
   have hδavoid : ¬loopClassMeets δ S.basepoint S.normalSubgroup := by
     have := S.normal
-    obtain ⟨F, n, hF, hshift⟩ := NormalSystem.exists_real_lift_intShift ρ
+    obtain ⟨F, n, hF, hshift⟩ := Topology.exists_real_lift_with_integer_shift ρ
     have hpow := FreeLoop.conjugacyClass_comp_of_lift_intShift δ ρ F F.continuous n
       hF hshift S.basepoint
     have hpowAvoid :

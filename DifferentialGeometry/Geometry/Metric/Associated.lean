@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Bundle.Associated.Smooth
+import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
 import DifferentialGeometry.Geometry.Metric.BundlePullback
 import DifferentialGeometry.Topology.GroupAction.Module
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 
 noncomputable section
 

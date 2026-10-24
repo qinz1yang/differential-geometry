@@ -10,7 +10,7 @@ open Function
 
 namespace DifferentialGeometry.Analysis
 
-theorem pp_comparison_lower_BASP {V H : Type*} [AddCommGroup V] [Module ℝ V]
+theorem pp_comparison_lower {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : Submodule ℝ H)
     [L.HasOrthogonalProjection] (D0 B : V →ₗ[ℝ] H) (Q : H →L[ℝ] H) {a b c d Ξ : ℝ} (w : V)
     (ha : a ≤ ‖L.starProjection (D0 w)‖) (hb : ‖D0 w - L.starProjection (D0 w)‖ ≤ b)
@@ -39,7 +39,7 @@ theorem pp_comparison_lower_BASP {V H : Type*} [AddCommGroup V] [Module ℝ V]
   rw [← hsplit] at hs1
   linarith
 
-theorem rank_ge_of_pp_comparison_BAS {V H : Type*} [AddCommGroup V] [Module ℝ V]
+theorem rank_ge_of_pp_comparison {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (L : Submodule ℝ H) (Bf : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (N : V → ℝ) (hNpos : ∀ v, v ≠ 0 → 0 < N v) (D0 B : V →ₗ[ℝ] H) (Q : H →L[ℝ] H)
@@ -70,7 +70,7 @@ theorem rank_ge_of_pp_comparison_BAS {V H : Type*} [AddCommGroup V] [Module ℝ 
     have hl : 1 / 2 * N w ≤ ‖L.starProjection (D0 w)‖ := hlow w (hWmem w hw)
     have hn : ‖D0 w - L.starProjection (D0 w)‖ ≤ e * N w := hnormal w
     have hu : ‖L.starProjection (D0 w)‖ ≤ Cu * N w := hup w
-    have h := pp_comparison_lower_BASP L D0 B Q w hl hn hu (hB w) hQ hΞ
+    have h := pp_comparison_lower L D0 B Q w hl hn hu (hB w) hQ hΞ
     have hexp : 1 / 2 * N w - δ * N w - Ξ * (Cu * N w + e * N w + δ * N w) = m * N w := by
       rw [hm]; ring
     linarith
@@ -100,7 +100,7 @@ theorem rank_ge_of_pp_comparison_BAS {V H : Type*} [AddCommGroup V] [Module ℝ 
     _ ≤ Module.finrank ℝ (LinearMap.range ((Q : H →ₗ[ℝ] H) ∘ₗ B)) :=
       Submodule.finrank_mono (LinearMap.range_domRestrict_le_range _ _)
 
-theorem ne_zero_of_unit_pp_comparison_BAS {V H : Type*} [AddCommGroup V] [Module ℝ V]
+theorem ne_zero_of_unit_pp_comparison {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (L : Submodule ℝ H) (D0 B : V →ₗ[ℝ] H) (Q : H →L[ℝ] H) {e δ Ξ Cu : ℝ} (w₀ : V)
     (hw₀ : 1 / 2 ≤ ‖L.starProjection (D0 w₀)‖) (hnormal : ‖D0 w₀ - L.starProjection (D0 w₀)‖ < e)
@@ -108,7 +108,7 @@ theorem ne_zero_of_unit_pp_comparison_BAS {V H : Type*} [AddCommGroup V] [Module
     (hQ : ‖Q - L.starProjection‖ ≤ Ξ) (hΞ : 0 ≤ Ξ) (hsmall : δ + Ξ * (Cu + e + δ) < 1 / 2) :
     Q (B w₀) ≠ 0 := by
   intro h0
-  have h := pp_comparison_lower_BASP L D0 B Q w₀ hw₀ hnormal.le hup hB hQ hΞ
+  have h := pp_comparison_lower L D0 B Q w₀ hw₀ hnormal.le hup hB hQ hΞ
   rw [h0, norm_zero] at h
   linarith
 

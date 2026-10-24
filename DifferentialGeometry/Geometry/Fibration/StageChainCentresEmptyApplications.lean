@@ -31,11 +31,11 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem E_eq_globalMap_of_centres_empty_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem E_eq_globalMap_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (h : ∀ st, gafStageCentres P st = ∅) : C.E = cgpGlobalMap P.toLocalChartFamily P.zero := by
-  have h0 := C.stageOut_eq_stageIn_of_centres_empty_BASP (h 0)
-  have h1 := C.stageOut_eq_stageIn_of_centres_empty_BASP (h 1)
-  have h2 := C.stageOut_eq_stageIn_of_centres_empty_BASP (h 2)
+  have h0 := C.stageOut_eq_stageIn_of_centres_empty (h 0)
+  have h1 := C.stageOut_eq_stageIn_of_centres_empty (h 1)
+  have h2 := C.stageOut_eq_stageIn_of_centres_empty (h 2)
   change C.g₁ = cgpGlobalMap P.toLocalChartFamily P.zero at h0
   change C.g₂ = C.g₁ at h1
   change C.E = C.g₂ at h2
@@ -43,26 +43,26 @@ theorem E_eq_globalMap_of_centres_empty_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c c
 
 end Gaf02Chain
 
-attribute [local instance] dihedralTinyMetricSpace_CHI
+attribute [local instance] dihedralTinyMetricSpace
 
-theorem dihedralTiny_active_empty_stages_BASP (Kj : ℕ) :
-    ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase_CHI Kj Ξ Γ S eg c cw),
+theorem dihedralTiny_active_empty_stages (Kj : ℕ) :
+    ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
       (∀ st, ∃ O, C.slot st = Gaf02StageSlot.active O) ∧
-      (∀ st, C.stageOut_BAS st = C.stageIn_BAS st) ∧
+      (∀ st, C.stageOut st = C.stageIn st) ∧
       (∀ st, (C.slot st).zeroSet = ∅) ∧
-      (∀ st, C.markedBase_BAS st = ∅) ∧ (∀ st, C.finalBase_BAS st = ∅) ∧
-      (∀ st, gafStagePlateau_BAS dihedralTinyStdBase_CHI st = ∅) ∧
-      (∀ st, gafStageDomain5_BAS dihedralTinyStdBase_CHI st = ∅) ∧
-      C.E = cgpGlobalMap dihedralTinyStdBase_CHI.toLocalChartFamily
-        dihedralTinyStdBase_CHI.zero := by
-  obtain ⟨Ξ, Γ, S, eg, c, cw, C, hact, -, -⟩ := exists_gaf02Chain_active_CHI Kj
+      (∀ st, C.markedBase st = ∅) ∧ (∀ st, C.finalBase st = ∅) ∧
+      (∀ st, gafStagePlateau dihedralTinyStdBase st = ∅) ∧
+      (∀ st, gafStageDomain5 dihedralTinyStdBase st = ∅) ∧
+      C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily
+        dihedralTinyStdBase.zero := by
+  obtain ⟨Ξ, Γ, S, eg, c, cw, C, hact, -, -⟩ := exists_gaf02Chain_active Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, C, hact,
-    fun st => C.stageOut_eq_stageIn_of_centres_empty_BASP (dihedralTinyStd_stageCentres_CHI st),
-    fun st => C.zeroSet_eq_empty_of_centres_empty_BASP (dihedralTinyStd_stageCentres_CHI st),
-    fun st => C.markedBase_eq_empty_of_centres_empty_BASP (dihedralTinyStd_stageCentres_CHI st),
-    fun st => C.finalBase_eq_empty_of_centres_empty_BASP (dihedralTinyStd_stageCentres_CHI st),
-    fun st => plateau_eq_empty_of_centres_empty_BASP _ (dihedralTinyStd_stageCentres_CHI st),
-    fun st => domain5_eq_empty_of_centres_empty_BASP _ (dihedralTinyStd_stageCentres_CHI st),
-    C.E_eq_globalMap_of_centres_empty_BASP dihedralTinyStd_stageCentres_CHI⟩
+    fun st => C.stageOut_eq_stageIn_of_centres_empty (dihedralTinyStd_stageCentres st),
+    fun st => C.zeroSet_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
+    fun st => C.markedBase_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
+    fun st => C.finalBase_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
+    fun st => plateau_eq_empty_of_centres_empty _ (dihedralTinyStd_stageCentres st),
+    fun st => domain5_eq_empty_of_centres_empty _ (dihedralTinyStd_stageCentres st),
+    C.E_eq_globalMap_of_centres_empty dihedralTinyStd_stageCentres⟩
 
 end DifferentialGeometry.Geometry.Collapse

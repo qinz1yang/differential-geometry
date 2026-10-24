@@ -200,9 +200,9 @@ theorem exists_directManifold_orientedBallChart (e : OrientedBallChart M.toClose
     intro x hx h
     rcases h with h | h
     · exact Set.disjoint_left.mp hc ⟨x, hx, rfl⟩
-        (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
     · exact Set.disjoint_left.mp hd ⟨x, hx, rfl⟩
-        (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
   obtain ⟨e₀, he₀⟩ := s.exists_orientedBallChart_core e havoid
   let F := s.directBandOrientedDiffeomorph
   refine ⟨e₀.map F.symm, ?_⟩

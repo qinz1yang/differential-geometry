@@ -20,12 +20,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem dist_toLp_fst_FDC1 (x : WithLp 2 (ℝ × ℝ)) :
+theorem dist_toLp_fst (x : WithLp 2 (ℝ × ℝ)) :
     dist x (WithLp.toLp 2 (x.fst, (0 : ℝ))) = |x.snd| := by
   rw [WithLp.prod_dist_eq_of_L2]
   simp [Real.sqrt_sq_eq_abs]
 
-theorem dist_toLp_zero_FDC1 (t : ℝ) :
+theorem dist_toLp_zero (t : ℝ) :
     dist (WithLp.toLp 2 (t, (0 : ℝ))) (0 : WithLp 2 (ℝ × ℝ)) = |t| := by
   rw [WithLp.prod_dist_eq_of_L2]
   simp [Real.sqrt_sq_eq_abs]
@@ -38,7 +38,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-theorem LocalChartFamilyE.exists_edge_border_chart_FDC1
+theorem LocalChartFamilyE.exists_edge_border_chart
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.edge.centres) :
     ∃ Q : X → WithLp 2 (ℝ × ℝ), Q j = 0 ∧ (∀ x, 0 ≤ (Q x).snd) ∧
@@ -95,7 +95,7 @@ theorem LocalChartFamilyE.exists_edge_border_chart_FDC1
     simp only [hj, ↓reduceDIte]
     exact hv
 
-theorem fdc01_border_witness_FDC1
+theorem border_witness
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) {i : X} (hi : i ∈ L.edge.centres) {q : X}
@@ -105,7 +105,7 @@ theorem fdc01_border_witness_FDC1
       dist q' i < 41 / 10 * Δ * ρ i ∧ dist q q' < 42 / 10 * Δ * ρ i ∧
       |L.edge.coord i q' - L.edge.coord i q| < Δ / 100 ∧
       L.edge.smoothing q' / ρ q' < Δ / 100 := by
-  obtain ⟨Q, hQ0, hQnn, hQd, hQlow, hQcov, hQval⟩ := L.exists_edge_border_chart_FDC1 hΔ hi
+  obtain ⟨Q, hQ0, hQnn, hQd, hQlow, hQcov, hQval⟩ := L.exists_edge_border_chart hΔ hi
   set A : Set X := closure
     {y : X | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'} with hA
   have hr := hρ i
@@ -116,7 +116,7 @@ theorem fdc01_border_witness_FDC1
   have hD : 0 < Δ * ρ i := mul_pos hΔ hr
   have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hμ, hΔ]
   have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hτ, hΔ]
-  have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hq
+  have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball hr hq
   have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
   have hτ0 : 0 ≤ τ * Δ := by
     have h := hQd i i hii hii
@@ -133,7 +133,7 @@ theorem fdc01_border_witness_FDC1
     have h1 := (abs_le.mp (hQd a i (by linarith only [haB, hΔ]) hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
-    rw [dist_toLp_zero_FDC1] at h2
+    rw [dist_toLp_zero] at h2
     linarith only [h1, h2, hat]
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
@@ -208,7 +208,7 @@ theorem fdc01_border_witness_FDC1
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
     have h3 := dist_triangle (WithLp.toLp 2 (t, (0 : ℝ))) (Q a) (Q q')
     have h4 : dist (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) = (Q q).snd := by
-      rw [htdef, dist_toLp_fst_FDC1, abs_of_nonneg (hQnn q)]
+      rw [htdef, dist_toLp_fst, abs_of_nonneg (hQnn q)]
     have h5 := (abs_le.mp (hQd a q' (by linarith only [haB, hΔ]) (by linarith only [hq'i, hΔ]))).2
     rw [dist_comm a q'] at h5
     rw [dist_comm] at hat

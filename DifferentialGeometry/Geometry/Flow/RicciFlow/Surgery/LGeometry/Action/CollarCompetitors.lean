@@ -1,5 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
+import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
+import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
 
 set_option autoImplicit false
 
@@ -34,20 +36,44 @@ theorem exists_three_piece_stage_curve
         H.stageRegularizedAction j T alpha a b +
         H.stageRegularizedAction j T beta b c + H.stageRegularizedAction j T gamma c d := by
   classical
-  let eta : ℝ → (H.stage j).Carrier := (Iic b).piecewise alpha beta
-  obtain ⟨hetaAC, hetaInt, hetaLeft, hetaRight, hetaAction⟩ :=
-    H.stageRegularizedAction_piecewise_Iic j T hab hbc alpha beta ha hb hia hib habc
-  let delta : ℝ → (H.stage j).Carrier := (Iic c).piecewise eta gamma
-  obtain ⟨hdeltaAC, hdeltaInt, hdeltaLeft, hdeltaRight, hdeltaAction⟩ :=
-    H.stageRegularizedAction_piecewise_Iic j T (hab.trans hbc) hcd eta gamma
-      hetaAC hc hetaInt hic ((hetaRight ⟨hbc, le_rfl⟩).trans hbcd)
-  refine ⟨delta, hdeltaAC, hdeltaInt, ?_, ?_, hdeltaRight, ?_⟩
-  · intro r hr
-    exact (hdeltaLeft ⟨hr.1, hr.2.trans hbc⟩).trans (hetaLeft hr)
-  · intro r hr
-    exact (hdeltaLeft ⟨hab.trans hr.1, hr.2⟩).trans (hetaRight hr)
-  · exact hdeltaAction.trans (congrArg
-      (fun A => A + H.stageRegularizedAction j T gamma c d) hetaAction)
+  let L : ℝ → (ℝ → (H.stage j).Carrier) → ℝ :=
+    fun t gamma => H.stageRegularizedLagrangian j T gamma t
+  have hL : ∀ t, ∀ f g : ℝ → (H.stage j).Carrier, f =ᶠ[𝓝 t] g → L t f = L t g := by
+    intro t f g hfg
+    have hder := hfg.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
+    have hval := hfg.self_of_nhds
+    unfold L stageRegularizedLagrangian lVelocity
+    rw [hder, hval]
+    rfl
+  let a4 : Fin 4 → ℝ := ![a, b, c, d]
+  let γs : Fin 3 → ℝ → (H.stage j).Carrier := ![alpha, beta, gamma]
+  have ha4 : Monotone a4 := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [a4] <;> linarith
+  have hγ : ∀ i : Fin 3,
+      Manifold.absolutelyContinuousOnInterval ThreeModel (γs i) (a4 i.castSucc) (a4 i.succ) := by
+    intro i
+    fin_cases i <;> simp [a4, γs, ha, hb, hc]
+  have hjoin : ∀ i j : Fin 3, j.val = i.val + 1 →
+      γs i (a4 i.succ) = γs j (a4 j.castSucc) := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [a4, γs]
+  have hint : ∀ i : Fin 3,
+      IntervalIntegrable (fun t => L t (γs i)) volume (a4 i.castSucc) (a4 i.succ) := by
+    intro i
+    fin_cases i
+    · simpa [L, a4, γs] using hia
+    · simpa [L, a4, γs] using hib
+    · simpa [L, a4, γs] using hic
+  obtain ⟨delta, hAC, hInt, hEq, hSum⟩ :=
+    Manifold.exists_absolutelyContinuousOnInterval_piecewise_of_monotone
+      (I := ThreeModel) (M := (H.stage j).Carrier) (a := a4) ha4 L hL (alpha a) γs hγ hjoin hint
+  refine ⟨delta, hAC, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa [L, a4] using hInt
+  · simpa [a4, γs] using hEq 0
+  · simpa [a4, γs] using hEq 1
+  · simpa [a4, γs] using hEq 2
+  · simpa [L, a4, γs, stageRegularizedAction, Fin.sum_univ_three] using hSum
 
 theorem sum_stage_parts_eq_endpoints_add_events
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -59,98 +85,127 @@ theorem sum_stage_parts_eq_endpoints_add_events
           L ⟨i.val.castSucc, i.property.1, i.val.castSucc_le_succ.trans i.property.2⟩)) +
       R ⟨first, le_rfl, hle⟩ := by
   classical
-  let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩
-  let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
+  let N := last.val - first.val
+  have hN : N = last.val - first.val := rfl
+  let toFin (j : H.StageInterval first last) : Fin (N + 1) :=
+    ⟨j.val.val - first.val, by
+      have hj : j.val.val ≤ last.val := j.property.2
+      omega⟩
+  let ofFin (k : Fin (N + 1)) : H.StageInterval first last := by
+    have hle : first.val + k.val ≤ last.val := by
+      have hk := k.isLt
+      omega
+    have hlt : first.val + k.val < H.eventCount + 1 := by
+      have hk := k.isLt
+      have hl := last.isLt
+      omega
+    refine ⟨⟨first.val + k.val, hlt⟩, ?_⟩
+    constructor
+    · exact Fin.le_iff_val_le_val.mpr (Nat.le_add_right _ _)
+    · exact Fin.le_iff_val_le_val.mpr hle
+  have hof_to (j : H.StageInterval first last) : ofFin (toFin j) = j := by
+    apply Subtype.ext
+    apply Fin.ext
+    change first.val + (j.val.val - first.val) = j.val.val
+    omega
+  have hto_of (k : Fin (N + 1)) : toFin (ofFin k) = k := by
+    apply Fin.ext
+    change first.val + k.val - first.val = k.val
+    omega
+  let e : H.StageInterval first last ≃ Fin (N + 1) :=
+    { toFun := toFin
+      invFun := ofFin
+      left_inv := hof_to
+      right_inv := hto_of }
   let E := {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last}
-  let eo : {j : H.StageInterval first last // j ≠ jl} ≃ E :=
-    { toFun := fun j =>
-        ⟨⟨j.val.val.val, by
-          have hj := j.val.property.2
-          have hn : j.val.val ≠ last := fun he => j.property (Subtype.ext he)
-          have hl := last.isLt
-          omega⟩, j.val.property.1, by
-            have hj := j.val.property.2
-            have hn : j.val.val ≠ last := fun he => j.property (Subtype.ext he)
-            change j.val.val.val + 1 ≤ last.val
-            have hneq : j.val.val.val ≠ last.val := fun he => hn (Fin.ext he)
-            omega⟩
-      invFun := fun i => ⟨⟨i.val.castSucc, i.property.1,
-        i.val.castSucc_le_succ.trans i.property.2⟩, by
-          intro he
-          have hv := congrArg (fun j : H.StageInterval first last => j.val.val) he
-          have hi := i.property.2
-          change i.val.val + 1 ≤ last.val at hi
-          change i.val.val = last.val at hv
-          omega⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  let en : {j : H.StageInterval first last // j ≠ jf} ≃ E :=
-    { toFun := fun j =>
-        ⟨⟨j.val.val.val - 1, by
-          have hj := j.val.val.isLt
-          have hf := j.val.property.1
-          have hn : first.val ≠ j.val.val.val := by
-            intro he
-            exact j.property (Subtype.ext (Fin.ext he.symm))
-          omega⟩, by
-            have hj := j.val.property.1
-            have hn : first.val ≠ j.val.val.val := by
-              intro he
-              exact j.property (Subtype.ext (Fin.ext he.symm))
-            change first.val ≤ j.val.val.val - 1
-            omega, by
-            have hj := j.val.property.2
-            change j.val.val.val - 1 + 1 ≤ last.val
-            have hpos : 0 < j.val.val.val := by
-              have hjf := j.val.property.1
-              have hn : first.val ≠ j.val.val.val := by
-                intro he
-                exact j.property (Subtype.ext (Fin.ext he.symm))
-              omega
-            omega⟩
-      invFun := fun i => ⟨⟨i.val.succ,
-        i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩, by
-          intro he
-          have hv := congrArg (fun j : H.StageInterval first last => j.val.val) he
-          have hi := i.property.1
-          change first.val ≤ i.val.val at hi
-          change i.val.val + 1 = first.val at hv
-          omega⟩
-      left_inv := fun j => by
-        apply Subtype.ext
-        apply Subtype.ext
-        apply Fin.ext
-        change j.val.val.val - 1 + 1 = j.val.val.val
-        have hjf := j.val.property.1
-        have hn : first.val ≠ j.val.val.val := by
-          intro he
-          exact j.property (Subtype.ext (Fin.ext he.symm))
-        omega
-      right_inv := fun i => by
-        apply Subtype.ext
-        apply Fin.ext
-        change i.val.val + 1 - 1 = i.val.val
-        omega }
-  have hL := Fintype.sum_equiv eo (fun j => L j.val)
-    (fun i => L ⟨i.val.castSucc, i.property.1, i.val.castSucc_le_succ.trans i.property.2⟩)
-    (fun _ => rfl)
-  have hR := Fintype.sum_equiv en (fun j => R j.val)
-    (fun i => R ⟨i.val.succ, i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩)
-    (fun j => by
-      congr 1
-      apply Subtype.ext
-      apply Fin.ext
-      change j.val.val.val = j.val.val.val - 1 + 1
-      have hjf := j.val.property.1
-      have hn : first.val ≠ j.val.val.val := by
-        intro he
-        exact j.property (Subtype.ext (Fin.ext he.symm))
-      omega)
-  simp only [Finset.sum_add_distrib]
-  rw [Fintype.sum_eq_add_sum_subtype_ne L jl, hL,
-    Fintype.sum_eq_add_sum_subtype_ne R jf, hR]
-  ring
-
+  let toFinE (i : E) : Fin N :=
+    ⟨i.val.val - first.val, by
+      have hi1 : first.val ≤ i.val.val := i.property.1
+      have hi2 : i.val.val + 1 ≤ last.val := i.property.2
+      omega⟩
+  let ofFinE (k : Fin N) : E := by
+    have hle : first.val + k.val ≤ last.val := by
+      have hk := k.isLt
+      omega
+    have hlt : first.val + k.val < H.eventCount := by
+      have hk := k.isLt
+      have hl := last.isLt
+      omega
+    have hltLast : first.val + k.val < last.val := by
+      have hk := k.isLt
+      omega
+    refine ⟨⟨first.val + k.val, hlt⟩, ?_⟩
+    constructor
+    · exact Fin.le_iff_val_le_val.mpr
+        (by simpa only [Fin.val_castSucc] using Nat.le_add_right first.val k.val)
+    · exact Fin.le_iff_val_le_val.mpr
+        (by simpa only [Fin.val_succ] using Nat.succ_le_of_lt hltLast)
+  have hof_toE (i : E) : ofFinE (toFinE i) = i := by
+    apply Subtype.ext
+    apply Fin.ext
+    change first.val + (i.val.val - first.val) = i.val.val
+    have hi1 : first.val ≤ i.val.val := i.property.1
+    omega
+  have hto_ofE (k : Fin N) : toFinE (ofFinE k) = k := by
+    apply Fin.ext
+    change first.val + k.val - first.val = k.val
+    omega
+  let eE : E ≃ Fin N :=
+    { toFun := toFinE
+      invFun := ofFinE
+      left_inv := hof_toE
+      right_inv := hto_ofE }
+  let L' : Fin (N + 1) → ℝ := fun k => L (ofFin k)
+  let M' : Fin (N + 1) → ℝ := fun k => M (ofFin k)
+  let R' : Fin (N + 1) → ℝ := fun k => R (ofFin k)
+  have hmain := FiniteChain.sum_fin_add_add_eq_endpoints_add_adjacent L' M' R'
+  have hsum : (∑ j : H.StageInterval first last, (L j + M j + R j)) =
+      ∑ k : Fin (N + 1), (L' k + M' k + R' k) := by
+    exact Fintype.sum_equiv e (fun j => L j + M j + R j)
+      (fun k => L' k + M' k + R' k) (fun j => by
+        change L j + M j + R j =
+          L (ofFin (toFin j)) + M (ofFin (toFin j)) + R (ofFin (toFin j))
+        rw [hof_to j])
+  have hM : (∑ j : H.StageInterval first last, M j) = ∑ k : Fin (N + 1), M' k := by
+    exact Fintype.sum_equiv e M M' (fun j => by
+      change M j = M (ofFin (toFin j))
+      rw [hof_to j])
+  have hAdj : (∑ i : E,
+      (R ⟨i.val.succ, i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩ +
+        L ⟨i.val.castSucc, i.property.1, i.val.castSucc_le_succ.trans i.property.2⟩)) =
+      ∑ k : Fin N, (R' k.succ + L' k.castSucc) := by
+    exact Fintype.sum_equiv eE
+      (fun i : E =>
+        R ⟨i.val.succ, i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩ +
+          L ⟨i.val.castSucc, i.property.1, i.val.castSucc_le_succ.trans i.property.2⟩)
+      (fun k : Fin N => R' k.succ + L' k.castSucc) (fun i => by
+        change R ⟨i.val.succ, i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩ +
+            L ⟨i.val.castSucc, i.property.1, i.val.castSucc_le_succ.trans i.property.2⟩ =
+          R' (toFinE i).succ + L' (toFinE i).castSucc
+        simp only [R', L', ofFin, toFinE]
+        congr 2
+        · apply Subtype.ext
+          apply Fin.ext
+          simp only [Fin.val_succ]
+          have hi1 : first.val ≤ i.val.val := i.property.1
+          omega
+        · apply Subtype.ext
+          apply Fin.ext
+          simp only [Fin.val_castSucc]
+          have hi1 : first.val ≤ i.val.val := i.property.1
+          omega)
+  rw [hsum, hmain]
+  have hLlast : L' (Fin.last N) = L ⟨last, hle, le_rfl⟩ := by
+    simp only [L']
+    congr 1
+    apply Subtype.ext
+    apply Fin.ext
+    change first.val + N = last.val
+    omega
+  have hRfirst : R' 0 = R ⟨first, le_rfl, hle⟩ := by
+    simp only [R']
+    congr 1
+  rw [hLlast, hRfirst, ← hM, ← hAdj]
 theorem exists_stage_family_of_collar_pieces
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)

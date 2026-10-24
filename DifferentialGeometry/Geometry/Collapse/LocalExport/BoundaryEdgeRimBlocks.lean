@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 
 set_option autoImplicit false
 
@@ -21,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -30,11 +31,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem planeAxis_zero_BAUGD (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
-  rw [planeAxis_apply]
-  simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul, mul_one]
-
-theorem abs_proj_blockVector_le_BAUGD {κ : Type*} [Fintype κ] (t : κ)
+theorem abs_proj_blockVector_le {κ : Type*} [Fintype κ] (t : κ)
     (y : BlockSpace (fun _ : κ => ℝ²)) :
     |EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)| ≤ ‖y‖ := by
   have h1 : ‖EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)‖ ≤
@@ -62,168 +59,168 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem edgeCutoff_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤)
+theorem edgeCutoff_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) (q : W.pieceInterior ⊤)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
-    (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
-    S.edgeCutoffW_BAUGP2 j q.val = 1 := by
+    (hη : |S.edgeEta j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
+    S.edgeCutoffW j q.val = 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hmem : q.val ∈ S.edgeDomW_BAUGP2 j := ⟨q, mem_ball.mpr hd, rfl⟩
-  have hη' : ‖S.edgeCoordW_BAUGP2 j q.val‖ < 8 * Δ := by
-    rw [S.norm_edgeCoordW_val_BAUGP2]
+  have hmem : q.val ∈ S.edgeDomW j := ⟨q, mem_ball.mpr hd, rfl⟩
+  have hη' : ‖S.edgeCoordW j q.val‖ < 8 * Δ := by
+    rw [S.norm_edgeCoordW_val]
     exact hη
-  rw [S.edgeCutoffW_identity_BAUGP2 hΔ j q.val hmem hη', S.edgeHeightW_val_BAUGP2]
+  rw [S.edgeCutoffW_identity hΔ j q.val hmem hη', S.edgeHeightW_val]
   have h0 : cfsRamp lc87EdgeTransition 8 9 (S.edgeHeightRaw q / Δ) = 0 := by
     refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
     rw [div_le_iff₀ hΔ]
     exact ht
   rw [h0, sub_zero]
 
-theorem edgeBMarker_eq_one_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤)
+theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) (q : W.pieceInterior ⊤)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
-    (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht3 : 3 / 10 * Δ ≤ S.edgeHeightRaw q)
+    (hη : |S.edgeEta j.1 q| < 8 * Δ) (ht3 : 3 / 10 * Δ ≤ S.edgeHeightRaw q)
     (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
     (letI := inducedMetricSpace S.completion.metric
      letI := S.completion.complete
-     S.family.edgeBMarker_BAUGA q) = 1 := by
+     S.family.edgeBMarker q) = 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hζ := S.edgeCutoff_eq_one_BAUGD hΔ j q hd hη ht
-  rw [S.edgeCutoffW_val_BAUGP2] at hζ
-  have hsum : 1 ≤ S.family.edgeBSum_BAUGA q := by
-    unfold LocalPacketsOnB.edgeBSum_BAUGA
+  have hζ := S.edgeCutoff_eq_one hΔ j q hd hη ht
+  rw [S.edgeCutoffW_val] at hζ
+  have hsum : 1 ≤ S.family.edgeBSum q := by
+    unfold LocalPacketsOnB.edgeBSum
     have h := Finset.single_le_sum
-      (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff_BAUGA i.1 q)
-      (fun i _ => (S.family.edgeB.cutoff_mem_Icc_BAUGA hΔ i.1 q).1) (Finset.mem_univ j)
+      (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff i.1 q)
+      (fun i _ => (S.family.edgeB.cutoff_mem_Icc hΔ i.1 q).1) (Finset.mem_univ j)
     rw [hζ] at h
     exact h
-  have h3 : 3 / 10 ≤ S.family.edgeBHeight_BAUGA q / Δ := by
+  have h3 : 3 / 10 ≤ S.family.edgeBHeight q / Δ := by
     rw [le_div_iff₀ hΔ]
     exact ht3
-  have hH : cgpEdgeH (S.family.edgeBHeight_BAUGA q / Δ) = 1 := by
+  have hH : cgpEdgeH (S.family.edgeBHeight q / Δ) = 1 := by
     rw [cgpEdgeH_eq_of_le h3]
-    have h0 : cfsRamp lc87EdgeTransition 8 9 (S.family.edgeBHeight_BAUGA q / Δ) = 0 := by
+    have h0 : cfsRamp lc87EdgeTransition 8 9 (S.family.edgeBHeight q / Δ) = 0 := by
       refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
       rw [div_le_iff₀ hΔ]
       exact ht
     rw [h0, sub_zero]
-  unfold LocalPacketsOnB.edgeBMarker_BAUGA
+  unfold LocalPacketsOnB.edgeBMarker
   rw [hH, one_mul]
   exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
 
-theorem heightCoord_boundaryOriginalMap_BAUGD (q : W.pieceInterior ⊤) :
-    S.heightCoord_BIF (S.boundaryOriginalMap q.val) =
+theorem heightCoord_boundaryOriginalMap (q : W.pieceInterior ⊤) :
+    S.heightCoord (S.boundaryOriginalMap q.val) =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
-       S.family.edgeBMarker_BAUGA q * S.family.edgeB.smoothing q) := by
+       S.family.edgeBMarker q * S.family.edgeB.smoothing q) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hE := S.boundaryOriginalMap_edgePrime_formula q
   have hrq := S.rho_pos q.val
-  unfold heightCoord_BIF
+  unfold heightCoord
   simp only [blockVectorCLM_apply, hE]
-  change ((S.rho q.val * S.family.edgeBMarker_BAUGA q) • planeAxis (S.family.edgeBHeight_BAUGA q))
+  change ((S.rho q.val * S.family.edgeBMarker q) • planeAxis (S.family.edgeBHeight q))
     0 = _
   rw [planeAxis_apply]
-  unfold LocalPacketsOnB.edgeBHeight_BAUGA
+  unfold LocalPacketsOnB.edgeBHeight
   simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul, mul_one]
   field_simp
 
-def edgeRatio_BAUGD (j : S.EdgeIdx_BAUGD) :
-    BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  (S.rho j.1)⁻¹ • (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.edgeVector_BAUGD j)
+def edgeRatio (j : S.EdgeIdx) :
+    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+  (S.rho j.1)⁻¹ • (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.edgeVector j)
 
-theorem abs_proj_edgeVector_le_BAUGD (j : S.EdgeIdx_BAUGD)
-    (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    |EuclideanSpace.proj (0 : Fin 2) (S.edgeVector_BAUGD j z)| ≤ ‖z‖ := by
-  have h := abs_proj_blockVector_le_BAUGD
-    (κ := S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count) (Sum.inl (.inr (.inr (.inl j)))) z
-  unfold edgeVector_BAUGD
+theorem abs_proj_edgeVector_le (j : S.EdgeIdx)
+    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    |EuclideanSpace.proj (0 : Fin 2) (S.edgeVector j z)| ≤ ‖z‖ := by
+  have h := DifferentialGeometry.Geometry.Collapse.abs_proj_blockVector_le
+    (κ := S.IntTag ⊕ Fin S.packet.cusp.count) (Sum.inl (.inr (.inr (.inl j)))) z
+  unfold edgeVector
   exact h
 
-theorem abs_edgeRatio_le_BAUGD (j : S.EdgeIdx_BAUGD)
-    (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    |S.edgeRatio_BAUGD j z| ≤ ‖z‖ / S.rho j.1 := by
+theorem abs_edgeRatio_le (j : S.EdgeIdx)
+    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    |S.edgeRatio j z| ≤ ‖z‖ / S.rho j.1 := by
   have hr := S.rho_pos j.1
-  unfold edgeRatio_BAUGD
+  unfold edgeRatio
   simp only [smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
   rw [abs_mul, abs_of_pos (inv_pos.mpr hr), ← div_eq_inv_mul, div_le_div_iff_of_pos_right hr]
-  exact S.abs_proj_edgeVector_le_BAUGD j z
+  exact S.abs_proj_edgeVector_le j z
 
-theorem edgeRatio_boundaryOriginalMap_BAUGD (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤) :
-    S.edgeRatio_BAUGD j (S.boundaryOriginalMap q.val) =
+theorem edgeRatio_boundaryOriginalMap (j : S.EdgeIdx) (q : W.pieceInterior ⊤) :
+    S.edgeRatio j (S.boundaryOriginalMap q.val) =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
-       S.edgeCutoffW_BAUGP2 j q.val * S.family.edgeB.coord_BAUGA j.1 q) := by
+       S.edgeCutoffW j q.val * S.family.edgeB.coord j.1 q) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hr := S.rho_pos j.1
-  have h := (S.edgeBlock_boundaryOriginalMap_BAUGP2 j q.val).1
-  rw [S.edgeCoordW_val_BAUGP2] at h
-  unfold edgeRatio_BAUGD
+  have h := (S.edgeBlock_boundaryOriginalMap j q.val).1
+  rw [S.edgeCoordW_val] at h
+  unfold edgeRatio
   simp only [smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
-  change (S.rho j.1)⁻¹ * (S.edgeVector_BAUGD j (S.boundaryOriginalMap q.val)) 0 = _
+  change (S.rho j.1)⁻¹ * (S.edgeVector j (S.boundaryOriginalMap q.val)) 0 = _
   rw [h]
-  simp only [PiLp.smul_apply, planeAxis_zero_BAUGD, smul_eq_mul]
+  simp only [PiLp.smul_apply, DifferentialGeometry.Geometry.Collapse.planeAxis_apply_zero, smul_eq_mul]
   field_simp
 
-def edgeSmoothing_BAUGD : W.pieceInterior ⊤ → ℝ :=
+def edgeSmoothing : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   S.family.edgeB.smoothing
 
-theorem edgeHeightRaw_eq_BAUGD (z : W.pieceInterior ⊤) :
-    S.edgeHeightRaw z = S.edgeSmoothing_BAUGD z / S.rho z.val :=
+theorem edgeHeightRaw_eq (z : W.pieceInterior ⊤) :
+    S.edgeHeightRaw z = S.edgeSmoothing z / S.rho z.val :=
   rfl
 
-theorem heightCoord_boundaryOriginalMap_le_BAUGD (q : W.pieceInterior ⊤) :
-    S.heightCoord_BIF (S.boundaryOriginalMap q.val) ≤ S.edgeSmoothing_BAUGD q := by
+theorem heightCoord_boundaryOriginalMap_le (q : W.pieceInterior ⊤) :
+    S.heightCoord (S.boundaryOriginalMap q.val) ≤ S.edgeSmoothing q := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  rw [S.heightCoord_boundaryOriginalMap_BAUGD]
-  have h1 := (S.family.edgeBMarker_mem_Icc_BAUGA q).2
+  rw [S.heightCoord_boundaryOriginalMap]
+  have h1 := (S.family.edgeBMarker_mem_Icc q).2
   have h2 := S.family.edgeB.smoothing_nonneg q
   exact mul_le_of_le_one_left h2 h1
 
-def edgeRegion_BAUGD (j : S.EdgeIdx_BAUGD) : Set (W.pieceInterior ⊤) :=
+def edgeRegion (j : S.EdgeIdx) : Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
-  {z | z ∈ ball j.1 (100 * Δ * S.rho j.1) ∧ |S.edgeEta_BIF j.1 z| < 8 * Δ ∧
+  {z | z ∈ ball j.1 (100 * Δ * S.rho j.1) ∧ |S.edgeEta j.1 z| < 8 * Δ ∧
     3 / 10 * Δ < S.edgeHeightRaw z ∧ S.edgeHeightRaw z < 8 * Δ}
 
-theorem isOpen_edgeRegion_BAUGD (j : S.EdgeIdx_BAUGD) : IsOpen (S.edgeRegion_BAUGD j) := by
+theorem isOpen_edgeRegion (j : S.EdgeIdx) : IsOpen (S.edgeRegion j) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hη : IsOpen (ball j.1 (100 * Δ * S.rho j.1) ∩
-      S.family.edgeB.coord_BAUGA j.1 ⁻¹' Ioo (-(8 * Δ)) (8 * Δ)) :=
-    (S.family.edgeB.contMDiffOn_coord_BAUGA hj).continuousOn.isOpen_inter_preimage isOpen_ball
+      S.family.edgeB.coord j.1 ⁻¹' Ioo (-(8 * Δ)) (8 * Δ)) :=
+    (S.family.edgeB.contMDiffOn_coord hj).continuousOn.isOpen_inter_preimage isOpen_ball
       isOpen_Ioo
   have ht : IsOpen (S.edgeHeightRaw ⁻¹' Ioo (3 / 10 * Δ) (8 * Δ)) :=
-    isOpen_Ioo.preimage S.family.continuous_edgeBHeight_BAUGA
+    isOpen_Ioo.preimage S.family.continuous_edgeBHeight
   convert hη.inter ht using 1
   ext z
-  simp only [edgeRegion_BAUGD, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt,
-    S.edgeEta_eq_coord_BAUGP2 j z]
+  simp only [edgeRegion, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt,
+    S.edgeEta_eq_coord j z]
   tauto
 
-theorem heightCoord_boundaryOriginalMap_eq_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
-    {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion_BAUGD j) :
-    S.heightCoord_BIF (S.boundaryOriginalMap z.val) = S.edgeSmoothing_BAUGD z := by
+theorem heightCoord_boundaryOriginalMap_eq (hΔ : 0 < Δ) (j : S.EdgeIdx)
+    {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion j) :
+    S.heightCoord (S.boundaryOriginalMap z.val) = S.edgeSmoothing z := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   obtain ⟨hd, hη, h3, h8⟩ := hz
-  have hm := S.edgeBMarker_eq_one_BAUGD hΔ j z (mem_ball.mp hd) hη h3.le h8.le
-  rw [S.heightCoord_boundaryOriginalMap_BAUGD, hm, one_mul]
+  have hm := S.edgeBMarker_eq_one hΔ j z (mem_ball.mp hd) hη h3.le h8.le
+  rw [S.heightCoord_boundaryOriginalMap, hm, one_mul]
   rfl
 
-theorem edgeRatio_boundaryOriginalMap_eq_BAUGD (hΔ : 0 < Δ) (j : S.EdgeIdx_BAUGD)
-    {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion_BAUGD j) :
-    S.edgeRatio_BAUGD j (S.boundaryOriginalMap z.val) = S.edgeEta_BIF j.1 z := by
+theorem edgeRatio_boundaryOriginalMap_eq (hΔ : 0 < Δ) (j : S.EdgeIdx)
+    {z : W.pieceInterior ⊤} (hz : z ∈ S.edgeRegion j) :
+    S.edgeRatio j (S.boundaryOriginalMap z.val) = S.edgeEta j.1 z := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   obtain ⟨hd, hη, h3, h8⟩ := hz
-  have hζ := S.edgeCutoff_eq_one_BAUGD hΔ j z (mem_ball.mp hd) hη h8.le
-  rw [S.edgeRatio_boundaryOriginalMap_BAUGD, hζ, one_mul, S.edgeEta_eq_coord_BAUGP2 j z]
+  have hζ := S.edgeCutoff_eq_one hΔ j z (mem_ball.mp hd) hη h8.le
+  rw [S.edgeRatio_boundaryOriginalMap, hζ, one_mul, S.edgeEta_eq_coord j z]
 
 end BoundarySupplyCore
 

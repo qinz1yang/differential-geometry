@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.X81Sol
+namespace DifferentialGeometry.Analysis
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
@@ -103,4 +103,4 @@ theorem orthogonalBlocks_tsupport_active_derivative_modulus {f : ∀ i, E → F 
   · intro x hx i hi
     exact fderiv_of_notMem_tsupport ℝ (fun h => hinactive x hx i hi (tsupport_fderiv_subset ℝ h))
 
-end DifferentialGeometry.Analysis.X81Sol
+end DifferentialGeometry.Analysis

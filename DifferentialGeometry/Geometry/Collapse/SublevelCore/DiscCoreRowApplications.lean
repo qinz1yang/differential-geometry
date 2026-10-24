@@ -16,7 +16,7 @@ theorem circleLine_disc_cores :
         ∀ T, T₀ ≤ T → K ⊆ interior {x | ‖(e.symm x).2‖ ≤ T} := by
   intro e
   obtain ⟨-, -, -, -, hc, -, -, -, -, hex, -⟩ :=
-    lc45_disc_cores_and_normal_flow_coordinate (IB := 𝓡 1) e (m := 1) (by simp)
+    disc_cores_and_normal_flow_coordinate (IB := 𝓡 1) e (m := 1) (by simp)
   exact ⟨hc, hex⟩
 
 end DifferentialGeometry.Geometry.Collapse

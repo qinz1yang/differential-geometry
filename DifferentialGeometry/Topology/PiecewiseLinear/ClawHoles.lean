@@ -15,30 +15,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 open Classical in
-theorem Section34CutFrame.clawBall_holes
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.clawBall_holes
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    {ea eb ec ed : Section34EdgeIndex 𝒦 𝒦'}
+    {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
     (hea₁ : a ∈ ea.1) (hea₂ : convexHull ℝ (ea.1 : Set Ea) ⊆ segment ℝ a d)
-    (hea : ∀ e : Section34EdgeIndex 𝒦 𝒦', a ∈ e.1 →
+    (hea : ∀ e : EdgeIndex 𝒦 𝒦', a ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ a d → e = ea)
     (heb₁ : b ∈ eb.1) (heb₂ : convexHull ℝ (eb.1 : Set Ea) ⊆ segment ℝ b c)
-    (heb : ∀ e : Section34EdgeIndex 𝒦 𝒦', b ∈ e.1 →
+    (heb : ∀ e : EdgeIndex 𝒦 𝒦', b ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ b c → e = eb)
     (hec₁ : c ∈ ec.1) (hec₂ : convexHull ℝ (ec.1 : Set Ea) ⊆ segment ℝ c a)
-    (hec : ∀ e : Section34EdgeIndex 𝒦 𝒦', c ∈ e.1 →
+    (hec : ∀ e : EdgeIndex 𝒦 𝒦', c ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ c a → e = ec)
     (hed₁ : d ∈ ed.1) (hed₂ : convexHull ℝ (ed.1 : Set Ea) ⊆ segment ℝ d b)
-    (hed : ∀ e : Section34EdgeIndex 𝒦 𝒦', d ∈ e.1 →
+    (hed : ∀ e : EdgeIndex 𝒦 𝒦', d ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ d b → e = ed)
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hVc : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 t →
+    (hVc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
       section34VertexBallImage src f₁ w ⊆ chart.source) :
     (∀ k l : Fin 4, k ≠ l → ![ec, eb, ed, ea] k ≠ ![ec, eb, ed, ea] l) ∧
       section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
@@ -56,16 +56,16 @@ theorem Section34CutFrame.clawBall_holes
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
   have hd : d ∈ t := by rw [htabcd]; simp
-  have hVce : ∀ {e : Section34EdgeIndex 𝒦 𝒦'} {u v : Ea}, u ∈ t → v ∈ t →
+  have hVce : ∀ {e : EdgeIndex 𝒦 𝒦'} {u v : Ea}, u ∈ t → v ∈ t →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v →
-      ∀ w : Section34VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
+      ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
         section34VertexBallImage src f₁ w ⊆ chart.source := by
     intro e u v hu hv he w hw
     apply hVc w
     intro z hz
     exact (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hu)
       (subset_convexHull ℝ _ hv) (he (subset_convexHull ℝ _ (hw hz)))
-  have hseg : ∀ {e : Section34EdgeIndex 𝒦 𝒦'} {u v x : Ea},
+  have hseg : ∀ {e : EdgeIndex 𝒦 𝒦'} {u v x : Ea},
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v → x ∈ e.1 → x ∈ segment ℝ u v :=
     fun he hx => he (subset_convexHull ℝ _ hx)
   have hsymm : ∀ {u v x : Ea}, x ∈ segment ℝ u v → x ∈ segment ℝ v u := fun h => by

@@ -82,13 +82,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem isPathConnected_section34FaceTorus (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : Section34SimplexIndex 𝒦 3) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3) :
     IsPathConnected (section34FaceTorus (section34VertexBallImage src f₁) s) := by
   classical
   obtain ⟨-, -, hmap, hcell, -⟩ := id hcut
@@ -96,9 +96,9 @@ theorem isPathConnected_section34FaceTorus (hh : IsEmbedding (U.domRestrict h))
   have hhU : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hΦ : ContinuousOn (fun z => h (𝒦.map z)) 𝒦.complex.space :=
     hhU.comp 𝒦.continuousOn fun z hz => 𝒦.bijOn.mapsTo hz
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   obtain ⟨a, ha⟩ := 𝒦.complex.nonempty_of_mem_faces s.2.1
   have hpiece : ∀ τ : Finset Ea, τ ⊆ s.1 → τ.Nonempty →
       IsPathConnected ((fun z => h (𝒦.map z)) '' convexHull ℝ (τ : Set Ea)) := by
@@ -158,7 +158,7 @@ theorem isPathConnected_section34FaceTorus (hh : IsEmbedding (U.domRestrict h))
   have hpw : p ∈ (w.1 : Set Ea) := by
     rw [hp]
     exact Finset.mem_coe.mpr (Finset.mem_singleton_self p)
-  have hinc : Section34Incident w.1 s.1 := by
+  have hinc : Incident w.1 s.1 := by
     rw [← hx]
     exact x.2
   have hps : p ∈ convexHull ℝ (s.1 : Set Ea) := hinc hpw
@@ -193,8 +193,8 @@ theorem isPathConnected_section34FaceTorus (hh : IsEmbedding (U.domRestrict h))
 
 omit [FiniteDimensional ℝ Ea] in
 theorem carriesFirstHomologyOnto_image_simplexRim (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : Section34SimplexIndex 𝒦 3) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3) :
     CarriesFirstHomologyOnto (h '' simplexRim 𝒦 s.1)
       (section34FaceTorus (section34VertexBallImage src f₁) s) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hgen, -⟩ := id hgraph
@@ -209,8 +209,8 @@ theorem carriesFirstHomologyOnto_image_simplexRim (hh : IsEmbedding (U.domRestri
 
 open Classical in
 theorem exists_section34FaceTorusAuxiliary (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : Section34SimplexIndex 𝒦 3) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3) :
     ∃ C' : Set M₂, IsCompact C' ∧ Subsingleton (integralSingularHomology 1 C') ∧
       h '' simplexRim 𝒦 s.1 ⊆ C' ∧
       Disjoint (h '' simplexBody 𝒦 s.1)

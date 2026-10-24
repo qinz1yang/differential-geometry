@@ -55,9 +55,9 @@ theorem boundaryInteriorAtlas_flow_matches (g : SmoothRiemannianMetric I M) :
   have hε : 0 < ε := lt_min hr hδ
   have her : ε ≤ r := min_le_left r δ
   have heδ : ε ≤ δ := min_le_right r δ
-  have hsub : Metric.ball (0 : ℝ) ε ⊆ Metric.ball 0 r := Metric.ball_subset_ball her
+  have hsub : Metric.ball (0 : ℝ) ε ⊆ Metric.ball 0 r := _root_.Metric.ball_subset_ball her
   have hflow (s : ℝ) (hs : s ∈ Metric.ball 0 ε) :
-      (seed, s) ∈ k.geodesicFlowDomain := hδsub (Metric.ball_subset_ball heδ hs)
+      (seed, s) ∈ k.geodesicFlowDomain := hδsub (_root_.Metric.ball_subset_ball heδ hs)
   have hηgeo : IsGeodesicOn k η (Metric.ball 0 ε) := by
     intro s hs
     have hi := Bundle.ContMDiffRiemannianMetric.isGeodesicOnWithInitial_geodesicFlow

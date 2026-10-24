@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowBirth
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,11 +12,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-abbrev RecordHyp_C12X : Type (u + 1) :=
+abbrev RecordHyp : Type (u + 1) :=
   ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters},
     (∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) → Prop
 
-def HwinYoungDeep_C12X (Deep : RecordHyp_C12X.{u}) (ε D₀ θ₀ Cu : ℝ) : Prop :=
+def HwinYoungDeep (Deep : RecordHyp.{u}) (ε D₀ θ₀ Cu : ℝ) : Prop :=
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw τw : ℝ),
     0 < Dw → θw < 1 →
     ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
@@ -32,11 +33,11 @@ def HwinYoungDeep_C12X (Deep : RecordHyp_C12X.{u}) (ε D₀ θ₀ Cu : ℝ) : Pr
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
-      H.StronglyCanonicalWhereFull_C12X k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
+      H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
         fun y t => H.CapWindowPoint records k y t Dw θw ∧
           ¬ H.CapWindowPoint records k y t D₀ θ₀ ∧ Gk.flow.scalar t y * (t - H.time k) < τw
 
-def HwinFar_C12X (Deep : RecordHyp_C12X.{u}) (ε θ₀ D₀ CS : ℝ) : Prop :=
+def HwinFar (Deep : RecordHyp.{u}) (ε θ₀ D₀ CS : ℝ) : Prop :=
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0) (Dw θw : ℝ),
     0 < Dw → θw < 1 →
     ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
@@ -54,14 +55,14 @@ def HwinFar_C12X (Deep : RecordHyp_C12X.{u}) (ε θ₀ D₀ CS : ℝ) : Prop :=
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
     ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s → qcan < Gk.flow.scalar t y →
-    ∀ d : H.WindowDatum_C12X records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
+    ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
       t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
-      H.StronglyCanonicalAtFull_C12X k Gk ε ε CS (max CS (Cgrad : ℝ)) y t
+      H.StronglyCanonicalAtFull k Gk ε ε CS (max CS (Cgrad : ℝ)) y t
 
-theorem hwinYoung_of_deep_C12X {Deep : RecordHyp_C12X.{u}}
+theorem hwinYoung_of_deep {Deep : RecordHyp.{u}}
     (hall : ∀ (H : RetainedCoreHistory.{u}) (p : CutoffParameters)
       (records : ∀ i, GeometricCutoffRecord H.toHistory i p), Deep H records)
-    {ε D₀ θ₀ Cu : ℝ} (h : HwinYoungDeep_C12X Deep ε D₀ θ₀ Cu) : HwinYoung_C12X.{u} ε D₀ θ₀ Cu := by
+    {ε D₀ θ₀ Cu : ℝ} (h : HwinYoungDeep Deep ε D₀ θ₀ Cu) : HwinYoung.{u} ε D₀ θ₀ Cu := by
   intro P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
   obtain ⟨Rw, mw, hRw, h⟩ := h P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
   refine ⟨Rw, mw, hRw, fun qcan hqcan => ?_⟩
@@ -75,9 +76,9 @@ namespace RetainedCoreHistory
 variable {H : RetainedCoreHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {ε ε₁ C1 C2 : ℝ} {y : (H.stage k).Carrier} {t : ℝ}
 
-theorem StronglyCanonicalAtFull_C12X.mono_constants_C12X {C1' C2' : ℝ}
-    (h : H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t) (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') :
-    H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1' C2' y t := by
+theorem StronglyCanonicalAtFull.mono_constants {C1' C2' : ℝ}
+    (h : H.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t) (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') :
+    H.StronglyCanonicalAtFull k G ε ε₁ C1' C2' y t := by
   obtain ⟨W, hW, hn⟩ := h
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
@@ -97,11 +98,11 @@ theorem StronglyCanonicalAtFull_C12X.mono_constants_C12X {C1' C2' : ℝ}
 
 end RetainedCoreHistory
 
-theorem exists_birth_far_assembly_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem exists_birth_far {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ θB : ℝ, 0 < θB ∧ θB < 1 ∧ ∃ CB : ℝ, 1 ≤ CB ∧
-    ∀ (Deep : RecordHyp_C12X.{u}) (D₀ CS : ℝ), HwinFar_C12X Deep ε θB D₀ CS →
-      HwinYoungDeep_C12X Deep ε D₀ θB (max CB CS) := by
-  obtain ⟨θB, CB, hθB, hθB1, hCB, hbirth⟩ := RetainedCoreHistory.exists_birth_C12X.{u} hε hε'
+    ∀ (Deep : RecordHyp.{u}) (D₀ CS : ℝ), HwinFar Deep ε θB D₀ CS →
+      HwinYoungDeep Deep ε D₀ θB (max CB CS) := by
+  obtain ⟨θB, CB, hθB, hθB1, hCB, hbirth⟩ := RetainedCoreHistory.exists_birth.{u} hε hε'
   refine ⟨θB, hθB, hθB1, CB, hCB, fun Deep D₀ CS hfar => ?_⟩
   intro P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
   obtain ⟨R1, m1, hR1, hB⟩ := hbirth P₀ g₀ Ctime Cgrad Dw θw hDw hθw
@@ -112,7 +113,7 @@ theorem exists_birth_far_assembly_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   refine ⟨min δ1 δ2, min ρ1 ρ2, min ε1 ε2, lt_min hδ1 hδ2, lt_min hρ1 hρ2, lt_min hε1 hε2, ?_⟩
   rintro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hdeep k s Gk hGk hderiv
     hderG hgrad y t ht hR ⟨hwin, hnc, -⟩
-  obtain ⟨d⟩ := RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum_C12X.mp hwin
+  obtain ⟨d⟩ := RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum.mp hwin
   have hC2 : max CB (Cgrad : ℝ) ≤ max (max CB CS) (Cgrad : ℝ) :=
     max_le_max (le_max_left _ _) le_rfl
   have hC2' : max CS (Cgrad : ℝ) ≤ max (max CB CS) (Cgrad : ℝ) :=
@@ -121,20 +122,20 @@ theorem exists_birth_far_assembly_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   · exact (hB p₀ δbound ρbound (hacc.trans (min_le_left _ _))
       ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hord)
       (hδb.trans (min_le_left _ _)) (hρb.trans (min_le_left _ _)) H hId hΛδ p records hrec
-      k s Gk hGk hderiv hderG y t ht hR d (RetainedCoreHistory.WindowDatum_C12X.late_iff.mp
-        hlate)).mono_constants_C12X (le_max_left _ _) hC2
+      k s Gk hGk hderiv hderG y t ht hR d (RetainedCoreHistory.WindowDatum.late_iff.mp
+        hlate)).mono_constants (le_max_left _ _) hC2
   · exact (hF p₀ δbound ρbound (hacc.trans (min_le_right _ _))
       ((le_max_right _ _).trans hrad) ((le_max_right _ _).trans hord)
       (hδb.trans (min_le_right _ _)) (hρb.trans (min_le_right _ _)) H hId hΛδ p records hrec
-      hdeep k s Gk hGk hderiv hderG hgrad y t ht hR d hfarx hT).mono_constants_C12X
+      hdeep k s Gk hGk hderiv hderG hgrad y t ht hR d hfarx hT).mono_constants
       (le_max_right _ _) hC2'
 
-theorem exists_hwinYoungDeep_of_far_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (Deep : RecordHyp_C12X.{u})
+theorem exists_hwinYoungDeep_of_far {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
+    (Deep : RecordHyp.{u})
     (hfar : ∀ θ₀ : ℝ, 0 < θ₀ → θ₀ < 1 →
-      ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar_C12X Deep ε θ₀ D₀ CS) :
-    ∃ D₀ θ₀ Cu : ℝ, 0 < D₀ ∧ 0 < θ₀ ∧ θ₀ < 1 ∧ 1 ≤ Cu ∧ HwinYoungDeep_C12X Deep ε D₀ θ₀ Cu := by
-  obtain ⟨θB, hθB, hθB1, CB, hCB, hasm⟩ := exists_birth_far_assembly_C12X.{u} hε hε'
+      ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar Deep ε θ₀ D₀ CS) :
+    ∃ D₀ θ₀ Cu : ℝ, 0 < D₀ ∧ 0 < θ₀ ∧ θ₀ < 1 ∧ 1 ≤ Cu ∧ HwinYoungDeep Deep ε D₀ θ₀ Cu := by
+  obtain ⟨θB, hθB, hθB1, CB, hCB, hasm⟩ := exists_birth_far.{u} hε hε'
   obtain ⟨D₀, CS, hD₀, hCS, hF⟩ := hfar θB hθB hθB1
   exact ⟨D₀, θB, max CB CS, hD₀, hθB, hθB1, le_max_of_le_left hCB, hasm Deep D₀ CS hF⟩
 

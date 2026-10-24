@@ -40,11 +40,11 @@ local instance instMetricCS_ZERO
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem SlimCentre.dist_lt_of_abs_coord_le_ZERO {β₁ : ℝ} {j : X}
+theorem SlimCentre.dist_lt_of_abs_coord_le {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))
     (hη : |c.coord x| ≤ 905 * 10 ^ 3 * Δ) : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
   have hr := hρ j
-  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hx
+  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball hr hx
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -61,7 +61,7 @@ theorem SlimCentre.dist_lt_of_abs_coord_le_ZERO {β₁ : ℝ} {j : X}
   change @dist X mX.toDist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j
   linarith
 
-theorem sgpSlimList_ncard_le_ZERO
+theorem sgpSlimList_ncard_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
     ((sgpSlimList L.slim i).ncard : ℝ) ≤ egp02SlimCount := by
@@ -70,7 +70,7 @@ theorem sgpSlimList_ncard_le_ZERO
     intro j hj
     obtain ⟨hjc, hs1, -, -⟩ := sgpSlimList_bounds L hΔ hΛ hLΛ hj
     obtain ⟨-, y, hy1, hy2⟩ := hj
-    have hyj := (fc18_slim_row L hΔ hjc).1 hy1
+    have hyj := (slim_row L hΔ hjc).1 hy1
     rw [mem_closedBall] at hyj
     have hyi : dist y i < 95 / 100 * (1000000 * Δ) * ρ i := hy2
     have hri := hρ i
@@ -91,7 +91,7 @@ theorem sgpSlimList_ncard_le_ZERO
   have hS := Set.ncard_le_ncard hsub (L.slim.finite_centres.inter_of_left _)
   exact (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
 
-theorem sgp01_row
+theorem slim_comparison_list
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X}
@@ -116,14 +116,14 @@ theorem sgp01_row
     ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord q| ≤ 8 * (100000 * Δ) →
       q ∈ ball i (91 / 100 * (10 ^ 6 * Δ) * ρ i) := by
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨huniq, hzero⟩ := sgp01_zero_clauses P hΛ hΔ hLΛ he hT i
+  obtain ⟨huniq, hzero⟩ := zero_clauses P hΛ hΔ hLΛ he hT i
   refine ⟨sgpSlimList_mem_self P.toLocalChartFamily hΔ0 hσs hσs1 hi,
-    sgpSlimList_ncard_le_ZERO P.toLocalChartFamily hΔ0 hΛ hLΛ i,
+    sgpSlimList_ncard_le P.toLocalChartFamily hΔ0 hΛ hLΛ i,
     fun j hj => (sgpSlimList_bounds P.toLocalChartFamily hΔ0 hΛ hLΛ hj).2, huniq,
     fun k hk hmeet => ?_, fun q hq hη => ?_⟩
   · obtain ⟨h1, h2, -⟩ := hzero k hk hmeet
     exact ⟨h1, fun x hx => ⟨(h2 x hx).1, (h2 x hx).2.1⟩⟩
   · rw [mem_ball]
-    exact SlimCentre.dist_lt_of_abs_coord_le_ZERO (P.slim.centre i hi) hq (by linarith)
+    exact SlimCentre.dist_lt_of_abs_coord_le (P.slim.centre i hi) hq (by linarith)
 
 end DifferentialGeometry.Geometry.Collapse

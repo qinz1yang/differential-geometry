@@ -176,7 +176,7 @@ theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemann
     linarith
   have hK : 0 ≤ K := Real.sqrt_nonneg _
   have hpH : p ∈ ball p T := mem_ball_self (by linarith)
-  have hRH : ball p R ⊆ ball p T := ball_subset_ball (by linarith)
+  have hRH : ball p R ⊆ ball p T := _root_.Metric.ball_subset_ball (by linarith)
   have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
     rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   refine norm_coordinate_value_sub_le_of_long_tests u z η hR hδ hs hH hup hzp hdist hcover ?_

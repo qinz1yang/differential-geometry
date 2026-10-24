@@ -143,7 +143,7 @@ theorem core_sphere_mem_closedBall (j : Fin 2) (z : Metric.sphere (0 : Euclidean
     X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z, halfSpaceOneLift h)) ∈
       X.shellChart j '' Metric.closedBall 0 2 := by
   rcases X.core_sphere_mem_shellChart j z h0 h1 with ⟨-, ⟨y, hy, he⟩⟩ | ⟨hge, he⟩
-  · exact ⟨y, Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall
+  · exact ⟨y, Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall
       (by norm_num)) hy, he⟩
   · have hμ := X.shellSlope_pos j
     have hr1 : 1 ≤ 1 + (h - X.shellBase j) / X.shellSlope j := by
@@ -228,7 +228,7 @@ theorem shellChart_mem_image_ball_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3
   constructor
   · rintro ⟨y', hy', he⟩
     rw [← X.shellChart_injOn j (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall hr) hy') hy he]
+      (_root_.Metric.closedBall_subset_closedBall hr) hy') hy he]
     exact mem_ball_zero_iff.mp hy'
   · intro h
     exact ⟨y, mem_ball_zero_iff.mpr h, rfl⟩
@@ -238,7 +238,7 @@ theorem shellChart_mem_image_closedBall_iff (j : Fin 2) {y : EuclideanSpace ℝ 
     X.shellChart j y ∈ X.shellChart j '' Metric.closedBall 0 r ↔ ‖y‖ ≤ r := by
   constructor
   · rintro ⟨y', hy', he⟩
-    rw [← X.shellChart_injOn j (Metric.closedBall_subset_closedBall hr hy') hy he]
+    rw [← X.shellChart_injOn j (_root_.Metric.closedBall_subset_closedBall hr hy') hy he]
     exact mem_closedBall_zero_iff.mp hy'
   · intro h
     exact ⟨y, mem_closedBall_zero_iff.mpr h, rfl⟩
@@ -577,7 +577,7 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
     have hcpt : IsCompact (X.shellChart j '' Metric.closedBall 0 (3 / 2)) :=
       (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (3 / 2)).image_of_continuousOn
         ((X.shellChart j).contMDiffOn.continuousOn.mono
-          ((Metric.closedBall_subset_closedBall (by norm_num)).trans
+          ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans
             (X.closedBall_subset_shellChart_source j)))
     refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (X.isLocalDiffeomorphAt_coreFold hint)
     filter_upwards [hcpt.isClosed.isOpen_compl.mem_nhds hx32] with x' hx'

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HanchorHPNFrameFinalCgDF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,18 +18,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
+theorem eventual_scalar_bound_of_terminal_slab_and_fine_records {Cg : ℝ} (hCg : 2 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (T₀o : ℕ → ℝ)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd_C11PK
+        KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
-          (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory)
+          (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {pF : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
@@ -49,12 +51,12 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
       (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (pow_pos (hr k) 2)
+    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (pow_pos (hr k) 2)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
     let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k =>
-      (Ho k).rescaleTime_P6X (pow_pos (hr k) 2) (Tno k)
+      (Ho k).rescaleTime (pow_pos (hr k) 2) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-      (Ho k).castRescale_P6X (pow_pos (hr k) 2) (Tno k) (pTo k)
+      (Ho k).castRescale (pow_pos (hr k) 2) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -81,7 +83,7 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
           (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k) →
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (σ k : ℝ) - T / R k) →
-      (∀ k, R k ≤ ((q.rescale_P6N (c k) (pow_pos (hr k) 2)).neckRadius (Tn k) ^ (2 : ℕ))⁻¹) →
+      (∀ k, R k ≤ ((q.rescale (c k) (pow_pos (hr k) 2)).neckRadius (Tn k) ^ (2 : ℕ))⁻¹) →
       (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
           ((Kh k).activeStage_mono (hsT k))) ((A + 1) * 1)) →
@@ -106,11 +108,11 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
           (b : ((K n).toHistory.event i).RetainedBoundaryIndex), i.succ ≤ (Fin.last (K
               n).eventCount) →
           ((σ n : ℝ) - B / R n ≤ (K n).time i.succ ∨
-            (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale_P6M (c n)
+            (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale (c n)
               (pow_pos (hr n) 2)).static b).neck.scale)⁻¹) →
           ((n : ℝ) + 1) * max ((n : ℝ) + 1)
-              ((q.rescale_P6N (c n) (pow_pos (hr n) 2)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
-            (((records (ind n) i).rescale_P6M (c n) (pow_pos (hr n) 2)).static b).neck.scale),
+              ((q.rescale (c n) (pow_pos (hr n) 2)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
+            (((records (ind n) i).rescale (c n) (pow_pos (hr n) 2)).static b).neck.scale),
       ∀ A' : ℝ, 0 < A' → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
         ∀ z ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (A' / Real.sqrt (R n)),
@@ -127,7 +129,7 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
       T₀f l ≤ (F.tower.history (ind k)).time i.succ := by
     intro l k hk i hi
     have hk' : 2 * T₀f l ≤ (k : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hk)
-    have hTn : c k * (Tn k : ℝ) = (Tno k : ℝ) := (Ho k).mul_rescaleTime_P6X (hc k) (Tno k)
+    have hTn : c k * (Tn k : ℝ) = (Tno k : ℝ) := (Ho k).mul_rescaleTime (hc k) (Tno k)
     have htk : (K k).time i.succ = (F.tower.history (ind k)).time i.succ / c k := rfl
     rw [htk, le_div_iff₀ (hc k)] at hi
     have h4 : ((Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) * c k = (Tno k : ℝ) - c k / 2 := by
@@ -161,14 +163,14 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
   have hsc : ∀ (l : ℕ) (i : Fin (K (φ l)).eventCount)
       (h' : T₀f l ≤ (F.tower.history (ind (φ l))).time i.succ)
       (b : ((K (φ l)).toHistory.event i).RetainedBoundaryIndex),
-      (((recf l (ind (φ l)) i h').rescale_P6M (c (φ l)) (hc (φ l))).static b).neck.scale =
-        (((records (ind (φ l)) i).rescale_P6M (c (φ l)) (hc (φ l))).static b).neck.scale := by
+      (((recf l (ind (φ l)) i h').rescale (c (φ l)) (hc (φ l))).static b).neck.scale =
+        (((records (ind (φ l)) i).rescale (c (φ l)) (hc (φ l))).static b).neck.scale := by
     intro l i h' b
-    have e1 := ((recf l (ind (φ l)) i h').static b).rescale_P6M_scale (c (φ l)) (hc (φ l))
-    have e2 := ((records (ind (φ l)) i).static b).rescale_P6M_scale (c (φ l)) (hc (φ l))
+    have e1 := ((recf l (ind (φ l)) i h').static b).rescale_scale (c (φ l)) (hc (φ l))
+    have e2 := ((records (ind (φ l)) i).static b).rescale_scale (c (φ l)) (hc (φ l))
     rw [hscf l (ind (φ l)) i h' b] at e1
     exact e1.trans e2.symm
-  have hG := hanchor0_hPN_frame_final_G9S_Cg_DF hCg hεcone hC2 hanti hder
+  have hG := eventual_scalar_bound_of_terminal_slab_and_canonical_cutoff_records hCg hεcone hC2 hanti hder
     (fun l => T₀o (φ l)) hsupA hphi hθ₀
     records hA (fun l => ind (φ l)) (fun l => Tno (φ l)) (fun l => pTo (φ l)) (fun l => r (φ l))
     (fun l => hr (φ l)) (fun l => (hφ1 l).trans (hNT (φ l))) (fun l => htime (φ l))
@@ -180,11 +182,11 @@ theorem hanchor0_hPN_frame_final_RU_Cg_DF {Cg : ℝ} (hCg : 2 ≤ Cg)
     (hL.comp hφt) (fun l => hgood (φ l)) (fun T hT => hφt.eventually (hwin T hT))
     (fun T hT => hφt.eventually (hwinF T hT)) (fun l => hceil (φ l)) (fun l => hyball (φ l))
     (hφt.eventually hgate)
-    (fun l => (pf l (ind (φ l))).rescale_P6N (c (φ l)) (hc (φ l)))
-    (fun l i hi => (recf l (ind (φ l)) i (hlate l (φ l) (hφP l).1 i hi)).rescale_P6M (c (φ l))
+    (fun l => (pf l (ind (φ l))).rescale (c (φ l)) (hc (φ l)))
+    (fun l i hi => (recf l (ind (φ l)) i (hlate l (φ l) (hφP l).1 i hi)).rescale (c (φ l))
       (hc (φ l)))
     (fun l i hi b => ((recf l (ind (φ l)) i (hlate l (φ l) (hφP l).1 i hi)).static
-      b).hasCanonicalWindow_rescale_P6M (hcanf l (ind (φ l)) i _ b) _ _)
+      b).hasCanonicalWindow_rescale (hcanf l (ind (φ l)) i _ b) _ _)
     (Filter.Eventually.of_forall fun l => haccf l (ind (φ l)))
     (Filter.Eventually.of_forall fun l => hradf l (ind (φ l)))
     (Filter.Eventually.of_forall fun l => hordf l (ind (φ l)))

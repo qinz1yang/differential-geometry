@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.Ricc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
@@ -807,7 +808,7 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
   [SigmaCompactSpace M] in
-theorem rm04_coord_eq [I.Boundaryless]
+theorem coord_eq [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (idx : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) x₀) :
@@ -881,7 +882,7 @@ theorem rm04Cont_of_joint [I.Boundaryless]
   have hcomp := hsum.comp hincl hmaps
   refine hcomp.congr ?_
   intro q hq
-  exact rm04_coord_eq (I := I) (g q.1.1) x₀ idx hq
+  exact coord_eq (I := I) (g q.1.1) x₀ idx hq
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]

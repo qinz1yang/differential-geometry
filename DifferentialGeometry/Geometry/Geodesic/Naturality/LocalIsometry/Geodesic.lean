@@ -15,7 +15,7 @@ namespace Riemannian
 namespace Geodesic
 
 open Bundle Filter Manifold Set TopologicalSpace
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

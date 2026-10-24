@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Compac
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Topology.Morse.Defs
+import Mathlib.Analysis.InnerProductSpace.NormDet
 
 set_option autoImplicit false
 

@@ -20,7 +20,7 @@ section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-structure IsPlanarInterface_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
+structure IsPlanarInterface (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) : Prop where
   faces_finite : T.faces.Finite
   dim_le : ∀ s ∈ T.faces, s.card ≤ 3
@@ -51,7 +51,7 @@ theorem IsPreparedSheetComplex_FIX2.toPlanarInterface {f : C(closedDisk, M)} {F 
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
     (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
-    IsPlanarInterface_FIX2 (E := E) f F T α where
+    IsPlanarInterface (E := E) f F T α where
   faces_finite := hprep.faces_finite
   dim_le := hprep.dim_le
   alpha_bij := hprep.alpha_bij
@@ -69,83 +69,82 @@ theorem IsPreparedSheetComplex_FIX2.toPlanarInterface {f : C(closedDisk, M)} {F 
 
 end Generic
 
-theorem radialGrid_image_levelSet_FIX2 :
-    radialGrid_FIX '' levelSet_FIX2 =
+theorem radialGrid_image_levelSet :
+    radialGrid '' levelSet =
       {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ (‖z‖ = 1 / 2 ∨ ‖z‖ = 3 / 4)} := by
   apply Subset.antisymm
   · rintro _ ⟨z, hz, rfl⟩
-    have hn := norm_radialGrid_FIX z
+    have hn := norm_radialGrid z
     rcases hz with h | h
     · refine ⟨?_, Or.inl (hn.trans h)⟩
       rw [mem_closedBall, dist_zero_right, hn, h]; norm_num
     · refine ⟨?_, Or.inr (hn.trans h)⟩
       rw [mem_closedBall, dist_zero_right, hn, h]; norm_num
   · rintro w ⟨hw, hn⟩
-    obtain ⟨z, hz, hzw⟩ := radialGrid_surjOn_FIX hw
-    have hg : triGauge_FIX z = ‖w‖ := by rw [← hzw, norm_radialGrid_FIX]
+    obtain ⟨z, hz, hzw⟩ := radialGrid_surjOn hw
+    have hg : triGauge z = ‖w‖ := by rw [← hzw, norm_radialGrid]
     exact ⟨z, by rcases hn with h | h
                  · exact Or.inl (hg.trans h)
                  · exact Or.inr (hg.trans h), hzw⟩
 
-theorem radialGrid_smul_FIX2 {c : ℝ} (hc : 0 < c) (z : ℂ) :
-    radialGrid_FIX (c • z) = c • radialGrid_FIX z := by
+theorem radialGrid_smul {c : ℝ} (hc : 0 < c) (z : ℂ) :
+    radialGrid (c • z) = c • radialGrid z := by
   by_cases hz : z = 0
-  · subst hz; simp [radialGrid_zero_FIX]
+  · subst hz; simp [radialGrid_zero]
   have hn : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  unfold radialGrid_FIX
-  rw [triGauge_smul_FIX hc.le, norm_smul, Real.norm_of_nonneg hc.le, smul_smul, smul_smul]
+  unfold radialGrid
+  rw [triGauge_smul hc.le, norm_smul, Real.norm_of_nonneg hc.le, smul_smul, smul_smul]
   congr 1
   field_simp
 
-theorem curve2_planar_interface_FIX2 :
+theorem curve2_planar_interface :
     ∃ (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (_ : Finite T.faces),
-      IsPlanarInterface_FIX2 (E := EcR_FIX2) curve2Disk_FIX2 curve2_FIX2 T radialGrid_FIX ∧
-      0 < (vertexCollisionPairs T (diskExtension curve2Disk_FIX2 ∘ radialGrid_FIX)).card := by
+      IsPlanarInterface (E := EcR) curve2Disk curve2 T radialGrid ∧
+      0 < (vertexCollisionPairs T (diskExtension curve2Disk ∘ radialGrid)).card := by
   classical
-  obtain ⟨R, hfin, hsp, hRs, hlev, hvert⟩ := exists_subdiv_FIX2
+  obtain ⟨R, hfin, hsp, hRs, hlev, hvert⟩ := exists_subdiv
   have : Finite R.faces := hfin.to_subtype
-  refine ⟨R, this, ⟨hfin, subdiv_dim_le_FIX2 R, ?_, ?_, ?_, ?_, subdiv_smooth_FIX2 hRs,
-    subdiv_rank_FIX2 hRs, curve2_ext_consumer_FIX2, curve2_rank_consumer_FIX2,
-    curve2_collar_consumer_FIX2, ?_, curve2_tangency_consumer_FIX2 R radialGrid_FIX,
-    curve2_nodal_consumer_FIX2⟩, ?_⟩
-  · rw [hsp]; exact radialGrid_bijOn_FIX
-  · rw [hsp]; exact radialGrid_continuous_FIX.continuousOn
+  refine ⟨R, this, ⟨hfin, subdiv_dim_le R, ?_, ?_, ?_, ?_, subdiv_smooth hRs,
+    subdiv_rank hRs, curve2_ext_consumer, curve2_rank_consumer,
+    curve2_collar_consumer, ?_, curve2_tangency_consumer R radialGrid,
+    curve2_nodal_consumer⟩, ?_⟩
+  · rw [hsp]; exact radialGrid_bijOn
+  · rw [hsp]; exact radialGrid_continuous.continuousOn
   · intro z hz
     rw [hsp] at hz ⊢
-    exact radialGrid_bdry_FIX hz
-  · rw [hsp]; exact radialGrid_lip_FIX
-  · refine ⟨{s | s ∈ R.faces ∧ convexHull ℝ (s : Set ℂ) ⊆ levelSet_FIX2},
+    exact radialGrid_bdry hz
+  · rw [hsp]; exact radialGrid_lip
+  · refine ⟨{s | s ∈ R.faces ∧ convexHull ℝ (s : Set ℂ) ⊆ levelSet},
       fun s hs => hs.1, ?_⟩
-    rw [hlev, radialGrid_image_levelSet_FIX2, ← curve2_collision_set_FIX2]
-  ·
-    have hV1 : triV1_FIX ≠ 0 := by
+    rw [hlev, radialGrid_image_levelSet, ← curve2_collision_set]
+  · have hV1 : tri ≠ 0 := by
       intro h
       have := congrArg Complex.re h
-      norm_num [triV1_FIX] at this
-    have hgV : triGauge_FIX triV1_FIX = 1 := triGauge_V1_FIX
-    have hα1 : ‖radialGrid_FIX triV1_FIX‖ = 1 := by rw [norm_radialGrid_FIX, hgV]
-    set u : ℂ := (1 / 2 : ℝ) • triV1_FIX with hu
-    set u' : ℂ := (3 / 4 : ℝ) • triV1_FIX with hu'
-    have hαu : radialGrid_FIX u = (1 / 2 : ℝ) • radialGrid_FIX triV1_FIX :=
-      radialGrid_smul_FIX2 (by norm_num) _
-    have hαu' : radialGrid_FIX u' = (3 / 4 : ℝ) • radialGrid_FIX triV1_FIX :=
-      radialGrid_smul_FIX2 (by norm_num) _
-    have hn1 : ‖radialGrid_FIX u‖ = 1 / 2 := by
+      norm_num [tri] at this
+    have hgV : triGauge tri = 1 := triGauge_V1_FIX
+    have hα1 : ‖radialGrid tri‖ = 1 := by rw [norm_radialGrid, hgV]
+    set u : ℂ := (1 / 2 : ℝ) • tri with hu
+    set u' : ℂ := (3 / 4 : ℝ) • tri with hu'
+    have hαu : radialGrid u = (1 / 2 : ℝ) • radialGrid tri :=
+      radialGrid_smul (by norm_num) _
+    have hαu' : radialGrid u' = (3 / 4 : ℝ) • radialGrid tri :=
+      radialGrid_smul (by norm_num) _
+    have hn1 : ‖radialGrid u‖ = 1 / 2 := by
       rw [hαu, norm_smul, hα1, Real.norm_of_nonneg (by norm_num)]; norm_num
-    have hrel : radialGrid_FIX u' = (3 / 2 : ℝ) • radialGrid_FIX u := by
+    have hrel : radialGrid u' = (3 / 2 : ℝ) • radialGrid u := by
       rw [hαu, hαu', smul_smul]; norm_num
-    have hpair : curve2_FIX2 (radialGrid_FIX u) = curve2_FIX2 (radialGrid_FIX u') := by
-      rw [hrel]; exact curve2_pair_FIX2 hn1
-    have hb1 : ‖radialGrid_FIX u‖ ≤ 1 := by rw [hn1]; norm_num
-    have hb2 : ‖radialGrid_FIX u'‖ ≤ 1 := by
+    have hpair : curve2 (radialGrid u) = curve2 (radialGrid u') := by
+      rw [hrel]; exact curve2_pair hn1
+    have hb1 : ‖radialGrid u‖ ≤ 1 := by rw [hn1]; norm_num
+    have hb2 : ‖radialGrid u'‖ ≤ 1 := by
       rw [hrel, norm_smul, hn1, Real.norm_of_nonneg (by norm_num)]; norm_num
     have hne : u ≠ u' := by
       intro h
-      have h2 : ‖radialGrid_FIX u‖ = ‖radialGrid_FIX u'‖ := by rw [h]
+      have h2 : ‖radialGrid u‖ = ‖radialGrid u'‖ := by rw [h]
       rw [hn1, hrel, norm_smul, hn1, Real.norm_of_nonneg (by norm_num)] at h2
       norm_num at h2
     have hmem : ({u, u'} : Finset ℂ) ∈ vertexCollisionPairs R
-        (diskExtension curve2Disk_FIX2 ∘ radialGrid_FIX) := by
+        (diskExtension curve2Disk ∘ radialGrid) := by
       rw [mem_vertexCollisionPairs]
       refine ⟨?_, Finset.card_pair hne, ?_⟩
       · intro x hx
@@ -157,14 +156,14 @@ theorem curve2_planar_interface_FIX2 :
       · intro hinj
         have hum : u ∈ (↑({u, u'} : Finset ℂ) : Set ℂ) := by simp
         have hum' : u' ∈ (↑({u, u'} : Finset ℂ) : Set ℂ) := by simp
-        have hdu : diskExtension curve2Disk_FIX2 (radialGrid_FIX u) =
-            curve2_FIX2 (radialGrid_FIX u) :=
-          diskExtension_coe curve2Disk_FIX2 ⟨_, mem_closedBall_zero_iff.mpr hb1⟩
-        have hdu' : diskExtension curve2Disk_FIX2 (radialGrid_FIX u') =
-            curve2_FIX2 (radialGrid_FIX u') :=
-          diskExtension_coe curve2Disk_FIX2 ⟨_, mem_closedBall_zero_iff.mpr hb2⟩
-        have hf : (diskExtension curve2Disk_FIX2 ∘ radialGrid_FIX) u =
-            (diskExtension curve2Disk_FIX2 ∘ radialGrid_FIX) u' := by
+        have hdu : diskExtension curve2Disk (radialGrid u) =
+            curve2 (radialGrid u) :=
+          diskExtension_coe curve2Disk ⟨_, mem_closedBall_zero_iff.mpr hb1⟩
+        have hdu' : diskExtension curve2Disk (radialGrid u') =
+            curve2 (radialGrid u') :=
+          diskExtension_coe curve2Disk ⟨_, mem_closedBall_zero_iff.mpr hb2⟩
+        have hf : (diskExtension curve2Disk ∘ radialGrid) u =
+            (diskExtension curve2Disk ∘ radialGrid) u' := by
           simp only [Function.comp_apply]
           rw [hdu, hdu']
           exact hpair

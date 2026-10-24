@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Tensor.Alternating.NormalCovector
+import DifferentialGeometry.Analysis.Multilinear.Alternating.NormalCovector
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 
 open Set Bundle Module DifferentialGeometry.Topology.Morse

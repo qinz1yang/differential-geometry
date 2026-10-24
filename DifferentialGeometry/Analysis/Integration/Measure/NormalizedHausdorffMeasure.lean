@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 set_option autoImplicit false
 

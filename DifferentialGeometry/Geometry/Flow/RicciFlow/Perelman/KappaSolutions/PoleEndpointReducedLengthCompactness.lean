@@ -2,6 +2,7 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.Real
 import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

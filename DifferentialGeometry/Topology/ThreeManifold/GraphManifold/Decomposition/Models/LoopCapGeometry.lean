@@ -43,13 +43,13 @@ private theorem capGhost_target {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
   exact ⟨by linarith only [ht.1], by linarith only [hs]⟩
 
 private theorem capGhost_source (b : Bool) {q : ModelSpace}
-    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : capInv b q ∈ loopActualBallChart.source := by
-  rw [loopActualBallChart_source, mem_ball_zero_iff, loopCapInverse_norm b q (by linarith only [ht.1])]
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : capInv b q ∈ loopBallChart.source := by
+  rw [loopBallChart_source, mem_ball_zero_iff, loopCapInverse_norm b q (by linarith only [ht.1])]
   linarith only [ht.2]
 
 private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) :
-    loopActualBallChart (capInv b q) = loopActualHandleChart (neckFlip b q) := by
+    loopBallChart (capInv b q) = loopHandleChart (neckFlip b q) := by
   let x := capInv b q
   have hq := capGhost_target hs ht
   have hn : ‖x‖ = 1 + q.2 := loopCapInverse_norm b q hq.1
@@ -64,7 +64,7 @@ private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
   have hh : if b then 1 / 4 ≤ (ballCoord x).2 else (ballCoord x).2 ≤ -1 / 4 := by
     rw [loopCapInverse_height]
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> linarith only [ht.1, hp]
-  rw [loopActualBallChart, modelBallChart_apply, loopActualHandleChart, modelHandleChart_apply]
+  rw [loopBallChart, modelBallChart_apply, loopHandleChart, modelHandleChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, ballSphere, zoneSphere]
   change modelSphere.{0} 1 (ballMap (1 / 16) 0 x) =
@@ -87,31 +87,31 @@ private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
     exact hp.symm.trans (congrArg (modelSphere.{0} 1) he)
 
 theorem loopCapGhost_ballRange (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
-    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : loopActualHandleChart (neckFlip b q) ∈
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : loopHandleChart (neckFlip b q) ∈
     Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
   let x : ClosedCell 3 := ⟨capInv b q, by
     rw [loopCapInverse_norm b q (by linarith only [ht.1])]
     linarith only [ht.2]⟩
   refine ⟨x, ?_⟩
-  rw [← loopActualBallChart_ball x]
+  rw [← loopBallChart_ball x]
   exact capGhost_model b hs ht
 
 theorem loopCapGhost_ballDefining (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
     (ht : -3 / 16 < q.2 ∧ q.2 < 0)
-    (hd : loopActualHandleChart (neckFlip b q) ∈ loopCircleDomain) :
-    0 < loopBallDefining (loopCircleProjection ⟨loopActualHandleChart (neckFlip b q) , hd⟩) := by
+    (hd : loopHandleChart (neckFlip b q) ∈ loopCircleDomain) :
+    0 < loopBallDefining (loopCircleProjection ⟨loopHandleChart (neckFlip b q) , hd⟩) := by
   let x := capInv b q
   have hxs := capGhost_source b ht
-  have hp : loopActualBallChart x = loopActualHandleChart (neckFlip b q) := capGhost_model b hs ht
-  have hdx : loopActualBallChart x ∈ loopCircleDomain := by rw [hp]; exact hd
-  let z := loopCircleProjection ⟨loopActualBallChart x , hdx⟩
-  have hz : loopCircleProjection ⟨loopActualHandleChart (neckFlip b q) , hd⟩ = z := by
+  have hp : loopBallChart x = loopHandleChart (neckFlip b q) := capGhost_model b hs ht
+  have hdx : loopBallChart x ∈ loopCircleDomain := by rw [hp]; exact hd
+  let z := loopCircleProjection ⟨loopBallChart x , hdx⟩
+  have hz : loopCircleProjection ⟨loopHandleChart (neckFlip b q) , hd⟩ = z := by
     apply congrArg loopCircleProjection
     exact Subtype.ext hp.symm
   rw [hz]
-  have hct : loopCircleSection z ∈ loopActualBallChart.target := by
+  have hct : loopCircleSection z ∈ loopBallChart.target := by
     rw [loopBallRotation_section hxs hdx]
-    exact loopActualBallChart.map_source (loopBallRotation_source hxs 1)
+    exact loopBallChart.map_source (loopBallRotation_source hxs 1)
   rw [loopBallDefining_target hct, loopBallRotation_inverse_norm hxs hdx]
   apply loopBallProfile_pos.mpr
   rw [loopCapInverse_norm b q (by linarith only [ht.1])]

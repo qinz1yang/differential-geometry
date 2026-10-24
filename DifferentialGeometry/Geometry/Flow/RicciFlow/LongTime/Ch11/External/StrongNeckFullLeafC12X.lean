@@ -1,6 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,14 +21,14 @@ open private RetainedCoreHistory.exists_spatial_crossing_bad_point
 
 universe u
 
-theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeStage.{u})
-    (g₀ : P₀.Metric) : StrongSpatialCrossingContinuationFull_C12X P₀ g₀ := by
+theorem strongSpatialCrossingContinuationFull_holds (P₀ : OrientedThreeStage.{u})
+    (g₀ : P₀.Metric) : StrongSpatialCrossingContinuationFull P₀ g₀ := by
   intro ε hε hεbar
   have hε11 : ε < 1 / 11 := (hεbar.trans_lt εStrong_C12X_lt).trans (by norm_num)
   have hX5 :=
-    ObservedHistory.exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion_C12X.{u}
+    ObservedHistory.exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion.{u}
   have hεcone : ε ≤ coneAccuracy := hεbar.trans (min_le_left _ _)
-  have hεW : ε ≤ ObservedHistory.crossingStrongEpsW_C12X.{u} :=
+  have hεW : ε ≤ ObservedHistory.crossingStrongEpsW.{u} :=
     hεbar.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hεN : ε ≤ crossingNeckAccuracy.{u} :=
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
@@ -83,7 +84,7 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
           (1 - 1 / ((n : ℝ) + 2))) ∧
       ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
         W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = .neck n) →
-          H.toHistory.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t) := by
+          H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
       div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
@@ -107,7 +108,7 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
             ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
               ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
-                ¬ H.toHistory.HistoryStrongNeckFull_C12X j.castSucc
+                ¬ H.toHistory.HistoryStrongNeckFull j.castSucc
                   (H.toHistory.event j).incoming ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -134,7 +135,7 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
         ⟨hat, ht₀t, htη, hqs1.trans_lt hqR, hθ',
           fun h' => hcwp (H.capWindowPoint_of_prefixAt j records h')⟩,
         fun ⟨W, hW, himp⟩ => (hcl W hW).2
-          (H.historyStrongNeckFull_of_prefixAt_C12X j.castSucc (H.toHistory.event j).incoming
+          (H.historyStrongNeckFull_of_prefixAt j.castSucc (H.toHistory.event j).incoming
             (himp (hcl W hW).1))⟩
     · obtain ⟨s, G, hG, hpG, hcan, hder, hgrad, hspat, hncL, t₀, ht₀, hcb, hdb, hgb, hsb, hnc,
         η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
@@ -146,7 +147,7 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
               (1 - 1 / ((n : ℝ) + 2)) ∧
             ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
               W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
-                ¬ H.toHistory.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t)
+                ¬ H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
           (fun η hη hηη₃ hηs => (hfail η hη hηη₃ hηs).imp fun y hy => hy.imp fun t ht =>
@@ -245,7 +246,7 @@ theorem strongSpatialCrossingContinuationFull_holds_C12X (P₀ : OrientedThreeSt
       (fun m => RetainedCoreHistory.slab_metric_of_extendAt (H (σ m)) (hH (σ m)).2.1 (G (σ m))
         (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (Gs m) (hGs m))
     obtain ⟨i, Wt, hWt, hneck⟩ := hev.exists
-    exact hclause (σ (ψ₃ i)) (RetainedCoreHistory.strong_clause_full_of_extendAt_C12X
+    exact hclause (σ (ψ₃ i)) (RetainedCoreHistory.strong_clause_full_of_extendAt
       (H (σ (ψ₃ i))) (hH (σ (ψ₃ i))).2.1 (G (σ (ψ₃ i))) (hG (σ (ψ₃ i))).2 (hbad (σ (ψ₃ i))).1
       (hts (σ (ψ₃ i))) (y (σ (ψ₃ i))) (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) (Gs (ψ₃ i)) (hGs (ψ₃ i))
       Wt hWt hneck)

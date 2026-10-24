@@ -7,9 +7,9 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance carrierConnected_StrongX135 : ConnectedSpace carrier.Carrier := carrier_connected
+local instance carrierConnected : ConnectedSpace carrier.Carrier := carrier_connected
 
 def radialStrongCertificate : StrongCertificate carrier boundary :=
   strongCertificateOfLayers_GGFF radialPrepared radialSafe radialAdapted radialVertices
@@ -44,4 +44,4 @@ theorem radialStrong_fc42 :
   GraphManifold.exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
     carrier radialStrongCertificate.val radialStrongCertificate.property
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

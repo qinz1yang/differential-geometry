@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
+theorem exists_open_inter_subset_arc_image (At : GraphAtlas1 ι Bs) {arc : ℝ → H}
     (hc : ContinuousOn arc (Icc 0 1)) (hinj : InjOn arc (Icc 0 1))
     (hmaps : MapsTo arc (Icc 0 1) Bs) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {δ : ℝ} (hδ : 0 < δ) :
     ∃ G : Set H, IsOpen G ∧ arc t₀ ∈ G ∧ G ∩ Bs ⊆ arc '' Ioo (t₀ - δ) (t₀ + δ) := by
@@ -74,7 +74,7 @@ theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {ar
     intro b hb
     obtain ⟨t, ht, rfl⟩ := hOsub hb
     exact (hpar t (Ioo_subset_Icc_self ht)).1
-  obtain ⟨V', hV'o, hV'B⟩ := At.image_relOpen_BCF hOo hOdom
+  obtain ⟨V', hV'o, hV'B⟩ := At.image_relOpen hOo hOdom
   refine ⟨V', hV'o, ?_, ?_⟩
   · have : At.param j (At.coord j (arc t₀)) ∈ V' ∩ Bs := hV'B ▸ ⟨_, hO0, rfl⟩
     rw [(hpar t₀ hmem0).2] at this
@@ -86,7 +86,7 @@ theorem exists_open_inter_subset_arc_image_OBDd (At : GraphAtlas1_BCF ι Bs) {ar
     refine ⟨t, ?_, (hpar t (Ioo_subset_Icc_self ht)).2.symm⟩
     constructor <;> linarith [ht.1, ht.2, min_le_right (ε / 2) (δ / 2)]
 
-theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
+theorem exists_arc_pieces (At : GraphAtlas1 ι Bs) {arc : ℝ → H}
     (hc : ContinuousOn arc (Icc 0 1)) (hinj : InjOn arc (Icc 0 1))
     (hmaps : MapsTo arc (Icc 0 1) Bs) {C : Set H}
     (hCcl : ∃ F : Set H, IsClosed F ∧ C = F ∩ Bs)
@@ -203,7 +203,7 @@ theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
       have hδ1 : δ' ≤ δ := min_le_left _ _
       have hδ2 : δ' ≤ t := (min_le_right _ _).trans (min_le_left _ _)
       have hδ3 : δ' ≤ 1 - t := (min_le_right _ _).trans (min_le_right _ _)
-      obtain ⟨G, hGo, htG, hGsub⟩ := exists_open_inter_subset_arc_image_OBDd At hc hinj hmaps htI
+      obtain ⟨G, hGo, htG, hGsub⟩ := exists_open_inter_subset_arc_image At hc hinj hmaps htI
         hδ'pos
       have hcl : arc t ∈ closure R := hreg htA.2
       obtain ⟨z, hzG, hzR⟩ := mem_closure_iff.1 hcl G hGo htG
@@ -231,7 +231,7 @@ theorem exists_arc_pieces_OBDd (At : GraphAtlas1_BCF ι Bs) {arc : ℝ → H}
     · exact Or.inl (Or.inl h)
     · exact Or.inl (Or.inr (mem_singleton_iff.2 h))
     · exact Or.inr ⟨htA.1, h⟩
-  obtain ⟨N, s, e, hlt, hfr, hdec, hdisj⟩ := exists_Icc_decomposition_OBDd hAcl hAb hFfin hfrF hH3
+  obtain ⟨N, s, e, hlt, hfr, hdec, hdisj⟩ := exists_Icc_decomposition hAcl hAb hFfin hfrF hH3
   have hsA : ∀ i, s i ∈ A := fun i => by
     have := (hfr i).1.1
     rwa [hAcl.closure_eq] at this

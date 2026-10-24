@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Exponential.PathLifting
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Exponential.RadialPath
@@ -59,7 +59,7 @@ theorem nonempty_embedding_fiber_framedExpMap
   have huNorm (u : S) : ‖(u : E)‖ < r := by
     simpa only [Metric.mem_ball, dist_zero_right] using u.2.1
   have huU (u : S) : (u : E) ∈ U :=
-    Metric.ball_subset_ball hrR.le u.2.1
+    _root_.Metric.ball_subset_ball hrR.le u.2.1
   let radial (u : S) : Path p (F u) :=
     (radialPath g p (normalFrame g p u) (hdom u (huU u))).withSittingInstants
   let loop (u : S) : Path p p := (radial u).cast rfl u.2.2.symm

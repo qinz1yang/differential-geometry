@@ -11,11 +11,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-def edgeSlab_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
+def edgeSlab (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
     TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ∃ h : x ∈ P.source, P.proj ⟨x, h⟩ ∈ V}, by
     have hset : {x | ∃ h : x ∈ P.source, P.proj ⟨x, h⟩ ∈ V} = Subtype.val '' (P.proj ⁻¹' V) := by
@@ -28,74 +28,74 @@ def edgeSlab_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
     rw [hset]
     exact P.source.isOpen.isOpenMap_subtype_val _ (hV.preimage P.proj.continuous)⟩
 
-theorem pieceInterior_edgeSlab_le_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
-    W.pieceInterior (edgeSlab_GRIM P V hV) ≤ P.source :=
+theorem pieceInterior_edgeSlab_le (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
+    W.pieceInterior (edgeSlab P V hV) ≤ P.source :=
   fun _ hx => hx.1.fst
 
-abbrev edgeSlabIncl_GRIM (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
-    W.pieceInterior (edgeSlab_GRIM P V hV) → P.source :=
-  TopologicalSpace.Opens.inclusion (pieceInterior_edgeSlab_le_GRIM P V hV)
+abbrev edgeSlabIncl (P : EdgeBundle W) (V : Set P.Base) (hV : IsOpen V) :
+    W.pieceInterior (edgeSlab P V hV) → P.source :=
+  TopologicalSpace.Opens.inclusion (pieceInterior_edgeSlab_le P V hV)
 
-theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (hV : IsOpen V)
+theorem edgeSlab_transportHypotheses (P : EdgeBundle W) {V : Set P.Base} (hV : IsOpen V)
     {φ : P.Base → ℝ} (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V)
     (hφs : ∀ c ∈ V, Surjective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c)) {ε : ℝ}
     (hK : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-ε) (1 + ε) → IsCompact (V ∩ φ ⁻¹' K)) :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
-      (M := W.pieceInterior (edgeSlab_GRIM P V hV))
+      (M := W.pieceInterior (edgeSlab P V hV))
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) ∞
-        (fun y => φ (P.proj (edgeSlabIncl_GRIM P V hV y))) ∧
+        (fun y => φ (P.proj (edgeSlabIncl P V hV y))) ∧
       ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) ∞
-        (fun y => P.level - P.height (edgeSlabIncl_GRIM P V hV y)) ∧
+        (fun y => P.level - P.height (edgeSlabIncl P V hV y)) ∧
       (∀ y, Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ)
-        (fun y => φ (P.proj (edgeSlabIncl_GRIM P V hV y))) y)) ∧
-      (∀ y, P.level - P.height (edgeSlabIncl_GRIM P V hV y) = 0 →
+        (fun y => φ (P.proj (edgeSlabIncl P V hV y))) y)) ∧
+      (∀ y, P.level - P.height (edgeSlabIncl P V hV y) = 0 →
         Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y => (φ (P.proj (edgeSlabIncl_GRIM P V hV y)),
-            P.level - P.height (edgeSlabIncl_GRIM P V hV y))) y)) ∧
+          (fun y => (φ (P.proj (edgeSlabIncl P V hV y)),
+            P.level - P.height (edgeSlabIncl P V hV y))) y)) ∧
       ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-ε) (1 + ε) →
-        IsCompact ((fun y => φ (P.proj (edgeSlabIncl_GRIM P V hV y))) ⁻¹' K ∩
-          {y | 0 ≤ P.level - P.height (edgeSlabIncl_GRIM P V hV y)}) := by
+        IsCompact ((fun y => φ (P.proj (edgeSlabIncl P V hV y))) ⁻¹' K ∩
+          {y | 0 ≤ P.level - P.height (edgeSlabIncl P V hV y)}) := by
   intro _
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  have hι : ContMDiff W.model W.model ∞ (edgeSlabIncl_GRIM P V hV) := contMDiff_inclusion _
-  have hpV : ∀ y : W.pieceInterior (edgeSlab_GRIM P V hV),
-      P.proj (edgeSlabIncl_GRIM P V hV y) ∈ V := fun y => y.2.1.snd
-  set g : W.pieceInterior (edgeSlab_GRIM P V hV) → ℝ :=
-    fun y => φ (P.proj (edgeSlabIncl_GRIM P V hV y)) with hgdef
-  set B : W.pieceInterior (edgeSlab_GRIM P V hV) → ℝ :=
-    fun y => P.level - P.height (edgeSlabIncl_GRIM P V hV y) with hBdef
+  have hι : ContMDiff W.model W.model ∞ (edgeSlabIncl P V hV) := contMDiff_inclusion _
+  have hpV : ∀ y : W.pieceInterior (edgeSlab P V hV),
+      P.proj (edgeSlabIncl P V hV y) ∈ V := fun y => y.2.1.snd
+  set g : W.pieceInterior (edgeSlab P V hV) → ℝ :=
+    fun y => φ (P.proj (edgeSlabIncl P V hV y)) with hgdef
+  set B : W.pieceInterior (edgeSlab P V hV) → ℝ :=
+    fun y => P.level - P.height (edgeSlabIncl P V hV y) with hBdef
   have hgW : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g := fun y =>
     (hφ.contMDiffAt (hV.mem_nhds (hpV y))).comp y ((P.proj_smooth.comp hι) y)
   have hBW : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ B := contMDiff_const.sub (P.height_smooth.comp hι)
   have hid := DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id W.model ∞
-    (M := W.pieceInterior (edgeSlab_GRIM P V hV))
+    (M := W.pieceInterior (edgeSlab P V hV))
   have hdg : ∀ y, mfderiv W.model 𝓘(ℝ, ℝ) g y =
-      (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (P.proj (edgeSlabIncl_GRIM P V hV y))).comp
-        (mfderiv W.model (𝓡 1) P.proj (edgeSlabIncl_GRIM P V hV y)) := by
+      (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (P.proj (edgeSlabIncl P V hV y))).comp
+        (mfderiv W.model (𝓡 1) P.proj (edgeSlabIncl P V hV y)) := by
     intro y
-    have hφd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) φ (P.proj (edgeSlabIncl_GRIM P V hV y)) :=
+    have hφd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) φ (P.proj (edgeSlabIncl P V hV y)) :=
       (hφ.contMDiffAt (hV.mem_nhds (hpV y))).mdifferentiableAt hn
-    have hpd : MDifferentiableAt W.model (𝓡 1) P.proj (edgeSlabIncl_GRIM P V hV y) :=
+    have hpd : MDifferentiableAt W.model (𝓡 1) P.proj (edgeSlabIncl P V hV y) :=
       (P.proj_smooth _).mdifferentiableAt hn
-    have hιd : MDifferentiableAt W.model W.model (edgeSlabIncl_GRIM P V hV) y :=
+    have hιd : MDifferentiableAt W.model W.model (edgeSlabIncl P V hV) y :=
       (hι y).mdifferentiableAt hn
-    change mfderiv W.model 𝓘(ℝ, ℝ) (φ ∘ P.proj ∘ edgeSlabIncl_GRIM P V hV) y = _
+    change mfderiv W.model 𝓘(ℝ, ℝ) (φ ∘ P.proj ∘ edgeSlabIncl P V hV) y = _
     rw [mfderiv_comp y hφd (hpd.comp y hιd), mfderiv_comp y hpd hιd,
       DifferentialGeometry.mfderiv_opens_incl]
     rfl
   have hdB : ∀ y v, mfderiv W.model 𝓘(ℝ, ℝ) B y v =
-      -(mfderiv W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl_GRIM P V hV y) v) := by
+      -(mfderiv W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl P V hV y) v) := by
     intro y v
-    have hhd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl_GRIM P V hV y) :=
+    have hhd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl P V hV y) :=
       (P.height_smooth _).mdifferentiableAt hn
-    have hιd : MDifferentiableAt W.model W.model (edgeSlabIncl_GRIM P V hV) y :=
+    have hιd : MDifferentiableAt W.model W.model (edgeSlabIncl P V hV) y :=
       (hι y).mdifferentiableAt hn
-    have h1 : HasMFDerivAt W.model 𝓘(ℝ, ℝ) (P.height ∘ edgeSlabIncl_GRIM P V hV) y
-        (mfderiv W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl_GRIM P V hV y)) := by
+    have h1 : HasMFDerivAt W.model 𝓘(ℝ, ℝ) (P.height ∘ edgeSlabIncl P V hV) y
+        (mfderiv W.model 𝓘(ℝ, ℝ) P.height (edgeSlabIncl P V hV y)) := by
       have := (hhd.comp y hιd).hasMFDerivAt
       rwa [mfderiv_comp y hhd hιd, DifferentialGeometry.mfderiv_opens_incl] at this
     have h2 := (hasMFDerivAt_const (I := W.model) (I' := 𝓘(ℝ, ℝ)) P.level y).sub h1
-    have hB' : B = (fun _ => P.level) - P.height ∘ edgeSlabIncl_GRIM P V hV := rfl
+    have hB' : B = (fun _ => P.level) - P.height ∘ edgeSlabIncl P V hV := rfl
     rw [hB', h2.mfderiv]
     exact zero_sub _
   refine ⟨hgW.comp hid, hBW.comp hid, ?_, ?_, ?_⟩
@@ -145,8 +145,8 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
       rfl
     rintro ⟨s, u⟩
     obtain ⟨w, hw⟩ := hφs _ (hpV y) s
-    have hlev : P.height (edgeSlabIncl_GRIM P V hV y) = P.level := by
-      have : P.level - P.height (edgeSlabIncl_GRIM P V hV y) = 0 := hy0
+    have hlev : P.height (edgeSlabIncl P V hV y) = P.level := by
+      have : P.level - P.height (edgeSlabIncl P V hV y) = 0 := hy0
       linarith
     obtain ⟨v, hv⟩ := P.rank_two _ hlev (w, -u)
     obtain ⟨hv1, hv2⟩ := Prod.mk.inj hv
@@ -163,7 +163,7 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
       ext x
       constructor
       · rintro ⟨y, ⟨hyK, hyB⟩, rfl⟩
-        refine ⟨edgeSlabIncl_GRIM P V hV y, ⟨⟨hpV y, hyK⟩, ?_⟩, rfl⟩
+        refine ⟨edgeSlabIncl P V hV y, ⟨⟨hpV y, hyK⟩, ?_⟩, rfl⟩
         change 0 ≤ P.level - P.height _ at hyB
         linarith
       · rintro ⟨z, ⟨⟨hzV, hzK⟩, hzl⟩, rfl⟩
@@ -175,4 +175,4 @@ theorem edgeSlab_transportHypotheses_GRIM (P : EdgeBundle W) {V : Set P.Base} (h
     rw [← himg] at hc
     exact hc
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

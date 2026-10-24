@@ -8,9 +8,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_NonemptySTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -20,66 +20,66 @@ local instance carrierSmooth_NonemptySTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def qStar_STR : ℂ := ⟨0, 7 / 8⟩
+def qStar : ℂ := ⟨0, 7 / 8⟩
 
-def cStar_STR : rows_STR.circle.Base :=
-  ⟨⟨⟨modelPlaneComplex.symm qStar_STR, by
-    change ‖modelPlaneComplex.symm qStar_STR‖ < 1
+def cStar : rows.circle.Base :=
+  ⟨⟨⟨modelPlaneComplex.symm qStar, by
+    change ‖modelPlaneComplex.symm qStar‖ < 1
     rw [LinearIsometryEquiv.norm_map]
-    have : ‖qStar_STR‖ = 7 / 8 := by
+    have : ‖qStar‖ = 7 / 8 := by
       rw [Complex.norm_def, Complex.normSq_apply]
       change √(0 * 0 + 7 / 8 * (7 / 8)) = 7 / 8
       rw [show (0 : ℝ) * 0 + 7 / 8 * (7 / 8) = (7 / 8) ^ 2 by norm_num]
       exact Real.sqrt_sq (by norm_num)
     rw [this]
     norm_num⟩, by
-    change (1 / 2 : ℝ) < ‖modelPlaneComplex.symm qStar_STR‖ ^ 2
+    change (1 / 2 : ℝ) < ‖modelPlaneComplex.symm qStar‖ ^ 2
     rw [LinearIsometryEquiv.norm_map]
-    have : ‖qStar_STR‖ ^ 2 = 49 / 64 := by
+    have : ‖qStar‖ ^ 2 = 49 / 64 := by
       rw [Complex.sq_norm, Complex.normSq_apply]
       change (0 : ℝ) * 0 + 7 / 8 * (7 / 8) = 49 / 64
       norm_num
     rw [this]
     norm_num⟩, trivial⟩
 
-theorem qOfBase_cStar_STR : qOfBase_STR cStar_STR.1 = qStar_STR :=
+theorem qOfBase_cStar : qOfBase cStar.1 = qStar :=
   modelPlaneComplex.apply_symm_apply _
 
-theorem norm_cStar_STR : ‖qOfBase_STR cStar_STR.1‖ ^ 2 = 49 / 64 := by
-  rw [qOfBase_cStar_STR, Complex.sq_norm, Complex.normSq_apply]
+theorem norm_cStar : ‖qOfBase cStar.1‖ ^ 2 = 49 / 64 := by
+  rw [qOfBase_cStar, Complex.sq_norm, Complex.normSq_apply]
   change (0 : ℝ) * 0 + 7 / 8 * (7 / 8) = 49 / 64
   norm_num
 
-theorem cStar_mem_cbase_STR : cStar_STR ∈ rows_STR.circle.cbase := by
-  change (5 / 8 ≤ ‖qOfBase_STR cStar_STR.1‖ ^ 2 ∧ ‖qOfBase_STR cStar_STR.1‖ ^ 2 ≤ 15 / 16 ∧
-    (qOfBase_STR cStar_STR.1).re ≤ 4 / 5)
-  rw [norm_cStar_STR, qOfBase_cStar_STR]
+theorem cStar_mem_cbase : cStar ∈ rows.circle.cbase := by
+  change (5 / 8 ≤ ‖qOfBase cStar.1‖ ^ 2 ∧ ‖qOfBase cStar.1‖ ^ 2 ≤ 15 / 16 ∧
+    (qOfBase cStar.1).re ≤ 4 / 5)
+  rw [norm_cStar, qOfBase_cStar]
   change 5 / 8 ≤ (49 / 64 : ℝ) ∧ (49 / 64 : ℝ) ≤ 15 / 16 ∧ (0 : ℝ) ≤ 4 / 5
   norm_num
 
-theorem region_subset_domain_STR :
-    rows_STR.circle.region ⊆ (rows_STR.circle.domain : Set Wc.Carrier) := by
+theorem region_subset_domain :
+    rows.circle.region ⊆ (rows.circle.domain : Set Wc.Carrier) := by
   rintro _ ⟨y, -, rfl⟩
   exact y.2
 
-theorem region_nonempty_STR : ∃ p : Wc.Carrier, p ∈ rows_STR.circle.region ∧
-    p ∈ (rows_STR.circle.domain : Set Wc.Carrier) ∧ sphereSecond p.val = qStar_STR ∧
-    X135Radial.height p = -(17 / 32 : ℝ) := by
-  obtain ⟨x, hx⟩ := fibre_nonempty_STR cStar_STR
-  have hreg : x ∈ rows_STR.circle.region := by
+theorem region_nonempty : ∃ p : Wc.Carrier, p ∈ rows.circle.region ∧
+    p ∈ (rows.circle.domain : Set Wc.Carrier) ∧ sphereSecond p.val = qStar ∧
+    RadialBand.height p = -(17 / 32 : ℝ) := by
+  obtain ⟨x, hx⟩ := fibre_nonempty cStar
+  have hreg : x ∈ rows.circle.region := by
     obtain ⟨y, hy, rfl⟩ := hx
     refine ⟨y, ?_, rfl⟩
-    change rows_STR.circle.proj y ∈ rows_STR.circle.cbase
+    change rows.circle.proj y ∈ rows.circle.cbase
     rw [hy]
-    exact cStar_mem_cbase_STR
-  refine ⟨x, hreg, region_subset_domain_STR hreg, ?_, ?_⟩
-  · obtain ⟨-, hs⟩ := mem_fibre_STR.1 hx
-    rw [hs, qOfBase_cStar_STR]
-  · rw [fibre_height_STR cStar_STR x hx, norm_cStar_STR]
+    exact cStar_mem_cbase
+  refine ⟨x, hreg, region_subset_domain hreg, ?_, ?_⟩
+  · obtain ⟨-, hs⟩ := mem_fibre.1 hx
+    rw [hs, qOfBase_cStar]
+  · rw [fibre_height cStar x hx, norm_cStar]
     norm_num
 
-theorem domain_nonempty_STR : ((rows_STR.circle.domain : Set Wc.Carrier)).Nonempty := by
-  obtain ⟨p, -, hp, -⟩ := region_nonempty_STR
+theorem domain_nonempty : ((rows.circle.domain : Set Wc.Carrier)).Nonempty := by
+  obtain ⟨p, -, hp, -⟩ := region_nonempty
   exact ⟨p, hp⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

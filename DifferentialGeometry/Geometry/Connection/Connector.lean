@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Connection.AlongCurve
 
 noncomputable section

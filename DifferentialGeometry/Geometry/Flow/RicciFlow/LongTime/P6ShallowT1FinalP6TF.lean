@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowPointPickC11PT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowT1FinalCoreP6TF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -24,7 +26,7 @@ def PickedCenterNeighborhood_final_C11PT1 (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : 
     (GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
       K.horizon)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
-  PickedCenterNeighborhood_C11PT Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y ∧
+  PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y ∧
   ∀ v : ℝ, K.time (Fin.last K.eventCount) < v → v < K.horizon →
     (σ : ℝ) - Tc / Rn ≤ v → v ≤ σ →
   ∀ x₁ ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y
@@ -53,7 +55,7 @@ def PickedCenterNeighborhood_final_C11PT1 (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : 
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-theorem pickedCenterNeighborhood_final_zero_C11PT1 (Dw Tc θ Rn qthr ρ κ ε C1 C2 : ℝ)
+theorem pickedCenterNeighborhood_zero (Dw Tc θ Rn qthr ρ κ ε C1 C2 : ℝ)
     (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
     (GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
       K.horizon)
@@ -67,17 +69,17 @@ theorem pickedCenterNeighborhood_final_zero_C11PT1 (Dw Tc θ Rn qthr ρ κ ε C1
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
 
-theorem pickedCenterNeighborhood_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
+theorem has_picked_center_neighborhood_of_window_le {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ : θ' ≤ θ) (hRn : 0 < Rn)
-    (h : PickedCenterNeighborhood_C11PT Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
-    PickedCenterNeighborhood_C11PT Dw Dc Tc θ' Rn qthr ρ κ ε C1 C2 Cgrad K σ y := by
+    (h : PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y) :
+    PickedCenterNeighborhood Dw Dc Tc θ' Rn qthr ρ κ ε C1 C2 Cgrad K σ y := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   obtain ⟨h1, h2, h3⟩ := h j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   have hd : θ' / Rn ≤ θ / Rn := div_le_div_of_nonneg_right hθ hRn.le
   exact ⟨h1, fun v' hv' hle => h2 v' hv' (by linarith), fun τ hτ => h3 τ (by linarith)⟩
 
-theorem pickedCenterNeighborhood_final_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
+theorem pickedCenterNeighborhood_mono {Dw Dc Tc θ θ' Rn qthr ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
     {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
       K.horizon}
@@ -85,7 +87,7 @@ theorem pickedCenterNeighborhood_final_mono_C11PT1 {Dw Dc Tc θ θ' Rn qthr ρ �
     {y : (K.toHistory.stageAt σ).Carrier} (hθ : θ' ≤ θ) (hRn : 0 < Rn)
     (h : PickedCenterNeighborhood_final_C11PT1 Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K GF σ y) :
     PickedCenterNeighborhood_final_C11PT1 Dw Dc Tc θ' Rn qthr ρ κ ε C1 C2 Cgrad K GF σ y := by
-  refine ⟨pickedCenterNeighborhood_mono_C11PT1 hθ hRn h.1, ?_⟩
+  refine ⟨has_picked_center_neighborhood_of_window_le hθ hRn h.1, ?_⟩
   intro v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   obtain ⟨h1, h2, h3⟩ := h.2 v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   have hd : θ' / Rn ≤ θ / Rn := div_le_div_of_nonneg_right hθ hRn.le
@@ -95,7 +97,7 @@ end Contract
 
 section Payment
 
-theorem kswHUF_of_pickedCenter_final_C11PT1 {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
+theorem kswHUF_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
     {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
       K.horizon}
@@ -152,21 +154,20 @@ theorem kswHUF_of_pickedCenter_final_C11PT1 {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C
       have : Rad / Real.sqrt (GF.flow.scalar v w) ≤ 0 :=
         div_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le (Real.sqrt_nonneg _)
       linarith
-    have hDd : 0 < Dd / Real.sqrt Rn := ENNReal.ofReal_pos.mp (zero_le.trans_lt hzw)
     have hRq : Rad / Real.sqrt (GF.flow.scalar v w) ≤ Rad / Real.sqrt Rn :=
       div_le_div_of_nonneg_left hRad0 (Real.sqrt_pos.2 hRn) (Real.sqrt_le_sqrt hRw)
-    change riemannianEDistOf (GF.flow.base.metric v)
-      (tr.point (Fin.last K.eventCount) le_rfl hjσ) x < ENNReal.ofReal ((Dd + Rad) / Real.sqrt Rn)
-    calc riemannianEDistOf (GF.flow.base.metric v)
-          (tr.point (Fin.last K.eventCount) le_rfl hjσ) x
-        ≤ riemannianEDistOf (GF.flow.base.metric v)
-            (tr.point (Fin.last K.eventCount) le_rfl hjσ) w +
-          riemannianEDistOf (GF.flow.base.metric v) w x :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ < ENNReal.ofReal (Dd / Real.sqrt Rn) + ENNReal.ofReal (Rad / Real.sqrt Rn) :=
-          ENNReal.add_lt_add hzw (hx'.trans_le (ENNReal.ofReal_le_ofReal hRq))
-      _ = ENNReal.ofReal ((Dd + Rad) / Real.sqrt Rn) := by
-          rw [← ENNReal.ofReal_add hDd.le (hRad.le.trans hRq), add_div]
+    have hmono : Dd / Real.sqrt Rn + Rad / Real.sqrt (GF.flow.scalar v w) ≤
+        (Dd + Rad) / Real.sqrt Rn := by
+      rw [add_div]
+      exact add_le_add (le_refl _) hRq
+    exact (DifferentialGeometry.riemannianBallOf_subset_of_edist_lt
+      (g := GF.flow.base.metric v)
+      (p := tr.point (Fin.last K.eventCount) le_rfl hjσ) (q := w)
+      (r := Rad / Real.sqrt (GF.flow.scalar v w))
+      (R := Dd / Real.sqrt Rn) hzw).trans
+      (DifferentialGeometry.riemannianBallOf_mono
+        (GF.flow.base.metric v)
+        (tr.point (Fin.last K.eventCount) le_rfl hjσ) hmono) hx
   refine ⟨fun x hx hC => (hPC.2 v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x (hsub x hx)).1 hC,
     fun x hx v' hv' hθ' hC => (hPC.2 v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x (hsub x hx)).2.1 v' hv'
       (by linarith) hC,
@@ -297,7 +298,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF
   have hθ : 0 < min θ₀ (1 / 2) := lt_min hθ₀ one_half_pos
   have hθle : min θ₀ (1 / 2) ≤ θ₀ := min_le_left _ _
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_final_short_P6TF (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.hsliceR_lateHI_core_short (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hθ (min_le_right _ _) hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI hcanK hδF hacc hrad
       hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hqR hT₀ Tn aSeed haT hsT has
       pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -309,8 +310,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF
     have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
       rw [neg_div, sub_neg_eq_add]
       exact hvσ1
-    exact kswHU_of_pickedCenter_C11PT hθ.le (hRpos n)
-      (pickedCenterNeighborhood_mono_C11PT1 hθle (hRpos n) hn.1) j' v hv1 hv2 hvT
+    exact kswHU_of_pickedCenter hθ.le (hRpos n)
+      (has_picked_center_neighborhood_of_window_le hθle (hRpos n) hn.1) j' v hv1 hv2 hvT
       (by linarith) x₁ hx₁ hjσ tr w hzw hRw
   · filter_upwards [hPC] with n hn
     intro v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr _ _ w _ hzw hRw
@@ -318,8 +319,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF
     have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
       rw [neg_div, sub_neg_eq_add]
       exact hvσ1
-    exact kswHUF_of_pickedCenter_final_C11PT1 hθ.le (hRpos n)
-      (pickedCenterNeighborhood_final_mono_C11PT1 hθle (hRpos n) hn) v hv1 hv2 hvT
+    exact kswHUF_of_pickedCenter hθ.le (hRpos n)
+      (pickedCenterNeighborhood_mono hθle (hRpos n) hn) v hv1 hv2 hvT
       (by linarith) x₁ hx₁ hjσ tr w hzw hRw
 
 theorem ObservedHistory.shallowSliceRC_of_pickedCenter_final_P6TF
@@ -398,7 +399,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedCenter_final_P6TF
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
       PickedCenterNeighborhood_final_C11PT1 Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1
         C2 Cgrad (K n) (G n) (σ n) (y n)) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
     ObservedHistory.hsliceR_lateHI_core_pickedCenter_final_P6TF (C1 := C1) (C2 := C2)

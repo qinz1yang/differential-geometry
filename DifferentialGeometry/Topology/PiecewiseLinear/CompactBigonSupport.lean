@@ -14,14 +14,14 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3}
-  {H : Finset E3 → Set E3} {tgtV : Section34CompactVertexIndex K K' → Set E3}
-  {tgtEBd : Section34CompactEdgeIndex K K' → Set E3}
-  {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {H : Finset E3 → Set E3} {tgtV : CompactVertexIndex K K' → Set E3}
+  {tgtEBd : CompactEdgeIndex K K' → Set E3}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem section34CompactBigon_disjoint_other_faceBall
-    (hinv : Section34CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
-    {s s' : Section34CompactSimplexIndex K 3} (hss' : s ≠ s')
-    {e : Section34CompactEdgeIndex K K'} {B B' Bb Dj Jd : Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    {s s' : CompactSimplexIndex K 3} (hss' : s ≠ s')
+    {e : CompactEdgeIndex K K'} {B B' Bb Dj Jd : Set E3}
     (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ tgtEBd e) (hBB' : B ∩ B' = Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDS : Dj ⊆ frontier (⋃ w, tgtV w))

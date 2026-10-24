@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskCharts_G1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}}
@@ -30,10 +30,10 @@ theorem wholeComponent_subset_edgePiece_G1 (C : P.EdgeBaseComponent) :
 
 theorem mem_wholeComponent_of_G1 {y : P.source} (hy : P.proj y ∈ P.cbase)
     (hl : P.height y ≤ P.level) :
-    (y : W.Carrier) ∈ P.wholeComponent (ActualComponent.of hy) :=
+    (y : W.Carrier) ∈ P.wholeComponent (Component.of hy) :=
   ⟨y, ⟨mem_connectedComponentIn hy, hl⟩, rfl⟩
 
-theorem connectedComponentIn_edgePiece_subset_G1 {C : P.EdgeBaseComponent} {x : W.Carrier}
+theorem connectedComponentIn_edgePiece_subset {C : P.EdgeBaseComponent} {x : W.Carrier}
     (hx : x ∈ P.wholeComponent C) :
     connectedComponentIn P.edgePiece x ⊆ P.wholeComponent C := by
   obtain ⟨y, ⟨hyC, hyl⟩, rfl⟩ := hx
@@ -72,10 +72,10 @@ theorem connectedComponentIn_edgePiece_subset_G1 {C : P.EdgeBaseComponent} {x : 
   rw [← hC]
   exact hproj ⟨w, hz, rfl⟩
 
-theorem connectedComponentIn_edgePiece_eq_G1 {C : P.EdgeBaseComponent} {x : W.Carrier}
+theorem connectedComponentIn_edgePiece_eq {C : P.EdgeBaseComponent} {x : W.Carrier}
     (hx : x ∈ P.wholeComponent C) (hC : IsPreconnected (P.wholeComponent C)) :
     connectedComponentIn P.edgePiece x = P.wholeComponent C :=
-  Subset.antisymm (P.connectedComponentIn_edgePiece_subset_G1 hx)
+  Subset.antisymm (P.connectedComponentIn_edgePiece_subset hx)
     (hC.subset_connectedComponentIn hx (P.wholeComponent_subset_edgePiece_G1 C))
 
 end EdgeBundle
@@ -84,8 +84,7 @@ namespace EdgeComponentModels
 
 variable {P : EdgeBundle W} (M : EdgeComponentModels P)
 
-
-theorem wholeComponent_isPreconnected_G1 (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
+theorem wholeComponent_isPreconnected (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
     IsPreconnected (P.wholeComponent (M.componentEquiv s)) := by
   rcases s with i | j
   · rw [← M.intervalTriv_range i]
@@ -97,7 +96,7 @@ theorem wholeComponent_isPreconnected_G1 (s : Fin M.intervalCount ⊕ Fin M.circ
     have : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
     exact isPreconnected_range (M.circleTriv_smooth j).continuous
 
-theorem wholeComponent_nonempty_G1 (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
+theorem wholeComponent_nonempty (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
     (P.wholeComponent (M.componentEquiv s)).Nonempty := by
   rcases s with i | j
   · rw [← M.intervalTriv_range i]
@@ -105,46 +104,46 @@ theorem wholeComponent_nonempty_G1 (s : Fin M.intervalCount ⊕ Fin M.circleCoun
   · rw [← M.circleTriv_range j]
     exact ⟨_, (closedCellCenter 2, 1), rfl⟩
 
-def actualComponent_G1 (s : Fin M.intervalCount ⊕ Fin M.circleCount) : P.EdgeActualComponent :=
-  ⟨P.wholeComponent (M.componentEquiv s), (M.wholeComponent_nonempty_G1 s).some,
-    P.wholeComponent_subset_edgePiece_G1 _ (M.wholeComponent_nonempty_G1 s).some_mem,
-    (P.connectedComponentIn_edgePiece_eq_G1 (M.wholeComponent_nonempty_G1 s).some_mem
-      (M.wholeComponent_isPreconnected_G1 s)).symm⟩
+def actualComponent (s : Fin M.intervalCount ⊕ Fin M.circleCount) : P.EdgeComponent :=
+  ⟨P.wholeComponent (M.componentEquiv s), (M.wholeComponent_nonempty s).some,
+    P.wholeComponent_subset_edgePiece_G1 _ (M.wholeComponent_nonempty s).some_mem,
+    (P.connectedComponentIn_edgePiece_eq (M.wholeComponent_nonempty s).some_mem
+      (M.wholeComponent_isPreconnected s)).symm⟩
 
 theorem actualComponent_G1_val (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
-    (M.actualComponent_G1 s).1 = P.wholeComponent (M.componentEquiv s) :=
+    (M.actualComponent s).1 = P.wholeComponent (M.componentEquiv s) :=
   rfl
 
-theorem actualComponent_G1_injective : Injective M.actualComponent_G1 := by
+theorem actualComponent_G1_injective : Injective M.actualComponent := by
   intro s s' hss'
   have hval : P.wholeComponent (M.componentEquiv s) = P.wholeComponent (M.componentEquiv s') :=
     congrArg Subtype.val hss'
   by_contra hne
   have hdisj := P.wholeComponent_disjoint fun h => hne (M.componentEquiv.injective h)
   rw [hval] at hdisj
-  obtain ⟨x, hx⟩ := M.wholeComponent_nonempty_G1 s'
+  obtain ⟨x, hx⟩ := M.wholeComponent_nonempty s'
   exact Set.disjoint_left.1 hdisj hx hx
 
-theorem actualComponent_G1_surjective : Surjective M.actualComponent_G1 := by
+theorem actualComponent_G1_surjective : Surjective M.actualComponent := by
   rintro ⟨K, x, hx, rfl⟩
   obtain ⟨y, ⟨hy, hl⟩, rfl⟩ := hx
-  refine ⟨M.componentEquiv.symm (ActualComponent.of hy), Subtype.ext ?_⟩
+  refine ⟨M.componentEquiv.symm (Component.of hy), Subtype.ext ?_⟩
   have hmem : (y : W.Carrier) ∈ P.wholeComponent
-      (M.componentEquiv (M.componentEquiv.symm (ActualComponent.of hy))) := by
+      (M.componentEquiv (M.componentEquiv.symm (Component.of hy))) := by
     rw [Equiv.apply_symm_apply]
     exact P.mem_wholeComponent_of_G1 hy hl
-  exact (P.connectedComponentIn_edgePiece_eq_G1 hmem (M.wholeComponent_isPreconnected_G1 _)).symm
+  exact (P.connectedComponentIn_edgePiece_eq hmem (M.wholeComponent_isPreconnected _)).symm
 
-def totalComponentEquivOf_G1 :
-    (Fin M.intervalCount ⊕ Fin M.circleCount) ≃ P.EdgeActualComponent :=
-  Equiv.ofBijective M.actualComponent_G1
+def totalComponentEquivOf :
+    (Fin M.intervalCount ⊕ Fin M.circleCount) ≃ P.EdgeComponent :=
+  Equiv.ofBijective M.actualComponent
     ⟨M.actualComponent_G1_injective, M.actualComponent_G1_surjective⟩
 
 end EdgeComponentModels
 
-theorem totalComponentEquiv_G1 (P : EdgeBundle W) (M : EdgeComponentModels P) :
-    ∃ e : (Fin M.intervalCount ⊕ Fin M.circleCount) ≃ P.EdgeActualComponent,
+theorem totalComponentEquiv (P : EdgeBundle W) (M : EdgeComponentModels P) :
+    ∃ e : (Fin M.intervalCount ⊕ Fin M.circleCount) ≃ P.EdgeComponent,
       ∀ s, (e s).1 = P.wholeComponent (M.componentEquiv s) :=
-  ⟨M.totalComponentEquivOf_G1, fun _ => rfl⟩
+  ⟨M.totalComponentEquivOf, fun _ => rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

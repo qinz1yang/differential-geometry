@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6R4DriverGateHCT
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,14 +19,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem conj1_arith_HTP {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1 : 1 ≤ ρ2)
+theorem conj1_arith {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1 : 1 ≤ ρ2)
     (hceil : Rk ≤ ρ2) (hS : (2 * (A + C) + 1) * ρ2 ≤ S) : 2 * max A (C * Rk) < S := by
   have h1 : A ≤ (A + C) * ρ2 := by nlinarith
   have h2 : C * Rk ≤ (A + C) * ρ2 := by nlinarith
   have hmax : max A (C * Rk) ≤ (A + C) * ρ2 := max_le h1 h2
   nlinarith
 
-theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
@@ -37,7 +38,7 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ h, (records n e).nominalRadius h ≤ η * pF.neckRadius t) :
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -68,12 +69,12 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ k : ℝ) - T / R k) →
         Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
         Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-        (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+        (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
       ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
         ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
           2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-            (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale := by
+            (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale := by
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos
     hRr hL hsel hgood haS hTnS hroom hradii hceil i hi T hT C hC
   have hantiF : AntitoneOn pF.neckRadius (Ici 0) := by
@@ -91,7 +92,7 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
       div_le_one (by positivity)]
     nlinarith
   obtain ⟨Trec, -, hTrec⟩ := hrec (1 / (N + 1)) hη
-  obtain ⟨Tδ, -, hTδ⟩ := exists_late_recenter_CXW hδ
+  obtain ⟨Tδ, -, hTδ⟩ := exists_late_recenter hδ
   obtain ⟨M, hM⟩ := exists_nat_ge (max Trec (2 * Tδ))
   filter_upwards [hTnS T hT, eventually_ge_atTop M] with k hk hkM e b hlt
   have hcTn : max Trec (2 * Tδ) ≤ c k * (Tn k : ℝ) := by
@@ -102,8 +103,8 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
     norm_num at hk ⊢
     linarith
   have hlate : (Tn k : ℝ) ≤ 2 * (Kh k).time e.succ := by linarith
-  have hΛδ : (pF.rescale_P6N (c k) (hc k)).recenterConstant *
-      (pF.rescale_P6N (c k) (hc k)).delta ((Kh k).time e.succ) ≤ 1 / 2 := by
+  have hΛδ : (pF.rescale (c k) (hc k)).recenterConstant *
+      (pF.rescale (c k) (hc k)).delta ((Kh k).time e.succ) ≤ 1 / 2 := by
     change pF.recenterConstant * pF.delta (c k * (Kh k).time e.succ) ≤ 1 / 2
     apply hTδ
     have h1 := mul_le_mul_of_nonneg_left hlate (hc k).le
@@ -112,12 +113,12 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTr : Trec / c k ≤ (Tn k : ℝ) := by
     rw [div_le_iff₀ (hc k)]
     linarith [(le_max_left Trec (2 * Tδ)).trans hcTn]
-  have hsep := sepRhoPlus'_of_recentSupply_P6SF ((records (ind k) e).rescale_P6M (c k) (hc k)) b
-    (antitoneOn_rescale_P6N_HCT hantiF (hc k)) hΛδ hη.le hηN (Tn k).2.1 hTr hlate
-    (fun s hs hmem => hrecK_of_recent_HCT records (fun t ht n i' hm => hTrec t ht n i' hm)
+  have hsep := sepRhoPlus'_of_recentSupply ((records (ind k) e).rescale (c k) (hc k)) b
+    (antitoneOn_rescale hantiF (hc k)) hΛδ hη.le hηN (Tn k).2.1 hTr hlate
+    (fun s hs hmem => hrecK_of_recent records (fun t ht n i' hm => hTrec t ht n i' hm)
       (ind k) (hc k) e s hs hmem)
-  have hρe : (pF.rescale_P6N (c k) (hc k)).neckRadius (Tn k) =
-      (q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) := by
+  have hρe : (pF.rescale (c k) (hc k)).neckRadius (Tn k) =
+      (q.rescale (c k) (hc k)).neckRadius (Tn k) := by
     change pF.neckRadius (c k * (Tn k : ℝ)) / Real.sqrt (c k) =
       q.neckRadius (c k * (Tn k : ℝ)) / Real.sqrt (c k)
     rw [hpq _ (mul_nonneg (hc k).le (Tn k).2.1)]
@@ -126,11 +127,11 @@ theorem conj1_of_recent_ceil_HTP {P : OrientedThreeStage.{u}} {g : P.Metric}
     have := hRr k
     have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     linarith
-  exact conj1_arith_HTP hA0 hC (hR1.trans (hceil k)) (hceil k) hsep
+  exact conj1_arith hA0 hC (hR1.trans (hceil k)) (hceil k) hsep
 
 namespace ObservedHistory
 
-theorem curvatureLB_stage_of_eventPinched_HTP (K : RetainedCoreHistory.{u})
+theorem curvatureLB_stage_of_eventPinched (K : RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow

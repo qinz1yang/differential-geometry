@@ -1,6 +1,30 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeStage74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimArcExits2OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimExitAtOCL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainSlimArcExits2OCL
+import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCusp74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeSetEqOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCutOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimLoopExitsRel74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimZeroEndFace74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Fibration.StageChainGoodCutOCL
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits74
 
 set_option autoImplicit false
 
@@ -11,123 +35,123 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
-  (P : ClosedStageGeometryU74 (S.goodCut_OCL B hT hεr) zero)
+  (P : ClosedStageGeometry (S.goodCut B hT hεr) zero)
 
-theorem exists_slimArcExit2_OCL (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃_OCL hεr).m) :
+theorem exists_slimArcExit2 (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃ hεr).m) :
     ∃ x : SlimPieceExit74 P.A.zero P.A.cusp,
-      range x.piece.map = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-        ((S.chain.slimD₃_OCL hεr).arc k '' Icc 0 1)) ∧
+      range x.piece.map = M.ψ '' (S.chain.slimMap ⁻¹'
+        ((S.chain.slimD₃ hεr).arc k '' Icc 0 1)) ∧
       ((∃ a : SphereArcExit74 P.A.zero P.A.cusp, x = .sphereArc a ∧
-          (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) =
-            (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-          (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-            {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
+          (∀ z, S.chain.slimMap (M.ψ.symm (a.F z)) =
+            (S.chain.slimD₃ hεr).arc k z.2) ∧
+          (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap ⁻¹'
+            {(S.chain.slimD₃ hεr).arc k (iccEnd b)})) ∧
           ∀ b : Bool, a.ends.kind b = none →
-            ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
+            ∃ (Ne : Set S.blockSpace) (e : S.blockSpace → ℝ),
               IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
               (∀ y ∈ (a.ends.near b : Set W.Carrier),
-                S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
+                S.chain.slimMap (M.ψ.symm y) ∈ Ne) ∧
               ∀ y ∈ (a.ends.near b : Set W.Carrier),
-                a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y))) ∨
+                a.ends.fn b y = e (S.chain.slimMap (M.ψ.symm y))) ∨
         (∃ a : TorusArcExit74 P.A.zero P.A.cusp, x = .torusArc a ∧
-          (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) =
-            (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-          (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-            {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
+          (∀ z, S.chain.slimMap (M.ψ.symm (a.F z)) =
+            (S.chain.slimD₃ hεr).arc k z.2) ∧
+          (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap ⁻¹'
+            {(S.chain.slimD₃ hεr).arc k (iccEnd b)})) ∧
           ∀ b : Bool, a.ends.kind b = none →
-            ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
+            ∃ (Ne : Set S.blockSpace) (e : S.blockSpace → ℝ),
               IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
               (∀ y ∈ (a.ends.near b : Set W.Carrier),
-                S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
+                S.chain.slimMap (M.ψ.symm y) ∈ Ne) ∧
               ∀ y ∈ (a.ends.near b : Set W.Carrier),
-                a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y)))) := by
-  obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec_OCL hεr
-  exact S.chain.slim_arc_exit2_OCL hεr hK M.ψ M.boundary_empty_R74
-    (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr) hD hKs hKF
-    (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr)
+                a.ends.fn b y = e (S.chain.slimMap (M.ψ.symm y)))) := by
+  obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
+  exact S.chain.slim_arc_exit2 hεr hK M.ψ M.boundary_empty
+    (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
+    (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr)
     (fun y hy hs hne => S.zero_end_face74 zero hεr hy hs hne) k
 
-theorem exists_slimLoopExit_OCL (hK : 5 ≤ K) (j : Fin (S.chain.slimD₃_OCL hεr).l) :
+theorem exists_slimLoopExit (hK : 5 ≤ K) (j : Fin (S.chain.slimD₃ hεr).l) :
     ∃ x : SlimPieceExit74 P.A.zero P.A.cusp,
-      range x.piece.map = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-        range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
+      range x.piece.map = M.ψ '' (S.chain.slimMap ⁻¹'
+        range ((S.chain.slimD₃ hεr).loop j)) ∧
       ((∃ l : SphereLoopExit74 W, x = .sphereLoop l ∧
-          l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-            range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
+          l.region.O = M.ψ '' (S.chain.slimMap ⁻¹'
+            range ((S.chain.slimD₃ hεr).loop j)) ∧
           ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-            S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t) ∨
+            S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t) ∨
         (∃ l : TorusLoopExit74 W, x = .torusLoop l ∧
-          l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-            range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
+          l.region.O = M.ψ '' (S.chain.slimMap ⁻¹'
+            range ((S.chain.slimD₃ hεr).loop j)) ∧
           ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-            S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t)) :=
-  S.chain.slim_loop_exit_rel74 hK M.ψ M.boundary_empty_R74 (S.chain.slimD₃_OCL hεr) j
+            S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
+  S.chain.slim_loop_exit_rel74 hK M.ψ M.boundary_empty (S.chain.slimD₃ hεr) j
 
-theorem exists_slimExit_rel2_OCL (hK : 5 ≤ K) :
+theorem exists_slimExit_rel2 (hK : 5 ≤ K) :
     ∃ Xe : SlimExit74 P.A P.cut,
-      (∀ k : Fin (S.chain.slimD₃_OCL hεr).m, ∃ jx : Fin Xe.count,
-        (P.comp (Xe.componentEquiv jx)).1 = (S.chain.slimD₃_OCL hεr).arc k '' Icc 0 1 ∧
+      (∀ k : Fin (S.chain.slimD₃ hεr).m, ∃ jx : Fin Xe.count,
+        (P.comp (Xe.componentEquiv jx)).1 = (S.chain.slimD₃ hεr).arc k '' Icc 0 1 ∧
         ((∃ a : SphereArcExit74 P.A.zero P.A.cusp, Xe.exit jx = .sphereArc a ∧
-            (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) =
-              (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-            (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-              {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
+            (∀ z, S.chain.slimMap (M.ψ.symm (a.F z)) =
+              (S.chain.slimD₃ hεr).arc k z.2) ∧
+            (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap ⁻¹'
+              {(S.chain.slimD₃ hεr).arc k (iccEnd b)})) ∧
             ∀ b : Bool, a.ends.kind b = none →
-              ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
+              ∃ (Ne : Set S.blockSpace) (e : S.blockSpace → ℝ),
                 IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
                 (∀ y ∈ (a.ends.near b : Set W.Carrier),
-                  S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
+                  S.chain.slimMap (M.ψ.symm y) ∈ Ne) ∧
                 ∀ y ∈ (a.ends.near b : Set W.Carrier),
-                  a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y))) ∨
+                  a.ends.fn b y = e (S.chain.slimMap (M.ψ.symm y))) ∨
           (∃ a : TorusArcExit74 P.A.zero P.A.cusp, Xe.exit jx = .torusArc a ∧
-            (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) =
-              (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-            (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-              {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
+            (∀ z, S.chain.slimMap (M.ψ.symm (a.F z)) =
+              (S.chain.slimD₃ hεr).arc k z.2) ∧
+            (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap ⁻¹'
+              {(S.chain.slimD₃ hεr).arc k (iccEnd b)})) ∧
             ∀ b : Bool, a.ends.kind b = none →
-              ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
+              ∃ (Ne : Set S.blockSpace) (e : S.blockSpace → ℝ),
                 IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
                 (∀ y ∈ (a.ends.near b : Set W.Carrier),
-                  S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
+                  S.chain.slimMap (M.ψ.symm y) ∈ Ne) ∧
                 ∀ y ∈ (a.ends.near b : Set W.Carrier),
-                  a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y))))) ∧
-      ∀ j : Fin (S.chain.slimD₃_OCL hεr).l, ∃ jx : Fin Xe.count,
-        (P.comp (Xe.componentEquiv jx)).1 = range ((S.chain.slimD₃_OCL hεr).loop j) ∧
+                  a.ends.fn b y = e (S.chain.slimMap (M.ψ.symm y))))) ∧
+      ∀ j : Fin (S.chain.slimD₃ hεr).l, ∃ jx : Fin Xe.count,
+        (P.comp (Xe.componentEquiv jx)).1 = range ((S.chain.slimD₃ hεr).loop j) ∧
         ((∃ l : SphereLoopExit74 W, Xe.exit jx = .sphereLoop l ∧
-            l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-              range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
+            l.region.O = M.ψ '' (S.chain.slimMap ⁻¹'
+              range ((S.chain.slimD₃ hεr).loop j)) ∧
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-              S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t) ∨
+              S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t) ∨
           (∃ l : TorusLoopExit74 W, Xe.exit jx = .torusLoop l ∧
-            l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-              range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
+            l.region.O = M.ψ '' (S.chain.slimMap ⁻¹'
+              range ((S.chain.slimD₃ hεr).loop j)) ∧
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-              S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t)) :=
-  exists_slimExit74_of_exits P.slim_ident (S.chain.slimD₃_OCL hεr) P.comp P.comp_eq
+              S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
+  exists_slimExit74_of_exits P.slim_ident (S.chain.slimD₃ hεr) P.comp P.comp_eq
     _ _
-    (fun k => S.exists_slimArcExit2_OCL B hT hεr zero P hK k)
-    (fun j => S.exists_slimLoopExit_OCL B hT hεr zero P hK j)
+    (fun k => S.exists_slimArcExit2 B hT hεr zero P hK k)
+    (fun j => S.exists_slimLoopExit B hT hεr zero P hK j)
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

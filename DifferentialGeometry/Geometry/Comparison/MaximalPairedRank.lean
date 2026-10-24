@@ -22,12 +22,12 @@ theorem exists_maximal_paired_rank
     (hcomplete : ∀ z ∈ Ω, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
     {n : ℕ} (hn : 1 ≤ n) (hdim : dimH Ω ≤ n) :
     ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ ∃ q ∈ O, ∃ a b : Fin m → X,
-      PairedComparisonPacket (pairedChartQuality n m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
+      PairedAngleComparison (pairedChartQuality n m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
       ∀ z ∈ O, ∀ c d : Option (Fin m) → X, range c ∪ range d ⊆ Ω →
-        ¬ PairedComparisonPacket (pairedChartQuality n (m + 1)) {z} c d := by
+        ¬ PairedAngleComparison (pairedChartQuality n (m + 1)) {z} c d := by
   classical
   let P : ℕ → Prop := fun k => 1 ≤ k ∧ ∃ q ∈ O, ∃ a b : Fin k → X,
-    PairedComparisonPacket (pairedChartQuality n k) {q} a b ∧ range a ∪ range b ⊆ Ω
+    PairedAngleComparison (pairedChartQuality n k) {q} a b ∧ range a ∪ range b ⊆ Ω
   have h1top : 1 ≤ n + 1 := Nat.le_succ_of_le hn
   have hquality1 : pairedChartQuality n 1 ≤ 1 := by
     have h := pairedChartQuality_le_rank_bound n (by omega : 0 < 1) h1top

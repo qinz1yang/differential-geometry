@@ -1,6 +1,28 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -18,124 +40,124 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
-def torLift_FXC1 (Λ : TorusPeriods_FXC1) (j : Tor_FXC1 Λ) : E3 :=
-  (torPi_surjective_FXC1 Λ j).choose
+def torLift (Λ : TorusPeriods) (j : Tor Λ) : E3 :=
+  (torPi_surjective Λ j).choose
 
-theorem torPi_torLift_FXC1 (Λ : TorusPeriods_FXC1) (j : Tor_FXC1 Λ) :
-    torPi_FXC1 Λ (torLift_FXC1 Λ j) = j :=
-  (torPi_surjective_FXC1 Λ j).choose_spec
+theorem torPi_torLift (Λ : TorusPeriods) (j : Tor Λ) :
+    torPi Λ (torLift Λ j) = j :=
+  (torPi_surjective Λ j).choose_spec
 
-def torEta_FXC1 (Λ : TorusPeriods_FXC1) (R : ℝ) (j : Tor_FXC1 Λ) (q : Tor_FXC1 Λ) : ℝ² :=
-  R⁻¹ • ell_FXC1 Λ (torLift_FXC1 Λ j) q
+def torEta (Λ : TorusPeriods) (R : ℝ) (j : Tor Λ) (q : Tor Λ) : ℝ² :=
+  R⁻¹ • ell Λ (torLift Λ j) q
 
-theorem torEta_center_FXC1 (Λ : TorusPeriods_FXC1) (R : ℝ) (j : Tor_FXC1 Λ) :
-    torEta_FXC1 Λ R j j = 0 := by
-  have h := ell_base_FXC1 Λ (torLift_FXC1 Λ j)
-  rw [torPi_torLift_FXC1] at h
-  rw [torEta_FXC1, h, smul_zero]
+theorem torEta_center (Λ : TorusPeriods) (R : ℝ) (j : Tor Λ) :
+    torEta Λ R j j = 0 := by
+  have h := ell_base Λ (torLift Λ j)
+  rw [torPi_torLift] at h
+  rw [torEta, h, smul_zero]
 
 section Chart
 
-variable (Λ : TorusPeriods_FXC1) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod_FXC1 Λ)
+variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
 
 include hR hβ2 hβ2s hLp in
-theorem torLp_ge_FXC1 : 8 * 10 ^ 7 * R ≤ planePeriod_FXC1 Λ := by
+theorem torLp_ge : 8 * 10 ^ 7 * R ≤ planePeriod Λ := by
   refine le_trans ?_ hLp
   rw [le_div_iff₀ hβ2]
   have : 8 * 10 ^ 7 * R * β 2 ≤ 8 * 10 ^ 7 * R * (1 / 10 ^ 7) :=
     mul_le_mul_of_nonneg_left hβ2s (mul_nonneg (by norm_num) hR.le)
   linarith
 
-theorem mem_image_ellDom_of_dist_lt_FXC1 (pt : E3) (q : Tor_FXC1 Λ) {r : ℝ}
-    (hr : r ≤ planePeriod_FXC1 Λ / 2) (h : dist (torPi_FXC1 Λ pt) q < r) :
-    q ∈ torPi_FXC1 Λ '' ellDom_FXC1 Λ pt := by
-  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt_FXC1 Λ pt q h
+theorem mem_image_ellDom_of_dist_lt (pt : E3) (q : Tor Λ) {r : ℝ}
+    (hr : r ≤ planePeriod Λ / 2) (h : dist (torPi Λ pt) q < r) :
+    q ∈ torPi Λ '' ellDom Λ pt := by
+  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q h
   refine ⟨y, ?_, rfl⟩
-  change ‖planeL_FXC1 (y - pt)‖ < _
+  change ‖planeL (y - pt)‖ < _
   rw [norm_sub_rev] at hy
-  linarith [norm_planeL_le_FXC1 (y - pt)]
+  linarith [norm_planeL_le (y - pt)]
 
 include hR hβ2 hβ2s hLp in
-theorem contMDiffOn_torEta_FXC1 (j : Tor_FXC1 Λ) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta_FXC1 Λ R j)
-      (@ball _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace j 200) := by
-  have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
-  have hsm : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta_FXC1 Λ R j)
-      (torPi_FXC1 Λ '' ellDom_FXC1 Λ (torLift_FXC1 Λ j)) := by
-    have h := (contMDiffOn_ell_FXC1 Λ (torLift_FXC1 Λ j))
+theorem contMDiffOn_torEta (j : Tor Λ) :
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta Λ R j)
+      (@ball _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace j 200) := by
+  have hLp' := torLp_ge Λ hR hβ2 hβ2s hLp
+  have hsm : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta Λ R j)
+      (torPi Λ '' ellDom Λ (torLift Λ j)) := by
+    have h := (contMDiffOn_ell Λ (torLift Λ j))
     exact ((contDiff_const_smul R⁻¹).contMDiff :
       ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) ∞ fun v : ℝ² => R⁻¹ • v).comp_contMDiffOn h
   refine hsm.mono fun q hq => ?_
-  refine mem_image_ellDom_of_dist_lt_FXC1 Λ (torLift_FXC1 Λ j) q (r := 200 * R) (by nlinarith) ?_
+  refine mem_image_ellDom_of_dist_lt Λ (torLift Λ j) q (r := 200 * R) (by nlinarith) ?_
   have h2 : R⁻¹ * dist q j < 200 := hq
-  rw [dist_comm, torPi_torLift_FXC1]
+  rw [dist_comm, torPi_torLift]
   rw [inv_mul_lt_iff₀ hR] at h2
   linarith
 
 include hR hβ2 hβ2s hLp in
-theorem torEta_dist_bounds_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
+theorem torEta_dist_bounds (j q q' : Tor Λ) (hq : dist q j < 200 * R)
     (hq' : dist q' j < 200 * R) :
-    ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ ≤ R⁻¹ * dist q q' ∧
-      R⁻¹ * dist q q' ≤ ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ + R⁻¹ * (Λ.L 2 / 2) := by
-  have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
-  obtain ⟨h1, h2⟩ := ell_dist_bounds_FXC1 Λ (torLift_FXC1 Λ j) q q' (r := 200 * R) (by linarith)
-    (by rw [torPi_torLift_FXC1, dist_comm]; exact hq)
-    (by rw [torPi_torLift_FXC1, dist_comm]; exact hq')
+    ‖torEta Λ R j q - torEta Λ R j q'‖ ≤ R⁻¹ * dist q q' ∧
+      R⁻¹ * dist q q' ≤ ‖torEta Λ R j q - torEta Λ R j q'‖ + R⁻¹ * (Λ.L 2 / 2) := by
+  have hLp' := torLp_ge Λ hR hβ2 hβ2s hLp
+  obtain ⟨h1, h2⟩ := ell_dist_bounds Λ (torLift Λ j) q q' (r := 200 * R) (by linarith)
+    (by rw [torPi_torLift, dist_comm]; exact hq)
+    (by rw [torPi_torLift, dist_comm]; exact hq')
   have hRi := inv_pos.mpr hR
-  have hn : ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ =
-      R⁻¹ * ‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ := by
-    rw [torEta_FXC1, torEta_FXC1, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hRi]
+  have hn : ‖torEta Λ R j q - torEta Λ R j q'‖ =
+      R⁻¹ * ‖ell Λ (torLift Λ j) q - ell Λ (torLift Λ j) q'‖ := by
+    rw [torEta, torEta, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hRi]
   rw [hn]
   refine ⟨mul_le_mul_of_nonneg_left h1 hRi.le, ?_⟩
   calc R⁻¹ * dist q q'
-      ≤ R⁻¹ * (‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ + Λ.L 2 / 2) :=
+      ≤ R⁻¹ * (‖ell Λ (torLift Λ j) q - ell Λ (torLift Λ j) q'‖ + Λ.L 2 / 2) :=
         mul_le_mul_of_nonneg_left h2 hRi.le
-    _ = R⁻¹ * ‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ + R⁻¹ * (Λ.L 2 / 2) :=
+    _ = R⁻¹ * ‖ell Λ (torLift Λ j) q - ell Λ (torLift Λ j) q'‖ + R⁻¹ * (Λ.L 2 / 2) :=
         mul_add R⁻¹ _ _
 
 include hR hβ2 hβ2s hLp in
-theorem surjective_mfderiv_torEta_FXC1 (j q : Tor_FXC1 Λ) (hq : dist q j < 200 * R) :
-    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta_FXC1 Λ R j) q) := by
-  have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
-  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt_FXC1 Λ (torLift_FXC1 Λ j) q (r := 200 * R)
-    (by rw [torPi_torLift_FXC1, dist_comm]; exact hq)
-  have hmem : y ∈ ellDom_FXC1 Λ (torLift_FXC1 Λ j) := by
-    change ‖planeL_FXC1 (y - torLift_FXC1 Λ j)‖ < _
+theorem surjective_mfderiv_torEta (j q : Tor Λ) (hq : dist q j < 200 * R) :
+    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta Λ R j) q) := by
+  have hLp' := torLp_ge Λ hR hβ2 hβ2s hLp
+  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ (torLift Λ j) q (r := 200 * R)
+    (by rw [torPi_torLift, dist_comm]; exact hq)
+  have hmem : y ∈ ellDom Λ (torLift Λ j) := by
+    change ‖planeL (y - torLift Λ j)‖ < _
     rw [norm_sub_rev] at hy
-    nlinarith [norm_planeL_le_FXC1 (y - torLift_FXC1 Λ j)]
-  have hell := surjective_mfderiv_ell_FXC1 Λ (torLift_FXC1 Λ j) hmem
-  have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ (torLift_FXC1 Λ j))
-      (torPi_FXC1 Λ y) :=
-    ((contMDiffOn_ell_FXC1 Λ (torLift_FXC1 Λ j)).contMDiffAt
-      ((isOpen_image_ellDom_FXC1 Λ (torLift_FXC1 Λ j)).mem_nhds ⟨y, hmem, rfl⟩)).mdifferentiableAt
+    nlinarith [norm_planeL_le (y - torLift Λ j)]
+  have hell := surjective_mfderiv_ell Λ (torLift Λ j) hmem
+  have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j))
+      (torPi Λ y) :=
+    ((contMDiffOn_ell Λ (torLift Λ j)).contMDiffAt
+      ((isOpen_image_ellDom Λ (torLift Λ j)).mem_nhds ⟨y, hmem, rfl⟩)).mdifferentiableAt
       (by decide)
   have hL : MDifferentiableAt 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) (fun v : ℝ² => R⁻¹ • v)
-      (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ y)) :=
+      (ell Λ (torLift Λ j) (torPi Λ y)) :=
     ((contDiff_const_smul R⁻¹ : ContDiff ℝ ∞ fun v : ℝ² => R⁻¹ • v).contMDiff.mdifferentiableAt
       (by simp))
-  have hcomp := mfderiv_comp (torPi_FXC1 Λ y) hL hdiff
+  have hcomp := mfderiv_comp (torPi Λ y) hL hdiff
   have hLd : mfderiv 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) (fun v : ℝ² => R⁻¹ • v)
-      (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ y)) =
+      (ell Λ (torLift Λ j) (torPi Λ y)) =
       (R⁻¹ • ContinuousLinearMap.id ℝ ℝ² : ℝ² →L[ℝ] ℝ²) := by
     rw [mfderiv_eq_fderiv]
-    exact ((hasFDerivAt_id (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ y))).const_smul R⁻¹).fderiv
-  have hη : torEta_FXC1 Λ R j =
-      (fun v : ℝ² => R⁻¹ • v) ∘ ell_FXC1 Λ (torLift_FXC1 Λ j) := rfl
+    exact ((hasFDerivAt_id (ell Λ (torLift Λ j) (torPi Λ y))).const_smul R⁻¹).fderiv
+  have hη : torEta Λ R j =
+      (fun v : ℝ² => R⁻¹ • v) ∘ ell Λ (torLift Λ j) := rfl
   rw [hη, hcomp, hLd]
   intro w
   let w' : ℝ² := w
   obtain ⟨u, hu⟩ := hell (R • w')
   refine ⟨u, ?_⟩
   have h3 : R⁻¹ • (R • w') = w' := by rw [smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
-  change R⁻¹ • mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ (torLift_FXC1 Λ j)) (torPi_FXC1 Λ y) u = w'
+  change R⁻¹ • mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j)) (torPi Λ y) u = w'
   rw [hu]
   exact h3
 
 include hR hβ2s hL2 in
-theorem torEps_le_FXC1 : R⁻¹ * (Λ.L 2 / 2) ≤ 1 / 10 ^ 7 := by
+theorem torEps_le : R⁻¹ * (Λ.L 2 / 2) ≤ 1 / 10 ^ 7 := by
   have hRi := inv_pos.mpr hR
   have h1 : R⁻¹ * (Λ.L 2 / 2) ≤ R⁻¹ * (R * β 2 / 2) := by
     apply mul_le_mul_of_nonneg_left _ hRi.le
@@ -144,80 +166,80 @@ theorem torEps_le_FXC1 : R⁻¹ * (Λ.L 2 / 2) ≤ 1 / 10 ^ 7 := by
   linarith
 
 include hR hβ2 hβ2s hLp in
-theorem torEta_dist_le_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
+theorem torEta_dist_le (j q q' : Tor Λ) (hq : dist q j < 200 * R)
     (hq' : dist q' j < 200 * R) :
-    dist (torEta_FXC1 Λ R j q) (torEta_FXC1 Λ R j q') ≤ 2 * (R⁻¹ * dist q q') := by
-  have h := (torEta_dist_bounds_FXC1 Λ hR hβ2 hβ2s hLp j q q' hq hq').1
+    dist (torEta Λ R j q) (torEta Λ R j q') ≤ 2 * (R⁻¹ * dist q q') := by
+  have h := (torEta_dist_bounds Λ hR hβ2 hβ2s hLp j q q' hq hq').1
   rw [dist_eq_norm]
   have : 0 ≤ R⁻¹ * dist q q' := mul_nonneg (inv_pos.mpr hR).le dist_nonneg
   linarith
 
 include hR in
-theorem torRescaledBall_FXC1 {x j : Tor_FXC1 Λ} {r : ℝ}
-    (h : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
+theorem torRescaledBall {x j : Tor Λ} {r : ℝ}
+    (h : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
     dist x j < r * R := by
   rw [mul_comm r R]
   exact (inv_mul_lt_iff₀ hR).mp h
 
 include hR hβ2 hβ2s hLp in
-theorem torEta_lipschitz_FXC1 (j x y : Tor_FXC1 Λ)
-    (hx : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
-    (hy : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist y j < 200) :
-    dist (torEta_FXC1 Λ R j x) (torEta_FXC1 Λ R j y) ≤
-      2 * @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x y := by
-  have h := torEta_dist_le_FXC1 Λ hR hβ2 hβ2s hLp j x y
-    (by simpa using torRescaledBall_FXC1 Λ hR hx)
-    (by simpa using torRescaledBall_FXC1 Λ hR hy)
+theorem torEta_lipschitz (j x y : Tor Λ)
+    (hx : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
+    (hy : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist y j < 200) :
+    dist (torEta Λ R j x) (torEta Λ R j y) ≤
+      2 * @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x y := by
+  have h := torEta_dist_le Λ hR hβ2 hβ2s hLp j x y
+    (by simpa using torRescaledBall Λ hR hx)
+    (by simpa using torRescaledBall Λ hR hy)
   exact h
 
 include hR hβ2 hβ2s hL2 hLp in
-theorem torEta_enclosure_FXC1 (j x : Tor_FXC1 Λ) {a : ℝ}
-    (hx : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
-    (h : ‖torEta_FXC1 Λ R j x‖ < a) :
-    @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < a + 1 / 10 ^ 7 := by
-  have hb := (torEta_dist_bounds_FXC1 Λ hR hβ2 hβ2s hLp j x j
-    (torRescaledBall_FXC1 Λ hR hx)
+theorem torEta_enclosure (j x : Tor Λ) {a : ℝ}
+    (hx : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
+    (h : ‖torEta Λ R j x‖ < a) :
+    @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < a + 1 / 10 ^ 7 := by
+  have hb := (torEta_dist_bounds Λ hR hβ2 hβ2s hLp j x j
+    (torRescaledBall Λ hR hx)
     (by
-      rw [@dist_self _ (torMS_FXC1 Λ).toPseudoMetricSpace j]
+      rw [@dist_self _ (torMS Λ).toPseudoMetricSpace j]
       exact mul_pos (by norm_num) hR)).2
-  rw [torEta_center_FXC1, sub_zero] at hb
+  rw [torEta_center, sub_zero] at hb
   change R⁻¹ * dist x j < a + 1 / 10 ^ 7
-  exact hb.trans_lt (add_lt_add_of_lt_of_le h (torEps_le_FXC1 Λ hR hβ2s hL2))
+  exact hb.trans_lt (add_lt_add_of_lt_of_le h (torEps_le Λ hR hβ2s hL2))
 
 include hR hβ2 hβ2s hL2 hLp in
-def torChart_FXC1 (j : Tor_FXC1 Λ) :
-    letI := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
-    CircleChart 𝓘(ℝ, E3) (Tor_FXC1 Λ) := by
+def torChart (j : Tor Λ) :
+    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    CircleChart 𝓘(ℝ, E3) (Tor Λ) := by
   have hRi := inv_pos.mpr hR
-  have hMc : CompleteSpace (Tor_FXC1 Λ) := complete_of_compact
-  have hrank : ∀ x : Tor_FXC1 Λ,
-      @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ hRi).toDist x j < 200 →
-      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta_FXC1 Λ R j) x) := fun x hx =>
-    surjective_mfderiv_torEta_FXC1 Λ hR hβ2 hβ2s hLp j x
-      (by simpa using torRescaledBall_FXC1 Λ hR hx)
-  letI := (torMS_FXC1 Λ).rescale R⁻¹ hRi
-  letI := radialScaledBundle (torMetric_FXC1 Λ) R⁻¹ hRi
-  letI : IsContinuousRiemannianBundle E3 (fun x : Tor_FXC1 Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous (torMetric_FXC1 Λ) R⁻¹ hRi
-  letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor_FXC1 Λ) :=
-    radialScaledManifold (m := torMS_FXC1 Λ) (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ) R⁻¹ hRi
-  letI : CompleteSpace (Tor_FXC1 Λ) :=
-    ((torMS_FXC1 Λ).rescale_completeSpace_iff R⁻¹ hRi).mpr hMc
-  let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor_FXC1 Λ) :=
-    scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (torMetric_FXC1 Λ)
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor_FXC1 Λ) gR :=
+  have hMc : CompleteSpace (Tor Λ) := complete_of_compact
+  have hrank : ∀ x : Tor Λ,
+      @dist _ ((torMS Λ).rescale R⁻¹ hRi).toDist x j < 200 →
+      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta Λ R j) x) := fun x hx =>
+    surjective_mfderiv_torEta Λ hR hβ2 hβ2s hLp j x
+      (by simpa using torRescaledBall Λ hR hx)
+  letI := (torMS Λ).rescale R⁻¹ hRi
+  letI := radialScaledBundle (torMetric Λ) R⁻¹ hRi
+  letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
+    radialScaledContinuous (torMetric Λ) R⁻¹ hRi
+  letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
+    radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹ hRi
+  letI : CompleteSpace (Tor Λ) :=
+    ((torMS Λ).rescale_completeSpace_iff R⁻¹ hRi).mpr hMc
+  let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
+    scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (torMetric Λ)
+  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor Λ) gR :=
     isMetricNorm_of_riemannianBundle gR
-  exact CircleChart.ofLocalModel gR hnR (η := torEta_FXC1 Λ R j) (p := j)
-    (contMDiffOn_torEta_FXC1 Λ hR hβ2 hβ2s hLp j) (fun x hx => hrank x hx)
+  exact CircleChart.ofLocalModel gR hnR (η := torEta Λ R j) (p := j)
+    (contMDiffOn_torEta Λ hR hβ2 hβ2s hLp j) (fun x hx => hrank x hx)
     (LipschitzOnWith.of_dist_le_mul fun x hx y hy => by
-      have h := torEta_lipschitz_FXC1 Λ hR hβ2 hβ2s hLp j x y hx hy
+      have h := torEta_lipschitz Λ hR hβ2 hβ2s hLp j x y hx hy
       exact_mod_cast h)
-    (torEta_center_FXC1 Λ R j)
+    (torEta_center Λ R j)
     (fun x hx hlt => by
-      have h := torEta_enclosure_FXC1 Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 100) hlt
+      have h := torEta_enclosure Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 100) hlt
       exact lt_trans h (by norm_num))
     (fun x hx h0 => by
-      have h := torEta_enclosure_FXC1 Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 1)
+      have h := torEta_enclosure Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 1)
         (by rw [h0, norm_zero]; norm_num)
       exact lt_trans h (by norm_num))
 

@@ -3,11 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierWeakH1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CarrierIntegrability
 import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierWeakConvergence
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 universe u uE uH
@@ -449,7 +450,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology Interval
+open scoped ContDiff Manifold _root_.Topology Interval
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 

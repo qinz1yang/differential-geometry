@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
+import DifferentialGeometry.Geometry.TensorField.Norm.Operator
 
 noncomputable section
 

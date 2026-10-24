@@ -75,7 +75,7 @@ section Kernel
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem one_le_rank_of_distance_band_BDRY3 (P : BoundaryExportPacket W g K A w₀ ε)
+theorem one_le_rank_of_distance_band (P : BoundaryExportPacket W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -112,7 +112,7 @@ theorem one_le_rank_of_distance_band_BDRY3 (P : BoundaryExportPacket W g K A w�
     (by simpa only [hqy] using hη5.le) (by simpa only [hqy] using hη95.le)
   rwa [hqy] at hrank
 
-theorem ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3 (P : BoundaryExportPacket W g K A w₀ ε)
+theorem ofReal_eightyFive_lt_of_rank_eq_zero (P : BoundaryExportPacket W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -121,15 +121,15 @@ theorem ofReal_eightyFive_lt_of_rank_eq_zero_BDRY3 (P : BoundaryExportPacket W g
     (h0 : @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs x = 0) :
     ENNReal.ofReal 85 < distanceToBoundary W g x := by
   by_contra h85
-  have h := one_le_rank_of_distance_band_BDRY3 P ρ hρ βs hβ hβ1 hδβ hεβ hsmall x h10
+  have h := one_le_rank_of_distance_band P ρ hρ βs hβ hβ1 hδβ hεβ hsmall x h10
     (not_lt.mp h85)
   omega
 
 end Kernel
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
-theorem ofReal_ten_lt_of_near_far_zero_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+theorem ofReal_ten_lt_of_near_far_zero (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -164,7 +164,7 @@ theorem ofReal_ten_lt_of_near_far_zero_BDRY3 (W : CompactCarrier.{u}) [Connected
     have hn : 0 < n := by nlinarith
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
-  have hdist := (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle v z).trans_lt hvz
+  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   have htri := distanceToBoundary_le_add W g z.val v.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g z < ENNReal.ofReal 85 := by

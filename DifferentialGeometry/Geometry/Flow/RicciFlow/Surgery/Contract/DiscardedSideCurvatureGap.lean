@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideGeometry
+import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -123,7 +125,6 @@ theorem SphericalCutCapTransition.poincareControlled_of_discardedComponentsRound
   E.poincareControlled_of_componentwiseConnectedSumStandardFactor
     (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor E.discarded
       (componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct E.discarded h))
-
 
 theorem ClosedOrientedManifold.disjoint_componentSet_of_ne (D : ClosedOrientedManifold.{u} 3)
     {C C' : ConnectedComponents D.Carrier} (h : C ≠ C') :

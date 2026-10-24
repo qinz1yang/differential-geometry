@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -91,7 +92,7 @@ theorem restrict_last_eventCount :
   rw [restrict_eventCount, stageTime, activeStage_at_time]
   rfl
 
-theorem eventCount_pos_of_final_empty [Nonempty (H.stage 0).Carrier]
+theorem eventCount_pos_of_empty [Nonempty (H.stage 0).Carrier]
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] : 0 < H.eventCount := by
   apply Nat.pos_of_ne_zero
   intro hn
@@ -144,7 +145,7 @@ theorem exists_extinct_finiteHistory [Nonempty (H.stage 0).Carrier]
       F.1.horizon = H.time (Fin.last H.eventCount) ∧
       0 < F.1.horizon ∧ F.1.horizon ≤ H.horizon ∧
       IsEmpty (F.1.stage (Fin.last F.1.eventCount)).Carrier := by
-  let hn := H.eventCount_pos_of_final_empty
+  let hn := H.eventCount_pos_of_empty
   refine ⟨H.toFiniteHistory hn, rfl, H.toFiniteHistory_eventCount hn, rfl,
     H.last_time_pos hn, H.time_le_horizon, ?_⟩
   rw [H.toFiniteHistory_finalStage hn]

@@ -97,6 +97,81 @@ theorem eventually_le_two_mul_on_backward_interval_of_tendstoUniformlyOn
       _ = 1 := mul_inv_cancel₀ hpos.ne'
   exact heq.le
 
+theorem lipschitzOnWith_inv_max_of_piecewise_quadratic_deriv_bound
+    {r r' : ℝ → ℝ} {a b q : ℝ} {C : ℝ≥0} {breaks : Finset ℝ}
+    (hq : 0 < q) (hcont : ContinuousOn r (Icc a b))
+    (hd : ∀ t ∈ Ioo a b, t ∉ breaks → q < r t → HasDerivAt r (r' t) t)
+    (hb : ∀ t ∈ Ioo a b, t ∉ breaks → q < r t → |r' t| ≤ C * r t ^ 2) :
+    LipschitzOnWith C (fun t => (max q (r t))⁻¹) (Icc a b) := by
+  have key : ∀ n : ℕ, ∀ u v : ℝ, a ≤ u → u ≤ v → v ≤ b →
+      (breaks.filter (fun c => u < c ∧ c < v)).card ≤ n →
+      dist ((max q (r u))⁻¹) ((max q (r v))⁻¹) ≤ C * dist u v := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro u v hau huv hvb hcard
+      by_cases hbr : ∃ c ∈ breaks, u < c ∧ c < v
+      · obtain ⟨c, hcB, huc, hcv⟩ := hbr
+        have hmem2 : c ∈ breaks.filter (fun d => u < d ∧ d < v) := by
+          simp only [Finset.mem_filter]
+          exact ⟨hcB, huc, hcv⟩
+        have hsub1 : breaks.filter (fun d => u < d ∧ d < c) ⊆
+            breaks.filter (fun d => u < d ∧ d < v) := by
+          intro d hdmem
+          simp only [Finset.mem_filter] at hdmem ⊢
+          exact ⟨hdmem.1, hdmem.2.1, hdmem.2.2.trans hcv⟩
+        have hssub1 : breaks.filter (fun d => u < d ∧ d < c) ⊂
+            breaks.filter (fun d => u < d ∧ d < v) := by
+          rw [Finset.ssubset_iff_subset_ne]
+          refine ⟨hsub1, fun heq => ?_⟩
+          rw [← heq] at hmem2
+          simp only [Finset.mem_filter] at hmem2
+          exact absurd hmem2.2.2 (lt_irrefl c)
+        have hsub2 : breaks.filter (fun d => c < d ∧ d < v) ⊆
+            breaks.filter (fun d => u < d ∧ d < v) := by
+          intro d hdmem
+          simp only [Finset.mem_filter] at hdmem ⊢
+          exact ⟨hdmem.1, huc.trans hdmem.2.1, hdmem.2.2⟩
+        have hssub2 : breaks.filter (fun d => c < d ∧ d < v) ⊂
+            breaks.filter (fun d => u < d ∧ d < v) := by
+          rw [Finset.ssubset_iff_subset_ne]
+          refine ⟨hsub2, fun heq => ?_⟩
+          rw [← heq] at hmem2
+          simp only [Finset.mem_filter] at hmem2
+          exact absurd hmem2.2.1 (lt_irrefl c)
+        have h1 := ih (breaks.filter (fun d => u < d ∧ d < c)).card
+          (by have := Finset.card_lt_card hssub1; omega)
+          u c hau huc.le (hcv.le.trans hvb) le_rfl
+        have h2 := ih (breaks.filter (fun d => c < d ∧ d < v)).card
+          (by have := Finset.card_lt_card hssub2; omega)
+          c v (hau.trans huc.le) hcv.le hvb le_rfl
+        have hdist : dist u v = dist u c + dist c v := by
+          rw [Real.dist_eq, Real.dist_eq, Real.dist_eq,
+            abs_of_nonpos (sub_nonpos.mpr huv), abs_of_nonpos (sub_nonpos.mpr huc.le),
+            abs_of_nonpos (sub_nonpos.mpr hcv.le)]
+          ring
+        calc dist ((max q (r u))⁻¹) ((max q (r v))⁻¹) ≤
+              dist ((max q (r u))⁻¹) ((max q (r c))⁻¹) +
+                dist ((max q (r c))⁻¹) ((max q (r v))⁻¹) := dist_triangle _ _ _
+          _ ≤ C * dist u c + C * dist c v := add_le_add h1 h2
+          _ = C * dist u v := by rw [hdist]; ring
+      · have hnb : ∀ t, u < t → t < v → t ∉ breaks := fun t hut htv hmem =>
+          hbr ⟨t, hmem, hut, htv⟩
+        have hcont' : ContinuousOn r (Icc u v) := hcont.mono fun t ht =>
+          ⟨hau.trans ht.1, ht.2.trans hvb⟩
+        have hd' : ∀ t ∈ Ioo u v, q < r t → HasDerivAt r (r' t) t := fun t ht hqt =>
+          hd t ⟨hau.trans_lt ht.1, ht.2.trans_le hvb⟩ (hnb t ht.1 ht.2) hqt
+        have hb' : ∀ t ∈ Ioo u v, q < r t → |r' t| ≤ C * r t ^ 2 := fun t ht hqt =>
+          hb t ⟨hau.trans_lt ht.1, ht.2.trans_le hvb⟩ (hnb t ht.1 ht.2) hqt
+        have hlip := lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc hq hcont' hd' hb'
+        exact hlip.dist_le_mul u ⟨le_rfl, huv⟩ v ⟨huv, le_rfl⟩
+  rw [lipschitzOnWith_iff_dist_le_mul]
+  intro u hu v hv
+  rcases le_total u v with huv | hvu
+  · exact key (breaks.filter (fun c => u < c ∧ c < v)).card u v hu.1 huv hv.2 le_rfl
+  · rw [dist_comm u v, dist_comm ((max q (r u))⁻¹) ((max q (r v))⁻¹)]
+    exact key (breaks.filter (fun c => v < c ∧ c < u)).card v u hv.1 hvu hu.2 le_rfl
+
 end DifferentialGeometry.Analysis.ODE
 
 namespace DifferentialGeometry.Analysis

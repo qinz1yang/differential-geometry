@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
 
 set_option autoImplicit false
 
@@ -230,19 +233,9 @@ variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T B v : �
 private theorem setLIntegral_eq_zero_of_forall_mem' {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
-  rw [lintegral_def, ← le_zero_iff]
-  refine iSup₂_le fun g hg => ?_
-  rw [SimpleFunc.lintegral, le_zero_iff]
-  refine Finset.sum_eq_zero fun c _ => ?_
-  rcases eq_or_ne c 0 with rfl | hc
-  · exact zero_mul _
-  rw [Measure.restrict_apply (g.measurableSet_preimage _)]
-  have hempty : g ⁻¹' {c} ∩ s = ∅ := by
-    refine eq_empty_of_forall_notMem fun x hx => hc ?_
-    have hgx : g x ≤ f x := hg x
-    rw [hf x hx.2, le_zero_iff] at hgx
-    exact (mem_singleton_iff.mp hx.1).symm.trans hgx
-  rw [hempty, measure_empty, mul_zero]
+  have h := MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
+    (s := ∅) (t := s) (f := f) (empty_subset s) (fun x hx => hf x hx.1)
+  simpa using h
 
 variable (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
   -B ≤ metricScalarAt (H.stageMetric j t) x)
@@ -281,30 +274,19 @@ theorem setLIntegral_regularMinimizerEndpoints_eq_of_mem_Ico (hv : 0 < v)
       H.regularizedDensity first last hle T B v p q ∂μ =
     ∫⁻ q in H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p),
       H.regularizedDensity first last hle T B v p q ∂μ := by
-  set E := H.regularMinimizerEndpoints first last hle T B v p
-  set I := H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p)
-  have hIE : I ⊆ E := (image_historyMinDomain_subset hv).trans inter_subset_left
-  refine le_antisymm ?_ (lintegral_mono_set hIE)
-  have hEI : E ⊆ I ∪ E \ I := fun q hq => by
-    by_cases h : q ∈ I
-    exacts [Or.inl h, Or.inr ⟨hq, h⟩]
-  have hzero : ∀ q ∈ E \ I, H.regularizedDensity first last hle T B v p q = 0 := by
-    intro q hq
-    have hI : I = H.regularMinimizerEndpoints first last hle T B v p ∩
+  refine MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
+    (s := H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p))
+    (t := H.regularMinimizerEndpoints first last hle T B v p)
+    ((image_historyMinDomain_subset hv).trans inter_subset_left) ?_
+  intro q hq
+  have hI : H.historyLExp hle T v p '' (Subtype.val ⁻¹' H.historyMinDomain hle T B v p) =
+      H.regularMinimizerEndpoints first last hle T B v p ∩
         {q | H.regularizedCost first last hle T B 0 v p q ≠ ⊤} :=
-      image_historyMinDomain_of_mem_Ico hfloor hv hT
-    rw [hI] at hq
-    apply regularizedDensity_eq_zero_of_regularizedCost_eq_top
-    by_contra hne
-    exact hq.2 ⟨hq.1, hne⟩
-  calc ∫⁻ q in E, H.regularizedDensity first last hle T B v p q ∂μ
-      ≤ ∫⁻ q in I ∪ E \ I, H.regularizedDensity first last hle T B v p q ∂μ :=
-        lintegral_mono_set hEI
-    _ ≤ ∫⁻ q in I, H.regularizedDensity first last hle T B v p q ∂μ +
-        ∫⁻ q in E \ I, H.regularizedDensity first last hle T B v p q ∂μ :=
-        lintegral_union_le _ _ _
-    _ = ∫⁻ q in I, H.regularizedDensity first last hle T B v p q ∂μ := by
-        rw [setLIntegral_eq_zero_of_forall_mem' μ hzero, add_zero]
+    image_historyMinDomain_of_mem_Ico hfloor hv hT
+  rw [hI] at hq
+  apply regularizedDensity_eq_zero_of_regularizedCost_eq_top
+  by_contra hne
+  exact hq.2 ⟨hq.1, hne⟩
 
 end MinDomain
 

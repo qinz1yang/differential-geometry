@@ -11,13 +11,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem shallowBcadC_of_sliceRC_any_P6AN4 :
+theorem shallowBcadC_of_sliceRC_any :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
       (∀ᶠ n in atTop, 1 ≤ R n) →
-      ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R →
-      ObservedHistory.ShallowBcadC_C11SH (fun n => (K n).toHistory) σ y R :=
-  ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
+      ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R →
+      ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R :=
+  ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

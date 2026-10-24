@@ -16,8 +16,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem eq_or_eq_of_section34VertexIndex_subset (e : Section34EdgeIndex 𝒦 𝒦')
-    {a b w : Section34VertexIndex 𝒦 𝒦'} (hab : (e.1 : Set Ea) = (a.1 : Set Ea) ∪ (b.1 : Set Ea))
+theorem eq_or_eq_of_section34VertexIndex_subset (e : EdgeIndex 𝒦 𝒦')
+    {a b w : VertexIndex 𝒦 𝒦'} (hab : (e.1 : Set Ea) = (a.1 : Set Ea) ∪ (b.1 : Set Ea))
     (hwe : w.1 ⊆ e.1) : w = a ∨ w = b := by
   have h : ((w.1 : Finset Ea) : Set Ea) ⊆ (a.1 : Set Ea) ∪ (b.1 : Set Ea) := by
     rw [← hab]
@@ -27,11 +27,11 @@ theorem eq_or_eq_of_section34VertexIndex_subset (e : Section34EdgeIndex 𝒦 �
   · exact Or.inr (Subtype.ext h')
 
 theorem exists_section34EdgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
-    (hmap : 𝒦'.map = 𝒦.map) (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hw : Section34Incident w.1 s.1) :
-    ∃ e₁ e₂ : Section34EdgeIndex 𝒦 𝒦', e₁ ≠ e₂ ∧ Section34Incident e₁.1 s.1 ∧
-      Section34Incident e₂.1 s.1 ∧ w.1 ⊆ e₁.1 ∧ w.1 ⊆ e₂.1 ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 → w.1 ⊆ e.1 →
+    (hmap : 𝒦'.map = 𝒦.map) (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hw : Incident w.1 s.1) :
+    ∃ e₁ e₂ : EdgeIndex 𝒦 𝒦', e₁ ≠ e₂ ∧ Incident e₁.1 s.1 ∧
+      Incident e₂.1 s.1 ∧ w.1 ⊆ e₁.1 ∧ w.1 ⊆ e₂.1 ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 → w.1 ⊆ e.1 →
         e = e₁ ∨ e = e₂ := by
   classical
   set R : Set Ea := ⋃ u ∈ s.1, convexHull ℝ ((s.1.erase u : Finset Ea) : Set Ea)
@@ -89,7 +89,7 @@ theorem exists_section34EdgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.c
     rw [← hnb] at hx
     exact ⟨hx.1, by convert hx.2⟩
   have hedge : ∀ x, x ≠ v → ({v, x} : Finset Ea) ∈ L.faces →
-      ∃ e : Section34EdgeIndex 𝒦 𝒦', e.1 = {v, x} ∧ Section34Incident e.1 s.1 := by
+      ∃ e : EdgeIndex 𝒦 𝒦', e.1 = {v, x} ∧ Incident e.1 s.1 := by
     intro x hxv hx
     refine ⟨⟨{v, x}, hx.1, Finset.card_pair (Ne.symm hxv), ?_⟩, rfl, ?_⟩
     · rintro _ ⟨y, hy, rfl⟩
@@ -139,9 +139,9 @@ theorem exists_section34EdgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.c
 
 theorem exists_section34EdgeIndex_incident_not_subset
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hw : Section34Incident w.1 s.1) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 ∧ ¬ w.1 ⊆ e.1 := by
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hw : Incident w.1 s.1) :
+    ∃ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 ∧ ¬ w.1 ⊆ e.1 := by
   classical
   obtain ⟨e₁, -, -, hi₁, -, hw₁, -, -⟩ :=
     exists_section34EdgeIndex_pair_of_incident hsub hmap s w hw
@@ -161,15 +161,15 @@ theorem exists_section34EdgeIndex_incident_not_subset
         exact Finset.mem_insert_self x {y}
       · rw [hexy, h, Finset.pair_comm]
   have hae : ({a} : Finset Ea) ⊆ e₁.1 := Finset.singleton_subset_iff.mpr hae₁
-  let wa : Section34VertexIndex 𝒦 𝒦' :=
+  let wa : VertexIndex 𝒦 𝒦' :=
     ⟨{a}, 𝒦'.complex.down_closed e₁.2.1 hae (Finset.singleton_nonempty a),
       Finset.card_singleton a,
       (image_mono (convexHull_mono (Finset.coe_subset.mpr hae))).trans e₁.2.2.2⟩
-  have hwa : Section34Incident wa.1 s.1 :=
+  have hwa : Incident wa.1 s.1 :=
     (Finset.coe_subset.mpr hae).trans hi₁
   obtain ⟨f₁, f₂, hf, hfi₁, hfi₂, hfa₁, hfa₂, -⟩ :=
     exists_section34EdgeIndex_pair_of_incident hsub hmap s wa hwa
-  obtain ⟨f, hfi, hfa, hfe⟩ : ∃ f : Section34EdgeIndex 𝒦 𝒦', Section34Incident f.1 s.1 ∧
+  obtain ⟨f, hfi, hfa, hfe⟩ : ∃ f : EdgeIndex 𝒦 𝒦', Incident f.1 s.1 ∧
       wa.1 ⊆ f.1 ∧ f ≠ e₁ := by
     by_cases h : f₁ = e₁
     · exact ⟨f₂, hfi₂, hfa₂, fun h' => hf (h.trans h'.symm)⟩

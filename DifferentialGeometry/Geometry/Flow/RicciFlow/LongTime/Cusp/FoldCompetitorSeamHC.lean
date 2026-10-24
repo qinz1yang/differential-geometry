@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.CompactDiskMetricIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitor
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_better_competitor_of_fold_seam_HC2_R4C
+theorem exists_better_competitor_of_fold_seam
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -33,10 +35,10 @@ theorem exists_better_competitor_of_fold_seam_HC2_R4C
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0},
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
       ∀ (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞),
@@ -79,12 +81,12 @@ theorem exists_better_competitor_of_fold_seam_HC2_R4C
   intro U δ hδ hU G f L hfLip χ hsrc hinside U₀ hU₀ hconf₀ htension₀ ψ₁ ψ₂ p R hR hpR hsh hshr hi
     hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
   obtain ⟨v, K, S, hS, hSD, hSr, hout, hbd, hvLip, hvtrace, -, hvarea⟩ :=
-    exists_better_competitor_of_fold_seam_R4C G f hfLip (W := Set.univ) (Set.subset_univ _) χ
+    Geometry.exists_better_competitor_of_fold_seam G f hfLip (W := Set.univ) (Set.subset_univ _) χ
       hsrc hinside U₀ ψ₁ ψ₂ hU₀ hconf₀ htension₀ hR hpR hsh hshr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂
       hbij₁ hbij₂ heq₁ heq₂ (by rw [interior_univ]; exact Set.mem_univ _) hfold
   exact ⟨v, K, S, hS, hSD, hSr, hout, hbd, hvLip, hvtrace, hvarea⟩
 
-theorem fold_seam_conormal_sum_eq_zero_of_minimal_HC2_R4C
+theorem fold_seam_conormal_sum_eq_zero_of_minimal
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -92,10 +94,10 @@ theorem fold_seam_conormal_sum_eq_zero_of_minimal_HC2_R4C
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0},
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
       (∀ v : C(closedDisk, U), diskTrace v = diskTrace f →
@@ -132,13 +134,15 @@ theorem fold_seam_conormal_sum_eq_zero_of_minimal_HC2_R4C
             (p : ℂ)) = 0 := by
   intro U δ hδ hU G f L hfLip hmin χ hsrc hinside U₀ hU₀ hconf₀ htension₀ ψ₁ ψ₂ p R hR hpR hsh hshr
     hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂
-  by_contra hfold
+  refine fold_conormal_sum_eq_zero_of_competitor G (U := diskExtension f ∘ χ)
+    (Ur := diskExtension f ∘ χ ∘ conj) (f := f) hmin ?_
+  intro hfold
   obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvarea⟩ :=
-    exists_better_competitor_of_fold_seam_HC2_R4C t a ha ρ hρ f hfLip χ hsrc hinside U₀ hU₀ hconf₀
+    exists_better_competitor_of_fold_seam t a ha ρ hρ f hfLip χ hsrc hinside U₀ hU₀ hconf₀
       htension₀ ψ₁ ψ₂ hR hpR hsh hshr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
-  exact absurd (hmin v hvtrace ⟨K, hvLip⟩) (not_le.mpr hvarea)
+  exact ⟨v, hvtrace, ⟨K, hvLip⟩, hvarea⟩
 
-theorem fold_seam_area_gt_morrey_HC2_R4C
+theorem fold_seam_area_gt_morrey
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -146,10 +150,10 @@ theorem fold_seam_area_gt_morrey_HC2_R4C
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)), IsMorreyDisk G γU q →
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0}, DiskWeakJordanTrace γU f →
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
@@ -182,13 +186,13 @@ theorem fold_seam_area_gt_morrey_HC2_R4C
   intro U δ hδ hU G γU q hq f L hftr hfLip χ hsrc hinside ψ₁ ψ₂ p R hR hpR hsh hshr hi hir
     hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
   obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvarea⟩ :=
-    exists_better_competitor_of_fold_seam_HC2_R4C t a ha ρ hρ f hfLip χ hsrc hinside
+    exists_better_competitor_of_fold_seam t a ha ρ hρ f hfLip χ hsrc hinside
       (diskExtension q) hq.smoothInterior hq.conformal hq.harmonic ψ₁ ψ₂ hR hpR hsh hshr hi hir
       hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
   obtain ⟨σ, hσ, hσf⟩ := hftr
   exact (hq.minimizesLipschitz v ⟨σ, hσ, hvtrace.trans hσf⟩ ⟨K, hvLip⟩).trans_lt hvarea
 
-theorem exchange_seam_conormal_sum_eq_zero_HC2_R4C
+theorem exchange_seam_conormal_sum_eq_zero
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -196,10 +200,10 @@ theorem exchange_seam_conormal_sum_eq_zero_HC2_R4C
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)), IsMorreyDisk G γU q →
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0}, DiskWeakJordanTrace γU f →
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
@@ -231,12 +235,19 @@ theorem exchange_seam_conormal_sum_eq_zero_HC2_R4C
             (p : ℂ)) = 0 := by
   intro U δ hδ hU G γU q hq f L hftr hfLip hfa χ hsrc hinside ψ₁ ψ₂ p R hR hpR hsh hshr hi hir
     hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂
-  by_contra hfold
-  have hgt := fold_seam_area_gt_morrey_HC2_R4C t a ha ρ hρ γU q hq f hftr hfLip χ hsrc hinside
-    ψ₁ ψ₂ hR hpR hsh hshr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
-  exact absurd hfa (not_le.mpr hgt)
+  refine fold_conormal_sum_eq_zero_of_competitor G (U := diskExtension f ∘ χ)
+    (Ur := diskExtension f ∘ χ ∘ conj) (f := f) ?_ ?_
+  · intro v hvt hvLip
+    obtain ⟨σ, hσ, hσf⟩ := hftr
+    exact hfa.trans (hq.minimizesLipschitz v ⟨σ, hσ, hvt.trans hσf⟩ hvLip)
+  · intro hfold
+    obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvarea⟩ :=
+      exists_better_competitor_of_fold_seam t a ha ρ hρ f hfLip χ hsrc hinside
+          (diskExtension q) hq.smoothInterior hq.conformal hq.harmonic ψ₁ ψ₂
+          hR hpR hsh hshr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁ heq₂ hfold
+    exact ⟨v, hvtrace, ⟨K, hvLip⟩, hvarea⟩
 
-theorem exchange_seam_conormal_sum_eq_zero_of_pairing_HC2_R4C
+theorem exchange_seam_conormal_sum_eq_zero_of_pairing
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -244,10 +255,10 @@ theorem exchange_seam_conormal_sum_eq_zero_of_pairing_HC2_R4C
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)), IsMorreyDisk G γU q →
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0}, DiskWeakJordanTrace γU f →
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
@@ -319,7 +330,7 @@ theorem exchange_seam_conormal_sum_eq_zero_of_pairing_HC2_R4C
     rw [mfderiv_comp z hdB hdχr]
     exact (hBbij _ (hmapsN hz)).comp ((χr.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
       (hχrsrc z hz)).mfderivToContinuousLinearEquiv (by simp)).bijective
-  exact exchange_seam_conormal_sum_eq_zero_HC2_R4C t a ha ρ hρ γU q hq f hftr hfLip hfa χ hsrc
+  exact exchange_seam_conormal_sum_eq_zero t a ha ρ hρ γU q hq f hftr hfLip hfa χ hsrc
     hinside (χ : ℂ → ℂ) (B ∘ χr) hR hpR hsh hshr hi hir hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂
     (fun z hz => hf₁ z hz) (fun z hz => hf₂ z hz)
 

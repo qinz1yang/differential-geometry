@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+import DifferentialGeometry.Topology.VanKampen.InclusionInjective
 
 set_option autoImplicit false
 
@@ -135,6 +136,7 @@ theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
     (hsurj : Function.Surjective (FundamentalGroup.map (toSubset f (U ∩ V) hf) t₀))
     (hfU : InjInto U f) (hfV : InjInto V f) (hUfi : RegionFI U) (hVfi : RegionFI V) :
     RegionFI (U ∪ V) := by
+  have hpi := pi1Injective_union_of_amalgam hU hV hUpc hVpc hUVpc f hf t₀ hsurj hfU hfV
   have hUX : U ⊆ U ∪ V := Set.subset_union_left
   have hVX : V ⊆ U ∪ V := Set.subset_union_right
   have hIX : U ∩ V ⊆ U ∪ V := Set.inter_subset_left.trans hUX
@@ -175,10 +177,11 @@ theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
       (Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) (Subtype.val ⁻¹' V) x₀.1 x₀.2) :=
     DifferentialGeometry.GroupTheory.freelyIndecomposable_pushout _ hφ (fun i => (hG i).1) (fun i => (hG i).2)
   let e := fundamentalGroupEquivAmalgamatedProduct _ _ hU'o hV'o hcov x₀.1 x₀.2
+  let u₀ : ↑(U ∩ V) := ⟨f t₀, hf t₀⟩
   have hX : IndecomposableNoncyclic (FundamentalGroup (U ∪ V : Set M) x₀.1) :=
-    ⟨hPI.of_mulEquiv e, not_isCyclic_of_injective (e.toMonoidHom.comp
-      (Monoid.PushoutI.of false)) (e.injective.comp (Monoid.PushoutI.of_injective hφ false))
-      (hG false).2⟩
+    ⟨hPI.of_mulEquiv e, not_isCyclic_of_injective
+      (FundamentalGroup.map (pi1InclusionMap hpi.1.1) (interToLeft U V u₀))
+      (hpi.1.2 (interToLeft U V u₀)) (hUfi (interToLeft U V u₀)).2⟩
   exact regionFI_of_isPathConnected (hUpc.union hVpc ⟨f t₀, (hf t₀).1, (hf t₀).2⟩) _ hX
 
 theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen V)
@@ -192,6 +195,8 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
     (hs₁ : Function.Surjective (FundamentalGroup.map (toSubset f₁ (A ∩ V) hf₁) t₀))
     (hi₁V : InjInto V f₁) (hi₀A : InjInto A f₀) (hi₁A : InjInto A f₁) (hAfi : RegionFI A) :
     RegionFI (A ∪ V) := by
+  have hpi := pi1Injective_union_of_hnn hA hV hApc hVpc hN hN₀ hN₁ hdisj hN₀pc hN₁pc
+    f₀ f₁ hf₀ hf₁ t₀ hf₀N hf₁N hb₀ hb₀V hs₁ hi₁V hi₀A hi₁A
   have hAX : A ⊆ A ∪ V := Set.subset_union_left
   have hVX : V ⊆ A ∪ V := Set.subset_union_right
   have hIX : A ∩ V ⊆ A ∪ V := Set.inter_subset_left.trans hAX
@@ -248,11 +253,14 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
     (MonoidHom.ofInjective K.rightEdge_injective).symm.toEquiv.nontrivial
   have hG : IndecomposableNoncyclic (FundamentalGroup (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))
       (interToLeft _ _ K.base)) := hAfi.preimage hAX _
+  let u₀ : ↑(A ∩ V) := ⟨f₀ t₀, hf₀ t₀⟩
   have hX : IndecomposableNoncyclic (FundamentalGroup (A ∪ V : Set M)
       ((subsetToAmbient _) (interToLeft _ _ K.base))) :=
     ⟨(DifferentialGeometry.GroupTheory.freelyIndecomposable_hnnExtension K.edgePairing hG.1 hG.2).of_mulEquiv
       K.equivExtension.symm,
-      not_isCyclic_of_injective _ K.injective_fundamentalGroup_map_left hG.2⟩
+      not_isCyclic_of_injective
+        (FundamentalGroup.map (pi1InclusionMap hpi.1) (interToLeft A V u₀))
+        (hpi.2 (interToLeft A V u₀)) (hAfi (interToLeft A V u₀)).2⟩
   have hpc : IsPathConnected (A ∪ V) :=
     hApc.union hVpc ⟨f₀ t₀, (hf₀ t₀).1, (hf₀ t₀).2⟩
   exact regionFI_of_isPathConnected hpc _ hX

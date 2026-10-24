@@ -4,7 +4,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 
 set_option autoImplicit false
 noncomputable section

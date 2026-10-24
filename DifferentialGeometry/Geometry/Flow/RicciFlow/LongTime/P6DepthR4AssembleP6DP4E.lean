@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayProdP6JW
+import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
 
 set_option autoImplicit false
 
@@ -14,16 +15,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem mem_Icc_of_mem_slab_P6DP4E (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount) {t : ℝ}
+theorem mem_Icc_of_mem_slab (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount) {t : ℝ}
     (ht : t ∈ Ioo (K.time e.castSucc) (K.time e.succ)) : t ∈ Icc (0 : ℝ) K.toHistory.horizon := by
-  have h0 : K.time 0 ≤ K.time e.castSucc := K.time_strictMono.monotone (Fin.zero_le _)
-  have h1 : K.time e.succ ≤ K.time (Fin.last K.eventCount) :=
-    K.time_strictMono.monotone (Fin.le_last _)
-  have h2 := K.time_le_horizon
-  rw [K.time_zero] at h0
-  exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  exact DifferentialGeometry.Analysis.Calculus.mem_Icc_of_mem_Ioo_of_strictMono_fin
+    K.time_strictMono K.time_zero K.time_le_horizon ht
 
-theorem exists_R4_center_family_P6DP4E :
+theorem exists_R4_center_family :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
       (i : ∀ k, Fin (K k).eventCount) {q : ℕ → CutoffParameters}
@@ -92,7 +89,7 @@ theorem exists_R4_center_family_P6DP4E :
             4 * R k ≤ metricScalarAt ((K k).toHistory.stageMetric
               ((K k).toHistory.activeStage v) v) z →
             (K k).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
-  obtain ⟨ε₀, hε₀, hR4⟩ := hcomp_R4_eventually_P6DP4E.{u}
+  obtain ⟨ε₀, hε₀, hR4⟩ := hcomp_R4_eventually.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K i q rec Tn aSeed σ haT hsT has p seedTrace y R Λ hR hΛ hasl hσ hf hl
     hOld hcan hacc hm hDm hseed hysc hgood Bad hbad
@@ -120,7 +117,7 @@ theorem exists_R4_center_family_P6DP4E :
     have h1 := hR4 (K k) (i k) (rec k) (haT k) (seedTrace k) (hf k) (hl k) (hOld k) (hcan k)
       (hacc k) (hm k) (hDm k) (hcr k) (hseed k) (hysc k (wp k) (hwp k)) hδ (σ k) (hσ k) (hsT k)
       (has k) (y k) (hwp k)
-    have h2 := eventually_close_P6DP4E (s := (σ k : ℝ)) (hR k)
+    have h2 := eventually_close (s := (σ k : ℝ)) (hR k)
     rw [hσ k] at h2
     have h3 : ∀ᶠ t' in 𝓝[<] (K k).time (i k).succ, (aSeed k : ℝ) < t' :=
       Filter.mem_of_superset (Ioo_mem_nhdsLT (show (aSeed k : ℝ) < (K k).time (i k).succ from
@@ -133,21 +130,21 @@ theorem exists_R4_center_family_P6DP4E :
     refine ⟨a, ?_, c, d⟩
     rw [hσ k]
     exact b
-  obtain ⟨t', ht'⟩ := exists_pick_frequently_eventually_P6DP4E hfreq hgoodset
+  obtain ⟨t', ht'⟩ := exists_pick_frequently_eventually hfreq hgoodset
   have hmem : ∀ k, t' k ∈ Ioo ((K k).time (i k).castSucc) ((K k).time (i k).succ) := fun k =>
     ⟨(ht' k).2.2.2.2, by rw [← hσ k]; exact (ht' k).2.2.1.2⟩
   let t : ∀ k, Icc (0 : ℝ) (K k).toHistory.horizon := fun k =>
-    ⟨t' k, mem_Icc_of_mem_slab_P6DP4E (K k) (i k) (hmem k)⟩
+    ⟨t' k, mem_Icc_of_mem_slab (K k) (i k) (hmem k)⟩
   have hact : ∀ k, (K k).toHistory.activeStage (t k) = (i k).castSucc := fun k =>
-    RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K k) (i k) (t k) (hmem k)
-  choose y' hy' using fun k => ObservedHistory.exists_heq_stageAt_P6JW (K k).toHistory (hact k)
+    RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K k) (i k) (t k) (hmem k)
+  choose y' hy' using fun k => ObservedHistory.exists_heq_stageAt (K k).toHistory (hact k)
     (pm k)
   have hat : ∀ k, aSeed k ≤ t k := fun k => (ht' k).2.2.2.1.le
   have hts : ∀ k, t k ≤ σ k := fun k => (ht' k).2.2.1.2.le
   have hclose : ∀ k, (σ k : ℝ) - t k ≤ 1 / R k := fun k => (ht' k).2.2.1.1
   have hcomp := fun k => (ht' k).2.1 (t k) rfl (hat k) (hts k) (y' k) (hy' k)
   refine ⟨pm, t, y', hat, hts, fun k => (ht' k).1, hy', hclose, ?_⟩
-  exact ObservedHistory.hgood_center_transport_seq_P6DP4D (fun k => (K k).toHistory) Tn aSeed σ t
+  exact ObservedHistory.hgood_center_transport_seq (fun k => (K k).toHistory) Tn aSeed σ t
     haT hsT has hat hts p seedTrace y y' hR hΛ hclose hgood hcomp
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

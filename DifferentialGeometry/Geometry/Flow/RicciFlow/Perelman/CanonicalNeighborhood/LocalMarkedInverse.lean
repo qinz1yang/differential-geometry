@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AnnularRepresentatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
 import DifferentialGeometry.Topology.Compactness.MapLimits
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

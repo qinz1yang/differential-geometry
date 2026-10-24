@@ -127,36 +127,29 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
     fun k b _ hq => (mem_neckCompress_source (hl (rimBall C.len k b))).mp hq
   refine C.cycleNormalForm_of_necks hε hε' M ?_ ?_ ?_ ?_ ?_ ?_ ?_ h ?_ β
     (fun j => ⟨hβs j, hβd j, hβi j, hβr j⟩) ?_
-  ·
-    intro k b q hq
+  · intro k b q hq
     exact (mem_neckCompress_source (hl (rimBall C.len k b))).mpr
       (hsrc k b (neckCompress_mem_closedNeckDomain (hl _) (ha (rimBall C.len k b)) hq))
-  ·
-    intro k b k' b' hne
+  · intro k b k' b' hne
     exact (hdisj k b k' b' hne).mono
       (neckCompress_target_subset (N k b) (hl _) (ha (rimBall C.len k b)))
       (neckCompress_target_subset (N k' b') (hl _) (ha (rimBall C.len k' b')))
-  ·
-    intro k b q hq
+  · intro k b q hq
     exact neckCompress_mem_range_iff (hball k b) (hl _) (ha (rimBall C.len k b)) hq
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hM, hhandle k b (hMs k b hq)]
     exact Iff.and (compress_nonneg_iff (hl _) (ha (rimBall C.len k b))) Iff.rfl
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hM, hunion k b (neckCompress_mem_neckDomain (hl _) (ha (rimBall C.len k b)) hq)]
     rcases le_total 0 q.2 with h0 | h0
     · rw [compress_of_nonneg (hl _) (ha (rimBall C.len k b)) h0]
     · exact iff_of_true (neckRounding_nonpos_of_snd_nonpos hε
         (compress_nonpos (hl _) (ha (rimBall C.len k b)) h0))
         (neckRounding_nonpos_of_snd_nonpos hε h0)
-  ·
-    intro k b
+  · intro k b
     exact (inter_subset_inter_left _
       (neckCompress_target_subset (N k b) (hl _) (ha (rimBall C.len k b)))).trans (hpieces k b)
-  ·
-    intro k b p hp
+  · intro k b p hp
     obtain ⟨q, ⟨hqD, hqR⟩, rfl⟩ := hfillet k b hp
     have hq0 : 0 ≤ q.2 := by
       by_contra hneg
@@ -171,14 +164,12 @@ theorem BallHandleCycle.cycleNormalForm_of_neckData {W : CompactCarrier.{u}}
         (by rw [hpe]; exact Or.inl (mem_iUnion.mpr ⟨_, hin⟩))
     refine ⟨q, ⟨hqD, hqR⟩, ?_⟩
     rw [hM, compress_of_nonneg (hl _) (ha (rimBall C.len k b)) hq0]
-  ·
-    intro k
+  · intro k
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hh k
     refine ⟨h1, h2, h3, h4, h5, fun b q hq => ?_⟩
     have hc : 0 ≤ (handleEnd b q).2 := (endCoord_mem_Icc (b := b) q.2.2.1 q.2.2.2).1
     rw [h6 b q hq, hM, compress_of_nonneg (hl _) (ha (rimBall C.len k b)) hc]
-  ·
-    intro k b x hx
+  · intro k b x hx
     rw [hβc _ b x hx, ballRim_rimBall]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

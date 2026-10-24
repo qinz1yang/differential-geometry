@@ -126,7 +126,7 @@ private theorem edgePlaneCircleLine_isometry : Isometry edgePlaneCircleLine := b
 
 private theorem edgePlaneCircle_lineCoordinate (x : M) :
     Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = x.1 0 := by
-  obtain ⟨_hproper, hcomp, _hsegments⟩ := model_lcp04_clauses_of_sectional_nonneg
+  obtain ⟨_hproper, hcomp, _hsegments⟩ := model_clauses_of_sectional_nonneg
     edgePlaneCircleMetric edgePlaneCircleMetricNorm edgePlaneCircle_sectional
   let a := x.1 0
   let b := Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x
@@ -178,17 +178,17 @@ theorem edgePlaneCircleHeight_infDist (x : M) :
       exact (infDist_le_dist_of_mem hmem).trans_eq hd
 
 private instance edgePlaneCircleProper : ProperSpace M :=
-  (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+  (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
     edgePlaneCircleMetricNorm edgePlaneCircle_sectional).1
 
 private def edgePlaneCircleSplitting :
     M ≃ᵢ WithLp 2 (ℝ × {x : M //
       Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = 0}) :=
   Comparison.Toponogov.lineSplitting
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.1
     edgePlaneCircleLine_isometry
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.2
 
 private theorem edgePlaneCircleSplitting_fst (x : M) :
@@ -490,10 +490,10 @@ private theorem edgePlaneCircleSplitting_origin :
     edgePlaneCircleSplitting (0 : M) =
       WithLp.toLp 2 ((0 : ℝ), edgePlaneCircleLineOrigin) := by
   have h := Comparison.Toponogov.lineSplitting_apply_line
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.1
     edgePlaneCircleLine_isometry
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.2 0
   have hzero : edgePlaneCircleLine 0 = (0 : M) := by
     apply Prod.ext

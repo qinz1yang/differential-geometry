@@ -17,19 +17,19 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-def registerCadj_RGC (K : ℕ) : ℝ :=
-  closedC₃Bound (earlyDataSharedV4 K)
+def registerCadj (K : ℕ) : ℝ :=
+  closedC₃Bound (earlyDataShared K)
 
-theorem registerCadj_le_RGC (K : ℕ) :
-    registerCadj_RGC K ≤ 1 / 1000 ∧ registerCadj_RGC K ≤ 1 / 100000 ∧
-      registerCadj_RGC K ≤ 1 / (10 ^ 5 * ((earlyDataSharedV4 K).P + 1)) := by
-  unfold registerCadj_RGC closedC₃Bound
+theorem registerCadj_le (K : ℕ) :
+    registerCadj K ≤ 1 / 1000 ∧ registerCadj K ≤ 1 / 100000 ∧
+      registerCadj K ≤ 1 / (10 ^ 5 * ((earlyDataShared K).P + 1)) := by
+  unfold registerCadj closedC₃Bound
   refine ⟨(min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)), ?_, ?_⟩
   · refine (min_le_right _ _).trans ((min_le_left _ _).trans (le_of_eq ?_))
     norm_num
   · exact (min_le_right _ _).trans (min_le_right _ _)
 
-theorem earlyDataSharedV4_Ω_RGC (K : ℕ) : (earlyDataSharedV4 K).Ω = gafGraphOmega_BAS :=
+theorem earlyDataShared_Ω (K : ℕ) : (earlyDataShared K).Ω = gafGraphOmega :=
   rfl
 
 private theorem profile_bound_RGC {c P q : ℝ} (hc : 0 < c) (hq : q ≤ P)
@@ -71,117 +71,117 @@ private theorem one_sheet_bounds_RGC {e Ξ Ω S R rx : ℝ} (hΩ : 1 ≤ Ω)
 
 namespace ClosedStage
 
-variable {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
+variable {K : ℕ} (st : ClosedStage (earlyDataShared K))
 
-theorem c_two_bounds_RGC :
-    st.c 2 < registerCadj_RGC K ∧ st.c 2 < 1 / 1000 ∧ st.c 2 < 1 / 100000 ∧
+theorem c_two_bounds :
+    st.c 2 < registerCadj K ∧ st.c 2 < 1 / 1000 ∧ st.c 2 < 1 / 100000 ∧
       (1 + 2 * cgpProfileBound) * (5 / 4 * st.c 2) < 1 / 1000 := by
-  obtain ⟨h1, h2, h3⟩ := registerCadj_le_RGC K
-  have hc : st.c 2 < registerCadj_RGC K := st.c₃_lt
+  obtain ⟨h1, h2, h3⟩ := registerCadj_le K
+  have hc : st.c 2 < registerCadj K := st.c₃_lt
   have hc0 := st.c_pos 2
   refine ⟨hc, hc.trans_le h1, hc.trans_le h2, ?_⟩
-  have hP1 : 1 ≤ (earlyDataSharedV4 K).P := (earlyDataSharedV4 K).one_le_P
-  have hPc : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
+  have hP1 : 1 ≤ (earlyDataShared K).P := (earlyDataShared K).one_le_P
+  have hPc : cgpProfileBound ≤ (earlyDataShared K).P :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have hlt : st.c 2 * (10 ^ 5 * ((earlyDataSharedV4 K).P + 1)) < 1 := by
+  have hlt : st.c 2 * (10 ^ 5 * ((earlyDataShared K).P + 1)) < 1 := by
     have h := hc.trans_le h3
     rwa [lt_div_iff₀ (by positivity)] at h
   exact profile_bound_RGC hc0 hPc hlt
 
-theorem choice_RGC :
-    (∀ j, (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega_BAS + 1)) ∧
-      st.e j < st.Sig j / 1000 ∧ 2 * st.e j < 1 / (48 * gafGraphOmega_BAS)) ∧
+theorem choice :
+    (∀ j, (earlyDataShared K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega + 1)) ∧
+      st.e j < st.Sig j / 1000 ∧ 2 * st.e j < 1 / (48 * gafGraphOmega)) ∧
     (∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * st.Sig j * Rr ≤ rx →
-      (2 * st.e j + 25 / 12 * (1 + gafGraphOmega_BAS) * (earlyDataSharedV4 K).Ξ j (st.Γ j) *
+      (2 * st.e j + 25 / 12 * (1 + gafGraphOmega) * (earlyDataShared K).Ξ j (st.Γ j) *
           st.Sig j) * Rr < st.Sig j * Rr / 100 ∧
         st.Sig j * Rr / 100 < rx / 4 ∧
-        (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (2 * gafGraphOmega_BAS)) ∧
-    (∀ j (ν : ℝ), ν ≤ st.e j → ν + st.e j ≤ 1 / (48 * gafGraphOmega_BAS)) ∧
-    (∀ j, st.Sig j < (earlyDataSharedV4 K).Ξ j (st.Γ j) / 10000) ∧
-    (∀ j, 0 ≤ stageCwAt_V4C st j) := by
-  have hΩ : 1 ≤ gafGraphOmega_BAS := one_le_gafGraphOmega_BAS
-  have hΞ : ∀ j, (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega_BAS + 1)) := by
+        (earlyDataShared K).Ξ j (st.Γ j) < 1 / (2 * gafGraphOmega)) ∧
+    (∀ j (ν : ℝ), ν ≤ st.e j → ν + st.e j ≤ 1 / (48 * gafGraphOmega)) ∧
+    (∀ j, st.Sig j < (earlyDataShared K).Ξ j (st.Γ j) / 10000) ∧
+    (∀ j, 0 ≤ stageCwAt st j) := by
+  have hΩ : 1 ≤ gafGraphOmega := one_le_gafGraphOmega
+  have hΞ : ∀ j, (earlyDataShared K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega + 1)) := by
     intro j
     have h := st.Ξ_lt j
     unfold closedAccuracyBound at h
-    rw [earlyDataSharedV4_Ω_RGC] at h
+    rw [earlyDataShared_Ω] at h
     exact h.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  have he : ∀ j, st.e j < 1 / (200 * gafGraphOmega_BAS) := by
+  have he : ∀ j, st.e j < 1 / (200 * gafGraphOmega) := by
     intro j
     have h := st.e_lt j
     unfold closedErrorBound at h
-    rw [earlyDataSharedV4_Ω_RGC] at h
+    rw [earlyDataShared_Ω] at h
     exact h.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-  have h2e : ∀ j, 2 * st.e j < 1 / (48 * gafGraphOmega_BAS) := by
+  have h2e : ∀ j, 2 * st.e j < 1 / (48 * gafGraphOmega) := by
     intro j
     exact double_error_bound_RGC hΩ (he j)
-  have hΞ2 : ∀ j, (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (2 * gafGraphOmega_BAS) := fun j =>
+  have hΞ2 : ∀ j, (earlyDataShared K).Ξ j (st.Γ j) < 1 / (2 * gafGraphOmega) := fun j =>
     accuracy_half_bound_RGC hΩ (hΞ j)
-  refine ⟨fun j => ⟨hΞ j, (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1, h2e j⟩,
+  refine ⟨fun j => ⟨hΞ j, (st.stage_bounds j).2.2.2.2.2.2.2.2.2.2.2.1, h2e j⟩,
     fun j Rr rx hR hrx => ⟨?_, ?_, hΞ2 j⟩, fun j ν hν => by linarith only [hν, h2e j],
-    fun j => (st.stage_bounds_RGC j).2.2.2.2.2.1, stageCwAt_nonneg_V4C st⟩
+    fun j => (st.stage_bounds j).2.2.2.2.2.1, stageCwAt_nonneg st⟩
   · exact (one_sheet_bounds_RGC hΩ (st.Sig_pos j) hR
-      (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).1
+      (st.stage_bounds j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).1
   · exact (one_sheet_bounds_RGC hΩ (st.Sig_pos j) hR
-      (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).2
+      (st.stage_bounds j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).2
 
-theorem roughData_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+theorem roughData {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain P.toLocalChartPackets K (fun j => (earlyDataSharedV4 K).Ξ j (st.Γ j)) st.Γ
-      st.Sig st.e st.c (stageCwAt_V4C st))
-    (hT05 : Tcp05OutV2 P (st.e 0)) (hE06 : Egp06OutV2 P.toLocalChartPacketsRVZ (st.e 1))
-    (hS04 : Sgp04OutV2 P.toLocalChartPacketsRVZ (st.e 2)) : Gaf02RoughData C := by
-  obtain ⟨hos, hone, hrank, hsig, hcw⟩ := st.choice_RGC
+    (C : Gaf02Chain P.toLocalChartPackets K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ
+      st.Sig st.e st.c (stageCwAt st))
+    (hT05 : Tcp05Out P (st.e 0)) (hE06 : Egp06Out P.toLocalChartPacketsRVZ (st.e 1))
+    (hS04 : Sgp04Out P.toLocalChartPacketsRVZ (st.e 2)) : Gaf02RoughData C := by
+  obtain ⟨hos, hone, hrank, hsig, hcw⟩ := st.choice
   exact ⟨hT05, hE06, hS04, hos, hone, hrank, hsig, hcw⟩
 
-theorem roughDataJA_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem roughDataJA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain P.toLocalChartPackets K (fun j => (earlyDataSharedV4 K).Ξ j (st.Γ j)) st.Γ
-      st.Sig st.e st.c (stageCwAt_V4C st))
-    (hR : Gaf02RoughData C) : Gaf02RoughDataJA C (registerCadj_RGC K) :=
+    (C : Gaf02Chain P.toLocalChartPackets K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ
+      st.Sig st.e st.c (stageCwAt st))
+    (hR : Gaf02RoughData C) : Gaf02RoughDataJA C (registerCadj K) :=
   { hR with
-    c_lt_adj := st.c_two_bounds_RGC.1
-    c_two_lt := st.c_two_bounds_RGC.2.1 }
+    c_lt_adj := st.c_two_bounds.1
+    c_two_lt := st.c_two_bounds.2.1 }
 
 end ClosedStage
 
 namespace Gaf02ChainE
 
-def withRegisterJA_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) {X : Type}
+def withRegisterJA {K : ℕ} (st : ClosedStage (earlyDataShared K)) {X : Type}
     [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02ChainE P K (fun j => (earlyDataSharedV4 K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
-      (stageCwAt_V4C st)) :
-    Gaf02ChainEJA P K (fun j => (earlyDataSharedV4 K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
-      (stageCwAt_V4C st) (registerCadj_RGC K) :=
-  C.withJA_GAFC (st.roughDataJA_RGC C.toChain C.rough)
+    (C : Gaf02ChainE P K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
+      (stageCwAt st)) :
+    Gaf02ChainEJA P K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
+      (stageCwAt st) (registerCadj K) :=
+  C.withJA (st.roughDataJA C.toChain C.rough)
 
-theorem withRegisterJA_toGaf02ChainE_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
+theorem withRegisterJA_toGaf02ChainE {K : ℕ} (st : ClosedStage (earlyDataShared K))
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02ChainE P K (fun j => (earlyDataSharedV4 K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
-      (stageCwAt_V4C st)) :
-    (C.withRegisterJA_RGC st).toGaf02ChainE = C :=
+    (C : Gaf02ChainE P K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
+      (stageCwAt st)) :
+    (C.withRegisterJA st).toGaf02ChainE = C :=
   rfl
 
 end Gaf02ChainE

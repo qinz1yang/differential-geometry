@@ -91,7 +91,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
   let χr := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   let F₂ := diskExtension u ∘ χr
   have hHunit : closedHalfDisk 0 R ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun _ hz => Metric.closedBall_subset_closedBall hRunit.le hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall hRunit.le hz.2
   have hbarunit {z : ℂ} (hz : z ∈ closedHalfDisk 0 R) :
       conj z ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hHunit hz

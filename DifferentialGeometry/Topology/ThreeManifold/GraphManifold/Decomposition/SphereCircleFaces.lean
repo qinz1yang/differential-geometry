@@ -10,14 +10,14 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance sphereCircleFacesDim_CIRCA : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance sphereCircleFacesDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
-theorem stereo_neg_combination_CIRCA (u P : E3) {a : ℝ} (ha : 0 < a) :
+theorem stereo_neg_combination (u P : E3) {a : ℝ} (ha : 0 < a) :
     ((-(4 / a)) ^ 2 * a + 4)⁻¹ • (4 : ℝ) • (-(4 / a)) • u +
         ((-(4 / a)) ^ 2 * a + 4)⁻¹ • ((-(4 / a)) ^ 2 * a - 4) • P =
       -((a + 4)⁻¹ • (4 : ℝ) • u + (a + 4)⁻¹ • (a - 4) • P) := by
@@ -31,7 +31,7 @@ theorem stereo_neg_combination_CIRCA (u P : E3) {a : ℝ} (ha : 0 < a) :
     ring
   rw [smul_smul, smul_smul, smul_smul, smul_smul, smul_smul, h2, h1, neg_add, neg_smul, neg_smul]
 
-theorem stereoChart_symm_neg_CIRCA (p : sphere (0 : E3) 1) {w : E2} (hw : w ≠ 0) :
+theorem stereoChart_symm_neg (p : sphere (0 : E3) 1) {w : E2} (hw : w ≠ 0) :
     -((Handle.stereoChart p).symm w : E3) =
       ((Handle.stereoChart p).symm (-(4 / ‖w‖ ^ 2) • w) : E3) := by
   rw [Handle.stereoChart_symm_apply, Handle.stereoChart_symm_apply,
@@ -44,41 +44,41 @@ theorem stereoChart_symm_neg_CIRCA (p : sphere (0 : E3) 1) {w : E2} (hw : w ≠ 
     rw [Submodule.norm_coe, LinearIsometryEquiv.norm_map]
   rw [map_smul, Submodule.coe_smul, norm_smul, hnorm, Real.norm_eq_abs, mul_pow, sq_abs]
   have ha : 0 < ‖w‖ ^ 2 := by positivity
-  rw [stereo_neg_combination_CIRCA _ _ ha]
+  rw [stereo_neg_combination _ _ ha]
 
-def circleAntipode_CIRCA (s : Circle) : Circle :=
+def circleAntipode (s : Circle) : Circle :=
   unitOf (-(s : ℂ))
 
-theorem coe_circleAntipode_CIRCA (s : Circle) : (circleAntipode_CIRCA s : ℂ) = -(s : ℂ) := by
-  rw [circleAntipode_CIRCA, coe_unitOf (neg_ne_zero.2 (Circle.coe_ne_zero s)), norm_neg,
+theorem coe_circleAntipode (s : Circle) : (circleAntipode s : ℂ) = -(s : ℂ) := by
+  rw [circleAntipode, coe_unitOf (neg_ne_zero.2 (Circle.coe_ne_zero s)), norm_neg,
     Circle.norm_coe, inv_one, one_smul]
 
-theorem planeOfCircle_antipode_CIRCA (s : Circle) :
-    planeOfCircle (circleAntipode_CIRCA s) = -planeOfCircle s := by
-  rw [planeOfCircle, planeOfCircle, coe_circleAntipode_CIRCA, map_neg]
+theorem planeOfCircle_antipode (s : Circle) :
+    planeOfCircle (circleAntipode s) = -planeOfCircle s := by
+  rw [planeOfCircle, planeOfCircle, coe_circleAntipode, map_neg]
 
-theorem circleAntipode_antipode_CIRCA (s : Circle) :
-    circleAntipode_CIRCA (circleAntipode_CIRCA s) = s :=
-  Circle.ext (by rw [coe_circleAntipode_CIRCA, coe_circleAntipode_CIRCA, neg_neg])
+theorem circleAntipode_antipode (s : Circle) :
+    circleAntipode (circleAntipode s) = s :=
+  Circle.ext (by rw [coe_circleAntipode, coe_circleAntipode, neg_neg])
 
 theorem sphereCircleChart_neg {ψ : ℝ} (hψ : 0 < ψ) (r : ℝ) (s : Circle) :
     cycleBallAmbient false
         (r • -((Handle.stereoChart northPole).symm (ψ • planeOfCircle s) : E3)) =
-      sphereCircleChart (sphereCircleEquiv.symm (4 / ψ, r), circleAntipode_CIRCA s) := by
+      sphereCircleChart (sphereCircleEquiv.symm (4 / ψ, r), circleAntipode s) := by
   have hw : ψ • planeOfCircle s ≠ 0 := by
     intro h
-    have hn := norm_smul_planeOfCircle_CIRCA hψ s
+    have hn := norm_smul_planeOfCircle hψ s
     rw [h, norm_zero] at hn
     exact hψ.ne' hn.symm
-  rw [sphereCircleChart_equiv_symm, stereoChart_symm_neg_CIRCA northPole hw,
-    norm_smul_planeOfCircle_CIRCA hψ, planeOfCircle_antipode_CIRCA]
+  rw [sphereCircleChart_equiv_symm, stereoChart_symm_neg northPole hw,
+    norm_smul_planeOfCircle hψ, planeOfCircle_antipode]
   have he : -(4 / ψ ^ 2) • ψ • planeOfCircle s = (4 / ψ) • -planeOfCircle s := by
     rw [smul_smul, smul_neg, ← neg_smul]
     congr 2
     field_simp
   rw [he]
 
-theorem planeOfCircle_unitOf_CIRCA (w : E2) :
+theorem planeOfCircle_unitOf (w : E2) :
     ‖w‖ • planeOfCircle (unitOf (Complex.orthonormalBasisOneI.repr.symm w)) = w := by
   have h := congrArg Complex.orthonormalBasisOneI.repr
     (norm_smul_unitOf (Complex.orthonormalBasisOneI.repr.symm w))
@@ -89,18 +89,18 @@ theorem cycleHandleChart_false_eq_circle (w : E2) (t : ℝ) :
     cycleHandleChart false (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t),
         unitOf (Complex.orthonormalBasisOneI.repr.symm w)) := by
-  rw [cycleHandleChart_eq_FC39P0, sphereCircleChart_equiv_symm, planeOfCircle_unitOf_CIRCA]
+  rw [cycleHandleChart_eq, sphereCircleChart_equiv_symm, planeOfCircle_unitOf]
   rfl
 
 theorem cycleHandleChart_true_eq_circle {w : E2} (hw : w ≠ 0) (t : ℝ) :
     cycleHandleChart true (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (4 / ‖w‖, cycleHandleRadius (1 - t)),
-        circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm w))) := by
-  rw [← sphereCircleChart_neg (norm_pos_iff.2 hw), planeOfCircle_unitOf_CIRCA,
-    cycleHandleChart_eq_FC39P0]
+        circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm w))) := by
+  rw [← sphereCircleChart_neg (norm_pos_iff.2 hw), planeOfCircle_unitOf,
+    cycleHandleChart_eq]
   rfl
 
-theorem cycleHandleRadius_mem_Icc_CIRCA {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+theorem cycleHandleRadius_mem_Icc {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     cycleHandleRadius t ∈ Icc (1 : ℝ) 4 := by
   have h0 : cycleHandleRadius 0 = 1 := by
     rw [cycleHandleRadius_inner (by norm_num)]
@@ -164,14 +164,14 @@ theorem sphereEdgeBundle_vertical_eq :
       change sphereCircleEquiv (sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t)) ∈
         ({1, 4} : Set ℝ) ×ˢ Icc 1 4
       rw [ContinuousLinearEquiv.apply_symm_apply, hn]
-      exact ⟨Or.inl rfl, cycleHandleRadius_mem_Icc_CIRCA hQ⟩
+      exact ⟨Or.inl rfl, cycleHandleRadius_mem_Icc hQ⟩
     · refine ⟨(sphereCircleEquiv.symm (4 / ‖w‖, cycleHandleRadius (1 - t)),
-        circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm w))),
+        circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm w))),
           ⟨?_, mem_univ _⟩, (cycleHandleChart_true_eq_circle hp1 t).symm⟩
       change sphereCircleEquiv (sphereCircleEquiv.symm (4 / ‖w‖, cycleHandleRadius (1 - t))) ∈
         ({1, 4} : Set ℝ) ×ˢ Icc 1 4
       rw [ContinuousLinearEquiv.apply_symm_apply, hn]
-      refine ⟨Or.inr (by norm_num), cycleHandleRadius_mem_Icc_CIRCA ?_⟩
+      refine ⟨Or.inr (by norm_num), cycleHandleRadius_mem_Icc ?_⟩
       constructor <;> linarith [hQ.1, hQ.2]
   · rintro ⟨⟨c, s⟩, ⟨hc, -⟩, rfl⟩
     obtain ⟨hψ, hr⟩ := hc
@@ -183,7 +183,7 @@ theorem sphereEdgeBundle_vertical_eq :
     rw [hc']
     rcases hψ with h | h
     · refine mem_iUnion.2 ⟨false, (planeOfCircle s, t), ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
-      · rw [mem_ball_zero_iff, planeOfCircle_norm_CIRCA]
+      · rw [mem_ball_zero_iff, planeOfCircle_norm]
         norm_num
       · constructor <;> linarith [ht.1, ht.2]
       · change edgeLineEquiv.symm (edgeLineEquiv (t + edgeShift false)) ∈ edgeCbaseReal
@@ -191,24 +191,24 @@ theorem sphereEdgeBundle_vertical_eq :
           edgeCbase_side_iff false ⟨by linarith [ht.1], by linarith [ht.2]⟩]
         exact ht
       · change ‖planeOfCircle s‖ ^ 2 = 1
-        rw [planeOfCircle_norm_CIRCA, one_pow]
-      · rw [h, ← htr, sphereCircleChart_equiv_symm, cycleHandleChart_eq_FC39P0, one_smul]
+        rw [planeOfCircle_norm, one_pow]
+      · rw [h, ← htr, sphereCircleChart_equiv_symm, cycleHandleChart_eq, one_smul]
         rfl
-    · refine mem_iUnion.2 ⟨true, (planeOfCircle (circleAntipode_CIRCA s), 1 - t),
+    · refine mem_iUnion.2 ⟨true, (planeOfCircle (circleAntipode s), 1 - t),
         ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
-      · rw [mem_ball_zero_iff, planeOfCircle_norm_CIRCA]
+      · rw [mem_ball_zero_iff, planeOfCircle_norm]
         norm_num
       · constructor <;> linarith [ht.1, ht.2]
       · change edgeLineEquiv.symm (edgeLineEquiv (1 - t + edgeShift true)) ∈ edgeCbaseReal
         rw [ContinuousLinearEquiv.symm_apply_apply,
           edgeCbase_side_iff true ⟨by linarith [ht.2], by linarith [ht.1]⟩]
         constructor <;> linarith [ht.1, ht.2]
-      · change ‖planeOfCircle (circleAntipode_CIRCA s)‖ ^ 2 = 1
-        rw [planeOfCircle_norm_CIRCA, one_pow]
+      · change ‖planeOfCircle (circleAntipode s)‖ ^ 2 = 1
+        rw [planeOfCircle_norm, one_pow]
       · have hs := sphereCircleChart_neg (ψ := 1) one_pos (sphereCircleEquiv c).2
-          (circleAntipode_CIRCA s)
-        rw [one_smul, circleAntipode_antipode_CIRCA, div_one] at hs
-        rw [h, hs.symm, cycleHandleChart_eq_FC39P0, ← htr]
+          (circleAntipode s)
+        rw [one_smul, circleAntipode_antipode, div_one] at hs
+        rw [h, hs.symm, cycleHandleChart_eq, ← htr]
         simp only [↓reduceIte, sub_sub_cancel]
 
 theorem sphereEdgeBundle_vertical_subset_region :
@@ -216,4 +216,4 @@ theorem sphereEdgeBundle_vertical_subset_region :
   rw [sphereEdgeBundle_vertical_eq, sphereCircleBundle_region]
   exact image_mono (prod_mono sphereCirclePsiFaceSet_subset subset_rfl)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

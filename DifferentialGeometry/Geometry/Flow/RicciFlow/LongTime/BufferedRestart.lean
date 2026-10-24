@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-def restartCores_S30 (B : PersistentHyperbolicCores F K) (T : ℝ)
+def restartCores (B : PersistentHyperbolicCores F K) (T : ℝ)
     (hT : B.start ≤ T) : PersistentHyperbolicCores F K where
   count := B.count
   model := B.model
@@ -48,32 +49,32 @@ def restartCores_S30 (B : PersistentHyperbolicCores F K) (T : ℝ)
       agrees := fun s hs hTs y hy => p.agrees s hs (hT.trans hTs) y hy
       speed := fun s hs hTs y hy => p.speed s hs (hT.trans hTs) y hy }⟩
 
-def BufferedPersistentCores.restart_S30 (B : BufferedPersistentCores F K) (T : ℝ)
+def BufferedPersistentCores.restart (B : BufferedPersistentCores F K) (T : ℝ)
     (hT : B.start ≤ T) : BufferedPersistentCores F K where
-  toPersistentHyperbolicCores := restartCores_S30 B.toPersistentHyperbolicCores T hT
+  toPersistentHyperbolicCores := restartCores B.toPersistentHyperbolicCores T hT
   buffer_domain := fun i t ht => B.buffer_domain i t (hT.trans ht)
   buffer_error := fun i t ht => B.buffer_error i t (hT.trans ht)
 
 section simp
 variable (B : BufferedPersistentCores F K) (T : ℝ) (hT : B.start ≤ T)
 
-@[simp] theorem BufferedPersistentCores.restart_start_S30 :
-    (B.restart_S30 T hT).start = T := rfl
-@[simp] theorem BufferedPersistentCores.restart_count_S30 :
-    (B.restart_S30 T hT).count = B.count := rfl
-@[simp] theorem BufferedPersistentCores.restart_accuracy_S30 :
-    (B.restart_S30 T hT).accuracy = B.accuracy := rfl
-@[simp] theorem BufferedPersistentCores.restart_model_S30 (i : Fin B.count) :
-    (B.restart_S30 T hT).model i = B.model i := rfl
-@[simp] theorem BufferedPersistentCores.restart_domain_S30 (i : Fin B.count) :
-    (B.restart_S30 T hT).domain i = B.domain i := rfl
+@[simp] theorem BufferedPersistentCores.restart_start :
+    (B.restart T hT).start = T := rfl
+@[simp] theorem BufferedPersistentCores.restart_count :
+    (B.restart T hT).count = B.count := rfl
+@[simp] theorem BufferedPersistentCores.restart_accuracy :
+    (B.restart T hT).accuracy = B.accuracy := rfl
+@[simp] theorem BufferedPersistentCores.restart_model (i : Fin B.count) :
+    (B.restart T hT).model i = B.model i := rfl
+@[simp] theorem BufferedPersistentCores.restart_domain (i : Fin B.count) :
+    (B.restart T hT).domain i = B.domain i := rfl
 
-theorem BufferedPersistentCores.restart_map_S30 (i : Fin B.count) (t : ℝ) (ht : T ≤ t) :
-    (B.restart_S30 T hT).map i t ht = B.map i t (hT.trans ht) := rfl
+theorem BufferedPersistentCores.restart_map (i : Fin B.count) (t : ℝ) (ht : T ≤ t) :
+    (B.restart T hT).map i t ht = B.map i t (hT.trans ht) := rfl
 
-theorem BufferedPersistentCores.restart_image_S30 (i : Fin B.count) (t : ℝ) (ht : T ≤ t)
+theorem BufferedPersistentCores.restart_image (i : Fin B.count) (t : ℝ) (ht : T ≤ t)
     (S : Set (B.model i).Carrier) :
-    (B.restart_S30 T hT).map i t ht '' S = B.map i t (hT.trans ht) '' S := rfl
+    (B.restart T hT).map i t ht '' S = B.map i t (hT.trans ht) '' S := rfl
 
 end simp
 

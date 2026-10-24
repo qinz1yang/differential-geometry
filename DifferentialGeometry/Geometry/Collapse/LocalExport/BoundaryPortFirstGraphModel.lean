@@ -44,57 +44,57 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 def tcpEdgeInput_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) : EuclideanSpace ℝ (Option
+    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) : EuclideanSpace ℝ (Option
         Se) :=
   tcpEdgeRows (fun o => Option.elim o Bτ fun j => A1 (.inr (.inr (.inl j.1)))) a +
     WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1))))
 
 open Classical in
-def tcpModelComponent_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def modelComponent (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
-    (t : CGPTag_BAUGP L Z) → ℝ² → WithLp 2 (ℝ² × ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (t : BlockTag L Z) → ℝ² → WithLp 2 (ℝ² × ℝ)
   | .inl j =>
       if j.1 = i then fun a => WithLp.toLp 2 (a, 1)
-      else if (.inl j : CGPTag_BAUGP L Z) ∈ S then
-        fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
+      else if (.inl j : BlockTag L Z) ∈ S then
+        fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
           (Ac (.inl j) a + cc (.inl j))
       else 0
   | .inr (.inl j) =>
-      if (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ S then
-        fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
+      if (.inr (.inl j) : BlockTag L Z) ∈ S then
+        fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
           (A1 (.inr (.inl j)) a + c1 (.inr (.inl j))))
       else 0
   | .inr (.inr (.inl j)) =>
       if hj : j ∈ Se then
-        fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+        fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) (some ⟨j, hj⟩))
       else 0
   | .inr (.inr (.inr (.inl k))) =>
-      if (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ S then
-        fun a => blockLift_KC3 (zeroModelBlock
+      if (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ S then
+        fun a => blockLift (zeroModelBlock
           ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
           (A1 (.inr (.inr (.inr (.inl k)))) a + c1 (.inr (.inr (.inr (.inl k))))))
       else 0
   | .inr (.inr (.inr (.inr false))) => fun _ => WithLp.toLp 2 (0, 1)
   | .inr (.inr (.inr (.inr true))) =>
-      fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+      fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) none)
 
 def tcpModelGraph_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : BlockTag
         L Z => ℝ²) :=
-  orthogonalBlocks (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
+  orthogonalBlocks (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 end Model
 
@@ -102,30 +102,30 @@ section BlockBounds
 
 private theorem tcp_slim_affine_block_bounds_KA6_BAUGP (Δ s : ℝ) (hΔ : 1 ≤ Δ)
     (hs : 99 / 100 ≤ s) (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (b : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) s (A a + c))) b‖ ≤
+    ‖fderiv ℝ (fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) s (A a + c))) b‖ ≤
         tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ
-        (fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) s (A a + c)))) b‖ ≤
+        (fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) s (A a + c)))) b‖ ≤
         tcpBlockBound := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
   have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ hs y
   have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by
-    linarith only [tcpProfileBound_spec.2.1, tcpBlockBound_ge_KA6.1]
-  exact tcp_lifted_block_bounds_KA6 (W := sgpModelBlock (10 ^ 5 * Δ) s)
+    linarith only [tcpProfileBound_spec.2.1, tcpBlockBound_ge.1]
+  exact tcp_lifted_block_bounds (W := sgpModelBlock (10 ^ 5 * Δ) s)
     (B := tcpBlockBound) ((contDiff_sgpModelBlock (10 ^ 5 * Δ) s).of_le (by simp)) hB0
     (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) A hA c b
 
 private theorem tcp_zero_affine_block_bounds_KA6_BAUGP (R : ℝ) (hR : 1 ≤ R)
     (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (b : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (zeroModelBlock R (A a + c))) b‖ ≤ tcpBlockBound ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (zeroModelBlock R (A a + c)))) b‖ ≤
+    ‖fderiv ℝ (fun a => blockLift (zeroModelBlock R (A a + c))) b‖ ≤ tcpBlockBound ∧
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (zeroModelBlock R (A a + c)))) b‖ ≤
         tcpBlockBound := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
   have hW (y : ℝ) := zeroModelBlock_derivative_bounds hR y
   have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by
-    linarith only [tcpProfileBound_spec.2.2.1, tcpBlockBound_ge_KA6.1]
-  exact tcp_lifted_block_bounds_KA6 (W := zeroModelBlock R) (B := tcpBlockBound)
+    linarith only [tcpProfileBound_spec.2.2.1, tcpBlockBound_ge.1]
+  exact tcp_lifted_block_bounds (W := zeroModelBlock R) (B := tcpBlockBound)
     ((contDiff_zeroModelBlock R).of_le (by simp)) hB0
     (fun y => (hW y).1.trans hzP) (fun y => (hW y).2.trans hzP) A hA c b
 
@@ -147,8 +147,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem tcpEdgeInput_eq_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ = fun a =>
       tcpEdgeRows (fun o => Option.elim o Bτ fun j => A1 (.inr (.inr (.inl j.1)))) a +
         WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1)))) :=
@@ -159,40 +159,40 @@ theorem contDiff_tcpModelComponent_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (t : CGPTag_BAUGP L Z) :
-    ContDiff ℝ ∞ (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t) := by
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (t : BlockTag L Z) :
+    ContDiff ℝ ∞ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := by
   have hU : ContDiff ℝ ∞ (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ) :=
     (tcpEdgeRows (fun o : Option Se => Option.elim o Bτ
       fun j => A1 (.inr (.inr (.inl j.1))))).contDiff.add contDiff_const
-  have hnet : ∀ o : Option Se, ContDiff ℝ ∞ (fun a => blockLift_KC3
+  have hnet : ∀ o : Option Se, ContDiff ℝ ∞ (fun a => blockLift
       (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a)
           o)) := by
     intro o
-    exact blockLift_KC3.contDiff.comp
+    exact blockLift.contDiff.comp
       ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o).contDiff.comp
         ((contDiff_tcpNetwork _ _).comp hU))
   rcases t with j | j | j | k | q
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     split_ifs
-    · exact tcp_own_bounds_KA6.1
-    · exact (contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff _).comp
+    · exact tcp_own_bounds.1
+    · exact (contDiff_scaledCutoffBlock circleCutoffBump.contDiff _).comp
         ((Ac _).contDiff.add contDiff_const)
     · exact contDiff_const
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_sgpModelBlock _ _).comp
+    · exact blockLift.contDiff.comp ((contDiff_sgpModelBlock _ _).comp
         ((A1 _).contDiff.add contDiff_const))
     · exact contDiff_const
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     split_ifs with hj
     · exact hnet _
     · exact contDiff_const
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_zeroModelBlock _).comp
+    · exact blockLift.contDiff.comp ((contDiff_zeroModelBlock _).comp
         ((A1 _).contDiff.add contDiff_const))
     · exact contDiff_const
   · cases q
@@ -203,35 +203,35 @@ theorem contDiff_tcpModelGraph_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ContDiff ℝ ∞ (tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ) :=
-  contDiff_orthogonalBlocks (f := tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
+  contDiff_orthogonalBlocks (f := modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
     (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 theorem tcpModelGraph_own_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
     (hj : j.1 = i) (a : ℝ²) :
     tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ a (.inl j) = WithLp.toLp 2 (a, 1) := by
-  change tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) a = _
-  dsimp only [tcpModelComponent_BAUGP]
+  change modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) a = _
+  dsimp only [modelComponent]
   simp only [hj, ite_true]
 
 open Classical in
-def tcpModelActive_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def modelActiveTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset) :
-    Finset (CGPTag_BAUGP L Z) :=
-  S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag_BAUGP L Z)) ∪ {cgpScaleTag_BAUGP L Z,
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset) :
+    Finset (BlockTag L Z) :=
+  S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : BlockTag L Z)) ∪ {cgpScaleTag_BAUGP L Z,
       cgpEdgeTag_BAUGP L Z}
 
 open Classical in
@@ -239,25 +239,25 @@ theorem tcpModelComponent_eq_zero_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
-    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : CGPTag_BAUGP L Z) ∈ S)
-    (t : CGPTag_BAUGP L Z) (ht : t ∉ tcpModelActive_BAUGP L Z S Se) :
-    tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t = 0 := by
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : BlockTag L Z) ∈ S)
+    (t : BlockTag L Z) (ht : t ∉ modelActiveTags L Z S Se) :
+    modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t = 0 := by
   have hS : t ∉ S := fun h => ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
   rcases t with j | j | j | k | q
   · have hji : j.1 ≠ i := fun h => hS (hown j h)
-    dsimp only [tcpModelComponent_BAUGP]
+    dsimp only [modelComponent]
     simp only [hji, hS, ite_false]
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     simp only [hS, ite_false]
   · have hj : j ∉ Se := fun h => ht (Finset.mem_union_left _ (Finset.mem_union_right _
       (Finset.mem_image_of_mem _ h)))
-    dsimp only [tcpModelComponent_BAUGP]
+    dsimp only [modelComponent]
     simp only [hj, dite_false]
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     simp only [hS, ite_false]
   · exact (ht (Finset.mem_union_right _ (by cases q <;> simp [cgpScaleTag_BAUGP,
       cgpEdgeTag_BAUGP]))).elim
@@ -266,13 +266,13 @@ theorem tcp_network_component_bounds_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
     (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (o : Option Se) (b : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+    ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) o)) b‖ ≤ tcpBlockBound ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) o))) b‖ ≤ tcpBlockBound := by
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k.1 k.2).2
   have hcard : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
@@ -284,7 +284,7 @@ theorem tcp_network_component_bounds_KA6_BAUGP
     cases o' with
     | none => exact hB
     | some k => exact (hE k.1 k.2).1
-  exact tcp_network_block_bounds_KA6 hΔ (fun k : Se => ρ k.1.1 / ρ i) hs hcard
+  exact tcp_network_block_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hs hcard
     (fun o' => Option.elim o' Bτ fun j => A1 (.inr (.inr (.inl j.1)))) hA
     (WithLp.toLp 2 (fun o' => Option.elim o' cτ fun j => c1 (.inr (.inr (.inl j.1))))) o b
 
@@ -293,48 +293,48 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
-    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : CGPTag_BAUGP L Z) ∈ S →
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : BlockTag L Z) ∈ S →
       ‖Ac (.inl j)‖ ≤ 1 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ S →
+    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : BlockTag L Z) ∈ S →
       ‖A1 (.inr (.inl j))‖ ≤ 1 ∧ 99 / 100 ≤ ρ j.1 / ρ i)
-    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ S →
+    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ S →
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (t : CGPTag_BAUGP L Z) (b : ℝ²) :
-    ‖fderiv ℝ (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t) b‖ ≤ tcpBlockBound ∧
-      ‖fderiv ℝ (fderiv ℝ (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t)) b‖ ≤
+    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (t : BlockTag L Z) (b : ℝ²) :
+    ‖fderiv ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) b‖ ≤ tcpBlockBound ∧
+      ‖fderiv ℝ (fderiv ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t)) b‖ ≤
         tcpBlockBound := by
   have hB1 := one_le_tcpBlockBound
   have hnet := tcp_network_component_bounds_KA6_BAUGP L Z i Se A1 c1 Bτ cτ hΔ hE hB hcountE
   rcases t with j | j | j | k | q
-  · dsimp only [tcpModelComponent_BAUGP]
+  · dsimp only [modelComponent]
     split_ifs with hji hjS
-    · exact ⟨(tcp_own_bounds_KA6.2 b).1.trans hB1, (tcp_own_bounds_KA6.2 b).2.trans hB1⟩
-    · exact tcp_circle_block_bounds_KA6 (hC j hji hjS).2 _ (hC j hji hjS).1 _ b
-    · exact zero_block_bounds_KA6 b
-  · dsimp only [tcpModelComponent_BAUGP]
+    · exact ⟨(tcp_own_bounds.2 b).1.trans hB1, (tcp_own_bounds.2 b).2.trans hB1⟩
+    · exact tcp_circle_block_bounds (hC j hji hjS).2 _ (hC j hji hjS).1 _ b
+    · exact zero_block_bounds b
+  · dsimp only [modelComponent]
     split_ifs with hjS
     · exact tcp_slim_affine_block_bounds_KA6_BAUGP Δ (ρ j.1 / ρ i) hΔ (hS j hjS).2
         (A1 (.inr (.inl j))) (hS j hjS).1 (c1 (.inr (.inl j))) b
-    · exact zero_block_bounds_KA6 b
-  · dsimp only [tcpModelComponent_BAUGP]
+    · exact zero_block_bounds b
+  · dsimp only [modelComponent]
     split_ifs with hj
     · exact hnet _ b
-    · exact zero_block_bounds_KA6 b
-  · dsimp only [tcpModelComponent_BAUGP]
+    · exact zero_block_bounds b
+  · dsimp only [modelComponent]
     split_ifs with hkS
     · exact tcp_zero_affine_block_bounds_KA6_BAUGP
         ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) (hZ k hkS).2
         (A1 (.inr (.inr (.inr (.inl k))))) (hZ k hkS).1
         (c1 (.inr (.inr (.inr (.inl k))))) b
-    · exact zero_block_bounds_KA6 b
+    · exact zero_block_bounds b
   · cases q
-    · exact scale_block_bounds_KA6 b
+    · exact scale_block_bounds b
     · exact hnet none b
 
 open Classical in
@@ -342,21 +342,21 @@ theorem tcpModelActive_card_le_KA6_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
     (hcount : (S.card : ℝ) + Se.card ≤ fc07ActiveBound + 1) :
-    ((tcpModelActive_BAUGP L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
-  have h1 : (tcpModelActive_BAUGP L Z S Se).card ≤
-      (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag_BAUGP L Z))).card +
-        ({cgpScaleTag_BAUGP L Z, cgpEdgeTag_BAUGP L Z} : Finset (CGPTag_BAUGP L Z)).card :=
+    ((modelActiveTags L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+  have h1 : (modelActiveTags L Z S Se).card ≤
+      (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : BlockTag L Z))).card +
+        ({cgpScaleTag_BAUGP L Z, cgpEdgeTag_BAUGP L Z} : Finset (BlockTag L Z)).card :=
             Finset.card_union_le _ _
-  have h2 : (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag_BAUGP L Z))).card ≤
+  have h2 : (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : BlockTag L Z))).card ≤
       S.card + Se.card :=
     (Finset.card_union_le _ _).trans (Nat.add_le_add_left Finset.card_image_le _)
-  have h3 : ({cgpScaleTag_BAUGP L Z, cgpEdgeTag_BAUGP L Z} : Finset (CGPTag_BAUGP L Z)).card ≤ 2 :=
+  have h3 : ({cgpScaleTag_BAUGP L Z, cgpEdgeTag_BAUGP L Z} : Finset (BlockTag L Z)).card ≤ 2 :=
     Finset.card_le_two
-  have h4 : (tcpModelActive_BAUGP L Z S Se).card ≤ S.card + Se.card + 2 :=
+  have h4 : (modelActiveTags L Z S Se).card ≤ S.card + Se.card + 2 :=
     h1.trans (Nat.add_le_add h2 h3)
-  have h5 : ((tcpModelActive_BAUGP L Z S Se).card : ℝ) ≤ (S.card : ℝ) + Se.card + 2 := by
+  have h5 : ((modelActiveTags L Z S Se).card : ℝ) ≤ (S.card : ℝ) + Se.card + 2 := by
     exact_mod_cast h4
   linarith only [h5, hcount]
 
@@ -365,16 +365,16 @@ theorem tcp05_model_bounds_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (CGPTag_BAUGP L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : CGPTag_BAUGP L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag_BAUGP L Z → ℝ²) (A1 : CGPTag_BAUGP L Z → ℝ²
+    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
+    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
-    (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
-    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : CGPTag_BAUGP L Z) ∈ S)
-    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : CGPTag_BAUGP L Z) ∈ S →
+    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : BlockTag L Z) ∈ S)
+    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : BlockTag L Z) ∈ S →
       ‖Ac (.inl j)‖ ≤ 1 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ S →
+    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : BlockTag L Z) ∈ S →
       ‖A1 (.inr (.inl j))‖ ≤ 1 ∧ 99 / 100 ≤ ρ j.1 / ρ i)
-    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ S →
+    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ S →
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
@@ -387,17 +387,17 @@ theorem tcp05_model_bounds_BAUGP
   have hN := one_le_fc07ActiveBound
   have hblock := tcpModelComponent_bounds_KA6_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
-  have hmain := orthogonalBlocks_support_bounds_KA6
-    (φ := tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
+  have hmain := orthogonalBlocks_support_bounds
+    (φ := modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
     (fun t => (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t).of_le (by simp))
-    (tcpModelActive_BAUGP L Z S Se) hB0 (tcpModelComponent_eq_zero_BAUGP L Z i S Se Ac cc A1 c1 Bτ
+    (modelActiveTags L Z S Se) hB0 (tcpModelComponent_eq_zero_BAUGP L Z i S Se Ac cc A1 c1 Bτ
         cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
   have hcard := tcpModelActive_card_le_KA6_BAUGP L Z S Se hcount
-  have hsq : Real.sqrt ((tcpModelActive_BAUGP L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+  have hsq : Real.sqrt ((modelActiveTags L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
     rw [Real.sqrt_le_left (by linarith only [hN])]
     nlinarith only [hcard, hN]
-  have hfin : Real.sqrt ((tcpModelActive_BAUGP L Z S Se).card : ℝ) * tcpBlockBound ≤
+  have hfin : Real.sqrt ((modelActiveTags L Z S Se).card : ℝ) * tcpBlockBound ≤
       tcpGraphConst := by
     rw [tcpGraphConst]
     exact mul_le_mul_of_nonneg_right hsq hB0

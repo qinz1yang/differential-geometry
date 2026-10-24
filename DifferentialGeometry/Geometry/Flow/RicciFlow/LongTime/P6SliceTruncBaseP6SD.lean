@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSlabsCaseP6SB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFinalP6HF
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace BackwardPointTrace
 
-theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
+theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -73,7 +74,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
         funext w
         change metricScalarAt (G.flow.base.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc_P6SB2 G.equation hM
+      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le
@@ -161,7 +162,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
     simpa only [Real.dist_eq, abs_sub_comm (v : ℝ) (t : ℝ),
       abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
 
-theorem scalar_gt_of_time_local_derivative_control_lt_P6SD
+theorem scalar_gt_of_time_local_derivative_control_lt
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -184,32 +185,18 @@ theorem scalar_gt_of_time_local_derivative_control_lt_P6SD
       M < metricScalarAt (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) := by
   intro v hav hvt
-  have hrec := inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD hat A hM hbound v hav
-    hvt
-  generalize hRt : metricScalarAt (H.stageMetric (H.activeStage t) t) y = Rt at hrec hend htime
-  generalize hRv : metricScalarAt (H.stageMetric (H.activeStage v) v)
-    (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) = Rv at hrec ⊢
-  have hRt0 : 0 < Rt := by linarith
-  have hmaxt : max M Rt = Rt := max_eq_right (by linarith)
+  have hrec := inv_max_scalar_sub_le_of_time_local_derivative_control_lt hat A hM hbound v
+    hav hvt
+  have hmaxt : max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y) =
+      metricScalarAt (H.stageMetric (H.activeStage t) t) y := max_eq_right (by linarith)
   rw [hmaxt] at hrec
-  have hav' : (a : ℝ) ≤ v := hav
-  have hvt' : (v : ℝ) ≤ t := hvt
-  have hC : (Ctime : ℝ) * ((t : ℝ) - v) ≤ (2 * Rt)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : (0 : ℝ) < 2 * Rt)]
-    have h1 : (Ctime : ℝ) * ((t : ℝ) - v) * Rt ≤ Ctime * Rt * ((t : ℝ) - a) := by
-      have hCt : 0 ≤ (Ctime : ℝ) * Rt := mul_nonneg Ctime.coe_nonneg hRt0.le
-      nlinarith [Ctime.coe_nonneg]
-    linarith
-  by_contra hle
-  push Not at hle
-  have hmaxv : max M Rv = M := max_eq_left hle
-  rw [hmaxv] at hrec
-  have hup := (abs_le.mp hrec).2
-  have h2 : M⁻¹ ≤ Rt⁻¹ + (2 * Rt)⁻¹ := by linarith
-  have h3 : Rt⁻¹ + (2 * Rt)⁻¹ = 3 / (2 * Rt) := by field_simp; ring
-  rw [h3] at h2
-  have h4 : 2 * Rt ≤ 3 * M := by
-    rw [inv_eq_one_div, div_le_div_iff₀ hM (by positivity)] at h2
+  refine DifferentialGeometry.lt_of_two_mul_lt_of_abs_inv_max_sub_le hM (by linarith) hrec ?_
+  have hle : (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (v : ℝ)) ≤
+      (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (a : ℝ)) := by
+    apply mul_le_mul_of_nonneg_left _ (mul_nonneg Ctime.coe_nonneg (by linarith))
+    have hav' : (a : ℝ) ≤ (v : ℝ) := hav
     linarith
   linarith
 
@@ -217,7 +204,7 @@ end BackwardPointTrace
 
 namespace RetainedCoreHistory
 
-theorem hbound_of_eventSlabsT_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
+theorem derivative_bound_of_event_slabs (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
     (hslab : ∀ e : Fin K.eventCount, (K.toHistory.event e).incoming.DerivativeBoundBefore C q
       (min (K.time e.succ) tK))
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t) (htK : (t : ℝ) ≤ tK)
@@ -264,7 +251,7 @@ theorem hbound_of_eventSlabsT_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
     exact hslab e _ v ⟨htm, lt_min hv2 (lt_of_lt_of_le hvl htK)⟩ hqm
   exact hgen _ he _ _ htv hq
 
-theorem hbound_final_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
+theorem hbound_T (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : ℝ}
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (hslab : ∀ e : Fin K.eventCount, (K.toHistory.event e).incoming.DerivativeBoundBefore C q
       (min (K.time e.succ) tK))
@@ -296,7 +283,7 @@ theorem hbound_final_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : 
           C * metricScalarAt (K.toHistory.stageMetric m v) (A.point m h1 h2) ^ 2 := by
       intro m hm h1 h2 htm hqm
       subst hm
-      simp only [K.stageMetric_last_restrict_P6HF hfin] at hqm ⊢
+      simp only [K.stageMetric_last_restrict hfin] at hqm ⊢
       exact hderF _ v ⟨htm, lt_min hvH (lt_of_lt_of_le hvl htK)⟩ hqm
     exact hgenF _ hlast _ _ htv hq
   · have hlt : K.toHistory.activeStage v < Fin.last K.eventCount :=
@@ -326,7 +313,7 @@ theorem hbound_final_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q tK : 
       exact hslab e _ v ⟨htm, lt_min hv2 (lt_of_lt_of_le hvl htK)⟩ hqm
     exact hgen _ he _ _ htv hq
 
-theorem scalar_gt_of_slabs_prefix_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q tK : ℝ}
+theorem scalar_gt_of_slabs_prefix_T (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q tK : ℝ}
     (hQ : 0 < Q) (hslab : ∀ e : Fin K.eventCount,
       (K.toHistory.event e).incoming.DerivativeBoundBefore C Q (min (K.time e.succ) tK))
     (j : Fin K.eventCount) (σ : Icc (0 : ℝ) K.toHistory.horizon)
@@ -342,19 +329,19 @@ theorem scalar_gt_of_slabs_prefix_T_P6SD (K : RetainedCoreHistory.{u}) {C : ℝ�
     (htime : C * (K.toHistory.event j).incoming.flow.scalar σ z * ((σ : ℝ) - v') ≤ 1 / 2) :
     Q < ((K.prefixAt j.castSucc).toHistory.event i).incoming.flow.scalar v'
       (Btr.point i.castSucc hf (Fin.le_last _)) := by
-  obtain ⟨z', A, hz', hAx⟩ := K.exists_historyTrace_of_prefix_P6SB2 j σ hact i first hf z Btr v'
+  obtain ⟨z', A, hz', hAx⟩ := K.exists_historyTrace_of_prefix j σ hact i first hf z Btr v'
     hv1 hv2 hvs
-  have hsc := K.scalar_of_incoming_P6JG3H j hact.symm (σ : ℝ) z z' hz'
+  have hsc := K.scalar_of_incoming j hact.symm (σ : ℝ) z z' hz'
   have htl : K.toHistory.activeStage σ < Fin.last K.eventCount := by
     rw [hact]
     exact Fin.castSucc_lt_last j
-  have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_lt_P6SD hvs A hQ
-    (K.hbound_of_eventSlabsT_P6SD hslab hvs htK htl A) (by rw [hsc]; exact hend)
+  have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_lt hvs A hQ
+    (K.derivative_bound_of_event_slabs hslab hvs htK htl A) (by rw [hsc]; exact hend)
     (by rw [hsc]; exact htime) v' le_rfl hvs
   let e : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
   have hvact : K.toHistory.activeStage v' = e.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6JG3H e v' hv1.le hv2
-  have hsc2 := K.scalar_of_incoming_P6JG3H e hvact.symm v'
+    K.activeStage_eq_of_mem_slab e v' hv1.le hv2
+  have hsc2 := K.scalar_of_incoming e hvact.symm v'
     (Btr.point i.castSucc hf (Fin.le_last _)) _ hAx
   rw [hsc2] at hlow
   exact hlow

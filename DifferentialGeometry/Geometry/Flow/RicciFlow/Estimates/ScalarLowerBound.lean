@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LocalCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LocalRicciBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
 
 noncomputable section
 
@@ -13,7 +16,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold _root_.ContDiff _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow
 
@@ -137,7 +140,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold _root_.ContDiff _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow
 
@@ -323,6 +326,213 @@ theorem scalar_curvature_ge_neg_dim_div_two_time_of_complete
   apply (div_le_iff₀ (mul_pos two_pos (sub_pos.mpr hab))).2
   linarith only [h]
 
+
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Parabolic
+open scoped _root_.Manifold _root_.ContDiff _root_.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
+  [CompactSpace M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
+
+private theorem scalarLowerBarrier_neg_finrank
+    {n c t : ℝ} (hn : n ≠ 0) (hc : c ≠ 0) (htc : t + c ≠ 0) :
+    DifferentialGeometry.RicciFlow.scalarLowerBarrier n (-(n / (2 * c))) t =
+      -(n / (2 * (t + c))) := by
+  unfold DifferentialGeometry.RicciFlow.scalarLowerBarrier
+  have hden : 1 - (2 / n) * (-(n / (2 * c))) * t = (t + c) / c := by
+    field_simp [hn, hc]
+    ring
+  rw [hden]
+  field_simp [hc, htc]
+
+omit [SigmaCompactSpace M] in
+theorem scalar_ge_of_initial_scalar_ge_on_Ico
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
+    {T c : ℝ} (hc : 0 < c)
+    (hslab : Set.Ico 0 T ⊆ D.carrier) (hregular : Set.Ioo 0 T ⊆ D.regular)
+    (hinit : ∀ x : M,
+      -((Module.finrank ℝ E : ℝ) / (2 * c)) ≤ S.scalar 0 x) :
+    ∀ t ∈ Set.Ico 0 T, ∀ x : M,
+      -((Module.finrank ℝ E : ℝ) / (2 * (t + c))) ≤ S.scalar t x := by
+  classical
+  let n : ℝ := (Module.finrank ℝ E : ℝ)
+  let c0 : ℝ := -(n / (2 * c))
+  have hn : n ≠ 0 := by
+    dsimp only [n]
+    exact_mod_cast NeZero.ne (Module.finrank ℝ E)
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)
+    (n := (∞ : WithTop ℕ∞)) (by decide)
+  intro t ht x
+  obtain ⟨t₁, htt₁, ht₁T⟩ := exists_between ht.2
+  have ht₁pos : 0 < t₁ := lt_of_le_of_lt ht.1 htt₁
+  have hslab₁ : Set.Icc 0 t₁ ⊆ D.carrier := by
+    intro s hs
+    exact hslab ⟨hs.1, lt_of_le_of_lt hs.2 ht₁T⟩
+  have hregular₁ : ∀ s : ℝ, s ∈ Set.Icc 0 t₁ → 0 < s → s ∈ D.regular := by
+    intro s hs hs0
+    exact hregular ⟨hs0, lt_of_le_of_lt hs.2 ht₁T⟩
+  have hden : ∀ s : ℝ, s ∈ Set.Icc 0 t₁ → 0 < 1 - (2 / n) * c0 * s := by
+    intro s hs
+    have hpos : 0 < 1 + s / c := by
+      have hs0 : 0 ≤ s / c := div_nonneg hs.1 hc.le
+      linarith
+    have heq : 1 - (2 / n) * c0 * s = 1 + s / c := by
+      dsimp only [n, c0]
+      have hnr : (Module.finrank ℝ E : ℝ) ≠ 0 := hn
+      field_simp [hnr, hc.ne']
+      ring
+    rw [heq]
+    exact hpos
+  have hinit' : DifferentialGeometry.RicciFlow.InitialScalarLowerBound
+      (M := M) S.scalar c0 := by
+    intro y
+    simpa only [c0, n] using hinit y
+  have hcont_scalar : ContinuousOn (fun p : ℝ × M => S.scalar p.1 p.2)
+      (spacetimeSlab (M := M) t₁) :=
+    hS.scalarCont.mono (Set.prod_mono hslab₁ Set.Subset.rfl)
+  have hcont_barrier : ContinuousOn
+      (DifferentialGeometry.RicciFlow.scalarLowerBarrier n c0) (Set.Icc 0 t₁) := by
+    have hden_cont : ContinuousOn (fun s : ℝ => 1 - (2 / n) * c0 * s)
+        (Set.Icc 0 t₁) := by fun_prop
+    have hne : ∀ s ∈ Set.Icc 0 t₁, 1 - (2 / n) * c0 * s ≠ 0 :=
+      fun s hs => (hden s hs).ne' 
+    unfold DifferentialGeometry.RicciFlow.scalarLowerBarrier
+    exact (continuousOn_const (c := c0)).div hden_cont hne
+  obtain ⟨K, hK⟩ :=
+    DifferentialGeometry.RicciFlow.exists_scalarLowerReaction_lipschitzOn_valueSet
+      (M := M) n t₁ S.scalar
+      (DifferentialGeometry.RicciFlow.scalarLowerBarrier n c0)
+      (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet_isCompact
+        (M := M) t₁ S.scalar
+        (DifferentialGeometry.RicciFlow.scalarLowerBarrier n c0)
+        hcont_scalar hcont_barrier)
+  have hsm : DifferentialGeometry.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S :=
+    DifferentialGeometry.RicciFlow.smoothOfSolution (I := I) (M := M) S hS
+  have hreg : DifferentialGeometry.RicciFlow.ScalarLowerBoundWeakMaximumPrincipleRegularity
+      (I := I) (G := DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      t₁ n c0 S.scalar K :=
+    DifferentialGeometry.RicciFlow.scalarRegularityOfSmooth
+      (I := I) (M := M) S hsm (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      t₁ n c0 K hslab₁ (fun _ _ => rfl) (fun s hs => (hden s hs).ne')
+  have hevol : DifferentialGeometry.RicciFlow.ScalarEvolutionEquationOn
+      (D := D) S.scalar
+      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+        s (S.scalar s) y)
+      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) S) := by
+    intro s y
+    simpa only [DifferentialGeometry.RicciFlow.ricciNorm] using
+      hsm.scalarEvolution (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+        (fun _ => rfl) (fun _ => rfl) s y
+  have hlap : DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn
+      (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S) t₁ S.scalar
+      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+        s (S.scalar s) y) :=
+    DifferentialGeometry.RicciFlow.ScalarLaplacianRealizesHeatOperatorOn.of_laplacianAt
+      (I := I) (M := M) (fun _ _ _ => rfl)
+  have hricci : ∀ s : ℝ, s ∈ Set.Icc 0 t₁ → ∀ y : M,
+      (1 / n) * S.scalar s y ^ 2 ≤
+        DifferentialGeometry.RicciFlow.ricciNorm (I := I) S s y := by
+    intro s _ y
+    have h := DifferentialGeometry.RicciFlow.ricciNorm_ge_scalar_sq_div_finrank
+      (I := I) (M := M) (D := D) S s y
+    simpa only [n] using h
+  have hF_lip : ∀ s : ℝ, s ∈ Set.Icc 0 t₁ →
+      LipschitzOnWith K (fun a : ℝ => DifferentialGeometry.RicciFlow.scalarLowerReaction n a)
+        (DifferentialGeometry.Analysis.Parabolic.scalarWeakMaximumPrincipleValueSet
+          (M := M) t₁ S.scalar
+          (DifferentialGeometry.RicciFlow.scalarLowerBarrier n c0)) :=
+    fun s hs => hK s hs
+  have hmain :=
+    DifferentialGeometry.RicciFlow.scalar_curvature_lower_bound_of_scalarEvolution_of_regularity
+      (I := I) (M := M) (D := D)
+      (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+      t₁ n c0 ht₁pos hn S.scalar
+      (fun s y => laplacianAt (I := I) (DifferentialGeometry.RicciFlow.flowG (I := I) S)
+        s (S.scalar s) y)
+      (DifferentialGeometry.RicciFlow.ricciNorm (I := I) S) K
+      hslab₁ hregular₁ hden hreg hevol hlap hricci hinit' hF_lip
+  have hb := hmain t ⟨ht.1, le_of_lt htt₁⟩ x
+  have hbar := scalarLowerBarrier_neg_finrank
+    (n := n) (c := c) (t := t) hn hc.ne' (by linarith [ht.1, hc])
+  rw [hbar] at hb
+  simpa only [n] using hb
+
+omit [SigmaCompactSpace M] in
+theorem scalar_ge_of_initial_scalar_ge
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
+    {T c : ℝ} (hT : 0 ≤ T) (hc : 0 < c)
+    (hslab : Set.Icc 0 T ⊆ D.carrier) (hregular : Set.Ioo 0 T ⊆ D.regular)
+    (hinit : ∀ x : M,
+      -((Module.finrank ℝ E : ℝ) / (2 * c)) ≤ S.scalar 0 x) :
+    ∀ t ∈ Set.Icc 0 T, ∀ x : M,
+      -((Module.finrank ℝ E : ℝ) / (2 * (t + c))) ≤ S.scalar t x := by
+  classical
+  let n : ℝ := (Module.finrank ℝ E : ℝ)
+  intro t ht x
+  rcases eq_or_lt_of_le ht.2 with htT | htT
+  · subst t
+    by_cases hT0 : T = 0
+    · subst T
+      simpa only [zero_add] using hinit x
+    · have hTpos : 0 < T := lt_of_le_of_ne hT (Ne.symm hT0)
+      have hcont : ContinuousOn (fun s : ℝ => (s + c) * S.scalar s x) (Set.Icc 0 T) := by
+        have hmap : Continuous (fun s : ℝ => (s, x)) :=
+          continuous_id.prodMk continuous_const
+        have hscont : ContinuousOn (fun s : ℝ => S.scalar s x) (Set.Icc 0 T) := by
+          have h := hS.scalarCont.comp hmap.continuousOn
+            (fun s hs => ⟨hslab hs, Set.mem_univ x⟩)
+          simpa only [Function.comp_def] using h
+        exact (continuous_id.add continuous_const).continuousOn.mul hscont
+      have hclosure : closure (Set.Ioo 0 T) = Set.Icc 0 T := closure_Ioo hTpos.ne
+      have hmem : T ∈ closure (Set.Ioo 0 T) := by
+        rw [hclosure]
+        exact ⟨hTpos.le, le_rfl⟩
+      have hbound : ∀ s ∈ Set.Ioo 0 T, -(n / 2) ≤ (s + c) * S.scalar s x := by
+        intro s hs
+        have hsIco : s ∈ Set.Ico 0 T := ⟨hs.1.le, hs.2⟩
+        have hb := scalar_ge_of_initial_scalar_ge_on_Ico
+          (I := I) (M := M) S hS hc
+          (Set.Ico_subset_Icc_self.trans hslab)
+          (fun r hr => hregular hr) hinit s hsIco x
+        have hpos : 0 < s + c := by linarith [hs.1, hc]
+        have hmul := mul_le_mul_of_nonneg_left hb hpos.le
+        have hcancel : (s + c) * (-(n / (2 * (s + c)))) = -(n / 2) := by
+          field_simp [hpos.ne']
+        rw [hcancel] at hmul
+        exact hmul
+      have hcont' : ContinuousOn (fun s : ℝ => (s + c) * S.scalar s x)
+          (closure (Set.Ioo 0 T)) := by
+        rw [hclosure]
+        exact hcont
+      have hlim := le_on_closure hbound continuousOn_const hcont' hmem
+      have hpos : 0 < T + c := by linarith
+      have hgoal : -(n / (2 * (T + c))) = (-(n / 2)) / (T + c) := by
+        field_simp [hpos.ne']
+      rw [hgoal]
+      exact (div_le_iff₀ hpos).2 (by simpa only [mul_comm] using hlim)
+  · have hb := scalar_ge_of_initial_scalar_ge_on_Ico
+      (I := I) (M := M) S hS hc
+      (Set.Ico_subset_Icc_self.trans hslab) hregular hinit t
+      ⟨ht.1, htT⟩ x
+    simpa only [n] using hb
+
+end DifferentialGeometry.PDE.RicciFlow
 
 end

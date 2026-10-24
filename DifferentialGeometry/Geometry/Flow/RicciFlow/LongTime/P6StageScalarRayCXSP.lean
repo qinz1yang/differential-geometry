@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Order.P6LastCrossingCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -32,7 +33,7 @@ private theorem segment_scalar_le_of_canonical_level_CXSP
   have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc a b) :=
     (metricScalar_smooth g).continuous.comp_continuousOn hγ
   obtain ⟨v, hv, hRv, _hlast, _hclosed, _hopen⟩ :=
-    exists_last_threshold_CXSP hf hab hleft hright
+    exists_last_threshold hf hab hleft hright
   obtain ⟨W⟩ := hcan v ⟨hv.1.le, hv.2.le⟩ hRv
   have hball : γ b ∈ riemannianBallOf g (γ v)
       (Real.sqrt (metricScalarAt g (γ v)))⁻¹ := by
@@ -46,10 +47,10 @@ private theorem segment_scalar_le_of_canonical_level_CXSP
     (W.ball_inside (riemannianBallOf_mono g (γ v) W.radius_lower hball))).2
   simpa only [hRv] using hbound
 
-theorem scalar_limit_tendsto_atTop_of_timeCore_segments_CXSP
+theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
+    (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (idx n)).horizon)
     (p : ∀ n, ((F.tower.history (idx n)).toHistory.stageAt (t n)).Carrier)

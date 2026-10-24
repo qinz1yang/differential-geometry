@@ -1,0 +1,97 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Module
+
+namespace DifferentialGeometry.Geometry.OrthogonalThree
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem fixedSpace_finrank_one_of_involution
+    (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 2 = 1) (hne : L ≠ 1)
+    (hpos : 0 < LinearMap.det L.toLinearMap) :
+    ∃ q : E3, q ≠ 0 ∧ ∀ v : E3, L v = v → ∃ a : ℝ, v = a • q := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin 3) ℝ
+  let A := LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap
+  have hlin : L.toLinearMap ^ 2 = 1 :=
+    congrArg (fun K : E3 ≃ₗᵢ[ℝ] E3 => K.toLinearMap) hp
+  have hA2 : A ^ 2 = 1 := by
+    change (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap) ^ 2 = 1
+    rw [LinearMap.toMatrix_pow, hlin, LinearMap.toMatrix_one]
+  have hu := L.toMatrix_mem_unitaryGroup e e
+  have horth : A.transpose * A = 1 := by
+    have hs := Unitary.star_mul_self_of_mem hu
+    change (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).transpose *
+      LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap = 1
+    simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
+      using hs
+  have hdetpos : 0 < A.det := by
+    change 0 < (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).det
+    rw [LinearMap.det_toMatrix]
+    exact hpos
+  have hdet : A.det = 1 :=
+    (pow_eq_one_iff_of_nonneg hdetpos.le (by decide : (2 : ℕ) ≠ 0)).mp
+      (by rw [← Matrix.det_pow, hA2, Matrix.det_one])
+  have hAn : A ≠ 1 := by
+    intro he
+    apply hne
+    have hl : L.toLinearMap = 1 :=
+      (LinearMap.toMatrix e.toBasis e.toBasis).injective
+        (he.trans (LinearMap.toMatrix_one e.toBasis).symm)
+    apply LinearIsometryEquiv.ext
+    intro x
+    exact congrArg (fun f : E3 →ₗ[ℝ] E3 => f x) hl
+  have htrace : LinearMap.trace ℝ E3 L.toLinearMap = -1 := by
+    rw [LinearMap.trace_eq_matrix_trace ℝ e.toBasis]
+    exact DifferentialGeometry.Geometry.FlatSurface.orthogonal_nontrivial_involution_trace A horth hdet hA2 hAn
+  have hLdet : LinearMap.det L.toLinearMap = 1 := by
+    rw [← LinearMap.det_toMatrix e.toBasis]
+    exact hdet
+  have hfin : Module.finrank ℝ E3 = 3 := by simp
+  have hdet_ne : LinearMap.det L.toLinearMap ≠ (-1 : ℝ) ^ Module.finrank ℝ E3 := by
+    rw [hLdet, hfin]
+    norm_num
+  obtain ⟨q, hqnorm, hfixq⟩ := exists_unit_fixed_vector_of_det_ne L hdet_ne
+  have hq : q ≠ 0 := by
+    intro hz
+    rw [hz, norm_zero] at hqnorm
+    norm_num at hqnorm
+  refine ⟨q, hq, fun v hfixv => ?_⟩
+  have hLL (x : E3) : L (L x) = x := congrArg (fun K : E3 ≃ₗᵢ[ℝ] E3 => K x) hp
+  let P : E3 →ₗ[ℝ] E3 := (1 / 2 : ℝ) • (L.toLinearMap + 1)
+  have hP : IsIdempotentElem P := by
+    change P * P = P
+    apply LinearMap.ext
+    intro x
+    change (1 / 2 : ℝ) • (L ((1 / 2 : ℝ) • (L x + x)) +
+      (1 / 2 : ℝ) • (L x + x)) = (1 / 2 : ℝ) • (L x + x)
+    simp only [map_smul, map_add, hLL]
+    module
+  have htr : LinearMap.trace ℝ E3 P = 1 := by
+    change LinearMap.trace ℝ E3 ((1 / 2 : ℝ) • (L.toLinearMap + 1)) = 1
+    rw [map_smul, map_add, htrace, LinearMap.trace_one]
+    norm_num
+  have hrank : finrank ℝ P.range = 1 := by
+    have he := ((LinearMap.isProj_range_iff_isIdempotentElem P).mpr hP).trace
+    rw [htr] at he
+    exact_mod_cast he.symm
+  have hqm : q ∈ P.range := (LinearMap.IsIdempotentElem.mem_range_iff hP).mpr (by
+    change (1 / 2 : ℝ) • (L q + q) = q
+    rw [hfixq]
+    module)
+  have hvm : v ∈ P.range := (LinearMap.IsIdempotentElem.mem_range_iff hP).mpr (by
+    change (1 / 2 : ℝ) • (L v + v) = v
+    rw [hfixv]
+    module)
+  rw [eq_span_singleton_of_mem_of_finrank_eq_one hrank hqm hq] at hvm
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvm
+  exact ⟨a, ha.symm⟩
+
+end DifferentialGeometry.Geometry.OrthogonalThree

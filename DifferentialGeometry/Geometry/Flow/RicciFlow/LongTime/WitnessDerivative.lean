@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hwitC_hderivC_of_hPN_C11G3 :
+theorem hwitC_hderivC_of_hPN :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
@@ -99,7 +99,7 @@ theorem hwitC_hderivC_of_hPN_C11G3 :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hQC⟩ := hdistQC_of_C11G3_eventually_P6HQ.{u}
+  obtain ⟨ε₀, hε₀, hQC⟩ := hdistQC_of_C11G3_eventually.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K j t hjt htj Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
@@ -107,10 +107,10 @@ theorem hwitC_hderivC_of_hPN_C11G3 :
   have hdistC := hQC K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime
     (Filter.Eventually.of_forall hR) hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc
     hord hrad hsep hT₀
-  exact ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1') (C2' := C2')
+  exact ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin hdistC
 
-theorem hwitC_hderivC_of_hPN_final_C11G3 :
+theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}) (t : ℕ → ℝ),
@@ -193,19 +193,19 @@ theorem hwitC_hderivC_of_hPN_final_C11G3 :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_final_P6DC2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K t htl htK Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1') (C2' := C2')
+  refine ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (htl.and (htK.and (hσt.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (htl.and (htK.and (hσt.and
     (hhalf.and (htime.and (hsmall.and (hclock.and (hpin.and (hcan.and (hacc.and
     (hord.and hrad)))))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
+  refine eventually_map_of_shift hφ N (fun h => ?_) htr
   have hdistC := hC (fun n => K (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
     (fun n => (hN n).2.1) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
@@ -218,7 +218,7 @@ theorem hwitC_hderivC_of_hPN_final_C11G3 :
     (fun n => (hN n).2.2.2.2.2.2.2.2.2.1) (fun n => (hN n).2.2.2.2.2.2.2.2.2.2.1)
     (fun n => (hN n).2.2.2.2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
-    (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+    (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
   exact hdistC
 
 namespace ObservedHistory

@@ -46,7 +46,7 @@ local instance instMetricC_GAF5u
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp05_pruned_scale_GAF5
+theorem pruned_scale
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ}
@@ -91,21 +91,21 @@ theorem tcp05_pruned_scale_GAF5
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
   set Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i)) with hKp
+    (firstKeepTags P.toLocalChartFamily P.zero (ρ i)) with hKp
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
     fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
   refine ⟨Kp ∘ Φ, Kp.contDiff.comp hsm, fun j hj a => ?_,
-    fun a => clm_comp_bounds_GAF5 Kp (norm_blockRestrict_le _) hsm2 (fun y => (hb y).1)
+    fun a => clm_comp_bounds Kp (norm_blockRestrict_le _) hsm2 (fun y => (hb y).1)
       (fun y => (hb y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_,
     fun u v => ?_⟩
   · change Kp (Φ a) (.inl j) = _
     have hk : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈
-        firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i) := by
+        firstKeepTags P.toLocalChartFamily P.zero (ρ i) := by
       rw [← hj]
-      exact firstKeep_own_GAF5 P.toLocalChartFamily P.zero j
+      exact firstKeep_own P.toLocalChartFamily P.zero j
     rw [hKp, blockRestrict_apply, ite_eq_left hk]
     exact hown j hj a
-  · have hfix := firstPrune_globalMap_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
+  · have hfix := firstPrune_globalMap P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
     have h1 : (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
         (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x) =
         Kp ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
@@ -113,7 +113,7 @@ theorem tcp05_pruned_scale_GAF5
       simp only [hKp, Function.comp_apply, map_sub, map_smul, hfix]
     rw [h1]
     exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hTG x hx hx8).1
-  · have hfix := firstPrune_mvfderiv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
+  · have hfix := firstPrune_mvfderiv P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
     have h1 : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
         fderiv ℝ (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x)
           (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w) =
@@ -125,7 +125,7 @@ theorem tcp05_pruned_scale_GAF5
     rw [h1]
     exact (norm_blockRestrict_apply_le _ _).trans ((hTG x hx hx8).2 w)
   · rw [hD]
-    exact firstPrune_marker_GAF5 P.toLocalChartFamily P.zero a ha _
+    exact firstPrune_marker P.toLocalChartFamily P.zero a ha _
   · rw [hD]
     change blockMarkerCLM _ (Kp (fderiv ℝ Φ u v)) = 0
     rw [hKp, blockMarkerCLM_apply, blockRestrict_apply]
@@ -134,7 +134,7 @@ theorem tcp05_pruned_scale_GAF5
       rfl
     · rfl
 
-theorem tcp06_centre_pps_GAF5
+theorem centre_pps
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -199,12 +199,12 @@ theorem tcp06_centre_pps_GAF5
   subst hpx
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := tcp06_point_KA8 P hΛ hΛ200
+  have hpoint := firstCloud_point P hΛ hΛ200
     ((Set.Finite.mem_toFinset _).mp j.2) j rfl Φ hsm2 hown (fun a => (hb a).2) hΓ hΓ1 hsg
     hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   have hrank := fun q (hq : cgpGlobalMap P.toLocalChartFamily P.zero q =
       cgpGlobalMap P.toLocalChartFamily P.zero p) =>
-    tcp06_rank_point_KA8 P hβ hγβ ((Set.Finite.mem_toFinset _).mp j.2) j rfl Φ hsm2 hown
+    firstCloud_rank_point P hβ hγβ ((Set.Finite.mem_toFinset _).mp j.2) j rfl Φ hsm2 hown
       (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
   refine ⟨_, hpoint.1, hpoint.2, ⟨j, hrank⟩, ?_, ?_⟩
   · intro w hw
@@ -212,9 +212,9 @@ theorem tcp06_centre_pps_GAF5
     rw [LinearMap.mem_ker]
     exact hscale _ u
   intro q hq a ha
-  have hfm := tcp06_full_marker_KA8 P ((Set.Finite.mem_toFinset _).mp j.2) j rfl hp
+  have hfm := firstCloud_full_marker P ((Set.Finite.mem_toFinset _).mp j.2) j rfl hp
     (le_trans hηp (by norm_num)) hq
-  have hsc := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
+  have hsc := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
   have hrj := hρ j.1
   have hsa : ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 := by
     linarith only [ha, hsc.2, hrj]
@@ -223,7 +223,7 @@ theorem tcp06_centre_pps_GAF5
   rw [LinearMap.mem_ker]
   exact hprune a hsa _ u
 
-theorem tcp06_point_of_mem_pps_GAF5
+theorem point_of_mem_pps
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -285,11 +285,11 @@ theorem tcp06_point_of_mem_pps_GAF5
   refine Exists.elim hp.1 (fun j hj' => ?_)
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   refine Exists.elim (hTCP j.1 hj) (fun Φ hΦ => ?_)
-  exact tcp06_centre_pps_GAF5 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hΦ.1
+  exact centre_pps P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hΦ.1
     (hΦ.2.1 j rfl) hΦ.2.2.1 hΦ.2.2.2.1 hΦ.2.2.2.2.1 hΦ.2.2.2.2.2 hj'.1 hj'.2
     hp.2
 
-theorem tcp06_planes_pps_GAF5
+theorem planes_pps
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -353,7 +353,7 @@ theorem tcp06_planes_pps_GAF5
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hpt := fun x (hx : x ∈ cgpGlobalMap P.toLocalChartFamily P.zero ''
       fc04Set P.toLocalChartFamily P.zero 7) =>
-    tcp06_point_of_mem_pps_GAF5 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx
+    point_of_mem_pps P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx
   choose! plane hplane using hpt
   exact ⟨plane, fun x hx => (hplane x hx).1, fun x hx => (hplane x hx).2.1,
     fun x hx => (hplane x hx).2.2.1, fun x hx => (hplane x hx).2.2.2.1,
@@ -366,7 +366,7 @@ local instance instMetricNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -375,7 +375,7 @@ local instance instChartedNC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -384,11 +384,11 @@ local instance instMetricCC14_GAF5u {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
+theorem first_test_pps {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -398,7 +398,7 @@ theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ <
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -450,7 +450,7 @@ theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ <
                 BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, hrow⟩ :=
-    tcp05_row_scale_GAF5 heg heg1 hν hν1
+    row_scale heg heg1 hν hν1
   refine ⟨σ, hσ, hσ1, min η₂ (1 / 10000000), min γ₀ (1 / 20), ηc, θ, lt_min hη₂ (by norm_num),
     lt_min hγ₀ (by norm_num), hηc, hθ, hθ1, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
@@ -461,25 +461,25 @@ theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ <
   have hTCP := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
     (h16.trans (min_le_left _ _)) (h17.trans (min_le_left _ _)) h18
     (h19.trans (min_le_left _ _)) h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
-  have hnum := tcp06_numbers_KA8 hΔ h1 h4 (h17.trans (min_le_right _ _))
+  have hnum := firstCloud_numbers hΔ h1 h4 (h17.trans (min_le_right _ _))
     (h16.trans (min_le_right _ _))
   have hΔ1 : 1 ≤ Δ := le_trans (by norm_num : (1 : ℝ) ≤ 1200) hΔ
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith only [h4, h']
-  have hTCP' := tcp05_pruned_scale_GAF5 P.toLocalChartPackets hΔ1 h1 hsmall hnum.1 hTCP
-  have hT := tcp06_planes_pps_GAF5 P.toLocalChartPackets h1 hnum.1 (h16.trans (min_le_right _ _))
+  have hTCP' := pruned_scale P.toLocalChartPackets hΔ1 h1 hsmall hnum.1 hTCP
+  have hT := planes_pps P.toLocalChartPackets h1 hnum.1 (h16.trans (min_le_right _ _))
     hnum.2 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP'
   refine hT.elim fun plane hp => ?_
-  have hconv := fc27_first_of_tcp06_GAF4 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
+  have hconv := first_of_tcp06 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
   refine ⟨plane, hconv.1, hconv.2, fun x hx => ?_, fun x hx => ?_, fun x hx q hq a ha => ?_⟩
-  · rw [gafCloud_zero_GAF4] at hx
+  · rw [gafCloud_zero] at hx
     exact hp.2.2.1 x hx
-  · rw [gafCloud_zero_GAF4] at hx
+  · rw [gafCloud_zero] at hx
     exact hp.2.2.2.1 x hx
-  · rw [gafCloud_zero_GAF4] at hx
+  · rw [gafCloud_zero] at hx
     have hq' : cgpGlobalMap P.toLocalChartFamily P.zero q = x := by
-      rw [← cgpProjMap_univ_GAF P.toLocalChartFamily P.zero]
+      rw [← cgpProjMap_univ P.toLocalChartFamily P.zero]
       exact hq
     exact hp.2.2.2.2 x hx q hq' a ha
 

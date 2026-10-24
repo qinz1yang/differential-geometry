@@ -36,16 +36,16 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stageTwo_mem_finalBase_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem stageTwo_mem_finalBase (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hq : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |P.edge.coord j.1 q| < 5 * Δ) (ht : P.edge.smoothing q / ρ q < 5 * Δ) :
-    (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q) ∈ C.finalBase_BAS 1 := by
-  rw [C.final_factor_BAS 1 q]
-  refine ⟨C.stageMap_BAS 1 q, ?_, rfl⟩
-  change C.stageMap_BAS 1 q ∈ ⋃ k, C.edgePatch_BAS k
-  exact mem_iUnion.mpr ⟨j, C.edge_mem_patch_of_domain5_BAS j hq hη ht⟩
+    (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q) ∈ C.finalBase 1 := by
+  rw [C.factor 1 q]
+  refine ⟨C.stageMap 1 q, ?_, rfl⟩
+  change C.stageMap 1 q ∈ ⋃ k, C.edgePatch k
+  exact mem_iUnion.mpr ⟨j, C.edge_mem_patch_of_domain5 j hq hη ht⟩
 
-theorem stageTwo_mem_base_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem stageTwo_mem_base (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q) = ρ j.1)
@@ -54,7 +54,7 @@ theorem stageTwo_mem_base_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (hV : q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) :
-    (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q) ∈ C.finalBase_BAS 1 ∧
+    (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q) ∈ C.finalBase 1 ∧
       9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q)) ∧
       ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -63,14 +63,14 @@ theorem stageTwo_mem_base_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         4 * Δ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl j))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.E q)) := by
-  obtain ⟨hball, hη, ht, -⟩ := C.fdc02_limit_point_FDC j hv hu.le hV
+  obtain ⟨hball, hη, ht, -⟩ := C.limit_point j hv hu.le hV
   obtain ⟨-, hΔ, -⟩ := C.std
   have hrj := hρ j.1
-  refine ⟨C.stageTwo_mem_finalBase_FDC j hball (by linarith only [hη, hΔ])
+  refine ⟨C.stageTwo_mem_finalBase j hball (by linarith only [hη, hΔ])
     (by linarith only [ht, hΔ]), ?_, ?_⟩
-  · rw [gafStageQ_edgeMarker_FDC, hv]
+  · rw [gafStageQ_edgeMarker, hv]
     linarith only [hrj]
-  · rw [gafStageQ_edgeMarker_FDC, gafStageQ_edgeVector_FDC, hv]
+  · rw [gafStageQ_edgeMarker, gafStageQ_edgeVector, hv]
     exact hu
 
 end Gaf02Chain
@@ -90,10 +90,10 @@ private theorem fdc01_base_marker_bounds_FDC {d r m u : ℝ}
         (mul_lt_mul_of_pos_right (by norm_num : (3 : ℝ) < 4) hd) hr)
 
 variable {vs ζ Λz : ℝ}
-  {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+  {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100 ≤ Δ)
+theorem base_clauses (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100 ≤ Δ)
     (k : P.toLocalChartFamily.edge.finite_centres.toFinset) {q : X}
     (hζ : P.edge.cutoff k.1 q = 1) (hqk : dist q k.1 < 7 * Δ * ρ k.1)
     (hηk : |P.edge.coord k.1 q| < 2 * Δ) (ht : P.edge.smoothing q / ρ q ≤ 401 / 100 * Δ) :
@@ -104,7 +104,7 @@ theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100
         (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
           (C.toChain.E q))‖ / ρ k.1 < 3 * Δ ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E q) ∈
-        C.toChain.finalBase_BAS 1 ∧
+        C.toChain.finalBase 1 ∧
       9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
           (C.toChain.E q)) ∧
@@ -115,18 +115,18 @@ theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100
           (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.toChain.E q)) := by
   have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 100) hΔ
-  have hc2 := C.toChain.c_le_BAS 2
+  have hc2 := C.toChain.c_le 2
   have hrk := hρ k.1
-  have hwin := C.toChain.edge_block_window_FDC k hζ hqk
-  have h3 := (fdc01_window_numbers_FDC hΔ hrk hc2 hηk hwin.1 hwin.2).2.1
-  have hv := C.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero)
+  have hwin := C.toChain.edge_block_window k hζ hqk
+  have h3 := (window_numbers hΔ hrk hc2 hηk hwin.1 hwin.2).2.1
+  have hv := C.edge_exact_marker k (by rw [hζ]; exact one_ne_zero)
     (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
-  have h56 := stageQ_edge_repl_FDC P.toLocalChartPackets k (C.toChain.E q) hv h3
+  have h56 := stageQ_edge_repl P.toLocalChartPackets k (C.toChain.E q) hv h3
   have hball : q ∈ ball k.1 (100 * Δ * ρ k.1) := by
     rw [mem_ball]
     exact hqk.trans (mul_lt_mul_of_pos_right
       (mul_lt_mul_of_pos_right (by norm_num : (7 : ℝ) < 100) hΔpos) hrk)
-  have hW := C.toChain.stageTwo_mem_finalBase_FDC k hball
+  have hW := C.toChain.stageTwo_mem_finalBase k hball
     (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
   have hbounds := fdc01_base_marker_bounds_FDC hΔpos hrk h56.1 h56.2
   exact ⟨h56.1, h56.2, hW, hbounds.1, hbounds.2⟩

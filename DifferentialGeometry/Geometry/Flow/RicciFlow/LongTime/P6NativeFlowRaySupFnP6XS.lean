@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeRay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem native_hnzero_of_flowRay_SupFn_P6XS
+theorem native_hnzero_of_flowRay_SupFn
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hflowN' :
@@ -30,14 +32,14 @@ theorem native_hnzero_of_flowRay_SupFn_P6XS
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-          CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -117,14 +119,14 @@ theorem native_hnzero_of_flowRay_SupFn_P6XS
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -154,8 +156,8 @@ theorem native_hnzero_of_flowRay_SupFn_P6XS
       hvol
       hx htlim hbad hnat hzero hratio
   obtain ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxt, hxW, hQW, c, hc, hlower, B,
-    hB⟩ := puncturedConeEnd_ray_C11SP Pl rho hrho ray ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
-  exact cone_flow_exclusion_adm_C11SP Pl W hWc
+    hB⟩ := puncturedConeEnd_ray Pl rho hrho ray ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+  exact cone_flow_exclusion_adm Pl W hWc
     (fun xW => ∃ times : ℕ → Ico (0 : ℝ) rho, (∀ n, (xW n : Pl.M) = ray (times n)) ∧
       Tendsto (fun n => (times n : ℝ)) atTop (𝓝 rho))
     (fun xW N h => by

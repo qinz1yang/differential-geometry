@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedC11PB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def PickedBallWindowSeedAll_C11PB (β Rad : ℝ) (K : RetainedCoreHistory.{u})
+def PickedBallWindowSeedAll (β Rad : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
@@ -23,19 +24,19 @@ def PickedBallWindowSeedAll_C11PB (β Rad : ℝ) (K : RetainedCoreHistory.{u})
       K.time j.castSucc < τ →
       riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric τ) O x ≤ D
 
-theorem pickedBallWindowSeedAll_zero_C11PB (β : ℝ) (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeedAll_zero (β : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
-    PickedBallWindowSeedAll_C11PB β 0 K j v w O D := by
+    PickedBallWindowSeedAll β 0 K j v w O D := by
   intro x hx
   simp [riemannianBallOf] at hx
 
-theorem PickedBallWindowSeedAll_C11PB.toWindowSeed {β Rad qthr : ℝ} {K : RetainedCoreHistory.{u}}
+theorem PickedBallWindowSeedAll.toWindowSeed {β Rad qthr : ℝ} {K : RetainedCoreHistory.{u}}
     {j : Fin K.eventCount} {v : ℝ} {w O : (K.stage j.castSucc).Carrier} {D : ℝ≥0∞}
-    (h : PickedBallWindowSeedAll_C11PB β Rad K j v w O D) :
-    PickedBallWindowSeed_C11PB β Rad qthr K j v w O D :=
+    (h : PickedBallWindowSeedAll β Rad K j v w O D) :
+    PickedBallWindowSeed β Rad qthr K j v w O D :=
   fun x hx v' hv' hβ _ => h x hx v' hβ hv'.2.le hv'.1
 
-theorem pickedBallKappa_of_regional_C11PB (K : RetainedCoreHistory.{u})
+theorem pickedBallKappa_of_regional (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
@@ -73,16 +74,16 @@ theorem pickedBallKappa_of_regional_C11PB (K : RetainedCoreHistory.{u})
     (ht : v ≤ (Tn : ℝ))
     (h1 : K.toHistory.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn)
-    (hall : PickedBallWindowSeedAll_C11PB β Rad K j v w (seedTrace.point j.castSucc h1 h2)
+    (hall : PickedBallWindowSeedAll β Rad K j v w (seedTrace.point j.castSucc h1 h2)
       (riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R))) :
-    PickedBallKappa_C11PB β Rad ρ κ K j v w :=
-  regionalKappa_of_closure_P6L3 K.toHistory haT hsT has seedTrace y hR hL hκR hdσ j _ _ v ha ht h1
+    PickedBallKappa β Rad ρ κ K j v w :=
+  regionalKappa_of_closure K.toHistory haT hsT has seedTrace y hR hL hκR hdσ j _ _ v ha ht h1
     h2 (fun τ haτ hτv hτ1 _ x hx => hall x hx τ haτ hτv hτ1)
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
+theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -147,7 +148,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ))
     (hallPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -175,7 +176,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallWindowSeedAll_C11PB θ₀ Rad (K n) j' v w
+          PickedBallWindowSeedAll θ₀ Rad (K n) j' v w
             ((seedTrace n).point j'.castSucc h1 h2)
             (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
                 (σ n)) ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -217,8 +218,8 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
               (riemannianBallOf ((K n).toHistory.stageMetric
                   ((K n).toHistory.activeStage τ) τ) zz b)) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  refine ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallowSliceRC_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc
     htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hgood hC2 ?_ ?_
   · intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
@@ -244,7 +245,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa_C11PB
     have hvT : v ≤ (Tn n : ℝ) := by
       have : (σ n : ℝ) ≤ Tn n := hsT n
       linarith
-    exact pickedBallKappa_of_regional_C11PB (K n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn
+    exact pickedBallKappa_of_regional (K n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn
       (by linarith) hκn hdσ j' v w (by linarith) hvT h1 h2
       (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw)
 

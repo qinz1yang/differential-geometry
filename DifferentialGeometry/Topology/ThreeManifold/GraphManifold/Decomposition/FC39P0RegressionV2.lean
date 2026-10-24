@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-theorem isEmpty_labelled_swap_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39PreparedV2 W E}
+theorem isEmpty_labelled_swap_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (h : Fin H.handleCount) :
     IsEmpty (LabelledCornerCompatibilityV2 Pr H (swapAxesRegion circ) K.swap) := by
@@ -36,7 +36,7 @@ theorem isEmpty_labelled_swap_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Pr
   simp only [mul_one, mul_zero] at h2
   exact hscale.ne' h2
 
-theorem regressionC_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39PreparedV2 W E}
+theorem regressionC_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     (V₀ : Set W.Carrier) (θ : Circle)
@@ -50,7 +50,7 @@ theorem regressionC_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39PreparedV2 W
     isEmpty_labelled_swap_GGFF L h⟩
 
 theorem LabelledCornerCompatibilityV2.dryCircleLink {n : ℕ} {E : BoundaryTori W n}
-    {Pr : FC39PreparedV2 W E} {H : EdgeLayer W} {circ : CircleRegion W}
+    {Pr : PreparedGraphManifoldRows W E} {H : EdgeLayer W} {circ : CircleRegion W}
     {K : RimChartLayer W H circ} (L : LabelledCornerCompatibilityV2 Pr H circ K) :
     DryCircleLink Pr.rows.edge Pr.rows.circle circ := by
   refine ⟨L.circleLink.region_eq, L.circleLink.ι, L.circleLink.ι_isOpenEmbedding,
@@ -66,12 +66,12 @@ theorem LabelledCornerCompatibilityV2.dryCircleLink {n : ℕ} {E : BoundaryTori 
     exact Pr.rows.junctions.rim_fibre c (Pr.rows.edge.frontier_cbase_subset hc)
 
 theorem LabelledCornerCompatibilityV2.dryCircleLink_swap {n : ℕ} {E : BoundaryTori W n}
-    {Pr : FC39PreparedV2 W E} {H : EdgeLayer W} {circ : CircleRegion W}
+    {Pr : PreparedGraphManifoldRows W E} {H : EdgeLayer W} {circ : CircleRegion W}
     {K : RimChartLayer W H circ} (L : LabelledCornerCompatibilityV2 Pr H circ K) :
     DryCircleLink Pr.rows.edge Pr.rows.circle (swapAxesRegion circ) :=
   L.dryCircleLink.swapAxes
 
-theorem regressionC_projected_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39PreparedV2 W E}
+theorem regressionC_projected_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ)
     (L : LabelledCornerCompatibilityV2 Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     (V₀ : Set W.Carrier) (θ : Circle)
@@ -84,4 +84,4 @@ theorem regressionC_projected_GGFF {n : ℕ} {E : BoundaryTori W n} {Pr : FC39Pr
   obtain ⟨h1, h2, h3, h4⟩ := regressionC_GGFF K L h b V₀ θ hv
   exact ⟨L.dryCircleLink, h1 L.dryCircleLink, h2, h3, h4⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -13,9 +13,9 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology
+open Set Filter _root_.Topology
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -561,7 +561,7 @@ theorem HasStageJetConvergence.pb_convergence
         have hquarter' : D ⊆ Metric.ball (0 : E)
             (expMapC2Radius (I := I) Yl.metric cl / 4) := by
           simpa only [D, Ralpha, Yl, cl, Lphi] using hquarter
-        exact hquarter'.trans (Metric.ball_subset_ball (by
+        exact hquarter'.trans (_root_.Metric.ball_subset_ball (by
           nlinarith [expMapC2Radius_pos (I := I) Yl.metric cl]))
       simpa only [B, Yl, cl, Lphi] using
         (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono hDexp

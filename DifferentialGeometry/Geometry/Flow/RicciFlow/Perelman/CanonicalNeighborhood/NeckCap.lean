@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceEmbedding
 import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
 import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 

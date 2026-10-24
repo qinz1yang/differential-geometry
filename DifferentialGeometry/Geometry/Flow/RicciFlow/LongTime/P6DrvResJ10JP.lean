@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvJ10HelpJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResJ10RXHSX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6JA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def J10ResE2_DJ (K : ℕ → RetainedCoreHistory.{u})
+def J10ResE2 (K : ℕ → RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
     (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
@@ -40,11 +41,11 @@ def J10ResE2_DJ (K : ℕ → RetainedCoreHistory.{u})
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (qK n).modelRadius),
       A.point i.succ le_rfl hl =
-          (((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).window x ∧
+          (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
         (σ n : ℝ) - ((K n).prefixAt (j n).castSucc).time i.succ ≤
           (1 - 1 / ((n : ℝ) + 2)) *
-            ((((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
+            ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
 
 theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -106,7 +107,7 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
         ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (yK n) ≠ ⊤)
-    (hres : J10ResE2_DJ K σ yK qK T₀K recordsK a₀K) :
+    (hres : J10ResE2 K σ yK qK T₀K recordsK a₀K) :
     J10ResE_RX_HSX K σ yK R qK T₀K := by
   obtain ⟨ha₀pos, hDmK, hT₀Kσ, hres'⟩ := hres
   intro j hjt htj yG hyG H s t G yy hend hGi hat hts Hs ts qX T₀X ys hys
@@ -118,22 +119,22 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => (hys n).trans (hyG n).symm
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
-    ObservedHistory.exists_seedSeq_hsmall_eventPrefix_P6JA hHs' hσ' Tn aSeed haT hsT has pT
+    ObservedHistory.exists_seedSeq_hsmall_eventPrefix hHs' hσ' Tn aSeed haT hsT has pT
       seedTrace hclock hsm hhalf
-  have hgoodE := ObservedHistory.hgood_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK :=
+  have hgoodE := ObservedHistory.hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK :=
     has) (haTE := haTE)
     (hsTE := fun _ => le_rfl) (hasE := haTE)
     hHs' hσ' hysK haa hseedE hgoodK
-  have hwinE := ObservedHistory.hwinE_of_clock_P6JA (TnE := ts) (aE := aE)
+  have hwinE := ObservedHistory.hwinE_of_clock (TnE := ts) (aE := aE)
     (fun _ => le_rfl) (fun _ => rfl) (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
-  have hscalE := ObservedHistory.scal_of_extendAt_P6D2
+  have hscalE := ObservedHistory.scal_of_extendAt
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
     HEq.rfl hys (fun _ => rfl)
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-    fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n)
+    fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix (K n) (j n) (hjt n)
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
     have := hhalf n; have := h1 n; have := hclock n; linarith
@@ -141,11 +142,11 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)
   refine ⟨Ctime, phi, hphi, fun n => (n : ℝ) + 1, fun n => 1 - 1 / ((n : ℝ) + 2),
     fun n => max ((n : ℝ) + 1) (Q n), T₀K, qK, pF, fun n => 1 / ((n : ℝ) + 1),
-    fun n => (K n).prefixLateRecords_P6N (j n).castSucc (recordsK n),
+    fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n),
     fun n i => (K n).geometricCutoffRecordOfPrefix (j n).castSucc
       (recordsFK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i)),
     a₀K, fun n x => hHIK n x,
-    fun n => (K n).prefixLateRecords_hcan_P6N (j n).castSucc (recordsK n) (hcanK n),
+    fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n),
     fun n i hi => hδFK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi,
     fun n => le_max_left _ _, fun n => ⟨hacc n, le_rfl, hrad n, hord n, le_rfl⟩,
     fun n i hi b => hscaleK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi b,
@@ -153,16 +154,15 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     fun n => le_rfl,
     fun n => ⟨fun i => hpinchK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i),
       hpinchK n (j n)⟩,
-    fun n => (K n).prefix_eventSlabsDerivative_JP (j n).castSucc (le_max_right _ _)
+    fun n => (K n).prefix_eventSlabsDerivative (j n).castSucc (le_max_right _ _)
       (fun i => le_trans (((K n).prefixAt (j n).castSucc).toHistory.time_le_horizon_at i.succ)
         (le_trans (hjt n).le (hsT n))) (hslabT n),
-    fun n => (K n).slabJ_derivativeBound_JP (j n) (le_max_right _ _) (hq0 n) (htj n).le (hsT n)
+    fun n => (K n).slabJ_derivativeBound (j n) (le_max_right _ _) (hq0 n) (htj n).le (hsT n)
       (hslabT n),
     hnotK, ?_, ?_, ε, C1, C2, Cg, Ctime, ts, aE, haTE, fun _ => le_rfl, haTE, pTE, seedE, L, hL,
     hgoodE, hwinE, 1 / 100, hC2, by norm_num, hsmE, hclockE, a₀K, fun n => (ha₀pos n).le, ?_, ?_,
     ?_, fun n e _ => rfl, hDmK, ?_, trivial⟩
-  ·
-    intro B
+  · intro B
     filter_upwards [hT₀K (max B 1) (lt_of_lt_of_le one_pos (le_max_right _ _))] with n hn
     change T₀K n ≤ (σ n : ℝ) -
       B / ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)
@@ -170,8 +170,7 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     have : B / R n ≤ max B 1 / R n :=
       div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
     linarith
-  ·
-    change Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
+  · change Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
       (σ n : ℝ)) atTop atTop
     have hfun : (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
         (σ n : ℝ)) = fun n => R n * (σ n : ℝ) := funext fun n => by rw [← hRn n]
@@ -179,24 +178,20 @@ theorem j10ResE_of_2_JP {K : ℕ → RetainedCoreHistory.{u}}
     refine tendsto_atTop_mono (fun n => ?_) hRlim
     have := hRpos n; have := hσ1 n
     nlinarith
-  ·
-    intro n τ x
-    exact (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n)
-      (ObservedHistory.hpin_kernel_A6K K recordsFK ha₀pos hHIK n) τ x
-  ·
-    intro n
+  · intro n τ x
+    exact (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+      (ObservedHistory.hpin_kernel K recordsFK ha₀pos hHIK n) τ x
+  · intro n
     have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)
     have hR1 : (1 : ℝ) ≤ R n := by
       have : (0 : ℝ) ≤ n := n.cast_nonneg
       linarith [hRr n]
     exact one_le_mul_of_one_le_of_one_le hR1 h1'
-  ·
-    intro n
+  · intro n
     rw [hclockE n]
     exact hT₀Kσ n
-  ·
-    intro n
-    exact (K n).hfinX_of_eventPrefix_JP (j n) (hjt n) (htj n) (Hs n) (hHs' n) (ts n) (σ n) (hσ' n)
+  · intro n
+    exact (K n).hfinX_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs' n) (ts n) (σ n) (hσ' n)
       (ys n) (yK n) (hysK n) (Tn n) (aSeed n) (haT n) (hsT n) (has n) (pT n) (seedTrace n)
       (aE n) (haTE n) le_rfl (haTE n) (pTE n) (seedE n) (hseedE n) (hfinK n)
 

@@ -66,7 +66,7 @@ theorem fiber_lp_three_le_uniform_constant_mul_lp_six
           (1 / 6 : ℝ)).toReal *
         lpNorm (fiberLpFun g r s S) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      fiberLp3_le_6 (I := I) (M := M) g r s S
+      fiberNorm_eLpNorm_three_le_six (I := I) (M := M) g r s S
     _ ≤ C * lpNorm (fiberLpFun g r s S) 6
         (riemannianVolumeMeasure (I := I) (M := M) g) :=
       mul_le_mul_of_nonneg_right hroot lpNorm_nonneg

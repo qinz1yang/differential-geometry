@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thick_slice_of_family_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_slice_of_family {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
     (hst : s.stage = Q) (m : Q.Metric) (hm : HEq s.metric m) (q : Q.Carrier) (w ρ : ℝ)
     (hc : curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) m) q = ENNReal.ofReal ρ)
@@ -29,18 +30,18 @@ theorem thick_slice_of_family_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain rfl := eq_of_heq hm
   exact ⟨hc, hv⟩
 
-theorem cast_eq_of_sliceCast_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cast_eq_of_sliceCast {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) {Q : OrientedThreeStage.{u}}
     (hst : s.stage = Q) (x : (postStage F.observation s.time).Carrier) (q : Q.Carrier)
-    (h : sliceCast_CX4 s x =
+    (h : sliceCast s x =
       cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) :
     cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
-      ((postStage_eq_sliceStage_CX4 s).trans hst)) x = q := by
+      ((postStage_eq_sliceStage s).trans hst)) x = q := by
   subst hst
-  unfold sliceCast_CX4 at h
+  unfold sliceCast at h
   simpa using h
 
-theorem exists_frequent_index_O33 {n : ℕ} (Pr : Fin n → ℝ → Prop)
+theorem exists_frequent_index {n : ℕ} (Pr : Fin n → ℝ → Prop)
     (hmono : ∀ i δ δ', δ ≤ δ' → Pr i δ → Pr i δ')
     (h : ∀ δ : ℝ, 0 < δ → ∃ i, Pr i δ) : ∃ i, ∀ δ : ℝ, 0 < δ → Pr i δ := by
   by_contra hcon
@@ -56,7 +57,7 @@ theorem exists_frequent_index_O33 {n : ℕ} (Pr : Fin n → ℝ → Prop)
   obtain ⟨i, hi⟩ := h ((1 + ∑ i, (δ i)⁻¹)⁻¹) (inv_pos.mpr (by linarith))
   exact hP i (hmono i _ (δ i) (hmle i) hi)
 
-theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -65,17 +66,17 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hstart : ∀ i, 0 < start i) (hpos : ∀ i t, start i ≤ t → 0 < α i t)
     (hdecay : ∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε)
     (hsmooth : ∀ i t (ht : start i ≤ t),
-      ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t))
+      ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t))
     (hemb : ∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-      (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x))
+      (fun x : sourceSlice (Ω i) t => map i t ht x))
     (hball : ∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-      (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t)
+      (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t)
     (hck : ∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
         ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t)
-    (hDone : ∀ w : ℝ, 0 < w → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    (hDone : ∀ w : ℝ, 0 < w → ∀ S : LatePointSequence F, IsWThickSequence S w →
       ¬ ∀ (i : Fin count) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : start i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
+        S.point j ∉ sliceCast (S.slices j) ''
           (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R))
     (hlim : ∀ (i : Fin count) (a : ℝ) (ha : start i ≤ a) (Q : OrientedThreeStage.{u})
       (hQa : postStage F.observation a = Q) (N : ℝ), N + 1 < (α i a)⁻¹ → ∀ q : Q.Carrier,
@@ -93,7 +94,7 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
           ∃ (i : Fin count) (hi : start i ≤ t),
             p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹ := by
-  choose w0 hw0 Tg hG using fun i => hpi07_thick_transfer_O27 F K (model i) (Tr i) (start i)
+  choose w0 hw0 Tg hG using fun i => thick_transfer F K (model i) (Tr i) (start i)
     (hstart i) (α i) (Ω i) (map i) (hpos i) (hdecay i) (hemb i) (hsmooth i) (hball i) (hck i)
   have hsum0 : 0 ≤ ∑ i, (w0 i)⁻¹ := Finset.sum_nonneg fun i _ => (inv_pos.mpr (hw0 i)).le
   refine ⟨(1 + ∑ i, (w0 i)⁻¹)⁻¹, by positivity, fun w hw => ?_⟩
@@ -103,7 +104,7 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (fun j _ => (inv_pos.mpr (hw0 j)).le) (Finset.mem_univ i)
       linarith
     simpa using inv_anti₀ (inv_pos.mpr (hw0 i)) h1
-  obtain ⟨N, T₀, hcov⟩ := cover_regular_of_done_O27 F count model start map (w / 2)
+  obtain ⟨N, T₀, hcov⟩ := cover_regular_of_done F count model start map (w / 2)
     (hDone (w / 2) (half_pos hw))
   choose Td hTd using fun i => hdecay i (1 / ((N : ℝ) + 2)) (by positivity)
   refine ⟨max T₀ (∑ i, (|Tg i| + |Td i| + |start i|)),
@@ -115,13 +116,13 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (by linarith [abs_nonneg (Tg i), abs_nonneg (Td i), hTi i])
   have hw'pos : 0 < w' := hw.trans_le hww'
   have hT₀a : T₀ ≤ a := (le_max_left _ _).trans hT
-  obtain ⟨Q, G, ε0, hε0, hsm, hQ, hpost, hslices⟩ := exists_smooth_right_family_S38 F.observation hev
-  obtain ⟨hcrq, hthq⟩ := thick_cast_of_post_O27 F a hQ (G a) hpost (inv_pos.mpr ha0) p w' r hcr hth
+  obtain ⟨Q, G, ε0, hε0, hsm, hQ, hpost, hslices⟩ := exists_smooth_right_family F.observation hev
+  obtain ⟨hcrq, hthq⟩ := thick_cast_of_post F a hQ (G a) hpost (inv_pos.mpr ha0) p w' r hcr hth
   obtain ⟨q, hq⟩ : ∃ q : Q.Carrier,
       q = cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQ) p := ⟨_, rfl⟩
   rw [← hq] at hcrq hthq
-  obtain ⟨ε1, hε1, hpers⟩ := hpersist_same_O33 Q G a ε0 ha0 hε0 hsm w' hw'pos q r hr hcrq hthq
-  obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap_S38 F.observation (te := a)
+  obtain ⟨ε1, hε1, hpers⟩ := hpersist_same Q G a ε0 ha0 hε0 hsm w' hw'pos q r hr hcrq hthq
+  obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap F.observation (te := a)
   have hfreq : ∀ δ : ℝ, 0 < δ → ∃ i, ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
@@ -134,18 +135,18 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hm2 : min (min δ ε0) (min ε1 ε2) ≤ ε2 := (min_le_right _ _).trans (min_le_right _ _)
     have hnot : a + min (min δ ε0) (min ε1 ε2) ∉ F.observation.eventTimes := fun hmem =>
       hgap _ hmem (by linarith) (by linarith)
-    obtain ⟨s, hs⟩ := regularSlice_exists_of_not_eventTime_S37 F.observation _ (by linarith) hnot
+    obtain ⟨s, hs⟩ := regularSlice_exists_of_not_eventTime F.observation _ (by linarith) hnot
     have hs1 : a < s.time := by rw [hs]; linarith
     obtain ⟨hst, hsmet⟩ := hslices s hs1 (by rw [hs]; linarith)
     obtain ⟨ρ, hρ, hc, hv⟩ := hpers s.time hs1 (by rw [hs]; linarith)
-    obtain ⟨hc', hv'⟩ := thick_slice_of_family_O33 F s hst (G s.time) hsmet q (w' / 2) ρ hc hv
+    obtain ⟨hc', hv'⟩ := thick_slice_of_family F s hst (G s.time) hsmet q (w' / 2) ρ hc hv
     have hv'' : ENNReal.ofReal (w / 2 * ρ ^ 3) ≤ ballVolume s.normalizedMetric
         (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hst.symm) q) ρ :=
       (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (by linarith) (by positivity))).trans hv'
     obtain ⟨i, hi, x, ⟨y, hy, rfl⟩, hx⟩ := hcov s (hT₀a.trans hs1.le) _ ρ hρ hc' hv''
-    exact ⟨i, s.time, hi, (postStage_eq_sliceStage_CX4 s).trans hst, hs1,
-      by rw [hs]; linarith, y, hy, cast_eq_of_sliceCast_O33 F s hst _ q hx⟩
-  obtain ⟨i, hi⟩ := exists_frequent_index_O33 (fun i δ => ∃ (t : ℝ) (ht : start i ≤ t)
+    exact ⟨i, s.time, hi, (postStage_eq_sliceStage s).trans hst, hs1,
+      by rw [hs]; linarith, y, hy, cast_eq_of_sliceCast F s hst _ q hx⟩
+  obtain ⟨i, hi⟩ := exists_frequent_index (fun i δ => ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
           cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q)
@@ -162,6 +163,6 @@ theorem cover_event_of_lim_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨i, hsa i, y, ?_, rfl⟩
   exact hG i a (hsa i) ((le_abs_self _).trans
       (by linarith [abs_nonneg (Td i), abs_nonneg (start i), hTi i])) w' hw'pos
-    (hw'0.trans (hw0le i)) y (riemannianBallOf_mono _ _ (by linarith) hy) r hr hcr hth
+    (hw'0.trans (hw0le i)) y (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith) hy) r hr hcr hth
 
 end DifferentialGeometry.RicciFlow.LongTime

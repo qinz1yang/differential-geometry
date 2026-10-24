@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Measure.Area.Convergence
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
 section
 
@@ -10,27 +11,6 @@ noncomputable section
 
 open Set Filter MeasureTheory Manifold Bundle Metric
 open scoped ContDiff Topology NNReal ENNReal Manifold Bundle
-
-private theorem exists_compact_target_for_uniform_tail
-    {X F : Type*} [PseudoMetricSpace F] [LocallyCompactSpace F]
-    {S : Set F} (hS : IsCompact S) {U : Set F} (hU : IsOpen U) (hSU : S ⊆ U)
-    {D : Set X} {v : X → F} {u : ℕ → X → F} (hv : MapsTo v D S)
-    (hu : TendstoUniformlyOn u v atTop D) :
-    ∃ (K : Set F) (N : ℕ), IsCompact K ∧ K ⊆ U ∧ S ⊆ K ∧
-      ∀ j ≥ N, MapsTo (u j) D K := by
-  obtain ⟨η, hη, hηU⟩ := hS.exists_cthickening_subset_open hU hSU
-  obtain ⟨ρ, hρ, hρK⟩ := hS.exists_isCompact_cthickening
-  let K := cthickening (min η ρ) S
-  have hK : IsCompact K := hρK.of_isClosed_subset isClosed_cthickening
-    (cthickening_mono (min_le_right η ρ) S)
-  have hnear : ∀ᶠ j in atTop, ∀ x ∈ D, dist (v x) (u j x) < min η ρ :=
-    Metric.tendstoUniformlyOn_iff.mp hu _ (lt_min hη hρ)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hnear
-  refine ⟨K, N, hK, (cthickening_mono (min_le_left η ρ) S).trans hηU,
-    self_subset_cthickening S, ?_⟩
-  intro j hj x hx
-  exact mem_cthickening_of_dist_le (u j x) (v x) (min η ρ) S (hv hx)
-    (by simpa only [dist_comm] using (hN j hj x hx).le)
 
 namespace DifferentialGeometry.Geometry
 
@@ -84,11 +64,12 @@ private theorem exists_embedded_disk_approximation
     exact congrArg e (congrArg (fun f : freeLoop M => f θ) htrace)
   obtain ⟨w, B, hB, hws, hwtr, hwD, hwu, hwd⟩ :=
     exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv hLip γe hγe htre
-  obtain ⟨K, N, hK, hKU, heK, hwK⟩ := exists_compact_target_for_uniform_tail
+  obtain ⟨K, hK, hKU, heK, hwK⟩ := exists_isCompact_mapsTo_of_tendstoUniformlyOn
     ((isCompact_range v.continuous).image he.continuous) hU heU
       (fun z _ => ⟨diskExtension v z, mem_range_self (diskRetraction z), rfl⟩) hwu
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hwK
   refine ⟨n, e, r, U, K, fun j => w (j + N), B, C * Lv, he, hU, hK, hKU, heK,
-    hr, hleft, hLip, hB, fun j => hws (j + N), fun j => hwK _ (Nat.le_add_left _ _),
+    hr, hleft, hLip, hB, fun j => hws (j + N), fun j => hN _ (Nat.le_add_left _ _),
     fun j θ => hwtr (j + N) θ, fun j z hz => hwD (j + N) z hz,
     (by
       intro W hW

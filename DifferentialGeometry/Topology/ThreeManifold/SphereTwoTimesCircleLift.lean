@@ -61,7 +61,7 @@ private theorem sphereTwoTimesCircleModelCopy_connectedSpace :
 noncomputable def sphereTwoTimesCircleSmoothOrientation :
     Manifold.SmoothOrientation ((𝓡 2).prod (𝓡 1)) SphereTwoTimesCircle :=
   Manifold.smoothOrientationOfManifoldOrientation ((𝓡 2).prod (𝓡 1))
-    (OrientationAssembly.reindexManifoldOrientation ((𝓡 2).prod (𝓡 1))
+    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation ((𝓡 2).prod (𝓡 1))
       (finCongr sphereTwoTimesCircleOrientation.dimension_eq.symm)
       sphereTwoTimesCircleOrientation)
 
@@ -76,7 +76,7 @@ noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
 
 noncomputable def sphereTwoTimesCircleLiftOrientation :
     ManifoldOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q 3 :=
-  OrientationAssembly.reindexManifoldOrientation (𝓡 3)
+  ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
     (finCongr finrank_euclideanSpace_three)
     (Classical.choose
       (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
@@ -102,7 +102,7 @@ theorem sphereTwoTimesCircleLiftOrientation_orientation
       Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3))
         (finCongr sphereTwoTimesCircleLiftOrientation.dimension_eq)
         (sphereTwoTimesCircleLiftSmoothOrientation.val x) := by
-  simp only [sphereTwoTimesCircleLiftOrientation, OrientationAssembly.reindexManifoldOrientation]
+  simp only [sphereTwoTimesCircleLiftOrientation, ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation]
   rw [Classical.choose_spec
     (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
       (𝓡 3) sphereTwoTimesCircleLiftSmoothOrientation)]

@@ -3,6 +3,9 @@ import DifferentialGeometry.Analysis.Elliptic.CompactPoisson
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
+import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyFlow
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -45,37 +48,6 @@ variable {D : RealTimeInterval}
 
 local instance surfaceFlowMeasurable : MeasurableSpace M := borel M
 local instance surfaceFlowBorel : BorelSpace M := ⟨rfl⟩
-
-omit [CompactSpace M] in
-theorem surfaceFlow_chartGram_continuousOn
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (x₀ : M) (i j : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun p : Real × M => chartGramMatrix (I := I) (S.family.metric p.1) x₀ p.2 i j)
-      (D.carrier ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  classical
-  let U := D.carrier ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet
-  let b : U → M := fun p => p.1.2
-  let v : Fin 2 → (p : U) → TangentSpace I (b p) :=
-    fun a p => chartBasisVecFiber (I := I) x₀ (if a = 0 then i else j) p.1.2
-  have hb : Continuous b := continuous_snd.comp continuous_subtype_val
-  have hv : ∀ a : Fin 2, Continuous (fun p : U =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b p) (v a p)) := by
-    intro a
-    exact (chartBasisVec_contMDiffOn (I := I) x₀
-      (if a = 0 then i else j)).continuousOn.comp_continuous
-      hb (fun p => p.2.2)
-  have heval := hS.smoothMetric.metricTensor_cont.eval_continuous
-    (P := U) (τ := fun p => p.1.1) (b := b)
-    (continuous_fst.comp continuous_subtype_val) (fun p => p.2.1) hb hv
-  rw [continuousOn_iff_continuous_domRestrict]
-  refine heval.congr ?_
-  intro p
-  change metricTensorField (I := I) (S.family.metric p.1.1) (b p)
-      (fun a : Fin 2 => v a p) =
-    chartGramMatrix (I := I) (S.family.metric p.1.1) x₀ p.1.2 i j
-  rw [metricTensorField_apply, chartGramMatrix_apply]
-  simp [v, b]
 
 section FlowContinuity
 

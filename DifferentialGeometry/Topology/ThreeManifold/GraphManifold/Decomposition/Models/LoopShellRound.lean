@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShell
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 
 set_option autoImplicit false
 
@@ -27,48 +28,42 @@ private def shellOuterFactor (r : ℝ) : ℝ :=
   (1 - Real.smoothTransition (16 * (r - 5 / 4))) +
     Real.smoothTransition (16 * (r - 5 / 4)) * (shellCoreRadius - r)
 
+private theorem shellOuterFactor_eq_profile (r : ℝ) :
+    shellOuterFactor r =
+      (1 - Real.smoothTransition ((r - 5 / 4) / (21 / 16 - 5 / 4))) +
+        Real.smoothTransition ((r - 5 / 4) / (21 / 16 - 5 / 4)) *
+          (shellCoreRadius - r) := by
+  rw [shellOuterFactor]
+  have harg : (r - 5 / 4) / (21 / 16 - 5 / 4) = 16 * (r - 5 / 4) := by
+    field_simp
+    ring
+  rw [harg]
+
 private theorem shellOuterFactor_small {r : ℝ} (hr : r ≤ 5 / 4) : shellOuterFactor r = 1 := by
-  rw [shellOuterFactor, Real.smoothTransition.zero_of_nonpos (by linarith)]
-  ring
+  rw [shellOuterFactor_eq_profile]
+  exact (Real.smoothTransition.affineProfile (a := 5 / 4) (b := 21 / 16)
+    (c := shellCoreRadius) (by norm_num) shellCoreRadius_gt.le).2.1 r hr
 
 private theorem shellOuterFactor_large {r : ℝ} (hr : 21 / 16 ≤ r) :
     shellOuterFactor r = shellCoreRadius - r := by
-  rw [shellOuterFactor, Real.smoothTransition.one_of_one_le (by linarith)]
-  ring
-
-private theorem shellOuterFactor_smooth : ContDiff ℝ ∞ shellOuterFactor := by
-  have hc : ContDiff ℝ ∞ (fun r : ℝ => Real.smoothTransition (16 * (r - 5 / 4))) :=
-    (Real.smoothTransition.contDiff (n := ⊤)).comp
-      (contDiff_const.mul (contDiff_id.sub contDiff_const))
-  exact (contDiff_const.sub hc).add (hc.mul (contDiff_const.sub contDiff_id))
+  rw [shellOuterFactor_eq_profile]
+  exact (Real.smoothTransition.affineProfile (a := 5 / 4) (b := 21 / 16)
+    (c := shellCoreRadius) (by norm_num) shellCoreRadius_gt.le).2.2.1 r hr
 
 private theorem shellOuterFactor_pos {r : ℝ} (hr : r < shellCoreRadius) :
     0 < shellOuterFactor r := by
-  have hc0 := Real.smoothTransition.nonneg (16 * (r - 5 / 4))
-  have hc1 := Real.smoothTransition.le_one (16 * (r - 5 / 4))
-  by_cases he : Real.smoothTransition (16 * (r - 5 / 4)) = 1
-  · rw [shellOuterFactor, he]
-    linarith
-  · have hc : Real.smoothTransition (16 * (r - 5 / 4)) < 1 := lt_of_le_of_ne hc1 he
-    have hm := mul_nonneg hc0 (sub_nonneg.mpr hr.le)
-    dsimp [shellOuterFactor]
-    linarith
+  rw [shellOuterFactor_eq_profile]
+  exact (Real.smoothTransition.affineProfile (a := 5 / 4) (b := 21 / 16)
+    (c := shellCoreRadius) (by norm_num) shellCoreRadius_gt.le).2.2.2.1 r hr
 
 private theorem shellOuterFactor_zero : shellOuterFactor shellCoreRadius = 0 := by
   rw [shellOuterFactor_large shellCoreRadius_gt.le, sub_self]
 
 private theorem shellOuterFactor_zero_iff {r : ℝ} :
     shellOuterFactor r = 0 ↔ r = shellCoreRadius := by
-  constructor
-  · intro h
-    rcases lt_trichotomy r shellCoreRadius with hl | he | hg
-    · exact False.elim ((shellOuterFactor_pos hl).ne' h)
-    · exact he
-    · rw [shellOuterFactor_large (by linarith [shellCoreRadius_gt])] at h
-      linarith
-  · intro h
-    rw [h]
-    exact shellOuterFactor_zero
+  rw [shellOuterFactor_eq_profile]
+  exact (Real.smoothTransition.affineProfile (a := 5 / 4) (b := 21 / 16)
+    (c := shellCoreRadius) (by norm_num) shellCoreRadius_gt.le).2.2.2.2 r
 
 private theorem shellOuterFactor_nonneg {r : ℝ} (hr : r ≤ shellCoreRadius) :
     0 ≤ shellOuterFactor r := by
@@ -141,8 +136,15 @@ theorem loopShellRounding_outer (z : EuclideanSpace ℝ (Fin 2))
   rfl
 
 theorem loopShellRounding_smooth :
-    ContDiffOn ℝ ∞ loopShellRounding {z | ‖z‖ < 1} :=
-  loopInnerRounding_smooth.mul (shellOuterFactor_smooth.comp_contDiffOn loopModelRadius_smooth)
+    ContDiffOn ℝ ∞ loopShellRounding {z | ‖z‖ < 1} := by
+  have hshell : ContDiff ℝ ∞ shellOuterFactor := by
+    rw [show shellOuterFactor = fun r =>
+        (1 - Real.smoothTransition ((r - 5 / 4) / (21 / 16 - 5 / 4))) +
+          Real.smoothTransition ((r - 5 / 4) / (21 / 16 - 5 / 4)) *
+            (shellCoreRadius - r) from funext shellOuterFactor_eq_profile]
+    exact (Real.smoothTransition.affineProfile (a := 5 / 4) (b := 21 / 16)
+      (c := shellCoreRadius) (by norm_num) shellCoreRadius_gt.le).1
+  exact loopInnerRounding_smooth.mul (hshell.comp_contDiffOn loopModelRadius_smooth)
 
 theorem loopShellRounding_corner (b : Bool) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     loopShellRounding (loopCornerChart b v) = -standardRimRounding v := by

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem bsa04_standing_eventually_IDX4 :
+theorem standing_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
       (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))) →
@@ -28,7 +28,7 @@ theorem bsa04_standing_eventually_IDX4 :
   filter_upwards [eventually_ge_atTop 3] with n hn p
   exact (h4 hδ₀ hδ₀S K hK A W g B hcoll hder n hn p).1
 
-theorem bsa06_scaled_ball_interior_eventually_IDX4 :
+theorem scaled_ball_interior_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]

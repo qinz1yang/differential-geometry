@@ -26,7 +26,7 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (V i)] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [Fintype κ] in
-theorem blockMarkerCLM_fderiv_eq_zero_GAFS [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ) {c : ℝ}
+theorem blockMarkerCLM_fderiv_eq_zero [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ) {c : ℝ}
     (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) (h : E) :
     blockMarkerCLM t (fderiv ℝ Φ a h) = 0 := by
   have := Fintype.ofFinite κ
@@ -40,16 +40,16 @@ theorem blockMarkerCLM_fderiv_eq_zero_GAFS [Finite κ] {Φ : E → BlockSpace V}
   simpa using h4
 
 omit [Fintype κ] in
-theorem range_fderiv_le_ker_blockMarkerCLM_GAFS [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ)
+theorem range_fderiv_le_ker_blockMarkerCLM [Finite κ] {Φ : E → BlockSpace V} {a : E} (t : κ)
     {c : ℝ} (hΦ : DifferentiableAt ℝ Φ a) (hloc : (fun y => (Φ y t).snd) =ᶠ[𝓝 a] fun _ => c) :
     LinearMap.range (fderiv ℝ Φ a : E →ₗ[ℝ] BlockSpace V) ≤
       LinearMap.ker ((blockMarkerCLM (V := V) t : BlockSpace V →L[ℝ] ℝ) :
         BlockSpace V →ₗ[ℝ] ℝ) := by
   rintro _ ⟨h, rfl⟩
-  exact blockMarkerCLM_fderiv_eq_zero_GAFS t hΦ hloc h
+  exact blockMarkerCLM_fderiv_eq_zero t hΦ hloc h
 
 omit [Fintype κ] [∀ i, InnerProductSpace ℝ (V i)] [NormedSpace ℝ E] in
-theorem scaledCutoffBlock_snd_eventually_GAFS {F : Type*} [NormedAddCommGroup F]
+theorem scaledCutoffBlock_snd_eventually {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {φ : F → ℝ} {r s : ℝ} (hφ : ∀ z, ‖z‖ ≤ r → φ z = 1) {u : E → F} {a : E}
     (hu : ContinuousAt u a) (ha : ‖s⁻¹ • u a‖ < r) :
     (fun y => (scaledCutoffBlock s φ (u y)).snd) =ᶠ[𝓝 a] fun _ => s := by
@@ -73,7 +73,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem tcpModelGraph_marker_fderiv_GAFS
+theorem tcpModelGraph_marker_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -90,16 +90,16 @@ theorem tcpModelGraph_marker_fderiv_GAFS
   have hval : ∀ y, tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ y (.inl j) =
       tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) y := fun _ => rfl
   by_cases hji : j.1 = i
-  · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
+  · refine blockMarkerCLM_fderiv_eq_zero (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
     dsimp only
     rw [hval]
     simp only [tcpModelComponent, hji, ite_true]
     rfl
   · by_cases hS : (.inl j : CGPTag L Z) ∈ S
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually_GAFS (s := ρ j.1 / ρ i) (r := 8)
-        (φ := (circleCutoffBump_LC87 : ℝ² → ℝ))
-        (fun z hz => circleCutoffBump_LC87.one_of_mem_closedBall (by
+    · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
+      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8)
+        (φ := (circleCutoffBump : ℝ² → ℝ))
+        (fun z hz => circleCutoffBump.one_of_mem_closedBall (by
           rw [mem_closedBall, dist_zero_right]; exact hz))
         (u := fun y => Ac (.inl j) y + cc (.inl j))
         ((Ac (.inl j)).continuous.add continuous_const).continuousAt (hplat hS hji)
@@ -107,13 +107,13 @@ theorem tcpModelGraph_marker_fderiv_GAFS
       rw [hval]
       simp only [tcpModelComponent, hji, hS, ite_true, ite_false]
       exact hy
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
+    · refine blockMarkerCLM_fderiv_eq_zero (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
       dsimp only
       rw [hval]
       simp only [tcpModelComponent, hji, hS, ite_false]
       rfl
 
-theorem tcpModelGraph_scale_fderiv_GAFS
+theorem tcpModelGraph_scale_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -122,7 +122,7 @@ theorem tcpModelGraph_scale_fderiv_GAFS
     fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a h (cgpScaleTag L Z) = 0 := by
   have hd : ∀ t, Differentiable ℝ (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := fun t =>
     (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
-  rw [tcpModelGraph, fderiv_orthogonalBlocks_apply_KA6 hd a h (cgpScaleTag L Z)]
+  rw [tcpModelGraph, fderiv_orthogonalBlocks_apply hd a h (cgpScaleTag L Z)]
   change fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ))) a h = 0
   rw [fderiv_const_apply]
   rfl
@@ -142,15 +142,15 @@ theorem sgpFullGraph_marker_fderiv_GAFS
   have hval : ∀ y, sgpFullGraph L Z i sgn c zsgn zc y (.inr (.inl j)) =
       sgpSlimModelBlock L i sgn c j y := fun _ => rfl
   by_cases hji : j = i
-  · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
+  · refine blockMarkerCLM_fderiv_eq_zero (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
     dsimp only
     rw [hval]
     simp only [sgpSlimModelBlock, hji, ite_true]
     rfl
   · by_cases hS : j.1 ∈ sgpSlimList L.slim i.1
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := ρ j.1 / ρ i.1) _ hΦ ?_ h
+    · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i.1) _ hΦ ?_ h
       have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
-      have hev := scaledCutoffBlock_snd_eventually_GAFS (s := ρ j.1 / ρ i.1)
+      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i.1)
         (r := 8 * (10 ^ 5 * Δ)) (φ := sgpProfile (10 ^ 5 * Δ))
         (fun z hz => sgpProfile_eq_one hℓ (by rwa [Real.norm_eq_abs] at hz))
         (u := fun y => sgn j.1 * y + c j.1)
@@ -160,13 +160,13 @@ theorem sgpFullGraph_marker_fderiv_GAFS
       rw [hval]
       simp only [sgpSlimModelBlock, hji, hS, ite_true, ite_false]
       exact hy
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
+    · refine blockMarkerCLM_fderiv_eq_zero (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
       dsimp only
       rw [hval]
       simp only [sgpSlimModelBlock, hji, hS, ite_false]
       rfl
 
-theorem egpModelGraph_marker_fderiv_GAFS
+theorem egpModelGraph_marker_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (i : X)
     (sgn c : CGPTag L Z → ℝ) (j : L.edge.finite_centres.toFinset) (a : ℝ)
@@ -181,14 +181,14 @@ theorem egpModelGraph_marker_fderiv_GAFS
   have hval : ∀ y, egpModelGraph L Z i sgn c y (.inr (.inr (.inl j))) =
       egpModelComponent L Z i sgn c (.inr (.inr (.inl j))) y := fun _ => rfl
   by_cases hji : j.1 = i
-  · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
+  · refine blockMarkerCLM_fderiv_eq_zero (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
     dsimp only
     rw [hval]
     simp only [egpModelComponent, hji, ite_true]
     rfl
   · by_cases hS : j.1 ∈ egpEdgeList L i
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually_GAFS (s := ρ j.1 / ρ i) (r := 8 * Δ)
+    · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
+      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8 * Δ)
         (φ := scaledEdgeCoordinateProfile Δ)
         (fun z hz => by
           rw [Real.norm_eq_abs] at hz
@@ -204,7 +204,7 @@ theorem egpModelGraph_marker_fderiv_GAFS
       rw [hval]
       simp only [egpModelComponent, hji, hS, ite_true, ite_false]
       exact hy
-    · refine blockMarkerCLM_fderiv_eq_zero_GAFS (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
+    · refine blockMarkerCLM_fderiv_eq_zero (c := 0) _ hΦ (Eventually.of_forall fun y => ?_) h
       dsimp only
       rw [hval]
       simp only [egpModelComponent, hji, hS, ite_false]

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem seed_eps_real_P6ST4 {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
+theorem seed_eps_real {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
     Real.sqrt ((1 - min (1 / 2) (η' / (2 * (d + 1))))⁻¹) * d < d + η' := by
   set ε := min (1 / 2) (η' / (2 * (d + 1))) with hεdef
   have hε0 : 0 < ε := lt_min (by norm_num) (by positivity)
@@ -36,7 +38,7 @@ theorem seed_eps_real_P6ST4 {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
   calc Real.sqrt ((1 - ε)⁻¹) * d ≤ (1 + ε) * d := mul_le_mul_of_nonneg_right hL hd0
     _ < d + η' := by nlinarith
 
-theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
+theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}
     (hd0 : 0 ≤ d) (hd : riemannianEDistOf (I := ThreeModel) E.outputMetric o' y = ENNReal.ofReal d)
     (hr : 17 * (d + 1) < 16 * r)
@@ -68,7 +70,7 @@ theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.C
   set L := Real.sqrt ((1 - ε)⁻¹) with hLdef
   have hL0 : 0 < L := Real.sqrt_pos.mpr (inv_pos.mpr (by linarith))
   have hL2 : L ^ 2 = (1 - ε)⁻¹ := Real.sq_sqrt (inv_nonneg.mpr (by linarith))
-  have hLd : L * d < d + η' := seed_eps_real_P6ST4 hd0 hη'0
+  have hLd : L * d < d + η' := seed_eps_real hd0 hη'0
   obtain ⟨t0, ht0, hq⟩ := E.terminal.exists_compact_relative_quad_bound hK hε0
   filter_upwards [Ioo_mem_nhdsLT ht0.2,
     E.terminal.eventually_riemannianBallOf_subset_image_closedBall ⟨o, ho⟩ hr0 hK] with t ht hsub
@@ -124,7 +126,7 @@ theorem eventually_seedDist_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.C
   rw [hd, ENNReal.ofReal_add hd0 hη'0.le]
   exact add_le_add le_rfl (ENNReal.ofReal_le_ofReal (min_le_left _ _))
 
-theorem seedDist_seq_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
+theorem seedDist_seq_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}
     (hd0 : 0 ≤ d) (hd : riemannianEDistOf (I := ThreeModel) E.outputMetric o' y = ENNReal.ofReal d)
     (hr : 17 * (d + 1) < 16 * r)
@@ -135,8 +137,8 @@ theorem seedDist_seq_le_P6ST4 (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ n in atTop, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.base.metric (v n)) o p' ≤
       riemannianEDistOf (I := ThreeModel) E.outputMetric o' y + ENNReal.ofReal η :=
-  (tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually
-    (E.eventually_seedDist_le_P6ST4 hco hcp hd0 hd hr hK hKold hη)
+  (tendsto_nhdsLT_of_slab hv hvt).eventually
+    (E.eventually_seedDist_le hco hcp hd0 hd hr hK hKold hη)
 
 end MetricCutCapEvent
 

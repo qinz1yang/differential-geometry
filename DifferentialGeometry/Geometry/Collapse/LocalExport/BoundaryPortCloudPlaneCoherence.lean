@@ -39,19 +39,19 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem fc04Set_mono_BAUGP {θ θ' : ℝ} (h : θ ≤ θ') : fc04Set_BAUGP L Z θ ⊆ fc04Set_BAUGP L Z
+theorem circleCoreSet_mono {θ θ' : ℝ} (h : θ ≤ θ') : circleCoreSet L Z θ ⊆ circleCoreSet L Z
     θ' := by
   rintro p ⟨j, hj, hη⟩
   exact ⟨j, hj, hη.trans h⟩
 
-theorem fc27EdgeSet_mono_BAUGP (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    fc27EdgeSet_BAUGP L θ ⊆ fc27EdgeSet_BAUGP L θ' := by
+theorem edgeCoreSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    edgeCoreSet L θ ⊆ edgeCoreSet L θ' := by
   rintro p ⟨j, hj, hη, ht⟩
   exact ⟨j, hj, hη.trans (mul_le_mul_of_nonneg_right h hΔ),
     ht.trans (mul_le_mul_of_nonneg_right h hΔ)⟩
 
-theorem fc27SlimSet_mono_BAUGP (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    fc27SlimSet_BAUGP L θ ⊆ fc27SlimSet_BAUGP L θ' := by
+theorem slimCoreSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    slimCoreSet L θ ⊆ slimCoreSet L θ' := by
   rintro p ⟨j, hj, hη⟩
   refine ⟨j, hj, hη.trans ?_⟩
   have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity

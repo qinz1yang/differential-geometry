@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -30,13 +30,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryStageSlot_BIF
+namespace BoundaryStageSlot
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
 
-theorem map_deriv_BAUGD (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x : _}
+theorem map_deriv (σ : BoundaryStageSlot D st Kj Ξ sg cw) {x : _}
     (hx : x ∈ Φ.stageCloud st) {z : _} (hz : z ∈ ball x (D.stageRadius st sg x)) :
     ‖fderiv ℝ σ.map z - (D.stagePlane st x).starProjection‖ ≤ Ξ := by
   cases σ with
@@ -45,14 +45,14 @@ theorem map_deriv_BAUGD (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x : _}
     rw [(stageCloud_eq_empty_of_inactive hc he).1] at hx
     exact absurd hx (Set.notMem_empty x)
 
-end BoundaryStageSlot_BIF
+end BoundaryStageSlot
 
-namespace BoundaryAugmentedDataPV3
+namespace BoundaryAugmentedPlaneModel
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
 
-theorem normal_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
+theorem normal (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, ∀ q : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
       ∀ v : TangentSpace W.model q.val,
@@ -64,16 +64,16 @@ theorem normal_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) 
   · exact DP.edge_spec.normal
   · exact DP.slim_spec.normal
 
-theorem plane_le_stageQ_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
+theorem plane_le_stageQ (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloud st, DP.stagePlane st x ≤ Φ.stageQ st := by
   fin_cases st
   · exact fun x hx => (DP.circle_spec.dimension x hx).2
   · exact fun x hx => (DP.edge_spec.dimension x hx).2
   · exact fun x hx => (DP.slim_spec.dimension x hx).2
 
-end BoundaryAugmentedDataPV3
+end BoundaryAugmentedPlaneModel
 
-theorem norm_id_sub_starProjection_le_BAUGD {H : Type*} [NormedAddCommGroup H]
+theorem norm_id_sub_starProjection_le {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] :
     ‖ContinuousLinearMap.id ℝ H - L.starProjection‖ ≤ 1 := by
   have h : ContinuousLinearMap.id ℝ H - L.starProjection = Lᗮ.starProjection := by
@@ -81,7 +81,7 @@ theorem norm_id_sub_starProjection_le_BAUGD {H : Type*} [NormedAddCommGroup H]
   rw [h]
   exact Lᗮ.starProjection_norm_le
 
-theorem adjust_step_deriv_abstract_BAUGD {H : Type*} [NormedAddCommGroup H]
+theorem adjust_step_deriv_abstract {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (Q L : Submodule ℝ H) (hLQ : L ≤ Q) (a : H → H) (ψ : H → ℝ) (y x : H)
     {r Ξ E ρ a' b Lc H₀ N ν : ℝ}
@@ -97,7 +97,7 @@ theorem adjust_step_deriv_abstract_BAUGD {H : Type*} [NormedAddCommGroup H]
     DifferentiableAt ℝ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ) y ∧
       ‖fderiv ℝ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ) y u - u₀‖ ≤
         (a' * b * (Lc + H₀) + Ξ * (Lc + H₀) + ν + 2 * H₀) * N := by
-  obtain ⟨hPd, hcomp⟩ := norm_fderiv_starProjection_comp_sub_le_GAF3 Q L hda hLQ hder
+  obtain ⟨hPd, hcomp⟩ := norm_fderiv_starProjection_comp_sub_le Q L hda hLQ hder
   have hId : ContinuousLinearMap.id ℝ H - L.starProjection = Lᗮ.starProjection := by
     rw [L.id_eq_sum_starProjection_self_orthogonalComplement, add_sub_cancel_left]
   have hmem : Q.starProjection y ∈ Q := Submodule.starProjection_apply_mem _ _
@@ -127,17 +127,17 @@ theorem adjust_step_deriv_abstract_BAUGD {H : Type*} [NormedAddCommGroup H]
   have hnormal' : ‖(ContinuousLinearMap.id ℝ H - L.starProjection)
       (Q.starProjection ((ContinuousLinearMap.id ℝ ℝ).smulRight u₀ (1 : ℝ)))‖ ≤ ν * N := by
     rw [hDF, hId]; exact hnormal
-  have h := adjustmentMap_step_deriv_GAF3 Q hPd hψd L.starProjection
+  have h := adjustmentMap_step_deriv Q hPd hψd L.starProjection
     ((ContinuousLinearMap.id ℝ ℝ).smulRight u) ((ContinuousLinearMap.id ℝ ℝ).smulRight u₀) 1
     hb hΞ hL hH hρ hN hψI hA hvalue hcut hcomp (by rw [hDF]; exact hfirst) hnormal'
     (by rw [hDf, hDF]; exact hprior)
   rw [hDf, hDF] at h
-  exact ⟨(hasFDerivAt_adjustmentMap_GAF3 Q hPd hψd).differentiableAt, h⟩
+  exact ⟨(hasFDerivAt_adjustmentMap Q hPd hψd).differentiableAt, h⟩
 
-theorem adjust_eq_adjustmentMap_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
-    (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+theorem adjust_eq_adjustmentMap {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
+    βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3)
+    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
     Φ.adjust st a = adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (a y))
       (Φ.cutoff st) :=
   rfl
@@ -147,31 +147,31 @@ section Step
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
 
-theorem deriv_step_tube_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem deriv_step_tube (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     {st : Fin 3} {Ξs : ℝ} (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
-    (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
+    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlots S).stageCore st)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
     (hyv : ‖y - S.boundaryOriginalMap q.val‖ ≤ E * S.rho q.val) :
-    ‖((actualSlotsV2_BAUGD S).stageQ st).starProjection y -
-        (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤ E * S.rho q.val ∧
-      ((actualSlotsV2_BAUGD S).stageQ st).starProjection y ∈
-        ball ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val))
+    ‖((actualSlots S).stageQ st).starProjection y -
+        (actualSlots S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤ E * S.rho q.val ∧
+      ((actualSlots S).stageQ st).starProjection y ∈
+        ball ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val))
           (DP.stageRadius st (Sg st)
-            ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val))) ∧
+            ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val))) ∧
       Ξs * DP.stageRadius st (Sg st)
-          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) +
+          ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val)) +
           E * S.rho q.val ≤ (5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * S.rho q.val := by
-  have hr := stageRadius_bounds_V2_BAUGD DP hsg.le hcore
+  have hr := stageRadius_bounds DP hsg.le hcore
   have hρ := S.rho_pos q.val
-  have hπy : ((actualSlotsV2_BAUGD S).stageQ st).starProjection y =
-      (actualSlotsV2_BAUGD S).stageProj st y :=
-    DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) y
-  have hwx : ‖((actualSlotsV2_BAUGD S).stageQ st).starProjection y -
-      (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤ E * S.rho q.val :=
-    (congrArg (fun u => ‖u - (actualSlotsV2_BAUGD S).stageProj st
+  have hπy : ((actualSlots S).stageQ st).starProjection y =
+      (actualSlots S).stageProj st y :=
+    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) y
+  have hwx : ‖((actualSlots S).stageQ st).starProjection y -
+      (actualSlots S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤ E * S.rho q.val :=
+    (congrArg (fun u => ‖u - (actualSlots S).stageProj st
       (S.boundaryOriginalMap q.val)‖) hπy).trans_le
-      ((norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) st _ _).trans hyv)
+      ((norm_stageProj_sub_le (Φ := actualSlots S) st _ _).trans hyv)
   have hpos : 0 < Sg st * S.rho q.val := mul_pos hsg hρ
   refine ⟨hwx, ?_, ?_⟩
   · rw [mem_ball, dist_eq_norm]
@@ -179,7 +179,7 @@ theorem deriv_step_tube_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
     have h4 : 3 * Sg st / 10 * S.rho q.val = 3 / 10 * (Sg st * S.rho q.val) := by ring
     linarith [hr.1]
   · have h5 : Ξs * DP.stageRadius st (Sg st)
-        ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) ≤
+        ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val)) ≤
         Ξs * (5 / 3 * (Sg st * S.rho q.val)) := mul_le_mul_of_nonneg_left hr.2 hΞ
     have h6 : (5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * S.rho q.val =
         Ξs * (5 / 3 * (Sg st * S.rho q.val)) + E * S.rho q.val + Ξs * (E * S.rho q.val) := by
@@ -187,36 +187,36 @@ theorem deriv_step_tube_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
     have h7 : 0 ≤ Ξs * (E * S.rho q.val) := mul_nonneg hΞ (mul_nonneg hE0 hρ.le)
     linarith
 
-theorem deriv_step_normal_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
-    {st : Fin 3} (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
+theorem deriv_step_normal (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
+    {st : Fin 3} (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlots S).stageCore st)
     (v : TangentSpace W.model q.val) :
-    ‖(DP.stagePlane st ((actualSlotsV2_BAUGD S).stageProj st
+    ‖(DP.stagePlane st ((actualSlots S).stageProj st
       (S.boundaryOriginalMap q.val)))ᗮ.starProjection
-      (((actualSlotsV2_BAUGD S).stageQ st).starProjection
+      (((actualSlots S).stageQ st).starProjection
         (mvfderiv W.model S.boundaryOriginalMap q.val v))‖ ≤
       eg st * Real.sqrt (g.inner q.val v v) := by
-  have e1 : ((actualSlotsV2_BAUGD S).stageQ st).starProjection
+  have e1 : ((actualSlots S).stageQ st).starProjection
       (mvfderiv W.model S.boundaryOriginalMap q.val v) =
-      (actualSlotsV2_BAUGD S).stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val v) :=
-    DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _
-  exact (congrArg (fun u => ‖(DP.stagePlane st ((actualSlotsV2_BAUGD S).stageProj st
+      (actualSlots S).stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val v) :=
+    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+  exact (congrArg (fun u => ‖(DP.stagePlane st ((actualSlots S).stageProj st
     (S.boundaryOriginalMap q.val)))ᗮ.starProjection u‖) e1).trans_le
-    (DP.normal_BAUGD st _ ⟨q, hcore, rfl⟩ q rfl v)
+    (DP.normal st _ ⟨q, hcore, rfl⟩ q rfl v)
 
-theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem deriv_step_core (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
-    (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+    (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
-    (hψI : ∀ z, (actualSlotsV2_BAUGD S).cutoff st z ∈ Icc (0 : ℝ) 1)
-    (y : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlotsV2_BAUGD S).stageCore st)
+    (hψI : ∀ z, (actualSlots S).cutoff st z ∈ Icc (0 : ℝ) 1)
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlots S).stageCore st)
     (hy : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) y q.val)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) y q.val)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
     (hyv : ‖y q.val - S.boundaryOriginalMap q.val‖ ≤ E * S.rho q.val)
-    (hψd : DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff st) (y q.val)) {bcut : ℝ}
+    (hψd : DifferentiableAt ℝ ((actualSlots S).cutoff st) (y q.val)) {bcut : ℝ}
     (hbcut : 0 ≤ bcut)
-    (hcut : ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff st) (y q.val)‖ ≤ bcut / S.rho q.val)
+    (hcut : ‖fderiv ℝ ((actualSlots S).cutoff st) (y q.val)‖ ≤ bcut / S.rho q.val)
     {L : ℝ} (hL : 0 ≤ L)
     (hfirst : ∀ v : TangentSpace W.model q.val,
       ‖mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤ L * Real.sqrt (g.inner q.val v v))
@@ -225,54 +225,54 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
       ‖mvfderiv W.model y q.val v - mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤
         H₀ * Real.sqrt (g.inner q.val v v))
     (v : TangentSpace W.model q.val) :
-    ‖mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) q.val v -
+    ‖mvfderiv W.model ((actualSlots S).adjust st σ.map ∘ y) q.val v -
         mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤
       ((5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * bcut * (L + H₀) + Ξs * (L + H₀) + eg st +
         2 * H₀) * Real.sqrt (g.inner q.val v v) := by
-  have : FiniteDimensional ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+  have : FiniteDimensional ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
     inferInstance
-  dsimp only [BoundaryInteriorSlots_BIF.adjust]
-  have hx : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val) ∈
-      (actualSlotsV2_BAUGD S).stageCloud st := ⟨q, hcore, rfl⟩
-  have htube := deriv_step_tube_BAUGD (st := st) (E := E) DP hΞ hsg (y q.val) q hcore hE0 hE hyv
+  dsimp only [BoundaryInteriorSlots.adjust]
+  have hx : (actualSlots S).stageProj st (S.boundaryOriginalMap q.val) ∈
+      (actualSlots S).stageCloud st := ⟨q, hcore, rfl⟩
+  have htube := deriv_step_tube (st := st) (E := E) DP hΞ hsg (y q.val) q hcore hE0 hE hyv
   have hwx := htube.1
   have hball := htube.2.1
   have ha' := htube.2.2
-  have hk := adjust_step_deriv_abstract_BAUGD
-    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    ((actualSlotsV2_BAUGD S).stageQ st)
-    (DP.stagePlane st ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)))
-    (DP.plane_le_stageQ_BAUGD st _ hx) σ.map ((actualSlotsV2_BAUGD S).cutoff st) (y q.val)
-    ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val))
-    (σ.map_value_BAUGD hx hball) ((σ.map_contDiffAt_BAUGD hx hball).differentiableAt (by simp))
-    (σ.map_deriv_BAUGD hx hball) hwx ha' hψd (hψI _) hcut hbcut hΞ hL hH₀ (S.rho_pos q.val)
+  have hk := adjust_step_deriv_abstract
+    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    ((actualSlots S).stageQ st)
+    (DP.stagePlane st ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val)))
+    (DP.plane_le_stageQ st _ hx) σ.map ((actualSlots S).cutoff st) (y q.val)
+    ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val))
+    (σ.map_value hx hball) ((σ.map_contDiffAt hx hball).differentiableAt (by simp))
+    (σ.map_deriv hx hball) hwx ha' hψd (hψI _) hcut hbcut hΞ hL hH₀ (S.rho_pos q.val)
     (Real.sqrt_nonneg _) (mvfderiv W.model y q.val v)
     (mvfderiv W.model S.boundaryOriginalMap q.val v) (hfirst v)
-    (deriv_step_normal_BAUGD (st := st) DP q hcore v) (hprior v)
+    (deriv_step_normal (st := st) DP q hcore v) (hprior v)
   have hΨd := hk.1
-  have hc := mvfderiv_comp_apply_of_differentiableAt_GAF3
-    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (H' := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+  have hc := mvfderiv_comp_apply_of_differentiableAt
+    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (H' := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (I := W.model) (M := W.Carrier) hy hΨd v
   rw [hc]
   exact hk.2
 
-theorem deriv_step_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg)
+theorem deriv_step (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
-    (σ : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+    (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
-    (hψI : ∀ z, (actualSlotsV2_BAUGD S).cutoff st z ∈ Icc (0 : ℝ) 1)
-    (y : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (hψI : ∀ z, (actualSlots S).cutoff st z ∈ Icc (0 : ℝ) 1)
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (p : W.Carrier)
     (hy : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) y p)
-    (hloc : y p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st) →
-      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlotsV2_BAUGD S).stageCore st)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) y p)
+    (hloc : y p ∈ tsupport ((actualSlots S).cutoff st) →
+      ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore st)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
     (hyv : ‖y p - S.boundaryOriginalMap p‖ ≤ E * S.rho p)
-    (hψd : DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff st) (y p)) {bcut : ℝ}
+    (hψd : DifferentiableAt ℝ ((actualSlots S).cutoff st) (y p)) {bcut : ℝ}
     (hbcut : 0 ≤ bcut)
-    (hcut : ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff st) (y p)‖ ≤ bcut / S.rho p)
+    (hcut : ‖fderiv ℝ ((actualSlots S).cutoff st) (y p)‖ ≤ bcut / S.rho p)
     {L : ℝ} (hL : 0 ≤ L)
     (hfirst : ∀ v : TangentSpace W.model p,
       ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ L * Real.sqrt (g.inner p v v))
@@ -281,25 +281,25 @@ theorem deriv_step_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S
       ‖mvfderiv W.model y p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
         H₀ * Real.sqrt (g.inner p v v))
     (heg : 0 ≤ eg st) (v : TangentSpace W.model p) :
-    ‖mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) p v -
+    ‖mvfderiv W.model ((actualSlots S).adjust st σ.map ∘ y) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       ((5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * bcut * (L + H₀) + Ξs * (L + H₀) + eg st +
         2 * H₀) * Real.sqrt (g.inner p v v) := by
-  by_cases hz : y p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st)
+  by_cases hz : y p ∈ tsupport ((actualSlots S).cutoff st)
   · obtain ⟨q, hq, hcore⟩ := hloc hz
     subst hq
-    exact deriv_step_core_BAUGD DP σ hΞ hsg hψI y q hcore hy hE0 hE hyv hψd hbcut hcut hL hfirst
+    exact deriv_step_core DP σ hΞ hsg hψI y q hcore hy hE0 hE hyv hψd hbcut hcut hL hfirst
       hH₀ hprior v
-  · have hev : (actualSlotsV2_BAUGD S).adjust st σ.map =ᶠ[𝓝 (y p)] id :=
+  · have hev : (actualSlots S).adjust st σ.map =ᶠ[𝓝 (y p)] id :=
       Filter.eventually_of_mem ((isClosed_tsupport _).isOpen_compl.mem_nhds hz)
-        fun z hz' => adjust_eq_of_notMem_BAUGD st _ hz'
-    have hΨd : DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).adjust st σ.map) (y p) :=
+        fun z hz' => adjust_eq_of_notMem st _ hz'
+    have hΨd : DifferentiableAt ℝ ((actualSlots S).adjust st σ.map) (y p) :=
       differentiableAt_id.congr_of_eventuallyEq hev
-    have hf : fderiv ℝ ((actualSlotsV2_BAUGD S).adjust st σ.map) (y p) =
+    have hf : fderiv ℝ ((actualSlots S).adjust st σ.map) (y p) =
         ContinuousLinearMap.id ℝ _ := by
       rw [hev.fderiv_eq, fderiv_id]
-    have hc := mvfderiv_comp_apply_of_differentiableAt_GAF3 hy hΨd v
-    have hc2 : fderiv ℝ ((actualSlotsV2_BAUGD S).adjust st σ.map) (y p)
+    have hc := mvfderiv_comp_apply_of_differentiableAt hy hΨd v
+    have hc2 : fderiv ℝ ((actualSlots S).adjust st σ.map) (y p)
         (mvfderiv W.model y p v) = mvfderiv W.model y p v := by
       rw [hf]; rfl
     have ha : 0 ≤ 5 / 3 * Ξs * Sg st + (1 + Ξs) * E := by positivity
@@ -308,13 +308,13 @@ theorem deriv_step_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S
       have h1 := mul_nonneg (mul_nonneg ha hbcut) (add_nonneg hL hH₀)
       have h2 := mul_nonneg hΞ (add_nonneg hL hH₀)
       linarith only [h1, h2, heg, hH₀]
-    have hstep : mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) p v =
+    have hstep : mvfderiv W.model ((actualSlots S).adjust st σ.map ∘ y) p v =
         mvfderiv W.model y p v := hc.trans hc2
     have hnorm :
-        ‖mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) p v -
+        ‖mvfderiv W.model ((actualSlots S).adjust st σ.map ∘ y) p v -
           mvfderiv W.model S.boundaryOriginalMap p v‖ =
         ‖mvfderiv W.model y p v - mvfderiv W.model S.boundaryOriginalMap p v‖ :=
-      congrArg (fun u : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
+      congrArg (fun u : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
         ‖u - mvfderiv W.model S.boundaryOriginalMap p v‖) hstep
     exact hnorm.trans_le
       ((hprior v).trans (mul_le_mul_of_nonneg_right hbig (Real.sqrt_nonneg _)))
@@ -325,72 +325,72 @@ namespace BoundaryGaf02Chain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-theorem segment_one_BAUGD (a b' : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+theorem segment_one (a b' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
     ((1 : ℝ) - 1) • a + (1 : ℝ) • b' = b' := by
   simp
 
 include C in
-theorem cutoff_deriv_zero_V2_BAUGD (p : W.Carrier) :
-    DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 0) (S.boundaryOriginalMap p) ∧
-      ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 0) (S.boundaryOriginalMap p)‖ ≤
+theorem cutoff_deriv_zero (p : W.Carrier) :
+    DifferentiableAt ℝ ((actualSlots S).cutoff 0) (S.boundaryOriginalMap p) ∧
+      ‖fderiv ℝ ((actualSlots S).cutoff 0) (S.boundaryOriginalMap p)‖ ≤
         bcut / S.rho p := by
   have hB := C.cutoff_bindings
   exact ⟨(hB.1.1.differentiable (by simp)) _, hB.1.2.2.2.2 p⟩
 
-theorem cutoff_deriv_one_V2_BAUGD (p : W.Carrier) :
-    DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 1)
-        ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) ∧
-      ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 1)
-        ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))‖ ≤
+theorem cutoff_deriv_one (p : W.Carrier) :
+    DifferentiableAt ℝ ((actualSlots S).cutoff 1)
+        ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) ∧
+      ‖fderiv ℝ ((actualSlots S).cutoff 1)
+        ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))‖ ≤
         bcut / S.rho p := by
   have hB := C.cutoff_bindings.2.1
   have h := hB.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
-  have e := segment_one_BAUGD (S.boundaryOriginalMap p)
-    ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))
-  have hpos : 0 < S.scaleMarker_BIF
-      ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) :=
-    (congrArg (fun z => 0 < S.scaleMarker_BIF z) e).mp h.1
-  have hd : ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 1)
-      ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))‖ ≤
+  have e := segment_one (S.boundaryOriginalMap p)
+    ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))
+  have hpos : 0 < S.scaleMarker
+      ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) :=
+    (congrArg (fun z => 0 < S.scaleMarker z) e).mp h.1
+  have hd : ‖fderiv ℝ ((actualSlots S).cutoff 1)
+      ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))‖ ≤
       bcut / S.rho p :=
-    (congrArg (fun z => ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 1) z‖ ≤ bcut / S.rho p) e).mp
+    (congrArg (fun z => ‖fderiv ℝ ((actualSlots S).cutoff 1) z‖ ≤ bcut / S.rho p) e).mp
       h.2
-  have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
-      0 < S.scaleMarker_BIF z} :=
-    isOpen_lt continuous_const S.scaleMarker_BIF.continuous
+  have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+      0 < S.scaleMarker z} :=
+    isOpen_lt continuous_const S.scaleMarker.continuous
   exact ⟨(hB.1.contDiffAt (hopen.mem_nhds hpos)).differentiableAt (by simp), hd⟩
 
-theorem cutoff_deriv_two_V2_BAUGD (p : W.Carrier) :
-    DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff 2)
-        ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map
-          ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))) ∧
-      ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 2)
-        ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map
-          ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)))‖ ≤
+theorem cutoff_deriv_two (p : W.Carrier) :
+    DifferentiableAt ℝ ((actualSlots S).cutoff 2)
+        ((actualSlots S).adjust 1 (C.slot 1).map
+          ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))) ∧
+      ‖fderiv ℝ ((actualSlots S).cutoff 2)
+        ((actualSlots S).adjust 1 (C.slot 1).map
+          ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)))‖ ≤
         bcut / S.rho p := by
   have hB := C.cutoff_bindings.2.2
   have h := hB.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
-  have e := segment_one_BAUGD (S.boundaryOriginalMap p)
-    ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map
-      ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)))
+  have e := segment_one (S.boundaryOriginalMap p)
+    ((actualSlots S).adjust 1 (C.slot 1).map
+      ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)))
   exact ⟨(hB.1.differentiable (by simp)) _,
-    (congrArg (fun z => ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff 2) z‖ ≤ bcut / S.rho p) e).mp h⟩
+    (congrArg (fun z => ‖fderiv ℝ ((actualSlots S).cutoff 2) z‖ ≤ bcut / S.rho p) e).mp h⟩
 
-theorem cutoff_deriv_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
-    DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p) ∧
-      ‖fderiv ℝ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p)‖ ≤ bcut / S.rho p := by
+theorem cutoff_deriv (st : Fin 3) (p : W.Carrier) :
+    DifferentiableAt ℝ ((actualSlots S).cutoff st) (C.stage st.castSucc p) ∧
+      ‖fderiv ℝ ((actualSlots S).cutoff st) (C.stage st.castSucc p)‖ ≤ bcut / S.rho p := by
   fin_cases st
-  · exact C.cutoff_deriv_zero_V2_BAUGD p
+  · exact C.cutoff_deriv_zero p
   · change DifferentiableAt ℝ _ (C.g₁ p) ∧ ‖fderiv ℝ _ (C.g₁ p)‖ ≤ _
     rw [C.g₁_apply_V2_BAUGD]
-    exact C.cutoff_deriv_one_V2_BAUGD p
+    exact C.cutoff_deriv_one p
   · change DifferentiableAt ℝ _ (C.g₂ p) ∧ ‖fderiv ℝ _ (C.g₂ p)‖ ≤ _
     rw [C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
-    exact C.cutoff_deriv_two_V2_BAUGD p
+    exact C.cutoff_deriv_two p
 
 end BoundaryGaf02Chain
 
@@ -398,12 +398,12 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem bder_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bder := by
+theorem bder_nonneg (p : W.Carrier) : 0 ≤ bder := by
   by_contra h
   have h : bder < 0 := lt_of_not_ge h
   have hv : (EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : TangentSpace W.model p) ≠ 0 := by
@@ -419,12 +419,12 @@ theorem bder_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bder := by
     (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)))]
 
 include C in
-theorem bcut_nonneg_BAUGD (p : W.Carrier) : 0 ≤ bcut := by
-  have h := (norm_nonneg _).trans (C.toChain.cutoff_deriv_zero_V2_BAUGD p).2
+theorem bcut_nonneg (p : W.Carrier) : 0 ≤ bcut := by
+  have h := (norm_nonneg _).trans (C.toChain.cutoff_deriv_zero p).2
   have h2 := mul_nonneg h (S.rho_pos p).le
   rwa [div_mul_cancel₀ _ (S.rho_pos p).ne'] at h2
 
-theorem deriv_stage_BAUGD (st : Fin 3) (p : W.Carrier) {H₀ : ℝ} (hH₀ : 0 ≤ H₀)
+theorem deriv_stage (st : Fin 3) (p : W.Carrier) {H₀ : ℝ} (hH₀ : 0 ≤ H₀)
     (hprior : ∀ v : TangentSpace W.model p,
       ‖mvfderiv W.model (C.toChain.stage st.castSucc) p v -
           mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ H₀ * Real.sqrt (g.inner p v v))
@@ -434,50 +434,50 @@ theorem deriv_stage_BAUGD (st : Fin 3) (p : W.Carrier) {H₀ : ℝ} (hH₀ : 0 �
       ((5 / 3 * Ξ st * Sg st + (1 + Ξ st) * ![0, c 0, c 1] st) * bcut * (bder + H₀) +
         Ξ st * (bder + H₀) + eg st + 2 * H₀) * Real.sqrt (g.inner p v v) := by
   have hN := C.toChain.numbers
-  have hie := C.toChain.input_error_V2_BAUGD st p
+  have hie := C.toChain.input_error st p
   have hE0 : 0 ≤ ![0, c 0, c 1] st := by
-    have hc := C.toChain.budgets_V2_BAUGD
+    have hc := C.toChain.budgets
     fin_cases st
     · exact le_rfl
     · exact hc.1
     · exact hc.2.2.1
-  have hcd := C.toChain.cutoff_deriv_V2_BAUGD st p
-  have hk := deriv_step_BAUGD DP (C.toChain.slot st) (hN.1 st).1.le (hN.1 st).2.1
-    (C.toChain.cutoff_mem_Icc_V2_BAUGD st) (C.toChain.stage st.castSucc) p
-    ((C.stage_smooth_BAUGD st.castSucc).mdifferentiableAt (by simp))
-    (C.toChain.loc_V2_BAUGD st p) hE0 hie.2 hie.1 hcd.1 (C.bcut_nonneg_BAUGD p) hcd.2
-    (C.bder_nonneg_BAUGD p) (C.deriv_bound p) hH₀ hprior (hN.1 st).2.2.2.1 v
+  have hcd := C.toChain.cutoff_deriv st p
+  have hk := deriv_step DP (C.toChain.slot st) (hN.1 st).1.le (hN.1 st).2.1
+    (C.toChain.cutoff_mem_Icc st) (C.toChain.stage st.castSucc) p
+    ((C.stage_smooth st.castSucc).mdifferentiableAt (by simp))
+    (C.toChain.loc st p) hE0 hie.2 hie.1 hcd.1 (C.bcut_nonneg p) hcd.2
+    (C.bder_nonneg p) (C.deriv_bound p) hH₀ hprior (hN.1 st).2.2.2.1 v
   have hfun : C.toChain.stage st.succ =
-      (actualSlotsV2_BAUGD S).adjust st (C.toChain.slot st).map ∘ C.toChain.stage st.castSucc :=
-    funext fun q => C.toChain.stage_succ_eq_V2_BAUGD st q
+      (actualSlots S).adjust st (C.toChain.slot st).map ∘ C.toChain.stage st.castSucc :=
+    funext fun q => C.toChain.stage_succ_eq st q
   exact (congrArg (fun f => ‖mvfderiv W.model f p v -
     mvfderiv W.model S.boundaryOriginalMap p v‖) hfun).trans_le hk
 
-theorem deriv_lt_zero_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
+theorem deriv_lt_zero (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 0)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       (5 / 3 * Ξ 0 * Sg 0 * bcut * bder + Ξ 0 * bder + eg 0) * Real.sqrt (g.inner p v v) := by
-  have h := C.deriv_stage_BAUGD 0 p le_rfl (fun v => by
+  have h := C.deriv_stage 0 p le_rfl (fun v => by
     change ‖mvfderiv W.model S.boundaryOriginalMap p v -
       mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ 0 * Real.sqrt (g.inner p v v)
     simp) v
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_zero, mul_zero, add_zero]
 
-theorem deriv_lt_one_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
+theorem deriv_lt_one (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 1)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       ((5 / 3 * Ξ 1 * Sg 1 + (1 + Ξ 1) * c 0) * bcut * (bder + c 0) + Ξ 1 * (bder + c 0) + eg 1 +
         2 * c 0) * Real.sqrt (g.inner p v v) := by
   have hN := C.toChain.numbers
   have hd0 : 5 / 3 * Ξ 0 * Sg 0 * bcut * bder + Ξ 0 * bder + eg 0 < c 0 := hN.2.2.2.1
-  have hc := C.toChain.budgets_V2_BAUGD
-  have h := C.deriv_stage_BAUGD 1 p hc.1 (fun v =>
-    (C.deriv_lt_zero_BAUGD p v).trans (mul_le_mul_of_nonneg_right hd0.le (Real.sqrt_nonneg _))) v
+  have hc := C.toChain.budgets
+  have h := C.deriv_stage 1 p hc.1 (fun v =>
+    (C.deriv_lt_zero p v).trans (mul_le_mul_of_nonneg_right hd0.le (Real.sqrt_nonneg _))) v
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
 
-theorem deriv_lt_two_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
+theorem deriv_lt_two (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model (C.toChain.stage (Fin.succ 2)) p v -
         mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       ((5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1) * bcut * (bder + c 1) + Ξ 2 * (bder + c 1) + eg 2 +
@@ -485,22 +485,22 @@ theorem deriv_lt_two_BAUGD (p : W.Carrier) (v : TangentSpace W.model p) :
   have hN := C.toChain.numbers
   have hd1 : (5 / 3 * Ξ 1 * Sg 1 + (1 + Ξ 1) * c 0) * bcut * (bder + c 0) + Ξ 1 * (bder + c 0) +
       eg 1 + 2 * c 0 < c 1 := hN.2.2.2.2.2.2.2.2.1
-  have hc := C.toChain.budgets_V2_BAUGD
-  have h := C.deriv_stage_BAUGD 2 p hc.2.2.1 (fun v =>
-    (C.deriv_lt_one_BAUGD p v).trans (mul_le_mul_of_nonneg_right hd1.le (Real.sqrt_nonneg _))) v
+  have hc := C.toChain.budgets
+  have h := C.deriv_stage 2 p hc.2.2.1 (fun v =>
+    (C.deriv_lt_one p v).trans (mul_le_mul_of_nonneg_right hd1.le (Real.sqrt_nonneg _))) v
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
 
-theorem stage_derivative_lt_BAUGD :
+theorem stage_derivative_lt :
     ∀ k : Fin 3, ∃ Hd : ℝ, Hd < c k ∧ ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model (C.toChain.stage k.succ) p v -
           mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ Hd * Real.sqrt (g.inner p v v) := by
   have hN := C.toChain.numbers
   intro k
   fin_cases k
-  · exact ⟨_, hN.2.2.2.1, C.deriv_lt_zero_BAUGD⟩
-  · exact ⟨_, hN.2.2.2.2.2.2.2.2.1, C.deriv_lt_one_BAUGD⟩
-  · exact ⟨_, hN.2.2.2.2.2.2.2.2.2.2.2.2.2, C.deriv_lt_two_BAUGD⟩
+  · exact ⟨_, hN.2.2.2.1, C.deriv_lt_zero⟩
+  · exact ⟨_, hN.2.2.2.2.2.2.2.2.1, C.deriv_lt_one⟩
+  · exact ⟨_, hN.2.2.2.2.2.2.2.2.2.2.2.2.2, C.deriv_lt_two⟩
 
 end BoundaryGaf02ChainE
 

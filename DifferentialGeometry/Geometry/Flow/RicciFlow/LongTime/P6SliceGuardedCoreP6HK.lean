@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
       d + ENNReal.ofReal ((a + b) / r) := by
   rw [add_assoc, ← ENNReal.ofReal_add ha hb, ← add_div]
 
-theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
+theorem ObservedHistory.capWindowPoint_or_scalar_bound_event_slab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -190,7 +191,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
-    RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK hεle κ C1 C2 hκ Ctime Cgrad Cg
+    RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG hεle κ C1 C2 hκ Ctime Cgrad Cg
       (zero_lt_one.trans_le hCg) hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hrest₁⟩ := hP A Dd hA hDd
   obtain ⟨Λ, Rad, Bw, hrest₂⟩ := hrest₁.2.2
@@ -286,12 +287,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -330,7 +331,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
       (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
       ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
-theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
+theorem ObservedHistory.capWindowPoint_or_scalar_bound_event_slab_of_traced_region
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -502,7 +503,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hrestc⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_localG_P6HK hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
+    Topology.ObservedHistory.capWindowPoint_or_scalar_bound_event_slab hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
       hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT
       hsT
       has pT
@@ -518,7 +519,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
   rw [sub_eq_add_neg, ← neg_div]
   exact (add_le_add le_rfl h1).trans hv
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK
+theorem ObservedHistory.scalar_comparison_at_distance_event_slab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -673,8 +674,8 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hrestB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3.{u}
-  have hsl := ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK hεle hκ hphi hCg hrestB.1
+    Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
+  have hsl := Topology.ObservedHistory.capWindowPoint_or_scalar_bound_event_slab_of_traced_region hεle hκ hphi hCg hrestB.1
     hrestB.2.2.1 htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1
     hT₀ Tn aSeed haT

@@ -76,7 +76,7 @@ private theorem hasDerivAt_deriv_sqrt_gram_WS
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem hasDerivAt_deriv_areaDensity_param_normal_WS
+theorem hasDerivAt_deriv_areaDensity_param_normal
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hi : ∀ q : N, Function.Injective

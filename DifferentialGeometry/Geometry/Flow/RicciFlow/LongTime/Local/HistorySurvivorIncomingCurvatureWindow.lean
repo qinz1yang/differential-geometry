@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureContinuity
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 set_option autoImplicit false
 
@@ -17,20 +20,9 @@ private theorem scalar_le_four_mul_of_reciprocal_bound_window_P6WA
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hscalar : Rlast ≤ 2 * Q)
     (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * Δ)
-    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q := by
-  have hQ : 0 < Q := hq.trans_le hqQ
-  have hinv : (2 * Q)⁻¹ ≤ (max q Rlast)⁻¹ :=
-    inv_anti₀ (hq.trans_le (le_max_left _ _)) (max_le (by linarith) hscalar)
-  have hhalf : C * Δ ≤ (4 * Q)⁻¹ := by
-    rw [inv_eq_one_div]
-    apply (le_div_iff₀ (by positivity : 0 < 4 * Q)).mpr
-    nlinarith
-  have htwo : (2 * Q)⁻¹ = 2 * (4 * Q)⁻¹ := by field_simp; ring
-  have hlower : (4 * Q)⁻¹ ≤ (max q R)⁻¹ := by
-    rw [htwo] at hinv
-    linarith [(abs_le.mp hrec).1]
-  exact (le_max_right _ _).trans
-    ((inv_le_inv₀ (by positivity : 0 < 4 * Q) (hq.trans_le (le_max_left q R))).mp hlower)
+    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q :=
+  DifferentialGeometry.Analysis.Calculus.le_four_mul_of_inv_max_sub_le
+    hq hqQ hscalar hrec htime
 
 private theorem incoming_riemannNorm_le_of_scalar_le_window_P6WA
     {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s)
@@ -53,7 +45,7 @@ namespace BackwardPointTrace
 
 universe u
 
-theorem riemannNorm_le_of_incoming_terminal_scalar_le_window_P6WA
+theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
@@ -158,7 +150,7 @@ private theorem exists_old_stage_at_time_window_P6WA
   change k.val + 1 ≤ last.val
   exact hk
 
-theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA
+theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -244,7 +236,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA
         rw [(H.event j).terminal.extendedMetric_before htj.2,
           Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
         rw [hy]
-        exact A.riemannNorm_le_of_incoming_terminal_scalar_le_window_P6WA G L hinit x hq hqQ hA
+        exact A.riemannNorm_le_of_incoming_terminal_scalar_le_window G L hinit x hq hqQ hA
           (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl htj ht.1 htime4
     exact (Real.sqrt_le_iff.mp hb).2
 

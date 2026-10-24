@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -40,25 +43,25 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThree
     (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
       Rad, y.val ∈ U) :
     riemannianBallOf (A.flow.base.metric s) x.val r ⊆ U := by
+  let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
+    {y | y.val ∈ U}
+  have hU' : riemannianBallOf (scaleMetric Q hQ
+      (A.endpointTerminalLimitMetric P).metric) x Rad ⊆ U' := by
+    intro y hy
+    exact hU y hy
+  have hsub : riemannianBallOf (A.endpointTerminalLimitMetric P).metric x r ⊆ U' :=
+    DifferentialGeometry.riemannianBallOf_subset_of_scaled_ball
+      (A.endpointTerminalLimitMetric P).metric hQ hr hU'
   intro w hw
   have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
     change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ _]
+    rw [A.terminalRegularRegion_eq_univ P]
     trivial
-  apply hU ⟨w, hmem⟩
-  change riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-    ⟨w, hmem⟩ < ENNReal.ofReal Rad
-  rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric]
-  have hw' : riemannianEDistOf (A.flow.base.metric s) x.val w < ENNReal.ofReal r := hw
-  have hsq : ENNReal.ofReal (Real.sqrt Q) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hQ)).ne'
-  calc ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.base.metric s) x.val w
-      < ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal r := by
-        have h := ENNReal.mul_lt_mul_left hsq ENNReal.ofReal_ne_top hw'
-        rwa [mul_comm, mul_comm (ENNReal.ofReal r)] at h
-    _ = ENNReal.ofReal (Real.sqrt Q * r) :=
-        (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
-    _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
+  have hw' : riemannianEDistOf (A.endpointTerminalLimitMetric P).metric x ⟨w, hmem⟩ <
+      ENNReal.ofReal r := by
+    rw [A.riemannianEDistOf_endpointTerminalLimitMetric]
+    exact hw
+  exact hsub hw'
 
 private theorem scaled_propagation_radius_le_P6L (Cgrad : ℝ≥0) {Q R Rad : ℝ}
     (hQ : 0 < Q) (hR : 0 < R) (hRad : R + 2 ≤ Rad) :
@@ -216,7 +219,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) :=
       mul_pos (by norm_num) (div_pos hlpr
         (Real.sqrt_pos.mpr (mul_pos (by norm_num) (hQpos i))))
-    exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
+    exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_P6L (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
@@ -316,7 +319,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
     exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
   have hvol :=
-    RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_P6L
+    Topology.RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_on_region
     Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
     (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
@@ -328,7 +331,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   refine ⟨rho, hrho, ind, hind, z, ?_⟩
   intro X
   have hconv :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
+    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_on_region
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))

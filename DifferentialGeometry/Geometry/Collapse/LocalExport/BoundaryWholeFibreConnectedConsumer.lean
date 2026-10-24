@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-theorem modelCircleBundle_adjusted_level_BAUGD :
+theorem modelCircleBundle_adjusted_level :
     IsConnected {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
       (Prod.fst : ℝ² × Circle → ℝ²) y = 0} ∧
     (∀ e₀ : Circle → ℝ² × Circle, IsSmoothEmbedding (𝓡 1) ((𝓡 2).prod (𝓡 1)) ∞ e₀ →
@@ -52,11 +52,11 @@ theorem modelCircleBundle_adjusted_level_BAUGD :
       simp
     rw [this]
     exact isConnected_singleton.prod isConnected_univ
-  refine ⟨connected_adjusted_level_of_isotopy_BAUGD (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm
+  refine ⟨connected_adjusted_level_of_isotopy (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm
     hsm (a := (0 : ℝ²)) (ℓ := 1) le_rfl (by simp) (fun y _ => by simp) (fun _ v => ‖v‖)
     (le_refl 0) (by simp) (fun y hy => hright y hy) (fun y _ v => by simp) hQ hconn,
     fun e₀ he₀ he₀r => ?_⟩
-  exact exists_embedding_adjusted_level_BAUGD (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm hsm
+  exact exists_embedding_adjusted_level (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm hsm
     (a := (0 : ℝ²)) (ℓ := 1) le_rfl (by simp) (fun y _ => by simp) (fun _ v => ‖v‖)
     (le_refl 0) (by simp) (fun y hy => hright y hy) (fun y _ v => by simp) hQ (𝓡 1) e₀ he₀ he₀r
 

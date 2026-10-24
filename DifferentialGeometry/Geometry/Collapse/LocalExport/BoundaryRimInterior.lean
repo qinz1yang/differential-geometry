@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
 set_option autoImplicit false
 
@@ -20,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -29,15 +30,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-namespace BoundaryRelativeEdgeRestrictionV2
+namespace RelativeEdgeRestriction
 
-variable {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc)
+variable {Kc : CompactSlimChoice Bs} (er : RelativeEdgeRestriction Kc)
 
-theorem mem_M₂_iff_faces_nonneg_RM1 {p : W.Carrier} (hp : p ∈ Bs.source 1) :
+theorem mem_M₂_iff_faces_nonneg {p : W.Carrier} (hp : p ∈ Bs.source 1) :
     p ∈ Kc.M₂ ↔ ∀ ℓ, 0 ≤ er.faceFun ℓ (C.stageMap 1 p) := by
   have hb : C.stageMap 1 p ∈ Bs.base 1 := Bs.image_eq 1 ▸ mem_image_of_mem _ hp
   constructor
@@ -55,13 +56,19 @@ theorem mem_M₂_iff_faces_nonneg_RM1 {p : W.Carrier} (hp : p ∈ Bs.source 1) :
     rw [← er.saturated] at h3
     exact h3.1
 
-theorem mem_interior_M₂_of_faces_pos_RM1 {p : W.Carrier} (hp : p ∈ Bs.source 1)
+theorem mem_interior_M₂_of_faces_pos {p : W.Carrier} (hp : p ∈ Bs.source 1)
     (hpos : ∀ ℓ, 0 < er.faceFun ℓ (C.stageMap 1 p)) : p ∈ interior Kc.M₂ := by
-  have hM : p ∈ Kc.M₂ := (er.mem_M₂_iff_faces_nonneg_RM1 hp).mpr fun ℓ => (hpos ℓ).le
-  by_contra hint
-  obtain ⟨ℓ, hℓ⟩ := er.face_complete p ⟨⟨subset_closure hM, hint⟩, hp⟩
-  exact (hpos ℓ).ne' hℓ
+  have hsub : Kc.M₂ ∩ Bs.source 1 =
+      {x | x ∈ Bs.source 1 ∧ ∀ ℓ, 0 ≤ er.faceFun ℓ (C.stageMap 1 x)} := by
+    ext x
+    constructor
+    · rintro ⟨hxM, hxS⟩
+      exact ⟨hxS, (er.mem_M₂_iff_faces_nonneg hxS).mp hxM⟩
+    · rintro ⟨hxS, hxnn⟩
+      exact ⟨(er.mem_M₂_iff_faces_nonneg hxS).mpr hxnn, hxS⟩
+  exact mem_interior_of_forall_pos_of_frontier_exists_eq_zero hsub
+    (fun x hx => er.face_complete x ⟨hx.1, hx.2⟩) hp hpos
 
-end BoundaryRelativeEdgeRestrictionV2
+end RelativeEdgeRestriction
 
 end DifferentialGeometry.Geometry.Collapse

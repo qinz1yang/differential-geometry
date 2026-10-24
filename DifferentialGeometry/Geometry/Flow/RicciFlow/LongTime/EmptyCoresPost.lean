@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hempty_postStage_of_slice_empty_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hempty_postStage_of_slice_empty {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -41,7 +42,7 @@ theorem hempty_postStage_of_slice_empty_S37 {P : OrientedThreeStage.{u}} {g : P.
   refine ⟨max T1 T2, fun t ht hT p r hr hcr hvol => ?_⟩
   by_cases hev : t ∈ F.observation.eventTimes
   · exact h2 t ht ((le_max_right _ _).trans hT) hev p r hr hcr hvol
-  · obtain ⟨s, hst⟩ := regularSlice_exists_of_not_eventTime_S37 F.observation t ht hev
+  · obtain ⟨s, hst⟩ := regularSlice_exists_of_not_eventTime F.observation t ht hev
     subst hst
     have key : ∀ (Y : OrientedThreeStage.{u}) (hY : postStage F.observation s.time = Y)
         (m : Y.Metric), HEq (postMetric F.observation s.time) m →
@@ -59,11 +60,11 @@ theorem hempty_postStage_of_slice_empty_S37 {P : OrientedThreeStage.{u}} {g : P.
       have := eq_of_heq hm
       subst this
       exact hY'
-    exact key s.stage (postStage_eq_sliceStage_CX4 s) s.metric
+    exact key s.stage (postStage_eq_sliceStage s) s.metric
       (postMetric_regularSlice F.observation s)
       (fun p r hr hcr hvol => h1 s ((le_max_left _ _).trans hT) p r hr hcr hvol) p r hr hcr hvol
 
-theorem bufferedPersistentCores_count_zero_of_slice_empty_S37 {P : OrientedThreeStage.{u}}
+theorem bufferedPersistentCores_count_zero_of_slice_empty {P : OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -78,7 +79,7 @@ theorem bufferedPersistentCores_count_zero_of_slice_empty_S37 {P : OrientedThree
           ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
         False) :
     ∃ B : BufferedPersistentCores F K, B.count = 0 :=
-  ⟨BufferedPersistentCores.ofEmpty_S11 F K (hempty_postStage_of_slice_empty_S37 F hslice hevent),
-    BufferedPersistentCores.ofEmpty_count_S11 F K (hempty_postStage_of_slice_empty_S37 F hslice hevent)⟩
+  ⟨BufferedPersistentCores.ofEmpty F K (hempty_postStage_of_slice_empty F hslice hevent),
+    BufferedPersistentCores.ofEmpty_count F K (hempty_postStage_of_slice_empty F hslice hevent)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

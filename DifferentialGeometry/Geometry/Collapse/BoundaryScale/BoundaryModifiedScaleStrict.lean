@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
+theorem exists_smooth_scale_of_envelope_strict (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     {l u : W.Carrier → ℝ} {Λ : ℝ} (hΛ : 0 < Λ) (hl : ∀ p, 0 < l p)
     (henv : ∀ p q, l p - Λ / 2 * (riemannianEDistOf g p q).toReal ≤ u q) :
@@ -60,7 +60,7 @@ theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
   · exact mul_le_mul_of_nonneg_right
       (ENNReal.ofReal_le_ofReal (by linarith only [hL, hεΛ])) zero_le
 
-theorem H_smooth_scale_strict_BDRY4 :
+theorem H_smooth_scale_strict :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
@@ -76,7 +76,7 @@ theorem H_smooth_scale_strict_BDRY4 :
   obtain ⟨δStar, hδStar, hH⟩ := H_envelope.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll Λ w n hΛ hw hwc hn hnS hnw hδn hδa
-  exact exists_smooth_scale_of_envelope_strict_BDRY4 W g hΛ
+  exact exists_smooth_scale_of_envelope_strict W g hΛ
     (fun p => firstVolumeScale_pos_everywhere W g p hw hwc)
     (hH W g K δ hK hδ0 hδ B hcoll hΛ hw hwc hn hnS hnw hδn hδa)
 
@@ -95,7 +95,7 @@ theorem H_bsa05_eventually_strict_BDRY4 :
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δStar, hδStar, hS⟩ := H_smooth_scale_strict_BDRY4.{u}
+  obtain ⟨δStar, hδStar, hS⟩ := H_smooth_scale_strict.{u}
   refine ⟨min δStar (1 / 100), lt_min hδStar (by norm_num), ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
   have h2Λ : 0 < 2 / Λ := div_pos two_pos hΛ
@@ -137,7 +137,7 @@ theorem H_bsa05_eventually_strict_BDRY4 :
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2.le) i hp
 
-theorem bsa06_row_eventually_strict_BDRY4 :
+theorem row_eventually_strict :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -177,7 +177,7 @@ theorem bsa06_row_eventually_strict_BDRY4 :
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
   obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually_strict_BDRY4.{u}
-  obtain ⟨δC, hδC, hC⟩ := bsa06_clauses_of_scale.{u}
+  obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
@@ -198,7 +198,7 @@ theorem bsa06_row_eventually_strict_BDRY4 :
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos (fun p => (hbd p).2.le)⟩
 
-theorem eventually_strict_scale_boundary_BDRY4 :
+theorem eventually_strict_scale_boundary :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)

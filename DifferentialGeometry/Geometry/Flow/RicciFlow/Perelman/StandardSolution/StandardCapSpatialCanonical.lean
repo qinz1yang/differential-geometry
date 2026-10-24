@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 open private distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
@@ -342,7 +343,7 @@ theorem StandardSolution.exists_cap_spatialCanonicalWitness_with_margins
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨hlife, K, hK, hcurv⟩ := uniformStandardLifetime_slab Θp hΘp0 hlt
   obtain ⟨Cd, hCd, hder⟩ := uniformStandardLifetime_curvature_derivative_bounds_closed Θp hΘp0

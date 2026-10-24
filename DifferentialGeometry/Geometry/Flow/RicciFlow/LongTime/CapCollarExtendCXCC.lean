@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.CapCollarPushCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapNeckLevelsCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
+theorem SpatialLocalCap.exists_collar_push (L : SpatialLocalCap g eps x U)
     (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z) (hwin : (4 : ℝ) < eta⁻¹) :
     ∃ Ψ : M ≃ₘ⟮I3, I3⟯ M, Ψ x = x ∧
       (∀ (θ : Sphere 2) (t : ℝ), t ∈ Icc (0 : ℝ) 1 → Ψ (nk.map (θ, t)) = nk.map (θ, t + 1)) ∧
@@ -30,7 +31,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
       ∀ y ∈ Ψ '' U, y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t) := by
   have hsrc : ∀ (θ' : Sphere 2) {s : ℝ}, s ∈ Ioo (-2 : ℝ) 4 →
       ((θ', s) : Cylinder) ∈ nk.map.source := fun θ' s hs =>
-    nk.mem_source_CXCC θ' (by rw [abs_lt]; constructor <;> linarith [hs.1, hs.2])
+    nk.mem_source θ' (by rw [abs_lt]; constructor <;> linarith [hs.1, hs.2])
   have hxcore : x ∈ L.core.carrier := interior_subset L.center_inside
   have hxU : x ∈ U := L.core_inside hxcore |> interior_subset
   have hxtube : x ∉ L.tube := fun h => by
@@ -46,7 +47,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     have ha0 : a = 0 := le_antisymm ha.2.2 ha.2.1
     subst a
     have hfront : nk.map (θ, 0) ∈ frontier L.core.carrier := by
-      rw [L.frontier_core_eq_neck_CXCC nk hnk]
+      rw [L.frontier_core_eq_neck nk hnk]
       exact ⟨(θ, 0), ⟨mem_univ _, rfl⟩, rfl⟩
     refine ⟨L.core_inside (L.core.compact.isClosed.frontier_subset hfront), ?_⟩
     intro heq
@@ -65,7 +66,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
   have hsource : (univ : Set (Sphere 2)) ×ˢ Ioo l' 3 ⊆ nk.map.source := fun z hz =>
     hsrc z.1 ⟨by linarith [hz.2.1], by linarith [hz.2.2]⟩
   obtain ⟨φ, hmove, hpos, hfixφ, F, hFe, hFie, K, -, hKsub, hFfix⟩ :=
-    PartialDiffeomorph.exists_collar_translation_isotopy_CXCC nk.map (a := 0) (b := 1)
+    PartialDiffeomorph.exists_collar_translation_isotopy nk.map (a := 0) (b := 1)
       (σ := 1) hl'0 zero_le_one (by norm_num : (1 : ℝ) + 1 < 3) hsource
   have hmono : StrictMono (φ 1 : ℝ → ℝ) := strictMono_of_deriv_pos (hpos 1)
   have hφ1 : ∀ t ∈ Icc (0 : ℝ) 1, φ 1 t = t + 1 := fun t ht => by
@@ -77,28 +78,26 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
     obtain ⟨⟨θ, s⟩, hs, rfl⟩ := hKsub hp
     exact ⟨θ, s, hs.2, rfl⟩
   have hnotU : ∀ (θ : Sphere 2) {s : ℝ}, s ∈ Ioo (1 : ℝ) 3 → nk.map (θ, s) ∉ U :=
-    fun θ s hs => L.neck_not_mem_of_one_lt_CXCC nk hnk hwin hs
+    fun θ s hs => L.neck_not_mem_of_one_lt nk hnk hwin hs
   have hlevelU : ∀ (θ : Sphere 2) {s : ℝ}, l' < s → s ≤ 1 → nk.map (θ, s) ∈ U := by
     intro θ s h1 h2
     rcases lt_or_ge s u0 with h3 | h3
     · exact interior_subset (hlow θ h1 h3).1
-    · exact L.tube_subset_CXCC (L.neck_mem_tube_CXCC nk hnk ⟨hu0.le.trans h3, h2⟩)
+    · exact L.tube_subset (L.neck_mem_tube nk hnk ⟨hu0.le.trans h3, h2⟩)
   refine ⟨F 1, ?_, ?_, ?_, ?_⟩
-  ·
-    apply (hFfix 1).1
+  · apply (hFfix 1).1
     intro hxK
     obtain ⟨θ, s, hs, hxs⟩ := hK x hxK
     rcases lt_or_ge s u0 with h1 | h1
     · exact (hlow θ hs.1 h1).2 hxs.symm
     rcases le_or_gt s 1 with h2 | h2
-    · exact hxtube (hxs ▸ L.neck_mem_tube_CXCC nk hnk ⟨hu0.le.trans h1, h2⟩)
+    · exact hxtube (hxs ▸ L.neck_mem_tube nk hnk ⟨hu0.le.trans h1, h2⟩)
     · exact hnotU θ ⟨h2, hs.2⟩ (hxs ▸ hxU)
   · intro θ t ht
     rw [hFe 1 (θ, t) (hsrc θ ⟨by linarith [ht.1], by linarith [ht.2]⟩)]
     change nk.map (θ, φ 1 t) = _
     rw [hφ1 t ht]
-  ·
-    intro p hp
+  · intro p hp
     refine ⟨(F 1).symm p, ?_, (F 1).apply_symm_apply p⟩
     by_cases hpK : p ∈ K
     · obtain ⟨θ, s, hs, rfl⟩ := hK p hpK
@@ -118,8 +117,7 @@ theorem SpatialLocalCap.exists_collar_push_CXCC (L : SpatialLocalCap g eps x U)
       exact hlevelU θ hwl (hw0.trans zero_le_one)
     · rw [(hFfix 1).2 hpK]
       exact hp
-  ·
-    rintro _ ⟨p, hp, rfl⟩
+  · rintro _ ⟨p, hp, rfl⟩
     by_cases hpK : p ∈ K
     · obtain ⟨θ, s, hs, rfl⟩ := hK p hpK
       have hs1 : s ≤ 1 := by
@@ -162,7 +160,7 @@ private theorem shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' :
     ring
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.exists_collar_extension_CXCC (L : SpatialLocalCap g eps x U)
+theorem SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
     (hUc : IsCompact U) (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z)
     {eta' : ℝ} (heta : 13000 * eta ≤ eta') (heta' : eta' < 1 / 11) :
     ∃ Ψ : M ≃ₘ⟮I3, I3⟯ M, Ψ x = x ∧ U ⊆ Ψ '' U ∧
@@ -175,7 +173,7 @@ theorem SpatialLocalCap.exists_collar_extension_CXCC (L : SpatialLocalCap g eps 
   have hwin : (4 : ℝ) < eta⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hη]
     linarith
-  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := L.exists_collar_push_CXCC nk hnk hwin
+  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := L.exists_collar_push nk hnk hwin
   obtain ⟨nk', -, hmap'⟩ := nk.exists_at_coordinate_of_tolerance heta' heta nk.center
     (a := 1) (by rw [abs_one, one_mul]; linarith)
   have hnk' : ∀ (θ : Sphere 2) (t : ℝ), nk'.map (θ, t) = nk.map (θ, 1 + t) :=

@@ -156,7 +156,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     let L : OpenPartialHomeomorph csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       rightChart c d a.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
-      OrientationAssembly.mem_atlas_rightChart c d a.toHomeomorph g hgmem
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_rightChart c d a g hLmem
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -257,7 +257,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     let L : OpenPartialHomeomorph csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       leftChart c d a.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
-      OrientationAssembly.mem_atlas_leftChart c d a.toHomeomorph g hgmem
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_leftChart c d a g hLmem
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=

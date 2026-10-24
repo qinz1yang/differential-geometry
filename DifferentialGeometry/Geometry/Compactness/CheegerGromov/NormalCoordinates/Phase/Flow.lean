@@ -460,7 +460,7 @@ theorem chartAccel_lip (g : SmoothRiemannianMetric I M) {p : M}
       Metric.ball (0 : E) c.radius := by
     have hlt : c.radius / 4 < c.radius := by
       nlinarith [c.radius_pos]
-    exact Metric.ball_subset_ball hlt.le
+    exact _root_.Metric.ball_subset_ball hlt.le
   have hrChart : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) c.radius :=
     hrQuarter.trans hinner

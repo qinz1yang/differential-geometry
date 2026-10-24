@@ -1,6 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Metric.ModelChange
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Module.LinearPMap
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -27,28 +54,6 @@ variable (N) in
 def toSurfaceModel : N ≃ₘ⟮𝓘(ℝ, MM2), surfaceModel⟯ N :=
   ContinuousLinearEquiv.toTransContinuousLinearEquiv 𝓘(ℝ, MM2) N surfaceModelEquiv
 
-theorem exists_isometryInvariant_surfaceFlow [CompactSpace N]
-    (h : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
-    ∃ (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := 𝓘(ℝ, MM2)) (M := N) (RealTimeInterval.closedOpen 0 T hT)),
-      IsSolutionOn S ∧ S.family.metric 0 = h ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, MM2)) (𝓘(ℝ, MM2).prod 𝓘(ℝ, MM2 →L[ℝ] MM2 →L[ℝ] ℝ)) ∞
-        (fun p : ℝ × N => (⟨p.2, (S.family.metric p.1).inner p.2⟩ :
-          Bundle.TotalSpace (MM2 →L[ℝ] MM2 →L[ℝ] ℝ)
-            (fun x => TangentSpace 𝓘(ℝ, MM2) x →L[ℝ] TangentSpace 𝓘(ℝ, MM2) x →L[ℝ] ℝ)))
-        (Set.Ico 0 T ×ˢ (Set.univ : Set N)) ∧
-      (∀ t ∈ Set.Ico 0 T, ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, MM2) x),
-        HasDerivWithinAt (fun s => (S.family.metric s).inner x v w)
-          (-2 * ricciTensor (S.family.metric t) x v w) (Set.Ici 0) t) ∧
-      ∀ φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N, Diffeomorph.pullbackMetric h φ = h →
-        ∀ t ∈ Set.Ico 0 T,
-          Diffeomorph.pullbackMetric (S.family.metric t) φ = S.family.metric t := by
-  obtain ⟨T, hT, Q, h0, -, hjoint, hpde⟩ :=
-    exists_completeBoundedCurvatureSolutionOn_of_compact (I := 𝓘(ℝ, MM2)) (M := N) h
-  refine ⟨T, hT, Q.solution, Q.isSolution, h0, hjoint, hpde, fun φ hφ => ?_⟩
-  exact ricci_flow_pullback_eq_of_initial_isometry Q.solution.base.metric hT hjoint hpde φ
-    (h0 ▸ hφ)
-
 theorem toSurfaceModel_metric (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
     Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm =
       g.transContinuousLinearEquiv surfaceModelEquiv :=
@@ -63,10 +68,5 @@ theorem toSurfaceModel_scalar (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (x :
     metricScalarAt (Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm) x =
       metricScalarAt g x :=
   DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross g (toSurfaceModel N).symm x
-
-theorem isSolutionOn_toSurfaceModel {D : RealTimeInterval}
-    (S : SolutionOn (I := 𝓘(ℝ, MM2)) (M := N) D) (hS : IsSolutionOn S) :
-    IsSolutionOn (S.pullback (toSurfaceModel N).symm) :=
-  IsSolutionOn.pullback S hS (toSurfaceModel N).symm
 
 end DifferentialGeometry.Geometry

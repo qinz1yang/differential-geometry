@@ -14,7 +14,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 open Classical in
 theorem compactDualCutBoundary_vertexBall (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (w : Section34CompactVertexIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (w : CompactVertexIndex K K) :
     compactDualCutBoundary M K hKM (.vertexBall w) =
       (boundaryComplex 3 (graphDualCell M (restrict K (section34CompactGraphSkeleton K))
         (w.1.centroid ℝ id))).space := by
@@ -37,7 +37,7 @@ theorem compactDualCutBoundary_vertexBall (M K : Geometry.SimplicialComplex ℝ 
 
 open Classical in
 theorem compactDualCutBoundary_splitDisk (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (e : Section34CompactEdgeIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (e : CompactEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.splitDisk e) =
       (boundaryComplex 2 (splittingDisk M e.1 (hKM e.2.1))).space := by
   classical
@@ -57,7 +57,7 @@ theorem compactDualCutBoundary_splitDisk (M K : Geometry.SimplicialComplex ℝ E
 theorem isPLCellOn_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E3)
     [Finite M.faces] (hKM : K.faces ⊆ M.faces)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w : Section34CompactVertexIndex K K) :
+    (w : CompactVertexIndex K K) :
     IsPLCellOn 3 (compactDualVertexBall M K w)
       (compactDualCutBoundary M K hKM (.vertexBall w)) := by
   classical
@@ -79,7 +79,7 @@ theorem isPLCellOn_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E
 theorem isPLCellOn_compactDualSplitDisk (M K : Geometry.SimplicialComplex ℝ E3)
     [Finite M.faces] (hKM : K.faces ⊆ M.faces)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (e : Section34CompactEdgeIndex K K) :
+    (e : CompactEdgeIndex K K) :
     IsPLCellOn 2 (compactDualSplitDisk M K hKM e)
       (compactDualCutBoundary M K hKM (.splitDisk e)) := by
   classical
@@ -96,7 +96,7 @@ theorem isPLCellOn_compactDualSplitDisk (M K : Geometry.SimplicialComplex ℝ E3
 theorem compactDualCutBoundary_vertexBall_eq_frontier
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (w : Section34CompactVertexIndex K K) :
+    (w : CompactVertexIndex K K) :
     compactDualCutBoundary M K hKM (.vertexBall w) =
       frontier (compactDualVertexBall M K w) :=
   (isPLCellOn_compactDualVertexBall M K hKM hM w).boundary_eq_frontier
@@ -104,16 +104,16 @@ theorem compactDualCutBoundary_vertexBall_eq_frontier
 theorem compactDualCutCell_outerFace (M K : Geometry.SimplicialComplex ℝ E3)
     [Finite M.faces] (hKM : K.faces ⊆ M.faces)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (o : Section34CompactOuterVertexIndex K K) :
+    (o : CompactOuterVertexIndex K K) :
     compactDualCutCell M K hKM (.outerFace o) =
       closure (compactDualCutBoundary M K hKM (.vertexBall o.1) \
-        (K.space ∪ ⋃ e : Section34CompactEdgeIndex K K,
+        (K.space ∪ ⋃ e : CompactEdgeIndex K K,
           compactDualCutCell M K hKM (.splitDisk e))) := by
   rw [compactDualCutBoundary_vertexBall_eq_frontier M K hKM hM o.1]
   rfl
 
 theorem compactDualCutCell_outerArc (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (q : Section34CompactOuterEdgeIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (q : CompactOuterEdgeIndex K K) :
     compactDualCutCell M K hKM (.outerArc q) =
       closure (compactDualCutBoundary M K hKM (.splitDisk q.1) \ K.space) := by
   rw [compactDualCutBoundary_splitDisk M K hKM q.1]

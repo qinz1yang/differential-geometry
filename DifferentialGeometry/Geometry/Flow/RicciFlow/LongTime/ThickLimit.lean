@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitClosedness
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,30 +20,30 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem ltf05_CX6 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+theorem thickSequence_hyperbolic_and_compact_and_eventually_noThickPoints {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v R : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v R)
+    (hneg : EventuallyNegativeScalar F)
+    (hLTF03 : ∀ (S : LatePointSequence F) (a v R : ℝ),
+      SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v R)
     (w : ℝ)
-    (hjets : ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    (hjets : ∀ S : LatePointSequence F, IsWThickSequence S w →
       ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ᶠ n in atTop, HasLocalCurvDerivBound
           (S.pointedSeq.connectedComponent.obj n) (S.pointedSeq.connectedComponent.obj n).basepoint R p C)
-    (hinj : ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    (hinj : ∀ S : LatePointSequence F, IsWThickSequence S w →
       ∀ R : ℝ, 0 < R → ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop,
         ∀ x : (S.pointedSeq.connectedComponent.obj n).M,
           riemannianEDistOf (S.pointedSeq.connectedComponent.obj n).metric
             (S.pointedSeq.connectedComponent.obj n).basepoint x ≤ ENNReal.ofReal R →
           HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η) :
-    ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w ∧
-    ActualThickLimitsSequentiallyCompact_S13 Hp hdec hneg w ∧
-    (0 < w → (∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsActualWThickLimit_S13 F w M) →
+    ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w ∧
+    ThickLimitsSequentiallyCompact Hp hdec hneg w ∧
+    (0 < w → (∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsWThickLimit F w M) →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T < s.time → ∀ p : s.stage.Carrier,
         ¬ ∃ r : ℝ, 0 < r ∧ curvatureRadius s.normalizedMetric p = ENNReal.ofReal r ∧
           ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r) := by
-  have he := thickSequenceHasHyperbolicSubsequence_CX6 Hp hdec hneg hLTF03 w hjets hinj
-  exact ⟨he, actualThickLimitsSequentiallyCompact_of_extraction_CX6 Hp hdec hneg w he,
-    fun hw hempty => eventually_no_thick_points_CX6 Hp hdec hneg w hw he hempty⟩
+  have he := thickSequenceHasHyperbolicSubsequence Hp hdec hneg hLTF03 w hjets hinj
+  exact ⟨he, actualThickLimitsSequentiallyCompact_of_extraction Hp hdec hneg w he,
+    fun hw hempty => eventually_no_thick_points Hp hdec hneg w hw he hempty⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

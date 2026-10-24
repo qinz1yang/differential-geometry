@@ -39,7 +39,7 @@ variable (C W D : CompactCarrier.{u})
     (fun p => boundaryPortRightCollar D W hD hW EW 1 (f1 p.1, p.2)))
 
 include hbC hbW hbD hr1 in
-theorem exists_plugDoubleBoundaryAssembly
+theorem exists_plugDoubleBoundary
     (RC : RawGraphPresentation C) (RW : RawGraphPresentation W) (RD : RawGraphPresentation D) :
     ∃ (N : CompactCarrier.{u}) (hN : N.kind = .withBoundary) (hconn : ConnectedSpace N.Carrier)
       (T1 : TorusPresentation N) (δ1 : ℝ) (hδ1 : 0 < δ1) (hδ11 : δ1 ≤ 1)
@@ -73,7 +73,7 @@ theorem exists_plugDoubleBoundaryAssembly
   obtain ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, hn, hc, hcomponents, hpairing,
     hexternal, hpc, hmatching, howners, hexowners, eC, eW, hposC, hposW,
     e1, hsquare1, hport, R, ε, hε, hε1, GN, hGN, edge, hGport, hold, hmatch⟩ :=
-    exists_rawBoundaryAssembly C W hC hW ΓC EW f0 hr0 hbC hbW RC RW
+    exists_rawBoundary C W hC hW ΓC EW f0 hr0 hbC hbW RC RW
   let : ConnectedSpace N.Carrier := hconn
   let EN : BoundaryTori N 1 := hn ▸ T1.external
   have hp : ∀ p, p ∈ halfCollarSource → EN.collar 0 p =

@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Manifold Metric Filter
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -94,9 +94,9 @@ theorem exists_staircaseFramedSourceRadius
         intrinsicFrameRadius_pos (I := I) Y.metric hEnorm₀ x]
     rw [intrinsicFrameDiffeo_source]
     exact fun z hz =>
-      ⟨(Metric.ball_subset_ball hle₁).trans
+      ⟨(_root_.Metric.ball_subset_ball hle₁).trans
           (framedExp_ball_subset_source (I := I) Y x) hz,
-        Metric.ball_subset_ball hle₂ hz⟩
+        _root_.Metric.ball_subset_ball hle₂ hz⟩
 
 noncomputable def staircaseFramedSourceRadius
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
@@ -351,15 +351,15 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
         framedCoordMetric (I := I) (X.obj (φ k)) x z v v ∧
       framedCoordMetric (I := I) (X.obj (φ k)) x z v v ≤ 2 * ‖v‖ ^ 2
     have hzρ₁ : z ∈ Metric.ball (0 : E) ρ₁ :=
-      Metric.ball_subset_ball (min_le_left _ _)
-        (Metric.ball_subset_ball (min_le_left _ _) hz)
+      _root_.Metric.ball_subset_ball (min_le_left _ _)
+        (_root_.Metric.ball_subset_ball (min_le_left _ _) hz)
     have heq : Set.EqOn (framedCoordMetric (I := I) (X.obj (φ k)) x)
         (intrinsicFrameMetric (I := I) (X.obj (φ k)).metric hEnorm x)
         (Metric.ball (0 : E) (min ρ (staircaseFramedSourceRadius (I := I)
           (X.obj (φ k)) (hcomplete.complete (φ k)) x))) :=
       (eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
         (I := I) (X.obj (φ k)) (hcomplete.complete (φ k)) x hEnorm).mono
-        (Metric.ball_subset_ball (min_le_right _ _))
+        (_root_.Metric.ball_subset_ball (min_le_right _ _))
     rw [heq hz]
     have hN₁φ : N₁ ≤ φ k := by
       have h1 : N₁ ≤ N 0 := le_max_right (Nj 0) N₁
@@ -407,11 +407,11 @@ theorem exists_subseq_seqBallFramedCoordMetricBounds_of_local_jets
       (p := p) (C := C p) Metric.isOpen_ball ?_ ?_
     · exact (eqOn_framedCoordMetric_intrinsicFrameMetric_staircaseFramedSourceRadius
         (I := I) (X.obj (φ j)) (hcomplete.complete (φ j)) x hEnorm).mono
-        (Metric.ball_subset_ball (min_le_right _ _))
+        (_root_.Metric.ball_subset_ball (min_le_right _ _))
     · intro z hz
       exact hNj p (φ j) (le_trans (le_max_left (Nj p) N₁) (hNφ p j hpj)) x hx' z
-        (Metric.ball_subset_ball (min_le_right ρ₁ ρ₂)
-          (Metric.ball_subset_ball (min_le_left _ _) hz))
+        (_root_.Metric.ball_subset_ball (min_le_right ρ₁ ρ₂)
+          (_root_.Metric.ball_subset_ball (min_le_left _ _) hz))
 
 theorem exists_subseq_seqBallFramedCoordMetricBounds_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))

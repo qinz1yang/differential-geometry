@@ -26,7 +26,7 @@ variable {n : ℕ} [NeZero n]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
   [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N]
 
-theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED
+theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
     {f : M → N₀} {g : N₀ → N} {x : M}
@@ -43,12 +43,12 @@ theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED
   have hxφ : x ∈ φ.source := by
     rw [hφsource]
     exact ⟨hf.mem_domChart_source, hxs⟩
-  let β := Φ.symm.trans (chartPartialDiffeomorph_OCX hf.codChart hf.codChart_mem_maximalAtlas)
+  let β := Φ.symm.trans (chartPartialDiffeomorph hf.codChart hf.codChart_mem_maximalAtlas)
   have htarget : (φ.extend I).target ⊆ (hf.domChart.extend I).target := by
     intro y hy
     rw [OpenPartialHomeomorph.extend_target] at hy ⊢
     exact ⟨hy.1.1, hy.2⟩
-  refine isImmersionAtOfComplement_halfSpace_of_affine_OCX s₀ hs₀ hs₀I φ
+  refine isImmersionAtOfComplement_halfSpace_of_affine s₀ hs₀ hs₀I φ
     (restr_mem_maximalAtlas (contDiffGroupoid ∞ I) hf.domChart_mem_maximalAtlas hsopen) hxφ β
     ?_ hf.equiv 0 ?_
   · intro y hy
@@ -71,7 +71,7 @@ theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED
     rw [hΦeq huΦ, hcancel, add_zero]
     exact hf.writtenInCharts (htarget hu)
 
-theorem isImmersion_localDiffeomorph_comp_toHalfSpace_OED
+theorem isImmersion_localDiffeomorph_comp_toHalfSpace
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
     {f : M → N₀} {g : N₀ → N} (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g) :
@@ -80,34 +80,34 @@ theorem isImmersion_localDiffeomorph_comp_toHalfSpace_OED
   let _ := hFg
   let _ := hFs
   exact IsImmersionOfComplement.isImmersion (F := F) (fun x =>
-    isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace_OED s₀ hs₀ hs₀I (hF x)
+    isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I (hF x)
       (hg (f x)))
 
-theorem isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace_OED
+theorem isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
     {f : M → N₀} {g : N₀ → N} (hf : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g)
     (hge : IsEmbedding g) :
     IsSmoothEmbedding I (𝓡∂ n) ∞ (g ∘ f) :=
-  ⟨isImmersion_localDiffeomorph_comp_toHalfSpace_OED s₀ hs₀ hs₀I hf.isImmersion hg,
+  ⟨isImmersion_localDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I hf.isImmersion hg,
     hge.comp hf.isEmbedding⟩
 
 end LocalDiffeomorph
 
 section DiskChart
 
-theorem diskChart_shift_ne_zero_OED :
+theorem diskChart_shift_ne_zero :
     ((EuclideanSpace.single 0 1 : ℝ¹), (0 : ℝ²)) ≠ 0 := by
   intro h
   have h1 := congrArg (fun v : ℝ¹ × ℝ² => v.1 0) h
   simp at h1
 
-theorem diskChart_shift_range_OED {v : ℝ¹ × ℝ²} :
+theorem diskChart_shift_range {v : ℝ¹ × ℝ²} :
     v + ((EuclideanSpace.single 0 1 : ℝ¹), (0 : ℝ²)) ∈ range ((𝓡 1).prod (𝓡∂ 2)) ↔
       v ∈ range ((𝓡 1).prod (𝓡∂ 2)) :=
-  prod_shift_range_OCX (fun _ => modelWithCornersSelf_shift_range_OCX _)
+  prod_shift_range (fun _ => modelWithCornersSelf_shift_range _)
 
-theorem isSmoothEmbedding_comp_diskChart_toHalfSpace_OED {n : ℕ} [NeZero n]
+theorem isSmoothEmbedding_comp_diskChart_toHalfSpace {n : ℕ} [NeZero n]
     {N₀ : Type*} [TopologicalSpace N₀] (cs : ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀)
     {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
     [IsManifold (𝓡∂ n) ∞ N] {ι : N₀ → N}
@@ -115,10 +115,10 @@ theorem isSmoothEmbedding_comp_diskChart_toHalfSpace_OED {n : ℕ} [NeZero n]
     (Φ : ℝ¹ × ClosedCell 2 → N₀)
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡∂ n) ∞ (ι ∘ Φ) :=
-  isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace_OED _ diskChart_shift_ne_zero_OED
-    (fun _ => diskChart_shift_range_OED) hΦ hι hιe
+  isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace _ diskChart_shift_ne_zero
+    (fun _ => diskChart_shift_range) hΦ hι hιe
 
-theorem isSmoothEmbedding_comp_diskChart_of_localDiffeomorph_OED {F' G₀ G₁ : Type*}
+theorem isSmoothEmbedding_comp_diskChart_of_localDiffeomorph {F' G₀ G₁ : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [TopologicalSpace G₀] [TopologicalSpace G₁]
     {J₀ : ModelWithCorners ℝ F' G₀} {J₁ : ModelWithCorners ℝ F' G₁} [J₀.Boundaryless]
     [J₁.Boundaryless] {N₀ : Type*} [TopologicalSpace N₀] (cs : ChartedSpace G₀ N₀)
@@ -135,9 +135,9 @@ section Production
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
-theorem isSmoothEmbedding_val_comp_diskChart_OED (W : CompactCarrier.{0})
+theorem isSmoothEmbedding_val_comp_diskChart (W : CompactCarrier.{0})
     (Φ : ℝ¹ × ClosedCell 2 → W.pieceInterior ⊤)
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡 3) ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) W.model ∞
@@ -146,9 +146,9 @@ theorem isSmoothEmbedding_val_comp_diskChart_OED (W : CompactCarrier.{0})
   cases W with
   | mk k C o =>
     cases k
-    · exact isSmoothEmbedding_comp_diskChart_of_localDiffeomorph_OED (interiorCharted_BDRY1 _)
+    · exact isSmoothEmbedding_comp_diskChart_of_localDiffeomorph (interiorCharted _)
         hloc IsEmbedding.subtypeVal Φ hΦ
-    · exact isSmoothEmbedding_comp_diskChart_toHalfSpace_OED (interiorCharted_BDRY1 _) hloc
+    · exact isSmoothEmbedding_comp_diskChart_toHalfSpace (interiorCharted _) hloc
         IsEmbedding.subtypeVal Φ hΦ
 
 end Production

@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def zeroDomains : ZeroDomains zeroW where
   count := 1
@@ -60,7 +60,7 @@ def emptyCusps (Q : ConnectedClosedOrientedManifold.{0} 3) :
 
 def zeroCusps := emptyCusps standardThreeSphere
 
-def zeroSlim : SlimPiecesV2 zeroW zeroDomains zeroCusps where
+def zeroSlim : SlimPieces zeroW zeroDomains zeroCusps where
   count := 0
   piece j := j.elim0
   model j := j.elim0
@@ -99,7 +99,7 @@ def slimZero : ZeroDomains slimW where
 
 def slimCusps := emptyCusps sphereTwoTimesCircleLift
 
-def slimPieces : SlimPiecesV2 slimW slimZero slimCusps where
+def slimPieces : SlimPieces slimW slimZero slimCusps where
   count := 1
   piece := Function.const (Fin 1) slimPiece
   model := Function.const (Fin 1) slimModel
@@ -232,7 +232,7 @@ def configurationZero : (b : Bool) → ZeroDomains (configurationW b)
 def configurationCusps (b : Bool) : CuspCores (configurationW b)
     (BoundaryTori.empty (configurationW b)) := emptyCusps (configurationQ b)
 
-def configurationSlim : (b : Bool) → SlimPiecesV2 (configurationW b)
+def configurationSlim : (b : Bool) → SlimPieces (configurationW b)
     (configurationZero b) (configurationCusps b)
   | false => zeroSlim
   | true => slimPieces
@@ -334,7 +334,7 @@ instance configurationEndsEmpty (b : Bool) : IsEmpty (configurationSlim b).End :
 instance configurationNewEndsEmpty (b : Bool) : IsEmpty (configurationSlim b).NewEnd :=
   ⟨fun e => isEmptyElim e.1⟩
 
-instance configurationSharedEmpty (b : Bool) : IsEmpty (ActualSharedFace (configurationSlim b)) :=
+instance configurationSharedEmpty (b : Bool) : IsEmpty (SharedFace (configurationSlim b)) :=
   ⟨fun e => isEmptyElim e.1⟩
 
 instance configurationResidualEmpty (b : Bool) :
@@ -350,10 +350,10 @@ instance configurationResidualEmpty (b : Bool) :
   · exact isEmptyElim e
 
 theorem configurationBoundaryM2 (b : Bool) : (configurationSlim b).boundaryM2 = ∅ := by
-  unfold SlimPiecesV2.boundaryM2
+  unfold SlimPieces.boundaryM2
   exact iUnion_of_empty _
 
-def configurationJunctions (b : Bool) : JunctionsV2 (configurationW b)
+def configurationJunctions (b : Bool) : Junctions (configurationW b)
     (BoundaryTori.empty (configurationW b)) (configurationZero b) (configurationCusps b)
     (configurationSlim b) (configurationEdgeBundle b) (configurationCircleBundle b) where
   cover := by
@@ -412,7 +412,7 @@ def configurationTubes (b : Bool) : LabelledCornerTubes (configurationJunctions 
   edge_side {e} := e.1.elim
   region_side {e} := e.1.elim
 
-def configurationRows (b : Bool) : FC39RowsV2 (configurationW b)
+def configurationRows (b : Bool) : Rows (configurationW b)
     (BoundaryTori.empty (configurationW b)) where
   zero := configurationZero b
   cusp := configurationCusps b
@@ -423,4 +423,4 @@ def configurationRows (b : Bool) : FC39RowsV2 (configurationW b)
   junctions := configurationJunctions b
   labelledTubes := configurationTubes b
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

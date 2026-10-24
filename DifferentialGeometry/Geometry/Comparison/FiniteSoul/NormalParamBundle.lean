@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Bundle.SmoothSubbundle.Range
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
+import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
 

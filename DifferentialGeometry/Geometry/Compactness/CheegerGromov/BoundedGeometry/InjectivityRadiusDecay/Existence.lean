@@ -375,7 +375,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         (Metric.ball (0 : E) s) := by
     intro z
     exact (hcontrol k Y.basepoint).2
-      ⟨z.1, Metric.ball_subset_ball hsCtrl.le z.2⟩
+      ⟨z.1, _root_.Metric.ball_subset_ball hsCtrl.le z.2⟩
   have hinjS :
       InjOn
         (intrinsicFramedExp (I := I) Y.metric hEnorm
@@ -395,7 +395,7 @@ def injectivityRadiusDecayOfBoundedGeometry
             2 * ‖v‖ ^ 2 := by
     intro z hz v
     apply (hcontrol k Y.basepoint).1 z
-    exact Metric.ball_subset_ball hsCtrl.le hz
+    exact _root_.Metric.ball_subset_ball hsCtrl.le hz
   let V0 : ENNReal :=
     riemannianVolumeMeasure (I := I) (M := Y.M)
       Y.metric
@@ -590,7 +590,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         (Metric.ball (0 : E) (5 * s)) := by
     intro z
     exact hlocalCtrl
-      ⟨z.1, Metric.ball_subset_ball hfiveCtrl.le z.2⟩
+      ⟨z.1, _root_.Metric.ball_subset_ball hfiveCtrl.le z.2⟩
   have htwoCtrl : 2 * s < rCtrl := by
     exact
       (mul_lt_mul_of_pos_right (by norm_num : (2 : Real) < 5) hs).trans

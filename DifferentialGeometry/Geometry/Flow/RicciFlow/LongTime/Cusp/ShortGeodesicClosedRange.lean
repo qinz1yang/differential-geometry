@@ -11,15 +11,15 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-instance hasInvarianceOfDomain_signedCollar_CPA2 :
+instance hasInvarianceOfDomain_signedCollar :
     DifferentialGeometry.Topology.HasInvarianceOfDomain
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) :=
-  hasInvarianceOfDomain_of_equiv_CPA2
+  hasInvarianceOfDomain_of_equiv
     (ContinuousLinearEquiv.ofFinrankEq (F := EuclideanSpace ℝ (Fin 3)) (by simp [Module.finrank_prod]))
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-theorem collar_interior_CPA2 (k : Fin T.count) {q : Topology.Torus × EuclideanHalfSpace 1}
+theorem collar_interior (k : Fin T.count) {q : Topology.Torus × EuclideanHalfSpace 1}
     (hq : q.2.val 0 < 1) (h0 : 0 < q.2.val 0) :
     T.core.model.IsInteriorPoint ((T.boundary.collar k) q) := by
   have hs : q ∈ (T.boundary.collar k).source := by rw [T.boundary.source_eq]; exact hq
@@ -27,43 +27,43 @@ theorem collar_interior_CPA2 (k : Fin T.count) {q : Topology.Torus × EuclideanH
     (T.boundary.collar k) hs
   exact (hloc.isInteriorPoint_iff (by simp)).mp ((isInteriorPoint_halfCollar_iff_CPA2 q).mpr h0)
 
-def thetaDom_CPA2 : TopologicalSpace.Opens (Topology.Torus × ℝ) :=
+def thetaDom : TopologicalSpace.Opens (Topology.Torus × ℝ) :=
   ⟨{y | -1 < y.2 ∧ y.2 < 1}, (isOpen_lt continuous_const continuous_snd).inter
     (isOpen_lt continuous_snd continuous_const)⟩
 
-def theta_CPA2 (k : Fin T.count) (y : Topology.Torus × ℝ) : H.Carrier :=
+def boundaryBicollarCoordinate (k : Fin T.count) (y : Topology.Torus × ℝ) : H.Carrier :=
   open Classical in
   if 0 ≤ y.2 then T.cuspMap k (y.1, halfSpaceOneLift y.2)
   else T.inclusion (T.boundary.collar k (y.1, halfSpaceOneLift (-y.2)))
 
-theorem theta_zero_CPA2 (k : Fin T.count) (x : Topology.Torus) :
-    theta_CPA2 T k (x, 0) = T.cuspMap k (x, halfZero) := by
+theorem theta_zero (k : Fin T.count) (x : Topology.Torus) :
+    boundaryBicollarCoordinate T k (x, 0) = T.cuspMap k (x, halfZero) := by
   classical
   have h : halfSpaceOneLift 0 = halfZero := by
     apply Subtype.ext; ext j; rw [Subsingleton.elim j 0]
     change max (0 : ℝ) 0 = 0
     exact max_self 0
-  simp [theta_CPA2, h]
+  simp [boundaryBicollarCoordinate, h]
 
-theorem theta_of_nonneg_CPA2 (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : 0 ≤ y.2) :
-    theta_CPA2 T k y = T.cuspMap k (y.1, halfSpaceOneLift y.2) := by
+theorem theta_of_nonneg (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : 0 ≤ y.2) :
+    boundaryBicollarCoordinate T k y = T.cuspMap k (y.1, halfSpaceOneLift y.2) := by
   classical
-  simp [theta_CPA2, hy]
+  simp [boundaryBicollarCoordinate, hy]
 
-theorem theta_of_neg_CPA2 (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : y.2 < 0) :
-    theta_CPA2 T k y = T.inclusion (T.boundary.collar k (y.1, halfSpaceOneLift (-y.2))) := by
+theorem theta_of_neg (k : Fin T.count) {y : Topology.Torus × ℝ} (hy : y.2 < 0) :
+    boundaryBicollarCoordinate T k y = T.inclusion (T.boundary.collar k (y.1, halfSpaceOneLift (-y.2))) := by
   classical
-  simp [theta_CPA2, not_le.mpr hy]
+  simp [boundaryBicollarCoordinate, not_le.mpr hy]
 
-theorem continuous_theta_CPA2 (k : Fin T.count) :
-    Continuous fun z : thetaDom_CPA2 => theta_CPA2 T k z.val := by
+theorem continuous_theta (k : Fin T.count) :
+    Continuous fun z : thetaDom => boundaryBicollarCoordinate T k z.val := by
   classical
-  have hpos : Continuous fun z : thetaDom_CPA2 =>
+  have hpos : Continuous fun z : thetaDom =>
       T.cuspMap k (z.val.1, halfSpaceOneLift z.val.2) :=
     (T.cuspEmbedding k).contMDiff.continuous.comp
       ((continuous_fst.comp continuous_subtype_val).prodMk
         (GraphManifold.continuous_shellLift.comp (continuous_snd.comp continuous_subtype_val)))
-  have hneg : Continuous fun z : thetaDom_CPA2 =>
+  have hneg : Continuous fun z : thetaDom =>
       T.inclusion (T.boundary.collar k (z.val.1, halfSpaceOneLift (-z.val.2))) := by
     refine T.inclusion.continuous.comp ?_
     have hc : ContinuousOn (T.boundary.collar k) (T.boundary.collar k).source :=
@@ -77,9 +77,9 @@ theorem continuous_theta_CPA2 (k : Fin T.count) :
     have h2 : -1 < z.val.2 := z.2.1
     change max (-z.val.2) 0 < 1
     exact max_lt (by linarith) one_pos
-  have h := Continuous.if_le (f := fun _ : thetaDom_CPA2 => (0 : ℝ)) (g := fun z => z.val.2)
-    (f' := fun z : thetaDom_CPA2 => T.cuspMap k (z.val.1, halfSpaceOneLift z.val.2))
-    (g' := fun z : thetaDom_CPA2 =>
+  have h := Continuous.if_le (f := fun _ : thetaDom => (0 : ℝ)) (g := fun z => z.val.2)
+    (f' := fun z : thetaDom => T.cuspMap k (z.val.1, halfSpaceOneLift z.val.2))
+    (g' := fun z : thetaDom =>
       T.inclusion (T.boundary.collar k (z.val.1, halfSpaceOneLift (-z.val.2))))
     hpos hneg continuous_const (continuous_snd.comp continuous_subtype_val) (fun z hz => by
       have h0 : z.val.2 = 0 := hz.symm
@@ -100,15 +100,14 @@ theorem continuous_theta_CPA2 (k : Fin T.count) :
   convert h using 2 with z
   classical
   by_cases hz : 0 ≤ z.val.2
-  · simp [theta_CPA2, hz]
-  · simp [theta_CPA2, hz]
+  · simp [boundaryBicollarCoordinate, hz]
+  · simp [boundaryBicollarCoordinate, hz]
 
-theorem lift_height_pos_CPA2 {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).val 0 := by
+theorem lift_height_pos {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).val 0 := by
   change 0 < max t 0
   exact lt_max_of_lt_left ht
 
-
-theorem inclusion_collar_not_mem_range_CPA2 (k i : Fin T.count) {u : EuclideanHalfSpace 1}
+theorem inclusion_collar_not_mem_range (k i : Fin T.count) {u : EuclideanHalfSpace 1}
     (hu1 : u.val 0 < 1) (hu0 : 0 < u.val 0) (x : Topology.Torus) :
     T.inclusion (T.boundary.collar k (x, u)) ∉ range (T.cuspMap i) := by
   rintro ⟨q, hq⟩
@@ -123,10 +122,10 @@ theorem inclusion_collar_not_mem_range_CPA2 (k i : Fin T.count) {u : EuclideanHa
   have hbd : T.core.model.IsBoundaryPoint (T.boundary.collar k (x, u)) := by
     rw [hc]; exact T.boundary.boundary_zero i x₀
   exact Set.disjoint_left.mp (T.core.model.disjoint_interior_boundary (M := T.core.Carrier))
-    (collar_interior_CPA2 T k hu1 hu0) hbd
+    (collar_interior T k hu1 hu0) hbd
 
-theorem injective_theta_CPA2 (k : Fin T.count) :
-    Injective fun z : thetaDom_CPA2 => theta_CPA2 T k z.val := by
+theorem injective_theta (k : Fin T.count) :
+    Injective fun z : thetaDom => boundaryBicollarCoordinate T k z.val := by
   classical
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
     intro t ht h1
@@ -137,7 +136,7 @@ theorem injective_theta_CPA2 (k : Fin T.count) :
   simp only at hz1 hz2 hz1' hz2' h
   apply Subtype.ext
   by_cases h0 : 0 ≤ y2 <;> by_cases h0' : 0 ≤ y2'
-  · rw [theta_of_nonneg_CPA2 T k (by exact h0), theta_of_nonneg_CPA2 T k (by exact h0')] at h
+  · rw [theta_of_nonneg T k (by exact h0), theta_of_nonneg T k (by exact h0')] at h
     have := (T.cuspEmbedding k).isEmbedding.injective h
     have e1 : y1 = y1' := congrArg Prod.fst this
     have e2 := congrArg (fun u : EuclideanHalfSpace 1 => u.val 0) (congrArg Prod.snd this)
@@ -145,14 +144,14 @@ theorem injective_theta_CPA2 (k : Fin T.count) :
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h0'] at e2
     exact Prod.ext e1 e2
   · exfalso
-    rw [theta_of_nonneg_CPA2 T k (by exact h0), theta_of_neg_CPA2 T k (by exact not_le.mp h0')] at h
-    exact inclusion_collar_not_mem_range_CPA2 T k k (hsrc (not_le.mp h0') hz1')
-      (lift_height_pos_CPA2 (by linarith [not_le.mp h0'])) y1' ⟨_, h⟩
+    rw [theta_of_nonneg T k (by exact h0), theta_of_neg T k (by exact not_le.mp h0')] at h
+    exact inclusion_collar_not_mem_range T k k (hsrc (not_le.mp h0') hz1')
+      (lift_height_pos (by linarith [not_le.mp h0'])) y1' ⟨_, h⟩
   · exfalso
-    rw [theta_of_neg_CPA2 T k (by exact not_le.mp h0), theta_of_nonneg_CPA2 T k (by exact h0')] at h
-    exact inclusion_collar_not_mem_range_CPA2 T k k (hsrc (not_le.mp h0) hz1)
-      (lift_height_pos_CPA2 (by linarith [not_le.mp h0])) y1 ⟨_, h.symm⟩
-  · rw [theta_of_neg_CPA2 T k (by exact not_le.mp h0), theta_of_neg_CPA2 T k (by exact not_le.mp h0')] at h
+    rw [theta_of_neg T k (by exact not_le.mp h0), theta_of_nonneg T k (by exact h0')] at h
+    exact inclusion_collar_not_mem_range T k k (hsrc (not_le.mp h0) hz1)
+      (lift_height_pos (by linarith [not_le.mp h0])) y1 ⟨_, h.symm⟩
+  · rw [theta_of_neg T k (by exact not_le.mp h0), theta_of_neg T k (by exact not_le.mp h0')] at h
     have hc := T.embedding.isEmbedding.injective h
     have hsa : (y1, halfSpaceOneLift (-y2)) ∈ (T.boundary.collar k).source := by
       rw [T.boundary.source_eq]; exact hsrc (not_le.mp h0) hz1
@@ -165,19 +164,19 @@ theorem injective_theta_CPA2 (k : Fin T.count) :
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [not_le.mp h0]), DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [not_le.mp h0'])] at e2
     exact Prod.ext e1 (by linarith)
 
-theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (x : Topology.Torus) :
+theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : Topology.Torus) :
     ∃ V ∈ 𝓝 (T.cuspMap k (x, halfZero)), Disjoint V (range (T.cuspMap i)) := by
   classical
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
     intro t ht h1
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)]; linarith
-  let z₀ : thetaDom_CPA2 := ⟨(x, 0), by constructor <;> norm_num⟩
+  let z₀ : thetaDom := ⟨(x, 0), by constructor <;> norm_num⟩
   have hz₀ : signedCollarModel.IsInteriorPoint z₀ := BoundarylessManifold.isInteriorPoint
-  have hnhds := image_interior_mem_nhds_CPA2 (N := H.Carrier) signedCollarModel
-    (by simp [Module.finrank_prod]) (e := fun z : thetaDom_CPA2 => theta_CPA2 T k z.val)
-    (continuous_theta_CPA2 T k) (injective_theta_CPA2 T k) hz₀
-  have hval : theta_CPA2 T k z₀.val = T.cuspMap k (x, halfZero) := theta_zero_CPA2 T k x
-  refine ⟨range fun z : thetaDom_CPA2 => theta_CPA2 T k z.val, ?_, ?_⟩
+  have hnhds := image_interior_mem_nhds (N := H.Carrier) signedCollarModel
+    (by simp [Module.finrank_prod]) (e := fun z : thetaDom => boundaryBicollarCoordinate T k z.val)
+    (continuous_theta T k) (injective_theta T k) hz₀
+  have hval : boundaryBicollarCoordinate T k z₀.val = T.cuspMap k (x, halfZero) := theta_zero T k x
+  refine ⟨range fun z : thetaDom => boundaryBicollarCoordinate T k z.val, ?_, ?_⟩
   · rw [← hval]
     exact Filter.mem_of_superset hnhds (image_subset_range _ _)
   · rw [Set.disjoint_left]
@@ -185,22 +184,22 @@ theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (
     obtain ⟨⟨y1, y2⟩, hz1, hz2⟩ := z
     by_cases h0 : 0 ≤ y2
     · have h := hq
-      change T.cuspMap i q = theta_CPA2 T k (y1, y2) at h
-      rw [theta_of_nonneg_CPA2 T k (by exact h0)] at h
+      change T.cuspMap i q = boundaryBicollarCoordinate T k (y1, y2) at h
+      rw [theta_of_nonneg T k (by exact h0)] at h
       exact Set.disjoint_left.mp (T.cusp_disjoint hik) ⟨q, h⟩ ⟨_, rfl⟩
     · have h := hq
-      change T.cuspMap i q = theta_CPA2 T k (y1, y2) at h
-      rw [theta_of_neg_CPA2 T k (by exact not_le.mp h0)] at h
-      exact inclusion_collar_not_mem_range_CPA2 T k i (hsrc (not_le.mp h0) hz1)
-        (lift_height_pos_CPA2 (by linarith [not_le.mp h0])) y1 ⟨q, h⟩
+      change T.cuspMap i q = boundaryBicollarCoordinate T k (y1, y2) at h
+      rw [theta_of_neg T k (by exact not_le.mp h0)] at h
+      exact inclusion_collar_not_mem_range T k i (hsrc (not_le.mp h0) hz1)
+        (lift_height_pos (by linarith [not_le.mp h0])) y1 ⟨q, h⟩
 
-theorem halfZero_of_height_zero'_CPA2 {u : EuclideanHalfSpace 1} (h : u.val 0 = 0) : u = halfZero := by
+theorem halfZero_of_height_zero' {u : EuclideanHalfSpace 1} (h : u.val 0 = 0) : u = halfZero := by
   apply Subtype.ext
   ext j
   rw [Subsingleton.elim j 0]
   exact h
 
-theorem inclusion_not_mem_range_of_interior_CPA2 (i : Fin T.count) {c : T.core.Carrier}
+theorem inclusion_not_mem_range_of_interior (i : Fin T.count) {c : T.core.Carrier}
     (hc : T.core.model.IsInteriorPoint c) : T.inclusion c ∉ range (T.cuspMap i) := by
   rintro ⟨q, hq⟩
   have hmem : T.inclusion c ∈ range T.inclusion ∩ range (T.cuspMap i) := ⟨⟨c, rfl⟩, ⟨q, hq⟩⟩
@@ -213,7 +212,7 @@ theorem inclusion_not_mem_range_of_interior_CPA2 (i : Fin T.count) {c : T.core.C
     rw [hcc]; exact T.boundary.boundary_zero i x₀
   exact Set.disjoint_left.mp (T.core.model.disjoint_interior_boundary (M := T.core.Carrier)) hc hbd
 
-theorem isClosed_range_cuspMap_CPA2 (i : Fin T.count) : IsClosed (range (T.cuspMap i)) := by
+theorem isClosed_range_cuspMap (i : Fin T.count) : IsClosed (range (T.cuspMap i)) := by
   classical
   refine isClosed_of_closure_subset fun p hp => ?_
   by_contra hpi
@@ -225,7 +224,7 @@ theorem isClosed_range_cuspMap_CPA2 (i : Fin T.count) : IsClosed (range (T.cuspM
           T.interior_image.mem_nhds ⟨c, hc, rfl⟩, ?_⟩
         rw [Set.disjoint_left]
         rintro _ ⟨c', hc', rfl⟩
-        exact inclusion_not_mem_range_of_interior_CPA2 T i hc'
+        exact inclusion_not_mem_range_of_interior T i hc'
       · have hbd : T.core.model.IsBoundaryPoint c :=
           (T.core.model.isInteriorPoint_or_isBoundaryPoint c).resolve_left hc
         have hb : c ∈ T.boundary.image := by
@@ -237,17 +236,17 @@ theorem isClosed_range_cuspMap_CPA2 (i : Fin T.count) : IsClosed (range (T.cuspM
           rintro rfl
           exact hpi ⟨(x, halfZero), hpk.symm⟩
         rw [hpk]
-        exact exists_nhds_disjoint_boundary_CPA2 T k i hki x
+        exact exists_nhds_disjoint_boundary T k i hki x
     · obtain ⟨k, q, rfl⟩ := mem_iUnion.mp hk
       have hki : i ≠ k := by
         rintro rfl
         exact hpi ⟨q, rfl⟩
       rcases q.2.2.eq_or_lt with h0 | hpos
       · have hq : q = (q.1, halfZero) :=
-          Prod.ext rfl (DifferentialGeometry.RicciFlow.LongTime.halfZero_of_height_zero'_CPA2 h0.symm)
+          Prod.ext rfl (DifferentialGeometry.RicciFlow.LongTime.halfZero_of_height_zero' h0.symm)
         rw [hq]
-        exact exists_nhds_disjoint_boundary_CPA2 T k i hki q.1
-      · refine ⟨cuspW_CPA2 T k, (isOpen_cuspW_CPA2 T k).mem_nhds ⟨q, hpos, rfl⟩, ?_⟩
+        exact exists_nhds_disjoint_boundary T k i hki q.1
+      · refine ⟨cuspW T k, (isOpen_cuspW T k).mem_nhds ⟨q, hpos, rfl⟩, ?_⟩
         rw [Set.disjoint_left]
         rintro _ ⟨q', -, rfl⟩ ⟨q'', hq''⟩
         exact Set.disjoint_left.mp (T.cusp_disjoint hki) ⟨q'', hq''⟩ ⟨q', rfl⟩

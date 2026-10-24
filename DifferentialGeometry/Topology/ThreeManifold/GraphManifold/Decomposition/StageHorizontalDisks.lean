@@ -11,14 +11,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-theorem edgeBundle74_disk_eq_JN74 (F : EdgeCutFacts74 A D)
+theorem edgeBundle74_disk_eq (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
@@ -44,7 +44,7 @@ theorem edgeBundle74_disk_eq_JN74 (F : EdgeCutFacts74 A D)
     exact Eq.mp (congrArg (fun t : ℝ => t ≤ A.edge.level)
       ((hH ⟨ψ y, hpy⟩).trans (congrArg H (ψ.symm_apply_apply y))).symm) h2
 
-theorem edgeBundle74_horizontalDisks_eq_JN74 (F : EdgeCutFacts74 A D)
+theorem edgeBundle74_horizontalDisks_eq (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
@@ -56,11 +56,11 @@ theorem edgeBundle74_horizontalDisks_eq_JN74 (F : EdgeCutFacts74 A D)
   constructor
   · rintro ⟨_, ⟨e, rfl⟩, hz⟩
     obtain ⟨y, ⟨h1, h2⟩, rfl⟩ := (Set.ext_iff.1
-      (edgeBundle74_disk_eq_JN74 D ψ q1 ιe H F hproj hinj hpar hH e.1) z).1 hz
+      (edgeBundle74_disk_eq D ψ q1 ιe H F hproj hinj hpar hH e.1) z).1 hz
     exact ⟨y, ⟨⟨e.1, e.2, h1⟩, h2⟩, rfl⟩
   · rintro ⟨y, ⟨⟨c, hc, h1⟩, h2⟩, rfl⟩
     exact mem_iUnion.mpr ⟨⟨c, hc⟩, (Set.ext_iff.1
-      (edgeBundle74_disk_eq_JN74 D ψ q1 ιe H F hproj hinj hpar hH c) _).2
+      (edgeBundle74_disk_eq D ψ q1 ιe H F hproj hinj hpar hH c) _).2
         ⟨y, ⟨h1, h2⟩, rfl⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

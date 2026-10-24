@@ -12,7 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
 
-theorem exists_ambient_homeo_of_smooth_family_CPD5 [T2Space P] [SigmaCompactSpace P]
+theorem exists_ambient_homeo_of_smooth_family [T2Space P] [SigmaCompactSpace P]
     {F : ℝ × N → P} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {a b : ℝ} (hab : a ≤ b)
     (hJab : Icc a b ⊆ J)
@@ -26,9 +26,9 @@ theorem exists_ambient_homeo_of_smooth_family_CPD5 [T2Space P] [SigmaCompactSpac
     (hfs : ∀ x ∈ K, fs x = ιs (F (s, x))) (hft : ∀ x ∈ K, ft x = ιt (F (t, x))) :
     ∃ Φ : Ys ≃ₜ Yt, ∀ x ∈ K, Φ (fs x) = ft x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
-    exists_ambient_isotopy_of_smooth_family_CPD5 hJ hU hK hKU hab hJab hF himm hinj
-  let ψ : P ≃ₜ P := isotopyHomeo_CPD5 Ψ hsm.continuous hself hcoc s t
-  obtain ⟨ψ', hψ', -⟩ := exists_homeo_extension_CPD5 hιs hCc ψ (fun x hx => hsupp s t x hx)
+    exists_ambient_isotopy_of_smooth_family hJ hU hK hKU hab hJab hF himm hinj
+  let ψ : P ≃ₜ P := isotopyHomeo Ψ hsm.continuous hself hcoc s t
+  obtain ⟨ψ', hψ', -⟩ := exists_homeo_extension hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun x hx => ?_⟩
   change e (ψ' (fs x)) = ft x
   rw [hfs x hx, hψ', he, hft x hx]

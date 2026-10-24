@@ -10,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition DifferentialGeometry.Topology.Manifold.OneManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,29 +37,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem edgeBase_components_FCW (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
+theorem edgeBase_components (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) :
     let _ := A.edgeChartedSpace1
     have _ := A.edge_isManifold1.1
-    ∀ {Cb : Set Ĉ.edgeBaseOpens_EFE}, IsCompact Cb →
+    ∀ {Cb : Set Ĉ.edgeBaseOpens}, IsCompact Cb →
     (∀ c ∈ frontier Cb,
-      ∃ U : TopologicalSpace.Opens Ĉ.edgeBaseOpens_EFE, c ∈ U ∧ ∃ φ : Ĉ.edgeBaseOpens_EFE → ℝ,
+      ∃ U : TopologicalSpace.Opens Ĉ.edgeBaseOpens, c ∈ U ∧ ∃ φ : Ĉ.edgeBaseOpens → ℝ,
         ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
           Cb ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'}) →
-    ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ ActualComponent Cb)
-      (a : Fin m → Icc (0 : ℝ) 1 → Ĉ.edgeBaseOpens_EFE)
-      (c : Fin l → Circle → Ĉ.edgeBaseOpens_EFE)
-      (ε : (Fin m × Bool) ≃ {x : Ĉ.edgeBaseOpens_EFE // x ∈ frontier Cb}),
+    ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ Component Cb)
+      (a : Fin m → Icc (0 : ℝ) 1 → Ĉ.edgeBaseOpens)
+      (c : Fin l → Circle → Ĉ.edgeBaseOpens)
+      (ε : (Fin m × Bool) ≃ {x : Ĉ.edgeBaseOpens // x ∈ frontier Cb}),
       (∀ i, Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ (a i)) ∧
       (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
       (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
       (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
       ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b) := by
   intro _ _ Cb hC hdom
-  exact finite_interval_circle_components_EIM hC hdom
+  exact finite_interval_circle_components hC hdom
 
 end Gaf02ChainE
 
@@ -68,53 +68,53 @@ namespace Gaf02ChainEJA
 section Assembly
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem fc37_components_FCW
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem components
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (C.toGaf02ChainE.cutM2_R74 K₃.carrier ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ})) :
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (C.toGaf02ChainE.cutM2 K₃.carrier ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
     let _ := A.edgeChartedSpace1
     have _ := A.edge_isManifold1.1
-    ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ ActualComponent
-        (C.edgeProj_EFE '' {x : C.edgeSource_EFE |
-        (x : X) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧ C.edgeHeight_EFE x ≤ 4 * Δ}))
-      (a : Fin m → Icc (0 : ℝ) 1 → C.edgeBaseOpens_EFE)
-      (c : Fin l → Circle → C.edgeBaseOpens_EFE)
-      (ε : (Fin m × Bool) ≃ {x : C.edgeBaseOpens_EFE // x ∈ frontier
-        (C.edgeProj_EFE '' {x : C.edgeSource_EFE |
-        (x : X) ∈ C.toGaf02ChainE.cutM2_R74 K₃.carrier ∧ C.edgeHeight_EFE x ≤ 4 * Δ})}),
+    ∃ (m l : ℕ) (e : (Fin m ⊕ Fin l) ≃ Component
+        (C.edgeProj '' {x : C.edgeSource |
+        (x : X) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧ C.edgeHeight x ≤ 4 * Δ}))
+      (a : Fin m → Icc (0 : ℝ) 1 → C.edgeBaseOpens)
+      (c : Fin l → Circle → C.edgeBaseOpens)
+      (ε : (Fin m × Bool) ≃ {x : C.edgeBaseOpens // x ∈ frontier
+        (C.edgeProj '' {x : C.edgeSource |
+        (x : X) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧ C.edgeHeight x ≤ 4 * Δ})}),
       (∀ i, Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ (a i)) ∧
       (∀ i, range (a i) = (e (Sum.inl i)).1) ∧
       (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j)) ∧
       (∀ j, range (c j) = (e (Sum.inr j)).1) ∧
       ∀ i b, (ε (i, b)).1 = a i (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.iccEnd b) := by
-  obtain ⟨hC, -, hdom⟩ := C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  obtain ⟨hC, -, hdom⟩ := C.edgeCompactDomain A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     K₃ D₃ hD hKs hKF hDreg hdD hcpt
-  exact C.toGaf02ChainE.edgeBase_components_FCW A hC hdom
+  exact C.toGaf02ChainE.edgeBase_components A hC hdom
 
 end Assembly
 

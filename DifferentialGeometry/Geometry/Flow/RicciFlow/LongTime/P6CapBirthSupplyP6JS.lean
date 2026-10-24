@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryParamCompatP6PC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ section Chain
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem qcan_le_radius_P6JS (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
+theorem qcan_le_radius (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
     (S.state m).prepared.qcan ≤ ((S.state m).radius ^ 2)⁻¹ := by
   have h1 := (S.state m).prepared.Qbirth_ge
   have h2 := (S.state m).prepared.Qall_eq
@@ -33,110 +35,110 @@ theorem qcan_le_radius_P6JS (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
     exact le_max_left _ _
   exact hq.trans (hQ.trans h3)
 
-theorem radius_antitone_P6JS (S : PreparedSpatialChain pBase C P g) :
+theorem radius_antitone (S : PreparedSpatialChain pBase C P g) :
     Antitone (fun m => (S.state m).radius) :=
   antitone_nat_of_succ_le fun n => (S.successor n).radius_le
 
-theorem invSq_radius_mono_P6JS (S : PreparedSpatialChain pBase C P g) {m M : ℕ} (h : m ≤ M) :
+theorem invSq_radius_mono (S : PreparedSpatialChain pBase C P g) {m M : ℕ} (h : m ≤ M) :
     ((S.state m).radius ^ 2)⁻¹ ≤ ((S.state M).radius ^ 2)⁻¹ :=
   inv_anti₀ (pow_pos (S.state M).radius_pos 2)
-    (pow_le_pow_left₀ (S.state M).radius_pos.le (radius_antitone_P6JS S h) 2)
+    (pow_le_pow_left₀ (S.state M).radius_pos.le (radius_antitone S h) 2)
 
-theorem qcan_le_qcanSup_P6JS (S : PreparedSpatialChain pBase C P g) {v : ℝ} {m : ℕ}
-    (hm : m ≤ ⌈v⌉₊) : (S.state m).prepared.qcan ≤ qcanSup_P6WR S v :=
+theorem qcan_le_qcanSup (S : PreparedSpatialChain pBase C P g) {v : ℝ} {m : ℕ}
+    (hm : m ≤ ⌈v⌉₊) : (S.state m).prepared.qcan ≤ qcanSup S v :=
   Finset.le_sup' (fun m => (S.state m).prepared.qcan)
     (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))
 
-theorem qcanSup_le_radius_P6JS (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
-    qcanSup_P6WR S v ≤ ((S.state ⌈v⌉₊).radius ^ 2)⁻¹ := by
-  unfold qcanSup_P6WR
+theorem qcanSup_le_radius (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+    qcanSup S v ≤ ((S.state ⌈v⌉₊).radius ^ 2)⁻¹ := by
+  unfold qcanSup
   refine Finset.sup'_le _ _ fun m hm => ?_
   have hmN : m ≤ ⌈v⌉₊ := Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
-  exact (qcan_le_radius_P6JS S m).trans (invSq_radius_mono_P6JS S hmN)
+  exact (qcan_le_radius S m).trans (invSq_radius_mono S hmN)
 
-theorem qcanSup_natCast_le_radius_P6JS (S : PreparedSpatialChain pBase C P g) (N : ℕ) :
-    qcanSup_P6WR S (N : ℝ) ≤ ((S.state N).radius ^ 2)⁻¹ := by
-  have h := qcanSup_le_radius_P6JS S (N : ℝ)
+theorem qcanSup_natCast_le_radius (S : PreparedSpatialChain pBase C P g) (N : ℕ) :
+    qcanSup S (N : ℝ) ≤ ((S.state N).radius ^ 2)⁻¹ := by
+  have h := qcanSup_le_radius S (N : ℝ)
   rwa [Nat.ceil_natCast] at h
 
-theorem qcanSup_natCast_le_of_le_ceil_P6JS (S : PreparedSpatialChain pBase C P g) {N : ℕ} {v : ℝ}
-    (h : N ≤ ⌈v⌉₊) : qcanSup_P6WR S (N : ℝ) ≤ qcanSup_P6WR S v := by
-  unfold qcanSup_P6WR
+theorem qcanSup_natCast_le_of_le_ceil (S : PreparedSpatialChain pBase C P g) {N : ℕ} {v : ℝ}
+    (h : N ≤ ⌈v⌉₊) : qcanSup S (N : ℝ) ≤ qcanSup S v := by
+  unfold qcanSup
   refine Finset.sup'_le _ _ fun m hm => ?_
   have hmN : m ≤ N := by
     have h' := Finset.mem_range.mp hm
     rw [Nat.ceil_natCast] at h'
     omega
-  exact qcan_le_qcanSup_P6JS S (hmN.trans h)
+  exact qcan_le_qcanSup S (hmN.trans h)
 
 end Chain
 
-theorem exists_three_pow_gt_P6JS (v : ℝ) : ∃ m : ℕ, v < (3 : ℝ) ^ m :=
+theorem exists_three_pow_gt (v : ℝ) : ∃ m : ℕ, v < (3 : ℝ) ^ m :=
   ⟨⌈v⌉₊, (Nat.le_ceil v).trans_lt (nat_lt_three_pow _)⟩
 
-def bandIdx_P6JS (v : ℝ) : ℕ :=
-  Nat.find (exists_three_pow_gt_P6JS v)
+def bandIdx (v : ℝ) : ℕ :=
+  Nat.find (exists_three_pow_gt v)
 
-theorem bandIdx_spec_P6JS (v : ℝ) : v < (3 : ℝ) ^ bandIdx_P6JS v :=
-  Nat.find_spec (exists_three_pow_gt_P6JS v)
+theorem bandIdx_spec (v : ℝ) : v < (3 : ℝ) ^ bandIdx v :=
+  Nat.find_spec (exists_three_pow_gt v)
 
-theorem bandIdx_min_P6JS {v : ℝ} {m : ℕ} (h : v < (3 : ℝ) ^ m) : bandIdx_P6JS v ≤ m :=
-  Nat.find_min' (exists_three_pow_gt_P6JS v) h
+theorem bandIdx_min {v : ℝ} {m : ℕ} (h : v < (3 : ℝ) ^ m) : bandIdx v ≤ m :=
+  Nat.find_min' (exists_three_pow_gt v) h
 
-theorem le_of_lt_bandIdx_P6JS {v : ℝ} {k : ℕ} (hk : k < bandIdx_P6JS v) : (3 : ℝ) ^ k ≤ v :=
-  not_lt.mp (Nat.find_min (exists_three_pow_gt_P6JS v) hk)
+theorem le_of_lt_bandIdx {v : ℝ} {k : ℕ} (hk : k < bandIdx v) : (3 : ℝ) ^ k ≤ v :=
+  not_lt.mp (Nat.find_min (exists_three_pow_gt v) hk)
 
-theorem horizon_le_of_bandIdx_P6JS {v : ℝ} (hv : 0 ≤ v) :
-    preparedSpatialHorizon (bandIdx_P6JS v) ≤ v := by
-  rcases h : bandIdx_P6JS v with _ | k
+theorem horizon_le_of_bandIdx {v : ℝ} (hv : 0 ≤ v) :
+    preparedSpatialHorizon (bandIdx v) ≤ v := by
+  rcases h : bandIdx v with _ | k
   · exact hv
   · change (3 : ℝ) ^ k ≤ v
-    exact le_of_lt_bandIdx_P6JS (by omega)
+    exact le_of_lt_bandIdx (by omega)
 
-theorem bandIdx_mono_P6JS {v w : ℝ} (h : v ≤ w) : bandIdx_P6JS v ≤ bandIdx_P6JS w :=
-  bandIdx_min_P6JS (h.trans_lt (bandIdx_spec_P6JS w))
+theorem bandIdx_mono {v w : ℝ} (h : v ≤ w) : bandIdx v ≤ bandIdx w :=
+  bandIdx_min (h.trans_lt (bandIdx_spec w))
 
-theorem bandIdx_le_ceil_P6JS (v : ℝ) : bandIdx_P6JS v ≤ ⌈v⌉₊ :=
-  bandIdx_min_P6JS ((Nat.le_ceil v).trans_lt (nat_lt_three_pow _))
+theorem bandIdx_le_ceil (v : ℝ) : bandIdx v ≤ ⌈v⌉₊ :=
+  bandIdx_min ((Nat.le_ceil v).trans_lt (nat_lt_three_pow _))
 
 section Band
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-def qcanBand_P6JS (S : PreparedSpatialChain pBase C P g) (v : ℝ) : ℝ :=
-  qcanSup_P6WR S (bandIdx_P6JS v : ℝ)
+def qcanBand (S : PreparedSpatialChain pBase C P g) (v : ℝ) : ℝ :=
+  qcanSup S (bandIdx v : ℝ)
 
-theorem hQ_qcanBand_P6JS (S : PreparedSpatialChain pBase C P g) (v : ℝ) (hv : 0 ≤ v) :
+theorem hQ_qcanBand (S : PreparedSpatialChain pBase C P g) (v : ℝ) (hv : 0 ≤ v) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
-      (S.state m).prepared.qcan ≤ qcanBand_P6JS S v :=
-  ⟨bandIdx_P6JS v, horizon_le_of_bandIdx_P6JS hv, bandIdx_spec_P6JS v,
-    qcan_le_qcanSup_P6JS S (Nat.ceil_natCast _).ge⟩
+      (S.state m).prepared.qcan ≤ qcanBand S v :=
+  ⟨bandIdx v, horizon_le_of_bandIdx hv, bandIdx_spec v,
+    qcan_le_qcanSup S (Nat.ceil_natCast _).ge⟩
 
-theorem qcanBand_mono_P6JS (S : PreparedSpatialChain pBase C P g) {v w : ℝ} (h : v ≤ w) :
-    qcanBand_P6JS S v ≤ qcanBand_P6JS S w :=
-  qcanSup_mono_P6WR S (Nat.cast_le.mpr (bandIdx_mono_P6JS h))
+theorem qcanBand_mono (S : PreparedSpatialChain pBase C P g) {v w : ℝ} (h : v ≤ w) :
+    qcanBand S v ≤ qcanBand S w :=
+  qcanSup_mono S (Nat.cast_le.mpr (bandIdx_mono h))
 
-theorem qcanBand_le_qcanSup_P6JS (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
-    qcanBand_P6JS S v ≤ qcanSup_P6WR S v :=
-  qcanSup_natCast_le_of_le_ceil_P6JS S (bandIdx_le_ceil_P6JS v)
+theorem qcanBand_le_qcanSup (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+    qcanBand S v ≤ qcanSup S v :=
+  qcanSup_natCast_le_of_le_ceil S (bandIdx_le_ceil v)
 
-theorem qcanBand_le_radius_P6JS (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
-    qcanBand_P6JS S v ≤ ((S.state (bandIdx_P6JS v)).radius ^ 2)⁻¹ :=
-  qcanSup_natCast_le_radius_P6JS S (bandIdx_P6JS v)
+theorem qcanBand_le_radius (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+    qcanBand S v ≤ ((S.state (bandIdx v)).radius ^ 2)⁻¹ :=
+  qcanSup_natCast_le_radius S (bandIdx v)
 
-theorem qcanBand_timeLast_le_P6JS (S : PreparedSpatialChain pBase C P g)
+theorem qcanBand_timeLast_le (S : PreparedSpatialChain pBase C P g)
     (H : RetainedCoreHistory.{u}) :
-    qcanBand_P6JS S (H.time (Fin.last H.eventCount)) ≤ qcanBand_P6JS S H.horizon :=
-  qcanBand_mono_P6JS S H.time_le_horizon
+    qcanBand S (H.time (Fin.last H.eventCount)) ≤ qcanBand S H.horizon :=
+  qcanBand_mono S H.time_le_horizon
 
-theorem qcanBand_le_qcanSup_timeLast_P6JS (S : PreparedSpatialChain pBase C P g)
+theorem qcanBand_le_qcanSup_timeLast (S : PreparedSpatialChain pBase C P g)
     (H : RetainedCoreHistory.{u})
-    (h : bandIdx_P6JS H.horizon ≤ ⌈H.time (Fin.last H.eventCount)⌉₊) :
-    qcanBand_P6JS S H.horizon ≤ qcanSup_P6WR S (H.time (Fin.last H.eventCount)) :=
-  qcanSup_natCast_le_of_le_ceil_P6JS S h
+    (h : bandIdx H.horizon ≤ ⌈H.time (Fin.last H.eventCount)⌉₊) :
+    qcanBand S H.horizon ≤ qcanSup S (H.time (Fin.last H.eventCount)) :=
+  qcanSup_natCast_le_of_le_ceil S h
 
-theorem eventSlabsDerivative_qcanBand_P6JS (S : PreparedSpatialChain pBase C P g)
+theorem eventSlabsDerivative_qcanBand (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
@@ -145,16 +147,16 @@ theorem eventSlabsDerivative_qcanBand_P6JS (S : PreparedSpatialChain pBase C P g
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) :
     (F.tower.history n).EventSlabsDerivative C.Ctime
-      (qcanBand_P6JS S (F.tower.history n).horizon) (Fin.last (F.tower.history n).eventCount) := by
-  have h := timeDerivativeSupply_of_astra_threshold_C12X S εcut Dcut mcut W hshift hoffset F
-    hTower (qcanBand_P6JS S) (hQ_qcanBand_P6JS S)
+      (qcanBand S (F.tower.history n).horizon) (Fin.last (F.tower.history n).eventCount) := by
+  have h := timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F
+    hTower (qcanBand S) (hQ_qcanBand S)
   intro j _ y t ht hR
   have htH : t ≤ (F.tower.history n).horizon :=
     ht.2.le.trans (((F.tower.history n).time_strictMono.monotone (Fin.le_last _)).trans
       (F.tower.history n).time_le_horizon)
-  exact h.1 n j y t ht ((qcanBand_mono_P6JS S htH).trans_lt hR)
+  exact h.1 n j y t ht ((qcanBand_mono S htH).trans_lt hR)
 
-theorem eventSlabsDerivative_qcanBandLast_P6JS (S : PreparedSpatialChain pBase C P g)
+theorem eventSlabsDerivative_qcanBandLast (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
@@ -163,30 +165,30 @@ theorem eventSlabsDerivative_qcanBandLast_P6JS (S : PreparedSpatialChain pBase C
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) :
     (F.tower.history n).EventSlabsDerivative C.Ctime
-      (qcanBand_P6JS S ((F.tower.history n).time (Fin.last (F.tower.history n).eventCount)))
+      (qcanBand S ((F.tower.history n).time (Fin.last (F.tower.history n).eventCount)))
       (Fin.last (F.tower.history n).eventCount) := by
-  have h := timeDerivativeSupply_of_astra_threshold_C12X S εcut Dcut mcut W hshift hoffset F
-    hTower (qcanBand_P6JS S) (hQ_qcanBand_P6JS S)
+  have h := timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F
+    hTower (qcanBand S) (hQ_qcanBand S)
   intro j _ y t ht hR
   have htL : t ≤ (F.tower.history n).time (Fin.last (F.tower.history n).eventCount) :=
     ht.2.le.trans ((F.tower.history n).time_strictMono.monotone (Fin.le_last _))
-  exact h.1 n j y t ht ((qcanBand_mono_P6JS S htL).trans_lt hR)
+  exact h.1 n j y t ht ((qcanBand_mono S htL).trans_lt hR)
 
-theorem exists_activation_ge_P6JS (v : ℝ) : ∃ j : ℕ, v ≤ (5 / 6 : ℝ) * 3 ^ j :=
-  ⟨⌈v⌉₊, (Nat.le_ceil v).trans (nat_le_activation_P6PC _)⟩
+theorem exists_activation_ge (v : ℝ) : ∃ j : ℕ, v ≤ (5 / 6 : ℝ) * 3 ^ j :=
+  ⟨⌈v⌉₊, (Nat.le_ceil v).trans (nat_le_activation _)⟩
 
-theorem neckRadius_diagonal_le_band_P6JS (S : PreparedSpatialChain pBase C P g) {v : ℝ}
+theorem neckRadius_diagonal_le_band (S : PreparedSpatialChain pBase C P g) {v : ℝ}
     (hv : 0 ≤ v) :
     (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius v ≤
-      (S.state (bandIdx_P6JS v)).radius := by
-  have hright := Nat.find_spec (exists_activation_ge_P6JS v)
-  have hleft : ∀ i < Nat.find (exists_activation_ge_P6JS v), (5 / 6 : ℝ) * 3 ^ i < v :=
-    fun i hi => not_le.mp (Nat.find_min (exists_activation_ge_P6JS v) hi)
-  rw [neckRadius_diagonal_eq_band_P6PC S _ hv hright hleft]
-  refine radius_antitone_P6JS S ?_
+      (S.state (bandIdx v)).radius := by
+  have hright := Nat.find_spec (exists_activation_ge v)
+  have hleft : ∀ i < Nat.find (exists_activation_ge v), (5 / 6 : ℝ) * 3 ^ i < v :=
+    fun i hi => not_le.mp (Nat.find_min (exists_activation_ge v) hi)
+  rw [neckRadius_diagonal_eq_band S _ hv hright hleft]
+  refine radius_antitone S ?_
   by_contra hlt
-  have h1 := le_of_lt_bandIdx_P6JS (not_le.mp hlt)
-  have h3 : (0 : ℝ) < 3 ^ Nat.find (exists_activation_ge_P6JS v) := by positivity
+  have h1 := le_of_lt_bandIdx (not_le.mp hlt)
+  have h3 : (0 : ℝ) < 3 ^ Nat.find (exists_activation_ge v) := by positivity
   linarith
 
 end Band
@@ -197,15 +199,15 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem scale_gt_of_params_P6JS {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem scale_gt_of_params {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H.toHistory i p)
     (hΛ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.toHistory.event i).RetainedBoundaryIndex) :
     (2 * (p.delta (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ)) ^ 2)⁻¹ <
       (R.static b).neck.scale :=
-  RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta_P6M3 R hΛ le_rfl le_rfl le_rfl b
+  RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta R hΛ le_rfl le_rfl le_rfl b
 
-theorem birth_arith_P6JS {Q r δ ρ Cb s : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hρ : 0 < ρ)
+theorem birth_arith {Q r δ ρ Cb s : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hρ : 0 < ρ)
     (hQ : Q ≤ (r ^ 2)⁻¹) (hδρ : δ * ρ ≤ r) (hCb : 2 * δ ^ 2 ≤ Cb)
     (hs : (2 * (δ ^ 2 * ρ) ^ 2)⁻¹ < s) : Q ≤ Cb * s := by
   have hpos : 0 < 2 * (δ ^ 2 * ρ) ^ 2 := by positivity
@@ -229,65 +231,65 @@ theorem birth_arith_P6JS {Q r δ ρ Cb s : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hρ
   rw [one_div] at hmain
   exact hQ.trans hmain
 
-def CapBirthSupply_P6JS (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
+def CapBirthSupply (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
     (p : ℕ → CutoffParameters) (ρt Cb : ℕ → ℝ) : Prop :=
   ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
     (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 ∧
       2 * (p n).delta ((Ho n).time i.succ) ^ 2 ≤ Cb n ∧
       (p n).delta ((Ho n).time i.succ) * (p n).neckRadius ((Ho n).time i.succ) ≤ ρt n
 
-theorem capBirthBudget_of_supply_P6JS {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
+theorem capBirthBudget_of_supply {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Qs Cb ρt : ℕ → ℝ} (hρt : ∀ n, 0 < ρt n) (hQ : ∀ n, Qs n ≤ (ρt n ^ 2)⁻¹)
-    (hsup : CapBirthSupply_P6JS Ho thr p ρt Cb) :
-    CapBirthBudget_P6J7 Ho thr p recordsK Qs Cb := by
+    (hsup : CapBirthSupply Ho thr p ρt Cb) :
+    CapBirthBudget Ho thr p recordsK Qs Cb := by
   intro n i hi b
   obtain ⟨hΛ, hCb, hδρ⟩ := hsup n i hi
   have ht : 0 ≤ (Ho n).time i.succ := (Ho n).toHistory.time_nonneg i.succ
-  exact birth_arith_P6JS (hρt n) ((p n).delta_pos _ ht) ((p n).neckRadius_pos _ ht) (hQ n) hδρ hCb
-    (scale_gt_of_params_P6JS (recordsK n i hi) hΛ b)
+  exact birth_arith (hρt n) ((p n).delta_pos _ ht) ((p n).neckRadius_pos _ ht) (hQ n) hδρ hCb
+    (scale_gt_of_params (recordsK n i hi) hΛ b)
 
 section Instances
 
 variable {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem capBirthBudget_horizon_of_supply_P6JS (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
+theorem capBirthBudget_horizon_of_supply (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
-    (hsup : CapBirthSupply_P6JS Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb) :
-    CapBirthBudget_P6J7 Ho thr p recordsK
-      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon) Cb :=
-  capBirthBudget_of_supply_P6JS (fun _ => (S.state _).radius_pos)
-    (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_le_radius_P6JS S (Ho n).horizon) hsup
+    (hsup : CapBirthSupply Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb) :
+    CapBirthBudget Ho thr p recordsK
+      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon) Cb :=
+  capBirthBudget_of_supply (fun _ => (S.state _).radius_pos)
+    (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_le_radius S (Ho n).horizon) hsup
 
-theorem capBirthBudget_band_of_supply_P6JS (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
+theorem capBirthBudget_band_of_supply (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
-    (hsup : CapBirthSupply_P6JS Ho thr p
-      (fun n => (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx_P6JS (Ho n).horizon)).radius) Cb) :
-    CapBirthBudget_P6J7 Ho thr p recordsK
-      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanBand_P6JS S (Ho n).horizon) Cb :=
-  capBirthBudget_of_supply_P6JS (fun _ => (S.state _).radius_pos)
-    (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanBand_le_radius_P6JS S (Ho n).horizon) hsup
+    (hsup : CapBirthSupply Ho thr p
+      (fun n => (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius) Cb) :
+    CapBirthBudget Ho thr p recordsK
+      (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanBand S (Ho n).horizon) Cb :=
+  capBirthBudget_of_supply (fun _ => (S.state _).radius_pos)
+    (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanBand_le_radius S (Ho n).horizon) hsup
 
-theorem capBirthSupply_band_of_paramCompat_P6JS
+theorem capBirthSupply_band_of_paramCompat
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters} {Cb : ℕ → ℝ}
-    {θ : ℝ} (hpc : ∀ n, SurgeryParamCompat_P6PC (p n) θ)
+    {θ : ℝ} (hpc : ∀ n, SurgeryParamCompat (p n) θ)
     (hlink : ∀ n, (p n).neckRadius (Ho n).horizon ≤
-      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx_P6JS (Ho n).horizon)).radius)
+      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius)
     (hwin : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       (Ho n).horizon ≤ θ * (Ho n).time i.succ)
     (hlate : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 ∧
         2 * (p n).delta ((Ho n).time i.succ) ^ 2 ≤ Cb n) :
-    CapBirthSupply_P6JS Ho thr p
-      (fun n => (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx_P6JS (Ho n).horizon)).radius) Cb := by
+    CapBirthSupply Ho thr p
+      (fun n => (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius) Cb := by
   intro n i hi
   obtain ⟨hΛ, hCb⟩ := hlate n i hi
   refine ⟨hΛ, hCb, ?_⟩
@@ -296,16 +298,16 @@ theorem capBirthSupply_band_of_paramCompat_P6JS
     ((Ho n).time_strictMono.monotone (Fin.le_last _)).trans (Ho n).time_le_horizon
   exact ((hpc n).2 _ _ ht hτh (hwin n i hi)).trans (hlink n)
 
-theorem link_diagonal_P6JS (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
+theorem link_diagonal (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     (Ho : ℕ → RetainedCoreHistory.{u}) (n : ℕ) :
     (CutoffParameters.diagonal (fun k => (S.observation k).parameters)).neckRadius (Ho n).horizon ≤
-      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx_P6JS (Ho n).horizon)).radius :=
-  DifferentialGeometry.RicciFlow.LongTime.neckRadius_diagonal_le_band_P6JS S
+      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius :=
+  DifferentialGeometry.RicciFlow.LongTime.neckRadius_diagonal_le_band S
     (((Ho n).toHistory.time_nonneg _).trans (Ho n).time_le_horizon)
 
 end Instances
 
-theorem exists_lateDelta_P6JS (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+theorem exists_lateDelta (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) (n : ℕ) :
     ∃ T : ℝ, ∀ t : ℝ, T ≤ t →
       q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb n := by
@@ -325,16 +327,16 @@ theorem exists_lateDelta_P6JS (q : CutoffParameters) (hδq : Tendsto q.delta atT
     nlinarith
   · nlinarith
 
-def lateDeltaThr_P6JS (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+def lateDeltaThr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) (n : ℕ) : ℝ :=
-  Classical.choose (exists_lateDelta_P6JS q hδq hCb n)
+  Classical.choose (exists_lateDelta q hδq hCb n)
 
-theorem lateDelta_of_thr_P6JS (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
-    {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) {n : ℕ} {t : ℝ} (ht : lateDeltaThr_P6JS q hδq hCb n ≤ t) :
+theorem lateDelta_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+    {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) {n : ℕ} {t : ℝ} (ht : lateDeltaThr q hδq hCb n ≤ t) :
     q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb n :=
-  Classical.choose_spec (exists_lateDelta_P6JS q hδq hCb n) t ht
+  Classical.choose_spec (exists_lateDelta q hδq hCb n) t ht
 
-theorem exists_farRadius_violates_P6JS {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
+theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
     (hr : 0 < rprev) :
     ∃ r : ℝ, 0 < r ∧ r ≤ rprev ∧ ∀ Q : ℝ, (r ^ 2)⁻¹ ≤ Q → ¬ Q ≤ Cb * s := by
   set r := min rprev (1 / (Cb * s + 1)) with hrdef
@@ -351,17 +353,17 @@ theorem exists_farRadius_violates_P6JS {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 
       _ = (Cb * s + 1)⁻¹ := one_div _
   linarith
 
-theorem two_step_core_P6JS {δ ρ₀ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hρ : 0 < ρ₀) :
+theorem two_step_core {δ ρ₀ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hρ : 0 < ρ₀) :
     ∃ ρ₁ ρ₂ : ℝ, 0 < ρ₂ ∧ ρ₂ ≤ ρ₁ ∧ ρ₁ ≤ ρ₀ ∧ δ * ρ₀ ≤ ρ₁ ∧ δ * ρ₁ ≤ ρ₂ ∧ ρ₂ < δ * ρ₀ := by
   have h := mul_pos hδ0 hρ
   refine ⟨δ * ρ₀, δ * (δ * ρ₀), mul_pos hδ0 h, ?_, ?_, le_rfl, le_rfl, ?_⟩ <;> nlinarith
 
-theorem sub_sq_div_le_sub_div_P6JS {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
+theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
     σ - L ^ 2 / R ≤ σ - L / R := by
   have h : L / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right (by nlinarith) hR.le
   linarith
 
-theorem window_le_three_of_normalized_P6JS {h Tno c Tn σ L R τ : ℝ} (hc : 0 < c)
+theorem window_le_three_of_normalized {h Tno c Tn σ L R τ : ℝ} (hc : 0 < c)
     (hcT : c * Tn = Tno) (h2c : 2 * c < Tno) (hT1 : 1 ≤ Tno) (hσ : Tn - 1 / 2 ≤ σ - L / R)
     (hh : h ≤ Tno + 1) (hτ : c * (σ - L / R) ≤ τ) : h ≤ 3 * τ := by
   have h1 : c * (Tn - 1 / 2) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left hσ hc.le
@@ -370,37 +372,37 @@ theorem window_le_three_of_normalized_P6JS {h Tno c Tn σ L R τ : ℝ} (hc : 0 
     ring
   linarith
 
-theorem hbirth_horizon_of_supply_P6JS {pBase : CutoffParameters}
+theorem hbirth_horizon_of_supply {pBase : CutoffParameters}
     {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
-    (hsup : CapBirthSupply_P6JS Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb)
+    (hsup : CapBirthSupply Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
-    ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanSup_P6WR S (Ho n).horizon) 1 ≤
+    ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon) 1 ≤
       Cb n * ((recordsK n i hi).static b).neck.scale :=
-  hbirth_of_records_P6J7 (capBirthBudget_horizon_of_supply_P6JS S hsup) hJ7b
+  hbirth_of_records (capBirthBudget_horizon_of_supply S hsup) hJ7b
 
-theorem hbirth_band_of_supply_P6JS {pBase : CutoffParameters}
+theorem hbirth_band_of_supply {pBase : CutoffParameters}
     {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
     {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ} {θ : ℝ}
-    (hpc : ∀ n, SurgeryParamCompat_P6PC (p n) θ)
+    (hpc : ∀ n, SurgeryParamCompat (p n) θ)
     (hlink : ∀ n, (p n).neckRadius (Ho n).horizon ≤
-      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx_P6JS (Ho n).horizon)).radius)
+      (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius)
     (hwin : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       (Ho n).horizon ≤ θ * (Ho n).time i.succ)
     (hlate : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
       (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 ∧
         2 * (p n).delta ((Ho n).time i.succ) ^ 2 ≤ Cb n)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
-    ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanBand_P6JS S (Ho n).horizon) 1 ≤
+    ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanBand S (Ho n).horizon) 1 ≤
       Cb n * ((recordsK n i hi).static b).neck.scale :=
-  hbirth_of_records_P6J7
-    (capBirthBudget_band_of_supply_P6JS S
-      (capBirthSupply_band_of_paramCompat_P6JS S hpc hlink hwin hlate)) hJ7b
+  hbirth_of_records
+    (capBirthBudget_band_of_supply S
+      (capBirthSupply_band_of_paramCompat S hpc hlink hwin hlate)) hJ7b
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

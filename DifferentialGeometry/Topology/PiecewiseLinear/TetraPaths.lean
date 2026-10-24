@@ -14,21 +14,21 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
-theorem Section34CutFrame.exists_vertexIndex_path
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {u v : Ea} (huv : u ≠ v)
+theorem CutFrame.exists_vertexIndex_path
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) {u v : Ea} (huv : u ≠ v)
     (huvK : ({u, v} : Finset Ea) ∈ 𝒦.complex.faces) :
-    ∃ (n : ℕ) (w : ℕ → Section34VertexIndex 𝒦 𝒦')
-      (e : ℕ → Section34EdgeIndex 𝒦 𝒦'),
+    ∃ (n : ℕ) (w : ℕ → VertexIndex 𝒦 𝒦')
+      (e : ℕ → EdgeIndex 𝒦 𝒦'),
       0 < n ∧ (w 0).1 = {u} ∧ (w n).1 = {v} ∧
       (∀ i ≤ n, ∃ p ∈ segment ℝ u v, (w i).1 = {p} ∧ (0 < i → i < n → p ≠ u ∧ p ≠ v)) ∧
       (∀ i < n, (e i).1 = (w i).1 ∪ (w (i + 1)).1) ∧
       (∀ i ≤ n, ∀ j ≤ n, w i = w j → i = j) ∧
-      (∀ w' : Section34VertexIndex 𝒦 𝒦', (∃ p ∈ segment ℝ u v, w'.1 = {p}) →
+      (∀ w' : VertexIndex 𝒦 𝒦', (∃ p ∈ segment ℝ u v, w'.1 = {p}) →
         ∃ i ≤ n, w' = w i) ∧
-      ∀ i ≤ n, ∀ j ≤ n, i + 1 < j → ∀ e' : Section34EdgeIndex 𝒦 𝒦',
+      ∀ i ≤ n, ∀ j ≤ n, i + 1 < j → ∀ e' : EdgeIndex 𝒦 𝒦',
         (w i).1 ⊆ e'.1 → (w j).1 ⊆ e'.1 → False := by
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
@@ -49,9 +49,9 @@ theorem Section34CutFrame.exists_vertexIndex_path
   have hpt : ∀ i ≤ n, L (c i) ∈ segment ℝ u v := fun i hi => hseg ▸ ⟨c i, hcIcc i hi, rfl⟩
   have hgraph : ∀ {p}, p ∈ segment ℝ u v → 𝒦.map p ∈ graphSkeletonSpace 𝒦 :=
     fun hp => map_mem_graphSkeletonSpace_of_mem_segment huvK hp
-  have hw : ∀ i ≤ n, ∃ w' : Section34VertexIndex 𝒦 𝒦', w'.1 = {L (c i)} := fun i hi =>
+  have hw : ∀ i ≤ n, ∃ w' : VertexIndex 𝒦 𝒦', w'.1 = {L (c i)} := fun i hi =>
     exists_section34VertexIndex_eq_singleton hmap (hvert i hi) (hgraph (hpt i hi))
-  set w : ℕ → Section34VertexIndex 𝒦 𝒦' := fun i =>
+  set w : ℕ → VertexIndex 𝒦 𝒦' := fun i =>
     if h : i ≤ n then Classical.choose (hw i h) else Classical.choose (hw 0 (Nat.zero_le n))
   have hwspec : ∀ i ≤ n, (w i).1 = {L (c i)} := fun i hi => by
     change (if h : i ≤ n then Classical.choose (hw i h)
@@ -62,11 +62,11 @@ theorem Section34CutFrame.exists_vertexIndex_path
     hmono.injOn (show i ∈ Iic n from hi) (show j ∈ Iic n from hj) h
   have hne : ∀ i < n, L (c i) ≠ L (c (i + 1)) := fun i hi h =>
     absurd (hinj i hi.le (i + 1) hi (hLinj h)) (by omega)
-  have he : ∀ i < n, ∃ e' : Section34EdgeIndex 𝒦 𝒦', e'.1 = {L (c i), L (c (i + 1))} :=
+  have he : ∀ i < n, ∃ e' : EdgeIndex 𝒦 𝒦', e'.1 = {L (c i), L (c (i + 1))} :=
     fun i hi => exists_section34EdgeIndex_eq_pair hmap (hne i hi) (hedge i hi)
       (fun z hz => hgraph ((convex_segment u v).segment_subset
         (hpt i hi.le) (hpt (i + 1) hi) hz))
-  set e : ℕ → Section34EdgeIndex 𝒦 𝒦' := fun i =>
+  set e : ℕ → EdgeIndex 𝒦 𝒦' := fun i =>
     if h : i < n then Classical.choose (he i h) else Classical.choose (he 0 hn)
   have hespec : ∀ i < n, (e i).1 = {L (c i), L (c (i + 1))} := fun i hi => by
     change (if h : i < n then Classical.choose (he i h) else Classical.choose (he 0 hn)).1 = _
@@ -125,12 +125,12 @@ theorem Section34CutFrame.exists_vertexIndex_path
     · exact hij' ((Finset.mem_singleton.mp h1).trans (Finset.mem_singleton.mp h2).symm)
 
 open Classical in
-theorem Section34CutFrame.exists_edgeIndex_mem_subset_segment
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {u v : Ea} (huv : u ≠ v)
+theorem CutFrame.exists_edgeIndex_mem_subset_segment
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) {u v : Ea} (huv : u ≠ v)
     (huvK : ({u, v} : Finset Ea) ∈ 𝒦.complex.faces) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦', u ∈ e.1 ∧
+    ∃ e : EdgeIndex 𝒦 𝒦', u ∈ e.1 ∧
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v ∧
-      ∀ e' : Section34EdgeIndex 𝒦 𝒦', u ∈ e'.1 →
+      ∀ e' : EdgeIndex 𝒦 𝒦', u ∈ e'.1 →
         convexHull ℝ (e'.1 : Set Ea) ⊆ segment ℝ u v → e' = e := by
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut

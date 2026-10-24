@@ -11,7 +11,8 @@ import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Frame
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -683,7 +684,7 @@ theorem metricCov2_coord
           (fun y : M =>
             DifferentialGeometry.Tensor.Coordinates.metricCovDerivForMetricCompInFrame
               (I := I) g cov frame hframe1 y a b c) x (X x) := by
-          exact DifferentialGeometry.Tensor.Coordinates.mvfderiv_congr_eventually
+          exact DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
             (I := I) (X x) hscalar
       _ =
         mvfderiv (I := I)
@@ -1149,7 +1150,7 @@ theorem metricCov3_coord
           (fun y : M =>
             DifferentialGeometry.Tensor.Coordinates.metricCovDeriv2ForMetricCompInFrame
               (I := I) g cov frame hframe1 y d a b c) x (X x) := by
-          exact DifferentialGeometry.Tensor.Coordinates.mvfderiv_congr_eventually
+          exact DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually
             (I := I) (X x) hscalar
       _ =
         mvfderiv (I := I)

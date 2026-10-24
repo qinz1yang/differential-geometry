@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem selection_of_bad_sequence_retained_half_C11AL {Kh : ℕ → ObservedHistory.{u}}
+theorem selection_of_bad_sequence_retained_half {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -78,7 +78,7 @@ theorem selection_of_bad_sequence_retained_half_C11AL {Kh : ℕ → ObservedHist
           ((Kh n).activeStage_mono (hsT n))) ((A + 1) * r n)) := by
   obtain ⟨σ, y, R, hsT, has, L, ⟨hRdef, hQ, hRQ, hQρ, hL, hsel, hgood, hwin, hwin', htend, h200⟩,
     hLdef, hroom, hball⟩ :=
-    selection_of_bad_sequence_retained_P6R2 q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT r A
+    selection_of_bad_sequence_retained q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT r A
       hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
   have hL0 : ∀ n, 0 ≤ L n := fun n => by
     rw [hLdef n]
@@ -87,7 +87,7 @@ theorem selection_of_bad_sequence_retained_half_C11AL {Kh : ℕ → ObservedHist
   refine ⟨σ, y, R, hsT, has, fun n => L n / 2,
     ⟨hRdef, hQ, hRQ, hQρ, hL.atTop_div_const (by norm_num), hsel, fun n => ?_, hwin, hwin', htend,
       h200⟩, fun n => ?_, fun n => ?_, hball⟩
-  · exact hgood_mono_C11AL (Kh n) (aSeed n) (Tn n) (σ n) (haT n) (hsT n) (has n) (seedTrace n)
+  · exact hgood_mono (Kh n) (aSeed n) (Tn n) (σ n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) (hRpos n).le (div_nonneg (hL0 n) zero_le_two) (half_le_self (hL0 n)) (hgood n)
   · change L n / 2 = _
     rw [hLdef n]

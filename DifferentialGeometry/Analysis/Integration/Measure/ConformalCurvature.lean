@@ -42,7 +42,7 @@ private theorem integral_laplacian_mul_divergence_eq_integral_scalarCurv_mul_act
   let L := ΔG g u
   let b := tangentSectionAction X R
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have ha : Continuous a := (tangentSectionAction_contMDiff X u.contMDiff).continuous
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
@@ -96,7 +96,7 @@ private theorem integral_scalarCurv_mul_divergence_conformalMetric
   let a := tangentSectionAction X u
   let L := ΔG g u
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have ha : Continuous a := (tangentSectionAction_contMDiff X u.contMDiff).continuous
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous

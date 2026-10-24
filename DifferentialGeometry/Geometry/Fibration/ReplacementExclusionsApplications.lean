@@ -26,22 +26,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 local instance instMetricNC14Ex_FDC1
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNC14Ex_FDC1
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCC14Ex_FDC1
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fdc01_exclusion_inputs_C14
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem exclusion_inputs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     {i : X} (hi : i ∈ P.edge.centres) {q : X} (hq : q ∈ ball i (100 * Δ * ρ i))
@@ -57,10 +57,10 @@ theorem fdc01_exclusion_inputs_C14
             (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
         ∃ k, ∃ hk : k ∈ P.slim.centres, dist q k < 9 * Δ * ρ k ∧
           |(P.slim.centre k hk).coord q| < 10 * Δ) := by
-  have henc := (P.toLocalChartFamilyE.edge_enclosure_KC hΔ hμ hτ hlam hi (a := 401 / 100)
+  have henc := (P.toLocalChartFamilyE.edge_enclosure hΔ hμ hτ hlam hi (a := 401 / 100)
     (by norm_num) (by norm_num) hq hηq htq).2 (by norm_num)
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := hlam.trans (by norm_num)
-  exact ⟨henc, fun h0 => fdc01_zero_exclusion_FDC1 P.toLocalChartPackets hΔ hΛ hΔΛ hT h0 henc,
-    fun h1 hsl => fdc01_slim_exclusion_FDC1 P.toLocalChartFamily hΔ hΛ hΔΛ hσs hσs1 h1 hsl henc⟩
+  exact ⟨henc, fun h0 => zero_exclusion P.toLocalChartPackets hΔ hΛ hΔΛ hT h0 henc,
+    fun h1 hsl => slim_exclusion P.toLocalChartFamily hΔ hΛ hΔΛ hσs hσs1 h1 hsl henc⟩
 
 end DifferentialGeometry.Geometry.Collapse

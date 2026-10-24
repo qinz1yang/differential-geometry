@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem pullback_euclideanMetric_smul_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) :
+theorem pullback_euclideanMetric_smul (Λ : TorusPeriods) (n : TorusGroup Λ) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
       (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) = euclideanMetric (E := E3) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -28,64 +28,64 @@ theorem pullback_euclideanMetric_smul_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGr
   have hd : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) x =
       ContinuousLinearMap.id ℝ E3 := by
     rw [mfderiv_eq_fderiv]
-    change fderiv ℝ (fun y : E3 => y + latticeVec_FXC1 Λ n) x = _
-    exact ((hasFDerivAt_id x).add_const (latticeVec_FXC1 Λ n)).fderiv
+    change fderiv ℝ (fun y : E3 => y + latticeVec Λ n) x = _
+    exact ((hasFDerivAt_id x).add_const (latticeVec Λ n)).fderiv
   rw [hd]
   rfl
 
-theorem exists_torMetric_FXC1 (Λ : TorusPeriods_FXC1) :
-    ∃! h : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor_FXC1 Λ),
-      localPullMetric h (torPi_FXC1 Λ) (torPi_isLocalDiffeomorph_FXC1 Λ) =
+theorem exists_torMetric (Λ : TorusPeriods) :
+    ∃! h : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ),
+      localPullMetric h (torPi Λ) (torPi_isLocalDiffeomorph Λ) =
         euclideanMetric (E := E3) :=
-  exists_unique_metric_of_surjective_localDiffeomorph (euclideanMetric (E := E3)) (torPi_FXC1 Λ)
-    (torPi_isLocalDiffeomorph_FXC1 Λ) (torPi_surjective_FXC1 Λ)
+  exists_unique_metric_of_surjective_localDiffeomorph (euclideanMetric (E := E3)) (torPi Λ)
+    (torPi_isLocalDiffeomorph Λ) (torPi_surjective Λ)
     (metricFiberCompatible_quotientMk_of_invariant (euclideanMetric (E := E3))
-      (pullback_euclideanMetric_smul_FXC1 Λ))
+      (pullback_euclideanMetric_smul Λ))
 
-def torMetric_FXC1 (Λ : TorusPeriods_FXC1) : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor_FXC1 Λ) :=
-  (exists_torMetric_FXC1 Λ).exists.choose
+def torMetric (Λ : TorusPeriods) : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
+  (exists_torMetric Λ).exists.choose
 
-theorem torMetric_localPull_FXC1 (Λ : TorusPeriods_FXC1) :
-    localPullMetric (torMetric_FXC1 Λ) (torPi_FXC1 Λ) (torPi_isLocalDiffeomorph_FXC1 Λ) =
+theorem torMetric_localPull (Λ : TorusPeriods) :
+    localPullMetric (torMetric Λ) (torPi Λ) (torPi_isLocalDiffeomorph Λ) =
       euclideanMetric (E := E3) :=
-  (exists_torMetric_FXC1 Λ).exists.choose_spec
+  (exists_torMetric Λ).exists.choose_spec
 
-@[reducible] def torMS_FXC1 (Λ : TorusPeriods_FXC1) : MetricSpace (Tor_FXC1 Λ) :=
-  inducedMetricSpace (torMetric_FXC1 Λ)
+@[reducible] def torMS (Λ : TorusPeriods) : MetricSpace (Tor Λ) :=
+  inducedMetricSpace (torMetric Λ)
 
-theorem torMS_hmetric_FXC1 (Λ : TorusPeriods_FXC1) :
-    letI := torMS_FXC1 Λ
-    ∀ a b : Tor_FXC1 Λ,
-      riemannianEDistOf (torMetric_FXC1 Λ) a b = ENNReal.ofReal (dist a b) :=
-  inducedMetricSpace_hmetric (torMetric_FXC1 Λ)
+theorem torMS_hmetric (Λ : TorusPeriods) :
+    letI := torMS Λ
+    ∀ a b : Tor Λ,
+      riemannianEDistOf (torMetric Λ) a b = ENNReal.ofReal (dist a b) :=
+  inducedMetricSpace_hmetric (torMetric Λ)
 
-theorem riemannianEDistOf_euclid_FXC1 (x y : E3) :
+theorem riemannianEDistOf_euclid (x y : E3) :
     riemannianEDistOf (euclideanMetric (E := E3)) x y = ENNReal.ofReal ‖x - y‖ := by
   have h := Geometry.riemannianEDistOf_standardEuclideanMetric x y
   rw [edist_dist, dist_eq_norm] at h
   exact h
 
-theorem edist_torPi_le_FXC1 (Λ : TorusPeriods_FXC1) (x y : E3) :
-    riemannianEDistOf (torMetric_FXC1 Λ) (torPi_FXC1 Λ x) (torPi_FXC1 Λ y) ≤
+theorem edist_torPi_le (Λ : TorusPeriods) (x y : E3) :
+    riemannianEDistOf (torMetric Λ) (torPi Λ x) (torPi Λ y) ≤
       ENNReal.ofReal ‖x - y‖ := by
   have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph (euclideanMetric (E := E3))
-    (torMetric_FXC1 Λ) (torPi_FXC1 Λ) (torPi_isLocalDiffeomorph_FXC1 Λ) (c := 1) one_pos
+    (torMetric Λ) (torPi Λ) (torPi_isLocalDiffeomorph Λ) (c := 1) one_pos
     (fun x v => by
-      have h1 := localPullMetric_inner (torMetric_FXC1 Λ) (torPi_FXC1 Λ)
-        (torPi_isLocalDiffeomorph_FXC1 Λ) x v v
-      rw [torMetric_localPull_FXC1] at h1
+      have h1 := localPullMetric_inner (torMetric Λ) (torPi Λ)
+        (torPi_isLocalDiffeomorph Λ) x v v
+      rw [torMetric_localPull] at h1
       rw [← h1, one_mul]) x y
-  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, riemannianEDistOf_euclid_FXC1] at h
+  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, riemannianEDistOf_euclid] at h
   exact h
 
-theorem le_edist_torPi_FXC1 (Λ : TorusPeriods_FXC1) (x y : E3) (r : ℝ)
-    (h : ∀ n : TorusGroup_FXC1 Λ, r ≤ ‖x - (y + latticeVec_FXC1 Λ n)‖) :
-    ENNReal.ofReal r ≤ riemannianEDistOf (torMetric_FXC1 Λ) (torPi_FXC1 Λ x) (torPi_FXC1 Λ y) := by
+theorem le_edist_torPi (Λ : TorusPeriods) (x y : E3) (r : ℝ)
+    (h : ∀ n : TorusGroup Λ, r ≤ ‖x - (y + latticeVec Λ n)‖) :
+    ENNReal.ofReal r ≤ riemannianEDistOf (torMetric Λ) (torPi Λ x) (torPi Λ y) := by
   refine le_edistOf_of_coveringMap_localPullMetric (euclideanMetric (E := E3))
-    (torMetric_FXC1 Λ) (torPi_isLocalDiffeomorph_FXC1 Λ) (torPi_isCoveringMap_FXC1 Λ)
-    (torMetric_localPull_FXC1 Λ) x (torPi_FXC1 Λ y) fun x' hx' => ?_
+    (torMetric Λ) (torPi_isLocalDiffeomorph Λ) (torPi_isCoveringMap Λ)
+    (torMetric_localPull Λ) x (torPi Λ y) fun x' hx' => ?_
   obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp hx'.symm
-  rw [riemannianEDistOf_euclid_FXC1, hn]
+  rw [riemannianEDistOf_euclid, hn]
   exact ENNReal.ofReal_le_ofReal (h n)
 
 end DifferentialGeometry.Geometry.Collapse

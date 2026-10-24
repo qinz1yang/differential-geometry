@@ -11,8 +11,8 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-def subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) (s e : ℝ) (hs : 0 ≤ s) (hse : s < e)
-    (he : e ≤ 1) : SmoothEmbeddedBaseArc_EFE Bs where
+def subArc (γ : SmoothEmbeddedBaseArc Bs) (s e : ℝ) (hs : 0 ≤ s) (hse : s < e)
+    (he : e ≤ 1) : SmoothEmbeddedBaseArc Bs where
   toFun u := γ.toFun (s + (e - s) * u)
   smooth := by
     have hmaps : MapsTo (fun u : ℝ => s + (e - s) * u) (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) :=
@@ -44,13 +44,13 @@ def subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) (s e : ℝ) (hs : 0 ≤ s) (
   mapsTo := fun u hu => γ.mapsTo (show s + (e - s) * u ∈ Icc (0 : ℝ) 1 from
     ⟨by nlinarith [hu.1, hu.2], by nlinarith [hu.1, hu.2]⟩)
 
-theorem subArc_toFun_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s) (hse : s < e)
-    (he : e ≤ 1) (u : ℝ) : (subArc_OBDd γ s e hs hse he).toFun u = γ.toFun (s + (e - s) * u) :=
+theorem subArc_toFun (γ : SmoothEmbeddedBaseArc Bs) {s e : ℝ} (hs : 0 ≤ s) (hse : s < e)
+    (he : e ≤ 1) (u : ℝ) : (subArc γ s e hs hse he).toFun u = γ.toFun (s + (e - s) * u) :=
   rfl
 
-theorem image_subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s)
+theorem image_subArc (γ : SmoothEmbeddedBaseArc Bs) {s e : ℝ} (hs : 0 ≤ s)
     (hse : s < e) (he : e ≤ 1) :
-    (subArc_OBDd γ s e hs hse he).toFun '' Icc 0 1 = γ.toFun '' Icc s e := by
+    (subArc γ s e hs hse he).toFun '' Icc 0 1 = γ.toFun '' Icc s e := by
   ext y
   constructor
   · rintro ⟨u, hu, rfl⟩
@@ -63,13 +63,13 @@ theorem image_subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 
       congr 1
       ring
 
-theorem subArc_zero_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s)
-    (hse : s < e) (he : e ≤ 1) : (subArc_OBDd γ s e hs hse he).toFun 0 = γ.toFun s := by
+theorem subArc_zero (γ : SmoothEmbeddedBaseArc Bs) {s e : ℝ} (hs : 0 ≤ s)
+    (hse : s < e) (he : e ≤ 1) : (subArc γ s e hs hse he).toFun 0 = γ.toFun s := by
   change γ.toFun (s + (e - s) * 0) = γ.toFun s
   rw [mul_zero, add_zero]
 
-theorem subArc_one_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) {s e : ℝ} (hs : 0 ≤ s)
-    (hse : s < e) (he : e ≤ 1) : (subArc_OBDd γ s e hs hse he).toFun 1 = γ.toFun e := by
+theorem subArc_one (γ : SmoothEmbeddedBaseArc Bs) {s e : ℝ} (hs : 0 ≤ s)
+    (hse : s < e) (he : e ≤ 1) : (subArc γ s e hs hse he).toFun 1 = γ.toFun e := by
   change γ.toFun (s + (e - s) * 1) = γ.toFun e
   rw [mul_one]
   congr 1

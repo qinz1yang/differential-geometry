@@ -24,10 +24,10 @@ local instance diskChartsSucc_ASML1e3 :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothSucc_ASML1e3 : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
+local instance diskSmoothSucc : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance iccCharts_ASML1e3 : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc (0 : ℝ) 1) :=
+local instance iccCharts : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc (0 : ℝ) 1) :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 1) (Icc (0 : ℝ) 1))
 
 theorem diskClamp_coe (w : ClosedCell 2) : diskClamp (w : EuclideanSpace ℝ (Fin 2)) = w :=
@@ -203,7 +203,6 @@ theorem EdgeHandle.exists_endExtension (H : EdgeHandle W) (b : Bool)
     rw [mfderiv_comp x₀ hGd hιd, mfderiv_eq_fderiv] at hall
     rw [← hι0]
     exact (Function.Bijective.of_comp_iff _ hιb).mp hall
-
 
 theorem abs_endCoord_sub_iccEnd (b : Bool) (x : ℝ) :
     |endCoord b x - (iccEnd b : ℝ)| = |x| := by
@@ -535,7 +534,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     rw [Set.projIcc_of_mem _ hmem]
   have hT0 : T 0 = iccEnd b := by
     apply Subtype.ext
-    rw [hT 0 le_rfl hη₁, hσ0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.endCoord_zero_GRIM]
+    rw [hT 0 le_rfl hη₁, hσ0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.endCoord_zero]
   let Γ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3) :=
     fun q => Gt (handleDiskMap A P q.1, endCoord b (σ q.2))
   have hΓ : ContDiff ℝ ∞ Γ :=
@@ -653,7 +652,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     have hk0 : Prod.map (handleDiskMap A P) (endCoord b ∘ σ) (z, 0) =
         (handleDiskMap A P z, (iccEnd b : ℝ)) := by
       change (handleDiskMap A P z, endCoord b (σ 0)) = _
-      rw [hσ0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.endCoord_zero_GRIM]
+      rw [hσ0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.endCoord_zero]
     have hGtd : HasFDerivAt Gt (fderiv ℝ Gt (handleDiskMap A P z, (iccEnd b : ℝ)))
         (Prod.map (handleDiskMap A P) (endCoord b ∘ σ) (z, 0)) := by
       rw [hk0]

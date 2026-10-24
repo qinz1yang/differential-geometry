@@ -93,7 +93,7 @@ theorem nonempty_rawGraphPresentation_of_rimProduct_of_steps
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl)
   · exact D.nonempty_rawGraphPresentation_of_slimCircle hslim
   by_cases hμ : D.sphereMeasure = 0
-  · exact D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 hμ hnz hslim hprod
+  · exact D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycle hμ hnz hslim hprod
       fun C hpC hiC => hL1 C hpC hiC
   obtain ⟨S, X, DQ, hX⟩ := D.exists_sphereStep_of_steps (Nat.pos_of_ne_zero hμ) (hS5 D hnz)
     (hN2 D hnz) (hN3 D hnz)

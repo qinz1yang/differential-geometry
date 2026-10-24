@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
 import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
+import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
 noncomputable section
 

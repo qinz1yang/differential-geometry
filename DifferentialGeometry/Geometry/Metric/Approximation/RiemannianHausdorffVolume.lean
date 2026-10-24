@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

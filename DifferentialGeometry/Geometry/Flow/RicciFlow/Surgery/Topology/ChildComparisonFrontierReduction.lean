@@ -34,7 +34,7 @@ theorem not_scaleMetric_inner_self_le_standardEuclideanMetric :
   have hscaled : riemannianEDistOf (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ))
       (0 : ℝ) 1 = 2 := by
     rw [edistOf_scale, hbase, mul_one, hsqrt, ENNReal.ofReal_ofNat]
-  rw [hscaled, hbase, Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hle
+  rw [hscaled, hbase, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hle
   exact absurd hle (by norm_num)
 
 section

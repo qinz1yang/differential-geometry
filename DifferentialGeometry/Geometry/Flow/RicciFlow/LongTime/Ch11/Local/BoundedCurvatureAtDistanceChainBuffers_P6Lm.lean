@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ private theorem four_mul_le_of_depth_P6Lm {M τ K₃ θ₂ θ : ℝ} (hτ : M * 
   rw [this]
   linarith
 
-theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6Lm
+theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_with_chain_ball_membership
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -177,7 +178,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6
     (fun k hk z hz => by
       rcases lt_or_eq_of_le hk with hlt | heq
       · rw [hδlt k hlt] at hz
-        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static_P6L Cgrad hMb hqMb U hgradient
+        exact (A.scalar_le_six_mul_on_ball_of_gradient_bound_static Cgrad hMb hqMb U hgradient
           (p k) (hchainU k hlt) (hpR k hlt) z hz).trans hM6
       · subst heq
         rw [hδN] at hz
@@ -192,7 +193,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6
       exact hz)
   exact ⟨first, hfirst, fun z hz => hS z hz⟩
 
-theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm
+theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_with_chain_ball_membership
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -290,7 +291,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_P6Lm
     rw [hMbdef, show 2 * ((K + 1) * L * Q) = 2 * ((K + 1) * L) * Q by ring,
       Real.sqrt_mul (by positivity)]
     field_simp
-  refine RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_P6Lm H A x U htrace
+  refine Topology.RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_with_chain_ball_membership H A x U htrace
     hgradient p hp0 hMb (hqQ.trans ?_) hpR hchainU (fun k hk => ?_) hRnpos hlast hlastU hM6 hMC hMK
     hM1 hθ₂0.le ?_ (ctime_mul_le_half_P6Lm Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
     (four_mul_le_of_depth_P6Lm hτ hθ₂a hK₃1) ?_

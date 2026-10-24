@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeck
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.W2Assembly_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -30,7 +31,7 @@ universe u
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ray_continuousOn_S116 {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
+theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
     [IsManifold ThreeModel ∞ LM] [T2Space LM] (gL : SmoothRiemannianMetric ThreeModel LM)
     {γ : ℝ → LM} {ρ : ℝ}
     (hγ : ∀ t₁ ∈ Ico (0 : ℝ) ρ, ∀ t₂ ∈ Ico (0 : ℝ) ρ,
@@ -51,7 +52,7 @@ theorem ray_continuousOn_S116 {LM : Type u} [TopologicalSpace LM] [ChartedSpace 
   have hc : Continuous (fun t : Ico (0 : ℝ) ρ => γ t) := hiso.continuous
   exact continuousOn_iff_continuous_domRestrict.mpr hc
 
-theorem preconnected_meets_frontier_S116 {X : Type*} [TopologicalSpace X] {S C : Set X}
+theorem preconnected_meets_frontier {X : Type*} [TopologicalSpace X] {S C : Set X}
     (hS : IsPreconnected S) {a b : X} (haS : a ∈ S) (hbS : b ∈ S) (ha : a ∈ interior C)
     (hb : b ∉ closure C) : ∃ x ∈ S, x ∈ frontier C := by
   by_contra h
@@ -66,7 +67,7 @@ theorem preconnected_meets_frontier_S116 {X : Type*} [TopologicalSpace X] {S C :
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem edist_sep_S116 {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem edist_sep {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {C : Set N} {y p : N}
     (hy : y ∉ closure C) (hp : p ∈ interior C) {r : ℝ≥0∞}
     (hr : riemannianEDistOf g y p < r) :
@@ -75,7 +76,7 @@ theorem edist_sep_S116 {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace
   obtain ⟨c, hc0, hc1, hcs, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt (I := I3) hr
   have hpre : IsPreconnected (c '' Icc (0 : ℝ) 1) :=
     isPreconnected_Icc.image _ hcs.continuousOn
-  obtain ⟨-, ⟨τ, hτ, rfl⟩, hτf⟩ := preconnected_meets_frontier_S116 hpre
+  obtain ⟨-, ⟨τ, hτ, rfl⟩, hτf⟩ := preconnected_meets_frontier hpre
     ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩ ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ (by rw [hc1]; exact hp)
     (by rw [hc0]; exact hy)
   refine ⟨c τ, hτf, ?_⟩
@@ -92,7 +93,7 @@ variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpa
   [∀ k, IsManifold ThreeModel ∞ (N k)]
   {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM] [IsManifold ThreeModel ∞ LM]
 
-theorem path_data_S116 (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
+theorem path_data (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
     (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
     (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (φ : ∀ k, LM → N k)
     (src : ℕ → Set LM) (hsrc : ∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k)
@@ -121,7 +122,7 @@ theorem path_data_S116 (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y :
   rwa [← hx₀, hγd 0 ⟨le_rfl, hs.1.trans hs.2⟩ s hs, zero_sub, abs_neg,
     abs_of_nonneg hs.1, ENNReal.toReal_ofReal hs.1] at h
 
-theorem noWhole_eventually_S116 [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace (N k)]
+theorem noWhole_eventually [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace (N k)]
     (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
     (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
     (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (φ : ∀ k, LM → N k)
@@ -140,7 +141,7 @@ theorem noWhole_eventually_S116 [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace
     (hbig : C2 * (metricScalarAt gL (γ t) + 1) + 1 < metricScalarAt gL (γ t')) :
     ∀ᶠ k in atTop, ∀ W : SpatialCanonicalWitness (g k) ε C1 C2 (φ k (γ t)),
       ¬ W.alternative.isWholeComponent := by
-  filter_upwards [path_data_S116 g y hy gL x₀ φ src hsrc hφ hconv hx₀ hγc hγd one_pos] with k hk
+  filter_upwards [path_data g y hy gL x₀ φ src hsrc hφ hconv hx₀ hγc hγd one_pos] with k hk
   obtain ⟨hpos, hσ, hratio, -⟩ := hk
   intro W hW
   have hC2 : 0 < C2 := lt_of_lt_of_le one_pos W.one_le_comparison_constant

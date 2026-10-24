@@ -8,18 +8,18 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsECA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsECA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothECA_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothECA : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {H Y : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel 3) H}
   [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y]
 
-theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
+theorem exists_polarEndDisk {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hT : ContMDiff I 𝓘(ℝ, ℝ) ∞ T) (hgr : ∀ y, g y = 0 → mfderiv I 𝓘(ℝ, ℝ) g y ≠ 0)
     (ι₀ : ClosedCell 2 → Y) (hι₀ : ContMDiff (𝓡∂ 2) I ∞ ι₀) (hι₀inj : Injective ι₀)
     (hι₀imm : ∀ w, Injective (mfderiv (𝓡∂ 2) I ι₀ w)) (hι₀g : ∀ w, g (ι₀ w) = 0) {c : ℝ}
@@ -39,7 +39,7 @@ theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, �
         (∀ z, |‖z‖ - 1| < δ → g (C z) = 0 ∧ T (C z) = c + κ * (‖z‖ - 1)) ∧
         ∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ → D w = C w := by
   obtain ⟨δ, hδ0, hδη, d, C, hCs, hCinj, hCimm, hCT, -, hCD, -, -⟩ :=
-    exists_polarEndCollar_GRIM hg hT hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g hTc hTle hpair hκ hη0 hη1
+    exists_polarEndCollar hg hT hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g hTc hTle hpair hκ hη0 hη1
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
   refine ⟨δ, hδ0, hδη, ι₀ ∘ d, hι₀.comp d.contMDiff, hι₀inj.comp d.injective, fun w => ?_, ?_,
     fun w hw => ?_, C, hCs, hCinj, hCimm, hCT, fun w hw => hCD w hw⟩
@@ -54,4 +54,4 @@ theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, �
       exact ⟨by linarith, by linarith [w.2]⟩
     exact (hCT _ hz).2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Analysis.Calculus.EventuallyForall
 
 set_option autoImplicit false
 
@@ -15,20 +16,20 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem half_le_thetaCap_HNF (n : ℕ) : (1 : ℝ) / 2 ≤ 1 - 1 / ((n : ℝ) + 2) := by
+theorem half_le_thetaCap (n : ℕ) : (1 : ℝ) / 2 ≤ 1 - 1 / ((n : ℝ) + 2) := by
   have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) h2
   linarith
 
-theorem thetaCap_lt_one_HNF (n : ℕ) : 1 - 1 / ((n : ℝ) + 2) < 1 := by
+theorem thetaCap_lt_one (n : ℕ) : 1 - 1 / ((n : ℝ) + 2) < 1 := by
   have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
   linarith
 
-theorem theta0_le_thetaCap_HNF {θ₀ : ℝ} (h : θ₀ ≤ 1 / 2) (n : ℕ) :
+theorem theta0_le_thetaCap {θ₀ : ℝ} (h : θ₀ ≤ 1 / 2) (n : ℕ) :
     θ₀ ≤ 1 - 1 / ((n : ℝ) + 2) :=
-  h.trans (half_le_thetaCap_HNF n)
+  h.trans (half_le_thetaCap n)
 
-theorem capNot_mono_HNF (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
+theorem capNot_mono (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {p : CutoffParameters} {T₀ t D D' θ θ' : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
     (y : (K.stage k).Carrier) (hD : D' ≤ D) (hθ : θ' ≤ θ)
@@ -47,7 +48,7 @@ theorem capNot_mono_HNF (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1
   exact mul_le_mul_of_nonneg_right hθ
     (inv_nonneg.mpr ((records i hi).static b).neck.scale_pos.le)
 
-theorem hnot_theta0_of_thetaCap_HNF (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
+theorem hnot_theta0_of_thetaCap (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {p : CutoffParameters} {T₀ t D θ₀ : ℝ} (n : ℕ)
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
     (y : (K.stage k).Carrier) (hθ₀ : θ₀ ≤ 1 / 2)
@@ -61,9 +62,9 @@ theorem hnot_theta0_of_thetaCap_HNF (K : RetainedCoreHistory.{u}) (k : Fin (K.ev
       (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D + 1 ∧
         t - K.time i.succ ≤ θ₀ * (((records i hi).static b).neck.scale)⁻¹ :=
-  capNot_mono_HNF K k records y le_rfl (theta0_le_thetaCap_HNF hθ₀ n) hnot
+  capNot_mono K k records y le_rfl (theta0_le_thetaCap hθ₀ n) hnot
 
-theorem hnot_prefix_of_hnotK_HNF {K : ℕ → RetainedCoreHistory.{u}}
+theorem hnot_prefix_of_hnotK {K : ℕ → RetainedCoreHistory.{u}}
     (j : ∀ n, Fin (K n).eventCount) {p : ℕ → CutoffParameters} {T₀ t θ θcap D : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -85,66 +86,72 @@ theorem hnot_prefix_of_hnotK_HNF {K : ℕ → RetainedCoreHistory.{u}}
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
-          (((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).window x ∧
+          (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < D n + 1 ∧
         t n - ((K n).prefixAt (j n).castSucc).time i.succ ≤ θcap n *
-          ((((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).neck.scale
+          ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).neck.scale
             )⁻¹ :=
-  fun n => capNot_mono_HNF ((K n).prefixAt (j n).castSucc) (Fin.last _) _ (yG n) (hD n) (hθ n)
-    ((K n).not_capWindowPoint_prefix_of_late_P6N (j n).castSucc (recordsK n) (yG n) (hnotK n))
+  fun n => capNot_mono ((K n).prefixAt (j n).castSucc) (Fin.last _) _ (yG n) (hD n) (hθ n)
+    ((K n).not_capWindowPoint_prefix_of_late (j n).castSucc (recordsK n) (yG n) (hnotK n))
 
-def raiseT0_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ) : ℕ → ℝ :=
+def raiseT0 (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ) : ℕ → ℝ :=
   fun n => if n < N then max (T₀ n) ((K n).horizon + 1) else T₀ n
 
-theorem le_raiseT0_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N n : ℕ) :
-    T₀ n ≤ raiseT0_HNF K T₀ N n := by
-  unfold raiseT0_HNF
+theorem le_raiseT0 (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N n : ℕ) :
+    T₀ n ≤ raiseT0 K T₀ N n := by
+  unfold raiseT0
   split_ifs
   · exact le_max_left _ _
   · exact le_rfl
 
-theorem raiseT0_of_le_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) {N n : ℕ}
-    (h : N ≤ n) : raiseT0_HNF K T₀ N n = T₀ n := by
+theorem raiseT0_of_le (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) {N n : ℕ}
+    (h : N ≤ n) : raiseT0 K T₀ N n = T₀ n := by
   have h' : ¬ n < N := by omega
-  simp only [raiseT0_HNF, h', ↓reduceIte]
+  simp only [raiseT0, h', ↓reduceIte]
 
-theorem raiseT0_eventually_eq_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ) :
-    ∀ᶠ n in atTop, raiseT0_HNF K T₀ N n = T₀ n :=
-  eventually_atTop.mpr ⟨N, fun _ hn => raiseT0_of_le_HNF K T₀ hn⟩
+theorem raiseT0_eventually_eq (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ) :
+    ∀ᶠ n in atTop, raiseT0 K T₀ N n = T₀ n :=
+  eventually_atTop.mpr ⟨N, fun _ hn => raiseT0_of_le K T₀ hn⟩
 
-theorem eventually_raiseT0_le_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ)
+theorem eventually_raiseT0_le (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) (N : ℕ)
     {f : ℝ → ℕ → ℝ} (h : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ f B n) :
-    ∀ B : ℝ, ∀ᶠ n in atTop, raiseT0_HNF K T₀ N n ≤ f B n := fun B =>
-  ((h B).and (raiseT0_eventually_eq_HNF K T₀ N)).mono fun _ hn => hn.2.symm ▸ hn.1
+    ∀ B : ℝ, ∀ᶠ n in atTop, raiseT0 K T₀ N n ≤ f B n := fun B =>
+  ((h B).and (raiseT0_eventually_eq K T₀ N)).mono fun _ hn => hn.2.symm ▸ hn.1
 
-theorem not_raiseT0_le_HNF (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) {N n : ℕ}
-    (h : n < N) (i : Fin (K n).eventCount) : ¬ raiseT0_HNF K T₀ N n ≤ (K n).time i.succ := by
+theorem not_raiseT0_le (K : ℕ → RetainedCoreHistory.{u}) (T₀ : ℕ → ℝ) {N n : ℕ}
+    (h : n < N) (i : Fin (K n).eventCount) : ¬ raiseT0 K T₀ N n ≤ (K n).time i.succ := by
   intro hle
   have h1 : (K n).time i.succ ≤ (K n).horizon := (K n).toHistory.time_le_horizon_at i.succ
-  have h2 : (K n).horizon + 1 ≤ raiseT0_HNF K T₀ N n := by
-    simp only [raiseT0_HNF, h, ↓reduceIte]
+  have h2 : (K n).horizon + 1 ≤ raiseT0 K T₀ N n := by
+    simp only [raiseT0, h, ↓reduceIte]
     exact le_max_right _ _
   linarith
 
-def raiseRecords_HNF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+def raiseRecords {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (N : ℕ) (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)) :
-    ∀ n (i : Fin (K n).eventCount), raiseT0_HNF K T₀ N n ≤ (K n).time i.succ →
+    ∀ n (i : Fin (K n).eventCount), raiseT0 K T₀ N n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n) :=
-  fun n i hi => recordsK n i ((le_raiseT0_HNF K T₀ N n).trans hi)
+  fun n i hi => recordsK n i ((le_raiseT0 K T₀ N n).trans hi)
 
-theorem forall_raise_of_eventually_HNF {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem forall_raise_of_eventually {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     (P : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ → Prop)
     (h : ∀ᶠ n in atTop, ∀ i hi, P n i hi) :
-    ∃ N : ℕ, ∀ n (i : Fin (K n).eventCount) (hi : raiseT0_HNF K T₀ N n ≤ (K n).time i.succ),
-      P n i ((le_raiseT0_HNF K T₀ N n).trans hi) := by
-  obtain ⟨N, hN⟩ := eventually_atTop.mp h
+    ∃ N : ℕ, ∀ n (i : Fin (K n).eventCount) (hi : raiseT0 K T₀ N n ≤ (K n).time i.succ),
+      P n i ((le_raiseT0 K T₀ N n).trans hi) := by
+  let t : ∀ n, Fin (K n).eventCount → ℝ := fun n i => (K n).time i.succ
+  let b : ℕ → ℝ := fun n => (K n).horizon
+  have hb : ∀ n i, t n i ≤ b n := fun n i => (K n).toHistory.time_le_horizon_at i.succ
+  have h' : ∀ᶠ n in atTop, ∀ i, T₀ n ≤ t n i → ∀ hi : T₀ n ≤ t n i, P n i hi := by
+    filter_upwards [h] with n hn i hi
+    exact fun hi' => hn i hi'
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.exists_raised_threshold_of_eventually_forall
+    t b T₀ (fun n i => ∀ hi : T₀ n ≤ t n i, P n i hi) hb h'
   refine ⟨N, fun n i hi => ?_⟩
-  by_cases hn : n < N
-  · exact absurd hi (not_raiseT0_le_HNF K T₀ hn i)
-  · exact hN n (not_lt.mp hn) i _
+  exact hN n i (by simpa [raiseT0, t, b] using hi)
+    ((le_raiseT0 K T₀ N n).trans hi)
 
-theorem prefixDt_of_lastDt_HNF (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem prefixDt_of_lastDt (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {C : ℝ≥0} {Q t : ℝ} (h : K.EventSlabsDerivative C Q (Fin.last K.eventCount))
     (ht : t ≤ K.time j.succ) :
     K.EventSlabsDerivative C Q j.castSucc ∧

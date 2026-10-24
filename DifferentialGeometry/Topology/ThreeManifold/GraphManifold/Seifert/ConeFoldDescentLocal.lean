@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
 set_option autoImplicit false
 noncomputable section

@@ -89,7 +89,7 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
           (q (phi (co.φ k))) (Phi.map (co.φ k) y) :=
       edistOf_scale _ _ _ _ _
     _ ≤ ENNReal.ofReal B := by
-      simpa only [inv_one, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using hdistU
+      simpa only [inv_one, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hdistU
 
 theorem exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
     [ConnectedSpace P.M]

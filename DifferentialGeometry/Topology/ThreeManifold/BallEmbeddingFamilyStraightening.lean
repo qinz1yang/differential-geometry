@@ -153,8 +153,8 @@ theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
   · change J' (Real.smoothTransition 1) (J (Real.smoothTransition 1) ((e i).chart x)) =
       (e'' i).chart x
     rw [Real.smoothTransition.one,
-      hJmatch i x (Metric.closedBall_subset_closedBall (min_le_left _ _) hx),
-      hJ'match i x (Metric.closedBall_subset_closedBall (min_le_right _ _) hx)]
+      hJmatch i x (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) hx),
+      hJ'match i x (_root_.Metric.closedBall_subset_closedBall (min_le_right _ _) hx)]
 
 private lemma exists_ambientIsotopy_matching_finset
     (h : ballChartStraighteningAwayFromCompact.{u}) {ι : Type u} {U : Type u} [TopologicalSpace U]
@@ -322,7 +322,7 @@ theorem ballChartIsotopicAwayFromCompact_affine {U : Type u} [TopologicalSpace U
   refine ⟨J, K, hK, by simp, hJ0, hJc, hJi, (fun t x hx => (hKfix t x hx).1),
     (fun t x hx => (hKfix t x hx).2), fun x hx => ?_⟩
   rw [BallChart.affine_apply c 0 (Real.exp (-1)) hr hs x, zero_add]
-  exact hJrad 1 x zero_le_one (Metric.closedBall_subset_closedBall (by norm_num) hx)
+  exact hJrad 1 x zero_le_one (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
 
 theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := by
   intro h

@@ -82,9 +82,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
 theorem exists_section34_vertex_scales_with_isolated_overlaps
-    (h : M₁ → M₂) (Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (h : M₁ → M₂) (Cp : VertexIndex 𝒦 𝒦' → Set M₁)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (hA : ∀ w, IsCompact (h '' Cp w)) {Ω : Set M₂} (hΩ : IsOpen Ω)
@@ -94,9 +94,9 @@ theorem exists_section34_vertex_scales_with_isolated_overlaps
     (hdisj : ∀ e d, e ≠ d →
       Disjoint ((h '' Cp (ends e).1) ∩ (h '' Cp (ends e).2))
         ((h '' Cp (ends d).1) ∩ (h '' Cp (ends d).2)))
-    (cap : Section34VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
-    (margin : Section34EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
-    ∃ ε : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
+    (margin : EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
+    ∃ ε : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       (∀ e, ε (ends e).1 + ε (ends e).2 < margin e) ∧
       ∀ e d, e ≠ d →
@@ -110,13 +110,13 @@ theorem exists_section34_vertex_scales_with_isolated_overlaps
   obtain ⟨ε, hε, hεcap, hεsum⟩ := exists_section34_vertex_scales_with_sum_margins
     hends cap hcap (fun e => min (margin e) (δ e))
     (fun e => lt_min (hmargin e) (hδ e))
-  have hthick (w : Section34VertexIndex 𝒦 𝒦') (r : ℝ) (hr : ε w ≤ r) :
+  have hthick (w : VertexIndex 𝒦 𝒦') (r : ℝ) (hr : ε w ≤ r) :
       section34CellThickening h Cp ε w ⊆ cthickening r (h '' Cp w) := by
     intro y hy
     obtain ⟨x, hx, hxy⟩ := mem_iUnion₂.mp hy
     exact thickening_subset_cthickening r _
       (thickening_mono hr _ (ball_subset_thickening (mem_image_of_mem h hx) _ hxy))
-  have hinside (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hinside (e : EdgeIndex 𝒦 𝒦') :
       section34CellThickening h Cp ε (ends e).1 ∩
         section34CellThickening h Cp ε (ends e).2 ⊆ O e := by
     have hsum : ε (ends e).1 + ε (ends e).2 < δ e :=

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorThirdKappaP6AN3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowPointPickC11PT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section T0
 
-theorem ObservedHistory.hbcadC_of_pickedCenter_P6BC
+theorem ObservedHistory.bounded_curvature_at_distance_of_hasPickedCenterNeighborhood
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -87,10 +88,10 @@ theorem ObservedHistory.hbcadC_of_pickedCenter_P6BC
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
+      PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
         Cgrad (K n) (σ n) (y n)) :
-    ObservedHistory.ShallowBcadC_C11SH (fun n => (K n).toHistory) σ y R := by
-  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := ObservedHistory.shallowBcadC_of_sliceRC_C11SH.{u}
+    Topology.ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R := by
+  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := Topology.ObservedHistory.shallowBcadC_of_sliceRC.{u}
   refine hT0 (fun n => (K n).toHistory) σ y R hRpos ?_ ?_ ?_
   · refine Eventually.of_forall fun n => ?_
     have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -99,7 +100,7 @@ theorem ObservedHistory.hbcadC_of_pickedCenter_P6BC
     change (σ n : ℝ) < (K n).time (Fin.last (K n).eventCount)
     rw [hσ n]
     exact (htj n).trans_le ((K n).time_strictMono.monotone (Fin.le_last _))
-  · exact ObservedHistory.shallowSliceRC_of_pickedCenter_C11PT (C1 := C1) (C2 := C2)
+  · exact Topology.ObservedHistory.shallowSliceRC_of_pickedCenter (C1 := C1) (C2 := C2)
       (Cgrad := Cgrad) hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L
       hL hwin ρV hρV hdistQC hPC
@@ -108,7 +109,7 @@ end T0
 
 section Anchor3
 
-theorem hdistW_eventSlab_of_pickedCenter_P6BC :
+theorem hdistW_eventSlab_of_pickedCenter :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -218,7 +219,7 @@ theorem hdistW_eventSlab_of_pickedCenter_P6BC :
           ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+      ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
           seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {qg : ℕ → ℝ} {Cgrad : ℝ≥0}, (∀ n, qg n ≤ Cg * R n) →
@@ -286,7 +287,7 @@ theorem hdistW_eventSlab_of_pickedCenter_P6BC :
         ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
         (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
           (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-        PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (CgK * R n) (ρnc n) κ εK C1K C2K
+        PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (CgK * R n) (ρnc n) κ εK C1K C2K
           CgradK (K n) (σ n) (y n)) →
       ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf
@@ -319,10 +320,10 @@ theorem hdistW_eventSlab_of_pickedCenter_P6BC :
   have hRpos : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     linarith [hqcan n, hqR n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  exact hdistW_eventSlab_of_hgood_P6AN3 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
+  exact hdistW_eventSlab_of_hgood hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hβ2 (fun n => (K n).toHistory) rfl σ y
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC
-    (ObservedHistory.hbcadC_of_pickedCenter_P6BC (C1 := C1K) (C2 := C2K) (Cgrad := CgradK) hθ₀
+    (ObservedHistory.bounded_curvature_at_distance_of_hasPickedCenterNeighborhood (C1 := C1K) (C2 := C2K) (Cgrad := CgradK) hθ₀
       hεK hκ hphiK hCgK htj recordsFK hHIK hcanK hδFK haccK hradK hordK hscaleK hbirthA hpinchK0
       hslabK σ y R hσ hRpos hqRK hT₀K Tn aSeed haT hsT has pT seedTrace L hL hwin ρnc hradii
       hdistQC hPC)
@@ -333,7 +334,7 @@ end Anchor3
 
 section Anchor2
 
-theorem ObservedHistory.hscalW_eventSlab_of_pickedCenter_P6BC :
+theorem ObservedHistory.hscalW_eventSlab_of_pickedCenter :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -383,7 +384,7 @@ theorem ObservedHistory.hscalW_eventSlab_of_pickedCenter_P6BC :
       (hRt : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       {β : ℝ} → (hβ : 0 < β) →
-      (hin : TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (j n).castSucc)
+      (hin : TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
         (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
         yG) →
@@ -501,7 +502,7 @@ theorem ObservedHistory.hscalW_eventSlab_of_pickedCenter_P6BC :
         ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
         (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
           (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-        PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (CgK * R n) (ρnc n) κ εK C1K C2K
+        PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (CgK * R n) (ρnc n) κ εK C1K C2K
           CgradK (K n) (σ n) (y n)) →
       ∀ (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
         (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -539,10 +540,10 @@ theorem ObservedHistory.hscalW_eventSlab_of_pickedCenter_P6BC :
   have hRpos : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     linarith [hqcan n, hqR n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  exact ObservedHistory.hscalW_eventSlab_of_topInputs_P6AN2 hε hεX hεN hphi hjt htj recordsF ha₀
+  exact Topology.ObservedHistory.hscalW_eventSlab_of_topInputs hε hεX hεN hphi hjt htj recordsF ha₀
     hHI hcan hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC
-    (ObservedHistory.hbcadC_of_pickedCenter_P6BC (C1 := C1K) (C2 := C2K) (Cgrad := CgradK) hθ₀
+    (Topology.ObservedHistory.bounded_curvature_at_distance_of_hasPickedCenterNeighborhood (C1 := C1K) (C2 := C2K) (Cgrad := CgradK) hθ₀
       hεK hκ hphiK hCgK htj recordsFK hHIK hcanK hδFK haccK hradK hordK hscaleK hbirthA hpinchK0
       hslabK σ y R hσ hRpos hqRK hT₀K TnK aSeedK haTK hsTK hasK pTK seedTraceK LK hLK hwinK ρnc
       hradii hdistQC hPC)

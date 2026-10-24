@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
 import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormBounds
 
 noncomputable section
 
@@ -65,42 +66,6 @@ private lemma coeffModelCLM_eq_sum
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
-private lemma sqrt_coercive_mul_norm_le
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (x : E) :
-    Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ ≤
-      Real.sqrt (g.inner p x x) := by
-  have hc_pos : 0 < metricCoerciveConst (I := I) g p := metricCoerciveConst_pos (I := I) g p
-  have hcoerc : metricCoerciveConst (I := I) g p * ‖x‖ ^ 2 ≤ g.inner p x x :=
-    metricCoerciveConst_le (I := I) g p x
-  have hlhs_eq : Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ =
-      Real.sqrt (metricCoerciveConst (I := I) g p * ‖x‖ ^ 2) := by
-    rw [Real.sqrt_mul hc_pos.le, Real.sqrt_sq (norm_nonneg x)]
-  rw [hlhs_eq]
-  exact Real.sqrt_le_sqrt hcoerc
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma inner_le_opNorm_sq
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (x : E) :
-    g.inner p x x ≤ ‖g.inner p‖ * ‖x‖ ^ 2 := by
-  have hlin : ‖(g.inner p) x‖ ≤ ‖g.inner p‖ * ‖x‖ :=
-    (g.inner p).le_opNorm x
-  have happ : ‖((g.inner p) x) x‖ ≤ ‖(g.inner p) x‖ * ‖x‖ :=
-    ((g.inner p) x).le_opNorm x
-  have hmul :
-      ‖((g.inner p) x) x‖ ≤ (‖g.inner p‖ * ‖x‖) * ‖x‖ :=
-    happ.trans (mul_le_mul_of_nonneg_right hlin (norm_nonneg x))
-  have hself : g.inner p x x ≤ ‖((g.inner p) x) x‖ := by
-    exact Real.le_norm_self _
-  calc
-    g.inner p x x ≤ ‖((g.inner p) x) x‖ := hself
-    _ ≤ (‖g.inner p‖ * ‖x‖) * ‖x‖ := hmul
-    _ = ‖g.inner p‖ * ‖x‖ ^ 2 := by ring
-
-omit [T2Space M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem exists_unitCoeff_ge
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ B : ℝ, 0 < B ∧
@@ -108,21 +73,23 @@ theorem exists_unitCoeff_ge
         B ≤ Real.sqrt
           (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+  have hfin : Module.finrank ℝ E ≠ 0 := NeZero.ne _
+  have hfinpos : (0 : ℝ) < Module.finrank ℝ E := by
+    exact_mod_cast Nat.pos_of_ne_zero hfin
   let L : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)).toContinuousLinearMap
   let K : ℝ := ‖L‖ + 1
-  let B : ℝ := Real.sqrt (metricCoerciveConst (I := I) g p) / K
-  have hc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) :=
-    Real.sqrt_pos.mpr (metricCoerciveConst_pos (I := I) g p)
-  have hden_pos : 0 < K := by
+  have hK_pos : 0 < K := by
     have hL_nonneg : 0 ≤ ‖L‖ := norm_nonneg L
-    linarith
-  refine ⟨B, div_pos hc_pos hden_pos, ?_⟩
+    linarith [hfinpos]
+  obtain ⟨B, _, hB_pos, _, hbounds⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_sqrt_inner_bounds
+      (b := g.inner p) (fun v hv => g.pos p v hv)
+  refine ⟨B / K, div_pos hB_pos hK_pos, ?_⟩
   intro v hv
   have hanti :=
     (ContinuousLinearEquiv.antilipschitz ((toEuclidean (E := E)).symm)).le_mul_dist v 0
-  have hunit_le :
-      1 ≤ K * ‖coeffModelCLM (E := E) v‖ := by
+  have hunit_le : 1 ≤ K * ‖coeffModelCLM (E := E) v‖ := by
     simp only [map_zero, dist_zero_right] at hanti
     rw [hv] at hanti
     have hK0_le : (↑‖L‖₊ : ℝ) ≤ K := by
@@ -131,20 +98,15 @@ theorem exists_unitCoeff_ge
       simpa [L, coeffModelCLM] using hanti
     exact hanti'.trans
       (mul_le_mul_of_nonneg_right hK0_le (norm_nonneg _))
-  have hnorm_lower : 1 / K ≤ ‖coeffModelCLM (E := E) v‖ := by
-    exact (div_le_iff₀ hden_pos).2 (by rwa [mul_comm])
-  have hmetric := sqrt_coercive_mul_norm_le (I := I) g p (coeffModelCLM (E := E) v)
-  have hB_le :
-      B ≤ Real.sqrt (metricCoerciveConst (I := I) g p) * ‖coeffModelCLM (E := E) v‖ := by
-    dsimp [B]
+  have hnorm_lower : 1 / K ≤ ‖coeffModelCLM (E := E) v‖ :=
+    (div_le_iff₀ hK_pos).2 (by rwa [mul_comm])
+  have hB_le : B / K ≤ B * ‖coeffModelCLM (E := E) v‖ := by
     rw [div_eq_mul_inv]
-    have hnorm_inv : K⁻¹ ≤ ‖coeffModelCLM (E := E) v‖ := by
-      simpa [one_div] using hnorm_lower
-    exact mul_le_mul_of_nonneg_left hnorm_inv hc_pos.le
+    exact mul_le_mul_of_nonneg_left (by simpa [one_div] using hnorm_lower) hB_pos.le
   calc
-    B ≤ Real.sqrt (metricCoerciveConst (I := I) g p) * ‖coeffModelCLM (E := E) v‖ := hB_le
+    B / K ≤ B * ‖coeffModelCLM (E := E) v‖ := hB_le
     _ ≤ Real.sqrt (g.inner p (coeffModelCLM (E := E) v) (coeffModelCLM (E := E) v)) :=
-        hmetric
+        (hbounds (coeffModelCLM (E := E) v)).1
     _ = Real.sqrt
           (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
@@ -161,29 +123,23 @@ theorem exists_unitCoeff_le
           (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) ≤ D := by
   let C : ℝ := ‖coeffModelCLM (E := E)‖
-  let D : ℝ := Real.sqrt (‖g.inner p‖ * C ^ 2)
-  refine ⟨D, Real.sqrt_nonneg _, ?_⟩
+  obtain ⟨_, D, _, hD_pos, hbounds⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_sqrt_inner_bounds
+      (b := g.inner p) (fun v hv => g.pos p v hv)
+  refine ⟨D * C, mul_nonneg hD_pos.le (norm_nonneg _), ?_⟩
   intro v hv
   have hdir_le : ‖coeffModelCLM (E := E) v‖ ≤ C := by
     have hop := (coeffModelCLM (E := E)).le_opNorm v
     simpa [C, hv] using hop
-  have hsq_le : ‖coeffModelCLM (E := E) v‖ ^ 2 ≤ C ^ 2 := by
-    have hC_nonneg : 0 ≤ C := by
-      exact norm_nonneg (coeffModelCLM (E := E))
-    exact (sq_le_sq₀ (norm_nonneg _) hC_nonneg).2 hdir_le
-  have hinner_le :
-      g.inner p (coeffModelCLM (E := E) v) (coeffModelCLM (E := E) v) ≤
-        ‖g.inner p‖ * C ^ 2 := by
-    exact (inner_le_opNorm_sq (I := I) g p (coeffModelCLM (E := E) v)).trans
-      (mul_le_mul_of_nonneg_left hsq_le (norm_nonneg (g.inner p)))
   calc
     Real.sqrt
-          (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-            (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+        (g.inner p (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+          (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
         = Real.sqrt (g.inner p (coeffModelCLM (E := E) v) (coeffModelCLM (E := E) v)) := by
           rw [coeffModelCLM_eq_sum (E := E) v]
           rfl
-    _ ≤ D := Real.sqrt_le_sqrt hinner_le
+    _ ≤ D * ‖coeffModelCLM (E := E) v‖ := (hbounds (coeffModelCLM (E := E) v)).2
+    _ ≤ D * C := mul_le_mul_of_nonneg_left hdir_le hD_pos.le
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] [T2Space (TangentBundle I M)] in

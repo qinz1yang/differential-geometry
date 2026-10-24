@@ -15,7 +15,7 @@ variable {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topologic
   {J : ModelWithCorners ℝ EX HX} {Xs : Type*} [TopologicalSpace Xs] [ChartedSpace HX Xs]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem surjective_mfderiv_of_comp_surjective_R74 {ψ : Xs → Mf} {g : Mf → F} (p : Xs)
+theorem surjective_mfderiv_of_comp_surjective {ψ : Xs → Mf} {g : Mf → F} (p : Xs)
     {f : Xs → F} (hfg : ∀ q, f q = g (ψ q)) (hψ : MDifferentiableAt J I ψ p)
     (hg : MDifferentiableAt I 𝓘(ℝ, F) g (ψ p))
     (h : Function.Surjective (mfderiv J 𝓘(ℝ, F) f p)) :
@@ -29,11 +29,11 @@ theorem surjective_mfderiv_of_comp_surjective_R74 {ψ : Xs → Mf} {g : Mf → F
     exact h
   exact Function.Surjective.of_comp h'
 
-theorem surjective_mfderiv_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : Mf → F}
+theorem surjective_mfderiv_subtype_val (U : TopologicalSpace.Opens Mf) {f : Mf → F}
     {g : U → F} (hg : ∀ z : U, g z = f z) (x : U) (hf : MDifferentiableAt I 𝓘(ℝ, F) f (x : Mf))
     (h : Function.Surjective (mfderiv I 𝓘(ℝ, F) f (x : Mf))) :
     Function.Surjective (mfderiv I 𝓘(ℝ, F) g x) := by
-  have h0 := mfderiv_comp_subtype_val_R74 (I := I) U hg x hf
+  have h0 := mfderiv_comp_subtype_val (I := I) U hg x hf
   intro t
   obtain ⟨v, hv⟩ := h t
   exact ⟨v, (congrArg (fun L => L v) h0).trans hv⟩
@@ -41,7 +41,7 @@ theorem surjective_mfderiv_subtype_val_R74 (U : TopologicalSpace.Opens Mf) {f : 
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] {W : Set H} [ChartedSpace E W]
 
-theorem surjective_mfderiv_of_coord_surjective_R74
+theorem surjective_mfderiv_of_coord_surjective
     (hval : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : W → H)) (κ : H →L[ℝ] E)
     {f : Xs → W} (hf : ContMDiff J 𝓘(ℝ, E) ∞ f) (x : Xs)
     (h : Function.Surjective (mfderiv J 𝓘(ℝ, E) (fun z => κ (f z : H)) x)) :

@@ -11,8 +11,8 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery
 
-theorem fine_Ctime_le_p6Ctime_A6K {Γf Γ : ClosedBirthConstants} (h : FineOf_C11G2.{u} Γf Γ) :
-    Γf.Ctime ≤ p6Ctime_C11G7B.{u} Γ :=
-  h.2.2.2.trans (Ctime_le_p6Ctime_C11G7B.{u} Γ)
+theorem fine_Ctime_le_p6Ctime {Γf Γ : ClosedBirthConstants} (h : FineOf.{u} Γf Γ) :
+    Γf.Ctime ≤ p6Ctime.{u} Γ :=
+  h.2.2.2.trans (Ctime_le_p6Ctime.{u} Γ)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -16,12 +16,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-theorem isOpen_chartSet_O35 (c : M) {W : Set M} (hW : IsOpen W) :
+theorem isOpen_chartSet (c : M) {W : Set M} (hW : IsOpen W) :
     IsOpen ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) :=
   (continuousOn_extChartAt_symm c).isOpen_inter_preimage (isOpen_extChartAt_target c) hW
 
 omit [T2Space M] in
-theorem contDiffOn_connChart_O35 (g : SmoothRiemannianMetric I M) (c : M) :
+theorem contDiffOn_connChart (g : SmoothRiemannianMetric I M) (c : M) :
     ContDiffOn ℝ ∞ (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c)
       (extChartAt I c).target := by
   intro y hy
@@ -31,7 +31,7 @@ theorem contDiffOn_connChart_O35 (g : SmoothRiemannianMetric I M) (c : M) :
   exact h.contDiffWithinAt
 
 omit [T2Space M] in
-theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
+theorem connChart_bound (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (k : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ i ≤ k, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ i (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖
@@ -42,7 +42,7 @@ theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
       (f := fun y => ‖iteratedFDeriv ℝ 0
         (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖)
       (fun y hy => by
-        have h := ((contDiffOn_connChart_O35 g c).contDiffAt
+        have h := ((contDiffOn_connChart g c).contDiffAt
           ((isOpen_extChartAt_target c).mem_nhds (hKt hy))).iteratedFDeriv_right
           (m := 0) (i := 0) (by simp)
         exact h.continuousAt.norm.continuousWithinAt)
@@ -55,7 +55,7 @@ theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
       (f := fun y => ‖iteratedFDeriv ℝ (k + 1)
         (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖)
       (fun y hy => by
-        have h := ((contDiffOn_connChart_O35 g c).contDiffAt
+        have h := ((contDiffOn_connChart g c).contDiffAt
           ((isOpen_extChartAt_target c).mem_nhds (hKt hy))).iteratedFDeriv_right
           (m := 0) (i := k + 1) (by simp)
         exact h.continuousAt.norm.continuousWithinAt)
@@ -65,7 +65,7 @@ theorem connChart_bound_O35 (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     · obtain rfl : i = k + 1 := by omega
       exact ((le_abs_self _).trans (hB₁ y hy)).trans (le_max_right _ _)
 
-theorem iter_step_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
+theorem iter_step (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
@@ -76,28 +76,28 @@ theorem iter_step_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     let F : (j : ℕ) → E → Tensor0SModel (s + j) ℝ E := fun j =>
       tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)
     let Γ := connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c
-    let R := ‖corrBilin_O35 (E := E) (s + j)‖ * ∑ i ∈ Finset.range (k + 1),
+    let R := ‖corrBilin (E := E) (s + j)‖ * ∑ i ∈ Finset.range (k + 1),
       (k.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i Γ V y‖ *
         ‖iteratedFDerivWithin ℝ (k - i) (F j) V y‖
     ‖iteratedFDerivWithin ℝ (k + 1) (F j) V y‖ ≤ ‖iteratedFDerivWithin ℝ k (F (j + 1)) V y‖ + R ∧
       ‖iteratedFDerivWithin ℝ k (F (j + 1)) V y‖ ≤ ‖iteratedFDerivWithin ℝ (k + 1) (F j) V y‖ + R := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   intro V F Γ R
-  have hV : IsOpen V := isOpen_chartSet_O35 c hW
+  have hV : IsOpen V := isOpen_chartSet c hW
   have hU : UniqueDiffOn ℝ V := hV.uniqueDiffOn
   have hF : ∀ j, ContDiffOn ℝ ∞ (F j) V := fun j z hz =>
-    (contDiffAt_iter_model_O35 g s T c hW hT hz.1 hz.2 j).contDiffWithinAt
-  have hΓ : ContDiffOn ℝ ∞ Γ V := (contDiffOn_connChart_O35 g c).mono inter_subset_left
+    (contDiffAt_iter_model g s T c hW hT hz.1 hz.2 j).contDiffWithinAt
+  have hΓ : ContDiffOn ℝ ∞ Γ V := (contDiffOn_connChart g c).mono inter_subset_left
   let L := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + j + 1) => E) ℝ
   let Bt : E → (E →L[ℝ] Tensor0SModel (s + j) ℝ E) := fun z =>
-    corrBilin_O35 (E := E) (s + j) (Γ z) (F j z)
+    corrBilin (E := E) (s + j) (Γ z) (F j z)
   have hL : ContDiffOn ℝ ∞ (⇑L ∘ F (j + 1)) V :=
     L.toContinuousLinearEquiv.contDiff.comp_contDiffOn (hF (j + 1))
   have hB : ContDiffOn ℝ ∞ Bt V :=
-    ((corrBilin_O35 (E := E) (s + j)).contDiff.comp_contDiffOn hΓ).clm_apply (hF j)
+    ((corrBilin (E := E) (s + j)).contDiff.comp_contDiffOn hΓ).clm_apply (hF j)
   have heq : EqOn (fderivWithin ℝ (F j) V) ((⇑L ∘ F (j + 1)) + Bt) V := fun z hz => by
     rw [fderivWithin_of_isOpen hV hz]
-    exact fderiv_iter_model_O35 g s T c hW hT hz.1 hz.2 j
+    exact fderiv_iter_model g s T c hW hT hz.1 hz.2 j
   have hsplit : iteratedFDerivWithin ℝ k (fderivWithin ℝ (F j) V) V y =
       iteratedFDerivWithin ℝ k (⇑L ∘ F (j + 1)) V y + iteratedFDerivWithin ℝ k Bt V y := by
     rw [iteratedFDerivWithin_congr heq hy k]
@@ -110,7 +110,7 @@ theorem iter_step_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
       ‖iteratedFDerivWithin ℝ k (F (j + 1)) V y‖ :=
     L.norm_iteratedFDerivWithin_comp_left _ hU hy k
   have h3 : ‖iteratedFDerivWithin ℝ k Bt V y‖ ≤ R :=
-    (corrBilin_O35 (E := E) (s + j)).norm_iteratedFDerivWithin_le_of_bilinear hΓ (hF j) hU hy
+    (corrBilin (E := E) (s + j)).norm_iteratedFDerivWithin_le_of_bilinear hΓ (hF j) hU hy
       (by exact_mod_cast le_top)
   rw [h1, hsplit]
   constructor
@@ -121,7 +121,7 @@ theorem iter_step_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     linarith
 
 omit [FiniteDimensional ℝ E] in
-theorem sum_shift_le_O35 (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) (j k : ℕ) :
+theorem sum_shift_le (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) (j k : ℕ) :
     ∑ i ∈ Finset.range (k + 1), N (j + 1 + i) ≤ ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) := by
   rw [Finset.sum_range_succ' (fun i => N (j + i)) (k + 1)]
   have : ∑ i ∈ Finset.range (k + 1), N (j + 1 + i) = ∑ i ∈ Finset.range (k + 1), N (j + (i + 1)) :=
@@ -130,11 +130,11 @@ theorem sum_shift_le_O35 (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) (j k : ℕ) :
   exact le_add_of_nonneg_right (hN _)
 
 omit [FiniteDimensional ℝ E] in
-theorem sum_mono_O35 (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) {a b : ℕ} (h : a ≤ b) :
+theorem sum_mono (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) {a b : ℕ} (h : a ≤ b) :
     ∑ i ∈ Finset.range a, N i ≤ ∑ i ∈ Finset.range b, N i :=
   Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h) (fun i _ _ => hN i)
 
-theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
+theorem chartCovModel_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
     ∀ j : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ T : (p : M) → Tensor0SSpace s I p,
@@ -147,7 +147,7 @@ theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : S
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ ≤
         C * ∑ i ∈ Finset.range (k + 1), ‖tensor0SModelInChart (s + (j + i)) c
           (iteratedMetricCovariantDerivative g s T (j + i)) y‖ := by
-  have hV := isOpen_chartSet_O35 (I := I) c hW
+  have hV := isOpen_chartSet (I := I) c hW
   induction k with
   | zero =>
     intro j
@@ -159,15 +159,15 @@ theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : S
     intro j
     obtain ⟨C₁, hC₁, h₁⟩ := ih j
     obtain ⟨C₂, hC₂, h₂⟩ := ih (j + 1)
-    obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound_O35 g c hK (fun y hy => (hKW hy).1) k
+    obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound g c hK (fun y hy => (hKW hy).1) k
     have : CompleteSpace E := FiniteDimensional.complete ℝ E
-    set b := ‖corrBilin_O35 (E := E) (s + j)‖
+    set b := ‖corrBilin (E := E) (s + j)‖
     refine ⟨C₁ + C₂ + b * MΓ * C₁ * 2 ^ k, by positivity, fun T hT y hy k' hk' => ?_⟩
     set N : ℕ → ℝ := fun n => ‖tensor0SModelInChart (s + n) c
       (iteratedMetricCovariantDerivative g s T n) y‖ with hNdef
     have hN : ∀ n, 0 ≤ N n := fun n => norm_nonneg _
     have hS : ∑ i ∈ Finset.range (k + 1), N (j + i) ≤ ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) :=
-      sum_mono_O35 (fun i => N (j + i)) (fun i => hN _) (by omega)
+      sum_mono (fun i => N (j + i)) (fun i => hN _) (by omega)
     have hS0 : 0 ≤ ∑ i ∈ Finset.range (k + 1), N (j + i) :=
       Finset.sum_nonneg (fun i _ => hN _)
     rcases Nat.lt_or_ge k' (k + 1) with hlt | hge
@@ -179,11 +179,11 @@ theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : S
           have : 0 ≤ b * MΓ * C₁ * 2 ^ k := by positivity
           linarith
     · obtain rfl : k' = k + 1 := by omega
-      have hstep := (iter_step_O35 g s T c hW hT (hKW hy) j k).1
+      have hstep := (iter_step g s T c hW hT (hKW hy) j k).1
       simp only at hstep
       have hA := h₂ T hT y hy k le_rfl
       have hA' : ∑ i ∈ Finset.range (k + 1), N (j + 1 + i) ≤
-          ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) := sum_shift_le_O35 N hN j k
+          ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) := sum_shift_le N hN j k
       have hR : ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
           ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
             (leviCivitaConnectionOfMetric g) c)
@@ -219,7 +219,7 @@ theorem chartCovModel_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : S
             b * (2 ^ k * (MΓ * (C₁ * ∑ i ∈ Finset.range (k + 1), N (j + i)))) := add_le_add hA hbR
         _ ≤ _ := by nlinarith
 
-theorem chartCovModel_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : IsOpen W)
+theorem chartCovModel (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : IsOpen W)
     {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : (p : M) → Tensor0SSpace s I p,
@@ -229,16 +229,16 @@ theorem chartCovModel_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (
       ∀ y ∈ K, ∀ k' ≤ k, ‖iteratedFDeriv ℝ k' (tensor0SModelInChart s c T) y‖ ≤
         C * ∑ i ∈ Finset.range (k + 1),
           ‖tensor0SModelInChart (s + i) c (iteratedMetricCovariantDerivative g s T i) y‖ := by
-  obtain ⟨C, hC, h⟩ := chartCovModel_within_O35 g c hW hK hKW s k 0
+  obtain ⟨C, hC, h⟩ := chartCovModel_within g c hW hK hKW s k 0
   refine ⟨C, hC, fun T hT y hy k' hk' => ?_⟩
   have h0 := h T hT y hy k' hk'
-  rw [iteratedFDerivWithin_of_isOpen k' (isOpen_chartSet_O35 c hW) (hKW hy)] at h0
+  rw [iteratedFDerivWithin_of_isOpen k' (isOpen_chartSet c hW) (hKW hy)] at h0
   refine h0.trans (le_of_eq ?_)
   congr 1
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [Nat.zero_add]
 
-theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
+theorem chartCovModelRev_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s j : ℕ) :
     ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ T : (p : M) → Tensor0SSpace s I p,
@@ -252,7 +252,7 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
         C * ∑ i ∈ Finset.range (j + k + 1), ‖iteratedFDerivWithin ℝ i
           (tensor0SModelInChart (s + 0) c (iteratedMetricCovariantDerivative g s T 0))
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ := by
-  have hV := isOpen_chartSet_O35 (I := I) c hW
+  have hV := isOpen_chartSet (I := I) c hW
   induction j with
   | zero =>
     intro k
@@ -265,9 +265,9 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
   | succ j ih =>
     intro k
     choose Cf hCf0 hCf using ih
-    obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound_O35 g c hK (fun y hy => (hKW hy).1) k
+    obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound g c hK (fun y hy => (hKW hy).1) k
     have : CompleteSpace E := FiniteDimensional.complete ℝ E
-    set b := ‖corrBilin_O35 (E := E) (s + j)‖
+    set b := ‖corrBilin (E := E) (s + j)‖
     set A := ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * Cf (k - i)
     have hA0 : 0 ≤ A := Finset.sum_nonneg (fun i _ => mul_nonneg (by positivity) (hCf0 _))
     refine ⟨Cf (k + 1) + b * MΓ * A,
@@ -279,7 +279,7 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
     have hG : ∀ n, 0 ≤ G n := fun n => norm_nonneg _
     set S := ∑ i ∈ Finset.range (j + 1 + k + 1), G i
     have hS0 : 0 ≤ S := Finset.sum_nonneg (fun i _ => hG i)
-    have hstep := (iter_step_O35 g s T c hW hT (hKW hy) j k).2
+    have hstep := (iter_step g s T c hW hT (hKW hy) j k).2
     simp only at hstep
     have h1 : ‖iteratedFDerivWithin ℝ (k + 1) (tensor0SModelInChart (s + j) c
         (iteratedMetricCovariantDerivative g s T j))
@@ -302,7 +302,7 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
         rw [iteratedFDerivWithin_of_isOpen i hV (hKW hy)]
         exact hΓ i hi' y hy
       have hFi := (hCf (k - i) T hT y hy).trans
-        (mul_le_mul_of_nonneg_left (sum_mono_O35 G hG (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
+        (mul_le_mul_of_nonneg_left (sum_mono G hG (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
           (hCf0 _))
       have hc : (0 : ℝ) ≤ k.choose i := by positivity
       calc (k.choose i : ℝ) * _ * _ ≤ (k.choose i : ℝ) * MΓ * (Cf (k - i) * S) := by gcongr
@@ -314,7 +314,7 @@ theorem chartCovModelRev_within_O35 (g : SmoothRiemannianMetric I M) (c : M) {W 
       _ ≤ Cf (k + 1) * S + b * (A * (MΓ * S)) := add_le_add h1 hbR
       _ = _ := by ring
 
-theorem chartCovModelRev_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
+theorem chartCovModelRev (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : (p : M) → Tensor0SSpace s I p,
@@ -323,14 +323,14 @@ theorem chartCovModelRev_O35 (g : SmoothRiemannianMetric I M) (c : M) {W : Set M
           (fun q => Tensor0SSpace s I q))) W →
       ∀ y ∈ K, ‖tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j) y‖ ≤
         C * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart s c T) y‖ := by
-  obtain ⟨C, hC, h⟩ := chartCovModelRev_within_O35 g c hW hK hKW s j 0
+  obtain ⟨C, hC, h⟩ := chartCovModelRev_within g c hW hK hKW s j 0
   refine ⟨C, hC, fun T hT y hy => ?_⟩
   have h0 := h T hT y hy
   rw [norm_iteratedFDerivWithin_zero] at h0
   refine h0.trans (le_of_eq ?_)
   congr 1
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [iteratedFDerivWithin_of_isOpen i (isOpen_chartSet_O35 c hW) (hKW hy)]
+  rw [iteratedFDerivWithin_of_isOpen i (isOpen_chartSet c hW) (hKW hy)]
   rfl
 
 end DifferentialGeometry.RicciFlow.LongTime

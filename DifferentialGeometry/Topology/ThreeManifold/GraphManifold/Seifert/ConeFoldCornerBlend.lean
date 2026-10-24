@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -129,20 +130,18 @@ theorem det_fderiv_cornerInfW_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
     have hF' : HasFDerivAt (σ.angleInfW ν) (fderiv ℝ (σ.angleInfW ν) z)
         (z + ((0 : ℝ) : ℂ) * I) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
-    (ρ := fun u : ℂ => u.im) (Θ := σ.angleInfW ν) (V := 1) (N := I) hSd hρd hΘd hγ
-    (by simp) hργ had hρN hΘN'
   have hfun : (fun u => (0 : ℂ) + ((outerProfile σ.constK Y₁ Y₂ u.im : ℝ) : ℂ) *
       exp ((σ.angleInfW ν u : ℂ) * I)) = σ.cornerInfW ν Y₁ Y₂ := by
     funext u
     simp [cornerInfW]
-  rw [hfun] at hdet
-  simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
-  intro h0'
-  rw [h0', zero_mul] at hdet
-  have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
-  have : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by positivity
-  linarith
+  have hprod_pos : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by
+    have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
+    positivity
+  have hdet := DifferentialGeometry.Analysis.det_fderiv_polar_ne_zero (c := 0)
+    (S := outerProfile σ.constK Y₁ Y₂) (ρ := fun u : ℂ => u.im)
+    (Θ := σ.angleInfW ν) (V := 1) (N := I) hSd hρd hΘd hγ (by simp) hργ had hρN hΘN'
+    (ne_of_gt hprod_pos)
+  rwa [hfun] at hdet
 
 theorem cornerInfW_eq_bridgeZero {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
     (hz : 0 < z.im) (hν : ν z = 0) (hy : z.im ≤ Y₁) : σ.cornerInfW ν Y₁ Y₂ z = σ.bridgeZero z := by

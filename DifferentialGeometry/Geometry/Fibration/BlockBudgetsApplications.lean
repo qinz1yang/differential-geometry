@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Arithmetic
 
-theorem slim_budget_le_KA2 {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) :
+theorem slim_budget_le {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) :
     (1 + σ) + (89 * 10 ^ 4 * Δ + 1) * (P * (1 + σ) / (10 ^ 5 * Δ)) ≤ 2 + 80 * P := by
   have hc : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
   have h1 : (89 * 10 ^ 4 * Δ + 1) * (P * (1 + σ) / (10 ^ 5 * Δ)) ≤ 18 * P := by
@@ -36,7 +36,7 @@ theorem slim_budget_le_KA2 {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0
       _ = 18 * P * (10 ^ 5 * Δ) := by ring
   linarith
 
-theorem edge_budget_le_KA2 {P Δ σ γ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1)
+theorem edge_budget_le {P Δ σ γ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1)
     (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) :
     (1 + σ) + (9 * Δ + 1) * (P * ((1 + σ) + 100 / 99 * (1 + γ)) / Δ) ≤ 2 + 80 * P := by
   have hΔ0 : 0 < Δ := by linarith
@@ -49,7 +49,7 @@ theorem edge_budget_le_KA2 {P Δ σ γ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (h
       _ = 50 * P * Δ := by ring
   linarith
 
-theorem zero_budget_le_KA2 {P ε e : ℝ} (hP : 1 ≤ P) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
+theorem zero_budget_le {P ε e : ℝ} (hP : 1 ≤ P) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
     (he : e ≤ 1 / 20) :
     (1 + ε) + (9 / 10 + 2 * e + 1) * (P * (1 + ε)) ≤ 2 + 80 * P := by
   have hA : P * (1 + ε) ≤ 2 * P := by nlinarith
@@ -58,7 +58,7 @@ theorem zero_budget_le_KA2 {P ε e : ℝ} (hP : 1 ≤ P) (hε0 : 0 ≤ ε) (hε1
     mul_le_mul (by linarith) hA hA0 (by norm_num)
   linarith
 
-theorem edgeMarker_budget_le_KA2 {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ)
+theorem edgeMarker_budget_le {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ)
     (hσ1 : σ ≤ 1) (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hn : 0 ≤ n) :
     (1 + γ) + (10 * Δ + 1) * (P * (1 + γ) / Δ +
@@ -102,7 +102,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem cgp02_scale_tag_budget
+theorem scale_tag_budget
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (x : X)
     (v : TangentSpace 𝓘(ℝ, E3) x) :
@@ -112,7 +112,7 @@ theorem cgp02_scale_tag_budget
   exact norm_mvfderiv_scaleBlock_le_riemannian (W := ℝ²) g hmetric hΛ L.lipschitz_scale
     ((L.contMDiff_scale x).mdifferentiableAt (by simp)) (hρ x).le v
 
-theorem cgp02_constant_radius_tag_budget
+theorem constant_radius_tag_budget
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ)
     (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1)
@@ -127,27 +127,27 @@ theorem cgp02_constant_radius_tag_budget
   have hν : 0 ≤ Real.sqrt (g.inner x v v) := Real.sqrt_nonneg _
   have hΔ0 : 0 < Δ := by linarith
   rcases i with j | j | j | i | bb
-  · have h := circle_block_budget_KA2 L ((Set.Finite.mem_toFinset _).mp j.2) hx v
+  · have h := circle_block_budget L ((Set.Finite.mem_toFinset _).mp j.2) hx v
     refine h.trans (mul_le_mul_of_nonneg_right ?_ hν)
     linarith
-  · have h := slim_block_budget_KA2 L hΔ0 hσs.1 ((Set.Finite.mem_toFinset _).mp j.2) hx v
+  · have h := slim_block_budget L hΔ0 hσs.1 ((Set.Finite.mem_toFinset _).mp j.2) hx v
     exact h.trans (mul_le_mul_of_nonneg_right
-      (slim_budget_le_KA2 hP1 hΔ hσs.1 hσs.2) hν)
+      (slim_budget_le hP1 hΔ hσs.1 hσs.2) hν)
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    have h := edge_block_budget_KA2 L.edge hΔ0 hσc.1 hγc.1 L.contMDiff_scale.continuous hj
+    have h := edge_block_budget L.edge hΔ0 hσc.1 hγc.1 L.contMDiff_scale.continuous hj
       (hmargin j.1 hj) hx v
     exact h.trans (mul_le_mul_of_nonneg_right
-      (edge_budget_le_KA2 hP1 hΔ hσc.1 hσc.2 hγc.1 hγc.2) hν)
-  · have h := zero_block_budget_KA2 (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)) hmetric
+      (edge_budget_le hP1 hΔ hσc.1 hσc.2 hγc.1 hγc.2) hν)
+  · have h := zero_block_budget (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)) hmetric
       hεr.1 (by linarith) hx v
     exact h.trans (mul_le_mul_of_nonneg_right
-      (zero_budget_le_KA2 hP1 hεr.1 hεr.2 he) hν)
+      (zero_budget_le hP1 hεr.1 hεr.2 he) hν)
   · cases bb
     · exact absurd rfl hiρ
     · exact absurd rfl hiE
 
 open Classical in
-theorem cgp02_edgeMarker_tag_budget
+theorem edgeMarker_tag_budget
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1)
@@ -160,8 +160,8 @@ theorem cgp02_edgeMarker_tag_budget
         Real.sqrt (g.inner x v v) := by
   have hP1 := cgpProfileBound_spec.1
   have hν : 0 ≤ Real.sqrt (g.inner x v v) := Real.sqrt_nonneg _
-  have h := edgeMarker_block_budget_KA2 L (by linarith) hΛ hσc.1 hγc.1 hmargin hx v
-  exact h.trans (mul_le_mul_of_nonneg_right (edgeMarker_budget_le_KA2 hP1 hΔ hσc.1 hσc.2 hγc.1
+  have h := edgeMarker_block_budget L (by linarith) hΛ hσc.1 hγc.1 hmargin hx v
+  exact h.trans (mul_le_mul_of_nonneg_right (edgeMarker_budget_le hP1 hΔ hσc.1 hσc.2 hγc.1
     hγc.2 hΛ hΔΛ (Nat.cast_nonneg _)) hν)
 
 end Tags

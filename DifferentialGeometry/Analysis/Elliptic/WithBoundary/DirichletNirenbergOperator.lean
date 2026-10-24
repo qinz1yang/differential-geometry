@@ -148,7 +148,7 @@ private theorem exists_norm_nirenbergTest_le
   let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   let f := nirenbergTestFunction k h η v
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have hroom := (Metric.cthickening_mono hh (tsupport η)).trans hηs
   have hf : MemWkp 1 2 f Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hroom).mono_set

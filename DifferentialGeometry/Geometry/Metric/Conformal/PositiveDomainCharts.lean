@@ -165,8 +165,8 @@ private theorem finite_buffered_charts {K : Set M} (hK : IsCompact K)
       (contMDiffOn_chart_symm (I := 𝓘(ℝ, E)) (x := (i : M)))
       (contMDiffOn_chart (I := 𝓘(ℝ, E)) (x := (i : M))) (0 : E) e
     refine ⟨hs.1, hs.2, isCompact_closedBall _ _, isCompact_closedBall _ _, ?_, ?_, ?_⟩
-    · exact Metric.closedBall_subset_closedBall (by linarith [hr i])
-    · exact (Metric.closedBall_subset_closedBall (by linarith [hr i])).trans (hrs i)
+    · exact _root_.Metric.closedBall_subset_closedBall (by linarith [hr i])
+    · exact (_root_.Metric.closedBall_subset_closedBall (by linarith [hr i])).trans (hrs i)
     · intro a ha z hz
       have hzε : ‖z‖ ≤ ε := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
       have ha' : dist a ((c i).symm i) ≤ r i := ha

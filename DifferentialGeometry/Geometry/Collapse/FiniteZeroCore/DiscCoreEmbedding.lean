@@ -39,7 +39,7 @@ variable {EB F : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
   {N : Type} [TopologicalSpace N] [ChartedSpace E3 N]
 
-theorem discCore_symm_isSmoothEmbedding_R74
+theorem discCore_symm_isSmoothEmbedding
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T) :
     let := discCoreChartedSpace D hd T hT
@@ -71,7 +71,7 @@ theorem discCore_symm_isSmoothEmbedding_R74
         exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
           (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero)
 
-theorem discCore_comp_isSmoothEmbedding_R74
+theorem discCore_comp_isSmoothEmbedding
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T)
     (Ψ : PartialDiffeomorph I3 I3 X N ∞)
@@ -86,7 +86,7 @@ theorem discCore_comp_isSmoothEmbedding_R74
   let := discCoreChartedSpace D hd T hT
   let := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
     (I := morseModelWithCornersHalfSpace 2) (n := ∞) (discCoreHomeomorph D T).symm
-  have h1 := discCore_symm_isSmoothEmbedding_R74 D hd T hT
+  have h1 := discCore_symm_isSmoothEmbedding D hd T hT
   let J : ModelWithCorners ℝ (EB × F) (ModelProd HB F) := IB.prod 𝓘(ℝ, F)
   let L : (EB × F) ≃L[ℝ] E3 := ContinuousLinearEquiv.ofFinrankEq (by rw [hd]; simp)
   let e : ModelProd HB F ≃ₜ E3 := J.toHomeomorph.trans L.toHomeomorph

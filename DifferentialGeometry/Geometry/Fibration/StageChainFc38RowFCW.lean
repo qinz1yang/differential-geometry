@@ -38,10 +38,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-theorem fc38_row_final_FCW {cadj : ℝ}
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem circle_remainder_row {cadj : ℝ}
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -49,53 +49,53 @@ theorem fc38_row_final_FCW {cadj : ℝ}
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
-    (K₃ D₃ : SmoothCompactOneDomain_BCF C.slimBs_ZSP35)
-    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35)
-    (hKs : C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
+    (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
+    (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
+    (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hKF : Disjoint (K₃.carrier \
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-      C.slimFacePoints_ZSP35)
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+      C.slimFacePoints)
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35)))
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hdD : D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) =
+        (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs) =
       ((K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35)) ∩
-          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35)) ∪
-        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∩
-          C.slimFacePoints_ZSP35))
-    (hcpt : IsCompact (C.edgeM2_EFE K₃ ∩
-      Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ})) :
-    type_of% (C.gaf07_circle_row_GAFD hβ hd) ∧
-    type_of% (Gaf02ChainEJA.gaf07_circle_bundle_C14Z_EFE P C hβ hd) ∧
+            (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs)) ∩
+          Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
+        (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
+          C.slimFacePoints))
+    (hcpt : IsCompact (C.edgeM2 K₃ ∩
+      Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
+    type_of% (C.circle_row hβ hd) ∧
+    type_of% (Gaf02ChainEJA.circle_bundle P C hβ hd) ∧
     (∀ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-      type_of% (C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt hβ hd i) ∧
-      type_of% (C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt hβ hd i) ∧
-      type_of% (C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt hβ hd i)) ∧
-    (∀ w (hW : w ∈ C.toChain.finalBase_BAS 0)
+      type_of% (C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i) ∧
+      type_of% (C.toChain.circle_chart_map C.c_two_lt hβ hd i) ∧
+      type_of% (C.toChain.circle_local_trivial C.c_two_lt hβ hd i)) ∧
+    (∀ w (hW : w ∈ C.toChain.finalBase 0)
       (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
       (hm : 9 / 10 * ρ i.1 < blockMarkerCLM
         (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w)
       (hr : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w‖ <
         4 * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w),
-      type_of% (C.toGaf02ChainE.gaf07_circle_isotopy_GAFD C.c_two_lt hβ hd w hW i hm hr)) ∧
-    type_of% (fdc03_remainder_C14Z_FDC C.toGaf02ChainE (hσc.trans (by norm_num))) ∧
-    type_of% (C.fdc03_saturation_final_FCW A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ
+      type_of% (C.toGaf02ChainE.circle_isotopy C.c_two_lt hβ hd w hW i hm hr)) ∧
+    type_of% (edge_candidate_open_coverage_fibre_constancy C.toGaf02ChainE (hσc.trans (by norm_num))) ∧
+    type_of% (C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ
       hε0 hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD) ∧
-    type_of% (C.fdc03_remainder_compact_given_FCW hεr K₃ D₃ hD hKs hDreg) ∧
+    type_of% (C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg) ∧
     type_of% (C.edp06_rim_eq_whole_fibre_EFE hβ hd) ∧
     type_of% (C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) :=
-  ⟨C.gaf07_circle_row_GAFD hβ hd, Gaf02ChainEJA.gaf07_circle_bundle_C14Z_EFE P C hβ hd,
-    fun i => ⟨C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt hβ hd i,
-      C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt hβ hd i,
-      C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt hβ hd i⟩,
-    fun w hW i hm hr => C.toGaf02ChainE.gaf07_circle_isotopy_GAFD C.c_two_lt hβ hd w hW i hm hr,
-    fdc03_remainder_C14Z_FDC C.toGaf02ChainE (hσc.trans (by norm_num)),
-    C.fdc03_saturation_final_FCW A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ hε0 hε
+  ⟨C.circle_row hβ hd, Gaf02ChainEJA.circle_bundle P C hβ hd,
+    fun i => ⟨C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i,
+      C.toChain.circle_chart_map C.c_two_lt hβ hd i,
+      C.toChain.circle_local_trivial C.c_two_lt hβ hd i⟩,
+    fun w hW i hm hr => C.toGaf02ChainE.circle_isotopy C.c_two_lt hβ hd w hW i hm hr,
+    edge_candidate_open_coverage_fibre_constancy C.toGaf02ChainE (hσc.trans (by norm_num)),
+    C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ hε0 hε
       hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD,
-    C.fdc03_remainder_compact_given_FCW hεr K₃ D₃ hD hKs hDreg,
+    C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg,
     C.edp06_rim_eq_whole_fibre_EFE hβ hd,
     C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt⟩

@@ -9,20 +9,20 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionPrismX127R3
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
-open DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
-open DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127
-open DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127
-open DifferentialGeometry.Geometry.QuaternionProjectiveX127
-open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
+open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
+open DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
+open DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
+open DifferentialGeometry.Geometry.QuaternionProjective
+open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff Topology
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
 attribute [local instance] projectivePlaneFinrank_X127 sphereFourFinrank_X127
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -52,197 +52,197 @@ private theorem mfderiv_comp_surjective_X127
   rw [hv]
   exact hy
 
-noncomputable def prismHopfSourceDiffeomorph_X127 :
+noncomputable def prismHopfSourceDiffeomorph :
     Metric.sphere (0 : E4) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{0} :=
-  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127).trans
-    ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127).trans
+  (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient).trans
+    ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
       standardThreeSphereLiftDiffeomorph.{0})
 
-def prismProjectedHopf_X127 (n : ℕ) [NeZero n] :
-    (spaceForm_X127 n).Orbit → RealProjectivePlane :=
-  Quotient.lift prismProjectedHopfCover_X127 (by
+def prismProjectedHopf (n : ℕ) [NeZero n] :
+    (spaceForm n).Orbit → RealProjectivePlane :=
+  Quotient.lift prismProjectedHopfCover (by
     intro x y hxy
-    have hp : (spaceForm_X127 n).projection x =
-        (spaceForm_X127 n).projection y := Quotient.sound hxy
-    obtain ⟨γ, hγ⟩ := ((spaceForm_X127 n).projection_eq_iff x y).mp hp
-    obtain ⟨q, hq⟩ := prismQuotientGroupMap_surjective_X127 n γ
-    rw [← hγ, ← hq, prismQuotientGroupMap_action_X127]
-    exact (prismProjectedHopfCover_invariant_X127 n q x).symm)
+    have hp : (spaceForm n).projection x =
+        (spaceForm n).projection y := Quotient.sound hxy
+    obtain ⟨γ, hγ⟩ := ((spaceForm n).projection_eq_iff x y).mp hp
+    obtain ⟨q, hq⟩ := prismQuotientGroupMap_surjective n γ
+    rw [← hγ, ← hq, prismQuotientGroupMap_action]
+    exact (prismProjectedHopfCover_invariant n q x).symm)
 
-theorem prismProjectedHopf_projection_X127 (n : ℕ) [NeZero n]
+theorem prismProjectedHopf_projection (n : ℕ) [NeZero n]
     (x : Metric.sphere (0 : E4) 1) :
-    prismProjectedHopf_X127 n ((spaceForm_X127 n).projection x) =
-      prismProjectedHopfCover_X127 x := rfl
+    prismProjectedHopf n ((spaceForm n).projection x) =
+      prismProjectedHopfCover x := rfl
 
-theorem prismProjectedHopf_smooth_X127 (n : ℕ) [NeZero n] :
-    ContMDiff (𝓡 3) (𝓡 2) ∞ (prismProjectedHopf_X127 n) := by
+theorem prismProjectedHopf_smooth (n : ℕ) [NeZero n] :
+    ContMDiff (𝓡 3) (𝓡 2) ∞ (prismProjectedHopf n) := by
   apply IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
-    (spaceForm_X127 n).projection_isLocalDiffeomorph
-    (spaceForm_X127 n).projection_surjective ?_
-  have hfactor : prismProjectedHopf_X127 n ∘ (spaceForm_X127 n).projection =
-      prismProjectedHopfCover_X127 := by
+    (spaceForm n).projection_isLocalDiffeomorph
+    (spaceForm n).projection_surjective ?_
+  have hfactor : prismProjectedHopf n ∘ (spaceForm n).projection =
+      prismProjectedHopfCover := by
     funext x
-    exact prismProjectedHopf_projection_X127 n x
+    exact prismProjectedHopf_projection n x
   rw [hfactor]
   change ContMDiff (𝓡 3) (𝓡 2) ∞
-    (projectedHopf_X127 ∘
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127))
-  exact projectedHopf_smooth_X127.comp
+    (projectedHopf ∘
+      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient))
+  exact projectedHopf_smooth.comp
     (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-      rotateAmbient_X127).contMDiff
+      rotateAmbient).contMDiff
 
-theorem prismProjectedHopf_surjective_X127 (n : ℕ) [NeZero n] :
-    Function.Surjective (prismProjectedHopf_X127 n) := by
+theorem prismProjectedHopf_surjective (n : ℕ) [NeZero n] :
+    Function.Surjective (prismProjectedHopf n) := by
   intro b
-  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127
-  obtain ⟨x, hx⟩ := projectedHopf_surjective_X127 b
-  refine ⟨(spaceForm_X127 n).projection (d.symm x), ?_⟩
-  rw [prismProjectedHopf_projection_X127]
-  change projectedHopf_X127 (d (d.symm x)) = b
+  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
+  obtain ⟨x, hx⟩ := projectedHopf_surjective b
+  refine ⟨(spaceForm n).projection (d.symm x), ?_⟩
+  rw [prismProjectedHopf_projection]
+  change projectedHopf (d (d.symm x)) = b
   rw [d.apply_symm_apply]
   exact hx
 
-theorem prismProjectedHopfCover_mfderiv_surjective_X127
+theorem prismProjectedHopfCover_mfderiv_surjective
     (x : Metric.sphere (0 : E4) 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
-      prismProjectedHopfCover_X127 x) := by
-  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127
+      prismProjectedHopfCover x) := by
+  let d := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
   have h := mfderiv_comp_surjective_X127 (f := d)
-    (g := projectedHopf_X127) x
-    (projectedHopf_smooth_X127.mdifferentiableAt (by simp))
+    (g := projectedHopf) x
+    (projectedHopf_smooth.mdifferentiableAt (by simp))
     (d.contMDiff.mdifferentiableAt (by simp))
     ((d.mfderivToContinuousLinearEquiv (by simp) x).surjective)
     (projectedHopf_mfderiv_surjective_X127 (d x))
   change Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
-    (projectedHopf_X127 ∘
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127)) x)
+    (projectedHopf ∘
+      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient)) x)
   exact h
 
-theorem prismProjectedHopf_mfderiv_surjective_X127 (n : ℕ) [NeZero n]
-    (x : (spaceForm_X127 n).Orbit) :
-    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf_X127 n) x) := by
-  obtain ⟨z, rfl⟩ := (spaceForm_X127 n).projection_surjective x
-  have hfactor : prismProjectedHopf_X127 n ∘ (spaceForm_X127 n).projection =
-      prismProjectedHopfCover_X127 := by
+theorem prismProjectedHopf_mfderiv_surjective (n : ℕ) [NeZero n]
+    (x : (spaceForm n).Orbit) :
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf n) x) := by
+  obtain ⟨z, rfl⟩ := (spaceForm n).projection_surjective x
+  have hfactor : prismProjectedHopf n ∘ (spaceForm n).projection =
+      prismProjectedHopfCover := by
     funext y
-    exact prismProjectedHopf_projection_X127 n y
+    exact prismProjectedHopf_projection n y
   have hchain := mfderiv_comp z
-    ((prismProjectedHopf_smooth_X127 n).mdifferentiableAt (by simp))
-    (((spaceForm_X127 n).projection_isLocalDiffeomorph z).mdifferentiableAt (by simp))
+    ((prismProjectedHopf_smooth n).mdifferentiableAt (by simp))
+    (((spaceForm n).projection_isLocalDiffeomorph z).mdifferentiableAt (by simp))
   rw [hfactor] at hchain
   intro y
-  obtain ⟨v, hv⟩ := prismProjectedHopfCover_mfderiv_surjective_X127 z y
-  refine ⟨mfderiv (𝓡 3) (𝓡 3) (spaceForm_X127 n).projection z v, ?_⟩
+  obtain ⟨v, hv⟩ := prismProjectedHopfCover_mfderiv_surjective z y
+  refine ⟨mfderiv (𝓡 3) (𝓡 3) (spaceForm n).projection z v, ?_⟩
   have hc := congrArg (fun L => L v) hchain
-  change mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf_X127 n)
-      ((spaceForm_X127 n).projection z)
-      (mfderiv (𝓡 3) (𝓡 3) (spaceForm_X127 n).projection z v) = y
+  change mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf n)
+      ((spaceForm n).projection z)
+      (mfderiv (𝓡 3) (𝓡 3) (spaceForm n).projection z v) = y
   exact hc.symm.trans hv
 
-theorem prismProjectedHopf_isProper_X127 (n : ℕ) [NeZero n] :
-    IsProperMap (prismProjectedHopf_X127 n) := by
-  have hcont := (prismProjectedHopf_smooth_X127 n).continuous
-  apply isProperMap_iff_isCompact_preimage.mpr
+theorem prismProjectedHopf_isProper (n : ℕ) [NeZero n] :
+    IsProperMap (prismProjectedHopf n) := by
+  have hcont := (prismProjectedHopf_smooth n).continuous
+  apply _root_.isProperMap_iff_isCompact_preimage.mpr
   refine ⟨hcont, ?_⟩
   intro K hK
   exact isCompact_univ.of_isClosed_subset (hK.isClosed.preimage hcont)
     (by intro x hx; exact Set.mem_univ x)
 
-theorem prismHopfMap_flip_X127 (n : ℕ) [NeZero n]
+theorem prismHopfMap_flip (n : ℕ) [NeZero n]
     (x : Metric.sphere (0 : E4) 1) :
-    ((hopfMap (prismHopfSourceDiffeomorph_X127
+    ((hopfMap (prismHopfSourceDiffeomorph
       (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-        (prismQuotientGroupMap_X127 n (.xa 0)).val x))).down : E3) =
-      -((hopfMap (prismHopfSourceDiffeomorph_X127 x)).down : E3) := by
+        (prismQuotientGroupMap n (.xa 0)).val x))).down : E3) =
+      -((hopfMap (prismHopfSourceDiffeomorph x)).down : E3) := by
   let qflip : QuaternionGroup n := .xa 0
-  let γ := prismQuotientGroupMap_X127 n qflip
-  have hsign : star (value_X127 n qflip : Quaternion ℝ) * axisI_X127 *
-      (value_X127 n qflip : Quaternion ℝ) = -axisI_X127 := by
-    simpa [qflip, value_X127, characterQ_zero_X127] using j_flips_axisI_X127
+  let γ := prismQuotientGroupMap n qflip
+  have hsign : star (value n qflip : Quaternion ℝ) * axisI *
+      (value n qflip : Quaternion ℝ) = -axisI := by
+    simpa [qflip, value, characterQ_zero] using j_flips_axisI
   have hact : s3Quat
       ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x :
         Metric.sphere (0 : E4) 1)) =
-      (value_X127 n qflip : Quaternion ℝ) * s3Quat x := by
+      (value n qflip : Quaternion ℝ) * s3Quat x := by
     change s3Quat (γ.val (x : E4)) = _
-    rw [prismQuotientGroupMap_action_X127]
-    exact quaternionLeftHom_apply (value_X127 n qflip) (x : E4)
-  have hq : star ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) *
-      axisI_X127 * ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) =
-        -(star (s3Quat x) * axisI_X127 * s3Quat x) := by
+    rw [prismQuotientGroupMap_action]
+    exact quaternionLeftHom_apply (value n qflip) (x : E4)
+  have hq : star ((value n qflip : Quaternion ℝ) * s3Quat x) *
+      axisI * ((value n qflip : Quaternion ℝ) * s3Quat x) =
+        -(star (s3Quat x) * axisI * s3Quat x) := by
     calc
-      star ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) *
-          axisI_X127 * ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) =
+      star ((value n qflip : Quaternion ℝ) * s3Quat x) *
+          axisI * ((value n qflip : Quaternion ℝ) * s3Quat x) =
         star (s3Quat x) *
-          (star (value_X127 n qflip : Quaternion ℝ) * axisI_X127 *
-            (value_X127 n qflip : Quaternion ℝ)) * s3Quat x := by
+          (star (value n qflip : Quaternion ℝ) * axisI *
+            (value n qflip : Quaternion ℝ)) * s3Quat x := by
               rw [star_mul]
               noncomm_ring
-      _ = star (s3Quat x) * (-axisI_X127) * s3Quat x := by rw [hsign]
-      _ = -(star (s3Quat x) * axisI_X127 * s3Quat x) := by noncomm_ring
-  have hbase : axisBase_X127
-      ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) =
-        -axisBase_X127 (s3Quat x) := by
+      _ = star (s3Quat x) * (-axisI) * s3Quat x := by rw [hsign]
+      _ = -(star (s3Quat x) * axisI * s3Quat x) := by noncomm_ring
+  have hbase : axisBase
+      ((value n qflip : Quaternion ℝ) * s3Quat x) =
+        -axisBase (s3Quat x) := by
     calc
-      axisBase_X127 ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) =
-          imaginaryVector_X127
-            (star ((value_X127 n qflip : Quaternion ℝ) * s3Quat x) *
-              axisI_X127 * ((value_X127 n qflip : Quaternion ℝ) * s3Quat x)) := rfl
-      _ = imaginaryVector_X127 (-(star (s3Quat x) * axisI_X127 * s3Quat x)) :=
-        congrArg imaginaryVector_X127 hq
-      _ = -axisBase_X127 (s3Quat x) := imaginaryVector_neg_X127 _
+      axisBase ((value n qflip : Quaternion ℝ) * s3Quat x) =
+          imaginaryVector
+            (star ((value n qflip : Quaternion ℝ) * s3Quat x) *
+              axisI * ((value n qflip : Quaternion ℝ) * s3Quat x)) := rfl
+      _ = imaginaryVector (-(star (s3Quat x) * axisI * s3Quat x)) :=
+        congrArg imaginaryVector hq
+      _ = -axisBase (s3Quat x) := imaginaryVector_neg _
   calc
-    ((hopfMap (prismHopfSourceDiffeomorph_X127
+    ((hopfMap (prismHopfSourceDiffeomorph
       (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x))).down : E3) =
-        axisBase_X127 (s3Quat
+        axisBase (s3Quat
           (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x)) := by
       change ((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
             (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x))))).down : E3) = _
-      exact rotatedHopfVector_X127 _
-    _ = -axisBase_X127 (s3Quat x) := by rw [hact]; exact hbase
-    _ = -((hopfMap (prismHopfSourceDiffeomorph_X127 x)).down : E3) := by
-      change -axisBase_X127 (s3Quat x) =
+      exact rotatedHopfVector _
+    _ = -axisBase (s3Quat x) := by rw [hact]; exact hbase
+    _ = -((hopfMap (prismHopfSourceDiffeomorph x)).down : E3) := by
+      change -axisBase (s3Quat x) =
         -((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
-            (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127 x)))).down : E3)
-      rw [rotatedHopfVector_X127 x]
+          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
+            (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down : E3)
+      rw [rotatedHopfVector x]
 
-theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
-    (y : (spaceForm_X127 n).Orbit) :
-    IsConnected {z | prismProjectedHopf_X127 n z =
-      prismProjectedHopf_X127 n y} := by
-  let d := prismHopfSourceDiffeomorph_X127
-  obtain ⟨x₀, hx₀⟩ := (spaceForm_X127 n).projection_surjective y
+theorem prismProjectedHopf_fiber_connected (n : ℕ) [NeZero n]
+    (y : (spaceForm n).Orbit) :
+    IsConnected {z | prismProjectedHopf n z =
+      prismProjectedHopf n y} := by
+  let d := prismHopfSourceDiffeomorph
+  obtain ⟨x₀, hx₀⟩ := (spaceForm n).projection_surjective y
   let b : SphereTwoLift.{0} := hopfMap (d x₀)
-  have hY : prismProjectedHopf_X127 n y =
+  have hY : prismProjectedHopf n y =
       realProjectivePlaneQuotientMap b.down := by
     calc
-      prismProjectedHopf_X127 n y =
-          prismProjectedHopf_X127 n
-            ((spaceForm_X127 n).projection x₀) := congrArg (prismProjectedHopf_X127 n) hx₀.symm
-      _ = prismProjectedHopfCover_X127 x₀ :=
-        prismProjectedHopf_projection_X127 n x₀
+      prismProjectedHopf n y =
+          prismProjectedHopf n
+            ((spaceForm n).projection x₀) := congrArg (prismProjectedHopf n) hx₀.symm
+      _ = prismProjectedHopfCover x₀ :=
+        prismProjectedHopf_projection n x₀
       _ = realProjectivePlaneQuotientMap b.down := rfl
   by_cases hb : sphereTwoHeight b = -1
   · have hb' : sphereTwoHeight b ≠ 1 := by rw [hb]; norm_num
     let q : hopfLower.{0} := ⟨b, hb'⟩
-    let c : Circle → (spaceForm_X127 n).Orbit := fun w =>
-      (spaceForm_X127 n).projection
+    let c : Circle → (spaceForm n).Orbit := fun w =>
+      (spaceForm n).projection
         (d.symm (hopfLowerSection (q, w)))
     have hc : Continuous c := by
       dsimp [c]
-      exact (spaceForm_X127 n).projection_continuous.comp
+      exact (spaceForm n).projection_continuous.comp
         (d.symm.continuous.comp
           (contMDiff_hopfLowerSection.continuous.comp
             (continuous_const.prodMk continuous_id)))
-    have hcurve : ∀ w, prismProjectedHopf_X127 n (c w) =
+    have hcurve : ∀ w, prismProjectedHopf n (c w) =
         realProjectivePlaneQuotientMap b.down := by
       intro w
-      change prismProjectedHopf_X127 n
-        ((spaceForm_X127 n).projection
+      change prismProjectedHopf n
+        ((spaceForm n).projection
           (d.symm (hopfLowerSection (q, w)))) = _
-      rw [prismProjectedHopf_projection_X127 n]
+      rw [prismProjectedHopf_projection n]
       change realProjectivePlaneQuotientMap
         (hopfMap (d (d.symm (hopfLowerSection (q, w))))).down = _
       rw [d.apply_symm_apply]
@@ -250,26 +250,26 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
         exact hopfMap_hopfLowerSection (q, w)
       rw [hsecw]
     have hrange : Set.range c =
-        {z | prismProjectedHopf_X127 n z =
-          prismProjectedHopf_X127 n y} := by
+        {z | prismProjectedHopf n z =
+          prismProjectedHopf n y} := by
       ext z
       constructor
       · rintro ⟨w, rfl⟩
         calc
-          prismProjectedHopf_X127 n (c w) =
+          prismProjectedHopf n (c w) =
               realProjectivePlaneQuotientMap b.down := hcurve w
-          _ = prismProjectedHopf_X127 n y := hY.symm
+          _ = prismProjectedHopf n y := hY.symm
       · intro hz
-        obtain ⟨x, hx⟩ := (spaceForm_X127 n).projection_surjective z
+        obtain ⟨x, hx⟩ := (spaceForm n).projection_surjective z
         have hproj : realProjectivePlaneQuotientMap
             (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
           calc
             realProjectivePlaneQuotientMap (hopfMap (d x)).down =
-                prismProjectedHopf_X127 n
-                  ((spaceForm_X127 n).projection x) := by
-                    rw [prismProjectedHopf_projection_X127 n]
+                prismProjectedHopf n
+                  ((spaceForm n).projection x) := by
+                    rw [prismProjectedHopf_projection n]
                     rfl
-            _ = prismProjectedHopf_X127 n y := by rw [hx]; exact hz
+            _ = prismProjectedHopf n y := by rw [hx]; exact hz
             _ = realProjectivePlaneQuotientMap b.down := hY
         rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with
           hplus | hminus
@@ -289,20 +289,20 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
           refine ⟨w, ?_⟩
           dsimp [c]
           calc
-            (spaceForm_X127 n).projection
+            (spaceForm n).projection
                 (d.symm (hopfLowerSection (q, w))) =
-                (spaceForm_X127 n).projection x :=
-                  (congrArg (spaceForm_X127 n).projection hraw).symm
+                (spaceForm n).projection x :=
+                  (congrArg (spaceForm n).projection hraw).symm
             _ = z := hx
         · let q₁ : QuaternionGroup n := .xa 0
-          let γ := prismQuotientGroupMap_X127 n q₁
+          let γ := prismQuotientGroupMap n q₁
           let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
             (n := 3) γ.val x
-          have hπ : (spaceForm_X127 n).projection x₁ = z := by
+          have hπ : (spaceForm n).projection x₁ = z := by
             calc
-              (spaceForm_X127 n).projection x₁ =
-                  (spaceForm_X127 n).projection x :=
-                    (spaceForm_X127 n).projection_invariant γ x
+              (spaceForm n).projection x₁ =
+                  (spaceForm n).projection x :=
+                    (spaceForm n).projection_invariant γ x
               _ = z := hx
           have hbase : hopfMap (d x₁) = b := by
             apply ULift.ext
@@ -310,7 +310,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
             calc
               ((hopfMap (d x₁)).down : E3) =
                   -((hopfMap (d x)).down : E3) := by
-                    exact prismHopfMap_flip_X127 n x
+                    exact prismHopfMap_flip n x
               _ = -(-(b.down : E3)) := by rw [hminus]
               _ = b.down := by simp
           let w : Circle := unitOf (sphereSecond (d x₁))
@@ -325,10 +325,10 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
           refine ⟨w, ?_⟩
           dsimp [c]
           calc
-            (spaceForm_X127 n).projection
+            (spaceForm n).projection
                 (d.symm (hopfLowerSection (q, w))) =
-                (spaceForm_X127 n).projection x₁ :=
-                  (congrArg (spaceForm_X127 n).projection hraw).symm
+                (spaceForm n).projection x₁ :=
+                  (congrArg (spaceForm n).projection hraw).symm
             _ = z := hπ
     have hconn : IsConnected (Set.range c) := by
       simpa only [Set.image_univ] using
@@ -338,22 +338,22 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
     exact hconn
   · have hb' : sphereTwoHeight b ≠ -1 := hb
     let q : hopfUpper.{0} := ⟨b, hb'⟩
-    let c : Circle → (spaceForm_X127 n).Orbit := fun w =>
-      (spaceForm_X127 n).projection
+    let c : Circle → (spaceForm n).Orbit := fun w =>
+      (spaceForm n).projection
         (d.symm (hopfUpperSection (q, w)))
     have hc : Continuous c := by
       dsimp [c]
-      exact (spaceForm_X127 n).projection_continuous.comp
+      exact (spaceForm n).projection_continuous.comp
         (d.symm.continuous.comp
           (contMDiff_hopfUpperSection.continuous.comp
             (continuous_const.prodMk continuous_id)))
-    have hcurve : ∀ w, prismProjectedHopf_X127 n (c w) =
+    have hcurve : ∀ w, prismProjectedHopf n (c w) =
         realProjectivePlaneQuotientMap b.down := by
       intro w
-      change prismProjectedHopf_X127 n
-        ((spaceForm_X127 n).projection
+      change prismProjectedHopf n
+        ((spaceForm n).projection
           (d.symm (hopfUpperSection (q, w)))) = _
-      rw [prismProjectedHopf_projection_X127 n]
+      rw [prismProjectedHopf_projection n]
       change realProjectivePlaneQuotientMap
         (hopfMap (d (d.symm (hopfUpperSection (q, w))))).down = _
       rw [d.apply_symm_apply]
@@ -361,26 +361,26 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
         exact hopfMap_hopfUpperSection (q, w)
       rw [hsecw]
     have hrange : Set.range c =
-        {z | prismProjectedHopf_X127 n z =
-          prismProjectedHopf_X127 n y} := by
+        {z | prismProjectedHopf n z =
+          prismProjectedHopf n y} := by
       ext z
       constructor
       · rintro ⟨w, rfl⟩
         calc
-          prismProjectedHopf_X127 n (c w) =
+          prismProjectedHopf n (c w) =
               realProjectivePlaneQuotientMap b.down := hcurve w
-          _ = prismProjectedHopf_X127 n y := hY.symm
+          _ = prismProjectedHopf n y := hY.symm
       · intro hz
-        obtain ⟨x, hx⟩ := (spaceForm_X127 n).projection_surjective z
+        obtain ⟨x, hx⟩ := (spaceForm n).projection_surjective z
         have hproj : realProjectivePlaneQuotientMap
             (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
           calc
             realProjectivePlaneQuotientMap (hopfMap (d x)).down =
-                prismProjectedHopf_X127 n
-                  ((spaceForm_X127 n).projection x) := by
-                    rw [prismProjectedHopf_projection_X127 n]
+                prismProjectedHopf n
+                  ((spaceForm n).projection x) := by
+                    rw [prismProjectedHopf_projection n]
                     rfl
-            _ = prismProjectedHopf_X127 n y := by rw [hx]; exact hz
+            _ = prismProjectedHopf n y := by rw [hx]; exact hz
             _ = realProjectivePlaneQuotientMap b.down := hY
         rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with
           hplus | hminus
@@ -400,20 +400,20 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
           refine ⟨w, ?_⟩
           dsimp [c]
           calc
-            (spaceForm_X127 n).projection
+            (spaceForm n).projection
                 (d.symm (hopfUpperSection (q, w))) =
-                (spaceForm_X127 n).projection x :=
-                  (congrArg (spaceForm_X127 n).projection hraw).symm
+                (spaceForm n).projection x :=
+                  (congrArg (spaceForm n).projection hraw).symm
             _ = z := hx
         · let q₁ : QuaternionGroup n := .xa 0
-          let γ := prismQuotientGroupMap_X127 n q₁
+          let γ := prismQuotientGroupMap n q₁
           let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
             (n := 3) γ.val x
-          have hπ : (spaceForm_X127 n).projection x₁ = z := by
+          have hπ : (spaceForm n).projection x₁ = z := by
             calc
-              (spaceForm_X127 n).projection x₁ =
-                  (spaceForm_X127 n).projection x :=
-                    (spaceForm_X127 n).projection_invariant γ x
+              (spaceForm n).projection x₁ =
+                  (spaceForm n).projection x :=
+                    (spaceForm n).projection_invariant γ x
               _ = z := hx
           have hbase : hopfMap (d x₁) = b := by
             apply ULift.ext
@@ -421,7 +421,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
             calc
               ((hopfMap (d x₁)).down : E3) =
                   -((hopfMap (d x)).down : E3) := by
-                    exact prismHopfMap_flip_X127 n x
+                    exact prismHopfMap_flip n x
               _ = -(-(b.down : E3)) := by rw [hminus]
               _ = b.down := by simp
           let w : Circle := unitOf (sphereFirst (d x₁))
@@ -436,10 +436,10 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
           refine ⟨w, ?_⟩
           dsimp [c]
           calc
-            (spaceForm_X127 n).projection
+            (spaceForm n).projection
                 (d.symm (hopfUpperSection (q, w))) =
-                (spaceForm_X127 n).projection x₁ :=
-                  (congrArg (spaceForm_X127 n).projection hraw).symm
+                (spaceForm n).projection x₁ :=
+                  (congrArg (spaceForm n).projection hraw).symm
             _ = z := hπ
     have hconn : IsConnected (Set.range c) := by
       simpa only [Set.image_univ] using
@@ -453,17 +453,17 @@ attribute [local instance] projectivePlaneSurfaceChartedSpace_X127
   projectivePlaneProductChartedSpace_X127
 
 private def prismProjectedHopfTopMap_X127 (n : ℕ) [NeZero n] :
-    C((⊤ : TopologicalSpace.Opens (spaceForm_X127 n).Orbit),
+    C((⊤ : TopologicalSpace.Opens (spaceForm n).Orbit),
       RealProjectivePlane) :=
-  ⟨fun x => prismProjectedHopf_X127 n x.val,
-    (prismProjectedHopf_smooth_X127 n).continuous.comp
+  ⟨fun x => prismProjectedHopf n x.val,
+    (prismProjectedHopf_smooth n).continuous.comp
       continuous_subtype_val⟩
 
 private abbrev prismProjectedHopfFullPreimage_X127 (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
-    TopologicalSpace.Opens (spaceForm_X127 n).Orbit :=
-  ⟨prismProjectedHopf_X127 n ⁻¹' Q,
-    Q.isOpen.preimage (prismProjectedHopf_smooth_X127 n).continuous⟩
+    TopologicalSpace.Opens (spaceForm n).Orbit :=
+  ⟨prismProjectedHopf n ⁻¹' Q,
+    Q.isOpen.preimage (prismProjectedHopf_smooth n).continuous⟩
 
 private def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
@@ -479,21 +479,21 @@ private def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
       (prismProjectedHopfFullPreimage_X127 n Q) _).mp
     change ContMDiff (𝓡 3) (𝓡 3) ∞
       ((Subtype.val : (⊤ : TopologicalSpace.Opens
-        (spaceForm_X127 n).Orbit) → (spaceForm_X127 n).Orbit) ∘
+        (spaceForm n).Orbit) → (spaceForm n).Orbit) ∘
         (Subtype.val : TopologicalSpace.Opens.comap
           (prismProjectedHopfTopMap_X127 n) Q →
-          (⊤ : TopologicalSpace.Opens (spaceForm_X127 n).Orbit)))
+          (⊤ : TopologicalSpace.Opens (spaceForm n).Orbit)))
     exact contMDiff_subtype_val.comp contMDiff_subtype_val
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff
       (TopologicalSpace.Opens.comap (prismProjectedHopfTopMap_X127 n) Q) _).mp
     apply (ContMDiff.subtypeVal_comp_iff
-      (⊤ : TopologicalSpace.Opens (spaceForm_X127 n).Orbit) _).mp
+      (⊤ : TopologicalSpace.Opens (spaceForm n).Orbit) _).mp
     exact contMDiff_subtype_val
 
-noncomputable def prismHopfCircleFibration_X127 (n : ℕ) [NeZero n] :
-    CircleFibration (NoCuts.carrier (spaceForm_X127 n).manifold) ⊤ := by
-  let f := prismProjectedHopf_X127 n
+noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
+    CircleFibration (NoCuts.carrier (spaceForm n).manifold) ⊤ := by
+  let f := prismProjectedHopf n
   letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
       RealProjectivePlane := realProjectivePlaneSurface_X127.charts
   letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface_X127.kind) ∞
@@ -507,20 +507,20 @@ noncomputable def prismHopfCircleFibration_X127 (n : ℕ) [NeZero n] :
         ∃ Ψ : Diffeomorph (𝓡 3)
           ((SurfaceModel.model realProjectivePlaneSurface_X127.kind).prod (𝓡 1))
           (⟨f ⁻¹' Q, Q.isOpen.preimage
-            (prismProjectedHopf_smooth_X127 n).continuous⟩ :
-              TopologicalSpace.Opens (spaceForm_X127 n).Orbit)
+            (prismProjectedHopf_smooth n).continuous⟩ :
+              TopologicalSpace.Opens (spaceForm n).Orbit)
           (Q × Circle) ∞,
           ∀ x, (Ψ x).1.1 = f x := by
     intro y
-    exact Ehresmann.exists_circle_trivialization_of_proper_submersion_EFE
+    exact Ehresmann.exists_circle_trivialization_of_proper_submersion
       (J := SurfaceModel.model realProjectivePlaneSurface_X127.kind)
-      f (prismProjectedHopf_smooth_X127 n)
-      (prismProjectedHopf_isProper_X127 n)
-      (prismProjectedHopf_mfderiv_surjective_X127 n)
+      f (prismProjectedHopf_smooth n)
+      (prismProjectedHopf_isProper n)
+      (prismProjectedHopf_mfderiv_surjective n)
       (by simp)
       (fun y => by
-        obtain ⟨x, hx⟩ := prismProjectedHopf_surjective_X127 n y
-        simpa [hx] using prismProjectedHopf_fiber_connected_X127 n x)
+        obtain ⟨x, hx⟩ := prismProjectedHopf_surjective n y
+        simpa [hx] using prismProjectedHopf_fiber_connected n x)
       y
   choose Q hQ Ψ hΨ using hlocal
   exact
@@ -528,9 +528,9 @@ noncomputable def prismHopfCircleFibration_X127 (n : ℕ) [NeZero n] :
       projection := prismProjectedHopfTopMap_X127 n
       surjective := by
         intro y
-        obtain ⟨x, hx⟩ := prismProjectedHopf_surjective_X127 n y
+        obtain ⟨x, hx⟩ := prismProjectedHopf_surjective n y
         exact ⟨⟨x, Set.mem_univ x⟩, hx⟩
-      smooth := (prismProjectedHopf_smooth_X127 n).comp
+      smooth := (prismProjectedHopf_smooth n).comp
         contMDiff_subtype_val
       neighborhood := Q
       mem_neighborhood := hQ
@@ -544,17 +544,17 @@ noncomputable def prismHopfCircleFibration_X127 (n : ℕ) [NeZero n] :
         intro y x
         exact hΨ y (prismProjectedHopfOpenTransport_X127 n (Q y) x) }
 
-noncomputable def prismHopfRawPresentation_X127 (n : ℕ) [NeZero n] :
-    RawGraphPresentation (NoCuts.carrier (spaceForm_X127 n).manifold) :=
-  RawGraphPresentation.ofClosedCircleFibration (spaceForm_X127 n).manifold
-    (prismHopfCircleFibration_X127 n)
+noncomputable def prismHopfRawPresentation (n : ℕ) [NeZero n] :
+    RawGraphPresentation (NoCuts.carrier (spaceForm n).manifold) :=
+  RawGraphPresentation.ofClosedCircleFibration (spaceForm n).manifold
+    (prismHopfCircleFibration n)
 
 universe u
 
-theorem prismHopfRawPresentation_ulift_X127 (n : ℕ) [NeZero n] :
+theorem prismHopfRawPresentation_ulift (n : ℕ) [NeZero n] :
     Nonempty (RawGraphPresentation (NoCuts.carrier
-      ((spaceForm_X127 n).manifold.ulift.{0, u}))) :=
+      ((spaceForm n).manifold.ulift.{0, u}))) :=
   RawUniverseLift.nonempty_rawGraphPresentation_ulift
-    (spaceForm_X127 n).manifold (prismHopfRawPresentation_X127 n)
+    (spaceForm n).manifold (prismHopfRawPresentation n)
 
-end DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
+end DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw

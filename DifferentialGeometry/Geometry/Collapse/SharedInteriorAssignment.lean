@@ -133,7 +133,7 @@ theorem eventually_shared_interior_assignment (hdim : Module.finrank ℝ E = 3) 
   have hσ1 : σ < 1 := by linarith
   obtain ⟨w₁, hw₁, h1⟩ := h1 β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall
   obtain ⟨w₂, hw₂, hLC09⟩ :=
-    exists_kl618_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
+    exists_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
   refine ⟨min w₁ w₂, lt_min hw₁ hw₂, fun w hw hww hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [h1 w hw (hww.trans_le (min_le_left _ _)) hwc X g hmetric α hα hstand,
     hLC09 w hw (hww.trans_le (min_le_right _ _)) hwc X g hmetric α hα hstand] with i hi hmodel

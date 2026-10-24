@@ -14,13 +14,13 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem metricDerivNorm_self_S60 {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
+theorem metricDerivNorm_self {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
     [T2Space N] [IsManifold I ∞ N] (g R : SmoothRiemannianMetric I N) (q : ℕ) (x : N) :
     metricDerivNorm (I := I) q g g R x = 0 := by
   unfold metricDerivNorm metricDiffCovDerivAt
   simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
 
-theorem ckComp_abstract_S60 (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
+theorem ckComp_abstract (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [T2Space N]
       [IsManifold I ∞ N] {u : Set N}, IsOpen u → ∀ (A gHat gBase : SmoothRiemannianMetric I N),
       (∀ x ∈ u, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := I) q gHat gBase gBase x ≤ δ) →
@@ -34,7 +34,7 @@ theorem ckComp_abstract_S60 (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have h1 : ∀ y ∈ u, ∀ r : ℕ, r ≤ p → metricDerivNorm (I := I) r gBase gHat gHat y ≤ δ₂ := by
     intro y hy r hr
     exact metric_deriv_norm_reference_change_le (I := I) hu gBase gHat gBase p hδ₁0.le hδ₁1.le
-      hδ₁dim hδ₁bud (fun z _ s _ => by rw [metricDerivNorm_self_S60]; exact hδ₁0.le)
+      hδ₁dim hδ₁bud (fun z _ s _ => by rw [metricDerivNorm_self]; exact hδ₁0.le)
       (fun z hz s hs => (hhat z hz s hs).trans (min_le_left _ _)) y hy r hr
   exact metric_deriv_norm_reference_change_le (I := I) hu A gBase gHat p hδ₂0.le hδ₂1.le
     hδ₂dim hδ₂bud (fun z hz s hs => (hA z hz s hs).trans (min_le_right _ _)) h1 x hx q hq

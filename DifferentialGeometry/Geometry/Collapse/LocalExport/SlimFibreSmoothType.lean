@@ -25,7 +25,7 @@ variable {E₁ H₁ F₁ G₁ G₂ Y₁ N₁ N₂ : Type*} [NormedAddCommGroup E
   [TopologicalSpace N₁] [ChartedSpace G₁ N₁] [IsManifold J₁ ∞ N₁]
   [TopologicalSpace N₂] [ChartedSpace G₂ N₂] [IsManifold J₂ ∞ N₂]
 
-theorem nonempty_diffeomorph_regularFiber_of_iff_FPRE (f₁ : Y₁ → N₁) (b₁ : N₁)
+theorem nonempty_diffeomorph_regularFiber_of_iff (f₁ : Y₁ → N₁) (b₁ : N₁)
     (hf₁ : ContMDiff I₁ J₁ ∞ f₁) (hr₁ : ∀ y, f₁ y = b₁ → Surjective (mfderiv I₁ J₁ f₁ y))
     (f₂ : Y₁ → N₂) (b₂ : N₂) (hf₂ : ContMDiff I₁ J₂ ∞ f₂)
     (hr₂ : ∀ y, f₂ y = b₂ → Surjective (mfderiv I₁ J₂ f₂ y))
@@ -69,39 +69,39 @@ local notation "𝓘F" => 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank �
 
 namespace SlimChart
 
-abbrev slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
+abbrev slabMap (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r →
       lineBallOpens r :=
   realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r
 
-theorem contMDiff_slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (c.slabMap_FPRE r) :=
+theorem contMDiff_slabMap (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (c.slabMap r) :=
   contMDiff_realSlabMap isOpen_ball
     (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) r
 
-theorem surjective_mfderiv_slabMap_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
+theorem surjective_mfderiv_slabMap (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ)
     (x : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn r) :
-    Surjective (mfderiv I 𝓘(ℝ, ℝ) (c.slabMap_FPRE r) x) :=
+    Surjective (mfderiv I 𝓘(ℝ, ℝ) (c.slabMap r) x) :=
   surjective_mfderiv_realSlabMap isOpen_ball
     (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain))
     (fun y hy hyr => c.regular y hy (hyr.trans_le hr)) x
 
-abbrev fibreChartedSpace_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
+abbrev fibreChartedSpace (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
-      {x // c.slabMap_FPRE r x = a} :=
-  regularFiberChartedSpace (c.slabMap_FPRE r) a (c.contMDiff_slabMap_FPRE r)
-    (fun x _ => c.surjective_mfderiv_slabMap_FPRE hr x)
+      {x // c.slabMap r x = a} :=
+  regularFiberChartedSpace (c.slabMap r) a (c.contMDiff_slabMap r)
+    (fun x _ => c.surjective_mfderiv_slabMap hr x)
 
-abbrev zeroPoint_FPRE (hΔ : 0 < Δ) : lineBallOpens (905 * 10 ^ 3 * Δ) :=
+abbrev zeroPoint (hΔ : 0 < Δ) : lineBallOpens (905 * 10 ^ 3 * Δ) :=
   ⟨0, zero_mem_lineBallOpens (by positivity)⟩
 
-abbrev liftPoint_FPRE {r r' : ℝ} (h : r ≤ r') (a : lineBallOpens r) : lineBallOpens r' :=
+abbrev liftPoint {r r' : ℝ} (h : r ≤ r') (a : lineBallOpens r) : lineBallOpens r' :=
   ⟨a.1, mem_lineBallOpens_iff.mpr ((mem_lineBallOpens_iff.mp a.2).trans_le h)⟩
 
-theorem sigmaCompactSpace_slab_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
+theorem sigmaCompactSpace_slab (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     SigmaCompactSpace (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn r) := by
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
@@ -110,46 +110,46 @@ theorem sigmaCompactSpace_slab_FPRE (c : SlimChart g hEnorm Δ σ α) (r : ℝ) 
     (realSlabOpens _ _ _ _ r).isOpen.locallyCompactSpace
   infer_instance
 
-theorem nonempty_diffeomorph_fibre_slab_FPRE (c : SlimChart g hEnorm Δ σ α) {r r' : ℝ}
+theorem nonempty_diffeomorph_fibre_slab (c : SlimChart g hEnorm Δ σ α) {r r' : ℝ}
     (hrr : r ≤ r') (hr' : r' ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
-    letI := c.fibreChartedSpace_FPRE (hrr.trans hr') a
-    letI := c.fibreChartedSpace_FPRE hr' (liftPoint_FPRE hrr a)
-    Nonempty ({x // c.slabMap_FPRE r x = a} ≃ₘ⟮𝓘F, 𝓘F⟯
-      {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a}) := by
-  let _ := c.fibreChartedSpace_FPRE (hrr.trans hr') a
-  let _ := c.fibreChartedSpace_FPRE hr' (liftPoint_FPRE hrr a)
+    letI := c.fibreChartedSpace (hrr.trans hr') a
+    letI := c.fibreChartedSpace hr' (liftPoint hrr a)
+    Nonempty ({x // c.slabMap r x = a} ≃ₘ⟮𝓘F, 𝓘F⟯
+      {x // c.slabMap r' x = liftPoint hrr a}) := by
+  let _ := c.fibreChartedSpace (hrr.trans hr') a
+  let _ := c.fibreChartedSpace hr' (liftPoint hrr a)
   have hsub : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn r ≤ realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball
       c.coord c.lipschitz.continuous.continuousOn r' := fun x hx =>
     mem_realSlabOpens_iff.mpr ⟨(mem_realSlabOpens_iff.mp hx).1,
       (mem_realSlabOpens_iff.mp hx).2.trans_le hrr⟩
-  have hval : ∀ y : {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a}, c.coord y.1.1 = a.1 :=
+  have hval : ∀ y : {x // c.slabMap r' x = liftPoint hrr a}, c.coord y.1.1 = a.1 :=
     fun y => congrArg Subtype.val y.2
-  have hback : ∀ y : {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a},
+  have hback : ∀ y : {x // c.slabMap r' x = liftPoint hrr a},
       y.1.1 ∈ realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
         c.lipschitz.continuous.continuousOn r := fun y =>
     mem_realSlabOpens_iff.mpr ⟨(mem_realSlabOpens_iff.mp y.1.2).1, by
       rw [hval y]; exact mem_lineBallOpens_iff.mp a.2⟩
-  let φ : {x // c.slabMap_FPRE r x = a} → {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a} :=
+  let φ : {x // c.slabMap r x = a} → {x // c.slabMap r' x = liftPoint hrr a} :=
     fun x => ⟨TopologicalSpace.Opens.inclusion hsub x.1,
       Subtype.ext (show c.coord x.1.1 = a.1 from congrArg Subtype.val x.2)⟩
-  let ψ : {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a} → {x // c.slabMap_FPRE r x = a} :=
+  let ψ : {x // c.slabMap r' x = liftPoint hrr a} → {x // c.slabMap r x = a} :=
     fun y => ⟨⟨y.1.1, hback y⟩, Subtype.ext (hval y)⟩
   have hφ : ContMDiff 𝓘F 𝓘F ∞ φ := by
-    refine (contMDiff_regularFiber_iff (c.slabMap_FPRE r') (liftPoint_FPRE hrr a)
-      (c.contMDiff_slabMap_FPRE r') (fun x _ => c.surjective_mfderiv_slabMap_FPRE hr' x) φ).mpr ?_
-    exact (contMDiff_inclusion hsub).comp (contMDiff_regularFiberInclusion (c.slabMap_FPRE r) a
-      (c.contMDiff_slabMap_FPRE r)
-      (fun x _ => c.surjective_mfderiv_slabMap_FPRE (hrr.trans hr') x))
+    refine (contMDiff_regularFiber_iff (c.slabMap r') (liftPoint hrr a)
+      (c.contMDiff_slabMap r') (fun x _ => c.surjective_mfderiv_slabMap hr' x) φ).mpr ?_
+    exact (contMDiff_inclusion hsub).comp (contMDiff_regularFiberInclusion (c.slabMap r) a
+      (c.contMDiff_slabMap r)
+      (fun x _ => c.surjective_mfderiv_slabMap (hrr.trans hr') x))
   have hψ : ContMDiff 𝓘F 𝓘F ∞ ψ := by
-    refine (contMDiff_regularFiber_iff (c.slabMap_FPRE r) a
-      (c.contMDiff_slabMap_FPRE r)
-      (fun x _ => c.surjective_mfderiv_slabMap_FPRE (hrr.trans hr') x) ψ).mpr ?_
+    refine (contMDiff_regularFiber_iff (c.slabMap r) a
+      (c.contMDiff_slabMap r)
+      (fun x _ => c.surjective_mfderiv_slabMap (hrr.trans hr') x) ψ).mpr ?_
     refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
-    change ContMDiff 𝓘F I ∞ (fun y : {x // c.slabMap_FPRE r' x = liftPoint_FPRE hrr a} => y.1.1)
-    exact contMDiff_subtype_val.comp (contMDiff_regularFiberInclusion (c.slabMap_FPRE r')
-      (liftPoint_FPRE hrr a) (c.contMDiff_slabMap_FPRE r')
-      (fun x _ => c.surjective_mfderiv_slabMap_FPRE hr' x))
+    change ContMDiff 𝓘F I ∞ (fun y : {x // c.slabMap r' x = liftPoint hrr a} => y.1.1)
+    exact contMDiff_subtype_val.comp (contMDiff_regularFiberInclusion (c.slabMap r')
+      (liftPoint hrr a) (c.contMDiff_slabMap r')
+      (fun x _ => c.surjective_mfderiv_slabMap hr' x))
   exact ⟨{ toFun := φ
            invFun := ψ
            left_inv := fun x => rfl
@@ -157,14 +157,14 @@ theorem nonempty_diffeomorph_fibre_slab_FPRE (c : SlimChart g hEnorm Δ σ α) {
            contMDiff_toFun := hφ
            contMDiff_invFun := hψ }⟩
 
-theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
+theorem nonempty_diffeomorph_zeroFibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (a : lineBallOpens (905 * 10 ^ 3 * Δ)) :
-    letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-    letI := c.fibreChartedSpace_FPRE le_rfl a
-    Nonempty ({x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
-      {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = a}) := by
-  let _ := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-  let _ := c.fibreChartedSpace_FPRE le_rfl a
+    letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+    letI := c.fibreChartedSpace le_rfl a
+    Nonempty ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
+      {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a}) := by
+  let _ := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+  let _ := c.fibreChartedSpace le_rfl a
   have ha : |(a : ℝ)| < 905 * 10 ^ 3 * Δ := mem_lineBallOpens_iff.mp a.2
   have hR : 0 < (|(a : ℝ)| + 905 * 10 ^ 3 * Δ) / 2 := by
     have := abs_nonneg (a : ℝ); linarith
@@ -172,23 +172,23 @@ theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (h
   obtain ⟨-, Θ, hΘ1, -⟩ := c.trivial _ hR hRr
   have haR : a ∈ lineBallInner (905 * 10 ^ 3 * Δ) ((|(a : ℝ)| + 905 * 10 ^ 3 * Δ) / 2) :=
     mem_lineBallInner_iff.mpr (by linarith)
-  let φ : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} →
-      {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = a} :=
+  let φ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} →
+      {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} :=
     fun x => ⟨(Θ (x, ⟨a, haR⟩)).1, hΘ1 _⟩
-  let ψ : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = a} →
-      {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} :=
-    fun y => (Θ.symm ⟨y.1, show c.slabMap_FPRE _ y.1 ∈ lineBallInner _ _ by
+  let ψ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} →
+      {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} :=
+    fun y => (Θ.symm ⟨y.1, show c.slabMap _ y.1 ∈ lineBallInner _ _ by
       rw [y.2]; exact haR⟩).1
   have hφ : ContMDiff 𝓘F 𝓘F ∞ φ := by
-    refine (contMDiff_regularFiber_iff (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) a
-      (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x)
+    refine (contMDiff_regularFiber_iff (c.slabMap (905 * 10 ^ 3 * Δ)) a
+      (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
       φ).mpr ?_
     exact contMDiff_subtype_val.comp (Θ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
   have hψ : ContMDiff 𝓘F 𝓘F ∞ ψ := by
     refine contMDiff_fst.comp (Θ.symm.contMDiff.comp ?_)
     refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
-    exact contMDiff_regularFiberInclusion (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) a
-      (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x)
+    exact contMDiff_regularFiberInclusion (c.slabMap (905 * 10 ^ 3 * Δ)) a
+      (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
   refine ⟨{ toFun := φ
             invFun := ψ
             left_inv := fun x => ?_
@@ -199,7 +199,7 @@ theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (h
     rw [show (⟨(Θ (x, ⟨a, haR⟩)).1, _⟩ : _) = Θ (x, ⟨a, haR⟩) from rfl, Θ.symm_apply_apply]
   · apply Subtype.ext
     change (Θ ((Θ.symm ⟨y.1, _⟩).1, ⟨a, haR⟩)).1 = y.1
-    set q := Θ.symm ⟨y.1, show c.slabMap_FPRE _ y.1 ∈ lineBallInner _ _ by
+    set q := Θ.symm ⟨y.1, show c.slabMap _ y.1 ∈ lineBallInner _ _ by
       rw [y.2]; exact haR⟩ with hq
     have hq2 : q.2 = ⟨a, haR⟩ := by
       apply Subtype.ext
@@ -209,21 +209,21 @@ theorem nonempty_diffeomorph_zeroFibre_FPRE (c : SlimChart g hEnorm Δ σ α) (h
     have : (q.1, (⟨a, haR⟩ : lineBallInner _ _)) = q := by rw [← hq2]
     rw [this, hq, Θ.apply_symm_apply]
 
-theorem nonempty_diffeomorph_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem nonempty_diffeomorph_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
-    letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-    letI := c.fibreChartedSpace_FPRE hr a
-    Nonempty ({x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
-      {x // c.slabMap_FPRE r x = a}) := by
-  let _ := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-  let _ := c.fibreChartedSpace_FPRE hr a
-  let _ := c.fibreChartedSpace_FPRE le_rfl (liftPoint_FPRE hr a)
-  obtain ⟨Φ⟩ := c.nonempty_diffeomorph_zeroFibre_FPRE hΔ (liftPoint_FPRE hr a)
-  obtain ⟨Ψ⟩ := c.nonempty_diffeomorph_fibre_slab_FPRE hr le_rfl a
+    letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+    letI := c.fibreChartedSpace hr a
+    Nonempty ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
+      {x // c.slabMap r x = a}) := by
+  let _ := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+  let _ := c.fibreChartedSpace hr a
+  let _ := c.fibreChartedSpace le_rfl (liftPoint hr a)
+  obtain ⟨Φ⟩ := c.nonempty_diffeomorph_zeroFibre hΔ (liftPoint hr a)
+  obtain ⟨Ψ⟩ := c.nonempty_diffeomorph_fibre_slab hr le_rfl a
   exact ⟨Φ.trans Ψ.symm⟩
 
-def zeroFibreHomeomorph_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
-    {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ≃ₜ
+def zeroFibreHomeomorph (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
+    {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ≃ₜ
       {x // x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} where
   toFun x := ⟨x.1.1, (mem_realSlabOpens_iff.mp x.1.2).1, congrArg Subtype.val x.2⟩
   invFun y := ⟨⟨y.1, mem_realSlabOpens_iff.mpr ⟨y.2.1, by rw [y.2.2, abs_zero]; positivity⟩⟩,
@@ -233,8 +233,8 @@ def zeroFibreHomeomorph_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-theorem range_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : lineBallOpens r) :
-    range (fun x : {x // c.slabMap_FPRE r x = a} => (x.1 : M)) =
+theorem range_fibre (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : lineBallOpens r) :
+    range (fun x : {x // c.slabMap r x = a} => (x.1 : M)) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := by
   ext x
   constructor
@@ -246,17 +246,17 @@ theorem range_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : lineBa
       mem_realSlabOpens_iff.mpr ⟨hx, by rw [hxa]; exact mem_lineBallOpens_iff.mp a.2⟩
     exact ⟨⟨⟨x, hxS⟩, Subtype.ext hxa⟩, rfl⟩
 
-abbrev slabInner_FPRE (c : SlimChart g hEnorm Δ σ α) (R : ℝ) :
+abbrev slabInner (c : SlimChart g hEnorm Δ σ α) (R : ℝ) :
     TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
-  ⟨c.slabMap_FPRE (905 * 10 ^ 3 * Δ) ⁻¹' lineBallInner (905 * 10 ^ 3 * Δ) R,
+  ⟨c.slabMap (905 * 10 ^ 3 * Δ) ⁻¹' lineBallInner (905 * 10 ^ 3 * Δ) R,
     (lineBallInner (905 * 10 ^ 3 * Δ) R).isOpen.preimage (continuous_realSlabMap isOpen_ball _ _)⟩
 
-theorem image_trivialization_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {R : ℝ}
+theorem image_trivialization (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {R : ℝ}
     (hRr : R < 905 * 10 ^ 3 * Δ)
-    (Θ : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ×
-      lineBallInner (905 * 10 ^ 3 * Δ) R ≃ c.slabInner_FPRE R)
-    (hΘ : ∀ q, c.slabMap_FPRE (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) {P : ℝ → Prop}
+    (Θ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ×
+      lineBallInner (905 * 10 ^ 3 * Δ) R ≃ c.slabInner R)
+    (hΘ : ∀ q, c.slabMap (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) {P : ℝ → Prop}
     (hP : ∀ t, P t → |t| < R) :
     (fun q => ((Θ q).1 : M)) '' {q | P (q.2 : ℝ)} =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ P (c.coord x)} := by
@@ -273,7 +273,7 @@ theorem image_trivialization_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < �
     have hxS : x ∈ realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
         c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) :=
       mem_realSlabOpens_iff.mpr ⟨hx, hxR.trans hRr⟩
-    have hxU : (⟨x, hxS⟩ : realSlabOpens _ _ _ _ _) ∈ c.slabInner_FPRE R :=
+    have hxU : (⟨x, hxS⟩ : realSlabOpens _ _ _ _ _) ∈ c.slabInner R :=
       mem_lineBallInner_iff.mpr hxR
     refine ⟨Θ.symm ⟨⟨x, hxS⟩, hxU⟩, ?_, ?_⟩
     · have h := hc (Θ.symm ⟨⟨x, hxS⟩, hxU⟩)
@@ -284,48 +284,48 @@ theorem image_trivialization_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < �
     · change ((Θ (Θ.symm ⟨⟨x, hxS⟩, hxU⟩)).1 : M) = x
       rw [Θ.apply_symm_apply]
 
-theorem closedSlab_product_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem closedSlab_product (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr0 : 0 ≤ r) (hr : r < 905 * 10 ^ 3 * Δ) :
-    letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
+    letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
     ∃ R, r < R ∧ R < 905 * 10 ^ 3 * Δ ∧
-      ∃ (hy : zeroPoint_FPRE hΔ ∈ lineBallInner (905 * 10 ^ 3 * Δ) R)
-        (Θ : ({x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} ×
+      ∃ (hy : zeroPoint hΔ ∈ lineBallInner (905 * 10 ^ 3 * Δ) R)
+        (Θ : ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ×
           lineBallInner (905 * 10 ^ 3 * Δ) R) ≃ₘ⟮ModelWithCorners.prod 𝓘F 𝓘(ℝ, ℝ), I⟯
-            c.slabInner_FPRE R),
-        (∀ q, c.slabMap_FPRE (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) ∧
-        (∀ x, (Θ (x, ⟨zeroPoint_FPRE hΔ, hy⟩)).1 = x.1) ∧
+            c.slabInner R),
+        (∀ q, c.slabMap (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) ∧
+        (∀ x, (Θ (x, ⟨zeroPoint hΔ, hy⟩)).1 = x.1) ∧
         (fun q => ((Θ q).1 : M)) '' {q | |(q.2 : ℝ)| ≤ r} =
           {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ r} ∧
         (fun q => ((Θ q).1 : M)) '' {q | |(q.2 : ℝ)| = r} =
           {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| = r} := by
-  let _ := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
+  let _ := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
   have hR : 0 < (r + 905 * 10 ^ 3 * Δ) / 2 := by linarith
   have hRr : (r + 905 * 10 ^ 3 * Δ) / 2 < 905 * 10 ^ 3 * Δ := by linarith
   obtain ⟨hy, Θ, hΘ1, hΘ2⟩ := c.trivial _ hR hRr
   refine ⟨(r + 905 * 10 ^ 3 * Δ) / 2, by linarith, hRr, hy, Θ, hΘ1, hΘ2, ?_, ?_⟩
-  · exact c.image_trivialization_FPRE hΔ hRr Θ.toEquiv hΘ1 (P := fun t => |t| ≤ r)
+  · exact c.image_trivialization hΔ hRr Θ.toEquiv hΘ1 (P := fun t => |t| ≤ r)
       (fun t ht => by linarith)
-  · exact c.image_trivialization_FPRE hΔ hRr Θ.toEquiv hΘ1 (P := fun t => |t| = r)
+  · exact c.image_trivialization hΔ hRr Θ.toEquiv hΘ1 (P := fun t => |t| = r)
       (fun t ht => by linarith)
 
-theorem exists_embedding_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
+theorem exists_embedding_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
     (a : lineBallOpens (905 * 10 ^ 3 * Δ)) :
-    letI := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-    ∃ ι : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = zeroPoint_FPRE hΔ} → M,
+    letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+    ∃ ι : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} → M,
       ContMDiff 𝓘F I ∞ ι ∧ Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘F I ι y)) ∧
       range ι = {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := by
-  let _ := c.fibreChartedSpace_FPRE le_rfl (zeroPoint_FPRE hΔ)
-  let _ := c.fibreChartedSpace_FPRE le_rfl a
-  have _ := regularFiberIsManifold (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) (zeroPoint_FPRE hΔ)
-    (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x)
-  have _ := regularFiberIsManifold (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) a
-    (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x)
-  obtain ⟨Φ⟩ := c.nonempty_diffeomorph_fibre_FPRE hΔ le_rfl a
-  have hinc := contMDiff_regularFiberInclusion (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) a
-    (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x)
+  let _ := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
+  let _ := c.fibreChartedSpace le_rfl a
+  have _ := regularFiberIsManifold (c.slabMap (905 * 10 ^ 3 * Δ)) (zeroPoint hΔ)
+    (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
+  have _ := regularFiberIsManifold (c.slabMap (905 * 10 ^ 3 * Δ)) a
+    (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
+  obtain ⟨Φ⟩ := c.nonempty_diffeomorph_fibre hΔ le_rfl a
+  have hinc := contMDiff_regularFiberInclusion (c.slabMap (905 * 10 ^ 3 * Δ)) a
+    (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
   refine ⟨(Subtype.val : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) → M) ∘
-    (Subtype.val : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = a} → _) ∘ Φ,
+    (Subtype.val : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} → _) ∘ Φ,
     contMDiff_subtype_val.comp (hinc.comp Φ.contMDiff),
     Topology.IsEmbedding.subtypeVal.comp
       (Topology.IsEmbedding.subtypeVal.comp Φ.toHomeomorph.isEmbedding), fun y => ?_, ?_⟩
@@ -342,49 +342,49 @@ theorem exists_embedding_fibre_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 <
       rw [← mfderiv_comp y hd1 hΦd]
       have hid : (Φ.symm ∘ Φ) = id := funext Φ.symm_apply_apply
       rw [hid, mfderiv_id]
-    have hinjF := mfderiv_regularFiberInclusion_injective (c.slabMap_FPRE (905 * 10 ^ 3 * Δ)) a
-      (c.contMDiff_slabMap_FPRE _) (fun x _ => c.surjective_mfderiv_slabMap_FPRE le_rfl x) (Φ y)
+    have hinjF := mfderiv_regularFiberInclusion_injective (c.slabMap (905 * 10 ^ 3 * Δ)) a
+      (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x) (Φ y)
     have key : ∀ w, mfderiv 𝓘F 𝓘F Φ.symm (Φ y) (mfderiv 𝓘F 𝓘F Φ y w) = w :=
       fun w => congrArg (fun L => L w) hcomp
     intro u v huv
     rw [← key u, ← key v]
     exact congrArg _ (hinjF huv)
-  · change range ((fun x : {x // c.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = a} => (x.1 : M)) ∘ Φ) = _
-    rw [(show Surjective Φ from Φ.surjective).range_comp, c.range_fibre_FPRE a]
+  · change range ((fun x : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} => (x.1 : M)) ∘ Φ) = _
+    rw [(show Surjective Φ from Φ.surjective).range_comp, c.range_fibre a]
 
 end SlimChart
 
 namespace SlimPacket
 
-theorem smooth_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem smooth_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
-    letI := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ)
-    letI := P.fibreChartedSpace_FPRE hr a
-    IsManifold 𝓘F ∞ {x // P.slabMap_FPRE r x = a} ∧
-      Nonempty ({x // P.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = SlimChart.zeroPoint_FPRE hΔ}
-        ≃ₘ⟮𝓘F, 𝓘F⟯ {x // P.slabMap_FPRE r x = a}) ∧
-      CompactSpace {x // P.slabMap_FPRE r x = a} ∧
-      ConnectedSpace {x // P.slabMap_FPRE r x = a} ∧
-      (Nonempty ({x // P.slabMap_FPRE r x = a} ≃ₜ
+    letI := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
+    letI := P.fibreChartedSpace hr a
+    IsManifold 𝓘F ∞ {x // P.slabMap r x = a} ∧
+      Nonempty ({x // P.slabMap (905 * 10 ^ 3 * Δ) x = SlimChart.zeroPoint hΔ}
+        ≃ₘ⟮𝓘F, 𝓘F⟯ {x // P.slabMap r x = a}) ∧
+      CompactSpace {x // P.slabMap r x = a} ∧
+      ConnectedSpace {x // P.slabMap r x = a} ∧
+      (Nonempty ({x // P.slabMap r x = a} ≃ₜ
           Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∨
-        Nonempty ({x // P.slabMap_FPRE r x = a} ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) ∧
-      range (fun x : {x // P.slabMap_FPRE r x = a} => (x.1 : M)) =
+        Nonempty ({x // P.slabMap r x = a} ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) ∧
+      range (fun x : {x // P.slabMap r x = a} => (x.1 : M)) =
         {x | x ∈ ball p (10 ^ 6 * Δ) ∧ P.coord x = a} := by
-  let _ := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ)
-  let _ := P.fibreChartedSpace_FPRE hr a
-  obtain ⟨Φ⟩ := P.nonempty_diffeomorph_fibre_FPRE hΔ hr a
-  let ψ := (P.zeroFibreHomeomorph_FPRE hΔ).symm.trans Φ.toHomeomorph
+  let _ := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
+  let _ := P.fibreChartedSpace hr a
+  obtain ⟨Φ⟩ := P.nonempty_diffeomorph_fibre hΔ hr a
+  let ψ := (P.zeroFibreHomeomorph hΔ).symm.trans Φ.toHomeomorph
   have hcpt : CompactSpace {x // x ∈ ball p (10 ^ 6 * Δ) ∧ P.coord x = 0} :=
     isCompact_iff_compactSpace.mp (SlimChart.isCompact_zeroLevel hΔ P.toSlimChart).1
   have hconn := P.zeroLevel_connected
-  refine ⟨regularFiberIsManifold (P.slabMap_FPRE r) a (P.contMDiff_slabMap_FPRE r)
-      (fun x _ => P.surjective_mfderiv_slabMap_FPRE hr x), ⟨Φ⟩, ψ.compactSpace,
-    ψ.connectedSpace_iff.mp hconn, ?_, P.range_fibre_FPRE a⟩
+  refine ⟨regularFiberIsManifold (P.slabMap r) a (P.contMDiff_slabMap r)
+      (fun x _ => P.surjective_mfderiv_slabMap hr x), ⟨Φ⟩, ψ.compactSpace,
+    ψ.connectedSpace_iff.mp hconn, ?_, P.range_fibre a⟩
   rcases P.zeroLevel_type with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
   · exact Or.inl ⟨ψ.symm.trans d⟩
   · exact Or.inr ⟨ψ.symm.trans d⟩
 
-theorem gaf07_slim_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem slim_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r)
     (h : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord
       P.lipschitz.continuous.continuousOn r × ℝ → ℝ)
@@ -394,24 +394,24 @@ theorem gaf07_slim_fibre_type_FPRE (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 <
     {Q : Set (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord
       P.lipschitz.continuous.continuousOn r)} (hQ : IsCompact Q)
     (hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a.1 → y ∈ Q) :
-    letI := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ)
+    letI := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
     letI := regularFiberChartedSpace (fun y => h (y, 1)) a.1 (contMDiff_familySlice hh 1)
       (hreg 1 (right_mem_Icc.mpr zero_le_one))
-    Nonempty ({x // P.slabMap_FPRE (905 * 10 ^ 3 * Δ) x = SlimChart.zeroPoint_FPRE hΔ}
+    Nonempty ({x // P.slabMap (905 * 10 ^ 3 * Δ) x = SlimChart.zeroPoint hΔ}
         ≃ₘ⟮𝓘F, 𝓘F⟯ {y // h (y, 1) = a.1}) ∧
       CompactSpace {y // h (y, 1) = a.1} ∧ ConnectedSpace {y // h (y, 1) = a.1} ∧
       (Nonempty ({y // h (y, 1) = a.1} ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∨
         Nonempty ({y // h (y, 1) = a.1} ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
-  have := P.sigmaCompactSpace_slab_FPRE r
-  let _ := P.fibreChartedSpace_FPRE le_rfl (SlimChart.zeroPoint_FPRE hΔ)
-  let _ := P.fibreChartedSpace_FPRE hr a
+  have := P.sigmaCompactSpace_slab r
+  let _ := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
+  let _ := P.fibreChartedSpace hr a
   let _ := regularFiberChartedSpace (fun y => h (y, 0)) a.1 (contMDiff_familySlice hh 0)
     (hreg 0 (left_mem_Icc.mpr zero_le_one))
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a.1 (contMDiff_familySlice hh 1)
     (hreg 1 (right_mem_Icc.mpr zero_le_one))
-  obtain ⟨-, ⟨Φ₁⟩, hcpt, hconn, htype, -⟩ := P.smooth_fibre_type_FPRE hΔ hr a
-  obtain ⟨Φ₂⟩ := nonempty_diffeomorph_regularFiber_of_iff_FPRE (P.slabMap_FPRE r) a
-    (P.contMDiff_slabMap_FPRE r) (fun x _ => P.surjective_mfderiv_slabMap_FPRE hr x)
+  obtain ⟨-, ⟨Φ₁⟩, hcpt, hconn, htype, -⟩ := P.smooth_fibre_type hΔ hr a
+  obtain ⟨Φ₂⟩ := nonempty_diffeomorph_regularFiber_of_iff (P.slabMap r) a
+    (P.contMDiff_slabMap r) (fun x _ => P.surjective_mfderiv_slabMap hr x)
     (fun y => h (y, 0)) a.1 (contMDiff_familySlice hh 0)
     (hreg 0 (left_mem_Icc.mpr zero_le_one)) (fun y => by
       rw [h0 y]

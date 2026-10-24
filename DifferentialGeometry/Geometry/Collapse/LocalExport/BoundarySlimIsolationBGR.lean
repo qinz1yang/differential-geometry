@@ -21,7 +21,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
 
-theorem mfderiv_surjective_of_isSmoothEmbedding_BGR
+theorem mfderiv_surjective_of_isSmoothEmbedding
     {φ : EuclideanSpace ℝ (Fin 1) × F → M}
     (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF) (q : EuclideanSpace ℝ (Fin 1) × F) :
@@ -39,7 +39,7 @@ theorem mfderiv_surjective_of_isSmoothEmbedding_BGR
     (f := (mfderiv ((𝓡 1).prod IF) IM φ q).toLinearMap)).mp hinj
 
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-theorem mfderiv_comp_vertical_BGR
+theorem mfderiv_comp_vertical
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
     (hzero : ∀ z, Fd (φ (0, z)) = c) (b : EF) :
@@ -65,7 +65,7 @@ theorem mfderiv_comp_vertical_BGR
   exact h2.symm
 
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-theorem mfderiv_comp_horizontal_BGR
+theorem mfderiv_comp_horizontal
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} (a : EuclideanSpace ℝ (Fin 1)) :
     DifferentiableAt ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 ∧
@@ -98,7 +98,7 @@ theorem mfderiv_comp_horizontal_BGR
     rfl
   exact h3.symm.trans h2
 
-theorem exists_isOpen_slice_isolated_BGR
+theorem exists_isOpen_slice_isolated
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
     (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
@@ -107,7 +107,7 @@ theorem exists_isOpen_slice_isolated_BGR
       ∀ s ∈ O, Fd (φ (s • EuclideanSpace.single (0 : Fin 1) (1 : ℝ), z₀)) = c → s = 0 := by
   set e₁ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single (0 : Fin 1) (1 : ℝ) with he₁
   have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
-  obtain ⟨hgd, hgeq⟩ := mfderiv_comp_horizontal_BGR hφ hFd (z₀ := z₀) e₁
+  obtain ⟨hgd, hgeq⟩ := mfderiv_comp_horizontal hφ hFd (z₀ := z₀) e₁
   have hu : HasDerivAt (fun s : ℝ => Fd (φ (s • e₁, z₀)))
       (fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁) 0 := by
     have h1 : HasDerivAt (fun s : ℝ => s • e₁) e₁ 0 := by
@@ -120,12 +120,12 @@ theorem exists_isOpen_slice_isolated_BGR
   have hne : fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁ ≠ 0 := by
     intro h0
     apply hreg
-    have hsurj := mfderiv_surjective_of_isSmoothEmbedding_BGR hφ hdim (0, z₀)
+    have hsurj := mfderiv_surjective_of_isSmoothEmbedding hφ hdim (0, z₀)
     have hhor : ∀ a : EuclideanSpace ℝ (Fin 1),
         mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
           (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) =
           0 := fun a => by
-      rw [← (mfderiv_comp_horizontal_BGR hφ hFd (z₀ := z₀) a).2]
+      rw [← (mfderiv_comp_horizontal hφ hFd (z₀ := z₀) a).2]
       have ha : a = a 0 • e₁ := by
         ext i
         have hi : i = 0 := Subsingleton.elim _ _
@@ -143,7 +143,7 @@ theorem exists_isOpen_slice_isolated_BGR
         Prod.ext (add_zero a).symm (zero_add b).symm
       change mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
         (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, b)) = 0
-      rw [hsplit, map_add, hhor a, mfderiv_comp_vertical_BGR hφ hFd hzero b, add_zero]
+      rw [hsplit, map_add, hhor a, mfderiv_comp_vertical hφ hFd hzero b, add_zero]
     refine ContinuousLinearMap.ext fun w => ?_
     obtain ⟨v, rfl⟩ := hsurj w
     have hcomp := mfderiv_comp ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
@@ -168,9 +168,9 @@ theorem exists_isOpen_slice_isolated_BGR
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem exists_isOpen_inter_image_zero_eq_singleton_BGR
+theorem exists_isOpen_inter_image_zero_eq_singleton
     {f : M → H} {X : Set M} {B : Set H} {w : H}
-    (hchart : SmoothProductChartAt_BIFc IM IF (F := F) 1 f X B w) (hB : f '' X ⊆ B)
+    (hchart : SmoothProductChartAt IM IF (F := F) 1 f X B w) (hB : f '' X ⊆ B)
     (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF)
     {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {c : ℝ}
     (hfib : ∀ q ∈ X, f q = w → Fd q = c)
@@ -190,7 +190,7 @@ theorem exists_isOpen_inter_image_zero_eq_singleton_BGR
   have hreg' : mfderiv IM 𝓘(ℝ, ℝ) Fd (φ (0, z₀)) ≠ 0 := by
     rw [show φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀) = p from hp]
     exact hreg
-  obtain ⟨Os, hOs, h0Os, hOsE⟩ := exists_isOpen_slice_isolated_BGR hφ hdim hFd hzero hreg'
+  obtain ⟨Os, hOs, h0Os, hOsE⟩ := exists_isOpen_slice_isolated hφ hdim hFd hzero hreg'
   set O₁ : Set (EuclideanSpace ℝ (Fin 1)) := (fun t => t 0) ⁻¹' Os with hO₁def
   have hO₁ : IsOpen O₁ := hOs.preimage (EuclideanSpace.proj (0 : Fin 1)).continuous
   have h0O₁ : (0 : EuclideanSpace ℝ (Fin 1)) ∈ O₁ := h0Os

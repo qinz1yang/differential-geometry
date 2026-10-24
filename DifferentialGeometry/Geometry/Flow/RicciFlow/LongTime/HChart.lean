@@ -14,12 +14,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hchart_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
-    ∀ (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
+theorem hchart (H : FiniteVolumeHyperbolicModel.{u}) :
+    ∀ (A : CkAtlas (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
-          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas_CX3 A D (k + 1) δ F →
-          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, ckErr_S45 H H.metric 1 F j q ≤ ε :=
-  hchart_of_model_O43 H (hmodel_S112 H)
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
+          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, metricPullbackError H H.metric 1 F j q ≤ ε :=
+  hchart_of_model H (hmodel H)
 
 end DifferentialGeometry.RicciFlow.LongTime

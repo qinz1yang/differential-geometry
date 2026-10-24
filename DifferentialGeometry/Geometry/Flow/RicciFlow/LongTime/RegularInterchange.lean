@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regular_iff_not_mem_eventTimes_S74 {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem regular_iff_not_mem_eventTimes {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     (ht : 0 < (t : ℝ)) :
     H.time (H.activeStage t) < (t : ℝ) ↔ (t : ℝ) ∉ H.eventTimes := by
   constructor
@@ -32,34 +33,34 @@ theorem regular_iff_not_mem_eventTimes_S74 {H : ObservedHistory.{u}} {t : Icc (0
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem mem_eventTimes_slice_iff_S74 {s : RegularSlice F.observation}
-    {t : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon} (ht : 0 < (t : ℝ))
+theorem mem_eventTimes_slice_iff {s : RegularSlice F.observation}
+    {t : Icc (0 : ℝ) (sliceTowerHistory s).horizon} (ht : 0 < (t : ℝ))
     (hts : (t : ℝ) ≤ s.time) :
-    (t : ℝ) ∈ F.observation.eventTimes ↔ (t : ℝ) ∈ (sliceTowerHistory_CX2 s).eventTimes := by
+    (t : ℝ) ∈ F.observation.eventTimes ↔ (t : ℝ) ∈ (sliceTowerHistory s).eventTimes := by
   have h1 := F.observation.eventTimes_inter s.time s.positive.le
-  have h2 := (sliceTowerHistory_CX2 s).restrict_eventTimes (sliceTowerTime_CX2 s)
+  have h2 := (sliceTowerHistory s).restrict_eventTimes (sliceTowerTime s)
   have hmem : (t : ℝ) ∈ Ioc 0 s.time := ⟨ht, hts⟩
   constructor
   · intro h
     have h3 : (t : ℝ) ∈ F.observation.eventTimes ∩ Ioc 0 s.time := ⟨h, hmem⟩
     rw [h1] at h3
-    have h4 : (t : ℝ) ∈ ((sliceTowerHistory_CX2 s).restrict (sliceTowerTime_CX2 s)).eventTimes := h3
+    have h4 : (t : ℝ) ∈ ((sliceTowerHistory s).restrict (sliceTowerTime s)).eventTimes := h3
     rw [h2] at h4
     exact h4.1
   · intro h
-    have h4 : (t : ℝ) ∈ ((sliceTowerHistory_CX2 s).restrict (sliceTowerTime_CX2 s)).eventTimes := by
+    have h4 : (t : ℝ) ∈ ((sliceTowerHistory s).restrict (sliceTowerTime s)).eventTimes := by
       rw [h2]
       exact ⟨h, hmem⟩
     have h3 : (t : ℝ) ∈ (F.observation.observe s.time s.positive.le).eventTimes := h4
     rw [← h1] at h3
     exact h3.1
 
-theorem regular_iff_slice_S74 {s : RegularSlice F.observation}
-    {t : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon} (ht : 0 < (t : ℝ))
+theorem regular_iff_slice {s : RegularSlice F.observation}
+    {t : Icc (0 : ℝ) (sliceTowerHistory s).horizon} (ht : 0 < (t : ℝ))
     (hts : (t : ℝ) ≤ s.time) :
-    (sliceTowerHistory_CX2 s).time ((sliceTowerHistory_CX2 s).activeStage t) < (t : ℝ) ↔
+    (sliceTowerHistory s).time ((sliceTowerHistory s).activeStage t) < (t : ℝ) ↔
       (t : ℝ) ∉ F.observation.eventTimes := by
-  rw [regular_iff_not_mem_eventTimes_S74 ht]
-  exact not_congr (mem_eventTimes_slice_iff_S74 ht hts).symm
+  rw [regular_iff_not_mem_eventTimes ht]
+  exact not_congr (mem_eventTimes_slice_iff ht hts).symm
 
 end DifferentialGeometry.RicciFlow.LongTime

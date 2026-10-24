@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Extinction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Estimate.Pinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -297,17 +297,6 @@ def hamiltonRescaledInitialTime
       (hsel.2.2.1 i)).FlowTime :=
   ⟨0, (parabolicInterval P.D (Q.time i) (hamiltonBlowupScale (I := I) P Q i)
     (hsel.2.2.1 i)).initial_mem⟩
-
-def hamiltonRescaledBall
-    {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (Q : HamiltonBlowup M) (hsel : hamiltonBlowupPointSelection (I := I) P Q)
-    (i : Nat) (r : Real) (hr : 0 < r) :
-    Perelman.FlowMetricBall (hamiltonRescaledSolution (I := I) P Q hsel i)
-      (hamiltonRescaledInitialTime (I := I) P Q hsel i) where
-  center := Q.point i
-  radius := r
-  radius_pos := hr
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem hamilton_rm_scalar_ctl

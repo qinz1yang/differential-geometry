@@ -23,7 +23,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem stage_buffer_radius_interior_GAFS3 {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
+theorem stage_buffer_radius_interior {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
     (hsgΓ : sg < Γ / 200) (hint : Γ * ((80 * (5 / 3) + 31) * bb + 2) < 1) :
     128 * bb * sg ≤ 1 / 5 := by
   have h2 : bb * sg ≤ bb * (Γ / 200) := mul_le_mul_of_nonneg_left hsgΓ.le (by linarith)
@@ -34,7 +34,7 @@ local instance instMetricNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -43,7 +43,7 @@ local instance instChartedNC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -52,11 +52,11 @@ local instance instMetricCC14SIA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem row_nb_cw_interior {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hν : 0 < ν) (hν1 : ν < 1) (Γ sg eg : Fin 3 → ℝ)
     (hΓ : ∀ st, 0 < Γ st ∧ Γ st < 1)
     (hsg : ∀ st, 0 < sg st ∧ sg st < min (Γ st / 200) (Γ st ^ 3 / (100 * gafGraphConst st)))
@@ -73,7 +73,7 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -133,8 +133,8 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
                   cw st / (sg st * ρ (sel st x))) := by
   obtain ⟨σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, hrow⟩ :=
     fc27_row_GAF2 hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
-  refine ⟨fun st => nb_cw_stage_selection_GAFS3.choose st (bb st),
-    fun st => (nb_cw_stage_selection_GAFS3.choose_spec st (bb st) (hbb st)).1,
+  refine ⟨fun st => nb_cw_stage_selection.choose st (bb st),
+    fun st => (nb_cw_stage_selection.choose_spec st (bb st) (hbb st)).1,
     σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25
@@ -149,10 +149,10 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
   refine ⟨hA, ?_⟩
   intro I hI hIS hdisj
   have hsgb : 128 * bb st * sg st ≤ 1 / 5 :=
-    stage_buffer_radius_interior_GAFS3 (hbb st) (hΓ st).1
+    stage_buffer_radius_interior (hbb st) (hΓ st).1
       (lt_of_lt_of_le (hsg st).2 (min_le_left _ _))
       (hΓb st)
-  have hpart := (nb_cw_stage_selection_GAFS3.choose_spec st (bb st) (hbb st)).2
+  have hpart := (nb_cw_stage_selection.choose_spec st (bb st) (hbb st)).2
     X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   have hpart2 := hpart t1 (le_trans (by norm_num : (1 : ℝ) ≤ 1200) hΔ) t2 t3
     (le_of_lt (lt_trans t6 (by norm_num : (1 / 40 : ℝ) < 1 / 8))) t4 (sel st) (hsel st) (sg st)

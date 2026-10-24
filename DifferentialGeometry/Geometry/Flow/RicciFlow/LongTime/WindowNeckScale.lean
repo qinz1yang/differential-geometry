@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.EndpointAssemblyC11G
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CrossSlabProtCXJD
+import DifferentialGeometry.Analysis.Asymptotics.Composition
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hscale_of_fineBudget_P6HS {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ a M : ℝ}
+theorem hscale_of_fineBudget {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ a M : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
     (hbud : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
       p.recenterConstant * p.delta (H.time e.succ) ≤ 1 / 2 ∧
@@ -23,7 +24,7 @@ theorem hscale_of_fineBudget_P6HS {H : ObservedHistory.{u}} {p : CutoffParameter
       M < ((records e he).static b).neck.scale := by
   intro e he b hae
   obtain ⟨hΛδ, hM⟩ := hbud e he hae
-  have hlow := (records e he).inv_two_mul_delta_sq_lt_static_scale_C11G hΛδ b
+  have hlow := (records e he).inv_two_mul_delta_sq_lt_static_scale hΛδ b
   have hτ := H.time_nonneg e.succ
   have hpos : 0 < p.delta (H.time e.succ) ^ 4 * p.neckRadius (H.time e.succ) ^ 2 := by
     have h1 := p.delta_pos _ hτ
@@ -34,26 +35,26 @@ theorem hscale_of_fineBudget_P6HS {H : ObservedHistory.{u}} {p : CutoffParameter
     linarith
   exact h2.trans_lt hlow
 
-def WindowNeckScaleBudget_P6HS (H : ObservedHistory.{u}) (p : CutoffParameters)
+def WindowNeckScaleBudget (H : ObservedHistory.{u}) (p : CutoffParameters)
     (T₀ a R : ℝ) : Prop :=
   ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
     R ≤ (p.neckRadius (H.time e.succ) ^ 2)⁻¹
 
-theorem windowNeckScaleBudget_of_nonpos_P6HS (H : ObservedHistory.{u}) (p : CutoffParameters)
-    (T₀ a : ℝ) {R : ℝ} (hR : R ≤ 0) : WindowNeckScaleBudget_P6HS H p T₀ a R :=
+theorem windowNeckScaleBudget_of_nonpos (H : ObservedHistory.{u}) (p : CutoffParameters)
+    (T₀ a : ℝ) {R : ℝ} (hR : R ≤ 0) : WindowNeckScaleBudget H p T₀ a R :=
   fun _ _ _ => hR.trans (inv_nonneg.mpr (sq_nonneg _))
 
-theorem hscale_of_windowNeck_P6HS {H : ObservedHistory.{u}} {p : CutoffParameters}
+theorem hscale_of_windowNeck {H : ObservedHistory.{u}} {p : CutoffParameters}
     {T₀ a R r Qb : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
-    (hW : WindowNeckScaleBudget_P6HS H p T₀ a R)
+    (hW : WindowNeckScaleBudget H p T₀ a R)
     (hδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
       p.recenterConstant * p.delta (H.time e.succ) ≤ 1 / 2 ∧
         8 * Qb * p.delta (H.time e.succ) ^ 4 ≤ 1)
     (h3 : 3 / r ^ 2 ≤ 2 * (Qb * R)) (hQb : 0 ≤ Qb) :
     ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b, a < H.time e.succ →
       2 * max (3 / r ^ 2) (2 * (Qb * R)) < ((records e he).static b).neck.scale := by
-  refine hscale_of_fineBudget_P6HS (M := 2 * max (3 / r ^ 2) (2 * (Qb * R))) records
+  refine hscale_of_fineBudget (M := 2 * max (3 / r ^ 2) (2 * (Qb * R))) records
     (fun e he hae => ⟨(hδ e he hae).1, ?_⟩)
   have hτ := H.time_nonneg e.succ
   have hρ2 : 0 < p.neckRadius (H.time e.succ) ^ 2 := pow_pos (p.neckRadius_pos _ hτ) 2
@@ -67,26 +68,28 @@ theorem hscale_of_windowNeck_P6HS {H : ObservedHistory.{u}} {p : CutoffParameter
   rw [max_eq_right h3]
   linarith
 
-theorem eventually_windowDelta_le_rescale_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
+theorem eventually_windowDelta_le_rescale (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0))
     (hca : Tendsto (fun k => c k * a k) atTop atTop) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount, a k < (H k).time e.succ →
-      (q.rescale_P6N (c k) (hc k)).delta ((H k).time e.succ) ≤ ε := by
-  obtain ⟨T, hT⟩ := eventually_atTop.mp (hδlim.eventually (gt_mem_nhds hε))
-  filter_upwards [hca.eventually_ge_atTop T] with k hk e hae
+      (q.rescale (c k) (hc k)).delta ((H k).time e.succ) ≤ ε := by
+  have hmain := DifferentialGeometry.Analysis.eventually_forall_le_of_tendsto_zero_of_le
+    (f := q.delta) (a := fun k => c k * a k) hδlim hca ε hε
+  filter_upwards [hmain] with k hk e hae
   change q.delta (c k * (H k).time e.succ) ≤ ε
-  exact (hT _ (hk.trans (mul_le_mul_of_nonneg_left hae.le (hc k).le))).le
+  exact hk _ (mul_le_mul_of_nonneg_left hae.le (hc k).le)
 
-theorem eventually_windowDelta_le_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
+theorem eventually_windowDelta_le (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0)) (ha : Tendsto a atTop atTop) {ε : ℝ}
     (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount, a k < (H k).time e.succ →
       q.delta ((H k).time e.succ) ≤ ε := by
-  obtain ⟨T, hT⟩ := eventually_atTop.mp (hδlim.eventually (gt_mem_nhds hε))
-  filter_upwards [ha.eventually_ge_atTop T] with k hk e hae
-  exact (hT _ (hk.trans hae.le)).le
+  have hmain := DifferentialGeometry.Analysis.eventually_forall_le_of_tendsto_zero_of_le
+    (f := q.delta) (a := a) hδlim ha ε hε
+  filter_upwards [hmain] with k hk e hae
+  exact hk _ hae.le
 
-theorem three_div_le_of_tendsto_P6HS {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
+theorem three_div_le_of_tendsto {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
     (hRlim : Tendsto R atTop atTop) :
     ∀ᶠ k in atTop, 3 / (1 : ℝ) ^ 2 ≤ 2 * (Qb * R k) := by
   filter_upwards [hRlim.eventually_ge_atTop (3 / 2)] with k hk
@@ -95,14 +98,14 @@ theorem three_div_le_of_tendsto_P6HS {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Q
   rw [h1]
   linarith
 
-theorem hscale_eventually_of_windowNeck_P6HS (H : ℕ → ObservedHistory.{u})
+theorem hscale_eventually_of_windowNeck (H : ℕ → ObservedHistory.{u})
     {p : ℕ → CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
     (hΛ : ∀ k, (p k).recenterConstant ≤ Λ)
     (records : ∀ k (e : Fin (H k).eventCount), T₀ k ≤ (H k).time e.succ →
       GeometricCutoffRecord (H k) e (p k))
     (hδW : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount,
       a k < (H k).time e.succ → (p k).delta ((H k).time e.succ) ≤ ε)
-    (hW : ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (H k) (p k) (T₀ k) (a k) (R k))
+    (hW : ∀ᶠ k in atTop, WindowNeckScaleBudget (H k) (p k) (T₀ k) (a k) (R k))
     (h3 : ∀ᶠ k in atTop, 3 / r k ^ 2 ≤ 2 * (Qb * R k)) :
     ∀ᶠ k in atTop, ∀ (e : Fin (H k).eventCount) (he : T₀ k ≤ (H k).time e.succ) b,
       a k < (H k).time e.succ →
@@ -111,7 +114,7 @@ theorem hscale_eventually_of_windowNeck_P6HS (H : ℕ → ObservedHistory.{u})
   have hε : 0 < min (1 / (2 * Λ)) (1 / (8 * Qb)) :=
     lt_min (div_pos one_pos (by linarith)) (div_pos one_pos (by linarith))
   filter_upwards [hδW _ hε, hW, h3] with k hk hWk h3k
-  refine hscale_of_windowNeck_P6HS (records k) hWk (fun e _ hae => ?_) h3k (by linarith)
+  refine hscale_of_windowNeck (records k) hWk (fun e _ hae => ?_) h3k (by linarith)
   have hτ := (H k).time_nonneg e.succ
   have hd0 := (p k).delta_pos _ hτ
   have hd1 := (p k).delta_lt_one _ hτ
@@ -130,23 +133,23 @@ theorem hscale_eventually_of_windowNeck_P6HS (H : ℕ → ObservedHistory.{u})
   have h8 := mul_le_mul_of_nonneg_left hd4 (show (0 : ℝ) ≤ 8 * Qb by linarith)
   exact ⟨by linarith, by linarith⟩
 
-theorem hscale_eventually_rescale_P6HS (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
+theorem hscale_eventually_rescale (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
     {c : ℕ → ℝ} (hc : ∀ k, 0 < c k) {T₀ a R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
     (records : ∀ k (e : Fin (H k).eventCount), T₀ k ≤ (H k).time e.succ →
-      GeometricCutoffRecord (H k) e (q.rescale_P6N (c k) (hc k)))
+      GeometricCutoffRecord (H k) e (q.rescale (c k) (hc k)))
     (hδlim : Tendsto q.delta atTop (𝓝 0)) (hca : Tendsto (fun k => c k * a k) atTop atTop)
     (hRlim : Tendsto R atTop atTop)
     (hW : ∀ᶠ k in atTop,
-      WindowNeckScaleBudget_P6HS (H k) (q.rescale_P6N (c k) (hc k)) (T₀ k) (a k) (R k)) :
+      WindowNeckScaleBudget (H k) (q.rescale (c k) (hc k)) (T₀ k) (a k) (R k)) :
     ∀ᶠ k in atTop, ∀ (e : Fin (H k).eventCount) (he : T₀ k ≤ (H k).time e.succ) b,
       a k < (H k).time e.succ →
       2 * max (3 / (1 : ℝ) ^ 2) (2 * (Qb * R k)) < ((records k e he).static b).neck.scale :=
-  hscale_eventually_of_windowNeck_P6HS H (p := fun k => q.rescale_P6N (c k) (hc k))
+  hscale_eventually_of_windowNeck H (p := fun k => q.rescale (c k) (hc k))
     (r := fun _ => 1) (Λ := q.recenterConstant) hQb (fun _ => le_rfl) records
-    (fun _ hε => eventually_windowDelta_le_rescale_P6HS H hc hδlim hca hε) hW
-    (three_div_le_of_tendsto_P6HS hQb hRlim)
+    (fun _ hε => eventually_windowDelta_le_rescale H hc hδlim hca hε) hW
+    (three_div_le_of_tendsto hQb hRlim)
 
-theorem not_windowBudget_of_TnLine_P6HS {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 < d) (hd1 : d < 1) :
+theorem not_windowBudget_of_TnLine {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 < d) (hd1 : d < 1) :
     ∃ ρ : ℝ → ℝ, Antitone ρ ∧ (∀ t, 0 < ρ t) ∧ ρ 1 = d ^ 2 ∧
       1 < 4 * (2 * (Qb * (ρ 1 ^ 2)⁻¹)) * (d ^ 4 * ρ 0 ^ 2) := by
   refine ⟨fun t => if t < 1 then 1 else d ^ 2, ?_, ?_, ite_eq_right (lt_irrefl _), ?_⟩
@@ -179,7 +182,7 @@ theorem not_hscale_of_J6_J10_P6HS (Qb : ℝ) :
 
 namespace ObservedHistory
 
-theorem exists_crossSlab_ceiling_windowNeck_P6HS :
+theorem exists_crossSlab_ceiling_windowNeck :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
@@ -222,7 +225,7 @@ theorem exists_crossSlab_ceiling_windowNeck_P6HS :
       ((records e he).static b).hasCanonicalWindow)
     (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
-    (_ : WindowNeckScaleBudget_P6HS H q T₀ (a : ℝ) R)
+    (_ : WindowNeckScaleBudget H q T₀ (a : ℝ) R)
     (_ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → (a : ℝ) < H.time e.succ →
       q.recenterConstant * q.delta (H.time e.succ) ≤ 1 / 2 ∧
         8 * Qb * q.delta (H.time e.succ) ^ 4 ≤ 1)
@@ -236,14 +239,14 @@ theorem exists_crossSlab_ceiling_windowNeck_P6HS :
         metricScalarAt (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, hB⟩ := exists_crossSlab_ceiling_CXJD.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := exists_crossSlab_ceiling.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 H Tn aSeed a σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ hσlast haL hdepth hRa z hz A hℓ hKℓ hℓr hKr
     hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hW hδw h3r hzy hdσ hnum
   exact hB hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb hstep haS haσ hσlast
     haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hDm hacc hm
-    (hscale_of_windowNeck_P6HS records hW hδw h3r
+    (hscale_of_windowNeck records hW hδw h3r
       ((zero_le_one.trans (le_max_right _ _)).trans hQb)) hzy hdσ hnum
 
 end ObservedHistory

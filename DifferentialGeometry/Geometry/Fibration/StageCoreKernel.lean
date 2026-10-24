@@ -39,7 +39,7 @@ local instance instMetricC_GAF8k
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_core_stageOne_GAF8
+theorem core_stageOne
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -123,9 +123,9 @@ theorem gaf02_core_stageOne_GAF8
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have hpk := gafStage_package_GAF6 P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀ hplaneQ₀ hpp₀ a₀
+  have hpk := gafStage_package P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀ hplaneQ₀ hpp₀ a₀
     hsm₀ hab₀
-  have hone := gaf02_stageOne_projected_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have hone := stageOne_projected P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀
   have hpos : 0 < 5 / 3 * Ξ₀ * sg₀ := by positivity
   have hcum : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
@@ -134,14 +134,14 @@ theorem gaf02_core_stageOne_GAF8
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₀ * ρ q := fun q =>
     (hone.2.1 q).trans (mul_le_mul_of_nonneg_right hv₁.le (hρ q).le)
-  have hzm := gaf02_stageOne_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
+  have hzm := stageOne_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
     hpk.1 hsg₀ hpk.2.2.2.2
     (hpos.trans hv₁).le hc₀ hcum
   exact ⟨hone.1, fun p => (hone.2.1 p).trans_lt (mul_lt_mul_of_pos_right hv₁ (hρ p)), hone.2.2,
     hzm.1, hzm.2⟩
 
-theorem gaf02_core_stageTwo_GAF8
+theorem core_stageTwo
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -287,11 +287,11 @@ theorem gaf02_core_stageTwo_GAF8
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have h1 := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h1 := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
-  have hpk₀ := gafStage_package_GAF6 P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀
+  have hpk₀ := gafStage_package P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀
     hplaneQ₀ hpp₀ a₀ hsm₀ hab₀
-  have hpk₁ := gafStage_package_GAF6 P hΔ hΛ hLΛ 1 sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ plane₁
+  have hpk₁ := gafStage_package P hΔ hΛ hLΛ 1 sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ plane₁
     hplaneQ₁ hpp₁ a₁ hsm₁ hab₁
   have hpos : 0 < 5 / 3 * Ξ₀ * sg₀ := by positivity
   have hc₀0 : 0 ≤ c₀ := (hpos.trans hv₁).le
@@ -318,13 +318,13 @@ theorem gaf02_core_stageTwo_GAF8
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h1.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := gaf02_familyZM_GAF7 P _ hZM
-  have hout := gaf02_stageTwo_output_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have hfam := familyZM P _ hZM
+  have hout := stageTwo_output P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₁ hsel₁ plane₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
     hΞ₁.le hsg₁ heg₁ hc₀0 hc₀s hc₀κ hc₀0 hpk₁.2.2.1 hpk₁.2.2.2.1 hrank₁ _
     (fun p => (h1.1 p).mdifferentiableAt (by simp)) hprior hpriorD hfam.1
-  have hsm := gaf02_stageTwo_smooth_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₁ hsel₁
+  have hsm := stageTwo_smooth P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
     hsg₁ hc₀s hc₀κ hpk₁.2.1 _ h1.1 hprior hfam.1
   have hcum₂ : ∀ q, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -336,7 +336,7 @@ theorem gaf02_core_stageTwo_GAF8
            (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) q -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₁ * ρ q := fun q =>
     (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₂.le (hρ q).le)
-  have hz := gaf02_stageTwo_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
+  have hz := stageTwo_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
     hpk₀.1 hsg₀ hpk₀.2.2.2.2 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
@@ -350,7 +350,7 @@ theorem gaf02_core_stageTwo_GAF8
   · simpa only [Function.comp_apply] using hz.2.1
   · simpa only [Function.comp_apply] using hz.2.2
 
-theorem gaf02_core_stageThree_GAF8
+theorem core_stageThree
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -558,17 +558,17 @@ theorem gaf02_core_stageThree_GAF8
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have h1 := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h1 := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
-  have h2 := gaf02_core_stageTwo_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h2 := core_stageTwo P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀
     sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ heg₁ plane₁ hplaneQ₁ hpp₁ hrank₁ a₁ hsm₁ hab₁
     hv₁ hc₀ hd₁ hc₀κ hc₀s hv₂ hc₁
-  have hpk₀ := gafStage_package_GAF6 P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀
+  have hpk₀ := gafStage_package P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀
     hplaneQ₀ hpp₀ a₀ hsm₀ hab₀
-  have hpk₁ := gafStage_package_GAF6 P hΔ hΛ hLΛ 1 sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ plane₁
+  have hpk₁ := gafStage_package P hΔ hΛ hLΛ 1 sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ plane₁
     hplaneQ₁ hpp₁ a₁ hsm₁ hab₁
-  have hpk₂ := gafStage_package_GAF6 P hΔ hΛ hLΛ 2 sel₂ hsel₂ hsg₂ hΞ₂ hmo₂ plane₂
+  have hpk₂ := gafStage_package P hΔ hΛ hLΛ 2 sel₂ hsel₂ hsg₂ hΞ₂ hmo₂ plane₂
     hplaneQ₂ hpp₂ a₂ hsm₂ hab₂
   have hpos : 0 < 5 / 3 * Ξ₀ * sg₀ := by positivity
   have hc₀0 : 0 ≤ c₀ := (hpos.trans hv₁).le
@@ -605,13 +605,13 @@ theorem gaf02_core_stageThree_GAF8
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h2.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := gaf02_familyZM_GAF7 P _ hZM
-  have hout := gaf02_stageThree_output_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have hfam := familyZM P _ hZM
+  have hout := stageThree_output P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₂ hsel₂ plane₂
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
     hΞ₂.le hsg₂ heg₂ hc₁0 hc₁s hc₁κ hc₁0 hpk₂.2.2.1 hpk₂.2.2.2.1 hrank₂ _
     (fun p => (h2.1 p).mdifferentiableAt (by simp)) hprior hpriorD hfam.2
-  have hsm := gaf02_stageThree_smooth_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₂ hsel₂
+  have hsm := stageThree_smooth P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₂ hsel₂
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
     hsg₂ hc₁s hc₁κ hpk₂.2.1 _ h2.1 hprior hfam.2
   have hcum₁ : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
@@ -631,7 +631,7 @@ theorem gaf02_core_stageThree_GAF8
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) q -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₂ * ρ q := fun q =>
     (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₃.le (hρ q).le)
-  have hz := gaf02_stageThree_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
+  have hz := stageThree_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
     hpk₀.1 hsg₀ hpk₀.2.2.2.2 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
@@ -645,7 +645,7 @@ theorem gaf02_core_stageThree_GAF8
   · simpa only [Function.comp_apply] using hz.2.2.1 q a ha
   · simpa only [Function.comp_apply] using hz'
 
-theorem gaf02_core_kernel_GAF8
+theorem core_kernel
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -946,13 +946,13 @@ theorem gaf02_core_kernel_GAF8
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have h1 := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h1 := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
-  have h2 := gaf02_core_stageTwo_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h2 := core_stageTwo P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀
     sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ heg₁ plane₁ hplaneQ₁ hpp₁ hrank₁ a₁ hsm₁ hab₁
     hv₁ hc₀ hd₁ hc₀κ hc₀s hv₂ hc₁
-  have h3 := gaf02_core_stageThree_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have h3 := core_stageThree P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀
     sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ heg₁ plane₁ hplaneQ₁ hpp₁ hrank₁ a₁ hsm₁ hab₁
     sel₂ hsel₂ hsg₂ hΞ₂ hmo₂ heg₂ plane₂ hplaneQ₂ hpp₂ hrank₂ a₂ hsm₂ hab₂

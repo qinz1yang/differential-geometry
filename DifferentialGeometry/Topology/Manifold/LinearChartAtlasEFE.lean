@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {ι : Type*}
 
-theorem linearChart_mem_maximalAtlas_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
+theorem linearChart_mem_maximalAtlas (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
@@ -72,7 +72,7 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-theorem contMDiffAt_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
+theorem contMDiffAt_of_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
@@ -89,7 +89,7 @@ theorem contMDiffAt_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι 
     ((κ (linearChartIdx_R74 W O hcov (F x))).contDiff.contMDiff.contMDiffAt).comp x hF
   exact h1
 
-theorem contMDiff_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
+theorem contMDiff_of_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
@@ -100,9 +100,9 @@ theorem contMDiff_of_val_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι �
   let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
   have hc : Continuous F :=
     Topology.IsInducing.subtypeVal.continuous_iff.mpr hF.continuous
-  exact fun x => contMDiffAt_of_val_EFE W κ φ O r hO hφs hφ hκ hcov F x hc.continuousAt (hF x)
+  exact fun x => contMDiffAt_of_val W κ φ O r hO hφs hφ hκ hcov F x hc.continuousAt (hF x)
 
-theorem surjective_mfderiv_of_chart_EFE (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
+theorem surjective_mfderiv_of_chart (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
@@ -116,7 +116,7 @@ theorem surjective_mfderiv_of_chart_EFE (W : Set H) (κ : ι → H →L[ℝ] E) 
   let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
   let _ : IsManifold 𝓘(ℝ, E) ∞ W := linearIsManifold_R74 W κ φ O r hO hφs hφ hκ hcov
   let c := linearChart_R74 W (κ i) (φ i) (O i) r (hO i) (hφs i).continuousOn (hφ i) (hκ i) (F x)
-  have hmax := linearChart_mem_maximalAtlas_EFE W κ φ O r hO hφs hφ hκ hcov i (F x)
+  have hmax := linearChart_mem_maximalAtlas W κ φ O r hO hφs hφ hκ hcov i (F x)
   dsimp only at hmax
   have hcd : c.MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) :=
     ⟨(contMDiffOn_of_mem_maximalAtlas hmax).mdifferentiableOn (by simp),

@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -29,16 +29,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-namespace BoundaryActualZeroDomains_BIFc
+namespace BoundaryZeroDomains
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-  (Z : BoundaryActualZeroDomains_BIFc C Bs)
+variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  (Z : BoundaryZeroDomains C Bs)
 include Z
 
-theorem M₁_saturated_BIF (st : Fin 3) (hst : st ≠ 1) :
+theorem M₁_saturated (st : Fin 3) (hst : st ≠ 1) :
     C.M₁_BIFc ∩ Bs.source st =
       Bs.source st ∩ C.stageMap st ⁻¹' (C.stageMap st '' (C.M₁_BIFc ∩ Bs.source st)) := by
   ext q
@@ -48,46 +48,46 @@ theorem M₁_saturated_BIF (st : Fin 3) (hst : st ≠ 1) :
   · rintro ⟨hqX, p, ⟨hpM, hpX⟩, hpq⟩
     exact ⟨Z.face_saturated st hst p hpX q hqX hpq.symm hpM, hqX⟩
 
-theorem slimSource_inter_preimage_BIF :
-    Bs.source 2 ∩ C.stageMap 2 ⁻¹' Bs.slimBaseDomain_BIFc = C.M₁_BIFc ∩ Bs.source 2 :=
-  (Z.M₁_saturated_BIF 2 (by decide)).symm
+theorem slimSource_inter_preimage :
+    Bs.source 2 ∩ C.stageMap 2 ⁻¹' Bs.slimBaseDomain = C.M₁_BIFc ∩ Bs.source 2 :=
+  (Z.M₁_saturated 2 (by decide)).symm
 
-theorem slimPieceOf_subset_M₁_BIF
-    (Kset : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
-    Bs.slimPieceOf_BIFc Kset ⊆ C.M₁_BIFc := by
+theorem slimPieceOf_subset_M₁
+    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+    Bs.slimPieceOf Kset ⊆ C.M₁_BIFc := by
   rintro q ⟨hqX, -, hqD⟩
-  have hq : q ∈ Bs.source 2 ∩ C.stageMap 2 ⁻¹' Bs.slimBaseDomain_BIFc := ⟨hqX, hqD⟩
-  rw [Z.slimSource_inter_preimage_BIF] at hq
+  have hq : q ∈ Bs.source 2 ∩ C.stageMap 2 ⁻¹' Bs.slimBaseDomain := ⟨hqX, hqD⟩
+  rw [Z.slimSource_inter_preimage] at hq
   exact hq.1
 
-end BoundaryActualZeroDomains_BIFc
+end BoundaryZeroDomains
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
+variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-theorem emptyDecompositionV2_corollaries_BIF
+theorem emptyDecomposition_corollaries
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
-    C.M₁_BIFc ∩ (C.emptyDecompositionV2_BIFc hc hF hz0).bases.source 0 =
-        (C.emptyDecompositionV2_BIFc hc hF hz0).bases.source 0 ∩ C.stageMap 0 ⁻¹'
-          (C.stageMap 0 '' (C.M₁_BIFc ∩ (C.emptyDecompositionV2_BIFc hc hF hz0).bases.source 0)) ∧
-      (C.emptyDecompositionV2_BIFc hc hF hz0).bases.source 2 ∩
-          C.stageMap 2 ⁻¹' (C.emptyDecompositionV2_BIFc hc hF hz0).bases.slimBaseDomain_BIFc =
-        C.M₁_BIFc ∩ (C.emptyDecompositionV2_BIFc hc hF hz0).bases.source 2 ∧
-      (C.emptyDecompositionV2_BIFc hc hF hz0).bases.slimPieceOf_BIFc ∅ ⊆ C.M₁_BIFc ∧
-      (C.emptyDecompositionV2_BIFc hc hF hz0).slim.piece ⊆ C.M₁_BIFc :=
-  ⟨(C.emptyDecompositionV2_BIFc hc hF hz0).zero.M₁_saturated_BIF 0 (by decide),
-    (C.emptyDecompositionV2_BIFc hc hF hz0).zero.slimSource_inter_preimage_BIF,
-    (C.emptyDecompositionV2_BIFc hc hF hz0).zero.slimPieceOf_subset_M₁_BIF ∅,
-    (C.emptyDecompositionV2_BIFc hc hF hz0).zero.slimPieceOf_subset_M₁_BIF
-      (C.emptyDecompositionV2_BIFc hc hF hz0).slim.K₃⟩
+    C.M₁_BIFc ∩ (C.emptyDecomposition hc hF hz0).bases.source 0 =
+        (C.emptyDecomposition hc hF hz0).bases.source 0 ∩ C.stageMap 0 ⁻¹'
+          (C.stageMap 0 '' (C.M₁_BIFc ∩ (C.emptyDecomposition hc hF hz0).bases.source 0)) ∧
+      (C.emptyDecomposition hc hF hz0).bases.source 2 ∩
+          C.stageMap 2 ⁻¹' (C.emptyDecomposition hc hF hz0).bases.slimBaseDomain =
+        C.M₁_BIFc ∩ (C.emptyDecomposition hc hF hz0).bases.source 2 ∧
+      (C.emptyDecomposition hc hF hz0).bases.slimPieceOf ∅ ⊆ C.M₁_BIFc ∧
+      (C.emptyDecomposition hc hF hz0).slim.piece ⊆ C.M₁_BIFc :=
+  ⟨(C.emptyDecomposition hc hF hz0).zero.M₁_saturated 0 (by decide),
+    (C.emptyDecomposition hc hF hz0).zero.slimSource_inter_preimage,
+    (C.emptyDecomposition hc hF hz0).zero.slimPieceOf_subset_M₁ ∅,
+    (C.emptyDecomposition hc hF hz0).zero.slimPieceOf_subset_M₁
+      (C.emptyDecomposition hc hF hz0).slim.K₃⟩
 
 end BoundaryGaf02Chain
 

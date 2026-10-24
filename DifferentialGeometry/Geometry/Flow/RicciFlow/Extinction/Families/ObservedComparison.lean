@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.ScalarComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
 
 noncomputable section
 
@@ -63,7 +65,7 @@ end ObservedComparisonRecord
 
 namespace ObservedHistory
 
-theorem final_empty_of_uniform_records (H : ObservedHistory.{u}) {c A : ℝ}
+theorem empty_of_uniform_records (H : ObservedHistory.{u}) {c A : ℝ}
     (hH : extinctionThreshold c A < H.horizon)
     (records : ∀ _Q : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier,
       Nonempty (ObservedComparisonRecord H c A)) :
@@ -85,8 +87,8 @@ theorem exists_extinct_prefix_of_uniform_records
         (Fin.last (H.toFiniteHistory hn).1.eventCount)).Carrier ∧
       (A₀.toFiniteHistory hn).IsPrefixOf A₀ := by
   let _ := A₀.initial_nonempty
-  let _ := H.final_empty_of_uniform_records hH records
-  let hn := H.eventCount_pos_of_final_empty
+  let _ := H.empty_of_uniform_records hH records
+  let hn := H.eventCount_pos_of_empty
   refine ⟨hn, H.last_time_pos hn, H.time_le_horizon, ?_, A₀.toFiniteHistory_isPrefixOf hn⟩
   rw [H.toFiniteHistory_finalStage hn]
   infer_instance

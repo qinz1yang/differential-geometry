@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNJSlotV3C11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckChainC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -29,11 +31,11 @@ theorem native_hnzero_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Met
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -78,11 +80,11 @@ theorem native_hnzero_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Met
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt <
+            A.pairEDist (hat := hat) B v hav hvt <
                 ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B v hav hvt ≤
                 ENNReal.ofReal Cbuf ^ (2 * n₀) *
-                  (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
           (t : ℝ) - β / Q < u ∧
@@ -91,7 +93,7 @@ theorem native_hnzero_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Met
             (H.activeStage_mono hut) x,
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hut) B v huv hvt <
+            A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
@@ -103,12 +105,12 @@ theorem native_hnzero_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Met
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -128,8 +130,8 @@ theorem native_hnzero_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Met
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
-  native_hnzero_of_flowRay_C11SP P g
-    (hflowNRay_of_NJseg_C11SP P g (native_NJslot_of_SL1_v3_C11SP P g hSL1))
+  native_hnzero_of_flowRay P g
+    (hflowNRay_of_NJseg P g (exists_uniform_curvDerivNorm_bound_of_bounded_ball P g hSL1))
 
 theorem hspineTwoLevelTime_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
@@ -138,11 +140,11 @@ theorem hspineTwoLevelTime_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : 
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -187,11 +189,11 @@ theorem hspineTwoLevelTime_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : 
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt <
+            A.pairEDist (hat := hat) B v hav hvt <
                 ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B v hav hvt ≤
                 ENNReal.ofReal Cbuf ^ (2 * n₀) *
-                  (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
           (t : ℝ) - β / Q < u ∧
@@ -200,16 +202,16 @@ theorem hspineTwoLevelTime_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : 
             (H.activeStage_mono hut) x,
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hut) B v huv hvt <
+            A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q)) :
-    HSpineTwoLevelTime_C11G7B.{u} P g :=
-  hspineTwoLevelTime_of_hnreg_C11SP P g
-    (native_hnreg_of_hnzero_C11SP P g (native_hnzero_of_SL1seg_v3_C11SP P g hSL1))
+    HSpineTwoLevelTime.{u} P g :=
+  hspineTwoLevelTime_of_hnreg P g
+    (native_hnreg_of_hnzero P g (native_hnzero_of_SL1seg_v3_C11SP P g hSL1))
 
 theorem a12EnhancedFull_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
@@ -218,11 +220,11 @@ theorem a12EnhancedFull_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.M
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -267,11 +269,11 @@ theorem a12EnhancedFull_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.M
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt <
+            A.pairEDist (hat := hat) B v hav hvt <
                 ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B v hav hvt ≤
                 ENNReal.ofReal Cbuf ^ (2 * n₀) *
-                  (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
           (t : ℝ) - β / Q < u ∧
@@ -280,16 +282,16 @@ theorem a12EnhancedFull_of_SL1seg_v3_C11SP (P : OrientedThreeStage.{u}) (g : P.M
             (H.activeStage_mono hut) x,
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hut) B v huv hvt <
+            A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
-    (hp : HP6bTwoLevelTime_C11G7B.{u} P g) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_hnreg_C11SP P g
-    (native_hnreg_of_hnzero_C11SP P g (native_hnzero_of_SL1seg_v3_C11SP P g hSL1)) hp
+    (hp : HP6bTwoLevelTime.{u} P g) :
+    A12EnhancedFullConclusion P g :=
+  a12EnhancedFull_of_hnreg P g
+    (native_hnreg_of_hnzero P g (native_hnzero_of_SL1seg_v3_C11SP P g hSL1)) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

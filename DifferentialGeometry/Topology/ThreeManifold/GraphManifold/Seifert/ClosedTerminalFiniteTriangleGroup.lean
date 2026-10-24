@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Group.Conj
 import Mathlib.Tactic
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.GroupTheory.Coxeter.Basic
 
 set_option autoImplicit false
 

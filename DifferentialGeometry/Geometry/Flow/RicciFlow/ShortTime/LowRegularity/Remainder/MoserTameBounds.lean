@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg
@@ -500,7 +501,7 @@ private theorem sharpFlatEndomorphism_slot_zero
           (metricComparisonEndomorphismField (I := I) (M := M) g g₁)).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x
         (metricComparisonEndomorphism (I := I) g g₁ x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (metricComparisonEndomorphism (I := I) g g₁ x) om w]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (sharpFlatEndoCc (I := I) g g₁).toSection x) om =
@@ -815,7 +816,7 @@ theorem HasMoserTameBounds.curvatureDecompositionMonomialCoefficient
             (ccTensorUnitValueSection (I := I) (M := M) g Y)
             (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g Y) σ) := by
   obtain ⟨AL, SL, hL⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (cometricDoublePairTraceCoefficient (I := I) (M := M) g g)
+    (TensorSpectral.cometricDoublePairTraceCoefficient (I := I) (M := M) g g)
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 4 6 2
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   set sfr : ℝ := Real.sqrt fr with hsfr_def
@@ -981,7 +982,7 @@ theorem HasMoserTameBounds.pureTrace (g : SmoothRiemannianMetric I M) (k : ℕ)
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (pureTrace (I := I) (M := M) g g₁ k) := by
+          (Analysis.Spectral.pureTrace (I := I) (M := M) g g₁ k) := by
   obtain ⟨AD, SD, hD⟩ := HasMoserTameBounds.const (I := I) (M := M) g
     (cometricDoubleTraceField (I := I) g k)
   obtain ⟨AG, SG, hG⟩ := HasMoserTameBounds.inverseMetricDifferenceSlot (I := I) (M := M) g (k + 1) hδ₀0 hδ₀
@@ -1001,7 +1002,7 @@ theorem HasMoserTameBounds.cometricDoublePairTraceCoefficient
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g g₁) := by
+          (TensorSpectral.cometricDoublePairTraceCoefficient (I := I) (M := M) g g₁) := by
   obtain ⟨A2, S2, h2⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 2 hδ₀0 hδ₀
   obtain ⟨A4, S4, h4⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 4 hδ₀0 hδ₀
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 6 4 2

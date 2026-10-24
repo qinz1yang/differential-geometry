@@ -8,75 +8,20 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness
 import DifferentialGeometry.Geometry.Curvature.UniversalCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackConnectionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CoordinateJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankOne
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianBoundScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveShortTime
 import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CoOrientedNeckChainReflection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersNeckEndScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointBufferedCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabClosedMetricEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessComparisonTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialFiniteCapFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalScalarAncientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNullPlane
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackSelectedInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientFlowCompactnessLowDimension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedZeroComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiAE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceSlope
 import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannDiameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFirstTimeJet
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullbackCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.ExtinctionCriterion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckContractReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PositiveComponentSpaceForm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.LocalRepresentation
 import DifferentialGeometry.Geometry.Metric.EndChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricConclusions
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreHalfSpaceModel
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionTimeBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabContinuationDeepInside
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalConnectedCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRetainedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UncutDiscardedClassification
 import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegment
 import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 import DifferentialGeometry.Geometry.Metric.Comparison.PathLength
@@ -146,152 +91,152 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarrierFrontierWeb
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
+import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
+import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.Topology.ProjectiveSpace.Real
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.QuaternionPrismX127R3
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
-open DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
-open DifferentialGeometry.Geometry.QuaternionProjectiveX127
-open DifferentialGeometry.Geometry.QuaternionAmbientHopfX127
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
+open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
+open DifferentialGeometry.Geometry.QuaternionProjective
+open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
 
-def rotateAmbient_X127 : E4 ≃ₗᵢ[ℝ] E4 := quaternionLeftHom rotateUnit_X127
+def rotateAmbient : E4 ≃ₗᵢ[ℝ] E4 := quaternionLeftHom rotateUnit
 
-def imaginaryVector_X127 (z : QH) : E3 := !₂[z.imI, -z.imJ, z.imK]
+def imaginaryVector (z : QH) : E3 := !₂[z.imI, -z.imJ, z.imK]
 
-theorem imaginaryVector_neg_X127 (z : QH) :
-    imaginaryVector_X127 (-z) = -imaginaryVector_X127 z := by
+theorem imaginaryVector_neg (z : QH) :
+    imaginaryVector (-z) = -imaginaryVector z := by
   ext i
-  fin_cases i <;> simp [imaginaryVector_X127]
+  fin_cases i <;> simp [imaginaryVector]
 
-def axisBase_X127 (q : QH) : E3 :=
-  imaginaryVector_X127 (star q * axisI_X127 * q)
+def axisBase (q : QH) : E3 :=
+  imaginaryVector (star q * axisI * q)
 
-def prismProjectedHopfCover_X127
+def prismProjectedHopfCover
     (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
-  projectedHopf_X127
-    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127 x)
+  projectedHopf
+    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)
 
-theorem axisBase_leftAction_X127 (g : UQ) (q : QH)
-    (h : star (g : QH) * axisI_X127 * (g : QH) = axisI_X127 ∨
-      star (g : QH) * axisI_X127 * (g : QH) = -axisI_X127) :
-    axisBase_X127 ((g : QH) * q) = axisBase_X127 q ∨
-      axisBase_X127 ((g : QH) * q) = -axisBase_X127 q := by
+theorem axisBase_leftAction (g : UQ) (q : QH)
+    (h : star (g : QH) * axisI * (g : QH) = axisI ∨
+      star (g : QH) * axisI * (g : QH) = -axisI) :
+    axisBase ((g : QH) * q) = axisBase q ∨
+      axisBase ((g : QH) * q) = -axisBase q := by
   rcases h with h | h
   · left
-    unfold axisBase_X127
-    exact congrArg imaginaryVector_X127 (calc
-      star ((g : QH) * q) * axisI_X127 * ((g : QH) * q) =
-          star q * (star (g : QH) * axisI_X127 * (g : QH)) * q := by
+    unfold axisBase
+    exact congrArg imaginaryVector (calc
+      star ((g : QH) * q) * axisI * ((g : QH) * q) =
+          star q * (star (g : QH) * axisI * (g : QH)) * q := by
             rw [star_mul]
             noncomm_ring
-      _ = star q * axisI_X127 * q := by rw [h])
+      _ = star q * axisI * q := by rw [h])
   · right
-    unfold axisBase_X127
-    have hq : star ((g : QH) * q) * axisI_X127 * ((g : QH) * q) =
-        -(star q * axisI_X127 * q) := by
+    unfold axisBase
+    have hq : star ((g : QH) * q) * axisI * ((g : QH) * q) =
+        -(star q * axisI * q) := by
       calc
-        star ((g : QH) * q) * axisI_X127 * ((g : QH) * q) =
-            star q * (star (g : QH) * axisI_X127 * (g : QH)) * q := by
+        star ((g : QH) * q) * axisI * ((g : QH) * q) =
+            star q * (star (g : QH) * axisI * (g : QH)) * q := by
               rw [star_mul]
               noncomm_ring
-        _ = star q * (-axisI_X127) * q := by rw [h]
-        _ = -(star q * axisI_X127 * q) := by noncomm_ring
+        _ = star q * (-axisI) * q := by rw [h]
+        _ = -(star q * axisI * q) := by noncomm_ring
     calc
-      imaginaryVector_X127
-          (star ((g : QH) * q) * axisI_X127 * ((g : QH) * q)) =
-        imaginaryVector_X127 (-(star q * axisI_X127 * q)) :=
-          congrArg imaginaryVector_X127 hq
-      _ = -imaginaryVector_X127 (star q * axisI_X127 * q) :=
-        imaginaryVector_neg_X127 _
+      imaginaryVector
+          (star ((g : QH) * q) * axisI * ((g : QH) * q)) =
+        imaginaryVector (-(star q * axisI * q)) :=
+          congrArg imaginaryVector hq
+      _ = -imaginaryVector (star q * axisI * q) :=
+        imaginaryVector_neg _
 
-theorem rotatedHopfVector_X127 (x : Metric.sphere (0 : E4) 1) :
+theorem rotatedHopfVector (x : Metric.sphere (0 : E4) 1) :
     ((hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127 x)))).down :
-      E3) = axisBase_X127 (s3Quat x) := by
-  let y := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127 x
+      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down :
+      E3) = axisBase (s3Quat x) := by
+  let y := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x
   have hrot : s3Quat (y : E4) =
-      (rotateUnit_X127 : QH) * s3Quat x := by
-    change s3Quat (quaternionLeftHom rotateUnit_X127 (x : E4)) = _
-    exact quaternionLeftHom_apply rotateUnit_X127 (x : E4)
-  have hy : s3Quat (conjugateAmbient_X127 (y : E4)) =
-      star ((rotateUnit_X127 : QH) * s3Quat x) := by
-    rw [conjugateAmbient_quaternion_X127, hrot]
-  have hpoint : conjugateAmbient_X127 (y : E4) =
-      s3Quat.symm (star ((rotateUnit_X127 : QH) * s3Quat x)) := by
+      (rotateUnit : QH) * s3Quat x := by
+    change s3Quat (quaternionLeftHom rotateUnit (x : E4)) = _
+    exact quaternionLeftHom_apply rotateUnit (x : E4)
+  have hy : s3Quat (conjugateAmbient (y : E4)) =
+      star ((rotateUnit : QH) * s3Quat x) := by
+    rw [conjugateAmbient_quaternion, hrot]
+  have hpoint : conjugateAmbient (y : E4) =
+      s3Quat.symm (star ((rotateUnit : QH) * s3Quat x)) := by
     apply s3Quat.injective
     rw [s3Quat.apply_symm_apply]
     exact hy
   calc
-    _ = ambientHopf_X127 (conjugateAmbient_X127 (y : E4)) := hopfMap_lift_ambient_X127
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127 y)
-    _ = quaternionHopfBase_X127
-          (star ((rotateUnit_X127 : QH) * s3Quat x)) := by
+    _ = ambientHopf (conjugateAmbient (y : E4)) := hopfMap_lift_ambient
+      (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient y)
+    _ = quaternionHopfBase
+          (star ((rotateUnit : QH) * s3Quat x)) := by
       rw [hpoint]
-      exact ambientHopf_s3Quat_X127 _
-    _ = axisBase_X127 (s3Quat x) := by
-      unfold quaternionHopfBase_X127 axisBase_X127
-      exact congrArg imaginaryVector_X127 (calc
-        star ((rotateUnit_X127 : QH) * s3Quat x) *
-            quaternionEightHopfAxis_X127 *
-            star (star ((rotateUnit_X127 : QH) * s3Quat x)) =
-          star (s3Quat x) * (star (rotateUnit_X127 : QH) *
-            quaternionEightHopfAxis_X127 * (rotateUnit_X127 : QH)) * s3Quat x := by
+      exact ambientHopf_s3Quat _
+    _ = axisBase (s3Quat x) := by
+      unfold quaternionHopfBase axisBase
+      exact congrArg imaginaryVector (calc
+        star ((rotateUnit : QH) * s3Quat x) *
+            quaternionEightHopfAxis *
+            star (star ((rotateUnit : QH) * s3Quat x)) =
+          star (s3Quat x) * (star (rotateUnit : QH) *
+            quaternionEightHopfAxis * (rotateUnit : QH)) * s3Quat x := by
               simp only [star_mul, star_star]
               noncomm_ring
-        _ = star (s3Quat x) * axisI_X127 * s3Quat x := by
-          rw [rotate_axis_X127])
+        _ = star (s3Quat x) * axisI * s3Quat x := by
+          rw [rotate_axis])
 
-theorem prismProjectedHopfCover_invariant_X127 (n : ℕ) [NeZero n]
+theorem prismProjectedHopfCover_invariant (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) (x : Metric.sphere (0 : E4) 1) :
-    prismProjectedHopfCover_X127
+    prismProjectedHopfCover
         (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-          (quaternionLeftHom (value_X127 n q)) x) =
-      prismProjectedHopfCover_X127 x := by
-  have haxis := value_normalizes_axisI_X127 n q
-  have hbase := axisBase_leftAction_X127 (value_X127 n q) (s3Quat x) haxis
+          (quaternionLeftHom (value n q)) x) =
+      prismProjectedHopfCover x := by
+  have haxis := value_normalizes_axisI n q
+  have hbase := axisBase_leftAction (value n q) (s3Quat x) haxis
   have hact : s3Quat
       ((DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-        (quaternionLeftHom (value_X127 n q)) x : Metric.sphere (0 : E4) 1)) =
-      (value_X127 n q : QH) * s3Quat x :=
-    quaternionLeftHom_apply (value_X127 n q) (x : E4)
+        (quaternionLeftHom (value n q)) x : Metric.sphere (0 : E4) 1)) =
+      (value n q : QH) * s3Quat x :=
+    quaternionLeftHom_apply (value n q) (x : E4)
   change realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient
             (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-              (quaternionLeftHom (value_X127 n q)) x))))).down =
+              (quaternionLeftHom (value n q)) x))))).down =
     realProjectivePlaneQuotientMap
       (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127
-          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient_X127 x)))).down
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient
+          (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient x)))).down
   apply realProjectivePlaneQuotientMap_eq_iff.mpr
   rcases hbase with hbase | hbase
   · left
     apply Subtype.ext
-    rw [rotatedHopfVector_X127, rotatedHopfVector_X127, hact]
+    rw [rotatedHopfVector, rotatedHopfVector, hact]
     exact hbase
   · right
-    rw [rotatedHopfVector_X127, rotatedHopfVector_X127, hact]
+    rw [rotatedHopfVector, rotatedHopfVector, hact]
     exact hbase
 
-end DifferentialGeometry.Geometry.QuaternionPrismHopfInvarianceX127
+end DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance

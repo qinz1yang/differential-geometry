@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSqrtLipschitz
 import DifferentialGeometry.Geometry.Operator.Gradient.SqrtLipschitz
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

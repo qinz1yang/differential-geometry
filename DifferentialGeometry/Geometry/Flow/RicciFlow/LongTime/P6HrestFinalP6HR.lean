@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem scalar_of_final_P6HR (K : RetainedCoreHistory.{u})
+theorem metricScalarAt_stageMetric_last (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v : ℝ)
     (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
@@ -33,7 +35,7 @@ theorem scalar_of_final_P6HR (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
   rfl
 
-theorem finalInterior_data_P6HR {K : ℕ → RetainedCoreHistory.{u}}
+theorem finalInterior_data {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
     (hpos : ∀ n, (K n).toHistory.time (Fin.last (K n).toHistory.eventCount) < (σ n : ℝ) ∧
@@ -48,14 +50,14 @@ theorem finalInterior_data_P6HR {K : ℕ → RetainedCoreHistory.{u}}
     (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) (hpos n).1.le
   refine ⟨fun n => cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n),
     fun n => (cast_heq _ _).symm, fun n => ?_⟩
-  exact (K n).scalar_of_final_P6HR ((hpos n).1.trans (hpos n).2) (hact n).symm (σ n) _ (y n)
+  exact (K n).metricScalarAt_stageMetric_last ((hpos n).1.trans (hpos n).2) (hact n).symm (σ n) _ (y n)
     (cast_heq _ _).symm
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem finalBranch_lateHI_P6HR
+theorem finalBranch_lateHI
     (hcloseF :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -109,7 +111,7 @@ theorem finalBranch_lateHI_P6HR
       (R : ℕ → ℝ) → (_ : ∀ n, (σ n : ℝ) = t n) → (_ : ∀ n, HEq (y n) (yG n)) →
       (_ : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -214,7 +216,7 @@ theorem finalBranch_lateHI_P6HR
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g},
       (hgapF : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let K : ℕ → RetainedCoreHistory.{u} := fun k =>
-          (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
+          (F.tower.history (ind k)).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
@@ -290,7 +292,7 @@ theorem finalBranch_lateHI_P6HR
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -368,7 +370,7 @@ theorem finalBranch_lateHI_P6HR
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -470,8 +472,8 @@ theorem finalBranch_lateHI_P6HR
   have hroom := hκData.2.2.1
   have hdistσ := hκData.2.2.2.1
   have hκR := hκData.2.2.2.2
-  obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR
-    (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
+  obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data
+    (K := fun k => (F.tower.history (ind (k + 1))).rescale (c (k + 1)) (hc (k + 1)))
     (fun k => σ (k + 1)) (fun k => y (k + 1)) (fun k => hfin (k + 1))
   have hRn := fun n => (hRdef (n + 1)).trans (hsc n)
   have hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) < R (n + 1) := fun n => max_lt (hlt n) (hQR n)
@@ -486,7 +488,7 @@ theorem finalBranch_lateHI_P6HR
     · filter_upwards [hφt.eventually (hwin B hB0)] with n hn
       exact (hT₀a n).trans hn
   exact hB' hC1 hC2 hCt hphi
-    (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
+    (K := fun k => (F.tower.history (ind (k + 1))).rescale (c (k + 1)) (hc (k + 1)))
     (t := fun n => (σ (n + 1) : ℝ)) (fun n => (hfin (n + 1)).1) (fun n => (hfin (n + 1)).2)
     (fun n => rfl) (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 (fun n => hpinchF n _) hslabK (fun n => hderF n _)

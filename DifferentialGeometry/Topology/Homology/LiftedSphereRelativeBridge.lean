@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
 import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
 
 noncomputable section
 
@@ -120,9 +122,33 @@ theorem hurewicz_two_mul_of_liftedSquareCollapse_bijective
     (x : X) (c : integralSingularHomology 2 (liftedHomotopySphere.{u} 1))
     (hc : IsSphereHomologyGenerator 1 c) :
     ∀ a b : HomotopyGroup (Fin 2) X x,
-      sphereHurewicz 1 x c (a * b) = sphereHurewicz 1 x c a + sphereHurewicz 1 x c b :=
-  hurewicz_two_mul x
-    (squareSphereFundamentalClass_isSphereHomologyGenerator_of_collapse_bijective hT hrel) c hc
+      sphereHurewicz 1 x c (a * b) = sphereHurewicz 1 x c a + sphereHurewicz 1 x c b := by
+  have _ := hT
+  have _ := hrel
+  have _ := hc
+  exact sphereHurewicz_two_mul x c
+
+private noncomputable def piUnitIntervalHomeomorph (n : ℕ) :
+    (Fin n → unitInterval) ≃ₜ
+      {x : Fin n → ℝ // x ∈ Set.pi Set.univ (fun _ => unitInterval)} where
+  toFun f := ⟨fun i => f i, fun i _ => (f i).property⟩
+  invFun x := fun i => ⟨x.1 i, x.2 i (Set.mem_univ i)⟩
+  left_inv f := by
+    ext i
+    rfl
+  right_inv x := by
+    ext i
+    rfl
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_pi (fun i => continuous_subtype_val.comp (continuous_apply i))
+  continuous_invFun := by
+    apply continuous_pi
+    intro i
+    exact Continuous.subtype_mk
+      (f := fun a : {x : Fin n → ℝ // x ∈ Set.pi Set.univ (fun _ => unitInterval)} => a.1 i)
+      ((continuous_apply i).comp continuous_subtype_val)
+      (fun a => a.2 i (Set.mem_univ i))
 
 theorem not_exists_linearMap_eq_one_of_subsingleton {M : Type u} [AddCommGroup M] [Module ℤ M]
     (hsub : Subsingleton M) (x : M) : ¬ ∃ φ : M →ₗ[ℤ] ℤ, φ x = 1 := by
@@ -166,8 +192,12 @@ theorem pi_unitInterval_nullhomotopic (n : ℕ) :
     simp
 
 theorem pi_unitInterval_contractible (n : ℕ) : ContractibleSpace (Fin n → unitInterval) :=
-  (contractible_iff_id_nullhomotopic (Fin n → unitInterval)).mpr
-    (pi_unitInterval_nullhomotopic n)
+  let e := piUnitIntervalHomeomorph n
+  letI : ContractibleSpace
+      {x : Fin n → ℝ // x ∈ Set.pi Set.univ (fun _ => unitInterval)} :=
+    Convex.contractibleSpace (convex_pi (fun _ _ => convex_Icc (0 : ℝ) 1))
+      ⟨fun _ => 0, fun _ _ => ⟨le_rfl, zero_le_one⟩⟩
+  e.contractibleSpace
 
 theorem integralRelativeConnecting_cubeBoundary_bijective :
     Function.Bijective (integralRelativeConnecting 2 (Cube.boundary (Fin 3))) := by

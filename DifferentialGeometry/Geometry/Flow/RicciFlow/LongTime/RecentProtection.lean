@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryPath
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scalar_le_nine_rm_bound_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem scalar_le_nine_rm_bound (P : OrientedThreeStage.{u}) (g : P.Metric)
     (x : P.Carrier) {K r : ℝ}
     (hRm : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K / r ^ 2) :
     metricScalarAt g x ≤ (9 * K) / r ^ 2 := by
@@ -26,7 +27,7 @@ theorem scalar_le_nine_rm_bound_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     _ ≤ 9 * (K / r ^ 2) := mul_le_mul_of_nonneg_left hRm (by norm_num)
     _ = (9 * K) / r ^ 2 := by ring
 
-theorem exists_recent_path_lift_CX2
+theorem exists_recent_path_lift
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -52,12 +53,12 @@ theorem exists_recent_path_lift_CX2
           ∀ s ∈ Icc (0 : ℝ) 1,
             Real.sqrt (normSq0S ((F.tower.history n).toHistory.event i).terminal.metric (η s) 4
               (metricRm04At ((F.tower.history n).toHistory.event i).terminal.metric (η s))) ≤ K / r ^ 2 := by
-  obtain ⟨T, hT, hδ⟩ := eventually_recent_cutoff_accuracy_CX2 Hp hdec
-  obtain ⟨Λ, hΛ, hΛ₀, hKΛ⟩ := exists_cutoff_multiplier_CX2 (9 * K) Λ₀
+  obtain ⟨T, hT, hδ⟩ := eventually_recent_cutoff_accuracy Hp hdec
+  obtain ⟨Λ, hΛ, hΛ₀, hKΛ⟩ := exists_cutoff_multiplier (9 * K) Λ₀
   refine ⟨T, Λ, hT, hΛ, hΛ₀, ?_⟩
   intro t ht n i hi r hr hnom γ hγ hRm x hcross
-  obtain ⟨η, hη, hη0, hcrossη, hlength⟩ := lift_outgoing_path_CX2 (Hp.records n i) hr hΛ hKΛ (hδ t ht n i hi) hnom γ hγ
-    (fun s hs => scalar_le_nine_rm_bound_CX2 _ _ _ (hRm s hs)) x hcross
+  obtain ⟨η, hη, hη0, hcrossη, hlength⟩ := lift_outgoing_path (Hp.records n i) hr hΛ hKΛ (hδ t ht n i hi) hnom γ hγ
+    (fun s hs => scalar_le_nine_rm_bound _ _ _ (hRm s hs)) x hcross
   refine ⟨η, hη, hη0, hcrossη, hlength, ?_⟩
   intro s hs
   have heq := MetricCutCapEvent.RegularCrossing.rmNormSq_eq

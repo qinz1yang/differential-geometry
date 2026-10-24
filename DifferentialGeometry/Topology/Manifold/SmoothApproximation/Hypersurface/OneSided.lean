@@ -165,8 +165,7 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
   have hε : 0 < ε := hδ.trans_le hδε
   have hnle : (n : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast le_top
   rcases isEmpty_or_nonempty Sc with hSc | ⟨⟨v₀⟩⟩
-  ·
-    have hS : IsEmpty S := ⟨fun s => isEmptyElim (Classical.choose (hπs s))⟩
+  · have hS : IsEmpty S := ⟨fun s => isEmptyElim (Classical.choose (hπs s))⟩
     have hŜ : IsEmbeddedSlice I d (∅ : Set M) := fun x hx => absurd hx (notMem_empty x)
     refine ⟨∅, hŜ, isCompact_empty, empty_subset _, ?_⟩
     intro _

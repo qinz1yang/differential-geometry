@@ -23,7 +23,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.mem_stratum_one_of_not_zero_FDC2
+theorem EdgeFamily.mem_stratum_one_of_not_zero
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)
     {j : X} (hj : j ∈ F.centres)

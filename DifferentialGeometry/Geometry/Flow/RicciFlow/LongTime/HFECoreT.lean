@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssemblyT_S137
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -66,23 +67,23 @@ private theorem tube_curvature_scale_S147 (K r : ℝ) (hr : 0 < r) :
   field_simp [hr.ne']
   <;> ring
 
-theorem hFEcore_of_trace_T_S147
+theorem hFEcore_of_trace_T
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
-        (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
-          T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
-          GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory i pp),
+        (records : ∀ i : Fin (sliceHistory F s).eventCount,
+          T₀ - θ ≤ (sliceHistory F s).time i.succ →
+          GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
         pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
         (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
-      ∀ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-        (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ),
-        ∀ y ∈ frontier (range ((sliceHistoryR_O3 F s).toHistory.event j).oldOutput),
-          ∃ (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+      ∀ (j : Fin (sliceHistory F s).eventCount)
+        (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
+        ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
+          ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
             (x : standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     (hshift : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
@@ -90,9 +91,9 @@ theorem hFEcore_of_trace_T_S147
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
-        (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
-          T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
-          GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory i pp),
+        (records : ∀ i : Fin (sliceHistory F s).eventCount,
+          T₀ - θ ≤ (sliceHistory F s).time i.succ →
+          GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
         pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
@@ -108,51 +109,51 @@ theorem hFEcore_of_trace_T_S147
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
-          ¬ (∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-            (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-            (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-            (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-              (Fin.last (sliceHistoryR_O3 F s).eventCount) hl q)
-            (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+          ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
+            (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+            (hl : j.succ ≤ Fin.last (sliceHistory F s).eventCount)
+            (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
+              (Fin.last (sliceHistory F s).eventCount) hl q)
+            (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
             (x : standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
-              s.time - (sliceHistoryR_O3 F s).time j.succ ≤
+              s.time - (sliceHistory F s).time j.succ ≤
                 θ * (((records j hj).static b).neck.scale)⁻¹) →
           ∀ θ' : ℝ, 0 < θ' → θ' ≤ θH → ∀ τ : ℝ, 0 < τ → 9 * K * τ ≤ 1 →
-          ∀ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-            (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-            (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-              (Fin.last (sliceHistoryR_O3 F s).eventCount) (Fin.le_last _) q)
-            (_ : ∀ (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
-              (hav : towerIdx_S137 s j.succ ≤ (sliceTowerHistory_CX2 s).activeStage v)
-              (hvt : (sliceTowerHistory_CX2 s).activeStage v ≤
-                towerIdx_S137 s (Fin.last (sliceHistoryR_O3 F s).eventCount)),
+          ∀ (j : Fin (sliceHistory F s).eventCount)
+            (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+            (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
+              (Fin.last (sliceHistory F s).eventCount) (Fin.le_last _) q)
+            (_ : ∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
+              (hav : towerIdx s j.succ ≤ (sliceTowerHistory s).activeStage v)
+              (hvt : (sliceTowerHistory s).activeStage v ≤
+                towerIdx s (Fin.last (sliceHistory F s).eventCount)),
               v.val ≤ s.time →
               ∀ q ∈ riemannianBallOf
-                ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v)
-                ((towerTrace_S137 s B).point ((sliceTowerHistory_CX2 s).activeStage v) hav hvt) (20 * (θ' * ρ / 40)),
+                ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v)
+                ((towerTrace s B).point ((sliceTowerHistory s).activeStage v) hav hvt) (20 * (θ' * ρ / 40)),
               Real.sqrt (normSq0S
-                ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q 4
+                ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q 4
                 (metricRm04At
-                  ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q)) ≤ K / (θ' * ρ / 40) ^ 2)
-            (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+                  ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ / 40) ^ 2)
+            (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
             (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
-              riemannianBallOf ((sliceHistoryR_O3 F s).toHistory.event j).outputMetric
+              riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ / 40)) →
-            metricScalarAt ((sliceHistoryR_O3 F s).toHistory.event j).outputMetric
+            metricScalarAt ((sliceHistory F s).toHistory.event j).outputMetric
               (((records j hj).static b).window x) ≤ 9 * K / (θ' * ρ / 40) ^ 2 →
-            s.time - (sliceHistoryR_O3 F s).time j.succ < τ * (θ' * ρ / 40) ^ 2 →
+            s.time - (sliceHistory F s).time j.succ < τ * (θ' * ρ / 40) ^ 2 →
             40 * (θ' * ρ / 40) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1)
     (hTrace : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
           ∃ (K' τ₀ : ℝ), 0 < K' ∧ 0 < τ₀ ∧ ∀ τ₁ τ₂ : ℝ, 0 < τ₁ → τ₁ ≤ τ₀ → 0 < τ₂ → τ₂ ≤ τ₀ →
           ∃ (bF TF θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
-            (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
-              T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
-              GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory i pp),
+            (records : ∀ i : Fin (sliceHistory F s).eventCount,
+              T₀ - θ ≤ (sliceHistory F s).time i.succ →
+              GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
             pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
             pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
             32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
@@ -168,23 +169,23 @@ theorem hFEcore_of_trace_T_S147
             ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
-              ¬ (∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-                (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-                (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-                (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-                  (Fin.last (sliceHistoryR_O3 F s).eventCount) hl q)
-                (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+              ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
+                (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+                (hl : j.succ ≤ Fin.last (sliceHistory F s).eventCount)
+                (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
+                  (Fin.last (sliceHistory F s).eventCount) hl q)
+                (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
                 (x : standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
-                  s.time - (sliceHistoryR_O3 F s).time j.succ ≤
+                  s.time - (sliceHistory F s).time j.succ ≤
                     θ * (((records j hj).static b).neck.scale)⁻¹) →
-            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop_S8 s)).Carrier, HEq q' q →
-              ∃ (a₀ : Icc (0 : ℝ) s.history.horizon) (hat : a₀ ≤ sliceTop_S8 s)
+            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
+              ∃ (a₀ : Icc (0 : ℝ) s.history.horizon) (hat : a₀ ≤ sliceTop s)
                 (X : BackwardPointTrace s.history (s.history.activeStage a₀)
-                  (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) q'),
+                  (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) q'),
                 (a₀ : ℝ) = s.time - (τ₁ + τ₂) * (θ' * ρ) ^ 2 ∧
-                ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop_S8 s),
+                ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop s),
                   ∀ z ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
                     (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
                       (s.history.activeStage_mono hvt)) (20 * (θ' * ρ / 40)),
@@ -195,9 +196,9 @@ theorem hFEcore_of_trace_T_S147
           ∃ (bF TF K τ₁ τ₂ θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
-            (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
-              T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
-              GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory i pp),
+            (records : ∀ i : Fin (sliceHistory F s).eventCount,
+              T₀ - θ ≤ (sliceHistory F s).time i.succ →
+              GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
             pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
             pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
             32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
@@ -213,32 +214,32 @@ theorem hFEcore_of_trace_T_S147
             ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
-              ¬ (∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-                (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-                (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-                (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-                  (Fin.last (sliceHistoryR_O3 F s).eventCount) hl q)
-                (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+              ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
+                (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+                (hl : j.succ ≤ Fin.last (sliceHistory F s).eventCount)
+                (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
+                  (Fin.last (sliceHistory F s).eventCount) hl q)
+                (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
                 (x : standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
-                  s.time - (sliceHistoryR_O3 F s).time j.succ ≤
+                  s.time - (sliceHistory F s).time j.succ ≤
                     θ * (((records j hj).static b).neck.scale)⁻¹) →
-            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop_S8 s)).Carrier, HEq q' q →
-              ∃ (a' : Icc (0 : ℝ) s.history.horizon) (hat : a' ≤ sliceTop_S8 s)
+            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
+              ∃ (a' : Icc (0 : ℝ) s.history.horizon) (hat : a' ≤ sliceTop s)
                 (X : BackwardPointTrace s.history (s.history.activeStage a')
-                  (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) q'),
+                  (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) q'),
                 (a' : ℝ) = s.time - τ₁ * (θ' * ρ) ^ 2 ∧
-                (∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a' ≤ u) (hut : u ≤ sliceTop_S8 s),
+                (∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a' ≤ u) (hut : u ≤ sliceTop s),
                   s.history.isTracedRegion u
                     (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                       (s.history.activeStage_mono hut))
                     (θ' * ρ / 40) (τ₂ * (θ' * ρ) ^ 2) (K * ((θ' * ρ) ^ 2)⁻¹)) := by
   intro w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
-  obtain ⟨ε₀', c₀, hε₀', hc₀, hscaleR⟩ := hscale_of_record_S105.{u}
+  obtain ⟨ε₀', c₀, hε₀', hc₀, hscaleR⟩ := hscale_of_record.{u}
   obtain ⟨Tf, εFr, hεFr, hFr⟩ := hFront θ Dcap hDcap
   clear hFront
-  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith only [hΛ]) one_pos
+  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius Hp Λ 1 (by linarith only [hΛ]) one_pos
   obtain ⟨K', τ₀, hK', hτ₀, hTr⟩ := hTrace w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
   clear hTrace
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ := hshift w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K' hK'
@@ -317,17 +318,17 @@ theorem hFEcore_of_trace_T_S147
   obtain ⟨a₀, hat, X, ha₀, hbound⟩ := hTr' s hsTFt T₀ hTFt₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₅ hord
     hlink p ρ hρ hρbF hev hnn hsec hvol hRb q hq hnc θ' hθ' hθ'T q' hq'
   clear hTr'
-  have hqe_endpoint_S147 : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
-    eq_of_heq ((restrictPoint_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q').trans hq')
+  have hqe_endpoint_S147 : restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q' = q :=
+    eq_of_heq ((restrictPoint_heq (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q').trans hq')
   rw [← hqe_endpoint_S147] at hq hnc
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
   clear hFr
   have hHs' := hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH
-    hev hnn hsec hvol hRb (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
+    hev hnn hsec hvol hRb (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q')
     hq hnc θ' hθ' hθ'H τB hτBpos hτB9
   have hbarP := hbarP_S137 s (Dc := Dcap - 1) (K := K') (c₀ := c₀) records
-    (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
+    (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q')
     hT₀b hτr_S147 hr hτBpos hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x
       (by linarith only [hx, hmr, hD3]))
@@ -338,10 +339,10 @@ theorem hFEcore_of_trace_T_S147
   clear hHs hscaleR hFr'
   have hl₀ : (a₀ : ℝ) ≤ s.time - τB * (θ' * ρ / 40) ^ 2 := by
     rw [ha₀, hτB_scale_S147]
-  have hbarT := hbar_tower_S137 s hat hl₀ X hbound hbarP
+  have hbarT := hbar_tower s hat hl₀ X hbound hbarP
   clear hbarP
-  have hbound' := seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s)
-    (sliceTowerTime_CX2 s) (hat := hat) X (R := 20 * (θ' * ρ / 40)) hbound
+  have hbound' := seed_trace_ball_bound_of_restriction (sliceTowerHistory s)
+    (sliceTowerTime s) (hat := hat) X (R := 20 * (θ' * ρ / 40)) hbound
   clear hbound
   have ha₀0 := a₀.property.1
   have hdepth : 0 ≤ τs * (θ' * ρ) ^ 2 := mul_nonneg hτs.le (sq_nonneg _)
@@ -351,17 +352,17 @@ theorem hFEcore_of_trace_T_S147
       have : (a₀ : ℝ) ≤ s.time - τs * (θ' * ρ) ^ 2 := by
         rw [ha₀]; nlinarith only [hdepth']
       linarith only [this, ha₀0],
-      (sub_le_self _ hdepth).trans (sliceTop_S8 s).property.2⟩
+      (sub_le_self _ hdepth).trans (sliceTop s).property.2⟩
   have ha₀a' : a₀ ≤ a' := by
     change (a₀ : ℝ) ≤ s.time - τs * (θ' * ρ) ^ 2
     rw [ha₀]; nlinarith only [hdepth']
-  have ha't : a' ≤ sliceTop_S8 s := by
+  have ha't : a' ≤ sliceTop s := by
     change s.time - τs * (θ' * ρ) ^ 2 ≤ s.time
     linarith only [hdepth]
   refine ⟨a', ha't, X.restrictFirst (s.history.activeStage_mono ha₀a') (s.history.activeStage_mono ha't),
     rfl, ?_⟩
   have hfinal_S147 : ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a' ≤ u)
-      (hut : u ≤ sliceTop_S8 s),
+      (hut : u ≤ sliceTop s),
       s.history.isTracedRegion u
         ((X.restrictFirst (s.history.activeStage_mono ha₀a') (s.history.activeStage_mono ha't)).point
           (s.history.activeStage u) (s.history.activeStage_mono hau) (s.history.activeStage_mono hut))
@@ -373,20 +374,20 @@ theorem hFEcore_of_trace_T_S147
     have hK_scale_S147 : K' / (θ' * ρ / 40) ^ 2 = 1600 * K' * ((θ' * ρ) ^ 2)⁻¹ := by
       simpa only [div_eq_mul_inv] using
         tube_curvature_scale_S147 K' (θ' * ρ) (mul_pos hθ' hρ)
-    have hau' : (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀).val + τG * (θ' * ρ / 40) ^ 2 ≤ (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u).val := by
+    have hau' : (restrictTime (sliceTowerHistory s) (sliceTowerTime s) a₀).val + τG * (θ' * ρ / 40) ^ 2 ≤ (restrictTime (sliceTowerHistory s) (sliceTowerTime s) u).val := by
       change (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 ≤ (u : ℝ)
       have h0 : (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 = s.time - τs * (θ' * ρ) ^ 2 := by
         rw [ha₀, hτG_scale_S147]; ring
       have hau2 : s.time - τs * (θ' * ρ) ^ 2 ≤ (u : ℝ) := hau
       linarith only [h0, hau2]
-    have hut' : (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u) ≤ restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) := hut
-    have hevent : ∀ (i : Fin (sliceTowerHistory_CX2 s).eventCount)
-        (hf : (sliceTowerHistory_CX2 s).activeStage (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀) ≤ i.castSucc)
-        (hl : i.succ ≤ (sliceTowerHistory_CX2 s).activeStage (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s))),
-        (sliceTowerHistory_CX2 s).time i.succ ∈ Ioc (s.time - τB * (θ' * ρ / 40) ^ 2) s.time := by
+    have hut' : (restrictTime (sliceTowerHistory s) (sliceTowerTime s) u) ≤ restrictTime (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) := hut
+    have hevent : ∀ (i : Fin (sliceTowerHistory s).eventCount)
+        (hf : (sliceTowerHistory s).activeStage (restrictTime (sliceTowerHistory s) (sliceTowerTime s) a₀) ≤ i.castSucc)
+        (hl : i.succ ≤ (sliceTowerHistory s).activeStage (restrictTime (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s))),
+        (sliceTowerHistory s).time i.succ ∈ Ioc (s.time - τB * (θ' * ρ / 40) ^ 2) s.time := by
       intro i hf hl
-      have h := ((sliceTowerHistory_CX2 s).crossed_event_iff_mem_Ioc (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀)
-        (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s)) i).mp ⟨hf, hl⟩
+      have h := ((sliceTowerHistory s).crossed_event_iff_mem_Ioc (restrictTime (sliceTowerHistory s) (sliceTowerTime s) a₀)
+        (restrictTime (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s)) i).mp ⟨hf, hl⟩
       refine ⟨?_, h.2⟩
       have h1 := h.1
       change (a₀ : ℝ) < _ at h1
@@ -394,14 +395,14 @@ theorem hFEcore_of_trace_T_S147
         rw [ha₀, hτB, tube_time_scale_S147]
       rw [h0] at h1
       exact h1
-    have htr := traced_family_of_trace_S130 (sliceTowerHistory_CX2 s)
-      (show restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀ ≤ restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) from hat)
-      hτGpos hr hK' hexpG (traceAtOfRestriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat) X) hbound'
-      (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u) hau' hut'
-    have hpt := eq_of_heq ((traceAtOfRestriction_point_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat) X u ha₀u hut).trans
-      (restrictPoint_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u _).symm)
-    rw [slice_isTracedRegion_iff_CX2 s u]
-    simpa only [hpt, BackwardPointTrace.restrictFirst, slice_history_restrict_CX2 s] using
+    have htr := traced_family_of_trace (sliceTowerHistory s)
+      (show restrictTime (sliceTowerHistory s) (sliceTowerTime s) a₀ ≤ restrictTime (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) from hat)
+      hτGpos hr hK' hexpG (traceAtOfRestriction (sliceTowerHistory s) (sliceTowerTime s) (hat := hat) X) hbound'
+      (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) (restrictTime (sliceTowerHistory s) (sliceTowerTime s) u) hau' hut'
+    have hpt := eq_of_heq ((traceAtOfRestriction_point_heq (sliceTowerHistory s) (sliceTowerTime s) (hat := hat) X u ha₀u hut).trans
+      (restrictPoint_heq (sliceTowerHistory s) (sliceTowerTime s) u _).symm)
+    rw [isTracedRegion_restrict_iff s u]
+    simpa only [hpt, BackwardPointTrace.restrictFirst, slice_history_restrict s] using
       htr.mono hr (by linarith only [hr])
         (mul_pos hτs (sq_pos_of_pos (mul_pos hθ' hρ)))
         (le_of_eq hτG_scale_S147.symm)

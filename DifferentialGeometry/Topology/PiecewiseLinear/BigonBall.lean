@@ -16,21 +16,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3)
-    (hop : Section34BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (s : SimplexIndex 𝒦 3)
+    (hop : BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
       (section34SplitDiskImage srcBd f₁) fblBd s) :
-    ∃ (w v : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    ∃ (w v : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
       (B B' Bb Dj Jd : Set M₂) (c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))),
       IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ section34VertexBallImage srcBd f₁ w ∧
       Bb ⊆ section34SplitDiskImage srcBd f₁ e ∧
@@ -40,8 +40,8 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
       Dj ⊆ section34VertexBallImage srcBd f₁ w ∩
         frontier (⋃ w', section34VertexBallImage src f₁ w') ∧ Jd = B ∪ B' ∧
       (∀ s', Disjoint (Dj \ Jd) (fblBd s')) ∧
-      w ≠ v ∧ Section34Incident w.1 s.1 ∧ Section34Incident v.1 s.1 ∧
-      Section34Incident e.1 s.1 ∧
+      w ≠ v ∧ Incident w.1 s.1 ∧ Incident v.1 s.1 ∧
+      Incident e.1 s.1 ∧
       section34SplitDiskImage src f₁ e =
         section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ v ∧
       c ∈ (plGroupoid 3).maximalAtlas M₂ ∧ fbl s ⊆ c.source ∧
@@ -71,24 +71,24 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
   obtain ⟨-, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨a, b, hab, heab, hEab⟩ := hends e
-  have hpair : ∃ v : Section34VertexIndex 𝒦 𝒦', w ≠ v ∧
+  have hpair : ∃ v : VertexIndex 𝒦 𝒦', w ≠ v ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall w) ∩ src (.vertexBall v) := by
     rcases eq_or_eq_of_section34VertexIndex_subset e heab hwe with rfl | rfl
     · exact ⟨b, hab, heab, hEab⟩
     · exact ⟨a, hab.symm, heab.trans (union_comm _ _), hEab.trans (inter_comm _ _)⟩
   obtain ⟨v, hwv, hewv, hEwv⟩ := hpair
-  have hN : ∀ z : Section34VertexIndex 𝒦 𝒦',
+  have hN : ∀ z : VertexIndex 𝒦 𝒦',
       src (.vertexBall z) ⊆ section34CutNeighborhood src :=
-    fun z => subset_iUnion (fun z => src (Section34Label.vertexBall z)) z
+    fun z => subset_iUnion (fun z => src (Label.vertexBall z)) z
   have hinter : section34SplitDiskImage src f₁ e =
       section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ v := by
     change f₁ '' src (.splitDisk e) = f₁ '' src (.vertexBall w) ∩ f₁ '' src (.vertexBall v)
     rw [hEwv]
     exact hf₁.injOn.image_inter (hN w) (hN v)
   have hxv : x ∈ section34VertexBallImage src f₁ v := (hinter ▸ hxe).2
-  have hinc : ∀ z : Section34VertexIndex 𝒦 𝒦',
-      x ∈ section34VertexBallImage src f₁ z → Section34Incident z.1 s.1 := by
+  have hinc : ∀ z : VertexIndex 𝒦 𝒦',
+      x ∈ section34VertexBallImage src f₁ z → Incident z.1 s.1 := by
     intro z hxz
     by_contra hn
     have hmem : x ∈ fbl s ∩ section34VertexBallImage src f₁ z := ⟨hxF, hxz⟩
@@ -96,13 +96,13 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
     exact hmem
   have hwi := hinc w hxw
   have hvi := hinc v hxv
-  have hei : Section34Incident e.1 s.1 := by
+  have hei : Incident e.1 s.1 := by
     change (e.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     rw [hewv]
     exact union_subset hwi hvi
   obtain ⟨c, hc, hfc, hTc, -, -⟩ :=
     exists_chart_section34FaceBall hh hcut hctrl hgraph hext s (hfavoid s)
-  have hVc : ∀ z : Section34VertexIndex 𝒦 𝒦', Section34Incident z.1 s.1 →
+  have hVc : ∀ z : VertexIndex 𝒦 𝒦', Incident z.1 s.1 →
       section34VertexBallImage src f₁ z ⊆ c.source := by
     intro z hzi y hy
     exact hTc (mem_section34FaceTorus_iff.mpr ⟨z, hzi, hy⟩)
@@ -122,7 +122,7 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
       c '' section34VertexBallImage src f₁ v = c '' section34SplitDiskImage src f₁ e := by
     rw [hinter]
     exact (c.injOn.image_inter hwc hvc).symm
-  have hsrcbd : ∀ z : Section34VertexIndex 𝒦 𝒦',
+  have hsrcbd : ∀ z : VertexIndex 𝒦 𝒦',
       src (.splitDisk e) ⊆ src (.vertexBall z) →
       src (.splitDisk e) ⊆ srcBd (.vertexBall z) := by
     intro z hz y hy

@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.ProductDecay
 
 set_option autoImplicit false
 
@@ -16,16 +19,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-abbrev CutoffRecords_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+abbrev CutoffRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) :=
   ∀ n (i : Fin (F.tower.history n).eventCount),
     GeometricCutoffRecord (F.tower.history n).toHistory i q
 
-def AccuracyDecaySupply_C11S (δ : ℝ → ℝ) : Prop :=
+def AccuracyDecaySupply (δ : ℝ → ℝ) : Prop :=
   AntitoneOn δ (Ici 0) ∧ ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε
 
-theorem accuracyDecaySupply_of_tendsto_C11S {δ : ℝ → ℝ} (hanti : AntitoneOn δ (Ici 0))
-    (hlim : Tendsto δ atTop (𝓝 0)) : AccuracyDecaySupply_C11S δ := by
+theorem accuracyDecaySupply_of_tendsto {δ : ℝ → ℝ} (hanti : AntitoneOn δ (Ici 0))
+    (hlim : Tendsto δ atTop (𝓝 0)) : AccuracyDecaySupply δ := by
   refine ⟨hanti, fun ε hε => ?_⟩
   obtain ⟨B, hB⟩ := Metric.tendsto_atTop.1 hlim ε hε
   refine ⟨B, fun t ht => ?_⟩
@@ -33,25 +36,25 @@ theorem accuracyDecaySupply_of_tendsto_C11S {δ : ℝ → ℝ} (hanti : Antitone
   rw [Real.dist_eq, sub_zero] at hd
   exact (le_abs_self _).trans_lt hd
 
-def RadiusAntitoneSupply_C11S (q : CutoffParameters) : Prop :=
+def RadiusAntitoneSupply (q : CutoffParameters) : Prop :=
   AntitoneOn q.neckRadius (Ici 0)
 
-def CanonicalWindowsSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def CanonicalWindowsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) : Prop :=
+    (records : CutoffRecords F q) : Prop :=
   ∀ n i b, ((records n i).static b).hasCanonicalWindow
 
-def CanonicalConstantsSupply_C11S (ε C1 C2 : ℝ) : Prop :=
+def CanonicalConstantsSupply (ε C1 C2 : ℝ) : Prop :=
   0 < ε ∧ ε < 1 / 100 ∧ 1 ≤ C1 ∧ 1 ≤ C2
 
-def CanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def CanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
     (ρ t ^ 2)⁻¹ < metricScalarAt (postMetric F.observation t) x →
     ∃ W : SpatialCanonicalWitness (postMetric F.observation t) ε C1 C2 x,
       W.capTubeHasNeckChart ε
 
-def HistoryCanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def HistoryCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∀ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
     (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
@@ -63,9 +66,9 @@ def HistoryCanonicalSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
       W.capTubeHasNeckChart ε
 
-theorem canonicalSupply_of_history_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalSupply_of_history {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ)
-    (h : HistoryCanonicalSupply_C11S F ρ ε C1 C2) : CanonicalSupply_C11S F ρ ε C1 C2 := by
+    (h : HistoryCanonicalSupply F ρ ε C1 C2) : CanonicalSupply F ρ ε C1 C2 := by
   intro t ht x hx
   let n := Nat.ceil (max t 0)
   let H := (F.tower.history n).toHistory
@@ -89,23 +92,23 @@ theorem canonicalSupply_of_history_C11S {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [hρ]
   exact hx
 
-def NoncollapseSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NoncollapseSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (κ : ℝ → ℝ) (ε : ℝ) : Prop :=
   (∀ t, 0 ≤ t → 0 < κ t) ∧ AntitoneOn κ (Ici 0) ∧
     ∀ n, (F.tower.history n).NoncollapsedBefore (κ n) ε n
 
-def LargerBallAccuracySupply_C11S (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
+def LargerBallAccuracySupply (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
   (∀ A t, 0 < A → 0 ≤ t → 0 < α A t) ∧
     (∀ A, 0 < A → AntitoneOn (α A) (Ici 0)) ∧
     (∀ t, 0 ≤ t → AntitoneOn (fun A => α A t) (Ioi 0)) ∧
     ∀ t, 0 < t → δ t < α (2 * t) (2 * t)
 
-def diagonalAccuracy_C11S (δ : ℝ → ℝ) : ℝ → ℝ → ℝ :=
+def diagonalAccuracy (δ : ℝ → ℝ) : ℝ → ℝ → ℝ :=
   fun A _ => 2 * δ (max 0 (A / 4))
 
-theorem largerBallAccuracySupply_diagonal_C11S (q : CutoffParameters)
+theorem largerBallAccuracySupply_diagonal (q : CutoffParameters)
     (hanti : AntitoneOn q.delta (Ici 0)) :
-    LargerBallAccuracySupply_C11S q.delta (diagonalAccuracy_C11S q.delta) := by
+    LargerBallAccuracySupply q.delta (diagonalAccuracy q.delta) := by
   refine ⟨fun A t _ _ => ?_, fun A _ => ?_, fun t _ => ?_, fun t ht => ?_⟩
   · have := q.delta_pos (max 0 (A / 4)) (le_max_left _ _)
     change 0 < 2 * q.delta (max 0 (A / 4))
@@ -128,7 +131,7 @@ theorem largerBallAccuracySupply_diagonal_C11S (q : CutoffParameters)
       (show t ∈ Ici (0 : ℝ) from ht.le) (by linarith)
     linarith
 
-def LargerBallScalarAt_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LargerBallScalarAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (A : ℝ) : Prop :=
   ∃ rbar K : ℝ, 0 < rbar ∧ 0 < K ∧
     ∀ n, let H := (F.tower.history n).toHistory;
@@ -141,11 +144,11 @@ def LargerBallScalarAt_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         metricScalarAt (H.stageMetric (H.activeStage t) t) q ≤ K * (r ^ 2)⁻¹
 
-def LargerBallScalarLargeSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LargerBallScalarLargeSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) : Prop :=
-  ∀ A, 1 < A → LargerBallScalarAt_C11S F δ α A
+  ∀ A, 1 < A → LargerBallScalarAt F δ α A
 
-theorem hasSmallParabolicCurvature_scalar_abs_le_C11S
+theorem hasSmallParabolicCurvature_scalar_abs_le
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
     (h : hasSmallParabolicCurvature H t p r)
@@ -166,52 +169,52 @@ theorem hasSmallParabolicCurvature_scalar_abs_le_C11S
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   nlinarith
 
-theorem largerBallScalarAt_of_le_one_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallScalarAt_of_le_one {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) {A : ℝ}
-    (hA1 : A ≤ 1) : LargerBallScalarAt_C11S F δ α A := by
+    (hA1 : A ≤ 1) : LargerBallScalarAt F δ α A := by
   refine ⟨1, 3, one_pos, by norm_num, ?_⟩
   intro n H t p r _ _ hsmall _ _ q hq
   have hr : 0 < r := hsmall.1
   have hAr : A * r ≤ r := by nlinarith
   have hq' := riemannianBallOf_mono _ p hAr hq
-  exact (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hq')
+  exact (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le hsmall hq')
 
-theorem largerBallScalar_of_large_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem largerBallScalar_of_large {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    (hLB : LargerBallScalarLargeSupply_C11S F δ α) :
-    ∀ A, 0 < A → LargerBallScalarAt_C11S F δ α A := by
+    (hLB : LargerBallScalarLargeSupply F δ α) :
+    ∀ A, 0 < A → LargerBallScalarAt F δ α A := by
   intro A _
   rcases le_or_gt A 1 with hA1 | hA1
-  · exact largerBallScalarAt_of_le_one_C11S F δ α hA1
+  · exact largerBallScalarAt_of_le_one F δ α hA1
   · exact hLB A hA1
 
-def RecentCutoffSupply_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def RecentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) : Prop :=
+    (records : CutoffRecords F q) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧
     ∀ t, T ≤ t → ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * q.neckRadius t
 
-def RecentScaleSupply_C11S (q : CutoffParameters) : Prop :=
+def RecentScaleSupply (q : CutoffParameters) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t → ∀ u ∈ Icc (t / 2) t,
     q.delta u ^ 2 * q.neckRadius u ≤ ε * q.neckRadius t
 
-def RadiusDoublingSupply_C11S (q : CutoffParameters) : Prop :=
+def RadiusDoublingSupply (q : CutoffParameters) : Prop :=
   ∃ C T₀ : ℝ, 0 < C ∧ ∀ t, T₀ ≤ t → ∀ u ∈ Icc (t / 2) t, q.neckRadius u ≤ C * q.neckRadius t
 
-theorem recentCutoffSupply_of_recentScale_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_recentScale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) (h : RecentScaleSupply_C11S q) :
-    RecentCutoffSupply_C11S records := by
+    (records : CutoffRecords F q) (h : RecentScaleSupply q) :
+    RecentCutoffSupply records := by
   intro ε hε
   obtain ⟨T, hT, hscale⟩ := h ε hε
   refine ⟨T, hT, fun t ht n i hi h' => ?_⟩
   exact ((records n i).nominal_small h').le.trans (hscale t ht _ hi)
 
-theorem recentScaleSupply_of_doubling_C11S (q : CutoffParameters)
+theorem recentScaleSupply_of_doubling (q : CutoffParameters)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → q.delta t < ε)
-    (hdbl : RadiusDoublingSupply_C11S q) : RecentScaleSupply_C11S q := by
+    (hdbl : RadiusDoublingSupply q) : RecentScaleSupply q := by
   obtain ⟨C, T₀, hC, hdbl⟩ := hdbl
   intro ε hε
   obtain ⟨B, hB⟩ := hdec (min 1 (ε / C)) (lt_min one_pos (div_pos hε hC))
@@ -226,13 +229,8 @@ theorem recentScaleSupply_of_doubling_C11S (q : CutoffParameters)
   have hru := q.neckRadius_pos u hu0
   have hrt := q.neckRadius_pos t (by linarith)
   have hd := hdbl t ((le_max_left _ _).trans ht) u hu
-  have hsq : q.delta u ^ 2 ≤ q.delta u := by nlinarith
-  calc q.delta u ^ 2 * q.neckRadius u ≤ q.delta u * q.neckRadius u :=
-        mul_le_mul_of_nonneg_right hsq hru.le
-    _ ≤ q.delta u * (C * q.neckRadius t) := mul_le_mul_of_nonneg_left hd hδpos.le
-    _ ≤ ε / C * (C * q.neckRadius t) :=
-        mul_le_mul_of_nonneg_right hδ.le (by positivity)
-    _ = ε * q.neckRadius t := by field_simp
+  exact DifferentialGeometry.sq_mul_le_of_le_div_mul_of_le_mul hC hε hδpos hδ1.le hδ.le
+    hru.le hrt hd
 
 private theorem stageMetric_scalarLower_C11S
     (H : ObservedHistory.{u}) {parameters : CutoffParameters}
@@ -269,9 +267,9 @@ private theorem stageMetric_scalarLower_C11S
     exact incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming
       (fun z => by rw [H.event_initial i]; exact hstage _ z) ht x
 
-theorem curvatureLower_of_records_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) :
+    (records : CutoffRecords F q) :
     ∃ a : ℝ, 0 < a ∧ ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
       InFixedHamiltonIveyRegion (postMetric F.observation t) (a + t) x ∧
         -3 / (2 * (t + a / 2)) ≤ metricScalarAt (postMetric F.observation t) x := by
@@ -315,13 +313,13 @@ theorem curvatureLower_of_records_C11S {P : OrientedThreeStage.{u}} {g : P.Metri
     rw [hparameter]
     exact hsc
 
-def SurgerySupplies_C11S (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def SurgerySupplies (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-    (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ),
-    AccuracyDecaySupply_C11S q.delta ∧ RadiusAntitoneSupply_C11S q ∧
-    CanonicalWindowsSupply_C11S records ∧ CanonicalConstantsSupply_C11S ε C1 C2 ∧
-    CanonicalSupply_C11S F q.neckRadius ε C1 C2 ∧ NoncollapseSupply_C11S F κ ε ∧
-    LargerBallAccuracySupply_C11S q.delta α ∧ LargerBallScalarLargeSupply_C11S F q.delta α ∧
-    RecentCutoffSupply_C11S records
+    (records : CutoffRecords F q) (ε C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ),
+    AccuracyDecaySupply q.delta ∧ RadiusAntitoneSupply q ∧
+    CanonicalWindowsSupply records ∧ CanonicalConstantsSupply ε C1 C2 ∧
+    CanonicalSupply F q.neckRadius ε C1 C2 ∧ NoncollapseSupply F κ ε ∧
+    LargerBallAccuracySupply q.delta α ∧ LargerBallScalarLargeSupply F q.delta α ∧
+    RecentCutoffSupply records
 
 end DifferentialGeometry.RicciFlow.LongTime

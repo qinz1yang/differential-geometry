@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Scal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

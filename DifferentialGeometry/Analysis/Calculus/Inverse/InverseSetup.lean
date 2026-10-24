@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem approx_defect_S126 {u : E → E} (a b : E) :
+theorem approx_defect {u : E → E} (a b : E) :
     (fun y => y + u y) a - (fun y => y + u y) b -
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) (a - b) = u a - u b := by
   have h : ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) (a - b) = a - b := rfl
@@ -20,7 +20,7 @@ theorem approx_defect_S126 {u : E → E} (a b : E) :
   rw [h]
   abel
 
-theorem norm_fderiv_le_half_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
+theorem norm_fderiv_le_half {u : E → E} {V : Set E} (hV : IsOpen V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0)) :
     ∀ y ∈ V, ‖fderiv ℝ u y‖ ≤ 1 / 2 := by
@@ -28,12 +28,12 @@ theorem norm_fderiv_le_half_S126 {u : E → E} {V : Set E} (hV : IsOpen V)
   have hlip : LipschitzOnWith (1 / 2 : ℝ≥0) u V := by
     refine LipschitzOnWith.of_dist_le_mul fun a ha b hb => ?_
     have h := hA a ha b hb
-    rw [approx_defect_S126] at h
+    rw [approx_defect] at h
     simpa [dist_eq_norm] using h
   have := norm_fderiv_le_of_lipschitzOn ℝ (hV.mem_nhds hy) hlip
   simpa using this
 
-theorem injOn_id_add_S126 {u : E → E} {V : Set E}
+theorem injOn_id_add {u : E → E} {V : Set E}
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0)) :
     InjOn (fun y => y + u y) V := by
@@ -48,14 +48,14 @@ theorem injOn_id_add_S126 {u : E → E} {V : Set E}
   have h7 : ‖a - b‖ = 0 := by linarith [norm_nonneg (a - b)]
   exact sub_eq_zero.1 (norm_eq_zero.1 h7)
 
-theorem exists_equiv_one_add_S126 [CompleteSpace E] (A : E →L[ℝ] E) (hA : ‖A‖ ≤ 1 / 2) :
+theorem exists_equiv_one_add [CompleteSpace E] (A : E →L[ℝ] E) (hA : ‖A‖ ≤ 1 / 2) :
     ∃ e : E ≃L[ℝ] E, (e : E →L[ℝ] E) = 1 + A := by
   have h : ‖-A‖ < 1 := by rw [norm_neg]; linarith
   refine ⟨ContinuousLinearEquiv.ofUnit (Units.oneSub (-A) h), ?_⟩
   ext x
   simp [ContinuousLinearEquiv.ofUnit]
 
-theorem contDiffOn_inverse_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
+theorem contDiffOn_inverse [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
     (hW : IsOpen W) (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0))
@@ -65,11 +65,11 @@ theorem contDiffOn_inverse_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E}
   obtain ⟨hy₀, hΨy₀⟩ := hΦ x₀ hx₀
   obtain ⟨y₀, hy₀eq⟩ : ∃ y₀, y₀ = Φ x₀ := ⟨_, rfl⟩
   rw [← hy₀eq] at hy₀ hΨy₀
-  have hinj := injOn_id_add_S126 hA
+  have hinj := injOn_id_add hA
   have hua : ContDiffAt ℝ ∞ u y₀ := hu.contDiffAt (hV.mem_nhds hy₀)
   have hΨ : ContDiffAt ℝ ∞ (fun y => y + u y) y₀ := contDiffAt_id.add hua
-  obtain ⟨e, he⟩ := exists_equiv_one_add_S126 (fderiv ℝ u y₀)
-    (norm_fderiv_le_half_S126 hV hA y₀ hy₀)
+  obtain ⟨e, he⟩ := exists_equiv_one_add (fderiv ℝ u y₀)
+    (norm_fderiv_le_half hV hA y₀ hy₀)
   have hf' : HasFDerivAt (fun y => y + u y) (e : E →L[ℝ] E) y₀ := by
     rw [he, ContinuousLinearMap.one_def]
     exact (hasFDerivAt_id y₀).add (hua.differentiableAt (by simp)).hasFDerivAt
@@ -96,7 +96,7 @@ theorem contDiffOn_inverse_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E}
   obtain ⟨hΦV, hΦx⟩ := hΦ x hxW
   exact hinj hΦV hxV (hΦx.trans hxr.symm)
 
-theorem fderiv_inverse_comp_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
+theorem fderiv_inverse_comp [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV : IsOpen V)
     (hW : IsOpen W) (hu : ContDiffOn ℝ ∞ u V)
     (hA : ApproximatesLinearOn (fun y => y + u y)
       ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0))
@@ -104,8 +104,8 @@ theorem fderiv_inverse_comp_S126 [CompleteSpace E] {u Φ : E → E} {V W : Set E
     ∀ x ∈ W, (fderiv ℝ Φ x).comp (1 + fderiv ℝ u (Φ x)) = 1 := by
   intro x hx
   obtain ⟨hy, hΨy⟩ := hΦ x hx
-  have hinj := injOn_id_add_S126 hA
-  have hΦc := contDiffOn_inverse_S126 hV hW hu hA hΦ
+  have hinj := injOn_id_add hA
+  have hΦc := contDiffOn_inverse hV hW hu hA hΦ
   have hΦd : DifferentiableAt ℝ Φ x :=
     (hΦc.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp)
   have hud : DifferentiableAt ℝ u (Φ x) :=

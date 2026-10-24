@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModel
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_stable_level_O80 (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b ≤ a → Q a n → Q b n)
+theorem exists_stable_level (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b ≤ a → Q a n → Q b n)
     (Kth w : ℝ) (hKth : 1 ≤ Kth) (hw : 0 < w) (hne : ∃ n, Q w n) :
     ∃ wstar : ℝ, 0 < wstar ∧ Kth * wstar ≤ w ∧ ∀ n, Q wstar n → ∃ m ≤ n, Q (Kth * wstar) m := by
   classical
@@ -39,43 +40,43 @@ theorem exists_stable_level_O80 (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b
   rw [hKK j]
   exact Nat.find_spec (hex j)
 
-theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_new_model_at_level {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
+    (hneg : EventuallyNegativeScalar F)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
-    (hextract : ∀ w : ℝ, ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
+    (hextract : ∀ w : ℝ, ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
     (Kth wstar : ℝ) (hKw : 0 < Kth * wstar) (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u})
     (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (Rold : Fin old → ℝ)
-    (honeD : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S (Kth * wstar) → PointedSmoothConverges_S13 S H →
+    (honeD : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F),
+        IsWThickSequence S (Kth * wstar) → PointedSmoothConverges S H →
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
-          S.point j ∉ sliceCast_CX4 (S.slices j) ''
+          S.point j ∉ sliceCast (S.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
-        (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-          IsWThickSequence_S13 S' wstar → PointedSmoothConverges_S13 S' H' →
+        (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+          IsWThickSequence S' wstar → PointedSmoothConverges S' H' →
           (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-            S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+            S'.point j ∉ sliceCast (S'.slices j) ''
               (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
           ∀ Tr' : HyperbolicTruncation H', ∃ Tr : HyperbolicTruncation H, Tr.count ≤ Tr'.count) →
         ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
           (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier),
           (∀ t, start ≤ t → 0 < α t) ∧ AntitoneOn α (Ici start) ∧
           (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-          (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
+          (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
           (∀ t (ht : start ≤ t),
-            IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
+            IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
           (∀ t, start ≤ t →
-            riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+            riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
           (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-              ckErr_S45 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+              metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
           (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
-            ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-              Nonempty (PersistentModelPatch F H start α (sourceSlice_CX5 Ω') map t x)) ∧
+            ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
+              Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
           (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
               (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
@@ -84,20 +85,20 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
             map t hn H.basepoint ∉
               mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (Rold i)))
-    (hnd : ∃ S : LatePointSequence_S13 F, IsWThickSequence_S13 S (Kth * wstar) ∧
+    (hnd : ∃ S : LatePointSequence F, IsWThickSequence S (Kth * wstar) ∧
       ∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
+        S.point j ∉ sliceCast (S.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R))
-    (hstab : ∀ n : ℕ, (∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+    (hstab : ∀ n : ℕ, (∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ Tr : HyperbolicTruncation H', Tr.count = n) →
-      ∃ m ≤ n, ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' (Kth * wstar) ∧ PointedSmoothConverges_S13 S' H' ∧
+      ∃ m ≤ n, ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' (Kth * wstar) ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ Tr : HyperbolicTruncation H', Tr.count = m) :
     ∃ H : FiniteVolumeHyperbolicModel.{u},
@@ -105,17 +106,17 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier),
         (∀ t, start ≤ t → 0 < α t) ∧ AntitoneOn α (Ici start) ∧
         (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-        (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
+        (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
         (∀ t (ht : start ≤ t),
-          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
         (∀ t, start ≤ t →
-          riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+          riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
         (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
         (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
-          ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-            Nonempty (PersistentModelPatch F H start α (sourceSlice_CX5 Ω') map t x)) ∧
+          ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
+            Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
         (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
             (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
@@ -125,17 +126,17 @@ theorem exists_new_model_inst_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
           map t hn H.basepoint ∉
             mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (Rold i)) := by
   classical
-  have hex : ∃ n : ℕ, ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-      IsWThickSequence_S13 S' (Kth * wstar) ∧ PointedSmoothConverges_S13 S' H' ∧
+  have hex : ∃ n : ℕ, ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+      IsWThickSequence S' (Kth * wstar) ∧ PointedSmoothConverges S' H' ∧
       (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-        S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+        S'.point j ∉ sliceCast (S'.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
       ∃ Tr : HyperbolicTruncation H', Tr.count = n := by
     obtain ⟨S, hS, hesc⟩ := hnd
     obtain ⟨σ, hσ, M, hM⟩ := hextract (Kth * wstar) hKw S hS
     obtain ⟨Tr⟩ := hHG03 M
-    exact ⟨Tr.count, M, S.subsequence σ hσ, thick_subsequence_CX6 hS σ hσ, hM,
-      esc_subsequence_O33 S σ hσ hesc, Tr, rfl⟩
+    exact ⟨Tr.count, M, S.subsequence σ hσ, thick_subsequence hS σ hσ, hM,
+      esc_subsequence S σ hσ hesc, Tr, rfl⟩
   obtain ⟨H, S, hS, hconv, hesc, Tr0, hTr0⟩ := Nat.find_spec hex
   refine ⟨H, honeD H S hS hconv hesc ?_⟩
   intro H' S' hS' hconv' hesc' Tr'

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CoreP6JC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10PreTraceP6JT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem eventually_one_le_of_tendsto_P6JC {R S : ℕ → ℝ} (hRlim : Tendsto R atTop atTop)
+theorem eventually_one_le_of_tendsto {R S : ℕ → ℝ} (hRlim : Tendsto R atTop atTop)
     (hRn : ∀ n, R n = S n) : ∀ᶠ n in atTop, 1 ≤ S n := by
   filter_upwards [hRlim.eventually_ge_atTop 1] with n hn
   rw [← hRn n]
@@ -24,7 +25,7 @@ theorem eventually_one_le_of_tendsto_P6JC {R S : ℕ → ℝ} (hRlim : Tendsto R
 
 namespace ObservedHistory
 
-theorem hscal_noJ10_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball : ℝ}
+theorem scalar_le_two_mul_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -77,7 +78,7 @@ theorem hscal_noJ10_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball : ℝ}
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball Cg) 1 * R n) :=
-  hscal_of_sameSlab_ceiling_P6JT Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood hwin
+  hscal_of_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood hwin
     hdistW le_rfl hslabW
 
 theorem hscal_noJ10_Cg8_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
@@ -133,10 +134,10 @@ theorem hscal_noJ10_Cg8_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball 8) 1 * R n) :=
-  hscal_noJ10_P6JC (Cg := 8) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
+  scalar_le_two_mul_of_sameSlab_ceiling (Cg := 8) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
     hwin hdistW hslabW
 
-theorem hscal_noJ10_Cg4_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
+theorem hscal_no {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -189,14 +190,14 @@ theorem hscal_noJ10_Cg4_P6JC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cball : ℝ
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Cball 4) 1 * R n) :=
-  hscal_noJ10_P6JC (Cg := 4) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
+  scalar_le_two_mul_of_sameSlab_ceiling (Cg := 4) Kh Tn aSeed σ haT hsT has p seedTrace y R L hR hL hgood
     hwin hdistW hslabW
 
 end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_noJ10_P6JC
+theorem hsurvive_no
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -267,11 +268,11 @@ theorem hsurvive_noJ10_P6JC
   intro A T hA hT hstep
   have hev0 := hceil A T hA hT hstep
   have hR1 : ∀ᶠ n in atTop, 1 ≤ (G n).flow.scalar (t n) (y n) :=
-    eventually_one_le_of_tendsto_P6JC hRlim hRn
+    eventually_one_le_of_tendsto hRlim hRn
   subst hHs
   obtain rfl := eq_of_heq hts'
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.crossingTracedHI_noJ10_P6JC hphi recordsF hHI
+    RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hR1 hnot hT₀
       (A := A) (T := T) (Q := Qb) hA hT hQ1
   refine ⟨K₀, hK₀, ?_⟩
@@ -288,7 +289,7 @@ theorem hsurvive_noJ10_P6JC
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   exact hn (ys n) (hys n) uu rfl (hcn uu rfl)
 
-theorem hsurvive_noJ10_sameSlab_P6JC
+theorem hsurvive_noJ10_sameSlab
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -378,9 +379,9 @@ theorem hsurvive_noJ10_sameSlab_P6JC
           (A / Real.sqrt (R n)),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Cball * R n) →
       (Hs n).isTracedRegion (ts n) (ys n) (A / Real.sqrt (R n)) (T / R n) (K * R n) :=
-  hsurvive_noJ10_P6JC hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+  hsurvive_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hRlim (le_max_right _ _)
-    (ObservedHistory.hscal_noJ10_P6JC Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
+    (ObservedHistory.scalar_le_two_mul_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
       hwin hdistW hslabW)
 
 end RetainedCoreHistory

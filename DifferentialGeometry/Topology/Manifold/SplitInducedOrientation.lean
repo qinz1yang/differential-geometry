@@ -84,8 +84,7 @@ theorem splitInducedOrientation_basis_independent (bF : Basis ιF ℝ F) (bV bV'
   have hne : bV.det bV' ≠ 0 := (bV.isUnit_det bV').ne_zero
   unfold splitInducedOrientation
   rcases lt_or_gt_of_ne hne with hneg | hpos
-  ·
-    have hV : bV'.orientation = -bV.orientation := by
+  · have hV : bV'.orientation = -bV.orientation := by
       rw [← Basis.orientation_ne_iff_eq_neg]
       intro h
       rw [eq_comm, Basis.orientation_eq_iff_det_pos] at h

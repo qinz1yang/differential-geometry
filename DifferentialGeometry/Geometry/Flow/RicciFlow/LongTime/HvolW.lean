@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem vol_univ_transport_S100 {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') {m : Q.Metric}
+theorem vol_univ_transport {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') {m : Q.Metric}
     {m' : Q'.Metric} (hm : HEq m m') (c : ℝ) (hc : 0 < c) :
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) Q.Carrier
       (scaleMetric c hc m) univ =
@@ -26,39 +28,39 @@ theorem vol_univ_transport_S100 {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') {m 
   subst e
   rw [eq_of_heq hm]
 
-theorem post_vol_univ_eq_S100 {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+theorem post_vol_univ_eq {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
     (s : RegularSlice O) :
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (postStage O s.time).Carrier
       (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) (postMetric O s.time)) univ =
     normalizedTotalVolume_S13 s :=
-  vol_univ_transport_S100 (postStage_regularSlice O s) (postMetric_regularSlice O s) _ _
+  vol_univ_transport (postStage_regularSlice O s) (postMetric_regularSlice O s) _ _
 
-theorem core_image_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ)
     (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
     (hpos : ∀ t, start ≤ t → 0 < α t) (hdecay : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x))
-    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x))
+    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
         ckErr_O21 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t)
     (t : ℝ) (ht : start ≤ t) (hδ : α t ≤ 1 / 8) (x : H.Carrier) (D : ℝ) (hD0 : 0 ≤ D)
     (hxD : x ∈ riemannianBallOf H.metric H.basepoint D) (hD2 : D + 2 ≤ (α t)⁻¹) :
     IsOpen (map t ht '' riemannianBallOf H.metric x 2) ∧
-    map t ht '' riemannianBallOf H.metric x 2 ⊆ map t ht '' (sourceSlice_CX5 Ω t : Set H.Carrier) ∧
+    map t ht '' riemannianBallOf H.metric x 2 ⊆ map t ht '' (sourceSlice Ω t : Set H.Carrier) ∧
     ENNReal.ofReal (2 / 3) * ballVolume H.metric x 2 ≤
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
         (postStage F.observation t).Carrier
         (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t))
         (map t ht '' riemannianBallOf H.metric x 2) := by
-  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
-      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
-      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
+      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
+      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t),
         let h := H.metric; let error := fun p : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
@@ -79,11 +81,11 @@ theorem core_image_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun z hz => by
       change riemannianEDistOf H.metric x z ≤ ENNReal.ofReal 2
       exact (show riemannianEDistOf H.metric x z < ENNReal.ofReal 2 from hz).le
-  have hsub := closedBall_subset_buffer_O27 hD t ht x hy hRn
-  have hAU : riemannianBallOf H.metric x 2 ⊆ (sourceSlice_CX5 Ω t : Set H.Carrier) :=
+  have hsub := closedBall_subset_buffer hD t ht x hy hRn
+  have hAU : riemannianBallOf H.metric x 2 ⊆ (sourceSlice Ω t : Set H.Carrier) :=
     fun z hz => hball t ht (hsub (hSR hz))
-  have himg : (fun z : sourceSlice_CX5 Ω t => map t ht z) ''
-      ((Subtype.val : sourceSlice_CX5 Ω t → H.Carrier) ⁻¹' riemannianBallOf H.metric x 2) =
+  have himg : (fun z : sourceSlice Ω t => map t ht z) ''
+      ((Subtype.val : sourceSlice Ω t → H.Carrier) ⁻¹' riemannianBallOf H.metric x 2) =
       map t ht '' riemannianBallOf H.metric x 2 := by
     ext z
     constructor
@@ -92,14 +94,14 @@ theorem core_image_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
     · rintro ⟨w, hw, rfl⟩
       exact ⟨⟨w, hAU hw⟩, hw, rfl⟩
   refine ⟨?_, Set.image_mono hAU, ?_⟩
-  · obtain ⟨hf, -⟩ := bufferedMap_localDiffeo_O27 hD t ht
+  · obtain ⟨hf, -⟩ := bufferedMap_localDiffeo hD t ht
     rw [← himg]
     exact hf.isOpenMap _ (hS.preimage continuous_subtype_val)
-  · exact image_volume_lower_S100 hstart hD t ht x hy hRn hδ hS hSR
+  · exact image_volume_lower hstart hD t ht x hy hRn hδ hS hSR
 
-theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hvolw {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
-    (hV : NormalizedVolumeBounded_S13 Hp)
+    (hV : NormalizedVolumeBounded Hp)
     (hMGL : ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
       ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2) :
     ∃ v V : ℝ, 0 < v ∧ 0 ≤ V ∧
@@ -111,19 +113,19 @@ theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) →
+          (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) →
         ∃ (X : Type u) (_ : MeasurableSpace X) (μ : Measure X) (A : Fin count → Set X),
           (∀ i, MeasurableSet (A i)) ∧ Pairwise (Disjoint on A) ∧
           (∀ i, ENNReal.ofReal (v / 2) ≤ μ (A i)) ∧ μ univ ≤ ENNReal.ofReal V := by
@@ -145,13 +147,13 @@ theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change riemannianEDistOf (model i).metric (model i).basepoint (x i) < ENNReal.ofReal (D i)
     simp only [D]
     rw [ENNReal.ofReal_add ENNReal.toReal_nonneg zero_le_one, ENNReal.ofReal_toReal hne,
-      ENNReal.ofReal_one]
+      _root_.ENNReal.ofReal_one]
     exact ENNReal.lt_add_right hne one_ne_zero
   choose Tα hTα using fun i => hdecay i (D i + 3)⁻¹
     (inv_pos.mpr (by linarith [hD0 i]))
   choose Tα' hTα' using fun i => hdecay i (1 / 8) (by norm_num)
   let T₀ : ℝ := max (max Td 1) (∑ i, (|start i| + |Tα i| + |Tα' i|))
-  obtain ⟨s, hs⟩ := exists_regularSlice_mem_Ioo_O7 F.observation
+  obtain ⟨s, hs⟩ := exists_regularSlice_mem_Ioo F.observation
     (by have := le_max_right Td 1; have := le_max_left (max Td 1) (∑ i, (|start i| + |Tα i| + |Tα' i|))
         linarith) (lt_add_one T₀)
   have hsT : T₀ ≤ s.time := hs.1.le
@@ -170,7 +172,7 @@ theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
     linarith
   have hTdle : Td ≤ s.time := (le_max_left Td 1).trans ((le_max_left _ _).trans hsT)
   have h1le : 1 ≤ s.time := (le_max_right Td 1).trans ((le_max_left _ _).trans hsT)
-  have core := fun i => core_image_S100 F K (model i) (start i) (hst i) (α i) (Ω i) (map i)
+  have core := fun i => core_image F K (model i) (start i) (hst i) (α i) (Ω i) (map i)
     (hpos i) (hdecay i) (hemb i) (hsmooth i) (hball i) (hck i) s.time (hi' i) (hα8 i) (x i)
     (D i) (hD0 i) (hxD i) (hD2 i)
   let : MeasurableSpace (postStage F.observation s.time).Carrier := borel _
@@ -196,7 +198,7 @@ theorem hvolw_S100 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ring
     rw [h2]
     exact (mul_le_mul' le_rfl h1).trans (core i).2.2
-  · rw [post_vol_univ_eq_S100 F.observation s]
+  · rw [post_vol_univ_eq F.observation s]
     exact hVs s h1le
 
 end DifferentialGeometry.RicciFlow.LongTime

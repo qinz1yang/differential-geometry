@@ -608,7 +608,7 @@ theorem tensor_noncollapsed_below_scale_of_pointed_canonical_convergence_at_mapp
       Real.continuous_sqrt.continuousAt.tendsto.comp (hone.pow n)
   have hcoef : Tendsto (fun j => ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)))
       atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [ENNReal.ofReal_one, Function.comp_def] using
+    simpa only [_root_.ENNReal.ofReal_one, Function.comp_def] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
   have hright : Tendsto (fun j =>
       ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)) *

@@ -52,12 +52,12 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
 
-theorem truncation_count_eq_endCount_HGA {H : FiniteVolumeHyperbolicModel.{u}}
+theorem truncation_count_eq_endCount {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) :
     ((Tr.count : ℕ) : ℕ∞) = Geometry.Topology.endCount H.Carrier :=
   Tr.endCount_eq_count.symm
 
-theorem truncation_count_le_iff_endCount_le_HGA
+theorem truncation_count_le_iff_endCount_le
     {H : FiniteVolumeHyperbolicModel.{u}} {H' : FiniteVolumeHyperbolicModel.{v}}
     (Tr : HyperbolicTruncation H) (Tr' : HyperbolicTruncation H') :
     Tr.count ≤ Tr'.count ↔
@@ -65,7 +65,7 @@ theorem truncation_count_le_iff_endCount_le_HGA
   rw [Tr.endCount_eq_count, Tr'.endCount_eq_count]
   exact ENat.natCast_le_natCast.symm
 
-def ckErr_HGA (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpace N]
+def ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
     (p : H.Carrier) : ℝ :=
@@ -75,7 +75,7 @@ def ckErr_HGA (H : FiniteVolumeHyperbolicModel.{u}) {N : Type v} [TopologicalSpa
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
-theorem curvature_identity_HGA (H : FiniteVolumeHyperbolicModel.{u})
+theorem curvature_identity (H : FiniteVolumeHyperbolicModel.{u})
     (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
     Curvature.metricRm04StandardAt H.metric x v w w v =
       (-1 / 4 : ℝ) * (H.metric.inner x v v * H.metric.inner x w w -
@@ -94,7 +94,7 @@ private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA
         ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)
       (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩) x =
-    ckErr_HGA H H'.metric 1 f a (x : H.Carrier) := by
+    ckErr H H'.metric 1 f a (x : H.Carrier) := by
   let A : (p : H.Carrier) → Tensor0SSpace 2 (𝓡 3) p := fun p =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
       ((1 : ℝ) • localPullInner H'.metric f p - H.metric.inner p)).uncurryLeft
@@ -117,7 +117,7 @@ private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA
   exact CheegerGromovCompactness.metricDerivNorm_eq_raw_on_open H.metric
     ⟨Φ.source, Φ.open_source⟩ _ A hA a x
 
-theorem isMetricApproximationOnBall_of_ckErr_HGA
+theorem isMetricApproximationOnBall_of_ckErr
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) (o : H.Carrier)
     {ξ c : ℝ} (hξ : 0 < ξ) (hc0 : 0 ≤ c) (N : ℕ)
     (hc : (∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹) * c < ξ)
@@ -126,12 +126,12 @@ theorem isMetricApproximationOnBall_of_ckErr_HGA
     (hcm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : _root_.Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x))
     (herr : ∀ a : ℕ, a ≤ N → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-      ckErr_HGA H H'.metric 1 f a p ≤ c) :
+      ckErr H H'.metric 1 f a p ≤ c) :
     isMetricApproximationOnBall (fun y : (U : Set H.Carrier) => f y) H.metric H'.metric o
       ξ⁻¹ N ξ := by
   have : Nonempty H.Carrier := ⟨o⟩
   obtain ⟨Φ, hsrc, -, hΦf⟩ :=
-    DifferentialGeometry.Topology.Manifold.partialDiffeomorph_of_open_smooth_embedding_HGA
+    DifferentialGeometry.Topology.Manifold.partialDiffeomorph_of_open_smooth_embedding
       U f hcm hemb
   have hKsrc : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ Φ.source := hsrc ▸ hball
   refine ⟨inv_pos.mpr hξ, hball, Φ, ⟨hKsrc, ?_⟩, fun y _ => congrFun hΦf y⟩
@@ -157,7 +157,7 @@ theorem isMetricApproximationOnBall_of_ckErr_HGA
     ← Finset.sum_mul]
   exact (ENNReal.ofReal_lt_ofReal_iff hξ).2 hc
 
-theorem sum_inv_factorial_lt_three_HGA (N : ℕ) :
+theorem sum_inv_factorial_lt_three (N : ℕ) :
     ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹ < 3 := by
   have h := Real.sum_le_exp_of_nonneg (x := 1) zero_le_one (N + 1)
   have h1 : ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹ =
@@ -168,7 +168,7 @@ theorem sum_inv_factorial_lt_three_HGA (N : ℕ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannian_isometry_of_dist_isometry_HGA
+theorem riemannian_isometry_of_dist_isometry
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
     letI : PseudoMetricSpace H.Carrier := H.metric.toPseudoMetricSpace
@@ -188,8 +188,8 @@ theorem riemannian_isometry_of_dist_isometry_HGA
   intro a
   obtain ⟨e, hea, hinner⟩ :=
     exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature H.metric H'.metric
-      (-1 / 4 : ℝ) (by norm_num) H.complete H'.complete (curvature_identity_HGA H)
-      (curvature_identity_HGA H') a
+      (-1 / 4 : ℝ) (by norm_num) H.complete H'.complete (curvature_identity H)
+      (curvature_identity H') a
   refine ⟨e, hea, fun p => ?_⟩
   ext v w
   rw [localPullInner_apply]

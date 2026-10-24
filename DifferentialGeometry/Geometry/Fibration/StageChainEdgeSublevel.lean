@@ -29,11 +29,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-theorem edgeBase_eq_heightSublevel_EFC
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edgeBase_eq_heightSublevel
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.toChain.finalBase_BAS 1 ∧
+        Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
@@ -48,7 +48,7 @@ theorem edgeBase_eq_heightSublevel_EFC
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) =
     {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.toChain.finalBase_BAS 1 ∧
+        Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
@@ -61,17 +61,17 @@ theorem edgeBase_eq_heightSublevel_EFC
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} := by
-  rw [Ĉ.toChain.vertical_eq_FDC]
+  rw [Ĉ.toChain.vertical_eq]
 
 end Gaf02ChainE
 
-theorem edgeBase_eq_heightSublevel_C14Z_EFC
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edgeBase_eq_heightSublevel
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw) :
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw) :
     {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
           P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
-            Ĉ.toChain.finalBase_BAS 1 ∧
+            Ĉ.toChain.finalBase 1 ∧
         ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag
               P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
@@ -90,7 +90,7 @@ theorem edgeBase_eq_heightSublevel_C14Z_EFC
           P.toLocalChartPackets.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) =
     {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
           P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
-            Ĉ.toChain.finalBase_BAS 1 ∧
+            Ĉ.toChain.finalBase 1 ∧
         ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
           9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag
               P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
@@ -106,6 +106,6 @@ theorem edgeBase_eq_heightSublevel_C14Z_EFC
               P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartPackets.toLocalChartFamily
           P.toLocalChartPackets.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} :=
-  Ĉ.edgeBase_eq_heightSublevel_EFC
+  Ĉ.edgeBase_eq_heightSublevel
 
 end DifferentialGeometry.Geometry.Collapse

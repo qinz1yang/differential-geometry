@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Asymptotics.ScaleCover
 
 set_option autoImplicit false
 noncomputable section
@@ -70,40 +72,9 @@ theorem radialScaleCover_of_one_div_nat :
 
 theorem not_radialScaleWindowCover_of_sparseLevels {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
     ¬ RadialScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
-  rintro ⟨a₀, ha₀, hcov⟩
-  have hlim : Filter.Tendsto (fun k : ℕ => (1 / 8 : ℝ) ^ k) Filter.atTop (nhds 0) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-  have hev : ∀ᶠ k : ℕ in Filter.atTop, (1 / 8 : ℝ) ^ k < (1 + e) * a₀ :=
-    hlim.eventually (eventually_lt_nhds
-      (mul_pos (add_pos_of_pos_of_nonneg zero_lt_one he.le) ha₀))
-  obtain ⟨k, hk⟩ := hev.exists
-  have he' : (0 : ℝ) < 1 + e := add_pos_of_pos_of_nonneg zero_lt_one he.le
-  set a : ℝ := (1 / 8 : ℝ) ^ k / (1 + e) with hadef
-  have ha_pos : 0 < a := by
-    rw [hadef]
-    exact div_pos (pow_pos (by norm_num) k) he'
-  have ha_lt : a < a₀ := by
-    rw [hadef, div_lt_iff₀ he']
-    exact lt_of_lt_of_eq hk (mul_comm (1 + e) a₀)
-  obtain ⟨j, hlo, hhi⟩ := hcov a ha_pos ha_lt
-  have hjk : j ≤ k := by
-    by_contra hcon
-    have hkj : k + 1 ≤ j := by omega
-    have hmono : (1 / 8 : ℝ) ^ j ≤ (1 / 8 : ℝ) ^ (k + 1) :=
-      pow_le_pow_of_le_one (by norm_num) (by norm_num) hkj
-    have hlt : (1 / 8 : ℝ) ^ (k + 1) < a := by
-      rw [hadef, lt_div_iff₀ he', pow_succ, mul_assoc]
-      have hp : (0 : ℝ) < (1 / 8 : ℝ) ^ k := pow_pos (by norm_num) k
-      have h18 : (1 / 8 : ℝ) * (1 + e) < 1 := by linarith only [he8]
-      simpa using mul_lt_mul_of_pos_left h18 hp
-    exact absurd (lt_of_lt_of_le (lt_of_lt_of_le hlt hlo) hmono) (lt_irrefl _)
-  have hle : (1 / 8 : ℝ) ^ k ≤ (1 / 8 : ℝ) ^ j :=
-    pow_le_pow_of_le_one (by norm_num) (by norm_num) hjk
-  have hcontr : (1 / 8 : ℝ) ^ j < (1 / 8 : ℝ) ^ k := by
-    have h := hhi
-    rw [hadef, mul_div_cancel₀ _ (ne_of_gt he')] at h
-    exact h
-  exact absurd (lt_of_le_of_lt hle hcontr) (lt_irrefl _)
+  change ¬ DifferentialGeometry.Analysis.ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e
+  exact DifferentialGeometry.Analysis.not_scaleWindowCover_geometric
+    (c := (1 / 8 : ℝ)) (e := e) (by norm_num) (by norm_num) he (by simpa using he8)
 
 theorem not_radialScaleCover_of_sparseLevels :
     ¬ RadialScaleCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) :=

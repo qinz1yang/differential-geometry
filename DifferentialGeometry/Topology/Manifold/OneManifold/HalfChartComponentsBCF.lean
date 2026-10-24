@@ -13,10 +13,10 @@ open DifferentialGeometry.Topology.Manifold.OneManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-def HalfChart_BCF.ofData_BCF {T : Set H} (L : H →L[ℝ] ℝ) (κ : ℝ) (π : ℝ → H) (W V : Set ℝ)
+def HalfChart.ofData {T : Set H} (L : H →L[ℝ] ℝ) (κ : ℝ) (π : ℝ → H) (W V : Set ℝ)
     (O : Set H) (hW : IsOpen W) (hV : IsOpen V) (hVW : V ⊆ W) (hsm : ContDiffOn ℝ ∞ π W)
     (hcoord : ∀ t ∈ W, L (π t) + κ = t) (hπO : π '' W ⊆ O) (hO : IsOpen O)
-    (hTO : T ∩ O = π '' (V ∩ Ici 0)) : HalfChart_BCF (T ∪ π '' W) T where
+    (hTO : T ∩ O = π '' (V ∩ Ici 0)) : HalfChart (T ∪ π '' W) T where
   L := L
   κ := κ
   π := π
@@ -42,10 +42,10 @@ def HalfChart_BCF.ofData_BCF {T : Set H} (L : H →L[ℝ] ℝ) (κ : ℝ) (π : 
   isOpen_O := hO
   inter_eq := hTO
 
-namespace HalfChart_BCF
+namespace HalfChart
 
-theorem contDiffOn_transition_two_BCF {Bs Bs' T : Set H} (d : HalfChart_BCF Bs T)
-    (d' : HalfChart_BCF Bs' T) (y₀ y₀' : T) :
+theorem contDiffOn_transition_two {Bs Bs' T : Set H} (d : HalfChart Bs T)
+    (d' : HalfChart Bs' T) (y₀ y₀' : T) :
     ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((d.toChart y₀).symm ≫ₕ d'.toChart y₀') ∘ (𝓡∂ 1).symm)
       ((𝓡∂ 1).symm ⁻¹' ((d.toChart y₀).symm ≫ₕ d'.toChart y₀').source ∩ range (𝓡∂ 1)) := by
   have hsingle : ContDiff ℝ ∞ (fun r : ℝ => EuclideanSpace.single (0 : Fin 1) r) := by
@@ -61,28 +61,28 @@ theorem contDiffOn_transition_two_BCF {Bs Bs' T : Set H} (d : HalfChart_BCF Bs T
       (fun x : EuclideanSpace ℝ (Fin 1) =>
         EuclideanSpace.single (0 : Fin 1) (d'.L (d.π (x 0)) + d'.κ))
       {x | x 0 ∈ d.W} :=
-    hsingle.comp_contDiffOn ((d'.L.contDiff.comp_contDiffOn d.contDiffOn_π_comp_BCF).add
+    hsingle.comp_contDiffOn ((d'.L.contDiff.comp_contDiffOn d.contDiffOn_π_comp).add
       contDiffOn_const)
   refine (hg.mono ?_).congr ?_
   · rintro x ⟨hx, hxr⟩
     have h1 : ((𝓡∂ 1).symm x).val 0 ∈ d.V := hx.1
-    rw [val_symm_of_mem_range_BCF hxr] at h1
+    rw [val_symm_of_mem_range hxr] at h1
     exact d.V_subset h1
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range_BCF hxr
+    have hval := val_symm_of_mem_range hxr
     have htgt : (𝓡∂ 1).symm x ∈ (d.toChart y₀).target := hx.1
     have hz := d.toChart_symm_apply_val y₀ htgt
     rw [hval] at hz
     have hzO : (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) ∈ d'.O := hx.2
-    have hnn := d'.coord_nonneg_BCF ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
+    have hnn := d'.coord_nonneg ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
     rw [hz] at hnn
     change (𝓡∂ 1) (halfPt (d'.L (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) + d'.κ)) = _
     rw [hz, model_halfPt hnn]
 
-end HalfChart_BCF
+end HalfChart
 
-theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs : T → Set H)
-    (d : ∀ y : T, HalfChart_BCF (Bs y) T) (hd : ∀ y : T, (y : H) ∈ (d y).O) :
+theorem exists_components_of_halfCharts {T : Set H} (hT : IsCompact T) (Bs : T → Set H)
+    (d : ∀ y : T, HalfChart (Bs y) T) (hd : ∀ y : T, (y : H) ∈ (d y).O) :
     ∃ (n m : ℕ) (a : Fin n → ℝ → H) (l : Fin m → Circle → H),
       (∀ k, ContinuousOn (a k) (Icc 0 1) ∧ InjOn (a k) (Icc 0 1)) ∧
       (∀ j, Continuous (l j) ∧ Injective (l j)) ∧
@@ -110,7 +110,7 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
     intro e e' he he'
     obtain ⟨y, rfl⟩ := hA e he
     obtain ⟨y', rfl⟩ := hA e' he'
-    exact (d y).contDiffOn_transition_two_BCF (d y') y y'
+    exact (d y).contDiffOn_transition_two (d y') y y'
   have : CompactSpace T := isCompact_iff_compactSpace.mp hT
   obtain ⟨hfin, hcls⟩ := finite_connectedComponents_and_Icc_or_circle (M := T)
   have hsurj : Surjective (ConnectedComponents.mk : T → ConnectedComponents T) :=
@@ -127,8 +127,8 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
     have hmem : (d y).toChart y ∈ atlas (EuclideanHalfSpace 1) T :=
       chart_mem_atlas (EuclideanHalfSpace 1) y
     have hsrc : y ∈ ((d y).toChart y).source := mem_chart_source (EuclideanHalfSpace 1) y
-    rw [isInteriorPoint_iff_coord_pos hmem hsrc, (d y).toChart_val_zero_BCF y (hd y)]
-  have hnn : ∀ y : T, 0 ≤ (d y).L y + (d y).κ := fun y => (d y).coord_nonneg_BCF y.2 (hd y)
+    rw [isInteriorPoint_iff_coord_pos hmem hsrc, (d y).toChart_val_zero y (hd y)]
+  have hnn : ∀ y : T, 0 ≤ (d y).L y + (d y).κ := fun y => (d y).coord_nonneg y.2 (hd y)
   have hdisjU : ∀ c c' : ConnectedComponents T, c ≠ c' →
       Disjoint (Subtype.val '' (U c : Set T)) (Subtype.val '' (U c' : Set T)) := by
     intro c c' hcc'
@@ -244,7 +244,7 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
     have hmemU : y' ∈ U (eA k).1 := hy'U
     have hb : (𝓡∂ 1).IsInteriorPoint y' ↔ ¬ ((φ (eA k)).symm ⟨y', hmemU⟩ = ⊥ ∨
         (φ (eA k)).symm ⟨y', hmemU⟩ = ⊤) := by
-      rw [← mem_boundary_iff_of_Icc_BCF (φ (eA k)) (p := ⟨y', hmemU⟩)]
+      rw [← mem_boundary_iff_of_Icc (φ (eA k)) (p := ⟨y', hmemU⟩)]
       have h1 : ((⟨y', hmemU⟩ : U (eA k).1) ∈ (𝓡∂ 1).boundary (U (eA k).1)) ↔
           y' ∈ (𝓡∂ 1).boundary T := by
         rw [ModelWithCorners.boundary_open]
@@ -260,8 +260,8 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
       · intro h
         exact le_antisymm (not_lt.mp fun h2 => h h2) (hnn y')
     rw [hz, hb, not_not]
-    have h0 : (⊥ : Icc (0 : ℝ) 1) = projIcc 0 1 zero_le_one 0 := projIcc_zero_one_BCF.1.symm
-    have h1 : (⊤ : Icc (0 : ℝ) 1) = projIcc 0 1 zero_le_one 1 := projIcc_zero_one_BCF.2.symm
+    have h0 : (⊥ : Icc (0 : ℝ) 1) = projIcc 0 1 zero_le_one 0 := projIcc_zero_one.1.symm
+    have h1 : (⊤ : Icc (0 : ℝ) 1) = projIcc 0 1 zero_le_one 1 := projIcc_zero_one.2.symm
     constructor
     · rintro (h | h)
       · left
@@ -284,7 +284,7 @@ theorem exists_components_of_halfCharts_BCF {T : Set H} (hT : IsCompact T) (Bs :
     obtain ⟨y', hy'U, hy'⟩ := hy
     have hyy : y' = y := Subtype.ext hy'
     subst hyy
-    have hb := boundary_eq_empty_of_circle_BCF (ψ (eL j))
+    have hb := boundary_eq_empty_of_circle (ψ (eL j))
     have hp : (⟨y', hy'U⟩ : U (eL j).1) ∈ (𝓡∂ 1).interior (U (eL j).1) := by
       rw [← (𝓡∂ 1).compl_boundary, hb]
       exact Set.notMem_empty _

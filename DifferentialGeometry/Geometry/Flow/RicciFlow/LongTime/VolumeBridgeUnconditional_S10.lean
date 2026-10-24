@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,10 +16,10 @@ private local instance sigmaCompactTRO_UC {Q : OrientedThreeStage.{u}} {a s : �
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem normalizedVolumeBounded_S13_unconditional_S10 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    NormalizedVolumeBounded_S13 Hp :=
-  normalizedVolumeBounded_S13_of_eventBound_S10 Hp
-    (fun n i => event_volume_le_compact_S14 (Hp.records n i))
+    NormalizedVolumeBounded Hp :=
+  normalizedVolumeBounded_S13_of_eventBound Hp
+    (fun n i => event_volume_le_compact (Hp.records n i))
 
 end DifferentialGeometry.RicciFlow.LongTime

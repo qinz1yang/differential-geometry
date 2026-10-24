@@ -170,7 +170,7 @@ theorem nonempty_diffeomorph_levelSet_of_compact_transport
     contMDiff_snd.comp (contMDiff_regularFiberInclusion G a hG hGreg)
   have hΦreg := surjective_mfderiv_levelSet_time hG a hslice
   have hproper : IsProperMap Φ := by
-    rw [isProperMap_iff_isCompact_preimage]
+    rw [_root_.isProperMap_iff_isCompact_preimage]
     refine ⟨hΦ.continuous, fun K hK => ?_⟩
     have heq : Φ ⁻¹' K = (Subtype.val : S → Y × ℝ) ⁻¹' (Q ×ˢ K) := by
       ext s

@@ -10,7 +10,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -20,63 +20,63 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+  (S : ClosedChainEZRowsSource K R M δ εr Λz)
 
-abbrev circleDomain_R74 : Set M.X :=
-  gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 0
+abbrev circleDomain : Set M.X :=
+  gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 0
 
-def circleParent_R74 : TopologicalSpace.Opens W.Carrier :=
-  ⟨M.ψ '' S.circleDomain_R74,
-    M.ψ.toHomeomorph.isOpenMap _ (isOpen_gafStageDomain5_R74 _ 0)⟩
+def circleParent : TopologicalSpace.Opens W.Carrier :=
+  ⟨M.ψ '' S.circleDomain,
+    M.ψ.toHomeomorph.isOpenMap _ (isOpen_gafStageDomain5 _ 0)⟩
 
-theorem mem_circleParent_R74 {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {x : W.Carrier} :
-    x ∈ S.circleParent_R74 ↔ M.ψ.symm x ∈ S.circleDomain_R74 := by
+theorem mem_circleParent {S : ClosedChainEZRowsSource K R M δ εr Λz} {x : W.Carrier} :
+    x ∈ S.circleParent ↔ M.ψ.symm x ∈ S.circleDomain := by
   constructor
   · rintro ⟨p, hp, rfl⟩
     rwa [M.ψ.symm_apply_apply]
   · intro h
     exact ⟨M.ψ.symm x, h, M.ψ.apply_symm_apply x⟩
 
-theorem circleParent_interior_R74 : (S.circleParent_R74 : Set W.Carrier) ⊆ W.interior := by
+theorem circleParent_interior : (S.circleParent : Set W.Carrier) ⊆ W.interior := by
   have : BoundarylessManifold W.model W.Carrier :=
-    ModelWithCorners.Boundaryless.of_boundary_eq_empty M.boundary_empty_R74
+    ModelWithCorners.Boundaryless.of_boundary_eq_empty M.boundary_empty
   intro x _
   exact BoundarylessManifold.isInteriorPoint
 
-def circleProj_R74 (A : SmoothStageBases74 S) :
-    C(S.circleParent_R74, ↥(S.chain.toChain.finalBase_BAS 0)) where
-  toFun x := ⟨S.stageProjW_R74 0 x.1,
-    A.proj.mapsTo_final 0 ((mem_circleParent_R74 (S := S)).1 x.2)⟩
+def circleProj (A : SmoothStageBases74 S) :
+    C(S.circleParent, ↥(S.chain.toChain.finalBase 0)) where
+  toFun x := ⟨S.stageProjW 0 x.1,
+    A.proj.mapsTo_final 0 ((mem_circleParent (S := S)).1 x.2)⟩
   continuous_toFun :=
-    ((S.stageProjW_smooth_R74 0).continuous.comp continuous_subtype_val).subtype_mk _
+    ((S.stageProjW_smooth 0).continuous.comp continuous_subtype_val).subtype_mk _
 
-theorem circleProj_smooth_R74 (A : SmoothStageBases74 S) :
+theorem circleProj_smooth (A : SmoothStageBases74 S) :
     letI := A.circleChartedSpace
-    ContMDiff W.model (𝓡 2) ∞ (S.circleProj_R74 A) := by
+    ContMDiff W.model (𝓡 2) ∞ (S.circleProj A) := by
   let _ := A.circleChartedSpace
   have := A.circle_isManifold.1
-  refine contMDiff_into_linear_R74 (W := S.chain.toChain.finalBase_BAS 0) ?_
-    (S.circleProj_R74 A).continuous ?_
+  refine contMDiff_into_linear (W := S.chain.toChain.finalBase 0) ?_
+    (S.circleProj A).continuous ?_
   · intro y
-    let j := linearChartIdx_R74 (S.chain.toChain.finalBase_BAS 0)
-      (fun j => markedCondition_BPRE
-        (gafCircleVector S.F.family.toLocalChartPacketsC14.toLocalChartPackets j)
-        (gafCircleMarker S.F.family.toLocalChartPacketsC14.toLocalChartPackets j)
+    let j := linearChartIdx_R74 (S.chain.toChain.finalBase 0)
+      (fun j => markedCondition
+        (gafCircleVector S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j)
+        (gafCircleMarker S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j)
         (S.F.ρ j.1) 1) A.charts.circle_cover y
     refine ⟨(S.F.ρ j.1)⁻¹ • gafCircleVector
-      S.F.family.toLocalChartPacketsC14.toLocalChartPackets j, ?_⟩
+      S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j, ?_⟩
     intro y' _
     rfl
-  · exact (S.stageProjW_smooth_R74 0).comp contMDiff_subtype_val
+  · exact (S.stageProjW_smooth 0).comp contMDiff_subtype_val
 
-theorem circleProj_submersion_R74 (A : SmoothStageBases74 S) :
+theorem circleProj_submersion (A : SmoothStageBases74 S) :
     letI := A.circleChartedSpace
-    ∀ x : S.circleParent_R74, Surjective (mfderiv W.model (𝓡 2) (S.circleProj_R74 A) x) := by
+    ∀ x : S.circleParent, Surjective (mfderiv W.model (𝓡 2) (S.circleProj A) x) := by
   let _ := A.circleChartedSpace
   have hman := A.circle_isManifold.1
   rintro ⟨y, hy⟩
@@ -85,21 +85,21 @@ theorem circleProj_submersion_R74 (A : SmoothStageBases74 S) :
   obtain ⟨j, hjb, hjc⟩ := hp
   obtain ⟨-, hsub⟩ := A.proj.circle_submersion j hjb hjc
   subst hpx
-  let κ : S.blockSpace_R74 →L[ℝ] ℝ² := (S.F.ρ j.1)⁻¹ • gafCircleVector _ j
-  have hg : MDifferentiableAt W.model 𝓘(ℝ, ℝ²) (fun y' => κ (S.stageProjW_R74 0 y')) (M.ψ p) :=
-    (κ.contDiff.contMDiff.comp (S.stageProjW_smooth_R74 0) (M.ψ p)).mdifferentiableAt (by simp)
-  have hgs := surjective_mfderiv_of_comp_surjective_R74 (ψ := (M.ψ : M.X → W.Carrier))
-    (g := fun y' => κ (S.stageProjW_R74 0 y')) p
-    (f := fun q => κ (S.chain.toGaf02ChainE.cutQ_R74 0 q))
-    (fun q => congrArg κ (S.stageProjW_apply_R74 0 q).symm) (M.ψ.mdifferentiable (by simp) p) hg
+  let κ : S.blockSpace →L[ℝ] ℝ² := (S.F.ρ j.1)⁻¹ • gafCircleVector _ j
+  have hg : MDifferentiableAt W.model 𝓘(ℝ, ℝ²) (fun y' => κ (S.stageProjW 0 y')) (M.ψ p) :=
+    (κ.contDiff.contMDiff.comp (S.stageProjW_smooth 0) (M.ψ p)).mdifferentiableAt (by simp)
+  have hgs := surjective_mfderiv_of_comp_surjective (ψ := (M.ψ : M.X → W.Carrier))
+    (g := fun y' => κ (S.stageProjW 0 y')) p
+    (f := fun q => κ (S.chain.toGaf02ChainE.cutQ 0 q))
+    (fun q => congrArg κ (S.stageProjW_apply 0 q).symm) (M.ψ.mdifferentiable (by simp) p) hg
     hsub
-  have hgs' := surjective_mfderiv_subtype_val_R74 (I := W.model) S.circleParent_R74
-    (g := fun z : S.circleParent_R74 =>
-      κ ((S.circleProj_R74 A z : ↥(S.chain.toChain.finalBase_BAS 0)) : S.blockSpace_R74))
-    (f := fun y' => κ (S.stageProjW_R74 0 y')) (fun _ => rfl) ⟨M.ψ p, hy⟩ hg hgs
-  exact surjective_mfderiv_of_coord_surjective_R74 A.circle_isManifold.2.1 κ
-    (S.circleProj_smooth_R74 A) ⟨M.ψ p, hy⟩ hgs'
+  have hgs' := surjective_mfderiv_subtype_val (I := W.model) S.circleParent
+    (g := fun z : S.circleParent =>
+      κ ((S.circleProj A z : ↥(S.chain.toChain.finalBase 0)) : S.blockSpace))
+    (f := fun y' => κ (S.stageProjW 0 y')) (fun _ => rfl) ⟨M.ψ p, hy⟩ hg hgs
+  exact surjective_mfderiv_of_coord_surjective A.circle_isManifold.2.1 κ
+    (S.circleProj_smooth A) ⟨M.ψ p, hy⟩ hgs'
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

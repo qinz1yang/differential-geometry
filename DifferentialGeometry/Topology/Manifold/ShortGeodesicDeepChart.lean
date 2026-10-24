@@ -24,18 +24,18 @@ theorem isInteriorPoint_halfCollar_iff_CPA2 (q : CuspHalfSpace) :
       rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
       exact h
 
-def heightFunctional_CPA2 : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
+def heightFunctional : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
     EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ :=
   (EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
     (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))
 
-theorem heightFunctional_ne_zero_CPA2 : heightFunctional_CPA2 ≠ 0 := by
+theorem heightFunctional_ne_zero : heightFunctional ≠ 0 := by
   intro h
   have := congrArg (fun L : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
       EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ => L ((0, 0), EuclideanSpace.single 0 1)) h
-  simp [heightFunctional_CPA2] at this
+  simp [heightFunctional] at this
 
-theorem exists_interior_partialDiffeomorph_CPA2 {N : Type*} [TopologicalSpace N]
+theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N] [Nonempty CuspHalfSpace]
     {e : CuspHalfSpace → N} (he : IsSmoothEmbedding halfCollarModel (𝓡 3) ∞ e) :
     ∃ d : PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace N ∞,
@@ -44,13 +44,13 @@ theorem exists_interior_partialDiffeomorph_CPA2 {N : Type*} [TopologicalSpace N]
   have hS : IsOpen {q : CuspHalfSpace | 0 < q.2.val 0} :=
     isOpen_lt continuous_const
       ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-  refine exists_partialDiffeomorph_of_open_injOn_immersion_HCOL hS
+  refine exists_partialDiffeomorph_of_open_injOn_immersion hS
     (fun y _ => he.isImmersion.isImmersionAt y) ?_ he.isEmbedding.injective.injOn
   intro y hy
-  refine IsImmersionAt.nhds_le_map_of_halfSpace_HCOL (I := halfCollarModel) (J := 𝓡 3)
-    (by simp [Module.finrank_prod]) ⟨heightFunctional_CPA2, heightFunctional_ne_zero_CPA2, ?_⟩
+  refine IsImmersionAt.nhds_le_map_of_halfSpace (I := halfCollarModel) (J := 𝓡 3)
+    (by simp [Module.finrank_prod]) ⟨heightFunctional, heightFunctional_ne_zero, ?_⟩
     (Or.inl ModelWithCorners.Boundaryless.range_eq_univ) (he.isImmersion.isImmersionAt y) ?_
-  · exact DifferentialGeometry.Topology.HalfCollarHCOL.range_halfCollarModel_HCOL
+  · exact DifferentialGeometry.Topology.HalfCollarHCOL.range_halfCollarModel
   · intro hb
     exfalso
     have hint := (isInteriorPoint_halfCollar_iff_CPA2 y).mpr hy

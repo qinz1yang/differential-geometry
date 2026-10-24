@@ -11,17 +11,17 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0
+attribute [local instance] diskChartsBase
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+def Junctions.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
-    {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
-    (J : JunctionsV2 W₀ E Z C S P R) :
-    JunctionsV2 W₁ (E.transport74 e) (Z.mapCarrier74 e) (C.mapCarrier74 e) (S.mapCarrier74 e)
+    {S : SlimPieces W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
+    (J : Junctions W₀ E Z C S P R) :
+    Junctions W₁ (E.transport74 e) (Z.mapCarrier74 e) (C.mapCarrier74 e) (S.mapCarrier74 e)
       (P.mapCarrierCross74 e) (R.mapCarrier74 e) where
   cover := by
     have h : (⋃ a, allPieces (S.mapCarrier74 e) (P.mapCarrierCross74 e) (R.mapCarrier74 e) a) =
@@ -29,11 +29,11 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       rw [image_iUnion]
       exact iUnion_congr fun a => allPieces_mapCarrierCross74 e S P R a
     rw [h, J.cover, image_univ]
-    exact (carrier_bijective_R74 e).2.range_eq
+    exact (carrier_bijective e).2.range_eq
   interiors_disjoint a a' haa' := by
     dsimp only
     rw [allPieces_mapCarrierCross74 e S P R a, allPieces_mapCarrierCross74 e S P R a',
-      ← image_interior_R74 e, ← image_interior_R74 e]
+      ← image_interior e, ← image_interior e]
     exact (disjoint_image_iff e.injective).mpr (J.interiors_disjoint haa')
   shared_eq x F hxF := by
     have h := J.shared_eq (slimEndOfMap74 e S.model x) F hxF
@@ -59,7 +59,7 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       exact iUnion_congr_Prop (S.residualEquiv74 e).apply_eq_iff_eq fun _ =>
         EdgeBundle.mapCarrierCross74_disk e P x.1
     rw [h1, EdgeBundle.mapCarrierCross74_edgePiece, residualSet_mapCarrier74,
-      ← image_inter (carrier_injective_R74 e), J.edge_faces F]
+      ← image_inter (carrier_injective e), J.edge_faces F]
   rimBase := J.rimBase
   rimBase_smooth := J.rimBase_smooth
   rim_fibre c hc :=
@@ -68,7 +68,7 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
         (CircleBundle.mapCarrier74_fibre e R (J.rimBase c)).symm)
   edge_region := by
     rw [EdgeBundle.mapCarrierCross74_edgePiece, CircleBundle.mapCarrier74_region,
-      ← image_inter (carrier_injective_R74 e), J.edge_region,
+      ← image_inter (carrier_injective e), J.edge_region,
       EdgeBundle.mapCarrierCross74_vertical]
   local_faces c hc := by
     obtain ⟨U, hcU, L, φ, hL1, hL2, hφ, hsurj, hcb⟩ := J.local_faces c hc
@@ -87,7 +87,7 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       ext c'
       refine and_congr_right fun _ => and_congr_right fun _ => ?_
       rw [CircleBundle.mapCarrier74_fibre, circleFaceSet_mapCarrierCross74,
-        image_subset_image_iff (carrier_injective_R74 e)]
+        image_subset_image_iff (carrier_injective e)]
     · intro v
       obtain ⟨w, hw⟩ := hsurj fun f => v ⟨labelEquivCross74 e S P f.1,
         Finset.mem_map_of_mem (labelEquivCross74 e S P).toEmbedding f.2⟩
@@ -106,26 +106,26 @@ def JunctionsV2.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
   region_eq := by
     rw [regionM3_mapCarrierCross74 e S P, J.region_eq, CircleBundle.mapCarrier74_region]
   frontier_M2 := by
-    rw [regionM2_mapCarrier74, ← image_frontier_R74 e, J.frontier_M2, boundaryM2_mapCarrier74]
+    rw [regionM2_mapCarrier74, ← image_frontier e, J.frontier_M2, boundaryM2_mapCarrier74]
   region_boundary := by
     rw [CircleBundle.mapCarrier74_region, boundaryM2_mapCarrier74,
-      EdgeBundle.mapCarrierCross74_horizontalDisks, relInt_image_R74,
-      ← image_inter (carrier_injective_R74 e), J.region_boundary,
-      image_sdiff (carrier_injective_R74 e)]
+      EdgeBundle.mapCarrierCross74_horizontalDisks, relInt_image,
+      ← image_inter (carrier_injective e), J.region_boundary,
+      image_sdiff (carrier_injective e)]
   slim_M2 := by
     rw [S.mapCarrier74_union e, regionM2_mapCarrier74,
-      ← image_inter (carrier_injective_R74 e), J.slim_M2,
+      ← image_inter (carrier_injective e), J.slim_M2,
       iUnion_newEnd_mapCarrier74]
   shared_removed σ := by
     have h := J.shared_removed ⟨slimEndOfMap74 e S.model σ.1, σ.2⟩
-    rw [regionM1_mapCarrier74, S.mapCarrier74_union e, relInt_image_R74,
+    rw [regionM1_mapCarrier74, S.mapCarrier74_union e, relInt_image,
       endSet_mapCarrier74_of]
     exact image_mono h
 
 def LabelledCornerTubes.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
-    {S : SlimPiecesV2 W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
-    {J : JunctionsV2 W₀ E Z C S P R} (T : LabelledCornerTubes J) :
+    {S : SlimPieces W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
+    {J : Junctions W₀ E Z C S P R} (T : LabelledCornerTubes J) :
     LabelledCornerTubes (J.mapCarrierCross74 e) where
   base x := T.base x
   rimBase_mem x := T.rimBase_mem x
@@ -155,16 +155,16 @@ def LabelledCornerTubes.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model,
     refine Iff.trans ?_ (T.vertex_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
     change (z : W₁.Carrier) ∈ (S.mapCarrier74 e).rowSet ((S.mapCarrier74 e).residualOwner
       (S.resToMap74 e (J.horizontal x))) ↔ _
-    rw [residualOwner_mapCarrier74, rowSet_mapCarrier74, mem_image_iff_symm_R74]
+    rw [residualOwner_mapCarrier74, rowSet_mapCarrier74, mem_image_iff_symm]
     exact Iff.rfl
   edge_side {x} {z} hz := by
     refine Iff.trans ?_ (T.edge_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
     exact (Iff.of_eq (congrArg (fun s => (z : W₁.Carrier) ∈ s)
       (EdgeBundle.mapCarrierCross74_wholeComponent e P (show P.EdgeEnd from x).component))).trans
-      mem_image_iff_symm_R74
+      mem_image_iff_symm
   region_side {x} {z} hz := by
     refine Iff.trans ?_ (T.region_side (e := x) (x := e.restrictOpens74 R.domain z) hz)
-    rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm_R74]
+    rw [CircleBundle.mapCarrier74_region, mem_image_iff_symm]
     exact Iff.rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

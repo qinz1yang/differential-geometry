@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +46,7 @@ private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11Q
           metricRm04At g x (vec4 (b i) w w (b i)) := by
         rw [hrepr]
         change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← rm04_eq_inner, metricRm04StandardAt_apply]
+        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
       rw [heval]
       have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
       have hprod : (∏ a : Fin 4,
@@ -70,7 +71,7 @@ private theorem sqrt_le_inv_sq_of_scale_bound_C11Q {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
-theorem exists_terminal_preimage_of_past_seed_ball_C11Q
+theorem exists_terminal_preimage_of_past_seed_ball
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
     (p : (H.stageAt t).Carrier) (r v : ℝ)
     (hball : H.isParabolicallyRmControlledBall t p r)
@@ -230,7 +231,7 @@ open DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem isParabolicallyRmControlledBall_of_seed_C11Q {H : ObservedHistory.{u}}
+theorem isParabolicallyRmControlledBall_of_seed {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r) : H.isParabolicallyRmControlledBall t p r := by
   have hr : 0 < r := hseed.1
@@ -248,7 +249,7 @@ theorem isParabolicallyRmControlledBall_of_seed_C11Q {H : ObservedHistory.{u}}
   · intro i hi hl
     exact (mul_le_mul_of_nonneg_right hpow (normSq0S_nonneg _ _ _ _)).trans (hB.2 i hi hl)
 
-theorem exp_nine_quarters_lt_ten_C11Q : Real.exp (9 / 4) < 10 := by
+theorem exp_nine_quarters_lt_ten : Real.exp (9 / 4) < 10 := by
   have h1 : Real.exp (9 / 4) ^ 4 = Real.exp 1 ^ 9 := by
     rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
     norm_num
@@ -260,10 +261,10 @@ theorem exp_nine_quarters_lt_ten_C11Q : Real.exp (9 / 4) < 10 := by
   rw [← h1] at h2
   exact lt_of_pow_lt_pow_left₀ 4 (by norm_num) h2
 
-theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
+theorem seedPatchTransport : SeedPatchTransport.{u} := by
   intro H t p r w htime hseed hvolume b hbt hb seedTrace s hbs hst hs
   have hr : 0 < r := hseed.1
-  have hball := isParabolicallyRmControlledBall_of_seed_C11Q hseed
+  have hball := isParabolicallyRmControlledBall_of_seed hseed
   set v : ℝ := Real.sqrt (3 / 4) * r with hvdef
   have hv0 : 0 ≤ v := by positivity
   have hv2 : v ^ 2 = 3 / 4 * r ^ 2 := by
@@ -276,7 +277,7 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
   have hclock : (s : ℝ) = (t : ℝ) - v ^ 2 := by
     rw [hv2, hs]
     ring
-  have hexp := exp_nine_quarters_lt_ten_C11Q
+  have hexp := exp_nine_quarters_lt_ten
   have hL : 0 < Real.exp (9 / 4) := Real.exp_pos _
   have hdist : Real.exp (2 * (3 / r ^ 2) * v ^ 2) ≤ Real.exp (9 / 4) ^ 2 := by
     have h92 : 2 * (3 / r ^ 2) * (3 / 4 * r ^ 2) = 9 / 2 := by
@@ -285,13 +286,12 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
     rw [hv2, h92, ← Real.exp_nat_mul]
     norm_num
   let trace := seedTrace.restrictFirst (H.activeStage_mono hbs) (H.activeStage_mono hst)
-  unfold IsSeedPatch_C11Q
+  unfold IsSeedPatch
   refine ⟨?_, ?_, ?_⟩
-  ·
-    have hmargin : r / 20 < (r / 2) / Real.exp (9 / 4) := by
+  · have hmargin : r / 20 < (r / 2) / Real.exp (9 / 4) := by
       rw [lt_div_iff₀ hL]
       nlinarith
-    obtain ⟨b', hb's, hb', hcov⟩ := H.exists_terminal_preimage_of_past_seed_ball_C11Q t s hst p
+    obtain ⟨b', hb's, hb', hcov⟩ := H.exists_terminal_preimage_of_past_seed_ball t s hst p
       r v hball hv0 hvr hclock trace (r / 20) (r / 2) (Real.exp (9 / 4)) (by positivity)
       (by linarith) hL hdist hmargin
     obtain rfl : b' = b := Subtype.ext (hb'.trans hb.symm)
@@ -312,19 +312,17 @@ theorem seedPatchTransport_C11Q : SeedPatchTransport_C11Q.{u} := by
     have hBA : B' = A := Subsingleton.elim _ _
     rw [hBA]
     exact hApt
-  ·
-    intro ϱ hϱ hϱr
+  · intro ϱ hϱ hϱr
     have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4) := by
       change riemannianEDistOf _ p p < ENNReal.ofReal (r / 4)
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (by positivity)
-    exact (volume_lower_along_nearby_trace_P6B hseed hvolume hp s hst
+    exact (hasSmallParabolicCurvature.volume_lower_along_nearby_trace hseed hvolume hp s hst
       (by rw [hs]; nlinarith)).2 trace ϱ hϱ hϱr
-  ·
-    have hmargin : 3 * r / 40 < (3 * r / 4) / Real.exp (9 / 4) := by
+  · have hmargin : 3 * r / 40 < (3 * r / 4) / Real.exp (9 / 4) := by
       rw [lt_div_iff₀ hL]
       nlinarith
-    obtain ⟨b', hb's, hb', hcore⟩ := H.exists_past_seed_core_traces_P6B t s hst p r v hball hv0
+    obtain ⟨b', hb's, hb', hcore⟩ := H.exists_past_seed_core_traces t s hst p r v hball hv0
       hvr hclock trace (3 * r / 40) (Real.exp (9 / 4)) hL hdist hmargin
     obtain rfl : b' = b := Subtype.ext (hb'.trans hb.symm)
     intro y hy

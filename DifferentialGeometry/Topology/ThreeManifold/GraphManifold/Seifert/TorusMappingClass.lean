@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 
 set_option autoImplicit false
 
@@ -122,7 +123,8 @@ theorem exists_torusSection_torusCover (p : ℝ × ℝ) :
   torusCover_eq_torusCover_iff.mp (torusCover_torusSection (torusCover p))
 
 theorem isOpenQuotientMap_torusCover : IsOpenQuotientMap torusCover :=
-  ⟨torusCover_surjective, continuous_torusCover, isLocalDiffeomorph_torusCover.isOpenMap⟩
+  ⟨torusCover_surjective, continuous_torusCover,
+    isLocalDiffeomorph_torusCover.isLocalHomeomorph.isOpenMap⟩
 
 section Lift
 
@@ -435,18 +437,22 @@ theorem exists_contDiff_inverse_of_sign {E : Type*} [NormedAddCommGroup E] [Norm
     (hper : ∀ p x (n : ℤ), h (p, x + n) = h (p, x) + ε * n) :
     ∃ R : E × ℝ → ℝ, ContDiff ℝ ∞ R ∧ (∀ p x, R (p, h (p, x)) = x) ∧
       ∀ p y, h (p, R (p, y)) = y := by
-  obtain ⟨R, hR, h1, h2⟩ := DifferentialGeometry.Analysis.exists_contDiffOn_inverse_of_bijective
-    (h := h) (V := univ) isOpen_univ hh.contDiffOn
-    (fun p _ => bijective_of_hasDerivAt_sign hε (hd p) (fun x => hpos p x) (hper p))
-    (fun p _ x => by
-      rw [(hasDerivAt_comp_prodMk (hh.differentiable (by simp)) p x).unique (hd p x)]
-      intro h0
-      have := hpos p x
-      rw [h0, mul_zero] at this
-      exact lt_irrefl _ this)
-  refine ⟨R, ?_, fun p x => h1 p (mem_univ p) x, fun p y => h2 p (mem_univ p) y⟩
-  rw [← contDiffOn_univ]
-  simpa only [univ_prod_univ] using hR
+  obtain ⟨e, -, hei, hval⟩ :=
+    DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign hh hε hd hpos hper
+  refine ⟨fun q => (e.symm q).2, hei.snd, ?_, ?_⟩
+  · intro p x
+    have h1 := hval p x
+    rw [← h1]
+    exact congrArg Prod.snd (e.symm_apply_apply (p, x))
+  · intro p y
+    have h3 : e (e.symm (p, y)) = (p, y) := e.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval (e.symm (p, y)).1 (e.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval (e.symm (p, y)).1 (e.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
 
 theorem pos_convex_add {s X : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hX : 0 < X) :
     0 < (1 - s) * X + s := by

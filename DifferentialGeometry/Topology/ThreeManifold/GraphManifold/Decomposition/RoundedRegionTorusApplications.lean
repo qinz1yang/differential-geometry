@@ -62,7 +62,7 @@ theorem nonempty_rawGraphPresentation_of_cycleUnions [Nonempty W.Carrier]
     exact hcyc P j'
   · exact h
 
-theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 [Nonempty W.Carrier]
+theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycle [Nonempty W.Carrier]
     (hμ : D.sphereMeasure = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hslim : ¬ ∃ (k : Fin D.vertexCount) (P : PieceEmbedding W) (p : P.Piece → Circle)

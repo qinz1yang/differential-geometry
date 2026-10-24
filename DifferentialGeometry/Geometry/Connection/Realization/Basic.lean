@@ -8,8 +8,8 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.Bundle.Section
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

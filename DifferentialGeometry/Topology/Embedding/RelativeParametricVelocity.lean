@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Topology.Embedding.RelativeExtension
 import DifferentialGeometry.Topology.Embedding.SmoothParametricGraph
 

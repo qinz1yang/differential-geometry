@@ -20,10 +20,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem no_clopen_compact_base_part_BCF {X H : Type*} [TopologicalSpace X] [T2Space X]
+theorem no_clopen_compact_base_part {X H : Type*} [TopologicalSpace X] [T2Space X]
     [ConnectedSpace X] [TopologicalSpace H] (f : X → H) (U : Set X) (Bs : Set H) (hU : IsOpen U)
     (hUne : U ≠ univ) (hcont : ContinuousOn f U) (hmaps : MapsTo f U Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {Γ : Set H} (hΓB : Γ ⊆ Bs)
@@ -50,11 +50,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-theorem BoundaryGaf02Bases.source_ne_univ_BCF (Bs : BoundaryGaf02Bases C)
+theorem BoundaryGaf02Bases.source_ne_univ (Bs : BoundaryGaf02Bases C)
     (WF : BoundaryWholeFiberSpec C Bs) (st : Fin 3) : Bs.source st ≠ univ := by
   intro h
   obtain ⟨x, hx⟩ := (B.connected ⟨0, B.count_pos⟩).nonempty
@@ -67,14 +67,14 @@ theorem BoundaryGaf02Bases.source_ne_univ_BCF (Bs : BoundaryGaf02Bases C)
       _ = 0 := riemannianEDistOf_self _ _
   exact absurd (hlt.trans_le hle) (by simp)
 
-theorem BoundaryGaf02Bases.no_closed_base_component_BCF (Bs : BoundaryGaf02Bases C)
+theorem BoundaryGaf02Bases.no_closed_base_component (Bs : BoundaryGaf02Bases C)
     (WF : BoundaryWholeFiberSpec C Bs) {st : Fin 3} (hst : st ≠ 1)
-    {Γ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))} (hΓB : Γ ⊆ Bs.base st)
+    {Γ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))} (hΓB : Γ ⊆ Bs.base st)
     (hΓc : IsCompact Γ) (hΓo : ∃ O, IsOpen O ∧ O ∩ Bs.base st = Γ) : Γ = ∅ := by
   have hmaps : MapsTo (C.stageMap st) (Bs.source st) (Bs.base st) :=
     fun p hp => Bs.image_eq st ▸ mem_image_of_mem _ hp
-  have h0 := no_clopen_compact_base_part_BCF (C.stageMap st) (Bs.source st) (Bs.base st)
-    (Bs.isOpen_source st hst) (Bs.source_ne_univ_BCF WF st) (Bs.continuousOn_stageMap_BCF st)
+  have h0 := no_clopen_compact_base_part (C.stageMap st) (Bs.source st) (Bs.base st)
+    (Bs.isOpen_source st hst) (Bs.source_ne_univ WF st) (Bs.continuousOn_stageMap st)
     hmaps (Bs.proper st) hΓB hΓc hΓo
   refine eq_empty_of_forall_notMem fun y hy => ?_
   obtain ⟨p, hp, rfl⟩ : y ∈ C.stageMap st '' Bs.source st := (Bs.image_eq st).symm ▸ hΓB hy

@@ -29,7 +29,7 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
 
 namespace ObservedHistory
 
-theorem volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H : ObservedHistory.{u})
+theorem volume_ball_ge_of_survivor_maps_of_traced_kappa (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ : ℝ} (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
     {g : ℝ → SmoothRiemannianMetric ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (ha : (a : ℝ) = t - θ / R)
@@ -157,7 +157,7 @@ theorem volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H : ObservedHistory
 
 end ObservedHistory
 
-theorem hnc_of_traced_kappa_P6B (H : ℕ → ObservedHistory.{u})
+theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (lam : ℕ → ℝ) (hlam : ∀ n, 0 < lam n)
     (τ c : ℕ → ℝ)
     (W : ∀ (_ : ℕ) (n : ℕ), Opens ((H n).stageAt (t n)).Carrier)
@@ -207,7 +207,7 @@ theorem hnc_of_traced_kappa_P6B (H : ℕ → ObservedHistory.{u})
   obtain ⟨a, hat, ha, f, hf, hinj, hcross, hlast, hp⟩ := hd
   have hwin : -τ k ≤ σ - r ^ 2 := (hwinI ⟨le_rfl, by nlinarith⟩).1
   have hσ0 : σ ≤ 0 := hσ.2
-  refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n)
+  refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n)
     (hlam n) a hat ha f hf hinj hcross hlast hp hκ ?_ hr hrρ hwin hσ0 z hcpt hcurv
   intro x v hvt hav tr r'' hr'' hρ hpc
   have hav' : (t n : ℝ) - τ k / lam n ≤ v := by rw [← ha]; exact hav

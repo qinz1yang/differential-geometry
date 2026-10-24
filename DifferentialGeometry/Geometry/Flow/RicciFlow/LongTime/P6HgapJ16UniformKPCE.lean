@@ -14,7 +14,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_le_of_twoStep_survival_PCE (H : ObservedHistory.{u})
+theorem scalar_le_of_traced_region_twoStep (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ : ℝ}
     (htr : H.isTracedRegion σ y ρ θ K) (hK : 0 ≤ K) (hℓ₁ : 0 < ℓ₁) (hℓ₂ : 0 < ℓ₂)
     (hrad : r + Real.exp (9 * K * θ) * ℓ₁ + Real.exp (9 * K * θ) * ℓ₂ ≤ ρ)
@@ -68,13 +68,13 @@ theorem scalar_le_of_twoStep_survival_PCE (H : ObservedHistory.{u})
     exact hz
   obtain ⟨-, -, -, -, -, hRm⟩ := H.survives_of_traced_ball_P6E σ y htr hK hℓ₂ hrad2 x' hx'r
     j.castSucc hjσ A τ hτθ hτσ hdomτ z hz'
-  have h := scalar_le_of_normSq_le_P6E (H.stageMetric j.castSucc τ) z hRm
+  have h := scalar_le_of_normSq_le (H.stageMetric j.castSucc τ) z hRm
   rw [abs_of_nonneg hK, ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
 end ObservedHistory
 
-theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -185,7 +185,7 @@ theorem ObservedHistory.j16_of_uniformK_PCE (Kh : ℕ → ObservedHistory.{u})
     rw [hexp]
     apply le_of_eq
     ring
-  have hsc := ObservedHistory.scalar_le_of_twoStep_survival_PCE (Kh n) (σ n) (y n) htrn
+  have hsc := Topology.ObservedHistory.scalar_le_of_traced_region_twoStep (Kh n) (σ n) (y n) htrn
     (mul_nonneg hK hRn.le) (div_pos (by linarith) hsR) (div_pos one_pos hsR) hrad x₁ hx₁ j' hjσ
     tr v hvθ hvσ hv1.le hv2 x hzx s hsθ (hsv.trans hvσ) hs1.le (lt_of_le_of_lt hsv hv2) z hz'
   calc ((Kh n).event j').incoming.flow.scalar s z ≤ 9 * (K * R n) := hsc

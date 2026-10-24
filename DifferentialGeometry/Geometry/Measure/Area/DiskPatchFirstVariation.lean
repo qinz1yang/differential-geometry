@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
 
 set_option autoImplicit false
 
@@ -168,34 +169,21 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       ((conj : ℂ → ℂ) ⁻¹' T) at hc
     rw [hpre] at hc
     exact hc.congr_fun (fun z hz => (hQconj hz).symm) hS.measurableSet
-  have hreflect : (∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z) =
-      ∫ z in T, diskMapGramMetricVariationDensity G 0 U z := by
-    calc
-      _ = ∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z) :=
-        setIntegral_congr_fun hS.measurableSet (fun _ hz => hQconj hz)
-      _ = _ := by
-        have he := Complex.conjLIE.measurePreserving.setIntegral_preimage_emb
-          Complex.conjLIE.toMeasurableEquiv.measurableEmbedding
-          (diskMapGramMetricVariationDensity G 0 U) T
-        change (∫ z in (conj : ℂ → ℂ) ⁻¹' T,
-          diskMapGramMetricVariationDensity G 0 U (conj z)) = _ at he
-        simpa only [hpre] using he
-  have hdisj : Disjoint S T := by
-    apply Set.disjoint_left.mpr
-    intro z hz ht
-    have hp : 0 < z.im := hz.2
-    have hm : z.im < 0 := ht.2
-    exact lt_asymm hp hm
+  have hcongr : (∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z)) =
+      ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z := by
+    apply setIntegral_congr_fun hS.measurableSet
+    intro z hz
+    exact (hQconj hz).symm
   have hsplit : (∫ z in K, diskMapGramMetricVariationDensity G 0 U z) =
       (∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
         ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z := by
     calc
-      _ = ∫ z in S ∪ T, diskMapGramMetricVariationDensity G 0 U z :=
-        setIntegral_congr_set hcover
       _ = (∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
-          ∫ z in T, diskMapGramMetricVariationDensity G 0 U z :=
-        setIntegral_union hdisj hT.measurableSet hQS hQT
-      _ = _ := by rw [hreflect]
+          ∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z) := by
+        simpa only [K, S] using
+          DifferentialGeometry.Analysis.setIntegral_closedBall_eq_add_setIntegral_ball_inter_upper_comp_conj
+            (diskMapGramMetricVariationDensity G 0 U) p r hQ
+      _ = _ := by rw [hcongr]
   rw [hsplit] at hd
   refine ⟨hQS, hQr, ?_⟩
   exact hd.congr_of_eventuallyEq (Eventually.of_forall (fun t => (harea t).symm))

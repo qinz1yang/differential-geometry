@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorBoundaryHomeo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorBoundaryWindow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,12 +15,12 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem hresBoundary_CPD8 {L : LateCutFamily F K slices}
+theorem hresBoundary {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) (hb : ¬ L.cores.start < E.start) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, s.1 < E.start + ε →
-      (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q E.start le_rfl) x).ker := by
+      (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+        (FundamentalGroup.map (portLoopRegionMap E i q E.start le_rfl) x).ker := by
   classical
   have hEs : E.start = L.cores.start := le_antisymm (not_lt.mp hb) E.after_cores
   have hcomp : ∀ j, IsCompact (range (E.truncation j).inclusion) := fun j =>
@@ -29,9 +30,9 @@ theorem hresBoundary_CPD8 {L : LateCutFamily F K slices}
     rw [← hEs]
     exact L.cores.advertised_ball j E.start E.after_cores (E.in_ball j E.start le_rfl hy)
   obtain ⟨N, Fs, Ls, hFL, c, U, D, hc, hUo, hSU, hUd, hJh, hst⟩ :=
-    exists_boundaryWindow_CPD8 L.cores (fun j => range (E.truncation j).inclusion) hcomp hdom
+    exists_boundaryWindow L.cores (fun j => range (E.truncation j).inclusion) hcomp hdom
   have hsJ : L.cores.start ∈ Ico L.cores.start c := ⟨le_rfl, hc⟩
-  obtain ⟨δ, hδ, hconst⟩ := exists_right_const_activeStage_CPD7 (F.observation.history N)
+  obtain ⟨δ, hδ, hconst⟩ := exists_right_const_activeStage (F.observation.history N)
     (hJh _ hsJ).1 (hJh _ hsJ).2
   refine ⟨min (c - L.cores.start) δ, lt_min (sub_pos.mpr hc) hδ, fun s hs => ?_⟩
   have hs1 : s.1 < L.cores.start + min (c - L.cores.start) δ := by have h := hs; linarith [hEs]
@@ -45,11 +46,11 @@ theorem hresBoundary_CPD8 {L : LateCutFamily F K slices}
     have : (⟨E.start, (hJh _ hE0).1, (hJh _ hE0).2⟩ : Icc (0 : ℝ) (F.observation.history N).horizon) =
         ⟨L.cores.start, (hJh _ hsJ).1, (hJh _ hsJ).2⟩ := Subtype.ext hEs
     rw [this]
-  obtain ⟨e, he⟩ := exists_regionHomeo_of_boundaryWindow_CPD8 E N Fs Ls hFL c U D hUo hSU hUd hJh
+  obtain ⟨e, he⟩ := exists_regionHomeo_of_boundaryWindow E N Fs Ls hFL c U D hUo hSU hUd hJh
     hst E.start s.1 le_rfl hEs s.2 hE0 hsJ' (hact.trans hseq.symm)
-  have : portLoopRegionMap_CPD3 E i q s.1 s.2 =
+  have : portLoopRegionMap E i q s.1 s.2 =
       (e : C(E.region E.start, E.region s.1)).comp
-        (portLoopRegionMap_CPD3 E i q E.start le_rfl) :=
+        (portLoopRegionMap E i q E.start le_rfl) :=
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 

@@ -9,6 +9,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Mi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
 import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IntervalLift
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Sequences.SplitLimit
+import DifferentialGeometry.Geometry.Metric.Distance.Frontier
 
 noncomputable section
 
@@ -329,18 +334,8 @@ private theorem exists_pos_frontier_distance_of_compact
     (K₀ K : Set P.Carrier) (hK₀ : IsCompact K₀) (hinside : K₀ ⊆ interior K) :
     ∃ r : ℝ, 0 < r ∧ ∀ x ∈ K₀, ∀ y ∈ frontier K,
       ENNReal.ofReal r ≤ riemannianEDistOf g x y := by
-  let _ : LocallyCompactSpace P.Carrier := Manifold.locallyCompact_of_finiteDimensional (M := P.Carrier) ThreeModel
-  let _ : RegularSpace P.Carrier := inferInstance
-  let _ : RiemannianBundle (TangentSpace ThreeModel : P.Carrier → Type _) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : P.Carrier → Type _) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace P.Carrier := EMetricSpace.ofRiemannianMetric ThreeModel P.Carrier
-  have hdis : Disjoint K₀ (frontier K) := Set.disjoint_left.mpr fun x hx hy => hy.2 (hinside hx)
-  obtain ⟨r, hr, hsep⟩ := Metric.exists_pos_forall_lt_edist hK₀ isClosed_frontier hdis
-  refine ⟨r, by exact_mod_cast hr, ?_⟩
-  intro x hx y hy
-  change ENNReal.ofReal (r : ℝ) ≤ edist x y
-  simpa only [ENNReal.ofReal_coe_nnreal] using (hsep x hx y hy).le
+  exact DifferentialGeometry.Geometry.Metric.exists_pos_riemannianEDist_of_compact_subset_interior
+    (I := ThreeModel) g K₀ K hK₀ hinside
 
 private theorem TerminalLimitMetric.exists_uniform_terminal_compact_metric_buffer
     (L : G.TerminalLimitMetric) (K₀ : Set G.terminalRegularOpen) (hK₀ : IsCompact K₀)
@@ -934,10 +929,10 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
     exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
       G.flow (by
         apply @IsSolutionOn.smoothMetric
-        all_goals first | exact hManifold | exact G.equation | infer_instance) (by
+        all_goals first | exact hManifold | exact G.equation) (by
         constructor
         apply @IsSolutionOn.scalarCont
-        all_goals first | exact hManifold | exact G.equation | infer_instance) T d b (A + V * D) hdb.le
+        all_goals first | exact hManifold | exact G.equation) T d b (A + V * D) hdb.le
       (fun n => α (φ (χ₀ n))) (fun n => hαtail (φ (χ₀ n))) univ isCompact_univ
       (fun _ _ _ => mem_univ _) (fun n => huppertail (φ (χ₀ n))) γ' hconvtail htailclock
   have htailbound : lRegularizedAction G.flow T γ' d b ≤ z.2 := by
@@ -1329,51 +1324,6 @@ open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-private theorem exists_open_subtype_lifts_of_tendstoUniformlyOn
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [UniformSpace M] [ChartedSpace H M]
-    (I : ModelWithCorners ℝ E H) (U : Opens M) (u d : ℝ) (hud : u ≤ d)
-    (alpha : ℕ → ℝ → M) (gamma : ℝ → M)
-    (halpha : ∀ n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (alpha n) (Icc u d))
-    (hmap : ∀ n, MapsTo (alpha n) (Icc u d) U)
-    (hgamma : MapsTo gamma (Icc u d) U)
-    (hconv : TendstoUniformlyOn alpha gamma atTop (Icc u d)) :
-    ∃ (etaSeq : ℕ → ℝ → U) (eta : ℝ → U),
-      (∀ n, EqOn (Subtype.val ∘ etaSeq n) (alpha n) (Icc u d)) ∧
-      EqOn (Subtype.val ∘ eta) gamma (Icc u d) ∧
-      (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (etaSeq n) (Icc u d)) ∧
-      TendstoUniformlyOn etaSeq eta atTop (Icc u d) ∧
-      (∀ n t, t ∉ Icc u d → etaSeq n t = etaSeq n u) ∧
-      (∀ t, t ∉ Icc u d → eta t = eta u) := by
-  classical
-  have hu : u ∈ Icc u d := ⟨le_rfl, hud⟩
-  let etaSeq (n : ℕ) (t : ℝ) : U :=
-    if ht : t ∈ Icc u d then ⟨alpha n t, hmap n ht⟩ else ⟨alpha n u, hmap n hu⟩
-  let eta (t : ℝ) : U :=
-    if ht : t ∈ Icc u d then ⟨gamma t, hgamma ht⟩ else ⟨gamma u, hgamma hu⟩
-  have hseq : ∀ n, EqOn (Subtype.val ∘ etaSeq n) (alpha n) (Icc u d) := by
-    intro n t ht
-    simp only [Function.comp_apply, etaSeq, dite_eq_left ht]
-  have heta : EqOn (Subtype.val ∘ eta) gamma (Icc u d) := by
-    intro t ht
-    simp only [Function.comp_apply, eta, dite_eq_left ht]
-  refine ⟨etaSeq, eta, hseq, heta, ?_, ?_, ?_, ?_⟩
-  · intro n r hr
-    apply (DifferentialGeometry.Topology.contMDiffWithinAt_subtypeVal_comp_iff U (etaSeq n) (Icc u d) r).mp
-    exact ((halpha n).congr (hseq n)) r hr
-  · intro V hV
-    rw [uniformity_subtype] at hV
-    obtain ⟨W, hW, hWV⟩ := Filter.mem_comap.mp hV
-    filter_upwards [hconv W hW] with n hn t ht
-    apply hWV
-    change ((Subtype.val ∘ eta) t, (Subtype.val ∘ etaSeq n) t) ∈ W
-    rw [heta ht, hseq n ht]
-    exact hn t ht
-  · intro n t ht
-    simp only [etaSeq, dite_eq_right ht, dite_eq_left hu]
-  · intro t ht
-    simp only [eta, dite_eq_right ht, dite_eq_left hu]
-
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -1400,19 +1350,19 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
     intro r hr
     apply hQ.isClosed.mem_of_tendsto (hconvU.tendsto_at ⟨r, hr⟩)
     exact Eventually.of_forall fun n => hval n hr
-  have hconvOn : TendstoUniformlyOn α γ atTop (Icc u d) :=
-    tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mpr hconvU
-  obtain ⟨βseq, β, hβseq, hβ, hβC1, hβconv, _, _⟩ :=
-    exists_open_subtype_lifts_of_tendstoUniformlyOn ThreeModel G.terminalRegularOpen u d hud.le
-      α γ hα (fun n => (hval n).mono_right hQU) (hγQ.mono_right hQU) hconvOn
   let W : Opens G.terminalRegularOpen := ⊤
-  obtain ⟨ηseq, η, hηseq, hη, hηC1, hηconv, _, _⟩ :=
-    exists_open_subtype_lifts_of_tendstoUniformlyOn ThreeModel W u d hud.le βseq β hβC1
-      (fun _ _ _ => mem_univ _) (fun _ _ => mem_univ _) hβconv
+  obtain ⟨βseq, β, hβC1, _, hβeq, hβ, hβK, _, hpreK, hβconv⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_contMDiffOn_lifts_tendstoUniformly_on_interval
+      G.terminalRegularOpen hQ hQU hud.le α hα (fun n => hval n) γ hconvU
   let p : W → P.Carrier := fun z => z.val.val
+  let K₁ : Set G.terminalRegularOpen :=
+    (Subtype.val : G.terminalRegularOpen → P.Carrier) ⁻¹' Q
+  obtain ⟨ηseq, η, hηC1, _, hηeq, hη, _, _, hQLift, hηconv⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_contMDiffOn_lifts_tendstoUniformly_on_interval
+      W hpreK (fun _ _ => mem_univ _) hud.le βseq hβC1 hβK β hβconv
   have hprojSeq (n : ℕ) : EqOn (p ∘ ηseq n) (α n) (Icc u d) := by
     intro r hr
-    exact (congrArg Subtype.val (hηseq n hr)).trans (hβseq n hr)
+    exact (congrArg Subtype.val (hηeq n hr)).trans (hβeq n hr)
   have hproj : EqOn (p ∘ η) γ (Icc u d) := by
     intro r hr
     exact (congrArg Subtype.val (hη hr)).trans (hβ hr)
@@ -1427,10 +1377,6 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
     constructor
     · nlinarith [sq_le_sq₀ (hu.trans hr.1) (hu.trans hud.le) |>.2 hr.2]
     · nlinarith [sq_le_sq₀ hu (hu.trans hr.1) |>.2 hr.1]
-  have hQLift : IsCompact (p ⁻¹' Q) := by
-    apply (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal).isCompact_preimage' hQ
-    intro x hx
-    exact ⟨⟨⟨x, hQU hx⟩, mem_univ _⟩, rfl⟩
   have hvalLift (n : ℕ) (r : ℝ) (hr : r ∈ Icc u d) : ηseq n r ∈ p ⁻¹' Q := by
     change p (ηseq n r) ∈ Q
     rw [show p (ηseq n r) = α n r from hprojSeq n hr]
@@ -1449,7 +1395,7 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
     exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
       S hS.smoothMetric ⟨hS.scalarCont⟩ T u d A hud.le ηseq hηC1 (p ⁻¹' Q) hQLift hvalLift
       (fun n => (hseqAction n).trans_le (hact n)) η
-      (tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mp hηconv) hclock
+      hηconv hclock
   have hγAC : Manifold.absolutelyContinuousOnInterval ThreeModel γ u d := by
     rw [← ht0, ← htlast]
     apply Manifold.absolutelyContinuousOnInterval_of_finite_partition t htmono
@@ -1513,29 +1459,6 @@ open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-private theorem exists_split_action_subsequence
-    (f p q : ℕ → ℝ) (A cp cq ell : ℝ)
-    (hsplit : ∀ n, p n + q n = f n)
-    (hf : ∀ n, f n ≤ A) (hp : ∀ n, cp ≤ p n) (hq : ∀ n, cq ≤ q n)
-    (hconv : Tendsto f atTop (𝓝 ell)) :
-    ∃ (l : ℝ) (phi : ℕ → ℕ), StrictMono phi ∧
-      Tendsto (p ∘ phi) atTop (𝓝 l) ∧ Tendsto (q ∘ phi) atTop (𝓝 (ell - l)) := by
-  have hmem (n : ℕ) : p n ∈ Icc cp (A - cq) := by
-    constructor
-    · exact hp n
-    · linarith only [hsplit n, hf n, hq n]
-  obtain ⟨l, _, phi, hphi, hpre⟩ := isCompact_Icc.tendsto_subseq hmem
-  refine ⟨l, phi, hphi, hpre, ?_⟩
-  have htail := (hconv.comp hphi.tendsto_atTop).sub hpre
-  apply htail.congr'
-  exact Eventually.of_forall fun n => by
-    simp only [Function.comp_apply]
-    linarith only [hsplit (phi n)]
-
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
-
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
-
 universe uLimit
 variable {P : OrientedThreeStage.{uLimit}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -1593,7 +1516,8 @@ theorem TerminalLimitMetric.exists_subsequence_action_le_of_tendsto_action
     linarith only [hsplit n, hact n, hlowerTail n]
   have hupperTail (n : ℕ) : lRegularizedAction G.flow T (alpha n) d v ≤ A - cp := by
     linarith only [hsplit n, hact n, hlowerPre n]
-  obtain ⟨l, rho, hrho, hlimitPre, hlimitTail⟩ := exists_split_action_subsequence
+  obtain ⟨l, rho, hrho, hlimitPre, hlimitTail⟩ :=
+    DifferentialGeometry.Analysis.exists_split_tendsto_of_add_tendsto
     (fun n => lRegularizedAction G.flow T (alpha (psi n)) u v)
     (fun n => lRegularizedAction G.flow T (alpha (psi n)) u d)
     (fun n => lRegularizedAction G.flow T (alpha (psi n)) d v)

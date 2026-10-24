@@ -19,7 +19,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem hpin_of_initial_fixed_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pFK : ℕ → CutoffParameters}
+theorem hpin_of_initial_fixed {K : ℕ → RetainedCoreHistory.{u}} {pFK : ℕ → CutoffParameters}
     (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pFK n)) {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((K n).initialMetric 0) x)
@@ -27,10 +27,10 @@ theorem hpin_of_initial_fixed_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pFK : 
     ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x := by
   subst hKh
-  exact hpin_of_hpinX_P6HP _ (fun _ => a₀) (fun _ => ha₀.le)
-    (fun n => ObservedHistory.hiActive_of_records_P6HP (K n).toHistory (recordsFK n) ha₀ (hHI0 n))
+  exact hpin_of_hpinX _ (fun _ => a₀) (fun _ => ha₀.le)
+    (fun n => ObservedHistory.hiActive_of_records (K n).toHistory (recordsFK n) ha₀ (hHI0 n))
 
-theorem hpin_of_prefixLast_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ → CutoffParameters}
+theorem hpin_of_prefixLast {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ → CutoffParameters}
     (recordsF : ∀ n i,
       GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i (pF n))
     {a₀ : ℕ → ℝ} (ha₀ : ∀ n, 0 < a₀ n)
@@ -42,13 +42,13 @@ theorem hpin_of_prefixLast_P6HP {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ 
     ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x := by
   subst hKh
-  refine hpin_of_hpinX_P6HP _ a₀ (fun n => (ha₀ n).le) (fun n τ x => ?_)
+  refine hpin_of_hpinX _ a₀ (fun n => (ha₀ n).le) (fun n τ x => ?_)
   exact (((K n).toHistory.fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
     (fun i => (recordsF n i).curvature_preserving) (fun i => (recordsF n i).scalar_preserving)
     (ha₀ n) (fun x => (hHI n x).1) (fun x => (hHI n x).2)).1 _ τ
     ((K n).toHistory.activeStage_mem τ) x).1
 
-theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
+theorem hdistW_eventSlab_of_hgood_local_initialHI :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -166,7 +166,7 @@ theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
       (∀ Rad : ℝ, ∀ᶠ n in atTop,
@@ -213,16 +213,16 @@ theorem hdistW_eventSlab_of_hgood_local_initialHI_P6HP :
     hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT
     has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood Cgrad hC2 hseedTop hL hsmall hclock hRr
     hwin
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_anchor_of_initial_P6HP.{u} ha₀
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_anchor_of_initial.{u} ha₀
   have hpinchT := hP K j pF recordsF hHI
-  have hpinT := hpin_of_initial_fixed_P6HP recordsFK ha₀ hHI Kh hKh
-  exact @hdistW_eventSlab_of_hgood_local_P6AN4.{u} Ctime Phi ε hε hεX hεN hPhi K j t hjt htj D θcap
+  have hpinT := hpin_of_initial_fixed recordsFK ha₀ hHI Kh hKh
+  exact @hdistW_eventSlab_of_hgood_local.{u} Ctime Phi ε hε hεX hεN hPhi K j t hjt htj D θcap
     qcan T₀ p pF δb records recordsF yG a₀ ha₀ hHI hcan hδF hqcan hpar hscale hθcap hpinchT hslab
     hderG hqR hnot hT₀ hRt β hβ hβ2 Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa
     C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg
     hgood Cgrad hC2 hseedTop hL hsmall hclock hRr hwin 0 le_rfl hpinT
 
-theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
+theorem hdistW_finalSlab_of_hgood_local_initialHI :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -350,7 +350,7 @@ theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
       (∀ Rad : ℝ, ∀ᶠ n in atTop,
@@ -397,11 +397,11 @@ theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
     R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed
     haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood Cgrad hC2 hseedTop hL hsmall hclock
     hRr hwin
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_anchorFinal_of_initial_P6HP.{u} hA
+  obtain ⟨Phi, hPhi, hP⟩ := exists_admissiblePinchingFunction_of_initialMetric_finalSlab.{u} hA
   have hpinchT := hP K pF recordsF a₀ T₀ ha₀ hAT hHI G (fun n =>
-    finalSlab_restrictIncoming_initial_P6HP (K n) ((htl n).trans (htK n)) (G n) (hG n))
-  have hpinT := @hpin_of_prefixLast_P6HP.{u} K pF recordsF a₀ ha₀ hHI Kh hKh
-  exact @hdistW_finalSlab_of_hgood_local_P6AN4.{u} Ctime Phi ε hε hεX hεN hPhi K t htl htK G hG D
+    finalSlab_restrictIncoming_initial (K n) ((htl n).trans (htK n)) (G n) (hG n))
+  have hpinT := @hpin_of_prefixLast.{u} K pF recordsF a₀ ha₀ hHI Kh hKh
+  exact @hdistW_finalSlab_of_hgood_local.{u} Ctime Phi ε hε hεX hεN hPhi K t htl htK G hG D
     θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinchT
     hslab hderG hqR hnot hT₀ hRt β hβ hβ2 Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii
     hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg

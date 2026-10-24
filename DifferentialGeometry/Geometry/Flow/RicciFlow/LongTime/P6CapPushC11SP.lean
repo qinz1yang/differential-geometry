@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryNoShortcutBufferC11SP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem hasDerivAt_radialParam_C11SP (A R t : ℝ) :
+theorem hasDerivAt_radialParam (A R t : ℝ) :
     HasDerivAt (fun t : ℝ => A + (1 - Real.cos (Real.pi * t)) / 2 * (R - A))
       (Real.pi * Real.sin (Real.pi * t) / 2 * (R - A)) t := by
   have h1 : HasDerivAt (fun t : ℝ => Real.cos (Real.pi * t))
@@ -30,7 +31,7 @@ theorem hasDerivAt_radialParam_C11SP (A R t : ℝ) :
   convert h2 using 1
   ring
 
-theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
+theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
@@ -90,7 +91,7 @@ theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
   let η : ℝ → standardCapWindow D := fun t => ⟨p t, hpmem t⟩
   have hpderiv (t : ℝ) : HasDerivAt p
       ((Real.pi * Real.sin (Real.pi * t) / 2 * (Rs - A)) • e) t :=
-    (hasDerivAt_radialParam_C11SP A Rs t).smul_const e
+    (hasDerivAt_radialParam A Rs t).smul_const e
   have hpsmooth : ContDiff ℝ ∞ p := by
     have hc : ContDiff ℝ ∞ (fun t : ℝ => Real.cos (Real.pi * t)) :=
       Real.contDiff_cos.comp (contDiff_const.mul contDiff_id)
@@ -134,8 +135,7 @@ theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
     · exact hdisj b₀ b (Ne.symm hb) (η 1) z hz (hzeq.trans hu').symm
   · change (S b₀).window (η 0) = E.oldOutput u
     rw [hη0, hxu]
-  ·
-    have hscale := (S b₀).neck.scale_pos
+  · have hscale := (S b₀).neck.scale_pos
     have hspeed (t : ℝ) : riemannianCurveSpeed E.outputMetric γ t ≤
         22 / Real.sqrt (S b₀).neck.scale := by
       have hD' := mfderiv_comp t ((S b₀).window_smooth.contMDiff.mdifferentiableAt (by simp))
@@ -227,14 +227,14 @@ theorem hpush_of_disjoint_windows_C11SP (E : MetricCutCapEvent P Q a s)
         ∫⁻ _ in Icc (0 : ℝ) 1, ENNReal.ofReal (22 / Real.sqrt (S b₀).neck.scale) := by
       unfold riemannianCurveELength
       exact lintegral_mono fun t => ENNReal.ofReal_le_ofReal (hspeed t)
-    rw [setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one] at hle
+    rw [setLIntegral_const, Real.volume_Icc, sub_zero, _root_.ENNReal.ofReal_one, mul_one] at hle
     exact hle
 
 end MetricCutCapEvent
 
 namespace ObservedHistory
 
-theorem surgery_no_shortcut_buffer_disjoint_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem surgery_no_shortcut_buffer_disjoint (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
@@ -275,8 +275,8 @@ theorem surgery_no_shortcut_buffer_disjoint_C11SP (H : ObservedHistory.{u}) (e :
       riemannianEDistOf (H.stageMetric e.castSucc t) pm qm ≤
         ENNReal.ofReal (max (1 + 4 * (22 / c)) Cs) *
           riemannianEDistOf (H.stageMetric e.succ (H.time e.succ)) pp qp + ENNReal.ofReal δ :=
-  surgery_no_shortcut_buffer_C11SP H e S hOld hcanonical hε hD (by norm_num) hc
-    ((H.event e).hpush_of_disjoint_windows_C11SP S hOld hcanonical hε hD hdisj) hshort hp hq
+  surgery_no_shortcut_buffer H e S hOld hcanonical hε hD (by norm_num) hc
+    ((H.event e).hpush_of_disjoint_windows S hOld hcanonical hε hD hdisj) hshort hp hq
     hpb hqb hδ
 
 end ObservedHistory

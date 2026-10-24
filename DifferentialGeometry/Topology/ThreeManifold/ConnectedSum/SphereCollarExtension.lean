@@ -55,7 +55,7 @@ theorem sphereCollarExtension_holds (N : ConnectedClosedOrientedManifold.{u} 3)
     isCompact_closedBall 0 (3 / 2)
   have hKt : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) (3 / 2) ⊆ e.target :=
     fun z hz => d.toBallChart.closedBall_subset_source
-      (Metric.closedBall_subset_closedBall (by norm_num) hz)
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)
   have hfix : ∀ p z, z ∉ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) (3 / 2) →
       (fun _ : ℝ => F) p z = z ∧ ((fun _ : ℝ => F) p).symm z = z := by
     intro p z hz
@@ -96,7 +96,7 @@ theorem sphereCollarExtension_holds (N : ConnectedClosedOrientedManifold.{u} 3)
     · rintro ⟨x, ⟨z, hz, rfl⟩, rfl⟩
       have hz' : ‖z‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hz
       have hzcb : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2 :=
-        Metric.closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 by norm_num)
+        _root_.Metric.closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 by norm_num)
           (Metric.ball_subset_closedBall hz)
       refine ⟨F z, ?_, ?_⟩
       · simpa [Metric.mem_ball, dist_zero_right, hFnrm] using hz'
@@ -109,7 +109,7 @@ theorem sphereCollarExtension_holds (N : ConnectedClosedOrientedManifold.{u} 3)
       have hzball : F.symm z ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
         simpa [Metric.mem_ball, dist_zero_right] using hz2
       have hzcb : F.symm z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2 :=
-        Metric.closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 by norm_num)
+        _root_.Metric.closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 by norm_num)
           (Metric.ball_subset_closedBall hzball)
       refine ⟨d.toBallChart.chart (F.symm z), ⟨F.symm z, hzball, rfl⟩, ?_⟩
       rw [← he_symm (F.symm z), hEval (F.symm z) (d.toBallChart.closedBall_subset_source hzcb),

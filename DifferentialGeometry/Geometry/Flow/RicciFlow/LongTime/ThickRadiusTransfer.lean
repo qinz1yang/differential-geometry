@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
 import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,17 +17,17 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
     (hpos : ∀ t, start ≤ t → 0 < α t) (hdecay : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x))
-    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x))
+    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
         ckErr_O21 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
@@ -37,9 +38,9 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal (w' * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) r →
         y ∈ riemannianBallOf H.metric H.basepoint w'⁻¹ := by
-  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
-      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
-      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
+      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
+      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t),
         let h := H.metric; let error := fun p : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
@@ -51,9 +52,9 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)) :=
     ⟨hsmooth, hemb, hball, fun t ht => by intro h error k hk p hp; exact hck t ht k hk p hp,
       hpos, hdecay⟩
-  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv_O27 hstart hD (hUp_O27 hstart hD)
-    (hLow_O27 hstart hD (hC0_O27 hstart hD))
-  obtain ⟨C₀, C₁, hC₀, hC₁, hlog⟩ := hpi07_log_bound_gen_S35 Tr H.basepoint (ρ := 4) (by norm_num)
+  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv hstart hD (hUp hstart hD)
+    (hLow hstart hD (hC0 hstart hD))
+  obtain ⟨C₀, C₁, hC₀, hC₁, hlog⟩ := log_bound_gen Tr H.basepoint (ρ := 4) (by norm_num)
   set Kc : ℝ := 2 * C₁ + 2 with hKc
   have hKc0 : 0 < Kc := by positivity
   set C' : ℝ := C₀ + C₁ * |Real.log (2 / c₀ ^ 3)| + C₁ * |Real.log Kc| with hC'
@@ -61,7 +62,7 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨min (2 / c₀ ^ 3) (1 / (2 * C' + 1)), lt_min (by positivity) (by positivity), T₁,
     fun t ht hTt w' hw' hw'le y hy r hr hcr hth => ?_⟩
   obtain ⟨hlow, hup, hvol⟩ := hT t ht hTt y hy
-  obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds_S35 _ _ hc₀ hlow hup hr hcr
+  obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
   have hc3 : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
   have h2 : ENNReal.ofReal (w' * c₀ ^ 3) ≤ ENNReal.ofReal 2 * ballVolume H.metric y 4 :=
     ((ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hc3 hw'.le)).trans hth).trans

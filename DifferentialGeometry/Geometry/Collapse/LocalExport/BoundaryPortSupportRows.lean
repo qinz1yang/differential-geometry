@@ -31,19 +31,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem fc18_slim_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slim_support (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.slim.centres) :
-    tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
+    tsupport (L.slim.cutoff j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
       closedBall j (910000 * Δ * ρ j) ⊆ ball j (950000 * Δ * ρ j) ∧
       ball j (950000 * Δ * ρ j) ⊆ ball j (10 ^ 6 * Δ * ρ j) ∧
-      ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.slim.centre j hj).coord_BCG2 (ball j (10 ^ 6 * Δ * ρ j)) := by
+      ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.slim.centre j hj).coord (ball j (10 ^ 6 * Δ * ρ j)) := by
   have hrj := hρ j
-  have hS : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
-    exact L.slim.tsupport_cutoff_subset_BCNT j
+  have hS : tsupport (L.slim.cutoff j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
+    exact L.slim.tsupport_cutoff_subset j
   have heq : 91 / 100 * (10 ^ 6 * Δ) * ρ j = 910000 * Δ * ρ j := by ring
   rw [heq] at hS
-  refine ⟨hS, closedBall_subset_ball ?_, ball_subset_ball ?_,
-    (L.slim.centre j hj).contMDiffOn_coord_BAUGA⟩
+  refine ⟨hS, closedBall_subset_ball ?_, _root_.Metric.ball_subset_ball ?_,
+    (L.slim.centre j hj).contMDiffOn_coord⟩
   · have := mul_pos hΔ hrj
     nlinarith only [this]
   · have := mul_pos hΔ hrj
@@ -58,19 +58,19 @@ private theorem edgeHeightProfile_eq_one_of_normalized_le_BAUGP
   refine DifferentialGeometry.Analysis.descendingIntervalProfile_one (by norm_num) ?_
   exact (div_le_iff₀ hd).2 hv
 
-theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
+theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hF : F.smoothing x / ρ x ≤ 8 * Δ) :
-    F.cutoff_BAUGA j x = DifferentialGeometry.Analysis.edgeCoordinateProfile (F.coord_BAUGA j x / Δ) := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+    F.cutoff j x = DifferentialGeometry.Analysis.edgeCoordinateProfile (F.coord j x / Δ) := by
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   let Fs := F.smoothing
   have hh : DifferentialGeometry.Analysis.edgeHeightProfile
       (Fs x / ρ j / (Δ * (ρ x / ρ j))) = 1 :=
     edgeHeightProfile_eq_one_of_normalized_le_BAUGP (hρ j) (hρ x) hΔ hF
-  let cutoff : X → ℝ := F.cutoff_BAUGA j
-  let coord : X → ℝ := F.coord_BAUGA j
+  let cutoff : X → ℝ := F.cutoff j
+  let coord : X → ℝ := F.coord j
   have hcoord : coord = F.coord_BCG1 j hj := F.coord_BAUGA_of_mem hj
   change cutoff x = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ)
   let C := F.chart j hj
@@ -100,15 +100,15 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
     _ = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ) := by
       rw [hcoord] <;> rfl
 
-theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem support_edge_alternative (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {p q : X} {R : ℝ} (hR : 0 < R) (hΔR : 120 * R ≤ Δ)
     (hsmall : Δ * Λ ≤ 1 / 100) (hRsmall : R * Λ ≤ 1 / 4) (hq : q ∈ ball p (R * ρ p))
     (hvq : L.edgeB.smoothing q / ρ q ≤ 9 * Δ) {A : Set X}
     (hnear : infDist p A ≤ 30 * Δ * ρ p) :
     (∀ x ∈ ball p (R * ρ p), L.edgeB.smoothing x / ρ x < 3 * Δ / 20 ∧
       ∀ j ∈ L.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) →
-        L.edgeB.cutoff_BAUGA j x =
-          DifferentialGeometry.Analysis.edgeCoordinateProfile (L.edgeB.coord_BAUGA j x / Δ)) ∨
+        L.edgeB.cutoff j x =
+          DifferentialGeometry.Analysis.edgeCoordinateProfile (L.edgeB.coord j x / Δ)) ∨
     (∃ y ∈ ball p (R * ρ p), 3 * Δ / 20 ≤ L.edgeB.smoothing y / ρ y) ∧
       ∀ x ∈ ball p (R * ρ p),
         L.edgeB.smoothing x / ρ x ∈ Icc (Δ / 10) (181 * Δ / 20) ∧
@@ -127,10 +127,10 @@ theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
   · left
     intro x hx
     refine ⟨hlow x hx, fun j hj hxj => ?_⟩
-    exact L.edgeB.cutoff_eq_coordinateProfile_of_le_BAUGP hΔ hj hxj (by linarith only [hlow x hx, hΔ])
+    exact L.edgeB.cutoff_eq_coordinateProfile_of_le hΔ hj hxj (by linarith only [hlow x hx, hΔ])
   · exact Or.inr hhigh
 
-theorem fc17_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem support_coarse_border (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edgeB.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
     (hend : Λ < s' / (100000000 * Δ ^ 2))

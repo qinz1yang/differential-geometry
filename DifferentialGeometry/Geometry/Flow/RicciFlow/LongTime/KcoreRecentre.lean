@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanCentreVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem exists_recentred_witness_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_recentred_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -68,7 +69,7 @@ theorem exists_recentred_witness_O31 (Hp : DifferentialGeometry.RicciFlow.LongTi
                       (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
                 IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
                 Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time) := by
-  obtain ⟨κ, hκ, hvol⟩ := centre_volume_of_witness_O14.{u} Hp.epsilon Hp.C1 Hp.C2
+  obtain ⟨κ, hκ, hvol⟩ := centre_volume_of_witness.{u} Hp.epsilon Hp.C1 Hp.C2
     (lt_of_lt_of_le one_pos Hp.C2_ge_one)
   obtain ⟨T, hT⟩ := hStrong
   refine ⟨κ, hκ, ?_⟩

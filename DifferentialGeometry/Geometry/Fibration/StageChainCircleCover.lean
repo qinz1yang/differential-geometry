@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem LocalChartPackets.circle_coord_lt_of_ball_FDC
+theorem LocalChartPackets.circle_coord_lt_of_ball
     (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (a : L.toLocalChartFamily.circle.finite_centres.toFinset) {x : X}
     (hx : x ∈ ball a.1 (2 * ρ a.1)) :
@@ -64,29 +64,29 @@ theorem LocalChartPackets.circle_coord_lt_of_ball_FDC
 namespace Gaf02ChainEJA
 
 variable {vs ζ Λz : ℝ}
-  {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+  {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem circle_ball_mem_X₁_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ)
+theorem circle_ball_mem_X₁ (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 3 / 4) (a : P.toLocalChartFamily.circle.finite_centres.toFinset) {x : X}
     (hx : x ∈ ball a.1 (2 * ρ a.1)) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) ∈
-      C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets := by
-  have hη := P.toLocalChartPackets.circle_coord_lt_of_ball_FDC hγ a hx
+      C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets := by
+  have hη := P.toLocalChartPackets.circle_coord_lt_of_ball hγ a hx
   have hra := hρ a.1
   have hx200 : x ∈ ball a.1 (200 * ρ a.1) := by
     rw [mem_ball] at hx ⊢
     linarith
-  have hY : x ∈ gaf07CircleY_GAFC P.toLocalChartPackets a := ⟨hx200, by linarith⟩
-  exact ⟨(C.toGaf02ChainE.final_mem_circleBase_GAFC a hY).1,
-    C.toChain.gaf07_circle_first_inclusion_G47 C.c_two_lt a hx200 (by linarith)⟩
+  have hY : x ∈ gaf07CircleY P.toLocalChartPackets a := ⟨hx200, by linarith⟩
+  exact ⟨(C.toGaf02ChainE.mem_circleBase a hY).1,
+    C.toChain.circle_first_inclusion C.c_two_lt a hx200 (by linarith)⟩
 
-theorem fdc03_cover_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2)
+theorem covered_by_strata (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) (x : X) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
       (∃ j ∈ P.slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) ∈
-        C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets ∨
+        C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets ∨
       x ∈ interior ({x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily
         P.zero (C.toChain.E x)) / C.toChain.scale x < 4 * Δ} ∩
       {x | ∃ k : P.toLocalChartFamily.edge.finite_centres.toFinset,
@@ -94,10 +94,10 @@ theorem fdc03_cover_FDC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σ
           (.inr (.inr (.inl k))) (C.toChain.E x) = ρ k.1 ∧
         ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
-  rcases C.toGaf02ChainE.fdc03_coverage_FDC hσc x with h | ⟨j, hj, hx⟩ | h | h
+  rcases C.toGaf02ChainE.coverage_by_zero_circle_slim_or_interior hσc x with h | ⟨j, hj, hx⟩ | h | h
   · exact Or.inl h
   · exact Or.inr (Or.inr (Or.inl
-      (C.circle_ball_mem_X₁_FDC hγ hγ1 ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hx)))
+      (C.circle_ball_mem_X₁ hγ hγ1 ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hx)))
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr (Or.inr h))
 

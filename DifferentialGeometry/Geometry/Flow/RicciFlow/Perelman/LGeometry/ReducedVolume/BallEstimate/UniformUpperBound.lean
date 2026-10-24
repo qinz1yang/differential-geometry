@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 universe u uE uH
 
@@ -54,7 +54,7 @@ private theorem redVolume_le_flowMetricBall_volume_of_finrank_eq_zero
   calc
     _ ≤ riemannianVolumeMeasure (I := I) (M := M)
         (S.base.metric (time : ℝ)) Set.univ := by
-      simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using hmeasure Set.univ
+      simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using hmeasure Set.univ
     _ = B.volume := by
       simp only [FlowMetricBall.volume, volumeMeasureOn_eq_metric, SolutionOn.family_metric, hB]
 
@@ -248,7 +248,7 @@ theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
     dsimp only
     simpa only [hdim, Nat.cast_zero, zero_pow two_ne_zero, zero_mul,
       zero_div, sub_zero, zero_sub, neg_zero, Real.exp_zero,
-      ENNReal.ofReal_one, pow_zero, Real.sqrt_one, one_mul] using
+      _root_.ENNReal.ofReal_one, pow_zero, Real.sqrt_one, one_mul] using
       (redVolume_le_flowMetricBall_volume_of_finrank_eq_zero hdim B (eps * B.radius ^ 2)).trans
         (le_add_of_nonneg_right heta.le)
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩

@@ -6,7 +6,7 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-theorem hg06_pair_exists_HGI (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ}
+theorem pair_exists (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ}
     (hη : 0 < η) :
     ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ := by
   obtain ⟨ξ, hξ, n, hn, hr, -⟩ :=

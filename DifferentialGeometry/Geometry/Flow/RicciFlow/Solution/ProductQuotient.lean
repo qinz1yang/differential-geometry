@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIsometry
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

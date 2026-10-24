@@ -50,7 +50,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
         c * ((recordsK n i hi).static b).neck.scale ≤
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z := by
   obtain ⟨c, hc, hB⟩ :=
-    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
+    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   refine ⟨c, hc, fun C => ?_⟩
   have hθ0 : ∀ n : ℕ, 0 < 1 - 1 / ((n : ℝ) + 2) := fun n => by
     have : (1 : ℝ) / ((n : ℝ) + 2) < 1 := by
@@ -80,7 +80,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
       field_simp] at h1
   have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-    fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
+    fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
       (((K n).toHistory.event j').incoming.derivativeBoundBefore_mono
         (le_min le_rfl (((K n).time_strictMono.monotone (Fin.castSucc_lt_iff_succ_le.mp hj')).trans
           ((hjt n).le.trans (htK n)))) (hslabK n j'))
@@ -88,7 +88,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
       (t n) :=
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono
       (le_min (htj n).le (htK n))
-      (derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _) (hslabK n (j n)))
+      (derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hslabK n (j n)))
   have hbirth' : max (Q n) 1 ≤ Cb n * q :=
     (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hmain := h4 n (K n) (recordsK n) (hcanK n) ((le_max_left _ _).trans (hrad n))
@@ -98,7 +98,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
     (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
     ((K n).event_initial (j n)) hder (t n) (hjt n) (htj n) hcur i hi hl z A b x hx hage hxn
     hbirth' (hbirthA n i hi b)
-  exact scalar_ge_of_age_factor_P6SN hc hq hage0
+  exact scalar_ge_of_age_factor hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
 theorem hnotK_of_diagonal_cws_T_P6KT2c :
@@ -148,7 +148,7 @@ theorem hnotK_of_diagonal_cws_T_P6KT2c :
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, ?_⟩
   intro K j t hjt htj Q T₀ tK p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK htK
     hbirth hbirthA yG R hRn' hsep
-  exact RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn'
+  exact RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn'
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord hslabK htK hbirth
       hbirthA) hsep
 

@@ -26,7 +26,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem isClosed_relative_removal_EFC {M : Type*} [TopologicalSpace M] {M₁ : Set M} (S : Set M)
+theorem isClosed_relative_removal {M : Type*} [TopologicalSpace M] {M₁ : Set M} (S : Set M)
     (hM₁ : IsClosed M₁) :
     IsClosed (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) := by
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -42,44 +42,44 @@ theorem isClosed_relative_removal_EFC {M : Type*} [TopologicalSpace M] {M₁ : S
         ⟨hy.1, O, hO, hyO, hOA⟩), hO, hxO⟩
   · exact ⟨M₁ᶜ, fun y hy hy2 => hy hy2.1, hM₁.isOpen_compl, hxM⟩
 
-theorem Gaf02ChainE.zero_far_of_mem_M1_EFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.zero_far_of_mem
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
     (hq : q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ)
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ)
     (z : X) (hz : z ∈ P.zero.centres) :
     (381 / 1000 - e) * (P.zero.zero z hz).radius < dist q z := by
   by_contra hlt
   push Not at hlt
-  have h4 := (Ĉ.zsp02_domain_ZSP35 hεr ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩).2.2.2.1
+  have h4 := (Ĉ.zeroDomain_isCompact_and_defined hεr ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩).2.2.2.1
   have hc : (P.zero.zero z hz).center = z := P.zero.zero_center z hz
   have hmem : q ∈ closedBall (P.zero.zero z hz).center
       ((381 / 1000 - e) * (P.zero.zero z hz).radius) := by
     rw [mem_closedBall, hc]
     exact hlt
   exact hq (interior_mono (subset_iUnion (fun k : P.zero.finite_centres.toFinset =>
-    zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩)
+    zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩)
     (h4 hmem))
 
-theorem Gaf02ChainE.zero_far_verbatim_of_mem_M1_EFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.zero_far_verbatim_of_mem
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {q : X} (hq : q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     ∀ z (hz : z ∈ P.zero.centres), 38 / 100 * (P.zero.zero z hz).radius ≤ dist q z := by
   intro z hz
-  have h := Ĉ.zero_far_of_mem_M1_EFC hεr hq z hz
+  have h := Ĉ.zero_far_of_mem hεr hq z hz
   have hR := (P.zero.zero z hz).radius_pos
   have h1 : 38 / 100 * (P.zero.zero z hz).radius ≤ (381 / 1000 - e) * (P.zero.zero z hz).radius :=
     mul_le_mul_of_nonneg_right (by linarith) hR.le
   linarith
 
-theorem Gaf02ChainE.relative_removal_zero_far_EFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.relative_removal_zero_far
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {Z Sl M₁ M₂ : Set X}
     (hZ : Z = ⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
     (hM₁ : M₁ = (interior Z)ᶜ)
     (hM₂ : M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Sl : Set M₁)) :
     IsClosed M₂ ∧
@@ -88,14 +88,14 @@ theorem Gaf02ChainE.relative_removal_zero_far_EFC
   have hM₁c : IsClosed M₁ := by
     rw [hM₁]
     exact isOpen_interior.isClosed_compl
-  refine ⟨by rw [hM₂]; exact isClosed_relative_removal_EFC Sl hM₁c, fun q hq => ?_⟩
+  refine ⟨by rw [hM₂]; exact isClosed_relative_removal Sl hM₁c, fun q hq => ?_⟩
   have hq1 : q ∈ M₁ := by
     rw [hM₂] at hq
     exact hq.1
   rw [hM₁, hZ] at hq1
-  exact Ĉ.zero_far_verbatim_of_mem_M1_EFC hεr he hq1
+  exact Ĉ.zero_far_verbatim_of_mem hεr he hq1
 
-theorem fdc01_zero_exclusion_sharp_EFC
+theorem zero_exclusion_sharp
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T) {p q : X}
     (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0) (hqp : dist q p < 6 * Δ * ρ p) :
@@ -129,25 +129,25 @@ theorem fdc01_zero_exclusion_sharp_EFC
   have h3 := dist_triangle q p z
   linarith
 
-theorem Gaf02ChainE.fdc01_not_zero_of_mem_M1_EFC
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.not_zero_of_mem
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     {i : X} (hi : i ∈ P.edge.centres) {q : X} (hq : q ∈ ball i (100 * Δ * ρ i))
     (hηq : |P.edge.coord i q| ≤ 401 / 100 * Δ) (htq : P.edge.smoothing q / ρ q ≤ 401 / 100 * Δ)
     (hM₁ : q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     i ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
   obtain ⟨hΛ, hΔ1, -, -, hLΛ, -, he, hT, hσs, hσs1, -⟩ := Ĉ.toChain.std
   have hΔ : 0 < Δ := by linarith
   have hT' : 1000 * Δ ≤ T := by nlinarith
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := hlam.trans (by norm_num)
-  have hqi := (fdc01_exclusion_inputs_C14 P hΔ hΛ hμ hτ hlam hT' hσs hσs1 hi hq hηq htq).1
+  have hqi := (exclusion_inputs P hΔ hΛ hμ hτ hlam hT' hσs hσs1 hi hq hηq htq).1
   intro h0
-  obtain ⟨z, hz, -, hqz⟩ := fdc01_zero_exclusion_sharp_EFC P.toLocalChartPackets hΔ hΛ hΔΛ hT' h0
+  obtain ⟨z, hz, -, hqz⟩ := zero_exclusion_sharp P.toLocalChartPackets hΔ hΛ hΔΛ hT' h0
     hqi
-  have hfar := Ĉ.zero_far_of_mem_M1_EFC hεr hM₁ z hz
+  have hfar := Ĉ.zero_far_of_mem hεr hM₁ z hz
   have hR := (P.zero.zero z hz).radius_pos
   have h1 : 107 / 1000 * (P.zero.zero z hz).radius ≤
       (381 / 1000 - e) * (P.zero.zero z hz).radius :=

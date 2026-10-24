@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+import DifferentialGeometry.Analysis.InnerProductSpace.Variation
 
 noncomputable section
 
@@ -34,28 +35,6 @@ private theorem gradLpOfWitness_add_smul {u φ : E → ℝ}
   rw [hx, hu0, hφ0]
   rfl
 
-omit [NeZero d] in
-private theorem inner_eq_zero_of_norm_sq_min {H : Type*}
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (U V : H)
-    (hmin : ∀ t : ℝ, ‖U‖ ^ 2 ≤ ‖U + t • V‖ ^ 2) : inner ℝ U V = 0 := by
-  let q (t : ℝ) := ‖U‖ ^ 2 + 2 * t * inner ℝ U V + t ^ 2 * ‖V‖ ^ 2
-  have heq (t : ℝ) : ‖U + t • V‖ ^ 2 = q t := by
-    rw [norm_add_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs]
-    dsimp only [q]
-    nlinarith [sq_abs t]
-  have hloc : IsLocalMin q 0 := by
-    apply Filter.Eventually.of_forall
-    intro t
-    simpa only [q, mul_zero, zero_mul, zero_pow (by decide : 2 ≠ 0), add_zero]
-      using (hmin t).trans_eq (heq t)
-  have hderiv : HasDerivAt q (2 * inner ℝ U V) 0 := by
-    convert ((hasDerivAt_const (0 : ℝ) (‖U‖ ^ 2)).add
-      (((hasDerivAt_id (0 : ℝ)).const_mul 2).mul_const (inner ℝ U V))).add
-      (((hasDerivAt_id (0 : ℝ)).pow 2).mul_const (‖V‖ ^ 2)) using 1 <;> norm_num [q]
-    rfl
-  have hz := hloc.hasDerivAt_eq_zero hderiv
-  linarith
-
 theorem integral_inner_weakGrad_smoothGrad_eq_zero_of_minimizer
     (hΩ : IsOpen Ω) {u b : E → ℝ}
     (hu : DeGiorgi.MemW1pWitness 2 u Ω)
@@ -77,7 +56,7 @@ theorem integral_inner_weakGrad_smoothGrad_eq_zero_of_minimizer
     rw [← gradLpOfWitness_add_smul, norm_gradLpOfWitness_sq_eq_integral,
       norm_gradLpOfWitness_sq_eq_integral]
     exact hmin _ (hvariation t) (hu.add (hφw.smul t))
-  have hz := inner_eq_zero_of_norm_sq_min _ _ hnorm
+  have hz := DifferentialGeometry.Analysis.InnerProductSpace.inner_eq_zero_of_forall_norm_sq_le_norm_add_smul _ _ hnorm
   have heq : inner ℝ (DeGiorgi.gradLpOfWitness hu) (DeGiorgi.gradLpOfWitness hφw) =
       ∫ x in Ω, inner ℝ (hu.weakGrad x) (DeGiorgi.smoothGradField φ x) := by
     change (∫ x in Ω, inner ℝ (DeGiorgi.gradLpOfWitness hu x)

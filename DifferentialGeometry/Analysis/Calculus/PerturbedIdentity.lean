@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem calc_C1_small_S15 {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOpen T')
+theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOpen T')
     {x0 : E} {r : ℝ} {ψ : E × E → E}
     (hψ : ContDiffOn ℝ 1 ψ N) (hBT : closedBall x0 r ⊆ T')
     (hid : ∀ x ∈ T', ψ (x, 0) = x) (hBN : ∀ x ∈ T', (x, (0 : E)) ∈ N) :

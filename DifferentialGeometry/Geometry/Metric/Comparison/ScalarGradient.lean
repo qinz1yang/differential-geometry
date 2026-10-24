@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
+import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
 
 set_option autoImplicit false
 noncomputable section
@@ -20,34 +21,41 @@ private theorem abs_mvfderiv_inv_sqrt_le
       Real.sqrt (g.inner x v v)) :
     |mvfderiv I (fun y => (Real.sqrt (f y))⁻¹) x v| ≤
       (C / 2) * Real.sqrt (g.inner x v v) := by
-  have hspos : 0 < Real.sqrt (f x) := Real.sqrt_pos.mpr hpos
-  have hsquare : Real.sqrt (f x) ^ 2 = f x := Real.sq_sqrt hpos.le
-  have hconst : -(1 / (2 * Real.sqrt (f x))) / Real.sqrt (f x) ^ 2 =
-      -(1 / (2 * (f x * Real.sqrt (f x)))) := by
-    rw [hsquare]
-    field_simp
-  have hd : HasDerivAt (fun r : ℝ => (Real.sqrt r)⁻¹)
-      (-(1 / (2 * (f x * Real.sqrt (f x))))) (f x) :=
-    ((Real.hasDerivAt_sqrt hpos.ne').inv hspos.ne').congr_deriv hconst
-  have hmf : HasMFDerivAt I 𝓘(ℝ) (fun y => (Real.sqrt (f y))⁻¹) x
-      (-(1 / (2 * (f x * Real.sqrt (f x)))) •
-        (mfderiv I 𝓘(ℝ) f x : TangentSpace I x →L[ℝ] ℝ)) := by
-    refine (hd.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt).congr_mfderiv ?_
-    ext w
-    change (show ℝ from mfderiv I 𝓘(ℝ) f x w) *
-      (-(1 / (2 * (f x * Real.sqrt (f x))))) =
-        (-(1 / (2 * (f x * Real.sqrt (f x))))) *
-          (show ℝ from mfderiv I 𝓘(ℝ) f x w)
-    exact mul_comm _ _
-  have hval : mvfderiv I (fun y => (Real.sqrt (f y))⁻¹) x v =
-      -(1 / (2 * (f x * Real.sqrt (f x)))) * mvfderiv I f x v :=
-    DFunLike.congr_fun hmf.mfderiv v
-  have hden : 0 < 2 * (f x * Real.sqrt (f x)) := by positivity
-  rw [hval, abs_mul, abs_neg, abs_of_pos (one_div_pos.mpr hden),
-    div_mul_eq_mul_div, one_mul, div_le_iff₀ hden]
-  calc
-    |mvfderiv I f x v| ≤ C * f x * Real.sqrt (f x) * Real.sqrt (g.inner x v v) := hbound
-    _ = C / 2 * Real.sqrt (g.inner x v v) * (2 * (f x * Real.sqrt (f x))) := by ring
+  let y : E := extChartAt I x x
+  let F : E → ℝ := writtenInExtChartAt I 𝓘(ℝ) x f
+  have hyrange : y ∈ range I :=
+    extChartAt_target_subset_range x ((extChartAt I x).map_source (mem_extChartAt_source x))
+  have hFdiff : DifferentiableWithinAt ℝ F (range I) y := by
+    simpa only [F, y] using MDifferentiableAt.differentiableWithinAt_writtenInExtChartAt hf
+  have hFy : F y = f x := by
+    simp only [F, y, writtenInExtChartAt, extChartAt_self_eq, Function.comp_apply,
+      modelWithCornersSelf_coe, Function.id_def]
+    rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
+  have hderiv : fderivWithin ℝ F (range I) y v = mvfderiv I f x v := by
+    rw [mvfderiv, MDifferentiableAt.mfderiv_abuse hf]
+    rfl
+  have hboundScalar : |fderivWithin ℝ F (range I) y v| ≤
+      C * F y * Real.sqrt (F y) * Real.sqrt (g.inner x v v) := by
+    rw [hderiv, hFy]
+    exact hbound
+  have hsqrtdiff : DifferentiableAt ℝ Real.sqrt (f x) :=
+    (Real.contDiffAt_sqrt hpos.ne').differentiableAt one_ne_zero
+  have hOuterDiff : MDifferentiableAt I 𝓘(ℝ) (fun y => (Real.sqrt (f y))⁻¹) x :=
+    (hsqrtdiff.inv (Real.sqrt_pos.mpr hpos).ne').comp_mdifferentiableAt hf
+  have hOuterWritten : writtenInExtChartAt I 𝓘(ℝ) x (fun y => (Real.sqrt (f y))⁻¹) =
+      fun z => (Real.sqrt (F z))⁻¹ := by
+    funext z
+    simp only [writtenInExtChartAt, F, extChartAt_self_eq, Function.comp_apply,
+      modelWithCornersSelf_coe, Function.id_def]
+  have hOuterDeriv : mvfderiv I (fun y => (Real.sqrt (f y))⁻¹) x v =
+      fderivWithin ℝ (fun z => (Real.sqrt (F z))⁻¹) (range I) y v := by
+    rw [mvfderiv, MDifferentiableAt.mfderiv_abuse hOuterDiff, hOuterWritten]
+    rfl
+  have hscalar := DifferentialGeometry.Analysis.Calculus.abs_fderivWithin_inv_sqrt_le
+    (s := range I) (f := F) (x := y) (C := C) hFdiff (by simpa only [hFy] using hpos)
+    (I.uniqueDiffOn y hyrange) v hboundScalar
+  rw [hOuterDeriv]
+  exact hscalar
 
 theorem riemannianEDistOf_ball_subset_superlevel_of_gradient_bound
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10CeilP6JG
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -183,10 +184,10 @@ theorem exists_hctrl_lateHI_final_noJ10_P6JK2
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  have hgoodE := hgood_seq_final_P6JA (haTK := haT) (hsTK := hsT) (hasK := has)
+  have hgoodE := hgood_seq (haTK := haT) (hsTK := hsT) (hasK := has)
     (haTE := haTE) (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood
-  have hwinE := hwinE_of_clock_P6JA hsTE (fun _ => rfl) hrX hclock hRlim
-  have hceilQ := hceilQ_of_firstExit_sep_P6JG
+  have hwinE := hwinE_of_clock hsTE (fun _ => rfl) hrX hclock hRlim
+  have hceilQ := forall_scalar_ceil_of_firstExit_sep
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -195,7 +196,7 @@ theorem exists_hctrl_lateHI_final_noJ10_P6JK2
     htl htK Hs rfl
     TnE aE ts haTE hsTE hasE pTE hsmall hclock seedE a₀X ha₀X hpinX ys R L hR hRlim hL hgoodE
     hwinE hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
+  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -211,7 +212,7 @@ theorem exists_hctrl_lateHI_final_noJ10_P6JK2
       (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by linarith)]
     linarith
-  obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q)
+  obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_no (Cball := Q)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -226,12 +227,12 @@ theorem exists_hctrl_lateHI_final_noJ10_P6JK2
     Real.sqrt_pos.2 hm, fun r hr hrm => ?_⟩
   filter_upwards [hev, hball] with n hn hb
   have hRn0 : 0 < R n := hR n
-  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith_P6M2 hK₀ hRn0 hr hrm
+  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith hK₀ hRn0 hr hrm
   have htr := hn hb
   have hE : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r / Real.sqrt (R n)) :=
     ((Hs n).isParabolicallyRmControlledBall_iff_isTracedRegion (ts n) (ys n) _).2
       (htr.mono (by positivity) h1 (by positivity) h2 (by positivity) h3)
-  exact (K n).isParabolicallyRmControlledBall_final_P6M ((htl n).trans (htK n)) (htl n) (htK n)
+  exact (K n).isParabolicallyRmControlledBall ((htl n).trans (htK n)) (htl n) (htK n)
     (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
 end ObservedHistory

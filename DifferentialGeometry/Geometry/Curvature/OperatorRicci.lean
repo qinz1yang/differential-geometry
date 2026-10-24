@@ -32,7 +32,7 @@ private theorem ricci_eq_sum_rm (g : SmoothRiemannianMetric I M) (x : M)
     _ = ∑ i, metricRm04StandardAt g x (B (e i)) v w (B (e i)) := by
       apply Finset.sum_congr rfl
       intro i _
-      exact (g.symm x _ _).trans (rm04_eq_inner_riem g x (B (e i)) v w (B (e i))).symm
+      exact (g.symm x _ _).trans (eq_inner_riem g x (B (e i)) v w (B (e i))).symm
     _ = _ := e.sum_comp (fun i => metricRm04StandardAt g x (B i) v w (B i))
 
 theorem inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci

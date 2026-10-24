@@ -120,7 +120,7 @@ theorem chart_α_pou_sq_repr_L2_le_wtwokTwoNorm_sq
             (wtwokTwoNorm (I := I) (M := M) g 0 T) ^ 2 := by
   classical
   obtain ⟨K_up, hK_up_nn, hK_up_le⟩ :=
-    chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
+    chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
       (E := E) (I := I) (M := M) g r s α
   refine ⟨K_up, hK_up_nn, ?_⟩
   intro T

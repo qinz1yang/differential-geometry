@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingRescale
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_rescaled_history_extension_pinching_CXSP :
+theorem exists_rescaled_history_extension_pinching :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (K : RetainedCoreHistory.{u}) (c : ℝ) (hc : 0 < c) (pF : CutoffParameters),
         (∀ i, GeometricCutoffRecord K.toHistory i pF) →
@@ -20,8 +21,8 @@ theorem exists_rescaled_history_extension_pinching_CXSP :
         (∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
           -3 / a₀ ≤ metricScalarAt (K.initialMetric 0) x) →
       (∀ (T₀ : ℝ), 1 ≤ T₀ → ∀ i : Fin K.eventCount,
-        Perelman.PhiAlmostNonnegative ((K.rescale_P6N c hc).toHistory.event i).incoming.flow
-          (Ico ((K.rescale_P6N c hc).time i.castSucc) ((K.rescale_P6N c hc).time i.succ) ∩
+        Perelman.PhiAlmostNonnegative ((K.rescale c hc).toHistory.event i).incoming.flow
+          (Ico ((K.rescale c hc).time i.castSucc) ((K.rescale c hc).time i.succ) ∩
             Ici T₀) Phi) ∧
       ∀ {s : ℝ} (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
@@ -37,7 +38,7 @@ theorem exists_rescaled_history_extension_pinching_CXSP :
   intro K c hc pF records a₀ ha₀ hHI
   constructor
   · intro T₀ hT₀ i
-    exact K.toHistory.phiAlmostNonnegative_rescale_P6X2 hphi hc records ha₀ hHI hT₀ i
+    exact K.toHistory.phiAlmostNonnegative_rescale hphi hc records ha₀ hHI hT₀ i
   · intro s G hinit T₀ hT₀
     have hhistory := K.toHistory.fixedHamiltonIveyRegion_and_scalar_lower records ha₀
       (fun x => (hHI x).1) (fun x => (hHI x).2)
@@ -69,7 +70,7 @@ theorem exists_rescaled_history_extension_pinching_CXSP :
       linarith
     · intro t ht x
       rw [OrientedThreeStage.IncomingSlab.rescale_metric,
-        inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M hc]
+        inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc]
       have hlo : K.time (Fin.last K.eventCount) / c ≤ t := ht.1.1
       have hhi : t < s / c := ht.1.2
       rw [div_le_iff₀ hc] at hlo

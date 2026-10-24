@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem horo_hadamard_CPF3 (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a)
+theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a)
     {c : ℝ → Hm.Carrier}
     (hgeo : Riemannian.Geodesic.IsGeodesicOn (I := 𝓡 3) Hm.metric c (Ioo (-a) a))
     (hcont : ContinuousOn c (Icc (-a) a))
@@ -43,6 +43,6 @@ theorem horo_hadamard_CPF3 (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha 
   let : CompleteSpace Hm.Carrier := Hm.complete.complete
   have hEg : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
-  exact geodesic_loop_const_of_nullhomotopic_CPF3 (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
+  exact geodesic_loop_const_of_nullhomotopic (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
 
 end DifferentialGeometry.RicciFlow.LongTime

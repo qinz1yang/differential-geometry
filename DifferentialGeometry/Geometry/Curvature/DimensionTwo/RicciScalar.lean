@@ -127,10 +127,10 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
     rw [hsum, Fin.sum_univ_two]
     congr 1
     · rw [g.symm]
-      exact (DifferentialGeometry.rm04_eq_inner_riem
+      exact (DifferentialGeometry.eq_inner_riem
         (I := I) g x (basis 0) v w (basis 0)).symm
     · rw [g.symm]
-      exact (DifferentialGeometry.rm04_eq_inner_riem
+      exact (DifferentialGeometry.eq_inner_riem
         (I := I) g x (basis 1) v w (basis 1)).symm
   have hRicK : metricRicciAt (I := I) (M := M) g x =
       K • metricTensor0S (I := I) g x := by
@@ -274,10 +274,10 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
     rw [hsum, Fin.sum_univ_two]
     congr 1
     · rw [g.symm]
-      exact (DifferentialGeometry.rm04_eq_inner_riem
+      exact (DifferentialGeometry.eq_inner_riem
         (I := I) g x (basis 0) a b (basis 0)).symm
     · rw [g.symm]
-      exact (DifferentialGeometry.rm04_eq_inner_riem
+      exact (DifferentialGeometry.eq_inner_riem
         (I := I) g x (basis 1) a b (basis 1)).symm
   let K := Rm (basis 1) (basis 0) (basis 0) (basis 1)
   have hK : K = metricScalarAt (I := I) (M := M) g x / 2 := by
@@ -364,7 +364,7 @@ theorem riemannOp_eq_scalar_div_two_of_finrank_eq_two
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro u
   rw [g.symm x (riemannOp (LeviCivita g) x v w z) u,
-    ← DifferentialGeometry.rm04_eq_inner_riem g x v w z u,
+    ← DifferentialGeometry.eq_inner_riem g x v w z u,
     metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two g hn]
   simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
   ring

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,15 +16,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nonempty_pre841Data_of_native_end_K3_C11Q7 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_native_end_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ Λ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
-    (hW : WeightedMinBoundEnd_C11Q3 F δ α N.params.neckRadius C)
-    (hB : SeedRegularBlock_C11Q2 F δ α N.params.neckRadius (weightedMinLengthConst_C11Q2 C) D κ)
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (hW : WeightedMinBoundEnd F δ α N.params.neckRadius C)
+    (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α N.params.neckRadius Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A)
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -84,24 +85,24 @@ theorem nonempty_pre841Data_of_native_end_K3_C11Q7 {P : OrientedThreeStage.{u}} 
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hloc : LocalKappaSupply_P6B F δ α N.params.neckRadius :=
-    (localKappa_of_weightedMinBoundEnd_block_C11Q4 hW hK3 hΛ hB hκ).toP6B
-  have hlate' := localKappaWindow_of_late_P6B (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
+    (localKappa_of_weightedMinBoundEnd_block hW hK3 hΛ hB hκ).toLocalKappaSupply
+  have hlate' := localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   obtain ⟨κ₁, hκ₁, hW₁⟩ := hlate'
-  have hW0 := localKappaWindow_zero_of_window_and_small_C11V hW₁ hsmallScale
-  exact ⟨pre841Data_of_window_C11K (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
+  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
-theorem nonempty_pre841Data_of_native_K3_C11Q7 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_native_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ Λ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
-    (hW : WeightedMinBound_C11Q2 F δ α N.params.neckRadius C)
-    (hB : SeedRegularBlock_C11Q2 F δ α N.params.neckRadius (weightedMinLengthConst_C11Q2 C) D κ)
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (hW : WeightedMinBound F δ α N.params.neckRadius C)
+    (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α N.params.neckRadius Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A)
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -162,13 +163,13 @@ theorem nonempty_pre841Data_of_native_K3_C11Q7 {P : OrientedThreeStage.{u}} {g :
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) :=
-  nonempty_pre841Data_of_native_end_K3_C11Q7 N hW.toEnd hB hκ hK3 hΛ hacc hA hκ' hsmallScale ind t p
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) :=
+  nonempty_pre841Data_of_native_end_and_barrier N hW.toEnd hB hκ hK3 hΛ hacc hA hκ' hsmallScale ind t p
     r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-theorem nonempty_pre841Data_of_native_nodes_K3_C11Q7 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_nodes_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (Cderiv : ℝ≥0)
     (hnode : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -179,7 +180,7 @@ theorem nonempty_pre841Data_of_native_nodes_K3_C11Q7 {P : OrientedThreeStage.{u}
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r (max A 1)
+          EventNodeData P g Cderiv H N.params (N.records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho)
     (hure : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -190,11 +191,11 @@ theorem nonempty_pre841Data_of_native_nodes_K3_C11Q7 {P : OrientedThreeStage.{u}
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r A a
+          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α N.params.neckRadius Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A ≤ Λ A)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) A ≤ Λ A)
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -255,17 +256,17 @@ theorem nonempty_pre841Data_of_native_nodes_K3_C11Q7 {P : OrientedThreeStage.{u}
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) :=
-  nonempty_pre841Data_of_native_end_K3_C11Q7 N
-    (weightedMinBoundEnd_of_nodeData_C11Q4 N.params N.records Cderiv hnode)
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) :=
+  nonempty_pre841Data_of_native_end_and_barrier N
+    (weightedMinBoundEnd_of_nodeData N.params N.records Cderiv hnode)
     (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
-    (fun A _ => ureBlockKappa_pos_C11Q3 A) hK3 hΛ hacc hA hκ' hsmallScale ind t p r hlate htime
+    (fun A _ => ureBlockKappa_pos A) hK3 hΛ hacc hA hκ' hsmallScale ind t p r hlate htime
       hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
-theorem nonempty_pre841Data_of_native_nodesScaled_K3_C11Q7 {P : OrientedThreeStage.{u}}
+theorem nonempty_pre841Data_of_nodesScaled_and_barrier {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (Cderiv : ℝ≥0)
     (hnode : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -277,7 +278,7 @@ theorem nonempty_pre841Data_of_native_nodesScaled_K3_C11Q7 {P : OrientedThreeSta
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r (max A 1)
+          EventNodeData P g Cderiv H N.params (N.records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho)
     (hure : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -288,11 +289,11 @@ theorem nonempty_pre841Data_of_native_nodesScaled_K3_C11Q7 {P : OrientedThreeSta
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r A a
+          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α N.params.neckRadius Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A ≤ Λ A)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) A ≤ Λ A)
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -353,24 +354,24 @@ theorem nonempty_pre841Data_of_native_nodesScaled_K3_C11Q7 {P : OrientedThreeSta
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hK4 := boundedReducedLengthScaled_of_end_C11Q4
-    (weightedMinBoundEndScaled_of_nodeData_C11Q4 N.params N.records Cderiv hnode) hK3 hΛ
-  have hK5 := seedReducedVolumeScaled_of_block_C11Q4 (fun A _ => ureBlockKappa_pos_C11Q3 A) hK4
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hK4 := boundedReducedLengthScaled_of_end
+    (weightedMinBoundEndScaled_of_nodeData N.params N.records Cderiv hnode) hK3 hΛ
+  have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
     (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
-  have hloc : LocalKappaSupply_P6B F δ α N.params.neckRadius :=
-    localKappaP6B_of_reducedVolumeScaled_C11Q4 hK5
-  have hlate' := localKappaWindow_of_late_P6B (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
+  have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
+    localKappaP6B_of_reducedVolumeScaled hK5
+  have hlate' := localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   obtain ⟨κ₁, hκ₁, hW₁⟩ := hlate'
-  have hW0 := localKappaWindow_zero_of_window_and_small_C11V hW₁ hsmallScale
-  exact ⟨pre841Data_of_window_C11K (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
+  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
-theorem exists_pre841Data_of_retention_K3_C11Q7 (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_pre841Data_of_retention_and_barrier (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)),
-      SurgeryActionBarrier_C11Q F N.params.delta (diagonalAccuracy_C11S N.params.delta)
-        N.params.neckRadius (weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1))) ∧
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)),
+      SurgeryActionBarrier F N.params.delta (diagonalAccuracy N.params.delta)
+        N.params.neckRadius (weightedMinLevel (fun A => cutoffBarrierConst (max A 1))) ∧
       ∀ {A κ' : ℝ}, 0 < A → 0 < κ' →
       (∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -432,16 +433,16 @@ theorem exists_pre841Data_of_retention_K3_C11Q7 (P : OrientedThreeStage.{u}) (g 
             (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hdata := exists_blockData_C11Q6 P g
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hdata := exists_blockData P g
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU⟩ := hdata
-  have hnodes := nodes_of_retention_C11Q6 N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
+  have hnodes := nodes_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
   obtain ⟨hK3, hnode, hure⟩ := hnodes
   refine ⟨F, N, hK3, ?_⟩
   intro A κ' hA hκ' hsmallScale ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
-  exact nonempty_pre841Data_of_native_nodesScaled_K3_C11Q7 N N.Ctime hnode hure hK3
-    (fun _ _ => le_rfl) (largerBallAccuracySupply_diagonal_C11S N.params N.delta_antitone) hA hκ'
+  exact nonempty_pre841Data_of_nodesScaled_and_barrier N N.Ctime hnode hure hK3
+    (fun _ _ => le_rfl) (largerBallAccuracySupply_diagonal N.params N.delta_antitone) hA hκ'
       hsmallScale ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii
       hwin hdist
 

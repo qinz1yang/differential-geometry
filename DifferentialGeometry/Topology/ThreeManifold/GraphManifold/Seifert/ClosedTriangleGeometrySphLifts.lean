@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -39,9 +40,6 @@ theorem rotTwo_eq_of_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : �
   rw [CompactShape.rotTwo, disc_of_sph hσ]
   ring
 
-theorem conj_vertexTwo_sph (σ : CompactShape) : conj σ.vertexTwo = σ.vertexTwo := by
-  rw [CompactShape.vertexTwo, conj_ofReal]
-
 theorem discV_conj_of_real {v : ℂ} (hv : conj v = v) (z : ℂ) :
     discV v (conj z) = conj (discV v z) := by
   unfold discV
@@ -54,7 +52,7 @@ theorem rotTwo_conj_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : �
   have e : exp (2 * (σ.θ₂ : ℂ) * I) * exp (-((σ.θ₂ : ℂ) * I)) = exp ((σ.θ₂ : ℂ) * I) := by
     rw [← exp_add]
     ring_nf
-  rw [rotTwo_eq_of_sph hσ, rotTwo_eq_of_sph hσ, discV_conj_of_real (conj_vertexTwo_sph σ),
+  rw [rotTwo_eq_of_sph hσ, rotTwo_eq_of_sph hσ, discV_conj_of_real (CompactShape.conj_vertexTwo_sph σ),
     map_mul, map_neg, hc]
   linear_combination (conj (discV σ.vertexTwo z)) * e
 
@@ -339,7 +337,7 @@ theorem tubeTwo_eq_sphTube (x : ModelCoordinates) :
 
 theorem psi_vertexTwo_conj {z : ℂ} (hz : 1 + conj K.σ.vertexTwo * z ∈ slitPlane) :
     psiS K.σ.vertexTwo (conj z) = -psiS K.σ.vertexTwo z :=
-  psiS_conj_of_real (conj_vertexTwo_sph K.σ) hz
+  psiS_conj_of_real (CompactShape.conj_vertexTwo_sph K.σ) hz
 
 theorem psi_vertexOne_refl_one {z : ℂ} (hz : 1 + conj K.σ.vertexOne * z ∈ slitPlane) :
     psiS K.σ.vertexOne (K.σ.refl 1 z) = -psiS K.σ.vertexOne z :=

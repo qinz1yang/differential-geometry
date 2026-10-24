@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestJointPrefixP6HP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,19 +22,19 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem seedVol_of_orig_P6F4 (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc : 0 < r ^ 2)
+theorem seedVol_of_orig (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc : 0 < r ^ 2)
     {v : Icc (0 : ℝ) H.toHistory.horizon} {p : (H.toHistory.stageAt v).Carrier} {A : ℝ}
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p r) :
     ENNReal.ofReal (A⁻¹ * 1 ^ 3) ≤
       riemannianVolumeMeasure ThreeModel
-        ((H.rescale_P6N (r ^ 2) hc).toHistory.stageAt (H.rescaleTime_P6X hc v)).Carrier
-        ((H.rescale_P6N (r ^ 2) hc).toHistory.stageMetric
-          ((H.rescale_P6N (r ^ 2) hc).toHistory.activeStage (H.rescaleTime_P6X hc v))
-          (H.rescaleTime_P6X hc v))
-        (riemannianBallOf ((H.rescale_P6N (r ^ 2) hc).toHistory.stageMetric
-          ((H.rescale_P6N (r ^ 2) hc).toHistory.activeStage (H.rescaleTime_P6X hc v))
-          (H.rescaleTime_P6X hc v)) (H.castRescale_P6X hc v p) 1) := by
+        ((H.rescale (r ^ 2) hc).toHistory.stageAt (H.rescaleTime hc v)).Carrier
+        ((H.rescale (r ^ 2) hc).toHistory.stageMetric
+          ((H.rescale (r ^ 2) hc).toHistory.activeStage (H.rescaleTime hc v))
+          (H.rescaleTime hc v))
+        (riemannianBallOf ((H.rescale (r ^ 2) hc).toHistory.stageMetric
+          ((H.rescale (r ^ 2) hc).toHistory.activeStage (H.rescaleTime hc v))
+          (H.rescaleTime hc v)) (H.castRescale hc v p) 1) := by
   have hs : r / Real.sqrt (r ^ 2) = 1 := by
     rw [Real.sqrt_sq hr.le, div_self hr.ne']
   have h := (H.le_ballVolume_castRescale_iff_CXSP hc (v := v) (p := p) (κ := A⁻¹) (r := r)).2 hvol
@@ -56,13 +57,13 @@ private theorem scaled_seedTime_lower_P6F4 {c t a s n : ℝ} (hc : 0 < c)
     _ ≤ (2 * (c * s)) / 2 := div_le_div_of_nonneg_right hscaled (by norm_num)
     _ = c * s := by ring
 
-theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -72,7 +73,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -107,7 +108,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) (Kh k).horizon) (z : ((Kh k).stageAt t).Carrier),
             (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed k ≤ t) (hvt : t ≤ Tn k),
             riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -120,7 +121,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
     (hfootE : ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -160,11 +161,11 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk))
     (htransE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -199,7 +200,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
@@ -217,11 +218,11 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
           ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
       let c : ℕ → ℝ := fun k => r k ^ 2
       let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-      let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+      let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
       let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-      let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+      let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
       let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-        (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+        (Ho k).castRescale (hc k) (Tno k) (pTo k)
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
         (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
         (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -251,7 +252,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
         Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
         Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-        (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+        (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
         (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -265,7 +266,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         (σ k : ℝ) < (Kh k).time j.succ) →
         (∀ k : ℕ, (k : ℝ) + 1 < R k) →
       False)
-    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply_C11S F q.neckRadius η₁ C1₁ C2₁)
+    (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius η₁ C1₁ C2₁)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hT₀m : Monotone T₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
     let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -278,11 +279,11 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ 2
     let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
     let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+    let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-      (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+      (Ho k).castRescale (hc k) (Tno k) (pTo k)
     ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -312,7 +313,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
       (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
       Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
       Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-      (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+      (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
       (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -326,7 +327,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hS
-  have hvolK := fun k => seedVol_of_orig_P6F4 (Ho k) (hr k) (hc k) (hvolo k)
+  have hvolK := fun k => seedVol_of_orig (Ho k) (hr k) (hc k) (hvolo k)
   choose i hi using hS
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
@@ -344,7 +345,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
     rw [hi k]
     exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
-  refine false_of_rerun_jointPrefix_P6HP
+  refine false_of_rerun_jointPrefix
     (fun H s => ∃ j : Fin H.eventCount, H.time j.castSucc < (s : ℝ) ∧ (s : ℝ) < H.time j.succ)
     hrerunE8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
     h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
@@ -362,7 +363,7 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   intro hak _
   choose pp Rc hW using hW
   rw [hRdef k] at hE ⊢
-  exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
+  exact Rc.left_localized_bad_at_of_stage_crossing hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
     (hi k) hak hE hF hT (hsel k)
 
 end ObservedHistory

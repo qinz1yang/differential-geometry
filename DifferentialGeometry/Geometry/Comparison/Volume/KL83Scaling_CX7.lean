@@ -18,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-theorem noncollapse_rescale_CX7 (hdim : Module.finrank ℝ E = 3)
+theorem noncollapse_rescale (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (p : M) {w ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 2 * ρ ≤ 1)

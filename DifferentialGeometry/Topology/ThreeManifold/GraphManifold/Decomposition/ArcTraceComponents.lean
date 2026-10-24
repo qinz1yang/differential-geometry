@@ -1,5 +1,8 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceManifold
+import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 
 set_option autoImplicit false
 
@@ -15,17 +18,17 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W) (i : Fin R.definingCount)
 
-def CircleRegion.traceComponentVal_GARC (x : R.traceSet_GARC i) :
+def CircleRegion.traceComponentVal (x : R.traceSet i) :
     componentOpens x → R.Base :=
   fun y => y.1.1
 
-theorem CircleRegion.trace_component_val_isSmoothEmbedding_GARC (x : R.traceSet_GARC i) :
-    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x) :=
-  (R.trace_val_isSmoothEmbedding_GARC i).comp_of_smoothBoundary
+theorem CircleRegion.trace_component_val_isSmoothEmbedding (x : R.traceSet i) :
+    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal i x) :=
+  (R.trace_val_isSmoothEmbedding i).comp_of_smoothBoundary
     (IsSmoothEmbedding.of_opens (componentOpens x))
 
-theorem CircleRegion.range_traceComponentVal_GARC (x : R.traceSet_GARC i) :
-    range (R.traceComponentVal_GARC i x) = Subtype.val '' connectedComponent x := by
+theorem CircleRegion.range_traceComponentVal (x : R.traceSet i) :
+    range (R.traceComponentVal i x) = Subtype.val '' connectedComponent x := by
   ext c
   constructor
   · rintro ⟨y, rfl⟩
@@ -43,23 +46,23 @@ theorem icc_isBoundaryPoint_iff_GARC {t : Icc (0 : ℝ) 1} :
   have h1 : (⊤ : Icc (0 : ℝ) 1) = iccEnd true := rfl
   simp [h0, h1]
 
-theorem CircleRegion.traceBd_arc_iff_GARC (x : R.traceSet_GARC i)
+theorem CircleRegion.traceBd_arc_iff_GARC (x : R.traceSet i)
     (e : componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) {t : Icc (0 : ℝ) 1} :
-    R.traceBd_GARC i (R.traceComponentVal_GARC i x (e.symm t)) ↔
+    R.traceBd i (R.traceComponentVal i x (e.symm t)) ↔
       (t = iccEnd false ∨ t = iccEnd true) := by
   rw [← icc_isBoundaryPoint_iff_GARC]
-  change R.traceBd_GARC i (e.symm t).1.1 ↔ _
-  rw [← CircleRegion.trace_isBoundaryPoint_iff_GARC,
+  change R.traceBd i (e.symm t).1.1 ↔ _
+  rw [← GraphManifold.CircleRegion.trace_isBoundaryPoint_iff,
     ← ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val]
   have hb := congrArg (t ∈ ·) (e.symm.preimage_boundary (by simp))
   simp only [eq_iff_iff] at hb
   exact hb
 
-theorem CircleRegion.not_traceBd_loop_GARC (x : R.traceSet_GARC i)
+theorem CircleRegion.not_traceBd_loop (x : R.traceSet i)
     (e : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) (z : Circle) :
-    ¬ R.traceBd_GARC i (R.traceComponentVal_GARC i x (e z)) := by
-  change ¬ R.traceBd_GARC i (e z).1.1
-  rw [← CircleRegion.trace_isBoundaryPoint_iff_GARC,
+    ¬ R.traceBd i (R.traceComponentVal i x (e z)) := by
+  change ¬ R.traceBd i (e z).1.1
+  rw [← GraphManifold.CircleRegion.trace_isBoundaryPoint_iff,
     ← ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val]
   intro hz
   have hb := congrArg (z ∈ ·) (e.preimage_boundary (by simp))
@@ -68,18 +71,18 @@ theorem CircleRegion.not_traceBd_loop_GARC (x : R.traceSet_GARC i)
   rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hz'
   exact hz'
 
-theorem CircleRegion.arc_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
+theorem CircleRegion.arc_isSmoothEmbedding (x : R.traceSet i)
     (e : componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) :
-    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x ∘ e.symm) :=
-  (R.trace_component_val_isSmoothEmbedding_GARC i x).comp_diffeomorph e.symm
+    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (R.traceComponentVal i x ∘ e.symm) :=
+  (R.trace_component_val_isSmoothEmbedding i x).comp_diffeomorph e.symm
 
-theorem CircleRegion.loop_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
+theorem CircleRegion.loop_isSmoothEmbedding (x : R.traceSet i)
     (e : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) :
-    IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (R.traceComponentVal_GARC i x ∘ e) := by
-  have hg := R.trace_component_val_isSmoothEmbedding_GARC i x
+    IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (R.traceComponentVal i x ∘ e) := by
+  have hg := R.trace_component_val_isSmoothEmbedding i x
   refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp)
     (hg.contMDiff.comp e.contMDiff) fun z => ?_, hg.isEmbedding.comp e.toHomeomorph.isEmbedding⟩
-  have hgd : MDifferentiableAt (𝓡∂ 1) (𝓡 2) (R.traceComponentVal_GARC i x) (e z) :=
+  have hgd : MDifferentiableAt (𝓡∂ 1) (𝓡 2) (R.traceComponentVal i x) (e z) :=
     (hg.contMDiff (e z)).mdifferentiableAt (by simp)
   have hed : MDifferentiableAt (𝓡 1) (𝓡∂ 1) e z :=
     (e.contMDiff z).mdifferentiableAt (by simp)
@@ -88,90 +91,89 @@ theorem CircleRegion.loop_isSmoothEmbedding_GARC (x : R.traceSet_GARC i)
   rw [← e.mfderivToContinuousLinearEquiv_coe (by simp)]
   exact (e.mfderivToContinuousLinearEquiv (by simp) z).injective
 
-theorem CircleRegion.disjoint_component_image_GARC {x y : R.traceSet_GARC i}
-    (h : (ConnectedComponents.mk x : ConnectedComponents (R.traceSet_GARC i)) ≠
+theorem CircleRegion.disjoint_component_image {x y : R.traceSet i}
+    (h : (ConnectedComponents.mk x : ConnectedComponents (R.traceSet i)) ≠
       ConnectedComponents.mk y) :
     Disjoint (Subtype.val '' connectedComponent x) (Subtype.val '' connectedComponent y) := by
   rw [disjoint_image_iff Subtype.val_injective]
   refine connectedComponent_disjoint fun hc => h ?_
   exact ConnectedComponents.coe_eq_coe.mpr hc
 
-theorem CircleRegion.exists_trace_arcs_loops_GARC :
+theorem CircleRegion.exists_trace_arcs_loops :
     ∃ (na nl : ℕ) (arc : Fin na → Icc (0 : ℝ) 1 → R.Base) (loop : Fin nl → Circle → R.Base),
       (∀ a, IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (arc a)) ∧
       (∀ a, IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (loop a)) ∧
       (Pairwise fun a a' => Disjoint (range (arc a)) (range (arc a'))) ∧
       (Pairwise fun a a' => Disjoint (range (loop a)) (range (loop a'))) ∧
       (∀ a a', Disjoint (range (arc a)) (range (loop a'))) ∧
-      (⋃ a, range (arc a)) ∪ (⋃ a, range (loop a)) = R.traceSet_GARC i ∧
-      (∀ a t, R.traceBd_GARC i (arc a t) ↔ (t = iccEnd false ∨ t = iccEnd true)) ∧
-      ∀ a z, ¬ R.traceBd_GARC i (loop a z) := by
+      (⋃ a, range (arc a)) ∪ (⋃ a, range (loop a)) = R.traceSet i ∧
+      (∀ a t, R.traceBd i (arc a t) ↔ (t = iccEnd false ∨ t = iccEnd true)) ∧
+      ∀ a z, ¬ R.traceBd i (loop a z) := by
   classical
-  obtain ⟨hfin, hclass⟩ := finite_connectedComponents_and_Icc_or_circle (M := R.traceSet_GARC i)
-  let rep : ConnectedComponents (R.traceSet_GARC i) → R.traceSet_GARC i := fun κ => κ.out
-  have hrep : ∀ κ, ConnectedComponents.mk (rep κ) = κ := fun κ => Quotient.out_eq κ
-  let IsArc : ConnectedComponents (R.traceSet_GARC i) → Prop := fun κ =>
-    Nonempty (componentOpens (rep κ) ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1)
-  let Ka := {κ // IsArc κ}
-  let Kl := {κ // ¬ IsArc κ}
-  have eKl : ∀ κ : Kl, Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens (rep κ.1)) :=
-    fun κ => (hclass (rep κ.1)).resolve_left κ.2
-  let fa := Finite.equivFin Ka
-  let fl := Finite.equivFin Kl
-  let ea : ∀ a, componentOpens (rep (fa.symm a).1) ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1 :=
-    fun a => (fa.symm a).2.some
-  let el : ∀ a, Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens (rep (fl.symm a).1) :=
-    fun a => (eKl (fl.symm a)).some
-  let arc : Fin (Nat.card Ka) → Icc (0 : ℝ) 1 → R.Base := fun a =>
-    R.traceComponentVal_GARC i (rep (fa.symm a).1) ∘ (ea a).symm
-  let loop : Fin (Nat.card Kl) → Circle → R.Base := fun a =>
-    R.traceComponentVal_GARC i (rep (fl.symm a).1) ∘ el a
-  have harc : ∀ a, range (arc a) = Subtype.val '' connectedComponent (rep (fa.symm a).1) :=
-    fun a => ((ea a).symm.surjective.range_comp _).trans (R.range_traceComponentVal_GARC i _)
-  have hloop : ∀ a, range (loop a) = Subtype.val '' connectedComponent (rep (fl.symm a).1) :=
-    fun a => ((el a).surjective.range_comp _).trans (R.range_traceComponentVal_GARC i _)
-  have hdisj : ∀ κ κ' : ConnectedComponents (R.traceSet_GARC i), κ ≠ κ' →
-      Disjoint (Subtype.val '' connectedComponent (rep κ))
-        (Subtype.val '' connectedComponent (rep κ')) := fun κ κ' h =>
-    R.disjoint_component_image_GARC i (by rw [hrep, hrep]; exact h)
-  refine ⟨Nat.card Ka, Nat.card Kl, arc, loop, fun a => R.arc_isSmoothEmbedding_GARC i _ (ea a),
-    fun a => R.loop_isSmoothEmbedding_GARC i _ (el a), ?_, ?_, ?_, ?_,
-    fun a _ => R.traceBd_arc_iff_GARC i _ (ea a), fun a z => R.not_traceBd_loop_GARC i _ (el a) z⟩
-  · intro a a' h
-    rw [harc, harc]
-    refine hdisj _ _ fun hκ => h (fa.symm.injective (Subtype.ext hκ))
-  · intro a a' h
-    rw [hloop, hloop]
-    refine hdisj _ _ fun hκ => h (fl.symm.injective (Subtype.ext hκ))
-  · intro a a'
-    rw [harc, hloop]
-    refine hdisj _ _ fun hκ => (fl.symm a').2 ?_
-    rw [← hκ]
-    exact (fa.symm a).2
-  · apply Subset.antisymm
-    · refine union_subset (iUnion_subset fun a => ?_) (iUnion_subset fun a => ?_)
-      · rw [harc]
-        rintro _ ⟨y, -, rfl⟩
-        exact y.2
-      · rw [hloop]
-        rintro _ ⟨y, -, rfl⟩
-        exact y.2
-    · intro c hc
-      let y : R.traceSet_GARC i := ⟨c, hc⟩
-      let κ : ConnectedComponents (R.traceSet_GARC i) := ConnectedComponents.mk y
-      have hy : y ∈ connectedComponent (rep κ) := by
-        have : connectedComponent (rep κ) = connectedComponent y :=
-          ConnectedComponents.coe_eq_coe.mp (hrep κ)
-        rw [this]
-        exact mem_connectedComponent
-      by_cases hk : IsArc κ
+  obtain ⟨na, nl, _, arc, loop, _, harcEmb, harcRange, hloopEmb, hloopRange,
+    hdisjA, hdisjL, hdisjAL, hcover, harcBd, hloopBd, _⟩ :=
+    DifferentialGeometry.Topology.Manifold.OneManifold.exists_arcs_loops_of_compact_oneManifold
+      (X := R.traceSet i)
+  let a : Fin na → Icc (0 : ℝ) 1 → R.Base := fun k t => (arc k t : R.Base)
+  let c : Fin nl → Circle → R.Base := fun k z => (loop k z : R.Base)
+  have haEmb : ∀ k, IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (a k) := fun k =>
+    IsSmoothEmbedding.comp_of_smoothBoundary (R.trace_val_isSmoothEmbedding (i := i))
+      (harcEmb k)
+  have hcEmb : ∀ k, IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (c k) := fun k =>
+    IsSmoothEmbedding.comp (I := 𝓡 1) (J := 𝓡∂ 1) (J' := 𝓡 2) (n := ∞)
+      (R.trace_val_isSmoothEmbedding (i := i)) (hloopEmb k) (by simp)
+  have hdisjA' : Pairwise fun k k' => Disjoint (range (a k)) (range (a k')) := by
+    intro k k' h
+    rw [show range (a k) = Subtype.val '' range (arc k) from Set.range_comp _ _,
+      show range (a k') = Subtype.val '' range (arc k') from Set.range_comp _ _]
+    exact (disjoint_image_iff Subtype.val_injective).mpr (hdisjA h)
+  have hdisjL' : Pairwise fun k k' => Disjoint (range (c k)) (range (c k')) := by
+    intro k k' h
+    rw [show range (c k) = Subtype.val '' range (loop k) from Set.range_comp _ _,
+      show range (c k') = Subtype.val '' range (loop k') from Set.range_comp _ _]
+    exact (disjoint_image_iff Subtype.val_injective).mpr (hdisjL h)
+  have hdisjAL' : ∀ k k', Disjoint (range (a k)) (range (c k')) := by
+    intro k k'
+    rw [show range (a k) = Subtype.val '' range (arc k) from Set.range_comp _ _,
+      show range (c k') = Subtype.val '' range (loop k') from Set.range_comp _ _]
+    exact (disjoint_image_iff Subtype.val_injective).mpr (hdisjAL k k')
+  have hcover' : (⋃ k, range (a k)) ∪ (⋃ k, range (c k)) = R.traceSet i := by
+    ext x
+    constructor
+    · rintro (hx | hx)
+      · obtain ⟨k, t, rfl⟩ := mem_iUnion.mp hx
+        exact (arc k t).2
+      · obtain ⟨k, z, rfl⟩ := mem_iUnion.mp hx
+        exact (loop k z).2
+    · intro hx
+      have hx' : (⟨x, hx⟩ : R.traceSet i) ∈
+          (⋃ k, range (arc k)) ∪ (⋃ k, range (loop k)) := by
+        rw [hcover]
+        trivial
+      rcases hx' with hx' | hx'
       · left
-        refine mem_iUnion.mpr ⟨fa ⟨κ, hk⟩, ?_⟩
-        rw [harc, Equiv.symm_apply_apply]
-        exact ⟨y, hy, rfl⟩
+        obtain ⟨k, t, ht⟩ := mem_iUnion.mp hx'
+        exact mem_iUnion.mpr ⟨k, ⟨t, congrArg Subtype.val ht⟩⟩
       · right
-        refine mem_iUnion.mpr ⟨fl ⟨κ, hk⟩, ?_⟩
-        rw [hloop, Equiv.symm_apply_apply]
-        exact ⟨y, hy, rfl⟩
+        obtain ⟨k, z, hz⟩ := mem_iUnion.mp hx'
+        exact mem_iUnion.mpr ⟨k, ⟨z, congrArg Subtype.val hz⟩⟩
+  have harcBd' : ∀ k t, R.traceBd i (a k t) ↔
+      (t = iccEnd false ∨ t = iccEnd true) := by
+    intro k t
+    change R.traceBd i ((arc k t : R.traceSet i) : R.Base) ↔ _
+    rw [← GraphManifold.CircleRegion.trace_isBoundaryPoint_iff (x := arc k t)]
+    have hb := harcBd k t
+    constructor
+    · intro h
+      rcases hb.mp h with hbot | htop
+      · exact Or.inl (hbot.trans (by apply Subtype.ext; simp [iccEnd]))
+      · exact Or.inr (htop.trans (by apply Subtype.ext; simp [iccEnd]))
+    · rintro (h | h)
+      · exact hb.mpr (Or.inl (h.trans (by apply Subtype.ext; simp [iccEnd])))
+      · exact hb.mpr (Or.inr (h.trans (by apply Subtype.ext; simp [iccEnd])))
+  have hloopBd' : ∀ k z, ¬ R.traceBd i (c k z) := by
+    intro k z h
+    exact hloopBd k z ((GraphManifold.CircleRegion.trace_isBoundaryPoint_iff (x := loop k z)).mpr h)
+  exact ⟨na, nl, a, c, haEmb, hcEmb, hdisjA', hdisjL', hdisjAL', hcover', harcBd', hloopBd'⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

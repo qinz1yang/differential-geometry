@@ -16,31 +16,31 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_removal_step_of_inner_first_motion
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦')
     (I : Set (Fin (cnt e₀))) (hcard : Nat.card I < cnt e₀)
     (φ : M₂ ≃ₜ M₂) {K : Set M₂} (hK : IsCompact K) (hKT : K ⊆ interior (Tp e₀))
     (hfix : EqOn φ id Kᶜ) (hφ : IsPLOn 3 3 φ (interior (G (ends e₀).1 '' Cc (ends e₀).1)))
     (hkeep : ∀ j : I, Disjoint K (Pg e₀ j.1.val))
     (hcancel : φ '' (G (ends e₀).1 '' CpBd (ends e₀).1) ∩ G (ends e₀).2 '' CpBd (ends e₀).2 =
       ⋃ j : I, Pg e₀ j.1.val) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt' Pg' G' ∧ cnt' e₀ < cnt e₀ ∧
         (∀ e, e ≠ e₀ → cnt' e = cnt e) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) ∧
@@ -75,7 +75,7 @@ theorem section34_removal_step_of_inner_first_motion
     hdis, hcross, -⟩ := id hpack
   have hGa : G' a = φ ∘ G a := section34VertexModification_self G a φ
   have hGb : G' b = G b := section34VertexModification_of_ne G a φ (hends e₀).1.symm
-  have hGother {w : Section34VertexIndex 𝒦 𝒦'} (hw : w ≠ a) : G' w = G w :=
+  have hGother {w : VertexIndex 𝒦 𝒦'} (hw : w ≠ a) : G' w = G w :=
     section34VertexModification_of_ne G a φ hw
   have hSpCc : Sp e₀ ⊆ G a '' Cc a := by
     rw [(htube e₀).1]

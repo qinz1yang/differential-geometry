@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+import DifferentialGeometry.Geometry.Measure.VolumeComparison
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem edist_le_two_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem edist_le_two (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
@@ -31,7 +32,7 @@ theorem edist_le_two_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     {y : H.Carrier} (hy : y ∈ riemannianBallOf H.metric H.basepoint ρ) :
     riemannianEDistOf gb (f H.basepoint) (f y) ≤
       ENNReal.ofReal 2 * riemannianEDistOf H.metric H.basepoint y := by
-  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_lower_S90 H gb f U hf hinj (δ := 3 / 4)
+  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_lower H gb f U hf hinj (δ := 3 / 4)
     (by norm_num) (fun p hp w => by
       have := hlow p hp w
       norm_num
@@ -69,7 +70,7 @@ theorem edist_le_two_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   rw [hΦ] at key
   exact key
 
-theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem volume_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [SigmaCompactSpace N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
@@ -118,16 +119,18 @@ theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     nlinarith
   have hinj' : Function.Injective (fun x : U => f x) := fun x y hxy =>
     Subtype.ext (hinj x.2 y.2 hxy)
-  let gp := DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph gb
-    (fun x : U => f x) hf' hinj'
-  have hmetric : ∀ (x : U) (v w : TangentSpace (𝓡 3) x), gp.inner x v w =
-      gb.inner (f x) (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v)
-        (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x w) :=
-    DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph_inner gb
-      (fun x : U => f x) hf' hinj'
   have hSopen : IsOpen ((Subtype.val : U → _) ⁻¹' S) := hS.preimage continuous_subtype_val
-  have h1 := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    gp gb (fun x : U => f x) hf' hinj' hmetric hSopen.measurableSet
+  have hcomp' : ∀ x ∈ (Subtype.val ⁻¹' S : Set U), ∀ v : TangentSpace (𝓡 3) x,
+      (1 / 4 : ℝ) * (H.metric.restrictOpen U).inner x v v ≤
+        gb.inner (f x) (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v)
+          (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v) := by
+    intro x hx v
+    rw [hfx]
+    change (1 / 4 : ℝ) * H.metric.inner x.val v v ≤ _
+    exact hlow x.val x.2 v
+  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_image_of_metric_lower
+    (g := H.metric.restrictOpen U) (h := gb) (f := fun x : U => f x) hf' hinj'
+    hSopen.measurableSet (c := 1 / 4) (by norm_num) hcomp'
   have himg : (fun x : U => f x) '' (Subtype.val ⁻¹' S) = f '' S := by
     ext z
     constructor
@@ -135,36 +138,17 @@ theorem volume_lower_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       exact ⟨x.val, hx, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hSU hx⟩, hx, rfl⟩
-  rw [← himg, ← h1]
   have hS2 := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
     H.metric U hS.measurableSet hSU
-  have hcmp : ∀ x ∈ (Subtype.val ⁻¹' S : Set U), ∀ v : TangentSpace (𝓡 3) x,
-      (H.metric.restrictOpen U).inner x v v ≤ (4 : ℝ) * gp.inner x v v := by
-    intro x hx v
-    rw [hmetric, hfx]
-    have hlo := hlow x.val x.2 v
-    change H.metric.inner x.val v v ≤ _
-    nlinarith
-  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
-    (H.metric.restrictOpen U) hSopen.measurableSet (by norm_num : (0 : ℝ) < 4) hcmp
-  rw [hS2] at hle
-  have hc : ENNReal.ofReal (1 / 8) * ENNReal.ofReal (Real.sqrt ((4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by
-    rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_one]
-    refine ENNReal.ofReal_le_ofReal ?_
-    have : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-    rw [this]
-    have hs : Real.sqrt ((4 : ℝ) ^ 3) ≤ 8 := by
-      rw [Real.sqrt_le_iff]
-      refine ⟨by norm_num, ?_⟩
-      norm_num
-    nlinarith [Real.sqrt_nonneg ((4 : ℝ) ^ 3)]
-  calc ENNReal.ofReal (1 / 8) * _ ≤ ENNReal.ofReal (1 / 8) * (ENNReal.ofReal (Real.sqrt ((4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))
-          * _) := mul_le_mul' le_rfl hle
-    _ = (ENNReal.ofReal (1 / 8) * ENNReal.ofReal (Real.sqrt ((4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))) * _ := by rw [mul_assoc]
-    _ ≤ 1 * _ := mul_le_mul' hc le_rfl
-    _ = _ := one_mul _
+  rw [himg, hS2] at hle
+  have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  have hsqrt : Real.sqrt ((1 / 4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) = 1 / 8 := by
+    rw [hrank]
+    rw [show (1 / 4 : ℝ) ^ 3 = (1 / 8) ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  simpa only [hsqrt] using hle
 
-theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem seed_geom (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T3Space N] [SigmaCompactSpace N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
@@ -185,6 +169,10 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         f y ∈ riemannianBallOf gb (f H.basepoint) (4 * R) := by
   have hR : 0 < R := by linarith
   have hR2 : (0 : ℝ) < 2 * R := by linarith
+  have : T2Space H.Carrier := inferInstance
+  have : LocallyCompactSpace H.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) H.Carrier
+  have : RegularSpace H.Carrier := inferInstance
   have hclo : riemannianClosedBallOf H.metric H.basepoint R ⊆ riemannianBallOf H.metric H.basepoint (2 * R) :=
     fun z hz => lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff hR2).mpr (by linarith))
   have hlow' : ∀ p ∈ (U : Set H.Carrier), ∀ w : TangentSpace (𝓡 3) p,
@@ -195,24 +183,26 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     norm_num
     linarith
   refine ⟨?_, ?_, ?_⟩
-  ·
-    have hq : H.basepoint ∈ riemannianBallOf H.metric H.basepoint (R / 2) := by
+  · have hq : H.basepoint ∈ riemannianBallOf H.metric H.basepoint (R / 2) := by
       change riemannianEDistOf H.metric H.basepoint H.basepoint < _
       rw [riemannianEDistOf_self]
       exact (ENNReal.ofReal_pos.mpr (by linarith))
     have hsq : Real.sqrt (1 - 3 / 4 : ℝ) = 1 / 2 := by
       rw [show (1 - 3 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    have hcov := ball_cover_of_lower_S90 H gb f U hf hinj (δ := 3 / 4) (by norm_num) hlow'
-      (R := R) (hclo.trans hRU) hq (A := a) (by rw [hsq]; linarith)
+    have hcpt : IsCompact (riemannianClosedBallOf H.metric H.basepoint R) :=
+      isCompact_riemannianClosedBallOf H.complete _ _
+    have hcov := Geometry.Metric.ball_subset_image_of_metric_lower
+      (h := H.metric) (g := gb) (basepoint := H.basepoint) (f := f) U hf hinj
+      (δ := 3 / 4) (by norm_num) hlow' hcpt (hclo.trans hRU)
+      (q := H.basepoint) (r := R / 2) (A := a) hq (by rw [hsq]; linarith)
     exact hcov.trans (Set.image_mono hclo)
-  ·
-    have ha2 : riemannianBallOf H.metric H.basepoint (a / 2) ⊆ riemannianBallOf H.metric H.basepoint (2 * R) :=
+  · have ha2 : riemannianBallOf H.metric H.basepoint (a / 2) ⊆ riemannianBallOf H.metric H.basepoint (2 * R) :=
       riemannianBallOf_mono _ _ (by linarith)
-    have hv := volume_lower_S117 H gb f U hf hinj hlow (isOpen_riemannianBallOf_S61 H (a / 2))
+    have hv := volume_lower H gb f U hf hinj hlow (isOpen_riemannianBallOf H (a / 2))
       (ha2.trans hRU)
     refine hv.trans (MeasureTheory.measure_mono ?_)
     rintro _ ⟨y, hy, rfl⟩
-    have hd := edist_le_two_S117 H gb f U hf hinj hlow hup (ha2.trans hRU) hy
+    have hd := edist_le_two H gb f U hf hinj hlow hup (ha2.trans hRU) hy
     change riemannianEDistOf gb (f H.basepoint) (f y) < ENNReal.ofReal a
     refine lt_of_le_of_lt hd ?_
     have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal (a / 2) := hy
@@ -223,9 +213,8 @@ theorem seed_geom_S117 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           rw [← ENNReal.ofReal_mul (by norm_num)]
           congr 1
           ring
-  ·
-    intro y hy
-    have hd := edist_le_two_S117 H gb f U hf hinj hlow hup hRU hy
+  · intro y hy
+    have hd := edist_le_two H gb f U hf hinj hlow hup hRU hy
     change riemannianEDistOf gb (f H.basepoint) (f y) < ENNReal.ofReal (4 * R)
     refine lt_of_le_of_lt hd ?_
     have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal (2 * R) := hy

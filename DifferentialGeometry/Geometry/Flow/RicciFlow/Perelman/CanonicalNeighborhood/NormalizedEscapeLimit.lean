@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarNonnegativeOfRicciNonnegative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEscapeGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalCompactness
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 noncomputable section
@@ -317,7 +319,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
       ((hsmooth (eta n)).mono (Icc_subset_Icc le_rfl hn'.le)) (by
         intro v hv
         rw [hspeed, Real.sqrt_one])
-    simp only [hstart, sub_zero, ENNReal.ofReal_one, one_mul] at hh
+    simp only [hstart, sub_zero, _root_.ENNReal.ofReal_one, one_mul] at hh
     exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (hr (phi n))).mpr hn)
   have hcanonical' (n : ℕ) : (C.compSubseq phi hphi).domain n =
       CanonicalMetricCompactness.canonicalSourceData Θ n := by
@@ -334,7 +336,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
       ((hsmooth (eta n)).mono (Icc_subset_Icc t.property.1 le_rfl)) (by
         intro v hv
         rw [hspeed, Real.sqrt_one])
-    simp only [ENNReal.ofReal_one, one_mul] at hb
+    simp only [_root_.ENNReal.ofReal_one, one_mul] at hb
     have hend : γ (eta n) (ell (eta n)) = p (phi n) := (hγdata (eta n)).2.2.1
     change riemannianEDistOf ((X.term (f (phi n))).S.base.metric 0)
       (γ (eta n) t) (γ (eta n) (ell (eta n))) ≤ ENNReal.ofReal (ell (eta n) - t) at hb

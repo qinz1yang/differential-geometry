@@ -19,12 +19,12 @@ section Block
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-theorem blockDeriv_apply_LC (r z : ℝ) (w : W) (dR dζ : E →L[ℝ] ℝ) (dη : E →L[ℝ] W) (v : E) :
+theorem blockDeriv_apply (r z : ℝ) (w : W) (dR dζ : E →L[ℝ] ℝ) (dη : E →L[ℝ] W) (v : E) :
     blockDeriv r z w dR dζ dη v =
       WithLp.toLp 2 ((r * z) • dη v + (r * dζ v + z * dR v) • w, r * dζ v + z * dR v) := by
   simp [blockDeriv, smul_eq_mul]
 
-theorem hasMFDerivAt_block_LC {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ : E →L[ℝ] ℝ}
+theorem hasMFDerivAt_block {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ : E →L[ℝ] ℝ}
     {dη : E →L[ℝ] W} (hR : HasMFDerivAt I 𝓘(ℝ, ℝ) R x dR)
     (hζ : HasMFDerivAt I 𝓘(ℝ, ℝ) ζ x dζ) (hη : HasMFDerivAt I 𝓘(ℝ, W) η x dη) :
     HasMFDerivAt I 𝓘(ℝ, WithLp 2 (W × ℝ))
@@ -51,12 +51,12 @@ theorem hasMFDerivAt_block_LC {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ 
       simp only [Pi.mul_apply, Function.comp_apply, hx]
       rfl
 
-theorem mvfderiv_apply_LC {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : M → F)
+theorem mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : M → F)
     (x : M) (v : TangentSpace I x) : mvfderiv I f x v = mfderiv I 𝓘(ℝ, F) f x v :=
   rfl
 
 omit [InnerProductSpace ℝ W] in
-theorem norm_toLp_prod_le_LC (w : W) (t : ℝ) :
+theorem norm_toLp_prod_le (w : W) (t : ℝ) :
     ‖(WithLp.toLp 2 (w, t) : WithLp 2 (W × ℝ))‖ ≤ ‖w‖ + |t| := by
   rw [WithLp.prod_norm_eq_of_L2, Real.sqrt_le_left (by positivity)]
   have h1 : (WithLp.toLp 2 (w, t) : WithLp 2 (W × ℝ)).fst = w := rfl
@@ -72,12 +72,12 @@ theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
     (hl : |mvfderiv I R x v| ≤ l * ν) :
     ‖mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v‖ ≤
       (a + (C + 1) * (b + l)) * ν := by
-  have hD := (hasMFDerivAt_block_LC hR.hasMFDerivAt hζ.hasMFDerivAt hη.hasMFDerivAt).mfderiv
+  have hD := (hasMFDerivAt_block hR.hasMFDerivAt hζ.hasMFDerivAt hη.hasMFDerivAt).mfderiv
   have hval : mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v =
       WithLp.toLp 2 ((R x * ζ x) • mvfderiv I η x v +
         (R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) • η x,
         R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) := by
-    rw [mvfderiv_apply_LC, hD]
+    rw [mvfderiv_apply, hD]
     rfl
   rw [hval]
   set p : W := mvfderiv I η x v with hp
@@ -102,7 +102,7 @@ theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
   calc ‖(WithLp.toLp 2 ((R x * ζ x) • p + (R x * s + ζ x * t) • η x, R x * s + ζ x * t) :
           WithLp 2 (W × ℝ))‖
       ≤ ‖(R x * ζ x) • p + (R x * s + ζ x * t) • η x‖ + |R x * s + ζ x * t| :=
-        norm_toLp_prod_le_LC _ _
+        norm_toLp_prod_le _ _
     _ ≤ a * ν + C * (b * ν + l * ν) + (b * ν + l * ν) := add_le_add hfirst hm
     _ = (a + (C + 1) * (b + l)) * ν := by ring
 
@@ -121,7 +121,7 @@ theorem mvfderiv_blockMap_apply_apply {R ζ : κ → M → ℝ} {η : ∀ i, M �
   have h := π.hasFDerivAt.hasMFDerivAt.comp x hF.hasMFDerivAt
   have hfun : (π ∘ blockMap R ζ η) = fun y => blockMap R ζ η y i := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv]
+  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
   rfl
 
 omit [Fintype κ] in
@@ -134,7 +134,7 @@ theorem mvfderiv_block_eq_zero_of_notMem_tsupport {R ζ : κ → M → ℝ} {η 
     rfl
   have h := (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, WithLp 2 (V i × ℝ)))
     (0 : WithLp 2 (V i × ℝ)) x).congr_of_eventuallyEq hev
-  rw [mvfderiv_apply_LC, h.mfderiv]
+  rw [mvfderiv_apply, h.mfderiv]
   rfl
 
 open Classical in

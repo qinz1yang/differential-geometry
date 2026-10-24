@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedLimit
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeStage.{u}}
+theorem OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
     {d Rad r : ℝ} (hd : 0 ≤ d) (hr0 : 0 ≤ r)
@@ -70,7 +71,7 @@ private theorem sqrt_mul_exp_mul_div_eq_P6L {M Q θ K a : ℝ} (hM : 0 ≤ M) (h
   rw [h1, h2]
   field_simp
 
-theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L
+theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_on_region
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -141,7 +142,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L
       metricScalarAt_restrictOpen _ _ _] at h
     nlinarith
   have hballU : riemannianBallOf (A.flow.base.metric T) x.val ((R + ε / 2) / Real.sqrt Q) ⊆ U :=
-    A.ball_subset_of_scaled_dist_lt_P6L hQpos x x U (by linarith : (0 : ℝ) ≤ ε / 2)
+    A.ball_subset_of_scaled_dist_lt hQpos x x U (by linarith : (0 : ℝ) ≤ ε / 2)
       (by positivity)
       (by rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr (by linarith))
       (by rw [mul_div_cancel₀ _ hsQ.ne']; linarith) hURad
@@ -174,7 +175,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L
   refine ⟨first, hfirst, fun y hy => hS y.val ?_⟩
   exact (A.mem_scaled_endpoint_closedBall_iff Q hQpos x y R).mp hy
 
-theorem RetainedCoreHistory.traced_buffer_of_chain_traces_P6L
+theorem RetainedCoreHistory.traced_buffer_of_chain_traces_on_region
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -241,7 +242,7 @@ theorem RetainedCoreHistory.traced_buffer_of_chain_traces_P6L
     hD.eventually_gt_atTop (2 * StandardCap.transitionEnd + Real.sqrt (8 * max (max B Kc) 1) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (max B Kc) 1) * θ₁) *
         (lam + (R + ε / 2)))] with i hBi hTi hDi
-  exact RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_P6L (H i) (A i)
+  exact Topology.RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_on_region (H i) (A i)
     (x i) (hQ i) (U i) (htrace i) hR hε hRad (hU i) hBi hθ₁ hθθ hCθ hTi hDi
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

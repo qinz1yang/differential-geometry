@@ -45,13 +45,14 @@ import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Field
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 noncomputable section
 
@@ -112,12 +113,20 @@ lemma gradFun_exp_neg
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
     gradFun (I := I) g (fun y : M => Real.exp (-(f y))) x =
       (-Real.exp (-(f x))) • gradFun (I := I) g f x := by
-  unfold gradFun metricSharp
-  rw [mfderiv_exp_neg_toLinearMap (I := I) hf]
-  exact LinearEquiv.map_smul
-    (metricFlatMap (I := I) g x).symm
-    (-Real.exp (-(f x)))
-    (mfderiv I 𝓘(ℝ, ℝ) f x).toLinearMap
+  have hneg : DifferentiableAt ℝ (fun t : ℝ => -t) (f x) :=
+    differentiableAt_id.neg
+  have hexp : DifferentiableAt ℝ Real.exp (-(f x)) :=
+    Real.differentiableAt_exp (x := -(f x))
+  have hφ : DifferentiableAt ℝ (fun t : ℝ => Real.exp (-t)) (f x) := by
+    simpa [Function.comp_def] using
+      DifferentiableAt.comp (f := fun t : ℝ => -t) (g := Real.exp) (x := f x) hexp hneg
+  have hderiv : deriv (fun t : ℝ => Real.exp (-t)) (f x) =
+      -Real.exp (-(f x)) := by
+    rw [show (fun t : ℝ => Real.exp (-t)) = Real.exp ∘ (fun t : ℝ => -t) by rfl]
+    rw [deriv_comp (x := f x) hexp hneg, Real.deriv_exp, deriv_neg'']
+    ring
+  rw [← hderiv]
+  exact gradFun_comp (I := I) g hφ hf
 
 private lemma chartGramMatrixOnE_entry_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -79,7 +82,7 @@ theorem riemannianBallOf_euclideanMetric (c : ThreeSpace) {r : ℝ} (hr : 0 < r)
 theorem euclideanUnitBallVolume_three :
     euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
   simp only [euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
-    ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
+    _root_.ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
 
 theorem euclideanUnitBallVolume_three_ge_one_half :
     ENNReal.ofReal (1 / 2) ≤ euclideanUnitBallVolume 3 := by

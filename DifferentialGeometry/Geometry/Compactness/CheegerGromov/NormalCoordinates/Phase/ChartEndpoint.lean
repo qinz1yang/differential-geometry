@@ -25,7 +25,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [T2Space (TangentBundle I M)] in
-theorem _root_.DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart.phase_endpoint_eq_expMapIntrinsic
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart.eq_expMapIntrinsic_of_phaseFlow
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {p : M} (c : NormalBallChart (I := I) p)
     {r : ℝ} {R : NNReal} {Z : ℝ → E × E}

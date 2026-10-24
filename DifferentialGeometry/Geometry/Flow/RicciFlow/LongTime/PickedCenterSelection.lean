@@ -21,10 +21,10 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section Vacuous
 
-theorem pickedCenterNeighborhood_of_nonpos_P6PS {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
+theorem pickedCenterNeighborhood_of_nonpos {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} (K : RetainedCoreHistory.{u}) (σ' : Icc (0 : ℝ) K.toHistory.horizon)
     (y' : (K.toHistory.stageAt σ').Carrier) (hDc : Dc ≤ 0) :
-    PickedCenterNeighborhood_C11PT Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ' y' := by
+    PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ' y' := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
   have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
@@ -32,13 +32,13 @@ theorem pickedCenterNeighborhood_of_nonpos_P6PS {Dw Dc Tc θ Rn qthr ρ κ ε C1
   rw [ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hDc (Real.sqrt_nonneg _))] at hx'
   exact ENNReal.not_lt_zero hx'
 
-theorem scalar_le_of_heq_P6PS (K : RetainedCoreHistory.{u}) (j' : Fin K.eventCount)
+theorem scalar_le_of_heq (K : RetainedCoreHistory.{u}) (j' : Fin K.eventCount)
     (τ : Icc (0 : ℝ) K.toHistory.horizon) (hτ1 : K.time j'.castSucc < τ)
     (hτ2 : (τ : ℝ) < K.time j'.succ) (z : (K.toHistory.stageAt τ).Carrier)
     (x : (K.stage j'.castSucc).Carrier) (hzx : HEq z x) {c : ℝ}
     (hc : c ≤ metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) z) :
     c ≤ (K.toHistory.event j').incoming.flow.scalar τ x := by
-  have hact := K.activeStage_eq_castSucc_C11PB j' τ hτ1 hτ2
+  have hact := K.activeStage_eq_castSucc j' τ hτ1 hτ2
   have key : ∀ (k : Fin (K.toHistory.eventCount + 1)) (_hk : K.toHistory.activeStage τ = k)
       (x' : (K.toHistory.stage k).Carrier), HEq z x' →
       metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) z =
@@ -63,7 +63,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-theorem seedDist_slice_P6PS (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 ≤ L n)
+theorem seed_dist_slice_le (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 ≤ L n)
     (hDc : 0 ≤ Dc)
     (hdl : ∀ x ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n)) (y n) (Dw / Real.sqrt (R n)),
@@ -109,7 +109,7 @@ theorem seedDist_slice_P6PS (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 
   let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨v, ((K n).toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : (K n).toHistory.activeStage vI = j'.castSucc :=
-    (K n).activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    (K n).activeStage_eq_castSucc j' vI hv1 hv2
   have hav : aSeed n ≤ vI := by
     change (aSeed n : ℝ) ≤ v
     linarith
@@ -159,8 +159,8 @@ theorem seedDist_slice_P6PS (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 
           ENNReal.ofReal ((L n / 4 + Dc) / Real.sqrt (R n)) := by
         rw [add_assoc, ← ENNReal.ofReal_add ha0 hb0, ← add_div]
 
-theorem witness_of_seedDist_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem witness_of_seedDist
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j' : Fin (K n).eventCount) (τ : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hτ1 : (K n).time j'.castSucc < τ) (hτ2 : (τ : ℝ) < (K n).time j'.succ)
@@ -178,7 +178,7 @@ theorem witness_of_seedDist_P6PS
     (hR : Cg * R n ≤ ((K n).toHistory.event j').incoming.flow.scalar τ x) :
     ∃ W : SpatialCanonicalWitness (((K n).toHistory.event j').incoming.flow.base.metric τ)
       eps C1 C2 x, W.capTubeHasNeckChart eps := by
-  have hact := (K n).activeStage_eq_castSucc_C11PB j' τ hτ1 hτ2
+  have hact := (K n).activeStage_eq_castSucc j' τ hτ1 hτ2
   have key : ∀ (k : Fin ((K n).toHistory.eventCount + 1))
       (_hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
@@ -214,8 +214,8 @@ theorem witness_of_seedDist_P6PS
   rw [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-theorem hasSCTC_of_seedDist_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem hasSCTC_of_seedDist
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j' : Fin (K n).eventCount) (τ : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hτ1 : (K n).time j'.castSucc < τ) (hτ2 : (τ : ℝ) < (K n).time j'.succ)
@@ -234,7 +234,7 @@ theorem hasSCTC_of_seedDist_P6PS
     (hR : Cg * R n ≤
       metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ) z) :
     (K n).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime τ z := by
-  have hact := (K n).activeStage_eq_castSucc_C11PB j' τ hτ1 hτ2
+  have hact := (K n).activeStage_eq_castSucc j' τ hτ1 hτ2
   have key : ∀ (k : Fin ((K n).toHistory.eventCount + 1))
       (_hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
@@ -274,8 +274,8 @@ theorem hasSCTC_of_seedDist_P6PS
     exact hd
   exact hgood n τ hav hvs hvL z (key j'.castSucc hact h1 h2 x hzx hd') hR
 
-theorem pickedCenterStepOne_of_hgood_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterStepOne_of_hgood
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θ Λ qthr : ℝ} (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hDcL : 4 * Dc ≤ 3 * L n)
     (hθ : 0 ≤ θ) (hTL : Tc + θ ≤ L n ^ 2) (haS : (aSeed n : ℝ) ≤ (σ n : ℝ) - (Tc + θ) / R n)
@@ -303,14 +303,14 @@ theorem pickedCenterStepOne_of_hgood_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWS : PickedCenterWindowSeed_C11PT Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
+    (hWS : PickedCenterWindowSeed Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
       (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
            (σ n))
          ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
            ((K n).toHistory.activeStage_mono (has n))
            ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    PickedCenterStepOne_C11PT Dw Dc Tc θ (R n) Λ eps C1 C2 Ctime (K n) (σ n) (y n) := by
+    PickedCenterStepOne Dw Dc Tc θ (R n) Λ eps C1 C2 Ctime (K n) (σ n) (y n) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv'θ hv'v hv'1 z hzx hRz
   have hL0 : 0 ≤ L n := by linarith
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -318,7 +318,7 @@ theorem pickedCenterStepOne_of_hgood_P6PS
   have hθR : (Tc + θ) / R n = Tc / R n + θ / R n := add_div _ _ _
   have hLR : (Tc + θ) / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hTL hRn.le
   have hv'2 : (v' : ℝ) < (K n).time j'.succ := lt_of_le_of_lt hv'v hv2
-  have hact := (K n).activeStage_eq_castSucc_C11PB j' v' hv'1 hv'2
+  have hact := (K n).activeStage_eq_castSucc j' v' hv'1 hv'2
   have hav' : aSeed n ≤ v' := by
     change (aSeed n : ℝ) ≤ v'
     linarith
@@ -345,18 +345,18 @@ theorem pickedCenterStepOne_of_hgood_P6PS
         ENNReal.ofReal (L n / Real.sqrt (R n)) := by
     rcases eq_or_lt_of_le hv'v with heq | hlt
     · rw [heq]
-      exact (seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
+      exact (seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
         (by linarith) j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2).trans
           (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
             (div_le_div_of_nonneg_right (by linarith) hs.le)))
     · have hq : qthr < ((K n).toHistory.event j').incoming.flow.scalar v' x :=
-        hqΛ.trans_le (scalar_le_of_heq_P6PS (K n) j' v' hv'1 hv'2 z x hzx hRz)
+        hqΛ.trans_le (scalar_le_of_heq (K n) j' v' hv'1 hv'2 z x hzx hRz)
       have h := hWS j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' ⟨hv'1, hlt⟩ hv'θ hq
       rwa [hO j' h1 h2] at h
-  exact hasSCTC_of_seedDist_P6PS hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx hRz'
+  exact hasSCTC_of_seedDist hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx hRz'
 
-theorem pickedCenterStepOne_slice_of_hgood_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterStepOne_slice_of_hgood
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc Λ : ℝ} (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hDcL : 4 * Dc ≤ 3 * L n)
     (hTL : Tc ≤ L n ^ 2) (haS : (aSeed n : ℝ) ≤ (σ n : ℝ) - Tc / R n) (hΛ : Cg ≤ Λ)
@@ -417,14 +417,14 @@ theorem pickedCenterStepOne_slice_of_hgood_P6PS
           ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)) := by
     rw [hv'v]
-    exact (seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl haS
+    exact (seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl haS
       j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2).trans
         (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
           (div_le_div_of_nonneg_right (by linarith) hs.le)))
-  exact hasSCTC_of_seedDist_P6PS hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx
+  exact hasSCTC_of_seedDist hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx
     ((mul_le_mul_of_nonneg_right hΛ hRn.le).trans hRz)
 
-theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 0 < R n)
+theorem pickedCenterFootprint (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 0 < R n)
     (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
     (hLR : 4 * (Dc + 8 * θ / (ℓ * Real.sqrt (R n))) ≤ 3 * L n)
     (hdσ : riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
@@ -480,7 +480,7 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
   have hX0 : 0 ≤ 8 * θ / (ℓ * Real.sqrt (R n)) :=
     div_nonneg (mul_nonneg (by norm_num) hθ) (mul_pos hℓ hs).le
   have hL0 : 0 ≤ L n := by linarith only [hLR, hDc, hX0]
-  have hslice := seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
+  have hslice := seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
     haS j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   have hnext : ∀ e : Fin (K n).toHistory.eventCount, j'.castSucc = e.castSucc →
       v < (K n).toHistory.time e.succ := by
@@ -499,7 +499,7 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
     intro t ht yy ξ hyy
     rw [ObservedHistory.stageMetric_castSucc_apply] at hyy ⊢
     exact hRic t (lt_of_le_of_lt hτ1 ht.1) ht.2 (lt_trans hτ3 ht.1) yy ξ hyy
-  have hdist := ObservedHistory.smooth_distance_distortion_C11D (K n).toHistory j'.castSucc hℓ
+  have hdist := ObservedHistory.smooth_distance_distortion (K n).toHistory j'.castSucc hℓ
     hτ2 hτ3.le hnext hhor ((seedTrace n).point j'.castSucc h1 h2) x hRic'
   rw [ObservedHistory.stageMetric_castSucc_apply,
     ObservedHistory.stageMetric_castSucc_apply] at hdist
@@ -554,7 +554,7 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
             (div_pos (add_pos_of_nonneg_of_pos hL0 zero_lt_one) hs)).2 hsum)
     _ ≤ ENNReal.ofReal (A * r) := hdσ
 
-theorem pickedCenterKappa_of_fresh_P6PS (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ : ℝ}
+theorem pickedCenterKappa_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ : ℝ}
     {nr : ℝ → ℝ} (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
     (hLR : 4 * (Dc + 8 * θ / (ℓ * Real.sqrt (R n))) ≤ 3 * L n)
     (hdσ : riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
@@ -582,7 +582,7 @@ theorem pickedCenterKappa_of_fresh_P6PS (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     (haS : (aSeed n : ℝ) ≤ (σ n : ℝ) - Tc / R n)
-    (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
@@ -632,7 +632,7 @@ theorem pickedCenterKappa_of_fresh_P6PS (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ
   have hvt : τ ≤ Tn n := by
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
-  have hact := (K n).activeStage_eq_castSucc_C11PB j' τ hτ3 hτ4
+  have hact := (K n).activeStage_eq_castSucc j' τ hτ3 hτ4
   have key : ∀ (k : Fin ((K n).toHistory.eventCount + 1))
       (_hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
@@ -652,7 +652,7 @@ theorem pickedCenterKappa_of_fresh_P6PS (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ
   have hd' : riemannianEDistOf ((K n).toHistory.stageMetric j'.castSucc τ)
       ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
     rw [ObservedHistory.stageMetric_castSucc_apply]
-    exact pickedCenterFootprint_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hDc hθ hℓ hLR
+    exact pickedCenterFootprint (haT := haT) (hsT := hsT) (has := has) n hRn hDc hθ hℓ hLR
       hdσ hdl (by linarith) j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2 hRic τ hτ1 hτ2 hτ3
   have hx' := key j'.castSucc hact h1 h2 x hzz hd'
   have h := hW (Tn n) (pT n) r hTκ htime hsmall hvol hnr (aSeed n) (haT n) hclock (seedTrace n)
@@ -660,8 +660,8 @@ theorem pickedCenterKappa_of_fresh_P6PS (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+theorem pickedCenterNeighborhood_of_hgood_fresh
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) {Dw Dc Tc θ qthr ρ κ ℓ A r Tκ : ℝ} {nr : ℝ → ℝ} {Cgrad : ℝ≥0}
     (hRn : 0 < R n) (hDc : 0 ≤ Dc) (hθ : 0 ≤ θ) (hℓ : 0 < ℓ)
@@ -691,14 +691,14 @@ theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
       (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       O j' = (seedTrace n).point j'.castSucc h1 h2)
-    (hWS : PickedCenterWindowSeed_C11PT Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
+    (hWS : PickedCenterWindowSeed Dw Dc Tc θ (R n) qthr (K n) (σ n) (y n) O
       (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
            (σ n))
          ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
            ((K n).toHistory.activeStage_mono (has n))
            ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n))))
-    (hW : KappaSeedWindowFwd_C11PK nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
+    (hW : KappaSeedWindowFwd nr A κ Tκ (K n).toHistory) (hTκ : Tκ ≤ (Tn n : ℝ))
     (htime : 2 * r ^ 2 < (Tn n : ℝ))
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (K n).toHistory (Tn n) (pT n) r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((K n).toHistory.stageMetric
@@ -732,7 +732,7 @@ theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
             ENNReal.ofReal ℓ) →
         ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
           (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
-    PickedCenterNeighborhood_C11PT Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
+    PickedCenterNeighborhood Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
       (y n) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -746,7 +746,7 @@ theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
   let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨v, ((K n).toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : (K n).toHistory.activeStage vI = j'.castSucc :=
-    (K n).activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    (K n).activeStage_eq_castSucc j' vI hv1 hv2
   have hav : aSeed n ≤ vI := by
     change (aSeed n : ℝ) ≤ v
     linarith
@@ -759,13 +759,13 @@ theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [← hact]
     exact (K n).toHistory.activeStage_mono (hvs.trans (hsT n))
-  have hslice := seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
+  have hslice := seed_dist_slice_le (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
     (by linarith) j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   refine ⟨fun hqx => ?_, fun v' hv' hv'θ hqx ξ => ?_, ?_⟩
   · have hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ (vI : ℝ) := by
       change (σ n : ℝ) - L n ^ 2 / R n ≤ v
       linarith
-    exact witness_of_seedDist_P6PS hgood n j' vI hv1 hv2 hav hvs hvL h1 h2 x
+    exact witness_of_seedDist hgood n j' vI hv1 hv2 hav hvs hvL h1 h2 x
       (hslice.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
         (div_le_div_of_nonneg_right (by linarith) hs.le)))) (hq.trans hqx.le)
   · have hv'2 : v' < (K n).time j'.succ := hv'.2.trans hv2
@@ -783,12 +783,12 @@ theorem pickedCenterNeighborhood_of_hgood_fresh_P6PS
       linarith
     have hd := hWS j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hv'θ hqx
     rw [hO j' h1 h2] at hd
-    obtain ⟨W, -⟩ := witness_of_seedDist_P6PS hgood n j' τ hv'.1 hv'2 hav' hvs' hvL' h1 h2 x hd
+    obtain ⟨W, -⟩ := witness_of_seedDist hgood n j' τ hv'.1 hv'2 hav' hvs' hvL' h1 h2 x hd
       (hq.trans hqx.le)
     have hR0 : 0 ≤ ((K n).toHistory.event j').incoming.flow.scalar v' x := W.Q_pos.le
     exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  · exact pickedCenterKappa_of_fresh_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hDc hθ hℓ
+  · exact pickedCenterKappa_of_fresh (haT := haT) (hsT := hsT) (has := has) n hRn hDc hθ hℓ
       hLR hdσ hdl (by linarith) hW hTκ htime hsmall hvol hnr hclock hwinF hρ hκ j' v hv1 hv2 hvT
       hvσ x₁ hx₁ hjσ tr x hx h1 h2
       (hRic j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2)

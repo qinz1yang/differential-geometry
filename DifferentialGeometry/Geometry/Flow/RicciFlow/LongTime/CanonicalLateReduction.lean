@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hband_of_canonicalLateCore_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hband_of_canonicalLateCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
-    (h : CanonicalLateCore_P6X F ε C1 C2) :
+    (h : CanonicalLateCore F ε C1 C2) :
     ∀ A : ℝ, 1 < A → ∀ rbar : ℝ, 0 < rbar → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -35,14 +36,13 @@ theorem hband_of_canonicalLateCore_P6X {P : OrientedThreeStage.{u}} {g : P.Metri
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h A (zero_lt_one.trans hA)
   exact ⟨K₁, T, hK₁, hT, fun n t p r hTt _ ht hs hv y hy hK _ => hB n t p r hTt ht hs hv y hy hK⟩
 
-
-theorem natCast_succ_le_of_strictMono_P6X {φ : ℕ → ℕ} (hφ : StrictMono φ) (k : ℕ) :
+theorem natCast_succ_le_of_strictMono {φ : ℕ → ℕ} (hφ : StrictMono φ) (k : ℕ) :
     (k : ℝ) + 1 ≤ (φ k : ℝ) + 1 := by
   have := hφ.id_le k
   have h : (k : ℝ) ≤ (φ k : ℝ) := by exact_mod_cast this
   linarith
 
-theorem selected_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A : ℝ}
     (hP6' : ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
@@ -138,31 +138,31 @@ theorem selected_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hφt := hφ.tendsto_atTop
     exact hP6' (fun k => ind (φ k)) (fun k => Tn (φ k)) (fun k => pT (φ k)) (fun k => r (φ k))
       (fun k => hr (φ k))
-      (fun k => (natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k)))
+      (fun k => (natCast_succ_le_of_strictMono hφ k).trans (hlate (φ k)))
       (fun k => htime (φ k)) (fun k => hsmall (φ k)) (fun k => hvol (φ k))
       (fun k => aSeed (φ k)) (fun k => haT (φ k)) (fun k => hclock (φ k))
       (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
       (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
       (fun k => hRpos (φ k))
-      (fun k => (natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k)))
+      (fun k => (natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k)))
       (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroom.comp hφt) (hradii.comp hφt) hcls
-  have hpos := ObservedHistory.exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
+  have hpos := ObservedHistory.exists_strictMono_interior_or_boundary (Kh := Kh) σ y hsel
   obtain ⟨ψ, hψ, hcls⟩ := hpos
   rcases hcls with hev | hfin | hbd
-  · rcases ObservedHistory.exists_strictMono_succ_lt_or_bdd_P6X (fun k => R (ψ k)) with
+  · rcases ObservedHistory.exists_strictMono_succ_lt_or_bdd (fun k => R (ψ k)) with
       ⟨ψ', hψ', hlt⟩ | ⟨M, hM⟩
     · exact key (fun k => ψ (ψ' k)) (hψ.comp hψ') (Or.inl ⟨fun k => hev (ψ' k), hlt⟩)
     · exact key ψ hψ (Or.inr (Or.inr (Or.inr ⟨M, hM⟩)))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr (Or.inl hbd)))
 
-theorem canonicalLateCore_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6' : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -206,8 +206,8 @@ theorem canonicalLateCore_of_pureClass_P6X {P : OrientedThreeStage.{u}} {g : P.M
           ε C1 C2 (y k), W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M)) →
       False) :
-    CanonicalLateCore_P6X F ε C1 C2 :=
-  canonicalLateCore_of_selected_P6X hanti hcan hder fun A hA =>
-    selected_of_pureClass_P6X (hP6' A hA)
+    CanonicalLateCore F ε C1 C2 :=
+  canonicalLateCore_of_selected hanti hcan hder fun A hA =>
+    selected_of_pureClass (hP6' A hA)
 
 end DifferentialGeometry.RicciFlow.LongTime

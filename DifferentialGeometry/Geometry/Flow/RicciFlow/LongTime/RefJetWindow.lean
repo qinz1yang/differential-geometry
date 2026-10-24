@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetScale
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 set_option autoImplicit false
 
@@ -15,13 +16,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [I.Boundaryless] [FiniteDimensional ℝ E] [T2Space M] in
-theorem qSeq_equiv_S81 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem qSeq_equiv {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (h : SmoothRiemannianMetric I M) {t u Λ : ℝ} (ht : 0 < t) (hΛ : 1 ≤ Λ) {V : Set M}
     (hequiv : ∀ r ∈ Icc t u, ∀ x ∈ V, ∀ v : TangentSpace I x,
       Λ⁻¹ * (r * h.inner x v v) ≤ (S.base.metric r).inner x v v ∧
         (S.base.metric r).inner x v v ≤ Λ * (r * h.inner x v v))
     {τ : ℝ} (hτ1 : 1 ≤ τ) (hτ2 : τ ≤ 2) (htτ : t * τ ∈ Icc t u) :
-    MetricUniformEquivalentOn (I := I) V h (qSeq_S81 S t ht 0 τ) (2 * Λ) := by
+    MetricUniformEquivalentOn (I := I) V h (qSeq S t ht 0 τ) (2 * Λ) := by
   refine ⟨by linarith, fun x hx v => ?_⟩
   have hh : 0 ≤ h.inner x v v := by
     by_cases hv : v = 0
@@ -30,7 +31,7 @@ theorem qSeq_equiv_S81 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) 
   obtain ⟨h1, h2⟩ := hequiv (t * τ) htτ x hx v
   have hΛ0 : 0 < Λ := by linarith
   have hΛi : 0 ≤ Λ⁻¹ := inv_nonneg.2 hΛ0.le
-  simp only [qSeq_S81, scaleMetric_inner]
+  simp only [qSeq, scaleMetric_inner]
   constructor
   · calc (2 * Λ)⁻¹ * h.inner x v v = Λ⁻¹ * (1 / 2) * h.inner x v v := by field_simp
       _ ≤ Λ⁻¹ * τ * h.inner x v v :=
@@ -45,17 +46,17 @@ theorem qSeq_equiv_S81 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) 
           mul_le_mul_of_nonneg_right (by nlinarith) hh
 
 omit [CompleteSpace E] [I.Boundaryless] in
-theorem qSeq_shi_S81 {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem qSeq_shi {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {t u KShi : ℝ} (ht : 0 < t) (hKShi : 0 ≤ KShi) {V : Set M} (N : ℕ)
     (hShi : ∀ s ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ V,
       normSq0S (S.base.metric r) x (2 + s)
         (ricCovTower (I := I) (S.base.metric r) (S.base.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2)
     {τ : ℝ} (hτ1 : 1 ≤ τ) (htτ : t * τ ∈ Icc t u) {s : ℕ} (hs : s ≤ N) {x : M} (hx : x ∈ V) :
-    Real.sqrt (normSq0S (qSeq_S81 S t ht 0 τ) x (2 + s)
-      (ricCovTower (I := I) (qSeq_S81 S t ht 0 τ) (qSeq_S81 S t ht 0 τ) s x)) ≤ KShi := by
+    Real.sqrt (normSq0S (qSeq S t ht 0 τ) x (2 + s)
+      (ricCovTower (I := I) (qSeq S t ht 0 τ) (qSeq S t ht 0 τ) s x)) ≤ KShi := by
   have hshi := hShi s hs (t * τ) htτ x hx
-  simp only [qSeq_S81]
-  rw [ricCovTower_scaleMetric_left_S81, ricCovTower_scaleMetric_right_S81, normSq0S_scale]
+  simp only [qSeq]
+  rw [ricCovTower_scaleMetric_left, ricCovTower_scaleMetric_right, normSq0S_scale]
   rw [Real.sqrt_le_iff]
   refine ⟨hKShi, ?_⟩
   have h0 : 0 ≤ normSq0S (S.base.metric (t * τ)) x (2 + s)

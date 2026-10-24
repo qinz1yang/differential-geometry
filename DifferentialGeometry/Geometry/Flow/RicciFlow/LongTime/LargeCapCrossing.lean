@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryNoShortcutDisjC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceLeftWindowCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,17 +21,17 @@ universe u
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-theorem pairEDist_eq_of_activeStage_C11SP
+theorem pairEDist_eq_of_activeStage
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (j : Fin (H.eventCount + 1))
     (hj : H.activeStage v = j) (hf : H.activeStage a ≤ j) (hl : j ≤ H.activeStage t) :
-    A.pairEDist_CXSP (hat := hat) B v hav hvt =
+    A.pairEDist (hat := hat) B v hav hvt =
       riemannianEDistOf (H.stageMetric j v) (A.point j hf hl) (B.point j hf hl) := by
   subst hj
   rfl
 
-theorem pairEDist_le_pow_mul_of_crossings_C11SP
+theorem pairEDist_le_pow_mul_of_crossings
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {C X : ℝ≥0∞} (hC : 1 ≤ C) (K : Set (Fin H.eventCount)) (n : ℕ)
@@ -37,26 +39,26 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
     (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
       (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
     (hjumpK : ∀ e ∈ K, ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (haw : a ≤ w) (hwt : w ≤ t), (w : ℝ) = H.time e.succ → H.activeStage v = e.castSucc →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        C * A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        C * A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
     (hjump1 : ∀ e ∉ K, ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
       (haw : a ≤ w) (hwt : w ≤ t), (w : ℝ) = H.time e.succ → H.activeStage v = e.castSucc →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        C ^ n * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        C ^ n * (A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   classical
   intro v hav hvt hG
@@ -66,9 +68,9 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
   have key : ∀ (m : ℕ) (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
       (S w).card = m →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), w < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B w haw hwt ≤
-        C ^ k w * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B w haw hwt ≤
+        C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
     intro m
     induction m using Nat.strong_induction_on with
@@ -100,7 +102,7 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
         have haτ : a ≤ τ := haw.trans hwτ.le
         have hτt : τ ≤ t := heIoc.2
         have hGτ : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), τ < s →
-            A.pairEDist_CXSP (hat := hat) B s has hst < X :=
+            A.pairEDist (hat := hat) B s has hst < X :=
           fun s has hst hτs => hGw s has hst (hwτ.trans hτs)
         have hsub : S τ ⊆ S w := by
           intro i hi
@@ -135,37 +137,37 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
           have hpow : C * C ^ k τ ≤ C ^ k w := by
             rw [← pow_succ']
             exact pow_le_pow_right₀ hC hkk
-          calc A.pairEDist_CXSP (hat := hat) B w haw hwt
-              ≤ C * A.pairEDist_CXSP (hat := hat) B τ haτ hτt +
+          calc A.pairEDist (hat := hat) B w haw hwt
+              ≤ C * A.pairEDist (hat := hat) B τ haτ hτt +
                   ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := hj
-            _ ≤ C * (C ^ k τ * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ ≤ C * (C ^ k τ * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - τ)))) +
                   ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
                 add_le_add (mul_le_mul_right hIH C) le_rfl
-            _ = (C * C ^ k τ) * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ = (C * C ^ k τ) * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
                   ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := by rw [mul_assoc]
-            _ ≤ C ^ k w * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ ≤ C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
                   C ^ k w * ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
                 add_le_add (mul_le_mul_left hpow _) (le_mul_of_one_le_left zero_le hCk)
-            _ = C ^ k w * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ = C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
                 rw [← mul_add, add_assoc, ← hsplit]
         · have hj := hjump1 e heK w τ haw hwt haτ hτt rfl he.symm hGw
           have hkk : k τ ≤ k w := Finset.card_le_card hfilt
           have hpow : C ^ k τ ≤ C ^ k w := pow_le_pow_right₀ hC hkk
-          calc A.pairEDist_CXSP (hat := hat) B w haw hwt
-              ≤ A.pairEDist_CXSP (hat := hat) B τ haτ hτt +
+          calc A.pairEDist (hat := hat) B w haw hwt
+              ≤ A.pairEDist (hat := hat) B τ haτ hτt +
                   ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := hj
-            _ ≤ C ^ k τ * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ ≤ C ^ k τ * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
                   ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := add_le_add hIH le_rfl
-            _ ≤ C ^ k w * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ ≤ C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
                   C ^ k w * ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
                 add_le_add (mul_le_mul_left hpow _) (le_mul_of_one_le_left zero_le hCk)
-            _ = C ^ k w * (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            _ = C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
                 rw [← mul_add, add_assoc, ← hsplit]
   have hk : k v ≤ n := by
@@ -179,16 +181,16 @@ theorem pairEDist_le_pow_mul_of_crossings_C11SP
     exact ⟨h1.2, (show (a : ℝ) ≤ v from hav).trans_lt h2.1, h2.2⟩
   exact (key _ v hav hvt rfl hG).trans (mul_le_mul_left (pow_le_pow_right₀ hC hk) _)
 
-theorem jump_of_eventually_C11SP
+theorem jump_of_eventually
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {c X : ℝ≥0∞}
     (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
       (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)))
     (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc) (hl : e.succ ≤ H.activeStage t)
     (hev : ∀ δ : ℝ, 0 < δ → ∀ᶠ s in 𝓝[<] H.time e.succ,
       riemannianEDistOf (H.stageMetric e.castSucc s)
@@ -200,15 +202,15 @@ theorem jump_of_eventually_C11SP
     ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w) (hwt : w ≤ t),
       (w : ℝ) = H.time e.succ → H.activeStage v = e.castSucc →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        c * A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)) := by
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        c * A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v)) := by
   intro v w hav hvt haw hwt hw hv hG
   have hwstage : H.activeStage w = e.succ := by
     have hweq : w = ⟨H.time e.succ, H.time_nonneg _, H.time_le_horizon_at _⟩ := Subtype.ext hw
     rw [hweq]
     exact H.activeStage_at_time e.succ
-  rw [pairEDist_eq_of_activeStage_C11SP A B w haw hwt e.succ hwstage
+  rw [pairEDist_eq_of_activeStage A B w haw hwt e.succ hwstage
     (hf.trans e.castSucc_lt_succ.le) hl, hw]
   have hvT : (v : ℝ) < H.time e.succ := by
     by_contra hcon
@@ -234,12 +236,12 @@ theorem jump_of_eventually_C11SP
     · rw [← hv]
       exact H.activeStage_mono hvs
   have hsl := hslab v sI hav hvt has hst hvs (hv.trans hsstage.symm) hG
-  rw [pairEDist_eq_of_activeStage_C11SP A B sI has hst e.castSucc hsstage hf
+  rw [pairEDist_eq_of_activeStage A B sI has hst e.castSucc hsstage hf
     (e.castSucc_lt_succ.le.trans hl)] at hsl
   have hdrift : ENNReal.ofReal (Λ * ((sI : ℝ) - v)) ≤
       ENNReal.ofReal (Λ * (H.time e.succ - v)) :=
     ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (by linarith [hs2.2]) hΛ)
-  calc A.pairEDist_CXSP (hat := hat) B v hav hvt
+  calc A.pairEDist (hat := hat) B v hav hvt
       ≤ (c * riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
           (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
           (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) + ENNReal.ofReal ε) +
@@ -250,13 +252,13 @@ theorem jump_of_eventually_C11SP
           ENNReal.ofReal (Λ * (H.time e.succ - v)) + ε := by
         rw [ENNReal.ofReal_coe_nnreal, add_right_comm]
 
-theorem activeStage_eq_succ_of_time_C11SP (e : Fin H.eventCount) (w : Icc (0 : ℝ) H.horizon)
+theorem activeStage_eq_succ_of_time (e : Fin H.eventCount) (w : Icc (0 : ℝ) H.horizon)
     (hw : (w : ℝ) = H.time e.succ) : H.activeStage w = e.succ := by
   have hweq : w = ⟨H.time e.succ, H.time_nonneg _, H.time_le_horizon_at _⟩ := Subtype.ext hw
   rw [hweq]
   exact H.activeStage_at_time e.succ
 
-theorem pairEDist_window_of_largeCap_count_C11SP
+theorem pairEDist_window_of_largeCap_count
     {params : CutoffParameters}
     (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
     (hOld : ∀ e, (H.event e).old = (H.event e).transition.trace.retainedCore)
@@ -301,18 +303,18 @@ theorem pairEDist_window_of_largeCap_count_C11SP
     (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
       (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
         ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
             ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
               (StandardCap.transitionEnd + 11) ^ 2)))
             (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
-          (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          (A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   have hTE := StandardCap.transitionEnd_pos
   have hc : 0 < min (1 / (2 * (StandardCap.transitionEnd + 11)))
@@ -333,9 +335,9 @@ theorem pairEDist_window_of_largeCap_count_C11SP
       H.activeStage a ≤ e.castSucc ∧ e.succ ≤ H.activeStage t := by
     intro e v w hav hwt hw hv
     refine ⟨hv ▸ H.activeStage_mono hav, ?_⟩
-    rw [← activeStage_eq_succ_of_time_C11SP e w hw]
+    rw [← activeStage_eq_succ_of_time e w hw]
     exact H.activeStage_mono hwt
-  refine pairEDist_le_pow_mul_of_crossings_C11SP A B hΛ hC
+  refine pairEDist_le_pow_mul_of_crossings A B hΛ hC
     ({e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t) (b : (H.event e).RetainedBoundaryIndex)
         (z : standardCapWindow params.modelRadius),
@@ -354,8 +356,8 @@ theorem pairEDist_window_of_largeCap_count_C11SP
     exact Nat.add_le_add hCCA hCCB
   · intro e _ v w hav hvt haw hwt hw hv hG
     obtain ⟨hf, hl⟩ := hfl e v w hav hwt hw hv
-    refine jump_of_eventually_C11SP A B hΛ hslab e hf hl
-      (fun δ hδ => ObservedHistory.surgery_no_shortcut_buffer_of_disj_C11SP H e
+    refine jump_of_eventually A B hΛ hslab e hf hl
+      (fun δ hδ => ObservedHistory.surgery_no_shortcut_buffer_of_disj H e
         ((records e).static) (hOld e) (hcan e) hε hD (hdisj e)
         (A.crossing e hf hl) (B.crossing e hf hl) ?_ ?_ hδ)
       v w hav hvt haw hwt hw hv hG
@@ -373,16 +375,16 @@ theorem pairEDist_window_of_largeCap_count_C11SP
     have hpB := (hclassB e hf hl).resolve_right (by
       rintro ⟨b, z, h1, h2, h3, h4⟩
       exact he (Set.mem_union_right _ (Set.mem_ofPred_eq.mpr ⟨hf, hl, b, z, h1, h2, h3, h4⟩)))
-    have hj := jump_of_eventually_C11SP A B hΛ (c := 1) hslab e hf hl
+    have hj := jump_of_eventually A B hΛ (c := 1) hslab e hf hl
       (fun δ hδ => by
-        filter_upwards [ObservedHistory.surgery_no_shortcut_C11D H e ((records e).static)
+        filter_upwards [ObservedHistory.surgery_no_shortcut H e ((records e).static)
           (hOld e) (hcan e) hε hD (A.crossing e hf hl) (B.crossing e hf hl) hpA hpB hδ]
           with s hs
         rwa [one_mul])
       v w hav hvt haw hwt hw hv hG
     rwa [one_mul] at hj
 
-theorem timeCore_absorb_C11SP {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (hA : 1 < Afac)
+theorem timeCore_absorb {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (hA : 1 < Afac)
     (hbud : d0 + Δ + γ ≤ Afac) :
     1 < C ^ N * Afac ∧ C ^ N * d0 + C ^ N * Δ + C ^ N * γ ≤ C ^ N * Afac := by
   have hCN : 1 ≤ C ^ N := one_le_pow₀ hC
@@ -391,14 +393,14 @@ theorem timeCore_absorb_C11SP {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (
   · rw [← mul_add, ← mul_add]
     exact mul_le_mul_of_nonneg_left hbud (zero_le_one.trans hCN)
 
-theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -443,9 +445,9 @@ theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -517,19 +519,19 @@ theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
         (∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
           (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
           (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-            A.pairEDist_CXSP (hat := hat) A' s has hst < X) →
-          A.pairEDist_CXSP (hat := hat) A' v hav hvt ≤
-            A.pairEDist_CXSP (hat := hat) A' w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) →
+            A.pairEDist (hat := hat) A' s has hst < X) →
+          A.pairEDist (hat := hat) A' v hav hvt ≤
+            A.pairEDist (hat := hat) A' w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
         (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-          A.pairEDist_CXSP (hat := hat) A' s has hst < X) →
-        A.pairEDist_CXSP (hat := hat) A' v hav hvt ≤
+          A.pairEDist (hat := hat) A' s has hst < X) →
+        A.pairEDist (hat := hat) A' v hav hvt ≤
           ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
               ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
                 (StandardCap.transitionEnd + 11) ^ 2)))
               (4 * (StandardCap.transitionEnd + 11) *
                 (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
-            (A.pairEDist_CXSP (hat := hat) A' t hat le_rfl +
+            (A.pairEDist (hat := hat) A' t hat le_rfl +
               ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   obtain ⟨ε₀, hε₀, θbar, n₀, hθbar, hCC⟩ := hCC
   refine ⟨ε₀, hε₀, θbar, n₀, hθbar, ?_⟩
@@ -541,7 +543,7 @@ theorem pairEDist_window_of_CC_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     hclassA hclassA' hslab
   have hcA := hmain n θ hθ hθB t ht Q hQ a hat hwin y A hRA
   have hcB := hmain n θ hθ hθB t ht Q hQ a hat hwin x A' hRA'
-  exact pairEDist_window_of_largeCap_count_C11SP (H := H)
+  exact pairEDist_window_of_largeCap_count (H := H)
     (a := a) (t := t) (hat := hat) (params := params) (records n) (h6 n) (h5 n) hε hD
     hdisj A A' hΛ n₀ hclassA hclassA' hcA hcB hslab
 

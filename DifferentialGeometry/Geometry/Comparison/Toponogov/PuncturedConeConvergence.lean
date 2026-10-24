@@ -48,10 +48,10 @@ theorem PuncturedConeApproximation.exists_local_isometry_of_rescaled_convergence
   have hsmall : r < R := by linarith
   let K := closedBall p r
   have hK : IsCompact K := hcompact.of_isClosed_subset isClosed_closedBall
-    (closedBall_subset_closedBall hsmall.le)
+    (_root_.Metric.closedBall_subset_closedBall hsmall.le)
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let p0 : K := ⟨p, mem_closedBall_self hr.le⟩
-  have hKR : K ⊆ closedBall p R := closedBall_subset_closedBall hsmall.le
+  have hKR : K ⊆ closedBall p R := _root_.Metric.closedBall_subset_closedBall hsmall.le
   have hpR : p ∈ closedBall p R := mem_closedBall_self hR.le
   have hwithin : Tendsto rho atTop (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨hrho0, Eventually.of_forall hrho⟩
@@ -180,7 +180,7 @@ private theorem exists_cone_coordinates_of_local_isometry
       rw [hGp]
       exact a.property
     · intro hz
-      obtain ⟨a, ha⟩ := hcover ((ball_subset_ball hd16.le) hz)
+      obtain ⟨a, ha⟩ := hcover ((_root_.Metric.ball_subset_ball hd16.le) hz)
       have haU : (a : X) ∈ U := by
         change dist a p0 < delta
         rw [← hF.dist_eq a p0, ha]

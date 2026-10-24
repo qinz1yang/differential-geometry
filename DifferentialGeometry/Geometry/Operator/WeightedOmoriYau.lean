@@ -2,6 +2,7 @@ import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 
@@ -131,7 +132,7 @@ theorem weightedOmoriYau_of_upperSupports
       (I := I) (LeviCivita (I := I) g) g hmetric
         hv_min hv_mdiff hv_eventually hgrad_v
   have hgrad_v_zero : gradientFun (I := I) g v x = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hv_min hv_mdiff
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hv_min hv_mdiff
   have hgrad_sum :
       gradientFun (I := I) g u x +
           delta • gradientFun (I := I) g phi x = 0 := by

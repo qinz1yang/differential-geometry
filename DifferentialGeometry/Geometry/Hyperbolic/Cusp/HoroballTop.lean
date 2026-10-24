@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry Differenti
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem conj_homotopic_refl_CPF3 {X : Type*} [TopologicalSpace X] {a b : X} (wv : Path a b)
+theorem conj_homotopic_refl {X : Type*} [TopologicalSpace X] {a b : X} (wv : Path a b)
     (γ : Path a a) (h : γ.Homotopic (Path.refl a)) :
     (wv.symm.trans (γ.trans wv)).Homotopic (Path.refl b) := by
   have h1 : (wv.symm.trans (γ.trans wv)).Homotopic (wv.symm.trans ((Path.refl a).trans wv)) :=
@@ -20,7 +20,7 @@ theorem conj_homotopic_refl_CPF3 {X : Type*} [TopologicalSpace X] {a b : X} (wv 
   have h3 : (wv.symm.trans wv).Homotopic (Path.refl b) := Path.Homotopic.symm ⟨Path.Homotopy.reflSymmTrans wv⟩
   exact h1.trans ((Path.Homotopic.hcomp (Path.Homotopic.refl _) h2).trans h3)
 
-theorem semicircle_nullhomotopic_CPF3 {X : Type*} [TopologicalSpace X]
+theorem semicircle_nullhomotopic {X : Type*} [TopologicalSpace X]
     (ψ : CuspHalfSpace → X) (hψ : Continuous ψ) {cov : E2 → Topology.Torus} (hcov : Continuous cov)
     (x0 x1 : E2) (Lp : Path x0 x1) (hxx : cov x1 = cov x0)
     (hnull : ∀ Γ : C(unitInterval, X), (∀ s, Γ s = ψ (cov (Lp s), halfZero)) →
@@ -42,7 +42,7 @@ theorem semicircle_nullhomotopic_CPF3 {X : Type*} [TopologicalSpace X]
       source' := by simp
       target' := by simp [hxx] }
   have hΓ : Γp.Homotopic (Path.refl _) := hnull Γp.toContinuousMap (fun s => rfl)
-  have hL1 := conj_homotopic_refl_CPF3 wv Γp hΓ
+  have hL1 := conj_homotopic_refl wv Γp hΓ
   let v0 : Path (emb x0 1) (emb x0 0) :=
     { toFun := fun s => emb x0 (1 - (s : ℝ))
       continuous_toFun := by
@@ -91,7 +91,7 @@ theorem continuous_scCurve (x0 x1 : E2) (R : ℝ) : Continuous (scCurve x0 x1 R)
   have h2 : Continuous (scH R) := continuous_iff_continuousAt.mpr fun τ => (hasDerivAt_scH R τ).continuousAt
   fun_prop
 
-theorem loop_false_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
+theorem loop_false {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
     (ψ : CuspHalfSpace → Hm.Carrier) (hψ : ContMDiff halfCollarModel (𝓡 3) ∞ ψ)
     (hψinj : Function.Injective ψ)
     (hiso : ∀ p (v w : TangentSpace halfCollarModel p),
@@ -106,7 +106,7 @@ theorem loop_false_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCu
     False := by
   have hℓpos : 0 < ‖x1 - x0‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   obtain ⟨a, R, ha, hR, hFa, hHa, hHma, hHge, hHgt⟩ :=
-    exists_semicircle_CPF3 (s := 1) (ℓ := ‖x1 - x0‖) one_pos hℓpos
+    exists_semicircle (s := 1) (ℓ := ‖x1 - x0‖) one_pos hℓpos
   have hγm := scCurve_neg hFa hHma hne
   have hγp := scCurve_pos hFa hHa hne
   have hgeo := scCurve_geodesic C ψ hψ hiso hcov hcovm hne hR hHge
@@ -123,14 +123,14 @@ theorem loop_false_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCu
   let P : C(unitInterval, Hm.Carrier) :=
     ⟨fun s => ψ (cuspChart cov (scCurve x0 x1 R (-a + 2 * a * (s : ℝ)))),
       hcontc.comp (by fun_prop)⟩
-  have hPnull := semicircle_nullhomotopic_CPF3 ψ hψ.continuous hcov.continuous x0 x1 Lp hxx hnull
+  have hPnull := semicircle_nullhomotopic ψ hψ.continuous hcov.continuous x0 x1 Lp hxx hnull
     σ P (fun s => rfl)
   have hc0 : ψ (cuspChart cov (scCurve x0 x1 R (-a))) = ψ (cov x0, hp 1) := by
     rw [hγm, cuspChart_emb]
   have hPnull' : P.HomotopicRel (ContinuousMap.const unitInterval
       (ψ (cuspChart cov (scCurve x0 x1 R (-a))))) {0, 1} := by
     rw [hc0]; exact hPnull
-  have hconst := horo_hadamard_CPF3 Hm ha hgeo hcontc.continuousOn P (fun s => rfl) hPnull' a
+  have hconst := horo_hadamard Hm ha hgeo hcontc.continuousOn P (fun s => rfl) hPnull' a
     ⟨by linarith, le_rfl⟩
   have hinj := hψinj hconst
   have hdepth : hp 1 = hp (scH R 0) := by

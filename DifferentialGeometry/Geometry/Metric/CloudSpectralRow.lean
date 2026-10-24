@@ -12,7 +12,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem cfs04_row
+theorem exists_spectral_selection_of_nearest_plane_approximation
     (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ B E : ℕ → ℝ≥0,
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -83,7 +83,7 @@ theorem cfs04_row
   refine ⟨h1, h2, h3, fun x₀ hx₀ v hv => ⟨(h4 x₀ hx₀ v hv).1, (h4 x₀ hx₀ v hv).2.1,
     (h4 x₀ hx₀ v hv).2.2, ?_⟩⟩
   have hℓ : (0 : ℝ) < ℓ := by positivity
-  exact cfs04_orthogonal_span_clause hI.toFinset r
+  exact orthogonal_span_clause hI.toFinset r
     (fun i hi => hrmin.trans_le (hlower i (hIS (hI.mem_toFinset.mp hi)))) P hℓ
     (hI.mem_toFinset.mpr hx₀) hv
 

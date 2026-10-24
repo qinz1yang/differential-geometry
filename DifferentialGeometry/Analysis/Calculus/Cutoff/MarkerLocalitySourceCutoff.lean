@@ -321,8 +321,7 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
     exact (contDiff_cfsRamp hχ _ _).comp hsum
   · intro z
     exact hχI _
-  ·
-    rintro p ⟨i, hpU, hη⟩
+  · rintro p ⟨i, hpU, hη⟩
     have hζ1 := hplateau i p hpU hη
     have hRi := hR i
     obtain ⟨hu1, hv1⟩ := hblock i p
@@ -343,8 +342,7 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
           Finset.single_le_sum (fun j _ => (hgmem j (F p)).1) (Finset.mem_univ i)
     rw [hψfun]
     exact cfsRamp_eq_one hχ1 (by norm_num) hsum1
-  ·
-    intro p hsupp
+  · intro p hsupp
     by_contra hnot0
     have hnot : ∀ i, p ∈ U i → 13 / 2 < ‖η i p‖ := fun i hi =>
       not_le.mp fun h => hnot0 ⟨i, hi, h⟩

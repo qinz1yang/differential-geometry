@@ -21,8 +21,8 @@ def doubleMarking : BallMarking M Bool where
     intro b e h
     cases b <;> cases e
     · exact False.elim (h rfl)
-    · exact hdisj.mono_right (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num)))
-    · exact hdisj.symm.mono_right (Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num)))
+    · exact hdisj.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
+    · exact hdisj.symm.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
     · exact False.elim (h rfl)
 
 theorem doubleMarking_ballImages :

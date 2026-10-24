@@ -184,6 +184,28 @@ theorem IsPathLiftOn.contMDiffOn {f : N → M} (hf : IsLocalDiffeomorph J I ∞ 
     (heq.eq_of_nhdsWithin hs)
 
 omit [FiniteDimensional ℝ E] [IsManifold J ∞ N] [IsManifold I ∞ M] in
+theorem IsPathLiftOn.contMDiffOn_one {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
+    {γ : ℝ → M} {z : N} {a t : ℝ} {η : ℝ → N}
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a t)) (hη : IsPathLiftOn f γ z a t η) :
+    ContMDiffOn 𝓘(ℝ, ℝ) J 1 η (Icc a t) := by
+  intro s hs
+  obtain ⟨Φ, hsΦ, hfΦ⟩ := hf (η s)
+  have htarget : γ s ∈ Φ.target := by
+    rw [← hη.2.2 s hs, hfΦ hsΦ]
+    exact Φ.map_source hsΦ
+  have hsymm : ContMDiffAt I J 1 Φ.symm (γ s) :=
+    (Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds htarget)).of_le (by simp)
+  have hev : ∀ᶠ r in 𝓝[Icc a t] s, η r ∈ Φ.source :=
+    (hη.1 s hs).preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hsΦ)
+  have heq : η =ᶠ[𝓝[Icc a t] s] (Φ.symm ∘ γ) := by
+    filter_upwards [hev, self_mem_nhdsWithin] with r hr hrI
+    change η r = Φ.toPartialEquiv.symm (γ r)
+    rw [← hη.2.2 r hrI, hfΦ hr]
+    exact (Φ.toPartialEquiv.left_inv hr).symm
+  exact (hsymm.comp_contMDiffWithinAt s (hγ s hs)).congr_of_eventuallyEq heq
+    (heq.eq_of_nhdsWithin hs)
+
+omit [FiniteDimensional ℝ E] [IsManifold J ∞ N] [IsManifold I ∞ M] in
 theorem IsPathLiftOn.pathELength_eq [∀ x : N, ENorm (TangentSpace J x)]
     [∀ x : M, ENorm (TangentSpace I x)] {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
     (hnorm : ∀ (x : N) (v : TangentSpace J x), ‖mfderiv J I f x v‖ₑ = ‖v‖ₑ) {γ : ℝ → M}

@@ -55,7 +55,7 @@ theorem IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
     (F : C(ℝ, ℝ)) (n : ℤ)
     (hlift : ∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle))
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) : n = 1 ∨ n = -1 := by
-  obtain ⟨G, m, hGlift, hGshift⟩ := exists_real_lift_with_integer_shift τ
+  obtain ⟨G, m, hGlift, hGshift⟩ := DifferentialGeometry.Topology.exists_real_lift_with_integer_shift τ
   have hcompLift : ∀ t : ℝ, ((G.comp F) t : loopCircle) = (τ.comp ρ) (t : loopCircle) := by
     intro t
     change (G (F t) : loopCircle) = τ (ρ (t : loopCircle))

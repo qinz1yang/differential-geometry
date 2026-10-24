@@ -16,7 +16,7 @@ namespace KleinerLottApprox
 variable {X' : Type u'} {X : Type u} {Y : Type v} [MetricSpace X'] [MetricSpace X] [MetricSpace Y]
   {p : X} {q : Y} {δ : ℝ}
 
-def transportBall_BCG1 (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'} (hp : φ p' = p)
+def transportBall (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'} (hp : φ p' = p)
     (hiso : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
     (himg : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) : KleinerLottApprox p' q δ where
   error_pos := f.error_pos
@@ -43,17 +43,17 @@ def transportBall_BCG1 (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'} 
       exact ⟨x, hx, rfl⟩
     exact (infDist_le_infDist_of_subset hsub f.image_nonempty).trans (f.coverage y hy)
 
-theorem transportBall_toFun_BCG1 (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'}
+theorem transportBall_toFun (f : KleinerLottApprox p q δ) (φ : X' → X) {p' : X'}
     (hp : φ p' = p)
     (hiso : ∀ x ∈ ball p' δ⁻¹, ∀ y ∈ ball p' δ⁻¹, dist (φ x) (φ y) = dist x y)
     (himg : ball p δ⁻¹ ⊆ φ '' ball p' δ⁻¹) (x : X') :
-    (f.transportBall_BCG1 φ hp hiso himg).toFun x = f.toFun (φ x) := rfl
+    (f.transportBall φ hp hiso himg).toFun x = f.toFun (φ x) := rfl
 
 end KleinerLottApprox
 
 namespace PointedBallApprox
 
-theorem exists_kleinerLott_with_first_coordinate_BCG1 {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
+theorem exists_kleinerLott_with_first_coordinate {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
     {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
     (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type v} (Φ : Xs → ℝ) (τ : Xs → T)
     (dT : T → T → ℝ) (hbase : Φ p₀ = 0)

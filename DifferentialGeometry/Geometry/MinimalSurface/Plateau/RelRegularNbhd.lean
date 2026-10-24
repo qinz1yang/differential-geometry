@@ -19,7 +19,7 @@ section Notion
 
 variable {M : Type u} [TopologicalSpace M]
 
-def IsRelRegularNbhd_R10 (f : C(closedDisk, M)) (Nb : Set M) (R : M → M) : Prop :=
+def IsRelRegularNbhd (f : C(closedDisk, M)) (Nb : Set M) (R : M → M) : Prop :=
   IsCompact Nb ∧ IsConnected Nb ∧
   (∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
     (hb : EuclideanSpace ℝ (Fin N') → M), Ab.faces.Finite ∧
@@ -34,7 +34,7 @@ def IsRelRegularNbhd_R10 (f : C(closedDisk, M)) (Nb : Set M) (R : M → M) : Pro
   ∃ hLN : Set.range f ⊆ Nb, ∀ x₀ : Set.range f, Function.Surjective
     (FundamentalGroup.map (⟨Set.inclusion hLN, continuous_inclusion hLN⟩ : C(Set.range f, Nb)) x₀)
 
-theorem joinedIn_retraction_R10 {Nb : Set M} {R : M → M} {H : unitInterval × M → M}
+theorem joinedIn_retraction {Nb : Set M} {R : M → M} {H : unitInterval × M → M}
     (hHc : ContinuousOn H (univ ×ˢ Nb)) (hH0 : ∀ x ∈ Nb, H (0, x) = x)
     (hH1 : ∀ x ∈ Nb, H (1, x) = R x) (hHm : ∀ t, MapsTo (fun x => H (t, x)) Nb Nb)
     {x : M} (hx : x ∈ Nb) : JoinedIn Nb x (R x) := by
@@ -46,16 +46,16 @@ theorem joinedIn_retraction_R10 {Nb : Set M} {R : M → M} {H : unitInterval × 
       target' := hH1 x hx }
   exact ⟨γ, fun t => hHm t hx⟩
 
-theorem isPathConnected_of_deformation_R10 {S Nb : Set M} (hSN : S ⊆ Nb) (hS : IsPathConnected S)
+theorem isPathConnected_of_deformation {S Nb : Set M} (hSN : S ⊆ Nb) (hS : IsPathConnected S)
     {R : M → M} (hRm : MapsTo R Nb S) {H : unitInterval × M → M}
     (hHc : ContinuousOn H (univ ×ˢ Nb)) (hH0 : ∀ x ∈ Nb, H (0, x) = x)
     (hH1 : ∀ x ∈ Nb, H (1, x) = R x) (hHm : ∀ t, MapsTo (fun x => H (t, x)) Nb Nb) :
     IsPathConnected Nb := by
   obtain ⟨x₀, hx₀, hjoin⟩ := hS
   refine ⟨x₀, hSN hx₀, fun {y} hy => ?_⟩
-  exact ((hjoin (hRm hy)).mono hSN).trans (joinedIn_retraction_R10 hHc hH0 hH1 hHm hy).symm
+  exact ((hjoin (hRm hy)).mono hSN).trans (joinedIn_retraction hHc hH0 hH1 hHm hy).symm
 
-theorem surjective_fundamentalGroup_inclusion_R10 {S Nb : Set M} (hSN : S ⊆ Nb)
+theorem surjective_fundamentalGroup_inclusion {S Nb : Set M} (hSN : S ⊆ Nb)
     {R : M → M} (hRc : ContinuousOn R Nb) (hRm : MapsTo R Nb S) (hRfix : ∀ x ∈ S, R x = x)
     {H : unitInterval × M → M} (hHc : ContinuousOn H (univ ×ˢ Nb))
     (hH0 : ∀ x ∈ Nb, H (0, x) = x) (hH1 : ∀ x ∈ Nb, H (1, x) = R x)
@@ -82,7 +82,7 @@ theorem surjective_fundamentalGroup_inclusion_R10 {S Nb : Set M} (hSN : S ⊆ Nb
   exact (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e ι
     (fun x => Subtype.ext (hRfix x.1 x.2)) x₀).2
 
-theorem IsRelRegularNbhd_R10.of_collapse {f : C(closedDisk, M)} {Nb : Set M} {R : M → M}
+theorem IsRelRegularNbhd.of_collapse {f : C(closedDisk, M)} {Nb : Set M} {R : M → M}
     (hc : IsCompact Nb)
     (hman : ∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
       (hb : EuclideanSpace ℝ (Fin N') → M), Ab.faces.Finite ∧
@@ -95,15 +95,15 @@ theorem IsRelRegularNbhd_R10.of_collapse {f : C(closedDisk, M)} {Nb : Set M} {R 
     (hHc : ContinuousOn H (univ ×ˢ Nb)) (hH0 : ∀ x ∈ Nb, H (0, x) = x)
     (hH1 : ∀ x ∈ Nb, H (1, x) = R x) (hHfix : ∀ t, ∀ x ∈ Set.range f, H (t, x) = x)
     (hHm : ∀ t, MapsTo (fun x => H (t, x)) Nb Nb) :
-    IsRelRegularNbhd_R10 f Nb R :=
-  ⟨hc, (isPathConnected_of_deformation_R10 hLN (isPathConnected_range f.continuous) hRm hHc hH0
+    IsRelRegularNbhd f Nb R :=
+  ⟨hc, (isPathConnected_of_deformation hLN (isPathConnected_range f.continuous) hRm hHc hH0
       hH1 hHm).isConnected, hman, hbd, hint, hRc, hRm, hRfix,
     ⟨H, hHc, hH0, hH1, hHfix, hHm⟩,
-    hLN, surjective_fundamentalGroup_inclusion_R10 hLN hRc hRm hRfix hHc hH0 hH1 hHm⟩
+    hLN, surjective_fundamentalGroup_inclusion hLN hRc hRm hRfix hHc hH0 hH1 hHm⟩
 
 end Notion
 
-theorem exists_continuousOn_leftInverse_R10 {X Y : Type*} [TopologicalSpace X] [Nonempty X]
+theorem exists_continuousOn_leftInverse {X Y : Type*} [TopologicalSpace X] [Nonempty X]
     [TopologicalSpace Y] [T2Space Y] {K : Set X} (hK : IsCompact K) {h : X → Y}
     (hc : ContinuousOn h K) (hi : InjOn h K) :
     ∃ g : Y → X, ContinuousOn g (h '' K) ∧ MapsTo g (h '' K) K ∧ (∀ x ∈ K, g (h x) = x) ∧
@@ -128,11 +128,11 @@ section PL
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem isCompact_space_of_finite_R10 (K : _root_.Geometry.SimplicialComplex ℝ F)
+theorem isCompact_space_of_finite (K : _root_.Geometry.SimplicialComplex ℝ F)
     (hK : K.faces.Finite) : IsCompact K.space :=
   hK.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull (𝕜 := ℝ)
 
-def preparedImageComplex_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
+def preparedImageComplex (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F) : _root_.Geometry.SimplicialComplex ℝ F where
   faces := {t | t ∈ A.faces ∧ ∃ s ∈ T.faces, (t : Set F) ⊆ φ '' (s : Set ℂ)}
   isRelLowerSet_faces := by
@@ -142,14 +142,14 @@ def preparedImageComplex_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ
   indep h := A.indep h.1
   inter_subset_convexHull h₁ h₂ := A.inter_subset_convexHull h₁.1 h₂.1
 
-theorem preparedImageComplex_faces_subset_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ)
+theorem preparedImageComplex_faces_subset (T : _root_.Geometry.SimplicialComplex ℝ ℂ)
     (φ : ℂ → F) (A : _root_.Geometry.SimplicialComplex ℝ F) :
-    (preparedImageComplex_R10 T φ A).faces ⊆ A.faces := fun _ ht => ht.1
+    (preparedImageComplex T φ A).faces ⊆ A.faces := fun _ ht => ht.1
 
-theorem preparedImageComplex_space_R10 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
+theorem preparedImageComplex_space (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F)
     (hface : ∀ s ∈ T.faces, ∃ t ∈ A.faces, (t : Set F) = φ '' (s : Set ℂ)) :
-    (preparedImageComplex_R10 T φ A).space = simplicialMap T φ '' T.space := by
+    (preparedImageComplex T φ A).space = simplicialMap T φ '' T.space := by
   classical
   apply Subset.antisymm
   · intro y hy
@@ -165,12 +165,12 @@ theorem preparedImageComplex_space_R10 (T : _root_.Geometry.SimplicialComplex �
     have hmem : simplicialMap T φ x ∈ convexHull ℝ (t : Set F) := by
       rw [hts, ← Finset.coe_image, ← image_convexHull_simplicialMap_of_finiteDimensional T φ hs]
       exact mem_image_of_mem _ hxs
-    exact (preparedImageComplex_R10 T φ A).convexHull_subset_space ⟨ht, s, hs, hts.subset⟩ hmem
+    exact (preparedImageComplex T φ A).convexHull_subset_space ⟨ht, s, hs, hts.subset⟩ hmem
 
 variable [FiniteDimensional ℝ F]
 
 open Classical in
-theorem exists_derivedNbhd_collapse_R10 (A L : _root_.Geometry.SimplicialComplex ℝ F)
+theorem exists_derivedNbhd_collapse (A L : _root_.Geometry.SimplicialComplex ℝ F)
     (hAfin : A.faces.Finite) (hA : IsCombinatorialManifoldWithBoundary 3 A)
     (hL : L.faces ⊆ A.faces) :
     ∃ (Ab : _root_.Geometry.SimplicialComplex ℝ F) (P : F → F) (Hm : unitInterval × F → F),
@@ -216,13 +216,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsPreparedSheetComplex_FIX.range_eq_R10 {f : C(closedDisk, M)} {F : ℂ → M}
+theorem IsPreparedSheetComplex.range_eq {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h) :
-    Set.range f = h '' (preparedImageComplex_R10 T φ A).space := by
-  rw [preparedImageComplex_space_R10 T φ A fun s hs =>
+    (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) :
+    Set.range f = h '' (preparedImageComplex T φ A).space := by
+  rw [preparedImageComplex_space T φ A fun s hs =>
     ⟨s.image φ, (hprep.face_map s hs).1, Finset.coe_image⟩, image_image]
   have h1 : Set.range f = diskExtension f '' Metric.closedBall (0 : ℂ) 1 := by
     ext y
@@ -235,22 +235,22 @@ theorem IsPreparedSheetComplex_FIX.range_eq_R10 {f : C(closedDisk, M)} {F : ℂ 
   exact image_congr fun z hz => (hprep.factor z hz).symm
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
+theorem relative_regular_nbhd_spine [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h) :
-    ∃ (Nb : Set M) (R : M → M), IsRelRegularNbhd_R10 f Nb R ∧ Nb ⊆ h '' A.space := by
-  set L := preparedImageComplex_R10 T φ A with hLdef
-  have hLA : L.faces ⊆ A.faces := preparedImageComplex_faces_subset_R10 T φ A
+    (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) :
+    ∃ (Nb : Set M) (R : M → M), IsRelRegularNbhd f Nb R ∧ Nb ⊆ h '' A.space := by
+  set L := preparedImageComplex T φ A with hLdef
+  have hLA : L.faces ⊆ A.faces := preparedImageComplex_faces_subset T φ A
   have hLAs : L.space ⊆ A.space := fun x hx => by
     obtain ⟨t, ht, hxt⟩ := _root_.Geometry.SimplicialComplex.mem_space_iff.mp hx
     exact A.convexHull_subset_space (hLA ht) hxt
   obtain ⟨Ab, P, Hm, hfin, hman, hsub, hLsub, hnhds, hPc, hPm, hPfix, hHc, hH0, hH1, hHfix,
-    hHm⟩ := exists_derivedNbhd_collapse_R10 A L hprep.A_finite hprep.A_manifold hLA
-  obtain ⟨g, hgc, hgm, hgh, hhg⟩ := exists_continuousOn_leftInverse_R10
-    (isCompact_space_of_finite_R10 A hprep.A_finite) hprep.h_cont hprep.h_inj
-  have hrange : Set.range f = h '' L.space := hprep.range_eq_R10
+    hHm⟩ := exists_derivedNbhd_collapse A L hprep.A_finite hprep.A_manifold hLA
+  obtain ⟨g, hgc, hgm, hgh, hhg⟩ := exists_continuousOn_leftInverse
+    (isCompact_space_of_finite A hprep.A_finite) hprep.h_cont hprep.h_inj
+  have hrange : Set.range f = h '' L.space := hprep.range_eq
   have hNbA : h '' Ab.space ⊆ h '' A.space := image_mono hsub
   have hgNb : MapsTo g (h '' Ab.space) Ab.space := by
     rintro _ ⟨x, hx, rfl⟩
@@ -267,17 +267,15 @@ theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : 
     rw [hrange]
     exact image_mono hLsub
   refine ⟨h '' Ab.space, fun y => h (P (g y)), ?_, hNbA⟩
-  refine IsRelRegularNbhd_R10.of_collapse
-    ((isCompact_space_of_finite_R10 Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
+  refine IsRelRegularNbhd.of_collapse
+    ((isCompact_space_of_finite Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
     ⟨N, Ab, h, hfin, hman, hprep.h_cont.mono hsub, hprep.h_inj.mono hsub, rfl⟩ ?_ ?_ hLN ?_ ?_ ?_
     (fun p => h (Hm (p.1, g p.2))) ?_ ?_ ?_ ?_ ?_
-  ·
-    intro θ
+  · intro θ
     have hfr := hprep.bdry_frontier θ
     rw [frontier, Set.mem_sdiff] at hfr ⊢
     exact ⟨subset_closure (hLN ⟨_, rfl⟩), fun hi => hfr.2 (interior_mono hNbA hi)⟩
-  ·
-    intro z hz
+  · intro z hz
     have hU := hprep.int_interior z hz
     obtain ⟨hx₀L, hx₀⟩ := hgL (f z) ⟨z, rfl⟩
     obtain ⟨V, hVo, hx₀V, hVA⟩ := mem_nhdsWithin.mp (hnhds (g (f z)) hx₀L)
@@ -293,18 +291,14 @@ theorem relative_regular_nbhd_spine_R10 [T2Space M] {f : C(closedDisk, M)} {F : 
     · have hy : f z ∈ g ⁻¹' V ∩ h '' A.space := ⟨hx₀V, interior_subset hU⟩
       rw [hW] at hy
       exact hy.1
-  ·
-    exact hprep.h_cont.comp (hPc.comp hgcN hgNb) fun x hx => hLAs (hPm (hgNb hx))
-  ·
-    intro y hy
+  · exact hprep.h_cont.comp (hPc.comp hgcN hgNb) fun x hx => hLAs (hPm (hgNb hx))
+  · intro y hy
     rw [hrange]
     exact mem_image_of_mem h (hPm (hgNb hy))
-  ·
-    intro y hy
+  · intro y hy
     obtain ⟨hyL, hhy⟩ := hgL y hy
     rw [hPfix _ hyL, hhy]
-  ·
-    have hin : ContinuousOn (fun p : unitInterval × M => (p.1, g p.2)) (univ ×ˢ (h '' Ab.space)) :=
+  · have hin : ContinuousOn (fun p : unitInterval × M => (p.1, g p.2)) (univ ×ˢ (h '' Ab.space)) :=
       continuousOn_fst.prodMk (hgcN.comp continuousOn_snd fun p hp => hp.2)
     exact hprep.h_cont.comp (hHc.comp hin fun p hp => ⟨mem_univ _, hgNb hp.2⟩)
       fun p hp => hsub (hHm p.1 (hgNb hp.2))

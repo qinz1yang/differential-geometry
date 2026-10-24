@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRankTri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section

@@ -11,14 +11,14 @@ open scoped Topology Nat ContDiff
 
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
-def forceSum_F3C (g wv : ℕ → ℝ) (k : ℕ) : ℝ :=
+def forceSum (g wv : ℕ → ℝ) (k : ℕ) : ℝ :=
   ∑ i ∈ range (k + 1), (k.choose i : ℝ) *
     (∑ a ∈ range (i + 1), (i.choose a : ℝ) * g a * wv (i - a)) * wv (k - i)
 
-theorem forceSum_mono_F3C {g g' wv wv' : ℕ → ℝ} (k : ℕ) (hg : ∀ a, 0 ≤ g a)
+theorem forceSum_mono {g g' wv wv' : ℕ → ℝ} (k : ℕ) (hg : ∀ a, 0 ≤ g a)
     (hwv : ∀ m, 0 ≤ wv m) (hgg : ∀ a ≤ k, g a ≤ g' a) (hwvwv : ∀ m ≤ k, wv m ≤ wv' m) :
-    forceSum_F3C g wv k ≤ forceSum_F3C g' wv' k := by
-  unfold forceSum_F3C
+    forceSum g wv k ≤ forceSum g' wv' k := by
+  unfold forceSum
   refine sum_le_sum fun i hi => ?_
   have hik : i ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hi)
   have hin : 0 ≤ ∑ a ∈ range (i + 1), (i.choose a : ℝ) * g a * wv (i - a) :=
@@ -36,23 +36,23 @@ theorem forceSum_mono_F3C {g g' wv wv' : ℕ → ℝ} (k : ℕ) (hg : ∀ a, 0 �
       (hwvwv _ ((Nat.sub_le _ _).trans hik)) (hwv _)
       (mul_nonneg (Nat.cast_nonneg _) ((hg a).trans (hgg a (hai.trans hik))))
 
-theorem forceSum_succ_eq_F3C (g wv : ℕ → ℝ) (n : ℕ) :
-    forceSum_F3C g wv (n + 1) =
+theorem forceSum_succ_eq (g wv : ℕ → ℝ) (n : ℕ) :
+    forceSum g wv (n + 1) =
       (∑ i ∈ range n, ((n + 1).choose (i + 1) : ℝ) *
         (∑ a ∈ range (i + 2), ((i + 1).choose a : ℝ) * g a * wv (i + 1 - a)) * wv (n - i)) +
       (∑ a ∈ range (n + 1), ((n + 1).choose (a + 1) : ℝ) * g (a + 1) * wv (n - a)) * wv 0 +
       2 * (g 0 * wv 0 * wv (n + 1)) := by
-  unfold forceSum_F3C
+  unfold forceSum
   rw [sum_range_succ, sum_range_succ', sum_range_succ' _ (n + 1)]
   simp only [Nat.choose_self, Nat.choose_zero_right, Nat.cast_one, Nat.sub_self,
     Nat.sub_zero, zero_add, range_one, sum_singleton, one_mul, Nat.succ_sub_succ_eq_sub]
   ring
 
-theorem forceSum_le_of_top_F3C {g wv wb : ℕ → ℝ} {Y : ℝ} (n : ℕ) (hg : ∀ a, 0 ≤ g a)
+theorem forceSum_le_of_top {g wv wb : ℕ → ℝ} {Y : ℝ} (n : ℕ) (hg : ∀ a, 0 ≤ g a)
     (hwv : ∀ m, 0 ≤ wv m) (hwb : ∀ m, 0 ≤ wb m) (hwvwb : ∀ m ≤ n, wv m ≤ wb m)
     (htop : wv (n + 1) ≤ Y) :
-    forceSum_F3C g wv (n + 1) ≤ forceSum_F3C g wb (n + 1) + 2 * (g 0 * wb 0 * Y) := by
-  rw [forceSum_succ_eq_F3C, forceSum_succ_eq_F3C]
+    forceSum g wv (n + 1) ≤ forceSum g wb (n + 1) + 2 * (g 0 * wb 0 * Y) := by
+  rw [forceSum_succ_eq, forceSum_succ_eq]
   have h1 : (∑ i ∈ range n, ((n + 1).choose (i + 1) : ℝ) *
         (∑ a ∈ range (i + 2), ((i + 1).choose a : ℝ) * g a * wv (i + 1 - a)) * wv (n - i)) ≤
       ∑ i ∈ range n, ((n + 1).choose (i + 1) : ℝ) *
@@ -75,13 +75,13 @@ theorem forceSum_le_of_top_F3C {g wv wb : ℕ → ℝ} {Y : ℝ} (n : ℕ) (hg :
   have h4 : 0 ≤ g 0 * wb 0 * wb (n + 1) := mul_nonneg (mul_nonneg (hg 0) (hwb 0)) (hwb _)
   linarith
 
-theorem forceSum_closed_F3C (A W h : ℝ) (k : ℕ) :
-    forceSum_F3C (fun a => A * h ^ a * risingF_F3C (1 / 2) a)
-      (fun m => W * h ^ m * risingF_F3C (1 / 2) m) k =
-      A * W ^ 2 * h ^ k * risingF_F3C (3 / 2) k := by
-  unfold forceSum_F3C
-  have hinner : ∀ i, (∑ a ∈ range (i + 1), (i.choose a : ℝ) * (A * h ^ a * risingF_F3C (1 / 2) a) *
-      (W * h ^ (i - a) * risingF_F3C (1 / 2) (i - a))) = A * W * h ^ i * risingF_F3C 1 i := by
+theorem forceSum_closed (A W h : ℝ) (k : ℕ) :
+    forceSum (fun a => A * h ^ a * risingF (1 / 2) a)
+      (fun m => W * h ^ m * risingF (1 / 2) m) k =
+      A * W ^ 2 * h ^ k * risingF (3 / 2) k := by
+  unfold forceSum
+  have hinner : ∀ i, (∑ a ∈ range (i + 1), (i.choose a : ℝ) * (A * h ^ a * risingF (1 / 2) a) *
+      (W * h ^ (i - a) * risingF (1 / 2) (i - a))) = A * W * h ^ i * risingF 1 i := by
     intro i
     have := risingF_F3C_add (1 / 2) (1 / 2) i
     rw [show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num] at this
@@ -89,10 +89,10 @@ theorem forceSum_closed_F3C (A W h : ℝ) (k : ℕ) :
     refine sum_congr rfl fun a ha => ?_
     have hai : a ≤ i := Nat.lt_succ_iff.mp (mem_range.mp ha)
     have hp : h ^ a * h ^ (i - a) = h ^ i := by rw [← pow_add, Nat.add_sub_cancel' hai]
-    calc (i.choose a : ℝ) * (A * h ^ a * risingF_F3C (1 / 2) a) *
-          (W * h ^ (i - a) * risingF_F3C (1 / 2) (i - a))
+    calc (i.choose a : ℝ) * (A * h ^ a * risingF (1 / 2) a) *
+          (W * h ^ (i - a) * risingF (1 / 2) (i - a))
         = A * W * (h ^ a * h ^ (i - a)) *
-          ((i.choose a : ℝ) * risingF_F3C (1 / 2) a * risingF_F3C (1 / 2) (i - a)) := by ring
+          ((i.choose a : ℝ) * risingF (1 / 2) a * risingF (1 / 2) (i - a)) := by ring
       _ = _ := by rw [hp]
   simp_rw [hinner]
   have := risingF_F3C_add 1 (1 / 2) k
@@ -101,17 +101,17 @@ theorem forceSum_closed_F3C (A W h : ℝ) (k : ℕ) :
   refine sum_congr rfl fun i hi => ?_
   have hik : i ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hi)
   have hp : h ^ i * h ^ (k - i) = h ^ k := by rw [← pow_add, Nat.add_sub_cancel' hik]
-  calc (k.choose i : ℝ) * (A * W * h ^ i * risingF_F3C 1 i) *
-        (W * h ^ (k - i) * risingF_F3C (1 / 2) (k - i))
+  calc (k.choose i : ℝ) * (A * W * h ^ i * risingF 1 i) *
+        (W * h ^ (k - i) * risingF (1 / 2) (k - i))
       = A * W ^ 2 * (h ^ i * h ^ (k - i)) *
-        ((k.choose i : ℝ) * risingF_F3C 1 i * risingF_F3C (1 / 2) (k - i)) := by ring
+        ((k.choose i : ℝ) * risingF 1 i * risingF (1 / 2) (k - i)) := by ring
     _ = _ := by rw [hp]
 
 section Force
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-def forceForm_F3C : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F :=
+def forceForm : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F :=
   -((ContinuousLinearMap.id ℝ (F →L[ℝ] F)).bilinearComp
       (ContinuousLinearMap.apply ℝ (F →L[ℝ] F) (1 : ℂ)) (ContinuousLinearMap.apply ℝ F (1 : ℂ)) +
     (ContinuousLinearMap.id ℝ (F →L[ℝ] F)).bilinearComp
@@ -119,10 +119,10 @@ def forceForm_F3C : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) 
       (ContinuousLinearMap.apply ℝ F Complex.I))
 
 theorem forceForm_F3C_apply (X : ℂ →L[ℝ] (F →L[ℝ] F)) (Y : ℂ →L[ℝ] F) :
-    forceForm_F3C X Y = -(X 1 (Y 1) + X Complex.I (Y Complex.I)) := rfl
+    forceForm X Y = -(X 1 (Y 1) + X Complex.I (Y Complex.I)) := rfl
 
 theorem norm_forceForm_F3C_le :
-    ‖(forceForm_F3C : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F)‖ ≤ 2 := by
+    ‖(forceForm : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F)‖ ≤ 2 := by
   refine ContinuousLinearMap.opNorm_le_bound₂ _ (by norm_num) fun X Y => ?_
   rw [forceForm_F3C_apply, norm_neg]
   have hev : ∀ e : ℂ, ‖e‖ = 1 → ‖X e (Y e)‖ ≤ ‖X‖ * ‖Y‖ := by
@@ -136,29 +136,29 @@ theorem norm_forceForm_F3C_le :
     _ ≤ ‖X‖ * ‖Y‖ + ‖X‖ * ‖Y‖ := add_le_add (hev 1 norm_one) (hev Complex.I Complex.norm_I)
     _ = 2 * ‖X‖ * ‖Y‖ := by ring
 
-theorem norm_iteratedFDeriv_laplacian_le_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
+theorem norm_iteratedFDeriv_laplacian_le {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F} (hv : ContDiffOn ℝ ∞ v Ω)
     (hvV : MapsTo v Ω V)
     (heq : ∀ z ∈ Ω, Laplacian.laplacian v z = -(Γ (v z) (fderiv ℝ v z 1) (fderiv ℝ v z 1) +
       Γ (v z) (fderiv ℝ v z Complex.I) (fderiv ℝ v z Complex.I)))
     {z : ℂ} (hz : z ∈ Ω) (k : ℕ) :
     ‖iteratedFDeriv ℝ k (Laplacian.laplacian v) z‖ ≤
-      2 * forceSum_F3C (fun a => ‖iteratedFDeriv ℝ a (Γ ∘ v) z‖)
+      2 * forceSum (fun a => ‖iteratedFDeriv ℝ a (Γ ∘ v) z‖)
         (fun m => ‖iteratedFDeriv ℝ (m + 1) v z‖) k := by
   set B := ContinuousLinearMap.compL ℝ ℂ F (F →L[ℝ] F) with hB
   set S : ℂ → ℂ →L[ℝ] (F →L[ℝ] F) := fun w => B ((Γ ∘ v) w) (fderiv ℝ v w) with hSdef
   have hΓv : ContDiffOn ℝ ∞ (Γ ∘ v) Ω := hΓ.comp hv hvV
   have hDv : ContDiffOn ℝ ∞ (fderiv ℝ v) Ω := hv.fderiv_of_isOpen hΩ (by simp)
   have hS : ContDiffOn ℝ ∞ S Ω := (B.contDiff.comp_contDiffOn hΓv).clm_apply hDv
-  have hfun : Laplacian.laplacian v =ᶠ[𝓝 z] fun w => forceForm_F3C (S w) (fderiv ℝ v w) := by
+  have hfun : Laplacian.laplacian v =ᶠ[𝓝 z] fun w => forceForm (S w) (fderiv ℝ v w) := by
     filter_upwards [hΩ.mem_nhds hz] with w hw
     rw [heq w hw, forceForm_F3C_apply]
     rfl
   have hk : ((k : ℕ) : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
   rw [(hfun.iteratedFDeriv (𝕜 := ℝ) k).self_of_nhds, ← iteratedFDerivWithin_of_isOpen k hΩ hz]
-  have hbil := forceForm_F3C.norm_iteratedFDerivWithin_le_of_bilinear hS hDv hΩ.uniqueDiffOn hz hk
+  have hbil := forceForm.norm_iteratedFDerivWithin_le_of_bilinear hS hDv hΩ.uniqueDiffOn hz hk
   refine le_trans hbil ?_
-  unfold forceSum_F3C
+  unfold forceSum
   rw [mul_sum, mul_sum]
   refine sum_le_sum fun i hi => ?_
   have hik : i ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hi)
@@ -177,7 +177,7 @@ theorem norm_iteratedFDeriv_laplacian_le_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V
   have h2 := norm_forceForm_F3C_le (F := F)
   have hnn : 0 ≤ (k.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i S Ω z‖ *
       ‖iteratedFDeriv ℝ (k - i + 1) v z‖ := by positivity
-  calc ‖(forceForm_F3C : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F)‖ *
+  calc ‖(forceForm : (ℂ →L[ℝ] (F →L[ℝ] F)) →L[ℝ] (ℂ →L[ℝ] F) →L[ℝ] F)‖ *
         ((k.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i S Ω z‖ *
           ‖iteratedFDeriv ℝ (k - i + 1) v z‖)
       ≤ 2 * ((k.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i S Ω z‖ *
@@ -188,7 +188,7 @@ theorem norm_iteratedFDeriv_laplacian_le_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V
 
 end Force
 
-theorem window_F3C {x₀ y z : ℂ} {r₀ θ : ℝ} {k : ℕ} (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
+theorem window {x₀ y z : ℂ} {r₀ θ : ℝ} {k : ℕ} (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
     (hy : y ∈ ball x₀ r₀) (hz : z ∈ ball y (θ * (r₀ - dist y x₀) / (k + 1))) :
     z ∈ ball x₀ r₀ ∧ ∀ j ≤ k + 1, (r₀ - dist y x₀) ^ j ≤ 2 * (r₀ - dist z x₀) ^ j := by
   set δ := r₀ - dist y x₀ with hδdef
@@ -225,7 +225,7 @@ theorem window_F3C {x₀ y z : ℂ} {r₀ θ : ℝ} {k : ℕ} (hθ : 0 < θ) (h�
   have hδj : 0 ≤ δ ^ j := by positivity
   nlinarith
 
-theorem step_arith_F3C {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC₀ : 0 ≤ C₀) (hθ : 0 < θ)
+theorem step_arith {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC₀ : 0 ≤ C₀) (hθ : 0 < θ)
     (hA : 0 ≤ A) (hM₁ : 0 ≤ M₁) (hK : 0 < K) (hδ : 0 < δ) (hδr : δ ≤ r₀) (hR₁ : 0 ≤ R₁)
     (hY : 0 ≤ Y) (hθC : 64 * C₀ * θ * r₀ * A * M₁ ≤ 1) (hKθ : 32 * C₀ ≤ θ * K)
     (hE : E ≤ C₀ * ((2 * M₁ * K ^ n * R₁ / δ ^ n) / (θ * δ / (n + 2)) +
@@ -275,7 +275,7 @@ theorem step_arith_F3C {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC�
   rw [hsplit] at hE'
   linarith
 
-theorem natCast_le_infty_F3C (m : ℕ) : (m : ℕ∞ω) ≤ ∞ := by
+theorem natCast_le_infty (m : ℕ) : (m : ℕ∞ω) ≤ ∞ := by
   exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤)
 
 section Induction
@@ -284,23 +284,23 @@ universe u
 
 variable {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
+theorem depth_step {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
     (heq : ∀ z ∈ Ω, Laplacian.laplacian v z = -(Γ (v z) (fderiv ℝ v z 1) (fderiv ℝ v z 1) +
       Γ (v z) (fderiv ℝ v z Complex.I) (fderiv ℝ v z Complex.I)))
     {x₀ : ℂ} {r₀ : ℝ} (hball : ball x₀ r₀ ⊆ Ω)
     {M₁ A S θ K : ℝ} (hM₁ : 0 ≤ M₁) (hA : 0 ≤ A) (hS : 0 ≤ S) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
-    (hK : 0 < K) (hθC : 64 * gradConst_F3C ℂ * θ * r₀ * A * M₁ ≤ 1)
-    (hKθ : 32 * gradConst_F3C ℂ ≤ θ * K) (hKS : 4 * M₁ * S * r₀ ≤ K)
+    (hK : 0 < K) (hθC : 64 * gradConst ℂ * θ * r₀ * A * M₁ ≤ 1)
+    (hKθ : 32 * gradConst ℂ ≤ θ * K) (hKS : 4 * M₁ * S * r₀ ≤ K)
     (hΓb : ∀ y ∈ ball x₀ r₀, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ (v y)‖ ≤ A * (m ! : ℝ) * S ^ m)
     {n : ℕ} (IH : ∀ j ≤ n, ∀ y ∈ ball x₀ r₀, (r₀ - dist y x₀) ^ j *
-      ‖iteratedFDeriv ℝ (j + 1) v y‖ ≤ M₁ * K ^ j * risingF_F3C (1 / 2) j)
+      ‖iteratedFDeriv ℝ (j + 1) v y‖ ≤ M₁ * K ^ j * risingF (1 / 2) j)
     {Y : ℝ} (hY : 0 ≤ Y) (hYb : ∀ y ∈ ball x₀ r₀,
       (r₀ - dist y x₀) ^ (n + 1) * ‖iteratedFDeriv ℝ (n + 2) v y‖ ≤ Y)
     {y : ℂ} (hy : y ∈ ball x₀ r₀) :
     (r₀ - dist y x₀) ^ (n + 1) * ‖iteratedFDeriv ℝ (n + 2) v y‖ ≤
-      M₁ * K ^ (n + 1) * risingF_F3C (1 / 2) (n + 1) / 2 + Y / 2 := by
+      M₁ * K ^ (n + 1) * risingF (1 / 2) (n + 1) / 2 + Y / 2 := by
   set δ := r₀ - dist y x₀ with hδdef
   have hδ : 0 < δ := sub_pos.mpr (mem_ball.mp hy)
   have hδr : δ ≤ r₀ := by rw [hδdef]; linarith [dist_nonneg (x := y) (y := x₀)]
@@ -308,21 +308,21 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
   have hρ : 0 < ρ := by positivity
   have hwin : ∀ z ∈ ball y ρ, z ∈ ball x₀ r₀ ∧
       ∀ j ≤ n + 1 + 1, δ ^ j ≤ 2 * (r₀ - dist z x₀) ^ j :=
-    fun z hz => window_F3C (k := n + 1) hθ hθ2 hy hz
+    fun z hz => window (k := n + 1) hθ hθ2 hy hz
   set h := K / δ with hhdef
   have hh : 0 < h := div_pos hK hδ
   have ha : ∀ z ∈ ball y ρ, ∀ j ≤ n,
-      ‖iteratedFDeriv ℝ (j + 1) v z‖ ≤ 2 * M₁ * h ^ j * risingF_F3C (1 / 2) j := by
+      ‖iteratedFDeriv ℝ (j + 1) v z‖ ≤ 2 * M₁ * h ^ j * risingF (1 / 2) j := by
     intro z hz j hj
     obtain ⟨hzU, hpow⟩ := hwin z hz
     have h1 := IH j hj z hzU
     have h2 := hpow j (by omega)
     have hD := norm_nonneg (iteratedFDeriv ℝ (j + 1) v z)
     have h3 : ‖iteratedFDeriv ℝ (j + 1) v z‖ * δ ^ j ≤
-        2 * (M₁ * K ^ j * risingF_F3C (1 / 2) j) := by
+        2 * (M₁ * K ^ j * risingF (1 / 2) j) := by
       nlinarith
-    rw [hhdef, div_pow, show 2 * M₁ * (K ^ j / δ ^ j) * risingF_F3C (1 / 2) j =
-      2 * (M₁ * K ^ j * risingF_F3C (1 / 2) j) / δ ^ j by ring, le_div_iff₀ (pow_pos hδ j)]
+    rw [hhdef, div_pow, show 2 * M₁ * (K ^ j / δ ^ j) * risingF (1 / 2) j =
+      2 * (M₁ * K ^ j * risingF (1 / 2) j) / δ ^ j by ring, le_div_iff₀ (pow_pos hδ j)]
     exact h3
   have hb : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 2) v z‖ ≤ 2 * Y / δ ^ (n + 1) := by
     intro z hz
@@ -336,80 +336,80 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     rw [hhdef, div_div_eq_mul_div, div_mul_eq_mul_div, div_le_one hK]
     nlinarith
   have hc : ∀ z ∈ ball y ρ, ∀ a ≤ n + 1,
-      ‖iteratedFDeriv ℝ a (Γ ∘ v) z‖ ≤ A * h ^ a * risingF_F3C (1 / 2) a := by
+      ‖iteratedFDeriv ℝ a (Γ ∘ v) z‖ ≤ A * h ^ a * risingF (1 / 2) a := by
     intro z hz a ha'
     obtain ⟨hzU, -⟩ := hwin z hz
-    refine norm_iteratedFDeriv_comp_le_risingF_F3C (hΓ.of_le (by exact_mod_cast le_top))
+    refine norm_iteratedFDeriv_comp_le_risingF (hΓ.of_le (by exact_mod_cast le_top))
       (hv.of_le (by exact_mod_cast le_top)) hV hΩ hvV (hball hzU) hA hS hh.le hlamS
       (fun m _ => hΓb z hzU m) ?_
     intro j hj1 hja
     obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
     have := ha z hz i (by omega)
-    calc ‖iteratedFDeriv ℝ (i + 1) v z‖ ≤ 2 * M₁ * h ^ i * risingF_F3C (1 / 2) i := this
-      _ = 4 * M₁ / h * h ^ (i + 1) * risingF_F3C (1 / 2) (i + 1 - 1) / 2 := by
+    calc ‖iteratedFDeriv ℝ (i + 1) v z‖ ≤ 2 * M₁ * h ^ i * risingF (1 / 2) i := this
+      _ = 4 * M₁ / h * h ^ (i + 1) * risingF (1 / 2) (i + 1 - 1) / 2 := by
           rw [Nat.add_sub_cancel, pow_succ]
           field_simp
           ring
   have hd : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 1) (Laplacian.laplacian v) z‖ ≤
-      8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
+      8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
-    have hF := norm_iteratedFDeriv_laplacian_le_F3C hΩ hΓ hv hvV heq (hball hzU) (n + 1)
-    have hg0 : ∀ a, 0 ≤ A * h ^ a * risingF_F3C (1 / 2) a :=
+    have hF := norm_iteratedFDeriv_laplacian_le hΩ hΓ hv hvV heq (hball hzU) (n + 1)
+    have hg0 : ∀ a, 0 ≤ A * h ^ a * risingF (1 / 2) a :=
       fun a => mul_nonneg (mul_nonneg hA (pow_nonneg hh.le a)) (risingF_F3C_nonneg (by norm_num) a)
-    have hw0 : ∀ m, 0 ≤ 2 * M₁ * h ^ m * risingF_F3C (1 / 2) m :=
+    have hw0 : ∀ m, 0 ≤ 2 * M₁ * h ^ m * risingF (1 / 2) m :=
       fun m => mul_nonneg (mul_nonneg (by positivity) (pow_nonneg hh.le m))
         (risingF_F3C_nonneg (by norm_num) m)
-    have h1 := forceSum_mono_F3C (g' := fun a => A * h ^ a * risingF_F3C (1 / 2) a)
+    have h1 := forceSum_mono (g' := fun a => A * h ^ a * risingF (1 / 2) a)
       (wv' := fun m => ‖iteratedFDeriv ℝ (m + 1) v z‖) (n + 1) (fun a => norm_nonneg _)
       (fun m => norm_nonneg _) (fun a ha' => hc z hz a ha') (fun m _ => le_rfl)
-    have h2 := forceSum_le_of_top_F3C (g := fun a => A * h ^ a * risingF_F3C (1 / 2) a)
+    have h2 := forceSum_le_of_top (g := fun a => A * h ^ a * risingF (1 / 2) a)
       (wv := fun m => ‖iteratedFDeriv ℝ (m + 1) v z‖)
-      (wb := fun m => 2 * M₁ * h ^ m * risingF_F3C (1 / 2) m) (Y := 2 * Y / δ ^ (n + 1)) n hg0
+      (wb := fun m => 2 * M₁ * h ^ m * risingF (1 / 2) m) (Y := 2 * Y / δ ^ (n + 1)) n hg0
       (fun m => norm_nonneg _) hw0 (fun m hm => ha z hz m hm) (hb z hz)
-    rw [forceSum_closed_F3C] at h2
-    have hfin : 2 * (A * (2 * M₁) ^ 2 * h ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) +
-        2 * (A * h ^ 0 * risingF_F3C (1 / 2) 0 * (2 * M₁ * h ^ 0 * risingF_F3C (1 / 2) 0) *
+    rw [forceSum_closed] at h2
+    have hfin : 2 * (A * (2 * M₁) ^ 2 * h ^ (n + 1) * risingF (3 / 2) (n + 1) +
+        2 * (A * h ^ 0 * risingF (1 / 2) 0 * (2 * M₁ * h ^ 0 * risingF (1 / 2) 0) *
           (2 * Y / δ ^ (n + 1)))) =
-        8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
+        8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
       rw [hhdef, div_pow]
       simp only [pow_zero, risingF_F3C_zero, mul_one]
       field_simp
       ring
-    calc ‖iteratedFDeriv ℝ (n + 1) (Laplacian.laplacian v) z‖ ≤ 2 * forceSum_F3C
+    calc ‖iteratedFDeriv ℝ (n + 1) (Laplacian.laplacian v) z‖ ≤ 2 * forceSum
           (fun a => ‖iteratedFDeriv ℝ a (Γ ∘ v) z‖)
           (fun m => ‖iteratedFDeriv ℝ (m + 1) v z‖) (n + 1) := hF
-      _ ≤ 2 * (A * (2 * M₁) ^ 2 * h ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) +
-          2 * (A * h ^ 0 * risingF_F3C (1 / 2) 0 * (2 * M₁ * h ^ 0 * risingF_F3C (1 / 2) 0) *
+      _ ≤ 2 * (A * (2 * M₁) ^ 2 * h ^ (n + 1) * risingF (3 / 2) (n + 1) +
+          2 * (A * h ^ 0 * risingF (1 / 2) 0 * (2 * M₁ * h ^ 0 * risingF (1 / 2) 0) *
             (2 * Y / δ ^ (n + 1)))) := by linarith
       _ = _ := hfin
   have hfC : ContDiffOn ℝ 2 (iteratedFDeriv ℝ (n + 1) v) (ball y ρ) := by
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
     exact ((hv.contDiffAt (hΩ.mem_nhds (hball hzU))).iteratedFDeriv_right (m := 2) (i := n + 1)
-      (natCast_le_infty_F3C _)).contDiffWithinAt
+      (natCast_le_infty _)).contDiffWithinAt
   have hfM : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 1) v z‖ ≤
-      2 * M₁ * K ^ n * risingF_F3C (1 / 2) n / δ ^ n := by
+      2 * M₁ * K ^ n * risingF (1 / 2) n / δ ^ n := by
     intro z hz
     have := ha z hz n le_rfl
     rw [hhdef, div_pow] at this
-    calc ‖iteratedFDeriv ℝ (n + 1) v z‖ ≤ 2 * M₁ * (K ^ n / δ ^ n) * risingF_F3C (1 / 2) n := this
+    calc ‖iteratedFDeriv ℝ (n + 1) v z‖ ≤ 2 * M₁ * (K ^ n / δ ^ n) * risingF (1 / 2) n := this
       _ = _ := by ring
   have hfB : ∀ z ∈ ball y ρ, ‖Laplacian.laplacian (iteratedFDeriv ℝ (n + 1) v) z‖ ≤
-      8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF_F3C (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
+      8 * A * M₁ * (M₁ * K ^ (n + 1) * risingF (3 / 2) (n + 1) + 2 * Y) / δ ^ (n + 1) := by
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
     have hcd : ContDiffAt ℝ ((n + 1 : ℕ) + 2) v z :=
-      (hv.contDiffAt (hΩ.mem_nhds (hball hzU))).of_le (natCast_le_infty_F3C _)
+      (hv.contDiffAt (hΩ.mem_nhds (hball hzU))).of_le (natCast_le_infty _)
     rw [hcd.laplacian_iteratedFDeriv]
     exact hd z hz
-  have hgrad := norm_fderiv_le_gradConst_F3C hρ hfC hfM hfB
+  have hgrad := norm_fderiv_le_gradConst hρ hfC hfM hfB
   rw [norm_fderiv_iteratedFDeriv] at hgrad
   have hR₁ := risingF_F3C_nonneg (s := 1 / 2) (by norm_num) n
-  have hrf : risingF_F3C (1 / 2) (n + 1) = risingF_F3C (1 / 2) n * (1 / 2 + n) :=
+  have hrf : risingF (1 / 2) (n + 1) = risingF (1 / 2) n * (1 / 2 + n) :=
     risingF_F3C_succ _ _
-  have hrf3 : risingF_F3C (3 / 2) (n + 1) =
-      (2 * ((n : ℝ) + 1) + 1) * (risingF_F3C (1 / 2) n * (1 / 2 + n)) := by
+  have hrf3 : risingF (3 / 2) (n + 1) =
+      (2 * ((n : ℝ) + 1) + 1) * (risingF (1 / 2) n * (1 / 2 + n)) := by
     rw [risingF_F3C_three_halves, hrf]
     push_cast
     ring
@@ -418,35 +418,35 @@ theorem depth_step_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen
     push_cast
     ring
   rw [hρ', hrf3] at hgrad
-  have hC₀ : 0 ≤ gradConst_F3C ℂ := le_trans zero_le_one one_le_gradConst_F3C
-  have := step_arith_F3C (n := n) (Y := Y) (E := ‖iteratedFDeriv ℝ (n + 2) v y‖) hC₀ hθ hA hM₁ hK
+  have hC₀ : 0 ≤ gradConst ℂ := le_trans zero_le_one one_le_gradConst
+  have := step_arith (n := n) (Y := Y) (E := ‖iteratedFDeriv ℝ (n + 2) v y‖) hC₀ hθ hA hM₁ hK
     hδ hδr hR₁ hY hθC hKθ hgrad
   rw [hrf]
   linarith
 
-theorem depth_bound_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
+theorem depth_bound {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : ContDiffOn ℝ ∞ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
     (heq : ∀ z ∈ Ω, Laplacian.laplacian v z = -(Γ (v z) (fderiv ℝ v z 1) (fderiv ℝ v z 1) +
       Γ (v z) (fderiv ℝ v z Complex.I) (fderiv ℝ v z Complex.I)))
     {x₀ : ℂ} {r₀ : ℝ} (hr₀ : 0 < r₀) (hball : ball x₀ r₀ ⊆ Ω)
     {M₁ A S θ K : ℝ} (hM₁ : 0 ≤ M₁) (hA : 0 ≤ A) (hS : 0 ≤ S) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2)
-    (hK : 0 < K) (hθC : 64 * gradConst_F3C ℂ * θ * r₀ * A * M₁ ≤ 1)
-    (hKθ : 32 * gradConst_F3C ℂ ≤ θ * K) (hKS : 4 * M₁ * S * r₀ ≤ K)
+    (hK : 0 < K) (hθC : 64 * gradConst ℂ * θ * r₀ * A * M₁ ≤ 1)
+    (hKθ : 32 * gradConst ℂ ≤ θ * K) (hKS : 4 * M₁ * S * r₀ ≤ K)
     (hΓb : ∀ y ∈ ball x₀ r₀, ∀ m : ℕ, ‖iteratedFDeriv ℝ m Γ (v y)‖ ≤ A * (m ! : ℝ) * S ^ m)
     (hDv : ∀ y ∈ ball x₀ r₀, ‖iteratedFDeriv ℝ 1 v y‖ ≤ M₁)
     (hbdd : ∀ k : ℕ, ∃ B : ℝ, ∀ y ∈ ball x₀ r₀, ‖iteratedFDeriv ℝ k v y‖ ≤ B) (k : ℕ) :
     ∀ y ∈ ball x₀ r₀, (r₀ - dist y x₀) ^ k * ‖iteratedFDeriv ℝ (k + 1) v y‖ ≤
-      M₁ * K ^ k * risingF_F3C (1 / 2) k := by
+      M₁ * K ^ k * risingF (1 / 2) k := by
   induction k using Nat.strong_induction_on with
   | _ k ih =>
   rcases k with _ | n
   · intro y hy
     simpa using hDv y hy
   have hIH : ∀ j ≤ n, ∀ y ∈ ball x₀ r₀, (r₀ - dist y x₀) ^ j *
-      ‖iteratedFDeriv ℝ (j + 1) v y‖ ≤ M₁ * K ^ j * risingF_F3C (1 / 2) j :=
+      ‖iteratedFDeriv ℝ (j + 1) v y‖ ≤ M₁ * K ^ j * risingF (1 / 2) j :=
     fun j hj => ih j (by omega)
-  set T := M₁ * K ^ (n + 1) * risingF_F3C (1 / 2) (n + 1) with hT
+  set T := M₁ * K ^ (n + 1) * risingF (1 / 2) (n + 1) with hT
   have hT0 : 0 ≤ T := by
     have := risingF_F3C_nonneg (s := 1 / 2) (by norm_num) (n + 1)
     positivity
@@ -472,7 +472,7 @@ theorem depth_bound_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpe
     | succ m ihm =>
         intro y hy
         have hYm : 0 ≤ T + Y₀ * (1 / 2) ^ m := by positivity
-        have := depth_step_F3C hΩ hV hΓ hv hvV heq hball hM₁ hA hS hθ hθ2 hK hθC hKθ hKS hΓb
+        have := depth_step hΩ hV hΓ hv hvV heq hball hM₁ hA hS hθ hθ2 hK hθC hKθ hKS hΓb
           hIH hYm ihm hy
         calc (r₀ - dist y x₀) ^ (n + 1) * ‖iteratedFDeriv ℝ (n + 2) v y‖
             ≤ T / 2 + (T + Y₀ * (1 / 2) ^ m) / 2 := this
@@ -484,16 +484,16 @@ theorem depth_bound_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpe
   rw [mul_zero, add_zero] at hlim
   exact ge_of_tendsto' hlim fun m => hiter m y hy
 
-theorem exists_bound_iteratedFDeriv_F3C {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+theorem exists_bound_iteratedFDeriv {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → E'} (hv : ContDiffOn ℝ ∞ v Ω) {Kc : Set ℂ}
     (hKc : IsCompact Kc) (hsub : Kc ⊆ Ω) (k : ℕ) :
     ∃ B : ℝ, ∀ y ∈ Kc, ‖iteratedFDeriv ℝ k v y‖ ≤ B := by
   have hcont : ContinuousOn (iteratedFDeriv ℝ k v) Kc := fun y hy =>
     ((hv.contDiffAt (hΩ.mem_nhds (hsub hy))).iteratedFDeriv_right (m := 0) (i := k)
-      (by rw [zero_add]; exact natCast_le_infty_F3C k)).continuousAt.continuousWithinAt
+      (by rw [zero_add]; exact natCast_le_infty k)).continuousAt.continuousWithinAt
   exact hKc.exists_bound_of_continuousOn hcont
 
-theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
+theorem analyticOnNhd_of_laplacian_eq {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}
     (hV : IsOpen V) {Γ : F → F →L[ℝ] F →L[ℝ] F} (hΓ : AnalyticOnNhd ℝ Γ V) {v : ℂ → F}
     (hv : ContDiffOn ℝ ∞ v Ω) (hvV : MapsTo v Ω V)
     (heq : ∀ z ∈ Ω, Laplacian.laplacian v z = -(Γ (v z) (fderiv ℝ v z 1) (fderiv ℝ v z 1) +
@@ -509,15 +509,15 @@ theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : 
   have hΓs : ContDiffOn ℝ ∞ Γ V := hΓ.contDiffOn hV.uniqueDiffOn
   have hKv : IsCompact (v '' closedBall x₀ r₀) :=
     (isCompact_closedBall x₀ r₀).image_of_continuousOn (hv.continuousOn.mono hcl)
-  obtain ⟨A, S, hA, hS, hAS⟩ := exists_cauchy_bound_F3C hKv (fun y hy => by
+  obtain ⟨A, S, hA, hS, hAS⟩ := exists_cauchy_bound hKv (fun y hy => by
     obtain ⟨z, hz, rfl⟩ := hy
     exact hΓ _ (hvV (hcl hz)))
-  have hbddK := fun k => exists_bound_iteratedFDeriv_F3C hΩ hv (isCompact_closedBall x₀ r₀) hcl k
+  have hbddK := fun k => exists_bound_iteratedFDeriv hΩ hv (isCompact_closedBall x₀ r₀) hcl k
   obtain ⟨B₁, hB₁⟩ := hbddK 1
   set M₁ := max B₁ 0 with hM₁def
   have hM₁ : 0 ≤ M₁ := le_max_right _ _
-  set C₀ := gradConst_F3C ℂ with hC₀def
-  have hC₀ : 1 ≤ C₀ := one_le_gradConst_F3C
+  set C₀ := gradConst ℂ with hC₀def
+  have hC₀ : 1 ≤ C₀ := one_le_gradConst
   set X := 64 * C₀ * r₀ * A * M₁ with hXdef
   have hX : 0 ≤ X := by positivity
   set θ := (X + 2)⁻¹ with hθdef
@@ -541,7 +541,7 @@ theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : 
     have : 0 ≤ 32 * C₀ / θ := by positivity
     rw [hKdef]
     linarith
-  have hdepth := depth_bound_F3C hΩ hV hΓs hv hvV heq hr₀ hballΩ hM₁ hA hS hθ hθ2 hK hθC hKθ hKS
+  have hdepth := depth_bound hΩ hV hΓs hv hvV heq hr₀ hballΩ hM₁ hA hS hθ hθ2 hK hθC hKθ hKS
     (fun y hy m => hAS (v y) ⟨y, ball_subset_closedBall hy, rfl⟩ m)
     (fun y hy => (hB₁ y (ball_subset_closedBall hy)).trans (le_max_left _ _))
     (fun k => by
@@ -552,7 +552,7 @@ theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : 
   have hL1 : 1 ≤ L := le_max_right _ _
   set C := max B₀ 0 + M₁ with hCdef
   have hsmall : ball x₀ (r₀ / 2) ⊆ ball x₀ r₀ := ball_subset_ball (by linarith)
-  refine analyticAt_of_norm_iteratedFDeriv_le_F3C (r := r₀ / 2) (C := C) (K := L) (by positivity)
+  refine analyticAt_of_norm_iteratedFDeriv_le (r := r₀ / 2) (C := C) (K := L) (by positivity)
     (lt_of_lt_of_le one_pos hL1) (hv.mono (hsmall.trans hballΩ)) ?_
   intro m y hy
   have hyr : y ∈ ball x₀ r₀ := hsmall hy
@@ -572,7 +572,7 @@ theorem analyticOnNhd_of_laplacian_eq_F3C {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : 
       calc (r₀ / 2) ^ k * ‖iteratedFDeriv ℝ (k + 1) v y‖
           ≤ (r₀ - dist y x₀) ^ k * ‖iteratedFDeriv ℝ (k + 1) v y‖ :=
             mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr2.le hδ k) (norm_nonneg _)
-        _ ≤ M₁ * K ^ k * risingF_F3C (1 / 2) k := h
+        _ ≤ M₁ * K ^ k * risingF (1 / 2) k := h
         _ ≤ M₁ * K ^ k * (k ! : ℝ) := by gcongr
     have h2 : ‖iteratedFDeriv ℝ (k + 1) v y‖ ≤ M₁ * (2 * K / r₀) ^ k * (k ! : ℝ) := by
       have hkey : (2 * K / r₀) ^ k * (r₀ / 2) ^ k = K ^ k := by

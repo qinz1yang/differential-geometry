@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Neck.FiniteEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Asymptotics.RayProductBound
 
 set_option autoImplicit false
 
@@ -108,55 +111,28 @@ private theorem eventually_ray_scalar_le_of_product_bounds
       Q (g s) * (b - (s : ℝ)) ^ 2 ≤ 2 * C) :
     ∀ᶠ n in atTop, ∀ s : Ico 0 b, (s : ℝ) ≤ times n →
       Q (g s) ≤ max 1 (2 * C / a) * Q (g (times n)) := by
-  have hK0 : IsCompact (g '' {s : Ico 0 b | (s : ℝ) ≤ cutoff}) := by
-    refine (IsCompact.image ?_ g.continuous)
-    have hcl : {s : Ico 0 b | (s : ℝ) ≤ cutoff} =
-        (Subtype.val : Ico 0 b → ℝ) ⁻¹' Icc 0 (cutoff) := by
-      ext s
-      simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
-      exact ⟨fun h => ⟨s.2.1, h⟩, fun h => h.2⟩
-    rw [hcl]
-    apply (Topology.IsInducing.subtypeVal).isCompact_preimage' isCompact_Icc
-    intro r hr
-    exact ⟨⟨r, hr.1, hr.2.trans_lt (cutoff).2.2⟩, rfl⟩
-  obtain ⟨C₀, hC₀⟩ := (hK0.image hcont).bddAbove
-  filter_upwards [hQ.eventually_ge_atTop (max C₀ 0)] with n hn
-  intro s hs
-  have hRpos : 0 ≤ Q (g (times n)) := (le_max_right _ _).trans hn
-  rcases le_or_gt (s : ℝ) (cutoff) with hsN | hsN
-  · have h1 : Q (g s) ≤ C₀ := hC₀ ⟨g s, ⟨s, hsN, rfl⟩, rfl⟩
-    have h2 : C₀ ≤ Q (g (times n)) := by
-      exact (le_max_left _ _).trans hn
-    calc Q (g s) ≤ Q (g (times n)) := h1.trans h2
-      _ ≤ max 1 (2 * C / a) * Q (g (times n)) :=
-        le_mul_of_one_le_left hRpos (le_max_left _ _)
-  · have hs1 := hcone s hsN.le
-    have hbs : 0 < b - (s : ℝ) := sub_pos.mpr s.2.2
-    have hbt : b - (times n : ℝ) ≤ b - (s : ℝ) := sub_le_sub_left hs b
-    have hbt0 : 0 < b - (times n : ℝ) := sub_pos.mpr (times n).2.2
-    have hlow := hlower n
-    have hsq : (b - (times n : ℝ)) ^ 2 ≤ (b - (s : ℝ)) ^ 2 :=
-      pow_le_pow_left₀ hbt0.le hbt 2
-    have hA : Q (g s) * (b - (times n : ℝ)) ^ 2 ≤ 2 * C := by
-      rcases le_or_gt 0 (Q (g s)) with hR0 | hR0
-      · exact (mul_le_mul_of_nonneg_left hsq hR0).trans hs1
-      · exact (mul_nonpos_of_nonpos_of_nonneg hR0.le (sq_nonneg _)).trans
-          (mul_nonneg (by norm_num) hC.le)
-    have hB : 2 * C ≤ (2 * C / a) *
-        (Q (g (times n)) * (b - (times n : ℝ)) ^ 2) := by
-      have hratio : 0 ≤ 2 * C / a :=
-        div_nonneg (mul_nonneg (by norm_num) hC.le) ha.le
-      calc
-        2 * C = (2 * C / a) * a :=
-          (div_mul_cancel₀ _ (ne_of_gt ha)).symm
-        _ ≤ _ := mul_le_mul_of_nonneg_left hlow hratio
-    have hpos : 0 < (b - (times n : ℝ)) ^ 2 := pow_pos hbt0 2
-    have hC : Q (g s) ≤ 2 * C / a *
-        Q (g (times n)) := by
-      have := hA.trans hB
-      rw [← mul_assoc] at this
-      exact le_of_mul_le_mul_right this hpos
-    exact hC.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRpos)
+  let q : ℝ → ℝ := fun s => if hs : s ∈ Set.Ico 0 b then Q (g ⟨s, hs⟩) else 0
+  have hq : ContinuousOn q (Set.Ico 0 b) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have heq : (Set.Ico 0 b).domRestrict q = fun s : Set.Ico 0 b => Q (g s) := by
+      funext s
+      simp only [Set.domRestrict_apply, q, s.2, dite_eq_left]
+    rw [heq]
+    exact hcont.comp g.continuous
+  have hqQ : ∀ s : Set.Ico 0 b, q (s : ℝ) = Q (g s) := by
+    intro s
+    simp only [q, s.2, dite_eq_left]
+  have hQ' : Tendsto (fun n => q (times n)) atTop atTop := by
+    simpa only [hqQ] using hQ
+  have hgen := DifferentialGeometry.Analysis.eventually_le_mul_of_product_bounds
+    (q := q) (b := b) (a := a) (C := C) hq ha hC
+    (fun n => (times n).2) hQ' (cutoff := (cutoff : ℝ)) cutoff.2
+    (fun n => by simpa only [hqQ] using hlower n)
+    (fun s hs hcs => by
+      have h := hcone ⟨s, hs⟩ hcs
+      simpa only [hqQ ⟨s, hs⟩] using h)
+  filter_upwards [hgen] with n hn s hs
+  simpa only [hqQ] using hn (s : ℝ) s.2 hs
 
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]

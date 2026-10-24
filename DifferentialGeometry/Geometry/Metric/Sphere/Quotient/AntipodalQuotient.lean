@@ -9,7 +9,7 @@ open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 
-theorem actual_group_quotient_complete (G : SphericalSpaceFormGroup) :
+theorem group_quotient_complete (G : SphericalSpaceFormGroup) :
     RiemannianMetricComplete
       (sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G)) :=
   sphericalMetric_complete _
@@ -38,7 +38,7 @@ theorem complete_spherical_metric_from_oriented_model
         metricRm04StandardAt g x v w w v =
           g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w :=
   ⟨orientedSphericalMetric M G f,
-    complete_round_metric_pullback _ (actual_group_quotient_complete G)
+    complete_round_metric_pullback _ (group_quotient_complete G)
       (sphericalMetric_sectional_one _) f.1⟩
 
 theorem complete_spherical_metric_with_nontrivial_piOne :

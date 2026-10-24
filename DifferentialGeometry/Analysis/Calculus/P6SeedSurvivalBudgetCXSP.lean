@@ -7,7 +7,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem seed_survival_thresholds_CXSP
+theorem seed_survival_thresholds
     {H0 Kwin m r : ℝ} (hH : 4 ≤ H0) (hKw : 2 * Kwin ≤ H0)
     (hm : 1 / 2 ≤ m) (hr : 0 < r) :
     let Q := H0 * (r ^ 2)⁻¹
@@ -35,7 +35,7 @@ theorem seed_survival_thresholds_CXSP
       rw [← mul_assoc, mul_div_cancel_right₀ _ hQ.ne']
     rw [h4, h8]
 
-theorem seed_survival_margin_CXSP
+theorem seed_survival_margin
     {Afac d0 Δ γ r ell tau : ℝ} {d : ℝ≥0∞}
     (hd0 : 0 ≤ d0) (hΔ : 0 < Δ) (hr : 0 < r) (hell : 0 < ell) (htau : 0 ≤ tau)
     (hbuffer : d0 + Δ + γ ≤ Afac) (hellγ : 2 * ell < γ * r)

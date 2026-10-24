@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexityIms03Port
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +34,7 @@ theorem PersistentCuspExterior.exists_eventual_convex_profiles_P2A_HC2
               0 < hessFun (postMetric F.observation t) ρ x V V :=
   PersistentCuspExterior.exists_eventual_convex_profiles C E tmin
 
-theorem PersistentCuspExterior.exists_eventual_sublevel_P2A_HC2
+theorem PersistentCuspExterior.exists_eventual_sublevel
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (C : PersistentHyperbolicCores F K) (E : PersistentCuspExterior C) (tmin : ℝ) :

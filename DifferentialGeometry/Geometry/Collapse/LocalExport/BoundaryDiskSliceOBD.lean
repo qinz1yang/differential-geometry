@@ -19,12 +19,12 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-theorem isSmoothEmbedding_diskSlice_OBD :
+theorem isSmoothEmbedding_diskSlice :
     IsSmoothEmbedding (𝓡∂ 2) ((𝓡 1).prod (𝓡∂ 2)) ∞ (fun z : ClosedCell 2 => ((0 : ℝ¹), z)) :=
   isSmoothEmbedding_const_prodMk_of_centered_chart (0 : ℝ¹) (chartAt ℝ¹ (0 : ℝ¹))
     (mem_chart_source ℝ¹ (0 : ℝ¹)) (IsManifold.chart_mem_maximalAtlas (0 : ℝ¹)) (by simp)
 
-theorem isSmoothEmbedding_slice_halfSpace_OBD {N N₀ : Type*} [TopologicalSpace N]
+theorem isSmoothEmbedding_slice_halfSpace {N N₀ : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 3) N] [IsManifold (𝓡∂ 3) ∞ N] [TopologicalSpace N₀]
     (cs : ChartedSpace ℝ³ N₀) (hN₀ : IsManifold (𝓡 3) ∞ N₀) (U : TopologicalSpace.Opens N)
     (e : Diffeomorph (𝓡∂ 3) 𝓘(ℝ, ℝ³) U N₀ ∞) (ι : N₀ → N)
@@ -36,13 +36,13 @@ theorem isSmoothEmbedding_slice_halfSpace_OBD {N N₀ : Type*} [TopologicalSpace
   have hopen : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡∂ 3) ∞ Φ₀ :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen _ _ U Φ₀ hφ
   have hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) 𝓘(ℝ, ℝ³) ∞ (e ∘ Φ₀) :=
-    hopen.diffeomorph_comp_fromHalfSpace_OCX e
+    hopen.diffeomorph_comp_fromHalfSpace e
   have hslice : IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, ℝ³) ∞ ((e ∘ Φ₀) ∘ fun z : ClosedCell 2 =>
       ((0 : ℝ¹), z)) :=
-    hΦ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice_OBD
+    hΦ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice
   have hfinal : IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ (ι ∘ ((e ∘ Φ₀) ∘ fun z : ClosedCell 2 =>
       ((0 : ℝ¹), z))) :=
-    isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace_OED (halfSpaceBoundaryShift_OCX 0)
+    isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace (halfSpaceBoundaryShift 0)
       halfSpaceBoundaryShift_OCX_two.1 halfSpaceBoundaryShift_OCX_two.2 hslice hι hιe
   convert hfinal using 1
   funext z
@@ -52,9 +52,9 @@ section Carrier
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
-theorem isSmoothEmbedding_slice_of_interior_OBD (W : CompactCarrier.{0})
+theorem isSmoothEmbedding_slice_of_interior (W : CompactCarrier.{0})
     (φ : ℝ¹ × ClosedCell 2 → W.Carrier)
     (hφ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) W.model ∞ φ)
     (hr : range φ ⊆ (W.interior : Set W.Carrier)) :
@@ -68,9 +68,9 @@ theorem isSmoothEmbedding_slice_of_interior_OBD (W : CompactCarrier.{0})
   cases W with
   | mk k C o =>
     cases k
-    · exact hφ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice_OBD
-    · exact isSmoothEmbedding_slice_halfSpace_OBD (interiorCharted_BDRY1 _)
-        (interiorManifold_BDRY1 _) _ D Subtype.val hloc IsEmbedding.subtypeVal
+    · exact hφ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice
+    · exact isSmoothEmbedding_slice_halfSpace (interiorCharted _)
+        (interiorManifold _) _ D Subtype.val hloc IsEmbedding.subtypeVal
         (fun x => congrArg Subtype.val (hD x)) φ hφ hr'
 
 end Carrier

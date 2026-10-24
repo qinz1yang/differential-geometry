@@ -11,15 +11,15 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private local instance rimInverseFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-def loopActualBallChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
+def loopBallChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
     (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{0} ∞ :=
   modelBallChart (ε := (1 / 16)) (by norm_num) (by norm_num) (by norm_num) (0 : Fin 1)
 
-theorem loopActualBallChart_source : loopActualBallChart.source =
+theorem loopBallChart_source : loopBallChart.source =
     Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (6 / 5) :=
   modelBallChart_source (ε := (1 / 16)) (by norm_num) (by norm_num) (by norm_num) (0 : Fin 1)
 
-theorem loopActualBallChart_ball (x : ClosedCell 3) : loopActualBallChart x.val =
+theorem loopBallChart_ball (x : ClosedCell 3) : loopBallChart x.val =
     (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map x :=
   modelBallChart_apply (ε := (1 / 16)) (by norm_num) (by norm_num) (by norm_num) (0 : Fin 1) x.val
 
@@ -88,7 +88,7 @@ private theorem rimCapPoint_height_bound (b : Bool) (θ : Circle) {v : ℝ × �
     nlinarith
 
 private theorem rimCapPoint_model (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
-    loopActualBallChart (capInv b (neckRim (1 / 16) (θ, v))) =
+    loopBallChart (capInv b (neckRim (1 / 16) (θ, v))) =
       standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v) := by
   let q := neckRim (1 / 16) (θ, v)
   let x := capInv b q
@@ -100,7 +100,7 @@ private theorem rimCapPoint_model (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv 
     rw [capMap_capInv hq, rimCapNorm θ hv]
     linarith [(abs_lt.mp hv.1).2]
   have hh := rimCapPoint_height_bound b θ hv
-  rw [loopActualBallChart, modelBallChart_apply]
+  rw [loopBallChart, modelBallChart_apply]
   change modelSphere.{0} 1 (ballMap (1 / 16) (modelBase (0 : Fin 1)) x) =
     (modelNeck.{0} (len := 1) (ε := (1 / 16))
       (by norm_num) (by norm_num) (by norm_num) 0 b) q
@@ -126,38 +126,38 @@ private theorem rimCapPoint_model (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv 
         modelSphere_add_period.{0} (by norm_num : 0 < 1) (ballMap (1 / 16) 0 x) (1 : ℤ)
     exact hp.symm.trans (congrArg (modelSphere.{0} 1) he)
 
-theorem loopActualBallChart_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
+theorem loopBallChart_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)
-      ∈ loopActualBallChart.target := by
+      ∈ loopBallChart.target := by
   rw [← rimCapPoint_model b θ hv]
-  apply loopActualBallChart.map_source
-  rw [loopActualBallChart_source]
+  apply loopBallChart.map_source
+  rw [loopBallChart_source]
   exact rimCapPoint_source b θ hv
 
-theorem loopActualBallChart_inverse_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ}
+theorem loopBallChart_inverse_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :
-    loopActualBallChart.symm (standardLoopBallHandleCycle.rimChart
+    loopBallChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)) =
       capInv b (neckRim (1 / 16) (θ, v)) := by
   rw [← rimCapPoint_model b θ hv]
-  apply loopActualBallChart.left_inv
-  rw [loopActualBallChart_source]
+  apply loopBallChart.left_inv
+  rw [loopBallChart_source]
   exact rimCapPoint_source b θ hv
 
-theorem loopActualBallChart_inverse_rim_norm (b : Bool) (θ : Circle) {v : ℝ × ℝ}
+theorem loopBallChart_inverse_rim_norm (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :
-    ‖loopActualBallChart.symm (standardLoopBallHandleCycle.rimChart
+    ‖loopBallChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v))‖ = 1 + (1 / 16) * v.2 := by
-  rw [loopActualBallChart_inverse_rim b θ hv]
+  rw [loopBallChart_inverse_rim b θ hv]
   exact rimCapPoint_norm b θ hv
 
-theorem loopActualBallChart_inverse_rim_height (b : Bool) (θ : Circle) {v : ℝ × ℝ}
+theorem loopBallChart_inverse_rim_height (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :
-    (ballCoord (loopActualBallChart.symm (standardLoopBallHandleCycle.rimChart
+    (ballCoord (loopBallChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)))).2 =
       if b then (1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1)
         else -(1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1) := by
-  rw [loopActualBallChart_inverse_rim b θ hv, capInv_height, rimCapNorm θ hv]
+  rw [loopBallChart_inverse_rim b θ hv, capInv_height, rimCapNorm θ hv]
   rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

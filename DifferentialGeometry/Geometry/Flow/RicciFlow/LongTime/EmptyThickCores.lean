@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleQ1
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem no_thick_slice_points_of_not_negative_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem no_thick_slice_points_of_not_negative {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
@@ -27,14 +28,14 @@ theorem no_thick_slice_points_of_not_negative_S37 {P : OrientedThreeStage.{u}} {
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹)
-    (hn : ¬ EventuallyNegativeScalar_S13 F) :
+    (hn : ¬ EventuallyNegativeScalar F) :
     ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → False := by
   intro w hw
-  obtain ⟨a, ha, T1, hT1⟩ := thick_scale_lower_bound_S37 Hp K hW1 w hw
-  obtain ⟨T2, hT2⟩ := normalizedVolumeVanishes_of_not_negative_R2 Hp hn (w * a ^ 3)
+  obtain ⟨a, ha, T1, hT1⟩ := thick_scale_lower_bound Hp K hW1 w hw
+  obtain ⟨T2, hT2⟩ := normalizedVolumeVanishes_of_not_eventuallyNegative Hp hn (w * a ^ 3)
     (mul_pos hw (pow_pos ha 3))
   refine ⟨max T1 T2, fun s hs p ρ hρ hcr hvol => ?_⟩
   have hρa := hT1 s ((le_max_left _ _).trans hs) p ρ hρ hcr hvol
@@ -45,22 +46,22 @@ theorem no_thick_slice_points_of_not_negative_S37 {P : OrientedThreeStage.{u}} {
     MeasureTheory.measure_mono (Set.subset_univ _)
   exact absurd (h1.trans h2) (not_le.mpr htot)
 
-theorem no_thick_slice_points_of_negative_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem no_thick_slice_points_of_negative {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hextract : ∀ w : ℝ, 0 < w → ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
-    (hempty : ∀ w : ℝ, 0 < w → ∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsActualWThickLimit_S13 F w M) :
+    (hneg : EventuallyNegativeScalar F)
+    (hextract : ∀ w : ℝ, 0 < w → ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
+    (hempty : ∀ w : ℝ, 0 < w → ∀ M : FiniteVolumeHyperbolicModel.{u}, ¬ IsWThickLimit F w M) :
     ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → False := by
   intro w hw
-  obtain ⟨T, hT⟩ := eventually_no_thick_points_CX6 Hp hdec hneg w hw (hextract w hw) (hempty w hw)
+  obtain ⟨T, hT⟩ := eventually_no_thick_points Hp hdec hneg w hw (hextract w hw) (hempty w hw)
   exact ⟨T + 1, fun s hs p ρ hρ hcr hvol =>
     hT s (by linarith) p ⟨ρ, hρ, hcr, hvol⟩⟩
 
-theorem regularSlice_exists_of_not_eventTime_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regularSlice_exists_of_not_eventTime {P : OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 < t) (hnot : t ∉ O.eventTimes) :
     ∃ s : RegularSlice O, s.time = t := by
   refine ⟨⟨t, ht, hnot, ?_⟩, rfl⟩

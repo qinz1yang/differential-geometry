@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -42,11 +42,11 @@ theorem isOpenMap_proj_JN74 : IsOpenMap R.proj := by
 
 end CircleBundle
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
-variable {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPiecesV2 W Z C}
+variable {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPieces W Z C}
 
-theorem vertexSide_JN74 {F : S.ResidualFace} {x : W.Carrier} (hx : x ∈ S.residualNear F) :
+theorem vertexSide {F : S.ResidualFace} {x : W.Carrier} (hx : x ∈ S.residualNear F) :
     x ∈ S.rowSet (S.residualOwner F) ↔ S.residualFn F x ≤ 0 := by
   rcases F with ⟨F', hF'⟩ | e
   · rcases F' with F'' | F''
@@ -62,6 +62,6 @@ theorem vertexSide_JN74 {F : S.ResidualFace} {x : W.Carrier} (hx : x ∈ S.resid
     have h := Set.ext_iff.1 (S.endFn_eq e) x
     exact ⟨fun hr => (h.1 ⟨hr, hx'⟩).2, fun hc => (h.2 ⟨hx', hc⟩).1⟩
 
-end SlimPiecesV2
+end SlimPieces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

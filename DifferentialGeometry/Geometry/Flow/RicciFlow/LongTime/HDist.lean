@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CollarLength
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ private local instance sigmaCompactTerminal_S108 {P Q : OrientedThreeStage.{u}} 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       E.incoming.terminalRegularOpen.isOpen)
 
-theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
     ∀ c : neckRetainedCollar S.delta, c.1.2 ≤ 1 →
@@ -37,22 +38,22 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
   have hbd := S.witness.boundary_eq (S.witness.attaching.symm y)
   rw [S.witness.attaching.apply_symm_apply] at hbd
   rw [hbd]
-  set γ := collarCurve_S108 S.delta hδ y z' hzδ' with hγ
+  set γ := collarCurve S.delta hδ y z' hzδ' with hγ
   have hret : ∀ t (ht : t ∈ Icc 0 z'), S.witness.collapse (γ t) =
       S.witness.retained ⟨(y, t), ht.1, lt_of_le_of_lt ht.2 hzδ'⟩ := by
     intro t ht
     have h0 : 0 ≤ ((γ t).1 : NeckCylinder).2 := by
-      rw [hγ, collarCurve_val_of_mem_S108 S.delta hδ y hzδ' ht]; exact ht.1
+      rw [hγ, collarCurve_val_of_mem S.delta hδ y hzδ' ht]; exact ht.1
     rw [S.witness.collapse_retained (γ t) h0]
     congr 1
-    exact Subtype.ext (collarCurve_val_of_mem_S108 S.delta hδ y hzδ' ht)
+    exact Subtype.ext (collarCurve_val_of_mem S.delta hδ y hzδ' ht)
   have h0mem : (0 : ℝ) ∈ Icc 0 z' := ⟨le_rfl, hz0'⟩
   have hzmem : z' ∈ Icc 0 z' := ⟨hz0', le_rfl⟩
-  have hlen := collar_length_le_S108 S.neck y hz0' hzδ'
+  have hlen := collar_length_le S.neck y hz0' hzδ'
   have hfin : riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hlen
   have hcont : ContinuousOn γ (Icc 0 z') :=
-    (collarCurve_continuous_S108 S.delta hδ y z' hzδ').continuousOn
+    (collarCurve_continuous S.delta hδ y z' hzδ').continuousOn
   have hcl := S.witness.collapse_length γ 0 z' hz0' hcont hfin
   have hedO : riemannianEDistOf S.witness.metric (S.witness.collapse (γ 0)) (S.witness.collapse (γ z'))
       ≤ riemannianCurveLength S.witness.metric (fun t => S.witness.collapse (γ t)) 0 z' :=
@@ -67,7 +68,7 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
     (c := 1) one_pos
     (fun x v => by rw [one_mul]; exact (S.inclusion_metric x v v).ge)
     (S.witness.retained ⟨(y, 0), le_rfl, hδ0⟩) (S.witness.retained ⟨(y, z'), hz0, hzδ⟩)
-  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at htr
+  rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at htr
   refine htr.trans_lt ?_
   refine (hedO.trans (hcl.trans hlen)).trans_lt ?_
   have hsq : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hq
@@ -83,16 +84,16 @@ theorem hdist_of_static_S108 {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Met
     nlinarith [hs2, hsq]
   exact h1.trans_lt h2
 
-theorem hdist_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
+theorem geometric_cutoff_record_collar_point_edist_le {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
     (R : GeometricCutoffRecord H i pp) (b : (H.event i).RetainedBoundaryIndex) :
     ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
       ∃ z : ThreeBall, riemannianEDistOf (H.event i).outputMetric
         ((R.static b).inclusion ((R.static b).witness.cap z))
         ((R.static b).inclusion ((R.static b).witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt (R.static b).neck.scale)) :=
-  hdist_of_static_S108 (R.static b)
+  hdist_of_static (R.static b)
 
-theorem rfcB_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem rfcB {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
     (hlink : linkedCanonicalWindow_O2 (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
@@ -101,6 +102,6 @@ theorem rfcB_S108 {H : ObservedHistory.{u}} {pp : CutoffParameters}
     ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
       ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.retained c) :=
-  rfcB_of_collar_dist_S105 R b hlink hacc hDc hD (hdist_S108 R b)
+  rfcB_of_collar_dist R b hlink hacc hDc hD (geometric_cutoff_record_collar_point_edist_le R b)
 
 end DifferentialGeometry.RicciFlow.LongTime

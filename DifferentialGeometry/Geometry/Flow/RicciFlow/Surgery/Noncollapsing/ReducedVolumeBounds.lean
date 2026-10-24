@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
 
 set_option autoImplicit false
 
@@ -215,34 +218,8 @@ theorem noncollapsedAboveBefore_of_reducedVolume_bounds {c C₀ σ r₀ ρ t₀ 
     (mul_le_of_le_one_left hrpos.le hσ1).trans ((le_abs_self r).trans (Real.abs_le_sqrt hrt))
   have hmon := hmono H (H.toHistory.activeStage t) p t (σ * r) (Real.sqrt t)
     (H.toHistory.activeStage_mem t) (mul_pos hσ hrpos) hsr (Real.sq_sqrt t.property.1).le
-  have hchain := ((hlower t p r ht hr₀ hr hball).trans hmon).trans (hupper t p r hball)
-  set V := riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
-    (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
-    (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)
-  have hsplit : ENNReal.ofReal c = ENNReal.ofReal (c / 2) + ENNReal.ofReal (c / 2) := by
-    rw [← ENNReal.ofReal_add (half_pos hc).le (half_pos hc).le]
-    congr 1
-    ring
-  rw [hsplit] at hchain
-  have hhalf : ENNReal.ofReal (c / 2) ≤ ENNReal.ofReal (C₀ / (σ * r) ^ 3) * V :=
-    (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp hchain
-  have hC₀ne : C₀ ≠ 0 := hC₀.ne'
-  have hsr3 : 0 < (σ * r) ^ 3 := pow_pos (mul_pos hσ hrpos) 3
-  have hsr3ne : (σ * r) ^ 3 ≠ 0 := hsr3.ne'
-  have hκ : 0 ≤ c * σ ^ 3 / (2 * C₀) := by positivity
-  have hreal : c * σ ^ 3 / (2 * C₀) * r ^ 3 = c / 2 * ((σ * r) ^ 3 / C₀) := by
-    field_simp
-  have hone : C₀ / (σ * r) ^ 3 * ((σ * r) ^ 3 / C₀) = 1 := by
-    field_simp
-  calc ENNReal.ofReal (c * σ ^ 3 / (2 * C₀)) * ENNReal.ofReal r ^ 3
-      = ENNReal.ofReal (c / 2) * ENNReal.ofReal ((σ * r) ^ 3 / C₀) := by
-        rw [← ENNReal.ofReal_pow hrpos.le, ← ENNReal.ofReal_mul hκ, hreal,
-          ENNReal.ofReal_mul (half_pos hc).le]
-    _ ≤ ENNReal.ofReal (C₀ / (σ * r) ^ 3) * V * ENNReal.ofReal ((σ * r) ^ 3 / C₀) :=
-        mul_le_mul_left hhalf _
-    _ = V := by
-        rw [mul_comm (ENNReal.ofReal (C₀ / (σ * r) ^ 3)) V, mul_assoc,
-          ← ENNReal.ofReal_mul (div_pos hC₀ hsr3).le, hone, ENNReal.ofReal_one, mul_one]
+  exact _root_.DifferentialGeometry.Analysis.volume_lower_bound_of_two_sided_bounds
+    hc hC₀ hσ hrpos (hlower t p r ht hr₀ hr hball) (hmon.trans (hupper t p r hball))
 
 end RetainedCoreHistory
 

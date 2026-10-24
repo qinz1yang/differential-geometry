@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.StaticInterfaceNonneg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

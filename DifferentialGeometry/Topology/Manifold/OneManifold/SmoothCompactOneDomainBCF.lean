@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-structure SmoothCompactOneDomain_BCF (Bs : Set H) where
+structure SmoothCompactOneDomain (Bs : Set H) where
   carrier : Set H
   m : ℕ
   l : ℕ
@@ -37,24 +37,24 @@ structure SmoothCompactOneDomain_BCF (Bs : Set H) where
   relFrontier_eq : carrier \ Subtype.val '' interior (Subtype.val ⁻¹' carrier : Set Bs) =
     ⋃ k, ({arc k 0, arc k 1} : Set H)
 
-namespace SmoothCompactOneDomain_BCF
+namespace SmoothCompactOneDomain
 
-variable {Bs : Set H} (D : SmoothCompactOneDomain_BCF Bs)
+variable {Bs : Set H} (D : Topology.SmoothCompactOneDomain Bs)
 
-theorem isCompact_carrier_BCF : IsCompact D.carrier := by
+theorem isCompact_carrier : IsCompact D.carrier := by
   rw [D.carrier_eq]
   refine (isCompact_iUnion fun k => isCompact_Icc.image_of_continuousOn
     (D.arc_smooth k).continuousOn).union (isCompact_iUnion fun j => ?_)
   rw [← (D.loop_periodic j).image_Icc one_pos 0]
   exact isCompact_Icc.image (D.loop_smooth j).continuous
 
-theorem arc_zero_ne_one_BCF (k : Fin D.m) : D.arc k 0 ≠ D.arc k 1 := fun h =>
+theorem arc_zero_ne_one (k : Fin D.m) : D.arc k 0 ≠ D.arc k 1 := fun h =>
   zero_ne_one (D.arc_injOn k (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one) h)
 
-end SmoothCompactOneDomain_BCF
+end SmoothCompactOneDomain
 
 omit [NormedSpace ℝ H] in
-theorem relOpen_of_subset_relInterior_BCF {Bs T : Set H} {Z : Set T} (hZ : IsOpen Z)
+theorem relOpen_of_subset_relInterior {Bs T : Set H} {Z : Set T} (hZ : IsOpen Z)
     (hrel : Subtype.val '' Z ⊆ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs)) :
     ∃ G : Set H, IsOpen G ∧ G ∩ Bs = Subtype.val '' Z := by
   obtain ⟨G₁, hG₁, hG₁Z⟩ := isOpen_induced_iff.mp hZ
@@ -96,12 +96,12 @@ theorem interior_Icc_BCF : (𝓡∂ 1).interior (Icc (0 : ℝ) 1) = {p | p.val �
   · intro hp
     exact Icc_isInteriorPoint_interior hp
 
-theorem boundary_eq_empty_of_circle_BCF {N : Type*} [TopologicalSpace N]
+theorem boundary_eq_empty_of_circle {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N] (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ N) :
     (𝓡∂ 1).boundary N = ∅ := by
   rw [← ψ.image_boundary (by simp), ModelWithCorners.Boundaryless.boundary_eq_empty, image_empty]
 
-theorem mem_boundary_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
+theorem mem_boundary_iff_of_Icc {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N]
     (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ N) {p : N} :
     p ∈ (𝓡∂ 1).boundary N ↔ φ.symm p = ⊥ ∨ φ.symm p = ⊤ := by
@@ -112,7 +112,7 @@ theorem mem_boundary_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
   · intro h
     exact ⟨φ.symm p, h, by simp⟩
 
-theorem mem_interior_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
+theorem mem_interior_iff_of_Icc {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N]
     (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ N) {p : N} :
     p ∈ (𝓡∂ 1).interior N ↔ (φ.symm p).val ∈ Ioo (0 : ℝ) 1 := by
@@ -123,19 +123,19 @@ theorem mem_interior_iff_of_Icc_BCF {N : Type*} [TopologicalSpace N]
   · intro h
     exact ⟨φ.symm p, h, by simp⟩
 
-theorem projIcc_zero_one_BCF :
+theorem projIcc_zero_one :
     projIcc (0 : ℝ) 1 zero_le_one 0 = ⊥ ∧ projIcc (0 : ℝ) 1 zero_le_one 1 = ⊤ :=
   ⟨Subtype.ext (by simp), Subtype.ext (by simp)⟩
 
 end Components
 
-theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF Bs T)
-    (hT : IsCompact T) : ∃ D : SmoothCompactOneDomain_BCF Bs, D.carrier = T := by
+theorem exists_smoothCompactOneDomain {Bs T : Set H} (A : HalfChartCover Bs T)
+    (hT : IsCompact T) : ∃ D : SmoothCompactOneDomain Bs, D.carrier = T := by
   classical
-  let _ : ChartedSpace (EuclideanHalfSpace 1) T := A.chartedSpace_BCF
-  have hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
-      e = d.toChart y₀ := A.mem_atlas_BCF
-  have : IsManifold (𝓡∂ 1) ∞ T := isManifold_of_halfCharts_BCF hA
+  let _ : ChartedSpace (EuclideanHalfSpace 1) T := A.chartedSpace
+  have hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T),
+      e = d.toChart y₀ := A.mem_atlas
+  have : IsManifold (𝓡∂ 1) ∞ T := isManifold_of_halfCharts hA
   have : CompactSpace T := isCompact_iff_compactSpace.mp hT
   obtain ⟨hfin, hcls⟩ := Manifold.OneManifold.finite_connectedComponents_and_Icc_or_circle (M := T)
   have hsurj : Surjective (ConnectedComponents.mk : T → ConnectedComponents T) :=
@@ -148,7 +148,7 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     change y ∈ connectedComponent (rep c) ↔ _
     rw [← ConnectedComponents.coe_eq_coe' (α := T), hrep c]
   have memU : ∀ y : T, y ∈ U (y : ConnectedComponents T) := fun y => (memU_iff _ y).mpr rfl
-  have hval := contMDiff_val_BCF hA
+  have hval := contMDiff_val hA
   have hιs : ∀ c, ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (fun p : U c => ((p : T) : H)) := fun c =>
     hval.comp contMDiff_subtype_val
   have hιi : ∀ c, Injective (fun p : U c => ((p : T) : H)) := fun c p q h =>
@@ -158,10 +158,10 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       have h := Manifold.mfderiv_restrict_open (𝓡∂ 1) 𝓘(ℝ, H) (U c) (Subtype.val : T → H) hval p
       change Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) ((Subtype.val : T → H) ∘ (Subtype.val : U c → T)) p)
       rw [h]
-      exact mfderiv_val_injective_BCF hA p.val
+      exact mfderiv_val_injective hA p.val
   have hrelInt : ∀ y : T, y ∈ (𝓡∂ 1).interior T →
       (y : H) ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := fun y hy =>
-    (isInteriorPoint_iff_BCF hA).mp hy
+    (isInteriorPoint_iff hA).mp hy
   have hdisjU : ∀ c c' : ConnectedComponents T, c ≠ c' →
       Disjoint (Subtype.val '' (U c : Set T)) (Subtype.val '' (U c' : Set T)) := by
     intro c c' hcc'
@@ -199,7 +199,7 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     ext y
     constructor
     · rintro ⟨t, ht, rfl⟩
-      have hp := (mem_interior_iff_of_Icc_BCF (φ (eA k))
+      have hp := (mem_interior_iff_of_Icc (φ (eA k))
         (p := (φ (eA k)) (projIcc 0 1 zero_le_one t))).mpr
         (by rw [Diffeomorph.symm_apply_apply, projIcc_of_mem _ (Ioo_subset_Icc_self ht)]; exact ht)
       rw [ModelWithCorners.interior_open] at hp
@@ -208,7 +208,7 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       have hp : (⟨y', hy'U⟩ : U (eA k).1) ∈ (𝓡∂ 1).interior (U (eA k).1) := by
         rw [ModelWithCorners.interior_open]
         exact hy'I
-      have ht := (mem_interior_iff_of_Icc_BCF (φ (eA k))).mp hp
+      have ht := (mem_interior_iff_of_Icc (φ (eA k))).mp hp
       refine ⟨((φ (eA k)).symm ⟨y', hy'U⟩).val, ht, ?_⟩
       change (((φ (eA k)) (projIcc 0 1 zero_le_one ((φ (eA k)).symm ⟨y', hy'U⟩).val) : T) : H) = y'
       rw [projIcc_val, Diffeomorph.apply_symm_apply]
@@ -229,7 +229,7 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       rw [ht', Diffeomorph.apply_symm_apply, Diffeomorph.apply_symm_apply]
   have hloop_int : ∀ j, (U (eL j).1 : Set T) ⊆ (𝓡∂ 1).interior T := by
     intro j y hy
-    have hb := boundary_eq_empty_of_circle_BCF (ψ (eL j))
+    have hb := boundary_eq_empty_of_circle (ψ (eL j))
     have hp : (⟨y, hy⟩ : U (eL j).1) ∈ (𝓡∂ 1).interior (U (eL j).1) := by
       rw [← (𝓡∂ 1).compl_boundary, hb]
       exact Set.notMem_empty _
@@ -251,19 +251,19 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
         have hpb : (⟨q, hek ▸ memU q⟩ : U (eA k).1) ∈ (𝓡∂ 1).boundary (U (eA k).1) := by
           rw [ModelWithCorners.boundary_open]
           exact hqb
-        rcases (mem_boundary_iff_of_Icc_BCF (φ (eA k))).mp hpb with h0 | h1
+        rcases (mem_boundary_iff_of_Icc (φ (eA k))).mp hpb with h0 | h1
         · refine mem_iUnion.mpr ⟨k, Or.inl ?_⟩
           change y = (((φ (eA k)) (projIcc 0 1 zero_le_one 0) : T) : H)
-          rw [projIcc_zero_one_BCF.1, ← h0, Diffeomorph.apply_symm_apply]
+          rw [projIcc_zero_one.1, ← h0, Diffeomorph.apply_symm_apply]
         · refine mem_iUnion.mpr ⟨k, Or.inr ?_⟩
           change y = (((φ (eA k)) (projIcc 0 1 zero_le_one 1) : T) : H)
-          rw [projIcc_zero_one_BCF.2, ← h1, Diffeomorph.apply_symm_apply]
+          rw [projIcc_zero_one.2, ← h1, Diffeomorph.apply_symm_apply]
       · set j := eL.symm ⟨c, hPc⟩ with hj
         have hej : eL j = ⟨c, hPc⟩ := by rw [hj, Equiv.apply_symm_apply]
         have hpb : (⟨q, hej ▸ memU q⟩ : U (eL j).1) ∈ (𝓡∂ 1).boundary (U (eL j).1) := by
           rw [ModelWithCorners.boundary_open]
           exact hqb
-        rw [boundary_eq_empty_of_circle_BCF (ψ (eL j))] at hpb
+        rw [boundary_eq_empty_of_circle (ψ (eL j))] at hpb
         exact absurd hpb (Set.notMem_empty _)
     · intro hy
       obtain ⟨k, hk⟩ := mem_iUnion.mp hy
@@ -271,16 +271,16 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
         rcases hk with rfl | rfl
         · exact ⟨⊥, Or.inl rfl, by
             change (((φ (eA k)) (projIcc 0 1 zero_le_one 0) : T) : H) = _
-            rw [projIcc_zero_one_BCF.1]⟩
+            rw [projIcc_zero_one.1]⟩
         · exact ⟨⊤, Or.inr rfl, by
             change (((φ (eA k)) (projIcc 0 1 zero_le_one 1) : T) : H) = _
-            rw [projIcc_zero_one_BCF.2]⟩
+            rw [projIcc_zero_one.2]⟩
       obtain ⟨s, hs, rfl⟩ := hend
       have hpb : (φ (eA k)) s ∈ (𝓡∂ 1).boundary (U (eA k).1) :=
-        (mem_boundary_iff_of_Icc_BCF (φ (eA k))).mpr (by rw [Diffeomorph.symm_apply_apply]; exact hs)
+        (mem_boundary_iff_of_Icc (φ (eA k))).mpr (by rw [Diffeomorph.symm_apply_apply]; exact hs)
       rw [ModelWithCorners.boundary_open] at hpb
       refine ⟨((φ (eA k)) s : T).2, fun hrel => ?_⟩
-      have hint := (isInteriorPoint_iff_BCF hA (y := ((φ (eA k)) s : T))).mpr hrel
+      have hint := (isInteriorPoint_iff hA (y := ((φ (eA k)) s : T))).mpr hrel
       exact (𝓡∂ 1).disjoint_interior_boundary.ne_of_mem hint hpb rfl
   have hcarrier : T = (⋃ k, arc k '' Icc 0 1) ∪ ⋃ j, range (loop j) := by
     ext y
@@ -305,13 +305,13 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
     l := Nat.card {c // ¬ P c}
     arc := arc
     loop := loop
-    arc_smooth := fun k => arc_contDiffOn_BCF _ (φ (eA k)) (hιs _)
-    arc_injOn := fun k => arc_injOn_BCF _ (φ (eA k)) (hιi _)
-    arc_deriv := fun k t ht => arc_derivWithin_ne_zero_BCF _ (φ (eA k)) (hιs _) (hιd _) ht
-    loop_smooth := fun j => loop_contDiff_BCF _ (ψ (eL j)) (hιs _)
-    loop_periodic := fun j => loop_periodic_BCF (fun p : U (eL j).1 => ((p : T) : H)) (ψ (eL j))
-    loop_injOn := fun j => loop_injOn_BCF _ (ψ (eL j)) (hιi _)
-    loop_deriv := fun j t => loop_deriv_ne_zero_BCF _ (ψ (eL j)) (hιs _) (hιd _) t
+    arc_smooth := fun k => arc_contDiffOn _ (φ (eA k)) (hιs _)
+    arc_injOn := fun k => arc_injOn _ (φ (eA k)) (hιi _)
+    arc_deriv := fun k t ht => arc_derivWithin_ne_zero _ (φ (eA k)) (hιs _) (hιd _) ht
+    loop_smooth := fun j => loop_contDiff _ (ψ (eL j)) (hιs _)
+    loop_periodic := fun j => loop_periodic (fun p : U (eL j).1 => ((p : T) : H)) (ψ (eL j))
+    loop_injOn := fun j => loop_injOn _ (ψ (eL j)) (hιi _)
+    loop_deriv := fun j t => loop_deriv_ne_zero _ (ψ (eL j)) (hιs _) (hιd _) t
     arc_disjoint := fun k k' hkk' => by
       rw [Function.onFun, harc_img, harc_img]
       exact hdisjU _ _ fun h => hkk' (eA.injective (Subtype.ext h))
@@ -322,15 +322,15 @@ theorem exists_smoothCompactOneDomain_BCF {Bs T : Set H} (A : HalfChartCover_BCF
       rw [harc_img, hloop_img]
       exact hdisjU _ _ fun h => (eL j).2 (h ▸ (eA k).2)
     carrier_eq := hcarrier
-    subset_base := A.subset_base_BCF
+    subset_base := A.subset_base
     arc_interior_relOpen := fun k => by
       rw [harc_ioo]
-      exact relOpen_of_subset_relInterior_BCF ((U (eA k).1).isOpen.inter
+      exact relOpen_of_subset_relInterior ((U (eA k).1).isOpen.inter
         ((𝓡∂ 1).isOpen_interior (n := ∞) (by simp)))
         (by rintro _ ⟨y, hy, rfl⟩; exact hrelInt y hy.2)
     loop_relOpen := fun j => by
       rw [hloop_img]
-      exact relOpen_of_subset_relInterior_BCF (U (eL j).1).isOpen
+      exact relOpen_of_subset_relInterior (U (eL j).1).isOpen
         (by rintro _ ⟨y, hy, rfl⟩; exact hrelInt y (hloop_int j hy))
     relFrontier_eq := hfront }, rfl⟩
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetQ0P6HA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem kernelDelta_shrink_P6HA {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → ℝ} (hδ₀ : ∀ n, 0 < δ₀ n)
+theorem kernelDelta_shrink {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → ℝ} (hδ₀ : ∀ n, 0 < δ₀ n)
     (hCb : ∀ n, 0 < Cb n) :
     ∀ n, 0 < min (δ₀ n) (min (1 / (2 * Λ)) (Real.sqrt (Cb n / 2))) ∧
       min (δ₀ n) (min (1 / (2 * Λ)) (Real.sqrt (Cb n / 2))) ≤ δ₀ n ∧
@@ -31,11 +32,11 @@ theorem kernelDelta_shrink_P6HA {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → �
       rwa [Real.sq_sqrt (by linarith [hCb n])] at this
     linarith
 
-theorem hJ7_loc_of_kernelDelta_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hJ7_loc_of_kernelDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     {Cb δ₀ : ℕ → ℝ} (hδ₀K : ∀ n, q.recenterConstant * δ₀ n ≤ 1 / 2 ∧ 2 * δ₀ n ^ 2 ≤ Cb n)
-    (hpc : SurgeryParamCompat_P6PC q 2) (ind : ℕ → ℕ)
+    (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)
     {T₀ c σ L R Tn Tno : ℕ → ℝ}
     (hδW : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
@@ -61,7 +62,7 @@ theorem hJ7_loc_of_kernelDelta_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
     have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
   have hw : Tno n ≤ 2 * τ :=
-    window_two_P6HA (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
+    window_two (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
   have hδτ := hδW n i hi
   have hδ0 := q.delta_pos τ hτ0
   have hΛ : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
@@ -69,9 +70,9 @@ theorem hJ7_loc_of_kernelDelta_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hCb : 2 * q.delta τ ^ 2 ≤ Cb n :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hδ0.le hδτ 2) (by norm_num)).trans (hδ₀K n).2
   have hρT := q.neckRadius_pos _ (hTno0 n)
-  rw [qsLoc_eq_P6HA (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
-  exact birth_arith_P6JS hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
-    (deltaRho_le_window_two_P6HA hpc hτ0 (hTno0 n) hw) hCb
-    (scale_gt_of_params_P6JS (records (ind n) i) hΛ b)
+  rw [qsLoc_eq (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
+  exact birth_arith hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
+    (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hCb
+    (scale_gt_of_params (records (ind n) i) hΛ b)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

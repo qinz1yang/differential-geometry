@@ -16,35 +16,35 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr_one_eq_raw_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr_one_eq_raw (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
-    ckErr_O19 H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
-      (iteratedMetricCovariantDerivative H.metric 2 (rawPullbackError_C4 g H.metric F) j p) := by
-  unfold ckErr_O19 rawPullbackError_C4
+    ckErr H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
+      (iteratedMetricCovariantDerivative H.metric 2 (rawPullbackError g H.metric F) j p) := by
+  unfold ckErr rawPullbackError
   simp only [one_smul]
 
-theorem ckErr_eq_scale_O19 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr_eq_scale (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c) (F : H.Carrier → N) (j : ℕ)
     (p : H.Carrier) :
-    ckErr_O19 H g c F j p = ckErr_O19 H (scaleMetric c hc g) 1 F j p := by
+    ckErr H g c F j p = ckErr H (scaleMetric c hc g) 1 F j p := by
   have h : ∀ q : H.Carrier, c • localPullInner (I := 𝓡 3) g F q =
       (1 : ℝ) • localPullInner (I := 𝓡 3) (scaleMetric c hc g) F q := by
     intro q
     ext v w
     simp [localPullInner_apply, scaleMetric_inner]
-  unfold ckErr_O19
+  unfold ckErr
   simp only [h]
 
-def isoDiffeo_O19 {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'.Carrier)
+def isoDiffeo {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'.Carrier)
     (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm) :
     Diffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞ where
   toEquiv := e
   contMDiff_toFun := he
   contMDiff_invFun := he'
 
-theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
+theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p)
@@ -54,11 +54,11 @@ theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U')
     (hinj : ∀ y ∈ U', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y))
     (c : ℝ) (hc : 0 < c) (j : ℕ) (p : H.Carrier) (hp : e p ∈ U') :
-    ckErr_O19 H gN c (fun q => φ (e q)) j p = ckErr_O19 H' gN c φ j (e p) := by
+    ckErr H gN c (fun q => φ (e q)) j p = ckErr H' gN c φ j (e p) := by
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  rw [ckErr_eq_scale_O19 H gN c hc, ckErr_eq_scale_O19 H' gN c hc]
+  rw [ckErr_eq_scale H gN c hc, ckErr_eq_scale H' gN c hc]
   set g := scaleMetric c hc gN
-  let Φ := (isoDiffeo_O19 e he he').toPartialDiffeomorph
+  let Φ := (isoDiffeo e he he').toPartialDiffeomorph
   let V : TopologicalSpace.Opens H.Carrier := ⟨e ⁻¹' U', U'.isOpen.preimage he.continuous⟩
   have hV : (V : Set H.Carrier) ⊆ Φ.source := fun x _ => mem_univ x
   let W : TopologicalSpace.Opens H'.Carrier :=
@@ -96,9 +96,9 @@ theorem ckErr_comp_isometry_source_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
   have hφW : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W := hφ.mono hWU
   have hinjW : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
     fun y hy => hinj y (hWU hy)
-  rw [ckErr_one_eq_raw_O19, ckErr_one_eq_raw_O19]
-  rw [rawNorm_eq_metricDerivNorm_C4 g H.metric (fun q => φ (e q)) V hFV hinjV j ⟨p, hpV⟩,
-    rawNorm_eq_metricDerivNorm_C4 g H'.metric φ W hφW hinjW j ⟨e p, hpW⟩]
+  rw [ckErr_one_eq_raw, ckErr_one_eq_raw]
+  rw [rawNorm_eq_metricDerivNorm g H.metric (fun q => φ (e q)) V hFV hinjV j ⟨p, hpV⟩,
+    rawNorm_eq_metricDerivNorm g H'.metric φ W hφW hinjW j ⟨e p, hpW⟩]
   have hiso_apply : ∀ (x : H.Carrier) (a b : TangentSpace (𝓡 3) x),
       H'.metric.inner (e x) (mfderiv (𝓡 3) (𝓡 3) e x a) (mfderiv (𝓡 3) (𝓡 3) e x b) =
         H.metric.inner x a b := by

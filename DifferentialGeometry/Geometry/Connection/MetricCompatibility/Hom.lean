@@ -1,5 +1,5 @@
 import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Connection.HomBundle.General
 import DifferentialGeometry.Geometry.Metric.BundleHom
 

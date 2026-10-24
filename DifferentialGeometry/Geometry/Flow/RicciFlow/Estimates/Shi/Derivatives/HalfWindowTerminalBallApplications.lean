@@ -1,5 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.HalfWindowTerminalBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

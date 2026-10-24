@@ -41,9 +41,9 @@ theorem actualComponent_hessian (i : Fin 2) (x : E3)
   fin_cases i
   · have h := congrArg (fun B => B u v) (capExample_coord_hess x)
     exact h
-  · exact actual_E3_height_hessian x hx u v
+  · exact edgeCap_E3_height_hessian x hx u v
 
-theorem actual_geodesic_end (x : E3) (u : TangentSpace (𝓡 3) x)
+theorem geodesic_end (x : E3) (u : TangentSpace (𝓡 3) x)
     (hu : capExampleMetric.inner x u u = 1) (T : ℝ) (hT : 0 ≤ T)
     (hx : T + 2 + capExampleEpsilon * (transitionEnd + 9) < axisRadius x)
     (t : ℝ) (ht : t ∈ Ioo (-1 : ℝ) (T + 1)) :
@@ -61,7 +61,7 @@ theorem actual_geodesic_end (x : E3) (u : TangentSpace (𝓡 3) x)
     axisRadius (intrinsicGeodesic capExampleMetric capExampleMetricNorm x u t))
   linarith
 
-theorem actual_geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡 3) x)
+theorem geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡 3) x)
     (hu : capExampleMetric.inner x u u = 1) (T : ℝ) (hT : 0 ≤ T)
     (hx : i = 0 ∨ T + 2 + capExampleEpsilon * (transitionEnd + 9) < axisRadius x)
     (t : ℝ) (ht : t ∈ Ioo (-1 : ℝ) (T + 1)) :
@@ -83,7 +83,7 @@ theorem actual_geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡
     rw [capExample_coord_hess] at hh
     erw [LinearMap.zero_apply] at hh
     exact hh
-  · rw [actualComponent_hessian i _ (actual_geodesic_end x u hu T hT hx t ht)] at hh
+  · rw [actualComponent_hessian i _ (geodesic_end x u hu T hT hx t ht)] at hh
     exact hh
 
 private theorem eq_affine_of_deriv2_zero_on_Ioo (F : ℝ → ℝ) (d T : ℝ)
@@ -134,7 +134,7 @@ theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
   rw [hv, hc0] at hline
   have hd0 : deriv F 0 = d := hline.deriv
   have h := eq_affine_of_deriv2_zero_on_Ioo F d T hT hF hd0
-    (fun t ht => actual_geodesic_deriv2_zero i x u hu T hT hx t ht)
+    (fun t ht => geodesic_deriv2_zero i x u hu T hT hx t ht)
   simpa only [F, Function.comp_apply, hc0] using h
 
 theorem actualComponent_geodesic_secant (i : Fin 2) (x z : E3)
@@ -188,7 +188,7 @@ theorem actualJ_geodesic_secant (x z : E3)
   rw [edgeReferenceCoordinates_derivative (fun j => (actualComponent_smooth j).contMDiffAt)]
   rw [actualComponent_geodesic_secant i x z u hu hd hx hgeo, div_eq_mul_inv, mul_comm]
 
-theorem actual_coord_geodesic_secant (x z : E3)
+theorem coord_geodesic_secant (x z : E3)
     (u : TangentSpace (𝓡 3) x) (hu : capExampleMetric.inner x u u = 1)
     (hd : 0 < dist x z)
     (hgeo : intrinsicGeodesic capExampleMetric capExampleMetricNorm x u (dist x z) = z) :
@@ -227,7 +227,7 @@ theorem native_comparison_buffer (p x y : E3)
   rw [planeComparisonMap_of_mem hm, inv_one, one_smul]
   rfl
 
-theorem actual_native_geodesic_test (p x y z : E3)
+theorem native_geodesic_test (p x y z : E3)
     (hxball : x ∈ ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x)
     (hy : y ∈ ball x 100) (hz : z ∈ ball x 10000) (hd : 1 < dist y z)
@@ -237,7 +237,7 @@ theorem actual_native_geodesic_test (p x y z : E3)
       (planeReferenceIsometry (planeComparisonMap physicalPlane p x capExampleDelta 1 z) -
         planeReferenceIsometry (planeComparisonMap physicalPlane p x capExampleDelta 1 y))‖ <
       1 / 100 := by
-  have hybig : y ∈ ball x 10000 := ball_subset_ball (by norm_num) hy
+  have hybig : y ∈ ball x 10000 := _root_.Metric.ball_subset_ball (by norm_num) hy
   have hmy := collar_ball_margin x y hx hybig
   have hmz := collar_ball_margin x z hx hz
   have hdist : dist y z < 10100 := by
@@ -315,7 +315,7 @@ theorem actualSampleEndpoint_native_test :
           planeReferenceIsometry (planeComparisonMap physicalPlane realCollarPoint realCollarPoint
             capExampleDelta 1 realCollarPoint))‖ < 1 / 100 := by
   have hδ : 0 < capExampleDelta := by linarith [capExampleDelta_large]
-  exact actual_native_geodesic_test realCollarPoint realCollarPoint realCollarPoint
+  exact native_geodesic_test realCollarPoint realCollarPoint realCollarPoint
     actualSampleEndpoint (Metric.mem_ball_self (by positivity))
     (by rw [realCollarPoint_height]; linarith) (Metric.mem_ball_self (by norm_num))
     (by rw [Metric.mem_ball, dist_comm, actualSampleEndpoint_distance]; norm_num)

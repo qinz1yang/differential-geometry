@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 theorem radial_cusp_interior :
     interior (range cuspToCarrier) = {p | -(1 / 4 : ℝ) < height p} := by
@@ -65,7 +65,7 @@ theorem radial_first_remainder :
   simp only [mem_compl_iff, mem_ofPred_eq, not_lt]
 
 theorem radial_slim_union : radialSlims.union = range slimToCarrier := by
-  unfold SlimPiecesV2.union
+  unfold SlimPieces.union
   ext p
   constructor
   · intro hp
@@ -123,4 +123,4 @@ theorem radial_M2_frontier : frontier (regionM2 radialSlims) =
   · intro hp
     exact ⟨hp.le, hp.ge⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

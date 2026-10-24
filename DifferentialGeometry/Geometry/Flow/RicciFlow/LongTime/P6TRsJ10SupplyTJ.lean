@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6R4DriverGateMTR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6R4FrameSupplyTJ
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -46,16 +48,16 @@ theorem hTR_of_driver_gate_TJ :
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale) →
-      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime →
       (∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-          KappaSeedWindowFwd_C11PK
+          KappaSeedWindowFwd
             (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
-            (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory) →
+            (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) →
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -86,18 +88,18 @@ theorem hTR_of_driver_gate_TJ :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale) →
-      R4HnotC_TJ F ε C1 C2 Ctime →
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale) →
+      R4HnotC F ε C1 C2 Ctime →
       ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let Kh : ℕ → ObservedHistory.{u} := fun k =>
-            ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+            ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
           ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -141,7 +143,7 @@ theorem hTR_of_driver_gate_TJ :
                   ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                     ((Kh k).activeStage_mono (hsT k))) (y k) +
                 ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-            (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+            (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
           ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
             (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
@@ -150,15 +152,15 @@ theorem hTR_of_driver_gate_TJ :
               ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
               ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  have hfamHTP := exists_R4_center_family_of_notTR_gate_HTP.{u}
+  have hfamHTP := exists_canonicalCenterFamily_of_not_tracedRegion.{u}
   let ε₁ : ℝ := Classical.choose hfamHTP
   have hspecHTP := Classical.choose_spec hfamHTP
   have hε₁ : 0 < ε₁ := hspecHTP.1
-  have hfamW := hwitC_hderivC_of_hPN_anyPos_le_P6DP4E2.{u}
+  have hfamW := hwitC_hderivC_of_hPN_anyPos_le.{u}
   let ε₂ : ℝ := Classical.choose hfamW
   have hspecW := Classical.choose_spec hfamW
   have hε₂ : 0 < ε₂ := hspecW.1
-  have hfamKap := hkappaC_R4frame_Rc_of_fresh_MTR.{u}
+  have hfamKap := hkappaC_R4frame_Rc_of_fresh.{u}
   let ε₃ : ℝ := Classical.choose hfamKap
   have hspecKap := Classical.choose_spec hfamKap
   have hε₃ : 0 < ε₃ := hspecKap.1
@@ -168,21 +170,21 @@ theorem hTR_of_driver_gate_TJ :
   choose Trec hTrec0 hTrec using fun k : ℕ =>
     hrecent (1 / (2 * ((k : ℝ) + 1)))
       (one_div_pos.mpr (mul_pos two_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos)))
-  have hlate0 := exists_late_recenter_CXW hδq
+  have hlate0 := exists_late_recenter hδq
   let Tδ : ℝ := Classical.choose hlate0
   have hlate := Classical.choose_spec hlate0
   have hTδ0 : 0 < Tδ := hlate.1
   have hTδ := hlate.2
-  have hpin0 := hpinch_core_of_HIProp_P6HP2 F
+  have hpin0 := hpinch_core_of_HIProp F
     (fun n => by
-      obtain ⟨a, ha, h⟩ := exists_initialHI_P6WR F
+      obtain ⟨a, ha, h⟩ := exists_initialHI F
       exact ⟨a, ha, fun x => h n x⟩)
     (fun n => ⟨pF, ⟨records n⟩⟩)
   let phi : ℝ → ℝ := Classical.choose hpin0
   have hpin := Classical.choose_spec hpin0
   have hphi : Perelman.AdmissiblePinchingFunction phi := hpin.1
   have hpinK := hpin.2.1
-  have hslot0 := r4Slot_of_engine_TJ F hC20 q hanti hδq recQ hrecent hfine hTD hphi hpinK
+  have hslot0 := exists_cutoffSlot_of_engine F hC20 q hanti hδq recQ hrecent hfine hTD hphi hpinK
     hnotC
   let Θe : ℕ → ℝ := Classical.choose hslot0
   have hslotE := Classical.choose_spec hslot0
@@ -193,7 +195,7 @@ theorem hTR_of_driver_gate_TJ :
   have hκ' := hsup.2
   let Tf : ℝ := Classical.choose hκ'
   have hsupK := Classical.choose_spec hκ'
-  have hbcad0 := hbcadC_R4center_Rc_R4B (C1 := C1) F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
+  have hbcad0 := hbcadC_R4center_Rc (C1 := C1) F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
   let Θb : ℕ → ℝ := Classical.choose hbcad0
   have hΘb := Classical.choose_spec hbcad0
   by_contra hcon
@@ -215,8 +217,8 @@ theorem hTR_of_driver_gate_TJ :
   have hsepWK' := hsepWK ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hceil i hi
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
-    (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
-  let Rc : ℕ → ℝ := centerScalar_R4J K t y'
+    (F.tower.history (ind n)).rescale (c n) (hc n)
+  let Rc : ℕ → ℝ := centerScalar K t y'
   have hRc2 : ∀ n, Rc n < 2 * R n := hcmp
   have hRcl : ∀ n, R n / 2 < Rc n := hcmpL
   have hRcpos : ∀ n, 0 < Rc n := fun n => lt_trans (half_pos (hRpos n)) (hRcl n)
@@ -248,17 +250,17 @@ theorem hTR_of_driver_gate_TJ :
     hgateP hceil t y' hat hts Rc 1 1 zero_le_one zero_le_one hRcl hRc2 hRcr hradiic hclose hcompR
     hgood'
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
-    RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
+    RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
   have hRcK : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact lt_trans (half_pos (hRpos n)) (hcmpL n)
-  have hhK := hK_R4center_of_env_HCT F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
+  have hhK := hK_R4center_of_env F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood'
     (fun k => ((le_max_left _ _).trans (le_max_left _ _)).trans (hΘ k)) h2R
-  have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable_P6SB2 Kh (K := K) rfl t y'
+  have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable Kh (K := K) rfl t y'
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
     (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRcK (fun _ => rfl) Rc
     hRcpos one_pos (Filter.Eventually.of_forall fun n => (one_mul (Rc n)).symm.le) hhK
@@ -305,11 +307,11 @@ theorem hTR_of_driver_gate_TJ :
     (fun n => (hts n).trans (hsT n)) hat pT seedTrace hhalf htime
     (fun n => mul_pos two_pos (hRcpos n)) hL2 (Filter.Eventually.of_forall hsm)
     (Filter.Eventually.of_forall hclock) hRr1X (a₀ := 0) le_rfl (Filter.Eventually.of_forall
-      fun n => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc n)
-    (fun n => pF.rescale_P6N (c n) (hc n)) (fun _ => 0)
-    (fun n e _ => (records (ind n) e).rescale_P6M (c n) (hc n))
+      fun n => ObservedHistory.hpin_rescaled_of_records F records ind c hc n)
+    (fun n => pF.rescale (c n) (hc n)) (fun _ => 0)
+    (fun n e _ => (records (ind n) e).rescale (c n) (hc n))
     (Filter.Eventually.of_forall fun n e _ b =>
-      ((records (ind n) e).static b).hasCanonicalWindow_rescale_P6M (hcanF _ _ b) _ _)
+      ((records (ind n) e).static b).hasCanonicalWindow_rescale (hcanF _ _ b) _ _)
     (Filter.Eventually.of_forall fun _ =>
       hacc.trans ((min_le_left _ _).trans (min_le_right _ _)))
     (Filter.Eventually.of_forall fun _ => hord) (Filter.Eventually.of_forall fun _ => hrad)
@@ -348,8 +350,8 @@ theorem hTR_of_driver_gate_TJ :
   have hWpair := hW0
   have hwCX := hWpair.1
   have hdCX := hWpair.2
-  have hwC := hwitC_half_MTR (Hs := Kh) (ts := t) (ys := y') hwCX
-  have hdC := hderivC_half_MTR (Hs := Kh) (ts := t) (ys := y') hdCX
+  have hwC := hwitC_half (Hs := Kh) (ts := t) (ys := y') hwCX
+  have hdC := hderivC_half (Hs := Kh) (ts := t) (ys := y') hdCX
   have hanch0 := hanchor0 (2 * 1) (mul_pos two_pos one_pos)
   let Qa : ℝ := Classical.choose hanch0
   have hanch := Classical.choose_spec hanch0
@@ -387,9 +389,9 @@ theorem hTR_of_driver_gate_TJ :
     have hK1' : 0 < K1 + 1 := add_pos_of_nonneg_of_pos hK1 one_pos
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
       _ = 1 := div_mul_cancel₀ 1 (ne_of_gt hK1')
-  have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (t n) (y' n)
+  have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced (Kh n) (t n) (y' n)
     (hRcpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
-  have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRcpos
+  have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT hRcpos
     (fun _ : ℕ => (1 : ℝ) / 200) hradiic hT0pos hkap1 hr₀pos hctrl
   have hhpinch : ∀ D T' : ℝ, 0 < D → 0 < T' → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
@@ -408,9 +410,9 @@ theorem hTR_of_driver_gate_TJ :
     have hvw : (1 / 2 : ℝ) ≤ v :=
       le_trans (half_le_self zero_le_one) (le_trans (hone n) (le_trans hn hv))
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-    exact ObservedHistory.curvatureLB_stage_of_eventPinched_HTP (K n) (hpinK ind c hc n) v hvw
+    exact ObservedHistory.curvatureLB_stage_of_eventPinched (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _
-  have hsub0 := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh t y'
+  have hsub0 := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC Kh t y'
     Rc hRcpos hRclim hhsurvive hanchor0 hhextend hr₀pos hκA hhseed hκA (fun _ => 1 / 200) hradiic
     hhkappaC hphi hhpinch hε hεX hεN (Cs := 8) (qs := fun n => 8 * Rc n) (fun _ => le_rfl) hwC
     (Cq := 8) (qcan := fun n => 8 * Rc n) (fun _ => le_rfl) hdC hhbcadC
@@ -418,7 +420,7 @@ theorem hTR_of_driver_gate_TJ :
   have hsub := Classical.choose_spec hsub0
   have hσd : StrictMono σd := hsub.1
   have hDE := hsub.2
-  exact false_of_depthExtendable_Rc_MTR hσd hr hT hRpos hRcpos hRc2 (hDE (2 * T) (mul_pos two_pos hT))
+  exact false_of_depthExtendable_Rc hσd hr hT hRpos hRcpos hRc2 (hDE (2 * T) (mul_pos two_pos hT))
     hbadTR
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

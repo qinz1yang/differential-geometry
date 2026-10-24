@@ -23,7 +23,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
+theorem smoothProductChartAt_of_record {k : ℕ} (hk : 0 < k)
     (hdim : k < Module.finrank ℝ E)
     {EF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
     {HF : Type} [TopologicalSpace HF] (IF : ModelWithCorners ℝ EF HF) [IF.Boundaryless]
@@ -45,12 +45,12 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     {y : H} (hy : y ∈ B) (hyM : y ∈ Mk) (hyP : y ∈ Pi)
     (ψ : F → N) (hψ : IsSmoothEmbedding IF I ∞ ψ)
     (hψr : range ψ = {x | ι x ∈ X ∧ f (ι x) = y}) :
-    SmoothProductChartAt_BIFc IM IF (F := F) k f X B y := by
+    SmoothProductChartAt IM IF (F := F) k f X B y := by
   classical
   have hyWO : y ∈ Wb ∩ O' := hB ▸ hy
   have hy' : y ∈ Wb ∩ (O' ∩ Pi) ∩ Mk := ⟨⟨hyWO.1, hyWO.2, hyP⟩, hyM⟩
   obtain ⟨hκy, hσy⟩ := hc y ⟨hyWO.1, hyM⟩
-  obtain ⟨ε, hε, hsub, hO⟩ := exists_radius_baseChart_BAUGD σ₀ (O' ∩ Pi) (hO'.inter hPi) ha hκy
+  obtain ⟨ε, hε, hsub, hO⟩ := exists_radius_baseChart σ₀ (O' ∩ Pi) (hO'.inter hPi) ha hκy
     (by rw [hσy]; exact ⟨hyWO.2, hyP⟩)
   let g : N → EuclideanSpace ℝ (Fin k) := fun x => κ (f (ι x))
   let R : Set N := {x | ι x ∈ X ∧ f (ι x) ∈ Mk ∩ Pi ∧ g x ∈ ball (κ y) ε}
@@ -113,9 +113,9 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
       refine ⟨hxR.1, ?_⟩
       rw [hpoint x hxR, show g x = κ y from hxg, hσy]
   obtain ⟨ε', hε', hball, Φ, hΦemb, hΦrange, hΦg⟩ :=
-    exists_productChart_of_proper_submersion_BAUGD hk hdim IF g hg R hR hε
+    exists_productChart_of_proper_submersion hk hdim IF g hg R hR hε
       (fun x hx => hx.2.2) (fun x hx => hreg x hx.1 hx.2.1.1 hx.2.1.2) hhprop hhsurj ψ hψ hψr'
-  obtain ⟨h0, hσsm, hσemb, hσinj, hκσ, hσrange⟩ := baseChart_of_record_BAUGD κ σ₀ Wb Mk
+  obtain ⟨h0, hσsm, hσemb, hσinj, hκσ, hσrange⟩ := baseChart_of_record κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
   set c := OpenPartialHomeomorph.univBall (κ y) ε' with hcdef
   have hnt : Nontrivial (EuclideanSpace ℝ (Fin k) × EF) := by
@@ -123,7 +123,7 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; exact hk)
     exact nontrivial_prod_left
   have hιΦ : IsSmoothEmbedding ((𝓡 k).prod IF) IM ∞ (ι ∘ Φ) := by
-    refine isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+    refine isSmoothEmbedding_of_injective_mfderiv_of_interior
       (by simp) (hι.contMDiff.comp hΦemb.contMDiff) (hι.isEmbedding.comp hΦemb.isEmbedding)
       (fun q => ?_) (fun q => hιint _)
     have h1 : MDifferentiableAt ((𝓡 k).prod IF) I Φ q :=
@@ -143,8 +143,7 @@ theorem smoothProductChartAt_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     ext w
     simp only [mem_inter_iff, mem_preimage]
     tauto
-  ·
-    have hrange : range (ι ∘ Φ) = ι '' (R ∩ g ⁻¹' ball (κ y) ε') := by
+  · have hrange : range (ι ∘ Φ) = ι '' (R ∩ g ⁻¹' ball (κ y) ε') := by
       rw [← hΦrange, range_comp]
     rw [hrange, hσrange]
     ext p

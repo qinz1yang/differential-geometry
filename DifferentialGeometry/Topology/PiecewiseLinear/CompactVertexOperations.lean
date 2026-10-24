@@ -13,16 +13,16 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactCutFrame.frontier_eventually_eq_vertexBallBoundary
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.frontier_eventually_eq_vertexBallBoundary
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (w : Section34CompactVertexIndex K K') {x : E3}
+    (w : CompactVertexIndex K K') {x : E3}
     (hxw : x ∈ section34CompactVertexBallImage src f₁ w)
-    (hxE : ∀ e : Section34CompactEdgeIndex K K', x ∉ section34CompactSplitDiskImage src f₁ e) :
+    (hxE : ∀ e : CompactEdgeIndex K K', x ∉ section34CompactSplitDiskImage src f₁ e) :
     ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ v, section34CompactVertexBallImage src f₁ v) ↔
       y ∈ section34CompactVertexBallImage srcBd f₁ w := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
@@ -35,17 +35,17 @@ theorem Section34CompactCutFrame.frontier_eventually_eq_vertexBallBoundary
   simpa only [union_self, ← (hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_eq_frontier] using hloc
 
 theorem exists_compact_compression_of_vertex_trace_circle
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :
-    ∃ t : Section34CompactSimplexIndex K 3,
-      Section34CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
+    ∃ t : CompactSimplexIndex K 3,
+      CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
         (section34CompactSplitDiskImage src f₁) fbl fblBd t := by
   classical
   have := finite_section34CompactSimplexIndex hcut.2.1 3
@@ -63,7 +63,7 @@ theorem exists_compact_compression_of_vertex_trace_circle
     exact hcut.frontier_eventually_eq_vertexBallBoundary hf₁ w (hV.boundary_subset (hD₀S hx))
       fun e hxe => Set.disjoint_left.mp (hD₀E e) hx hxe
   have hD₀T : D₀ ⊆ T := fun x hx => (hlocal x hx).self_of_nhds.mpr (hD₀S hx)
-  have hfamily : ∀ t : Section34CompactSimplexIndex K 3,
+  have hfamily : ∀ t : CompactSimplexIndex K 3,
       ∃ (n : ℕ) (F : Fin n → Set E3), (∀ i, IsPLSphere 1 (F i)) ∧
         (Pairwise fun i j => Disjoint (F i) (F j)) ∧ fblBd t ∩ T = ⋃ i, F i := by
     intro t
@@ -71,7 +71,7 @@ theorem exists_compact_compression_of_vertex_trace_circle
       exists_positive_finite_compact_trace_circles hcut hgraph hinv t
     exact ⟨n, F, hF, hdis, htrace⟩
   choose r F hF hdis htrace using hfamily
-  let I := Σ t : Section34CompactSimplexIndex K 3, Fin (r t)
+  let I := Σ t : CompactSimplexIndex K 3, Fin (r t)
   let G : I → Set E3 := fun i => F i.1 i.2
   have hG : ∀ i, IsPLSphere 1 (G i) := fun i => hF i.1 i.2
   have hGP : ∀ i, G i ⊆ fblBd i.1 := fun i x hx =>
@@ -116,7 +116,7 @@ theorem exists_compact_compression_of_vertex_trace_circle
       · exact hji ▸ hxj
       · exact (Set.disjoint_left.mp (hclean ⟨i.1, j⟩ hji) hxD hxj).elim
     · exact fun x hx => ⟨hGD hx, hGP i hx⟩
-  have hball : ∀ t : Section34CompactSimplexIndex K 3, t ≠ i.1 → Disjoint D (fbl t) := by
+  have hball : ∀ t : CompactSimplexIndex K 3, t ≠ i.1 → Disjoint D (fbl t) := by
     intro t hti
     have hbd : Disjoint D (fblBd t) := by
       apply Set.disjoint_left.mpr
@@ -138,16 +138,16 @@ theorem exists_compact_compression_of_vertex_trace_circle
   · exact fun e => (hD₀E e).mono_left hDD₀
   · exact fun t hti => (hball t hti).mono_left sdiff_subset
 
-theorem Section34CompactFaceBallInvariants.not_circle_subset_vertexBall_of_no_compression
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.not_circle_subset_vertexBall_of_no_compression
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t : Section34CompactSimplexIndex K 3,
-      ¬ Section34CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t : CompactSimplexIndex K 3,
+      ¬ CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
         (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :
     ¬ J ⊆ section34CompactVertexBallImage src f₁ w := by

@@ -602,7 +602,7 @@ private theorem extendClosedBall_bounds
       (by linarith only [hz, mul_le_mul_of_nonneg_left hrR C.coe_nonneg])
   · let f : Set.Icc (0 : ℝ) r × Metric.closedBall (0 : X) r →
         ℝ × Metric.closedBall (0 : X) R := fun p =>
-      (p.1, ⟨p.2, Metric.closedBall_subset_closedBall hrR p.2.2⟩)
+      (p.1, ⟨p.2, _root_.Metric.closedBall_subset_closedBall hrR p.2.2⟩)
     have hf : Continuous f := continuous_subtype_val.fst'.prodMk
       ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
     apply (hN.continuous.comp hf).congr

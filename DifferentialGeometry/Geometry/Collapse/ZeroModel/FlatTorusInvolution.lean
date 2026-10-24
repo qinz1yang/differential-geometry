@@ -180,7 +180,7 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
     obtain ⟨n, hn⟩ := exists_nat_gt ‖y‖
     exact mem_iUnion.mpr ⟨n, y, mem_ball_zero_iff.mpr hn, rfl⟩
   have hmono : Monotone fun n : ℕ => c '' Metric.ball (0 : E2) n := fun a b hab =>
-    image_mono (Metric.ball_subset_ball (by exact_mod_cast hab))
+    image_mono (_root_.Metric.ball_subset_ball (by exact_mod_cast hab))
   obtain ⟨n, hn⟩ := isCompact_univ.elim_directed_cover _ hopen hcover hmono.directed_le
   have hcocpt : ∀ y : E2, ∃ l ∈ Λ, ‖y - l‖ ≤ n := by
     intro y

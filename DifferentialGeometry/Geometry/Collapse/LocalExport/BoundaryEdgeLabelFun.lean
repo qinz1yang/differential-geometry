@@ -24,43 +24,43 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-def slimLabelLo_BG4 : Bool → ℝ
+def slimLabelLo : Bool → ℝ
   | false => 0
   | true => 1 / 3
 
-def slimLabelHi_BG4 : Bool → ℝ
+def slimLabelHi : Bool → ℝ
   | false => 2 / 3
   | true => 1
 
-theorem slimLabelLo_nonneg_BG4 (e : Bool) : 0 ≤ slimLabelLo_BG4 e := by
-  cases e <;> norm_num [slimLabelLo_BG4]
+theorem slimLabelLo_nonneg (e : Bool) : 0 ≤ slimLabelLo e := by
+  cases e <;> norm_num [slimLabelLo]
 
-theorem slimLabelLo_lt_Hi_BG4 (e : Bool) : slimLabelLo_BG4 e < slimLabelHi_BG4 e := by
-  cases e <;> norm_num [slimLabelLo_BG4, slimLabelHi_BG4]
+theorem slimLabelLo_lt_Hi (e : Bool) : slimLabelLo e < slimLabelHi e := by
+  cases e <;> norm_num [slimLabelLo, slimLabelHi]
 
-theorem slimLabelHi_le_one_BG4 (e : Bool) : slimLabelHi_BG4 e ≤ 1 := by
-  cases e <;> norm_num [slimLabelHi_BG4]
+theorem slimLabelHi_le_one (e : Bool) : slimLabelHi e ≤ 1 := by
+  cases e <;> norm_num [slimLabelHi]
 
-theorem Ioo_zero_one_subset_labels_BG4 {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
-    ∃ e : Bool, t ∈ Ioo (slimLabelLo_BG4 e) (slimLabelHi_BG4 e) := by
+theorem Ioo_zero_one_subset_labels {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
+    ∃ e : Bool, t ∈ Ioo (slimLabelLo e) (slimLabelHi e) := by
   by_cases h : t < 2 / 3
-  · exact ⟨false, by simpa [slimLabelLo_BG4, slimLabelHi_BG4] using ⟨ht.1, h⟩⟩
+  · exact ⟨false, by simpa [slimLabelLo, slimLabelHi] using ⟨ht.1, h⟩⟩
   · exact ⟨true, by
-      simp only [slimLabelLo_BG4, slimLabelHi_BG4]
+      simp only [slimLabelLo, slimLabelHi]
       exact ⟨by linarith, ht.2⟩⟩
 
-theorem Ioo_label_subset_BG4 (e : Bool) {t : ℝ} (ht : t ∈ Ioo (slimLabelLo_BG4 e)
-    (slimLabelHi_BG4 e)) : t ∈ Ioo (0 : ℝ) 1 := by
+theorem Ioo_label_subset (e : Bool) {t : ℝ} (ht : t ∈ Ioo (slimLabelLo e)
+    (slimLabelHi e)) : t ∈ Ioo (0 : ℝ) 1 := by
   cases e
-  · simp only [slimLabelLo_BG4, slimLabelHi_BG4] at ht
+  · simp only [slimLabelLo, slimLabelHi] at ht
     exact ⟨ht.1, by linarith [ht.2]⟩
-  · simp only [slimLabelLo_BG4, slimLabelHi_BG4] at ht
+  · simp only [slimLabelLo, slimLabelHi] at ht
     exact ⟨by linarith [ht.1], ht.2⟩
 
-theorem pointwise_sign_of_fibre_BG4 {W' H' : Type*} {X : Set W'} {f : W' → H'} {R P : Set W'}
+theorem pointwise_sign_of_fibre {W' H' : Type*} {X : Set W'} {f : W' → H'} {R P : Set W'}
     (hRP : Disjoint R P) {h : ℝ} {y : H'} {p : W'} (hp : p ∈ X ∩ f ⁻¹' {y})
     (h1 : h < 0 ↔ X ∩ f ⁻¹' {y} ⊆ R) (h2 : h = 0 ↔ X ∩ f ⁻¹' {y} ⊆ P)
     (h3 : 0 < h ↔ X ∩ f ⁻¹' {y} ⊆ (R ∪ P)ᶜ) :
@@ -88,33 +88,33 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-def labelRemoved_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompactSlimChoiceV2 Bs) :
-    Kc.EdgeFaceLabel_BIFc → Set W.Carrier
-  | .inl k => interior (C.toChain.actualZeroDomain_BIFc k)
-  | .inr (.inl i) => interior (C.toChain.cuspCore_BIF i)
+def labelRemoved {Bs : Bases C.toChain} (Kc : CompactSlimChoice Bs) :
+    Kc.EdgeFaceLabel → Set W.Carrier
+  | .inl k => interior (C.toChain.actualZeroDomain k)
+  | .inr (.inl i) => interior (C.toChain.cuspCore i)
   | .inr (.inr je) => {q | C.toChain.stageMap 2 q ∈
-      Kc.arc je.1 '' Ioo (slimLabelLo_BG4 je.2) (slimLabelHi_BG4 je.2)}
+      Kc.arc je.1 '' Ioo (slimLabelLo je.2) (slimLabelHi je.2)}
 
-def labelZero_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} (Kc : BoundaryCompactSlimChoiceV2 Bs) :
-    Kc.EdgeFaceLabel_BIFc → Set W.Carrier
-  | .inl k => C.toChain.actualZeroFace_BIFc k
-  | .inr (.inl i) => C.toChain.cuspFront_BIF i
-  | .inr (.inr je) => {q | C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelLo_BG4 je.2) ∨
-      C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelHi_BG4 je.2)}
+def labelZero {Bs : Bases C.toChain} (Kc : CompactSlimChoice Bs) :
+    Kc.EdgeFaceLabel → Set W.Carrier
+  | .inl k => C.toChain.actualZeroFace k
+  | .inr (.inl i) => C.toChain.cuspFront i
+  | .inr (.inr je) => {q | C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelLo je.2) ∨
+      C.toChain.stageMap 2 q = Kc.arc je.1 (slimLabelHi je.2)}
 
-theorem stageMap_two_eq_proj_BG4 (p : W.Carrier) :
+theorem stageMap_two_eq_proj (p : W.Carrier) :
     C.toChain.stageMap 2 p =
-      (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 p) :=
-  ((stageProj_one_two_V2_BAUGD S (C.toChain.E p)).1).symm
+      (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) :=
+  ((stageProj_one_two S (C.toChain.E p)).1).symm
 
 variable {C} in
-theorem arc_Icc_iff_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} {j : Fin Kc.arcCount} {ta tb : ℝ} (hab : ta ≤ tb)
-    {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} :
+theorem arc_Icc_iff_BG4 {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs} {j : Fin Kc.arcCount} {ta tb : ℝ} (hab : ta ≤ tb)
+    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} :
     z ∈ Kc.arc j '' Icc ta tb ↔
       z ∈ Kc.arc j '' Ioo ta tb ∨ z = Kc.arc j ta ∨ z = Kc.arc j tb := by
   constructor
@@ -129,19 +129,19 @@ theorem arc_Icc_iff_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     · exact ⟨ta, ⟨le_rfl, hab⟩, rfl⟩
     · exact ⟨tb, ⟨hab, le_rfl⟩, rfl⟩
 
-theorem exists_labelFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem exists_labelFun {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) (ℓ : Kc.EdgeFaceLabel_BIFc) :
-    ∃ h : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ,
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (ℓ : Kc.EdgeFaceLabel) :
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ p ∈ Bs.source 1,
-        (h (C.toChain.stageMap 1 p) < 0 ↔ p ∈ C.labelRemoved_BG4 Kc ℓ) ∧
-        (h (C.toChain.stageMap 1 p) = 0 ↔ p ∈ C.labelZero_BG4 Kc ℓ) ∧
+        (h (C.toChain.stageMap 1 p) < 0 ↔ p ∈ C.labelRemoved Kc ℓ) ∧
+        (h (C.toChain.stageMap 1 p) = 0 ↔ p ∈ C.labelZero Kc ℓ) ∧
         (0 < h (C.toChain.stageMap 1 p) ↔
-          p ∉ C.labelRemoved_BG4 Kc ℓ ∪ C.labelZero_BG4 Kc ℓ)) ∧
-      (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+          p ∉ C.labelRemoved Kc ℓ ∪ C.labelZero Kc ℓ)) ∧
+      (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
@@ -154,49 +154,49 @@ theorem exists_labelFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   have himg : ∀ p ∈ Bs.source 1, C.toChain.stageMap 1 p ∈ Bs.base 1 := fun p hp =>
     Bs.image_eq 1 ▸ mem_image_of_mem _ hp
   rcases ℓ with k | i | je
-  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_zeroFaceFun_BG4 WF Z k
-    have hdisj : Disjoint (interior (C.toChain.actualZeroDomain_BIFc k))
-        (C.toChain.actualZeroFace_BIFc k) := by
+  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_zeroFaceFun WF Z k
+    have hdisj : Disjoint (interior (C.toChain.actualZeroDomain k))
+        (C.toChain.actualZeroFace k) := by
       rw [← Z.frontier_eq k]
       exact Set.disjoint_left.mpr fun x hx hxf => hxf.2 hx
-    have hunion : interior (C.toChain.actualZeroDomain_BIFc k) ∪
-        C.toChain.actualZeroFace_BIFc k = C.toChain.actualZeroDomain_BIFc k := by
+    have hunion : interior (C.toChain.actualZeroDomain k) ∪
+        C.toChain.actualZeroFace k = C.toChain.actualZeroDomain k := by
       rw [← Z.frontier_eq k, ← closure_eq_interior_union_frontier,
         (Z.isCompact_domain k).isClosed.closure_eq]
     refine ⟨h, hc, fun p hp => ?_, hG, hsm⟩
     obtain ⟨h1, h2, h3⟩ := hsgn _ (himg p hp)
     rw [← hunion] at h3
-    exact pointwise_sign_of_fibre_BG4 (X := Bs.source 1) (f := C.toChain.stageMap 1) hdisj
+    exact pointwise_sign_of_fibre (X := Bs.source 1) (f := C.toChain.stageMap 1) hdisj
       ⟨hp, rfl⟩ h1 h2 h3
-  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_cuspFaceFun_BG4 WF hrd hrd4 hrdc hprem hθ i
-    have hcomp := (C.bcg06_on_boundary_chain_BGR hrd hrd4 hrdc hprem hθ).1
-    have hF : frontier (C.toChain.cuspCore_BIF i) = C.toChain.cuspFront_BIF i :=
+  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_cuspFaceFun WF hrd hrd4 hrdc hprem hθ i
+    have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1
+    have hF : frontier (C.toChain.cuspCore i) = C.toChain.cuspFront i :=
       (hcomp i).relative_frontier_eq
-    have hdisj : Disjoint (interior (C.toChain.cuspCore_BIF i)) (C.toChain.cuspFront_BIF i) := by
+    have hdisj : Disjoint (interior (C.toChain.cuspCore i)) (C.toChain.cuspFront i) := by
       rw [← hF]
       exact Set.disjoint_left.mpr fun x hx hxf => hxf.2 hx
-    have hCc : IsClosed (C.toChain.cuspCore_BIF i) := (hcomp i).compact_core.isClosed
-    have hunion : interior (C.toChain.cuspCore_BIF i) ∪ C.toChain.cuspFront_BIF i =
-        C.toChain.cuspCore_BIF i := by
+    have hCc : IsClosed (C.toChain.cuspCore i) := (hcomp i).compact_core.isClosed
+    have hunion : interior (C.toChain.cuspCore i) ∪ C.toChain.cuspFront i =
+        C.toChain.cuspCore i := by
       rw [← hF, ← closure_eq_interior_union_frontier, hCc.closure_eq]
     refine ⟨h, hc, fun p hp => ?_, hG, hsm⟩
     obtain ⟨h1, h2, h3⟩ := hsgn _ (himg p hp)
     rw [← hunion] at h3
-    exact pointwise_sign_of_fibre_BG4 (X := Bs.source 1) (f := C.toChain.stageMap 1) hdisj
+    exact pointwise_sign_of_fibre (X := Bs.source 1) (f := C.toChain.stageMap 1) hdisj
       ⟨hp, rfl⟩ h1 h2 h3
-  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_slimIntervalFun_BG4 WF Kc je.1
-      (slimLabelLo_nonneg_BG4 je.2) (slimLabelLo_lt_Hi_BG4 je.2) (slimLabelHi_le_one_BG4 je.2)
+  · obtain ⟨h, hc, hsgn, hG, hsm⟩ := C.exists_slimIntervalFun WF Kc je.1
+      (slimLabelLo_nonneg je.2) (slimLabelLo_lt_Hi je.2) (slimLabelHi_le_one je.2)
     refine ⟨h, hc, fun p hp => ?_, hG, hsm⟩
     obtain ⟨h1, h2, h3⟩ := hsgn _ (himg p hp)
-    rw [← C.stageMap_two_eq_proj_BG4 p] at h1 h2 h3
+    rw [← C.stageMap_two_eq_proj p] at h1 h2 h3
     refine ⟨h1, h2, ?_⟩
     rw [h3]
-    change C.toChain.stageMap 2 p ∉ Kc.arc je.1 '' Icc (slimLabelLo_BG4 je.2)
-      (slimLabelHi_BG4 je.2) ↔ ¬ (C.toChain.stageMap 2 p ∈ Kc.arc je.1 ''
-        Ioo (slimLabelLo_BG4 je.2) (slimLabelHi_BG4 je.2) ∨
-        C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelLo_BG4 je.2) ∨
-        C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelHi_BG4 je.2))
-    rw [arc_Icc_iff_BG4 (C := C) (Kc := Kc) (j := je.1) (slimLabelLo_lt_Hi_BG4 je.2).le]
+    change C.toChain.stageMap 2 p ∉ Kc.arc je.1 '' Icc (slimLabelLo je.2)
+      (slimLabelHi je.2) ↔ ¬ (C.toChain.stageMap 2 p ∈ Kc.arc je.1 ''
+        Ioo (slimLabelLo je.2) (slimLabelHi je.2) ∨
+        C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelLo je.2) ∨
+        C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelHi je.2))
+    rw [arc_Icc_iff_BG4 (C := C) (Kc := Kc) (j := je.1) (slimLabelLo_lt_Hi je.2).le]
 
 end BoundaryGaf02ChainE
 

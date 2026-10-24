@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssemblyWA8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (hconfW : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hconfW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (τ₀ : ℝ), M.exterior.start < τ₀ → T₁ ≤ τ₀ → τ₀ ∈ F.observation.eventTimes →
       ∀ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
         (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
@@ -53,10 +54,10 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9
                   Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
               range ((⟨Subtype.val, continuous_subtype_val⟩ :
                 C(U, (postStage F.observation s).Carrier)).comp q) ⊆
-                windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
+                windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_routeW_WA8 K hK δ H hdec L j hj C
-    (fun M _ ht₀ hreg => window_data_flux_of_no_event_ST2 L.cores M.exterior M.model M.port
+    (fun M _ ht₀ hreg => window_data_flux_of_no_event L.cores M.exterior M.model M.port
       M.loop M.transported M.prescribed ht₀ hreg) hconfW
 
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA9
@@ -65,7 +66,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA9
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (hconfW : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
+    (hconfW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (τ₀ : ℝ), M.exterior.start < τ₀ → T₁ ≤ τ₀ → τ₀ ∈ F.observation.eventTimes →
       ∀ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
         (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
@@ -98,7 +99,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA9
                   Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
               range ((⟨Subtype.val, continuous_subtype_val⟩ :
                 C(U, (postStage F.observation s).Carrier)).comp q) ⊆
-                windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
+                windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
   (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA9 K hK δ H hdec L j hj C
     hconfW).toObstruction

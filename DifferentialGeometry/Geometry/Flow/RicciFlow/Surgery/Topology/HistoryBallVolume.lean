@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceCompa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -1207,7 +1209,7 @@ private theorem inward_segment_earlier_distance_le_exp_nine
       change riemannianEDistOf g y.val z.val ≤ _
       refine (riemannianEDistOf_le_restrictOpen g W y z).trans ?_
       have he : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Real.exp 9) := by
-        rw [← ENNReal.ofReal_one]
+        rw [← _root_.ENNReal.ofReal_one]
         exact ENNReal.ofReal_le_ofReal (Real.one_le_exp (by norm_num))
       simpa only [mul_one, one_mul, mul_comm] using mul_le_mul_right he (riemannianEDistOf (g.restrictOpen W) y z)
   have hbound (s : ℝ) (hs : s ∈ Ico d ℓ) :
@@ -1545,7 +1547,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       have hxW : x ∈ W := hprotect hxclosed
       exact ⟨⟨x, hsurvive hxW⟩, hsub hx, hp _⟩
     · have he : ENNReal.ofReal (Real.exp (-27)) ≤ 1 := by
-        rw [← ENNReal.ofReal_one]
+        rw [← _root_.ENNReal.ofReal_one]
         exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (by norm_num))
       have hm := mul_le_mul_left he
         (riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ))

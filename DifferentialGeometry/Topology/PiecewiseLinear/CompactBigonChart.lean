@@ -49,20 +49,20 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
 theorem exists_section34CompactBigonChart
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
-      fbl fblBd) (s : Section34CompactSimplexIndex K 3)
-    (hop : Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+      fbl fblBd) (s : CompactSimplexIndex K 3)
+    (hop : CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
-    ∃ (w v : Section34CompactVertexIndex K K') (e : Section34CompactEdgeIndex K K')
+    ∃ (w v : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
       (B B' Bb Dj Jd O : Set E3) (k : OpenPartialHomeomorph E3 (Plane × ℝ)),
       IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
       Bb ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧
@@ -72,7 +72,7 @@ theorem exists_section34CompactBigonChart
         frontier (⋃ z, section34CompactVertexBallImage src f₁ z) ∧ Jd = B ∪ B' ∧
       (∀ s', Disjoint (Dj \ Jd) (fblBd s')) ∧ w ≠ v ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3) ∧
-      Section34Incident w.1 s.1 ∧ Section34Incident v.1 s.1 ∧ Section34Incident e.1 s.1 ∧
+      Incident w.1 s.1 ∧ Incident v.1 s.1 ∧ Incident e.1 s.1 ∧
       section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ v ∧
       IsPLBall 3 (section34CompactVertexBallImage src f₁ w ∪
@@ -91,9 +91,9 @@ theorem exists_section34CompactBigonChart
           section34CompactVertexBallImage src f₁ v) ∧
       Disjoint O (⋃ s' ≠ s, fbl s') ∧ Disjoint O (h '' section34CompactSimplexRim s.1) ∧
       (∀ e', e' ≠ e → Disjoint O (section34CompactSplitDiskImage src f₁ e')) ∧
-      (∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
+      (∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
         O ⊆ interior (H t.1)) ∧
-      (∀ z : Section34CompactVertexIndex K K', ¬ Section34Incident z.1 s.1 →
+      (∀ z : CompactVertexIndex K K', ¬ Incident z.1 s.1 →
         Disjoint O (section34CompactVertexBallImage src f₁ z)) ∧
       Dj ⊆ k.source ∧ k.source ⊆ O ∧
       IsPiecewiseAffineOn k k.source ∧ IsPiecewiseAffineOn k.symm k.target ∧
@@ -121,9 +121,9 @@ theorem exists_section34CompactBigonChart
     intro s' hs'
     exact section34CompactBigon_disjoint_other_faceBall hinv (Ne.symm hs') hB hBf hB'
       hB'e hBB' hD hDSg hJ (hclean s')
-  let _ : Finite (Section34CompactSimplexIndex K 3) := finite_section34CompactSimplexIndex hKfin 3
-  let _ : Finite (Section34CompactSimplexIndex K 4) := finite_section34CompactSimplexIndex hKfin 4
-  let F := ⋃ s' ∈ {s' : Section34CompactSimplexIndex K 3 | s' ≠ s}, fbl s'
+  let _ : Finite (CompactSimplexIndex K 3) := finite_section34CompactSimplexIndex hKfin 3
+  let _ : Finite (CompactSimplexIndex K 4) := finite_section34CompactSimplexIndex hKfin 4
+  let F := ⋃ s' ∈ {s' : CompactSimplexIndex K 3 | s' ≠ s}, fbl s'
   have hFc : IsClosed F := (Set.toFinite _).isClosed_biUnion fun s' _ =>
     (hfcell s').isCompact.isClosed
   obtain ⟨S₁, S₂, hS₁, -, -, hS₁T, -, -, hspine⟩ := htorus s
@@ -141,7 +141,7 @@ theorem exists_section34CompactBigonChart
     intro x hx
     obtain ⟨a, _, hxa⟩ := mem_iUnion₂.mp hx
     exact mem_iUnion.mpr ⟨a.1.2, hxa⟩
-  let P := ⋂ t ∈ {t : Section34CompactSimplexIndex K 4 | Section34Incident s.1 t.1},
+  let P := ⋂ t ∈ {t : CompactSimplexIndex K 4 | Incident s.1 t.1},
     interior (H t.1)
   have hP : IsOpen P := (Set.toFinite _).isOpen_biInter fun _ _ => isOpen_interior
   have hDP : Dj ⊆ P := by

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem neckRadius_pow_eq_stateRadius_C11ND {pBase : CutoffParameters}
+theorem neckRadius_pow_eq_stateRadius {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
@@ -37,7 +39,7 @@ theorem neckRadius_pow_eq_stateRadius_C11ND {pBase : CutoffParameters}
   rw [h1]
   exact hstate (3 ^ k + 1) (by omega)
 
-theorem nrBlockRatio_of_stateRadii_C11ND {pBase : CutoffParameters}
+theorem nrBlockRatio_of_stateRadii {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
@@ -48,13 +50,13 @@ theorem nrBlockRatio_of_stateRadii_C11ND {pBase : CutoffParameters}
       q.neckRadius ((3 : ℝ) ^ k) ≤ C' * q.neckRadius ((3 : ℝ) ^ (k + 1)) := by
   obtain ⟨C', k₀, h⟩ := hrad
   refine ⟨C', k₀, fun k hk => ?_⟩
-  rw [neckRadius_pow_eq_stateRadius_C11ND S q hobs k,
-    neckRadius_pow_eq_stateRadius_C11ND S q hobs (k + 1)]
+  rw [neckRadius_pow_eq_stateRadius S q hobs k,
+    neckRadius_pow_eq_stateRadius S q hobs (k + 1)]
   exact h k hk
 
-theorem nrBlockRatio_of_lookahead_C11ND {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem nrBlockRatio_of_lookahead {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : NNReal} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
+    (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (T.toChain.observation n).parameters.neckRadius t)
     (hlook : ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j →
@@ -62,7 +64,7 @@ theorem nrBlockRatio_of_lookahead_C11ND {pBase : CutoffParameters} {C : ClosedBi
     ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
       q.neckRadius ((3 : ℝ) ^ k) ≤ C' * q.neckRadius ((3 : ℝ) ^ (k + 1)) := by
   obtain ⟨C', k₀, h⟩ := hlook
-  refine nrBlockRatio_of_stateRadii_C11ND T.toChain q hobs ⟨C', k₀ + 1, fun k hk => ?_⟩
+  refine nrBlockRatio_of_stateRadii T.toChain q hobs ⟨C', k₀ + 1, fun k hk => ?_⟩
   have h1 := h (k + 1) (by omega)
   rw [← (T.extension (k + 1)).radius_eq] at h1
   exact h1

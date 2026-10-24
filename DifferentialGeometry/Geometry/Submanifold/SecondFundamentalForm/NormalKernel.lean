@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Bundle
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section LinearAlgebra
@@ -20,73 +22,44 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {EN : Type*} [AddCommGroup EN] [Module ℝ EN] [FiniteDimensional ℝ EN]
 
-theorem inner_self_eq_sq_of_normal_CV (g : SmoothRiemannianMetric I M) (q : M)
+theorem inner_self_eq_sq_of_normal (g : SmoothRiemannianMetric I M) (q : M)
     (L : EN →ₗ[ℝ] TangentSpace I q) (hL : ∀ a, a ≠ 0 → 0 < g.inner q (L a) (L a))
     (hdim : Module.finrank ℝ E = Module.finrank ℝ EN + 1) (n D : TangentSpace I q)
     (hn : g.inner q n n = 1) (hnL : ∀ a, g.inner q n (L a) = 0)
     (hDL : ∀ a, g.inner q D (L a) = 0) :
     g.inner q D D = g.inner q D n ^ 2 := by
-  classical
-  set c : ℝ := g.inner q D n with hc
-  set P : TangentSpace I q := D - c • n with hP
-  have hLn : ∀ a, g.inner q (L a) n = 0 := fun a => (g.symm q (L a) n).trans (hnL a)
-  have hPn : g.inner q P n = 0 := by
-    simp only [hP, map_sub, map_smul, sub_apply,
-      smul_apply, smul_eq_mul, hn]
-    ring
-  have hPL : ∀ a, g.inner q P (L a) = 0 := by
-    intro a
-    simp only [hP, map_sub, map_smul, sub_apply,
-      smul_apply, smul_eq_mul, hDL a, hnL a]
-    ring
-  let Φ : EN × ℝ →ₗ[ℝ] TangentSpace I q :=
-    L.coprod (LinearMap.toSpanSingleton ℝ (TangentSpace I q) n)
-  have hΦ : ∀ (a : EN) (r : ℝ), Φ (a, r) = L a + r • n := fun _ _ => rfl
-  have hpair : ∀ (a : EN) (r : ℝ), g.inner q (L a + r • n) n = r := by
-    intro a r
-    simp only [map_add, map_smul, add_apply,
-      smul_apply, smul_eq_mul, hLn a, hn]
-    ring
-  have hzero : ∀ a : EN, L a = 0 → a = 0 := by
+  let md := DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := I) g q
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I q) := md.metric.toCore
+  let _ : NormedAddCommGroup (TangentSpace I q) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I q) _ _ _ md.metric.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I q) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I q) _ _ _ md.metric.toCore.toCore
+  let _ : FiniteDimensional ℝ (TangentSpace I q) := inferInstanceAs (FiniteDimensional ℝ E)
+  have hL' : ∀ a, a ≠ 0 → 0 < ⟪L a, L a⟫_ℝ := by
     intro a ha
-    by_contra hne
-    have h := hL a hne
-    simp [ha] at h
-  have hinj : Function.Injective Φ := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    rintro ⟨a, r⟩ h0
-    rw [hΦ] at h0
-    have hr : r = 0 := by
-      have h1 := hpair a r
-      rw [h0, map_zero, zero_apply] at h1
-      exact h1.symm
-    subst hr
-    rw [zero_smul, add_zero] at h0
-    rw [hzero a h0]
-    rfl
-  have hfin : Module.finrank ℝ (EN × ℝ) = Module.finrank ℝ (TangentSpace I q) := by
-    rw [Module.finrank_prod, Module.finrank_self]
-    exact hdim.symm
-  obtain ⟨⟨a, r⟩, har⟩ :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj P
-  rw [hΦ] at har
-  have hr : r = 0 := by
-    have h1 := hpair a r
-    rw [har, hPn] at h1
-    exact h1.symm
-  subst hr
-  rw [zero_smul, add_zero] at har
-  have hP0 : P = 0 := by
-    have h2 := hPL a
-    rw [← har] at h2
-    have ha0 : a = 0 := by
-      by_contra hne
-      exact (ne_of_gt (hL a hne)) h2
-    rw [← har, ha0, map_zero]
-  have hD : D = c • n := sub_eq_zero.mp hP0
-  rw [hD]
-  simp only [map_smul, smul_apply, smul_eq_mul, hn]
-  ring
+    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+    exact hL a ha
+  have hn' : ⟪n, n⟫_ℝ = 1 := by
+    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+    exact hn
+  have hnL' : ∀ a, ⟪n, L a⟫_ℝ = 0 := by
+    intro a
+    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+    exact hnL a
+  have hDL' : ∀ a, ⟪D, L a⟫_ℝ = 0 := by
+    intro a
+    rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+    exact hDL a
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.inner_self_eq_sq_of_normal
+    L hL' hdim n D hn' hnL' hDL'
+  rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
+    DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq] at h
+  exact h
+
 
 end LinearAlgebra
 
@@ -99,7 +72,7 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimens
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem inner_acceleration_comp_mfderiv_eq_zero_CV
+theorem inner_acceleration_comp_mfderiv_eq_zero
     (gN : SmoothRiemannianMetric IN N) (gM : SmoothRiemannianMetric I M) {ι : N → M}
     (hι : ContMDiff IN I ∞ ι)
     (hmetric : ∀ (x : N) (u v : TangentSpace IN x),
@@ -131,7 +104,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-theorem inner_gradFun_acceleration_eq_neg_hessFun_CV (g : SmoothRiemannianMetric I M)
+theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I M)
     {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → M} (hβ : ContMDiff 𝓘(ℝ, ℝ) I ∞ β)
     (hconst : ∀ s, ρ (β s) = ρ (β 0)) (t : ℝ) :
     g.inner (β t) (gradFun g ρ (β t))

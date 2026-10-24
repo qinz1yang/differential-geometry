@@ -2,6 +2,10 @@ import Mathlib
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,7 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (F
   [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
   [IsManifold (𝓡 3) ∞ N]
 
-theorem exists_openEmbChart_S19 (U : Opens M) (hU : Nonempty U) (f : M → N)
+theorem exists_openEmbChart (U : Opens M) (hU : Nonempty U) (f : M → N)
     (hf : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞,
       φ.source = (U : Set M) ∧ (∀ x ∈ U, φ x = f x) ∧ φ.target = f '' (U : Set M) := by
@@ -21,28 +25,41 @@ theorem exists_openEmbChart_S19 (U : Opens M) (hU : Nonempty U) (f : M → N)
   have himm : ∀ x : U, Injective (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x) := fun x =>
     DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
       (𝓡 3) (𝓡 3) _ x ⟨Q', hQng, hQns, hQimm x⟩
-  obtain ⟨V, Φ, hV, hΦ, -⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_diffeomorph_onto_range_of_injective_immersion
-      (I := 𝓡 3) (J := 𝓡 3) (fun x : U => f x) hf.contMDiff hf.isEmbedding.injective himm rfl
-  obtain ⟨x0⟩ := hU
-  have : Nonempty V := ⟨Φ x0⟩
-  refine ⟨((PartialDiffeomorph.subtypeVal U ⟨x0⟩).symm).trans
-    (Φ.toPartialDiffeomorph.trans (PartialDiffeomorph.subtypeVal V ⟨Φ x0⟩)), ?_, ?_, ?_⟩
-  · simp [PartialDiffeomorph.trans_toPartialEquiv, PartialDiffeomorph.symm_toPartialEquiv,
-      PartialDiffeomorph.subtypeVal, Diffeomorph.toPartialDiffeomorph]
-  · intro x hx
-    simp [PartialDiffeomorph.trans_toPartialEquiv, PartialDiffeomorph.symm_toPartialEquiv,
-      PartialDiffeomorph.subtypeVal, Diffeomorph.toPartialDiffeomorph]
-    have h : ((U.openPartialHomeomorphSubtypeCoe ⟨x0⟩).symm x) = ⟨x, hx⟩ := by
-      apply Subtype.ext
-      have := (U.openPartialHomeomorphSubtypeCoe ⟨x0⟩).right_inv
-        (show x ∈ (U.openPartialHomeomorphSubtypeCoe ⟨x0⟩).target by simpa using hx)
-      simpa using this
-    rw [h, hΦ]
-  · simp [PartialDiffeomorph.trans_toPartialEquiv, PartialDiffeomorph.symm_toPartialEquiv,
-      PartialDiffeomorph.subtypeVal, Diffeomorph.toPartialDiffeomorph]
-    rw [hV]
-    ext y
+  have hloc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) :=
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
+      _ hf.contMDiff himm (by simp)
+  have hinjOn : Set.InjOn (fun x : U => f x) univ := fun x _ y _ h => hf.isEmbedding.injective h
+  obtain ⟨d, hd, hdt, hdf⟩ :=
+    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      (I := 𝓡 3) (J := 𝓡 3) (f := fun x : U => f x) (U := univ)
+      (hloc.isLocalDiffeomorphOn univ) isOpen_univ ⟨Classical.choice hU, trivial⟩ hinjOn
+  let e := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3) U hU).symm
+  let Φ := e.trans d
+  have he_source : (e.source : Set M) = (U : Set M) := by
+    simp [e, DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal]
+  have hsource : (Φ.source : Set M) = (U : Set M) := by
+    change ((e.trans d).source : Set M) = (U : Set M)
+    rw [PartialDiffeomorph.trans_source, he_source, hd]
     simp
+  have hval : ∀ x ∈ (U : Set M), Φ x = f x := by
+    intro x hx
+    have he_apply : e x = ⟨x, hx⟩ := by
+      change (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3)
+        U hU).symm x = ⟨x, hx⟩
+      apply Subtype.ext
+      exact (U.openPartialHomeomorphSubtypeCoe hU).right_inv (by simpa using hx)
+    have hΦ : Φ x = d (e x) := rfl
+    rw [hΦ]
+    have hdx : d (e x) = f (e x) := congrFun hdf (e x)
+    rw [hdx, he_apply]
+  have htarget : (Φ.target : Set N) = f '' (U : Set M) := by
+    rw [← Φ.toPartialEquiv.image_source_eq_target, hsource]
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, (hval x hx).symm⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, hval x hx⟩
+  exact ⟨Φ, hsource, hval, htarget⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

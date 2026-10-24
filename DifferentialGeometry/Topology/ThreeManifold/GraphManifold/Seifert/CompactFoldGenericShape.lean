@@ -380,7 +380,7 @@ theorem mem_plane_iff (z : ℂ) : z ∈ σ.plane ↔ σ.eps * ‖z‖ ^ 2 < 1 :=
 
 theorem norm_ray {t : ℝ} (ht : 0 ≤ t) : ‖(t : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = t := by
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht,
-    Complex.norm_exp_ofReal_mul_I, mul_one]
+    _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem vertexOne_eq_ray : σ.vertexOne = (σ.sideTanOne : ℂ) * exp ((σ.θ₃ : ℂ) * I) := rfl
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
+import DifferentialGeometry.Topology.Compactness.EventualLocality
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
 
 set_option autoImplicit false
 
@@ -13,19 +15,6 @@ namespace DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 open DifferentialGeometry.CheegerGromovCompactness
 
-theorem eventually_forall_of_isCompact_of_local {X ι : Type*} [TopologicalSpace X]
-    {l : Filter ι} {K : Set X} (hK : IsCompact K) {P : ι → X → Prop}
-    (h : ∀ x ∈ K, ∃ V ∈ 𝓝 x, ∀ᶠ j in l, ∀ y ∈ V, P j y) : ∀ᶠ j in l, ∀ y ∈ K, P j y := by
-  refine hK.induction_on (p := fun S => ∀ᶠ j in l, ∀ y ∈ S, P j y) ?_ ?_ ?_ ?_
-  · exact Eventually.of_forall fun j y hy => absurd hy (notMem_empty y)
-  · intro s t hst ht
-    exact ht.mono fun j hj y hy => hj y (hst hy)
-  · intro s t hs ht
-    exact (hs.and ht).mono fun j hj y hy => hy.elim (hj.1 y) (hj.2 y)
-  · intro x hx
-    obtain ⟨V, hV, hP⟩ := h x hx
-    exact ⟨V, mem_nhdsWithin_of_mem_nhds hV, hP⟩
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -37,34 +26,9 @@ theorem exists_C2_extension_eq_near_compact {u : M → ℝ} {U : Set M} (hU : Is
     ∃ (v : M → ℝ) (V O O' : Set M), IsOpen V ∧ B ⊆ V ∧ V ⊆ U ∧ EqOn v u V ∧
       ContMDiff I 𝓘(ℝ, ℝ) 2 v ∧ IsOpen O ∧ I.boundary M ⊆ O' ∧ closure O' ⊆ O ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ v O := by
-  obtain ⟨V₁, hV₁, hBV₁, hV₁cl⟩ := normal_exists_closure_subset hB.isClosed hU hBU
-  obtain ⟨V₂, hV₂, hV₁V₂, hV₂cl⟩ := normal_exists_closure_subset isClosed_closure hU hV₁cl
-  obtain ⟨V₃, hV₃, hV₂V₃, hV₃cl⟩ := normal_exists_closure_subset isClosed_closure hU hV₂cl
-  obtain ⟨χ, hχ0, hχ1, -⟩ := exists_contMDiffMap_zero_one_of_isClosed (n := (⊤ : ℕ∞)) I
-    (isClosed_closure : IsClosed (closure V₁)) hV₂.isClosed_compl
-    (disjoint_compl_right_iff_subset.mpr hV₁V₂)
-  have hχs : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ := χ.contMDiff
-  set v : M → ℝ := fun y => (1 - χ y) * u y with hvdef
-  have hvu : EqOn v u V₁ := fun y hy => by
-    simp only [hvdef, hχ0 (subset_closure hy), Pi.zero_apply, sub_zero, one_mul]
-  have hv0 : ∀ y, y ∉ V₂ → v y = 0 := fun y hy => by
-    simp only [hvdef, hχ1 hy, Pi.one_apply, sub_self, zero_mul]
-  have hv : ContMDiff I 𝓘(ℝ, ℝ) 2 v := by
-    intro y
-    by_cases hy : y ∈ U
-    · exact ((contMDiffAt_const.sub (hχs y)).of_le (by simp)).mul
-        (hu.contMDiffAt (hU.mem_nhds hy))
-    · have hy' : y ∉ closure V₂ := fun h => hy (hV₂cl h)
-      refine (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-      filter_upwards [isClosed_closure.isOpen_compl.mem_nhds hy'] with z hz
-      exact hv0 z fun h => hz (subset_closure h)
-  refine ⟨v, V₁, (closure V₂)ᶜ, (closure V₃)ᶜ, hV₁, hBV₁, subset_closure.trans hV₁cl, hvu, hv,
-    isClosed_closure.isOpen_compl, ?_, ?_, ?_⟩
-  · intro y hy hy3
-    exact (I.isInteriorPoint_iff_not_isBoundaryPoint y).mp (hUi (hV₃cl hy3)) hy
-  · rw [closure_compl]
-    exact compl_subset_compl.mpr (hV₂V₃.trans (interior_maximal subset_closure hV₃))
-  · exact contMDiffOn_const.congr fun y hy => hv0 y fun h => hy (subset_closure h)
+  exact (fun _ : CompactSpace M =>
+    DifferentialGeometry.Manifold.exists_contMDiff_two_eqOn_of_isCompact hU hUi hu hB hBU)
+    ‹CompactSpace M›
 
 theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u : M → ℝ}
     {U : Set M} (hU : IsOpen U) (hUi : U ⊆ I.interior M) (hu : ContMDiffOn I 𝓘(ℝ, ℝ) 2 u U)
@@ -194,7 +158,7 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
               Real.sqrt (g.inner y Y Y) := by ring
         _ ≤ ε * Real.sqrt (g.inner y X X) * Real.sqrt (g.inner y Y Y) := by
             gcongr
-  obtain ⟨j, hj1, hj2⟩ := (hC0.and (eventually_forall_of_isCompact_of_local hB hloc)).exists
+  obtain ⟨j, hj1, hj2⟩ := (hC0.and (DifferentialGeometry.Topology.IsCompact.eventually_forall_of_local hB hloc)).exists
   exact ⟨us j, hus j, fun y hy => ⟨hj1 y hy, (hj2 y hy hy).1, (hj2 y hy hy).2⟩⟩
 
 end DifferentialGeometry.Geometry.Connection

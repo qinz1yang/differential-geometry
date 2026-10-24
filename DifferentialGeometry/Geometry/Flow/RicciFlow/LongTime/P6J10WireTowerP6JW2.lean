@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayProdP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hstopE_short_tower_P6JW2 :
+theorem hstopE_short_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
@@ -28,7 +30,7 @@ theorem hstopE_short_tower_P6JW2 :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -61,7 +63,7 @@ theorem hstopE_short_tower_P6JW2 :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -74,14 +76,14 @@ theorem hstopE_short_tower_P6JW2 :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -125,7 +127,7 @@ theorem hstopE_short_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -181,7 +183,7 @@ theorem hstopE_short_tower_P6JW2 :
                     ((seedTrace k).point ((Kh k).activeStage (σ k))
                       ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
                   ENNReal.ofReal (L k / Real.sqrt (R k)) := by
-  obtain ⟨ε₀, hε₀, hG4⟩ := ObservedHistory.hstopE_body_of_firstExit_P6JW.{u}
+  obtain ⟨ε₀, hε₀, hG4⟩ := ObservedHistory.hstopE_body_of_firstExit.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hstep ind c hc
     Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood
@@ -195,21 +197,18 @@ theorem hstopE_short_tower_P6JW2 :
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hca : Tendsto (fun k => c k * (aSeed k : ℝ)) atTop atTop := by
-    refine tendsto_atTop_mono (fun k => ?_)
-      ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
-        (two_pos : (0 : ℝ) < 2))
-    have h1 := hTc k
-    have h2 := hclock k
-    have h3 := hone k
-    have h4 := hc k
-    norm_num at h2
-    have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith only [h2, h3]
-    have h6 := mul_le_mul_of_nonneg_left h5 h4.le
-    rw [div_le_iff₀ two_pos]
-    linarith only [h1, h6]
-  have hsc := hscale_eventually_rescale_P6HS Kh hc (a := fun k => (aSeed k : ℝ))
+    refine DifferentialGeometry.Analysis.tendsto_mul_atTop_of_nat_succ_le_mul hc ?_ hTc ?_
+    · intro k
+      have h := hclock k
+      norm_num at h
+      linarith [hone k]
+    · intro k
+      have h := hclock k
+      norm_num at h
+      linarith
+  have hsc := hscale_eventually_rescale Kh hc (a := fun k => (aSeed k : ℝ))
     (Qb := max (max (Cball r) 4) 1) hQ1 records hδlim hca hRlim hW
-  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) hC2 hQ1 one_pos
+  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics (C2' := C2) hC2 hQ1 one_pos
   filter_upwards [hsc, hball, haS T hT, hL.eventually_ge_atTop (4 * (r + 8 * T / cn) + 1),
     hL.eventually_ge_atTop
       (8 * (localPropagationRadius C2 / Real.sqrt (2 * max (max (Cball r) 4) 1))),
@@ -244,7 +243,7 @@ theorem hstopE_short_tower_P6JW2 :
     (records k) (hOld k) (hcan k) hDm hacc hm hsck (hfin k) (i k) (hi k) p' q hq hcross
     (hbk p' q hq hcross)
 
-theorem hstopE_tower_P6JW2 :
+theorem hstopE_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
@@ -253,7 +252,7 @@ theorem hstopE_tower_P6JW2 :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -286,7 +285,7 @@ theorem hstopE_tower_P6JW2 :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -299,14 +298,14 @@ theorem hstopE_tower_P6JW2 :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -351,7 +350,7 @@ theorem hstopE_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r → 1 < 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -411,7 +410,7 @@ theorem hstopE_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -467,14 +466,14 @@ theorem hstopE_tower_P6JW2 :
                     ((seedTrace k).point ((Kh k).activeStage (σ k))
                       ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
                   ENNReal.ofReal (L k / Real.sqrt (R k)) := by
-  obtain ⟨ε₀, hε₀, hS⟩ := hstopE_short_tower_P6JW2.{u}
+  obtain ⟨ε₀, hε₀, hS⟩ := hstopE_short_tower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT hdeep T r hT hr
   rcases le_or_gt (2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T) 1 with hs | hd
   · exact @hS P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hs
   · exact hdeep T r hT hr hd
 
-theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
+theorem hderivL_of_hgood_firstExit_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
@@ -483,7 +482,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -516,7 +515,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -529,14 +528,14 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -581,7 +580,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r → 1 < 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -641,7 +640,7 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -697,12 +696,12 @@ theorem hderivL_of_hgood_firstExit_tower_P6JW2 :
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  obtain ⟨ε₀, hε₀, hV⟩ := hstopE_tower_P6JW2.{u}
+  obtain ⟨ε₀, hε₀, hV⟩ := hstopE_tower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT hdeep
-  exact hderivL_of_hgood_firstExit_P6JW (hV hC2 hDm hacc hm hδlim hfamT hballT hdeep)
+  exact hderivL_of_hgood_firstExit (hV hC2 hDm hacc hm hδlim hfamT hballT hdeep)
 
-theorem hderivL_short_tower_P6JW2 :
+theorem hderivL_short_tower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters},
@@ -711,7 +710,7 @@ theorem hderivL_short_tower_P6JW2 :
     (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -744,7 +743,7 @@ theorem hderivL_short_tower_P6JW2 :
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∃ (a₀ T₀ : ℕ → ℝ) (records : ∀ k (e : Fin (Kh k).eventCount),
             T₀ k ≤ (Kh k).time e.succ →
-              GeometricCutoffRecord (Kh k) e (qp.rescale_P6N (c k) (hc k))),
+              GeometricCutoffRecord (Kh k) e (qp.rescale (c k) (hc k))),
           (∀ k, 0 ≤ a₀ k) ∧
           (∀ k (τ : Icc (0 : ℝ) (Kh k).horizon) (x : ((Kh k).stageAt τ).Carrier),
             InFixedHamiltonIveyRegion ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
@@ -757,14 +756,14 @@ theorem hderivL_short_tower_P6JW2 :
           (∀ k, riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤) ∧
-          ∀ᶠ k in atTop, WindowNeckScaleBudget_P6HS (Kh k) (qp.rescale_P6N (c k) (hc k))
+          ∀ᶠ k in atTop, WindowNeckScaleBudget (Kh k) (qp.rescale (c k) (hc k))
             (T₀ k) (aSeed k : ℝ) (R k)
     ) →
     (
       ∀ r : ℝ, 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -808,7 +807,7 @@ theorem hderivL_short_tower_P6JW2 :
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -864,7 +863,7 @@ theorem hderivL_short_tower_P6JW2 :
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  obtain ⟨ε₀, hε₀, hS⟩ := hstopE_short_tower_P6JW2.{u}
+  obtain ⟨ε₀, hε₀, hS⟩ := hstopE_short_tower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hstep ind c hc
     Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood
@@ -906,7 +905,7 @@ theorem hderivL_short_tower_P6JW2 :
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hbσ.trans (σ k).2.2⟩
   have htσ : tt ≤ σ k := hbσ
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt ht1.le ht.2
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt ht1.le ht.2
   refine ⟨?_, ?_⟩
   · intro first hfl z hz B i' hf hij v' hv' hwin hRv'
     have hsi : i'.succ ≤ (i k).castSucc := by
@@ -916,19 +915,19 @@ theorem hderivL_short_tower_P6JW2 :
       omega
     have hlt : v' < t :=
       lt_of_lt_of_le hv'.2 (((Kh k).time_strictMono.monotone hsi).trans ht1.le)
-    exact (Kh k).deriv_incoming_of_hgood_stay_P6F3 (haT k) (hsT k) (has k) (seedTrace k) (y k)
+    exact (Kh k).deriv_incoming_of_hgood_stay (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) i' (B.point i'.castSucc hf hij.le) (t - T / R k) t v' hv'.1 hv'.2
       hwin hlt.le haA hbσ haL hRv'
-      (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge_P6JW (haT k) (hsT k)
+      (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge (haT k) (hsT k)
         (seedTrace k) _ (t - T / R k) htσ he
         (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
           (r / Real.sqrt (R k))) (hstt tt rfl htσ) hfl z hz B i'.castSucc hf hij.le v hav hvt
         hlo hvm zz hzz)
   · intro z hz v' hv' hwin hRv'
-    exact (Kh k).deriv_incoming_of_hgood_stay_P6F3 (haT k) (hsT k) (has k) (seedTrace k) (y k)
+    exact (Kh k).deriv_incoming_of_hgood_stay (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) (i k) z (t - T / R k) t v' hv'.1 (hv'.2.trans ht.2) hwin hv'.2.le
       haA hbσ haL hRv'
-      (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge_P6JW (haT k) (hsT k)
+      (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge (haT k) (hsT k)
         (seedTrace k) _ (t - T / R k) htσ he
         (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
           (r / Real.sqrt (R k))) (hstt tt rfl htσ) le_rfl z hz

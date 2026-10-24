@@ -93,16 +93,14 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
     fun _ => rfl
   have hR2 : ∀ q, ((R q).2 : ℝ) = φ q.2 := fun _ => rfl
   refine ⟨H.map ∘ R, H.smooth.comp hRs, ?_, H.injective.comp hRinj, hRsurj.range_comp _, ?_, ?_⟩
-  ·
-    intro q
+  · intro q
     rw [mfderiv_comp q (H.smooth.mdifferentiableAt (by simp)) (hRs.mdifferentiableAt (by simp))]
     exact (H.mfderiv_bijective (R q)).comp (bijective_mfderiv_handleLift hF hFs q
       (bijective_fderiv_handleProductMap (A false) α (hP false) (hP true) (hPpos false)
         (hPpos true) (hPmono false) (hPmono true) (contDiff_handleStep _ _) hφ
         (mem_closedBall_zero_iff.mp (handleVal_mem q).1) (handleStep_nonneg _ _ _)
         (handleStep_le_one _ _ _) (hφd _ q.2.2).ne'))
-  ·
-    intro b
+  · intro b
     have hφe : φ (iccEnd b : ℝ) = iccEnd b := by
       cases b
       · exact hφzero
@@ -128,8 +126,7 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
       exact ⟨q1, rfl⟩
     · rintro ⟨x, rfl⟩
       exact ⟨(x, iccEnd b), rfl, rfl⟩
-  ·
-    intro b q hq
+  · intro b q hq
     cases b
     · have h0 : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := rfl
       rw [h0, sub_zero] at hq

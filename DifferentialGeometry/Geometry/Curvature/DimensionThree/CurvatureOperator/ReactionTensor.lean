@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 
 set_option autoImplicit false
 

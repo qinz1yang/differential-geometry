@@ -81,7 +81,7 @@ theorem riemannianArea_relative_tracePhase_pasting
   have hFi : IntegrableOn (riemannianAreaDensity g F) (closedBall (0 : ℂ) 1) :=
     integrableOn_riemannianAreaDensity_of_lipschitz g hF _
   have hhalfD : closedBall (0 : ℂ) (1 / 2) ⊆ closedBall (0 : ℂ) 1 :=
-    closedBall_subset_closedBall (by norm_num)
+    _root_.Metric.closedBall_subset_closedBall (by norm_num)
   have hshell : riemannianArea g A
       (closedBall (0 : ℂ) 1 \ closedBall (0 : ℂ) (1 / 2)) = 0 := by
     change (∫ z in closedBall (0 : ℂ) 1 \ closedBall (0 : ℂ) (1 / 2),

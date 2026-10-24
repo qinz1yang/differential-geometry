@@ -29,13 +29,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.abs_coord_le_BC2
+theorem EdgeFamilyOn.abs_coord_le
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ)
     (hσc : σc ≤ 1 / 1000) {j : X} (hj : j ∈ F.centres) {x : X}
-    (hx : dist x j < 2 * Δ * ρ j) : |F.coord_BAUGA j x| ≤ 7 / 2 * Δ := by
+    (hx : dist x j < 2 * Δ * ρ j) : |F.coord j x| ≤ 7 / 2 * Δ := by
   have hrj := hρ j
-  have h := F.coord_lipschitz_BCF2K hj x j
-  rw [F.coord_self_BCF2K hj, sub_zero] at h
+  have h := F.coord_lipschitz hj x j
+  rw [F.coord_self hj, sub_zero] at h
   have hM : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith) (by norm_num)
   have hM0 : 0 ≤ max (1 + σc) 0 := le_max_right _ _
   have h1 : max (1 + σc) 0 / ρ j * dist x j ≤ max (1 + σc) 0 / ρ j * (2 * Δ * ρ j) :=
@@ -47,14 +47,14 @@ theorem EdgeFamilyOn.abs_coord_le_BC2
     exact mul_le_mul_of_nonneg_right this hΔ.le
   linarith
 
-theorem EdgeFamilyOn.smoothing_div_le_BC2
+theorem EdgeFamilyOn.smoothing_div_le
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {Λ : ℝ} (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hlip : LipschitzWith (Real.toNNReal Λ) ρ) (hμ : μ ≤ 1 / 10 ^ 8)
     (hlam : 2 * Δ * Λ ≤ 1 / 4) {j : X} (hj : j ∈ F.centres) {x : X}
     (hx : dist x j < 2 * Δ * ρ j) : F.smoothing x / ρ x ≤ 7 / 2 * Δ := by
   have hrj := hρ j
   have hrx := hρ x
-  have hjA := F.mem_closure_weakEdge_BDRY5 hj
+  have hjA := F.mem_closure_weakEdge hj
   have hval := F.smoothing_value j hj x
   have hinf : infDist x (closure
       {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}) ≤
@@ -83,8 +83,8 @@ theorem EdgeFamilyOn.smoothing_div_le_BC2
 
 end Generic
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -97,10 +97,10 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-theorem circleEta_norm_lt_BC2 {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 0)
+theorem circleEta_norm_lt {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 0)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j < 2 * S.rho j) :
-    ‖S.circleEta_BIF j q‖ < 2 * (1 + γ) := by
+    ‖S.circleEta j q‖ < 2 * (1 + γ) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.circle.centres := hj
@@ -110,12 +110,12 @@ theorem circleEta_norm_lt_BC2 {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentr
     linarith
   obtain ⟨Dq, hDq⟩ : ∃ D : ℝ, D = (S.rho j)⁻¹ * dist q j := ⟨_, rfl⟩
   rw [← hDq] at hqd
-  have heta : S.circleEta_BIF j =
+  have heta : S.circleEta j =
       (let c := S.family.circle.chart j hj'
        letI := (inducedMetricSpace S.completion.metric).rescale (S.rho j)⁻¹
          (inv_pos.mpr (S.rho_pos j))
        c.coord) := by
-    unfold BoundarySupplyCore.circleEta_BIF
+    unfold BoundarySupplyCore.circleEta
     rw [dite_eq_left hj']
   have ad := S.family.circleAdapted j hj'
   have hγ0 : 0 ≤ γ := by
@@ -154,15 +154,15 @@ end BoundarySupply
 section Assembly
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-namespace BoundaryGaf02BasesV2
+namespace Bases
 
-theorem edge_ball_subset_interior_BC2 (Bs : BoundaryGaf02BasesV2 C) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
+theorem edge_ball_subset_interior (Bs : Bases C) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hμ : μ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
-    {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_BIF 1) {q : W.pieceInterior ⊤}
+    {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j < 2 * Δ * S.rho j) :
     q.val ∈ interior (Bs.source 1) := by
   let _ := inducedMetricSpace S.completion.metric
@@ -170,24 +170,24 @@ theorem edge_ball_subset_interior_BC2 (Bs : BoundaryGaf02BasesV2 C) (hΔ : 0 < �
   have hj' : j ∈ S.family.edgeB.centres := hj
   have hr := S.rho_pos j
   have hΔΛ : 2 * Δ * Λ ≤ 1 / 4 := by nlinarith
-  have heta : S.edgeEta_BIF j q = S.family.edgeB.coord_BAUGA j q := by
-    unfold BoundarySupplyCore.edgeEta_BIF
+  have heta : S.edgeEta j q = S.family.edgeB.coord j q := by
+    unfold BoundarySupplyCore.edgeEta
     rw [dite_eq_left hj', S.family.edgeB.coord_BAUGA_of_mem hj']
   have hht : S.edgeHeightRaw q = S.family.edgeB.smoothing q / S.rho q := rfl
   refine Bs.edge_original_subset q j hj ?_ ?_ ?_
   · have : 2 * Δ * S.rho j ≤ 100 * Δ * S.rho j := by nlinarith
     linarith
   · rw [heta]
-    exact S.family.edgeB.abs_coord_le_BC2 hΔ hσc hj' hq
+    exact S.family.edgeB.abs_coord_le hΔ hσc hj' hq
   · rw [hht]
-    exact S.family.edgeB.smoothing_div_le_BC2 hΔ hΛ S.family.lipschitz_scale hμ hΔΛ hj' hq
+    exact S.family.edgeB.smoothing_div_le hΔ hΛ S.family.lipschitz_scale hμ hΔΛ hj' hq
 
-end BoundaryGaf02BasesV2
+end Bases
 
-namespace BoundaryCompactSlimChoiceV2
+namespace CompactSlimChoice
 
-theorem remainder_subset_source_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
-    (Kc : BoundaryCompactSlimChoiceV2 Bs) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
+theorem remainder_subset_source (Z : BoundaryZeroDomains C Bs)
+    (Kc : CompactSlimChoice Bs) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hγ34 : γ ≤ 3 / 4)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) :
     Kc.remainder ⊆ Bs.source 0 := by
@@ -195,11 +195,11 @@ theorem remainder_subset_source_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
   let _ := S.completion.complete
   intro p hp
   obtain ⟨hpM, hpR⟩ := hp
-  have h35 : ENNReal.ofReal 35 ≤ distanceToBoundary W g p := Kc.M₂_subset_D35_BCF hpM
+  have h35 : ENNReal.ofReal 35 ≤ distanceToBoundary W g p := Kc.M₂_subset hpM
   have hpos : 0 < distanceToBoundary W g p :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) h35
-  have hpi := mem_interior_of_distanceToBoundary_pos_BDRY1 W g hpos
-  rw [← coe_pieceInterior_top_BDRY1 W] at hpi
+  have hpi := mem_interior_of_distanceToBoundary_pos W g hpos
+  rw [← coe_pieceInterior_top W] at hpi
   let q : W.pieceInterior ⊤ := ⟨p, hpi⟩
   have hqM : q.val ∈ Kc.M₂ := hpM
   have hU : {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} ⊆
@@ -208,10 +208,10 @@ theorem remainder_subset_source_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hcov := S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.bcg01_cover_BCG3 hU q h35
+  have hcov := S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.fourFamilyCover hU q h35
   rcases hcov with ⟨z, hz, hqz⟩ | ⟨j, hj, hqj⟩ | ⟨j, hj, hqj⟩ | ⟨j, hj, hqj⟩
   · exfalso
-    have hex := Kc.zero_exclusion_of_mem_M₂_BCF Z q hqM z hz
+    have hex := Kc.zero_exclusion_of_mem_M₂ Z q hqM z hz
     have hqz' : dist q z < (S.family.zero.zero z hz).radius / 10 := mem_ball.mp hqz
     have hrad := (S.family.zero.zero z hz).radius_pos
     linarith
@@ -222,30 +222,30 @@ theorem remainder_subset_source_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
         linarith)
       (by
         have h2 : dist q j < 2 * S.rho j := mem_ball.mp hqj
-        have := S.circleEta_norm_lt_BC2 hj h2
+        have := S.circleEta_norm_lt hj h2
         linarith)
   · exfalso
     have hr := S.rho_pos j
     have hj' : j ∈ S.family.slim.centres := hj
     have hqj' : dist q j < 2 * (Δ * S.rho j) := mem_ball.mp hqj
     have hd9 : dist q j < 9 * Δ * S.rho j := by nlinarith [mul_pos hΔ hr]
-    have hex := Kc.slim_exclusion_of_mem_M₂_BCF hΔ.le hσs q hqM j hj' hd9
-    have hcoord := (S.family.slim.centre j hj').abs_coord_sub_le_BCF2K hσs q j
-    rw [(S.family.slim.centre j hj').coord_self_BCF2K, sub_zero] at hcoord
+    have hex := Kc.slim_exclusion_of_mem_M₂ hΔ.le hσs q hqM j hj' hd9
+    have hcoord := (S.family.slim.centre j hj').abs_coord_sub_le hσs q j
+    rw [(S.family.slim.centre j hj').coord_self, sub_zero] at hcoord
     have h1 : (1 + σs) * (S.rho j)⁻¹ * dist q j ≤ (1 + σs) * (S.rho j)⁻¹ * (2 * (Δ * S.rho j)) :=
       mul_le_mul_of_nonneg_left hqj'.le (by positivity)
     have h2 : (1 + σs) * (S.rho j)⁻¹ * (2 * (Δ * S.rho j)) = 2 * (1 + σs) * Δ := by
       field_simp
     nlinarith
   · exfalso
-    have hint := Bs.edge_ball_subset_interior_BC2 hΔ hΛ hμ hσc hLΛ hj (q := q) hqj
+    have hint := Bs.edge_ball_subset_interior hΔ hΛ hμ hσc hLΛ hj (q := q) hqj
     refine hpR ⟨⟨p, hpM⟩, ?_, rfl⟩
     refine mem_interior.mpr ⟨Subtype.val ⁻¹' interior (Bs.source 1), ?_, ?_, hint⟩
     · rintro ⟨y, hyM⟩ hy
       exact ⟨hyM, interior_subset hy⟩
     · exact isOpen_interior.preimage continuous_subtype_val
 
-end BoundaryCompactSlimChoiceV2
+end CompactSlimChoice
 
 end Assembly
 

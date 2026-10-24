@@ -94,7 +94,7 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
   classical
   obtain ⟨F, hF, C, hC, δc, hδc, hproduce⟩ :=
     exists_uniform_large_cloud_nearest_all_jets.{u} k B ε hB hε hεsmall
-  obtain ⟨δn, hδn, hconverse⟩ := exists_uniform_actual_normal_graph_nearest_converse.{u} F hF
+  obtain ⟨δn, hδn, hconverse⟩ := exists_uniform_normal_graph_nearest_converse.{u} F hF
   refine ⟨F, hF, C, hC, min δc δn, lt_min hδc hδn, ?_⟩
   intro H _ _ _ S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hδsmall
     hinterior hscale hcloud

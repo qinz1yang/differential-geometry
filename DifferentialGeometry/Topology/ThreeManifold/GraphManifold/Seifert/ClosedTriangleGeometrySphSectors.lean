@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -85,7 +86,7 @@ section Windows
 
 theorem normSq_vertexTwo_pos {z : ℂ} (h : 0 < (1 + conj K.σ.vertexTwo * z).re) :
     0 < normSq (1 + K.σ.vertexTwo * z) := by
-  rw [conj_vertexTwo_sph K.σ] at h
+  rw [CompactShape.conj_vertexTwo_sph K.σ] at h
   exact normSq_pos.mpr (Complex.ne_zero_of_re_pos h)
 
 theorem im_rotOne_pos {z : ℂ} (hd : 1 + conj K.σ.vertexOne * z ≠ 0)

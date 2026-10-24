@@ -1,5 +1,21 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 noncomputable section
@@ -145,7 +161,7 @@ theorem exists_unit_segment_in_splittingFactor
     have hinner := g.inner_geodesicFlow_eq hr1 (⟨z.val, u⟩ : TangentBundle I M) s (hmem _ s)
     have hpoint := congrFun heq s
     change γ s = _ at hpoint
-    rw [hpoint, hinner, hu, Real.sqrt_one, ENNReal.ofReal_one]
+    rw [hpoint, hinner, hu, Real.sqrt_one, _root_.ENNReal.ofReal_one]
 
 theorem induced_riemannianEDist_le_ambient_edist
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

@@ -68,7 +68,7 @@ theorem metricRm04StandardAt_eq_zero_of_euclidean_cover
         ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) W)
   apply metricRm04StandardAt_eq_zero_of_surjective_localDiffeomorph g f hf hsurj
     (fun x V W Z U => ?_) y v w z u
-  rw [heq, metricRmStandard_scale]
+  rw [heq, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   simp only [metricRm04StandardAt_apply, Geometry.euclideanMetric_metricRm04At_eq_zero,
     zero_apply, mul_zero]
 

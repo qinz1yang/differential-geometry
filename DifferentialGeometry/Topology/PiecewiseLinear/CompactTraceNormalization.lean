@@ -17,22 +17,22 @@ section Leaves
 variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {env : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
-theorem compactTrace_of_noOperation (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem compactTrace_of_noOperation (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hnc : ∀ s, ¬ Section34CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
+    (hnc : ∀ s, ¬ CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd s)
-    (hnb : ∀ s, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ s, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
-    Section34CompactTrace K K' (section34CompactVertexBallImage src f₁)
+    CompactTrace K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd := by
   classical
   choose r F hr hF hdis hFN hFΘ hcarry hsurj using

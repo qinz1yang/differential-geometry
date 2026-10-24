@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 theorem frozen_of_concrete_OCX {X : Type*} {Cr Bd Fr : Set X} {T : Type*}
     (D : T × Icc (0 : ℝ) 1 ≃ Cr) (hB : Bd ⊆ Cr) (hF : Fr ⊆ Cr)
@@ -36,8 +36,8 @@ theorem frozen_of_concrete_OCX {X : Type*} {Cr Bd Fr : Set X} {T : Type*}
       exact (D p).2
     · intro hx
       exact ⟨D.symm ⟨x, hx⟩, by simp⟩
-  refine ⟨hr, range_iccEnd_eq_OCX hr hB false (fun p => ?_),
-    range_iccEnd_eq_OCX hr hF true (fun p => ?_)⟩
+  refine ⟨hr, range_iccEnd_eq hr hB false (fun p => ?_),
+    range_iccEnd_eq hr hF true (fun p => ?_)⟩
   · rw [h0 p]
     rfl
   · rw [h1 p]
@@ -50,7 +50,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -61,27 +61,27 @@ theorem bcg06_cusp_fields_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    BoundaryCollarPacket.BoundaryCuspCoreSpec_BCG6K S.packet.toBoundaryCollarPacket
-      (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E)
-      S.toBoundarySupplyCore.zeroBall_BCG6K ∧
+    BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+      (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
+      S.toBoundarySupplyCore.zeroBall ∧
     ∀ i : Fin S.packet.cusp.count, ∃ Φ : Topology.Torus × Icc (0 : ℝ) 1 → W.Carrier,
       IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧
-        range Φ = C.toChain.cuspCore_BIF i ∧
+        range Φ = C.toChain.cuspCore i ∧
         (range fun t => Φ (t, iccEnd false)) = S.packet.cusp.component i ∧
-        (range fun t => Φ (t, iccEnd true)) = C.toChain.cuspFront_BIF i := by
-  refine ⟨C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ, fun i => ?_⟩
+        (range fun t => Φ (t, iccEnd true)) = C.toChain.cuspFront i := by
+  refine ⟨C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ, fun i => ?_⟩
   obtain ⟨Φ, -, hrange, hB0, hF0⟩ :=
-    C.bcg06_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ i
-  have hB : S.packet.cusp.component i ⊆ C.toChain.cuspCore_BIF i := by
+    C.product_embedding_on_chain hrd hrd4 hrdc hprem hθ i
+  have hB : S.packet.cusp.component i ⊆ C.toChain.cuspCore i := by
     rw [← hB0, ← hrange]
     rintro _ ⟨t, rfl⟩
     exact ⟨(t, iccEnd false), rfl⟩
-  have hF : C.toChain.cuspFront_BIF i ⊆ C.toChain.cuspCore_BIF i := by
+  have hF : C.toChain.cuspFront i ⊆ C.toChain.cuspCore i := by
     rw [← hF0, ← hrange]
     rintro _ ⟨t, rfl⟩
     exact ⟨(t, iccEnd true), rfl⟩
   obtain ⟨cs, -, -, -, D, h0, h1, hemb⟩ :=
-    C.bcg06_labelled_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ i
+    C.labelled_product_embedding_on_chain hrd hrd4 hrdc hprem hθ i
   exact ⟨fun p => (D p : W.Carrier), hemb, frozen_of_concrete_OCX D.toEquiv hB hF h0 h1⟩
 
 end BoundaryGaf02ChainE

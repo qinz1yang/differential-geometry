@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
+import DifferentialGeometry.Topology.ProperMap.Slab
 
 set_option autoImplicit false
 
@@ -79,28 +80,12 @@ theorem surjective_mfderiv_realSlabMap {W : Set M} (hW : IsOpen W)
 theorem isProperMap_realSlabMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ}
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
     (hencl : ∀ x ∈ W, |η x| < r → x ∈ K) : IsProperMap (realSlabMap W hW η hη r) := by
-  rw [isProperMap_iff_isCompact_preimage]
-  refine ⟨continuous_realSlabMap hW hη r, fun C hC => ?_⟩
-  set f := realSlabMap W hW η hη r
-  have hC' : IsCompact (Subtype.val '' C : Set ℝ) := hC.image continuous_subtype_val
-  have himage : Subtype.val '' (f ⁻¹' C) = K ∩ η ⁻¹' (Subtype.val '' C) := by
-    ext x
-    constructor
-    · rintro ⟨u, hu, rfl⟩
-      have hu' := mem_realSlabOpens_iff.mp u.2
-      exact ⟨hencl u.1 hu'.1 hu'.2, f u, hu, rfl⟩
-    · rintro ⟨hxK, c, hc, hcx⟩
-      have hxS : x ∈ realSlabOpens W hW η hη r := by
-        rw [mem_realSlabOpens_iff, ← hcx]
-        exact ⟨hKW hxK, mem_lineBallOpens_iff.mp c.2⟩
-      refine ⟨⟨x, hxS⟩, ?_, rfl⟩
-      have : f ⟨x, hxS⟩ = c := Subtype.ext hcx.symm
-      change f ⟨x, hxS⟩ ∈ C
-      rw [this]
-      exact hc
-  rw [Subtype.isCompact_iff, himage]
-  exact hK.of_isClosed_subset ((hη.mono hKW).preimage_isClosed_of_isClosed hK.isClosed
-    hC'.isClosed) inter_subset_left
+  refine DifferentialGeometry.Topology.isProperMap_slab_coord
+    (W := W) (η := η) (r := r) (K := K) hη hK hKW ?_
+  intro x hxW hxball
+  apply hencl x hxW
+  rw [mem_ball, Real.dist_eq, sub_zero] at hxball
+  exact hxball
 
 theorem exists_trivial_proper_slab_of_enclosure [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M]

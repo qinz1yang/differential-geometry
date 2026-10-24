@@ -17,7 +17,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N 
   N.isOpen.locallyCompactSpace
 private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
-theorem norm_sq_complex_clm_WS2 (L : ℂ →L[ℝ] ℝ) : ‖L‖ ^ 2 = L 1 ^ 2 + L Complex.I ^ 2 := by
+theorem norm_sq_complex_clm (L : ℂ →L[ℝ] ℝ) : ‖L‖ ^ 2 = L 1 ^ 2 + L Complex.I ^ 2 := by
   have hL : ∀ z : ℂ, L z = z.re * L 1 + z.im * L Complex.I := by
     intro z
     have hz : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
@@ -66,7 +66,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem diskMapConformalCoefficient_pos_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem diskMapConformalCoefficient_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
     (hconf : ∀ z ∈ N, DiskMapConformalAt g U z) (q : N) :
@@ -88,7 +88,7 @@ theorem diskMapConformalCoefficient_pos_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ
     exact one_ne_zero h01
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-theorem contMDiffOn_of_subtype_WS2 {U : ℂ → M} (N : TopologicalSpace.Opens ℂ)
+theorem contMDiffOn_of_subtype {U : ℂ → M} (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q)) :
     ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
   intro z hz
@@ -96,18 +96,18 @@ theorem contMDiffOn_of_subtype_WS2 {U : ℂ → M} (N : TopologicalSpace.Opens �
     (hUN.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem conformalFactor_data_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem conformalFactor_data (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
     (hconf : ∀ z ∈ N, DiskMapConformalAt g U z) :
     ContDiffOn ℝ ∞ (diskMapConformalCoefficient g U) (N : Set ℂ) ∧
       ∀ z ∈ N, 0 < diskMapConformalCoefficient g U z :=
-  ⟨contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype_WS2 N hUN),
-    fun z hz => diskMapConformalCoefficient_pos_WS2 g N hiN hconf ⟨z, hz⟩⟩
+  ⟨contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype N hUN),
+    fun z hz => diskMapConformalCoefficient_pos g N hiN hconf ⟨z, hz⟩⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem pullback_inner_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem pullback_inner_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
@@ -121,7 +121,7 @@ theorem pullback_inner_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   exact (hconf q q.2).inner_partials v w
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem riemannianAreaDensity_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem riemannianAreaDensity_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     {z : ℂ} (h : DiskMapConformalAt g U z) :
     riemannianAreaDensity g U z = diskMapConformalCoefficient g U z := by
   have hnn := diskMapConformalCoefficient_nonneg g U z
@@ -134,7 +134,7 @@ theorem riemannianAreaDensity_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ
   rw [show ∀ a : ℝ, a * a - 0 ^ 2 = a ^ 2 from fun a => by ring, Real.sqrt_sq hnn]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem lam_mul_gradSq_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem lam_mul_gradSq (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
@@ -151,7 +151,7 @@ theorem lam_mul_gradSq_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ 
       DifferentialGeometry.mfderiv_restrict_open ψ N q, mfderiv_eq_fderiv]
     rfl
   have hc : ∀ v w : ℂ, gN.inner q v w = diskMapConformalCoefficient g U q * inner ℝ v w :=
-    pullback_inner_conformal_WS2 g N hUN hiN hconf q
+    pullback_inner_conformal g N hUN hiN hconf q
   have hi : ∀ v w : ℂ, inner ℝ v w = v.re * w.re + v.im * w.im := by
     intro v w
     simp [Complex.inner, Complex.mul_re, mul_comm]
@@ -169,11 +169,11 @@ theorem lam_mul_gradSq_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ 
     rw [hi] at h
     rw [h]
     ring
-  rw [norm_sq_complex_clm_WS2, hGG, ← ha, ← hb]
+  rw [norm_sq_complex_clm, hGG, ← ha, ← hb]
   ring
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem integral_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem integral_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
@@ -183,12 +183,12 @@ theorem integral_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E)
         (g.pullback (fun p : N => U p) hUN hiN)) = ∫ z in (N : Set ℂ), H z := by
   have hlamc : Continuous fun q : N => diskMapConformalCoefficient g U q :=
     ((contDiffOn_diskMapConformalCoefficient g N.isOpen
-      (contMDiffOn_of_subtype_WS2 N hUN)).continuousOn).domRestrict
+      (contMDiffOn_of_subtype N hUN)).continuousOn).domRestrict
   have hvol := riemannianVolumeMeasure_induced_complex_open N g U hUN hiN
   have hfun : (fun q : N => ENNReal.ofReal (riemannianAreaDensity g U q)) =
       fun q : N => ENNReal.ofReal (diskMapConformalCoefficient g U q) := by
     funext q
-    rw [riemannianAreaDensity_conformal_WS2 g (hconf q q.2)]
+    rw [riemannianAreaDensity_conformal g (hconf q q.2)]
   rw [hvol, hfun]
   let μD := MeasureTheory.Measure.comap (Subtype.val : N → ℂ) (volume : MeasureTheory.Measure ℂ)
   have hJm : Measurable fun q : N => ENNReal.ofReal (diskMapConformalCoefficient g U q) :=
@@ -207,7 +207,7 @@ theorem integral_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   rw [ENNReal.toReal_ofReal (diskMapConformalCoefficient_nonneg g U q), smul_eq_mul]
   exact hFH q
 
-theorem hasCompactSupport_comp_val_WS2 (N : TopologicalSpace.Opens ℂ) {ψ : ℂ → ℝ}
+theorem hasCompactSupport_comp_val (N : TopologicalSpace.Opens ℂ) {ψ : ℂ → ℝ}
     (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ)) :
     HasCompactSupport (fun q : N => ψ q) := by
   have hK : IsCompact ((Subtype.val : N → ℂ) ⁻¹' tsupport ψ) := by
@@ -224,7 +224,7 @@ theorem dite_mem_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ) (q : N) :
   simp [q.2]
 
 open scoped Classical in
-theorem contDiffOn_extend_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
+theorem contDiffOn_extend (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ f) :
     ContDiffOn ℝ ∞ (fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) (N : Set ℂ) := by
   have hfun : (fun q : N => (fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) q) = f := by
@@ -240,7 +240,7 @@ theorem contDiffOn_extend_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
     (f := fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) (x := ⟨z, hz⟩)).mp
       h1).contMDiffWithinAt
 
-theorem integrable_of_continuousOn_WS2 {f : ℂ → ℝ} {K : Set ℂ} (hK : IsCompact K)
+theorem integrable_of_continuousOn {f : ℂ → ℝ} {K : Set ℂ} (hK : IsCompact K)
     (hf : ContinuousOn f K) (hz : ∀ x, x ∉ K → f x = 0) : Integrable f := by
   refine (integrableOn_iff_integrable_of_support_subset (s := K) ?_).mp
     (hf.integrableOn_compact hK)
@@ -248,7 +248,7 @@ theorem integrable_of_continuousOn_WS2 {f : ℂ → ℝ} {K : Set ℂ} (hK : IsC
   by_contra h
   exact hx (hz x h)
 
-theorem fderiv_eq_zero_of_notMem_tsupport_WS2 {ψ : ℂ → ℝ} {x : ℂ} (hx : x ∉ tsupport ψ) :
+theorem fderiv_eq_zero_of_notMem_tsupport {ψ : ℂ → ℝ} {x : ℂ} (hx : x ∉ tsupport ψ) :
     ψ x = 0 ∧ fderiv ℝ ψ x = 0 := by
   refine ⟨?_, ?_⟩
   · by_contra h
@@ -256,28 +256,28 @@ theorem fderiv_eq_zero_of_notMem_tsupport_WS2 {ψ : ℂ → ℝ} {x : ℂ} (hx :
   · by_contra h
     exact hx (support_fderiv_subset ℝ h)
 
-theorem integrable_weight_sq_WS2 {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ}
+theorem integrable_weight_sq {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ))
     {h : ℂ → ℝ} (hh : ContinuousOn h (N : Set ℂ)) : Integrable (fun x => h x * ψ x ^ 2) := by
-  refine integrable_of_continuousOn_WS2 hc
+  refine integrable_of_continuousOn hc
     ((hh.mono hsub).mul (hψ.continuous.pow 2).continuousOn) ?_
   intro x hx
-  simp [(fderiv_eq_zero_of_notMem_tsupport_WS2 hx).1]
+  simp [(fderiv_eq_zero_of_notMem_tsupport hx).1]
 
-theorem integrable_gradSq_WS2 {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
+theorem integrable_gradSq {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
     Integrable (fun x => ‖fderiv ℝ ψ x‖ ^ 2) := by
-  refine integrable_of_continuousOn_WS2 hc
+  refine integrable_of_continuousOn hc
     ((hψ.continuous_fderiv (by simp)).norm.pow 2).continuousOn ?_
   intro x hx
-  simp [(fderiv_eq_zero_of_notMem_tsupport_WS2 hx).2]
+  simp [(fderiv_eq_zero_of_notMem_tsupport hx).2]
 
-theorem integrable_energy_WS2 {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
+theorem integrable_energy {N : TopologicalSpace.Opens ℂ} {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hc : HasCompactSupport ψ) (hsub : tsupport ψ ⊆ (N : Set ℂ)) {h : ℂ → ℝ}
     (hh : ContinuousOn h (N : Set ℂ)) :
     Integrable (fun x => ‖fderiv ℝ ψ x‖ ^ 2 + h x * ψ x ^ 2) :=
-  (integrable_gradSq_WS2 hψ hc).add (integrable_weight_sq_WS2 hψ hc hsub hh)
+  (integrable_gradSq hψ hc).add (integrable_weight_sq hψ hc hsub hh)
 
-theorem stability_inequality_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
+theorem stability_inequality_conformal (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -312,11 +312,11 @@ theorem stability_inequality_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
   classical
   intro gN
   obtain ⟨VJ, hform, -, hbound, hstab⟩ :=
-    stability_inequality_gauss_WS hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
+    stability_inequality_gauss hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
       ν hν hunit hnormal hmean
   have hlamC : ContDiffOn ℝ ∞ (diskMapConformalCoefficient g U) (N : Set ℂ) :=
-    contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype_WS2 N hUN)
-  have hVJC := contDiffOn_extend_WS2 N VJ VJ.contMDiff
+    contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype N hUN)
+  have hVJC := contDiffOn_extend N VJ VJ.contMDiff
   refine ⟨fun z => if hz : z ∈ N then VJ ⟨z, hz⟩ else 0, hVJC, ?_, ?_, ?_⟩
   · intro q
     beta_reduce
@@ -327,28 +327,28 @@ theorem stability_inequality_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
     rw [dite_mem_WS2 N VJ q]
     exact hbound q
   · intro ψ hψ hψc hψN
-    have hint' := integrable_energy_WS2 hψ hψc hψN
+    have hint' := integrable_energy hψ hψc hψN
       ((hlamC.continuousOn).mul (hVJC.continuousOn))
     refine ⟨?_, ?_⟩
     · refine hint'.congr (Eventually.of_forall fun x => ?_)
       simp only [Pi.mul_apply]
     have hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun q : N => ψ q) :=
       hψ.contMDiff.comp contMDiff_subtype_val
-    obtain ⟨-, hnn⟩ := hstab (fun q : N => ψ q) hφ (hasCompactSupport_comp_val_WS2 N hψc hψN)
-    rw [integral_pullback_conformal_WS2 g N hUN hiN hconf _
+    obtain ⟨-, hnn⟩ := hstab (fun q : N => ψ q) hφ (hasCompactSupport_comp_val N hψc hψN)
+    rw [integral_pullback_conformal g N hUN hiN hconf _
       (fun x => ‖fderiv ℝ ψ x‖ ^ 2 +
         diskMapConformalCoefficient g U x * (if hz : x ∈ N then VJ ⟨x, hz⟩ else 0) * ψ x ^ 2)
       (fun q => by
-        rw [mul_add, lam_mul_gradSq_WS2 g N hUN hiN hconf ψ q, dite_mem_WS2 N VJ q]
+        rw [mul_add, lam_mul_gradSq g N hUN hiN hconf ψ q, dite_mem_WS2 N VJ q]
         ring)] at hnn
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero] at hnn
     · exact hnn
     · intro x hx
       have hx' : x ∉ tsupport ψ := fun h => hx (hψN h)
-      obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
+      obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
       simp [h1, h2]
 
-theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank ℝ E = 3)
+theorem stability_inequality_scalar_lower_conformal (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -383,11 +383,11 @@ theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank �
   classical
   intro gN
   obtain ⟨VJ, -, -, hbound, hstab⟩ :=
-    stability_inequality_conformal_WS2 hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
+    stability_inequality_conformal hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
       ν hν hunit hnormal hmean hconf
   have hlamC : ContDiffOn ℝ ∞ (diskMapConformalCoefficient g U) (N : Set ℂ) :=
-    contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype_WS2 N hUN)
-  have hKC := contDiffOn_extend_WS2 N (fun q : N => scalarCurv gN q / 2)
+    contDiffOn_diskMapConformalCoefficient g N.isOpen (contMDiffOn_of_subtype N hUN)
+  have hKC := contDiffOn_extend N (fun q : N => scalarCurv gN q / 2)
     ((scalarCurv_contMDiff gN).div_const 2)
   obtain ⟨K, hKC, hK⟩ : ∃ K : ℂ → ℝ, ContDiffOn ℝ ∞ K (N : Set ℂ) ∧
       ∀ q : N, K q = scalarCurv gN q / 2 :=
@@ -397,9 +397,9 @@ theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank �
   obtain ⟨hI, hnn⟩ := hstab ψ hψ hψc hψN
   have hI1 : Integrable (fun x => ‖fderiv ℝ ψ x‖ ^ 2 +
       diskMapConformalCoefficient g U x * K x * ψ x ^ 2) :=
-    integrable_energy_WS2 hψ hψc hψN (hlamC.continuousOn.mul hKC.continuousOn)
+    integrable_energy hψ hψc hψN (hlamC.continuousOn.mul hKC.continuousOn)
   have hI2 : Integrable (fun x => diskMapConformalCoefficient g U x * ψ x ^ 2) :=
-    integrable_weight_sq_WS2 hψ hψc hψN hlamC.continuousOn
+    integrable_weight_sq hψ hψc hψN hlamC.continuousOn
   have hle : ∀ x : ℂ, ‖fderiv ℝ ψ x‖ ^ 2 + diskMapConformalCoefficient g U x * VJ x * ψ x ^ 2 ≤
       (‖fderiv ℝ ψ x‖ ^ 2 + diskMapConformalCoefficient g U x * K x * ψ x ^ 2) -
         (σ / 2) * (diskMapConformalCoefficient g U x * ψ x ^ 2) := by
@@ -426,7 +426,7 @@ theorem stability_inequality_scalar_lower_conformal_WS2 (hdim : Module.finrank �
   refine ⟨hI1, hI2, ?_⟩
   linarith
 
-theorem IsMorreyDisk.stability_inequality_conformal_WS2 [T3Space M]
+theorem IsMorreyDisk.stability_inequality_conformal [T3Space M]
     (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -467,14 +467,14 @@ theorem IsMorreyDisk.stability_inequality_conformal_WS2 [T3Space M]
   have hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
       (∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) →
       ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun p : N => U p) q (b i) (b i) = 0 :=
-    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero_WS N gN g U hUN hmetric q
+    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
-  exact DifferentialGeometry.Geometry.stability_inequality_conformal_WS2 hdim g W γ hExt hW
+  exact DifferentialGeometry.Geometry.stability_inequality_conformal hdim g W γ hExt hW
     hu.trace hmin N hNball hUN hiN hint ν hν hunit hnormal hmean
     (fun z hz => hu.conformal_of_extension hExt z (hNball hz))
 
-theorem IsMorreyDisk.planar_stability_WS2 [T3Space M] (hdim : Module.finrank ℝ E = 3)
+theorem IsMorreyDisk.planar_stability [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -495,9 +495,9 @@ theorem IsMorreyDisk.planar_stability_WS2 [T3Space M] (hdim : Module.finrank ℝ
         tsupport ψ ⊆ Ω → 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + Wt x * ψ x ^ 2) := by
   have hconf : ∀ z ∈ N, DiskMapConformalAt g U z :=
     fun z hz => hu.conformal_of_extension hExt z (hNball hz)
-  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data_WS2 g N hUN hiN hconf
+  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data g N hUN hiN hconf
   obtain ⟨VJ, hVJC, -, -, hstab⟩ :=
-    IsMorreyDisk.stability_inequality_conformal_WS2 hdim hγ hu hExt W hW N hNball hUN hiN hint
+    Geometry.IsMorreyDisk.stability_inequality_conformal hdim hγ hu hExt W hW N hNball hUN hiN hint
       ν hν hunit hnormal
   refine ⟨diskMapConformalCoefficient g U, fun x => diskMapConformalCoefficient g U x * VJ x,
     hlamC, hlamC.mul hVJC, hlamP, ?_⟩
@@ -508,7 +508,7 @@ theorem IsMorreyDisk.planar_stability_WS2 [T3Space M] (hdim : Module.finrank ℝ
     simp only [mul_assoc]
   · intro x hx
     have hx' : x ∉ tsupport ψ := fun hh => hx (hψΩ hh)
-    obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport_WS2 hx'
+    obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
     simp [h1, h2]
 
 end DifferentialGeometry.Geometry

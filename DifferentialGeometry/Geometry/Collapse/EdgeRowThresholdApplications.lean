@@ -29,7 +29,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_thrapp_LFR28ROW2 :
+local instance nezero_finrank_euclidean_three_thrapp :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
@@ -105,7 +105,7 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
   let T := slabFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := edgeRowHeight Δ F ρ)
-    (c := 4 * Δ) (fun y hy => ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
+    (c := 4 * Δ) (fun y hy => _root_.Metric.ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
     T.connectedSpace_iff.mp hconn⟩

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Ims05HC2Closed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssembly
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_final_WA
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) := by
   obtain ⟨H⟩ := hadm
   exact hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10 K hK δ H hdec L j hj C
-    fun M => h6_of_HC2_closed_IM6 M
+    fun M => h6_of_HC2_closed M
 
 theorem hasExteriorAreaObstructionAfter_of_routeW_final_WA
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}

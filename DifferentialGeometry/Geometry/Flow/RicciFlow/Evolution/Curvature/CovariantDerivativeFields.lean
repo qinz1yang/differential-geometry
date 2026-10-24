@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -213,7 +215,7 @@ section RicciIdentity
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem rm04_nabla0SSectionRealizes
+theorem nabla0SSectionRealizes
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     DifferentialGeometry.Tensor.RicciIdentity.Nabla0SSectionRealizes (I := I) 4
@@ -234,13 +236,13 @@ theorem nablaRm04_nabla0SSectionRealizes
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem rm04_nabla20SRealizesAt
+theorem nabla20SRealizesAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
     DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) 4
       (S.family.connection t) (S.base.rm04 t) (nablaRm04Field (I := I) S t) x
       (nabla2Rm04Field (I := I) S t x) := by
-  refine ⟨rm04_nabla0SSectionRealizes (I := I) S t, ?_⟩
+  refine ⟨nabla0SSectionRealizes (I := I) S t, ?_⟩
   intro X slots
   exact nabla2Rm04Field_realizes (I := I) S t X x slots
 
@@ -259,7 +261,7 @@ theorem nablaRm04_nabla20SRealizesAt
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem rm04_ricciIdentityAt
+theorem ricciIdentityAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
@@ -282,7 +284,7 @@ theorem rm04_ricciIdentityAt
     (S.base.rm04 (t : Real) x) (nablaRm04Field (I := I) S (t : Real) x)
     (nabla2Rm04Field (I := I) S (t : Real) x)
     (rm13OfSolution (I := I) S (t : Real)) rfl rfl
-    (rm04_nabla20SRealizesAt (I := I) S (t : Real) x) htor
+    (nabla20SRealizesAt (I := I) S (t : Real) x) htor
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in

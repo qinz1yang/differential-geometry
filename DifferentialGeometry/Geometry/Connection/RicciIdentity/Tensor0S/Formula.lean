@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Tensor.SlotAlgebra
+import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

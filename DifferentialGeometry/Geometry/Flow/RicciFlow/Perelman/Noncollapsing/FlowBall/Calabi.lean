@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open Bundle Filter Manifold Set Topology
+open Bundle Filter Manifold Set _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff ENNReal

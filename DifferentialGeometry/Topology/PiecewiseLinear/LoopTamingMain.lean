@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology
 universe u
 
-theorem plPieceAtlas_of_bicollar_family_LTP2 {ι : Type} [TopologicalSpace ι] [Nonempty ι]
+theorem plPieceAtlas_of_bicollar_family {ι : Type} [TopologicalSpace ι] [Nonempty ι]
     {X : Type u} [MetricSpace X] [CompactSpace X]
     (A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X) (hA : letI := A; HasGroupoid X (plGroupoid 3))
     (Φ : OpenPartialHomeomorph ((ι × Torus) × ℝ) (EuclideanSpace ℝ (Fin 3)))
@@ -99,7 +99,7 @@ theorem plPieceAtlas_of_bicollar_family_LTP2 {ι : Type} [TopologicalSpace ι] [
   have hcτ : ∀ t, c.symm (Φ (t, 0)) = ⟨τ t, hτV t⟩ := fun t => by
     rw [← hψsymm t]
     exact c.left_inv (hcm ⟨τ t, hτV t⟩)
-  refine plPieceAtlas_of_homeomorph_set_LTP2 Gh (Y' := range fun t => Gh (τ t)) ?_ ?_
+  refine plPieceAtlas_of_homeomorph_set Gh (Y' := range fun t => Gh (τ t)) ?_ ?_
   · ext x
     simp only [mem_preimage, mem_range]
     constructor
@@ -107,7 +107,7 @@ theorem plPieceAtlas_of_bicollar_family_LTP2 {ι : Type} [TopologicalSpace ι] [
       exact ⟨t, Gh.injective ht⟩
     · rintro ⟨t, rfl⟩
       exact ⟨t, rfl⟩
-  refine plPieceAtlas_of_isPLHomeomorphInto_set_LTP2 A hA
+  refine plPieceAtlas_of_isPLHomeomorphInto_set A hA
     (isPLHomeomorphInto_comp_symm_of_singleton c hcs hf) hQ ?_ _ ?_
   · rintro _ ⟨t, rfl⟩
     change Φ (t, 0) ∈ c.target
@@ -120,7 +120,7 @@ theorem plPieceAtlas_of_bicollar_family_LTP2 {ι : Type} [TopologicalSpace ι] [
     rw [hcτ t]
     exact hGV ⟨τ t, hτV t⟩
 
-theorem hasPLPieceAtlas_of_openPartialHomeomorph_family_LTP2 {ι : Type} [Finite ι] [Nonempty ι]
+theorem hasPLPieceAtlas_of_openPartialHomeomorph_family {ι : Type} [Finite ι] [Nonempty ι]
     [TopologicalSpace ι] [DiscreteTopology ι] {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (σ : OpenPartialHomeomorph ((ι × Torus) × ℝ) X) (hσ : σ.source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -129,16 +129,16 @@ theorem hasPLPieceAtlas_of_openPartialHomeomorph_family_LTP2 {ι : Type} [Finite
       letI := A
       HasGroupoid X (plGroupoid 3) ∧
         ∃ N : ℕ, Nonempty (PLPieceIn (EuclideanSpace ℝ (Fin N)) 3 X (range τ)) := by
-  obtain ⟨Φ, hΦ, hQ⟩ := exists_polyhedral_bicollar_model_family_LTP2 (ι := ι)
+  obtain ⟨Φ, hΦ, hQ⟩ := exists_polyhedral_bicollar_model_family (ι := ι)
   have : SecondCountableTopology X :=
     ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) X
   have : LocallyCompactSpace X := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) X
   have := TopologicalSpace.metrizableSpace_of_t3_secondCountable X
   obtain ⟨B, hB⟩ := exists_chartedSpace_hasGroupoid_plGroupoid_three (X := X)
   let := TopologicalSpace.metrizableSpaceMetric X
-  exact plPieceAtlas_of_bicollar_family_LTP2 B hB Φ σ hΦ hσ hQ τ hτ
+  exact plPieceAtlas_of_bicollar_family B hB Φ σ hΦ hσ hQ τ hτ
 
-theorem hasPLPresentation_of_openPartialHomeomorph_family_LTP2 {ι : Type} [Finite ι] [Nonempty ι]
+theorem hasPLPresentation_of_openPartialHomeomorph_family {ι : Type} [Finite ι] [Nonempty ι]
     [TopologicalSpace ι] [DiscreteTopology ι] {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (σ : OpenPartialHomeomorph ((ι × Torus) × ℝ) X) (hσ : σ.source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -147,7 +147,7 @@ theorem hasPLPresentation_of_openPartialHomeomorph_family_LTP2 {ι : Type} [Fini
       (_ : Finite K.faces) (h : K.space ≃ₜ X), IsCombinatorialManifold 3 K ∧ IsOrientable 3 K ∧
         IsPolyhedron (((↑) : K.space → EuclideanSpace ℝ (Fin N)) '' (h ⁻¹' range τ)) := by
   haveI : Nonempty X := ⟨τ (Classical.arbitrary _)⟩
-  exact plPresentation_of_plPieceAtlas_set_LTP2
-    (hasPLPieceAtlas_of_openPartialHomeomorph_family_LTP2 σ hσ τ hτ) hO
+  exact plPresentation_of_plPieceAtlas_set
+    (hasPLPieceAtlas_of_openPartialHomeomorph_family σ hσ τ hτ) hO
 
 end DifferentialGeometry.RicciFlow.LongTime

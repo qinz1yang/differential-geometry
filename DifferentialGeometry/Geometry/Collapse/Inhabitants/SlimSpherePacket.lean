@@ -120,7 +120,7 @@ theorem exists_slimSphereThree_splitting :
       ∃ (y : Y) (e : C ≃ᵢ WithLp 2 (ℝ × Y)),
         e (sphereCylinderRechartDiffeomorph (slimSphereLine 0)) =
           WithLp.toLp 2 ((0 : ℝ), y) ∧ ∀ a b : Y, dist a b ≤ 10 ^ 3 * Δ := by
-  obtain ⟨hproper, hcomp, hsegments⟩ := model_lcp04_clauses_of_sectional_nonneg
+  obtain ⟨hproper, hcomp, hsegments⟩ := model_clauses_of_sectional_nonneg
     slimSphereMetric slimSphereMetricNorm slimSphereMetric_sectional_nonneg
   obtain ⟨D, hD, hb⟩ := slimSphere_factor_bound
   let Y := {x : M // Comparison.Toponogov.lineCoordinate slimSphereLine x = 0}

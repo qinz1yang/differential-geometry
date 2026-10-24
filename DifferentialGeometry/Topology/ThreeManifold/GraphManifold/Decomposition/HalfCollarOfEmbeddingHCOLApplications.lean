@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
-theorem halfCollar_instance_torusIcc_HCOL :
+theorem halfCollar_instance_torusIcc :
     ∃ d : PartialDiffeomorph halfCollarModel halfCollarModel (Torus × EuclideanHalfSpace 1)
       (Torus × Icc (0 : ℝ) 1) ∞,
       d.source = halfCollarSource ∧ d.target = {p | (p.2 : ℝ) < 1 / 2} ∧
@@ -26,14 +26,14 @@ theorem halfCollar_instance_torusIcc_HCOL :
     change (t, iccEnd false) ∈ halfCollarModel.boundary (Torus × Icc (0 : ℝ) 1)
     rw [ModelWithCorners.boundary_of_boundaryless_left, hb]
     exact ⟨trivial, Icc_isBoundaryPoint_bot⟩
-  obtain ⟨d, hs, ht, hv⟩ := halfCollar_of_boundary_embedding_general_HCOL
+  obtain ⟨d, hs, ht, hv⟩ := halfCollar_of_boundary_embedding_general
     (J := halfCollarModel) rfl
     (Or.inr ⟨(EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))),
       fun h => by
         have := congrArg (fun L => L ((0, 0), EuclideanSpace.single 0 1)) h
         simp at this,
-      range_halfCollarModel_HCOL⟩)
+      range_halfCollarModel⟩)
     (id : Torus × Icc (0 : ℝ) 1 → Torus × Icc (0 : ℝ) 1)
     (IsSmoothEmbedding.id (I := halfCollarModel) (M := Torus × Icc (0 : ℝ) 1) (n := ∞)) h0
   exact ⟨d, hs, ht.trans (image_id _), hv⟩

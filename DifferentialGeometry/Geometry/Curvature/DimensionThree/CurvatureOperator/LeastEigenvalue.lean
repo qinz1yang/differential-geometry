@@ -1316,7 +1316,7 @@ theorem exists_pos_curvatureOperatorLowerBound
     ∃ K : Real, 0 < K ∧ ∀ x : M,
       curvatureOperatorLowerBoundAt (I := I) g x
         (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) K := by
-  obtain ⟨C, _, hRm⟩ := exists_rm04_bound (I := I) (M := M) g
+  obtain ⟨C, _, hRm⟩ := exists_normSq_metricRm04_bound (I := I) (M := M) g
   refine ⟨9 * Real.sqrt C + 1, by positivity, fun x => ?_⟩
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x
     (by change Module.finrank Real E = 3; exact hdim)

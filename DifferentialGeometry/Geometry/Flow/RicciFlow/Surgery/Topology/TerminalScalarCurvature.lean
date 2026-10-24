@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open Set Filter Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness

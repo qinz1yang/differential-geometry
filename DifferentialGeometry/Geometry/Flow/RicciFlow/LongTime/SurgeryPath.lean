@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem lift_outgoing_path_CX2
+theorem lift_outgoing_path
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -35,7 +35,7 @@ theorem lift_outgoing_path_CX2
   have hscalarU : ∀ y ∈ U, metricScalarAt (H.event i).outputMetric y ≤ K / r ^ 2 := by
     rintro y ⟨s, hs, rfl⟩
     exact hscalar s hs
-  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_nominal_threshold_CX2 R
+  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_nominal_threshold R
     hr hΛ hKΛ hδ hnom hU hscalarU ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ hcross
   let η : ℝ → (H.event i).incoming.terminalRegularOpen := (E.symm : _ → _) ∘ γ
   have hmap : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ E.target := fun s hs => hUE ⟨s, hs, rfl⟩

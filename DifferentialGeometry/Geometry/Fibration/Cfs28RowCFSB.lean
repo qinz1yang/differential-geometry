@@ -27,7 +27,7 @@ section Generic
 variable {κ : Type*} [Finite κ] {W : κ → Type*} [∀ i, NormedAddCommGroup (W i)]
   [∀ i, InnerProductSpace ℝ (W i)]
 
-theorem block_fderiv_eq_zero_of_zero_CFSB {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem block_fderiv_eq_zero_of_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Φ : E → BlockSpace W) (t : κ) (hc : ∀ u, Φ u t = 0) (a h : E) :
     fderiv ℝ Φ a h t = 0 := by
   have := Fintype.ofFinite κ
@@ -60,7 +60,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-theorem egpModel_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem egpModel_smallBlock (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : X) (sgn c : CGPTag L Z → ℝ) (i : CGPMarkerIndex L)
     (hi : ρ (cgpMarkerCentre L i) ≤ 99 / 100 * ρ a) (u : ℝ) :
     egpModelGraph L Z a sgn c u (cgpMarkerTag L Z i) = 0 := by
@@ -70,7 +70,7 @@ theorem egpModel_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000
   · change egpModelComponent L Z a sgn c (.inr (.inl j)) u = 0
     have hS : j.1 ∉ egpSlimList L a := by
       intro hS
-      have h1 := egpSlimList_ratio_GAF4 L hΔ hΛ hLΛ hS
+      have h1 := egpSlimList_ratio L hΔ hΛ hLΛ hS
       change ρ j.1 ≤ 99 / 100 * ρ a at hi
       linarith
     simp only [egpModelComponent, hS, ↓reduceIte]
@@ -83,14 +83,14 @@ theorem egpModel_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000
       linarith
     have hS : j.1 ∉ egpEdgeList L a := by
       intro hS
-      have h1 := egpEdgeList_ratio_GAF4 L hΔ hΛ hLΛ hS
+      have h1 := egpEdgeList_ratio L hΔ hΛ hLΛ hS
       change ρ j.1 ≤ 99 / 100 * ρ a at hi
       linarith
     simp only [egpModelComponent, hja, hS, ↓reduceIte]
     rfl
 
 open Classical in
-theorem sgpFull_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem sgpFull_smallBlock (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (i : CGPMarkerIndex L)
     (hi : ρ (cgpMarkerCentre L i) ≤ 99 / 100 * ρ a.1) (u : ℝ) :
     sgpFullGraph L Z a sgn c zsgn zc u (cgpMarkerTag L Z i) = 0 := by
@@ -112,7 +112,7 @@ theorem sgpFull_smallBlock_CFSB (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
     rw [ite_eq_right hja, ite_eq_right hS]
   · rfl
 
-theorem ratio_chain_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem ratio_chain (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {εc σ : ℝ} (hε : 0 < εc) (hσ : 0 < σ) (hσε : 128 * εc⁻¹ * σ ≤ 1 / 5) {p q : X}
@@ -140,29 +140,29 @@ theorem ratio_chain_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
   have hLs : 88 * εc⁻¹ * σ ≤ 1 / 5 := by
     have : 0 ≤ εc⁻¹ * σ := by positivity
     nlinarith
-  have hmcb := (gafCloud_mcb_GAF2 L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x hxT y
+  have hmcb := (gafCloud_mcb L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x hxT y
     hyT hd).1
   have h5 : 3 / 5 * ρ (sel x) ≤ ρ (sel y) := by
     have h6 : σ * (3 / 5 * ρ (sel x)) ≤ σ * ρ (sel y) := by
       have : σ * ρ (sel x) / (5 / 3) = σ * (3 / 5 * ρ (sel x)) := by ring
       linarith
     exact le_of_mul_le_mul_left h6 hσ
-  have h7 := (gafCloudEnlarged_two_preimages_CFSB L Z hΔ hΛ hsmall st x hxT p (sel x)
+  have h7 := (gafCloudEnlarged_two_preimages L Z hΔ hΛ hsmall st x hxT p (sel x)
     hpx (hsel x hxT)).1
-  have h8 := (gafCloudEnlarged_two_preimages_CFSB L Z hΔ hΛ hsmall st y hyT (sel y) q
+  have h8 := (gafCloudEnlarged_two_preimages L Z hΔ hΛ hsmall st y hyT (sel y) q
     (hsel y hyT) hqy).1
   linarith only [h5, h7, h8]
 
-theorem projMap_block_eq_zero_CFSB (st : Fin 3) (i : CGPMarkerIndex L) (q : X)
+theorem projMap_block_eq_zero (st : Fin 3) (i : CGPMarkerIndex L) (q : X)
     (h0 : cgpMarkerCutoff L i q = 0) :
     cgpProjMap L Z (gafStageTags L Z st) q (cgpMarkerTag L Z i) = 0 := by
   classical
   by_cases hmem : cgpMarkerTag L Z i ∈ gafStageTags L Z st
   · rw [cgpProjMap_apply_of_mem L Z hmem]
-    have hb := cgpGlobalMap_markerBlock_GAF2 L Z i q
+    have hb := cgpGlobalMap_markerBlock L Z i q
     rw [h0, mul_zero, zero_smul] at hb
-    exact withLp_prod_ext_KC4 hb.1 hb.2
-  · exact cgpProjMap_apply_of_not_mem_SGP4 L Z hmem q
+    exact withLp_prod_ext hb.1 hb.2
+  · exact cgpProjMap_apply_of_not_mem L Z hmem q
 
 end Models
 
@@ -173,19 +173,19 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-  {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+  {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem ref_ge_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem ref_ge (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (a : CGPMarkerIndex P.toLocalChartFamily) {q : X}
     (hq : q ∈ ball (cgpMarkerCentre P.toLocalChartFamily a)
       (cgpMarkerDomain P.toLocalChartFamily a * ρ (cgpMarkerCentre P.toLocalChartFamily a))) :
     4 / 5 * ρ q ≤ ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
-  have h := cgpMarker_domain_scale_CFSB P.toLocalChartFamily hΔ hΛ hsmall a q
+  have h := cgpMarker_domain_scale P.toLocalChartFamily hΔ hΛ hsmall a q
     (ball_subset_closedBall hq)
   linarith [h.2]
 
-theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : X}
+theorem whole_block_locality (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : X}
     {x u : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) p =
       x) (hx : x ∈ gafCloud P.toLocalChartFamily P.zero st)
@@ -200,14 +200,14 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, hσs, hσs1, -⟩ := C.toChain.std
   obtain ⟨hnum, -⟩ := C.toChain.numbers
   obtain ⟨hΞ, hsg, hmo, -⟩ := hnum st
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small_BAS
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small
   have hΔ0 : 0 < Δ := by linarith
-  have hdat := gafMarker_data_GAF7 P.toLocalChartPackets hΛ hΔ hLΛ hσs hσs1
+  have hdat := gafMarker_data P.toLocalChartPackets hΛ hΔ hLΛ hσs hσs1
   have key : ∀ q : X, cgpProjMap P.toLocalChartFamily P.zero
       (gafStageTags P.toLocalChartFamily P.zero st) q = u →
       27 / 125 * ρ p ≤ ρ q ∧ cgpMarkerCutoff P.toLocalChartFamily i q = 0 := by
     intro q hq
-    have hr := ratio_chain_CFSB P.toLocalChartFamily P.zero hΔ hΛ hsmall st (C.toChain.sel st)
+    have hr := ratio_chain P.toLocalChartFamily P.zero hΔ hΛ hsmall st (C.toChain.sel st)
       (C.toChain.hsel st) hΞ hsg hmo hpx hx hu hq hmeet
     refine ⟨hr, le_antisymm ?_ (hdat.1 i q)⟩
     by_contra hpos
@@ -223,7 +223,7 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
           1 / 2 * ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
     intro q hq a ha
     have h1 := (key q hq).1
-    have h2 := ref_ge_CFSB hΔ hΛ hsmall a ha
+    have h2 := ref_ge hΔ hΛ hsmall a ha
     have hp := hρ p
     nlinarith
   have hsel := C.toChain.hsel st
@@ -231,7 +231,7 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
   refine ⟨?_, ?_⟩
   · have hq := hsel u (gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ' st hu)
     rw [← hq]
-    exact projMap_block_eq_zero_CFSB P.toLocalChartFamily P.zero st i _ (key _ hq).2
+    exact projMap_block_eq_zero P.toLocalChartFamily P.zero st i _ (key _ hq).2
   · intro w hw
     fin_cases st
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 0 := hu
@@ -243,9 +243,9 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
         change _ ≤ 1 / 2 * ρ (C.planes₀.ref ⟨u, hu0⟩).1 at hle
         linarith only [hle])
       have hzero := hker hw
-      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      change blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
-      rw [blockProjCLM_apply_PLN] at hzero
+      rw [blockProjCLM_apply] at hzero
       exact hzero
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 1 := hu
       change w ∈ C.toChain.plane 1 u at hw
@@ -257,9 +257,9 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
         have hra := hρ (C.planes₁.ref ⟨u, hu0⟩).1
         linarith only [hle, hra])
       have hzero := hker hw
-      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      change blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
-      rw [blockProjCLM_apply_PLN] at hzero
+      rw [blockProjCLM_apply] at hzero
       exact hzero
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 2 := hu
       change w ∈ C.toChain.plane 2 u at hw
@@ -274,9 +274,9 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
         have hra := hρ (C.planes₂.ref ⟨u, hu0⟩).1
         linarith only [hle, hra])
       have hzero := hker hw
-      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      change blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
-      rw [blockProjCLM_apply_PLN] at hzero
+      rw [blockProjCLM_apply] at hzero
       exact hzero
 
 end Gaf02ChainE

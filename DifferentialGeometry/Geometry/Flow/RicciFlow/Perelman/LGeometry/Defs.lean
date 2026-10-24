@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -19,11 +20,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
-
-noncomputable def lVelocity (gamma : Real -> M) (tau : Real) :
-    TangentSpace I (gamma tau) :=
-  (mfderiv 𝓘(Real, Real) I gamma tau :
-    Real →L[Real] TangentSpace I (gamma tau)) (1 : Real)
 
 noncomputable def lSpeedSq
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)

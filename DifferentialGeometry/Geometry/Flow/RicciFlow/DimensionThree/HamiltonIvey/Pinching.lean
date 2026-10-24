@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
 
 set_option autoImplicit false
 
@@ -26,123 +29,6 @@ variable [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
-private theorem scalar_eq_neg_two_mul_sum_sectional
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) :
-    metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) =
-      2 * ∑ i : Fin 3,
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
-  have htrace := traceData_metricTrace (I := I) (M := M) S horth
-  have hscalar := htrace.scalar_trace
-  have hscalar' : metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) =
-      -standardScalar3 (standardRmCompAt (I := I) basis (S.base.rm04 t x)) := by
-    linarith
-  rw [hscalar']
-  have hcurv := htrace.curvature_symmetries
-  have h01 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 0 1 0 1 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 0) (basis 1) (basis 1) (basis 0) := by
-    have h' : -(S.base.rm04 t x) (vec4 (basis 0) (basis 1) (basis 0) (basis 1)) =
-        (S.base.rm04 t x) (vec4 (basis 0) (basis 1) (basis 1) (basis 0)) := by
-      simpa using (hcurv.anti_last 0 1 0 1).symm
-    rw [show (fun a : Fin 4 => basis (slots4 0 1 0 1 a)) =
-      vec4 (basis 0) (basis 1) (basis 0) (basis 1) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg h'
-  have h02 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 0 2 0 2 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 0) (basis 2) (basis 2) (basis 0) := by
-    have h' : -(S.base.rm04 t x) (vec4 (basis 0) (basis 2) (basis 0) (basis 2)) =
-        (S.base.rm04 t x) (vec4 (basis 0) (basis 2) (basis 2) (basis 0)) := by
-      simpa using (hcurv.anti_last 0 2 0 2).symm
-    rw [show (fun a : Fin 4 => basis (slots4 0 2 0 2 a)) =
-      vec4 (basis 0) (basis 2) (basis 0) (basis 2) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg h'
-  have h12 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 1 2 1 2 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 1) (basis 2) (basis 2) (basis 1) := by
-    have h' : -(S.base.rm04 t x) (vec4 (basis 1) (basis 2) (basis 1) (basis 2)) =
-        (S.base.rm04 t x) (vec4 (basis 1) (basis 2) (basis 2) (basis 1)) := by
-      simpa using (hcurv.anti_last 1 2 1 2).symm
-    rw [show (fun a : Fin 4 => basis (slots4 1 2 1 2 a)) =
-      vec4 (basis 1) (basis 2) (basis 1) (basis 2) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg h'
-  have h10' : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 1 0 1 0 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 0) (basis 1) (basis 1) (basis 0) := by
-    have hlast : -(S.base.rm04 t x) (vec4 (basis 1) (basis 0) (basis 1) (basis 0)) =
-        (S.base.rm04 t x) (vec4 (basis 1) (basis 0) (basis 0) (basis 1)) := by
-      simpa using (hcurv.anti_last 1 0 1 0).symm
-    have hswap : (S.base.rm04 t x) (vec4 (basis 1) (basis 0) (basis 0) (basis 1)) =
-        (S.base.rm04 t x) (vec4 (basis 0) (basis 1) (basis 1) (basis 0)) := by
-      simpa using (hcurv.block_symm 1 0 0 1).symm
-    rw [show (fun a : Fin 4 => basis (slots4 1 0 1 0 a)) =
-      vec4 (basis 1) (basis 0) (basis 1) (basis 0) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg (hlast.trans hswap)
-  have h20' : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 2 0 2 0 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 0) (basis 2) (basis 2) (basis 0) := by
-    have hlast : -(S.base.rm04 t x) (vec4 (basis 2) (basis 0) (basis 2) (basis 0)) =
-        (S.base.rm04 t x) (vec4 (basis 2) (basis 0) (basis 0) (basis 2)) := by
-      simpa using (hcurv.anti_last 2 0 2 0).symm
-    have hswap : (S.base.rm04 t x) (vec4 (basis 2) (basis 0) (basis 0) (basis 2)) =
-        (S.base.rm04 t x) (vec4 (basis 0) (basis 2) (basis 2) (basis 0)) := by
-      simpa using (hcurv.block_symm 2 0 0 2).symm
-    rw [show (fun a : Fin 4 => basis (slots4 2 0 2 0 a)) =
-      vec4 (basis 2) (basis 0) (basis 2) (basis 0) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg (hlast.trans hswap)
-  have h21' : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 2 1 2 1 a)) =
-      -tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis 1) (basis 2) (basis 2) (basis 1) := by
-    have hlast : -(S.base.rm04 t x) (vec4 (basis 2) (basis 1) (basis 2) (basis 1)) =
-        (S.base.rm04 t x) (vec4 (basis 2) (basis 1) (basis 1) (basis 2)) := by
-      simpa using (hcurv.anti_last 2 1 2 1).symm
-    have hswap : (S.base.rm04 t x) (vec4 (basis 2) (basis 1) (basis 1) (basis 2)) =
-        (S.base.rm04 t x) (vec4 (basis 1) (basis 2) (basis 2) (basis 1)) := by
-      simpa using (hcurv.block_symm 2 1 1 2).symm
-    rw [show (fun a : Fin 4 => basis (slots4 2 1 2 1 a)) =
-      vec4 (basis 2) (basis 1) (basis 2) (basis 1) by
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    simpa only [tensor04StandardAt, neg_neg] using congrArg Neg.neg (hlast.trans hswap)
-  have hdiag0 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 0 0 0 0 a)) = 0 := by
-    have h : standardRmCompAt (I := I) basis (S.base.rm04 t x) 0 0 0 0 =
-        -standardRmCompAt (I := I) basis (S.base.rm04 t x) 0 0 0 0 :=
-      hcurv.anti_first 0 0 0 0
-    unfold standardRmCompAt rm04CompAt component0S at h
-    nlinarith
-  have hdiag1 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 1 1 1 1 a)) = 0 := by
-    have h : standardRmCompAt (I := I) basis (S.base.rm04 t x) 1 1 1 1 =
-        -standardRmCompAt (I := I) basis (S.base.rm04 t x) 1 1 1 1 :=
-      hcurv.anti_first 1 1 1 1
-    unfold standardRmCompAt rm04CompAt component0S at h
-    nlinarith
-  have hdiag2 : (S.base.rm04 t x) (fun a : Fin 4 => basis (slots4 2 2 2 2 a)) = 0 := by
-    have h : standardRmCompAt (I := I) basis (S.base.rm04 t x) 2 2 2 2 =
-        -standardRmCompAt (I := I) basis (S.base.rm04 t x) 2 2 2 2 :=
-      hcurv.anti_first 2 2 2 2
-    unfold standardRmCompAt rm04CompAt component0S at h
-    nlinarith
-  unfold standardScalar3 standardRicci3
-  simp only [Fin.sum_univ_three, standardRmCompAt, rm04CompAt, component0S,
-    bivectorIndex3, Fin.reduceEq, ↓reduceIte]
-  rw [h01, h02, h12, h10', h20', h21', hdiag0, hdiag1, hdiag2]
-  ring_nf
-
-omit [SigmaCompactSpace M] in
 theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {t : Real} {x : M}
@@ -154,42 +40,27 @@ theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
           ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (S.base.metric t) x⟩ i := by
   let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩
-  have hscalar : metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) =
-      2 * ∑ i : Fin 3,
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) :=
-    scalar_eq_neg_two_mul_sum_sectional (I := I) (M := M) S basis horth
-  have htrace :
-      ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i =
-        ∑ i : Fin 3,
-          tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-            (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
-    have hperm :
-        ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i =
-          ∑ i : Fin 3,
-            (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues i := by
-      unfold orderedSectionalCurvaturesAt Matrix.IsHermitian.eigenvalues
-      let e : Fin 3 ≃ Fin 3 := Fintype.equivOfCardEq (Fintype.card_fin 3)
-      exact (e.symm.sum_comp
-        (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀).symm
-    rw [hperm]
-    simpa [A, orderedSectionalCurvaturesAt] using
-      (curvatureOperatorMatrixAt_eigenvalues_trace_eq_sectionalSum
-        (I := I) x basis A)
+    ⟨metricRm04At (I := I) (M := M) (S.base.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.base.metric t) x⟩
+  change S.scalar t x =
+    2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i
+  have htrace := traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
+    (I := I) (M := M) (S.base.metric t) x basis horth
   calc
-    S.scalar t x =
-        metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
-          simp [SolutionOn.scalar_eq_metricTrace]
-    _ = 2 * ∑ i : Fin 3,
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := hscalar
+    S.scalar t x = metricScalarAt (I := I) (M := M) (S.base.metric t) x := rfl
+    _ = (traceNormalizedMetricCurvatureOperatorMatrixAt (I := I) (M := M)
+          (S.base.metric t) x basis).trace := htrace.symm
+    _ = 2 * (curvatureOperatorMatrixAt (I := I) x basis
+          (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x)).trace := by
+          rw [traceNormalizedMetricCurvatureOperatorMatrixAt,
+            traceNormalizedCurvatureOperatorMatrixAt,
+            traceNormalizedCurvatureOperatorMatrix3,
+            Matrix.trace_smul]
+          norm_num
     _ = 2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by
-          rw [htrace]
+          rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
+          simp only [A, metricAlgebraicCurvatureTensorAt]
 
 omit [SigmaCompactSpace M] in
 theorem sum_orderedSectionalCurvaturesAt_basis_independent
@@ -235,31 +106,40 @@ theorem curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
         curvatureOperatorMatrixAt_isHermitian (I := I) x basis A) :=
     Subsingleton.elim _ _
   have hmin : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-    have hiff := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
+    have h := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
       (I := I) (S.base.metric t0) basis horth).mp hinit
     linarith
-  have h21 := orderedSectionalCurvaturesAt_one_le_zero (I := I) x basis A
-  have h32 := orderedSectionalCurvaturesAt_two_le_one (I := I) x basis A
-  have hbar := hamiltonIveyConvexBarrier_initial_le_sectionalSum_of_ordered
-    (l1 := orderedSectionalCurvaturesAt (I := I) x basis A 0)
-    (l2 := orderedSectionalCurvaturesAt (I := I) x basis A 1)
-    (l3 := orderedSectionalCurvaturesAt (I := I) x basis A 2)
-    h21 h32 hmin hK
-  have htrace := curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
-    (I := I) x basis A
-  refine ⟨hM, ?_⟩
-  · rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM]
-    rw [hM_canonical]
-    dsimp [M]
-    rw [htrace]
+  have htrace : -3 * K ≤ M.trace := by
+    dsimp only [M]
+    rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
     rw [Fin.sum_univ_three]
-    change hamiltonIveyConvexBarrier K 0
-        (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
-      sectionalSum3
-        (orderedSectionalCurvaturesAt (I := I) x basis A 0)
-        (orderedSectionalCurvaturesAt (I := I) x basis A 1)
-        (orderedSectionalCurvaturesAt (I := I) x basis A 2)
-    exact hbar
+    have h21 := orderedSectionalCurvaturesAt_two_le_one (I := I) x basis A
+    have h20 : orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤
+        orderedSectionalCurvaturesAt (I := I) x basis A 0 :=
+      h21.trans (orderedSectionalCurvaturesAt_one_le_zero (I := I) x basis A)
+    linarith
+  have hMQ : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M =
+      orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
+    rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM,
+      hM_canonical]
+    rfl
+  have hlog : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M ≤ -K →
+      (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M) *
+        (Real.log ((-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M) / K) - 3)
+          ≤ M.trace := by
+    intro hle
+    have hge : -K ≤ DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M := by
+      rw [hMQ]
+      exact hmin
+    have hEq : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M = -K :=
+      le_antisymm hle hge
+    rw [hEq]
+    have hlog1 : Real.log (K / K) = 0 := by
+      rw [div_self hK.ne', Real.log_one]
+    norm_num [hlog1]
+    linarith
+  change M ∈ hamiltonIveyConvexMatrixRegion K 0
+  exact (mem_hamiltonIveyConvexMatrixRegion_initial_iff hK).mpr ⟨hM, htrace, hlog⟩
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_two_mul_negative_sectional_barrier
@@ -343,59 +223,6 @@ theorem sectional_curvature_asymptotic_pinching_of_barrier
   nlinarith
 
 omit [SigmaCompactSpace M] in
-private theorem scalar_ge_two_mul_three_mul_min
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) :
-    2 * 3 * orderedSectionalCurvaturesAt (I := I) x basis
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t) x⟩ 2 ≤
-      metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
-  let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩
-  have hscalar := scalar_eq_neg_two_mul_sum_sectional (I := I) (M := M) S basis horth
-  rw [hscalar]
-  have hray : ∀ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
-    intro i
-    have h := algebraicCurvatureOperatorQuadraticEval_rayleighLower
-      (I := I) (S.base.metric t) x basis horth A
-      (c := fun _ : Fin 1 => (1 : Real))
-      (v := fun _ : Fin 1 => basis (bivectorIndex3 i).1)
-      (w := fun _ : Fin 1 => basis (bivectorIndex3 i).2)
-    have hid : algebraicCurvatureIdentityQuadraticEval (I := I) (S.base.metric t)
-        (fun _ : Fin 1 => (1 : Real))
-        (fun _ : Fin 1 => basis (bivectorIndex3 i).1)
-        (fun _ : Fin 1 => basis (bivectorIndex3 i).2) = 1 := by
-      unfold algebraicCurvatureIdentityQuadraticEval
-      simp only [Fin.sum_univ_one]
-      have hpair := bivectorBasisPairing_eq_delta (I := I) (S.base.metric t) x basis horth i i
-      simp [hpair]
-    have hquad : algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) A
-        (fun _ : Fin 1 => (1 : Real))
-        (fun _ : Fin 1 => basis (bivectorIndex3 i).1)
-        (fun _ : Fin 1 => basis (bivectorIndex3 i).2) =
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
-      dsimp [A]
-      unfold algebraicCurvatureOperatorQuadraticEval
-      simp only [Fin.sum_univ_one, tensor04StandardAt, one_mul]
-    rw [hquad, hid, mul_one] at h
-    exact h
-  have hsum : 3 * orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤
-      ∑ i : Fin 3, tensor04StandardAt (I := I) (M := M) (S.base.rm04 t x)
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
-    have hle := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hray i)
-    simpa [Fin.sum_univ_three, mul_comm, mul_left_comm, mul_assoc] using hle
-  nlinarith
-
-omit [SigmaCompactSpace M] in
 private theorem scalar_initial_lower
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {t : Real} {x : M} {K : Real}
@@ -406,20 +233,28 @@ private theorem scalar_initial_lower
     -6 * K ≤ metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdim
   let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩
-  have hmin :
-      -orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤ K :=
-    (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := I) (S.base.metric t) basis horth).mp hA
-  have hmin' : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
+    metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x
+  have hA' : curvatureOperatorLowerBoundAt (I := I) (S.base.metric t) x A K := by
+    simpa [A, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04] using hA
+  have hmin : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
+    have h := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
+      (I := I) (S.base.metric t) basis horth).mp hA'
     linarith
-  have hscalar := scalar_ge_two_mul_three_mul_min (I := I) (M := M) S basis horth
-  have hmin'' : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ 2 := by
-    simpa [A] using hmin'
-  nlinarith [hmin'', hscalar]
+  have hleast : -K ≤ leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x A := by
+    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin
+      (I := I) (S.base.metric t) x basis horth A]
+    exact hmin
+  have hdimE : Module.finrank ℝ E = 3 := by
+    change Module.finrank ℝ (TangentSpace I x) = 3
+    exact hdim
+  have hsix := six_mul_leastCurvatureOperatorEigenvalueAt_le_metricScalarAt
+    (I := I) (M := M) (S.base.metric t) hdimE x
+  have htrace : S.scalar t x =
+      metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
+    simp
+  rw [← htrace]
+  change -6 * K ≤ metricScalarAt (I := I) (M := M) (S.base.metric t) x
+  nlinarith
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem canonicalScalarRegularOn_timeShift

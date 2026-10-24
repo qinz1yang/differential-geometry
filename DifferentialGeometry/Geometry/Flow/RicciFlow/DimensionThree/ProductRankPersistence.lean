@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.IsometryComplete
 import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section

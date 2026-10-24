@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem injective_of_thin_overlap_CPD2 {Y : Type u} [TopologicalSpace Y] (U W : Set Y)
+theorem injective_of_thin_overlap {Y : Type u} [TopologicalSpace Y] (U W : Set Y)
     (hU : IsOpen U) (hW : IsOpen W) (hcover : U ∪ W = univ) [PathConnectedSpace U]
     {ι : Type v} (V : ι → Set Y) (hV : ∀ i, IsOpen (V i))
     (hdisj : Pairwise fun i j => Disjoint (V i) (V j))

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_beta_threshold_O24 (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
+theorem exists_beta_threshold (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
     (hβ0 : Filter.Tendsto β Filter.atTop (nhds 0)) {δ M : ℝ} (hδ : 0 < δ) (hM : 0 < M) :
     ∃ Tb : ℝ, ∀ t : ℝ, Tb ≤ t → β t ≤ δ ∧ M ≤ (β t)⁻¹ := by
   obtain ⟨Tb, hTb⟩ := Filter.eventually_atTop.1
@@ -26,7 +27,7 @@ theorem exists_beta_threshold_O24 (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
   have h := inv_anti₀ (hβ t) (hTb t ht).2.le
   rwa [inv_inv] at h
 
-theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hstep_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -36,14 +37,14 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          ckErr_O19 H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          ckErr H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              ckErr_O19 H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              ckErr H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -67,7 +68,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₀ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₀ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            ckErr_O19 H (postMetric F.observation t) t⁻¹ g₀ k p < β t)) ∧
+            ckErr H (postMetric F.observation t) t⁻¹ g₀ k p < β t)) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
         ∀ (t t₂ : ℝ) (ht : 0 < t), Te ≤ t → t₂ = 2 * t →
@@ -77,14 +78,14 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            ckErr_O19 H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∀ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'), f t h0 p = g₁ p) →
           (∀ s (hs : s ∈ Icc t t₂),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              ckErr_O19 H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -92,7 +93,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              ckErr_O19 H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -123,7 +124,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₀ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₀ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            ckErr_O19 H (postMetric F.observation t) t⁻¹ g₀ k p < β t)) ∧
+            ckErr H (postMetric F.observation t) t⁻¹ g₀ k p < β t)) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
         ∀ (t t₂ : ℝ) (ht : 0 < t), Tth ≤ t → t₂ = 2 * t →
         ∀ g₁ : H.Carrier → (postStage F.observation t).Carrier,
@@ -132,7 +133,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            ckErr_O19 H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∃ (f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier)
           (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
@@ -141,7 +142,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              ckErr_O19 H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R), f t h0 p = g₁ p) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
@@ -163,7 +164,7 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
             ∀ k' : ℕ, k' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-              ckErr_O19 H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
+              ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
@@ -173,10 +174,10 @@ theorem hstep_of_window_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨β, hβ, hβ0, hinit, hend⟩ := hEnd
   refine ⟨β, hβ, hinit, fun ε R k hε hR => ?_⟩
   obtain ⟨ε', R', k', hε', hR', hεε, hRR, hkk, Te, hTe⟩ := hend ε R k hε hR
-  obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window_O20 F H hLTF04 R' ε' k' hR' hε'
+  obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window F H hLTF04 R' ε' k' hR' hε'
   have hM : 0 < max (4 * R') ((k' : ℝ) + 3) :=
     lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 4) hR') (le_max_left _ _)
-  obtain ⟨Tb, hTb⟩ := exists_beta_threshold_O24 β hβ hβ0 hδ hM
+  obtain ⟨Tb, hTb⟩ := exists_beta_threshold β hβ hβ0 hδ hM
   refine ⟨max Te (max Tw Tb), fun t t₂ ht hT ht₂ g₁ hg₁ => ?_⟩
   have hTe' : Te ≤ t := (le_max_left _ _).trans hT
   have hTw' : Tw ≤ t := ((le_max_left _ _).trans (le_max_right _ _)).trans hT

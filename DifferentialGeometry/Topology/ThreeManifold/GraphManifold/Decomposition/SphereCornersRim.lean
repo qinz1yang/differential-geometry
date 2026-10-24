@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -79,7 +79,7 @@ theorem circRim_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
     exact Prod.ext h1 (aux _ _ _ h2)
   exact Set.disjoint_left.1 (circPlaneTarget_disjoint hne) hx.2 hx'.2
 
-theorem cycleHandleRadius_iccEnd_CIRCB (e : Bool) :
+theorem cycleHandleRadius_iccEnd (e : Bool) :
     cycleHandleRadius (iccEnd e : ℝ) = circEndVal e := by
   cases e
   · change cycleHandleRadius 0 = 1
@@ -89,7 +89,7 @@ theorem cycleHandleRadius_iccEnd_CIRCB (e : Bool) :
     rw [cycleHandleRadius_outer (by norm_num)]
     norm_num
 
-theorem cycleHandleRadius_one_sub_iccEnd_CIRCB (e : Bool) :
+theorem cycleHandleRadius_one_sub_iccEnd (e : Bool) :
     cycleHandleRadius (1 - (iccEnd e : ℝ)) = circEndVal (!e) := by
   cases e
   · change cycleHandleRadius (1 - 0) = 4
@@ -99,7 +99,7 @@ theorem cycleHandleRadius_one_sub_iccEnd_CIRCB (e : Bool) :
     rw [sub_self, cycleHandleRadius_inner (by norm_num)]
     norm_num
 
-theorem unitOf_planeOfCircle_CIRCB (θ : Circle) :
+theorem unitOf_planeOfCircle (θ : Circle) :
     unitOf (Complex.orthonormalBasisOneI.repr.symm (planeOfCircle θ)) = θ := by
   rw [planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
   apply Circle.ext
@@ -121,23 +121,23 @@ theorem circRim_label (b e : Bool) :
     subst hv
     rw [circRim_center]
     cases b
-    · refine ⟨⟨planeOfCircle θ, (planeOfCircle_norm_CIRCA θ).le⟩,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm_CIRCA θ), ?_⟩
+    · refine ⟨⟨planeOfCircle θ, (planeOfCircle_norm θ).le⟩,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm θ), ?_⟩
       change cycleHandleChart false (planeOfCircle θ, (iccEnd e : ℝ)) = _
-      rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm_CIRCA,
-        cycleHandleRadius_iccEnd_CIRCB, unitOf_planeOfCircle_CIRCB]
+      rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm,
+        cycleHandleRadius_iccEnd, unitOf_planeOfCircle]
       cases e <;> rfl
-    · refine ⟨⟨planeOfCircle (circleAntipode_CIRCA θ),
-        (planeOfCircle_norm_CIRCA _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm_CIRCA _), ?_⟩
-      have hw : planeOfCircle (circleAntipode_CIRCA θ) ≠ 0 := by
+    · refine ⟨⟨planeOfCircle (circleAntipode θ),
+        (planeOfCircle_norm _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm _), ?_⟩
+      have hw : planeOfCircle (circleAntipode θ) ≠ 0 := by
         intro h0
-        have := planeOfCircle_norm_CIRCA (circleAntipode_CIRCA θ)
+        have := planeOfCircle_norm (circleAntipode θ)
         rw [h0, norm_zero] at this
         exact zero_ne_one this
-      change cycleHandleChart true (planeOfCircle (circleAntipode_CIRCA θ), (iccEnd e : ℝ)) = _
-      rw [cycleHandleChart_true_eq_circle hw, planeOfCircle_norm_CIRCA,
-        cycleHandleRadius_one_sub_iccEnd_CIRCB, unitOf_planeOfCircle_CIRCB,
-        circleAntipode_antipode_CIRCA]
+      change cycleHandleChart true (planeOfCircle (circleAntipode θ), (iccEnd e : ℝ)) = _
+      rw [cycleHandleChart_true_eq_circle hw, planeOfCircle_norm,
+        cycleHandleRadius_one_sub_iccEnd, unitOf_planeOfCircle,
+        circleAntipode_antipode]
       norm_num [circEndVal]
   · rintro ⟨x, hx, rfl⟩
     have hn : ‖x.val‖ = 1 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.1 hx
@@ -147,12 +147,12 @@ theorem circRim_label (b e : Bool) :
       exact zero_ne_one hn
     change cycleHandleChart b (x.val, (iccEnd e : ℝ)) ∈ _
     cases b
-    · rw [cycleHandleChart_false_eq_circle, hn, cycleHandleRadius_iccEnd_CIRCB]
+    · rw [cycleHandleChart_false_eq_circle, hn, cycleHandleRadius_iccEnd]
       refine ⟨(unitOf (Complex.orthonormalBasisOneI.repr.symm x.val), (0, 0)), rfl, ?_⟩
       rw [circRim_center]
       cases e <;> rfl
-    · rw [cycleHandleChart_true_eq_circle hw, hn, cycleHandleRadius_one_sub_iccEnd_CIRCB]
-      refine ⟨(circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm x.val)),
+    · rw [cycleHandleChart_true_eq_circle hw, hn, cycleHandleRadius_one_sub_iccEnd]
+      refine ⟨(circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm x.val)),
         (0, 0)), rfl, ?_⟩
       rw [circRim_center]
       norm_num [circEndVal]
@@ -189,4 +189,4 @@ theorem sphereRimLayer_rimChart (h : Fin 2) (e : Bool) :
     sphereRimLayer.rimChart h e = circRim (finTwoEquiv h) e :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

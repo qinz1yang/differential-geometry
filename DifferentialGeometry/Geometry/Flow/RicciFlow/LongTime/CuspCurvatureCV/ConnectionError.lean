@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem metricCovariantDerivative_eq_covStep_CV [T2Space M] (h : SmoothRiemannianMetric I M)
+theorem metricCovariantDerivative_eq_covStep [T2Space M] (h : SmoothRiemannianMetric I M)
     (s : ℕ)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
@@ -45,7 +45,7 @@ theorem metricCovariantDerivative_eq_covStep_CV [T2Space M] (h : SmoothRiemannia
     covStep_eval_smooth_slots h s A X V x]
 
 omit [CompleteSpace E] in
-theorem metricErrorTensor_eq_CV (h ĝ : SmoothRiemannianMetric I M) :
+theorem metricErrorTensor_eq (h ĝ : SmoothRiemannianMetric I M) :
     (fun p : M => ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm
       |>.toContinuousLinearMap.comp (ĝ.inner p - h.inner p)).uncurryLeft) =
       fun p : M => (metricTensorField ĝ - metricTensorField h) p := by
@@ -57,17 +57,17 @@ theorem metricErrorTensor_eq_CV (h ĝ : SmoothRiemannianMetric I M) :
     metricTensorField_apply]
   rfl
 
-theorem metricCovariantDerivative_metricError_eq_CV [T2Space M]
+theorem metricCovariantDerivative_metricError_eq [T2Space M]
     (h ĝ : SmoothRiemannianMetric I M) (x : M) :
     metricCovariantDerivative h 2 (fun p : M =>
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
         |>.comp (ĝ.inner p - h.inner p)).uncurryLeft) x = metricCovDeriv ĝ h 1 x := by
-  rw [metricErrorTensor_eq_CV, metricCovariantDerivative_eq_covStep_CV, covStep_sub]
+  rw [metricErrorTensor_eq, metricCovariantDerivative_eq_covStep, covStep_sub]
   have hz : covStep h 2 (metricTensorField h) = 0 := iterCov_metric_zero h 0
   rw [hz, sub_zero]
   rfl
 
-theorem connection_difference_le_of_metric_error_CV [T2Space M]
+theorem connection_difference_le_of_metric_error [T2Space M]
     (h ĝ : SmoothRiemannianMetric I M) (x : M) {acc : ℝ} (hacc : acc ≤ 1 / 2)
     (h0 : tensor0SFiberNorm h x (2 + 0) (iteratedMetricCovariantDerivative h 2 (fun p : M =>
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
@@ -83,7 +83,7 @@ theorem connection_difference_le_of_metric_error_CV [T2Space M]
   have hacc0 : 0 < acc := lt_of_le_of_lt (Real.sqrt_nonneg _) h0
   have hk0 : ∀ v : TangentSpace I x, |ĝ.inner x v v - h.inner x v v| ≤ acc * h.inner x v v := by
     intro v
-    have hb := abs_apply_le_of_tensor0SFiberNorm_lt_BD h x (ĝ.inner x - h.inner x) acc h0 v v
+    have hb := abs_apply_le_of_tensor0SFiberNorm_lt h x (ĝ.inner x - h.inner x) acc h0 v v
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at hb
     exact hb
   have hEq : MetricUniformEquivalentOn (I := I) {x} h ĝ (1 + 2 * acc) := by
@@ -104,7 +104,7 @@ theorem connection_difference_le_of_metric_error_CV [T2Space M]
     change tensor0SFiberNorm h y 3 (metricCovariantDerivative h 2 (fun p : M =>
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
         |>.comp (ĝ.inner p - h.inner p)).uncurryLeft) y) < acc at h1'
-    rw [metricCovariantDerivative_metricError_eq_CV] at h1'
+    rw [metricCovariantDerivative_metricError_eq] at h1'
     exact h1'.le
   refine (connectionDifference_gJet_le hEq hJ (Set.mem_singleton x) w u).trans_eq ?_
   ring

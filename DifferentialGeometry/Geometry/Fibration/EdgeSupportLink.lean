@@ -50,7 +50,7 @@ theorem EdgeFamily.centre_mem_closure_weak
   rw [hc'] at h
   exact h
 
-theorem fc18_edge_support_of_link
+theorem edge_support_of_link
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hμ : μ ≤ 1 / 10) (Q : X → WithLp 2 (ℝ × ℝ))
@@ -91,7 +91,7 @@ theorem fc18_edge_support_of_link
       have := mul_pos hΔ hrj
       linarith [(abs_lt.mp hval).1]
     obtain ⟨z, hz, hxz⟩ := (infDist_lt_iff ⟨j, hpE⟩).mp hinf
-    have hk := @fc18_edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace
+    have hk := @edge_support_kernel X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace
       Q (L.edge.coord j) (closure {y : X | @isEdgePoint.{u, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}) j Δ (τ * Δ) hΔ
       (by nlinarith) hQ0 hQnn (fun x hx y hy => hQdist x y hx hy)
@@ -106,7 +106,7 @@ theorem fc18_edge_support_of_link
   have hpos := mul_pos hΔ hrj
   have hB : closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) :=
     closedBall_subset_ball (by nlinarith)
-  refine ⟨hS, hB, hS.trans (hB.trans (ball_subset_ball (by nlinarith)))⟩
+  refine ⟨hS, hB, hS.trans (hB.trans (_root_.Metric.ball_subset_ball (by nlinarith)))⟩
 
 end Link
 
@@ -126,7 +126,7 @@ theorem fc18_edge_rowE
       closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) ∧
       tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j) := by
   obtain ⟨Q, h0, hnn, hdist, hlow, hlink⟩ := L.exists_edge_link hΔ hμ (by linarith) hj
-  exact fc18_edge_support_of_link L.toLocalChartFamily hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
+  exact edge_support_of_link L.toLocalChartFamily hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
     hdist hlow hlink
 
 theorem edge_margin_rowE
@@ -136,7 +136,7 @@ theorem edge_margin_rowE
     ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
   (fc18_edge_rowE L hΛ hΔ hμ hτ hΔΛ hj).2.2
 
-theorem fc12_edge_rowE
+theorem edge_rowE
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) {p : X} {R : ℝ}
@@ -169,7 +169,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem cgp01_rowE
+theorem rowE
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :

@@ -1118,7 +1118,7 @@ theorem curv_sq_of_fiber_Ioo
 omit [T2Space (TangentBundle I M)] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem curv_sq_of_rm04_velocity_Ioo
+theorem curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) {K Vb b : Real}
     (hK : 0 ≤ K) (hVb : 0 ≤ Vb)
@@ -1342,7 +1342,7 @@ theorem exists_ode_Ico_of_rm04_velocity
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K Vb b hK hVb hb basis hON hV hRm h0
   exact hODE x w hx hw hb
-    (curv_sq_of_rm04_velocity_Ioo (I := I) g p x w hK hVb basis hON hV hRm) h0
+    (curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound (I := I) g p x w hK hVb basis hON hV hRm) h0
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1758,7 +1758,7 @@ theorem exists_rm04_pack
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem rm04_Ioo_of_region
+theorem ioo_of_region
     (g : SmoothRiemannianMetric I M) (p : M) (x : E)
     {R b : Real} {U : Set M}
     (hcurve : ∀ t : Real, t ∈ Ioo (0 : Real) b →
@@ -1804,7 +1804,7 @@ theorem exists_ode_rm04_on
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K R Vb b U hK hVb hb hlaunch hKbound hcurve hRmU
   exact hODE x w hx hw hK hVb hb hlaunch hKbound
-    (rm04_Ioo_of_region (I := I) g p x hcurve hRmU)
+    (ioo_of_region (I := I) g p x hcurve hRmU)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1838,7 +1838,7 @@ theorem exists_ode_expBall
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K R Vb b ρ hK hVb hb hxρ hlaunch hKbound hRm hJacobian0
   exact hODE x w hx hw hK hVb hb hlaunch hKbound
-    (rm04_Ioo_of_region (I := I) g p x
+    (ioo_of_region (I := I) g p x
       (radial_mem_expBall (I := I) g p x hxρ hb) hRm) hJacobian0
 
 omit [NeZero (Module.finrank ℝ E)] in

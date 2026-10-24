@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
+import DifferentialGeometry.Analysis.Real.StereographicHeight
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.GraphManifoldLayers
 
 set_option autoImplicit false
 
@@ -11,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -160,12 +162,21 @@ theorem continuous_sphereLevelMapJ (R : ℝ) : Continuous (sphereLevelMapJ R) :=
 
 theorem injective_sphereLevelMapJ {R : ℝ} (hR : 0 < R) : Injective (sphereLevelMapJ R) := by
   intro θ θ' h
-  exact Subtype.ext (smul_right_injective E3 hR.ne' (ambient_injective_JOINT h))
+  exact Subtype.ext (smul_right_injective E3 hR.ne' (ambient_injective h))
 
-theorem stereoHeight_injective_JOINT {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem stereoHeight_injective {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : (a - 4) / (a + 4) = (b - 4) / (b + 4)) : a = b := by
-  rw [div_eq_div_iff (by linarith) (by linarith)] at h
-  linarith
+  by_cases ha0 : a = 0
+  · subst a
+    have hb0 : b = 0 := by
+      have h' := (DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff
+        (a := 4) (t := b) (c := -1) (by norm_num) hb (by norm_num)).1 (by simpa using h.symm)
+      norm_num at h'
+      exact h'
+    subst b
+    rfl
+  · exact DifferentialGeometry.Analysis.Real.stereoHeight_injective (a := 4)
+      (by norm_num) ha hb h
 
 theorem range_sphereLevelMapJ {R : ℝ} (hR : 0 < R) :
     range (sphereLevelMapJ R) = {x | sphereHeight x = circHeight R} := by
@@ -184,7 +195,7 @@ theorem range_sphereLevelMapJ {R : ℝ} (hR : 0 < R) :
     obtain ⟨y, rfl, hy⟩ := exists_ambient_of_height_lt hlt
     rw [hx] at hy
     have h2 : ‖y‖ ^ 2 = R ^ 2 :=
-      (stereoHeight_injective_JOINT (sq_nonneg _) (sq_nonneg _) hy).symm
+      (stereoHeight_injective (sq_nonneg _) (sq_nonneg _) hy).symm
     have hn : ‖y‖ = R := (pow_left_inj₀ (norm_nonneg y) hR.le two_ne_zero).1 h2
     have hy0 : y ≠ 0 := by
       intro h0
@@ -207,24 +218,12 @@ def sphereFaceKind : Fin 4 → FaceKind 0 0 1
   | 2 => .partitioned
   | 3 => .partitioned
 
-theorem faceEquiv_exhausted_JOINT {V : VertexLayer sphereW} {m : ℕ}
+theorem faceEquiv_exhausted {V : VertexLayer sphereW} {m : ℕ}
     (e : Fin m ≃ Σ v : Fin V.vertexCount, ModelBoundaryFace (V.vertex v).piece)
     (k : Fin V.vertexCount) :
     (⋃ (f : Fin m) (_ : (e f).1 = k), (V.vertex (e f).1).piece.map '' (e f).2.1) =
-      (V.vertex k).boundaryImage := by
-  apply Subset.antisymm
-  · refine iUnion₂_subset fun f hf => ?_
-    have key : ∀ p : Σ v : Fin V.vertexCount, ModelBoundaryFace (V.vertex v).piece, p.1 = k →
-        (V.vertex p.1).piece.map '' p.2.1 ⊆ (V.vertex k).boundaryImage := by
-      rintro ⟨v, F⟩ hv
-      dsimp only at hv
-      subst hv
-      exact image_mono F.subset
-    exact key (e f) hf
-  · rintro _ ⟨q, hq, rfl⟩
-    refine mem_iUnion₂.2 ⟨e.symm ⟨k, ActualComponent.of hq⟩, by rw [Equiv.apply_symm_apply], ?_⟩
-    rw [Equiv.apply_symm_apply]
-    exact ⟨q, mem_connectedComponentIn hq, rfl⟩
+      (V.vertex k).boundaryImage :=
+  GC.GraphManifold.Assembly.faceEquiv_exhausted e k
 
 theorem disjoint_sphereFaceSet {f f' : Fin 4} (h : sphereFaceHeight f ≠ sphereFaceHeight f') :
     Disjoint (sphereFaceSet f) (sphereFaceSet f') := by
@@ -240,7 +239,7 @@ def sphereFaceLayer :
   faceOwner f := (sphereFaceFun f).1
   faceModel f := .inl (sphereLevelHomeomorphJ (sphereFaceRadius_pos f)
     ((sphereFaceSet_eq f).trans (by rw [circHeight_sphereFaceRadius])))
-  face_exhausted k := faceEquiv_exhausted_JOINT sphereFaceEquiv k
+  face_exhausted k := faceEquiv_exhausted sphereFaceEquiv k
   faceKind := sphereFaceKind
   face_disjoint f f' hne hs _ := by
     fin_cases f <;> fin_cases f'
@@ -281,4 +280,4 @@ theorem sphereFaceLayer_faceOwner (f : Fin 4) :
     sphereFaceLayer.faceOwner f = (sphereFaceEquiv f).1 :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

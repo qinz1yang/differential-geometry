@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -53,7 +55,7 @@ theorem ancient_volumeMeasure_le_of_time_le
       (a := s) (b := t) (fun _ hq => hq.2.trans ht)
       (fun _ hq => hq.2.trans_le ht) hRic x v
     exact hanti ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
-  simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using
+  simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
     volumeMeasure_le (F.S.base.metric s) (F.S.base.metric t) one_pos
       (fun x v => by simpa only [one_mul] using hmetric x v)
 

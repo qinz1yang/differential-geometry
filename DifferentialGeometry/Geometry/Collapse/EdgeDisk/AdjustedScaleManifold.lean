@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Hm : Type*} [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M]
 
-theorem mvfderiv_blend_apply_GAFS {ρ z χ : M → ℝ} {x : M}
+theorem mvfderiv_blend_apply {ρ z χ : M → ℝ} {x : M}
     (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x) (hz : MDifferentiableAt I 𝓘(ℝ, ℝ) z x)
     (hχ : MDifferentiableAt I 𝓘(ℝ, ℝ) χ x) (v : TangentSpace I x) :
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => (1 - χ y) * ρ y + χ y * z y) x ∧
@@ -31,7 +31,7 @@ theorem mvfderiv_blend_apply_GAFS {ρ z χ : M → ℝ} {x : M}
   simp only [add_apply, smul_apply, sub_apply, zero_apply, smul_eq_mul]
   ring
 
-theorem adjustedScale_slow_mfd_GAFS (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z χ : M → ℝ}
+theorem adjustedScale_slow_mfd (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z χ : M → ℝ}
     {Λ K₁ K₂ K₃ : ℝ} (hΛ : 0 ≤ Λ) (hK₁ : 0 ≤ K₁) (hK : 0 ≤ K₂ + K₁ * K₃)
     (hρ : ∀ x, MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x) (hρpos : ∀ x, 0 < ρ x)
     (hρ' : ∀ x v, |mvfderiv I ρ x v| ≤ Λ * n x v) (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1)
@@ -47,12 +47,12 @@ theorem adjustedScale_slow_mfd_GAFS (n : ∀ x : M, TangentSpace I x → ℝ) {�
   · obtain ⟨hzd, hχd, hzv, hz', hχ'⟩ := hsupp x hx
     obtain ⟨hχ0, hχ1⟩ := hχ01 x
     have hρx := hρpos x
-    refine ⟨(mvfderiv_blend_apply_GAFS (hρ x) hzd hχd (0 : TangentSpace I x)).1, ?_, fun v => ?_⟩
+    refine ⟨(mvfderiv_blend_apply (hρ x) hzd hχd (0 : TangentSpace I x)).1, ?_, fun v => ?_⟩
     · have : (1 - χ x) * ρ x + χ x * z x - ρ x = χ x * (z x - ρ x) := by ring
       rw [this, abs_mul, abs_of_nonneg hχ0]
       calc χ x * |z x - ρ x| ≤ 1 * |z x - ρ x| := mul_le_mul_of_nonneg_right hχ1 (abs_nonneg _)
         _ ≤ K₁ * Λ * ρ x := by rw [one_mul]; exact hzv
-    · rw [(mvfderiv_blend_apply_GAFS (hρ x) hzd hχd v).2]
+    · rw [(mvfderiv_blend_apply (hρ x) hzd hχd v).2]
       have hn1 : 0 ≤ Λ * n x v := (abs_nonneg _).trans (hρ' x v)
       have hn2 : 0 ≤ K₂ * Λ * n x v := (abs_nonneg _).trans (hz' v)
       have hn3 : 0 ≤ K₃ / ρ x * n x v := (abs_nonneg _).trans (hχ' v)

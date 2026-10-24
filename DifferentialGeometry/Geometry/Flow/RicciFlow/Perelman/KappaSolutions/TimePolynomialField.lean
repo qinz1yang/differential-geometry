@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
 
 set_option autoImplicit false
 noncomputable section

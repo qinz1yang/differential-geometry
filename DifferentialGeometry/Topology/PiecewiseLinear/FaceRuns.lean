@@ -17,18 +17,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-  {f₁ : M₁ → M₂} {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {f₁ : M₁ → M₂} {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34FaceDiskFamily.exists_arcs_of_inter_eq_pair
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (s : Section34SimplexIndex 𝒦 3) {B₁ B₂ : Set M₂} (hB₁ : IsClosed B₁)
+theorem FaceDiskFamily.exists_arcs_of_inter_eq_pair
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (s : SimplexIndex 𝒦 3) {B₁ B₂ : Set M₂} (hB₁ : IsClosed B₁)
     (hB₂ : IsClosed B₂) (hcover : tgtDBd s ⊆ B₁ ∪ B₂)
     (hsub : B₁ ∪ B₂ ⊆ ⋃ w, tgtV w) {p q : M₂} (hpq : p ≠ q)
     (hinter : tgtD s ∩ B₁ ∩ B₂ = {p, q}) (hne₁ : ((tgtD s ∩ B₁) \ {p, q}).Nonempty)
@@ -59,20 +59,20 @@ theorem Section34FaceDiskFamily.exists_arcs_of_inter_eq_pair
     (hDc'.inter hB₂) hunion hpq hinter' hne₁ hne₂ hchart hDc⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34FaceDiskFamily.exists_arcs_of_holes
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (tgtV)
+theorem FaceDiskFamily.exists_arcs_of_holes
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (tgtV)
       (tgtE) (tgtEBd)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {B₁ B₂ : Set M₂} (hB₁ : IsClosed B₁) (hB₂ : IsClosed B₂)
     (hsub : B₁ ∪ B₂ ⊆ ⋃ w, tgtV w) {H : Fin 4 → Set M₂}
-    (hHE : ∀ k, ∃ e : Section34EdgeIndex 𝒦 𝒦', H k = tgtE e)
-    (h12 : B₁ ∩ B₂ = ⋃ k, H k) (s : Section34SimplexIndex 𝒦 3)
-    (hcov : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 →
+    (hHE : ∀ k, ∃ e : EdgeIndex 𝒦 𝒦', H k = tgtE e)
+    (h12 : B₁ ∩ B₂ = ⋃ k, H k) (s : SimplexIndex 𝒦 3)
+    (hcov : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       tgtV w ⊆ B₁ ∪ B₂)
     {i j : Fin 4} {p q : M₂} (hHi : tgtD s ∩ H i = {p}) (hHj : tgtD s ∩ H j = {q})
     (hHij : Disjoint (H i) (H j)) (hHo : ∀ k, k ≠ i → k ≠ j → tgtD s ∩ H k = ∅)
-    {w₁ w₂ : Section34VertexIndex 𝒦 𝒦'} (hw₁ : Section34Incident w₁.1 s.1)
-    (hw₂ : Section34Incident w₂.1 s.1) (hV₁ : tgtV w₁ ⊆ B₁)
+    {w₁ w₂ : VertexIndex 𝒦 𝒦'} (hw₁ : Incident w₁.1 s.1)
+    (hw₂ : Incident w₂.1 s.1) (hV₁ : tgtV w₁ ⊆ B₁)
     (hV₂ : tgtV w₂ ⊆ B₂)
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂) (hDc : tgtD s ⊆ chart.source) :
@@ -119,8 +119,8 @@ theorem Section34FaceDiskFamily.exists_arcs_of_holes
     have h0 : z ∈ tgtD s ∩ tgtV w := ⟨hz.1, hzw⟩
     rw [hD8 s w hns] at h0
     exact h0
-  have hne : ∀ {B : Set M₂} {w : Section34VertexIndex 𝒦 𝒦'},
-      Section34Incident w.1 s.1 → tgtV w ⊆ B →
+  have hne : ∀ {B : Set M₂} {w : VertexIndex 𝒦 𝒦'},
+      Incident w.1 s.1 → tgtV w ⊆ B →
       ((tgtD s ∩ B) \ {p, q}).Nonempty := by
     intro B w hw hVB
     obtain ⟨z, hzA, hzE⟩ := hdisk.exists_mem_faceArc_notMem_splitDisk ⟨(s, w), hw⟩
@@ -139,24 +139,24 @@ theorem Section34FaceDiskFamily.exists_arcs_of_holes
   simp only [mem_inter_iff]
   tauto
 
-theorem Section34FaceDiskFamily.exists_runs_of_face
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
+theorem FaceDiskFamily.exists_runs_of_face
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (tgtV)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (tgtV)
       (tgtE) (tgtEBd)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {B₁ B₂ : Set M₂} (hB₁ : IsClosed B₁) (hB₂ : IsClosed B₂)
     (hsub : B₁ ∪ B₂ ⊆ ⋃ w, tgtV w)
-    {eH : Fin 4 → Section34EdgeIndex 𝒦 𝒦'}
+    {eH : Fin 4 → EdgeIndex 𝒦 𝒦'}
     (h12 : B₁ ∩ B₂ = ⋃ k, tgtE (eH k))
-    (s : Section34SimplexIndex 𝒦 3)
-    (hcov : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 →
+    (s : SimplexIndex 𝒦 3)
+    (hcov : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       tgtV w ⊆ B₁ ∪ B₂)
-    {i j : Fin 4} (hij : eH i ≠ eH j) (hsi : Section34Incident (eH i).1 s.1)
-    (hsj : Section34Incident (eH j).1 s.1)
-    (hso : ∀ k, k ≠ i → k ≠ j → ¬ Section34Incident (eH k).1 s.1)
-    {w₁ w₂ : Section34VertexIndex 𝒦 𝒦'} (hw₁ : Section34Incident w₁.1 s.1)
-    (hw₂ : Section34Incident w₂.1 s.1) (hV₁ : tgtV w₁ ⊆ B₁)
+    {i j : Fin 4} (hij : eH i ≠ eH j) (hsi : Incident (eH i).1 s.1)
+    (hsj : Incident (eH j).1 s.1)
+    (hso : ∀ k, k ≠ i → k ≠ j → ¬ Incident (eH k).1 s.1)
+    {w₁ w₂ : VertexIndex 𝒦 𝒦'} (hw₁ : Incident w₁.1 s.1)
+    (hw₂ : Incident w₂.1 s.1) (hV₁ : tgtV w₁ ⊆ B₁)
     (hV₂ : tgtV w₂ ⊆ B₂)
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂) (hDc : tgtD s ⊆ chart.source) :

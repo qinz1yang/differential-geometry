@@ -6,7 +6,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.Compo
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

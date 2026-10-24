@@ -295,7 +295,7 @@ theorem rankTwo_adapted_of_scaled_perturbation (g : SmoothRiemannianMetric I M)
       _ = γ := by field_simp
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro y hy
-    have hy300 : y ∈ ball x (300 * q) := ball_subset_ball (by linarith) hy
+    have hy300 : y ∈ ball x (300 * q) := _root_.Metric.ball_subset_ball (by linarith) hy
     have hB : ‖q • mvfderiv I J y - q • mvfderiv I χ y‖ < ((γ + 1 / 100) / 2) / 100 := by
       rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hq]
       have h := mul_le_mul_of_nonneg_left (hder y hy300) hq.le
@@ -344,8 +344,8 @@ theorem rankTwo_adapted_of_scaled_perturbation (g : SmoothRiemannianMetric I M)
       _ ≤ 100 * γ := by linarith
   · intro y hy z hz hyz W hW hWz
     have hz' : z ∈ ball x (400 * q / γ) :=
-      ball_subset_ball (div_le_div_of_nonneg_right (by nlinarith) hγ.le) hz
-    have hy300 : y ∈ ball x (300 * q) := ball_subset_ball (by linarith) hy
+      _root_.Metric.ball_subset_ball (div_le_div_of_nonneg_right (by nlinarith) hγ.le) hz
+    have hy300 : y ∈ ball x (300 * q) := _root_.Metric.ball_subset_ball (by linarith) hy
     have hdw := hDJ y hy300 W
     rw [hW, Real.sqrt_one, mul_one] at hdw
     have ht := hχtest y hy z hz' hyz W hW hWz
@@ -540,7 +540,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
     rw [le_div_iff₀ (by positivity)] at h
     linarith
   have hsec1000 : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2) :=
-    fun z hz => hsecκ z (ball_subset_ball (by linarith) hz)
+    fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith) hz)
   have hsecX : ∀ z ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g z (-κ₁ ^ 2) :=
     fun z hz => (hsecκ z hz).mono (by
       have h := mul_le_mul hκX hκX hκ hκ₁.le
@@ -588,7 +588,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
     change dist y p ≤ 20 * Δ
     linarith
   have hy100 (y : M) (hy : y ∈ ball p (16 * Δ)) : y ∈ ball p (100 * Δ) :=
-    ball_subset_ball (by linarith) hy
+    _root_.Metric.ball_subset_ball (by linarith) hy
   have hρne (y : M) (hy : y ∈ ball p (16 * Δ)) : ρ y ≠ 0 := by
     have hh := hρ.dist_le_mul y p
     rw [Real.dist_eq, hρp] at hh
@@ -634,8 +634,8 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
       refine ⟨hv₀1, ?_⟩
       rw [Metric.infDist_singleton, hv₀end]
       exact mem_singleton _
-    have ha0 : anchors 0 ∈ ball p (200 * Δ) := ball_subset_ball (by linarith) (hanch 0).1
-    have hy200 : y ∈ ball p (200 * Δ) := ball_subset_ball (by linarith) hy16
+    have ha0 : anchors 0 ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith) (hanch 0).1
+    have hy200 : y ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith) hy16
     have hslopeα : (1 - θ) * dist y (anchors 0) ≤
         (α.toFun (anchors 0)).fst - (α.toFun y).fst := by
       rw [← hQα _ ha0, ← hQα _ hy200]

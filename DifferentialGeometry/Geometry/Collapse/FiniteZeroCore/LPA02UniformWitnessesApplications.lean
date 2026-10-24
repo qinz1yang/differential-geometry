@@ -45,7 +45,7 @@ theorem lpa02_eventually_model_balls_at_scale
           (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N),
           ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X i) Ns ∞,
             Ψ.source = Metric.ball p (ρ' * (s * ρ i p)) ∧ Ψ.target = univ := by
-  have hroot := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K hK
+  have hroot := uniform_joint_zero_witnesses g hmetric hα hstand K hK
     A hA hder hΛ hw hwc (ε := 1 / 2) (δ' := 1) (e := 1 / 80) (T := T) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
   obtain ⟨V, hTV, _, -, -, hall⟩ := hroot

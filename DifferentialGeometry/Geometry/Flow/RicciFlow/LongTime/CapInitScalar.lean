@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem metricScalarAt_restrictOpenOfSubset_S53 {M : Type*} [TopologicalSpace M]
+theorem metricScalarAt_restrictOpenOfSubset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {U V : TopologicalSpace.Opens M} (hUV : U ≤ V) (g : SmoothRiemannianMetric ThreeModel V)
     (x : U) :
@@ -35,7 +35,7 @@ theorem metricScalarAt_restrictOpenOfSubset_S53 {M : Type*} [TopologicalSpace M]
     rfl
   rw [heq, metricScalarAt_localPull]
 
-theorem window_init_scalar_S53 :
+theorem window_init_scalar :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -52,10 +52,10 @@ theorem window_init_scalar_S53 :
   obtain ⟨ε₁, hε₁, hb⟩ := StandardCap.exists_uniform_window_scalar_lower_bound
   refine ⟨ε₁, hε₁, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA Dbig m ζ w D hDD hζ hm z hz
-  rw [metricScalarAt_restrictOpenOfSubset_S53]
+  rw [metricScalarAt_restrictOpenOfSubset]
   exact hb w hζ hm _ (by simpa using hz.trans_le hDD)
 
-theorem incoming_comp_isLocalDiffeo_S53 {M : Type*} [TopologicalSpace M]
+theorem incoming_comp_isLocalDiffeo {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M]
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
     (G : (H.stage last).IncomingSlab (H.time last) s)

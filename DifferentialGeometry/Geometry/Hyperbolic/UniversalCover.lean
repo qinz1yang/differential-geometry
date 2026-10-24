@@ -37,7 +37,7 @@ theorem normalized_lifted_riemannOp [Inhabited M] [LocallyPathConnectedSpace M]
   intro A B C D
   have hl := UniversalCover.metricRm_lifted (I := I)
     (scaleMetric (-κ) (neg_pos.mpr hκ) g) x (A : E₃) (B : E₃) (C : E₃) (D : E₃)
-  have hs := Curvature.metricRmStandard_scale (-κ) (neg_pos.mpr hκ) g
+  have hs := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (-κ) (neg_pos.mpr hκ) g
     (UniversalCover.proj x) (show TangentSpace I (UniversalCover.proj x) from A)
       (show TangentSpace I (UniversalCover.proj x) from B)
       (show TangentSpace I (UniversalCover.proj x) from C)

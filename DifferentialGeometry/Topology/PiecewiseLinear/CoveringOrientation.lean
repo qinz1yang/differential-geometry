@@ -29,7 +29,7 @@ noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K 
 open Classical in
 theorem IsCombinatorialManifold.coveringComplex
     (hp : IsCoveringMap p) {n : ℕ} (hK : IsCombinatorialManifold n K) :
-    IsCombinatorialManifold n (coveringComplex K p) := by
+    IsCombinatorialManifold n (PiecewiseLinear.coveringComplex K p) := by
   let _ : DecidableEq (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     Classical.decEq _
   cases n with
@@ -883,7 +883,7 @@ theorem isOrientable_coveringComplex_orientationCocycle
 open Classical in
 theorem IsOrientable.coveringComplex {n : ℕ} (hp : IsCoveringMap p)
     (hK : IsCombinatorialManifoldWithBoundary n K) (h : IsOrientable n K) :
-    IsOrientable n (coveringComplex K p) := by
+    IsOrientable n (PiecewiseLinear.coveringComplex K p) := by
   cases n with
   | zero => exact isOrientable_zero (PiecewiseLinear.coveringComplex K p)
   | succ n =>

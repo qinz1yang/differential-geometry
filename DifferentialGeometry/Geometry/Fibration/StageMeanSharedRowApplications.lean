@@ -26,7 +26,7 @@ local instance instMetricNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -35,7 +35,7 @@ local instance instChartedNC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -44,7 +44,7 @@ local instance instMetricCC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -58,18 +58,18 @@ private theorem shared_budget_radius_bound_GAFS4 {ξ sg : ℝ} (hξ : 0 < ξ)
       rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hξ), mul_one]
       norm_num
 
-theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
+theorem row_nearest_shared (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAtV2 (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
             [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
             (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
             (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
             (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-            (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+            (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
@@ -142,7 +142,7 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  let shared := gaf01_row_nearest_shared_abstract_GAFS4 K
+  let shared := row_nearest_shared_abstract K
   let θ := Classical.choose shared
   let Ξ := Classical.choose (Classical.choose_spec shared)
   have hshared := Classical.choose_spec (Classical.choose_spec shared)
@@ -162,7 +162,7 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
   have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 :=
     shared_budget_radius_bound_GAFS4 hΞ hsgΞ
-  have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
+  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
     hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
   apply habs
@@ -175,11 +175,11 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
   · exact hin.2.2.2
   · exact hcloud
 
-theorem gaf01_row_nearest_shared_budget_GAFS4 (K : ℕ) :
+theorem row_nearest_shared_budget (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (cwb : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAtV2 (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ 0 ≤ cwb st (Ξ st Γ)⁻¹ ∧
           ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -187,7 +187,7 @@ theorem gaf01_row_nearest_shared_budget_GAFS4 (K : ℕ) :
             (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
             (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
             (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-            (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+            (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
@@ -283,13 +283,13 @@ theorem gaf01_row_nearest_shared_budget_GAFS4 (K : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  let shared := gaf01_row_nearest_shared_GAFS4 K
+  let shared := row_nearest_shared K
   let θ := Classical.choose shared
   let Ξ := Classical.choose (Classical.choose_spec shared)
   have hshared := Classical.choose_spec (Classical.choose_spec shared)
   have hnear := hshared.1
   have hchoice := hshared.2
-  let budgets := nb_cw_stage_selection_GAFS3
+  let budgets := nb_cw_stage_selection
   let cwb := Classical.choose budgets
   have hcwb := Classical.choose_spec budgets
   refine ⟨θ, Ξ, cwb, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩

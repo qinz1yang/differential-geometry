@@ -58,7 +58,7 @@ theorem IsAnnulusOn.second_subset {A A₀ A₁ : Set M} (h : IsAnnulusOn A A₀ 
 
 end Annulus
 
-inductive Section34Label (Vx Tt Ed Fc Pa Ar Eg Mk : Type v) : Type v
+inductive Label (Vx Tt Ed Fc Pa Ar Eg Mk : Type v) : Type v
   | vertexBall (v : Vx)
   | tetraBall (t : Tt)
   | splitDisk (e : Ed)
@@ -69,7 +69,7 @@ inductive Section34Label (Vx Tt Ed Fc Pa Ar Eg Mk : Type v) : Type v
   | markedPoint (p : Mk)
 
 def section34Dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
-    Section34Label Vx Tt Ed Fc Pa Ar Eg Mk → ℕ
+    Label Vx Tt Ed Fc Pa Ar Eg Mk → ℕ
   | .vertexBall _ => 3
   | .tetraBall _ => 3
   | .splitDisk _ => 2
@@ -82,7 +82,7 @@ def section34Dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
 def section34Cell {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
     (cV : Vx → Set M) (cT : Tt → Set M) (cE : Ed → Set M) (cF : Fc → Set M)
     (cP : Pa → Set M) (cA : Ar → Set M) (cG : Eg → Set M) (cM : Mk → Set M) :
-    Section34Label Vx Tt Ed Fc Pa Ar Eg Mk → Set M
+    Label Vx Tt Ed Fc Pa Ar Eg Mk → Set M
   | .vertexBall v => cV v
   | .tetraBall t => cT t
   | .splitDisk e => cE e
@@ -96,7 +96,7 @@ def section34Face {Λ : Type*} {M : Type*} (c : Λ → Set M) (l : Λ) : Set Λ 
   {m | c m ⊆ c l}
 
 theorem section34Dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
-    {l : Section34Label Vx Tt Ed Fc Pa Ar Eg Mk} (hl : section34Dim l = 3) :
+    {l : Label Vx Tt Ed Fc Pa Ar Eg Mk} (hl : section34Dim l = 3) :
     (∃ v, l = .vertexBall v) ∨ ∃ t, l = .tetraBall t := by
   cases l with
   | vertexBall v => exact Or.inl ⟨v, rfl⟩
@@ -352,61 +352,61 @@ def simplexRim (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X 
 def graphSkeletonSpace (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) : Set X :=
   ⋃ t ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2}, simplexBody 𝒦 t
 
-def Section34CarrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X :=
+def CarrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X :=
   ⋃ w ∈ (t : Set Ea), ⋃ s ∈ {s : Finset Ea | s ∈ 𝒦.complex.faces ∧ w ∈ s}, simplexBody 𝒦 s
 
-def Section34Incident (s t : Finset Ea) : Prop := (s : Set Ea) ⊆ convexHull ℝ (t : Set Ea)
+def Incident (s t : Finset Ea) : Prop := (s : Set Ea) ⊆ convexHull ℝ (t : Set Ea)
 
-abbrev Section34SimplexIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (k : ℕ) :=
+abbrev SimplexIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (k : ℕ) :=
   {t : Finset Ea // t ∈ 𝒦.complex.faces ∧ t.card = k}
 
-abbrev Section34GraphIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (Γ : Set X) (k : ℕ) :=
+abbrev GraphIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (Γ : Set X) (k : ℕ) :=
   {t : Finset Ea // t ∈ 𝒦.complex.faces ∧ t.card = k ∧ simplexBody 𝒦 t ⊆ Γ}
 
-abbrev Section34VertexIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  Section34GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 1
+abbrev VertexIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 1
 
-abbrev Section34EdgeIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  Section34GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 2
+abbrev EdgeIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 2
 
-abbrev Section34PatchIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : Section34SimplexIndex 𝒦 4 × Section34VertexIndex 𝒦 𝒦' //
-    Section34Incident p.2.1 p.1.1}
+abbrev PatchIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  {p : SimplexIndex 𝒦 4 × VertexIndex 𝒦 𝒦' //
+    Incident p.2.1 p.1.1}
 
-abbrev Section34ArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : Section34SimplexIndex 𝒦 3 × Section34VertexIndex 𝒦 𝒦' //
-    Section34Incident p.2.1 p.1.1}
+abbrev ArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  {p : SimplexIndex 𝒦 3 × VertexIndex 𝒦 𝒦' //
+    Incident p.2.1 p.1.1}
 
-abbrev Section34EdgeArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : Section34SimplexIndex 𝒦 4 × Section34EdgeIndex 𝒦 𝒦' //
-    Section34Incident p.2.1 p.1.1}
+abbrev EdgeArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  {p : SimplexIndex 𝒦 4 × EdgeIndex 𝒦 𝒦' //
+    Incident p.2.1 p.1.1}
 
-abbrev Section34MarkIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : Section34SimplexIndex 𝒦 3 × Section34EdgeIndex 𝒦 𝒦' //
-    Section34Incident p.2.1 p.1.1}
+abbrev MarkIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  {p : SimplexIndex 𝒦 3 × EdgeIndex 𝒦 𝒦' //
+    Incident p.2.1 p.1.1}
 
-abbrev Section34CutLabelOf (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  Section34Label (Section34VertexIndex 𝒦 𝒦') (Section34SimplexIndex 𝒦 4)
-    (Section34EdgeIndex 𝒦 𝒦') (Section34SimplexIndex 𝒦 3) (Section34PatchIndex 𝒦 𝒦')
-    (Section34ArcIndex 𝒦 𝒦') (Section34EdgeArcIndex 𝒦 𝒦') (Section34MarkIndex 𝒦 𝒦')
+abbrev CutLabelOf (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
+  Label (VertexIndex 𝒦 𝒦') (SimplexIndex 𝒦 4)
+    (EdgeIndex 𝒦 𝒦') (SimplexIndex 𝒦 3) (PatchIndex 𝒦 𝒦')
+    (ArcIndex 𝒦 𝒦') (EdgeArcIndex 𝒦 𝒦') (MarkIndex 𝒦 𝒦')
 
-def Section34CutStep {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
-    Section34CutLabelOf 𝒦 𝒦' → Section34CutLabelOf 𝒦 𝒦' → Prop
+def CutStep {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
+    CutLabelOf 𝒦 𝒦' → CutLabelOf 𝒦 𝒦' → Prop
   | .splitDisk e, .vertexBall w => w.1 ⊆ e.1
   | .patch x, .vertexBall w => x.1.2 = w
-  | .faceDisk s, .tetraBall t => Section34Incident s.1 t.1
+  | .faceDisk s, .tetraBall t => Incident s.1 t.1
   | .patch x, .tetraBall t => x.1.1 = t
   | .edgeArc i, .splitDisk e => i.1.2 = e
   | .faceArc a, .faceDisk s => a.1.1 = s
-  | .faceArc a, .patch x => a.1.2 = x.1.2 ∧ Section34Incident a.1.1.1 x.1.1.1
+  | .faceArc a, .patch x => a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1
   | .edgeArc i, .patch x => i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1
   | .markedPoint p, .faceArc a => p.1.1 = a.1.1 ∧ a.1.2.1 ⊆ p.1.2.1
-  | .markedPoint p, .edgeArc i => p.1.2 = i.1.2 ∧ Section34Incident p.1.1.1 i.1.1.1
+  | .markedPoint p, .edgeArc i => p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1
   | _, _ => False
 
-def Section34CutLe {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
-    Section34CutLabelOf 𝒦 𝒦' → Section34CutLabelOf 𝒦 𝒦' → Prop :=
-  Relation.ReflTransGen Section34CutStep
+def CutLe {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
+    CutLabelOf 𝒦 𝒦' → CutLabelOf 𝒦 𝒦' → Prop :=
+  Relation.ReflTransGen CutStep
 
 end Triangulation
 
@@ -417,8 +417,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 
 def section34LabelSimplex {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea) :
-    Section34CutLabelOf 𝒦 𝒦' → Finset Ea
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) :
+    CutLabelOf 𝒦 𝒦' → Finset Ea
   | .vertexBall w => cr w
   | .tetraBall t => t.1
   | .splitDisk e => e.1
@@ -428,13 +428,13 @@ def section34LabelSimplex {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea
   | .edgeArc i => i.1.1.1
   | .markedPoint p => p.1.1.1
 
-def Section34CarrierControl (U : Set M₁) (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+def CarrierControl (U : Set M₁) (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
     (η : M₁ → ℝ) (H : Finset Ea → Set M₂) : Prop :=
-  (∀ t ∈ 𝒦.complex.faces, h '' Section34CarrierSupport 𝒦 t ⊆ interior (H t)) ∧
+  (∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t)) ∧
   (∀ t ∈ 𝒦.complex.faces, H t ⊆ h '' U) ∧
   (∀ y ∈ h '' U, ∃ V ∈ 𝓝[h '' U] y,
     {t | t ∈ 𝒦.complex.faces ∧ (H t ∩ V).Nonempty}.Finite) ∧
-  (∀ t ∈ 𝒦.complex.faces, ∀ x ∈ Section34CarrierSupport 𝒦 t, ∀ y ∈ H t, ∀ z ∈ H t,
+  (∀ t ∈ 𝒦.complex.faces, ∀ x ∈ CarrierSupport 𝒦 t, ∀ y ∈ H t, ∀ z ∈ H t,
     dist y z < η x) ∧
   (∀ t ∈ 𝒦.complex.faces, IsPLCellOn 3 (H t) (frontier (H t))) ∧
   ∀ t ∈ 𝒦.complex.faces, ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, H t ⊆ c.source
@@ -442,18 +442,18 @@ def Section34CarrierControl (U : Set M₁) (𝒦 : LocallyFinitePLPieceIn Ea 3 M
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_chart_iUnion_carrier_subset_source {U : Set M₁}
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M₁ → M₂} {η : M₁ → ℝ}
-    {H : Finset Ea → Set M₂} (hH : Section34CarrierControl U 𝒦 h η H)
-    (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (hQtri : ∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident w.1 s.1 → Q w ⊆ H s.1) (s : Section34SimplexIndex 𝒦 3) :
+    {H : Finset Ea → Set M₂} (hH : CarrierControl U 𝒦 h η H)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (hQtri : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident w.1 s.1 → Q w ⊆ H s.1) (s : SimplexIndex 𝒦 3) :
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ⊆ c.source := by
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆ c.source := by
   obtain ⟨-, -, -, -, -, hchart⟩ := hH
   obtain ⟨c, hc, hcs⟩ := hchart s.1 s.2.1
   exact ⟨c, hc, iUnion₂_subset fun w hw => (hQtri w s hw).trans hcs⟩
 
-def Section34CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁) : Prop :=
+def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁) : Prop :=
   IsCombinatorialManifold 3 𝒦.complex ∧
   IsSubdivision 𝒦'.complex 𝒦.complex ∧
   𝒦'.map = 𝒦.map ∧
@@ -463,50 +463,50 @@ def Section34CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M
   (∀ l m, src m ⊆ src l → m = l ∨ section34Dim m < section34Dim l) ∧
   (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
   (⋃ l, src l) = U ∧
-  (∀ a : Section34ArcIndex 𝒦 𝒦',
+  (∀ a : ArcIndex 𝒦 𝒦',
     src (.faceArc a) = src (.vertexBall a.1.2) ∩ src (.faceDisk a.1.1)) ∧
-  (∀ p : Section34MarkIndex 𝒦 𝒦',
+  (∀ p : MarkIndex 𝒦 𝒦',
     src (.markedPoint p) = src (.splitDisk p.1.2) ∩ src (.faceDisk p.1.1)) ∧
-  (∀ x : Section34PatchIndex 𝒦 𝒦',
+  (∀ x : PatchIndex 𝒦 𝒦',
     src (.patch x) = src (.tetraBall x.1.1) ∩ src (.vertexBall x.1.2)) ∧
-  (∀ i : Section34EdgeArcIndex 𝒦 𝒦',
+  (∀ i : EdgeArcIndex 𝒦 𝒦',
     src (.edgeArc i) = src (.tetraBall i.1.1) ∩ src (.splitDisk i.1.2)) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 s.1 → src (.faceDisk s) ∩ src (.vertexBall w) = ∅) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦'),
-    ¬ Section34Incident e.1 s.1 → src (.faceDisk s) ∩ src (.splitDisk e) = ∅) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦'),
-    ¬ Section34Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → src (.faceDisk s) ∩ src (.vertexBall w) = ∅) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 s.1 → src (.faceDisk s) ∩ src (.splitDisk e) = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
   (∀ l, ∃ m, section34Dim m = 3 ∧ src l ⊆ src m) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
-  (∀ t : Section34SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ Section34CarrierSupport 𝒦 t.1) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
-  (∀ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  (∀ s : SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
+  (∀ t : SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ CarrierSupport 𝒦 t.1) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
+  (∀ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
     (src (.vertexBall w) ∩ src (.splitDisk e)).Nonempty → w.1 ⊆ e.1) ∧
-  (∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦', w ≠ w' ∧
+  (∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
     (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall w) ∩ src (.vertexBall w')) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-    Section34Incident s.1 t.1 → src (.faceDisk s) ⊆ src (.tetraBall t)) ∧
-  ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-    Section34Incident s.1 t.1
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    Incident s.1 t.1 → src (.faceDisk s) ⊆ src (.tetraBall t)) ∧
+  ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+    Incident s.1 t.1
 
 omit [FiniteDimensional ℝ Ea] in
 theorem finite_splitDisk_of_section34CutFrame {U : Set M₁}
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (D : Section34EdgeIndex 𝒦 𝒦' → Section34VertexIndex 𝒦 𝒦')
-    (hD : ∀ e, src (Section34Label.splitDisk e) ⊆ src (Section34Label.vertexBall (D e)))
-    (w : Section34VertexIndex 𝒦 𝒦') : {e | D e = w}.Finite := by
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (D : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦')
+    (hD : ∀ e, src (Label.splitDisk e) ⊆ src (Label.vertexBall (D e)))
+    (w : VertexIndex 𝒦 𝒦') : {e | D e = w}.Finite := by
   obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -⟩ := id hframe
   have hsub : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
-  have hface := finite_face_of_locallyFinite U src (Section34Label.vertexBall w)
+  have hface := finite_face_of_locallyFinite U src (Label.vertexBall w)
     (fun l => (hcell l).nonempty) (hcell _).isCompact hsub hLF
   refine Set.Finite.of_finite_image (f := fun e =>
-    (Section34Label.splitDisk e : Section34CutLabelOf 𝒦 𝒦')) (hface.subset ?_) ?_
+    (Label.splitDisk e : CutLabelOf 𝒦 𝒦')) (hface.subset ?_) ?_
   · rintro _ ⟨e, he, rfl⟩
     have hsube := hD e
     rw [show D e = w from he] at hsube
@@ -517,14 +517,14 @@ theorem finite_splitDisk_of_section34CutFrame {U : Set M₁}
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem locallyFinite_support_of_section34CutFrame {U : Set M₁}
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {h : M₁ → M₂}
-    {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-    (Sp : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hends : ∀ e, src (Section34Label.splitDisk e) =
-      src (Section34Label.vertexBall (ends e).1) ∩ src (Section34Label.vertexBall (ends e).2))
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {h : M₁ → M₂}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    (Sp : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (hends : ∀ e, src (Label.splitDisk e) =
+      src (Label.vertexBall (ends e).1) ∩ src (Label.vertexBall (ends e).2))
     (hSpQ : ∀ e, Sp e ⊆ Q (ends e).1)
     (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w}) :
     LocallyFinite fun e => {y : h '' U | (y : M₂) ∈ Sp e} :=
@@ -533,208 +533,208 @@ theorem locallyFinite_support_of_section34CutFrame {U : Set M₁}
       (fun e => by rw [hends e]; exact inter_subset_left)) hQlfU
 
 def section34CutNeighborhood {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (src : Section34CutLabelOf 𝒦 𝒦' → Set M₁) : Set M₁ :=
-  ⋃ w : Section34VertexIndex 𝒦 𝒦', src (.vertexBall w)
+    (src : CutLabelOf 𝒦 𝒦' → Set M₁) : Set M₁ :=
+  ⋃ w : VertexIndex 𝒦 𝒦', src (.vertexBall w)
 
 def section34FaceTorus {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (V : Section34VertexIndex 𝒦 𝒦' → Set M₂) (s : Section34SimplexIndex 𝒦 3) : Set M₂ :=
-  ⋃ (a : Section34ArcIndex 𝒦 𝒦') (_ : a.1.1 = s), V a.1.2
+    (V : VertexIndex 𝒦 𝒦' → Set M₂) (s : SimplexIndex 𝒦 3) : Set M₂ :=
+  ⋃ (a : ArcIndex 𝒦 𝒦') (_ : a.1.1 = s), V a.1.2
 
-def Section34GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Finset Ea → Set M₂)
+def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Finset Ea → Set M₂)
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (src : Section34CutLabelOf 𝒦 𝒦' → Set M₁)
-    (cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂) : Prop :=
+    (src : CutLabelOf 𝒦 𝒦' → Set M₁)
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂) : Prop :=
   IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
     (graphSkeletonSpace 𝒦) U ∧
   section34CutNeighborhood src ⊆ W ∧
   IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src) ∧
   f₁ '' section34CutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) ∧
   (∀ x ∈ section34CutNeighborhood src, dist (f₁ x) (h x) < ψ x) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦',
+  (∀ w : VertexIndex 𝒦 𝒦',
     h '' simplexBody 𝒦' w.1 ⊆ interior (f₁ '' src (.vertexBall w))) ∧
-  (∀ (e : Section34EdgeIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
+  (∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
     (f₁ '' src (.splitDisk e) ∩ h '' simplexBody 𝒦 s.1).Nonempty →
-      Section34Incident e.1 s.1) ∧
-  (∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
+      Incident e.1 s.1) ∧
+  (∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
     (f₁ '' src (.vertexBall w) ∩ h '' simplexBody 𝒦 s.1).Nonempty →
-      Section34Incident w.1 s.1) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
+      Incident w.1 s.1) ∧
+  (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
     interior (section34FaceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
+  (∀ s : SimplexIndex 𝒦 3, CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
     (section34FaceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦', cr w ∈ 𝒦.complex.faces) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦',
-    src (.vertexBall w) ⊆ Section34CarrierSupport 𝒦 (cr w)) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', cr w ∈ 𝒦.complex.faces) ∧
+  (∀ w : VertexIndex 𝒦 𝒦',
+    src (.vertexBall w) ⊆ CarrierSupport 𝒦 (cr w)) ∧
   (∀ σ : Finset Ea, {w | cr w = σ}.Finite) ∧
-  ∀ w : Section34VertexIndex 𝒦 𝒦',
+  ∀ w : VertexIndex 𝒦 𝒦',
     h '' src (.vertexBall w) ∪ f₁ '' src (.vertexBall w) ⊆ H (cr w)
 
 def section34TetraObstacle {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fbl : Section34SimplexIndex 𝒦 3 → Set M₂) (t : Section34SimplexIndex 𝒦 4) : Set M₂ :=
-  (⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtV x.1.2) ∪
-    ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), fbl s
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fbl : SimplexIndex 𝒦 3 → Set M₂) (t : SimplexIndex 𝒦 4) : Set M₂ :=
+  (⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtV x.1.2) ∪
+    ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), fbl s
 
-def Section34Exterior {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
-    (H : Finset Ea → Set M₂) (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fbl : Section34SimplexIndex 𝒦 3 → Set M₂) : Prop :=
-  (∀ t : Section34SimplexIndex 𝒦 4,
+def Exterior {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fbl : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  (∀ t : SimplexIndex 𝒦 4,
     section34TetraObstacle tgtV fbl t ⊆ interior (H t.1)) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦', h '' simplexBody 𝒦' w.1 ⊆ interior (tgtV w)) ∧
-  ∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 t.1 → ∀ y ∈ h '' simplexBody 𝒦' w.1, y ∈ H t.1 →
+  (∀ w : VertexIndex 𝒦 𝒦', h '' simplexBody 𝒦' w.1 ⊆ interior (tgtV w)) ∧
+  ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → ∀ y ∈ h '' simplexBody 𝒦' w.1, y ∈ H t.1 →
       y ∉ section34TetraObstacle tgtV fbl t ∧
         (connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y ∩
           frontier (H t.1)).Nonempty
 
-def Section34Trace {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) : Prop :=
-  ∃ (r : Section34SimplexIndex 𝒦 3 → ℕ)
-    (J : Section34SimplexIndex 𝒦 3 → ℕ → Set M₂),
+def Trace {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  ∃ (r : SimplexIndex 𝒦 3 → ℕ)
+    (J : SimplexIndex 𝒦 3 → ℕ → Set M₂),
     (∀ s, 0 < r s) ∧
     (∀ s, ∀ i < r s, IsPolyhedralSphere (n := 3) 1 (J s i)) ∧
     (∀ s, ∀ i < r s, ∀ j < r s, i ≠ j → Disjoint (J s i) (J s j)) ∧
-    (∀ s, fblBd s ∩ frontier (⋃ w : Section34VertexIndex 𝒦 𝒦', tgtV w) =
+    (∀ s, fblBd s ∩ frontier (⋃ w : VertexIndex 𝒦 𝒦', tgtV w) =
       ⋃ i < r s, J s i) ∧
     (∀ s, fblBd s ∩ frontier (section34FaceTorus tgtV s) = ⋃ i < r s, J s i) ∧
-    ∀ s, ∀ i < r s, ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+    ∀ s, ∀ i < r s, ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       ∃ p, J s i ∩ tgtEBd e = {p}
 
-def Section34NormalPlus (U : Set M₁) (h : M₁ → M₂) (η : M₁ → ℝ)
+def NormalPlus (U : Set M₁) (h : M₁ → M₂) (η : M₁ → ℝ)
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁) (H : Finset Ea → Set M₂)
-    (cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂)
-    (tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) : Prop :=
-  Section34CutFrame U 𝒦 𝒦' src srcBd ∧
-  Section34CarrierControl U 𝒦 h η H ∧
-  Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁ ∧
-  Section34Exterior 𝒦 𝒦' h H tgtV fbl ∧
-  Section34Trace 𝒦 𝒦' tgtV tgtEBd fblBd ∧
+    (src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁) (H : Finset Ea → Set M₂)
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂)
+    (tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  CutFrame U 𝒦 𝒦' src srcBd ∧
+  CarrierControl U 𝒦 h η H ∧
+  GraphFrame U U h η H 𝒦 𝒦' src cr f₁ ∧
+  Exterior 𝒦 𝒦' h H tgtV fbl ∧
+  Trace 𝒦 𝒦' tgtV tgtEBd fblBd ∧
   (∀ w, tgtV w = f₁ '' src (.vertexBall w)) ∧
   (∀ e, tgtE e = f₁ '' src (.splitDisk e)) ∧
   (∀ w, IsPLCellOn 3 (tgtV w) (tgtVBd w)) ∧
   (∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e)) ∧
-  (∀ (e : Section34EdgeIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦'),
+  (∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
     src (.splitDisk e) ⊆ src (.vertexBall w) → tgtE e ⊆ tgtVBd w) ∧
   (∀ w w', w ≠ w' → tgtV w ∩ tgtV w' ⊆ ⋃ e, tgtE e) ∧
-  (∀ t : Section34SimplexIndex 𝒦 4, h '' src (.tetraBall t) ⊆ H t.1) ∧
+  (∀ t : SimplexIndex 𝒦 4, h '' src (.tetraBall t) ⊆ H t.1) ∧
   (∀ s, IsPLCellOn 3 (fbl s) (fblBd s)) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 s.1 → fbl s ∩ tgtV w = ∅) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → fbl s ∩ tgtV w = ∅) ∧
   (∀ s s', s ≠ s' → fbl s ∩ fbl s' ⊆ interior (⋃ w, tgtV w)) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦') (Dj Jd : Set M₂),
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦') (Dj Jd : Set M₂),
     IsPLCellOn 2 Dj Jd → Dj ⊆ tgtVBd w → Jd ⊆ fblBd s → Dj ∩ fblBd s = Jd →
-    (∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint Dj (tgtE e)) →
-    (∀ s' : Section34SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s')) → False) ∧
-  ∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (e : Section34EdgeIndex 𝒦 𝒦') (B B' Bb Dj Jd : Set M₂),
+    (∀ e : EdgeIndex 𝒦 𝒦', Disjoint Dj (tgtE e)) →
+    (∀ s' : SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s')) → False) ∧
+  ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') (B B' Bb Dj Jd : Set M₂),
     IsPLCellOn 1 B Bb → B ⊆ fblBd s → B ⊆ tgtVBd w → Bb ⊆ tgtEBd e →
-    B ∩ (⋃ e' : Section34EdgeIndex 𝒦 𝒦', tgtE e') = Bb →
+    B ∩ (⋃ e' : EdgeIndex 𝒦 𝒦', tgtE e') = Bb →
     IsPLCellOn 1 B' Bb → B' ⊆ tgtEBd e → B ∩ B' = Bb →
     IsPLCellOn 2 Dj Jd → Dj ⊆ tgtVBd w ∩ frontier (⋃ w, tgtV w) → Jd = B ∪ B' →
-    (∀ s' : Section34SimplexIndex 𝒦 3, Disjoint (Dj \ Jd) (fblBd s')) → False
+    (∀ s' : SimplexIndex 𝒦 3, Disjoint (Dj \ Jd) (fblBd s')) → False
 
-def Section34FaceDiskFamily {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂)
-    (tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂)
-    (tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂)
-    (tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂) : Prop :=
+def FaceDiskFamily {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂)
+    (tgtP : MarkIndex 𝒦 𝒦' → Set M₂) : Prop :=
   (∀ s, IsPLCellOn 2 (tgtD s) (tgtDBd s)) ∧
   (∀ s, tgtD s ⊆ fblBd s) ∧
-  (∀ s, tgtD s ∩ (⋃ w : Section34VertexIndex 𝒦 𝒦', tgtV w) = tgtDBd s) ∧
-  (∀ s, tgtDBd s ⊆ frontier (⋃ w : Section34VertexIndex 𝒦 𝒦', tgtV w)) ∧
+  (∀ s, tgtD s ∩ (⋃ w : VertexIndex 𝒦 𝒦', tgtV w) = tgtDBd s) ∧
+  (∀ s, tgtDBd s ⊆ frontier (⋃ w : VertexIndex 𝒦 𝒦', tgtV w)) ∧
   (∀ s s', s ≠ s' → Disjoint (tgtD s) (tgtD s')) ∧
   (∀ a, IsPLCellOn 1 (tgtA a) (tgtABd a)) ∧
-  (∀ a : Section34ArcIndex 𝒦 𝒦', tgtDBd a.1.1 ∩ tgtV a.1.2 = tgtA a) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 s.1 → tgtD s ∩ tgtV w = ∅) ∧
+  (∀ a : ArcIndex 𝒦 𝒦', tgtDBd a.1.1 ∩ tgtV a.1.2 = tgtA a) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → tgtD s ∩ tgtV w = ∅) ∧
   (∀ p, IsPLCellOn 0 (tgtP p) ∅) ∧
-  (∀ p : Section34MarkIndex 𝒦 𝒦', tgtDBd p.1.1 ∩ tgtEBd p.1.2 = tgtP p) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦'),
-    ¬ Section34Incident e.1 s.1 → tgtDBd s ∩ tgtEBd e = ∅) ∧
-  ∀ a : Section34ArcIndex 𝒦 𝒦', tgtABd a = tgtA a ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtE e
+  (∀ p : MarkIndex 𝒦 𝒦', tgtDBd p.1.1 ∩ tgtEBd p.1.2 = tgtP p) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 s.1 → tgtDBd s ∩ tgtEBd e = ∅) ∧
+  ∀ a : ArcIndex 𝒦 𝒦', tgtABd a = tgtA a ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtE e
 
-def Section34ResidualPlus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (H : Finset Ea → Set M₂) (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (tgtD : Section34SimplexIndex 𝒦 3 → Set M₂)
-    (tgtA : Section34ArcIndex 𝒦 𝒦' → Set M₂)
-    (tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂)
-    (tgtR tgtRBd : Section34SimplexIndex 𝒦 4 → Set M₂)
-    (tgtX tgtXBd : Section34PatchIndex 𝒦 𝒦' → Set M₂)
-    (tgtI tgtIBd : Section34EdgeArcIndex 𝒦 𝒦' → Set M₂) : Prop :=
+def ResidualPlus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (tgtD : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtA : ArcIndex 𝒦 𝒦' → Set M₂)
+    (tgtP : MarkIndex 𝒦 𝒦' → Set M₂)
+    (tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂)
+    (tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂)
+    (tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂) : Prop :=
   (∀ t, IsPLCellOn 3 (tgtR t) (tgtRBd t)) ∧
   (∀ x, IsPLCellOn 2 (tgtX x) (tgtXBd x)) ∧
   (∀ i, IsPLCellOn 1 (tgtI i) (tgtIBd i)) ∧
-  (∀ x : Section34PatchIndex 𝒦 𝒦', tgtR x.1.1 ∩ tgtV x.1.2 = tgtX x) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 t.1 → tgtR t ∩ tgtV w = ∅) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-    Section34Incident s.1 t.1 → tgtR t ∩ tgtD s = tgtD s) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-    ¬ Section34Incident s.1 t.1 → tgtR t ∩ tgtD s = ∅) ∧
+  (∀ x : PatchIndex 𝒦 𝒦', tgtR x.1.1 ∩ tgtV x.1.2 = tgtX x) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → tgtR t ∩ tgtV w = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    Incident s.1 t.1 → tgtR t ∩ tgtD s = tgtD s) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    ¬ Incident s.1 t.1 → tgtR t ∩ tgtD s = ∅) ∧
   (∀ t t', t ≠ t' → tgtR t ∩ tgtR t' ⊆ ⋃ s, tgtD s) ∧
-  (∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtR i.1.1 ∩ tgtE i.1.2 = tgtI i) ∧
-  (∀ (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦'),
-    ¬ Section34Incident e.1 t.1 → tgtR t ∩ tgtE e = ∅) ∧
-  (∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtEBd i.1.2) ∧
-  (∀ t : Section34SimplexIndex 𝒦 4, tgtRBd t =
-    (⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s) ∪
-      ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtX x) ∧
-  (∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtIBd i =
-    ⋃ (p : Section34MarkIndex 𝒦 𝒦')
-      (_ : p.1.2 = i.1.2 ∧ Section34Incident p.1.1.1 i.1.1.1), tgtP p) ∧
-  (∀ x : Section34PatchIndex 𝒦 𝒦', tgtXBd x =
-    (⋃ (a : Section34ArcIndex 𝒦 𝒦')
-      (_ : a.1.2 = x.1.2 ∧ Section34Incident a.1.1.1 x.1.1.1), tgtA a) ∪
-    ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦')
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtR i.1.1 ∩ tgtE i.1.2 = tgtI i) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 t.1 → tgtR t ∩ tgtE e = ∅) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtEBd i.1.2) ∧
+  (∀ t : SimplexIndex 𝒦 4, tgtRBd t =
+    (⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s) ∪
+      ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtX x) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtIBd i =
+    ⋃ (p : MarkIndex 𝒦 𝒦')
+      (_ : p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1), tgtP p) ∧
+  (∀ x : PatchIndex 𝒦 𝒦', tgtXBd x =
+    (⋃ (a : ArcIndex 𝒦 𝒦')
+      (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1), tgtA a) ∪
+    ⋃ (i : EdgeArcIndex 𝒦 𝒦')
       (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1), tgtI i) ∧
-  (∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (p : Section34MarkIndex 𝒦 𝒦'),
+  (∀ (i : EdgeArcIndex 𝒦 𝒦') (p : MarkIndex 𝒦 𝒦'),
     p.1.2 = i.1.2 → tgtP p ⊆ tgtI i → tgtP p ⊆ tgtIBd i) ∧
-  (∀ t : Section34SimplexIndex 𝒦 4, tgtR t ⊆ H t.1) ∧
-  (∀ w : Section34VertexIndex 𝒦 𝒦', frontier (tgtV w) ⊆
-    (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-      ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x) ∧
-  ∀ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e ⊆
-    ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i
+  (∀ t : SimplexIndex 𝒦 4, tgtR t ⊆ H t.1) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', frontier (tgtV w) ⊆
+    (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+      ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x) ∧
+  ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e ⊆
+    ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i
 
-def Section34OuterTorus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
-    (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)))
-    (Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
-  (∀ s : Section34SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
-    (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ⊆
+def OuterTorus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)))
+    (Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
+  (∀ s : SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
+    (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
       (ct s).source) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
-    ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, IsTopologicalSolidTorus (Sd s) ∧
+  (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
+    ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ∧
+  (∀ s : SimplexIndex 𝒦 3, IsTopologicalSolidTorus (Sd s) ∧
     IsSpine (Sd s) (ct s '' (h '' simplexRim 𝒦 s.1))) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3,
-    ct s '' (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ⊆
+  (∀ s : SimplexIndex 𝒦 3,
+    ct s '' (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
       interior (Sd s)) ∧
-  ∀ (s : Section34SimplexIndex 𝒦 3) (D B : Set M₂), IsPLCellOn 2 D B →
+  ∀ (s : SimplexIndex 𝒦 3) (D B : Set M₂), IsPLCellOn 2 D B →
     B = h '' simplexRim 𝒦 s.1 →
-    ¬ D ⊆ ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w
+    ¬ D ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w
 
 def section34CellThickening {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (h : M₁ → M₂) (Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-    (ε : Section34VertexIndex 𝒦 𝒦' → ℝ) (w : Section34VertexIndex 𝒦 𝒦') : Set M₂ :=
+    (h : M₁ → M₂) (Cp : VertexIndex 𝒦 𝒦' → Set M₁)
+    (ε : VertexIndex 𝒦 𝒦' → ℝ) (w : VertexIndex 𝒦 𝒦') : Set M₂ :=
   ⋃ x ∈ Cp w, Metric.ball (h x) (ε w)
 
-def Section34VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (h : M₁ → M₂) (src : Section34CutLabelOf 𝒦 𝒦' → Set M₁)
-    (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
-    (Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁)
-    (ε : Section34VertexIndex 𝒦 𝒦' → ℝ) : Prop :=
+def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (h : M₁ → M₂) (src : CutLabelOf 𝒦 𝒦' → Set M₁)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁)
+    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+    (ε : VertexIndex 𝒦 𝒦' → ℝ) : Prop :=
   (∀ w, 0 < ε w) ∧
   (∀ w, IsPLCellOn 3 (Cc w) (CcBd w)) ∧
   (∀ w, src (.vertexBall w) ⊆ Cc w ∧ Cp w ⊆ Cc w ∧ Cc w ⊆ U) ∧
@@ -803,7 +803,7 @@ def Section34VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPiece
     (∀ z ∈ Cp w, dist (h z) (F z) < ε w) → h '' Kcore w ⊆ interior (F '' Cp w)) ∧
   (∀ e w, ∀ x ∈ Sn e, ∀ y ∈ Kcore w, ε (ends e).1 + ε w < dist (h x) (h y)) ∧
   (∀ w w', w ≠ w' → ∀ x ∈ Cp w', ∀ y ∈ simplexBody 𝒦' w.1, ε w' < dist (h x) (h y)) ∧
-  (∀ w w', w ≠ w' → (¬ ∃ e : Section34EdgeIndex 𝒦 𝒦',
+  (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
       (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
     Disjoint (Cp w) (Cp w')) ∧
   ∀ e d, e ≠ d →
@@ -812,15 +812,15 @@ def Section34VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPiece
       (section34CellThickening h Cp ε (ends d).1 ∩
         section34CellThickening h Cp ε (ends d).2)
 
-def Section34PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (h : M₁ → M₂) (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
-    (Cp CpBd Cc : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁)
-    (Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-    (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)
-    (G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) : Prop :=
+def PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (h : M₁ → M₂) (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc : VertexIndex 𝒦 𝒦' → Set M₁)
+    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+    (Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+    (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)
+    (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) : Prop :=
   (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) ∧
   (∀ w, G w '' Cc w ⊆ Q w) ∧
   (∀ e, G (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧ G (ends e).1 '' Sn e ⊆ Q (ends e).2) ∧
@@ -863,25 +863,25 @@ def Section34PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPiec
 section Margins
 
 variable {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M₁ → M₂}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁} {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34FaceTorus_subset_outerTorus (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
-    (D : Section34VertexIndex 𝒦 𝒦' → Set M₂) (hD : ∀ w, D w ⊆ Q w)
-    (s : Section34SimplexIndex 𝒦 3) :
+theorem section34FaceTorus_subset_outerTorus (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (D : VertexIndex 𝒦 𝒦' → Set M₂) (hD : ∀ w, D w ⊆ Q w)
+    (s : SimplexIndex 𝒦 3) :
     section34FaceTorus D s ⊆ (ct s).source ∧
       ct s '' section34FaceTorus D s ⊆ interior (Sd s) := by
   obtain ⟨hsrc, -, -, hbuf, -⟩ := htor
   have hsub : section34FaceTorus D s ⊆
-      ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w := by
+      ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w := by
     simp only [section34FaceTorus]
     refine iUnion₂_subset fun a ha => ?_
     subst ha
@@ -901,7 +901,7 @@ theorem mem_nhdsSet_iUnion_image_of_section34Core
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34MarkerConditions
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
     (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) :
@@ -932,7 +932,7 @@ theorem section34MarkerConditions
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34OverlapConditions
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGdist : ∀ w, ∀ z ∈ Cp w, dist (h z) (G w z) < ε w) :
     ∀ e d, e ≠ d →
@@ -948,7 +948,7 @@ theorem section34OverlapConditions
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34MarginConditions
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) :
     (∀ w, G w '' Cc w ⊆ Q w) ∧

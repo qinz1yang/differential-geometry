@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 
 noncomputable section
 
@@ -92,3 +93,27 @@ theorem poincareStandardSumClosed_iff_connectedSumClosed :
     poincareStandardSumClosed_of_connectedSumClosed⟩
 
 end DifferentialGeometry.Topology
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem isStandardConnectedSum_connectedSum_of_standardFactor
+    (M N : ConnectedClosedOrientedManifold.{u} 3)
+    (hM : isStandardFactor M) (hN : isStandardFactor N) :
+    isStandardConnectedSum (connectedSum M N).Carrier :=
+  isPoincareStandard_connectedSum_of_standardFactor M N hM hN
+
+end DifferentialGeometry.Topology
+
+end
+
+end

@@ -689,8 +689,8 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))) := by
-    rw [riemannCoeff_eq_pairTrace_L11 (I := I) (M := M) g₀ g₁]
-    rw [riemannMixedCoeff_eq_pairTrace_L01 (I := I) (M := M) g₀ g₁]
+    rw [riemannCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁]
+    rw [riemannMixedCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁]
     rw [← smul_sub]
     congr 1
     rw [operatorFieldComposition_sub_left_cc (I := I) (M := M) g₀ 2 6 2]

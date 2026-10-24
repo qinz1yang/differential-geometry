@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
 import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem injective_seam_reparam_CPE2 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem injective_seam_reparam {M : ConnectedClosedOrientedManifold.{u} 3}
     (G : TorusPresentation (NoCuts.carrier M)) (k : Fin G.pairing.count) (e : Torus ≃ₜ Torus)
     (f : C(Torus, M.Carrier)) (hf : ∀ x, f x = G.seamTorus k (e x))
     (hk : ∀ t, Function.Injective (FundamentalGroup.map (G.seamTorus k) t)) (y : Torus) :
@@ -22,7 +23,7 @@ theorem injective_seam_reparam_CPE2 {M : ConnectedClosedOrientedManifold.{u} 3}
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
   exact (hk _).comp (fundamentalGroup_map_homeomorph_injective e y)
 
-theorem hglue_of_presentation_CPE2
+theorem hglue_of_presentation
     (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (G : TorusPresentation (NoCuts.carrier ((slices j).stage.toClosedOrientedManifold.component C)))
@@ -32,7 +33,7 @@ theorem hglue_of_presentation_CPE2
     (hports_of :
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
-          (extPortMap_CPE L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
+          (extPortMap L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
@@ -40,7 +41,7 @@ theorem hglue_of_presentation_CPE2
       ∀ i, (G.pieceBoundaryTori i).incompressible) :
     (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
-          (extPortMap_CPE L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
+          (extPortMap L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
@@ -51,7 +52,7 @@ theorem hglue_of_presentation_CPE2
             (L.decomposition j C).reconstruction s') y) := by
   intro hE hC s y
   obtain ⟨k, e, hk⟩ := hseam s
-  exact injective_seam_reparam_CPE2 G k e _ hk
+  exact injective_seam_reparam G k e _ hk
     (G.injective_seamTorus_of_ports G.externalCount_eq_zero (hports_of hE hC) k) y
 
 end DifferentialGeometry.RicciFlow.LongTime

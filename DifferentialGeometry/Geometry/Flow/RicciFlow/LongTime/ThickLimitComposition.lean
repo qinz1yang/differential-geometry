@@ -16,7 +16,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorphForward
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
@@ -192,7 +192,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_convergence_of_diagonal_CX6
+theorem exists_convergence_of_diagonal
     {X Y : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} [PreconnectedSpace L.M]
     (hc : MetricComplete L) (σ : ℕ → ℕ) (hσ : StrictMono σ)
@@ -239,7 +239,7 @@ theorem exists_convergence_of_diagonal_CX6
     have heq : Φ.map n L.basepoint = (X.obj (σ n)).basepoint := Φ.basepoint_map n
     rw [heq, ← hb (σ n)]
     exact (B (σ n)).left_inv ((happrox (σ n)).some.source_sub (hp (σ n)))
-  apply exists_canonical_convergence_of_approximations_CX6 σ A hbase hsrc
+  apply exists_canonical_convergence_of_approximations σ A hbase hsrc
   intro K hK p ε hε hε1
   let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional ThreeModel
   obtain ⟨T, hT, hKT, _⟩ := exists_compact_between hK isOpen_univ (subset_univ K)
@@ -254,11 +254,11 @@ theorem exists_convergence_of_diagonal_CX6
     have hden : Tendsto (fun n => (σ n : ℝ) + 2) atTop atTop :=
       tendsto_atTop_add_const_right _ 2 (tendsto_natCast_atTop_atTop.comp hσ.tendsto_atTop)
     simpa only [one_div, zero_mul, Function.comp_def] using (tendsto_inv_atTop_zero.comp hden).mul_const (max Cp 2)
-  filter_upwards [eventually_partial_approximation_CX6 Φ C hcan T hT (W : Set L.M) (Subset.refl _) p hδ hδ1,
+  filter_upwards [eventually_partial_approximation Φ C hcan T hT (W : Set L.M) (Subset.refl _) p hδ hδ1,
     himage T hT, hsmall.eventually (eventually_lt_nhds (half_pos hε)),
     eventually_ge_atTop p] with n hn hTn hβ hnorder
   let D₁ := hn.some
-  let D₂ := (inverse_approximation_CX6 (B (σ n)) (happrox (σ n)).some).monoOrder
+  let D₂ := (inverse_approximation (B (σ n)) (happrox (σ n)).some).monoOrder
     (hnorder.trans (hσ.id_le n))
   let V : Opens (X.obj (σ n)).M := ⟨B (σ n) '' (U (σ n) : Set (Y.obj (σ n)).M),
     (B (σ n)).toOpenPartialHomeomorph.isOpen_image_of_subset_source (U (σ n)).isOpen

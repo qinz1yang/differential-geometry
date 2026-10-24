@@ -62,7 +62,7 @@ theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
     tendsto_const_nhds.div_atTop (tendsto_id.const_mul_atTop (by norm_num))
   have hfactor : Tendsto (fun r : ℝ => ENNReal.ofReal (Real.exp (-C / (2 * r))))
       atTop (𝓝 1) := by
-    simpa only [Real.exp_zero, ENNReal.ofReal_one, Function.comp_def] using
+    simpa only [Real.exp_zero, _root_.ENNReal.ofReal_one, Function.comp_def] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp
         (Real.continuous_exp.continuousAt.tendsto.comp hratio)
   have hlim := ENNReal.Tendsto.mul_const

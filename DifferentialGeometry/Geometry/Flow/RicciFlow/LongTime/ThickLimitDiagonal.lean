@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,13 +21,13 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem model_complete_CX6 (M : FiniteVolumeHyperbolicModel.{u}) :
-    MetricComplete (modelPointed_S13 M) := M.complete.complete
+theorem model_complete (M : FiniteVolumeHyperbolicModel.{u}) :
+    MetricComplete (modelPointed M) := M.complete.complete
 
-theorem exists_actual_diagonal_CX6 (w : ℝ)
+theorem exists_diagonal (w : ℝ)
     (models : ℕ → FiniteVolumeHyperbolicModel.{u})
-    (hactual : ∀ j, IsActualWThickLimit_S13 F w (models j)) :
-    ∃ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w ∧
+    (hactual : ∀ j, IsWThickLimit F w (models j)) :
+    ∃ S : LatePointSequence F, IsWThickSequence S w ∧
       (∀ j : ℕ, (j : ℝ) < (S.slices j).time) ∧
       ∃ B : ∀ j, PartialDiffeomorph ThreeModel ThreeModel (models j).Carrier (S.pointedSeq.obj j).M ∞,
         ∃ U : ∀ j, Opens (models j).Carrier,
@@ -37,8 +38,8 @@ theorem exists_actual_diagonal_CX6 (w : ℝ)
           ∀ j, Nonempty (PartialDiffeomorphMetricApproximation (U j : Set (models j).Carrier)
             (1 / ((j : ℝ) + 2)) j (B j) (models j).metric (S.pointedSeq.obj j).metric) := by
   classical
-  have hrow : ∀ j, ∃ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w ∧
-      ∃ Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 (models j)) id,
+  have hrow : ∀ j, ∃ S : LatePointSequence F, IsWThickSequence S w ∧
+      ∃ Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed (models j)) id,
         ∃ C : MetricConvergenceData Φ,
           ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n := hactual
   choose rows hrows Φ C hcan using hrow
@@ -57,21 +58,21 @@ theorem exists_actual_diagonal_CX6 (w : ℝ)
     have hK : IsCompact (K j) := (models j).complete.closedEBall_isCompact _ _
     have heps : 0 < 1 / ((j : ℝ) + 2) := by positivity
     have heps1 : 1 / ((j : ℝ) + 2) < 1 := (div_lt_one (by positivity)).mpr (by linarith [Nat.cast_nonneg (α := ℝ) j])
-    have ha := eventually_partial_approximation_CX6 (Φ j) (C j) (hcan j) (K j) hK
+    have ha := eventually_partial_approximation (Φ j) (C j) (hcan j) (K j) hK
       (U j : Set (models j).Carrier) (Subset.refl _) j heps heps1
     have href : ∀ n, ((C j).domain n).referenceMetric = ((C j).domain n).limitMetric := by
       intro n
       rw [hcan j n]
       exact canonicalSourceData_referenceMetric_eq_limitMetric _ _
     have hcap := (Φ j).eventually_ball_subset_image_closed_ball (C j) href
-      (model_complete_CX6 (models j)) (modelPointed_S13 (models j)).basepoint
+      (model_complete (models j)) (modelPointed (models j)).basepoint
       (A := (j : ℝ) + 1) (R := 3 * ((j : ℝ) + 1)) (L := 2) (by norm_num)
       (by linarith [Nat.cast_nonneg (α := ℝ) j])
     have ht := (rows j).times_tendsto.eventually (eventually_gt_atTop (j : ℝ))
     have hall := ht.and (ha.and hcap)
     obtain ⟨n, htime, happrox, _, hcapture⟩ := hall.exists
     refine ⟨n, htime, happrox, ?_⟩
-    have hbase : (Φ j).map n (modelPointed_S13 (models j)).basepoint =
+    have hbase : (Φ j).map n (modelPointed (models j)).basepoint =
         ((rows j).pointedSeq.obj n).basepoint := (Φ j).basepoint_map n
     rw [hbase] at hcapture
     apply hcapture.trans (image_mono ?_)
@@ -81,7 +82,7 @@ theorem exists_actual_diagonal_CX6 (w : ℝ)
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
       (by linarith [Nat.cast_nonneg (α := ℝ) j]))
   choose n hn happrox hcapture using hchoose
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := fun j => (rows j).slices (n j)
       times_tendsto := tendsto_atTop_mono (fun j => (hn j).le) tendsto_natCast_atTop_atTop
       point := fun j => (rows j).point (n j) }

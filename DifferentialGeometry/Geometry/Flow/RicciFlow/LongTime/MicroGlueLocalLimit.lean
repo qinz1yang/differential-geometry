@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Measure.LocalNoncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -32,7 +34,7 @@ private theorem endpoint_scalar_eq' {P : OrientedThreeStage.{u}} {a s : ℝ}
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-theorem exists_pointed_convergence_at_scalar_escape_local_O3
+theorem exists_pointed_convergence_at_scalar_escape_of_local_volume_test
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
@@ -128,7 +130,7 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       Q hQpos Cgrad q hqQ hgradient
       (fun _ => Ctime) hfinal (fun i => (endpoint_scalar_eq' (A i) (x i)).le) hfailure
-  have hvolLoc := normalized_inner_ball_volume_local_O3
+  have hvolLoc := exists_normalized_inner_ball_volume_of_local
     (M := fun i => (G (ind i)).terminalRegularOpen) (fun i => (L (ind i)).metric)
     (fun i => x (ind i)) (fun i => Q (ind i))
     (fun i => hQ (ind i)) hκ (fun i => σ (ind i)) (hσlim.comp hind.tendsto_atTop)

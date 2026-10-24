@@ -34,7 +34,7 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   have hdiv : Integrable (divergenceG g X) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
       (divergence_g_contMDiff g X).continuous (HasCompactSupport.of_compactSpace _)
   have hzero {t : ℝ} (ht : 0 < t) :
       (∫ x, divergenceG g X x * (heatKernel g t x x - 1 / (4 * Real.pi * t)) ∂μ) = 0 := by
@@ -43,7 +43,7 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
         (continuous_const.prodMk (continuous_id.prodMk continuous_id))
         (fun _ => ⟨ht, mem_univ _⟩)
     have hprod : Integrable (fun x => divergenceG g X x * heatKernel g t x x) μ :=
-      Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
         ((divergence_g_contMDiff g X).continuous.mul hkernel)
         (HasCompactSupport.of_compactSpace _)
     simp_rw [mul_sub]

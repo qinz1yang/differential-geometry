@@ -12,7 +12,7 @@ section Abstract
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} [Finite ι]
 
-theorem exists_slab_separation_SG2 {Rt : Set X} (hRt : IsClosed Rt) {A O S : ι → Set X}
+theorem exists_slab_separation {Rt : Set X} (hRt : IsClosed Rt) {A O S : ι → Set X}
     (hA : ∀ b, IsClosed (A b)) (hO : ∀ b, IsOpen (O b)) (hAO : ∀ b, A b ⊆ O b ∪ S b)
     (hRO : ∀ b, Rt ∩ O b ⊆ A b) (hfr : ∀ x ∈ Rt, x ∉ interior Rt → ∃ b, x ∈ A b ∩ O b) :
     IsOpen (Rt \ ⋃ b, A b) ∧ IsClosed (Rt \ ⋃ b, O b) ∧ Rt \ ⋃ b, O b ⊆ interior Rt ∧
@@ -59,16 +59,16 @@ section Event
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-def neckSlab_SG2 (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
+def neckSlab (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex)
     (S : Set ℝ) : Set (H.stage i.castSucc).Carrier :=
   {x | ∃ y : neckBuffer (R.static b).delta, y.1.2 ∈ S ∧ ((R.static b).neck.chart y).1 = x}
 
-theorem isOpen_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
+theorem isOpen_neckSlab (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {S : Set ℝ} (hS : IsOpen S) :
-    IsOpen (neckSlab_SG2 R b S) := by
+    IsOpen (neckSlab R b S) := by
   have h1 : IsOpen {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} :=
     hS.preimage (continuous_snd.comp continuous_subtype_val)
-  have h2 : neckSlab_SG2 R b S =
+  have h2 : neckSlab R b S =
       Subtype.val '' ((R.static b).neck.chart '' {y | y.1.2 ∈ S}) := by
     ext x
     constructor
@@ -78,12 +78,12 @@ theorem isOpen_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
       exact ⟨y, hy, rfl⟩
   rw [h2]
   exact (H.event i).incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
-    ((neck_chart_isOpenEmbedding_SG (R.static b).neck).isOpenMap _ h1)
+    ((neck_chart_isOpenEmbedding (R.static b).neck).isOpenMap _ h1)
 
-theorem isCompact_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
+theorem isCompact_neckSlab (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {S : Set ℝ} (hS : IsCompact S)
     (hSb : S ⊆ Ioo (-((R.static b).delta)⁻¹ - 1) (((R.static b).delta)⁻¹ + 1)) :
-    IsCompact (neckSlab_SG2 R b S) := by
+    IsCompact (neckSlab R b S) := by
   have himg : Subtype.val '' {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} =
       (univ : Set (Sphere 2)) ×ˢ S := by
     ext ⟨v, z⟩
@@ -96,7 +96,7 @@ theorem isCompact_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
   have hc : IsCompact {y : neckBuffer (R.static b).delta | y.1.2 ∈ S} := by
     refine Topology.IsInducing.subtypeVal.isCompact_iff.2 ?_
     exact himg ▸ isCompact_univ.prod hS
-  have h2 : neckSlab_SG2 R b S =
+  have h2 : neckSlab R b S =
       (fun y => ((R.static b).neck.chart y).1) '' {y | y.1.2 ∈ S} := by
     ext x
     constructor
@@ -107,9 +107,9 @@ theorem isCompact_neckSlab_SG2 (R : GeometricCutoffRecord H i p)
   rw [h2]
   exact hc.image (continuous_subtype_val.comp (R.static b).neck.chart.continuous)
 
-theorem neckSlab_below_not_mem_core_SG2 (R : GeometricCutoffRecord H i p)
+theorem neckSlab_below_not_mem_core (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {x : (H.stage i.castSucc).Carrier}
-    (hx : x ∈ neckSlab_SG2 R b (Ioo (-2) 0)) :
+    (hx : x ∈ neckSlab R b (Ioo (-2) 0)) :
     x ∉ (H.event i).transition.trace.tubes.core := by
   obtain ⟨y, hy, rfl⟩ := hx
   have hbuf := R.recenter_in_buffer b y
@@ -124,9 +124,9 @@ theorem neckSlab_below_not_mem_core_SG2 (R : GeometricCutoffRecord H i p)
   rw [hchart]
   exact R.tube_eq b.1.1 (y.1.1, ⟨_, hIcc⟩) hbuf
 
-theorem neckSlab_fifty_eq_orig_SG2 (R : GeometricCutoffRecord H i p)
+theorem neckSlab_fifty_eq_orig (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hcol : 50 < ((R.static b).delta)⁻¹) :
-    neckSlab_SG2 R b {50} = {x | ∃ y' : neckBuffer (R.delta b.1.1),
+    neckSlab R b {50} = {x | ∃ y' : neckBuffer (R.delta b.1.1),
       y'.1.2 = (if b.1.2 then (1 : ℝ) else -1) * 51 ∧ ((R.neck b.1.1).chart y').1 = x} := by
   have key : ∀ (w w' : neckBuffer (R.delta b.1.1)), w.1 = w'.1 →
       ((R.neck b.1.1).chart w).1 = ((R.neck b.1.1).chart w').1 := fun w w' h => by
@@ -153,10 +153,10 @@ theorem neckSlab_fifty_eq_orig_SG2 (R : GeometricCutoffRecord H i p)
     rw [hy']
     ring
 
-theorem retained_frontier_SG2 (R : GeometricCutoffRecord H i p)
+theorem retained_frontier (R : GeometricCutoffRecord H i p)
     {x : (H.stage i.castSucc).Carrier} (hx : x ∈ Subtype.val '' (H.event i).old)
     (hnot : x ∉ interior (Subtype.val '' (H.event i).old)) :
-    ∃ b : (H.event i).RetainedBoundaryIndex, x ∈ neckSlab_SG2 R b {0} := by
+    ∃ b : (H.event i).RetainedBoundaryIndex, x ∈ neckSlab R b {0} := by
   classical
   have : CompactSpace (H.event i).transition.trace.tubes.core :=
     (H.event i).transition.core_compact
@@ -258,7 +258,7 @@ theorem retained_frontier_SG2 (R : GeometricCutoffRecord H i p)
     refine ⟨⟨w, hwcore⟩, ?_, rfl⟩
     exact (hold ⟨w, hwcore⟩).2 (by_contra fun hq => hwZ ⟨_, hq, rfl⟩)
 
-theorem regularCrossing_of_mem_interior_SG2 (R : GeometricCutoffRecord H i p)
+theorem regularCrossing_of_mem_interior (R : GeometricCutoffRecord H i p)
     {x : (H.stage i.castSucc).Carrier}
     (hx : x ∈ interior (Subtype.val '' (H.event i).old)) :
     ∃ q, (H.event i).RegularCrossing x q := by
@@ -268,20 +268,20 @@ theorem regularCrossing_of_mem_interior_SG2 (R : GeometricCutoffRecord H i p)
     ⟨q.1, R.retained_terminal q hq'⟩ hx
   exact ⟨_, hcross⟩
 
-theorem mem_image_old_of_regularCrossing_SG2 {x : (H.stage i.castSucc).Carrier}
+theorem mem_image_old_of_regularCrossing {x : (H.stage i.castSucc).Carrier}
     {q : (H.stage i.succ).Carrier} (hq : (H.event i).RegularCrossing x q) :
     x ∈ Subtype.val '' (H.event i).old := by
   obtain ⟨w, -, hw, -⟩ := hq
   exact ⟨w.1, w.2, hw⟩
 
-theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
+theorem exists_event_separation (R : GeometricCutoffRecord H i p)
     (hcol : ∀ b : (H.event i).RetainedBoundaryIndex, 100 < ((R.static b).delta)⁻¹) :
     ∃ K U V : Set (H.stage i.castSucc).Carrier,
       IsCompact K ∧ (∀ x ∈ K, ∃ q, (H.event i).RegularCrossing x q) ∧
       IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧ U ⊆ interior K ∧
-      (∀ x, (∀ b, x ∉ neckSlab_SG2 R b {50}) → x ∈ U ∪ V) ∧
+      (∀ x, (∀ b, x ∉ neckSlab R b {50}) → x ∈ U ∪ V) ∧
       (∀ x, (∃ q, (H.event i).RegularCrossing x q) →
-        (∀ b, x ∉ neckSlab_SG2 R b (Icc 0 50)) → x ∈ U) := by
+        (∀ b, x ∉ neckSlab R b (Icc 0 50)) → x ∈ U) := by
   classical
   have hRtc : IsCompact (Subtype.val '' (H.event i).old) :=
     (H.event i).old_compact.image continuous_subtype_val
@@ -291,13 +291,13 @@ theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
       have h1 := hcol b
       have h2 := hS hz
       constructor <;> linarith [h2.1, h2.2]
-  obtain ⟨hUo, hKc, hKint, hUK, hcl⟩ := exists_slab_separation_SG2
+  obtain ⟨hUo, hKc, hKint, hUK, hcl⟩ := exists_slab_separation
     (ι := (H.event i).RetainedBoundaryIndex) hRtc.isClosed
-    (A := fun b => neckSlab_SG2 R b (Icc 0 50)) (O := fun b => neckSlab_SG2 R b (Ioo (-2) 50))
-    (S := fun b => neckSlab_SG2 R b {50})
-    (fun b => (isCompact_neckSlab_SG2 R b isCompact_Icc
+    (A := fun b => neckSlab R b (Icc 0 50)) (O := fun b => neckSlab R b (Ioo (-2) 50))
+    (S := fun b => neckSlab R b {50})
+    (fun b => (isCompact_neckSlab R b isCompact_Icc
       (hbuf b _ fun z hz => ⟨by linarith [hz.1], hz.2⟩)).isClosed)
-    (fun b => isOpen_neckSlab_SG2 R b isOpen_Ioo)
+    (fun b => isOpen_neckSlab R b isOpen_Ioo)
     (fun b x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
       rcases hy.2.lt_or_eq with h | h
@@ -311,21 +311,21 @@ theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
         obtain ⟨q, -, hq⟩ := hxR
         have hcore : ((R.static b).neck.chart y).1 ∈
             (H.event i).transition.trace.tubes.core := hq ▸ q.2
-        exact neckSlab_below_not_mem_core_SG2 R b ⟨y, ⟨hy.1, lt_of_not_ge h0⟩, rfl⟩ hcore)
+        exact neckSlab_below_not_mem_core R b ⟨y, ⟨hy.1, lt_of_not_ge h0⟩, rfl⟩ hcore)
     (fun x hx hnot => by
-      obtain ⟨b, hb⟩ := retained_frontier_SG2 R hx hnot
+      obtain ⟨b, hb⟩ := retained_frontier R hx hnot
       obtain ⟨y, hy, hyx⟩ := hb
       have hy0 : y.1.2 = 0 := hy
       exact ⟨b, ⟨y, ⟨hy0.ge, by linarith⟩, hyx⟩, ⟨y, ⟨by linarith, by linarith⟩, hyx⟩⟩)
-  refine ⟨Subtype.val '' (H.event i).old \ ⋃ b, neckSlab_SG2 R b (Ioo (-2) 50),
-    Subtype.val '' (H.event i).old \ ⋃ b, neckSlab_SG2 R b (Icc 0 50),
-    (closure (Subtype.val '' (H.event i).old \ ⋃ b, neckSlab_SG2 R b (Icc 0 50)))ᶜ,
+  refine ⟨Subtype.val '' (H.event i).old \ ⋃ b, neckSlab R b (Ioo (-2) 50),
+    Subtype.val '' (H.event i).old \ ⋃ b, neckSlab R b (Icc 0 50),
+    (closure (Subtype.val '' (H.event i).old \ ⋃ b, neckSlab R b (Icc 0 50)))ᶜ,
     hRtc.of_isClosed_subset hKc sdiff_subset, ?_, hUo, isClosed_closure.isOpen_compl,
     disjoint_left.2 fun x hxU hxV => hxV (subset_closure hxU), hUK, ?_, ?_⟩
-  · exact fun x hx => regularCrossing_of_mem_interior_SG2 R (hKint hx)
+  · exact fun x hx => regularCrossing_of_mem_interior R (hKint hx)
   · intro x hx
     by_cases hxc : x ∈ closure (Subtype.val '' (H.event i).old \
-        ⋃ b, neckSlab_SG2 R b (Icc 0 50))
+        ⋃ b, neckSlab R b (Icc 0 50))
     · left
       rcases hcl hxc with h | h
       · exact h
@@ -333,7 +333,7 @@ theorem exists_event_separation_SG2 (R : GeometricCutoffRecord H i p)
         exact absurd hb (hx b)
     · exact Or.inr hxc
   · intro x ⟨q, hq⟩ hnot
-    exact ⟨mem_image_old_of_regularCrossing_SG2 hq, fun h => by
+    exact ⟨mem_image_old_of_regularCrossing hq, fun h => by
       obtain ⟨b, hb⟩ := mem_iUnion.1 h
       exact hnot b hb⟩
 

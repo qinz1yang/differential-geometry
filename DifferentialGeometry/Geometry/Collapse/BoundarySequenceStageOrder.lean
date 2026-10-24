@@ -15,10 +15,10 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem ClosedStrategyRefinesV2.toClosed_BQ2 {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
+theorem ClosedStrategyRefines.toClosed {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
     {ϑ : Fin 3 → ℝ} {sh bc : ℝ}
-    (h : ClosedStrategyRefinesV2 (T.interior ϑ sh bc) (U.interior ϑ sh bc)) :
-    ClosedStrategyRefinesV2 (T.toClosed ϑ sh bc) (U.toClosed ϑ sh bc) where
+    (h : ClosedStrategyRefines (T.interior ϑ sh bc) (U.interior ϑ sh bc)) :
+    ClosedStrategyRefines (T.toClosed ϑ sh bc) (U.toClosed ϑ sh bc) where
   Nb_eq := h.Nb_eq
   cw_eq := h.cw_eq
   I₁_eq := h.I₁_eq
@@ -39,8 +39,8 @@ theorem ClosedStrategyRefinesV2.toClosed_BQ2 {D : BoundaryEarlyData} {T U : Boun
   T₀Low_ge := h.T₀Low_ge
   tailLow_ge := h.tailLow_ge
 
-def ClosedLaterV2.ofRefines_BQ2 {D : ClosedEarlyData} {T U : ClosedThresholdsV2 D}
-    {st : ClosedStage D} (h : ClosedStrategyRefinesV2 T U) (hV : T.lpa02V = U.lpa02V)
+def ClosedLaterV2.ofRefines {D : ClosedEarlyData} {T U : ClosedThresholdsV2 D}
+    {st : ClosedStage D} (h : ClosedStrategyRefines T U) (hV : T.lpa02V = U.lpa02V)
     (hH : T.H = U.H) (la : ClosedLaterV2 D T st) : ClosedLaterV2 D U st :=
   { la with
     γ_lt := la.γ_lt.trans_le (min_le_min_left _ (h.circleUp_le _ _ _ _))
@@ -80,17 +80,17 @@ def ClosedLaterV2.ofRefines_BQ2 {D : ClosedEarlyData} {T U : ClosedThresholdsV2 
     H_gt := by rw [← hH]; exact la.H_gt }
 
 structure BoundaryStrategyRefinesV3_BQ2 {D : BoundaryEarlyData} (T U : BoundaryThresholdsV2 D) :
-    Prop extends BoundaryStrategyRefinesV2_BQ T U where
+    Prop extends BoundaryStrategyRefines T U where
   lpa02V_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).lpa02V = (U.interior ϑ sh bc).lpa02V
 
-def BoundaryRegisterV2.ofRefinesV3_BQ2 {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
+def BoundaryRegisterV2.ofRefines {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
     (h : BoundaryStrategyRefinesV3_BQ2 T U) (R : BoundaryRegisterV2 D T) : BoundaryRegisterV2 D U
     where
   stage := R.stage
   ϑ := R.ϑ
   shortErr := R.shortErr
   bcgErr := R.bcgErr
-  later := R.later.ofRefines_BQ2 (h.interior_refines R.ϑ R.shortErr R.bcgErr).toClosed_BQ2
+  later := R.later.ofRefines (h.interior_refines R.ϑ R.shortErr R.bcgErr).toClosed
     (h.lpa02V_eq R.ϑ R.shortErr R.bcgErr) rfl
   cuspQuality := R.cuspQuality
   cuspRadius := R.cuspRadius
@@ -117,15 +117,15 @@ def BoundaryRegisterV2.ofRefinesV3_BQ2 {D : BoundaryEarlyData} {T U : BoundaryTh
   tail_edgeCollar := R.tail_edgeCollar
   tail_Δ := R.tail_Δ
 
-theorem exists_register_same_values_BQ2 {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
+theorem exists_register_same_values {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
     (h : BoundaryStrategyRefinesV3_BQ2 T U) (R : BoundaryRegisterV2 D T) :
     ∃ R' : BoundaryRegisterV2 D U, R'.stage = R.stage ∧ R'.ϑ = R.ϑ ∧ R'.shortErr = R.shortErr ∧
       R'.bcgErr = R.bcgErr ∧ R'.later.values = R.later.values ∧
       R'.later.split.V = R.later.split.V ∧ R'.cuspQuality = R.cuspQuality ∧
       R'.cuspRadius = R.cuspRadius ∧ R'.physicalScale = R.physicalScale ∧ R'.tail = R.tail :=
-  ⟨R.ofRefinesV3_BQ2 h, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨R.ofRefines h, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-structure BoundaryProducerOutputs_BQ2 (D : BoundaryEarlyData) where
+structure BoundaryProducerOutputs (D : BoundaryEarlyData) where
   εrF : ClosedStage D.toClosedEarlyData → ClosedCircleRequestsV2 → ClosedExclusions →
     ClosedErrorsV2 → ClosedScales → ℝ → ℝ → ℝ
   δ'F : ClosedStage D.toClosedEarlyData → ClosedCircleRequestsV2 → ClosedExclusions →
@@ -138,7 +138,7 @@ structure BoundaryProducerOutputs_BQ2 (D : BoundaryEarlyData) where
     ClosedErrorsV2 → ClosedScales → ℝ → ℝ → ℝ → ℝ
   T₀_le_VF : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ VF st ci ex er sc b β₁ T₀
 
-def BoundaryThresholdsV2.withV_BQ2 {D : BoundaryEarlyData} (U : BoundaryThresholdsV2 D)
+def BoundaryThresholdsV2.withV {D : BoundaryEarlyData} (U : BoundaryThresholdsV2 D)
     (VF : ClosedStage D.toClosedEarlyData → ClosedCircleRequestsV2 → ClosedExclusions →
       ClosedErrorsV2 → ClosedScales → ℝ → ℝ → ℝ → ℝ)
     (hVF : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ VF st ci ex er sc b β₁ T₀) : BoundaryThresholdsV2 D :=
@@ -153,7 +153,7 @@ variable {D : BoundaryEarlyData} {T U : BoundaryThresholdsV2 D}
     ClosedErrorsV2 → ClosedScales → ℝ → ℝ → ℝ → ℝ}
   {hVF : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ VF st ci ex er sc b β₁ T₀}
 
-theorem V_eq_VF_BQ2 (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 VF hVF))
+theorem V_eq (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV VF hVF))
     (R : BoundaryRegisterV2 D T) :
     R.later.split.V = VF R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ R.later.split.T₀ := by
@@ -161,8 +161,8 @@ theorem V_eq_VF_BQ2 (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 VF hVF))
   exact congrFun (congrFun (congrFun (congrFun (congrFun (congrFun (congrFun (congrFun
     (h.lpa02V_eq R.ϑ R.shortErr R.bcgErr) _) _) _) _) _) _) _) _
 
-theorem toV2_withV_BQ2 (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 VF hVF)) :
-    BoundaryStrategyRefinesV2_BQ T U where
+theorem to_withV (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV VF hVF)) :
+    BoundaryStrategyRefines T U where
   ϑUp_le := h.ϑUp_le
   shortUp_le := h.shortUp_le
   bcgUp_le := h.bcgUp_le
@@ -182,15 +182,15 @@ theorem toV2_withV_BQ2 (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 VF hVF)
 
 end BoundaryStrategyRefinesV3_BQ2
 
-theorem PartialBoundaryThresholdValidityV3_BQ2.of_withV_refines_BQ2 {K : ℕ} {D : BoundaryEarlyData}
+theorem PartialBoundaryThresholdValidityV3_BQ2.of_withV_refines {K : ℕ} {D : BoundaryEarlyData}
     {T U : BoundaryThresholdsV2 D}
     {VF : ClosedStage D.toClosedEarlyData → ClosedCircleRequestsV2 → ClosedExclusions →
       ClosedErrorsV2 → ClosedScales → ℝ → ℝ → ℝ → ℝ}
     {hVF : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ VF st ci ex er sc b β₁ T₀}
     (hv : PartialBoundaryThresholdValidityV3_BQ2 K D U)
-    (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 VF hVF)) :
+    (h : BoundaryStrategyRefinesV3_BQ2 T (U.withV VF hVF)) :
     PartialBoundaryThresholdValidityV3_BQ2 K D T :=
-  hv.of_refines_BQ2 h.toV2_withV_BQ2
+  hv.of_refines h.to_withV
 
 def PartialBoundaryFamilyOnSeqV3_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
     (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -201,7 +201,7 @@ def PartialBoundaryFamilyOnSeqV3_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEa
     20 * Λz ≤ (T.toClosed R.ϑ R.shortErr R.bcgErr).T₀Low R.stage R.later.circle R.later.excl
       R.later.err R.later.scale R.later.split.b R.later.split.β₁ ∧
     0 < δ ∧ δ < δ' ∧ ∀ n : ℕ, R.tail ≤ n →
-      BoundaryPacketsOutBFR_BQ (W n) (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1)) (B n)
+      BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1)) (B n)
         ((n + 1 : ℕ) : ℝ) R.later.scale.Λ R.later.scale.w
         (closedβV3 R.later.split.β₁ R.later.excl) R.later.excl.Δ R.later.err.co.qs
         R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b'
@@ -213,7 +213,7 @@ def PartialBoundaryFamilyAtSeqV3_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEa
     (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
     (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
     (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1)))
-    (T : BoundaryThresholdsV2 D) (P : BoundaryProducerOutputs_BQ2 D) : Prop :=
+    (T : BoundaryThresholdsV2 D) (P : BoundaryProducerOutputs D) : Prop :=
   ∀ R : BoundaryRegisterV2 D T,
     PartialBoundaryFamilyOnSeqV3_BQ2 K A W g B R
       (P.εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
@@ -232,13 +232,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {W : ℕ → Compac
   {B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1))}
   {T : BoundaryThresholdsV2 D} {R : BoundaryRegisterV2 D T} {εr δ' Λz δ : ℝ}
 
-theorem twenty_Λz_le_T₀_BQ2 (h : PartialBoundaryFamilyOnSeqV3_BQ2 K A W g B R εr δ' Λz δ) :
+theorem twenty_Λz_le_T₀ (h : PartialBoundaryFamilyOnSeqV3_BQ2 K A W g B R εr δ' Λz δ) :
     20 * Λz ≤ R.later.split.T₀ := by
   obtain ⟨-, -, -, -, -, hT, -⟩ := h
   exact hT.trans ((le_max_right _ _).trans R.later.T₀_ge)
 
-theorem toOnSeqV2_BQ2 (h : PartialBoundaryFamilyOnSeqV3_BQ2 K A W g B R εr δ' Λz δ) :
-    PartialBoundaryFamilyOnSeqV2_BQ K A W g B R R.cuspQuality R.cuspQuality εr δ' Λz := by
+theorem toOnSeq (h : PartialBoundaryFamilyOnSeqV3_BQ2 K A W g B R εr δ' Λz δ) :
+    PartialBoundaryFamilyOnSeq K A W g B R R.cuspQuality R.cuspQuality εr δ' Λz := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, δ, h7, h8, h9⟩
 
@@ -249,19 +249,19 @@ namespace PartialBoundaryFamilyAtSeqV3_BQ2
 variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {W : ℕ → CompactCarrier.{0}}
   [∀ n, ConnectedSpace (W n).Carrier] {g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier}
   {B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1))}
-  {T : BoundaryThresholdsV2 D} {P : BoundaryProducerOutputs_BQ2 D}
+  {T : BoundaryThresholdsV2 D} {P : BoundaryProducerOutputs D}
 
-theorem toTied_BQ2 (h : PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P) :
-    PartialBoundaryFamilyAtSeqTied_BQ K A W g B T :=
-  ⟨P.εrF, P.δ'F, P.ΛzF, fun R => (h R).toOnSeqV2_BQ2⟩
+theorem toTied (h : PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P) :
+    PartialBoundaryFamilyAtSeqTied K A W g B T :=
+  ⟨P.εrF, P.δ'F, P.ΛzF, fun R => (h R).toOnSeq⟩
 
-theorem exists_tail_BQ2 (h : PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P)
+theorem exists_tail (h : PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P)
     (R : BoundaryRegisterV2 D T) :
     ∃ N : ℕ, R.tail ≤ N ∧
       0 < P.δF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
         R.later.split.β₁ R.later.split.T₀ ∧ ∀ n : ℕ, N ≤ n →
       ∃ Pk : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio D.δStar (n + 1))
-        (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+        (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
           R.cuspQuality), Pk.cusp = B n := by
   obtain ⟨-, -, -, -, -, -, hδ, -, hn⟩ := h R
   exact ⟨R.tail, le_rfl, hδ, fun n hN => by

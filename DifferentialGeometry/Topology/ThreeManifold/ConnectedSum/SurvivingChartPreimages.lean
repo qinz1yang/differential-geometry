@@ -125,30 +125,30 @@ theorem collarMap_not_mem_surviving_closed_balls (p : CollarDomain) :
   have he (i : L) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
       (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1 :=
     fun h => disjoint_left.mp (hec i) ⟨x,hx,rfl⟩
-      (image_mono (closedBall_subset_closedBall (by norm_num)) h)
+      (image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
   have hf (i : R) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
       (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1 :=
     fun h => disjoint_left.mp (hfd i) ⟨x,hx,rfl⟩
-      (image_mono (closedBall_subset_closedBall (by norm_num)) h)
+      (image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
   by_cases ht : 0 ≤ (p.2 : ℝ)
   · rw [collarMap_of_nonneg _ _ _ p ht,
       inl_mem_surviving_image_iff_of_avoids_boundary c d a e f b hbL hbR hf _
-        (closedBall_subset_closedBall (by norm_num))]
+        (_root_.Metric.closedBall_subset_closedBall (by norm_num))]
     intro h
     obtain ⟨i,z,hz,hzq⟩ := mem_iUnion.mp h
     apply disjoint_left.mp (hec i)
-      ⟨z,closedBall_subset_closedBall (by norm_num) hz,hzq⟩
+      ⟨z,_root_.Metric.closedBall_subset_closedBall (by norm_num) hz,hzq⟩
     refine ⟨(1 + (p.2 : ℝ)) • (p.1 : E3), ?_, rfl⟩
     rw [mem_closedBall,dist_zero_right,BallChart.norm_radial p.1 (by linarith)]
     exact (collar_left_radius p.2 ht).2.le.trans (by norm_num)
   · have htt := lt_of_not_ge ht
     rw [collarMap_of_neg _ _ _ p htt,
       inr_mem_surviving_image_iff_of_avoids_boundary c d a e f b hbL hbR he _
-        (closedBall_subset_closedBall (by norm_num))]
+        (_root_.Metric.closedBall_subset_closedBall (by norm_num))]
     intro h
     obtain ⟨i,z,hz,hzq⟩ := mem_iUnion.mp h
     apply disjoint_left.mp (hfd i)
-      ⟨z,closedBall_subset_closedBall (by norm_num) hz,hzq⟩
+      ⟨z,_root_.Metric.closedBall_subset_closedBall (by norm_num) hz,hzq⟩
     refine ⟨(1 - (p.2 : ℝ)) • ((a.1 p.1) : E3), ?_, rfl⟩
     rw [mem_closedBall,dist_zero_right,BallChart.norm_radial (a.1 p.1) (by linarith)]
     exact (collar_right_radius p.2 htt.le).2.le.trans (by norm_num)

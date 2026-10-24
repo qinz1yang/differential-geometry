@@ -16,7 +16,7 @@ universe u
 variable {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem BoundaryCollarPacket.block_fst_eq_FCF (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem BoundaryCollarPacket.block_fst_eq (P : BoundaryCollarPacket W g K A w₀ ε)
     (i : Fin P.cusp.count) (x : W.Carrier) :
     (P.block i x).1 = P.height i x * (P.block i x).2 := by
   by_cases hx : x ∈ (P.cusp.collar i).toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 98}
@@ -24,7 +24,7 @@ theorem BoundaryCollarPacket.block_fst_eq_FCF (P : BoundaryCollarPacket W g K A 
   · rw [BoundaryCollarPacket.block, indicator_of_notMem hx]
     simp
 
-theorem BoundaryCollarPacket.cutoff_eq_profile_FCF (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem BoundaryCollarPacket.cutoff_eq_profile (P : BoundaryCollarPacket W g K A w₀ ε)
     (i : Fin P.cusp.count) {p : CuspHalfSpace} (h2 : 2 < p.2.val 0) (h98 : p.2.val 0 < 98) :
     P.cutoff i ((P.cusp.collar i).toFun p) =
       boundaryProfile (P.height i ((P.cusp.collar i).toFun p)) := by
@@ -34,7 +34,7 @@ theorem BoundaryCollarPacket.cutoff_eq_profile_FCF (P : BoundaryCollarPacket W g
     mem_image_of_mem _ (show 2 < p.2.val 0 ∧ p.2.val 0 < 98 from ⟨h2, h98⟩)
   rw [BoundaryCollarPacket.block, indicator_of_mem hmem, boundaryBlock_snd]
 
-theorem fc43_collar_block_FCF [ConnectedSpace W.Carrier] (P : BoundaryExportPacket W g K A w₀ ε)
+theorem collar_block [ConnectedSpace W.Carrier] (P : BoundaryExportPacket W g K A w₀ ε)
     (i : Fin P.cusp.count) :
     ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (P.block i) ∧
       (∀ x, (P.block i x).1 = P.height i x * (P.block i x).2 ∧ (P.block i x).2 = P.cutoff i x) ∧
@@ -48,10 +48,10 @@ theorem fc43_collar_block_FCF [ConnectedSpace W.Carrier] (P : BoundaryExportPack
           P.cutoff i ((P.cusp.collar i).toFun p) = 1) ∧
       tsupport (P.block i) ⊆
         (P.cusp.collar i).toFun '' {p : CuspHalfSpace | 20 - ε ≤ p.2.val 0 ∧ p.2.val 0 ≤ 90 + ε} :=
-  ⟨P.contMDiff_block i, fun x => ⟨P.block_fst_eq_FCF i x, rfl⟩,
-    fun _ h2 h98 => P.cutoff_eq_profile_FCF i h2 h98, P.cutoff_mem_Icc i,
+  ⟨P.contMDiff_block i, fun x => ⟨P.block_fst_eq i x, rfl⟩,
+    fun _ h2 h98 => P.cutoff_eq_profile i h2 h98, P.cutoff_mem_Icc i,
     fun _ hx => P.height_mem_of_block_ne_zero i hx,
-    fun _ h2 h98 hη => by rw [P.cutoff_eq_profile_FCF i h2 h98]; exact boundaryProfile_eq_one hη,
+    fun _ h2 h98 hη => by rw [P.cutoff_eq_profile i h2 h98]; exact boundaryProfile_eq_one hη,
     P.tsupport_block_subset i⟩
 
 end DifferentialGeometry.Geometry.Collapse

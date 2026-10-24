@@ -159,7 +159,7 @@ theorem exists_orientedBallEmbedding_not_ballChartCenterTubeWithin :
     rintro y ⟨x, hx, rfl⟩ hy
     rw [Set.mem_singleton_iff] at hy
     have hxsrc : x ∈ c.chart.source :=
-      c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)
+      c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
     have hxval : x = (3 / 4 : ℝ) • s := c.chart.toPartialEquiv.injOn hxsrc h3src hy
     have h1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     rw [hxval] at h1
@@ -263,7 +263,7 @@ theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
     rintro y ⟨x, hx, rfl⟩ hy
     rw [Set.mem_singleton_iff] at hy
     have hxsrc : x ∈ c.chart.source :=
-      c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)
+      c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
     have hxval : x = (9 / 8 : ℝ) • s := c.chart.toPartialEquiv.injOn hxsrc h9src hy
     have h1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     rw [hxval] at h1

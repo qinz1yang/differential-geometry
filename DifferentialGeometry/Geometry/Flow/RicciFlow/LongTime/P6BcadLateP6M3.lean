@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateP6M3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hbcadC_late_of_slice_data_P6M3
+theorem ObservedHistory.hbcadC_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -140,8 +141,8 @@ theorem ObservedHistory.hbcadC_late_of_slice_data_P6M3
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3.{u}
-  have hsl := ObservedHistory.hsliceRC_late_of_slice_data_P6M3 hεle hκ hphi hη₃ hLc htj recordsF ha₀
+    Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
+  have hsl := Topology.ObservedHistory.hsliceRC_late_of_slice_data hεle hκ hphi hη₃ hLc htj recordsF ha₀
     hHI hcanK hδF hacc hrad hord hscaleK hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
@@ -156,7 +157,7 @@ theorem ObservedHistory.hbcadC_late_of_slice_data_P6M3
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-theorem ObservedHistory.hbcad_late_of_slice_data_P6M3
+theorem ObservedHistory.hbcad_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -272,8 +273,8 @@ theorem ObservedHistory.hbcad_late_of_slice_data_P6M3
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
-    ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2.{u}
-  have hsl := ObservedHistory.hsliceR_late_of_slice_data_P6M3 hεle hκ hphi hη₃ hLc htj recordsF ha₀
+    Topology.ObservedHistory.hbcad_of_slice_dichotomy_open.{u}
+  have hsl := Topology.ObservedHistory.hsliceR_late_of_slice_data hεle hκ hphi hη₃ hLc htj recordsF ha₀
     hHI hcanK hδF hacc hrad hord hscaleK hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by

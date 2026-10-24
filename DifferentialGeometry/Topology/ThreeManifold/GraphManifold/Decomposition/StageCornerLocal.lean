@@ -15,11 +15,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_open_JN74 {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
+theorem relInt_open {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
     {M Ed : Set X} {x : Q} :
     (x : X) ∈ relInt M Ed ↔
       x ∈ relInt (Subtype.val ⁻¹' M : Set Q) (Subtype.val ⁻¹' Ed : Set Q) := by
@@ -34,7 +34,7 @@ theorem relInt_open_JN74 {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.
     rintro _ ⟨⟨y, hy, rfl⟩, hyM⟩
     exact hO'E ⟨hy, hyM⟩
 
-theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E}
+theorem exists_cornerRank_descended_of_local {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (e : R.edge.EdgeEnd) (d : CornerDescent74 F G e)
     (hfib : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1)
@@ -54,12 +54,12 @@ theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E
     ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K) := by
   classical
   obtain ⟨p₀, hp₀⟩ := hfib
-  have hrank := cornerRank_surjective_JN74 (F := F) (G := G) e p₀ hp₀ b U heU hb hbreg N hN
+  have hrank := cornerRank_surjective (F := F) (G := G) e p₀ hp₀ b U heU hb hbreg N hN
     (hNfib hp₀) hNeq
   have hEB : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 := finrank_euclideanSpace_fin
   have hf : MDifferentiableAt W.model (𝓡 2) R.circle.proj p₀ :=
     (R.circle.proj_smooth p₀).mdifferentiableAt (by simp)
-  obtain ⟨U₀, hU₀, hc₀U, hres⟩ := fdc03_relInterior_of_wholeCornerTube_EFC (I := W.model)
+  obtain ⟨U₀, hU₀, hc₀U, hres⟩ := relInterior_of_wholeCornerTube (I := W.model)
     (IB := 𝓡 2) hEB R.circle.proj.continuous (isClosedMap_circleBundle74 R.circleFacts)
     R.circle.isOpenMap_proj_JN74 d.rim_mem d.Tb_smooth d.hb_smooth d.desc d.center hp₀ hf hrank
     hN hNfib (M₂ := Subtype.val ⁻¹' D.M₂) (Medge := Subtype.val ⁻¹' D.edgeSet)
@@ -75,7 +75,7 @@ theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E
     obtain ⟨hxS, hxb⟩ := hNeq x hx.1
     have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
       simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
-    refine ⟨SlimPiecesV2.vertexSide_JN74 (S := R.slimPieces) (F := F.horizontal e)
+    refine ⟨SlimPieces.vertexSide (S := R.slimPieces) (F := F.horizontal e)
       (hbuf x hx.1).2, ?_, ?_⟩
     · constructor
       · rintro ⟨y, ⟨hy1, hy2⟩, hyx⟩
@@ -91,7 +91,7 @@ theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E
         rw [hT] at h2
         exact sub_nonpos.1 h2
     · have hreg := Set.ext_iff.1 (D.region_circleBundle74_eq_M₃ R.circleFacts) (x : W.Carrier)
-      have hrel := relInt_open_JN74 (Q := R.circle.domain) (M := D.M₂) (Ed := D.edgeSet) (x := x)
+      have hrel := relInt_open (Q := R.circle.domain) (M := D.M₂) (Ed := D.edgeSet) (x := x)
       have hk := (hres x hx.2).2
       change x ∈ (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain) \
         relInt (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain)
@@ -118,4 +118,4 @@ theorem exists_cornerRank_descended_of_local_JN74 {A : SmoothStageGeometry74 W E
       descended_regular := hbreg
       descended_eq := fun x hx => hNeq x hx.1 }
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

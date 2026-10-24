@@ -69,10 +69,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -92,17 +94,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_prepared_time_mapped_jets_CXSP
+theorem exists_prepared_time_mapped_jets
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -147,7 +149,7 @@ theorem exists_prepared_time_mapped_jets_CXSP
               (1 / (2 * Real.sqrt Rn)),
               curvDerivNorm m
                 (scaleMetric Rn hRn (Hn.stageMetric (Hn.activeStage tn) tn)) w ≤ J m := by
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets_CXSP P g
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨H0, L0, hH0, hL0, hmainA⟩ :=
@@ -166,14 +168,14 @@ theorem exists_prepared_time_mapped_jets_CXSP
   have hL : L0 ≤ L := hlevel
   have hL3 : 3 ≤ L := hL0.trans hL
   obtain ⟨T₀, _hT₀, hmainN⟩ := hmainL L hL
-  have hdist := eventually_stage_pointed_seed_distance_CXSP
+  have hdist := eventually_stage_pointed_seed_distance
     (P := Ps) (g := gs) (Qbase := Qbase) (hQbase := hQbase)
     (anchor := anchor) (f := f) (Pl := Pl) (F := Phi)
     (M := M) (hcanonical := hcanonical) (p := p) (r := r) (hr := hr)
     (Hbase := χ * H0) (dAnchor := dAnchor) (rho := rho)
     (hHbase := mul_pos hχ hHpos) (hdAnchor := hdAnchor)
     (hscale := hscale) (hanchor := hanchor) (z := z) (hz := hz)
-  have hband := eventually_stage_pointed_auxiliary_scalar_band_CXSP
+  have hband := eventually_stage_pointed_auxiliary_scalar_band
     (P := Ps) (g := gs) (Qbase := Qbase) (hQbase := hQbase)
     (anchor := anchor) (f := f) (Pl := Pl) (F := Phi)
     (M := M) (hcanonical := hcanonical) (χ := χ) (hχ := hχ) (z := z)

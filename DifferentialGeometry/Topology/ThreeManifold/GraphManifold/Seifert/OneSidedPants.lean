@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.Morse.CriticalPoints
 
 set_option autoImplicit false
 
@@ -534,7 +535,6 @@ theorem sigNeg_chartHessianAt_ospHeight_saddle :
 end Hessian
 
 section Connected
-
 
 theorem ospU_eq (z : ℂ) : ospU z = ‖z‖ ^ 2 - 1 := by
   rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]

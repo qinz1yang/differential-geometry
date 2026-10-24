@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Connection.ConnectionForm
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurve
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
 import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
 import DifferentialGeometry.Geometry.Metric.Cylinder.Line
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section

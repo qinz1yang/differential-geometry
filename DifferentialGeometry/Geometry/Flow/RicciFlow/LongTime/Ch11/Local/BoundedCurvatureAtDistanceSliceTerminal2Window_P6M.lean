@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow_P6WB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
+theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -112,7 +113,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, _, _, _, hζ₀, _, hmain⟩ :=
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB
+    Topology.RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window
       hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq θ₀ hθ₀
   refine ⟨Q, hQ, ?_⟩
   filter_upwards [hradius.eventually_ge_atTop Rrad, haccuracy ζ₀ hζ₀, hR.eventually_ge_atTop Λ,
@@ -127,7 +128,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-theorem RetainedCoreHistory.hanchor0_of_closure_data_window_P6M
+theorem RetainedCoreHistory.hanchor0_of_closure_data_window
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t ρ : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -223,7 +224,7 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_P6M
     rw [sub_nonneg, div_le_iff₀ hRn]
     linarith [mul_comm ((G n).flow.scalar (t n) (y n)) (t n)]
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
+  obtain ⟨Q, hQ, hev⟩ := Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window
     (Ctime := 2 * Ctime) (Cq := 2) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
     hat hts y (fun n => 2 * qcan n) ρ (fun n => by have := hq0 n; positivity)
     (fun n => by have := hqR n; linarith) hR hRt (fun _ => 0) hT₀ (fun n i _ => records n i)

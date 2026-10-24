@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,17 +16,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_blockSteps_byPoint_C11W6 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
+theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
     ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
-      ∀ j : ℕ, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j := by
+      ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, -, prepareClass, analytic, -⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u} Dstar 1 hDstar one_pos
+    exists_closedBirthConstants_strong.{u} Dstar 1 hDstar one_pos
   refine ⟨Cdist, hCdist, C, hεs, fun P g εReserve hεReserve => ?_⟩
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
     exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
@@ -83,9 +86,9 @@ theorem exists_blockSteps_byPoint_C11W6 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax
     exact prepareClass
   exact ⟨pBase, prepared, rfl, extension,
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩,
-    blockSteps_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-theorem pBase_bounds_of_reserve_C11W6 {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem pBase_bounds_of_reserve {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {prepared : ClosedBirthPreparedClass pBase C P g 1}
     {Dstar εReserve : ℝ} (hbase : prepared.parameters = pBase)
     (hres : prepared.HasReserveQuality Dstar εReserve) :
@@ -94,28 +97,28 @@ theorem pBase_bounds_of_reserve_C11W6 {pBase : CutoffParameters} {C : ClosedBirt
   rw [hbase] at hD hε hm
   exact ⟨hε, hD, hm⟩
 
-theorem a12_of_astra_byPoint_C11W6 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12_of_astra_byPoint (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ) (hcMax : 0 < cMax)
     (εReq : ClosedBirthConstants → ℝ) (hεReq : ∀ C, 0 < εReq C)
     (hS8 : ∀ (Cdist : ℝ≥0) (C : ClosedBirthConstants) (pBase : CutoffParameters)
-      (X₀ : BlockState_C11W pBase C P g 0),
+      (X₀ : BlockState pBase C P g 0),
       pBase.modelAccuracy ≤ εReq C → Dstar ≤ pBase.modelRadius → 2 ≤ pBase.modelOrder →
-      Inv_C11W Cdist cMax Dstar (εReq C) X₀ → X₀.history = RetainedCoreHistory.atZero P g →
+      Inv Cdist cMax Dstar (εReq C) X₀ → X₀.history = RetainedCoreHistory.atZero P g →
       X₀.radius ≤ 1 →
-      ∀ T : BlockTower_C11W pBase C P g Cdist cMax Dstar (εReq C), T.block 0 = X₀ →
+      ∀ T : BlockTower pBase C P g Cdist cMax Dstar (εReq C), T.block 0 = X₀ →
         ∀ F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g, F.tower = T.toChain.tower →
-          LargerBallScalarLargeSupply_C11S F (chainDiagonal_C11A T.toChain).delta
-            (diagonalAccuracy_C11S (chainDiagonal_C11A T.toChain).delta)) :
+          LargerBallScalarLargeSupply F (chainDiagonal T.toChain).delta
+            (diagonalAccuracy (chainDiagonal T.toChain).delta)) :
     (∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Set.Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ) := by
-  obtain ⟨Cdist, -, C, -, hmake⟩ := exists_blockSteps_byPoint_C11W6.{u} Dstar hDstar cMax hcMax
+  obtain ⟨Cdist, -, C, -, hmake⟩ := exists_blockSteps_byPoint.{u} Dstar hDstar cMax hcMax
   obtain ⟨pBase, prepared, hbase, hdist, hres, hstep⟩ := hmake P g (εReq C) (hεReq C)
-  obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
+  obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve hbase hres
   obtain ⟨X₀, hX₀, hhist, hrad₀⟩ :=
-    exists_inv_base_C11W Cdist cMax Dstar (εReq C) hcMax prepared hbase hdist hres
-  exact a12_of_blockSteps_C11W P g pBase C Cdist cMax Dstar (εReq C) X₀ hX₀ hhist hrad₀ hstep
+    exists_inv_base Cdist cMax Dstar (εReq C) hcMax prepared hbase hdist hres
+  exact a12_of_blockSteps P g pBase C Cdist cMax Dstar (εReq C) X₀ hX₀ hhist hrad₀ hstep
     (hS8 Cdist C pBase X₀ hacc hrad hord hX₀ hhist hrad₀)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -15,25 +15,25 @@ namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-def taylorSeries_F3C (f : E → F) (x : E) : FormalMultilinearSeries ℝ E F :=
+def taylorSeries (f : E → F) (x : E) : FormalMultilinearSeries ℝ E F :=
   fun n => ((n ! : ℝ)⁻¹) • iteratedFDeriv ℝ n f x
 
-theorem norm_taylorSeries_le_F3C {f : E → F} {x : E} {C K : ℝ}
+theorem norm_taylorSeries_le {f : E → F} {x : E} {C K : ℝ}
     (hb : ∀ n : ℕ, ‖iteratedFDeriv ℝ n f x‖ ≤ C * K ^ n * n !) (n : ℕ) :
-    ‖taylorSeries_F3C f x n‖ ≤ C * K ^ n := by
+    ‖taylorSeries f x n‖ ≤ C * K ^ n := by
   have hpos : (0 : ℝ) < n ! := by exact_mod_cast Nat.factorial_pos n
-  rw [taylorSeries_F3C, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hpos,
+  rw [taylorSeries, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hpos,
     inv_mul_le_iff₀ hpos]
   linarith [hb n]
 
-theorem norm_apply_diag_le_F3C {n : ℕ} (L : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F)
+theorem norm_apply_diag_le {n : ℕ} (L : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F)
     (y : E) : ‖L (fun _ => y)‖ ≤ ‖L‖ * ‖y‖ ^ n := by
   have h := L.le_opNorm (fun _ => y)
   simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
 
 variable [CompleteSpace F]
 
-theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : ℝ}
+theorem analyticAt_of_norm_iteratedFDeriv_le {f : E → F} {x : E} {r C K : ℝ}
     (hr : 0 < r) (hK : 0 < K) (hf : ContDiffOn ℝ ∞ f (ball x r))
     (hb : ∀ n : ℕ, ∀ y ∈ ball x r, ‖iteratedFDeriv ℝ n f y‖ ≤ C * K ^ n * n !) :
     AnalyticAt ℝ f x := by
@@ -47,20 +47,19 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
   have hKρ : K * ρ ≤ 1 := by
     calc K * ρ ≤ K * K⁻¹ := mul_le_mul_of_nonneg_left (min_le_right _ _) hK.le
       _ = 1 := mul_inv_cancel₀ hK.ne'
-  have hpb := norm_taylorSeries_le_F3C (fun n => hb n x hx)
-  refine ⟨taylorSeries_F3C f x, ENNReal.ofReal ρ, ?_⟩
+  have hpb := norm_taylorSeries_le (fun n => hb n x hx)
+  refine ⟨taylorSeries f x, ENNReal.ofReal ρ, ?_⟩
   refine ⟨?_, ENNReal.ofReal_pos.mpr hρ, ?_⟩
-  ·
-    have hbd : ∀ n : ℕ, ‖taylorSeries_F3C f x n‖ * ((ρ.toNNReal : ℝ≥0) : ℝ) ^ n ≤ C := by
+  · have hbd : ∀ n : ℕ, ‖taylorSeries f x n‖ * ((ρ.toNNReal : ℝ≥0) : ℝ) ^ n ≤ C := by
       intro n
       rw [Real.coe_toNNReal _ hρ.le]
-      calc ‖taylorSeries_F3C f x n‖ * ρ ^ n ≤ C * K ^ n * ρ ^ n :=
+      calc ‖taylorSeries f x n‖ * ρ ^ n ≤ C * K ^ n * ρ ^ n :=
             mul_le_mul_of_nonneg_right (hpb n) (pow_nonneg hρ.le n)
         _ = C * (K * ρ) ^ n := by rw [mul_pow, mul_assoc]
         _ ≤ C * 1 := mul_le_mul_of_nonneg_left
             (pow_le_one₀ (mul_nonneg hK.le hρ.le) hKρ) hC
         _ = C := mul_one C
-    have h := (taylorSeries_F3C f x).le_radius_of_bound C hbd
+    have h := (taylorSeries f x).le_radius_of_bound C hbd
     exact h
   · intro y hy
     have hyρ : ‖y‖ < ρ := by
@@ -78,23 +77,23 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
         abs_of_nonneg ht.1]
       calc t * ‖y‖ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right ht.2 (norm_nonneg y)
         _ < r := by rw [one_mul]; exact hyr
-    have hterm : ∀ n, ‖taylorSeries_F3C f x n (fun _ => y)‖ ≤ C * q ^ n := by
+    have hterm : ∀ n, ‖taylorSeries f x n (fun _ => y)‖ ≤ C * q ^ n := by
       intro n
-      calc ‖taylorSeries_F3C f x n (fun _ => y)‖ ≤ ‖taylorSeries_F3C f x n‖ * ‖y‖ ^ n :=
-            norm_apply_diag_le_F3C _ y
+      calc ‖taylorSeries f x n (fun _ => y)‖ ≤ ‖taylorSeries f x n‖ * ‖y‖ ^ n :=
+            norm_apply_diag_le _ y
         _ ≤ C * K ^ n * ‖y‖ ^ n := mul_le_mul_of_nonneg_right (hpb n) (pow_nonneg (norm_nonneg y) n)
         _ = C * q ^ n := by rw [hqdef, mul_pow, mul_assoc]
-    have hsum : Summable fun n => ‖taylorSeries_F3C f x n (fun _ => y)‖ :=
+    have hsum : Summable fun n => ‖taylorSeries f x n (fun _ => y)‖ :=
       Summable.of_nonneg_of_le (fun n => norm_nonneg _) hterm
         ((summable_geometric_of_lt_one hq0 hq1).mul_left C)
     rw [hasSum_iff_tendsto_nat_of_summable_norm hsum]
     have hrem : ∀ n : ℕ, ‖f (x + y) - ∑ i ∈ Finset.range (n + 1),
-        taylorSeries_F3C f x i (fun _ => y)‖ ≤ C * ((n + 1 : ℕ) * q ^ (n + 1)) := by
+        taylorSeries f x i (fun _ => y)‖ ≤ C * ((n + 1 : ℕ) * q ^ (n + 1)) := by
       intro n
       have hT := map_add_eq_sum_add_integral_iteratedFDeriv (n := n) (f := f) (x := x) (y := y)
         (fun t ht => (hf.contDiffAt (isOpen_ball.mem_nhds (hseg t ht))).of_le
           (by exact_mod_cast le_top))
-      have hsumeq : ∑ i ∈ Finset.range (n + 1), taylorSeries_F3C f x i (fun _ => y) =
+      have hsumeq : ∑ i ∈ Finset.range (n + 1), taylorSeries f x i (fun _ => y) =
           ∑ k ∈ Finset.range (n + 1), (k ! : ℝ)⁻¹ • (iteratedFDeriv ℝ k f x (fun _ => y)) := by
         rfl
       rw [hsumeq, hT, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_inv,
@@ -110,7 +109,7 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
         rw [norm_smul, Real.norm_eq_abs, abs_pow]
         calc |1 - t| ^ n * ‖iteratedFDeriv ℝ (n + 1) f (x + t • y) (fun _ => y)‖
             ≤ 1 * (‖iteratedFDeriv ℝ (n + 1) f (x + t • y)‖ * ‖y‖ ^ (n + 1)) :=
-              mul_le_mul (pow_le_one₀ (abs_nonneg _) h1) (norm_apply_diag_le_F3C _ y)
+              mul_le_mul (pow_le_one₀ (abs_nonneg _) h1) (norm_apply_diag_le _ y)
                 (norm_nonneg _) zero_le_one
           _ ≤ 1 * (C * K ^ (n + 1) * (n + 1) ! * ‖y‖ ^ (n + 1)) := by
               gcongr
@@ -134,7 +133,7 @@ theorem analyticAt_of_norm_iteratedFDeriv_le_F3C {f : E → F} {x : E} {r C K : 
       refine h'.congr fun n => ?_
       simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
     have hlim' : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range (n + 1),
-        taylorSeries_F3C f x i (fun _ => y)) atTop (𝓝 (f (x + y))) := by
+        taylorSeries f x i (fun _ => y)) atTop (𝓝 (f (x + y))) := by
       rw [tendsto_iff_norm_sub_tendsto_zero]
       refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hlim
       rw [norm_sub_rev]

@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def radialRims : RimChartLayer carrier radialEdgeLayer radialCircleRegion where
   handleCorner h := Fin.elim0 h
@@ -70,4 +70,4 @@ def radialAdapted : AdaptedEdgeRimDataV2 radialPrepared radialSafe where
     rw [h, preimage_empty, image_empty]
     exact empty_subset _
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem ballVolume_normalizedCenterMetric_one_BDRY2 (hdim : Module.finrank ℝ E = 3)
+theorem ballVolume_normalizedCenterMetric_one (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ) (p : M) :
     (ballVolume (normalizedCenterMetric g ρ hρ) p 1).toReal =
       (ballVolume g p ρ).toReal / ρ ^ 3 := by
@@ -41,7 +41,7 @@ theorem ballVolume_normalizedCenterMetric_one_BDRY2 (hdim : Module.finrank ℝ E
 
 end Volume
 
-theorem bsa06_pair_BDRY2 :
+theorem volume_and_curvature_data_at_scale :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
@@ -60,7 +60,7 @@ theorem bsa06_pair_BDRY2 :
         (0 < distanceToBoundary W g p →
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
             (distanceToBoundary W g p).toReal / r) := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row.{u}
+  obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
   refine ⟨min δS δG, lt_min hδS hδG, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA n w' hn hδn hwn hwc p r hr hru
@@ -85,17 +85,17 @@ theorem bsa06_pair_BDRY2 :
     exact ENNReal.ofReal_pos.mp hd
   exact mul_div_add_three_lt_distance_div_scale hD hRD h2nu hr hru
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
-local instance connectedSpace_interior_BDRY2 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] :
+local instance connectedSpace_interior (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] :
     ConnectedSpace (W.pieceInterior ⊤) :=
-  connectedSpace_pieceInterior_top_BDRY1 W
+  connectedSpace_pieceInterior_top W
 
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem completeSpace_completion_BDRY2 (hcomplete : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
+theorem completeSpace_completion (hcomplete : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
     @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toUniformSpace := by
   let : RiemannianBundle (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
     ⟨ĝ.toRiemannianMetric⟩
@@ -104,7 +104,7 @@ theorem completeSpace_completion_BDRY2 (hcomplete : RiemannianMetricComplete (I 
     ⟨ĝ.inner, ĝ.contMDiff.continuous, fun _ _ _ => rfl⟩
   exact hcomplete.complete
 
-theorem completion_pair_data_BDRY2
+theorem completion_pair_data
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 5 < distanceToBoundary W g q)
@@ -132,17 +132,17 @@ theorem completion_pair_data_BDRY2
   have hd : 5 < (distanceToBoundary W g q).toReal :=
     (ENNReal.ofReal_lt_iff_lt_toReal (by norm_num) htop).mp hq
   have hC : (0 : ℝ) ≤ R / 3 := by positivity
-  have hbud' := buffer_lt_of_bcp04a_BDRY1 hd hr (show 24 * (R / 3) ≤ n by linarith) hbcp
+  have hbud' := buffer_lt_of_bcp04a hd hr (show 24 * (R / 3) ≤ n by linarith) hbcp
   have hbud : ENNReal.ofReal (R * r + 4) ≤ distanceToBoundary W g q := by
     rw [← ENNReal.ofReal_toReal htop]
     exact ENNReal.ofReal_le_ofReal (by nlinarith)
-  have himg := image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq q
+  have himg := image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq q
     (mul_nonneg hR hr.le) hbud
-  have hsub := riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g
+  have hsub := riemannianBallOf_subset_lt_distanceToBoundary W g
     (mul_nonneg hR hr.le) (by norm_num) hbud
   rw [← normalizedCenterMetric_ball ĝ hr q R, ← normalizedCenterMetric_ball g hr q.val R] at himg
   rw [← normalizedCenterMetric_ball g hr q.val R] at hsub
-  have hdata := completion_cut_local_data_BDRY1 W g ĝ (by norm_num) heq hr
+  have hdata := completion_cut_local_data W g ĝ (by norm_num) heq hr
   have hmem : ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ r hr) q R,
       y.val ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val R ∧
         ENNReal.ofReal 4 < distanceToBoundary W g y := fun y hy => by
@@ -158,7 +158,7 @@ theorem completion_pair_data_BDRY2
   · exact (hdata.2.2 q hR hbud).2
 
 omit [ConnectedSpace W.Carrier] in
-theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2 :
+theorem normalized_sequence_hypotheses_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {w' : ℝ}, 0 < w' → w' < euclideanThreeUnitBallVolume →
@@ -194,7 +194,7 @@ theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2 :
           (z j) ((a j : ℝ) / 8),
         SectionalBoundedBelowAt (normalizedCenterMetric (ĝ (a j)) (r j) (hr j)) y
           (-(((a j : ℝ) / 4) ^ 2)⁻¹)) := by
-  obtain ⟨δS, hδS, hpair⟩ := bsa06_pair_BDRY2.{u}
+  obtain ⟨δS, hδS, hpair⟩ := volume_and_curvature_data_at_scale.{u}
   refine ⟨δS, hδS, ?_⟩
   intro K hK A hA w' hw' hwc δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ heq a ha z hz r hr hrz
   have haR : Tendsto (fun j => (a j : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp ha
@@ -209,7 +209,7 @@ theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2 :
       hA h3 (boundaryCounterexampleRatio_mul_le δ₀ h1) hw hwc (z j).val (hr j) (hrz j)
   have hpd : ∀ j, 3 ≤ (a j : ℝ) → ((a j : ℝ))⁻¹ ≤ w' → ∀ {R : ℝ}, 0 ≤ R → 8 * R ≤ (a j : ℝ) →
       _ := fun j h3 hw R hR hRn =>
-    completion_pair_data_BDRY2 (W (a j)) (g (a j)) (ĝ (a j)) (heq (a j)) (z j) (hz j) (hr j)
+    completion_pair_data (W (a j)) (g (a j)) (ĝ (a j)) (heq (a j)) (z j) (hz j) (hr j)
       ((hdat j h3 hw).2.2.2 (lt_of_le_of_lt zero_le (hz j))) hR hRn
   have hv0 : 0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     (volume_lower_at_modified_scale_of_pos (g (a 0)) (z 0).val hw' (hr 0) (hrz 0)).1
@@ -220,7 +220,7 @@ theorem lpa02_normalized_sequence_hypotheses_boundary_BDRY2 :
   · filter_upwards [hev, haR.eventually_ge_atTop 8] with j ⟨h3, hw⟩ h8
     have hvol := (hdat j h3 hw).1
     have heqv := (hpd j h3 hw zero_le_one (by linarith)).2.2.2
-    have hid := ballVolume_normalizedCenterMetric_one_BDRY2 finrank_euclideanSpace_fin (g (a j))
+    have hid := ballVolume_normalizedCenterMetric_one finrank_euclideanSpace_fin (g (a j))
       (hr j) (z j).val
     change ENNReal.ofReal _ ≤ ballVolume (normalizedCenterMetric (ĝ (a j)) (r j) (hr j)) (z j) 1
     rw [heqv]

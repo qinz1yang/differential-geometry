@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.GroupTheory.GroupAction.SubMulAction
 import DifferentialGeometry.Topology.ProjectiveSpace.Real
+import Mathlib.Analysis.Convolution
 
 set_option autoImplicit false
 

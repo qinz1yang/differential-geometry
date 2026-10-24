@@ -10,7 +10,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem stage_markers_one_GAF7 {A X : Type*}
+theorem stage_markers_one {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
     (hvF : ∀ a p, v a (F p) = R a * ζ a p)
@@ -54,7 +54,7 @@ theorem stage_markers_one_GAF7 {A X : Type*}
   refine ⟨fun q a ha => by simpa using h.1 1 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-theorem stage_markers_two_GAF7 {A X : Type*}
+theorem stage_markers_two {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
     (hvF : ∀ a p, v a (F p) = R a * ζ a p)
@@ -148,7 +148,7 @@ theorem stage_markers_two_GAF7 {A X : Type*}
     fun q a ha => by simpa using h.1 2 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-theorem stage_markers_three_GAF7 {A X : Type*}
+theorem stage_markers_three {A X : Type*}
     (v : A → H →L[ℝ] ℝ) (hv : ∀ a, ‖v a‖ ≤ 1) (R : A → ℝ) (hR : ∀ a, 0 < R a)
     (ρ : X → ℝ) (ζ : A → X → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H)
     (hvF : ∀ a p, v a (F p) = R a * ζ a p)

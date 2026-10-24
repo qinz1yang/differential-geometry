@@ -8,7 +8,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 local instance sphereDimension : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
@@ -44,4 +44,4 @@ theorem zeroClosedPiece_cover : range zeroClosedPiece.piece.map = univ :=
 def zeroClosedSeed : ClosedDecompositionCertificate zeroW :=
   closedCertificateOfClosedZeroPiece zeroClosedPiece zeroClosedPiece_cover
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

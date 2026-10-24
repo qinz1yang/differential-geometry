@@ -4,6 +4,15 @@ import Mathlib.Data.Finset.Powerset
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 import DifferentialGeometry.Topology.Connected.CoverBySides
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.GraphBand
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.GraphBand
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 open private exists_compactDomain_of_cylinder_slab from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains

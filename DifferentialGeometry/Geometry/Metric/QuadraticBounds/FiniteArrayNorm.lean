@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 set_option autoImplicit false
 

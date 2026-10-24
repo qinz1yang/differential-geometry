@@ -24,20 +24,20 @@ local instance ballSmooth_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 local instance ballChartsSucc_ASMSPH : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothSucc_ASMSPH : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
+local instance ballSmoothSucc : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 local instance sphereDim_ASMSPH : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
-local instance sphereDimFour_ASMSPH :
+local instance sphereDimFour :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
-local instance halfCharts_ASMSPH : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (1 / 2)) :=
+local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)
 
-local instance halfSmooth_ASMSPH : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
+local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
 def cellInsertion (x : EuclideanSpace ℝ (Fin 3)) : ClosedCell 3 :=

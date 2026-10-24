@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.TimeDerivativeMaintenance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hshape_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
+theorem hshape_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (Cdist : ℝ≥0) {pBase : CutoffParameters}
     {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
     (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
@@ -43,8 +45,8 @@ theorem hshape_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
             ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
-    ∀ X : BlockState_C11W pBase C P g j, X.DistanceData Cdist →
-      ∃ ℓ : BlockLookahead_C11W X,
+    ∀ X : BlockState pBase C P g j, X.DistanceData Cdist →
+      ∃ ℓ : BlockLookahead X,
         ℓ.nextClass.HasReserveQuality Dstar εReserve ∧ ℓ.nextClass.HasDistanceExtension Cdist ∧
         0 < ℓ.rNext ∧ ℓ.rNext ≤ X.radius ∧ ℓ.nextClass.Qall ≤ (ℓ.rNext ^ 2)⁻¹ ∧
         ℓ.rNext * Real.sqrt ℓ.nextClass.Qall ≤ 100 * cMax ∧
@@ -52,7 +54,7 @@ theorem hshape_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
         ∀ accuracyCap : ℝ, 0 < accuracyCap →
           ∃ d : ℝ, 0 < d ∧ d < 1 ∧ d ≤ X.parameters.delta (preparedSpatialHorizon j) ∧
             d ≤ accuracyCap ∧
-          ∃ Y : BlockState_C11W pBase C P g (j + 1),
+          ∃ Y : BlockState pBase C P g (j + 1),
             Y.radius = ℓ.rNext ∧ Y.shift = X.history.time (Fin.last X.history.eventCount) ∧
             Y.offset = X.history.eventCount ∧
             Y.nativeStage = X.native.stage (Fin.last X.native.eventCount) ∧
@@ -61,7 +63,7 @@ theorem hshape_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
             PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
             Nonempty (PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut) := by
   intro X hX
-  obtain ⟨-, hEact, hact⟩ := blockActivation_mem_C11W j
+  obtain ⟨-, hEact, hact⟩ := blockActivation_mem j
   have hBB : (3 : ℝ) ^ j < (3 : ℝ) ^ (j + 1) := by
     have hp : (0 : ℝ) < 3 ^ j := pow_pos (by norm_num) j
     rw [pow_succ]
@@ -76,7 +78,7 @@ theorem hshape_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
   intro εcut Dcut mcut hε hD accuracyCap hcap
   exact (make εcut Dcut mcut hε hD).2 accuracyCap hcap
 
-theorem blockStep_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
+theorem blockStep_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (Cdist : ℝ≥0) {pBase : CutoffParameters}
     {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
     (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
@@ -102,11 +104,11 @@ theorem blockStep_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
             ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
-    BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j :=
-  blockStep_of_astraStepShape_C11W3 j
-    (hshape_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass analytic j)
+    BlockStep pBase C P g Cdist cMax Dstar εReserve j :=
+  blockStep_of_preparedSpatialStepShape j
+    (hshape_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass analytic j)
 
-theorem blockSteps_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
+theorem blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (Cdist : ℝ≥0) {pBase : CutoffParameters}
     {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
     (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
@@ -132,27 +134,27 @@ theorem blockSteps_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
             ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} :
-    ∀ j : ℕ, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j :=
-  fun j => blockStep_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass
+    ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j :=
+  fun j => blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass
     analytic j
 
-theorem exists_blockSteps_of_astra_C11W5 (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
+theorem exists_blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (cMax : ℝ) (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
-      ∀ j : ℕ, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j := by
+      ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, -, prepareClass, analytic, initial⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u} Dstar εReserve hDstar hεReserve
+    exists_closedBirthConstants_strong.{u} Dstar εReserve hDstar hεReserve
   refine ⟨Cdist, hCdist, C, hεs, fun P g => ?_⟩
   obtain ⟨pBase, prepared, -, hres, -, hfixed, hrc, hbase, hdist, -⟩ := initial P g
   have hprep : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist := by
     rw [hfixed, hrc]
     exact prepareClass
   exact ⟨pBase, prepared, hbase, hdist, hres,
-    blockSteps_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

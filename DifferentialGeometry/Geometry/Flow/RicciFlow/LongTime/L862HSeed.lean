@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862SeedStripGen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tower_pinching_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (m : ℕ) (v : Icc (0 : ℝ) (F.tower.history m).toHistory.horizon), ∀ x,
@@ -46,17 +48,17 @@ theorem tower_pinching_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simp [ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
   have hreg := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm
-    (Hp.pinchingShift + v) x).mp (history_region_O3 Hp m v v.2.1 hvm _ rfl x)
+    (Hp.pinchingShift + v) x).mp (history_region Hp m v v.2.1 hvm _ rfl x)
   have hb := hbound (Hp.pinchingShift + v) (le_add_of_nonneg_right v.2.1) _ _ hreg
   have hp := hPhi.pos (metricScalarAt gm x)
   rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin gm x basis horth] at hb
   exact (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le gm basis horth).mpr (by linarith)
 
-theorem hSeed_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (v : Icc (0 : ℝ) N.horizon) (y : (N.stageAt v).Carrier) (r' : ℝ), 0 < r' →
         (∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v) y r',
           SectionalBoundedBelowAt (N.stageMetric (N.activeStage v) v) q (-(r' ^ 2)⁻¹)) →
@@ -82,13 +84,13 @@ theorem hSeed_S139 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
                 (σ * r') := by
-  obtain ⟨Phi, hPhi, hpin⟩ := tower_pinching_S139 Hp
+  obtain ⟨Phi, hPhi, hpin⟩ := tower_pinching Hp
   intro ε K κ τ₁ τ₂ hε hε2 hK hκ hτ₁ hτ₂
   obtain ⟨σ, ℓ, wst, hσ, hσ1, hℓ, hℓτ, hwst, hgen⟩ :=
-    seedStrip_gen_S139.{u} ε K κ τ₁ τ₂ hε hε2 hK hκ hτ₁ hτ₂
+    seedStrip_gen.{u} ε K κ τ₁ τ₂ hε hε2 hK hκ hτ₁ hτ₂
   refine ⟨σ, ℓ, wst, hσ, hσ1, hℓ, hℓτ, hwst, fun s => ?_⟩
   intro N v y r' hr' hsec hvol hgood
-  exact hgen (sliceTowerHistory_CX2 s) hPhi v
-    (fun v' _ x => hpin (sliceTowerIndex_CX2 s) v' x) y r' hr' hsec hvol hgood
+  exact hgen (sliceTowerHistory s) hPhi v
+    (fun v' _ x => hpin (sliceTowerIndex s) v' x) y r' hr' hsec hvol hgood
 
 end DifferentialGeometry.RicciFlow.LongTime

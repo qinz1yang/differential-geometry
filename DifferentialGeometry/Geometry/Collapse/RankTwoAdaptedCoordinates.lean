@@ -227,7 +227,7 @@ private theorem smoothed_rankTwo_anchors
     simp only [map_neg, neg_apply]
   have hdir (j : Fin 2) (x : M) (hx : x ∈ Metric.ball q 3) :
       ∃ u, u ∈ minimizingDirectionsTo g hEnorm {A j} x := by
-    have hx4 : x ∈ Metric.ball q 4 := Metric.ball_subset_ball (by norm_num) hx
+    have hx4 : x ∈ Metric.ball q 4 := _root_.Metric.ball_subset_ball (by norm_num) hx
     have hpos : 0 < dist x (A j) := dist_pos.mpr (by
       intro he
       exact haway j (he ▸ hx4))
@@ -247,7 +247,7 @@ private theorem smoothed_rankTwo_anchors
     have hu1 : ‖u₁‖ = 1 := by rw [norm_tangent_eq_sqrt_gInner hEnorm, hu₁.1, Real.sqrt_one]
     have hgr : |inner ℝ u₀ u₁| ≤ τ := by
       rw [hEnorm.inner_eq]
-      exact hgram x (Metric.ball_subset_ball (by norm_num) hx) u₀ hu₀ u₁ hu₁
+      exact hgram x (_root_.Metric.ball_subset_ball (by norm_num) hx) u₀ hu₀ u₁ hu₁
     apply rankTwo_norm_of_almostOrthonormal hu0 hu1 hε.le (hn 0 u₀ hu₀) (hn 1 u₁ hu₁)
       hgr hsmall
       (mvfderiv (I := I) (pairedCoordinates f) x).toLinearMap
@@ -270,7 +270,7 @@ private theorem smoothed_rankTwo_anchors
     exact (abs_sub_le (f j x) (dist q (A j) - dist x (A j)) (Φ x j)).trans_lt
       (add_lt_add_of_le_of_lt hfa (hvalue j x hx))
   · intro x hx z hz hxz w hw hwz
-    have hx3 : x ∈ Metric.ball q 3 := Metric.ball_subset_ball (by norm_num) hx
+    have hx3 : x ∈ Metric.ball q 3 := _root_.Metric.ball_subset_ball (by norm_num) hx
     have hmd (j : Fin 2) := (((hf j) x hx3).contMDiffAt
       (Metric.isOpen_ball.mem_nhds hx3)).mdifferentiableAt (by simp)
     apply rankTwo_norm_le (by positivity)
@@ -279,7 +279,7 @@ private theorem smoothed_rankTwo_anchors
     have hn := hgrad j x (Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx3).le) u hu
     have hcs := abs_inner_le_sqrt_mul_sqrt g x (gradFun g (F j) x + u) w
     rw [hw, Real.sqrt_one, mul_one] at hcs
-    have ht := htest j x (Metric.ball_subset_ball (by norm_num) hx) z hz hxz u hu w hw hwz
+    have ht := htest j x (_root_.Metric.ball_subset_ball (by norm_num) hx) z hz hxz u hu w hw hwz
     rw [PiLp.sub_apply, pairedCoordinates_deriv hmd, hfder j x hx3 w, PiLp.smul_apply]
     change |g.inner x (-gradFun g (F j) x) w -
       (dist x z)⁻¹ * (Φ z j - Φ x j)| ≤ ε + τ
@@ -432,7 +432,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     exact pairedCoordinates_lipschitz g hEnorm hf hDbound hx hy
   have hclose : ∀ x ∈ Metric.ball q 1, ‖η x - (F.toFun x).fst‖ < γ / 8 := by
     intro x hx
-    have hxR : x ∈ Metric.ball q (R + 3) := Metric.ball_subset_ball (by linarith only [hR4]) hx
+    have hxR : x ∈ Metric.ball q (R + 3) := _root_.Metric.ball_subset_ball (by linarith only [hR4]) hx
     have hh : ‖η x - (F.toFun x).fst‖ ≤ 2 * (ε + τ) := by
       apply rankTwo_norm_le (by positivity)
       intro j
@@ -446,7 +446,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     exact hh.trans_lt herror
   refine ⟨η, pairedCoordinates_smooth hf, hηq, ?_, ?_, hclose, ?_, ?_, ?_⟩
   · intro x hx
-    exact (hD x (Metric.ball_subset_ball (by norm_num) hx)).1
+    exact (hD x (_root_.Metric.ball_subset_ball (by norm_num) hx)).1
   · intro x hx y hy
     exact (hLip x hx y hy).trans
       (mul_le_mul_of_nonneg_right (by linarith only [hγ]) dist_nonneg)
@@ -484,7 +484,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   · exact exists_mem_ball_near_of_splitting F
       (by linarith only [hγ, hγone]) (by linarith only [hνγ, hγ]) hclose
   · intro x hx z hz hxz w hw hwz
-    exact (htest x hx z (Metric.ball_subset_ball (by linarith only [hR4]) hz)
+    exact (htest x hx z (_root_.Metric.ball_subset_ball (by linarith only [hR4]) hz)
       hxz w hw hwz).trans_lt (herror.trans (by linarith only [hγ]))
 
 end DifferentialGeometry.Geometry.Collapse

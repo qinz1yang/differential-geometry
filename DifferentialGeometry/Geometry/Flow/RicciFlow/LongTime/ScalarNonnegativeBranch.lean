@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,47 +15,47 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def EventuallyNonnegativeScalar_R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def EventuallyNonnegativeScalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ x : s.stage.Carrier, 0 ≤ metricScalarAt s.metric x
 
-def NormalizedVolumeVanishes_R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NormalizedVolumeVanishes {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ T : ℝ,
     ∀ s : RegularSlice F.observation, T ≤ s.time →
       normalizedTotalVolume_S13 s < ENNReal.ofReal η
 
-def NoFixedNormalizedSeedSequence_R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def NoFixedNormalizedSeedSequence {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
-  ∀ (S : LatePointSequence_S13 F) (a v : ℝ), 0 < a → 0 < v →
-    ¬ (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v)
+  ∀ (S : LatePointSequence F) (a v : ℝ), 0 < a → 0 < v →
+    ¬ (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem exists_nonnegative_slice_after_CX9
-    (hn : ¬ EventuallyNegativeScalar_S13 F) (B : ℝ) :
+theorem exists_nonnegative_slice_after
+    (hn : ¬ EventuallyNegativeScalar F) (B : ℝ) :
     ∃ s : RegularSlice F.observation, B < s.time ∧ Nonempty s.stage.Carrier ∧
       ∀ x, 0 ≤ metricScalarAt s.metric x := by
   classical
-  simp only [EventuallyNegativeScalar_S13, not_exists, not_forall, not_lt] at hn
+  simp only [EventuallyNegativeScalar, not_exists, not_forall, not_lt] at hn
   obtain ⟨s, hs, hne, hR⟩ := hn B
   exact ⟨s, hs, hne, hR⟩
 
-theorem eventuallyNonnegativeScalar_of_not_negative_R2
-    (H : AnalyticSurgeryProfile F δ) (hn : ¬ EventuallyNegativeScalar_S13 F) :
-    EventuallyNonnegativeScalar_R2 F := by
-  obtain ⟨s₀, _, _, h₀⟩ := exists_nonnegative_slice_after_CX9 hn 0
-  exact ⟨s₀.time, fun s hs => (regularSlice_nonnegative_volume_CX9 H s₀ s hs h₀).1⟩
+theorem eventuallyNonnegativeScalar_of_not_eventuallyNegative
+    (H : AnalyticSurgeryProfile F δ) (hn : ¬ EventuallyNegativeScalar F) :
+    EventuallyNonnegativeScalar F := by
+  obtain ⟨s₀, _, _, h₀⟩ := exists_nonnegative_slice_after hn 0
+  exact ⟨s₀.time, fun s hs => (regularSlice_nonnegative_volume H s₀ s hs h₀).1⟩
 
-theorem normalizedVolumeVanishes_of_physical_bound_CX9
+theorem normalizedVolumeVanishes_of_physical_bound
     (s₀ : RegularSlice F.observation)
     (hbound : ∀ s : RegularSlice F.observation, s₀.time ≤ s.time →
-      sliceTotalVolume_S10 s ≤ sliceTotalVolume_S10 s₀) :
-    NormalizedVolumeVanishes_R2 F := by
-  let V := (sliceTotalVolume_S10 s₀).toReal
-  have hfin : sliceTotalVolume_S10 s₀ ≠ ⊤ :=
+      sliceTotalVolume s ≤ sliceTotalVolume s₀) :
+    NormalizedVolumeVanishes F := by
+  let V := (sliceTotalVolume s₀).toReal
+  have hfin : sliceTotalVolume s₀ ≠ ⊤ :=
     (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := ThreeModel) (M := s₀.stage.Carrier) s₀.metric).measure_univ_lt_top.ne
   have hlimit : Tendsto (fun t : ℝ => (Real.sqrt t⁻¹) ^ 3 * V) atTop (𝓝 0) := by
@@ -68,9 +69,9 @@ theorem normalizedVolumeVanishes_of_physical_bound_CX9
   have htime : s₀.time ≤ s.time := (le_max_left _ _).trans hs
   have hsmall := hT s.time ((le_max_right _ _).trans hs)
   change normalizedTotalVolume s < ENNReal.ofReal η
-  rw [normalizedTotalVolume_eq_S10]
-  calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
-      ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s₀ := by
+  rw [normalizedTotalVolume_eq]
+  calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume s
+      ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume s₀ := by
         gcongr
         exact hbound s htime
     _ = ENNReal.ofReal ((Real.sqrt s.time⁻¹) ^ 3 * V) := by
@@ -78,15 +79,15 @@ theorem normalizedVolumeVanishes_of_physical_bound_CX9
         ENNReal.ofReal_pow (Real.sqrt_nonneg _), ENNReal.ofReal_toReal hfin]
     _ < ENNReal.ofReal η := (ENNReal.ofReal_lt_ofReal_iff hη).mpr hsmall
 
-theorem normalizedVolumeVanishes_of_not_negative_R2
-    (H : AnalyticSurgeryProfile F δ) (hn : ¬ EventuallyNegativeScalar_S13 F) :
-    NormalizedVolumeVanishes_R2 F := by
-  obtain ⟨s₀, _, _, h₀⟩ := exists_nonnegative_slice_after_CX9 hn 0
-  exact normalizedVolumeVanishes_of_physical_bound_CX9 s₀
-    (fun s hs => (regularSlice_nonnegative_volume_CX9 H s₀ s hs h₀).2)
+theorem normalizedVolumeVanishes_of_not_eventuallyNegative
+    (H : AnalyticSurgeryProfile F δ) (hn : ¬ EventuallyNegativeScalar F) :
+    NormalizedVolumeVanishes F := by
+  obtain ⟨s₀, _, _, h₀⟩ := exists_nonnegative_slice_after hn 0
+  exact normalizedVolumeVanishes_of_physical_bound s₀
+    (fun s hs => (regularSlice_nonnegative_volume H s₀ s hs h₀).2)
 
-theorem noFixedNormalizedSeedSequence_of_volumeVanishes_R2
-    (hvol : NormalizedVolumeVanishes_R2 F) : NoFixedNormalizedSeedSequence_R2 F := by
+theorem noFixedNormalizedSeedSequence_of_normalizedVolumeVanishes
+    (hvol : NormalizedVolumeVanishes F) : NoFixedNormalizedSeedSequence F := by
   intro S a v ha hv hseed
   obtain ⟨T, hT⟩ := hvol (v * a ^ 3) (mul_pos hv (pow_pos ha _))
   obtain ⟨j, hj⟩ := ((tendsto_atTop.mp S.times_tendsto) T).exists

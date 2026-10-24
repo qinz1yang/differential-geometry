@@ -21,9 +21,9 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Exp
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -352,15 +352,6 @@ theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
     gradientFun (I := I) g f x = 0 := by
   exact gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
     (mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint (I := I) hmin hx hf)
-
-theorem gradientFun_eq_zero_at_spatial_min
-    [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) {f : M -> Real} {x : M}
-    (hmin : IsLocalMin f x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x) :
-    gradientFun (I := I) g f x = 0 := by
-  exact gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
-    (mfderiv_eq_zero_at_spatial_min (I := I) hmin hf)
 
 def LaplacianNonnegativeAtSpatialMin
     [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]

@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
-namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 private theorem scalar_mem_closure_inter_of_mem_open
     {S U : Set ℂ} (hU : IsOpen U) {x : ℂ}
@@ -261,7 +261,7 @@ private theorem scalar_graph_decomposition
     _ = x0 + (lift (y - P x0) + (eta (X - x0)) • N) := congrArg (x0 + ·) hs
     _ = x0 + lift (y - P x0) + (eta (X - x0)) • N := (add_assoc _ _ _).symm
 
-theorem actual_morrey_forward_phase_scalar_continuation
+theorem morrey_forward_phase_scalar_continuation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -412,7 +412,7 @@ theorem actual_morrey_forward_phase_scalar_continuation
     hhOuter, hhAlt, hrOuter, hrAlt, hchartOuter, hchartAlt, hrightOuter, hrightAlt,
     hsegment, hS, hSO, hSne, happroach, hfront, hparameters, hjets, hcurve,
     hInner, hProper, hUnit, hScaled⟩ :=
-    actual_morrey_forward_phase_graph_cauchy_data G hq aOrig hr hrb hb hd3
+    morrey_forward_phase_graph_cauchy_data G hq aOrig hr hrb hb hd3
       haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
       t₀ α χ hseam
   let rOuter := ψOuter ∘ eOuter.symm
@@ -482,4 +482,4 @@ theorem actual_morrey_forward_phase_scalar_continuation
     hIsoApproach, hIsoOther, T, hT, hyT, hTIso, hTzero,
     K, hKeq, hK, hKne, hKside, hKO, hKzero, hvalues, hgerm⟩
 
-end DifferentialGeometry.Geometry.IMS03ConsumerAudit
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

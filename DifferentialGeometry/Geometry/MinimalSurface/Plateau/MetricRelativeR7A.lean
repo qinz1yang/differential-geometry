@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem bilinear_expand_R7A (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
+theorem bilinear_expand (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
     Φ ξ ξ = ∑ i, ∑ j, (Module.finBasis ℝ E).repr ξ i * (Module.finBasis ℝ E).repr ξ j *
       Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j) := by
   set b := Module.finBasis ℝ E with hb
@@ -27,7 +27,7 @@ theorem bilinear_expand_R7A (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (δ : ℝ), 0 ≤ δ →
+theorem bilinear_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (δ : ℝ), 0 ≤ δ →
     (∀ i j, |Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j)| ≤ δ) →
     ∀ ξ : E, |Φ ξ ξ| ≤ δ * K ^ 2 * ‖ξ‖ ^ 2 := by
   set b := Module.finBasis ℝ E with hb
@@ -40,7 +40,7 @@ theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E 
   have hsum : ∑ i, |b.repr ξ i| ≤ (∑ i, ‖A i‖) * ‖ξ‖ := by
     rw [Finset.sum_mul]
     exact Finset.sum_le_sum fun i _ => hcoord i
-  rw [bilinear_expand_R7A]
+  rw [bilinear_expand]
   calc |∑ i, ∑ j, b.repr ξ i * b.repr ξ j * Φ (b i) (b j)|
       ≤ ∑ i, |∑ j, b.repr ξ i * b.repr ξ j * Φ (b i) (b j)| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ i, ∑ j, |b.repr ξ i * b.repr ξ j * Φ (b i) (b j)| :=
@@ -59,7 +59,7 @@ theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E 
     _ = δ * (∑ i, ‖A i‖) ^ 2 * ‖ξ‖ ^ 2 := by ring
 
 omit [FiniteDimensional ℝ E] in
-theorem continuousOn_chart_symm_derivative_R7A {e : OpenPartialHomeomorph M E}
+theorem continuousOn_chart_symm_derivative {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
     ContinuousOn (fun q : E × E =>
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm q.1 q.2 :
@@ -81,18 +81,18 @@ theorem continuousOn_chart_symm_derivative_R7A {e : OpenPartialHomeomorph M E}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
-theorem continuousOn_chart_quadratic_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem continuousOn_chart_quadratic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
     ContinuousOn (fun q : E × E => g.inner (e.symm q.1)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm q.1 q.2) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm q.1 q.2))
       (Prod.fst ⁻¹' e.target) := by
   let cg := g.toContinuousRiemannianMetric
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨cg.toRiemannianMetric⟩
-  have hv := continuousOn_chart_symm_derivative_R7A he
+  have hv := continuousOn_chart_symm_derivative he
   exact hv.inner_bundle hv
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem bijective_mfderiv_chart_symm_R7A {e : OpenPartialHomeomorph M E}
+theorem bijective_mfderiv_chart_symm {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E} (hy : y ∈ e.target) :
     Function.Bijective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y) := by
   have hy' : y ∈ (e.extend 𝓘(ℝ, E)).target := by
@@ -109,17 +109,17 @@ theorem bijective_mfderiv_chart_symm_R7A {e : OpenPartialHomeomorph M E}
   rw [← hL]
   exact L.bijective
 
-theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem exists_pos_quadratic_lower (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {C' : Set E} (hC' : IsCompact C') (hCt : C' ⊆ e.target) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ y ∈ C', ∀ ξ : E, lam * ‖ξ‖ ^ 2 ≤ g.inner (e.symm y)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) := by
   set q : E × E → ℝ := fun p => g.inner (e.symm p.1)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm p.1 p.2) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm p.1 p.2) with hq
-  have hqc : ContinuousOn q (Prod.fst ⁻¹' e.target) := continuousOn_chart_quadratic_R7A g he
+  have hqc : ContinuousOn q (Prod.fst ⁻¹' e.target) := continuousOn_chart_quadratic g he
   have hqpos : ∀ y ∈ C', ∀ ξ : E, ξ ≠ 0 → 0 < q (y, ξ) := by
     intro y hy ξ hξ
-    have hinj := (bijective_mfderiv_chart_symm_R7A he (hCt hy)).1
+    have hinj := (bijective_mfderiv_chart_symm he (hCt hy)).1
     have hne : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ ≠ 0 := fun h0 =>
       hξ (hinj (h0.trans ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_zero).symm))
     exact g.pos _ _ hne
@@ -170,7 +170,7 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
       exact hq0 y 0
     · exact absurd ⟨(y, ‖ξ‖⁻¹ • ξ), hy, hsph ξ hξ⟩ hK
 
-def chartMetricDiff_R7A (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
+def chartMetricDiff (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (y : E) : E →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun ξ η : E => H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) -
@@ -198,15 +198,15 @@ def chartMetricDiff_R7A (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : Open
       ring)
 
 omit [FiniteDimensional ℝ E] in
-theorem chartMetricDiff_apply_R7A (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem chartMetricDiff_apply (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y ξ η : E) :
-    chartMetricDiff_R7A H H' e y ξ η =
+    chartMetricDiff H H' e y ξ η =
       H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) -
       H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) := rfl
 
-theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem chart_relative_estimate (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {C' : Set E} (hC' : IsCompact C') (hCt : C' ⊆ e.target)
@@ -223,30 +223,30 @@ theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)| ≤
       ε * G.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) := by
-  obtain ⟨lam, hlam, hlow⟩ := exists_pos_quadratic_lower_R7A G he hC' hCt
-  obtain ⟨K, hK0, hKb⟩ := bilinear_bound_R7A (E := E)
+  obtain ⟨lam, hlam, hlow⟩ := exists_pos_quadratic_lower G he hC' hCt
+  obtain ⟨K, hK0, hKb⟩ := bilinear_bound (E := E)
   set δ : ℝ := ε * lam / (K ^ 2 + 1) with hδdef
   have hδ : 0 < δ := by
     rw [hδdef]
     exact div_pos (mul_pos hε hlam) (by linarith [sq_nonneg K])
   set b := Module.finBasis ℝ E with hb
   have hentry : ∀ᶠ n in atTop, ∀ y ∈ C', ∀ i j,
-      |chartMetricDiff_R7A (Gn n) G e y (b i) (b j)| ≤ δ := by
+      |chartMetricDiff (Gn n) G e y (b i) (b j)| ≤ δ := by
     have h : ∀ i j, ∀ᶠ n in atTop, ∀ y ∈ C',
-        |chartMetricDiff_R7A (Gn n) G e y (b i) (b j)| ≤ δ := by
+        |chartMetricDiff (Gn n) G e y (b i) (b j)| ≤ δ := by
       intro i j
       filter_upwards [Metric.tendstoUniformlyOn_iff.mp (hconv (b i) (b j)) δ hδ] with n hn y hy
       have := hn y hy
       rw [Real.dist_eq] at this
-      rw [chartMetricDiff_apply_R7A, abs_sub_comm]
+      rw [chartMetricDiff_apply, abs_sub_comm]
       exact this.le
     have h2 : ∀ᶠ n in atTop, ∀ i j, ∀ y ∈ C',
-        |chartMetricDiff_R7A (Gn n) G e y (b i) (b j)| ≤ δ :=
+        |chartMetricDiff (Gn n) G e y (b i) (b j)| ≤ δ :=
       eventually_all.mpr fun i => eventually_all.mpr fun j => h i j
     filter_upwards [h2] with n hn y hy i j using hn i j y hy
   filter_upwards [hentry] with n hn y hy ξ
-  have hb1 := hKb (chartMetricDiff_R7A (Gn n) G e y) δ hδ.le (hn y hy) ξ
-  rw [chartMetricDiff_apply_R7A] at hb1
+  have hb1 := hKb (chartMetricDiff (Gn n) G e y) δ hδ.le (hn y hy) ξ
+  rw [chartMetricDiff_apply] at hb1
   refine hb1.trans ?_
   have h3 : δ * K ^ 2 ≤ ε * lam := by
     rw [hδdef, div_mul_eq_mul_div, div_le_iff₀ (by linarith [sq_nonneg K])]
@@ -258,7 +258,7 @@ theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     _ ≤ _ := mul_le_mul_of_nonneg_left (hlow y hy ξ) hε.le
 
 omit [FiniteDimensional ℝ E] in
-theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen_R7A {g : ℕ → E → ℝ} {g₀ : E → ℝ}
+theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen {g : ℕ → E → ℝ} {g₀ : E → ℝ}
     {S : Set E}
     (h : TendstoUniformlyOn (fun n => iteratedFDeriv ℝ 0 (g n)) (iteratedFDeriv ℝ 0 g₀)
       atTop S) :
@@ -268,7 +268,7 @@ theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen_R7A {g : ℕ → E → ℝ
   simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_def,
     LinearIsometryEquiv.apply_symm_apply] using h1
 
-theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
+theorem relative_metric_tendsto_of_chart_tendsto [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M} (hB : IsCompact B)
     (hGn : ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, ∀ C' : Set E, IsCompact C' →
@@ -314,12 +314,12 @@ theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
         (fun y => G.inner ((chartAt E x).symm y)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E x).symm y ξ)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E x).symm y η)) atTop (C x) := fun ξ η =>
-      tendstoUniformlyOn_of_iteratedFDeriv_zero_gen_R7A
+      tendstoUniformlyOn_of_iteratedFDeriv_zero_gen
         (hGn _ (IsManifold.chart_mem_maximalAtlas x) (C x) (hCc x)
           (fun y hy => ⟨hrsub x hy.1, hy.2⟩) 0 ξ η)
-    filter_upwards [chart_relative_estimate_R7A G Gn (IsManifold.chart_mem_maximalAtlas x)
+    filter_upwards [chart_relative_estimate G Gn (IsManifold.chart_mem_maximalAtlas x)
       (hCc x) (fun y hy => hrsub x hy.1) hconv hε] with n hn y hy v
-    obtain ⟨ξ, rfl⟩ := (bijective_mfderiv_chart_symm_R7A (IsManifold.chart_mem_maximalAtlas x)
+    obtain ⟨ξ, rfl⟩ := (bijective_mfderiv_chart_symm (IsManifold.chart_mem_maximalAtlas x)
       (hrsub x hy.1)).2 v
     exact hn y hy ξ
   filter_upwards [(eventually_all_finset t).mpr hchart] with n hn x' hx' v
@@ -330,7 +330,7 @@ theorem relative_metric_tendsto_of_chart_tendsto_R7A [T2Space M]
   rw [(chartAt E x).left_inv hxV.1] at h
   exact h v
 
-theorem area_tendsto_of_chart_metric_tendsto_R7A [T2Space M]
+theorem area_tendsto_of_chart_metric_tendsto [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M} (hB : IsCompact B)
     (hGn : ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, ∀ C' : Set E, IsCompact C' →
@@ -343,7 +343,7 @@ theorem area_tendsto_of_chart_metric_tendsto_R7A [T2Space M]
     {q : C(closedDisk, M)} (hqB : range q ⊆ B)
     (hqint : IntegrableOn (riemannianAreaDensity G (diskExtension q)) (Metric.closedBall 0 1)) :
     Tendsto (fun n => riemannianDiskArea (Gn n) q) atTop (𝓝 (riemannianDiskArea G q)) :=
-  area_tendsto_of_metric_tendsto_R7A (fun _ hε => relative_metric_tendsto_of_chart_tendsto_R7A hB
+  area_tendsto_of_metric_tendsto (fun _ hε => relative_metric_tendsto_of_chart_tendsto hB
     hGn hε) hqB hqint
 
 end DifferentialGeometry.Geometry

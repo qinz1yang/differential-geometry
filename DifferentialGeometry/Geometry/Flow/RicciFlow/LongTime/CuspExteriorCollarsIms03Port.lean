@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

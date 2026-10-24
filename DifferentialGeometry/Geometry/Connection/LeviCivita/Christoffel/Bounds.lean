@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
 
 open scoped Manifold BigOperators ContDiff
 
@@ -19,32 +20,11 @@ theorem norm_chartChristoffelContraction_le
       (C * (∑ i, ‖((chartModelBasis E).coord i).toContinuousLinearMap‖) ^ 2 *
         (∑ k, ‖chartModelBasis E k‖)) * ‖u‖ * ‖v‖ := by
   classical
-  let b := chartModelBasis E
-  let c := fun i => ‖(b.coord i).toContinuousLinearMap‖
-  have hc (i) (w : E) : ‖chartCoord (E := E) i w‖ ≤ c i * ‖w‖ :=
-    ((b.coord i).toContinuousLinearMap).le_opNorm w
-  have hterm (i j k) : ‖chartChristoffel g p i j k x * chartCoord i u * chartCoord j v‖ ≤
-      C * (c i * ‖u‖) * (c j * ‖v‖) := by
-    rw [norm_mul, norm_mul]
-    exact mul_le_mul (mul_le_mul (hΓ i j k) (hc i u) (norm_nonneg _) hC)
-      (hc j v) (norm_nonneg _) (mul_nonneg hC (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
-  calc
-    ‖chartChristoffelContraction g p u v x‖ ≤
-        ∑ k, (∑ i, ∑ j, C * (c i * ‖u‖) * (c j * ‖v‖)) * ‖b k‖ := by
-      unfold chartChristoffelContraction
-      apply (norm_sum_le _ _).trans
-      apply Finset.sum_le_sum
-      intro k _
-      rw [norm_smul]
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      apply (norm_sum_le _ _).trans
-      apply Finset.sum_le_sum
-      intro i _
-      exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => hterm i j k)
-    _ = _ := by
-      simp only [Finset.mul_sum, Finset.sum_mul, pow_two]
-      simp only [← Finset.sum_mul, ← Finset.mul_sum]
-      dsimp only [c, b]
-      ring
+  have hΓ' : ∀ i j k, |chartChristoffel g p i j k x| ≤ C :=
+    fun i j k => by simpa only [Real.norm_eq_abs] using hΓ i j k
+  simpa only [chartChristoffelContraction_def, chartCoord_def,
+    Module.Basis.coord_apply] using
+    DifferentialGeometry.Analysis.norm_basis_bilinear_le
+      (chartModelBasis E) (fun i j k => chartChristoffel g p i j k x) hC hΓ' u v
 
 end DifferentialGeometry.Geometry.Connection

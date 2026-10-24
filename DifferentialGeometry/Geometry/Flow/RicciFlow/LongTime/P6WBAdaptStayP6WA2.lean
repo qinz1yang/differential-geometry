@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SLTLocalProdP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -141,12 +142,12 @@ theorem hanchor0_eventSlab_prod_P6WA2
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  @ObservedHistory.hanchor0_eventSlab_prod_P6SP.{u} hWBloc_of_shortSLT_guarded_P6WA2.{u} ε C1' C2'
+  @ObservedHistory.hanchor0_eventSlab_prod.{u} hWBloc_of_shortSLT_guarded.{u} ε C1' C2'
     Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hstayLoc
 
-theorem hanchor0_eventSlab_prod_star_P6WA2
+theorem hanchor0_eventSlab_prod_star
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -270,10 +271,10 @@ theorem hanchor0_eventSlab_prod_star_P6WA2
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hKh
-  exact hanchor0_eventSlab_local_star_P6WA2 hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
+  exact hanchor0_eventSlab_local_star hεcone hC20 hphi hjt htj hcan hpar hθcap hpinch hnot
     hT₀ hRt (fun n => (K n).toHistory) rfl σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT
     has pT seedTrace L hL hCg hgood hwin hdistW
-    (hslabsLoc_cstar_of_hgood_P6SP (by linarith) hjt htj σ hσ y yG R hRpos Tn aSeed haT hsT has pT
+    (hslabsLoc_cstar_of_hgood (by linarith) hjt htj σ hσ y yG R hRpos Tn aSeed haT hsT has pT
       seedTrace L hL hgood hwin hstayLocStar)
 
 end ObservedHistory

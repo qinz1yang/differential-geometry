@@ -22,86 +22,80 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem ClosedRegisterV4.torus_row_numbers_OFC {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D)) :
+theorem ClosedStaticRegister.torus_row_numbers {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) (hT : ClosedStrategyBelow T (closedStrategyCompleteC D)) :
     R.β 2 ≤ 1 / 10000000 ∧ R.later.circle.γ + R.β 2 < 1 / 10 := by
-  obtain ⟨-, hγ1, hβγ, hβ2⟩ := R.gram_request_of_below_V4C hT.complete_caps_V4C.2.2.1
+  obtain ⟨-, hγ1, hβγ, hβ2⟩ := R.gram_request_of_below hT.complete_caps.2.2.1
   refine ⟨by norm_num at hβ2 ⊢; exact hβ2, by linarith⟩
 
 section Rows
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  (R : ClosedRegisterV4 (earlyDataSharedV4 K) T)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  (R : ClosedStaticRegister (earlyDataShared K) T)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) {Kf : ℕ} {δ εr Λz : ℝ}
-  (C : Gaf02ChainEJA (torRegPackets_OFC R hT hlc Kf δ εr Λz) K
-    (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
-    (stageCwAt_V4C R.stage) (registerCadj_RGC K))
+  (C : Gaf02ChainEJA (torRegPackets R hT hlc Kf δ εr Λz) K
+    (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
+    (stageCwAt R.stage) (registerCadj K))
 
-theorem torRegChain_records_OFC :
-    type_of% (C.circle_centre_records_OFC (R.stage.Sig_pos 0)
-      (torRegPackets_origin_mem_OFC R hT hlc) (torRegPackets_origin_coord_OFC R hT hlc)) :=
-  C.circle_centre_records_OFC (R.stage.Sig_pos 0) (torRegPackets_origin_mem_OFC R hT hlc)
-    (torRegPackets_origin_coord_OFC R hT hlc)
+theorem torRegChain_records :
+    type_of% (C.circle_centre_records (R.stage.Sig_pos 0)
+      (torRegPackets_origin_mem R hT hlc) (torRegPackets_origin_coord R hT hlc)) :=
+  C.circle_centre_records (R.stage.Sig_pos 0) (torRegPackets_origin_mem R hT hlc)
+    (torRegPackets_origin_coord R hT hlc)
 
 theorem torRegChain_gaf07_circle_OFC :
-    type_of% (C.gaf07_circle_row_GAFD (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2) ∧
-    type_of% (C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩) ∧
-    type_of% (C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩) ∧
-    type_of% (C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt
-      (R.torus_row_numbers_OFC hT).1 (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩) ∧
-    type_of% (C.gaf07_circle_bundle_GAFC (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2) ∧
+    type_of% (C.circle_row (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2) ∧
+    type_of% (C.toGaf02ChainE.circle_piece C.c_two_lt (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩) ∧
+    type_of% (C.toChain.circle_chart_map C.c_two_lt (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩) ∧
+    type_of% (C.toChain.circle_local_trivial C.c_two_lt
+      (R.torus_row_numbers hT).1 (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩) ∧
+    type_of% (C.circleFiberBundle (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2) ∧
     type_of% C.gaf06_row_GAFD := by
-  exact ⟨C.gaf07_circle_row_GAFD (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2,
-    C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
-    C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
-    C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt
-      (R.torus_row_numbers_OFC hT).1 (R.torus_row_numbers_OFC hT).2
-      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
-        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
-    C.gaf07_circle_bundle_GAFC (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2,
+  exact ⟨C.circle_row (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2,
+    C.toGaf02ChainE.circle_piece C.c_two_lt (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩,
+    C.toChain.circle_chart_map C.c_two_lt (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩,
+    C.toChain.circle_local_trivial C.c_two_lt
+      (R.torus_row_numbers hT).1 (R.torus_row_numbers hT).2
+      ⟨torRegOrigin R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem R hT hlc)⟩,
+    C.circleFiberBundle (R.torus_row_numbers hT).1
+      (R.torus_row_numbers hT).2,
     C.gaf06_row_GAFD⟩
 
-theorem torRegChain_gaf07_strong_OFC (hK : 5 ≤ Kf)
-    (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus_OFC R) 3) :
-    type_of% (C.gaf07_row_strong_GAFD (R.torus_row_numbers_OFC hT).1
-      (R.torus_row_numbers_OFC hT).2 hK oM) :=
-  C.gaf07_row_strong_GAFD (R.torus_row_numbers_OFC hT).1 (R.torus_row_numbers_OFC hT).2 hK oM
-
-theorem torRegChain_edp01_OFC : type_of% C.toGaf02ChainE.edp01_GAFC :=
-  C.toGaf02ChainE.edp01_GAFC
+theorem torRegChain_edp01 : type_of% C.toGaf02ChainE.edp01 :=
+  C.toGaf02ChainE.edp01
 
 theorem torRegChain_zsp02_strong_OFC (hεr : εr < 1 / 2)
-    (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus_OFC R) 3) :
-    (torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM).zero.centres = ∅ ∧
-    type_of% (Gaf02ChainE.zsp02_row_strong_ZSP35
-      (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) C.toGaf02ChainE hεr) :=
-  ⟨rfl, Gaf02ChainE.zsp02_row_strong_ZSP35 (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM)
+    (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
+    (torRegPacketsZ R hT hlc Kf δ εr Λz oM).zero.centres = ∅ ∧
+    type_of% (Gaf02ChainE.row_strong
+      (P := torRegPacketsZ R hT hlc Kf δ εr Λz oM) C.toGaf02ChainE hεr) :=
+  ⟨rfl, Gaf02ChainE.row_strong (P := torRegPacketsZ R hT hlc Kf δ εr Λz oM)
     C.toGaf02ChainE hεr⟩
 
 end Rows

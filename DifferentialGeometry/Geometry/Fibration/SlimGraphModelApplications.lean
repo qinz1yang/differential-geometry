@@ -25,7 +25,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem sgp06_model_inputs
+theorem model_inputs
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
@@ -39,7 +39,7 @@ theorem sgp06_model_inputs
       ∀ u ∈ closedBall a₀ R,
         ‖iteratedFDeriv ℝ 2 (sgpFullGraph L Z i sgn c zsgn zc) u‖ ≤ sgpGraphBound :=
   ⟨fun u _ => ((contDiff_sgpFullGraph L Z i sgn c zsgn zc).of_le (by simp)).contDiffAt,
-    fun u _ => (sgp04_full_model_bounds L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
+    fun u _ => (full_model_bounds L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
       u).2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

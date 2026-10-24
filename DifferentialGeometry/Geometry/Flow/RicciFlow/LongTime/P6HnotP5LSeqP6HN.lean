@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcwwSeqP6HN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataDiagonalP6KD2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,14 +15,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hnotK_of_P5L_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem not_exists_capWindowPoint_of_lateKData {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {q : CutoffParameters},
       AntitoneOn q.neckRadius (Ici 0) →
-      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q → Tendsto q.delta atTop (𝓝 0) →
-      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q →
+      DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q → Tendsto q.delta atTop (𝓝 0) →
+      DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q →
       ∀ (ind : ℕ → ℕ) (Q : ℕ → ℝ), (∀ n, 0 < Q n) →
       ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) →
       ∃ (p : ℕ → CutoffParameters)
@@ -51,14 +52,14 @@ theorem hnotK_of_P5L_capWindow_seq_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (F.tower.history (ind n)).time i.succ ≤
               θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_of_capWindow_seq_P6HN.{u} hε hε'
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_of_capWindow_seq.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C θ hθ P g F q hanti hP5L hδq records ind Q hQ => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, -, hζ, hδ, hdiag⟩ := hall C hθ
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
   have hCb' : ∀ n : ℕ, 0 < min (Cb n) (1 / ((n : ℝ) + 1) ^ 2) ∧
       min (Cb n) (1 / ((n : ℝ) + 1) ^ 2) ≤ 1 / ((n : ℝ) + 1) ^ 2 :=
     fun n => ⟨lt_min (hCb n) (by positivity), min_le_right _ _⟩
-  obtain ⟨Tmin, hT⟩ := diagonalPack_of_lateKdata_P6KD2 (H := F.tower.history) (q := q)
+  obtain ⟨Tmin, hT⟩ := diagonalPack_of_lateKdata (H := F.tower.history) (q := q)
     (fun n => min (Cb n) (1 / ((n : ℝ) + 1) ^ 2)) Rn ζ δ₀ m₀ hCb' hζ hδ ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩
   obtain ⟨p, recordsK, hcan, hδF, hacc, hrad, hord, hbirth, hbirthA⟩ := hT T₀ hT₀ ind

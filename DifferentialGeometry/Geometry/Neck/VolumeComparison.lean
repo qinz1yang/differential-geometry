@@ -105,7 +105,7 @@ theorem volume_controlled_image_ge (d : normalizedDatum g x₀ δ k)
   rw [volume_scale_apply] at hb
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim, sqrt_cube_eq_rpow (1 - δ) hpos.le] at hb
-  simp only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hb
+  simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hb
   rw [volume_controlled_image_eq d hS, sqrt_cube_eq_rpow _ (inv_nonneg.mpr d.scalar_pos.le)]
   have hscale : (metricScalarAt g x₀)⁻¹ ^ (3 / 2 : ℝ) =
       (metricScalarAt g x₀) ^ (-3 / 2 : ℝ) := by
@@ -137,7 +137,7 @@ theorem volume_image_ge (d : normalizedDatum g x₀ δ k)
   rw [volume_scale_apply] at hb
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim, sqrt_cube_eq_rpow (1 - δ) hpos.le] at hb
-  simp only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hb
+  simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hb
   rw [volume_image_eq d hS, sqrt_cube_eq_rpow _ (inv_nonneg.mpr d.scalar_pos.le)]
   have hscale : (metricScalarAt g x₀)⁻¹ ^ (3 / 2 : ℝ) =
       (metricScalarAt g x₀) ^ (-3 / 2 : ℝ) := by

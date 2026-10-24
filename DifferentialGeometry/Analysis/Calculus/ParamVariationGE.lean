@@ -10,7 +10,7 @@ open Set intervalIntegral
 
 namespace DifferentialGeometry.Analysis
 
-theorem sym_second_diff_GE {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
+theorem sym_second_diff {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (h1 : ∀ t ∈ Icc (-ε) ε, HasDerivAt F (G1 t) t)
     (h2 : ∀ t ∈ Icc (-ε) ε, HasDerivAt G1 (G2 t) t) :
     ∃ ξ ∈ Icc (-ε) ε, F ε + F (-ε) - 2 * F 0 = ε ^ 2 * G2 ξ := by
@@ -49,7 +49,7 @@ theorem sym_second_diff_GE {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     exact this
   simpa [hg] using h6
 
-theorem uniform_in_second_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
+theorem uniform_in_second {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L))
     {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ ξ ∈ Icc (-ε₀) ε₀, |ξ| < δ → ∀ s ∈ Icc 0 L, |G ξ s - G 0 s| < η := by
@@ -65,7 +65,7 @@ theorem uniform_in_second_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ :
     exact max_lt hξδ hδ)
   simpa [Real.dist_eq] using this
 
-theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
+theorem integral_second_nonneg {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
     (h1 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => F ε s) (G1 t s) t)
     (h2 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => G1 ε s) (G2 t s) t)
     (hG2 : ContinuousOn (fun p : ℝ × ℝ => G2 p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L))
@@ -79,7 +79,7 @@ theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ
   have hL1 : 0 < L + 1 := by linarith
   set η : ℝ := m / (2 * (L + 1)) with hη
   have hηpos : 0 < η := by positivity
-  obtain ⟨δ, hδ, hu⟩ := uniform_in_second_GE hε₀ hG2 hηpos
+  obtain ⟨δ, hδ, hu⟩ := uniform_in_second hε₀ hG2 hηpos
   set ε : ℝ := min (δ / 2) ε₀ with hε
   have hεpos : 0 < ε := lt_min (by positivity) hε₀
   have hεδ : ε < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
@@ -88,7 +88,7 @@ theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ
   have hmemn : -ε ∈ Icc (-ε₀) ε₀ := ⟨by linarith, by linarith⟩
   have hpt : ∀ s ∈ Icc 0 L, F ε s + F (-ε) s - 2 * F 0 s ≤ ε ^ 2 * (G2 0 s + η) := by
     intro s hs
-    obtain ⟨ξ, hξ, hξe⟩ := sym_second_diff_GE (F := fun e => F e s) (G1 := fun e => G1 e s)
+    obtain ⟨ξ, hξ, hξe⟩ := sym_second_diff (F := fun e => F e s) (G1 := fun e => G1 e s)
       (G2 := fun e => G2 e s) hεpos (fun t ht => h1 s hs t ⟨by linarith [ht.1], by linarith [ht.2]⟩)
       (fun t ht => h2 s hs t ⟨by linarith [ht.1], by linarith [ht.2]⟩)
     have hξabs : |ξ| < δ := by
@@ -132,7 +132,7 @@ theorem integral_second_nonneg_GE {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ
   rw [hz] at hup
   nlinarith [hlow, hup, hfin]
 
-theorem integral_first_eq_zero_GE {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
+theorem integral_first_eq_zero {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL : 0 ≤ L) (hε₀ : 0 < ε₀)
     (h1 : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀, HasDerivAt (fun ε => F ε s) (G1 t s) t)
     (hG1 : ContinuousOn (fun p : ℝ × ℝ => G1 p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L))
     (hFc : ∀ ε ∈ Icc (-ε₀) ε₀, ContinuousOn (F ε) (Icc 0 L))
@@ -150,7 +150,7 @@ theorem integral_first_eq_zero_GE {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (
     ((hFc e he).intervalIntegrable_of_Icc hL)
   have key : ∀ η > 0, |∫ s in (0 : ℝ)..L, G1 0 s| ≤ η * L := by
     intro η hη
-    obtain ⟨δ, hδ, hu⟩ := uniform_in_second_GE hε₀ hG1 hη
+    obtain ⟨δ, hδ, hu⟩ := uniform_in_second hε₀ hG1 hη
     set e : ℝ := min (δ / 2) ε₀ with he
     have hepos : 0 < e := lt_min (by positivity) hε₀
     have heδ : e < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)

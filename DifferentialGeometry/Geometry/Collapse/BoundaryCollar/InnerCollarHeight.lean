@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

@@ -6,6 +6,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import DifferentialGeometry.Topology.Embedding.CompactFrontier
 import DifferentialGeometry.Topology.Order.InfimumAddition
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.WeightedActionLowerBound
 
 set_option autoImplicit false
 noncomputable section
@@ -703,12 +706,27 @@ theorem stageRegularizedAction_ge_of_scalar_lower_bound
     (hscalar : ∀ t ∈ Ioo a b, -B ≤ metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t))
     (hint : IntervalIntegrable (H.stageRegularizedLagrangian j T α) volume a b) :
     -(2 * B / 3) * (b ^ 3 - a ^ 3) ≤ H.stageRegularizedAction j T α a b := by
-  have hh := intervalIntegral.integral_ge_of_mul_sq_le hab hint (C := -(2 * B)) (fun t ht => ?_)
-  · simpa only [neg_div, stageRegularizedAction] using hh
-  have hs := mul_le_mul_of_nonneg_left (hscalar t ht) (by positivity : 0 ≤ 2 * t ^ 2)
-  have hk := metric_inner_self_nonneg (H.stageMetric j (T - t ^ 2)) (α t) (lVelocity α t)
-  dsimp only [stageRegularizedLagrangian]
-  nlinarith
+  let K : ℝ → ℝ := fun t =>
+    (1 / 2 : ℝ) * (H.stageMetric j (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t)
+  let V : ℝ → ℝ := fun t => metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t)
+  have hK : ∀ t ∈ Ioo a b, 0 ≤ K t := by
+    intro t ht
+    exact mul_nonneg (by norm_num)
+      (metric_inner_self_nonneg (H.stageMetric j (T - t ^ 2)) (α t) (lVelocity α t))
+  have hV : ∀ t ∈ Ioo a b, -B ≤ V t := by
+    intro t ht
+    exact hscalar t ht
+  have hint' : IntervalIntegrable (fun t => K t + 2 * t ^ 2 * V t) volume a b := by
+    convert hint using 1
+    funext t
+    simp only [K, V, stageRegularizedLagrangian]
+  have h := DifferentialGeometry.Analysis.intervalIntegral_ge_of_weighted_density_lower_bound
+    hab hK hV hint'
+  have hfun : (fun t => K t + 2 * t ^ 2 * V t) = H.stageRegularizedLagrangian j T α := by
+    funext t
+    simp only [K, V, stageRegularizedLagrangian]
+  rw [hfun] at h
+  simpa only [stageRegularizedAction] using h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import DifferentialGeometry.Geometry.Metric.Pullback.Product
 import DifferentialGeometry.Topology.Morse.EuclideanModel
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section

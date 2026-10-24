@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ErrModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart_O43
 import DifferentialGeometry.Analysis.Calculus.HadamardJets
 import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
 
 set_option autoImplicit false
 
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_cutoff_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+theorem exists_cutoff {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {K U : Set E3} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {P : E3 → W}
     (hP : ContDiffOn ℝ ∞ P U) :
     ∃ (r : ℝ) (P' : E3 → W), 0 < r ∧ cthickening r K ⊆ U ∧ ContDiff ℝ ∞ P' ∧
@@ -51,33 +51,33 @@ theorem exists_cutoff_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     change χ y • P y = P y
     rw [(hχ1 y).1 hy, one_smul]
 
-def thetaS112 (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) :
+def theta (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) :
     E3 × (E3 × (E3 →L[ℝ] E3)) → Tensor0SModel 2 ℝ E3 := fun p =>
-  bilinearTensor02_O43 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
+  bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
     P' p.1)
 
 theorem thetaS112_contDiff {P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)} (hP' : ContDiff ℝ ∞ P') :
-    ContDiff ℝ ∞ (thetaS112 P') := by
-  unfold thetaS112
-  refine bilinearTensor02_contDiff_O43.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
+    ContDiff ℝ ∞ (theta P') := by
+  unfold theta
+  refine bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
   refine pullbackForm.contDiff.comp (ContDiff.prodMk ?_ ?_)
   · exact hP'.comp (contDiff_fst.add (contDiff_fst.comp contDiff_snd))
   · exact contDiff_const.add (contDiff_snd.comp contDiff_snd)
 
 theorem thetaS112_zero (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) (y : E3) :
-    thetaS112 P' (y, 0) = 0 := by
+    theta P' (y, 0) = 0 := by
   have h : pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) = P' y := by
     ext v w
     simp [pullbackForm_apply]
-  change bilinearTensor02_O43 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) -
+  change bilinearTensor02 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) -
     P' y) = 0
   rw [h, sub_self]
-  unfold bilinearTensor02_O43
+  unfold bilinearTensor02
   rw [ContinuousLinearMap.comp_zero]
   ext m
   simp [ContinuousLinearMap.uncurryLeft_apply]
 
-theorem exists_jet_bound_S112 {Z W : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
+theorem exists_jet_bound {Z W : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {Θ : E3 × Z → W} (hΘ : ContDiff ℝ ∞ Θ)
     {K : Set E3} (hK : IsCompact K) (k : ℕ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ i ≤ k + 1, ∀ y ∈ K, ∀ z : Z, ‖z‖ ≤ 1 →

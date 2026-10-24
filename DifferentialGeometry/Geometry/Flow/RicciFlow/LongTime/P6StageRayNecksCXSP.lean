@@ -56,16 +56,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAnc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Neck.PointedRay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.PointedRay
 import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -87,10 +88,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem eventually_stage_ray_necks_of_timeCore_CXSP
+theorem eventually_stage_ray_necks_of_timeCore
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) (hε : ε ≤ coneAccuracy)
+    (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime) (hε : ε ≤ coneAccuracy)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
     (p anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -211,7 +212,7 @@ theorem eventually_stage_ray_necks_of_timeCore_CXSP
       rw [hnorm, hnorm]
       have hC2 : 0 ≤ C2 := zero_le_one.trans Wraw.one_le_comparison_constant
       exact (mul_le_mul_of_nonneg_left hmidup.le hC2).trans_lt hend
-    obtain ⟨neck, hneck⟩ := W.alternative_eq_neck_of_minimizing_scalar_gaps_CXSP
+    obtain ⟨neck, hneck⟩ := W.alternative_eq_neck_of_minimizing_scalar_gaps
       hchartW hε hvpos hvell (hmin n) rfl hleft hright
     exact ⟨W, hchartW, neck, hneck⟩
   refine ⟨hsource, ?_⟩

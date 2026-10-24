@@ -370,7 +370,7 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
     have hq : (β 1)⁻¹ ≤ α i / 4 := by linarith only [hαβ]
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ j) (hρpos j)) j (α i / 4) := by
       rw [hmeq, hball]
-      exact ball_subset_ball hq hy
+      exact _root_.Metric.ball_subset_ball hq hy
     have hs := hsec0 y hy'
     rw [hmeq] at hs
     refine hs.mono ?_

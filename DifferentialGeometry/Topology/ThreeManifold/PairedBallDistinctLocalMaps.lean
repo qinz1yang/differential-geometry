@@ -85,7 +85,7 @@ theorem isLocalDiffeomorphAt_core_left
       (remainingIncidenceChart N endpoint chart s (endpoint s true)) b hbL hbR
       (remainingIncidenceChart_avoids_selected N endpoint chart s true hdisj)
       (ball (0 : E3) 1)
-      (ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)))
+      (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
       ((chart s false).toBallChart.interiorToPunctured y)
     exact hsrc.trans (not_congr ht).symm
   · intro y hy
@@ -171,7 +171,7 @@ theorem isLocalDiffeomorphAt_core_right
       (remainingIncidenceChart N endpoint chart s (endpoint s true)) b hbL hbR
       (remainingIncidenceChart_avoids_selected N endpoint chart s false hdisj)
       (ball (0 : E3) 1)
-      (ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)))
+      (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
       ((chart s true).toBallChart.interiorToPunctured y)
     exact hsrc.trans (not_congr ht).symm
   · intro y hy

@@ -22,7 +22,7 @@ private theorem actual_curvature_quadratic_scale
   change (∑ i, ∑ j, a i * a j * metricRm04StandardAt (scaleMetric c hc g) x
       (v i) (w i) (w j) (v j)) =
     c * ∑ i, ∑ j, a i * a j * metricRm04StandardAt g x (v i) (w i) (w j) (v j)
-  simp_rw [metricRmStandard_scale]
+  simp_rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _

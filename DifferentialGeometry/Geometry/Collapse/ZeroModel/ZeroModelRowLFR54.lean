@@ -2,6 +2,22 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassificati
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypesApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51Applications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52Applications
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowLFR52Applications
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Topology.Attachment.Defs
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false
 
@@ -21,13 +37,13 @@ universe u uEB uHB uB uF uV uEN uHN uN
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance ballChartsRow_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsRow : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothRow_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothRow : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-theorem lfr54_classified_finite_zero_packet :
+theorem classified_finite_zero_packet :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
@@ -97,7 +113,7 @@ theorem lfr54_classified_finite_zero_packet :
         (TangentSpace (𝓡 3) : P.Carrier → Type _)),
       (∀ x (v w : TangentSpace (𝓡 3) x), 0 ≤ g.sectionalCurvature x v w) →
       Collapse.IsCompactNonnegativeType P) := by
-  obtain ⟨hP, hC, -⟩ := lfr51_discCore_types.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
+  obtain ⟨hP, hC, -⟩ := discCore_types.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
   refine ⟨?_, fun hF oV e T hT => hC hF oV e T hT, ?_,
     fun P _ hn g hsec => Collapse.isCompactNonnegativeType_of_finite_metric P hn g hsec⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT
@@ -112,6 +128,6 @@ theorem lfr54_classified_finite_zero_packet :
       rw [h, mul_one]
   · intro F _ _ _ B _ _ _ V _ _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ _ hd oN n hn k hK e hLC77 T hT
     exact discCore_surface_soul_types_of_unit_map_dichotomy.{u} e hd
-      (lfr52_lc77_surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77) T hT
+      (surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77) T hT
 
 end DifferentialGeometry.Geometry.Collapse.ZeroModel

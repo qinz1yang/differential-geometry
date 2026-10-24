@@ -18,12 +18,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem CkCloseInAtlas_id_CX3 (A : CkAtlas_S15 I M) (D : Set M) (k : ℕ)
-    {ε : ℝ} (hε : 0 < ε) : CkCloseInAtlas_CX3 A D k ε id := by
+theorem CkCloseInAtlas_id (A : CkAtlas I M) (D : Set M) (k : ℕ)
+    {ε : ℝ} (hε : 0 < ε) : CkCloseInAtlas A D k ε id := by
   intro i x hx _
   have hxT := A.closedBall_sub i hx
   refine ⟨(extChartAt I (A.ctr i)).map_target hxT, ?_⟩
-  have hz : chartDisplacement_CX3 (I := I) (A.ctr i) id =ᶠ[𝓝 x] (fun _ => (0 : E)) := by
+  have hz : chartDisplacement (I := I) (A.ctr i) id =ᶠ[𝓝 x] (fun _ => (0 : E)) := by
     filter_upwards [(isOpen_extChartAt_target (A.ctr i)).mem_nhds hxT] with y hy
     change extChartAt I (A.ctr i) ((extChartAt I (A.ctr i)).symm y) - y = 0
     rw [(extChartAt I (A.ctr i)).right_inv hy, sub_self]
@@ -43,14 +43,14 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M] in
-theorem CkSmall_mono_CX3 {A : CkAtlas_S15 I M} {X : ∀ p : M, TangentSpace I p}
-    {k l : ℕ} {ε δ : ℝ} (h : CkSmall_S15 g A X k ε) (hlk : l ≤ k) (hεδ : ε ≤ δ) :
-    CkSmall_S15 g A X l δ := by
+theorem CkSmall_mono {A : CkAtlas I M} {X : ∀ p : M, TangentSpace I p}
+    {k l : ℕ} {ε δ : ℝ} (h : CkSmall g A X k ε) (hlk : l ≤ k) (hεδ : ε ≤ δ) :
+    CkSmall g A X l δ := by
   intro i x hx
   exact ⟨((h i x hx).1).trans_le hεδ,
     fun j hj => ((h i x hx).2 j (hj.trans hlk)).trans_le hεδ⟩
 
-theorem transfer_isotopy_of_Ck_close_CX3 (A : CkAtlas_S15 I M)
+theorem transfer_isotopy_of_Ck_close (A : CkAtlas I M)
     {D D1 D2 : Set M} (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover)
     (k : ℕ) (hk : 1 ≤ k) :
@@ -58,25 +58,25 @@ theorem transfer_isotopy_of_Ck_close_CX3 (A : CkAtlas_S15 I M)
       ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
         ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
           (∀ p ∈ O, Manifold.riemannianEDist I p (Φ p) < ENNReal.ofReal ρ) →
-          CkCloseInAtlas_CX3 A D2 k ε' Φ →
+          CkCloseInAtlas A D2 k ε' Φ →
           ∃ (X : ∀ p : M, TangentSpace I p) (Ψ : ℝ → ℝ → M → M) (C : Set M),
-            ContMDiff I I.tangent ∞ (secBundle_S15 X) ∧ CkSmall_S15 g A X k ε ∧
+            ContMDiff I I.tangent ∞ (secBundle X) ∧ CkSmall g A X k ε ∧
             (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
             IsCompact C ∧ ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
               (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2) ∧
             (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
             (∀ s t y, y ∉ C → Ψ s t y = y) ∧
-            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D, Ψ 0 t x = scaledExp_S15 g hEnorm X t x) ∧
+            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D, Ψ 0 t x = scaledExp g hEnorm X t x) ∧
             (∀ x ∈ D, Ψ 0 1 x = Φ x) ∧
             (∀ t : ℝ, |t| ≤ 2 → ∀ i : Fin A.n,
               ∀ x ∈ closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i), ∀ j ≤ k,
-                ‖iteratedFDeriv ℝ j (chartDisplacement_CX3 (I := I) (A.ctr i)
-                  (scaledExp_S15 g hEnorm X t)) x‖ < ε) := by
+                ‖iteratedFDeriv ℝ j (chartDisplacement (I := I) (A.ctr i)
+                  (scaledExp g hEnorm X t)) x‖ < ε) := by
   obtain ⟨O, hO, hD2O, ρ, hρ, χ, _, _, _, _, hfield⟩ :=
-    exists_CkSmall_transfer_field_CX3 g hEnorm A hD1 hD2 hD12 k
-  obtain ⟨η, hη, hiso⟩ := transfer_isotopy_of_field_S15 g hEnorm A hD
+    exists_CkSmall_transfer_field g hEnorm A hD1 hD2 hD12 k
+  obtain ⟨η, hη, hiso⟩ := transfer_isotopy_of_field g hEnorm A hD
     (hDD1.trans ((hD12.trans interior_subset).trans hD2A))
-  obtain ⟨δ, B, hδ, hB, hbound⟩ := transfer_isotopy_Ck_bound_CX3 g hEnorm A k
+  obtain ⟨δ, B, hδ, hB, hbound⟩ := transfer_isotopy_Ck_bound g hEnorm A k
   refine ⟨O, hO, hD2O, ρ, hρ, ?_⟩
   intro ε hε
   let σ : ℝ := min η (min δ (min ε (ε / (2 * B))))
@@ -90,10 +90,10 @@ theorem transfer_isotopy_of_Ck_close_CX3 (A : CkAtlas_S15 I M)
   refine ⟨ε', hε', ?_⟩
   intro Φ hΦ hdist hclose
   obtain ⟨v, _, _, hXs, hXΦ, hX0, hsmall⟩ := hfield Φ hΦ hdist hclose
-  let X : ∀ p : M, TangentSpace I p := fun p => χ p • secOf_S15 v p
+  let X : ∀ p : M, TangentSpace I p := fun p => χ p • secOf v p
   obtain ⟨Ψ, C, hC, hΨ, hself, hcoc, hsupp, heq, _, _⟩ :=
-    hiso X hXs (CkSmall_mono_CX3 g hsmall hk hση)
-  refine ⟨X, Ψ, C, hXs, CkSmall_mono_CX3 g hsmall le_rfl hσε, hX0, hXΦ,
+    hiso X hXs (CkSmall_mono g hsmall hk hση)
+  refine ⟨X, Ψ, C, hXs, CkSmall_mono g hsmall le_rfl hσε, hX0, hXΦ,
     hC, hΨ, hself, hcoc, hsupp, heq, ?_, ?_⟩
   · intro x hx
     rw [heq 1 ⟨zero_le_one, le_rfl⟩ x hx, one_smul]

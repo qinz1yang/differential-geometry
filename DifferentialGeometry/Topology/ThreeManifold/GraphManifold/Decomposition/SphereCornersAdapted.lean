@@ -16,11 +16,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem CircleBundle.tube_disjoint_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
+theorem CircleBundle.tube_disjoint {W : CompactCarrier.{u}} {R : CircleBundle W}
     {V V' : Set R.Base} (h : Disjoint V V') : Disjoint (R.tube V) (R.tube V') := by
   refine Set.disjoint_left.2 ?_
   rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
@@ -28,7 +28,7 @@ theorem CircleBundle.tube_disjoint_CIRCC {W : CompactCarrier.{u}} {R : CircleBun
   subst hxy
   exact Set.disjoint_left.1 h hx hy
 
-theorem CircleBundle.tube_mono_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
+theorem CircleBundle.tube_mono {W : CompactCarrier.{u}} {R : CircleBundle W}
     {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
   image_mono (preimage_mono h)
 
@@ -80,7 +80,7 @@ theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ circClosedSquare �
   fun v hv => ⟨⟨by linarith [(abs_lt.1 hv.1).1], by linarith [(abs_lt.1 hv.1).2]⟩,
     ⟨by linarith [(abs_lt.1 hv.2).1], by linarith [(abs_lt.1 hv.2).2]⟩⟩
 
-theorem rimBox_mono_CIRCC {ρ ρ' : ℝ} (h : ρ ≤ ρ') : rimBox ρ ⊆ rimBox ρ' :=
+theorem rimBox_mono {ρ ρ' : ℝ} (h : ρ ≤ ρ') : rimBox ρ ⊆ rimBox ρ' :=
   fun _ hv => ⟨lt_of_lt_of_le hv.1 h, lt_of_lt_of_le hv.2 h⟩
 
 theorem continuousOn_circWideMap (b e : Bool) :
@@ -133,10 +133,10 @@ theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
   · change 3 / 5 - circHeight _ = _ at hs
     linarith
 
-variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-def sphereRowsW : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
+def sphereRowsW : Rows sphereW (BoundaryTori.empty sphereW) where
   zero := sphereZeroDomains
   cusp := sphereCuspCores
   slim := sphereSlimPieces
@@ -147,8 +147,8 @@ def sphereRowsW : FC39RowsV2 sphereW (BoundaryTori.empty sphereW) where
   labelledTubes := sphereLabelledTubesW J
 
 theorem circDefining_canonicalW (e : sphereEdgeBundle.EdgeEnd) (c : sphereCircleBaseOpens) :
-    circDefining (circActualFace.symm (.vertical e.component)) c = -(circTubeChartW e c).1 ∧
-      circDefining (circActualFace.symm (.horizontal (J.horizontal e))) c =
+    circDefining (circFace.symm (.vertical e.component)) c = -(circTubeChartW e c).1 ∧
+      circDefining (circFace.symm (.horizontal (J.horizontal e))) c =
         -(circTubeChartW e c).2 := by
   rw [circTubeChartW_eq]
   exact circDefining_canonical J e c
@@ -158,7 +158,7 @@ def sphereGlobalFacesW : GlobalFaceFunctions (sphereRowsW J) where
   cbase_subset _ _ := trivial
   Face := Fin 4
   finite := inferInstance
-  actualFace := circActualFace
+  actualFace := circFace
   fn := circDefining
   smooth f := (circDefining_smooth f).contMDiffOn
   zero_regular f c _ _ := circDefining_regular f c
@@ -174,7 +174,7 @@ def sphereGlobalFacesW : GlobalFaceFunctions (sphereRowsW J) where
   double_registered c _ f f' hne h h' := circDefining_double_registered J c f f' hne h h'
   canonical_near_corner e c _ := circDefining_canonicalW J e c
 
-def spherePreparedW : FC39Prepared sphereW (BoundaryTori.empty sphereW) where
+def spherePreparedW : Prepared sphereW (BoundaryTori.empty sphereW) where
   rows := sphereRowsW J
   globalFaces := sphereGlobalFacesW J
 
@@ -200,8 +200,8 @@ def sphereLabelledCompatibilityW :
   endOfCorner := circEndOfCorner
   corner_center k := sphere_corner_center J k
   endpoint_label h b := (circEndOfCorner_handle h b).symm
-  first_label h b := circActualFace_first h b
-  second_label h b := circActualFace_second J h b
+  first_label h b := circFace_first h b
+  second_label h b := circFace_second J h b
   height_eq h b _ hp := circRim_height (finTwoEquiv h) b ((mem_circRim_source _ _).1 hp)
   horizontal_eq h b _ hp := circRim_horizontal J h b ((mem_circRim_source _ _).1 hp)
   target_full h b := sphereRim_target_full h b
@@ -210,17 +210,17 @@ def sphereLabelledCompatibilityW :
 def circSafeBase (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens sphereCircleBaseOpens :=
   ⟨circCornerChartW (circEndSide e) (circEndEnd e) '' rimBox (9 / 4),
     (circCornerChartW (circEndSide e) (circEndEnd e)).toOpenPartialHomeomorph.isOpen_image_of_subset_source
-      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM _)
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox _)
       (by rw [show (circCornerChartW (circEndSide e) (circEndEnd e)).toOpenPartialHomeomorph.source
             = (circCornerChartW (circEndSide e) (circEndEnd e)).source from rfl,
           circCornerChartW_source]
-          exact rimBox_mono_CIRCC (by norm_num))⟩
+          exact rimBox_mono (by norm_num))⟩
 
 theorem circSafeBase_subset (e : sphereEdgeBundle.EdgeEnd) :
     (circSafeBase e : Set sphereCircleBaseOpens) ⊆ circTubeBaseW e := by
   rintro _ ⟨v, hv, rfl⟩
   exact (circCornerChartW (circEndSide e) (circEndEnd e)).map_source
-    (by rw [circCornerChartW_source]; exact rimBox_mono_CIRCC (by norm_num) hv)
+    (by rw [circCornerChartW_source]; exact rimBox_mono (by norm_num) hv)
 
 theorem rimBase_mem_circSafeBase (e : sphereEdgeBundle.EdgeEnd) : J.rimBase e.1 ∈ circSafeBase e := by
   rw [rimBase_eq_circCorner J e]
@@ -232,7 +232,7 @@ theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
   refine closure_minimal ?_ (isCompact_circWideMap_square _ _ (by norm_num)).isClosed
   change sphereCircleBundle.tube (circCornerChartW (circEndSide e) (circEndEnd e) '' rimBox (9 / 4))
     ⊆ _
-  rw [tube_circCornerChartW_image _ _ (rimBox_mono_CIRCC (by norm_num))]
+  rw [tube_circCornerChartW_image _ _ (rimBox_mono (by norm_num))]
   exact image_mono (prod_mono subset_rfl (rimBox_subset_closedSquare _))
 
 theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
@@ -241,7 +241,7 @@ theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
   have h := tube_circCornerChartW_image (circEndSide e) (circEndEnd e)
     (circClosedSquare_subset (show (9 / 4 : ℝ) < 5 / 2 by norm_num))
   rw [← h]
-  refine CircleBundle.tube_mono_CIRCC ?_
+  refine CircleBundle.tube_mono ?_
   rintro _ ⟨v, hv, rfl⟩
   exact (circCornerChartW (circEndSide e) (circEndEnd e)).map_source
     (by rw [circCornerChartW_source]; exact circClosedSquare_subset (by norm_num) hv)
@@ -250,7 +250,7 @@ theorem circSafe_closure_disjoint : Pairwise fun e e' : sphereEdgeBundle.EdgeEnd
     Disjoint (closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)))
       (closure (sphereCircleBundle.tube (circSafeBase e' : Set sphereCircleBaseOpens))) := by
   intro e e' hne
-  exact ((CircleBundle.tube_disjoint_CIRCC (circTubeBaseW_disjoint hne)).mono
+  exact ((CircleBundle.tube_disjoint (circTubeBaseW_disjoint hne)).mono
     ((closure_tube_circSafeBase e).trans (circWideMap_square_subset_tubeW e))
     ((closure_tube_circSafeBase e').trans (circWideMap_square_subset_tubeW e')))
 
@@ -288,14 +288,14 @@ theorem closure_circRim_target_subset (h : Fin 2) (b : Bool) :
   have he : circEndEnd (sphereEdgeEndEquiv (h, b)) = b := circEndEnd_apply h b
   have hT : (circRim (finTwoEquiv h) b).target =
       circWideMap (finTwoEquiv h) b '' (univ ×ˢ rimBox 2) := by
-    rw [circRim_target_eq, ← tube_circCornerChartW_image _ _ (rimBox_mono_CIRCC (by norm_num)),
+    rw [circRim_target_eq, ← tube_circCornerChartW_image _ _ (rimBox_mono (by norm_num)),
       ← (circCornerChart (finTwoEquiv h) b).image_source_eq_target, circCornerChart_source]
     rfl
   have hsafe : sphereCircleBundle.tube (circSafeBase (sphereEdgeEndEquiv (h, b)) : Set sphereCircleBaseOpens) =
       circWideMap (finTwoEquiv h) b '' (univ ×ˢ rimBox (9 / 4)) := by
     change sphereCircleBundle.tube (circCornerChartW (circEndSide (sphereEdgeEndEquiv (h, b)))
       (circEndEnd (sphereEdgeEndEquiv (h, b))) '' rimBox (9 / 4)) = _
-    rw [hs, he, tube_circCornerChartW_image _ _ (rimBox_mono_CIRCC (by norm_num))]
+    rw [hs, he, tube_circCornerChartW_image _ _ (rimBox_mono (by norm_num))]
   rw [hT, hsafe]
   refine closure_minimal (image_mono (prod_mono subset_rfl (rimBox_subset_closedSquare 2)))
     (isCompact_circWideMap_square _ _ (by norm_num)).isClosed |>.trans ?_
@@ -322,7 +322,7 @@ theorem sphere_rounding_in_safe :
   change sphereCircleProj x ∈ circCornerChartW (circEndSide (circEndOfCorner k))
     (circEndEnd (circEndOfCorner k)) '' rimBox (9 / 4)
   rw [circEndOfCorner_apply, circEndSide_apply, circEndEnd_apply, Equiv.apply_symm_apply, ← hvk]
-  exact ⟨v, rimBox_mono_CIRCC (by norm_num) hv, rfl⟩
+  exact ⟨v, rimBox_mono (by norm_num) hv, rfl⟩
 
 def sphereAdaptedEdgeRimData : AdaptedEdgeRimData (spherePreparedW J) (sphereSafe J) where
   edges := sphereEdgeLayer
@@ -365,4 +365,4 @@ theorem sphereJointRegressionC (b : Bool) :
         (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
   ⟨(sphereRegressionCW sphereJunctions 0 b).2.1, (sphereRegressionCW sphereJunctions 0 b).2.2.2.2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

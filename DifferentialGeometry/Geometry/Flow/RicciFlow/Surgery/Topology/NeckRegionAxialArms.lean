@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornNeckImprovement
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 noncomputable section
 
@@ -27,7 +31,7 @@ private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric
       ((riemannianEDistOf g x y).toReal + 1)
     change riemannianEDistOf g x y < ENNReal.ofReal _
     rw [ENNReal.ofReal_add ENNReal.toReal_nonneg zero_le_one, ENNReal.ofReal_toReal hfin,
-      ENNReal.ofReal_one]
+      _root_.ENNReal.ofReal_one]
     exact ENNReal.lt_add_right hfin one_ne_zero
   let _ : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I3) x
   let _ : SigmaCompactSpace C := (isClosed_connectedComponent (x := x)).sigmaCompactSpace

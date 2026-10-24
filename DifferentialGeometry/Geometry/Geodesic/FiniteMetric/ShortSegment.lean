@@ -223,8 +223,7 @@ theorem eq_expMap_of_short_segment [NeZero (Module.finrank ℝ E)] (hr : 2 ≤ r
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
   rcases eq_or_lt_of_le hℓ with hℓ0 | hℓ0
-  ·
-    subst hℓ0
+  · subst hℓ0
     have : Nontrivial E := Module.nontrivial_of_finrank_pos (NeZero.pos (Module.finrank ℝ E))
     obtain ⟨v, hv⟩ := exists_ne (0 : E)
     have hgv : 0 < g.inner x v v := g.pos x v hv

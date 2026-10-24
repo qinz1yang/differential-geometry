@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 theorem radialPartitionedFace {f : Fin 4} (hf : radialFaces.faceKind f = .partitioned) :
     f = 3 := by
@@ -83,4 +83,4 @@ def radialLoopLayer : ArcLayer carrier radialEdgeLayer radialCircleRegion
   arcAnnulus_end := fun j => Fin.elim0 j
   arcBase_end := fun j => Fin.elim0 j
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

@@ -19,7 +19,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 noncomputable def section34GraphResidualCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (t : Finset Ea) : Set M :=
-  closure (simplexBody 𝒦 t \ ⋃ w : Section34VertexIndex 𝒦 𝒦',
+  closure (simplexBody 𝒦 t \ ⋃ w : VertexIndex 𝒦 𝒦',
     section34GraphVertexCell 𝒦 𝒦' w)
 
 variable [T2Space M] {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
@@ -47,11 +47,11 @@ theorem section34GraphResidualCell_subset {t : Finset Ea} (ht : t ∈ 𝒦.compl
 
 theorem locallyFinite_section34GraphResidualCell
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) (k : ℕ) :
-    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {s : Section34SimplexIndex 𝒦 k |
+    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {s : SimplexIndex 𝒦 k |
       (section34GraphResidualCell 𝒦 𝒦' s.1 ∩ V).Nonempty}.Finite := by
-  have hlf : LocallyFinite fun s : Section34SimplexIndex 𝒦 k =>
+  have hlf : LocallyFinite fun s : SimplexIndex 𝒦 k =>
       (Subtype.val : U → M) ⁻¹' simplexBody 𝒦 s.1 := by
-    let f : Section34SimplexIndex 𝒦 k → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
+    let f : SimplexIndex 𝒦 k → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
     apply (locallyFinite_simplexBody_subtype 𝒦).comp_injective (g := f)
     intro s t hst
     exact Subtype.ext (congrArg (fun r : 𝒦.complex.faces => r.1) hst)
@@ -67,11 +67,11 @@ theorem locallyFinite_section34GraphResidualCell
 theorem eq_iUnion_section34GraphVertexCell_union_residuals [FiniteDimensional ℝ Ea]
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex) :
-    U = (⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) ∪
-      ⋃ t : Section34SimplexIndex 𝒦 4, section34GraphResidualCell 𝒦 𝒦' t.1 := by
+    U = (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) ∪
+      ⋃ t : SimplexIndex 𝒦 4, section34GraphResidualCell 𝒦 𝒦' t.1 := by
   apply Subset.antisymm
   · intro x hx
-    by_cases hxN : x ∈ ⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w
+    by_cases hxN : x ∈ ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w
     · exact Or.inl hxN
     · obtain ⟨p, hp, rfl⟩ := 𝒦.bijOn.surjOn hx
       obtain ⟨s, hs, hps⟩ := 𝒦.complex.mem_space_iff.mp hp
@@ -117,7 +117,7 @@ theorem image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell
 
 theorem exists_isPLCellOn_section34GraphResidualTriangle [FiniteDimensional ℝ Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s : Section34SimplexIndex 𝒦 3) :
+    (s : SimplexIndex 𝒦 3) :
     ∃ B, IsPLCellOn 2 (section34GraphResidualCell 𝒦 𝒦' s.1) B := by
   classical
   let N := (derivedNeighborhood 𝒦'.complex

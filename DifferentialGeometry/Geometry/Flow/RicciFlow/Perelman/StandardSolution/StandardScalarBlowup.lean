@@ -206,7 +206,7 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
   let r := min r₀ 1
   have hr : 0 < r := lt_min hr₀ zero_lt_one
   have hBU : Metric.ball y r ⊆ U :=
-    (Metric.ball_subset_ball (min_le_left _ _)).trans hball
+    (_root_.Metric.ball_subset_ball (min_le_left _ _)).trans hball
   let B := Metric.ball y r
   let Λ := Real.exp (18 * K * T)
   let V := Real.sqrt (Λ ^ 3)
@@ -302,7 +302,7 @@ theorem PartialStandardSolution.terminalRegularRegion_eq_bot_or_top
     filter_upwards [htimeLimit.eventually (Ioi_mem_nhds ha.2)] with n hn
     apply (hvolume (time n) ⟨hn.le, (htime n).2⟩).trans
     apply measure_mono
-    exact (Metric.ball_subset_ball hr1).trans
+    exact (_root_.Metric.ball_subset_ball hr1).trans
       (S.euclidean_ball_subset_riemannianBallOf (hdomain n) y x le_rfl)
   have hfalse : ENNReal.ofReal v ≤ 0 := ge_of_tendsto hcollapse hpositive
   exact ((ENNReal.ofReal_pos.mpr hv).not_ge hfalse).elim
@@ -369,7 +369,7 @@ theorem exists_standard_scalar_lower_bound_at_nonregular_point :
         tendsto_const_nhds.div_atTop hnat
       simpa only [sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub hzero
     have hblow := S.scalar_tendsto_atTop_at_nonregular_point (by norm_num) le_rfl
-      (by simpa only [ENNReal.ofReal_one] using hSl) x hx
+      (by simpa only [_root_.ENNReal.ofReal_one] using hSl) x hx
       (fun _ => x) tendsto_const_nhds time
       (fun n => ⟨ht.1.trans (htime n).1, (htime n).2⟩) htimeLimit
     have hcont : ContinuousOn (fun s => metricScalarAt (S.metric s) x) (Ico t 1) := by

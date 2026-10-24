@@ -78,17 +78,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNS_GAF
+local instance instMetricNS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNS_GAF
+local instance instChartedNS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCS_GAF
+local instance instMetricCS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
@@ -105,7 +105,7 @@ def gafCircleMarker
     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
   blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
-theorem gaf02_stageOne_sourceCutoff
+theorem stageOne_sourceCutoff
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -149,9 +149,9 @@ theorem gaf02_stageOne_sourceCutoff
     have h := P.toLocalChartFamilyQ.circle_cutoff_apply hj p
     simp only [mem_ball.mp hp, ↓reduceIte] at h
     rw [h]
-    refine circleCutoffBump_LC87.one_of_mem_closedBall ?_
+    refine circleCutoffBump.one_of_mem_closedBall ?_
     rw [mem_closedBall, dist_zero_right]
-    have h8 : (circleCutoffBump_LC87 : ContDiffBump (0 : ℝ²)).rIn = 8 := rfl
+    have h8 : (circleCutoffBump : ContDiffBump (0 : ℝ²)).rIn = 8 := rfl
     rw [h8]
     exact le_of_lt (lt_trans hη (by norm_num))
   have hcount : ∀ p, (Finset.univ.filter fun j : P.circle.finite_centres.toFinset =>

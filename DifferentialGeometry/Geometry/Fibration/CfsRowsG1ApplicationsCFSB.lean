@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 theorem cfs26_row_C14Z_CFSB {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz oM)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) :
@@ -43,7 +43,7 @@ theorem cfs26_row_C14Z_CFSB {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) q' =
         x →
       3 / 5 * ρ q ≤ ρ q' ∧ ρ q' ≤ 5 / 3 * ρ q) := by
-  have h := cfs26_row_CFSB P.toLocalChartPackets hΔ hΛ hsmall hσs hσs1
+  have h := support_scale_comparison P.toLocalChartPackets hΔ hΛ hsmall hσs hσs1
   exact ⟨h.1, h.2.2.2.2.2.1⟩
 
 namespace Gaf02Chain
@@ -52,7 +52,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem cfs26_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem cfs26 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ a p, 0 < cgpMarker P.toLocalChartFamily P.zero a
         (cgpGlobalMap P.toLocalChartFamily P.zero p) →
       3 * ρ (cgpMarkerCentre P.toLocalChartFamily a) / 4 ≤ ρ p ∧
@@ -62,11 +62,11 @@ theorem cfs26_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) x =
           ρ (cgpMarkerCentre P.toLocalChartFamily a)) := by
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -⟩ := C.std
-  have h := cfs26_row_CFSB P hΔ hΛ C.small_BAS hσs hσs1
+  have h := support_scale_comparison P hΔ hΛ C.small hσs hσs1
   exact ⟨h.2.2.1, h.2.2.2.2.1⟩
 
 open Classical in
-theorem cfs24_stage_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem stage (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
       (fun x => S st * ρ (C.sel st x)) (C.plane st))
@@ -85,7 +85,7 @@ theorem cfs24_stage_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (hz : (gafStageQ P.toLocalChartFamily P.zero st).starProjection z ∈
       ball x (S st * ρ (C.sel st x))) (hTz : blockRestrict Tg z = 0) :
     blockRestrict Tg (![C.Ψ₁, C.Ψ₂, C.Ψ₃] st z) = 0 := by
-  have h := (cfs24_row_CFSB C st O hO Tg hx hZL).2.2.2
+  have h := (marker_locality C st O hO Tg hx hZL).2.2.2
   have hstage : ∀ j : Fin 3, (![C.Ψ₁, C.Ψ₂, C.Ψ₃] j) =
       adjustmentMap (gafStageQ P.toLocalChartFamily P.zero j)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero j).starProjection

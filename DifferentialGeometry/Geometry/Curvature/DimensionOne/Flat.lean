@@ -57,7 +57,7 @@ theorem metricRm04At_eq_zero_of_finrank_le_one
     fin_cases i <;> rfl
   rw [hv]
   change metricRm04StandardAt (I := I) g x (v 0) (v 1) (v 2) (v 3) = 0
-  rw [DifferentialGeometry.rm04_eq_inner_riem,
+  rw [DifferentialGeometry.eq_inner_riem,
     riemannOp_eq_zero_of_finrank_le_one (LeviCivita g) hE, map_zero]
 
 theorem metricScalarAt_eq_zero_of_finrank_le_one

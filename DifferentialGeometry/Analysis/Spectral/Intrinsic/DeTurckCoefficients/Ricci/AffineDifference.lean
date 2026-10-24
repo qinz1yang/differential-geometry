@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Analysis.Calculus.CompactBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -37,13 +38,11 @@ private lemma exists_bound_of_contDiffOn_int
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f y| ≤ C := by
   classical
-  have hcont : ContinuousOn f K := (hf.continuousOn).mono hKsub
-  by_cases hKne : K.Nonempty
-  · have hcont_abs : ContinuousOn (fun y => |f y|) K :=
-      continuous_abs.comp_continuousOn hcont
-    obtain ⟨y₀, hy₀K, hy₀max⟩ := hK.exists_isMaxOn hKne hcont_abs
-    exact ⟨|f y₀|, abs_nonneg _, fun y hy => hy₀max hy⟩
-  · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_nonneg_abs_bound_of_finite_continuousOn
+      (K := K) hK (ι := Unit) (f := fun _ => f)
+      (fun _ => (hf.continuousOn).mono hKsub)
+  exact ⟨C, hC_nn, fun y hy => hC y hy ()⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma exists_uniform_bound_of_int_family
@@ -52,15 +51,8 @@ private lemma exists_uniform_bound_of_int_family
     (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (interior (extChartAt I α).target))
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ i, |f i y| ≤ C := by
-  classical
-  have hbound : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f i y| ≤ C := fun i =>
-    exists_bound_of_contDiffOn_int (I := I) α (hf i) hK hKsub
-  choose C hC_nn hC_bd using hbound
-  refine ⟨Finset.univ.sup' Finset.univ_nonempty C, ?_, ?_⟩
-  · exact le_trans (hC_nn (Classical.arbitrary ι))
-      (Finset.le_sup' C (Finset.mem_univ (Classical.arbitrary ι)))
-  · intro y hy i
-    exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))
+  exact DifferentialGeometry.Analysis.Calculus.exists_nonneg_abs_bound_of_finite_continuousOn
+    (K := K) hK (f := f) (fun i => (hf i).continuousOn.mono hKsub)
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma partialDeriv_contDiffOn_int_of_contDiffOn

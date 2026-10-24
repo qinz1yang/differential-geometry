@@ -70,7 +70,7 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
   let f : EuStd → ℝ := fun z => -(densityOnEuclid q α z * dirichletLaplacian q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))
   let hu : DeGiorgi.MemW1pWitness 2 U Ω :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs
+    (memWkp_chartInverse q α hΩ hΩc hΩs
       (u : H1ComplDirichlet q)).memW1p.someWitness
   let D := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs
   have hgrad (i : Fin (Module.finrank ℝ EuN)) :

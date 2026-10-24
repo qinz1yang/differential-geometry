@@ -30,19 +30,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem slim_cutoff_apply_BAUGP
+theorem slim_cutoff_apply
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
-    (L.slim.centre j hj).cutoff_BCNT x =
+    (L.slim.centre j hj).cutoff x =
       if dist x j < 10 ^ 6 * Δ * ρ j then
-        slimCutoffProfile_LC87 ((L.slim.centre j hj).coord_BCG2 x / (10 ^ 5 * Δ)) else 0 := by
+        slimCutoffProfile ((L.slim.centre j hj).coord x / (10 ^ 5 * Δ)) else 0 := by
   classical
   have hmem : dist x j < 10 ^ 6 * Δ * ρ j ↔ (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := by
     rw [inv_mul_lt_iff₀ (hρ j)]
     constructor <;> intro h <;> linarith
   have h := L.slim_cutoff_eq j hj
-  have h2 : (L.slim.centre j hj).cutoff_BCNT x = Set.indicator {y | (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ}
-      (fun y => slimCutoffProfile_LC87 ((L.slim.centre j hj).coord_BCG2 y / (10 ^ 5 * Δ))) x :=
+  have h2 : (L.slim.centre j hj).cutoff x = Set.indicator {y | (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ}
+      (fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ))) x :=
     congrFun h x
   rw [h2, indicator_apply]
   by_cases hx : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ
@@ -51,13 +51,13 @@ theorem slim_cutoff_apply_BAUGP
   · have hx' : ¬ dist x j < 10 ^ 6 * Δ * ρ j := fun h => hx (hmem.mp h)
     simp only [Set.mem_ofPred_eq, hx, hx', ↓reduceIte]
 
-theorem circle_cutoff_apply_BAUGP
+theorem circle_cutoff_apply
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.circle.centres) (x : X) :
     let c := L.circle.chart j hj
     let ζ := L.circle.cutoff j
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-    ζ x = if @dist X mX.toDist x j < 200 * ρ j then circleCutoffBump_LC87 (c.coord x) else 0 := by
+    ζ x = if @dist X mX.toDist x j < 200 * ρ j then circleCutoffBump (c.coord x) else 0 := by
   classical
   have hcen := L.circle.chart_center j hj
   have h := L.circle_cutoff_eq j hj
@@ -71,7 +71,7 @@ theorem circle_cutoff_apply_BAUGP
     rw [inv_mul_lt_iff₀ (hρ j)]
     constructor <;> intro h <;> linarith
   rw [h']
-  change (ball c.center 200).indicator (fun y => circleCutoffBump_LC87 (c.coord y)) x = _
+  change (ball c.center 200).indicator (fun y => circleCutoffBump (c.coord y)) x = _
   rw [indicator_apply]
   by_cases hx : @dist X mX.toDist x j < 200 * ρ j
   · have hx' := hmem.mpr hx

@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -41,7 +41,7 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_stageGeometry_cutFacts_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_stageGeometry_cutFacts (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))
     (zc : BoundaryZeroCuspExit74b C.toChain dec) :
@@ -55,9 +55,9 @@ theorem exists_stageGeometry_cutFacts_OBD (dec : BoundaryActualDecompositionV2b 
             P.cut.edgeHeight x ≤ P.stageGeometry.edge.level})) ∧
       IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) ∧
       IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) := by
-  obtain ⟨P⟩ := C.exists_stageGeometry74b_OBD dec geom hint zc
-  exact ⟨P, P.circle_proper_OBD, P.edge_proper_OBD, C.circle_cbase_compact_OBD P geom,
-    C.edge_cbase_compact_OBD P geom⟩
+  obtain ⟨P⟩ := C.exists_stageGeometry74b dec geom hint zc
+  exact ⟨P, P.circle_proper, P.edge_proper, C.circle_cbase_compact P geom,
+    C.edge_cbase_compact P geom⟩
 
 end BoundaryGaf02ChainE
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetQ0P6HA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_lateLambda_P6HA (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) :
+theorem exists_lateLambda (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) :
     ∃ T : ℝ, ∀ τ : ℝ, T ≤ τ → q.recenterConstant * q.delta τ ≤ 1 / 2 := by
   have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
   obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp
@@ -21,19 +22,19 @@ theorem exists_lateLambda_P6HA (q : CutoffParameters) (hδq : Tendsto q.delta at
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-def lateLambdaThr_P6HA (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) : ℝ :=
-  Classical.choose (exists_lateLambda_P6HA q hδq)
+def lateLambdaThr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) : ℝ :=
+  Classical.choose (exists_lateLambda q hδq)
 
-theorem lateLambda_of_thr_P6HA (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
-    {τ : ℝ} (hτ : lateLambdaThr_P6HA q hδq ≤ τ) : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
-  Classical.choose_spec (exists_lateLambda_P6HA q hδq) τ hτ
+theorem lateLambda_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+    {τ : ℝ} (hτ : lateLambdaThr q hδq ≤ τ) : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
+  Classical.choose_spec (exists_lateLambda q hδq) τ hτ
 
-theorem hJ7_loc_of_kernelDeltaT_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hJ7_loc_of_kernelDeltaT {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (hδq : Tendsto q.delta atTop (𝓝 0))
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb δ₀ : ℕ → ℝ} (hδ₀Cb : ∀ n, 2 * δ₀ n ^ 2 ≤ Cb n)
-    (hpc : SurgeryParamCompat_P6PC q 2) (ind : ℕ → ℕ)
-    {T₀ c σ L R Tn Tno : ℕ → ℝ} (hT₀Λ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n)
+    (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)
+    {T₀ c σ L R Tn Tno : ℕ → ℝ} (hT₀Λ : ∀ n, lateLambdaThr q hδq ≤ T₀ n)
     (hδW : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
       q.delta ((F.tower.history (ind n)).time i.succ) ≤ δ₀ n)
@@ -58,17 +59,17 @@ theorem hJ7_loc_of_kernelDeltaT_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
     have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
   have hw : Tno n ≤ 2 * τ :=
-    window_two_P6HA (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
+    window_two (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
   have hδτ := hδW n i hi
   have hδ0 := q.delta_pos τ hτ0
   have hΛ : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
-    lateLambda_of_thr_P6HA q hδq ((hT₀Λ n).trans ((le_max_left _ _).trans hi))
+    lateLambda_of_thr q hδq ((hT₀Λ n).trans ((le_max_left _ _).trans hi))
   have hCb : 2 * q.delta τ ^ 2 ≤ Cb n :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hδ0.le hδτ 2) (by norm_num)).trans (hδ₀Cb n)
   have hρT := q.neckRadius_pos _ (hTno0 n)
-  rw [qsLoc_eq_P6HA (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
-  exact birth_arith_P6JS hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
-    (deltaRho_le_window_two_P6HA hpc hτ0 (hTno0 n) hw) hCb
-    (scale_gt_of_params_P6JS (records (ind n) i) hΛ b)
+  rw [qsLoc_eq (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
+  exact birth_arith hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
+    (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hCb
+    (scale_gt_of_params (records (ind n) i) hΛ b)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

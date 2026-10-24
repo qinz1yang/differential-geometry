@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -26,7 +28,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
+theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -92,7 +94,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
             (A i).flow.scalar (time i) (x i).val ≤ B := by
   intro R hR
   by_contra hB
-  have hL1 := RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final_slab_window
+  have hL1 := Topology.RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_window
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   obtain ⟨rho, hrho, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial, hcompact,
@@ -156,7 +158,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
       dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
+  exact Topology.RetainedCoreHistory.slab_punctured_cone_end_exclusion
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)
@@ -165,7 +167,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
     (fun i => htested (ind i)) (fun i => hW (ind i)) hf Pl F M hcan W hWc qW delta hdelta hK
     hcover hcone xW hxW hQW' _ (by norm_num) hlower' hupper'
 
-theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_final_slab_window
+theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
@@ -242,7 +244,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_final_slab_window
     linarith
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (x n).val) :=
     le_trans (by linarith [hn0 n]) (hρ n)
-  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
+  obtain ⟨B, hB⟩ := Topology.RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
     H t S hS (fun n => by rw [← hend n]; exact (S n).lt) Ctime Cgrad q
     (fun n => by linarith [hq1 n]) (fun n j y' t' ht hqy => hderiv n j (Fin.castSucc_lt_last j)
       y' t' ht hqy) (fun n y' t' ht hqy => hfinal n y' t' ht hqy)

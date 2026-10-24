@@ -10,6 +10,8 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
+import DifferentialGeometry.Analysis.Convex.AffineIntersection
 
 open Set Topology Metric
 
@@ -107,14 +109,14 @@ theorem isPiecewiseAffineOn_max :
 
 theorem IsPiecewiseAffineOn.max [FiniteDimensional ℝ E] {f g : E → ℝ} {s : Set E}
     (hf : IsPiecewiseAffineOn f s) (hg : IsPiecewiseAffineOn g s) :
-    IsPiecewiseAffineOn (fun x => max (f x) (g x)) s := by
+    IsPiecewiseAffineOn (fun x => _root_.Max.max (f x) (g x)) s := by
   have h := isPiecewiseAffineOn_max.comp (hf.prod_mk hg)
   rw [preimage_univ, inter_univ] at h
   exact h.congr fun _ _ => rfl
 
 theorem IsPiecewiseAffineOn.min [FiniteDimensional ℝ E] {f g : E → ℝ} {s : Set E}
     (hf : IsPiecewiseAffineOn f s) (hg : IsPiecewiseAffineOn g s) :
-    IsPiecewiseAffineOn (fun x => min (f x) (g x)) s := by
+    IsPiecewiseAffineOn (fun x => _root_.Min.min (f x) (g x)) s := by
   have h := ((hf.affine_comp (-AffineMap.id ℝ ℝ)).max (hg.affine_comp (-AffineMap.id ℝ
     ℝ))).affine_comp
     (-AffineMap.id ℝ ℝ)
@@ -294,60 +296,24 @@ theorem exists_piecewiseAffine_lipschitz_cutoff [FiniteDimensional ℝ E] {C U :
 theorem isPLHomeomorphOn_id_add_of_lipschitz [FiniteDimensional ℝ E] {f : E → E} {k : NNReal}
     (hf : IsPiecewiseAffineOn f univ) (hlip : LipschitzWith k f) (hk : k < 1) :
     IsPLHomeomorphOn (fun x => x + f x) univ univ := by
-  have hcon : ∀ y : E, ContractingWith k (fun x => y - f x) := by
-    intro y
-    refine ⟨hk, LipschitzWith.of_dist_le_mul fun x z => ?_⟩
-    have heq : (y - f x) - (y - f z) = -(f x - f z) := by abel
-    rw [dist_eq_norm, heq, norm_neg]
-    simpa only [dist_eq_norm] using hlip.dist_le_mul x z
+  obtain ⟨e, he, -⟩ :=
+    DifferentialGeometry.Analysis.homeomorph_id_add_of_lipschitzWith hlip hk
   have hbij : Function.Bijective (fun x => x + f x) := by
-    constructor
-    · intro x y hxy
-      change x + f x = y + f y at hxy
-      apply (hcon (x + f x)).fixedPoint_unique'
-      · change x + f x - f x = x
-        abel
-      · change x + f x - f y = y
-        rw [hxy]
-        abel
-    · intro y
-      let x := ContractingWith.fixedPoint (fun z => y - f z) (hcon y)
-      refine ⟨x, ?_⟩
-      exact eq_sub_iff_add_eq.mp (hcon y).fixedPoint_isFixedPt.symm
-  let g := Equiv.ofBijective (fun x => x + f x) hbij
-  have hkpos : (0 : ℝ) < 1 - k := sub_pos.mpr hk
-  have hginv : LipschitzWith (⟨1 / (1 - k), by positivity⟩ : NNReal) g.symm := by
-    apply LipschitzWith.of_dist_le_mul
-    intro y z
-    have hy : g.symm y + f (g.symm y) = y := g.apply_symm_apply y
-    have hz : g.symm z + f (g.symm z) = z := g.apply_symm_apply z
-    have heq : g.symm y - g.symm z = (y - z) - (f (g.symm y) - f (g.symm z)) := by
-      calc g.symm y - g.symm z =
-          ((g.symm y + f (g.symm y)) - (g.symm z + f (g.symm z))) -
-            (f (g.symm y) - f (g.symm z)) := by abel
-        _ = (y - z) - (f (g.symm y) - f (g.symm z)) := by rw [hy, hz]
-    have htriangle := norm_sub_le (y - z) (f (g.symm y) - f (g.symm z))
-    rw [← heq] at htriangle
-    have hfbound := hlip.dist_le_mul (g.symm y) (g.symm z)
-    simp only [dist_eq_norm] at hfbound ⊢
-    change ‖g.symm y - g.symm z‖ ≤ 1 / (1 - (k : ℝ)) * ‖y - z‖
-    calc ‖g.symm y - g.symm z‖ ≤ ‖y - z‖ / (1 - k) := (le_div_iff₀ hkpos).mpr (by nlinarith)
-      _ = 1 / (1 - (k : ℝ)) * ‖y - z‖ := by ring
-  let e : E ≃ₜ E :=
-    { toEquiv := g
-      continuous_toFun := continuous_id.add hlip.continuous
-      continuous_invFun := hginv.continuous }
+    rw [← he]
+    exact e.bijective
   have hpl : IsPiecewiseAffineOn (fun x => x + f x) univ :=
     (isPiecewiseAffineOn_id isOpen_univ).add hf
+  have hpl' : IsPiecewiseAffineOn e.toOpenPartialHomeomorph univ :=
+    hpl.congr fun x _ => congrFun he x
   have hplinv : IsPiecewiseAffineOn e.symm univ :=
-    IsPiecewiseAffineOn.symm (e := e.toOpenPartialHomeomorph) hpl
+    IsPiecewiseAffineOn.symm (e := e.toOpenPartialHomeomorph) hpl'
   have hbijSet : BijOn (fun x => x + f x) univ univ := by
     refine ⟨mapsTo_univ _ _, fun x _ y _ hxy => hbij.1 hxy, fun y _ => ?_⟩
     obtain ⟨x, hx⟩ := hbij.2 y
     exact ⟨x, mem_univ _, hx⟩
   refine ⟨hbijSet, hpl, hplinv.congr fun y hy => ?_⟩
   apply hbij.1
-  exact (hbijSet.invOn_invFunOn.2 hy).trans (g.apply_symm_apply y).symm
+  exact (hbijSet.invOn_invFunOn.2 hy).trans (by rw [← he]; exact (e.apply_symm_apply y).symm)
 
 theorem interior_eq_empty_of_affineSubspace_ne_top (s : AffineSubspace ℝ E) (hs : s ≠ ⊤) :
     interior (s : Set E) = ∅ := by
@@ -500,53 +466,9 @@ theorem card_add_finrank_sup_le_of_subset_faces [FiniteDimensional ℝ E]
       convexHull ℝ (t : Set E)) :
     u.card + Module.finrank ℝ (vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) : Submodule ℝ E)
       + 1 ≤
-      s.card + t.card := by
-  have hspan : vectorSpan ℝ (u : Set E) ≤
-      vectorSpan ℝ (s : Set E) ⊓ vectorSpan ℝ (t : Set E) := by
-    rw [vectorSpan_def, Submodule.span_le]
-    intro z hz
-    obtain ⟨x, hx, y, hy, rfl⟩ := Set.mem_vsub.mp hz
-    obtain ⟨⟨x', hx', hxx'⟩, hxt⟩ := hsub hx
-    obtain ⟨⟨y', hy', hyy'⟩, hyt⟩ := hsub hy
-    constructor
-    · have hmem := AffineSubspace.vsub_mem_direction
-        (convexHull_subset_affineSpan _ hx') (convexHull_subset_affineSpan _ hy')
-      rw [direction_affineSpan] at hmem
-      change x - y ∈ vectorSpan ℝ (s : Set E)
-      rw [← hxx', ← hyy']
-      simpa only [vsub_eq_sub, add_sub_add_right_eq_sub] using hmem
-    · change x -ᵥ y ∈ vectorSpan ℝ (t : Set E)
-      simpa only [direction_affineSpan] using AffineSubspace.vsub_mem_direction
-        (convexHull_subset_affineSpan _ hxt) (convexHull_subset_affineSpan _ hyt)
-  have hdim := Submodule.finrank_sup_add_finrank_inf_eq
-    (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))
-  have hmono := Submodule.finrank_mono hspan
-  obtain ⟨sv, hsv⟩ := K.nonempty_of_mem_faces hs
-  obtain ⟨tv, htv⟩ := L.nonempty_of_mem_faces ht
-  obtain ⟨uv, huv⟩ := hune
-  have : Nonempty s := ⟨⟨sv, hsv⟩⟩
-  have : Nonempty t := ⟨⟨tv, htv⟩⟩
-  have : Nonempty u := ⟨⟨uv, huv⟩⟩
-  have hrange : ∀ v : Finset E, Set.range ((↑) : v → E) = (v : Set E) := by
-    intro v
-    ext x
-    simp
-  have hscard : Module.finrank ℝ (vectorSpan ℝ (s : Set E)) + 1 = s.card := by
-    have h := (K.indep hs).finrank_vectorSpan_add_one
-    change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : s → E))) + 1 = Fintype.card s at h
-    rw [hrange s] at h
-    simpa only [Fintype.card_coe] using h
-  have htcard : Module.finrank ℝ (vectorSpan ℝ (t : Set E)) + 1 = t.card := by
-    have h := (L.indep ht).finrank_vectorSpan_add_one
-    change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : t → E))) + 1 = Fintype.card t at h
-    rw [hrange t] at h
-    simpa only [Fintype.card_coe] using h
-  have hucard : Module.finrank ℝ (vectorSpan ℝ (u : Set E)) + 1 = u.card := by
-    have h := hu.finrank_vectorSpan_add_one
-    change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : u → E))) + 1 = Fintype.card u at h
-    rw [hrange u] at h
-    simpa only [Fintype.card_coe] using h
-  omega
+      s.card + t.card :=
+  DifferentialGeometry.Analysis.Convex.card_add_finrank_sup_le_of_subset_convexHull_inter
+    (K.indep hs) (L.indep ht) hu hune a hsub
 
 open Classical in
 theorem card_add_finrank_le_of_subset_transverse_faces [FiniteDimensional ℝ E]

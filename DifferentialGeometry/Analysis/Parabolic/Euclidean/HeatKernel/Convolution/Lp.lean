@@ -737,7 +737,7 @@ theorem heatD2_int {t : ℝ} (ht : 0 < t) (v w : V) :
   filter_upwards with x
   simpa [mul_assoc] using heatD2_bound ht v w x
 
-theorem integral_norm_D1 {t : ℝ} (ht : 0 < t) (v : V) :
+theorem integral_norm {t : ℝ} (ht : 0 < t) (v : V) :
     (∫ x : V, ‖heatD1 t v x‖) ≤
       ‖v‖ * (heatScale t)⁻¹ * heatC1 V := by
   calc
@@ -799,7 +799,7 @@ theorem heatD1Lp_norm {t : ℝ} (ht : 0 < t) (v : V)
     ‖heatD1Lp t v u‖ ≤
       (‖v‖ * (heatScale t)⁻¹ * heatC1 V) * ‖u‖ := by
   refine (lpKernel_norm_le (heatD1_int ht v) u).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D1 ht v) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm ht v) (norm_nonneg _)
 
 omit [CompleteSpace F] [Fact (p ≠ ∞)] in
 theorem heatD2Lp_norm {t : ℝ} (ht : 0 < t) (v w : V)

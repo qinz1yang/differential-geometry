@@ -10,7 +10,7 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_source_connected
+theorem IMS03Embeddedness.ConsumerAudit.proper_restriction_regular_value_source_connected
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]

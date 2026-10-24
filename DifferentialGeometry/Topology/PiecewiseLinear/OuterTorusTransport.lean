@@ -74,21 +74,21 @@ theorem section34OuterTorus_of_isSpine
     {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
     [MetricSpace M₂] [ChartedSpace E3 M₂]
     {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M₁ → M₂}
-    {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
-    {Sd : Section34SimplexIndex 𝒦 3 → Set E3}
-    (hchart : ∀ s : Section34SimplexIndex 𝒦 3,
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
+    {Sd : SimplexIndex 𝒦 3 → Set E3}
+    (hchart : ∀ s : SimplexIndex 𝒦 3,
       ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ⊆
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
         (ct s).source)
-    (hrim : ∀ s : Section34SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
-      ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w)
-    (hspine : ∀ s : Section34SimplexIndex 𝒦 3,
+    (hrim : ∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
+      ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w)
+    (hspine : ∀ s : SimplexIndex 𝒦 3,
       IsSpine (Sd s) (ct s '' (h '' simplexRim 𝒦 s.1)))
-    (hbuffer : ∀ s : Section34SimplexIndex 𝒦 3,
-      ct s '' (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 s.1), Q w) ⊆
+    (hbuffer : ∀ s : SimplexIndex 𝒦 3,
+      ct s '' (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
         interior (Sd s)) :
-    Section34OuterTorus 𝒦 𝒦' h Q ct Sd := by
+    OuterTorus 𝒦 𝒦' h Q ct Sd := by
   refine ⟨hchart, hrim, fun s => ⟨(hspine s).isTopologicalSolidTorus, hspine s⟩,
     hbuffer, ?_⟩
   intro s D B hD hB

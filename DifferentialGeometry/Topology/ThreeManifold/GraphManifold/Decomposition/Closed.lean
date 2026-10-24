@@ -12,17 +12,17 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem exists_strongCertificate_GFIN (Pr : FC39Prepared W E) : Nonempty (StrongCertificate W E) :=
-  strongCertificate_of_adapted_V1_GFIN Pr exists_adaptedEdgeRimDataV2_GRIM
+theorem exists_rimProductCertificate (Pr : Prepared W E) : Nonempty (StrongCertificate W E) :=
+  strongCertificate_of_adapted_V1_GFIN Pr exists_adaptedEdgeRimData
 
-theorem exists_strongCertificateV2_GFIN (Pr : FC39PreparedV2 W E) : Nonempty (StrongCertificate W E) :=
-  strongCertificate_of_prepared_adapted_GFIN Pr exists_adaptedEdgeRimDataV2_GRIM
+theorem exists_strongCertificate (Pr : PreparedGraphManifoldRows W E) : Nonempty (StrongCertificate W E) :=
+  strongCertificate_of_prepared_adapted Pr exists_adaptedEdgeRimData
 
-theorem exists_strongCertificate_of_rows_GFIN (Rw : FC39RowsV2 W E) : Nonempty (StrongCertificate W E) :=
-  strongCertificate_of_adapted_GFIN Rw exists_adaptedEdgeRimDataV2_GRIM
+theorem exists_strongCertificate_of_rows (Rw : Rows W E) : Nonempty (StrongCertificate W E) :=
+  strongCertificate_of_adapted Rw exists_adaptedEdgeRimData
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

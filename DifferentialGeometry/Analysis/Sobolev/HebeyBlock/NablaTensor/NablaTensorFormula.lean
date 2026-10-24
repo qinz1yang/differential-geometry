@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Inclusion
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+import DifferentialGeometry.Analysis.Normed.Multilinear.BasisSum
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
@@ -202,7 +203,6 @@ private lemma basis_sum_sq_le_opNorm_sq_E
     rw [hB_def, hA_def, hLsymm_def]
     exact nabla_tensor_iteratedFDeriv_chain_rule
       (I := I) (M := M) g r s T α Idx Jdx j hy
-  have hLsymm_nonneg : 0 ≤ ‖Lsymm‖ := norm_nonneg _
   have hB_norm_le : ‖B‖ ≤ ‖A‖ * (‖Lsymm‖ ^ j) := by
     calc ‖B‖
         = ‖A.compContinuousLinearMap (fun _ : Fin j => Lsymm)‖ := by rw [hBeq]
@@ -210,80 +210,47 @@ private lemma basis_sum_sq_le_opNorm_sq_E
           ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
       _ = ‖A‖ * (‖Lsymm‖ ^ j) := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  have hAnn : 0 ≤ ‖A‖ := norm_nonneg _
-  have hBnn : 0 ≤ ‖B‖ := norm_nonneg _
   have hB_sq_le : ‖B‖ ^ 2 ≤ (‖A‖ ^ 2) * (‖Lsymm‖ ^ (2 * j)) := by
     have h1 : ‖B‖ ^ 2 ≤ (‖A‖ * (‖Lsymm‖ ^ j)) ^ 2 :=
-      pow_le_pow_left₀ hBnn hB_norm_le 2
+      pow_le_pow_left₀ (norm_nonneg B) hB_norm_le 2
     have h2 : (‖A‖ * (‖Lsymm‖ ^ j)) ^ 2 =
         (‖A‖ ^ 2) * (‖Lsymm‖ ^ (2 * j)) := by
       rw [mul_pow]
       congr 1
       rw [← pow_mul, mul_comm j 2]
-    rw [h2] at h1
-    exact h1
-  have h_per_basis : ∀ (basisIdx : Fin j → Fin (Module.finrank ℝ E)),
+    rwa [h2] at h1
+  have hsum := ContinuousMultilinearMap.sum_basis_apply_sq_le_card_pow_mul_opNorm_sq
+    (b := EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ) j B
+  have hsum' : (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
+      ‖B (fun i => EuclideanSpace.basisFun
+        (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ ^ 2) ≤
+      ((Module.finrank ℝ E : ℝ) ^ j) * ‖B‖ ^ 2 := by
+    simpa using hsum
+  change (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
       |B (fun i => EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 ≤ ‖B‖ ^ 2 := by
-    intro basisIdx
-    have h_abs_eq :
-        |B (fun i => EuclideanSpace.basisFun
-            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| =
+        (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) ≤
+    ((Module.finrank ℝ E : ℝ) ^ j) *
+      (‖Lsymm‖ ^ (2 * j)) * ‖A‖ ^ 2
+  have h_abs : (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
+      |B (fun i => EuclideanSpace.basisFun
+        (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) =
+      ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
         ‖B (fun i => EuclideanSpace.basisFun
-            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ :=
-      (Real.norm_eq_abs _).symm
-    have h_opNorm : ‖B (fun i => EuclideanSpace.basisFun
-            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ ≤
-        ‖B‖ * ∏ i : Fin j, ‖EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i)‖ :=
-      B.le_opNorm _
-    have h_prod_one : ∏ i : Fin j, ‖EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i)‖ = 1 := by
-      refine Finset.prod_eq_one ?_
-      intro i _
-      exact OrthonormalBasis.norm_eq_one _ _
-    rw [h_prod_one, mul_one] at h_opNorm
-    have h_apply_nn : 0 ≤ ‖B (fun i => EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ := norm_nonneg _
-    rw [h_abs_eq]
-    have := pow_le_pow_left₀ h_apply_nn h_opNorm 2
-    exact this
-  have h_card : (Finset.univ :
-      Finset (Fin j → Fin (Module.finrank ℝ E))).card =
-      (Module.finrank ℝ E) ^ j := by
-    rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-  have h_sum_le : ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-      |B (fun i => EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 ≤
-        ((Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E))).card : ℝ) *
-          ‖B‖ ^ 2 := by
-    have h_le_const :
-        ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          |B (fun i => EuclideanSpace.basisFun
-              (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 ≤
-        ∑ _ : Fin j → Fin (Module.finrank ℝ E), ‖B‖ ^ 2 :=
-      Finset.sum_le_sum (fun basisIdx _ => h_per_basis basisIdx)
-    rw [Finset.sum_const, nsmul_eq_mul] at h_le_const
-    exact h_le_const
-  rw [h_card] at h_sum_le
-  have hnj_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ j := by
-    positivity
-  have h_combine : ((Module.finrank ℝ E : ℝ) ^ j) * ‖B‖ ^ 2 ≤
-      ((Module.finrank ℝ E : ℝ) ^ j) *
-        ((‖A‖ ^ 2) * (‖Lsymm‖ ^ (2 * j))) :=
-    mul_le_mul_of_nonneg_left hB_sq_le hnj_nn
-  have h_cast : ((Finset.univ :
-      Finset (Fin j → Fin (Module.finrank ℝ E))).card : ℝ) =
-      ((Module.finrank ℝ E) ^ j : ℝ) := by
-    rw [h_card]; push_cast; rfl
-  calc ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
+          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Real.norm_eq_abs]
+  calc
+    (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
         |B (fun i => EuclideanSpace.basisFun
-            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2
-      ≤ (((Module.finrank ℝ E) ^ j : ℕ) : ℝ) * ‖B‖ ^ 2 := by
-        exact_mod_cast h_sum_le
-    _ = ((Module.finrank ℝ E : ℝ) ^ j) * ‖B‖ ^ 2 := by push_cast; rfl
+          (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
+        = ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
+            ‖B (fun i => EuclideanSpace.basisFun
+              (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))‖ ^ 2 := h_abs
+    _ ≤ ((Module.finrank ℝ E : ℝ) ^ j) * ‖B‖ ^ 2 := hsum'
     _ ≤ ((Module.finrank ℝ E : ℝ) ^ j) *
-          ((‖A‖ ^ 2) * (‖Lsymm‖ ^ (2 * j))) := h_combine
+          ((‖A‖ ^ 2) * (‖Lsymm‖ ^ (2 * j))) :=
+        mul_le_mul_of_nonneg_left hB_sq_le (by positivity)
     _ = ((Module.finrank ℝ E : ℝ) ^ j) *
           (‖Lsymm‖ ^ (2 * j)) * ‖A‖ ^ 2 := by ring
 

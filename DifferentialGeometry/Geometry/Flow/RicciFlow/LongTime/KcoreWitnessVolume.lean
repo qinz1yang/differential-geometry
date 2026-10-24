@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanCentreVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem strong_witness_nonround_volume_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem strong_witness_nonround_volume (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
@@ -44,7 +45,7 @@ theorem strong_witness_nonround_volume_O31 (Hp : DifferentialGeometry.RicciFlow.
               (scaleMetric (metricScalarAt s.metric x) W.Q_pos s.metric)
               (riemannianBallOf (scaleMetric (metricScalarAt s.metric x) W.Q_pos s.metric) x b)) ∧
         NK s x hR W := by
-  obtain ⟨κ, hκ, hvol⟩ := centre_volume_of_witness_O14.{u} Hp.epsilon Hp.C1 Hp.C2
+  obtain ⟨κ, hκ, hvol⟩ := centre_volume_of_witness.{u} Hp.epsilon Hp.C1 Hp.C2
     (lt_of_lt_of_le one_pos Hp.C2_ge_one)
   obtain ⟨T, hT⟩ := hStrong
   refine ⟨κ, hκ, T, ?_⟩

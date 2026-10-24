@@ -58,7 +58,7 @@ theorem attachDiskAnnulus_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     simpa only [mem_closedBall, dist_zero_right] using (annulusSector_image_norm hz).2.le
   have hA₀ := hAi.mono_set (hsub 0)
   have hA₁ := hAi.mono_set (hsub (1 / 2))
-  have hAin := hAi.mono_set (closedBall_subset_closedBall (by norm_num : (1 / 2 : ℝ) ≤ 1))
+  have hAin := hAi.mono_set (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 / 2 : ℝ) ≤ 1))
   have hL₀ := hLi.mono_set (annulusSector_subset_square (a := 0) le_rfl (by norm_num))
   have hL₁ := hLi.mono_set (annulusSector_subset_square (a := 1 / 2) (by norm_num) (by norm_num))
   have hcyl : cylinderArea g H =

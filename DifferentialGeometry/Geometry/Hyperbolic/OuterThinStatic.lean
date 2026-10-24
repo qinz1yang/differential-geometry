@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-theorem height_le_of_thick_gen_S35 (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ}
+theorem height_le_of_thick_gen (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ}
     (hA : 0 ≤ A)
     (hvol : ∀ a b : ℝ, 0 ≤ a → a ≤ b → riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
@@ -58,19 +58,19 @@ theorem height_le_of_thick_gen_S35 (T : HyperbolicTruncation H) (i : Fin T.count
     Real.log_le_log (by positivity) (by linarith)
   linarith
 
-theorem hpi07_log_bound_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
+theorem log_bound_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ w : ℝ, 0 < w → w ≤ 1 → ∀ y : H.Carrier,
       ENNReal.ofReal w ≤ ballVolume H.metric y ρ →
       riemannianEDistOf H.metric x y ≤ ENNReal.ofReal (C₀ + C₁ * Real.log (1 / w)) := by
-  obtain ⟨D0, hD0⟩ := exists_edist_core_le_S26 T x
+  obtain ⟨D0, hD0⟩ := exists_edist_core_le T x
   have hV : ∀ i : Fin T.count, ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a → a ≤ b →
       riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
-        ENNReal.ofReal (A * Real.exp (-a) * (b - a)) := fun i => cusp_window_volume_le_S26 T i
+        ENNReal.ofReal (A * Real.exp (-a) * (b - a)) := fun i => cusp_window_volume_le T i
   have hDd : ∀ i : Fin T.count, ∃ D : ℝ, 0 ≤ D ∧ ∀ q : CuspHalfSpace,
       riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (D + q.2.val 0) :=
-    fun i => exists_edist_cusp_le_S26 T x i
+    fun i => exists_edist_cusp_le T x i
   choose A hA hAv using hV
   choose D hD hDv using hDd
   set As : ℝ := ∑ i, A i with hAs
@@ -101,7 +101,7 @@ theorem hpi07_log_bound_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ
     · have := hDle i
       have := le_max_right D0 0
       linarith
-    · have hb := height_le_of_thick_gen_S35 T i (hA i) (hAv i) hρ q h3 hw hth
+    · have hb := height_le_of_thick_gen T i (hA i) (hAv i) hρ q h3 hw hth
       have hl : Real.log (2 * ρ * A i + 1) ≤ Real.log (2 * ρ * As + 1) :=
         Real.log_le_log (by have := hA i; positivity)
           (by have := hAle i; nlinarith)
@@ -109,12 +109,12 @@ theorem hpi07_log_bound_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ
       have := le_max_right D0 0
       linarith
 
-theorem hpi07_matching_radius_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
+theorem matching_radius_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ y : H.Carrier,
       ENNReal.ofReal (4 * w) ≤ ballVolume H.metric y ρ →
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
-  obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := hpi07_log_bound_gen_S35 T x hρ
+  obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := log_bound_gen T x hρ
   set K : ℝ := 4 * (C₁ + 1) with hK
   have hK0 : 0 < K := by rw [hK]; positivity
   set u₀ : ℝ := 4 + 4 * (C₀ + C₁ * |Real.log K|) with hu₀
@@ -156,12 +156,12 @@ theorem hpi07_matching_radius_gen_S35 (T : HyperbolicTruncation H) (x : H.Carrie
   change riemannianEDistOf H.metric x y < ENNReal.ofReal (1 / (2 * w))
   exact lt_of_le_of_lt hd ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey)
 
-theorem outer_thin_static_S35 (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
+theorem outer_thin_static (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ n₀ : ℝ, 0 < n₀ ∧ ∀ n : ℝ, n₀ ≤ n → ∀ y : H.Carrier,
       y ∉ riemannianClosedBallOf H.metric x (n / 2) →
       ballVolume H.metric y ρ < ENNReal.ofReal (4 / n) := by
-  obtain ⟨w₀, hw₀, h⟩ := hpi07_matching_radius_gen_S35 T x hρ
+  obtain ⟨w₀, hw₀, h⟩ := matching_radius_gen T x hρ
   refine ⟨1 / w₀, by positivity, fun n hn y hy => ?_⟩
   have hn0 : 0 < n := lt_of_lt_of_le (by positivity) hn
   have hw : 1 / n ≤ w₀ := by

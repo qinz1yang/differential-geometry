@@ -163,7 +163,7 @@ lemma eigenvectorChartWeakPartial_memWkp_and_wkpNorm_le
                   (tensorResolventL2_isCompactOperator (I := I) (M := M)
                     g r s) i) β P :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω :=
-      wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) K
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) K
         _ k
     _ ≤ ENNReal.ofReal ‖(i.fst.val)⁻¹‖ *
           iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
@@ -284,7 +284,7 @@ lemma eigenvectorChartWeakPartial_wkpNorm_le_uniform
                   (tensorResolventL2_isCompactOperator (I := I) (M := M)
                     g r s) i) β P :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω :=
-      wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) K
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) K
         _ k
     _ ≤ ENNReal.ofReal ‖(i.fst.val)⁻¹‖ *
           iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2

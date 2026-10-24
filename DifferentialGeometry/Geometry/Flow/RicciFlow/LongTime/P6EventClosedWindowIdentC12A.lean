@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -103,13 +103,14 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNe
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeResetTracedC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeResetTracedC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -133,7 +134,7 @@ private local instance terminalSigmaCompactC12A {P : OrientedThreeStage.{u}} {a 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem localPull_extendedMetric_ident_C12A {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem localPull_extendedMetric_ident {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric)
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     [T2Space N] (ψ : N → G.terminalRegularOpen)
@@ -149,7 +150,7 @@ theorem localPull_extendedMetric_ident_C12A {P : OrientedThreeStage.{u}} {a s : 
   · subst hvs
     rw [hterm, L.extendedMetric_terminal]
 
-theorem chartGramMatrix_closedWindow_extended_C12A {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem chartGramMatrix_closedWindow_extended {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric)
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     [T2Space N] (ψ : N → G.terminalRegularOpen)
@@ -162,7 +163,7 @@ theorem chartGramMatrix_closedWindow_extended_C12A {P : OrientedThreeStage.{u}} 
     ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × N => Tensor.Coordinates.chartGramMatrix (g q.1) x₀ q.2 i k)
       (Icc c s ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
-  have hid := localPull_extendedMetric_ident_C12A L ψ hψ g hbefore hterm
+  have hid := localPull_extendedMetric_ident L ψ hψ g hbefore hterm
   refine chartGramMatrix_joint_contMDiffOn_of_pullback L.extendedMetric (Icc c s)
     (L.extendedMetric_jointContMDiffOn hac hcs) g ψ hψ.contMDiff ?_ x₀ i k
   intro t ht x u w

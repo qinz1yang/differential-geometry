@@ -16,7 +16,7 @@ theorem HasContinuousIsolatedZero.euclideanCollarExtension
     (hz : collarExtension (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))))
       T b collarTransition (x, t) = 0) :
     HasContinuousIsolatedZero 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 2)))
-      (euclideanCollarExtension T b collarTransition)
+      (VectorField.euclideanCollarExtension T b collarTransition)
       (DifferentialGeometry.LocalDegree.euclideanProductPoint d x t) :=
   hasContinuousIsolatedZero_model_iff.mpr
     (isolatedZero_euclideanCollarExtension (hasContinuousIsolatedZero_model_iff.mp hT) hb hb0 hz)

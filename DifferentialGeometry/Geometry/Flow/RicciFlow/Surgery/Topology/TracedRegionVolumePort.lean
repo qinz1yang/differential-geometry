@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -145,7 +146,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
       ENNReal.ofReal (Real.exp (27 * K * τ)) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
     rw [show -27 * K * τ + 27 * K * τ = 0 by ring,
-      Real.exp_zero, ENNReal.ofReal_one]
+      Real.exp_zero, _root_.ENNReal.ofReal_one]
   have hlower := mul_le_mul' (le_refl (ENNReal.ofReal (Real.exp (-27 * K * τ)))) hupper
   have hcancelVolume : ENNReal.ofReal (Real.exp (-27 * K * τ)) *
       (ENNReal.ofReal (Real.exp (27 * K * τ)) *

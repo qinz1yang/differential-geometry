@@ -368,7 +368,7 @@ private theorem galerkinLimVelocity_lift_project
           (TensorHs.castEquiv (I := I) (M := M)
             (g := S.family.metric (T : Real)) (r := 0) (s := 0)
             (by norm_num : (2 : Real) = ((0 : Nat) : Real) + 2) U₂)) =
-        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂) :
+        lapDiff (I := I) (M := M) S.family.metric T t U₂) :
     tensorHsInclusion (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
         (by positivity : (0 : Real) ≤ ((m + 1 : Nat) : Real))
@@ -481,7 +481,7 @@ private theorem galerkinLimVelocity_lift_project
           (g := q) (r := 0) (s := 0) h0k
           (lapDiffHs (I := I) (M := M) q
             (S.family.metric ((T : Real) - t)) (m + 1) U) =
-        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ := by
+        lapDiff (I := I) (M := M) S.family.metric T t U₂ := by
     calc
       _ = TensorHs.castEquiv (I := I) (M := M)
           (g := q) (r := 0) (s := 0) hzero
@@ -495,7 +495,7 @@ private theorem galerkinLimVelocity_lift_project
             (S.family.metric ((T : Real) - t)) 0
             (TensorHs.castEquiv (I := I) (M := M)
               (g := q) (r := 0) (s := 0) h20 U₂)) := by rw [hU0]
-      _ = lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ :=
+      _ = lapDiff (I := I) (M := M) S.family.metric T t U₂ :=
         hEq U₂
   have hPot :
       tensorHsInclusion (I := I) (M := M)
@@ -522,12 +522,12 @@ private theorem galerkinLimVelocity_lift_project
   rw [map_add, map_add, hLap, hDiff, hPot]
   change
     (scalarScaleLap (I := I) (M := M) q U₂ +
-        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂) +
+        lapDiff (I := I) (M := M) S.family.metric T t U₂) +
       scalarPotH0 (I := I) (M := M) q (zeta t)
         (tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0) h12 U₂) =
     scalarScaleLap (I := I) (M := M) q U₂ +
-      (lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ +
+      (lapDiff (I := I) (M := M) S.family.metric T t U₂ +
         scalarPotH0 (I := I) (M := M) q (zeta t)
           (tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0) h12 U₂))
@@ -563,7 +563,7 @@ theorem galerkinLimVelocity_lift
     lapDiffHs_inc (I := I) (M := M) S.family.metric hS.smoothMetric T
   obtain ⟨tauE, htauE, hEq⟩ :=
     mem_nhdsGE_iff_exists_Icc_subset.mp
-      (lapDiffHs_eq_A20 (I := I) (M := M)
+      (lapDiffHs_eq (I := I) (M := M)
         S.family.metric hS.smoothMetric T)
   let tau' : Real := min tau (min tauN (min tauI tauE))
   have htau' : 0 < tau' := by

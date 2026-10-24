@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
 
-theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+theorem exists_collar_levelField (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {lo hi η : ℝ} (hlohi : lo ≤ hi)
     (hη : 0 < η) (hcpt : IsCompact {x | ρ x ≤ hi + η})
     (hcoll : ∀ x, lo ≤ ρ x → ρ x ≤ hi → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -28,24 +28,24 @@ theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
         G.inner y (X y) w = 0) ∧
       ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
         mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0 := by
-  obtain ⟨ε, hε, hεη, hband⟩ := exists_regular_band_R7E G hρ hlohi hη hcpt
+  obtain ⟨ε, hε, hεη, hband⟩ := exists_regular_band G hρ hlohi hη hcpt
     (fun x h1 h2 => (hcoll x h1 h2).1)
-  let β := collarProfile_R7E lo hi ε hlohi hε
+  let β := collarProfile lo hi ε hlohi hε
   have hsupp : ∀ x, ρ x ∈ tsupport β → 0 < normGradSqFun G ρ x := fun x hx =>
-    hband x (collarProfile_tsupport_R7E hlohi hε hx).1 (collarProfile_tsupport_R7E hlohi hε hx).2
-  let X := collarField_R7E G hρ β.contDiff hsupp
+    hband x (collarProfile_tsupport hlohi hε hx).1 (collarProfile_tsupport hlohi hε hx).2
+  let X := collarField G hρ β.contDiff hsupp
   have hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)) := by
     apply hcpt.of_isClosed_subset (isClosed_tsupport _)
     intro x hx
-    have h := collarProfile_tsupport_R7E hlohi hε (tsupport_collarField_subset_R7E G hρ
+    have h := collarProfile_tsupport hlohi hε (tsupport_collarField_subset G hρ
       β.contDiff hsupp hx)
     change ρ x ≤ hi + η
     linarith [h.2]
-  refine ⟨X, hXc, β, ε, hε, mfderiv_collarField_R7E G hρ β.contDiff hsupp,
-    fun r => β.nonneg' r, fun r => β.le_one, fun r h1 h2 => collarProfile_eq_one_R7E hlohi hε h1 h2,
-    inner_collarField_eq_zero_R7E G hρ β.contDiff hsupp, ?_⟩
+  refine ⟨X, hXc, β, ε, hε, mfderiv_collarField G hρ β.contDiff hsupp,
+    fun r => β.nonneg' r, fun r => β.le_one, fun r h1 h2 => collarProfile_eq_one hlohi hε h1 h2,
+    inner_collarField_eq_zero G hρ β.contDiff hsupp, ?_⟩
   intro x h1 h2 w hw
-  rw [lieDerivMetric_collarField_R7E G hρ β.contDiff hsupp x w hw]
+  rw [lieDerivMetric_collarField G hρ β.contDiff hsupp x w hw]
   have hn : 0 < normGradSqFun G ρ x := hband x (by linarith) (by linarith)
   have hβx : 0 ≤ β (ρ x) := β.nonneg' _
   have hH : 0 ≤ hessFun G ρ x w w := by
@@ -57,42 +57,42 @@ theorem exists_collar_levelField_R7E (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     div_nonpos_of_nonpos_of_nonneg (by linarith) hn.le
   nlinarith [mul_nonpos_of_nonpos_of_nonneg hφ hH]
 
-def collarProj_R7E (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
+def collarProj (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
     (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x))) (ρ : N → ℝ) (c : ℝ)
     (y : N) : N :=
-  collarFlow_R7E X hXc (max (ρ y - c) 0) y
+  collarFlow X hXc (max (ρ y - c) 0) y
 
 section Projection
 
 variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
   (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
 
-theorem continuous_collarProj_R7E {ρ : N → ℝ} (hρc : Continuous ρ) (c : ℝ) :
-    Continuous (collarProj_R7E X hXc ρ c) :=
-  (continuous_collarFlow_joint_R7E X hXc).comp
+theorem continuous_collarProj {ρ : N → ℝ} (hρc : Continuous ρ) (c : ℝ) :
+    Continuous (collarProj X hXc ρ c) :=
+  (continuous_collarFlow_joint X hXc).comp
     (((hρc.sub continuous_const).max continuous_const).prodMk continuous_id)
 
-theorem collarProj_of_le_R7E {ρ : N → ℝ} {c : ℝ} {y : N} (h : ρ y ≤ c) :
-    collarProj_R7E X hXc ρ c y = y := by
-  unfold collarProj_R7E
+theorem collarProj_of_le {ρ : N → ℝ} {c : ℝ} {y : N} (h : ρ y ≤ c) :
+    collarProj X hXc ρ c y = y := by
+  unfold collarProj
   rw [max_eq_right (by linarith)]
-  exact collarFlow_zero_R7E X hXc y
+  exact collarFlow_zero X hXc y
 
-theorem collarProj_of_ge_R7E {ρ : N → ℝ} {c : ℝ} {y : N} (h : c ≤ ρ y) :
-    collarProj_R7E X hXc ρ c y = collarFlow_R7E X hXc (ρ y - c) y := by
-  unfold collarProj_R7E
+theorem collarProj_of_ge {ρ : N → ℝ} {c : ℝ} {y : N} (h : c ≤ ρ y) :
+    collarProj X hXc ρ c y = collarFlow X hXc (ρ y - c) y := by
+  unfold collarProj
   rw [max_eq_left (by linarith)]
 
-theorem collarProj_eventuallyEq_self_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {c : ℝ} {y : N}
-    (h : ρ y < c) : collarProj_R7E X hXc ρ c =ᶠ[𝓝 y] id := by
+theorem collarProj_eventuallyEq_self {ρ : N → ℝ} (hρc : Continuous ρ) {c : ℝ} {y : N}
+    (h : ρ y < c) : collarProj X hXc ρ c =ᶠ[𝓝 y] id := by
   filter_upwards [(isOpen_lt hρc continuous_const).mem_nhds h] with z hz
-  exact collarProj_of_le_R7E X hXc (le_of_lt hz)
+  exact collarProj_of_le X hXc (le_of_lt hz)
 
-theorem collarProj_eventuallyEq_flow_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {c : ℝ} {y : N}
+theorem collarProj_eventuallyEq_flow {ρ : N → ℝ} (hρc : Continuous ρ) {c : ℝ} {y : N}
     (h : c < ρ y) :
-    collarProj_R7E X hXc ρ c =ᶠ[𝓝 y] fun z => collarFlow_R7E X hXc (ρ z - c) z := by
+    collarProj X hXc ρ c =ᶠ[𝓝 y] fun z => collarFlow X hXc (ρ z - c) z := by
   filter_upwards [(isOpen_lt continuous_const hρc).mem_nhds h] with z hz
-  exact collarProj_of_ge_R7E X hXc (le_of_lt hz)
+  exact collarProj_of_ge X hXc (le_of_lt hz)
 
 variable (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ}
@@ -101,22 +101,22 @@ variable (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
 
 include hρ hdρ hβ0 hβ1 hβeq in
-theorem rho_collarProj_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hcy : c ≤ ρ y) (hyb : ρ y ≤ b) :
-    ρ (collarProj_R7E X hXc ρ c y) = c := by
-  rw [collarProj_of_ge_R7E X hXc hcy,
-    rho_collarFlow_R7E X hXc hρ hdρ hβ0 hβ1 hβeq hyb (by linarith) (by linarith)]
+theorem rho_collarProj {c : ℝ} (hac : a ≤ c) {y : N} (hcy : c ≤ ρ y) (hyb : ρ y ≤ b) :
+    ρ (collarProj X hXc ρ c y) = c := by
+  rw [collarProj_of_ge X hXc hcy,
+    rho_collarFlow X hXc hρ hdρ hβ0 hβ1 hβeq hyb (by linarith) (by linarith)]
   ring
 
 include hρ hdρ hβ0 hβ1 hβeq in
-theorem rho_collarProj_le_R7E {c : ℝ} (hac : a ≤ c) {y : N} (hyb : ρ y ≤ b) :
-    ρ (collarProj_R7E X hXc ρ c y) ≤ c := by
+theorem rho_collarProj_le {c : ℝ} (hac : a ≤ c) {y : N} (hyb : ρ y ≤ b) :
+    ρ (collarProj X hXc ρ c y) ≤ c := by
   rcases le_total (ρ y) c with h | h
-  · rw [collarProj_of_le_R7E X hXc h]
+  · rw [collarProj_of_le X hXc h]
     exact h
-  · exact (rho_collarProj_R7E X hXc hρ hdρ hβ0 hβ1 hβeq hac h hyb).le
+  · exact (rho_collarProj X hXc hρ hdρ hβ0 hβ1 hβeq hac h hyb).le
 
 include hρ hdρ hβ0 hβ1 hβeq in
-theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
+theorem riemannianDiskArea_collarProj_le [T3Space N]
     (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
       G.inner y (X y) w = 0)
     {lo hi c : ℝ} (hac : a < c) (hlo : lo ≤ c) (hhi : hi < b)
@@ -126,16 +126,16 @@ theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
     (hV : ∀ z w, riemannianEDistOf G (V z) (V w) ≤ (L : ℝ≥0∞) * edist z w)
     (hVhi : ∀ z, ρ (V z) ≤ hi)
     (hnull : volume ({z : ℂ | ρ (diskExtension V z) = c} ∩ Metric.closedBall 0 1) = 0) :
-    riemannianDiskArea G (collarProj_R7E X hXc ρ c ∘ V) ≤ riemannianDiskArea G V := by
+    riemannianDiskArea G (collarProj X hXc ρ c ∘ V) ≤ riemannianDiskArea G V := by
   set U : ℂ → N := diskExtension V with hU
   have hUL := diskExtension_riemannian_lipschitz G hV
   have hUc : Continuous U := continuous_of_riemannian_lipschitz G hUL
   have hint : IntegrableOn (riemannianAreaDensity G U) (Metric.closedBall 0 1) :=
     integrable_riemannianDiskAreaDensity G hV
-  have hRU : diskExtension (collarProj_R7E X hXc ρ c ∘ V) = collarProj_R7E X hXc ρ c ∘ U := rfl
+  have hRU : diskExtension (collarProj X hXc ρ c ∘ V) = collarProj X hXc ρ c ∘ U := rfl
   unfold riemannianDiskArea riemannianArea
   rw [hRU]
-  by_cases hint' : IntegrableOn (riemannianAreaDensity G (collarProj_R7E X hXc ρ c ∘ U))
+  by_cases hint' : IntegrableOn (riemannianAreaDensity G (collarProj X hXc ρ c ∘ U))
     (Metric.closedBall 0 1)
   swap
   · rw [integral_undef hint']
@@ -153,17 +153,17 @@ theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
   rcases lt_or_gt_of_ne hzc with hlt | hgt
   · apply le_of_eq
     apply riemannianAreaDensity_congr
-    have h := (collarProj_eventuallyEq_self_R7E X hXc hρ.continuous hlt).comp_tendsto
+    have h := (collarProj_eventuallyEq_self X hXc hρ.continuous hlt).comp_tendsto
       hUc.continuousAt
     exact h
-  · have hev := (collarProj_eventuallyEq_flow_R7E X hXc hρ.continuous hgt).comp_tendsto
+  · have hev := (collarProj_eventuallyEq_flow X hXc hρ.continuous hgt).comp_tendsto
       hUc.continuousAt
     rw [riemannianAreaDensity_congr G hev]
-    set R : N → N := fun y => collarFlow_R7E X hXc (ρ y - c) y with hR
+    set R : N → N := fun y => collarFlow X hXc (ρ y - c) y with hR
     have hRd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) R (U z) := by
       have hshift : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞ (fun y : N => (ρ y - c, y)) :=
         (hρ.sub contMDiff_const).prodMk contMDiff_id
-      exact (((contMDiff_collarFlow_joint_R7E X hXc).comp hshift) (U z)).mdifferentiableAt
+      exact (((contMDiff_collarFlow_joint X hXc).comp hshift) (U z)).mdifferentiableAt
         (by simp)
     have hcomp := mfderiv_comp z hRd hzd
     unfold riemannianAreaDensity
@@ -178,7 +178,7 @@ theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
       (L := 1) zero_le_one (fun α γ => by
         rw [one_mul, ← map_smul, ← map_smul, ← map_add]
         apply Real.sqrt_le_sqrt
-        exact collarProjection_mfderiv_le_R7E X hXc G hρ hdρ hβ0 hβ1 hβeq hperp hac hgt.le
+        exact collarProjection_mfderiv_le X hXc G hρ hdρ hβ0 hβ1 hβeq hperp hac hgt.le
           (by linarith) (fun x h1 h2 w hw => hlie x (by linarith) (by linarith) w hw) _)
     simp only [one_pow, one_mul] at hle
     exact hle
@@ -186,7 +186,7 @@ theorem riemannianDiskArea_collarProj_le_R7E [T3Space N]
 end Projection
 
 omit [T2Space N] in
-theorem countable_not_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
+theorem countable_not_null_level {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
     (hV : Continuous V) :
     {c : ℝ | volume ({z : ℂ | ρ (diskExtension V z) = c} ∩ Metric.closedBall 0 1) ≠ 0}.Countable :=
     by
@@ -200,7 +200,7 @@ theorem countable_not_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V 
   exact pos_iff_ne_zero.mpr hc
 
 omit [T2Space N] in
-theorem exists_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
+theorem exists_null_level {ρ : N → ℝ} (hρc : Continuous ρ) {V : closedDisk → N}
     (hV : Continuous V) {c₁ c₂ : ℝ} (h : c₁ < c₂) :
     ∃ c ∈ Ioo c₁ c₂,
       volume ({z : ℂ | ρ (diskExtension V z) = c} ∩ Metric.closedBall 0 1) = 0 := by
@@ -208,7 +208,7 @@ theorem exists_null_level_R7E {ρ : N → ℝ} (hρc : Continuous ρ) {V : close
   have hsub : Ioo c₁ c₂ ⊆
       {c : ℝ | volume ({z : ℂ | ρ (diskExtension V z) = c} ∩ Metric.closedBall 0 1) ≠ 0} :=
     fun c hc h0 => hcon ⟨c, hc, h0⟩
-  have h0 := measure_mono_null hsub ((countable_not_null_level_R7E hρc hV).measure_zero volume)
+  have h0 := measure_mono_null hsub ((countable_not_null_level hρc hV).measure_zero volume)
   rw [Real.volume_Ioo] at h0
   exact absurd h0 (by simp [h])
 

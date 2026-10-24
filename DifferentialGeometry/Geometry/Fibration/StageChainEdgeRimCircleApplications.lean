@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem eventually_edp06_rim_mem_X₁_C14Z_EFC {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
+theorem eventually_rim_mem_circle_region {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (Y i)] [∀ i, CompactSpace (Y i)]
@@ -37,17 +37,17 @@ theorem eventually_edp06_rim_mem_X₁_C14Z_EFC {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀
           (oM : ManifoldOrientation 𝓘(ℝ, E3) (Y i) 3),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → 3 * βc ≤ βY 2 → βY 2 < 1 → 0 ≤ γ →
         γ ≤ 3 / 4 → 2 ≤ Δ →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ)
-          (Ĉ : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw
+          (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
             cadj),
         c 2 < 1 / 100000 →
         100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
           1 / 1000000 → 0 ≤ ε → ε < 1 →
         ∀ p ∈ {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
-                Ĉ.toChain.finalBase_BAS 1 ∧
+                Ĉ.toChain.finalBase 1 ∧
             ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
               9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : CGPTag
                   P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
@@ -70,19 +70,19 @@ theorem eventually_edp06_rim_mem_X₁_C14Z_EFC {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀
         p ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 2 ∧
           (gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
               0).starProjection (Ĉ.toChain.E p) ∈
-            Ĉ.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets := by
+            Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets := by
   obtain ⟨w₀, hw₀, hrim⟩ := eventually_edp06_final_rim_circle_EDPE hΛ₀
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [hrim w hw hww hwc Y gY hmY α hα hstand] with i hi
   intro ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 h3βc
     hβ2 hγ hγ1 hΔ P Kj Ξ Γ S eg c cw cadj Ĉ hc hϑ hε0 hε p hp hT4
-  obtain ⟨k, hball, hη, ht, hg⟩ := Ĉ.toGaf02ChainE.rim_localization_EFC hΔ hp hT4
+  obtain ⟨k, hball, hη, ht, hg⟩ := Ĉ.toGaf02ChainE.rim_localization hΔ hp hT4
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   obtain ⟨h2, a, ha, hpa, -⟩ := hi ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
-    e T V vs ζ Λz hβ3 h3βc hβ2 hγ P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c
+    e T V vs ζ Λz hβ3 h3βc hβ2 hγ P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c
     cw Ĉ.toChain (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε k.1 hk p hball hη ht
     hg hT4
-  exact ⟨h2, Ĉ.rim_mem_X₁_of_circle_ball_EFC hγ hγ1 ha hpa⟩
+  exact ⟨h2, Ĉ.rim_mem_X₁_of_circle_ball hγ hγ1 ha hpa⟩
 
 end DifferentialGeometry.Geometry.Collapse

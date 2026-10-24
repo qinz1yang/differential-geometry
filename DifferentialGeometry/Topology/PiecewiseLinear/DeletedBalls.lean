@@ -19,36 +19,36 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34DeletedBalls [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀
+    (hpack : ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Sp Tp cnt Pg G)
     (hone : ∀ e, cnt e = 1)
     (hcore : ∀ w, h '' Kcore w ⊆ interior (G w '' Cp w)) :
-    ∃ (Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-      (Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂),
+    ∃ (Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂)
+      (Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂),
       (∀ w, Dv w = G w '' Cp w \
-        ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
+        ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
           interior (G (ends e).1 '' Cp (ends e).1)) ∧
         (∀ w, IsPLCellOn 3 (Dv w) (DvBd w)) ∧
         (∀ e, IsPLCellOn 2 (Dd e) (DdBd e)) ∧
@@ -130,13 +130,13 @@ theorem exists_section34DeletedBalls [T2Space M₁] [SecondCountableTopology M�
     exact disjoint_left.mp (hAb e).2 (mem_image_of_mem _ hb1) (hsub hbf)
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := isPLCellOn_sdiff_iUnion_interior_of_caps
     (B := fun w => G w '' Cp w) (C := fun e => Pg e 0)
-    (Dv := fun w => G w '' Cp w \ ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
+    (Dv := fun w => G w '' Cp w \ ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
       interior (G (ends e).1 '' Cp (ends e).1))
     hB hfin (fun e => (hends e).1) (fun e => (hPg e 0 (hone' e)).1) hBC hin hout hover
     (fun _ => rfl)
-  refine ⟨fun w => G w '' Cp w \ ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
+  refine ⟨fun w => G w '' Cp w \ ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
       interior (G (ends e).1 '' Cp (ends e).1),
-    fun w => frontier (G w '' Cp w \ ⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
+    fun w => frontier (G w '' Cp w \ ⋃ (e : EdgeIndex 𝒦 𝒦') (_ : (ends e).2 = w),
       interior (G (ends e).1 '' Cp (ends e).1)),
     fun e => frontier (G (ends e).1 '' Cp (ends e).1) ∩ G (ends e).2 '' Cp (ends e).2,
     fun e => Pg e 0, fun _ => rfl, h1, h2, h3, h4, fun w => ?_, ?_⟩

@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
 import DifferentialGeometry.Geometry.Curvature.PIdentities
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PerturbedEvolution
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 set_option autoImplicit false
 
@@ -3699,7 +3701,7 @@ private theorem hamiltonReactionField_eq_actual
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
     ((2 : Real) • hamiltonCurvatureRicciField (I := I) (S.base.metric t) +
         (-2 : Real) • hamiltonRicciSquareField (I := I) (S.base.metric t)) x =
-      ricciActualReactAt (I := I) S t x := by
+      ricciReactAt (I := I) S t x := by
   classical
   let g := S.base.metric t
   let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
@@ -3768,7 +3770,7 @@ private theorem hamiltonReactionField_eq_actual
     ((2 : Real) • hamiltonCurvatureRicciField (I := I) g +
         (-2 : Real) • hamiltonRicciSquareField (I := I) g) x
         (fun q : Fin 2 => basis (slots q)) =
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
         (fun q : Fin 2 => basis (slots q))
   rw [hslots]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
@@ -3776,7 +3778,7 @@ private theorem hamiltonReactionField_eq_actual
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [hCurvField, hSquareField, hCurv, hSquare]
   have hActual' :
-      ricciActualReactAt (I := I) S t x
+      ricciReactAt (I := I) S t x
           (vec2 (I := I) (basis a) (basis b)) =
         (-2 : Real) *
             DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt
@@ -3818,7 +3820,7 @@ private theorem metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
   change
     metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
           (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x) (vec2 (I := I) v w) +
-        ricciActualReactAt (I := I) S (t : Real) x (vec2 (I := I) v w) =
+        ricciReactAt (I := I) S (t : Real) x (vec2 (I := I) v w) =
       metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
           (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x) (vec2 (I := I) v w) +
         2 * hamiltonCurvatureRicciField (I := I) (S.base.metric (t : Real)) x

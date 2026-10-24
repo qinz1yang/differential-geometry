@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.ParametricSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
-import DifferentialGeometry.Tensor.RSTensor.Smoothness.Parametric
+import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Spectral.DeTurck

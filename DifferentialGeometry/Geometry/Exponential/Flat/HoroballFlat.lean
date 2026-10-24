@@ -30,7 +30,7 @@ variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
   [instContinuous : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [instConn : ConnectedSpace M]
 
-theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
+theorem exists_flat_cover_metric {n : ℕ} (hn : Module.finrank ℝ E = n)
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
@@ -79,7 +79,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 private instance finrankTorusModelNeZero : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
   ⟨by simp⟩
 
-theorem torus_riemannOp_eq_zero_CPF3 (C : HyperbolicCusp) (x : Topology.Torus)
+theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (x : Topology.Torus)
     (X Y Z : TangentSpace torusModel x) :
     riemannOp (LeviCivita (I := torusModel) C.torusMetric) x X Y Z = 0 := by
   have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
@@ -101,7 +101,7 @@ instance : SigmaCompactSpace TorusSyn := inferInstanceAs (SigmaCompactSpace Topo
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_flat_cover_torus_CPF3 (C : HyperbolicCusp) :
+theorem exists_flat_cover_torus (C : HyperbolicCusp) :
     ∃ cov : E2 → Topology.Torus, IsLocalDiffeomorph 𝓘(ℝ, E2) torusModel ∞ cov ∧ IsCoveringMap cov ∧
       Function.Surjective cov ∧
       ∀ (x v w : E2), C.torusMetric.inner (cov x) (mfderiv 𝓘(ℝ, E2) torusModel cov x v)
@@ -119,7 +119,7 @@ theorem exists_flat_cover_torus_CPF3 (C : HyperbolicCusp) :
   let : CompleteSpace TorusSyn := (RiemannianMetricComplete.of_compact h).complete
   have hEg : IsMetricNorm (I := torusModel) (M := TorusSyn) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) h z v
-  exact exists_flat_cover_metric_CPF3 (I := torusModel) (M := TorusSyn) (n := 2)
-    (by simp) h hEg (torus_riemannOp_eq_zero_CPF3 C)
+  exact exists_flat_cover_metric (I := torusModel) (M := TorusSyn) (n := 2)
+    (by simp) h hEg (torus_riemannOp_eq_zero C)
 
 end DifferentialGeometry.RicciFlow.LongTime

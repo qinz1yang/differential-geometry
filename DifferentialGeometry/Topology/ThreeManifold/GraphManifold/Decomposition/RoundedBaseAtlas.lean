@@ -29,16 +29,16 @@ def roundedBaseAtlas : SmoothBoundaryAtlas (𝓡 2) 2 R.roundedBase :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 2) (n := 1) finrank_euclideanSpace_fin
     R.rounding_smooth 0 R.rounding_regular
 
-instance roundedBase_chartedSpace_ASMTOR : ChartedSpace (EuclideanHalfSpace 2) R.roundedBase :=
+instance roundedBase_chartedSpace : ChartedSpace (EuclideanHalfSpace 2) R.roundedBase :=
   R.roundedBaseAtlas.toChartedSpace
 
-instance roundedBase_isManifold_ASMTOR : IsManifold (𝓡∂ 2) ∞ R.roundedBase :=
+instance roundedBase_isManifold : IsManifold (𝓡∂ 2) ∞ R.roundedBase :=
   R.roundedBaseAtlas.isManifold
 
-instance roundedBase_compactSpace_ASMTOR : CompactSpace R.roundedBase :=
+instance roundedBase_compactSpace : CompactSpace R.roundedBase :=
   isCompact_iff_compactSpace.mp R.rounded_compact
 
-instance roundedBase_locallyConnectedSpace_ASMTOR : LocallyConnectedSpace R.roundedBase := by
+instance roundedBase_locallyConnectedSpace : LocallyConnectedSpace R.roundedBase := by
   have := locallyConnectedSpace_euclideanHalfSpace_of_neZero 2
   exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 2) R.roundedBase
 

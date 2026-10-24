@@ -16,8 +16,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-
-theorem mem_ball_incoming_P6SB (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem mem_ball_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
     (hy : HEq y yG)
@@ -37,7 +36,7 @@ theorem activeStage_eq_of_mem_slab_P6SB (K : RetainedCoreHistory.{u})
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-theorem tested_kappa_window_sameStage_P6SB (K : RetainedCoreHistory.{u})
+theorem tested_kappa_window_sameStage (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
     (y : (K.toHistory.stageAt σ).Carrier) (yG : (K.stage j.castSucc).Carrier) (hyG : HEq y yG)
@@ -72,8 +71,8 @@ theorem tested_kappa_window_sameStage_P6SB (K : RetainedCoreHistory.{u})
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z
   have hxz : HEq x z := cast_heq _ _
   have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y Rad :=
-    mem_ball_incoming_P6SB K j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
-  obtain ⟨tr, htr⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H K.toHistory (hτact.trans hσact.symm)
+    mem_ball_incoming K j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
+  obtain ⟨tr, htr⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq K.toHistory (hτact.trans hσact.symm)
     (K.toHistory.activeStage_mono hvt) x
   have hθ' : (σ : ℝ) - θ ≤ τ := by rw [hσ]; exact haτ
   have hpt : tr.point (K.toHistory.activeStage τ) le_rfl (K.toHistory.activeStage_mono hvt) = zz :=
@@ -90,7 +89,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hnc_window_sameStage_P6SB {K : ℕ → RetainedCoreHistory.{u}}
+theorem hnc_window_sameStage {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -139,7 +138,7 @@ theorem hnc_window_sameStage_P6SB {K : ℕ → RetainedCoreHistory.{u}}
   intro Rad B
   filter_upwards [hkappa (max Rad 1) (max B 1) (by positivity) (by positivity)] with n hn
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hsingle := (K n).tested_kappa_window_sameStage_P6SB (j n) (hjt n) (htj n) (σ n) (hσ n)
+  have hsingle := (K n).tested_kappa_window_sameStage (j n) (hjt n) (htj n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n) hκ.le hn
   have hU : ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
       (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
@@ -148,7 +147,7 @@ theorem hnc_window_sameStage_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     intro z hz
     rw [← hRn n] at hz
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hz
-  have hbridge := (K n).tested_noncollapse_eventPrefix_P6M (j n) (a := t n - max B 1 / R n)
+  have hbridge := (K n).tested_noncollapse_eventPrefix (j n) (a := t n - max B 1 / R n)
     (t := t n) (ρ := ρnc n)
     (riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
@@ -164,9 +163,9 @@ end ObservedHistory
 
 namespace ObservedHistory
 
-theorem hkappaS_of_fresh_P6SB {H : ℕ → ObservedHistory.{u}}
+theorem hkappaS_of_fresh {H : ℕ → ObservedHistory.{u}}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (H n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (H n))
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (H n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((H n).stageAt (Tn n)).Carrier)
@@ -244,7 +243,7 @@ theorem hkappaS_of_fresh_P6SB {H : ℕ → ObservedHistory.{u}}
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
+theorem hnc_window_of_fresh {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -252,7 +251,7 @@ theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRlim : Tendsto R atTop atTop)
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ} (hκ : 0 < κ) (hr : 0 < r)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
@@ -321,8 +320,8 @@ theorem hnc_window_of_fresh_P6SB {K : ℕ → RetainedCoreHistory.{u}}
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStage_P6SB hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
-      (hkappaS_of_fresh_P6SB hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+  · exact hnc_window_sameStage hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
+      (hkappaS_of_fresh hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistW)
 
 end ObservedHistory

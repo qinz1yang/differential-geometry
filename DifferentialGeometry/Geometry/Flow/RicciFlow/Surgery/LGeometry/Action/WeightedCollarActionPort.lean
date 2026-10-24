@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CollarCompetitors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
 
 set_option autoImplicit false
 
@@ -127,18 +129,18 @@ private theorem weighted_integral_eq_stage_of_eqOn
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
-  apply intervalIntegral.integral_congr_uIoo
+  apply DifferentialGeometry.Analysis.Integration.weightedIntegral_eq_of_eqOn (w := w)
   intro r hr
   have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
   have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
     unfold lVelocity
     rw [hev.mfderiv_eq]
     rfl
-  change w r * ((1 / 2 : ℝ) *
+  change ((1 / 2 : ℝ) *
       (S.base.metric (T - r ^ 2)).inner (beta r)
         (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
       2 * r ^ 2 * metricScalarAt (S.base.metric (T - r ^ 2)) (beta r)) =
-    w r * ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
+    ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
         (lVelocity (I := ThreeModel) gamma r) (lVelocity (I := ThreeModel) gamma r) +
       2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
   rw [hmetric r hr, hvel, hev.self_of_nhds]

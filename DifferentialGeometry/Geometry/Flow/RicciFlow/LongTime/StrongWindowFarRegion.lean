@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 
@@ -32,7 +33,7 @@ private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b 
     shrinkingCylinderMetric_inner (by norm_num : (1 / 2 : ℝ) < 1), smul_eq_mul]
   ring
 
-theorem metricDerivNorm_shrinkingCylinder_slices_C12X (q : ℕ) {a b : ℝ} (ha : a < 1)
+theorem metricDerivNorm_shrinkingCylinder_slices (q : ℕ) {a b : ℝ} (ha : a < 1)
     (hb : b < 1) (R : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
     (z : SpatialNeckCylinder) :
     metricDerivNorm q (shrinkingCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) a)
@@ -49,7 +50,7 @@ theorem metricDerivNorm_shrinkingCylinder_slices_C12X (q : ℕ) {a b : ℝ} (ha 
   rw [key, key, s16j_metricTensorField_cyl_sub ha hb, covDerivOfField_smul]
   exact sqrt_normSq0S_smul R z (q + 2) _ _
 
-theorem StandardSolution.exists_far_radial_cylinder_close_C12X
+theorem StandardSolution.exists_far_radial_cylinder_close
     {Θ : ℝ} (hΘ : Θ < 1) (p : ℕ) {η : ℝ} (hη : 0 < η) (L : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
       ∀ x : EuclideanSpace ℝ (Fin 3), D ≤ ‖x‖ →
@@ -121,7 +122,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close_C12X
   have hInf : ∀ y ∈ u, ∀ j, j ≤ p →
       metricDerivNorm j (shrinkingCylinderMetric (E := E3) (t m)) cs cs y ≤ δ := by
     intro y hy j hj
-    rw [metricDerivNorm_shrinkingCylinder_slices_C12X j htm hs1]
+    rw [metricDerivNorm_shrinkingCylinder_slices j htm hs1]
     have h2 : |2 * (s - t m)| = 2 * |t m - s| := by
       rw [abs_mul, abs_of_pos two_pos, abs_sub_comm]
     have hb := hBb j hj y (huK' hy)

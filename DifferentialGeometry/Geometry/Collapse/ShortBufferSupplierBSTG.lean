@@ -25,8 +25,8 @@ theorem C14PreScale.meets_shortBufferΔ_BSTG (p : C14PreScale) :
     c14ShortBufferRq_BSTG.Δ p.toC14PreExcl ≤ p.Δ :=
   p.short_buffers_BSTG.2.1
 
-theorem ClosedLaterV4.short_buffers_BSTG {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    {st : ClosedStage D} (la : ClosedLaterV4 D T st) :
+theorem ClosedStaticChoices.short_buffers_BSTG {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    {st : ClosedStage D} (la : ClosedStaticChoices D T st) :
     1 ≤ la.excl.Δ ∧ 1200 ≤ la.excl.Δ ∧ 1000000 < la.excl.Δ ∧ la.excl.β₂⁻¹ < la.excl.Δ := by
   have h := la.Δ_gt
   have h6 : (10 : ℝ) ^ 6 < la.excl.Δ := (le_max_left _ _).trans_lt h
@@ -39,7 +39,7 @@ theorem ClosedLaterV4.short_buffers_BSTG {D : ClosedEarlyData} {T : ClosedThresh
   norm_num at h6
   exact ⟨by linarith, by linarith, h6, hinv.trans_lt h100⟩
 
-theorem C14PreFinal.tcp_row_numerics_BSTG (P : C14PreFinal) (Rq : C14StagedRequests) {V : ℝ}
+theorem C14Pre.tcp_row_numerics_BSTG (P : C14Pre) (Rq : C14StagedRequests) {V : ℝ}
     (hV : P.T ≤ V) :
     0 ≤ P.Λ ∧ 1200 ≤ P.Δ ∧ P.μ ≤ 1 / 100 ∧ P.τ ≤ 1 / 100 ∧
       1000000 * P.Δ * P.Λ < 1 / 100000 ∧

@@ -90,7 +90,7 @@ theorem tension_eq_push (g h : SmoothRiemannianMetric I M)
   rw [Diffeomorph.pushforward_image]
   exact tension_image (I := I) g h Φ x
 omit [SigmaCompactSpace M] in
-theorem tension_eq_DT (g h : SmoothRiemannianMetric I M)
+theorem tension_eq (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (y : M) :
     diffeoTension (I := I) g h Φ y =
       -(deTurckVF (I := I) (Diffeomorph.pullbackMetric g Φ.symm) h :
@@ -137,7 +137,7 @@ theorem harmonic_map_flow_has_negative_deTurck_velocity
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
             ((Φ t : M → M) x))) := by
   intro x t ht
-  simpa only [tension_eq_DT] using hHMF x t ht
+  simpa only [tension_eq] using hHMF x t ht
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem tension_refl

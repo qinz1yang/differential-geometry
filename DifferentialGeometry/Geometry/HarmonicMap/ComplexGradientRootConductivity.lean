@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
+import DifferentialGeometry.Analysis.Calculus.Taylor
 
 set_option autoImplicit false
 
@@ -14,31 +15,6 @@ variable {X Y Z : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-
-private theorem quadratic_value_linear_derivative_of_zero_fderiv
-    {φ : ℂ → X} (hφ : ContDiffAt ℝ 2 φ 0) (hDφ : fderiv ℝ φ 0 = 0) :
-    ∃ K > 0, ∀ᶠ w in 𝓝 (0 : ℂ),
-      ‖φ w - φ 0‖ ≤ K * ‖w‖ ^ 2 ∧ ‖fderiv ℝ φ w‖ ≤ K * ‖w‖ := by
-  let f : ℝ × ℂ → X := fun q => φ q.2
-  have hf : ContDiffAt ℝ 2 f (0, 0) := hφ.comp (0, 0) contDiffAt_snd
-  have hdf (w : ℂ) (hw : ContDiffAt ℝ 2 φ w) :
-      fderiv ℝ f (0, w) = (fderiv ℝ φ w).comp (ContinuousLinearMap.snd ℝ ℝ ℂ) :=
-    ((hw.differentiableAt (by norm_num)).hasFDerivAt.comp (0, w) hasFDerivAt_snd).fderiv
-  have hz : (fderiv ℝ f (0, 0)).comp (ContinuousLinearMap.inr ℝ ℝ ℂ) = 0 := by
-    rw [hdf 0 hφ, hDφ]
-    simp
-  obtain ⟨r, K, hr, _hr1, hK, hb⟩ := exists_local_bounds_of_vanishing_slope_derivative hf hz
-  refine ⟨K, hK, ?_⟩
-  filter_upwards [ball_mem_nhds (0 : ℂ) hr, hφ.eventually (by norm_num)] with w hw hφw
-  have hmem : (0, w) ∈ ball ((0 : ℝ), (0 : ℂ)) r := by
-    simpa [mem_ball, dist_eq_norm] using hw
-  have h := hb (0, w) hmem
-  have hcomp : (fderiv ℝ f (0, w)).comp (ContinuousLinearMap.inr ℝ ℝ ℂ) =
-      fderiv ℝ φ w := by
-    rw [hdf w hφw]
-    ext v
-    rfl
-  exact ⟨by simpa [f] using h.1, by simpa [hcomp] using h.2.2⟩
 
 private theorem quadratic_root_composition
     {F : X × Y → Z} {a : X} (hF : ContDiffAt ℝ 2 F (a, 0))
@@ -57,7 +33,7 @@ private theorem quadratic_root_composition
       ‖F (φ w, R w) - F (a, 0)‖ ≤ C * ‖w‖ ^ 2 ∧
       ‖fderiv ℝ (fun z => F (φ z, R z)) w‖ ≤ C * ‖w‖ := by
   obtain ⟨r, B, hr, hB, hb⟩ := hbound
-  obtain ⟨P, hP, hφb⟩ := quadratic_value_linear_derivative_of_zero_fderiv hφ hDφ
+  obtain ⟨P, hP, hφb⟩ := exists_quadratic_value_linear_derivative_bound_of_fderiv_eq_zero hφ hDφ
   obtain ⟨K, hK, hRb⟩ := hRb
   let J : ℂ → X × Y := fun w => (φ w, R w)
   have hJ : ContinuousAt J 0 := hφ.continuousAt.prodMk hR

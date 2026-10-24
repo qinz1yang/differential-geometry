@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCauchy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricPrelimit
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Limit
 
 noncomputable section
 
@@ -54,52 +56,36 @@ theorem IncomingSlab.exists_metric_limit_on_terminalRegularOpen
           metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
             gInf ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) x < ε := by
   classical
-  cases isEmpty_or_nonempty G.terminalRegularOpen with
-  | inl hEmpty =>
-    let _ := hEmpty
-    exact ⟨(G.flow.base.metric a).restrictOpen G.terminalRegularOpen,
-      fun K _ p ε _ => Eventually.of_forall (fun t q hq x _ => isEmptyElim x)⟩
-  | inr hne =>
-    obtain ⟨τ, hτmono, hτmem, hτlim⟩ := exists_seq_strictMono_tendsto' G.lt
-    have hτ : Tendsto τ atTop (𝓝[<] s) :=
-      tendsto_nhdsWithin_iff.mpr ⟨hτlim, Eventually.of_forall (fun n => (hτmem n).2)⟩
-    let gRef := (G.flow.base.metric a).restrictOpen G.terminalRegularOpen
-    let gSeq := fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-    obtain ⟨φ, hφ, gInf, hInf⟩ := G.exists_smooth_positive_metric_prelimit hne hτ
-    obtain ⟨hbdd, hlow⟩ := G.terminal_metric_sequence_bounds hτ
-    refine ⟨gInf, ?_⟩
-    intro K hK p ε hε
-    obtain ⟨ψ, hψ, gK, hKinner, hKjets⟩ :=
-      exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
-        hne K hK p gRef gSeq hbdd hlow
-    have heq : gInf = gK := metricLimit_uniq gSeq gInf gK
-      (fun x v w => G.metric_sequence_inner_cauchy hτ x v w) φ hφ ψ hψ hInf hKinner
-    subst gK
-    obtain ⟨c, hc, L, hL, hlip⟩ := G.exists_metric_time_lipschitz_on_terminalRegularOpen hK p
-    let δ : ℝ := ε / (2 * (L + 1))
-    obtain ⟨hδ, hLδ⟩ := terminalMetric_half_error_bound hL hε
-    obtain ⟨n₀, hn₀⟩ := hKjets (ε / 2) (by positivity)
-    have hψτ : Tendsto (fun n => τ (ψ n)) atTop (𝓝[<] s) := hτ.comp hψ.tendsto_atTop
-    have hnear : ∀ᶠ n in atTop, τ (ψ n) ∈ Ioo (max c (s - δ)) s :=
-      hψτ.eventually (Ioo_mem_nhdsLT (max_lt hc.2 (sub_lt_self s hδ)))
-    obtain ⟨n, hn, hnt⟩ := ((eventually_ge_atTop n₀).and hnear).exists
-    have hnTime : τ (ψ n) ∈ Ico c s :=
-      ⟨((le_max_left _ _).trans_lt hnt.1).le, hnt.2⟩
-    filter_upwards [Ioo_mem_nhdsLT (max_lt hc.2 (sub_lt_self s hδ))] with t ht
-    intro q hq x hx
-    have htTime : t ∈ Ico c s := ⟨((le_max_left _ _).trans_lt ht.1).le, ht.2⟩
-    have habs : |t - τ (ψ n)| < δ := terminalMetric_time_distance
-      ((le_max_right c (s - δ)).trans_lt ht.1) ht.2
-      ((le_max_right c (s - δ)).trans_lt hnt.1) hnt.2
-    have htime := hlip q hq t htTime (τ (ψ n)) hnTime x hx
-    have hclose := hn₀ n hn q hq x hx
-    have htriangle := metricDerivNorm_triangle q
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-      (gSeq (ψ n)) gInf gRef x
-    have hprod := mul_le_mul_of_nonneg_left habs.le hL
-    exact terminalMetric_triangle_error
-      (b := L * |t - τ (ψ n)|) (c := L * δ)
-      htriangle (by linarith only [htime]) hprod hLδ hclose
+  obtain ⟨τ, hτmono, hτmem, hτlim⟩ := exists_seq_strictMono_tendsto' G.lt
+  have hτ : Tendsto τ atTop (𝓝[<] s) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hτlim, Eventually.of_forall (fun n => (hτmem n).2)⟩
+  let g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+    fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let gRef : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+    (G.flow.base.metric a).restrictOpen G.terminalRegularOpen
+  obtain ⟨hbdd, hlow⟩ := G.terminal_metric_sequence_bounds hτ
+  have hbdd' : ∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K → ∃ C : ℝ,
+      ∀ n : ℕ, ∀ x ∈ K, metricCovDerivNorm q (g (τ n)) gRef x ≤ C := by
+    intro q K hK
+    obtain ⟨C, hC⟩ := hbdd q K hK
+    exact ⟨C, hC⟩
+  have hlip : ∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K →
+      ∃ c ∈ Ico a s, ∃ L : ℝ,
+        ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ x ∈ K,
+          metricDerivNorm q (g t) (g u) gRef x ≤ L * |t - u| := by
+    intro q K hK
+    obtain ⟨c, hc, L, hL, hb⟩ := G.exists_metric_time_lipschitz_on_terminalRegularOpen hK q
+    exact ⟨c, ⟨hc.1.le, hc.2⟩, L, fun t ht u hu x hx =>
+      hb q le_rfl t ht u hu x hx⟩
+  obtain ⟨gInf, hconv⟩ := exists_metric_limit_of_locally_bounded_of_time_lipschitz
+    g gRef hτ hbdd' hlow hlip
+  refine ⟨gInf, ?_⟩
+  intro K hK p ε hε
+  have hpoint (q : Fin (p + 1)) : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
+      metricDerivNorm q.val (g t) gInf gRef x < ε :=
+    hconv K hK q.val ε hε
+  filter_upwards [eventually_all.mpr hpoint] with t ht q hq x hx
+  exact ht ⟨q, Nat.lt_succ_of_le hq⟩ x hx
 
 theorem IncomingSlab.nonempty_terminalLimitMetric (G : P.IncomingSlab a s) :
     Nonempty G.TerminalLimitMetric := by

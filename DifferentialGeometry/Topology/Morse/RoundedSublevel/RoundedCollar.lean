@@ -6,7 +6,7 @@ import DifferentialGeometry.Topology.Schoenflies.CollarRescale
 namespace DifferentialGeometry.Topology.RoundedDouble
 
 open Set _root_.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]

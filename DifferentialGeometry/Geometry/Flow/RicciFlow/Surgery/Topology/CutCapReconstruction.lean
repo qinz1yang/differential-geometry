@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
@@ -21,7 +22,7 @@ structure CutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
     (Σ w, (finiteConnectedSum ((factors w).map E.capped.component ++
       List.replicate (sphereProducts w) (sphereTwoTimesCircleLift.ulift.{0, u}))).Carrier) ∞
 
-theorem actual_cutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
+theorem cutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M Q) : Nonempty (CutCapSumData E) := by
   obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨D⟩⟩ :=
     E.exists_diffeomorph_finiteConnectedSum_capComponents
@@ -65,9 +66,9 @@ theorem smooth_event_reconstruction {P Q D N : OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X) :
     Nonempty (CutCapSumData
       (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition X h)) :=
-  actual_cutCapSumData _
+  cutCapSumData _
 
-theorem smooth_event_maps_are_actual {P Q D N : OrientedThreeStage.{u}}
+theorem smooth_event_maps_are {P Q D N : OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X) :
     let E := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition X h
     (E.presentation : N.Carrier → Q.Carrier ⊕ D.Carrier) = X.presentation ∧

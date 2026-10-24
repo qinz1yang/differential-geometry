@@ -12,9 +12,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_CornersSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -24,96 +24,96 @@ local instance carrierSmooth_CornersSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier 
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-theorem rimBase_mem_patch_STR (e : rows_STR.edge.EdgeEnd) : rims_STR.rimBase e.1 ∈ patch_STR := by
-  have hτ := edgeEnd_val_STR e
-  have hn := norm_q_sq_STR (rimBase_STR e.1)
-  have hr := re_q_STR (rimBase_STR e.1)
-  have hq := qOfBase_rimBase_STR e.1
+theorem rimBase_mem_patch (e : rows.edge.EdgeEnd) : rims.rimBase e.1 ∈ patch := by
+  have hτ := edgeEnd_val e
+  have hn := norm_q_sq (rimBase e.1)
+  have hr := re_q (rimBase e.1)
+  have hq := qOfBase_rimBase e.1
   refine ⟨?_, ?_⟩
-  · change 9 / 10 < ‖vOf_STR (rimBase_STR e.1)‖ ^ 2
-    rw [← hn, hq, norm_sq_qRim_STR]
+  · change 9 / 10 < ‖vOf (rimBase e.1)‖ ^ 2
+    rw [← hn, hq, norm_sq_qRim]
     norm_num
-  · change |reL_STR (vOf_STR (rimBase_STR e.1)) - 4 / 5| < 1 / 100
-    rw [← hr, hq, re_qRim_STR hτ]
+  · change |reL (vOf (rimBase e.1)) - 4 / 5| < 1 / 100
+    rw [← hr, hq, re_qRim hτ]
     norm_num
 
-theorem edgeProj_coord_STR (p : Wc.Carrier) (hx : p ∈ rows_STR.edge.source) :
-    coordE_STR (rows_STR.edge.proj ⟨p, hx⟩) = tOf_STR (sphereSecond p.val) :=
-  edgeProj_val_STR ⟨p, (stageGeometry_STR ballZeroDomainsL_STR).edge.restrictParent_le _ hx⟩
+theorem edgeProj_coord (p : Wc.Carrier) (hx : p ∈ rows.edge.source) :
+    coordE (rows.edge.proj ⟨p, hx⟩) = tOf (sphereSecond p.val) :=
+  edgeProj_val ⟨p, (stageGeometry ballZeroDomainsL).edge.restrictParent_le _ hx⟩
 
-theorem cornerT_eq_STR (x : rows_STR.circle.domain) (hx : x ∈ nbhd_STR) :
-    rows_STR.cornerT x = ‖sphereFirst x.val.val‖ ^ 2 - 1 / 16 := by
-  have hxS := nbhd_edgeSource_STR x hx
+theorem cornerT_eq (x : rows.circle.domain) (hx : x ∈ nbhd) :
+    rows.cornerT x = ‖sphereFirst x.val.val‖ ^ 2 - 1 / 16 := by
+  have hxS := nbhd_edgeSource x hx
   simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
   rfl
 
-def descent_STR (e : rows_STR.edge.EdgeEnd) : CornerDescent74 faces_STR rims_STR e where
-  patch := patch_STR
-  rim_mem := rimBase_mem_patch_STR e
-  Tb := fun c => 15 / 16 - ‖vOf_STR c‖ ^ 2
-  hb := fun c => ratioP_STR (qOfBase_STR c.1)
-  Tb_smooth := (contMDiff_phi_STR (g := fun z : EuclideanSpace ℝ (Fin 2) => 15 / 16 - ‖z‖ ^ 2)
+def descent (e : rows.edge.EdgeEnd) : CornerDescent74 faces rims e where
+  patch := patch
+  rim_mem := rimBase_mem_patch e
+  Tb := fun c => 15 / 16 - ‖vOf c‖ ^ 2
+  hb := fun c => ratioP (qOfBase c.1)
+  Tb_smooth := (contMDiff_phi (g := fun z : EuclideanSpace ℝ (Fin 2) => 15 / 16 - ‖z‖ ^ 2)
     (contDiff_const.sub (contDiff_norm_sq ℝ))).contMDiffOn
-  hb_smooth := (contMDiff_phi_STR (g := fun z : EuclideanSpace ℝ (Fin 2) =>
-    ratioP_STR (modelPlaneComplex z))
-    (contDiff_ratioP_STR.comp modelPlaneComplex.contDiff)).contMDiffOn
+  hb_smooth := (contMDiff_phi (g := fun z : EuclideanSpace ℝ (Fin 2) =>
+    ratioP (modelPlaneComplex z))
+    (contDiff_ratioP.comp modelPlaneComplex.contDiff)).contMDiffOn
   desc x hx := by
-    have hxn : x ∈ nbhd_STR := hx
+    have hxn : x ∈ nbhd := hx
     refine ⟨?_, ?_⟩
-    · rw [cornerT_eq_STR x hxn]
+    · rw [cornerT_eq x hxn]
       have hn := norm_sphereFirst_sq_add x.val.val
-      have h2 := second_proj_STR x
-      have h3 := norm_q_sq_STR (rows_STR.circle.proj x)
+      have h2 := second_proj x
+      have h3 := norm_q_sq (rows.circle.proj x)
       rw [h2] at hn
       linarith
-    · change ratioP_STR (sphereSecond x.val.val) =
-        ratioP_STR (qOfBase_STR (rows_STR.circle.proj x).1)
-      rw [second_proj_STR x]
+    · change ratioP (sphereSecond x.val.val) =
+        ratioP (qOfBase (rows.circle.proj x).1)
+      rw [second_proj x]
   center := by
-    have hτ := edgeEnd_val_STR e
-    have hn := norm_q_sq_STR (rimBase_STR e.1)
-    have hq := qOfBase_rimBase_STR e.1
+    have hτ := edgeEnd_val e
+    have hn := norm_q_sq (rimBase e.1)
+    have hq := qOfBase_rimBase e.1
     refine ⟨?_, ?_⟩
-    · change 15 / 16 - ‖vOf_STR (rimBase_STR e.1)‖ ^ 2 = 0
-      rw [← hn, hq, norm_sq_qRim_STR]
+    · change 15 / 16 - ‖vOf (rimBase e.1)‖ ^ 2 = 0
+      rw [← hn, hq, norm_sq_qRim]
       norm_num
-    · change ratioP_STR (qOfBase_STR (rimBase_STR e.1).1) = 0
-      rw [hq, ratioP_STR, re_qRim_STR hτ]
-      norm_num [kap_STR]
+    · change ratioP (qOfBase (rimBase e.1).1) = 0
+      rw [hq, ratioP, re_qRim hτ]
+      norm_num [kap]
 
-theorem component_val_STR (C : rows_STR.edge.EdgeBaseComponent) :
-    C.1 = (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
-  rw [actualComponent_eq_STR C]
-  exact cbaseComp_val_STR
+theorem component_val (C : rows.edge.EdgeBaseComponent) :
+    C.1 = (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
+  rw [actualComponent_eq C]
+  exact cbaseComp_val
 
-theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
-    ∃ K : CornerRank74 faces_STR rims_STR e, Nonempty (CornerDescended74 K) := by
-  have hfib : ∃ p : rows_STR.circle.domain, rows_STR.circle.proj p = rims_STR.rimBase e.1 := by
-    obtain ⟨x, y, hy, -⟩ := fibre_nonempty_STR (rimBase_STR e.1)
+theorem cornerExists (e : rows.edge.EdgeEnd) :
+    ∃ K : CornerRank74 faces rims e, Nonempty (CornerDescended74 K) := by
+  have hfib : ∃ p : rows.circle.domain, rows.circle.proj p = rims.rimBase e.1 := by
+    obtain ⟨x, y, hy, -⟩ := fibre_nonempty (rimBase e.1)
     exact ⟨y, hy⟩
-  refine exists_cornerRank_descended_of_local_JN74 (F := faces_STR) (G := rims_STR) e
-    (descent_STR e) hfib bE_STR ⊤ trivial contMDiff_bE_STR.contMDiffOn (mfderiv_bE_ne_STR e)
-    nbhd_STR nbhd_open_STR ?_ ?_ ?_ ?_ ?_ ?_
+  refine exists_cornerRank_descended_of_local (F := faces) (G := rims) e
+    (descent e) hfib bE_STR ⊤ trivial contMDiff_bE.contMDiffOn (mfderiv_bE_ne e)
+    nbhd nbhd_open ?_ ?_ ?_ ?_ ?_ ?_
   · intro p hp
-    have h : rows_STR.circle.proj p = rims_STR.rimBase e.1 := hp
-    change rows_STR.circle.proj p ∈ (patch_STR : Set rows_STR.circle.Base)
+    have h : rows.circle.proj p = rims.rimBase e.1 := hp
+    change rows.circle.proj p ∈ (patch : Set rows.circle.Base)
     rw [h]
-    exact rimBase_mem_patch_STR e
+    exact rimBase_mem_patch e
   · intro x hx
-    refine ⟨nbhd_edgeSource_STR x hx, ?_⟩
-    change X135Radial.height x.val < 0
-    linarith [nbhd_height_STR x hx]
+    refine ⟨nbhd_edgeSource x hx, ?_⟩
+    change RadialBand.height x.val < 0
+    linarith [nbhd_height x hx]
   · intro x hx
-    have hxS := nbhd_edgeSource_STR x hx
+    have hxS := nbhd_edgeSource x hx
     refine ⟨hxS, ?_⟩
-    change ratioL_STR x.val = bE_STR (rows_STR.edge.proj ⟨x.val, hxS⟩)
-    rw [ratioL_eq_b_STR x hx, bE_STR, edgeProj_coord_STR x.val hxS]
+    change ratioL x.val = bE_STR (rows.edge.proj ⟨x.val, hxS⟩)
+    rw [ratioL_eq_b x hx, bE_STR, edgeProj_coord x.val hxS]
   · intro x hx
-    rw [M2_eq_STR]
-    change (uW_STR x.val ≤ 4 / 5 ∧ X135Radial.height x.val ≤ -(1 / 4 : ℝ)) ↔
-      0 ≤ lamMix_STR (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re)
-    have hh := nbhd_height_STR x hx
-    have hΛ := lamMix_pos_STR (sphereSecond x.val.val)
+    rw [M2_eq]
+    change (uW_STR x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(1 / 4 : ℝ)) ↔
+      0 ≤ lamMix (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re)
+    have hh := nbhd_height x hx
+    have hΛ := lamMix_pos (sphereSecond x.val.val)
     rw [mul_nonneg_iff_of_pos_left hΛ]
     have hu : uW_STR x.val = (sphereSecond x.val.val).re := rfl
     rw [hu]
@@ -123,14 +123,14 @@ theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
     · intro h
       exact ⟨by linarith, by linarith⟩
   · intro x hx
-    rw [edgeSet_eq_STR]
-    change (uW_STR x.val ≤ 4 / 5 ∧ X135Radial.height x.val ≤ -(7 / 8 : ℝ)) ↔
-      0 ≤ lamMix_STR (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re) ∧
-        rows_STR.cornerT x ≤ 0
-    have hΛ := lamMix_pos_STR (sphereSecond x.val.val)
-    rw [mul_nonneg_iff_of_pos_left hΛ, cornerT_eq_STR x hx]
+    rw [edgeSet_eq]
+    change (uW_STR x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(7 / 8 : ℝ)) ↔
+      0 ≤ lamMix (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re) ∧
+        rows.cornerT x ≤ 0
+    have hΛ := lamMix_pos (sphereSecond x.val.val)
+    rw [mul_nonneg_iff_of_pos_left hΛ, cornerT_eq x hx]
     have hu : uW_STR x.val = (sphereSecond x.val.val).re := rfl
-    have hh := height_eq_of_first_STR x.val
+    have hh := height_eq_of_first x.val
     rw [hu]
     constructor
     · rintro ⟨h1, h2⟩
@@ -138,12 +138,12 @@ theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
     · rintro ⟨h1, h2⟩
       exact ⟨by linarith, by linarith⟩
   · intro x hx hxS
-    rw [component_val_STR e.component]
-    change (0 ≤ coordE_STR (rows_STR.edge.proj ⟨x.val, hxS⟩) ∧
-      coordE_STR (rows_STR.edge.proj ⟨x.val, hxS⟩) ≤ 1) ↔
-        0 ≤ bE_STR (rows_STR.edge.proj ⟨x.val, hxS⟩)
+    rw [component_val e.component]
+    change (0 ≤ coordE (rows.edge.proj ⟨x.val, hxS⟩) ∧
+      coordE (rows.edge.proj ⟨x.val, hxS⟩) ≤ 1) ↔
+        0 ≤ bE_STR (rows.edge.proj ⟨x.val, hxS⟩)
     rw [bE_STR]
-    generalize coordE_STR (rows_STR.edge.proj ⟨x.val, hxS⟩) = t
+    generalize coordE (rows.edge.proj ⟨x.val, hxS⟩) = t
     constructor
     · rintro ⟨h0, h1⟩
       have := mul_nonneg h0 (sub_nonneg.2 h1)
@@ -155,9 +155,9 @@ theorem cornerExists_STR (e : rows_STR.edge.EdgeEnd) :
       · by_contra hcon
         nlinarith [not_le.1 hcon]
 
-def corners_STR : CornerCutFacts74 faces_STR rims_STR where
-  descent e := descent_STR e
-  rank e := Classical.choose (cornerExists_STR e)
-  descended e := Classical.choice (Classical.choose_spec (cornerExists_STR e))
+def corners : CornerCutFacts74 faces rims where
+  descent e := descent e
+  rank e := Classical.choose (cornerExists e)
+  descended e := Classical.choice (Classical.choose_spec (cornerExists e))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

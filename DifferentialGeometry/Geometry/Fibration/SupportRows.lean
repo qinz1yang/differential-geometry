@@ -28,7 +28,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem fc18_slim_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem slim_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.slim.centres) :
     tsupport (L.slim.cutoff j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
       closedBall j (910000 * Δ * ρ j) ⊆ ball j (950000 * Δ * ρ j) ∧
@@ -41,7 +41,7 @@ theorem fc18_slim_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
     exact (L.slim.centre j hj).tsupport_cutoff_subset
   have heq : 91 / 100 * (10 ^ 6 * Δ) * ρ j = 910000 * Δ * ρ j := by ring
   rw [heq] at hS
-  refine ⟨hS, closedBall_subset_ball ?_, ball_subset_ball ?_,
+  refine ⟨hS, closedBall_subset_ball ?_, _root_.Metric.ball_subset_ball ?_,
     (L.slim.centre j hj).contMDiffOn_coord⟩
   · have := mul_pos hΔ hrj
     nlinarith
@@ -53,7 +53,7 @@ theorem EdgeFamily.cutoff_eq_coordinateProfile_of_le
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hF : F.smoothing x / ρ x ≤ 8 * Δ) :
     F.cutoff j x = DifferentialGeometry.Analysis.edgeCoordinateProfile (F.coord j x / Δ) := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x
@@ -93,7 +93,7 @@ theorem EdgeFamily.cutoff_eq_coordinateProfile_of_le
   rw [Subtype.val_injective.extend_apply]
   simp only [hh, mul_one]
 
-theorem fc14_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem weak_edge_alternative (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {p q : X} {R : ℝ} (hR : 0 < R) (hΔR : 120 * R ≤ Δ)
     (hsmall : Δ * Λ ≤ 1 / 100) (hRsmall : R * Λ ≤ 1 / 4) (hq : q ∈ ball p (R * ρ p))
     (hvq : L.edge.smoothing q / ρ q ≤ 9 * Δ) {A : Set X}
@@ -123,7 +123,7 @@ theorem fc14_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     exact L.edge.cutoff_eq_coordinateProfile_of_le hΔ hj hxj (by linarith [hlow x hx])
   · exact Or.inr hhigh
 
-theorem fc17_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem padded_edge_chart (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edge.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
     (hend : Λ < s' / (100000000 * Δ ^ 2))

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -184,7 +185,7 @@ theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
           (frameTuple (I := I) (coordinateFrameAt (I := I) x₀) p m) := by
   funext p
   set frame := coordinateFrameAt (I := I) x₀ with hframe_def
-  have hR := rm04_ricciIdentityAt (I := I) S t p
+  have hR := ricciIdentityAt (I := I) S t p
     (frame b p) (frame c p) (frameTuple (I := I) frame p m)
   rw [nabla3SlotFields_eq_metricTraceInput (I := I) frame p b c m,
     nabla3SlotFields_eq_metricTraceInput (I := I) frame p c b m]
@@ -234,7 +235,7 @@ theorem nabla2Rm04Field_slot01_antisym
         nabla2Rm04Field (I := I) S (t : Real) x₀ (W ∘ Equiv.swap (0 : Fin 6) 1) =
       curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
         (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q))) := by
-  have hR := rm04_ricciIdentityAt (I := I) S t x₀
+  have hR := ricciIdentityAt (I := I) S t x₀
     (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q)))
   rw [← fin6_eq_metricTraceInput (I := I) W,
     ← fin6_comp_swap_eq_metricTraceInput (I := I) W] at hR

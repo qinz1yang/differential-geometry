@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.CurveEnergy.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 import DifferentialGeometry.Topology.LoopSpace.CircleParameter
 import DifferentialGeometry.Topology.UniformConvergence
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.CircleCompactness
 
 section
 
@@ -32,17 +33,14 @@ theorem ae_exists_subseq_uniform_circle_energy_bound
       ∃ (σ : ℕ → ℕ) (C : ℝ), StrictMono σ ∧ ∀ n,
         (∫ t in Icc (0 : ℝ) 1, (riemannianCurveSpeed g
           (fun s => u (σ n) (circleMap 0 ρ (2 * Real.pi * s - Real.pi))) t) ^ 2) ≤ C := by
-  choose K hK using hLip
-  have hdata (n : ℕ) := integrableOn_and_integral_circle_speed_sq_le_disk_energy g (hK n) hr hrR
-  let d : ℕ → ℝ → ℝ := fun n ρ => ∫ t in Icc (0 : ℝ) 1, (riemannianCurveSpeed g
-    (fun s => u n (circleMap 0 ρ (2 * Real.pi * s - Real.pi))) t) ^ 2
-  have hb := MeasureTheory.ae_exists_subseq_bounded_of_integral_bound
-    (fun n => (hdata n).2.1)
-    (fun n => Eventually.of_forall fun ρ => integral_nonneg fun _ => sq_nonneg _)
-    (fun n => ((hdata n).2.2).trans
-      (mul_le_mul_of_nonneg_left (henergy n) (by have hR := hr.trans_le hrR; positivity)))
-  filter_upwards [hb, ae_all_iff.mpr (fun n => (hdata n).1)] with ρ hρ hint
-  exact ⟨hint, hρ⟩
+  have h := DifferentialGeometry.Geometry.ae_exists_subseq_circle_energy_bound
+    (X := M) (F := ℝ) (B := B) g id u (fun _ _ => (0 : ℝ)) hLip
+    (fun _ => ⟨0, LipschitzWith.of_dist_le_mul fun _ _ => by simp⟩) hr hrR ?_
+  · filter_upwards [h] with ρ hρ
+    obtain ⟨hint, -, σ, C, hσ, hσU, -⟩ := hρ
+    exact ⟨hint, σ, C, hσ, hσU⟩
+  · intro n
+    simpa using henergy n
 
 theorem exists_radius_subseq_circle_energy_bound_and_ae_tendsto
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : ℕ → ℂ → M) (v : ℂ → M)
@@ -60,26 +58,35 @@ theorem exists_radius_subseq_circle_energy_bound_and_ae_tendsto
       (∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
         Tendsto (fun n => u (σ n) (circleMap 0 ρ (2 * Real.pi * t - Real.pi))) atTop
           (𝓝 (v (circleMap 0 ρ (2 * Real.pi * t - Real.pi))))) := by
-  let μ := volume.restrict (Icc r R)
-  have hμ : μ ≠ 0 := by
-    intro h
-    have hz := congrArg (fun m : Measure ℝ => m univ) h
-    have hp : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hrR]
-    exact hp.ne' (by
-      simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
-  let : NeZero μ := ⟨hμ⟩
-  have hb := ae_exists_subseq_uniform_circle_energy_bound g u hLip hr hrR.le henergy
-  have hs : MeasurableSet {z : ℂ | ‖z‖ ∈ Icc r R} :=
-    measurableSet_Icc.preimage continuous_norm.measurable
-  have hc := Analysis.ae_ae_comp_circleMap_normalized
-    ((ae_restrict_iff' hs).mp hae) hr (R := R)
-  obtain ⟨ρ, hρ, hρb, hρc⟩ := (ae_restrict_mem measurableSet_Icc |>.and (hb.and hc)).exists
-  obtain ⟨σ, C, hσ, hσb⟩ := hρb.2
-  exact ⟨ρ, hρ, σ, C, hσ, fun n => hρb.1 (σ n), hσb,
-    hρc.mono fun t ht => (ht (by
-      change ‖circleMap 0 ρ (2 * Real.pi * t - Real.pi)‖ ∈ Icc r R
-      simpa only [norm_circleMap_zero, abs_of_pos (hr.trans_le hρ.1)] using hρ)).comp
-        hσ.tendsto_atTop⟩
+  have hb := DifferentialGeometry.Geometry.ae_exists_subseq_circle_energy_bound
+    (X := M) (F := ℝ) (B := B) g id u (fun _ _ => (0 : ℝ)) hLip
+    (fun _ => ⟨0, LipschitzWith.of_dist_le_mul fun _ _ => by simp⟩) hr hrR.le ?_
+  · have hs : MeasurableSet {z : ℂ | ‖z‖ ∈ Icc r R} :=
+      measurableSet_Icc.preimage continuous_norm.measurable
+    have hc := Analysis.ae_ae_comp_circleMap_normalized
+      ((ae_restrict_iff' hs).mp hae) hr (R := R)
+    let μ := volume.restrict (Icc r R)
+    have hμ : μ ≠ 0 := by
+      intro hzero
+      have hz := congrArg (fun m : Measure ℝ => m univ) hzero
+      have hp : 0 < volume (Icc r R) := by
+        rw [Real.volume_Icc]
+        exact ENNReal.ofReal_pos.mpr (by linarith)
+      exact hp.ne' (by
+        simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+    let : NeZero μ := ⟨hμ⟩
+    obtain ⟨ρ, hρ, hbρ, hcρ⟩ :=
+      (ae_restrict_mem measurableSet_Icc |>.and (hb.and hc)).exists
+    obtain ⟨hint, -, σ, C, hσ, hσb, -⟩ := hbρ
+    refine ⟨ρ, hρ, σ, C, hσ, fun n => hint (σ n), hσb, ?_⟩
+    refine hcρ.mono fun t ht => ?_
+    have hcloop : circleMap 0 ρ (2 * Real.pi * t - Real.pi) ∈
+        {z : ℂ | ‖z‖ ∈ Icc r R} := by
+      simpa only [mem_ofPred_eq, norm_circleMap_zero,
+        abs_of_pos (hr.trans_le hρ.1)] using hρ
+    exact (ht hcloop).comp hσ.tendsto_atTop
+  · intro n
+    simpa using henergy n
 
 end DifferentialGeometry.Geometry
 
@@ -133,111 +140,21 @@ theorem exists_radius_subseq_uniform_circle_convergence_of_paired_energy_bound
         (fun t => v (circleMap 0 ρ (2 * Real.pi * t - Real.pi))) atTop (Icc (0 : ℝ) 1) ∧
       TendstoUniformlyOn (fun n t => q (σ n) (circleMap 0 ρ (2 * Real.pi * t - Real.pi)))
         (fun t => f (circleMap 0 ρ (2 * Real.pi * t - Real.pi))) atTop (Icc (0 : ℝ) 1) := by
-  classical
   choose Ku hKu using huLip
-  choose Kq hKq using hqLip
-  have hMLip (n : ℕ) : ∀ z z', riemannianEDistOf g (ι (u n z)) (ι (u n z')) ≤
-      (Ku n : ℝ≥0∞) * edist z z' := by
-    intro z z'
-    rw [← hι]
-    exact hKu n z z'
-  let c : ℝ → ℝ → ℂ := fun ρ t => circleMap 0 ρ (2 * Real.pi * t - Real.pi)
-  have hc (ρ : ℝ) : ∃ K : ℝ≥0, LipschitzWith K (c ρ) := by
-    have hθ : LipschitzWith (Real.nnabs (2 * Real.pi))
-        (fun t : ℝ => 2 * Real.pi * t - Real.pi) := by
-      apply LipschitzWith.of_dist_le_mul
-      intro s t
-      simp only [Real.dist_eq, sub_sub_sub_cancel_right, ← mul_sub, abs_mul,
-        Real.coe_nnabs, le_refl]
-    exact ⟨_, (lipschitzWith_circleMap 0 ρ).comp hθ⟩
-  let dU : ℕ → ℝ → ℝ := fun n ρ => ∫ t in Icc (0 : ℝ) 1,
-    (riemannianCurveSpeed g (ι ∘ u n ∘ c ρ) t) ^ 2
-  let dQ : ℕ → ℝ → ℝ := fun n ρ => ∫ t in Icc (0 : ℝ) 1,
-    ‖deriv (q n ∘ c ρ) t‖ ^ 2
-  have hdU (n : ℕ) := integrableOn_and_integral_circle_speed_sq_le_disk_energy g (hMLip n) hr hrR.le
-  have hdQ (n : ℕ) := Analysis.integrableOn_integral_norm_sq_deriv_circleMap (hKq n) hr hrR.le
-  have hQint (n : ℕ) (ρ : ℝ) : IntegrableOn (fun t => ‖deriv (q n ∘ c ρ) t‖ ^ 2)
-      (Icc (0 : ℝ) 1) := by
-    obtain ⟨K, hK⟩ := hc ρ
-    let : IsFiniteMeasure (volume.restrict (Icc (0 : ℝ) 1)) :=
-      isFiniteMeasure_restrict.mpr isCompact_Icc.measure_lt_top.ne
-    have hLip := (hKq n).comp hK
-    exact (MemLp.of_bound (aestronglyMeasurable_deriv (q n ∘ c ρ) _)
-      (Kq n * K) (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hLip)).norm.integrable_sq
-  have hdU0 (n : ℕ) (ρ : ℝ) : 0 ≤ dU n ρ := integral_nonneg fun _ => sq_nonneg _
-  have hdQ0 (n : ℕ) (ρ : ℝ) : 0 ≤ dQ n ρ := integral_nonneg fun _ => sq_nonneg _
-  have hUi (n : ℕ) : IntegrableOn (dU n) (Icc r R) := (hdU n).2.1
-  have hQi (n : ℕ) : IntegrableOn (dQ n) (Icc r R) := hdQ n
-  have hsumint (n : ℕ) : IntegrableOn (fun ρ => dU n ρ + dQ n ρ) (Icc r R) :=
-    (hUi n).add (hQi n)
-  have hsumbound (n : ℕ) : (∫ ρ in Icc r R, dU n ρ + dQ n ρ) ≤ (4 * Real.pi * R) * B := by
-    rw [integral_add (hUi n) (hQi n)]
-    have hqupper := Analysis.integral_norm_sq_deriv_circleMap_radial_le (hKq n) hr hrR.le
-    have hqnonneg : 0 ≤ ∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, ‖fderiv ℝ (q n) z‖ ^ 2 :=
-      integral_nonneg fun _ => sq_nonneg _
-    have hR : 0 < R := hr.trans hrR
-    have hfactor : 2 * Real.pi * R ≤ 4 * Real.pi * R := by
-      nlinarith [mul_pos Real.pi_pos hR]
-    calc
-      _ ≤ (4 * Real.pi * R) *
-          (∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, diskMapEnergyDensity g (ι ∘ u n) z) +
-          (2 * Real.pi * R) *
-          (∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, ‖fderiv ℝ (q n) z‖ ^ 2) :=
-        add_le_add (hdU n).2.2 hqupper
-      _ ≤ (4 * Real.pi * R) *
-          ((∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, diskMapEnergyDensity g (ι ∘ u n) z) +
-          (∫ z in {z : ℂ | ‖z‖ ∈ Icc r R}, ‖fderiv ℝ (q n) z‖ ^ 2)) := by
-        rw [mul_add]
-        exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hfactor hqnonneg)
-      _ ≤ _ := mul_le_mul_of_nonneg_left (henergy n) (by positivity)
-  let μ := volume.restrict (Icc r R)
-  have hμ : μ ≠ 0 := by
-    intro h
-    have hz := congrArg (fun m : Measure ℝ => m univ) h
-    have hp : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hrR]
-    exact hp.ne' (by
-      simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
-  let : NeZero μ := ⟨hμ⟩
-  have hb := MeasureTheory.ae_exists_subseq_bounded_of_integral_bound hsumint
-    (fun n => Eventually.of_forall fun ρ => add_nonneg (hdU0 n ρ) (hdQ0 n ρ)) hsumbound
-  have hs : MeasurableSet {z : ℂ | ‖z‖ ∈ Icc r R} :=
-    measurableSet_Icc.preimage continuous_norm.measurable
-  have huconv := Analysis.ae_ae_comp_circleMap_normalized
-    ((ae_restrict_iff' hs).mp huae) hr (R := R)
-  have hqconv := Analysis.ae_ae_comp_circleMap_normalized
-    ((ae_restrict_iff' hs).mp hqae) hr (R := R)
-  have htraceint := ae_all_iff.mpr (fun n => (hdU n).1)
-  obtain ⟨ρ, hρ, hρb, hρint, hρu, hρq⟩ :=
-    (ae_restrict_mem measurableSet_Icc |>.and (hb.and (htraceint.and (huconv.and hqconv)))).exists
-  obtain ⟨σ, C, hσ, hσbound⟩ := hρb
-  have hcloop (t : ℝ) : c ρ t ∈ {z : ℂ | ‖z‖ ∈ Icc r R} := by
-    simpa only [mem_ofPred_eq, c, norm_circleMap_zero, abs_of_pos (hr.trans_le hρ.1)] using hρ
-  obtain ⟨Kc, hKc⟩ := hc ρ
-  have huAE : ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
-      Tendsto (fun n => u (σ n) (c ρ t)) atTop (𝓝 (v (c ρ t))) :=
-    hρu.mono fun t ht => (ht (hcloop t)).comp hσ.tendsto_atTop
-  have hqAE : ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
-      Tendsto (fun n => q (σ n) (c ρ t)) atTop (𝓝 (f (c ρ t))) :=
-    hρq.mono fun t ht => (ht (hcloop t)).comp hσ.tendsto_atTop
-  have huBound (n : ℕ) : dU (σ n) ρ ≤ C :=
-    (le_add_of_nonneg_right (hdQ0 (σ n) ρ)).trans (hσbound n)
-  have hqBound (n : ℕ) : dQ (σ n) ρ ≤ C :=
-    (le_add_of_nonneg_left (hdU0 (σ n) ρ)).trans (hσbound n)
-  have huCurveLip (n : ℕ) : ∃ K : ℝ≥0, ∀ s t,
-      riemannianEDistOf g (ι (u (σ n) (c ρ s))) (ι (u (σ n) (c ρ t))) ≤
-        (K : ℝ≥0∞) * edist s t := by
-    have hcomp := (hKu (σ n)).comp hKc
-    exact ⟨_, fun s t => by rw [← hι]; exact hcomp s t⟩
-  refine ⟨ρ, hρ, σ, C, hσ, fun n => hρint (σ n), fun n => hQint (σ n) ρ,
-    hσbound, ?_, ?_⟩
-  · exact tendstoUniformlyOn_of_ae_tendsto_of_intrinsic_curve_energy_bound g ι hι
-      (fun n => u (σ n) ∘ c ρ) (v ∘ c ρ) huCurveLip zero_lt_one
-      (fun n => hρint (σ n)) huBound
-      (hv.comp hKc.continuous.continuousOn (fun t _ => hcloop t)) huAE
-  · exact Analysis.tendstoUniformlyOn_of_ae_tendsto_of_curve_energy_bound
-      (fun n => q (σ n) ∘ c ρ) (f ∘ c ρ)
-      (fun n => ⟨_, (hKq (σ n)).comp hKc⟩) zero_lt_one hqBound
-      (hf.comp hKc.continuous.continuousOn (fun t _ => hcloop t)) hqAE
+  obtain ⟨ρ, hρ, σ, C, hσ, hintU, hintQ, hσU, hσQ, huUnif, hqUnif⟩ :=
+    DifferentialGeometry.Geometry.exists_radius_subseq_circle_energy_and_uniform_convergence
+      (X := X) (F := F) g ι hι u v q f
+      (fun n => ⟨Ku n, fun z z' => by rw [← hι]; exact hKu n z z'⟩)
+      hqLip hr hrR hv hf huae hqae henergy
+  refine ⟨ρ, hρ, σ, 2 * C, hσ, hintU, hintQ, ?_, huUnif, hqUnif⟩
+  intro n
+  have hu0 : 0 ≤ ∫ t in Icc (0 : ℝ) 1, (riemannianCurveSpeed g
+      (fun s => ι (u (σ n) (circleMap 0 ρ (2 * Real.pi * s - Real.pi)))) t) ^ 2 :=
+    integral_nonneg fun _ => sq_nonneg _
+  have hq0 : 0 ≤ ∫ t in Icc (0 : ℝ) 1,
+      ‖deriv (fun s => q (σ n) (circleMap 0 ρ (2 * Real.pi * s - Real.pi))) t‖ ^ 2 :=
+    integral_nonneg fun _ => sq_nonneg _
+  linarith [hσU n, hσQ n]
 
 end DifferentialGeometry.Geometry
 

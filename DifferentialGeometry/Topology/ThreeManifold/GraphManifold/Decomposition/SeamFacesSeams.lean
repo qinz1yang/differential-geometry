@@ -15,12 +15,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-
-theorem isSmoothEmbedding_endSlice_GSF (P : PieceEmbedding W) {ES HS : Type*}
+theorem isSmoothEmbedding_endSlice (P : PieceEmbedding W) {ES HS : Type*}
     [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]
     [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless] {S : Type*}
     [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
@@ -40,7 +39,7 @@ theorem isSmoothEmbedding_endSlice_GSF (P : PieceEmbedding W) {ES HS : Type*}
     P.continuous_map.comp hsm.continuous
   have hinj : Injective fun z => P.map (e (z, iccEnd b)) := fun z z' h =>
     congrArg Prod.fst (e.injective (P.injective h))
-  refine isSmoothEmbedding_of_interior_GSF W (P.smooth.comp hsm)
+  refine isSmoothEmbedding_of_interior W (P.smooth.comp hsm)
     (hcont.isClosedEmbedding hinj).isEmbedding (fun z => ?_) hint
   have h1 : mfderiv IS W.model (fun z => P.map (e (z, iccEnd b))) z =
       (mfderiv (𝓡∂ 3) W.model P.map (e (z, iccEnd b))).comp
@@ -57,7 +56,7 @@ theorem isSmoothEmbedding_endSlice_GSF (P : PieceEmbedding W) {ES HS : Type*}
     ((e.mfderivToContinuousLinearEquiv (by simp) (z, iccEnd b)).injective.comp ?_)
   exact hincl.isImmersion.mfderiv_injective (by simp) z
 
-theorem exists_endSliceParam_sphere_GSF (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
+theorem exists_endSliceParam_sphere (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
     (hm : slimModelIsInterval m) (hshape : slimModelEndShape m = .sphere)
     (hsub : P.map '' slimModelEnd m b ⊆ W.interior) :
     ∃ g : ClosureSphere.{u} → W.Carrier, IsSmoothEmbedding (𝓡 2) W.model ∞ g ∧
@@ -69,13 +68,13 @@ theorem exists_endSliceParam_sphere_GSF (P : PieceEmbedding W) (m : SlimModel P)
       change _ = P.map '' range fun z => e (z, iccEnd b)
       rw [← range_comp]
       rfl
-    refine ⟨_, isSmoothEmbedding_endSlice_GSF P e b fun z => hsub ?_, hrange⟩
+    refine ⟨_, isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
     rw [← hrange]
     exact ⟨z, rfl⟩
   | torusInterval e => cases hshape
   | overCircle p hp hsub' fib hcl => exact hm.elim
 
-theorem exists_endSliceParam_torus_GSF (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
+theorem exists_endSliceParam_torus (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
     (hm : slimModelIsInterval m) (hshape : slimModelEndShape m = .torus)
     (hsub : P.map '' slimModelEnd m b ⊆ W.interior) :
     ∃ g : Torus → W.Carrier, IsSmoothEmbedding torusModel W.model ∞ g ∧
@@ -88,35 +87,35 @@ theorem exists_endSliceParam_torus_GSF (P : PieceEmbedding W) (m : SlimModel P) 
       change _ = P.map '' range fun t => e (t, iccEnd b)
       rw [← range_comp]
       rfl
-    refine ⟨_, isSmoothEmbedding_endSlice_GSF P e b fun z => hsub ?_, hrange⟩
+    refine ⟨_, isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
     rw [← hrange]
     exact ⟨z, rfl⟩
   | overCircle p hp hsub' fib hcl => cases hshape
 
-namespace FC39RowsV2
+namespace Rows
 
-variable (Rw : FC39RowsV2 W E)
+variable (Rw : Rows W E)
 
-theorem exists_sharedParam_sphere_GSF (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .sphere) :
+theorem exists_sharedParam_sphere (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .sphere) :
     ∃ g : ClosureSphere.{u} → W.Carrier, IsSmoothEmbedding (𝓡 2) W.model ∞ g ∧
       range g = Rw.sharedSet σ :=
-  exists_endSliceParam_sphere_GSF (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
-    hσ (Rw.sharedSet_subset_interior_GSF σ)
+  exists_endSliceParam_sphere (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
+    hσ (Rw.sharedSet_subset_interior σ)
 
-theorem exists_sharedParam_torus_GSF (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .torus) :
+theorem exists_sharedParam_torus (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .torus) :
     ∃ g : Torus → W.Carrier, IsSmoothEmbedding torusModel W.model ∞ g ∧
       range g = Rw.sharedSet σ :=
-  exists_endSliceParam_torus_GSF (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
-    hσ (Rw.sharedSet_subset_interior_GSF σ)
+  exists_endSliceParam_torus (Rw.slim.piece σ.1.1.1) (Rw.slim.model σ.1.1.1) σ.1.1.2 σ.1.2
+    hσ (Rw.sharedSet_subset_interior σ)
 
-theorem exists_neighbourFn_GSF (σ : Rw.SharedFace) :
+theorem exists_neighbourFn (σ : Rw.SharedFace) :
     ∃ (U : TopologicalSpace.Opens W.Carrier) (f : W.Carrier → ℝ),
       (U : Set W.Carrier) ⊆ W.interior ∧ ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U ∧
       Rw.sharedSet σ ⊆ U ∧ (∀ x ∈ Rw.sharedSet σ, f x = 0) ∧
       (∀ x ∈ Rw.sharedSet σ, mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) ∧
       ∀ x ∈ (U : Set W.Carrier),
         (x ∈ Rw.slim.rowSet (Rw.neighbourIndex (Rw.sharedNeighbour σ)) ↔ f x ≤ 0) := by
-  rw [Rw.sharedSet_eq_neighbourSet_GSAFE σ]
+  rw [Rw.sharedSet_eq_neighbourSet σ]
   rcases Rw.sharedNeighbour σ with ⟨i, A⟩ | ⟨b, A, hA⟩
   · have hlev : ∀ x ∈ neighbourSet (Sum.inl ⟨i, A⟩ : NeighbourFace Rw.zero Rw.cusp),
         Rw.zero.ratio i x = 0 := by
@@ -147,14 +146,14 @@ theorem exists_neighbourFn_GSF (σ : Rw.SharedFace) :
     · intro hx'
       exact (h.mpr ⟨hx, hx'⟩).1
 
-theorem sharedSet_disjoint_rowSet_GSF (σ : Rw.SharedFace) (a : Rw.slim.RowIndex)
+theorem sharedSet_disjoint_rowSet (σ : Rw.SharedFace) (a : Rw.slim.RowIndex)
     (h1 : a ≠ Rw.slimIndex σ) (h2 : a ≠ Rw.neighbourIndex (Rw.sharedNeighbour σ)) :
     Disjoint (Rw.sharedSet σ) (Rw.slim.rowSet a) := by
   have hslim : Rw.sharedSet σ ⊆ range (Rw.slim.piece σ.1.1.1).map :=
-    Rw.slim.endSet_subset_GSAFE σ.1
+    Rw.slim.endSet_subset σ.1
   have hnb : Rw.sharedSet σ ⊆ Rw.slim.rowSet (Rw.neighbourIndex (Rw.sharedNeighbour σ)) := by
-    rw [Rw.sharedSet_eq_neighbourSet_GSAFE σ]
-    exact Rw.neighbourSet_subset_GSAFE _
+    rw [Rw.sharedSet_eq_neighbourSet σ]
+    exact Rw.neighbourSet_subset _
   rcases a with i' | b' | j'
   · revert hnb h2
     rcases Rw.sharedNeighbour σ with ⟨i, A⟩ | ⟨b, A, hA⟩ <;> intro hnb h2
@@ -169,7 +168,7 @@ theorem sharedSet_disjoint_rowSet_GSF (σ : Rw.SharedFace) (a : Rw.slim.RowIndex
   · have hjj : σ.1.1.1 ≠ j' := fun h => h1 (by rw [← h]; rfl)
     exact (Rw.slim.disjoint hjj).mono_left hslim
 
-theorem exists_safeOpen_GSF (σ : Rw.SharedFace) (Nσ : TopologicalSpace.Opens W.Carrier)
+theorem exists_safeOpen (σ : Rw.SharedFace) (Nσ : TopologicalSpace.Opens W.Carrier)
     (hσN : Rw.sharedSet σ ⊆ Nσ) :
     ∃ V : Set W.Carrier, IsOpen V ∧ Rw.sharedSet σ ⊆ V ∧ closure V ⊆ Nσ ∧
       ∀ a, a ≠ Rw.slimIndex σ → a ≠ Rw.neighbourIndex (Rw.sharedNeighbour σ) →
@@ -185,17 +184,17 @@ theorem exists_safeOpen_GSF (σ : Rw.SharedFace) (Nσ : TopologicalSpace.Opens W
   have hK : IsClosed K := isClosed_iUnion_of_finite fun a => isClosed_iUnion_of_finite fun _ => hrow a
   have hσK : Disjoint (Rw.sharedSet σ) K :=
     disjoint_iUnion_right.2 fun a => disjoint_iUnion_right.2 fun ha =>
-      Rw.sharedSet_disjoint_rowSet_GSF σ a ha.1 ha.2
+      Rw.sharedSet_disjoint_rowSet σ a ha.1 ha.2
   have hO : IsOpen ((Nσ : Set W.Carrier) ∩ Kᶜ) := Nσ.isOpen.inter hK.isOpen_compl
   have hsub : Rw.sharedSet σ ⊆ (Nσ : Set W.Carrier) ∩ Kᶜ :=
     fun x hx => ⟨hσN hx, fun hxK => Set.disjoint_left.1 hσK hx hxK⟩
   obtain ⟨V, hV, hσV, hcl⟩ := normal_exists_closure_subset
-    (Rw.isCompact_sharedSet_GSAFE σ).isClosed hO hsub
+    (Rw.isCompact_sharedSet σ).isClosed hO hsub
   refine ⟨V, hV, hσV, hcl.trans inter_subset_left, fun a h1 h2 => Set.disjoint_left.2 ?_⟩
   intro x hxV hxa
   exact (hcl (subset_closure hxV)).2 (mem_iUnion₂.2 ⟨a, ⟨h1, h2⟩, hxa⟩)
 
-theorem mem_slimRow_of_pos_GSF (σ : Rw.SharedFace) {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
+theorem mem_slimRow_of_pos (σ : Rw.SharedFace) {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
     (hN : SharedSafe Rw N) {V : Set W.Carrier} (hVN : closure V ⊆ N σ)
     (hVrow : ∀ a, a ≠ Rw.slimIndex σ → a ≠ Rw.neighbourIndex (Rw.sharedNeighbour σ) →
       Disjoint V (Rw.slim.rowSet a))
@@ -218,7 +217,7 @@ theorem mem_slimRow_of_pos_GSF (σ : Rw.SharedFace) {N : Rw.SharedFace → Topol
   · exact (Set.disjoint_left.1 (hN.off_region σ) hxN ha).elim
   · exact (Set.disjoint_left.1 (hN.off_edge σ) hxN ha).elim
 
-theorem exists_sphereSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
+theorem exists_sphereSeam (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
     (hN : SharedSafe Rw N) (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .sphere) :
     ∃ (Sm : SphereSeam W) (g : ClosureSphere.{u} → W.Carrier),
       IsSmoothEmbedding (𝓡 2) W.model ∞ g ∧ (∀ z, Sm.collar (z, 0) = g z) ∧
@@ -227,9 +226,9 @@ theorem exists_sphereSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Ca
         Sm.collar (z, s) ∈ Rw.slim.rowSet (Rw.neighbourIndex (Rw.sharedNeighbour σ))) ∧
       (∀ z s, 0 ≤ s → s < 1 → Sm.collar (z, s) ∈ Rw.slim.rowSet (Rw.slimIndex σ)) ∧
       closure Sm.collar.target ⊆ (N σ : Set W.Carrier) := by
-  obtain ⟨g, hg, hgr⟩ := Rw.exists_sharedParam_sphere_GSF σ hσ
-  obtain ⟨U, f, hU, hf, hσU, hlev, hreg, hside⟩ := Rw.exists_neighbourFn_GSF σ
-  obtain ⟨V, hV, hσV, hVN, hVrow⟩ := Rw.exists_safeOpen_GSF σ (N σ) (hN.face_subset σ)
+  obtain ⟨g, hg, hgr⟩ := Rw.exists_sharedParam_sphere σ hσ
+  obtain ⟨U, f, hU, hf, hσU, hlev, hreg, hside⟩ := Rw.exists_neighbourFn σ
+  obtain ⟨V, hV, hσV, hVN, hVrow⟩ := Rw.exists_safeOpen σ (N σ) (hN.face_subset σ)
   obtain ⟨δ, hδ, Sm, htgt, hzero, hval⟩ := exists_sphereSeam_of_regular_level W U hU f 0 hf g hg
     (hgr ▸ hσU) (fun z => hlev _ (hgr ▸ mem_range_self z))
     (fun z => hreg _ (hgr ▸ mem_range_self z)) V hV (hgr ▸ hσV)
@@ -245,15 +244,15 @@ theorem exists_sphereSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Ca
   · rcases hs0.eq_or_lt with rfl | hpos
     · rw [hzero]
       have hgz : g z ∈ Rw.sharedSet σ := hgr ▸ mem_range_self z
-      exact Rw.slim.endSet_subset_GSAFE σ.1 hgz
+      exact Rw.slim.endSet_subset σ.1 hgz
     · have hmem := Sm.collar.map_source (hsrc z s (by linarith) hs1)
-      refine mem_slimRow_of_pos_GSF Rw σ hN hVN hVrow (htgt hmem).1 fun hnb => ?_
+      refine mem_slimRow_of_pos Rw σ hN hVN hVrow (htgt hmem).1 fun hnb => ?_
       have hle := (hside _ (htgt hmem).2).1 hnb
       rw [hval _ (Sm.source_eq ▸ hsrc z s (by linarith) hs1)] at hle
       nlinarith
   · exact (closure_mono fun y hy => (htgt hy).1).trans hVN
 
-theorem exists_torusSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
+theorem exists_torusSeam (N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier)
     (hN : SharedSafe Rw N) (σ : Rw.SharedFace) (hσ : Rw.sharedShape σ = .torus) :
     ∃ (Sm : TorusSeam W) (g : Torus → W.Carrier),
       IsSmoothEmbedding torusModel W.model ∞ g ∧ (∀ t, Sm.collar (t, 0) = g t) ∧
@@ -262,9 +261,9 @@ theorem exists_torusSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Car
         Sm.collar (t, s) ∈ Rw.slim.rowSet (Rw.neighbourIndex (Rw.sharedNeighbour σ))) ∧
       (∀ t s, 0 ≤ s → s < 1 → Sm.collar (t, s) ∈ Rw.slim.rowSet (Rw.slimIndex σ)) ∧
       closure Sm.collar.target ⊆ (N σ : Set W.Carrier) := by
-  obtain ⟨g, hg, hgr⟩ := Rw.exists_sharedParam_torus_GSF σ hσ
-  obtain ⟨U, f, hU, hf, hσU, hlev, hreg, hside⟩ := Rw.exists_neighbourFn_GSF σ
-  obtain ⟨V, hV, hσV, hVN, hVrow⟩ := Rw.exists_safeOpen_GSF σ (N σ) (hN.face_subset σ)
+  obtain ⟨g, hg, hgr⟩ := Rw.exists_sharedParam_torus σ hσ
+  obtain ⟨U, f, hU, hf, hσU, hlev, hreg, hside⟩ := Rw.exists_neighbourFn σ
+  obtain ⟨V, hV, hσV, hVN, hVrow⟩ := Rw.exists_safeOpen σ (N σ) (hN.face_subset σ)
   have hgU : range g ⊆ U := hgr ▸ hσU
   have hU' : (W.pieceInterior U : Set W.Carrier) = U := Set.inter_eq_left.mpr hU
   obtain ⟨V₀, hV₀, hgV₀, hiso⟩ := exists_isolating_open_of_regular_level (by simp) W U f 0
@@ -285,14 +284,14 @@ theorem exists_torusSeam_GSF (N : Rw.SharedFace → TopologicalSpace.Opens W.Car
   · rcases hs0.eq_or_lt with rfl | hpos
     · rw [hzero]
       have hgt : g t ∈ Rw.sharedSet σ := hgr ▸ mem_range_self t
-      exact Rw.slim.endSet_subset_GSAFE σ.1 hgt
+      exact Rw.slim.endSet_subset σ.1 hgt
     · have hmem := Sm.collar.map_source (hsrc t s (by linarith) hs1)
-      refine mem_slimRow_of_pos_GSF Rw σ hN hVN hVrow (htgt hmem).1 fun hnb => ?_
+      refine mem_slimRow_of_pos Rw σ hN hVN hVrow (htgt hmem).1 fun hnb => ?_
       have hle := (hside _ (htgt hmem).2).1 hnb
       rw [hval _ (Sm.source_eq ▸ hsrc t s (by linarith) hs1)] at hle
       nlinarith
   · exact (closure_mono fun y hy => (htgt hy).1).trans hVN
 
-end FC39RowsV2
+end Rows
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

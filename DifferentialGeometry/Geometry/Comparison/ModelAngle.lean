@@ -86,7 +86,7 @@ theorem comparisonAngleNegCurvature_abs_sub {κ a b : ℝ}
     comparisonAngleNegCurvature κ a b |a - b| = 0 := by
   by_cases hk : κ = 0
   · rw [hk, comparisonAngleNegCurvature_zero]
-    exact comparisonAngle_abs_sub ha hb
+    exact DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_abs_sub ha hb
   · have hs : 0 < Real.sqrt κ := Real.sqrt_pos.2 (lt_of_le_of_ne hκ (Ne.symm hk))
     have hden : Real.sinh (Real.sqrt κ * a) * Real.sinh (Real.sqrt κ * b) ≠ 0 :=
       (mul_pos (Real.sinh_pos_iff.2 (mul_pos hs ha))

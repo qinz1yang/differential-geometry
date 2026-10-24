@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CoherentSurgeryTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +32,7 @@ theorem finite_events (F : RawSurgery P g) (a b : ℝ) :
 
 theorem event_geometry (F : RawSurgery P g) (n : ℕ)
     (i : Fin (F.tower.history n).eventCount) :
-    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry
       ((F.tower.history n).coreEvent i).toMetricCutCapEvent :=
   DifferentialGeometry.RicciFlow.Surgery.controlled_event_geometry _ (F.event_control n i)
 

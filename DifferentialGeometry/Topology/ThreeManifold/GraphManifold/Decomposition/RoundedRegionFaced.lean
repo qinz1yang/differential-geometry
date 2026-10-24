@@ -22,7 +22,7 @@ theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedRP3 {W : CompactCar
       range g = P.map '' (𝓡∂ 3).boundary P.Piece := by
   have hsrc : ∀ z : SphereTwo, z.1 ∈ c.chart.source := fun z =>
     c.closedBall_subset_source (Metric.sphere_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (by norm_num)) z.2)
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.2)
   have hbd : f '' (𝓡∂ 3).boundary P.Piece =
       c.chart '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
     rw [DifferentialGeometry.Geometry.Boundary.image_boundary_eq_frontier_of_fullRank_closedEmbedding
@@ -31,7 +31,7 @@ theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedRP3 {W : CompactCar
     change frontier (c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1)ᶜ = _
     rw [frontier_compl]
     exact DifferentialGeometry.Topology.Manifold.frontier_image_ball_of_partialDiffeomorph c.chart
-      ((Metric.closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source)
+      ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source)
   have hsub : range (fun z : SphereTwo => c.chart z.1) ⊆ range f := by
     rintro _ ⟨z, rfl⟩
     obtain ⟨q, -, hq⟩ : c.chart z.1 ∈ f '' (𝓡∂ 3).boundary P.Piece :=

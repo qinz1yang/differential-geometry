@@ -30,7 +30,7 @@ theorem exists_local_rank_dense_paired_qualities_of_intrinsic_eight_comparison_a
         dimH (univ : Set (TangentCone q)) = m) ∧
       ∃ S : Set (ball p (R / 2)), IsGδ S ∧ Dense S ∧
         ∀ q ∈ S, ∀ ε : ℝ, 0 < ε →
-          ∃ a b : Fin m → ball p (R / 2), PairedComparisonPacket ε {q} a b := by
+          ∃ a b : Fin m → ball p (R / 2), PairedAngleComparison ε {q} a b := by
   classical
   obtain ⟨m, hmn, hclosed, hopen, htangent⟩ :=
     exists_common_tangent_dimH_of_intrinsic_eight_comparison_and_dimH hcurves p hR hdim hlocal

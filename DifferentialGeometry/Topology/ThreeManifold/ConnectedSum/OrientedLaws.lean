@@ -202,7 +202,7 @@ theorem nonempty_orientedDiffeomorph_of_unitFilling (F : UnitFilling c d a)
 
 end ConnectedSumUnit
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 
 theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_iso
     (X : ConnectedClosedOrientedManifold.{u} 3) (P : SphereUnitFilling.S3)

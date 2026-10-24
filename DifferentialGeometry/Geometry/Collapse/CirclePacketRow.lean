@@ -1,4 +1,25 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -20,7 +41,7 @@ universe uE uH u w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem lfr07_exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ < 1 / 10) :
+theorem exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ < 1 / 10) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ 1 / 1000 ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,7 +100,7 @@ theorem lfr07_exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone
   have hclose' : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10 :=
     fun x hx => (hclose x hx).trans hγone
   obtain ⟨h102, h2, hbundle, hcutoff⟩ :=
-    circlePacket_of_rank_two_coordinates g hEnorm F hβsmall hres hη hrank hlip hq hclose'
+    circle_packet_of_rank_two_coordinates g hEnorm F hβsmall hres hη hrank hlip hq hclose'
   exact ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle,
     fun hdim3 z =>
       circleFiber_local_model_circle g hEnorm hdim3 hη hrank hlip hq h102 h2 z,

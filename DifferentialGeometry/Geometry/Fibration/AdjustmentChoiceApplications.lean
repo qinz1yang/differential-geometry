@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem gaf01_cfs31_inputs (K : ℕ) (C : Fin 3 → ℝ) (hC : ∀ j, 0 < C j) {cadj : ℝ}
+theorem inputs (K : ℕ) (C : Fin 3 → ℝ) (hC : ∀ j, 0 < C j) {cadj : ℝ}
     (hcadj : 0 < cadj) :
     ∃ (c S : Fin 3 → ℝ) (t₂ t₃ : ℝ), c 2 < cadj ∧ 0 ≤ c 0 ∧ 0 ≤ c 1 ∧ 0 ≤ c 2 ∧
       c 0 ≤ min t₂ (min (4 * (1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2)) / 5)
@@ -28,7 +28,7 @@ theorem gaf01_cfs31_inputs (K : ℕ) (C : Fin 3 → ℝ) (hC : ∀ j, 0 < C j) {
       c 1 ≤ min t₃ (min (4 * (1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2)) / 5)
         (1 / 512)) ∧
       c 2 ≤ 1 / 512 ∧ t₂ ≤ 3 * S 1 / 10 ∧ t₃ ≤ 3 * S 2 / 10 := by
-  obtain ⟨θ, Ξ, -, hchoice⟩ := gaf01_row K
+  obtain ⟨θ, Ξ, -, hchoice⟩ := exists_three_stage_adjustment_choice K
   obtain ⟨c, Γ, S, e, h⟩ := hchoice C hC cadj hcadj
   obtain ⟨⟨h2a, -, h2c⟩, ⟨-, h1t, h1k, -, h1n⟩, ⟨-, h0t, h0k, -, h0n⟩, hstage⟩ := h
   have hc : ∀ j, 0 < c j := fun j => (hstage j).1.2.1
@@ -57,7 +57,7 @@ local instance instMetricC_GAF
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf01_derivative_bound
+theorem derivative_bound
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -68,7 +68,7 @@ theorem gaf01_derivative_bound
       ∀ x (v : TangentSpace 𝓘(ℝ, E3) x),
         ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x v‖ ≤
           gafDerivativeBound * Real.sqrt (g.inner x v v) := by
-  obtain ⟨hsm, -, hd⟩ := cgp02_row_full P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr
+  obtain ⟨hsm, -, hd⟩ := row_full P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr
   exact ⟨hsm, fun x v => hd x v⟩
 
 end DifferentialGeometry.Geometry.Collapse

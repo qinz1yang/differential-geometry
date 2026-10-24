@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,7 +32,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 omit [ConnectedSpace W.Carrier] in
-theorem mfderiv_fn_ne_zero_OBDd (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
+theorem mfderiv_fn_ne_zero (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
     (u : W.pieceInterior ⊤)
     (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
     mfderiv W.model 𝓘(ℝ, ℝ) fn u.1 ≠ 0 := by
@@ -53,7 +53,7 @@ theorem mfderiv_fn_ne_zero_OBDd (fn : W.Carrier → ℝ) (hfn : ContMDiff W.mode
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -61,12 +61,12 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
-    (P : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) (W.pieceInterior ⊤)
+theorem exists_freeEnd (dec : BoundaryDecompositionV2b C.toChain)
+    (P : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
-    (hP : ∀ x, P.toFun x = C.slimF_OBDd x)
-    (γ : SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)) {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :
-    ∃ (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
+    (hP : ∀ x, P.toFun x = C.slimF x)
+    (γ : SmoothEmbeddedBaseArc (dec.bases.base 2)) {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :
+    ∃ (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
       (near : TopologicalSpace.Opens W.Carrier),
       ContDiff ℝ ∞ a ∧ (near : Set W.Carrier) ⊆ W.interior ∧
       ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (fun x => a (C.toChain.stageMap 2 x)) near ∧
@@ -78,9 +78,9 @@ theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
         {x | x ∈ near ∧ a (C.toChain.stageMap 2 x) ≤ 0} := by
   obtain ⟨U, h, a, hUo, hfU, hUB, -, hsurj, hlev, hside, ha, hha⟩ :=
     exists_arc_end_tube_endpoint_OBDd P γ ht
-  have hPf : P.toFun = C.slimF_OBDd := funext hP
+  have hPf : P.toFun = C.slimF := funext hP
   have hfs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => a (C.toChain.stageMap 2 x)) :=
-    ha.comp_contMDiff (C.contMDiff_stageMap_OBD 2)
+    ha.comp_contMDiff (C.contMDiff_stageMap 2)
   have hnear : IsOpen (Subtype.val '' U : Set W.Carrier) :=
     (W.pieceInterior ⊤).isOpen.isOpenMap_subtype_val U hUo
   have hhx : ∀ u : W.pieceInterior ⊤, h u = a (C.toChain.stageMap 2 u.1) := fun u => by
@@ -90,7 +90,7 @@ theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
   · rintro _ ⟨u, -, rfl⟩
     exact u.2.2
   · rintro _ ⟨u, hu, rfl⟩ hz
-    refine mfderiv_fn_ne_zero_OBDd _ hfs u ?_
+    refine mfderiv_fn_ne_zero _ hfs u ?_
     have hfun : (fun v : W.pieceInterior ⊤ => a (C.toChain.stageMap 2 v.1)) = h :=
       funext fun v => (hhx v).symm
     rw [hfun]
@@ -98,7 +98,7 @@ theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
   · ext x
     constructor
     · rintro ⟨hxX, hxy⟩
-      let v : W.pieceInterior ⊤ := ⟨x, C.source_two_subset_pieceInterior_OBDd dec hxX⟩
+      let v : W.pieceInterior ⊤ := ⟨x, C.source_two_subset_pieceInterior dec hxX⟩
       have hu : v ∈ P.toFun ⁻¹' {γ.toFun t₀} := by
         change P.toFun v = _
         rw [hPf]
@@ -116,7 +116,7 @@ theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
         have h2 : P.toFun u = γ.toFun t₀ := hmem
         rw [hPf] at h2
         exact h2
-      refine ⟨C.mem_source_of_stageMap_mem_base_OBDd dec ?_, hy⟩
+      refine ⟨C.mem_source_of_stageMap_mem_base dec ?_, hy⟩
       have h3 := hUB hu
       rw [hPf] at h3
       exact h3
@@ -138,7 +138,7 @@ theorem exists_freeEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
         have h2 : P.toFun u ∈ γ.toFun '' Icc 0 1 := hmem.2
         rw [hPf] at h2
         exact h2
-      refine ⟨⟨C.mem_source_of_stageMap_mem_base_OBDd dec ?_, hT⟩, ⟨u, hu, rfl⟩⟩
+      refine ⟨⟨C.mem_source_of_stageMap_mem_base dec ?_, hT⟩, ⟨u, hu, rfl⟩⟩
       have h3 := hUB hu
       rw [hPf] at h3
       exact h3

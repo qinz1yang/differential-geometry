@@ -23,7 +23,7 @@ section Generic
 
 variable {M H I : Type*} [PseudoMetricSpace H]
 
-theorem scale_ratio_of_any_preimages_KA3 (f : M → H) (ρ : M → ℝ) (marker : I → H → ℝ)
+theorem scale_ratio_of_any_preimages (f : M → H) (ρ : M → ℝ) (marker : I → H → ℝ)
     (R : I → ℝ) (hR : ∀ i, 0 < R i) (hLip : ∀ i, LipschitzWith 1 (marker i))
     (hAS : ∀ i p, 0 < marker i (f p) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
     {σ L' : ℝ} (hσ : 0 ≤ σ) (hL' : 0 ≤ L') (hLσ : L' * σ ≤ 1 / 5) {p q : M} {i j : I}
@@ -145,7 +145,7 @@ section Clouds
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem projected_cloud_scale_KA3 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem projected_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {I : Type*} (ι : I → CGPMarkerIndex L)
     (t : Finset (CGPTag L Z)) (ht : ∀ i, cgpMarkerTag L Z (ι i) ∈ t) (core : I → Set X)
     (hcore : ∀ i, core i ⊆ ball (cgpMarkerCentre L (ι i))
@@ -199,11 +199,11 @@ theorem projected_cloud_scale_KA3 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (fun i z hz => hs i z.1 hz) hsg hsg1 ⟨p, hp⟩ ⟨q, hq⟩
   · obtain ⟨i, hi⟩ := hfull _ hp
     obtain ⟨j, hj⟩ := hfull _ hq
-    exact scale_ratio_of_any_preimages_KA3 (cgpProjMap L Z t) ρ (fun i => cgpMarker L Z (ι i))
+    exact scale_ratio_of_any_preimages (cgpProjMap L Z t) ρ (fun i => cgpMarker L Z (ι i))
       (fun i => ρ (cgpMarkerCentre L (ι i))) (fun i => hρ _)
       (fun i => lipschitzWith_cgpMarker L Z (ι i)) hs hsg hL' hLsg hi hj hd
 
-theorem fc27_edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
+theorem edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.edge.finite_centres.toFinset) p,
       0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) p) →
       3 * ρ j.1 / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ j.1 / 4) ∧
@@ -221,7 +221,7 @@ theorem fc27_edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
         L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
-  exact projected_cloud_scale_KA3 L Z hΔ hΛ hsmall
+  exact projected_cloud_scale L Z hΔ hΛ hsmall
     (fun j : L.edge.finite_centres.toFinset => (.inr (.inr j) : CGPMarkerIndex L))
     (cgpQ2Tags L Z) (fun j => edge_mem_cgpQ2Tags L Z j)
     (fun j => {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 p| ≤ 8 * Δ ∧
@@ -231,7 +231,7 @@ theorem fc27_edge_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
       hp.2.1 hp.2.2)
     (fc27EdgeSet L 8) (fun p hp => hp)
 
-theorem fc27_slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
+theorem slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.slim.finite_centres.toFinset) p,
       0 < cgpMarker L Z (.inr (.inl j)) (cgpProjMap L Z (cgpQ3Tags L Z) p) →
       3 * ρ j.1 / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ j.1 / 4) ∧
@@ -248,7 +248,7 @@ theorem fc27_slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
       dist (cgpProjMap L Z (cgpQ3Tags L Z) q) (cgpProjMap L Z (cgpQ3Tags L Z) p) ≤
         L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
-  exact projected_cloud_scale_KA3 L Z hΔ hΛ hsmall
+  exact projected_cloud_scale L Z hΔ hΛ hsmall
     (fun j : L.slim.finite_centres.toFinset => (.inr (.inl j) : CGPMarkerIndex L))
     (cgpQ3Tags L Z) (fun j => slim_mem_cgpQ3Tags L Z j)
     (fun j => {p | p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
@@ -261,11 +261,11 @@ theorem fc27_slim_cloud_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (
       exact h)
     (fun j p hp => by
       change L.slim.cutoff j.1 p = 1
-      rw [slimFamily_cutoff_eq_KA2 L ((Set.Finite.mem_toFinset _).mp j.2)]
+      rw [slimFamily_cutoff_eq L ((Set.Finite.mem_toFinset _).mp j.2)]
       exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp.1 hp.2)
     (fc27SlimSet L 8) (fun p hp => hp)
 
-theorem fc04_first_cloud_scale {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
+theorem first_cloud_scale {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
     (∀ p, scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z p) = sg * ρ p) ∧
     (∀ x y : BlockSpace (fun _ : CGPTag L Z => ℝ²),
       |scaleRadius (cgpScaleTag L Z) sg x - scaleRadius (cgpScaleTag L Z) sg y| ≤ sg * dist x y) ∧

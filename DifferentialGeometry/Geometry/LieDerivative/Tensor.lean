@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

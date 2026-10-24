@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -363,7 +364,7 @@ theorem coordRmSmoothInf
   change metricRm04 (I := I) (M := M) (S.base.metric p.1) p.2
       (fun q : Fin 4 => chartBasisVecFiber (I := I) x0 (idx q) p.2) = _
   rw [metricRm04_apply,
-    rm04_coord_eq (I := I) (S.base.metric p.1) x0 idx hp]
+    coord_eq (I := I) (S.base.metric p.1) x0 idx hp]
   refine Finset.sum_congr rfl fun l _ => ?_
   congr 1
   rw [chartGramOnE_def, (extChartAt I x0).left_inv

@@ -32,7 +32,7 @@ variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem regularLevel_open_inclusion_GAFD {M : Type*} [TopologicalSpace M]
+theorem regularLevel_open_inclusion {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (V : TopologicalSpace.Opens M) (f : V → F) (a : F)
     (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (hreg : ∀ x, f x = a → Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
     let _ := regularFiberChartedSpace f a hf hreg
@@ -56,7 +56,7 @@ theorem regularLevel_open_inclusion_GAFD {M : Type*} [TopologicalSpace M]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
+theorem exists_embedding_pair_level_on_open (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y ∈ U, ‖g y - η y‖ < 1 / 800) (ν : M → E → ℝ)
@@ -109,7 +109,7 @@ theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < 
   have hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h := contMDiff_straightLine hηV hgV
   have hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →
       Surjective (mfderiv I 𝓘(ℝ, F) (fun z => h (z, τ)) y) :=
-    fun τ hτ y _ => straightLine_slice_regular_nu_GAFC hηV hgV (fun y => ν y) hc hcK hright' hDg'
+    fun τ hτ y _ => straightLine_slice_regular_nu hηV hgV (fun y => ν y) hc hcK hright' hDg'
       τ hτ y
   have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → y ∈ {y : V | ‖η y‖ ≤ 401 / 100 * ℓ} :=
     fun τ hτ y hy => (norm_lt_of_level_of_straight_line hτ hℓ ha (hgη y y.2) hy).le
@@ -122,11 +122,11 @@ theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < 
   have hm0 := regularFiberIsManifold (fun y => h (y, 0)) a hh0 hreg0
   have _ := regularFiberIsManifold (fun y => h (y, 1)) a hh1 hreg1
   obtain ⟨φ⟩ := nonempty_diffeomorph_levelSet_of_compact_transport h hh a hreg hQV hloc
-  obtain ⟨c0, e0, i0⟩ := regularLevel_open_inclusion_GAFD V (fun y => h (y, 0)) a hh0 hreg0
-  obtain ⟨c1, e1, i1⟩ := regularLevel_open_inclusion_GAFD V (fun y => h (y, 1)) a hh1 hreg1
-  have he0 := isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp) c0 e0 i0
+  obtain ⟨c0, e0, i0⟩ := regularLevel_open_inclusion V (fun y => h (y, 0)) a hh0 hreg0
+  obtain ⟨c1, e1, i1⟩ := regularLevel_open_inclusion V (fun y => h (y, 1)) a hh1 hreg1
+  have he0 := isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp) c0 e0 i0
     (fun _ => BoundarylessManifold.isInteriorPoint)
-  obtain ⟨he1', hr1⟩ := isSmoothEmbedding_comp_diffeomorph_symm_SSTD _ c1 e1 i1 φ.symm
+  obtain ⟨he1', hr1⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ c1 e1 i1 φ.symm
   have h0 : ∀ y : V, h (y, 0) = η y := fun y => by
     change (1 - 0 : ℝ) • η y + (0 : ℝ) • g y = η y
     rw [sub_zero, one_smul, zero_smul, add_zero]
@@ -151,7 +151,7 @@ theorem exists_embedding_pair_level_on_open_GAFD (hdim : Module.finrank ℝ F < 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M] in
-theorem chart_bundle_of_open_GAFD {U : Set M} (hU : IsOpen U) {O : Set F} (hO : IsOpen O)
+theorem chart_bundle_of_open {U : Set M} (hU : IsOpen U) {O : Set F} (hO : IsOpen O)
     {f : M → F} (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (hmaps : ∀ x ∈ U, f x ∈ O)
     (hreg : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, F) f x))
     (hprop : ∀ Kc ⊆ O, IsCompact Kc → IsCompact {x | x ∈ U ∧ f x ∈ Kc})
@@ -172,7 +172,7 @@ theorem chart_bundle_of_open_GAFD {U : Set M} (hU : IsOpen U) {O : Set F} (hO : 
   have hsm : ContMDiff I 𝓘(ℝ, F) ∞ fW :=
     (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff W fW).mp hfV
   refine ⟨hsm, ?_, fun y => ?_, fun x => ?_⟩
-  · rw [isProperMap_iff_isCompact_preimage]
+  · rw [_root_.isProperMap_iff_isCompact_preimage]
     refine ⟨hsm.continuous, fun Kc hK => ?_⟩
     have hK' : IsCompact ((Subtype.val : W → F) '' Kc) := hK.image continuous_subtype_val
     have hsub : (Subtype.val : W → F) '' Kc ⊆ O := by
@@ -200,7 +200,7 @@ theorem chart_bundle_of_open_GAFD {U : Set M} (hU : IsOpen U) {O : Set F} (hO : 
     rw [h2]
     exact hreg x.1 x.2
 
-theorem local_trivial_of_proper_submersion_GAFD {E' F' H' H'' M' N' : Type*}
+theorem local_trivial_of_proper_submersion {E' F' H' H'' M' N' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
     [TopologicalSpace H'] [TopologicalSpace H''] [TopologicalSpace M'] [ChartedSpace H' M']
@@ -232,24 +232,24 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem gaf07_circle_submersion_of_mem_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem circle_submersion_of_mem (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
-    (hp : p ∈ gaf07CircleY_GAFC P i) :
-    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord_GAFC i) p) := by
+    (hp : p ∈ gaf07CircleY P i) :
+    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord i) p) := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  obtain ⟨H, hH, hder⟩ := C.gaf07_circle_derivative_GAFC
-  have key := tcp01_gram_right_inverse_FAM2 P hβ hd hj hp.1
+  obtain ⟨H, hH, hder⟩ := C.circle_derivative
+  have key := gram_right_inverse P hβ hd hj hp.1
   let _ := radialScaledBundle g (ρ i.1)⁻¹ (inv_pos.mpr hri)
   obtain ⟨-, R, hR, -, hR2⟩ := key
-  refine surjective_of_right_inverse_perturbation_nu_GAFC
+  refine surjective_of_right_inverse_perturbation_nu
     (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
       (cgpCoord P.toLocalChartFamily P.zero (.inl i)) p)
-    (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord_GAFC i) p)
+    (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord i) p)
     R hR (fun v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner p v v)) (c := max H 0) (K := 2)
     (fun w => ?_) (fun v => ?_) (le_max_right _ _) ?_
-  · have hn := norm_tangent_radialScaled_KA4 g hri p (R w)
+  · have hn := norm_tangent_radialScaled g hri p (R w)
     calc Real.sqrt _ = ‖R w‖ := hn.symm
       _ ≤ ‖R‖ * ‖w‖ := R.le_opNorm w
       _ ≤ 2 * ‖w‖ := mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w)
@@ -258,7 +258,7 @@ theorem gaf07_circle_submersion_of_mem_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw
   · have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
     linarith
 
-theorem gaf07_circle_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_level_pair (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {a : ℝ²} (ha : ‖a‖ < 4) :
     ∃ (S : Type) (_ : TopologicalSpace S)
@@ -267,50 +267,50 @@ theorem gaf07_circle_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc :
       (ι₀ ι₁ : S → X),
       IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ²) → ℝ) 𝓘(ℝ, E3) ∞ ι₀ ∧
       IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ²) → ℝ) 𝓘(ℝ, E3) ∞ ι₁ ∧
-      range ι₀ = {p | p ∈ gaf07CircleY_GAFC P i ∧
+      range ι₀ = {p | p ∈ gaf07CircleY P i ∧
         cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} ∧
-      range ι₁ = {p | p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a} := by
+      range ι₁ = {p | p ∈ gaf07CircleY P i ∧ C.gaf07CircleCoord i p = a} := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  obtain ⟨H, hH, hder⟩ := C.gaf07_circle_derivative_GAFC
-  have hU := isOpen_gaf07CircleY_GAFC P i
+  obtain ⟨H, hH, hder⟩ := C.circle_derivative
+  have hU := isOpen_gaf07CircleY P i
   have hη : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCoord P.toLocalChartFamily P.zero (.inl i))
-      (gaf07CircleY_GAFC P i) :=
+      (gaf07CircleY P i) :=
     (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).mono fun x hx => hx.1
-  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.gaf07CircleCoord_GAFC i)
-      (gaf07CircleY_GAFC P i) :=
-    (C.gaf07_circle_smooth_GAFC i).2.contMDiffOn
-  have hgη : ∀ y ∈ gaf07CircleY_GAFC P i,
-      ‖C.gaf07CircleCoord_GAFC i y - cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ < 1 / 800 :=
-    fun y hy => (C.gaf07_circle_coordinate_G47 hc i hy.1 hy.2).1
+  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.gaf07CircleCoord i)
+      (gaf07CircleY P i) :=
+    (C.circle_smooth i).2.contMDiffOn
+  have hgη : ∀ y ∈ gaf07CircleY P i,
+      ‖C.gaf07CircleCoord i y - cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ < 1 / 800 :=
+    fun y hy => (C.circle_coordinate hc i hy.1 hy.2).1
   have hcK : max H 0 * 2 < 1 := by
     have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
     linarith
-  have hright : ∀ y ∈ gaf07CircleY_GAFC P i, ∃ R : ℝ² →L[ℝ] E3,
+  have hright : ∀ y ∈ gaf07CircleY P i, ∃ R : ℝ² →L[ℝ] E3,
       (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
         (cgpCoord P.toLocalChartFamily P.zero (.inl i)) y).comp R =
           ContinuousLinearMap.id ℝ ℝ² ∧
         ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (R w) (R w)) ≤ 2 * ‖w‖ := by
     intro y hy
-    have key := tcp01_gram_right_inverse_FAM2 P hβ hd hj hy.1
+    have key := gram_right_inverse P hβ hd hj hy.1
     let _ := radialScaledBundle g (ρ i.1)⁻¹ (inv_pos.mpr hri)
     obtain ⟨-, R, hR, -, hR2⟩ := key
     refine ⟨R, hR, fun w => ?_⟩
-    have hn := norm_tangent_radialScaled_KA4 g hri y (R w)
+    have hn := norm_tangent_radialScaled g hri y (R w)
     calc Real.sqrt _ = ‖R w‖ := hn.symm
       _ ≤ ‖R‖ * ‖w‖ := R.le_opNorm w
       _ ≤ 2 * ‖w‖ := mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w)
-  have hDg : ∀ y ∈ gaf07CircleY_GAFC P i, ∀ v : E3,
-      ‖(show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord_GAFC i) y) v -
+  have hDg : ∀ y ∈ gaf07CircleY P i, ∀ v : E3,
+      ‖(show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord i) y) v -
         (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
           (cgpCoord P.toLocalChartFamily P.zero (.inl i)) y) v‖ ≤
         max H 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v) := by
     intro y hy v
     refine (hder i y hy.1 (by linarith [hy.2]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
-  have hQ : IsCompact {y | y ∈ gaf07CircleY_GAFC P i ∧
+  have hQ : IsCompact {y | y ∈ gaf07CircleY P i ∧
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ ≤ 401 / 100 * 1} := by
-    convert isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num) using 1
+    convert isCompact_circleSlab P i (a := 401 / 100) (by norm_num) using 1
     ext x
     constructor
     · rintro ⟨⟨hx, -⟩, hxa⟩
@@ -320,10 +320,10 @@ theorem gaf07_circle_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc :
   have hdim : Module.finrank ℝ ℝ² < Module.finrank ℝ E3 := by
     simp only [finrank_euclideanSpace_fin]
     norm_num
-  exact exists_embedding_pair_level_on_open_GAFD hdim hU hη hg le_rfl (by linarith) hgη
+  exact exists_embedding_pair_level_on_open hdim hU hη hg le_rfl (by linarith) hgη
     (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
 
-theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_level_pair (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
     ∃ (S : Type) (_ : TopologicalSpace S)
@@ -332,9 +332,9 @@ theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
       (ι₀ ι₁ : S → X),
       IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ∞ ι₀ ∧
       IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ∞ ι₁ ∧
-      range ι₀ = {p | p ∈ gaf07SlimY_GAFC P i ∧
+      range ι₀ = {p | p ∈ gaf07SlimY P i ∧
         (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p = a} ∧
-      range ι₁ = {p | p ∈ gaf07SlimY_GAFC P i ∧ C.gaf07SlimCoord_GAFC i p = a} := by
+      range ι₁ = {p | p ∈ gaf07SlimY P i ∧ C.gaf07SlimCoord i p = a} := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   set cc := P.slim.centre i.1 hj with hcc
   have hri := hρ i.1
@@ -342,27 +342,27 @@ theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
   have hΔ0 : (0 : ℝ) < Δ := by linarith
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
-  obtain ⟨H, hH, hder⟩ := C.gaf07_slim_derivative_GAFC
-  have hU := isOpen_gaf07SlimY_GAFC P i
-  have hη : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ cc.coord (gaf07SlimY_GAFC P i) :=
+  obtain ⟨H, hH, hder⟩ := C.slim_derivative
+  have hU := isOpen_gaf07SlimY P i
+  have hη : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ cc.coord (gaf07SlimY P i) :=
     cc.contMDiffOn_coord.mono fun x hx => hball ▸ hx.1
-  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (C.gaf07SlimCoord_GAFC i) (gaf07SlimY_GAFC P i) :=
-    (C.gaf07_slim_smooth_GAFC i).2.contMDiffOn
-  have hgη : ∀ y ∈ gaf07SlimY_GAFC P i, ‖C.gaf07SlimCoord_GAFC i y - cc.coord y‖ < 1 / 800 := by
+  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (C.gaf07SlimCoord i) (gaf07SlimY P i) :=
+    (C.slim_smooth i).2.contMDiffOn
+  have hgη : ∀ y ∈ gaf07SlimY P i, ‖C.gaf07SlimCoord i y - cc.coord y‖ < 1 / 800 := by
     intro y hy
     rw [Real.norm_eq_abs]
-    exact C.gaf07_slim_axis_value_GAFC hc i hy.1 hy.2
+    exact C.slim_axis_value hc i hy.1 hy.2
   have hcK : max H 0 * (4 / 3) < 1 := by
     have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
     linarith
-  have hright : ∀ y ∈ gaf07SlimY_GAFC P i, ∃ R : ℝ →L[ℝ] E3,
+  have hright : ∀ y ∈ gaf07SlimY P i, ∃ R : ℝ →L[ℝ] E3,
       (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y).comp R =
           ContinuousLinearMap.id ℝ ℝ ∧
         ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (R w) (R w)) ≤ 4 / 3 * ‖w‖ := by
     intro y hy
     have hyd : dist y i.1 < 91 / 100 * (10 ^ 6 * Δ) * ρ i.1 :=
-      cc.dist_lt_of_abs_coord_le_ZERO (hball ▸ hy.1) (by nlinarith [hy.2, abs_nonneg (cc.coord y)])
-    obtain ⟨w, hw1, hw⟩ := cc.derivative_GAFC hyd
+      cc.dist_lt_of_abs_coord_le (hball ▸ hy.1) (by nlinarith [hy.2, abs_nonneg (cc.coord y)])
+    obtain ⟨w, hw1, hw⟩ := cc.derivative hyd
     set d : ℝ := mvfderiv 𝓘(ℝ, E3) cc.coord y w with hd
     have hd0 : 0 < d := by linarith
     refine ⟨ContinuousLinearMap.toSpanSingleton ℝ (d⁻¹ • w), ?_, fun t => ?_⟩
@@ -382,16 +382,16 @@ theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
         linarith
       calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
         _ = 4 / 3 * |t| := by ring
-  have hDg : ∀ y ∈ gaf07SlimY_GAFC P i, ∀ v : E3,
-      ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.gaf07SlimCoord_GAFC i) y) v -
+  have hDg : ∀ y ∈ gaf07SlimY P i, ∀ v : E3,
+      ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.gaf07SlimCoord i) y) v -
         (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y) v‖ ≤
         max H 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v) := by
     intro y hy v
     rw [Real.norm_eq_abs]
     refine (hder i y hy.1 (by nlinarith [hy.2]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
-  have hQ : IsCompact {y | y ∈ gaf07SlimY_GAFC P i ∧ ‖cc.coord y‖ ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
-    convert isCompact_slimSlab_GAFS P.toLocalChartFamily hΔ0 i
+  have hQ : IsCompact {y | y ∈ gaf07SlimY P i ∧ ‖cc.coord y‖ ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
+    convert isCompact_slimSlab P.toLocalChartFamily hΔ0 i
       (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith) using 1
     ext x
     simp only [Set.mem_ofPred_eq, Real.norm_eq_abs]
@@ -403,72 +403,72 @@ theorem gaf07_slim_level_pair_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
   have hdim : Module.finrank ℝ ℝ < Module.finrank ℝ E3 := by
     simp only [finrank_euclideanSpace_fin, Module.finrank_self]
     norm_num
-  exact exists_embedding_pair_level_on_open_GAFD hdim hU hη hg hℓ
+  exact exists_embedding_pair_level_on_open hdim hU hη hg hℓ
     (by rw [Real.norm_eq_abs]; exact ha) hgη
     (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
 
-theorem isOpen_gaf07CircleChartSource_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem isOpen_gaf07CircleChartSource (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    IsOpen {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4} :=
-  (isOpen_gaf07CircleY_GAFC P i).inter
-    (isOpen_lt (C.gaf07_circle_smooth_GAFC i).2.continuous.norm continuous_const)
+    IsOpen {p | p ∈ gaf07CircleY P i ∧ ‖C.gaf07CircleCoord i p‖ < 4} :=
+  (isOpen_gaf07CircleY P i).inter
+    (isOpen_lt (C.circle_smooth i).2.continuous.norm continuous_const)
 
-theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_chart_map (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4},
-        C.gaf07CircleCoord_GAFC i p ∈ ball (0 : ℝ²) 4,
+    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY P i ∧ ‖C.gaf07CircleCoord i p‖ < 4},
+        C.gaf07CircleCoord i p ∈ ball (0 : ℝ²) 4,
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞
-          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07CircleCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²))) ∧
         IsProperMap
-          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07CircleCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²))) ∧
         Surjective
-          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07CircleCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²))) ∧
         ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
-          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07CircleCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²))) x) := by
-  let g : X → ℝ² := C.gaf07CircleCoord_GAFC i
-  let S : Set X := {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4}
+  let g : X → ℝ² := C.gaf07CircleCoord i
+  let S : Set X := {p | p ∈ gaf07CircleY P i ∧ ‖C.gaf07CircleCoord i p‖ < 4}
   have hmaps : ∀ p ∈ S, g p ∈ ball (0 : ℝ²) 4 := by
     intro p hp
     dsimp only [S] at hp
     exact mem_ball_zero_iff.mpr hp.2
   have hsmg : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ g :=
-    (C.gaf07_circle_smooth_GAFC i).2
+    (C.circle_smooth i).2
   have hgc : Continuous g := hsmg.continuous
   have hsm0 : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ g S := hsmg.contMDiffOn
   have hreg : ∀ x ∈ S, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) g x) := by
     intro x hx
     dsimp only [S] at hx
-    exact C.gaf07_circle_submersion_of_mem_GAFD hc hβ hd i hx.1
+    exact C.circle_submersion_of_mem hc hβ hd i hx.1
   have hnonempty : ∀ {a : ℝ²}, ‖a‖ < 4 →
-      ∃ p, p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a := by
+      ∃ p, p ∈ gaf07CircleY P i ∧ C.gaf07CircleCoord i p = a := by
     intro a ha
-    exact (C.gaf07_circle_level_GAFC hc hβ hd i ha).2.1.nonempty
+    exact (C.circle_level hc hβ hd i ha).2.1.nonempty
   have hprop : ∀ Kc ⊆ ball (0 : ℝ²) 4, IsCompact Kc →
       IsCompact {x | x ∈ S ∧ g x ∈ Kc} := by
     intro Kc hKc hK
     let Q : Set X := {x | x ∈ ball i.1 (200 * ρ i.1) ∧
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ ≤ 401 / 100}
-    have hQ : IsCompact Q := isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num)
+    have hQ : IsCompact Q := isCompact_circleSlab P i (a := 401 / 100) (by norm_num)
     have hset : {x | x ∈ S ∧ g x ∈ Kc} = Q ∩ {x | g x ∈ Kc} := by
       ext x
       dsimp only [S, Q]
       constructor
       · rintro ⟨⟨hxY, hx4⟩, hxK⟩
-        have hcoord_bound : ‖C.gaf07CircleCoord_GAFC i x -
+        have hcoord_bound : ‖C.gaf07CircleCoord i x -
             cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ < 1 / 800 :=
-          (C.gaf07_circle_coordinate_G47 hc i hxY.1 hxY.2).1
+          (C.circle_coordinate hc i hxY.1 hxY.2).1
         have hcoord_triangle := norm_sub_norm_le
           (cgpCoord P.toLocalChartFamily P.zero (.inl i) x)
-          (C.gaf07CircleCoord_GAFC i x)
+          (C.gaf07CircleCoord i x)
         rw [norm_sub_rev] at hcoord_triangle
         exact ⟨⟨hxY.1, by linarith⟩, hxK⟩
       · rintro ⟨⟨hx, hxη⟩, hxK⟩
@@ -482,173 +482,173 @@ theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
     refine ⟨x, ?_, hxy⟩
     dsimp only [S]
     exact ⟨hxY, by rw [hxy]; exact hy'⟩
-  let V : TopologicalSpace.Opens X := ⟨S, C.isOpen_gaf07CircleChartSource_GAFD i⟩
+  let V : TopologicalSpace.Opens X := ⟨S, C.isOpen_gaf07CircleChartSource i⟩
   let W : TopologicalSpace.Opens ℝ² := ⟨ball (0 : ℝ²) 4, isOpen_ball⟩
   let fW : V → W := fun x => ⟨g x, hmaps x x.2⟩
   have hb : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ fW ∧ IsProperMap fW ∧
       Surjective fW ∧ ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) fW x) :=
-    chart_bundle_of_open_GAFD (C.isOpen_gaf07CircleChartSource_GAFD i) isOpen_ball
+    chart_bundle_of_open (C.isOpen_gaf07CircleChartSource i) isOpen_ball
       hsm0 hmaps hreg hprop hsurj
   exact ⟨hmaps, hb⟩
 
-theorem isOpen_gaf07SlimChartSource_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem isOpen_gaf07SlimChartSource (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
-    IsOpen {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} :=
-  (isOpen_gaf07SlimY_GAFC P i).inter
-    (isOpen_lt (C.gaf07_slim_smooth_GAFC i).2.continuous.abs continuous_const)
+    IsOpen {p | p ∈ gaf07SlimY P i ∧ |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} :=
+  (isOpen_gaf07SlimY P i).inter
+    (isOpen_lt (C.slim_smooth i).2.continuous.abs continuous_const)
 
-theorem gaf07_slim_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_chart_map (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
-    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)},
-        C.gaf07SlimCoord_GAFC i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)),
+    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY P i ∧ |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)},
+        C.gaf07SlimCoord i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)),
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07SlimCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07SlimCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ))) ∧
         IsProperMap
-          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07SlimCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07SlimCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ))) ∧
         Surjective
-          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07SlimCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07SlimCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ))) ∧
         ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
-            (⟨C.gaf07SlimCoord_GAFC i x, hmaps x x.2⟩ :
+          (fun x : (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) =>
+            (⟨C.gaf07SlimCoord i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ))) x) := by
   obtain ⟨-, hΔ1, -⟩ := C.std
   have hΔ0 : (0 : ℝ) < Δ := by linarith
   have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
-  have hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧
-      |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)},
-      C.gaf07SlimCoord_GAFC i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)) := fun p hp => by
+  have hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY P i ∧
+      |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)},
+      C.gaf07SlimCoord i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)) := fun p hp => by
     rw [mem_ball_zero_iff, Real.norm_eq_abs]
     exact hp.2
-  have hgc : Continuous (C.gaf07SlimCoord_GAFC i) := (C.gaf07_slim_smooth_GAFC i).2.continuous
+  have hgc : Continuous (C.gaf07SlimCoord i) := (C.slim_smooth i).2.continuous
   have hprop : ∀ Kc ⊆ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), IsCompact Kc →
-      IsCompact {x | x ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧
-        |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} ∧ C.gaf07SlimCoord_GAFC i x ∈ Kc} := by
+      IsCompact {x | x ∈ {p | p ∈ gaf07SlimY P i ∧
+        |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} ∧ C.gaf07SlimCoord i x ∈ Kc} := by
     intro Kc hKc hK
-    have hQ := isCompact_slimSlab_GAFS P.toLocalChartFamily hΔ0 i
+    have hQ := isCompact_slimSlab P.toLocalChartFamily hΔ0 i
       (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith)
     convert hQ.inter_right (hK.isClosed.preimage hgc) using 1
     ext x
     constructor
     · rintro ⟨⟨hxY, -⟩, hxK⟩
-      have h1 := C.gaf07_slim_axis_value_GAFC hc i hxY.1 hxY.2
-      have h2 : |C.gaf07SlimCoord_GAFC i x| < 4 * (10 ^ 5 * Δ) := by
+      have h1 := C.slim_axis_value hc i hxY.1 hxY.2
+      have h2 : |C.gaf07SlimCoord i x| < 4 * (10 ^ 5 * Δ) := by
         have := hKc hxK
         rwa [mem_ball_zero_iff, Real.norm_eq_abs] at this
-      have h1' : |C.gaf07SlimCoord_GAFC i x -
+      have h1' : |C.gaf07SlimCoord i x -
           (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| < 1 / 800 := h1
       refine ⟨⟨hball ▸ hxY.1, ?_⟩, hxK⟩
       have h3 := abs_sub_abs_le_abs_sub
         ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
-        (C.gaf07SlimCoord_GAFC i x)
+        (C.gaf07SlimCoord i x)
       rw [abs_sub_comm] at h3
       nlinarith
     · rintro ⟨⟨hx, hxη⟩, hxK⟩
       have h2 := hKc hxK
       rw [mem_ball_zero_iff, Real.norm_eq_abs] at h2
       exact ⟨⟨⟨hball ▸ hx, by nlinarith⟩, h2⟩, hxK⟩
-  have hsurj : ∀ y ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), ∃ x ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧
-      |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)}, C.gaf07SlimCoord_GAFC i x = y := by
+  have hsurj : ∀ y ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), ∃ x ∈ {p | p ∈ gaf07SlimY P i ∧
+      |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)}, C.gaf07SlimCoord i x = y := by
     intro y hy
     have hy' : |y| < 4 * (10 ^ 5 * Δ) := by rwa [mem_ball_zero_iff, Real.norm_eq_abs] at hy
-    obtain ⟨x, hxY, hxy⟩ := (C.gaf07_slim_level_GAFC hc i hy').2.1.nonempty
+    obtain ⟨x, hxY, hxy⟩ := (C.slim_level hc i hy').2.1.nonempty
     exact ⟨x, ⟨hxY, by rw [hxy]; exact hy'⟩, hxy⟩
-  exact ⟨hmaps, chart_bundle_of_open_GAFD (C.isOpen_gaf07SlimChartSource_GAFD i) isOpen_ball
-    (C.gaf07_slim_smooth_GAFC i).2.contMDiffOn hmaps
-    (fun x hx => C.gaf07_slim_submersion_of_mem_GAFD hc i hx.1) hprop hsurj⟩
+  exact ⟨hmaps, chart_bundle_of_open (C.isOpen_gaf07SlimChartSource i) isOpen_ball
+    (C.slim_smooth i).2.contMDiffOn hmaps
+    (fun x hx => C.slim_submersion_of_mem hc i hx.1) hprop hsurj⟩
 
-theorem gaf07_circle_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_local_trivial (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4},
-        C.gaf07CircleCoord_GAFC i p ∈ ball (0 : ℝ²) 4,
-      let fW : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) →
+    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY P i ∧ ‖C.gaf07CircleCoord i p‖ < 4},
+        C.gaf07CircleCoord i p ∈ ball (0 : ℝ²) 4,
+      let fW : (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) →
           (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²) :=
-        fun x => ⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩
+        fun x => ⟨C.gaf07CircleCoord i x, hmaps x x.2⟩
       ∀ y, ∃ (Q : TopologicalSpace.Opens (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ :
           TopologicalSpace.Opens ℝ²)) (hy : y ∈ Q) (hQ : IsOpen (fW ⁻¹' Q))
         (_ : ChartedSpace (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ²) → ℝ) {x // fW x = y})
         (Θ : Diffeomorph (𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ²) → ℝ).prod
             𝓘(ℝ, ℝ²)) 𝓘(ℝ, E3) ({x // fW x = y} × Q) (⟨fW ⁻¹' Q, hQ⟩ :
-              TopologicalSpace.Opens (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ :
+              TopologicalSpace.Opens (⟨_, C.isOpen_gaf07CircleChartSource i⟩ :
                 TopologicalSpace.Opens X)) ∞),
         (∀ p, fW (Θ p).1 = p.2.1) ∧ ∀ x, (Θ (x, ⟨y, hy⟩)).1 = x.1 := by
-  obtain ⟨hmaps, hsm, hpr, -, hreg⟩ := C.gaf07_circle_chart_map_GAFD hc hβ hd i
+  obtain ⟨hmaps, hsm, hpr, -, hreg⟩ := C.circle_chart_map hc hβ hd i
   have : LocallyCompactSpace
-      (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) :=
-    (C.isOpen_gaf07CircleChartSource_GAFD i).locallyCompactSpace
-  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion_GAFD _ hsm hpr hreg y⟩
+      (⟨_, C.isOpen_gaf07CircleChartSource i⟩ : TopologicalSpace.Opens X) :=
+    (C.isOpen_gaf07CircleChartSource i).locallyCompactSpace
+  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion _ hsm hpr hreg y⟩
 
-theorem gaf07_slim_local_trivial_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_local_trivial (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
-    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY_GAFC P i ∧ |C.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)},
-        C.gaf07SlimCoord_GAFC i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)),
-      let fW : (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) →
+    ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07SlimY P i ∧ |C.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)},
+        C.gaf07SlimCoord i p ∈ ball (0 : ℝ) (4 * (10 ^ 5 * Δ)),
+      let fW : (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) →
           (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ) :=
-        fun x => ⟨C.gaf07SlimCoord_GAFC i x, hmaps x x.2⟩
+        fun x => ⟨C.gaf07SlimCoord i x, hmaps x x.2⟩
       ∀ y, ∃ (Q : TopologicalSpace.Opens (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ :
           TopologicalSpace.Opens ℝ)) (hy : y ∈ Q) (hQ : IsOpen (fW ⁻¹' Q))
         (_ : ChartedSpace (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) {x // fW x = y})
         (Θ : Diffeomorph (𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ).prod
             𝓘(ℝ, ℝ)) 𝓘(ℝ, E3) ({x // fW x = y} × Q) (⟨fW ⁻¹' Q, hQ⟩ :
-              TopologicalSpace.Opens (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ :
+              TopologicalSpace.Opens (⟨_, C.isOpen_gaf07SlimChartSource i⟩ :
                 TopologicalSpace.Opens X)) ∞),
         (∀ p, fW (Θ p).1 = p.2.1) ∧ ∀ x, (Θ (x, ⟨y, hy⟩)).1 = x.1 := by
-  obtain ⟨hmaps, hsm, hpr, -, hreg⟩ := C.gaf07_slim_chart_map_GAFD hc i
+  obtain ⟨hmaps, hsm, hpr, -, hreg⟩ := C.slim_chart_map hc i
   have : LocallyCompactSpace
-      (⟨_, C.isOpen_gaf07SlimChartSource_GAFD i⟩ : TopologicalSpace.Opens X) :=
-    (C.isOpen_gaf07SlimChartSource_GAFD i).locallyCompactSpace
-  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion_GAFD _ hsm hpr hreg y⟩
+      (⟨_, C.isOpen_gaf07SlimChartSource i⟩ : TopologicalSpace.Opens X) :=
+    (C.isOpen_gaf07SlimChartSource i).locallyCompactSpace
+  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion _ hsm hpr hreg y⟩
 
-theorem gaf07_circle_level_nonempty_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_level_nonempty (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {a : ℝ²} (ha : ‖a‖ < 4) :
-    ∃ p, p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a :=
-  (C.gaf07_circle_level_GAFC hc hβ hd i ha).2.1.nonempty
+    ∃ p, p ∈ gaf07CircleY P i ∧ C.gaf07CircleCoord i p = a :=
+  (C.circle_level hc hβ hd i ha).2.1.nonempty
 
-theorem gaf07_slim_level_nonempty_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_level_nonempty (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {a : ℝ}
     (ha : |a| < 4 * (10 ^ 5 * Δ)) :
-    ∃ p, p ∈ gaf07SlimY_GAFC P i ∧ C.gaf07SlimCoord_GAFC i p = a :=
-  (C.gaf07_slim_level_GAFC hc i ha).2.1.nonempty
+    ∃ p, p ∈ gaf07SlimY P i ∧ C.gaf07SlimCoord i p = a :=
+  (C.slim_level hc i ha).2.1.nonempty
 
 end Gaf02Chain
 
 namespace Gaf02ChainE
 
 variable {vs ζ Λz : ℝ}
-  {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+  {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem circle_piece_preimage (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
-        (C.toChain.finalBase_BAS 0 ∩
+        (C.toChain.finalBase 0 ∩
           {w | 9 / 10 * ρ i.1 < gafCircleMarker P.toLocalChartPackets i w ∧
           ‖gafCircleVector P.toLocalChartPackets i w‖ <
             4 * gafCircleMarker P.toLocalChartPackets i w}) =
-      {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := by
+      {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := by
   have hri := hρ i.1
   have hπ : ∀ y, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y :=
-    gafStageQ_zero_starProjection_BAS P.toLocalChartPackets
-  have hmark : ∀ p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i,
+    gafStageQ_zero_starProjection P.toLocalChartPackets
+  have hmark : ∀ p ∈ gaf07CircleY P.toLocalChartPackets i,
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-          C.toChain.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P.toLocalChartPackets i)
+          C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets i)
             (gafCircleMarker P.toLocalChartPackets i) (ρ i.1) 1 ∧
         gafCircleMarker P.toLocalChartPackets i
           ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) = ρ i.1 :=
-    fun p hp => ⟨C.final_mem_circleBase_GAFC i hp,
-      C.gaf05_circleBase_marker_GAFC i _ (C.final_mem_circleBase_GAFC i hp)⟩
-  have hg : ∀ p, C.toChain.gaf07CircleCoord_GAFC i p = ((ρ i.1)⁻¹ •
+    fun p hp => ⟨C.mem_circleBase i hp,
+      C.circleBase_marker i _ (C.mem_circleBase i hp)⟩
+  have hg : ∀ p, C.toChain.gaf07CircleCoord i p = ((ρ i.1)⁻¹ •
       gafCircleVector P.toLocalChartPackets i)
         ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) := fun p => rfl
-  have hnorm : ∀ p, ‖C.toChain.gaf07CircleCoord_GAFC i p‖ = (ρ i.1)⁻¹ *
+  have hnorm : ∀ p, ‖C.toChain.gaf07CircleCoord i p‖ = (ρ i.1)⁻¹ *
       ‖gafCircleVector P.toLocalChartPackets i
         ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p))‖ := fun p => by
     rw [hg, smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri)]
@@ -672,10 +672,10 @@ theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       have h := hr1
       rw [hπ] at h
       exact h.le
-    obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
-      (by rw [C.toChain.segment_one_GAFD]; exact hm2)
-      (by rw [C.toChain.segment_one_GAFD]; exact hr2)
-    have hpY : p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i := ⟨hpi, by linarith⟩
+    obtain ⟨hpi, hη, -⟩ := C.toChain.circle hc i p 1 ⟨zero_le_one, le_rfl⟩
+      (by rw [C.toChain.segment_one]; exact hm2)
+      (by rw [C.toChain.segment_one]; exact hr2)
+    have hpY : p ∈ gaf07CircleY P.toLocalChartPackets i := ⟨hpi, by linarith⟩
     refine ⟨hpY, ?_⟩
     rw [hnorm, inv_mul_lt_iff₀ hri]
     rw [(hmark p hpY).2] at hr1
@@ -695,77 +695,77 @@ theorem gaf07_circle_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       rw [hnorm, inv_mul_lt_iff₀ hri] at hp4
       linarith
 
-theorem gaf07_circle_piece_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_piece (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
-        (C.toChain.finalBase_BAS 0 ∩
+        (C.toChain.finalBase 0 ∩
           {w | 9 / 10 * ρ i.1 < gafCircleMarker P.toLocalChartPackets i w ∧
           ‖gafCircleVector P.toLocalChartPackets i w‖ <
             4 * gafCircleMarker P.toLocalChartPackets i w}) =
-      {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} ∧
+      {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} ∧
     BijOn ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i)
-      (C.toChain.finalBase_BAS 0 ∩ {w | 9 / 10 * ρ i.1 < gafCircleMarker P.toLocalChartPackets i w ∧
+      (C.toChain.finalBase 0 ∩ {w | 9 / 10 * ρ i.1 < gafCircleMarker P.toLocalChartPackets i w ∧
         ‖gafCircleVector P.toLocalChartPackets i w‖ <
           4 * gafCircleMarker P.toLocalChartPackets i w}) (ball 0 4) := by
-  have heq := C.gaf07_circle_piece_preimage_GAFD hc i
-  have hg : ∀ p, C.toChain.gaf07CircleCoord_GAFC i p = ((ρ i.1)⁻¹ •
+  have heq := C.circle_piece_preimage hc i
+  have hg : ∀ p, C.toChain.gaf07CircleCoord i p = ((ρ i.1)⁻¹ •
       gafCircleVector P.toLocalChartPackets i)
         ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) := fun p => rfl
-  have hW : ∀ p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i,
+  have hW : ∀ p ∈ gaf07CircleY P.toLocalChartPackets i,
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-          C.toChain.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P.toLocalChartPackets i)
+          C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets i)
             (gafCircleMarker P.toLocalChartPackets i) (ρ i.1) 1 :=
-    fun p hp => C.final_mem_circleBase_GAFC i hp
+    fun p hp => C.mem_circleBase i hp
   refine ⟨heq, ⟨?_, ?_, ?_⟩⟩
   · intro w hw
-    obtain ⟨p, rfl⟩ := C.gaf07_circle_onto_GAFC w hw.1
-    have hp : p ∈ {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := by
+    obtain ⟨p, rfl⟩ := C.circle_onto w hw.1
+    have hp : p ∈ {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := by
       rw [← heq]
       exact hw
     rw [mem_ball_zero_iff, ← hg]
     exact hp.2
   · intro w₁ hw₁ w₂ hw₂ h12
-    obtain ⟨p₁, rfl⟩ := C.gaf07_circle_onto_GAFC w₁ hw₁.1
-    obtain ⟨p₂, rfl⟩ := C.gaf07_circle_onto_GAFC w₂ hw₂.1
-    have hp₁ : p₁ ∈ {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := by
+    obtain ⟨p₁, rfl⟩ := C.circle_onto w₁ hw₁.1
+    obtain ⟨p₂, rfl⟩ := C.circle_onto w₂ hw₂.1
+    have hp₁ : p₁ ∈ {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := by
       rw [← heq]
       exact hw₁
-    have hp₂ : p₂ ∈ {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := by
+    have hp₂ : p₂ ∈ {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := by
       rw [← heq]
       exact hw₂
-    exact (C.gaf05_circleBase_chart_GAFC i).2.1.injOn (hW p₁ hp₁.1) (hW p₂ hp₂.1) h12
+    exact (C.circleBase_chart i).2.1.injOn (hW p₁ hp₁.1) (hW p₂ hp₂.1) h12
   · intro y hy
     have hy' : ‖y‖ < 4 := mem_ball_zero_iff.mp hy
-    obtain ⟨p, hpY, hpy⟩ := C.toChain.gaf07_circle_level_nonempty_GAFD hc hβ hd i hy'
-    have hp : p ∈ {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := ⟨hpY, by rw [hpy]; exact hy'⟩
+    obtain ⟨p, hpY, hpy⟩ := C.toChain.circle_level_nonempty hc hβ hd i hy'
+    have hp : p ∈ {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := ⟨hpY, by rw [hpy]; exact hy'⟩
     rw [← heq] at hp
     exact ⟨_, hp, by rw [← hg]; exact hpy⟩
 
-theorem gaf07_slim_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slim_piece_preimage (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹'
-        (C.toChain.finalBase_BAS 2 ∩
+        (C.toChain.finalBase 2 ∩
           {w | 9 / 10 * ρ i.1 < gafSlimMarker P.toLocalChartFamily P.zero i w ∧
-          ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
+          ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
             4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w}) =
-      {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} := by
+      {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} := by
   have hri := hρ i.1
-  have hcoord := slim_retained_coord_eq_GAFC (P := P) i
-  have hV : ∀ p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i,
+  have hcoord := slim_retained_coord_eq (P := P) i
+  have hV : ∀ p ∈ gaf07SlimY P.toLocalChartPackets i,
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        C.toChain.slimPatch_BAS i := fun p hp => by
-    have h := C.toChain.slim_mem_patch_of_domain5_BAS i hp.1 hp.2
-    rw [C.stageMap_two_eq_GAFC] at h
+        C.toChain.slimPatch i := fun p hp => by
+    have h := C.toChain.slim_mem_patch_of_domain5 i hp.1 hp.2
+    rw [C.stageMap_two_eq] at h
     exact h
-  have hgabs : ∀ p, |C.toChain.gaf07SlimCoord_GAFC i p| = (ρ i.1)⁻¹ *
-      ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+  have hgabs : ∀ p, |C.toChain.gaf07SlimCoord i p| = (ρ i.1)⁻¹ *
+      ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))‖ := fun p => by
     have h := hcoord ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))
     change |EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
@@ -777,23 +777,23 @@ theorem gaf07_slim_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   · rintro ⟨-, hm, hr⟩
     have hm1 : 9 / 10 * ρ i.1 < gafSlimMarker P.toLocalChartFamily P.zero i
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) := hm
-    have hr1 : ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+    have hr1 : ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))‖ <
         4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i
           ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) := hr
-    have hpY := C.gaf07_slim_fibre_mem_Y_axis_GAFD hc _ i hm1 hr1 p rfl
+    have hpY := C.slim_fibre_mem_Y_axis hc _ i hm1 hr1 p rfl
     refine ⟨hpY, ?_⟩
     rw [hgabs, inv_mul_lt_iff₀ hri]
-    rw [C.gaf05_slimPatch_marker_GAFC i _ (hV p hpY)] at hr1
+    rw [C.slimPatch_marker i _ (hV p hpY)] at hr1
     linarith
   · rintro ⟨hpY, hp4⟩
-    have hv := C.gaf05_slimPatch_marker_GAFC i _ (hV p hpY)
+    have hv := C.slimPatch_marker i _ (hV p hpY)
     refine ⟨⟨_, mem_iUnion.mpr ⟨i, hV p hpY⟩, rfl⟩, ?_, ?_⟩
     · change 9 / 10 * ρ i.1 < gafSlimMarker P.toLocalChartFamily P.zero i
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))
       rw [hv]
       linarith
-    · change ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+    · change ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))‖ <
         4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i
           ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))
@@ -801,59 +801,59 @@ theorem gaf07_slim_piece_preimage_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       rw [hgabs, inv_mul_lt_iff₀ hri] at hp4
       linarith
 
-theorem gaf07_slim_piece_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_piece (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹'
-        (C.toChain.finalBase_BAS 2 ∩
+        (C.toChain.finalBase 2 ∩
           {w | 9 / 10 * ρ i.1 < gafSlimMarker P.toLocalChartFamily P.zero i w ∧
-          ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
+          ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
             4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w}) =
-      {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} ∧
-    BijOn ((ρ i.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
-      (C.toChain.finalBase_BAS 2 ∩
+      {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} ∧
+    BijOn ((ρ i.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+      (C.toChain.finalBase 2 ∩
         {w | 9 / 10 * ρ i.1 < gafSlimMarker P.toLocalChartFamily P.zero i w ∧
-        ‖(axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
+        ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
           4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w})
       (ball 0 (4 * (10 ^ 5 * Δ))) := by
-  have heq := C.gaf07_slim_piece_preimage_GAFD hc i
-  have hcoord := slim_retained_coord_eq_GAFC (P := P) i
-  have hg : ∀ p, C.toChain.gaf07SlimCoord_GAFC i p = ((ρ i.1)⁻¹ •
-      axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero i))
+  have heq := C.slim_piece_preimage hc i
+  have hcoord := slim_retained_coord_eq (P := P) i
+  have hg : ∀ p, C.toChain.gaf07SlimCoord i p = ((ρ i.1)⁻¹ •
+      axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) :=
     fun p => (hcoord _).symm
-  have hV : ∀ p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i,
+  have hV : ∀ p ∈ gaf07SlimY P.toLocalChartPackets i,
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        C.toChain.slimPatch_BAS i := fun p hp => by
-    have h := C.toChain.slim_mem_patch_of_domain5_BAS i hp.1 hp.2
-    rw [C.stageMap_two_eq_GAFC] at h
+        C.toChain.slimPatch i := fun p hp => by
+    have h := C.toChain.slim_mem_patch_of_domain5 i hp.1 hp.2
+    rw [C.stageMap_two_eq] at h
     exact h
   refine ⟨heq, ⟨?_, ?_, ?_⟩⟩
   · intro w hw
-    obtain ⟨p, rfl⟩ := C.gaf07_slim_onto_GAFC w hw.1
-    have hp : p ∈ {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} := by
+    obtain ⟨p, rfl⟩ := C.slim_onto w hw.1
+    have hp : p ∈ {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} := by
       rw [← heq]
       exact hw
     rw [mem_ball_zero_iff, ← hg, Real.norm_eq_abs]
     exact hp.2
   · intro w₁ hw₁ w₂ hw₂ h12
-    obtain ⟨p₁, rfl⟩ := C.gaf07_slim_onto_GAFC w₁ hw₁.1
-    obtain ⟨p₂, rfl⟩ := C.gaf07_slim_onto_GAFC w₂ hw₂.1
-    have hp₁ : p₁ ∈ {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} := by
+    obtain ⟨p₁, rfl⟩ := C.slim_onto w₁ hw₁.1
+    obtain ⟨p₂, rfl⟩ := C.slim_onto w₂ hw₂.1
+    have hp₁ : p₁ ∈ {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} := by
       rw [← heq]
       exact hw₁
-    have hp₂ : p₂ ∈ {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} := by
+    have hp₂ : p₂ ∈ {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} := by
       rw [← heq]
       exact hw₂
-    exact (C.toChain.cgp07_slim_BAS C.rough i).1.injOn (hV p₁ hp₁.1) (hV p₂ hp₂.1) h12
+    exact (C.toChain.slim_chart_one_sheet C.rough i).1.injOn (hV p₁ hp₁.1) (hV p₂ hp₂.1) h12
   · intro y hy
     have hy' : |y| < 4 * (10 ^ 5 * Δ) := by rwa [mem_ball_zero_iff, Real.norm_eq_abs] at hy
-    obtain ⟨p, hpY, hpy⟩ := C.toChain.gaf07_slim_level_nonempty_GAFD hc i hy'
-    have hp : p ∈ {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        |C.toChain.gaf07SlimCoord_GAFC i p| < 4 * (10 ^ 5 * Δ)} := ⟨hpY, by rw [hpy]; exact hy'⟩
+    obtain ⟨p, hpY, hpy⟩ := C.toChain.slim_level_nonempty hc i hy'
+    have hp : p ∈ {p | p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+        |C.toChain.gaf07SlimCoord i p| < 4 * (10 ^ 5 * Δ)} := ⟨hpY, by rw [hpy]; exact hy'⟩
     rw [← heq] at hp
     exact ⟨_, hp, by rw [← hg]; exact hpy⟩
 

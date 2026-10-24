@@ -18,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem riemannianEDistOf_add_le_of_frontier_CXCC
+theorem riemannianEDistOf_add_le_of_frontier
     (g : SmoothRiemannianMetric I M) {A : Set M} (hA : IsClosed A) {p y : M}
     (hp : p ∈ A) (hy : y ∉ A) {r c : ℝ≥0∞}
     (hfront : ∀ q ∈ frontier A,
@@ -57,7 +57,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [CompactSpace N]
 
-theorem exists_collar_translation_isotopy_CXCC
+theorem exists_collar_translation_isotopy
     (e : PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {l u a b σ : ℝ} (hla : l < a) (hσ : 0 ≤ σ) (hbu : b + σ < u)
     (hsource : univ ×ˢ Ioo l u ⊆ e.source) :

@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthLateP6LT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem exists_subseq_htraced_extendAt_late_cond_P6CD
+theorem exists_subseq_htraced_extendAt_late_cond
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -141,17 +143,17 @@ theorem exists_subseq_htraced_extendAt_late_cond_P6CD
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
     linarith [hqR n]
-  exact exists_subseq_forall_depthExtendable_bcadC_P6L2 Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_late_P6LT hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
+  exact exists_subseq_forall_depthExtendable_bcadC Hs ts ys R hR hRlim
+    (hsurvive_of_extendAt_late hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
       hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_late_P6LT hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
+    (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
+    (hextend_of_extendAt_late hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
       hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
-    (hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts')
+    (hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts')
     hε hεX hεN hqs hwitC (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
-    (hcondC_of_global_P6CD Hs ts ys R
-      (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')) hbcadC
+    (hcondC_of_global Hs ts ys R
+      (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')) hbcadC
 
 private theorem scalar_congr_P6CD (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
@@ -180,7 +182,7 @@ private theorem scalar_eq_of_eventPrefix_P6CD (K : RetainedCoreHistory.{u}) (j :
   rw [hττ]
   exact scalar_congr_P6CD K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
+theorem false_of_selection_eventSlab_late_prefix_cond :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -331,7 +333,7 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨epsW, hepsW, hB⟩ :=
-    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{u}
+    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW
   refine ⟨C, hC, fun hC1 hC2 hCt => ?_⟩
@@ -355,19 +357,19 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_cond_P6CD
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_late_cond
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF ha₀ hHI
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hδF hqcan hpar
     hscale hθcap hpinch hslab hjt htj hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys R rfl HEq.rfl hys
     hRn
-    hr₀ hw (hseed_seq_of_eventPrefix_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
-    (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
+    hr₀ hw (hseed_seq_of_eventPrefix hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq_of_eventPrefix hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq_of_eventPrefix hHs' hσ' hysK hwitC)
+    (hbcadC_seq_of_eventPrefix hHs' hσ' hysK hbcadC)
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
-    fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
+    fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
@@ -375,7 +377,7 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
     linarith [hqcan n, hqR n]
-  have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
+  have hscalE := scal_of_extendAt (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
@@ -397,7 +399,7 @@ theorem false_of_selection_eventSlab_late_prefix_cond_P6CD :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
+  exact false_of_not_good_of_eventually_good hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory

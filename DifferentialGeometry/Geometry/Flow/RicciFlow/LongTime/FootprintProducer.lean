@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalizedTransferP6ST2
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,13 +27,13 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ}
 
-theorem isEmpty_footprintData_of_scalar_nonpos_P6PF
+theorem isEmpty_footprintData_of_scalar_nonpos
     (hle : metricScalarAt E.outputMetric q ≤ 0) :
-    IsEmpty (E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) :=
+    IsEmpty (E.BufferedFootprintData p q ηout C1 C2 m k) :=
   ⟨fun D => absurd D.Q_pos (not_lt.mpr hle)⟩
 
-theorem recoveryFootprint_of_footprintData_P6PF
-    (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) {C : ℝ}
+theorem recoveryFootprint_of_footprintData
+    (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ}
     (hC : 2 * C + 1 ≤ 8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p,
       riemannianClosedBallOf (I := I3)
@@ -54,8 +56,8 @@ theorem recoveryFootprint_of_footprintData_P6PF
   rw [h]
   exact (riemannianClosedBallOf_mono _ p ((div_le_div_iff_of_pos_right hs).mpr hC)).trans hfp
 
-theorem recoveryFootprint_of_footprintData_le_P6PF
-    (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) {C : ℝ} (hη0 : 0 < ηout)
+theorem recoveryFootprint_of_footprintData_le
+    (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ} (hη0 : 0 < ηout)
     (hC : C ≤ C1) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p,
       riemannianClosedBallOf (I := I3)
@@ -65,7 +67,7 @@ theorem recoveryFootprint_of_footprintData_le_P6PF
   have h2 : 0 ≤ 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2 :=
     mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (Real.sqrt_nonneg C2)
   have h3 := D.one_le_C1
-  exact recoveryFootprint_of_footprintData_P6PF D (by linarith)
+  exact recoveryFootprint_of_footprintData D (by linarith)
 
 end MetricCutCapEvent
 
@@ -81,18 +83,18 @@ theorem scalar_eq_of_heq_P6PF (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     congrArg H.stage (H.activeStage_stageTime i.succ)
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx_P6S2 H (H.activeStage_stageTime i.succ) _).trans
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq_P6S2 hP hg hq
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
 
-theorem not_good_of_scalar_nonpos_P6PF (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem not_good_of_scalar_nonpos (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
     (hle : metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ 0) :
     ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z := by
   rintro ⟨⟨W, -⟩, -⟩
   exact absurd W.Q_pos (not_lt.mpr hle)
 
-theorem footprintData_of_terminalBCD_P6PF (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem footprintData_of_terminalBCD (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {ε C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
@@ -106,24 +108,24 @@ theorem footprintData_of_terminalBCD_P6PF (H : ObservedHistory.{u}) (i : Fin H.e
       ∀ z ∈ riemannianBallOf (H.event i).terminal.metric
           ⟨p', hcross.mem_terminalRegularRegion (H.event i)⟩ R',
         metricScalarAt (H.event i).terminal.metric z ≤ Lb) :
-    Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
+    Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk) := by
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hBCD
-  exact Rc.nonempty_footprintData_of_scalarBound_P6ST3
+  exact Rc.nonempty_footprintData_of_scalarBound
     (p := ⟨p', hcross.mem_terminalRegularRegion (H.event i)⟩) hε0 hε hC1f hC2f hm0 hm1 hkk hδ hsc
     hcross hQ hR' hLb
 
-theorem scalar_pos_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_pos_of_hfoot {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) :
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk)) :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
         0 < metricScalarAt (H.event i).outputMetric q := by
@@ -137,22 +139,22 @@ theorem scalar_pos_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
       (H.stageTime i.succ)) y ≤ 0 :=
     (H.scalar_eq_of_heq_P6PF i rfl hq).trans_le (not_lt.mp hneg)
   obtain ⟨D⟩ := hfoot nn cc hcc i (H.stageTime i.succ) y rfl
-    (H.not_good_of_scalar_nonpos_P6PF hle) p' q hq hcross
+    (H.not_good_of_scalar_nonpos hle) p' q hq hcross
   exact hneg D.Q_pos
 
-theorem hfoot_of_selection_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hfoot_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
     (hQF :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
         0 < metricScalarAt (H.event i).outputMetric q)
     (hBCDF :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
@@ -166,29 +168,29 @@ theorem hfoot_of_selection_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ⟨p', hcross.mem_terminalRegularRegion (H.event i)⟩ R',
               metricScalarAt (H.event i).terminal.metric z ≤ Lb) :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk) := by
   intro nn cc hcc H i σ y hσ hsel p' q hq hcross
-  exact H.footprintData_of_terminalBCD_P6PF i hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+  exact H.footprintData_of_terminalBCD i hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (hQF nn cc hcc i p' q hcross) (hBCDF nn cc hcc i σ y hσ hsel p' q hq hcross)
 
 theorem hfootE_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
-      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale_P6N cc hcc).toHistory
+      let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ (i : Fin H.eventCount) (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier),
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           (H.event i).RegularCrossing p' q →
-          Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) :
+          Nonempty ((H.event i).BufferedFootprintData p' q ε C1f C2f m kk)) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -223,20 +225,20 @@ theorem hfootE_of_hfoot_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood hwin hwin' hroom hradii i hi
   exact Eventually.of_forall fun k p' q hq hcross =>
     hfoot (ind k) (c k) (hc k) (i k) (σ k) (y k) (hi k) (hsel k) p' q hq hcross
 
-theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hfootE_of_terminalBCD {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
     (hBCDE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -280,7 +282,7 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
               metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ Lb) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -315,7 +317,7 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood hwin hwin' hroom hradii i hi
   have hB := hBCDE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L
@@ -326,16 +328,16 @@ theorem hfootE_of_terminalBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
-  exact (Kh k).footprintData_of_terminalBCD_P6PF (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+  exact (Kh k).footprintData_of_terminalBCD (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
-theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hBCDE_of_localBCD {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
     (hlocBCD :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -377,7 +379,7 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -414,7 +416,7 @@ theorem hBCDE_of_localBCD_P6PF {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),

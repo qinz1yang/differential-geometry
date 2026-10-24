@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

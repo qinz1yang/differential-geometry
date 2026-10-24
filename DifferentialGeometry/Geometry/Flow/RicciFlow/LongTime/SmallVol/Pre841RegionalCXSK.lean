@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalSeedWindowCXSK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841SeedWindowCXCW
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,9 +16,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedThreeStage.{u}}
+theorem exists_pre841Data_regional_of_localKappa_seedWindow {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hloc : LocalKappaSupply_P6B F δ α nr)
+    (hacc : LargerBallAccuracySupply δ α) (hloc : LocalKappaSupply F δ α nr)
     {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallSeed : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -39,7 +40,7 @@ theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedTh
           H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history (ind n)).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history (ind n)).toHistory))
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)
@@ -82,7 +83,7 @@ theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedTh
           ENNReal.ofReal (A * r n))
     (hanti : AntitoneOn nr (Ici 0))
     (hseedWin : ∀ᶠ n in atTop, nr ((t n : ℝ) - r n ^ 2 / 2) ≤ r n) :
-    ∃ d : Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR,
+    ∃ d : Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR,
     ∀ᶠ n in atTop,
       ∀ (j : Fin (F.tower.history (ind n)).eventCount)
         (c : ((F.tower.history (ind n)).stage j.castSucc).Carrier)
@@ -109,14 +110,14 @@ theorem exists_pre841Data_regional_of_localKappa_seedWindow_CXSK {P : OrientedTh
               ((F.tower.history (ind n)).toHistory.activeStage_mono hav)
               ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) cc +
               ENNReal.ofReal ρU ≤ ENNReal.ofReal (A * r n)) →
-      RegionalKappa_C11Q3 (F.tower.history (ind n)) j U a v (r n / 200) d.kappa := by
-  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late_P6B
-    (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
+      RegionalKappa (F.tower.history (ind n)) j U a v (r n / 200) d.kappa := by
+  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
+    (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hκ : 0 < min κ₁ κ' := lt_min hκ₁ hκ'
-  have hW := localKappaWindow_zero_of_window_and_small_seedScale_C11V5 hW₁ hsmallSeed
-  refine ⟨pre841Data_of_window_seedWindow_CXCW hκ hW ind N t p r hlate htime hsmall hvol
+  have hW := localKappaWindow_zero_of_window_and_small_seedScale hW₁ hsmallSeed
+  refine ⟨pre841Data_of_window_seedWindow hκ hW ind N t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hseedWin, ?_⟩
-  exact regionalKappa_of_seedWindow_center_CXSK hκ.le hW ind t p r hlate htime hsmall hvol
+  exact regionalKappa_of_seedWindow_center hκ.le hW ind t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace hanti hseedWin
 
 end DifferentialGeometry.RicciFlow.LongTime

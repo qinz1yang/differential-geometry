@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem comp_jet_bound_O52 {g : F → G} {t : Set F} (ht : IsOpen t) (hg : ContDiffOn ℝ ∞ g t)
+theorem comp_jet_bound {g : F → G} {t : Set F} (ht : IsOpen t) (hg : ContDiffOn ℝ ∞ g t)
     {K : Set F} (hK : IsCompact K) (hKt : K ⊆ t) (n : ℕ) (B : ℝ) :
     ∃ C : ℝ, ∀ (f : E → F) (V : Set E), IsOpen V → ContDiffOn ℝ ∞ f V → MapsTo f V K →
       (∀ i : ℕ, 1 ≤ i → i ≤ n → ∀ y ∈ V, ‖iteratedFDeriv ℝ i f y‖ ≤ B) →
@@ -42,7 +42,7 @@ theorem comp_jet_bound_O52 {g : F → G} {t : Set F} (ht : IsOpen t) (hg : ContD
     hV.uniqueDiffOn (fun z hz => hKt (hfK hz)) hy hCm hD
   rwa [iteratedFDerivWithin_of_isOpen n hV hy] at h
 
-theorem bootstrap_jet_bound_O52 {P W : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+theorem bootstrap_jet_bound {P W : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     {Φ : P × W → (E →L[ℝ] W)} {t : Set (P × W)} (ht : IsOpen t) (hΦ : ContDiffOn ℝ ∞ Φ t)
     {K : Set (P × W)} (hK : IsCompact K) (hKt : K ⊆ t) (B : ℝ) (n : ℕ) :
@@ -63,7 +63,7 @@ theorem bootstrap_jet_bound_O52 {P W : Type*} [NormedAddCommGroup P] [NormedSpac
       exact (hC1 _ (hKV y hy)).trans (le_max_right _ _)
   | succ n ih =>
     obtain ⟨Cn, hCn⟩ := ih
-    obtain ⟨Cc, hCc⟩ := comp_jet_bound_O52 (E := E) ht hΦ hK hKt (n + 1) (B + Cn)
+    obtain ⟨Cc, hCc⟩ := comp_jet_bound (E := E) ht hΦ hK hKt (n + 1) (B + Cn)
     refine ⟨max Cn Cc, ?_⟩
     intro γ w V hV hγ hw hKV hODE hγB i hi y hy
     have hlow := hCn γ w V hV hγ hw hKV hODE (fun i hi => hγB i (by omega))

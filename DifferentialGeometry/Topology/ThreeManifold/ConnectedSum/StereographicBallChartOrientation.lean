@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 open DifferentialGeometry.Topology.Manifold
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)

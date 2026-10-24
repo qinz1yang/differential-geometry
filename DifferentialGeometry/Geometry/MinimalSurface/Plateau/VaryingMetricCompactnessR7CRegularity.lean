@@ -42,7 +42,7 @@ variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem norm_fderiv_center_le_of_laplacian_bound_R7C
+theorem norm_fderiv_center_le_of_laplacian_bound
     [MeasurableSpace V] [BorelSpace V]
     {f : V → F} {c : V} {R t M D B : ℝ} (hR : 0 < R) (ht : 0 < t)
     (hf : ContDiffOn ℝ 2 f (Metric.ball c R))
@@ -130,7 +130,7 @@ private theorem ballCutoffFDeriv2Bound_quarter_R7C {R : ℝ} (hR : 0 < R) :
   field_simp
   ring
 
-theorem exists_norm_fderiv_center_le_R7C :
+theorem exists_norm_fderiv_center_le :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ (f : V → F) (c : V) (R θ M D B : ℝ), 0 < R → 0 < θ → θ ≤ 1 →
       ContDiffOn ℝ 2 f (Metric.ball c R) →
       (∀ x ∈ Metric.ball c R, ‖f x‖ ≤ M) →
@@ -154,7 +154,7 @@ theorem exists_norm_fderiv_center_le_R7C :
   have hD0 : 0 ≤ D := (norm_nonneg (fderiv ℝ f c)).trans (hD c hc)
   have hB0 : 0 ≤ B := (norm_nonneg (Laplacian.laplacian f c)).trans (hB c hc)
   have hθR : 0 < θ * R := mul_pos hθ hR
-  have hest := norm_fderiv_center_le_of_laplacian_bound_R7C hR (sq_pos_of_pos hθR) hf hM hD hB
+  have hest := norm_fderiv_center_le_of_laplacian_bound hR (sq_pos_of_pos hθR) hf hM hD hB
   rw [Real.sqrt_sq hθR.le, ballCutoffFDerivBound_quarter_R7C hR,
     ballCutoffFDeriv2Bound_quarter_R7C hR] at hest
   have e1 : (θ * R)⁻¹ * h * M = h * (M / (θ * R)) := by
@@ -210,13 +210,13 @@ theorem exists_norm_fderiv_center_le_R7C :
   refine hest.trans ?_
   linarith only [hK1, hK2, hK3]
 
-theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
+theorem exists_norm_fderiv_le_of_linear_laplacian_bound :
     ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ (w : V → F) (c : V) (R M a b : ℝ), 0 < R → 0 ≤ a → 0 ≤ b →
       ContDiffOn ℝ 2 w (Metric.ball c R) →
       (∀ x ∈ Metric.ball c R, ‖w x‖ ≤ M) →
       (∀ x ∈ Metric.ball c R, ‖Laplacian.laplacian w x‖ ≤ a * ‖fderiv ℝ w x‖ + b) →
       ‖fderiv ℝ w c‖ ≤ K₀ * ((1 + R * a) * M / R + R * b) := by
-  obtain ⟨K, hK1, hA⟩ := exists_norm_fderiv_center_le_R7C (V := V) (F := F)
+  obtain ⟨K, hK1, hA⟩ := exists_norm_fderiv_center_le (V := V) (F := F)
   refine ⟨32 * K ^ 2, by positivity, ?_⟩
   intro w c R M a b hR ha hb hw hM hΔ
   set R' := R / 2 with hR'def
@@ -353,7 +353,7 @@ theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
   linarith only [hΦbound, key]
 
 omit [FiniteDimensional ℝ V] [CompleteSpace F] in
-theorem norm_iteratedFDeriv_comp_firstJet_le_R7C
+theorem norm_iteratedFDeriv_comp_firstJet_le
     {f : V → F} {N : F × (V →L[ℝ] F) → F} {s : Set V} {t : Set (F × (V →L[ℝ] F))}
     (hs : IsOpen s) (ht : IsOpen t) (hf : ContDiffOn ℝ ∞ f s) (hN : ContDiffOn ℝ ∞ N t)
     (hst : ∀ y ∈ s, (f y, fderiv ℝ f y) ∈ t) {x : V} (hx : x ∈ s) {n : ℕ} {C D : ℝ}
@@ -383,7 +383,7 @@ theorem norm_iteratedFDeriv_comp_firstJet_le_R7C
   rw [iteratedFDerivWithin_of_isOpen n hs hx] at hcomp
   exact hcomp
 
-theorem small_oscillation_regularity_R7C :
+theorem small_oscillation_regularity :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (δ β : ℝ) (K : ℕ → ℝ → ℝ) (k : ℕ) (R : ℝ), 0 < R → 0 ≤ β →
       β * δ ≤ ε → ∃ C : ℝ, ∀ (f : V → F) (N : F × (V →L[ℝ] F) → F) (U : Set F) (c : V)
         (y₀ : F), IsOpen U → ContDiffOn ℝ ∞ N (U ×ˢ univ) →
@@ -440,7 +440,7 @@ theorem small_oscillation_regularity_R7C :
     have hR2 : 0 < R / 2 := half_pos hR
     obtain ⟨C₁, hC₁⟩ := ih R hR
     obtain ⟨C₂, hC₂⟩ := ih (R / 2) hR2
-    obtain ⟨K₀, _, hAbs⟩ := exists_norm_fderiv_le_of_linear_laplacian_bound_R7C (V := V)
+    obtain ⟨K₀, _, hAbs⟩ := exists_norm_fderiv_le_of_linear_laplacian_bound (V := V)
       (F := ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => V) F)
     set Λ : ℝ := 1 + |C₂| with hΛdef
     set Cn : ℝ := ∑ i ∈ Finset.range (k + 2), |K i (Λ + 1)| with hCndef
@@ -507,7 +507,7 @@ theorem small_oscillation_regularity_R7C :
         rw [zero_add, norm_iteratedFDeriv_one] at h1
         rw [mem_ball_zero_iff]
         linarith only [h1]
-      have hcomp := norm_iteratedFDeriv_comp_firstJet_le_R7C (n := k + 1) (C := Cn) (D := Dv)
+      have hcomp := norm_iteratedFDeriv_comp_firstJet_le (n := k + 1) (C := Cn) (D := Dv)
         Metric.isOpen_ball (hU.prod Metric.isOpen_ball) (hf.mono hball)
         (hN.mono (prod_mono subset_rfl (subset_univ _))) hst hx
         (fun i hi => by
@@ -555,7 +555,7 @@ theorem small_oscillation_regularity_R7C :
     rw [hnorm]
     exact hfinal
 
-theorem uniform_jet_bound_of_small_oscillation_R7C {ι : Type*} :
+theorem uniform_jet_bound_of_small_oscillation {ι : Type*} :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (S : Set V) (δ β R : ℝ) (K : ℕ → ℝ → ℝ), 0 < R → 0 ≤ β → β * δ ≤ ε →
       ∀ (f : ι → V → F) (N : ι → F × (V →L[ℝ] F) → F) (U : ι → Set F) (y₀ : ι → V → F),
       (∀ i, IsOpen (U i)) → (∀ i, ContDiffOn ℝ ∞ (N i) (U i ×ˢ univ)) →
@@ -567,7 +567,7 @@ theorem uniform_jet_bound_of_small_oscillation_R7C {ι : Type*} :
         (∀ z ∈ Metric.ball x R, ‖f i z - y₀ i x‖ ≤ δ) ∧
         ∀ z ∈ Metric.ball x R, Laplacian.laplacian (f i) z = N i (f i z, fderiv ℝ (f i) z)) →
       ∀ k : ℕ, ∃ C : ℝ, ∀ i, ∀ x ∈ S, ‖iteratedFDeriv ℝ (k + 1) (f i) x‖ ≤ C := by
-  obtain ⟨ε, hε, hreg⟩ := small_oscillation_regularity_R7C (V := V) (F := F)
+  obtain ⟨ε, hε, hreg⟩ := small_oscillation_regularity (V := V) (F := F)
   refine ⟨ε, hε, ?_⟩
   intro S δ β R K hR hβ hβδ f N U y₀ hU hN hNK hNq hsol k
   obtain ⟨C, hC⟩ := hreg δ β K k R hR hβ hβδ

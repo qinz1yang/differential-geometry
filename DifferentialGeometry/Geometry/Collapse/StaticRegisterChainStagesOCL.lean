@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,40 +23,40 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-def slimBsOpens_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    TopologicalSpace.Opens ↥(S.chain.toChain.finalBase_BAS 2) :=
-  ⟨Subtype.val ⁻¹' gaf07SlimRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets,
-    (isOpen_gaf07SlimRatio_ZSP35 _).preimage continuous_subtype_val⟩
+def slimBsOpens (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    TopologicalSpace.Opens ↥(S.chain.toChain.finalBase 2) :=
+  ⟨Subtype.val ⁻¹' gaf07SlimRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets,
+    (isOpen_gaf07SlimRatio _).preimage continuous_subtype_val⟩
 
-def circleBsOpens_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    TopologicalSpace.Opens ↥(S.chain.toChain.finalBase_BAS 0) :=
-  ⟨Subtype.val ⁻¹' gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets,
-    (isOpen_gaf07CircleRatio_GAFC _).preimage continuous_subtype_val⟩
+def circleBsOpens (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    TopologicalSpace.Opens ↥(S.chain.toChain.finalBase 0) :=
+  ⟨Subtype.val ⁻¹' gaf07CircleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets,
+    (isOpen_gaf07CircleRatio _).preimage continuous_subtype_val⟩
 
-def slimι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    S.slimBsOpens_OCL → S.blockSpace_R74 :=
-  fun b => ((b : ↥(S.chain.toChain.finalBase_BAS 2)) : S.blockSpace_R74)
+def slimι (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    S.slimBsOpens → S.blockSpace :=
+  fun b => ((b : ↥(S.chain.toChain.finalBase 2)) : S.blockSpace)
 
-def circleι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    S.circleBsOpens_OCL → S.blockSpace_R74 :=
-  fun b => ((b : ↥(S.chain.toChain.finalBase_BAS 0)) : S.blockSpace_R74)
+def circleι (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    S.circleBsOpens → S.blockSpace :=
+  fun b => ((b : ↥(S.chain.toChain.finalBase 0)) : S.blockSpace)
 
-theorem slimι_isEmbedding_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    Topology.IsEmbedding S.slimι_OCL :=
+theorem slimι_isEmbedding (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    Topology.IsEmbedding S.slimι :=
   Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
 
-theorem circleι_isEmbedding_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    Topology.IsEmbedding S.circleι_OCL :=
+theorem circleι_isEmbedding (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    Topology.IsEmbedding S.circleι :=
   Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
 
-theorem range_slimι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    range S.slimι_OCL = S.chain.slimBs_ZSP35 := by
+theorem range_slimι (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    range S.slimι = S.chain.slimBs := by
   ext w
   constructor
   · rintro ⟨b, rfl⟩
@@ -64,10 +64,10 @@ theorem range_slimι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
   · rintro ⟨hW, hR⟩
     exact ⟨⟨⟨w, hW⟩, hR⟩, rfl⟩
 
-theorem range_circleι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    range S.circleι_OCL =
-      gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets ∩
-      S.chain.toChain.finalBase_BAS 0 := by
+theorem range_circleι (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    range S.circleι =
+      gaf07CircleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets ∩
+      S.chain.toChain.finalBase 0 := by
   ext w
   constructor
   · rintro ⟨b, rfl⟩
@@ -75,61 +75,61 @@ theorem range_circleι_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
   · rintro ⟨hR, hW⟩
     exact ⟨⟨⟨w, hW⟩, hR⟩, rfl⟩
 
-def slimStage_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (A : SmoothStageBases74 S) :
+def slimStage (S : ClosedChainEZRowsSource K R M δ εr Λz) (A : SmoothStageBases74 S) :
     SlimStage74 W :=
-  { (S.slimStageProj_OCL A).restrictStage_OCL S.slimBsOpens_OCL with
-    C₃ := S.slimι_OCL ⁻¹' S.chain.slimC3_ZSP35
-    slabImage := S.slimι_OCL ⁻¹' S.chain.toChain.slimSlabImage_ZSP35
-    facePoints := S.slimι_OCL ⁻¹' S.chain.slimFacePoints_ZSP35 }
+  { (S.slimStageProj A).restrictStage S.slimBsOpens with
+    C₃ := S.slimι ⁻¹' S.chain.slimC3
+    slabImage := S.slimι ⁻¹' S.chain.toChain.slimSlabImage
+    facePoints := S.slimι ⁻¹' S.chain.slimFacePoints }
 
-def circleStage_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (A : SmoothStageBases74 S) :
+def circleStage (S : ClosedChainEZRowsSource K R M δ εr Λz) (A : SmoothStageBases74 S) :
     StageProj74 W 2 :=
-  (S.circleStage74 A).restrictStage_OCL S.circleBsOpens_OCL
+  (S.circleStage74 A).restrictStage S.circleBsOpens
 
-theorem slimStage_ident_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+theorem slimStage_ident (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (A : SmoothStageBases74 S) :
-    StageIdent_LND74 M.ψ.toEquiv (S.slimStage_OCL A).toStageProj74 S.chain.slimMap_ZSP35
-      S.slimι_OCL := by
-  refine stageIdent_restrict_OCL (S.slimStageProj_ident_OCL A) S.slimBsOpens_OCL ?_
+    StageIdent M.ψ.toEquiv (S.slimStage A).toStageProj74 S.chain.slimMap
+      S.slimι := by
+  refine stageIdent_restrict (S.slimStageProj_ident A) S.slimBsOpens ?_
   rintro p ⟨b, hb, hbp⟩
-  have hp : S.chain.slimMap_ZSP35 p ∈ S.chain.slimBs_ZSP35 := by
+  have hp : S.chain.slimMap p ∈ S.chain.slimBs := by
     rw [← hbp]
     exact ⟨b.2, hb⟩
-  obtain ⟨i, hY, -⟩ := S.chain.slim_chart_local_ZSP35 hp
+  obtain ⟨i, hY, -⟩ := S.chain.slim_chart_local hp
   exact ⟨i, hY⟩
 
-theorem edgeStage_ident_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+theorem edgeStage_ident (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (A : SmoothStageBases74 S) :
-    StageIdentU_LND74 M.ψ.toEquiv (S.edgeStage74 A).toStageProj74
-      (S.chain.toGaf02ChainE.cutQ_R74 1)
-      (fun b : ↥(S.chain.toChain.finalBase_BAS 1) => (b : S.blockSpace_R74))
-      (gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 1) where
+    StageIdentU M.ψ.toEquiv (S.edgeStage74 A).toStageProj74
+      (S.chain.toGaf02ChainE.cutQ 1)
+      (fun b : ↥(S.chain.toChain.finalBase 1) => (b : S.blockSpace))
+      (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 1) where
   emb := Topology.IsEmbedding.subtypeVal
   proj_eq := fun _ => rfl
   parent_eq := rfl
 
-theorem circleStage74_identU_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+theorem circleStage74_identU (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (A : SmoothStageBases74 S) :
-    StageIdentU_LND74 M.ψ.toEquiv (S.circleStage74 A) (S.chain.toGaf02ChainE.cutQ_R74 0)
-      (fun b : ↥(S.chain.toChain.finalBase_BAS 0) => (b : S.blockSpace_R74))
-      (gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 0) where
+    StageIdentU M.ψ.toEquiv (S.circleStage74 A) (S.chain.toGaf02ChainE.cutQ 0)
+      (fun b : ↥(S.chain.toChain.finalBase 0) => (b : S.blockSpace))
+      (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 0) where
   emb := Topology.IsEmbedding.subtypeVal
   proj_eq := fun _ => rfl
   parent_eq := rfl
 
-theorem circleStage_ident_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+theorem circleStage_ident (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (A : SmoothStageBases74 S) (B : ClosedBases74 S)
-    (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
-    StageIdent_LND74 M.ψ.toEquiv (S.circleStage_OCL A) (S.chain.toGaf02ChainE.cutQ_R74 0)
-      S.circleι_OCL := by
-  refine stageIdent_restrict_OCL (S.circleStage74_identU_OCL A) S.circleBsOpens_OCL ?_
+    StageIdent M.ψ.toEquiv (S.circleStage A) (S.chain.toGaf02ChainE.cutQ 0)
+      S.circleι := by
+  refine stageIdent_restrict (S.circleStage74_identU A) S.circleBsOpens ?_
   rintro p ⟨b, hb, hbp⟩
-  refine (S.goodCut_circleSource_OCL B hT hεr).2 ?_
-  change S.chain.toGaf02ChainE.cutQ_R74 0 p ∈ (S.goodCut_OCL B hT hεr).circleBaseOpen
-  rw [(S.goodCut_bases_OCL B hT hεr).2.2, ← hbp]
+  refine (S.goodCut_circleSource B hT hεr).2 ?_
+  change S.chain.toGaf02ChainE.cutQ 0 p ∈ (S.goodCut B hT hεr).circleBaseOpen
+  rw [(S.goodCut_bases B hT hεr).2.2, ← hbp]
   exact ⟨hb, b.2⟩
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

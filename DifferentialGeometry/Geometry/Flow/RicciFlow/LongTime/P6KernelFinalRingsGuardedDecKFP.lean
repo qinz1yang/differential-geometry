@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelFinalGuardedKFP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelFinalRingsP6JK2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -23,11 +24,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
-def FinalRingsDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
+def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} : Prop :=
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -411,15 +412,15 @@ def FinalRingsDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ�
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
+theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (_hεcone : ε ≤ coneAccuracy) {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
-    (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁) (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁) (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2' : 0 ≤ C2') :
-    FinalRingsDecBodyT_KFP.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
+    RingsDecBodyT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
   intro Ctime phi hphi K t htl htK G hG Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
@@ -427,8 +428,8 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
   intro σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace
     L hL Cg _hCg hgood hwin hdistC _κ _Aκ hκ _r _ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hanchor0
     hbcadC hclock hsmall hhalf ha₀ hRa hRQ hsel
-  have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  have hparams := exists_params_P6D Q
+  have hRt := tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
+  have hparams := exists_params Q
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := hparams
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
@@ -436,7 +437,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     fun n => ⟨hacc n, hDn n, by rw [hD n]; exact hrad n, hord n, le_rfl⟩
   have hscale : ∀ (n : ℕ) (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hi b,
       ((n : ℝ) + 1) * qcan n ≤
-        (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+        (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     fun n i hi b => by
       rw [hqc n]
@@ -466,7 +467,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
       linarith only [h, h0]
-  have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
+  have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
       (hi : T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ)
@@ -476,11 +477,11 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
       (b : (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).RetainedBoundaryIndex)
       (x : standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
-          (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+          (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).window x ∧
         ‖x.val‖ < D n + 1 ∧
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θcap n *
-          ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+          ((((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
     fun n => by
       rw [hD n, hθ n]
@@ -502,7 +503,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
   have hbirthA' : ∀ᶠ n in atTop,
       ∀ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hi b,
       1 ≤ a₀ n *
-        (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
+        (((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     hbirthA.mono fun n hn i hi b =>
       hn (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
@@ -511,17 +512,17 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => ((K n).toHistory.event i).incoming.derivativeBoundBefore_mono
         (le_min le_rfl (hpreF n i)) (hslabT' n i))
-  have hHI' := fun n => (K n).hHI_prefixAt_P6LT (Fin.last (K n).eventCount) (hHI n)
-  have hcan := fun n => (K n).prefixLateRecords_hcan_P6N (Fin.last (K n).eventCount) (recordsK n)
+  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
       T₀ n ≤ ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ →
       (pF n).delta (((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ) ≤
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
-  have htracedKappa := exists_tracedKappa_of_kseq_P6D2 hvolK
+  have htracedKappa := exists_tracedKappa_of_kseq hvolK
   obtain ⟨ρnc, hradii, hkappa⟩ := htracedKappa
-  have htracedPinch := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
+  have htracedPinch := exists_tracedPinching_of_late (y := y) haP hpinL
   obtain ⟨Phi, hPhi, hpinchK⟩ := htracedPinch
   have hRlt : ∀ n : ℕ, (n : ℝ) + 1 < R n := fun n => (hqR n).trans_eq (hRn n).symm
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le)
@@ -547,36 +548,36 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
-    (K n).activeStage_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (K n).activeStage ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
   let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hseedData :=
-    exists_seedSeq_hsmall_final_P6JA (K := K) (t := t) (htl := htl) (htK := htK) (Hs := Hs)
+    exists_seedSeq_hsmall (K := K) (t := t) (htl := htl) (htK := htK) (Hs := Hs)
       (fun _ => rfl) (ts := ts) (σ := σ) hσ' Tn aSeed haT hsT has pT seedTrace hclock hsmall hhalf
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ := hseedData
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
-  have hpinX := hpinX_of_initial_P6HP (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
+  have hpinX := hpinX_of_initial (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (fun n => (K n).prefixAt_time_last _)
     (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (fun n => (K n).final_initial ((htl n).trans (htK n)))
     htl htK (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) ha₀ hHI' Hs rfl
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n e he =>
-    ((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) e he).extendHorizon
+    ((K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n) e he).extendHorizon
       (t n) (((K n).prefixAt_time_last (Fin.last (K n).eventCount)).symm.le.trans (htl n).le)
       ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl).closedPrefix (t n) (htl n) (htK n))
       ((K n).final_initial ((htl n).trans (htK n)))
   have hcanX : ∀ n (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
       ((recordsX n e he).static b).hasCanonicalWindow := fun n e he b =>
-    (K n).prefixLateRecords_hcan_P6N (Fin.last (K n).eventCount) (recordsK n) (hcanK n) e he b
+    (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n) (hcanK n) e he b
   have hmX : ∀ n, 2 ≤ (p n).modelOrder := fun n => (Nat.le_add_left 2 n).trans (hord n)
   have hT₀E : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (ts n : ℝ) - B / R n :=
     fun B => (hT₀ B).mono fun n hn => by rw [hσ' n]; exact hn
-  have hDmE := hDm_ev_of_rad_A6K hrad
-  have hsepX := hsepX_of_scaleK_A6K hscaleK R hRpos (Eventually.of_forall hRQ)
+  have hDmE := hDm_ev_of_rad hrad
+  have hsepX := hsepX_of_scaleK hscaleK R hRpos (Eventually.of_forall hRQ)
     (fun n => (aSeed n : ℝ))
   have hfinX : ∀ᶠ n in atTop, riemannianEDistOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n))
@@ -599,7 +600,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
       riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n) ≠ ⊤ := hfinX.mono fun n hK => by
-    have hmet := (K n).stageMetric_final_P6M ((htl n).trans (htK n)) (htl n) (htK n)
+    have hmet := (K n).stageMetric ((htl n).trans (htK n)) (htl n) (htK n)
       ((Hs n).activeStage (ts n)) (ts n)
     have hpt := hseedC n (ts n) (σ n) (hσ' n) ((Hs n).activeStage_mono (haTE n))
       ((Hs n).activeStage_mono (le_refl (ts n))) ((K n).toHistory.activeStage_mono (has n))
@@ -608,9 +609,9 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     exact ne_of_eq_of_ne ((congrArg (fun g => riemannianEDistOf g
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
-      (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))) hK
-  have hctrlData := exists_hctrl_lateHI_final_noJ10_KFP
-    (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
+      (edist_congr_idx (K n).toHistory (hidx n) _ hpt (hysK n))) hK
+  have hctrlData := exists_hctrl_lateHI_no
+    (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
     hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys
@@ -618,13 +619,13 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     seedE haa hseedC hC2' hrX hsmallE hclockE a₀ (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E
     recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE hfinE
   obtain ⟨r₀, hr₀, hctrl⟩ := hctrlData
-  exact false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_finalSlab_lateHI_prefix_full_dec hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK (fun _ => rfl)
-    (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
+    (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ hκd
-    (hseed_of_tracedKappa_P6M hRpos ρnc hradii hkappa hr₀ (hctrl r₀ hr₀ le_rfl)) hκd ρnc hradii
+    (hseed_of_tracedKappa hRpos ρnc hradii hkappa hr₀ (hctrl r₀ hr₀ le_rfl)) hκd ρnc hradii
     hkappa hPhi
     hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl)

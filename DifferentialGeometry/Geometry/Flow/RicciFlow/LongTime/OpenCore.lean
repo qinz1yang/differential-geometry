@@ -16,7 +16,7 @@ universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-def pieceInteriorTopDiffeo_CX1 (C : CompactCarrier.{u}) :
+def pieceInteriorTopDiffeo (C : CompactCarrier.{u}) :
     Diffeomorph C.model C.model (C.pieceInterior ⊤) C.interior ∞ where
   toFun x := ⟨x.val, x.property.2⟩
   invFun x := ⟨x.val, trivial, x.property⟩
@@ -25,50 +25,50 @@ def pieceInteriorTopDiffeo_CX1 (C : CompactCarrier.{u}) :
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff C.interior _).mp contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff (C.pieceInterior ⊤) _).mp contMDiff_subtype_val
 
-def truncationInteriorDiffeo_CX1 (T : HyperbolicTruncation H) :
+def truncationInteriorDiffeo (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
     Diffeomorph (𝓡 3) (𝓡 3) (T.core.pieceInterior ⊤) H.Carrier ∞ := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
   exact ((Manifold.interiorAtlasDiffeomorph T.core.model ∞
-    (M := T.core.pieceInterior ⊤)).symm.trans (pieceInteriorTopDiffeo_CX1 T.core)).trans
-      (openCoreDiffeo_CX1 T)
+    (M := T.core.pieceInterior ⊤)).symm.trans (pieceInteriorTopDiffeo T.core)).trans
+      (openCoreDiffeo T)
 
-def truncationInteriorMetric_CX1 (T : HyperbolicTruncation H) :
+def truncationInteriorMetric (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
     SmoothRiemannianMetric (𝓡 3) (T.core.pieceInterior ⊤) := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
-  exact Diffeomorph.pullbackMetricCross H.metric (truncationInteriorDiffeo_CX1 T)
+  exact Diffeomorph.pullbackMetricCross H.metric (truncationInteriorDiffeo T)
 
-theorem truncationInteriorMetric_properties_CX1 (T : HyperbolicTruncation H) :
+theorem truncationInteriorMetric_properties (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
-    let g := truncationInteriorMetric_CX1 T
+    let g := truncationInteriorMetric T
     hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧ RiemannianMetricComplete g ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ =
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ < ⊤ := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
-  exact hyperbolicMetric_pullback_CX1 H (truncationInteriorDiffeo_CX1 T)
+  exact hyperbolicMetric_pullback H (truncationInteriorDiffeo T)
 
-def truncationInteriorGeometry_CX1 (T : HyperbolicTruncation H) :
+def truncationInteriorGeometry (T : HyperbolicTruncation H) :
     T.core.InteriorGeometry ⊤ := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
-  exact hyperbolicGeometricStructure (truncationInteriorMetric_CX1 T)
-    (truncationInteriorMetric_properties_CX1 T).1
-    (truncationInteriorMetric_properties_CX1 T).2.1
-    (truncationInteriorMetric_properties_CX1 T).2.2.2
+  exact hyperbolicGeometricStructure (truncationInteriorMetric T)
+    (truncationInteriorMetric_properties T).1
+    (truncationInteriorMetric_properties T).2.1
+    (truncationInteriorMetric_properties T).2.2.2
 
-theorem hyperbolicInteriorGeometry_of_truncation_CX1 (T : HyperbolicTruncation H) :
+theorem hyperbolicInteriorGeometry_of_truncation (T : HyperbolicTruncation H) :
     ∃ geometry : T.core.InteriorGeometry ⊤, isHyperbolicInteriorGeometry geometry :=
-  ⟨truncationInteriorGeometry_CX1 T, rfl⟩
+  ⟨truncationInteriorGeometry T, rfl⟩
 
-theorem hyperbolicAlternative_of_truncation_CX1 (T : HyperbolicTruncation H)
+theorem hyperbolicAlternative_of_truncation (T : HyperbolicTruncation H)
     {P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
     (D : DifferentialGeometry.Topology.TorusDecomposition P)
     (metric : ∀ i, SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -77,7 +77,7 @@ theorem hyperbolicAlternative_of_truncation_CX1 (T : HyperbolicTruncation H)
     (e : Diffeomorph D.carrier.model T.core.model
       (D.carrier.pieceInterior (D.components.piece i)) T.core.interior ∞) :
     Nonempty (HyperbolicOrThin D metric thin K w i) :=
-  hyperbolicAlternative_of_diffeomorph_CX1 H D metric thin K w i hnot
-    (e.trans (openCoreDiffeo_CX1 T))
+  hyperbolicAlternative_of_diffeomorph H D metric thin K w i hnot
+    (e.trans (openCoreDiffeo T))
 
 end DifferentialGeometry.RicciFlow.LongTime

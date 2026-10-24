@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E0 : Type*} [NormedAddCommGroup E0] [NormedSpace Real E0]

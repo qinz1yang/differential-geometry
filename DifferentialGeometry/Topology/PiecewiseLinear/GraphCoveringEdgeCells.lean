@@ -16,15 +16,15 @@ theorem exists_section34_graph_covering_edge_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (e : Section34EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
+    (e : EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
     (hDO : src (.splitDisk e) ⊆ O) :
     ∃ V A B : Set M, IsOpen V ∧ src (.splitDisk e) ⊆ V ∧ V ⊆ O ∩ U ∧
       (∀ w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint V (src (.vertexBall w))) ∧
@@ -54,19 +54,19 @@ theorem exists_section34_crossing_marked_edge_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (p : Section34VertexIndex 𝒦 𝒦' → M) (hpinj : Function.Injective p)
+    (p : VertexIndex 𝒦 𝒦' → M) (hpinj : Function.Injective p)
     (hp : ∀ w, p w ∈ src (.vertexBall w))
     (hpg : ∀ w, p w ∈ graphSkeletonSpace 𝒦)
     (hne : ∀ e, (ends e).1 ≠ (ends e).2)
-    (e : Section34EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
+    (e : EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
     (hDO : src (.splitDisk e) ⊆ O) :
     ∃ V A B : Set M, IsOpen V ∧ src (.splitDisk e) ⊆ V ∧ V ⊆ O ∩ U ∧
       (∀ w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint V (src (.vertexBall w))) ∧
@@ -122,19 +122,19 @@ theorem exists_section34_marked_graph_covering_edge_cells
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hU : IsOpen U) (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
       (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
       src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (p : Section34VertexIndex 𝒦 𝒦' → M) (hpinj : Function.Injective p)
+    (p : VertexIndex 𝒦 𝒦' → M) (hpinj : Function.Injective p)
     (hp : ∀ w, p w ∈ src (.vertexBall w))
     (hpg : ∀ w, p w ∈ graphSkeletonSpace 𝒦)
     (hne : ∀ e, (ends e).1 ≠ (ends e).2)
-    (e : Section34EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
+    (e : EdgeIndex 𝒦 𝒦') {O : Set M} (hO : IsOpen O)
     (hDO : src (.splitDisk e) ⊆ O) :
     ∃ V A B : Set M, IsOpen V ∧ src (.splitDisk e) ⊆ V ∧ V ⊆ O ∩ U ∧
       (∀ w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint V (src (.vertexBall w))) ∧

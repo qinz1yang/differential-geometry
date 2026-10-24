@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConstantsTable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessDecoupledP6P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,23 +19,23 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def epsW_CXOU2 : ℝ := (ObservedHistory.ancientWitness_decoupled_P6P.{u}).choose
+def epsW : ℝ := (ObservedHistory.ancientWitness_decoupled.{u}).choose
 
-theorem epsW_CXOU2_pos : 0 < epsW_CXOU2.{u} :=
-  (ObservedHistory.ancientWitness_decoupled_P6P.{u}).choose_spec.1
+theorem epsW_CXOU2_pos : 0 < epsW.{u} :=
+  (ObservedHistory.ancientWitness_decoupled.{u}).choose_spec.1
 
-theorem exists_blockSteps_byPointCollarAcc_CXOU2 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
+theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) (εcap : ℝ) (hεcap : 0 < εcap) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ εStrong_C12X.{u} ∧ C.epsilon ≤ εcap ∧
+    C.epsilon ≤ εStrong.{u} ∧ C.epsilon ≤ εcap ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (εReserve : ℝ), 0 < εReserve →
     ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
-      collarAdmitsAllOrders_C11E.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
-      ∀ j : ℕ, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j := by
+      collarAdmitsAllOrders.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
+      ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεcap', hεs, ⟨-, A, hA, hfix, hcol⟩, prepareClass,
-      analytic, -⟩ := exists_closedBirthConstants_strong_accuracy_CXCA.{u} Dstar 1 εcap hDstar
+      analytic, -⟩ := exists_closedBirthConstants_strong_accuracy.{u} Dstar 1 εcap hDstar
       one_pos hεcap
   refine ⟨Cdist, hCdist, C, hεs, hεcap', fun P g εReserve hεReserve => ?_⟩
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
@@ -92,49 +94,49 @@ theorem exists_blockSteps_byPointCollarAcc_CXOU2 (Dstar : ℝ) (hDstar : 0 < Dst
   have hprep : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist := by
     rw [hfixed, hrc]
     exact prepareClass
-  have hcollar : collarAdmitsAllOrders_C11E.{u} pBase.fixed.collarLength
+  have hcollar : collarAdmitsAllOrders.{u} pBase.fixed.collarLength
       pBase.fixed.collar_pos := by
     subst hfixed
-    exact collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB
-      ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits_C11PB hcol⟩
+    exact collarAdmitsAllOrders_of_fixed_ofCollarLength
+      ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits hcol⟩
   exact ⟨pBase, prepared, rfl, extension,
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩, hcollar,
-    blockSteps_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-theorem hpbase_accuracy_CXOU2 (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
+theorem hpbase_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :
-    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ εcap ∧
+    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ εcap ∧
       ∀ εReserve : ℝ, 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j := by
-  have hD : 0 < capWindowRadius_C11E + 1 := by
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j := by
+  have hD : 0 < capWindowRadius + 1 := by
     have hte := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold capWindowRadius
     positivity
   obtain ⟨Cdist, -, C, hεs, hεc, hmake⟩ :=
-    exists_blockSteps_byPointCollarAcc_CXOU2.{u} (capWindowRadius_C11E + 1) hD 1 one_pos εcap hεcap
+    exists_blockSteps_byPointCollarAcc.{u} (capWindowRadius + 1) hD 1 one_pos εcap hεcap
   exact ⟨Cdist, C, hεs, hεc, fun ε hε => hmake P g ε hε⟩
 
-theorem hpbase_epsW_CXOU2 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong_C12X.{u} ∧
-      Γ.epsilon ≤ epsW_CXOU2.{u} ∧
+theorem hpbase_epsW (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧
+      Γ.epsilon ≤ epsW.{u} ∧
       ∀ εReserve : ℝ, 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j :=
-  hpbase_accuracy_CXOU2 P g epsW_CXOU2.{u} epsW_CXOU2_pos.{u}
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j :=
+  hpbase_accuracy P g epsW.{u} epsW_CXOU2_pos.{u}
 
-theorem joint_gates_of_closedBirth_CXOU2 {Γ : ClosedBirthConstants}
-    (hs : Γ.epsilon ≤ εStrong_C12X.{u}) (hW : Γ.epsilon ≤ epsW_CXOU2.{u}) :
-    0 < Γ.epsilon ∧ Γ.epsilon < 1 / 11 ∧ Γ.epsilon ≤ epsW_CXOU2.{u} ∧
+theorem joint_gates_of_closedBirth {Γ : ClosedBirthConstants}
+    (hs : Γ.epsilon ≤ εStrong.{u}) (hW : Γ.epsilon ≤ epsW.{u}) :
+    0 < Γ.epsilon ∧ Γ.epsilon < 1 / 11 ∧ Γ.epsilon ≤ epsW.{u} ∧
       Γ.epsilon ≤ crossingWindowNeckAccuracy.{u} ∧ Γ.epsilon ≤ crossingNeckAccuracy.{u} ∧
       Γ.epsilon ≤ coneAccuracy := by
-  obtain ⟨h11, hw, hn, hc⟩ := p6_accuracy_hyps_of_strong_C12X.{u} hs
+  obtain ⟨h11, hw, hn, hc⟩ := p6_accuracy_hyps_of_strong.{u} hs
   exact ⟨Γ.epsilon_pos, h11, hW, hw, hn, hc⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

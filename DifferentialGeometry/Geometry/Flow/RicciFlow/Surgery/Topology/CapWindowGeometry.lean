@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry

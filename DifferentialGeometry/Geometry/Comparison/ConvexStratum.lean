@@ -177,7 +177,7 @@ theorem IsTotallyConvex.minJoin
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C)
     {p q : M} (hp : p ∈ C) (hq : q ∈ C) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    minJoin (I := I) g hEnorm p q t ∈ C := by
+    Riemannian.minJoin (I := I) g hEnorm p q t ∈ C := by
   have h0 : intrinsicGeodesic (I := I) g hEnorm p (minimizingVec (I := I) g hEnorm p q) 0 = p :=
     intrinsicGeodesic_zero (I := I) g hEnorm p _
   have h1 : intrinsicGeodesic (I := I) g hEnorm p (minimizingVec (I := I) g hEnorm p q) 1 = q := by

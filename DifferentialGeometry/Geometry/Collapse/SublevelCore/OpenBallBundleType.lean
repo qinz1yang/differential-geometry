@@ -116,7 +116,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
       (div_pos (by linarith only [hT₀pos, hT₁]) hc)
   rw [← hDdisc] at hΨbs
   have hDU : {x | ζ x ≤ 1} ⊆ U := fun x hx =>
-    hbuffer (Metric.closedBall_subset_closedBall (by norm_num : (2 : ℝ) ≤ 10)
+    hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num : (2 : ℝ) ≤ 10)
       (Metric.ball_subset_closedBall (hD2 hx)))
   filter_upwards [hM, hη] with i hi hηi ρ hρ
   obtain ⟨heη, hclη, hlipη, Wi, hWi, hCWi, hηWi, hgradη⟩ := hηi

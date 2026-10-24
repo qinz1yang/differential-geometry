@@ -16,7 +16,7 @@ open Classical in
 theorem IsOrientable.derivedNeighborhood {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
     (h : IsOrientable (n + 1) K) :
-    IsOrientable (n + 1) (derivedNeighborhood K L) := by
+    IsOrientable (n + 1) (PiecewiseLinear.derivedNeighborhood K L) := by
   have hK'' := hK.secondDerived
   have hN := hK.derivedNeighborhood L
   exact IsOrientable.of_le (secondDerived K)

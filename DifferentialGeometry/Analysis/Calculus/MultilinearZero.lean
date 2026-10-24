@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Multilinear
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 noncomputable section
 

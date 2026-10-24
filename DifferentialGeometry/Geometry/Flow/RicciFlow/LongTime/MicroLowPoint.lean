@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
 import DifferentialGeometry.Geometry.Comparison.KL83Core_CX7
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Spatial
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem mem_riemannianBallOf_self_S33 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem mem_riemannianBallOf_self {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {r : ℝ} (hr : 0 < r) :
     p ∈ riemannianBallOf g p r := by
@@ -27,7 +28,7 @@ theorem mem_riemannianBallOf_self_S33 {M : Type*} [TopologicalSpace M] [ChartedS
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hr
 
-theorem micro_low_scalar_point_S33 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (w : ℝ) (hw : 0 < w) :
     ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -37,10 +38,10 @@ theorem micro_low_scalar_point_S33 (Hp : DifferentialGeometry.RicciFlow.LongTime
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
-  obtain ⟨c, hc, hBG⟩ := seed_scale_down_S21.{u}
-  obtain ⟨θ, hθ, hAE⟩ := almost_euclidean_subball_CX7.{u} (c * w) (by positivity) (1 / 4)
+  obtain ⟨c, hc, hBG⟩ := seed_scale_down.{u}
+  obtain ⟨θ, hθ, hAE⟩ := almost_euclidean_subball.{u} (c * w) (by positivity) (1 / 4)
     (by norm_num)
-  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean_O10.{u} Hp.C1 Hp.C2
+  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean.{u} Hp.C1 Hp.C2
   refine ⟨max 1 (64 * A / θ ^ 2), le_max_left _ _, ?_⟩
   intro s p ρ hρ hrad _hneg hsec hvol
   have hρ8 : 0 < ρ / 8 := by positivity
@@ -49,17 +50,17 @@ theorem micro_low_scalar_point_S33 (Hp : DifferentialGeometry.RicciFlow.LongTime
   obtain ⟨y, hsub, hEuc⟩ := hAE s.stage.Carrier s.metric p (ρ / 8) hρ8 hsec8 hvol8
   have hr0 : 0 < θ * (ρ / 8) := by positivity
   have hyy : y ∈ riemannianBallOf s.metric y (θ * (ρ / 8)) :=
-    mem_riemannianBallOf_self_S33 s.metric y hr0
+    mem_riemannianBallOf_self s.metric y hr0
   refine ⟨y, hsub hyy, ?_⟩
   have hcan : ∀ x : s.stage.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ <
       metricScalarAt s.metric x →
       ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon :=
-    fun x hx => slice_canonical_above_neck_S22 Hp s x hx
+    fun x hx => slice_canonical_above_neck Hp s x hx
   have hcomplete : RiemannianMetricComplete (I := ThreeModel) s.metric :=
     RiemannianMetricComplete.of_compact _
   have hy34 : y ∈ riemannianBallOf s.metric y (3 * (θ * (ρ / 8)) / 4) :=
-    mem_riemannianBallOf_self_S33 s.metric y (by positivity)
+    mem_riemannianBallOf_self s.metric y (by positivity)
   have h := hS s.metric hcomplete Hp.epsilon_small _ hcan (ε := 1 / 4) (by norm_num) y hr0 hEuc
     y hy34
   refine h.trans (max_le ?_ ?_)
@@ -74,7 +75,7 @@ theorem micro_low_scalar_point_S33 (Hp : DifferentialGeometry.RicciFlow.LongTime
     rw [e]
     exact div_le_div_of_nonneg_right (le_max_right _ _) (by positivity)
 
-theorem micro_low_scalar_point_T_S33 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_low_scalar_point_T (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (w : ℝ) (hw : 0 < w) :
     ∃ (D T : ℝ), 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -85,7 +86,7 @@ theorem micro_low_scalar_point_T_S33 (Hp : DifferentialGeometry.RicciFlow.LongTi
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
-  obtain ⟨D, hD, h⟩ := micro_low_scalar_point_S33 Hp w hw
+  obtain ⟨D, hD, h⟩ := micro_low_scalar_point Hp w hw
   exact ⟨D, 0, hD, fun s _ => h s⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

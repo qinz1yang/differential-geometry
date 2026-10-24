@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem exists_unit_geodesic_eq_BCG7 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+theorem exists_unit_geodesic_eq (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (x z : M) (hxz : x ≠ z) :
     ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
   obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x z (by
@@ -44,7 +44,7 @@ theorem exists_unit_geodesic_eq_BCG7 (g : SmoothRiemannianMetric I M) (hEnorm : 
       mul_inv_cancel₀ hdpos.ne', one_smul]
     exact hv
 
-theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
+theorem differential_normalized (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {m : ℕ} {Y : Type*} [MetricSpace Y] {p : M} {a : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) β)
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1))
@@ -70,20 +70,20 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
     ∃ θ' < θ, ∀ u : TangentSpace I x,
       |mvfderiv I U x u - A (mvfderiv I φc x u) 0| ≤ θ' * Real.sqrt (g.inner x u u) := by
   have hβpos := ψ.error_pos
-  obtain ⟨y, hy, hxy, hAy, hΔ⟩ := exists_axis_witness_raw_BCG7 ψ hβ A hA
+  obtain ⟨y, hy, hxy, hAy, hΔ⟩ := exists_axis_witness_raw ψ hβ A hA
     (by linarith only [hL]) hLr U hraw x
     (mem_ball.mp hx)
   have hℓ := abs_le.mp hxy
   have hℓ1 : 1 ≤ dist x y := by linarith only [hℓ.1, hL, hβ]
   have hℓpos : 0 < dist x y := lt_of_lt_of_le zero_lt_one hℓ1
   have hxy' : x ≠ y := fun h => by rw [h, dist_self] at hℓpos; exact lt_irrefl 0 hℓpos
-  obtain ⟨w, hw, hgeo⟩ := exists_unit_geodesic_eq_BCG7 g hEnorm x y hxy'
+  obtain ⟨w, hw, hgeo⟩ := exists_unit_geodesic_eq g hEnorm x y hxy'
   have hrxx : x ∈ ball p rx := mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hx) hrx)
   have hyfar : y ∈ ball p rfar := mem_ball.mpr (by linarith only [hy, hfar, hβ])
   have hsepxy : sep < dist x y := by linarith only [hsep, hℓ.1, hβ]
   have ht := htest x hrxx y hyfar hsepxy w hw hgeo
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 A hA
-  have hrow := abs_row_sub_div_le_BCG7 A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
+  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have hrow := abs_row_sub_div_le A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
     (dist x y)
   have htay' := htay x hx w hw (dist x y) hℓpos (by linarith only [hℓ.2, hβ])
   rw [hgeo] at htay'
@@ -93,7 +93,7 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
   have hΔa : A ((ψ.toFun y).fst - (ψ.toFun x).fst) 0 =
       A (ψ.toFun y).fst 0 - A (ψ.toFun x).fst 0 := by
     simp only [map_sub, PiLp.sub_apply]
-  obtain ⟨θ', hθ', hle⟩ := bcg02_differential_of_witness_BCG7 g x (mvfderiv I U x) h
+  obtain ⟨θ', hθ', hle⟩ := differential_of_witness g x (mvfderiv I U x) h
     (δ₀ := δN + γ) (δ₁ := R * dist x y) (β := β) (L := L) hθ hθ1 (add_nonneg hδN hγ)
     (mul_nonneg hR hℓpos.le) hγ hE hβpos.le (by
       have : R * dist x y ≤ R * (L + 1) :=
@@ -103,12 +103,12 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
       (Real.sqrt_nonneg _)))
     (fun u => by
       rw [hh]
-      exact (abs_row_apply_le_BCG7 A hAn _).trans ((hnc x hx u).trans
+      exact (abs_row_apply_le A hAn _).trans ((hnc x hx u).trans
         (mul_le_mul_of_nonneg_right (by linarith only [hδN]) (Real.sqrt_nonneg _))))
     w hw hℓ1 hxy htay' (by rw [hh, hΔa]; exact le_of_lt (lt_of_le_of_lt hrow ht)) hΔ hAy.le
   exact ⟨θ', hθ', fun u => by rw [← hh]; exact hle u⟩
 
-theorem bcg02_differential_normalized_circle_BCG7 (g : SmoothRiemannianMetric I M)
+theorem differential_normalized_circle (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {a : Y} {β : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β)
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1))
@@ -138,7 +138,7 @@ theorem bcg02_differential_normalized_circle_BCG7 (g : SmoothRiemannianMetric I 
   have hβi : 10000000 ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβpos]
     linarith
-  refine bcg02_differential_normalized_BCG7 g hEnorm ψ A hA φc U (L := 400) (r := 10) (rx := 200)
+  refine differential_normalized g hEnorm ψ A hA φc U (L := 400) (r := 10) (rx := 200)
     (rfar := 201 * 10000) (sep := 201) hθ hθ1 hβs (by norm_num) (by linarith) (by norm_num)
     (by norm_num) (by norm_num) hγ hE hδN hR ?_ (fun y hy => hraw y (by linarith)) htest hnc hnU
     (fun x hx w hw ℓ hℓ hℓ' => htay x hx w hw ℓ hℓ (by linarith)) x hx

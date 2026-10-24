@@ -34,7 +34,7 @@ private theorem activeStage_eq_of_mem_CXJD (H : ObservedHistory.{u}) (e : Fin H.
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
+theorem edist_trace_le_of_firstExit (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -133,7 +133,7 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
     lt_time_succ_of_le_castSucc_CXJD H σ e he.le
-  have hmain := firstExit_window_CXJD (f := f) (Λ := 8 / ℓ) (X := X)
+  have hmain := firstExit_window (f := f) (Λ := 8 / ℓ) (X := X)
     (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
     (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
   · intro v hav hvσ
@@ -147,11 +147,11 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
     rw [hfv v hav hvσ, hfv σ haσ le_rfl, hFσ]
     have hgv := hgood_of s hgood
     let tr := A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ)
-    refine H.edist_trace_le_of_stage_bounds_C11D haT hσT (haS.trans hav) hvσ seedTrace tr
+    refine H.edist_trace_le_of_stage_bounds haT hσT (haS.trans hav) hvσ seedTrace tr
       (div_pos (by norm_num) hℓ).le ?smooth ?event
     case smooth =>
       intro t hvt hkt htσ
-      refine H.smooth_distance_distortion_C11D (H.activeStage σ) hℓ htσ hkt hσnext σ.2.2 _ _ ?_
+      refine H.smooth_distance_distortion (H.activeStage σ) hℓ htσ hkt hσnext σ.2.2 _ _ ?_
       intro t' ht' w ξ hw
       have hR := hRicC (H.activeStage σ) (H.activeStage_mono haσ) le_rfl t'
         (hkt.trans_lt ht'.1) (fun e he => ht'.2.trans (hσnext e he))
@@ -165,7 +165,7 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
       have he : T₀ ≤ H.time e.succ := hT₀.trans (hat.trans ht2.le)
       have hpr := hprotC e h1 h2 ((H.activeStage_mono hav).trans h3) h4 he
         (hgv (H.time e.succ) ((show s ≤ t from hvt).trans_lt ht2))
-      exact H.event_crossing_bound_C11D e (records e he).static (hOld e he) (hcan e he) hacc hDm
+      exact H.event_crossing_bound e (records e he).static (hOld e he) (hcan e he) hacc hDm
         (seedTrace.crossing e _ _) (tr.crossing e h3 h4) (fun b => (hpr b).1)
         (fun b => (hpr b).2) hℓ ht1 ht2 (fun t' ht' w ξ hw =>
           hRicC e.castSucc ((H.activeStage_mono hav).trans h3)
@@ -199,23 +199,21 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
         (activeStage_eq_of_mem_CXJD H e _ her (hrs.trans_lt hvs)) h1 h2 h3 h4,
         stageMetric_castSucc_apply]
     rcases hev.lt_or_eq with hlt | heq
-    ·
-      let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
+    · let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
       have hlo : lo < s := max_lt hs.1 (by linarith)
       have hlo1 : H.time e.castSucc < lo := lt_of_lt_of_le (by linarith) (le_max_right _ _)
       have hX : riemannianEDistOf ((H.event e).incoming.flow.base.metric s)
           (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc h3 h4) < X := by
         rw [← hfin s hs.1.le hev le_rfl, hfv v hav hvσ]
         exact hfs
-      obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.event e).incoming.flow
+      obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
         (H.event e).incoming.equation hlo
         (fun r hr => ⟨hlo1.trans_le hr.1, hr.2.trans_lt hvs⟩) _ _ hX
       refine ⟨s₁, ⟨(le_max_left _ _).trans hlo₁, hs₁⟩, fun s' hs' => ?_⟩
       rw [hfin s' ((le_max_left _ _).trans (hlo₁.trans hs'.1))
         (hlo1.le.trans (hlo₁.trans hs'.1)) hs'.2]
       exact hnear s' hs'
-    ·
-      have hne0 : e.castSucc ≠ H.activeStage a := by
+    · have hne0 : e.castSucc ≠ H.activeStage a := by
         intro h
         have hta : H.time (H.activeStage a) ≤ a := H.activeStage_time_le a
         rw [← h, heq] at hta
@@ -250,7 +248,7 @@ theorem edist_trace_le_of_firstExit_CXJD (H : ObservedHistory.{u})
         rw [hτ, ← hFk v hav hvσ e'.succ hk _ _ _ _]
         exact hfs
       obtain ⟨δ, hδ, hδX⟩ := ENNReal.lt_iff_exists_add_pos_lt.mp hfs'
-      have hev' := H.surgery_no_shortcut_C11D e' (records e' heT).static (hOld e' heT)
+      have hev' := H.surgery_no_shortcut e' (records e' heT).static (hOld e' heT)
         (hcan e' heT) hacc hDm (seedTrace.crossing e' h1' h2') (A.crossing e' h3' h4')
         (fun b => (hpr b).1) (fun b => (hpr b).2) (δ := δ) (by exact_mod_cast hδ)
       obtain ⟨l, hl0, hlI⟩ := (mem_nhdsLT_iff_exists_Ioo_subset.mp hev')

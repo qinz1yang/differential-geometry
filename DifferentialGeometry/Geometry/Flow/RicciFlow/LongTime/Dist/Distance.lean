@@ -15,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem rate_scaled_eq_C11D (ℓ R : ℝ) : 8 / (ℓ / Real.sqrt R) = 8 / ℓ * Real.sqrt R := by
+theorem rate_scaled_eq (ℓ R : ℝ) : 8 / (ℓ / Real.sqrt R) = 8 / ℓ * Real.sqrt R := by
   rw [div_div_eq_mul_div, mul_div_right_comm]
 
-theorem hrate_of_endpoint_bounds_C11D (Hs : ℕ → ObservedHistory.{u})
+theorem exists_distanceRate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
@@ -130,15 +130,15 @@ theorem hrate_of_endpoint_bounds_C11D (Hs : ℕ → ObservedHistory.{u})
     rw [h]
     exact hKℓ
   refine ⟨fun x hx τ h1 h2 h3 => ?_, fun x hx v hav hvs hθv tr e h1 h2 h3 h4 τ hτ1 hτ2 hτ3 => ?_⟩
-  · have h := (Hs n).hsmooth_of_rmNorm_le_C11D (haT n) (hst n) (has n) (seedTrace n) (y n) hℓn
+  · have h := (Hs n).hsmooth_of_rmNorm_le (haT n) (hst n) (has n) (seedTrace n) (y n) hℓn
       hKn hRm x hx τ h1 h2 h3
-    rwa [rate_scaled_eq_C11D] at h
-  · have h := (Hs n).hevent_of_records_C11D (haT n) (seedTrace n) (y n) hℓn hT₀n (records n)
+    rwa [rate_scaled_eq] at h
+  · have h := (Hs n).hevent_of_records (haT n) (seedTrace n) (y n) hℓn hT₀n (records n)
       (hOld n) (hcan n) (hacc n) (hDm n) hprot hRic x hx v hav hvs hθv tr e h1 h2 h3 h4 τ hτ1
       hτ2 hτ3
-    rwa [rate_scaled_eq_C11D] at h
+    rwa [rate_scaled_eq] at h
 
-theorem hD1_of_endpoint_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
+theorem distanceEstimate_of_endpointBounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (r : ℕ → ℝ)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -224,11 +224,11 @@ theorem hD1_of_endpoint_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : �
               ((Hs n).activeStage_mono (hvs.trans (hst n))))
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvs)) <
           ENNReal.ofReal (A₀ * r n + C / Real.sqrt (R n)) :=
-  hD1_of_stage_bounds_C11D Hs t p r aSeed haT seedTrace s hst has y R hR hcenter
-    (hrate_of_endpoint_bounds_C11D Hs t p aSeed haT seedTrace s hst has y R hR q T₀ records hOld
+  hD1_of_stage_bounds Hs t p r aSeed haT seedTrace s hst has y R hR hcenter
+    (exists_distanceRate_of_endpointBounds Hs t p aSeed haT seedTrace s hst has y R hR q T₀ records hOld
       hcan hacc hDm hT₀ hgeom)
 
-theorem hwit_of_selection_C11D (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
+theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -294,7 +294,7 @@ theorem hwit_of_selection_C11D (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' :
   intro D T hD hT
   obtain ⟨c, hc, hev⟩ := hrate D T hD hT
   filter_upwards [hev, hgood, hwin T hT, hR, hL.eventually_ge_atTop (D + c * T),
-    ObservedHistory.eventually_window_scale_le_P6N hL T D] with n hn hgn hwn hRn hLn hθn
+    ObservedHistory.eventually_window_scale_le hL T D] with n hn hgn hwn hRn hLn hθn
   obtain ⟨hsm, hevt⟩ := hn
   intro x hx v hvt hθv _ _ tr hq
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -308,9 +308,9 @@ theorem hwit_of_selection_C11D (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' :
         _ = c * T / Real.sqrt (R n) := by ring
     rw [h2, ← add_div]
     exact div_le_div_of_nonneg_right hLn hsq.le
-  have hdist := (Hs n).hdist_rel_of_stage_bounds_C11D (haT n) (hst n) (has n) (seedTrace n) (y n)
+  have hdist := (Hs n).hdist_rel_of_stage_bounds (haT n) (hst n) (has n) (seedTrace n) (y n)
     hΛ hnum hsm hevt
-  have hW := (Hs n).hasSpatialCanonicalTimeControl_on_window_traces_P6N (haT n) (hst n) (has n)
+  have hW := (Hs n).hasSpatialCanonicalTimeControl_on_window_traces (haT n) (hst n) (has n)
     (seedTrace n) (y n) hRn hgn hθn.1 hwn hdist x hx v hvt hθv tr hq.le
   exact hW.1
 

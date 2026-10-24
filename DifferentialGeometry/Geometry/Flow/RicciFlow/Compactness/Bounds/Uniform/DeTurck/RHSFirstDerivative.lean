@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.RHS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
+import DifferentialGeometry.Geometry.Metric.Trace
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

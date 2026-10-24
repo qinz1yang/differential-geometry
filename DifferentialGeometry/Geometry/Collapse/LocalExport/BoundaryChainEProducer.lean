@@ -22,13 +22,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem exists_boundaryGaf02ChainE_v3_BAUGD (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
+theorem exists_boundaryGaf02ChainE (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ),
-      BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
+      BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧
       ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θt : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
       0 < ηc ∧ 0 < θt ∧ θt < 1 ∧
       ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 / 1000000 → ∀ Δ : ℝ, 1200 ≤ Δ →
@@ -63,15 +63,15 @@ theorem exists_boundaryGaf02ChainE_v3_BAUGD (Kj : ℕ) {cadj ν : ℝ} (hcadj : 
         σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
         ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
-        S.SeparatedCollarZero_BIF →
-        ∃ DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg,
-          ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst_BAUGD
-              boundaryDerivBound_BDFB cutoffKappa_BAUGP2 cadj,
+        0 ≤ θ → (∀ j, 16 * bmConst * θ ≤ eg j) →
+        S.SeparatedCollarZero →
+        ∃ DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg,
+          ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
+              boundaryDerivBound cutoffKappa cadj,
             ∀ st, ∃ O, C.toChain.slot st = .active O := by
-  exact exists_boundaryGaf02ChainE_of_dp_BAUGD Kj hcadj hν hν1
+  exact exists_boundaryGaf02ChainE_of_dp Kj hcadj hν hν1
     (fun {Γ Sg eg} hΓ hΓ1 hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ _ hν' hν1' =>
-      exists_boundaryAugmentedDataP_BAUGC hΓ hΓ1 hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ hν'
+      exists_boundaryAugmentedDataP hΓ hΓ1 hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ hν'
         hν1')
 
 end DifferentialGeometry.Geometry.Collapse

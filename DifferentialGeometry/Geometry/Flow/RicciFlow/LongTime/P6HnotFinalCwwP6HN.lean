@@ -15,14 +15,14 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem stageMetric_last_eq_P6HN (K : RetainedCoreHistory.{u})
+theorem stageMetric_last_eq (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
     K.toHistory.stageMetric (Fin.last K.eventCount) v =
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.base.metric v := by
   rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hK]
   rfl
 
-theorem spatialWitness_stage_of_final_P6HN (K : RetainedCoreHistory.{u})
+theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage (Fin.last K.eventCount)).Carrier) (hz : HEq z zG) {ε C1 C2 : ℝ}
@@ -33,10 +33,10 @@ theorem spatialWitness_stage_of_final_P6HN (K : RetainedCoreHistory.{u})
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hz
-  rw [K.stageMetric_last_eq_P6HN hK]
+  rw [K.stageMetric_last_eq hK]
   exact h
 
-theorem stageDerivative_of_final_P6HN (K : RetainedCoreHistory.{u})
+theorem stageDerivativeBound_of_finalSlab (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage (Fin.last K.eventCount)).Carrier) (hz : HEq z zG) {Ct : ℝ}
@@ -49,12 +49,12 @@ theorem stageDerivative_of_final_P6HN (K : RetainedCoreHistory.{u})
   obtain rfl := eq_of_heq hz
   have hfun : ∀ t, metricScalarAt (K.toHistory.stageMetric (Fin.last K.eventCount) t) z =
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.scalar t z := fun t => by
-    rw [K.stageMetric_last_eq_P6HN hK]
+    rw [K.stageMetric_last_eq hK]
     rfl
   simp only [hfun]
   exact h
 
-theorem hnotK_final_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hnotK_cww {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧ ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -97,8 +97,8 @@ theorem hnotK_final_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) := by
-  obtain ⟨Ct₀, hCt₀, hDt⟩ := capWindow_trace_localDt_P6HN.{u}
-  obtain ⟨Cs, hCs, hWit⟩ := capWindow_trace_spatialWitness_P6HN.{u} hε hε'
+  obtain ⟨Ct₀, hCt₀, hDt⟩ := capWindow_trace_localDt.{u}
+  obtain ⟨Cs, hCs, hWit⟩ := capWindow_trace_spatialWitness.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C => ?_⟩
   have hθ0 : ∀ n : ℕ, 0 < 1 - 1 / ((n : ℝ) + 2) := fun n => by
     have : (1 : ℝ) / ((n : ℝ) + 2) < 1 := by
@@ -161,9 +161,9 @@ theorem hnotK_final_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
     le_antisymm (Fin.le_last _) ((K n).toHistory.le_activeStage (σ n) _ (hfin n).1.le)
   apply hsel n
-  refine ⟨(K n).spatialWitness_stage_of_final_P6HN hK hact.symm (σ n) (y n) yG' hyG hW,
+  refine ⟨(K n).exists_spatialCanonicalWitness_finalSlab_of_stage hK hact.symm (σ n) (y n) yG' hyG hW,
     fun _ _ => ?_⟩
-  refine (K n).stageDerivative_of_final_P6HN hK hact.symm (σ n) (y n) yG' hyG
+  refine (K n).stageDerivativeBound_of_finalSlab hK hact.symm (σ n) (y n) yG' hyG
     (hD.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _)))
 
 end RetainedCoreHistory

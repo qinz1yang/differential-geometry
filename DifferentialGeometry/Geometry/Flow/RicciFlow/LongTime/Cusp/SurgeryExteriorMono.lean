@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,26 +13,26 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
+theorem hmono_of_residual {L : LateCutFamily F K slices}
     (hresLeft : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start),
-      L.cores.start < τ.1 → ¬ NonSurgeryTime_CPD7 F.observation τ.1 →
+      L.cores.start < τ.1 → ¬ NonSurgeryTime F.observation τ.1 →
       ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, τ.1 - ε < s.1 → s.1 < τ.1 →
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker ≤
-          (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker)
+        (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker ≤
+          (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker)
     (hresBoundary : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus),
       ¬ L.cores.start < E.start →
       ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, s.1 < E.start + ε →
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-          (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q E.start le_rfl) x).ker)
+        (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+          (FundamentalGroup.map (portLoopRegionMap E i q E.start le_rfl) x).ker)
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) {s t : ℝ} (hs : E.start ≤ s) (hst : s ≤ t) :
-    (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s hs) x).ker ≤
-      (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q t (hs.trans hst)) x).ker := by
+    (FundamentalGroup.map (portLoopRegionMap E i q s hs) x).ker ≤
+      (FundamentalGroup.map (portLoopRegionMap E i q t (hs.trans hst)) x).ker := by
   classical
   let kr : ∀ r : ℝ, E.start ≤ r → Subgroup (FundamentalGroup Torus x) := fun r hr =>
-    (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q r hr) x).ker
+    (FundamentalGroup.map (portLoopRegionMap E i q r hr) x).ker
   let S : Set ℝ := {r | ∀ hr : E.start ≤ r, kr s hs ≤ kr r hr}
   have hcs : L.cores.start ≤ E.start := E.after_cores
   have hball : ∀ (τ : Ici E.start) (P' : Ici E.start → Prop), (∀ᶠ r in 𝓝 τ, P' r) →
@@ -44,9 +45,9 @@ theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
       |r'.1 - r.1| < ε → kr r'.1 r'.2 ≤ kr r.1 r.2 := by
     intro r hr
     have hcr : L.cores.start < r.1 := lt_of_le_of_lt hcs hr
-    by_cases hne : NonSurgeryTime_CPD7 F.observation r.1
-    · exact hball r _ ((hlocal_nonSurgery_CPD7 E i q x r hcr hne).mono fun r' h => h.le)
-    · obtain ⟨ε₁, hε₁, h₁⟩ := hlocal_right_CPD7 E i q x r hcr
+    by_cases hne : NonSurgeryTime F.observation r.1
+    · exact hball r _ ((hlocal_nonSurgery E i q x r hcr hne).mono fun r' h => h.le)
+    · obtain ⟨ε₁, hε₁, h₁⟩ := hlocal_right E i q x r hcr
       obtain ⟨ε₂, hε₂, h₂⟩ := hresLeft E i q x r hcr hne
       refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, fun r' hr' => ?_⟩
       rw [abs_lt] at hr'
@@ -57,7 +58,7 @@ theorem hmono_of_residual_CPD8 {L : LateCutFamily F K slices}
       r'.1 < r.1 + ε → kr r'.1 r'.2 = kr r.1 r.2 := by
     intro r
     by_cases hcr : L.cores.start < r.1
-    · exact hlocal_right_CPD7 E i q x r hcr
+    · exact hlocal_right E i q x r hcr
     · have hr : r.1 = E.start := le_antisymm (by linarith [not_lt.mp hcr, hcs]) r.2
       obtain ⟨ε, hε, h⟩ := hresBoundary E i q x (by intro hlt; exact hcr (by rw [hr]; exact hlt))
       refine ⟨ε, hε, fun r' _ h2 => ?_⟩

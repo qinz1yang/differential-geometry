@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCoverScalarNormalization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open Set
@@ -62,7 +64,7 @@ theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     with_unfolding_all exact hh.le
   have hh := edistOf_le_of_quad_of_localDiffeomorph (cylinderReference.metric 0)
     (P.S.base.metric 0) C.projection C.projection_local zero_lt_one hmetric z w
-  simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using hh
+  simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
 theorem exists_diagonal_projection_distance_upper_constant :
     ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)

@@ -16,15 +16,15 @@ theorem exists_section34_graph_refinement_control
     {K T R : LocallyFinitePLPieceIn E 3 X U}
     (hT : IsSubdivision T.complex K.complex) (hTm : T.map = K.map)
     (hR : IsSubdivision R.complex T.complex) (hRm : R.map = T.map) :
-    ∃ a : Section34VertexIndex K R → Section34VertexIndex K T,
-      (∀ w, Section34CarrierSupport R w.1 ⊆ Section34CarrierSupport T (a w).1) ∧
-      ∀ w t, t ∈ K.complex.faces → Section34Incident w.1 t →
-        Section34Incident (a w).1 t := by
+    ∃ a : VertexIndex K R → VertexIndex K T,
+      (∀ w, CarrierSupport R w.1 ⊆ CarrierSupport T (a w).1) ∧
+      ∀ w t, t ∈ K.complex.faces → Incident w.1 t →
+        Incident (a w).1 t := by
   classical
-  have hvertex (w : Section34VertexIndex K R) :
-      ∃ v : Section34VertexIndex K T,
-        Section34CarrierSupport R w.1 ⊆ Section34CarrierSupport T v.1 ∧
-        ∀ t ∈ K.complex.faces, Section34Incident w.1 t → Section34Incident v.1 t := by
+  have hvertex (w : VertexIndex K R) :
+      ∃ v : VertexIndex K T,
+        CarrierSupport R w.1 ⊆ CarrierSupport T v.1 ∧
+        ∀ t ∈ K.complex.faces, Incident w.1 t → Incident v.1 t := by
     obtain ⟨p, hwp⟩ := Finset.card_eq_one.mp w.2.2.1
     have hpw : p ∈ w.1 := by rw [hwp]; exact Finset.mem_singleton_self p
     have hpR : p ∈ R.complex.space :=
@@ -43,7 +43,7 @@ theorem exists_section34_graph_refinement_control
       rintro _ ⟨x, hx, rfl⟩
       exact mem_iUnion₂.mpr ⟨t, ⟨ht, hcard⟩, x, hst hx, (congrFun hTm x).symm⟩
     obtain ⟨v, hvs⟩ := T.complex.nonempty_of_mem_faces hs
-    let v' : Section34VertexIndex K T := ⟨{v},
+    let v' : VertexIndex K T := ⟨{v},
       T.complex.down_closed hs (Finset.singleton_subset_iff.mpr hvs)
         (Finset.singleton_nonempty v), by simp,
       (image_mono (convexHull_mono (by simpa using hvs))).trans hsGraph⟩
@@ -61,7 +61,7 @@ theorem exists_section34_graph_refinement_control
     · intro u hu hwu
       have hsu := hT.convexHull_subset_of_mem_openSimplex hu hs hps (hwu hpw)
       have hvu := hsu (subset_convexHull ℝ _ hvs)
-      simpa only [v', Section34Incident, Finset.coe_singleton, singleton_subset_iff] using hvu
+      simpa only [v', Incident, Finset.coe_singleton, singleton_subset_iff] using hvu
   choose a hs hi using hvertex
   exact ⟨a, hs, hi⟩
 

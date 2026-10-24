@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedJacobianLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

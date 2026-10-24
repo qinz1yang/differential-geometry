@@ -109,7 +109,7 @@ private theorem initial_curvature_norm_le_of_metric_bound_S54
   rw [curvCovDeriv_normSq_eq]
   exact (Real.sqrt_le_iff).mp hb |>.2
 
-theorem window_flow_curvature_derivative_bound_local_S54 (N : ℕ) (T K : ℝ) :
+theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
     ∃ B : ℝ, 1 ≤ B ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

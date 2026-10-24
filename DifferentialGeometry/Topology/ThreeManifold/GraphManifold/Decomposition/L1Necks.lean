@@ -164,13 +164,11 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       rw [hqq']
       exact mem_iUnion.mpr ⟨_, hzB⟩
   refine ⟨1 / 8, by norm_num, le_rfl, N, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hNsrc]
     have := hε' k b
     exact ⟨by linarith [hq.1], by linarith [hq.2]⟩
-  ·
-    intro k b k' b' hne
+  · intro k b k' b' hne
     rw [Set.disjoint_left, hNtgt, hNtgt]
     intro z hz hz'
     obtain ⟨q, hq, rfl⟩ := hpre k b hz
@@ -218,22 +216,18 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       · have hq''' := hquad k' b' hq' hp' (not_le.mp h1')
         rw [hqq'] at hq'''
         exact Set.disjoint_left.mp (C.rim_disjoint k b k' b' hne) hq''.1 hq'''.1
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hNapp]
     exact hball k b (hsrc_iff k b q hq)
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hNapp]
     have h := hhandle k b (hsrc_iff k b q hq)
     simp only [LinearIsometryEquiv.norm_map] at h
     exact h
-  ·
-    intro k b q hq
+  · intro k b q hq
     rw [hNapp, ← hround (F k b) (1 / 8) q]
     exact hunion k b ((hdom (F k b) (1 / 8) q).mpr hq)
-  ·
-    rintro k b z ⟨hz, hzp⟩
+  · rintro k b z ⟨hz, hzp⟩
     rw [hNtgt] at hz
     obtain ⟨q, hq, rfl⟩ := hpre k b hz
     by_cases h0 : q.2 ≤ 0
@@ -241,8 +235,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
     · by_cases h1 : ‖q.1‖ ≤ 1
       · exact Or.inr ((hhandle k b hq).mpr ⟨(not_le.mp h0).le, h1⟩)
       · exact ((hquad k b hq (not_le.mp h0) (not_le.mp h1)).2 hzp).elim
-  ·
-    intro k b p hp
+  · intro k b p hp
     obtain ⟨q, ⟨hq1, hq2⟩, rfl⟩ := hfillet k b hp
     refine ⟨((F k b).symm q.1, q.2), ⟨?_, ?_⟩, ?_⟩
     · rw [← hdom (F k b) (1 / 8)]
@@ -251,8 +244,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       simpa only [LinearIsometryEquiv.apply_symm_apply] using hq2
     · rw [hNapp]
       simp only [LinearIsometryEquiv.apply_symm_apply]
-  ·
-    intro k
+  · intro k
     refine ⟨fun b => (F k b).trans (A k b), ?_, P k, T k, fun b => hP k b, fun b => hT k b,
       fun b => hP1 k b, fun b => hPpos k b, fun b => hPmono k b, fun b => hT0 k b,
       fun b => hTd k b, ?_, fun b => hprodF k b⟩
@@ -277,8 +269,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       obtain ⟨y', hy', hyT'⟩ := hTσ k true
       rw [← hyT, ← hyT']
       exact hsep k y hy y' hy'
-  ·
-    intro k x₀ x₁ hx₀ hx₁
+  · intro k x₀ x₁ hx₀ hx₁
     have h0 : ∀ k b, (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ (N k b).source := by
       intro k b
       rw [hNsrc]

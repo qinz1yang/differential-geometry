@@ -7,12 +7,12 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology
 
-namespace GraphAtlas1_BCF
+namespace GraphAtlas1
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
-  (At : GraphAtlas1_BCF ι Bs)
+  (At : GraphAtlas1 ι Bs)
 
-theorem exists_enlarge_BCF {j : ι} {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ At.dom j)
+theorem exists_enlarge {j : ι} {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ At.dom j)
     {G : Set H} (hG : G.Finite) :
     ∃ a' b', a' < a ∧ b < b' ∧ Icc a' b' ⊆ At.dom j ∧ At.param j a' ∉ G ∧ At.param j b' ∉ G ∧
       At.param j a' ≠ At.param j b' := by
@@ -40,17 +40,17 @@ theorem exists_enlarge_BCF {j : ι} {a b : ℝ} (hab : a < b) (hsub : Icc a b �
   have : a' = b' := by rw [← hca, ← hcb, he]
   linarith
 
-def GenericEndpoints_BCF {n : ℕ} (c : Fin n → ι) (a b : Fin n → ℝ) : Prop :=
+def GenericEndpoints {n : ℕ} (c : Fin n → ι) (a b : Fin n → ℝ) : Prop :=
   (∀ r, At.param (c r) (a r) ≠ At.param (c r) (b r)) ∧
     ∀ r s, r ≠ s → ∀ p ∈ ({At.param (c r) (a r), At.param (c r) (b r)} : Set H),
       p ∉ ({At.param (c s) (a s), At.param (c s) (b s)} : Set H)
 
-theorem exists_enlarge_family_BCF {G : Set H} (hG : G.Finite) :
+theorem exists_enlarge_family {G : Set H} (hG : G.Finite) :
     ∀ (n : ℕ) (c : Fin n → ι) (a b : Fin n → ℝ),
       (∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r)) →
       ∃ a' b' : Fin n → ℝ, (∀ r, a' r < a r ∧ b r < b' r ∧ Icc (a' r) (b' r) ⊆ At.dom (c r)) ∧
         (∀ r, At.param (c r) (a' r) ∉ G ∧ At.param (c r) (b' r) ∉ G) ∧
-        At.GenericEndpoints_BCF c a' b' := by
+        At.GenericEndpoints c a' b' := by
   intro n
   induction n with
   | zero =>
@@ -63,7 +63,7 @@ theorem exists_enlarge_family_BCF {G : Set H} (hG : G.Finite) :
     set Old : Set H := (range fun r => At.param (c r.succ) (a₁ r)) ∪
       (range fun r => At.param (c r.succ) (b₁ r)) with hOld
     have hG' : (G ∪ Old).Finite := hG.union ((finite_range _).union (finite_range _))
-    obtain ⟨a₀, b₀, ha₀, hb₀, hI₀, haG, hbG, hne⟩ := At.exists_enlarge_BCF (hab 0).1 (hab 0).2 hG'
+    obtain ⟨a₀, b₀, ha₀, hb₀, hI₀, haG, hbG, hne⟩ := At.exists_enlarge (hab 0).1 (hab 0).2 hG'
     have hnewOld : ∀ q ∈ ({At.param (c 0) a₀, At.param (c 0) b₀} : Set H), q ∉ Old := by
       rintro q (rfl | rfl) hq
       · exact haG (Or.inr hq)
@@ -105,21 +105,21 @@ theorem exists_enlarge_family_BCF {G : Set H} (hG : G.Finite) :
           simp only [Fin.cons_succ]
           exact hdis₁ r s fun h => hrs (h ▸ rfl)
 
-theorem exists_cover_union_generic_BCF {Kset Fset Dset : Set H} (hK : IsCompact Kset)
+theorem exists_cover_union_generic {Kset Fset Dset : Set H} (hK : IsCompact Kset)
     (hKB : Kset ⊆ Bs) (hF : Fset.Finite)
     (hDreg : Dset ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs)))
     (hKfront : Dset \ Subtype.val '' interior (Subtype.val ⁻¹' Dset : Set Bs) ⊆ Kset) :
     ∃ (n : ℕ) (c : Fin n → ι) (a b : Fin n → ℝ),
       (∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r) ∧ At.param (c r) (a r) ∉ Fset ∧
-        At.param (c r) (b r) ∉ Fset) ∧ At.GenericEndpoints_BCF c a b ∧
+        At.param (c r) (b r) ∉ Fset) ∧ At.GenericEndpoints c a b ∧
       IsCompact (⋃ r, At.param (c r) '' Icc (a r) (b r)) ∧
       (⋃ r, At.param (c r) '' Icc (a r) (b r)) ⊆ Bs ∧
       Kset ⊆ Subtype.val '' interior
         (Subtype.val ⁻¹' (⋃ r, At.param (c r) '' Icc (a r) (b r)) : Set Bs) ∧
       (⋃ r, At.param (c r) '' Icc (a r) (b r)) ∩ Dset ⊆ closure (Subtype.val '' interior
         (Subtype.val ⁻¹' ((⋃ r, At.param (c r) '' Icc (a r) (b r)) ∩ Dset) : Set Bs)) := by
-  obtain ⟨n, c, a, b, hab, hcov⟩ := At.exists_interval_cover_BCF hK hKB hF
-  obtain ⟨a', b', hab', hF', hgen⟩ := At.exists_enlarge_family_BCF hF n c a b
+  obtain ⟨n, c, a, b, hab, hcov⟩ := At.exists_interval_cover hK hKB hF
+  obtain ⟨a', b', hab', hF', hgen⟩ := At.exists_enlarge_family hF n c a b
     (fun r => ⟨(hab r).1, (hab r).2.1⟩)
   have hlt : ∀ r, a' r < b' r := fun r => by linarith [(hab' r).1, (hab' r).2.1, (hab r).1]
   have hcov' : Kset ⊆ ⋃ r, At.param (c r) '' Ioo (a' r) (b' r) := by
@@ -127,8 +127,8 @@ theorem exists_cover_union_generic_BCF {Kset Fset Dset : Set H} (hK : IsCompact 
     obtain ⟨r, t, ht, rfl⟩ := mem_iUnion.mp (hcov hy)
     exact mem_iUnion.mpr ⟨r, t, ⟨(hab' r).1.trans ht.1, ht.2.trans (hab' r).2.1⟩, rfl⟩
   exact ⟨n, c, a', b', fun r => ⟨hlt r, (hab' r).2.2, (hF' r).1, (hF' r).2⟩, hgen,
-    At.cover_union_spec_BCF (fun r => ⟨hlt r, (hab' r).2.2⟩) hcov' hDreg hKfront⟩
+    At.cover_union_spec (fun r => ⟨hlt r, (hab' r).2.2⟩) hcov' hDreg hKfront⟩
 
-end GraphAtlas1_BCF
+end GraphAtlas1
 
 end DifferentialGeometry.Topology

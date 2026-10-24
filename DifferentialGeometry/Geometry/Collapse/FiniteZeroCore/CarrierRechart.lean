@@ -36,7 +36,7 @@ def equivPoint : CarrierRechart e Λ ≃ N where
   left_inv _ := rfl
   right_inv _ := rfl
 
-instance instTopologicalSpace_LFR49A : TopologicalSpace (CarrierRechart e Λ) :=
+instance instTopologicalSpace : TopologicalSpace (CarrierRechart e Λ) :=
   TopologicalSpace.induced point ‹TopologicalSpace N›
 
 def homeomorphPoint : CarrierRechart e Λ ≃ₜ N :=
@@ -55,10 +55,10 @@ def toSource : CarrierRechart e Λ ≃ₜ X :=
 
 @[simp] theorem toSource_symm_apply (x : X) : (toSource e Λ).symm x = ⟨e x⟩ := rfl
 
-instance instT2Space_LFR49A [T2Space N] : T2Space (CarrierRechart e Λ) :=
+instance instT2Space [T2Space N] : T2Space (CarrierRechart e Λ) :=
   (homeomorphPoint e Λ).isEmbedding.t2Space
 
-instance instConnectedSpace_LFR49A [ConnectedSpace N] : ConnectedSpace (CarrierRechart e Λ) :=
+instance instConnectedSpace [ConnectedSpace N] : ConnectedSpace (CarrierRechart e Λ) :=
   (homeomorphPoint e Λ).symm.surjective.connectedSpace (homeomorphPoint e Λ).symm.continuous
 
 end Topology
@@ -109,13 +109,13 @@ section Carrier
 variable {X : Type uX} [TopologicalSpace X] [ChartedSpace (ModelProd EB F) X]
   {N : Type uN} [TopologicalSpace N] (e : X ≃ₜ N) (Λ : (EB × F) ≃L[ℝ] E)
 
-instance instChartedSpace_LFR49A : ChartedSpace E (CarrierRechart e Λ) :=
+instance instChartedSpace : ChartedSpace E (CarrierRechart e Λ) :=
   @DifferentialGeometry.Topology.Handle.chartedSpaceOfHomeomorph E _ X _ (CarrierRechart e Λ) _
     (toSource e Λ) (modelCharts X Λ)
 
 variable [IsManifold (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞ X]
 
-instance instIsManifold_LFR49A : IsManifold 𝓘(ℝ, E) ∞ (CarrierRechart e Λ) :=
+instance instIsManifold : IsManifold 𝓘(ℝ, E) ∞ (CarrierRechart e Λ) :=
   @DifferentialGeometry.Topology.Handle.isManifoldOfHomeomorph ℝ _ E E _ _ _ 𝓘(ℝ, E) X _
     (modelCharts X Λ) ∞ (CarrierRechart e Λ) _ (toSource e Λ) (modelCharts_isManifold Λ)
 
@@ -226,7 +226,7 @@ section Distance
 variable {X : Type uX} [TopologicalSpace X] {N : Type uN} [MetricSpace N] (e : X ≃ₜ N)
   (Λ : (EB × F) ≃L[ℝ] E)
 
-instance instMetricSpace_LFR49A : MetricSpace (CarrierRechart e Λ) :=
+instance instMetricSpace : MetricSpace (CarrierRechart e Λ) :=
   (MetricSpace.induced point (equivPoint e Λ).injective ‹MetricSpace N›).replaceTopology rfl
 
 @[simp] theorem dist_eq (y z : CarrierRechart e Λ) : dist y z = dist y.point z.point := rfl
@@ -240,10 +240,10 @@ def isometryEquiv : CarrierRechart e Λ ≃ᵢ N where
 
 @[simp] theorem isometryEquiv_symm_apply (y : N) : (isometryEquiv e Λ).symm y = ⟨y⟩ := rfl
 
-instance instCompleteSpace_LFR49A [CompleteSpace N] : CompleteSpace (CarrierRechart e Λ) :=
+instance instCompleteSpace [CompleteSpace N] : CompleteSpace (CarrierRechart e Λ) :=
   (isometryEquiv e Λ).completeSpace
 
-instance instProperSpace_LFR49A [ProperSpace N] : ProperSpace (CarrierRechart e Λ) := by
+instance instProperSpace [ProperSpace N] : ProperSpace (CarrierRechart e Λ) := by
   refine ⟨fun y r => ?_⟩
   have h : closedBall y r = isometryEquiv e Λ ⁻¹' closedBall y.point r :=
     ((isometryEquiv e Λ).preimage_closedBall y.point r).symm

@@ -9,19 +9,19 @@ open scoped ContDiff BigOperators InnerProductSpace
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem cfs25_parameter_choice_identity_modulus {cadj L₀ Ω P : ℝ} (N : ℕ) (C : Fin 3 → ℝ)
+theorem parameter_choice_identity_modulus {cadj L₀ Ω P : ℝ} (N : ℕ) (C : Fin 3 → ℝ)
     (hcadj : 0 < cadj) (hP1 : 1 ≤ P) (hL : 0 ≤ L₀) (hΩ : 1 ≤ Ω) (hC : ∀ j, 0 < C j) :
     ∃ c S : Fin 3 → ℝ,
       (c 0 ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 ∧ c 0 ≤ 3 * S 1 / 10) ∧
       (c 1 ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 ∧ c 1 ≤ 3 * S 2 / 10) ∧
       ∀ j, 0 < c j ∧ 0 < S j := by
-  obtain ⟨c, Γ, S, h0, h1, hj⟩ := cfs25_parameter_choice (fun _ Γ => Γ) (fun _ _ h => h)
+  obtain ⟨c, Γ, S, h0, h1, hj⟩ := parameter_choice (fun _ Γ => Γ) (fun _ _ h => h)
     (fun _ => Filter.tendsto_id.mono_left nhdsWithin_le_nhds) N C hcadj hP1 hL hΩ hC
   exact ⟨c, S, h0, h1, fun j => ⟨(hj j).1, (hj j).2.2.2.1⟩⟩
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem cfs25_scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
+theorem scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
     [∀ k, (Q k).HasOrthogonalProjection] [∀ k, (Q k)ᗮ.HasOrthogonalProjection]
     (Pm : ℕ → H → H) (hPm : ∀ k z, Pm k z ∈ Q k) (ψ : ℕ → H → ℝ) {X : Type*} (g : ℕ → X → H)
     (hg : ∀ k p, g (k + 1) p = DifferentialGeometry.Analysis.adjustmentMap (Q k) (Pm k) (ψ k)
@@ -40,7 +40,7 @@ theorem cfs25_scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
   have hV0 : (ℝ ∙ e₀).starProjection (g 0 p) = 0 := by
     rw [Submodule.starProjection_singleton, h0, zero_div, zero_smul]
   intro k
-  obtain ⟨hk, hbound⟩ := cfs25_zero_marker_of_locality (ℝ ∙ e₀) Q Pm hPm ψ g hg hZL
+  obtain ⟨hk, hbound⟩ := zero_marker_of_locality (ℝ ∙ e₀) Q Pm hPm ψ g hg hZL
     (innerSL ℝ e₀) hJ hr p hV0 k
   rw [innerSL_apply_apply] at hbound
   exact ⟨by rw [← innerSL_apply_apply, hJ, hk, map_zero], hbound⟩
@@ -50,7 +50,7 @@ variable {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {Hq : Type*} [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-theorem cfs25_edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -75,7 +75,7 @@ theorem cfs25_edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
     (hp : f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2)) :
     f p ∈ cfsProjectedTube π F {q | ∃ i, q ∈ U i ∧ ‖η i q‖ < 7 * Δ ∧ t q < 7 * Δ}
       (fun q => σ * ρ (sel q)) := by
-  obtain ⟨-, -, -, -, hloc⟩ := cfs25_edge_consumer (χ := χ) (P := P) (X := X) (Δ := Δ)
+  obtain ⟨-, -, -, -, hloc⟩ := edge_consumer (χ := χ) (P := P) (X := X) (Δ := Δ)
     (σ := σ) (e := e) hχ hχ0 hχ1 hχI hχmono hP1 hP N u v xρ x1 x2
     hu hv hxρ hx1 hx2 hΔ R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp π hπ m hm sel hsel hσ
     he4 he3 herr hZM t h hhI hhg hxρF hedgeblock hedge

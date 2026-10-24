@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
 
 theorem segment_inter_segment_subset_singleton_of_mem_faces {t : Finset E3} (ht : t ∈ K.faces)
     {a b c : E3} (ha : a ∈ t) (hb : b ∈ t) (hc : c ∈ t) (hbc : b ≠ c) :
@@ -143,12 +143,12 @@ theorem not_mem_claw_and_mem_claw {t : Finset E3} (ht : t ∈ K.faces) {a b c d 
   · exact h₁d (hone hd hb ha hab.symm (hsymm h₁) h₂)
   · exact h₂b (hone hb hd hc hcd.symm h₁ (hsymm h₂))
 
-theorem Section34CompactCutFrame.exists_edgeIndex_mem_subset_segment
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {u v : E3} (huv : u ≠ v)
+theorem CompactCutFrame.exists_edgeIndex_mem_subset_segment
+    (hcut : CompactCutFrame C K K' src srcBd) {u v : E3} (huv : u ≠ v)
     (huvK : ({u, v} : Finset E3) ∈ K.faces) :
-    ∃ e : Section34CompactEdgeIndex K K', u ∈ e.1 ∧
+    ∃ e : CompactEdgeIndex K K', u ∈ e.1 ∧
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ u v ∧
-      ∀ e' : Section34CompactEdgeIndex K K', u ∈ e'.1 →
+      ∀ e' : CompactEdgeIndex K K', u ∈ e'.1 →
         convexHull ℝ (e'.1 : Set E3) ⊆ segment ℝ u v → e' = e := by
   classical
   obtain ⟨n, w, e, hn, hw0, -, hwpt, he, -, hsurj, hfar⟩ := hcut.exists_vertexIndex_path huv huvK
@@ -200,10 +200,10 @@ theorem Section34CompactCutFrame.exists_edgeIndex_mem_subset_segment
       exact Finset.insert_subset hue' (Finset.singleton_subset_iff.mpr hq)
     · rw [he0, e'.2.2.1, Finset.card_pair hqu.symm]
 
-theorem Section34CompactCutFrame.mem_segment_of_mem_claw_of_mem_claw
-    (hcut : Section34CompactCutFrame C K K' src srcBd) {t : Finset E3} (ht : t ∈ K.faces)
+theorem CompactCutFrame.mem_segment_of_mem_claw_of_mem_claw
+    (hcut : CompactCutFrame C K K' src srcBd) {t : Finset E3} (ht : t ∈ K.faces)
     {a b c d : E3} (htabcd : t = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {e : Section34CompactEdgeIndex K K'} {p p' : E3}
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {e : CompactEdgeIndex K K'} {p p' : E3}
     (hpe : p ∈ e.1) (hp'e : p' ∈ e.1)
     (hp : p ∈ segment ℝ a b ∨ (p ∈ segment ℝ a c ∧ p ≠ c) ∨ (p ∈ segment ℝ b d ∧ p ≠ d))
     (hp' : p' ∈ segment ℝ d c ∨ (p' ∈ segment ℝ d a ∧ p' ≠ a) ∨
@@ -234,7 +234,7 @@ theorem Section34CompactCutFrame.mem_segment_of_mem_claw_of_mem_claw
   have hpp' : p ≠ p' := by
     rintro rfl
     exact not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
-  have hinc : Section34Incident e.1 t := by
+  have hinc : Incident e.1 t := by
     intro z hz
     have hpair : ({p, p'} : Finset E3) = e.1 := Finset.eq_of_subset_of_card_le
       (Finset.insert_subset hpe (Finset.singleton_subset_iff.mpr hp'e))

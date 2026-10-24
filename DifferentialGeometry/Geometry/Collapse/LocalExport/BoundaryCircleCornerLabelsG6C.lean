@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,35 +34,35 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Labels
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-def circleLabelsAt_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+def circleLabelsAt (Kc : CompactSlimChoice Bs)
+    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
     Finset (CircleFaceLabel74 Kc) := by
   classical
   exact Finset.univ.filter fun f => Bs.fibre 0 y ⊆ circleFaceSet74 Kc f
 
-theorem mem_circleLabelsAt_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+theorem mem_circleLabelsAt {Kc : CompactSlimChoice Bs}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     {f : CircleFaceLabel74 Kc} :
-    f ∈ circleLabelsAt_G6C Kc y ↔ Bs.fibre 0 y ⊆ circleFaceSet74 Kc f := by
+    f ∈ circleLabelsAt Kc y ↔ Bs.fibre 0 y ⊆ circleFaceSet74 Kc f := by
   classical
-  unfold circleLabelsAt_G6C
+  unfold circleLabelsAt
   rw [Finset.mem_filter]
   exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ f, h⟩⟩
 
-theorem circleFibre_nonempty_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
+theorem circleFibre_nonempty {Kc : CompactSlimChoice Bs}
     (hrem : Kc.remainder ⊆ Bs.source 0)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.stageMap 0 '' Kc.remainder) : (Bs.fibre 0 y).Nonempty := by
   obtain ⟨p, hp, rfl⟩ := hy
   exact ⟨p, hrem hp, rfl⟩
 
-theorem circleFibre_subset_remainder_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
+theorem circleFibre_subset_remainder {Kc : CompactSlimChoice Bs}
     (hsat : Kc.remainder = Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder))
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.stageMap 0 '' Kc.remainder) : Bs.fibre 0 y ⊆ Kc.remainder := by
   intro q hq
   rw [hsat]
@@ -72,15 +72,15 @@ theorem circleFibre_subset_remainder_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
   rw [hqy]
   exact hy
 
-theorem circleFibre_subset_M₂_G6C {Kc : BoundaryCompactSlimChoiceV2 Bs}
+theorem circleFibre_subset_M₂ {Kc : CompactSlimChoice Bs}
     (hsat : Kc.remainder = Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder))
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.stageMap 0 '' Kc.remainder) : Bs.fibre 0 y ⊆ Kc.M₂ :=
-  (circleFibre_subset_remainder_G6C hsat hy).trans sdiff_subset
+  (circleFibre_subset_remainder hsat hy).trans sdiff_subset
 
-theorem vertical_card_le_one_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    ((circleLabelsAt_G6C Kc y).filter fun f => f.isRight).card ≤ 1 := by
+theorem vertical_card_le_one (Kc : CompactSlimChoice Bs)
+    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    ((circleLabelsAt Kc y).filter fun f => f.isRight).card ≤ 1 := by
   refine Finset.card_le_one.mpr fun a ha b hb => ?_
   rcases a with a | a <;> rcases b with b | b
   · simp at ha
@@ -88,25 +88,25 @@ theorem vertical_card_le_one_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
   · simp at hb
   · rfl
 
-theorem card_le_two_of_horizontal_unique_G6C (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (huniq : ∀ ℓ₁ ℓ₂ : Kc.EdgeFaceLabel_BIFc, Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₁ →
-      Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₂ → ℓ₁ = ℓ₂) :
-    ((circleLabelsAt_G6C Kc y).filter fun f => f.isLeft).card ≤ 1 ∧
-      (circleLabelsAt_G6C Kc y).card ≤ 2 := by
-  have hH : ((circleLabelsAt_G6C Kc y).filter fun f => f.isLeft).card ≤ 1 := by
+theorem card_le_two_of_horizontal_unique (Kc : CompactSlimChoice Bs)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (huniq : ∀ ℓ₁ ℓ₂ : Kc.EdgeFaceLabel, Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₁ →
+      Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₂ → ℓ₁ = ℓ₂) :
+    ((circleLabelsAt Kc y).filter fun f => f.isLeft).card ≤ 1 ∧
+      (circleLabelsAt Kc y).card ≤ 2 := by
+  have hH : ((circleLabelsAt Kc y).filter fun f => f.isLeft).card ≤ 1 := by
     refine Finset.card_le_one.mpr fun a ha b hb => ?_
-    rw [Finset.mem_filter, mem_circleLabelsAt_G6C] at ha hb
+    rw [Finset.mem_filter, mem_circleLabelsAt] at ha hb
     rcases a with a | a <;> rcases b with b | b
     · exact congrArg Sum.inl (huniq a b ha.1 hb.1)
     · simp at hb
     · simp at ha
     · simp at ha
   refine ⟨hH, ?_⟩
-  have hsplit := Finset.card_filter_add_card_filter_not (s := circleLabelsAt_G6C Kc y)
+  have hsplit := Finset.card_filter_add_card_filter_not (s := circleLabelsAt Kc y)
     (fun f : CircleFaceLabel74 Kc => f.isLeft = true)
-  have hV : ((circleLabelsAt_G6C Kc y).filter fun f => ¬ f.isLeft = true).card ≤ 1 := by
-    refine (Finset.card_le_card fun f hf => ?_).trans (vertical_card_le_one_G6C Kc y)
+  have hV : ((circleLabelsAt Kc y).filter fun f => ¬ f.isLeft = true).card ≤ 1 := by
+    refine (Finset.card_le_card fun f hf => ?_).trans (vertical_card_le_one Kc y)
     rw [Finset.mem_filter] at hf ⊢
     refine ⟨hf.1, ?_⟩
     rcases f with f | f
@@ -120,107 +120,107 @@ section ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem horizontalLabel_unique_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem horizontalLabel_unique {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hne : (Bs.fibre 0 y).Nonempty) (hM : Bs.fibre 0 y ⊆ Kc.M₂) {ℓ₁ ℓ₂ : Kc.EdgeFaceLabel_BIFc}
-    (h₁ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₁) (h₂ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₂) :
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hne : (Bs.fibre 0 y).Nonempty) (hM : Bs.fibre 0 y ⊆ Kc.M₂) {ℓ₁ ℓ₂ : Kc.EdgeFaceLabel}
+    (h₁ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₁) (h₂ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₂) :
     ℓ₁ = ℓ₂ := by
   by_contra hne'
   obtain ⟨p, hp⟩ := hne
-  exact Set.disjoint_left.mp (C.edgeFaceSet_disjoint_inter_M₂_BCF Z hrd hrd4 hrdc hprem hθ Kc ℓ₁ ℓ₂
+  exact Set.disjoint_left.mp (C.edgeFaceSet_disjoint_inter_M₂ Z hrd hrd4 hrdc hprem hθ Kc ℓ₁ ℓ₂
     hne') ⟨h₁ hp, hM hp⟩ ⟨h₂ hp, hM hp⟩
 
-theorem horizontalLabel_unique_of_mem_image_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem horizontalLabel_unique_of_mem_image {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) (hrem : Kc.remainder ⊆ Bs.source 0)
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (hrem : Kc.remainder ⊆ Bs.source 0)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) {ℓ₁ ℓ₂ : Kc.EdgeFaceLabel_BIFc}
-    (h₁ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₁) (h₂ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc ℓ₂) :
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) {ℓ₁ ℓ₂ : Kc.EdgeFaceLabel}
+    (h₁ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₁) (h₂ : Bs.fibre 0 y ⊆ Kc.edgeFaceSet ℓ₂) :
     ℓ₁ = ℓ₂ :=
-  C.horizontalLabel_unique_G6C Z hrd hrd4 hrdc hprem hθ Kc (circleFibre_nonempty_G6C hrem hy)
-    (circleFibre_subset_M₂_G6C hsat hy) h₁ h₂
+  C.horizontalLabel_unique Z hrd hrd4 hrdc hprem hθ Kc (circleFibre_nonempty hrem hy)
+    (circleFibre_subset_M₂ hsat hy) h₁ h₂
 
-theorem card_circleLabelsAt_le_two_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+theorem card_circleLabelsAt_le_two {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) (hrem : Kc.remainder ⊆ Bs.source 0)
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (hrem : Kc.remainder ⊆ Bs.source 0)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) :
-    ((circleLabelsAt_G6C Kc y).filter fun f => f.isLeft).card ≤ 1 ∧
-      ((circleLabelsAt_G6C Kc y).filter fun f => f.isRight).card ≤ 1 ∧
-      (circleLabelsAt_G6C Kc y).card ≤ 2 := by
-  obtain ⟨hH, h2⟩ := card_le_two_of_horizontal_unique_G6C Kc fun _ _ h₁ h₂ =>
-    C.horizontalLabel_unique_of_mem_image_G6C Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy h₁ h₂
-  exact ⟨hH, vertical_card_le_one_G6C Kc y, h2⟩
+    ((circleLabelsAt Kc y).filter fun f => f.isLeft).card ≤ 1 ∧
+      ((circleLabelsAt Kc y).filter fun f => f.isRight).card ≤ 1 ∧
+      (circleLabelsAt Kc y).card ≤ 2 := by
+  obtain ⟨hH, h2⟩ := card_le_two_of_horizontal_unique Kc fun _ _ h₁ h₂ =>
+    C.horizontalLabel_unique_of_mem_image Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy h₁ h₂
+  exact ⟨hH, vertical_card_le_one Kc y, h2⟩
 
-def circleFaceFun_G6C {Bs : BoundaryGaf02BasesV2 C.toChain} {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
-    CircleFaceLabel74 Kc → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ
-  | .inl ℓ => fun x => er.faceFun ℓ ((actualSlotsV2_BAUGD S).stageProj 1 x)
-  | .inr _ => fun x => S.heightCoord_BIF x / S.scaleMarker_BIF x - 4 * Δ
+def circleFaceFun {Bs : Bases C.toChain} {Kc : CompactSlimChoice Bs}
+    (er : RelativeEdgeRestriction Kc) :
+    CircleFaceLabel74 Kc → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ
+  | .inl ℓ => fun x => er.faceFun ℓ ((actualSlots S).stageProj 1 x)
+  | .inr _ => fun x => S.heightCoord x / S.scaleMarker x - 4 * Δ
 
-theorem circleFaceFun_inl_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc)
-    (ℓ : Kc.EdgeFaceLabel_BIFc) :
-    (fun q => C.circleFaceFun_G6C er (Sum.inl ℓ) (C.toChain.stageMap 0 q)) =
+theorem circleFaceFun_inl_comp {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs} (er : RelativeEdgeRestriction Kc)
+    (ℓ : Kc.EdgeFaceLabel) :
+    (fun q => C.circleFaceFun er (Sum.inl ℓ) (C.toChain.stageMap 0 q)) =
       fun q => er.faceFun ℓ (C.toChain.stageMap 1 q) := by
   funext q
-  rw [C.toChain.stageMap_zero_eq_E_OF1]
+  rw [C.toChain.stageMap_zero_eq_E]
   rfl
 
-theorem circleFaceFun_inr_comp_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc) (u : Unit) :
-    (fun q => C.circleFaceFun_G6C er (Sum.inr u) (C.toChain.stageMap 0 q)) =
+theorem circleFaceFun_inr_comp {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs} (er : RelativeEdgeRestriction Kc) (u : Unit) :
+    (fun q => C.circleFaceFun er (Sum.inr u) (C.toChain.stageMap 0 q)) =
       fun q => C.toChain.heightRatio q - 4 * Δ := by
   funext q
-  rw [C.toChain.stageMap_zero_eq_E_OF1]
+  rw [C.toChain.stageMap_zero_eq_E]
   rfl
 
-theorem circleFaceFuns_surjective_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} (er : BoundaryRelativeEdgeRestrictionV2 Kc)
-    {ℓ : Kc.EdgeFaceLabel_BIFc} {L : Finset (CircleFaceLabel74 Kc)}
+theorem circleFaceFuns_surjective {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs} (er : RelativeEdgeRestriction Kc)
+    {ℓ : Kc.EdgeFaceLabel} {L : Finset (CircleFaceLabel74 Kc)}
     (hL : ∀ f ∈ L, f = Sum.inl ℓ ∨ f = Sum.inr ()) {p : W.Carrier} (hp : p ∈ Bs.source 1)
     (hz : er.faceFun ℓ (C.toChain.stageMap 1 p) = 0) (hT : C.toChain.heightRatio p = 4 * Δ) :
     Surjective fun v : TangentSpace W.model p => fun f : L =>
-      mvfderiv W.model (fun q => C.circleFaceFun_G6C er f (C.toChain.stageMap 0 q)) p v := by
+      mvfderiv W.model (fun q => C.circleFaceFun er f (C.toChain.stageMap 0 q)) p v := by
   classical
   intro wv
   obtain ⟨v, hv⟩ := er.transverse ℓ p hp hz hT
     ((if h : (Sum.inl ℓ : CircleFaceLabel74 Kc) ∈ L then wv ⟨_, h⟩ else 0),
       (if h : (Sum.inr () : CircleFaceLabel74 Kc) ∈ L then wv ⟨_, h⟩ else 0))
   have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
-    (Bs.parent.edgeParent_smooth p (Bs.source_one_subset_edgeParent_BIFc hp)).2.mdifferentiableAt
+    (Bs.parent.edgeParent_smooth p (Bs.source_one_subset_edgeParent hp)).2.mdifferentiableAt
       (by simp)
   refine ⟨v, funext fun f => ?_⟩
   obtain ⟨f, hf⟩ := f
   rcases hL f hf with rfl | rfl
-  · change mvfderiv W.model (fun q => C.circleFaceFun_G6C er (Sum.inl ℓ)
+  · change mvfderiv W.model (fun q => C.circleFaceFun er (Sum.inl ℓ)
       (C.toChain.stageMap 0 q)) p v = _
-    rw [C.circleFaceFun_inl_comp_G6C er ℓ]
+    rw [C.circleFaceFun_inl_comp er ℓ]
     have h1 := congrArg Prod.fst hv
     simp only [hf, ↓reduceDIte] at h1
     exact h1
-  · change mvfderiv W.model (fun q => C.circleFaceFun_G6C er (Sum.inr ())
+  · change mvfderiv W.model (fun q => C.circleFaceFun er (Sum.inr ())
       (C.toChain.stageMap 0 q)) p v = _
-    rw [C.circleFaceFun_inr_comp_G6C er (),
+    rw [C.circleFaceFun_inr_comp er (),
       show (fun q => C.toChain.heightRatio q - 4 * Δ) =
         C.toChain.heightRatio - fun _ => 4 * Δ from rfl,
       mvfderiv_sub hTd mdifferentiableAt_const, mvfderiv_const, sub_zero]

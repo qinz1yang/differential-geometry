@@ -120,7 +120,7 @@ theorem boundaryOriginal_actualSegment_index_nonneg
   rw [← hindexEq]
   exact hgeomIndex
 
-theorem boundaryOriginal_shifted_actual_index_nonneg
+theorem boundaryOriginal_shifted_index_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {J : ModelWithCorners ℝ E E} [J.Boundaryless]
@@ -198,7 +198,7 @@ theorem boundaryOriginal_shifted_actual_index_nonneg
     _ = DifferentialGeometry.Analysis.ODE.indexForm R a 1 Z (deriv Z) Z (deriv Z) :=
       htranslate'
 
-theorem boundaryOriginal_alive_noConj_of_actual_index
+theorem boundaryOriginal_alive_noConj_of_index
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {J : ModelWithCorners ℝ E E} [J.Boundaryless]
@@ -233,7 +233,7 @@ theorem boundaryOriginal_alive_noConj_of_actual_index
         (perpFrameLift (I := J) F Z)) : False := by
   have _hFperp := hFperp
   obtain ⟨a, ha, ha2, Z, hZ, hZa, hZ1, hnegative⟩ :=
-    IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted_actual
+    IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted
       hsol hc hRcont hRsym hy hya hyc hne
   have ha1 : a < 1 := by nlinarith
   have hnonneg := hactualIndex a ⟨ha, ha1⟩ Z hZ hZa hZ1
@@ -326,7 +326,7 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
     intro a ha Z hZ hZa hZ1
     obtain ⟨Γ, hΓ, _hΓeq, hgeo, hmin, hUnit, F', hFbundle', hFdiff', hFpar',
       hFON', hFperp', hRmatch'⟩ := hminSegments a ha
-    have hcoef := boundaryOriginal_shifted_actual_index_nonneg
+    have hcoef := boundaryOriginal_shifted_index_nonneg
       g Γ R F' a ha hΓ hgeo hmin hUnit hFbundle' hFdiff' hFpar' hFON' hFperp'
       hRmatch' Z hZ hZa hZ1
     have hindexEq : indexForm (I := J) g γ a 1
@@ -356,13 +356,13 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
       rw [hRmatch t (lt_of_lt_of_le ha.1 ht'.1)]
     rw [hindexEq, ← hRtoActual]
     exact hcoef
-  exact boundaryOriginal_alive_noConj_of_actual_index g γ F R c hFdiff hFpar hFON
+  exact boundaryOriginal_alive_noConj_of_index g γ F R c hFdiff hFpar hFON
     hFperp hRmatch hRcont hRsym hsol hc hy hya hyc hne hactualIndex
 
 private theorem boundaryOriginalAdapter_infty_ne_zero :
     (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
-theorem boundaryOriginal_cornerPole_noConj_of_actual_index
+theorem boundaryOriginal_cornerPole_noConj_of_index
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -410,7 +410,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_actual_index
     hsol hc hy hya hyc hne hactualIndex
   have _hboundary := hp
   have _hlimit := hPole
-  exact boundaryOriginal_alive_noConj_of_actual_index k γ F R c
+  exact boundaryOriginal_alive_noConj_of_index k γ F R c
     hFdiff hFpar hFON hFperp hRmatch hRcont hRsym hsol hc hy hya hyc hne hactualIndex
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

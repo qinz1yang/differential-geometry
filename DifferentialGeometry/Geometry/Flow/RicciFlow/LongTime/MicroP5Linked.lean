@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ def P5Linked_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
       ∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)
 
 theorem P5Linked_O13.toP5_O3 {Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ}
-    (h : P5Linked_O13 Hp) : P5_O3 Hp := by
+    (h : P5Linked_O13 Hp) : hasLateLargeCapWindows Hp := by
   intro D ζ m hζ
   obtain ⟨T, hT⟩ := h D ζ m hζ
   refine ⟨T, fun n => ?_⟩

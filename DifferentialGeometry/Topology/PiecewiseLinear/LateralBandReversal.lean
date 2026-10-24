@@ -74,7 +74,7 @@ theorem exists_lateral_band_reversal {X Y : Type*} [TopologicalSpace X]
 theorem IsPLHomeomorphOn.lateralBandReverse {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {g : (Fin 3 → ℝ) × ℝ → E} {R : Set E}
     (hg : IsPLHomeomorphOn g (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) R) :
-    IsPLHomeomorphOn (lateralBandReverse g) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) R := by
+    IsPLHomeomorphOn (PiecewiseLinear.lateralBandReverse g) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) R := by
   let _ : Finite (simplexBoundary (stdVertices 1) (stdVertices_affineIndependent 1)).faces :=
     (simplexBoundary_faces_finite _ _).to_subtype
   have hpoly : IsPolyhedron (stdSimplexBoundary 2) := by

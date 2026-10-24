@@ -20,18 +20,18 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 namespace BoundaryCollarPacket
 
 variable {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem cuspCore_disjoint_of_subset_zeroBall_BCG6K {P : BoundaryCollarPacket W g K A w₀ ε}
+theorem cuspCore_disjoint_of_subset_zeroBall {P : BoundaryCollarPacket W g K A w₀ ε}
     {u v : Fin P.cusp.count → W.Carrier → ℝ} {ζ : Type*} {Zb : ζ → Set W.Carrier}
-    (h : P.BoundaryCuspCoreSpec_BCG6K u v Zb) {Z : Set W.Carrier} {j : ζ} (hZ : Z ⊆ Zb j)
-    (b : Fin P.cusp.count) : Disjoint (P.cuspCore_BCG6K b u v) Z :=
+    (h : P.BoundaryCuspCoreSpec u v Zb) {Z : Set W.Carrier} {j : ζ} (hZ : Z ⊆ Zb j)
+    (b : Fin P.cusp.count) : Disjoint (P.cuspCore b u v) Z :=
   (h.disjoint_original_zero_balls b j).mono_right hZ
 
 end BoundaryCollarPacket
@@ -47,7 +47,7 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-def zeroIndex_BCG6K : Type :=
+def zeroIndex : Type :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
@@ -55,7 +55,7 @@ def zeroIndex_BCG6K : Type :=
   letI := S.family.instMetricC
   {z : W.pieceInterior ⊤ // z ∈ S.family.zero.centres}
 
-def zeroBall_BCG6K (z : S.zeroIndex_BCG6K) : Set W.Carrier :=
+def zeroBall (z : S.zeroIndex) : Set W.Carrier :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
@@ -63,7 +63,7 @@ def zeroBall_BCG6K (z : S.zeroIndex_BCG6K) : Set W.Carrier :=
   letI := S.family.instMetricC
   riemannianBallOf g z.1.val (S.family.zero.zero z.1 z.2).radius
 
-theorem geometric_alternative_BCG6K :
+theorem geometric_alternative :
     (∃ (i j : Fin S.packet.cusp.count), i ≠ j ∧
         ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
           (∀ p, D p ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
@@ -71,32 +71,32 @@ theorem geometric_alternative_BCG6K :
       ((∀ i j : Fin S.packet.cusp.count, i ≠ j →
         Disjoint ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
           ((S.packet.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
-        ∀ (z : S.zeroIndex_BCG6K) (i : Fin S.packet.cusp.count),
-          Disjoint (S.zeroBall_BCG6K z)
+        ∀ (z : S.zeroIndex) (i : Fin S.packet.cusp.count),
+          Disjoint (S.zeroBall z)
             ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) := by
   rcases S.geometric_cases with hprod | ⟨hsep, hZ, -⟩
   · exact Or.inl hprod
   · exact Or.inr ⟨fun i j hij => (hsep i j hij).1, fun z i => hZ z.1 z.2 i⟩
 
-theorem boundaryGeometricOutput_supply_BCG6K
+theorem boundaryGeometricOutput_supply
     {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
     (hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
     (hBI : ∀ i x, |u i x - (S.packet.block i x).1| < εd ∧ |v i x - (S.packet.block i x).2| < εd)
-    (hBFM : ∀ i, ∀ x ∈ S.packet.safeBand_BAUGA i, v i x = 1)
-    (hBD : ∀ i, ∀ x ∈ S.packet.collarBand_BAUGA i, 38 ≤ S.packet.height i x →
+    (hBFM : ∀ i, ∀ x ∈ S.packet.safeBand i, v i x = 1)
+    (hBD : ∀ i, ∀ x ∈ S.packet.collarBand i, 38 ≤ S.packet.height i x →
       S.packet.height i x ≤ 42 →
       ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.packet.height i z) x y| ≤
         c₃ * Real.sqrt (g.inner x y y)) :
-    BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket u v
-      S.zeroBall_BCG6K :=
-  S.packet.toBoundaryCollarPacket.boundaryGeometricOutput_BCG6K
-    (cuspTolerance_le_thousandth_BCUSP1 _ _ _) hu
-    hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall_BCG6K S.geometric_alternative_BCG6K
+    BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket u v
+      S.zeroBall :=
+  S.packet.toBoundaryCollarPacket.boundaryGeometricOutput
+    (cuspTolerance_le_thousandth _ _ _) hu
+    hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall S.geometric_alternative
 
-theorem cuspCore_disjoint_of_subset_supplyZeroBall_BCG6K
+theorem cuspCore_disjoint_of_subset_supplyZeroBall
     {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
-    (h : S.packet.toBoundaryCollarPacket.BoundaryCuspCoreSpec_BCG6K u v S.zeroBall_BCG6K)
+    (h : S.packet.toBoundaryCollarPacket.BoundaryCuspCoreSpec u v S.zeroBall)
     {κ : Type*} (Z : κ → Set W.Carrier) (c : κ → W.pieceInterior ⊤)
     (hZ : ∀ k,
       letI := inducedMetricSpace S.completion.metric
@@ -107,10 +107,10 @@ theorem cuspCore_disjoint_of_subset_supplyZeroBall_BCG6K
       ∃ hk : c k ∈ S.family.zero.centres,
         Z k ⊆ riemannianBallOf g (c k).val (S.family.zero.zero (c k) hk).radius)
     (i : Fin S.packet.cusp.count) (k : κ) :
-    Disjoint (S.packet.cuspCore_BCG6K i u v) (Z k) := by
+    Disjoint (S.packet.cuspCore i u v) (Z k) := by
   obtain ⟨hk, hsub⟩ := hZ k
-  exact BoundaryCollarPacket.cuspCore_disjoint_of_subset_zeroBall_BCG6K h
-    (j := (⟨c k, hk⟩ : S.zeroIndex_BCG6K)) hsub i
+  exact BoundaryCollarPacket.cuspCore_disjoint_of_subset_zeroBall h
+    (j := (⟨c k, hk⟩ : S.zeroIndex)) hsub i
 
 end BoundarySupplyCore
 

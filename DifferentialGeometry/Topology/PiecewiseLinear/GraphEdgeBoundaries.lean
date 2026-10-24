@@ -127,8 +127,8 @@ theorem isPLCellOn_section34GraphEdgeArc_with_rim_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex)
-    (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦')
-    (het : Section34Incident e.1 t.1) :
+    (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦')
+    (het : Incident e.1 t.1) :
     IsPLCellOn 1 (section34GraphSplitCell 𝒦 𝒦' e ∩
       section34GraphResidualCell 𝒦 𝒦' t.1)
       ((section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' t.1) ∩
@@ -309,7 +309,7 @@ open Classical in
 theorem isPLCellOn_section34GraphEdgeArc_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (a : Section34EdgeArcIndex 𝒦 𝒦') :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (a : EdgeArcIndex 𝒦 𝒦') :
     IsPLCellOn 1 (section34GraphCutFamily 𝒦 𝒦' (.edgeArc a))
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
         section34GraphCutFamily 𝒦 𝒦' m) := by
@@ -342,10 +342,10 @@ theorem isPLCellOn_section34GraphEdgeArc_proper_faces
       have hsmall : q.card ≤ 2 := by omega
       have hem := section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap hqK hsmall
       exact Set.notMem_empty x (hem ▸ hxRq)
-    let s : Section34SimplexIndex 𝒦 3 := ⟨q, hqK, hqcard⟩
+    let s : SimplexIndex 𝒦 3 := ⟨q, hqK, hqcard⟩
     have hes := (section34GraphSplitCell_inter_simplexBody_nonempty_iff
       hsub hmap a.1.2 hqK).mp ⟨x, hxE, hxq⟩
-    let p : Section34MarkIndex 𝒦 𝒦' := ⟨(s, a.1.2), hes⟩
+    let p : MarkIndex 𝒦 𝒦' := ⟨(s, a.1.2), hes⟩
     have hsubR : section34GraphResidualCell 𝒦 𝒦' q ⊆
         section34GraphResidualCell 𝒦 𝒦' a.1.1.1 :=
       section34GraphResidualCell_mono_of_incident

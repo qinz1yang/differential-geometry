@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem birth_of_Nf_TH {Nf Cb Q s : ℝ} (hCb : 0 < Cb) (hNf : 1 / Cb ≤ Nf) (hQ : 0 < Q)
+theorem birth_of_Nf {Nf Cb Q s : ℝ} (hCb : 0 < Cb) (hNf : 1 / Cb ≤ Nf) (hQ : 0 < Q)
     (h : Nf * Q ≤ s) : Q ≤ Cb * s := by
   have h1 : 1 ≤ Cb * Nf := by
     have := mul_le_mul_of_nonneg_left hNf hCb.le
@@ -21,7 +21,7 @@ theorem birth_of_Nf_TH {Nf Cb Q s : ℝ} (hCb : 0 < Cb) (hNf : 1 / Cb ≤ Nf) (h
   have h2 := mul_le_mul_of_nonneg_left h hCb.le
   nlinarith [mul_le_mul_of_nonneg_right h1 hQ.le]
 
-theorem scalarMismatch_TH {c Nf Q s S : ℝ} (hc : 0 < c) (hNf : 2 / c ≤ Nf) (hQ : 0 < Q)
+theorem scalarMismatch {c Nf Q s S : ℝ} (hc : 0 < c) (hNf : 2 / c ≤ Nf) (hQ : 0 < Q)
     (hb : Nf * Q ≤ s) (hlow : c * s ≤ S) (hS : S < 2 * Q) : False := by
   have h2 : 2 ≤ c * Nf := by
     have := mul_le_mul_of_nonneg_left hNf hc.le
@@ -31,7 +31,7 @@ theorem scalarMismatch_TH {c Nf Q s S : ℝ} (hc : 0 < c) (hNf : 2 / c ≤ Nf) (
 
 namespace RetainedCoreHistory
 
-theorem r4HnotC_core_TH (Ctime : ℝ≥0) :
+theorem r4HnotC_core (Ctime : ℝ≥0) :
     ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n, 0 < δ₀ n) ∧
     ∀ {K : ℕ → RetainedCoreHistory.{u}} (t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y' : ∀ n, ((K n).toHistory.stageAt (t n)).Carrier) {Q Tn : ℕ → ℝ},
@@ -55,9 +55,9 @@ theorem r4HnotC_core_TH (Ctime : ℝ≥0) :
         (pF n).delta ((K n).time i.succ) ≤ δ₀ n) →
       (∀ (n : ℕ) i hi b, Nf n * Q n ≤ ((recordsK n i hi).static b).neck.scale) →
       (∀ (n : ℕ) i hi b, 1 ≤ a₀K n * ((recordsK n i hi).static b).neck.scale) →
-      J10ResE3_JT K t y' qK T₀K recordsK := by
-  have h1 := fun n : ℕ => capWindow_trace_localDt_theta_P6HN.{u} (1 - 1 / ((n : ℝ) + 2))
-    (by linarith [half_le_thetaCap_HNF n]) (thetaCap_lt_one_HNF n)
+      J10ResE3 K t y' qK T₀K recordsK := by
+  have h1 := fun n : ℕ => capWindow_trace_localDt_theta.{u} (1 - 1 / ((n : ℝ) + 2))
+    (by linarith [half_le_thetaCap n]) (thetaCap_lt_one n)
   choose c C' hc hC' hall using h1
   choose Cb hCb hD using fun n => hall n Ctime
   choose Rw hRw m₀ hm₀ ζ δ₀ hζ hζ2 hδ h4 using fun n : ℕ => hD n ((n : ℝ) + 1) (by positivity)
@@ -65,7 +65,7 @@ theorem r4HnotC_core_TH (Ctime : ℝ≥0) :
     fun n => lt_of_lt_of_le one_pos (le_max_left _ _), hζ, hδ, ?_⟩
   intro K t y' Q Tn hQ htT hscal hslab qK T₀K recordsK pF a₀K recordsF hcanK hacc hrad hord hHI
     hδF hbirth hbirthA n jn hjt htj yG hyG
-  refine (K n).not_capWindowPoint_prefix_of_late_P6N jn.castSucc (recordsK n) yG ?_
+  refine (K n).not_capWindowPoint_prefix_of_late jn.castSucc (recordsK n) yG ?_
   rintro ⟨i, hi, hl, A, b, x, hx, hxn, hage⟩
   have hq : 0 < ((recordsK n i hi).static b).neck.scale :=
     ((recordsK n i hi).static b).neck.scale_pos
@@ -74,7 +74,7 @@ theorem r4HnotC_core_TH (Ctime : ℝ≥0) :
   have hNf2 : 2 / c n ≤ max 1 (max (1 / Cb n) (2 / c n)) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have hbirth' : Q n ≤ Cb n * ((recordsK n i hi).static b).neck.scale :=
-    birth_of_Nf_TH (hCb n) hNf1 (hQ n) (hbirth n i hi b)
+    birth_of_Nf (hCb n) hNf1 (hQ n) (hbirth n i hi b)
   have hEv : (K n).EventSlabsDerivative Ctime (Q n) jn.castSucc := by
     intro j' hj'
     have hle : (K n).time j'.succ ≤ (K n).time jn.castSucc :=
@@ -93,7 +93,7 @@ theorem r4HnotC_core_TH (Ctime : ℝ≥0) :
   have hact : (K n).toHistory.activeStage (t n) = jn.castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6X jn (t n) hjt.le htj
   have hsc := (K n).scalar_of_incoming_P6X jn hact.symm (t n : ℝ) yG (y' n) hyG
-  refine scalarMismatch_TH (hc n) hNf2 (hQ n) (hbirth n i hi b) hlow ?_
+  refine scalarMismatch (hc n) hNf2 (hQ n) (hbirth n i hi b) hlow ?_
   rw [← hsc]
   exact hscal n
 

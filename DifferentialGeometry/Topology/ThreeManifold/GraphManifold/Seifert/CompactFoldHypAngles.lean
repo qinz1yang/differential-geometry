@@ -24,8 +24,6 @@ theorem twoCircle_rescale (a b A B w P g : ℝ) (hg : 0 < g) :
     · rw [Real.sqrt_eq_zero'.2 hP.le, Real.sqrt_eq_zero'.2 (by nlinarith)]
       ring
 
-
-
 theorem hasDerivAt_im_curve {γ : ℝ → ℂ} {V : ℂ} (h : HasDerivAt γ V 0) :
     HasDerivAt (fun t => (γ t).im) V.im 0 := by
   refine (imCLM.hasFDerivAt.comp_hasDerivAt 0 h).congr_deriv ?_
@@ -68,12 +66,11 @@ theorem hasDerivAt_norm_mob_hcirc_coord {v z a u : ℂ} (hu : ‖u‖ = 1) (hv :
     ring_nf
   have e2 : normSq (mob v a) = s ^ 2 := by
     rw [hq, map_mul, map_mul, Complex.normSq_conj, Complex.normSq_eq_norm_sq u, hu,
-      normSq_ofReal, Complex.normSq_eq_norm_sq (exp _), Complex.norm_exp_ofReal_mul_I]
+      normSq_ofReal, Complex.normSq_eq_norm_sq (exp _), _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   refine h.congr_deriv ?_
   rw [e1, e2, Complex.mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
   ring
-
 
 theorem contDiffAt_normSq_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
     ContDiffAt ℝ ∞ (fun u => normSq (f u)) z := by
@@ -147,7 +144,7 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
   have hdd := hasDerivAt_norm_mob_hcirc_coord hu hv hz ha hne' hφ
   have hs1 : s < 1 := by
     have h1 : ‖(s : ℂ) * exp ((α : ℂ) * I)‖ = s := by
-      rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+      rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
         Real.norm_eq_abs, abs_of_pos hs0]
     rw [← h1, ← hφ, norm_mul, hu, one_mul]
     exact norm_mob_lt_one hv ha

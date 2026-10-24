@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarRegimeCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedForwardRegularCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_regularized_scalar_bad_sequence_CXSP
+theorem exists_regularized_scalar_bad_sequence
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {A : ℝ} (hA : 0 < A)
     (idx : ℕ → ℕ)
@@ -91,7 +92,7 @@ theorem exists_regularized_scalar_bad_sequence_CXSP
     have hhigh : (i : ℝ) + 1 < Rold i * r i ^ 2 := hbad i
     have hi : 0 ≤ (i : ℝ) := Nat.cast_nonneg i
     linarith
-  have hsingle (i : ℕ) := exists_forward_regular_seed_same_flow_CXSP F (idx i)
+  have hsingle (i : ℕ) := exists_forward_regular_seed_same_flow F (idx i)
     (t i) (p i) (x i) (η := 1 / ((i : ℝ) + 1)) hA (ht i) (htime i)
     (hsmall i) (hvol i) (hx i) (hRold i) (by positivity)
   choose N hN τ htτ hshift hupper s hs hstage p' x' hp' hx' htime' hsmall' hvol' hball' hR'
@@ -131,7 +132,7 @@ theorem exists_regularized_scalar_bad_sequence_CXSP
     (fun _ => rfl), hρ, hτpos, htime', hsmall', hvol', hball', hR', hRnew, hproduct,
     hescape', hratio', hlate', hshift', ?_⟩
   intro q
-  exact seed_ratio_regime_subsequence_CXSP ρ (fun i => q.neckRadius (τ i))
+  exact seed_ratio_regime_subsequence ρ (fun i => q.neckRadius (τ i))
     (fun i => q.neckRadius_pos _ (τ i).2.1)
 
 end DifferentialGeometry.RicciFlow.LongTime

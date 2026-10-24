@@ -15,22 +15,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 theorem exists_section34_vertex_scales_with_sum_margins
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (cap : Section34VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
-    (margin : Section34EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
-    ∃ ε : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)
+    (margin : EdgeIndex 𝒦 𝒦' → ℝ) (hmargin : ∀ e, 0 < margin e) :
+    ∃ ε : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       ∀ e, ε (ends e).1 + ε (ends e).2 < margin e := by
   classical
-  have hw (w : Section34VertexIndex 𝒦 𝒦') :
+  have hw (w : VertexIndex 𝒦 𝒦') :
       ∃ r : ℝ, 0 < r ∧ r < cap w ∧
         ∀ e, w = (ends e).1 ∨ w = (ends e).2 → r < margin e / 2 := by
-    let I := {e : Section34EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
+    let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
     let : Finite I := section34_incident_edges_finite hends w
     let d : Option I → ℝ := fun i => i.elim (cap w) (fun e => margin e.1 / 2)
     have hd : ∀ i, 0 < d i := by
@@ -51,14 +51,14 @@ theorem exists_section34_vertex_scales_with_sum_margins
   linarith
 
 variable {M₂ : Type u} [MetricSpace M₂]
-  {h : M₁ → M₂} {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {ε δ : Section34VertexIndex 𝒦 𝒦' → ℝ}
+  {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε δ : VertexIndex 𝒦 𝒦' → ℝ}
 
 theorem section34CellThickening_mono (hδε : ∀ w, δ w ≤ ε w)
-    (w : Section34VertexIndex 𝒦 𝒦') :
+    (w : VertexIndex 𝒦 𝒦') :
     section34CellThickening h Cp δ w ⊆ section34CellThickening h Cp ε w := by
   intro y hy
   obtain ⟨x, hx, hxy⟩ := mem_iUnion₂.mp hy
@@ -66,11 +66,11 @@ theorem section34CellThickening_mono (hδε : ∀ w, δ w ≤ ε w)
 
 variable [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 
-theorem Section34VertexPreparation.mono
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends
+theorem VertexPreparation.mono
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hδ : ∀ w, 0 < δ w) (hδε : ∀ w, δ w ≤ ε w) :
-    Section34VertexPreparation U 𝒦 𝒦' h src Q ends
+    VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ δ := by
   rcases hprep with
     ⟨_, hcc, hsub, hchart, hcp, hmark, hQ, hlf, hends, hcircle, hreg, htorus,
@@ -78,7 +78,7 @@ theorem Section34VertexPreparation.mono
       hball, hballSum, hccDist, hcpDist, hbbDist, haaDist, hbbDist', habDist,
       hbccDist, hbcsDist, hgraphDist, hmarkDist, hforeignDist, hdisjDist, hsnDist,
       hcore, hcover, hstable, hcoreDist, hvertexDist, hnonadj, hoverlap⟩
-  have hsum (v w : Section34VertexIndex 𝒦 𝒦') : δ v + δ w ≤ ε v + ε w :=
+  have hsum (v w : VertexIndex 𝒦 𝒦') : δ v + δ w ≤ ε v + ε w :=
     add_le_add (hδε v) (hδε w)
   refine ⟨hδ, hcc, hsub, hchart, hcp, hmark, hQ, hlf, hends, hcircle, hreg, htorus,
     hincident, hdisj, haa, hbb, htb, hbs, hbc, hcirclebc, hab, hcomp, hgen,

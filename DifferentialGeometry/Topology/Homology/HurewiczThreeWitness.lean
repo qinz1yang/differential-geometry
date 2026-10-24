@@ -2,7 +2,6 @@ import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 import Mathlib.GroupTheory.PushoutI
 import Mathlib.Topology.Subpath
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeSphereGenerator
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
 import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
@@ -18,6 +17,16 @@ import DifferentialGeometry.Topology.LocalDegree.SphereDegree
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+import DifferentialGeometry.Topology.Homology.HurewiczCube
+import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+import DifferentialGeometry.Topology.Homology.LiftedSphere
+import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNonvacuity
+import DifferentialGeometry.Topology.Homology.SphereGenerator
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.Topology.Homotopy.BasepointTransport
+import DifferentialGeometry.Topology.Homotopy.CubeCompactification
 
 noncomputable section
 

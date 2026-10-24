@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 set_option autoImplicit false
 
@@ -13,9 +15,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventSlabsDerivative_of_supply_last_P6KS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventSlabsDerivative_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q : ℝ}
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q : ℝ}
     (hQ : ∀ t : ℝ, 0 ≤ t →
       t < (F.tower.history n).time (Fin.last (F.tower.history n).eventCount) →
       (ρ t ^ 2)⁻¹ ≤ Q) :
@@ -32,67 +34,50 @@ theorem eventSlabsDerivative_of_supply_last_P6KS {P : OrientedThreeStage.{u}} {g
   refine (hTD.1 n j y t ht ((hQ t h0 htL).trans_lt hR)).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _)
 
-theorem hslabK_of_supply_last_P6KS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hslabK_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀)
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) (ind : ℕ → ℕ) (Qs : ℕ → ℝ)
     (hQs : ∀ n, (ρ ((F.tower.history (ind n)).time
       (Fin.last (F.tower.history (ind n)).eventCount)) ^ 2)⁻¹ ≤ Qs n) :
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) := fun n =>
-  eventSlabsDerivative_of_supply_last_P6KS hTD hC (ind n) fun _ ht0 htL =>
-    ceil_of_antitone_P6KS hρ hpos (hQs n) ht0 htL.le
+  eventSlabsDerivative_of_supply_last hTD hC (ind n) fun _ ht0 htL =>
+    ceil_of_antitone hρ hpos (hQs n) ht0 htL.le
 
-theorem ceil_of_ratio_P6KS {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+theorem ceil_of_ratio {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     {σ T Q : ℝ} (hσ : 0 ≤ σ) (hT : T ≤ σ + τ₀) (hQ : Λ ^ 2 * (ρ σ ^ 2)⁻¹ ≤ Q) :
     ∀ t : ℝ, 0 ≤ t → t ≤ T → (ρ t ^ 2)⁻¹ ≤ Q := by
   intro t ht0 htT
-  have hs2 : 0 < ρ σ ^ 2 := pow_pos (hpos σ hσ) 2
-  have ht2 : 0 < ρ t ^ 2 := pow_pos (hpos t ht0) 2
-  have hΛ2 : 1 ≤ Λ ^ 2 := one_le_pow₀ hΛ
-  have hinv0 : 0 ≤ (ρ σ ^ 2)⁻¹ := (inv_pos.mpr hs2).le
-  rcases le_or_gt t σ with hts | hst
-  · have hle : (ρ t ^ 2)⁻¹ ≤ (ρ σ ^ 2)⁻¹ :=
-      ceil_of_antitone_P6KS hρ hpos le_rfl ht0 hts
-    calc (ρ t ^ 2)⁻¹ ≤ (ρ σ ^ 2)⁻¹ := hle
-      _ = 1 * (ρ σ ^ 2)⁻¹ := (one_mul _).symm
-      _ ≤ Λ ^ 2 * (ρ σ ^ 2)⁻¹ := mul_le_mul_of_nonneg_right hΛ2 hinv0
-      _ ≤ Q := hQ
-  · have hr : ρ σ ≤ Λ * ρ t := hratio σ t hσ hst.le (htT.trans hT)
-    have hsq : ρ σ ^ 2 ≤ Λ ^ 2 * ρ t ^ 2 := by
-      have := pow_le_pow_left₀ (hpos σ hσ).le hr 2
-      rwa [mul_pow] at this
-    have hΛpos : 0 < Λ ^ 2 := zero_lt_one.trans_le hΛ2
-    have key : (ρ t ^ 2)⁻¹ = Λ ^ 2 * (Λ ^ 2 * ρ t ^ 2)⁻¹ := by
-      field_simp
-    calc (ρ t ^ 2)⁻¹ = Λ ^ 2 * (Λ ^ 2 * ρ t ^ 2)⁻¹ := key
-      _ ≤ Λ ^ 2 * (ρ σ ^ 2)⁻¹ := mul_le_mul_of_nonneg_left (inv_anti₀ hs2 hsq) hΛpos.le
-      _ ≤ Q := hQ
+  have hbound := DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn_of_ratio
+    (ρ := ρ) hpos hσ hΛ (fun t ht0 htσ => hρ ht0 hσ htσ)
+    (fun t hσt htτ => hratio σ t hσ hσt htτ) t ht0 (htT.trans hT)
+  exact hbound.trans hQ
 
-theorem ceiling_of_C127prime_minInd_gen_P6KS {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+theorem ceiling_of_C127prime_minInd_gen {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
     (hsel : Tno - σo ≤ r ^ 2 / 2) (hτ : 1 + r ^ 2 / 2 ≤ τ₀) (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) :
     (ρ H ^ 2)⁻¹ ≤ Q := by
   have hT : H ≤ σo + τ₀ := by linarith
-  exact ceil_of_ratio_P6KS hρ hpos hΛ hratio hσo hT hQ H hH0 le_rfl
+  exact ceil_of_ratio hρ hpos hΛ hratio hσo hT hQ H hH0 le_rfl
 
-theorem ceiling_of_C127prime_minInd_P6KS {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+theorem ceiling_of_C127prime_minInd {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀) (hΛ : 1 ≤ Λ)
     (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
     (hsel : Tno - σo ≤ r ^ 2 / 2) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) : (ρ H ^ 2)⁻¹ ≤ Q := by
   have hr2 : r ^ 2 ≤ 1 := pow_le_one₀ hr0 hr1
-  exact ceiling_of_C127prime_minInd_gen_P6KS hρ hpos hΛ hratio hσo hH0 hind hsel
+  exact ceiling_of_C127prime_minInd_gen hρ hpos hΛ hratio hσo hH0 hind hsel
     (by linarith) hQ
 
-theorem hslabK_of_C127prime_minInd_P6KS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hslabK_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀)
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)
     (hΛ : 1 ≤ Λ) (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     (ind : ℕ → ℕ) (Tno σo r Qs : ℕ → ℝ) (hσo : ∀ n, 0 ≤ σo n)
@@ -100,14 +85,14 @@ theorem hslabK_of_C127prime_minInd_P6KS {P : OrientedThreeStage.{u}} {g : P.Metr
     (hr0 : ∀ n, 0 ≤ r n) (hr1 : ∀ n, r n ≤ 1) (hQs : ∀ n, Λ ^ 2 * (ρ (σo n) ^ 2)⁻¹ ≤ Qs n) :
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) :=
-  hslabK_of_supply_P6KS hTD hC hρ hpos ind Qs fun n =>
-    ceiling_of_C127prime_minInd_P6KS hρ hpos hτ₀ hΛ hratio (hσo n)
+  hslabK_of_supply hTD hC hρ hpos ind Qs fun n =>
+    ceiling_of_C127prime_minInd hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQs n)
 
-theorem hfinalDt_of_C127prime_minInd_P6KS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hfinalDt_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀)
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)
     (hΛ : 1 ≤ Λ) (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) (Tno σo r Qo : ℕ → ℝ)
@@ -115,13 +100,13 @@ theorem hfinalDt_of_C127prime_minInd_P6KS {P : OrientedThreeStage.{u}} {g : P.Me
     (hsel : ∀ n, Tno n - σo n ≤ r n ^ 2 / 2) (hr0 : ∀ n, 0 ≤ r n) (hr1 : ∀ n, r n ≤ 1)
     (hQo : ∀ n, Λ ^ 2 * (ρ (σo n) ^ 2)⁻¹ ≤ Qo n) :
     let K : ℕ → RetainedCoreHistory.{u} := fun n =>
-      (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
+      (F.tower.history (ind n)).rescale (c n) (hc n)
     (∀ n, (K n).EventSlabsDerivative Ctime₀ (c n * Qo n) (Fin.last (K n).eventCount)) ∧
       (∀ n (hfin : (K n).time (Fin.last (K n).eventCount) < (K n).horizon),
         (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).DerivativeBoundBefore
           Ctime₀ (c n * Qo n) (K n).horizon) :=
-  hfinalDt_of_supply_P6KS hTD hC hρ hpos ind c hc Qo fun n =>
-    ceiling_of_C127prime_minInd_P6KS hρ hpos hτ₀ hΛ hratio (hσo n)
+  hfinalDt_of_supply hTD hC hρ hpos ind c hc Qo fun n =>
+    ceiling_of_C127prime_minInd hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQo n)
 

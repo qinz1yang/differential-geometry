@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniformTransport
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +24,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M}
   {eps eps' C1 C2 m : ℝ} {x : M}
 
-theorem hasMargins_monoEps_P6ST2 {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
+theorem hasMargins_monoEps {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) : (W.monoEps heps hsmall).HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
   have halt : (W.monoEps heps hsmall).alternative =
@@ -56,7 +59,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-structure BufferedFootprintData_P6ST2 (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
+structure BufferedFootprintData (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
     (q : Q.Carrier) (ηout C1 C2 m : ℝ) (k : ℕ) where
   ηout_lt : ηout < 1 / 11
   one_le_C1 : 1 ≤ C1
@@ -88,9 +91,9 @@ structure BufferedFootprintData_P6ST2 (E : MetricCutCapEvent P Q a s) (p : P.Car
     Tendsto (fun n => (E.incoming.flow.base.metric (v n)).inner p u u) atTop
       (𝓝 (E.outputMetric.inner q w w))
 
-structure BufferedTransferData_P6ST2 (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
+structure BufferedTransferData (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
     (q : Q.Carrier) (ηfine ηout C1 C2 m : ℝ) (k : ℕ) extends
-    E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k where
+    E.BufferedFootprintData p q ηout C1 C2 m k where
   ηfine_le : ηfine ≤ neckModelTolerance (ηout / 2)
   fine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n)) ηfine
     C1 C2 p, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m
@@ -98,31 +101,31 @@ structure BufferedTransferData_P6ST2 (E : MetricCutCapEvent P Q a s) (p : P.Carr
 variable {E : MetricCutCapEvent P Q a s} {p : P.Carrier} {q : Q.Carrier}
   {ηfine ηout C1 C2 m : ℝ} {k : ℕ}
 
-def BufferedTransferData_P6ST2.ofFootprint_P6ST2
-    (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k)
+def BufferedTransferData.ofFootprint
+    (D : E.BufferedFootprintData p q ηout C1 C2 m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
       ηfine C1 C2 p, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m) :
-    E.BufferedTransferData_P6ST2 p q ηfine ηout C1 C2 m k :=
+    E.BufferedTransferData p q ηfine ηout C1 C2 m k :=
   { D with ηfine_le := hle, fine := hfine }
 
-theorem BufferedFootprintData_P6ST2.ratio_tendsto_one
-    (D : E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) :
+theorem BufferedFootprintData.ratio_tendsto_one
+    (D : E.BufferedFootprintData p q ηout C1 C2 m k) :
     Tendsto (fun n => metricScalarAt (E.incoming.flow.base.metric (D.v n)) p /
       metricScalarAt E.outputMetric q) atTop (𝓝 1) := by
   have h := D.scalar_tendsto.div_const (metricScalarAt E.outputMetric q)
   rwa [div_self D.Q_pos.ne'] at h
 
-theorem BufferedTransferData_P6ST2.ηfine_lt_ηout
-    (D : E.BufferedTransferData_P6ST2 p q ηfine ηout C1 C2 m k) :
+theorem BufferedTransferData.ηfine_lt_ηout
+    (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) :
     0 < ηfine ∧ ηfine < ηout ∧ ηout < 1 / 11 := by
   obtain ⟨n, W, -, -⟩ := D.fine.exists
   have h0 : 0 < ηfine := W.eps_pos
   have h1 : ηfine ≤ ηout / 2 := D.ηfine_le.trans (neckModelTolerance_le _)
   exact ⟨h0, by linarith, D.ηout_lt⟩
 
-theorem BufferedTransferData_P6ST2.gradient_bound
-    (D : E.BufferedTransferData_P6ST2 p q ηfine ηout C1 C2 m k) {C2' : ℝ} (hC : C2 ≤ C2')
+theorem BufferedTransferData.gradient_bound
+    (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) {C2' : ℝ} (hC : C2 ≤ C2')
     (w : TangentSpace I3 q) :
     |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
       C2' * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
@@ -144,8 +147,8 @@ theorem BufferedTransferData_P6ST2.gradient_bound
   exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem spatialWitness_of_bufferedTransfer_P6ST2
-    (D : E.BufferedTransferData_P6ST2 p q ηfine ηout C1 C2 m k) {C1out C2out : ℝ}
+theorem spatialWitness_of_bufferedTransfer
+    (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) :
     ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout := by
@@ -165,7 +168,7 @@ theorem spatialWitness_of_bufferedTransfer_P6ST2
   have hnt : neckModelTolerance (ηout / 2) < 1 / 11 :=
     (neckModelTolerance_le _).trans_lt (by linarith)
   have hW'c := hWc.mono_eps hle hnt hle hnt
-  have hW'm := hasMargins_monoEps_P6ST2 hWm hle hnt
+  have hW'm := hasMargins_monoEps hWm hle hnt
   have h2α : 2 * (ηout / 2) = ηout := by ring
   have hord : max 2 ⌈(2 * (ηout / 2))⁻¹⌉₊ ≤ k := by
     rw [h2α]

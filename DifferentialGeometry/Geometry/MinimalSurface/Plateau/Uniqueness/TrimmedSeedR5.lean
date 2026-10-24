@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskConsumer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
+import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem diskExtension_affineSubdisk_R5 {Y : Type*} [TopologicalSpace Y] (q : C(closedDisk, Y))
+theorem diskExtension_affineSubdisk {Y : Type*} [TopologicalSpace Y] (q : C(closedDisk, Y))
     (r : ℝ) {w : ℂ} (hw : w ∈ closedBall (0 : ℂ) 1) :
     diskExtension (affineSubdisk q 0 r) w = diskExtension q ((r : ℂ) * w) := by
   have h := diskExtension_coe (affineSubdisk q 0 r : closedDisk → Y) ⟨w, hw⟩
@@ -23,7 +24,7 @@ theorem diskExtension_affineSubdisk_R5 {Y : Type*} [TopologicalSpace Y] (q : C(c
   change diskExtension q (0 + r • w) = _
   rw [zero_add, Complex.real_smul]
 
-theorem diskExtension_lipschitz_R5 {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem diskExtension_lipschitz_of_closedDisk_lipschitz {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)} {L : ℝ≥0}
     (hL : ∀ z w : closedDisk, riemannianEDistOf g (q z) (q w) ≤ (L : ℝ≥0∞) * edist z w) :
@@ -36,7 +37,7 @@ theorem diskExtension_lipschitz_R5 {E M : Type*} [NormedAddCommGroup E] [NormedS
       gcongr
       simpa using diskRetraction_lipschitz.edist_le_mul x y
 
-theorem riemannianArea_ball_eq_closedBall_R5 {E M : Type*} [NormedAddCommGroup E]
+theorem riemannianArea_ball_eq_closedBall {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (r : ℝ) :
     riemannianArea g U (ball 0 r) = riemannianArea g U (closedBall 0 r) := by
@@ -53,7 +54,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem diskExtension_rank_of_closed_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
+theorem diskExtension_rank_of_closed_rank {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ closedBall (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
     ∀ W ∈ ball (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) W) := by
@@ -66,7 +67,7 @@ theorem diskExtension_rank_of_closed_rank_R5 {q : C(closedDisk, M)} {Q : ℂ →
   rw [heq.mfderiv_eq]
   exact hrank W (ball_subset_closedBall hW)
 
-theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
+theorem collar_consequences {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
     (hcol : ∀ z w : closedDisk, ρ₀ < ‖(z : ℂ)‖ → q z = q w → z = w) (hr : ρ₀ < r₂)
     (hr1 : r₂ < 1) (hr0 : 0 < r₂) :
     (∀ θ θ' : loopCircle, q (diskBoundary θ) = q (diskBoundary θ') → θ = θ') ∧
@@ -75,7 +76,7 @@ theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
       diskExtension q w ∈ range (diskTrace (affineSubdisk q 0 r₂)) → ‖w‖ = r₂) ∧
     Injective (diskTrace (affineSubdisk q 0 r₂)) := by
   have hρ1 : ρ₀ < 1 := hr.trans hr1
-  have hbn : ∀ θ : loopCircle, ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := norm_diskBoundary_R5
+  have hbn : ∀ θ : loopCircle, ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := DifferentialGeometry.Geometry.diskBoundary_norm_coe
   have hmemr : ∀ θ : loopCircle, (r₂ : ℂ) * (diskBoundary θ : ℂ) ∈ closedBall (0 : ℂ) 1 := by
     intro θ
     rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_eq_abs,
@@ -88,13 +89,13 @@ theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
       q ⟨(r₂ : ℂ) * (diskBoundary θ : ℂ), hmemr θ⟩ := by
     intro θ
     change affineSubdisk q 0 r₂ (diskBoundary θ) = _
-    have h := diskExtension_affineSubdisk_R5 q r₂ (diskBoundary θ).property
+    have h := diskExtension_affineSubdisk q r₂ (diskBoundary θ).property
     rw [diskExtension_coe] at h
     rw [h]
     exact diskExtension_coe (q : closedDisk → M) ⟨_, hmemr θ⟩
   refine ⟨fun θ θ' h => ?_, fun z hz θ h => ?_, fun w hw hmem => ?_, fun θ θ' h => ?_⟩
   · have := hcol _ _ (by rw [hbn]; exact hρ1) h
-    exact diskBoundary_coe_injective_R5 (congrArg Subtype.val this)
+    exact diskBoundary_coe_injective (congrArg Subtype.val this)
   · have := hcol _ _ (by rw [hbn]; exact hρ1) h.symm
     rw [← this, hbn] at hz
     exact lt_irrefl _ hz
@@ -111,10 +112,10 @@ theorem collar_consequences_R5 {q : C(closedDisk, M)} {ρ₀ r₂ : ℝ}
     have hv := congrArg Subtype.val this
     change (r₂ : ℂ) * (diskBoundary θ : ℂ) = (r₂ : ℂ) * (diskBoundary θ' : ℂ) at hv
     have hr0' : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
-    exact diskBoundary_coe_injective_R5 (mul_left_cancel₀ hr0' hv)
+    exact diskBoundary_coe_injective (mul_left_cancel₀ hr0' hv)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem trimmed_trace_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
+theorem trimmed_trace_rank {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ closedBall (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
     {r₂ : ℝ} (hr0 : 0 < r₂) (hr1 : r₂ < 1) :
@@ -148,14 +149,14 @@ theorem trimmed_trace_rank_R5 {q : C(closedDisk, M)} {Q : ℂ → M}
   have hr0' : r₂ ≠ 0 := hr0.ne'
   exact smul_right_injective ℂ hr0' h2
 
-theorem trimmed_trace_embedded_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem trimmed_trace_embedded [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q) {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hrank : ∀ z ∈ closedBall (0 : ℂ) 1, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
     {ρ₀ r₂ : ℝ} (hcol : ∀ z w : closedDisk, ρ₀ < ‖(z : ℂ)‖ → q z = q w → z = w)
     (hr : ρ₀ < r₂) (hr0 : 0 < r₂) (hr1 : r₂ < 1) :
     IsSmoothEmbeddedLoop (E := E) (diskTrace (affineSubdisk q 0 r₂)) := by
-  refine isSmoothEmbeddedLoop_trim_R8 hq hr0 hr1 (trimmed_trace_rank_R5 hQ hrank hr0 hr1) ?_
+  refine isSmoothEmbeddedLoop_trim hq hr0 hr1 (trimmed_trace_rank hQ hrank hr0 hr1) ?_
   intro z w hz hzw
   have hmem : ∀ x : closedDisk, (r₂ : ℂ) * (x : ℂ) ∈ closedBall (0 : ℂ) 1 := by
     intro x
@@ -166,7 +167,7 @@ theorem trimmed_trace_embedded_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(�
       _ = 1 := by norm_num
   have hval : ∀ x : closedDisk, affineSubdisk q 0 r₂ x = q ⟨(r₂ : ℂ) * (x : ℂ), hmem x⟩ := by
     intro x
-    have h := diskExtension_affineSubdisk_R5 q r₂ x.property
+    have h := diskExtension_affineSubdisk q r₂ x.property
     rw [diskExtension_coe] at h
     rw [h]
     exact diskExtension_coe (q : closedDisk → M) ⟨_, hmem x⟩
@@ -180,7 +181,7 @@ theorem trimmed_trace_embedded_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(�
   have hr0' : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
   exact Subtype.ext (mul_left_cancel₀ hr0' h)
 
-theorem exists_trimmed_seed_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem exists_trimmed_seed [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q) {Q : ℂ → M} (hQ : SmoothDiskExtension (E := E) q Q)
     {r₂ : ℝ} (hr0 : 0 < r₂) (hr1 : r₂ < 1)
@@ -192,19 +193,19 @@ theorem exists_trimmed_seed_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ,
         Filter.map (diskExtension (affineSubdisk q 0 r₂)) (𝓝 a) =
           Filter.map (diskExtension u) (𝓝 b) := by
   obtain ⟨Lq, hqLip⟩ := hQ.lipschitz g
-  obtain ⟨A, hA, La, hLa⟩ := morrey_disk_closed_extension_lipschitz_ADP g hΓ₂ hu
+  obtain ⟨A, hA, La, hLa⟩ := morrey_disk_closed_extension_lipschitz g hΓ₂ hu
   have hrb : r₂ < (r₂ + 1) / 2 := by linarith
   have hb : (r₂ + 1) / 2 < 1 := by linarith
   obtain ⟨σ, ψ, -, -, -, -, aForward, φ, hφ, hp, hbranch, -, htrace, -, -, -, F, KF, -, hFLip,
       hFinner, hFmiddle, -, hFtrace, -, -, -, -, -, -, -, hAarea, hFarea⟩ :=
-    IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice g hq u hqLip hLa
+    IMS03Embeddedness.ConsumerAudit.morrey_oriented_forward_phase_splice g hq u hqLip hLa
       hr0 hrb hb hu hΓ₂ hA (W := univ) (subset_univ _) (subset_univ _)
   obtain ⟨D, hbranchD, -, -, t₀, α, χ, hseam⟩ :=
-    IMS03ConsumerAudit.actual_morrey_regular_forward_phase_seam_chart g hq u hr0 hrb hb hu hΓ₂
+    MinimalSurface.Plateau.morrey_regular_forward_phase_seam_chart g hq u hr0 hrb hb hu hΓ₂
       Q A hQ hA ψ aForward φ hφ hp hbranch htrace F hFinner hFmiddle
   refine ⟨hAarea, ?_⟩
   obtain ⟨_, -, -, -, _, _, _, -, -, -, -, -, -, -, -, -, -, -, hrest⟩ :=
-    IMS03ConsumerAudit.actual_morrey_forward_phase_scalar_continuation
+    MinimalSurface.Plateau.morrey_forward_phase_scalar_continuation
       g hq u hr0 hrb hb hd3 hu Q A hQ hA ψ aForward φ hφ hp D hbranchD F
       hFLip hFtrace hFarea t₀ α χ hseam
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hfin⟩ := hrest

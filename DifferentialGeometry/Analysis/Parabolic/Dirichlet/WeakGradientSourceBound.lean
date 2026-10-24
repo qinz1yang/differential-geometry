@@ -295,7 +295,7 @@ private theorem gradient_source_formula_rearrange
   ring
 
 open Bundle Manifold Set
-open scoped ContDiff Manifold NNReal Topology
+open scoped ContDiff Manifold NNReal _root_.Topology
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

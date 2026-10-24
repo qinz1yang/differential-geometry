@@ -437,7 +437,7 @@ private theorem exists_unified_chartFlow_data_two
     apply hΦ_cd_V4_two.mono
     intro w hw
     refine ⟨?_, ?_⟩
-    · exact (Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
+    · exact (_root_.Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
     · refine ⟨?_, ?_⟩
       · linarith [hw.2.1]
       · linarith [hw.2.2]
@@ -477,7 +477,7 @@ private theorem exists_unified_chartFlow_data_two
     have h_inner_le_outer : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
     have h_in_outer : Φ (((x₀, v) : E × E), s) ∈
         Metric.closedBall ((x₀, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
+      _root_.Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
     exact hb_sub h_in_outer
   have hΦ_phase : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T) T,
       HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
@@ -737,7 +737,7 @@ private theorem exists_unified_chartFlow_data_inf
     apply hΦ_cd_V4_inf.mono
     intro w hw
     refine ⟨?_, ?_⟩
-    · exact (Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
+    · exact (_root_.Metric.ball_subset_ball hρ_le_ρ_V4) hw.1
     · refine ⟨?_, ?_⟩
       · linarith [hw.2.1]
       · linarith [hw.2.2]
@@ -777,7 +777,7 @@ private theorem exists_unified_chartFlow_data_inf
     have h_inner_le_outer : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
     have h_in_outer : Φ (((x₀, v) : E × E), s) ∈
         Metric.closedBall ((x₀, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
+      _root_.Metric.closedBall_subset_closedBall h_inner_le_outer h_in_closed
     exact hb_sub h_in_outer
   have hΦ_phase : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Ioo (-T) T,
       HasDerivAt (fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
@@ -1140,7 +1140,7 @@ private lemma exists_phaseBall_orbit_in_inner_ball {x₀ : E}
         have h2 : min ρ₁ ρ_V ≤ ρ₁ := min_le_left _ _
         have h3 : (0 : ℝ) ≤ min ρ₁ ρ_V := le_of_lt (lt_min hρ₁_pos hρ_V_pos)
         linarith
-      exact (Metric.ball_subset_ball h1) hz
+      exact (_root_.Metric.ball_subset_ball h1) hz
     have hs_V : s ∈ V := hT₁_Ioo hs
     have hmem : ((z, s) : (E × E) × ℝ) ∈ U ×ˢ V := ⟨hz_U, hs_V⟩
     exact h_subset hmem
@@ -1213,7 +1213,7 @@ theorem exists_chartExp_jointContDiffOn_infty
     apply hΦ_cd_V.mono
     intro w hw
     refine ⟨?_, ?_⟩
-    · exact (Metric.ball_subset_ball hρ_le_ρ_V) hw.1
+    · exact (_root_.Metric.ball_subset_ball hρ_le_ρ_V) hw.1
     · refine ⟨?_, ?_⟩
       · linarith [hw.2.1]
       · linarith [hw.2.2]
@@ -1237,7 +1237,7 @@ theorem exists_chartExp_jointContDiffOn_infty
       have hball_sub : Metric.ball ((x₀, (0 : E)) : E × E) ρ ⊆
           Metric.closedBall ((x₀, (0 : E)) : E × E) (r : ℝ) := by
         intro w hw
-        exact Metric.ball_subset_closedBall (Metric.ball_subset_ball hρ_le_r hw)
+        exact Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball hρ_le_r hw)
       exact hball_sub hz
     exact hΦ_ILF.apply_initial z hz_cb
   have h_inner_T : ∀ z ∈ Metric.ball ((x₀, (0 : E)) : E × E) ρ,
@@ -1246,7 +1246,7 @@ theorem exists_chartExp_jointContDiffOn_infty
         Metric.ball ((x₀, (0 : E)) : E × E) b.rIn := by
     intro z hz s hs
     have hz_ρ₀ : z ∈ Metric.ball ((x₀, (0 : E)) : E × E) ρ₀ :=
-      (Metric.ball_subset_ball hρ_le_ρ₀) hz
+      (_root_.Metric.ball_subset_ball hρ_le_ρ₀) hz
     have hs_T₀ : s ∈ Set.Icc (-T₀) T₀ := by
       refine ⟨?_, ?_⟩
       · have : -T₀ ≤ -T := by simpa using hT_le_T₀
@@ -1265,7 +1265,7 @@ theorem exists_chartExp_jointContDiffOn_infty
     have hz_cb_r : z ∈ Metric.closedBall ((x₀, (0 : E)) : E × E) (r : ℝ) := by
       have : Metric.ball ((x₀, (0 : E)) : E × E) ρ ⊆
           Metric.closedBall ((x₀, (0 : E)) : E × E) (r : ℝ) := fun w hw =>
-        Metric.ball_subset_closedBall (Metric.ball_subset_ball hρ_le_r hw)
+        Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball hρ_le_r hw)
       exact this hz
     have hs_Icc_ε : s ∈ Set.Icc (-ε) ε :=
       ⟨by linarith [hs.1], by linarith [hs.2]⟩
@@ -1307,7 +1307,7 @@ theorem exists_chartExp_jointContDiffOn_infty
       Metric.ball_subset_closedBall h_in_ball
     have h_in_outer : Φ ((z, s) : (E × E) × ℝ) ∈
         Metric.closedBall ((x₀, (0 : E)) : E × E) b.rOut :=
-      Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut) h_in_closed
+      _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut) h_in_closed
     exact hb_sub h_in_outer
   exact ⟨Φ, ρ, T, t', hρ_pos, hT_pos, ht'_in_Ioo, ht'_pos,
     hjoint, hΦ_initial_z, hΦ_phase_z, hΦ_target_z, hΦ_cd⟩

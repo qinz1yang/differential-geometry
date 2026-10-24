@@ -12,7 +12,7 @@ import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 
 noncomputable section
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSlabsCaseP6SB2
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 namespace BackwardPointTrace
 
-theorem inv_max_scalar_sub_le_of_time_local_strict_P6SB3
+theorem inv_max_scalar_sub_le_of_time_local_strict
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -71,7 +72,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict_P6SB3
         funext w
         change metricScalarAt (G.flow.base.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc_P6SB2 G.equation hM
+      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le
@@ -164,7 +165,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict_P6SB3
         abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
   exact hrec
 
-theorem scalar_gt_of_time_local_strict_P6SB3
+theorem scalar_gt_of_time_local_strict
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -187,32 +188,17 @@ theorem scalar_gt_of_time_local_strict_P6SB3
       M < metricScalarAt (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) := by
   intro v hav hvt
-  have hrec := inv_max_scalar_sub_le_of_time_local_strict_P6SB3 hat A hM hbound v hav
-    hvt
-  generalize hRt : metricScalarAt (H.stageMetric (H.activeStage t) t) y = Rt at hrec hend htime
-  generalize hRv : metricScalarAt (H.stageMetric (H.activeStage v) v)
-    (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) = Rv at hrec ⊢
-  have hRt0 : 0 < Rt := by linarith
-  have hmaxt : max M Rt = Rt := max_eq_right (by linarith)
+  have hrec := inv_max_scalar_sub_le_of_time_local_strict hat A hM hbound v hav hvt
+  have hmaxt : max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y) =
+      metricScalarAt (H.stageMetric (H.activeStage t) t) y := max_eq_right (by linarith)
   rw [hmaxt] at hrec
-  have hav' : (a : ℝ) ≤ v := hav
-  have hvt' : (v : ℝ) ≤ t := hvt
-  have hC : (Ctime : ℝ) * ((t : ℝ) - v) ≤ (2 * Rt)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : (0 : ℝ) < 2 * Rt)]
-    have h1 : (Ctime : ℝ) * ((t : ℝ) - v) * Rt ≤ Ctime * Rt * ((t : ℝ) - a) := by
-      have hCt : 0 ≤ (Ctime : ℝ) * Rt := mul_nonneg Ctime.coe_nonneg hRt0.le
-      nlinarith [Ctime.coe_nonneg]
-    linarith
-  by_contra hle
-  push Not at hle
-  have hmaxv : max M Rv = M := max_eq_left hle
-  rw [hmaxv] at hrec
-  have hup := (abs_le.mp hrec).2
-  have h2 : M⁻¹ ≤ Rt⁻¹ + (2 * Rt)⁻¹ := by linarith
-  have h3 : Rt⁻¹ + (2 * Rt)⁻¹ = 3 / (2 * Rt) := by field_simp; ring
-  rw [h3] at h2
-  have h4 : 2 * Rt ≤ 3 * M := by
-    rw [inv_eq_one_div, div_le_div_iff₀ hM (by positivity)] at h2
+  refine DifferentialGeometry.lt_of_two_mul_lt_of_abs_inv_max_sub_le hM (by linarith) hrec ?_
+  have hle : (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (v : ℝ)) ≤
+      (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (a : ℝ)) := by
+    apply mul_le_mul_of_nonneg_left _ (mul_nonneg Ctime.coe_nonneg (by linarith))
+    have hav' : (a : ℝ) ≤ (v : ℝ) := hav
     linarith
   linarith
 
@@ -220,7 +206,7 @@ end BackwardPointTrace
 
 namespace RetainedCoreHistory
 
-theorem hbound_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
+theorem hbound_of_prefixDt (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (j : Fin K.eventCount) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (hact : K.toHistory.activeStage σ = j.castSucc)
     (hpre1 : K.EventSlabsDerivative C q j.castSucc)
@@ -277,7 +263,7 @@ theorem hbound_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q 
     · exact hD _ v ⟨htm, hvσ⟩ hqm
   exact hgen _ he _ _ htv hq
 
-theorem scalar_gt_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
+theorem scalar_gt_of_prefixDt (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     (hQ : 0 < Q) (j : Fin K.eventCount) (hpre1 : K.EventSlabsDerivative C Q j.castSucc)
     (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (hpre2 : (K.toHistory.event j).incoming.DerivativeBoundBefore C Q σ)
@@ -293,16 +279,16 @@ theorem scalar_gt_of_prefixDt_P6SB3 (K : RetainedCoreHistory.{u}) {C : ℝ≥0} 
     (htime : C * (K.toHistory.event j).incoming.flow.scalar σ z * ((σ : ℝ) - v') ≤ 1 / 2) :
     Q < ((K.prefixAt j.castSucc).toHistory.event i).incoming.flow.scalar v'
       (Btr.point i.castSucc hf (Fin.le_last _)) := by
-  obtain ⟨z', A, hz', hAx⟩ := K.exists_historyTrace_of_prefix_P6SB2 j σ hact i first hf z Btr v'
+  obtain ⟨z', A, hz', hAx⟩ := K.exists_historyTrace_of_prefix j σ hact i first hf z Btr v'
     hv1 hv2 hvs
-  have hsc := K.scalar_of_incoming_P6JG3H j hact.symm (σ : ℝ) z z' hz'
-  have hlow := BackwardPointTrace.scalar_gt_of_time_local_strict_P6SB3 hvs A hQ
-    (K.hbound_of_prefixDt_P6SB3 j σ hact hpre1 hpre2 hvs A) (by rw [hsc]; exact hend)
+  have hsc := K.scalar_of_incoming j hact.symm (σ : ℝ) z z' hz'
+  have hlow := BackwardPointTrace.scalar_gt_of_time_local_strict hvs A hQ
+    (K.hbound_of_prefixDt j σ hact hpre1 hpre2 hvs A) (by rw [hsc]; exact hend)
     (by rw [hsc]; exact htime) v' le_rfl hvs
   let e : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
   have hvact : K.toHistory.activeStage v' = e.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6JG3H e v' hv1.le hv2
-  have hsc2 := K.scalar_of_incoming_P6JG3H e hvact.symm v'
+    K.activeStage_eq_of_mem_slab e v' hv1.le hv2
+  have hsc2 := K.scalar_of_incoming e hvact.symm v'
     (Btr.point i.castSucc hf (Fin.le_last _)) _ hAx
   rw [hsc2] at hlow
   exact hlow
@@ -311,7 +297,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
+theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -400,7 +386,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
             (Btr.point i.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
         Ctime' * (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records_P6SB2.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -465,13 +451,12 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
     rw [hσ n]
     linarith only [this, hTv]
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   by_cases hA : max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
       (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
         (Btr.point i.castSucc hf (Fin.le_last _))
-  ·
-    have hilt : (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i).castSucc <
+  · have hilt : (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i).castSucc <
         (j n).castSucc := by
       rw [Fin.lt_def]
       exact i.isLt
@@ -479,8 +464,7 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
   · push Not at hA
     by_cases hB : 2 * max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ <
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z
-    ·
-      exfalso
+    · exfalso
       have hRz : (t n - v) * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
         (mul_le_mul_of_nonneg_left (le_max_right _ _) htv0).trans hguard
@@ -498,11 +482,10 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
           (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (σ n) := by
         rw [hσ n]
         exact hpre2 n
-      have hgt := (K n).scalar_gt_of_prefixDt_P6SB3 hQ0 (j n) (hpre1 n) (σ n) hpre2σ hact i first hf
+      have hgt := (K n).scalar_gt_of_prefixDt hQ0 (j n) (hpre1 n) (σ n) hpre2σ hact i first hf
         z Btr v' hv.1 hv.2 hvs (by rw [hσ n]; exact hB) htime
       exact absurd hgt (not_lt.mpr hA)
-    ·
-      push Not at hB
+    · push Not at hB
       obtain ⟨Qb, hQbdef⟩ : ∃ Qb : ℝ, Qb = max (max
           (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z / R n) Cg) 1 := ⟨_, rfl⟩
       obtain ⟨T, hTdef⟩ : ∃ T : ℝ, T = 1 / (2 * max (Ctime' : ℝ) 1) / Qb := ⟨_, rfl⟩
@@ -561,17 +544,17 @@ theorem hslabs_of_sepRho_prefixDt_P6SB3 {eps C1' C2' : ℝ}
         linarith only [this, hRa n]
       have hz' := hz
       rw [← hRn n] at hz'
-      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP (Qb := Qb) (R := R n)
+      obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics (Qb := Qb) (R := R n)
         (Rad := Rad) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith only [hL4])
         (by linarith only [hL5])
       have hTeq : T / R n = 1 / (2 * max (Ctime' : ℝ) 1) / Qb / R n := by rw [hTdef]
       rw [← hTeq] at hnum
-      have hstay := stay_cstar_prefix_sepRho_P6SB2 hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
+      have hstay := stay_cstar_prefix_sepRho hC2 hCg (K n) (j n) (hjt n) (htj n) (hσ n)
         (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (yG n)
         (hyG n) (L n) hR0 (hgood n) i first hf z hz' Btr v' hv.1 hv.2 hav hvs hLv hRa' hQbdef hTdef
         hguard hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans hav') (hOldX n) (recordsK n) hT₀v
         (hcanK n) (hacc1.trans (min_le_right _ _)) hDm' hncK hscaleK hL0 (hdσ n) hnum
-      exact ObservedHistory.slabDeriv_prefix_of_hgood_stay_P6SP (K n) (j n).castSucc (haT n) (hsT n)
+      exact ObservedHistory.slabDeriv_prefix_of_hgood_stay (K n) (j n).castSucc (haT n) (hsT n)
         (has n) (seedTrace n) (y n) (R n) (L n) (hgood n) i
         (Btr.point i.castSucc hf (Fin.le_last _)) v' hav hvs hv.1 hv.2 hLv hstay hq
 

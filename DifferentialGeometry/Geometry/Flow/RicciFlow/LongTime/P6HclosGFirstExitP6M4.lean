@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hclosG_of_firstExit_P6M4 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosG_of_firstExit (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -133,12 +133,12 @@ theorem ObservedHistory.hclosG_of_firstExit_P6M4 (Kh : ℕ → ObservedHistory.{
         ((Kh n).activeStage_mono (hsT n))) (y n) = ⊤
   · rw [htop, top_add]
     exact le_top
-  exact (Kh n).seed_closure_firstExit_P6L4 (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀
+  exact (Kh n).seed_closure_firstExit (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀
     (hpin n) j' h1 h2 w x (ENNReal.ofReal_toReal htop).symm ENNReal.toReal_nonneg hRn hRw hC
     hrn hLn hwseed hx hτ hτv hτ1 hv2 haτ hvT hQτ
     (hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx)
 
-theorem ObservedHistory.hclosC_of_hclosG_P6M4 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosC_of_hclosG (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

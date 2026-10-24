@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
-import DifferentialGeometry.Tensor.Multilinear.Polarization
+import DifferentialGeometry.Analysis.Multilinear.Polarization
 
 set_option autoImplicit false
 

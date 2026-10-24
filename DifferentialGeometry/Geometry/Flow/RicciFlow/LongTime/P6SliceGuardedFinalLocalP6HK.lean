@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFinalP6HF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_bothG_P6HK
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_bothG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -201,11 +202,11 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
           Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
           h2, h3⟩)
     intro T hT hTs hTt hTa _ _ z hz hg
-    have hncT := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ) (a := T) (t := v)
+    have hncT := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ) (a := T) (t := v)
       {x | x ∈ U ∧ (v - T) * max q ((K.toHistory.event j).incoming.flow.scalar v x) ≤
         1 / (2 * max (Ctime : ℝ) 1)}
       (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-        (cstar_guard_mono_P6HK (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+        (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
       (K.prefixAt_time_last _)
     exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
   · intro K hfin GF hGF p T₀ records hcan hR hord hacc hpinch hpinchF v hv1 hv2 w q ρ hT₀ hq hqC hΛR
@@ -231,16 +232,16 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
             Btr, b, x, h1,
           h2, h3⟩)
     intro T hT hTs hTt hTa _ _ z hz hg
-    have hncT := K.tested_noncollapse_final_P6M hfin (κ := κ) (ρ := ρ) (a := T) (t := v)
+    have hncT := K.tested_noncollapse hfin (κ := κ) (ρ := ρ) (a := T) (t := v)
       {x | x ∈ U ∧ (v - T) * max q
           (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v x) ≤
         1 / (2 * max (Ctime : ℝ) 1)}
       (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-        (cstar_guard_mono_P6HK (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+        (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
       (K.prefixAt_time_last _)
     exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
+theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -479,11 +480,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_both_P6HF.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late_both.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain, hmainF⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_bothG_P6HK hεle κ
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_bothG hεle κ
       C1
       C2 hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
@@ -551,7 +552,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
     · intro w hzw hncw hRw x hx
       have hmetric : K.toHistory.stageMetric (Fin.last K.eventCount) v =
           ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric v := by
-        rw [K.stageMetric_last_restrict_P6HF hfin]
+        rw [K.stageMetric_last_restrict hfin]
       simp only [hmetric] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
         le_rfl).flow.base.metric v) sk w ≤

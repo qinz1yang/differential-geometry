@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -215,10 +216,10 @@ theorem s16d_exists_eventIndex {first : Fin (K.eventCount + 1)} (j : Fin J.event
   change offset + (j.val - offset) = j.val
   omega
 
-theorem historyStrongNeckFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
+theorem historyStrongNeckFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {eps : ℝ} {y : (K.stage k).Carrier} {t : ℝ}
-    (h : K.toHistory.HistoryStrongNeckFull_C12X k G eps y t) :
-    J.toHistory.HistoryStrongNeckFull_C12X (A.stageIndex k) (A.s16d_slab k G) eps
+    (h : K.toHistory.HistoryStrongNeckFull k G eps y t) :
+    J.toHistory.HistoryStrongNeckFull (A.stageIndex k) (A.s16d_slab k G) eps
       (s16d_castPoint (A.stageIndex_stage k).symm y) (t + c) := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   have hle' : A.stageIndex first ≤ A.stageIndex k := (A.stageIndex_le_iff _ _).mpr hle
@@ -264,10 +265,10 @@ theorem historyStrongNeckFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
       (heq_of_eq (K.toHistory.backwardSurvivorMap_eq_point first k hle _ hi1
         (i.castSucc_lt_succ.le.trans hi2) x B).symm))
 
-theorem stronglyCanonicalAtFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : ℝ}
+theorem stronglyCanonicalAtFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {ε ε₁ C1 C2 : ℝ} {y : (K.stage k).Carrier}
-    {t : ℝ} (h : K.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t) :
-    J.StronglyCanonicalAtFull_C12X (A.stageIndex k) (A.s16d_slab k G) ε ε₁ C1 C2
+    {t : ℝ} (h : K.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t) :
+    J.StronglyCanonicalAtFull (A.stageIndex k) (A.s16d_slab k G) ε ε₁ C1 C2
       (s16d_castPoint (A.stageIndex_stage k).symm y) (t + c) := by
   obtain ⟨W, hW, himp⟩ := h
   have hmet : HEq (G.flow.base.metric t) ((A.s16d_slab k G).flow.base.metric (t + c)) :=
@@ -276,9 +277,9 @@ theorem stronglyCanonicalAtFull_affine_C12X (k : Fin (K.eventCount + 1)) {s : �
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport (A.stageIndex_stage k).symm hmet
     (s16d_castPoint_heq _ y).symm W hW
   refine ⟨W', hW', fun ⟨n', hn'⟩ => ?_⟩
-  exact A.historyStrongNeckFull_affine_C12X k G (himp (hrefl n' hn'))
+  exact A.historyStrongNeckFull_affine k G (himp (hrefl n' hn'))
 
-theorem incomingAgree_affine_C12X
+theorem incomingAgree_affine
     (hfinal : ∀ t : ℝ,
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
         (K.toHistory.stageMetric (Fin.last K.eventCount) t))

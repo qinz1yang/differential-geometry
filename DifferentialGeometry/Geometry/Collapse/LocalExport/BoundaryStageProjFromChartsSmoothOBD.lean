@@ -8,11 +8,11 @@ noncomputable section
 open Set Function Metric Manifold Topology
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_stageProj_of_charts_smooth_OBD {W : CompactCarrier.{0}} {k : ℕ}
+theorem exists_stageProj_of_charts_smooth {W : CompactCarrier.{0}} {k : ℕ}
     {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     (f : W.Carrier → H) {X : Set W.Carrier} (hX : IsOpen X) (hXi : X ⊆ (W.interior : Set W.Carrier))
     (B : Set H) (hf : ∀ p ∈ X, ContMDiffAt W.model 𝓘(ℝ, H) ∞ f p) (hmaps : ∀ p ∈ X, f p ∈ B)
@@ -22,9 +22,9 @@ theorem exists_stageProj_of_charts_smooth_OBD {W : CompactCarrier.{0}} {k : ℕ}
     (hrank : ∀ p ∈ X, Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model f p : TangentSpace W.model p →L[ℝ] H) :
         TangentSpace W.model p →ₗ[ℝ] H)) = k) :
-    ∃ (Q : StageProj74 W k) (ι : Q.Base → H), StageIdentSrc_LND74 Q f ι X ∧ range ι = B ∧
+    ∃ (Q : StageProj74 W k) (ι : Q.Base → H), StageIdentSrc Q f ι X ∧ range ι = B ∧
       ContMDiff (𝓡 k) 𝓘(ℝ, H) ∞ ι := by
-  obtain ⟨cs, hM, hval, himm, hinto⟩ := exists_smoothChartedBase_OBD (E := EuclideanSpace ℝ
+  obtain ⟨cs, hM, hval, himm, hinto⟩ := exists_smoothChartedBase (E := EuclideanSpace ℝ
       (Fin k)) B hchart
   let par : TopologicalSpace.Opens W.Carrier := ⟨X, hX⟩
   have hsm : ContMDiff W.model 𝓘(ℝ, H) ∞ (fun z : par => f z) := by

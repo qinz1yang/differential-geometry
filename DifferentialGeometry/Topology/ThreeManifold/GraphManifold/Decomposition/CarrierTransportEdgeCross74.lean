@@ -12,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0
+attribute [local instance] diskChartsBase
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
@@ -23,7 +23,7 @@ def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mod
   Base := P.Base
   source := e.imageOpens74 P.source
   source_interior := by
-    rw [← image_interior_carrier_R74 e]
+    rw [← image_interior_carrier e]
     exact image_mono P.source_interior
   proj := P.proj.comp ⟨e.restrictOpens74 P.source, (e.restrictOpens74 P.source).continuous⟩
   proj_smooth := P.proj_smooth.comp (e.restrictOpens74 P.source).contMDiff
@@ -34,7 +34,7 @@ def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mod
       (e.restrictOpens74 P.source).mdifferentiable (by simp) x
     change Surjective (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens74 P.source) x)
     rw [mfderiv_comp x hp hr]
-    exact (P.proj_submersion _).comp (mfderiv_diffeo_bijective_R74 _ x).2
+    exact (P.proj_submersion _).comp (mfderiv_diffeo_bijective _ x).2
   height := P.height ∘ e.restrictOpens74 P.source
   height_smooth := P.height_smooth.comp (e.restrictOpens74 P.source).contMDiff
   level := P.level
@@ -49,7 +49,7 @@ def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mod
     have e2 := mfderiv_comp x hh hr
     intro ab
     obtain ⟨w, hw⟩ := P.rank_two (e.restrictOpens74 P.source x) hx ab
-    obtain ⟨v, rfl⟩ := (mfderiv_diffeo_bijective_R74 (e.restrictOpens74 P.source) x).2 w
+    obtain ⟨v, rfl⟩ := (mfderiv_diffeo_bijective (e.restrictOpens74 P.source) x).2 w
     refine ⟨v, ?_⟩
     change (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens74 P.source) x v,
       mfderiv W₁.model 𝓘(ℝ, ℝ) (P.height ∘ e.restrictOpens74 P.source) x v) = ab
@@ -64,7 +64,7 @@ def EdgeBundle.mapCarrierCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mod
     exact (P.proper K hK).image e.continuous
   fibre_disk c := by
     obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
-    refine ⟨e ∘ φ, isSmoothEmbedding_comp_carrier_cross_disk_R74 e hφ, ?_⟩
+    refine ⟨e ∘ φ, isSmoothEmbedding_comp_carrier_cross_disk e hφ, ?_⟩
     have h := e.image_restrictOpens74 P.source (fun y => P.proj y = c ∧ P.height y ≤ P.level)
     change range (e ∘ φ) = Subtype.val '' {x : e.imageOpens74 P.source |
       P.proj (e.restrictOpens74 P.source x) = c ∧
@@ -93,12 +93,12 @@ section Regions
 
 variable {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
 
-theorem regionM3_mapCarrierCross74 (S : SlimPiecesV2 W₀ Z C)
+theorem regionM3_mapCarrierCross74 (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     regionM3 (S.mapCarrier74 e) (P.mapCarrierCross74 e) = e '' regionM3 S P := by
   unfold regionM3
-  rw [regionM2_mapCarrier74, EdgeBundle.mapCarrierCross74_edgePiece, relInt_image_R74,
-    image_sdiff (carrier_injective_R74 e)]
+  rw [regionM2_mapCarrier74, EdgeBundle.mapCarrierCross74_edgePiece, relInt_image,
+    image_sdiff (carrier_injective e)]
 
 end Regions
 
@@ -130,7 +130,7 @@ theorem EdgeBundle.mapCarrierCross74_horizontalDisks (P : EdgeBundle W₀) :
   exact iUnion_congr fun x => EdgeBundle.mapCarrierCross74_disk e P x.1
 
 def labelEquivCross74 {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
-    {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀) :
+    {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀) :
     CircleFaceLabel S.ResidualFace P.EdgeBaseComponent ≃
       CircleFaceLabel (S.mapCarrier74 e).ResidualFace
         (P.mapCarrierCross74 e).EdgeBaseComponent where
@@ -150,7 +150,7 @@ def labelEquivCross74 {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     | vertical c => rfl
 
 theorem circleFaceSet_mapCarrierCross74 {E : BoundaryTori W₀ n}
-    {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀)
+    {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀)
     (f : CircleFaceLabel S.ResidualFace P.EdgeBaseComponent) :
     circleFaceSet (S.mapCarrier74 e) (P.mapCarrierCross74 e) (labelEquivCross74 e S P f) =
       e '' circleFaceSet S P f := by
@@ -159,7 +159,7 @@ theorem circleFaceSet_mapCarrierCross74 {E : BoundaryTori W₀ n}
   | vertical c => exact EdgeBundle.mapCarrierCross74_wholeVertical e P c
 
 theorem allPieces_mapCarrierCross74 {E : BoundaryTori W₀ n}
-    {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPiecesV2 W₀ Z C) (P : EdgeBundle W₀)
+    {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀)
     (R : CircleBundle W₀) (a : S.RowIndex ⊕ Bool) :
     allPieces (S.mapCarrier74 e) (P.mapCarrierCross74 e) (R.mapCarrier74 e) a =
       e '' allPieces S P R a := by
@@ -171,4 +171,4 @@ theorem allPieces_mapCarrierCross74 {E : BoundaryTori W₀ n}
 
 end Faces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

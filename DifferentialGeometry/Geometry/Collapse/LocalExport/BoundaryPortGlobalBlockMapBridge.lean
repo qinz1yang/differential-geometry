@@ -33,57 +33,57 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂)
 
-theorem cgpHeight_eq_edgeBHeight_BAUGP : cgpHeight_BAUGP L = L.edgeBHeight_BAUGA :=
+theorem cgpHeight_eq_edgeBHeight : edgeHeight L = L.edgeBHeight :=
   rfl
 
-theorem cgpEdgeSum_eq_edgeBSum_BAUGP : cgpEdgeSum_BAUGP L = L.edgeBSum_BAUGA :=
+theorem cgpEdgeSum_eq_edgeBSum : edgeCutoffSum L = L.edgeBSum :=
   rfl
 
-theorem cgpEdgeMarker_eq_edgeBMarker_BAUGP : cgpEdgeMarker_BAUGP L = L.edgeBMarker_BAUGA :=
+theorem cgpEdgeMarker_eq_edgeBMarker : edgeMarker L = L.edgeBMarker :=
   rfl
 
-theorem cgpEdgeDomain_eq_edgeBDomain_BAUGP : cgpEdgeDomain_BAUGP L = L.edgeBDomain_BAUGA :=
+theorem cgpEdgeDomain_eq_edgeBDomain : edgeSmoothDomain L = L.edgeBDomain :=
   rfl
 
-theorem contMDiff_cgpGlobalMap_family_BAUGP
+theorem contMDiff_cgpGlobalMap_family
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞
-      (cgpGlobalMap_BAUGP L Z) :=
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+      (globalBlockMap L Z) :=
   contMDiff_cgpGlobalMap_BAUGP L Z hΔ he fun _ hj =>
-    (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).2.2
+    (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
 
-theorem cgp01_row_family_BAUGP
+theorem row_family
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞
-        (cgpGlobalMap_BAUGP L Z) ∧
-      (∀ p, (cgpGlobalMap_BAUGP L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p) ∧
-      (∀ p, ‖(cgpGlobalMap_BAUGP L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ =
-          ρ p * cgpHeight_BAUGP L p * cgpEdgeMarker_BAUGP L p ∧
-        (cgpGlobalMap_BAUGP L Z p (cgpEdgeTag_BAUGP L Z)).snd = ρ p * cgpEdgeMarker_BAUGP L p) ∧
-      (∀ p, 0 ≤ cgpHeight_BAUGP L p) ∧
-      (∀ p, cgpEdgeMarker_BAUGP L p = cgpEdgeH (cgpHeight_BAUGP L p / Δ) *
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+        (globalBlockMap L Z) ∧
+      (∀ p, (globalBlockMap L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p) ∧
+      (∀ p, ‖(globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ =
+          ρ p * edgeHeight L p * edgeMarker L p ∧
+        (globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).snd = ρ p * edgeMarker L p) ∧
+      (∀ p, 0 ≤ edgeHeight L p) ∧
+      (∀ p, edgeMarker L p = cgpEdgeH (edgeHeight L p / Δ) *
         cfsRamp lc87EdgeTransition (1 / 2) 1
-          (∑ j : L.edgeB.finite_centres.toFinset, L.edgeB.cutoff_BAUGA j p)) ∧
+          (∑ j : L.edgeB.finite_centres.toFinset, L.edgeB.cutoff j p)) ∧
       (∀ u, cgpEdgeH u ∈ Icc (0 : ℝ) 1) ∧
       (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u) ∧
       (∀ (j : L.edgeB.finite_centres.toFinset) p,
-        (cgpGlobalMap_BAUGP L Z p (cgpEdgeBlockTag_BAUGP L Z j)).fst =
-            (ρ j * L.edgeB.cutoff_BAUGA j p) • planeAxis (L.edgeB.coord_BAUGA j p) ∧
-          (cgpGlobalMap_BAUGP L Z p (cgpEdgeBlockTag_BAUGP L Z j)).snd =
-            ρ j * L.edgeB.cutoff_BAUGA j p) ∧
-      (∀ j p, L.edgeB.cutoff_BAUGA j p ∈ Icc (0 : ℝ) 1) ∧
-      (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edgeB.cutoff_BAUGA j p = 0) ∧
-      (∀ j ∈ L.edgeB.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edgeB.coord_BAUGA j p| < 8 * Δ →
-        L.edgeB.cutoff_BAUGA j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight_BAUGP L p / Δ)) :=
+        (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).fst =
+            (ρ j * L.edgeB.cutoff j p) • planeAxis (L.edgeB.coord j p) ∧
+          (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).snd =
+            ρ j * L.edgeB.cutoff j p) ∧
+      (∀ j p, L.edgeB.cutoff j p ∈ Icc (0 : ℝ) 1) ∧
+      (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edgeB.cutoff j p = 0) ∧
+      (∀ j ∈ L.edgeB.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edgeB.coord j p| < 8 * Δ →
+        L.edgeB.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (edgeHeight L p / Δ)) :=
   cgp01_row_BAUGP L Z hΔ he fun _ hj =>
-    (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).2.2
+    (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 end Generic
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 namespace BoundarySupplyCore
 
@@ -95,60 +95,60 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-theorem intTag_eq_cgpTag_BAUGP :
-    S.IntTag_BAUGA =
+theorem intTag_eq_cgpTag :
+    S.IntTag =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero) :=
+       BlockTag S.family.toLocalPacketsOnB S.family.zero) :=
   rfl
 
-theorem scaleTag_eq_cgpScaleTag_BAUGP :
+theorem scaleTag_eq_cgpScaleTag :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.scaleTag_BAUGA = cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
+    S.scaleTag = cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
-theorem edgeTag_eq_cgpEdgeTag_BAUGP :
+theorem edgeTag_eq_cgpEdgeTag :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.edgeTag_BAUGA = cgpEdgeTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
+    S.edgeTag = cgpEdgeTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
-theorem interiorMapOn_eq_cgpGlobalMap_BAUGP :
+theorem interiorMapOn_eq_cgpGlobalMap :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.interiorMapOn_BAUGA = cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero := by
+    S.interiorMapOn = globalBlockMap S.family.toLocalPacketsOnB S.family.zero := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hcoord : S.intCoord_BAUGA =
-      cgpCoord_BAUGP S.family.toLocalPacketsOnB S.family.zero := by
+  have hcoord : S.intCoord =
+      blockCoord S.family.toLocalPacketsOnB S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      change S.family.circle.coord_BAUGA j.1 = _
-      unfold CircleFamilyOn.coord_BAUGA
+      change S.family.circle.coord j.1 = _
+      unfold CircleFamilyOn.coord
       rw [dite_eq_left hj]
       rfl
     · rfl
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hrad : S.intRadius_BAUGA = cgpRadius_BAUGP S.family.toLocalPacketsOnB S.family.zero := by
+  have hrad : S.intRadius = blockRadius S.family.toLocalPacketsOnB S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · rfl
@@ -156,7 +156,7 @@ theorem interiorMapOn_eq_cgpGlobalMap_BAUGP :
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hcut : S.intCutoff_BAUGA = cgpCutoff_BAUGP S.family.toLocalPacketsOnB S.family.zero := by
+  have hcut : S.intCutoff = blockCutoff S.family.toLocalPacketsOnB S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · rfl
@@ -165,33 +165,33 @@ theorem interiorMapOn_eq_cgpGlobalMap_BAUGP :
     · rfl
     · cases bb <;> rfl
   funext x
-  change blockMap S.intRadius_BAUGA S.intCutoff_BAUGA S.intCoord_BAUGA x =
-    blockMap (cgpRadius_BAUGP S.family.toLocalPacketsOnB S.family.zero)
-      (cgpCutoff_BAUGP S.family.toLocalPacketsOnB S.family.zero)
-      (cgpCoord_BAUGP S.family.toLocalPacketsOnB S.family.zero) x
+  change blockMap S.intRadius S.intCutoff S.intCoord x =
+    blockMap (blockRadius S.family.toLocalPacketsOnB S.family.zero)
+      (blockCutoff S.family.toLocalPacketsOnB S.family.zero)
+      (blockCoord S.family.toLocalPacketsOnB S.family.zero) x
   rw [hrad, hcut, hcoord]
 
-theorem contMDiff_interiorMapOn_BAUGP (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
+theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ∞
-      S.interiorMapOn_BAUGA := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+      S.interiorMapOn := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  rw [S.interiorMapOn_eq_cgpGlobalMap_BAUGP]
-  exact contMDiff_cgpGlobalMap_family_BAUGP S.family.toLocalPacketsOnB S.family.zero hΛ hΔ hμ hτ
+  rw [S.interiorMapOn_eq_cgpGlobalMap]
+  exact contMDiff_cgpGlobalMap_family S.family.toLocalPacketsOnB S.family.zero hΛ hΔ hμ hτ
     hΔΛ he
 
-theorem interiorMapOn_scale_BAUGP (x : W.pieceInterior ⊤) :
-    (S.interiorMapOn_BAUGA x S.scaleTag_BAUGA).snd = S.rho x := by
+theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
+    (S.interiorMapOn x S.scaleTag).snd = S.rho x := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  rw [S.interiorMapOn_eq_cgpGlobalMap_BAUGP]
+  rw [S.interiorMapOn_eq_cgpGlobalMap]
   exact cgpGlobalMap_scale_BAUGP S.family.toLocalPacketsOnB S.family.zero x
 
 end BoundarySupplyCore

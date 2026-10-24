@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ section Pullback
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {N N' : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
@@ -53,7 +54,7 @@ private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep_C
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => heq u hu.2 x hx v w⟩
 
-private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
     (ha : H.time i.succ - θ * r ^ 2 < H.time j.succ) (v : ℝ) (hv : v ∈ Ico (-θ) 0)
@@ -80,7 +81,7 @@ private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep_
         ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
           (D.deepChart j hj ha (Φ x)) V' W') hV.symm hW.symm))
 
-def IncomingBackwardNeckDeep_C12X.pullback_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+def IncomingBackwardNeckDeep.pullback_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (hchart : ∀ x, N'.chart x = N.chart (Φ x))
     (hmetric : N'.normalizedMetric = Diffeomorph.pullbackMetricCross N.normalizedMetric Φ)
@@ -88,7 +89,7 @@ def IncomingBackwardNeckDeep_C12X.pullback_C12X (D : IncomingBackwardNeckDeep_C1
       ((shrinkingCylinderMetric t).restrictOpen (neckBuffer δ)) Φ =
       (shrinkingCylinderMetric t).restrictOpen (neckBuffer δ))
     (htest : MapsTo Φ (neckClosedTest δ) (neckClosedTest δ)) :
-    IncomingBackwardNeckDeep_C12X H i N' r θ := by
+    IncomingBackwardNeckDeep H i N' r θ := by
   let : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
@@ -153,11 +154,11 @@ private local instance deepTransportFinrank_C12X :
 
 open DifferentialGeometry.Geometry.Neck
 
-def IncomingBackwardNeckDeep_C12X.rotatedDatum_C12X
-    (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+def IncomingBackwardNeckDeep.rotatedDatum_C12X
+    (D : IncomingBackwardNeckDeep H i N r θ)
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : Geometry.sphereDiffeo (n := 2) e spherePoint = N.sphereMark) (side : Bool) :
-    IncomingBackwardNeckDeep_C12X H i (N.rotatedDatum e he side).toNormalizedNeck r θ := by
+    IncomingBackwardNeckDeep H i (N.rotatedDatum e he side).toNormalizedNeck r θ := by
   apply D.pullback_C12X (bufferedCylinderRotation δ e) (fun _ => rfl)
   · have hh := N.rotatedDatum_normalizedMetric e he side
     dsimp only at hh
@@ -169,11 +170,11 @@ def IncomingBackwardNeckDeep_C12X.rotatedDatum_C12X
     rw [← image_bufferedCylinderRotation_neckClosedTest δ e]
     exact mem_image_of_mem _ hx
 
-def IncomingBackwardNeckDeep_C12X.oriented_C12X
+def IncomingBackwardNeckDeep.oriented_C12X
     {x : (H.event i).incoming.terminalRegularOpen}
     (d : normalizedDatum (I := ThreeModel) (H.event i).terminal.metric x δ k)
-    (D : IncomingBackwardNeckDeep_C12X H i d.toNormalizedNeck r θ) :
-    IncomingBackwardNeckDeep_C12X H i
+    (D : IncomingBackwardNeckDeep H i d.toNormalizedNeck r θ) :
+    IncomingBackwardNeckDeep H i
       (normalizedDatum.toNormalizedNeck (normalizedDatum.oriented (I := ThreeModel) d)) r θ := by
   apply D.pullback_C12X (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq)
     (fun _ => rfl)
@@ -193,7 +194,7 @@ section Restriction
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ δ' : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-private theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+private theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') (b : ℕ) (v : Icc (-θ) 0) (x : neckBuffer δ') :
     restrictOpenTensor02FieldOfSubset (neckBuffer_le_of_le N.delta_pos h)
       (D.deepJet b v) x =
@@ -220,7 +221,7 @@ private theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep_C12X H
       (uniqueDiffOn_Icc hθ) v.2]
   exact D.deepJet_eq b v (TopologicalSpace.Opens.inclusion hle x)
 
-private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
+private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') :
     ∃ η : ℝ, η < δ' ∧ ∀ a b : ℕ, a + 2 * b ≤ k →
       ∀ v : Icc (-θ) 0, ∀ x ∈ neckClosedTest δ',
@@ -251,8 +252,8 @@ private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep_C12
     tensor02CovDerivNormWith_restrictOpenOfSubset hle]
   exact hh
 
-def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
-    (h : δ ≤ δ') (h' : δ' < 1) : IncomingBackwardNeckDeep_C12X H i (N.monoDelta h h') r θ := by
+def IncomingBackwardNeckDeep.monoDelta_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+    (h : δ ≤ δ') (h' : δ' < 1) : IncomingBackwardNeckDeep H i (N.monoDelta h h') r θ := by
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
   let hle := neckBuffer_le_of_le N.delta_pos h
   let incl := TopologicalSpace.Opens.inclusion hle
@@ -309,8 +310,8 @@ def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C
 
 variable {j : ℕ}
 
-def IncomingBackwardNeckDeep_C12X.lowerOrder_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)
-    (hjk : j ≤ k) : IncomingBackwardNeckDeep_C12X H i (N.lowerOrder hjk) r θ where
+def IncomingBackwardNeckDeep.lowerOrder_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+    (hjk : j ≤ k) : IncomingBackwardNeckDeep H i (N.lowerOrder hjk) r θ where
   toIncomingBackwardNeck := D.toIncomingBackwardNeck.lowerOrder hjk
   one_le_depth := D.one_le_depth
   deep_left_nonneg := D.deep_left_nonneg

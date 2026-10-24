@@ -97,7 +97,7 @@ theorem exists_uniform_boundary_energy_contraction
   have hScap : S ⊆ boundaryLens (2 * s) := fun z hz => ⟨hz.1.2, hz.2⟩
   have hsub : boundaryLens s ⊆ boundaryLens (2 * s) := by
     intro z hz
-    exact ⟨(closedBall_subset_closedBall (by linarith : s ≤ 2 * s)) hz.1, hz.2⟩
+    exact ⟨(_root_.Metric.closedBall_subset_closedBall (by linarith : s ≤ 2 * s)) hz.1, hz.2⟩
   have hdi : IntegrableOn d (closedBall (0 : ℂ) 1) := integrable_diskMapEnergyDensity g hu
   have hd0 (z : ℂ) : 0 ≤ d z := by
     dsimp only [d, diskMapEnergyDensity]
@@ -404,7 +404,7 @@ theorem exists_uniform_boundary_energy_dyadic_decay
       filter_upwards [hsmall] with n hn
       have hsubset : boundaryLens (radius k) ⊆ boundaryLens δ := by
         intro z hz
-        exact ⟨(closedBall_subset_closedBall (hradle k)) hz.1, hz.2⟩
+        exact ⟨(_root_.Metric.closedBall_subset_closedBall (hradle k)) hz.1, hz.2⟩
       have hsmallk : (∫ z in boundaryLens (2 * radius (k + 1)), en n d z) ≤ ε₀ := by
         rw [hradstep]
         exact (setIntegral_mono_set ((hdi n).mono_set inter_subset_right)

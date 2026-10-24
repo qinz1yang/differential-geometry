@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaAT
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +58,7 @@ theorem exists_C1_barrier_morreyLeastArea_of_transport_DV
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ Set.Ici T, A s ≤ F s) ∧ d < b := by
-  refine exists_C1_barrier_of_transport_DV O (A := A) (S := Set.Ici T)
+  refine exists_C1_barrier_of_transport O (A := A) (S := Set.Ici T)
     (Cls := fun s v => ∃ hs : T ≤ s, DiskWeakJordanTrace (γ s hs) v ∧ Set.range v ⊆ W s ∧
       ∃ L : ℝ≥0, ∀ z w : closedDisk,
         riemannianEDistOf (postMetric O s) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w)

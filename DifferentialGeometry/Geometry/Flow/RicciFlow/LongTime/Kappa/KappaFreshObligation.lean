@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2EFresh
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,27 +18,27 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def FreshActivation_C11SW (nr : ℝ → ℝ) (t r : ℕ → ℝ) : Prop :=
+def FreshActivation (nr : ℝ → ℝ) (t r : ℕ → ℝ) : Prop :=
   ∀ᶠ n in atTop, ∀ k : ℕ, t n - r n ^ 2 / 2 ≤ (5 / 6 : ℝ) * 3 ^ k →
     (5 / 6 : ℝ) * 3 ^ k < t n → nr ((5 / 6 : ℝ) * 3 ^ k) ≤ r n
 
-theorem freshActivation_of_large_C11SW {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
-    {t r : ℕ → ℝ} (hlarge : ∀ᶠ n in atTop, 1 ≤ r n) : FreshActivation_C11SW nr t r := by
+theorem freshActivation_of_large {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
+    {t r : ℕ → ℝ} (hlarge : ∀ᶠ n in atTop, 1 ≤ r n) : FreshActivation nr t r := by
   filter_upwards [hlarge] with n hn
   intro k _ _
   exact (hnr1 _ (by positivity)).trans hn
 
-theorem seedWin_of_freshActivation_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
+theorem seedWin_of_freshActivation {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
-    (hle : ∀ᶠ n in atTop, nr (t n) ≤ r n) (hfa : FreshActivation_C11SW nr t r) :
+    (hle : ∀ᶠ n in atTop, nr (t n) ≤ r n) (hfa : FreshActivation nr t r) :
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n :=
-  eventually_seedWin_of_fresh_C11SW hconst hlate htime hle hfa
+  eventually_seedWin_of_fresh hconst hlate htime hle hfa
 
-theorem freshActivation_of_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
+theorem freshActivation_of_seedWin {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
-    (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) : FreshActivation_C11SW nr t r := by
+    (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) : FreshActivation nr t r := by
   filter_upwards [hseed, hlate.eventually_gt_atTop (5 / 2)] with n hn hT
   intro k hk1 hk2
   have ht := htime n
@@ -57,21 +58,21 @@ theorem freshActivation_of_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
     rw [hconst j _ hjj le_rfl, ← hconst j _ hlow hk1]
     exact hn
 
-theorem seedWin_of_freshActivation_native_C11SW {H : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData_C11K H) {rad : ℕ → ℝ}
+theorem seedWin_of_freshActivation_native {H : ℕ → ObservedHistory.{u}}
+    (N : Pre841NativeData H) {rad : ℕ → ℝ}
     (hband : ∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
       N.params.neckRadius w = rad (k + 1))
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) {r R : ℕ → ℝ}
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < (t n : ℝ))
     (hRle : ∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹)
     (hradii : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop)
-    (hfa : FreshActivation_C11SW N.params.neckRadius (fun n => (t n : ℝ)) r) :
+    (hfa : FreshActivation N.params.neckRadius (fun n => (t n : ℝ)) r) :
     ∀ᶠ n in atTop, N.params.neckRadius ((t n : ℝ) - r n ^ 2 / 2) ≤ r n :=
-  seedWin_of_freshActivation_C11SW (c := fun k => rad (k + 1)) hband hlate htime
-    (eventually_native_le_of_ceiling_C11SW (t := fun n => (t n : ℝ))
+  seedWin_of_freshActivation (c := fun k => rad (k + 1)) hband hlate htime
+    (eventually_native_le_of_ceiling (t := fun n => (t n : ℝ))
       (fun n => N.params.neckRadius_pos _ (t n).2.1) hRle hradii) hfa
 
-theorem canonicalLateCore_of_regimes_C11SW {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_regimes {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     (hcan : ∀ n (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
@@ -104,7 +105,7 @@ theorem canonicalLateCore_of_regimes_C11SW {P : OrientedThreeStage.{u}} {g : P.M
           K1 * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
             (H.stageMetric (H.activeStage t) t) ε C1 C2 y, W.capTubeHasNeckChart ε) :
-    CanonicalLateCore_P6X F ε C1 C2 := by
+    CanonicalLateCore F ε C1 C2 := by
   intro A hA
   obtain ⟨K₁, T₁, -, hT₁, h1⟩ := hR1 A hA
   obtain ⟨K₃, T₃, -, hT₃, h3⟩ := hR3 A hA
@@ -130,20 +131,20 @@ theorem canonicalLateCore_of_regimes_C11SW {P : OrientedThreeStage.{u}} {g : P.M
     linarith
   · have hlt : nr t < r := lt_of_not_ge hle
     have hgt : r < nr ((t : ℝ) - r ^ 2 / 2) := lt_of_not_ge hw
-    rcases window_value_C11SW hconst ht hT5 with heq | ⟨k, hk1, hk2, hk3⟩
+    rcases window_value hconst ht hT5 with heq | ⟨k, hk1, hk2, hk3⟩
     · rw [heq] at hgt
       exact absurd hlt (not_lt.mpr hgt.le)
     · exact h3 n t p r hT3 ht hlt ⟨k, hk1, hk2, hk3 ▸ hgt⟩ hs hv y hy hK3
 
-theorem exists_pre841Data_of_retention_freshActivation_C11SW (P : OrientedThreeStage.{u})
+theorem exists_pre841Data_of_retention_freshActivation (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
         N.params.neckRadius w = rad (k + 1)) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
       N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -187,8 +188,8 @@ theorem exists_pre841Data_of_retention_freshActivation_C11SW (P : OrientedThreeS
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
-      FreshActivation_C11SW N.params.neckRadius (fun n => (t n : ℝ)) r →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) :=
-  exists_pre841Data_of_retention_fresh_C11SW P g
+      FreshActivation N.params.neckRadius (fun n => (t n : ℝ)) r →
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) :=
+  exists_pre841Data_of_retention_fresh P g
 
 end DifferentialGeometry.RicciFlow.LongTime

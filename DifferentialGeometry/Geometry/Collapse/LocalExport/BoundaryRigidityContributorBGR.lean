@@ -24,25 +24,25 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 section Generic
 
 variable {ι κ : Type*} [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-theorem blockRestrict_disjSum_inr_BGR (s : Finset ι) (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+theorem blockRestrict_disjSum_inr (s : Finset ι) (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     (b : κ) : blockRestrict (s.disjSum Finset.univ) v (Sum.inr b) = v (Sum.inr b) := by
   simp only [blockRestrict_apply, Finset.inr_mem_disjSum, Finset.mem_univ, ite_true]
 
-theorem blockRestrict_disjSum_inl_BGR {s : Finset ι} {t : ι} (ht : t ∈ s)
+theorem blockRestrict_disjSum_inl {s : Finset ι} {t : ι} (ht : t ∈ s)
     (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     blockRestrict (s.disjSum (Finset.univ : Finset κ)) v (Sum.inl t) = v (Sum.inl t) := by
   simp only [blockRestrict_apply, Finset.inl_mem_disjSum, ht, ite_true]
 
 omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in
-theorem boundarySubmodule_le_range_BGR [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+theorem boundarySubmodule_le_range [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (s : Finset ι) :
-    augmentedBoundarySubmodule_BC7C (ι := ι) (κ := κ) ≤
+    augmentedBoundarySubmodule (ι := ι) (κ := κ) ≤
       LinearMap.range (blockRestrict (V := fun _ : ι ⊕ κ => ℝ²) (s.disjSum Finset.univ) :
         BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) := by
   intro v hv
@@ -54,7 +54,7 @@ theorem boundarySubmodule_le_range_BGR [Fintype κ] [DecidableEq ι] [DecidableE
     split_ifs
     · rfl
     · exact (hv t).symm
-  · exact blockRestrict_disjSum_inr_BGR s v t
+  · exact blockRestrict_disjSum_inr s v t
 
 end Generic
 
@@ -62,22 +62,22 @@ section GenericCoord
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-theorem abs_augmentedBoundaryCoord_fst_sub_le_BGR (u v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
-    |(augmentedBoundaryCoord_BC7C b u).1 - (augmentedBoundaryCoord_BC7C b v).1| ≤ ‖u - v‖ := by
-  have h1 : (augmentedBoundaryCoord_BC7C b u).1 - (augmentedBoundaryCoord_BC7C b v).1 =
-      chainBoundaryUCLM_BCG6K (ι := ι) b (u - v) := by
+theorem abs_augmentedBoundaryCoord_fst_sub_le (u v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
+    |(augmentedBoundaryCoord b u).1 - (augmentedBoundaryCoord b v).1| ≤ ‖u - v‖ := by
+  have h1 : (augmentedBoundaryCoord b u).1 - (augmentedBoundaryCoord b v).1 =
+      chainBoundaryUCLM (ι := ι) b (u - v) := by
     rw [map_sub]
     rfl
   rw [h1, ← Real.norm_eq_abs]
-  calc ‖chainBoundaryUCLM_BCG6K (ι := ι) b (u - v)‖ =
+  calc ‖chainBoundaryUCLM (ι := ι) b (u - v)‖ =
         ‖((u - v) (Sum.inr b)).fst 0‖ := rfl
     _ ≤ ‖((u - v) (Sum.inr b)).fst‖ := PiLp.norm_apply_le _ 0
     _ ≤ ‖(u - v) (Sum.inr b)‖ := WithLp.norm_fst_le (x := (u - v) (Sum.inr b))
     _ ≤ ‖u - v‖ := PiLp.norm_apply_le _ _
 
-theorem abs_augmentedBoundaryCoord_snd_sub_le_BGR (u v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
-    |(augmentedBoundaryCoord_BC7C b u).2 - (augmentedBoundaryCoord_BC7C b v).2| ≤ ‖u - v‖ := by
-  have h1 : (augmentedBoundaryCoord_BC7C b u).2 - (augmentedBoundaryCoord_BC7C b v).2 =
+theorem abs_augmentedBoundaryCoord_snd_sub_le (u v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
+    |(augmentedBoundaryCoord b u).2 - (augmentedBoundaryCoord b v).2| ≤ ‖u - v‖ := by
+  have h1 : (augmentedBoundaryCoord b u).2 - (augmentedBoundaryCoord b v).2 =
       blockMarkerCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inr b) (u - v) := by
     rw [map_sub]
     rfl
@@ -88,11 +88,11 @@ theorem abs_augmentedBoundaryCoord_snd_sub_le_BGR (u v : BlockSpace (fun _ : ι 
     _ ≤ ‖u - v‖ := PiLp.norm_apply_le _ _
 
 omit [Fintype ι] [Fintype κ] in
-theorem augmentedBoundaryCoord_eq_zero_BGR {u : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {b : κ}
-    (h : u (Sum.inr b) = 0) : augmentedBoundaryCoord_BC7C b u = (0, 0) := by
-  simp [augmentedBoundaryCoord_BC7C, h]
+theorem augmentedBoundaryCoord_eq_zero {u : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {b : κ}
+    (h : u (Sum.inr b) = 0) : augmentedBoundaryCoord b u = (0, 0) := by
+  simp [augmentedBoundaryCoord, h]
 
-theorem window_scale_ge_BGR {d ly lx εs σ : ℝ} (hε : 0 < εs) (hσ : 0 < σ) (hσε : σ ≤ εs / 10000)
+theorem window_scale_ge {d ly lx εs σ : ℝ} (hε : 0 < εs) (hσ : 0 < σ) (hσε : σ ≤ εs / 10000)
     (hlx : 0 ≤ lx) (hly : 0 ≤ ly) (hd : d ≤ 80 * εs⁻¹ * (σ * ly) + 8 * εs⁻¹ * (σ * lx))
     (hl : |ly - lx| ≤ d) : 99 / 100 * lx ≤ ly := by
   have ha : εs⁻¹ * σ ≤ 1 / 10000 := by
@@ -113,7 +113,7 @@ section Value
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.adjust_value_le_BGR
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.adjust_value_le
     (O : Cfs15StageOutput k K ε cw S T r P)
     (Q : Submodule ℝ H) (ψ : H → ℝ) (hψ : ∀ z, ψ z ∈ Icc (0 : ℝ) 1) {x z : H} (hx : x ∈ S)
     (hw : Q.starProjection z ∈ ball x (r x)) :
@@ -140,7 +140,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.adjust_value
           zero_le_one
     _ ≤ ε * r x + ‖w - x‖ := by rw [one_mul]; exact h3
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.stage_step_generic_BGR {F' : Type*}
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.stage_step_generic {F' : Type*}
     [NormedAddCommGroup F']
     [NormedSpace ℝ F'] (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
     (pr : H →L[ℝ] H) (hπ : ∀ v, Q.starProjection v = pr v) (ψ : H → ℝ)
@@ -166,10 +166,10 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.stage_step_g
       rw [mem_ball, hrx]
       exact lt_of_le_of_lt hdist hz
     refine ⟨?_, fun hρ hJ => ?_⟩
-    · have hvalue := O.adjust_value_le_BGR Q ψ hψ hx hw
+    · have hvalue := O.adjust_value_le Q ψ hψ hx hw
       rw [hrx] at hvalue
       exact le_of_le_of_eq (hvalue.trans (add_le_add le_rfl hdist)) (add_comm _ _)
-    · refine O.adjustment_level_BLOC Q J hQJ ψ (x := pr u) hJ fun _ => ⟨hx, hw, ?_⟩
+    · refine O.adjustment_level Q J hQJ ψ (x := pr u) hJ fun _ => ⟨hx, hw, ?_⟩
       intro y hyI hwin
       have hy : y ∈ S := O.I_subset hyI
       obtain ⟨v, hv1, hv2⟩ := hwin
@@ -186,7 +186,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.stage_step_g
       have hσ : 0 < σ := lt_of_not_ge fun h =>
         (not_le_of_gt hσl) (mul_nonpos_of_nonpos_of_nonneg h hl0)
       have hscale : 99 / 100 * l ≤ ℓ y :=
-        window_scale_ge_BGR hε hσ hσε hl0 (hℓS y hy) hdyx hlip
+        window_scale_ge hε hσ hσε hl0 (hℓS y hy) hdyx hlip
       have hthreshold : 3 * rd ≤ 99 / 100 * l := by
         linarith only [hρ, hl0]
       exact hcontrib y hy (hthreshold.trans hscale)
@@ -211,7 +211,7 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem rho_lt_of_mem_tsupport_block_BGR {rd : ℝ} (hrd : 0 < rd)
+theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     {i : Fin S.packet.cusp.count} {x : W.Carrier}
     (hx : x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i)) : S.rho x < rd := by
@@ -223,22 +223,22 @@ theorem rho_lt_of_mem_tsupport_block_BGR {rd : ℝ} (hrd : 0 < rd)
   rw [← hqx]
   exact h
 
-theorem block_eq_zero_of_le_rho_BGR {rd : ℝ} (hrd : 0 < rd)
+theorem block_eq_zero_of_le_rho {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (i : Fin S.packet.cusp.count) {x : W.Carrier} (hx : rd ≤ S.rho x) :
     S.packet.toBoundaryCollarPacket.block i x = 0 := by
   by_contra h
-  exact absurd (S.rho_lt_of_mem_tsupport_block_BGR hrd hprem
+  exact absurd (S.rho_lt_of_mem_tsupport_block hrd hprem
     (subset_tsupport _ (Function.mem_support.mpr h))) (not_lt.mpr hx)
 
-theorem rho_lt_two_of_meets_BGR {rd : ℝ} (hrd : 0 < rd)
+theorem rho_lt_two_of_meets {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2) {a : W.Carrier} {i : Fin S.packet.cusp.count}
     (hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
       riemannianEDistOf g a x < ENNReal.ofReal (C * S.rho a)) :
     S.rho a < 2 * rd := by
   obtain ⟨x, hx, hax⟩ := hmeet
-  have hρx := S.rho_lt_of_mem_tsupport_block_BGR hrd hprem hx
+  have hρx := S.rho_lt_of_mem_tsupport_block hrd hprem hx
   have hlip := S.scale_spec.2.1 a x
   have hCpos : 0 < C * S.rho a := by
     by_contra hneg
@@ -256,7 +256,7 @@ theorem rho_lt_two_of_meets_BGR {rd : ℝ} (hrd : 0 < rd)
   have h4 := (abs_le.mp h2).2
   linarith
 
-theorem rho_le_of_dist_lt_BGR (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2)
+theorem rho_le_of_dist_lt (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2)
     {q a : W.pieceInterior ⊤}
     (h : letI := inducedMetricSpace S.completion.metric
       dist q a < C * S.rho a) :
@@ -264,7 +264,7 @@ theorem rho_le_of_dist_lt_BGR (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 
   let _ := inducedMetricSpace S.completion.metric
   have hlip := S.scale_spec.2.1 q.val a.val
   have hd : riemannianEDistOf g q.val a.val ≤ ENNReal.ofReal (dist q a) := by
-    have h1 := riemannianEDistOf_val_le_completion_BDRY1 W g S.completion.metric
+    have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
       S.completion.inner_le q a
     rwa [inducedMetricSpace_hmetric S.completion.metric q a] at h1
   have h1 : ENNReal.ofReal |S.rho q - S.rho a| ≤ ENNReal.ofReal (Λ * (C * S.rho a)) := by
@@ -283,57 +283,57 @@ theorem rho_le_of_dist_lt_BGR (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 
 
 end BoundarySupplyCore
 
-namespace BoundaryInteriorSlots_BIF
+namespace BoundaryInteriorSlots
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S)
+  Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S)
 
-theorem stageProj_inr_BGR (st : Fin 3)
-    (v : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+theorem stageProj_inr (st : Fin 3)
+    (v : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (i : Fin S.packet.cusp.count) : Φ.stageProj st v (Sum.inr i) = v (Sum.inr i) :=
-  blockRestrict_disjSum_inr_BGR _ v i
+  blockRestrict_disjSum_inr _ v i
 
-theorem scaleMarker_stageProj_BGR {st : Fin 3} (h : S.scaleTag_BAUGA ∈ Φ.stageTags st)
-    (v : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    S.scaleMarker_BIF (Φ.stageProj st v) = S.scaleMarker_BIF v := by
-  change (blockRestrict (Φ.stageTagsAug st) v (Sum.inl S.scaleTag_BAUGA)).snd =
-    (v (Sum.inl S.scaleTag_BAUGA)).snd
-  rw [stageTagsAug, blockRestrict_disjSum_inl_BGR h]
+theorem scaleMarker_stageProj {st : Fin 3} (h : S.scaleTag ∈ Φ.stageTags st)
+    (v : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    S.scaleMarker (Φ.stageProj st v) = S.scaleMarker v := by
+  change (blockRestrict (Φ.stageTagsAug st) v (Sum.inl S.scaleTag)).snd =
+    (v (Sum.inl S.scaleTag)).snd
+  rw [stageTagsAug, blockRestrict_disjSum_inl h]
 
-theorem starProjection_stageQ_BGR (st : Fin 3) :
+theorem starProjection_stageQ (st : Fin 3) :
     (Φ.stageQ st).starProjection = Φ.stageProj st :=
-  blockRestrict_eq_starProjection_GAF3 _
+  blockRestrict_eq_starProjection _
 
-theorem boundarySubmodule_le_stageQ_BGR (st : Fin 3) :
-    augmentedBoundarySubmodule_BC7C ≤ Φ.stageQ st :=
-  boundarySubmodule_le_range_BGR _
+theorem boundarySubmodule_le_stageQ (st : Fin 3) :
+    augmentedBoundarySubmodule ≤ Φ.stageQ st :=
+  boundarySubmodule_le_range _
 
-theorem orthogonal_stageQ_le_ker_BGR (st : Fin 3) (i : Fin S.packet.cusp.count) :
-    (Φ.stageQ st)ᗮ ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ]
+theorem orthogonal_stageQ_le_ker (st : Fin 3) (i : Fin S.packet.cusp.count) :
+    (Φ.stageQ st)ᗮ ≤ LinearMap.ker ((S.boundaryBlockCLM i :
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
           WithLp 2 (ℝ² × ℝ)) := fun _ hv =>
-  slot_eq_zero_of_mem_orthogonal_BC7C
-    (Submodule.orthogonal_le (Φ.boundarySubmodule_le_stageQ_BGR st) hv) i
+  slot_eq_zero_of_mem_orthogonal
+    (Submodule.orthogonal_le (Φ.boundarySubmodule_le_stageQ st) hv) i
 
-end BoundaryInteriorSlots_BIF
+end BoundaryInteriorSlots
 
-namespace BoundaryStageReferences_BIF
+namespace BoundaryStageReferences
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {st : Fin 3} {E : Type}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {st : Fin 3} {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] {eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E}
   {row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ}
-  (R : BoundaryStageReferences_BIF Φ st E eta row) {Γ sg eg : ℝ}
+  (R : BoundaryStageReferences Φ st E eta row) {Γ sg eg : ℝ}
 
-theorem plane_le_ker_boundaryBlock_of_notMem_BGR (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
-    {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList_BIF st (R.planes.ref ⟨y, hy⟩)) :
-    R.planes.plane y ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
+theorem plane_le_ker_boundaryBlock_of_notMem (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
+    {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList st (R.planes.ref ⟨y, hy⟩)) :
+    R.planes.plane y ≤ LinearMap.ker ((S.boundaryBlockCLM i :
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   have ha := R.ref_mem ⟨y, hy⟩
-  have hpl : R.planes.plane y = stagePlane_PLN R.planes.model R.planes.prune R.planes.coord
+  have hpl : R.planes.plane y = stagePlane R.planes.model R.planes.prune R.planes.coord
       (R.planes.ref ⟨y, hy⟩) (R.planes.pre ⟨y, hy⟩) :=
     R.planes.plane_of_mem hy
   have hzero : ∀ u, (⇑(R.planes.prune (R.planes.ref ⟨y, hy⟩)) ∘
@@ -345,7 +345,7 @@ theorem plane_le_ker_boundaryBlock_of_notMem_BGR (hR : BoundaryEnhancedPlaneSpec
   by_cases hd : DifferentiableAt ℝ (⇑(R.planes.prune (R.planes.ref ⟨y, hy⟩)) ∘
       R.planes.model (R.planes.ref ⟨y, hy⟩))
       (R.planes.coord (R.planes.ref ⟨y, hy⟩) (R.planes.pre ⟨y, hy⟩))
-  · exact stagePlane_le_ker_proj_PLN (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+  · exact stagePlane_le_ker_proj (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
       R.planes.model R.planes.prune R.planes.coord _ _ (Sum.inr i) hd
       (Filter.Eventually.of_forall hzero)
   · have h0 := fderiv_zero_of_not_differentiableAt hd
@@ -354,106 +354,106 @@ theorem plane_le_ker_boundaryBlock_of_notMem_BGR (hR : BoundaryEnhancedPlaneSpec
     subst hu
     simp only [ContinuousLinearMap.coe_coe, h0, zero_apply, Submodule.zero_mem]
 
-theorem contributor_boundary_zero_BGR (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {rd : ℝ}
+theorem contributor_boundary_zero (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {rd : ℝ}
     (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
     (hρ : 3 * rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val) (i : Fin S.packet.cusp.count) :
-    S.boundaryBlockCLM_BAUGC i y = 0 ∧
-      R.planes.plane y ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ]
+    S.boundaryBlockCLM i y = 0 ∧
+      R.planes.plane y ≤ LinearMap.ker ((S.boundaryBlockCLM i :
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
             WithLp 2 (ℝ² × ℝ)) := by
   have hpre := R.pre_spec ⟨y, hy⟩
-  refine ⟨?_, R.plane_le_ker_boundaryBlock_of_notMem_BGR hR hy fun hi => ?_⟩
+  refine ⟨?_, R.plane_le_ker_boundaryBlock_of_notMem hR hy fun hi => ?_⟩
   · have hy' : y = Φ.stageProj st (S.boundaryOriginalMap (R.planes.pre ⟨y, hy⟩).val) := hpre.1.symm
-    have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho_BGR hrd hprem i
+    have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i
       (show rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val by linarith)
     rw [hy']
     change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
-    rw [BoundaryInteriorSlots_BIF.stageTagsAug, blockRestrict_disjSum_inr_BGR,
+    rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
       BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
-  · have hmeet := (BoundaryCollarPacket.mem_boundarySupportList_iff_edist_BCG8b
+  · have hmeet := (BoundaryCollarPacket.mem_boundarySupportList_iff_edist
       (P := S.packet.toBoundaryCollarPacket)).mp hi
-    have h2 := S.toBoundarySupplyCore.rho_lt_two_of_meets_BGR hrd hprem hΛ hΛC hmeet
-    have h3 := S.toBoundarySupplyCore.rho_le_of_dist_lt_BGR hΛ hΛC hpre.2
+    have h2 := S.toBoundarySupplyCore.rho_lt_two_of_meets hrd hprem hΛ hΛC hmeet
+    have h3 := S.toBoundarySupplyCore.rho_le_of_dist_lt hΛ hΛC hpre.2
     linarith
 
-theorem rho_pre_eq_BGR (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st) :
-    S.rho (R.planes.pre ⟨y, hy⟩).val = S.scaleMarker_BIF y := by
+theorem rho_pre_eq (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st) :
+    S.rho (R.planes.pre ⟨y, hy⟩).val = S.scaleMarker y := by
   have h := (R.pre_spec ⟨y, hy⟩).1
   calc S.rho (R.planes.pre ⟨y, hy⟩).val =
-        S.scaleMarker_BIF (S.boundaryOriginalMap (R.planes.pre ⟨y, hy⟩).val) :=
-        (S.scaleMarker_boundaryOriginalMap_BIF _).symm
-    _ = S.scaleMarker_BIF (Φ.stageProj st (S.boundaryOriginalMap (R.planes.pre ⟨y, hy⟩).val)) :=
-        (Φ.scaleMarker_stageProj_BGR hR.scale_kept _).symm
-    _ = S.scaleMarker_BIF y := congrArg S.scaleMarker_BIF h
+        S.scaleMarker (S.boundaryOriginalMap (R.planes.pre ⟨y, hy⟩).val) :=
+        (S.scaleMarker_boundaryOriginalMap _).symm
+    _ = S.scaleMarker (Φ.stageProj st (S.boundaryOriginalMap (R.planes.pre ⟨y, hy⟩).val)) :=
+        (Φ.scaleMarker_stageProj hR.scale_kept _).symm
+    _ = S.scaleMarker y := congrArg S.scaleMarker h
 
-theorem rho_rsel_eq_BGR (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) (x₀ : W.pieceInterior ⊤)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st) :
-    S.rho (R.planes.rsel x₀ y).val = S.scaleMarker_BIF y := by
+theorem rho_rsel_eq (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) (x₀ : W.pieceInterior ⊤)
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st) :
+    S.rho (R.planes.rsel x₀ y).val = S.scaleMarker y := by
   have hT : y ∈ Φ.stageCloudEnlarged st := Set.image_mono hR.cloud_subset hy
   have h := R.rpre_spec ⟨y, hT⟩
   rw [R.planes.rsel_of_mem x₀ hT]
   calc S.rho (R.planes.rpre ⟨y, hT⟩).val =
-        S.scaleMarker_BIF (S.boundaryOriginalMap (R.planes.rpre ⟨y, hT⟩).val) :=
-        (S.scaleMarker_boundaryOriginalMap_BIF _).symm
-    _ = S.scaleMarker_BIF (Φ.stageProj st (S.boundaryOriginalMap (R.planes.rpre ⟨y, hT⟩).val)) :=
-        (Φ.scaleMarker_stageProj_BGR hR.scale_kept _).symm
-    _ = S.scaleMarker_BIF y := congrArg S.scaleMarker_BIF h
+        S.scaleMarker (S.boundaryOriginalMap (R.planes.rpre ⟨y, hT⟩).val) :=
+        (S.scaleMarker_boundaryOriginalMap _).symm
+    _ = S.scaleMarker (Φ.stageProj st (S.boundaryOriginalMap (R.planes.rpre ⟨y, hT⟩).val)) :=
+        (Φ.scaleMarker_stageProj hR.scale_kept _).symm
+    _ = S.scaleMarker y := congrArg S.scaleMarker h
 
-end BoundaryStageReferences_BIF
+end BoundaryStageReferences
 
-theorem lambda_mul_stageDomain_le_BGR (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem lambda_mul_stageDomain_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3) : Λ * stageDomain_BIF Δ st ≤ 1 / 2 := by
   fin_cases st <;> simp [stageDomain_BIF] <;> nlinarith
 
 namespace BoundaryAugmentedData
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} (D : BoundaryAugmentedData S Φ)
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} (D : BoundaryAugmentedData S Φ)
   {Γc Γe Γs ec ee es : ℝ} {Sg : Fin 3 → ℝ}
 
-theorem stageRadius_eq_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
+theorem stageRadius_eq (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es)
-    (st : Fin 3) (sg : ℝ) {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hy : y ∈ Φ.stageCloud st) : D.stageRadius st sg y = sg * S.scaleMarker_BIF y := by
+    (st : Fin 3) (sg : ℝ) {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hy : y ∈ Φ.stageCloud st) : D.stageRadius st sg y = sg * S.scaleMarker y := by
   unfold stageRadius
   congr 1
   fin_cases st
-  · exact D.circle.rho_rsel_eq_BGR hc _ hy
-  · exact D.edge.rho_rsel_eq_BGR he _ hy
-  · exact D.slim.rho_rsel_eq_BGR hs _ hy
+  · exact D.circle.rho_rsel_eq hc _ hy
+  · exact D.edge.rho_rsel_eq he _ hy
+  · exact D.slim.rho_rsel_eq hs _ hy
 
-theorem contributor_boundary_zero_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
+theorem contributor_boundary_zero (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es)
     {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
-    (hρ : 3 * rd ≤ S.scaleMarker_BIF y) (i : Fin S.packet.cusp.count) :
-    S.boundaryBlockCLM_BAUGC i y = 0 ∧
-      D.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ]
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
+    (hρ : 3 * rd ≤ S.scaleMarker y) (i : Fin S.packet.cusp.count) :
+    S.boundaryBlockCLM i y = 0 ∧
+      D.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM i :
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
             WithLp 2 (ℝ² × ℝ)) := by
-  have hΛC := lambda_mul_stageDomain_le_BGR hΛ hΔ hΛΔ st
+  have hΛC := lambda_mul_stageDomain_le hΛ hΔ hΛΔ st
   fin_cases st
-  · exact D.circle.contributor_boundary_zero_BGR hc hrd hprem hΛ hΛC hy
-      (by rw [D.circle.rho_pre_eq_BGR hc hy]; exact hρ) i
-  · exact D.edge.contributor_boundary_zero_BGR he hrd hprem hΛ hΛC hy
-      (by rw [D.edge.rho_pre_eq_BGR he hy]; exact hρ) i
-  · exact D.slim.contributor_boundary_zero_BGR hs hrd hprem hΛ hΛC hy
-      (by rw [D.slim.rho_pre_eq_BGR hs hy]; exact hρ) i
+  · exact D.circle.contributor_boundary_zero hc hrd hprem hΛ hΛC hy
+      (by rw [D.circle.rho_pre_eq hc hy]; exact hρ) i
+  · exact D.edge.contributor_boundary_zero he hrd hprem hΛ hΛC hy
+      (by rw [D.edge.rho_pre_eq he hy]; exact hρ) i
+  · exact D.slim.contributor_boundary_zero hs hrd hprem hΛ hΛC hy
+      (by rw [D.slim.rho_pre_eq hs hy]; exact hρ) i
 
-theorem scale_kept_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
+theorem scale_kept (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es)
-    (st : Fin 3) : S.scaleTag_BAUGA ∈ Φ.stageTags st := by
+    (st : Fin 3) : S.scaleTag ∈ Φ.stageTags st := by
   fin_cases st
   · exact hc.scale_kept
   · exact he.scale_kept

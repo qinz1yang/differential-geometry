@@ -2,6 +2,9 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
+import DifferentialGeometry.Analysis.Elliptic.Coercivity
+import DifferentialGeometry.Analysis.Integration.Lp.BilinearPerturbation
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
 
 noncomputable section
 
@@ -10,114 +13,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
-private theorem abs_mul_le_young (p q : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    |p * q| ≤ ε * p^2 + (4 * ε)⁻¹ * q^2 := by
-  have h := two_mul_le_add_mul_sq (a := |p|) (b := |q|) (by linarith : 0 < 2 * ε)
-  rw [sq_abs, sq_abs] at h
-  rw [abs_mul]
-  have heq : (2 * ε)⁻¹ = 2 * (4 * ε)⁻¹ := by
-    field_simp
-    norm_num
-  rw [heq] at h
-  linarith
-
-private theorem abs_two_mul_le_young (c p q : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    |2 * c * p * q| ≤ ε * p^2 + ε⁻¹ * c^2 * q^2 := by
-  have hy := abs_mul_le_young p (2 * c * q) hε
-  have hsq : (4 * ε)⁻¹ * (2 * c * q)^2 = ε⁻¹ * c^2 * q^2 := by
-    field_simp
-    ring_nf
-  rw [hsq] at hy
-  convert hy using 1
-  ring_nf
-
-private theorem nirenberg_principal_flux_remainder_le
-    (a b e t p q z w : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    |(a * p + b * e * z) * (q + 2 * t * w) - a * p * q| ≤
-      ε * p^2 + ε * q^2 + ((4 * ε)⁻¹ * (b * e)^2 + (b * e * t)^2) * z^2 +
-        (ε⁻¹ * (a * t)^2 + 1) * w^2 := by
-  have h1 := abs_two_mul_le_young (a * t) p w hε
-  have h2 := abs_mul_le_young q (b * e * z) hε
-  have h3 : |2 * (b * e * t) * z * w| ≤ (b * e * t)^2 * z^2 + w^2 := by
-    have h := two_mul_le_add_sq (|(b * e * t) * z|) (|w|)
-    simpa only [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), sq_abs, mul_pow, mul_assoc] using h
-  have halg : (a * p + b * e * z) * (q + 2 * t * w) - a * p * q =
-      2 * (a * t) * p * w + q * (b * e * z) + 2 * (b * e * t) * z * w := by ring_nf
-  rw [halg]
-  have ht := (abs_add_le (2 * (a * t) * p * w + q * (b * e * z))
-    (2 * (b * e * t) * z * w)).trans
-      (add_le_add (abs_add_le (2 * (a * t) * p * w) (q * (b * e * z))) (le_refl _))
-  have h := ht.trans (add_le_add (add_le_add h1 h2) h3)
-  nlinarith [h]
-
-private theorem square_mul_le (c C z : ℝ) (hc : |c| ≤ C) : (c * z)^2 ≤ C^2 * z^2 := by
-  rw [mul_pow]
-  apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-  rw [← sq_abs c]
-  exact (sq_le_sq₀ (abs_nonneg c) ((abs_nonneg c).trans hc)).mpr hc
-
-private theorem nirenberg_principal_flux_remainder_le_of_bounds
-    (a b e t p q z w L : ℝ) {ε : ℝ} (hε : 0 < ε)
-    (ha : |a| ≤ L) (hb : |b| ≤ L) (he : |e| ≤ 1) (ht : |t| ≤ L) :
-    |(a * p + b * e * z) * (q + 2 * t * w) - a * p * q| ≤
-      ε * p^2 + ε * q^2 + ((4 * ε)⁻¹ * L^2 + L^4) * z^2 +
-        (ε⁻¹ * L^4 + 1) * w^2 := by
-  have hbe : |b * e| ≤ L := by
-    calc
-      _ = |b| * |e| := abs_mul _ _
-      _ ≤ L * 1 := mul_le_mul hb he (abs_nonneg _) ((abs_nonneg a).trans ha)
-      _ = L := mul_one _
-  have hbet : |b * e * t| ≤ L^2 := by
-    rw [abs_mul]
-    exact (mul_le_mul hbe ht (abs_nonneg _) ((abs_nonneg a).trans ha)).trans_eq (pow_two L).symm
-  have hat : |a * t| ≤ L^2 := by
-    rw [abs_mul]
-    exact (mul_le_mul ha ht (abs_nonneg _) ((abs_nonneg a).trans ha)).trans_eq (pow_two L).symm
-  have h1 := square_mul_le (b * e) L z hbe
-  have h2 := square_mul_le (b * e * t) (L^2) z hbet
-  have h3 := square_mul_le (a * t) (L^2) w hat
-  have hε1 := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr (by positivity : 0 ≤ 4 * ε))
-  have hε3 := mul_le_mul_of_nonneg_left h3 (inv_nonneg.mpr hε.le)
-  have hbase := nirenberg_principal_flux_remainder_le a b e t p q z w hε
-  nlinarith [hbase]
-
-private theorem nirenberg_lower_order_flux_le_of_bounds
-    (a b e p z w L : ℝ) {ε : ℝ} (hε : 0 < ε)
-    (ha : |a| ≤ L) (hb : |b| ≤ L) (he : |e| ≤ 1) :
-    |(a * p + b * e * z) * (e * w)| ≤
-      ε * p^2 + L^2 / 2 * z^2 + ((4 * ε)⁻¹ * L^2 + 1 / 2) * w^2 := by
-  have he0 := (abs_nonneg a).trans ha
-  have hae : |a * e| ≤ L := by
-    rw [abs_mul]
-    simpa only [mul_one] using mul_le_mul ha he (abs_nonneg _) he0
-  have he2 : |e * e| ≤ 1 := by
-    rw [abs_mul]
-    simpa only [one_mul] using mul_le_mul he he (abs_nonneg _) zero_le_one
-  have hbee : |b * (e * e)| ≤ L := by
-    rw [abs_mul]
-    simpa only [mul_one] using mul_le_mul hb he2 (abs_nonneg _) he0
-  have h1 := abs_mul_le_young p (a * e * w) hε
-  have hsq1 := square_mul_le (a * e) L w hae
-  have hsq1' := mul_le_mul_of_nonneg_left hsq1 (inv_nonneg.mpr (by positivity : 0 ≤ 4 * ε))
-  have h2 : |b * (e * e) * z * w| ≤ L^2 / 2 * z^2 + 1 / 2 * w^2 := by
-    have h := two_mul_le_add_sq (|b * (e * e) * z|) (|w|)
-    rw [sq_abs, sq_abs] at h
-    have hs := square_mul_le (b * (e * e)) L z hbee
-    rw [abs_mul]
-    nlinarith
-  have heq : (a * p + b * e * z) * (e * w) = p * (a * e * w) + b * (e * e) * z * w := by ring_nf
-  rw [heq]
-  have ht := abs_add_le (p * (a * e * w)) (b * (e * e) * z * w)
-  nlinarith
-
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
-
-private theorem memLp_flux_factor
-    {a b e p z : α → ℝ}
-    (ha : MemLp a ∞ μ) (hb : MemLp b ∞ μ) (he : MemLp e ∞ μ)
-    (hp : MemLp p 2 μ) (hz : MemLp z 2 μ) :
-    MemLp (fun x => a x * p x + b x * e x * z x) 2 μ :=
-  (ha.fun_mul (r := 2) hp).add ((hb.fun_mul (r := ∞) he).fun_mul (r := 2) hz)
 
 theorem abs_integral_flux_sub_integral_principal_le
     {a b e t p q z w : α → ℝ} {L ε : ℝ}
@@ -132,40 +28,8 @@ theorem abs_integral_flux_sub_integral_principal_le
       ε * (∫ x, p x ^ 2 ∂μ) + ε * (∫ x, q x ^ 2 ∂μ) +
         ((4 * ε)⁻¹ * L ^ 2 + L ^ 4) * (∫ x, z x ^ 2 ∂μ) +
         (ε⁻¹ * L ^ 4 + 1) * (∫ x, w x ^ 2 ∂μ) := by
-  have haLp : MemLp a ∞ μ := memLp_top_of_bound ha L (by simpa only [Real.norm_eq_abs] using haL)
-  have hbLp : MemLp b ∞ μ := memLp_top_of_bound hb L (by simpa only [Real.norm_eq_abs] using hbL)
-  have heLp : MemLp e ∞ μ := memLp_top_of_bound he 1 (by simpa only [Real.norm_eq_abs] using heL)
-  have htLp : MemLp t ∞ μ := memLp_top_of_bound ht L (by simpa only [Real.norm_eq_abs] using htL)
-  have hf1 := memLp_flux_factor haLp hbLp heLp hp hz
-  have hf2 : MemLp (fun x => q x + 2 * t x * w x) 2 μ :=
-    hq.add ((htLp.const_mul 2).fun_mul hw)
-  have hflux : Integrable
-      (fun x => (a x * p x + b x * e x * z x) * (q x + 2 * t x * w x)) μ :=
-    hf1.integrable_mul hf2
-  have hprin : Integrable (fun x => a x * p x * q x) μ :=
-    (haLp.fun_mul (r := 2) hp).integrable_mul hq
-  rw [← integral_sub hflux hprin]
-  refine abs_integral_le_integral_abs.trans ?_
-  calc
-    _ ≤ ∫ x, ε * p x ^ 2 + ε * q x ^ 2 +
-        ((4 * ε)⁻¹ * L ^ 2 + L ^ 4) * z x ^ 2 +
-        (ε⁻¹ * L ^ 4 + 1) * w x ^ 2 ∂μ := by
-      apply integral_mono_ae (hflux.sub hprin).abs
-        (((hp.integrable_sq.const_mul ε).add (hq.integrable_sq.const_mul ε)).add
-          (hz.integrable_sq.const_mul _ ) |>.add (hw.integrable_sq.const_mul _))
-      filter_upwards [haL, hbL, heL, htL] with x hax hbx hex htx
-      exact nirenberg_principal_flux_remainder_le_of_bounds
-        (a x) (b x) (e x) (t x) (p x) (q x) (z x) (w x) L hε hax hbx hex htx
-    _ = _ := by
-      have hpq : Integrable (fun x => ε * p x ^ 2 + ε * q x ^ 2) μ :=
-        (hp.integrable_sq.const_mul ε).add (hq.integrable_sq.const_mul ε)
-      have hpqz : Integrable (fun x => ε * p x ^ 2 + ε * q x ^ 2 +
-          ((4 * ε)⁻¹ * L ^ 2 + L ^ 4) * z x ^ 2) μ :=
-        hpq.add (hz.integrable_sq.const_mul _)
-      rw [integral_add hpqz (hw.integrable_sq.const_mul (ε⁻¹ * L ^ 4 + 1))]
-      rw [integral_add hpq (hz.integrable_sq.const_mul ((4 * ε)⁻¹ * L ^ 2 + L ^ 4))]
-      rw [integral_add (hp.integrable_sq.const_mul ε) (hq.integrable_sq.const_mul ε)]
-      simp only [integral_const_mul]
+  exact DifferentialGeometry.Analysis.Integration.abs_integral_bilinear_perturbation_le
+    ha hb he ht hp hq hz hw haL hbL heL htL hε
 
 theorem abs_integral_lower_order_flux_le
     {a b e p z w : α → ℝ} {L ε : ℝ}
@@ -177,27 +41,8 @@ theorem abs_integral_lower_order_flux_le
     |∫ x, (a x * p x + b x * e x * z x) * (e x * w x) ∂μ| ≤
       ε * (∫ x, p x ^ 2 ∂μ) + L ^ 2 / 2 * (∫ x, z x ^ 2 ∂μ) +
         ((4 * ε)⁻¹ * L ^ 2 + 1 / 2) * (∫ x, w x ^ 2 ∂μ) := by
-  have haLp : MemLp a ∞ μ := memLp_top_of_bound ha L (by simpa only [Real.norm_eq_abs] using haL)
-  have hbLp : MemLp b ∞ μ := memLp_top_of_bound hb L (by simpa only [Real.norm_eq_abs] using hbL)
-  have heLp : MemLp e ∞ μ := memLp_top_of_bound he 1 (by simpa only [Real.norm_eq_abs] using heL)
-  have hf1 := memLp_flux_factor haLp hbLp heLp hp hz
-  have hflux := hf1.integrable_mul (heLp.fun_mul (r := 2) hw)
-  refine abs_integral_le_integral_abs.trans ?_
-  calc
-    _ ≤ ∫ x, ε * p x ^ 2 + L ^ 2 / 2 * z x ^ 2 +
-        ((4 * ε)⁻¹ * L ^ 2 + 1 / 2) * w x ^ 2 ∂μ := by
-      apply integral_mono_ae hflux.abs
-        (((hp.integrable_sq.const_mul ε).add (hz.integrable_sq.const_mul _)).add
-          (hw.integrable_sq.const_mul _))
-      filter_upwards [haL, hbL, heL] with x hax hbx hex
-      exact nirenberg_lower_order_flux_le_of_bounds
-        (a x) (b x) (e x) (p x) (z x) (w x) L hε hax hbx hex
-    _ = _ := by
-      have hpz : Integrable (fun x => ε * p x ^ 2 + L ^ 2 / 2 * z x ^ 2) μ :=
-        (hp.integrable_sq.const_mul ε).add (hz.integrable_sq.const_mul _)
-      rw [integral_add hpz (hw.integrable_sq.const_mul ((4 * ε)⁻¹ * L ^ 2 + 1 / 2))]
-      rw [integral_add (hp.integrable_sq.const_mul ε) (hz.integrable_sq.const_mul (L ^ 2 / 2))]
-      simp only [integral_const_mul]
+  exact DifferentialGeometry.Analysis.Integration.abs_integral_lower_order_bilinear_perturbation_le
+    ha hb he hp hz hw haL hbL heL hε
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
@@ -212,42 +57,6 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem translate_mem_of_support
-    {Ω : Set E} {η : E → ℝ} (k : Fin d) (h : ℝ)
-    (hηs : cthickening |h| (tsupport η) ⊆ Ω) {x : E} (hx : x ∈ tsupport η) :
-    x + h • EuclideanSpace.single k (1 : ℝ) ∈ Ω := by
-  apply hηs
-  apply closedBall_subset_cthickening hx |h|
-  rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
-  simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
-
-private theorem memLp_indicator_translate_coeff
-    {Ω : Set E} {η c : E → ℝ} (hηc : HasCompactSupport η)
-    (hc : ContinuousOn c Ω) (k : Fin d) (h : ℝ)
-    (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
-    MemLp ((tsupport η).indicator (translate k h c)) ∞ volume := by
-  have hcont : ContinuousOn (translate k h c) (tsupport η) := by
-    let shift : E → E := fun x => x + h • EuclideanSpace.single k 1
-    have hs : Continuous shift := continuous_id.add continuous_const
-    exact hc.comp hs.continuousOn (fun x hx => translate_mem_of_support k h hηs hx)
-  exact (memLp_indicator_iff_restrict (isClosed_tsupport η).measurableSet).mpr
-    (hcont.memLp_top_of_isCompact hηc (isClosed_tsupport η).measurableSet)
-
-private theorem integral_sum_quadratic_ge
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) {ι : Type*} [Fintype ι]
-    (A : ι → ι → α → ℝ) (v : ι → α → ℝ) {lam : ℝ}
-    (hv : ∀ i, MemLp (v i) 2 μ) (hA : ∀ i j, MemLp (A i j) ∞ μ)
-    (hc : ∀ x, lam * ∑ i, (v i x) ^ 2 ≤ ∑ i, ∑ j, A i j x * v i x * v j x) :
-    lam * (∫ x, ∑ i, (v i x) ^ 2 ∂μ) ≤
-      ∑ i, ∑ j, ∫ x, A i j x * v i x * v j x ∂μ := by
-  have hint (i j) : Integrable (fun x => A i j x * v i x * v j x) μ :=
-    ((hA i j).fun_mul (r := 2) (hv i)).integrable_mul (hv j)
-  rw [← integral_const_mul]
-  simp_rw [← integral_finsetSum _ (fun j _ => hint _ j)]
-  rw [← integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hint i j))]
-  exact integral_mono ((integrable_finsetSum _ (fun i _ => (hv i).integrable_sq)).const_mul lam)
-    (integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hint i j))) hc
-
 theorem integral_shifted_principal_ge_local
     {Ω : Set E} (hΩ : MeasurableSet Ω) {g : Fin d → E → ℝ} {η : E → ℝ}
     (hg : ∀ i, MemLp (g i) 2 (volume.restrict Ω))
@@ -259,31 +68,8 @@ theorem integral_shifted_principal_ge_local
     lam * (∫ x, (η x)^2 * ∑ i, (diffQuot k h (g i) x)^2) ≤
       ∑ i, ∑ j, ∫ x, translate k h (A i j) x * (η x)^2 *
         diffQuot k h (g i) x * diffQuot k h (g j) x := by
-  let v := fun i x => η x * diffQuot k h (g i) x
-  let C := fun i j => (tsupport η).indicator (translate k h (A i j))
-  have hv (i) : MemLp (v i) 2 volume := memLp_cutoff_mul_diffQuot_local hΩ (hg i) hη hηc k h hηs
-  have hC (i j) : MemLp (C i j) ∞ volume := memLp_indicator_translate_coeff hηc (hA i j) k h hηs
-  have hpoint (x : E) : lam * ∑ i, (v i x) ^ 2 ≤ ∑ i, ∑ j, C i j x * v i x * v j x := by
-    by_cases hx : η x = 0
-    · simp [v, hx]
-    have hxs : x ∈ tsupport η := subset_tsupport η hx
-    have hshift : x + h • EuclideanSpace.single k (1 : ℝ) ∈ Ω := by
-      apply hηs
-      apply closedBall_subset_cthickening hxs |h|
-      rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
-      simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
-    simpa only [C, indicator_of_mem hxs, translate] using hcoer _ hshift (fun i => v i x)
-  have heq1 : (fun x => ∑ i, (v i x) ^ 2) = fun x => (η x)^2 * ∑ i, (diffQuot k h (g i) x)^2 := by
-    funext x
-    simp only [v, mul_pow, Finset.mul_sum]
-  have heq2 (i j) : (fun x => C i j x * v i x * v j x) =
-      fun x => translate k h (A i j) x * (η x)^2 * diffQuot k h (g i) x * diffQuot k h (g j) x := by
-    funext x
-    by_cases hx : η x = 0
-    · simp [v, hx]
-    · simp only [C, indicator_of_mem (subset_tsupport η hx), v]
-      ring
-  simpa only [heq1, heq2] using integral_sum_quadratic_ge volume C v hv hC hpoint
+  exact DifferentialGeometry.Analysis.Elliptic.integral_translate_mul_diffQuot_self_ge
+    hΩ hg hA hcoer hη hηc k h hηs
 
 private theorem continuousOn_translate_diffQuot
     {Ω K : Set E} {c : E → ℝ} (hc : ContinuousOn c Ω)
@@ -626,35 +412,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-theorem integral_mul_diffQuot_eq_neg_integral_diffQuot_mul_local
-    {Ω : Set E} (hΩ : MeasurableSet Ω) {F G η : E → ℝ}
-    (hF : MemLp F 2 (volume.restrict Ω)) (hG : MemLp G 2 volume)
-    (hGs : Function.support G ⊆ tsupport η)
-    (k : Fin d) (h : ℝ) (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
-    (∫ x in Ω, F x * diffQuot k (-h) G x) = -∫ x, diffQuot k h F x * G x := by
-  by_cases hh : h = 0
-  · simp [hh]
-  have hF0 : MemLp (Ω.indicator F) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hF
-  have hi := integral_diffQuot_mul_eq_neg_integral_mul_diffQuot k hh hF0 hG
-  have hleft : (∫ x, Ω.indicator F x * diffQuot k (-h) G x) =
-      ∫ x in Ω, F x * diffQuot k (-h) G x := by
-    rw [← integral_indicator hΩ]
-    apply integral_congr_ae
-    filter_upwards with x
-    by_cases hx : x ∈ Ω <;> simp [hx]
-  have hright : (∫ x, diffQuot k h (Ω.indicator F) x * G x) =
-      ∫ x, diffQuot k h F x * G x := by
-    apply integral_congr_ae
-    filter_upwards with x
-    by_cases hx : G x = 0
-    · simp [hx]
-    have hxs := hGs hx
-    have hbase := hηs (self_subset_cthickening _ hxs)
-    have hshift := translate_mem_of_support k h hηs hxs
-    simp only [diffQuot_apply_of_ne k hh, indicator_of_mem hbase, indicator_of_mem hshift]
-  rw [hleft, hright] at hi
-  linarith
 
 private theorem memLp_nirenberg_flux_local
     {Ω : Set E} (hΩ : MeasurableSet Ω) {u g η : E → ℝ}

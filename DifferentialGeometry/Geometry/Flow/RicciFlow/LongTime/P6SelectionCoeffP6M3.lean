@@ -20,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwit_hderiv_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem hwit_hderiv_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -93,9 +93,9 @@ theorem hwit_hderiv_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
         (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro D T hD hT
-    filter_upwards [eventually_window_scale_le_P6N hL T D, hwin T hT, hdist D T hD hT]
+    filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
-    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3 (haT n) (hsT n) (has n)
+    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_Cg (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd
   refine ⟨fun D T hD hT => ?_, fun D T hD hT => ?_⟩
   · filter_upwards [key D T hD hT] with n hn
@@ -103,7 +103,7 @@ theorem hwit_hderiv_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
     exact (hn x hx v hvt hTv tr hq.le).1
   · filter_upwards [key D T hD hT] with n hn
     intro x hx v hvt hTv hvσ hage tr hq
-    exact (Kh n).derivative_footprint_on_window_traces_Cg_P6L3 (y n) hn x hx v hvt hTv tr hage
+    exact (Kh n).derivative_footprint_on_window_traces_Cg (y n) hn x hx v hvt hTv tr hage
       (hvσ.trans_le (σ n).2.2) hq
 
 end ObservedHistory
@@ -162,7 +162,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hW_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -215,7 +215,7 @@ theorem hW_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg_P6L3
+  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
     (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
   have hsc := (K n).scalar_of_incoming_Cg_P6M3 (j n) hσact.symm (σ n) x x' hxx
   have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
@@ -223,7 +223,7 @@ theorem hW_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
+theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -286,7 +286,7 @@ theorem hgrad_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : 
             Real.sqrt
               ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w
@@ -318,7 +318,7 @@ theorem hgrad_of_selection_Cg_P6M3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : 
     rw [← hRn n] at hBv
     have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
     linarith
-  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3 (haT n)
+  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces_Cg (haT n)
     (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hsc.1 hw hd
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx

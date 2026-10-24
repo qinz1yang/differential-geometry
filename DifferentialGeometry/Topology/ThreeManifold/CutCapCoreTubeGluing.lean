@@ -482,7 +482,7 @@ structure CutCapTubeGluingStep (K : E.CutCapNeighborhoodFamily)
   step : ∀ (S : Finset (ULift.{u, 0} E.tubes.Index))
     (P : PartialRealization (E.cutCapMarkedGraph K) S) (e : ULift.{u, 0} E.tubes.Index),
     e ∉ S → P.IsBlockInvariant Z →
-      ∃ D : PartialRealization.StepAssemblyData (E.cutCapMarkedGraph K) S e,
+      ∃ D : PartialRealization.StepData (E.cutCapMarkedGraph K) S e,
         (D.partialRealization).FlagCovered e ∧
           (D.partialRealization).componentCorrespondence ∧
           (D.partialRealization).HasBlockPresentation Z

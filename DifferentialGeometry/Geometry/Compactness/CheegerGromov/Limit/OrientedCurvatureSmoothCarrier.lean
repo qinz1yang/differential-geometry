@@ -149,7 +149,7 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
           (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
         ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
           ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
+            (_root_.Metric.closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
       (∀ j : Option (ℕ × ℕ),
         ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a (j.elim 0 Prod.fst))) ∧
         (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),

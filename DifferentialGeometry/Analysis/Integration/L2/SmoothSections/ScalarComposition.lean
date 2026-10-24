@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Tensor.RSTensor.RankZero
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 noncomputable section
 

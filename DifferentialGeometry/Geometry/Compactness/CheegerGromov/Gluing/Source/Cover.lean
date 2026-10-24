@@ -486,12 +486,12 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hUfac : U alpha ⊆
         Metric.ball 0
           (exponentialBallRadiusFactor inp.decay inp.D * L.lamInf (alpha.1 : Nat)) :=
-      (hU8 alpha).trans <| Metric.ball_subset_ball <|
+      (hU8 alpha).trans <| _root_.Metric.ball_subset_ball <|
         mul_le_mul_of_nonneg_right hfactor
           (inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))).le
-    refine ⟨hUfac.trans (Metric.ball_subset_ball
+    refine ⟨hUfac.trans (_root_.Metric.ball_subset_ball
       (hmetrick alpha.1 _ hcenterk)),
-      hUfac.trans (Metric.ball_subset_ball (hradk alpha.1 _ hcenterk).2), ?_⟩
+      hUfac.trans (_root_.Metric.ball_subset_ball (hradk alpha.1 _ hcenterk).2), ?_⟩
     intro v hv
     let c : Y.M := seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=

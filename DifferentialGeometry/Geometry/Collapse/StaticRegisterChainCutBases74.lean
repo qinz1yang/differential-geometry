@@ -20,13 +20,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 namespace ClosedCutChoice74
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B : ClosedBases74 S}
+  {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
 
-def edgeBaseOpens_R74 (D : ClosedCutChoice74 S B) :
-    TopologicalSpace.Opens (S.chain.toChain.finalBase_BAS 1) :=
+def edgeBaseOpens (D : ClosedCutChoice74 S B) :
+    TopologicalSpace.Opens (S.chain.toChain.finalBase 1) :=
   ⟨Subtype.val ⁻¹' D.edgeBaseOpen, by
     obtain ⟨G, hG, hGe⟩ := D.edgeBaseOpen_rel
     refine isOpen_induced_iff.mpr ⟨G, hG, ?_⟩
@@ -34,8 +34,8 @@ def edgeBaseOpens_R74 (D : ClosedCutChoice74 S B) :
     rw [← hGe]
     exact ⟨fun h => ⟨h, x.2⟩, fun h => h.1⟩⟩
 
-def circleBaseOpens_R74 (D : ClosedCutChoice74 S B) :
-    TopologicalSpace.Opens (S.chain.toChain.finalBase_BAS 0) :=
+def circleBaseOpens (D : ClosedCutChoice74 S B) :
+    TopologicalSpace.Opens (S.chain.toChain.finalBase 0) :=
   ⟨Subtype.val ⁻¹' D.circleBaseOpen, by
     obtain ⟨G, hG, hGe⟩ := D.circleBaseOpen_rel
     refine isOpen_induced_iff.mpr ⟨G, hG, ?_⟩
@@ -43,38 +43,38 @@ def circleBaseOpens_R74 (D : ClosedCutChoice74 S B) :
     rw [← hGe]
     exact ⟨fun h => ⟨h, x.2⟩, fun h => h.1⟩⟩
 
-theorem edgeBaseOpens_val_R74 (D : ClosedCutChoice74 S B) :
-    Subtype.val '' (D.edgeBaseOpens_R74 : Set (S.chain.toChain.finalBase_BAS 1)) =
+theorem edgeBaseOpens_val (D : ClosedCutChoice74 S B) :
+    Subtype.val '' (D.edgeBaseOpens : Set (S.chain.toChain.finalBase 1)) =
       D.edgeBaseOpen := by
-  rw [edgeBaseOpens_R74, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
+  rw [edgeBaseOpens, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
     inter_eq_right.mpr D.edgeBaseOpen_subset]
 
-theorem circleBaseOpens_val_R74 (D : ClosedCutChoice74 S B) :
-    Subtype.val '' (D.circleBaseOpens_R74 : Set (S.chain.toChain.finalBase_BAS 0)) =
+theorem circleBaseOpens_val (D : ClosedCutChoice74 S B) :
+    Subtype.val '' (D.circleBaseOpens : Set (S.chain.toChain.finalBase 0)) =
       D.circleBaseOpen := by
-  rw [circleBaseOpens_R74, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
+  rw [circleBaseOpens, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
     inter_eq_right.mpr D.circleBaseOpen_subset]
 
-theorem edgeBase_isManifold_R74 (D : ClosedCutChoice74 S B) (A : SmoothStageBases74 S) :
+theorem edgeBase_isManifold (D : ClosedCutChoice74 S B) (A : SmoothStageBases74 S) :
     (let _ := A.edgeChartedSpace1
-     IsManifold (𝓡 1) ∞ D.edgeBaseOpens_R74) ∧
-      D.C₂ ⊆ Subtype.val '' (D.edgeBaseOpens_R74 : Set (S.chain.toChain.finalBase_BAS 1)) := by
+     IsManifold (𝓡 1) ∞ D.edgeBaseOpens) ∧
+      D.C₂ ⊆ Subtype.val '' (D.edgeBaseOpens : Set (S.chain.toChain.finalBase 1)) := by
   refine ⟨?_, ?_⟩
   · let _ := A.edgeChartedSpace1
     have := A.edge_isManifold1.1
     infer_instance
-  · rw [edgeBaseOpens_val_R74]
+  · rw [edgeBaseOpens_val]
     exact D.edgeBaseOpen_sub
 
-theorem circleBase_isManifold_R74 (D : ClosedCutChoice74 S B) (A : SmoothStageBases74 S) :
+theorem circleBase_isManifold (D : ClosedCutChoice74 S B) (A : SmoothStageBases74 S) :
     (let _ := A.circleChartedSpace
-     IsManifold (𝓡 2) ∞ D.circleBaseOpens_R74) ∧
-      D.C₁ ⊆ Subtype.val '' (D.circleBaseOpens_R74 : Set (S.chain.toChain.finalBase_BAS 0)) := by
+     IsManifold (𝓡 2) ∞ D.circleBaseOpens) ∧
+      D.C₁ ⊆ Subtype.val '' (D.circleBaseOpens : Set (S.chain.toChain.finalBase 0)) := by
   refine ⟨?_, ?_⟩
   · let _ := A.circleChartedSpace
     have := A.circle_isManifold.1
     infer_instance
-  · rw [circleBaseOpens_val_R74]
+  · rw [circleBaseOpens_val]
     exact D.circleBaseOpen_sub
 
 end ClosedCutChoice74

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-theorem height_le_of_thick_S26 (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ} (hA : 0 ≤ A)
+theorem height_le_of_thick (T : HyperbolicTruncation H) (i : Fin T.count) {A : ℝ} (hA : 0 ≤ A)
     (hvol : ∀ a b : ℝ, 0 ≤ a → a ≤ b → riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
         ENNReal.ofReal (A * Real.exp (-a) * (b - a)))
@@ -49,18 +49,18 @@ theorem height_le_of_thick_S26 (T : HyperbolicTruncation H) (i : Fin T.count) {A
     Real.log_le_log (by positivity) (by linarith)
   linarith
 
-theorem hpi07_log_bound_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
+theorem log_bound (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ w : ℝ, 0 < w → w ≤ 1 → ∀ y : H.Carrier,
       ENNReal.ofReal w ≤ ballVolume H.metric y 2 →
       riemannianEDistOf H.metric x y ≤ ENNReal.ofReal (C₀ + C₁ * Real.log (1 / w)) := by
-  obtain ⟨D0, hD0⟩ := exists_edist_core_le_S26 T x
+  obtain ⟨D0, hD0⟩ := exists_edist_core_le T x
   have hV : ∀ i : Fin T.count, ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a → a ≤ b →
       riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
-        ENNReal.ofReal (A * Real.exp (-a) * (b - a)) := fun i => cusp_window_volume_le_S26 T i
+        ENNReal.ofReal (A * Real.exp (-a) * (b - a)) := fun i => cusp_window_volume_le T i
   have hDd : ∀ i : Fin T.count, ∃ D : ℝ, 0 ≤ D ∧ ∀ q : CuspHalfSpace,
       riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (D + q.2.val 0) :=
-    fun i => exists_edist_cusp_le_S26 T x i
+    fun i => exists_edist_cusp_le T x i
   choose A hA hAv using hV
   choose D hD hDv using hDd
   set As : ℝ := ∑ i, A i with hAs
@@ -88,18 +88,18 @@ theorem hpi07_log_bound_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
     · have := hDle i
       have := le_max_right D0 0
       linarith
-    · have hb := height_le_of_thick_S26 T i (hA i) (hAv i) q h3 hw hth
+    · have hb := height_le_of_thick T i (hA i) (hAv i) q h3 hw hth
       have hl : Real.log (4 * A i + 1) ≤ Real.log (4 * As + 1) :=
         Real.log_le_log (by have := hA i; positivity) (by linarith [hAle i])
       have := hDle i
       have := le_max_right D0 0
       linarith
 
-theorem hpi07_matching_radius_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
+theorem matching_radius (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ y : H.Carrier,
       ENNReal.ofReal (4 * w) ≤ ballVolume H.metric y 2 →
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
-  obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := hpi07_log_bound_S26 T x
+  obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := log_bound T x
   set K : ℝ := 4 * (C₁ + 1) with hK
   have hK0 : 0 < K := by rw [hK]; positivity
   set u₀ : ℝ := 4 + 4 * (C₀ + C₁ * |Real.log K|) with hu₀
@@ -140,14 +140,14 @@ theorem hpi07_matching_radius_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
   change riemannianEDistOf H.metric x y < ENNReal.ofReal (1 / (2 * w))
   exact lt_of_le_of_lt hd ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey)
 
-theorem hpi07_thick_S26 (T : HyperbolicTruncation H) (x : H.Carrier) :
+theorem thick_point_mem_ball_of_thick (T : HyperbolicTruncation H) (x : H.Carrier) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w ≤ w₀ → ∀ (y : H.Carrier) (r : ℝ), 0 < r →
       curvatureRadius H.metric y = ENNReal.ofReal r →
       ENNReal.ofReal (w * r ^ 3) ≤ ballVolume H.metric y r →
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
-  obtain ⟨w₀, hw₀, h⟩ := hpi07_matching_radius_S26 T x
+  obtain ⟨w₀, hw₀, h⟩ := matching_radius T x
   refine ⟨w₀, hw₀, fun w hw hwle y r hr hcr hth => h w hw hwle y ?_⟩
-  rw [curvatureRadius_eq_two_S26 H y] at hcr
+  rw [curvatureRadius_eq_two H y] at hcr
   have hr2 : r = 2 := ((ENNReal.ofReal_eq_ofReal_iff hr.le (by norm_num)).mp hcr.symm)
   subst hr2
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) hth

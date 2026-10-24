@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem bufferedMap_metric_abs_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem abs_pullback_inner_sub_inner_le {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -40,7 +41,7 @@ theorem bufferedMap_metric_abs_le_S40 {P : OrientedThreeStage.{u}} {g : P.Metric
   rw [heval, hprod] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
-theorem bufferedMap_metric_lower_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem inner_le_pullback_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -50,10 +51,10 @@ theorem bufferedMap_metric_lower_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)).inner
         (B.map i t ht p) (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) p v) := by
-  have h := (abs_le.mp (bufferedMap_metric_abs_le_S40 B i t ht p hp v)).1
+  have h := (abs_le.mp (abs_pullback_inner_sub_inner_le B i t ht p hp v)).1
   linarith
 
-theorem bufferedMap_metric_upper_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem pullback_inner_le_inner {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (p : (B.model i).Carrier)
     (hp : p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
@@ -63,10 +64,10 @@ theorem bufferedMap_metric_upper_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (B.map i t ht p) (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) p v) ≤
       (1 + B.accuracy t) * (B.model i).metric.inner p v v := by
-  have h := (abs_le.mp (bufferedMap_metric_abs_le_S40 B i t ht p hp v)).2
+  have h := (abs_le.mp (abs_pullback_inner_sub_inner_le B i t ht p hp v)).2
   linarith
 
-theorem closedBall_subset_buffer_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem closedBall_subset_riemannianBallOf_of_le {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
@@ -84,7 +85,7 @@ theorem closedBall_subset_buffer_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have : (B.accuracy t)⁻¹ + (B.accuracy t)⁻¹ = 2 * (B.accuracy t)⁻¹ := by ring
   rwa [this] at h3
 
-theorem bufferedMap_ball_subset_image_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem riemannianBallOf_subset_image_closedBall {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (y : (B.model i).Carrier)
     (hy : y ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹)
@@ -93,7 +94,7 @@ theorem bufferedMap_ball_subset_image_S40 {P : OrientedThreeStage.{u}} {g : P.Me
         (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t))
         (B.map i t ht y) (R * Real.sqrt (1 - B.accuracy t)) ⊆
       B.map i t ht '' riemannianClosedBallOf (B.model i).metric y R := by
-  have hsub := closedBall_subset_buffer_S40 B i t ht y hy hRn
+  have hsub := closedBall_subset_riemannianBallOf_of_le B i t ht y hy hRn
   have hpos : 0 < 1 - B.accuracy t := sub_pos.mpr hδ
   have hsq : 0 < Real.sqrt (1 - B.accuracy t) := Real.sqrt_pos.mpr hpos
   have hnpos : 0 < (B.accuracy t)⁻¹ := inv_pos.mpr (B.accuracy_pos t ht)
@@ -101,12 +102,12 @@ theorem bufferedMap_ball_subset_image_S40 {P : OrientedThreeStage.{u}} {g : P.Me
       (2 * (B.accuracy t)⁻¹) := by
     refine riemannianBallOf_mono _ _ ?_ hy
     linarith
-  have hcap := ambient_ball_subset_image_S35 B i t ht
+  have hcap := riemannianBallOf_subset_image_closedBall_of_inner_le B i t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)) y
     (B.buffer_domain i t ht hy2) hR (inv_pos.mpr hsq : 0 < (Real.sqrt (1 - B.accuracy t))⁻¹)
     (fun x hx => B.buffer_domain i t ht (hsub hx))
     (fun x hx v => by
-      have hlow := bufferedMap_metric_lower_S40 B i t ht x (hsub hx) v
+      have hlow := inner_le_pullback_inner B i t ht x (hsub hx) v
       have hnn := metric_inner_self_nonneg (B.model i).metric x v
       have hL : ((Real.sqrt (1 - B.accuracy t))⁻¹) ^ 2 = (1 - B.accuracy t)⁻¹ := by
         rw [inv_pow, Real.sq_sqrt hpos.le]

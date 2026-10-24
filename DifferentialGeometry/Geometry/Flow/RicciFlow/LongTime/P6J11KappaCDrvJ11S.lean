@@ -19,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hkappaC_driver_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
+theorem hkappaC_driver_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     (KH : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
@@ -65,7 +65,7 @@ theorem hkappaC_driver_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (q n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (q n).modelOrder)
     {Aseed κ : ℝ} (hAs : 0 < Aseed) (nrK : ℕ → ℝ → ℝ) (TfK : ℕ → ℝ)
-    (hsupK : ∀ k, KappaSeedWindowFwd_C11PK (nrK k) (Aseed + 7) κ (TfK k) (KH k).toHistory)
+    (hsupK : ∀ k, KappaSeedWindowFwd (nrK k) (Aseed + 7) κ (TfK k) (KH k).toHistory)
     (hTf : ∀ᶠ k in atTop, TfK k ≤ (Tn k : ℝ)) (hTn2 : ∀ k, 2 < (Tn k : ℝ))
     (hvol : ∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
       ballVolume ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage (Tn k)) (Tn k))
@@ -99,7 +99,7 @@ theorem hkappaC_driver_of_drv_J11S {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 
   intro φ hφ D T K hD hT hK hTR
   have hfinE := hdσ.mono fun k hk =>
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hk)
-  have hst := ObservedHistory.hstayK_of_drv_J11S (Cg := Cg) (haT := haT) hC2 KH hclock hone hsm
+  have hst := ObservedHistory.hstayK_of_drv (Cg := Cg) (haT := haT) hC2 KH hclock hone hsm
     seedTrace σ y R hsT has L hRpos hRr hL hgood hσH hfinE hpin q T₀ recordsK hsep hT₀ hcanK
     hacc hrad hord T D hT hD K hK
   have hev : ∀ᶠ k in atTop, _ := hst.and (hdσ.and (hTf.and ((hwin (2 * T) (by positivity)).and

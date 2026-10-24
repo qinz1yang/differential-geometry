@@ -23,17 +23,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def boundaryProfileBound_BDFB : ℝ :=
+def boundaryProfileBound : ℝ :=
   Classical.choose exists_boundaryBlock_derivative_bounds
 
-def boundaryDerivBound_BDFB : ℝ :=
-  1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * boundaryProfileBound_BDFB
+def boundaryDerivBound : ℝ :=
+  1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * boundaryProfileBound
 
-theorem one_le_boundaryProfileBound_BDFB : 1 ≤ boundaryProfileBound_BDFB :=
+theorem one_le_boundaryProfileBound : 1 ≤ boundaryProfileBound :=
   (Classical.choose_spec exists_boundaryBlock_derivative_bounds).1
 
-theorem norm_fderiv_boundaryBlock_le_BDFB (t : ℝ) :
-    ‖fderiv ℝ boundaryBlock t‖ ≤ boundaryProfileBound_BDFB :=
+theorem norm_fderiv_boundaryBlock_le (t : ℝ) :
+    ‖fderiv ℝ boundaryBlock t‖ ≤ boundaryProfileBound :=
   (Classical.choose_spec exists_boundaryBlock_derivative_bounds).2.1 t
 
 section Generic
@@ -44,13 +44,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 theorem mvfderiv_congr_BDFB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
     {x : M} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace I x) :
     mvfderiv I f x v = mvfderiv I f' x v := by
-  rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv_eq]
+  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv_eq]
   rfl
 
-theorem mvfderiv_eq_zero_of_eventuallyEq_zero_BDFB {F : Type*} [NormedAddCommGroup F]
+theorem mvfderiv_eq_zero_of_eventuallyEq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} {x : M} (h : f =ᶠ[𝓝 x] fun _ => 0) (v : TangentSpace I x) :
     mvfderiv I f x v = 0 := by
-  rw [mvfderiv_congr_BDFB h, mvfderiv_apply_LC, mfderiv_const]
+  rw [mvfderiv_congr_BDFB h, mvfderiv_apply, mfderiv_const]
   rfl
 
 theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -58,10 +58,10 @@ theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
     mvfderiv I (fun y => L (f y)) x v = L (mvfderiv I f x v) := by
   have h := L.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
-  rw [mvfderiv_apply_LC, mvfderiv_apply_LC]
+  rw [mvfderiv_apply, mvfderiv_apply]
   exact congrArg (fun T => T v) h.mfderiv
 
-theorem mvfderiv_blockSpace_apply_BDFB {κ : Type*} [Fintype κ]
+theorem mvfderiv_blockSpace_apply {κ : Type*} [Fintype κ]
     {F : M → BlockSpace (fun _ : κ => ℝ²)} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) F x) (v : TangentSpace I x)
     (i : κ) : mvfderiv I F x v i = mvfderiv I (fun y => F y i) x v := by
@@ -70,12 +70,12 @@ theorem mvfderiv_blockSpace_apply_BDFB {κ : Type*} [Fintype κ]
   have h := pr.hasFDerivAt.hasMFDerivAt.comp x hF.hasMFDerivAt
   have hfun : (pr ∘ F) = fun y => F y i := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply_LC, mvfderiv_apply_LC, h.mfderiv]
+  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
   rfl
 
-theorem norm_planeBlockEmbed_sq_le_BDFB (z : ℝ × ℝ) :
-    ‖planeBlockEmbed_BAUGA z‖ ^ 2 ≤ 2 * ‖z‖ ^ 2 := by
-  rw [WithLp.prod_norm_sq_eq_of_L2, planeBlockEmbed_fst_BAUGA, planeBlockEmbed_snd_BAUGA,
+theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :
+    ‖planeBlockEmbed z‖ ^ 2 ≤ 2 * ‖z‖ ^ 2 := by
+  rw [WithLp.prod_norm_sq_eq_of_L2, planeBlockEmbed_fst, planeBlockEmbed_snd,
     norm_planeAxis, Real.norm_eq_abs, sq_abs, sq_abs]
   have h1 : |z.1| ≤ ‖z‖ := by simpa only [Real.norm_eq_abs] using norm_fst_le z
   have h2 : |z.2| ≤ ‖z‖ := by simpa only [Real.norm_eq_abs] using norm_snd_le z
@@ -84,7 +84,7 @@ theorem norm_planeBlockEmbed_sq_le_BDFB (z : ℝ × ℝ) :
   rw [sq_abs] at h1' h2'
   linarith
 
-theorem norm_toLp_zero_prod_BDFB (r : ℝ) :
+theorem norm_toLp_zero_prod (r : ℝ) :
     ‖(WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ))‖ = |r| := by
   rw [WithLp.prod_norm_eq_of_L2]
   have h1 : (WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ)).fst = 0 := rfl
@@ -95,54 +95,54 @@ theorem norm_toLp_zero_prod_BDFB (r : ℝ) :
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-theorem norm_mvfderiv_boundaryAugmentedMap_le_BDFB {n : WithTop ℕ∞} (hn : n ≠ 0)
+theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0)
     {Fint : M → BlockSpace (fun _ : ι => ℝ²)} {Bk : κ → M → ℝ × ℝ} {x : M}
     (hF : ContMDiffAt I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) n Fint x)
     (hB : ∀ b, ContMDiffAt I 𝓘(ℝ, ℝ × ℝ) n (Bk b) x) (v : TangentSpace I x) {a c : ℝ}
     (ha : ‖mvfderiv I Fint x v‖ ≤ a) (hc : ∑ b, ‖mvfderiv I (Bk b) x v‖ ≤ c) :
-    ‖mvfderiv I (boundaryAugmentedMap_BAUGA Fint Bk) x v‖ ≤ a + 3 / 2 * c := by
+    ‖mvfderiv I (boundaryAugmentedMap Fint Bk) x v‖ ≤ a + 3 / 2 * c := by
   have hFd : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) Fint x :=
     hF.mdifferentiableAt hn
   have hBd : ∀ b, MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (Bk b) x := fun b =>
     (hB b).mdifferentiableAt hn
   have hAug : ContMDiffAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) n
-      (boundaryAugmentedMap_BAUGA Fint Bk) x := by
+      (boundaryAugmentedMap Fint Bk) x := by
     have hFpi := ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ) :
       BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.contMDiffAt.comp
         x hF
     have hpi : ContMDiffAt I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) n
-        (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed_BAUGA (Bk b p))) x := by
+        (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (Bk b p))) x := by
       refine contMDiffAt_pi_space.2 fun t => ?_
       rcases t with i | b
       · exact contMDiffAt_pi_space.1 hFpi i
-      · exact planeBlockEmbed_BAUGA.contMDiff.contMDiffAt.comp x (hB b)
+      · exact planeBlockEmbed.contMDiff.contMDiffAt.comp x (hB b)
     exact ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
       (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.contMDiffAt.comp
         x hpi
   have hAd := hAug.mdifferentiableAt hn
-  have hinl : ∀ i, mvfderiv I (boundaryAugmentedMap_BAUGA Fint Bk) x v (Sum.inl i) =
+  have hinl : ∀ i, mvfderiv I (boundaryAugmentedMap Fint Bk) x v (Sum.inl i) =
       mvfderiv I Fint x v i := by
     intro i
-    rw [mvfderiv_blockSpace_apply_BDFB hAd, mvfderiv_blockSpace_apply_BDFB hFd]
+    rw [mvfderiv_blockSpace_apply hAd, mvfderiv_blockSpace_apply hFd]
     rfl
-  have hinr : ∀ b, mvfderiv I (boundaryAugmentedMap_BAUGA Fint Bk) x v (Sum.inr b) =
-      planeBlockEmbed_BAUGA (mvfderiv I (Bk b) x v) := by
+  have hinr : ∀ b, mvfderiv I (boundaryAugmentedMap Fint Bk) x v (Sum.inr b) =
+      planeBlockEmbed (mvfderiv I (Bk b) x v) := by
     intro b
-    rw [mvfderiv_blockSpace_apply_BDFB hAd]
-    exact mvfderiv_clm_comp_BDFB planeBlockEmbed_BAUGA (hBd b) v
+    rw [mvfderiv_blockSpace_apply hAd]
+    exact mvfderiv_clm_comp_BDFB planeBlockEmbed (hBd b) v
   have ha0 : 0 ≤ a := (norm_nonneg _).trans ha
   have hs0 : 0 ≤ ∑ b, ‖mvfderiv I (Bk b) x v‖ := Finset.sum_nonneg fun b _ => norm_nonneg _
   have hc0 : 0 ≤ c := hs0.trans hc
-  have hsq : ‖mvfderiv I (boundaryAugmentedMap_BAUGA Fint Bk) x v‖ ^ 2 ≤ (a + 3 / 2 * c) ^ 2 := by
+  have hsq : ‖mvfderiv I (boundaryAugmentedMap Fint Bk) x v‖ ^ 2 ≤ (a + 3 / 2 * c) ^ 2 := by
     rw [PiLp.norm_sq_eq_of_L2, Fintype.sum_sum_type]
     simp only [hinl, hinr]
     have h1 : ∑ i, ‖mvfderiv I Fint x v i‖ ^ 2 = ‖mvfderiv I Fint x v‖ ^ 2 :=
       (PiLp.norm_sq_eq_of_L2 _ _).symm
-    have h2 : ∑ b, ‖planeBlockEmbed_BAUGA (mvfderiv I (Bk b) x v)‖ ^ 2 ≤
+    have h2 : ∑ b, ‖planeBlockEmbed (mvfderiv I (Bk b) x v)‖ ^ 2 ≤
         2 * (∑ b, ‖mvfderiv I (Bk b) x v‖) ^ 2 := by
-      calc ∑ b, ‖planeBlockEmbed_BAUGA (mvfderiv I (Bk b) x v)‖ ^ 2
+      calc ∑ b, ‖planeBlockEmbed (mvfderiv I (Bk b) x v)‖ ^ 2
           ≤ ∑ b, 2 * ‖mvfderiv I (Bk b) x v‖ ^ 2 :=
-            Finset.sum_le_sum fun b _ => norm_planeBlockEmbed_sq_le_BDFB _
+            Finset.sum_le_sum fun b _ => norm_planeBlockEmbed_sq_le _
         _ = 2 * ∑ b, ‖mvfderiv I (Bk b) x v‖ ^ 2 := by rw [Finset.mul_sum]
         _ ≤ 2 * (∑ b, ‖mvfderiv I (Bk b) x v‖) ^ 2 := by
             gcongr
@@ -157,8 +157,8 @@ end Generic
 
 section Transport
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
 
@@ -178,12 +178,12 @@ theorem ofReal_le_distanceToBoundary_of_image_ball_BDFB
   rw [← hball] at hq
   obtain ⟨y, -, hy⟩ := hq
   have hyI : (y : W.Carrier) ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top_BDRY1]
+    rw [← coe_pieceInterior_top]
     exact y.2
   rw [hy, ← W.model.compl_boundary] at hyI
   exact hyI q.2
 
-theorem four_lt_distanceToBoundary_of_transport_BDFB
+theorem four_lt_distanceToBoundary_of_transport
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j x : W.pieceInterior ⊤}
     {r R R' : ℝ} (h4 : 4 * r ≤ R) (hrR' : r ≤ R') :
@@ -208,12 +208,12 @@ theorem four_lt_distanceToBoundary_of_transport_BDFB
     change riemannianEDistOf g j.val x.val < ENNReal.ofReal r
     rw [hdist j hjb x hxb, edist_dist, dist_comm]
     exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr hxr
-  exact riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g hr.le (by norm_num) hrc hxg
+  exact riemannianBallOf_subset_lt_distanceToBoundary W g hr.le (by norm_num) hrc hxg
 
 end Transport
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 namespace BoundarySupplyCore
 
@@ -225,49 +225,46 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
-theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
+theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
-    (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {t : S.IntTag_BAUGA}
-    (ht : t ≠ S.scaleTag_BAUGA) {x : W.pieceInterior ⊤}
-    (hx : x ∈ tsupport (fun y => S.interiorMapOn_BAUGA y t)) :
+    (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {t : S.IntTag}
+    (ht : t ≠ S.scaleTag) {x : W.pieceInterior ⊤}
+    (hx : x ∈ tsupport (fun y => S.interiorMapOn y t)) :
     ENNReal.ofReal 4 < distanceToBoundary W g x.val := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hK0 := consumerConstant_ge_BAUGA hΔ hV hβ1 hb
+  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
   rcases t with j | j | j | i | bb
-  ·
-    have hj := (Set.Finite.mem_toFinset _).mp j.2
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.circle.centres_subset hj).1
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
     have hxs : x ∈ Metric.ball j.1 (200 * S.rho j.1) :=
       S.family.circle.tsupport_subset_ball j.1 hj
-        (tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.circle.cutoff j.1)
-          (S.family.circle.coord_BAUGA j.1) hx)
-    exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
+        (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.circle.cutoff j.1)
+          (S.family.circle.coord j.1) hx)
+    exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  ·
-    have hj := (Set.Finite.mem_toFinset _).mp j.2
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.slim.centres_subset hj).1
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
     have hpos := mul_pos hΔ hrj
-    have hS : tsupport (S.family.slim.cutoff_BCNT j.1) ⊆
+    have hS : tsupport (S.family.slim.cutoff j.1) ⊆
         Metric.ball j.1 (10 ^ 6 * Δ * S.rho j.1) :=
-      (S.family.slim.tsupport_cutoff_subset_BCNT j.1).trans
+      (S.family.slim.tsupport_cutoff_subset j.1).trans
         (closedBall_subset_ball (by nlinarith))
     have hxs : x ∈ Metric.ball j.1 (10 ^ 6 * Δ * S.rho j.1) :=
-      hS (tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.slim.cutoff_BCNT j.1)
-        (fun y => planeAxis ((S.family.slim.centre j.1 hj).coord_BCG2 y)) hx)
-    exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
+      hS (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.slim.cutoff j.1)
+        (fun y => planeAxis ((S.family.slim.centre j.1 hj).coord y)) hx)
+    exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  ·
-    have hj := (Set.Finite.mem_toFinset _).mp j.2
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj2 : ENNReal.ofReal 20 < distanceToBoundary W g j.1 :=
       S.family.edgeB.centres_subset hj
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
@@ -275,14 +272,13 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
     have hpos := mul_pos hΔ hrj
-    have hS := (S.family.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).2.2
+    have hS := (S.family.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
     have hxs : x ∈ Metric.ball j.1 (100 * Δ * S.rho j.1) :=
-      hS (tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.edgeB.cutoff_BAUGA j.1)
-        (fun y => planeAxis (S.family.edgeB.coord_BAUGA j.1 y)) hx)
-    exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
+      hS (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.edgeB.cutoff j.1)
+        (fun y => planeAxis (S.family.edgeB.coord j.1 y)) hx)
+    exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
-  ·
-    have hi := (Set.Finite.mem_toFinset _).mp i.2
+  · have hi := (Set.Finite.mem_toFinset _).mp i.2
     have hi1 : ENNReal.ofReal 10 < distanceToBoundary W g i.1 :=
       S.family.zero.centres_subset hi
     have hI := S.transport_spec.2.2.2.2.2.1 i.1 hi
@@ -301,87 +297,86 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB (hΛ : 0 ≤ Λ) (h
       rw [Metric.mem_ball]
       nlinarith
     have hxs : x ∈ Metric.ball i.1 (S.family.zero.zero i.1 hi).radius :=
-      hball (tsupport_blockSlot_subset_BAUGA (fun _ => (S.family.zero.zero i.1 hi).radius)
+      hball (tsupport_blockSlot_subset (fun _ => (S.family.zero.zero i.1 hi).radius)
         (fun y => Calculus.annularCutoff Calculus.cutoffProfile
           ((S.family.zero.zero i.1 hi).radial y))
         (fun y => planeAxis ((S.family.zero.zero i.1 hi).radial y)) hx)
-    exact four_lt_distanceToBoundary_of_transport_BDFB g S.completion.metric
+    exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by linarith) (by linarith) hI.1 hI.2 hi1 hxs
   · cases bb
     · exact absurd rfl ht
-    ·
-      have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
-        S.family.tsupport_edgeBMarker_subset_region_BAUGA hΛ hΔ hμ hτ hΔΛ
-          ((tsupport_blockSlot_subset_BAUGA (fun y : W.pieceInterior ⊤ => S.rho y)
-            S.family.edgeBMarker_BAUGA
-            (fun y => planeAxis (S.family.edgeBHeight_BAUGA y))) hx)
+    · have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
+        S.family.tsupport_edgeBMarker_subset_region hΛ hΔ hμ hτ hΔΛ
+          ((tsupport_blockSlot_subset (fun y : W.pieceInterior ⊤ => S.rho y)
+            S.family.edgeBMarker
+            (fun y => planeAxis (S.family.edgeBHeight y))) hx)
       exact lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) h
 
-theorem intSlotW_eventuallyEq_zero_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
+theorem intSlotW_eventuallyEq_zero (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
-    (he : e ≤ 1 / 10) {t : S.IntTag_BAUGA} (ht : t ≠ S.scaleTag_BAUGA) {p : W.Carrier}
+    (he : e ≤ 1 / 10) {t : S.IntTag} (ht : t ≠ S.scaleTag) {p : W.Carrier}
     (hp : distanceToBoundary W g p < ENNReal.ofReal 4) :
-    S.intSlotW_BAUGA t =ᶠ[𝓝 p] fun _ => 0 := by
+    S.intSlotW t =ᶠ[𝓝 p] fun _ => 0 := by
   have hO : ∀ᶠ y in 𝓝 p, distanceToBoundary W g y < ENNReal.ofReal 4 :=
-    upperSemicontinuous_distanceToBoundary_BDRY1 W g p _ hp
+    upperSemicontinuous_distanceToBoundary W g p _ hp
   filter_upwards [hO] with y hy
-  simp only [intSlotW_BAUGA, ht, ↓reduceIte]
+  simp only [intSlotW, ht, ↓reduceIte]
   by_cases hyr : ∃ x : W.pieceInterior ⊤, x.val = y
   · obtain ⟨x, rfl⟩ := hyr
     rw [Subtype.val_injective.extend_apply]
-    have hx : x ∉ tsupport (fun z => S.interiorMapOn_BAUGA z t) := fun hx =>
+    have hx : x ∉ tsupport (fun z => S.interiorMapOn z t) := fun hx =>
       (lt_irrefl _) (hy.trans
-        (S.four_lt_distanceToBoundary_of_mem_tsupport_slot_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
+        (S.four_lt_distanceToBoundary_of_mem_tsupport_slot hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
           ht hx))
-    exact image_eq_zero_of_notMem_tsupport (f := fun z => S.interiorMapOn_BAUGA z t) hx
+    exact image_eq_zero_of_notMem_tsupport (f := fun z => S.interiorMapOn z t) hx
   · rw [Function.extend_apply' _ _ _ hyr]
     rfl
 
-theorem norm_mvfderiv_interiorMapW_le_of_lt_four_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
+theorem norm_mvfderiv_interiorMapW_le_of_lt_four (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {p : W.Carrier}
     (hp : distanceToBoundary W g p < ENNReal.ofReal 4) (v : TangentSpace W.model p) :
-    ‖mvfderiv W.model S.interiorMapW_BAUGA p v‖ ≤ Λ * Real.sqrt (g.inner p v v) := by
-  have hF : MDifferentiableAt W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
-      S.interiorMapW_BAUGA p :=
-    (S.contMDiff_interiorMapW_BAUGA hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)
-  have hcomp : ∀ t, mvfderiv W.model S.interiorMapW_BAUGA p v t =
-      mvfderiv W.model (S.intSlotW_BAUGA t) p v := fun t =>
-    mvfderiv_blockSpace_apply_BDFB hF v t
-  have hzero : ∀ t, t ≠ S.scaleTag_BAUGA → mvfderiv W.model S.interiorMapW_BAUGA p v t = 0 := by
+    ‖mvfderiv W.model S.interiorMapW p v‖ ≤ Λ * Real.sqrt (g.inner p v v) := by
+  have hF : MDifferentiableAt W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²))
+      S.interiorMapW p :=
+    (S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)
+  have hcomp : ∀ t, mvfderiv W.model S.interiorMapW p v t =
+      mvfderiv W.model (S.intSlotW t) p v := fun t =>
+    mvfderiv_blockSpace_apply hF v t
+  have hzero : ∀ t, t ≠ S.scaleTag → mvfderiv W.model S.interiorMapW p v t = 0 := by
     intro t ht
     rw [hcomp]
-    exact mvfderiv_eq_zero_of_eventuallyEq_zero_BDFB
-      (S.intSlotW_eventuallyEq_zero_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he ht hp) v
+    exact mvfderiv_eq_zero_of_eventuallyEq_zero
+      (S.intSlotW_eventuallyEq_zero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he ht hp) v
   let L0 : ℝ →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
     ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).comp
       (ContinuousLinearMap.inr ℝ ℝ² ℝ)
   have hρd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) S.rho p :=
     (S.scale_spec.1 p).mdifferentiableAt (by simp)
-  have hscale : mvfderiv W.model S.interiorMapW_BAUGA p v S.scaleTag_BAUGA =
+  have hscale : mvfderiv W.model S.interiorMapW p v S.scaleTag =
       WithLp.toLp 2 ((0 : ℝ²), mvfderiv W.model S.rho p v) := by
     rw [hcomp]
-    have hfun : S.intSlotW_BAUGA S.scaleTag_BAUGA = fun y => L0 (S.rho y) := by
+    have hfun : S.intSlotW S.scaleTag = fun y => L0 (S.rho y) := by
       funext y
-      unfold intSlotW_BAUGA
+      unfold intSlotW
       split_ifs with h
       · rfl
       · exact absurd rfl h
     rw [hfun]
     exact mvfderiv_clm_comp_BDFB L0 hρd v
-  have hsq : ‖mvfderiv W.model S.interiorMapW_BAUGA p v‖ ^ 2 =
+  have hsq : ‖mvfderiv W.model S.interiorMapW p v‖ ^ 2 =
       |mvfderiv W.model S.rho p v| ^ 2 := by
-    rw [PiLp.norm_sq_eq_of_L2, Finset.sum_eq_single S.scaleTag_BAUGA
+    rw [PiLp.norm_sq_eq_of_L2, Finset.sum_eq_single S.scaleTag
       (fun t _ ht => by rw [hzero t ht, norm_zero]; ring) (by simp), hscale,
-      norm_toLp_zero_prod_BDFB]
-  have hnorm : ‖mvfderiv W.model S.interiorMapW_BAUGA p v‖ = |mvfderiv W.model S.rho p v| :=
+      norm_toLp_zero_prod]
+  have hnorm : ‖mvfderiv W.model S.interiorMapW p v‖ = |mvfderiv W.model S.rho p v| :=
     (pow_left_inj₀ (norm_nonneg _) (abs_nonneg _) two_ne_zero).mp hsq
   rw [hnorm]
-  exact abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB g
+  exact abs_mvfderiv_le_of_lipschitz_riemannianEDistOf g
     ((S.scale_spec.1 p).of_le (by exact_mod_cast le_top)) hΛ Filter.univ_mem
     (fun x _ y _ => S.scale_spec.2.1 x y) v
 
-theorem norm_mvfderiv_interiorMapW_le_of_four_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
+theorem norm_mvfderiv_interiorMapW_le_of_four_le (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (hΔ1 : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -389,13 +384,13 @@ theorem norm_mvfderiv_interiorMapW_le_of_four_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
     {p : W.Carrier} (hp : ENNReal.ofReal 4 ≤ distanceToBoundary W g p)
     (v : TangentSpace W.model p) :
-    ‖mvfderiv W.model S.interiorMapW_BAUGA p v‖ ≤
+    ‖mvfderiv W.model S.interiorMapW p v‖ ≤
       1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 * Real.sqrt (g.inner p v v) := by
   have hpos : 0 < distanceToBoundary W g p :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hp
-  have hint := mem_interior_of_distanceToBoundary_pos_BDRY1 W g hpos
+  have hint := mem_interior_of_distanceToBoundary_pos W g hpos
   have hmem : p ∈ W.pieceInterior ⊤ := by
-    rw [← SetLike.mem_coe, coe_pieceInterior_top_BDRY1]
+    rw [← SetLike.mem_coe, coe_pieceInterior_top]
     exact hint
   obtain ⟨x, rfl⟩ : ∃ x : W.pieceInterior ⊤, x.val = p := ⟨⟨p, hmem⟩, rfl⟩
   obtain ⟨u, rfl⟩ := ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
@@ -406,29 +401,29 @@ theorem norm_mvfderiv_interiorMapW_le_of_four_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 
   have heq : ∀ y : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g y →
       S.completion.metric.inner y = (pieceInteriorMetric W g ⊤).inner y := fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)
-  have hF0 := S.contMDiff_interiorMapW_BAUGA hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
+  have hF0 := S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
   have hF := (hF0 x.val).mdifferentiableAt (by simp)
-  have hD := mvfderiv_comp_val_BCG7 W S.interiorMapW_BAUGA x hF u
-  have hfun : (fun y : W.pieceInterior ⊤ => S.interiorMapW_BAUGA y) = S.interiorMapOn_BAUGA :=
-    funext S.interiorMapW_val_BAUGA
+  have hD := mvfderiv_comp_val W S.interiorMapW x hF u
+  have hfun : (fun y : W.pieceInterior ⊤ => S.interiorMapW y) = S.interiorMapOn :=
+    funext S.interiorMapW_val
   have hD2 := (congrArg (fun f => mvfderiv 𝓘(ℝ, E3) f x u) hfun).symm.trans hD
-  rw [← hD2, inner_mfderiv_val_BCG7 W g S.completion.metric heq x hp u u]
-  exact S.norm_mvfderiv_interiorMapOn_le_BDFB hΛ hΔ1 hμ hτ hLΛ hLmax he40 hT hσs hσc hγc hεr x u
+  rw [← hD2, inner_mfderiv_val W g S.completion.metric heq x hp u u]
+  exact S.norm_mvfderiv_interiorMapOn_le hΛ hΔ1 hμ hτ hLΛ hLmax he40 hT hσs hσc hγc hεr x u
 
-theorem norm_mvfderiv_interiorMapW_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
+theorem norm_mvfderiv_interiorMapW_le (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) (hΔ1 : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1)
     (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1) (p : W.Carrier)
     (v : TangentSpace W.model p) :
-    ‖mvfderiv W.model S.interiorMapW_BAUGA p v‖ ≤
+    ‖mvfderiv W.model S.interiorMapW p v‖ ≤
       1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 * Real.sqrt (g.inner p v v) := by
   by_cases hp : ENNReal.ofReal 4 ≤ distanceToBoundary W g p
-  · exact S.norm_mvfderiv_interiorMapW_le_of_four_le_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ
+  · exact S.norm_mvfderiv_interiorMapW_le_of_four_le hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ
       hLmax he40 hT hσs hσc hγc hεr hp v
   · push Not at hp
-    refine (S.norm_mvfderiv_interiorMapW_le_of_lt_four_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hp
+    refine (S.norm_mvfderiv_interiorMapW_le_of_lt_four hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hp
       v).trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
     have hP1 := cgpProfileBound_spec.1
     have hP2 : 1 ≤ cgpProfileBound ^ 2 := one_le_pow₀ hP1
@@ -453,28 +448,28 @@ theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1)
     (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (hsep : S.SeparatedCollarZero_BIF) (p : W.Carrier) (v : TangentSpace W.model p) :
+    (hsep : S.SeparatedCollarZero) (p : W.Carrier) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
-      boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) := by
+      boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hν := Real.sqrt_nonneg (g.inner p v v)
-  have hP0 : 0 ≤ boundaryProfileBound_BDFB := by
-    linarith only [one_le_boundaryProfileBound_BDFB]
-  have hint := S.norm_mvfderiv_interiorMapW_le_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax
+  have hP0 : 0 ≤ boundaryProfileBound := by
+    linarith only [one_le_boundaryProfileBound]
+  have hint := S.norm_mvfderiv_interiorMapW_le hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax
     he40 hT hσs hσc hγc hεr p v
   have hdisj : ∀ i j : Fin S.packet.cusp.count, i ≠ j →
       Disjoint ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((S.packet.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij =>
     (hsep.1 i j hij).1
   have hbd := S.packet.toBoundaryCollarPacket.sum_norm_mvfderiv_block_le
-    (cuspTolerance_le_thousandth_BCUSP1 _ _ _) hdisj norm_fderiv_boundaryBlock_le_BDFB p v
-  have hF := S.contMDiff_interiorMapW_BAUGA hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p
+    (cuspTolerance_le_thousandth _ _ _) hdisj norm_fderiv_boundaryBlock_le p v
+  have hF := S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p
   have hB : ∀ bb, ContMDiffAt W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollarPacket.block bb) p :=
     fun bb => S.packet.toBoundaryCollarPacket.contMDiff_block bb p
-  have h := norm_mvfderiv_boundaryAugmentedMap_le_BDFB (by simp) hF hB v hint hbd
-  change ‖mvfderiv W.model (boundaryAugmentedMap_BAUGA S.interiorMapW_BAUGA
+  have h := norm_mvfderiv_boundaryAugmentedMap_le (by simp) hF hB v hint hbd
+  change ‖mvfderiv W.model (boundaryAugmentedMap S.interiorMapW
     S.packet.toBoundaryCollarPacket.block) p v‖ ≤ _
   refine h.trans ?_
-  unfold boundaryDerivBound_BDFB
+  unfold boundaryDerivBound
   nlinarith only [mul_nonneg hP0 hν]
 
 end BoundarySupplyCore
@@ -487,7 +482,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
+theorem norm_mvfderiv_boundaryOriginalMap_le
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -496,10 +491,10 @@ theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he40 : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1)
     (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (hsep : ¬ S.toBoundarySupplyCore.LabelledWholeProduct_BIF) (p : W.Carrier)
+    (hsep : ¬ S.toBoundarySupplyCore.LabelledWholeProduct) (p : W.Carrier)
     (v : TangentSpace W.model p) :
     ‖mvfderiv W.model S.toBoundarySupplyCore.boundaryOriginalMap p v‖ ≤
-      boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) :=
+      boundaryDerivBound * Real.sqrt (g.inner p v v) :=
   S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
     hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
     (S.toBoundarySupplyCore.geometric_cases_BIF.resolve_left hsep) p v

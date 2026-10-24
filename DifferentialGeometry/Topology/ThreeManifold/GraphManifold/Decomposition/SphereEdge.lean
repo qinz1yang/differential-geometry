@@ -12,19 +12,19 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-local instance diskChartsEdge_FC39P0b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEdge : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-theorem mem_Ioo_of_Icc_FC39P0b (t : Icc (0 : ℝ) 1) : t.val ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
+theorem mem_Ioo_of_Icc (t : Icc (0 : ℝ) 1) : t.val ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
   ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
 
 def edgeInterval (b : Bool) (t : Icc (0 : ℝ) 1) : edgeBaseOpens :=
-  edgeBasePoint b t.val (mem_Ioo_of_Icc_FC39P0b t)
+  edgeBasePoint b t.val (mem_Ioo_of_Icc t)
 
 theorem edgeBaseCoord_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     edgeBaseCoord (edgeInterval b t) = t.val + edgeShift b :=
@@ -146,11 +146,11 @@ theorem connectedComponentIn_edgeCbase {b : Bool} {c : edgeBaseOpens}
     · intro x hx
       exact mem_range_edgeInterval_of_gt (connectedComponentIn_subset _ _ hx) (h hx)
 
-def edgeComponent (i : Fin 2) : ActualComponent edgeCbase :=
+def edgeComponent (i : Fin 2) : Component edgeCbase :=
   ⟨range (edgeInterval (finTwoEquiv i)), edgeInterval (finTwoEquiv i) (iccEnd false),
     range_edgeInterval_subset _ ⟨_, rfl⟩, (connectedComponentIn_edgeCbase ⟨_, rfl⟩).symm⟩
 
-def edgeComponentFun : Fin 2 ⊕ Fin 0 → ActualComponent edgeCbase
+def edgeComponentFun : Fin 2 ⊕ Fin 0 → Component edgeCbase
   | .inl i => edgeComponent i
   | .inr j => j.elim0
 
@@ -207,9 +207,8 @@ theorem edgeEndFun_bijective : Bijective edgeEndFun := by
       simp [h, finTwoEquiv, edgeShift, iccEnd]
       norm_num
 
-
 theorem handle_box (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) : (w.val, t.val) ∈ edgeBox :=
-  ⟨mem_ball_zero_iff.2 (by linarith [w.2]), mem_Ioo_of_Icc_FC39P0b t⟩
+  ⟨mem_ball_zero_iff.2 (by linarith [w.2]), mem_Ioo_of_Icc t⟩
 
 theorem cycleS3Handle_map (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) = cycleHandleChart b (w.val, t.val) :=
@@ -249,7 +248,7 @@ theorem range_cycleS3Handle_eq (b : Bool) :
   · rintro ⟨⟨w, t⟩, rfl⟩
     refine ⟨b, (w.val, t.val), ⟨handle_box w t, ?_, ?_⟩, rfl⟩
     · rw [ContinuousLinearEquiv.symm_apply_apply]
-      exact (edgeShift_mem_Icc_iff (mem_Ioo_of_Icc_FC39P0b t)).2 ⟨rfl, t.2⟩
+      exact (edgeShift_mem_Icc_iff (mem_Ioo_of_Icc t)).2 ⟨rfl, t.2⟩
     · nlinarith [w.2, norm_nonneg w.val]
   · rintro ⟨b', p, ⟨hp, hI, hR⟩, rfl⟩
     rw [ContinuousLinearEquiv.symm_apply_apply] at hI
@@ -264,12 +263,12 @@ theorem cycleS3Handle_proj (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) :
 theorem cycleS3Handle_disk (b : Bool) (t : Icc (0 : ℝ) 1) :
     range (fun w => (cycleS3Handle b).map (w, t)) =
       Subtype.val '' {x : edgeSource | edgeProj x = edgeInterval b t ∧ edgeHeight x ≤ 1} :=
-  (edge_disk_eq b (mem_Ioo_of_Icc_FC39P0b t)).symm
+  (edge_disk_eq b (mem_Ioo_of_Icc t)).symm
 
 theorem cycleS3Handle_rim (b : Bool) (t : Icc (0 : ℝ) 1) :
     (fun w => (cycleS3Handle b).map (w, t)) '' diskRim =
       Subtype.val '' {x : edgeSource | edgeProj x = edgeInterval b t ∧ edgeHeight x = 1} := by
-  refine Eq.trans ?_ (image_val_edgeSource_fibre b (mem_Ioo_of_Icc_FC39P0b t) (· = 1)).symm
+  refine Eq.trans ?_ (image_val_edgeSource_fibre b (mem_Ioo_of_Icc t) (· = 1)).symm
   ext y
   constructor
   · rintro ⟨w, hw, rfl⟩
@@ -351,4 +350,4 @@ theorem sphereEdgeLayer_disjoint :
   ⟨sphereEdgeLink.handle_ranges_disjoint_of_components,
     sphereEdgeLink.endDisks_disjoint_of_components⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

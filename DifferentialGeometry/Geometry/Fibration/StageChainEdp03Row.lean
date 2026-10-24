@@ -32,7 +32,7 @@ namespace Gaf02Chain
 variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
 
-theorem hlam_EDP23 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
+theorem hlam (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   nlinarith
 
@@ -40,43 +40,43 @@ end Gaf02Chain
 
 namespace Gaf02ChainE
 
-variable {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem edp03_row_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
+theorem edge_height_row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
     (∀ k : L.edge.finite_centres.toFinset,
-      type_of% (edp03_efree_C14 L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam_EDP23 hσc hb hγc hγc1 hβc1
+      type_of% (efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
         ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (edp03_final_clauses_C14_EDPE L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2)) ∧
-      type_of% (Ĉ.toChain.edge_height_EH_EDPE (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ
+      type_of% (Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ
         hε0 hε ((Set.Finite.mem_toFinset _).mp k.2)) ∧
-      type_of% (edp02_final_clauses_C14_EDPE L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2))) ∧
-    type_of% (Ĉ.edp03_itemB_row_EDP23 hΔ2) :=
-  ⟨fun k => ⟨edp03_efree_C14 L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam_EDP23 hσc hb hγc hγc1 hβc1
+      type_of% (clauses L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2))) ∧
+    type_of% (Ĉ.itemB_row hΔ2) :=
+  ⟨fun k => ⟨efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
       ((Set.Finite.mem_toFinset _).mp k.2),
     edp03_final_clauses_C14_EDPE L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2),
-    Ĉ.toChain.edge_height_EH_EDPE (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε
+    Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε
       ((Set.Finite.mem_toFinset _).mp k.2),
-    edp02_final_clauses_C14_EDPE L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2)⟩,
-    Ĉ.edp03_itemB_row_EDP23 hΔ2⟩
+    clauses L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2)⟩,
+    Ĉ.itemB_row hΔ2⟩
 
 end Gaf02ChainE
 
 theorem edp03_row_C14Z_EDP23
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
-    type_of% (Ĉ.edp03_row_EDP23 hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1) :=
-  Ĉ.edp03_row_EDP23 hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+    type_of% (Ĉ.edge_height_row hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1) :=
+  Ĉ.edge_height_row hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
 
 end DifferentialGeometry.Geometry.Collapse

@@ -16,7 +16,7 @@ universe u
 
 namespace ObservedHistory
 
-def HistoryStrongNeckFull_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
+def HistoryStrongNeckFull (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     Prop :=
   ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
@@ -38,14 +38,14 @@ def HistoryStrongNeckFull_C12X (H : ObservedHistory.{u}) (k : Fin (H.eventCount 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ}
 
-theorem HistoryStrongNeckFull_C12X.mono_eps (h : H.HistoryStrongNeckFull_C12X k G eps y t)
+theorem HistoryStrongNeckFull.mono_eps (h : H.HistoryStrongNeckFull k G eps y t)
     {eps' : ℝ} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    H.HistoryStrongNeckFull_C12X k G eps' y t := by
+    H.HistoryStrongNeckFull k G eps' y t := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   exact ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz,
     ⟨nk.mono heps hsmall⟩⟩
 
-theorem HistoryStrongNeckFull_C12X.truncate (h : H.HistoryStrongNeckFull_C12X k G eps y t)
+theorem HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
     {d : ℝ} (hd : 0 < d) (hd1 : d < 1) :
     ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
       (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)),
@@ -90,14 +90,14 @@ theorem HistoryStrongNeckFull_C12X.truncate (h : H.HistoryStrongNeckFull_C12X k 
     ⟨TruncatedNeck.ofStrongNeck nk hd hd1.le fun b r hr w hw v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one hsol hd1 hreg b hr w hw v⟩⟩
 
-theorem HistoryStrongNeckFull_C12X.toHistoryStrongNeck_C12X
-    (h : H.HistoryStrongNeckFull_C12X k G eps y t) : H.HistoryStrongNeck k G eps y t :=
+theorem HistoryStrongNeckFull.toHistoryStrongNeck
+    (h : H.HistoryStrongNeckFull k G eps y t) : H.HistoryStrongNeck k G eps y t :=
   h.truncate (by norm_num) (by norm_num)
 
-theorem historyStrongNeckFull_of_strongNeck_C12X (H : ObservedHistory.{u})
+theorem historyStrongNeckFull_of_strongNeck (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow eps y t) :
-    H.HistoryStrongNeckFull_C12X k G eps y t := by
+    H.HistoryStrongNeckFull k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)

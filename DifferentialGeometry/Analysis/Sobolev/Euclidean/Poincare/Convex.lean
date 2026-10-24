@@ -6,6 +6,8 @@ import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import DifferentialGeometry.Analysis.Integration.L2Convergence
 import DifferentialGeometry.External.DeGiorgi.Poincare
 import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Approximation
+import DifferentialGeometry.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Integration.ConvexScaling
 
 noncomputable section
 
@@ -32,47 +34,6 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem integral_affine_le_of_convex
-    {Ω : Set E} (hΩ : MeasurableSet Ω) (hbΩ : Bornology.IsBounded Ω)
-    (hcΩ : Convex ℝ Ω) (h : E → ℝ) (hh : Continuous h) (hpos : ∀ z ∈ Ω, 0 ≤ h z)
-    {x : E} (hx : x ∈ Ω) {t : ℝ} (ht : t ∈ Icc (1 / 2 : ℝ) 1) :
-    (∫ y in Ω, h ((1 - t) • x + t • y)) ≤ (2 : ℝ) ^ d * ∫ y in Ω, h y := by
-  have ht0 : 0 < t := by linarith [ht.1]
-  let S : Set E := (fun y => (1 - t) • x + t • y) '' Ω
-  have hS : S ⊆ Ω := by
-    rintro z ⟨y, hy, rfl⟩
-    exact hcΩ hx hy (sub_nonneg.mpr ht.2) ht0.le (by ring)
-  have hi : IntegrableOn h Ω volume := hh.continuousOn.integrableOn_of_subset_isCompact
-    hbΩ.isCompact_closure hΩ subset_closure hbΩ.measure_lt_top.ne
-  have heq : (∫ y in Ω, h ((1 - t) • x + t • y)) =
-      (t ^ d)⁻¹ * ∫ z in S, h z := by
-    rw [Measure.setIntegral_comp_smul_of_pos volume (fun y => h ((1 - t) • x + y)) Ω ht0]
-    rw [finrank_euclideanSpace_fin, smul_eq_mul]
-    congr 1
-    have himage : S = ((1 - t) • x + ·) '' (t • Ω) := by
-      ext z
-      simp only [S, mem_image, mem_smul_set]
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        exact ⟨t • y, ⟨y, hy, rfl⟩, rfl⟩
-      · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-        exact ⟨y, hy, rfl⟩
-    rw [himage]
-    exact ((measurePreserving_add_left volume ((1 - t) • x)).setIntegral_image_emb
-      (MeasurableEquiv.addLeft ((1 - t) • x)).measurableEmbedding h (t • Ω)).symm
-  have hsmall : (∫ z in S, h z) ≤ ∫ z in Ω, h z :=
-    setIntegral_mono_set hi ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos)) hS.eventuallyLE
-  have hpow : (t ^ d)⁻¹ ≤ (2 : ℝ) ^ d := by
-    rw [← inv_pow]
-    apply pow_le_pow_left₀ (inv_nonneg.mpr ht0.le)
-    have h := one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 1 / 2) ht.1
-    norm_num only [one_div, inv_div, inv_one, div_one] at h
-    exact h
-  rw [heq]
-  exact (mul_le_mul_of_nonneg_left hsmall (inv_nonneg.mpr (pow_nonneg ht0.le d))).trans
-    (mul_le_mul_of_nonneg_right hpow
-      (setIntegral_nonneg_of_ae_restrict ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos))))
-
 private theorem integral_pair_lineMap_le_of_convex
     {Ω : Set E} (hΩ : MeasurableSet Ω) (hbΩ : Bornology.IsBounded Ω)
     (hcΩ : Convex ℝ Ω) (h : E → ℝ) (hh : Continuous h) (hpos : ∀ z ∈ Ω, 0 ≤ h z)
@@ -94,12 +55,29 @@ private theorem integral_pair_lineMap_le_of_convex
       fun_prop
     have hii : Integrable (fun z : E × E => h (AffineMap.lineMap z.1 z.2 q)) (ν.prod ν) :=
       integrable_prod_restrict_of_continuous hΩ hΩ hbΩ hbΩ hic
+    have hq0 : 0 < q := by linarith [hq.1]
+    have hq_le : q ∈ Ioc (0 : ℝ) 1 := ⟨hq0, hq.2⟩
+    have hfactor : (q ^ d)⁻¹ ≤ (2 : ℝ) ^ d := by
+      rw [← inv_pow]
+      apply pow_le_pow_left₀ (inv_nonneg.mpr hq0.le)
+      have h := one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 1 / 2) hq.1
+      norm_num only [one_div, inv_div, inv_one, div_one] at h
+      exact h
+    have hnonneg : 0 ≤ ∫ z in Ω, h z :=
+      setIntegral_nonneg_of_ae_restrict
+        ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos))
     calc
       _ ≤ ∫ _ in Ω, (2 : ℝ) ^ d * ∫ z in Ω, h z := by
         apply setIntegral_mono_on hii.integral_prod_left (integrable_const _) hΩ
         intro x hx
-        simpa only [AffineMap.lineMap_apply_module] using
-          integral_affine_le_of_convex hΩ hbΩ hcΩ h hh hpos hx hq
+        calc
+          (∫ y in Ω, h (AffineMap.lineMap x y q))
+              ≤ (q ^ d)⁻¹ * ∫ y in Ω, h y := by
+                simpa only [AffineMap.lineMap_apply_module] using
+                  DifferentialGeometry.Analysis.integral_affine_le_of_convex
+                    hΩ hbΩ hcΩ hh hpos hx hq_le
+          _ ≤ (2 : ℝ) ^ d * ∫ y in Ω, h y :=
+                mul_le_mul_of_nonneg_right hfactor hnonneg
       _ = _ := by rw [setIntegral_const, smul_eq_mul]; ring
   by_cases hhalf : (1 / 2 : ℝ) ≤ t
   · exact hbound t ⟨hhalf, ht.2⟩
@@ -116,54 +94,6 @@ private theorem integral_pair_lineMap_le_of_convex
       exact add_comm _ _
     rw [heq]
     exact hbound (1 - t) hq
-
-private theorem norm_sub_sq_le_integral_lineMap_fderiv
-    {u : E → ℝ} (hu : ContDiff ℝ 1 u) (x y : E) :
-    ‖u x - u y‖ ^ 2 ≤ ‖x - y‖ ^ 2 *
-      ∫ t in Icc (0 : ℝ) 1, ‖fderiv ℝ u (AffineMap.lineMap x y t)‖ ^ 2 := by
-  let v : ℝ → ℝ := u ∘ AffineMap.lineMap x y
-  have hv (t : ℝ) : HasDerivAt v
-      (fderiv ℝ u (AffineMap.lineMap x y t) (y - x)) t :=
-    hu.differentiable (by norm_num) |>.differentiableAt.hasFDerivAt.comp_hasDerivAt t
-      AffineMap.hasDerivAt_lineMap
-  have hline : Continuous (fun t : ℝ => AffineMap.lineMap x y t) := by
-    simp only [AffineMap.lineMap_apply_module]
-    fun_prop
-  have hcont : Continuous (fun t => fderiv ℝ u (AffineMap.lineMap x y t) (y - x)) :=
-    ((hu.continuous_fderiv (by norm_num)).comp hline).clm_apply continuous_const
-  have heq : (∫ t in Icc (0 : ℝ) 1,
-      fderiv ℝ u (AffineMap.lineMap x y t) (y - x)) = u y - u x := by
-    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
-    simpa only [v, Function.comp_apply, AffineMap.lineMap_apply_zero,
-      AffineMap.lineMap_apply_one] using
-      intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hv t)
-        (hcont.intervalIntegrable 0 1)
-  have hm : MemLp (fun t => fderiv ℝ u (AffineMap.lineMap x y t) (y - x)) 2
-      (volume.restrict (Icc (0 : ℝ) 1)) := by
-    obtain ⟨R, hR⟩ := (isCompact_Icc.image hcont).isBounded.exists_norm_le
-    apply MemLp.of_bound hcont.aestronglyMeasurable R
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    exact hR _ (mem_image_of_mem _ ht)
-  have hcs := integral_sq_le_measure_mul_integral_sq hm
-  rw [heq] at hcs
-  have hmeasure : (volume.restrict (Icc (0 : ℝ) 1)).real univ = 1 := by
-    simp [Measure.real]
-  rw [hmeasure, one_mul] at hcs
-  have hi : IntegrableOn (fun t => ‖fderiv ℝ u (AffineMap.lineMap x y t)‖ ^ 2)
-      (Icc (0 : ℝ) 1) := by
-    apply Continuous.integrableOn_Icc
-    exact (((hu.continuous_fderiv (by norm_num)).comp hline).norm).pow 2
-  calc
-    _ = (u y - u x) ^ 2 := by rw [Real.norm_eq_abs, sq_abs]; ring
-    _ ≤ ∫ t in Icc (0 : ℝ) 1, (fderiv ℝ u (AffineMap.lineMap x y t) (y - x)) ^ 2 := hcs
-    _ ≤ ∫ t in Icc (0 : ℝ) 1, ‖x - y‖ ^ 2 * ‖fderiv ℝ u (AffineMap.lineMap x y t)‖ ^ 2 := by
-      apply integral_mono_ae hm.integrable_sq (hi.const_mul _)
-      apply Eventually.of_forall
-      intro t
-      have h := (fderiv ℝ u (AffineMap.lineMap x y t)).le_opNorm (y - x)
-      have hsq := pow_le_pow_left₀ (norm_nonneg _) h 2
-      simpa only [Real.norm_eq_abs, sq_abs, mul_pow, norm_sub_rev y x, mul_comm] using hsq
-    _ = _ := integral_const_mul _ _
 
 theorem integral_integral_norm_sub_sq_le_of_convex
     {Ω : Set E} (hΩ : MeasurableSet Ω) (hbΩ : Bornology.IsBounded Ω)
@@ -204,7 +134,7 @@ theorem integral_integral_norm_sub_sq_le_of_convex
       apply integral_mono_ae hPi (hHi.integral_prod_right.const_mul _)
       rw [Measure.prod_restrict]
       filter_upwards [ae_restrict_mem (hΩ.prod hΩ)] with z hz
-      exact (norm_sub_sq_le_integral_lineMap_fderiv hu z.1 z.2).trans
+      exact (DifferentialGeometry.Analysis.Calculus.norm_sub_sq_le_integral_lineMap_fderiv hu z.1 z.2).trans
         (mul_le_mul_of_nonneg_right
           (pow_le_pow_left₀ (norm_nonneg _) (hdiam z.1 hz.1 z.2 hz.2) 2)
           (integral_nonneg fun t => sq_nonneg _))

@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

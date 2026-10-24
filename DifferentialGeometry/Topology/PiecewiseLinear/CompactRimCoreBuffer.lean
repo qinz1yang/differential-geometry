@@ -19,7 +19,7 @@ local notation "p" => (stdCenter 1 : Fin 3 → ℝ)
 theorem exists_marked_graphDualCell_prisms_triangle
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hKint : K.space ⊆ interior M.space) (s : Section34CompactSimplexIndex K 3)
+    (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3)
     (v : Fin 3 → E3) (hv : ∀ i, v i ∈ s.1) (hinj : Function.Injective v) :
     let L := restrict K (section34CompactGraphSkeleton K)
     let C := fun i => (graphDualCell M L (v i)).space
@@ -74,7 +74,7 @@ theorem exists_marked_graphDualCell_prisms_triangle
 theorem exists_compactRimCoreBuffer
     {M K : Geometry.SimplicialComplex ℝ E3} [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hKint : K.space ⊆ interior M.space) (s : Section34CompactSimplexIndex K 3) :
+    (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3) :
     let L := restrict K (section34CompactGraphSkeleton K)
     let Ns := ⋃ v ∈ (s.1 : Set E3), (graphDualCell M L v).space
     ∃ P : Set E3, P ⊆ interior M.space ∧ Ns ⊆ interior P ∧

@@ -78,7 +78,7 @@ theorem exists_uniform_boundary_dyadic_limsup_energy_bound
     apply Eventually.of_forall
     intro z hz
     refine ⟨?_, hz.2⟩
-    exact (closedBall_subset_closedBall (by simpa only [R, pow_zero, div_one] using hRle j)) hz.1
+    exact (_root_.Metric.closedBall_subset_closedBall (by simpa only [R, pow_zero, div_one] using hRle j)) hz.1
   have hzero : ∀ᶠ n in atTop, a 0 n ≤ ε₀ := by
     filter_upwards [hd.eventually (gt_mem_nhds (half_pos hε₀))] with n hn
     have h := hsmall (u i n) (L i n) (hL i n) (ψ i n) (hψ i n) (htrace i n)
@@ -270,7 +270,7 @@ theorem exists_uniform_intrinsic_boundary_power_bound
     limsup (fun n => ∫ z in closedBall (c : ℂ) s ∩ closedBall (0 : ℂ) 1, e n z) atTop
   have hFmono (c : sphere (0 : ℂ) 1) : MonotoneOn (F c) (Ioc (0 : ℝ) δ) := by
     intro a _ b _ hab
-    exact hmono (inter_subset_inter_left _ (closedBall_subset_closedBall hab)) inter_subset_right
+    exact hmono (inter_subset_inter_left _ (_root_.Metric.closedBall_subset_closedBall hab)) inter_subset_right
   have hFdec (c : sphere (0 : ℂ) 1) (k : ℕ) : F c (δ / (2 : ℝ) ^ k) ≤ θ ^ k * A :=
     hdec c c.property k
   obtain ⟨α, C, hα, hα1, hC, hpower⟩ := exists_radius_power_bound_of_dyadic_decay F

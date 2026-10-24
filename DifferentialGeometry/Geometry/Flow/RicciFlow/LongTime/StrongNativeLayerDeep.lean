@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransportHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,10 +16,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε : 0 < ε)
-    (hεs : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
+theorem native_strongFull_uniform_of_classFull (θ : ℝ) (ε : ℝ) (hε : 0 < ε)
+    (hεs : ε ≤ εStrong.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
-    HwinYoungDeep_C12X (fun H _ records => RecordHypFar_C12X.{u} θ H records) ε D₀ θ₀ Cu →
+    HwinYoungDeep (fun H _ records => RecordHypFar.{u} θ H records) ε D₀ θ₀ Cu →
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan qs τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → qcan ≤ qs → 0 < τmin → 0 < κ →
@@ -31,18 +32,18 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
       ∀ (pK : CutoffParameters)
         (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pK),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
-        RecordHypFar_C12X θ K records →
+        RecordHypFar θ K records →
         K.NoncollapsedBefore κ ε K.horizon →
         DifferentialGeometry.RicciFlow.Surgery.NativeEstimates K ε C1 C2 C1s C2s qcan qs τmin Ctime Cgrad →
-        K.EventSlabsStronglyCanonicalFull_C12X ε ε (max C1 (max Ccore Cu))
+        K.EventSlabsStronglyCanonicalFull ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh (Fin.last K.eventCount) ∧
         ∀ hfinal : K.time (Fin.last K.eventCount) < K.horizon,
-          K.StronglyCanonicalBeforeFull_C12X (Fin.last K.eventCount)
+          K.StronglyCanonicalBeforeFull (Fin.last K.eventCount)
             ((K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh
             K.horizon := by
-  obtain ⟨Ccore, hCcore, hU⟩ := strong_necks_full_uniform_of_youngWindowDeep_C12X
-    (fun H _ records => RecordHypFar_C12X.{u} θ H records) ε hε hεs D₀ θ₀ hD₀ hθ₀
+  obtain ⟨Ccore, hCcore, hU⟩ := strong_necks_full_uniform_of_youngWindowDeep
+    (fun H _ records => RecordHypFar.{u} θ H records) ε hε hεs D₀ θ₀ hD₀ hθ₀
   refine ⟨Ccore, hCcore, fun Cu hwin => ?_⟩
   intro P₀ g₀ B hB C1 C2 C1s C2s qcan qs τmin Ctime Cgrad κ hC1 hC2 hC1s hC2s hqcan hqs hτ hκ
   obtain ⟨phi, hphi, hpin⟩ :=
@@ -68,7 +69,7 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
       G.CanonicalBefore ε C1 C2 qs τmin s → G.DerivativeBoundBefore Ctime qs s →
       G.GradientBoundBefore Cgrad qs s → G.SpatiallyCanonicalBefore ε C1s C2s qs s →
       (∀ t₀ ∈ Ioo (K.time k) s, (K.prefixAt k).TerminalNoncollapsedBefore rfl G hG0 κ ε t₀) →
-      K.StronglyCanonicalBeforeFull_C12X k G ε ε (max C1 (max Ccore Cu))
+      K.StronglyCanonicalBeforeFull k G ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh s := by
     intro k s G hG0 hks hsK hcanG hderG hgradG hspatG hterm
     have hH : (K.prefixAt k).InCutoffClass g₀ B p₀ δbound ρbound := by
@@ -81,13 +82,13 @@ theorem native_strongFull_uniform_of_classFull_C12X (θ : ℝ) (ε : ℝ) (hε :
           ⟨pK, K.prefixRecords k records, K.isCanonicalCutoffRecordFamily_prefixAt k hfam⟩
     have hres := (hX p₀ δbound ρbound hacc hrad hord hδb hρb (K.prefixAt k) hH pK
       (K.prefixRecords k records) (K.isCanonicalCutoffRecordFamily_prefixAt k hfam)
-      (hrecHyp.prefixRecords_C12X k) (K.eventSlabsPinched_prefixAt k hpinK)
+      (hrecHyp.prefixRecords k) (K.eventSlabsPinched_prefixAt k hpinK)
       (K.eventSlabsCanonical_prefixAt k (hcanK k))
       (K.eventSlabsDerivative_prefixAt k (hderK k)) (K.eventSlabsGradient_prefixAt k (hgradK k))
       (K.eventSlabsSpatiallyCanonical_prefixAt k (hspatK k))
       (K.noncollapsedBefore_prefixAt k hnc (hks.le.trans hsK))).2 s G ⟨hsK.trans hKB, hG0⟩
       (hpin K.toHistory IK pK records k s G hG0) hcanG hderG hgradG hspatG hterm
-    exact RetainedCoreHistory.stronglyCanonicalBeforeFull_of_prefixAt_C12X hres
+    exact RetainedCoreHistory.stronglyCanonicalBeforeFull_of_prefixAt hres
   refine ⟨fun j _ => ?_, fun hfinal => ?_⟩
   · have hsK : K.time j.succ ≤ K.horizon :=
       (K.time_strictMono.monotone (Fin.le_last _)).trans K.time_le_horizon

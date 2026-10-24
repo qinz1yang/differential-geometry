@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 abbrev TorusPlane := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
-theorem finrank_torusPlane_CPA2 : Module.finrank ℝ TorusPlane = 2 := by
+theorem finrank_torusPlane : Module.finrank ℝ TorusPlane = 2 := by
   rw [Module.finrank_prod, finrank_euclideanSpace_fin]
 
 def TorusT : Type := Circle × Circle
@@ -31,14 +31,14 @@ instance : CompactSpace TorusT := inferInstanceAs (CompactSpace (Circle × Circl
 instance : ConnectedSpace TorusT := inferInstanceAs (ConnectedSpace (Circle × Circle))
 instance : SigmaCompactSpace TorusT := inferInstanceAs (SigmaCompactSpace (Circle × Circle))
 
-def torusOrientation_CPA2 : ManifoldOrientation torusModel TorusT 2 :=
+def torusOrientation : ManifoldOrientation torusModel TorusT 2 :=
   productOrientation (𝓡 1) (𝓡 1) (by norm_num) (by norm_num)
     DifferentialGeometry.Topology.Manifold.circlePositiveOrientation
     DifferentialGeometry.Topology.Manifold.circlePositiveOrientation
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel TorusT)
+theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
     (hflat : ∀ (x : TorusT) (v w : TangentSpace torusModel x),
       metricRm04StandardAt g x v w w v = 0) (p : TorusT) :
     ∃ (F : TorusPlane → TorusT) (v₁ v₂ : TorusPlane),
@@ -47,7 +47,7 @@ theorem exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel To
       F 0 = p ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => F (s • v₁)) ∧
       Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) := by
-  have hdim : Module.finrank ℝ TorusPlane = 2 := finrank_torusPlane_CPA2
+  have hdim : Module.finrank ℝ TorusPlane = 2 := finrank_torusPlane
   let : NeZero (Module.finrank ℝ TorusPlane) := ⟨by rw [hdim]; norm_num⟩
   have hfull : ∀ x (v w z u : TangentSpace torusModel x),
       metricRm04StandardAt g x v w z u = 0 := by
@@ -69,7 +69,7 @@ theorem exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel To
     intro x X Y W
     by_contra hne
     have hpos := g.pos x _ hne
-    rw [← rm04_eq_inner_riem g x X Y W, hfull] at hpos
+    rw [← eq_inner_riem g x X Y W, hfull] at hpos
     exact lt_irrefl 0 hpos
   let : IsManifold torusModel 1 TorusT :=
     IsManifold.of_le (I := torusModel) (M := TorusT) (n := (∞ : WithTop ℕ∞)) (by decide)
@@ -81,7 +81,7 @@ theorem exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel To
   have hEg : IsMetricNorm (I := torusModel) (M := TorusT) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) g z v
   obtain ⟨v₁, v₂, hloc, hsurj, hli, hfib⟩ :=
-    exists_exp_lattice_of_flat_CPA2 (I := torusModel) (M := TorusT) hdim torusOrientation_CPA2 g
+    exists_exp_lattice_of_flat (I := torusModel) (M := TorusT) hdim torusOrientation g
       hEg hR p
   have hray : ∀ s : ℝ,
       expMapIntrinsic (I := torusModel) g hEg p (show TangentSpace torusModel p from s • v₁) =
@@ -107,7 +107,7 @@ theorem exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel To
     rw [hfun]
     exact intrinsicGeodesic_isGeodesic (I := torusModel) g hEg p _
 
-theorem exists_exp_lattice_torus_CPA2 (g : SmoothRiemannianMetric torusModel Topology.Torus)
+theorem exists_exp_lattice_torus (g : SmoothRiemannianMetric torusModel Topology.Torus)
     (hflat : ∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
       metricRm04StandardAt g x v w w v = 0) (p : Topology.Torus) :
     ∃ (F : TorusPlane → Topology.Torus) (v₁ v₂ : TorusPlane),
@@ -116,6 +116,6 @@ theorem exists_exp_lattice_torus_CPA2 (g : SmoothRiemannianMetric torusModel Top
       F 0 = p ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => F (s • v₁)) ∧
       Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) :=
-  exists_exp_lattice_torusT_CPA2 (g : SmoothRiemannianMetric torusModel TorusT) hflat (p : TorusT)
+  exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT) hflat (p : TorusT)
 
 end DifferentialGeometry.RicciFlow.LongTime

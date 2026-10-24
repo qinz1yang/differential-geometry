@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.seed_firstExit_of_local_controls_CXSP (H : ObservedHistory.{u})
+theorem ObservedHistory.seed_firstExit_of_local_controls (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -73,21 +73,21 @@ theorem ObservedHistory.seed_firstExit_of_local_controls_CXSP (H : ObservedHisto
     have htimeS : Ctime * (M * Q) * (t - s) ≤ 1 / 2 :=
       (mul_le_mul_of_nonneg_left (sub_le_sub_left hs.1 t)
         (mul_nonneg Ctime.coe_nonneg (mul_pos hM hQ).le)).trans htime
-    have hball := (H.event j).incoming.scalar_le_eight_mul_on_window_ball_CXSP x
+    have hball := (H.event j).incoming.scalar_le_eight_mul_on_window_ball x
       (hja.le.trans hs.1) hs.2 htj
       (fun u hu => hderiv u ⟨hs.1.trans_lt hu.1, hu.2⟩ (hstay u hu))
       (fun u hu => hgrad u ⟨hs.1.trans_lt hu.1, hu.2⟩ (hstay u hu))
       (mul_pos hM hQ) hqM hscalar htimeS hℓ hspace
     intro u hu z ξ hz
     have hAu : a ≤ u := hs.1.trans hu.1.le
-    exact H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin j h1 h2 x
+    exact H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin j h1 h2 x
       (Q := Q) (K := K) (C := 8 * M) (ℓ := ℓ) (s := u)
       hQ hℓ hKℓ hℓr hKr (by positivity)
       (by simpa only [show 8 * M / 2 = 4 * M by ring] using hKC)
       (hja.trans_le hAu) (hu.2.trans htj) (hseedA.trans hAu) (hu.2.le.trans htT)
       (ha.trans (mul_le_mul_of_nonneg_left hAu hQ.le))
       (fun y hy => by simpa only [mul_assoc] using hball u hu y hy.le) z ξ hz
-  have hdist := H.firstExit_distance_of_window_ricci_CXSP j hℓ hat hja htj
+  have hdist := H.firstExit_distance_of_window_ricci j hℓ hat hja htj
     (seedTrace.point j.castSucc h1 h2) x hmargin hRic
   intro u hu
   have hbound := hdist u hu

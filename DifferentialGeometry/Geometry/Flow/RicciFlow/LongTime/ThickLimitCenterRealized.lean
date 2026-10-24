@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -25,9 +27,9 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
-theorem inner_comparison_of_curvature_CX8
+theorem inner_comparison_of_curvature
     (L : ℝ → SmoothRiemannianMetric ThreeModel M) {θ K : ℝ} (hθ : 0 ≤ θ) (hK : 0 ≤ K)
-    (hS : IsSolutionOn (flowOn_O7 L θ hθ))
+    (hS : IsSolutionOn (flowOn L θ hθ))
     (hcurv : ∀ s ∈ Icc (-θ) 0, ∀ x : M, curvDerivNormSq 0 (L s) x ≤ K ^ 2)
     (s : ℝ) (hs : s ∈ Icc (-θ) 0) (x : M) (v : TangentSpace ThreeModel x) :
     (L 0).inner x v v ≤ Real.exp (18 * K * θ) * (L s).inner x v v := by
@@ -35,7 +37,7 @@ theorem inner_comparison_of_curvature_CX8
       (metricRm04At (L r) x) ≤ K ^ 2 := by
     intro r hr
     simpa only [FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At] using hcurv r hr x
-  have h := (metric_inner_exp_bounds_of_curvature_bound (flowOn_O7 L θ hθ) hS
+  have h := (metric_inner_exp_bounds_of_curvature_bound (flowOn L θ hθ) hS
     (fun _ h => h) (fun _ h => h) x hRm ⟨by linarith, le_rfl⟩ hs v).2
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp
   simp only [hdim, Real.sqrt_sq hK] at h
@@ -44,14 +46,14 @@ theorem inner_comparison_of_curvature_CX8
   have habs : |(0 : ℝ) - s| ≤ θ := abs_le.mpr ⟨by linarith [hs.2], by linarith [hs.1]⟩
   nlinarith
 
-theorem eventually_defect_lt_of_realized_limit_CX8
+theorem eventually_defect_lt_of_realized_limit
     {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel M)
     {θ K : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hK : 0 ≤ K)
-    (hS : IsSolutionOn (flowOn_O7 g θ hθ.le))
-    (hLS : ∀ n, IsSolutionOn (flowOn_O7 (L n) θ hθ.le))
+    (hS : IsSolutionOn (flowOn g θ hθ.le))
+    (hLS : ∀ n, IsSolutionOn (flowOn (L n) θ hθ.le))
     (hcurv : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ x : M, curvDerivNormSq 0 (L n s) x ≤ K ^ 2)
     (hconv : ∀ A : Set M, IsCompact A → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -62,10 +64,10 @@ theorem eventually_defect_lt_of_realized_limit_CX8
       Function.Injective f ∧
       L n s = scaleMetric (t n)⁻¹ (inv_pos.mpr (ht n)) (localPullMetric m f hf) ∧
       (∀ x : X.Carrier, -3 / (2 * (t n * (1 + s) + Hp.scalarShift)) ≤ metricScalarAt m x) ∧
-      metricDeficit_O7 m Hp.scalarShift (t n * (1 + s)) =
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
+      metricDeficit m Hp.scalarShift (t n * (1 + s)) =
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
           Hp.scalarShift (t n * (1 + s))) (q : M) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, sSup (defectSet_O5 (L n 0) q) < ε := by
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, sSup (defectSet (L n 0) q) < ε := by
   have hconv' : ∀ A : Set M, IsCompact A → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0, ∀ y ∈ A, ∀ k : ℕ, k ≤ 2 →
         metricDerivNorm k (L n s) (g s) (g 0) y < ε := by
@@ -85,19 +87,19 @@ theorem eventually_defect_lt_of_realized_limit_CX8
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
       Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel M (L n s) B).toReal ≤
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s)))
           Hp.scalarShift (t n * (1 + s)) := by
     intro n s hs _ B hB κ hκ hκB
     obtain ⟨X, m, f, hf, hinj, hm, hlow, hdef⟩ := hreal n s hs
     rw [hm] at hκB ⊢
     rw [← hdef]
-    exact deficit_ge_of_pullback_O7 m
+    exact deficit_ge_of_pullback m
       (add_pos (mul_pos (ht n) (by linarith [hs.1])) Hp.scalarShift_pos)
       (ht n) (fun x => by simpa only [neg_div] using hlow x) f hf hinj hB hκ hκB
-  have hric := ricci_limit_of_realizations_O7 Hp g L hθ hθ1 (Real.exp_pos (18 * K * θ)) hS
-    (fun n s hs x v => inner_comparison_of_curvature_CX8 (L n) hθ.le hK (hLS n)
+  have hric := ricci_limit_of_realizations Hp g L hθ hθ1 (Real.exp_pos (18 * K * θ)) hS
+    (fun n s hs x v => inner_comparison_of_curvature (L n) hθ.le hK (hLS n)
       (hcurv n) s hs x v) hconv' t ht httend hlow hreal'
-  apply eventually_defect_lt_of_einstein_limit_CX8 (g 0) (fun n => L n 0) q
+  apply eventually_defect_lt_of_einstein_limit (g 0) (fun n => L n 0) q
   · intro v w
     simpa using hric 0 ⟨by linarith, le_rfl⟩ q v w
   · intro ε hε

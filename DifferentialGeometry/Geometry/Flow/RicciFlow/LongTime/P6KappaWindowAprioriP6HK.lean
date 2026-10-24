@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureC11SC
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness
   SpatialCanonicalAlternative exists_ball_volume_of_spatialCanonicalWitness)
 
-theorem rm_le_of_controlledBall_P6HK (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
+theorem rm_le_of_controlledBall (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt τ).Carrier} {b : ℝ} (h : H.isParabolicallyRmControlledBall τ p b) :
     b ^ 4 * normSq0S (H.stageMetric (H.activeStage τ) τ) p 4
       (metricRm04At (H.stageMetric (H.activeStage τ) τ) p) ≤ 1 := by
@@ -34,7 +35,7 @@ theorem rm_le_of_controlledBall_P6HK (H : ObservedHistory.{u}) {τ : Icc (0 : �
   rw [he] at h1
   exact h1
 
-theorem requiresVolume_of_low_point_P6HK {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem requiresVolume_of_low_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     {ε C1 C2 : ℝ} {x : P.Carrier} (W : SpatialCanonicalWitness g ε C1 C2 x) (p : P.Carrier)
     (hp : p ∈ connectedComponent x)
     (hlow : metricScalarAt g p < C2⁻¹ * metricScalarAt g x) :
@@ -48,7 +49,7 @@ theorem requiresVolume_of_low_point_P6HK {P : OrientedThreeStage.{u}} {g : P.Met
   | cap data deep => trivial
   | positive whole data sec => trivial
 
-theorem exists_kappa_hi_P6HK (ε C1 C2 : ℝ) :
+theorem exists_kappa_hi (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (H : ObservedHistory.{u}) (τ : Icc (0 : ℝ) H.horizon)
       (zz : (H.stageAt τ).Carrier) (b : ℝ)
       (W : SpatialCanonicalWitness (H.stageMetric (H.activeStage τ) τ) ε C1 C2 zz),
@@ -62,11 +63,11 @@ theorem exists_kappa_hi_P6HK (ε C1 C2 : ℝ) :
   refine ⟨κ, hκ, ?_⟩
   intro H τ zz b W hchart hreq hball
   have hb : 0 < b := hball.1
-  have h := hvol W hchart hreq b hb (rm_le_of_controlledBall_P6HK H hball)
+  have h := hvol W hchart hreq b hb (rm_le_of_controlledBall H hball)
   rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem gradient_of_witness_P6HK {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem gradient_of_witness {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {ε C1 C2 : ℝ} {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ)) {v : ℝ}
     {x : P.Carrier} (W : SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 x)
     (ξ : TangentSpace ThreeModel x) :
@@ -77,18 +78,18 @@ theorem gradient_of_witness_P6HK {P : OrientedThreeStage.{u}} {a s : ℝ}
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem ObservedHistory.scalar_le_two_mul_forward_P6HK (H : ObservedHistory.{u})
+theorem ObservedHistory.scalar_le_two_mul_forward (H : ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
     {v M s : ℝ} (hM : 0 < M) (hqcan : qcan ≤ M) (hv2 : v < H.time j.succ)
     (hs1 : H.time j.castSucc ≤ s) (hsv : s ≤ v) (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2)
     (y : (H.stage j.castSucc).Carrier) (hy : (H.event j).incoming.flow.scalar s y ≤ M) :
     (H.event j).incoming.flow.scalar v y ≤ 2 * M := by
-  have hL := (H.event j).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L
+  have hL := (H.event j).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point
     hM hqcan hv2 y (fun r hr hR => hder y r ⟨hr.1, hr.2.trans hv2⟩ hR)
   have hd := hL.dist_le_mul v ⟨hs1.trans hsv, le_rfl⟩ s ⟨hs1, hsv⟩
   have hvs : |v - s| = v - s := abs_of_nonneg (by linarith)
   rw [Real.dist_eq, Real.dist_eq, hvs] at hd
-  exact le_two_mul_of_abs_inv_max_sub_le_C11SC hM hy hd hbud
+  exact le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

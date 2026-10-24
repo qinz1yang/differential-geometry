@@ -2,6 +2,14 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetr
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.InteriorChart
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 

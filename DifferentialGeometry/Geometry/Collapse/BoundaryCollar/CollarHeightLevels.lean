@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

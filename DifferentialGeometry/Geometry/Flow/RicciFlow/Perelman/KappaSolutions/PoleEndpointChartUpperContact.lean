@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointPulledUpperSupport
 import DifferentialGeometry.Geometry.Operator.Laplacian.ChartLineSupport
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

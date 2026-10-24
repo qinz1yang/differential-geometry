@@ -33,7 +33,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem edge_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem edge_witness_scale (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (j : L.edge.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |L.edge.coord j.1 p| ≤ 7 * Δ) (ht : cgpHeight L p ≤ 7 * Δ)
     {q : X} (hq : cgpProjMap L Z (cgpQ2Tags L Z) q = cgpProjMap L Z (cgpQ2Tags L Z) p) :
@@ -46,13 +46,13 @@ theorem edge_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ *
       linarith only [ht, hΔ])
   have hpos : 0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) q) := by
     rw [hq, cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z j), cgpMarker, ← blockMarkerCLM_apply,
-      (cgpGlobalMap_markerBlock_GAF2 L Z (.inr (.inr j)) p).2]
+      (cgpGlobalMap_markerBlock L Z (.inr (.inr j)) p).2]
     change 0 < ρ j.1 * L.edge.cutoff j.1 p
     rw [hcut, mul_one]
     exact hρ j.1
-  exact ((fc27_edge_cloud_scale L Z hΔ hΛ hsmall).1 j q hpos).2
+  exact ((edge_cloud_scale L Z hΔ hΛ hsmall).1 j q hpos).2
 
-theorem edge_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem edge_pp_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (j : L.edge.finite_centres.toFinset) (sgn c : CGPTag L Z → ℝ) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (ht : cgpHeight L p ≤ 7 * Δ) :
@@ -65,12 +65,12 @@ theorem edge_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
               BlockSpace (fun _ : CGPTag L Z => ℝ²) →ₗ[ℝ] ℝ) := by
   intro q hq a ha
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
-  have h1 := edge_witness_scale_GAF4 L Z hΔ hΛ hsmall j hp hη ht hq
+  have h1 := edge_witness_scale L Z hΔ hΛ hsmall j hp hη ht hq
   have hrj := hρ j.1
   have ha' : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ j.1 := by
     linarith only [h1, ha, hrj]
   rintro _ ⟨h, rfl⟩
-  exact LinearMap.mem_ker.mpr (egpModelGraph_smallMarker_GAF4 L Z (by linarith only [hΔ]) hΛ hLΛ j.1 sgn c a
+  exact LinearMap.mem_ker.mpr (egpModelGraph_smallMarker L Z (by linarith only [hΔ]) hΛ hLΛ j.1 sgn c a
     ha' _ h)
 
 end Model
@@ -80,7 +80,7 @@ local instance instMetricNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -89,7 +89,7 @@ local instance instChartedNC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -98,7 +98,7 @@ local instance instMetricCC14_GAF4e {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -138,7 +138,7 @@ private theorem fc27_assemble_pointwise_planes_GAF4 {A B C : Type*} [Nonempty B]
   exact ⟨f, fun x hx => (hf' x hx).1, fun c hc x hx => (hf' x hx).2.1 c hc,
     fun x hx => (hf' x hx).2.2.1, fun x hx => (hf' x hx).2.2.2⟩
 
-theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -148,7 +148,7 @@ theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -205,7 +205,7 @@ theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
                 (cgpMarkerTag P.toLocalChartFamily P.zero a) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  refine fc27_use_thresholds_GAF4 (egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin) ?_
+  refine fc27_use_thresholds_GAF4 (edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin) ?_
   intro Lc η₀ hLc hη₀ hrow
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
@@ -235,10 +235,10 @@ theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     refine ⟨LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn c)
         (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,
-      ⟨j.1, hj, ?_⟩, edge_pp_point_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hLΛ j sgn c hp hηp htp⟩
-    · exact finrank_range_fderiv_eq_one_GAF3 _ _ (hlow _)
+      ⟨j.1, hj, ?_⟩, edge_pp_point P.toLocalChartFamily P.zero hΔ hΛ hLΛ j sgn c hp hηp htp⟩
+    · exact finrank_range_fderiv_eq_one _ _ (hlow _)
     · classical
-      exact range_fderiv_le_range_blockRestrict_GAF3 _ _ hQ2 _
+      exact range_fderiv_le_range_blockRestrict _ _ hQ2 _
     · intro sel hsel
       have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p ∈
           gafCloudEnlarged P.toLocalChartFamily P.zero 1 :=

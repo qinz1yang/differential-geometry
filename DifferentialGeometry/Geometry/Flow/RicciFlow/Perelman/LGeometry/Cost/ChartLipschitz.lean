@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology Interval NNReal
+open scoped ContDiff Manifold _root_.Topology Interval NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -213,7 +213,7 @@ theorem lMinimizingVector_local_bdd
     fun n : Nat ↦ h (εn n) (hεn n) (n : Real) (Nat.cast_nonneg n)
   have hqtar (n : Nat) : q n ∈ (extChartAt I p).target := by
     apply hρtar
-    apply Metric.ball_subset_ball (le_trans (min_le_left _ _)
+    apply _root_.Metric.ball_subset_ball (le_trans (min_le_left _ _)
       (half_le_self hρ.le))
     exact hq n
   have hqLim : Tendsto q atTop (nhds q0) := by

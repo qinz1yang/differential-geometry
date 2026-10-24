@@ -22,7 +22,7 @@ theorem norm_iteratedFDeriv_id_le_S126 (i : ℕ) (hi : 1 ≤ i) (x : E) :
     rw [h, iteratedFDeriv_const_of_ne (by omega)]
     simp
 
-theorem jets_fixedpoint_S126 {W : Set E} (hW : IsOpen W) {v : E → E} {B : E → E →L[ℝ] E}
+theorem jets_fixedpoint {W : Set E} (hW : IsOpen W) {v : E → E} {B : E → E →L[ℝ] E}
     (hv : ContDiffOn ℝ ∞ v W) (hB : ContDiffOn ℝ ∞ B W)
     (hF : ∀ z ∈ W, fderiv ℝ v z = -B z - (fderiv ℝ v z).comp (B z))
     {x : E} (hx : x ∈ W) (hBx : ‖B x‖ ≤ 1 / 2) (n : ℕ) :
@@ -71,7 +71,7 @@ theorem jets_fixedpoint_S126 {W : Set E} (hW : IsOpen W) {v : E → E} {B : E �
   have h5 := norm_nonneg (iteratedFDeriv ℝ (n + 1) v x)
   linarith
 
-theorem jets_comp_fderiv_S126 {u Φ : E → E} {V W : Set E} (hV : IsOpen V) (hW : IsOpen W)
+theorem jets_comp_fderiv {u Φ : E → E} {V W : Set E} (hV : IsOpen V) (hW : IsOpen W)
     (hu : ContDiffOn ℝ ∞ u V) (hΦc : ContDiffOn ℝ ∞ Φ W) (hmaps : ∀ x ∈ W, Φ x ∈ V)
     {x : E} (hx : x ∈ W) (l : ℕ) {η Dφ : ℝ}
     (hη : ∀ j : ℕ, j ≤ l + 1 → ‖iteratedFDeriv ℝ j u (Φ x)‖ ≤ η)
@@ -91,7 +91,7 @@ theorem jets_comp_fderiv_S126 {u Φ : E → E} {V W : Set E} (hV : IsOpen V) (hW
   rw [iteratedFDerivWithin_of_isOpen l hW hx] at this
   exact this
 
-theorem fderiv_sub_id_eq_S126 {Φ : E → E} {B : E →L[ℝ] E} {x : E}
+theorem fderiv_sub_id_eq {Φ : E → E} {B : E →L[ℝ] E} {x : E}
     (hΦd : DifferentiableAt ℝ Φ x) (hcomp : (fderiv ℝ Φ x).comp (1 + B) = 1) :
     fderiv ℝ (fun z => Φ z - z) x =
       -B - (fderiv ℝ (fun z => Φ z - z) x).comp B := by
@@ -104,7 +104,7 @@ theorem fderiv_sub_id_eq_S126 {Φ : E → E} {B : E →L[ℝ] E} {x : E}
   rw [h2]
   abel
 
-theorem norm_iteratedFDeriv_le_sub_id_S126 {Φ : E → E} {x : E} (hΦ : ContDiffAt ℝ ∞ Φ x)
+theorem norm_iteratedFDeriv_le_sub_id {Φ : E → E} {x : E} (hΦ : ContDiffAt ℝ ∞ Φ x)
     (i : ℕ) (hi : 1 ≤ i) :
     ‖iteratedFDeriv ℝ i Φ x‖ ≤ ‖iteratedFDeriv ℝ i (fun z => Φ z - z) x‖ + 1 := by
   have hi' : (i : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast le_top
@@ -117,14 +117,14 @@ theorem norm_iteratedFDeriv_le_sub_id_S126 {Φ : E → E} {x : E} (hΦ : ContDif
   rw [h2]
   exact (norm_add_le _ _).trans (by linarith [norm_iteratedFDeriv_id_le_S126 i hi x])
 
-theorem term_bound_S126 {c b ch K m η : ℝ} (hb0 : 0 ≤ b) (hch : 0 ≤ ch)
+theorem term_bound {c b ch K m η : ℝ} (hb0 : 0 ≤ b) (hch : 0 ≤ ch)
     (hK : 0 ≤ K) (hm : 0 ≤ m) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hc : c ≤ K * η) (hb : b ≤ m * η) :
     ch * c * b ≤ η * (ch * (K * m)) := by
   calc ch * c * b ≤ ch * (K * η) * (m * η) := by gcongr
     _ = (η * (ch * (K * m))) * η := by ring
     _ ≤ η * (ch * (K * m)) := mul_le_of_le_one_right (by positivity) hη1
 
-theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
+theorem jets_aux [CompleteSpace E] (n : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (u Φ : E → E) (V W : Set E), IsOpen V → IsOpen W → ContDiffOn ℝ ∞ u V →
       ApproximatesLinearOn (fun y => y + u y)
         ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) : E →L[ℝ] E) V (1 / 2 : ℝ≥0) →
@@ -162,9 +162,9 @@ theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
       positivity
     refine ⟨K + 2 * (((n ! : ℕ) : ℝ) * Dφ ^ n + S), by linarith, ?_⟩
     intro u Φ V W hV hW hu hA hΦ η hη0 hη1 hj j hj' x hx
-    have hΦc := contDiffOn_inverse_S126 hV hW hu hA hΦ
-    have hDu := norm_fderiv_le_half_S126 hV hA
-    have hcomp := fderiv_inverse_comp_S126 hV hW hu hA hΦ
+    have hΦc := contDiffOn_inverse hV hW hu hA hΦ
+    have hDu := norm_fderiv_le_half hV hA
+    have hcomp := fderiv_inverse_comp hV hW hu hA hΦ
     have hlow := hK u Φ V W hV hW hu hA hΦ η hη0 hη1 (fun j hj0 y hy => hj j (by omega) y hy)
     have hmaps : ∀ z ∈ W, Φ z ∈ V := fun z hz => (hΦ z hz).1
     rcases Nat.lt_or_ge j (n + 1) with hjn | hjn
@@ -176,16 +176,16 @@ theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
         (hu.fderiv_of_isOpen hV (by simp)).comp hΦc hmaps
       have hF : ∀ z ∈ W, fderiv ℝ (fun z => Φ z - z) z = -(fderiv ℝ u (Φ z)) -
           (fderiv ℝ (fun z => Φ z - z) z).comp (fderiv ℝ u (Φ z)) := fun z hz =>
-        fderiv_sub_id_eq_S126 ((hΦc.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp))
+        fderiv_sub_id_eq ((hΦc.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp))
           (hcomp z hz)
       have hBx : ‖fderiv ℝ u (Φ x)‖ ≤ 1 / 2 := hDu (Φ x) (hmaps x hx)
-      have hfp := jets_fixedpoint_S126 hW hv hB hF hx hBx n
+      have hfp := jets_fixedpoint hW hv hB hF hx hBx n
       have hb : ∀ l : ℕ, l ≤ n →
           ‖iteratedFDeriv ℝ l (fun z => fderiv ℝ u (Φ z)) x‖ ≤ (((l ! : ℕ) : ℝ) * Dφ ^ l) * η := by
         intro l hl
-        have h := jets_comp_fderiv_S126 hV hW hu hΦc hmaps hx l (η := η) (Dφ := Dφ)
+        have h := jets_comp_fderiv hV hW hu hΦc hmaps hx l (η := η) (Dφ := Dφ)
           (fun j hj1 => hj j (by omega) (Φ x) (hmaps x hx)) (fun i h1 hi => by
-            have h1' := norm_iteratedFDeriv_le_sub_id_S126
+            have h1' := norm_iteratedFDeriv_le_sub_id
               (hΦc.contDiffAt (hW.mem_nhds hx)) i h1
             have h2' := hlow i (by omega) x hx
             calc ‖iteratedFDeriv ℝ i Φ x‖ ≤ K * η + 1 := by linarith
@@ -200,13 +200,13 @@ theorem jets_aux_S126 [CompleteSpace E] (n : ℕ) :
         refine Finset.sum_le_sum fun i hi => ?_
         have hi' := Finset.mem_range.1 hi
         have hDφ0 : 0 ≤ Dφ := by linarith
-        exact term_bound_S126 (norm_nonneg _) (by positivity) hK0
+        exact term_bound (norm_nonneg _) (by positivity) hK0
           (by positivity) hη0 hη1 (hlow (i + 1) (by omega) x hx) (hb (n - i) (Nat.sub_le _ _))
       have hbn := hb n le_rfl
       have hfp' := hfp
       nlinarith [mul_nonneg hR0 hη0, mul_nonneg hK0 hη0]
 
-theorem inverse_jets_S126 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+theorem inverse_jets {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (k : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (u Φ : E → E) (V W : Set E), IsOpen V → IsOpen W →
       ContDiffOn ℝ ∞ u V →
@@ -216,11 +216,11 @@ theorem inverse_jets_S126 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       (∀ x ∈ W, Φ x ∈ V ∧ Φ x + u (Φ x) = x) →
       ContDiffOn ℝ ∞ Φ W ∧
         ∀ j : ℕ, j ≤ k → ∀ x ∈ W, ‖iteratedFDeriv ℝ j (fun z => Φ z - z) x‖ < ε := by
-  obtain ⟨K, hK0, hK⟩ := jets_aux_S126 (E := E) k
+  obtain ⟨K, hK0, hK⟩ := jets_aux (E := E) k
   have hpos : 0 < ε / (2 * (K + 1)) := by positivity
   refine ⟨min 1 (ε / (2 * (K + 1))), lt_min one_pos hpos, ?_⟩
   intro u Φ V W hV hW hu hA hj hΦ
-  refine ⟨contDiffOn_inverse_S126 hV hW hu hA hΦ, fun j hjk x hx => ?_⟩
+  refine ⟨contDiffOn_inverse hV hW hu hA hΦ, fun j hjk x hx => ?_⟩
   have hη0 : 0 ≤ min 1 (ε / (2 * (K + 1))) := le_min zero_le_one hpos.le
   have h := hK u Φ V W hV hW hu hA hΦ _ hη0 (min_le_left _ _) hj j hjk x hx
   have h2 : K * min 1 (ε / (2 * (K + 1))) ≤ ε / 2 := by

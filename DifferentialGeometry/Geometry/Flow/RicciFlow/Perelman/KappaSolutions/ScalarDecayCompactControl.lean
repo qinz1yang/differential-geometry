@@ -30,12 +30,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Topology.ProperMap.Decay
 
 set_option autoImplicit false
 
@@ -79,18 +81,35 @@ theorem exists_compact_exceptional_ball_of_scalar_decay
     ∃ D : ℝ, 0 < D ∧ IsCompact (riemannianClosedBallOf (I := I) g p D) ∧
       ∀ x : M, x ∉ riemannianClosedBallOf (I := I) g p D →
         metricScalarAt (I := I) g x ≤ eps := by
-  obtain ⟨D, hD, hfar⟩ := hdecay eps heps
-  refine ⟨D, hD, hcomplete.closedEBall_isCompact p D, ?_⟩
-  intro x hx
-  apply hfar x
-  by_contra hdist
-  apply hx
-  change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal D
-  calc
-    riemannianEDistOf (I := I) g p x =
-        ENNReal.ofReal ((riemannianEDistOf (I := I) g p x).toReal) :=
-      (ENNReal.ofReal_toReal (scalarDecay_edist_ne_top g p x)).symm
-    _ ≤ ENNReal.ofReal D := ENNReal.ofReal_le_ofReal (lt_of_not_ge hdist).le
+  let _ : IsManifold I 1 M :=
+    IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let _ : T3Space M := inferInstance
+  let _ : MetricSpace M := inducedMetricSpace (I := I) g
+  have hproper : ProperSpace M := by
+    apply ProperSpace.of_isCompact_closedBall_of_le 0
+    intro x r hr
+    rw [inducedMetricSpace_closedBall g x hr]
+    exact hcomplete.closedEBall_isCompact x r
+  have hdecay' : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
+      ∀ x : M, D ≤ dist p x → metricScalarAt (I := I) g x ≤ eps := by
+    intro eps heps
+    obtain ⟨D, hD, hfar⟩ := hdecay eps heps
+    refine ⟨D, hD, fun x hx => hfar x ?_⟩
+    have hdist := inducedMetricSpace_dist (I := I) g p x
+    rw [hdist] at hx
+    exact hx
+  obtain ⟨D, hD, hcompact, houtside⟩ :=
+    DifferentialGeometry.Topology.exists_compact_exceptional_ball_of_decay
+      (f := fun x : M => metricScalarAt (I := I) g x) p hdecay' heps
+  have hball : Metric.closedBall p D = riemannianClosedBallOf (I := I) g p D := by
+    rw [inducedMetricSpace_closedBall g p hD.le]
+  refine ⟨D, hD, ?_, ?_⟩
+  · simpa [hball] using hcompact
+  · intro x hx
+    exact houtside x (by
+      intro hxb
+      exact hx (by simpa [hball] using hxb))
 
 theorem exists_scalar_decay_compact_and_global_bound
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g) (p : M)

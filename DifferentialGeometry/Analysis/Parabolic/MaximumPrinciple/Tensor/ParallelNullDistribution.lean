@@ -112,7 +112,7 @@ theorem parallelTensorNullDirection_of_terminal_null
   have hA_nonneg : ∀ v : TangentSpace I x₀, 0 ≤ quad02 (I := I) (M := M) A v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using hA_mem)).2
   have hkernel : v₀ ∈ twoTensorLeftKernel (I := I) (M := M) A :=
-    (quad02_eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M) A hA_symm hA_nonneg).mp hquad
+    (eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M) A hA_symm hA_nonneg).mp hquad
   exact ⟨hkernel, by simpa [A, C] using hA_mem⟩
 
 theorem parallelTensorNullSpace_of_terminal_null
@@ -177,7 +177,7 @@ theorem parallelTensorNullSpace_of_terminal_null
       0 ≤ quad02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using htransported_mem)).2
   have hzero : quad02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v₀ = 0 :=
-    (quad02_eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M)
+    (eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M)
       (tr x₁ x₀ (u tau x₁)) hA_symm hA_nonneg).mpr hnull
   intro t ht x
   exact (parallelTensorNullDirection_of_terminal_null

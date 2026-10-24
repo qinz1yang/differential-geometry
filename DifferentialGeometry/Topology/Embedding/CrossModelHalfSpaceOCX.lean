@@ -16,7 +16,7 @@ section Affine
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W]
 
-def affineDiffeomorph_OCX (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
+def affineDiffeomorph (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
   toFun v := L v + t
   invFun w := L.symm (w - t)
   left_inv v := by simp
@@ -25,7 +25,7 @@ def affineDiffeomorph_OCX (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V)
   contMDiff_invFun := (L.symm.contDiff.comp (contDiff_id.sub contDiff_const)).contMDiff
 
 theorem affineDiffeomorph_OCX_apply (L : V ≃L[ℝ] W) (t : W) (v : V) :
-    affineDiffeomorph_OCX L t v = L v + t := rfl
+    affineDiffeomorph L t v = L v + t := rfl
 
 end Affine
 
@@ -33,7 +33,7 @@ section HalfSpace
 
 variable (n : ℕ) [NeZero n]
 
-def openHalfSpace_OCX :
+def openHalfSpace :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) (EuclideanSpace ℝ (Fin n))
       (EuclideanHalfSpace n) ∞ where
   toFun z := (𝓡∂ n).symm z
@@ -58,31 +58,31 @@ def openHalfSpace_OCX :
     exact le_of_lt (show (0 : ℝ) < z 0 from hz))
   contMDiffOn_invFun := (𝓡∂ n).contMDiff.contMDiffOn
 
-def halfSpaceReflection_OCX (w : EuclideanSpace ℝ (Fin n)) :
+def halfSpaceReflection (w : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
   (Submodule.reflection (ℝ ∙ (w - ‖w‖ • EuclideanSpace.single 0 1))ᗮ).toContinuousLinearEquiv
 
 variable {n}
 
 theorem halfSpaceReflection_OCX_self (w : EuclideanSpace ℝ (Fin n)) :
-    halfSpaceReflection_OCX n w w = ‖w‖ • EuclideanSpace.single 0 1 := by
+    halfSpaceReflection n w w = ‖w‖ • EuclideanSpace.single 0 1 := by
   apply Submodule.reflection_sub
   rw [norm_smul, norm_norm]
   simp
 
 theorem halfSpaceReflection_OCX_self_pos {w : EuclideanSpace ℝ (Fin n)} (hw : w ≠ 0) :
-    0 < halfSpaceReflection_OCX n w w 0 := by
+    0 < halfSpaceReflection n w w 0 := by
   rw [halfSpaceReflection_OCX_self]
   simpa using norm_pos_iff.mpr hw
 
-theorem chart_pos_of_isInteriorPoint_OCX {N : Type*} [TopologicalSpace N]
+theorem chart_pos_of_isInteriorPoint {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace n) N]
     {B : OpenPartialHomeomorph N (EuclideanHalfSpace n)}
     (hB : B ∈ IsManifold.maximalAtlas (𝓡∂ n) ∞ N) {y : N} (hy : y ∈ B.source)
     (hint : (𝓡∂ n).IsInteriorPoint y) : 0 < (B y).1 0 := by
   have hloc : IsLocalDiffeomorphAt (𝓡∂ n) (𝓡∂ n) ∞ B y :=
     PartialDiffeomorph.isLocalDiffeomorphAt (I := 𝓡∂ n) (J := 𝓡∂ n) (n := ∞)
-      (chartPartialDiffeomorph_OCX B hB) hy
+      (chartPartialDiffeomorph B hB) hy
   have h := (hloc.isInteriorPoint_iff (by simp)).mp hint
   change extChartAt (𝓡∂ n) (B y) (B y) ∈ interior (range (𝓡∂ n)) at h
   rw [extChartAt_self_apply, interior_range_modelWithCornersEuclideanHalfSpace] at h
@@ -98,7 +98,7 @@ variable {n : ℕ} [NeZero n]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
+theorem isImmersionAtOfComplement_halfSpace_of_vectorChart
     [IsManifold (𝓡∂ n) ∞ N] {f : M → N} {x : M}
     (φ : OpenPartialHomeomorph M H) (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M)
     (hx : x ∈ φ.source)
@@ -110,9 +110,9 @@ theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
     IsImmersionAtOfComplement F I (𝓡∂ n) ∞ f x := by
   classical
   set w := eq (φ.extend I x, 0) with hw
-  let R := halfSpaceReflection_OCX n w
+  let R := halfSpaceReflection n w
   let ψ : PartialDiffeomorph (𝓡∂ n) (𝓡∂ n) N (EuclideanHalfSpace n) ∞ :=
-    β.trans ((affineDiffeomorph_OCX R 0).toPartialDiffeomorph.trans (openHalfSpace_OCX n))
+    β.trans ((affineDiffeomorph R 0).toPartialDiffeomorph.trans (openHalfSpace n))
   have hψsrc : ∀ y, y ∈ ψ.source ↔ y ∈ β.source ∧ 0 < R (β y) 0 := by
     intro y
     change y ∈ β.source ∧ (β y ∈ univ ∧ R (β y) + 0 ∈ {z : EuclideanSpace ℝ (Fin n) | 0 < z 0})
@@ -161,7 +161,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
     exact ⟨hx, hfxψ⟩
   · exact hfxψ
   · exact hφ'mem
-  · exact ψ.mem_maximalAtlas_OCX
+  · exact ψ.mem_maximalAtlas
   · intro y hy
     rw [hφ'src] at hy
     exact hy.2
@@ -179,7 +179,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX
     rw [hψapp _ hu1s.2]
     exact congrArg R (hwr u hut)
 
-theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
+theorem isImmersionAtOfComplement_halfSpace_of_shift
     [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N] (s : E)
     (hsI : ∀ v, (ContinuousLinearEquiv.refl ℝ E) v + s ∈ range I ↔ v ∈ range I)
     {f : M → N} {x : M}
@@ -193,7 +193,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
     (hne : eq (φ.extend I x + s, 0) ≠ 0) :
     IsImmersionAtOfComplement F I (𝓡∂ n) ∞ f x := by
   classical
-  let Θ := modelAffineDiffeomorph_OCX I I (ContinuousLinearEquiv.refl ℝ E) s hsI
+  let Θ := modelAffineDiffeomorph I I (ContinuousLinearEquiv.refl ℝ E) s hsI
   let φ' : OpenPartialHomeomorph M H := φ.trans Θ.toHomeomorph.toOpenPartialHomeomorph
   have hφ'src : φ'.source = φ.source := by
     simp [φ']
@@ -218,13 +218,13 @@ theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
     change φ.symm (Θ.symm (I.symm u)) = φ.symm (I.symm (u - s))
     rw [modelAffineDiffeomorph_OCX_symm_eq hu]
     rfl
-  let β' := β.trans (affineDiffeomorph_OCX (ContinuousLinearEquiv.refl ℝ _)
+  let β' := β.trans (affineDiffeomorph (ContinuousLinearEquiv.refl ℝ _)
     (eq (s, 0) - t)).toPartialDiffeomorph
   have hβ'src : β'.source = β.source := by
     change β.source ∩ β ⁻¹' univ = β.source
     simp
   have hβ'app : ∀ y, β' y = β y + (eq (s, 0) - t) := fun _ => rfl
-  refine isImmersionAtOfComplement_halfSpace_of_vectorChart_OCX φ' hφ' (hφ'src ▸ hx) β' ?_ eq
+  refine isImmersionAtOfComplement_halfSpace_of_vectorChart φ' hφ' (hφ'src ▸ hx) β' ?_ eq
     ?_ ?_
   · rw [hφ'src, hβ'src]
     exact hsrc
@@ -249,7 +249,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_shift_OCX
   · rw [hext]
     exact hne
 
-theorem isImmersionAtOfComplement_halfSpace_of_affine_OCX
+theorem isImmersionAtOfComplement_halfSpace_of_affine
     [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N] (s₀ : E) (hs₀ : s₀ ≠ 0)
     (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N} {x : M}
     (φ : OpenPartialHomeomorph M H) (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M)
@@ -261,7 +261,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_affine_OCX
     (hwr : ∀ u ∈ (φ.extend I).target, β (f ((φ.extend I).symm u)) = eq (u, 0) + t) :
     IsImmersionAtOfComplement F I (𝓡∂ n) ∞ f x := by
   by_cases h0 : eq (φ.extend I x, 0) = 0
-  · refine isImmersionAtOfComplement_halfSpace_of_shift_OCX s₀ (fun v => hs₀I v) φ hφ hx β
+  · refine isImmersionAtOfComplement_halfSpace_of_shift s₀ (fun v => hs₀I v) φ hφ hx β
       hsrc eq t hwr ?_
     have hadd : eq (φ.extend I x + s₀, 0) = eq (φ.extend I x, 0) + eq (s₀, 0) := by
       rw [← map_add]
@@ -272,7 +272,7 @@ theorem isImmersionAtOfComplement_halfSpace_of_affine_OCX
     apply hs₀
     have h' : ((s₀, 0) : E × F) = 0 := eq.injective (h.trans (map_zero eq).symm)
     exact congrArg Prod.fst h'
-  · refine isImmersionAtOfComplement_halfSpace_of_shift_OCX 0 (fun v => by simp) φ hφ hx β
+  · refine isImmersionAtOfComplement_halfSpace_of_shift 0 (fun v => by simp) φ hφ hx β
       hsrc eq t hwr ?_
     rw [add_zero]
     exact h0
@@ -287,7 +287,7 @@ variable {n : ℕ} [NeZero n]
   {N₀ : Type*} [TopologicalSpace N₀] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N₀]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-theorem IsImmersion.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
+theorem IsImmersion.diffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}
     (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
@@ -299,8 +299,8 @@ theorem IsImmersion.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
   refine IsImmersionOfComplement.isImmersion (F := F) (fun x => ?_)
   let h := hF x
   let β := e.symm.toPartialDiffeomorph.trans
-    (chartPartialDiffeomorph_OCX h.codChart h.codChart_mem_maximalAtlas)
-  refine isImmersionAtOfComplement_halfSpace_of_affine_OCX s₀ hs₀ hs₀I h.domChart
+    (chartPartialDiffeomorph h.codChart h.codChart_mem_maximalAtlas)
+  refine isImmersionAtOfComplement_halfSpace_of_affine s₀ hs₀ hs₀I h.domChart
     h.domChart_mem_maximalAtlas h.mem_domChart_source β ?_ h.equiv 0 ?_
   · intro y hy
     change e (f y) ∈ univ ∧ e.symm (e (f y)) ∈ h.codChart.source
@@ -311,7 +311,7 @@ theorem IsImmersion.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
     rw [e.symm_apply_apply, add_zero]
     exact h.writtenInCharts hu
 
-theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
+theorem IsImmersion.diffeomorph_comp_fromHalfSpace
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N₀] {f : M → N}
     (hf : IsImmersion I (𝓡∂ n) ∞ f)
     (e : Diffeomorph (𝓡∂ n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N N₀ ∞) :
@@ -323,13 +323,13 @@ theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
   refine IsImmersionOfComplement.isImmersion (F := F) (fun x => ?_)
   let h := hF x
   let B := h.codChart
-  let ψ' := (chartPartialDiffeomorph_OCX B h.codChart_mem_maximalAtlas).trans
-    (openHalfSpace_OCX n).symm
+  let ψ' := (chartPartialDiffeomorph B h.codChart_mem_maximalAtlas).trans
+    (openHalfSpace n).symm
   let ψ := e.symm.toPartialDiffeomorph.trans ψ'
   have hψ'src : ∀ y, y ∈ ψ'.source ↔ y ∈ B.source ∧ 0 < (B y).1 0 := fun _ => Iff.rfl
   have hfx : f x ∈ ψ'.source := by
     rw [hψ'src]
-    exact ⟨h.mem_codChart_source, chart_pos_of_isInteriorPoint_OCX
+    exact ⟨h.mem_codChart_source, chart_pos_of_isInteriorPoint
       h.codChart_mem_maximalAtlas h.mem_codChart_source BoundarylessManifold.isInteriorPoint⟩
   set s₀ : Set M := h.domChart.source ∩ f ⁻¹' ψ'.source with hs₀
   have hs₀open : IsOpen s₀ :=
@@ -350,7 +350,7 @@ theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
     exact ⟨h.mem_domChart_source, hfx⟩
   · exact hψsrc x hfx
   · exact hφ'mem
-  · exact ψ.mem_maximalAtlas_OCX
+  · exact ψ.mem_maximalAtlas
   · intro y hy
     rw [hφ'src] at hy
     exact hψsrc y hy.2
@@ -364,45 +364,45 @@ theorem IsImmersion.diffeomorph_comp_fromHalfSpace_OCX
     rw [e.symm_apply_apply]
     exact h.writtenInCharts hut
 
-theorem IsSmoothEmbedding.diffeomorph_comp_toHalfSpace_OCX [IsManifold I ∞ M]
+theorem IsSmoothEmbedding.diffeomorph_comp_toHalfSpace [IsManifold I ∞ M]
     [IsManifold (𝓡∂ n) ∞ N]
     (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I) {f : M → N₀}
     (hf : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
     (e : Diffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) N₀ N ∞) :
     IsSmoothEmbedding I (𝓡∂ n) ∞ (e ∘ f) :=
-  ⟨hf.isImmersion.diffeomorph_comp_toHalfSpace_OCX s₀ hs₀ hs₀I e,
+  ⟨hf.isImmersion.diffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I e,
     e.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
-theorem IsSmoothEmbedding.diffeomorph_comp_fromHalfSpace_OCX
+theorem IsSmoothEmbedding.diffeomorph_comp_fromHalfSpace
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N₀] {f : M → N}
     (hf : IsSmoothEmbedding I (𝓡∂ n) ∞ f)
     (e : Diffeomorph (𝓡∂ n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N N₀ ∞) :
     IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (e ∘ f) :=
-  ⟨hf.isImmersion.diffeomorph_comp_fromHalfSpace_OCX e,
+  ⟨hf.isImmersion.diffeomorph_comp_fromHalfSpace e,
     e.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
 end Directions
 
 section Shifts
 
-def halfSpaceBoundaryShift_OCX (d : ℕ) : EuclideanSpace ℝ (Fin (d + 2)) :=
+def halfSpaceBoundaryShift (d : ℕ) : EuclideanSpace ℝ (Fin (d + 2)) :=
   EuclideanSpace.single 1 1
 
-theorem halfSpaceBoundaryShift_OCX_ne_zero (d : ℕ) : halfSpaceBoundaryShift_OCX d ≠ 0 := by
+theorem halfSpaceBoundaryShift_OCX_ne_zero (d : ℕ) : halfSpaceBoundaryShift d ≠ 0 := by
   intro h
   have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin (d + 2)) => v 1) h
-  simp [halfSpaceBoundaryShift_OCX] at h1
+  simp [halfSpaceBoundaryShift] at h1
 
 theorem halfSpaceBoundaryShift_OCX_range {d : ℕ} {v : EuclideanSpace ℝ (Fin (d + 2))} :
-    v + halfSpaceBoundaryShift_OCX d ∈ range (𝓡∂ (d + 2)) ↔ v ∈ range (𝓡∂ (d + 2)) := by
+    v + halfSpaceBoundaryShift d ∈ range (𝓡∂ (d + 2)) ↔ v ∈ range (𝓡∂ (d + 2)) := by
   rw [range_modelWithCornersEuclideanHalfSpace]
-  simp [halfSpaceBoundaryShift_OCX]
+  simp [halfSpaceBoundaryShift]
 
-theorem modelWithCornersSelf_shift_range_OCX {E : Type*} [NormedAddCommGroup E]
+theorem modelWithCornersSelf_shift_range {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (s : E) {v : E} : v + s ∈ range 𝓘(ℝ, E) ↔ v ∈ range 𝓘(ℝ, E) := by
   simp
 
-theorem prod_shift_range_OCX {E H E' H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem prod_shift_range {E H E' H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {s : E}
     (hs : ∀ v, v + s ∈ range I ↔ v ∈ range I) {v : E × E'} :

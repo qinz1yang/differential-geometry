@@ -132,7 +132,7 @@ theorem restrictModelWindow_C11RB_static_windowMetric
 theorem hasCanonicalWindow_restrictModelWindow_C11RB
     (hcap : StandardCap.transitionEnd < D + 1) (b : (H.event i).RetainedBoundaryIndex) :
     ((R.restrictModelWindow_C11RB hR hD hDp hm hε).static b).hasCanonicalWindow :=
-  (R.static b).hasCanonicalWindow_restrictCanonicalWindow_C11RB (hR b) hD hDp hm hε hcap
+  (R.static b).hasCanonicalWindow_restrict (hR b) hD hDp hm hε hcap
 
 end GeometricCutoffRecord
 

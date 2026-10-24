@@ -6,7 +6,7 @@ open Metric Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem norm_fderiv_le_interp_O26 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem norm_fderiv_le_interp {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F} {g' : E → E →L[ℝ] F}
     {g'' : E → E →L[ℝ] E →L[ℝ] F} {x : E} {t S M : ℝ} (ht : 0 < t)
     (hg : ∀ y ∈ closedBall x t, HasFDerivWithinAt g (g' y) (closedBall x t) y)

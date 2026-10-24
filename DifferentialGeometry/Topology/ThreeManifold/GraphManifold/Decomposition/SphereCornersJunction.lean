@@ -14,11 +14,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-theorem CircleBundle.eq_of_fibre_eq_CIRCC {W : CompactCarrier.{u}} {R : CircleBundle W}
+theorem CircleBundle.eq_of_fibre_eq {W : CompactCarrier.{u}} {R : CircleBundle W}
     {c c' : R.Base} (h : R.fibre c = R.fibre c') (hne : (R.fibre c).Nonempty) : c = c' := by
   obtain ⟨_, y, hy, rfl⟩ := hne
   have hy' : (y : W.Carrier) ∈ R.fibre c' := h ▸ ⟨y, hy, rfl⟩
@@ -37,7 +37,6 @@ theorem EdgeBundle.mem_wholeComponent_iff_CIRCC {W : CompactCarrier.{u}} {P : Ed
     exact hy
   · intro h
     exact ⟨⟨x, hx⟩, h, rfl⟩
-
 
 def circEndSide (e : sphereEdgeBundle.EdgeEnd) : Bool :=
   finTwoEquiv (sphereEdgeEndEquiv.symm e).1
@@ -63,7 +62,6 @@ theorem sphereHorizontal_eq_circEndLabel (e : sphereEdgeBundle.EdgeEnd) :
     sphereHorizontal e = sphereResidual (circEndLabel e) := by
   rw [sphereHorizontal, edgeEndLabel_symm]
 
-
 theorem sphereEdge_rim_eq (b e : Bool) :
     sphereEdgeBundle.rim (edgeInterval b (iccEnd e)) =
       sphereCircleBundle.fibre (circCornerChart b e (0, 0)) := by
@@ -74,7 +72,7 @@ theorem sphereEdge_rim_eq (b e : Bool) :
   rw [← h1, ← h2, sphereCircleBundle_fibre]
   have hc : ∀ θ : Circle, circRim b e (θ, (0, 0)) =
       sphereCircleChart ((circCornerChart b e (0, 0)).val, θ) := fun θ => by
-    rw [circRim_apply, circCornerChart_val b e DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.rimBox_two_zero_GARC]
+    rw [circRim_apply, circCornerChart_val b e DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.rimBox_two_zero]
   ext z
   constructor
   · rintro ⟨⟨θ, v⟩, hv, rfl⟩
@@ -89,7 +87,7 @@ theorem sphereCircleBundle_fibre_nonempty (c : sphereCircleBaseOpens) :
   rw [sphereCircleBundle_fibre]
   exact range_nonempty _
 
-variable (J : JunctionsV2 sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :
@@ -99,7 +97,7 @@ theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :
       sphereCircleBundle.fibre (circCornerChart (circEndSide e) (circEndEnd e) (0, 0)) :=
     (congrArg sphereEdgeBundle.rim (circEnd_val e)).trans (sphereEdge_rim_eq _ _)
   rw [hc] at hr
-  exact (CircleBundle.eq_of_fibre_eq_CIRCC hr (sphereCircleBundle_fibre_nonempty _)).symm
+  exact (CircleBundle.eq_of_fibre_eq hr (sphereCircleBundle_fibre_nonempty _)).symm
 
 theorem sphereResidualHeight_injective : Injective sphereResidualHeight := by
   intro b b' h
@@ -170,14 +168,14 @@ theorem mem_circTubeBase {e : sphereEdgeBundle.EdgeEnd} {c : sphereCircleBaseOpe
 theorem circCornerCenter_mem_circTubeBase (e : sphereEdgeBundle.EdgeEnd) :
     circCornerChart (circEndSide e) (circEndEnd e) (0, 0) ∈ circTubeBase e :=
   (circCornerChart (circEndSide e) (circEndEnd e)).map_source
-    (by rw [circCornerChart_source]; exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.rimBox_two_zero_GARC)
+    (by rw [circCornerChart_source]; exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.rimBox_two_zero)
 
 theorem circTubeChart_center (e : sphereEdgeBundle.EdgeEnd) :
     circTubeChart e (circCornerChart (circEndSide e) (circEndEnd e) (0, 0)) = (0, 0) := by
   have h := (circCornerChart (circEndSide e) (circEndEnd e)).toPartialEquiv.left_inv
     (x := (0, 0)) (by
       rw [circCornerChart_source]
-      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.rimBox_two_zero_GARC)
+      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.rimBox_two_zero)
   change (1 / 16 : ℝ) • (circCornerChart (circEndSide e) (circEndEnd e)).toPartialEquiv.symm
     ((circCornerChart (circEndSide e) (circEndEnd e)).toPartialEquiv (0, 0)) = (0, 0)
   rw [h]
@@ -234,7 +232,7 @@ theorem handleRadiusParam_mem_Icc_iff_CIRCC (b : Bool) {s : ℝ} :
   constructor
   · intro h
     have h' := handleRadiusParam_mem_Icc b h
-    rwa [handleRadiusParam_involutive_CIRCC] at h'
+    rwa [handleRadiusParam_involutive] at h'
   · exact handleRadiusParam_mem_Icc b
 
 theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * circSlack a σ t| < 2) :
@@ -254,12 +252,12 @@ theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * ci
 
 end TubePoint
 
-theorem contDiff_handleRadiusParam_CIRCC (b : Bool) : ContDiff ℝ ∞ (handleRadiusParam b) := by
+theorem contDiff_handleRadiusParam (b : Bool) : ContDiff ℝ ∞ (handleRadiusParam b) := by
   cases b
   · exact contDiff_id
   · exact contDiff_const.sub contDiff_id
 
-theorem hasDerivAt_handleRadiusParam_CIRCC (b : Bool) (t : ℝ) :
+theorem hasDerivAt_handleRadiusParam (b : Bool) (t : ℝ) :
     HasDerivAt (handleRadiusParam b) (bif b then -1 else 1) t := by
   cases b
   · exact hasDerivAt_id t
@@ -292,10 +290,10 @@ theorem hasDerivAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
   have hR : HasDerivAt cycleHandleRadius (deriv cycleHandleRadius s) s :=
     ((cycleHandleRadius_smooth.contDiffAt (Iio_mem_nhds hs2)).differentiableAt
       (by simp)).hasDerivAt
-  have hpos := cycleHandleRadius_pos_FC39P0 hs
+  have hpos := cycleHandleRadius_pos hs
   have hin : HasDerivAt (fun t => handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)))
       ((bif circEndSide e then -1 else 1) * 1) t :=
-    (hasDerivAt_handleRadiusParam_CIRCC _ _).comp t ((hasDerivAt_id t).sub_const _)
+    (hasDerivAt_handleRadiusParam _ _).comp t ((hasDerivAt_id t).sub_const _)
   have hfull := (hasDerivAt_circSlack true (circEndLabel e) hpos).comp t (hR.comp t hin)
   refine ⟨_, ?_, hfull⟩
   refine mul_ne_zero (circSlackDeriv_ne_zero true _ hpos) (mul_ne_zero
@@ -310,10 +308,10 @@ theorem contDiffAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     linarith [hs.2]
   have hin : ContDiffAt ℝ ∞
       (fun t => handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e))) t :=
-    (contDiff_handleRadiusParam_CIRCC _).contDiffAt.comp t
+    (contDiff_handleRadiusParam _).contDiffAt.comp t
       (contDiffAt_id.sub contDiffAt_const)
   have hR := (cycleHandleRadius_smooth.contDiffAt (Iio_mem_nhds hs2)).comp t hin
-  exact (contDiffAt_circSlack true _ (cycleHandleRadius_pos_FC39P0 hs)).comp t hR
+  exact (contDiffAt_circSlack true _ (cycleHandleRadius_pos hs)).comp t hR
 
 theorem mem_circDescendedBase (e : sphereEdgeBundle.EdgeEnd) : e.1 ∈ circDescendedBase e := by
   change edgeBaseCoord e.1 ∈ Ioo _ _
@@ -360,7 +358,7 @@ theorem circTube_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomai
     (circCoordL_pos true _) hx'.2.2.2).2.1
   change _ = circDescendedReal e (edgeLineEquiv.symm (edgeProjE x.val))
   rw [circTube_projE hx', ContinuousLinearEquiv.symm_apply_apply, circDescendedReal,
-    add_sub_cancel_right, handleRadiusParam_involutive_CIRCC, hr]
+    add_sub_cancel_right, handleRadiusParam_involutive, hr]
 
 theorem circTube_face {e : sphereEdgeBundle.EdgeEnd} (x : sphereCircleDomain) :
     (circTubeChart e (sphereCircleProj x)).2 =
@@ -374,7 +372,7 @@ theorem circTube_vertex_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDom
     rw [horizontal_eq_circEndLabel J e]
     exact circDomain_mem_residualNear _ x
   rw [circTube_face J x]
-  exact _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SlimPiecesV2.vertexSide_JN74 hnear
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieces.vertexSide hnear
 
 theorem circTube_edge_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
@@ -460,4 +458,4 @@ theorem sphereLabelledTubes_chart (e : sphereEdgeBundle.EdgeEnd) :
     (sphereLabelledTubes J).chart e = circTubeChart e :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

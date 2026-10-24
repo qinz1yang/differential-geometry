@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
+theorem landau_step {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
     (hf : ContDiffOn ℝ ((n + 2 : ℕ) : WithTop ℕ∞) f U) {x : E} {r M0 M2 : ℝ} (hr : 0 < r)
     (hseg : ∀ y, dist y x ≤ r → y ∈ U)
     (h0 : ∀ y, dist y x ≤ r → ‖iteratedFDeriv ℝ n f y‖ ≤ M0)
@@ -78,7 +78,7 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
           = ‖iteratedFDeriv ℝ (n + 2) f (x + s • v)‖ * (‖v‖ * ‖v‖) := by ring
         _ ≤ M2 * 1 := mul_le_mul a1 a2 (mul_nonneg (norm_nonneg v) (norm_nonneg v)) hM2
         _ = M2 := mul_one _
-    have := landau_1d_S66 (a := -r) (b := r) (by linarith) hφ hφ' (fun s hs => h0 _ (hd s hs)) h2'
+    have := landau_1d (a := -r) (b := r) (by linarith) hφ hφ' (fun s hs => h0 _ (hd s hs)) h2'
       0 ⟨by linarith, hr.le⟩
     have e : r - -r = 2 * r := by ring
     rw [e] at this
@@ -100,7 +100,7 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
       exact mul_le_mul_of_nonneg_left this hvn.le
     exact h3
 
-theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
+theorem landau_ball (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
     (hf : ContDiffOn ℝ (N + 1) f (ball x₀ ρ)) {A : ℕ → ℝ}
     (hA : ∀ j ≤ N + 1, ∀ y ∈ ball x₀ ρ, ‖iteratedFDeriv ℝ j f y‖ ≤ A j)
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (h0 : ∀ y ∈ ball x₀ ρ, ‖f y‖ ≤ ε) :
@@ -153,7 +153,7 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
       exact ⟨by rw [mem_ball]; linarith, by linarith⟩
     set t : ℝ := 2 / δ with ht
     have hdt : 1 / (δ / 2) = t := by rw [one_div_div]
-    have step := landau_step_S66 isOpen_ball hcd (x := x) (r := δ / 2)
+    have step := landau_step isOpen_ball hcd (x := x) (r := δ / 2)
       (M0 := a n * t ^ n) (M2 := a (n + 2) * t ^ (n + 2)) (by positivity)
       (fun y hy => (hdist y hy).1)
       (fun y hy => by
@@ -204,7 +204,7 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
   have hN' : a (N + 1) ≤ ρ ^ (N + 1) * A (N + 1) := hsup_le _ _ (fun x hx =>
     mul_le_mul (pow_le_pow_left₀ (hδ x hx).le (hδle x) _) (hA _ le_rfl x hx)
       (norm_nonneg _) (by positivity))
-  have key := iterate_interp_S66 N a (C := 2 ^ (N + 3)) (B := ρ ^ (N + 1) * A (N + 1))
+  have key := iterate_interp N a (C := 2 ^ (N + 3)) (B := ρ ^ (N + 1) * A (N + 1))
     (by positivity) hε hε1 (fun j _ => ha0 j) hrec h0' hN'
   intro j hj x hx
   have hxb : x ∈ ball x₀ ρ := ball_subset_ball (by linarith) hx

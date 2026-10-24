@@ -25,14 +25,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ) (idx : ℝ)
     (Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ)
-    (P : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN)) : Prop :=
+    (P : BoundaryExportPacket W g K A δn (cuspTolerance (β 1) βd εN)) : Prop :=
   δn ≤ βd ^ 2 / 1000 ∧
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
@@ -97,9 +97,9 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
     (∀ L H ϑ c₃ : ℝ, 0 < L → 0 < H → 0 < ϑ → 0 ≤ c₃ →
       1000 * δn ^ 2 <
         w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
-          min (1 / 2) (cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ / 4) ^ 2 →
+          min (1 / 2) (cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 →
       (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        ρ ((P.cusp.collar i).toFun q) < cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ∧
+        ρ ((P.cusp.collar i).toFun q) < cuspPhysicalScale βd L H ϑ c₃ ∧
         ρ ((P.cusp.collar i).toFun q) ≤ βd ^ 3 / (2000 * (1 + H)) ∧
         ρ ((P.cusp.collar i).toFun q) * H < 1 / 100 ∧
         2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) < ϑ ^ 2 / 10 ^ 8 ∧
@@ -108,7 +108,7 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
         Λ * C ≤ 1 / 2 →
         (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
           riemannianEDistOf g p x < ENNReal.ofReal (C * ρ p)) →
-        ρ p < 2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ ∧
+        ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * ρ p) →
           ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
             q.2.val 0 < 91 ∧ 19 < P.height b y ∧ P.height b y < 91) ∧
@@ -116,8 +116,8 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
       idx * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p) ∧
-    letI := interiorChartedT_BDRY1 W
-    haveI := interiorManifoldT_BDRY1 W
+    letI := interiorChartedT W
+    haveI := interiorManifoldT W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),
     ∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
@@ -219,13 +219,13 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
           (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))
 
-theorem boundaryPacketsOutBFR_iff_rest_BQ2 {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+theorem boundaryPacketsOutBFR_iff_rest {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn : ℝ}
     {B : NearlyCuspidalBoundary W g K δn} {idx : ℝ} {Λ w : ℝ} {β : ℕ → ℝ}
     {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ} :
-    BoundaryPacketsOutBFR_BQ W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    BoundaryPacketsOutBFR W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         vs ζ Λ' βd εN ↔
-      ∃ P : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN), P.cusp = B ∧
+      ∃ P : BoundaryExportPacket W g K A δn (cuspTolerance (β 1) βd εN), P.cusp = B ∧
         BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
           T V vs ζ Λ' βd εN P :=
   ⟨fun h => h, fun h => h⟩
@@ -235,13 +235,13 @@ namespace BoundaryPacketRestBFR_BQ2
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn idx Λ w : ℝ}
   {β : ℕ → ℝ} {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ}
-  {P : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN)}
+  {P : BoundaryExportPacket W g K A δn (cuspTolerance (β 1) βd εN)}
 
-theorem ratio_le_BQ2 (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc
+theorem ratio_le (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) : δn ≤ βd ^ 2 / 1000 :=
   h.1
 
-theorem alternative_BQ2 (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε
+theorem alternative (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) :
     (∃ (i j : Fin P.cusp.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,

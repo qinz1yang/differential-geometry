@@ -14,23 +14,23 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem FC39RowsV2.endpoint_component_GRIM (Rw : FC39RowsV2 W E)
+theorem Rows.endpoint_component_GRIM (Rw : Rows W E)
     (i : Fin Rw.edgeModels.intervalCount) (b : Bool) :
     (Rw.edgeModels.endpointEquiv (i, b)).component = Rw.edgeModels.componentEquiv (.inl i) := by
-  refine ActualComponent.eq_of_mem (z := (Rw.edgeModels.endpointEquiv (i, b)).1)
+  refine Component.eq_of_mem (z := (Rw.edgeModels.endpointEquiv (i, b)).1)
     (mem_connectedComponentIn (Rw.edge.frontier_cbase_subset (Rw.edgeModels.endpointEquiv (i, b)).2))
     ?_
   rw [← Rw.edgeModels.intervalBase_range i, Rw.edgeModels.endpointEquiv_apply]
   exact mem_range_self _
 
-theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
+theorem exists_adaptedEdgeRimData (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimDataV2 Pr safe) := by
   classical
-  obtain ⟨H, lam, κ, χ, hH, hc⟩ := Pr.exists_handleRimChartFamily_GRIM safe
+  obtain ⟨H, lam, κ, χ, hH, hc⟩ := Pr.exists_handleRimChartFamily safe
   let ib : Pr.rows.edge.EdgeEnd → Fin Pr.rows.edgeModels.intervalCount × Bool := fun e => Pr.rows.edgeModels.endpointEquiv.symm e
   let lamE : Pr.rows.edge.EdgeEnd → ℝ := fun e => lam (ib e).1 (ib e).2
   let κE : Pr.rows.edge.EdgeEnd →
@@ -61,13 +61,13 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
     rw [hibe e] at h4 h5 h6 h7
     exact ⟨h1, h2, h4, h5, h6, h7⟩
   obtain ⟨circ, L, G, eoc, hscale, hchartι, htargetι, hfirst, hsecond, hcenter⟩ :=
-    Pr.exists_circleRegion_of_cornerCharts_GRND safe lamE κE (fun e => (hcE e).1)
+    Pr.exists_circleRegion_of_cornerCharts safe lamE κE (fun e => (hcE e).1)
       (fun e => (hcE e).2.1) (fun e => (hcE e).2.2.1) (fun e => (hcE e).2.2.2.1)
       (fun e v hv => ((hcE e).2.2.2.2.1 v hv).1) (fun e v hv => ((hcE e).2.2.2.2.1 v hv).2)
       (fun e => (hcE e).2.2.2.2.2)
-  let edges : EdgeLayer W := Pr.rows.edgeModels.edgeLayer_GRND H
+  let edges : EdgeLayer W := Pr.rows.edgeModels.edgeLayer H
   let comps : EdgeComponentsLink Pr.rows.edge Pr.rows.edgeModels edges :=
-    Pr.rows.edgeModels.edgeComponentsLink_GRND H (fun i => (hH i).1) (fun i => (hH i).2.1)
+    Pr.rows.edgeModels.edgeComponentsLink H (fun i => (hH i).1) (fun i => (hH i).2.1)
       (fun i => (hH i).2.2.1) (fun i => (hH i).2.2.2)
   let hcorner : Fin Pr.rows.edgeModels.intervalCount → Bool → Fin circ.cornerCount :=
     fun h b => eoc.symm (Pr.rows.edgeModels.endpointEquiv (h, b))
@@ -105,12 +105,12 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
         exact hb
       rimChart := χ
       rim_source := fun h b {p} => ((hc h b).2.2.2.2.2.2.2.1 p)
-      rim_proj := fun h b => L.rim_proj_of_rowProj_GRND (hchart h b)
+      rim_proj := fun h b => L.rim_proj_of_rowProj (hchart h b)
         (fun p => (hc h b).2.2.2.2.2.2.2.1 p) (hc h b).2.2.2.2.2.2.2.2.1
       rim_label := fun h b => (hc h b).2.2.2.2.2.2.2.2.2.2.1
       rim_disjoint := by
         intro h b h' b' hne
-        refine Pr.rimTargets_disjoint_GRIM safe ?_ (hc h b).2.2.2.2.2.2.2.2.2.2.2.2.1
+        refine Pr.rimTargets_disjoint safe ?_ (hc h b).2.2.2.2.2.2.2.2.2.2.2.2.1
           (hc h' b').2.2.2.2.2.2.2.2.2.2.2.2.1
         intro heq
         exact hne (Prod.ext_iff.mpr (by
@@ -131,7 +131,7 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
       horizontal_eq := fun h b p hp =>
         ((hc h b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 p hp).trans
           (congrArg (· * p.2.2) (hscaleHB h b).symm)
-      target_full := fun h b => L.target_full_of_tube_GRND (hchart h b) (htgt h b)
+      target_full := fun h b => L.target_full_of_tube (hchart h b) (htgt h b)
         (hc h b).2.2.2.2.2.2.2.2.2.1
       target_in_raw_tube := fun h b => (hc h b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 }
   have hsafe : ∀ (h : Fin edges.handleCount) (b : Bool),
@@ -147,6 +147,6 @@ theorem exists_adaptedEdgeRimDataV2_GRIM (Pr : FC39PreparedV2 W E)
            circle_eq := rfl
            product := fun h b => (hc h b).2.2.2.2.2.2.2.2.2.2.2.1
            rim_closure_in_safe := hsafe
-           rounding_in_safe := lab.rounding_in_safe_GRND hsafe }⟩
+           rounding_in_safe := lab.rounding_in_safe hsafe }⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

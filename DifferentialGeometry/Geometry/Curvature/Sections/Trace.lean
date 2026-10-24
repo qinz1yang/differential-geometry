@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.Tactic.Cases
 import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Geometry.TensorField.Field
 
 open DifferentialGeometry.Geometry.Curvature
 

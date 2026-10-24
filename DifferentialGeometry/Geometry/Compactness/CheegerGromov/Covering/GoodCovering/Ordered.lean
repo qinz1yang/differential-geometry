@@ -387,7 +387,7 @@ theorem netList_disjoint_of_le (O : M) {lam lam' : ℝ → ℝ} (hlam : Continuo
       Disjoint (Metric.ball a (lam (dist a O))) (Metric.ball b (lam (dist b O))) :=
     netList_ballsDisjoint O lam hlam α
   exact h.imp fun hd =>
-    hd.mono (Metric.ball_subset_ball (hle _)) (Metric.ball_subset_ball (hle _))
+    hd.mono (_root_.Metric.ball_subset_ball (hle _)) (_root_.Metric.ball_subset_ball (hle _))
 
 theorem netList_prefix (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α β : ℕ}
     (h : α ≤ β) : netList O lam hlam α <+: netList O lam hlam β := by

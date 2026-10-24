@@ -25,22 +25,22 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 namespace Gaf02ChainEJA
 
 theorem edge_zero_face_M2_local_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (PZ : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
-    (C : Gaf02ChainEJA PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2)
     (Kb : Set (BlockSpace (fun _ : CGPTag PZ.toLocalChartFamily PZ.zero =>
       EuclideanSpace ℝ (Fin 2))))
     (hKc : IsClosed Kb) (k : PZ.zero.finite_centres.toFinset) {q : X}
-    (hq : q ∈ frontier (zspDomain_ZSP35 PZ.toLocalChartFamily PZ.zero k C.E))
-    (hK : C.slimMap_ZSP35 q ∉ Kb) :
-    type_of% (C.toGaf02ChainE.edge_zero_face_M2_local_EFE hεr hKc k hq hK) ∧
+    (hq : q ∈ frontier (zspDomain PZ.toLocalChartFamily PZ.zero k C.E))
+    (hK : C.slimMap q ∉ Kb) :
+    type_of% (C.toGaf02ChainE.edge_zero_face_M2_local hεr hKc k hq hK) ∧
       ∀ y : X, (gafStageQ PZ.toLocalChartFamily PZ.zero 1).starProjection (C.toChain.E y) =
         (gafStageQ PZ.toLocalChartFamily PZ.zero 1).starProjection (C.toChain.E q) →
-      y ∈ frontier (zspDomain_ZSP35 PZ.toLocalChartFamily PZ.zero k C.E) ∧
-        y ∈ C.cutM2_R74 Kb :=
-  ⟨C.toGaf02ChainE.edge_zero_face_M2_local_EFE hεr hKc k hq hK,
-    fun _ hy => C.toGaf02ChainE.edge_zero_fibre_subset_M2_EFE hεr Kb k hq hK hy⟩
+      y ∈ frontier (zspDomain PZ.toLocalChartFamily PZ.zero k C.E) ∧
+        y ∈ C.cutM2 Kb :=
+  ⟨C.toGaf02ChainE.edge_zero_face_M2_local hεr hKc k hq hK,
+    fun _ hy => C.toGaf02ChainE.edge_zero_fibre_subset hεr Kb k hq hK hy⟩
 
 end Gaf02ChainEJA
 

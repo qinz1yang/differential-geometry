@@ -28,29 +28,29 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34NormalPlus.residual_inter_splitDiskImage_subset
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.residual_inter_splitDiskImage_subset
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    {t : Section34SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
-    (hint : Disjoint (interior R) (⋃ (w : Section34VertexIndex 𝒦 𝒦')
-      (_ : Section34Incident w.1 t.1), section34VertexBallImage src f₁ w))
-    (h7 : ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 t.1 →
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
       R ∩ section34VertexBallImage src f₁ w = ∅)
-    (e : Section34EdgeIndex 𝒦 𝒦') :
+    (e : EdgeIndex 𝒦 𝒦') :
     R ∩ section34SplitDiskImage src f₁ e ⊆ section34SplitDiskImage srcBd f₁ e := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
-  by_cases he : Section34Incident e.1 t.1
+  by_cases he : Incident e.1 t.1
   · obtain ⟨c, hc, -, hVc, -⟩ := hdata.exists_chart_tetrahedron t
-    have hends : ∀ w : Section34VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
+    have hends : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
         section34VertexBallImage src f₁ w ⊆ c.source :=
       fun w hw => hVc w (fun x hx => he (hw hx))
     intro y hy

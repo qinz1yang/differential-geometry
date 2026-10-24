@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalen
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -33,120 +34,6 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 
 local notation "EuclN_E" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [FiniteDimensional ℝ E] in
-lemma g_inner_cauchy_schwarz_sq
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    (g.inner x v w)^2 ≤ g.inner x v v * g.inner x w w := by
-  have h_inner_self_nn : ∀ z : TangentSpace I x, 0 ≤ g.inner x z z := by
-    intro z
-    by_cases hz : z = 0
-    · rw [hz]
-      change ((g.inner x) (0 : TangentSpace I x)) (0 : TangentSpace I x) ≥ 0
-      rw [(g.inner x).map_zero]
-      change (0 : TangentSpace I x →L[ℝ] ℝ) (0 : TangentSpace I x) ≥ 0
-      simp
-    · exact (g.pos x z hz).le
-  have hsym : g.inner x v w = g.inner x w v := g.symm x v w
-  have h_expand : ∀ t : ℝ, g.inner x (v + t • w) (v + t • w) =
-      g.inner x v v + 2 * t * g.inner x v w + t^2 * g.inner x w w := by
-    intro t
-    have h1 : (g.inner x) (v + t • w) =
-        (g.inner x) v + (g.inner x) (t • w) :=
-      (g.inner x).map_add v (t • w)
-    have h2 : (g.inner x) (t • w) = t • ((g.inner x) w) :=
-      (g.inner x).map_smul t w
-    have h_step :
-        g.inner x (v + t • w) (v + t • w) =
-          (g.inner x v) (v + t • w) + (g.inner x) (t • w) (v + t • w) := by
-      have happly : g.inner x (v + t • w) =
-          (g.inner x) v + (g.inner x) (t • w) := h1
-      rw [show g.inner x (v + t • w) (v + t • w) =
-            ((g.inner x) (v + t • w)) (v + t • w) from rfl, happly]
-      rfl
-    rw [h_step]
-    rw [(g.inner x v).map_add, (g.inner x v).map_smul]
-    rw [h2]
-    rw [show ((t • (g.inner x) w) : TangentSpace I x →L[ℝ] ℝ) (v + t • w)
-          = t * ((g.inner x w) (v + t • w)) from by
-      change t • ((g.inner x) w) (v + t • w) = t * ((g.inner x w) (v + t • w))
-      rw [smul_eq_mul]]
-    rw [(g.inner x w).map_add, (g.inner x w).map_smul]
-    rw [hsym]
-    simp only [smul_eq_mul]
-    ring
-  have h_polynom : ∀ t : ℝ, 0 ≤
-      g.inner x v v + 2 * t * g.inner x v w + t^2 * g.inner x w w := fun t => by
-    rw [← h_expand t]; exact h_inner_self_nn _
-  have h_v_nn : 0 ≤ g.inner x v v := h_inner_self_nn v
-  have h_w_nn : 0 ≤ g.inner x w w := h_inner_self_nn w
-  by_cases h_w_zero : g.inner x w w = 0
-  · have h_zero : g.inner x v w = 0 := by
-      by_contra h_ne
-      set t₀ : ℝ := -(g.inner x v v + 1) / (2 * g.inner x v w)
-      have h_poly_t₀ := h_polynom t₀
-      rw [h_w_zero] at h_poly_t₀
-      have h_simp :
-          g.inner x v v + 2 * t₀ * g.inner x v w + t₀^2 * 0 =
-            g.inner x v v + 2 * t₀ * g.inner x v w := by ring
-      rw [h_simp] at h_poly_t₀
-      have h_eval : 2 * t₀ * g.inner x v w = -(g.inner x v v + 1) := by
-        change 2 * (-(g.inner x v v + 1) / (2 * g.inner x v w)) *
-            g.inner x v w = -(g.inner x v v + 1)
-        field_simp
-      linarith
-    rw [h_zero]
-    have h_prod_nn : 0 ≤ g.inner x v v * g.inner x w w :=
-      mul_nonneg h_v_nn h_w_nn
-    have hzero_sq : (0 : ℝ)^2 ≤ g.inner x v v * g.inner x w w := by
-      rw [zero_pow (Nat.succ_ne_zero 1)]
-      exact h_prod_nn
-    exact hzero_sq
-  · have h_w_pos : 0 < g.inner x w w :=
-      lt_of_le_of_ne h_w_nn (Ne.symm h_w_zero)
-    set t₀ : ℝ := -g.inner x v w / g.inner x w w
-    have h_poly_t₀ := h_polynom t₀
-    have h_eval :
-        g.inner x v v + 2 * t₀ * g.inner x v w + t₀^2 * g.inner x w w =
-          g.inner x v v - (g.inner x v w)^2 / g.inner x w w := by
-      change g.inner x v v +
-          2 * (-g.inner x v w / g.inner x w w) * g.inner x v w +
-          (-g.inner x v w / g.inner x w w)^2 * g.inner x w w =
-        g.inner x v v - (g.inner x v w)^2 / g.inner x w w
-      field_simp
-      ring
-    rw [h_eval] at h_poly_t₀
-    have h_step : (g.inner x v w)^2 / g.inner x w w ≤ g.inner x v v := by linarith
-    rw [div_le_iff₀ h_w_pos] at h_step
-    linarith
-
-omit [FiniteDimensional ℝ E] in
-lemma abs_g_inner_le_sqrt_mul_sqrt
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  have h_inner_self_nn : ∀ z : TangentSpace I x, 0 ≤ g.inner x z z := by
-    intro z
-    by_cases hz : z = 0
-    · rw [hz]
-      change ((g.inner x) (0 : TangentSpace I x)) (0 : TangentSpace I x) ≥ 0
-      rw [(g.inner x).map_zero]
-      change (0 : TangentSpace I x →L[ℝ] ℝ) (0 : TangentSpace I x) ≥ 0
-      simp
-    · exact (g.pos x z hz).le
-  have h_sq := g_inner_cauchy_schwarz_sq (I := I) g x v w
-  have h_v_nn : 0 ≤ g.inner x v v := h_inner_self_nn v
-  have h_w_nn : 0 ≤ g.inner x w w := h_inner_self_nn w
-  have h_abs_sq : |g.inner x v w|^2 = (g.inner x v w)^2 := sq_abs _
-  have h_sqrt_le :
-      Real.sqrt (|g.inner x v w|^2) ≤
-        Real.sqrt (g.inner x v v * g.inner x w w) := by
-    rw [h_abs_sq]
-    exact Real.sqrt_le_sqrt h_sq
-  rw [Real.sqrt_sq (abs_nonneg _)] at h_sqrt_le
-  rw [Real.sqrt_mul h_v_nn] at h_sqrt_le
-  exact h_sqrt_le
 
 lemma gradFun_mul_pointwise
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -373,7 +260,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
     rw [h_step, (g.inner x a).map_add, (g.inner x b).map_add]
     rw [h_sym]
     ring
-  have h_CS_ab := abs_g_inner_le_sqrt_mul_sqrt (I := I) g x a b
+  have h_CS_ab := _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g x a b
   have h_apb_le_sum_sq :
       g.inner x (a + b) (a + b) ≤
         (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b))^2 := by

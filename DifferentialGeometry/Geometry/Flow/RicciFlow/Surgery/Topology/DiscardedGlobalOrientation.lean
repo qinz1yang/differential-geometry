@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedMapOrientation
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Manifold Bundle

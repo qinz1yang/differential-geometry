@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Bundle Manifold Set

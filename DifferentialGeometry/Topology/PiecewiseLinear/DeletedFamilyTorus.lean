@@ -18,10 +18,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [TopologicalSpace M₂] [ChartedSpace E3 M₂] {U : Set M₁}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
 
 theorem isCombinatorialSolidTorus_image_face_of_deleted_family
     (hsubdiv : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
@@ -30,10 +30,10 @@ theorem isCombinatorialSolidTorus_image_face_of_deleted_family
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDmeet : ∀ e, Dv (ends e).1 ∩ Dv (ends e).2 = Dd e)
     (hDadj : ∀ w w', w ≠ w' → (Dv w ∩ Dv w').Nonempty →
-      ∃ e : Section34EdgeIndex 𝒦 𝒦',
+      ∃ e : EdgeIndex 𝒦 𝒦',
         (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1))
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
-    (s : Section34SimplexIndex 𝒦 3) {c : OpenPartialHomeomorph M₂ E3}
+    (s : SimplexIndex 𝒦 3) {c : OpenPartialHomeomorph M₂ E3}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hTc : section34FaceTorus Dv s ⊆ c.source) :
     IsCombinatorialSolidTorus (c '' section34FaceTorus Dv s) := by
@@ -69,7 +69,7 @@ theorem isCombinatorialSolidTorus_image_face_of_deleted_family
     rw [disjoint_iff_inter_eq_empty]
     change c '' Dv (v i) ∩ c '' Dv (v j) = ∅
     rw [← c.injOn.image_inter (hVc i) (hVc j), not_nonempty_iff_eq_empty.mp hempty, image_empty]
-  have htripleV (w₁ w₂ w₃ : Section34VertexIndex 𝒦 𝒦')
+  have htripleV (w₁ w₂ w₃ : VertexIndex 𝒦 𝒦')
       (h12 : w₁ ≠ w₂) (h13 : w₁ ≠ w₃) (h23 : w₂ ≠ w₃) :
       Dv w₁ ∩ Dv w₂ ∩ Dv w₃ = ∅ := by
     apply eq_empty_iff_forall_notMem.mpr

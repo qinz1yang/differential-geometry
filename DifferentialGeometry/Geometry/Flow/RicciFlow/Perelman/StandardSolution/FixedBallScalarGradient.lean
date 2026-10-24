@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FiniteDistanceCutoff
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
 set_option autoImplicit false
 noncomputable section

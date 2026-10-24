@@ -118,11 +118,11 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence
     exact h_eq_pointwise x
   have h_int_mul : Integrable (fun x : M => f x * divergenceG (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hMul_cont hMul_cs
   have h_int_act : Integrable (tangentSectionAction (I := I) X f)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hAct_cont hAct_cs
   have h_int_split :
       ∫ x, (f x * divergenceG (I := I) g X x +

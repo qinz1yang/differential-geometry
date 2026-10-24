@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Topology.ClosedCover
 import DifferentialGeometry.Topology.LocallyFinite.Superlevel
+import Mathlib.Analysis.Convolution
 
 open Set Filter
 open scoped Topology

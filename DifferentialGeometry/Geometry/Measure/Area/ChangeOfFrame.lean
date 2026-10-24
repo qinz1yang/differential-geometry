@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 noncomputable section
 
@@ -46,7 +46,7 @@ theorem tangentTwoJacobian_comp_complex (g : SmoothRiemannianMetric I M) {x : M}
     congr 1
     simp [Complex.real_smul, Complex.re_add_im]
   rw [hv (A 1), hv (A Complex.I), tangentTwoJacobian_changeOfFrame,
-    complex_linearMap_det]
+    DifferentialGeometry.Geometry.complex_linearMap_det]
   simp only [ContinuousLinearMap.coe_coe, mul_comm]
 
 set_option backward.isDefEq.respectTransparency false in

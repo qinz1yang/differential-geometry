@@ -12,7 +12,7 @@ open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem finite_positive_error_CX7 (F : Finset ℕ) (r : ℕ → ℝ)
+theorem finite_positive_error (F : Finset ℕ) (r : ℕ → ℝ)
     (hr : ∀ j, 0 < r j) : ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ ∀ j ∈ F, ε < r j := by
   classical
   induction F using Finset.induction_on with
@@ -26,7 +26,7 @@ theorem finite_positive_error_CX7 (F : Finset ℕ) (r : ℕ → ℝ)
     · exact (min_le_right _ _).trans_lt (by linarith [hr k])
     · exact (min_le_left _ _).trans_lt (hεF k hk)
 
-theorem dimH_gt_two_of_noncollapsed_CX7
+theorem dimH_gt_two_of_noncollapsed
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)] [∀ i, MeasurableSpace (X i)]
     {Y : Type*} [MetricSpace Y] [ProperSpace Y]
     {p : ∀ i, X i} {q : Y} (hconv : PointedGHConverges p q)
@@ -67,7 +67,7 @@ theorem dimH_gt_two_of_noncollapsed_CX7
     exact mem_iUnion.mpr ⟨j, (hcU j y ⟨hj, hy⟩).trans_lt (by linarith [(hr j).1])⟩
   obtain ⟨F, hF⟩ := (isCompact_closedBall q 3).elim_finite_subcover
     (fun j => ball (c j) (2 * r j)) (fun _ => isOpen_ball) hopenCover
-  obtain ⟨ε, hε, hε1, hεr⟩ := finite_positive_error_CX7 F r (fun j => (hr j).1)
+  obtain ⟨ε, hε, hε1, hεr⟩ := finite_positive_error F r (fun j => (hr j).1)
   obtain ⟨i, ⟨f⟩, hilo, hiup⟩ :=
     ((hconv.eventually_approx hε (show ε < 5 by linarith)).and (hlower.and hupper)).exists
   have hlift : ∀ j, ∃ z : BallCarrier (p i) 5, dist (c j) (f.toFun z) < ε := by

@@ -15,14 +15,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr0_no_degenerate_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr0_no_degenerate (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (q : H.Carrier)
-    (hq : ckErr_S45 H g' c f 0 q < 1) (v : TangentSpace (𝓡 3) q) (hv : v ≠ 0)
+    (hq : metricPullbackError H g' c f 0 q < 1) (v : TangentSpace (𝓡 3) q) (hv : v ≠ 0)
     (hle : c * g'.inner (f q) (mfderiv (𝓡 3) (𝓡 3) f q v) (mfderiv (𝓡 3) (𝓡 3) f q v) ≤ 0) :
     False := by
   have hpos : 0 < H.metric.inner q v v := H.metric.pos q v hv
-  unfold ckErr_S45 at hq
+  unfold metricPullbackError at hq
   have hCS := abs_tensor02_apply_le_norm_mul (E := EuclideanSpace ℝ (Fin 3))
     (I := 𝓡 3) (M := H.Carrier) H.metric
     (iteratedMetricCovariantDerivative H.metric 2
@@ -50,15 +50,15 @@ theorem ckErr0_no_degenerate_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type
     linarith
   nlinarith [mul_lt_mul_of_pos_right hq hpos]
 
-theorem ckErr0_immersion_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr0_immersion (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (q : H.Carrier)
-    (hq : ckErr_S45 H g' c f 0 q < 1) :
+    (hq : metricPullbackError H g' c f 0 q < 1) :
     0 < c ∧ Function.Injective (mfderiv (𝓡 3) (𝓡 3) f q) := by
   refine ⟨?_, ?_⟩
   · by_contra hc
     obtain ⟨v, hv⟩ := exists_ne (0 : EuclideanSpace ℝ (Fin 3))
-    refine ckErr0_no_degenerate_S60 H g' c f q hq v hv ?_
+    refine ckErr0_no_degenerate H g' c f q hq v hv ?_
     have : 0 ≤ g'.inner (f q) (mfderiv (𝓡 3) (𝓡 3) f q v) (mfderiv (𝓡 3) (𝓡 3) f q v) := by
       by_cases hz : mfderiv (𝓡 3) (𝓡 3) f q v = 0
       · simp [hz]
@@ -66,7 +66,7 @@ theorem ckErr0_immersion_S60 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     nlinarith [not_lt.mp hc]
   · intro v w hvw
     by_contra hne
-    refine ckErr0_no_degenerate_S60 H g' c f q hq (v - w) (sub_ne_zero.mpr hne) ?_
+    refine ckErr0_no_degenerate H g' c f q hq (v - w) (sub_ne_zero.mpr hne) ?_
     rw [map_sub, hvw, sub_self]
     simp
 

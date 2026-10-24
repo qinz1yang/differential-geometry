@@ -142,7 +142,7 @@ theorem abs_inner_grad_distance_cutoff_le_of_linear_growth
 
 section
 open Filter
-open scoped ENNReal NNReal Topology Bundle
+open scoped ENNReal NNReal _root_.Topology Bundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

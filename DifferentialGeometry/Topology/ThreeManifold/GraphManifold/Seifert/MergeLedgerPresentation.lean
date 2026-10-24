@@ -41,7 +41,7 @@ abbrev GraphPiece : Type := {i : Fin D.T.components.count // i ∉ D.frozen}
 
 end MixedProductModels
 
-structure MixedProductAssembly {Q : ConnectedClosedOrientedManifold.{u} 3}
+structure MixedProduct {Q : ConnectedClosedOrientedManifold.{u} 3}
     (D : MixedProductModels Q) where
   psi : D.T.Side → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   delta : ℝ
@@ -50,10 +50,10 @@ structure MixedProductAssembly {Q : ConnectedClosedOrientedManifold.{u} 3}
   piece : ∀ i : D.GraphPiece,
     ProductFibredPiece ((D.T.reparam psi).shrink delta_pos delta_le_one) i.val (D.kind i.val)
 
-namespace MixedProductAssembly
+namespace MixedProduct
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {D : MixedProductModels Q}
-  (A : MixedProductAssembly D)
+  (A : RelativeNormalization.MixedProduct D)
 
 def stage : MixedStage Q where
   toTorus := (D.T.reparam A.psi).shrink A.delta_pos A.delta_le_one
@@ -104,7 +104,7 @@ theorem frozen_map (i : Fin D.T.components.count)
     (x : (componentCarrier D.T.cutCarrier D.T.components i).Carrier) :
     D.T.cutMap x.val = A.stage.toTorus.cutMap (A.frozenDiffeomorph i x).val := rfl
 
-end MixedProductAssembly
+end MixedProduct
 
 namespace MixedProductModels
 
@@ -120,7 +120,7 @@ def assembleWithGerms
     (hcollar : ∀ i j p, p ∈ halfCollarSource → p.2.val 0 < delta →
       D.T.pieceCollar i.val (port i j) (psi (port i j).val p.1, p.2) =
         theta i ((D.base i).collar j (p.1.1, p.2), p.1.2)) :
-    MixedProductAssembly D where
+    MixedProduct D where
   psi := psi
   delta := delta
   delta_pos := hdelta
@@ -135,7 +135,7 @@ def assembleWithGerms
                 (p := (psi (port i j).val p.1, p.2)) hp).symm.trans
                   (congrArg Subtype.val (hcollar i j p hp hlt)))))
 
-theorem exists_mixedProductAssembly : Nonempty (MixedProductAssembly D) := by
+theorem exists_mixedProduct : Nonempty (MixedProduct D) := by
   classical
   have hport := fun i : D.GraphPiece => D.T.exists_port_of_diffeomorph
     i.val (D.base i) (D.card_owned i) (D.theta i)

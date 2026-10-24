@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -21,12 +21,12 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-theorem fibre_nonempty_JN74 (c : R.circle.Base) : (R.circle.fibre c).Nonempty := by
-  obtain ⟨x, hx⟩ := R.circle.proj_surjective_GGFF c
+theorem fibre_nonempty (c : R.circle.Base) : (R.circle.fibre c).Nonempty := by
+  obtain ⟨x, hx⟩ := R.circle.proj_surjective c
   exact ⟨x, x, hx, rfl⟩
 
 variable {R} {c : R.circle.Base} in
-theorem mem_cbase_iff_fibre_subset_JN74 :
+theorem mem_cbase_iff_fibre_subset :
     c ∈ R.circle.cbase ↔ R.circle.fibre c ⊆ D.M₃ := by
   have hreg := D.region_circleBundle74_eq_M₃ R.circleFacts
   constructor
@@ -35,7 +35,7 @@ theorem mem_cbase_iff_fibre_subset_JN74 :
     have hx' : R.circle.proj x = c := hx
     exact ⟨x, by change R.circle.proj x ∈ R.circle.cbase; rw [hx']; exact hc, rfl⟩
   · intro h
-    obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty_JN74 c
+    obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty c
     have hm : (x : W.Carrier) ∈ R.circle.region := by
       rw [hreg]
       exact h ⟨x, hx, rfl⟩
@@ -45,7 +45,7 @@ theorem mem_cbase_iff_fibre_subset_JN74 :
     rw [← hx]
     exact hy
 
-theorem exists_frontier_fibre_point_JN74 {c : R.circle.Base} (hc : c ∈ frontier R.circle.cbase) :
+theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.circle.cbase) :
     ∃ x ∈ R.circle.fibre c, x ∉ interior D.M₃ := by
   by_contra hcon0
   have hcon : ∀ x ∈ R.circle.fibre c, x ∈ interior D.M₃ := fun x hx => by
@@ -60,7 +60,7 @@ theorem exists_frontier_fibre_point_JN74 {c : R.circle.Base} (hc : c ∈ frontie
     exact hx (hcon x ⟨x, hxc, rfl⟩)
   have hsub : (R.circle.proj '' Z)ᶜ ⊆ R.circle.cbase := by
     intro b hb
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset_JN74 (R := R)]
+    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
     rintro _ ⟨x, hx, rfl⟩
     by_contra hxM
     apply hb
@@ -69,7 +69,7 @@ theorem exists_frontier_fibre_point_JN74 {c : R.circle.Base} (hc : c ∈ frontie
     exact hxM (interior_subset hxi)
   exact hc.2 (mem_interior.2 ⟨_, hsub, hU, hcU⟩)
 
-theorem relInt_edgeSet_eq_JN74 (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
+theorem relInt_edgeSet_eq (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
     (hsub : D.edgeSet ⊆ D.M₂) :
     relInt D.M₂ D.edgeSet = D.edgeSet \ R.edge.vertical := by
   ext x
@@ -89,4 +89,4 @@ theorem relInt_edgeSet_eq_JN74 (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

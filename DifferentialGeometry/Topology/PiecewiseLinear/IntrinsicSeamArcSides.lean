@@ -20,13 +20,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.not_model_arc_interior_on_split_disk_boundary
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.not_model_arc_interior_on_split_disk_boundary
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {P A : Set E3} {u : E3 → M₂} {J : Set M₂} {α : ℝ → E3}
     (hu : IsPLHomeomorphInto 3 u P) (hα : IsPLHomeomorphOn α (Icc 0 1) A)
     (hAP : A ⊆ P) (hAJ : A ⊆ u ⁻¹' J)
@@ -41,7 +41,7 @@ theorem Section34CutFrame.not_model_arc_interior_on_split_disk_boundary
   intro hx
   have hxE := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset hxγ
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hxE (hAV hx.1)
-  obtain ⟨v, hends, heq⟩ : ∃ v : Section34VertexIndex 𝒦 𝒦',
+  obtain ⟨v, hends, heq⟩ : ∃ v : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
       section34SplitDiskImage src f₁ e = section34VertexBallImage src f₁ w ∩
         section34VertexBallImage src f₁ v := by
@@ -88,10 +88,10 @@ theorem Section34CutFrame.not_model_arc_interior_on_split_disk_boundary
     (hcut.isPLCellOn_vertexBallImage hf₁ v) hD c hxc (image_subset_iff.mpr hAV)
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.ne_initial_points_of_model_arcs_in_vertex_ball
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.ne_initial_points_of_model_arcs_in_vertex_ball
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {P A B : Set E3} {u : E3 → M₂} {J : Set M₂} {α β : ℝ → E3}
     (hu : IsPLHomeomorphInto 3 u P)
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)

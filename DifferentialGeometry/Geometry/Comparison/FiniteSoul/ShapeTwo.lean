@@ -1,5 +1,24 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -342,8 +361,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       apply hmid t₁ t₂
       exact h2.trans (congrArg (fun w : E => (⟨P₁.proj, w⟩ : TangentBundle I M)) hξ)
   by_cases hrep : ∃ t₁ ∈ A, ∃ t₂ ∈ A, t₁ ≠ t₂ ∧ γ t₁ = γ t₂
-  ·
-    right
+  · right
     obtain ⟨a, ha, b, hb, hab, hγab⟩ : ∃ a ∈ A, ∃ b ∈ A, a < b ∧ γ a = γ b := by
       obtain ⟨t₁, ht₁, t₂, ht₂, hne, heq⟩ := hrep
       rcases lt_or_gt_of_ne hne with h | h
@@ -435,8 +453,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     rcases lt_or_gt_of_ne hne with h | h
     · exact hno t₁ t₂ ht₁.1 h ht₂.2 heq
     · exact hno t₂ t₁ ht₂.1 h ht₁.2 heq.symm
-  ·
-    left
+  · left
     push Not at hrep
     have hinjA : InjOn γ A := by
       intro t₁ ht₁ t₂ ht₂ heq

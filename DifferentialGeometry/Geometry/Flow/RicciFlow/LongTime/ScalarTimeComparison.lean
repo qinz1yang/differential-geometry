@@ -2,6 +2,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 
-theorem scalar_le_two_mul_on_window_CXSP
+theorem scalar_le_two_mul_on_window
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Ctime : ℝ≥0} {qcan K v t : ℝ} (y : P.Carrier)
     (hav : a ≤ v) (hvt : v ≤ t) (hts : t < s)

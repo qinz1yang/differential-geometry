@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Reaction.Hamilton
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -66,7 +67,7 @@ noncomputable def ricciNormDifferentialSection
     (fun y : M =>
       DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y (S.ricci t y))
     (by
-      exact DifferentialGeometry.Geometry.Curvature.norm02_smooth (I := I) (M := M)
+      exact DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
         (S.base.metric t) (S.ricci t))
 
 def ricciGradientCouplingNormSq
@@ -168,7 +169,7 @@ theorem pinch_quotient_evolution_of_solution_sections
             (S.ricci (t : Real) y))
         (by
           simpa [flowG] using
-            DifferentialGeometry.Geometry.Curvature.norm02_smooth (I := I) (M := M)
+            DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
               (S.base.metric (t : Real)) (S.ricci (t : Real)))
   · intro t y
     simp [ricciNorm, DifferentialGeometry.Geometry.Curvature.normSq02,
@@ -181,7 +182,7 @@ theorem pinch_quotient_evolution_of_solution_sections
               ((flowG (I := I) S).metric (t : Real)) y
               (S.ricci (t : Real) y)) := by
       simpa [flowG] using
-        DifferentialGeometry.Geometry.Curvature.norm02_smooth (I := I) (M := M)
+        DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
           (S.base.metric (t : Real)) (S.ricci (t : Real))
     exact hf.contMDiffAt.mdifferentiableAt (by simp)
 

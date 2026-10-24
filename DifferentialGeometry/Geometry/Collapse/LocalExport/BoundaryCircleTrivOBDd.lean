@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,14 +36,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Triv
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {dec : BoundaryActualDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
+  {dec : BoundaryDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
 include P in
-theorem BoundaryStageGeometry74b.circle_charts_OBDd :
+theorem BoundaryStageGeometry74b.circle_charts :
     ∀ b : P.stageGeometry.circle.Base, ∃ N : TopologicalSpace.Opens P.stageGeometry.circle.Base,
       b ∈ N ∧ ∃ T : (TopologicalSpace.Opens.comap P.stageGeometry.circle.proj N)
         ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (N × Circle),
@@ -79,14 +79,14 @@ theorem BoundaryStageGeometry74b.circle_charts_OBDd :
       exact hp
     rw [hrφ]
     exact ⟨hX, ⟨x, hfp.symm⟩⟩
-  obtain ⟨N, hNr, T, hT⟩ := exists_stageTrivialization_of_chart_OBDd P.circle σ' φ hσinj hφ hφX
+  obtain ⟨N, hNr, T, hT⟩ := exists_stageTrivialization_of_chart P.circle σ' φ hσinj hφ hφX
     hproj hrange
   refine ⟨N, ?_, T, hT⟩
   rw [← SetLike.mem_coe, hNr]
   exact ⟨0, P.circle_ident.emb.injective ((hσ'ι 0).trans h0)⟩
 
 include P in
-theorem BoundaryStageGeometry74b.exists_circleTrivFields_OBDd :
+theorem BoundaryStageGeometry74b.exists_circleTrivFields :
     ∃ nb : P.cut.circleBaseOpen → TopologicalSpace.Opens P.cut.circleBaseOpen,
       (∀ c, c ∈ nb c) ∧
       ∃ tr : ∀ c, (TopologicalSpace.Opens.comap
@@ -94,7 +94,7 @@ theorem BoundaryStageGeometry74b.exists_circleTrivFields_OBDd :
           ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (nb c × Circle),
         ∀ c x, ((tr c x).1).val =
           P.stageGeometry.circle.restrictProj P.cut.circleBaseOpen x.val :=
-  exists_circleCutTriv_of_charts_OBDd P.stageGeometry.circle P.circle_charts_OBDd
+  exists_circleCutTriv_of_charts P.stageGeometry.circle P.circle_charts
     P.cut.circleBaseOpen
 
 end Triv
@@ -103,26 +103,26 @@ section Facts
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-theorem exists_circleCutFacts_OBDd (P : BoundaryStageGeometry74b zc)
+theorem exists_circleCutFacts (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) :
     Nonempty (CircleCutFacts74 P.stageGeometry P.cut) := by
-  obtain ⟨nb, hmem, tr, hp⟩ := P.exists_circleTrivFields_OBDd
+  obtain ⟨nb, hmem, tr, hp⟩ := P.exists_circleTrivFields
   exact ⟨{ neighborhood := nb
            mem_neighborhood := hmem
            trivialization := tr
            projection_trivialization := hp
-           proper := P.circle_proper_OBD
-           cbase_compact := C.circle_cbase_compact_OBD P geom
-           saturation := C.cut_saturation_OBD P geom }⟩
+           proper := P.circle_proper
+           cbase_compact := C.circle_cbase_compact P geom
+           saturation := C.cut_saturation P geom }⟩
 
 end BoundaryGaf02ChainE
 

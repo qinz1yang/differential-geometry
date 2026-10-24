@@ -20,19 +20,19 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem dist_toLp_of_snd_eq_BCG7 {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+theorem dist_toLp_of_snd_eq {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     (a b : WithLp 2 (α × β)) (h : a.snd = b.snd) : dist a b = dist a.fst b.fst := by
   rw [WithLp.prod_dist_eq_add (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal), h, dist_self]
   have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
   rw [h2, Real.zero_rpow (by norm_num), add_zero, Real.rpow_two, ← Real.sqrt_eq_rpow,
     Real.sqrt_sq dist_nonneg]
 
-theorem norm_single_sub_BCG7 (a : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
+theorem norm_single_sub (a : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
     ‖EuclideanSpace.single 0 a - v‖ = |a - v 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
   simp
 
-theorem adjoint_single_BCG7 {m : ℕ}
+theorem adjoint_single {m : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) :
     A (ContinuousLinearMap.adjoint A (EuclideanSpace.single 0 1)) = EuclideanSpace.single 0 1 ∧
@@ -49,7 +49,7 @@ theorem adjoint_single_BCG7 {m : ℕ}
   have h0 := norm_nonneg (ContinuousLinearMap.adjoint A e)
   nlinarith
 
-theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ} {p : X}
+theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ} {p : X}
     {a : Y} {ε : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) ε)
     (hε : ε ≤ 1 / 10000) (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1))
@@ -58,7 +58,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     ∃ y : X, dist y p < L + r + 3 * ε ∧ |dist x y - L| ≤ 3 * ε ∧
       |A ((ψ.toFun y).fst - (ψ.toFun x).fst) 0 - L| < 2 * ε := by
   have hεpos := ψ.error_pos
-  obtain ⟨hAv, hv1⟩ := adjoint_single_BCG7 A hA
+  obtain ⟨hAv, hv1⟩ := adjoint_single A hA
   set v₀ := ContinuousLinearMap.adjoint A (EuclideanSpace.single 0 1) with hv₀
   set T : WithLp 2 (EuclideanSpace ℝ (Fin m) × Y) :=
     WithLp.toLp 2 ((ψ.toFun x).fst + L • v₀, (ψ.toFun x).snd) with hT
@@ -67,7 +67,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     linarith only [hε]
   have hxb : x ∈ ball p ε⁻¹ := mem_ball.mpr (by linarith only [hx, hLr, hL, hεi])
   have hTx : dist T (ψ.toFun x) = L := by
-    rw [dist_toLp_of_snd_eq_BCG7 T (ψ.toFun x) rfl]
+    rw [dist_toLp_of_snd_eq T (ψ.toFun x) rfl]
     change dist ((ψ.toFun x).fst + L • v₀) (ψ.toFun x).fst = L
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hv1, mul_one, Real.norm_eq_abs,
       abs_of_pos hL]
@@ -98,7 +98,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
       simp
     have herr : |A ((ψ.toFun y).fst - T.fst) 0| < 2 * ε := by
       have h1 : |A ((ψ.toFun y).fst - T.fst) 0| ≤ ‖(ψ.toFun y).fst - T.fst‖ :=
-        abs_row_apply_le_BCG7 A ((ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 A hA)) _
+        abs_row_apply_le A ((ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA)) _
       have h2 : ‖(ψ.toFun y).fst - T.fst‖ ≤ dist (ψ.toFun y) T := by
         rw [← dist_eq_norm]
         exact WithLp.dist_fst_le _ _
@@ -107,7 +107,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     rw [hsplit, map_add, PiLp.add_apply, hAe, add_sub_cancel_left]
     exact herr
 
-theorem exists_axis_witness_raw_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ}
+theorem exists_axis_witness_raw {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ}
     {p : X} {a : Y} {ε : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) ε)
     (hε : ε ≤ 1 / 10000) (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1))
@@ -118,7 +118,7 @@ theorem exists_axis_witness_raw_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace 
     ∃ y : X, dist y p < L + r + 3 * ε ∧ |dist x y - L| ≤ 3 * ε ∧
       |A ((ψ.toFun y).fst - (ψ.toFun x).fst) 0 - L| < 2 * ε ∧
       |(u y - u x) - A ((ψ.toFun y).fst - (ψ.toFun x).fst) 0| ≤ 2 * E := by
-  obtain ⟨y, hy, hxy, hAy⟩ := exists_axis_witness_BCG7 ψ hε A hA hL hLr x hx
+  obtain ⟨y, hy, hxy, hAy⟩ := exists_axis_witness ψ hε A hA hL hLr x hx
   have hεpos := ψ.error_pos
   have h1 := hraw y (by linarith)
   have h2 := hraw x (by have := dist_nonneg (x := x) (y := p); linarith)
@@ -137,7 +137,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem bcg02_differential_of_witness_BCG7 (g : SmoothRiemannianMetric I M) (x : M)
+theorem differential_of_witness (g : SmoothRiemannianMetric I M) (x : M)
     (f h : TangentSpace I x →L[ℝ] ℝ) {θ δ₀ δ₁ γ E β L ℓ Δu Δa : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (h0 : 0 ≤ δ₀) (h1 : 0 ≤ δ₁) (hγ : 0 ≤ γ) (hE : 0 ≤ E) (hβ : 0 ≤ β)
     (hbud : δ₀ + δ₁ + γ + 2 * E + 5 * β ≤ θ ^ 2 / 100000)
@@ -157,7 +157,7 @@ theorem bcg02_differential_of_witness_BCG7 (g : SmoothRiemannianMetric I M) (x :
   have hs₁ : 1 - (5 * β + 2 * E) ≤ Δu / ℓ := by
     rw [le_div_iff₀ hℓpos]
     nlinarith
-  exact exists_lt_abs_sub_le_of_slopes_BCG7 g x f h hθ hθ1 h0 h1 hγ (by positivity)
+  exact exists_lt_abs_sub_le_of_slopes g x f h hθ hθ1 h0 h1 hγ (by positivity)
     (by linarith) hf hh w hw hfs hhs hs₁ hs₂
 
 end Slopes
@@ -167,7 +167,7 @@ section Direction
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X]
 
-theorem exists_test_direction_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem exists_test_direction (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) (x z : X) (hxz : x ≠ z) :
     let hMc : CompleteSpace X := ‹CompleteSpace X›

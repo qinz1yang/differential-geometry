@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.Tactic.Cases
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
 
 set_option autoImplicit false
 

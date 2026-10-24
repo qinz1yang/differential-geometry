@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
 import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLevel
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -69,7 +70,7 @@ theorem oldOutput_boundaryOldPoint (hOld : E.old = E.transition.trace.retainedCo
   exact congrArg S.inclusion
     (S.witness.capChart_boundary y (capBoundaryCorePoint y).property).symm
 
-theorem exists_actual_boundary_curve (hOld : E.old = E.transition.trace.retainedCore)
+theorem exists_boundary_curve (hOld : E.old = E.transition.trace.retainedCore)
     (y z : Sphere 2) :
     ∃ σ : ℝ → Sphere 2,
       ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ σ ∧ σ 0 = y ∧ σ 1 = z ∧
@@ -138,7 +139,7 @@ theorem exists_boundary_distance_extension
   exact (heq (mem_range_self y)).symm.trans
     (capBoundaryCoordinate_injective.extend_apply data (fun _ => 0) y)
 
-theorem exists_actual_cap_distance_extension
+theorem exists_cap_distance_extension
     (hOld : E.old = E.transition.trace.retainedCore)
     (p : E.incoming.terminalRegularOpen) (N : ℝ≥0) :
     ∃ (f : ThreeSpace → ℝ) (F : Q.Carrier → ℝ),
@@ -179,7 +180,7 @@ theorem exists_cap_boundary_distance_extension
         (min (riemannianEDistOf (H.event i).terminal.metric
           ((H.event i).oldTerminal (S.boundaryOldPoint R.old_eq_retained y)) p)
           (N : ℝ≥0∞)).toReal :=
-  (R.static b).exists_actual_cap_distance_extension R.old_eq_retained p N
+  (R.static b).exists_cap_distance_extension R.old_eq_retained p N
 
 end GeometricCutoffRecord
 

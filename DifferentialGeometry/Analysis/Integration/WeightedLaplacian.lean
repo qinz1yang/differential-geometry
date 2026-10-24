@@ -123,11 +123,11 @@ theorem integral_mul_weightedLaplacian_eq_neg_integral_inner_grad
   have hwint : Integrable (fun x : M =>
       u x * (divergenceG (I := I) g V x - tangentSectionAction (I := I) V f x) * e x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hwcont hw
   have hiint : Integrable (fun x : M => tangentSectionAction (I := I) V u x * e x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hicont hi
   have hsplit :
       ∫ x, Real.exp (-f x) *

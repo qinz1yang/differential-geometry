@@ -21,7 +21,7 @@ open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalFo
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 noncomputable section
 
@@ -1033,7 +1033,6 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
     have h1 : δ * D.rm x hx < ε := (lt_div_iff₀ hrm).1 hδr
     have h2 : 0 ≤ δ * D.rm x hx := by positivity
     nlinarith only [h1, h2, hε]
-
   set c := f x + ε with hc
   have hcab : c ∈ Icc a b := ⟨by linarith only [ht, htτ, hc, hε], by linarith only [hτt', ht', hc]⟩
   have hcU : ∀ y, f y = c → dfV I f D.V y = -1 := fun y hy =>
@@ -1559,7 +1558,6 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
           {ULift.up 0}ᶜ),
         (∀ z, (Φ z).down = D.tubeCoordE x hx ε μ z.1) ∧
           ∀ j, CategoryTheory.IsIso (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ j) := by
-
   let dchart := D.chart x hx
   let χ := dchart.χ
   let hk := dchart.hk

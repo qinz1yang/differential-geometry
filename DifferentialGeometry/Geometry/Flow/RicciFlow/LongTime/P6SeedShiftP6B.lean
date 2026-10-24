@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedTraceP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionRecenter
+import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +20,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-theorem isTracedRegion_of_hasSmallParabolicCurvature_P6B
+theorem isTracedRegion_of_hasSmallParabolicCurvature
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
     (h : hasSmallParabolicCurvature H t p r) :
@@ -37,7 +39,7 @@ theorem isTracedRegion_of_hasSmallParabolicCurvature_P6B
   exact (inv_le_inv₀ (sq_pos_of_pos hscaled) (sq_pos_of_pos hr)).mpr
     (pow_le_pow_left₀ hr.le hrr 2)
 
-theorem volume_lower_of_nearby_center_P6B
+theorem volume_lower_of_nearby_center
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r w : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r)
@@ -49,7 +51,7 @@ theorem volume_lower_of_nearby_center_P6B
     ENNReal.ofReal ((w * Real.exp (-3) / 512) * s ^ 3) ≤
       ballVolume (H.stageMetric (H.activeStage t) t) y s := by
   have hr : 0 < r := hseed.1
-  obtain ⟨_, _, a, hat, _, htraces⟩ := isTracedRegion_of_hasSmallParabolicCurvature_P6B hseed
+  obtain ⟨_, _, a, hat, _, htraces⟩ := isTracedRegion_of_hasSmallParabolicCurvature hseed
   have hsec : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r,
       SectionalBoundedBelowAt (H.stageMetric (H.activeStage t) t) x (-(r ^ 2)⁻¹) := by
     intro x hx
@@ -65,76 +67,6 @@ theorem volume_lower_of_nearby_center_P6B
     p y hr hs hsr hy hsec (by simpa only [hdim, ballVolume] using hvolume)
   norm_num only [hdim, Nat.reduceSub, Nat.cast_ofNat] at hvolume'
   exact hvolume'
-
-theorem volume_lower_along_nearby_trace_P6B
-    {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
-    {p : (H.stageAt t).Carrier} {r w : ℝ}
-    (hseed : hasSmallParabolicCurvature H t p r)
-    (hvolume : ENNReal.ofReal (w * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage t) t) p r)
-    {y : (H.stageAt t).Carrier}
-    (hy : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4))
-    (v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
-    (hv : (t : ℝ) - r ^ 2 ≤ (v : ℝ)) :
-    Nonempty (BackwardPointTrace H (H.activeStage v) (H.activeStage t)
-      (H.activeStage_mono hvt) y) ∧
-    ∀ A : BackwardPointTrace H (H.activeStage v) (H.activeStage t)
-        (H.activeStage_mono hvt) y,
-      ∀ s : ℝ, 0 < s → s ≤ r / 2 →
-        ENNReal.ofReal ((w * Real.exp (-57) / 512) * s ^ 3) ≤
-          ballVolume (H.stageMetric (H.activeStage v) v)
-            (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) s := by
-  have hr : 0 < r := hseed.1
-  have hbuffer : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p y +
-      ENNReal.ofReal (r / 2) ≤ ENNReal.ofReal r := by
-    calc
-      _ ≤ ENNReal.ofReal (r / 4) + ENNReal.ofReal (r / 2) :=
-        add_le_add hy.le le_rfl
-      _ = ENNReal.ofReal (r / 4 + r / 2) :=
-        (ENNReal.ofReal_add (by positivity) (by positivity)).symm
-      _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith)
-  have htraced := (isTracedRegion_of_hasSmallParabolicCurvature_P6B hseed).recenter
-    (half_pos hr) hbuffer
-  have hycenter : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) y (r / 2) := by
-    change riemannianEDistOf _ y y < ENNReal.ofReal (r / 2)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (half_pos hr)
-  have htrace : Nonempty (BackwardPointTrace H (H.activeStage v) (H.activeStage t)
-      (H.activeStage_mono hvt) y) := by
-    obtain ⟨_, _, a, hat, ha, htraces⟩ := htraced
-    have hav : a ≤ v := by
-      change (a : ℝ) ≤ (v : ℝ)
-      rw [ha]
-      exact hv
-    obtain ⟨A, _⟩ := htraces y hycenter
-    exact ⟨A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvt)⟩
-  refine ⟨htrace, ?_⟩
-  intro A s hs hsr
-  let κ : ℝ := w * Real.exp (-3) / 512
-  have hterminal : ∀ d : ℝ, 0 < d → d ≤ r / 2 →
-      ENNReal.ofReal κ * ENNReal.ofReal d ^ 3 ≤
-        ballVolume (H.stageMetric (H.activeStage t) t) y d := by
-    intro d hd hdr
-    have h := volume_lower_of_nearby_center_P6B hseed hvolume hy hd hdr
-    simpa only [κ, ENNReal.ofReal_mul' (pow_nonneg hd.le 3),
-      ENNReal.ofReal_pow hd.le] using h
-  have hearlier := H.volume_ball_ge_along_trace_of_isTracedRegion_P6B t v hvt y
-    (inv_nonneg.mpr (sq_nonneg r)) htraced hv A (le_refl (r / 2)) hterminal hs hsr
-  have hcancel : -54 * (r ^ 2)⁻¹ * r ^ 2 = (-54 : ℝ) := by
-    field_simp [(sq_pos_of_pos hr).ne']
-  rw [hcancel] at hearlier
-  have hcoefficient : Real.exp (-54) * κ = w * Real.exp (-57) / 512 := by
-    have hexp : Real.exp (-54) * Real.exp (-3) = Real.exp (-57) := by
-      rw [← Real.exp_add]
-      norm_num
-    calc
-      Real.exp (-54) * κ = w * (Real.exp (-54) * Real.exp (-3)) / 512 := by
-        dsimp only [κ]
-        ring
-      _ = w * Real.exp (-57) / 512 := by rw [hexp]
-  rw [hcoefficient] at hearlier
-  simpa only [ballVolume, ENNReal.ofReal_mul' (pow_nonneg hs.le 3),
-    ENNReal.ofReal_pow hs.le] using hearlier
 
 theorem earlier_seed_on_half_depth_P6B
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
@@ -209,7 +141,7 @@ theorem earlier_seed_on_half_depth_P6B
       _ ≤ (10 : ℝ) ^ 2 := by norm_num
   have hmargin : R < (3 * r / 4) / (10 : ℝ) := by dsimp only [R]; linarith
   obtain ⟨b0, hb0v, hb0, htraces⟩ :=
-    H.exists_past_seed_core_traces_P6B T v hvT p r clock hball
+    H.exists_past_seed_core_traces T v hvT p r clock hball
       hclockNonneg hclockLe hclockEq
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       R 10 (by norm_num) hdistortion hmargin
@@ -250,7 +182,7 @@ theorem earlier_seed_on_half_depth_P6B
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (by positivity)
     have hvStart : (T : ℝ) - r ^ 2 ≤ (v : ℝ) := by rw [← hclock]; exact hav
-    have hvol := (volume_lower_along_nearby_trace_P6B hseed hvolume hp v hvT hvStart).2
+    have hvol := (hasSmallParabolicCurvature.volume_lower_along_nearby_trace hseed hvolume hp v hvT hvStart).2
       (seedTrace.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvT))
       R hR (by dsimp only [R]; linarith)
     exact hvol

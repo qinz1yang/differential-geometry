@@ -6,7 +6,7 @@ open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem relFrontier_Ici_half_BCF :
+theorem relFrontier_Ici_half :
     Ici (1 / 2 : ℝ) \ Subtype.val '' interior (Subtype.val ⁻¹' Ici (1 / 2 : ℝ) : Set (univ : Set ℝ)) =
       {1 / 2} := by
   ext x
@@ -26,10 +26,10 @@ theorem relFrontier_Ici_half_BCF :
     exact absurd (sub_lt_self (1 / 2 : ℝ) (half_pos hε))
       (not_lt.mpr (mem_Ici.mp (hOC ⟨hz, mem_univ _⟩)))
 
-theorem exists_halfChart_Ici_half_BCF :
-    ∃ d : HalfChart_BCF (univ : Set ℝ) (Ici (1 / 2 : ℝ)), (1 / 2 : ℝ) ∈ d.O := by
+theorem exists_halfChart_Ici_half :
+    ∃ d : HalfChart (univ : Set ℝ) (Ici (1 / 2 : ℝ)), (1 / 2 : ℝ) ∈ d.O := by
   have hTO : Ici (1 / 2 : ℝ) ∩ Ioo (-1 / 2) (3 / 2) =
-      (fun t => lineGraphAtlas_BCF.param () (1 / 2 + 1 * t)) '' (Ioo (-1) 1 ∩ Ici 0) := by
+      (fun t => lineGraphAtlas.param () (1 / 2 + 1 * t)) '' (Ioo (-1) 1 ∩ Ici 0) := by
     ext z
     constructor
     · rintro ⟨hz, hzO⟩
@@ -42,23 +42,23 @@ theorem exists_halfChart_Ici_half_BCF :
       have ht' : 0 ≤ t := mem_Ici.mp ht0
       exact ⟨mem_Ici.mpr (le_add_of_nonneg_right (by rw [one_mul]; exact ht')),
         by linarith only [ht.1], by linarith only [ht.2]⟩
-  exact ⟨lineGraphAtlas_BCF.halfChart_BCF () 1 (1 / 2) (one_mul 1) (Ioo (-1) 1) (Ioo (-1 / 2) (3 / 2))
+  exact ⟨lineGraphAtlas.halfChart () 1 (1 / 2) (one_mul 1) (Ioo (-1) 1) (Ioo (-1 / 2) (3 / 2))
     isOpen_Ioo (fun _ _ => mem_univ _) isOpen_Ioo hTO, by
       change (1 / 2 : ℝ) ∈ Ioo (-1 / 2) (3 / 2)
       exact ⟨by linarith only [], by linarith only []⟩⟩
 
-theorem exists_compact_intersection_line_BCF :
-    ∃ K D : SmoothCompactOneDomain_BCF (univ : Set ℝ), D.carrier = K.carrier ∩ Ici (1 / 2) ∧
+theorem exists_compact_intersection_line :
+    ∃ K D : SmoothCompactOneDomain (univ : Set ℝ), D.carrier = K.carrier ∩ Ici (1 / 2) ∧
       Icc (1 / 2 : ℝ) 1 ⊆ D.carrier ∧
       (1 / 2 : ℝ) ∈ D.carrier \ Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set (univ : Set ℝ)) := by
-  have hfr := relFrontier_Ici_half_BCF
-  obtain ⟨K, D, hD, hcov, -, hface, -, -⟩ := lineGraphAtlas_BCF.exists_compact_intersection_faces_BCF
+  have hfr := relFrontier_Ici_half
+  obtain ⟨K, D, hD, hcov, -, hface, -, -⟩ := lineGraphAtlas.exists_compact_intersection_faces
     (Kset := Icc 0 1) (C := Ici (1 / 2)) isCompact_Icc (subset_univ _)
     ⟨Ici (1 / 2), isClosed_Ici, (inter_univ _).symm⟩ (by rw [hfr]; exact finite_singleton _)
     (by
       rw [hfr]
       rintro y rfl
-      exact exists_halfChart_Ici_half_BCF)
+      exact exists_halfChart_Ici_half)
     (by rw [hfr]; rintro y rfl; exact ⟨one_half_pos.le, one_half_lt_one.le⟩)
   have hKsub : Icc (0 : ℝ) 1 ⊆ K.carrier := fun x hx => by
     obtain ⟨y, hy, rfl⟩ := hcov hx

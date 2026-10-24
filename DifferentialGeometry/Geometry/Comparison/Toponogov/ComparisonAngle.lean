@@ -59,7 +59,7 @@ theorem comparisonCosine_comm (a b c : ℝ) :
   ring
 
 theorem comparisonAngle_comm (a b c : ℝ) : comparisonAngle a b c = comparisonAngle b a c :=
-  congrArg Real.arccos (comparisonCosine_comm a b c)
+  congrArg Real.arccos (DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonCosine_comm a b c)
 
 theorem tendsto_comparisonAngle {A : Type*} {l : Filter A} {a b c : A → ℝ}
     {a0 b0 c0 : ℝ} (ha : Tendsto a l (𝓝 a0)) (hb : Tendsto b l (𝓝 b0))

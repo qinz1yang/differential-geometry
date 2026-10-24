@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 
 set_option autoImplicit false

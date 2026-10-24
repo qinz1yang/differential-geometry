@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -211,8 +212,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
   have hGs := contMDiffOn_tubeGradField g hr hnorm hψs hψ hdS
   refine ⟨X, max (A₁ + 1) (A₀ + ε), prof, lt_max_of_lt_left (by linarith), ?_, ?_, ?_, ?_,
     fun q hq0 hq => hXin q hq, hXzero, hprofC, hprof0, hprof1, hprofpos, hprofI⟩
-  ·
-    intro x
+  · intro x
     by_cases hx1 : infDist x S < ε / 8
     · have hz : ContMDiff I I.tangent m
           (fun y => (⟨y, (0 : TangentSpace I y)⟩ : TangentBundle I M)) :=
@@ -237,8 +237,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         (hGs x hxU).contMDiffAt (hopen.mem_nhds hxU)
       exact ((hθx.mul hprofx).smul_section hGx).add_section
         ((contMDiffAt_const.sub hθx).smul_section ((hYos.of_le hm_top) x))
-  ·
-    intro x
+  · intro x
     obtain ⟨hθ0', hθ1'⟩ := hθI (infDist x S)
     obtain ⟨hp0, hp1⟩ := hprofI (infDist x S)
     have hα : 0 ≤ θ (infDist x S) * prof (infDist x S) := mul_nonneg hθ0' hp0
@@ -265,8 +264,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
         rw [inner_tubeGradField_self g hr hnorm hψ hx0 hxε, mul_one]
     have hY := hYo4 x
     nlinarith [mul_le_mul_of_nonneg_left hY.le (sub_nonneg.mpr hθ1'), mul_nonneg hθ0' hp0]
-  ·
-    intro q hq u hu
+  · intro q hq u hu
     have hq1 : A₁ + 1 ≤ dist p q := le_trans (le_max_left _ _) hq
     have hq2 : A₀ + ε ≤ dist p q := le_trans (le_max_right _ _) hq
     have hdq : ε ≤ infDist q S := by
@@ -282,8 +280,7 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
       simp only [hYodef, hχq, sub_self, zero_smul, zero_add, one_smul]
     rw [hYoq]
     exact hXfout q (by linarith) u (Or.inl hu)
-  ·
-    intro q hq u hu
+  · intro q hq u hu
     by_cases hq3 : 3 * ε / 4 ≤ infDist q S
     · rw [hXout q hq3]
       exact hYoout q (by change 5 * ε / 8 ≤ infDist q S; linarith) u hu

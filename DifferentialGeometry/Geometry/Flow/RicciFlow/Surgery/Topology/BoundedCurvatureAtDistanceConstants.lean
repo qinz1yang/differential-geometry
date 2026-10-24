@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -49,7 +51,7 @@ private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar {M : Type*} [Topol
   have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
   rwa [riemannianEDistOf_comm]
 
-theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_final_slab_window_of_le_coneAccuracy
+theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A →
@@ -123,7 +125,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_final_slab_window
     linarith
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (x n).val) :=
     le_trans (by linarith [hn0 n]) (hρ n)
-  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
+  obtain ⟨B, hB⟩ := Topology.RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
     H t S hS (fun n => by rw [← hend n]; exact (S n).lt) Ctime Cgrad q
     (fun n => by linarith [hq1 n]) (fun n j y' t' ht hqy => hderiv n j (Fin.castSucc_lt_last j)
       y' t' ht hqy) (fun n y' t' ht hqy => hfinal n y' t' ht hqy)

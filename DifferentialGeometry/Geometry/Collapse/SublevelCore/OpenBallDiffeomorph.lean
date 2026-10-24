@@ -358,8 +358,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
   have hpos : 0 < 3 * e / (1 - ε) := div_pos (mul_pos (by norm_num) he0) hm
   by_cases hne : ∃ x, η x = 1
   swap
-  ·
-    have hnoband : ∀ y, ¬ (1 / 8 < η y ∧ η y < 3) := fun y hy =>
+  · have hnoband : ∀ y, ¬ (1 / 8 < η y ∧ η y < 3) := fun y hy =>
       hne ⟨_, hR y ⟨hy.1.le, hy.2.le⟩⟩
     have hset : {x : M | η x < ρ} = Metric.ball p ρ := Set.ext fun y => by
       rw [Metric.mem_ball, dist_comm]

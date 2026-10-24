@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 abbrev slimWc : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
 
@@ -77,7 +77,7 @@ def slimLoopCutChoice74 : StageCutChoice74 slimLoopStageGeometry74 :=
 theorem slimLoopCutChoice74_slimSet : slimLoopCutChoice74.slimSet = univ :=
   eq_univ_of_univ_subset fun _ _ => ⟨trivial, mem_univ _⟩
 
-theorem actualComponent_univ_circle74 (K : ActualComponent (univ : Set Circle)) : K.1 = univ := by
+theorem actualComponent_univ_circle74 (K : Component (univ : Set Circle)) : K.1 = univ := by
   obtain ⟨x, -, hK⟩ := K.2
   rw [hK, connectedComponentIn_univ]
   exact PreconnectedSpace.connectedComponent_eq_univ x
@@ -85,16 +85,16 @@ theorem actualComponent_univ_circle74 (K : ActualComponent (univ : Set Circle)) 
 def slimLoopSlimCut74 : SlimCutPieces74 slimLoopStageGeometry74 slimLoopCutChoice74 where
   pieces := slimPieces
   componentEquiv :=
-    { toFun := fun _ => ActualComponent.of (mem_univ (1 : Circle))
+    { toFun := fun _ => Component.of (mem_univ (1 : Circle))
       invFun := fun _ => (0 : Fin 1)
       left_inv := fun j => Subsingleton.elim (α := Fin 1) _ _
       right_inv := fun K => Subtype.ext
-        ((actualComponent_univ_circle74 (ActualComponent.of (mem_univ (1 : Circle)))).trans
+        ((actualComponent_univ_circle74 (Component.of (mem_univ (1 : Circle)))).trans
           (actualComponent_univ_circle74 K).symm) }
   piece_range := fun j => by
     ext x
     refine ⟨fun _ => ⟨trivial, ?_⟩, fun _ => ?_⟩
-    · change slimLoopProj74 ⟨x, trivial⟩ ∈ (ActualComponent.of (mem_univ (1 : Circle))).1
+    · change slimLoopProj74 ⟨x, trivial⟩ ∈ (Component.of (mem_univ (1 : Circle))).1
       rw [actualComponent_univ_circle74]
       exact mem_univ _
     · exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
@@ -118,4 +118,4 @@ def slimLoopCutGeometry74 : StageCutGeometry74 slimLoopStageGeometry74 slimLoopC
     (fun i _ => i.elim0)
     (configurationResidualEmpty true) (configurationSharedEmpty true)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

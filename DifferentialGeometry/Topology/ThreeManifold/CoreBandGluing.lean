@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 import DifferentialGeometry.Topology.Attachment.Union
 import DifferentialGeometry.Topology.Collar.Attachment

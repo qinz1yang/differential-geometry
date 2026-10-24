@@ -14,6 +14,9 @@ import DifferentialGeometry.Analysis.Calculus.RegularRegion
 import DifferentialGeometry.Topology.Planar.PolygonIsotopy
 import DifferentialGeometry.Topology.Planar.VertexReplacement
 import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
+import DifferentialGeometry.Topology.Diffeomorph.RegularFrontier
+import DifferentialGeometry.Topology.Homeomorph.Support
+import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
 
 section
 open Set Metric
@@ -22,30 +25,6 @@ open scoped ContDiff Topology
 namespace Schoenflies
 
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
-
-private theorem compact_region_replace_on_open
-    {X : Type*} [TopologicalSpace X]
-    {D N K R : Set X} (hD : IsCompact D) (hN : IsOpen N)
-    (hK : IsCompact K) (hR : IsClosed R) (hNK : N ⊆ K)
-    (heq : ∀ p ∈ K \ N, p ∈ R ↔ p ∈ D) :
-    IsCompact ((D \ N) ∪ (K ∩ R)) ∧
-      (∀ p ∈ N, p ∈ (D \ N) ∪ (K ∩ R) ↔ p ∈ R) ∧
-      (∀ p ∉ N, p ∈ (D \ N) ∪ (K ∩ R) ↔ p ∈ D) := by
-  refine ⟨(hD.diff hN).union (hK.inter_right hR), ?_, ?_⟩
-  · intro p hp
-    constructor
-    · rintro (⟨_, hn⟩ | ⟨_, hr⟩)
-      · exact False.elim (hn hp)
-      · exact hr
-    · intro hr
-      exact Or.inr ⟨hNK hp, hr⟩
-  · intro p hp
-    constructor
-    · rintro (⟨hd, _⟩ | ⟨hk, hr⟩)
-      · exact hd
-      · exact (heq p ⟨hk, hp⟩).mp hr
-    · intro hd
-      exact Or.inl ⟨hd, hp⟩
 
 private theorem affine_preimage_isCompact (e : Plane ≃ᵃ[ℝ] Plane)
     {K : Set Plane} (hK : IsCompact K) : IsCompact (e ⁻¹' K) := by
@@ -66,8 +45,9 @@ private theorem regular_region_replace_on_open
       (∀ p ∈ N, (p ∈ D' ↔ 0 ≤ H p) ∧
         (p ∈ interior D' ↔ 0 < H p) ∧ (p ∈ frontier D' ↔ H p = 0)) ∧
       (∀ p ∉ N, p ∈ D' ↔ p ∈ D) := by
-  obtain ⟨hD', hlocal, hout⟩ := compact_region_replace_on_open hD hN hK
-    (isClosed_le continuous_const hH) hNK heq
+  obtain ⟨hD', hlocal, hout⟩ := Set.isCompact_replacement_of_local_eq hD hN hK
+    (isClosed_le continuous_const hH) hNK
+    (fun p hpK hpN => heq p ⟨hpK, hpN⟩)
   have hsides := DifferentialGeometry.Analysis.interior_frontier_iff_of_local_regular_superlevel
     hD'.isClosed hN hH hreg hlocal
   exact ⟨hD', fun p hp => ⟨hlocal p hp, hsides p hp⟩, hout⟩
@@ -355,7 +335,7 @@ private theorem PrePolygon.regular_frontier_of_finite_replacement
       rw [isClosed_closure.frontier_eq]
       refine ⟨hpD, ?_⟩
       intro hi
-      exact hp.2 (hsame.mem_interior_iff.mpr hi)
+      exact hp.2 ((Filter.EventuallyEqSet.mem_interior_iff hsame).mpr hi)
     have hpcar : p ∈ P.carrier := by
       rw [← P.isSeparating_carrier.frontier_inside]
       exact frontier_closure_subset hpfront
@@ -435,20 +415,20 @@ theorem PrePolygon.exists_normalized_finite_compact_vertex_rounding
     exact (smooth_corner_signs_eq_outside_ball (σ := σ i) (hε i) (hd i)
       ((hεR i).trans_le hpR)).1.trans
         (hside i p ((hU i).2.2 hp.1).1).1.symm
-  obtain ⟨hD', hlocal, hout⟩ := Set.isCompact_finite_disjoint_replacement hD hN hK
-    (fun i => isClosed_le continuous_const (hH i).continuous) hNK hKU hdisj heq
-  have hsides (i) := DifferentialGeometry.Analysis.interior_frontier_iff_of_local_regular_superlevel
-    hD'.isClosed (hU i).1
-    (hH i).continuous (fun p _ _ => hreg i p) (hlocal i)
+  obtain ⟨hD', hlocal, hout⟩ :=
+    DifferentialGeometry.Analysis.isCompact_finite_disjoint_regular_superlevel_replacement
+      hD (fun i => (hU i).1) hN hK hNK hKU hdisj
+      (fun i => (hH i).continuous) (fun i p _ _ => hreg i p)
+      (fun i p hp hpN => (heq i p ⟨hp, hpN⟩).symm)
   refine ⟨e, U, d, σ, ε, R, r, fun i => ⟨hr i, heprev i, henext i⟩,
     ?_, hdisj, ?_, hD', hout,
-    fun i => ⟨hH i, hreg i, fun p hp => ⟨hlocal i p hp, hsides i p hp⟩⟩, ?_⟩
+    fun i => ⟨hH i, hreg i, fun p hp => hlocal i p hp⟩, ?_⟩
   · exact fun i => ⟨(hU i).1, (hU i).2.1,
       fun p hp => ((hU i).2.2 hp).2, hea i, hd i, hσ i, hstraight i, hε i, hεR i,
         fun p hp => (hside i p ((hU i).2.2 hp).1).1⟩
   · exact fun i => ⟨(hround i).1, hN i, hK i, hKU i⟩
   · exact P.regular_frontier_of_finite_replacement hD'.isClosed U K H
-      (fun i => (hU i).1) (fun i => (hU i).2.1) hK hKU hH hreg hlocal hout
+      (fun i => (hU i).1) (fun i => (hU i).2.1) hK hKU hH hreg (fun i p hp => (hlocal i p hp).1) hout
 
 theorem PrePolygon.exists_finite_compact_vertex_rounding
     {m : ℕ} (P : PrePolygon m) (O : ZMod (m + 3) → Set Plane)
@@ -568,10 +548,10 @@ private theorem region_sides_of_open_local_eq
   have hsame : D' =ᶠ[𝓝 p] D := by
     filter_upwards [hV.mem_nhds hp] with q hq
     exact propext (heq q hq)
-  refine ⟨heq p hp, hsame.mem_interior_iff, ?_⟩
+  refine ⟨heq p hp, Filter.EventuallyEqSet.mem_interior_iff hsame, ?_⟩
   rw [hD'.frontier_eq, hD.frontier_eq]
   change (p ∈ D' ∧ p ∉ interior D') ↔ (p ∈ D ∧ p ∉ interior D)
-  rw [heq p hp, hsame.mem_interior_iff]
+  rw [heq p hp, Filter.EventuallyEqSet.mem_interior_iff hsame]
 
 private theorem PrePolygon.regular_frontier_of_partial_replacement
     {m : ℕ} (P : PrePolygon m) {D D' L W : Set Plane}
@@ -727,8 +707,11 @@ theorem PrePolygon.exists_normalized_relative_compact_rounding
     intro p hp
     exact (affine_smooth_corner_side_eq_outside_ball (e i) (hε i) (hεR i)
       (hd i) hp.2).trans (hsideD i p hp.1).symm
-  obtain ⟨hD', hlocal, hout⟩ := Set.isCompact_finite_disjoint_replacement hD hN hK
-    (fun i => isClosed_le continuous_const (hH i).continuous) hNK hKU hdisj heq
+  obtain ⟨hD', hlocal, hout⟩ :=
+    DifferentialGeometry.Analysis.isCompact_finite_disjoint_regular_superlevel_replacement
+      hD (fun i => (hU i).1) hN hK hNK hKU hdisj
+      (fun i => (hH i).continuous) (fun i p _ _ => hreg i p)
+      (fun i p hp hpN => (heq i p ⟨hp, hpN⟩).symm)
   let D' := (D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ {p | 0 ≤ H i p}
   let V := W ∩ (⋃ i, K i)ᶜ
   have hV : IsOpen V := hW.inter (isCompact_iUnion hK).isClosed.isOpen_compl
@@ -748,9 +731,6 @@ theorem PrePolygon.exists_normalized_relative_compact_rounding
     intro hpK
     obtain ⟨i, hpi⟩ := Set.mem_iUnion.mp hpK
     exact hp ((hU i).2.2 (hKU i hpi)).2
-  have hsides (i) := DifferentialGeometry.Analysis.interior_frontier_iff_of_local_regular_superlevel
-    hD'.isClosed (hU i).1
-    (hH i).continuous (fun p _ _ => hreg i p) (hlocal i)
   have houter : ∀ p ∉ ⋃ i, K i, (p ∈ D' ↔ p ∈ D) ∧
       (p ∈ interior D' ↔ p ∈ interior D) ∧
       (p ∈ frontier D' ↔ p ∈ frontier D) :=
@@ -763,10 +743,10 @@ theorem PrePolygon.exists_normalized_relative_compact_rounding
       fun p hp => ⟨((hU i).2.2 hp).1.2, ((hU i).2.2 hp).2⟩,
       hea i, hd i, hσ i, hstraight i, hε i, hεR i, hsideD i⟩
   · exact fun i => ⟨(hround i).1, hN i, hK i, hKU i⟩
-  · exact fun i => ⟨hH i, hreg i, fun p hp => ⟨hlocal i p hp, hsides i p hp⟩⟩
+  · exact fun i => ⟨hH i, hreg i, fun p hp => hlocal i p hp⟩
   · exact P.regular_frontier_of_partial_replacement hD.isClosed hD'.isClosed
       hL hLW hold hgood U K H (fun i => (hU i).1) (fun i => (hU i).2.1)
-      hK hKU hH hreg hlocal hout
+      hK hKU hH hreg (fun i p hp => (hlocal i p hp).1) hout
 
 theorem PrePolygon.exists_relative_compact_rounding
     {m : ℕ} (P : PrePolygon m) {D L W O : Set Plane}
@@ -801,6 +781,14 @@ section
 
 namespace Schoenflies
 
+@[simp] private theorem iUnion_unit {α : Type*} (s : Unit → Set α) :
+    (⋃ i : Unit, s i) = s () := by
+  ext x
+  simp only [Set.mem_iUnion]
+  refine ⟨?_, fun h => ⟨(), h⟩⟩
+  rintro ⟨i, hi⟩
+  simpa using hi
+
 private theorem compact_region_replace_preserving_germ
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {D K W : Set E} {H : E → ℝ} (hD : IsCompact D) (hK : IsCompact K)
@@ -812,19 +800,19 @@ private theorem compact_region_replace_preserving_germ
       (∀ p ∈ W, (p ∈ D' ↔ 0 ≤ H p) ∧
         (p ∈ interior D' ↔ 0 < H p) ∧ (p ∈ frontier D' ↔ H p = 0)) ∧
       (∀ p ∉ K, p ∈ D' ↔ p ∈ D) := by
-  obtain ⟨hD', hlocal, hout⟩ := compact_region_replace_on_open hD isOpen_interior hK
-    (isClosed_le continuous_const hH) interior_subset
-    (fun p hp => (heq p ⟨hKW hp.1, hp.2⟩).symm)
-  have hweak : ∀ p ∈ W,
-      p ∈ (D \ interior K) ∪ (K ∩ {p | 0 ≤ H p}) ↔ 0 ≤ H p := by
-    intro p hp
-    by_cases hi : p ∈ interior K
-    · exact hlocal p hi
-    · exact (hout p hi).trans (heq p ⟨hp, hi⟩)
-  have hsides := DifferentialGeometry.Analysis.interior_frontier_iff_of_local_regular_superlevel
-    hD'.isClosed hW hH hreg hweak
-  exact ⟨hD', fun p hp => ⟨hweak p hp, hsides p hp⟩,
-    fun p hp => hout p (fun hi => hp (interior_subset hi))⟩
+  obtain ⟨hD', hlocal, hout⟩ :=
+    DifferentialGeometry.Analysis.isCompact_finite_disjoint_regular_superlevel_replacement
+      (ι := Unit) (D := D) (U := fun _ => W) (N := fun _ => interior K)
+      (K := fun _ => K) (H := fun _ => H) hD (fun _ => hW) (fun _ => isOpen_interior)
+      (fun _ => hK) (fun _ => interior_subset) (fun _ => hKW)
+      (fun i j hij => (hij (Subsingleton.elim i j)).elim) (fun _ => hH)
+      (fun _ p hp hz => hreg p hp hz) (fun _ p hp hpN => heq p ⟨hp, hpN⟩)
+  refine ⟨?_, ?_, ?_⟩
+  · simpa only [iUnion_unit] using hD'
+  · intro p hp
+    simpa only [iUnion_unit] using hlocal () p hp
+  · intro p hp
+    simpa only [iUnion_unit] using hout p (by simpa only [iUnion_unit] using hp)
 
 end Schoenflies
 
@@ -1096,17 +1084,15 @@ private theorem PrePolygon.exists_compact_neighborhood_of_vertices_outside
   let I := {i : ZMod (m + 3) // P.vertex i ∉ W}
   let Q := Set.range (fun i : I => P.vertex i.val)
   have hQ : IsCompact Q := (Set.finite_range _).isCompact
-  have hQK : Q ⊆ Kᶜ := by
+  have hQK : Disjoint Q K := by
+    rw [Set.disjoint_left]
     rintro _ ⟨i, rfl⟩ hp
     exact i.property (hKW hp)
-  obtain ⟨ρ, hρ, hρQ⟩ := hQ.exists_cthickening_subset_open hK.isOpen_compl hQK
-  let O := Metric.thickening ρ Q
-  have hclosure : closure O ⊆ Metric.cthickening ρ Q :=
-    Metric.closure_thickening_subset_cthickening ρ Q
-  refine ⟨O, Metric.isOpen_thickening,
-    hQ.cthickening.of_isClosed_subset isClosed_closure hclosure, hclosure.trans hρQ, ?_⟩
+  obtain ⟨O, hO, hQO, hOc, hOK⟩ :=
+    hQ.exists_isOpen_isCompact_closure_subset_compl hK hQK
+  refine ⟨O, hO, hOc, hOK, ?_⟩
   intro i hi
-  exact Metric.self_subset_thickening hρ Q (Set.mem_range_self (⟨i, hi⟩ : I))
+  exact hQO (Set.mem_range_self (⟨i, hi⟩ : I))
 
 end Schoenflies
 
@@ -1360,58 +1346,6 @@ end
 section
 
 open Set
-open scoped ContDiff Manifold Topology
-
-namespace Diffeomorph
-
-private theorem fderiv_comp_symm_ne_zero
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (e : E ≃ₘ[ℝ] E) {G : E → ℝ} (hG : ContDiff ℝ ∞ G)
-    {p : E} (hp : fderiv ℝ G p ≠ 0) : fderiv ℝ (G ∘ e.symm) (e p) ≠ 0 := by
-  intro hz
-  have hc := fderiv_comp p
-    ((hG.comp e.symm.contDiff).differentiable (by simp)).differentiableAt
-    (e.contDiff.differentiable (by simp)).differentiableAt
-  have he : (G ∘ e.symm) ∘ e = G := by
-    funext q
-    simp only [Function.comp_apply, Diffeomorph.symm_apply_apply]
-  rw [he, hz, ContinuousLinearMap.zero_comp] at hc
-  exact hp hc
-
-private theorem regular_frontier_image
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (e : E ≃ₘ[ℝ] E) {D : Set E}
-    (hD : ∀ p ∈ frontier D, ∃ (N : Set E) (G : E → ℝ),
-      IsOpen N ∧ p ∈ N ∧ ContDiff ℝ ∞ G ∧ fderiv ℝ G p ≠ 0 ∧
-      ∀ q ∈ N, (q ∈ D ↔ 0 ≤ G q) ∧
-        (q ∈ interior D ↔ 0 < G q) ∧ (q ∈ frontier D ↔ G q = 0)) :
-    ∀ p ∈ frontier (e '' D), ∃ (N : Set E) (G : E → ℝ),
-      IsOpen N ∧ p ∈ N ∧ ContDiff ℝ ∞ G ∧ fderiv ℝ G p ≠ 0 ∧
-      ∀ q ∈ N, (q ∈ e '' D ↔ 0 ≤ G q) ∧
-        (q ∈ interior (e '' D) ↔ 0 < G q) ∧
-        (q ∈ frontier (e '' D) ↔ G q = 0) := by
-  have hi : interior (e '' D) = e '' interior D :=
-    (e.toHomeomorph.image_interior D).symm
-  have hf : frontier (e '' D) = e '' frontier D :=
-    (e.toHomeomorph.image_frontier D).symm
-  have hm (A : Set E) (q : E) : q ∈ e '' A ↔ e.symm q ∈ A := by
-    exact Set.mem_image_equiv
-  intro p hp
-  obtain ⟨N, G, hN, hpN, hG, hreg, hsides⟩ := hD (e.symm p) ((hm _ p).mp (hf ▸ hp))
-  refine ⟨e.symm ⁻¹' N, G ∘ e.symm, hN.preimage e.symm.continuous,
-    hpN, hG.comp e.symm.contDiff, ?_, ?_⟩
-  · simpa only [Diffeomorph.apply_symm_apply] using e.fderiv_comp_symm_ne_zero hG hreg
-  · intro q hq
-    rw [hi, hf, hm D q, hm (interior D) q, hm (frontier D) q]
-    exact hsides (e.symm q) hq
-
-end Diffeomorph
-
-end
-
-section
-
-open Set
 
 namespace Homeomorph
 
@@ -1435,31 +1369,20 @@ private theorem image_region_sides
   exact ⟨hd.1.trans hf.2.2.symm, hd.2.1.trans hf.2.1.symm, hd.2.2.trans hf.1.symm⟩
 
 private theorem image_neighborhood_of_eqOn_compl
-    {X : Type*} [TopologicalSpace X] (e : X ≃ₜ X) {K V : Set X}
+    {X : Type*} [TopologicalSpace X] [T2Space X] (e : X ≃ₜ X) {K V : Set X}
     (hV : IsOpen V) (hKV : K ⊆ V) (he : EqOn e id Kᶜ) :
     IsOpen (e '' V) ∧ K ⊆ e '' V ∧
       ∀ (D : Set X) p, p ∉ K →
         (p ∈ e '' D ↔ p ∈ D) ∧
         (p ∈ interior (e '' D) ↔ p ∈ interior D) ∧
         (p ∈ frontier (e '' D) ↔ p ∈ frontier D) := by
-  have hm (A : Set X) (p : X) : p ∈ e '' A ↔ e.symm p ∈ A :=
-    Set.mem_image_equiv
-  refine ⟨e.isOpenMap V hV, ?_, ?_⟩
-  · intro p hp
-    apply (hm V p).mpr
-    apply hKV
-    by_contra hn
-    have hh : e.symm p = p := by
-      simpa only [Homeomorph.apply_symm_apply, id_eq] using (he hn).symm
-    exact hn (hh.symm ▸ hp)
-  · intro D p hp
-    have hh : e.symm p = p := by
-      calc
-        e.symm p = e.symm (e p) := congrArg e.symm (he hp).symm
-        _ = p := e.symm_apply_apply p
-    rw [← e.image_interior D, ← e.image_frontier D, hm D p,
-      hm (interior D) p, hm (frontier D) p, hh]
-    exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
+  have hmain (D : Set X) :=
+    DifferentialGeometry.Topology.Homeomorph.image_eq_sdiff_union_of_eqOn_compl
+      (K := K) (V := V) (D := D) (S := e '' D) e hV hKV he
+      (fun _ _ => Iff.rfl)
+  refine ⟨(hmain univ).1, (hmain univ).2.1, ?_⟩
+  intro D p hp
+  exact (hmain D).2.2.2 p hp
 
 end Homeomorph
 
@@ -1480,24 +1403,20 @@ private theorem image_region_sides_outside_interior
       (p ∈ frontier (e '' D) ↔ p ∈ frontier D) := by
   have hfix : EqOn e id (interior K)ᶜ := by
     simpa only [closure_compl] using he.closure e.continuous continuous_id
-  exact (e.image_neighborhood_of_eqOn_compl isOpen_univ (subset_univ _) hfix).2.2
+  intro D p hp
+  have h := DifferentialGeometry.Topology.Homeomorph.image_eq_sdiff_union_of_eqOn_compl
+    (K := interior K) (V := univ) (D := D) (S := e '' D) e isOpen_univ
+    (subset_univ _) hfix (fun _ _ => Iff.rfl)
+  exact h.2.2.2 p hp
 
 private theorem image_eq_local_replacement
     {X : Type*} [TopologicalSpace X] [T2Space X]
     (e : X ≃ₜ X) {K D S : Set X} (he : EqOn e id Kᶜ)
     (hS : ∀ p ∈ K, p ∈ e '' D ↔ p ∈ S) :
     e '' D = (D \ interior K) ∪ (K ∩ S) := by
-  have hout := e.image_region_sides_outside_interior he
-  ext p
-  constructor
-  · intro hp
-    by_cases hpK : p ∈ K
-    · exact Or.inr ⟨hpK, (hS p hpK).mp hp⟩
-    · have hpI : p ∉ interior K := fun h => hpK (interior_subset h)
-      exact Or.inl ⟨(hout D p hpI).1.mp hp, hpI⟩
-  · rintro (⟨hpD, hpI⟩ | ⟨hpK, hpS⟩)
-    · exact (hout D p hpI).1.mpr hpD
-    · exact (hS p hpK).mpr hpS
+  have h := DifferentialGeometry.Topology.Homeomorph.image_eq_sdiff_union_of_eqOn_compl
+    (K := K) (V := univ) (D := D) (S := S) e isOpen_univ (subset_univ _) he hS
+  exact h.2.2.1
 
 end Homeomorph
 
@@ -1950,7 +1869,7 @@ private theorem PrePolygon.native_image_rounding_with_prescribed_isotopy
     rw [hfront]
     exact ⟨p, hpD₁, rfl⟩
   refine ⟨hD₁.image (Φ 1).continuous, hV₂, hKV₂, hV₂W, hsides₂, houtside D₁, ?_,
-    hliteral, hretained, hpD₂, ⟨Φ 1 p, hpD₂⟩, (Φ 1).regular_frontier_image h89⟩
+    hliteral, hretained, hpD₂, ⟨Φ 1 p, hpD₂⟩, DifferentialGeometry.Topology.Diffeomorph.exists_local_regular_definingFunction_image (Φ 1) h89⟩
   intro q hq
   exact (houtside D₁ q (fun h => hq (Or.inl h))).1.trans (hold q hq)
 
@@ -1982,13 +1901,13 @@ private theorem mesh_erase_triangle_sides_of_not_mem
   have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
     exact propext (heq q hq)
-  refine ⟨heq p hp, hs.mem_interior_iff, ?_⟩
+  refine ⟨heq p hp, Filter.EventuallyEqSet.mem_interior_iff hs, ?_⟩
   rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]
   change (p ∈ M.toPlaneComplex.support ∧ p ∉ interior M.toPlaneComplex.support) ↔
     (p ∈ (M.eraseTriangle T.1).toPlaneComplex.support ∧
       p ∉ interior (M.eraseTriangle T.1).toPlaneComplex.support)
-  rw [heq p hp, hs.mem_interior_iff]
+  rw [heq p hp, Filter.EventuallyEqSet.mem_interior_iff hs]
 
 end Schoenflies
 
@@ -2689,7 +2608,7 @@ theorem PrePolygon.exists_normalized_compatible_finite_vertex_roundings
     rw [← himage, hm, heq]
     exact hout p hp
   · rw [← himage]
-    exact (Ψ 1).regular_frontier_image hregular
+    exact DifferentialGeometry.Topology.Diffeomorph.exists_local_regular_definingFunction_image (Ψ 1) hregular
 
 end Schoenflies
 
@@ -3738,27 +3657,6 @@ section
 open Set Metric
 open scoped ContDiff Manifold Topology
 
-namespace Function.Injective
-
-private theorem image_indexed_replacement_of_eqOn
-    {X ι : Type*} {f : X → X} (hf : Injective f) (D : Set X) (N K A : ι → Set X)
-    (hNK : ∀ i, N i ⊆ K i) (hfix : ∀ i, EqOn f id (K i)) :
-    f '' ((D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ A i) =
-      (f '' D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ A i := by
-  have hN : f '' (⋃ i, N i) = ⋃ i, N i := by
-    apply EqOn.image_eq_self
-    intro p hp
-    obtain ⟨i, hpi⟩ := mem_iUnion.mp hp
-    exact hfix i (hNK i hpi)
-  have hA : f '' (⋃ i, K i ∩ A i) = ⋃ i, K i ∩ A i := by
-    apply EqOn.image_eq_self
-    intro p hp
-    obtain ⟨i, hpi, _⟩ := mem_iUnion.mp hp
-    exact hfix i hpi
-  rw [image_union, image_sdiff hf, hN, hA]
-
-end Function.Injective
-
 namespace Schoenflies
 
 private theorem affine_corner_replacement_image_of_fixed_charts
@@ -3773,7 +3671,7 @@ private theorem affine_corner_replacement_image_of_fixed_charts
     let D₁ := (φ '' D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ {p | 0 ≤ H i p}
     φ '' D₀ = D₁ ∧ φ '' interior D₀ = interior D₁ ∧ φ '' frontier D₀ = frontier D₁ := by
   dsimp only
-  have himage := φ.injective.image_indexed_replacement_of_eqOn D
+  have himage := φ.injective.image_iUnion_replacement_of_eqOn D
     (fun i => e i ⁻¹' ball (0 : Plane) (R i))
     (fun i => e i ⁻¹' closedBall (0 : Plane) (R i))
     (fun i => {p | 0 ≤ σ i * ((e i p) 1 - d i * Real.smoothMax (ε i) ((e i p) 0) 0)})

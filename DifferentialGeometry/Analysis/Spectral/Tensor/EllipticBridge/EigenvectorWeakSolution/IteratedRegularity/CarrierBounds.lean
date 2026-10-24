@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.Bounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+import DifferentialGeometry.Analysis.Integration.MeasureComparison
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -98,55 +100,30 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel
   have hK_meas : MeasurableSet K :=
     chartPouKernel_measurableSet (I := I) (M := M) α
   have hK_in : K ⊆ Ω := chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+  obtain ⟨c, hc_nn, hc_le⟩ :=
+    chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
+      (I := I) (M := M) g α
+  refine ⟨Real.sqrt c, Real.sqrt_nonneg _, ?_⟩
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_meas : MeasurableSet (Ω \ K) := hΩ_open.measurableSet.diff hK_meas
   have hf' : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ K → f y = 0 := by
     rw [Filter.EventuallyEq, ae_restrict_iff' hV_meas] at hf
     rw [ae_restrict_iff' hΩ_open.measurableSet]
-    filter_upwards [hf] with y hy hy_Ω hy_K
-    exact hy ⟨hy_Ω, hy_K⟩
-  obtain ⟨c, hc_nn, hc_le⟩ :=
-    chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
-      (I := I) (M := M) g α
-  refine ⟨Real.sqrt c, Real.sqrt_nonneg _, ?_⟩
-  have h_abs : (chartPulledWeightedMeasure (I := I) g α).restrict Ω ≪
-      (volume : Measure EuclN).restrict Ω := by
-    unfold chartPulledWeightedMeasure
-    exact (withDensity_absolutelyContinuous (volume : Measure EuclN) _).restrict Ω
+    filter_upwards [hf] with y hy hyΩ hyK
+    exact hy ⟨hyΩ, hyK⟩
+  have h_abs := chartPulledWeightedMeasure_restrict_absolutelyContinuous
+    (I := I) (M := M) g α
   have hf_w : ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict Ω),
       y ∉ K → f y = 0 := h_abs.ae_le hf'
-  have h_ind_w : f =ᵐ[(chartPulledWeightedMeasure (I := I) g α).restrict Ω]
-      K.indicator f := by
-    filter_upwards [hf_w] with y hy
-    by_cases hyK : y ∈ K
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK]
-  have h_ind_v : f =ᵐ[(volume : Measure EuclN).restrict Ω] K.indicator f := by
-    filter_upwards [hf'] with y hy
-    by_cases hyK : y ∈ K
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK]
-  rw [eLpNorm_congr_ae h_ind_w, eLpNorm_congr_ae h_ind_v,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
-  rw [Measure.restrict_restrict_of_subset hK_in,
-    Measure.restrict_restrict_of_subset hK_in]
-  have h_mono :
-      eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K)
-        ≤ eLpNorm f 2
-            (ENNReal.ofReal c • ((volume : Measure EuclN).restrict K)) :=
-    eLpNorm_mono_measure f hc_le
-  refine h_mono.trans ?_
-  rw [eLpNorm_smul_measure_of_ne_zero_of_ne_top
-    (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)]
-  have h_toReal : ((1 / 2 : ℝ≥0∞).toReal : ℝ) = (1 : ℝ) / 2 := by
-    rw [show (1 / 2 : ℝ≥0∞) = (1 : ℝ≥0∞) / 2 from rfl]; simp
-  rw [h_toReal]
-  have h_pow_eq : ENNReal.ofReal c ^ ((1 : ℝ) / 2) =
-      ENNReal.ofReal (Real.sqrt c) := by
-    rw [Real.sqrt_eq_rpow, ← ENNReal.ofReal_rpow_of_nonneg hc_nn (by positivity)]
-  rw [h_pow_eq, smul_eq_mul]
+  have hc_le_Ω : ((chartPulledWeightedMeasure (I := I) g α).restrict Ω).restrict K ≤
+      ENNReal.ofReal c • ((volume : Measure EuclN).restrict Ω).restrict K := by
+    simpa only [Measure.restrict_restrict hK_meas,
+      Set.inter_eq_self_of_subset_left hK_in] using hc_le
+  exact MeasureTheory.eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off
+    (μ := (chartPulledWeightedMeasure (I := I) g α).restrict Ω)
+    (ν := (volume : Measure EuclN).restrict Ω) (K := K) hK_meas hc_nn
+    hc_le_Ω (f := f) hf_w
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -170,56 +147,31 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_unifo
   have hK_meas : MeasurableSet K :=
     chartPouKernel_measurableSet (I := I) (M := M) α
   have hK_in : K ⊆ Ω := chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hV_meas : MeasurableSet (Ω \ K) := hΩ_open.measurableSet.diff hK_meas
   obtain ⟨c, hc_nn, hc_le⟩ :=
     chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
       (I := I) (M := M) g α
   refine ⟨Real.sqrt c, Real.sqrt_nonneg _, fun i => ?_⟩
+  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hV_meas : MeasurableSet (Ω \ K) := hΩ_open.measurableSet.diff hK_meas
   have hf' : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ K → f i y = 0 := by
     have hf_i := hf i
     rw [Filter.EventuallyEq, ae_restrict_iff' hV_meas] at hf_i
     rw [ae_restrict_iff' hΩ_open.measurableSet]
-    filter_upwards [hf_i] with y hy hy_Ω hy_K
-    exact hy ⟨hy_Ω, hy_K⟩
-  have h_abs : (chartPulledWeightedMeasure (I := I) g α).restrict Ω ≪
-      (volume : Measure EuclN).restrict Ω := by
-    unfold chartPulledWeightedMeasure
-    exact (withDensity_absolutelyContinuous (volume : Measure EuclN) _).restrict Ω
+    filter_upwards [hf_i] with y hy hyΩ hyK
+    exact hy ⟨hyΩ, hyK⟩
+  have h_abs := chartPulledWeightedMeasure_restrict_absolutelyContinuous
+    (I := I) (M := M) g α
   have hf_w : ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict Ω),
       y ∉ K → f i y = 0 := h_abs.ae_le hf'
-  have h_ind_w : f i =ᵐ[(chartPulledWeightedMeasure (I := I) g α).restrict Ω]
-      K.indicator (f i) := by
-    filter_upwards [hf_w] with y hy
-    by_cases hyK : y ∈ K
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK]
-  have h_ind_v : f i =ᵐ[(volume : Measure EuclN).restrict Ω] K.indicator (f i) := by
-    filter_upwards [hf'] with y hy
-    by_cases hyK : y ∈ K
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK]
-  rw [eLpNorm_congr_ae h_ind_w, eLpNorm_congr_ae h_ind_v,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
-  rw [Measure.restrict_restrict_of_subset hK_in,
-    Measure.restrict_restrict_of_subset hK_in]
-  have h_mono :
-      eLpNorm (f i) 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K)
-        ≤ eLpNorm (f i) 2
-            (ENNReal.ofReal c • ((volume : Measure EuclN).restrict K)) :=
-    eLpNorm_mono_measure (f i) hc_le
-  refine h_mono.trans ?_
-  rw [eLpNorm_smul_measure_of_ne_zero_of_ne_top
-    (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)]
-  have h_toReal : ((1 / 2 : ℝ≥0∞).toReal : ℝ) = (1 : ℝ) / 2 := by
-    rw [show (1 / 2 : ℝ≥0∞) = (1 : ℝ≥0∞) / 2 from rfl]; simp
-  rw [h_toReal]
-  have h_pow_eq : ENNReal.ofReal c ^ ((1 : ℝ) / 2) =
-      ENNReal.ofReal (Real.sqrt c) := by
-    rw [Real.sqrt_eq_rpow, ← ENNReal.ofReal_rpow_of_nonneg hc_nn (by positivity)]
-  rw [h_pow_eq, smul_eq_mul]
+  have hc_le_Ω : ((chartPulledWeightedMeasure (I := I) g α).restrict Ω).restrict K ≤
+      ENNReal.ofReal c • ((volume : Measure EuclN).restrict Ω).restrict K := by
+    simpa only [Measure.restrict_restrict hK_meas,
+      Set.inter_eq_self_of_subset_left hK_in] using hc_le
+  exact MeasureTheory.eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off
+    (μ := (chartPulledWeightedMeasure (I := I) g α).restrict Ω)
+    (ν := (volume : Measure EuclN).restrict Ω) (K := K) hK_meas hc_nn
+    hc_le_Ω (f := f i) hf_w
 
 section MainBound
 

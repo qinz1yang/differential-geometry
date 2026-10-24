@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem inner_velocity_const_of_isGeodesic_BD (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
+theorem inner_velocity_const_of_isGeodesic (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic (I := I) g γ) (s : ℝ) :
     g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) =
       g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) := by
@@ -40,7 +41,7 @@ theorem inner_velocity_const_of_isGeodesic_BD (g : SmoothRiemannianMetric I M) {
   exact is_const_of_deriv_eq_zero hdiff hzero s 0
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-theorem isLocallyConstant_of_mfderiv_eq_zero_BD [IsManifold I 1 M] {f : ℝ → M}
+theorem isLocallyConstant_of_mfderiv_eq_zero [IsManifold I 1 M] {f : ℝ → M}
     (hf : MDifferentiable 𝓘(ℝ, ℝ) I f) (hz : ∀ r, mfderiv 𝓘(ℝ, ℝ) I f r = 0) :
     IsLocallyConstant f := by
   rw [IsLocallyConstant.iff_eventually_eq]
@@ -67,12 +68,12 @@ theorem isLocallyConstant_of_mfderiv_eq_zero_BD [IsManifold I 1 M] {f : ℝ → 
   filter_upwards [hopen.mem_nhds hxmem] with r hr
   exact e.injOn hr.1 hxU hr.2
 
-theorem loop_velocity_ne_zero_BD (g : SmoothRiemannianMetric I M) (loop : freeLoop M)
+theorem loop_velocity_ne_zero (g : SmoothRiemannianMetric I M) (loop : freeLoop M)
     (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift loop)) (hgeo : IsGeodesic (I := I) g (loopLift loop))
     (hemb : Topology.IsEmbedding loop) (s : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) s 1 ≠ 0 := by
   intro h0
-  have hconst := inner_velocity_const_of_isGeodesic_BD g hs hgeo
+  have hconst := inner_velocity_const_of_isGeodesic g hs hgeo
   have hq0 : ∀ x, g.inner (loopLift loop x) (mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) x 1)
       (mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) x 1) = 0 := by
     intro x
@@ -84,7 +85,7 @@ theorem loop_velocity_ne_zero_BD (g : SmoothRiemannianMetric I M) (loop : freeLo
     exact (g.pos _ _ hne).ne' (hq0 x)
   have hzero : ∀ x, mfderiv 𝓘(ℝ, ℝ) I (loopLift loop) x = 0 := fun x =>
     ContinuousLinearMap.ext_ring (hvel x)
-  have hloc := isLocallyConstant_of_mfderiv_eq_zero_BD
+  have hloc := isLocallyConstant_of_mfderiv_eq_zero
     (fun x => (hs x).mdifferentiableAt (by simp)) hzero
   have heq : loopLift loop 0 = loopLift loop (1 / 2) := hloc.apply_eq_of_isPreconnected
     isPreconnected_univ (mem_univ _) (mem_univ _)
@@ -103,8 +104,8 @@ end Generic
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.loop_velocity_ne_zero_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.loop_velocity_ne_zero (M : PrescribedCuspMeridian cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1 ≠ 0 :=
-  DifferentialGeometry.RicciFlow.LongTime.loop_velocity_ne_zero_BD _ M.loop M.smooth M.geodesic M.embedded s
+  DifferentialGeometry.RicciFlow.LongTime.loop_velocity_ne_zero _ M.loop M.smooth M.geodesic M.embedded s
 
 end DifferentialGeometry.RicciFlow.LongTime

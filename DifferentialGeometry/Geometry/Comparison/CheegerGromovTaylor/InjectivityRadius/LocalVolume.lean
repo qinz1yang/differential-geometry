@@ -31,7 +31,7 @@ variable [PseudoEMetricSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem intrinsicFrame_rm04_bound_of_ball
+theorem intrinsicFrame_curvatureNorm_le_of_ball
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (p : M) {ρ K : ℝ}
     (hRm : ∀ y : M, riemannianEDist I p y < ENNReal.ofReal ρ →
@@ -80,7 +80,7 @@ theorem intrInj_ge_cgt_of_ball
         (intrinsicFramedExp (I := I) g hEnorm p z) 4
         (metricRm04At (I := I) g (intrinsicFramedExp (I := I) g hEnorm p z))) ≤ K := by
     intro z hz
-    apply intrinsicFrame_rm04_bound_of_ball (I := I) g hEnorm p hRm
+    apply intrinsicFrame_curvatureNorm_le_of_ball (I := I) g hEnorm p hRm
     linarith
   exact intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) g hEnorm p hK hR hRpi hrad
     (intrinsicFrame_localOn_of_local_curvature (I := I) g hEnorm p hK.le hRρ hRm herror)
@@ -168,7 +168,7 @@ theorem intrInj_ge_vol_of_local_ball
           (metricRm04At (I := I) (M := M) g
             (intrinsicFramedExp (I := I) g hEnorm p z))) ≤ K := by
     intro z hz
-    refine intrinsicFrame_rm04_bound_of_ball (I := I) g hEnorm p (ρ := 3 * R / 4) ?_ ?_
+    refine intrinsicFrame_curvatureNorm_le_of_ball (I := I) g hEnorm p (ρ := 3 * R / 4) ?_ ?_
     · intro y hy
       apply hRmBall
       change edist y p < ENNReal.ofReal (3 * R / 4)

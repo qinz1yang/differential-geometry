@@ -30,7 +30,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem gafCloud_preimage_ratio_two (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x) :
@@ -42,14 +42,14 @@ theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hxe := gafCloud_subset_enlarged L Z hΔ0 st hx
   have hsx := hsel x hxe
   fin_cases st
-  · have huniv := cgpProjMap_univ_GAF L Z
+  · have huniv := cgpProjMap_univ L Z
     have hq' : cgpGlobalMap L Z q = x := by
       rw [← huniv]
       exact hq
     have hs' : cgpGlobalMap L Z (sel x) = x := by
       rw [← huniv]
       exact hsx
-    have hr := (fc04_first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
+    have hr := (first_cloud_scale L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
     have h1 := hr q
     have h2 := hr (sel x)
     rw [hq'] at h1
@@ -59,7 +59,7 @@ theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     rw [← heq]
     constructor <;> linarith
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hxe
-    have hmc := (fc27_edge_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    have hmc := (edge_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
       q (sel x) (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by
@@ -68,7 +68,7 @@ theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         simp)
     exact hmc
   · have hx8 : x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hxe
-    have hmc := (fc27_slim_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    have hmc := (slim_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
       q (sel x) (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx]; exact hx8)
       (by
@@ -77,7 +77,7 @@ theorem gafCloud_preimage_ratio_two_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         simp)
     exact hmc
 
-theorem gafStage_step_value_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem gafStage_step_value (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -94,11 +94,11 @@ theorem gafStage_step_value_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hprior : ‖f p - cgpGlobalMap L Z p‖ ≤ E * ρ p) :
     ‖adjustmentMap (gafStageQ L Z st) Pst ψ (f p) - cgpGlobalMap L Z p‖ ≤
       (E + (5 / 3 * Ξ * sg + (1 + Ξ) * E)) * ρ p :=
-  stage_step_value_point_GAF5 (gafStageQ L Z st) (gafCloud L Z st) sel ρ plane Pst ψ hψI hΞ hsg
+  stage_step_value_point (gafStageQ L Z st) (gafCloud L Z st) sel ρ plane Pst ψ hψI hΞ hsg
     hE0 hE hPst (cgpGlobalMap L Z) f (hρ p) hloc
-    (gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel) hprior
+    (gafCloud_preimage_ratio_two L Z hΔ hΛ hsmall st sel hsel) hprior
 
-theorem gafStage_step_deriv_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem gafStage_step_deriv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
@@ -131,9 +131,9 @@ theorem gafStage_step_deriv_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (adjustmentMap (gafStageQ L Z st) Pst ψ ∘ f) p w -
           mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w‖ ≤
         ((5 / 3 * Ξ * sg + (1 + Ξ) * E) * bc * (Ld + H₀) + Ξ * (Ld + H₀) + ν + 2 * H₀) * Nw w :=
-  stage_step_deriv_point_GAF5 (gafStageQ L Z st) (gafCloud L Z st) sel ρ plane Pst ψ hψI hΞ hsg
+  stage_step_deriv_point (gafStageQ L Z st) (gafCloud L Z st) sel ρ plane Pst ψ hψI hΞ hsg
     hE0 hE hbc hLd hH₀ hν hPst hPd (cgpGlobalMap L Z) f (hρ p) hloc
-    (gafCloud_preimage_ratio_two_GAF5 L Z hΔ hΛ hsmall st sel hsel) hprior hf hψd Nw hN hfirst
+    (gafCloud_preimage_ratio_two L Z hΔ hΛ hsmall st sel hsel) hprior hf hψd Nw hN hfirst
     hnormal hpriorD
 
 end Model

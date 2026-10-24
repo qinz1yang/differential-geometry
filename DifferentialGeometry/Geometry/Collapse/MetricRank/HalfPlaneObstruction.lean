@@ -7,11 +7,11 @@ namespace DifferentialGeometry.MetricGeometry
 
 section Pure
 
-theorem norm_sq_fin_two_SMR (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
+theorem norm_sq_fin_two (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
   simp [Fin.sum_univ_two]
 
-theorem exists_pair_nonneg_mul_SMR (a : Fin 3 → ℝ) : ∃ i j : Fin 3, i ≠ j ∧ 0 ≤ a i * a j := by
+theorem exists_pair_nonneg_mul (a : Fin 3 → ℝ) : ∃ i j : Fin 3, i ≠ j ∧ 0 ≤ a i * a j := by
   rcases le_total 0 (a 0) with h0 | h0 <;> rcases le_total 0 (a 1) with h1 | h1 <;>
     rcases le_total 0 (a 2) with h2 | h2 <;>
     first
@@ -19,12 +19,12 @@ theorem exists_pair_nonneg_mul_SMR (a : Fin 3 → ℝ) : ∃ i j : Fin 3, i ≠ 
       | exact ⟨0, 2, by decide, by nlinarith⟩
       | exact ⟨1, 2, by decide, by nlinarith⟩
 
-theorem not_three_in_upper_halfplane_SMR {R ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : 2 * R ^ 2 ≤ ρ ^ 2)
+theorem not_three_in_upper_halfplane {R ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : 2 * R ^ 2 ≤ ρ ^ 2)
     (z : Fin 3 → EuclideanSpace ℝ (Fin 2)) (hz : ∀ i, 0 ≤ z i 1) (hR : ∀ i, ‖z i‖ ≤ R)
     (hfar : ∀ i j, i ≠ j → ρ < ‖z i - z j‖) : False := by
-  obtain ⟨i, j, hij, hp⟩ := exists_pair_nonneg_mul_SMR (fun k => z k 0)
+  obtain ⟨i, j, hij, hp⟩ := exists_pair_nonneg_mul (fun k => z k 0)
   have hdiff : ‖z i - z j‖ ^ 2 = ‖z i‖ ^ 2 + ‖z j‖ ^ 2 - 2 * (z i 0 * z j 0 + z i 1 * z j 1) := by
-    rw [norm_sq_fin_two_SMR, norm_sq_fin_two_SMR, norm_sq_fin_two_SMR]
+    rw [norm_sq_fin_two, norm_sq_fin_two, norm_sq_fin_two]
     simp only [PiLp.sub_apply]
     ring
   have hi := hR i
@@ -37,16 +37,16 @@ theorem not_three_in_upper_halfplane_SMR {R ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : 2
   simp only at hp
   nlinarith
 
-theorem halfplane_numbers_SMR : 551 * Real.sqrt 2 / 100 < 5 * Real.sqrt 3 - 19 / 25 := by
+theorem halfplane_numbers : 551 * Real.sqrt 2 / 100 < 5 * Real.sqrt 3 - 19 / 25 := by
   have h3 : (1732 / 1000 : ℝ) < Real.sqrt 3 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt 2 < 14143 / 10000 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   linarith
 
-theorem halfplane_numbers_sq_SMR :
+theorem halfplane_numbers_sq :
     2 * (551 / 100 : ℝ) ^ 2 ≤ (5 * Real.sqrt 3 - 19 / 25) ^ 2 := by
-  have h := halfplane_numbers_SMR
+  have h := halfplane_numbers
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have h0 : 0 ≤ 551 * Real.sqrt 2 / 100 := by positivity
   have := pow_le_pow_left₀ h0 h.le 2
@@ -57,14 +57,14 @@ theorem not_three_in_halfplane_551_SMR (z : Fin 3 → EuclideanSpace ℝ (Fin 2)
     (hfar : ∀ i j, i ≠ j → 5 * Real.sqrt 3 - 19 / 25 < ‖z i - z j‖) : False := by
   have h3 : (1732 / 1000 : ℝ) < Real.sqrt 3 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
-  exact not_three_in_upper_halfplane_SMR (R := 551 / 100) (by linarith) halfplane_numbers_sq_SMR
+  exact not_three_in_upper_halfplane (R := 551 / 100) (by linarith) halfplane_numbers_sq
     z hz hR hfar
 
-theorem norm_sq_mk_SMR (a b : ℝ) : ‖(!₂[a, b] : EuclideanSpace ℝ (Fin 2))‖ ^ 2 = a ^ 2 + b ^ 2 := by
-  rw [norm_sq_fin_two_SMR]
+theorem norm_sq_mk (a b : ℝ) : ‖(!₂[a, b] : EuclideanSpace ℝ (Fin 2))‖ ^ 2 = a ^ 2 + b ^ 2 := by
+  rw [norm_sq_fin_two]
   simp
 
-theorem halfdisc_third_point_close_SMR (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ c 1)
+theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ c 1)
     (hcR : ‖c‖ ≤ 551 / 100) :
     ‖c - !₂[-11 / 2, 0]‖ ≤ 5 * Real.sqrt 3 - 19 / 25 ∨
       ‖c - !₂[11 / 2, 0]‖ ≤ 5 * Real.sqrt 3 - 19 / 25 := by
@@ -74,13 +74,13 @@ theorem halfdisc_third_point_close_SMR (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   have hA : ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ = 11 / 2 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [norm_sq_mk_SMR]; norm_num
+    rw [norm_sq_mk]; norm_num
   have hB : ‖(!₂[11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ = 11 / 2 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [norm_sq_mk_SMR]; norm_num
+    rw [norm_sq_mk]; norm_num
   have hAB : ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[11 / 2, 0]‖ = 11 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [norm_sq_fin_two_SMR]
+    rw [norm_sq_fin_two]
     simp
     norm_num
   refine not_three_in_halfplane_551_SMR ![c, !₂[-11 / 2, 0], !₂[11 / 2, 0]] ?_ ?_ ?_

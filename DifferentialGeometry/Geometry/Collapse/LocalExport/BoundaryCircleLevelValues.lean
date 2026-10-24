@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,25 +35,25 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem circle_final_value_close_BAUGD (hc : c 2 < 1 / 1000) (j : S.CircleIdx_BAUGD)
+theorem circle_value_close (hc : c 2 < 1 / 1000) (j : S.CircleIdx)
     {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
-    (hη : ‖S.circleEta_BIF j.1 q‖ < 6) :
-    ‖S.circleKappa_BBP j (C.toChain.stageMap 0 q.val) - S.circleEta_BIF j.1 q‖ < 1 / 800 := by
+    (hη : ‖S.circleEta j.1 q‖ < 6) :
+    ‖S.circleKappa j (C.toChain.stageMap 0 q.val) - S.circleEta j.1 q‖ < 1 / 800 := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, h1Δ, hΔΛ', -⟩ := C.std
   have hr := S.rho_pos j.1
-  have hF : S.circleKappa_BBP j (S.boundaryOriginalMap q.val) = S.circleEta_BIF j.1 q :=
-    (S.circleKappa_boundaryOriginalMap_eventuallyEq_BBP j hq hη).self_of_nhds
+  have hF : S.circleKappa j (S.boundaryOriginalMap q.val) = S.circleEta j.1 q :=
+    (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη).self_of_nhds
   have hf : C.toChain.stageMap 0 q.val = C.toChain.stage (2 : Fin 3).succ q.val :=
-    stageProj_zero_V2_BAUGD S _
-  have hE := C.stage_error_lt_BAUGD 2 q.val
+    stageProj_zero S _
+  have hE := C.stage_error_lt 2 q.val
   have hρq : S.rho q.val ≤ 5 / 4 * S.rho j.1 := by
-    have h := S.rho_sub_le_circle_BAUGD hΛ hΔ hV hβ1 hb j q hq
+    have h := S.rho_sub_le_circle hΛ hΔ hV hβ1 hb j q hq
     have hd : (letI := inducedMetricSpace S.completion.metric; dist q j.1) <
         200 * S.rho j.1 := hq
     have hΛ200 : Λ * 200 ≤ 1 / 4 := by nlinarith
@@ -65,17 +65,17 @@ theorem circle_final_value_close_BAUGD (hc : c 2 < 1 / 1000) (j : S.CircleIdx_BA
     have h2 := (abs_le.mp h).2
     linarith
   rw [hf, ← hF, ← map_sub]
-  have hk := (S.circleKappa_BBP j).le_opNorm (C.toChain.stage (2 : Fin 3).succ q.val -
+  have hk := (S.circleKappa j).le_opNorm (C.toChain.stage (2 : Fin 3).succ q.val -
     S.boundaryOriginalMap q.val)
-  have hkn := S.norm_circleKappa_le_BBP j
+  have hkn := S.norm_circleKappa_le j
   have hc2 : 0 < c 2 := by
     by_contra hneg
     push Not at hneg
     have h0 : c 2 * S.rho q.val ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hneg (S.rho_pos q.val).le
     exact absurd (hE.trans_le h0) (not_lt.mpr (norm_nonneg _))
-  have hstep : ‖S.circleKappa_BBP j (C.toChain.stage (2 : Fin 3).succ q.val -
+  have hstep : ‖S.circleKappa j (C.toChain.stage (2 : Fin 3).succ q.val -
       S.boundaryOriginalMap q.val)‖ < (S.rho j.1)⁻¹ * (c 2 * S.rho q.val) := by
-    calc _ ≤ ‖S.circleKappa_BBP j‖ * ‖C.toChain.stage (2 : Fin 3).succ q.val -
+    calc _ ≤ ‖S.circleKappa j‖ * ‖C.toChain.stage (2 : Fin 3).succ q.val -
           S.boundaryOriginalMap q.val‖ := hk
       _ ≤ (S.rho j.1)⁻¹ * ‖C.toChain.stage (2 : Fin 3).succ q.val -
           S.boundaryOriginalMap q.val‖ := mul_le_mul_of_nonneg_right hkn (norm_nonneg _)

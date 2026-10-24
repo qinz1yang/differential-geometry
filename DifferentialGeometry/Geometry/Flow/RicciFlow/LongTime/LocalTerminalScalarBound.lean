@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,14 +20,14 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocBCD_of_localSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -73,7 +75,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -125,7 +127,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
     (hpinch :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -164,7 +166,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -224,7 +226,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -274,7 +276,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -330,7 +332,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -375,7 +377,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.terminal_scalar_bound_local_P6F3 hεle κ C1 C2 hκ Cder Cgrad hphi A hA
+    RetainedCoreHistory.terminal_scalar_bound_local hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cg)
   refine ⟨2 * Q, by positivity, ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol seedTrace σ y R hsT has L hRdef
@@ -418,7 +420,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
     (Kh k).time_strictMono Fin.castSucc_lt_succ
   have hσT : (σ k : ℝ) ≤ Tn k := Subtype.coe_le_coe.mpr (hsT k)
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
-    (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
+    (Kh k).activeStage_le_castSucc (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (by rw [← hσs] at hcs; exact hcs.le.trans hσT)
@@ -426,7 +428,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
     rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
         (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross, hRdef k,
-      (Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq]
+      (Kh k).scalar_eq_of_heq (i k) (hi k) hq]
   have hq4 : 4 * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
   have hCgq : Cg * R k ≤ max 4 Cg * R k :=
@@ -437,8 +439,8 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
     have h4 : 4 * Rad ≤ L k := (le_max_left _ _).trans hLk
     nlinarith only [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) := by positivity
-  have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
+  have hCN := RetainedCoreHistory.eventually_witness_of_hwin
+    ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
@@ -455,7 +457,7 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
   have hdk' := hdk p' q hq hcross
   have hgk' := hgk p' q hq hcross
   have hkk' := hkk p' q hq hcross
-  exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) T₀ records hcan hRr'
+  exact hmain ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k) T₀ records hcan hRr'
     hord hacc hpk ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
     (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl (by linarith only [hR4, hΛ]) hΛt hρk
     (by rw [hσs] at hT₀; exact hT₀)
@@ -469,13 +471,13 @@ theorem hlocBCD_of_localSupplies_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric
       ht τ hτ1 hτ2 hτ3 hτ4 z' (hball t z' hz') zz hzz b hb0 hbρ hctrl)
     hCN (hnotk p' q hq hcross)
 
-theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlocBCD_of_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hloc' :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -521,7 +523,7 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hseedAll :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (_haT : ∀ k, aSeed k ≤ Tn k),
@@ -535,7 +537,7 @@ theorem hlocBCD_of_seedVol_P6F3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),

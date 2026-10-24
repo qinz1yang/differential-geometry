@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hevent_of_persist_S38 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hevent_of_persist {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -42,16 +43,16 @@ theorem hevent_of_persist_S38 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨T, hT⟩ := hslice (w / 2) (half_pos hw)
   refine ⟨T, fun t ht hTt hev p r hr hcr hvol => ?_⟩
   obtain ⟨Q, G, ε0, hε0, hsm, hQ, hpost, hslices⟩ :=
-    exists_smooth_right_family_S38 F.observation hev
+    exists_smooth_right_family F.observation hev
   subst hQ
   have hpe := eq_of_heq hpost
   rw [hpe] at hcr hvol
   obtain ⟨ε1, hε1, hex⟩ := hpersist _ G t ε0 ht hε0 hsm w hw p r hr hcr hvol
-  obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap_S38 F.observation (te := t)
+  obtain ⟨ε2, hε2, -, hgap⟩ := exists_eventFree_gap F.observation (te := t)
   have hδ : 0 < min (min ε0 ε1) ε2 := lt_min (lt_min hε0 hε1) hε2
   have hnot : t + min (min ε0 ε1) ε2 ∉ F.observation.eventTimes := fun hmem =>
     hgap _ hmem (by linarith) (by linarith [min_le_right (min ε0 ε1) ε2])
-  obtain ⟨s, hs⟩ := regularSlice_exists_of_not_eventTime_S37 F.observation _
+  obtain ⟨s, hs⟩ := regularSlice_exists_of_not_eventTime F.observation _
     (by linarith) hnot
   have hs1 : t < s.time := by rw [hs]; linarith
   have hs2 : s.time ≤ t + ε0 := by
@@ -72,7 +73,7 @@ theorem hevent_of_persist_S38 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact hT s (hTt.trans hs1.le) q ρ hρ hc hv
   exact key _ hst (G s.time) hsm' p' ρ hρ hc hv
 
-theorem bufferedPersistentCores_count_zero_of_persist_S38 {P : OrientedThreeStage.{u}}
+theorem bufferedPersistentCores_count_zero_of_persist {P : OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hslice : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -90,7 +91,7 @@ theorem bufferedPersistentCores_count_zero_of_persist_S38 {P : OrientedThreeStag
             ENNReal.ofReal (w / 2 * ρ ^ 3) ≤
               ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (ha.trans ht)) (G t)) p' ρ) :
     ∃ B : BufferedPersistentCores F K, B.count = 0 :=
-  bufferedPersistentCores_count_zero_of_slice_empty_S37 F K hslice
-    (hevent_of_persist_S38 F hslice hpersist)
+  bufferedPersistentCores_count_zero_of_slice_empty F K hslice
+    (hevent_of_persist F hslice hpersist)
 
 end DifferentialGeometry.RicciFlow.LongTime

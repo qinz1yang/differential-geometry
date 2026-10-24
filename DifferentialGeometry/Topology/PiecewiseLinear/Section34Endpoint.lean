@@ -56,7 +56,7 @@ theorem exists_isPLHomeomorphInto_dist_lt_of_cellDiagram (dim : Λ → ℕ) (fac
 
 end Estimate
 
-def Section34CellDiagram : Prop :=
+def CellDiagram : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
@@ -85,7 +85,7 @@ def Section34CellDiagram : Prop :=
       (∀ l, h '' sourceCell l ∪ targetCell l ⊆ carrier l) ∧
       ∀ l, ∀ x ∈ sourceCell l, ∀ y ∈ carrier l, ∀ z ∈ carrier l, dist y z < η x
 
-theorem moise352Open_of_section34CellDiagram (hdiagram : Section34CellDiagram.{u}) :
+theorem moise352Open_of_section34CellDiagram (hdiagram : CellDiagram.{u}) :
     Moise352Open.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   rcases isEmpty_or_nonempty M₁ with hM | hM

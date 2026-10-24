@@ -21,7 +21,7 @@ section Metric
 
 variable {X : Type*} [MetricSpace X]
 
-theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3
+theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact
     {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (hΔ : 0 < Δ) (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100) :
@@ -51,7 +51,7 @@ theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3
   have hr' := mul_lt_mul_of_pos_left hr hΔ
   nlinarith only [htri, hx, hd, hr', mul_pos hΔ (hρpos i)]
 
-theorem exists_finite_strong_edge_selection_of_compact_BDRY3 {K : Set X} (hK : IsCompact K)
+theorem exists_finite_strong_edge_selection_of_compact {K : Set X} (hK : IsCompact K)
     {E N W : Set X} (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ} (hρ : LipschitzWith Λ ρ)
     (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ) (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100)
     (hN : ∀ p ∈ N, ∃ q ∈ E, dist p q < Δ * ρ q) (hW : ∀ p ∈ W, ∃ q ∈ E, dist p q < ρ q) :
@@ -60,7 +60,7 @@ theorem exists_finite_strong_edge_selection_of_compact_BDRY3 {K : Set X} (hK : I
       ∀ q ∈ E, ∃ i ∈ I, dist q i < Δ * ρ i := by
   have hΔpos : 0 < Δ := by linarith
   obtain ⟨I, hIE, hfin, hdisj, hcov⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3 hK E hEK hρ hρpos hΔpos
+    exists_finite_disjoint_lipschitz_scale_selection_of_compact hK E hEK hρ hρpos hΔpos
       hsmall
   refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
   · have hnear (p : X) (q : X) (hq : q ∈ E) (hpq : dist p q < Δ * ρ q) :
@@ -80,7 +80,7 @@ theorem exists_finite_strong_edge_selection_of_compact_BDRY3 {K : Set X} (hK : I
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-theorem exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3
+theorem exists_finite_scale_cover_with_multiplicity_of_compact
     (μ : Measure X) {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ}
     {Λ : NNReal} {Δ C b : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (hΔ : 0 < Δ) (hC : 0 ≤ C) (hb : 0 ≤ b)
@@ -94,7 +94,7 @@ theorem exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3
       ∀ x : X, ((I ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤ b := by
   classical
   obtain ⟨I, hIE, hfin, hdisj, hcover⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection_of_compact_BDRY3 hK E hEK hρ hρpos hΔ
+    exists_finite_disjoint_lipschitz_scale_selection_of_compact hK E hEK hρ hρpos hΔ
       hselection
   refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
   · intro p hp
@@ -134,7 +134,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [ProperSpace M] [SigmaCompactSpace M]
 
-theorem exists_finite_scale_cover_of_ricci_bound_proper_BDRY3
+theorem exists_finite_scale_cover_of_ricci_bound_proper
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {ρ : M → ℝ} {Λ : NNReal}
     {Δ C q : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -164,7 +164,7 @@ theorem exists_finite_scale_cover_of_ricci_bound_proper_BDRY3
     ext y
     rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := I), edist_lt_ofReal]
     exact dist_comm p y ▸ Iff.rfl
-  apply exists_finite_scale_cover_with_multiplicity_of_compact_BDRY3 μ hK S hSK hρ hρpos hΔ hC
+  apply exists_finite_scale_cover_with_multiplicity_of_compact μ hK S hSK hρ hρpos hΔ hC
     (div_nonneg (hm D (hs.trans_le hsD)).le (hm _ hs).le) hselection hoverlap
   · intro p _
     exact ENNReal.toReal_pos (measure_ball_pos μ p
@@ -185,7 +185,7 @@ theorem exists_finite_scale_cover_of_ricci_bound_proper_BDRY3
     have hid : (Δ / 3) * ρ p = Δ * ρ p / 3 := by ring
     simpa only [hid, D, Measure.real] using hc'
 
-theorem exists_simultaneous_support_cover_proper_BDRY3 (g : SmoothRiemannianMetric I M)
+theorem exists_simultaneous_support_cover_proper (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {r : M → ℝ} {Λ : NNReal}
     (hr : LipschitzWith Λ r) (hrpos : ∀ p, 0 < r p)
@@ -214,7 +214,7 @@ theorem exists_simultaneous_support_cover_proper_BDRY3 (g : SmoothRiemannianMetr
     nlinarith
   have hoverlap : (Λ : ℝ) * 2000000 ≤ 1 / 4 := by linarith
   obtain ⟨J, hJS, hfin, hdisj, hcover, hmulti⟩ :=
-    exists_finite_scale_cover_of_ricci_bound_proper_BDRY3 g hEnorm hK S hSK hr hrpos
+    exists_finite_scale_cover_of_ricci_bound_proper g hEnorm hK S hSK hr hrpos
       (Δ := 1) (C := 2000000) (q := 1 / 2000000)
       zero_lt_one (by norm_num) (by norm_num) hselection hoverlap hRic
   refine ⟨J, hJS, hfin, ?_, ?_, ?_⟩
@@ -222,7 +222,7 @@ theorem exists_simultaneous_support_cover_proper_BDRY3 (g : SmoothRiemannianMetr
   · simpa only [one_mul, mul_one] using hcover
   · convert hmulti using 1; norm_num [hdim]
 
-theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3
+theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a q : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
@@ -270,7 +270,7 @@ theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3
       (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le)] at hcmp'
     simpa only [D, Measure.real] using hcmp'
 
-theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3
+theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ R C a q : ℝ} (hΔ : 0 < Δ)
@@ -285,7 +285,7 @@ theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3
       modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
         modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
   have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  have h := ncard_supports_meeting_ball_le_of_ricci_bound_proper_BDRY3 g hEnorm J c S hρ hρpos
+  have h := ncard_supports_meeting_ball_le_of_ricci_bound_proper g hEnorm J c S hρ hρpos
     (R := R * Δ) (C := C * Δ) (a := a * Δ) (q := q / Δ) (by positivity) (by positivity)
     (by positivity) (div_nonneg hq hΔ.le) hbudget hS hdisj p (by
       intro j hj hmeet
@@ -301,7 +301,7 @@ theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3
     mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
   exact h
 
-theorem ncard_disjoint_family_balls_le_proper_BDRY3 (g : SmoothRiemannianMetric I M)
+theorem ncard_disjoint_family_balls_le_proper (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
     (hΔ : 0 < Δ) (hbudget : (Λ : ℝ) * (2000000 * Δ) ≤ 1 / 4) {Je : Set M} (hfin : Je.Finite)
@@ -319,7 +319,7 @@ theorem ncard_disjoint_family_balls_le_proper_BDRY3 (g : SmoothRiemannianMetric 
     convert hdisj using 2 with j
     simp only [id]
     ring_nf
-  have h := ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper_BDRY3 g hEnorm
+  have h := ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper g hEnorm
     hfin.toFinset id
     (fun j => ball j (2000000 * (Δ * ρ j))) hρ hρpos (Δ := Δ) (R := 1) (C := 2000000)
     (a := 1 / 3) (q := 1 / (4 * (1 + 2 * 2000000 + 1 / 3))) hΔ zero_le_one (by norm_num)
@@ -354,10 +354,10 @@ theorem ncard_disjoint_family_balls_le_proper_BDRY3 (g : SmoothRiemannianMetric 
 
 end Proper
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem exists_support_cover_completion_BDRY3 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+theorem exists_support_cover_completion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hcomp : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
@@ -382,8 +382,8 @@ theorem exists_support_cover_completion_BDRY3 (W : CompactCarrier.{0}) [Connecte
   obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian ĝ
   have instP_BDRY3 : ProperSpace (W.pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
-  have hK := isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num : (0 : ℝ) < 10)
-  exact exists_simultaneous_support_cover_proper_BDRY3 ĝ hEnorm finrank_euclideanSpace_fin hK S
+  have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 10)
+  exact exists_simultaneous_support_cover_proper ĝ hEnorm finrank_euclideanSpace_fin hK S
     (fun x hx => show ENNReal.ofReal 10 ≤ distanceToBoundary W g x from (hS hx).le) hr hrpos
     hsmall hsec
 

@@ -20,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem curvatureOperatorLowerBoundAt_stage_of_pinched_DH (K : RetainedCoreHistory.{u})
+theorem curvatureOperatorLowerBoundAt_stage_of_pinched (K : RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
@@ -53,9 +53,9 @@ theorem curvatureOperatorLowerBoundAt_stage_of_pinched_DH (K : RetainedCoreHisto
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
     exact hev j v ⟨hmem, hvw⟩ x
 
-theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
+theorem hκR_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
-    (hW : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aw κ (Tf n) (Kh n))
+    (hW : ∀ n, KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -103,7 +103,7 @@ theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} 
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center_C11Q4
+  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center
     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc)
     (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
@@ -117,9 +117,9 @@ theorem hκR_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} 
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
+theorem hκRF_K (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ} {Aκ Aw κ : ℝ} (hκ : 0 ≤ κ)
     (hAw : Aκ ≤ Aw) {Tf : ℕ → ℝ}
-    (hW : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aw κ (Tf n) (Kh n))
+    (hW : ∀ n, KappaSeedWindowFwd (nr n) Aw κ (Tf n) (Kh n))
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -167,7 +167,7 @@ theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ}
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center_C11Q4
+  have hx := DifferentialGeometry.RicciFlow.LongTime.edist_lt_of_center
     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc)
     (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
@@ -181,7 +181,7 @@ theorem hκRF_K_DH (Kh : ℕ → ObservedHistory.{u}) {nr : ℕ → ℝ → ℝ}
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem hseed_of_tracedKappa_smallT_DH {Hs : ℕ → ObservedHistory.{u}}
+theorem hseed_of_tracedKappa_smallT {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) {κ : ℝ} (ρnc : ℕ → ℝ)
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop) {T : ℝ} (hT : 0 < T)
@@ -220,7 +220,7 @@ theorem hseed_of_tracedKappa_smallT_DH {Hs : ℕ → ObservedHistory.{u}}
     (BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
     (r₀ / Real.sqrt (R n)) (div_pos hr₀ hsR) hρ' hc
 
-theorem controlled_of_traced_DH (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem controlled_of_traced (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {R K1 T0 r₀ : ℝ} (hR : 0 < R) (hK1 : 0 ≤ K1) (hr₀ : 0 < r₀)
     (hr₁ : r₀ ≤ 1) (hrT : r₀ ≤ T0) (hrK : r₀ * (K1 + 1) ≤ 1)
     (h : H.isTracedRegion t p (2 * 1 / Real.sqrt R) (T0 / R) (K1 * R)) :

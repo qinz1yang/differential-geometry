@@ -118,20 +118,6 @@ theorem exists_descendingSurgery_not_loopClassMeets_preserving_witness
     ev hev (PathConnectedSpace.somePath x a) (PathConnectedSpace.somePath a b) hσ hτ hυ hφ γ hγ
     N hγN
 
-theorem exists_descendingSurgery_of_not_loopClassMeets_or_of_realizations
-    {hD : NormalSingularCellData D BdM B} {X : Type v} [TopologicalSpace X]
-    [PathConnectedSpace X] {x : X} {N : Subgroup (FundamentalGroup X x)} {ρ : X → M}
-    {S₁ S₂ : hD.DescendingSurgery} {δ₁ δ₂ : freeLoop X}
-    (e₁ : loopCircle ≃ₜ frontier S₁.cell.domain)
-    (e₂ : loopCircle ≃ₜ frontier S₂.cell.domain)
-    (h₁ : ∀ θ, ρ (δ₁ θ) = S₁.cell (e₁ θ)) (h₂ : ∀ θ, ρ (δ₂ θ) = S₂.cell (e₂ θ))
-    (hdichotomy : ¬loopClassMeets δ₁ x N ∨ ¬loopClassMeets δ₂ x N) :
-    ∃ (S : hD.DescendingSurgery) (e : loopCircle ≃ₜ frontier S.cell.domain) (δ : freeLoop X),
-      (∀ θ, ρ (δ θ) = S.cell (e θ)) ∧ ¬loopClassMeets δ x N :=
-  exists_descendingSurgery_of_not_loopClassMeets_or_witness
-    (BoundaryWordWitness.ofRealization e₁ h₁) (BoundaryWordWitness.ofRealization e₂ h₂)
-    hdichotomy
-
 theorem exists_descendingSurgery_not_loopClassMeets_reversing_of_realizations
     {U : Set M} {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
     {Gd : SingularTwoCell M} (hGd : NormalSingularCellData Gd BdM B)

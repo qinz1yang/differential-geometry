@@ -76,7 +76,7 @@ theorem exists_mesh_bound (K : Geometry.SimplicialComplex ℝ E) (hK : K.faces.F
 theorem hasMeshLE.barycentricSubdivision_of_face_card_le
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
-    hasMeshLE (barycentricSubdivision K) ((d : ℝ) / (d + 1) * D) := by
+    hasMeshLE (Engulfing.barycentricSubdivision K) ((d : ℝ) / (d + 1) * D) := by
   classical
   rintro s ⟨C, hCne, hC, hCK, rfl⟩
   obtain ⟨V, hVC, hCV⟩ := hC.exists_largest hCne
@@ -90,7 +90,7 @@ theorem hasMeshLE.barycentricSubdivision_of_face_card_le
 
 theorem hasMeshLE.barycentricSubdivision [FiniteDimensional ℝ E]
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D) :
-    hasMeshLE (barycentricSubdivision K)
+    hasMeshLE (Engulfing.barycentricSubdivision K)
       ((Module.finrank ℝ E : ℝ) / (Module.finrank ℝ E + 1) * D) := by
   classical
   rintro s ⟨C, hCne, hC, hCK, rfl⟩
@@ -143,7 +143,7 @@ theorem barycentricSubdivisionIter_face_card_le (K : Geometry.SimplicialComplex 
 theorem hasMeshLE.barycentricSubdivisionIter_of_face_card_le
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (n : ℕ) :
-    hasMeshLE (barycentricSubdivisionIter K n) (((d : ℝ) / (d + 1)) ^ n * D) := by
+    hasMeshLE (Engulfing.barycentricSubdivisionIter K n) (((d : ℝ) / (d + 1)) ^ n * D) := by
   induction n with
   | zero => simpa using hK
   | succ n ih =>
@@ -174,7 +174,7 @@ theorem exists_fine_subdivision_of_face_card_le
 
 theorem hasMeshLE.barycentricSubdivisionIter [FiniteDimensional ℝ E]
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D) (n : ℕ) :
-    hasMeshLE (barycentricSubdivisionIter K n)
+    hasMeshLE (Engulfing.barycentricSubdivisionIter K n)
       (((Module.finrank ℝ E : ℝ) / (Module.finrank ℝ E + 1)) ^ n * D) := by
   induction n with
   | zero => simpa using hK

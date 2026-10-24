@@ -46,7 +46,7 @@ local instance instMetricCT_C14KA2_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-def circleSplitFst_KA2_BAUGP
+def splitFst
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ P.circle.centres) : X → ℝ² :=
@@ -56,18 +56,18 @@ def circleSplitFst_KA2_BAUGP
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   fun x => (sp.toFun x).fst
 
-theorem circleAdapted_physical_KA2_BAUGP
+theorem coord_sub_split_lt_and_lipschitz
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) :
-    (∀ x ∈ ball j (200 * ρ j), ‖cgpCircleCoord_BAUGP P j hj x -
-        circleSplitFst_KA2_BAUGP P j hj x‖ < γ) ∧
+    (∀ x ∈ ball j (200 * ρ j), ‖circleCoord P j hj x -
+        splitFst P j hj x‖ < γ) ∧
       ∀ y ∈ ball j (200 * ρ j), ∀ z ∈ ball j (200 * ρ j),
-        ‖cgpCircleCoord_BAUGP P j hj y - cgpCircleCoord_BAUGP P j hj z‖ ≤
+        ‖circleCoord P j hj y - circleCoord P j hj z‖ ≤
           (1 + γ) / ρ j * dist y z := by
   have hrj := hρ j
   have hn : ∀ y ∈ ball j (200 * ρ j), (ρ j)⁻¹ * dist y j < 200 := fun y hy =>
-    inv_mul_dist_lt_of_mem_ball_LC87 hrj hy
+    inv_mul_dist_lt_of_mem_ball hrj hy
   have he : ∀ y z : X, ((Real.toNNReal (1 + γ) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + γ) / ρ j * dist y z := fun y z => by
     rw [Real.coe_toNNReal _ (by linarith)]
@@ -79,20 +79,20 @@ theorem circleAdapted_physical_KA2_BAUGP
   have h := @LipschitzOnWith.dist_le_mul X ℝ²
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace _ _ _ _ hlip y (hn y hy) z
     (hn z hz)
-  have h' : ‖cgpCircleCoord_BAUGP P j hj y - cgpCircleCoord_BAUGP P j hj z‖
+  have h' : ‖circleCoord P j hj y - circleCoord P j hj z‖
       ≤ ((Real.toNNReal (1 + γ) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) := by
     rw [← dist_eq_norm]
     exact h
   linarith [he y z]
 
-theorem circle_enclosure_physical_KA2_BAUGP
+theorem mem_ball_of_coord_lt
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {q : X} (hq : q ∈ ball j (200 * ρ j))
-    (hη : ‖cgpCircleCoord_BAUGP L j hj q‖ < 100) : q ∈ ball j (102 * ρ j) := by
+    (hη : ‖circleCoord L j hj q‖ < 100) : q ∈ ball j (102 * ρ j) := by
   have hrj := hρ j
   have hc := L.circle.chart_center j hj
-  have hn : (ρ j)⁻¹ * dist q j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hq
+  have hn : (ρ j)⁻¹ * dist q j < 200 := inv_mul_dist_lt_of_mem_ball hrj hq
   have hgoal : (ρ j)⁻¹ * dist q j < 102 → q ∈ ball j (102 * ρ j) := fun h => by
     rw [mem_ball]
     rw [inv_mul_lt_iff₀ hrj] at h
@@ -120,20 +120,20 @@ theorem tcp01_row_BAUGP
     (({j | j ∈ P.circle.centres ∧
           (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard : ℝ) +
         {j | j ∈ P.slim.centres ∧
-          (tsupport (P.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
+          (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edgeB.centres ∧
-          (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
+          (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         (zeroMeetingList_BAUGP P.zero i 10).ncard ≤ fc07ActiveBound) ∧
     (∀ j (hj : j ∈ P.circle.centres), (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
-        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCircleCoord_BAUGP P j hj)
+        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord P j hj)
           (ball i (10 * ρ i))) ∧
-    (∀ j (hj : j ∈ P.slim.centres), (tsupport (P.slim.cutoff_BCNT j) ∩ ball i (10 * ρ i)).Nonempty →
+    (∀ j (hj : j ∈ P.slim.centres), (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
-        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.slim.centre j hj).coord_BCG2 (ball i (10 * ρ i))) ∧
-    (∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball i (10 * ρ i)).Nonempty →
+        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.slim.centre j hj).coord (ball i (10 * ρ i))) ∧
+    (∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
-        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.edgeB.coord_BAUGA j) (ball i (10 * ρ i))) ∧
+        ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.edgeB.coord j) (ball i (10 * ρ i))) ∧
     (∀ k ∈ zeroMeetingList_BAUGP P.zero i 10, ∀ k' ∈ zeroMeetingList_BAUGP P.zero i 10, k = k') ∧
     (∀ k (hk : k ∈ P.zero.centres),
       (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -142,30 +142,30 @@ theorem tcp01_row_BAUGP
         dist k x < 19 / 20 * (P.zero.zero k hk).radius) ∧
       ∃ O : Set X, IsOpen O ∧ ball i (10 * ρ i) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O) ∧
-    (∀ x ∈ ball i (200 * ρ i), ‖cgpCircleCoord_BAUGP P i hi x -
-        circleSplitFst_KA2_BAUGP P i hi x‖ < γ) ∧
+    (∀ x ∈ ball i (200 * ρ i), ‖circleCoord P i hi x -
+        splitFst P i hi x‖ < γ) ∧
     (∀ y ∈ ball i (200 * ρ i), ∀ z ∈ ball i (200 * ρ i),
-      ‖cgpCircleCoord_BAUGP P i hi y - cgpCircleCoord_BAUGP P i hi z‖ ≤
+      ‖circleCoord P i hi y - circleCoord P i hi z‖ ≤
         (1 + γ) / ρ i * dist y z) ∧
-    (∀ q ∈ ball i (200 * ρ i), ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8 →
+    (∀ q ∈ ball i (200 * ρ i), ‖circleCoord P i hi q‖ ≤ 8 →
       q ∈ ball i (102 * ρ i)) := by
-  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := fc07_input_packet_BAUGP P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := active_support_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hri := hρ i
   have hΛ1 : Λ < 1 / 100000000000 := by nlinarith
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
-  obtain ⟨hA1, hA2⟩ := circleAdapted_physical_KA2_BAUGP P hγ hi
+  obtain ⟨hA1, hA2⟩ := coord_sub_split_lt_and_lipschitz P hγ hi
   refine ⟨hcount, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, hZ1, hZ2,
-    hA1, hA2, fun q hq hη => circle_enclosure_physical_KA2_BAUGP P hi hq
+    hA1, hA2, fun q hq hη => mem_ball_of_coord_lt P hi hq
       (by linarith)⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hC j hj hmeet
-    refine ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
-    exact (cgpCircleCoord_contMDiffOn_BAUGP P hj).mono (hsub.trans hsub')
+    refine ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
+    exact (circleCoord_contMDiffOn P hj).mono (hsub.trans hsub')
   · obtain ⟨hcm, -, hd, hsub, hsub', -⟩ := hS j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       hcm.mono (hsub.trans hsub')⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hE j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz_KA2 hΛ P.lipschitz_scale hri hd (by nlinarith),
-      (P.edgeB.contMDiffOn_coord_BAUGA hj).mono (hsub.trans hsub')⟩
+    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
+      (P.edgeB.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
 local instance instMetricNR_C14KA2_BAUGP
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

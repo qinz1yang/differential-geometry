@@ -13,11 +13,11 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem edist_image_curve_S101 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem edist_image_curve (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) {c : ℝ} (hc : 0 < c) (f : H.Carrier → N)
     (A : Set H.Carrier) (hA : IsOpen A) (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f A) {δ σ : ℝ} (hδ : δ ≤ 1)
-    (hσ : 0 ≤ σ) (hck : ∀ p ∈ A, ckErr_S45 H g' c f 0 p < δ)
+    (hσ : 0 ≤ σ) (hck : ∀ p ∈ A, metricPullbackError H g' c f 0 p < δ)
     (γ : ℝ → H.Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 1)) (hγA : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ A)
     (hspd : ∀ s ∈ Ioo (0 : ℝ) 1, H.metric.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ σ ^ 2) :
@@ -35,7 +35,7 @@ theorem edist_image_curve_S101 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
   have hcomp : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (f ∘ γ) s 1 =
       mfderiv (𝓡 3) (𝓡 3) f (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) := by
     rw [mfderiv_comp s hsf hsγ]; rfl
-  have h1 := pullback_inner_le_of_ckErr_S49 H g' c f (γ s) (hck _ (hγA s ⟨hs.1.le, hs.2.le⟩))
+  have h1 := pullback_inner_le_of_ckErr H g' c f (γ s) (hck _ (hγA s ⟨hs.1.le, hs.2.le⟩))
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
   have h2 := hspd s hs
   rw [Function.comp_apply, hcomp, scaleMetric_inner]

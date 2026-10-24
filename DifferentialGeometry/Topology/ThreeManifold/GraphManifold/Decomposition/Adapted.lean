@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-structure ProducerSafeNeighbourhoods (Rw : FC39RowsV2 W E) where
+structure ProducerSafeNeighbourhoods (Rw : Rows W E) where
   shared : Rw.SharedFace → TopologicalSpace.Opens W.Carrier
   shared_safe : SharedSafe Rw shared
   cornerBase : Rw.edge.EdgeEnd → TopologicalSpace.Opens Rw.circle.Base
@@ -29,11 +29,11 @@ structure ProducerSafeNeighbourhoods (Rw : FC39RowsV2 W E) where
   corner_off_shared : ∀ e σ,
     Disjoint (closure (Rw.circle.tube (cornerBase e))) (closure (shared σ : Set W.Carrier))
 
-def ProducerSafeNeighbourhoods.corner {Rw : FC39RowsV2 W E} (safe : ProducerSafeNeighbourhoods Rw)
+def ProducerSafeNeighbourhoods.corner {Rw : Rows W E} (safe : ProducerSafeNeighbourhoods Rw)
     (e : Rw.edge.EdgeEnd) : Set W.Carrier :=
   Rw.circle.tube (safe.cornerBase e)
 
-structure AdaptedEdgeRimData (Pr : FC39Prepared W E)
+structure AdaptedEdgeRimData (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) where
   edges : EdgeLayer W
   circ : CircleRegion W
@@ -50,10 +50,10 @@ structure AdaptedEdgeRimData (Pr : FC39Prepared W E)
     Subtype.val '' (circ.proj ⁻¹' symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase) ⊆
       ⋃ e, safe.corner e
 
-theorem AdaptedEdgeRimData.rim_in_safe {Pr : FC39Prepared W E}
+theorem AdaptedEdgeRimData.rim_in_safe {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆ safe.corner (A.labelled.edgeLink.endOfHandle h b) :=
   subset_closure.trans (A.rim_closure_in_safe h b)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

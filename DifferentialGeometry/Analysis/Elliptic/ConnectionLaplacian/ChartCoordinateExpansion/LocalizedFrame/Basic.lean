@@ -1,6 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+import DifferentialGeometry.Geometry.Connection.ChartFrame.GlobalSmoothFrame
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -252,18 +253,24 @@ theorem chartFrameNormGlobalSmooth_eq_chartFrameNorm_on_pouTsupportNeighborhood
       ∀ b ∈ U, (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b =
         chartFrameNorm (I := I) g α i b := by
   classical
-  refine ⟨globalBumpV₁ (I := I) (M := M) α, ?_, ?_, ?_, ?_⟩
-  · exact globalBumpV₁_isOpen (I := I) (M := M) α
-  · exact pouTsupport_subset_globalBumpV₁ (I := I) (M := M) α
+  obtain ⟨V₁, _V₂, hV₁_open, _hV₂_open, hKV₁, _hclos_V₁_V₂, _hclos_V₂_source,
+    _ψ, _hψ_smooth, _hψ_range, _hψ_one, _hψ_zero, _hX⟩ :=
+    exists_contMDiff_section_eq_chartFrameNorm_on_nhds (I := I) (M := M) g α
+      (pouTsupport_isCompact (I := I) (M := M) α)
+      (pouTsupport_subset_chartAt_source (I := I) (M := M) α)
+  refine ⟨V₁ ∩ globalBumpV₁ (I := I) (M := M) α, hV₁_open.inter
+    (globalBumpV₁_isOpen (I := I) (M := M) α), ?_, ?_, ?_⟩
   · intro b hb
-    have h₁ : b ∈ closure (globalBumpV₁ (I := I) (M := M) α) := subset_closure hb
+    exact ⟨hKV₁ hb, pouTsupport_subset_globalBumpV₁ (I := I) (M := M) α hb⟩
+  · intro b hb
+    have h₁ : b ∈ closure (globalBumpV₁ (I := I) (M := M) α) := subset_closure hb.2
     have h₂ : b ∈ globalBumpV₂ (I := I) (M := M) α :=
       closure_globalBumpV₁_subset_globalBumpV₂ (I := I) (M := M) α h₁
     have h₃ : b ∈ closure (globalBumpV₂ (I := I) (M := M) α) := subset_closure h₂
     exact closure_globalBumpV₂_subset_chartAt_source (I := I) (M := M) α h₃
   · intro b hb
     have hψ : globalBumpψ (I := I) (M := M) α b = 1 :=
-      globalBumpψ_eq_one_on_closure_V₁ (I := I) (M := M) α (subset_closure hb)
+      globalBumpψ_eq_one_on_closure_V₁ (I := I) (M := M) α (subset_closure hb.2)
     rw [chartFrameNormGlobalSmooth_toFun_apply, hψ, one_smul]
 
 omit [I.Boundaryless] in

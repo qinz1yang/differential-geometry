@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.HoroballFlat
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.HoroballTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PeripheralReduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 universe u
 
-theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
+theorem torus_injective {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
     (ψ : CuspHalfSpace → Hm.Carrier) (hψ : ContMDiff halfCollarModel (𝓡 3) ∞ ψ)
     (hψinj : Function.Injective ψ)
     (hiso : ∀ p (v w : TangentSpace halfCollarModel p),
@@ -22,7 +23,7 @@ theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : Hyperbo
         (mfderiv halfCollarModel (𝓡 3) ψ p w) = C.metric.inner p v w)
     (ψ0 : C(Topology.Torus, Hm.Carrier)) (hψ0 : ∀ x, ψ0 x = ψ (x, halfZero)) (y : Topology.Torus) :
     Function.Injective (FundamentalGroup.map ψ0 y) := by
-  obtain ⟨cov, hloc, hcover, hsurj, hcovm⟩ := exists_flat_cover_torus_CPF3 C
+  obtain ⟨cov, hloc, hcover, hsurj, hcovm⟩ := exists_flat_cover_torus C
   have hcovS : ContMDiff 𝓘(ℝ, E2) torusModel ∞ cov := hloc.contMDiff
   rw [injective_iff_map_eq_one]
   intro α hα
@@ -37,15 +38,14 @@ theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : Hyperbo
   have hxx : cov (L 1) = cov x0 := by rw [hLp, ℓ.target]
   let Lp : Path x0 (L 1) := ⟨L, hL0, rfl⟩
   by_cases heq : L 1 = x0
-  ·
-    let Lc : Path x0 x0 := Lp.cast rfl heq.symm
+  · let Lc : Path x0 x0 := Lp.cast rfl heq.symm
     have h1 : Lc.Homotopic (Path.refl x0) := SimplyConnectedSpace.paths_homotopic _ _
     have h2 := h1.map ⟨cov, hcovS.continuous⟩
     have h3 : Lc.map hcovS.continuous = ℓ := Path.ext (funext fun s => hLp s)
     rw [h3] at h2
     exact Quotient.sound h2
   · exfalso
-    refine loop_false_CPF3 C ψ hψ hψinj hiso hcovS hcovm x0 (L 1) Lp hxx heq ?_
+    refine loop_false C ψ hψ hψinj hiso hcovS hcovm x0 (L 1) Lp hxx heq ?_
     intro Γ hΓ
     have this : Γ = (ℓ.map ψ0.continuous).toContinuousMap := by
       refine ContinuousMap.ext fun s => ?_
@@ -60,20 +60,20 @@ theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : Hyperbo
     rw [this, ← e]
     exact h5
 
-theorem peripheral_injective_ambient_CPF3 (H : FiniteVolumeHyperbolicModel.{u})
+theorem peripheral_injective_ambient (H : FiniteVolumeHyperbolicModel.{u})
     (T : HyperbolicTruncation H) (q : Fin T.count) (y : Topology.Torus) :
     Function.Injective (FundamentalGroup.map
       (T.inclusion.comp (T.boundary.boundaryMap q)) y) :=
-  torus_injective_CPF3 (T.cusp q) (T.cuspMap q) (T.cuspEmbedding q).contMDiff
+  torus_injective (T.cusp q) (T.cuspMap q) (T.cuspEmbedding q).contMDiff
     (T.cuspEmbedding q).isEmbedding.injective (T.cuspIsometry q)
     (T.inclusion.comp (T.boundary.boundaryMap q))
     (fun x => (T.cusp_zero q x).symm) y
 
-theorem hperi_CPF3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hperi {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (j : ℕ) :
     ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Topology.Torus),
       Function.Injective (FundamentalGroup.map ((L.truncation j i).boundary.boundaryMap q) y) :=
-  hperi_of_ambient_CPF L j fun i q y => peripheral_injective_ambient_CPF3 _ _ q y
+  hperi_of_ambient L j fun i q y => peripheral_injective_ambient _ _ q y
 
 end DifferentialGeometry.RicciFlow.LongTime

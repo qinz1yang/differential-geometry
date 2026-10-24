@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryNoShortcutDisjC11SP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace MetricCutCapEvent.PresentedStaticCap
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-theorem window_mem_cases_C11SP (S : E.PresentedStaticCap fixed D m η b)
+theorem window_mem_cases (S : E.PresentedStaticCap fixed D m η b)
     (y : standardCapWindow D) :
     (∃ r : neckRetainedCollar S.delta, E.transition.trace.presentation
         (E.transition.trace.capping.coreInclusion (S.retainedPoint r).1) =
@@ -43,7 +44,7 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
-theorem retainedPoint_mem_neck_C11SP (b : (H.event i).RetainedBoundaryIndex)
+theorem retainedPoint_mem_neck (b : (H.event i).RetainedBoundaryIndex)
     (r : neckRetainedCollar (G.static b).delta) :
     ∃ w, ((G.neck b.1.1).chart w).1 = ((G.static b).retainedPoint r).1.1 := by
   have hr : r.1 ∈ neckBuffer (G.static b).delta := by
@@ -52,7 +53,7 @@ theorem retainedPoint_mem_neck_C11SP (b : (H.event i).RetainedBoundaryIndex)
   have h := G.staticNeckChart_eq_neckChart b ⟨r.1, hr⟩
   exact ⟨_, h.symm.trans ((G.static b).retained_point_eq r hr).symm⟩
 
-theorem coreBoundarySphere_mem_neck_C11SP (β : (H.event i).transition.trace.tubes.Boundary)
+theorem coreBoundarySphere_mem_neck (β : (H.event i).transition.trace.tubes.Boundary)
     (ζ : Sphere 2) :
     ∃ w, ((G.neck β.1).chart w).1 =
       ((H.event i).transition.trace.tubes.coreBoundarySphere β ζ).1 := by
@@ -60,7 +61,7 @@ theorem coreBoundarySphere_mem_neck_C11SP (β : (H.event i).transition.trace.tub
     (G.tube_in_buffer β.1 (ζ, TubeSystem.boundaryLevel β.2))
   exact ⟨_, h.symm⟩
 
-theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb : b ≠ b')
+theorem static_window_ne {b b' : (H.event i).RetainedBoundaryIndex} (hbb : b ≠ b')
     (y z : standardCapWindow parameters.modelRadius) :
     (G.static b).window y ≠ (G.static b').window z := by
   intro heq
@@ -76,8 +77,8 @@ theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb :
       ⟨w', Subtype.ext h.symm⟩
   have hP := (H.event i).transition.trace.presentation.injective
   have hC := (H.event i).transition.trace.capping.coreEmbedding.injective
-  rcases (G.static b).window_mem_cases_C11SP y with ⟨r, hr⟩ | ⟨k, hk⟩ <;>
-    rcases (G.static b').window_mem_cases_C11SP z with ⟨r', hr'⟩ | ⟨k', hk'⟩
+  rcases (G.static b).window_mem_cases y with ⟨r, hr⟩ | ⟨k, hk⟩ <;>
+    rcases (G.static b').window_mem_cases z with ⟨r', hr'⟩ | ⟨k', hk'⟩
   · have hAB : (H.event i).transition.trace.presentation
           ((H.event i).transition.trace.capping.coreInclusion ((G.static b).retainedPoint r).1) =
         (H.event i).transition.trace.presentation
@@ -85,8 +86,8 @@ theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb :
             ((G.static b').retainedPoint r').1) := by
       rw [hr, heq, hr']
     have h1 := hC (hP hAB)
-    obtain ⟨w, hw⟩ := G.retainedPoint_mem_neck_C11SP b r
-    obtain ⟨w', hw'⟩ := G.retainedPoint_mem_neck_C11SP b' r'
+    obtain ⟨w, hw⟩ := G.retainedPoint_mem_neck b r
+    obtain ⟨w', hw'⟩ := G.retainedPoint_mem_neck b' r'
     exact hnk w w' (hw.trans ((congrArg Subtype.val h1).trans hw'.symm))
   · have h1 : (H.event i).transition.trace.capping.coreInclusion
         ((G.static b).retainedPoint r).1 = (H.event i).transition.trace.capping.cap b'.1 k' :=
@@ -99,8 +100,8 @@ theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb :
     rw [(H.event i).transition.trace.capping.core_cap_intersection] at hmem
     obtain ⟨ζ, hζ⟩ := hmem
     have h2 := hC hζ
-    obtain ⟨w, hw⟩ := G.retainedPoint_mem_neck_C11SP b r
-    obtain ⟨w', hw'⟩ := G.coreBoundarySphere_mem_neck_C11SP b'.1 ζ
+    obtain ⟨w, hw⟩ := G.retainedPoint_mem_neck b r
+    obtain ⟨w', hw'⟩ := G.coreBoundarySphere_mem_neck b'.1 ζ
     exact hnk w w' (hw.trans ((congrArg Subtype.val h2).symm.trans hw'.symm))
   · have h1 : (H.event i).transition.trace.capping.coreInclusion
         ((G.static b').retainedPoint r').1 = (H.event i).transition.trace.capping.cap b.1 k :=
@@ -113,8 +114,8 @@ theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb :
     rw [(H.event i).transition.trace.capping.core_cap_intersection] at hmem
     obtain ⟨ζ, hζ⟩ := hmem
     have h2 := hC hζ
-    obtain ⟨w, hw⟩ := G.coreBoundarySphere_mem_neck_C11SP b.1 ζ
-    obtain ⟨w', hw'⟩ := G.retainedPoint_mem_neck_C11SP b' r'
+    obtain ⟨w, hw⟩ := G.coreBoundarySphere_mem_neck b.1 ζ
+    obtain ⟨w', hw'⟩ := G.retainedPoint_mem_neck b' r'
     exact hnk w w' (hw.trans ((congrArg Subtype.val h2).trans hw'.symm))
   · have hAB : (H.event i).transition.trace.presentation
           ((H.event i).transition.trace.capping.cap b.1 k) =
@@ -125,16 +126,16 @@ theorem static_window_ne_C11SP {b b' : (H.event i).RetainedBoundaryIndex} (hbb :
     exact Set.disjoint_left.mp ((H.event i).transition.trace.capping.cap_disjoint hb1)
       ⟨k, rfl⟩ ⟨k', h1.symm⟩
 
-theorem hdisj_C11SP : ∀ b b' : (H.event i).RetainedBoundaryIndex, b ≠ b' →
+theorem hdisj : ∀ b b' : (H.event i).RetainedBoundaryIndex, b ≠ b' →
     ∀ y z : standardCapWindow parameters.modelRadius,
       ‖z.val‖ ≤ StandardCap.transitionEnd + 10 → (G.static b).window y ≠ (G.static b').window z :=
-  fun _ _ hbb y z _ => G.static_window_ne_C11SP hbb y z
+  fun _ _ hbb y z _ => G.static_window_ne hbb y z
 
 end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem surgery_no_shortcut_buffer_of_record_C11SP (H : ObservedHistory.{u})
+theorem surgery_no_shortcut_buffer_of_record (H : ObservedHistory.{u})
     (e : Fin H.eventCount) {params : CutoffParameters} (G : GeometricCutoffRecord H e params)
     (hcan : ∀ b, (G.static b).hasCanonicalWindow) (hε : params.modelAccuracy ≤ 1 / 2)
     (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
@@ -158,8 +159,8 @@ theorem surgery_no_shortcut_buffer_of_record_C11SP (H : ObservedHistory.{u})
             (StandardCap.transitionEnd + 11) ^ 2)))
           (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) *
           riemannianEDistOf (H.stageMetric e.succ (H.time e.succ)) pp qp + ENNReal.ofReal δ :=
-  surgery_no_shortcut_buffer_of_disj_C11SP H e G.static G.old_eq_retained hcan hε hD
-    G.hdisj_C11SP hp hq hpb hqb hδ
+  surgery_no_shortcut_buffer_of_disj H e G.static G.old_eq_retained hcan hε hD
+    G.hdisj hp hq hpb hqb hδ
 
 end ObservedHistory
 

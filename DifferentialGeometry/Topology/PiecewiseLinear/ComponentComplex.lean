@@ -175,7 +175,7 @@ theorem pairwise_disjoint_connectedComponentComplex_space (K : Geometry.Simplici
 theorem IsCombinatorialManifold.connectedComponentComplex {n : ℕ}
     {K : Geometry.SimplicialComplex ℝ E} (hK : IsCombinatorialManifold n K)
     (c : ConnectedComponents K.space) :
-    IsCombinatorialManifold n (connectedComponentComplex K c) := by
+    IsCombinatorialManifold n (PiecewiseLinear.connectedComponentComplex K c) := by
   obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
   rw [PiecewiseLinear.connectedComponentComplex_mk]
   exact hK.restrict_connectedComponentIn p
@@ -183,7 +183,7 @@ theorem IsCombinatorialManifold.connectedComponentComplex {n : ℕ}
 theorem IsCombinatorialManifoldWithBoundary.connectedComponentComplex {n : ℕ}
     {K : Geometry.SimplicialComplex ℝ E} (hK : IsCombinatorialManifoldWithBoundary n K)
     (c : ConnectedComponents K.space) :
-    IsCombinatorialManifoldWithBoundary n (connectedComponentComplex K c) := by
+    IsCombinatorialManifoldWithBoundary n (PiecewiseLinear.connectedComponentComplex K c) := by
   obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
   rw [PiecewiseLinear.connectedComponentComplex_mk]
   exact hK.restrict_connectedComponentIn p

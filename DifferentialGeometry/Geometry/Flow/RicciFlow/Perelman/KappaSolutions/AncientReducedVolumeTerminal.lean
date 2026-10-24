@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -53,8 +55,6 @@ theorem zero_mem_lRegularizedDomain_iff_mem_regular
     (0 : ℝ) ∈ lRegularizedDomain S T x Z ↔ T ∈ D.regular :=
   ⟨fun h => mem_regular_of_mem_lRegularizedDomain S T x Z h,
     fun h => zero_mem_lRegularizedDomain S hS T x Z h⟩
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lInjDomain_eq_empty_of_not_mem_regular

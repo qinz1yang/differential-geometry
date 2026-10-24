@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.MetricFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.BufferedControl
 import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

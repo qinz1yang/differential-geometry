@@ -24,25 +24,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Marker_of_dist_lt
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
-    (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) (w : Section34VertexIndex 𝒦 𝒦') :
+    (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) (w : VertexIndex 𝒦 𝒦') :
     h '' simplexBody 𝒦' w.1 ⊆ interior (G w '' Cp w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, hkc, -⟩ := id hprep
@@ -58,7 +58,7 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
       hQsmall, hQsep, -, htorus⟩ :=
     exists_section34CutFrame hU hh 𝒦 h𝒦 η H hH hW hΓW hWU ψ hψc hψpos
   have hHfib : ∀ y ∈ h '' U, ∃ V ∈ 𝓝[h '' U] y,
-      {t | ∃ w : Section34VertexIndex 𝒦 𝒦', car w = t ∧ (H t ∩ V).Nonempty}.Finite := by
+      {t | ∃ w : VertexIndex 𝒦 𝒦', car w = t ∧ (H t ∩ V).Nonempty}.Finite := by
     intro y hy
     obtain ⟨V, hV, hfin⟩ := hHlf y hy
     refine ⟨V, hV, hfin.subset ?_⟩
@@ -67,9 +67,9 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
   have hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite :=
     exists_nhds_finite_of_subset_carriers (h '' U) Q H car hQH
       (fun w => hHsub _ (hcarF w)) hcarfib hHfib
-  have hQsub : ∀ w : Section34VertexIndex 𝒦 𝒦', Q w ⊆ h '' U := fun w =>
+  have hQsub : ∀ w : VertexIndex 𝒦 𝒦', Q w ⊆ h '' U := fun w =>
     (hQH w).trans (hHsub _ (hcarF w))
-  have hQlfU : LocallyFinite fun w : Section34VertexIndex 𝒦 𝒦' =>
+  have hQlfU : LocallyFinite fun w : VertexIndex 𝒦 𝒦' =>
       {y : h '' U | (y : M₂) ∈ Q w} :=
     locallyFinite_subtype_of_subset_carriers (h '' U) Q H car hQH hcarfib hHfib
   obtain ⟨Cp, CpBd, Cc, CcBd, Kcore, ends, Sn, Tn, Aa, Ab₀, Ab₁, Bb, Bb₀, Bb₁, Bc, Bc₀, Bc₁, ε,
@@ -101,7 +101,7 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
     exact Set.sdiff_subset
   have hDvQ : ∀ w, Dv w ⊆ Q w := fun w =>
     (hDvP w).trans ((image_mono (hsubs w).2.1).trans (hGQ₂ w))
-  have hDadj : ∀ w w', w ≠ w' → (Dv w ∩ Dv w').Nonempty → ∃ e : Section34EdgeIndex 𝒦 𝒦',
+  have hDadj : ∀ w w', w ≠ w' → (Dv w ∩ Dv w').Nonempty → ∃ e : EdgeIndex 𝒦 𝒦',
       (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1) := by
     intro w w' hne hmeet
     by_contra hcon
@@ -116,44 +116,44 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
   obtain ⟨G, hG, hGD, hcompat, hmeet, hrim, hcert⟩ :=
     exists_section34EdgeMatching hU hh hframe hN hQsep hQlf htorus hprep hpack₂ Dv DvBd Dd
       DdBd hDvdef hDv hDd hDmeet hDdBd hDadj hDddisj hDvQ hDnbhd
-  have hGQ : ∀ w, G w '' src (Section34Label.vertexBall w) ⊆ Q w := by
+  have hGQ : ∀ w, G w '' src (Label.vertexBall w) ⊆ Q w := by
     intro w
     rw [hGD w]
     exact hDvQ w
   have hmarker : ∀ w, h '' simplexBody 𝒦' w.1 ⊆
-      interior (G w '' src (Section34Label.vertexBall w)) := by
+      interior (G w '' src (Label.vertexBall w)) := by
     intro w
     rw [hGD w]
     exact hDmark w
-  have hGnbhd : (⋃ w, G w '' src (Section34Label.vertexBall w)) ∈
+  have hGnbhd : (⋃ w, G w '' src (Label.vertexBall w)) ∈
       nhdsSet (h '' graphSkeletonSpace 𝒦) := by
-    have hEq : (⋃ w, G w '' src (Section34Label.vertexBall w)) = ⋃ w, Dv w :=
+    have hEq : (⋃ w, G w '' src (Label.vertexBall w)) = ⋃ w, Dv w :=
       iUnion_congr fun w => hGD w
     rw [hEq]
     exact hDnbhd
   obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -, -, -, -, -, -, -, -, -, -, -, -, -,
       hsplit, -, -⟩ := id hframe
   obtain ⟨-, -, htor, -, -⟩ := id htorus
-  have hCclosed : ∀ w, IsClosed (src (Section34Label.vertexBall w)) := fun w =>
+  have hCclosed : ∀ w, IsClosed (src (Label.vertexBall w)) := fun w =>
     (hcell _).isCompact.isClosed
-  have hDclosed : ∀ w, IsClosed (G w '' src (Section34Label.vertexBall w)) := fun w =>
+  have hDclosed : ∀ w, IsClosed (G w '' src (Label.vertexBall w)) := fun w =>
     ((hcell _).isCompact.image_of_continuousOn (hG w).continuousOn).isClosed
-  have hsub : ∀ w, src (Section34Label.vertexBall w) ⊆ U := fun w =>
-    (subset_iUnion src (Section34Label.vertexBall w)).trans hcover.subset
-  have hsrcLF : ∀ x ∈ ⋃ w, src (Section34Label.vertexBall w), ∃ V ∈ 𝓝 x,
-      {w | (src (Section34Label.vertexBall w) ∩ V).Nonempty}.Finite := by
+  have hsub : ∀ w, src (Label.vertexBall w) ⊆ U := fun w =>
+    (subset_iUnion src (Label.vertexBall w)).trans hcover.subset
+  have hsrcLF : ∀ x ∈ ⋃ w, src (Label.vertexBall w), ∃ V ∈ 𝓝 x,
+      {w | (src (Label.vertexBall w) ∩ V).Nonempty}.Finite := by
     intro x hx
     obtain ⟨w₀, hw₀⟩ := mem_iUnion.mp hx
     obtain ⟨V, hV, hfin⟩ := hLF x (hsub w₀ hw₀)
     refine ⟨V, hV, Set.Finite.of_finite_image (f := fun w =>
-      (Section34Label.vertexBall w : Section34CutLabelOf 𝒦 𝒦'))
+      (Label.vertexBall w : CutLabelOf 𝒦 𝒦'))
       (hfin.subset ?_) ?_⟩
     · rintro _ ⟨w, hw, rfl⟩
       exact hw
     · intro a _ b _ hab
       simpa using hab
-  have htgtLF : ∀ y ∈ ⋃ w, G w '' src (Section34Label.vertexBall w), ∃ V ∈ 𝓝 y,
-      {w | (G w '' src (Section34Label.vertexBall w) ∩ V).Nonempty}.Finite := by
+  have htgtLF : ∀ y ∈ ⋃ w, G w '' src (Label.vertexBall w), ∃ V ∈ 𝓝 y,
+      {w | (G w '' src (Label.vertexBall w) ∩ V).Nonempty}.Finite := by
     refine exists_nhds_finite_of_subset_carriers (h '' U) _ H car
       (fun w => (hGQ w).trans (hQH w)) (fun w => hHsub _ (hcarF w)) hcarfib ?_
     intro y hy
@@ -164,22 +164,22 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
   obtain ⟨f₁, hf₁, hf₁G, hf₁im⟩ :=
     exists_isPLHomeomorphInto_dualCellPaste h (fun w => src (.vertexBall w)) G hCclosed
       hDclosed hG hcompat hmeet hsrcLF htgtLF
-  have himg : ∀ w, f₁ '' src (Section34Label.vertexBall w) =
-      G w '' src (Section34Label.vertexBall w) := fun w => (hf₁G w).image_eq
-  have hfun : (fun w => f₁ '' src (Section34Label.vertexBall w)) =
-      fun w => G w '' src (Section34Label.vertexBall w) := funext himg
-  have hf₁Q : ∀ w, f₁ '' src (Section34Label.vertexBall w) ⊆ Q w := by
+  have himg : ∀ w, f₁ '' src (Label.vertexBall w) =
+      G w '' src (Label.vertexBall w) := fun w => (hf₁G w).image_eq
+  have hfun : (fun w => f₁ '' src (Label.vertexBall w)) =
+      fun w => G w '' src (Label.vertexBall w) := funext himg
+  have hf₁Q : ∀ w, f₁ '' src (Label.vertexBall w) ⊆ Q w := by
     intro w
     rw [himg w]
     exact hGQ w
   have hnbhd : f₁ '' section34CutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
     have hrw : f₁ '' section34CutNeighborhood src =
-        ⋃ w, G w '' src (Section34Label.vertexBall w) := hf₁im
+        ⋃ w, G w '' src (Label.vertexBall w) := hf₁im
     rw [hrw]
     exact hGnbhd
-  have hmer : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hmer : ∀ s : SimplexIndex 𝒦 3,
       CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
-        (section34FaceTorus (fun w => G w '' src (Section34Label.vertexBall w)) s) := by
+        (section34FaceTorus (fun w => G w '' src (Label.vertexBall w)) s) := by
     intro s
     obtain ⟨S₁, Te, Φ, -, -, hΦ, hS₁, hTe, h₁T, hT₂, hshell, hspine, hJe⟩ := hcert s
     exact carriesFundamentalGroupOnto_of_nestedSolidTorus
@@ -195,15 +195,15 @@ theorem controlledGraphNeighborhood (h341 : Moise341) :
     exact hmarker w
   · intro e s hne
     obtain ⟨w, w', hww', hunion, hdisk⟩ := hsplit e
-    have hwsub : src (Section34Label.splitDisk e) ⊆
-        src (Section34Label.vertexBall w) := hdisk ▸ inter_subset_left
-    have hw'sub : src (Section34Label.splitDisk e) ⊆
-        src (Section34Label.vertexBall w') := hdisk ▸ inter_subset_right
-    have hw : Section34Incident w.1 s.1 := by
+    have hwsub : src (Label.splitDisk e) ⊆
+        src (Label.vertexBall w) := hdisk ▸ inter_subset_left
+    have hw'sub : src (Label.splitDisk e) ⊆
+        src (Label.vertexBall w') := hdisk ▸ inter_subset_right
+    have hw : Incident w.1 s.1 := by
       refine hQsep w s ?_
       obtain ⟨y, hy₁, hy₂⟩ := hne
       exact ⟨y, hf₁Q w (image_mono hwsub hy₁), hy₂⟩
-    have hw' : Section34Incident w'.1 s.1 := by
+    have hw' : Incident w'.1 s.1 := by
       refine hQsep w' s ?_
       obtain ⟨y, hy₁, hy₂⟩ := hne
       exact ⟨y, hf₁Q w' (image_mono hw'sub hy₁), hy₂⟩

@@ -12,13 +12,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
-theorem Section34CompactCutFrame.splitDiskImage_faceTorus_boundary
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactCutFrame.splitDiskImage_faceTorus_boundary
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : Section34CompactSimplexIndex K 3)
-    (e : Section34CompactEdgeIndex K K') (he : Section34Incident e.1 s.1) :
+      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3)
+    (e : CompactEdgeIndex K K') (he : Incident e.1 s.1) :
     section34CompactSplitDiskImage src f₁ e ⊆
         section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s ∧
       frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩
@@ -27,16 +27,16 @@ theorem Section34CompactCutFrame.splitDiskImage_faceTorus_boundary
         interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
   obtain ⟨w, w', -, hew, hD⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-  have hwe : Section34Incident w.1 s.1 := by
+  have hwe : Incident w.1 s.1 := by
     apply Subset.trans ?_ he
     rw [hew]
     exact subset_union_left
-  have hw'e : Section34Incident w'.1 s.1 := by
+  have hw'e : Incident w'.1 s.1 := by
     apply Subset.trans ?_ he
     rw [hew]
     exact subset_union_right
   let T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  have hVT : ∀ v, Section34Incident v.1 s.1 → section34CompactVertexBallImage src f₁ v ⊆ T :=
+  have hVT : ∀ v, Incident v.1 s.1 → section34CompactVertexBallImage src f₁ v ⊆ T :=
     fun v hv x hx => mem_iUnion₂.mpr ⟨⟨(s, v), hv⟩, rfl, hx⟩
   have hpairT : section34CompactVertexBallImage src f₁ w ∪
       section34CompactVertexBallImage src f₁ w' ⊆ T :=
@@ -63,7 +63,7 @@ theorem Section34CompactCutFrame.splitDiskImage_faceTorus_boundary
     rw [← hqb] at hi
     exact hi.trans (interior_mono hpairT)
   have hfrpair := boundary_subset_frontier_union_of_inter_eq (hV w) (hV w') hcell hD.symm hDw
-  let O := (⋃ (u : Section34CompactVertexIndex K K') (_ : u ≠ w ∧ u ≠ w'),
+  let O := (⋃ (u : CompactVertexIndex K K') (_ : u ≠ w ∧ u ≠ w'),
     section34CompactVertexBallImage src f₁ u)ᶜ
   have hO : IsOpen O :=
     (isClosed_iUnion_of_finite fun u => isClosed_iUnion_of_finite fun _ =>

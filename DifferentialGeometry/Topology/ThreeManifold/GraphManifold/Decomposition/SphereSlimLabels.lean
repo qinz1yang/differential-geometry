@@ -11,12 +11,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance diskChartsLabels_FC39P0c : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsLabels : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 def handleRadiusParam (b : Bool) (t : ℝ) : ℝ :=
@@ -40,9 +40,9 @@ theorem sphereHeight_handleChart (b : Bool) {p : E2 × ℝ} (hp : p ∈ edgeBox)
     sphereHeight (cycleHandleChart b p) =
       (cycleHandleRadius (handleRadiusParam b p.2) ^ 2 - 4) /
         (cycleHandleRadius (handleRadiusParam b p.2) ^ 2 + 4) := by
-  have hpos := cycleHandleRadius_pos_FC39P0 (handleRadiusParam_mem_Ioo b hp.2)
+  have hpos := cycleHandleRadius_pos (handleRadiusParam_mem_Ioo b hp.2)
   have hθ : ‖((Handle.stereoChart northPole).symm p.1 : E3)‖ = 1 := norm_eq_of_mem_sphere _
-  rw [cycleHandleChart_eq_FC39P0, sphereHeight_ambient_false]
+  rw [cycleHandleChart_eq, sphereHeight_ambient_false]
   cases b
   · simp only [handleRadiusParam, Bool.cond_false] at hpos ⊢
     simp only [Bool.false_eq_true, ite_false]
@@ -53,7 +53,8 @@ theorem sphereHeight_handleChart (b : Bool) {p : E2 × ℝ} (hp : p ∈ edgeBox)
 
 theorem stereoHeight_eq_neg_three_fifths_iff {R : ℝ} (hR : 0 < R) :
     (R ^ 2 - 4) / (R ^ 2 + 4) = -3 / 5 ↔ R = 1 := by
-  rw [stereoHeight_eq_iff (sq_nonneg R) (by norm_num)]
+  rw [DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (t := R ^ 2)
+    (by norm_num) (sq_nonneg R) (by norm_num)]
   constructor
   · intro h
     have h2 : R ^ 2 = 1 ^ 2 := by rw [h]; norm_num
@@ -63,7 +64,8 @@ theorem stereoHeight_eq_neg_three_fifths_iff {R : ℝ} (hR : 0 < R) :
 
 theorem stereoHeight_eq_three_fifths_iff {R : ℝ} (hR : 0 < R) :
     (R ^ 2 - 4) / (R ^ 2 + 4) = 3 / 5 ↔ R = 4 := by
-  rw [stereoHeight_eq_iff (sq_nonneg R) (by norm_num)]
+  rw [DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (t := R ^ 2)
+    (by norm_num) (sq_nonneg R) (by norm_num)]
   constructor
   · intro h
     have h2 : R ^ 2 = 4 ^ 2 := by rw [h]; norm_num
@@ -76,7 +78,7 @@ theorem sphereHeight_handle_eq_iff {b c : Bool} (w : ClosedCell 2) {t : Icc (0 :
       t = iccEnd (b != c) := by
   have hp := handle_box w t
   have hs := handleRadiusParam_mem_Icc b t.2
-  have hpos := cycleHandleRadius_pos_FC39P0 (handleRadiusParam_mem_Ioo b hp.2)
+  have hpos := cycleHandleRadius_pos (handleRadiusParam_mem_Ioo b hp.2)
   rw [cycleS3Handle_map, sphereHeight_handleChart b hp]
   change _ = _ ↔ _
   cases c
@@ -126,7 +128,6 @@ theorem sphereEdge_disk_eq (a : Fin 2 × Bool) :
     sphereEdgeBundle.disk (sphereEdgeEndEquiv a).1 =
       range fun w => (cycleS3Handle (finTwoEquiv a.1)).map (w, iccEnd a.2) :=
   (cycleS3Handle_disk (finTwoEquiv a.1) (iccEnd a.2)).symm
-
 
 theorem sphere_horizontal_disk (e : sphereEdgeBundle.EdgeEnd) :
     sphereEdgeBundle.disk e.1 ⊆ sphereSlimPieces.residualSet (sphereHorizontal e) := by
@@ -181,4 +182,4 @@ theorem sphere_edge_faces (F : sphereSlimPieces.ResidualFace) :
     rw [hx1]
     exact sphereEdgeBundle.frontier_cbase_subset e.2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

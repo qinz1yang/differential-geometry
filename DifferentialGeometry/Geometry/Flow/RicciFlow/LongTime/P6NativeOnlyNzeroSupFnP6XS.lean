@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBddFalseC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem native_hnreg_of_hnzero_SupFn_P6XS
+theorem native_hnreg_of_hnzero_SupFn
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hnzero :
@@ -25,14 +27,14 @@ theorem native_hnreg_of_hnzero_SupFn_P6XS
             {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
             (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
             (q : CutoffParameters), F.tower = S.tower →
-            (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-              q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-            TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-            pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+            (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+              q.neckRadius t = (chainDiagonal S).neckRadius t) →
+            TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+            pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
             2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-            CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+            CanonicalLateTimeCore F ε C1 C2 Ctime →
             ε ≤ coneAccuracy →
-            C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+            C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
           ∀ A : ℝ, 0 < A →
           ∀ idx : ℕ → ℕ,
           let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -57,14 +59,14 @@ theorem native_hnreg_of_hnzero_SupFn_P6XS
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -83,7 +85,7 @@ theorem native_hnreg_of_hnzero_SupFn_P6XS
         (∀ i, r i < q.neckRadius (t i)) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False := by
-  obtain ⟨ε₁, hε₁, hg⟩ := guard_regime_false_final_bdd_C11SP P g
+  obtain ⟨ε₁, hε₁, hg⟩ := false_of_neckRadius_le_radius_and_scalarCurvature_blowup P g
   obtain ⟨ε₂, hε₂, hz⟩ := hnzero
   refine ⟨fun Γf => min ε₁ (ε₂ Γf), fun Γf => lt_min hε₁ (hε₂ Γf), ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hSUP hacc hrad hord hPB hcore hε hC1 hC2 A hA idx

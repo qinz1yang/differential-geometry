@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Exponential.IntrinsicBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialReducedLength
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower
 import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -180,7 +181,7 @@ theorem initial_reducedVolume_lower_connected
         Real.sqrt (normSq0S (I := I) g p 4 (metricRm04At (I := I) g p)) ≤ K :=
       fun p ↦ hinit p
     have hInj' : ∀ p : M, ENNReal.ofReal c ≤ intrinsicInjRadius (I := I) g hnorm p := hInj
-    have h := intrinsicBall_volume_ge_of_rm04_inj (I := I)
+    have h := intrinsicBall_volume_lower_bound_of_curvature_and_injRadius (I := I)
       K hK.le c hc g hnorm hRm hInj' q hR hRr₀
     simpa only [smallNormalBall, U, omega, n, g, riemannianEDistOf] using h
   have hset := redVolume_set_lower S T x T L hT hU hL

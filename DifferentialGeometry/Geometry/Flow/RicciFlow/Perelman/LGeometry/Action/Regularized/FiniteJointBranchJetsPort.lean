@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.Hessian.FiniteScalarTracePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointFirstVariationPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointSecondVariationPort
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

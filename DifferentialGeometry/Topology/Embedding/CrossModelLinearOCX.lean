@@ -15,7 +15,7 @@ section ModelAffine
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
   [NormedSpace ℝ E'] {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
 
-def modelAffineDiffeomorph_OCX (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
+def modelAffineDiffeomorph (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
     (Λ : E ≃L[ℝ] E') (s : E') (hΛ : ∀ v, Λ v + s ∈ range I' ↔ v ∈ range I) :
     Diffeomorph I I' H H' ∞ where
   toFun h := I'.symm (Λ (I h) + s)
@@ -44,18 +44,18 @@ variable {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {Λ : 
   {hΛ : ∀ v, Λ v + s ∈ range I' ↔ v ∈ range I}
 
 theorem modelAffineDiffeomorph_OCX_model (h : H) :
-    I' (modelAffineDiffeomorph_OCX I I' Λ s hΛ h) = Λ (I h) + s :=
+    I' (modelAffineDiffeomorph I I' Λ s hΛ h) = Λ (I h) + s :=
   I'.right_inv ((hΛ _).2 (mem_range_self h))
 
 theorem modelAffineDiffeomorph_OCX_symm_model (h' : H') :
-    I ((modelAffineDiffeomorph_OCX I I' Λ s hΛ).symm h') = Λ.symm (I' h' - s) := by
+    I ((modelAffineDiffeomorph I I' Λ s hΛ).symm h') = Λ.symm (I' h' - s) := by
   have h1 : Λ.symm (I' h' - s) ∈ range I := by
     rw [← hΛ, Λ.apply_symm_apply, sub_add_cancel]
     exact mem_range_self h'
   exact I.right_inv h1
 
 theorem modelAffineDiffeomorph_OCX_symm_eq {v : E'} (hv : v ∈ range I') :
-    (modelAffineDiffeomorph_OCX I I' Λ s hΛ).symm (I'.symm v) = I.symm (Λ.symm (v - s)) := by
+    (modelAffineDiffeomorph I I' Λ s hΛ).symm (I'.symm v) = I.symm (Λ.symm (v - s)) := by
   change I.symm (Λ.symm (I' (I'.symm v) - s)) = _
   rw [I'.right_inv hv]
 
@@ -66,7 +66,7 @@ section Charts
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-def chartPartialDiffeomorph_OCX (φ : OpenPartialHomeomorph M H)
+def chartPartialDiffeomorph (φ : OpenPartialHomeomorph M H)
     (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M) : PartialDiffeomorph I I M H ∞ where
   toPartialEquiv := φ.toPartialEquiv
   open_source := φ.open_source
@@ -74,7 +74,7 @@ def chartPartialDiffeomorph_OCX (φ : OpenPartialHomeomorph M H)
   contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas hφ
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas hφ
 
-theorem _root_.PartialDiffeomorph.mem_maximalAtlas_OCX [IsManifold I ∞ M]
+theorem _root_.PartialDiffeomorph.mem_maximalAtlas [IsManifold I ∞ M]
     (ψ : PartialDiffeomorph I I M H ∞) :
     ψ.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas I ∞ M :=
   ψ.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn ψ.contMDiffOn ψ.symm.contMDiffOn
@@ -94,12 +94,12 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [ChartedSpace H' N']
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX [IsManifold J' ∞ N']
+theorem IsImmersionAtOfComplement.diffeomorph_comp_linear [IsManifold J' ∞ N']
     (Λ : E ≃L[ℝ] E') (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N} {x : M}
     (hf : IsImmersionAtOfComplement F IM J ∞ f x) (Φ : Diffeomorph J J' N N' ∞) :
     IsImmersionAtOfComplement F IM J' ∞ (Φ ∘ f) x := by
   classical
-  let κ := modelAffineDiffeomorph_OCX J J' Λ 0 hΛ
+  let κ := modelAffineDiffeomorph J J' Λ 0 hΛ
   let ψ : OpenPartialHomeomorph N' H' :=
     (Φ.symm.toHomeomorph.toOpenPartialHomeomorph.trans hf.codChart).trans
       κ.toHomeomorph.toOpenPartialHomeomorph
@@ -140,13 +140,13 @@ theorem IsImmersionAtOfComplement.diffeomorph_comp_linear_OCX [IsManifold J' ∞
     congr 1
     exact hf.writtenInCharts hy
 
-theorem IsImmersionAtOfComplement.comp_diffeomorph_linear_OCX [IsManifold IP ∞ P]
+theorem IsImmersionAtOfComplement.comp_diffeomorph_linear [IsManifold IP ∞ P]
     (Λ : EP ≃L[ℝ] EM) (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N}
     (D : Diffeomorph IP IM P M ∞) {x : P}
     (hg : IsImmersionAtOfComplement F IM J ∞ g (D x)) :
     IsImmersionAtOfComplement F IP J ∞ (g ∘ D) x := by
   classical
-  let κ := modelAffineDiffeomorph_OCX IP IM Λ 0 hΛ
+  let κ := modelAffineDiffeomorph IP IM Λ 0 hΛ
   let φ : OpenPartialHomeomorph P HP :=
     (D.toHomeomorph.toOpenPartialHomeomorph.trans hg.domChart).trans
       κ.symm.toHomeomorph.toOpenPartialHomeomorph
@@ -203,36 +203,36 @@ theorem IsImmersionAtOfComplement.comp_diffeomorph_linear_OCX [IsManifold IP ∞
 
 variable [IsManifold J' ∞ N'] [IsManifold IP ∞ P]
 
-theorem IsImmersion.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
+theorem IsImmersion.diffeomorph_comp_linear (Λ : E ≃L[ℝ] E')
     (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N} (hf : IsImmersion IM J ∞ f)
     (Φ : Diffeomorph J J' N N' ∞) : IsImmersion IM J' ∞ (Φ ∘ f) := by
   obtain ⟨F, hFg, hFs, hF⟩ := hf
   let _ := hFg
   let _ := hFs
   exact IsImmersionOfComplement.isImmersion
-    (fun x => (hF x).diffeomorph_comp_linear_OCX Λ hΛ Φ)
+    (fun x => (hF x).diffeomorph_comp_linear Λ hΛ Φ)
 
-theorem IsImmersion.comp_diffeomorph_linear_OCX (Λ : EP ≃L[ℝ] EM)
+theorem IsImmersion.comp_diffeomorph_linear (Λ : EP ≃L[ℝ] EM)
     (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N} (hg : IsImmersion IM J ∞ g)
     (D : Diffeomorph IP IM P M ∞) : IsImmersion IP J ∞ (g ∘ D) := by
   obtain ⟨F, hFg, hFs, hF⟩ := hg
   let _ := hFg
   let _ := hFs
   exact IsImmersionOfComplement.isImmersion
-    (fun x => (hF (D x)).comp_diffeomorph_linear_OCX Λ hΛ D)
+    (fun x => (hF (D x)).comp_diffeomorph_linear Λ hΛ D)
 
-theorem IsSmoothEmbedding.diffeomorph_comp_linear_OCX (Λ : E ≃L[ℝ] E')
+theorem IsSmoothEmbedding.diffeomorph_comp_linear (Λ : E ≃L[ℝ] E')
     (hΛ : ∀ v, Λ v + 0 ∈ range J' ↔ v ∈ range J) {f : M → N}
     (hf : IsSmoothEmbedding IM J ∞ f) (Φ : Diffeomorph J J' N N' ∞) :
     IsSmoothEmbedding IM J' ∞ (Φ ∘ f) :=
-  ⟨hf.isImmersion.diffeomorph_comp_linear_OCX Λ hΛ Φ,
+  ⟨hf.isImmersion.diffeomorph_comp_linear Λ hΛ Φ,
     Φ.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
-theorem IsSmoothEmbedding.comp_diffeomorph_linear_OCX (Λ : EP ≃L[ℝ] EM)
+theorem IsSmoothEmbedding.comp_diffeomorph_linear (Λ : EP ≃L[ℝ] EM)
     (hΛ : ∀ v, Λ v + 0 ∈ range IM ↔ v ∈ range IP) {g : M → N}
     (hg : IsSmoothEmbedding IM J ∞ g) (D : Diffeomorph IP IM P M ∞) :
     IsSmoothEmbedding IP J ∞ (g ∘ D) :=
-  ⟨hg.isImmersion.comp_diffeomorph_linear_OCX Λ hΛ D,
+  ⟨hg.isImmersion.comp_diffeomorph_linear Λ hΛ D,
     hg.isEmbedding.comp D.toHomeomorph.isEmbedding⟩
 
 end Linear

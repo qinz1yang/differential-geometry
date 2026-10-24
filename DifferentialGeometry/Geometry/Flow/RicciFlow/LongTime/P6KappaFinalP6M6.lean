@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowCXCW
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ → ℝ} {A κ : ℝ}
+theorem hκRF_of_seedWindow_center (Kh : ℕ → ObservedHistory.{u}) {nr : ℝ → ℝ} {A κ : ℝ}
     (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, ∀ (t : Icc (0 : ℝ) (Kh n).horizon) (p : ((Kh n).stageAt t).Carrier) (r : ℝ),
@@ -75,7 +76,7 @@ theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr :
               ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
               (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b) := by
   obtain ⟨T, -, hK⟩ := hW
-  have hnrs := seedScale_of_seedWindow_CXCW hanti htime hseedWin
+  have hnrs := seedScale_of_seedWindow hanti htime hseedWin
   filter_upwards [hlate.eventually_ge_atTop T, hnrs] with n hn hns
   intro c U a t ρU ha ht hUc hdistV τ haτ hτt hs1 hs2 z hz zz hzz b hb hbr hball
   have hr0 : 0 < r n := (hsmall n).1
@@ -87,7 +88,7 @@ theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr :
     change (τ : ℝ) ≤ (Tn n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := edist_lt_of_center_C11Q4
+  have hx := edist_lt_of_center
     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
     (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc)
     (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
@@ -97,7 +98,7 @@ theorem hκRF_of_seedWindow_center_P6M6 (Kh : ℕ → ObservedHistory.{u}) {nr :
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem hκRF_of_tower_seedWindow_P6M6 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hκRF_of_tower_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -182,7 +183,7 @@ theorem hκRF_of_tower_seedWindow_P6M6 {P : OrientedThreeStage.{u}} {g : P.Metri
                 ((F.tower.history (ind n)).toHistory.activeStage τ) τ)
               (riemannianBallOf ((F.tower.history (ind n)).toHistory.stageMetric
                 ((F.tower.history (ind n)).toHistory.activeStage τ) τ) zz b) :=
-  hκRF_of_seedWindow_center_P6M6 (fun n => (F.tower.history (ind n)).toHistory) hκ
+  hκRF_of_seedWindow_center (fun n => (F.tower.history (ind n)).toHistory) hκ
     (hW.imp fun _ h => ⟨h.1, fun n => h.2 (ind n)⟩) Tn aSeed haT pT seedTrace r ρV hlate htime
     hsmall hvol hclock hρV hanti hseedWin
 

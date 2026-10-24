@@ -11,7 +11,7 @@ open Set Metric
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem prod_punit_dist_FXC1 {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A × PUnit.{1})) :
+theorem prod_punit_dist {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A × PUnit.{1})) :
     dist a b = ‖a.fst - b.fst‖ := by
   have h := WithLp.prod_dist_sq_eq_add_sq a b
   have h0 : dist a.snd b.snd = 0 := dist_eq_zero.mpr (Subsingleton.elim _ _)
@@ -20,7 +20,7 @@ theorem prod_punit_dist_FXC1 {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 
   have h2 : dist a b ^ 2 = ‖a.fst - b.fst‖ ^ 2 := by rw [h]; ring
   exact (sq_eq_sq₀ dist_nonneg (norm_nonneg _)).mp h2
 
-def kleinerLott_of_thin_chart_FXC1 {X : Type*} [m : MetricSpace X] {A : Type*}
+def kleinerLott_of_thin_chart {X : Type*} [m : MetricSpace X] {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] {p : X} {R δ D : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (hδ1 : δ < 1) (ell : X → A) (hp : ell p = 0)
     (hdist : ∀ q ∈ ball p (R * δ⁻¹), ∀ q' ∈ ball p (R * δ⁻¹),
@@ -39,7 +39,7 @@ def kleinerLott_of_thin_chart_FXC1 {X : Type*} [m : MetricSpace X] {A : Type*}
   · simp [hp]
   · intro x hx x' hx'
     have h := hdist x (hball x hx) x' (hball x' hx')
-    rw [prod_punit_dist_FXC1]
+    rw [prod_punit_dist]
     simp only [WithLp.toLp_fst]
     change |‖R⁻¹ • ell x - R⁻¹ • ell x'‖ - R⁻¹ * dist x x'| ≤ δ
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hRi, ← mul_sub, abs_mul,
@@ -52,7 +52,7 @@ def kleinerLott_of_thin_chart_FXC1 {X : Type*} [m : MetricSpace X] {A : Type*}
   · intro y hy
     have hy1 : ‖y.fst‖ < δ⁻¹ - δ := by
       have h : dist y (WithLp.toLp 2 ((0 : A), PUnit.unit)) = ‖y.fst‖ := by
-        rw [prod_punit_dist_FXC1]
+        rw [prod_punit_dist]
         simp
       rw [← h]
       exact hy

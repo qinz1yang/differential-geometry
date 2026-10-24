@@ -23,10 +23,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem edge_height_band_numbers_OWF {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 < ρq)
+theorem edge_height_band_numbers {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 < ρq)
     (hs : |s - ρq| ≤ κ * ρq) (hAerr : |A - AF| < c₃ * ρq) (hAP : AF ≤ P)
     (hAFeq : 3 / 10 * Δ ≤ P / ρq → AF = P) (ht6 : P / ρq < 6 * Δ) (hΔ : 1 ≤ Δ)
     (hκ : 0 ≤ κ) (hϑ : κ * Δ < 1 / 1000000) (hc₃ : c₃ < 1 / 100000) :
@@ -70,7 +70,7 @@ theorem edge_height_band_numbers_OWF {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 <
       mul_le_mul_of_nonneg_left hsl (by norm_num)
     nlinarith
 
-theorem edge_trace_numbers_OWF {Δ θ η g a H T t δ : ℝ} (hΔ : 1 ≤ Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)
+theorem edge_trace_numbers {Δ θ η g a H T t δ : ℝ} (hΔ : 1 ≤ Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ Δ / 10) (hgη : |g - η| ≤ 1 / 400) (ha : |a| < 81 / 20 * Δ)
     (hlow : t ≤ 2 * Δ → T < 2 * Δ + 1 / 1000) (hhigh : 2 * Δ ≤ t → |T - t| < 1 / 1000)
     (hH2 : t ≤ 2 * Δ → H ≤ 2 * Δ) (hHt : 2 * Δ ≤ t → H = t)
@@ -133,61 +133,61 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem edge_height_band_OWF (hc : c 2 < 1 / 100000)
+theorem edge_height_band (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
-    (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
+    (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
-    (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q < 6 * Δ) :
+    (hη : |S.edgeEta j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q < 6 * Δ) :
     (S.edgeHeightRaw q ≤ 2 * Δ → C.toChain.heightRatio q.val < 2 * Δ + 1 / 1000) ∧
       (2 * Δ ≤ S.edgeHeightRaw q →
         |C.toChain.heightRatio q.val - S.edgeHeightRaw q| < 1 / 1000) := by
   obtain ⟨hΛ, hΔ0, -, -, -, -, -, -, -, hΔ1, -, -⟩ := C.std
   have hρq := S.rho_pos q.val
-  have hs := (C.scale_edp01_BAUGD.2 q.val).2.1
+  have hs := (C.scale_edp01.2 q.val).2.1
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
-    mul_nonneg (by linarith [C.scale_edp01_BAUGD.1]) hΛ
-  have hAF := C.stage_error_lt_BAUGD 2 q.val
-  have hAerr : |C.toChain.height q.val - S.heightCoord_BIF (S.boundaryOriginalMap q.val)| <
+    mul_nonneg (by linarith [C.scale_edp01.1]) hΛ
+  have hAF := C.stage_error_lt 2 q.val
+  have hAerr : |C.toChain.height q.val - S.heightCoord (S.boundaryOriginalMap q.val)| <
       c 2 * S.rho q.val := by
-    have h1 := S.abs_heightFun_le_BAUGD (C.toChain.E q.val - S.boundaryOriginalMap q.val)
+    have h1 := S.abs_heightFun_le (C.toChain.E q.val - S.boundaryOriginalMap q.val)
     rw [map_sub] at h1
     exact h1.trans_lt hAF
-  have hAP := S.heightCoord_boundaryOriginalMap_le_BAUGD q
-  have hAFeq : 3 / 10 * Δ ≤ S.edgeSmoothing_BAUGD q / S.rho q.val →
-      S.heightCoord_BIF (S.boundaryOriginalMap q.val) = S.edgeSmoothing_BAUGD q := fun h3 => by
-    have hm := S.edgeBMarker_eq_one_BAUGD hΔ0 j q hd hη h3 (by
-      change S.edgeSmoothing_BAUGD q / S.rho q.val ≤ 8 * Δ
-      rw [← S.edgeHeightRaw_eq_BAUGD]
+  have hAP := S.heightCoord_boundaryOriginalMap_le q
+  have hAFeq : 3 / 10 * Δ ≤ S.edgeSmoothing q / S.rho q.val →
+      S.heightCoord (S.boundaryOriginalMap q.val) = S.edgeSmoothing q := fun h3 => by
+    have hm := S.edgeBMarker_eq_one hΔ0 j q hd hη h3 (by
+      change S.edgeSmoothing q / S.rho q.val ≤ 8 * Δ
+      rw [← S.edgeHeightRaw_eq]
       linarith)
-    rw [S.heightCoord_boundaryOriginalMap_BAUGD, hm, one_mul]
+    rw [S.heightCoord_boundaryOriginalMap, hm, one_mul]
     rfl
-  have ht6 : S.edgeSmoothing_BAUGD q / S.rho q.val < 6 * Δ := by
-    rw [← S.edgeHeightRaw_eq_BAUGD]; exact ht
-  have h := edge_height_band_numbers_OWF hρq hs hAerr hAP hAFeq ht6 hΔ1 hκ hC hc
-  rw [← S.edgeHeightRaw_eq_BAUGD] at h
+  have ht6 : S.edgeSmoothing q / S.rho q.val < 6 * Δ := by
+    rw [← S.edgeHeightRaw_eq]; exact ht
+  have h := edge_height_band_numbers hρq hs hAerr hAP hAFeq ht6 hΔ1 hκ hC hc
+  rw [← S.edgeHeightRaw_eq] at h
   exact h
 
 include C in
-theorem edge_value_close_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
+theorem edge_value_close (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
-    (hη : |S.edgeEta_BIF j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
-    |S.edgeRatio_BAUGD j (C.toChain.E q.val) - S.edgeEta_BIF j.1 q| ≤ 1 / 400 := by
+    (hη : |S.edgeEta j.1 q| < 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
+    |S.edgeRatio j (C.toChain.E q.val) - S.edgeEta j.1 q| ≤ 1 / 400 := by
   obtain ⟨-, hΔ0, -⟩ := C.std
-  have hone := S.edgeCutoff_eq_one_BAUGD hΔ0 j q hd hη ht
-  have hF : S.edgeRatio_BAUGD j (S.boundaryOriginalMap q.val) = S.edgeEta_BIF j.1 q := by
-    rw [S.edgeRatio_boundaryOriginalMap_BAUGD, hone, one_mul, S.edgeEta_eq_coord_BAUGP2 j q]
-  have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inr j)) q.val := by
-    change 0 < S.edgeCutoffW_BAUGP2 j q.val
+  have hone := S.edgeCutoff_eq_one hΔ0 j q hd hη ht
+  have hF : S.edgeRatio j (S.boundaryOriginalMap q.val) = S.edgeEta j.1 q := by
+    rw [S.edgeRatio_boundaryOriginalMap, hone, one_mul, S.edgeEta_eq_coord j q]
+  have hζ : 0 < S.markerCutoffW (Sum.inr (Sum.inr j)) q.val := by
+    change 0 < S.edgeCutoffW j q.val
     rw [hone]
     exact one_pos
   have herr : ‖C.toChain.E q.val - S.boundaryOriginalMap q.val‖ ≤ S.rho j.1 / 400 :=
-    C.final_err_le_BBP (Sum.inr (Sum.inr j)) hζ
-  have h := S.abs_edgeRatio_le_BAUGD j (C.toChain.E q.val - S.boundaryOriginalMap q.val)
+    C.err_le (Sum.inr (Sum.inr j)) hζ
+  have h := S.abs_edgeRatio_le j (C.toChain.E q.val - S.boundaryOriginalMap q.val)
   rw [map_sub, hF] at h
   have hrj := S.rho_pos j.1
   calc _ ≤ ‖C.toChain.E q.val - S.boundaryOriginalMap q.val‖ / S.rho j.1 := h
@@ -195,26 +195,26 @@ theorem edge_value_close_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     _ = 1 / 400 := by field_simp
 
 include C in
-theorem edge_trace_OWF (hc : c 2 < 1 / 100000)
+theorem edge_trace (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
-    (j : S.EdgeIdx_BAUGD) {a θ δ : ℝ} (ha : |a| < 81 / 20 * Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)
-    (hδ0 : 0 ≤ δ) (hδ : δ ≤ Δ / 10) {q : W.pieceInterior ⊤} (hq : q ∈ S.edgeSource_OWF j)
-    (hfib : (1 - θ) * S.edgeEta_BIF j.1 q +
-      θ * (S.edgeRatio_BAUGD j (C.toChain.E q.val) - a) = 0)
-    (hH : (1 - θ) * S.edgeH0_OWF q + θ * (C.toChain.heightRatio q.val - δ) ≤ 4 * Δ) :
-    |S.edgeEta_BIF j.1 q| < 41 / 10 * Δ ∧ S.edgeHeightRaw q < 21 / 5 * Δ ∧
-      ((1 - θ) * S.edgeH0_OWF q + θ * (C.toChain.heightRatio q.val - δ) = 4 * Δ →
+    (j : S.EdgeIdx) {a θ δ : ℝ} (ha : |a| < 81 / 20 * Δ) (hθ : θ ∈ Icc (0 : ℝ) 1)
+    (hδ0 : 0 ≤ δ) (hδ : δ ≤ Δ / 10) {q : W.pieceInterior ⊤} (hq : q ∈ S.edgeSource j)
+    (hfib : (1 - θ) * S.edgeEta j.1 q +
+      θ * (S.edgeRatio j (C.toChain.E q.val) - a) = 0)
+    (hH : (1 - θ) * S.edgeH0 q + θ * (C.toChain.heightRatio q.val - δ) ≤ 4 * Δ) :
+    |S.edgeEta j.1 q| < 41 / 10 * Δ ∧ S.edgeHeightRaw q < 21 / 5 * Δ ∧
+      ((1 - θ) * S.edgeH0 q + θ * (C.toChain.heightRatio q.val - δ) = 4 * Δ →
         19 / 5 * Δ < S.edgeHeightRaw q ∧ S.edgeHeightRaw q < 21 / 5 * Δ) := by
   obtain ⟨-, hΔ0, -, -, -, -, -, -, -, hΔ1, -, -⟩ := C.std
   obtain ⟨hd, hη5, ht5⟩ := hq
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith
-  obtain ⟨hlow, hhigh⟩ := C.edge_height_band_OWF hc hC j hd hη8 (by linarith)
-  have hgη := C.edge_value_close_OWF j hd hη8 (by linarith)
-  have hH2 : S.edgeHeightRaw q ≤ 2 * Δ → S.edgeH0_OWF q ≤ 2 * Δ := fun h2 =>
-    edgeRowHeight_le_two_EDP3 (F := S.edgeSmoothing_BAUGD) (ρ := fun x => S.rho x.val) hΔ0 h2
-  have hHt : 2 * Δ ≤ S.edgeHeightRaw q → S.edgeH0_OWF q = S.edgeHeightRaw q := fun h2 =>
-    edgeRowHeight_eq_self_EDP3 (F := S.edgeSmoothing_BAUGD) (ρ := fun x => S.rho x.val) hΔ0 h2
-  exact edge_trace_numbers_OWF hΔ1 hθ hδ0 hδ hgη ha hlow hhigh hH2 hHt hfib hH
+  have hη8 : |S.edgeEta j.1 q| < 8 * Δ := by linarith
+  obtain ⟨hlow, hhigh⟩ := C.edge_height_band hc hC j hd hη8 (by linarith)
+  have hgη := C.edge_value_close j hd hη8 (by linarith)
+  have hH2 : S.edgeHeightRaw q ≤ 2 * Δ → S.edgeH0 q ≤ 2 * Δ := fun h2 =>
+    edgeRowHeight_le_two (F := S.edgeSmoothing) (ρ := fun x => S.rho x.val) hΔ0 h2
+  have hHt : 2 * Δ ≤ S.edgeHeightRaw q → S.edgeH0 q = S.edgeHeightRaw q := fun h2 =>
+    edgeRowHeight_eq_self (F := S.edgeSmoothing) (ρ := fun x => S.rho x.val) hΔ0 h2
+  exact edge_trace_numbers hΔ1 hθ hδ0 hδ hgη ha hlow hhigh hH2 hHt hfib hH
 
 end BoundaryGaf02ChainE
 

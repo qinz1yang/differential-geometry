@@ -6,24 +6,11 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 noncomputable section
 
 namespace Real.smoothTransition
-
-theorem integral_zero_one : (∫ x in (0 : ℝ)..1, smoothTransition x) = 1 / 2 := by
-  have hcont : IntervalIntegrable smoothTransition MeasureTheory.volume 0 1 :=
-    smoothTransition.continuous.intervalIntegrable 0 1
-  have hchange :
-      (∫ x in (0 : ℝ)..1, smoothTransition (1 - x)) =
-        ∫ x in (0 : ℝ)..1, smoothTransition x := by
-    simpa only [sub_self, sub_zero] using
-      (intervalIntegral.integral_comp_sub_left
-        (f := smoothTransition) (a := (0 : ℝ)) (b := 1) 1)
-  simp_rw [one_sub] at hchange
-  rw [intervalIntegral.integral_sub intervalIntegrable_const hcont] at hchange
-  norm_num at hchange ⊢
-  linarith
 
 theorem integral_comp_sub_div (a b : ℝ) :
     (∫ x in a..b, smoothTransition ((x - a) / (b - a))) = (b - a) / 2 := by
@@ -34,7 +21,7 @@ theorem integral_comp_sub_div (a b : ℝ) :
     rw [intervalIntegral.integral_comp_sub_right
       (fun x : ℝ => smoothTransition (x / (b - a))) a]
     rw [intervalIntegral.integral_comp_div smoothTransition hba]
-    simp only [sub_self, zero_div, div_self hba, integral_zero_one, smul_eq_mul]
+    simp only [sub_self, zero_div, div_self hba, DifferentialGeometry.Analysis.integral_smoothTransition, smul_eq_mul]
     ring
 
 open Set Filter
@@ -118,5 +105,75 @@ theorem deriv_one_sub_mul_sub_eq_neg_one {a b c t : ℝ} (hab : a < b) (ht : t <
     exact one_sub_mul_sub_eq_sub hab hx.le
   rw [hlocal.deriv_eq]
   exact ((hasDerivAt_id t).const_sub c).deriv
+
+theorem affineProfile {a b c : ℝ} (hab : a < b) (hbc : b ≤ c) :
+    ContDiff ℝ ∞ (fun r =>
+        (1 - Real.smoothTransition ((r - a) / (b - a))) +
+          Real.smoothTransition ((r - a) / (b - a)) * (c - r)) ∧
+      (∀ r ≤ a, (1 - Real.smoothTransition ((r - a) / (b - a))) +
+          Real.smoothTransition ((r - a) / (b - a)) * (c - r) = 1) ∧
+      (∀ r, b ≤ r → (1 - Real.smoothTransition ((r - a) / (b - a))) +
+          Real.smoothTransition ((r - a) / (b - a)) * (c - r) = c - r) ∧
+      (∀ r, r < c → 0 < (1 - Real.smoothTransition ((r - a) / (b - a))) +
+          Real.smoothTransition ((r - a) / (b - a)) * (c - r)) ∧
+      (∀ r, (1 - Real.smoothTransition ((r - a) / (b - a))) +
+          Real.smoothTransition ((r - a) / (b - a)) * (c - r) = 0 ↔ r = c) := by
+  let χ : ℝ → ℝ := fun r => Real.smoothTransition ((r - a) / (b - a))
+  let P : ℝ → ℝ := fun r => (1 - χ r) + χ r * (c - r)
+  have hχ : ContDiff ℝ ∞ χ :=
+    Real.smoothTransition.contDiff.comp
+      ((contDiff_id.sub contDiff_const).div_const (b - a))
+  have hP : ContDiff ℝ ∞ P :=
+    (contDiff_const.sub hχ).add (hχ.mul (contDiff_const.sub contDiff_id))
+  have hsle {r : ℝ} (hr : r ≤ a) : (r - a) / (b - a) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hr) (sub_nonneg.mpr hab.le)
+  have hsge {r : ℝ} (hr : b ≤ r) : 1 ≤ (r - a) / (b - a) := by
+    rw [le_div_iff₀ (sub_pos.mpr hab)]
+    linarith
+  have hsmall : ∀ r ≤ a, P r = 1 := by
+    intro r hr
+    dsimp [P, χ]
+    rw [Real.smoothTransition.zero_of_nonpos (hsle hr)]
+    ring
+  have hlarge : ∀ r, b ≤ r → P r = c - r := by
+    intro r hr
+    dsimp [P, χ]
+    rw [Real.smoothTransition.one_of_one_le (hsge hr)]
+    ring
+  have hpos : ∀ r, r < c → 0 < P r := by
+    intro r hrc
+    have hχ0 : 0 ≤ χ r := Real.smoothTransition.nonneg _
+    have hχ1 : χ r ≤ 1 := Real.smoothTransition.le_one _
+    have hcr : 0 ≤ c - r := sub_nonneg.mpr hrc.le
+    by_cases hχeq : χ r = 1
+    · dsimp [P]
+      rw [hχeq]
+      linarith
+    · have hlt : χ r < 1 := lt_of_le_of_ne hχ1 hχeq
+      have hnonneg : 0 ≤ χ r * (c - r) := mul_nonneg hχ0 hcr
+      dsimp [P]
+      nlinarith
+  have hzero : ∀ r, P r = 0 ↔ r = c := by
+    intro r
+    constructor
+    · intro h
+      rcases lt_or_ge r c with hlt | hge
+      · exact False.elim ((hpos r hlt).ne' h)
+      · have := hlarge r (hbc.trans hge)
+        rw [this] at h
+        linarith
+    · intro h
+      rw [h]
+      simpa using hlarge c hbc
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simpa [P, χ] using hP
+  · intro r hr
+    simpa [P, χ] using hsmall r hr
+  · intro r hr
+    simpa [P, χ] using hlarge r hr
+  · intro r hr
+    simpa [P, χ] using hpos r hr
+  · intro r
+    simpa [P, χ] using hzero r
 
 end Real.smoothTransition

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardDiscardedModels
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
 import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 
@@ -120,7 +121,7 @@ theorem infinite [CompactSpace Z] (pr : CylinderQuotientPresentation G Z) :
     intro n m hnm
     apply Set.image_mono
     apply Set.prod_mono le_rfl
-    exact Metric.ball_subset_ball (by exact_mod_cast hnm)
+    exact _root_.Metric.ball_subset_ball (by exact_mod_cast hnm)
   obtain ⟨N, hN⟩ := isCompact_univ.elim_directed_cover U hopen hcover hdir
   let a : SpatialNeckCylinder := (basePoint, (N : ℝ) + M + 1)
   obtain ⟨b, ⟨-, hb⟩, hba⟩ := hN (Set.mem_univ (pr.proj a))
@@ -203,15 +204,5 @@ theorem sphericalProductStandardConnectedSum_of_universalCover
   · obtain ⟨f⟩ := hD P.Carrier c₁ c₂ hne pr
     exact isStandardConnectedSum_of_diffeomorph f
       isStandardConnectedSum_connectedSum_projectiveThreeSpaceLift
-
-theorem geometrizes_of_sphericalProductStructure_of_universalCover
-    (hU : SphericalProductUniversalCover.{u})
-    (hC : CyclicCylinderQuotientIsSphereTwoTimesCircle.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
-    (sphericalProductStandardConnectedSum_of_universalCover hU hC hD) P g hg
 
 end DifferentialGeometry.Geometry.SphericalProduct

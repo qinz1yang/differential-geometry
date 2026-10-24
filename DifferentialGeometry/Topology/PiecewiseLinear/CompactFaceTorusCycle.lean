@@ -16,7 +16,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open Classical in
 theorem section34CompactFaceTorus_compactDual_eq
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (f : E3 → E3) (s : Section34CompactSimplexIndex K 3) :
+    (f : E3 → E3) (s : CompactSimplexIndex K 3) :
     section34CompactFaceTorus
       (section34CompactVertexBallImage (compactDualCutCell M K hKM) f) s =
         f '' (⋃ v ∈ (s.1 : Set E3),
@@ -30,16 +30,16 @@ theorem section34CompactFaceTorus_compactDual_eq
     have hvw : w.1.centroid ℝ id ∈ w.1 := by
       rw [← singleton_centroid_eq_compactVertexIndex w]
       simp only [Finset.centroid_singleton, id_eq, Finset.mem_singleton]
-    have hws : Section34Incident w.1 s.1 := ha ▸ a.2
+    have hws : Incident w.1 s.1 := ha ▸ a.2
     have hvs := mem_of_mem_convexHull_of_singleton_mem K hvK s.2.1 (hws hvw)
     exact image_mono (subset_iUnion₂_of_subset (w.1.centroid ℝ id) hvs subset_rfl) hy
   · rintro y ⟨x, hx, rfl⟩
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx
     have hvK : {v} ∈ K.faces := K.down_closed s.2.1
       (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
-    let w : Section34CompactVertexIndex K K := ⟨{v}, hvK, by simp,
+    let w : CompactVertexIndex K K := ⟨{v}, hvK, by simp,
       convexHull_subset_section34CompactGraphSkeleton hvK (by simp)⟩
-    let a : Section34CompactArcIndex K K := ⟨(s, w), by
+    let a : CompactArcIndex K K := ⟨(s, w), by
       change (({v} : Finset E3) : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
       rw [Finset.coe_singleton, singleton_subset_iff]
       exact subset_convexHull ℝ _ hv⟩
@@ -51,7 +51,7 @@ open Classical in
 theorem isCombinatorialSolidTorus_image_iUnion_graphDualCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (s : Section34CompactSimplexIndex K 3) {f : E3 → E3}
+    (s : CompactSimplexIndex K 3) {f : E3 → E3}
     (hf : IsPLHomeomorphOn f (compactDualNeighborhood M K)
       (f '' compactDualNeighborhood M K)) :
     IsCombinatorialSolidTorus (f '' (⋃ v ∈ (s.1 : Set E3),
@@ -124,7 +124,7 @@ theorem isCombinatorialSolidTorus_compactFaceTorus_of_cycle
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     {f : E3 → E3} (hf : IsPLHomeomorphOn f (compactDualNeighborhood M K)
-      (f '' compactDualNeighborhood M K)) (s : Section34CompactSimplexIndex K 3) :
+      (f '' compactDualNeighborhood M K)) (s : CompactSimplexIndex K 3) :
     IsCombinatorialSolidTorus (section34CompactFaceTorus
       (section34CompactVertexBallImage (compactDualCutCell M K hKM) f) s) := by
   rw [section34CompactFaceTorus_compactDual_eq M K hKM f s]

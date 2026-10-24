@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realizatio
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Tensor.RSTensor.OutputLowering
+import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RicciIdentity

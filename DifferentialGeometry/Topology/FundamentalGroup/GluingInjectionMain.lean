@@ -18,7 +18,7 @@ section Step
 variable {W : CompactCarrier.{u}} {G : TorusPresentation W} {j : Fin G.pairing.count}
   {K : Finset (Fin G.pairing.count)}
 
-theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈ G.cutOpen K) :
+theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈ G.cutOpen K) :
     Function.Injective (FundamentalGroup.map
       (inclusionMap ((pathComponentIn_subset : pathComponentIn (G.cutOpen K) x ⊆ G.cutOpen K).trans
         (G.cutOpen_subset_insert j K)))
@@ -62,8 +62,8 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
     (hK j).2.of_subset hBO fun t => hposB (G.levelPos_mem_posHalf j t)
   have hcolNeg := G.injInto_seamCollar_levelNeg j
   have hcolPos := G.injInto_seamCollar_levelPos j
-  have hmerged : (∀ E : Set W.Carrier, E = A → ∀ h : E ⊆ O', IncInj_CPC h) ∧
-      (∀ E : Set W.Carrier, E = B → ∀ h : E ⊆ O', IncInj_CPC h) := by
+  have hmerged : (∀ E : Set W.Carrier, E = A → ∀ h : E ⊆ O', inclusionInjective h) ∧
+      (∀ E : Set W.Carrier, E = B → ∀ h : E ⊆ O', inclusionInjective h) := by
     by_cases hAB : G.levelPos j t₀ ∈ A
     · have hBA : B = A := pathComponentIn_congr hAB
       have hposA : G.posHalf j ⊆ A := hBA ▸ hposB
@@ -80,7 +80,7 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
         ⟨hnegA (G.levelNeg_mem_negHalf j t), hnegC (G.levelNeg_mem_negHalf j t)⟩
       have hf₁ : ∀ t, G.levelPos j t ∈ A ∩ C := fun t =>
         ⟨hposA (G.levelPos_mem_posHalf j t), hposC (G.levelPos_mem_posHalf j t)⟩
-      have hX := IncInj.union_of_hnn_CPC hAo hCo hApc (G.isPathConnected_seamCollar j) hN
+      have hX := IncInj.union_of_hnn hAo hCo hApc (G.isPathConnected_seamCollar j) hN
         (G.isOpen_negHalf j) (G.isOpen_posHalf j) (G.disjoint_negHalf_posHalf j)
         (G.isPathConnected_negHalf j) (G.isPathConnected_posHalf j) (G.levelNeg j)
         (G.levelPos j) hf₀ hf₁ t₀ (G.levelNeg_mem_negHalf j t₀) (G.levelPos_mem_posHalf j t₀)
@@ -104,8 +104,8 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
           · rcases hCOsub y hc ho with h | h
             · exact hna (hnegA h)
             · exact hna (hposA h)
-      have hA'' : IncInj_CPC (Set.subset_union_left.trans hXO' : A ⊆ O') := fun y =>
-        injective_inclusion_trans_CPC (Set.subset_union_left : A ⊆ A ∪ C) hXO' y (hX y)
+      have hA'' : inclusionInjective (Set.subset_union_left.trans hXO' : A ⊆ O') := fun y =>
+        injective_inclusion_trans (Set.subset_union_left : A ⊆ A ∪ C) hXO' y (hX y)
           (injective_inclusion_of_isClopen hXO' hXcl _)
       refine ⟨fun E hE h => ?_, fun E hE h => ?_⟩
       · subst hE
@@ -147,7 +147,7 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
         G.posHalf_subset_gap j (hCB ▸ hy)
       have hf1 : ∀ t, G.levelPos j t ∈ C ∩ B := fun t =>
         ⟨hposC (G.levelPos_mem_posHalf j t), hposB (G.levelPos_mem_posHalf j t)⟩
-      have h1 := IncInj.union_of_amalgam_CPC hCo hBo (G.isPathConnected_seamCollar j) hBpc
+      have h1 := IncInj.union_of_amalgam hCo hBo (G.isPathConnected_seamCollar j) hBpc
         (hCB ▸ G.isPathConnected_posHalf j) (G.levelPos j) hf1 t₀
         (surjective_toSubset_of_isClopen hsub1 hcl1 (G.levelPos j) hf1 t₀
           (G.bijective_gapLevel_pos j t₀).2) hcolPos hiPos
@@ -168,7 +168,7 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
         G.negHalf_subset_gap j (hAV ▸ hy)
       have hf2 : ∀ t, G.levelNeg j t ∈ A ∩ (C ∪ B) := fun t =>
         ⟨hnegA (G.levelNeg_mem_negHalf j t), Or.inl (hnegC (G.levelNeg_mem_negHalf j t))⟩
-      have h2 := IncInj.union_of_amalgam_CPC hAo (hCo.union hBo) hApc hCBpc
+      have h2 := IncInj.union_of_amalgam hAo (hCo.union hBo) hApc hCBpc
         (hAV ▸ G.isPathConnected_negHalf j) (G.levelNeg j) hf2 t₀
         (surjective_toSubset_of_isClopen hsub2 hcl2 (G.levelNeg j) hf2 t₀
           (G.bijective_gapLevel_neg j t₀).2) hiNeg (InjInto.mono Set.subset_union_left h1.1 hcolNeg)
@@ -195,17 +195,17 @@ theorem step_CPC (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x
           · exact hnb hb
       refine ⟨fun E hE h => ?_, fun E hE h => ?_⟩
       · subst hE
-        exact fun y => injective_inclusion_trans_CPC (Set.subset_union_left : A ⊆ A ∪ (C ∪ B))
+        exact fun y => injective_inclusion_trans (Set.subset_union_left : A ⊆ A ∪ (C ∪ B))
           hXO' y (h2.1 y) (injective_inclusion_of_isClopen hXO' hXcl _)
       · subst hE
-        exact fun y => injective_inclusion_trans_CPC
+        exact fun y => injective_inclusion_trans
           ((Set.subset_union_right : B ⊆ C ∪ B).trans (Set.subset_union_right : C ∪ B ⊆ A ∪ (C ∪ B)))
           hXO' y
-          (injective_inclusion_trans_CPC (Set.subset_union_right : B ⊆ C ∪ B)
+          (injective_inclusion_trans (Set.subset_union_right : B ⊆ C ∪ B)
             (Set.subset_union_right : C ∪ B ⊆ A ∪ (C ∪ B)) y (h1.2 y) (h2.2 _))
           (injective_inclusion_of_isClopen hXO' hXcl _)
   have hother : ∀ D : Set W.Carrier, IsOpen D → D ⊆ O → IsOpen (O \ D) → Disjoint D A →
-      Disjoint D B → ∀ h : D ⊆ O', IncInj_CPC h := by
+      Disjoint D B → ∀ h : D ⊆ O', inclusionInjective h := by
     intro D hDo hDO hDc hDA hDB h
     have hcl : IsClopen (Subtype.val ⁻¹' D : Set O') := by
       refine isClopen_preimage_of_cover (D := (O \ D) ∪ C) hDo (hDc.union hCo) ?_ ?_

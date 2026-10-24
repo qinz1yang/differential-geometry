@@ -187,7 +187,7 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
     intro j
     have hsrc := (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.1
     rw [hsrc]
-    exact Metric.ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)])
+    exact _root_.Metric.ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)])
   have hmaps : ∀ j, MapsTo (κ j).symm (ψ j).source
       (ball (0 : E) (a (j.elim 0 Prod.fst))) := by
     intro j y hy

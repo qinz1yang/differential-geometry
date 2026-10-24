@@ -1,6 +1,7 @@
 import Mathlib.Topology.Order.Compact
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+import DifferentialGeometry.Analysis.Calculus.CompactBounds
 
 noncomputable section
 
@@ -22,31 +23,12 @@ theorem exists_norm_chartChristoffel_le_of_isCompact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ i j k,
       ‖chartChristoffel g p i j k x‖ ≤ C := by
   classical
-  let F : E → ℝ := fun x => ∑ i, ∑ j, ∑ k, ‖chartChristoffel g p i j k x‖
-  have hF : ContinuousOn F K := by
-    apply continuousOn_finsetSum
-    intro i _
-    apply continuousOn_finsetSum
-    intro j _
-    apply continuousOn_finsetSum
-    intro k _
-    exact ((chartChristoffel_contDiffOn_interior g p i j k).continuousOn.mono hKt).norm
-  obtain ⟨B, hB⟩ := hK.bddAbove_image hF
-  refine ⟨max B 0, le_max_right _ _, ?_⟩
-  intro x hx i j k
-  have hk : ‖chartChristoffel g p i j k x‖ ≤
-      ∑ c, ‖chartChristoffel g p i j c x‖ :=
-    Finset.single_le_sum (f := fun c => ‖chartChristoffel g p i j c x‖)
-      (fun _ _ => norm_nonneg _) (Finset.mem_univ k)
-  have hj : (∑ c, ‖chartChristoffel g p i j c x‖) ≤
-      ∑ b, ∑ c, ‖chartChristoffel g p i b c x‖ :=
-    Finset.single_le_sum (f := fun b => ∑ c, ‖chartChristoffel g p i b c x‖)
-      (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
-      (Finset.mem_univ j)
-  have hi : (∑ b, ∑ c, ‖chartChristoffel g p i b c x‖) ≤ F x :=
-    Finset.single_le_sum (f := fun a => ∑ b, ∑ c, ‖chartChristoffel g p a b c x‖)
-      (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
-      (Finset.mem_univ i)
-  exact (hk.trans (hj.trans hi)).trans ((hB (mem_image_of_mem F hx)).trans (le_max_left _ _))
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.exists_forall_norm_le_of_isCompact (K := K) hK
+      (f := fun q : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
+          (Fin (Module.finrank ℝ E)) =>
+        chartChristoffel g p q.1.1 q.1.2 q.2)
+      (fun q => ((chartChristoffel_contDiffOn_interior g p q.1.1 q.1.2 q.2).continuousOn).mono hKt)
+  exact ⟨C, hC_nn, fun x hx i j k => hC x hx ((i, j), k)⟩
 
 end DifferentialGeometry.Geometry.Connection

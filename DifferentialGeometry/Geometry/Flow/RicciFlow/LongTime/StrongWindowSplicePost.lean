@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-theorem isLocalDiffeomorph_codRestrict_C12X (O : Opens N) {f : M → N}
+theorem isLocalDiffeomorph_codRestrict (O : Opens N) {f : M → N}
     (hf : IsLocalDiffeomorph I J ∞ f) (hO : ∀ x, f x ∈ O) :
     IsLocalDiffeomorph I J ∞ (fun x => (⟨f x, hO x⟩ : O)) := by
   intro x
@@ -59,21 +59,21 @@ end CodRestrict
 
 section CylinderIsometry
 
-def cylIso_C12X (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
+def cylIso (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
     (hσ : σ ^ 2 = 1) : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
       SpatialNeckCylinder :=
   (cylinderAxialDiffeomorph (I := 𝓡 2) a σ hσ).trans (roundCylinderDiffeomorph (n := 2) e 0)
 
-theorem cylIso_apply_C12X (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
+theorem cylIso_apply (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : SpatialNeckCylinder) :
-    cylIso_C12X e a σ hσ x = (sphereDiffeo (n := 2) e x.1, a + σ * x.2) := by
+    cylIso e a σ hσ x = (sphereDiffeo (n := 2) e x.1, a + σ * x.2) := by
   change roundCylinderDiffeomorph (n := 2) e 0 (cylinderAxialDiffeomorph (I := 𝓡 2) a σ hσ x) = _
   rw [roundCylinderDiffeomorph_apply, cylinderAxialDiffeomorph_apply, zero_add]
 
-theorem cylIso_mfderiv_C12X (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
+theorem cylIso_mfderiv (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (a σ : ℝ) (hσ : σ ^ 2 = 1) (x : SpatialNeckCylinder)
     (v : TangentSpace SpatialNeckCylinderModel x) :
-    mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (cylIso_C12X e a σ hσ) x v =
+    mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (cylIso e a σ hσ) x v =
       (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) x.1 v.1, σ * v.2) := by
   let A := cylinderAxialDiffeomorph (I := 𝓡 2) (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     a σ hσ
@@ -92,17 +92,17 @@ private theorem s16j_round_inv (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] Eu
   rw [roundMetric_inner, roundMetric_inner, mfderiv_incl_sphereDiffeo,
     mfderiv_incl_sphereDiffeo, e.inner_map_map]
 
-theorem localPullMetric_cylFam_cylIso_C12X {τ : ℝ} (hτ : τ < 1)
+theorem localPullMetric_cylFam_cylIso {τ : ℝ} (hτ : τ < 1)
     (e : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (a σ : ℝ)
     (hσ : σ ^ 2 = 1) :
-    localPullMetric (cylFam_C12X τ) (cylIso_C12X e a σ hσ)
-      (cylIso_C12X e a σ hσ).isLocalDiffeomorph = cylFam_C12X τ := by
+    localPullMetric (cylFam τ) (cylIso e a σ hσ)
+      (cylIso e a σ hσ).isLocalDiffeomorph = cylFam τ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, cylFam_inner_C12X hτ, cylFam_inner_C12X hτ, cylIso_mfderiv_C12X,
-    cylIso_mfderiv_C12X]
-  have h1 : (cylIso_C12X e a σ hσ x).1 = sphereDiffeo (n := 2) e x.1 := by
-    rw [cylIso_apply_C12X]
+  rw [localPullMetric_inner, cylFam_inner hτ, cylFam_inner hτ, cylIso_mfderiv,
+    cylIso_mfderiv]
+  have h1 : (cylIso e a σ hσ x).1 = sphereDiffeo (n := 2) e x.1 := by
+    rw [cylIso_apply]
   rw [h1]
   erw [s16j_round_inv e x.1 v.1 w.1]
   linear_combination (v.2 * w.2) * hσ
@@ -112,7 +112,7 @@ end CylinderIsometry
 section FarWindow
 
 open DifferentialGeometry.RicciFlow.StandardCap in
-def cylBand_C12X (L : ℝ) : Opens SpatialNeckCylinder :=
+def cylBand (L : ℝ) : Opens SpatialNeckCylinder :=
   ⟨univ ×ˢ Ioo (-(L + 1)) (L + 1), isOpen_univ.prod isOpen_Ioo⟩
 
 open DifferentialGeometry.RicciFlow.StandardCap in
@@ -121,7 +121,7 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ → ∀ x : EuclideanSpace ℝ (Fin 3), D₁ ≤ ‖x‖ →
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
-    ∃ (f : cylBand_C12X L → standardCapWindow Dwin)
+    ∃ (f : cylBand L → standardCapWindow Dwin)
       (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
       (∀ z, (f z).val = (‖x‖ + z.val.2) • pointedInitialRotation x z.val.1.val) ∧
       ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
@@ -129,15 +129,15 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
           ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
           (StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
         ∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
-          ((cylFam_C12X T).restrictOpen (cylBand_C12X L))
-          ((cylFam_C12X T).restrictOpen (cylBand_C12X L)) z ≤ ε₁ := by
+          ((cylFam T).restrictOpen (cylBand L))
+          ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁ := by
   obtain ⟨Dref, hDref, hbound⟩ := exists_uniform_standard_metric_deriv_norm_reference_bound
     Θ hΘ0 hΘ p
   obtain ⟨δA, hδA, hδA1, hδAdim, hδAbud⟩ :=
     exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hε₁
   obtain ⟨δB, hδB, hδB1, hδBdim, hδBbud⟩ :=
     exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p hδA
-  obtain ⟨Dg, hDg, hfar⟩ := StandardSolution.exists_far_radial_cylinder_close_C12X hΘ p hδB (L + 1)
+  obtain ⟨Dg, hDg, hfar⟩ := StandardSolution.exists_far_radial_cylinder_close hΘ p hδB (L + 1)
   have hεc : 0 < δA / ((Dref + 1) * ((p : ℝ) + 1)) := by positivity
   refine ⟨_, hεc, max Dg (|L| + 2), lt_of_lt_of_le hDg (le_max_left _ _), ?_⟩
   intro Q T hT x hx Dwin hfit
@@ -147,30 +147,30 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
   set Φ := initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖ with hΦdef
   have hFΦ : (F : SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) = Φ := funext fun z => by
     rw [hF, hΦdef, initialPolarDiffeomorph_apply]
-  have hpos : ∀ z : cylBand_C12X L, 0 < ‖x‖ + z.val.2 := fun z => by
+  have hpos : ∀ z : cylBand L, 0 < ‖x‖ + z.val.2 := fun z => by
     have h := z.2.2.1
     linarith
-  have hsrc : ∀ z : cylBand_C12X L, z.val ∈ Φ.source := fun z => by
+  have hsrc : ∀ z : cylBand L, z.val ∈ Φ.source := fun z => by
     rw [hΦdef, initialPolarDiffeomorph_source]
     exact hpos z
   have hf0 : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞
-      (fun z : cylBand_C12X L => Φ z.val) :=
-    isLocalDiffeomorph_restrict_open (cylBand_C12X L) fun z =>
+      (fun z : cylBand L => Φ z.val) :=
+    isLocalDiffeomorph_restrict_open (cylBand L) fun z =>
       PartialDiffeomorph.isLocalDiffeomorphAt SpatialNeckCylinderModel ThreeModel ∞ Φ (hsrc z)
-  have hmem : ∀ z : cylBand_C12X L, Φ z.val ∈ standardCapWindow Dwin := fun z => by
+  have hmem : ∀ z : cylBand L, Φ z.val ∈ standardCapWindow Dwin := fun z => by
     change ‖Φ z.val‖ < Dwin + 1
     rw [hΦdef, initialPolarDiffeomorph_norm _ _ (hpos z)]
     linarith [z.2.2.2]
-  let f : cylBand_C12X L → standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
+  let f : cylBand L → standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
   have hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f :=
-    isLocalDiffeomorph_codRestrict_C12X (standardCapWindow Dwin) hf0 hmem
+    isLocalDiffeomorph_codRestrict (standardCapWindow Dwin) hf0 hmem
   refine ⟨f, hf, fun z => initialPolarDiffeomorph_apply _ _ _, ?_⟩
   intro g hg q hq z
   set Qw := (Q.val.metric T).restrictOpen (standardCapWindow Dwin) with hQw
-  have hVK : ∀ y : cylBand_C12X L,
+  have hVK : ∀ y : cylBand L,
       y.val ∈ (univ : Set SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1) :=
     fun y => ⟨mem_univ _, y.2.2.1.le, y.2.2.2.le⟩
-  have hQV : localPullMetric Qw f hf = G.restrictOpen (cylBand_C12X L) := by
+  have hQV : localPullMetric Qw f hf = G.restrictOpen (cylBand L) := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     have hd (a : TangentSpace SpatialNeckCylinderModel y) :
@@ -185,12 +185,12 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
         rfl
       rw [mfderiv_subtype_val_apply] at h1
       rw [← h1, h2, mfderiv_comp_apply y ((F.mdifferentiableAt (by decide) (hUs (hKU (hVK y)))))
-        ((isLocalDiffeomorph_subtype_val (cylBand_C12X L) y).mdifferentiableAt (by decide)),
+        ((isLocalDiffeomorph_subtype_val (cylBand L) y).mdifferentiableAt (by decide)),
         mfderiv_subtype_val_apply]
     rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner, hd, hd, hGU y.val (hKU (hVK y)) v w]
     rw [hFΦ]
-  have ha : ∀ y : cylBand_C12X L, ∀ k ≤ p, metricDerivNorm k (localPullMetric g f hf)
+  have ha : ∀ y : cylBand L, ∀ k ≤ p, metricDerivNorm k (localPullMetric g f hf)
       (localPullMetric Qw f hf) (localPullMetric Qw f hf) y ≤ δA := by
     intro y k hk
     rw [metricDerivNorm_localPullMetric]
@@ -208,13 +208,13 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
       nlinarith
     exact (hbound (standardCapWindow Dwin) Q T hT g Qw k hk (f y)).trans
       ((mul_le_mul_of_nonneg_left hsum hDref).trans hfin)
-  set CV := (cylFam_C12X T).restrictOpen (cylBand_C12X L) with hCV
-  have hb : ∀ y : cylBand_C12X L, ∀ k ≤ p,
+  set CV := (cylFam T).restrictOpen (cylBand L) with hCV
+  have hb : ∀ y : cylBand L, ∀ k ≤ p,
       metricDerivNorm k (localPullMetric Qw f hf) CV CV y ≤ δB := by
     intro y k hk
     rw [hQV, hCV, metricDerivNorm_restrictOpen]
     exact (hclose k hk y.val (hVK y)).le
-  have hc : ∀ y : cylBand_C12X L, ∀ k ≤ p, metricDerivNorm k CV
+  have hc : ∀ y : cylBand L, ∀ k ≤ p, metricDerivNorm k CV
       (localPullMetric Qw f hf) (localPullMetric Qw f hf) y ≤ δA := fun y k hk =>
     metric_deriv_norm_reference_change_le isOpen_univ CV (localPullMetric Qw f hf) CV p hδB.le
       hδB1.le hδBdim hδBbud
@@ -225,12 +225,12 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     (fun y' _ k' hk' => ha y' k' hk') (fun y' _ k' hk' => hc y' k' hk') z (mem_univ _) q hq
 
 open DifferentialGeometry.RicciFlow.StandardCap in
-theorem exists_far_window_cylinder_close_C12X {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
+theorem exists_far_window_cylinder_close {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) (p : ℕ)
     {ε₁ : ℝ} (hε₁ : 0 < ε₁) {L : ℝ} (hL : 0 ≤ L) :
     ∃ εc : ℝ, 0 < εc ∧ ∃ D₁ : ℝ, 0 < D₁ ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ → ∀ x : EuclideanSpace ℝ (Fin 3), D₁ ≤ ‖x‖ →
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
-    ∃ (f : cylBand_C12X L → standardCapWindow Dwin)
+    ∃ (f : cylBand L → standardCapWindow Dwin)
       (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
       (∀ z, (f z).val = (‖x‖ + z.val.2) • pointedInitialRotation x z.val.1.val) ∧
       ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
@@ -238,8 +238,8 @@ theorem exists_far_window_cylinder_close_C12X {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ 
           ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
           (StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
         (∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
-          ((cylFam_C12X T).restrictOpen (cylBand_C12X L))
-          ((cylFam_C12X T).restrictOpen (cylBand_C12X L)) z ≤ ε₁) ∧
+          ((cylFam T).restrictOpen (cylBand L))
+          ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁) ∧
         ∀ hx : x ∈ standardCapWindow Dwin, |metricScalarAt g ⟨x, hx⟩ - (1 - T)⁻¹| ≤ ε₁ := by
   set c₀ := (2 * (1 - Θ))⁻¹ with hc₀
   have hc₀pos : 0 < c₀ := inv_pos.mpr (by linarith)
@@ -254,13 +254,13 @@ theorem exists_far_window_cylinder_close_C12X {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ 
   refine ⟨f, hf, hform, fun g hg => ⟨fun q hq z =>
     (hcl g hg q (le_max_of_le_left hq) z).trans hε'1, fun hxw => ?_⟩⟩
   have hT1 : T < 1 := hT.2.trans_lt hΘ
-  let z0 : cylBand_C12X L :=
+  let z0 : cylBand L :=
     ⟨(DifferentialGeometry.Geometry.Neck.spherePoint, 0), mem_univ _, by linarith, by linarith⟩
   have hfz : f z0 = ⟨x, hxw⟩ := by
     apply Subtype.ext
     rw [hform]
     exact (initialPolarDiffeomorph_apply _ _ _).symm.trans (pointedInitialRotation_center x)
-  have hsc := abs_scalar_sub_le_of_cylFam_close_C12X hT1 (cylBand_C12X L)
+  have hsc := abs_scalar_sub_le_of_cylFam_close hT1 (cylBand L)
     (localPullMetric g f hf) z0 hε'half fun m hm => hcl g hg m (le_max_of_le_right hm) z0
   rw [metricScalarAt_localPull, hfz] at hsc
   refine hsc.trans ?_

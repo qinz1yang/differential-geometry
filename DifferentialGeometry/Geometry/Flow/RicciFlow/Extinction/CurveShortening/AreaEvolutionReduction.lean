@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolutionCountermodel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolutionFrontier
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Integration.Comparison
 
 noncomputable section
 
@@ -136,19 +138,23 @@ theorem two_pi_add_half_scalarMinimum_mul_le_areaError_of_localMin
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t := by
   have hslope :=
     (rfs_csf_immersed_area_of_window B γ hγ hi hctr hwindow).2.2
-  refine le_of_forall_pos_le_add fun ε hε => ?_
-  obtain ⟨δ, hδpos, hδ⟩ := hslope t ⟨ht.1.le, ht.2⟩ ε hε
-  set k : ℝ := min (δ / 2) ((b - t) / 2) with hk
-  have hkpos : 0 < k := lt_min (by linarith) (by linarith [ht.2])
-  have hkδ : k < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
-  have hkb : t + k < b := by
-    have h1 : k ≤ (b - t) / 2 := min_le_right _ _
-    linarith
-  have hmem : t + k ∈ Ioo a b := ⟨by linarith [hkpos, ht.1], hkb⟩
-  have hle := hδ k ⟨hkpos, hkδ⟩ hkb.le
-  have hnonneg : 0 ≤ (loopFamilyLeastArea B.family.metric γ (t + k) -
-      loopFamilyLeastArea B.family.metric γ t) / k :=
-    div_nonneg (sub_nonneg.mpr (hmin (t + k) hmem)) hkpos.le
+  have hcont : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
+    continuousOn_loopFamilyLeastArea_of_contractible B γ hγ hctr
+  have hslope' : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
+      (loopFamilyLeastArea B.family.metric γ (t + h) -
+          loopFamilyLeastArea B.family.metric γ t) / h ≤
+        (-2 * Real.pi - scalarMinimum B.family t *
+          loopFamilyLeastArea B.family.metric γ t / 2 +
+          (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t) + ε := by
+    intro ε hε
+    exact hslope t ⟨ht.1.le, ht.2⟩ ε hε
+  have h := DifferentialGeometry.Analysis.le_of_isLocalMin_of_slope_bound
+    (F := fun s => loopFamilyLeastArea B.family.metric γ s)
+    (a := a) (b := b)
+    (C := -2 * Real.pi - scalarMinimum B.family t *
+      loopFamilyLeastArea B.family.metric γ t / 2 +
+      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t)
+    (t := t) ht.1 ht.2 hcont hmin hslope'
   linarith
 
 omit hNonempty [SigmaCompactSpace M] in
@@ -164,44 +170,23 @@ theorem loopFamilyLeastArea_integral_decay_of_window_comparison
         loopFamilyLeastArea B.family.metric γ s := by
   intro s hs t ht
   have hst : s ≤ t := ht.1
-  have hFcont : ContinuousOn (fun v : ℝ => -2 * Real.pi +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) (Icc a b) :=
-    continuousOn_const.add (continuousOn_loopFamily_areaError B γ hγ hi)
-  have hφcont : ContinuousOn (fun v : ℝ => areaIntegratingFactor B.family s v) (Icc s t) := by
-    have hpr : ContinuousOn (fun v : ℝ => ∫ w in s..v, scalarMinimum B.family w) (Icc s t) := by
-      have hc : ContinuousOn (scalarMinimum B.family) (uIcc s t) := by
-        rw [uIcc_of_le hst]
-        exact (RicciBackground.continuousOn_scalarMinimum B).mono
-          (Icc_subset_Icc hs.1 ht.2)
-      have h := intervalIntegral.continuousOn_primitive_interval' (μ := volume)
-        (f := scalarMinimum B.family) hc.intervalIntegrable (left_mem_uIcc (a := s) (b := t))
-      simpa only [uIcc_of_le hst] using h
-    have h1 : ContinuousOn
-        (fun v : ℝ => (1 / 2 : ℝ) * (∫ w in s..v, scalarMinimum B.family w)) (Icc s t) :=
-      continuousOn_const.mul hpr
-    exact (Real.continuous_exp.comp_continuousOn h1).congr fun v _ => rfl
-  have hint : IntervalIntegrable (fun v : ℝ => areaIntegratingFactor B.family s v *
-      (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v))
-      volume s t := by
-    have hmul : ContinuousOn (fun v : ℝ => areaIntegratingFactor B.family s v *
-        (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v))
-        (uIcc s t) := by
-      rw [uIcc_of_le hst]
-      exact hφcont.mul (hFcont.mono (Icc_subset_Icc hs.1 ht.2))
-    exact hmul.intervalIntegrable
-  have hnonpos : (∫ v in s..t, areaIntegratingFactor B.family s v *
-      (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ≤ 0 := by
-    have h1 : ∀ v ∈ Icc s t, areaIntegratingFactor B.family s v *
-        (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) ≤ 0 :=
-      fun v hv => mul_nonpos_of_nonneg_of_nonpos (le_of_lt (Real.exp_pos _))
-        (hforce v ⟨le_trans hs.1 hv.1, le_trans hv.2 ht.2⟩)
-    calc (∫ v in s..t, areaIntegratingFactor B.family s v *
-          (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v))
-        ≤ ∫ v in s..t, (0 : ℝ) := intervalIntegral.integral_mono_on hst hint
-          intervalIntegrable_const h1
-      _ = 0 := by simp
-  have hkey := hwindow s hs t ht
-  linarith
+  have hScont : ContinuousOn (scalarMinimum B.family) (uIcc s t) := by
+    rw [uIcc_of_le hst]
+    exact (RicciBackground.continuousOn_scalarMinimum B).mono (Icc_subset_Icc hs.1 ht.2)
+  have hErr : ContinuousOn
+      (fun v => (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) (Icc s t) :=
+    (continuousOn_loopFamily_areaError B γ hγ hi).mono (Icc_subset_Icc hs.1 ht.2)
+  have hwindow' : Real.exp (∫ v in s..t, scalarMinimum B.family v / 2) *
+        loopFamilyLeastArea B.family.metric γ t ≤
+      loopFamilyLeastArea B.family.metric γ s +
+        ∫ v in s..t, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
+          (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
+    have h := hwindow s hs t ht
+    simpa only [areaIntegratingFactor_eq_exp_integral_div] using h
+  have h := DifferentialGeometry.Analysis.weighted_le_of_window_comparison_of_nonpos
+    hst hScont hErr hwindow'
+    (fun v hv => hforce v ⟨le_trans hs.1 hv.1, le_trans hv.2 ht.2⟩)
+  simpa only [areaIntegratingFactor_eq_exp_integral_div] using h
 
 omit hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyLeastArea_le_of_window_comparison_of_scalarMinimum_nonneg
@@ -216,19 +201,26 @@ theorem loopFamilyLeastArea_le_of_window_comparison_of_scalarMinimum_nonneg
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
       loopFamilyLeastArea B.family.metric γ t ≤ loopFamilyLeastArea B.family.metric γ s := by
   intro s hs t ht
-  have h1 := loopFamilyLeastArea_integral_decay_of_window_comparison
-    B γ hγ hi hwindow hforce s hs t ht
-  have hint : 0 ≤ ∫ w in s..t, scalarMinimum B.family w :=
-    intervalIntegral.integral_nonneg ht.1 fun w hw =>
-      hS w ⟨le_trans hs.1 hw.1, le_trans hw.2 ht.2⟩
-  have hE1 : 1 ≤ areaIntegratingFactor B.family s t := by
-    rw [areaIntegratingFactor]
-    exact Real.one_le_exp (mul_nonneg (by norm_num) hint)
-  have hAs : 0 ≤ loopFamilyLeastArea B.family.metric γ s :=
-    loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr s hs
+  have hst : s ≤ t := ht.1
   have hAt : 0 ≤ loopFamilyLeastArea B.family.metric γ t :=
     loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr t ⟨le_trans hs.1 ht.1, ht.2⟩
-  simpa using (mul_le_mul_of_nonneg_right hE1 hAt).trans h1
+  have hScont : ContinuousOn (scalarMinimum B.family) (uIcc s t) := by
+    rw [uIcc_of_le hst]
+    exact (RicciBackground.continuousOn_scalarMinimum B).mono (Icc_subset_Icc hs.1 ht.2)
+  have hErr : ContinuousOn
+      (fun v => (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) (Icc s t) :=
+    (continuousOn_loopFamily_areaError B γ hγ hi).mono (Icc_subset_Icc hs.1 ht.2)
+  have hwindow' : Real.exp (∫ v in s..t, scalarMinimum B.family v / 2) *
+        loopFamilyLeastArea B.family.metric γ t ≤
+      loopFamilyLeastArea B.family.metric γ s +
+        ∫ v in s..t, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
+          (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
+    have h := hwindow s hs t ht
+    simpa only [areaIntegratingFactor_eq_exp_integral_div] using h
+  exact DifferentialGeometry.Analysis.le_of_window_comparison_of_nonpos_of_nonneg
+    hst hAt hScont hErr hwindow'
+    (fun v hv => hforce v ⟨le_trans hs.1 hv.1, le_trans hv.2 ht.2⟩)
+    (fun v hv => hS v ⟨le_trans hs.1 hv.1, le_trans hv.2 ht.2⟩)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact
   hNonempty [SigmaCompactSpace M] in

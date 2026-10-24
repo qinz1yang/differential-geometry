@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
     let ε : ℝ := (1 / 2 : ℝ) ^ (m + 4)
     ∃ δ : ℝ, 0 < δ ∧ ∀ Γ, 0 < Γ → Γ ≤ δ →
-      Cfs15ModulusAtV2 k K (5 / 3) (fun _ => ε) Γ ∧
+      Cfs15ModulusAt k K (5 / 3) (fun _ => ε) Γ ∧
         Γ * ((80 * (5 / 3) + 31) * ε⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
         ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
           (S T : Set H), S ⊆ T → TotallyBounded S →
@@ -55,15 +55,15 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
     exists_uniform_large_cloud_nearest_blueprint_budget.{0} k K (5 / 3) ((1 / 2 : ℝ) ^ (m + 4))
       (by norm_num) hε hε1
   have hK : ∀ Γ, Γ ≤ δK →
-      Cfs15ModulusAtV2 k K (5 / 3) (fun _ => (1 / 2 : ℝ) ^ (m + 4)) Γ := fun Γ hΓ => by
-    unfold Cfs15ModulusAtV2
+      Cfs15ModulusAt k K (5 / 3) (fun _ => (1 / 2 : ℝ) ^ (m + 4)) Γ := fun Γ hΓ => by
+    unfold Cfs15ModulusAt
     exact ⟨⟨m, rfl⟩, FK, hFK, CK, hCK, δK, hδK, hδKle, hΓ, hrestK⟩
   set ε : ℝ := (1 / 2 : ℝ) ^ (m + 4) with hεdef
   have hεle1 : ε ≤ 1 := hε1.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := (one_le_inv₀ hε).mpr hεle1
   obtain ⟨F, -, C, -, δ₀, hδ₀, -, hrest⟩ :=
     exists_uniform_large_cloud_nearest_blueprint_budget.{0} k 0 (5 / 3) ε (by norm_num) hε hε1
-  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound_GAFS2.{0} k ε⁻¹ (5 / 3) hinv
+  obtain ⟨cw, hcw, hwb⟩ := exists_selection_weight_deriv_bound.{0} k ε⁻¹ (5 / 3) hinv
     (by norm_num)
   set A : ℝ := (80 * (5 / 3 : ℝ) + 31) * ε⁻¹ + 2 with hA
   have hApos : 0 < A := by positivity
@@ -82,7 +82,7 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
   obtain ⟨I, hI, hIS, hdisj, -, htube, hrest'⟩ := happ
   obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest'
   obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
-  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension_GAF3 _ p hemb
+  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension _ p hemb
   have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
     fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
   have hwb' := hwb H S T hST r P hdim hr Γ hΓ hΓA
@@ -95,7 +95,7 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
     have hvx := hval ⟨x, hx⟩ ⟨z, hz⟩
     have haz := hext z hzΩ
     exact ⟨haz ▸ hvx.1, (hcd z hzΩ).differentiableAt (by simp), (hfd z hzΩ) ▸ hvx.2⟩
-  have hmean := nearest_mean_of_zero_set_GAFS2 S r P I hI hIS hr hε
+  have hmean := nearest_mean_of_zero_set S r P I hI hIS hr hε
     (by linarith only [hε, hε1]) htube _ rfl
     hwb' a hval' (fun x hx z hz => (hext z (hΩ x hx z hz)) ▸ (p ⟨z, hΩ x hx z hz⟩).2.2)
   refine ⟨a, ?_, fun x hx z hz => ⟨(hval' x hx z hz).1, (hval' x hx z hz).2.1,
@@ -105,14 +105,14 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
 private theorem cfs15_modulus_at_point_GAFS4 (k K : ℕ) (Ξ : ℝ → ℝ) (Γ : ℝ)
-    (h : Cfs15ModulusAtV2 k K (5 / 3) (fun _ => Ξ Γ) Γ) :
-    Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ := by
+    (h : Cfs15ModulusAt k K (5 / 3) (fun _ => Ξ Γ) Γ) :
+    Cfs15ModulusAt k K (5 / 3) Ξ Γ := by
   exact h
 
-theorem cfs15_shared_modulus_GAFS4 (k K : ℕ) :
+theorem shared_modulus (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
-        Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ ∧
+        Cfs15ModulusAt k K (5 / 3) Ξ Γ ∧
         Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1 ∧
         ∃ cw : ℝ, 0 ≤ cw ∧
         ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -144,7 +144,7 @@ theorem cfs15_shared_modulus_GAFS4 (k K : ℕ) :
                     ball x (8 * (Ξ Γ)⁻¹ * r x)).Nonempty → |ℓ i - R₀| ≤ β) →
                 |ℓ (a z) - R₀| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / r x := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, hstage⟩ := ParameterSelection.exists_modulus_of_thresholds
-    (P := fun ε Γ => Cfs15ModulusAtV2 k K (5 / 3) (fun _ => ε) Γ ∧
+    (P := fun ε Γ => Cfs15ModulusAt k K (5 / 3) (fun _ => ε) Γ ∧
         Γ * ((80 * (5 / 3) + 31) * ε⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
         ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
           (S T : Set H), S ⊆ T → TotallyBounded S →
@@ -179,11 +179,11 @@ theorem cfs15_shared_modulus_GAFS4 (k K : ℕ) :
   obtain ⟨hm, hK, hA, cw, hcw, hmean⟩ := hstage Γ hΓ hθΓ
   exact ⟨hm, cfs15_modulus_at_point_GAFS4 k K Ξ Γ hK, hA, cw, hcw, hmean⟩
 
-theorem cfs15_shared_modulus_out_GAFS4 (k K : ℕ) :
+theorem shared_modulus_out (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K (5 / 3) Ξ ∧
-      ∀ Γ, 0 < Γ → Γ < θ₁ → Cfs15ModulusAtV2 k K (5 / 3) Ξ Γ ∧
+      ∀ Γ, 0 < Γ → Γ < θ₁ → Cfs15ModulusAt k K (5 / 3) Ξ Γ ∧
         Γ * ((80 * (5 / 3) + 31) * (Ξ Γ)⁻¹ + 2) < 1 := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_shared_modulus_GAFS4 k K
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := shared_modulus k K
   have hout : Cfs15ModulusOut k K (5 / 3) Ξ := by
     unfold Cfs15ModulusOut
     exact ⟨θ₁, hθ₁, hΞ, fun Γ hΓ hθΓ => (h Γ hΓ hθΓ).2.1⟩

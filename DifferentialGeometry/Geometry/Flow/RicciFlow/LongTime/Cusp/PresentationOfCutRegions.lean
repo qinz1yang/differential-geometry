@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutCast
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +10,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem classify_CPG {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n → Set Y)
+theorem classify {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n → Set Y)
     (hUo : ∀ i, IsOpen (U i)) (hUd : Pairwise fun i j => Disjoint (U i) (U j))
     (hCc : ∀ i, IsClosed (Cl i)) (hUC : ∀ i, U i ⊆ Cl i) (X : Set Y)
     (hX : IsPreconnected X) (hne : X.Nonempty) (hB : ∀ i, Disjoint X (Cl i \ U i)) :
@@ -53,8 +54,8 @@ theorem classify_CPG {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n �
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem isOpen_coreInteriorImage_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
-    (i : Fin L.cores.count) : IsOpen (coreInteriorImage_CPE L j hj i) := by
+theorem isOpen_coreInteriorImage (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+    (i : Fin L.cores.count) : IsOpen (coreInteriorImage L j hj i) := by
   have hemb := L.cores.embedding i (slices j).time (L.time_late j hj)
   have hopen : IsOpen (Set.range (fun x : ↥(L.cores.domain i (slices j).time) =>
       L.cores.map i (slices j).time (L.time_late j hj) x)) :=
@@ -70,41 +71,41 @@ theorem isOpen_coreInteriorImage_CPG (L : LateCutFamily F K slices) (j : ℕ) (h
   constructor
   · rintro ⟨z, hz, rfl⟩
     obtain ⟨c, hc, rfl⟩ := hz
-    exact ⟨⟨_, inclusion_mem_domain_CPE L j hj i c⟩, ⟨c, hc, rfl⟩, rfl⟩
+    exact ⟨⟨_, inclusion_mem_domain L j hj i c⟩, ⟨c, hc, rfl⟩, rfl⟩
   · rintro ⟨x, ⟨c, hc, hcx⟩, rfl⟩
     exact ⟨x.val, ⟨c, hc, hcx⟩, rfl⟩
 
-theorem coreInteriorImage_disjoint_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
-    Pairwise fun i i' => Disjoint (coreInteriorImage_CPE L j hj i) (coreInteriorImage_CPE L j hj i') := by
+theorem coreInteriorImage_disjoint (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
+    Pairwise fun i i' => Disjoint (coreInteriorImage L j hj i) (coreInteriorImage L j hj i') := by
   intro i i' hne
   refine (L.cores.disjoint (slices j).time (L.time_late j hj) hne).mono ?_ ?_
   · rintro _ ⟨y, ⟨c, hc, rfl⟩, rfl⟩
-    exact ⟨_, inclusion_mem_domain_CPE L j hj i c, rfl⟩
+    exact ⟨_, inclusion_mem_domain L j hj i c, rfl⟩
   · rintro _ ⟨y, ⟨c, hc, rfl⟩, rfl⟩
-    exact ⟨_, inclusion_mem_domain_CPE L j hj i' c, rfl⟩
+    exact ⟨_, inclusion_mem_domain L j hj i' c, rfl⟩
 
-theorem range_coreMap_disjoint_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+theorem range_coreMap_disjoint (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     {i i' : Fin L.cores.count} (hne : i ≠ i') :
-    Disjoint (Set.range (coreMap_CPG L j hj i)) (Set.range (coreMap_CPG L j hj i')) := by
+    Disjoint (Set.range (coreMap L j hj i)) (Set.range (coreMap L j hj i')) := by
   refine (L.cores.disjoint (slices j).time (L.time_late j hj) hne).mono ?_ ?_
   · rintro _ ⟨c, rfl⟩
-    exact ⟨_, inclusion_mem_domain_CPE L j hj i c, rfl⟩
+    exact ⟨_, inclusion_mem_domain L j hj i c, rfl⟩
   · rintro _ ⟨c, rfl⟩
-    exact ⟨_, inclusion_mem_domain_CPE L j hj i' c, rfl⟩
+    exact ⟨_, inclusion_mem_domain L j hj i' c, rfl⟩
 
-theorem isClosed_range_coreMap_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
-    (i : Fin L.cores.count) : IsClosed (Set.range (coreMap_CPG L j hj i)) :=
-  (isCompact_range (coreMap_CPG L j hj i).continuous).isClosed
+theorem isClosed_range_coreMap (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+    (i : Fin L.cores.count) : IsClosed (Set.range (coreMap L j hj i)) :=
+  (isCompact_range (coreMap L j hj i).continuous).isClosed
 
-theorem coreInteriorImage_subset_range_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
-    (i : Fin L.cores.count) : coreInteriorImage_CPE L j hj i ⊆ Set.range (coreMap_CPG L j hj i) := by
+theorem coreInteriorImage_subset_range (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+    (i : Fin L.cores.count) : coreInteriorImage L j hj i ⊆ Set.range (coreMap L j hj i) := by
   rintro _ ⟨y, ⟨c, hc, rfl⟩, rfl⟩
   exact ⟨c, rfl⟩
 
-theorem range_diff_subset_ports_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+theorem range_diff_subset_ports (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) :
-    Set.range (coreMap_CPG L j hj i) \ coreInteriorImage_CPE L j hj i ⊆
-      ⋃ q : Fin (L.truncation j i).count, Set.range (portPoint_CPE L j hj i q) := by
+    Set.range (coreMap L j hj i) \ coreInteriorImage L j hj i ⊆
+      ⋃ q : Fin (L.truncation j i).count, Set.range (portPoint L j hj i q) := by
   rintro _ ⟨⟨c, rfl⟩, hn⟩
   have hb : c ∈ (L.truncation j i).core.model.boundary (L.truncation j i).core.Carrier := by
     by_contra hb'
@@ -113,6 +114,6 @@ theorem range_diff_subset_ports_CPG (L : LateCutFamily F K slices) (j : ℕ) (hj
     exact hn ⟨_, ⟨c, hi, rfl⟩, rfl⟩
   rw [(L.truncation j i).boundary_exhausted] at hb
   obtain ⟨q, y, rfl⟩ := Set.mem_iUnion.mp hb
-  exact Set.mem_iUnion.mpr ⟨q, y, (coreMap_boundary_CPG L j hj i q y).symm⟩
+  exact Set.mem_iUnion.mpr ⟨q, y, (coreMap_boundary L j hj i q y).symm⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

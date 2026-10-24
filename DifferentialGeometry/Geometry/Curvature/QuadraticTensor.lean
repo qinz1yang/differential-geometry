@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Multilinear.Basis
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
 import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Tensor.SlotAlgebra
+import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
 
 noncomputable section
 

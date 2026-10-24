@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.exists_left_window_of_protected_crossing_CXSP
+theorem ObservedHistory.exists_left_window_of_protected_crossing
     (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
@@ -31,7 +31,7 @@ theorem ObservedHistory.exists_left_window_of_protected_crossing_CXSP
       riemannianEDistOf (H.stageMetric e.castSucc u) pm qm < X := by
   obtain ⟨η, hη, hmargin⟩ := ENNReal.lt_iff_exists_add_pos_lt.mp hpost
   have hηreal : 0 < (η : ℝ) := by exact_mod_cast hη
-  have hnear := H.surgery_no_shortcut_C11D e S hOld hcanonical hε hD hp hq
+  have hnear := H.surgery_no_shortcut e S hOld hcanonical hε hD hp hq
     hpprot hqprot hηreal
   have hstrict : ∀ᶠ u in 𝓝[<] H.time e.succ,
       riemannianEDistOf (H.stageMetric e.castSucc u) pm qm < X := by

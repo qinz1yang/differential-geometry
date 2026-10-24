@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 import DifferentialGeometry.Geometry.Operator.Divergence
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 noncomputable section
 
@@ -104,14 +105,14 @@ private theorem integral_tangentSectionAction_mul_add
   have hA : Integrable (fun x : M =>
       tangentSectionAction (I := I_half n) Y u.toFun x * v.toFun x)
       (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I_half n) q
       ((tangentSectionAction_continuous q Y u).mul v.smooth.continuous)
       (HasCompactSupport.of_compactSpace _)
   have hB : Integrable (fun x : M =>
       u.toFun x * tangentSectionAction (I := I_half n) Y v.toFun x)
       (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I_half n) q
       (u.smooth.continuous.mul (tangentSectionAction_continuous q Y v))
       (HasCompactSupport.of_compactSpace _)

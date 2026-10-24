@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Topology.DirectLimit.Manifold
 

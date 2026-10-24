@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open DifferentialGeometry.Topology.HalfCollarHCOL
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,58 +32,58 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspFnLink {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
     ∃ near : TopologicalSpace.Opens W.Carrier,
       (near : Set W.Carrier) ⊆ W.interior ∧
-      ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (fun x => chainBoundaryU_BCG6K C.toChain.E i x -
-        40 * chainBoundaryV_BCG6K C.toChain.E i x) near ∧
-      (∀ x ∈ near, chainBoundaryU_BCG6K C.toChain.E i x -
-          40 * chainBoundaryV_BCG6K C.toChain.E i x = 0 →
-        mfderiv W.model 𝓘(ℝ, ℝ) (fun x => chainBoundaryU_BCG6K C.toChain.E i x -
-          40 * chainBoundaryV_BCG6K C.toChain.E i x) x ≠ 0) ∧
-      C.toChain.cuspFront_BIF i = {x | x ∈ near ∧ chainBoundaryU_BCG6K C.toChain.E i x -
-        40 * chainBoundaryV_BCG6K C.toChain.E i x = 0} ∧
-      C.toChain.cuspCore_BIF i ∩ near = {x | x ∈ near ∧ chainBoundaryU_BCG6K C.toChain.E i x -
-        40 * chainBoundaryV_BCG6K C.toChain.E i x ≤ 0} := by
-  have hεd := epsBoundary_lt_BGR hrd hrdc
+      ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (fun x => chainBoundaryU C.toChain.E i x -
+        40 * chainBoundaryV C.toChain.E i x) near ∧
+      (∀ x ∈ near, chainBoundaryU C.toChain.E i x -
+          40 * chainBoundaryV C.toChain.E i x = 0 →
+        mfderiv W.model 𝓘(ℝ, ℝ) (fun x => chainBoundaryU C.toChain.E i x -
+          40 * chainBoundaryV C.toChain.E i x) x ≠ 0) ∧
+      C.toChain.cuspFront i = {x | x ∈ near ∧ chainBoundaryU C.toChain.E i x -
+        40 * chainBoundaryV C.toChain.E i x = 0} ∧
+      C.toChain.cuspCore i ∩ near = {x | x ∈ near ∧ chainBoundaryU C.toChain.E i x -
+        40 * chainBoundaryV C.toChain.E i x ≤ 0} := by
+  have hεd := epsBoundary_lt hrd hrdc
   have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3
   have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
-  have hspec := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
+  have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
   let P := S.packet.toBoundaryCollarPacket
-  let u := chainBoundaryU_BCG6K C.toChain.E
-  let v := chainBoundaryV_BCG6K C.toChain.E
+  let u := chainBoundaryU C.toChain.E
+  let v := chainBoundaryV C.toChain.E
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i) :=
-    contMDiff_chainBoundaryU_BCG6K (C.stage_smooth_BAUGD 3) i
+    contMDiff_chainBoundaryU (C.stage_smooth 3) i
   have hη : Continuous (P.height i) := (P.contMDiff_height i).continuous
-  have hcore : C.toChain.cuspCore_BIF i = {x | P.coreLevel_BCG6K i (u i) x ≤ 40} :=
-    P.cuspCore_eq_BCG6K hεd (hBI i) (hBFM i)
-  let N : Set W.Carrier := (W.interior : Set W.Carrier) ∩ (P.coreStrip_BCG6K i ∩
+  have hcore : C.toChain.cuspCore i = {x | P.coreLevel i (u i) x ≤ 40} :=
+    P.cuspCore_eq hεd (hBI i) (hBFM i)
+  let N : Set W.Carrier := (W.interior : Set W.Carrier) ∩ (P.coreStrip i ∩
     ({x | 79 / 2 < P.height i x} ∩ {x | P.height i x < 81 / 2})) ∩ interior {x | v i x = 1}
-  have hNo : IsOpen N := (W.interior.isOpen.inter ((P.isOpen_coreStrip_BCG6K i).inter
+  have hNo : IsOpen N := (W.interior.isOpen.inter ((P.isOpen_coreStrip i).inter
     ((isOpen_lt continuous_const hη).inter (isOpen_lt hη continuous_const)))).inter isOpen_interior
   have hNv : ∀ x ∈ N, v i x = 1 := fun x hx => by
     have h : x ∈ {x | v i x = 1} := interior_subset hx.2
     exact h
-  have hNG : ∀ x ∈ N, P.coreLevel_BCG6K i (u i) x = u i x := fun x hx => by
-    rw [P.coreLevel_eq_on_strip_BCG6K i (u i) hx.1.2.1,
-      coreCutoff_eq_one_BCG6K hx.1.2.2.1.le hx.1.2.2.2.le]
+  have hNG : ∀ x ∈ N, P.coreLevel i (u i) x = u i x := fun x hx => by
+    rw [P.coreLevel_eq_on_strip i (u i) hx.1.2.1,
+      coreCutoff_eq_one hx.1.2.2.1.le hx.1.2.2.2.le]
     ring
-  have hfN : ∀ x ∈ C.toChain.cuspFront_BIF i, x ∈ N := fun x hx => by
-    have hint := (P.mem_strip_of_mem_front_BCG6K hεd (hBI i) hx).2
-    have hstrip := (P.mem_strip_of_mem_front_BCG6K hεd (hBI i) hx).1
+  have hfN : ∀ x ∈ C.toChain.cuspFront i, x ∈ N := fun x hx => by
+    have hint := (P.mem_strip_of_mem_front hεd (hBI i) hx).2
+    have hstrip := (P.mem_strip_of_mem_front hεd (hBI i) hx).1
     have hloc := (hspec.front_localization i x hx).2
     have hv := hspec.marker_eq_one_near_front i x hx
-    refine ⟨⟨(mem_pieceInterior_of_isInteriorPoint_BCG6K hint).2, hstrip, ?_, ?_⟩,
+    refine ⟨⟨(mem_pieceInterior_of_isInteriorPoint hint).2, hstrip, ?_, ?_⟩,
       mem_interior_iff_mem_nhds.mpr hv⟩
     · have := (abs_lt.mp hloc).1
       change 79 / 2 < P.height i x
@@ -91,7 +91,7 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     · have := (abs_lt.mp hloc).2
       change P.height i x < 81 / 2
       linarith
-  have hfront_def : ∀ x, x ∈ C.toChain.cuspFront_BIF i ↔ (9 / 10 : ℝ) ≤ v i x ∧
+  have hfront_def : ∀ x, x ∈ C.toChain.cuspFront i ↔ (9 / 10 : ℝ) ≤ v i x ∧
       u i x = 40 * v i x := fun x => Iff.rfl
   refine ⟨⟨N, hNo⟩, fun x hx => hx.1.1, ?_, ?_, ?_, ?_⟩
   · exact (hu.sub (contMDiff_const.mul contMDiff_const)).contMDiffOn.congr fun x hx => by
@@ -99,7 +99,7 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       rw [hNv x hx]
   · intro x hx hx0
     have hx0' : u i x - 40 * v i x = 0 := hx0
-    have hxF : x ∈ C.toChain.cuspFront_BIF i := by
+    have hxF : x ∈ C.toChain.cuspFront i := by
       rw [hfront_def, hNv x hx]
       rw [hNv x hx] at hx0'
       exact ⟨by norm_num, by linarith⟩
@@ -120,7 +120,7 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     constructor
     · rintro ⟨hxC, hxN⟩
       refine ⟨hxN, ?_⟩
-      have hG : P.coreLevel_BCG6K i (u i) x ≤ 40 := by
+      have hG : P.coreLevel i (u i) x ≤ 40 := by
         rw [hcore] at hxC
         exact hxC
       change u i x - 40 * v i x ≤ 0
@@ -129,30 +129,30 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     · rintro ⟨hxN, hx0⟩
       refine ⟨?_, hxN⟩
       rw [hcore]
-      change P.coreLevel_BCG6K i (u i) x ≤ 40
+      change P.coreLevel i (u i) x ≤ 40
       change u i x - 40 * v i x ≤ 0 at hx0
       rw [hNv x hxN] at hx0
       rw [hNG x hxN]
       linarith
 
-theorem exists_cuspExit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem exists_cuspExit {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ (Et : BoundaryTori W S.packet.cusp.count) (cc : CuspCores W Et),
       (∀ i, range (Et.torusMap i) = S.packet.cusp.component i) ∧
-      ∀ i, range (cc.piece i).map = C.toChain.cuspCore_BIF i ∧
+      ∀ i, range (cc.piece i).map = C.toChain.cuspCore i ∧
         (range fun t => (cc.piece i).map (cc.product i (t, iccEnd true))) =
-          C.toChain.cuspFront_BIF i ∧
+          C.toChain.cuspFront i ∧
         ∀ x ∈ cc.near i, cc.cuspFn i x =
-          chainBoundaryU_BCG6K C.toChain.E i x - 40 * chainBoundaryV_BCG6K C.toChain.E i x := by
-  have hE := C.bcg06_labelled_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ
-  have hpt := fun i => C.cuspPieceEmb_of_same_product_HCOL hrd hrd4 hrdc hprem hθ i (hE i)
+          chainBoundaryU C.toChain.E i x - 40 * chainBoundaryV C.toChain.E i x := by
+  have hE := C.labelled_product_embedding_on_chain hrd hrd4 hrdc hprem hθ
+  have hpt := fun i => C.cuspPieceEmb_of_same_product hrd hrd4 hrdc hprem hθ i (hE i)
   choose piece product hrange hend0 hend1 hemb hfaces using hpt
   choose F0 F1 hF1 hF0 hFall using hfaces
-  have hfn := fun i => C.cuspFnLink_OBD hrd hrd4 hrdc hprem hθ i
+  have hfn := fun i => C.cuspFnLink hrd hrd4 hrdc hprem hθ i
   choose near hnear hsm hreg hfront hcore using hfn
-  have hspec := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
+  have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
   have hdisj : Pairwise fun i j => Disjoint (range (piece i).map) (range (piece j).map) :=
     fun i j hij => by
       change Disjoint (range (piece i).map) (range (piece j).map)
@@ -167,7 +167,7 @@ theorem exists_cuspExit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       rw [← S.packet.cusp.covers]
       exact mem_iUnion.mpr ⟨i, hmem⟩
     exact hb
-  obtain ⟨Et, hext, hown, hclos⟩ := boundaryTori_of_pieces_HCOL W piece product hemb hbd hdisj
+  obtain ⟨Et, hext, hown, hclos⟩ := boundaryTori_of_pieces W piece product hemb hbd hdisj
   refine ⟨Et, { ports := ?_
                 piece := piece
                 product := product
@@ -175,8 +175,8 @@ theorem exists_cuspExit_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
                 collar_owned := hown
                 collar_closure_off := hclos
                 disjoint := hdisj
-                cuspFn := fun i x => chainBoundaryU_BCG6K C.toChain.E i x -
-                  40 * chainBoundaryV_BCG6K C.toChain.E i x
+                cuspFn := fun i x => chainBoundaryU C.toChain.E i x -
+                  40 * chainBoundaryV C.toChain.E i x
                 near := near
                 near_interior := hnear
                 fn_smooth := hsm

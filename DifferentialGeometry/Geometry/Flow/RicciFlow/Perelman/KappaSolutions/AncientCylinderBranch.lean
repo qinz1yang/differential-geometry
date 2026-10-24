@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Curvature.Cylinder.CylinderNullPlane
 import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
 import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

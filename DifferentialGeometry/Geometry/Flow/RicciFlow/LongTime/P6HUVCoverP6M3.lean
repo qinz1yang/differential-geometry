@@ -16,7 +16,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hclosC_of_cover_P6M3
+theorem ObservedHistory.hclosC_of_cover
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -134,7 +134,7 @@ theorem ObservedHistory.hclosC_of_cover_P6M3
   have htrρ : (Kh n).isTracedRegion (σ n) (y n) (ρb / Real.sqrt (R n)) (θb / R n) (Kb * R n) :=
     htrn.mono_radius (div_pos hρb hsR)
       (div_le_div_of_nonneg_right (by linarith) hsR.le)
-  exact seed_closure_of_survival_P6L3 (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) htrρ
+  exact seed_trace_edist_le_of_traced_ball_survival (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) htrρ
     (mul_nonneg hKb hRn.le) hℓ hrad hdn x₁ hx₁ j' hjσ tr v hvθ hvσ hv1.le hv2 x hzx τ hτθ
     (hτv.trans hvσ) hτ1 (lt_of_le_of_lt hτv hv2) (hwn.trans hτθ) h1 h2
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsInj
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,35 +18,35 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem thickSequenceHasHyperbolicSubsequence_S36 (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v R : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v R)
+    (hneg : EventuallyNegativeScalar F)
+    (hLTF03 : ∀ (S : LatePointSequence F) (a v R : ℝ),
+      SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v R)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
       ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
+      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
-          (s.history.activeStage (sliceTop_S8 s)) s.time) p r →
+          (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
+        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
     (w : ℝ)
     (hQ1 : ∀ w : ℝ, 0 < w → ∃ T a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
-        HasNormalizedSeed_S13 s p a v) :
-    ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w := by
+        HasNormalizedSeed s p a v) :
+    ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w := by
   intro hw S hS
-  obtain ⟨σ, hσ, H, hconv⟩ := exists_hyperbolic_subsequence_CX6 Hp hdec hneg hLTF03 S
-    (hjets_of_supplies_S36 Hp hdec hneg hLTF03 hW2 w hw hQ1 S hS)
-    (hinj_of_supplies_S36 Hp hdec hneg hLTF03 hW2 w hw hQ1 S hS)
-  exact ⟨σ, hσ, uliftModel_S13 H, hconv⟩
+  obtain ⟨σ, hσ, H, hconv⟩ := exists_hyperbolic_subsequence Hp hdec hneg hLTF03 S
+    (hjets_of_supplies Hp hdec hneg hLTF03 hW2 w hw hQ1 S hS)
+    (hinj_of_supplies Hp hdec hneg hLTF03 hW2 w hw hQ1 S hS)
+  exact ⟨σ, hσ, uliftModel H, hconv⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

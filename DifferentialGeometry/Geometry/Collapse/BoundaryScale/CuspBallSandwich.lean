@@ -250,8 +250,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
   have hHup := cuspMeasure_le_flat gT (hEm (r / lm)) fun p hp => hp.1
   have hFtop : ∀ ρ, μ₀ (E ρ) ≠ ⊤ := fun ρ => halfEllipsoid_measure_ne_top gT x z₁ ρ
   constructor
-  ·
-    have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ ballVolume g q r := by
+  · have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ ballVolume g q r := by
       calc ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp))
           ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2) * Real.exp (-(4 / 100))) *
             μ₀ (E (r / lp)) :=
@@ -265,8 +264,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
         _ ≤ ballVolume g q r := by rw [hV]; exact measure_mono hin1
     have := ENNReal.toReal_mono hVtop hENN
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hlmpos.le 3)] at this
-  ·
-    have hENN : ballVolume g q r ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
+  · have hENN : ballVolume g q r ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
       calc ballVolume g q r
           ≤ riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' E (r / lm))) := by
             rw [hV]; exact measure_mono hin2

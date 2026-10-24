@@ -2,6 +2,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 import DifferentialGeometry.Analysis.Estimates.ExponentialSums
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

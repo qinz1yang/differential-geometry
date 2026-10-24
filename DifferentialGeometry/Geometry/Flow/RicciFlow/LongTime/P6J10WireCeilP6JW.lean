@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CoreSurviveP6JC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CrossSlabProtCXJD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10ExtendAtCeilingCXJF2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem crossSlab_numerics_core_P6JW {ρ Kc Qb r c R L D T : ℝ} (hKc : 0 < Kc) (hQb : 0 < Qb)
+theorem crossSlab_numerics_core {ρ Kc Qb r c R L D T : ℝ} (hKc : 0 < Kc) (hQb : 0 < Qb)
     (hc : 0 < c) (hcr : c ≤ r / 50) (hcK : c ≤ 1 / Real.sqrt Kc)
     (hcρ : c ≤ ρ / Real.sqrt (2 * Qb)) (hR1 : 1 ≤ R)
     (hL1 : D + 8 * T / c < L / 2) (hL2 : 2 * (ρ / Real.sqrt (2 * Qb)) ≤ L / 2) :
@@ -64,7 +65,7 @@ theorem crossSlab_numerics_core_P6JW {ρ Kc Qb r c R L D T : ℝ} (hKc : 0 < Kc)
     rw [key (Real.sqrt R) hs R hs2, ← add_div]
     exact (div_lt_div_iff_of_pos_right hs).2 hL1
 
-theorem crossSlab_numerics_P6JW {C2' Qb r : ℝ} (hC2 : 0 ≤ C2') (hQb : 1 ≤ Qb) (hr : 0 < r) :
+theorem crossSlab_numerics {C2' Qb r : ℝ} (hC2 : 0 ≤ C2') (hQb : 1 ≤ Qb) (hr : 0 < r) :
     ∃ c : ℝ, 0 < c ∧ ∀ {R L D T : ℝ}, 1 ≤ R → D + 8 * T / c < L / 2 →
       2 * (localPropagationRadius C2' / Real.sqrt (2 * Qb)) ≤ L / 2 →
       ∃ ℓ K : ℝ, 0 < ℓ ∧ K * ℓ ^ 2 ≤ 1 ∧ ℓ ≤ r / 50 ∧ 1 / r ^ 2 ≤ K ∧
@@ -84,13 +85,13 @@ theorem crossSlab_numerics_P6JW {C2' Qb r : ℝ} (hC2 : 0 ≤ C2') (hQb : 1 ≤ 
     lt_min (lt_min (by linarith) (one_div_pos.2 hsK)) (div_pos hρ hQ2)
   refine ⟨_, hc, ?_⟩
   intro R L D T hR1 hL1 hL2
-  exact ⟨_, _, crossSlab_numerics_core_P6JW hKc (by linarith) hc
+  exact ⟨_, _, crossSlab_numerics_core hKc (by linarith) hc
     ((min_le_left _ _).trans (min_le_left _ _)) ((min_le_left _ _).trans (min_le_right _ _))
     (min_le_right _ _) hR1 hL1 hL2⟩
 
 namespace ObservedHistory
 
-theorem hceil_of_firstExit_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
+theorem hceil_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     (hC2 : 0 ≤ C2') (hr : 0 < r)
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -150,9 +151,9 @@ theorem hceil_of_firstExit_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
-  obtain ⟨ε₀, hε₀, hCX⟩ := exists_crossSlab_ceiling_CXJD.{u}
+  obtain ⟨ε₀, hε₀, hCX⟩ := exists_crossSlab_ceiling.{u}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQ1 hr
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQ1 hr
   intro D T hD hT hstep
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ ε₀ :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hε₀)
@@ -177,7 +178,7 @@ theorem hceil_of_firstExit_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball
     (hcan n) (hDm n) ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hscale n e he b (lt_of_le_of_lt haS hlt)) hx (hfin n) hmarg v hwv hvσ
 
-theorem hceil_of_firstExit_extendAt_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
+theorem hceil_of_firstExit_extendAt {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -246,9 +247,9 @@ theorem hceil_of_firstExit_extendAt_P6JW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling.{u}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQ1 hr
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQ1 hr
   intro D T hD hT hstep
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ ε₀ :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hε₀)
@@ -278,7 +279,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_noJ10_firstExit_P6JW
+theorem hsurvive_noJ10_firstExit
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -375,9 +376,9 @@ theorem hsurvive_noJ10_firstExit_P6JW
           (A / Real.sqrt (R n)),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Cball * R n) →
       (Hs n).isTracedRegion (ts n) (ys n) (A / Real.sqrt (R n)) (T / R n) (K * R n) :=
-  hsurvive_noJ10_P6JC hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+  hsurvive_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hRlim (le_max_right _ _)
-    (ObservedHistory.hceil_of_firstExit_extendAt_P6JW hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts
+    (ObservedHistory.hceil_of_firstExit_extendAt hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts
       haT hsT has pT hsmall hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood le_rfl hwin
       hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hscaleX hfinX)
 

@@ -18,7 +18,7 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-theorem exists_circle_trivialization_of_proper_submersion_EFE
+theorem exists_circle_trivialization_of_proper_submersion
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (f : M → N) (hf : ContMDiff I J ∞ f) (hproper : IsProperMap f)
     (hreg : ∀ x, Function.Surjective (mfderiv I J f x))

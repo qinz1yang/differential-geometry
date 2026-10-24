@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance radialEdgeEndEmpty_CornerConsumerJN74 : IsEmpty radialRows74.edge.EdgeEnd :=
   radialEdgeEnd_isEmpty74
@@ -23,10 +23,10 @@ theorem radialVertexSide74 {x : carrier.Carrier}
     (hx : x ∈ radialSlims.residualNear radialResidualFace) :
     x ∈ radialSlims.rowSet (radialSlims.residualOwner radialResidualFace) ↔
       radialSlims.residualFn radialResidualFace x ≤ 0 :=
-  SlimPiecesV2.vertexSide_JN74 (S := radialSlims) (F := radialResidualFace) hx
+  SlimPieces.vertexSide (S := radialSlims) (F := radialResidualFace) hx
 
 theorem radialCornerFacts74_nonempty : Nonempty (CornerCutFacts74 radialFaces74 radialRims74) :=
-  exists_cornerCutFacts_JN74 (fun (e : radialRows74.edge.EdgeEnd) => isEmptyElim e)
+  exists_cornerCutFacts (fun (e : radialRows74.edge.EdgeEnd) => isEmptyElim e)
     (fun (e : radialRows74.edge.EdgeEnd) => isEmptyElim e)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

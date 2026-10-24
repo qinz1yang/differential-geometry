@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.ThinBoundary
 import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
+import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def CuspEmbedding.ofTruncation_C4 {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbolicModel.{u}}
+def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbolicModel.{u}}
     (T : HyperbolicTruncation H) (i : Fin T.count)
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ)
     (f : H.Carrier → W.Carrier) (Uo : Opens H.Carrier)
@@ -24,13 +25,13 @@ def CuspEmbedding.ofTruncation_C4 {W : CompactCarrier.{u}} {H : FiniteVolumeHype
     (herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm H.metric (T.cuspMap i p) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError_C4 g H.metric f) k (T.cuspMap i p)) ≤ δ)
+          (rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ)
     (X : Set W.Carrier)
     (hemb : _root_.Topology.IsEmbedding (fun p : cuspDomain => (f ∘ T.cuspMap i) p))
     (hslice : Set.range (fun t : Topology.Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)
     (hX : X ⊆ W.model.boundary W.Carrier) :
     CuspEmbedding W g K δ X :=
-  CuspEmbedding.ofSlice_C4 (T.cusp i) (f ∘ T.cuspMap i)
+  LongTime.CuspEmbedding.ofSlice (T.cusp i) (f ∘ T.cuspMap i)
     ((hf.comp (T.cuspEmbedding i).contMDiff.contMDiffOn hrange).of_le
       (by exact_mod_cast le_top))
     hemb
@@ -42,7 +43,7 @@ def CuspEmbedding.ofTruncation_C4 {W : CompactCarrier.{u}} {H : FiniteVolumeHype
       have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) p :=
         (T.cuspEmbedding i).contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
       rw [mfderiv_comp p hfd hφd] at h
-      exact cuspMap_immersion_C4 T i p (himm _ hyU h))
-    hslice hX (cuspMetricErrorBound_of_H_C4 T i g K δ f Uo hrange hf himm herr)
+      exact cuspMap_immersion T i p (himm _ hyU h))
+    hslice hX (cuspMetricErrorBound_of_H T i g K δ f Uo hrange hf himm herr)
 
 end DifferentialGeometry.RicciFlow.LongTime

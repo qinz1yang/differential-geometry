@@ -34,19 +34,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem SlimCentreOn.abs_deriv_le_KC3_BAUGP {β₁ : ℝ} {i j : X}
+theorem SlimCentreOn.abs_deriv_le {β₁ : ℝ} {i j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσ : 0 ≤ 1 + σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) c.coord_BCG2 x w| ≤
+    |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) c.coord x w| ≤
       (1 + σs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
   have hrj := hρ j
-  have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord_BCG2 x :=
-    (c.contMDiffOn_coord_BAUGA.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
+  have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord x :=
+    (c.contMDiffOn_coord.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
     (fun y _ z _ => slimCentre_coord_lipschitz_KA2_BAUGP c hσ y z) w
   rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
-  calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) c.coord_BCG2 x w|
+  calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) c.coord x w|
       ≤ ρ j / ρ i * ((1 + σs) / ρ j * Real.sqrt (g.inner x w w)) :=
         mul_le_mul_of_nonneg_left h (div_pos hrj hri).le
     _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
@@ -57,17 +57,17 @@ theorem egp04_slim_saturation_KC3_BAUGP
     {E a : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hβL : β 1 ≤ 1 / (1000 * (1000000 * Δ))) (hσs0 : 0 < σs) (hσs12 : σs ≤ 1 / 12)
     {i j : X} (hi : i ∈ L.edgeB.centres) (hjc : j ∈ L.slim.centres)
-    (hj : (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
+    (hj : (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
     (ha : a = 1 ∨ a = -1)
-    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * sgpRaw_BAUGP L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
-      ρ j / ρ i * sgpRaw_BAUGP L.slim j i| < E) :
+    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * slimRaw L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
+      ρ j / ρ i * slimRaw L.slim j i| < E) :
     ∀ x ∈ ball i (20 * Δ * ρ i), x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ 0 < σc ∧
       0 ≤ (7 * β 1 + 2 * E) / (200 * Δ) ∧ ∃ v : TangentSpace 𝓘(ℝ, E3) x,
         (ρ i)⁻¹ ^ 2 * g.inner x v v = 1 ∧
         1 - (σs + (7 * β 1 + 2 * E) / (200 * Δ)) ≤
-          ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord_BCG2 x v ∧
+          ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x v ∧
         1 - (σc + (7 * β 1 + 2 * E) / (200 * Δ)) ≤
-          a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v := by
+          a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v := by
   intro x hx
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
@@ -75,7 +75,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨y₀, hy1, hy2⟩ := hj
-  have hsl := fc18_slim_row_BAUGP L hΔ0 hjc
+  have hsl := slim_support L hΔ0 hjc
   have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
     ⟨y₀, hsl.1 hy1, hy2⟩
   have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -90,11 +90,11 @@ theorem egp04_slim_saturation_KC3_BAUGP
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hΔρj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
   have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
-    (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball
+    (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball
       (mul_le_mul_of_nonneg_right (by linarith only [hΔ0]) hrj.le))
   have hxj : dist x j < 92 / 100 * (1000000 * Δ) * ρ j := hsub hx
   have hxjR : (ρ j)⁻¹ * dist x j < 92 / 100 * (1000000 * Δ) :=
-    inv_mul_dist_lt_of_mem_ball_LC87 hrj (hsub hx)
+    inv_mul_dist_lt_of_mem_ball hrj (hsub hx)
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hx6 : x ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by linarith only [hxj, hΔρj])
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
@@ -105,8 +105,8 @@ theorem egp04_slim_saturation_KC3_BAUGP
   have hρij : 99 / 100 * ρ i < ρ j := by
     have := (lt_div_iff₀ hri).mp hs1
     linarith only [this]
-  have hraw : ∀ p, sgpRaw_BAUGP L.slim j p = (sgpSplitMap_BAUGP (L.slim.centre j hjc) p).fst :=
-    sgpRaw_of_mem_BAUGP L.slim hjc
+  have hraw : ∀ p, slimRaw L.slim j p = (splitMap (L.slim.centre j hjc) p).fst :=
+    slim_raw_of_mem L.slim hjc
   let Sj := L.slim.centre j hjc
   let _ := Sj.instZ
   have hb0 : 0 < β 1 := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Sj.Z))
@@ -121,7 +121,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Sj.Z
+  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]
@@ -129,7 +129,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
   change (ρ j)⁻¹ * dist y j < |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 at hyR
   change abs ((ρ j)⁻¹ * dist x y - |10 * Lw|) < 3 * β 1 at hyd
   rw [hL10] at hyR hyd
-  change |(sgpSplitMap_BAUGP Sj y).fst - (sgpSplitMap_BAUGP Sj x).fst - 10 * Lw| < 2 * β 1 at hyu
+  change |(splitMap Sj y).fst - (splitMap Sj x).fst - 10 * Lw| < 2 * β 1 at hyu
   rw [← hraw, ← hraw] at hyu
   have hyjR : (ρ j)⁻¹ * dist y j < 12 * Lw := by linarith only [hyR, hxjR, hb1, hLw, hΔ0]
   have hdj1 : 10 * Lw - 3 * β 1 < (ρ j)⁻¹ * dist x y := by linarith only [(abs_lt.mp hyd).1]
@@ -165,7 +165,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
       have := hΔρj.le
       linarith only [this]
     linarith only [this, hdxy]
-  have htS := SlimCentreOn.test_at_scale_KC2_BAUGP Sj hri hx6 hyS hsepS v hv hgeo
+  have htS := SlimCentreOn.test_at_scale Sj hri hx6 hyS hsepS v hv hgeo
   have hℓ200 : 200 * Δ ≤ ℓ := by
     rw [hℓs]
     have h1 : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hdj1, hb1, hLw, hΔ0]
@@ -190,7 +190,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
   obtain ⟨z, hzdef⟩ : ∃ z : X, z = rescaledGeodesic (200 * Δ) := ⟨_, rfl⟩
   have hz : (ρ i)⁻¹ * dist x z = 200 * Δ ∧ (ρ i)⁻¹ * dist z y = ℓ - 200 * Δ := by
     rw [hzdef]
-    exact geodesic_point_dist_KC2_BAUGP g hmetric hri v hv hgeo (by positivity) hℓ200
+    exact dist_intrinsicGeodesic_eq_of_minimizing g hmetric hri v hv hgeo (by positivity) hℓ200
   obtain ⟨hz1, hz2⟩ := hz
   have hgz : rescaledGeodesic ((ρ i)⁻¹ * dist x z) = z := by
     rw [hz1, hzdef]
@@ -208,7 +208,7 @@ theorem egp04_slim_saturation_KC3_BAUGP
     rw [dist_comm z x] at ht
     linarith only [ht, hdxz, hxi, hΔρi]
   have hsepz : 100 * Δ * ρ i < dist x z := by linarith only [hdxz, hΔρi]
-  have htE := L.edgeB.test_at_scale_KC2_BAUGP hi hri hx100i hz1000 hsepz v hv hgz
+  have htE := L.edgeB.test_at_scale hi hri hx100i hz1000 hsepz v hv hgz
   rw [div_self hri.ne', one_mul, one_mul, hz1] at htE
   have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) htE
   have hzjR : (ρ j)⁻¹ * dist z j < (β 1)⁻¹ := by
@@ -224,30 +224,30 @@ theorem egp04_slim_saturation_KC3_BAUGP
   have hyjB : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by linarith only [hyjR, hbinv, hLw, hΔ0]
   have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ j _ (β 1) Sj.split y hyjB z hzjR
-  change |dist (sgpSplitMap_BAUGP Sj y) (sgpSplitMap_BAUGP Sj z) - (ρ j)⁻¹ * dist y z| ≤ β 1 at hdist
-  have hfst := WithLp.dist_fst_le (sgpSplitMap_BAUGP Sj y) (sgpSplitMap_BAUGP Sj z)
+  change |dist (splitMap Sj y) (splitMap Sj z) - (ρ j)⁻¹ * dist y z| ≤ β 1 at hdist
+  have hfst := WithLp.dist_fst_le (splitMap Sj y) (splitMap Sj z)
   rw [Real.dist_eq] at hfst
-  have hyz : sgpRaw_BAUGP L.slim j y - sgpRaw_BAUGP L.slim j z ≤ (ρ j)⁻¹ * dist y z + β 1 := by
+  have hyz : slimRaw L.slim j y - slimRaw L.slim j z ≤ (ρ j)⁻¹ * dist y z + β 1 := by
     rw [hraw, hraw]
-    linarith only [hfst, le_abs_self ((sgpSplitMap_BAUGP Sj y).fst - (sgpSplitMap_BAUGP Sj z).fst), (abs_le.mp hdist).2]
+    linarith only [hfst, le_abs_self ((splitMap Sj y).fst - (splitMap Sj z).fst), (abs_le.mp hdist).2]
   have hyzi : ρ j / ρ i * ((ρ j)⁻¹ * dist y z) = ℓ - 200 * Δ := by
     rw [← hz2, dist_comm y z]
     field_simp
-  set Gj := ρ j / ρ i * (sgpRaw_BAUGP L.slim j y - sgpRaw_BAUGP L.slim j x) with hGj
+  set Gj := ρ j / ρ i * (slimRaw L.slim j y - slimRaw L.slim j x) with hGj
   set Gi := a * (egpRaw_BAUGP L.edgeB i z - egpRaw_BAUGP L.edgeB i x) with hGi
-  obtain ⟨hGj2, hGi1⟩ := slim_gains_KC3 hsj hs2 hb0 hyu hdj2 hℓs hyz hyzi (hER x hx600)
+  obtain ⟨hGj2, hGi1⟩ := slim_gains hsj hs2 hb0 hyu hdj2 hℓs hyz hyzi (hER x hx600)
     (hER z hz600) ha
   have h200 : 0 < 200 * Δ := by positivity
   have he0 : 0 ≤ 7 * β 1 + 2 * E := by positivity
-  have htesti : |a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v - Gi / (200 * Δ)| ≤ σc := by
-    have he : a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v - Gi / (200 * Δ) =
-        a * (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v -
+  have htesti : |a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v - Gi / (200 * Δ)| ≤ σc := by
+    have he : a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v - Gi / (200 * Δ) =
+        a * (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v -
           (egpRaw_BAUGP L.edgeB i z - egpRaw_BAUGP L.edgeB i x) / (200 * Δ)) := by
       rw [hGi]; ring
     rw [he, abs_mul, habs, one_mul]
     exact htE.le
-  have htestj : |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) Sj.coord_BCG2 x v - Gj / ℓ| ≤ σs := by
-    have he : Gj / ℓ = ρ j / ρ i * ((sgpSplitMap_BAUGP Sj y).fst - (sgpSplitMap_BAUGP Sj x).fst) / ℓ := by
+  have htestj : |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) Sj.coord x v - Gj / ℓ| ≤ σs := by
+    have he : Gj / ℓ = ρ j / ρ i * ((splitMap Sj y).fst - (splitMap Sj x).fst) / ℓ := by
       rw [hGj, hraw, hraw]
     rw [he]
     exact htS.le
@@ -262,14 +262,14 @@ theorem egp04_slim_derivative_pair_KC3_BAUGP
     (hβL : β 1 ≤ 1 / (1000 * (1000000 * Δ))) (hE : E ≤ θ ^ 2 / 10 ^ 8)
     (hσc : σc ≤ θ ^ 2 / 10 ^ 8) (hσs0 : 0 < σs) (hσs : σs ≤ θ ^ 2 / 10 ^ 8)
     {i j : X} (hi : i ∈ L.edgeB.centres) (hjc : j ∈ L.slim.centres)
-    (hj : (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
+    (hj : (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
     (ha : a = 1 ∨ a = -1)
-    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * sgpRaw_BAUGP L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
-      ρ j / ρ i * sgpRaw_BAUGP L.slim j i| < E) :
+    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * slimRaw L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
+      ρ j / ρ i * slimRaw L.slim j i| < E) :
     ∀ x ∈ ball i (20 * Δ * ρ i), ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-        |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord_BCG2 x w -
-          a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x w| < θ := by
+        |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x w -
+          a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x w| < θ := by
   intro x hx w hw
   have hσs12 : σs ≤ 1 / 12 := by
     have : θ ^ 2 ≤ 1 := by nlinarith only [hθ, hθ1]
@@ -285,39 +285,39 @@ theorem egp04_slim_derivative_pair_KC3_BAUGP
   have hεs0 : 0 ≤ εs := by rw [hεs]; exact add_nonneg (add_nonneg hσc0.le hσs0.le) hfrac0
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
     rw [hεs]
-    exact slim_eps_budget_KC3 hθ hσc hσs (slim_frac_budget_KC3 hΔ hβθ hE)
+    exact slim_eps_budget hθ hσc hσs (slim_frac_budget hΔ hβθ hE)
   have hDj : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-      |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord_BCG2 x) w| ≤
+      |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x) w| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
     intro w
     rw [smul_apply, smul_eq_mul]
-    refine ((L.slim.centre j hjc).abs_deriv_le_KC3_BAUGP (by linarith only [hσs0]) hx6 w).trans ?_
+    refine ((L.slim.centre j hjc).abs_deriv_le (by linarith only [hσs0]) hx6 w).trans ?_
     gcongr
     linarith only [hεs, hσc0, hfrac0]
   have hDi : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-      |(a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x) w| ≤
+      |(a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x) w| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
     intro w
     have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
     rw [smul_apply, smul_eq_mul, abs_mul, habs, one_mul]
-    have h := L.edgeB.abs_deriv_le_KC2_BAUGP (i := i) (by linarith only [hσc0]) hi hx100i w
+    have h := L.edgeB.abs_deriv_le (i := i) (by linarith only [hσc0]) hi hx100i w
     rw [div_self (hρ i).ne', one_mul] at h
     refine h.trans ?_
     gcongr
     linarith only [hεs, hσs0, hfrac0]
-  have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2)
-    (pow_pos (inv_pos.mpr (hρ i)) 2) ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord_BCG2 x)
-    (a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x) hεs0 hDj hDi v hv
+  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
+    (pow_pos (inv_pos.mpr (hρ i)) 2) ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x)
+    (a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x) hεs0 hDj hDi v hv
     (by rw [smul_apply, smul_eq_mul]; linarith only [hsj', hεs, hσc0])
     (by rw [smul_apply, smul_eq_mul]; linarith only [hsi, hεs, hσs0]) w hw
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
-  exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
+  exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
 end Pair
 
 section Row
 
-theorem egp04_slim_derivative_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem slim_block_derivative_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -329,13 +329,13 @@ theorem egp04_slim_derivative_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → ∀ i ∈ L.edgeB.centres, ∀ j (hj : j ∈ L.slim.centres),
-          (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+          (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
             ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-              |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord_BCG2 x w -
-                a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x w| < θ := by
+              |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord x w -
+                a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := raw_alignment_edge hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -363,7 +363,7 @@ theorem slim_meeting_ball_KC3_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
     (hjc : j ∈ L.slim.centres)
-    (hj : (tsupport (L.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty) :
+    (hj : (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty) :
     ρ j / ρ i < 101 / 100 ∧ ball i (20 * Δ * ρ i) ⊆ ball j (10 ^ 6 * Δ * ρ j) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
@@ -371,7 +371,7 @@ theorem slim_meeting_ball_KC3_BAUGP
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨y₀, hy1, hy2⟩ := hj
-  have hsl := fc18_slim_row_BAUGP L hΔ0 hjc
+  have hsl := slim_support L hΔ0 hjc
   have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
     ⟨y₀, hsl.1 hy1, hy2⟩
   have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -383,7 +383,7 @@ theorem slim_meeting_ball_KC3_BAUGP
   obtain ⟨-, hs2, -, h4⟩ := support_meeting_sharp_bounds hρL hri hrj (a := 20 * Δ)
     (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; exact hΛ1)
     (by rw [hc]; exact hΛ2) hm
-  refine ⟨hs2, (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball ?_)⟩
+  refine ⟨hs2, (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball ?_)⟩
   exact mul_le_mul_of_nonneg_right (by linarith only [hΔ0]) hrj.le
 
 theorem egp04_slim_value_pair_KC3_BAUGP
@@ -391,13 +391,13 @@ theorem egp04_slim_value_pair_KC3_BAUGP
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hE : E ≤ θ ^ 2 / 10 ^ 8) (hμ : μ * Δ < θ / 100)
     (hvs : vs < θ / 100) {i j : X} (hi : i ∈ P.edgeB.centres) (hjc : j ∈ P.slim.centres)
-    (hj : (tsupport (P.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
+    (hj : (tsupport (P.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty)
     (ha : a = 1 ∨ a = -1)
-    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * sgpRaw_BAUGP P.slim j x - a * egpRaw_BAUGP P.edgeB i x -
-      ρ j / ρ i * sgpRaw_BAUGP P.slim j i| < E) :
+    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * slimRaw P.slim j x - a * egpRaw_BAUGP P.edgeB i x -
+      ρ j / ρ i * slimRaw P.slim j i| < E) :
     ∀ x ∈ ball i (20 * Δ * ρ i),
-      |ρ j / ρ i * (P.slim.centre j hjc).coord_BCG2 x -
-        (a * P.edgeB.coord_BAUGA i x + ρ j / ρ i * sgpRaw_BAUGP P.slim j i)| < θ := by
+      |ρ j / ρ i * (P.slim.centre j hjc).coord x -
+        (a * P.edgeB.coord i x + ρ j / ρ i * slimRaw P.slim j i)| < θ := by
   intro x hx
   obtain ⟨hs2, hsub⟩ := slim_meeting_ball_KC3_BAUGP P.toLocalPacketsOnB hΔ hΛ hLΛ hjc hj
   have hri := hρ i
@@ -406,8 +406,8 @@ theorem egp04_slim_value_pair_KC3_BAUGP
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
-  exact egp04_slim_value_arith_KC3 (div_pos (hρ j) hri) hs2 ha
-    (P.slim_value_sgpRaw_BAUGP hjc (hsub hx)) (P.edgeB.value_KC2_BAUGP hi hx100i) (hER x hx600) hθ hθ1 hE hμ
+  exact slim_value_arith (div_pos (hρ j) hri) hs2 ha
+    (P.slim_value_sgpRaw hjc (hsub hx)) (P.edgeB.value hi hx100i) (hER x hx600) hθ hθ1 hE hμ
     hvs
 
 end Pair
@@ -426,23 +426,23 @@ theorem egp04_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → ∀ i ∈ P.edgeB.centres,
-          (∀ j ∈ egpEdgeList_BAUGP P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (20 * Δ * ρ i),
-              |ρ j / ρ i * P.edgeB.coord_BAUGA j x -
-                  (a * P.edgeB.coord_BAUGA i x + ρ j / ρ i * egpRaw_BAUGP P.edgeB j i)| < θ ∧
+              |ρ j / ρ i * P.edgeB.coord j x -
+                  (a * P.edgeB.coord i x + ρ j / ρ i * egpRaw_BAUGP P.edgeB j i)| < θ ∧
                 ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA j) x w -
-                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w| < θ) ∧
+                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x w -
+                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ) ∧
           ∀ j (hj : j ∈ P.slim.centres),
-            (tsupport (P.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+            (tsupport (P.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
             ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-              |ρ j / ρ i * (P.slim.centre j hj).coord_BCG2 x -
-                  (a * P.edgeB.coord_BAUGA i x + ρ j / ρ i * sgpRaw_BAUGP P.slim j i)| < θ ∧
+              |ρ j / ρ i * (P.slim.centre j hj).coord x -
+                  (a * P.edgeB.coord i x + ρ j / ρ i * slimRaw P.slim j i)| < θ ∧
                 ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord_BCG2 x w -
-                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w| < θ := by
+                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w -
+                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := raw_alignment_edge hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -453,7 +453,7 @@ theorem egp04_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj hmeet => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, egp04_edge_pair_KC2_BAUGP P.toLocalPacketsOnB hΔ hθ hθ1 hΛ hLΛ hμ hτ
+    exact ⟨a, ha, edge_affine_comparison_pair P.toLocalPacketsOnB hΔ hθ hθ1 hΛ hLΛ hμ hτ
       (hb.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hb.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hμΔ hi hj ha hER⟩
   · obtain ⟨a, ha, hER⟩ := hsl j ⟨hj, hmeet⟩
@@ -479,13 +479,13 @@ theorem egp04_slim_at_centre_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → ∀ i ∈ P.edgeB.centres,
           ∀ j (hj : j ∈ P.slim.centres),
-            (tsupport (P.slim.cutoff_BCNT j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
+            (tsupport (P.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
             ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
-              |ρ j / ρ i * (P.slim.centre j hj).coord_BCG2 i -
-                  (a * P.edgeB.coord_BAUGA i i + ρ j / ρ i * sgpRaw_BAUGP P.slim j i)| < θ ∧
+              |ρ j / ρ i * (P.slim.centre j hj).coord i -
+                  (a * P.edgeB.coord i i + ρ j / ρ i * slimRaw P.slim j i)| < θ ∧
                 ∀ w : TangentSpace 𝓘(ℝ, E3) i, (ρ i)⁻¹ ^ 2 * g.inner i w w = 1 →
-                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord_BCG2 i w -
-                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) i w| < θ := by
+                  |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord i w -
+                    a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) i w| < θ := by
   obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := egp04_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs

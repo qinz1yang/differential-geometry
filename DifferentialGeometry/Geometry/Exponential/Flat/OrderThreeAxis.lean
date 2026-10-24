@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
+import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
 
 set_option autoImplicit false
 
@@ -15,99 +16,24 @@ namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem orderThree_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
-    (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) :
-    LinearMap.trace ℝ E3 L.toLinearMap = 0 ∧
-      LinearMap.trace ℝ E3 (L ^ 2).toLinearMap = 0 := by
-  classical
-  let e := EuclideanSpace.basisFun (Fin 3) ℝ
-  let A := LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap
-  have hlin : L.toLinearMap ^ 3 = 1 :=
-    congrArg (fun K : E3 ≃ₗᵢ[ℝ] E3 => K.toLinearMap) hp
-  have hA3 : A ^ 3 = 1 := by
-    change (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap) ^ 3 = 1
-    rw [LinearMap.toMatrix_pow, hlin, LinearMap.toMatrix_one]
-  have hu := L.toMatrix_mem_unitaryGroup e e
-  have horth : A.transpose * A = 1 := by
-    have hs := Unitary.star_mul_self_of_mem hu
-    change (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).transpose *
-      LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap = 1
-    simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
-      using hs
-  have hdetpos : 0 < A.det := by
-    change 0 < (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).det
-    rw [LinearMap.det_toMatrix]
-    exact hpos
-  have hdet : A.det = 1 :=
-    (pow_eq_one_iff_of_nonneg hdetpos.le (by decide : (3 : ℕ) ≠ 0)).mp
-      (by rw [← Matrix.det_pow, hA3, Matrix.det_one])
-  have hAn : A ≠ 1 := by
-    intro he
-    apply hne
-    have hl : L.toLinearMap = 1 :=
-      (LinearMap.toMatrix e.toBasis e.toBasis).injective
-        (he.trans (LinearMap.toMatrix_one e.toBasis).symm)
-    apply LinearIsometryEquiv.ext
-    intro x
-    exact congrArg (fun f : E3 →ₗ[ℝ] E3 => f x) hl
-  have htrA : A.trace = 0 := orthogonal_nontrivial_cube_trace A horth hdet hA3 hAn
-  have htrace : LinearMap.trace ℝ E3 L.toLinearMap = 0 := by
-    rw [LinearMap.trace_eq_matrix_trace ℝ e.toBasis]
-    exact htrA
-  have htrace2 : LinearMap.trace ℝ E3 (L ^ 2).toLinearMap = 0 := by
-    have hl2 : (L ^ 2).toLinearMap = L.toLinearMap ^ 2 := rfl
-    rw [hl2, LinearMap.trace_eq_matrix_trace ℝ e.toBasis, ← LinearMap.toMatrix_pow]
-    exact (orthogonal_cube_trace_square A horth hA3).trans htrA
-  exact ⟨htrace, htrace2⟩
-
 theorem orderThree_fixedVector_uniqueLine (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
     (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
     (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
-  classical
-  obtain ⟨htrace, htrace2⟩ := orderThree_trace_pair L hp hne hpos
   have horder : orderOf L = 3 := by
     rcases (Nat.dvd_prime Nat.prime_three).mp (orderOf_dvd_of_pow_eq_one hp) with h | h
     · exact False.elim (hne (orderOf_eq_one_iff.mp h))
     · exact h
-  have hf : IsOfFinOrder L := isOfFinOrder_iff_pow_eq_one.mpr ⟨3, by decide, hp⟩
-  let H := Subgroup.zpowers L
-  let instFinite : Finite H := finite_zpowers.mpr hf
-  let instFintype : Fintype H := Fintype.ofFinite H
-  let rho : Representation ℝ H E3 :=
-    { toFun := fun g => g.val.toLinearMap
-      map_one' := rfl
-      map_mul' := by intro g h; rfl }
-  have hcard : Nat.card H = 3 := (Nat.card_zpowers L).trans horder
-  let instInverse : Invertible (Nat.card H : ℝ) :=
-    invertibleOfNonzero (by rw [hcard]; norm_num)
-  have htraceOne : LinearMap.trace ℝ E3 (1 : E3 ≃ₗᵢ[ℝ] E3).toLinearMap = 3 := by
-    change LinearMap.trace ℝ E3 (1 : E3 →ₗ[ℝ] E3) = 3
-    simp [LinearMap.trace_one]
-  have hsum : (∑ g : H, Representation.character rho g) = 3 := by
-    have he : (∑ g : H, Representation.character rho g) =
-        ∑ i : Fin (orderOf L), LinearMap.trace ℝ E3 (L ^ (i : ℕ)).toLinearMap := by
-      symm
-      exact Fintype.sum_equiv (finEquivZPowers hf) _ _ (by intro i; rfl)
-    rw [he, horder, Fin.sum_univ_three]
-    norm_num [htrace, htrace2, htraceOne, LinearMap.trace_one]
-  have hrank : finrank ℝ (Representation.invariants rho) = 1 := by
-    have he := Representation.card_inv_mul_sum_char_eq_finrank rho
-    rw [hcard, hsum] at he
-    norm_num at he
-    exact_mod_cast he.symm
-  let g0 : H := ⟨L, Subgroup.mem_zpowers L⟩
-  have hg0 : ∀ x : H, x ∈ Subgroup.zpowers g0 := by
-    intro x
-    obtain ⟨n, hn⟩ := x.property
-    refine ⟨n, ?_⟩
-    apply Subtype.ext
-    exact hn
-  have hqm : q ∈ Representation.invariants rho :=
-    (Representation.mem_invariants_iff_of_forall_mem_zpowers rho g0 hg0 q).mpr hfixq
-  have hvm : v ∈ Representation.invariants rho :=
-    (Representation.mem_invariants_iff_of_forall_mem_zpowers rho g0 hg0 v).mpr hfixv
-  rw [eq_span_singleton_of_mem_of_finrank_eq_one hrank hqm hq] at hvm
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvm
+  have hrank :=
+    DifferentialGeometry.Geometry.Affine.finrank_fixedSpace_eq_one_of_order_mem
+      L (Or.inr (Or.inl horder)) hpos
+  have hqmem : q ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
+    LinearMap.mem_ker.mpr (by simp [hfixq])
+  have hvmem : v ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
+    LinearMap.mem_ker.mpr (by simp [hfixv])
+  have hspan : LinearMap.ker (L.toLinearMap - LinearMap.id) = Submodule.span ℝ {q} :=
+    eq_span_singleton_of_mem_of_finrank_eq_one hrank hqmem hq
+  rw [hspan] at hvmem
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvmem
   exact ⟨a, ha.symm⟩
 
 theorem orderThree_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)

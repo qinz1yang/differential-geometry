@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,24 +36,24 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem laterSplit_basesCore_BBP
-    (hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st =>
-      C.toChain.laterV2_BAUGD st x)) :
-    Nonempty (BoundaryLaterSplit_BIFc C.toChain C.baseSource_BBP C.baseSet_BBP) :=
-  ⟨C.toChain.laterSplit_V2_BAUGD C.baseSource_BBP C.baseSet_BBP
-    (fun st _ hp => C.baseSource_plateau_BBP st hp) (fun st => C.baseSet_eq_later_native_BBP st)
+    (hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap st '' C.baseSource st =>
+      C.toChain.later st x)) :
+    Nonempty (BoundaryLaterSplit C.toChain C.baseSource C.baseSet) :=
+  ⟨C.toChain.laterSplit C.baseSource C.baseSet
+    (fun st _ hp => C.baseSource_plateau st hp) (fun st => C.baseSet_eq_later_native st)
     hemb⟩
 
 include C in
 theorem basesCore_source_base_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) :
-    (C.basesCore_BBP hβ2 hγ hσ hb).source = C.baseSource_BBP ∧
-      (C.basesCore_BBP hβ2 hγ hσ hb).base = C.baseSet_BBP :=
+    (C.basesCore hβ2 hγ hσ hb).source = C.baseSource ∧
+      (C.basesCore hβ2 hγ hσ hb).base = C.baseSet :=
   ⟨rfl, rfl⟩
 
 end BoundaryGaf02ChainE

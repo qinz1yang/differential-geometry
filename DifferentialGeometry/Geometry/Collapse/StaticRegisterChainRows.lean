@@ -30,69 +30,69 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def rowsAxis_RGC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
+def rowsAxis (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
   fun p => EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p))
 
-def rowsHeight_RGC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
-  fun p => C.rowsAxis_RGC p / C.scale p
+def rowsHeight (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
+  fun p => C.rowsAxis p / C.scale p
 
-def rowsStageMap_RGC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
+def rowsStageMap (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
     X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero j).starProjection (C.E p)
 
 end Gaf02Chain
 
-structure ClosedChainRowsSource_RGC (K : ℕ) {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-    (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) {W : CompactCarrier.{u}}
+structure ClosedChainRowsSource (K : ℕ) {T : ClosedStaticThresholds (earlyDataShared K)}
+    (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
-  F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz
+  F : ClosedFamilyInstanceDensity K R M δ εr Λz
   sel : Fin 3 → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero => ℝ²) → M.X
   hsel : ∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
     cgpProjMap F.family.toLocalChartFamily F.family.zero
       (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x
   chain : Gaf02Chain F.family.toLocalChartPackets K
-    (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
-    (stageCwAt_V4C R.stage)
+    (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
+    (stageCwAt R.stage)
   chain_sel : chain.sel = sel
 
-namespace ClosedChainRowsSource_RGC
+namespace ClosedChainRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-def adj (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
+def adj (S : ClosedChainRowsSource K R M δ εr Λz) :
     M.X → BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
   S.chain.E
 
-def scale (S : ClosedChainRowsSource_RGC K R M δ εr Λz) : M.X → ℝ :=
+def scale (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
   S.chain.scale
 
-def axis (S : ClosedChainRowsSource_RGC K R M δ εr Λz) : M.X → ℝ :=
-  S.chain.rowsAxis_RGC
+def axis (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
+  S.chain.rowsAxis
 
-def height (S : ClosedChainRowsSource_RGC K R M δ εr Λz) : M.X → ℝ :=
-  S.chain.rowsHeight_RGC
+def height (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
+  S.chain.rowsHeight
 
-def stageMap (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (j : Fin 3) :
+def stageMap (S : ClosedChainRowsSource K R M δ εr Λz) (j : Fin 3) :
     M.X → BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
-  S.chain.rowsStageMap_RGC j
+  S.chain.rowsStageMap j
 
-theorem height_eq_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
+theorem height_eq (S : ClosedChainRowsSource K R M δ εr Λz) :
     S.height = fun p => S.axis p / S.scale p :=
   rfl
 
-theorem stageMap_eq_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (j : Fin 3) :
+theorem stageMap_eq (S : ClosedChainRowsSource K R M δ εr Λz) (j : Fin 3) :
     S.stageMap j = fun p =>
       (gafStageQ S.F.family.toLocalChartFamily S.F.family.zero j).starProjection (S.adj p) :=
   rfl
 
-theorem smooth_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
+theorem smooth (S : ClosedChainRowsSource K R M δ εr Λz) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.axis ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.scale ∧
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height := by
-  exact rowsSmooth_RGC S.chain
+  exact rowsSmooth S.chain
 where
-  rowsSmooth_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+  rowsSmooth {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
       {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -102,84 +102,56 @@ where
       {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
       {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
       (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis_RGC ∧
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis ∧
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧
-        ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight_RGC := by
+        ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight := by
     have h := C.final_smooth_EDPE
     exact ⟨h.1, h.2.1, h.2.2.2.1⟩
 
-theorem axis_value_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
+theorem axis_value (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) :
     |S.axis p - cgpEdgeMarker S.F.family.toLocalChartFamily p * S.F.family.edge.smoothing p| <
       R.stage.c 2 * S.F.ρ p :=
-  (S.chain.heightAxis_value_EDPE p).1
+  (S.chain.heightAxis_value p).1
 
-theorem scale_value_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
+theorem scale_value (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) :
     |S.scale p - S.F.ρ p| ≤
-      closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ * S.F.ρ p := by
-  have hed := (S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
-    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC).2
-  have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
+      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p := by
+  have hed := (S.chain.scale_bounds (P := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
+    (stageCwAt_nonneg R.stage 0) R.stage.sig_zero_le).2
+  have hdom := R.stage.chain_scaleConstant_le hNb hcw
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   exact (hed p).2.1.trans
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) (S.F.ρ_pos p).le)
 
-theorem scale_deriv_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) (v : TangentSpace 𝓘(ℝ, E3) p) :
+theorem scale_deriv (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) (v : TangentSpace 𝓘(ℝ, E3) p) :
     |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
-      closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
+      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
         Real.sqrt (M.gX.inner p v v) := by
-  have hed := (S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
-    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC).2
-  have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
+  have hed := (S.chain.scale_bounds (P := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
+    (stageCwAt_nonneg R.stage 0) R.stage.sig_zero_le).2
+  have hdom := R.stage.chain_scaleConstant_le hNb hcw
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   exact ((hed p).2.2.1 v).trans
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) (Real.sqrt_nonneg _))
 
-theorem facts_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
+theorem facts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (S : ClosedChainRowsSource K R M δ εr Λz) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.axis ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.scale ∧
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height ∧
       ∀ p : M.X, 0 < S.scale p ∧
         |S.axis p - cgpEdgeMarker S.F.family.toLocalChartFamily p *
             S.F.family.edge.smoothing p| < R.stage.c 2 * S.F.ρ p ∧
         |S.scale p - S.F.ρ p| ≤
-          closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ * S.F.ρ p ∧
+          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p ∧
         ∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
-          closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
+          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
             Real.sqrt (M.gX.inner p v v) := by
-  have h := S.smooth_RGC
-  exact ⟨h.1, h.2.1, h.2.2, fun p => ⟨(S.chain.scale_pos p).2, S.axis_value_RGC p,
-    S.scale_value_RGC hNb hcw p, S.scale_deriv_RGC hNb hcw p⟩⟩
+  have h := S.smooth
+  exact ⟨h.1, h.2.1, h.2.2, fun p => ⟨(S.chain.scale_pos p).2, S.axis_value p,
+    S.scale_value hNb hcw p, S.scale_deriv hNb hcw p⟩⟩
 
-end ClosedChainRowsSource_RGC
-
-theorem exists_closedChainRowsSource_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
-    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ T : ClosedThresholdsV4 (earlyDataSharedV4 K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataSharedV4 K) T ∧
-      T.Nb = maxNb_V4C ∧ T.cw = maxCw_V4C ∧
-      ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m),
-          Nonempty (ClosedChainRowsSource_RGC K R M δ εr Λz) := by
-  obtain ⟨T, hvalid, hrefines, -, hNb, hcw, hregister⟩ :=
-    register_yields_chain_RGC K hK A hA Wseq gseq hf hg
-  refine ⟨T, hrefines, hvalid, hNb, hcw, ?_⟩
-  intro R
-  obtain ⟨εr, -, Λz, δc, -, -, htail⟩ := (hregister R).2
-  refine ⟨εr, δc, Λz, ?_⟩
-  intro m hm
-  obtain ⟨M, F, -, -, -, -, -, -, hchain⟩ := htail m hm
-  have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
-  have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
-  obtain ⟨sel, hsel⟩ := exists_gafSelection_RGC (X := M.X) (g := M.gX)
-    (hmetric := M.hmetric) (ρ := F.ρ) (hρ := F.ρ_pos) F.family.toLocalChartPackets
-  obtain ⟨C, hchain_sel, -⟩ := hchain sel hsel
-  refine ⟨M, ?_⟩
-  exact ⟨{ F := F, sel := sel, hsel := hsel, chain := C, chain_sel := hchain_sel }⟩
+end ClosedChainRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

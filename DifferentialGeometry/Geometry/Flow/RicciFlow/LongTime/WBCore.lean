@@ -16,18 +16,18 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-instance neZero_finrank_euclidean3_S82 : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
+instance neZero_finrank_euclidean3 : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by simp⟩
 
-def wbEta_S82 (k : ℕ) (ℓ B ε : ℝ) : ℝ :=
-  landauEta_S82 (stepConst_S82 (EuclideanSpace ℝ (Fin 3)) k ℓ) B (ε / 2) k
+def wbEta (k : ℕ) (ℓ B ε : ℝ) : ℝ :=
+  landauEta (stepConst (EuclideanSpace ℝ (Fin 3)) k ℓ) B (ε / 2) k
 
-theorem wbEta_pos_S82 (k : ℕ) {ℓ B ε : ℝ} (hℓ : 0 < ℓ) (hε : 0 < ε) :
-    0 < wbEta_S82 k ℓ B ε :=
-  landauEta_pos_S82 (B := B) (one_le_stepConst_S82 (E := EuclideanSpace ℝ (Fin 3)) k hℓ)
+theorem wbEta_pos (k : ℕ) {ℓ B ε : ℝ} (hℓ : 0 < ℓ) (hε : 0 < ε) :
+    0 < wbEta k ℓ B ε :=
+  landauEta_pos (B := B) (one_le_stepConst (E := EuclideanSpace ℝ (Fin 3)) k hℓ)
     (half_pos hε) k
 
-theorem wbCore_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
+theorem wbCore (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
@@ -41,10 +41,10 @@ theorem wbCore_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
         (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           (S'.base.metric p.1) x₀ p.2 i j)
         (Icc t (2 * t) ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hmet : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict_S57 H (g r) f U hF hinj)
+    (hmet : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict H (g r) f U hF hinj)
     (hRef : ∀ j ≤ k + 1, ∀ r ∈ Ioo t (2 * t), ∀ x ∈ K 0,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
-        (defectJet_S57 S' (H.metric.restrictOpen U) j r x)) ≤ B * r)
+        (defectJet S' (H.metric.restrictOpen U) j r x)) ≤ B * r)
     (hgeo : ∀ j < k, ∀ x ∈ K (j + 1),
       ∀ e : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → TangentSpace (𝓡 3) x,
       (∀ i m, (H.metric.restrictOpen U).inner x (e i) (e m) = if i = m then 1 else 0) →
@@ -60,18 +60,18 @@ theorem wbCore_S82 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s) (1 : ℝ) = P a s))
     (hdef0 : ∀ r ∈ Ioo t (2 * t), ∀ x ∈ K 0,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (0 + 2)
-        (defectJet_S57 S' (H.metric.restrictOpen U) 0 r x)) ≤ wbEta_S82 k ℓ B ε * r)
-    (h0 : ∀ j ≤ k, ∀ x ∈ K k, ckErr_S45 H (g t) t⁻¹ f j x < ε / 2) :
-    ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ x ∈ K k, ckErr_S45 H (g s) s⁻¹ f j x < ε := by
-  have hC := one_le_stepConst_S82 (E := EuclideanSpace ℝ (Fin 3)) k hℓ
-  have hdefs := landau_small_uniform_S82
+        (defectJet S' (H.metric.restrictOpen U) 0 r x)) ≤ wbEta k ℓ B ε * r)
+    (h0 : ∀ j ≤ k, ∀ x ∈ K k, metricPullbackError H (g t) t⁻¹ f j x < ε / 2) :
+    ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ x ∈ K k, metricPullbackError H (g s) s⁻¹ f j x < ε := by
+  have hC := one_le_stepConst (E := EuclideanSpace ℝ (Fin 3)) k hℓ
+  have hdefs := landau_small_uniform
     (fun j r x => Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
-      (defectJet_S57 S' (H.metric.restrictOpen U) j r x)))
+      (defectJet S' (H.metric.restrictOpen U) j r x)))
     (Ioo t (2 * t)) (fun r hr => ht.trans hr.1) K hKm k hC hB
     (fun j hj r _ α β hα0 hβ0 hα hβ =>
-      hstep_S82 S' (H.metric.restrictOpen U) K k hℓ hgeo j hj r α β hα0 hβ0 hα hβ)
+      defectJet_step_bound S' (H.metric.restrictOpen U) K k hℓ hgeo j hj r α β hα0 hβ0 hα hβ)
     hRef (half_pos hε) hdef0
-  exact ckErr_window_lt_S57 H g f U hF hinj S' hS ht (by linarith) (le_refl _) hreg hgram hmet k
+  exact ckErr_window_lt H g f U hF hinj S' hS ht (by linarith) (le_refl _) hreg hgram hmet k
     (K k) (half_pos hε).le (by linarith) h0 hdefs
 
 end DifferentialGeometry.RicciFlow.LongTime

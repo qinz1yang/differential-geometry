@@ -18,7 +18,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H} {a : H}
+theorem slimEnd_side_of_chart {f : M → H} {X : Set M} {B O K N₀ : Set H} {a : H}
     {σ : EuclideanSpace ℝ (Fin 1) → H} {φ : EuclideanSpace ℝ (Fin 1) × F → M}
     (hσ0 : σ 0 = a) (hσs : ContDiff ℝ ∞ σ) (hσe : IsEmbedding σ)
     (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hO : IsOpen O) (hrσ : range σ = B ∩ O)
@@ -32,7 +32,7 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
       ∀ p ∈ X, f p = a → MDifferentiableAt I 𝓘(ℝ, H) f p →
         mfderiv I 𝓘(ℝ, ℝ) (fun q => χ (f q)) p ≠ 0 := by
   obtain ⟨ℓ, c, hc, δ, hδ, N, hN, haN, hKN, hzero, hpar, d, hd, hder⟩ :=
-    exists_side_function_G6C hσs hσe hσd hO hrσ hσ0 hγc hγi hγB hγ0 hN₀ haN₀ hK
+    exists_side_function hσs hσe hσd hO hrσ hσ0 hγc hγi hγB hγ0 hN₀ haN₀ hK
   set e : ℝ ≃L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ).symm.trans (EuclideanSpace.equiv (Fin 1) ℝ).symm
     with he
@@ -49,8 +49,7 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
     exact ⟨z₀, by rw [hx₀]⟩
   have hφc : Continuous φ := hφ.isEmbedding.continuous
   refine ⟨χ, hχs, by simp [hχdef], N, hN, haN, hKN, hzero, ?_, ?_⟩
-  ·
-    intro p hp hpa V hV
+  · intro p hp hpa V hV
     obtain ⟨z₀, rfl⟩ := hover p hp hpa
     have hκc : Continuous fun t : ℝ => φ (e (-c * t), z₀) :=
       hφc.comp ((e.continuous.comp (continuous_const.mul continuous_id)).prodMk continuous_const)
@@ -81,8 +80,7 @@ theorem slimEnd_side_of_chart_G6C {f : M → H} {X : Set M} {B O K N₀ : Set H}
       have : c * (-c * t) = -(c * c) * t := by ring
       rw [this, hc2]
       linarith
-  ·
-    intro p hp hpa hfd h0
+  · intro p hp hpa hfd h0
     obtain ⟨z₀, rfl⟩ := hover p hp hpa
     have hχd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun q => χ (f q)) (φ (0, z₀)) :=
       ((hχs.contMDiff (n := ∞)).mdifferentiableAt (by simp)).comp _ hfd

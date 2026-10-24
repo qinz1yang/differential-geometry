@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology
 universe u
 
-theorem exists_essential_embedded_null_of_bicollared_boundary_LTP4
+theorem exists_essential_embedded_null_of_bicollared_boundary
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] (o : TangentOrientationSection M)
     {ι : Type} [Finite ι] [Nonempty ι] [TopologicalSpace ι] [DiscreteTopology ι]
@@ -40,10 +40,10 @@ theorem exists_essential_embedded_null_of_bicollared_boundary_LTP4
   have hO : IsTriangulationOrientable M := by
     intro N K _ hK ⟨h⟩
     exact isOrientable_of_homeomorph_tangentOrientation o hK h
-  obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ := hasPLPresentation_surface_of_openPartialHomeomorph_family_LTR2 σ hσ
+  obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ := hasPLPresentation_surface_of_openPartialHomeomorph_family σ hσ
       (fun x : ι × Torus => σ (x, 0)) (fun _ => rfl) hO
   obtain ⟨K, hf, h, hK, hKo, hc⟩ :=
-    cut_data_of_triangulation_LTP4 σ hσ W hWc hside hfront K₀ h₀ hK₀ hKo₀ L hL hLY
+    cut_data_of_triangulation σ hσ W hWc hside hfront K₀ h₀ hK₀ hKo₀ L hL hLY
   obtain ⟨c, hc'⟩ := hc j
   have hφinj : Function.Injective φ := by
     intro a b hab
@@ -51,7 +51,7 @@ theorem exists_essential_embedded_null_of_bicollared_boundary_LTP4
       rw [← hφ, ← hφ, hab]
     have := σ.injOn (hsrc j a) (hsrc j b) h1
     simpa using this
-  refine exists_essential_embedded_null_of_cut_LTP4 hφinj K h hK hKo c ?_ hn
+  refine exists_essential_embedded_null_of_cut hφinj K h hK hKo c ?_ hn
   intro k
   rw [hc' k]
   constructor

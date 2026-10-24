@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpbaseRequestC12P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeNRSepC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,22 +20,22 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nrPair_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ)
+theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ)
     (hΘ1 : Θ < 1) :
     ∃ Csep : ℝ, 0 < Csep ∧ ∃ Pc Creset Cbirth : ℝ, 0 < Pc ∧ 0 < Creset ∧ 0 < Cbirth ∧
-    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
-    Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ epsW_CXOU2.{u} ∧
-    Γf.epsilon ≤ εStrong_C12X.{u} ∧ Γf.epsilon ≤ epsW_CXOU2.{u} ∧
+    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
+    Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ epsW.{u} ∧
+    Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ epsW.{u} ∧
     ∀ C : ℝ≥0,
     ∃ R : ℝ, StandardCap.transitionEnd + 10 + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ εReserve : ℝ, 0 < εReserve → εReserve ≤ ζ₀ →
     ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
       (prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j) ∧
-      (pB.modelAccuracy ≤ εReserve ∧ capWindowRadius_C11E + 1 ≤ pB.modelRadius ∧
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve j) ∧
+      (pB.modelAccuracy ≤ εReserve ∧ capWindowRadius + 1 ≤ pB.modelRadius ∧
         2 ≤ pB.modelOrder) ∧
       R ≤ pB.modelRadius ∧ m₀ ≤ pB.modelOrder ∧
     ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
@@ -83,8 +86,8 @@ theorem nrPair_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : �
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
   obtain ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, hnr⟩ :=
-    RetainedCoreHistory.nonResurgery_pair_of_tube_sep_C11SP.{u} Θ hΘ hΘ1
-  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_v8_cap_C12P.{u} P g
+    RetainedCoreHistory.nonResurgery_pair_of_tube_sep.{u} Θ hΘ hΘ1
+  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_cap.{u} P g
   refine ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, Cdist, Γ, Γf, hfine, h1, h2, h3,
     h4, fun C => ?_⟩
   have hD : 0 < StandardCap.transitionEnd + 10 := by
@@ -95,22 +98,22 @@ theorem nrPair_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : �
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, fun εReserve hεReserve hεζ => ?_⟩
   obtain ⟨pB, prepared, hbase, hdist, hres, hR, hm, hcollar, hstep⟩ :=
     hmake R m₀ εReserve hεReserve
-  have hb := pBase_bounds_of_reserve_C11W6 hbase hres
+  have hb := pBase_bounds_of_reserve hbase hres
   refine ⟨pB, prepared, ⟨hbase, hdist, hres, hcollar, hstep⟩, hb, hR, hm, ?_⟩
   intro H p records hcan hr ho ha
   exact hcore H records hcan (hR.trans_eq hr.symm) (hm.trans_eq ho.symm)
     ((ha.trans_le hb.1).trans hεζ)
 
-theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.{u})
+theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (hNR : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -161,9 +164,9 @@ theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -223,24 +226,24 @@ theorem largeCap_crossing_count_of_nonResurgery_v8_C12P (P : OrientedThreeStage.
   rcases lt_or_gt_of_ne hne with hlt | hlt
   · exact hNRA e₁ e₂ hf₁ hl₁ hf₂ hl₂ hlt ⟨b₁, z₁, h11, h12, h13, h14⟩ b₂ z₂ h21 h22 h24 h23
   · exact hNRA e₂ e₁ hf₂ hl₂ hf₁ hl₁ hlt ⟨b₂, z₂, h21, h22, h23, h24⟩ b₁ z₁ h11 h12 h14 h13
-theorem ccPrime_premises_request_C12P (P : OrientedThreeStage.{u}) (g : P.Metric) (ε₀ : ℝ)
+theorem ccPrime_premises_request (P : OrientedThreeStage.{u}) (g : P.Metric) (ε₀ : ℝ)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ) :
-    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
-    Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ epsW_CXOU2.{u} ∧
-    Γf.epsilon ≤ εStrong_C12X.{u} ∧ Γf.epsilon ≤ epsW_CXOU2.{u} ∧
+    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
+    Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ epsW.{u} ∧
+    Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ epsW.{u} ∧
     ∀ εReserve : ℝ, 0 < εReserve → εReserve ≤ ε₀ →
     ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
       (prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j) ∧
-      pB.modelAccuracy ≤ ε₀ ∧ capWindowRadius_C11E + 1 ≤ pB.modelRadius ∧
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve j) ∧
+      pB.modelAccuracy ≤ ε₀ ∧ capWindowRadius + 1 ≤ pB.modelRadius ∧
       2 ≤ pB.modelOrder ∧ Rn Γf ≤ pB.modelRadius ∧ mn Γf ≤ pB.modelOrder := by
-  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_v8_cap_C12P.{u} P g
+  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_cap.{u} P g
   refine ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, fun εReserve hεReserve hε₀ => ?_⟩
   obtain ⟨pB, prepared, hbase, hdist, hres, hR, hm, hcollar, hstep⟩ :=
     hmake (Rn Γf) (mn Γf) εReserve hεReserve
-  obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
+  obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve hbase hres
   exact ⟨pB, prepared, ⟨hbase, hdist, hres, hcollar, hstep⟩, hacc.trans hε₀, hrad, hord, hR, hm⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

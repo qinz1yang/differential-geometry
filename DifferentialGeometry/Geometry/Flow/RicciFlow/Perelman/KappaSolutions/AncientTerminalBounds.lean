@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -46,7 +48,6 @@ theorem terminalTime_not_mem_regular
   have hmem : eps / 2 ∈ D.carrier := D.regular_subset hreg
   rw [hcarrier] at hmem
   exact absurd (Set.mem_Iic.mp hmem) (not_le.mpr hpos)
-
 
 theorem ancientTimeInterval_slab_not_regular {tau : ℝ} (htau : 0 < tau) :
     ¬ (Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular) := by

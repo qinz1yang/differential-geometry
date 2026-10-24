@@ -42,21 +42,21 @@ theorem eventually_trace_eq_circle {ι : Type} [Finite ι] {F : ι → Set E3}
     exact mem_iUnion.mpr ⟨k, hk.symm ▸ hy⟩
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_vertexBall
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_vertexBall
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-    (e : Section34CompactEdgeIndex K K') :
+    (e : CompactEdgeIndex K K') :
     Disjoint J (section34CompactSplitDiskImage src f₁ e) := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
   have hV : ∀ v, IsPLBall 3 (section34CompactVertexBallImage src f₁ v) :=
@@ -67,7 +67,7 @@ theorem Section34CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_sub
     by_contra hnot
     exact (hJN hxJ).2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ e ⟨hxE, hnot⟩)
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hxE (hJV hxJ)
-  obtain ⟨u, hwu, hends, heq⟩ : ∃ u : Section34CompactVertexIndex K K', w ≠ u ∧
+  obtain ⟨u, hwu, hends, heq⟩ : ∃ u : CompactVertexIndex K K', w ≠ u ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (u.1 : Set E3) ∧
       section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ w ∩
@@ -112,20 +112,20 @@ theorem Section34CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_sub
     (hV u).isPolyhedron.isClosed (hV u).isPLSphere_frontier hq' hDU hJV
 
 theorem exists_vertex_disk_avoiding_other_face_split_disks
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {s t : Section34CompactSimplexIndex K 3} (hst : s ≠ t)
-    (w : Section34CompactVertexIndex K K') (hwt : Section34Incident w.1 t.1)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {s t : CompactSimplexIndex K 3} (hst : s ≠ t)
+    (w : CompactVertexIndex K K') (hwt : Incident w.1 t.1)
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :
     ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
         D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
-        ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 t.1 →
+        ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
           Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
   exact exists_vertex_disk_avoiding_other_face_seams hinv hcut hgraph hst w hwt hJ hJP hJV hJN
     fun e _ => (hinv.disjoint_splitDiskImage_of_circle_subset_vertexBall hcut hgraph.2.1

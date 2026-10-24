@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -40,7 +41,7 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
     intro R _
     filter_upwards [hρ.eventually (eventually_gt_atTop (8 * R))] with n hn
     exact fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
-      (p n) (hκ n) (fun y hy => hsec n y (ball_subset_ball hn.le hy))
+      (p n) (hκ n) (fun y hy => hsec n y (_root_.Metric.ball_subset_ball hn.le hy))
   have hcomp : ∀ R : ℝ, 0 < R →
       ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R) := by
     intro R _
@@ -48,7 +49,7 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
       hκzero.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1))] with n hn hkn
     exact fourPointComparison_of_sectional_lower_bound_on_eight_ball (g n) (hmetric n)
       (p n) (by norm_num) (fun y hy =>
-        (hsec n y (ball_subset_ball hn.le hy)).mono (by linarith))
+        (hsec n y (_root_.Metric.ball_subset_ball hn.le hy)).mono (by linarith))
   have hcompX := hconv.fourPointComparison_zero_of_eventual_comparison hκ hκzero hcompκ
   let B : ℝ → ℝ := fun R => 16 * Real.sqrt 3 * Real.sinh (2 * R)
   have hB : ∀ R : ℝ, 0 < R → 0 ≤ B R := by

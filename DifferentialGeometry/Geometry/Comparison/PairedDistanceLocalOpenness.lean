@@ -15,12 +15,12 @@ theorem exists_open_distanceCoordinates_of_pointwise_packet
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω : Set X} {a b : ι → X} {q : X} {δ : ℝ}
-    (hpoint : PairedComparisonPacket (δ / 2) {q} a b)
+    (hpoint : PairedAngleComparison (δ / 2) {q} a b)
     (hcomp : fourPointComparison 1 Ω) (hΩ : Ω ∈ 𝓝 q)
     (hanchors : range a ∪ range b ⊆ Ω)
     (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))
     (hcomplete : ∀ z ∈ Ω, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R)) :
-    ∃ V : Set X, IsOpen V ∧ q ∈ V ∧ V ⊆ Ω ∧ PairedComparisonPacket δ V a b ∧
+    ∃ V : Set X, IsOpen V ∧ q ∈ V ∧ V ⊆ Ω ∧ PairedAngleComparison δ V a b ∧
       (∃ a₀ A : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧
         ∀ z ∈ V, ∀ c ∈ range a ∪ range b, dist z c ∈ Icc a₀ A) ∧
       IsOpenMap (fun z : V => distanceCoordinates 1 a (z : X)) ∧

@@ -44,7 +44,7 @@ theorem finite_inter_nonempty_of_isCompact_of_locallyFinite {Λ : Type*} {M : Ty
 theorem nonempty_section34CarrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
     (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
-    (Section34CarrierSupport 𝒦 t).Nonempty := by
+    (CarrierSupport 𝒦 t).Nonempty := by
   obtain ⟨w, hw⟩ := 𝒦.complex.nonempty_of_mem_faces ht
   exact ⟨𝒦.map w, Set.mem_biUnion (Finset.mem_coe.mpr hw)
     (Set.mem_biUnion (show t ∈ {s : Finset Ea | s ∈ 𝒦.complex.faces ∧ w ∈ s} from ⟨ht, hw⟩)
@@ -96,10 +96,10 @@ theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGr
     (hCchart : ∀ i, ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, C i ⊆ c.source)
     (hClf : ∀ y ∈ h '' U, ∃ V ∈ 𝓝 y, {i | (C i ∩ V).Nonempty}.Finite)
     (hCdiam : ∀ i : ι, ∀ x ∈ U, h x ∈ C i → ∀ y ∈ C i, ∀ z ∈ C i, dist y z < η x)
-    (hSsub : ∀ t ∈ 𝒦.complex.faces, ∃ i, Section34CarrierSupport 𝒦 t ⊆ U ∩ h ⁻¹' G i)
+    (hSsub : ∀ t ∈ 𝒦.complex.faces, ∃ i, CarrierSupport 𝒦 t ⊆ U ∩ h ⁻¹' G i)
     (hSlf : ∀ x ∈ U, ∃ V ∈ 𝓝 x, {t : Finset Ea | t ∈ 𝒦.complex.faces ∧
-      (Section34CarrierSupport 𝒦 t ∩ V).Nonempty}.Finite) :
-    ∃ H : Finset Ea → Set M₂, Section34CarrierControl U 𝒦 h η H := by
+      (CarrierSupport 𝒦 t ∩ V).Nonempty}.Finite) :
+    ∃ H : Finset Ea → Set M₂, CarrierControl U 𝒦 h η H := by
   classical
   choose idx hidx using fun τ : 𝒦.complex.faces => hSsub (τ : Finset Ea) τ.2
   have hpre : ∀ S : Set M₂, Subtype.val '' (U.domRestrict h ⁻¹' S) = U ∩ h ⁻¹' S := by
@@ -123,7 +123,7 @@ theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGr
   have hfib : ∀ i : ι, {τ : 𝒦.complex.faces | idx τ = i}.Finite := by
     intro i
     refine (finite_inter_nonempty_of_isCompact_of_locallyFinite
-      (fun τ : 𝒦.complex.faces => Section34CarrierSupport 𝒦 (τ : Finset Ea)) U
+      (fun τ : 𝒦.complex.faces => CarrierSupport 𝒦 (τ : Finset Ea)) U
       (U ∩ h ⁻¹' C i) (hKcpt i) inter_subset_left (fun x hx => ?_)).subset ?_
     · obtain ⟨V, hV, hfin⟩ := hSlf x hx
       exact ⟨V, hV, (Set.Finite.preimage Subtype.val_injective.injOn hfin).subset
@@ -167,7 +167,7 @@ theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGr
     rw [hHfam t ht]
     exact hCchart _
 
-theorem section34Control : Section34ControlStatement.{u} := by
+theorem section34Control : ControlStatement.{u} := by
   classical
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   have hcont : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

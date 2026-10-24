@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem riemannianArea_split_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Ut : ℂ → M} {s : Set ℂ}
+theorem riemannianArea_split (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Ut : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hUt : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Ut s)
     (hDs : Metric.closedBall (0 : ℂ) 1 ⊆ s) {K : Set ℂ} (hK : IsCompact K)
     (hKcb : K ⊆ Metric.closedBall (0 : ℂ) 1) :
@@ -33,7 +33,7 @@ theorem riemannianArea_split_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Ut 
   ring
 
 omit [FiniteDimensional ℝ E] in
-theorem exists_competitor_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
+theorem exists_competitor (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
     (N : TopologicalSpace.Opens ℂ) (hNball : (N : Set ℂ) ⊆ Metric.ball 0 1)
@@ -105,7 +105,7 @@ theorem exists_competitor_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Se
   · have hKcb : K ⊆ Metric.closedBall (0 : ℂ) 1 :=
       hKN.trans (hNball.trans Metric.ball_subset_closedBall)
     rw [riemannianDiskArea_eq_of_extension g v Ut (fun z => rfl),
-      riemannianArea_split_WS g hs hUts hDs hK hKcb]
+      riemannianArea_split g hs hUts hDs hK hKcb]
     congr 1
     · apply setIntegral_congr_fun (measurableSet_closedBall.diff hK.measurableSet)
       intro z hz
@@ -118,7 +118,7 @@ theorem exists_competitor_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Se
         (Filter.eventually_of_mem (N.isOpen.mem_nhds (hKN hz)) (fun y hy => hUtN y hy))
 
 omit [FiniteDimensional ℝ E] in
-theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M)
+theorem area_variation_nonneg_of_family (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M)
     (γ : freeLoop M) {u : C(closedDisk, M)} {U : ℂ → M}
     (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -204,7 +204,7 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
     have hKcb : K ⊆ Metric.closedBall (0 : ℂ) 1 :=
       hKN.trans (hNball.trans Metric.ball_subset_closedBall)
     rw [riemannianDiskArea_eq_of_extension g u U heq,
-      riemannianArea_split_WS g hs hUs hDs hK hKcb]
+      riemannianArea_split g hs hUs hDs hK hKcb]
     congr 1
     apply setIntegral_congr_fun hK.measurableSet
     intro z hz
@@ -215,18 +215,18 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
     have htV : ∀ z ∈ K, (t, z) ∈ V := fun z hz => (hTv ⟨ht, hKv hz⟩).1.1
     have htW : ∀ z ∈ K, F (t, z) ∈ W := fun z hz => interior_subset (hTv ⟨ht, hKv hz⟩).2.2
     obtain ⟨vt, hvs, hvt, hvW, hvarea⟩ :=
-      exists_competitor_WS (u := u) (U := U) (F := F) (V := V) (K := K) (t := t)
+      exists_competitor (u := u) (U := U) (F := F) (V := V) (K := K) (t := t)
         g W γ hExt hW htr N hNball hFprod hKN htriv htV htW hK
     have hle := hmin vt hvs hvt hvW
     rw [hvarea] at hle
     change C + ∫ z in K, f (0, z) ≤ C + ∫ z in K, f (t, z)
     rw [← harea0]
     exact hle
-  exact integral_second_nonneg_of_isLocalMin_WS (K := K) (T := T) (Ω := Ω₁) (f := f)
+  exact integral_second_nonneg_of_isLocalMin (K := K) (T := T) (Ω := Ω₁) (f := f)
     hK hTo hΩ₁ hsub hf h0T' C hlocmin
 
 open Riemannian.CovariantDerivativeAlong in
-theorem area_variation_nonneg_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
+theorem area_variation_nonneg [T2Space M] (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -257,7 +257,7 @@ theorem area_variation_nonneg_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
       0 ≤ ∫ z in Subtype.val '' tsupport φ,
         deriv (deriv (fun t => riemannianAreaDensity g (fun y => F (t, y)) z)) 0 := by
   obtain ⟨F, V, hV, hVN, h0V, hFsm, hF0, hvel, hacc, htriv⟩ :=
-    exists_normalGeodesicFamily_WS hdim g N U ν hν φ hφ
+    exists_normalGeodesicFamily hdim g N U ν hν φ hφ
   have hK : IsCompact (Subtype.val '' tsupport φ) := hφc.image continuous_subtype_val
   have hKN : (Subtype.val '' tsupport φ) ⊆ (N : Set ℂ) := by
     rintro _ ⟨q, _, rfl⟩
@@ -268,7 +268,7 @@ theorem area_variation_nonneg_WS [T2Space M] (hdim : Module.finrank ℝ E = 3)
     refine htriv z hz ?_ t
     by_contra hne
     exact hzK ⟨⟨z, hz⟩, subset_tsupport _ (Function.mem_support.mpr hne), rfl⟩
-  obtain ⟨h1, h2, h3, h4⟩ := area_variation_nonneg_of_family_WS g W γ hExt hW htr hmin N hNball hi
+  obtain ⟨h1, h2, h3, h4⟩ := area_variation_nonneg_of_family g W γ hExt hW htr hmin N hNball hi
     hV h0V hFsm hF0 hK hKN (fun z hz => hint z (hKN hz)) htriv'
   exact ⟨F, V, hV, h0V, hFsm, hF0, hvel, hacc, htriv, h1, h2, h3, h4⟩
 

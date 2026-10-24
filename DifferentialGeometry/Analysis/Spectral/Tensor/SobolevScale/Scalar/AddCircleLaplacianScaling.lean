@@ -1,6 +1,9 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircleScaling
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
+import DifferentialGeometry.Geometry.Operator.Scaling
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -18,6 +21,31 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+
+private theorem laplacian_scaleMetric_flatMetric_eq_deriv
+    (a : ℝ) (ha : 0 < a) {f : AddCircle (1 : ℝ) → ℝ}
+    (hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f) (x : ℝ) :
+    laplacian (LeviCivita (scaleMetric a ha flatMetric))
+      (scaleMetric a ha flatMetric) f (x : AddCircle (1 : ℝ)) =
+      a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
+  have hconn : LeviCivita (scaleMetric a ha flatMetric) = LeviCivita flatMetric := by
+    simpa [LeviCivita] using lcConn_scaleMetric a ha flatMetric
+  have hgrad : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent
+      (fun y : AddCircle (1 : ℝ) =>
+        Bundle.TotalSpace.mk' ℝ y (gradientFun flatMetric f y))
+      (x : AddCircle (1 : ℝ)) :=
+    gradientFun_mdiffAt flatMetric hf _
+  calc
+    laplacian (LeviCivita (scaleMetric a ha flatMetric))
+        (scaleMetric a ha flatMetric) f (x : AddCircle (1 : ℝ)) =
+        laplacian (LeviCivita flatMetric) (scaleMetric a ha flatMetric)
+          f (x : AddCircle (1 : ℝ)) := by rw [hconn]
+    _ = a⁻¹ * laplacian (LeviCivita flatMetric) flatMetric f
+          (x : AddCircle (1 : ℝ)) :=
+        laplacian_scaleMetric a ha (LeviCivita flatMetric) flatMetric hgrad
+    _ = a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
+        rw [laplacian_flatMetric_coe (f := f)
+          (hf.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) x]
 
 theorem rawTensorConnLapSmooth_scaleMetric_flatMetric
     (a : ℝ) (ha : 0 < a)
@@ -39,7 +67,7 @@ theorem rawTensorConnLapSmooth_scaleMetric_flatMetric
   let hf := TensorRSField.scalar0_smooth S.toSection
   rw [rawLap_cc_scalar, scalar0_parameterDerivativeCcTensor_twice_coe]
   rw [← laplacian_levi_eq _ hf]
-  exact laplacian_scaleMetric_flatMetric_coe a ha (hf.of_le (by decide : (2 : ℕ∞ω) ≤ ∞) _)
+  exact laplacian_scaleMetric_flatMetric_eq_deriv a ha hf x
 
 theorem tensorScaleLaplacian_scaleMetric_flatMetric
     (a : ℝ) (ha : 0 < a) (n : ℕ) :

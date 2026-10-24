@@ -11,6 +11,8 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 import DifferentialGeometry.Analysis.Integration.BallBoundary
 import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.EMetricSpace.UniformBoundary
 
 noncomputable section
 
@@ -82,34 +84,63 @@ theorem exists_forall_norm_le_of_continuous_eq_zero_on_sphere
     ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ z : ℂ, ‖z‖ ≤ 1 → 1 - 2 * δ < ‖z‖ → ‖φ z‖ ≤ ε := by
   intro ε hε
-  by_contra hcon
-  push Not at hcon
-  have hex : ∀ n : ℕ, ∃ z : ℂ,
-      ‖z‖ ≤ 1 ∧ 1 - 2 * (1 / ((n : ℝ) + 1)) < ‖z‖ ∧ ε < ‖φ z‖ :=
-    fun n => hcon (1 / ((n : ℝ) + 1)) (by positivity)
-  choose z hz1 hz2 hz3 using hex
-  obtain ⟨a, ha, ψ, hψ, hlim⟩ :=
-    IsCompact.tendsto_subseq (isCompact_closedBall (0 : ℂ) 1) (fun n => by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hz1 n)
-  have hψtend : Tendsto ψ atTop atTop := hψ.tendsto_atTop
-  have hdiv : Tendsto (fun n : ℕ => 1 / ((ψ n : ℝ) + 1)) atTop (𝓝 0) :=
-    tendsto_one_div_add_atTop_nhds_zero_nat.comp hψtend
-  have hlower : Tendsto (fun n : ℕ => 1 - 2 * (1 / ((ψ n : ℝ) + 1))) atTop (𝓝 1) := by
-    simpa using tendsto_const_nhds.sub (hdiv.const_mul 2)
-  have hnorm : Tendsto (fun n : ℕ => ‖z (ψ n)‖) atTop (𝓝 ‖a‖) := hlim.norm
-  have hle_one : (1 : ℝ) ≤ ‖a‖ :=
-    le_of_tendsto_of_tendsto hlower hnorm
-      (Eventually.of_forall fun n => (hz2 (ψ n)).le)
-  have hnorm_le : ‖a‖ ≤ 1 := by
-    simpa only [Metric.mem_closedBall, dist_zero_right] using ha
-  have hnorma : ‖a‖ = 1 := le_antisymm hnorm_le hle_one
-  have hzero : ‖φ a‖ = 0 := by rw [h0 a hnorma, norm_zero]
-  have hphilim : Tendsto (fun n : ℕ => ‖φ (z (ψ n))‖) atTop (𝓝 ‖φ a‖) :=
-    ((hφ.tendsto a).comp hlim).norm
-  have hge : ε ≤ ‖φ a‖ :=
-    le_of_tendsto_of_tendsto tendsto_const_nhds hphilim
-      (Eventually.of_forall fun n => (hz3 (ψ n)).le)
-  linarith
+  let X := Metric.closedBall (0 : ℂ) 1
+  let f : X → F := fun z => φ (z : ℂ)
+  let K : Set X := {z | (z : ℂ) ∈ Metric.sphere (0 : ℂ) 1}
+  have hf : Continuous f := hφ.comp continuous_subtype_val
+  have hK : IsClosed K := Metric.isClosed_sphere.preimage continuous_subtype_val
+  have h0K : ∀ x ∈ K, f x = 0 := by
+    intro x hx
+    change (x : ℂ) ∈ Metric.sphere (0 : ℂ) 1 at hx
+    exact h0 (x : ℂ) (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)
+  obtain ⟨U, hUo, hKU, hbound⟩ :=
+    exists_isOpen_superset_forall_norm_le_of_continuous_eq_zero_on_isClosed
+      (X := X) (F := F) hf hK h0K hε
+  obtain ⟨η, hηpos, hηU⟩ := hK.isCompact.exists_thickening_subset_open hUo hKU
+  let δ : ℝ := min (η / 2) (1 / 4)
+  have hδpos : 0 < δ := lt_min (half_pos hηpos) (by norm_num)
+  refine ⟨δ, hδpos, ?_⟩
+  intro z hz1 hz2
+  have hδleη : 2 * δ ≤ η := by
+    have h := min_le_left (η / 2) (1 / 4)
+    dsimp only [δ]
+    linarith
+  have hδle : δ ≤ 1 / 4 := min_le_right (η / 2) (1 / 4)
+  have hzpos : 0 < ‖z‖ := by linarith
+  let w : ℂ := (‖z‖⁻¹ : ℝ) • z
+  have hwnorm : ‖w‖ = 1 := by
+    dsimp only [w]
+    calc
+      ‖(‖z‖⁻¹ : ℝ) • z‖ = |‖z‖⁻¹| * ‖z‖ := norm_smul _ _
+      _ = ‖z‖⁻¹ * ‖z‖ := by rw [abs_of_pos (inv_pos.mpr hzpos)]
+      _ = 1 := inv_mul_cancel₀ hzpos.ne'
+  let x : X := ⟨z, by
+    change z ∈ Metric.closedBall (0 : ℂ) 1
+    simpa only [Metric.mem_closedBall, dist_zero_right] using hz1⟩
+  let y : X := ⟨w, by
+    change w ∈ Metric.closedBall (0 : ℂ) 1
+    rw [Metric.mem_closedBall, dist_zero_right, hwnorm]⟩
+  have hyK : y ∈ K := by
+    change w ∈ Metric.sphere (0 : ℂ) 1
+    simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm
+  have hzdist : dist x y = 1 - ‖z‖ := by
+    change dist z w = 1 - ‖z‖
+    have hxeq : z = ‖z‖ • w := by
+      symm
+      dsimp only [w]
+      rw [smul_smul, mul_inv_cancel₀ hzpos.ne', one_smul]
+    rw [dist_eq_norm]
+    nth_rewrite 1 [hxeq]
+    have hsub : (‖z‖ : ℝ) • w - w = (‖z‖ - 1) • w := by
+      simp only [sub_smul, one_smul]
+    rw [hsub, norm_smul, Real.norm_eq_abs, hwnorm, mul_one,
+      abs_of_nonpos (by linarith)]
+    ring
+  have hzthick : x ∈ Metric.thickening (2 * δ) K := by
+    rw [Metric.mem_thickening_iff]
+    exact ⟨y, hyK, by rw [hzdist]; linarith⟩
+  have hxU : x ∈ U := hηU (Metric.thickening_mono hδleη K hzthick)
+  simpa only [f, x] using hbound x hxU
 
 def diskCollarInterpolation {F : Type*} [AddCommGroup F] [Module ℝ F]
     (χ : ℂ → ℝ) (w q : ℂ → F) : ℂ → F :=
@@ -150,7 +181,7 @@ theorem diskCollarInterpolation_diskBoundary {F : Type*} [NormedAddCommGroup F]
     diskCollarInterpolation χ w q ((diskBoundary θ : closedDisk) : ℂ) =
       q ((diskBoundary θ : closedDisk) : ℂ) := by
   refine diskCollarInterpolation_eq_of_eq_one (hχ.2.2.2.2 _ ?_)
-  rw [diskBoundary_norm_coe]
+  rw [DifferentialGeometry.Geometry.diskBoundary_norm_coe]
   linarith [hχ.1]
 
 def diskCollarFamily {F : Type*} [AddCommGroup F] [Module ℝ F]

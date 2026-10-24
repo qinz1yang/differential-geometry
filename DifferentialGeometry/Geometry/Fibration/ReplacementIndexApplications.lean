@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem fdc01_replacement_index_C14D {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem replacement_index {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -27,7 +27,7 @@ theorem fdc01_replacement_index_C14D {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 →
@@ -41,16 +41,16 @@ theorem fdc01_replacement_index_C14D {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂
           P.edge.smoothing q / ρ q ≤ 401 / 100 * Δ →
           ∃ j ∈ P.edge.centres, j ∈ egpEdgeList P.toLocalChartFamily i ∧
             dist q j < 7 * Δ * ρ j ∧ |P.edge.coord j q| < 2 * Δ ∧ P.edge.cutoff j q = 1 := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := fdc01_replacement_row_FDC1 (Δ := Δ) (by linarith) hβ₂ hβ₂1
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := replacement_row (Δ := Δ) (by linarith) hβ₂ hβ₂1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ i hi hstr hns q hq hηq htq
   have hΔ0 : 0 < Δ := by linarith
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
   obtain ⟨q', hE, hq'i, hqq', hη', ht'⟩ :=
-    fdc01_border_witness_FDC1 P.toLocalChartFamilyE hΔ0 hΛ hμ hτ hlam hi hq hηq htq
+    border_witness P.toLocalChartFamilyE hΔ0 hΛ hμ hτ hlam hi hq hηq htq
   obtain ⟨-, -, -, j, hj, -, hq'j, -⟩ :=
-    P.fdc01_replacement_centre_FAM3 hΛ (by linarith) (by linarith) hstr hns hE hq'i
+    P.replacement_centre hΛ (by linarith) (by linarith) hstr hns hE hq'i
   obtain ⟨hlist, hqj, hcq, hζ⟩ := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ
     P.toLocalChartFamilyE hb hs hβ1 hLmax hΛ hLΛ (hμ.trans (by norm_num))
     (hτ.trans (by norm_num)) hσc hμΔ i hi q q' hq'i hqq' hη' ht' htq (Δ + 2) (by linarith) j hj

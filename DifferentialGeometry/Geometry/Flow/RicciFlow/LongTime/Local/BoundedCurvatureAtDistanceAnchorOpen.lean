@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyP6M2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWindowContinuity
+import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 
 universe u
 
-theorem scalar_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
+theorem scalar_stage_eq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.castSucc) (τ : ℝ) (pm : (H.stage m).Carrier)
     (pS : (H.stage i.castSucc).Carrier) (hp : HEq pm pS) :
     metricScalarAt (H.stageMetric m τ) pm = (H.event i).incoming.flow.scalar τ pS := by
@@ -24,7 +26,7 @@ theorem scalar_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-theorem edist_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
+theorem edist_stage_eq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.castSucc) (τ : ℝ) (pm qm : (H.stage m).Carrier)
     (pS qS : (H.stage i.castSucc).Carrier) (hp : HEq pm pS) (hq : HEq qm qS) :
     riemannianEDistOf (H.stageMetric m τ) pm qm =
@@ -34,7 +36,7 @@ theorem edist_stage_eq_P6L2 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
   obtain rfl := eq_of_heq hq
   rw [ObservedHistory.stageMetric_castSucc_apply]
 
-theorem scalar_le_of_right_shift_P6L2 {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ}
     (S : P.IncomingSlab a b) {v Rn A A' Dd D' C₁ e : ℝ} (hv : v ∈ Ico a b) (hRn : 1 ≤ Rn)
     (hA : A + 1 ≤ A') (hD : 0 < Dd) (hD' : Dd + 1 ≤ D') (he : 0 < e) (z : P.Carrier)
     (hbound : ∀ τ, v < τ → τ < v + e → τ < b → S.flow.scalar τ z ≤ A' * Rn → ∀ x : P.Carrier,
@@ -83,7 +85,7 @@ theorem scalar_le_of_right_shift_P6L2 {P : OrientedThreeStage.{u}} {a b : ℝ}
   rw [abs_le] at h
   nlinarith
 
-theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
+theorem ObservedHistory.hbcad_of_slice_dichotomy_open :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
@@ -165,13 +167,11 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
   have hsA' : 0 ≤ 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) := by positivity
   have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (Kh n) v) with hopen | hevent
-  ·
-    obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
+  · obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
+    have h := scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
       (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  ·
-    have hne : (Kh n).activeStage v ≠ Fin.last (Kh n).eventCount := by
+  · have hne : (Kh n).activeStage v ≠ Fin.last (Kh n).eventCount := by
       intro h
       rw [h] at hevent
       have h1 := hlastσ n
@@ -201,17 +201,17 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
     have hxS : HEq (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) xS :=
       (cast_heq _ _).symm
     have hzA : ((Kh n).event i).incoming.flow.scalar v zS ≤ max A 1 * R n :=
-      (scalar_stage_eq_P6L2 i hi.symm v _ zS hzS).symm.trans_le hA1'
+      (scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
     have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.base.metric v) zS xS <
         ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
-      (edist_stage_eq_P6L2 i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
+      (edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n
     have he : 0 < -σ' / (2 * R n) := div_pos (by linarith) (by positivity)
-    have key := scalar_le_of_right_shift_P6L2 ((Kh n).event i).incoming (v := v) (Rn := R n)
+    have key := scalar_le_of_right_shift ((Kh n).event i).incoming (v := v) (Rn := R n)
       (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
       (C₁ := (max A 1 + 1) * (QB₂ + 2 * Cup + 1)) (e := -σ' / (2 * R n)) hvIco hRn1 le_rfl hDd
       le_rfl he zS ?_ xS hzA hzx
-    · exact (scalar_stage_eq_P6L2 i hi.symm v _ xS hxS).trans_le
+    · exact (scalar_stage_eq i hi.symm v _ xS hxS).trans_le
         (key.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn0.le))
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
@@ -235,25 +235,25 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open_P6L2 :
     have hτIσ : τI ≤ σ n := hτσ
     let tr₁' := tr₁.restrictFirst ((Kh n).activeStage_mono hvτI) ((Kh n).activeStage_mono hτIσ)
     have hz' : HEq (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ))
-        zS := (point_heq_of_eq_P6M2 tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
+        zS := (point_heq_of_eq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
     let xm : ((Kh n).stage ((Kh n).activeStage τI)).Carrier :=
       cast (congrArg (fun m => ((Kh n).stage m).Carrier) hτact.symm) x
     have hxm : HEq xm x := cast_heq _ _
     have hzτm : metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage τI) τI)
         (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ)) ≤
         (max A 1 + 1) * R n :=
-      (scalar_stage_eq_P6L2 i hτact τ _ zS hz').trans_le hzτ
+      (scalar_stage_eq i hτact τ _ zS hz').trans_le hzτ
     have hxτm : riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τI) τI)
         (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ)) xm <
         ENNReal.ofReal ((Dd + 1) / Real.sqrt (R n)) :=
-      (edist_stage_eq_P6L2 i hτact τ _ _ zS x hz' hxm).trans_lt hx
+      (edist_stage_eq i hτact τ _ _ zS x hz' hxm).trans_lt hx
     have hopenτ : (Kh n).time ((Kh n).activeStage τI) < τI := by
       rw [hτact, hva]
       exact hvτ
     obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ (show σ n + σ' / R n ≤ τ by linarith) hτσ2
       hopenτ tr₁' hzτm
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
+    have h := scalar_le_of_rebase_capWindow_dichotomy _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
       (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
-    exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
+    exact (scalar_stage_eq i hτact τ xm x hxm).symm.trans_le h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

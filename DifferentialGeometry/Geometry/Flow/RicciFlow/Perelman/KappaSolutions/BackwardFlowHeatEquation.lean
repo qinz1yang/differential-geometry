@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Support
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowDensityFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatDistribution
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

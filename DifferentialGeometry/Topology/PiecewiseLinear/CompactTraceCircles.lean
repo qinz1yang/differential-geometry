@@ -13,14 +13,14 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 private theorem mem_section34CompactFaceTorus_iff
-    {tgtV : Section34CompactVertexIndex K K' → Set E3}
-    {s : Section34CompactSimplexIndex K 3} {y : E3} :
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {s : CompactSimplexIndex K 3} {y : E3} :
     y ∈ section34CompactFaceTorus tgtV s ↔
-      ∃ w, Section34Incident w.1 s.1 ∧ y ∈ tgtV w := by
+      ∃ w, Incident w.1 s.1 ∧ y ∈ tgtV w := by
   constructor
   · intro hy
     obtain ⟨a, ha, hya⟩ := mem_iUnion₂.mp hy
@@ -30,18 +30,18 @@ private theorem mem_section34CompactFaceTorus_iff
   · rintro ⟨w, hw, hyw⟩
     exact mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hyw⟩
 
-theorem Section34CompactFaceBallInvariants.inter_frontier_faceTorus_eq
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.inter_frontier_faceTorus_eq
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : Section34CompactSimplexIndex K 3) :
+      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
     fblBd s ∩ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) =
       fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by
   classical
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
-  let O := (⋃ w ∈ {w : Section34CompactVertexIndex K K' | ¬ Section34Incident w.1 s.1},
+  let O := (⋃ w ∈ {w : CompactVertexIndex K K' | ¬ Incident w.1 s.1},
     section34CompactVertexBallImage src f₁ w)ᶜ
   have hO : IsOpen O :=
     ((Set.toFinite _).isClosed_biUnion fun w _ =>
@@ -57,7 +57,7 @@ theorem Section34CompactFaceBallInvariants.inter_frontier_faceTorus_eq
     constructor
     · rintro ⟨hy, hyO⟩
       obtain ⟨w, hyw⟩ := mem_iUnion.mp hy
-      by_cases hw : Section34Incident w.1 s.1
+      by_cases hw : Incident w.1 s.1
       · exact ⟨mem_section34CompactFaceTorus_iff.mpr ⟨w, hw, hyw⟩, hyO⟩
       · exact (hyO (mem_iUnion₂.mpr ⟨w, hw, hyw⟩)).elim
     · rintro ⟨hy, hyO⟩
@@ -74,12 +74,12 @@ theorem Section34CompactFaceBallInvariants.inter_frontier_faceTorus_eq
     exact ⟨hyP, (hfront.subset ⟨hyN, hPO hyP⟩).1⟩
 
 theorem exists_finite_trace_circles_of_crossings
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
-      fbl fblBd) (s : Section34CompactSimplexIndex K 3) :
+      fbl fblBd) (s : CompactSimplexIndex K 3) :
     ∃ (ι : Type) (_ : Finite ι) (J : ι → Set E3), (∀ i, IsPLSphere 1 (J i)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
       fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) = ⋃ i, J i ∧

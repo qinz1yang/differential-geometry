@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewSideEnd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OldReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,39 +16,39 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hflow {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-    (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F)
-    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
+    (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
     (hpatch : ∀ i' : Fin old, ∃ (K : ℕ) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × (Hold i').Carrier)),
       0 < sold i' ∧ (∀ t, sold i' ≤ t → 0 < α t) ∧ AntitoneOn α (Ici (sold i')) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : sold i' ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold i' t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold i' t ht x)) ∧
       (∀ t, sold i' ≤ t →
-        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : sold i' ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹),
-          ckErr_S45 (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
-      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice_CX5 Ω) (mold i') t x)))
+          metricPullbackError (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
+      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice Ω t,
+        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice Ω) (mold i') t x)))
     (hdrift : ∀ i' : Fin old, ∀ (hs : 0 < sold i') (K : ℕ) (α : ℝ → ℝ)
         (Ω : TopologicalSpace.Opens (ℝ × (Hold i').Carrier)),
       ((∀ t, sold i' ≤ t → 0 < α t) ∧ AntitoneOn α (Ici (sold i')) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : sold i' ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i' t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : sold i' ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold i' t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold i' t ht x)) ∧
       (∀ t, sold i' ≤ t →
-        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : sold i' ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹),
-          ckErr_S45 (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
-      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice_CX5 Ω) (mold i') t x))) →
+          metricPullbackError (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
+      (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice Ω t,
+        Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice Ω) (mold i') t x))) →
       ∀ ε : ℝ, 0 < ε → ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : sold i' ≤ r) (hti : sold i' ≤ t),
         T0 ≤ r → ∀ (hrt : r ≤ t), t ≤ 2 * r →
         ∀ q' ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i'),
@@ -85,7 +86,7 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -94,7 +95,7 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -119,19 +120,19 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin old) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : sold i' ≤ r) (hti : sold i' ≤ t), r ≤ t → t ≤ 2 * r →
               (∃ j : ℕ, r ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) ∧ t ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T)) →
               ∀ q ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i'),
                 ∀ δ : ℝ, 0 < δ → δ ≤ L i' / 4 →
                 riemannianEDistOf (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT ht)) (postMetric F.observation t))
-                  (mold i' t hti q) (smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint) < ENNReal.ofReal δ →
+                  (mold i' t hti q) (smoothedPhysicalMap H T hT θ f E t ht H.basepoint) < ENNReal.ofReal δ →
                 riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT hr)) (postMetric F.observation r))
-                  (mold i' r hri q) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) <
+                  (mold i' r hri q) (smoothedPhysicalMap H T hT θ f E r hr H.basepoint) <
                     ENNReal.ofReal (2 * δ + L i' / 8)) := by
   intro L hL
   choose K α Ω hconj using hpatch
-  have hOLD := fun i' : Fin old => OLD_of_drift_S128 F (Hold i') (K i') (sold i') (hconj i').1 (mold i') (α i') (Ω i')
+  have hOLD := fun i' : Fin old => OLD_of_drift F (Hold i') (K i') (sold i') (hconj i').1 (mold i') (α i') (Ω i')
     (hconj i').2.1 (hconj i').2.2.2.1 (hconj i').2.2.2.2.1 (hconj i').2.2.2.2.2.1 (hconj i').2.2.2.2.2.2.1
     (hconj i').2.2.2.2.2.2.2.1 (Rold i')
     (hdrift i' (hconj i').1 (K i') (α i') (Ω i') (hconj i').2) (L i') (hL i')
@@ -151,15 +152,15 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hηε, hη0, -, -, -, hρ0, -, -, hE, hEb, hE0, hsupp, hispeed, -, hend, hf16, hlift, -⟩ := hS8
   obtain ⟨j, hrj, htj⟩ := hwin
   have hρj := hρ0 j
-  have hxr := smoothedPhysicalMap_closed_S123 H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) r hr hrj
-  have hxt := smoothedPhysicalMap_closed_S123 H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) t ht htj
+  have hxr := smoothedPhysicalMap_closed H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) r hr hrj
+  have hxt := smoothedPhysicalMap_closed H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) t ht htj
   obtain ⟨p, γ₁, γ₂, hp, hγ₁, -, h10, -, h11, -, hB, hspd, hft, hlw⟩ :=
-    newside_closed_S123 F H hT θ hθ1 f E η ρ j hρj (hE j) (fun μ => (hEb j μ).2) (hsupp j) (hispeed j)
+    newside_closed F H hT θ hθ1 f E η ρ j hρj (hE j) (fun μ => (hEb j μ).2) (hsupp j) (hispeed j)
       (hlift j) r t hrj htj hr ht hxr hxt
   have hrpos : 0 < r := lt_of_lt_of_le hT hr
   have hgm := hf16 j r hrj
-  have hnew := edist_image_curve_S101 H (postMetric F.observation r) (inv_pos.mpr hrpos) (f j r hrj)
-    (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (isOpen_riemannianBallOf_S61 H _) hgm.1
+  have hnew := edist_image_curve H (postMetric F.observation r) (inv_pos.mpr hrpos) (f j r hrj)
+    (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (isOpen_riemannianBallOf H _) hgm.1
     ((hηε j).trans hε₁) (hη0 j) (fun p hp => hgm.2.2 0 (Nat.zero_le _) p hp) γ₁ hγ₁
     (fun s hs => (hB s hs).1) (fun s hs => (hspd s hs).1)
   rw [h10, h11] at hnew
@@ -182,14 +183,14 @@ theorem hflow_S128 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have := hηε j
     linarith
   have hnew' : riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr hrpos) (postMetric F.observation r))
-      (f j r hrj p) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) ≤
+      (f j r hrj p) (smoothedPhysicalMap H T hT θ f E r hr H.basepoint) ≤
       ENNReal.ofReal (L i' / 16) := by
     rw [riemannianEDistOf_comm]
     exact hnew.trans (ENNReal.ofReal_le_ofReal hη2)
   calc _ ≤ riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr hrpos) (postMetric F.observation r))
           (mold i' r hri q) (f j r hrj p) +
         riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr hrpos) (postMetric F.observation r))
-          (f j r hrj p) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) :=
+          (f j r hrj p) (smoothedPhysicalMap H T hT θ f E r hr H.basepoint) :=
         riemannianEDistOf_triangle _ _ _ _
     _ < ENNReal.ofReal (2 * δ + L i' / 16) + ENNReal.ofReal (L i' / 16) :=
         ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hnew') hold hnew'

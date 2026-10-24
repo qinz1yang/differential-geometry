@@ -19,22 +19,22 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem exists_section34_compression_of_vertex_circle_avoiding_split_disks
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
     (hJP : J ⊆ fblBd s) (hJV : J ⊆ section34VertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hJE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e)) :
-    ∃ t : Section34SimplexIndex 𝒦 3,
-      Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+    (hJE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e)) :
+    ∃ t : SimplexIndex 𝒦 3,
+      Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
         (section34SplitDiskImage src f₁) fbl fblBd t := by
   apply exists_section34_compression_of_vertex_trace_circle hinv hcut hgraph.2.2.1
     (fun t => ?_) s w hJ hJP hJV hJN hJE
@@ -46,30 +46,30 @@ theorem exists_section34_compression_of_vertex_circle_avoiding_split_disks
     exact ⟨ι, hι, F, hF, hdis, hN⟩
 
 theorem exists_section34_compression_of_vertex_contained_trace
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v))
     (hJV : J ⊆ section34VertexBallImage src f₁ w) :
-    ∃ t : Section34SimplexIndex 𝒦 3,
-      Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+    ∃ t : SimplexIndex 𝒦 3,
+      Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
         (section34SplitDiskImage src f₁) fbl fblBd t := by
   exact exists_section34_compression_of_vertex_circle_avoiding_split_disks hinv hcut hgraph
     s w hJ (fun x hx => (hJT hx).1) hJV (fun x hx => (hJT hx).2)
       (hinv.disjoint_splitDiskImage_of_circle_subset_vertexBall hcut hgraph s w hJ
         (fun x hx => (hJT hx).1) hJV (fun x hx => (hJT hx).2))
 
-theorem Section34FaceBallInvariants.not_circle_subset_vertexBall_of_no_compression
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+theorem FaceBallInvariants.not_circle_subset_vertexBall_of_no_compression
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hnc : ∀ t, ¬ Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v)) :
     ¬ J ⊆ section34VertexBallImage src f₁ w := by

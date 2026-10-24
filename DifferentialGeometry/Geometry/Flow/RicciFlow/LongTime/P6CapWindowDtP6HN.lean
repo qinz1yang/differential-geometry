@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowStdCompLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessEndpointWitness
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -23,7 +24,7 @@ namespace RetainedCoreHistory
 
 universe u
 
-theorem capWindow_trace_localDt_theta_P6HN (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
+theorem capWindow_trace_localDt_theta (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ c C' : ℝ, 0 < c ∧ 0 < C' ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
     ∃ R : ℝ, D + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
@@ -81,7 +82,7 @@ theorem capWindow_trace_localDt_theta_P6HN (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ 
     (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hc,
     by positivity, fun C => ?_⟩
   obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ hΘ1
   refine ⟨Cbirth, hCbirth, ?_⟩
   intro D hD
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hwindow⟩ := hbridge D ε ε hD hε hε 4
@@ -164,7 +165,7 @@ theorem capWindow_trace_localDt_theta_P6HN (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ 
     hq hB hc y hjG hRG
   exact ⟨hRG, hd, hg⟩
 
-theorem capWindow_trace_localDt_P6HN :
+theorem capWindow_trace_localDt :
     ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ C : ℝ≥0, ∀ θcap : ℝ, θcap < 1 →
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ Dcap : ℝ, 0 < Dcap →
     ∃ (Rcap : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧
@@ -211,7 +212,7 @@ theorem capWindow_trace_localDt_P6HN :
   have hΘ₃1 : Θ₃ < 1 := by
     rw [hΘ₃def, div_lt_one (by positivity)]
     linarith only [hc₀]
-  obtain ⟨cB, CB, hcB, hCB, hyoung⟩ := capWindow_trace_localDt_theta_P6HN.{u} Θ₃ hΘ₃ hΘ₃1
+  obtain ⟨cB, CB, hcB, hCB, hyoung⟩ := capWindow_trace_localDt_theta.{u} Θ₃ hΘ₃ hΘ₃1
   set Ctime₀ : ℝ≥0 := ⟨max CA CB, le_max_of_le_left hCA.le⟩ with hC₀def
   have hC₀ : (Ctime₀ : ℝ) = max CA CB := rfl
   refine ⟨Ctime₀, by rw [← NNReal.coe_pos, hC₀]; exact lt_max_of_lt_left hCA, ?_⟩
@@ -222,7 +223,7 @@ theorem capWindow_trace_localDt_P6HN :
   obtain ⟨eta, heta, hlower⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ0.le hΘ1
   obtain ⟨Pb, Creset, Cb1, -, -, hCb1, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ0 hΘ1
+    exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ0 hΘ1
   obtain ⟨Cb2, hCb2, hy2⟩ := hyoung C
   refine ⟨min Cb1 Cb2, lt_min hCb1 hCb2, fun Dcap hDcap => ?_⟩
   obtain ⟨DW, NW, eW, hDW, heW, hwit⟩ := hL6 Θ (Dcap + 1) hΘ1

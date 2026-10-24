@@ -91,7 +91,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
     exists_chart_weak_gradient_power_bound_of_exponent_lt_two
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
       (by norm_num : (0 : ℝ) < 3 / 2) (by norm_num : (3 / 2 : ℝ) < 2)
-  have hηρq : Metric.ball x₀ ηq ⊆ Metric.ball x₀ ρq := Metric.ball_subset_ball (by linarith only [hηqρ, hηq])
+  have hηρq : Metric.ball x₀ ηq ⊆ Metric.ball x₀ ρq := _root_.Metric.ball_subset_ball (by linarith only [hηqρ, hηq])
   let hzη (k : Fin (Module.finrank ℝ E)) :=
     DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hηρq (hzq k)
   have hpCamp (b : DeGiorgi.CampanatoBall x₀ ηq) :
@@ -104,7 +104,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
   obtain ⟨Lz, hLz, hHolder⟩ := exists_holder_bound_of_continuous_weak_gradient_power_bound
     hηq (by norm_num : (0 : ℝ) < 3 / 4) (by norm_num : (3 / 4 : ℝ) ≤ 1) hzη
     (hzqc.mono (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (by linarith only [hηqρ, hηq])))) hKq hpCamp
+      (_root_.Metric.closedBall_subset_closedBall (by linarith only [hηqρ, hηq])))) hKq hpCamp
   have hxnorm : ‖x₀‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using hx₀
   let σ := min (min (ρ / 4) (ηq / 4)) ((1 - ‖x₀‖) / 4)
   have hσ : 0 < σ :=
@@ -127,7 +127,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
   let K := {y : H | ∀ k, |y k| ≤ τ}
   have hK : IsCompact K := isCompact_coordinate_box (fun _ => τ)
   refine ⟨ρ, σ, A, hρ, hσ, hA, hρB, hz, hzgrad,
-    Metric.ball_subset_ball (by linarith only [hσρ, hρ]), ?_⟩
+    _root_.Metric.ball_subset_ball (by linarith only [hσρ, hρ]), ?_⟩
   intro b hb R hR hRσ s hs hsR
   have hbDist : dist b x₀ < σ := Metric.mem_ball.mp hb
   have hbNorm : ‖b‖ + R < 1 := by
@@ -145,7 +145,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
   have hbη : b ∈ Metric.ball x₀ (ηq / 2) :=
     Metric.mem_ball.mpr (by linarith only [hbDist, hση, hηq])
   have hballq : Metric.ball b R ⊆ Metric.ball x₀ ρq := hballη.trans
-    ((Metric.ball_subset_ball (by linarith only [hηq])).trans hηρq)
+    ((_root_.Metric.ball_subset_ball (by linarith only [hηq])).trans hηρq)
   let hza (k : Fin (Module.finrank ℝ E)) :=
     DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hballρ (hz k)
   let hzqa (k : Fin (Module.finrank ℝ E)) :=
@@ -159,7 +159,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       intro k hk
       exact integral_congr_ae ((hGq k).mono fun x hx => congrArg (fun a : V => ‖a‖ ^ 2) hx)
     rw [heq]
-    exact hpower b (Metric.ball_subset_ball (by linarith only [hηq]) hbη) R hR
+    exact hpower b (_root_.Metric.ball_subset_ball (by linarith only [hηq]) hbη) R hR
       (hRσ.trans (by linarith only [hση, hηq]))
   obtain ⟨h, hh, htrace, hhK, hEuler, _, hmetric⟩ := hcomp b R hR hbNorm hballρ
   have hzK : ∀ᵐ x ∂volume.restrict (Metric.ball b R), z x ∈ K := by
@@ -408,7 +408,7 @@ theorem exists_chart_holder_weak_gradient_of_minimizing_sequence
     exists_chart_gradient_excess_power_bound_of_minimizing_sequence
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
   have hball : Metric.ball x₀ σ ⊆ Metric.ball x₀ ρ :=
-    (Metric.ball_subset_ball (by linarith : σ ≤ 2 * σ)).trans hσρ
+    (_root_.Metric.ball_subset_ball (by linarith : σ ≤ 2 * σ)).trans hσρ
   refine ⟨ρ, σ, hρ, hσ, hρB, hz, hzgrad, hσρ, ?_⟩
   apply exists_holder_representative_of_gradient_excess_bound hσ
     (by norm_num : (0 : ℝ) < 1 / 8) (by norm_num : (1 / 8 : ℝ) ≤ 1) hK

@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback

@@ -15,8 +15,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Margins
 
@@ -25,7 +25,7 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 omit [ConnectedSpace W.Carrier] in
-theorem distanceToBoundary_ne_top_of_bcp04a_BCG2 {p : W.Carrier} {r n : ℝ}
+theorem distanceToBoundary_ne_top_of_bcp04a {p : W.Carrier} {r n : ℝ}
     (hbcp : n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
       (distanceToBoundary W g p).toReal / r) :
     distanceToBoundary W g p ≠ ⊤ := by
@@ -33,7 +33,7 @@ theorem distanceToBoundary_ne_top_of_bcp04a_BCG2 {p : W.Carrier} {r n : ℝ}
   rw [htop, ENNReal.toReal_top] at hbcp
   simp at hbcp
 
-theorem ofReal_lt_of_near_level_BCG2
+theorem ofReal_lt_of_near_level
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (a p : W.pieceInterior ⊤) {ρa c m C n : ℝ} (hρa : 0 < ρa) (hc : 0 ≤ c) (hm : 0 < m)
@@ -70,7 +70,7 @@ theorem ofReal_lt_of_near_level_BCG2
     have h1 : C * (n * ρa) < C * (c + 3) := mul_lt_mul_of_pos_left (by linarith) hCpos
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨a⟩
-  have hdist := (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle a p).trans_lt hap
+  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle a p).trans_lt hap
   have htri := distanceToBoundary_le_add W g p.val a.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g p < ENNReal.ofReal (c + m) := by
@@ -82,7 +82,7 @@ theorem ofReal_lt_of_near_level_BCG2
       _ = ENNReal.ofReal (c + m) := by rw [← ENNReal.ofReal_add hc hm.le]
   exact (lt_irrefl _) (hp.trans_lt hlt)
 
-theorem margin_level_completion_BCG2
+theorem margin_level_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔn : 23 * Δ ≤ 15 * n)
@@ -95,18 +95,18 @@ theorem margin_level_completion_BCG2
         a ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 20 < distanceToBoundary W g x} := by
   let _ := inducedMetricSpace ĝ
   intro p hp a hap
-  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g a
+  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary W g a
   have hDa : 0 < distanceToBoundary W g a := (ENNReal.ofReal_pos.mpr hs).trans_le hsD
   have hvz : riemannianEDistOf ĝ a p < ENNReal.ofReal (Δ * ρ a) := by
     rw [inducedMetricSpace_hmetric ĝ a p]
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).mpr hap
-  refine ofReal_lt_of_near_level_BCG2 W g ĝ hle a p (hρ a) (by norm_num : (0 : ℝ) ≤ 20)
+  refine ofReal_lt_of_near_level W g ĝ hle a p (hρ a) (by norm_num : (0 : ℝ) ≤ 20)
     (by norm_num : (0 : ℝ) < 15) (by linarith) (hbcp a hDa) ?_ hvz
   have h35 : (20 : ℝ) + 15 = 35 := by norm_num
   rw [h35]
   exact hp
 
-theorem ofReal_lt_of_near_centre_BCG2
+theorem ofReal_lt_of_near_centre
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (a x : W.pieceInterior ⊤) {ρa c₀ c₁ C n : ℝ} (hρa : 0 < ρa) (hc₀ : 0 ≤ c₀) (hc01 : c₀ < c₁)
@@ -116,7 +116,7 @@ theorem ofReal_lt_of_near_centre_BCG2
     (ha : ENNReal.ofReal c₁ < distanceToBoundary W g a)
     (hax : riemannianEDistOf ĝ a x < ENNReal.ofReal (C * ρa)) :
     ENNReal.ofReal c₀ < distanceToBoundary W g x := by
-  have htop := distanceToBoundary_ne_top_of_bcp04a_BCG2 W g hbcp
+  have htop := distanceToBoundary_ne_top_of_bcp04a W g hbcp
   set d := (distanceToBoundary W g a).toReal with hd
   have hdc : c₁ < d := by
     rw [hd]
@@ -144,7 +144,7 @@ theorem ofReal_lt_of_near_centre_BCG2
   have hDx : distanceToBoundary W g x ≤ ENNReal.ofReal c₀ := not_lt.mp hx
   have hxtop : distanceToBoundary W g x ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hDx
   have : Nonempty (W.pieceInterior ⊤) := ⟨a⟩
-  have hdist := (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle a x).trans_lt hax
+  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle a x).trans_lt hax
   have htri := distanceToBoundary_le_add W g a.val x.val
   have hlt : distanceToBoundary W g a < ENNReal.ofReal d := by
     calc distanceToBoundary W g a ≤ distanceToBoundary W g x + riemannianEDistOf g a.val x.val :=
@@ -157,7 +157,7 @@ theorem ofReal_lt_of_near_centre_BCG2
   rw [hd, ENNReal.ofReal_toReal htop] at hlt
   exact (lt_irrefl _) hlt
 
-theorem ball_subset_level_completion_BCG2
+theorem ball_subset_level_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔn : 2300 * Δ ≤ n)
@@ -176,11 +176,11 @@ theorem ball_subset_level_completion_BCG2
     refine (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).mpr ?_
     rw [dist_comm]
     exact hx
-  exact ofReal_lt_of_near_centre_BCG2 W g ĝ hle a x (hρ a) (by norm_num : (0 : ℝ) ≤ 10)
+  exact ofReal_lt_of_near_centre W g ĝ hle a x (hρ a) (by norm_num : (0 : ℝ) ≤ 10)
     (by norm_num : (10 : ℝ) < 20) (by linarith) (hbcp a hDa) ha hax
 
 omit [ConnectedSpace W.Carrier] in
-theorem ten_delta_scale_lt_third_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
+theorem ten_delta_scale_lt_third (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
     (hΔ : 0 ≤ Δ) (hΔn : 33 * Δ ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -190,7 +190,7 @@ theorem ten_delta_scale_lt_third_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 <
   have hpos : 0 < distanceToBoundary W g q :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hq
   have h := hbcp q hpos
-  have htop := distanceToBoundary_ne_top_of_bcp04a_BCG2 W g h
+  have htop := distanceToBoundary_ne_top_of_bcp04a W g h
   set d := (distanceToBoundary W g q).toReal with hd
   have hd35 : 35 ≤ d := by
     rw [hd]
@@ -211,7 +211,7 @@ theorem ten_delta_scale_lt_third_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 <
   linarith
 
 omit [ConnectedSpace W.Carrier] in
-theorem replacement_level_of_third_BCG2 (ρ : W.Carrier → ℝ) {Δ : ℝ} (q p : W.Carrier)
+theorem replacement_level_of_third (ρ : W.Carrier → ℝ) {Δ : ℝ} (q p : W.Carrier)
     (hq : ENNReal.ofReal 35 ≤ distanceToBoundary W g q)
     (htop : distanceToBoundary W g q ≠ ⊤)
     (hthird : 10 * Δ * ρ q < (distanceToBoundary W g q).toReal / 3)
@@ -237,7 +237,7 @@ theorem replacement_level_of_third_BCG2 (ρ : W.Carrier → ℝ) {Δ : ℝ} (q p
   exact (lt_irrefl _) hlt
 
 omit [ConnectedSpace W.Carrier] in
-theorem replacement_eligible_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
+theorem replacement_eligible (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ}
     (hΔ : 0 ≤ Δ) (hΔn : 33 * Δ ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -247,10 +247,10 @@ theorem replacement_eligible_BCG2 (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ 
     ENNReal.ofReal 20 < distanceToBoundary W g p := by
   have hpos : 0 < distanceToBoundary W g q :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hq
-  have htop := distanceToBoundary_ne_top_of_bcp04a_BCG2 W g (hbcp q hpos)
+  have htop := distanceToBoundary_ne_top_of_bcp04a W g (hbcp q hpos)
   refine lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num : (20 : ℝ) ≤ 70 / 3))
-    (replacement_level_of_third_BCG2 W g ρ q p hq htop
-      (ten_delta_scale_lt_third_BCG2 W g ρ hρ hΔ hΔn hbcp q hq) hqp)
+    (replacement_level_of_third W g ρ q p hq htop
+      (ten_delta_scale_lt_third W g ρ hρ hΔ hΔn hbcp q hq) hqp)
 
 end Margins
 

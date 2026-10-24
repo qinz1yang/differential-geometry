@@ -1,10 +1,11 @@
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCappingSmooth
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
 import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
 import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 section
 
@@ -173,7 +174,7 @@ theorem cap_positive_of_preserving_orientation
     rw [hlinear]
     erw [DifferentialGeometry.orientation_map_trans (A.toLinearEquiv.trans C) (I₁.symm.trans J),
       DifferentialGeometry.orientation_map_trans A.toLinearEquiv C]
-    erw [DifferentialGeometry.Topology.OrientationAssembly.orientation_map_smulOfNeZero_tangent
+    erw [DifferentialGeometry.Topology.SeamOrientation.orientation_map_smulOfNeZero_tangent
       (M := ThreeSpace) (0 : ThreeSpace) L hL, hA, orientation_map_bool_smul, hraw]
   rw [TangentOrientationSection.ofSmoothOrientation_apply]
   exact hfinal

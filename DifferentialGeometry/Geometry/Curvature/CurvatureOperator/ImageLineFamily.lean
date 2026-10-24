@@ -7,7 +7,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorSecondP6AN2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10FullP6JA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
+theorem hdepth_toHistory_eventSlab_no :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -236,7 +237,7 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
   subst hHs
   obtain rfl := eq_of_heq hts'
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono_P6AN2 hφ
+  have hφn := natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
@@ -275,9 +276,9 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
       Perelman.PhiAlmostNonnegative ((K (φ n)).toHistory.event (j (φ n))).incoming.flow
         (Ico ((K (φ n)).time (j (φ n)).castSucc) ((K (φ n)).time (j (φ n)).succ) ∩ Ici (T₀ (φ n)))
         phi := fun n =>
-    ⟨fun i => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N ((hpinch (φ n)).1 i)
+    ⟨fun i => RetainedCoreHistory.phiAlmostNonnegative_mono ((hpinch (φ n)).1 i)
         inter_subset_left,
-      RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch (φ n)).2 inter_subset_left⟩
+      RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch (φ n)).2 inter_subset_left⟩
   let Hs' : ℕ → ObservedHistory.{u} := fun n =>
     ((K (φ n)).eventPrefix (j (φ n)) (t (φ n)) (hjt (φ n)) (htj (φ n))).toHistory
   let ts' : ∀ n, Icc (0 : ℝ) (Hs' n).horizon := fun n =>
@@ -288,7 +289,7 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
   have hysK : ∀ n, HEq (ys (φ n)) (y (φ n)) := fun n => (hys (φ n)).trans (hyG (φ n)).symm
   have hHs' : ∀ n, Hs' n =
       ((K (φ n)).eventPrefix (j (φ n)) (t (φ n)) (hjt (φ n)) (htj (φ n))).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_P6JA
+  obtain ⟨ψ, hψ, hall⟩ := exists_strictMono_forall_depthExtendable_of_crossingDepth
     (H := fun n => (K (φ n)).prefixAt (j (φ n)).castSucc)
     (G := fun n => ((K (φ n)).toHistory.event (j (φ n))).incoming)
     (s := fun n => (K (φ n)).time (j (φ n)).succ) (y := fun n => yG (φ n)) (a₀ := fun _ => a₀)
@@ -305,25 +306,25 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
       exact ⟨Q, hQ, hφt.eventually hev⟩)
     Hs' ts' (fun n => ys (φ n)) (fun n => R (φ n)) rfl HEq.rfl (fun n => hys (φ n))
     (fun n => hRn (φ n)) hr₀ hw
-    (hseed_seq_of_eventPrefix_P6M hHs' hσ' hysK (hφt.eventually hseed)) hκ (fun n => ρnc (φ n))
+    (hseed_seq_of_eventPrefix hHs' hσ' hysK (hφt.eventually hseed)) hκ (fun n => ρnc (φ n))
     (hradii.comp hφt)
-    (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK
+    (hkappa_seq_of_eventPrefix hHs' hσ' hysK
       (fun D T hD hT => hφt.eventually (hkappa D T hD hT))) hε hεX hεN
     (qs := fun n => qs (φ n)) (fun n => hqs (φ n))
-    (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK (fun φ' hφ' => hwitC (φ ∘ φ') (hφ.comp hφ')))
-    (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK (fun A Dd hA hDd => by
+    (hwitC_seq_of_eventPrefix hHs' hσ' hysK (fun φ' hφ' => hwitC (φ ∘ φ') (hφ.comp hφ')))
+    (hbcadC_seq_of_eventPrefix hHs' hσ' hysK (fun A Dd hA hDd => by
       obtain ⟨C, hC⟩ := hbcadC A Dd hA hDd
       exact ⟨C, fun φ' hφ' => hC (φ ∘ φ') (hφ.comp hφ')⟩))
     (fun n => hR (φ n)) (hRlim.comp hφt) (fun n => TnE (φ n)) (fun n => aE (φ n))
     (fun n => haTE (φ n)) (fun n => hsTE (φ n)) (fun n => hasE (φ n)) (fun n => pTE (φ n))
     (fun n => seedE (φ n)) (fun n => L (φ n)) (hL.comp hφt)
-    (hgood_seq_of_eventPrefix_P6JA (haTK := fun n => haT (φ n)) (hsTK := fun n => hsT (φ n))
+    (hgood_seq_of_eventPrefix (haTK := fun n => haT (φ n)) (hsTK := fun n => hsT (φ n))
       (hasK := fun n => has (φ n)) (haTE := fun n => haTE (φ n)) (hsTE := fun n => hsTE (φ n))
       (hasE := fun n => hasE (φ n)) hHs' hσ' hysK (fun n => haa (φ n)) (fun n => hseedC (φ n))
       (fun n => hgood (φ n)))
-    (hwinE_of_clock_P6JA (fun n => hsTE (φ n)) (fun _ => rfl) hrX (fun n => hclock (φ n))
+    (hwinE_of_clock (fun n => hsTE (φ n)) (fun _ => rfl) hrX (fun n => hclock (φ n))
       (hRlim.comp hφt))
-    (hdistC_seq_of_eventPrefix_P6JA (haTK := fun n => haT (φ n)) (hsTK := fun n => hsT (φ n))
+    (hdistC_seq_of_eventPrefix (haTK := fun n => haT (φ n)) (hsTK := fun n => hsT (φ n))
       (hasK := fun n => has (φ n)) (haTE := fun n => haTE (φ n)) (hsTE := fun n => hsTE (φ n))
       (hasE := fun n => hasE (φ n)) hHs' hσ' hysK (fun n => haa (φ n)) (fun n => hseedC (φ n))
       (fun φ' hφ' => hdistC (φ ∘ φ') (hφ.comp hφ')))
@@ -332,7 +333,7 @@ theorem hdepth_toHistory_eventSlab_noJ10_P6JA :
     (fun n => T₀X (φ n)) (fun n => hT₀X (φ n)) (fun n => recordsX (φ n)) (fun n => hOldX (φ n))
     (fun n => hcanX (φ n)) (fun n => hDmX (φ n)) haccX' (fun n => hmX (φ n))
     (fun M => hφt.eventually (hsepX M)) (fun n => hfinX (φ n))
-  exact ⟨ψ, hψ, fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)⟩
+  exact ⟨ψ, hψ, fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)⟩
 
 end ObservedHistory
 

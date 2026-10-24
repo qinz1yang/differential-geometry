@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem IsMorreyDisk.area_variation_nonneg_WS [T3Space M] (hdim : Module.finrank ℝ E = 3)
+theorem IsMorreyDisk.area_variation_nonneg [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {U : ℂ → M}
     (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -36,7 +36,7 @@ theorem IsMorreyDisk.area_variation_nonneg_WS [T3Space M] (hdim : Module.finrank
     rw [hu.area_eq_morreyLeastAreaS hdim hγ hW]
     exact morreyLeastAreaS_le g hv hw hWv
   obtain ⟨F, V, hV, h0V, hF, hF0, -, -, -, -, -, h3, h4⟩ :=
-    DifferentialGeometry.Geometry.area_variation_nonneg_WS hdim g W γ hExt hW hu.trace hmin
+    DifferentialGeometry.Geometry.area_variation_nonneg hdim g W γ hExt hW hu.trace hmin
       N hNball hi hint ν hν φ hφ hφc
   exact ⟨F, V, hV, h0V, hF, hF0, h3, h4⟩
 

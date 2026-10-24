@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem exists_completion_buffer_R7C [T3Space M] [SecondCountableTopology M]
+theorem exists_completion_buffer [T3Space M] [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = 3) (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {B C : Set M} (hC : IsCompact C) (hCB : C ⊆ interior B) :
     ∃ (W : Opens M) (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (O : Set M),

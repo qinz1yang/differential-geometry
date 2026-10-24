@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6InnerBallVolumeCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem exists_stage_scaled_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
+theorem exists_stage_scaled_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -36,7 +37,7 @@ theorem exists_stage_scaled_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
             riemannianVolumeMeasure ThreeModel P.Carrier (scaleMetric Q hQ g)
               (riemannianBallOf (scaleMetric Q hQ g) x a) := by
   obtain ⟨a, κ, ha, hκ, haR, haC, hvol⟩ :=
-    exists_inner_ball_volume_of_canonical_curvature_CXSP.{u} ε C1 C2 hS hSR hJ hC
+    exists_inner_ball_volume_of_canonical_curvature.{u} ε C1 C2 hS hSR hJ hC
   refine ⟨a, κ, ha, hκ, haR, haC, ?_⟩
   intro P g Q hQ p W hchart y hy hgap hRm x hx
   have hgapQ : C2 * metricScalarAt (scaleMetric Q hQ g) y <
@@ -47,7 +48,7 @@ theorem exists_stage_scaled_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
       _ < _ := mul_lt_mul_of_pos_left hgap (inv_pos.mpr hQ)
   exact hvol (W.scaleMetric Q hQ) (hchart.scaleMetric Q hQ) y hy hgapQ hRm x hx
 
-theorem stage_volume_window_of_jets_CXSP
+theorem stage_volume_window_of_jets
     (P : ℕ → OrientedThreeStage.{u}) (g : ∀ n, (P n).Metric)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ}
@@ -73,7 +74,7 @@ theorem stage_volume_window_of_jets_CXSP
   intro hjets r R hr hrR hRrho C hC
   obtain ⟨J, hJ, hbound⟩ := hjets R (hr.trans hrR) hRrho 0
   obtain ⟨a, κ, ha, hκ, haR, haC, hvol⟩ :=
-    exists_stage_scaled_inner_volume_CXSP.{u} ε C1 C2 hr.le hrR hJ hC
+    exists_stage_scaled_inner_volume.{u} ε C1 C2 hr.le hrR hJ hC
   refine ⟨a, κ, ha, hκ, haR, haC, ?_⟩
   filter_upwards [hcan, hbound] with n hn hJn
   obtain ⟨W, hchart, y, hy, hgap⟩ := hn

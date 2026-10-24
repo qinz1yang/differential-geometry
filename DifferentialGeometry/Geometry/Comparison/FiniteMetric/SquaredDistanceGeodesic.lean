@@ -2,6 +2,23 @@ import DifferentialGeometry.Analysis.Convex.LocalToGlobal
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -109,8 +126,7 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank 
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hD : g.geodesicFlowDomain = univ := g.geodesicFlowDomain_eq_univ hr hnorm
   rcases eq_or_ne u 0 with hu0 | hu0
-  ·
-    have hi : g.inner o u u = 0 := by
+  · have hi : g.inner o u u = 0 := by
       obtain ⟨B, hB⟩ : ∃ B : E →L[ℝ] E →L[ℝ] ℝ, B = g.inner o := ⟨_, rfl⟩
       have h : B u u = 0 := by rw [hu0]; simp
       subst hB

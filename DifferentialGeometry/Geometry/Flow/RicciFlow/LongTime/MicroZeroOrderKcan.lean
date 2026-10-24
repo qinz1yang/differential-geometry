@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrder
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem hKcan_v2_of_hKcan_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_of_hKcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcan : ∀ A : ℝ, 0 < A → ∃ Q T : ℝ, 1 ≤ Q ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
         (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric y →
@@ -33,7 +34,7 @@ theorem hKcan_v2_of_hKcan_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
   obtain ⟨Q, T, hQ, h⟩ := hKcan A hA
   exact ⟨Q, 1, T, hQ, le_rfl, fun s hs y hy _ => h s hs y hy⟩
 
-theorem hKcan_v2_of_branches_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_of_branches (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hcore : ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,
@@ -97,7 +98,7 @@ theorem micro_zero_order_of_kernel_v2_O14 (Hp : DifferentialGeometry.RicciFlow.L
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric q ≤ C₀ / ρ ^ 2 := by
   intro w hw Λ hΛ
-  obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point_O13 Hp hZ1 w hw Λ hΛ
+  obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point Hp hZ1 w hw Λ hΛ
   have hD0 : 0 < D := by linarith
   have hsD : 0 < Real.sqrt D := Real.sqrt_pos.mpr hD0
   obtain ⟨Q, Λk, T₃, hQ, hΛk, hker⟩ := hKcan (2 * Real.sqrt D) (by positivity)
@@ -113,7 +114,7 @@ theorem micro_zero_order_of_kernel_v2_O14 (Hp : DifferentialGeometry.RicciFlow.L
         ≤ Real.sqrt (D / Λk) / Hp.parameters.neckRadius 0 * Hp.parameters.neckRadius 0 :=
           mul_le_mul_of_nonneg_right this hr₀.le
       _ = Real.sqrt (D / Λk) := by field_simp
-  obtain ⟨T₂, -, hsc⟩ := micro_scale_le_neckRadius_O13 Hp Λ c (by linarith) hc
+  obtain ⟨T₂, -, hsc⟩ := micro_scale_le_neckRadius Hp Λ c (by linarith) hc
   refine ⟨Q * D, max T₁ (max (max T₂ 0) T₃), by positivity, ?_⟩
   intro s hs p ρ hρ hmic hneg hsec hvol q hq
   have hs1 : T₁ ≤ s.time := le_trans (le_max_left _ _) hs
@@ -133,7 +134,7 @@ theorem micro_zero_order_of_kernel_v2_O14 (Hp : DifferentialGeometry.RicciFlow.L
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p ρ := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal ρ
       exact lt_of_lt_of_le hy₀ (ENNReal.ofReal_le_ofReal (by linarith))
-    obtain ⟨z, hz, hRz⟩ := exists_level_point_O13 s.metric p hρ hy₀' hq hRy₀ hq'.le
+    obtain ⟨z, hz, hRz⟩ := exists_level_point s.metric p hρ hy₀' hq hRy₀ hq'.le
     have hρc : ρ ≤ c * Hp.parameters.neckRadius s.time := hsc s hs2 ρ hmic
     have hrad : ρ ≤ Hp.parameters.neckRadius s.time := by
       have := Hp.parameters.neckRadius_pos s.time hs0

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Distance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.LateRecordsSupply
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem GeometricCutoffRecord.inv_two_mul_delta_sq_lt_static_scale_C11G
+theorem GeometricCutoffRecord.inv_two_mul_delta_sq_lt_static_scale
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -49,7 +50,7 @@ theorem GeometricCutoffRecord.inv_two_mul_delta_sq_lt_static_scale_C11G
 
 namespace ObservedHistory
 
-theorem exists_hprot_window_C11G :
+theorem exists_hprot_window :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ (H : ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
         {p : (H.stageAt T).Carrier} {r : ℝ},
@@ -90,7 +91,7 @@ theorem exists_hprot_window_C11G :
                 ((records e he).static b).window ''
                   {z : standardCapWindow q.modelRadius |
                     ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_hprot_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_hprot_of_scalar_lt.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H T aSeed s haT p r hsmall hclock seedTrace y Q θ Rad T₀ B q records hcan hacc hm hDm
     hscale hslab
@@ -107,19 +108,19 @@ theorem exists_hprot_window_C11G :
     have hτ2 : H.stageTime e.succ ≤ T := by
       change H.time e.succ ≤ (T : ℝ)
       exact (H.time_strictMono.monotone h2).trans (H.activeStage_time_le T)
-    have hseed := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace
+    have hseed := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace
       (H.stageTime e.succ) hτ1 hτ2 e.succ (H.activeStage_stageTime e.succ)
       (h1.trans e.castSucc_lt_succ.le) h2
     change metricScalarAt (H.stageMetric e.succ (H.time e.succ)) _ ≤ _ at hseed
-    rw [H.stageMetric_succ_time_C11G e] at hseed
+    rw [H.stageMetric_succ_time e] at hseed
     linarith
-  · have hpt := H.scalar_succ_le_of_slab_C11G e (tr.crossing e h3 h4) hvτ
+  · have hpt := H.scalar_succ_le_of_slab e (tr.crossing e h3 h4) hvτ
       (fun t' h₁ h₂ h₃ => hslab x hx v hav hvs hθv tr e h3 h4 t' h₁ h₂ h₃)
     linarith
 
 end ObservedHistory
 
-theorem exists_hgeom_of_K0_pinching_C11G :
+theorem exists_hgeom_of_K0_pinching :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -222,11 +223,11 @@ theorem exists_hgeom_of_K0_pinching_C11G :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window_C11G.{u}
+  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_C11G Hs t p aSeed haT seedTrace
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching Hs t p aSeed haT seedTrace
     s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩
@@ -251,9 +252,9 @@ theorem exists_hgeom_of_K0_pinching_C11G :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-theorem hrate_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hrate_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
-    (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q₀)
+    (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q₀)
     (ind : ℕ → ℕ)
     (Hs : ℕ → ObservedHistory.{u}) (hHs : Hs = fun n => (F.tower.history (ind n)).toHistory)
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -329,14 +330,14 @@ theorem hrate_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
               (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
             ENNReal.ofReal (c * Real.sqrt (R n) * ((Hs n).time e.succ - τ))) := by
   subst hHs
-  obtain ⟨ε₀, hε₀, hB⟩ := exists_hgeom_of_K0_pinching_C11G.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := exists_hgeom_of_K0_pinching.{u}
   obtain ⟨T₀, q, records, hcan, hacc, hacc0, hm, hDm, hpar⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.exists_lateRecords_of_P5Linked_C11G hP5 hε₀
+    DifferentialGeometry.RicciFlow.LongTime.exists_late_cutoff_records_of_linked_supply hP5 hε₀
   have hR : ∀ᶠ n in atTop, 0 < R n := hR1.mono fun n h => by linarith
   have hs : Tendsto (fun n => (s n : ℝ)) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_s_of_seed_C11G t s aSeed r hlateT htime hclock has
-  have hlate := DifferentialGeometry.RicciFlow.LongTime.hlate_of_late_C11G s R hs hR1
-  have hT₀ := DifferentialGeometry.RicciFlow.LongTime.hT₀_of_late_C11G s R T₀ hs hR1
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_s_of_seed t s aSeed r hlateT htime hclock has
+  have hlate := DifferentialGeometry.RicciFlow.LongTime.hlate_of_late s R hs hR1
+  have hT₀ := DifferentialGeometry.RicciFlow.LongTime.hT₀_of_late s R T₀ hs hR1
   have hsepW : ∀ C : ℝ, 0 ≤ C → ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       ∀ (e : Fin (F.tower.history (ind n)).toHistory.eventCount)
         (he : T₀ ≤ (F.tower.history (ind n)).toHistory.time e.succ) b,
@@ -350,7 +351,7 @@ theorem hrate_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
         (q (ind n)).delta ((F.tower.history (ind n)).toHistory.time e.succ) ≤ 1 / 2 := by
       rw [hδeq, hΛeq]
       exact hΛδ
-    have hlow := (records (ind n) e he).inv_two_mul_delta_sq_lt_static_scale_C11G hΛδ' b
+    have hlow := (records (ind n) e he).inv_two_mul_delta_sq_lt_static_scale hΛδ' b
     rw [hδeq, hρeq] at hlow
     have hpos : 0 < q₀.delta ((F.tower.history (ind n)).toHistory.time e.succ) ^ 4 *
         q₀.neckRadius ((F.tower.history (ind n)).toHistory.time e.succ) ^ 2 := by
@@ -370,15 +371,15 @@ theorem hrate_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
     has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal (fun n => q (ind n)) (fun _ => T₀)
     (fun n => records (ind n)) (fun n => hcan (ind n)) (fun n => hacc0 (ind n))
     (fun n => hm (ind n)) (fun n => hDm (ind n)) hsepW
-  have hrate := hrate_of_endpoint_bounds_C11D (fun n => (F.tower.history (ind n)).toHistory) t p
+  have hrate := exists_distanceRate_of_endpointBounds (fun n => (F.tower.history (ind n)).toHistory) t p
     aSeed haT seedTrace s hst has y R hR (fun n => q (ind n)) (fun _ => T₀)
     (fun n => records (ind n)) (fun n e he => (records (ind n) e he).old_eq_retained)
     (fun n => hcan (ind n)) (fun n => hacc (ind n)) (fun n => hDm (ind n)) hT₀ hgeom
   exact hrate
 
-theorem hwit_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hwit_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
-    (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q₀)
+    (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q₀)
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (ind : ℕ → ℕ)
     (Hs : ℕ → ObservedHistory.{u}) (hHs : Hs = fun n => (F.tower.history (ind n)).toHistory)
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -450,8 +451,8 @@ theorem hwit_of_K0_pinching_P5_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps := by
   have hR : ∀ᶠ n in atTop, 0 < R n := hR1.mono fun n h => by linarith
-  exact hwit_of_selection_C11D Hs t p aSeed haT seedTrace s hst has y R L hR hL hgood hwin
-    (hrate_of_K0_pinching_P5_C11G hP5 ind Hs hHs t p aSeed haT seedTrace s hst has y R r hR1
+  exact hwit_of_selection Hs t p aSeed haT seedTrace s hst has y R L hR hL hgood hwin
+    (hrate_of_K0_pinching hP5 ind Hs hHs t p aSeed haT seedTrace s hst has y R r hR1
       hsmall hclock htime hlateT hX hwin ha₀ hpin hscal hsep)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

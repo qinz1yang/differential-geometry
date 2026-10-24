@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def cuspEnd (b : Bool) (t : Torus) : cuspSet := cuspProduct (t, GraphManifold.iccEnd b)
 
@@ -161,4 +161,4 @@ theorem cuspModelFace_cases (F : ModelBoundaryFace cuspPiece) :
     rw [cuspEnd_component false, cuspEnd_range false]
     exact hh
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

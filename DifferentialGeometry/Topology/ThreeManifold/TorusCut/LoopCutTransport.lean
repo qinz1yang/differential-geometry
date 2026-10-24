@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Classical in
-theorem exists_cut_manifold_of_side_LTP3 {X : Type*} [TopologicalSpace X]
+theorem exists_cut_manifold_of_side {X : Type*} [TopologicalSpace X]
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (h : K.space ≃ₜ X) (hK : IsCombinatorialManifold 3 K) (hL : IsCombinatorialManifold 2 L)
     {Y W : Set X} (hLY : L.space = ((↑) : K.space → E) '' (h ⁻¹' Y))
@@ -68,7 +68,7 @@ theorem exists_cut_manifold_of_side_LTP3 {X : Type*} [TopologicalSpace X]
     rintro _ ⟨k', hk', rfl⟩
     exact ⟨k'.2, fun hw => hk' ((hWset k').mp hw)⟩
   obtain ⟨R, hfin, hRW, hman, hbd, horient⟩ :=
-    exists_manifold_of_oneSided_LTP3 hKw hL hLK hB hWK hWc' hopen hdense' hone'
+    exists_manifold_of_oneSided hKw hL hLK hB hWK hWc' hopen hdense' hone'
   let _ : Finite R.faces := hfin.to_subtype
   refine ⟨R, hfin, hRW, hman, ?_, horient, ?_⟩
   · rw [hbd, hB0, inter_empty, union_empty]
@@ -79,10 +79,10 @@ theorem exists_cut_manifold_of_side_LTP3 {X : Type*} [TopologicalSpace X]
     · rintro ⟨k, ⟨hy, hw⟩, rfl⟩
       exact ⟨(hLset k).mpr hy, k, hw, rfl⟩
   · intro x hx
-    exact (exists_boundary_component_of_oneSided_LTP3 hKw hL hLK hB
+    exact (exists_boundary_component_of_oneSided hKw hL hLK hB
       (hRW ▸ hWK) (hRW ▸ hopen) (hRW ▸ hdense') (hRW ▸ hone') hx.2 hx.1).2
 
-theorem sideHyps_of_bicollar_LTP3 {X : Type*} [TopologicalSpace X] {ι : Type*}
+theorem sideHyps_of_bicollar {X : Type*} [TopologicalSpace X] {ι : Type*}
     {T : Type*} [TopologicalSpace T] [TopologicalSpace ι]
     (σ : OpenPartialHomeomorph ((ι × T) × ℝ) X) (hσ : σ.source = {p | -1 < p.2 ∧ p.2 < 1})
     (W : Set X) (hside : ∀ p ∈ σ.source, σ p ∈ W ↔ 0 ≤ p.2) :

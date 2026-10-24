@@ -109,7 +109,7 @@ def egp02SlimCount : ℝ :=
 
 def egp02ListBound : ℝ := egp02EdgeCount + egp02SlimCount
 
-theorem egp02_list_count
+theorem list_count
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
     ((egpEdgeList L i).ncard : ℝ) + (egpSlimList L i).ncard ≤ egp02ListBound := by
@@ -145,7 +145,7 @@ theorem egp02_list_count
   have hsubS : egpSlimList L i ⊆ L.slim.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
     rintro j ⟨hj, y, hy1, hy2⟩
     refine ⟨hj, hnear j 910000 (by norm_num) le_rfl ⟨y, ?_, hy2⟩⟩
-    exact (fc18_slim_row L hΔ hj).1 hy1
+    exact (slim_row L hΔ hj).1 hy1
   have hE := Set.ncard_le_ncard hsubE (L.edge.finite_centres.inter_of_left _)
   have hS := Set.ncard_le_ncard hsubS (L.slim.finite_centres.inter_of_left _)
   have hE' : ((egpEdgeList L i).ncard : ℝ) ≤ egp02EdgeCount :=
@@ -241,7 +241,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem egp02_row
+theorem edge_comparison_list_bounds
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -281,26 +281,23 @@ theorem egp02_row
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   have hT0 : 0 < T := by nlinarith
-  refine ⟨egp02_list_count L.toLocalChartFamily hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
+  refine ⟨list_count L.toLocalChartFamily hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
     fun j hj => ?_, fun j hj hmeet => ?_, fun x hx hcx hFx => ?_, ?_⟩
-  ·
-    refine subset_tsupport _ ?_
+  · refine subset_tsupport _ ?_
     rw [mem_support, L.edge.cutoff_eq_one hi (by rw [dist_self]; have := hρ i; positivity)]
     exact one_ne_zero
   · have := hρ i
     exact mem_ball_self (by positivity)
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith [hρ j]
     obtain ⟨h1, h2, h3, h4⟩ := edge_comparison_list_edge_bounds hρL (hρ i) (hρ j) hΔ hLΛ' hm
-    refine ⟨h1, h2, h3, h4, (L.edge.contMDiffOn_coord hjc).mono (ball_subset_ball ?_)⟩
+    refine ⟨h1, h2, h3, h4, (L.edge.contMDiffOn_coord hjc).mono (_root_.Metric.ball_subset_ball ?_)⟩
     nlinarith [hρ j]
-  ·
-    obtain ⟨y, hy1, hy2⟩ := hmeet
-    have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hj
+  · obtain ⟨y, hy1, hy2⟩ := hmeet
+    have hsl := slim_row L.toLocalChartFamily hΔ0 hj
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl.1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, h4⟩ := support_meeting_sharp_bounds hρL (hρ i) (hρ j) (a := 20 * Δ)
@@ -309,11 +306,10 @@ theorem egp02_row
     have hpi := mul_pos hΔ0 (hρ i)
     have hpj := mul_pos hΔ0 (hρ j)
     have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
-      (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball (by nlinarith))
-    refine ⟨h1, h2, h3.trans_le (by nlinarith), hsub, hsl.2.2.2.mono (ball_subset_ball ?_)⟩
+      (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball (by nlinarith))
+    refine ⟨h1, h2, h3.trans_le (by nlinarith), hsub, hsl.2.2.2.mono (_root_.Metric.ball_subset_ball ?_)⟩
     nlinarith
-  ·
-    have hcut := L.edge.cutoff_eq_coordinateProfile_of_le hΔ0 hi hx hFx
+  · have hcut := L.edge.cutoff_eq_coordinateProfile_of_le hΔ0 hi hx hFx
     have hle : |L.edge.coord i x / Δ| ≤ 8 := by
       rw [abs_div, abs_of_pos hΔ0, div_le_iff₀ hΔ0]
       linarith
@@ -328,8 +324,7 @@ theorem egp02_row
     rw [mem_closedBall] at h14
     rw [mem_ball]
     nlinarith [mul_pos hΔ0 (hρ i)]
-  ·
-    have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
+  · have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
       rw [hc]
       have hq : 20 * Δ / T ≤ 1 / 80000000 := by
         rw [div_le_iff₀ hT0]

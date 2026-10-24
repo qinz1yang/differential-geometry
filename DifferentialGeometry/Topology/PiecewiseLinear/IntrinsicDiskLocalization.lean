@@ -18,28 +18,28 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hw : Section34Incident w.1 s.1) {P : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hw : Incident w.1 s.1) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
     {D : Set E3} {q : (Fin 3 → ℝ) → E3}
     (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D) (hDP : D ⊆ frontier P)
     (hJV : q '' stdSimplexBoundary 2 ⊆
       Function.invFunOn u P '' section34VertexBallImage src f₁ w)
-    (hJdis : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+    (hJdis : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       Disjoint (q '' stdSimplexBoundary 2)
         (Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e)) :
     D ⊆ Function.invFunOn u P '' section34VertexBallImage srcBd f₁ w ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
         Disjoint D (Function.invFunOn u P '' section34SplitDiskImage src f₁ e) := by
   classical
   let g := Function.invFunOn u P
-  have hDE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+  have hDE : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       Disjoint D (g '' section34SplitDiskImage src f₁ e) := by
     intro e he
     obtain ⟨⟨r, hr, hrb⟩, -, hmeet, -, -, hess⟩ :=

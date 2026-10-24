@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositive
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
+import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
 
 set_option autoImplicit false
 
@@ -21,19 +22,13 @@ theorem flat_or_exists_scalar_pos_of_sectional_nonneg_euclidean_two
       ∃ h : SmoothRiemannianMetric (𝓡 2) M, ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
   flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two finrank_euclideanSpace_fin g hg
 
-
-theorem roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero :
-    SectionalBoundedBelow (I := 𝓡 2) roundTwoSphereShrinkerMetric 0 :=
-  (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two finrank_euclideanSpace_fin).2
-    fun x => by rw [roundTwoSphereShrinkerMetric_scalarCurvature x]; norm_num
-
 theorem roundTwoSphereShrinkerMetric_not_flat :
     ¬ ∀ x (v w z u : TangentSpace (𝓡 2) x),
       metricRm04StandardAt (I := 𝓡 2)
         (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
         roundTwoSphereShrinkerMetric x v w z u = 0 := by
   intro hflat
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
   have : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     ConnectedSpace.toNonempty
   let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
@@ -51,7 +46,7 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
 theorem exists_scalar_pos_roundTwoSphere_of_flat_or_positive :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
   (flat_or_exists_scalar_pos_of_sectional_nonneg_euclidean_two roundTwoSphereShrinkerMetric
     roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero).resolve_left
     roundTwoSphereShrinkerMetric_not_flat

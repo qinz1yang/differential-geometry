@@ -72,7 +72,7 @@ theorem exists_section34CompactCarrierControl (K : Geometry.SimplicialComplex �
     (hX : ∀ t ∈ K.faces, h '' section34CompactCarrierSupport K t ⊆ X t)
     (hXb : ∀ t ∈ K.faces, Bornology.IsBounded (X t))
     (hXd : ∀ t ∈ K.faces, Metric.diam (X t) < ε / 4) :
-    ∃ H : Finset E3 → Set E3, Section34CompactCarrierControl K h ε H ∧
+    ∃ H : Finset E3 → Set E3, CompactCarrierControl K h ε H ∧
       ∀ t ∈ K.faces, X t ⊆ interior (H t) := by
   have hex : ∀ t : Finset E3, ∃ Ht : Set E3, t ∈ K.faces →
       IsPLCellOn 3 Ht (frontier Ht) ∧ X t ⊆ interior Ht ∧ ∀ y ∈ Ht, ∀ z ∈ Ht, dist y z < ε := by

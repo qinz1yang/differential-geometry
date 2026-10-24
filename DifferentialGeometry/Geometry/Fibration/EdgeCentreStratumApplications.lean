@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem eventually_edge_centre_one_stratum_FDC2 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
+theorem eventually_edge_centre_one_stratum {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (Y i)] [∀ i, CompactSpace (Y i)]
@@ -34,7 +34,7 @@ theorem eventually_edge_centre_one_stratum_FDC2 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ�
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → s < 1 / 1000000 →
-        ∀ P : LocalChartPacketsC14D (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : LocalChartFamilyWithWeakEdgeDensity (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz,
         ∀ j ∈ P.edge.centres, j ∉ scaledSplittingStratum.{0, 0} ρY hρY βY 0 →
           j ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 1 := by
@@ -45,7 +45,7 @@ theorem eventually_edge_centre_one_stratum_FDC2 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ�
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with i hi
   intro ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz hβ3 hβ2 hb hs
     P j hj h0
-  exact P.edge.mem_stratum_one_of_not_zero_FDC2 hb hs hβ2 hj
+  exact P.edge.mem_stratum_one_of_not_zero hb hs hβ2 hj
     ((hi j (ρY j) (hρY j) (hwin j).1 (hwin j).2).1 (βY 3) hβ3) h0
 
 theorem eventually_fdc01_replacement_index_FDC2 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
@@ -68,7 +68,7 @@ theorem eventually_fdc01_replacement_index_FDC2 {Δ β₂ Λ₀ : ℝ} (hΔ : 10
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 →
         μ * Δ < 1 / 10 ^ 4 →
-        ∀ P : LocalChartPacketsC14D (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : LocalChartFamilyWithWeakEdgeDensity (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz,
         ∀ j ∈ P.edge.centres, j ∉ scaledSplittingStratum.{0, 0} ρY hρY βY 0 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
@@ -80,8 +80,8 @@ theorem eventually_fdc01_replacement_index_FDC2 {Δ β₂ Λ₀ : ℝ} (hΔ : 10
           P.edge.smoothing q / ρY q ≤ 401 / 100 * Δ →
           ∃ k ∈ P.edge.centres, k ∈ egpEdgeList P.toLocalChartFamily j ∧
             dist q k < 7 * Δ * ρY k ∧ |P.edge.coord k q| < 2 * Δ ∧ P.edge.cutoff k q = 1 := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrep⟩ := fdc01_replacement_index_C14D hΔ hβ₂ hβ₂1
-  obtain ⟨w₀, hw₀, htail⟩ := eventually_edge_centre_one_stratum_FDC2 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, hrep⟩ := replacement_index hΔ hβ₂ hβ₂1
+  obtain ⟨w₀, hw₀, htail⟩ := eventually_edge_centre_one_stratum hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with i hi

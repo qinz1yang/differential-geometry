@@ -18,7 +18,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem surjective_of_rank_le_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
+theorem surjective_of_rank_le {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
     [Module ℝ H] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (Bm : V →ₗ[ℝ] H)
     (Q : H →ₗ[ℝ] H) (Tm : Submodule ℝ H) [FiniteDimensional ℝ Tm] (hQ : LinearMap.range Q ≤ Tm)
     (κ : H →ₗ[ℝ] E) (hκ : Set.InjOn κ Tm) (hdim : Module.finrank ℝ Tm = Module.finrank ℝ E)
@@ -41,20 +41,20 @@ theorem surjective_of_rank_le_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V
   rw [LinearMap.comp_apply, hv]
   exact ht
 
-theorem orthogonalProjectionOnto_add_orthogonal_BASP {H : Type*} [NormedAddCommGroup H]
+theorem orthogonalProjectionOnto_add_orthogonal {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (t : L) (n : Lᗮ) :
     L.orthogonalProjectionOnto ((t : H) + (n : H)) = t := by
   rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
     Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal n.2, add_zero]
 
-theorem orthogonalProjectionOnto_graph_BASP {H : Type*} [NormedAddCommGroup H]
+theorem orthogonalProjectionOnto_graph {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (x : H) (t : L)
     (n : Lᗮ) :
     L.orthogonalProjectionOnto (x + orthogonalCoordinateSum L (t, n) - x) = t := by
   rw [add_sub_cancel_left]
-  exact orthogonalProjectionOnto_add_orthogonal_BASP L t n
+  exact orthogonalProjectionOnto_add_orthogonal L t n
 
-theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCommGroup H]
+theorem Cfs15StageOutput.ambient_tangent_coframe {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw Sc T r P) (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x))
@@ -81,10 +81,10 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
     have hτ : τ w = t := by
       change L.orthogonalProjectionOnto (w - x) = t
       rw [hwt]
-      exact orthogonalProjectionOnto_graph_BASP L x t (O.g x t)
+      exact orthogonalProjectionOnto_graph L x t (O.g x t)
     rw [hτ]
     exact ⟨hwt, ht⟩
-  have hzΩ := mem_cfs15Omega_of_mem_C15 x.2 hz
+  have hzΩ := mem_cfs15Omega_of_mem x.2 hz
   have hball : O.ambient z ∈ ball (x : H) (3 * ε⁻¹ * r x) := by
     rw [mem_ball, dist_eq_norm]
     have h1 : ‖(P x).starProjection (z - x)‖ ≤ ‖z - x‖ :=
@@ -108,11 +108,11 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
     have h2 : ∀ᶠ y in 𝓝 z, O.ambient y ∈ ball (x : H) (3 * ε⁻¹ * r x) :=
       hcont.eventually (isOpen_ball.mem_nhds hball)
     filter_upwards [h1, h2] with y hy1 hy2
-    exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem_C15 x.2 hy1), hy2⟩).1
+    exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem x.2 hy1), hy2⟩).1
   have hz0 := (hgraph _ ⟨O.ambient_mem hzΩ, hball⟩).2
   have hgd : DifferentiableAt ℝ (O.g x) (τ (O.ambient z)) :=
     ((O.graph_smooth x).contDiffAt (isOpen_ball.mem_nhds hz0)).differentiableAt (by simp)
-  have hG := hasFDerivAt_orthogonalGraph_BPRE L (O.g x) (x : H) hgd
+  have hG := hasFDerivAt_orthogonalGraph L (O.g x) (x : H) hgd
   have hτd : HasFDerivAt τ (L.orthogonalProjectionOnto : H →L[ℝ] L) (O.ambient z) := by
     have h := (L.orthogonalProjectionOnto : H →L[ℝ] L).hasFDerivAt (x := O.ambient z - x)
     exact h.comp (O.ambient z) ((hasFDerivAt_id _).sub_const (x : H))
@@ -122,7 +122,7 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
       (L.subtypeL + Lᗮ.subtypeL.comp (fderiv ℝ (O.g x) (τ (O.ambient z)))).comp
         ((L.orthogonalProjectionOnto : H →L[ℝ] L).comp (fderiv ℝ O.ambient z)) :=
     hev.fderiv_eq.trans hcomp.fderiv
-  have hDg := norm_fderiv_le_of_iteratedFDeriv_one_BPRE (O.g x) hr
+  have hDg := norm_fderiv_le_of_iteratedFDeriv_one (O.g x) hr
     (O.graph_jets x _ hz0 1 (by omega))
   refine ⟨LinearMap.range ((L.subtypeL + Lᗮ.subtypeL.comp (fderiv ℝ (O.g x) (τ (O.ambient z))) :
       L →L[ℝ] H) : L →ₗ[ℝ] H), ?_, ?_, ?_⟩
@@ -136,10 +136,10 @@ theorem Cfs15StageOutput.ambient_tangent_coframe_BAS {H E : Type*} [NormedAddCom
       have h := congrArg (fun w => L.orthogonalProjectionOnto w) hab
       change L.orthogonalProjectionOnto ((a : H) + ((fderiv ℝ (O.g x) (τ (O.ambient z)) a : Lᗮ) : H)) =
         L.orthogonalProjectionOnto ((b : H) + ((fderiv ℝ (O.g x) (τ (O.ambient z)) b : Lᗮ) : H)) at h
-      rwa [orthogonalProjectionOnto_add_orthogonal_BASP,
-        orthogonalProjectionOnto_add_orthogonal_BASP] at h
+      rwa [orthogonalProjectionOnto_add_orthogonal,
+        orthogonalProjectionOnto_add_orthogonal] at h
     exact LinearMap.finrank_range_of_inj hinj
-  · have hcf := coframe_range_fderiv_orthogonalGraph_BPRE L u hu hm hεm.le (O.g x) (x : H) hgd hDg
+  · have hcf := coframe_range_fderiv_orthogonalGraph L u hu hm hεm.le (O.g x) (x : H) hgd hDg
     rw [hG.fderiv] at hcf
     exact hcf
 
@@ -152,8 +152,8 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem isOpen_gafStagePlateau_zero_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
-    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 0) := by
+theorem isOpen_gafStagePlateau_zero (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
+    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau P 0) := by
   rw [isOpen_iff_mem_nhds]
   intro p hp
   obtain ⟨j, hpj, hη⟩ := hp
@@ -171,8 +171,8 @@ theorem isOpen_gafStagePlateau_zero_BASP (P : LocalChartPackets X g hmetric ρ h
     fun q hq => ?_
   exact ⟨j, hq.1, by simpa [mem_ball_zero_iff] using hq.2⟩
 
-theorem isOpen_gafStagePlateau_one_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
-    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 1) := by
+theorem isOpen_gafStagePlateau_one (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
+    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau P 1) := by
   rw [isOpen_iff_mem_nhds]
   intro p hp
   obtain ⟨j, hpj, hη, ht⟩ := hp
@@ -185,8 +185,8 @@ theorem isOpen_gafStagePlateau_one_BASP (P : LocalChartPackets X g hmetric ρ h�
   refine Filter.mem_of_superset (hU.mem_nhds ⟨⟨hpj, abs_lt.mp hη⟩, ht⟩) fun q hq => ?_
   exact ⟨j, hq.1.1, abs_lt.mpr hq.1.2, hq.2⟩
 
-theorem isOpen_gafStagePlateau_two_BASP (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
-    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau_BAS P 2) := by
+theorem isOpen_gafStagePlateau_two (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
+    b s b' s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gafStagePlateau P 2) := by
   rw [isOpen_iff_mem_nhds]
   intro p hp
   obtain ⟨j, hpj, hη⟩ := hp
@@ -200,31 +200,31 @@ theorem isOpen_gafStagePlateau_two_BASP (P : LocalChartPackets X g hmetric ρ h�
   refine Filter.mem_of_superset (hU.mem_nhds ⟨hpj, abs_lt.mp hη⟩) fun q hq => ?_
   exact ⟨j, hq.1, abs_lt.mpr hq.2⟩
 
-theorem isOpen_gafStagePlateau_BAS (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
-    ε γc βc Lmax τ γ δ εr e T V) (st : Fin 3) : IsOpen (gafStagePlateau_BAS P st) := by
+theorem isOpen_gafStagePlateau (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
+    ε γc βc Lmax τ γ δ εr e T V) (st : Fin 3) : IsOpen (gafStagePlateau P st) := by
   fin_cases st
-  · exact isOpen_gafStagePlateau_zero_BASP P
-  · exact isOpen_gafStagePlateau_one_BASP P
-  · exact isOpen_gafStagePlateau_two_BASP P
+  · exact isOpen_gafStagePlateau_zero P
+  · exact isOpen_gafStagePlateau_one P
+  · exact isOpen_gafStagePlateau_two P
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stageMap_eventuallyEq_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stageMap_eventuallyEq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     {st : Fin 3}
     {O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
       (C.plane st)}
-    (hO : C.slot st = .active O) {p : X} (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets st) :
-    C.stageMap_BAS st =ᶠ[𝓝 p] fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+    (hO : C.slot st = .active O) {p : X} (hp : p ∈ gafStagePlateau P.toLocalChartPackets st) :
+    C.stageMap st =ᶠ[𝓝 p] fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
       (O.ambient ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
-        (C.stageIn_BAS st q))) := by
-  filter_upwards [(isOpen_gafStagePlateau_BAS P.toLocalChartPackets st).mem_nhds hp] with q hq
-  have h1 := C.cutoff_eq_one_of_plateau_BAS hq
-  rw [stageMap_BAS, C.stageOut_eq_adjust_BAS st q,
-    starProjection_adjust_of_one_BAS _ (C.slot st).map _ h1, hO]
+        (C.stageIn st q))) := by
+  filter_upwards [(isOpen_gafStagePlateau P.toLocalChartPackets st).mem_nhds hp] with q hq
+  have h1 := C.cutoff_eq_one_of_plateau hq
+  rw [stageMap, C.stageOut_eq_adjust st q,
+    starProjection_adjust_of_one _ (C.slot st).map _ h1, hO]
   rfl
 
 end Gaf02Chain

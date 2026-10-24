@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis.LinearMap
+
+theorem bijective_of_ne_zero_of_finrank_eq_one {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] (h : Module.finrank ℝ V = 1) {L : V →ₗ[ℝ] V} (hL : L ≠ 0) :
+    Function.Bijective L := by
+  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
+    simpa using DFunLike.ne_iff.mp hL
+  have hv0 : v ≠ 0 := fun h0 => hv (by rw [h0, map_zero])
+  have hinj : Function.Injective L := by
+    rw [injective_iff_map_eq_zero]
+    intro u hu
+    obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp h u
+    have hu' : c • L v = 0 := by rw [← map_smul]; exact hu
+    rcases smul_eq_zero.mp hu' with hc | hc
+    · rw [hc, zero_smul]
+    · exact absurd hc hv
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+
+end DifferentialGeometry.Analysis.LinearMap

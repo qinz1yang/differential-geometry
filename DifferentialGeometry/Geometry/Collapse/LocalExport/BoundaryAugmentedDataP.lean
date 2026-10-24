@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,7 +31,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 structure BoundaryAugmentedDataP (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
-    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots_BIF S)
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
     (Γ Sg eg : Fin 3 → ℝ) extends BoundaryAugmentedData S Φ where
   circle_spec : BoundaryEnhancedPlaneSpec circle (Γ 0) (Sg 0) (eg 0)
   edge_spec : BoundaryEnhancedPlaneSpec edge (Γ 1) (Sg 1) (eg 1)
@@ -40,7 +40,7 @@ structure BoundaryAugmentedDataP (S : BoundarySupply K A β βd εN Λ w Δ σs 
 namespace BoundaryAugmentedDataP
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
 
 theorem spec (DP : BoundaryAugmentedDataP S Φ Γ Sg eg) (st : Fin 3) :
     DP.toBoundaryAugmentedData.EnhancedPlaneSpec Γ Sg eg st := by
@@ -56,17 +56,17 @@ section Inhabitant
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
+theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots S) (st : Fin 3)
     (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅)
-    (hsc : S.scaleTag_BAUGA ∈ Φ.stageTags st) {E : Type} [NormedAddCommGroup E]
+    (hsc : S.scaleTag ∈ Φ.stageTags st) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
-    ∃ R : BoundaryStageReferences_BIF Φ st E eta row, BoundaryEnhancedPlaneSpec R Γ sg eg := by
+    ∃ R : BoundaryStageReferences Φ st E eta row, BoundaryEnhancedPlaneSpec R Γ sg eg := by
   have hE : ∀ x, x ∉ Φ.stageCloud st := fun x ⟨p, hp, _⟩ => by
     rw [hc] at hp; exact Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => by
     rw [he] at hp; exact Set.notMem_empty p hp
-  have empty_spec (R : BoundaryStageReferences_BIF Φ st E eta row)
+  have empty_spec (R : BoundaryStageReferences Φ st E eta row)
       (hprune : ∀ a, R.planes.prune a = ContinuousLinearMap.id ℝ _) :
       BoundaryEnhancedPlaneSpec R Γ sg eg := by
     exact
@@ -81,13 +81,13 @@ theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF
         small_block := fun x hx => (hE x hx).elim
         full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
         zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
-  let R₀ : BoundaryStageReferences_BIF Φ st E eta row :=
+  let R₀ : BoundaryStageReferences Φ st E eta row :=
     { planes :=
         { rpre := fun x => (hE' x.1 x.2).elim
           pre := fun x => (hE x.1 x.2).elim
           ref := fun x => (hE x.1 x.2).elim
-          model := fun a => augmentedModel_BAUGC 0 (S.boundaryList_BIF st a)
-            (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
+          model := fun a => augmentedModel 0 (S.boundaryList st a)
+            (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
           prune := fun _ => ContinuousLinearMap.id ℝ _
           coord := eta }
       ref_mem := fun x => (hE x.1 x.2).elim
@@ -95,27 +95,27 @@ theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF
       rpre_spec := fun x => (hE' x.1 x.2).elim
       pre_spec := fun x => (hE x.1 x.2).elim
       model_listed := fun a _ i hi z => by
-        simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_mem_BAUGC _ hi]
+        simp only [augmentedModel_apply_inr, augmentedBlocks_of_mem _ hi]
         rfl
       model_unlisted := fun a _ i hi z => by
-        simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_notMem_BAUGC _ hi,
+        simp only [augmentedModel_apply_inr, augmentedBlocks_of_notMem _ hi,
           Pi.zero_apply, map_zero]
       prune_boundary := fun _ _ _ => rfl }
   refine ⟨R₀, ?_⟩
   exact empty_spec R₀ (fun _ => rfl)
 
-theorem exists_boundaryAugmentedDataP_of_empty_BAUGD (hsep : S.SeparatedCollarZero_BIF)
-    (hempty : ∀ st, S.stageCentres_BIF st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
+theorem exists_boundaryAugmentedDataP_of_empty (hsep : S.SeparatedCollarZero)
+    (hempty : ∀ st, S.stageCentres st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
     Nonempty (BoundaryAugmentedDataP S (actualSlots_BAUGD S) Γ Sg eg) := by
   have h0 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 0)
   have h1 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 1)
   have h2 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 2)
   obtain ⟨Rc, hRc⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 0 h0.1 h0.2
-    (actualSlots_scale_kept_BAUGD S 0) S.circleEta_BIF S.circleRow_BIF (Γ 0) (Sg 0) (eg 0)
+    (actualSlots_scale_kept_BAUGD S 0) S.circleEta S.circleRow (Γ 0) (Sg 0) (eg 0)
   obtain ⟨Re, hRe⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 1 h1.1 h1.2
-    (actualSlots_scale_kept_BAUGD S 1) S.edgeEta_BIF S.edgeRow_BIF (Γ 1) (Sg 1) (eg 1)
+    (actualSlots_scale_kept_BAUGD S 1) S.edgeEta S.edgeRow (Γ 1) (Sg 1) (eg 1)
   obtain ⟨Rs, hRs⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 2 h2.1 h2.2
-    (actualSlots_scale_kept_BAUGD S 2) S.slimEta_BIF S.slimRow_BIF (Γ 2) (Sg 2) (eg 2)
+    (actualSlots_scale_kept_BAUGD S 2) S.slimEta S.slimRow (Γ 2) (Sg 2) (eg 2)
   exact ⟨{ separated := hsep
            circle := Rc
            edge := Re

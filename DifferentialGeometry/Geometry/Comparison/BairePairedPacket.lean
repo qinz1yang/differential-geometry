@@ -11,13 +11,13 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 theorem exists_dense_isGδ_all_paired_qualities
     {X : Type*} [MetricSpace X] [BaireSpace X] {m : ℕ}
     (hdense : ∀ ε : ℝ, 0 < ε → ∀ O : Set X, IsOpen O → O.Nonempty →
-      ∃ q ∈ O, ∃ a b : Fin m → X, PairedComparisonPacket ε {q} a b) :
+      ∃ q ∈ O, ∃ a b : Fin m → X, PairedAngleComparison ε {q} a b) :
     ∃ S : Set X, IsGδ S ∧ Dense S ∧
       ∀ q ∈ S, ∀ ε : ℝ, 0 < ε →
-        ∃ a b : Fin m → X, PairedComparisonPacket ε {q} a b := by
+        ∃ a b : Fin m → X, PairedAngleComparison ε {q} a b := by
   let δ : ℕ → ℝ := fun k => 1 / ((k : ℝ) + 1)
   let P : ℕ → Set X := fun k => {q | ∃ a b : Fin m → X,
-    PairedComparisonPacket (δ k) {q} a b}
+    PairedAngleComparison (δ k) {q} a b}
   have hδ (k : ℕ) : 0 < δ k := by dsimp [δ]; positivity
   have hδle (k : ℕ) : δ k ≤ 1 := by
     dsimp [δ]

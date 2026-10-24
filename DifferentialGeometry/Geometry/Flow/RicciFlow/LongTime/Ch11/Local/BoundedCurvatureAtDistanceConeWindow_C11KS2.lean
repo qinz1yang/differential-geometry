@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolumeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -33,7 +35,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   infer_instance
 
 open ObservedHistory in
-theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age_C11KS2
+theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -133,7 +135,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
   have hθ : 0 < θ := by dsimp [θ]; positivity
   have hθA : θ ≤ A * θ0 := min_le_left _ _
   obtain ⟨α, hα, _, hαθ, hball⟩ :=
-    exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA
+    exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window
       hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
@@ -169,7 +171,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     exact riemannianClosedBallOf_subset_of_add_radius_le _ hr.le hb.le le_rfl hy
   have hrho : 0 < rho := hr.trans (hrR.trans hRrho)
   have hyU : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)), z.val ∈ U n :=
-    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hbr hrho (hsub hz))
+    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (L n).metric y)
@@ -202,9 +204,9 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
       ((hqQ n).trans (le_mul_of_one_le_left hQp.le hA))
       (fun j hf _ z hz B t ht hct => hderiv n j first hf z hz B t ht (hwn.trans hct))
       (fun z hz t ht hct => hfinal n z.val (hyU z hz) t ht (hwn.trans hct))
-      (fun j _ _ => RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinch n j)
+      (fun j _ _ => Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j)
         (inter_subset_inter_right _ hIci))
-      (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal n)
+      (Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (hpinchFinal n)
         (inter_subset_inter_right _ hIci))
       (fun z hz => hn.2.1 z (hsub hz)) (fun z hz => htrace z (hsub hz)) hstart' hbudget'
       (by rw [hradius]; exact (div_lt_div_iff_of_pos_right hsqrtQ).mpr hab)
@@ -212,12 +214,12 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
   have hBσ : B.radius ≤ σ n := by
     rw [hBr, div_le_iff₀ hsqrtQ]
     exact (haa0.trans ha0σ).trans (hσQ n)
-  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window_P6WA
+  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_window
     (G n) (L n) (hinit n) (hs n) first
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (U n) (x n) y
-    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ (hrR.trans hRrho) hrho hy))
+    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf _ _ (hrR.trans hRrho) hrho hy))
     hQp hr.le
     (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))

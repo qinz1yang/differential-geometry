@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeRecord
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.phiAlmostNonnegative_rescale_P6X2 {Phi : ℝ → ℝ}
+theorem ObservedHistory.phiAlmostNonnegative_rescale {Phi : ℝ → ℝ}
     (hphi : ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X],
         ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := X) D)
@@ -53,7 +54,7 @@ theorem ObservedHistory.phiAlmostNonnegative_rescale_P6X2 {Phi : ℝ → ℝ}
     linarith
   · intro t ht x
     rw [OrientedThreeStage.IncomingSlab.rescale_metric,
-      inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M hc]
+      inFixedHamiltonIveyRegion_scaleMetric_inv_iff hc]
     have hlo : H.time i.castSucc / c ≤ t := ht.1.1
     have hhi : t < H.time i.succ / c := ht.1.2
     rw [div_le_iff₀ hc] at hlo
@@ -66,7 +67,7 @@ theorem ObservedHistory.phiAlmostNonnegative_rescale_P6X2 {Phi : ℝ → ℝ}
     rw [← heq]
     exact h
 
-theorem hpinchK0_rescale_P6X2 :
+theorem hpinchK0_rescale :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (K : RetainedCoreHistory.{u}) (c : ℝ) (hc : 0 < c) (pF : CutoffParameters),
         (∀ i, GeometricCutoffRecord K.toHistory i pF) →
@@ -74,13 +75,13 @@ theorem hpinchK0_rescale_P6X2 :
         (∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
           -3 / a₀ ≤ metricScalarAt (K.initialMetric 0) x) →
       ∀ (T₀ : ℝ), 1 ≤ T₀ → ∀ i : Fin K.eventCount,
-        Perelman.PhiAlmostNonnegative ((K.rescale_P6N c hc).toHistory.event i).incoming.flow
-          (Ico ((K.rescale_P6N c hc).time i.castSucc) ((K.rescale_P6N c hc).time i.succ) ∩
+        Perelman.PhiAlmostNonnegative ((K.rescale c hc).toHistory.event i).incoming.flow
+          (Ico ((K.rescale c hc).time i.castSucc) ((K.rescale c hc).time i.succ) ∩
             Ici T₀) Phi := by
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
   exact ⟨Phi, hPhi, fun K c hc _ recordsF a₀ ha₀ hHI _ hT₀ i =>
-    K.toHistory.phiAlmostNonnegative_rescale_P6X2 hphi hc recordsF ha₀ hHI hT₀ i⟩
+    K.toHistory.phiAlmostNonnegative_rescale hphi hc recordsF ha₀ hHI hT₀ i⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

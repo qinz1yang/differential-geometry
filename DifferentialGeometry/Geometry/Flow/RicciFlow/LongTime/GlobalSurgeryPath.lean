@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPath
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,14 +17,14 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_global_seed_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_global_seed_path (P : OrientedThreeStage.{u}) (g : P.Metric)
     {p y x : P.Carrier} {r : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hx : x ∈ riemannianBallOf g p (2 * r)) :
     ∃ γ : ℝ → P.Carrier, γ 0 = y ∧ γ 1 = x ∧
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧
       (∀ s, γ s = γ (projIcc (0 : ℝ) 1 zero_le_one s)) ∧
       metricPathELength g γ 0 1 < ENNReal.ofReal (3 * r) := by
-  obtain ⟨β, hβ0, hβ1, hβ, hlen⟩ := exists_seed_to_ball_path_CX2 P g hr hy hx
+  obtain ⟨β, hβ0, hβ1, hβ, hlen⟩ := exists_seed_to_ball_path P g hr hy hx
   let γ := β ∘ Real.smoothTransition
   have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := by
     rw [← contMDiffOn_univ]
@@ -45,7 +46,7 @@ theorem exists_global_seed_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
           hβ.mdifferentiableOn (by norm_num)
     exact heq.trans_lt hlen
 
-theorem lift_global_outgoing_path_CX2
+theorem lift_global_outgoing_path
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * K) < Λ ^ 2)
@@ -71,8 +72,8 @@ theorem lift_global_outgoing_path_CX2
   have hU : IsPreconnected U := isPreconnected_Icc.image _ hγ.continuous.continuousOn
   have hscalar : ∀ z ∈ U, metricScalarAt (H.event i).outputMetric z ≤ (9 * K) / r ^ 2 := by
     rintro z ⟨s, hs, rfl⟩
-    exact scalar_le_nine_rm_bound_CX2 _ _ _ (hRm s hs)
-  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_nominal_threshold_CX2 R
+    exact scalar_le_nine_rm_bound _ _ _ (hRm s hs)
+  obtain ⟨E, hUE, _, hEcross, _⟩ := outgoing_survivor_chart_of_nominal_threshold R
     hr hΛ hKΛ hδ hnom hU hscalar ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ hcross
   let η : ℝ → (H.event i).incoming.terminalRegularOpen := (E.symm : _ → _) ∘ γ
   have htarget (s : ℝ) : γ s ∈ E.target := by

@@ -6,7 +6,7 @@ open Filter
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_diag_pick_P6DP4E2 {Bad : ℕ → ℕ → Prop} {E Fd : ℕ → ℝ → ℕ → Prop}
+theorem exists_diag_pick {Bad : ℕ → ℕ → Prop} {E Fd : ℕ → ℝ → ℕ → Prop}
     (hB : ∀ m, ∃ᶠ k in atTop, Bad m k) (hE : ∀ m (T : ℝ), 0 < T → ∀ᶠ k in atTop, E m T k)
     (hF : ∀ m (T : ℝ), ∀ᶠ k in atTop, Fd m T k) :
     ∃ κ : ℕ → ℕ, ∀ m, Bad m (κ m) ∧ E m ((m : ℝ) + 1) (κ m) ∧ Fd m ((m : ℝ) + 1) (κ m) ∧
@@ -17,7 +17,7 @@ theorem exists_diag_pick_P6DP4E2 {Bad : ℕ → ℕ → Prop} {E Fd : ℕ → �
   choose κ hκ using h
   exact ⟨κ, hκ⟩
 
-theorem eventually_of_diag_P6DP4E2 {E : ℕ → ℝ → ℕ → Prop} {κ : ℕ → ℕ}
+theorem eventually_of_diag {E : ℕ → ℝ → ℕ → Prop} {κ : ℕ → ℕ}
     (hmono : ∀ m (T T' : ℝ) k, T ≤ T' → E m T' k → E m T k)
     (hdiag : ∀ m, E m ((m : ℝ) + 1) (κ m)) :
     ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop, E m T (κ m) := by
@@ -28,7 +28,7 @@ theorem eventually_of_diag_P6DP4E2 {E : ℕ → ℝ → ℕ → Prop} {κ : ℕ 
   have : (N : ℝ) ≤ m := by exact_mod_cast hm
   linarith
 
-theorem tendsto_of_diag_P6DP4E2 {L : ℕ → ℕ → ℝ} {κ : ℕ → ℕ}
+theorem tendsto_of_diag {L : ℕ → ℕ → ℝ} {κ : ℕ → ℕ}
     (hdiag : ∀ m : ℕ, (m : ℝ) + 1 ≤ L m (κ m)) :
     Tendsto (fun m : ℕ => L m (κ m)) atTop atTop := by
   refine tendsto_atTop_mono hdiag ?_

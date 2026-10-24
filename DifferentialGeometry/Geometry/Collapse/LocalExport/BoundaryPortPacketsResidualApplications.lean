@@ -53,12 +53,12 @@ theorem dist_lt_of_norm_coord_le_BAUGP
       ‖c.coord x‖ ≤ 8) :
     dist x j < 10 * ρ j := by
   have hres := L.circle_residual j hj
-  have hx' : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hx' : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have h10 : (ρ j)⁻¹ * dist x j < 10 := hres x hx' h8
   have h := (inv_mul_lt_iff₀ (hρ j)).mp h10
   linarith
 
-theorem zero_ratio_of_meets_BAUGP
+theorem zero_ratio_of_meets
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hT : 20 ≤ T) (hΛ : Λ ≤ 1 / 20) {c : X} (hc : c ∈ L.zero.centres) {p : X}

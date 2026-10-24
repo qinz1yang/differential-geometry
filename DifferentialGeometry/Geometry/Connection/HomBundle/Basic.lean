@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Connection.HomBundle.General
 import DifferentialGeometry.Geometry.Connection.Subbundle
 

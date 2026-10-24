@@ -13,11 +13,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-theorem localized_left_bad_sequence_CXST {T : ℕ → Type u} {X : ∀ n, T n → Type v}
+theorem localized_left_bad_sequence {T : ℕ → Type u} {X : ∀ n, T n → Type v}
     {time : ∀ n, T n → ℝ} {Bad : ∀ n t, X n t → Prop}
     {scalar : ∀ n t, X n t → ℝ} {seedDistance : ∀ n t, X n t → ℝ≥0∞}
     {a σ R L : ℕ → ℝ} {D0 : ℕ → ℝ≥0∞}
-    (h : ∀ n, LeftLocalizedBadAt_CXST (time n) (Bad n) (scalar n) (seedDistance n)
+    (h : ∀ n, LeftLocalizedBadAt (time n) (Bad n) (scalar n) (seedDistance n)
       (σ n) (R n) (L n) (D0 n))
     (ha : ∀ n, a n < σ n) (hR : ∀ n, 0 < R n) (hL : ∀ n, 0 < L n) :
     ∃ (t : ∀ n, T n) (z : ∀ n, X n (t n)),
@@ -71,7 +71,7 @@ namespace ObservedHistory
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem scaled_left_bad_of_stage_class_CXST {Kh : ℕ → ObservedHistory.{u}}
+theorem scaled_left_bad_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
     (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : ThreeBall),
@@ -92,21 +92,21 @@ theorem scaled_left_bad_of_stage_class_CXST {Kh : ℕ → ObservedHistory.{u}}
         (v n : ℝ) < (Kh n).time (i n).succ ∧
         ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime (v n) (z n)) ∧
       Tendsto (fun n => Q n * ((Kh n).time (i n).succ - (v n : ℝ))) atTop (𝓝 0) := by
-  have h (n : ℕ) : LeftBadAt_CXST (fun v : Icc (0 : ℝ) (Kh n).horizon => (v : ℝ))
+  have h (n : ℕ) : LeftBadAt (fun v : Icc (0 : ℝ) (Kh n).horizon => (v : ℝ))
       (fun v z => ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z)
       ((Kh n).time (i n).succ) := by
     intro δ hδ
     obtain ⟨v, h1, h2, z, hz⟩ :=
-      (R n).stage_class_left_bad_P6S2 (hcapW n) (hstab n) (hsel n) δ hδ
+      (R n).stage_class_left_bad (hcapW n) (hstab n) (hsel n) δ hδ
     exact ⟨v, z, h1, h2, hz⟩
-  exact scaled_left_bad_sequence_CXST h
+  exact scaled_left_bad_sequence h
     (fun n => (Kh n).time_strictMono (Fin.castSucc_lt_succ (i := i n))) hQ
 
-theorem localized_bad_rerun_geometry_CXST {H : ObservedHistory.{u}}
+theorem localized_bad_rerun_geometry {H : ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {a σ : Icc (0 : ℝ) H.horizon}
     (seed : ∀ t : Icc (0 : ℝ) H.horizon, (H.stageAt t).Carrier)
     (y : (H.stageAt σ).Carrier) {R L : ℝ} (ha : a < σ) (hR : 0 < R) (hL : 0 < L)
-    (h : LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
+    (h : LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
       (fun t z => ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime t z)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => riemannianEDistOf (H.stageMetric (H.activeStage t) t) (seed t) z)
@@ -126,9 +126,9 @@ theorem localized_bad_rerun_geometry_CXST {H : ObservedHistory.{u}}
           ENNReal.ofReal (L / Real.sqrt R) := by
   obtain ⟨t, z, ht, hs, hb, hh, hwin, hd⟩ :=
     h.exists_rerun_parameters (a := (a : ℝ)) ha hR hL
-  obtain ⟨hfour, hwindow, -⟩ := leftShift_params_P6S2 hR hh hL.le hwin
+  obtain ⟨hfour, hwindow, -⟩ := leftShift_params hR hh hL.le hwin
   exact ⟨t, z, ht, hs, hb, hh, hwin, hfour, hwindow,
-    fun d hdist => rerun_dist_le_P6S2 hR hL.le hh hd hdist⟩
+    fun d hdist => rerun_dist_le hR hL.le hh hd hdist⟩
 
 end ObservedHistory
 

@@ -1,5 +1,11 @@
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionRestart
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
 
 set_option autoImplicit false
 

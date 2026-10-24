@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6A12V11Fin0FS
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,8 +13,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_surgery_with_decaying_accuracy_enhanced (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    LongTime.A12EnhancedFullConclusion_C11F P g :=
-  ObservedHistory.a12EnhancedFull_v11fin0_FS.{u} P g
+    LongTime.A12EnhancedFullConclusion P g :=
+  ObservedHistory.a12EnhancedFull_v11fin0.{u} P g
 
 end DifferentialGeometry.RicciFlow.LongTime
 

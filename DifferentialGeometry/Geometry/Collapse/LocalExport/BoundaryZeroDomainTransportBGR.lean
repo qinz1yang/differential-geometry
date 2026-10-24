@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,12 +31,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem BoundarySupply.zsp02_transport_W_BGR
+theorem BoundarySupply.transport_W
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
-      W g δn n B oM) (k : S.ZeroIdx_BAUGC) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
+      W g δn n B oM) (k : S.ZeroIdx) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hεr : εr < 1 / 2) (he : e < 1 / 40)
-    (f : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ∞ f)
+    (f : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ f)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -44,7 +44,7 @@ theorem BoundarySupply.zsp02_transport_W_BGR
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
-        cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero p
+        globalBlockMap S.family.toLocalPacketsOnB S.family.zero p
           (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
     {Hd : ℝ} (hHd : Hd < 1 / 100)
@@ -55,7 +55,7 @@ theorem BoundarySupply.zsp02_transport_W_BGR
       letI := S.family.instMetricC
       ∀ p (v : TangentSpace 𝓘(ℝ, E3) p),
       ‖mvfderiv 𝓘(ℝ, E3) f p v -
-          mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero) p v‖ ≤
+          mvfderiv 𝓘(ℝ, E3) (globalBlockMap S.family.toLocalPacketsOnB S.family.zero) p v‖ ≤
         Hd * Real.sqrt (S.completion.metric.inner p v v)) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -64,54 +64,54 @@ theorem BoundarySupply.zsp02_transport_W_BGR
     letI := S.family.instMetricC
     ∃ (K' : Set (W.pieceInterior ⊤)) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier),
       IsCompact K' ∧
-      (∀ x ∈ K', 39 / 100 < S.zeroRadial_BIFc k x ∧ S.zeroRadial_BIFc k x < 41 / 100) ∧
+      (∀ x ∈ K', 39 / 100 < S.zeroRadial k x ∧ S.zeroRadial k x < 41 / 100) ∧
       (∀ y, y ∉ Subtype.val '' K' → Ψ y = y) ∧
-      Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q ≤ 2 / 5}) =
-        Subtype.val '' zspDomain_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k f ∧
-      Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q = 2 / 5}) =
-        Subtype.val '' zspFace_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k f := by
+      Ψ '' (Subtype.val '' {q | S.zeroRadial k q ≤ 2 / 5}) =
+        Subtype.val '' zeroDomain S.family.toLocalPacketsOnB S.family.zero k f ∧
+      Ψ '' (Subtype.val '' {q | S.zeroRadial k q = 2 / 5}) =
+        Subtype.val '' zeroFace S.family.toLocalPacketsOnB S.family.zero k f := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ∞
-      (cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero) := by
-    rw [← S.interiorMapOn_eq_cgpGlobalMap_BAUGP]
-    exact S.contMDiff_interiorMapOn_BAUGP hΛ hΔ hμ hτ hΔΛ (by linarith only [he])
+  have hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+      (globalBlockMap S.family.toLocalPacketsOnB S.family.zero) := by
+    rw [← S.interiorMapOn_eq_cgpGlobalMap]
+    exact S.contMDiff_interiorMapOn hΛ hΔ hμ hτ hΔΛ (by linarith only [he])
   obtain ⟨K', Φ, hK', hK'a, -, -, hΦid, hdom, hface⟩ :=
-    zsp02_supported_isotopy_kernel_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k f hf hF
-      hδ₀ hZE hHd hder hεr he (isCompact_zeroAnnulus_BGR S k)
+    exists_supported_isotopy_zeroDomain S.family.toLocalPacketsOnB S.family.zero k f hf hF
+      hδ₀ hZE hHd hder hεr he (isCompact_zeroAnnulus S k)
   have hid : ∀ x, x ∉ K' → Φ 1 x = x := fun x hx => hΦid 1 x hx
-  refine ⟨K', extendDiffeomorph_BCG6K (Φ 1) hK' hid, hK', hK'a, fun y hy => ?_, ?_, ?_⟩
-  · rw [extendDiffeomorph_apply_BCG6K]
-    exact extendInterior_eq_self_BCG6K hid hy
+  refine ⟨K', extendDiffeomorph (Φ 1) hK' hid, hK', hK'a, fun y hy => ?_, ?_, ?_⟩
+  · rw [extendDiffeomorph_apply]
+    exact extendInterior_eq_self hid hy
   · have himg : ∀ A : Set (W.pieceInterior ⊤),
-        extendDiffeomorph_BCG6K (Φ 1) hK' hid '' (Subtype.val '' A) =
+        extendDiffeomorph (Φ 1) hK' hid '' (Subtype.val '' A) =
           Subtype.val '' (Φ 1 '' A) := fun A => by
       rw [image_image, image_image]
       refine image_congr fun x _ => ?_
-      rw [extendDiffeomorph_apply_BCG6K, extendInterior_apply_val_BCG6K]
+      rw [extendDiffeomorph_apply, extendInterior_apply_val]
     rw [himg]
     exact congrArg (Subtype.val '' ·) hdom
   · have himg : ∀ A : Set (W.pieceInterior ⊤),
-        extendDiffeomorph_BCG6K (Φ 1) hK' hid '' (Subtype.val '' A) =
+        extendDiffeomorph (Φ 1) hK' hid '' (Subtype.val '' A) =
           Subtype.val '' (Φ 1 '' A) := fun A => by
       rw [image_image, image_image]
       refine image_congr fun x _ => ?_
-      rw [extendDiffeomorph_apply_BCG6K, extendInterior_apply_val_BCG6K]
+      rw [extendDiffeomorph_apply, extendInterior_apply_val]
     rw [himg]
     exact congrArg (Subtype.val '' ·) hface
 
-theorem BoundaryGaf02Chain.zsp02_transport_chain_BGR
+theorem BoundaryGaf02Chain.transport_chain
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-    {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+    {DP : BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
     {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e < 1 / 40)
-    (hT : 1600 * (1000000 * Δ) ≤ T) (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) {Hd : ℝ}
+    (hT : 1600 * (1000000 * Δ) ≤ T) (hεr : εr < 1 / 2) (k : S.ZeroIdx) {Hd : ℝ}
     (hHd : Hd < 1 / 100)
     (hder : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -119,12 +119,12 @@ theorem BoundaryGaf02Chain.zsp02_transport_chain_BGR
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       ∀ p (v : TangentSpace 𝓘(ℝ, E3) p),
-      ‖mvfderiv 𝓘(ℝ, E3) C.zeroBindMap_BGR p v -
-          mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero) p v‖ ≤
+      ‖mvfderiv 𝓘(ℝ, E3) C.zeroBindMap p v -
+          mvfderiv 𝓘(ℝ, E3) (globalBlockMap S.family.toLocalPacketsOnB S.family.zero) p v‖ ≤
         Hd * Real.sqrt (S.completion.metric.inner p v v)) :
     ∃ Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier,
-      Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q ≤ 2 / 5}) = C.actualZeroDomain_BIFc k ∧
-      Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q = 2 / 5}) = C.actualZeroFace_BIFc k := by
+      Ψ '' (Subtype.val '' {q | S.zeroRadial k q ≤ 2 / 5}) = C.actualZeroDomain k ∧
+      Ψ '' (Subtype.val '' {q | S.zeroRadial k q = 2 / 5}) = C.actualZeroFace k := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -134,17 +134,17 @@ theorem BoundaryGaf02Chain.zsp02_transport_chain_BGR
   have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ]
   have hT0 : 0 < T := by linarith only [hT1]
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
-  have hc20 : 0 ≤ c 2 := (C.c_pos_mono_V3_BGR.1.le.trans C.c_pos_mono_V3_BGR.2.1).trans
-    C.c_pos_mono_V3_BGR.2.2
+  have hc20 : 0 ≤ c 2 := (C.c_pos_mono.1.le.trans C.c_pos_mono.2.1).trans
+    C.c_pos_mono.2.2
   have hδ₀ : 200 * c 2 / T < 1 / 1000 := by
     rw [div_lt_iff₀ hT0]
     nlinarith only [hc2, hc20, hT, hΔ]
-  obtain ⟨-, Ψ, -, -, -, hdom, hface⟩ := S.zsp02_transport_W_BGR k hΛ hΔ0 hμ hτ hΔΛ hεr he
-    C.zeroBindMap_BGR
-    (C.contMDiff_zeroBindMap_BGR hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb (by linarith only [he]))
-    hδ₀ (C.zeroBind_ZE_BGR hT0 he k) hHd hder
+  obtain ⟨-, Ψ, -, -, -, hdom, hface⟩ := S.transport_W k hΛ hΔ0 hμ hτ hΔΛ hεr he
+    C.zeroBindMap
+    (C.contMDiff_zeroBindMap hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb (by linarith only [he]))
+    hδ₀ (C.zeroBind hT0 he k) hHd hder
   refine ⟨Ψ, ?_, ?_⟩
-  · rw [hdom, C.actualZeroDomain_eq_image_BGR hT1 he k]
-  · rw [hface, C.actualZeroFace_eq_image_BGR hT1 he k]
+  · rw [hdom, C.actualZeroDomain_eq_image hT1 he k]
+  · rw [hface, C.actualZeroFace_eq_image hT1 he k]
 
 end DifferentialGeometry.Geometry.Collapse

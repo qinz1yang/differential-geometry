@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LateCutFamily.hT2_shape_unconditional_S16 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.hT2_shape {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
@@ -37,9 +38,9 @@ theorem LateCutFamily.hT2_shape_unconditional_S16 {P : OrientedThreeStage.{u}} {
             ∃ q' ∈ riemannianBallOf (slices j).normalizedMetric p' r,
               curvatureDerivativeNorm (L.metric j c i) k q =
                 curvatureDerivativeNorm (slices j).normalizedMetric k q') :=
-  LateCutFamily.hT2_shape_T2 L (collarNegativePlane_S16 K)
+  LongTime.LateCutFamily.normalized_interior_scale L (collarNegativePlane K)
 
-theorem late_derivative_tests_of_flow_S16 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem late_derivative_tests_of_flow {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -66,6 +67,6 @@ theorem late_derivative_tests_of_flow_S16 {P : OrientedThreeStage.{u}} {g : P.Me
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds :=
   late_derivative_tests_of_flow_assembly_W1 F K hK δ hadm hdec slices htimes hnonempty L
-    (DifferentialGeometry.RicciFlow.LongTime.LateCutFamily.exists_eventual_nearBoundary_derivative_bound L) (LateCutFamily.hT2_shape_unconditional_S16 L) hT3 hW1
+    (DifferentialGeometry.RicciFlow.LongTime.LateCutFamily.exists_eventual_nearBoundary_derivative_bound L) (LateCutFamily.hT2_shape L) hT3 hW1
 
 end DifferentialGeometry.RicciFlow.LongTime

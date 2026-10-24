@@ -2,6 +2,7 @@ import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Topology.Covering.Smooth
 
 noncomputable section
 open Set Filter Topology
@@ -13,32 +14,84 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} {n : WithTop ℕ∞}
 
+private theorem isLocalDiffeomorph_exp (n : WithTop ℕ∞) :
+    IsLocalDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n Complex.exp := by
+  intro z
+  let s : Set ℂ := {w | (w - z).im ∈ Ioo (-Real.pi) Real.pi}
+  let t : Set ℂ := {w | w / Complex.exp z ∈ Complex.slitPlane}
+  have hs : IsOpen s := by
+    dsimp only [s]
+    exact isOpen_Ioo.preimage (by fun_prop : Continuous fun w : ℂ => (w - z).im)
+  have ht : IsOpen t := by
+    dsimp only [t]
+    exact Complex.isOpen_slitPlane.preimage
+      (by fun_prop : Continuous fun w : ℂ => w / Complex.exp z)
+  refine ⟨{
+    toPartialEquiv := {
+      toFun := Complex.exp
+      invFun := fun w => z + Complex.log (w / Complex.exp z)
+      source := s
+      target := t
+      map_source' := ?_
+      map_target' := ?_
+      left_inv' := ?_
+      right_inv' := ?_
+    }
+    open_source := hs
+    open_target := ht
+    contMDiffOn_toFun := ?_
+    contMDiffOn_invFun := ?_ }, ?_, ?_⟩
+  · intro w hw
+    dsimp only [s, t] at hw ⊢
+    have hw' : (w - z).im ∈ Ioo (-Real.pi) Real.pi := hw
+    have hmem : Complex.exp (w - z) ∈ Complex.slitPlane := by
+      rw [Complex.exp_mem_slitPlane]
+      have hmod : toIocMod Real.two_pi_pos (-Real.pi) (w - z).im = (w - z).im :=
+        (toIocMod_eq_self Real.two_pi_pos).mpr
+          ⟨hw'.1, by simpa [two_mul] using hw'.2.le⟩
+      rw [hmod]
+      exact hw'.2.ne
+    change Complex.exp w / Complex.exp z ∈ Complex.slitPlane
+    rwa [← Complex.exp_sub]
+  · intro w hw
+    dsimp only [s, t] at hw ⊢
+    have hq : w / Complex.exp z ∈ Complex.slitPlane := hw
+    have harg : (w / Complex.exp z).arg < Real.pi :=
+      lt_of_le_of_ne (Complex.arg_le_pi (w / Complex.exp z)) (Complex.slitPlane_arg_ne_pi hq)
+    constructor
+    · simpa only [add_sub_cancel_left, Complex.log_im] using
+        Complex.neg_pi_lt_log_im (w / Complex.exp z)
+    · simpa only [add_sub_cancel_left, Complex.log_im] using harg
+  · intro w hw
+    dsimp only [s] at hw
+    rw [← Complex.exp_sub]
+    rw [Complex.log_exp hw.1 hw.2.le]
+    ring
+  · intro w hw
+    dsimp only [t] at hw
+    rw [Complex.exp_add, Complex.exp_log (Complex.slitPlane_ne_zero hw)]
+    field_simp [Complex.exp_ne_zero z]
+  · exact ((Complex.contDiff_exp (𝕜 := ℂ)).restrict_scalars ℝ).contMDiff.contMDiffOn
+  · intro w hw
+    dsimp only [t] at hw
+    have hlog : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n Complex.log
+        (w / Complex.exp z) :=
+      (Complex.contDiffAt_log hw (n := n)).restrict_scalars ℝ |>.contMDiffAt
+    have hdiv : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n
+        (fun w : ℂ => w / Complex.exp z) w :=
+      ((contDiffAt_id (𝕜 := ℝ) (x := w)).div_const (Complex.exp z)).contMDiffAt
+    exact (contMDiffAt_const.add (hlog.comp w hdiv)).contMDiffWithinAt
+  · change (z - z).im ∈ Ioo (-Real.pi) Real.pi
+    rw [sub_self, Complex.zero_im]
+    exact ⟨neg_neg_of_pos Real.pi_pos, Real.pi_pos⟩
+  · intro w hw
+    rfl
+
 theorem contMDiff_logarithm_of_continuous {f g : M → ℂ}
     (hf : ContMDiff I 𝓘(ℝ, ℂ) n f) (hg : Continuous g)
     (hexp : ∀ x, Complex.exp (g x) = f x) : ContMDiff I 𝓘(ℝ, ℂ) n g := by
-  intro x
-  let q : M → ℂ := fun y ↦ f y * (f x)⁻¹
-  have hq : ContMDiff I 𝓘(ℝ, ℂ) n q :=
-    contDiff_mul.contMDiff.comp (hf.prodMk_space contMDiff_const)
-  have hxq : q x = 1 := mul_inv_cancel₀ ((hexp x) ▸ Complex.exp_ne_zero (g x))
-  have hlog : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n Complex.log (q x) := by
-    apply (Complex.contDiffAt_log (n := n) ?_).restrict_scalars ℝ |>.contMDiffAt
-    rw [hxq]
-    exact Complex.one_mem_slitPlane
-  have hlocal : ContMDiffAt I 𝓘(ℝ, ℂ) n (fun y ↦ g x + Complex.log (q y)) x :=
-    contMDiffAt_const.add (hlog.comp x (hq x))
-  apply hlocal.congr_of_eventuallyEq
-  have hc : ContinuousAt (fun y ↦ (g y - g x).im) x :=
-    Complex.continuous_im.continuousAt.comp (hg.continuousAt.sub continuousAt_const)
-  have hn : ∀ᶠ y in 𝓝 x, (g y - g x).im ∈ Ioo (-Real.pi) Real.pi :=
-    hc.eventually (isOpen_Ioo.mem_nhds (by simpa using
-      (show (0 : ℝ) ∈ Ioo (-Real.pi) Real.pi from ⟨by linarith [Real.pi_pos], Real.pi_pos⟩)))
-  filter_upwards [hn] with y hy
-  have he : q y = Complex.exp (g y - g x) := by
-    dsimp only [q]
-    rw [Complex.exp_sub, hexp, hexp, div_eq_mul_inv]
-  rw [he, Complex.log_exp hy.1 hy.2.le]
-  ring
+  exact contMDiff_of_continuous_of_comp_isLocalDiffeomorph
+    (isLocalDiffeomorph_exp n) hg (by simpa only [Function.comp_def, hexp] using hf)
 
 theorem exists_contMDiff_logarithm [SimplyConnectedSpace M] [LocallyPathConnectedSpace M]
     {f : M → ℂ} (hf : ContMDiff I 𝓘(ℝ, ℂ) n f) (hne : ∀ x, f x ≠ 0)

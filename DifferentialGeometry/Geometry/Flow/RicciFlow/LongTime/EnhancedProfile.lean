@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeW1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileCapJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-def MacroWholeBall_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def MacroWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ w : ℝ, 0 < w → ∃ (Λ b T : ℝ) (A : ℕ → ℝ), 1 ≤ Λ ∧ 0 < b ∧
     ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
@@ -36,7 +38,7 @@ def MacroWholeBall_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurg
       ∀ k : ℕ, ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
-def MicroWholeBall_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def MicroWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ (b T : ℝ) (A : ℕ → ℝ), 0 < b ∧
     ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
@@ -50,14 +52,14 @@ def MicroWholeBall_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurg
       ∀ k : ℕ, ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
-theorem hW1_of_enhanced_O2 (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+theorem hW1_of_enhanced (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP1 : P1_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP3 : P3_O2 Hp) (hP4 : P4_O2 Hp)
-    (hW3 : MacroWholeBall_O2 Hp)
-    (hMicro : P2_O2 Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → W4Output_O2 Hp κ Ctime Cgrad phi) →
-      (∀ N : ℕ, capWindowJets_O2 Hp N) → MicroWholeBall_O2 Hp) :
+    (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
+    (hW3 : MacroWholeBall Hp)
+    (hMicro : hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
+        Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi) →
+      (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBall Hp) :
     ∃ (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
         T w ≤ s.time → ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
@@ -70,9 +72,9 @@ theorem hW1_of_enhanced_O2 (F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
           curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹ := by
   classical
   have hW4 : ∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-      Perelman.AdmissiblePinchingFunction phi → W4Output_O2 Hp κ Ctime Cgrad phi :=
-    fun κ hκ Cgrad _ hphi => W4_scalar_bound_O2 Hp hP4 κ hκ Ctime Cgrad hphi
-  have hW5 : ∀ N : ℕ, capWindowJets_O2 Hp N := fun N => late_cap_window_jets_O2 Hp hdec hP1 hP3 N
+      Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi :=
+    fun κ hκ Cgrad _ hphi => W4_scalar_bound Hp hP4 κ hκ Ctime Cgrad hphi
+  have hW5 : ∀ N : ℕ, capWindowJets Hp N := fun N => late_cap_window_jets Hp hdec hP1 hP3 N
   have hmicro := hMicro hP2 hW4 hW5
   have key : ∀ w : ℝ, 0 < w → ∃ (b T : ℝ) (A : ℕ → ℝ), 0 < b ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -113,11 +115,11 @@ theorem late_derivative_tests_of_flow_of_enhanced_O2 (F : DifferentialGeometry.R
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : LateCutFamily F K slices)
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hP1 : P1_O2 Hp) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime) (hP3 : P3_O2 Hp) (hP4 : P4_O2 Hp)
-    (hW3 : MacroWholeBall_O2 Hp)
-    (hMicro : P2_O2 Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → W4Output_O2 Hp κ Ctime Cgrad phi) →
-      (∀ N : ℕ, capWindowJets_O2 Hp N) → MicroWholeBall_O2 Hp)
+    (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
+    (hW3 : MacroWholeBall Hp)
+    (hMicro : hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
+        Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi) →
+      (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBall Hp)
     (hT1 : ∃ A : ℝ, 0 < A ∧ ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
@@ -135,9 +137,9 @@ theorem late_derivative_tests_of_flow_of_enhanced_O2 (F : DifferentialGeometry.R
     (hG2 : CollarNegativePlane.{u} K) :
     L.hasEventualDerivativeBounds := by
   obtain ⟨b, T, A, hb, hphys⟩ :=
-    hW1_of_enhanced_O2 F K δ Hp hdec hP1 Ctime hP2 hP3 hP4 hW3 hMicro
+    hW1_of_enhanced F K δ Hp hdec hP1 Ctime hP2 hP3 hP4 hW3 hMicro
   exact late_derivative_tests_of_flow_assembly_W1 F K hK δ hadm hdec slices htimes hnonempty L
-    hT1 (LateCutFamily.hT2_shape_T2 L hG2) hT3
-    (exists_normalized_bound_of_physical_W1 F K b T A hb hphys)
+    hT1 (LateCutFamily.normalized_interior_scale L hG2) hT3
+    (exists_normalized_bound_of_physical F K b T A hb hphys)
 
 end DifferentialGeometry.RicciFlow.LongTime

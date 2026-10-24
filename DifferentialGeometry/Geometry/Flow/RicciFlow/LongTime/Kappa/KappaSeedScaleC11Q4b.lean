@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEndC11Q4
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -10,14 +11,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-  (eventLowSublevelContact_of_nodeData_C11Q4)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventLowSublevelContact_of_nodeData)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def WeightedMinBoundEndScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def WeightedMinBoundEndScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
@@ -31,13 +31,13 @@ def WeightedMinBoundEndScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (H.activeStage_mono hbt) p,
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-    ∀ Bf : ℝ, ScalarFloor_C11Q R Bf →
-      cutoffMin_C11Q R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
+    ∀ Bf : ℝ, ScalarFloor R Bf →
+      cutoffMin R Bf r A hbt seedTrace x (r / Real.sqrt 2) ≤
         ((2 * r * (r / Real.sqrt 2) *
           Real.exp (C A * (r / Real.sqrt 2) ^ 2 / r ^ 2 + 32 * (r / Real.sqrt 2) / r) : ℝ) :
           WithTop ℝ)
 
-def BoundedReducedLengthScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def BoundedReducedLengthScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (C₄ : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
@@ -51,7 +51,7 @@ def BoundedReducedLengthScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (H.activeStage_mono hbt) p,
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-    ∀ Bf : ℝ, ScalarFloor_C11Q R Bf →
+    ∀ Bf : ℝ, ScalarFloor R Bf →
     ∀ (s₁ : Icc (0 : ℝ) H.horizon) (hbs₁ : b ≤ s₁) (hs₁t : s₁ ≤ t),
       (s₁ : ℝ) = (t : ℝ) - r ^ 2 / 2 →
       ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s₁) s₁)
@@ -59,7 +59,7 @@ def BoundedReducedLengthScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (H.activeStage_mono hs₁t)) (r / 10),
         IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q
 
-def SeedReducedVolumeScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def SeedReducedVolumeScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
     Prop :=
   ∀ A, 0 < A → 0 < v A ∧ ∀ n, let H := (F.tower.history n).toHistory;
@@ -70,14 +70,14 @@ def SeedReducedVolumeScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
     nr t / 100 ≤ r →
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
-      ENNReal.ofReal (v A) ≤ redVolTau_C11Q (F.tower.history n) t x (3 / 4 * r ^ 2)
+      ENNReal.ofReal (v A) ≤ redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2)
 
-theorem boundedReducedLengthScaled_of_end_C11Q4 {P : OrientedThreeStage.{u}}
+theorem boundedReducedLengthScaled_of_end {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEndScaled_C11Q4 F δ α nr C)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
-    (hΛ : ∀ A, 0 < A → weightedMinLevel_C11Q2 C A ≤ Λ A) :
-    BoundedReducedLengthScaled_C11Q4 F δ α nr (weightedMinLengthConst_C11Q2 C) := by
+    {nr C Λ : ℝ → ℝ} (hW : WeightedMinBoundEndScaled F δ α nr C)
+    (hK3 : SurgeryActionBarrier F δ α nr Λ)
+    (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A) :
+    BoundedReducedLengthScaled F δ α nr (weightedMinLengthConst C) := by
   intro A hA n R H t p r hr hacc hsmall hvol hscale b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball₀ Bf hBf s₁
     hbs₁ hs₁t hs₁
   have hr0 : 0 < r := hsmall.1
@@ -87,7 +87,7 @@ theorem boundedReducedLengthScaled_of_end_C11Q4 {P : OrientedThreeStage.{u}}
   have hv₁mem : v₁ ∈ Ioc 0 (r / Real.sqrt 2) := ⟨hv₁pos, le_rfl⟩
   have hv₁sq : v₁ ^ 2 = r ^ 2 / 2 := by
     rw [hv₁, div_pow, Real.sq_sqrt (by norm_num)]
-  obtain ⟨-, hval, hsq, -, hslice⟩ := halfClock_slice_facts_C11Q2 R hr hb hv₁mem
+  obtain ⟨-, hval, hsq, -, hslice⟩ := halfClock_slice_facts R hr hb hv₁mem
   set E : ℝ := Real.exp (C A / 2 + 32 / Real.sqrt 2) with hE
   have hexp : C A * v₁ ^ 2 / r ^ 2 + 32 * v₁ / r = C A / 2 + 32 / Real.sqrt 2 := by
     rw [hv₁sq, hv₁]
@@ -99,30 +99,30 @@ theorem boundedReducedLengthScaled_of_end_C11Q4 {P : OrientedThreeStage.{u}}
   have hΛA : E + 1 ≤ Λ A := hΛ A hA
   have hEpos : 0 < E := Real.exp_pos _
   have h2rv : 0 < 2 * r * v₁ := by positivity
-  have hlt : cutoffMin_C11Q R Bf r A hbt seedTrace x v₁ <
+  have hlt : cutoffMin R Bf r A hbt seedTrace x v₁ <
       ((Λ A * (2 * r * v₁) : ℝ) : WithTop ℝ) :=
     lt_of_le_of_lt hM (WithTop.coe_lt_coe.mpr (by nlinarith))
   obtain ⟨q, hq⟩ := hK3'.2 hlt
-  have hfin : cutoffMin_C11Q R Bf r A hbt seedTrace x v₁ ≠ ⊤ :=
+  have hfin : cutoffMin R Bf r A hbt seedTrace x v₁ ≠ ⊤ :=
     ne_top_of_le_ne_top WithTop.coe_ne_top hM
   obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp hfin
   have hmle : m ≤ 2 * r * v₁ * E := by
     rw [← hm] at hM
     exact WithTop.coe_le_coe.mp hM
   obtain ⟨hreg, L, hL, hX⟩ :=
-    cutoffValue_spec_C11Q R hbt seedTrace x hr0 hslice q (hq.trans hm.symm)
+    cutoffValue_spec R hbt seedTrace x hr0 hslice q (hq.trans hm.symm)
   have hLb : L ≤ (E - 1) * r := by
     have hmax : max m 0 ≤ 2 * r * v₁ * E := max_le hmle (by positivity)
     have h2v : 0 < 2 * v₁ := by positivity
     have h1 : 2 * v₁ * L ≤ 2 * v₁ * ((E - 1) * r) := by nlinarith
     exact le_of_mul_le_mul_left h1 h2v
-  have hcostL : sliceCost_C11Q R Bf t (clockSlice_C11Q R t v₁) x q = L := by
-    unfold sliceCost_C11Q
+  have hcostL : sliceCost R Bf t (clockSlice R t v₁) x q = L := by
+    unfold sliceCost
     rw [dite_eq_left (H.activeStage_mono hslice.2), hsq]
     exact hL
-  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v₁) x q :=
+  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v₁) x q :=
     hK3'.1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr (by nlinarith))
-  have hs₁eq : clockSlice_C11Q R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
+  have hs₁eq : clockSlice R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
   subst hs₁eq
   refine ⟨q, ?_, hregq, ?_⟩
   · change riemannianEDistOf _ _ q < ENNReal.ofReal (r / 10)
@@ -134,22 +134,22 @@ theorem boundedReducedLengthScaled_of_end_C11Q4 {P : OrientedThreeStage.{u}}
     exact hreg
   · rw [hcostL, hsq]
     refine WithTop.coe_le_coe.mpr ?_
-    have hconst : 2 * weightedMinLengthConst_C11Q2 C A * v₁ = (E - 1) * r := by
-      rw [weightedMinLengthConst_C11Q2, hv₁, ← hE]
+    have hconst : 2 * weightedMinLengthConst C A * v₁ = (E - 1) * r := by
+      rw [weightedMinLengthConst, hv₁, ← hE]
       field_simp
       rw [Real.sq_sqrt (by norm_num)]
       ring
     rw [hconst]
     exact hLb
 
-theorem seedReducedVolumeScaled_of_block_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeScaled_of_block {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A)
-    (hK4 : BoundedReducedLengthScaled_C11Q4 F δ α nr C₄)
-    (hB : SeedRegularBlock_C11Q2 F δ α nr C₄ D κ) :
-    SeedReducedVolumeScaled_C11Q4 F δ α nr (seedBlockVolumeConst_C11Q2 D κ) := by
+    (hK4 : BoundedReducedLengthScaled F δ α nr C₄)
+    (hB : SeedRegularBlock F δ α nr C₄ D κ) :
+    SeedReducedVolumeScaled F δ α nr (seedBlockVolumeConst D κ) := by
   intro A hA
-  refine ⟨by unfold seedBlockVolumeConst_C11Q2; have := hκ A hA; positivity, ?_⟩
+  refine ⟨by unfold seedBlockVolumeConst; have := hκ A hA; positivity, ?_⟩
   intro n H t p r hr hacc hsmall hvol hscale x hx ϱ₀ hϱ₀ hball₀
   have hr0 : 0 < r := hsmall.1
   obtain ⟨b, hbt, hb, htraces⟩ := hsmall.2
@@ -159,17 +159,17 @@ theorem seedReducedVolumeScaled_of_block_C11Q4 {P : OrientedThreeStage.{u}} {g :
     exact ENNReal.ofReal_pos.mpr hr0
   obtain ⟨seedTrace, -⟩ := htraces p hp
   obtain ⟨Bf, -, hfl⟩ := (F.tower.history n).exists_stageMetric_scalar_lower_bound
-  have hBf : ScalarFloor_C11Q (F.tower.history n) Bf := hfl
+  have hBf : ScalarFloor (F.tower.history n) Bf := hfl
   set w : ℝ := Real.sqrt (3 / 4) * r with hwdef
   have hs34 : 0 < Real.sqrt (3 / 4) := Real.sqrt_pos.2 (by norm_num)
   have hw : 0 < w := mul_pos hs34 hr0
   have hw2 : w ^ 2 = 3 / 4 * r ^ 2 := by
     rw [hwdef, mul_pow, Real.sq_sqrt (by norm_num)]
   have ht0 : (0 : ℝ) ≤ (t : ℝ) - w ^ 2 := by rw [hw2]; nlinarith
-  have hsval : (clockSlice_C11Q (F.tower.history n) t w : ℝ) = (t : ℝ) - w ^ 2 :=
-    clockSlice_val_C11Q (F.tower.history n) t ht0
-  have hst : clockSlice_C11Q (F.tower.history n) t w ≤ t := by
-    change (clockSlice_C11Q (F.tower.history n) t w : ℝ) ≤ (t : ℝ)
+  have hsval : (clockSlice (F.tower.history n) t w : ℝ) = (t : ℝ) - w ^ 2 :=
+    clockSlice_val (F.tower.history n) t ht0
+  have hst : clockSlice (F.tower.history n) t w ≤ t := by
+    change (clockSlice (F.tower.history n) t w : ℝ) ≤ (t : ℝ)
     rw [hsval]
     nlinarith [sq_nonneg w]
   let s₁ : Icc (0 : ℝ) H.horizon :=
@@ -185,34 +185,34 @@ theorem seedReducedVolumeScaled_of_block_C11Q4 {P : OrientedThreeStage.{u}} {g :
     hBf s₁ hbs₁ hs₁t rfl
   obtain ⟨U, hU, hvolU, hlow⟩ := hB A hA n t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀
     hϱ₀ hball₀ Bf hBf s₁ hbs₁ hs₁t rfl hq₁
-  have hsq : Real.sqrt ((t : ℝ) - (clockSlice_C11Q (F.tower.history n) t w : ℝ)) = w := by
+  have hsq : Real.sqrt ((t : ℝ) - (clockSlice (F.tower.history n) t w : ℝ)) = w := by
     rw [hsval, show (t : ℝ) - ((t : ℝ) - w ^ 2) = w ^ 2 by ring, Real.sqrt_sq hw.le]
   have hblock : ∀ q ∈ U,
-      q ∈ H.regularMinimizerEndpoints (H.activeStage (clockSlice_C11Q (F.tower.history n) t w))
+      q ∈ H.regularMinimizerEndpoints (H.activeStage (clockSlice (F.tower.history n) t w))
         (H.activeStage t) (H.activeStage_mono hst) t Bf w x ∧
-      H.regularizedCost (H.activeStage (clockSlice_C11Q (F.tower.history n) t w))
+      H.regularizedCost (H.activeStage (clockSlice (F.tower.history n) t w))
         (H.activeStage t) (H.activeStage_mono hst) t Bf 0 w x q ≤
           ((2 * D A * w : ℝ) : WithTop ℝ) := by
     intro q hq
     obtain ⟨⟨hle', hmem⟩, hcost⟩ := hlow q hq
-    unfold sliceCost_C11Q at hcost
+    unfold sliceCost at hcost
     rw [dite_eq_left (H.activeStage_mono hst)] at hcost
     rw [hsq] at hmem hcost
     exact ⟨hmem, hcost⟩
-  have hfinal := redVolume_ge_of_lowActionPatch_C11Q (F.tower.history n) hBf t x hw
+  have hfinal := redVolume_ge_of_lowActionPatch (F.tower.history n) hBf t x hw
     (H.activeStage_mono hst) U hU hvolU hblock
-  unfold redVolTau_C11Q seedBlockVolumeConst_C11Q2
+  unfold redVolTau seedBlockVolumeConst
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-theorem localKappaP6B_of_reducedVolumeScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaP6B_of_reducedVolumeScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeScaled_C11Q4 F δ α nr v)
+    (hK5 : SeedReducedVolumeScaled F δ α nr v)
     :
-    LocalKappaSupply_P6B F δ α nr := by
+    LocalKappaSupply F δ α nr := by
   intro A hA
   obtain ⟨hvA, h5⟩ := hK5 A hA
-  obtain ⟨σ, C, hσ, hC, h6⟩ := controlledBallVolumeFromReducedVolume_holds_C11Q.{u} (3 / 4)
+  obtain ⟨σ, C, hσ, hC, h6⟩ := controlledBallVolumeFromReducedVolume_holds.{u} (3 / 4)
     (by norm_num) (v A / 2) (half_pos hvA)
   refine ⟨v A / 2 / C, div_pos (half_pos hvA) hC, ?_⟩
   intro n H t p r hr hacc hsmall hvol x hx ρ' hlow hup hball
@@ -221,9 +221,9 @@ theorem localKappaP6B_of_reducedVolumeScaled_C11Q4 {P : OrientedThreeStage.{u}} 
   obtain ⟨hupper, hdepth⟩ := h6 (F.tower.history n) t x ρ' r hρ hup hball
   have hlowV := h5 n t p r hr hacc hsmall hvol (hlow.trans hup) x hx ρ' hlow hball
   have hτ : 0 < σ * ρ' ^ 2 := by positivity
-  have hmono : redVolTau_C11Q (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
-      redVolTau_C11Q (F.tower.history n) t x (σ * ρ' ^ 2) := by
-    unfold redVolTau_C11Q
+  have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
+      redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
+    unfold redVolTau
     refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
       ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
       (Real.sqrt_le_sqrt hdepth) ?_
@@ -252,9 +252,9 @@ theorem localKappaP6B_of_reducedVolumeScaled_C11Q4 {P : OrientedThreeStage.{u}} 
       mul_le_mul_left hhalf _
     _ = V := by
       rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
-        ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, ENNReal.ofReal_one, mul_one]
+        ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
 
-theorem weightedMinBoundEndScaled_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEndScaled_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -269,9 +269,9 @@ theorem weightedMinBoundEndScaled_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}}
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H params (records n) t x r (max A 1)
+          EventNodeData P g Cderiv H params (records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho) :
-    WeightedMinBoundEndScaled_C11Q4 F δ α nr (fun A => cutoffBarrierConst_C11Q3 (max A 1)) := by
+    WeightedMinBoundEndScaled F δ α nr (fun A => cutoffBarrierConst (max A 1)) := by
   intro A hA n R H t p r hr hacc hsmall hvol hscale b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf
   have hr0 : 0 < r := hsmall.1
   have hs2 : 0 < Real.sqrt 2 := by positivity
@@ -280,25 +280,25 @@ theorem weightedMinBoundEndScaled_of_nodeData_C11Q4 {P : OrientedThreeStage.{u}}
     change riemannianEDistOf _ p x < ENNReal.ofReal (max A 1 * r)
     exact hx.trans_le (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hr0.le))
-  rw [cutoffMin_halfClock_eq_C11Q3 R hr0 A (max A 1) hbt seedTrace x]
+  rw [cutoffMin_halfClock_eq R hr0 A (max A 1) hbt seedTrace x]
   rcases lt_or_ge (H.time (H.activeStage t)) ((t : ℝ) - r ^ 2 / 2) with hage | hev
-  · exact cutoffMin_le_of_noEventWindow_C11Q3 R (F.tower.initial n) (records n) hBf t p x hA1
+  · exact cutoffMin_le_of_noEventWindow R (F.tower.initial n) (records n) hBf t p x hA1
       hr hsmall hbt hb seedTrace hx' hball hage (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
   have hN := hnode A hA n t p r hr hacc hsmall hvol hscale x hx ϱ₀ hϱ₀ hball hev
   obtain ⟨nodeA, nodeE, nodeR, nodeQ, nodeRho, hN'⟩ := hN
-  have hseedBall := isParabolicallyRmControlledBall_of_seed_C11Q hsmall
-  have hcon := eventLowSublevelContact_of_nodeData_C11Q4 Cderiv H (F.tower.initial n) params
+  have hseedBall := isParabolicallyRmControlledBall_of_seed hsmall
+  have hcon := ObservedHistory.eventLowSublevelContact_of_nodeData Cderiv H (F.tower.initial n) params
     (records n) t p x hA1 hseedBall b hbt hb seedTrace
-    (seedTrace_isRmControlled_C11Q4 hsmall hbt hb seedTrace) hN'
-  have hbound := tracedMin_le_of_eventContact_C11Q4 Cderiv H (F.tower.initial n) params
+    (seedTrace_isRmControlled hsmall hbt hb seedTrace) hN'
+  have hbound := tracedMin_le_of_eventContact Cderiv H (F.tower.initial n) params
     (records n) t p x hA1 hr hseedBall hx' hball b hbt hb seedTrace hN' hcon
-  have hspec := windowBarrierA₀_spec_C11Q2 P g
-  exact weightedMinBound_of_traced_C11Q2 R (F.tower.initial n) (records n) hspec.1 hspec.2.1
+  have hspec := windowBarrierA₀_spec P g
+  exact weightedMinBound_of_traced R (F.tower.initial n) (records n) hspec.1 hspec.2.1
     hBf hbt seedTrace hb x hr hbound (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
 
-theorem nonempty_pre841Data_of_native_nodesScaled_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_native_nodesScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (Cderiv : ℝ≥0)
     (hnode : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -310,7 +310,7 @@ theorem nonempty_pre841Data_of_native_nodesScaled_C11Q4 {P : OrientedThreeStage.
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r (max A 1)
+          EventNodeData P g Cderiv H N.params (N.records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho)
     (hure : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -321,13 +321,13 @@ theorem nonempty_pre841Data_of_native_nodesScaled_C11Q4 {P : OrientedThreeStage.
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData_C11Q4 P g Cderiv H N.params (N.records n) t x r A a
+          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
-    (hact : ∀ n i b, ActualCanonicalInsertion_C11Q5 ((N.records n i).static b))
-    (hfine : KappaFineScale_C11Q5 P g N.params α
-      (weightedMinLevel_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1))) N.Ctime)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))
+    (hfine : KappaFineScale P g N.params α
+      (weightedMinLevel (fun A => cutoffBarrierConst (max A 1))) N.Ctime)
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -388,20 +388,20 @@ theorem nonempty_pre841Data_of_native_nodesScaled_C11Q4 {P : OrientedThreeStage.
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hK3 := surgeryActionBarrier_of_native_fineCap_C11Q5 N hact hδ
-    (fun A _ => weightedMinLevel_pos_C11Q2 (fun A => cutoffBarrierConst_C11Q3 (max A 1)) A) hfine
-  have hK4 := boundedReducedLengthScaled_of_end_C11Q4
-    (weightedMinBoundEndScaled_of_nodeData_C11Q4 N.params N.records Cderiv hnode) hK3
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hK3 := surgeryActionBarrier_of_native_fineCap N hact hδ
+    (fun A _ => weightedMinLevel_pos (fun A => cutoffBarrierConst (max A 1)) A) hfine
+  have hK4 := boundedReducedLengthScaled_of_end
+    (weightedMinBoundEndScaled_of_nodeData N.params N.records Cderiv hnode) hK3
     (fun _ _ => le_rfl)
-  have hK5 := seedReducedVolumeScaled_of_block_C11Q4 (fun A _ => ureBlockKappa_pos_C11Q3 A) hK4
+  have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
     (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
-  have hloc : LocalKappaSupply_P6B F δ α N.params.neckRadius :=
-    localKappaP6B_of_reducedVolumeScaled_C11Q4 hK5
+  have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
+    localKappaP6B_of_reducedVolumeScaled hK5
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
-    localKappaWindow_of_late_P6B (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
-  have hW0 := localKappaWindow_zero_of_window_and_small_C11V hW₁ hsmallScale
-  exact ⟨pre841Data_of_window_C11K (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+    localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
+  have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
+  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

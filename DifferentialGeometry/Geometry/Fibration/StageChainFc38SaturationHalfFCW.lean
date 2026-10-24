@@ -32,18 +32,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainEJA
 
-theorem fdc03_saturation_half_FCW {cadj : ℝ}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem saturation_half {cadj : ℝ}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF Ĉ.slimBs_ZSP35,
-      Ĉ.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs_ZSP35) ∧
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain Ĉ.slimBs,
+      Ĉ.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs) ∧
       ∀ (Z M₁ M₂ A M₃ : Set X),
         Z = ⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
-        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Ĉ.slimPiece_ZSP35 K₃.carrier :
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
+        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Ĉ.slimPiece K₃.carrier :
           Set M₁) →
         A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
           {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
@@ -67,7 +67,7 @@ theorem fdc03_saturation_half_FCW {cadj : ℝ}
                 (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ < 4 * Δ * ρ k.1}) →
         (∀ p ∈ M₂, (gafStageQ P.toLocalChartPackets.toLocalChartFamily
             P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E p) ∈
-          Ĉ.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets →
+          Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets →
           ∀ p', (gafStageQ P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E p') =
             (gafStageQ P.toLocalChartPackets.toLocalChartFamily
@@ -78,18 +78,18 @@ theorem fdc03_saturation_half_FCW {cadj : ℝ}
             P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃) ∩
           {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x) ∈
-            Ĉ.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets} ∧
+            Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} ∧
         (fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
             P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃ ⊆
-          Ĉ.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets := by
-  obtain ⟨K₃, hKs, hall⟩ := Ĉ.fdc03_saturation_FCW hεr hσc hγ hγ1
+          Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets := by
+  obtain ⟨K₃, hKs, hall⟩ := Ĉ.saturation hεr hσc hγ hγ1
   refine ⟨K₃, hKs, fun Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ hint hsat => ?_⟩
   refine hall Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ (Set.Subset.antisymm (fun x hx => ?_)
     (fun x hx => ?_)) hsat
   · obtain ⟨q, hq, rfl⟩ := hx
     exact ⟨q.2, hint ⟨q, hq, rfl⟩⟩
   · rw [DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff]
-    refine ⟨hx.1, _, Ĉ.toGaf02ChainE.isOpen_edgeCandidate_FDC, hx.2, ?_⟩
+    refine ⟨hx.1, _, Ĉ.toGaf02ChainE.isOpen_edgeCandidate, hx.2, ?_⟩
     rintro y ⟨hy, hyM⟩
     rw [hA]
     exact ⟨⟨hyM, Or.inr ⟨(Ĉ.toChain.scale_pos y).2, le_of_lt hy.1⟩⟩, hy.2⟩

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem cfs15_modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
+theorem modulus_row (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
       ((∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧

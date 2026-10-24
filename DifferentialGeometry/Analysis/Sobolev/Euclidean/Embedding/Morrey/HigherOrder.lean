@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
+import DifferentialGeometry.Analysis.Calculus.UniformLimit
 
 noncomputable section
 
@@ -921,52 +922,6 @@ private lemma cauchyIteratedLimit_tendsto
       (𝓝 (cauchyIteratedLimit j g h_cauchy x)) :=
   Classical.choose_spec (cauchySeq_tendsto_of_complete (h_cauchy x))
 
-omit [NeZero d] in
-private lemma cauchy_at_of_uniformCauchy
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε)
-    (x : E) :
-    CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x) := by
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := h_uniform_cauchy (ε / 2) (half_pos hε)
-  refine ⟨N, fun n hn n' hn' => ?_⟩
-  rw [dist_eq_norm]
-  exact lt_of_le_of_lt (hN n n' hn hn' x) (by linarith)
-
-omit [NeZero d] in
-private lemma cauchyIteratedLimit_tendstoUniformly
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε) :
-    TendstoUniformly (fun n x => iteratedFDeriv ℝ j (g n) x)
-      (cauchyIteratedLimit j g (cauchy_at_of_uniformCauchy h_uniform_cauchy)) Filter.atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := h_uniform_cauchy (ε / 2) (half_pos hε)
-  refine Filter.eventually_atTop.mpr ⟨N, fun n hn x => ?_⟩
-  set Lx := cauchyIteratedLimit j g (cauchy_at_of_uniformCauchy h_uniform_cauchy) x with hLx_def
-  have h_limit_norm :
-      Filter.Tendsto
-        (fun n' => ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖)
-        Filter.atTop
-        (𝓝 ‖iteratedFDeriv ℝ j (g n) x - Lx‖) :=
-    (continuous_norm.tendsto _).comp
-      (tendsto_const_nhds.sub
-        (cauchyIteratedLimit_tendsto (cauchy_at_of_uniformCauchy h_uniform_cauchy) x))
-  have h_eventually : ∀ᶠ n' in Filter.atTop,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε / 2 :=
-    Filter.eventually_atTop.mpr ⟨N, fun n' hn' => hN n n' hn hn' x⟩
-  have h_norm_le : ‖iteratedFDeriv ℝ j (g n) x - Lx‖ ≤ ε / 2 :=
-    le_of_tendsto h_limit_norm h_eventually
-  rw [dist_eq_norm]
-  have h_norm_neg : ‖Lx - iteratedFDeriv ℝ j (g n) x‖ =
-      ‖iteratedFDeriv ℝ j (g n) x - Lx‖ := by
-    rw [norm_sub_rev]
-  rw [h_norm_neg]
-  linarith
-
 noncomputable def cauchyLimitFun
     (g : ℕ → E → ℝ)
     (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
@@ -1034,127 +989,17 @@ theorem iteratedFDeriv_cauchyLimitFun_eq
     ∀ j, j ≤ m → ∀ x : E,
       Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop
         (𝓝 (iteratedFDeriv ℝ j (cauchyLimitFun g h_uniform_cauchy_C0) x)) := by
-  classical
-  set u_smooth := cauchyLimitFun g h_uniform_cauchy_C0 with hu_smooth_def
-  have hu_tendsto : ∀ x, Filter.Tendsto (fun n => g n x) Filter.atTop (𝓝 (u_smooth x)) :=
-    cauchyLimitFun_tendsto h_uniform_cauchy_C0
-  have h_cauchy_at : ∀ j ≤ m, ∀ x : E,
-      CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x) := fun j hj =>
-    cauchy_at_of_uniformCauchy (h_uniform_cauchy j hj)
-  let D : ∀ (j : ℕ), j ≤ m → E → ContinuousMultilinearMap ℝ (fun _ : Fin j => E) ℝ :=
-    fun j hj => cauchyIteratedLimit j g (h_cauchy_at j hj)
-  have hD_tendsto : ∀ j (hj : j ≤ m), ∀ x : E,
-      Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop (𝓝 (D j hj x)) :=
-    fun j hj x => cauchyIteratedLimit_tendsto (h_cauchy_at j hj) x
-  have h_uniform_D : ∀ j (hj : j ≤ m),
-      TendstoUniformly (fun n x => iteratedFDeriv ℝ j (g n) x) (D j hj) Filter.atTop :=
-    fun j hj => cauchyIteratedLimit_tendstoUniformly (h_uniform_cauchy j hj)
-  have hD_continuous : ∀ j (hj : j ≤ m), Continuous (D j hj) := by
-    intro j hj
-    have h_each_cont : ∀ n, Continuous (fun x => iteratedFDeriv ℝ j (g n) x) := fun n => by
-      have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => iteratedFDeriv ℝ j (g n) x) := by
-        have h := (hg_smooth n).iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-        simpa using h
-      exact h_smooth.continuous
-    exact (h_uniform_D j hj).continuous
-      ((Filter.Eventually.of_forall h_each_cont).frequently)
-  have h_diff_D_at : ∀ j (hj_succ : j + 1 ≤ m), ∀ x : E,
-      HasFDerivAt (D j (le_of_lt hj_succ))
-        ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) => E) ℝ)
-          (D (j + 1) hj_succ x)) x := by
-    intro j hj_succ x
-    set LC := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) => E) ℝ with hLC_def
-    have hg_diff_at : ∀ n y, DifferentiableAt ℝ
-        (fun z => iteratedFDeriv ℝ j (g n) z) y := fun n y => by
-      have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun z => iteratedFDeriv ℝ j (g n) z) := by
-        have h := (hg_smooth n).iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-        simpa using h
-      exact h_smooth.differentiable (by simp) |>.differentiableAt
-    have h_fderiv_eq : ∀ n y, fderiv ℝ (iteratedFDeriv ℝ j (g n)) y =
-        LC (iteratedFDeriv ℝ (j + 1) (g n) y) := fun n y => rfl
-    have h_tendsto_LC :
-        TendstoUniformly (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y))
-          (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop := by
-      have h_isom : Isometry LC := LC.isometry
-      have h_uniform := h_uniform_D (j + 1) hj_succ
-      have h_comp := h_isom.uniformContinuous.comp_tendstoUniformly h_uniform
-      change @TendstoUniformly E (E →L[ℝ] E [×j]→L[ℝ] ℝ) ℕ
-        ContinuousLinearMap.uniformSpace
-        (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y))
-        (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop
-      simpa only [Function.comp_def] using h_comp
-    have h_tendsto_fderiv :
-        TendstoUniformly (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y)
-          (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop := by
-      have hEq : (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y) =ᶠ[Filter.atTop]
-          (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y)) :=
-        Filter.Eventually.of_forall (fun n => funext (fun y => h_fderiv_eq n y))
-      change @TendstoUniformly E (E →L[ℝ] E [×j]→L[ℝ] ℝ) ℕ
-        ContinuousLinearMap.uniformSpace
-        (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y)
-        (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop
-      exact (tendstoUniformly_congr hEq).mpr h_tendsto_LC
-    refine hasFDerivAt_of_tendstoUniformly (f := fun n y => iteratedFDeriv ℝ j (g n) y)
-      h_tendsto_fderiv ?_ ?_ x
-    · intro n y'
-      exact (hg_diff_at n y').hasFDerivAt
-    · intro y'
-      exact hD_tendsto j (le_of_lt hj_succ) y'
-  have h_iter_eq_D : ∀ j (hj : j ≤ m), ∀ x : E,
-      iteratedFDeriv ℝ j u_smooth x = D j hj x := by
-    intro j hj
-    induction j with
-    | zero =>
-        intro x
-        apply ContinuousMultilinearMap.ext
-        intro m_tup
-        rw [iteratedFDeriv_zero_apply]
-        have h_tendsto_eval : Filter.Tendsto
-            (fun n => iteratedFDeriv ℝ 0 (g n) x m_tup) Filter.atTop (𝓝 (D 0 hj x m_tup)) := by
-          let eval0 : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ →L[ℝ] ℝ :=
-            ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ m_tup
-          exact (eval0.continuous.tendsto _).comp (hD_tendsto 0 hj x)
-        have h_eq_g : ∀ n, iteratedFDeriv ℝ 0 (g n) x m_tup = g n x := fun n =>
-          iteratedFDeriv_zero_apply m_tup
-        simp_rw [h_eq_g] at h_tendsto_eval
-        exact tendsto_nhds_unique (hu_tendsto x) h_tendsto_eval
-    | succ k ih =>
-        intro x
-        have hk_lt : k + 1 ≤ m := hj
-        have hk_le : k ≤ m := le_of_lt (Nat.lt_of_succ_le hk_lt)
-        have ih' : ∀ y, iteratedFDeriv ℝ k u_smooth y = D k hk_le y := ih hk_le
-        set LC := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) ℝ
-        have h_D_diff := h_diff_D_at k hk_lt x
-        have h_fn_eq : (fun y => iteratedFDeriv ℝ k u_smooth y) = D k hk_le :=
-          funext ih'
-        have h_iter_diff : HasFDerivAt (fun y => iteratedFDeriv ℝ k u_smooth y)
-            (LC (D (k + 1) hk_lt x)) x := by
-          rw [h_fn_eq]; exact h_D_diff
-        have h_fderiv : fderiv ℝ (fun y => iteratedFDeriv ℝ k u_smooth y) x =
-            LC (D (k + 1) hk_lt x) := h_iter_diff.fderiv
-        have h_fderiv_iter :
-            fderiv ℝ (fun y => iteratedFDeriv ℝ k u_smooth y) x =
-              LC (iteratedFDeriv ℝ (k + 1) u_smooth x) := rfl
-        have h_LC_eq : LC (iteratedFDeriv ℝ (k + 1) u_smooth x) = LC (D (k + 1) hk_lt x) := by
-          rw [← h_fderiv_iter]; exact h_fderiv
-        exact LC.injective h_LC_eq
-  refine ⟨?_, ?_⟩
-  · rw [contDiff_nat_iff_continuous_differentiable]
-    refine ⟨?_, ?_⟩
-    · intro j hj
-      have h_fn_eq : (fun x => iteratedFDeriv ℝ j u_smooth x) = D j hj :=
-        funext (h_iter_eq_D j hj)
-      rw [h_fn_eq]
-      exact hD_continuous j hj
-    · intro j hj_lt y
-      have hj_succ : j + 1 ≤ m := hj_lt
-      have h_fn_eq : (fun z => iteratedFDeriv ℝ j u_smooth z) = D j (le_of_lt hj_lt) :=
-        funext (h_iter_eq_D j (le_of_lt hj_lt))
-      rw [h_fn_eq]
-      exact (h_diff_D_at j hj_succ y).differentiableAt
-  · intro j hj x
-    rw [h_iter_eq_D j hj]
-    exact hD_tendsto j hj x
+  obtain ⟨u, hu_uniform, hu_contDiff, hu_iter⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_contDiff_of_uniform_cauchy_iteratedFDeriv
+      m (fun n => (hg_smooth n).of_le (by exact_mod_cast le_top)) h_uniform_cauchy_C0 h_uniform_cauchy
+  have hu_eq : u = cauchyLimitFun g h_uniform_cauchy_C0 := by
+    funext x
+    exact tendsto_nhds_unique (hu_uniform.tendsto_at x)
+      (cauchyLimitFun_tendsto h_uniform_cauchy_C0 x)
+  refine ⟨hu_eq ▸ hu_contDiff, ?_⟩
+  intro j hj x
+  have h := (hu_iter j hj).tendsto_at x
+  rwa [hu_eq] at h
 
 theorem morrey_iteratedFDeriv_representative
     {p : ℝ} (hp : (d : ℝ) < p)

@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem CircleChart.exists_section_KC (c : CircleChart I M) {R : ℝ} (hR : 0 < R)
+theorem CircleChart.exists_section (c : CircleChart I M) {R : ℝ} (hR : 0 < R)
     (hRr : R < 100) :
     ∃ sec : ball (0 : ℝ²) R → M, Continuous sec ∧
       ∀ a, c.coord (sec a) = a ∧ sec a ∈ ball c.center 200 := by
@@ -59,7 +59,7 @@ variable [NeZero (Module.finrank ℝ E)] [RiemannianBundle (fun x : M => Tangent
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-theorem SlimChart.exists_section_KC (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR : 0 < R)
+theorem SlimChart.exists_section (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR : 0 < R)
     (hRr : R < 905 * 10 ^ 3 * Δ) :
     ∃ sec : ball (0 : ℝ) R → M, Continuous sec ∧
       ∀ a, c.coord (sec a) = a ∧ sec a ∈ ball p (10 ^ 6 * Δ) := by
@@ -102,7 +102,7 @@ theorem SlimChart.exists_section_KC (c : SlimChart g hEnorm Δ σ α) {R : ℝ} 
 
 end Abstract
 
-theorem scale_mem_of_dist_lt_KC {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ k : ℝ}
+theorem scale_mem_of_dist_lt {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ k : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {j x : X} (hj : 0 < ρ j)
     (hd : dist x j < k * ρ j) (hk : Λ * k ≤ 1 / 4) :
     3 / 4 * ρ j ≤ ρ x ∧ ρ x ≤ 5 / 4 * ρ j := by
@@ -123,7 +123,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem cgp03_circle_section
+theorem circle_section
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     (hbud : Λ * 102 ≤ 1 / 4) {j : X} (hj : j ∈ L.circle.centres) :
     ∃ sec : ball (0 : ℝ²) (23 / 4) → X, Continuous sec ∧ ∀ a,
@@ -133,13 +133,13 @@ theorem cgp03_circle_section
       3 / 4 * ρ j ≤ ρ (sec a) ∧ ρ (sec a) ≤ 5 / 4 * ρ j := by
   have hrj := hρ j
   have hscale := fun x (hx : dist x j < 102 * ρ j) =>
-    scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ hrj hx hbud
+    scale_mem_of_dist_lt L.lipschitz_scale hΛ hrj hx hbud
   have hcen := L.circle.chart_center j hj
   have hone := L.circle.cutoff_eq_one j hj
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   have hc : c.center = j := hcen
-  obtain ⟨sec, hsc, hs⟩ := c.exists_section_KC (R := 23 / 4) (by norm_num) (by norm_num)
+  obtain ⟨sec, hsc, hs⟩ := c.exists_section (R := 23 / 4) (by norm_num) (by norm_num)
   refine ⟨sec, hsc, fun a => ?_⟩
   obtain ⟨hco, hb⟩ := hs a
   have hnorm : ‖c.coord (sec a)‖ < 23 / 4 := by rw [hco]; exact mem_ball_zero_iff.mp a.2
@@ -152,7 +152,7 @@ theorem cgp03_circle_section
   change @dist X mX.toDist (sec a) j < 200 * ρ j
   linarith
 
-theorem cgp03_slim_section
+theorem slim_section
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hbud : Λ * (10 ^ 6 * Δ) ≤ 1 / 4) {j : X} (hj : j ∈ L.slim.centres) :
     ∃ sec : ball (0 : ℝ) (23 / 4 * (10 ^ 5 * Δ)) → X, Continuous sec ∧ ∀ a,
@@ -160,7 +160,7 @@ theorem cgp03_slim_section
       L.slim.cutoff j (sec a) = 1 ∧ 3 / 4 * ρ j ≤ ρ (sec a) ∧ ρ (sec a) ≤ 5 / 4 * ρ j := by
   have hrj := hρ j
   have hscale := fun x (hx : dist x j < 10 ^ 6 * Δ * ρ j) =>
-    scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ hrj hx hbud
+    scale_mem_of_dist_lt L.lipschitz_scale hΛ hrj hx hbud
   let S := L.slim.centre j hj
   let P := S.packet
   let iZ := S.instZ
@@ -172,7 +172,7 @@ theorem cgp03_slim_section
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  obtain ⟨sec, hsc, hs⟩ := P.toSlimChart.exists_section_KC (R := 23 / 4 * (10 ^ 5 * Δ))
+  obtain ⟨sec, hsc, hs⟩ := P.toSlimChart.exists_section (R := 23 / 4 * (10 ^ 5 * Δ))
     (by positivity) (by nlinarith)
   refine ⟨sec, hsc, fun a => ?_⟩
   obtain ⟨hco, hb⟩ := hs a
@@ -191,7 +191,7 @@ theorem cgp03_slim_section
   rw [dite_eq_left hj]
   exact hcut
 
-theorem cgp03_edge_point
+theorem edge_point
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hbud : Λ * (10 * Δ) ≤ 1 / 4) {j : X} (hj : j ∈ L.edge.centres) {x : X}
     (hη : |L.edge.coord j x| ≤ 8 * Δ) (ht : L.edge.smoothing x / ρ x ≤ 8 * Δ)
@@ -203,7 +203,7 @@ theorem cgp03_edge_point
     rw [mem_ball]
     nlinarith
   exact ⟨hx, L.edge.cutoff_eq_one_of_le hΔ hj hx hη ht,
-    scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ hrj hd hbud⟩
+    scale_mem_of_dist_lt L.lipschitz_scale hΛ hrj hd hbud⟩
 
 end Family
 

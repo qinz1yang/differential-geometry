@@ -15,11 +15,11 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
 theorem section34_splitDisks_pairwise_disjoint
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd) :
-    Pairwise fun e d : Section34EdgeIndex 𝒦 𝒦' =>
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
+    Pairwise fun e d : EdgeIndex 𝒦 𝒦' =>
       Disjoint (src (.splitDisk e)) (src (.splitDisk d)) := by
   obtain ⟨ends, hends⟩ := exists_section34_edge_ends hframe
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hinc, -⟩ :=
@@ -42,8 +42,8 @@ theorem section34_splitDisks_pairwise_disjoint
 theorem exists_section34_splitDisk_neighborhoods [T2Space M₁]
     {M₂ : Type*} [MetricSpace M₂] {h : M₁ → M₂}
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd) :
-    ∃ O : Section34EdgeIndex 𝒦 𝒦' → Set M₁,
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
+    ∃ O : EdgeIndex 𝒦 𝒦' → Set M₁,
       (∀ e, IsOpen (O e)) ∧
       (∀ e, src (.splitDisk e) ⊆ O e) ∧
       (∀ e, O e ⊆ U) ∧
@@ -54,7 +54,7 @@ theorem exists_section34_splitDisk_neighborhoods [T2Space M₁]
   have hdis := section34_splitDisks_pairwise_disjoint hframe
   obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -⟩ := hframe
   have hsrcU : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
-  let F : Section34CutLabelOf 𝒦 𝒦' → Set U := fun l =>
+  let F : CutLabelOf 𝒦 𝒦' → Set U := fun l =>
     (Subtype.val : U → M₁) ⁻¹' src l
   have hFlf : LocallyFinite F := by
     intro x
@@ -62,9 +62,9 @@ theorem exists_section34_splitDisk_neighborhoods [T2Space M₁]
     refine ⟨Subtype.val ⁻¹' V, continuous_subtype_val.continuousAt hV, hfin.subset ?_⟩
     rintro l ⟨y, hyl, hyV⟩
     exact ⟨y, hyl, hyV⟩
-  let D : Section34EdgeIndex 𝒦 𝒦' → Set U := fun e => F (.splitDisk e)
+  let D : EdgeIndex 𝒦 𝒦' → Set U := fun e => F (.splitDisk e)
   have hDlf : LocallyFinite D :=
-    hFlf.comp_injective (fun _ _ heq => Section34Label.splitDisk.inj heq)
+    hFlf.comp_injective (fun _ _ heq => Label.splitDisk.inj heq)
   have hDclosed (e) : IsClosed (D e) :=
     (hcell (.splitDisk e)).isCompact.isClosed.preimage continuous_subtype_val
   have hDdis : Pairwise fun e d => Disjoint (D e) (D d) :=

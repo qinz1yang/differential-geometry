@@ -22,7 +22,7 @@ attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instCha
   EdgeProductModel.instChartedS EdgeProductModel.instManifoldS EdgeProductModel.instBundleS
   EdgeProductModel.instRiemannianS
 
-local instance nezero_finrank_euclidean_three_productModelApp_LFR28ROW2 :
+local instance nezero_finrank_euclidean_three_productModelApp :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

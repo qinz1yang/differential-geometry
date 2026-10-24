@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.SeedsKL84Sub86Barrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem flow_scalar_tendsto_of_regularCrossing_S74 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem flow_scalar_tendsto_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
     Tendsto (fun t => E.incoming.flow.scalar t p) (𝓝[<] s)
       (𝓝 (metricScalarAt E.outputMetric q)) := by
@@ -23,7 +24,7 @@ theorem flow_scalar_tendsto_of_regularCrossing_S74 {P Q : OrientedThreeStage.{u}
   rw [h2] at h1
   exact h1
 
-theorem incoming_scalar_backward_barrier_S74 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_barrier {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ} (hC : 0 < C)
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -66,7 +67,7 @@ theorem incoming_scalar_backward_barrier_S74 {P : OrientedThreeStage.{u}} {a s :
     have hder : ∀ v ∈ Icc t b, HasDerivAt (fun w => G.flow.scalar w y)
         (scalarEvolutionRate (G.flow.base.metric v) y) v := fun v hv =>
       G.hasDerivAt_scalar_scalarEvolutionRate (hcb hv) y
-    have hbar := backward_barrier_O16 (f := fun w => G.flow.scalar w y) (c := t) (b := b) (M := M)
+    have hbar := backward_barrier (f := fun w => G.flow.scalar w y) (c := t) (b := b) (M := M)
       (C := C) (β := β) (σ0 := σ0 + ε) hC hβ hβM (by linarith [hε.1])
       (by
         have : 2 * C * (σ0 + ε + (b - t)) ≤ 2 * C * (σ0 + ε + (s - t)) :=

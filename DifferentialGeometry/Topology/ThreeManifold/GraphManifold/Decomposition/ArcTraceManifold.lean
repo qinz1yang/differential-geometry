@@ -15,30 +15,30 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W) (i : Fin R.definingCount)
 
-def CircleRegion.traceSet_GARC : Set R.Base :=
+def CircleRegion.traceSet : Set R.Base :=
   {c | c ∈ R.cornerBase ∧ R.defining i c = 0}
 
-def CircleRegion.traceBd_GARC (c : R.Base) : Prop :=
+def CircleRegion.traceBd (c : R.Base) : Prop :=
   ∃ l, l ≠ i ∧ R.defining l c = 0
 
-theorem CircleRegion.defining_continuous_GARC (l : Fin R.definingCount) :
+theorem CircleRegion.defining_continuous (l : Fin R.definingCount) :
     Continuous (R.defining l) :=
   (R.defining_smooth l).continuous
 
-theorem CircleRegion.isClosed_cornerBase_GARC : IsClosed R.cornerBase :=
+theorem CircleRegion.isClosed_cornerBase : IsClosed R.cornerBase :=
   R.cornerBase_compact.isClosed
 
-theorem CircleRegion.isCompact_traceSet_GARC : IsCompact (R.traceSet_GARC i) := by
+theorem CircleRegion.isCompact_traceSet : IsCompact (R.traceSet i) := by
   refine R.cornerBase_compact.of_isClosed_subset ?_ (fun c hc => hc.1)
-  exact R.isClosed_cornerBase_GARC.inter
-    (isClosed_eq (R.defining_continuous_GARC i) continuous_const)
+  exact R.isClosed_cornerBase.inter
+    (isClosed_eq (R.defining_continuous i) continuous_const)
 
-theorem CircleRegion.defining_nonpos_GARC {c : R.Base} (hc : c ∈ R.cornerBase)
+theorem CircleRegion.defining_nonpos {c : R.Base} (hc : c ∈ R.cornerBase)
     (l : Fin R.definingCount) : R.defining l c ≤ 0 := by
   rw [R.cornerBase_eq] at hc
   exact hc l
 
-theorem surjective_of_ne_zero_GARC {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+theorem surjective_of_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     (L : V →L[ℝ] ℝ) (h : L ≠ 0) : Surjective L := by
   obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
     by_contra hc
@@ -48,12 +48,12 @@ theorem surjective_of_ne_zero_GARC {V : Type*} [AddCommGroup V] [Module ℝ V] [
   rw [map_smul, smul_eq_mul]
   field_simp
 
-theorem CircleRegion.defining_mfderiv_surjective_GARC {l : Fin R.definingCount} {c : R.Base}
+theorem CircleRegion.defining_mfderiv_surjective {l : Fin R.definingCount} {c : R.Base}
     (hc : R.defining l c = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (R.defining l) c) :=
-  surjective_of_ne_zero_GARC _ (R.defining_regular l c hc)
+  surjective_of_ne_zero _ (R.defining_regular l c hc)
 
-theorem exists_restrict_sliceChart_pos_GARC {M : Type*} [TopologicalSpace M]
+theorem exists_restrict_sliceChart_pos {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
     (Φ : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) M (EuclideanHalfSpace 1 × ℝ) ∞)
     (U : Set M) (hU : IsOpen U) {x : M} (hxΦ : x ∈ Φ.source) (hxU : x ∈ U)
@@ -69,7 +69,7 @@ theorem exists_restrict_sliceChart_pos_GARC {M : Type*} [TopologicalSpace M]
   refine ⟨DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ _ (hV.inter hU),
     ⟨hxΦ, ⟨hxΦ, hx0⟩, hxU⟩, fun y hy => ⟨hy.1, hy.2.2⟩, fun y => rfl, fun y hy => hy.2.1.2⟩
 
-theorem CircleRegion.isOpen_others_neg_GARC (S : Finset (Fin R.definingCount)) :
+theorem CircleRegion.isOpen_others_neg (S : Finset (Fin R.definingCount)) :
     IsOpen {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} := by
   have : {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} =
       ⋂ l ∈ (Finset.univ.filter fun l => l ∉ S), {y | R.defining l y < 0} := by
@@ -77,21 +77,20 @@ theorem CircleRegion.isOpen_others_neg_GARC (S : Finset (Fin R.definingCount)) :
     simp
   rw [this]
   exact isOpen_biInter_finset fun l _ =>
-    isOpen_lt (R.defining_continuous_GARC l) continuous_const
+    isOpen_lt (R.defining_continuous l) continuous_const
 
-theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_GARC i) :
+theorem CircleRegion.exists_traceChart (x : R.Base) (hx : x ∈ R.traceSet i) :
     ∃ p : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) R.Base
         (EuclideanHalfSpace 1 × ℝ) ∞ × ℝ,
       0 ≤ p.2 ∧ x ∈ p.1.source ∧
-      (∀ y ∈ p.1.source, y ∈ R.traceSet_GARC i ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
-      ((p.1 x).1.1 0 = p.2 ↔ R.traceBd_GARC i x) ∧ ∀ y ∈ p.1.source, 0 < (p.1 y).1.1 0 := by
+      (∀ y ∈ p.1.source, y ∈ R.traceSet i ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
+      ((p.1 x).1.1 0 = p.2 ↔ R.traceBd i x) ∧ ∀ y ∈ p.1.source, 0 < (p.1 y).1.1 0 := by
   classical
   have hint : (𝓡 2).IsInteriorPoint x := BoundarylessManifold.isInteriorPoint
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 0 + 1 + Module.finrank ℝ ℝ := by
     simp
-  by_cases hbd : R.traceBd_GARC i x
-  ·
-    obtain ⟨l, hli, hlx⟩ := hbd
+  by_cases hbd : R.traceBd i x
+  · obtain ⟨l, hli, hlx⟩ := hbd
     have hreg : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ)
         (fun y => (R.defining i y, -R.defining l y)) x) := by
       have hdi : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) (R.defining i) x :=
@@ -119,7 +118,7 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
     have hxU : x ∈ U := by
       intro l' hl'
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hl'
-      refine lt_of_le_of_ne (R.defining_nonpos_GARC hx.1 l') fun h0 => ?_
+      refine lt_of_le_of_ne (R.defining_nonpos hx.1 l') fun h0 => ?_
       have hcard := R.depth_le_two x
       have hsub : ({i, l, l'} : Finset (Fin R.definingCount)) ⊆
           Finset.univ.filter fun l => R.defining l x = 0 := by
@@ -132,15 +131,15 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
         exact ⟨hli.symm, Ne.symm hl'.1⟩
       have := Finset.card_le_card hsub
       omega
-    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos_GARC Φ U
-      (R.isOpen_others_neg_GARC {i, l}) hxΦ hxU (by rw [hΦx]; norm_num)
+    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos Φ U
+      (R.isOpen_others_neg {i, l}) hxΦ hxU (by rw [hΦx]; norm_num)
     refine ⟨(Ψ, 1), zero_le_one, hxΨ, fun y hy => ?_, ?_, hΨpos⟩
     · have hyU := (hΨsub hy).2
-      change y ∈ R.traceSet_GARC i ↔ (Ψ y).2 = 0 ∧ 1 ≤ (Ψ y).1.1 0
+      change y ∈ R.traceSet i ↔ (Ψ y).2 = 0 ∧ 1 ≤ (Ψ y).1.1 0
       rw [hΨeq, ← hΦ y (hΨsub hy).1]
       constructor
       · rintro ⟨hyc, hyi⟩
-        exact ⟨hyi, by rw [neg_nonneg]; exact R.defining_nonpos_GARC hyc l⟩
+        exact ⟨hyi, by rw [neg_nonneg]; exact R.defining_nonpos hyc l⟩
       · rintro ⟨hyi, hyl⟩
         refine ⟨?_, hyi⟩
         rw [R.cornerBase_eq]
@@ -154,19 +153,18 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
     · change (Ψ x).1.1 0 = 1 ↔ _
       rw [hΨeq, hΦx]
       exact iff_of_true rfl ⟨l, hli, hlx⟩
-  ·
-    obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos (d := 0) hdim (R.defining_smooth i)
-      (contMDiff_const (c := (1 : ℝ))) hint one_pos (R.defining_mfderiv_surjective_GARC hx.2)
+  · obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos (d := 0) hdim (R.defining_smooth i)
+      (contMDiff_const (c := (1 : ℝ))) hint one_pos (R.defining_mfderiv_surjective hx.2)
     let U : Set R.Base := {y | ∀ l', l' ∉ ({i} : Finset _) → R.defining l' y < 0}
     have hxU : x ∈ U := by
       intro l' hl'
       rw [Finset.mem_singleton] at hl'
-      exact lt_of_le_of_ne (R.defining_nonpos_GARC hx.1 l') fun h0 => hbd ⟨l', hl', h0⟩
-    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos_GARC Φ U
-      (R.isOpen_others_neg_GARC {i}) hxΦ hxU (hΦpos x hxΦ)
+      exact lt_of_le_of_ne (R.defining_nonpos hx.1 l') fun h0 => hbd ⟨l', hl', h0⟩
+    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos Φ U
+      (R.isOpen_others_neg {i}) hxΦ hxU (hΦpos x hxΦ)
     refine ⟨(Ψ, 0), le_rfl, hxΨ, fun y hy => ?_, ?_, hΨpos⟩
     · have hyU := (hΨsub hy).2
-      change y ∈ R.traceSet_GARC i ↔ (Ψ y).2 = 0 ∧ 0 ≤ (Ψ y).1.1 0
+      change y ∈ R.traceSet i ↔ (Ψ y).2 = 0 ∧ 0 ≤ (Ψ y).1.1 0
       rw [hΨeq, ← hΦ y (hΨsub hy).1]
       constructor
       · rintro ⟨-, hyi⟩
@@ -181,43 +179,43 @@ theorem CircleRegion.exists_traceChart_GARC (x : R.Base) (hx : x ∈ R.traceSet_
     · change (Ψ x).1.1 0 = 0 ↔ _
       exact iff_of_false (hΨpos x hxΨ).ne' hbd
 
-theorem CircleRegion.traceHP_GARC :
-    ∀ x, x ∈ R.traceSet_GARC i →
+theorem CircleRegion.traceHP :
+    ∀ x, x ∈ R.traceSet i →
       ∃ p : PartialDiffeomorph (𝓡 2) ((𝓡∂ (0 + 1)).prod 𝓘(ℝ, ℝ)) R.Base
           (EuclideanHalfSpace (0 + 1) × ℝ) ∞ × ℝ,
         0 ≤ p.2 ∧ x ∈ p.1.source ∧
-        (∀ y ∈ p.1.source, y ∈ R.traceSet_GARC i ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
-        ((p.1 x).1.1 0 = p.2 ↔ R.traceBd_GARC i x) := fun x hx =>
-  (R.exists_traceChart_GARC i x hx).imp fun _ hp => ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1⟩
+        (∀ y ∈ p.1.source, y ∈ R.traceSet i ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
+        ((p.1 x).1.1 0 = p.2 ↔ R.traceBd i x) := fun x hx =>
+  (R.exists_traceChart i x hx).imp fun _ hp => ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1⟩
 
-instance CircleRegion.traceChartedSpace_GARC :
-    ChartedSpace (EuclideanHalfSpace 1) (R.traceSet_GARC i) :=
-  sliceChartedSpace (fun c => c ∈ R.traceSet_GARC i) (R.traceBd_GARC i) (R.traceHP_GARC i)
+instance CircleRegion.traceChartedSpace :
+    ChartedSpace (EuclideanHalfSpace 1) (R.traceSet i) :=
+  sliceChartedSpace (fun c => c ∈ R.traceSet i) (R.traceBd i) (R.traceHP i)
 
-instance CircleRegion.traceIsManifold_GARC : IsManifold (𝓡∂ 1) ∞ (R.traceSet_GARC i) :=
-  slice_isManifold (fun c => c ∈ R.traceSet_GARC i) (R.traceBd_GARC i) (R.traceHP_GARC i)
+instance CircleRegion.traceIsManifold : IsManifold (𝓡∂ 1) ∞ (R.traceSet i) :=
+  slice_isManifold (fun c => c ∈ R.traceSet i) (R.traceBd i) (R.traceHP i)
 
-instance CircleRegion.traceCompactSpace_GARC : CompactSpace (R.traceSet_GARC i) :=
-  isCompact_iff_compactSpace.mp (R.isCompact_traceSet_GARC i)
+instance CircleRegion.traceCompactSpace : CompactSpace (R.traceSet i) :=
+  isCompact_iff_compactSpace.mp (R.isCompact_traceSet i)
 
-theorem CircleRegion.trace_isBoundaryPoint_iff_GARC {R : CircleRegion W} {i : Fin R.definingCount}
-    {x : R.traceSet_GARC i} :
-    (𝓡∂ 1).IsBoundaryPoint x ↔ R.traceBd_GARC i x.1 :=
-  slice_isBoundaryPoint_iff (R.traceHP_GARC i)
+theorem CircleRegion.trace_isBoundaryPoint_iff {R : CircleRegion W} {i : Fin R.definingCount}
+    {x : R.traceSet i} :
+    (𝓡∂ 1).IsBoundaryPoint x ↔ R.traceBd i x.1 :=
+  slice_isBoundaryPoint_iff (R.traceHP i)
 
-theorem CircleRegion.trace_val_isSmoothEmbedding_GARC :
-    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet_GARC i → R.Base) := by
+theorem CircleRegion.trace_val_isSmoothEmbedding :
+    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet i → R.Base) := by
   have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
     simp
   let L : (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     ContinuousLinearEquiv.ofFinrankEq hrank
-  have himm := slice_isImmersionOfComplement_val_GARC (fun c => c ∈ R.traceSet_GARC i)
-    (R.traceBd_GARC i) (R.traceHP_GARC i) L (fun x hx =>
-      (R.exists_traceChart_GARC i x hx).imp fun _ hp =>
+  have himm := slice_isImmersionOfComplement_val (fun c => c ∈ R.traceSet i)
+    (R.traceBd i) (R.traceHP i) L (fun x hx =>
+      (R.exists_traceChart i x hx).imp fun _ hp =>
         ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.2⟩)
-  let _ : ChartedSpace (EuclideanHalfSpace (0 + 1)) (R.traceSet_GARC i) :=
-    R.traceChartedSpace_GARC i
+  let _ : ChartedSpace (EuclideanHalfSpace (0 + 1)) (R.traceSet i) :=
+    R.traceChartedSpace i
   exact ⟨himm.isImmersion, IsEmbedding.subtypeVal⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

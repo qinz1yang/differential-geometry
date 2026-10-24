@@ -9,7 +9,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem nodal_shape_align_FIX2 {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ} {w : ℂ → ℝ} {p : ℂ}
+theorem nodal_shape_align {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ} {w : ℂ → ℝ} {p : ℂ}
     (h : DifferentialGeometry.Analysis.IsNodalHalfArcsAt_R3AW O a w p) :
     ∃ (V : Set ℂ) (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ),
       IsOpen V ∧ p ∈ V ∧ 0 < ρ ∧ 1 ≤ k ∧
@@ -60,7 +60,7 @@ theorem nodal_shape_align_FIX2 {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → �
       calc |((m : ℕ) : ℝ) - ((m' : ℕ) : ℝ)| * (Real.pi / k) < 2 * k * (Real.pi / k) :=
             mul_lt_mul_of_pos_right hd (div_pos Real.pi_pos hkpos)
         _ = 2 * Real.pi := by field_simp
-    have hx := exp_I_inj_FIX2 he'' hxy
+    have hx := exp_I_inj he'' hxy
     have hx2 : ((m : ℕ) : ℝ) * (Real.pi / k) = ((m' : ℕ) : ℝ) * (Real.pi / k) := by
       have : θ₀ + ((m : ℕ) : ℝ) * (Real.pi / k) = θ₀ + ((m' : ℕ) : ℝ) * (Real.pi / k) := by
         rw [← mul_div_assoc, ← mul_div_assoc]

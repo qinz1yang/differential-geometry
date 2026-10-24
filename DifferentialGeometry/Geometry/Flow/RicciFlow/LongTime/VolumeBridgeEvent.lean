@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,12 +20,12 @@ private local instance sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) 
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem solution_scalar_eq_S10 {D : RealTimeInterval}
+theorem solution_scalar_eq {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (t : ℝ) (x : P.Carrier) :
     S.scalar t x = metricScalarAt (S.base.metric t) x := by
   rfl
 
-theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
+theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a s, ∀ x, -(3 / (2 * (t + c))) ≤
       metricScalarAt (E.incoming.flow.base.metric t) x)
@@ -36,17 +37,17 @@ theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
         (a + c) ^ (3 / 2 : ℝ) := by
   obtain ⟨K, hK, hKle⟩ := hB
   let S := E.incoming.flow
-  have hanti := flowVolume_normalized_antitone_S10 S E.incoming.equation (c := c)
+  have hanti := flowVolume_normalized_antitone S E.incoming.equation (c := c)
     (by exact convex_Ico a s) (by
       show interior (Ico a s) ⊆ Ioo a s
       rw [interior_Ico])
     (fun t ht => add_pos_of_nonneg_of_pos (ha.trans ht.1) hc)
-    (fun t ht x => by rw [solution_scalar_eq_S10]; exact hR t ht x)
+    (fun t ht x => by rw [solution_scalar_eq]; exact hR t ht x)
   have has : a < s := E.incoming.lt
   have hapos : 0 < a + c := add_pos_of_nonneg_of_pos ha hc
   have hspos : 0 < s + c := add_pos_of_nonneg_of_pos (ha.trans has.le) hc
-  set B : ℝ := flowVolume_S10 S a * (a + c) ^ (-(3 / 2 : ℝ)) * (s + c) ^ (3 / 2 : ℝ) with hBdef
-  have hVa : 0 ≤ flowVolume_S10 S a := ENNReal.toReal_nonneg
+  set B : ℝ := flowVolume S a * (a + c) ^ (-(3 / 2 : ℝ)) * (s + c) ^ (3 / 2 : ℝ) with hBdef
+  have hVa : 0 ≤ flowVolume S a := ENNReal.toReal_nonneg
   have hB0 : 0 ≤ B :=
     mul_nonneg (mul_nonneg hVa (Real.rpow_pos_of_pos hapos _).le)
       (Real.rpow_pos_of_pos hspos _).le
@@ -56,13 +57,13 @@ theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
     have hcar : t ∈ Ico a s := ⟨ht.1.le, ht.2⟩
     have h1 := hanti (show a ∈ Ico a s from ⟨le_rfl, has⟩) hcar ht.1.le
     have htpos : 0 < t + c := add_pos_of_nonneg_of_pos (ha.trans ht.1.le) hc
-    have h2 : flowVolume_S10 S t ≤ B := by
-      have h3 : flowVolume_S10 S t = flowVolume_S10 S t * (t + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
+    have h2 : flowVolume S t ≤ B := by
+      have h3 : flowVolume S t = flowVolume S t * (t + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
         rw [mul_assoc, ← Real.rpow_add htpos]; simp
       rw [h3]
       have h4 : (t + c) ^ (3 / 2 : ℝ) ≤ (s + c) ^ (3 / 2 : ℝ) :=
         Real.rpow_le_rpow htpos.le (_root_.add_le_add ht.2.le (le_refl c)) (by norm_num)
-      calc _ ≤ flowVolume_S10 S a * (a + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
+      calc _ ≤ flowVolume S a * (a + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
             exact mul_le_mul_of_nonneg_right h1 (Real.rpow_pos_of_pos htpos _).le
         _ ≤ B :=
           mul_le_mul_of_nonneg_left h4
@@ -88,24 +89,24 @@ theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
   rw [hrw]
   exact hout'
 
-theorem closed_slab_step_S10 {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
+theorem closed_slab_step {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a b, ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt (G.flow.base.metric t) x) :
     (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric b) univ).toReal / (b + c) ^ (3 / 2 : ℝ) ≤
       (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ).toReal /
         (a + c) ^ (3 / 2 : ℝ) := by
-  have hanti := flowVolume_normalized_antitone_S10 G.flow G.equation (c := c)
+  have hanti := flowVolume_normalized_antitone G.flow G.equation (c := c)
     (by exact convex_Icc a b) (by
       show interior (Icc a b) ⊆ Ioo a b
       rw [interior_Icc])
     (fun t ht => by have := ht.1; linarith)
-    (fun t ht x => by rw [solution_scalar_eq_S10]; exact hR t ht x)
+    (fun t ht x => by rw [solution_scalar_eq]; exact hR t ht x)
   have h := hanti (show a ∈ Icc a b from ⟨le_rfl, G.lt.le⟩) (show b ∈ Icc a b from ⟨G.lt.le, le_rfl⟩) G.lt.le
   have hbp : 0 < b + c := by linarith [G.lt]
   have hap : 0 < a + c := by linarith
-  simp only [flowVolume_S10, Real.rpow_neg hbp.le, Real.rpow_neg hap.le] at h
+  simp only [flowVolume, Real.rpow_neg hbp.le, Real.rpow_neg hap.le] at h
   simpa [div_eq_mul_inv] using h
 
-theorem history_volume_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
+theorem history_volume_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
       -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
@@ -125,7 +126,7 @@ theorem history_volume_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c
   have hu : Antitone u := by
     rw [Fin.antitone_iff_succ_le]
     intro i
-    have h := event_step_S10 (H.event i) hc (by
+    have h := event_step (H.event i) hc (by
         have := H.time_nonneg i.castSucc; exact this) (hRev i) (hB i)
     have e1 := H.event_output i
     have e2 := H.event_initial i
@@ -133,7 +134,7 @@ theorem history_volume_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c
     rw [e1] at h
     rw [e2] at h
     exact h
-  have hfin := closed_slab_step_S10 (H.finalSlab hlt) hc (H.time_nonneg _) hRfin
+  have hfin := closed_slab_step (H.finalSlab hlt) hc (H.time_nonneg _) hRfin
   rw [H.final_initial hlt] at hfin
   have h0 : u (Fin.last H.eventCount) ≤ u 0 := hu (Fin.zero_le _)
   have hz : u 0 = (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) univ).toReal /

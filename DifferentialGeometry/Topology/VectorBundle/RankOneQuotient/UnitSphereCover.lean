@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.OrthonormalFrame
+import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
 import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
 
 set_option autoImplicit false

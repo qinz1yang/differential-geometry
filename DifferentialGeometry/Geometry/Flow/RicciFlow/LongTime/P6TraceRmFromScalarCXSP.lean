@@ -15,7 +15,7 @@ universe u
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {x : (H.stageAt t).Carrier}
 
-theorem isRmBoundedBy_of_active_time_CXSP
+theorem isRmBoundedBy_of_active_time
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x) {K : ℝ}
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
@@ -73,7 +73,7 @@ theorem isRmBoundedBy_of_scalar_and_HI_CXSP
           c * Q) :
     B.isRmBoundedBy (hat := hat)
       (2 * Real.sqrt 3 * (c / 2 + max c (2 * Real.exp 4)) * Q) := by
-  apply B.isRmBoundedBy_of_active_time_CXSP
+  apply B.isRmBoundedBy_of_active_time
   intro v hav hvt
   have hQv : 1 ≤ Q * (v : ℝ) :=
     hQa.trans (mul_le_mul_of_nonneg_left (show (a : ℝ) ≤ v from hav) hQ.le)
@@ -81,7 +81,7 @@ theorem isRmBoundedBy_of_scalar_and_HI_CXSP
     by_contra hn
     have hnprod := mul_nonpos_of_nonneg_of_nonpos hQ.le (le_of_not_gt hn)
     linarith
-  have hb := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar_C11G
+  have hb := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar
     (H.stageMetric (H.activeStage v) v)
     (B.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
     ha₀ hv hQ hQv hc (hHI v _) (hscalar v hav hvt)

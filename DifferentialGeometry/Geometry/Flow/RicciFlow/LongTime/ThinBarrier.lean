@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,17 +17,17 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
     (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
     (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
     (hpos : ∀ t, start ≤ t → 0 < α t) (hdecay : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x))
-    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x))
+    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
         ckErr_O21 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
@@ -38,9 +39,9 @@ theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
             (postMetric F.observation t)) (map t ht (Tr.cuspMap q p)) r <
             ENNReal.ofReal (w * r ^ 3) := by
-  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
-      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
-      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
+      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
+      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t),
         let h := H.metric; let error := fun p : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
@@ -52,10 +53,10 @@ theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)) :=
     ⟨hsmooth, hemb, hball, fun t ht => by intro h error k hk p hp; exact hck t ht k hk p hp,
       hpos, hdecay⟩
-  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv_O27 hstart hD (hUp_O27 hstart hD)
-    (hLow_O27 hstart hD (hC0_O27 hstart hD))
-  choose A hA0 hA using fun q : Fin Tr.count => cusp_window_volume_le_S26 Tr q
-  choose D hD0 hDd using fun q : Fin Tr.count => exists_edist_cusp_le_S26 Tr H.basepoint q
+  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv hstart hD (hUp hstart hD)
+    (hLow hstart hD (hC0 hstart hD))
+  choose A hA0 hA using fun q : Fin Tr.count => cusp_window_volume_le Tr q
+  choose D hD0 hDd using fun q : Fin Tr.count => exists_edist_cusp_le Tr H.basepoint q
   set As : ℝ := 1 + ∑ q, A q with hAs
   set Ds : ℝ := ∑ q, D q with hDs
   have hAs0 : 0 ≤ ∑ q, A q := Finset.sum_nonneg fun q _ => hA0 q
@@ -89,7 +90,7 @@ theorem hpi04_thin_barrier_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine (hDd q p).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_)
     linarith
   obtain ⟨hlow, hup, hvol⟩ := hT t ht ((le_max_left _ _).trans hTt) _ hy
-  obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds_S35 _ _ hc₀ hlow hup hr hcr
+  obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
   have hv := hvol r hr hr8
   have hs4 : (4 : ℝ) < p.2.val 0 := by linarith
   have hmodel : ballVolume H.metric (Tr.cuspMap q p) 4 ≤

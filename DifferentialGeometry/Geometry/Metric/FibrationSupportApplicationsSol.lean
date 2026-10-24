@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry
 variable {X : Type*} [PseudoMetricSpace X]
 
 theorem unique_zero_support_and_core {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
@@ -52,7 +52,7 @@ theorem radial_support_open_annulus {ρ η : X → ℝ} {Λ : NNReal}
   have hh := h.2 x hx
   exact ⟨by linarith [hh.1], by linarith [hh.2]⟩
 
-theorem weak_edge_actual_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
+theorem weak_edge_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     (hP : LipschitzWith K P) (hρ : LipschitzWith Λ ρ) (hK : (K : ℝ) ≤ 2)
     (hPnonneg : ∀ x, 0 ≤ P x) (hpos : ∀ x, 0 < ρ x)
     {p q : X} {L Δ : ℝ} (hL : 0 < L) (hΔ : 120 * L ≤ Δ)
@@ -72,4 +72,4 @@ theorem weak_edge_actual_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     exact ⟨hv, edgeProfiles_low_height ((div_lt_iff₀ (by linarith : 0 < Δ)).mpr (by linarith))⟩
   · exact Or.inr h
 
-end DifferentialGeometry.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry

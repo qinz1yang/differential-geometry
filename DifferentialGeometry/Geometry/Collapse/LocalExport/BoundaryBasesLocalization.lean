@@ -24,24 +24,24 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Generic
 
 variable {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-def ratioPiece_BBP (κ : H →L[ℝ] F) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
+def ratioPiece (κ : H →L[ℝ] F) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
   {y | 9 / 10 * R < v y ∧ R * ‖κ y‖ < 39 / 10 * ℓ * v y}
 
-theorem isOpen_ratioPiece_BBP (κ : H →L[ℝ] F) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) :
-    IsOpen (ratioPiece_BBP κ v R ℓ) :=
+theorem isOpen_ratioPiece (κ : H →L[ℝ] F) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) :
+    IsOpen (ratioPiece κ v R ℓ) :=
   (isOpen_lt continuous_const v.continuous).inter
     (isOpen_lt (continuous_const.mul (continuous_norm.comp κ.continuous))
       (continuous_const.mul v.continuous))
 
-theorem ratio_arith_BBP {ρ ζ ℓ a δ vy uy : ℝ} (hρ : 0 < ρ) (hℓ : 1 ≤ ℓ)
+theorem ratio_arith {ρ ζ ℓ a δ vy uy : ℝ} (hρ : 0 < ρ) (hℓ : 1 ≤ ℓ)
     (hδ : δ ≤ ρ / 400) (hv : |vy - ρ * ζ| ≤ δ) (hu : |uy - ρ * ζ * a| ≤ δ)
     (h9 : 9 / 10 * ρ < vy) (hr : uy < 39 / 10 * ℓ * vy) :
     897 / 1000 < ζ ∧ a < 401 / 100 * ℓ := by
@@ -60,10 +60,10 @@ theorem ratio_arith_BBP {ρ ζ ℓ a δ vy uy : ℝ} (hρ : 0 < ρ) (hℓ : 1 �
   have h5 : 0 ≤ ρ * ℓ := by positivity
   nlinarith
 
-theorem loc_of_piece_BBP {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ a : ℝ} (hR : 0 < R)
+theorem loc_of_piece {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ a : ℝ} (hR : 0 < R)
     (hℓ : 1 ≤ ℓ) (hκ : ‖κ‖ ≤ R⁻¹) (hv1 : ‖v‖ ≤ 1) {y z : H}
     (hyz : ‖y - z‖ ≤ R / 400) (hzv : v z = R * ζ) (hzk : ‖κ z‖ = ζ * a)
-    (hy : y ∈ ratioPiece_BBP κ v R ℓ) : 897 / 1000 < ζ ∧ a < 401 / 100 * ℓ := by
+    (hy : y ∈ ratioPiece κ v R ℓ) : 897 / 1000 < ζ ∧ a < 401 / 100 * ℓ := by
   have hv : |v y - R * ζ| ≤ R / 400 := by
     rw [← hzv, ← map_sub]
     exact (v.le_opNorm _).trans (by nlinarith [norm_nonneg (y - z)])
@@ -79,12 +79,12 @@ theorem loc_of_piece_BBP {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ a 
     calc R * |‖κ y‖ - ‖κ z‖| ≤ R * (R⁻¹ * (R / 400)) :=
           mul_le_mul_of_nonneg_left (h1.trans h2) hR.le
       _ = R / 400 := by field_simp
-  exact ratio_arith_BBP hR hℓ le_rfl hv hu hy.1 hy.2
+  exact ratio_arith hR hℓ le_rfl hv hu hy.1 hy.2
 
-theorem piece_of_orig_BBP {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ a : ℝ} (hR : 0 < R)
+theorem piece_of_orig {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ a : ℝ} (hR : 0 < R)
     (hℓ : 1 ≤ ℓ) (hκ : ‖κ‖ ≤ R⁻¹) (hv1 : ‖v‖ ≤ 1) {y z : H} (hyz : ‖y - z‖ ≤ R / 400)
     (hzv : v z = R * 1) (hzk : ‖κ z‖ = 1 * a) (ha : a ≤ 7 / 2 * ℓ) :
-    y ∈ ratioPiece_BBP κ v R ℓ := by
+    y ∈ ratioPiece κ v R ℓ := by
   have hv : |v y - R * 1| ≤ R / 400 := by
     rw [← hzv, ← map_sub]
     exact (v.le_opNorm _).trans

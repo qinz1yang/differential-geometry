@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -141,12 +141,12 @@ theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' 
     rw [div_le_div_iff₀ (by linarith) (by norm_num)]
     linarith
   have hDm : StandardCap.transitionEnd + 10 < (p n).modelRadius := hnD.trans_le (hrad n)
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
     (Qb := max (max (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x / R n) Cg) 1)
     (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef (by linarith)
     (by linarith)
-  exact ObservedHistory.stay_cstar_of_firstExit_P6SP hC2 hCg (K n).toHistory (haT n) (hsmall n)
+  exact Topology.ObservedHistory.stay_cstar_of_firstExit hC2 hCg (K n).toHistory (haT n) (hsmall n)
     (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (L n) (hR n) (hgood n) hav hvs
     hσlast haL hRa' rfl rfl hg tr hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀'
     (fun e he => recordsK n e ((le_max_left _ _).trans he))
@@ -155,7 +155,7 @@ theorem ObservedHistory.hdistWStar_of_firstExit_A2B {eps C1' C2' : ℝ} {Ctime' 
     (fun e _ _ h3 h4 _ _ b => absurd (h4.trans (hst ▸ h3)) (not_le.mpr e.castSucc_lt_succ))
     hx (hdσ n) hnum v le_rfl hvs
 
-theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
+theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -220,31 +220,31 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
       |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x) (Iic v) v| ≤
         (Ctime' : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv.1.le
   have hvH : v ≤ (K n).horizon :=
     (hv.2.trans (htj n)).le.trans ((K n).toHistory.time_le_horizon_at (j n).succ)
   let v' : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, hv0, hvH⟩
   have hvact : (K n).toHistory.activeStage v' = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) v' hv.1.le (hv.2.trans (htj n))
+    (K n).activeStage_eq_of_mem_slab (j n) v' hv.1.le (hv.2.trans (htj n))
   have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) by rw [hσ n]; exact hv.2.le
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_of_incoming_P6JG3H (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball_of_incoming (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H (K n).toHistory
+  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -257,10 +257,10 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_of_incoming_P6JG3H (j n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar_of_incoming (j n) hvact.symm v x _ hptx
   have hg' : ((σ n : ℝ) - v') * max (Cg * R n) (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x') ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by
-    rw [(K n).scalar_of_incoming_P6JG3H (j n) hσact.symm (σ n) x x' hxx, hσ n]
+    rw [(K n).scalar_of_incoming (j n) hσact.symm (σ n) x x' hxx, hσ n]
     exact hg
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
     (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) hg' tr) (by rw [hsc']; exact hq.le)
@@ -269,9 +269,9 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg_A2B
   have htv : (K n).toHistory.time ((K n).toHistory.activeStage v') < (v' : ℝ) := by
     rw [hvact]
     exact hv.1
-  exact (K n).deriv_of_stage_P6JG3H (j n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
+  exact (K n).deriv_of_stage (j n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg_A2B
+theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -341,31 +341,31 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg_A2B
             Real.sqrt
               ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg w
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv.1.le
   have hvH : v ≤ (K n).horizon :=
     (hv.2.trans (htj n)).le.trans ((K n).toHistory.time_le_horizon_at (j n).succ)
   let v' : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, hv0, hvH⟩
   have hvact : (K n).toHistory.activeStage v' = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) v' hv.1.le (hv.2.trans (htj n))
+    (K n).activeStage_eq_of_mem_slab (j n) v' hv.1.le (hv.2.trans (htj n))
   have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) by rw [hσ n]; exact hv.2.le
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_of_incoming_P6JG3H (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball_of_incoming (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H (K n).toHistory
+  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -378,22 +378,22 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg_A2B
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_of_incoming_P6JG3H (j n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar_of_incoming (j n) hvact.symm v x _ hptx
   have hg' : ((σ n : ℝ) - v') * max (Cg * R n) (metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) x') ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by
-    rw [(K n).scalar_of_incoming_P6JG3H (j n) hσact.symm (σ n) x x' hxx, hσ n]
+    rw [(K n).scalar_of_incoming (j n) hσact.symm (σ n) x x' hxx, hσ n]
     exact hg
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
     (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) hg' tr) (by rw [hsc']; exact hq.le)
-  have hW := (K n).witness_of_stage_P6JG3H (j n) hvact.symm v x _ hptx hgoodv.1
+  have hW := (K n).witness_of_stage (j n) hvact.symm v x _ hptx hgoodv.1
   obtain ⟨W, -⟩ := hW
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem ObservedHistory.hkappaSG_of_fresh_A2B {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.hkappaSG_of_fresh {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (H n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (H n))
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (H n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((H n).stageAt (Tn n)).Carrier)
@@ -475,7 +475,7 @@ theorem ObservedHistory.hkappaSG_of_fresh_A2B {H : ℕ → ObservedHistory.{u}} 
   exact hWK n (Tn n) (pT n) r (hTκ n) (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (aSeed n)
     (haT n) (hclock n) (seedTrace n) v hav hvTn hTv _ hmem r'' hr''.le (by linarith) hball
 
-theorem RetainedCoreHistory.tested_kappaG_window_sameStage_A2B (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
     (y : (K.toHistory.stageAt σ).Carrier) (yG : (K.stage j.castSucc).Carrier) (hyG : HEq y yG)
@@ -513,8 +513,8 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage_A2B (K : RetainedCore
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z
   have hxz : HEq x z := cast_heq _ _
   have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y Rad :=
-    K.mem_ball_incoming_P6SB j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
-  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H K.toHistory (hτact.trans hσact.symm)
+    K.mem_ball_incoming j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
+  obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq K.toHistory (hτact.trans hσact.symm)
     (K.toHistory.activeStage_mono hvt) x
   have hθ' : (σ : ℝ) - θ ≤ τ := by rw [hσ]; exact haτ
   have hpt : tr.point (K.toHistory.activeStage τ) le_rfl (K.toHistory.activeStage_mono hvt) = zz :=
@@ -525,13 +525,13 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage_A2B (K : RetainedCore
     exact hball
   have hg' : ((σ : ℝ) - τ) * max qg (metricScalarAt (K.toHistory.stageMetric
       (K.toHistory.activeStage σ) σ) x) ≤ cg := by
-    rw [K.scalar_of_incoming_P6JG3H j hσact.symm σ z x hxz, hσ]
+    rw [K.scalar_of_incoming j hσact.symm σ z x hxz, hσ]
     exact hg
   have h := hK x hx τ hvt hθ' (hτact.trans hσact.symm) hg' tr b hb hbρ hball'
   rw [hpt, ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -585,7 +585,7 @@ theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHisto
   intro Rad B
   filter_upwards [hkappa (max Rad 1) (max B 1) (by positivity) (by positivity)] with n hn
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hsingle := (K n).tested_kappaG_window_sameStage_A2B (j n) (hjt n) (htj n) (σ n) (hσ n)
+  have hsingle := (K n).tested_kappaG_window_sameStage (j n) (hjt n) (htj n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n)
     (qg := Cg * R n) (cg := 1 / (2 * max (Ctime' : ℝ) 1)) hκ.le hn
   have hU : ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
@@ -600,7 +600,7 @@ theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHisto
     rw [← hRn n] at hBT
     have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
     linarith
-  have hbridge := (K n).tested_noncollapse_eventPrefix_P6M (j n) (a := T) (t := t n)
+  have hbridge := (K n).tested_noncollapse_eventPrefix (j n) (a := T) (t := t n)
     (ρ := ρnc n)
     {z | z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
         (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)))
@@ -618,7 +618,7 @@ theorem ObservedHistory.hnc_window_sameStageG_A2B {K : ℕ → RetainedCoreHisto
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -627,7 +627,7 @@ theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistor
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n) (hRlim : Tendsto R atTop atTop)
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ} (hκ : 0 < κ) (hr : 0 < r)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (K n).toHistory)
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (K n).toHistory)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
@@ -700,8 +700,8 @@ theorem ObservedHistory.hnc_window_of_freshG_A2B {K : ℕ → RetainedCoreHistor
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStageG_A2B hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
-      (hkappaSG_of_fresh_A2B hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+  · exact hnc_window_sameStageG hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
+      (hkappaSG_of_fresh hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

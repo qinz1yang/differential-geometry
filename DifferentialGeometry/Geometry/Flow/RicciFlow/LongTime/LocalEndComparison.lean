@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedWindowJetsCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 variable {Nc : Type v} [TopologicalSpace Nc] [ChartedSpace ThreeSpace Nc]
   [IsManifold ThreeModel ∞ Nc] [T2Space Nc]
 
-theorem exists_local_flow_endComparison_of_unit_windows_C11SP
+theorem exists_local_flow_endComparison_of_unit_windows
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : AdmissiblePinchingFunction Phi)
     (Lambda : ℕ → ℝ) (hLambdaPos : ∀ n, 0 < Lambda n)
@@ -224,7 +227,7 @@ theorem exists_local_flow_endComparison_of_unit_windows_C11SP
   exact ⟨V, hp, hpath, hcompact, N, fun n => (hN' n).1, G, hGzero, hGsol, hGnonnegative,
     _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem guard_stageLocalFlow_endComparison_C11SP
+theorem guard_stageLocalFlow_endComparison
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -293,7 +296,7 @@ theorem guard_stageLocalFlow_endComparison_C11SP
                 |(riemannianEDistOf (Hn (n + N₀)) (C n a) (C n b)).toReal -
                   (riemannianEDistOf (G 0) a b).toReal| < eta := by
   obtain ⟨a₀, Phi, ha₀, hPhi, hwindow⟩ :=
-    exists_prepared_traced_window_pinching_and_jets_CXSP P g
+    exists_prepared_traced_window_pinching_and_jets P g
   obtain ⟨J, hJ, hwindowN⟩ := hwindow θ K hθ hK
   have hLambdaPos (n : ℕ) : 0 < (a₀ + (t n : ℝ) - θ / R n) * R n :=
     (hwindowN chain F hTower (idx n) (t n) (y n) (R n) (hR n) (htrace n)).2.1
@@ -334,7 +337,7 @@ theorem guard_stageLocalFlow_endComparison_C11SP
     obtain ⟨_hMin, _hLambda, U, _hU, hUnorm, B, hB, hzero, hcontrol,
       _pU, _hpU, _hinner, hambient⟩ := hw
     exact ⟨U, hUnorm, B, hB, hzero, fun s hs x => (hcontrol s hs x).2, hambient⟩
-  exact exists_local_flow_endComparison_of_unit_windows_C11SP _ θ hθ Phi hPhi
+  exact exists_local_flow_endComparison_of_unit_windows _ θ hθ Phi hPhi
     (fun n => (a₀ + (t n : ℝ) - θ / R n) * R n) hLambdaPos hLambdaTop J hJ hdata
     f hf Pl maps M hcanonical Hn x B hR₀ hBsource hBbase hcapture hBconv
 

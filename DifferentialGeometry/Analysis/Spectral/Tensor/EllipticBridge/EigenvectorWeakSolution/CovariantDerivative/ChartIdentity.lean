@@ -8,6 +8,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.ChartTestDecoupling
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBoundPerSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.PartialL2Transfer
+import DifferentialGeometry.Geometry.Connection.ChartComponentFormula
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -145,8 +146,8 @@ theorem tensorChartComponentRaw_covGrad
     g r s S α b Idx Jdx hb_chart]
   rw [tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
     g r s S α (Jdx 0) hb_good]
-  exact covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
-    g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
+  exact DifferentialGeometry.Geometry.Connection.chartComponent_covariantDerivative_eq_partial_add_christoffel
+    (I := I) (M := M) g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
 
 end TensorSpectral
 end Parabolic

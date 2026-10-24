@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscapePos
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem hNoEscPos_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hNoEscPos (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -101,11 +102,11 @@ theorem hNoEscPos_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurg
       1 / 4 ≤ ρ →
       False := by
   intro A hA s y z ρ htime hneck hRy hcap hρ0 hρA hzA hratio hbdd hesc hρ
-  obtain ⟨κ, hκ, hsup⟩ := exists_recentred_witness_O31 Hp hStrong
+  obtain ⟨κ, hκ, hsup⟩ := exists_recentred_witness Hp hStrong
   exact hKL A hA s y z ρ htime hneck hRy hcap hρ0 hρA hzA hratio hbdd hesc hρ
     ⟨κ, hκ, hsup s y z ρ htime hneck hRy hratio hesc⟩
 
-theorem hcore_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_metricScalarAt_bound_of_recentred_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -169,7 +170,7 @@ theorem hcore_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
         Λ ≤ metricScalarAt s.metric y → ¬ capPt A s y →
         ∀ z ∈ riemannianBallOf s.metric y (A / Real.sqrt (metricScalarAt s.metric y)),
           metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y :=
-  hcore_of_noEscape_O29 Hp capPt
-    (hNoEsc_of_pos_O29 Hp capPt hStrong (hNoEscPos_O31 Hp capPt hStrong hKL))
+  hcore_of_noEscape Hp capPt
+    (hNoEsc_of_pos Hp capPt hStrong (hNoEscPos Hp capPt hStrong hKL))
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import DifferentialGeometry.Topology.Connected.FiniteCover
 
 set_option autoImplicit false
 noncomputable section
@@ -82,9 +83,44 @@ theorem neckCentralDomain_subset_horn_of_scalar_high
     have hlower : (1 - 4323 * δ) * N.scale ≤ metricScalarAt D.terminal.metric (N.chart q) :=
       (le_div_iff₀ N.scale_pos).mp (by linarith)
     exact (not_lt_of_ge (hlower.trans (hC _ hy))) hhigh
-  obtain ⟨e', he'⟩ := P.exists_hornHalfRange_superset_of_isPreconnected hc hS hne hcomp hcore
-  have heq : e' = e := P.hornHalfRange_unique (he' hcenterS) hcenter
-  exact heq ▸ he'
+  let X := S
+  let F : P.hornIndex c → Set X := fun e' =>
+    {x : X | x.1 ∈ Set.range fun p : HalfNeckCylinder => P.horn c e' p.1}
+  let C : Set X := (⋃ e', F e')ᶜ
+  let _ : PreconnectedSpace X := Subtype.preconnectedSpace hS
+  let _ : Nonempty X := ⟨⟨Classical.choose hne, Classical.choose_spec hne⟩⟩
+  have hFclosed : ∀ e', IsClosed (F e') := by
+    intro e'
+    change IsClosed (Subtype.val ⁻¹' Set.range fun p : HalfNeckCylinder => P.horn c e' p.1)
+    exact (P.horn_proper c e').isClosed_range.preimage continuous_subtype_val
+  have hFdisj : Pairwise fun e' e'' => Disjoint (F e') (F e'') := by
+    intro e' e'' he'
+    rw [Set.disjoint_left]
+    rintro x hx hx'
+    exact (P.horn_range_disjoint c e' e'' he').le_bot ⟨hx, hx'⟩
+  have hcover : (⋃ e', F e') = Cᶜ := by ext x; simp [C]
+  have hSC : (univ : Set X) ⊆ Cᶜ := by
+    intro x _
+    rw [← hcover]
+    have hmk : ConnectedComponents.mk x.1 = c := hcomp x.1 x.2
+    have hy : x.1 ∈ ({y : ↥D.slab.terminalRegularOpen | ConnectedComponents.mk y = c} : Set _) :=
+      hmk
+    rw [P.horn_covers_component c hc] at hy
+    rcases hy with hcore' | hhorn
+    · exact absurd hcore' (hcore x.1 x.2)
+    · obtain ⟨e₀, he₀⟩ := mem_iUnion.mp hhorn
+      exact mem_iUnion.mpr ⟨e₀, he₀⟩
+  let _ : Finite (P.hornIndex c) := P.hornIndex_finite c
+  let _ : Nonempty (P.hornIndex c) := ⟨e⟩
+  obtain ⟨e', he'⟩ :=
+    DifferentialGeometry.Topology.IsPreconnected.subset_of_finite_disjoint_closed_cover
+      hFclosed hFdisj hcover isPreconnected_univ ⟨⟨Classical.choose hne, Classical.choose_spec hne⟩,
+        mem_univ _⟩ hSC
+  have hee : S ⊆ hornHalfRange P c e' := by
+    intro y hy
+    exact he' (mem_univ ⟨y, hy⟩)
+  have heq : e' = e := P.hornHalfRange_unique (hee hcenterS) hcenter
+  exact heq ▸ hee
 
 end TerminalCorePresentation
 

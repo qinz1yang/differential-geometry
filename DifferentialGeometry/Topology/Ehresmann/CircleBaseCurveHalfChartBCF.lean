@@ -16,7 +16,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Λ : Type*} [Finite Λ]
 
-theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
+theorem exists_halfChart_at (hdim : Module.finrank ℝ EM = 3) {f : M → H}
     {X Rc Bd M₂ : Set M} {B₀ : Set H} {F : Λ → Set M} {V : Set M} (hRcM : Rc ⊆ M₂)
     (hRsat : ∀ q ∈ X, f q ∈ f '' Rc → q ∈ Rc) (hRcX : Rc ⊆ X) (hB : ∀ q ∈ X, f q ∈ B₀)
     (hdisj : ∀ ℓ ℓ', ℓ ≠ ℓ' → Disjoint (F ℓ ∩ M₂) (F ℓ' ∩ M₂)) (hFBd : ∀ ℓ, F ℓ ∩ M₂ ⊆ Bd)
@@ -37,9 +37,9 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
       fun s : L => mvfderiv I (fun q => ψ s.1 (f q)) p w)
     (hC₁ : f '' Rc ∩ O = {y' | y' ∈ O ∩ B₀ ∧ ∀ s ∈ L, ψ s y' ≤ 0})
     (hcl : ∀ s, X ∩ f ⁻¹' {y} ⊆ Sum.elim F (fun _ => V) s → s ∈ L) :
-    ∃ (B : Set H) (d : HalfChart_BCF B (f '' (Bd ∩ Rc))), y ∈ d.O ∧ (d.L y + d.κ = 0 ↔ Rb y) := by
+    ∃ (B : Set H) (d : HalfChart B (f '' (Bd ∩ Rc))), y ∈ d.O ∧ (d.L y + d.κ = 0 ↔ Rb y) := by
   classical
-  obtain ⟨ℓ₀, O', hO'o, hyO', hO'O, hℓ₀L, hLh, hZ0, hvR⟩ := circleBase_labels_BCF hRcM hRsat hRcX
+  obtain ⟨ℓ₀, O', hO'o, hyO', hO'O, hℓ₀L, hLh, hZ0, hvR⟩ := circleBase_labels hRcM hRsat hRcX
     hB hdisj hFBd hKcl hsat1 hRb1 hRb2 hyΓ hO hyO L ψ (fun s hs => ⟨(hψ s hs).2.1, (hψ s hs).2.2⟩)
     hcl
   have hΓB : f '' (Bd ∩ Rc) ⊆ B₀ := by
@@ -65,13 +65,12 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
     rw [hC₁] at this
     exact this.2 s hs
   by_cases hv : (Sum.inr () : Λ ⊕ Unit) ∈ L
-  ·
-    have hne : (⟨Sum.inl ℓ₀, hℓ₀L⟩ : L) ≠ ⟨Sum.inr (), hv⟩ := fun h => by
+  · have hne : (⟨Sum.inl ℓ₀, hℓ₀L⟩ : L) ≠ ⟨Sum.inr (), hv⟩ := fun h => by
       have := congrArg Subtype.val h
       exact Sum.inl_ne_inr this
     have hι : ∀ i : L, i = ⟨Sum.inl ℓ₀, hℓ₀L⟩ ∨ i = ⟨Sum.inr (), hv⟩ := fun i =>
       (hLh i.1 i.2).imp Subtype.ext Subtype.ext
-    obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_circleCorner_BCF (I := I) (f := f) (B₀ := B₀)
+    obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_circleCorner (I := I) (f := f) (B₀ := B₀)
       (Γ := f '' (Bd ∩ Rc)) (σ := σ) (φ := φ) (Oσ := Oσ) hσ0 hσ hσe hσd hOσ hrange hφ hdim hf hΓB
       hO'o hyO' (fun i : L => ψ i.1) hψc hψ0 ⟨Sum.inl ℓ₀, hℓ₀L⟩ ⟨Sum.inr (), hv⟩ hne hι
       (1 : Circle) hsurj' (fun y' hy' => by
@@ -85,12 +84,11 @@ theorem exists_halfChart_at_BCF (hdim : Module.finrank ℝ EM = 3) {f : M → H}
           · exact h0.le
           · exact hle)
     exact ⟨B, d, hd1, ⟨fun _ => hvR.mp hv, fun _ => hd2⟩⟩
-  ·
-    have hι : ∀ i : L, i = ⟨Sum.inl ℓ₀, hℓ₀L⟩ := fun i => by
+  · have hι : ∀ i : L, i = ⟨Sum.inl ℓ₀, hℓ₀L⟩ := fun i => by
       rcases hLh i.1 i.2 with h | h
       · exact Subtype.ext h
       · exact absurd (h ▸ i.2) hv
-    obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_circleInterior_BCF (I := I) (f := f)
+    obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_circleInterior (I := I) (f := f)
       (B₀ := B₀) (Γ := f '' (Bd ∩ Rc)) (σ := σ) (φ := φ) (Oσ := Oσ) hσ0 hσ hσe hσd hOσ hrange hφ
       hdim hf hΓB hO'o hyO' (fun i : L => ψ i.1) hψc hψ0 ⟨Sum.inl ℓ₀, hℓ₀L⟩ (1 : Circle) hsurj'
       (fun y' hy' => by

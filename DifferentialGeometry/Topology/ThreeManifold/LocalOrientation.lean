@@ -13,6 +13,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimple
 import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
 import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 import DifferentialGeometry.Topology.Homology.LiftedSphere
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+import DifferentialGeometry.Topology.Homology.Relative.Basic
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.Background
 
 noncomputable section
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -55,7 +57,7 @@ theorem sphMu_le_three : sphMu K ≤ K.σ.sphTTwoThree * Real.sin K.σ.θ₂ :=
 theorem sphMu_le : sphMu K ≤ 1 := by
   have h1 := sphMu_le_three K
   have h2 := mul_le_mul_of_nonneg_right (tTwo_le K) K.σ.sin_θ₂_pos.le
-  have h3 := Real.sin_le_one K.σ.θ₂
+  have h3 := _root_.Real.sin_le_one K.σ.θ₂
   linarith only [h1, h2, h3]
 
 theorem rhoZero_pos : 0 < rhoZero K := by unfold rhoZero; exact div_pos (sphMu_pos K) (by norm_num1)
@@ -135,7 +137,7 @@ theorem abs_wallSide_one_sub_le (σ : CompactShape) (z w : ℂ) :
   change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
   rw [← sub_im, ← mul_sub, ← map_sub]
   refine (abs_im_le_norm _).trans ?_
-  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
+  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
 
 theorem sides_of_arg {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg w) (h1 : arg w ≤ θ) :
     0 ≤ w.im ∧ 0 ≤ (exp ((θ : ℂ) * I) * conj w).im := by
@@ -153,7 +155,7 @@ theorem sides_of_arg {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg
 theorem im_exp_neg_mul (θ : ℝ) (w : ℂ) :
     (exp (-((θ : ℂ) * I)) * w).im = -(exp ((θ : ℂ) * I) * conj w).im := by
   have h : exp (-((θ : ℂ) * I)) * w = conj (exp ((θ : ℂ) * I) * conj w) := by
-    rw [map_mul, conj_conj, CompactShape.conj_exp_ofReal_mul_I_sph]
+    rw [map_mul, conj_conj, EuclidShape.conj_exp_mul_I]
   rw [h, conj_im]
 
 theorem arg_mem_Icc_of_sides' {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hw : w ≠ 0)
@@ -182,11 +184,11 @@ section Norms
 
 theorem norm_rotOne_eq (z : ℂ) : ‖K.σ.rotOne z‖ = ‖discV K.σ.vertexOne z‖ := by
   have h : ‖exp (-((K.σ.θ₃ : ℂ) * I))‖ = 1 := by
-    rw [← neg_mul, ← ofReal_neg, norm_exp_ofReal_mul_I]
+    rw [← neg_mul, ← ofReal_neg, _root_.Complex.norm_exp_ofReal_mul_I]
   rw [rotOne_eq_of_sph K.hσ, norm_mul, norm_neg, h, one_mul]
 
 theorem norm_rotTwo_eq (z : ℂ) : ‖K.σ.rotTwo z‖ = ‖discV K.σ.vertexTwo z‖ := by
-  rw [rotTwo_eq_of_sph K.hσ, norm_mul, norm_neg, norm_exp_ofReal_mul_I, one_mul]
+  rw [rotTwo_eq_of_sph K.hσ, norm_mul, norm_neg, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem norm_vertexOne : ‖K.σ.vertexOne‖ = K.σ.sphTOneThree :=
   CompactShape.norm_vertexOne_sph K.hσ
@@ -252,7 +254,7 @@ theorem wallSide_two_ge (z : ℂ) (hz : ‖z‖ ≤ 1 / 2) :
   have ht0 := tTwo_pos K
   have ht1 := tTwo_le K
   have hs0 : 0 ≤ Real.sin K.σ.θ₂ := K.σ.sin_θ₂_pos.le
-  have hs1 : Real.sin K.σ.θ₂ ≤ 1 := Real.sin_le_one _
+  have hs1 : Real.sin K.σ.θ₂ ≤ 1 := _root_.Real.sin_le_one _
   have hc0 : 0 ≤ Real.cos K.σ.θ₂ := K.σ.cos_θ₂_nonneg
   have hc1 : Real.cos K.σ.θ₂ ≤ 1 := Real.cos_le_one _
   set t := K.σ.sphTTwoThree
@@ -339,7 +341,7 @@ theorem discTwo_slit : ∀ z ∈ discTwoR K (radTwo K), 1 + conj K.σ.vertexTwo 
 theorem den_ne {v z : ℂ} {r : ℝ} (hv : ‖v‖ ≤ 1) (hr : r ≤ 1 / 2) (hz : ‖discV v z‖ < r)
     (θ : ℝ) : 1 - conj v * (exp (θ * I) * discV v z) ≠ 0 := by
   refine one_sub_ne_of_norm_lt ?_
-  rw [norm_mul, norm_mul, Complex.norm_conj, norm_exp_ofReal_mul_I, one_mul]
+  rw [norm_mul, norm_mul, Complex.norm_conj, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have h := mul_le_of_le_one_left (norm_nonneg (discV v z)) hv
   linarith only [hz, hr, h]
 
@@ -393,13 +395,13 @@ theorem disjoint_two_three : Disjoint (discTwoR K (radTwo K)) (discThreeR (radTh
   have h3' : ‖z - 0‖ < sphMu K / 16 := by rw [sub_zero]; exact norm_lt_of_discThree K h3
   have hd : K.σ.sphTTwoThree * Real.sin K.σ.θ₃ ≤ ‖K.σ.vertexTwo - 0‖ := by
     rw [sub_zero, norm_vertexTwo]
-    exact mul_le_of_le_one_right (tTwo_pos K).le (Real.sin_le_one _)
+    exact mul_le_of_le_one_right (tTwo_pos K).le (_root_.Real.sin_le_one _)
   have h2' := norm_sub_vertexTwo_lt K h2
   have hμ := sphMu_le_two K
   exact norm_sub_lt_of_disc h2' h3' hd (by linarith only [hμ, hd, sphMu_pos K])
 
 theorem conj_mem_discTwoR {r : ℝ} {z : ℂ} (hz : z ∈ discTwoR K r) : conj z ∈ discTwoR K r := by
-  have hv := conj_vertexTwo_sph K.σ
+  have hv := CompactShape.conj_vertexTwo_sph K.σ
   refine ⟨?_, ?_⟩
   · have h : 1 + conj K.σ.vertexTwo * conj z = conj (1 + conj K.σ.vertexTwo * z) := by
       rw [map_add, map_one, map_mul, conj_conj, hv]
@@ -408,7 +410,7 @@ theorem conj_mem_discTwoR {r : ℝ} {z : ℂ} (hz : z ∈ discTwoR K r) : conj z
   · rw [rotTwo_conj_sph K.hσ, norm_mul, norm_conj]
     have : ‖exp (2 * (K.σ.θ₂ : ℂ) * I)‖ = 1 := by
       rw [show 2 * (K.σ.θ₂ : ℂ) * I = ((2 * K.σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring1,
-        norm_exp_ofReal_mul_I]
+        _root_.Complex.norm_exp_ofReal_mul_I]
     rw [this, one_mul]
     exact hz.2
 

@@ -59,9 +59,9 @@ theorem image_graphDualCell_subset_section34CarrierSupport
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (L : Geometry.SimplicialComplex ℝ Ea) {v : Ea} (hv : {v} ∈ 𝒦'.complex.faces)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hvt : v ∈ convexHull ℝ (t : Set Ea)) :
-    𝒦'.map '' (graphDualCell 𝒦'.complex L v).space ⊆ Section34CarrierSupport 𝒦 t := by
+    𝒦'.map '' (graphDualCell 𝒦'.complex L v).space ⊆ CarrierSupport 𝒦 t := by
   classical
-  apply Subset.trans (b := Section34CarrierSupport 𝒦' {v})
+  apply Subset.trans (b := CarrierSupport 𝒦' {v})
   · rintro y ⟨x, hx, rfl⟩
     have hxK := derivedNeighborhood_space_subset 𝒦'.complex L
       (graphDualCell_space_subset 𝒦'.complex L v hx)

@@ -13,7 +13,7 @@ variable {M₁ M₂ : Type*}
   [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] [T2Space M₂]
 
-theorem exists_isExteriorSpanningDisk_map_K8
+theorem exists_isExteriorSpanningDisk_map
     {W₁ : Set M₁} {W₂ : Set M₂} {γ₁ : freeLoop M₁} {γ₂ : freeLoop M₂}
     {u : C(closedDisk, M₁)} (hu : isExteriorSpanningDisk W₁ γ₁ u)
     {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V) (hWV : W₁ ⊆ V)
@@ -63,7 +63,7 @@ theorem exists_isExteriorSpanningDisk_map_K8
       rw [mfderiv_comp z hφd hUd]
       exact (himm _ (hUz z hz)).comp (hUinj z hz)
 
-theorem isExteriorSpanningDisk_map_K8
+theorem isExteriorSpanningDisk_map
     {W₁ : Set M₁} {W₂ : Set M₂} {γ₁ : freeLoop M₁} {γ₂ : freeLoop M₂}
     {u : C(closedDisk, M₁)} (hu : isExteriorSpanningDisk W₁ γ₁ u)
     {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V) (hWV : W₁ ⊆ V)
@@ -75,7 +75,7 @@ theorem isExteriorSpanningDisk_map_K8
     (hγ : ∀ θ, φ (γ₁ θ) = γ₂ θ)
     (v : C(closedDisk, M₂)) (hv : ∀ z, v z = φ (u z)) :
     isExteriorSpanningDisk W₂ γ₂ v := by
-  obtain ⟨v', hv', h⟩ := exists_isExteriorSpanningDisk_map_K8 hu hV hWV hφ hinj himm hW hint hfr hγ
+  obtain ⟨v', hv', h⟩ := exists_isExteriorSpanningDisk_map hu hV hWV hφ hinj himm hW hint hfr hγ
   have : v = v' := ContinuousMap.ext fun z => (hv z).trans (hv' z).symm
   rwa [this]
 

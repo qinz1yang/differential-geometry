@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
 import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
+import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
 noncomputable section
 
@@ -37,7 +38,7 @@ private theorem simplexChainHom_eq {X : Type u} [TopologicalSpace X]
     simp
   rw [hk, map_zsmul, map_zsmul]
   congr 1
-  exact integralChainHom_apply_one n _
+  exact SimplexDegree.integralChainHom_apply_one n _
 
 private theorem simplexChain_projection_zero {X : Type u} [TopologicalSpace X]
     (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))

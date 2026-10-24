@@ -100,7 +100,7 @@ theorem false_of_static_surface_scalar_normalized_compactness
       (scaleMetric (Real.sqrt (metricScalarAt (I := I) g (x (P.subseq k))) ^ 2)
         (sq_pos_of_pos (Real.sqrt_pos.mpr (hQ (P.subseq k)))) g)
       (P.maps.map k y) v w w v ≥ 0
-    rw [metricRmStandard_scale]
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     exact mul_nonneg (sq_nonneg _)
       (((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
         (I := I) g (P.maps.map k y)).mp (hsec (P.maps.map k y))) v w)

@@ -27,14 +27,14 @@ private theorem tendstoUniformlyOn_ball_of_closedBall
     {ρ δ : ℝ} (hρδ : ρ ≤ δ) {G : ℕ → E → X} {g : closedBall (0 : E) δ → X} {f : E → X}
     (hconv : TendstoUniformly (fun i (u : closedBall (0 : E) δ) => G i u) g atTop)
     (hf : ∀ u : ball (0 : E) ρ, f u = g ⟨u,
-      (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) u.property⟩) :
+      (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hρδ)) u.property⟩) :
     TendstoUniformlyOn G f atTop (ball 0 ρ) := by
   rw [Metric.tendstoUniformlyOn_iff]
   intro η hη
   filter_upwards [Metric.tendstoUniformly_iff.mp hconv η hη] with i hi
   intro u hu
-  have h := hi ⟨u, (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) hu⟩
-  have hfu : f u = g ⟨u, (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) hu⟩ :=
+  have h := hi ⟨u, (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hρδ)) hu⟩
+  have hfu : f u = g ⟨u, (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hρδ)) hu⟩ :=
     hf ⟨u, hu⟩
   rw [hfu]
   exact h
@@ -68,7 +68,7 @@ private theorem exists_limit_atlas_of_normal_chart_limits
     (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
     (hψanti : ∀ j, AntilipschitzWith 2 (fun u : ball (0 : E) (a j / 16) => ψ j u))
     (hψmap : ∀ j, ∀ u : ball (0 : E) (a j / 16), ψ j u = gl j ⟨u, (ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by linarith [ha j]))) u.property⟩) :
+      (_root_.Metric.closedBall_subset_closedBall (by linarith [ha j]))) u.property⟩) :
     ∃ (σ : ℕ → ℕ) (b : ι → E → E →L[ℝ] E →L[ℝ] ℝ), StrictMono σ ∧
       (∀ j, ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a j)) ∧
         (∀ u ∈ ball (0 : E) (a j), ∀ v w : E, b j u v w = b j u w v) ∧
@@ -97,7 +97,7 @@ private theorem exists_limit_atlas_of_normal_chart_limits
       Φ j i u ∈ closedBall (o i) (R i) := by
     filter_upwards [hmem j] with i hi u hu
     exact hi ⟨u, (ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by linarith [ha j]))) hu⟩
+      (_root_.Metric.closedBall_subset_closedBall (by linarith [ha j]))) hu⟩
   have hlim (j : ι) : TendstoUniformlyOn (fun i u => (F i).extendToWholeSpace (Φ j i u))
       (ψ j) atTop (ball 0 (a j / 16)) :=
     tendstoUniformlyOn_ball_of_closedBall (by linarith [ha j])
@@ -105,9 +105,9 @@ private theorem exists_limit_atlas_of_normal_chart_limits
   have hρ (j : ι) : 0 < a j / 16 := div_pos (ha j) (by norm_num)
   have hρr (j : ι) : a j / 16 ≤ 2 * a j := by linarith [ha j]
   have hρV (j : ι) : ball (0 : E) (a j / 16) ⊆ ball 0 (a j) :=
-    ball_subset_ball (by linarith [ha j])
+    _root_.Metric.ball_subset_ball (by linarith [ha j])
   have hVr (j : ι) : ball (0 : E) (a j) ⊆ ball 0 (2 * a j) :=
-    ball_subset_ball (by linarith [ha j])
+    _root_.Metric.ball_subset_ball (by linarith [ha j])
   have hell' (j : ι) : ∀ᶠ i in atTop, ∀ u ∈ ball (0 : E) (a j), ∀ v : E,
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients (g i) (Φ j i) u v v ∧
         pullbackMetricCoefficients (g i) (Φ j i) u v v ≤ 2 * ‖v‖ ^ 2 :=
@@ -234,7 +234,7 @@ theorem exists_finite_metric_limit_of_approximations
           (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
         ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
           ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
+            (_root_.Metric.closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
       (∀ j : Option (ℕ × ℕ),
         ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a (j.elim 0 Prod.fst))) ∧
         (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),

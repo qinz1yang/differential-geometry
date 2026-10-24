@@ -32,7 +32,7 @@ theorem sqrt_inv_sq_mul_KC2 {R q : ℝ} (hR : 0 < R) :
     Real.sqrt ((R)⁻¹ ^ 2 * q) = R⁻¹ * Real.sqrt q := by
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
-theorem EdgeFamily.abs_deriv_le_KC2
+theorem EdgeFamily.abs_deriv_le
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hσ : 0 ≤ 1 + σc) {i j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
     |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (F.coord j) x w| ≤
@@ -42,7 +42,7 @@ theorem EdgeFamily.abs_deriv_le_KC2
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord j) x :=
     ((F.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-    (fun y _ z _ => F.coord_lipschitz_KA2 hσ hj y z) w
+    (fun y _ z _ => F.coord_lipschitz hσ hj y z) w
   rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
   have hq := Real.sqrt_nonneg (g.inner x w w)
   calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x w|
@@ -51,7 +51,7 @@ theorem EdgeFamily.abs_deriv_le_KC2
     _ = (1 + σc) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         field_simp
 
-theorem egp04_edge_pair_KC2
+theorem edge_pair
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ1 : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -79,7 +79,7 @@ theorem egp04_edge_pair_KC2
   obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
   have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ1 hτ hΔΛ hjc).1 hy1
   have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-    refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
+    refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
     linarith only [mul_pos hΔ0 hrj]
   obtain ⟨hs1, hs2, hdij, hsub⟩ := edge_comparison_list_edge_bounds hρL hri hrj hΔ hLΛ' hm
   have hxi : dist x i < 20 * Δ * ρ i := hx
@@ -97,17 +97,15 @@ theorem egp04_edge_pair_KC2
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   refine ⟨?_, ?_⟩
-  ·
-    have hvj := L.edge.value_KC2 hjc hx100j
-    have hvi := L.edge.value_KC2 hi hx100i
+  · have hvj := L.edge.value hjc hx100j
+    have hvi := L.edge.value hi hx100i
     have hμΔ0 : 0 < μ * Δ := lt_of_le_of_lt (abs_nonneg _) hvi
     have hval := abs_affine_value_error_le hsj.le habs hvj.le hvi.le
       (hER x hx600).le
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hE, hθ2, hμ, hθ]
-  ·
-    obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
+  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
     have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by
@@ -118,10 +116,10 @@ theorem egp04_edge_pair_KC2
       linarith only [hbL]
     have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
     have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
-    have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+    have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball hri hx
     have h400 : |400 * Δ * a| = 400 * Δ := by
       rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-    obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Bi
+    obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a) (by
         change |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
         rw [h400]
@@ -167,9 +165,9 @@ theorem egp04_edge_pair_KC2
     have hsepj : 100 * Δ * ρ j < dist x y := by
       have h' := mul_lt_mul_of_pos_left hρji hΔ0
       linarith only [hdxy, h', hΔρi]
-    obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2 g hmetric hri hxy
-    have hti := L.edge.test_at_scale_KC2 hi hri hx100i hy1000i hsepi v hv hgeo
-    have htj := L.edge.test_at_scale_KC2 hjc hri hx100j hy1000j hsepj v hv hgeo
+    obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction g hmetric hri hxy
+    have hti := L.edge.test_at_scale hi hri hx100i hy1000i hsepi v hv hgeo
+    have htj := L.edge.test_at_scale hjc hri hx100j hy1000j hsepj v hv hgeo
     rw [div_self hri.ne', one_mul, one_mul] at hti
     have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) hti
     set Gi := a * (egpRaw L.edge i y - egpRaw L.edge i x) with hGi
@@ -222,7 +220,7 @@ theorem egp04_edge_pair_KC2
           (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
       intro w
       rw [smul_apply, smul_eq_mul]
-      refine (L.edge.abs_deriv_le_KC2 hσ1 hjc hx100j w).trans ?_
+      refine (L.edge.abs_deriv_le hσ1 hjc hx100j w).trans ?_
       gcongr
       linarith only [hεs, div_nonneg he0 hℓ0.le]
     have hDi : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
@@ -230,26 +228,26 @@ theorem egp04_edge_pair_KC2
           (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
       intro w
       rw [smul_apply, smul_eq_mul, abs_mul, habs, one_mul]
-      have h := L.edge.abs_deriv_le_KC2 (i := i) hσ1 hi hx100i w
+      have h := L.edge.abs_deriv_le (i := i) hσ1 hi hx100i w
       rw [div_self hri.ne', one_mul] at h
       refine h.trans ?_
       gcongr
       linarith only [hεs, div_nonneg he0 hℓ0.le]
     intro w hw
-    have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
+    have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
       ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x)
       (a • mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x) hεs0 hDj hDi v hv
       (by rw [smul_apply, smul_eq_mul]; exact hsj')
       (by rw [smul_apply, smul_eq_mul]; exact hsi) w hw
     rw [smul_apply, smul_apply, smul_eq_mul,
       smul_eq_mul] at hsat
-    exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
+    exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
 end Pair
 
 section Row
 
-theorem egp04_edge {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem edge_affine_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -268,7 +266,7 @@ theorem egp04_edge {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h�
                 |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := exists_sign_raw_alignment_of_edge_chart hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -277,7 +275,7 @@ theorem egp04_edge {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h�
   obtain ⟨he, -⟩ := h3 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ L
     (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _)) hLmax hΛ hLΛ hμ hτ i hi
   obtain ⟨a, ha, hER⟩ := he j hj
-  exact ⟨a, ha, egp04_edge_pair_KC2 L hΔ hθ hθ1 hΛ hLΛ hμ hτ
+  exact ⟨a, ha, edge_pair L hΔ hθ hθ1 hΛ hLΛ hμ hτ
     (hb.trans ((min_le_right _ _).trans (min_le_left _ _)))
     (hb.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hμΔ hi hj ha hER⟩
 

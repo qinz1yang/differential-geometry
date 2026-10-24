@@ -19,14 +19,14 @@ theorem adjustmentMap_contDiffAt_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
   have hPQ : ContDiffAt ℝ ∞ (fun x => P (Q.starProjection x)) y := hP.comp y hQ
   exact contDiffAt_id.add (hψ.smul (hPQ.sub hQ))
 
-theorem adjustmentMap_contDiffAt_of_notMem_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_contDiffAt_of_notMem (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
     ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y :=
-  contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id_GAF5 Q P hy)
+  contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q P hy)
 
 variable {X : Type*}
 
-theorem stage_step_mem_ball_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+theorem stage_step_mem_ball (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) {sg E : ℝ} (hsg : 0 < sg) (hE : E ≤ 3 * sg / 10)
     (F f : X → H) {p : X} (hρp : 0 < ρ p) (hxS : Q.starProjection (F p) ∈ S)
     (hratio : ∀ x ∈ S, ∀ q, Q.starProjection (F q) = x →
@@ -46,7 +46,7 @@ theorem stage_step_mem_ball_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjectio
   have hsel0 : 0 < ρ (sel (Q.starProjection (F p))) := by linarith
   nlinarith
 
-theorem stage_step_contDiffAt_point_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem stage_step_contDiffAt_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (S : Set H) (sel : H → X) (ρ : X → ℝ) (Pst : H → H) (ψ : H → ℝ) {sg E : ℝ} (hsg : 0 < sg)
     (hE : E ≤ 3 * sg / 10)
     (hPsm : ∀ x ∈ S, ∀ z ∈ ball x (sg * ρ (sel x)), ContDiffAt ℝ ∞ Pst z)
@@ -59,19 +59,19 @@ theorem stage_step_contDiffAt_point_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalP
   by_cases hp : f p ∈ tsupport ψ
   · have hxS := hloc hp
     exact adjustmentMap_contDiffAt_GAF6 Q
-      (hPsm _ hxS _ (stage_step_mem_ball_GAF6 Q S sel ρ hsg hE F f hρp hxS hratio hprior))
+      (hPsm _ hxS _ (stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior))
       (hψsm hp)
-  · exact adjustmentMap_contDiffAt_of_notMem_GAF6 Q Pst hp
+  · exact adjustmentMap_contDiffAt_of_notMem Q Pst hp
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-theorem contMDiff_comp_of_contDiffAt_GAF6 {f : M → H} {Ψ : H → H}
+theorem contMDiff_comp_of_contDiffAt {f : M → H} {Ψ : H → H}
     (hf : ContMDiff I 𝓘(ℝ, H) ∞ f) (hΨ : ∀ p, ContDiffAt ℝ ∞ Ψ (f p)) :
     ContMDiff I 𝓘(ℝ, H) ∞ (Ψ ∘ f) :=
   fun p => (hΨ p).contMDiffAt.comp p (hf p)
 
-theorem projected_stage_map_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+theorem projected_stage_map (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (r : H → ℝ) (plane : H → Submodule ℝ H) [∀ x, (plane x).HasOrthogonalProjection]
     (hplane : ∀ x ∈ S, plane x ≤ Q) (hSQ : S ⊆ Q) (a : H → H) {Ξ : ℝ}
     (ha : ∀ x ∈ S, ∀ z ∈ ball x (r x),

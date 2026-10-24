@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -87,9 +88,9 @@ theorem hceil_of_firstExit_extendAt_ev_P6JW2 {eps C1' C2' : ℝ} {Ctime' : ℝ�
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling.{u}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQ1 hr
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQ1 hr
   intro D T hD hT hstep
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ ε₀ :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hε₀)
@@ -119,7 +120,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
+theorem hsurvive_noJ10_firstExit_windowNeck
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -206,7 +207,7 @@ theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
     {Λ : ℝ} (hΛX : ∀ n, (qX n).recenterConstant ≤ Λ)
     (hδWX : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ e : Fin (Hs n).eventCount,
       (aSeed n : ℝ) < (Hs n).time e.succ → (qX n).delta ((Hs n).time e.succ) ≤ ε)
-    (hWX : ∀ᶠ n in atTop, WindowNeckScaleBudget_P6HS (Hs n) (qX n) (T₀X n) (aSeed n) (R n))
+    (hWX : ∀ᶠ n in atTop, WindowNeckScaleBudget (Hs n) (qX n) (T₀X n) (aSeed n) (R n))
     (hfinX : ∀ n, riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤) :
@@ -221,9 +222,9 @@ theorem hsurvive_noJ10_firstExit_windowNeck_P6JW2
     have hQ1 : (1 : ℝ) ≤ max (max Cball Cg) 1 := le_max_right _ _
     have hRQ : R n ≤ max (max Cball Cg) 1 * R n := le_mul_of_one_le_left (hR n).le hQ1
     linarith
-  have hscE := hscale_eventually_of_windowNeck_P6HS Hs (r := fun _ => r)
+  have hscE := hscale_eventually_of_windowNeck Hs (r := fun _ => r)
     (Qb := max (max Cball Cg) 1) (le_max_right _ _) hΛX recordsX hδWX hWX h3
-  exact hsurvive_noJ10_P6JC hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap
+  exact hsurvive_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap
     hpinch
     hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hRlim (le_max_right _ _)
     (ObservedHistory.hceil_of_firstExit_extendAt_ev_P6JW2 hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts

@@ -53,11 +53,11 @@ theorem circleAdapted_gram_lower_KA2_BAUGP
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
     ∃ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x w w = 1 ∧
-      ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P j hj) x w - ξ‖ < γ + β 2 := by
+      ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w - ξ‖ < γ + β 2 := by
   have hrj := hρ j
-  have hn : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hn : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball hrj hx
   have hc := P.circle.chart_center j hj
-  set η := cgpCircleCoord_BAUGP P j hj with hηdef
+  set η := circleCoord P j hj with hηdef
   let A := P.circleAdapted j hj
   let c := P.circle.chart j hj
   have htest := A.test
@@ -199,19 +199,19 @@ theorem circleAdapted_gram_upper_KA2_BAUGP
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j))
     (w : TangentSpace 𝓘(ℝ, E3) x) :
-    ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P j hj) x w‖ ≤
+    ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w‖ ≤
       (1 + γ) * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) := by
   have : CompleteSpace X := ‹CompleteSpace X›
   have hrj := hρ j
-  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (cgpCircleCoord_BAUGP P j hj) x :=
-    ((cgpCircleCoord_contMDiffOn_BAUGP P hj).contMDiffAt
+  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord P j hj) x :=
+    ((circleCoord_contMDiffOn P hj).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hηd
-    (L := (1 + γ) / ρ j) (by positivity) (circleAdapted_physical_KA2_BAUGP P hγ hj).2 w
+    (L := (1 + γ) / ρ j) (by positivity) (coord_sub_split_lt_and_lipschitz P hγ hj).2 w
   have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) = (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
   rw [hs]
-  calc ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P j hj) x w‖
+  calc ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w‖
       ≤ (1 + γ) / ρ j * Real.sqrt (g.inner x w w) := h
     _ = (1 + γ) * ((ρ j)⁻¹ * Real.sqrt (g.inner x w w)) := by
       rw [div_eq_mul_inv, mul_assoc]

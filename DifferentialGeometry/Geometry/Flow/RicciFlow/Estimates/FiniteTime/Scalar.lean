@@ -98,7 +98,7 @@ theorem exists_lt_scalarLowerBarrier_before_blowup
   exact ⟨T, hT_pos, hT_lt, by simpa [hbar_eq] using hB_lt_C⟩
 
 omit [TopologicalSpace M] [T2Space M] in
-theorem scalar_endpoint_le_blowupTime_of_lower_barrier_bound
+theorem le_scalarBlowupTime_of_lower_barrier_bound
     [Nonempty M]
     {scalar : Real -> M -> Real} {n c0 omega : Real}
     (hn : 0 < n) (hc0 : 0 < c0)
@@ -257,7 +257,7 @@ theorem positive_scalar_finite_time_of_scalarEvolution_closedOpen
       ScalarBoundedAboveOnSlab (M := M) scalar (scalarBlowupTime n c0) :=
     ScalarBoundedAboveOnSlab.of_continuousOn (M := M)
       (hscalar_cont (scalarBlowupTime n c0) (le_of_lt hblow_pos) hlt_omega)
-  have hle := scalar_endpoint_le_blowupTime_of_lower_barrier_bound
+  have hle := le_scalarBlowupTime_of_lower_barrier_bound
     (M := M) hn hc0 hlower hbounded
   exact hnot hle
 

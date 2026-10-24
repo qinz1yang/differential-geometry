@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCutoffRadius
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,37 +13,37 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem recentCutoffSupply_of_tailBound_C11RC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_tailBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k)
-    (hband : ∀ (k : ℕ) (t : ℝ), activation_C11RC k < t → t ≤ activation_C11RC (k + 1) →
+    (records : CutoffRecords F q) (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k)
+    (hband : ∀ (k : ℕ) (t : ℝ), activation k < t → t ≤ activation (k + 1) →
       q.neckRadius t = r (k + 1))
     (hrec : ∀ (k n : ℕ) (i : Fin (F.tower.history n).eventCount),
-      fullHorizon_C11RC k < (F.tower.history n).time i.succ →
+      fullHorizon k < (F.tower.history n).time i.succ →
       ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1)) :
-    RecentCutoffSupply_C11S records := by
+    RecentCutoffSupply records := by
   intro η hη
-  refine ⟨activation_C11RC (Nat.ceil η⁻¹ + 1), activation_pos_C11RC _, ?_⟩
+  refine ⟨activation (Nat.ceil η⁻¹ + 1), activation_pos _, ?_⟩
   intro t ht n i hi h
-  obtain ⟨k, hNk, hleft, hright⟩ := exists_activation_band_C11RC (Nat.ceil η⁻¹) t ht
-  have hafter : fullHorizon_C11RC k < (F.tower.history n).time i.succ := by
-    have hhalf : activation_C11RC k / 2 < t / 2 := by linarith
-    exact ((fullHorizon_lt_half_activation_C11RC k).trans hhalf).trans_le hi.1
+  obtain ⟨k, hNk, hleft, hright⟩ := exists_activation_band (Nat.ceil η⁻¹) t ht
+  have hafter : fullHorizon k < (F.tower.history n).time i.succ := by
+    have hhalf : activation k / 2 < t / 2 := by linarith
+    exact ((fullHorizon_lt_half_activation k).trans hhalf).trans_le hi.1
   calc (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := hrec k n i hafter h
     _ ≤ η * r (k + 1) :=
-        mul_le_mul_of_nonneg_right (cutoffFactor_le_of_ceil_le_C11RC hη hNk) (hr_pos _).le
+        mul_le_mul_of_nonneg_right (cutoffFactor_le_of_ceil_le hη hNk) (hr_pos _).le
     _ = η * q.neckRadius t := by rw [hband k t hleft hright]
 
-theorem observationTail_of_fullTail_C11RC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q)
+    (records : CutoffRecords F q)
     (Hs : ℕ → ObservedHistory.{u}) {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
-    (hhor : ∀ m, (Hs m).horizon = fullHorizon_C11RC m)
+    (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf_C11RC (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
@@ -52,7 +53,7 @@ theorem observationTail_of_fullTail_C11RC {P : OrientedThreeStage.{u}} {g : P.Me
         ((F.tower.history n).toHistory.event i).SamePresentation ((Hs (n + 1)).event j) ∧
         HEq (records n i).nominalRadius (recs (n + 1) j).nominalRadius)
     (k n : ℕ) (i : Fin (F.tower.history n).eventCount)
-    (hafter : fullHorizon_C11RC k < (F.tower.history n).time i.succ) :
+    (hafter : fullHorizon k < (F.tower.history n).time i.succ) :
     ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := by
   obtain ⟨j, R, hnom⟩ := hbridge n i
   have htime : (F.tower.history n).time i.succ = (Hs (n + 1)).time j.succ := R.eventTime_eq
@@ -62,62 +63,62 @@ theorem observationTail_of_fullTail_C11RC {P : OrientedThreeStage.{u}} {g : P.Me
     rw [F.tower.horizon_eq n] at h2
     exact h1.trans h2
   have hkn : k ≤ n := by
-    have hk1 := nat_le_fullHorizon_add_one_C11RC k
+    have hk1 := nat_le_fullHorizon_add_one k
     have hlt : (k : ℝ) < (n : ℝ) + 1 := by linarith
     have : k < n + 1 := by exact_mod_cast hlt
     omega
-  have hfull := tail_records_bound_C11RC recs r hr_nonneg hr_anti hpref hpres hrecent k (n + 1)
+  have hfull := tail_records_bound recs r hr_nonneg hr_anti hpref hpres hrecent k (n + 1)
     (Nat.succ_le_succ hkn) j (by rw [hhor k, ← htime]; exact hafter)
-  exact nominal_bound_of_samePresentation_C11RC R _ _ hnom hfull
+  exact nominal_bound_of_samePresentation R _ _ hnom hfull
 
-theorem restrict_event_samePresentation_C11RC (K : ObservedHistory.{u})
+theorem restrict_event_samePresentation (K : ObservedHistory.{u})
     (a : Icc (0 : ℝ) K.horizon) (i : Fin (K.restrict a).eventCount) :
     ((K.restrict a).event i).SamePresentation
       (K.event (Fin.castLE (Nat.le_of_lt_succ (K.activeStage a).isLt) i)) :=
   MetricCutCapEvent.SamePresentation.refl _
 
-theorem exists_event_samePresentation_of_restrict_C11RC {H K : ObservedHistory.{u}}
+theorem exists_event_samePresentation_of_restrict {H K : ObservedHistory.{u}}
     (a : Icc (0 : ℝ) K.horizon) (hsame : H.SamePresentation (K.restrict a))
     (i : Fin H.eventCount) :
     ∃ j : Fin K.eventCount, (H.event i).SamePresentation (K.event j) :=
   ⟨Fin.castLE (Nat.le_of_lt_succ (K.activeStage a).isLt) (Fin.cast hsame.count_eq i),
-    (hsame.event_eq i).trans (restrict_event_samePresentation_C11RC K a _)⟩
+    (hsame.event_eq i).trans (restrict_event_samePresentation K a _)⟩
 
-theorem recentCutoffSupply_of_accuracy_C11RC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_accuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q) (hranti : AntitoneOn q.neckRadius (Ici 0))
+    (records : CutoffRecords F q) (hranti : AntitoneOn q.neckRadius (Ici 0))
     (haccuracy : ∀ u : ℝ, 0 ≤ u →
       q.delta u ^ 2 * q.neckRadius u < q.neckRadius (2 * u) / (u + 1)) :
-    RecentCutoffSupply_C11S records := fun ε hε =>
+    RecentCutoffSupply records := fun ε hε =>
   ⟨2 / ε, by positivity, fun _ ht n i hi h =>
     ((records n i).nominalRadius_lt_mul_of_accuracy_bound hranti haccuracy hε ht hi.1 h).le⟩
 
-theorem recentCutoffSupply_of_chain_C11RC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : CutoffRecords_C11S F q)
+    (records : CutoffRecords F q)
     (Hs : ℕ → ObservedHistory.{u}) (ps : ℕ → CutoffParameters)
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k) (hr_succ : ∀ m, r (m + 1) ≤ r m)
-    (hhor : ∀ m, (Hs m).horizon = fullHorizon_C11RC m)
+    (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf_C11RC (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
       ∀ h, (recs (k + 1) i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1))
-    (hbefore : ∀ m t, t ≤ activation_C11RC m →
+    (hbefore : ∀ m t, t ≤ activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation_C11RC m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
     (hbridge : ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount),
       ∃ j : Fin (Hs (n + 1)).eventCount,
         ((F.tower.history n).toHistory.event i).SamePresentation ((Hs (n + 1)).event j) ∧
         HEq (records n i).nominalRadius (recs (n + 1) j).nominalRadius) :
-    RecentCutoffSupply_C11S records :=
-  recentCutoffSupply_of_tailBound_C11RC records r hr_pos
-    (fun k _ hl hr => neckRadius_band_of_compat_C11RC q ps r hbefore hafter hq k hl hr)
-    (fun k n i hk => observationTail_of_fullTail_C11RC records Hs recs r
+    RecentCutoffSupply records :=
+  recentCutoffSupply_of_tailBound records r hr_pos
+    (fun k _ hl hr => neckRadius_band_of_compat q ps r hbefore hafter hq k hl hr)
+    (fun k n i hk => observationTail_of_fullTail records Hs recs r
       (fun m => (hr_pos m).le) (antitone_nat_of_succ_le hr_succ) hhor hpref hpres hrecent
       hbridge k n i hk)
 

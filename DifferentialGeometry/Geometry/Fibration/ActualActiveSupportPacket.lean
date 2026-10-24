@@ -63,22 +63,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNA_C14KA
+local instance instMetricNA
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNA_C14KA
+local instance instChartedNA
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCA_C14KA
+local instance instMetricCA
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc07_input_packet
+theorem input_packet
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -150,7 +150,7 @@ theorem fc07_input_packet
   · exact P.toLocalChartFamily.slim_support_scale_buffer hΛ hΔ0 hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by nlinarith only [hΔ])]; nlinarith only [hLΛ])
       (by nlinarith only [hΔ]) hmeet
-  · exact fc12_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hj (R := 10) (by norm_num)
+  · exact edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by nlinarith only [hΔ])]; nlinarith only [hLΛ])
       (by nlinarith only [hΔ]) hmeet
   · rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩

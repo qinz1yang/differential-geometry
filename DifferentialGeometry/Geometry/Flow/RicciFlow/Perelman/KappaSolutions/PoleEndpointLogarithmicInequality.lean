@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Convex.Distribution
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackConnectionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 noncomputable section
 
@@ -125,7 +125,7 @@ theorem integrable_and_integral_poleEndpoint_logarithmic_nonneg
           B z (d z) (fderiv ℝ (fun y => test (z.1, y)) z.2))
     Integrable Q ((volume : Measure ℝ).prod (modelHaar (E := E))) ∧
       0 ≤ ∫ z, Q z ∂(volume : Measure ℝ).prod (modelHaar (E := E)) := by
-  apply integrable_and_integral_poleEndpoint_logarithmic_nonneg_of_source_inequalities
+  apply integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_integral
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p hJ ha hbase rho hrho ell hconv x hW hWt hWJ test htest htestc hsupport
   have hsource := eventually_integrable_integral_poleEndpoint_redLength_chart_laplacian_nonneg

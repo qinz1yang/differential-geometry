@@ -52,7 +52,7 @@ namespace DifferentialGeometry.Topology
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem exists_graph_data_of_arc_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
+theorem exists_graph_data_of_arc {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
     (hτ : ContDiffOn ℝ ∞ τ J) (hd : deriv τ 0 ≠ 0)
     {O₀ : Set H} (hO₀ : IsOpen O₀) (h0 : τ 0 ∈ O₀) :
     ∃ (ℓ : H →L[ℝ] ℝ) (π : ℝ → H) (ρ r : ℝ) (D : Set ℝ), 0 < ρ ∧ 0 < r ∧ IsOpen D ∧
@@ -155,7 +155,7 @@ theorem exists_graph_data_of_arc_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen
     obtain ⟨t, ht, rfl⟩ := this
     exact ⟨t, ht, rfl⟩
 
-theorem exists_halfChart_data_corner_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
+theorem exists_halfChart_data_corner {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
     (h0J : (0 : ℝ) ∈ J) (hτ : ContDiffOn ℝ ∞ τ J)
     (hloc : ∀ U : Set ℝ, IsOpen U → U ⊆ J → ∃ G : Set H, IsOpen G ∧ τ ⁻¹' G ∩ J = U)
     (hd : deriv τ 0 ≠ 0) {T O₀ : Set H} (hO₀ : IsOpen O₀) (h0 : τ 0 ∈ O₀)
@@ -164,7 +164,7 @@ theorem exists_halfChart_data_corner_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : Is
       IsOpen W ∧ IsOpen V ∧ V ⊆ W ∧ ContDiffOn ℝ ∞ π W ∧ (∀ t ∈ W, L (π t) + κ = t) ∧
       π '' W ⊆ O ∧ IsOpen O ∧ τ 0 ∈ O ∧ T ∩ O = π '' (V ∩ Ici 0) ∧ L (τ 0) + κ = 0 := by
   obtain ⟨ℓ, π, ρ, r, D, hρ, hr, hD, hρJ, hDsub, hπ, hℓπ, hτO, hmono, hπτ, hsurj⟩ :=
-    exists_graph_data_of_arc_BCF hJ h0J hτ hd hO₀ h0
+    exists_graph_data_of_arc hJ h0J hτ hd hO₀ h0
   set b₀ : ℝ := ℓ (τ 0) with hb₀
   set Q' : Set ℝ := {t | t ∈ Ioo (-ρ) ρ ∧ ℓ (τ t) ∈ Ioo (b₀ - r) (b₀ + r)} with hQ'
   have hgc : ContinuousOn (fun t => ℓ (τ t)) (Ioo (-ρ) ρ) :=
@@ -231,7 +231,7 @@ theorem exists_halfChart_data_corner_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : Is
       exact ⟨hmemT.1, hmemT.2, (hGt t (hρJ htQ.1)).mpr htQ⟩
   · simp [hb₀]
 
-theorem exists_halfChart_data_interior_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
+theorem exists_halfChart_data_interior {τ : ℝ → H} {J : Set ℝ} (hJ : IsOpen J)
     (h0J : (0 : ℝ) ∈ J) (hτ : ContDiffOn ℝ ∞ τ J)
     (hloc : ∀ U : Set ℝ, IsOpen U → U ⊆ J → ∃ G : Set H, IsOpen G ∧ τ ⁻¹' G ∩ J = U)
     (hd : deriv τ 0 ≠ 0) {T O₀ : Set H} (hO₀ : IsOpen O₀) (h0 : τ 0 ∈ O₀)
@@ -240,7 +240,7 @@ theorem exists_halfChart_data_interior_BCF {τ : ℝ → H} {J : Set ℝ} (hJ : 
       IsOpen W ∧ IsOpen V ∧ V ⊆ W ∧ ContDiffOn ℝ ∞ π W ∧ (∀ t ∈ W, L (π t) + κ = t) ∧
       π '' W ⊆ O ∧ IsOpen O ∧ τ 0 ∈ O ∧ T ∩ O = π '' (V ∩ Ici 0) ∧ 0 < L (τ 0) + κ := by
   obtain ⟨ℓ, π, ρ, r, D, hρ, hr, hD, hρJ, hDsub, hπ, hℓπ, hτO, hmono, hπτ, hsurj⟩ :=
-    exists_graph_data_of_arc_BCF hJ h0J hτ hd hO₀ h0
+    exists_graph_data_of_arc hJ h0J hτ hd hO₀ h0
   set b₀ : ℝ := ℓ (τ 0) with hb₀
   set Q' : Set ℝ := {t | t ∈ Ioo (-ρ) ρ ∧ ℓ (τ t) ∈ Ioo (b₀ - r) (b₀ + r)} with hQ'
   have hgc : ContinuousOn (fun t => ℓ (τ t)) (Ioo (-ρ) ρ) :=

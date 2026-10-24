@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
-theorem le_mul_of_smoothTransport_IF {s t : ℝ} (hs : T ≤ s) (ht : T ≤ t)
+theorem le_mul_of_smoothTransport {s t : ℝ} (hs : T ≤ s) (ht : T ≤ t)
     (hA_le : ∀ v : C(closedDisk, (postStage O t).Carrier),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
       DiskWeakJordanTrace (γ t ht) v → range v ⊆ W t →
@@ -35,13 +36,13 @@ theorem le_mul_of_smoothTransport_IF {s t : ℝ} (hs : T ≤ s) (ht : T ≤ t)
       (postMetric O t).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w) (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
         c * (postMetric O s).inner p w w) :
     A t ≤ c * A s := by
-  obtain ⟨w, _, ⟨hws, hwt, hwW⟩, harea⟩ := smoothCompetitor_transport_K8
+  obtain ⟨w, _, ⟨hws, hwt, hwW⟩, harea⟩ := smoothCompetitor_transport
     (postMetric O s) (postMetric O t) hc hK hφ hW hγ hmetric hvs hv hvW hvK
   calc A t ≤ riemannianDiskArea (postMetric O t) w := hA_le w hws hwt hwW
     _ ≤ c * riemannianDiskArea (postMetric O s) v := harea
     _ ≤ c * A s := mul_le_mul_of_nonneg_left hvA hc.le
 
-theorem left_comparison_of_transport_IF
+theorem left_comparison_of_transport
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
       DiskWeakJordanTrace (γ t ht) v → range v ⊆ W t →
@@ -65,10 +66,10 @@ theorem left_comparison_of_transport_IF
   obtain ⟨δ, hδ, hd⟩ := hL t₀ ht₀ ε hε
   refine ⟨δ, hδ, fun s hs hlo hhi => ?_⟩
   obtain ⟨v, K, φ, hvs, hv, hvW, hvA, hvK, hK, hφ, hW, hγ, hmetric⟩ := hd s hs hlo hhi
-  exact le_mul_of_smoothTransport_IF O W T γ A hs ht₀ (hA_le t₀ ht₀) (Real.exp_pos ε)
+  exact le_mul_of_smoothTransport O W T γ A hs ht₀ (hA_le t₀ ht₀) (Real.exp_pos ε)
     v hvs hv hvW hvA φ hK hvK hφ hW hγ hmetric
 
-theorem right_comparison_of_transport_IF
+theorem right_comparison_of_transport
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
       DiskWeakJordanTrace (γ t ht) v → range v ⊆ W t →
@@ -93,7 +94,7 @@ theorem right_comparison_of_transport_IF
   refine ⟨δ, hδ, fun s hlo hhi => ?_⟩
   have hs : T ≤ s := le_trans ht₀ hlo.le
   obtain ⟨v, K, φ, hvs, hv, hvW, hvA, hvK, hK, hφ, hW, hγ, hmetric⟩ := hd s hs hlo hhi
-  exact le_mul_of_smoothTransport_IF O W T γ A ht₀ hs (hA_le s hs) (Real.exp_pos ε)
+  exact le_mul_of_smoothTransport O W T γ A ht₀ hs (hA_le s hs) (Real.exp_pos ε)
     v hvs hv hvW hvA φ hK hvK hφ hW hγ hmetric
 
 end Transport
@@ -104,7 +105,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
-theorem morreyAreaS_left_comparison_IF
+theorem morreyAreaS_left_comparison
     (hL : ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ (s : ℝ) (hs : T ≤ s), t₀ - δ < s → s < t₀ →
         ∃ (v : C(closedDisk, (postStage O s).Carrier)) (K : Set (postStage O s).Carrier)
@@ -134,7 +135,7 @@ theorem morreyAreaS_left_comparison_IF
     rw [hA t ht]
     exact morreyLeastAreaS_le (postMetric O t) hvs hv hW
   intro t₀ ht₀ ε hε
-  obtain ⟨δ, hδ, hd⟩ := left_comparison_of_transport_IF O W T γ A hA_le
+  obtain ⟨δ, hδ, hd⟩ := left_comparison_of_transport O W T γ A hA_le
     (fun t₁ ht₁ ε₁ hε₁ => by
       obtain ⟨δ₁, hδ₁, hd₁⟩ := hL t₁ ht₁ ε₁ hε₁
       refine ⟨δ₁, hδ₁, fun s hs hlo hhi => ?_⟩

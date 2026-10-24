@@ -1777,8 +1777,8 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
       ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀ =
       (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 Dpt WBig +
         (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 phiDt WVd := by
-    have hL1 := riemannCoeff_eq_pairTrace_L11 (I := I) (M := M) g₀ g₁
-    have hL0 := riemannCoeff_eq_pairTrace_L11 (I := I) (M := M) g₀ g₀
+    have hL1 := riemannCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁
+    have hL0 := riemannCoeff_eq_pairTrace (I := I) (M := M) g₀ g₀
     rw [hIter2 (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)] at hL1
     rw [hIter2 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)] at hL0
     rw [hL1, hL0]

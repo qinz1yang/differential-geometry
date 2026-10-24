@@ -95,7 +95,7 @@ theorem EdgeFamily.contMDiffOn_coord
   have hrj := hρ j
   have hsub : ∀ x ∈ ball j (100 * Δ * ρ j), (ρ j)⁻¹ * @dist X mX.toDist x j ≤ 100 * Δ := by
     intro x hx
-    exact (inv_mul_dist_lt_of_mem_ball_LC87 hrj hx).le
+    exact (inv_mul_dist_lt_of_mem_ball hrj hx).le
   unfold EdgeFamily.coord
   rw [dite_eq_left hj]
   let C := F.chart j hj
@@ -117,7 +117,7 @@ theorem EdgeFamily.cutoff_eq_formula
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
     F.cutoff j x = edgeCoordinateProfile (F.coord j x / Δ) *
       edgeHeightProfile (F.smoothing x / ρ x / Δ) := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x
@@ -154,7 +154,7 @@ theorem EdgeFamily.contMDiffAt_height_of_collar
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j x| ≤ 10 * Δ)
     (h1 : Δ / 10 ≤ F.smoothing x / ρ x) (h2 : F.smoothing x / ρ x ≤ 10 * Δ) :
     ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => F.smoothing y / ρ y) x := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x
@@ -520,8 +520,7 @@ theorem contMDiff_cgpGlobalMap
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine contMDiff_blockMap (U := cgpDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
-  ·
-    rcases i with j | j | j | i | bb
+  · rcases i with j | j | j | i | bb
     · exact isOpen_ball
     · exact isOpen_ball
     · exact isOpen_ball
@@ -530,8 +529,7 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact isOpen_univ
       · exact isOpen_cgpEdgeDomain L
-  ·
-    rcases i with j | j | j | i | bb
+  · rcases i with j | j | j | i | bb
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
       have hc := L.circle.chart_center j.1 hj
       have hrj := hρ j.1
@@ -541,7 +539,7 @@ theorem contMDiff_cgpGlobalMap
       change ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ c.coord (@ball X mX.toPseudoMetricSpace j.1
         (200 * ρ j.1))
       refine c.contMDiffOn_coord.mono fun x hx => ?_
-      have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j.1 x 200 hrj hx
+      have hd := @inv_mul_dist_lt_of_mem_ball X mX ρ j.1 x 200 hrj hx
       change (ρ j.1)⁻¹ * @dist X mX.toDist x c.center < 200
       rw [hc']
       exact hd
@@ -557,8 +555,7 @@ theorem contMDiff_cgpGlobalMap
       · refine hplane.comp_contMDiffOn fun x hx => ?_
         obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
         exact (L.edge.contMDiffAt_height_of_collar hk hxk hck.le h1.le h2.le).contMDiffWithinAt
-  ·
-    rcases i with j | j | j | i | bb
+  · rcases i with j | j | j | i | bb
     · exact L.circle.contMDiff_cutoff j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
       change ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (L.slim.cutoff j.1)
@@ -573,8 +570,7 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact contMDiff_const
       · exact contMDiff_cgpEdgeMarker L hΔ hmargin
-  ·
-    rcases i with j | j | j | i | bb
+  · rcases i with j | j | j | i | bb
     · exact contMDiff_const
     · exact contMDiff_const
     · exact contMDiff_const
@@ -582,11 +578,10 @@ theorem contMDiff_cgpGlobalMap
     · cases bb
       · exact L.contMDiff_scale
       · exact L.contMDiff_scale
-  ·
-    rcases i with j | j | j | i | bb
+  · rcases i with j | j | j | i | bb
     · exact L.circle.tsupport_subset_ball j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      obtain ⟨h1, h2, h3, -⟩ := fc18_slim_row L hΔ hj
+      obtain ⟨h1, h2, h3, -⟩ := slim_row L hΔ hj
       exact h1.trans (h2.trans h3)
     · exact hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hO := Classical.choose_spec
@@ -674,7 +669,7 @@ theorem norm_cgpGlobalMap_edgeCoord (p : X) :
     abs_of_nonneg (cgpHeight_nonneg L p)]
   ring
 
-theorem cgp01_edge_identity {j : X} (hj : j ∈ L.edge.centres) {p : X}
+theorem edge_identity {j : X} (hj : j ∈ L.edge.centres) {p : X}
     (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edge.coord j p| < 8 * Δ) (hΔ : 0 < Δ) :
     L.edge.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight L p / Δ) := by
   rw [L.edge.cutoff_eq_formula hj hp, edgeCoordinateProfile_eq_one_sub_cfsRamp_abs,
@@ -697,7 +692,7 @@ theorem edgeCutoff_eq_zero_of_not_mem (hΔ : 0 < Δ) {j p : X}
 
 end Identities
 
-theorem cgp01_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem globalBlockMap_smooth_and_block_identities (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z) ∧
@@ -724,7 +719,7 @@ theorem cgp01_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     cgpHeight_nonneg L, fun _ => rfl, cgpEdgeH_mem_Icc, fun _ hu => cgpEdgeH_eq_of_le hu,
     cgpGlobalMap_edgeBlock L Z, fun j p => cgpEdgeCutoff_mem_Icc L hΔ j p,
     fun _ _ hp => edgeCutoff_eq_zero_of_not_mem L hΔ hp,
-    fun _ hj _ hp hη => cgp01_edge_identity L hj hp hη hΔ⟩
+    fun _ hj _ hp hη => edge_identity L hj hp hη hΔ⟩
 
 end GlobalMap
 

@@ -18,11 +18,11 @@ private theorem exists_parametrization_compact_outerFace
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (o : Section34CompactOuterVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K) :
     ∃ r : (Fin 3 → ℝ) → E3,
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (compactDualCutCell M K hKM (.outerFace o)) ∧
       r '' stdSimplexBoundary 2 = compactDualCutCell M K hKM (.outerFace o) ∩
-        (K.space ∪ ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e) := by
+        (K.space ∪ ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e) := by
   let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
@@ -49,7 +49,7 @@ private theorem exists_parametrization_compact_outerFace
     hint hvL hvBNative
   have hU : (⋃ e : {e : Finset E3 // e ∈ L.faces ∧ e.card = 2},
       (splittingDisk M e.1 (hKM ((restrict_faces_subset K _) e.2.1))).space) =
-        ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e := by
+        ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e := by
     ext x
     constructor
     · intro hx
@@ -66,7 +66,7 @@ theorem isPLBall_compactDualCutCell_outerFace
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (o : Section34CompactOuterVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K) :
     IsPLBall 2 (compactDualCutCell M K hKM (.outerFace o)) := by
   obtain ⟨r, hr, -⟩ := exists_parametrization_compact_outerFace M K hM hK hKM hint o
   exact ⟨r, hr⟩
@@ -76,10 +76,10 @@ theorem compactDualCutBoundary_outerFace_eq_inter
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (o : Section34CompactOuterVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K) :
     compactDualCutBoundary M K hKM (.outerFace o) =
       compactDualCutCell M K hKM (.outerFace o) ∩
-        (K.space ∪ ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e) := by
+        (K.space ∪ ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e) := by
   obtain ⟨r, hr, hrb⟩ := exists_parametrization_compact_outerFace M K hM hK hKM hint o
   let R := restrict (secondDerived M) (compactDualCutCell M K hKM (.outerFace o))
   let _ : Finite R.faces := (restrict_faces_finite (secondDerived M) _).to_subtype
@@ -90,7 +90,7 @@ theorem compactDualCutCell_outerFace_inter_base_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (o : Section34CompactOuterVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K) :
     compactDualCutCell M K hKM (.outerFace o) ∩ K.space ⊆
       compactDualCutBoundary M K hKM (.outerFace o) := by
   rw [compactDualCutBoundary_outerFace_eq_inter M K hM hK hKM hint o]
@@ -101,7 +101,7 @@ private theorem exists_parametrization_compact_outerArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     ∃ r : (Fin 2 → ℝ) → E3,
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) (compactDualCutCell M K hKM (.outerArc q)) ∧
       r '' stdSimplexBoundary 1 = compactDualCutCell M K hKM (.outerArc q) ∩ K.space := by
@@ -142,7 +142,7 @@ theorem isPLBall_compactDualCutCell_outerArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     IsPLBall 1 (compactDualCutCell M K hKM (.outerArc q)) := by
   obtain ⟨r, hr, -⟩ := exists_parametrization_compact_outerArc M K hM hK hKM hint q
   exact ⟨r, hr⟩
@@ -152,7 +152,7 @@ theorem compactDualCutBoundary_outerArc_eq_inter
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.outerArc q) =
       compactDualCutCell M K hKM (.outerArc q) ∩ K.space := by
   obtain ⟨r, hr, hrb⟩ := exists_parametrization_compact_outerArc M K hM hK hKM hint q
@@ -165,7 +165,7 @@ theorem compactDualCutCell_outerArc_inter_base_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     compactDualCutCell M K hKM (.outerArc q) ∩ K.space ⊆
       compactDualCutBoundary M K hKM (.outerArc q) := by
   exact (compactDualCutBoundary_outerArc_eq_inter M K hM hK hKM hint q).symm.subset

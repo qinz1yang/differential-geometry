@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollarHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hNT_concl_of_trimmed_HC2_R15T
+theorem hNT_concl_of_trimmed
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -29,10 +30,10 @@ theorem hNT_concl_of_trimmed_HC2_R15T
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -63,11 +64,11 @@ theorem hNT_concl_of_trimmed_HC2_R15T
                 mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (diskExtension q) y))) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, hcol, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses_MR1 t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
+    trim_collar_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
   exact ⟨ρ₀, hρ₀, hρ₀1, fun r hr _ htrim =>
-    noTransverse_of_trimmed_R15T hcol (hρ₀.trans hr) hr htrim⟩
+    noTransverse_of_trimmed hcol (hρ₀.trans hr) hr htrim⟩
 
-theorem hMY_concl_of_trimmed_HC2_R15T
+theorem hMY_concl_of_trimmed
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -79,10 +80,10 @@ theorem hMY_concl_of_trimmed_HC2_R15T
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -108,11 +109,11 @@ theorem hMY_concl_of_trimmed_HC2_R15T
               Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨ρ₀, hρ₀, hρ₀1, hr⟩ :=
-    hNT_concl_of_trimmed_HC2_R15T t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
+    hNT_concl_of_trimmed t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
   exact ⟨ρ₀, hρ₀, hρ₀1, fun r hr0 hr1 htrim =>
-    hMY_concl_of_hNT_MYN t a ha ρ hρ hcvx γU q hsm hMor hneg hbd (hr r hr0 hr1 htrim)⟩
+    hMY_concl_of_hNT t a ha ρ hρ hcvx γU q hsm hMor hneg hbd (hr r hr0 hr1 htrim)⟩
 
-theorem hMY_concl_of_c1_limit_trimmed_HC2_R15T
+theorem hMY_concl_of_c1_limit_trimmed
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -124,10 +125,10 @@ theorem hMY_concl_of_c1_limit_trimmed_HC2_R15T
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -162,16 +163,16 @@ theorem hMY_concl_of_c1_limit_trimmed_HC2_R15T
                 Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, hcol, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses_MR1 (P := P) (g := g) (F := F)
+    trim_collar_of_HC_clauses (P := P) (g := g) (F := F)
       t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
   obtain ⟨⟨Q, hQ⟩, -⟩ :=
-    closed_rank_of_HC_clauses_KP (P := P) (g := g) (F := F)
+    closed_rank_of_HC_clauses (P := P) (g := g) (F := F)
       t a ha ρ hρ hcvx γU q hsm hMor hbd
   refine ⟨ρ₀, hρ₀, hρ₀1, ?_⟩
   intro r hr hr1 v hv hinj hval hchart hder
-  refine hMY_concl_of_hNT_MYN (P := P) (g := g) (F := F)
+  refine hMY_concl_of_hNT (P := P) (g := g) (F := F)
     t a ha ρ hρ hcvx γU q hsm hMor hneg hbd ?_
-  exact noTransverse_of_c1_limit_trimmed_R15T
+  exact noTransverse_of_c1_limit_trimmed
     (E := EuclideanSpace ℝ (Fin 3)) (M := U)
     (q := q) (Q := Q) (r := r) (ρ₀ := ρ₀) (v := v)
     hQ hcol (hρ₀.trans hr) hr hr1.le hv hinj hval hchart hder

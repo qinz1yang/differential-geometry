@@ -74,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
+theorem radial_sublevel_clauses (g : SmoothRiemannianMetric I M)
     {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -121,7 +121,7 @@ theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
     rw [mvfderiv_fun_sub hηd mdifferentiableAt_const, mvfderiv_const, sub_zero, map_smul,
       ← inner_gradientFun (I := I) g η q, smul_eq_mul, inv_mul_cancel₀ hpos.ne']
 
-theorem lc48_exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+theorem exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -178,13 +178,13 @@ theorem lc48_exists_core_packet_repair {N : Type*} [TopologicalSpace N] [Charted
     exists_model_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
       hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V hV hdef hZB hdir hmargin
   obtain ⟨j₁, hj₁⟩ := hHs.2.2.2.2
-  have hcl := radialSublevel_lc36_clauses g hε1 he hclose hlip hW hCW hηW hgrad
+  have hcl := radial_sublevel_clauses g hε1 he hclose hlip hW hCW hηW hgrad
     one_mem_Ioo_oneEighth_three
   rw [← hj₁.2.2.2] at hcl
   exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
     hj₁.2.2.2, hcl⟩
 
-theorem lc48_source_collar_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+theorem source_collar_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -253,7 +253,7 @@ theorem lc48_source_collar_packet_repair {N : Type*} [TopologicalSpace N] [Chart
   have hUW : ∀ x ∈ (j : N → M) '' (U ∩ j.source), x ∈ Wc := by
     rintro _ ⟨y, ⟨hyU, -⟩, rfl⟩
     exact hyU.2.2
-  exact lc48_exists_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
+  exact exists_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
     he hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V
     (hV.mono inter_subset_left) hdef (fun x hx => hZB x (hUW x hx))
     (fun x hx => hdir x (hUW x hx)) hmargin
@@ -274,7 +274,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-theorem lc51_eventually_core_packets
+theorem eventually_core_packets
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
     (hbuffer : Metric.closedBall (n : N) 10 ⊆ U)
@@ -353,7 +353,7 @@ theorem lc51_eventually_core_packets
   obtain ⟨j₁, hjrest⟩ := exists_packet_of_time_one_core (j i) n (Hs 1)
     hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
   exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
-    radialSublevel_lc36_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
+    radial_sublevel_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
       one_mem_Ioo_oneEighth_three⟩
 
 end Sequence

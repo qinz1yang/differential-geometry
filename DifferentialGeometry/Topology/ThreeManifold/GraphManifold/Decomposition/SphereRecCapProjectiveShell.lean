@@ -279,7 +279,7 @@ theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     rw [hrange]
     rintro ⟨x, hx, hxp⟩
     have hxs : x ∈ c.source := hc (ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by norm_num)) hx)
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hx)
     have hxe : x = shellRadial p := c.toOpenPartialHomeomorph.injOn hxs (hsrc p) hxp
     have h1 := one_le_norm_shellRadial p
     rw [← hxe] at h1

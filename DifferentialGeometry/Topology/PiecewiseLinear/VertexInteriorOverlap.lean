@@ -19,14 +19,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_source_target_vertex_interiors_meet
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hsep : ∀ w w', w ≠ w' →
       Disjoint (h '' simplexBody 𝒦' w.1) (G w' '' Cp w'))
     (hDvsub : ∀ w, Dv w ⊆ G w '' Cp w)
@@ -34,7 +34,7 @@ theorem section34_source_target_vertex_interiors_meet
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦))
-    (w : Section34VertexIndex 𝒦 𝒦') :
+    (w : VertexIndex 𝒦 𝒦') :
     (h '' interior (src (.vertexBall w)) ∩ interior (Dv w)).Nonempty := by
   classical
   obtain ⟨-, -, -, hcell, -, -, -, -, hcover, -, -, -, -, -, -, -, -, -, -, -,

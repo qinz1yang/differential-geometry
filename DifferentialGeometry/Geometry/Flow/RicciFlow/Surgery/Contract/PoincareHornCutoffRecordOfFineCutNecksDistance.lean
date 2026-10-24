@@ -2,6 +2,44 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepCutoffProducer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Geometry.Neck.CapProfile
+import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+import DifferentialGeometry.Geometry.Neck.Orientation
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 open private nonempty_incomingBackwardNeck_record_of_selected_restrictions from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
@@ -166,9 +204,9 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
           Record.delta = (fun _ => δ) ∧
           Record.order = (fun _ => max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)) ∧
           HEq Record.neck Nrecord ∧ (∀ j, (Record.neck j).scale = Q) ∧
-          (∀ b, (Record.static b).hasLinkedCanonicalWindow_C12X) ∧
+          (∀ b, (Record.static b).hasLinkedCanonicalWindow) ∧
           (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
-          Record.DeepNecks_C12X (5 / 4)) ∧
+          Record.DeepNecks (5 / 4)) ∧
         (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
           riemannianVolumeMeasure ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
@@ -182,7 +220,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
   refine ⟨Cdist, hCdist, fixed, c, hc, εcoarse, hεcoarse, ?_⟩
   intro Dtrace r tol a₀ Ctime ha₀ htol htolsmall hr hfit
   obtain ⟨εold, δold, hεold, hδold, hthreshold⟩ :=
-    exists_uniform_selected_neck_retained_append_backwardDeep_C12X Dtrace r tol a₀ Ctime ha₀ htol
+    exists_uniform_selected_neck_retained_append_backwardDeep Dtrace r tol a₀ Ctime ha₀ htol
       htolsmall hr hfit (θ := 5 / 4) (by norm_num) (by norm_num)
   refine ⟨εold, δold, hεold, hδold, ?_⟩
   intro Dcap hDcap hDfit m accuracy haccuracy ηrecord hηrecord a ha phi hphi
@@ -267,7 +305,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
   have hvol := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hcapNew := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hDistance := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-  have hBdeep : ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X K.toHistory i
+  have hBdeep : ∀ j, Nonempty (IncomingBackwardNeckDeep K.toHistory i
       (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)) (Real.sqrt Q⁻¹)
       (5 / 4)) := by
     clear hfactory hmake hthreshold hrecord hvol hcapNew hDistance htail
@@ -306,13 +344,13 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     have hsc : (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)).scale = Q :=
       hscale j
     simpa only [hsc] using hb
-  have hB := fun j => (hBdeep j).map IncomingBackwardNeckDeep_C12X.toIncomingBackwardNeck
+  have hB := fun j => (hBdeep j).map IncomingBackwardNeckDeep.toIncomingBackwardNeck
   have hBrecord := nonempty_incomingBackwardNeck_record_of_selected_restrictions
     NOriginal hδOriginal hδ1' horderN rotation hmarkN side Nrecord eOriginal hNrecord hB
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows, hRecordCoordinates⟩ :=
     hrecord hBrecord
-  have hRecordDeep : Record.DeepNecks_C12X (5 / 4) :=
-    GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X NOriginal hδOriginal hδ1' horderN
+  have hRecordDeep : Record.DeepNecks (5 / 4) :=
+    GeometricCutoffRecord.deepNecks_of_selected_restrictions NOriginal hδOriginal hδ1' horderN
       rotation hmarkN side Nrecord eOriginal hNrecord hBdeep Record hRecordDelta hRecordOrder
       hRecordNeck hRecordScale
   refine ⟨hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,

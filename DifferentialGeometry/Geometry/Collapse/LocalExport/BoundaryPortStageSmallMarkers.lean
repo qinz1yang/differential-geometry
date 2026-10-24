@@ -39,7 +39,7 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem ratio_bounds_of_cutoff_ne_zero (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex_BAUGP L) (p : X)
     (hp : cgpMarkerCutoff_BAUGP L a p ≠ 0) :
     3 * ρ (cgpMarkerCentre_BAUGP L a) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre_BAUGP L a) / 4 := by
@@ -71,28 +71,28 @@ theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   · linarith only [habs.1]
   · linarith only [habs.2]
 
-theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem cloud_preimage_ratio (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) → X)
-    (hsel : ∀ x ∈ gafCloudEnlarged_BAUGP L Z st, cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st)
+    (sel : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
+    (hsel : ∀ x ∈ stageCloudEnlarged L Z st, projectedGlobalMap L Z (stageTags L Z st)
         (sel x) = x) :
-    ∀ x ∈ gafCloud_BAUGP L Z st, ∀ q, (gafStageQ_BAUGP L Z st).starProjection (cgpGlobalMap_BAUGP L
+    ∀ x ∈ stageCloud L Z st, ∀ q, (stageTarget L Z st).starProjection (globalBlockMap L
         Z q) = x →
       3 / 5 * ρ q ≤ ρ (sel x) := by
   have hΔ0 : 0 ≤ Δ := zero_le_one.trans hΔ
   intro x hx q hq
-  rw [gafStageQ_starProjection_globalMap_BAUGP] at hq
-  have hxe := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hx
+  rw [stage_target_star_projection_global_map] at hq
+  have hxe := cloud_subset_enlarged L Z hΔ0 st hx
   have hsx := hsel x hxe
   fin_cases st
   · have huniv := cgpProjMap_univ_GAF_BAUGP L Z
-    have hq' : cgpGlobalMap_BAUGP L Z q = x := by
+    have hq' : globalBlockMap L Z q = x := by
       rw [← huniv]
       exact hq
-    have hs' : cgpGlobalMap_BAUGP L Z (sel x) = x := by
+    have hs' : globalBlockMap L Z (sel x) = x := by
       rw [← huniv]
       exact hsx
-    have hr := (fc04_first_cloud_scale_BAUGP L Z (L' := 0) (sg := 1) zero_le_one
+    have hr := (first_cloud_scale_control L Z (L' := 0) (sg := 1) zero_le_one
       (by norm_num only)).1
     have h1 := hr q
     have h2 := hr (sel x)
@@ -102,24 +102,24 @@ theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       simpa only [one_mul] using h1.symm.trans h2
     rw [← heq]
     linarith only [hρ q]
-  · have hx8 : x ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8 := hxe
-    have hmc := (fc27_edge_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
+  · have hx8 : x ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) '' edgeCoreSet L 8 := hxe
+    have hmc := (edge_marker_scale_on_projected_cloud L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
       (by norm_num only)
-      q (sel x) (by rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q = x from hq]; exact hx8)
-      (by rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (sel x) = x from hsx]; exact hx8)
+      q (sel x) (by rw [show projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q = x from hq]; exact hx8)
+      (by rw [show projectedGlobalMap L Z (zeroSlimEdgeTags L Z) (sel x) = x from hsx]; exact hx8)
       (by
-        rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q = x from hq,
-          show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (sel x) = x from hsx, dist_self,
+        rw [show projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q = x from hq,
+          show projectedGlobalMap L Z (zeroSlimEdgeTags L Z) (sel x) = x from hsx, dist_self,
           zero_mul])
     exact hmc.1
-  · have hx8 : x ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8 := hxe
-    have hmc := (fc27_slim_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
+  · have hx8 : x ∈ projectedGlobalMap L Z (zeroSlimTags L Z) '' slimCoreSet L 8 := hxe
+    have hmc := (slim_marker_scale_on_projected_cloud L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
       (by norm_num only)
-      q (sel x) (by rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q = x from hq]; exact hx8)
-      (by rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx]; exact hx8)
+      q (sel x) (by rw [show projectedGlobalMap L Z (zeroSlimTags L Z) q = x from hq]; exact hx8)
+      (by rw [show projectedGlobalMap L Z (zeroSlimTags L Z) (sel x) = x from hsx]; exact hx8)
       (by
-        rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q = x from hq,
-          show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx, dist_self,
+        rw [show projectedGlobalMap L Z (zeroSlimTags L Z) q = x from hq,
+          show projectedGlobalMap L Z (zeroSlimTags L Z) (sel x) = x from hsx, dist_self,
           zero_mul])
     exact hmc.1
 

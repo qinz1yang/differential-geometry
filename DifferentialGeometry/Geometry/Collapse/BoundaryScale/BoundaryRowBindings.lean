@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem bsa01_clauses_except_II :
+theorem collar_pinching_and_volume_bounds :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       (∀ (i : Fin B.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →
@@ -78,7 +78,7 @@ theorem bsa01_clauses_except_II :
   · intro i
     exact B.torus_area_le_four_pi_mul_sq hδc i
 
-theorem bsa04_row :
+theorem standing_inequality_and_derivative_bounds :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
       boundaryVolumeCollapsed W g δ → ∀ {A : ℝ → ℝ}, curvatureDerivativesControlled g K A δ →
@@ -106,7 +106,7 @@ theorem bsa04_row :
   exact curvatureDerivativeNorm_le_on_firstVolumeScale_ball g hderiv
     (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 3) hn) hδn' hstand hCn hwn hwc
 
-theorem bsa04_row_counterexample :
+theorem row_counterexample :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
       (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
@@ -118,7 +118,7 @@ theorem bsa04_row_counterexample :
           ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
             curvatureDerivativeNorm (g n) k q ≤
               boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row.{u}
+  obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder n hn p
   have hn1 : 1 ≤ n := le_trans (by norm_num) hn
@@ -147,7 +147,7 @@ theorem two_mul_firstVolumeScale_lt_toReal_of_standing (W : CompactCarrier.{u})
   have hlt := (ENNReal.ofReal_lt_iff_lt_toReal (by positivity) htop).mp hstand
   nlinarith
 
-theorem bsa06_clauses_of_scale :
+theorem clauses_of_scale :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → NearlyCuspidalBoundary W g K δ →
@@ -172,7 +172,7 @@ theorem bsa06_clauses_of_scale :
           n / 2 < (distanceToBoundary W g p).toReal / ρ p ∧
           ∀ b : ℝ, b ≤ n / 2 →
             riemannianBallOf g p (b * ρ p) ⊆ W.model.interior W.Carrier) := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row.{u}
+  obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
   refine ⟨min δS δG, lt_min hδS hδG, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA n w' hn hδn hwn hwc ρ hρ hρu p
@@ -251,7 +251,7 @@ theorem bsa06_row :
               ∀ b : ℝ, b ≤ n / 2 →
                 riemannianBallOf g p (b * ρ p) ⊆ W.model.interior W.Carrier) := by
   obtain ⟨δH, hδH, hH⟩ := H_bsa05.{u}
-  obtain ⟨δC, hδC, hC⟩ := bsa06_clauses_of_scale.{u}
+  obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA Λ w n hΛ hw hwc hn h2S hnw hδn hδa
   obtain ⟨ρ, hsm, hpos, hbd, hlip, hcol⟩ := hH W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B
@@ -267,7 +267,7 @@ theorem bsa06_row :
   exact hC W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B hcoll hderiv hA hn hδn hnw hw'c
     ρ hpos fun p => (hbd p).2
 
-theorem bsa06_row_eventually :
+theorem row_eventually :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -306,8 +306,8 @@ theorem bsa06_row_eventually :
                       (W n).model.interior (W n).Carrier)) ∧
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually.{u}
-  obtain ⟨δC, hδC, hC⟩ := bsa06_clauses_of_scale.{u}
+  obtain ⟨δH, hδH, hH⟩ := eventually_exists_smooth_firstVolumeScale_between.{u}
+  obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc

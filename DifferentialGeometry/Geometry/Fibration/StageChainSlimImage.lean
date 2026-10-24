@@ -25,7 +25,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem ratio_lt_of_full_block_ZSP35 {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem marker_ratio_bounds_of_perturbation {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (v : H →L[ℝ] ℝ) (hu : ‖u‖ ≤ 1)
     (hv : ‖v‖ ≤ 1) {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
     (hc₃ : c₃ < 1 / 100) (huF : u F = R • η) (hvF : v F = R) (hη : ‖η‖ ≤ 7 / 2 * ℓ)
@@ -69,14 +69,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-def zsp04SlimSlabs_ZSP35 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def zsp04SlimSlabs (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set X :=
   ⋃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
     {p | p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 35 / 10 * 10 ^ 5 * Δ}
 
-theorem isOpen_gaf07SlimRatio_ZSP35 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
-    s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gaf07SlimRatio_G47 P) := by
+theorem isOpen_gaf07SlimRatio (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
+    s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (gaf07SlimRatio P) := by
   refine isOpen_iUnion fun i => ?_
   rw [ofPred_and]
   exact (isOpen_lt continuous_const
@@ -92,74 +92,74 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem slim_first_inclusion_ZSP35 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem slim_slab_image_subset_ratio (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       35 / 10 * 10 ^ 5 * Δ) :
-    (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio_G47 P := by
+    (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio P := by
   obtain ⟨-, hΔ, -⟩ := C.std
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   have hpi' : p ∈ ball i.1 (1000000 * Δ * ρ i.1) := by
     convert hpi using 2
     norm_num
-  obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block_G47 i hpi' (by nlinarith)
-  have key := ratio_lt_of_full_block_ZSP35
+  obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block i hpi' (by nlinarith)
+  have key := marker_ratio_bounds_of_perturbation
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (norm_blockVectorCLM_le _) (norm_blockMarkerCLM_le _) (hρ i.1) hℓ (by linarith) hu hv
     (by rw [norm_planeAxis]; linarith) (C.stage_error_lt.2.2 p) (hρ p) hsc
   refine mem_iUnion.mpr ⟨i, ?_⟩
-  have hm := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hm := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
   rw [mem_ofPred_eq, hm, hw]
   exact key
 
-def slimSlabImage_ZSP35 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+def slimSlabImage (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ''
-    zsp04SlimSlabs_ZSP35 P
+    zsp04SlimSlabs P
 
-theorem zsp04_slab_image_ZSP35 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
-    IsCompact (zsp04SlimSlabs_ZSP35 P) ∧ IsCompact C.slimSlabImage_ZSP35 ∧
-    C.slimSlabImage_ZSP35 ⊆ gaf07SlimRatio_G47 P ∧
+theorem slab_image (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+    IsCompact (zsp04SlimSlabs P) ∧ IsCompact C.slimSlabImage ∧
+    C.slimSlabImage ⊆ gaf07SlimRatio P ∧
     (∃ Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsCompact Kb ∧
-      C.slimSlabImage_ZSP35 ⊆ interior Kb ∧ Kb ⊆ gaf07SlimRatio_G47 P ∧
+      C.slimSlabImage ⊆ interior Kb ∧ Kb ⊆ gaf07SlimRatio P ∧
       IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ⁻¹'
         Kb)) ∧
     IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ⁻¹'
-      C.slimSlabImage_ZSP35) ∧
-    (P.slim.centres = ∅ → zsp04SlimSlabs_ZSP35 P = ∅ ∧ C.slimSlabImage_ZSP35 = ∅) := by
+      C.slimSlabImage) ∧
+    (P.slim.centres = ∅ → zsp04SlimSlabs P = ∅ ∧ C.slimSlabImage = ∅) := by
   obtain ⟨-, hΔ1, -⟩ := C.std
   have hΔ : 0 < Δ := by linarith only [hΔ1]
-  have hS : IsCompact (zsp04SlimSlabs_ZSP35 P) :=
-    isCompact_iUnion_slimSlab_GAFS P.toLocalChartFamily hΔ (by nlinarith only [hΔ, hΔ1])
+  have hS : IsCompact (zsp04SlimSlabs P) :=
+    isCompact_iUnion_slimSlab P.toLocalChartFamily hΔ (by nlinarith only [hΔ, hΔ1])
   have hcont : Continuous
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) :=
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.continuous.comp
       C.stage_smooth.2.2.continuous
-  have hI : IsCompact C.slimSlabImage_ZSP35 := hS.image hcont
-  have hsub : C.slimSlabImage_ZSP35 ⊆ gaf07SlimRatio_G47 P := by
+  have hI : IsCompact C.slimSlabImage := hS.image hcont
+  have hsub : C.slimSlabImage ⊆ gaf07SlimRatio P := by
     rintro _ ⟨p, hp, rfl⟩
     obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-    exact C.slim_first_inclusion_ZSP35 i hi.1 hi.2
-  obtain ⟨δ', hδ', hth⟩ := hI.exists_cthickening_subset_open (isOpen_gaf07SlimRatio_ZSP35 P) hsub
-  have hK : IsCompact (cthickening δ' C.slimSlabImage_ZSP35) := hI.cthickening
-  refine ⟨hS, hI, hsub, ⟨cthickening δ' C.slimSlabImage_ZSP35, hK, ?_, hth,
-    (C.gaf07_proper_G47 2 univ).2 _ hK⟩, (C.gaf07_proper_G47 2 univ).2 _ hI, fun h0 => ?_⟩
+    exact C.slim_slab_image_subset_ratio i hi.1 hi.2
+  obtain ⟨δ', hδ', hth⟩ := hI.exists_cthickening_subset_open (isOpen_gaf07SlimRatio P) hsub
+  have hK : IsCompact (cthickening δ' C.slimSlabImage) := hI.cthickening
+  refine ⟨hS, hI, hsub, ⟨cthickening δ' C.slimSlabImage, hK, ?_, hth,
+    (C.proper 2 univ).2 _ hK⟩, (C.proper 2 univ).2 _ hI, fun h0 => ?_⟩
   · exact (self_subset_thickening hδ' _).trans
       (interior_maximal (thickening_subset_cthickening _ _) isOpen_thickening)
-  · have hS0 : zsp04SlimSlabs_ZSP35 P = ∅ := by
+  · have hS0 : zsp04SlimSlabs P = ∅ := by
       refine eq_empty_iff_forall_notMem.mpr fun p hp => ?_
       obtain ⟨i, -⟩ := mem_iUnion.mp hp
       have hi := (Set.Finite.mem_toFinset _).mp i.2
       have h0' : P.toLocalChartFamily.slim.centres = ∅ := h0
       exact (Set.eq_empty_iff_forall_notMem.mp h0') _ hi
     refine ⟨hS0, ?_⟩
-    rw [slimSlabImage_ZSP35, hS0, image_empty]
+    rw [slimSlabImage, hS0, image_empty]
 
 end Gaf02Chain
 
@@ -169,12 +169,12 @@ local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank 
 
 variable {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem zsp04_slab_image_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem slab_image
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) :
-    IsCompact C.slimSlabImage_ZSP35 ∧
-    C.slimSlabImage_ZSP35 ⊆ gaf07SlimRatio_G47 P.toLocalChartPackets ∧
-    (P.slim.centres = ∅ → C.slimSlabImage_ZSP35 = ∅) ∧
+    IsCompact C.slimSlabImage ∧
+    C.slimSlabImage ⊆ gaf07SlimRatio P.toLocalChartPackets ∧
+    (P.slim.centres = ∅ → C.slimSlabImage = ∅) ∧
     ∀ j (hj : j ∈ P.slim.centres),
     ∃ (F : Type) (_ : TopologicalSpace F) (_ : ChartedSpace (Fin (Module.finrank ℝ E3 -
         Module.finrank ℝ ℝ) → ℝ) F),
@@ -186,9 +186,9 @@ theorem zsp04_slab_image_C14Z_ZSP35
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ (P.slim.centre j hj).coord x = a} := by
   obtain ⟨-, hΔ1, -⟩ := C.std
   have hΔ : 0 < Δ := by linarith only [hΔ1]
-  obtain ⟨-, hI, hsub, -, -, h0⟩ := C.zsp04_slab_image_ZSP35
+  obtain ⟨-, hI, hsub, -, -, h0⟩ := C.slab_image
   refine ⟨hI, hsub, fun h => (h0 h).2, fun j hj => ?_⟩
-  obtain ⟨F, tF, cF, hF, hc, hcon, htype, hemb⟩ := P.slim_fibre_smooth_type_FPRE hΔ hj
+  obtain ⟨F, tF, cF, hF, hc, hcon, htype, hemb⟩ := P.slim_fibre_smooth_type hΔ hj
   exact ⟨F, tF, cF, hF, hc, hcon, htype, fun a ha => hemb a (by nlinarith only [ha, hΔ])⟩
 
 end Final

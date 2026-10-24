@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.LocalUpperBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Monotonicity
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -146,7 +147,7 @@ theorem exists_test_volume_lower_of_regular_endpoint_block
         ENNReal.ofReal ((θ * (ρ / 2)) ^ 3 / C₀) := mul_le_mul_left hhalf _
     _ = V := by
       rw [mul_comm (ENNReal.ofReal (C₀ / (θ * (ρ / 2)) ^ 3)) V, mul_assoc,
-        ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, ENNReal.ofReal_one, mul_one]
+        ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
     _ ≤ _ := measure_mono (riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

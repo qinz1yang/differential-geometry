@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,14 +23,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 open Set Function Metric Topology
 
-theorem preimage_subset_interior_of_relInterior_OBD {Y Z : Type*} [TopologicalSpace Y]
+theorem preimage_subset_interior_of_relInterior {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {R T K : Set Z} (hr : range ι = R)
-    (hT : T ⊆ relInterior_BIF R K) : ι ⁻¹' T ⊆ interior (ι ⁻¹' K) := by
+    (hT : T ⊆ relInterior R K) : ι ⁻¹' T ⊆ interior (ι ⁻¹' K) := by
   let e : Y ≃ₜ R := hι.toHomeomorph.trans (Homeomorph.setCongr hr)
   intro x hx
   obtain ⟨y, hy, hyx⟩ := hT hx
@@ -40,7 +40,7 @@ theorem preimage_subset_interior_of_relInterior_OBD {Y Z : Type*} [TopologicalSp
   rw [e.preimage_interior] at h2
   exact h2
 
-theorem isCompact_preimage_of_subset_range_OBD {Y Z : Type*} [TopologicalSpace Y]
+theorem isCompact_preimage_of_subset_range {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {K : Set Z} (hK : IsCompact K)
     (hKr : K ⊆ range ι) : IsCompact (ι ⁻¹' K) :=
   hι.isInducing.isCompact_iff.2 (by rwa [image_preimage_eq_of_subset hKr])
@@ -53,7 +53,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -61,14 +61,14 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_stageGeometry74b_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_stageGeometry74b (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))
     (zc : BoundaryZeroCuspExit74b C.toChain dec) : Nonempty (BoundaryStageGeometry74b zc) := by
   classical
-  obtain ⟨Qc, ιc, hc, hrc⟩ := C.exists_circleStage_OBD dec
-  obtain ⟨Qs, ιs, hs, hrs⟩ := C.exists_slimStage_OBD dec
-  obtain ⟨E, ιe, he, hre, hh, hl⟩ := C.exists_edgeStage_OBD dec hint
+  obtain ⟨Qc, ιc, hc, hrc⟩ := C.exists_circleStage dec
+  obtain ⟨Qs, ιs, hs, hrs⟩ := C.exists_slimStage dec
+  obtain ⟨E, ιe, he, hre, hh, hl⟩ := C.exists_edgeStage dec hint
   have hK₃sub : dec.slim.K₃ ⊆ range ιs := by
     intro y hy
     obtain ⟨k, hk⟩ := mem_iUnion.1 hy
@@ -81,40 +81,40 @@ theorem exists_stageGeometry74b_OBD (dec : BoundaryActualDecompositionV2b C.toCh
   have hP₀ : C.toChain.stageMap 0 '' dec.slim.remainder ⊆ range ιc := by
     rw [hrc, ← dec.bases.image_eq 0]
     exact image_mono geom.pieces.2.2.2.1
-  have hD₃ : IsCompact (dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc) := by
-    have hKc : IsCompact dec.slim.K₃ := dec.slim.isCompact_K₃_BIFc
+  have hD₃ : IsCompact (dec.slim.K₃ ∩ dec.bases.slimBaseDomain) := by
+    have hKc : IsCompact dec.slim.K₃ := dec.slim.isCompact_K₃
     have hcl : IsClosed C.toChain.M₁_BIFc := isOpen_interior.isClosed_compl
     have hKb : dec.slim.K₃ ⊆ dec.bases.base 2 := hrs ▸ hK₃sub
     have h1 : IsCompact (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.slim.K₃) :=
       dec.bases.proper 2 _ hKb hKc
     have h2 : IsCompact (C.toChain.M₁_BIFc ∩ (dec.bases.source 2 ∩
         C.toChain.stageMap 2 ⁻¹' dec.slim.K₃)) := h1.inter_left hcl
-    have h3 := h2.image (C.contMDiff_stageMap_OBD 2).continuous
+    have h3 := h2.image (C.contMDiff_stageMap 2).continuous
     have h4 : C.toChain.stageMap 2 '' (C.toChain.M₁_BIFc ∩ (dec.bases.source 2 ∩
         C.toChain.stageMap 2 ⁻¹' dec.slim.K₃)) =
-        dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc := by
+        dec.slim.K₃ ∩ dec.bases.slimBaseDomain := by
       rw [← inter_assoc, image_inter_preimage, inter_comm]
       rfl
     rwa [h4] at h3
   let slim : SlimStage74 W :=
     { toStageProj74 := Qs
-      C₃ := ιs ⁻¹' dec.bases.slimBaseDomain_BIFc
-      slabImage := ιs ⁻¹' (C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs_BIF))
+      C₃ := ιs ⁻¹' dec.bases.slimBaseDomain
+      slabImage := ιs ⁻¹' (C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs))
       facePoints := ιs ⁻¹' (C.toChain.stageMap 2 ''
         (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) }
   have hreq : slim.slabImage ∪ slim.facePoints ⊆ interior (ιs ⁻¹' dec.slim.K₃) :=
     union_subset
-      (preimage_subset_interior_of_relInterior_OBD hs.emb hrs dec.slim.slabs_subset)
-      (preimage_subset_interior_of_relInterior_OBD hs.emb hrs dec.slim.faces_subset)
+      (preimage_subset_interior_of_relInterior hs.emb hrs dec.slim.slabs_subset)
+      (preimage_subset_interior_of_relInterior hs.emb hrs dec.slim.faces_subset)
   let cut : StageCutChoice74 (assembleBoundaryStages74 zc.zero zc.cusp slim E Qc) :=
     { K₃ := ιs ⁻¹' dec.slim.K₃
-      D₃ := ιs ⁻¹' (dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc)
+      D₃ := ιs ⁻¹' (dec.slim.K₃ ∩ dec.bases.slimBaseDomain)
       C₂ := ιe ⁻¹' (C.toChain.stageMap 1 '' dec.slim.edgePiece)
       C₁ := ιc ⁻¹' (C.toChain.stageMap 0 '' dec.slim.remainder)
       edgeBaseOpen := if ιe ⁻¹' (C.toChain.stageMap 1 '' dec.slim.edgePiece) = ∅ then ⊥ else ⊤
       circleBaseOpen := ⊤
-      K₃_compact := isCompact_preimage_of_subset_range_OBD hs.emb dec.slim.isCompact_K₃_BIFc hK₃sub
-      D₃_compact := isCompact_preimage_of_subset_range_OBD hs.emb hD₃
+      K₃_compact := isCompact_preimage_of_subset_range hs.emb dec.slim.isCompact_K₃ hK₃sub
+      D₃_compact := isCompact_preimage_of_subset_range hs.emb hD₃
         (inter_subset_left.trans hK₃sub)
       D₃_eq := rfl
       K₃_req := hreq
@@ -127,7 +127,7 @@ theorem exists_stageGeometry74b_OBD (dec : BoundaryActualDecompositionV2b C.toCh
           exact trivial
       C₁_sub := fun _ _ => trivial
       edgeBaseOpen_empty := fun h => by simp only [h, ite_true] }
-  have hDimg : ιs '' cut.D₃ = dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc :=
+  have hDimg : ιs '' cut.D₃ = dec.slim.K₃ ∩ dec.bases.slimBaseDomain :=
     image_preimage_eq_of_subset (inter_subset_left.trans hK₃sub)
   have hC₂img : ιe '' cut.C₂ = C.toChain.stageMap 1 '' dec.slim.edgePiece :=
     image_preimage_eq_of_subset hP₂
@@ -168,8 +168,8 @@ theorem exists_stageGeometry74b_OBD (dec : BoundaryActualDecompositionV2b C.toCh
       cut_D₃ := hDimg
       cut_C₂ := hC₂img
       cut_C₁ := hC₁img
-      comp := (actualComponentEquiv_OCL ιs hs.emb cut.D₃).trans
-        (actualComponentEquivOfEq_OCL hDimg)
+      comp := (actualComponentEquiv ιs hs.emb cut.D₃).trans
+        (actualComponentEquivOfEq hDimg)
       comp_eq := fun c => by simp
       edgePiece_eq := hep }
   exact ⟨G⟩

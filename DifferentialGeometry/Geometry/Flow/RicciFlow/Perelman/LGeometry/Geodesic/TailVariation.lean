@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
+import DifferentialGeometry.Geometry.Metric.Defs
 
 section
 

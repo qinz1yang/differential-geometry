@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedTPC11KX
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -49,7 +51,7 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-def GuardedConeLeaf_C11KX : Prop :=
+def GuardedConeLeaf : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -73,14 +75,14 @@ def GuardedConeLeaf_C11KX : Prop :=
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      GuardKX (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).toHistory.event j).incoming.flow.scalar v
         (A.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         C * ((H n).toHistory.event j).incoming.flow.scalar t
           (A.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t y → GuardKX_C11KX (Rtop n) (q n) C (s n) t y →
+      q n < (G n).flow.scalar t y → GuardKX (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount,
       Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
@@ -110,7 +112,7 @@ def GuardedConeLeaf_C11KX : Prop :=
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
       let time : Icc (0 : ℝ) A.horizon := ⟨t, (H n).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U n, GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      ∀ z ∈ U n, GuardKX (Rtop n) (q n) C (s n) t z →
       ∀ (y : (A.toHistory.stageAt time).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
@@ -128,7 +130,7 @@ def GuardedConeLeaf_C11KX : Prop :=
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a)
 
-def GuardedTTCLeaf_C11KX : Prop :=
+def GuardedTTCLeaf : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -150,14 +152,14 @@ def GuardedTTCLeaf_C11KX : Prop :=
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), a n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t z →
+      GuardKX (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
         C * ((H n).event j).incoming.flow.scalar t
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
     (_ : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (last n)) (s n), a n ≤ t → q n < (G n).flow.scalar t y →
-      GuardKX_C11KX (Rtop n) (q n) C (s n) t y →
+      GuardKX (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
@@ -250,12 +252,12 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KX {P : OrientedThr
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
-    (hS2 : GuardedTTCLeaf_C11KX.{u}) : GuardedTL2Leaf_C11KX.{u} := by
+theorem guardedTL2Leaf_of_cone_ttc (hS1 : GuardedConeLeaf.{u})
+    (hS2 : GuardedTTCLeaf.{u}) : GuardedTL2Leaf.{u} := by
   intro H time A G L hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU
     htrace hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   let Q : ℕ → ℝ := fun i => (A i).flow.scalar (time i) (x i).val
-  choose c' hac' hc' hg' using fun i => exists_guard_window_C11KX.{u} (A i) (q i) Ctime (a i) (ha i)
+  choose c' hac' hc' hg' using fun i => exists_guard_window.{u} (A i) (q i) Ctime (a i) (ha i)
   have hgr' : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       c' i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
@@ -299,10 +301,10 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * Q i)) :=
       mul_pos (by norm_num) (div_pos hlpr (hsQ.trans_le hs2))
-    exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
+    exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_C11KX.{u} (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, htail⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB.{u}
+    exists_terminal_scalar_escape_radius_of_derivative_bounds_window.{u}
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => Q i) hQpos Cgrad q hqQ U c' hc' hgr' hUt
@@ -418,7 +420,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (fun i => (A (ind i)).flow.scalar (time (ind i)))
     (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
     (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-    (@age_comp_C11KS2 (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
+    (@age_comp (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
     (fun i j => hderiv (ind i) j) (fun i => hfinal (ind i))
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
@@ -434,7 +436,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
       (fun i => (A (ind i)).flow.scalar (time (ind i)))
       (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-      (@age_comp_C11KS2 (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
+      (@age_comp (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
       (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i)) hrho
       (fun i => hUrho (ind i)) (by
@@ -466,9 +468,9 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-theorem shortSLT_guarded_of_cone_ttc_tc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
-    (hS2 : GuardedTTCLeaf_C11KX.{u}) (hT4 : GuardedTCLeaf_C11KX.{u}) {θ : ℝ} (hθ : 0 < θ) :
-    ShortSLTGuarded_C11KX.{u} θ :=
-  shortSLT_guarded_of_TL2_TC_C11KX.{u} (guardedTL2Leaf_of_cone_ttc_C11KX.{u} hS1 hS2) hT4 hθ
+theorem shortSLT_guarded_of_cone_ttc_tc (hS1 : GuardedConeLeaf.{u})
+    (hS2 : GuardedTTCLeaf.{u}) (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) :
+    ShortSLTGuarded.{u} θ :=
+  shortSLTGuarded_of_traceLocalLimit_traceChain.{u} (guardedTL2Leaf_of_cone_ttc.{u} hS1 hS2) hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -19,7 +19,7 @@ theorem section34CarrierSupport_subset_of_subdivision
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {s t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
     (hst : convexHull ℝ (s : Set Ea) ⊆ convexHull ℝ (t : Set Ea)) :
-    Section34CarrierSupport 𝒦' s ⊆ Section34CarrierSupport 𝒦 t := by
+    CarrierSupport 𝒦' s ⊆ CarrierSupport 𝒦 t := by
   classical
   intro x hx
   obtain ⟨v, hvs, hx⟩ := mem_iUnion₂.mp hx
@@ -74,7 +74,7 @@ theorem exists_finite_subdivision_carrier_assignment
     ∃ car : 𝒦'.complex.faces → Finset Ea,
       (∀ s, car s ∈ 𝒦.complex.faces) ∧
       (∀ s, convexHull ℝ (s.1 : Set Ea) ⊆ convexHull ℝ (car s : Set Ea)) ∧
-      (∀ s, Section34CarrierSupport 𝒦' s.1 ⊆ Section34CarrierSupport 𝒦 (car s)) ∧
+      (∀ s, CarrierSupport 𝒦' s.1 ⊆ CarrierSupport 𝒦 (car s)) ∧
       ∀ t : Finset Ea, {s | car s = t}.Finite := by
   classical
   choose car hcar hcontain using fun s : 𝒦'.complex.faces => hsub.exists_face_subset s.2
@@ -87,20 +87,20 @@ theorem exists_subdivision_with_finite_carrier_assignment [FiniteDimensional ℝ
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h𝒦 : IsCombinatorialManifold 3 𝒦.complex)
     (O : ι → Set M₁) (hO : ∀ i, IsOpen (O i)) (hcover : U ⊆ ⋃ i, O i) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
-      (∀ s ∈ 𝒦'.complex.faces, ∃ i, Section34CarrierSupport 𝒦' s ⊆ O i) ∧
+      (∀ s ∈ 𝒦'.complex.faces, ∃ i, CarrierSupport 𝒦' s ⊆ O i) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, Section34CarrierSupport 𝒦' w.1 ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, CarrierSupport 𝒦' w.1 ⊆ CarrierSupport 𝒦 (car w)) ∧
       ∀ t : Finset Ea, {w | car w = t}.Finite := by
   classical
   obtain ⟨𝒦', hsub, hmap, hman, hsmall⟩ :=
     exists_isSubdivision_section34CarrierSupport_subset hU 𝒦 h𝒦 O hO hcover
   obtain ⟨car, hcar, hcontain, hsupport, hfinite⟩ :=
     exists_finite_subdivision_carrier_assignment hsub hmap
-  let f : Section34VertexIndex 𝒦 𝒦' → 𝒦'.complex.faces := fun w => ⟨w.1, w.2.1⟩
+  let f : VertexIndex 𝒦 𝒦' → 𝒦'.complex.faces := fun w => ⟨w.1, w.2.1⟩
   refine ⟨𝒦', car ∘ f, hsub, hmap, hman, hsmall, fun w => hcar (f w), ?_,
     fun w => hsupport (f w), ?_⟩
   · intro w

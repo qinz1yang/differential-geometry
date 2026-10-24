@@ -9,7 +9,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-theorem bsa02_stopped_model_cross (κ c : ℝ) {L a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
+theorem stopped_model_cross (κ c : ℝ) {L a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b < L) :
     (∫⁻ s in Ioc 0 b, ENNReal.ofReal
         ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2) s)) *
@@ -27,7 +27,7 @@ theorem bsa02_stopped_model_cross (κ c : ℝ) {L a b : ℝ} (ha : 0 < a) (hab :
     rw [div_self (pow_ne_zero 2 (hs x hx.2.1)), div_self (pow_ne_zero 2 (hs y hy.2.1))]
   have hmeas : Measurable ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2)) :=
     ((modelRadius_continuous _).pow 2).measurable.indicator measurableSet_Ioo
-  exact bsa02_modelVolume_cross (Measure.dirac ()) (fun _ t => modelRadius (-(κ ^ 2)) t ^ 2)
+  exact modelVolume_cross (Measure.dirac ()) (fun _ t => modelRadius (-(κ ^ 2)) t ^ 2)
     (fun _ => Ioo 0 c) κ
     (fun t => ∫⁻ s in Ioc 0 t, ENNReal.ofReal
       ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2) s))

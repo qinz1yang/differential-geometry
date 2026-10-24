@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -51,7 +52,7 @@ theorem finite_history_concatenation
         ((heq_of_eq ((K.finalSlab ht).timeTranslate_initial_metric c)).trans
         ((heq_of_eq (K.final_initial ht)).trans L.metric_heq.symm)))
     let J := L.history.extendHorizon (K.horizon+c) hhor S hi
-    refine ⟨J,L.isPrefix.trans (actual_closed_extension_preserves_prefix L.history hhor S hi),
+    refine ⟨J,L.isPrefix.trans (closed_extension_preserves_prefix L.history hhor S hi),
       rfl,L.count_eq,history_control_extend L.history L.control hhor S hi,
       L.stage_eq,L.metric_heq⟩
   · have heq : L.history.horizon = K.horizon+c := by
@@ -69,9 +70,9 @@ theorem marked_finite_history_concatenation {P : OrientedThreeStage.{u}} {g : P.
     ∃ (J : RetainedCoreHistory.{u}) (A' : InitialIdentification P g J.toHistory),
       A.IsPrefixOf A' ∧ J.horizon = K.horizon + H.time (Fin.last H.eventCount) ∧
       J.eventCount = H.eventCount + K.eventCount ∧ HistoryEventControl J ∧
-      ∀ i, DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
+      ∀ i, DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
   obtain ⟨J,hp,hj,hn,hc,-,-⟩ := finite_history_concatenation H K hH hK hs hm hB
-  obtain ⟨A',ha⟩ := marking_of_actual_prefix A hp
+  obtain ⟨A',ha⟩ := marking_of_prefix A hp
   exact ⟨J,A',ha,hj,hn,hc,fun i => controlled_event_geometry (J.coreEvent i) (hc i)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery

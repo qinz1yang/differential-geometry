@@ -10,12 +10,12 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem PairedComparisonPacket.isOpenMap_distanceCoordinates_one
+theorem PairedAngleComparison.isOpenMap_distanceCoordinates_one
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {a₀ A δ : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω) (hVopen : IsOpen V)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))
@@ -51,12 +51,12 @@ theorem PairedComparisonPacket.isOpenMap_distanceCoordinates_one
   obtain ⟨zV, hzU, rfl⟩ := hεW ((ball_subset_ball (show r ≤ ε by linarith)) hz)
   exact ⟨zV, hzU, hfz⟩
 
-theorem PairedComparisonPacket.isOpenMap_distanceCoordinates
+theorem PairedAngleComparison.isOpenMap_distanceCoordinates
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {a₀ A δ : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω) (hVopen : IsOpen V)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))

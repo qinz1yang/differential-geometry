@@ -13,20 +13,20 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem ckErr_localPull_S98 (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
+theorem ckErr_localPull (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M']
     [IsManifold (𝓡 3) ∞ M'] [T2Space M']
     (m : SmoothRiemannianMetric (𝓡 3) M') (ψ : N → M') (hψ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ψ)
     (hψs : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ) (φ : H.Carrier → N) (W : Opens H.Carrier)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    ckErr_S45 H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
-      ckErr_S45 H m c (fun z => ψ (φ z)) j p := by
+    metricPullbackError H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
+      metricPullbackError H m c (fun z => ψ (φ z)) j p := by
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  change ckErr_O19 H _ c φ j p = ckErr_O19 H m c _ j p
-  unfold ckErr_O19
+  change ckErr H _ c φ j p = ckErr H m c _ j p
+  unfold ckErr
   congr 1
-  refine iteratedMetricCovariantDerivative_congr_open_O19 H.metric _ _ W.isOpen ?_ j p hp
+  refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq
   have key : localPullInner (I := 𝓡 3) (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) φ q =
       localPullInner (I := 𝓡 3) m (fun z => ψ (φ z)) q := by

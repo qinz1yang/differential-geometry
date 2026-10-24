@@ -40,7 +40,7 @@ local instance instMetricC_FAM
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem LocalChartPacketsZ.zero_shell_rank_FAM
+theorem LocalChartPacketsZ.zero_shell_rank
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {c : X} (hc : c ∈ P.zero.centres) {q : X}
     (hq1 : (P.zero.zero c hc).radius / 10 ≤ dist c q)
@@ -55,7 +55,7 @@ theorem LocalChartPacketsZ.zero_shell_rank_FAM
     (by norm_num) h
   omega
 
-theorem LocalChartPackets.zero_curvature_of_buffer_FAM
+theorem LocalChartPackets.zero_curvature_of_buffer
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hL : 400 * V ≤ Lmax) {c : X} (hc : c ∈ P.zero.centres) :
     ∀ y ∈ ball c (400 * (P.zero.zero c hc).radius),
@@ -69,7 +69,7 @@ theorem LocalChartPackets.zero_curvature_of_buffer_FAM
     have : V * ρ c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hV) hρc.le
     linarith
   have hsub : 400 * (P.zero.zero c hc).radius ≤ 400 * V * ρ c := by nlinarith
-  have hbuf := P.sectional_buffer (400 * V) (by positivity) hL c y (ball_subset_ball hsub hy)
+  have hbuf := P.sectional_buffer (400 * V) (by positivity) hL c y (_root_.Metric.ball_subset_ball hsub hy)
   refine hbuf.mono ?_
   have he : (1 / 60 : ℝ) ^ 2 * ((P.zero.zero c hc).radius)⁻¹ ^ 2 =
       ((60 * (P.zero.zero c hc).radius) ^ 2)⁻¹ := by
@@ -79,8 +79,8 @@ theorem LocalChartPackets.zero_curvature_of_buffer_FAM
   apply pow_le_pow_left₀ (by positivity)
   nlinarith
 
-theorem LocalChartPacketsC14.edge_section_FAM
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.exists_edge_section
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz) {j : X} (hj : j ∈ P.edge.centres) :
     ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X, Continuous sec ∧
       ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), P.edge.coord j (sec a) = a ∧

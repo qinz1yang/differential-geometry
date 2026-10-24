@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
 import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section

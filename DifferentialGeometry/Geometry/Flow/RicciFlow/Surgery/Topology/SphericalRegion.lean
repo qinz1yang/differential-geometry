@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
 import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

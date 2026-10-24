@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
 
 open DifferentialGeometry.Geometry.Curvature
@@ -16,7 +16,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open scoped Manifold ContDiff
-open Set Topology TopologicalSpace
+open Set _root_.Topology TopologicalSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

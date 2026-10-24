@@ -17,12 +17,12 @@ private theorem delta_le_hundredth {δ : ℝ}
   have h := (le_div_iff₀ (show 0 < 100 * (Fintype.card ι : ℝ) by positivity)).mp hδm
   nlinarith
 
-theorem PairedComparisonPacket.exists_distance_residual_correction
+theorem PairedAngleComparison.exists_distance_residual_correction
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {x : X} {a₀ A δ T : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))
@@ -53,12 +53,12 @@ theorem PairedComparisonPacket.exists_distance_residual_correction
       1 - 3 * δ ^ 2 - 6 * (Fintype.card ι - 1 : ℝ) * δ := by ring
   simpa only [hμeq] using h
 
-theorem PairedComparisonPacket.exists_preimage_in_complete_buffer
+theorem PairedAngleComparison.exists_preimage_in_complete_buffer
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {q : X} {a₀ A δ r : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))
@@ -100,12 +100,12 @@ theorem PairedComparisonPacket.exists_preimage_in_complete_buffer
   apply hd.trans
   exact (div_le_iff₀ hμ).mpr (by nlinarith)
 
-theorem PairedComparisonPacket.ball_subset_distanceCoordinates_image
+theorem PairedAngleComparison.ball_subset_distanceCoordinates_image
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : ι → X} {q : X} {a₀ A δ r : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / (100 * Fintype.card ι))

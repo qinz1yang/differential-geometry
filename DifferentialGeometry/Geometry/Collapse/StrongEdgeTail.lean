@@ -1,5 +1,27 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -47,7 +69,7 @@ theorem exists_kl618_prescribed_one_dimensional_model_tail (hdim : Module.finran
                 ∀ x : X i, (G.toFun x).fst = (F.toFun x).fst := by
   obtain ⟨a₀, ha₀, ha₀e, hker⟩ := exists_prescribed_one_dimensional_model_parameter.{u, 0, w} he heone
   have ha₀one : a₀ < 1 := ha₀e.trans (by linarith)
-  obtain ⟨w₀, hw₀, htail⟩ := exists_kl618_metric_model_tail (I := I) hdim ha₀ ha₀one hΛ₀
+  obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim ha₀ ha₀one hΛ₀
   refine ⟨a₀, ha₀, ha₀e, w₀, hw₀, ?_⟩
   intro w hw hww hwc X mX _ _ _ g hmetric α hα hstand
   filter_upwards [htail w hw hww hwc X g hmetric α hα hstand] with i hi
@@ -94,7 +116,7 @@ theorem exists_strong_edge_cover_tail (hdim : Module.finrank ℝ E = 3)
   obtain ⟨a₀, ha₀, hpar⟩ := exists_finite_strong_edge_cover_riemannian.{u, 0, w, w'} (I := I)
     hβ₂ hβ₂small hΔ hs hssmall
   choose! b₀ hb₀ hdata using hpar
-  obtain ⟨w₀, hw₀, htail⟩ := exists_kl618_metric_model_tail (I := I) hdim (σ := min a₀ (1 / 2))
+  obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim (σ := min a₀ (1 / 2))
     (lt_min ha₀ (by norm_num)) ((min_le_right _ _).trans_lt (by norm_num)) hΛ₀
   refine ⟨a₀, ha₀, b₀, hb₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc X mX _ _ _ g hmetric α hα hstand

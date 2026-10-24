@@ -58,7 +58,7 @@ theorem gafCloud_subset_enlarged (hΔ : 0 ≤ Δ) (st : Fin 3) :
 
 end Defs
 
-theorem gafCloud_mcb_GAF2
+theorem gafCloud_mcb
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
@@ -70,41 +70,41 @@ theorem gafCloud_mcb_GAF2
       sg * ρ (sel x) / (5 / 3) ≤ sg * ρ (sel y) ∧ sg * ρ (sel y) ≤ (5 / 3) * (sg * ρ (sel x)) := by
   fin_cases st
   · intro x hx y hy hd
-    have huniv := cgpProjMap_univ_GAF L Z
+    have huniv := cgpProjMap_univ L Z
     have hx' : cgpGlobalMap L Z (sel x) = x := by
       rw [← huniv]
       exact hsel x hx
     have hy' : cgpGlobalMap L Z (sel y) = y := by
       rw [← huniv]
       exact hsel y hy
-    obtain ⟨hr, -, hmc⟩ := fc04_first_cloud_scale L Z hsg hLsg
+    obtain ⟨hr, -, hmc⟩ := first_cloud_scale L Z hsg hLsg
     have hrx : scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
       rw [← hr, hx']
     have hry : scaleRadius (cgpScaleTag L Z) sg y = sg * ρ (sel y) := by
       rw [← hr, hy']
     have h := hmc x ⟨sel x, hx'⟩ y ⟨sel y, hy'⟩ (by rw [hrx, hry]; exact hd)
     rwa [hrx, hry] at h
-  · exact fc27_edge_cloud_mcb L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg
-  · exact fc27_slim_cloud_mcb L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg
+  · exact edge_cloud_mcb L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg
+  · exact slim_cloud_mcb L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg
 
 variable {Lmax τ γ : ℝ}
 
-local instance instMetricNSC_GAF2
+local instance instMetricNSC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNSC_GAF2
+local instance instChartedNSC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCSC_GAF2
+local instance instMetricCSC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs14_stage_inputs_GAF2
+theorem stage_inputs
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
@@ -128,12 +128,12 @@ theorem cfs14_stage_inputs_GAF2
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
     (gafStageTags P.toLocalChartFamily P.zero st)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hL' : 0 ≤ 128 * εa⁻¹ := by positivity
   refine ⟨gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le st,
     (isCompact_range hc).totallyBounded.subset (image_subset_range _ _),
     ⟨sg * m, sg * M, mul_pos hsg hm, fun x _ => mul_le_mul_of_nonneg_left (hmM _).1 hsg.le,
       fun x _ => mul_le_mul_of_nonneg_left (hmM _).2 hsg.le⟩,
-    gafCloud_mcb_GAF2 P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg.le hL' hmo⟩
+    gafCloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg.le hL' hmo⟩
 
 end DifferentialGeometry.Geometry.Collapse

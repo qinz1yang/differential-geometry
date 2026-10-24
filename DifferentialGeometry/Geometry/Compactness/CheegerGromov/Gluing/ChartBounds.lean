@@ -11,8 +11,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Filter Topology
-open scoped Manifold ContDiff Topology Bundle
+open Bundle Set Filter _root_.Topology
+open scoped Manifold ContDiff _root_.Topology Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
@@ -319,7 +319,7 @@ theorem exists_metricDerivBound_quarter
   let U : Set E := Metric.ball (0 : E) ((d.chart j x).radius / 2)
   have hU : IsOpen U := Metric.isOpen_ball
   have hUrad : U ⊆ Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hcont :=
     (d.chart j x).metric_cont_diff_on (X.obj j).metric hU
       ((d.chart j x).smooth_to.mono hUrad)
@@ -355,7 +355,7 @@ def metricBounds
   have hr : 0 < (d.chart j x).radius := (d.chart j x).radius_pos
   have hsub : Metric.ball (0 : E) ((d.chart j x).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hx : riemannianEDistOf (I := I) (X.obj j).metric
       (X.obj j).basepoint x <= ENNReal.ofReal (n : Real) :=
     (InjectivityRadiusDecay.riemannianEDistOf_basepoint_le_of_dist_le
@@ -446,7 +446,7 @@ theorem phaseRadius_chart
   let : TopologicalSpace (X.obj j).M := (X.obj j).topology
   let : ChartedSpace H (X.obj j).M := (X.obj j).charted
   let : IsManifold I ∞ (X.obj j).M := (X.obj j).smooth
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   rw [d.radius_eq]
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (hd.mu_antitone hx) d.ratio_pos.le)

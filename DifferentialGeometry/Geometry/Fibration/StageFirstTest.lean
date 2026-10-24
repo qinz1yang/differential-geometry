@@ -33,16 +33,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafCloud_zero_GAF4 : gafCloud L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 7 := by
+theorem gafCloud_zero : gafCloud L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 7 := by
   change cgpProjMap L Z Finset.univ '' fc04Set L Z 7 = _
-  rw [cgpProjMap_univ_GAF]
+  rw [cgpProjMap_univ]
 
-theorem gafCloudEnlarged_zero_GAF4 :
+theorem gafCloudEnlarged_zero :
     gafCloudEnlarged L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 8 := by
   change cgpProjMap L Z Finset.univ '' fc04Set L Z 8 = _
-  rw [cgpProjMap_univ_GAF]
+  rw [cgpProjMap_univ]
 
-theorem gafStageQ_zero_GAF4 : gafStageQ L Z 0 = ⊤ := by
+theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
   classical
   rw [eq_top_iff]
   intro v _
@@ -51,7 +51,7 @@ theorem gafStageQ_zero_GAF4 : gafStageQ L Z 0 = ⊤ := by
   rw [blockRestrict_univ]
   rfl
 
-theorem fc27_first_of_tcp06_GAF4
+theorem first_of_tcp06
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
     (hdim : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7, Module.finrank ℝ (plane x) = 2)
@@ -71,27 +71,27 @@ theorem fc27_first_of_tcp06_GAF4
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
   constructor
   · intro x hx
-    rw [gafCloud_zero_GAF4] at hx
+    rw [gafCloud_zero] at hx
     refine ⟨hdim x hx, ?_⟩
-    rw [gafStageQ_zero_GAF4]
+    rw [gafStageQ_zero]
     exact le_top
   · intro sel hsel x hx
-    rw [gafCloud_zero_GAF4] at hx
+    rw [gafCloud_zero] at hx
     have hx8 : x ∈ cgpGlobalMap L Z '' fc04Set L Z 8 :=
       image_mono (fc04Set_mono L Z (by norm_num)) hx
     have hxE : x ∈ gafCloudEnlarged L Z 0 := by
-      rw [gafCloudEnlarged_zero_GAF4]
+      rw [gafCloudEnlarged_zero]
       exact hx8
     have hF : cgpGlobalMap L Z (sel x) = x := by
-      rw [← cgpProjMap_univ_GAF L Z]
+      rw [← cgpProjMap_univ L Z]
       exact hsel x hxE
     have hr : scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
       have h0 : scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z (sel x)) =
           sg * ρ (sel x) :=
-        (fc04_first_cloud_scale L Z (L' := 0) hsg (by norm_num)).1 (sel x)
+        (first_cloud_scale L Z (L' := 0) hsg (by norm_num)).1 (sel x)
       rw [hF] at h0
       exact h0
-    rw [gafCloudEnlarged_zero_GAF4]
+    rw [gafCloudEnlarged_zero]
     have h := hcs x hx
     rw [hr] at h
     exact h
@@ -103,7 +103,7 @@ local instance instMetricNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -112,7 +112,7 @@ local instance instChartedNC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -121,11 +121,11 @@ local instance instMetricCC14_GAF4f {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc27_first_test_GAF4 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
+theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -135,7 +135,7 @@ theorem fc27_first_test_GAF4 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -171,7 +171,7 @@ theorem fc27_first_test_GAF4 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) 
             1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
           ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, hrow⟩ :=
-    tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+    exists_first_cloud_planes_of_rank hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
   refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩
@@ -181,9 +181,9 @@ theorem fc27_first_test_GAF4 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) 
   have hT := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
     h23 h24 h25 h26 h27 h28 h29 h30 h31
   refine hT.elim fun plane hp => ?_
-  have hconv := fc27_first_of_tcp06_GAF4 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
+  have hconv := first_of_tcp06 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
   refine ⟨plane, hconv.1, hconv.2, fun x hx => ?_⟩
-  rw [gafCloud_zero_GAF4] at hx
+  rw [gafCloud_zero] at hx
   exact hp.2.2 x hx
 
 end DifferentialGeometry.Geometry.Collapse

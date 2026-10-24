@@ -37,7 +37,7 @@ private def modelDiffeomorph :
 
 private def productSmoothOrientation : SmoothOrientation ProdI Solid :=
   smoothOrientationOfManifoldOrientation ProdI
-    (OrientationAssembly.reindexManifoldOrientation ProdI
+    (ConnectedSum.SeamOrientation.reindexManifoldOrientation ProdI
       (finCongr (by simp : 3 = Module.finrank ℝ
         (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))))
       closedSolidTorusProductOrientation)
@@ -59,7 +59,7 @@ private def halfSpaceOrientation :
     ManifoldOrientation (𝓡∂ 3) Solid 3 := by
   letI := closedSolidTorusHalfSpaceChartedSpace
   letI := closedSolidTorusHalfSpace_isManifold
-  exact OrientationAssembly.reindexManifoldOrientation (𝓡∂ 3)
+  exact ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡∂ 3)
     (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3))
     (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 3)
       halfSpaceSmoothOrientation))

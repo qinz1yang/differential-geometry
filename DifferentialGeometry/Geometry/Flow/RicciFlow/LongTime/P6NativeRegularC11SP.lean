@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_bornCap_scale_le_four_mul_C11SP :
+theorem exists_bornCap_scale_le_four_mul :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p : (H.stageAt t).Carrier}
@@ -39,7 +39,7 @@ theorem exists_bornCap_scale_le_four_mul_C11SP :
             ((records e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl →
             ((records e).static b).neck.scale ≤ 4 * M := by
-  obtain ⟨ε₀, hε₀, hprot⟩ := BackwardPointTrace.exists_trace_protection_of_good_suffix_CXSP.{u}
+  obtain ⟨ε₀, hε₀, hprot⟩ := BackwardPointTrace.exists_trace_protection_of_good_suffix.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H a t hat p A params records hacc hm hcan hD ε C1 C2 q M s Ctime hM hqM hgood
     hscalar htime e hf hl hse b z hz hzEq
@@ -47,7 +47,7 @@ theorem exists_bornCap_scale_le_four_mul_C11SP :
   exact hprot hat A records hacc hm hcan hD hM hqM hgood hscalar htime e hf hl hse b
     (lt_of_not_ge hlt) ⟨z, hz, hzEq⟩
 
-theorem bornCap_jets_normalized_le_C11SP {X C qcap m Q : ℝ} (j : ℕ)
+theorem bornCap_jets_normalized_le {X C qcap m Q : ℝ} (j : ℕ)
     (hq0 : 0 ≤ qcap) (hq : qcap ≤ 4 * (m * Q))
     (hX : X ≤ C ^ 2 * qcap ^ (j + 2)) :
     X ≤ C ^ 2 * (4 * m) ^ (j + 2) * Q ^ (j + 2) := by

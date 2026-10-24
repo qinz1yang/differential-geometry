@@ -14,20 +14,20 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] dihedralTinyMetricSpace_CHI
+attribute [local instance] dihedralTinyMetricSpace
 
-theorem final_submersion_manifold_dihedralTiny_BAS (Kj : ℕ) :
+theorem submersion_manifold_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainE (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
+      (C : Gaf02ChainE (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
       Nonempty (Gaf02Bases C.toChain C.rough) ∧
-      (∀ st, gafStageDomain5_BAS (dihedralTinyRowPackets_CHI β₂ γc Lmax σs ζ h).toLocalChartPackets
+      (∀ st, gafStageDomain5 (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartPackets
         st = ∅) ∧
-      ∀ st, C.toChain.finalBase_BAS st = ∅ := by
-  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B⟩, -⟩ := gaf02Bases_dihedralTiny_BAS Kj
+      ∀ st, C.toChain.finalBase st = ∅ := by
+  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B⟩, -⟩ := gaf02Bases_dihedralTiny Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨B⟩,
-    fun st => domain5_eq_empty_of_centres_empty_BASP _
-      (dihedralTinyRow_stageCentres_BAS β₂ γc Lmax σs ζ h st),
-    fun st => C.toChain.finalBase_eq_empty_of_centres_empty_BASP
-      (dihedralTinyRow_stageCentres_BAS β₂ γc Lmax σs ζ h st)⟩
+    fun st => domain5_eq_empty_of_centres_empty _
+      (dihedralTinyRow_stageCentres β₂ γc Lmax σs ζ h st),
+    fun st => C.toChain.finalBase_eq_empty_of_centres_empty
+      (dihedralTinyRow_stageCentres β₂ γc Lmax σs ζ h st)⟩
 
 end DifferentialGeometry.Geometry.Collapse

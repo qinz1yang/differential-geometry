@@ -1,6 +1,6 @@
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
-import DifferentialGeometry.Bundle.Orientation.Classes
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Classes
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen

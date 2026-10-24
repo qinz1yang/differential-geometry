@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-import DifferentialGeometry.Tensor.RSTensor.OutputLowering
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 set_option autoImplicit false
 

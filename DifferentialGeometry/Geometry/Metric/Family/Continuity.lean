@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 
 open DifferentialGeometry.Geometry.Curvature
 

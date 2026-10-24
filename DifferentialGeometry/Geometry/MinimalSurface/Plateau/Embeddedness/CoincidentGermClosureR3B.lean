@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.Collisi
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Maps.CollisionPairs
+import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
+import DifferentialGeometry.Analysis.Elliptic.Planar.ZeroGerm
 
 set_option autoImplicit false
 noncomputable section
@@ -23,44 +25,7 @@ private theorem range_fderiv_le_of_coincident_germ_limit
     (hgerm : ∀ᶠ n in atTop, Filter.map X (𝓝 (α n)) = Filter.map X (𝓝 (β n))) :
     LinearMap.range (fderiv ℝ X a).toLinearMap ≤
       LinearMap.range (fderiv ℝ X b).toLinearMap := by
-  obtain ⟨r, U, V, hU, hUb, hV, hbV, _hVs, hr, hleft, hrb⟩ :=
-    Analysis.exists_smooth_local_leftInverse hs hX hb hDb
-  have hra : r (X a) = b := by rw [hvalue]; exact hrb
-  have hXa : ContDiffAt ℝ ∞ X a := hX.contDiffAt (hs.mem_nhds ha)
-  have hXb : ContDiffAt ℝ ∞ X b := hX.contDiffAt (hs.mem_nhds hb)
-  have hraSmooth : ContDiffAt ℝ ∞ r (X a) := by
-    rw [hvalue]
-    exact hr.contDiffAt (hU.mem_nhds hUb)
-  have hXr : ContDiffAt ℝ ∞ X (r (X a)) := by rwa [hra]
-  let G : ℂ → E := X ∘ r ∘ X
-  have hG : ContDiffAt ℝ ∞ G a := hXr.comp a (hraSmooth.comp a hXa)
-  have hevent : ∀ᶠ n in atTop, fderiv ℝ G (α n) = fderiv ℝ X (α n) := by
-    filter_upwards [hβ.eventually (hV.mem_nhds hbV), hgerm] with n hn hgn
-    have hfix : {y : E | X (r y) = y} ∈ Filter.map X (𝓝 (β n)) := by
-      apply Filter.mem_map.mpr
-      apply Filter.mem_of_superset (hV.mem_nhds hn)
-      intro z hz
-      change X (r (X z)) = X z
-      rw [hleft z hz]
-    rw [← hgn] at hfix
-    have heq : G =ᶠ[𝓝 (α n)] X := Filter.mem_map.mp hfix
-    exact heq.fderiv_eq
-  have hDGa : ContinuousAt (fderiv ℝ G) a :=
-    (hG.fderiv_right (m := 0) (by simp)).continuousAt
-  have hDXa : ContinuousAt (fderiv ℝ X) a :=
-    (hXa.fderiv_right (m := 0) (by simp)).continuousAt
-  have hD : fderiv ℝ G a = fderiv ℝ X a :=
-    tendsto_nhds_unique (hDGa.tendsto.comp hα)
-      ((hDXa.tendsto.comp hα).congr' (Filter.EventuallyEq.symm hevent))
-  have hchain := (hXr.differentiableAt (by simp)).hasFDerivAt.comp a
-    ((hraSmooth.differentiableAt (by simp)).hasFDerivAt.comp a
-      (hXa.differentiableAt (by simp)).hasFDerivAt)
-  have hfactor : fderiv ℝ X a = (fderiv ℝ X b).comp
-      ((fderiv ℝ r (X a)).comp (fderiv ℝ X a)) := by
-    exact hD.symm.trans (by simpa only [G, hra] using hchain.fderiv)
-  rintro v ⟨z, rfl⟩
-  refine ⟨fderiv ℝ r (X a) (fderiv ℝ X a z), ?_⟩
-  exact (congrArg (fun L : ℂ →L[ℝ] E => L z) hfactor).symm
+  exact DifferentialGeometry.Analysis.range_fderiv_le_of_coincident_germ_limit hs hX ha hb hvalue hDb hα hβ hgerm
 
 private theorem fixed_graphs_eventuallyEq_of_coincident_germs
     {E : Type*} {X : ℂ → E} (P : E → ℂ)
@@ -100,15 +65,7 @@ private theorem zero_germ_of_closure_interior_zero_of_nodal_alternative
         z ≠ 0 → fderiv ℝ v z ≠ 0)
     (hcl : (0 : ℂ) ∈ closure (interior (v ⁻¹' ({0} : Set ℝ)))) :
     ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 := by
-  rcases halt with hzero | ⟨ρ, hρ, hregular⟩
-  · exact hzero
-  · obtain ⟨z, hz, hdist⟩ := Metric.mem_closure_iff.mp hcl ρ hρ
-    have hzero : v =ᶠ[𝓝 z] fun _ => (0 : ℝ) := mem_interior_iff_mem_nhds.mp hz
-    by_cases hz0 : z = 0
-    · exact hz0 ▸ hzero
-    · have hdz : fderiv ℝ v z = 0 := by
-        simpa only [fderiv_const_apply] using hzero.fderiv_eq (𝕜 := ℝ)
-      exact (hregular z (Metric.mem_ball.mpr (by simpa only [dist_comm] using hdist)) hz0 hdz).elim
+  exact DifferentialGeometry.Analysis.zero_germ_of_closure_interior_zero_set halt hcl
 
 private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -131,7 +88,7 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     (P.continuous.continuousAt.comp hXa).tendsto.comp hα
   have htheta : Tendsto (fun n => e (P (X (α n)))) atTop (𝓝 (0 : ℂ)) := by
     simpa only [he0, Function.comp_def] using (e.continuousAt he).tendsto.comp hF
-  apply zero_germ_of_closure_interior_zero_of_nodal_alternative halt
+  apply DifferentialGeometry.Analysis.zero_germ_of_closure_interior_zero_set halt
   apply mem_closure_of_tendsto htheta
   filter_upwards [hα.eventually (e₁.open_source.mem_nhds ha),
     hβ.eventually (e₂.open_source.mem_nhds hb),
@@ -147,7 +104,7 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     rw [e.symm_map_nhds_eq hnE]
   exact mem_interior_iff_mem_nhds.mpr (hi.eventually hw)
 
-theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
+theorem confHarm_image_germs_eq_of_regular_interior_collision_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -251,7 +208,7 @@ theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
     (fun i => (2 : ℝ) * (w * ξ i).re)
   with_reducible
     obtain ⟨N, e₁, e₂, O, hpacket⟩ :=
-      confHarm_zero_germ_or_smooth_nodal_arcs_R3B hsmI hconfI hharmI hd3 ha hb hab hvalue
+      confHarm_zero_germ_or_smooth_nodal_arcs hsmI hconfI hharmI hd3 ha hb hab hvalue
         hDa hDb hnot
   have hsplit := hpacket.2.2.1
   have hae₁ := hpacket.2.2.2.1
@@ -337,7 +294,7 @@ theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
   rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
   exact Filter.map_congr hgraphs
 
-theorem confHarm_coincident_germ_pairs_isClosed_R3B
+theorem confHarm_coincident_germ_pairs_isClosed
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -424,7 +381,7 @@ theorem confHarm_coincident_germ_pairs_isClosed_R3B
     simpa only [diskExtension_coe] using p.2.2
   have hne : (p.1.1 : ℂ) ≠ (p.1.2 : ℂ) := fun h => p.2.1 (Subtype.ext h)
   have hgerm :=
-    confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
+    confHarm_image_germs_eq_of_regular_interior_collision_limit
       hQ.smoothUpToBoundary.interior hconf hharm hd3 ha hb hne hvalue
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   exact (hdisk _ ha).trans (hgerm.trans (hdisk _ hb).symm)

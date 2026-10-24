@@ -10,8 +10,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Filter Topology
-open scoped Manifold ContDiff Topology Bundle
+open Bundle Set Filter _root_.Topology
+open scoped Manifold ContDiff _root_.Topology Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
@@ -111,7 +111,7 @@ theorem ball_phaseRadius_subset_shellRadius
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {R s : Real} (hs : 1 / 4 ≤ s) :
     Metric.ball (0 : E) (d.phaseRadius R) ⊆ Metric.ball (0 : E) (d.shellRadius s R) := by
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   have hX : 0 < d.ratio * hd.mu R := mul_pos d.ratio_pos (hd.mu_pos R)
   rw [phaseRadius, shellRadius, radiusProfileFloor]
   nlinarith [hX]
@@ -167,7 +167,7 @@ theorem exists_metricBounds_radiusProfileFloor_of_offShell
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   have hsub : Metric.ball (0 : E) (d.radiusProfileFloor R) ⊆
       Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (d.radiusProfileFloor_le_chart_radius hR)
+    _root_.Metric.ball_subset_ball (d.radiusProfileFloor_le_chart_radius hR)
   have hx : riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x ≤
       ENNReal.ofReal (n : Real) :=
     InjectivityRadiusDecay.riemannianEDistOf_basepoint_le_of_dist_le (I := I) hreal hn
@@ -223,7 +223,7 @@ theorem exists_metricBounds_radiusProfileFloor_of_boundedGeometry
         Metric.ball (0 : E)
           ((SeqBallNormalChartData.ofBoundedGeometryNormalChartData
             (I := I) d₀).chart j x).radius :=
-      Metric.ball_subset_ball (radiusProfileFloor_le_chart_radius (I := I)
+      _root_.Metric.ball_subset_ball (radiusProfileFloor_le_chart_radius (I := I)
         (SeqBallNormalChartData.ofBoundedGeometryNormalChartData (I := I) d₀) hR)
     exact d₀.metric_deriv j q x z (hsub hz)
   obtain ⟨b, hb, -, hC⟩ :=

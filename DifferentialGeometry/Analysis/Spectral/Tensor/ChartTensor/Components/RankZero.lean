@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SlotCorrectionComponent
-import DifferentialGeometry.Tensor.RSTensor.RankZero
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 open DifferentialGeometry.Geometry.Curvature
 

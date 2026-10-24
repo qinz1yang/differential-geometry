@@ -29,7 +29,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
 variable {Y W B : Type*} [TopologicalSpace Y] [TopologicalSpace W] [TopologicalSpace B]
 
-theorem exists_face_point_EFE [CompactSpace Y] [T2Space W] {ι : B → W} (hι : IsEmbedding ι)
+theorem exists_face_point [CompactSpace Y] [T2Space W] {ι : B → W} (hι : IsEmbedding ι)
     {π : Y → W} (hπ : Continuous π) {hg : Y → ℝ} (hgc : Continuous hg) {L : ℝ} {M₂ : Set Y}
     (D : B → Set Y) (hD : ∀ c, D c = {y | π y = ι c ∧ hg y ≤ L})
     (hconn : ∀ c, IsPreconnected (D c)) (hne : ∀ c, (D c).Nonempty)

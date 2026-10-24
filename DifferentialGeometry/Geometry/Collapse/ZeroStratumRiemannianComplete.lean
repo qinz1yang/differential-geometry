@@ -1,5 +1,26 @@
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -114,7 +135,7 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
     intro y hy
     apply hsec y
     rw [← inducedMetricSpace_ball g] at hy ⊢
-    exact ball_subset_ball (by norm_num) hy
+    exact _root_.Metric.ball_subset_ball (by norm_num) hy
 
 theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : ℝ} (hβ : 0 < β)
     (hβone : β < 1) :
@@ -138,7 +159,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
     apply hsec y
     have hsub : riemannianBallOf g p (8 * 7) ⊆ riemannianBallOf g p 400 := by
       rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-      exact ball_subset_ball (by norm_num)
+      exact _root_.Metric.ball_subset_ball (by norm_num)
     exact hsub hy
   intro δ o
   exact hK M (inducedMetricSpace_segments_of_riemannianMetricComplete hg)
@@ -192,6 +213,6 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
     intro y hy
     apply hsec y
     rw [← inducedMetricSpace_ball g] at hy ⊢
-    exact ball_subset_ball (by norm_num) hy
+    exact _root_.Metric.ball_subset_ball (by norm_num) hy
 
 end DifferentialGeometry.Geometry.Collapse

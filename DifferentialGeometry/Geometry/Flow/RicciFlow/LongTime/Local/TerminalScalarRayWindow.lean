@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -113,7 +114,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window_P6WB
+theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -251,7 +252,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
     (hhigh.comp hφ.tendsto_atTop) rho (ell ∘ φ) (hellconv.comp hφ.tendsto_atTop)
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit hUφ
 
-theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window_P6WB
+theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -368,7 +369,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window_P6
     exact (ENNReal.ofReal_lt_ofReal_iff (hrho.trans hRad)).mpr (ht.2.trans_lt hn)
   let _ : EMetricSpace limit.M := limit.emetricSpace
   obtain ⟨φ, g, hφ, hg, hbase, hconv, hstay, hscalar, hescape, hmissing, hblowup⟩ :=
-    exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window_P6WB
+    exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_window
       P a s G L Q hQ q qbar hq C U c hc hgradient basepoint limit (σ ∘ κ) (hσ.comp hκ)
       maps' (Mconv.compSubseq κ hκ) hcanonical' hrho (r ∘ κ) ell
       (fun n => hr (κ n)) (fun n => (hell n).le) (hrconv.comp hκ.tendsto_atTop) helllim

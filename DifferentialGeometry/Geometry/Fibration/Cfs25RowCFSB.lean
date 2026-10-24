@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stage_neighborhood_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem stage_neighborhood (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     {O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} (hO : IsOpen O)
@@ -63,14 +63,14 @@ theorem stage_neighborhood_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 
     obtain ⟨p, hpA, hpz⟩ := hz.2
     have hmap : ContDiffAt ℝ ∞ (C.slot st).map
         ((gafStageQ P.toLocalChartFamily P.zero st).starProjection z) :=
-      C.slot_contDiffAt_BAS st hpA hpz
+      C.slot_contDiffAt st hpA hpz
     have hπ : ContDiffAt ℝ ∞
         (fun y => (gafStageQ P.toLocalChartFamily P.zero st).starProjection y) z :=
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection.contDiff.contDiffAt
     exact (((gafStageQ P.toLocalChartFamily P.zero st).starProjection.contDiff.contDiffAt.comp z
       (hmap.comp z hπ)).sub hπ).contDiffWithinAt
   obtain ⟨W, hW, hKW, hWO, -, hsmooth, hzero, -⟩ :=
-    cfs25_closedSupport_neighborhood (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+    closedSupport_neighborhood (gafStageQ P.toLocalChartFamily P.zero st).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero) f _ _ hO hfO hψ (fun p hp => hloc p hp) hh
   refine ⟨W, hW, hKW, hWO, hsmooth.congr fun z hz => ?_⟩
   unfold Set.piecewise
@@ -78,7 +78,7 @@ theorem stage_neighborhood_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 
   · rfl
   · rw [adjustmentMap_apply, hzero z hz hzt, zero_smul, add_zero, id]
 
-theorem cfs25_prior_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem prior (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
       ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 3 * S 1 / 10 * ρ q) ∧
     (∀ q, ‖C.g₂ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
@@ -90,13 +90,13 @@ theorem cfs25_prior_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨-, -, -, -, hc₀κ, hc₀s, -, -, -, hc₁κ, hc₁s, -, -, -⟩ := C.numbers
   have k4 := C.stage_error_lt.1
   have k5 := C.stage_error_lt.2.1
-  obtain ⟨-, -, hZM₁, hZM₂⟩ := C.prior_contract_CFSB
+  obtain ⟨-, -, hZM₁, hZM₂⟩ := C.prior_contract
   exact ⟨fun q => ⟨(k4 q).le.trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le),
       (k4 q).le.trans (mul_le_mul_of_nonneg_right hc₀s (hρ q).le)⟩,
     fun q => ⟨(k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le),
       (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁s (hρ q).le)⟩, hZM₁, hZM₂⟩
 
-theorem cfs25_tube_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ p, C.g₁ p ∈ tsupport (gafStageTwoCutoff P.toLocalChartFamily P.zero) →
       (∃ j : P.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.edge.coord j.1 p| < 7 * Δ ∧ cgpHeight P.toLocalChartFamily p < 7 * Δ) ∧
@@ -123,7 +123,7 @@ theorem cfs25_tube_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   exact ⟨fun p hp => ⟨e4 p hp, (C.stage_input_mem_tube p).2.1 hp⟩,
     fun p hp => ⟨s4 p hp, (C.stage_input_mem_tube p).2.2 hp⟩⟩
 
-theorem cfs25_smooth_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∃ W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen W ∧
       range C.g₁ ⊆ W ∧ W ⊆ {z | 0 < gafScaleMarker P.toLocalChartFamily P.zero z} ∧
       ContDiffOn ℝ ∞ C.Ψ₂ W) ∧
@@ -141,17 +141,17 @@ theorem cfs25_smooth_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     intro p
     have h := (e5 p 1 (by norm_num)).1
     simpa using h
-  obtain ⟨W₂, hW₂, hK₂, hWO₂, hs₂⟩ := C.stage_neighborhood_CFSB 1 _ C.g₁ hopen hscale e1
+  obtain ⟨W₂, hW₂, hK₂, hWO₂, hs₂⟩ := C.stage_neighborhood 1 _ C.g₁ hopen hscale e1
     fun p hp => (C.stage_input_mem_tube p).2.1 hp
-  obtain ⟨W₃, hW₃, hK₃, -, hs₃⟩ := C.stage_neighborhood_CFSB 2 _ C.g₂ isOpen_univ
+  obtain ⟨W₃, hW₃, hK₃, -, hs₃⟩ := C.stage_neighborhood 2 _ C.g₂ isOpen_univ
     (fun _ => mem_univ _) s1.contDiffOn fun p hp => (C.stage_input_mem_tube p).2.2 hp
   refine ⟨⟨W₂, hW₂, hK₂, hWO₂, hs₂⟩, ⟨W₃, hW₃, hK₃, hs₃⟩, fun z => ?_⟩
-  exact starProjection_adjustmentMap_comm_BPRE (gafStageQ P.toLocalChartFamily P.zero 1)
-    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one_BAS P)
+  exact starProjection_adjustmentMap_comm (gafStageQ P.toLocalChartFamily P.zero 1)
+    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
     (fun z => Submodule.starProjection_apply_mem _ _)
-    (gafStageThreeCutoff_starProjection_BAS P) z
+    (gafStageThreeCutoff_starProjection P) z
 
-theorem cfs25_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem uniform_cutoff_consumer (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
       ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 3 * S 1 / 10 * ρ q) ∧
     (∀ q, ‖C.g₂ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧
@@ -205,9 +205,9 @@ theorem cfs25_row_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 ∧
     gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 := by
   obtain ⟨-, -, -, -, -, -, -, -, hd₂, -, -, -, -, hd₃⟩ := C.numbers
-  have a := C.cfs25_prior_CFSB
-  have t := C.cfs25_tube_CFSB
-  have sm := C.cfs25_smooth_CFSB
+  have a := C.prior
+  have t := C.tube
+  have sm := C.smooth
   have e3 := C.cutoff_bindings.2.1.2.2.1
   have e5 := C.cutoff_bindings.2.1.2.2.2.2
   have s3 := C.cutoff_bindings.2.2.2.2.1

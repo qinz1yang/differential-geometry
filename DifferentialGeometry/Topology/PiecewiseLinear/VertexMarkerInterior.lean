@@ -19,9 +19,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_vertex_marker_interior_of_deleted_family
     (hsep : ∀ w w', w ≠ w' →
@@ -40,7 +40,7 @@ theorem section34_vertex_marker_interior_of_deleted_family
   have hQy : h x ∈ ⋃ v, Q v := by
     obtain ⟨v, hv⟩ := mem_iUnion.mp (interior_subset hnear)
     exact mem_iUnion.mpr ⟨v, hDvQ v hv⟩
-  have hother (v : Section34VertexIndex 𝒦 𝒦') (hv : v ≠ w) : h x ∉ Dv v := by
+  have hother (v : VertexIndex 𝒦 𝒦') (hv : v ≠ w) : h x ∉ Dv v := by
     intro hyv
     exact disjoint_left.mp (hsep w v hv.symm)
       ⟨x, hx, rfl⟩ (hDvsub v hyv)

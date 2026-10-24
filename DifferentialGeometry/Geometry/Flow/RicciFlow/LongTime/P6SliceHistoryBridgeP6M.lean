@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -60,7 +61,7 @@ private theorem isTracedRegion_of_stage_index_P6M (H : ObservedHistory.{u})
   obtain ⟨B, hobs, hseam⟩ := htrace x hx
   exact ⟨B.restrictFirst hfirst (H.activeStage_mono hat), hobs, fun i hi hil => hseam i hi hil⟩
 
-theorem isTracedRegion_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem isTracedRegion_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
     (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -121,7 +122,7 @@ theorem isTracedRegion_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
         change i.val < j.val
         omega⟩ (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
 
-theorem isParabolicallyRmControlledBall_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem isParabolicallyRmControlledBall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
     (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -130,7 +131,7 @@ theorem isParabolicallyRmControlledBall_of_eventPrefix_P6M (j : Fin K.eventCount
     (h : (K.eventPrefix j T hjT hTj).toHistory.isParabolicallyRmControlledBall τ p r) :
     K.toHistory.isParabolicallyRmControlledBall τ' p' r :=
   (K.toHistory.isParabolicallyRmControlledBall_iff_isTracedRegion τ' p' r).2
-    (K.isTracedRegion_of_eventPrefix_P6M j hjT hTj τ τ' hττ p p' hp
+    (K.isTracedRegion_of_eventPrefix j hjT hTj τ τ' hττ p p' hp
       (((K.eventPrefix j T hjT hTj).toHistory.isParabolicallyRmControlledBall_iff_isTracedRegion
         τ p r).1 h))
 
@@ -145,7 +146,7 @@ private theorem volume_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.e
   obtain rfl := eq_of_heq hp
   rfl
 
-theorem tested_noncollapse_eventPrefix_P6M (j : Fin K.eventCount) {κ ρ a t : ℝ}
+theorem tested_noncollapse_eventPrefix (j : Fin K.eventCount) {κ ρ a t : ℝ}
     (U : Set (K.stage j.castSucc).Carrier)
     (hK : ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -180,7 +181,7 @@ theorem tested_noncollapse_eventPrefix_P6M (j : Fin K.eventCount) {κ ρ a t : �
   let zz : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) yy
   have hzz : HEq zz yy := cast_heq _ _
-  have hball' := K.isParabolicallyRmControlledBall_of_eventPrefix_P6M j hT hTs tm τ' rfl yy zz
+  have hball' := K.isParabolicallyRmControlledBall_of_eventPrefix j hT hTs tm τ' rfl yy zz
     hzz.symm hball
   have h := hK τ' haT hTt hT hTs z hz zz (hzz.trans hyy) b hb hbρ hball'
   have hmet := K.eventPrefix_stageMetric j hT hTs (B.toHistory.activeStage tm) T
@@ -216,7 +217,7 @@ private theorem trace_index₂_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx₂
   exact hK A₁ A₂
 
-theorem forall_trace_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem forall_trace_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ v : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon) (hvτ : v ≤ τ)
     (τ' v' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ') (hvv : (v : ℝ) = v')
@@ -241,7 +242,7 @@ theorem forall_trace_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   exact trace_index_P6M K.toHistory P (Fin.ext hAv) (Fin.ext hAτ) hx
     (K.backwardPointTraceOfPrefix j.castSucc ⟨tr.point, tr.endpoint_eq, tr.crossing⟩) (hK hvτ')
 
-theorem forall_trace₂_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem forall_trace₂_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ v : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon) (hvτ : v ≤ τ)
     (τ' v' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ') (hvv : (v : ℝ) = v')
@@ -288,7 +289,7 @@ private theorem mem_ball_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.even
   obtain rfl := eq_of_heq hx
   exact h
 
-theorem mem_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem mem_ball_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
     (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -304,7 +305,7 @@ theorem mem_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hττ] at h
   exact mem_ball_congr_P6M K.toHistory (Fin.ext hAτ) τ' _ hmet p x p' x' hp hx b h
 
-theorem hwit_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem hwit_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -341,8 +342,8 @@ theorem hwit_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
-  have h := K.forall_trace_eventPrefix_P6M j hjT hTj τ v hvt τ' v' hττ rfl x x' hxx
+  have hx' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
+  have h := K.forall_trace_eventPrefix j hjT hTj τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => K.time m < v → qs < metricScalarAt (K.toHistory.stageMetric m v) pt →
       ∃ Wt : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1s C2s pt,
         Wt.capTubeHasNeckChart ε)
@@ -353,7 +354,7 @@ theorem hwit_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hmet] at hq ⊢
   exact h hage hq
 
-theorem hkappa_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem hkappa_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -389,8 +390,8 @@ theorem hkappa_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
-  have h := K.forall_trace_eventPrefix_P6M j hjT hTj τ v hvt τ' v' hττ rfl x x' hxx
+  have hx' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
+  have h := K.forall_trace_eventPrefix j hjT hTj τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => (∀ pt' : (K.toHistory.stageAt v').Carrier, HEq pt' pt →
         K.toHistory.isParabolicallyRmControlledBall v' pt' r'') →
       ENNReal.ofReal (κ * r'' ^ 3) ≤
@@ -401,13 +402,13 @@ theorem hkappa_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
       HEq pt' (tr.point ((K.eventPrefix j T hjT hTj).toHistory.activeStage v) le_rfl
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hvt)) →
       K.toHistory.isParabolicallyRmControlledBall v' pt' r'' := fun pt' hpt =>
-    K.isParabolicallyRmControlledBall_of_eventPrefix_P6M j hjT hTj v v' rfl _ pt' hpt.symm hball
+    K.isParabolicallyRmControlledBall_of_eventPrefix j hjT hTj v v' rfl _ pt' hpt.symm hball
   have hmet := K.eventPrefix_stageMetric j hjT hTj
     ((K.eventPrefix j T hjT hTj).toHistory.activeStage v) v
   rw [hmet]
   exact h hc
 
-theorem hbcad_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem hbcad_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -458,9 +459,9 @@ theorem hbcad_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x₂
   have hxx₁ : HEq x₁ x₁' := (cast_heq _ _).symm
   have hxx₂ : HEq x₂ x₂' := (cast_heq _ _).symm
-  have hx₁' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x₁ p' x₁' hp hxx₁ ρ hx₁
-  have hx₂' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x₂ p' x₂' hp hxx₂ ρ hx₂
-  have h := K.forall_trace₂_eventPrefix_P6M j hjT hTj τ v hvt τ' v' hττ rfl x₁ x₂ x₁' x₂'
+  have hx₁' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x₁ p' x₁' hp hxx₁ ρ hx₁
+  have hx₂' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x₂ p' x₂' hp hxx₂ ρ hx₂
+  have h := K.forall_trace₂_eventPrefix j hjT hTj τ v hvt τ' v' hττ rfl x₁ x₂ x₁' x₂'
     hxx₁ hxx₂
     (fun m p₁ p₂ => metricScalarAt (K.toHistory.stageMetric m v) p₁ ≤ A' →
       riemannianEDistOf (K.toHistory.stageMetric m v) p₁ p₂ < ENNReal.ofReal Dd' →
@@ -472,7 +473,7 @@ theorem hbcad_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hmet] at hA hD ⊢
   exact h hA hD
 
-theorem volume_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem volume_ball_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -494,14 +495,14 @@ theorem volume_ball_of_eventPrefix_P6M (j : Fin K.eventCount) {T : ℝ}
   rw [hττ]
   exact volume_ball_congr_P6M K.toHistory hidx τ' _ hmet p p' hp b
 
-theorem isTracedRegion_of_eventPrefix'_P6M (j : Fin K.eventCount) {T : ℝ}
+theorem isTracedRegion_of_eventPrefix' (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : E.isTracedRegion τ p ρ δ C) : K.toHistory.isTracedRegion τ' p' ρ δ C := by
   subst hE
-  exact K.isTracedRegion_of_eventPrefix_P6M j hjT hTj τ τ' hττ p p' hp h
+  exact K.isTracedRegion_of_eventPrefix j hjT hTj τ τ' hττ p p' hp h
 
 end RetainedCoreHistory
 
@@ -513,7 +514,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem hwit_seq_of_eventPrefix_P6M
+theorem hwit_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
     (hK : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -545,10 +546,10 @@ theorem hwit_seq_of_eventPrefix_P6M
             Wt.capTubeHasNeckChart ε := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
-  exact (K n).hwit_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
+  exact (K n).hwit_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hkappa_seq_of_eventPrefix_P6M
+theorem hkappa_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {κ : ℝ} {ρnc : ℕ → ℝ}
     (hK : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
@@ -580,10 +581,10 @@ theorem hkappa_seq_of_eventPrefix_P6M
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' := by
   intro D T hD hT
   filter_upwards [hK D T hD hT] with n hn
-  exact (K n).hkappa_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
+  exact (K n).hkappa_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hbcad_seq_of_eventPrefix_P6M
+theorem hbcad_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (hK : ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw →
@@ -634,10 +635,10 @@ theorem hbcad_seq_of_eventPrefix_P6M
   obtain ⟨C, hC⟩ := hK A Dd hA hDd
   refine ⟨C, fun σ' hσ' Dw hDw => ?_⟩
   filter_upwards [hC σ' hσ' Dw hDw] with n hn
-  exact (K n).hbcad_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
+  exact (K n).hbcad_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hseed_seq_of_eventPrefix_P6M
+theorem hseed_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {r₀ w : ℝ}
     (hK : ∀ᶠ n in atTop,
@@ -653,11 +654,11 @@ theorem hseed_seq_of_eventPrefix_P6M
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
   filter_upwards [hK] with n hn
-  rw [(K n).volume_ball_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
+  rw [(K n).volume_ball_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
     (hσ n) (ys n) (y n) (hys n)]
   exact hn
 
-theorem depthExtendable_of_eventPrefix_P6M
+theorem depthExtendable_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
     (h : DepthExtendable Hs ts ys R ψ T) :
@@ -666,7 +667,7 @@ theorem depthExtendable_of_eventPrefix_P6M
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩
   filter_upwards [hev] with i hi
-  exact (K (ψ i)).isTracedRegion_of_eventPrefix'_P6M (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
+  exact (K (ψ i)).isTracedRegion_of_eventPrefix' (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
     (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i)) (hys (ψ i)) hi
 
 end ObservedHistory

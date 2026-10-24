@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Bundle.RightInverse
+import DifferentialGeometry.Geometry.Bundle.RightInverse
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
 

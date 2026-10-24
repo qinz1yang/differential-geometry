@@ -19,13 +19,13 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-local instance standingCompact_INST : CompactSpace (productSet.{u} 2) :=
+local instance standingCompact : CompactSpace (productSet.{u} 2) :=
   annulusCircleCarrier.{u}.compact
 
-local instance standingSigma_INST : SigmaCompactSpace (productSet.{u} 2) :=
+local instance standingSigma : SigmaCompactSpace (productSet.{u} 2) :=
   CompactSpace.sigmaCompact
 
-theorem doubleCuspMetric_volume_INST (a : ℝ) (ha : 0 < a) :
+theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
       (doubleCuspMetric.{u} a ha) =
       ENNReal.ofReal (a ^ 2) • Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3)
@@ -57,7 +57,7 @@ theorem doubleCuspMetric_volume_INST (a : ℝ) (ha : 0 < a) :
   rw [he] at h
   exact h
 
-theorem exists_doubleCuspMetric_volume_bound_INST :
+theorem exists_doubleCuspMetric_volume_bound :
     ∃ V : ℝ, 0 < V ∧ ∀ (a : ℝ) (ha : 0 < a),
       Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
         (doubleCuspMetric.{u} a ha) univ ≤ ENNReal.ofReal (a ^ 2 * V) := by
@@ -66,7 +66,7 @@ theorem exists_doubleCuspMetric_volume_bound_INST :
   let hfin : IsFiniteMeasure μ :=
     Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   refine ⟨(μ univ).toReal + 1, by positivity, fun a ha => ?_⟩
-  rw [doubleCuspMetric_volume_INST a ha, Measure.smul_apply, smul_eq_mul]
+  rw [doubleCuspMetric_volume a ha, Measure.smul_apply, smul_eq_mul]
   change ENNReal.ofReal (a ^ 2) * μ univ ≤ _
   rw [ENNReal.ofReal_mul (sq_nonneg _)]
   apply mul_le_mul_right
@@ -75,7 +75,7 @@ theorem exists_doubleCuspMetric_volume_bound_INST :
       (ENNReal.ofReal_toReal (measure_lt_top μ univ).ne).symm
     _ ≤ ENNReal.ofReal ((μ univ).toReal + 1) := ENNReal.ofReal_le_ofReal (by linarith)
 
-theorem exists_doubleCuspMetric_curvatureRadius_floor_INST :
+theorem exists_doubleCuspMetric_curvatureRadius_floor :
     ∃ R : ℝ, 0 < R ∧ R ≤ 1 ∧ ∀ (a : ℝ) (ha : 0 < a) (p : productSet.{u} 2),
       ENNReal.ofReal boundaryBufferDistance <
         distanceToBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) p →
@@ -107,7 +107,7 @@ theorem exists_doubleCuspMetric_curvatureRadius_floor_INST :
     (riemannianBallOf_subset_interior annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) hb
       hq)).mono (neg_le_neg hCI)
 
-theorem boundaryVolumeCollapsed_of_floor_INST (W : CompactCarrier.{u})
+theorem boundaryVolumeCollapsed_of_floor (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {w R : ℝ} (hw : 0 < w) (hR : 0 < R)
     (hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
       ENNReal.ofReal R ≤ curvatureRadius g p)
@@ -122,21 +122,21 @@ theorem boundaryVolumeCollapsed_of_floor_INST (W : CompactCarrier.{u})
   exact (measure_mono (subset_univ _)).trans (hvolume.trans
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hpow hw.le)))
 
-def doubleCuspControl_INST (B V : ℝ) (K : ℕ) (w : ℝ) : ℝ :=
+def doubleCuspControl (B V : ℝ) (K : ℕ) (w : ℝ) : ℝ :=
   B * (max 1 (V / w)) ^ (K + 2) + 1
 
-theorem doubleCuspControl_pos_INST {B : ℝ} (hB : 0 ≤ B) (V : ℝ) (K : ℕ) (w : ℝ) :
-    0 < doubleCuspControl_INST B V K w := by
-  unfold doubleCuspControl_INST
+theorem doubleCuspControl_pos {B : ℝ} (hB : 0 ≤ B) (V : ℝ) (K : ℕ) (w : ℝ) :
+    0 < doubleCuspControl B V K w := by
+  unfold doubleCuspControl
   have := pow_nonneg (zero_le_one.trans (le_max_left 1 (V / w))) (K + 2)
   nlinarith
 
-theorem doubleCusp_curvatureDerivativesControlled_INST (K : ℕ) :
+theorem doubleCusp_curvatureDerivativesControlled (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ (a : ℝ) (ha : 0 < a), a ≤ 1 → ∀ w₀ : ℝ, 0 < w₀ →
       curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
-  obtain ⟨B, hB, hb⟩ := exists_doubleCuspMetric_derivative_bound_INST.{u} K
-  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound_INST.{u}
-  refine ⟨doubleCuspControl_INST B V K, doubleCuspControl_pos_INST hB V K, ?_⟩
+  obtain ⟨B, hB, hb⟩ := exists_doubleCuspMetric_derivative_bound.{u} K
+  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
+  refine ⟨doubleCuspControl B V K, doubleCuspControl_pos hB V K, ?_⟩
   intro a ha ha1 w₀ hw₀ p w r hw _hwc hr _hrR hv k hk q _hq
   have hwpos : 0 < w := hw₀.trans_le hw
   have hball : ballVolume (doubleCuspMetric.{u} a ha) p r ≤ ENNReal.ofReal (a ^ 2 * V) :=
@@ -160,13 +160,13 @@ theorem doubleCusp_curvatureDerivativesControlled_INST (K : ℕ) :
     (pow_le_pow_left₀ hr.le hrR _).trans
       (pow_le_pow_right₀ (le_max_left _ _) (by omega))
   refine (hb a ha k hk q).trans ?_
-  change B ≤ doubleCuspControl_INST B V K w * (r ^ (k + 2))⁻¹
+  change B ≤ doubleCuspControl B V K w * (r ^ (k + 2))⁻¹
   rw [le_mul_inv_iff₀ (pow_pos hr _)]
   have hbp := mul_le_mul_of_nonneg_left hp hB
-  unfold doubleCuspControl_INST
+  unfold doubleCuspControl
   linarith
 
-theorem exists_doubleCuspStandingScale_INST {D V R d : ℝ} (hD : 0 < D) (hV : 0 < V)
+theorem exists_doubleCuspStandingScale {D V R d : ℝ} (hD : 0 < D) (hV : 0 < V)
     (hR : 0 < R) (hd : 0 < d) :
     ∃ a : ℝ, 0 < a ∧ a ≤ 1 ∧ a * D ≤ d ∧ a ^ 2 * V ≤ d * R ^ 3 := by
   let a := min 1 (min (d / D) (d * R ^ 3 / V))
@@ -180,7 +180,7 @@ theorem exists_doubleCuspStandingScale_INST {D V R d : ℝ} (hD : 0 < D) (hV : 0
   have hs : a ^ 2 ≤ a := by nlinarith
   nlinarith
 
-theorem exists_doubleCusp_standing_sequence_INST (K : ℕ) :
+theorem exists_doubleCusp_standing_sequence (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ d : ℕ → ℝ, (∀ n, 0 < d n) →
       ∃ (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
         (B : ∀ n, NearlyCuspidalBoundary annulusCircleCarrier.{u}
@@ -189,16 +189,16 @@ theorem exists_doubleCusp_standing_sequence_INST (K : ℕ) :
         (∀ n, boundaryVolumeCollapsed annulusCircleCarrier.{u}
           (doubleCuspMetric.{u} (a n) (ha n)) (d n)) ∧
         ∀ n, curvatureDerivativesControlled (doubleCuspMetric.{u} (a n) (ha n)) K A (d n) := by
-  obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled_INST.{u} K
-  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound_INST.{u}
-  obtain ⟨R, hR, _hR1, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor_INST.{u}
-  obtain ⟨D, hD, hdiam⟩ := exists_standardCuspTorus_diameter_INST
+  obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled.{u} K
+  obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
+  obtain ⟨R, hR, _hR1, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor.{u}
+  obtain ⟨D, hD, hdiam⟩ := exists_standardCuspTorus_diameter
   refine ⟨A, hA, fun d hd => ?_⟩
-  have hscale (n : ℕ) := exists_doubleCuspStandingScale_INST hD hV hR (hd n)
+  have hscale (n : ℕ) := exists_doubleCuspStandingScale hD hV hR (hd n)
   choose a ha ha1 haD haV using hscale
   refine ⟨a, ha, fun n => doubleCuspNearlyCuspidalBoundaryAt.{u} (a n) (ha n) D hD.le hdiam K
     (d n) (haD n), fun _ => rfl, fun n => ?_, fun n => hctrl (a n) (ha n) (ha1 n) (d n) (hd n)⟩
-  exact boundaryVolumeCollapsed_of_floor_INST annulusCircleCarrier.{u}
+  exact boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{u}
     (doubleCuspMetric.{u} (a n) (ha n)) (hd n) hR (hfloor (a n) (ha n))
     ((hvol (a n) (ha n)).trans (ENNReal.ofReal_le_ofReal (haV n)))
 

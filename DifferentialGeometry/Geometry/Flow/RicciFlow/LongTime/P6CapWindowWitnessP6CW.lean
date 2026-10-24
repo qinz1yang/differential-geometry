@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowDe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPullScalarGradient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCurvatureJets
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,7 +27,7 @@ private local instance capWindowSigmaCompact_P6CW (D : ℝ) :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW {Q : OrientedThreeStage.{u}}
+theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)
     (hfirst : curvDerivNormSq 1 g x ≤ q ^ 3 * B) (hR : c * q ≤ metricScalarAt g x)
     (v : TangentSpace I3 x) :
@@ -38,7 +40,7 @@ theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW {Q : OrientedThreeStage
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
@@ -130,7 +132,7 @@ theorem exists_capWitness_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' 
     have hR0 : 0 ≤ metricScalarAt E.outputMetric (S'.window z) :=
       le_trans (by positivity) hRout
     have hCgC2 : Cg ≤ C2 := (le_max_right _ _).trans hC2
-    refine (abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW E.outputMetric hq hc₀ _ h1 hRout
+    refine (abs_mfderiv_metricScalarAt_le_of_scaled_jet E.outputMetric hq hc₀ _ h1 hRout
       w).trans ?_
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
@@ -186,7 +188,7 @@ end MetricCutCapEvent.PresentedStaticCap
 
 namespace GeometricCutoffRecord
 
-theorem hcapW_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem hcapW_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
       (R : GeometricCutoffRecord H i p), (∀ b, (R.static b).hasCanonicalWindow) →
@@ -196,12 +198,12 @@ theorem hcapW_of_standardClose_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 1
         ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1out C2out
           ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hev⟩ :=
-    MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose_P6CW.{u} hε hε'
+    MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} hε hε'
   exact ⟨Cs, Rcap, mcap, εcap, hCs, hεcap,
     fun R hcan hacc hrad hord C1out C2out h1 h2 b x =>
       hev (R.static b) (hcan b) hacc hrad hord C1out C2out h1 h2 x⟩
 
-theorem stage_class_left_bad_canonical_P6CW {ηout : ℝ} (hη : 0 < ηout) (hη' : ηout < 1 / 11) :
+theorem stage_class_left_bad_canonical {ηout : ℝ} (hη : 0 < ηout) (hη' : ηout < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
       (R : GeometricCutoffRecord H i p), (∀ b, (R.static b).hasCanonicalWindow) →
@@ -212,20 +214,20 @@ theorem stage_class_left_bad_canonical_P6CW {ηout : ℝ} (hη : 0 < ηout) (hη
       ∀ {y : (H.stageAt (H.stageTime i.succ)).Carrier},
       (∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
         (H.event i).RegularCrossing p' q →
-        Nonempty ((H.event i).BufferedFootprintData_P6ST2 p' q ηout C1 C2 m k)) →
+        Nonempty ((H.event i).BufferedFootprintData p' q ηout C1 C2 m k)) →
       ¬ H.HasSpatialCanonicalTimeControl ηout C1out C2out Ctime (H.stageTime i.succ) y →
-      LeftBadAt_CXST (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
+      LeftBadAt (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
         (fun v z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v)
           ηfine C1 C2 z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m) (H.time i.succ) := by
-  obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hcapW⟩ := hcapW_of_standardClose_P6CW.{u} hη hη'
+  obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hcapW⟩ := hcapW_of_standardClose.{u} hη hη'
   exact ⟨Cs, Rcap, mcap, εcap, hCs, hεcap,
     fun R hcan hacc hrad hord _ _ _ _ _ _ _ _ hC1 hC2 h1 h2 hle _ hfoot hsel =>
-      R.stage_class_left_bad_P6ST2 h1 h2 hle
+      R.exists_left_witness_with_margins_bad_of_not_time_control h1 h2 hle
         (hcapW R hcan hacc hrad hord _ _ hC1 hC2) hfoot hsel⟩
 
 end GeometricCutoffRecord
 
-theorem eventually_params_of_lateWire_P6CW {p : ℕ → CutoffParameters} {Rcap εcap : ℝ}
+theorem eventually_params_of_lateWire {p : ℕ → CutoffParameters} {Rcap εcap : ℝ}
     {mcap : ℕ} (hεcap : 0 < εcap)
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
@@ -241,7 +243,7 @@ theorem eventually_params_of_lateWire_P6CW {p : ℕ → CutoffParameters} {Rcap 
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-theorem eventually_hcapW_of_lateWire_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem eventually_hcapW_of_lateWire {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ {Kh : ℕ → ObservedHistory.{u}} {p : ℕ → CutoffParameters}
       {T₀ : ℕ → ℝ} (recordsK : ∀ n (i : Fin (Kh n).eventCount),
         T₀ n ≤ (Kh n).time i.succ → GeometricCutoffRecord (Kh n) i (p n)),
@@ -255,14 +257,14 @@ theorem eventually_hcapW_of_lateWire_P6CW {ε : ℝ} (hε : 0 < ε) (hε' : ε <
           (((recordsK n i hi).static b).inclusion (((recordsK n i hi).static b).witness.cap x)),
           W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hcapW⟩ :=
-    GeometricCutoffRecord.hcapW_of_standardClose_P6CW.{u} hε hε'
+    GeometricCutoffRecord.hcapW_of_standardClose.{u} hε hε'
   refine ⟨Cs, hCs, fun recordsK hcan hacc hrad hord C1out C2out h1 h2 => ?_⟩
-  filter_upwards [eventually_params_of_lateWire_P6CW (Rcap := Rcap) (mcap := mcap) hεcap hacc
+  filter_upwards [eventually_params_of_lateWire (Rcap := Rcap) (mcap := mcap) hεcap hacc
     hrad hord] with n hn
   intro i hi b x
   exact hcapW (recordsK n i hi) (hcan n i hi) hn.1 hn.2.1 hn.2.2 C1out C2out h1 h2 b x
 
-theorem stage_class_left_bad_eventually_lateWire_P6CW {ηout : ℝ} (hη : 0 < ηout)
+theorem stage_class_left_bad_eventually_lateWire {ηout : ℝ} (hη : 0 < ηout)
     (hη' : ηout < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ {Kh : ℕ → ObservedHistory.{u}} {p : ℕ → CutoffParameters}
       {T₀ : ℕ → ℝ} (recordsK : ∀ n (i : Fin (Kh n).eventCount),
@@ -279,21 +281,21 @@ theorem stage_class_left_bad_eventually_lateWire_P6CW {ηout : ℝ} (hη : 0 < �
       (∀ᶠ n in atTop, ∀ (p' : ((Kh n).stage (i n).castSucc).Carrier)
         (q : ((Kh n).stage (i n).succ).Carrier), HEq (y n) q →
         ((Kh n).event (i n)).RegularCrossing p' q →
-        Nonempty (((Kh n).event (i n)).BufferedFootprintData_P6ST2 p' q ηout C1 C2 m k)) →
+        Nonempty (((Kh n).event (i n)).BufferedFootprintData p' q ηout C1 C2 m k)) →
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ηout C1out C2out Ctime
         ((Kh n).stageTime (i n).succ) (y n)) →
-      ∀ᶠ n in atTop, LeftBadAt_CXST (fun v : Icc (0 : ℝ) (Kh n).horizon => (v : ℝ))
+      ∀ᶠ n in atTop, LeftBadAt (fun v : Icc (0 : ℝ) (Kh n).horizon => (v : ℝ))
         (fun v z => ¬ ∃ W : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v)
           ηfine C1 C2 z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         ((Kh n).time (i n).succ) := by
-  obtain ⟨Cs, hCs, hev⟩ := eventually_hcapW_of_lateWire_P6CW.{u} hη hη'
+  obtain ⟨Cs, hCs, hev⟩ := eventually_hcapW_of_lateWire.{u} hη hη'
   refine ⟨Cs, hCs, fun recordsK hcan hacc hrad hord i hi _ _ _ _ _ _ _ _ hC1 hC2 h1 h2 hle y
     hfoot hsel => ?_⟩
   filter_upwards [hfoot, hev recordsK hcan hacc hrad hord _ _ hC1 hC2] with n hn hcapW
-  exact (recordsK n (i n) (hi n)).stage_class_left_bad_P6ST2 h1 h2 hle
+  exact (recordsK n (i n) (hi n)).exists_left_witness_with_margins_bad_of_not_time_control h1 h2 hle
     (hcapW (i n) (hi n)) hn (hsel n)
 
-theorem hasCanonicalWindow_of_family_P6CW {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
+theorem hasCanonicalWindow_of_family {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
     {δ₀ ρ₀ : ℝ} {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
     (hrec : H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records) (i : Fin H.eventCount) :
     ∀ b, ((records i).static b).hasCanonicalWindow :=

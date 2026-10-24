@@ -79,7 +79,7 @@ theorem finite_packet_cloud_and_rank {V E H : Type*}
     have hh := hreg (Q (F p)) (mem_closedBall_self (div_pos hr hΓ).le)
     rw [hcoord p hp] at hh
     exact hh.differentiableAt (by norm_num)
-  have hrank := finite_packet_actual_graph_rank Φ Q hQ hgraph η F p hΦ ha hea hl hT hL herror
+  have hrank := finite_packet_graph_rank Φ Q hQ hgraph η F p hΦ ha hea hl hT hL herror
   refine ⟨hrank.1, hrank.2.1, ?_⟩
   exact finite_packet_original_image_coverage F η D Φ Q
     (fun z => (Q.le_opNorm z).trans (mul_le_of_le_one_left (norm_nonneg _) hQ))

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -199,20 +200,21 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
     have h := EuclidShape.hasDerivAt_norm_ray z 0
     simp only [sub_zero] at h
     exact h
-  have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ))
-    (S := sphOuterRadial σ.p₃ a b (σ.sphTau 2)) (ρ := fun u : ℂ => ‖u‖)
-    (Θ := σ.sphAngleCornerThree a b w δ) (N := z) hSd hρ hΘd
-    (hasDerivAt_sphCirc_center_zero z) (sphCirc_zero (by simp)) hργ hΘγ hρN
-    (EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [EuclidShape.cross_mul_I] at key
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le hd.le
     (by linarith [hz1.2.2.2.2.1, norm_exp_neg_mul_sph (σ := σ) z])
-  have hpos : 0 < sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * S' * D * ‖z‖ := by
+  have hcross : 0 < z.re * (z * I).im - (z * I).re * z.im := by
+    rw [EuclidShape.cross_mul_I]
+    exact pow_pos hd 2
+  have hsign : 0 < sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * S' * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg hS' hD
     rw [show sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * S' * D * ‖z‖ =
       sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * (S' * D) * ‖z‖ by ring]
     positivity
-  exact EuclidShape.det_pos_of_polar (by positivity) key hpos
+  exact DifferentialGeometry.Analysis.det_fderiv_polar_pos (c := ((0 : ℝ) : ℂ))
+    (S := sphOuterRadial σ.p₃ a b (σ.sphTau 2)) (ρ := fun u : ℂ => ‖u‖)
+    (Θ := σ.sphAngleCornerThree a b w δ) (N := z) hSd hρ hΘd
+    (hasDerivAt_sphCirc_center_zero z) (sphCirc_zero (by simp)) hργ hΘγ hρN
+    (EuclidShape.hasDerivAt_comp_ray hΘd) hcross hsign
 
 theorem sphCornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
     (hz0 : z ∈ σ.sphDomZero) (hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re)

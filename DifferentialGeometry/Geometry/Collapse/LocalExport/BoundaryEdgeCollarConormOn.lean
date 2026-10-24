@@ -25,7 +25,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-theorem EdgeFamilyOn.collar_conorm_anchor_BAUGD
+theorem EdgeFamilyOn.collar_conorm_anchor
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :
     let c := Fe.chart j hj
@@ -61,22 +61,22 @@ theorem EdgeFamilyOn.collar_conorm_anchor_BAUGD
   have hx' : x ∈ ball c.center (100 * Δ) := by
     rw [hcc]
     exact hx
-  refine ⟨c.collar_ratio_EDP6 hx' hη hF1 hF2, fun y hy ξ hξ => ?_⟩
-  obtain ⟨W, hW, -, h9⟩ := c.collar_conorm_anchor_EDP6 hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
+  refine ⟨c.collar_ratio hx' hη hF1 hF2, fun y hy ξ hξ => ?_⟩
+  obtain ⟨W, hW, -, h9⟩ := c.collar_conorm_anchor hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
   exact ⟨W, hW, h9⟩
 
-theorem EdgeFamilyOn.collar_conorm_BAUGD
+theorem EdgeFamilyOn.collar_conorm
     (Fe : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres)
-    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hη : |Fe.coord_BAUGA j x| ≤ 10 * Δ)
+    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hη : |Fe.coord j x| ≤ 10 * Δ)
     (ht1 : Δ / 10 ≤ Fe.smoothing x / ρ x) (ht2 : Fe.smoothing x / ρ x ≤ 10 * Δ) :
     (99 / 100 ≤ ρ x / ρ j ∧ ρ x / ρ j ≤ 101 / 100) ∧
     ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) x,
       g.inner x W W = ρ j ^ 2 ∧
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord_BAUGA j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
+        (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
   have hrj := hρ j
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
   have hq : ∀ y, Fe.smoothing y / ρ j / (ρ y / ρ j) = Fe.smoothing y / ρ y := fun y => by
     have := hρ y
     field_simp
@@ -86,7 +86,7 @@ theorem EdgeFamilyOn.collar_conorm_BAUGD
   have hF2 : Fe.smoothing x / ρ j / (ρ x / ρ j) ≤ 10 * Δ := by
     rw [hq]
     exact ht2
-  have h := Fe.collar_conorm_anchor_BAUGD hγc hγc1 hβc1 hj
+  have h := Fe.collar_conorm_anchor hγc hγc1 hβc1 hj
   have hcoordeq := Fe.coord_BAUGA_of_mem hj
   rw [hcoordeq] at hη ⊢
   unfold EdgeFamilyOn.coord_BCG1 at hη ⊢

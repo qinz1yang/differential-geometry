@@ -21,7 +21,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] {M₁ : Type u
 
 open Classical in
 theorem mem_biUnion_convexHull_erase_of_map_mem_graphSkeletonSpace
-    (s : Section34SimplexIndex 𝒦 3) {x : Ea} (hx𝒦 : x ∈ 𝒦.complex.space)
+    (s : SimplexIndex 𝒦 3) {x : Ea} (hx𝒦 : x ∈ 𝒦.complex.space)
     (hxs : x ∈ convexHull ℝ (s.1 : Set Ea)) (hxg : 𝒦.map x ∈ graphSkeletonSpace 𝒦) :
     x ∈ ⋃ u ∈ s.1, convexHull ℝ ((s.1.erase u : Finset Ea) : Set Ea) := by
   have hxg' : 𝒦.map x ∈ ⋃ t ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2},
@@ -43,7 +43,7 @@ theorem mem_biUnion_convexHull_erase_of_map_mem_graphSkeletonSpace
 
 open Classical in
 theorem map_mem_graphSkeletonSpace_of_mem_biUnion_convexHull_erase
-    (s : Section34SimplexIndex 𝒦 3) {x : Ea}
+    (s : SimplexIndex 𝒦 3) {x : Ea}
     (hx : x ∈ ⋃ u ∈ s.1, convexHull ℝ ((s.1.erase u : Finset Ea) : Set Ea)) :
     𝒦.map x ∈ graphSkeletonSpace 𝒦 := by
   obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp hx
@@ -61,13 +61,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [TopologicalSpace M₂] [T2Space M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
   {f₁ : M₁ → M₂}
 
 theorem isCombinatorialSolidTorus_image_section34FaceTorus
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3)
+    (s : SimplexIndex 𝒦 3)
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source) :
@@ -125,7 +125,7 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
     exact mem_biUnion_convexHull_erase_of_map_mem_graphSkeletonSpace s hy𝒦 hys hyg
   have hvR : ∀ v : L.vertices, (v : Ea) ∈ R := fun v =>
     v.2.2 (subset_convexHull ℝ _ (by simp))
-  let wv : L.vertices → Section34VertexIndex 𝒦 𝒦' := fun v =>
+  let wv : L.vertices → VertexIndex 𝒦 𝒦' := fun v =>
     ⟨{(v : Ea)}, v.2.1, Finset.card_singleton _, by
       rintro _ ⟨y, hy, rfl⟩
       exact hgraphR y (v.2.2 hy)⟩
@@ -135,12 +135,12 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
     have h1 := congrArg Subtype.val hvv
     rw [hwv, hwv, Finset.singleton_inj] at h1
     exact Subtype.ext h1
-  have hwvinc : ∀ v : L.vertices, Section34Incident (wv v).1 s.1 := by
+  have hwvinc : ∀ v : L.vertices, Incident (wv v).1 s.1 := by
     intro v
     change ((({(v : Ea)} : Finset Ea)) : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     rw [Finset.coe_singleton, singleton_subset_iff]
     exact hRs (hvR v)
-  have hwvsurj : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 →
+  have hwvsurj : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       ∃ v : L.vertices, wv v = w := by
     intro w hw
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -149,9 +149,9 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
       exact hRof w.1 w.2.1 w.2.2.2 hw
     have haL : ({a} : Finset Ea) ∈ L.faces := ⟨ha ▸ w.2.1, haR⟩
     exact ⟨⟨a, haL⟩, Subtype.ext ha.symm⟩
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hadj : ∀ v v' : L.vertices, v ≠ v' →
       ((SimplicialComplex.edgeGraph L).Adj v v' ↔
         (src (.vertexBall (wv v)) ∩ src (.vertexBall (wv v'))).Nonempty) := by
@@ -160,12 +160,12 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
     · rintro ⟨-, hvL⟩
       have hcard : ({(v : Ea), (v' : Ea)} : Finset Ea).card = 2 :=
         Finset.card_pair fun h => hvv (Subtype.ext h)
-      obtain ⟨e, he1⟩ : ∃ e : Section34EdgeIndex 𝒦 𝒦', e.1 = {(v : Ea), (v' : Ea)} :=
+      obtain ⟨e, he1⟩ : ∃ e : EdgeIndex 𝒦 𝒦', e.1 = {(v : Ea), (v' : Ea)} :=
         ⟨⟨{(v : Ea), (v' : Ea)}, hvL.1, hcard, by
           rintro _ ⟨y, hy, rfl⟩
           exact hgraphR y (hvL.2 hy)⟩, rfl⟩
       obtain ⟨u, u', huu', heu, hDu⟩ := hends e
-      have hsplit : ∀ z : Section34VertexIndex 𝒦 𝒦', ((z.1 : Finset Ea) : Set Ea) ⊆ e.1 →
+      have hsplit : ∀ z : VertexIndex 𝒦 𝒦', ((z.1 : Finset Ea) : Set Ea) ⊆ e.1 →
           z = wv v ∨ z = wv v' := by
         intro z hz
         have hz' : ((z.1 : Finset Ea) : Set Ea) ⊆ ((wv v).1 : Set Ea) ∪ ((wv v').1 : Set Ea) := by
@@ -215,21 +215,21 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
       refine ⟨e.2.1, hRof e.1 e.2.1 e.2.2.2 ?_⟩
       rw [← heq, Finset.coe_pair]
       exact insert_subset_iff.mpr ⟨hRs (hvR v), singleton_subset_iff.mpr (hRs (hvR v'))⟩
-  have hTsin : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 →
+  have hTsin : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       section34VertexBallImage src f₁ w ⊆ section34FaceTorus (section34VertexBallImage src f₁) s :=
     fun w hw z hz => mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hz⟩
   have hVc : ∀ v : L.vertices, section34VertexBallImage src f₁ (wv v) ⊆ c.source :=
     fun v => (hTsin (wv v) (hwvinc v)).trans hTc
-  have hVcell : ∀ w : Section34VertexIndex 𝒦 𝒦',
+  have hVcell : ∀ w : VertexIndex 𝒦 𝒦',
       IsPLCellOn 3 (section34VertexBallImage src f₁ w) (f₁ '' srcBd (.vertexBall w)) := fun w =>
     (hcell (.vertexBall w)).image (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w)) (hNV w))
-  have hDN : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hDN : ∀ e : EdgeIndex 𝒦 𝒦',
       src (.splitDisk e) ⊆ section34CutNeighborhood src := by
     intro e
     obtain ⟨w, _, -, -, he⟩ := hends e
     rw [he]
     exact inter_subset_left.trans (hNV w)
-  have hDcell : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hDcell : ∀ e : EdgeIndex 𝒦 𝒦',
       IsPLCellOn 2 (f₁ '' src (.splitDisk e)) (f₁ '' srcBd (.splitDisk e)) := fun e =>
     (hcell (.splitDisk e)).image (hf₁.mono_of_isPLCellOn (hcell (.splitDisk e)) (hDN e))
   have hinter2 : ∀ v v' : L.vertices,
@@ -284,7 +284,7 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
     have hxD : x ∈ src (.splitDisk e) := by
       rw [he]
       exact ⟨hxi, hxj⟩
-    have hsub : ∀ z : Section34VertexIndex 𝒦 𝒦', x ∈ src (.vertexBall z) → z = w ∨ z = w' := by
+    have hsub : ∀ z : VertexIndex 𝒦 𝒦', x ∈ src (.vertexBall z) → z = w ∨ z = w' := by
       intro z hz
       have hze : ((z.1 : Finset Ea) : Set Ea) ⊆ (w.1 : Set Ea) ∪ (w'.1 : Set Ea) := by
         rw [← hew]
@@ -305,7 +305,7 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
     · exact iUnion_subset fun i => image_mono (hTsin (wv (g i)) (hwvinc (g i)))
     · rintro _ ⟨y, hy, rfl⟩
       obtain ⟨a, ha, hya⟩ := mem_iUnion₂.mp hy
-      have hia : Section34Incident a.1.2.1 s.1 := by
+      have hia : Incident a.1.2.1 s.1 := by
         rw [← ha]
         exact a.2
       obtain ⟨v, hv⟩ := hwvsurj a.1.2 hia
@@ -315,9 +315,9 @@ theorem isCombinatorialSolidTorus_image_section34FaceTorus
   exact isCombinatorialSolidTorus_iUnion_of_cycle B hBb hnext hdis htriple
 
 theorem isPLTorus_image_frontier_section34FaceTorus
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3)
+    (s : SimplexIndex 𝒦 3)
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source) :

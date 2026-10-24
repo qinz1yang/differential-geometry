@@ -9,9 +9,9 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem PairedComparisonPacket.card_le_dimH
+theorem PairedAngleComparison.card_le_dimH
     {β : ℝ} {q : X} {Ω : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket β {q} a b)
+    (hpacket : PairedAngleComparison β {q} a b)
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))
@@ -21,7 +21,7 @@ theorem PairedComparisonPacket.card_le_dimH
     (hcomplete : ∀ z ∈ Ω, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R)) :
     (Fintype.card ι : ℝ≥0∞) ≤ dimH Ω := by
   have hm : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos
-  have hp : PairedComparisonPacket ((2 * β) / 2) {q} a b := by
+  have hp : PairedAngleComparison ((2 * β) / 2) {q} a b := by
     simpa only [mul_div_cancel_left₀ β (by norm_num : (2 : ℝ) ≠ 0)] using hpacket
   have hquality : 2 * β ≤ 1 / (100 * Fintype.card ι) := by
     apply (le_div_iff₀ (by positivity)).mpr

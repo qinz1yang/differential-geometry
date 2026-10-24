@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -556,7 +557,7 @@ private lemma exists_abs_fderiv_chartSmoothExt_pou_mul_le_indicator
   rw [hderiv]
   by_cases hxK : x ∈ Kα
   · have hCS :=
-      DifferentialGeometry.Analysis.Sobolev.EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt
+      _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
         (I := I_hs) g x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I_hs) g f x)
           (chartTargetUnitFiber (n := n) (M := M) α i x)

@@ -19,33 +19,33 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem torWindowOne_of_numbers_RHB (Λ : TorusPeriods_FXC1) {w w' : ℝ} (hw : 0 < w)
+theorem torWindowOne_of_numbers (Λ : TorusPeriods) {w w' : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w') (hw'1 : w' < 729 / 1000)
     (hw'f : w' < Λ.L 2) (hN0 : 1 ≤ Λ.L 0) (hN1 : 1 ≤ Λ.L 1) (hvol : 4 * Λ.L 2 ≤ w)
-    (p : Tor_FXC1 Λ) :
-    firstVolumeScale (torMetric_FXC1 Λ) p w / 2 < 1 ∧
-      1 < 2 * firstVolumeScale (torMetric_FXC1 Λ) p w' := by
+    (p : Tor Λ) :
+    firstVolumeScale (torMetric Λ) p w / 2 < 1 ∧
+      1 < 2 * firstVolumeScale (torMetric Λ) p w' := by
   have hw'c : w' < 4 * Real.pi / 3 := by
     have := Real.pi_gt_three
     linarith
-  obtain ⟨x, rfl⟩ := torPi_surjective_FXC1 Λ p
+  obtain ⟨x, rfl⟩ := torPi_surjective Λ p
   have hf := Λ.pos 2
-  refine (rhoWindowOne_iff_RHB (g := torMetric_FXC1 Λ) (p := torPi_FXC1 Λ x)
+  refine (firstVolumeScale_window_one_iff (g := torMetric Λ) (p := torPi Λ x)
     finrank_euclideanSpace_fin hw hwc hw' hw'c).mpr ⟨⟨1, one_pos, by norm_num, ?_⟩, ?_⟩
-  · have h := ballVolume_torMetric_toReal_le_slab_RHB Λ (torPi_FXC1 Λ x) one_pos
+  · have h := ballVolume_torMetric_toReal_le_slab Λ (torPi Λ x) one_pos
     nlinarith
   · intro r hr hr2
     by_cases hrf : r ≤ Λ.L 2
-    · have h := ballVolume_torMetric_ge_RHB Λ x hr hr le_rfl (by linarith) (by linarith)
+    · have h := ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
         (by linarith)
       have hr3 : 0 < r ^ 3 := by positivity
       nlinarith
     · have hrf' : Λ.L 2 ≤ r := (not_le.mp hrf).le
-      have h := ballVolume_torMetric_ge_RHB Λ x hr hf hrf' (by linarith) (by linarith)
+      have h := ballVolume_torMetric_ge Λ x hr hf hrf' (by linarith) (by linarith)
         (by linarith)
       have hr2' : 0 < r ^ 2 := by positivity
       have h1 : w' * r ≤ w' * (1 / 2) := mul_le_mul_of_nonneg_left hr2 hw'.le
@@ -54,32 +54,32 @@ theorem torWindowOne_of_numbers_RHB (Λ : TorusPeriods_FXC1) {w w' : ℝ} (hw : 
         _ < 729 / 1000 * Λ.L 2 * r ^ 2 := mul_lt_mul_of_pos_right h2 hr2'
         _ ≤ _ := h
 
-theorem torWindow_right_fibre_RHB (Λ : TorusPeriods_FXC1) {w' : ℝ} (hw' : 0 < w')
-    (hw'c : w' < 4 * Real.pi / 3) (p : Tor_FXC1 Λ)
-    (hwin : 1 < 2 * firstVolumeScale (torMetric_FXC1 Λ) p w') : w' / 8 < Λ.L 2 := by
-  have h1 := (lt_firstVolumeScale_iff_RHB (g := torMetric_FXC1 Λ) (p := p) (c := 1 / 2)
+theorem torWindow_right_fibre (Λ : TorusPeriods) {w' : ℝ} (hw' : 0 < w')
+    (hw'c : w' < 4 * Real.pi / 3) (p : Tor Λ)
+    (hwin : 1 < 2 * firstVolumeScale (torMetric Λ) p w') : w' / 8 < Λ.L 2 := by
+  have h1 := (lt_firstVolumeScale_iff (g := torMetric Λ) (p := p) (c := 1 / 2)
     finrank_euclideanSpace_fin hw' hw'c).mp (by linarith) (1 / 2) (by norm_num) le_rfl
-  have h2 := ballVolume_torMetric_toReal_le_slab_RHB Λ p (r := 1 / 2) (by norm_num)
+  have h2 := ballVolume_torMetric_toReal_le_slab Λ p (r := 1 / 2) (by norm_num)
   nlinarith
 
-theorem torWindow_left_fails_RHB (Λ : TorusPeriods_FXC1) {w : ℝ} (hw : 0 < w)
+theorem torWindow_left_fails (Λ : TorusPeriods) {w : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw7 : w ≤ 7 / 10) (hN0 : 2 ≤ Λ.L 0) (hN1 : 2 ≤ Λ.L 1)
-    (hf : 11 / 4 * w ≤ Λ.L 2) (p : Tor_FXC1 Λ) :
-    ¬ (firstVolumeScale (torMetric_FXC1 Λ) p w / 2 < 1) := by
-  obtain ⟨x, rfl⟩ := torPi_surjective_FXC1 Λ p
+    (hf : 11 / 4 * w ≤ Λ.L 2) (p : Tor Λ) :
+    ¬ (firstVolumeScale (torMetric Λ) p w / 2 < 1) := by
+  obtain ⟨x, rfl⟩ := torPi_surjective Λ p
   have hf0 := Λ.pos 2
-  have hlt := (lt_firstVolumeScale_iff_RHB (g := torMetric_FXC1 Λ) (p := torPi_FXC1 Λ x)
+  have hlt := (lt_firstVolumeScale_iff (g := torMetric Λ) (p := torPi Λ x)
     (c := 2) finrank_euclideanSpace_fin hw hwc).mpr ?_
   · intro h
     linarith
   · intro r hr hr2
     by_cases hrf : r ≤ Λ.L 2
-    · have h := ballVolume_torMetric_ge_RHB Λ x hr hr le_rfl (by linarith) (by linarith)
+    · have h := ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
         (by linarith)
       have hr3 : 0 < r ^ 3 := by positivity
       nlinarith
     · have hrf' : Λ.L 2 ≤ r := (not_le.mp hrf).le
-      have h := ballVolume_torMetric_ge_RHB Λ x hr hf0 hrf' (by linarith) (by linarith)
+      have h := ballVolume_torMetric_ge Λ x hr hf0 hrf' (by linarith) (by linarith)
         (by linarith)
       have hr2' : 0 < r ^ 2 := by positivity
       have h1 : w * r ≤ w * 2 := mul_le_mul_of_nonneg_left hr2 hw.le
@@ -90,13 +90,13 @@ theorem torWindow_left_fails_RHB (Λ : TorusPeriods_FXC1) {w : ℝ} (hw : 0 < w)
 
 section Register
 
-variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
-  (L : ClosedLaterV4 D T st)
+variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
+  (L : ClosedStaticChoices D T st)
 
-def torRegPeriodsF_RHB (β₂ w : ℝ) (hβ₂ : 0 < β₂) (hw : 0 < w) : TorusPeriods_FXC1 where
-  L := ![(torRegSide_OFC β₂ : ℝ), (torRegSide_OFC β₂ : ℝ), min β₂ (w / 4)]
+def torRegPeriodsF_RHB (β₂ w : ℝ) (hβ₂ : 0 < β₂) (hw : 0 < w) : TorusPeriods where
+  L := ![(torRegSide β₂ : ℝ), (torRegSide β₂ : ℝ), min β₂ (w / 4)]
   pos := by
-    have hN : (0 : ℝ) < torRegSide_OFC β₂ := Nat.cast_pos.mpr (torRegSide_pos_OFC hβ₂)
+    have hN : (0 : ℝ) < torRegSide β₂ := Nat.cast_pos.mpr (torRegSide_pos hβ₂)
     intro i
     fin_cases i
     · exact hN
@@ -107,42 +107,42 @@ section Periods
 
 variable {β₂ w : ℝ} (hβ₂ : 0 < β₂) (hw : 0 < w)
 
-theorem torRegPeriodsF_L0_RHB :
-    (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 0 = (torRegSide_OFC β₂ : ℝ) * 1 := by
+theorem torRegPeriodsF :
+    (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 0 = (torRegSide β₂ : ℝ) * 1 := by
   simp [torRegPeriodsF_RHB]
 
 theorem torRegPeriodsF_L1_RHB :
-    (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 1 = (torRegSide_OFC β₂ : ℝ) * 1 := by
+    (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 1 = (torRegSide β₂ : ℝ) * 1 := by
   simp [torRegPeriodsF_RHB]
 
 theorem torRegPeriodsF_L2_RHB : (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 2 ≤ 1 * β₂ := by
   simp [torRegPeriodsF_RHB]
 
-theorem torRegPeriodsF_L2_eq_RHB :
+theorem torRegPeriodsF_L2_eq :
     (torRegPeriodsF_RHB β₂ w hβ₂ hw).L 2 = min β₂ (w / 4) := by
   simp [torRegPeriodsF_RHB]
 
-theorem torRegPeriodsF_plane_RHB :
-    8 * 1 / β₂ ≤ planePeriod_FXC1 (torRegPeriodsF_RHB β₂ w hβ₂ hw) := by
-  simp only [planePeriod_FXC1, torRegPeriodsF_RHB, Matrix.cons_val_zero, Matrix.cons_val_one,
+theorem torRegPeriodsF_plane :
+    8 * 1 / β₂ ≤ planePeriod (torRegPeriodsF_RHB β₂ w hβ₂ hw) := by
+  simp only [planePeriod, torRegPeriodsF_RHB, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_zero, min_self, mul_one]
   exact Nat.le_ceil _
 
 end Periods
 
-theorem ClosedLaterV4.torWindowF_RHB (p : Tor_FXC1 (torRegPeriodsF_RHB L.excl.β₂ L.scale.w
+theorem ClosedStaticChoices.torWindowF (p : Tor (torRegPeriodsF_RHB L.excl.β₂ L.scale.w
     L.β₂_pos L.w_pos)) :
-    firstVolumeScale (torMetric_FXC1 (torRegPeriodsF_RHB L.excl.β₂ L.scale.w L.β₂_pos L.w_pos))
+    firstVolumeScale (torMetric (torRegPeriodsF_RHB L.excl.β₂ L.scale.w L.β₂_pos L.w_pos))
         p L.scale.w / 2 < 1 ∧
       1 < 2 * firstVolumeScale
-        (torMetric_FXC1 (torRegPeriodsF_RHB L.excl.β₂ L.scale.w L.β₂_pos L.w_pos)) p
+        (torMetric (torRegPeriodsF_RHB L.excl.β₂ L.scale.w L.β₂_pos L.w_pos)) p
         (closedWPrime L.scale) := by
   have hβ := L.β₂_pos
   have hβ1 : L.excl.β₂ < 1 := L.β₂_lt.trans_le ((min_le_right _ _).trans (by norm_num))
   have hw := L.w_pos
-  have hwp := closedWPrime_pos_RHB L.scale L.Λ_pos hw
-  have hsharp := L.wPrime_lt_w_beta2_cube_RHB
-  have hcube := L.wPrime_lt_beta2_cube_RHB
+  have hwp := closedWPrime_pos L.scale L.Λ_pos hw
+  have hsharp := L.wPrime_lt_w_beta2_cube
+  have hcube := L.wPrime_lt_beta2_cube
   have hb3 : L.excl.β₂ ^ 3 < 1 := pow_lt_one₀ hβ.le hβ1 (by norm_num)
   have hf1 : closedWPrime L.scale < L.excl.β₂ := by
     have : L.excl.β₂ ^ 3 ≤ L.excl.β₂ := by nlinarith [sq_nonneg L.excl.β₂, mul_pos hβ hβ]
@@ -156,32 +156,32 @@ theorem ClosedLaterV4.torWindowF_RHB (p : Tor_FXC1 (torRegPeriodsF_RHB L.excl.β
       rw [div_le_iff₀ (by positivity)]
       nlinarith [mul_pos hw (show 0 < L.excl.β₂ ^ 3 by positivity)]
     linarith
-  have hN : (1 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := by
-    have h8 : 8 / L.excl.β₂ ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := Nat.le_ceil _
+  have hN : (1 : ℝ) ≤ (torRegSide L.excl.β₂ : ℝ) := by
+    have h8 : 8 / L.excl.β₂ ≤ (torRegSide L.excl.β₂ : ℝ) := Nat.le_ceil _
     have : 1 ≤ 8 / L.excl.β₂ := by
       rw [le_div_iff₀ hβ]; linarith
     linarith
-  refine torWindowOne_of_numbers_RHB _ hw L.w_lt_unitBall_RHB hwp ?_ ?_ ?_ ?_ ?_ p
+  refine torWindowOne_of_numbers _ hw L.w_lt_unitBall hwp ?_ ?_ ?_ ?_ ?_ p
   · linarith
-  · rw [torRegPeriodsF_L2_eq_RHB]
+  · rw [torRegPeriodsF_L2_eq]
     exact lt_min hf1 hf2
-  · rw [torRegPeriodsF_L0_RHB]; linarith
+  · rw [torRegPeriodsF]; linarith
   · rw [torRegPeriodsF_L1_RHB]; linarith
-  · rw [torRegPeriodsF_L2_eq_RHB]
+  · rw [torRegPeriodsF_L2_eq]
     have := min_le_right L.excl.β₂ (L.scale.w / 4)
     linarith
 
-theorem ClosedLaterV4.torWindowOld_holds_RHB (hw4 : 4 * L.excl.β₂ ≤ L.scale.w)
-    (p : Tor_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
-    firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
+theorem ClosedStaticChoices.torWindowOld_holds (hw4 : 4 * L.excl.β₂ ≤ L.scale.w)
+    (p : Tor (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
+    firstVolumeScale (torMetric (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
         < 1 ∧
-      1 < 2 * firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p
+      1 < 2 * firstVolumeScale (torMetric (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p
         (closedWPrime L.scale) := by
   have hβ := L.β₂_pos
   have hβ1 : L.excl.β₂ < 1 := L.β₂_lt.trans_le ((min_le_right _ _).trans (by norm_num))
   have hw := L.w_pos
-  have hwp := closedWPrime_pos_RHB L.scale L.Λ_pos hw
-  have hcube := L.wPrime_lt_beta2_cube_RHB
+  have hwp := closedWPrime_pos L.scale L.Λ_pos hw
+  have hcube := L.wPrime_lt_beta2_cube
   have hb3 : L.excl.β₂ ^ 3 < 1 := pow_lt_one₀ hβ.le hβ1 (by norm_num)
   have hf1 : closedWPrime L.scale < L.excl.β₂ := by
     have : L.excl.β₂ ^ 3 ≤ L.excl.β₂ := by nlinarith [sq_nonneg L.excl.β₂, mul_pos hβ hβ]
@@ -190,35 +190,35 @@ theorem ClosedLaterV4.torWindowOld_holds_RHB (hw4 : 4 * L.excl.β₂ ≤ L.scale
       rw [div_le_iff₀ (by positivity)]
       nlinarith
     linarith
-  have hN : (1 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := by
-    have h8 : 8 / L.excl.β₂ ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := Nat.le_ceil _
+  have hN : (1 : ℝ) ≤ (torRegSide L.excl.β₂ : ℝ) := by
+    have h8 : 8 / L.excl.β₂ ≤ (torRegSide L.excl.β₂ : ℝ) := Nat.le_ceil _
     have : 1 ≤ 8 / L.excl.β₂ := by
       rw [le_div_iff₀ hβ]; linarith
     linarith
-  refine torWindowOne_of_numbers_RHB _ hw L.w_lt_unitBall_RHB hwp ?_ ?_ ?_ ?_ ?_ p
+  refine torWindowOne_of_numbers _ hw L.w_lt_unitBall hwp ?_ ?_ ?_ ?_ ?_ p
   · linarith
   · simpa [torRegPeriods_OFC] using hf1
   · simpa [torRegPeriods_OFC] using hN
   · simpa [torRegPeriods_OFC] using hN
   · simpa [torRegPeriods_OFC] using hw4
 
-theorem ClosedLaterV4.torWindowOld_fails_RHB (hw3 : L.scale.w ≤ 3 / 10 * L.excl.β₂)
-    (p : Tor_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
-    ¬ (firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
+theorem ClosedStaticChoices.torWindowOld_fails (hw3 : L.scale.w ≤ 3 / 10 * L.excl.β₂)
+    (p : Tor (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) :
+    ¬ (firstVolumeScale (torMetric (torRegPeriods_OFC L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
         < 1) := by
   have hβ := L.β₂_pos
   have hβ6 : L.excl.β₂ < 1 / 10 ^ 6 := L.β₂_lt.trans_le (min_le_right _ _)
-  have hN : (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := by
-    have h8 : 8 / L.excl.β₂ ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := Nat.le_ceil _
+  have hN : (2 : ℝ) ≤ (torRegSide L.excl.β₂ : ℝ) := by
+    have h8 : 8 / L.excl.β₂ ≤ (torRegSide L.excl.β₂ : ℝ) := Nat.le_ceil _
     have : 2 ≤ 8 / L.excl.β₂ := by
       rw [le_div_iff₀ hβ]
       linarith only [hβ6]
     exact this.trans h8
-  refine torWindow_left_fails_RHB _ L.w_pos L.w_lt_unitBall_RHB
+  refine torWindow_left_fails _ L.w_pos L.w_lt_unitBall
     (by linarith only [hw3, hβ6]) ?_ ?_ ?_ p
-  · change (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ)
+  · change (2 : ℝ) ≤ (torRegSide L.excl.β₂ : ℝ)
     exact hN
-  · change (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ)
+  · change (2 : ℝ) ≤ (torRegSide L.excl.β₂ : ℝ)
     exact hN
   · simp only [torRegPeriods_OFC, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linarith only [hw3, hβ]
@@ -227,60 +227,60 @@ end Register
 
 section Packets
 
-variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
+variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
-abbrev torRegPeriodsR_RHB : TorusPeriods_FXC1 :=
+abbrev torRegPeriodsR : TorusPeriods :=
   torRegPeriodsF_RHB R.later.excl.β₂ R.later.scale.w R.later.β₂_pos R.later.w_pos
 
-abbrev torRegTorusF_RHB : Type :=
-  Tor_FXC1 (torRegPeriodsR_RHB R)
+abbrev torRegTorusF : Type :=
+  Tor (torRegPeriodsR R)
 
-def torRegPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
-    LocalChartPacketsC14 (torRegTorusF_RHB R)
-      (torMetric_FXC1 (torRegPeriodsR_RHB R))
-      (torMS_hmetric_FXC1 (torRegPeriodsR_RHB R))
+def torRegPacketsF (Kf : ℕ) (δ εr Λz : ℝ) :
+    LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorusF R)
+      (torMetric (torRegPeriodsR R))
+      (torMS_hmetric (torRegPeriodsR R))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
       R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr
       R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ
       Λz :=
-  torPacketsC14_FXC1 (torRegPeriodsR_RHB R) (R := 1) one_pos
-    (R.torus_numbers_OFC hT hlc).1 (R.torus_numbers_OFC hT hlc).2.1
-    (by rw [R.β_two_VAL6]; exact torRegPeriodsF_L2_RHB R.later.β₂_pos R.later.w_pos)
-    (by rw [R.β_two_VAL6]; exact torRegPeriodsF_plane_RHB R.later.β₂_pos R.later.w_pos)
-    (torRegSide_OFC R.later.excl.β₂) (torRegPeriodsF_L0_RHB R.later.β₂_pos R.later.w_pos)
-    (torRegPeriodsF_L1_RHB R.later.β₂_pos R.later.w_pos) (R.torus_numbers_OFC hT hlc).2.2.1
-    (R.torus_numbers_OFC hT hlc).2.2.2.1 (R.torus_numbers_OFC hT hlc).2.2.2.2.1
-    (R.torus_numbers_OFC hT hlc).2.2.2.2.2.1 (R.torus_numbers_OFC hT hlc).2.2.2.2.2.2
+  torPacketsC14_FXC1 (torRegPeriodsR R) (R := 1) one_pos
+    (R.torus_numbers hT hlc).1 (R.torus_numbers hT hlc).2.1
+    (by rw [R.β_two]; exact torRegPeriodsF_L2_RHB R.later.β₂_pos R.later.w_pos)
+    (by rw [R.β_two]; exact torRegPeriodsF_plane R.later.β₂_pos R.later.w_pos)
+    (torRegSide R.later.excl.β₂) (torRegPeriodsF R.later.β₂_pos R.later.w_pos)
+    (torRegPeriodsF_L1_RHB R.later.β₂_pos R.later.w_pos) (R.torus_numbers hT hlc).2.2.1
+    (R.torus_numbers hT hlc).2.2.2.1 (R.torus_numbers hT hlc).2.2.2.2.1
+    (R.torus_numbers hT hlc).2.2.2.2.2.1 (R.torus_numbers hT hlc).2.2.2.2.2.2
 
 include hT hlc in
-theorem torRegWindowAndPacketsF_RHB (Kf : ℕ) (δ εr Λz : ℝ) :
-    (∀ p : torRegTorusF_RHB R,
-      firstVolumeScale (torMetric_FXC1 (torRegPeriodsR_RHB R)) p R.later.scale.w / 2 < 1 ∧
-        1 < 2 * firstVolumeScale (torMetric_FXC1 (torRegPeriodsR_RHB R)) p
+theorem torRegWindowAndPacketsF (Kf : ℕ) (δ εr Λz : ℝ) :
+    (∀ p : torRegTorusF R,
+      firstVolumeScale (torMetric (torRegPeriodsR R)) p R.later.scale.w / 2 < 1 ∧
+        1 < 2 * firstVolumeScale (torMetric (torRegPeriodsR R)) p
           (closedWPrime R.later.scale)) ∧
-      Nonempty (LocalChartPacketsC14 (torRegTorusF_RHB R)
-        (torMetric_FXC1 (torRegPeriodsR_RHB R))
-        (torMS_hmetric_FXC1 (torRegPeriodsR_RHB R))
+      Nonempty (LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorusF R)
+        (torMetric (torRegPeriodsR R))
+        (torMS_hmetric (torRegPeriodsR R))
         (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
         R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
         R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
         R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr
         R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ
         Λz) :=
-  ⟨fun p => R.later.torWindowF_RHB p, ⟨torRegPacketsF_RHB R hT hlc Kf δ εr Λz⟩⟩
+  ⟨fun p => R.later.torWindowF p, ⟨torRegPacketsF R hT hlc Kf δ εr Λz⟩⟩
 
 end Packets
 
-theorem exists_register_torWindowOld_fails_RHB (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) :
-    ∃ R : ClosedRegisterV4 D T, ∀ p : Tor_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos),
-      ¬ (firstVolumeScale (torMetric_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)) p
+theorem exists_register_torWindowOld_fails (D : ClosedEarlyData) (T : ClosedStaticThresholds D) :
+    ∃ R : ClosedStaticRegister D T, ∀ p : Tor (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos),
+      ¬ (firstVolumeScale (torMetric (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)) p
         R.later.scale.w / 2 < 1) := by
   obtain ⟨st⟩ := exists_closedStage D
-  obtain ⟨la, hla⟩ := exists_closedLaterV4_smallW_RHB D T st
-  exact ⟨⟨st, la⟩, fun p => la.torWindowOld_fails_RHB hla p⟩
+  obtain ⟨la, hla⟩ := exists_closedLater_smallW D T st
+  exact ⟨⟨st, la⟩, fun p => la.torWindowOld_fails hla p⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -13,25 +13,25 @@ universe u
 
 variable (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-theorem castRescale_surjective_CXSP (t : Icc (0 : ℝ) H.toHistory.horizon) :
-    Function.Surjective (H.castRescale_P6X hc t) := by
+theorem castRescale_surjective (t : Icc (0 : ℝ) H.toHistory.horizon) :
+    Function.Surjective (H.castRescale hc t) := by
   intro y
   let x : (H.toHistory.stageAt t).Carrier :=
     cast (congrArg (fun j => (H.stage j).Carrier)
-      (H.activeStage_rescaleTime_P6X hc t)) y
+      (H.activeStage_rescaleTime hc t)) y
   refine ⟨x, eq_of_heq ?_⟩
-  exact (H.heq_castRescale_P6X hc t x).trans (cast_heq _ _)
+  exact (H.heq_castRescale hc t x).trans (cast_heq _ _)
 
 variable {H} in
-theorem ball_castRescale_iff_CXSP {t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem ball_castRescale_iff {t : Icc (0 : ℝ) H.toHistory.horizon}
     {p x : (H.toHistory.stageAt t).Carrier} {r : ℝ} :
-    H.castRescale_P6X hc t x ∈ riemannianBallOf
-      ((H.rescale_P6N c hc).toHistory.stageMetric
-        ((H.rescale_P6N c hc).toHistory.activeStage (H.rescaleTime_P6X hc t))
-        (H.rescaleTime_P6X hc t)) (H.castRescale_P6X hc t p) (r / Real.sqrt c) ↔
+    H.castRescale hc t x ∈ riemannianBallOf
+      ((H.rescale c hc).toHistory.stageMetric
+        ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
+        (H.rescaleTime hc t)) (H.castRescale hc t p) (r / Real.sqrt c) ↔
       x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r := by
   change riemannianEDistOf _ _ _ < _ ↔ riemannianEDistOf _ _ _ < _
-  rw [H.edist_castRescale_P6X hc t p x]
+  rw [H.edist_castRescale hc t p x]
   have hs : 0 < Real.sqrt c⁻¹ := Real.sqrt_pos.mpr (inv_pos.mpr hc)
   have heq : ENNReal.ofReal (r / Real.sqrt c) =
       ENNReal.ofReal (Real.sqrt c⁻¹) * ENNReal.ofReal r := by
@@ -46,34 +46,34 @@ private theorem radius_clock_rescale_CXSP {a t r c : ℝ} (hc : 0 < c) :
   exact div_left_inj' hc.ne'
 
 variable {H} in
-theorem isParabolicallyRmControlledBall_rescale_iff_CXSP
+theorem isParabolicallyRmControlledBall_rescale_iff
     {t : Icc (0 : ℝ) H.toHistory.horizon} {p : (H.toHistory.stageAt t).Carrier} {r : ℝ} :
-    (H.rescale_P6N c hc).toHistory.isParabolicallyRmControlledBall
-      (H.rescaleTime_P6X hc t) (H.castRescale_P6X hc t p) (r / Real.sqrt c) ↔
+    (H.rescale c hc).toHistory.isParabolicallyRmControlledBall
+      (H.rescaleTime hc t) (H.castRescale hc t p) (r / Real.sqrt c) ↔
       H.toHistory.isParabolicallyRmControlledBall t p r := by
   constructor
   · rintro ⟨hr, a', hat', hclock', htrace'⟩
-    obtain ⟨a, rfl⟩ : ∃ a, H.rescaleTime_P6X hc a = a' :=
-      ⟨H.unscaleTime_P6X hc a', H.rescale_unscaleTime_P6X hc a'⟩
+    obtain ⟨a, rfl⟩ : ∃ a, H.rescaleTime hc a = a' :=
+      ⟨H.unscaleTime hc a', H.rescale_unscaleTime hc a'⟩
     have hat : a ≤ t := (div_le_div_iff_of_pos_right hc).mp
       (show (a : ℝ) / c ≤ (t : ℝ) / c from hat')
     have hclock : (a : ℝ) = (t : ℝ) - r ^ 2 :=
       (radius_clock_rescale_CXSP hc).mp hclock'
     refine ⟨(div_pos_iff_of_pos_right (Real.sqrt_pos.mpr hc)).mp hr, a, hat, hclock, ?_⟩
     intro x hx
-    obtain ⟨B, hB⟩ := htrace' (H.castRescale_P6X hc t x)
-      ((ball_castRescale_iff_CXSP hc).mpr hx)
-    let A := H.unscaleTrace_CXSP hc hat B
-    refine ⟨A, (isRmControlled_rescaleTrace_iff_CXSP (H := H) hc (A := A) (r := r)).mp ?_⟩
-    have hAB : H.rescaleTrace_CXSP hc hat A = B := H.rescaleTrace_unscaleTrace_CXSP hc hat B
+    obtain ⟨B, hB⟩ := htrace' (H.castRescale hc t x)
+      ((ball_castRescale_iff hc).mpr hx)
+    let A := H.unscaleTrace hc hat B
+    refine ⟨A, (isRmControlled_rescaleTrace_iff (H := H) hc (A := A) (r := r)).mp ?_⟩
+    have hAB : H.rescaleTrace hc hat A = B := H.rescaleTrace_unscaleTrace hc hat B
     simpa only [hAB] using hB
   · rintro ⟨hr, a, hat, hclock, htrace⟩
-    refine ⟨div_pos hr (Real.sqrt_pos.mpr hc), H.rescaleTime_P6X hc a,
-      H.rescaleTime_mono_P6X hc hat, (radius_clock_rescale_CXSP hc).mpr hclock, ?_⟩
+    refine ⟨div_pos hr (Real.sqrt_pos.mpr hc), H.rescaleTime hc a,
+      H.rescaleTime_mono hc hat, (radius_clock_rescale_CXSP hc).mpr hclock, ?_⟩
     intro x' hx'
-    obtain ⟨x, rfl⟩ := H.castRescale_surjective_CXSP hc t x'
-    obtain ⟨A, hA⟩ := htrace x ((ball_castRescale_iff_CXSP hc).mp hx')
-    exact ⟨H.rescaleTrace_CXSP hc hat A,
-      (isRmControlled_rescaleTrace_iff_CXSP (H := H) hc (A := A) (r := r)).mpr hA⟩
+    obtain ⟨x, rfl⟩ := H.castRescale_surjective hc t x'
+    obtain ⟨A, hA⟩ := htrace x ((ball_castRescale_iff hc).mp hx')
+    exact ⟨H.rescaleTrace hc hat A,
+      (isRmControlled_rescaleTrace_iff (H := H) hc (A := A) (r := r)).mpr hA⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

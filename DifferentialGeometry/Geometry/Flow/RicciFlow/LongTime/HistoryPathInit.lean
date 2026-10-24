@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pathState_initial_CX2 (H : ObservedHistory.{u})
+theorem pathState_initial (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
     {y x : (H.stageAt t).Carrier}
@@ -27,7 +27,7 @@ theorem pathState_initial_CX2 (H : ObservedHistory.{u})
     (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
     (hclip : ∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z))
     (hlen : metricPathELength (H.stageMetric (H.activeStage t) t) γ 0 1 ≤ ENNReal.ofReal (3 * r)) :
-    Nonempty (PathState_CX2 H a t hat.le Y x B r (H.activeStage t)) := by
+    Nonempty (PathState H a t hat.le Y x B r (H.activeStage t)) := by
   let C := H.closedPrefixAt t hregular
   let G := C.restrictIncoming le_rfl C.lt le_rfl
   let L := C.endpointTerminalLimitMetric (H.stageAt t)
@@ -71,10 +71,10 @@ theorem pathState_initial_CX2 (H : ObservedHistory.{u})
     terminal_bound := ?_
     above := ?_
     seams := ?_ }⟩
-  · rw [hL, pathLength_restrictOpen_CX2 _ _ _ hη]
+  · rw [hL, pathLength_restrictOpen _ _ _ hη]
     have hηval : (Subtype.val : G.terminalRegularOpen → (H.stageAt t).Carrier) ∘ η = γ := rfl
     rw [hηval]
-    simpa only [pathBudget_CX2, sub_self, mul_zero, Real.exp_zero, mul_one] using hlen
+    simpa only [pathBudget, sub_self, mul_zero, Real.exp_zero, mul_one] using hlen
   · intro z hz
     rw [hL, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hcurv z hz

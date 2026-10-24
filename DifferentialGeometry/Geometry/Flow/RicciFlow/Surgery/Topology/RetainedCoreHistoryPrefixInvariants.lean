@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ theorem prefixAt_stageMetric_activeStage (k : Fin (H.eventCount + 1))
     have heq : (τ : ℝ) = H.time (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt))
         (Fin.last (H.prefixAt k).toHistory.eventCount)) := le_antisymm hτk hle
     rw [ObservedHistory.stageMetric_last_of_le (H := (H.prefixAt k).toHistory) le_rfl, heq,
-      ObservedHistory.stageMetric_initial]
+      _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageMetric_initial]
     rfl
   | cast i =>
     rw [ObservedHistory.stageMetric_castSucc_apply]

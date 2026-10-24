@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrderDoubled
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem not_mem_riemannianBallOf_of_nonpos_O29 {M : Type*} [TopologicalSpace M]
+theorem not_mem_riemannianBallOf_of_nonpos {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g' : SmoothRiemannianMetric ThreeModel M) (x w : M) {r : ℝ}
     (hr : r ≤ 0) : w ∉ riemannianBallOf (I := ThreeModel) g' x r := by
@@ -26,7 +27,7 @@ theorem not_mem_riemannianBallOf_of_nonpos_O29 {M : Type*} [TopologicalSpace M]
   rw [ENNReal.ofReal_of_nonpos hr] at hw'
   exact ENNReal.not_lt_zero hw'
 
-theorem hcore_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hcore_of_noEscape (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hNoEsc : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -136,7 +137,7 @@ theorem hcore_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
   · intro r hr
     rcases le_or_gt r 0 with hr0 | hr0
     · refine ⟨0, Eventually.of_forall fun k v hv => ?_⟩
-      exact absurd hv (not_mem_riemannianBallOf_of_nonpos_O29 _ _ _
+      exact absurd hv (not_mem_riemannianBallOf_of_nonpos _ _ _
         (div_nonpos_of_nonpos_of_nonneg hr0 (Real.sqrt_nonneg _)))
     · have hrE : r ∉ E := fun h => absurd (csInf_le hbdd h) (not_le.mpr hr)
       have : ¬ ∀ C : ℝ, ∃ᶠ n in atTop,
@@ -156,7 +157,7 @@ theorem hcore_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
     exact riemannianBallOf_mono _ _
       (div_le_div_of_nonneg_right hrkr (Real.sqrt_nonneg _)) (hw k)
 
-theorem hKcan_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hKcan_of_noEscape (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)
     (hNoEsc : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -189,6 +190,6 @@ theorem hKcan_of_noEscape_O29 (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
         Λ ≤ metricScalarAt s.metric y →
         ∀ z ∈ riemannianBallOf s.metric y (A / Real.sqrt (metricScalarAt s.metric y)),
           metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y :=
-  hKcan_v2_of_branchesA_O23 Hp capPt (hcore_of_noEscape_O29 Hp capPt hNoEsc) hcap
+  hKcan_of_branchesA Hp capPt (hcore_of_noEscape Hp capPt hNoEsc) hcap
 
 end DifferentialGeometry.RicciFlow.LongTime

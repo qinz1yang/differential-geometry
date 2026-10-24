@@ -50,43 +50,43 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁}
 
 def section34VertexBallImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (c : Section34CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
-    (w : Section34VertexIndex 𝒦 𝒦') : Set M₂ :=
-  g '' c (Section34Label.vertexBall w)
+    (c : CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
+    (w : VertexIndex 𝒦 𝒦') : Set M₂ :=
+  g '' c (Label.vertexBall w)
 
 def section34SplitDiskImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (c : Section34CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
-    (e : Section34EdgeIndex 𝒦 𝒦') : Set M₂ :=
-  g '' c (Section34Label.splitDisk e)
+    (c : CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
+    (e : EdgeIndex 𝒦 𝒦') : Set M₂ :=
+  g '' c (Label.splitDisk e)
 
 def section34TraceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) :
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) :
     Set (Set M₂) :=
   (fun y => connectedComponentIn (fblBd s ∩ frontier (⋃ w, tgtV w)) y) ''
     (fblBd s ∩ frontier (⋃ w, tgtV w))
 
 noncomputable def section34TraceCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) : ℕ :=
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
   (section34TraceComponents tgtV fblBd s).ncard
 
 noncomputable def section34CrossingCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) : ℕ :=
-  (fblBd s ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e).ncard
+    (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
+  (fblBd s ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).ncard
 
 noncomputable def section34FaceBallRank {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) : ℕ :=
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
   section34TraceCount tgtV fblBd s + section34CrossingCount tgtEBd fblBd s
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem section34FaceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fblBd fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂} {s : Section34SimplexIndex 𝒦 3}
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hs : fblBd s = fblBd' s) :
     section34FaceBallRank tgtV tgtEBd fblBd s = section34FaceBallRank tgtV tgtEBd fblBd' s := by
   simp only [section34FaceBallRank, section34TraceCount, section34CrossingCount,
@@ -94,9 +94,9 @@ theorem section34FaceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M�
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem section34FaceBallRank_lt_of_compression {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fblBd fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂} {s : Section34SimplexIndex 𝒦 3}
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hc : section34TraceCount tgtV fblBd' s + 1 ≤ section34TraceCount tgtV fblBd s)
     (hp : section34CrossingCount tgtEBd fblBd' s ≤ section34CrossingCount tgtEBd fblBd s) :
     section34FaceBallRank tgtV tgtEBd fblBd' s < section34FaceBallRank tgtV tgtEBd fblBd s := by
@@ -105,29 +105,29 @@ theorem section34FaceBallRank_lt_of_compression {𝒦 𝒦' : LocallyFinitePLPie
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem section34FaceBallRank_lt_of_bigonSlide {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fblBd fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂} {s : Section34SimplexIndex 𝒦 3}
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hc : section34TraceCount tgtV fblBd' s = section34TraceCount tgtV fblBd s)
     (hp : section34CrossingCount tgtEBd fblBd' s + 2 = section34CrossingCount tgtEBd fblBd s) :
     section34FaceBallRank tgtV tgtEBd fblBd' s < section34FaceBallRank tgtV tgtEBd fblBd s := by
   simp only [section34FaceBallRank]
   omega
 
-def Section34FaceBallInvariants (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
-    (H : Finset Ea → Set M₂) (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+def FaceBallInvariants (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
   (∀ s, IsPLCellOn 3 (fbl s) (fblBd s)) ∧
-  (∀ s : Section34SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆ interior (fbl s)) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-    ¬ Section34Incident w.1 s.1 → fbl s ∩ tgtV w = ∅) ∧
+  (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆ interior (fbl s)) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → fbl s ∩ tgtV w = ∅) ∧
   (∀ s s', s ≠ s' → fbl s ∩ fbl s' ⊆ interior (⋃ w, tgtV w)) ∧
   (∀ s, ∀ y ∈ fblBd s ∩ frontier (⋃ w, tgtV w),
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
       HasPLCrossingAt (c '' (fblBd s ∩ c.source))
         (c '' (frontier (⋃ w, tgtV w) ∩ c.source)) (c y)) ∧
-  (∀ (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦'),
+  (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
     ∀ y ∈ fblBd s ∩ tgtEBd e,
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
       HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
@@ -135,29 +135,29 @@ def Section34FaceBallInvariants (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U
         (c '' (tgtEBd e ∩ c.source)) (c y)) ∧
   (∀ s, CarriesFirstHomologyOnto (fblBd s ∩ frontier (section34FaceTorus tgtV s))
     (section34FaceTorus tgtV s)) ∧
-  (∀ s, (fblBd s ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e).Finite) ∧
+  (∀ s, (fblBd s ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite) ∧
   (∀ s, (section34TraceComponents tgtV fblBd s).Finite) ∧
-  Section34Exterior 𝒦 𝒦' h H tgtV fbl
+  Exterior 𝒦 𝒦' h H tgtV fbl
 
-def Section34Compression (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtE : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) : Prop :=
-  ∃ (w : Section34VertexIndex 𝒦 𝒦') (Dj Jd : Set M₂),
+def Compression (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : Prop :=
+  ∃ (w : VertexIndex 𝒦 𝒦') (Dj Jd : Set M₂),
     IsPLCellOn 2 Dj Jd ∧ Dj ⊆ tgtVBd w ∧ Jd ⊆ fblBd s ∧ Dj ∩ fblBd s = Jd ∧
-      (∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint Dj (tgtE e)) ∧
-      ∀ s' : Section34SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s')
+      (∀ e : EdgeIndex 𝒦 𝒦', Disjoint Dj (tgtE e)) ∧
+      ∀ s' : SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s')
 
-def Section34BigonSlide (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-    (tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) : Prop :=
-  ∃ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') (B B' Bb Dj Jd : Set M₂),
+def BigonSlide (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : Prop :=
+  ∃ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') (B B' Bb Dj Jd : Set M₂),
     IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ tgtVBd w ∧ Bb ⊆ tgtEBd e ∧
-      B ∩ (⋃ e' : Section34EdgeIndex 𝒦 𝒦', tgtE e') = Bb ∧
+      B ∩ (⋃ e' : EdgeIndex 𝒦 𝒦', tgtE e') = Bb ∧
       IsPLCellOn 1 B' Bb ∧ B' ⊆ tgtEBd e ∧ B ∩ B' = Bb ∧
       IsPLCellOn 2 Dj Jd ∧ Dj ⊆ tgtVBd w ∩ frontier (⋃ w, tgtV w) ∧ Jd = B ∪ B' ∧
-      ∀ s' : Section34SimplexIndex 𝒦 3, Disjoint (Dj \ Jd) (fblBd s')
+      ∀ s' : SimplexIndex 𝒦 3, Disjoint (Dj \ Jd) (fblBd s')
 
 end Vocabulary
 

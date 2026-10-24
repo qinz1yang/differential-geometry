@@ -24,29 +24,29 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def ClosedRowOutsV4 {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+def closedRowConclusions {K : ℕ} {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceV4 K R M δ εr Λz) : Prop :=
-  Tcp01GramOutV2 F.family.toLocalChartPackets ∧
-  Tcp02OutV2 F.family.toLocalChartPackets R.later.circle.E ∧
-  Tcp03ZeroOutV2 F.family.toLocalChartPacketsZ R.later.circle.θ₂ ∧
-  Tcp04OutV2 F.family.toLocalChartPackets R.later.circle.θ₂ ∧
-  Tcp05OutV2 F.family (R.stage.e 0) ∧
-  Tcp06OutV2 F.family (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
-  Egp03OutV2 F.family.toLocalChartFamilyE R.later.circle.E ∧
-  Egp04OutV2 F.family.toLocalChartPacketsRVZ R.later.circle.θe ∧
-  Egp06OutV2 F.family.toLocalChartPacketsRVZ (R.stage.e 1) ∧
-  Egp07OutV2 F.family (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
-  Sgp01OutV2 F.family.toLocalChartPacketsR ∧
-  Sgp02OutV2 F.family.toLocalChartFamilyQ R.later.circle.E ∧
-  Sgp03ZeroOutV2 F.family.toLocalChartPacketsRVZ R.later.circle.θs
+    (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) : Prop :=
+  Tcp01GramOut F.family.toLocalChartPackets ∧
+  Tcp02Out F.family.toLocalChartPackets R.later.circle.E ∧
+  Tcp03ZeroOut F.family.toLocalChartPacketsZ R.later.circle.θ₂ ∧
+  Tcp04Out F.family.toLocalChartPackets R.later.circle.θ₂ ∧
+  Tcp05Out F.family (R.stage.e 0) ∧
+  Tcp06Out F.family (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
+  Egp03Out F.family.toLocalChartFamilyE R.later.circle.E ∧
+  Egp04Out F.family.toLocalChartPacketsRVZ R.later.circle.θe ∧
+  Egp06Out F.family.toLocalChartPacketsRVZ (R.stage.e 1) ∧
+  Egp07Out F.family (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
+  Sgp01Out F.family.toLocalChartPacketsR ∧
+  Sgp02Out F.family.toLocalChartFamilyQ R.later.circle.E ∧
+  Sgp03ZeroOut F.family.toLocalChartPacketsRVZ R.later.circle.θs
     (R.later.circle.θs ^ 2 / (2 * 10 ^ 6)) ∧
-  Sgp04OutV2 F.family.toLocalChartPacketsRVZ (R.stage.e 2) ∧
-  Sgp06OutV2 F.family (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
+  Sgp04Out F.family.toLocalChartPacketsRVZ (R.stage.e 2) ∧
+  Sgp06Out F.family (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
 
-def ClosedScaleBudgetV4 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) : Prop :=
+def closedScaleBudget {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) : Prop :=
   R.later.excl.Δ * R.later.scale.Λ * 2000000 ≤ 1 / 100 ∧
   R.later.scale.Λ < 1 / (1000000 * R.later.excl.Δ) ∧
   100 * R.later.excl.Δ * R.later.scale.Λ ≤ 1 / 1000000 ∧
@@ -58,26 +58,26 @@ def ClosedScaleBudgetV4 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
 structure PartialClosedThresholdValidityV4Rows (K : ℕ) (A : ℝ → ℝ)
     (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) : Prop
+    (D : ClosedEarlyData) (T : ClosedStaticThresholds D) : Prop
     extends PartialClosedThresholdValidityV4 K A Wseq gseq D T where
   C_ge : ∀ j, gafGraphConst j ≤ D.C j
-  scale_budget : ∀ R : ClosedRegisterV4 D T, ClosedScaleBudgetV4 R
-  rows : ∀ (R : ClosedRegisterV4 D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
+  scale_budget : ∀ R : ClosedStaticRegister D T, closedScaleBudget R
+  rows : ∀ (R : ClosedStaticRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
     20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
-    (F : ClosedFamilyInstanceV4 K R M δ εr Λz), ClosedRowOutsV4 F
+    (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz), closedRowConclusions F
 
 namespace PartialClosedThresholdValidityV4Rows
 
 variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
-  {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
+  {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
 
-theorem exists_family_rows_on_tail_VAL6
+theorem exists_family_rows_on_tail
     (hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegisterV4 D T) :
+    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧
       εr < R.later.err.co.ε₀ ∧ ∀ m, N ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
-        ∃ F : ClosedFamilyInstanceV4 K R M δ εr Λz, ClosedRowOutsV4 F := by
+        ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, closedRowConclusions F := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, hcap, -, -, hT, δ, -, -, ht⟩ := h R
   have hT₀ := hT.trans ((le_max_right _ _).trans R.later.T₀_ge)
@@ -85,10 +85,10 @@ theorem exists_family_rows_on_tail_VAL6
   obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
   exact ⟨M, F, hv.rows R δ _ _ hcap hT₀ m M F⟩
 
-theorem graph_derivative_le_C_VAL6
-    (hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq D T) {R : ClosedRegisterV4 D T}
+theorem graph_derivative_le_C
+    (hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq D T) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
-    {δ εr Λz : ℝ} (F : ClosedFamilyInstanceV4 K R M δ εr Λz) (hF : ClosedRowOutsV4 F) (i : M.X)
+    {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hF : closedRowConclusions F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
     ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧ ∀ a, ‖fderiv ℝ Φ a‖ ≤ D.C 0 ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ D.C 0 := by
@@ -98,13 +98,13 @@ theorem graph_derivative_le_C_VAL6
 
 end PartialClosedThresholdValidityV4Rows
 
-theorem ClosedRegisterV4.tcp_scale_budget_VAL6 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (hC : ∀ j, gafGraphConst j ≤ D.C j) (R : ClosedRegisterV4 D T) :
+theorem ClosedStaticRegister.tcp_scale_budget {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (hC : ∀ j, gafGraphConst j ≤ D.C j) (R : ClosedStaticRegister D T) :
     1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ < R.stage.e 0 := by
   have hreg := R.later.regScale_e
   have hC0 := D.C_pos 0
   have hΔΛ : 0 ≤ R.later.excl.Δ * R.later.scale.Λ :=
-    mul_nonneg R.later.Δ_pos_VAL6.le R.later.Λ_pos.le
+    mul_nonneg R.later.Δ_pos.le R.later.Λ_pos.le
   have hT : tcpGraphConst ≤ D.C 0 := hC 0
   rw [lt_div_iff₀ (by positivity)] at hreg
   calc 1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ
@@ -113,8 +113,8 @@ theorem ClosedRegisterV4.tcp_scale_budget_VAL6 {D : ClosedEarlyData} {T : Closed
     _ = R.later.excl.Δ * R.later.scale.Λ * (1000 * D.C 0) := by ring
     _ < R.stage.e 0 := hreg
 
-theorem ClosedLaterV4.twelve_hundred_le_Δ_VAL6 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    {st : ClosedStage D} (la : ClosedLaterV4 D T st) : 1200 ≤ la.excl.Δ := by
+theorem ClosedStaticChoices.twelve_hundred_le_Δ {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    {st : ClosedStage D} (la : ClosedStaticChoices D T st) : 1200 ≤ la.excl.Δ := by
   have h := la.Δ_gt
   have h1 : (10 : ℝ) ^ 6 < la.excl.Δ := (le_max_left _ _).trans_lt h
   linarith

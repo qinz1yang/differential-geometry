@@ -100,7 +100,7 @@ theorem branchCarrier_subset_or_disjoint_doublePointSet_sdiff_interior [T2Space 
         ((hsubcc x).trans hpreD) hPD (hcomponent x e₁ he₁) hx')
 
 open Classical in
-theorem exists_descendingSurgery_of_adaptedCleanCap [T2Space M]
+theorem exists_descendingSurgery_of_adaptedCap [T2Space M]
     (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} (hc : ¬hD.singularSet.IsBoundaryBranch c)
     {J T Q E E' : Set (EuclideanSpace ℝ (Fin 2))}

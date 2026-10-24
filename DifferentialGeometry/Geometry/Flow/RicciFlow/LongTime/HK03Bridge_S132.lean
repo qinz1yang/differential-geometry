@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LTF03Vector_S45
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +24,7 @@ section Regular
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem mem_eventTimes_history_iff_S132 {T : ObservationTower P g} (n : ℕ) {u : ℝ} (hu0 : 0 < u)
+theorem mem_event_times_history_iff {T : ObservationTower P g} (n : ℕ) {u : ℝ} (hu0 : 0 < u)
     (hun : u ≤ (n : ℝ)) : u ∈ T.eventTimes ↔ u ∈ (T.history n).eventTimes := by
   have h1 := T.eventTimes_inter u hu0.le
   have h2 := (T.observe_eq_atIndex n u hu0.le hun).eventTimes_eq
@@ -39,7 +40,7 @@ theorem mem_eventTimes_history_iff_S132 {T : ObservationTower P g} (n : ℕ) {u 
     rw [← h2, ← h1] at h3
     exact h3.1
 
-theorem seed_transport_S132 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
+theorem seed_transport {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
     (hg : HEq gA gB) {c : ℝ} (hc : 0 < c) (a v L ε : ℝ)
     (HA : ∀ p : A.Carrier,
       (∀ q ∈ riemannianBallOf (scaleMetric c⁻¹ (inv_pos.mpr hc) gA) p a,
@@ -60,64 +61,64 @@ theorem seed_transport_S132 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.M
 
 variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem hK03_bridge_S132 {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+theorem hK03_bridge {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v L : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 Hp hdec hneg S a v L)
+    (hneg : EventuallyNegativeScalar F)
+    (hLTF03 : ∀ (S : LatePointSequence F) (a v L : ℝ),
+      SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v L)
     (a v L ε : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (hε : 0 < ε) :
     ∃ T' : ℝ, ∀ n : ℕ, ∀ s' : ℝ, T' ≤ s' → ∀ hs' : 0 < s', s' ≤ (F.tower.history n).toHistory.horizon →
-      (F.tower.history n).toHistory.time (actS_S70 (F.tower.history n).toHistory s') < s' →
+      (F.tower.history n).toHistory.time (actS (F.tower.history n).toHistory s') < s' →
       ∀ p' : ((F.tower.history n).toHistory.stage
-          (actS_S70 (F.tower.history n).toHistory s')).Carrier,
+          (actS (F.tower.history n).toHistory s')).Carrier,
         (∀ q ∈ riemannianBallOf
             (scaleMetric s'⁻¹ (inv_pos.mpr hs') ((F.tower.history n).toHistory.stageMetric
-              (actS_S70 (F.tower.history n).toHistory s') s')) p' a,
+              (actS (F.tower.history n).toHistory s') s')) p' a,
           SectionalBoundedBelowAt
             (scaleMetric s'⁻¹ (inv_pos.mpr hs') ((F.tower.history n).toHistory.stageMetric
-              (actS_S70 (F.tower.history n).toHistory s') s')) q (-(a ^ 2)⁻¹)) →
+              (actS (F.tower.history n).toHistory s') s')) q (-(a ^ 2)⁻¹)) →
         ENNReal.ofReal (v * a ^ 3) ≤
           ballVolume (scaleMetric s'⁻¹ (inv_pos.mpr hs') ((F.tower.history n).toHistory.stageMetric
-            (actS_S70 (F.tower.history n).toHistory s') s')) p' a →
+            (actS (F.tower.history n).toHistory s') s')) p' a →
         ∀ q ∈ riemannianBallOf
             (scaleMetric s'⁻¹ (inv_pos.mpr hs') ((F.tower.history n).toHistory.stageMetric
-              (actS_S70 (F.tower.history n).toHistory s') s')) p' L,
+              (actS (F.tower.history n).toHistory s') s')) p' L,
           ∀ V : TangentSpace ThreeModel q,
             |2 * s' * ricciTensor ((F.tower.history n).toHistory.stageMetric
-                (actS_S70 (F.tower.history n).toHistory s') s') q V V +
+                (actS (F.tower.history n).toHistory s') s') q V V +
                 ((F.tower.history n).toHistory.stageMetric
-                  (actS_S70 (F.tower.history n).toHistory s') s').inner q V V| ≤
+                  (actS (F.tower.history n).toHistory s') s').inner q V V| ≤
               ε * ((F.tower.history n).toHistory.stageMetric
-                (actS_S70 (F.tower.history n).toHistory s') s').inner q V V := by
-  obtain ⟨T', hT'⟩ := ltf03_vector_threshold_S45 Hp hdec hneg hLTF03 a v L ε ha hv hL hε
+                (actS (F.tower.history n).toHistory s') s').inner q V V := by
+  obtain ⟨T', hT'⟩ := vector_threshold Hp hdec hneg hLTF03 a v L ε ha hv hL hε
   refine ⟨T', fun n s' hT hs' hsh hreg => ?_⟩
   have hsn : s' ≤ (n : ℝ) := hsh.trans (F.observation.horizon_eq n).le
   let τ : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon := ⟨s', hs'.le, hsh⟩
-  have hact : actS_S70 (F.tower.history n).toHistory s' = (F.tower.history n).toHistory.activeStage τ :=
-    actS_eq_activeStage_S93 (F.tower.history n).toHistory τ
+  have hact : actS (F.tower.history n).toHistory s' = (F.tower.history n).toHistory.activeStage τ :=
+    actS_eq_activeStage (F.tower.history n).toHistory τ
   have hnot : s' ∉ F.observation.eventTimes := by
-    rw [mem_eventTimes_history_iff_S132 (T := F.observation) n hs' hsn]
-    refine (regular_iff_not_mem_eventTimes_S74 (H := (F.tower.history n).toHistory) (t := τ) hs').mp ?_
+    rw [mem_event_times_history_iff (T := F.observation) n hs' hsn]
+    refine (regular_iff_not_mem_eventTimes (H := (F.tower.history n).toHistory) (t := τ) hs').mp ?_
     rw [← hact]
     exact hreg
-  obtain ⟨s, rfl⟩ := regularSlice_exists_of_not_eventTime_S37 F.observation s' hs' hnot
+  obtain ⟨s, rfl⟩ := regularSlice_exists_of_not_eventTime F.observation s' hs' hnot
   have hA : s.stage = (F.tower.history n).toHistory.stage
-      (actS_S70 (F.tower.history n).toHistory s.time) :=
+      (actS (F.tower.history n).toHistory s.time) :=
     (postStage_regularSlice F.observation s).symm.trans
-      ((postStage_eq_stage_active_CPD2 F.observation n τ).trans (congrArg _ hact.symm))
+      ((postStage_eq_stage_active F.observation n τ).trans (congrArg _ hact.symm))
   have hg : HEq s.metric ((F.tower.history n).toHistory.stageMetric
-      (actS_S70 (F.tower.history n).toHistory s.time) s.time) :=
+      (actS (F.tower.history n).toHistory s.time) s.time) :=
     (postMetric_regularSlice F.observation s).symm.trans
-      ((postMetric_heq_stageMetric_S65 F.observation n τ).trans (by rw [hact]; exact HEq.rfl))
+      ((postMetric_heq_stageMetric F.observation n τ).trans (by rw [hact]; exact HEq.rfl))
   intro p' h1 h2 q hq V
-  exact seed_transport_S132 hA s.metric _ hg s.positive a v L ε
+  exact seed_transport hA s.metric _ hg s.positive a v L ε
     (fun p hp1 hp2 q hq V => hT' s hT p ⟨hp1, hp2⟩ q hq V) p' h1 h2 q hq V
 
 end Regular
 
 section JB
 
-theorem jb_facts_S132 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}} (hP : A = B)
+theorem jb_facts (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}} (hP : A = B)
     (f : H.Carrier → A.Carrier) (U : TopologicalSpace.Opens H.Carrier) {R : ℝ} (hR : 0 < R)
     (hU : riemannianBallOf H.metric H.basepoint (2 * R) ⊆ U)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
@@ -135,7 +136,7 @@ theorem jb_facts_S132 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThree
   have hpos : 0 < 2 * R := mul_pos two_pos hR
   have hconn : IsPreconnected (riemannianBallOf H.metric H.basepoint (2 * R)) :=
     (isPathConnected_riemannianBallOf H.metric H.basepoint hpos).isConnected.isPreconnected
-  refine ⟨hf.mono hU, ?_, isOpen_image_slice_O44 U f hemb (isOpen_riemannianBallOf_S61 H _) hU,
+  refine ⟨hf.mono hU, ?_, isOpen_image_slice U f hemb (isOpen_riemannianBallOf H _) hU,
     hconn.image f (hf.continuousOn.mono hU), ?_⟩
   · intro x hx y hy hxy
     have := hemb.isEmbedding.injective
@@ -146,7 +147,7 @@ theorem jb_facts_S132 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThree
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hpos
 
-theorem exists_v_S132 (H : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a) :
+theorem exists_v (H : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a) :
     ∃ v : ℝ, 0 < v ∧ ENNReal.ofReal (v * a ^ 3) ≤
       ENNReal.ofReal (1 / 8) * ballVolume H.metric H.basepoint (a / 2) := by
   have hpos : 0 < ballVolume H.metric H.basepoint (a / 2) := ballVolume_pos_of_pos _ _ (half_pos ha)

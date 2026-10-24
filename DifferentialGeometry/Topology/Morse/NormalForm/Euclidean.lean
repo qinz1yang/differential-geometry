@@ -3,6 +3,8 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import Mathlib.Algebra.Module.ZLattice.Summable
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SchurComplement
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -755,144 +757,49 @@ theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n 
     (hpiv : morsePivot (clmBilin a) 0 ≠ 0)
     (hsep : (QuadraticMap.associated (R := ℝ) (clmBilin a 0).toQuadraticMap).SeparatingLeft) :
     (QuadraticMap.associated (R := ℝ) (morseReducedFamily (clmBilin a) 0).toQuadraticMap).SeparatingLeft := by
-  unfold LinearMap.SeparatingLeft
-  intro u hu
-  have hu' : ∀ v : MorseModel n, morseReducedFamily (clmBilin a) 0 u v = 0 := by
-    intro v
-    have hmain : (QuadraticMap.associated (R := ℝ) ((morseReducedFamily (clmBilin a) 0).toQuadraticMap)) u v =
-        morseReducedFamily (clmBilin a) 0 u v := by
-      rw [QuadraticMap.associated_apply]
-      have hq : (morseReducedFamily (clmBilin a) 0) (u + v) (u + v) -
-          (morseReducedFamily (clmBilin a) 0) u u -
-          (morseReducedFamily (clmBilin a) 0) v v =
-          2 * (morseReducedFamily (clmBilin a) 0) u v := by
-        have hsym' : ∀ x y, (morseReducedFamily (clmBilin a) 0) x y =
-            (morseReducedFamily (clmBilin a) 0) y x :=
-          morseReducedFamily_sym (clmBilin a) (by
-            intro x y z
-            simpa [clmBilin] using hsym x y z) 0
-        simp [map_add, hsym']
-        ring_nf
-      have hinv : (⅟(2 : ℝ) : ℝ) * (2 * (morseReducedFamily (clmBilin a) 0) u v) =
-          morseReducedFamily (clmBilin a) 0 u v := by
-        norm_num
-        ring
-      simpa [hq, hinv, smul_eq_mul] using (show (⅟(2 : ℝ) : ℝ) *
-        ((morseReducedFamily (clmBilin a) 0) (u + v) (u + v) -
-          (morseReducedFamily (clmBilin a) 0) u u -
-          (morseReducedFamily (clmBilin a) 0) v v) =
-        morseReducedFamily (clmBilin a) 0 u v by
-          rw [hq]
-          exact hinv)
-    have hu'' : (QuadraticMap.associated (R := ℝ) ((morseReducedFamily (clmBilin a) 0).toQuadraticMap)) u v = 0 :=
-      hu v
-    rwa [hmain] at hu''
-  let cross_u : ℝ := (clmBilin a 0) morseE0 (morseCons (0 : ℝ) u)
-  let w : MorseModel (n + 1) := morseCons (0 : ℝ) u - (cross_u / (clmBilin a 0 morseE0 morseE0)) • morseE0
-  have hpiv' : (clmBilin a 0 morseE0 morseE0) ≠ 0 := by
-    simpa [morsePivot] using hpiv
-  have hfull : ∀ z : MorseModel (n + 1), (clmBilin a 0) w z = 0 := by
-    intro z
-    have hz : z = morseHead z • morseE0 + morseCons (0 : ℝ) (morseTail z) := by
-      calc
-        z = morseCons (morseHead z) (morseTail z) := morse_cons_decompose z
-        _ = morseHead z • morseE0 + morseCons (0 : ℝ) (morseTail z) :=
-          morseCons_eq_smul_add (morseHead z) (morseTail z)
-    have hwe0 : (clmBilin a 0) w morseE0 = 0 := by
-      dsimp [w, cross_u]
-      have h1 : (clmBilin a 0) (morseCons (0 : ℝ) u - (cross_u / (clmBilin a 0 morseE0 morseE0)) • morseE0) =
-          (clmBilin a 0) (morseCons (0 : ℝ) u) -
-            (cross_u / (clmBilin a 0 morseE0 morseE0)) • (clmBilin a 0) morseE0 := by
-        rw [map_sub, map_smul]
-      rw [h1]
-      change (clmBilin a 0) (morseCons (0 : ℝ) u) morseE0 -
-        (cross_u / (clmBilin a 0 morseE0 morseE0)) •
-          (clmBilin a 0) morseE0 morseE0 = 0
-      have hcu' : (clmBilin a 0) (morseCons (0 : ℝ) u) morseE0 = cross_u := by
-        dsimp [cross_u]
-        exact hsym 0 (morseCons (0 : ℝ) u) morseE0
-      rw [hcu']
-      simp [smul_eq_mul]
-      field_simp [hpiv']
-      ring
-    have hwt : ∀ v : MorseModel n, (clmBilin a 0) w (morseCons (0 : ℝ) v) = 0 := by
-      intro v
-      dsimp [w, cross_u]
-      have h1 : (clmBilin a 0) (morseCons (0 : ℝ) u - (cross_u / (clmBilin a 0 morseE0 morseE0)) • morseE0) =
-          (clmBilin a 0) (morseCons (0 : ℝ) u) -
-            (cross_u / (clmBilin a 0 morseE0 morseE0)) • (clmBilin a 0) morseE0 := by
-        rw [map_sub, map_smul]
-      change (clmBilin a 0) (morseCons (0 : ℝ) u - (cross_u / (clmBilin a 0 morseE0 morseE0)) • morseE0)
-          (morseCons (0 : ℝ) v) = 0
-      rw [h1]
-      change (clmBilin a 0) (morseCons (0 : ℝ) u) (morseCons (0 : ℝ) v) -
-        (cross_u / (clmBilin a 0 morseE0 morseE0)) •
-          (clmBilin a 0) morseE0 (morseCons (0 : ℝ) v) = 0
-      have hru := hu' v
-      have hfam : (clmBilin a 0) (morseCons (0 : ℝ) u) (morseCons (0 : ℝ) v) =
-          (clmBilin a 0) morseE0 (morseCons (0 : ℝ) u) *
-            (clmBilin a 0) morseE0 (morseCons (0 : ℝ) v) /
-              (clmBilin a 0 morseE0 morseE0) := by
-        have hru' : morseReducedFamily (clmBilin a) 0 u v = 0 := hru
-        rw [morseReducedFamily_apply] at hru'
-        have hsym0 : (clmBilin a 0) (morseCons (0 : ℝ) u) morseE0 =
-            (clmBilin a 0) morseE0 (morseCons (0 : ℝ) u) :=
-          hsym 0 (morseCons (0 : ℝ) u) morseE0
-        rw [hsym0] at hru'
-        have hpiv2 : morsePivot (clmBilin a) 0 = (clmBilin a 0 morseE0 morseE0) := rfl
-        rw [hpiv2] at hru'
-        linear_combination hru'
-      rw [hfam]
-      have hcu' : (clmBilin a 0) (morseCons (0 : ℝ) u) morseE0 = (clmBilin a 0) morseE0 (morseCons (0 : ℝ) u) :=
-        hsym 0 (morseCons (0 : ℝ) u) morseE0
-      simp [smul_eq_mul]
-      field_simp [hpiv']
-      ring
-    rw [hz]
-    rw [map_add, map_smul]
-    rw [hwe0, hwt]
-    simp
-  have hzero : w = 0 := by
-    apply hsep
-    intro z
-    have hz : (QuadraticMap.associated (R := ℝ) ((clmBilin a 0).toQuadraticMap)) w z =
-        (clmBilin a 0) w z := by
-      rw [QuadraticMap.associated_apply]
-      have hsym0 : ∀ x y, (clmBilin a 0) x y = (clmBilin a 0) y x := by
-        intro x y
-        simpa [clmBilin] using hsym 0 x y
-      simp [map_add, hsym0]
-      ring_nf
-    rw [hz]
-    exact hfull z
-  have htailw : morseTail w = morseTail (morseCons (0 : ℝ) u) := by
-    change morseTail (morseCons (0 : ℝ) u - (cross_u / (clmBilin a 0 morseE0 morseE0)) • morseE0) =
-      morseTail (morseCons (0 : ℝ) u)
-    have hlin : ∀ x y : MorseModel (n + 1), morseTail (x - y) = morseTail x - morseTail y := by
-      intro x y
-      calc
-        morseTail (x - y) = morseTail (x + (-1 : ℝ) • y) := by
-          rw [sub_eq_add_neg]
-          rw [← neg_one_smul ℝ y]
-        _ = morseTail x + morseTail ((-1 : ℝ) • y) := morseTail_add x ((-1 : ℝ) • y)
-        _ = morseTail x + (-1 : ℝ) • morseTail y := by
-          rw [morseTail_smul (-1 : ℝ) y]
-        _ = morseTail x - morseTail y := by
-          simp [sub_eq_add_neg]
-    rw [hlin]
-    rw [morseTail_smul]
-    have htailE0 : morseTail morseE0 = (0 : MorseModel n) := by
-      funext i
-      simp [morseTail, morseE0]
-    rw [htailE0]
-    simp [morseCons_tail]
-  have htail0 : morseTail w = u := by
-    rw [htailw]
-    exact morseCons_tail (0 : ℝ) u
-  have hu0 : u = 0 := by
-    rw [← htail0]
-    exact congrArg morseTail hzero
-  exact hu0
+  have hCsym : (clmBilin a 0).IsSymm := ⟨fun y z => hsym 0 y z⟩
+  have hCsep : (clmBilin a 0).SeparatingLeft := by
+    have hassoc : QuadraticMap.associated (R := ℝ) ((clmBilin a 0).toQuadraticMap) =
+        clmBilin a 0 :=
+      QuadraticMap.associated_left_inverse ℝ hCsym.eq
+    rwa [hassoc] at hsep
+  let B : LinearMap.BilinForm ℝ (ℝ × MorseModel n) :=
+    (clmBilin a 0).compl₁₂ morseConsLinear morseConsLinear
+  have hBsep : B.SeparatingLeft := by
+    intro p hp
+    have hp' : ∀ y : MorseModel (n + 1), clmBilin a 0 (morseCons p.1 p.2) y = 0 := by
+      intro y
+      rw [morse_cons_decompose y]
+      exact hp (morseHead y, morseTail y)
+    have hz : morseCons p.1 p.2 = 0 := hCsep _ hp'
+    have hhead : p.1 = 0 := by
+      simpa [morseHead, morseCons] using congrArg morseHead hz
+    have htail : p.2 = 0 := by
+      have h := congrArg morseTail hz
+      rw [morseCons_tail] at h
+      have hzero : morseTail (0 : MorseModel (n + 1)) = 0 := by
+        funext i
+        simp [morseTail]
+      rwa [hzero] at h
+    exact Prod.ext hhead htail
+  have hBpiv : B (1, 0) (1, 0) ≠ 0 := by
+    simpa [B, clmBilin, morseConsLinear, morsePivot, morseE0, morseCons] using hpiv
+  have hschur :=
+    DifferentialGeometry.Tensor.QuadraticForm.schurComplement_separatingLeft B hBpiv hBsep
+  have hEq : DifferentialGeometry.Tensor.QuadraticForm.schurComplement B hBpiv =
+      morseReducedFamily (clmBilin a) 0 := by
+    ext u v
+    simp [DifferentialGeometry.Tensor.QuadraticForm.schurComplement_apply, B, clmBilin,
+      morseReducedFamily_apply, morseConsLinear, morsePivot, morseE0, morseCons]
+  rw [hEq] at hschur
+  have hredsym : (morseReducedFamily (clmBilin a) 0).IsSymm :=
+    ⟨fun u v => morseReducedFamily_sym (clmBilin a)
+      (by intro x y z; simpa [clmBilin] using hsym x y z) 0 u v⟩
+  have hassocred : QuadraticMap.associated (R := ℝ)
+        ((morseReducedFamily (clmBilin a) 0).toQuadraticMap) =
+      morseReducedFamily (clmBilin a) 0 :=
+    QuadraticMap.associated_left_inverse ℝ hredsym.eq
+  simpa [hassocred] using hschur
 
 theorem morseReducedFn_nondegenerate (f : MorseModel (n + 1) → ℝ) (hg : ContDiff ℝ 2 f)
     (hcrit : fderiv ℝ f 0 = 0)

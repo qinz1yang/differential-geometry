@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -152,7 +153,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_P6L
         IsCompact (riemannianClosedBallOf (S.base.metric s) p ρ) := by
   intro K
   obtain ⟨hrange, gflow, hslabs, hlast, hterminal, hsol, hRm⟩ :=
-    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L first last hle G L hinit K
+    H.exists_survivor_footprint_flow_curvature_bound first last hle G L hinit K
       U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime
   obtain ⟨p, hp, hcompact'⟩ := H.exists_incomingFootprint_point_isCompact_terminal_closedBall
     first last hle G L x hr hcompact hrange (gflow s) hterminal

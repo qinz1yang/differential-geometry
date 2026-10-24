@@ -39,8 +39,8 @@ import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartT
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FiberNorm
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

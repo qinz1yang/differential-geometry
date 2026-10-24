@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Ti
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+import DifferentialGeometry.Geometry.Neck.ExpressionBounds
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+import DifferentialGeometry.Geometry.Neck.RicciActionExpression
 
 set_option autoImplicit false
 noncomputable section
@@ -11,52 +14,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
-
-def CurvatureExpression.maxOrder : {s : ℕ} → CurvatureExpression s → ℕ
-  | _, .curvature k => k
-  | _, .zero _ => 0
-  | _, .add A B => max A.maxOrder B.maxOrder
-  | _, .smul _ A => A.maxOrder
-  | _, .product A B => max A.maxOrder B.maxOrder
-  | _, .perm _ A => A.maxOrder
-  | _, .trace A => A.maxOrder
-
-def CurvatureExpression.normBound (d : ℕ) (C : ℝ) : {s : ℕ} → CurvatureExpression s → ℝ
-  | _, .curvature _ => C
-  | _, .zero _ => 0
-  | _, .add A B => A.normBound d C + B.normBound d C
-  | _, .smul c A => |c| * A.normBound d C
-  | _, .product A B => A.normBound d C * B.normBound d C
-  | _, .perm _ A => A.normBound d C
-  | s, .trace A => Real.sqrt ((d : ℝ) ^ (s + 2)) * A.normBound d C
-
-theorem CurvatureExpression.normBound_nonneg (d : ℕ) (C : ℝ) (hC : 0 ≤ C)
-    {s : ℕ} (A : CurvatureExpression s) : 0 ≤ A.normBound d C := by
-  induction A with
-  | curvature k => exact hC
-  | zero s => exact le_rfl
-  | add A B ihA ihB => exact add_nonneg ihA ihB
-  | smul c A ih => exact mul_nonneg (abs_nonneg c) ih
-  | product A B ihA ihB => exact mul_nonneg ihA ihB
-  | perm e A ih => exact ih
-  | trace A ih => exact mul_nonneg (Real.sqrt_nonneg _) ih
-
-theorem CurvatureExpression.maxOrder_spatialDerivative_le {s : ℕ} (A : CurvatureExpression s) :
-    A.spatialDerivative.maxOrder ≤ A.maxOrder + 1 := by
-  induction A with
-  | curvature k => exact le_rfl
-  | zero s => exact Nat.zero_le _
-  | add A B ihA ihB => simp only [spatialDerivative, maxOrder]; omega
-  | smul c A ih => exact ih
-  | product A B ihA ihB => simp only [spatialDerivative, maxOrder]; omega
-  | perm e A ih => exact ih
-  | trace A ih => exact ih
-
-private theorem order_sumFin_le {s : ℕ} (n : ℕ) (A : Fin n → CurvatureExpression s)
-    (N : ℕ) (hA : ∀ q, (A q).maxOrder ≤ N) : (CurvatureExpression.sumFin n A).maxOrder ≤ N := by
-  induction n with
-  | zero => exact Nat.zero_le N
-  | succ n ih => exact max_le (hA 0) (ih (fun q => A q.succ) (fun q => hA q.succ))
 
 private theorem order_gamma_le (k : ℕ) : (CurvatureExpression.gamma k).maxOrder ≤ k + 1 := by
   simp only [CurvatureExpression.gamma, CurvatureExpression.maxOrder]
@@ -91,13 +48,6 @@ theorem CurvatureExpression.maxOrder_residual_le (k : ℕ) : (residual k).maxOrd
       have hg := order_gamma_le k
       simp only [residual, maxOrder]
       omega
-
-private theorem order_action_le {s : ℕ} (A : CurvatureExpression s) :
-    A.ricciAction.maxOrder ≤ A.maxOrder := by
-  apply order_sumFin_le
-  intro q
-  change max 0 A.maxOrder ≤ A.maxOrder
-  omega
 
 private theorem order_timeLeaf_le (k : ℕ) : (CurvatureExpression.timeLeaf k).maxOrder ≤ k + 2 := by
   have hr := CurvatureExpression.maxOrder_residual_le k

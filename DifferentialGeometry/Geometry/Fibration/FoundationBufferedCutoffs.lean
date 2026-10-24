@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem fc30_row_FCF
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -93,18 +93,18 @@ theorem fc30_row_FCF
         ‖fderiv ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • f p)‖ ≤
             gafCutoffConstant / ρ p) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := gaf02_stageOne_sourceCutoff P.toLocalChartPackets hΛ hΔ hμ hτ
+  obtain ⟨h1, h2, h3, h4, h5⟩ := stageOne_sourceCutoff P.toLocalChartPackets hΛ hΔ hμ hτ
     hLΛ hLmax he hT hσs hσs1
   refine ⟨⟨h1, h2, h3, fun p hp => ?_, h5⟩, fun f hpert hZM => ?_, fun f hpert hZM => ?_⟩
   · obtain ⟨j, hj, hη⟩ := h4 p hp
     exact ⟨j, hj, hη.trans_lt (by norm_num)⟩
-  · obtain ⟨k1, k2, k3, k4, k5⟩ := gaf02_stageTwo_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ
+  · obtain ⟨k1, k2, k3, k4, k5⟩ := stageTwo_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ
       hLmax he hT hσs hσs1 f hpert hZM
     refine ⟨isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous,
       k1, fun p => ?_, k2, k3, k4, k5⟩
     have h := (k5 p 1 ⟨zero_le_one, le_rfl⟩).1
     simpa using h
-  · exact gaf02_stageThree_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f
+  · exact stageThree_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f
       hpert hZM
 
 end DifferentialGeometry.Geometry.Collapse

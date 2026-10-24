@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelChild
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem kernel_eq_of_regularCrossing_CPD2 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem kernel_eq_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : Topology.MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
     (u : C(X, P.Carrier)) (v : C(X, Q.Carrier))
     (hcross : ∀ y, E.RegularCrossing (u y) (v y)) (x : X) :
@@ -44,13 +45,13 @@ theorem kernel_eq_of_regularCrossing_CPD2 {P Q : OrientedThreeStage.{u}} {a s : 
     have := hpc.subset_connectedComponent (x := a₀ x) ⟨x, rfl⟩ ⟨y, rfl⟩
     exact ConnectedComponents.coe_eq_coe'.mpr this
   let a' : C(X, Etr.ChildCore c) := ⟨fun y => ⟨a₀ y, hmem y⟩, a₀.continuous.subtype_mk _⟩
-  have hm := injective_coreComponentToParent_CPD2 Etr (Etr.childCoreComponent c) (a' x)
-  have hp := injective_childCoreToQ_CPD2 Etr c (a' x)
-  obtain ⟨h1, h2⟩ := kernel_common_core a' (coreComponentToParent_CPD2 Etr
-    (Etr.childCoreComponent c)) (childCoreToQ_CPD2 Etr c) x hm hp
-  have eu : (coreComponentToParent_CPD2 Etr (Etr.childCoreComponent c)).comp a' = u := by
+  have hm := injective_coreComponentToParent Etr (Etr.childCoreComponent c) (a' x)
+  have hp := injective_childCoreToQ Etr c (a' x)
+  obtain ⟨h1, h2⟩ := kernel_common_core a' (coreComponentToParent Etr
+    (Etr.childCoreComponent c)) (childCoreToQ Etr c) x hm hp
+  have eu : (coreComponentToParent Etr (Etr.childCoreComponent c)).comp a' = u := by
     ext y; exact hzu y
-  have ev : (childCoreToQ_CPD2 Etr c).comp a' = v := by
+  have ev : (childCoreToQ Etr c).comp a' = v := by
     ext y
     have h := Etr.childCoreInclusionFun_eq c (a' y)
     have h' := hpres y

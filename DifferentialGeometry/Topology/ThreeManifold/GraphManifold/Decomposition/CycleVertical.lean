@@ -15,10 +15,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsH1_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsH1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothH1_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothH1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace DecompositionCertificate
@@ -373,8 +373,7 @@ theorem handle_vertical_subset_region (h : Fin D.handleCount) :
     rw [isOpen_iff_mem_nhds]
     intro t ht
     rcases eq_endpoints_or_mem_Ioo_of_mem_Icc t.2 with h0 | h1 | hmid
-    ·
-      have ht' : t = iccEnd false := Subtype.ext (by simp [iccEnd, h0])
+    · have ht' : t = iccEnd false := Subtype.ext (by simp [iccEnd, h0])
       exact ht' ▸ D.mem_nhds_of_rim_vertical h false hx₀
     · have ht' : t = iccEnd true := Subtype.ext (by simp [iccEnd, h1])
       exact ht' ▸ D.mem_nhds_of_rim_vertical h true hx₀

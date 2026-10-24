@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 private theorem boundaryEdge_beta_cube_bound_BAUGC {x Δ : ℝ}
     (hx : 0 < x) (hΔ : 1200 ≤ Δ) (hbound : x ≤ 1 / (2 * (1000000 * Δ))) :
@@ -45,7 +45,7 @@ private theorem boundaryEdge_beta_cube_bound_BAUGC {x Δ : ℝ}
 private theorem boundaryEdge_sigma_bound_BAUGC {eg σc : ℝ}
     (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hσc : σc ≤ (eg / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) : σc ≤ 1 := by
-  have hC : 1 ≤ egpGraphConst := one_le_egpGraphConst_KC5
+  have hC : 1 ≤ egpGraphConst := one_le_egpGraphConst
   have hCpos : 0 < egpGraphConst := lt_of_lt_of_le zero_lt_one hC
   have hx : eg / 2 / (20 * egpGraphConst) ≤ 1 := by
     rw [div_le_one (by positivity)]
@@ -57,9 +57,9 @@ private theorem boundaryEdge_sigma_bound_BAUGC {eg σc : ℝ}
     exact hx2.trans (by norm_num)
   exact hσc.trans hx3
 
-theorem exists_boundaryEdgeTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
+theorem exists_boundaryEdgeTable {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
-    (hsgC : sg < Γ ^ 3 / (125 * (egpGraphConst + 2 * bmConst_BAUGC)))
+    (hsgC : sg < Γ ^ 3 / (125 * (egpGraphConst + 2 * bmConst)))
     (heg : 0 < eg) (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) :
     ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 / 1000000 → ∀ Δ : ℝ, 1200 ≤ Δ →
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -81,13 +81,13 @@ theorem exists_boundaryEdgeTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
       ζ ≤ (eg / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
       εr < eg / 2 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ →
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
-      0 ≤ θ → 16 * bmConst_BAUGC * θ ≤ eg →
-      S.SeparatedCollarZero_BIF →
-      ∃ R : BoundaryStageReferences_BIF (actualSlotsV2_BAUGD S) 1 ℝ S.edgeEta_BIF
-        S.edgeRow_BIF, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+      0 ≤ θ → 16 * bmConst * θ ≤ eg →
+      S.SeparatedCollarZero →
+      ∃ R : BoundaryStageReferences (actualSlots S) 1 ℝ S.edgeEta
+        S.edgeRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
   intro β₂ hβ₂ hβ₂1 Δ hΔ
   obtain ⟨Lc, η₀, hLc, hη₀, h⟩ :=
-    port_edge_interior_table_transfer_BPE hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
+    port_edge_interior_table_transfer hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1200) hΔ
   refine ⟨Lc, min η₀ (1 / (2 * (1000000 * Δ))), hLc, lt_min hη₀ (by positivity), ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
@@ -100,10 +100,10 @@ theorem exists_boundaryEdgeTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
     norm_num only at hΛΔ
     exact hΛΔ
   have hσc1 : σc ≤ 1 := boundaryEdge_sigma_bound_BAUGC heg heg1 hσc
-  exact S.exists_boundaryEdgeSpec_of_port_BAUGC hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ (by linarith) hμ
+  exact S.exists_boundaryEdgeSpec_of_port hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ (by linarith) hμ
     hτ hΔΛ hV hβ1 hb he hΛΔ' hreq hσc0 hσc1 hθ h16 hsep
     (h S hΛ hμ hτ hΛΔ he40 hT hΛz (hbη.trans (min_le_left _ _)) hs (hβ1η.trans (min_le_left _ _))
       hLcL hσc hμΔ hσs0 hσs hvs hζ0 hζθ hζΔ hεr hβ2 hΔ0' hΔΛ hV hβ1 hb he hsep)
-    (port_edge_cloud_scale_BAUGP Δ hΔ S hΛ hμ hτ hΛΔ he40 hT hΛz hΔ0' hΔΛ hV hβ1 hb he hsep)
+    (port_edge_cloud_scale Δ hΔ S hΛ hμ hτ hΛΔ he40 hT hΛz hΔ0' hΔΛ hV hβ1 hb he hsep)
 
 end DifferentialGeometry.Geometry.Collapse

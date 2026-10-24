@@ -222,28 +222,28 @@ theorem range_rightCollar_zero (G : TorusGluing C) (i : Fin G.count) :
 
 end TorusGluing
 
-namespace SmoothAssembly
+namespace Smooth
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-def rightTorusInPrime (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+def rightTorusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) : C(Torus, P.Carrier) :=
   (show C(G.Assembled, P.Carrier) from ⟨r.val, r.val.continuous⟩).comp (G.rightTorusMap i)
 
-theorem incompressible_iff_basepoint (A : SmoothAssembly G)
+theorem incompressible_iff_basepoint (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (x₀ : Torus) :
     A.Incompressible r ↔
       ∀ i, Function.Injective (FundamentalGroup.map (A.torusInPrime r i) x₀) :=
   ⟨fun h i => h i x₀, fun h i x =>
     (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ x₀ x).mp (h i)⟩
 
-theorem torusInPrime_eq_comp_matching (A : SmoothAssembly G)
+theorem torusInPrime_eq_comp_matching (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     A.torusInPrime r i =
       (A.rightTorusInPrime r i).comp ((G.matching i).toHomeomorph : C(Torus, Torus)) :=
   ContinuousMap.ext fun t => congrArg r.val (G.rightTorusMap_matching i t).symm
 
-theorem incompressible_iff_right (A : SmoothAssembly G)
+theorem incompressible_iff_right (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) :
     A.Incompressible r ↔
       ∀ i x, Function.Injective (FundamentalGroup.map (A.rightTorusInPrime r i) x) := by
@@ -251,7 +251,7 @@ theorem incompressible_iff_right (A : SmoothAssembly G)
   rw [A.torusInPrime_eq_comp_matching r i]
   exact DifferentialGeometry.Topology.forall_injective_fundamentalGroup_map_comp_iff _ _
 
-theorem not_incompressible_of_simplyConnected (A : SmoothAssembly G)
+theorem not_incompressible_of_simplyConnected (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} [SimplyConnectedSpace P.Carrier]
     (r : A.Reconstruction P) (i : Fin G.count) : ¬ A.Incompressible r := by
   intro h
@@ -262,13 +262,13 @@ theorem not_incompressible_of_simplyConnected (A : SmoothAssembly G)
       (A.torusInPrime r i (1, 1))) := inferInstance
   exact hs.elim _ _
 
-theorem range_torusInPrime (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+theorem range_torusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) :
     Set.range (A.torusInPrime r i) = r.val '' Set.range (G.torusMap i) := by
   rw [torusInPrime, ContinuousMap.coe_comp, Set.range_comp]
   rfl
 
-theorem torusInPrime_pairwise_disjoint (A : SmoothAssembly G)
+theorem torusInPrime_pairwise_disjoint (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) :
     Pairwise (fun i j => Disjoint (Set.range (A.torusInPrime r i))
       (Set.range (A.torusInPrime r j))) := by
@@ -276,11 +276,11 @@ theorem torusInPrime_pairwise_disjoint (A : SmoothAssembly G)
   rw [A.range_torusInPrime, A.range_torusInPrime]
   exact (Set.disjoint_image_iff r.val.injective).mpr (G.torusMap_pairwise_disjoint hij)
 
-theorem seam_zero_eq_right (A : SmoothAssembly G) (i : Fin G.count) (t : Torus) :
+theorem seam_zero_eq_right (A : Smooth G) (i : Fin G.count) (t : Torus) :
     A.seam i (t, 0) = G.rightTorusMap i (G.matching i t) := by
   rw [A.seam_zero, G.rightTorusMap_matching]
 
-theorem seam_image_nonneg (A : SmoothAssembly G) (i : Fin G.count) :
+theorem seam_image_nonneg (A : Smooth G) (i : Fin G.count) :
     A.seam i '' {p | 0 ≤ p.2 ∧ p.2 < 1} =
       G.quotientMap '' (G.rightCollar i '' halfCollarSource) := by
   ext q
@@ -293,7 +293,7 @@ theorem seam_image_nonneg (A : SmoothAssembly G) (i : Fin G.count) :
     rw [A.seam_positive i _ _ h.property hmem, Diffeomorph.apply_symm_apply,
       halfPoint_eq h _ _ rfl]
 
-theorem seam_image_nonpos (A : SmoothAssembly G) (i : Fin G.count) :
+theorem seam_image_nonpos (A : Smooth G) (i : Fin G.count) :
     A.seam i '' {p | -1 < p.2 ∧ p.2 ≤ 0} =
       G.quotientMap '' (G.leftCollar i '' halfCollarSource) := by
   ext q
@@ -309,7 +309,7 @@ theorem seam_image_nonpos (A : SmoothAssembly G) (i : Fin G.count) :
     refine ⟨(u, -h.val 0), ⟨by linarith, hs⟩, ?_⟩
     rw [A.seam_negative i _ _ hs (by linarith), halfPoint_eq h _ _ (neg_neg _)]
 
-theorem disjoint_seam_pos_neg (A : SmoothAssembly G) (i : Fin G.count) :
+theorem disjoint_seam_pos_neg (A : Smooth G) (i : Fin G.count) :
     Disjoint (A.seam i '' {p | 0 < p.2 ∧ p.2 < 1})
       (A.seam i '' {p | -1 < p.2 ∧ p.2 < 0}) := by
   let := A.charts
@@ -324,5 +324,5 @@ theorem disjoint_seam_pos_neg (A : SmoothAssembly G) (i : Fin G.count) :
   have he := congrArg Prod.snd ((A.seam i).toPartialEquiv.injOn hs' hs hpp)
   linarith
 
-end SmoothAssembly
+end Smooth
 end DifferentialGeometry.Topology.ThreeManifold

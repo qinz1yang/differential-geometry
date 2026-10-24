@@ -1,7 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
-import DifferentialGeometry.Geometry.Neck.CompactComplementaryComponents
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactComplementaryComponents
 import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private exists_ambient_spherical_region from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion

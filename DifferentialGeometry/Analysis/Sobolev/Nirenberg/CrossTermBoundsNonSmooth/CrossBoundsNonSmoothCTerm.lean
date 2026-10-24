@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
+import DifferentialGeometry.Analysis.Integration.L2
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
 
 noncomputable section
 
@@ -15,26 +17,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private lemma two_abs_mul_le_eps_sq_add_cterm (a b ε : ℝ) (hε : 0 < ε) :
-    2 * |a| * |b| ≤ ε * a^2 + (1/ε) * b^2 := by
-  have hsqrt_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
-  have hsqrt_ne : Real.sqrt ε ≠ 0 := ne_of_gt hsqrt_pos
-  set u : ℝ := Real.sqrt ε * |a|
-  set v : ℝ := |b| / Real.sqrt ε
-  have huv : 2 * u * v = 2 * |a| * |b| := by
-    change 2 * (Real.sqrt ε * |a|) * (|b| / Real.sqrt ε) = 2 * |a| * |b|
-    field_simp
-  have hu_sq : u^2 = ε * a^2 := by
-    change (Real.sqrt ε * |a|) ^ 2 = ε * a^2
-    rw [mul_pow, Real.sq_sqrt hε.le, sq_abs]
-  have hv_sq : v^2 = (1/ε) * b^2 := by
-    change (|b| / Real.sqrt ε) ^ 2 = (1/ε) * b^2
-    rw [div_pow, Real.sq_sqrt hε.le, sq_abs]
-    field_simp
-  calc 2 * |a| * |b| = 2 * u * v := huv.symm
-    _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
-    _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
-
 omit [NeZero d] in
 private lemma memLp_two_v_test
     {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
@@ -42,25 +24,8 @@ private lemma memLp_two_v_test
     (k : Fin d) (h : ℝ) :
     MemLp (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
         k h η u) 2 (volume : Measure E) := by
-  classical
-  set gFun : E → ℝ := fun y : E => (η y) ^ 2 *
-    DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y with hgFun_def
-  have hη_sq_cont : Continuous (fun x : E => (η x) ^ 2) := hη.continuous.pow 2
-  have hη_sq_support : HasCompactSupport (fun x : E => (η x) ^ 2) := by
-    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
-      funext y; ring
-    rw [heq]; exact hη_support.mul_right
-  obtain ⟨Mη, hMη_nn, hMη⟩ :=
-    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
-  have h_dqu_l2 : MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u) 2
-      (volume : Measure E) := memLp_diffQuot_two k h hu_l2
-  have h_gFun_l2 : MemLp gFun 2 (volume : Measure E) :=
-    memLp_bounded_mul hη_sq_cont.aestronglyMeasurable hMη h_dqu_l2
-  have h_v_eq : DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-      k h η u =
-      DifferentialGeometry.Analysis.Sobolev.diffQuot k (-h) gFun := rfl
-  rw [h_v_eq]
-  exact memLp_diffQuot_two k (-h) h_gFun_l2
+  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.memLp_nirenbergTestFunction
+    hη.continuous hη_support hu_l2 k h
 
 omit [NeZero d] in
 private lemma aestronglyMeasurable_v_test
@@ -70,17 +35,8 @@ private lemma aestronglyMeasurable_v_test
     AEStronglyMeasurable
       (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
         k h η u) (volume : Measure E) := by
-  have hη_sq_cont : Continuous (fun x : E => (η x) ^ 2) := hη.continuous.pow 2
-  have h_dqu_aesm : AEStronglyMeasurable
-      (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u)
-      (volume : Measure E) :=
-    aestronglyMeasurable_diffQuot (d := d) k h hu_l2.aestronglyMeasurable
-  have h_g_aesm : AEStronglyMeasurable
-      (fun y : E => (η y) ^ 2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y)
-      (volume : Measure E) :=
-    hη_sq_cont.aestronglyMeasurable.mul h_dqu_aesm
-  exact aestronglyMeasurable_diffQuot (d := d) k (-h) h_g_aesm
+  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.aestronglyMeasurable_nirenbergTestFunction
+    hη.continuous hu_l2.aestronglyMeasurable k h
 
 theorem c_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -210,23 +166,6 @@ theorem c_term_bound_nonsmooth_quantitative
       rw [h_v_test_zero_outside_Ω' x hx]; ring
     exact (setIntegral_eq_integral_of_forall_compl_eq_zero h_eq_zero).symm
   rw [h_int_Ω']
-  have h_pointwise_cu_v : ∀ x : E,
-      |B.c x * u x * v_test x| ≤ (ε/2) * (v_test x) ^ 2 + (1/(2*ε)) * (B.c x * u x) ^ 2 := by
-    intro x
-    have h_y := two_abs_mul_le_eps_sq_add_cterm (v_test x) (B.c x * u x) ε hε
-    have h_abs_eq : |B.c x * u x * v_test x| = |v_test x| * |B.c x * u x| := by
-      rw [show (B.c x * u x * v_test x) = v_test x * (B.c x * u x) from by ring,
-        abs_mul]
-    rw [h_abs_eq]
-    have h_div_eq : (1 / ε) * (B.c x * u x) ^ 2 = 2 * ((1 / (2 * ε)) * (B.c x * u x) ^ 2) := by
-      have hε_ne : ε ≠ 0 := ne_of_gt hε
-      field_simp
-    have h_ε_eq : ε * (v_test x) ^ 2 = 2 * ((ε / 2) * (v_test x) ^ 2) := by ring
-    linarith [h_y, h_div_eq, h_ε_eq]
-  have h_v_test_sq_int : Integrable (fun x : E => (v_test x) ^ 2)
-      (volume : Measure E) := h_v_test_l2.integrable_sq
-  have h_v_test_sq_int_Ω' : IntegrableOn (fun x : E => (v_test x) ^ 2) Ω' volume :=
-    h_v_test_sq_int.integrableOn
   have h_u_sq_int_Ω' : IntegrableOn (fun x : E => (u x) ^ 2) Ω' volume := by
     have h_u_sq_int_E : Integrable (fun x : E => (u x) ^ 2) (volume : Measure E) :=
       hu_l2.integrable_sq
@@ -255,25 +194,19 @@ theorem c_term_bound_nonsmooth_quantitative
     have h_cu_sq_nn : 0 ≤ (B.c x * u x) ^ 2 := sq_nonneg _
     rw [abs_of_nonneg h_cu_sq_nn]
     exact h_cu_sq_bound x hx
-  have h_cu_v_int_Ω' : IntegrableOn (fun x : E => B.c x * u x * v_test x) Ω' volume :=
-    h_cuv_int.integrableOn
-  have h_rhs_int_Ω' : IntegrableOn (fun x : E =>
-      (ε/2) * (v_test x) ^ 2 + (1/(2*ε)) * (B.c x * u x) ^ 2) Ω' volume := by
-    refine (h_v_test_sq_int_Ω'.const_mul (ε/2)).add (h_cu_sq_int_Ω'.const_mul (1/(2*ε)))
-  have h_step1 : |∫ x in Ω', B.c x * u x * v_test x ∂(volume : Measure E)| ≤
-      ∫ x in Ω', |B.c x * u x * v_test x| ∂(volume : Measure E) :=
-    abs_integral_le_integral_abs (μ := (volume : Measure E).restrict Ω')
-  have h_step2 : ∫ x in Ω', |B.c x * u x * v_test x| ∂(volume : Measure E) ≤
-      ∫ x in Ω',
-        ((ε/2) * (v_test x) ^ 2 + (1/(2*ε)) * (B.c x * u x) ^ 2)
-        ∂(volume : Measure E) := by
-    refine integral_mono_ae h_cu_v_int_Ω'.abs h_rhs_int_Ω' ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x; exact h_pointwise_cu_v x
-  refine (h_step1.trans h_step2).trans ?_
-  rw [integral_add (h_v_test_sq_int_Ω'.const_mul (ε/2))
-      (h_cu_sq_int_Ω'.const_mul (1/(2*ε)))]
-  rw [integral_const_mul, integral_const_mul]
+  have h_cu_lp : MemLp (fun x : E => B.c x * u x) 2 ((volume : Measure E).restrict Ω') := by
+    refine MemLp.of_le_mul (c := Mc) (hu_l2.mono_measure Measure.restrict_le_self) ?_ ?_
+    · exact (h_c_cont.aestronglyMeasurable.mul hu_l2.aestronglyMeasurable).restrict
+    · refine (ae_restrict_iff' hΩ'.measurableSet).mpr (Filter.Eventually.of_forall ?_)
+      intro x hx
+      rw [Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul_of_nonneg_right (h_Mc x (subset_closure hx)) (abs_nonneg _)
+  have h_v_test_lp : MemLp v_test 2 ((volume : Measure E).restrict Ω') :=
+    h_v_test_l2.mono_measure Measure.restrict_le_self
+  have h_young :=
+    DifferentialGeometry.Analysis.Integration.abs_integral_mul_le_of_memLp_two
+      ((volume : Measure E).restrict Ω') h_cu_lp h_v_test_lp hε
+  refine h_young.trans ?_
   have h_v_test_sq_Ω'_le_E :
       ∫ x in Ω', (v_test x) ^ 2 ∂(volume : Measure E) ≤
       ∫ x, (v_test x) ^ 2 ∂(volume : Measure E) := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
 import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 
 set_option autoImplicit false
 noncomputable section
@@ -22,16 +23,8 @@ private theorem mapCInf_sub_on_open {V : Set E} (hV : IsOpen V)
     (hf : MapCInfConvergenceOnCompacts V f f₀) (hg : MapCInfConvergenceOnCompacts V g g₀)
     (hfc : ∀ n, ContDiffOn ℝ ∞ (f n) V) (hf₀c : ContDiffOn ℝ ∞ f₀ V)
     (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
-    MapCInfConvergenceOnCompacts V (fun n y => f n y - g n y) (fun y => f₀ y - g₀ y) := by
-  have hp := mapCInfConvergence_prodMk hV hf hg hfc hf₀c hgc hg₀c
-  have hsubc : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => z.1 - z.2) Set.univ :=
-    contDiffOn_fst.sub contDiffOn_snd
-  have hcomp := MapCInfConvergenceOnCompacts.comp hV isOpen_univ hp
-    (mapCInfConvergence_const (U := (Set.univ : Set (ℝ × ℝ))) (fun z : ℝ × ℝ => z.1 - z.2))
-    (fun n => (hfc n).prodMk (hgc n)) (hf₀c.prodMk hg₀c)
-    (fun _ => hsubc) hsubc
-    (mapsTo_univ _ _) (fun _ => mapsTo_univ _ _)
-  exact hcomp
+    MapCInfConvergenceOnCompacts V (fun n y => f n y - g n y) (fun y => f₀ y - g₀ y) :=
+  DifferentialGeometry.Analysis.MapCInfConvergenceOnCompacts.sub_on_open hV hf hg hfc hf₀c hgc hg₀c
 
 end Calculus
 

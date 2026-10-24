@@ -36,8 +36,8 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinat
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
@@ -45,6 +45,7 @@ import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -83,7 +84,7 @@ theorem roundSphereThree_constant_curvature :
     fin_cases i <;> simp [vec4]
   rw [hvec, ← metricRm04StandardAt_apply]
   simp only [roundSphereThreeMetric]
-  rw [metricRmStandard_scale (I := I3) 6 (by norm_num)
+  rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) 6 (by norm_num)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) z v w w v,
     roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) z v w]
   simp only [scaleMetric_inner]

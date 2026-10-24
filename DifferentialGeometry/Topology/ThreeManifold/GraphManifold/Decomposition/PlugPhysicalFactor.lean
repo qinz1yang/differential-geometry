@@ -78,7 +78,7 @@ variable (hW : W.kind = .withBoundary) [ConnectedSpace W.Carrier]
   (f0 f1 : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
 
 include hI havρ hb0 hb1 in
-theorem exists_plugPhysicalFactorAssembly
+theorem exists_plugPhysicalFactor
     (R0 : RawGraphPresentation K0) (R1 : RawGraphPresentation K1) :
     let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up poleS2)⟩
     let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up poleS2)⟩
@@ -143,7 +143,7 @@ theorem exists_plugPhysicalFactorAssembly
   have hbW := E.plugPhysicalPorts_exhausted h hc hn hρ hρ1
   obtain ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, hc1, hp1, hen,
     e1, hr2, he1, hEN, δ2, hδ2, hδ21, Q, T2, hcut2, hc2, hp2, hz, hraw, e2, he2⟩ :=
-    exists_plugDoubleBoundaryAssembly K0 W K1 hK0 hW hK1 Γ0 (EW) Γ1 hb0 hbW hb1
+    exists_plugDoubleBoundary K0 W K1 hK0 hW hK1 Γ0 (EW) Γ1 hb0 hbW hb1
       f0 f1 hrev0 hrev1 R0 E.toRaw R1
   let : ConnectedSpace N.Carrier := hconn
   let EN : BoundaryTori N 1 := hen ▸ T1.external

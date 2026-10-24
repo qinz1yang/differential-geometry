@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapsePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldObservationPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -60,8 +61,8 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
           riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
-      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow_C12X)
-        (_hrecK : RecordHypFar_C12X (5 / 4) K fine)
+      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
+        (_hrecK : RecordHypFar (5 / 4) K fine)
         (hD : pH.modelRadius ≤ pF.modelRadius)
         (hm : pH.modelOrder ≤ pF.modelOrder)
         (hacc : pF.modelAccuracy ≤ pH.modelAccuracy),
@@ -157,7 +158,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
   obtain ⟨J, A, I, hn, records, hp, hJB, hcontrolJ, hfinal, hpast, hwinJ, hOld, hTail⟩ :=
     finite_history_concatenation_with_cutoff_records_and_raw_prefix H K hcontrolH hcontrolK
       hs hmetric hreach old coarse hstatic hwinH hcoarse
-  obtain ⟨IJ, hIJ⟩ := marking_of_actual_prefix IH hp
+  obtain ⟨IJ, hIJ⟩ := marking_of_prefix IH hp
   have hJT : J.horizon = T := hJB.trans hsum
   have hncJ := hjoin H K J IK c H.eventCount A (fun i => (hcontrolK i).1)
     hp H.time_le_horizon hJB hfinal hncH hncK
@@ -203,8 +204,8 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
           riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
-      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow_C12X)
-        (_hrecK : RecordHypFar_C12X (5 / 4) K fine)
+      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
+        (_hrecK : RecordHypFar (5 / 4) K fine)
         (hD : pH.modelRadius ≤ pF.modelRadius)
         (hm : pH.modelOrder ≤ pF.modelOrder)
         (hacc : pF.modelAccuracy ≤ pH.modelAccuracy),
@@ -310,8 +311,8 @@ theorem exists_common_scaffold_extension :
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
           riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F) ∧
-      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow_C12X)
-        (_hrecK : RecordHypFar_C12X (5 / 4) K fine)
+      ∃ (hwin : ∀ i b, ((fine i).static b).hasLinkedCanonicalWindow)
+        (_hrecK : RecordHypFar (5 / 4) K fine)
         (hD : pH.modelRadius ≤ pF.modelRadius)
         (hm : pH.modelOrder ≤ pF.modelOrder)
         (hacc : pF.modelAccuracy ≤ pH.modelAccuracy),

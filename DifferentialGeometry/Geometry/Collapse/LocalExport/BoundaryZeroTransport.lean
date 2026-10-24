@@ -22,13 +22,13 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem zero_test_domains_BZ1 {X : Type*} (m : MetricSpace X) {c q : X} {R ρq b ζ T Λ' : ℝ}
+theorem zero_test_domains {X : Type*} (m : MetricSpace X) {c q : X} {R ρq b ζ T Λ' : ℝ}
     (hR : 0 < R) (hρq : 0 < ρq) (hq : @dist X m.toDist c q ≤ 10 * R) (hloc : T / 20 ≤ R / ρq)
     (hΛT : 20 * Λ' ≤ T)
     (hbΛ : b⁻¹ ≤ Λ') (hζΛ : ζ⁻¹ ≤ Λ') :
@@ -70,7 +70,7 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem zero_ball_transport_BZ1
+theorem zero_ball_transport
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n V : ℝ} (hV : 0 ≤ V)
@@ -87,7 +87,7 @@ theorem zero_ball_transport_BZ1
         riemannianEDistOf g y.val z.val = edist y z) ∧
       ∀ y ∈ riemannianBallOf g c.val (400 * R), ENNReal.ofReal 4 < distanceToBoundary W g y := by
   let _ := inducedMetricSpace ĝ
-  have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp (C := 1600 * V / 3)
+  have hb := ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp (C := 1600 * V / 3)
     (by positivity) (by linarith) c hc
   have hbig : 1600 * R ≤ 3 * (1600 * V / 3) * ρ c := by
     have he : 3 * (1600 * V / 3) * ρ c = 1600 * (V * ρ c) := by ring
@@ -97,21 +97,21 @@ theorem zero_ball_transport_BZ1
     fun r hr => le_trans (ENNReal.ofReal_le_ofReal (by linarith)) hb.le
   refine ⟨?_, ?_, fun y hy z hz => ?_, ?_⟩
   · rw [inducedMetricSpace_ball ĝ c R]
-    exact image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq c hR.le
+    exact image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq c hR.le
       (hq R (by linarith))
   · rw [inducedMetricSpace_ball ĝ c (400 * R)]
-    exact image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq c (by positivity)
+    exact image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq c (by positivity)
       (hq (400 * R) (by linarith))
   · rw [inducedMetricSpace_ball ĝ c _] at hy hz
     have h4 : 400 * R = 1600 * R / 4 := by ring
     rw [h4] at hy hz
     rw [inducedMetricSpace_edist ĝ y z]
-    exact (riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq c (by positivity)
+    exact (riemannianEDistOf_cut_eq W g ĝ (by norm_num) heq c (by positivity)
       (hq (1600 * R) le_rfl) hy hz).symm
-  · exact riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g (by positivity)
+  · exact riemannianBallOf_subset_lt_distanceToBoundary W g (by positivity)
       (by norm_num) (hq (400 * R) (by linarith))
 
-theorem zero_curvature_transport_BZ1
+theorem zero_curvature_transport
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     {c : W.pieceInterior ⊤} {R κ : ℝ} (hR : 0 ≤ R)
@@ -120,19 +120,19 @@ theorem zero_curvature_transport_BZ1
       SectionalBoundedBelowAt ĝ y κ) :
     ∀ y ∈ riemannianBallOf g c.val (400 * R), SectionalBoundedBelowAt g y κ := by
   intro y hy
-  have hD := riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g (by positivity)
+  have hD := riemannianBallOf_subset_lt_distanceToBoundary W g (by positivity)
     (by norm_num) hq hy
-  rw [← image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq c (by positivity) hq] at hy
+  rw [← image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq c (by positivity) hq] at hy
   obtain ⟨y', hy', rfl⟩ := hy
   have hy'' : y' ∈ @Metric.ball _ (inducedMetricSpace ĝ).toPseudoMetricSpace c (400 * R) := by
     rw [inducedMetricSpace_ball ĝ c _]
     exact hy'
-  exact ((completion_cut_local_data_BDRY1 W g ĝ (a := 4) (by norm_num) heq one_pos).1 y' hD
+  exact ((completion_cut_local_data W g ĝ (a := 4) (by norm_num) heq one_pos).1 y' hD
     κ).1.mp (hsec y' hy'')
 
 end Transport
 
-theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
+theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -239,8 +239,8 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
           ∀ c (hc : c ∈ F.centres), ∀ q : (W n).Carrier,
             riemannianEDistOf (g n) c.val q ≤ ENNReal.ofReal (10 * (F.zero c hc).radius) →
             T / 20 ≤ (F.zero c hc).radius / ρ q := by
-  obtain ⟨δ1, hδ1, hprod⟩ := eventually_zeroModelFamilyOn_certified_boundary_BZ1
-  obtain ⟨δ2, hδ2, hpair⟩ := bsa06_pair_BDRY2.{0}
+  obtain ⟨δ1, hδ1, hprod⟩ := eventually_zeroModelFamilyOn_certified_boundary
+  obtain ⟨δ2, hδ2, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1 ζ cap hβζ hζone hcap
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', hζΛ, hβΛ, h⟩ :=
@@ -286,12 +286,12 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
   have hrcap : ∀ c (hc : c ∈ F.centres), r c hc ≤ V * ρ c :=
     fun c hc => (F.radius_mem c hc).2
   have htr := fun (c : (W n).pieceInterior ⊤) (hc : c ∈ F.centres) =>
-    zero_ball_transport_BZ1 (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
+    zero_ball_transport (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
       (h510.trans (F.centres_subset hc)) (hrpos c hc) (hrcap c hc)
   have hq400 : ∀ c (hc : c ∈ F.centres), ENNReal.ofReal (400 * r c hc + 4) ≤
       distanceToBoundary (W n) (g n) c := by
     intro c hc
-    have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 (W n) (g n) ρ hρ hbcp
+    have hb := ofReal_buffer_lt_distanceToBoundary (W n) (g n) ρ hρ hbcp
       (C := 1600 * V / 3) (by positivity) (by linarith only [hn8]) c.val
       (h510.trans (F.centres_subset hc))
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hb.le
@@ -302,11 +302,11 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
     linarith only [hR, hR0]
   refine ⟨?_, hloc, hbuf, hsplit, hadapt, ?_, ?_, ?_, ?_⟩
   · exact fun z hz => (htr z hz).1
-  · exact fun c hc => zero_curvature_transport_BZ1 (W n) (g n) (ĝ n) (heq n)
+  · exact fun c hc => zero_curvature_transport (W n) (g n) (ĝ n) (heq n)
       (hrpos c hc).le (hq400 c hc) (hbuf c hc)
   · exact fun c hc => ⟨(htr c hc).2.1, (htr c hc).2.2.1⟩
   · intro c hc q hq1 hq2
-    exact zero_test_domains_BZ1 (inducedMetricSpace (ĝ n)) (hrpos c hc) (hρ q) hq2
+    exact zero_test_domains (inducedMetricSpace (ĝ n)) (hrpos c hc) (hρ q) hq2
       (hloc c hc q hq2) hTΛ hβΛ hζΛ
   · intro c hc q hq
     have hR0 := hrpos c hc

@@ -5,6 +5,7 @@ Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 
@@ -169,11 +170,11 @@ private theorem riemannianComparisonAngle_antitone_fst_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs₂ ht
         (halpha_radial s₂ ⟨hs₂.le, hs₂A⟩) hbeta_t c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₁))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₁) (beta t))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₂))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₂) (beta t))
@@ -235,11 +236,11 @@ private theorem riemannianComparisonAngle_antitone_snd_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs ht₂ halpha_s
         (hbeta_radial t₂ ⟨ht₂.le, ht₂B⟩) c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₁))
     (riemannianDistance (I := I) g (alpha s) (beta t₁))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₂))
     (riemannianDistance (I := I) g (alpha s) (beta t₂))

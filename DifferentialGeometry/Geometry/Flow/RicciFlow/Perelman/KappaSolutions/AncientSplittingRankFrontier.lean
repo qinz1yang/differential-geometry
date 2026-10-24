@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

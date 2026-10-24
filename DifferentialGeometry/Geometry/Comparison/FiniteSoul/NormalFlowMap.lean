@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -267,21 +268,17 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     fun x hx => hX0 x (by rw [infDist_zero_of_mem hx]; positivity),
     e, fun s => ?_, fun z hz => ?_, fun s w hw t ht => ?_, fun s w hw τ hτ => ?_, fun x hx => ?_,
     fun x hx => ?_, ?_⟩
-  ·
-    have hq0 : 0 < infDist q S := by linarith only [hε, h1]
+  · have hq0 : 0 < infDist q S := by linarith only [hε, h1]
     have hqε : infDist q S < ε := by linarith only [hε, h2]
     rw [hseam q (by linarith only [h1]) (by linarith only [h2])]
     exact hasMFDerivAt_infDist_tubeGradField g hr2 hnorm hψ hψexp hdS hq0 hqε
-  ·
-    rw [heΦ _ (by change ‖(0 : V s)‖ < _; rw [norm_zero]; positivity)]
+  · rw [heΦ _ (by change ‖(0 : V s)‖ < _; rw [norm_zero]; positivity)]
     have h0 : (⟨s, (0 : V s)⟩ : TotalSpace F V) = ⟨s, (0 : ℝ) • (0 : V s)⟩ := by rw [zero_smul]
     rw [h0, hΦray, zero_smul]
     exact g.expMap_zero hr1 (b s)
-  ·
-    rw [he z, ite_eq_left hz]
+  · rw [he z, ite_eq_left hz]
     exact hΦfun z
-  ·
-    have htw : L ⟨s, t • w⟩ = t := by
+  · have htw : L ⟨s, t • w⟩ = t := by
       change ‖t • w‖ = t
       rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith only [hε, ht])]
     have hℓw : L ⟨s, (ε / 2) • w⟩ = ε / 2 := by
@@ -291,14 +288,12 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     congr 2
     change (⟨s, (ε / 2 / t) • t • w⟩ : TotalSpace F V) = ⟨s, (ε / 2) • w⟩
     rw [smul_smul, div_mul_cancel₀ _ (by linarith only [hε, ht] : t ≠ 0)]
-  ·
-    obtain ⟨hn, hu1⟩ := hunit s w hw
+  · obtain ⟨hn, hu1⟩ := hunit s w hw
     have hnorm_tw : ∀ t, 0 < t → L ⟨s, t • w⟩ = t := fun t ht => by
       change ‖t • w‖ = t
       rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos ht]
     by_cases hτ5 : τ < ε / 2 + ε / 8
-    ·
-      have hτε : τ < ε := by linarith only [hε, hτ5]
+    · have hτε : τ < ε := by linarith only [hε, hτ5]
       obtain ⟨hd₀, -, -, hder⟩ := tubeGradField_radial g hr2 hnorm hψexp hn hu1 hτ hτε
       have hd : infDist (g.expMap (⟨b s, τ • (ι ⟨s, w⟩).snd⟩ : TangentBundle I M)) S = τ := hd₀
       have hev : (fun t : ℝ => e ⟨s, t • w⟩) =ᶠ[𝓝 τ]
@@ -312,8 +307,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
         rw [hpt]
         exact h
       · rw [hpt, hXin _ (by rw [hd]; exact hτ) (by rw [hd]; linarith only [hτ5]), hd]
-    ·
-      have hτℓ : ε / 2 < τ := by linarith only [hε, le_of_not_gt hτ5]
+    · have hτℓ : ε / 2 < τ := by linarith only [hε, le_of_not_gt hτ5]
       have hev : (fun t : ℝ => e ⟨s, t • w⟩) =ᶠ[𝓝 τ]
           fun t => φ t (φ (-(ε / 2)) (e ⟨s, (ε / 2) • w⟩)) := by
         filter_upwards [Ioi_mem_nhds hτℓ] with t ht
@@ -333,15 +327,12 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
         rw [hpt]
         exact h
       · rw [hprof1 τ (by linarith only [hε, le_of_not_gt hτ5]), one_smul]
-  ·
-    rw [heinner x hx]
+  · rw [heinner x hx]
     exact hΦinv x (by linarith only [hε, hx])
-  ·
-    have hl := hcrossτ x hx
+  · have hl := hcrossτ x hx
     obtain ⟨hτ0, hsymm⟩ := heouter x hx _ hl
     refine ⟨hτ0, hl, ?_⟩
     rw [hsymm, heinner _ hl.le]
-  ·
-    exact hτreg _ hcrossτ
+  · exact hτreg _ hcrossτ
 
 end DifferentialGeometry.Geometry.FiniteSoul

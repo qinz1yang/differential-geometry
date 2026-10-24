@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
 import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
 import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
 import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
+import DifferentialGeometry.Analysis.Asymptotics.GaussianLaplace
 
 noncomputable section
 
@@ -14,25 +15,8 @@ private theorem tendsto_integral_gaussian_mul_zero
     (hF : Integrable F μ) {c : ℝ} (hc : 0 < c)
     (hgap : ∀ y, F y ≠ 0 → c ≤ e y) :
     Tendsto (fun t : ℝ => ∫ y, t ^ a * Real.exp (-e y / t) * F y ∂μ)
-      (𝓝[>] 0) (𝓝 0) := by
-  have hlim := (Real.tendsto_rpow_mul_exp_neg_div_nhdsGT_zero a hc).mul_const
-    (∫ y, ‖F y‖ ∂μ)
-  simp only [zero_mul] at hlim
-  apply squeeze_zero_norm' _ hlim
-  filter_upwards [self_mem_nhdsWithin] with t ht
-  have htpos : 0 < t := ht
-  have hbound : ∀ y, ‖t ^ a * Real.exp (-e y / t) * F y‖ ≤
-      (t ^ a * Real.exp (-c / t)) * ‖F y‖ := by
-    intro y
-    by_cases hy : F y = 0
-    · simp only [hy, mul_zero, norm_zero, le_refl]
-    · rw [norm_mul, norm_mul, Real.norm_of_nonneg (Real.rpow_nonneg htpos.le _),
-        Real.norm_of_nonneg (Real.exp_pos _).le]
-      gcongr
-      exact hgap y hy
-  have h := norm_integral_le_of_norm_le (hF.norm.const_mul (t ^ a * Real.exp (-c / t)))
-    (Eventually.of_forall hbound)
-  rwa [integral_const_mul] at h
+      (𝓝[>] 0) (𝓝 0) :=
+  DifferentialGeometry.Analysis.tendsto_integral_rpow_mul_exp_neg_div_mul_zero μ e F a hF hc hgap
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
 
@@ -91,7 +75,7 @@ private theorem integrable_gaussian_mul
     have he := (contMDiffOn_branchEnergy B).continuousOn.continuousAt
       (B.hom.open_target.mem_nhds (hs hqF))
     exact (Real.continuous_exp.continuousAt.comp (he.neg.div_const (2 * t))).mul hF.continuousAt
-  exact Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) (M := M) g hcont hc.mul_left
+  exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) (M := M) g hcont hc.mul_left
 
 omit [T2Space (TangentBundle I M)] in
 private theorem tendsto_integral_norm_cutoff_zero
@@ -117,7 +101,7 @@ private theorem tendsto_integral_norm_cutoff_zero
       (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B y / (2 * t)) * t ^ k * ‖F k y‖
       ∂riemannianVolumeMeasure (I := I) (M := M) g) (𝓝[>] 0) (𝓝 0) := by
-    have hi := Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) (M := M) g (hcont k).norm (hcF k).norm
+    have hi := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) (M := M) g (hcont k).norm (hcF k).norm
     have hh := tendsto_integral_gaussian_mul_zero (riemannianVolumeMeasure (I := I) (M := M) g)
       (fun y => branchEnergy g B y / 2) (fun y => ‖F k y‖) ((k : ℝ) - (Module.finrank ℝ E : ℝ) / 2)
       hi (half_pos hcpos) (fun y hy => by
@@ -199,7 +183,7 @@ private theorem integrable_cutoff_mul
     exact (hχ.continuousAt.mul
       (((B.contMDiffOn_heatParametrix hU hstar hsub N t q hqU).contMDiffAt
         (hV.mem_nhds hqU)).continuousAt)).mul hf.continuousAt
-  exact Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont hc.mul_right.mul_right
+  exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont hc.mul_right.mul_right
 
 private theorem tendsto_integral_cutoffHeatParametrix_mul_and_bound
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

@@ -34,7 +34,7 @@ theorem circlePacket_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q
     have h200 : (200 : ℝ) ≤ β⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hβpos]
       linarith
-    exact ball_subset_ball h200 hx
+    exact _root_.Metric.ball_subset_ball h200 hx
   have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβpos)
   have key : ∀ x ∈ ball q 200, ∀ s c : ℝ, 0 < c → ‖η x‖ + 1 / 10 ≤ s → s ^ 2 + 1 ≤ c ^ 2 →
       dist x q < c + 1 / 200 := by
@@ -127,7 +127,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem circlePacket_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
+theorem circle_packet_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {q : M} {a : Y} {β : ℝ}
     (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}

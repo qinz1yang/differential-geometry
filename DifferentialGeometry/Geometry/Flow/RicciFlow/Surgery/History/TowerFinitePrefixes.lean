@@ -1,5 +1,6 @@
 import Mathlib.Order.Interval.Set.Infinite
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
@@ -18,7 +19,7 @@ theorem non_event_time_after (T : ObservationTower P g) (B : ℝ) :
     (T.eventTimes_finite_Icc (max B 0) (max B 0 + 1))
   exact ⟨t, ht.1, ht.2, fun he => hn ⟨he, ht.1.le, ht.2.le⟩⟩
 
-theorem final_time_lt_of_non_event (H : ObservedHistory.{u})
+theorem time_lt_of_non_event (H : ObservedHistory.{u})
     (hpos : 0 < H.horizon) (hn : H.horizon ∉ H.eventTimes) :
     H.time (Fin.last H.eventCount) < H.horizon := by
   apply lt_of_le_of_ne H.time_le_horizon
@@ -38,12 +39,12 @@ theorem regular_prefix_after (T : ObservationTower P g) (B : ℝ) :
   obtain ⟨t, ht, _, hn⟩ := non_event_time_after T B
   have hp : 0 < t := (le_max_right B 0).trans_lt ht
   refine ⟨t, hp, (le_max_left B 0).trans_lt ht, hn, ?_⟩
-  apply final_time_lt_of_non_event (T.observe t hp.le) hp
+  apply time_lt_of_non_event (T.observe t hp.le) hp
   intro he
   rw [← T.eventTimes_inter t hp.le] at he
   exact hn he.1
 
-noncomputable def selectedFinalSlab (T : ObservationTower P g) (B : ℝ) :
+noncomputable def selectedSlab (T : ObservationTower P g) (B : ℝ) :
     let t := Classical.choose (regular_prefix_after T B)
     let ht := Classical.choose (Classical.choose_spec (regular_prefix_after T B))
     ((T.observe t ht.le).stage (Fin.last (T.observe t ht.le).eventCount)).ClosedSlab

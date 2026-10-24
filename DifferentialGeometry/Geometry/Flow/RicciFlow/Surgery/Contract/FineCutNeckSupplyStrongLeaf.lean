@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeck
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPinchingOfCutoffRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornSliceSelection
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

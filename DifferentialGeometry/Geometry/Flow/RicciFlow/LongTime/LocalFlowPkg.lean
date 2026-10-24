@@ -16,20 +16,20 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem isSmoothEmbedding_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem isSmoothEmbedding_phi (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (φ : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y)) (hφinj : Set.InjOn φ U) :
     Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) := by
-  have hsm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) := contMDiff_restrict_C4 φ U hF
+  have hsm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) := contMDiff_restrict φ U hF
   have hld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) :=
     isLocalDiffeomorph_of_injective_mfderiv _ hsm
       (fun x v w hvw => hinj x x.2 (by
-        rw [← mfderiv_comp_val_C4 φ U hF x v, ← mfderiv_comp_val_C4 φ U hF x w]; exact hvw)) rfl
+        rw [← mfderiv_comp_val φ U hF x v, ← mfderiv_comp_val φ U hF x w]; exact hvw)) rfl
   exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hld (fun x y hxy =>
     Subtype.ext (hφinj x.2 y.2 hxy))
 
-theorem localFlow_package_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [SigmaCompactSpace N]
     (φ : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
@@ -52,16 +52,16 @@ theorem localFlow_package_S110 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
           (Icc t (2 * t) ×ˢ
             (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
       (∀ r ∈ Icc t (2 * t),
-        S'.base.metric r = pullbackRestrict_S57 H (g r) φ U hF hinj) := by
-  have hemb := isSmoothEmbedding_phi_S110 H φ U hF hinj hφinj
-  obtain ⟨S', hS', hmet⟩ := exists_solutionOn_pullbackRestrict_S67 H G hG φ U hF hemb
+        S'.base.metric r = pullbackRestrict H (g r) φ U hF hinj) := by
+  have hemb := isSmoothEmbedding_phi H φ U hF hinj hφinj
+  obtain ⟨S', hS', hmet⟩ := exists_solutionOn_pullbackRestrict H G hG φ U hF hemb
   refine ⟨D, S', hS', hreg, ?_, ?_⟩
   · intro x₀ i j
     refine chartGramMatrix_joint_contMDiffOn_of_pullback G.base.metric (Icc t (2 * t)) hjoint
-      S'.base.metric (fun x : U => φ x) (contMDiff_restrict_C4 φ U hF) ?_ x₀ i j
+      S'.base.metric (fun x : U => φ x) (contMDiff_restrict φ U hF) ?_ x₀ i j
     intro r _ x u v
     rw [hmet r]
-    simp only [pullbackRestrict_S57, SmoothRiemannianMetric.pullbackOfImmersion_inner]
+    simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner]
   · intro r hr
     rw [hmet r, hgG r hr]
 

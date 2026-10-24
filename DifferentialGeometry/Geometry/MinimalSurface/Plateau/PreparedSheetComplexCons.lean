@@ -11,51 +11,51 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 theorem flatDisk_prepared_FIX2 :
-    IsPreparedSheetComplex_FIX2 (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX
-      radialGrid_FIX 3 bipyramid_FIX (⇑flatAffine_FIX) bipyramidRealization_FIX where
-  faces_finite := flatDisk_prepared_FIX.faces_finite
-  dim_le := flatDisk_prepared_FIX.dim_le
-  alpha_bij := flatDisk_prepared_FIX.alpha_bij
-  alpha_cont := flatDisk_prepared_FIX.alpha_cont
-  alpha_bdry := fun hz => flatDisk_prepared_FIX.alpha_bdry hz
-  alpha_lip := flatDisk_prepared_FIX.alpha_lip
-  alpha_smooth := flatDisk_prepared_FIX.alpha_smooth
-  alpha_rank := flatDisk_prepared_FIX.alpha_rank
-  ext := flatDisk_prepared_FIX.ext
-  rank := flatDisk_prepared_FIX.rank
-  collar := flatDisk_prepared_FIX.collar
-  A_finite := flatDisk_prepared_FIX.A_finite
-  A_manifold := flatDisk_prepared_FIX.A_manifold
-  h_cont := flatDisk_prepared_FIX.h_cont
-  h_inj := flatDisk_prepared_FIX.h_inj
-  face_map := flatDisk_prepared_FIX.face_map
-  factor := flatDisk_prepared_FIX.factor
-  bdry_frontier := flatDisk_prepared_FIX.bdry_frontier
-  int_interior := flatDisk_prepared_FIX.int_interior
-  collision_subcomplex := flatDisk_prepared_FIX.collision_subcomplex
-  tangency_vertices := flatDisk_prepared_FIX.tangency_vertices
-  nodal := fun _ _ _ _ hzw hF => absurd (flatCLM_injective_FIX hF) hzw
-  local_product := flatDisk_localProduct_R10
-  ambient_collar := flatDisk_ambientCollar_R10
+    IsPreparedSheetComplex_FIX2 (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
+      radialGrid 3 bipyramid (⇑flatAffine) bipyramidRealization where
+  faces_finite := flatDisk_prepared.faces_finite
+  dim_le := flatDisk_prepared.dim_le
+  alpha_bij := flatDisk_prepared.alpha_bij
+  alpha_cont := flatDisk_prepared.alpha_cont
+  alpha_bdry := fun hz => flatDisk_prepared.alpha_bdry hz
+  alpha_lip := flatDisk_prepared.alpha_lip
+  alpha_smooth := flatDisk_prepared.alpha_smooth
+  alpha_rank := flatDisk_prepared.alpha_rank
+  ext := flatDisk_prepared.ext
+  rank := flatDisk_prepared.rank
+  collar := flatDisk_prepared.collar
+  A_finite := flatDisk_prepared.A_finite
+  A_manifold := flatDisk_prepared.A_manifold
+  h_cont := flatDisk_prepared.h_cont
+  h_inj := flatDisk_prepared.h_inj
+  face_map := flatDisk_prepared.face_map
+  factor := flatDisk_prepared.factor
+  bdry_frontier := flatDisk_prepared.bdry_frontier
+  int_interior := flatDisk_prepared.int_interior
+  collision_subcomplex := flatDisk_prepared.collision_subcomplex
+  tangency_vertices := flatDisk_prepared.tangency_vertices
+  nodal := fun _ _ _ _ hzw hF => absurd (flatCLM_injective hF) hzw
+  local_product := flatDisk_localProduct
+  ambient_collar := flatDisk_ambientCollar
 
-theorem line2_tangency_consumer_FIX2 (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
+theorem line2_tangency_consumer (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
-      line2_FIX2 z = line2_FIX2 w →
+      line2 z = line2 w →
       ¬ Function.Surjective
-        ((show ℂ →L[ℝ] E3P_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 z).coprod
-          (-(show ℂ →L[ℝ] E3P_FIX2 from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 w))) →
+        ((show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z).coprod
+          (-(show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 w))) →
       ∃ v ∈ T.vertices, α v = z :=
-  fun _ _ _ _ hzw hF hns => absurd (line2_all_transverse_FIX2 hzw hF) hns
+  fun _ _ _ _ hzw hF hns => absurd (line2_all_transverse hzw hF) hns
 
-theorem line2_nodal_consumer_FIX2 :
+theorem line2_nodal_consumer :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
-      line2_FIX2 z = line2_FIX2 w → IsCollisionNodal_FIX2 (E := E3P_FIX2) line2_FIX2 z w :=
-  fun _ hz _ _ hzw hF => line2_nodal_FIX2 hz hzw hF
+      line2 z = line2 w → IsCollisionNodal_FIX2 (E := E3P) line2 z w :=
+  fun _ hz _ _ hzw hF => line2_nodal hz hzw hF
 
-theorem line2_collision_nonempty_FIX2 :
+theorem line2_collision_nonempty :
     ∃ z ∈ closedBall (0 : ℂ) 1, ∃ w ∈ closedBall (0 : ℂ) 1, w ≠ z ∧
-      line2_FIX2 w = line2_FIX2 z ∧ Function.Injective
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P_FIX2) line2_FIX2 z) := by
+      line2 w = line2 z ∧ Function.Injective
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z) := by
   have hz : (⟨0, 1 / 2⟩ : ℂ) ∈ {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧
       (z.im = 1 / 2 ∨ z.im = -(1 / 2))} := by
     refine ⟨?_, Or.inl rfl⟩
@@ -63,8 +63,8 @@ theorem line2_collision_nonempty_FIX2 :
     simp only
     rw [Real.sqrt_le_one]
     norm_num
-  rw [← line2_collision_set_FIX2] at hz
+  rw [← line2_collision_set] at hz
   obtain ⟨hz1, w, hw, hwz, hF⟩ := hz
-  exact ⟨_, hz1, w, hw, hwz, hF, line2_rank_FIX2 _⟩
+  exact ⟨_, hz1, w, hw, hwz, hF, line2_rank _⟩
 
 end DifferentialGeometry.Geometry

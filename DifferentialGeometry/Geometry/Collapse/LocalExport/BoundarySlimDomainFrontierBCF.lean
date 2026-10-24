@@ -14,16 +14,16 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem relFrontier_image_subset_BCF {X Y : Type*} [TopologicalSpace X] [MetricSpace Y] {f : X → Y}
+theorem relFrontier_image_subset {X Y : Type*} [TopologicalSpace X] [MetricSpace Y] {f : X → Y}
     {U : Set X} {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {M : Set X} (hM : IsClosed M)
     (hsat : ∀ p ∈ U, ∀ q ∈ U, f q = f p → p ∈ M → q ∈ M) :
-    f '' (M ∩ U) \ relInterior_BIF Bs (f '' (M ∩ U)) ⊆ f '' (frontier M ∩ U) := by
+    f '' (M ∩ U) \ relInterior Bs (f '' (M ∩ U)) ⊆ f '' (frontier M ∩ U) := by
   have hmaps : ∀ p ∈ U, f p ∈ Bs := fun p hp => himg ▸ mem_image_of_mem f hp
   set g : U → Bs := fun p => ⟨f p, hmaps p.1 p.2⟩ with hg
   have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
   have hgp : IsProperMap g := by
-    refine isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
+    refine _root_.isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
     have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
     have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -54,7 +54,7 @@ theorem relFrontier_image_subset_BCF {X Y : Type*} [TopologicalSpace X] [MetricS
       exact hqf ⟨hqM, hqI⟩)
   obtain ⟨G, hG, hGE⟩ := isOpen_induced_iff.mp hgE.isOpen_compl
   apply hyI
-  refine mem_relInterior_iff_BCF.mpr ⟨hmaps p hpU, G, hG, ?_, ?_⟩
+  refine mem_relInterior_iff.mpr ⟨hmaps p hpU, G, hG, ?_, ?_⟩
   · have : g ⟨p, hpU⟩ ∈ Subtype.val ⁻¹' G := hGE ▸ hpE
     exact this
   · rintro z ⟨hzG, hzB⟩
@@ -75,8 +75,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -84,21 +84,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-theorem BoundaryActualZeroDomains_BIFc.relFrontier_slimBaseDomain_subset_BCF
-    {Bs : BoundaryGaf02BasesV2 C} (Z : BoundaryActualZeroDomains_BIFc C Bs) :
-    Bs.slimBaseDomain_BIFc \ relInterior_BIF (Bs.base 2) Bs.slimBaseDomain_BIFc ⊆
+theorem BoundaryZeroDomains.relFrontier_slimBaseDomain_subset
+    {Bs : Bases C} (Z : BoundaryZeroDomains C Bs) :
+    Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
       C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) :=
-  relFrontier_image_subset_BCF (Bs.continuousOn_stageMap_BCF 2) (Bs.image_eq 2) (Bs.proper 2)
-    C.isClosed_M₁_BCF fun p hp q hq hpq hpM => Z.face_saturated 2 (by decide) p hp q hq hpq hpM
+  relFrontier_image_subset (Bs.continuousOn_stageMap 2) (Bs.image_eq 2) (Bs.proper 2)
+    C.isClosed_M₁ fun p hp q hq hpq hpM => Z.face_saturated 2 (by decide) p hp q hq hpq hpM
 
-theorem BoundaryActualDecompositionV2.relFrontier_slimBaseDomain_dec_BCF
-    (dec : BoundaryActualDecompositionV2 C) :
-    dec.bases.slimBaseDomain_BIFc \ relInterior_BIF (dec.bases.base 2) dec.bases.slimBaseDomain_BIFc ⊆
+theorem Decomposition.relFrontier_slimBaseDomain_dec
+    (dec : Decomposition C) :
+    dec.bases.slimBaseDomain \ relInterior (dec.bases.base 2) dec.bases.slimBaseDomain ⊆
       C.stageMap 2 '' (frontier C.M₁_BIFc ∩ dec.bases.source 2) :=
-  dec.zero.relFrontier_slimBaseDomain_subset_BCF
+  dec.zero.relFrontier_slimBaseDomain_subset
 
 end DifferentialGeometry.Geometry.Collapse

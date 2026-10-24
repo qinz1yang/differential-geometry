@@ -366,14 +366,13 @@ theorem sgnR_mul_lt_three {t : Bool} {x : ℝ} (hx : |x| < 3) : sgnR t * x < 3 :
   have := abs_lt.mp hx
   rcases sgnR_eq t with e | e <;> rw [e] <;> linarith
 
-
 theorem sqrt_three_half_lt_one : Real.sqrt 3 / 2 < 1 := by
-  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq
   have h0 : 0 ≤ Real.sqrt 3 / 2 := by positivity
   nlinarith
 
 theorem seamHeight_pos_of_lt {x : ℝ} (hx : |x| < Real.sqrt 3 / 2) : 0 < seamHeight x := by
-  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq
   have hx2 : x ^ 2 < 3 / 4 := by
     rw [← h, ← sq_abs x]
     exact pow_lt_pow_left₀ hx (abs_nonneg x) two_ne_zero
@@ -384,14 +383,14 @@ theorem seamHeight_pos_of_lt {x : ℝ} (hx : |x| < Real.sqrt 3 / 2) : 0 < seamHe
   linarith
 
 theorem seamHeight_sqrt_three_half : seamHeight (Real.sqrt 3 / 2) = 0 := by
-  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq
   have hl : latRadius (Real.sqrt 3 / 2) = 1 / 2 := by
     rw [latRadius, h, show (1 : ℝ) - 3 / 4 = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [seamHeight, hl]
   norm_num
 
 theorem seamHeight_neg_sqrt_three_half : seamHeight (-(Real.sqrt 3 / 2)) = 0 := by
-  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq
   have hl : latRadius (-(Real.sqrt 3 / 2)) = 1 / 2 := by
     rw [latRadius, neg_sq, h, show (1 : ℝ) - 3 / 4 = (1 / 2) ^ 2 by norm_num,
       Real.sqrt_sq (by norm_num)]
@@ -407,10 +406,10 @@ theorem exists_bandHeight_eq (l : ℕ) {y : ℝ} (hy : |y| < hostRadius l 0) :
     (contDiffAt_bandHeight l (abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩ |>.trans_lt
       hr1)).continuousAt.continuousWithinAt
   have hlo : bandHeight l (-r) = -hostRadius l 0 := by
-    rw [bandHeight_of_le l (by linarith [show (1 / 2 : ℝ) < r by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF]]),
+    rw [bandHeight_of_le l (by linarith [show (1 / 2 : ℝ) < r by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq]]),
       seamHeight_neg_sqrt_three_half]
   have hhi : bandHeight l r = hostRadius l 0 := by
-    rw [bandHeight_of_ge l (by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF]), seamHeight_sqrt_three_half]
+    rw [bandHeight_of_ge l (by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq]), seamHeight_sqrt_three_half]
   have hmem : y ∈ Ioo (bandHeight l (-r)) (bandHeight l r) := by
     rw [hlo, hhi]
     exact ⟨by linarith [(abs_lt.mp hy).1], (abs_lt.mp hy).2⟩

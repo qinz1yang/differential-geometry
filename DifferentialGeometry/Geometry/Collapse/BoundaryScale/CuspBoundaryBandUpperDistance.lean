@@ -85,8 +85,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
     by_cases hpos : 0 < z + r * m
     · rw [hζeq]
       exact hasMFDerivAt_halfPoint_affine z m r hpos
-    ·
-      have hθ0 : 0 < r / L := div_pos hr.1 hL
+    · have hθ0 : 0 < r / L := div_pos hr.1 hL
       have hθ1 : r / L < 1 := (div_lt_one hL).mpr hr.2
       have hrm : z + r * m = (1 - r / L) * z + r / L * z' := by
         rw [hm]; field_simp; ring

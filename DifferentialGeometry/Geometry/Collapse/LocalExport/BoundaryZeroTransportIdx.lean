@@ -23,13 +23,13 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
+theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -136,8 +136,8 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
           ∀ c (hc : c ∈ F.centres), ∀ q : (W n).Carrier,
             riemannianEDistOf (g n) c.val q ≤ ENNReal.ofReal (10 * (F.zero c hc).radius) →
             T / 20 ≤ (F.zero c hc).radius / ρ q := by
-  obtain ⟨δ1, hδ1, hprod⟩ := eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2
-  obtain ⟨δ2, hδ2, hpair⟩ := bsa06_pair_BDRY2.{0}
+  obtain ⟨δ1, hδ1, hprod⟩ := eventually_zeroModelFamilyOn_certified_boundary_succ
+  obtain ⟨δ2, hδ2, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA β hβ hβ1 ζ cap hβζ hζone hcap
   obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', hζΛ, hβΛ, h⟩ :=
@@ -169,17 +169,17 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
     (hpair (W n) (g n) K _ (by omega)
       (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
       ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _)))
-      (B n) (hcoll n) (hder n) hA hn3 (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n)
+      (B n) (hcoll n) (hder n) hA hn3 (boundaryCounterexampleRatio_succ_mul_le δ₀ n)
       ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p (hρ p) (hρw p).le).2.2.2 hp
   have h510 : ENNReal.ofReal 5 < ENNReal.ofReal 10 :=
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have htr : ∀ c (hc : c ∈ F.centres), _ := fun c hc =>
-    zero_ball_transport_BZ1 (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
+    zero_ball_transport (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
       (h510.trans (F.centres_subset hc)) (F.zero c hc).radius_pos (F.radius_mem c hc).2
   have hq400 : ∀ c (hc : c ∈ F.centres), ENNReal.ofReal (400 * (F.zero c hc).radius + 4) ≤
       distanceToBoundary (W n) (g n) c := by
     intro c hc
-    have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 (W n) (g n) ρ hρ hbcp
+    have hb := ofReal_buffer_lt_distanceToBoundary (W n) (g n) ρ hρ hbcp
       (C := 1600 * V / 3) (by positivity) (by linarith) c.val (h510.trans (F.centres_subset hc))
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hb.le
     have hR := (F.radius_mem c hc).2
@@ -188,10 +188,10 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1_IDX2 :
     rw [he]
     linarith
   refine ⟨N, C, mN, cN, mC, o, F, fun z hz => (htr z hz).1, hloc, hbuf, hsplit, hadapt,
-    fun c hc => zero_curvature_transport_BZ1 (W n) (g n) (ĝ n) (heq n)
+    fun c hc => zero_curvature_transport (W n) (g n) (ĝ n) (heq n)
       (F.zero c hc).radius_pos.le (hq400 c hc) (hbuf c hc),
     fun c hc => ⟨(htr c hc).2.1, (htr c hc).2.2.1⟩, fun c hc q hq1 hq2 => ?_, ?_⟩
-  · exact zero_test_domains_BZ1 (inducedMetricSpace (ĝ n)) (F.zero c hc).radius_pos (hρ q) hq2
+  · exact zero_test_domains (inducedMetricSpace (ĝ n)) (F.zero c hc).radius_pos (hρ q) hq2
       (hloc c hc q hq2) hTΛ hβΛ hζΛ
   · intro c hc q hq
     have hR0 := (F.zero c hc).radius_pos

@@ -114,7 +114,7 @@ theorem heatD1Sup_norm {t : ℝ} (ht : 0 < t) (v : V)
     ‖heatD1Sup t v u x‖ ≤
       (‖v‖ * (heatScale t)⁻¹ * heatC1 V) * ‖u‖ := by
   refine (supKernel_norm (heatD1_int ht v) u x).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D1 ht v) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm ht v) (norm_nonneg _)
 
 omit [CompleteSpace F] in
 theorem heatD2Sup_norm {t : ℝ} (ht : 0 < t) (v w : V)

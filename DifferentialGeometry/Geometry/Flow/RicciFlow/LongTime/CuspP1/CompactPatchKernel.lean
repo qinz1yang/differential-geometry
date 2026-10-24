@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,8 +19,8 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
   {X : Type v} [TopologicalSpace X] {T₀ : ℝ}
   {m : ∀ t : ℝ, T₀ ≤ t → X → (postStage T t).Carrier}
 
-def LocalDatum_CPD6.family {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eventCount + 1)}
-    {hFL : F ≤ L} (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (t : ℝ) :
+def LocalDatum.family {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eventCount + 1)}
+    {hFL : F ≤ L} (D : LocalDatum T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) (t : ℝ) :
     C(X, (T.history N).backwardSurvivorDomain F L hFL) := by
   classical
   refine ⟨fun y => D.z ((if t ∈ J then t else t₁), y), ?_⟩
@@ -31,26 +32,26 @@ def LocalDatum_CPD6.family {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eve
   intro y
   exact ⟨ht, mem_univ _⟩
 
-theorem LocalDatum_CPD6.family_apply {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eventCount + 1)}
-    {hFL : F ≤ L} (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) {t : ℝ}
+theorem LocalDatum.family_apply {N : ℕ} {J : Set ℝ} {F L : Fin ((T.history N).eventCount + 1)}
+    {hFL : F ≤ L} (D : LocalDatum T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) {t : ℝ}
     (ht : t ∈ J) (y : X) : D.family ht₁ t y = D.z (t, y) := by
-  simp [LocalDatum_CPD6.family, ht]
+  simp [LocalDatum.family, ht]
 
-theorem LocalDatum_CPD6.family_continuousOn {N : ℕ} {J : Set ℝ}
+theorem LocalDatum.family_continuousOn {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)}
-    {hFL : F ≤ L} (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) :
+    {hFL : F ≤ L} (D : LocalDatum T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J) :
     ContinuousOn (fun q : ℝ × X => D.family ht₁ q.1 q.2) (J ×ˢ univ) := by
   refine D.cont.congr ?_
   rintro ⟨t, y⟩ ⟨ht, -⟩
   exact D.family_apply ht₁ ht y
 
-theorem LocalDatum_CPD6.map_eq {N : ℕ} {J : Set ℝ}
+theorem LocalDatum.map_eq {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J)
+    (D : LocalDatum T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J)
     (mc : ∀ t (ht : T₀ ≤ t), C(X, (postStage T t).Carrier))
     (hm : ∀ t ht y, mc t ht y = m t ht y) {t : ℝ} (ht : t ∈ J) :
     mc t (D.hJ t ht).1 =
-      ((carrierHomeo_CPD2 (postStage_eq_stage_active_CPD2 T N
+      ((carrierHomeo (postStage_eq_stage_active T N
           ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩).symm :
         ((T.history N).stage ((T.history N).activeStage
           ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩)).Carrier ≃ₜ (postStage T t).Carrier) :
@@ -61,13 +62,13 @@ theorem LocalDatum_CPD6.map_eq {N : ℕ} {J : Set ℝ}
   ext y
   rw [hm t (D.hJ t ht).1 y]
   symm
-  apply carrierHomeo_eq_of_heq_CPD2
+  apply carrierHomeo_eq_of_heq
   rw [ContinuousMap.comp_apply, D.family_apply ht₁ ht y]
   exact D.agrees t ht y (mem_univ _)
 
-theorem LocalDatum_CPD6.kernel_const {N : ℕ} {J : Set ℝ}
+theorem LocalDatum.kernel_const {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : LocalDatum_CPD6 T T₀ m N J univ F L hFL) (hJ : J.OrdConnected) [PreconnectedSpace X]
+    (D : LocalDatum T T₀ m N J univ F L hFL) (hJ : J.OrdConnected) [PreconnectedSpace X]
     (mc : ∀ t (ht : T₀ ≤ t), C(X, (postStage T t).Carrier))
     (hm : ∀ t ht y, mc t ht y = m t ht y) (x : X) {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
     (FundamentalGroup.map (mc s (D.hJ s hs).1) x).ker =
@@ -85,7 +86,7 @@ theorem LocalDatum_CPD6.kernel_const {N : ℕ} {J : Set ℝ}
     (survivorCM (T.history N) F L hFL ((T.history N).activeStage
           ⟨s, (D.hJ s hs).2.1, (D.hJ s hs).2.2⟩) (D.stages s hs).1 (D.stages s hs).2) hs ht x
   refine h1.trans ?_
-  exact kernel_survivor_indep_CPD2 (T.history N) F L hFL (D.family hs t) x _ _
+  exact kernel_survivor_indep (T.history N) F L hFL (D.family hs t) x _ _
     (D.stages s hs).1 (D.stages s hs).2 (D.stages t ht).1 (D.stages t ht).2
 
 end Window

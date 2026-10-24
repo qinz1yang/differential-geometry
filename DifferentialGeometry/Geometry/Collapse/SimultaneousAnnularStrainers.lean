@@ -2,9 +2,42 @@ import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Comparison.ModelSide
 import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+import DifferentialGeometry.Geometry.Comparison.AngleShortening
+import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
+import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.RadialConeData
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -287,7 +320,7 @@ theorem exists_simultaneous_original_annular_strainers {σ : ℝ} (hσ : 0 < σ)
   have hcomp : fourPointComparison ((1 / 60) ^ 2) (ball p 21) := by
     apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric p (by positivity)
     intro y hy
-    exact hsec y (ball_subset_ball (by norm_num) hy)
+    exact hsec y (_root_.Metric.ball_subset_ball (by norm_num) hy)
   obtain ⟨z, hz, he, ha, hpref, hanchors⟩ :=
     hkernel M C (exists_riemannian_metric_segment g hEnorm) p o H φ hδ hcomp q hq1 hq2
   refine ⟨z, hz, he, ha, hpref, ?_⟩

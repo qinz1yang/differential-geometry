@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
 import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
 import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 
@@ -44,7 +45,7 @@ theorem CapCore.exists_capCore_side_of_sphere_embedding
       DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
         pr.quotient pr.smooth (fun x => (pr.local_diffeo x).injective) rfl
     have hC1 : closedBall (0 : ThreeSpace) 1 ⊆ C.source :=
-      (closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 from one_le_two)).trans hC
+      (_root_.Metric.closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 from one_le_two)).trans hC
     obtain ⟨K, B, hB, _, hmodel, hcompact, hreg, hfront, hsubset⟩ :=
       DifferentialGeometry.Topology.ThreeManifold.exists_compact_side_inside_projective_cap_of_sphere_embedding
         pr.quotient hp pr.onto pr.fibers C F hC1 hF e he

@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 open DifferentialGeometry.Geometry.Curvature
@@ -212,97 +213,10 @@ lemma inner_ricciSharpChartLocal_chartBasis
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
       ricciCovectorChartCoord (I := I) g α φ k b := by
   classical
-  unfold ricciSharpChartLocal
-  rw [show g.inner b (∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-          ∑ i, ricciSharpChartCoeff (I := I) g α φ i b *
-            g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) from ?_]
-  swap
-  · rw [show (g.inner b (∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) =
-            (∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-                g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) from ?_]
-    · rw [sum_apply]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [smul_apply, smul_eq_mul]
-    · rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [map_smul]
-  have ha : ∀ i, ricciSharpChartCoeff (I := I) g α φ i b =
-      ∑ j, chartInvGramMatrix (I := I) g α b i j *
-        ricciCovectorChartCoord (I := I) g α φ j b := fun i => rfl
-  rw [show ∑ i, ricciSharpChartCoeff (I := I) g α φ i b *
-            g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-          ∑ i, (∑ j, chartInvGramMatrix (I := I) g α b i j *
-              ricciCovectorChartCoord (I := I) g α φ j b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k from ?_]
-  swap
-  · refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [ha i]
-    rfl
-  rw [show ∑ i, (∑ j, chartInvGramMatrix (I := I) g α b i j *
-              ricciCovectorChartCoord (I := I) g α φ j b) *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k =
-          ∑ j, (∑ i, chartInvGramMatrix (I := I) g α b i j *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k) *
-            ricciCovectorChartCoord (I := I) g α φ j b from ?_]
-  swap
-  · rw [show ∑ i, (∑ j, chartInvGramMatrix (I := I) g α b i j *
-                ricciCovectorChartCoord (I := I) g α φ j b) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k =
-              ∑ i, ∑ j, (chartInvGramMatrix (I := I) g α b i j *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k) *
-                  ricciCovectorChartCoord (I := I) g α φ j b from ?_]
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [← Finset.sum_mul]
-    · refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      ring
-  have hsym : ∀ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k i := fun i => g.symm b _ _
-  have hkron : ∀ j, (∑ i, chartInvGramMatrix (I := I) g α b i j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k) =
-      if k = j then (1 : ℝ) else 0 := by
-    intro j
-    rw [show (∑ i, chartInvGramMatrix (I := I) g α b i j *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k) =
-            (∑ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k i *
-              chartInvGramMatrix (I := I) g α b i j) from ?_]
-    swap
-    · refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [hsym i]
-      ring
-    have hidentity : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *
-          chartInvGramMatrix (I := I) g α b) k j =
-        if k = j then (1 : ℝ) else 0 := by
-      rw [chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hb]
-      rw [Matrix.one_apply]
-    rw [← hidentity]
-    rw [Matrix.mul_apply]
-  rw [show ∑ j, (∑ i, chartInvGramMatrix (I := I) g α b i j *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i k) *
-              ricciCovectorChartCoord (I := I) g α φ j b =
-          ∑ j, (if k = j then (1 : ℝ) else 0) *
-            ricciCovectorChartCoord (I := I) g α φ j b from
-      Finset.sum_congr rfl (fun j _ => by rw [hkron j])]
-  rw [Finset.sum_eq_single k]
-  · simp
-  · intro j _ hjk
-    rw [ite_eq_right (Ne.symm hjk), zero_mul]
-  · intro hk
-    exact absurd (Finset.mem_univ k) hk
+  simpa [ricciSharpChartLocal, ricciSharpChartCoeff, ricciCovectorChartCoord,
+    metricSharpChartLocal, metricSharpChartCoeff]
+    using inner_metricSharpChartLocal_chartBasis (I := I) g α
+      (fun b => (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap) hb k
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -312,251 +226,10 @@ lemma ricciSharpChartLocal_eq_ricciSharp
     ricciSharpChartLocal (I := I) g α φ b =
       ricciSharp (I := I) g φ b := by
   classical
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective (I := I) g b
-  ext v
-  change g.inner b (ricciSharpChartLocal (I := I) g α φ b) v =
-    g.inner b (ricciSharp (I := I) g φ b) v
-  rw [inner_ricciSharp (I := I) g φ b v]
-  set bs : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I b) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb
-  set c : Fin (Module.finrank ℝ E) → ℝ := fun k => bs.repr v k
-  have hv_decomp : v = ∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b := by
-    have h1 : v = ∑ k, bs.repr v k • bs k := (bs.sum_repr v).symm
-    rw [h1]
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb k]
-  rw [hv_decomp]
-  rw [show g.inner b (ricciSharpChartLocal (I := I) g α φ b)
-        (∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-        ∑ k, c k * g.inner b (ricciSharpChartLocal (I := I) g α φ b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) from ?_]
-  swap
-  · rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-  rw [show (ricciTensor (I := I) g b (gradFun (I := I) g φ b))
-        (∑ k, c k • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-        ∑ k, c k *
-          (ricciTensor (I := I) g b (gradFun (I := I) g φ b))
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) from ?_]
-  swap
-  · rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-  refine Finset.sum_congr rfl ?_
-  intro k _
-  congr 1
-  rw [inner_ricciSharpChartLocal_chartBasis (I := I) g α φ hb k]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma inner_ricciSharpChartLocal_self_eq
-    (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯) (b : M) :
-    g.inner b (ricciSharpChartLocal (I := I) g α φ b)
-        (ricciSharpChartLocal (I := I) g α φ b) =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        ricciSharpChartCoeff (I := I) g α φ k b *
-          ricciSharpChartCoeff (I := I) g α φ l b *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l := by
-  classical
-  unfold ricciSharpChartLocal
-  have hexpand :
-      g.inner b
-          (∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-          (∑ j, ricciSharpChartCoeff (I := I) g α φ j b •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
-        = ∑ i, ∑ j, (ricciSharpChartCoeff (I := I) g α φ i b *
-            ricciSharpChartCoeff (I := I) g α φ j b) *
-            g.inner b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := by
-    have hL :
-        g.inner b
-            (∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-          = ∑ i, ricciSharpChartCoeff (I := I) g α φ i b •
-              g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) := by
-      rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [map_smul]
-    rw [hL]
-    rw [sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [smul_apply]
-    have hR :
-        g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-            (∑ j, ricciSharpChartCoeff (I := I) g α φ j b •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
-          = ∑ j, ricciSharpChartCoeff (I := I) g α φ j b *
-              g.inner b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := by
-      rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [map_smul, smul_eq_mul]
-    rw [hR, smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    ring
-  rw [hexpand]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  refine Finset.sum_congr rfl ?_
-  intro j _
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma sum_sharp_coeff_gram_eq_invGram
-    (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
-    {b : M} (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        ricciSharpChartCoeff (I := I) g α φ k b *
-          ricciSharpChartCoeff (I := I) g α φ l b *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l =
-      chartRicciDualNormSq (I := I) g α φ b := by
-  classical
-  set N := Module.finrank ℝ E with hN_def
-  set α' : Fin N → ℝ :=
-    fun i => ricciCovectorChartCoord (I := I) g α φ i b with hα'_def
-  set Ginv : Fin N → Fin N → ℝ :=
-    fun i j => chartInvGramMatrix (I := I) g α b i j with hGinv_def
-  set G : Fin N → Fin N → ℝ :=
-    fun i j => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j with hG_def
-  have hsym : ∀ k l, G k l = G l k := fun k l => by
-    rw [hG_def]; exact g.symm b _ _
-  have hinner : ∀ i l, (∑ k, Ginv k i * G k l) =
-      if l = i then (1 : ℝ) else 0 := by
-    intro i l
-    rw [show (∑ k, Ginv k i * G k l) =
-        (∑ k, G l k * Ginv k i) from ?_]
-    swap
-    · refine Finset.sum_congr rfl ?_
-      intro k _
-      rw [hsym k l]; ring
-    have hid : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *
-            chartInvGramMatrix (I := I) g α b) l i =
-        if l = i then (1 : ℝ) else 0 := by
-      rw [chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hb]
-      rw [Matrix.one_apply]
-    change (∑ k, G l k * Ginv k i) =
-        if l = i then (1 : ℝ) else 0
-    rw [hG_def, hGinv_def]
-    rw [← hid, Matrix.mul_apply]
-  have hkrInv : ∀ i j, (∑ k, ∑ l, Ginv k i * Ginv l j * G k l) = Ginv i j := by
-    intro i j
-    rw [show (∑ k, ∑ l, Ginv k i * Ginv l j * G k l) =
-        (∑ l, Ginv l j * (∑ k, Ginv k i * G k l)) from ?_]
-    swap
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl ?_
-      intro l _
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro k _
-      ring
-    rw [show (∑ l, Ginv l j * (∑ k, Ginv k i * G k l)) =
-        (∑ l, Ginv l j * (if l = i then (1 : ℝ) else 0)) from
-      Finset.sum_congr rfl (fun l _ => by rw [hinner i l])]
-    rw [Finset.sum_eq_single i]
-    · rw [ite_eq_left rfl]; ring
-    · intro l _ hli
-      rw [ite_eq_right hli, mul_zero]
-    · intro hi
-      exact absurd (Finset.mem_univ i) hi
-  have hLHS_full :
-      (∑ k, ∑ l,
-        ricciSharpChartCoeff (I := I) g α φ k b *
-          ricciSharpChartCoeff (I := I) g α φ l b *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l) =
-      ∑ i, ∑ j, α' i * α' j * Ginv i j := by
-    have hstep1 :
-        ∀ k l, ricciSharpChartCoeff (I := I) g α φ k b *
-            ricciSharpChartCoeff (I := I) g α φ l b *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l =
-          ∑ i, ∑ j, α' i * α' j * (Ginv k i * Ginv l j * G k l) := by
-      intro k l
-      rw [ricciSharpChartCoeff_def, ricciSharpChartCoeff_def]
-      rw [show (∑ i, chartInvGramMatrix (I := I) g α b k i *
-                ricciCovectorChartCoord (I := I) g α φ i b) =
-              ∑ i, Ginv k i * α' i from
-            Finset.sum_congr rfl (fun i _ => by rw [hα'_def, hGinv_def])]
-      rw [show (∑ j, chartInvGramMatrix (I := I) g α b l j *
-                ricciCovectorChartCoord (I := I) g α φ j b) =
-              ∑ j, Ginv l j * α' j from
-            Finset.sum_congr rfl (fun j _ => by rw [hα'_def, hGinv_def])]
-      rw [show DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l = G k l from rfl]
-      rw [Finset.sum_mul_sum]
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      ring
-    have hLHS_subst :
-        (∑ k, ∑ l,
-          ricciSharpChartCoeff (I := I) g α φ k b *
-            ricciSharpChartCoeff (I := I) g α φ l b *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b k l) =
-        ∑ k, ∑ l, ∑ i, ∑ j,
-          α' i * α' j * (Ginv k i * Ginv l j * G k l) :=
-      Finset.sum_congr rfl (fun k _ =>
-        Finset.sum_congr rfl (fun l _ => hstep1 k l))
-    rw [hLHS_subst]
-    have hsumprod1 :
-        (∑ k, ∑ l, ∑ i, ∑ j,
-            α' i * α' j * (Ginv k i * Ginv l j * G k l)) =
-        ∑ kl ∈ (Finset.univ : Finset (Fin N)) ×ˢ (Finset.univ : Finset (Fin N)),
-          ∑ ij ∈ (Finset.univ : Finset (Fin N)) ×ˢ (Finset.univ : Finset (Fin N)),
-            α' ij.1 * α' ij.2 * (Ginv kl.1 ij.1 * Ginv kl.2 ij.2 * G kl.1 kl.2) := by
-      rw [Finset.sum_product]
-      refine Finset.sum_congr rfl ?_
-      intro k _
-      refine Finset.sum_congr rfl ?_
-      intro l _
-      rw [Finset.sum_product]
-    rw [hsumprod1]
-    rw [Finset.sum_comm]
-    have hsumprod2 :
-        (∑ ij ∈ (Finset.univ : Finset (Fin N)) ×ˢ (Finset.univ : Finset (Fin N)),
-          ∑ kl ∈ (Finset.univ : Finset (Fin N)) ×ˢ (Finset.univ : Finset (Fin N)),
-            α' ij.1 * α' ij.2 * (Ginv kl.1 ij.1 * Ginv kl.2 ij.2 * G kl.1 kl.2)) =
-        ∑ i, ∑ j, ∑ k, ∑ l,
-            α' i * α' j * (Ginv k i * Ginv l j * G k l) := by
-      rw [Finset.sum_product]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [Finset.sum_product]
-    rw [hsumprod2]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    rw [show (∑ k, ∑ l, α' i * α' j * (Ginv k i * Ginv l j * G k l)) =
-        α' i * α' j * (∑ k, ∑ l, Ginv k i * Ginv l j * G k l) from ?_]
-    · rw [hkrInv]
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [Finset.mul_sum]
-  rw [hLHS_full]
-  unfold chartRicciDualNormSq
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  refine Finset.sum_congr rfl ?_
-  intro j _
-  rw [hα'_def, hGinv_def]
+  simpa [ricciSharpChartLocal, ricciSharpChartCoeff, ricciCovectorChartCoord,
+    metricSharpChartLocal, metricSharpChartCoeff, ricciSharp]
+    using metricSharpChartLocal_eq_metricSharp (I := I) g α
+      (fun b => (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap) hb
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -566,9 +239,9 @@ theorem chartRicciDualNormSq_eq_inner_ricciSharp
     chartRicciDualNormSq (I := I) g α φ b =
       g.inner b (ricciSharp (I := I) g φ b) (ricciSharp (I := I) g φ b) := by
   classical
-  rw [← ricciSharpChartLocal_eq_ricciSharp (I := I) g α φ hb]
-  rw [inner_ricciSharpChartLocal_self_eq (I := I) g α φ b]
-  exact (sum_sharp_coeff_gram_eq_invGram (I := I) g α φ hb).symm
+  simpa [chartRicciDualNormSq, ricciCovectorChartCoord, ricciSharp]
+    using metricSharpChartNormSq_eq_inner (I := I) g α
+      (fun b => (ricciTensor (I := I) g b (gradFun (I := I) g φ b)).toLinearMap) hb
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

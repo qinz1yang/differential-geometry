@@ -15,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem egp04_edge_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem edge_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -33,7 +33,7 @@ theorem egp04_edge_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
               ∀ w : TangentSpace 𝓘(ℝ, E3) i, (ρ i)⁻¹ ^ 2 * g.inner i w w = 1 →
                 |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) i w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) i w| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := egp04_edge hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := edge_affine_comparison hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ L hb hs hβ1 hLmax hΛ
     hLΛ hμ hτ hσc hμΔ i hi j hj

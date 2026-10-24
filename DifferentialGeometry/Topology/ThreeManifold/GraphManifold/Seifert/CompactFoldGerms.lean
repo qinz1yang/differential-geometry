@@ -21,7 +21,7 @@ theorem contDiffAt_arg_of_mem_slitPlane {z : ℂ} (h : z ∈ slitPlane) :
   exact imCLM.contDiff.contDiffAt.comp z hl
 
 theorem norm_exp_neg_mul_I (α : ℝ) : ‖exp (-((α : ℂ) * I))‖ = 1 := by
-  rw [show -((α : ℂ) * I) = ((-α : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I]
+  rw [show -((α : ℂ) * I) = ((-α : ℝ) : ℂ) * I by push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I]
 
 theorem conj_div_norm_eq {u : ℂ} (hu : u ≠ 0) (α : ℝ) :
     conj u / ‖u‖ = exp (-(((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
@@ -112,7 +112,7 @@ theorem det_fderiv_compactOuterGerm_pos {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz :
   have hγ0 : γ 0 = z := by simp [hγ]
   have hργ : ∀ᶠ t in nhds (0 : ℝ), ‖γ t‖ = r := by
     refine Filter.Eventually.of_forall fun t => ?_
-    rw [hγ, norm_mul, show (t : ℂ) * I = ((t : ℝ) : ℂ) * I from rfl, norm_exp_ofReal_mul_I,
+    rw [hγ, norm_mul, show (t : ℂ) * I = ((t : ℝ) : ℂ) * I from rfl, _root_.Complex.norm_exp_ofReal_mul_I,
       mul_one]
   have hargγ : ∀ᶠ t in nhds (0 : ℝ), arg (γ t * exp (-((α : ℂ) * I))) = t := by
     have hI : Set.Ioo (-Real.pi) Real.pi ∈ nhds (0 : ℝ) :=

@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-theorem ballVolume_small_of_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
+theorem ballVolume_small_of_centre (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
     (hRic : ∀ z ∈ riemannianBallOf g x ((N + 4) * h), ∀ v : TangentSpace I z,
@@ -30,7 +30,7 @@ theorem ballVolume_small_of_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) 
     {ℓ : ℝ} (hℓ : 0 < ℓ) (hℓh : ℓ ≤ h) :
     ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
         (ℓ / (2 * h)) ^ Module.finrank ℝ E *
-        (chainConst_O14 (Module.finrank ℝ E) q h ^ (2 * (N + 1)) * κ₀)) ≤
+        (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1)) * κ₀)) ≤
       riemannianVolumeMeasure I M g (riemannianBallOf g p ℓ) := by
   have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   have hin : ∀ z, riemannianEDistOf g p z ≤ ENNReal.ofReal h →
@@ -43,19 +43,19 @@ theorem ballVolume_small_of_centre_O38 (g : SmoothRiemannianMetric I M) (x : M) 
       _ = ENNReal.ofReal ((N + 2) * h) := by
           rw [← ENNReal.ofReal_add (by positivity) hh.le]; ring_nf
       _ ≤ ENNReal.ofReal ((N + 4) * h) := ENNReal.ofReal_le_ofReal (by nlinarith)
-  have hr := ballVolume_ratio_of_isCompact_O14 g p hq hℓ hℓh
-    (hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 g p h)
+  have hr := ballVolume_ratio_of_isCompact g p hq hℓ hℓh
+    (hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g p h)
       (fun z hz => (hin z hz).le))
     (fun z hz v => hRic z (hin z hz.le) v)
-  have ht := ballVolume_through_centre_O38 g x hq hh N hcpt hRic hw hp
+  have ht := ballVolume_through_centre g x hq hh N hcpt hRic hw hp
   have ha : 0 ≤ Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
       (ℓ / (2 * h)) ^ Module.finrank ℝ E := by positivity
-  have hc : 0 ≤ chainConst_O14 (Module.finrank ℝ E) q h ^ (2 * (N + 1)) :=
-    pow_nonneg (chainConst_pos_O14 _ q h).le _
+  have hc : 0 ≤ chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1)) :=
+    pow_nonneg (chainConst_pos _ q h).le _
   rw [ENNReal.ofReal_mul ha, ENNReal.ofReal_mul hc]
   calc _ ≤ ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
           (ℓ / (2 * h)) ^ Module.finrank ℝ E) *
-        (ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h ^ (2 * (N + 1))) *
+        (ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1))) *
           riemannianVolumeMeasure I M g (riemannianBallOf g w h)) :=
         mul_le_mul' le_rfl (mul_le_mul' le_rfl hκ₀)
     _ ≤ ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *

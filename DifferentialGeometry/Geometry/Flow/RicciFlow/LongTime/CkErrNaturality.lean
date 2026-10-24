@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem iteratedMetricCovariantDerivative_congr_open_O19 {M : Type*} [TopologicalSpace M]
+theorem iteratedMetricCovariantDerivative_congr_open {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     (g : SmoothRiemannianMetric (𝓡 3) M) {s : ℕ}
     (A B : (x : M) → Tensor0SSpace s (𝓡 3) x) {V : Set M} (hV : IsOpen V)
@@ -43,7 +43,7 @@ theorem iteratedMetricCovariantDerivative_congr_open_O19 {M : Type*} [Topologica
         rw [ih _ hy]
       exact hev.iteratedFDeriv ℝ j |>.eq_of_nhds
 
-theorem inner_mfderiv_symm_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
+theorem inner_mfderiv_symm (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p)
@@ -68,7 +68,7 @@ theorem inner_mfderiv_symm_O19 (H H' : FiniteVolumeHyperbolicModel.{u})
     rintro z rfl; rfl
   exact hgen _ hy
 
-theorem localPullInner_comp_isometry_target_O19 {Hs : FiniteVolumeHyperbolicModel.{u}}
+theorem localPullInner_comp_isometry_target {Hs : FiniteVolumeHyperbolicModel.{u}}
     (H H' : FiniteVolumeHyperbolicModel.{u}) (e : H.Carrier ≃ H'.Carrier)
     (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p)
@@ -87,19 +87,19 @@ theorem localPullInner_comp_isometry_target_O19 {Hs : FiniteVolumeHyperbolicMode
     mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) q
       ((he' (f q)).mdifferentiableAt hinf) hfq (v := c)
   rw [hcomp v, hcomp w]
-  exact inner_mfderiv_symm_O19 H H' e he he' hiso (f q) _ _
+  exact inner_mfderiv_symm H H' e he he' hiso (f q) _ _
 
-theorem ckErr_comp_isometry_target_O19 (Hs H H' : FiniteVolumeHyperbolicModel.{u})
+theorem ckErr_comp_isometry_target (Hs H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p)
     (U : TopologicalSpace.Opens Hs.Carrier) (f : Hs.Carrier → H'.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U) (c : ℝ) (j : ℕ) (p : Hs.Carrier) (hp : p ∈ U) :
-    ckErr_O19 Hs H.metric c (fun q => e.symm (f q)) j p = ckErr_O19 Hs H'.metric c f j p := by
-  unfold ckErr_O19
+    ckErr Hs H.metric c (fun q => e.symm (f q)) j p = ckErr Hs H'.metric c f j p := by
+  unfold ckErr
   congr 1
-  refine iteratedMetricCovariantDerivative_congr_open_O19 Hs.metric _ _ U.isOpen ?_ j p hp
+  refine iteratedMetricCovariantDerivative_congr_open Hs.metric _ _ U.isOpen ?_ j p hp
   intro q hq
-  rw [localPullInner_comp_isometry_target_O19 H H' e he he' hiso U f hf q hq]
+  rw [localPullInner_comp_isometry_target H H' e he he' hiso U f hf q hq]
 
 end DifferentialGeometry.RicciFlow.LongTime

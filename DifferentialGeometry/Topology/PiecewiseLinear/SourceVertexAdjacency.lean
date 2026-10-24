@@ -14,15 +14,15 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 theorem exists_section34Edge_of_vertex_inter_nonempty
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (ends : Section34EdgeIndex 𝒦 𝒦' → Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    {w w' : Section34VertexIndex 𝒦 𝒦'} (hne : w ≠ w')
+    {w w' : VertexIndex 𝒦 𝒦'} (hne : w ≠ w')
     (hmeet : (src (.vertexBall w) ∩ src (.vertexBall w')).Nonempty) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦',
+    ∃ e : EdgeIndex 𝒦 𝒦',
       src (.splitDisk e) = src (.vertexBall w) ∩ src (.vertexBall w') ∧
       ((w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) := by
   obtain ⟨e, he⟩ := exists_splitDisk_src_eq_inter_vertexBall hframe hne hmeet

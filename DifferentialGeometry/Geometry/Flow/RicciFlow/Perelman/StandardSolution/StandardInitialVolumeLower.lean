@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
 import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -60,7 +61,7 @@ theorem standard_initial_ball_volume_lower :
   rw [S.initial]
   have hrad' : r ≤ min (c / 2) (intrinsicNormalMetricRadius (Module.finrank ℝ E3) K) := by
     simpa only [finrank_euclideanSpace, Fintype.card_fin] using hrad
-  have h := intrinsicBall_volume_ge_of_rm04_inj K hK.le c hc g hnorm hRm hInj p hr hrad'
+  have h := intrinsicBall_volume_lower_bound_of_curvature_and_injRadius K hK.le c hc g hnorm hRm hInj p hr hrad'
   simpa only [finrank_euclideanSpace, Fintype.card_fin, smallNormalBall,
     riemannianEDistOf] using h
 

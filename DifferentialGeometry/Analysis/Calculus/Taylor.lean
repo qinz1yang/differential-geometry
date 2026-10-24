@@ -12,16 +12,78 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Asymptotics.Lemmas
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
 
 namespace DifferentialGeometry
-namespace Analysis
 
-open Filter Function MeasureTheory Set
-open scoped Interval Topology
+open Filter Function MeasureTheory Metric Set
+open scoped ContDiff Interval Topology
 
 noncomputable section
 
+theorem abs_sub_le_third_of_deriv_eq_zero_of_second_deriv_bound
+    {f : ℝ → ℝ} (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContDiffAt ℝ 2 f t)
+    (hzero : deriv f 0 = 0)
+    (hbound : ∀ t ∈ Set.Icc (0 : ℝ) 1, |deriv (deriv f) t| ≤ 2 / 3) :
+    |f 1 - f 0| ≤ 1 / 3 := by
+  have hon : ContDiffOn ℝ (1 + 1 : ℕ) f (Set.uIcc (0 : ℝ) 1) := by
+    rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)]
+    exact fun t ht => (hf t ht).contDiffWithinAt
+  obtain ⟨t, ht, heq⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 1)
+    (show (0 : ℝ) ≠ 1 by norm_num) hon
+  have hd0 := (hf 0 (by simp)).differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0) |>.hasDerivAt
+  rw [hzero] at hd0
+  have hwithin : derivWithin f (Set.Icc (0 : ℝ) 1) 0 = 0 := by
+    apply hd0.hasDerivWithinAt.derivWithin
+    exact (uniqueDiffOn_Icc (by norm_num : (0 : ℝ) < 1)) 0 (by simp)
+  have hTaylor : taylorWithinEval f 1 (Set.uIcc (0 : ℝ) 1) 0 1 = f 0 := by
+    rw [show (1 : ℕ) = 0 + 1 from rfl, taylorWithinEval_succ]
+    simp [iteratedDerivWithin_one, hwithin]
+  rw [hTaylor] at heq
+  have ht' : t ∈ Set.Icc (0 : ℝ) 1 := by
+    have hto : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa only [Set.uIoo_of_lt (by norm_num : (0 : ℝ) < 1)] using ht
+    exact ⟨hto.1.le, hto.2.le⟩
+  have hb := hbound t ht'
+  norm_num only [Nat.factorial_succ, Nat.factorial_zero, Nat.cast_mul, Nat.cast_one,
+    Nat.cast_ofNat, one_mul, mul_one, sub_zero, one_pow] at heq
+  rw [iteratedDeriv_succ, iteratedDeriv_one] at heq
+  rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  linarith only [hb]
+
+namespace Analysis
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem exists_quadratic_value_linear_derivative_bound_of_fderiv_eq_zero
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    {φ : ℂ → X} (hφ : ContDiffAt ℝ 2 φ 0) (hD : fderiv ℝ φ 0 = 0) :
+    ∃ K > 0, ∀ᶠ w in 𝓝 (0 : ℂ),
+      ‖φ w - φ 0‖ ≤ K * ‖w‖ ^ 2 ∧ ‖fderiv ℝ φ w‖ ≤ K * ‖w‖ := by
+  let f : ℝ × ℂ → X := fun q => φ q.2
+  have hf : ContDiffAt ℝ 2 f (0, 0) := hφ.comp (0, 0) contDiffAt_snd
+  have hdf (w : ℂ) (hw : ContDiffAt ℝ 2 φ w) :
+      fderiv ℝ f (0, w) = (fderiv ℝ φ w).comp (ContinuousLinearMap.snd ℝ ℝ ℂ) :=
+    ((hw.differentiableAt (by norm_num)).hasFDerivAt.comp (0, w) hasFDerivAt_snd).fderiv
+  have hz : (fderiv ℝ f (0, 0)).comp (ContinuousLinearMap.inr ℝ ℝ ℂ) = 0 := by
+    rw [hdf 0 hφ, hD]
+    simp
+  obtain ⟨r, K, hr, _hr1, hK, hb⟩ := exists_local_bounds_of_vanishing_slope_derivative hf hz
+  refine ⟨K, hK, ?_⟩
+  filter_upwards [ball_mem_nhds (0 : ℂ) hr, hφ.eventually (by norm_num)] with w hw hφw
+  have hmem : (0, w) ∈ ball ((0 : ℝ), (0 : ℂ)) r := by
+    simpa [mem_ball, dist_eq_norm] using hw
+  have h := hb (0, w) hmem
+  have hcomp : (fderiv ℝ f (0, w)).comp (ContinuousLinearMap.inr ℝ ℝ ℂ) =
+      fderiv ℝ φ w := by
+    rw [hdf w hφw]
+    ext v
+    rfl
+  exact ⟨by simpa [f] using h.1, by simpa [hcomp] using h.2.2⟩
 
 private theorem hasDerivAt_second (g : E → ℝ) (hg : ContDiff ℝ 2 g) (x : E) (t : ℝ) :
     HasDerivAt (fun t : ℝ => (fderiv ℝ g (t • x)) x)
@@ -354,6 +416,103 @@ theorem fderiv_fderiv_comp_affine
 
 namespace Calculus
 
+open Asymptotics
+
+private theorem coefficient_zero_of_monomial_littleO {c : ℝ} {n : ℕ}
+    (h : (fun t : ℝ => c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) : c = 0 := by
+  by_contra hc
+  have hcpos : 0 < |c| := abs_pos.mpr hc
+  have hb : ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖c * t ^ n‖ ≤ |c| / 2 * ‖t ^ n‖ :=
+    (h.bound (half_pos hcpos)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, ht, htpos⟩ := (hb.and (self_mem_nhdsWithin : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t)).exists
+  have hp : 0 < t ^ n := pow_pos htpos n
+  simp only [norm_mul, norm_pow, Real.norm_eq_abs, abs_of_pos htpos] at ht
+  nlinarith
+
+private theorem taylor_eq_last_of_lower_zero (f : ℝ → ℝ) (n : ℕ)
+    (h : ∀ j < n, iteratedDeriv j f 0 = 0) (t : ℝ) :
+    taylorWithinEval f n univ 0 t =
+      (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 * t ^ n := by
+  rw [taylor_within_apply, Finset.sum_range_succ]
+  have hsum : ∑ j ∈ Finset.range n,
+      ((j.factorial : ℝ)⁻¹ * (t - 0) ^ j) • iteratedDerivWithin j f univ 0 = 0 := by
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [iteratedDerivWithin_univ, h j (Finset.mem_range.mp hj), smul_zero]
+  rw [hsum]
+  simp only [zero_add, sub_zero, iteratedDerivWithin_univ, smul_eq_mul]
+  ring
+
+private theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
+    (hf : ContDiff ℝ ∞ f) {n : ℕ} {c : ℝ}
+    (h : (fun t : ℝ => f t - c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) :
+    (∀ j < n, iteratedDeriv j f 0 = 0) ∧
+      (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 = c := by
+  have hzero : ∀ j < n, iteratedDeriv j f 0 = 0 := by
+    intro j
+    induction j using Nat.strong_induction_on with
+    | h j ih =>
+      intro hj
+      have hbelow : ∀ i < j, iteratedDeriv i f 0 = 0 :=
+        fun i hi => ih i hi (lt_trans hi hj)
+      have hp : (fun t : ℝ => t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ j) :=
+        isLittleO_pow_pow hj
+      have hs : f =o[𝓝 (0 : ℝ)] (fun t => t ^ j) := by
+        have hh := (h.trans_isBigO hp.isBigO).add (hp.const_mul_left c)
+        simpa only [sub_add_cancel] using hh
+      have ht := taylor_isLittleO_univ (hf.of_le (m := (j : ℕ∞ω)) (by simp))
+        (x₀ := (0 : ℝ))
+      simp only [sub_zero, taylor_eq_last_of_lower_zero f j hbelow] at ht
+      have hc : (j.factorial : ℝ)⁻¹ * iteratedDeriv j f 0 = 0 := by
+        apply coefficient_zero_of_monomial_littleO (n := j)
+        have hh := hs.sub ht
+        simpa only [sub_sub_cancel] using hh
+      exact (mul_eq_zero.mp hc).resolve_left (inv_ne_zero (by exact_mod_cast Nat.factorial_ne_zero j))
+  refine ⟨hzero, ?_⟩
+  have ht := taylor_isLittleO_univ (hf.of_le (m := (n : ℕ∞ω)) (by simp))
+    (x₀ := (0 : ℝ))
+  simp only [sub_zero, taylor_eq_last_of_lower_zero f n hzero] at ht
+  have hc : (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 - c = 0 := by
+    apply coefficient_zero_of_monomial_littleO (n := n)
+    convert h.sub ht using 1
+    ext t
+    ring
+  exact sub_eq_zero.mp hc
+
+private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
+    (hf : ContDiff ℝ ∞ f) (hvalue : f 0 = 0) {k : ℕ} {c : ℝ → ℝ}
+    (hc : ContinuousAt c 0)
+    (hfactor : deriv f =ᶠ[𝓝 (0 : ℝ)] (fun t => t ^ k * c t)) :
+    (∀ j ≤ k, iteratedDeriv j f 0 = 0) ∧
+      ((k + 1).factorial : ℝ)⁻¹ * iteratedDeriv (k + 1) f 0 =
+        c 0 / ((k + 1 : ℕ) : ℝ) := by
+  have hs : (fun t => c t - c 0) =o[𝓝 (0 : ℝ)] (fun _ => (1 : ℝ)) := by
+    apply (isLittleO_one_iff ℝ).mpr
+    simpa only [sub_self] using hc.tendsto.sub_const (c 0)
+  have hm := hs.mul_isBigO (isBigO_refl (fun t : ℝ => t ^ k) (𝓝 0))
+  have ha : (fun t => deriv f t - c 0 * t ^ k) =o[𝓝 (0 : ℝ)]
+      (fun t => t ^ k) := by
+    apply hm.congr'
+    · filter_upwards [hfactor] with t ht
+      rw [ht]
+      ring
+    · exact Eventually.of_forall (fun t => one_mul (t ^ k))
+  have hg : ContDiff ℝ ∞ (deriv f) := hf.deriv'
+  obtain ⟨hlower, htop⟩ := scalar_jets_of_monomial_asymptotic hg ha
+  refine ⟨?_, ?_⟩
+  · intro j hj
+    cases j with
+    | zero => simpa using hvalue
+    | succ j =>
+      rw [iteratedDeriv_succ']
+      exact hlower j (by omega)
+  · calc
+      _ = (((k + 1 : ℕ) : ℝ))⁻¹ *
+          ((k.factorial : ℝ)⁻¹ * iteratedDeriv k (deriv f) 0) := by
+        rw [iteratedDeriv_succ', Nat.factorial_succ, Nat.cast_mul, mul_inv_rev]
+        ring
+      _ = c 0 / ((k + 1 : ℕ) : ℝ) := by rw [htop]; ring
+
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 def hadamardFactor (f : ℝ → F) (a : ℝ) (x : ℝ) : F :=
@@ -420,9 +579,62 @@ theorem exists_contDiff_hadamardFactor (f : ℝ → F) (hf : ContDiff ℝ (⊤ :
       ∀ x : ℝ, f x - f a = (x - a) • g x :=
   ⟨hadamardFactor f a, hadamardFactor_contDiff f hf a, hadamard_factorization f hf a⟩
 
+private theorem deriv_comp_continuousLinearMap
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : V →L[ℝ] ℝ) {f : ℝ → V} {t : ℝ} (hf : DifferentiableAt ℝ f t) :
+    deriv (fun s => L (f s)) t = L (deriv f t) := by
+  have h := fderiv_comp_deriv (𝕜 := ℝ) (l := L) (f := f) (x := t) L.differentiableAt hf
+  simpa only [Function.comp_def, ContinuousLinearMap.fderiv] using h
+
+private theorem continuousLinearMap_iteratedDeriv_comp
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : V →L[ℝ] ℝ) {f : ℝ → V} (hf : ContDiff ℝ ∞ f) (n : ℕ) (x : ℝ) :
+    iteratedDeriv n (fun t => L (f t)) x = L (iteratedDeriv n f x) := by
+  rw [iteratedDeriv_eq_iteratedFDeriv, iteratedDeriv_eq_iteratedFDeriv]
+  have hcomp : iteratedFDeriv ℝ n (fun t => L (f t)) x =
+      L.compContinuousMultilinearMap (iteratedFDeriv ℝ n f x) := by
+    simpa only [Function.comp_def] using
+      ContinuousLinearMap.iteratedFDeriv_comp_left (𝕜 := ℝ) (f := f) (x := x) L
+        ((hf.contDiffAt (x := x)).of_le (by simp : (n : ℕ∞ω) ≤ ∞)) (i := n) le_rfl
+  rw [hcomp]
+  simp [ContinuousLinearMap.compContinuousMultilinearMap_coe]
+
+theorem jets_of_derivative_factor {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f : ℝ → V} (hf : ContDiff ℝ ∞ f) (hvalue : f 0 = 0) {k : ℕ} {c : ℝ → V}
+    (hc : ContinuousAt c 0)
+    (hfactor : ∀ᶠ t in 𝓝 (0 : ℝ), deriv f t = t ^ k • c t) :
+    (∀ j ≤ k, iteratedDeriv j f 0 = 0) ∧
+      ((k + 1).factorial : ℝ)⁻¹ • iteratedDeriv (k + 1) f 0 =
+        ((k + 1 : ℕ) : ℝ)⁻¹ • c 0 := by
+  have hfL (L : V →L[ℝ] ℝ) : ContDiff ℝ ∞ (fun t => L (f t)) :=
+    L.contDiff.comp hf
+  have hvalueL (L : V →L[ℝ] ℝ) : (fun t => L (f t)) 0 = 0 := by
+    simp [hvalue]
+  have hcL (L : V →L[ℝ] ℝ) : ContinuousAt (fun t => L (c t)) 0 :=
+    L.continuous.continuousAt.comp hc
+  have hfactorL (L : V →L[ℝ] ℝ) :
+      deriv (fun t => L (f t)) =ᶠ[𝓝 (0 : ℝ)] fun t => t ^ k * L (c t) := by
+    filter_upwards [hfactor] with t ht
+    rw [deriv_comp_continuousLinearMap L (hf.differentiable (by simp) t), ht, map_smul]
+    simp [smul_eq_mul]
+  constructor
+  · intro j hj
+    rw [SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)]
+    intro L
+    have hL := scalar_jets_of_derivative_factor (hfL L) (hvalueL L) (hcL L) (hfactorL L)
+    rw [← continuousLinearMap_iteratedDeriv_comp L hf j 0]
+    simpa using hL.1 j hj
+  · rw [SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)]
+    intro L
+    have hL := scalar_jets_of_derivative_factor (hfL L) (hvalueL L) (hcL L) (hfactorL L)
+    rw [continuousLinearMap_iteratedDeriv_comp L hf (k + 1) 0] at hL
+    rw [map_smul, map_smul]
+    simpa [smul_eq_mul, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hL.2
+
 end Calculus
+
+end Analysis
 
 end
 
-end Analysis
 end DifferentialGeometry

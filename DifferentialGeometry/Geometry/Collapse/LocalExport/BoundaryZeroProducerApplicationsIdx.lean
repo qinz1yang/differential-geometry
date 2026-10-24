@@ -17,13 +17,13 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem eventually_zero_shell_rank_scale_boundary_BZ1_IDX4 :
+theorem eventually_zero_shell_rank_scale_boundary :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -61,7 +61,7 @@ theorem eventually_zero_shell_rank_scale_boundary_BZ1_IDX4 :
               ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
           ∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             ρ q ≤ 20 * (F.zero c hc).radius / T := by
-  obtain ⟨δStar, hδStar, h⟩ := eventually_zeroModelFamilyOn_certified_boundary_BZ1_IDX2
+  obtain ⟨δStar, hδStar, h⟩ := eventually_zeroModelFamilyOn_certified_boundary_succ
   refine ⟨δStar, hδStar, fun K hK A hA β hβ hβ1 ζ cap hβζ hζ1 hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, -, hεrcap, hδ', hΛ', -, -, h⟩ := h K hK A hA hβ hβ1 hβζ hζ1 hcap
   refine ⟨εr, δ', Λ', hεr, hεrcap, hδ', hΛ', ?_⟩

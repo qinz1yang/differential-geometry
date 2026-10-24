@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 set_option autoImplicit false
 
@@ -33,13 +34,6 @@ theorem b_lt_hd_of_canon {j : Fin 3} {z : ℂ} {b e : ℝ} (hb1 : b < 1)
   · change -e ≤ canonForm (tau σ j) (hd σ j z) at hc
     rw [heq] at hc
     linarith
-
-theorem lensCoord_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ lensCoord σ z := by
-  have hz1 := norm_lt_one_of_mem h hz
-  have hn := normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz1)
-  have hi := (sector_two h hz).1
-  unfold lensCoord
-  exact div_nonneg (by linarith) (by linarith)
 
 theorem wallSide_two_pos_of_lens {z : ℂ} (hz1 : ‖z‖ < 1) (hl : 0 < lensCoord σ z) :
     0 < σ.wallSide 2 z := by
@@ -147,7 +141,7 @@ theorem mem_hypGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   push Not at cA cB
   have hb0 : (hypLayout σ).b < hd σ 0 z := b_lt_hd_of_canon h hb1 hc1 cA
   have hb1' : (hypLayout σ).b < hd σ 1 z := b_lt_hd_of_canon h hb1 hc2 cB
-  have hl0 := lensCoord_nonneg h hz
+  have hl0 := lensCoord_nonneg_of_mem h hz
   by_cases hL : lensCoord σ z < (hypLayout σ).β
   · refine Or.inl (Or.inl (Or.inl (Or.inr ⟨hz1, hb0, hb1', by rwa [abs_of_nonneg hl0], ?_,
       d12, hpos_two_at_one h d12, hpos_two_at_two h d12, det_fderiv_bridgeTwo_pos h d12 v1.2.1⟩)))

@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Generic
 
-theorem dist_block_scale_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
+theorem dist_block_scale {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
     (hR : 0 < R) (a b : E) (s t : ℝ) :
     dist (WithLp.toLp 2 ((R * s) • a, R * s)) (WithLp.toLp 2 ((R * t) • b, R * t)) =
       R * dist (WithLp.toLp 2 (s • a, s)) (WithLp.toLp 2 (t • b, t)) := by
@@ -32,12 +32,12 @@ theorem dist_block_scale_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul]
   rw [h, h, dist_smul₀, Real.norm_eq_abs, abs_of_pos hR]
 
-theorem fv_of_block_dist_GAF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R ℓ ζ : ℝ}
+theorem fv_of_block_dist {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R ℓ ζ : ℝ}
     (hR : 0 < R) (hℓ : 1 ≤ ℓ) {u v : E} (hu : ‖u‖ ≤ 7 * ℓ)
     (hd : dist (WithLp.toLp 2 ((R * ζ) • v, R * ζ)) (WithLp.toLp 2 ((R * 1) • u, R * 1)) <
       R / 50) :
     49 / 50 < ζ ∧ ‖v‖ < 351 / 49 * ℓ := by
-  rw [dist_block_scale_GAF hR, one_smul] at hd
+  rw [dist_block_scale hR, one_smul] at hd
   have hd' : dist (WithLp.toLp 2 (ζ • v, ζ)) (WithLp.toLp 2 (u, (1 : ℝ))) < 1 / 50 :=
     lt_of_mul_lt_mul_left (by linarith) hR.le
   exact norm_coordinate_lt_of_block_near_full_marker hℓ hu hd'
@@ -57,7 +57,7 @@ section FD
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gaf04_fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     {I : Type*} (ι : I → CGPMarkerIndex L) (t : Finset (CGPTag L Z))
     (ht : ∀ i, cgpMarkerTag L Z (ι i) ∈ t) (core : I → Set X)
     (hcore : ∀ i, core i ⊆ ball (cgpMarkerCentre L (ι i))
@@ -70,19 +70,19 @@ theorem gaf04_fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (100
       ball (cgpProjMap L Z t px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
     dist (cgpProjMap L Z t pu) (cgpProjMap L Z t px) < ρ (cgpMarkerCentre L (ι i)) / 50 := by
   obtain ⟨hs, hfull, -, -⟩ :=
-    projected_cloud_scale_KA3 L Z hΔ hΛ hsmall ι t ht core hcore hplateau cloud hcover
+    projected_cloud_scale L Z hΔ hΛ hsmall ι t ht core hcore hplateau cloud hcover
   exact contributor_dist_lt_fiftieth_of_full_marker (P := cloud)
     (fun z => cgpProjMap L Z t z.1) (fun z => ρ z.1) (fun i => cgpMarker L Z (ι i))
     (fun i => ρ (cgpMarkerCentre L (ι i))) (fun _ => hρ _)
     (fun i => lipschitzWith_cgpMarker L Z (ι i)) (fun z => hfull _ ⟨z.1, z.2, rfl⟩)
     (fun i z hz => hs i z.1 hz) hε hσ hσε ⟨px, hpx⟩ ⟨pu, hpu⟩ i hfullx hmeet
 
-theorem cgpProjMap_univ_GAF : cgpProjMap L Z Finset.univ = cgpGlobalMap L Z := by
+theorem cgpProjMap_univ : cgpProjMap L Z Finset.univ = cgpGlobalMap L Z := by
   funext p
   refine PiLp.ext fun a => ?_
   simp only [cgpProjMap, blockRestrict_apply, Finset.mem_univ, ite_true]
 
-theorem dist_block_le_projMap_GAF {t : Finset (CGPTag L Z)} {a : CGPTag L Z} (ha : a ∈ t)
+theorem dist_block_le_projMap {t : Finset (CGPTag L Z)} {a : CGPTag L Z} (ha : a ∈ t)
     (p q : X) :
     dist (cgpGlobalMap L Z p a) (cgpGlobalMap L Z q a) ≤
       dist (cgpProjMap L Z t p) (cgpProjMap L Z t q) := by
@@ -93,7 +93,7 @@ end FD
 
 section Stages
 
-theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem fullMarker_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : L.edge.finite_centres.toFinset) {px pu : X}
@@ -116,7 +116,7 @@ theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
     rw [hcutx, mul_one]
   have hFD : dist (cgpProjMap L Z (cgpQ2Tags L Z) pu) (cgpProjMap L Z (cgpQ2Tags L Z) px) <
       ρ i.1 / 50 :=
-    gaf04_fd_projected L Z hΔ hΛ hsmall
+    fd_projected L Z hΔ hΛ hsmall
       (fun j : L.edge.finite_centres.toFinset => (.inr (.inr j) : CGPMarkerIndex L))
       (cgpQ2Tags L Z) (fun j => edge_mem_cgpQ2Tags L Z j)
       (fun j => {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 p| ≤ 8 * Δ ∧
@@ -125,13 +125,13 @@ theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
       (fun j p hp => L.edge.cutoff_eq_one_of_le hΔ0 ((Set.Finite.mem_toFinset _).mp j.2) hp.1
         hp.2.1 hp.2.2)
       (fc27EdgeSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
-  have hblk := dist_block_le_projMap_GAF L Z (edge_mem_cgpQ2Tags L Z i) pu px
+  have hblk := dist_block_le_projMap L Z (edge_mem_cgpQ2Tags L Z i) pu px
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.edge.cutoff i.1 pu) •
       planeAxis (L.edge.coord i.1 pu), ρ i.1 * L.edge.cutoff i.1 pu))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis (L.edge.coord i.1 px), ρ i.1 * 1)) < ρ i.1 / 50 := by
     rw [← hcutx]
     exact lt_of_le_of_lt hblk hFD
-  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri hΔ (by rw [norm_planeAxis]; exact hηx) hblk'
+  obtain ⟨hζ, hv⟩ := fv_of_block_dist hri hΔ (by rw [norm_planeAxis]; exact hηx) hblk'
   rw [norm_planeAxis] at hv
   have hcutu_ne : L.edge.cutoff i.1 pu ≠ 0 := by
     intro h
@@ -147,7 +147,7 @@ theorem gaf04_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   change ρ i.1 * L.edge.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 
-theorem circle_cutoff_eq_one_of_coord_le_GAF
+theorem circle_cutoff_eq_one_of_coord_le
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (j : L.circle.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
@@ -156,11 +156,11 @@ theorem circle_cutoff_eq_one_of_coord_le_GAF
   have h := L.circle_cutoff_apply hj p
   simp only [mem_ball.mp hp, ↓reduceIte] at h
   rw [h]
-  refine circleCutoffBump_LC87.one_of_mem_closedBall ?_
+  refine circleCutoffBump.one_of_mem_closedBall ?_
   rw [mem_closedBall, dist_zero_right]
   exact hη
 
-theorem gaf04_circle
+theorem fullMarker_circle
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
@@ -177,9 +177,9 @@ theorem gaf04_circle
         ρ i.1 := by
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i.1
-  have hF := cgpProjMap_univ_GAF L.toLocalChartFamily Z
+  have hF := cgpProjMap_univ L.toLocalChartFamily Z
   have hcutx : L.circle.cutoff i.1 px = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF L Z i hpxi (by linarith)
+    circle_cutoff_eq_one_of_coord_le L Z i hpxi (by linarith)
   have hpx : px ∈ fc04Set L.toLocalChartFamily Z 8 := ⟨i, hpxi, by linarith⟩
   have hfullx : cgpMarker L.toLocalChartFamily Z (.inl i)
       (cgpGlobalMap L.toLocalChartFamily Z px) = ρ i.1 := by
@@ -187,13 +187,13 @@ theorem gaf04_circle
     rw [hcutx, mul_one]
   have hFD : dist (cgpGlobalMap L.toLocalChartFamily Z pu)
       (cgpGlobalMap L.toLocalChartFamily Z px) < ρ i.1 / 50 := by
-    have h := gaf04_fd_projected L.toLocalChartFamily Z hΔ hΛ hsmall
+    have h := fd_projected L.toLocalChartFamily Z hΔ hΛ hsmall
       (fun j : L.circle.finite_centres.toFinset => (.inl j : CGPMarkerIndex L.toLocalChartFamily))
       Finset.univ (fun _ => Finset.mem_univ _)
       (fun j => {p | p ∈ ball j.1 (200 * ρ j.1) ∧
         ‖cgpCoord L.toLocalChartFamily Z (.inl j) p‖ ≤ 8})
       (fun j p hp => hp.1)
-      (fun j p hp => circle_cutoff_eq_one_of_coord_le_GAF L Z j hp.1 hp.2)
+      (fun j p hp => circle_cutoff_eq_one_of_coord_le L Z j hp.1 hp.2)
       (fc04Set L.toLocalChartFamily Z 8) (fun p hp => hp) hε hσ hσε hpx hpu i
       (by rw [hF]; exact hfullx) (by rw [hF]; exact hmeet)
     rwa [hF] at h
@@ -206,19 +206,19 @@ theorem gaf04_circle
         ρ i.1 / 50 := by
     rw [← hcutx]
     exact hblk
-  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri le_rfl (by linarith) hblk'
+  obtain ⟨hζ, hv⟩ := fv_of_block_dist hri le_rfl (by linarith) hblk'
   have hcutu_ne : L.circle.cutoff i.1 pu ≠ 0 := by
     intro h
     rw [h] at hζ
     norm_num at hζ
   have hdom := cgpMarkerCutoff_ne_zero L.toLocalChartFamily hΔ0 (.inl i) pu hcutu_ne
   have hcutu : L.circle.cutoff i.1 pu = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF L Z i hdom (by linarith)
+    circle_cutoff_eq_one_of_coord_le L Z i hdom (by linarith)
   refine ⟨hFD, by linarith, ?_⟩
   change ρ i.1 * L.circle.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 
-theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem fullMarker_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : L.slim.finite_centres.toFinset) {px pu : X}
@@ -235,7 +235,7 @@ theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   have hΔ0 : 0 < Δ := by linarith
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  have hcut : L.slim.cutoff i.1 = (L.slim.centre i.1 hi).cutoff := slimFamily_cutoff_eq_KA2 L hi
+  have hcut : L.slim.cutoff i.1 = (L.slim.centre i.1 hi).cutoff := slimFamily_cutoff_eq L hi
   have hcutx : L.slim.cutoff i.1 px = 1 := by
     rw [hcut]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpxi (by linarith)
@@ -246,7 +246,7 @@ theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
     rw [hcutx, mul_one]
   have hFD : dist (cgpProjMap L Z (cgpQ3Tags L Z) pu) (cgpProjMap L Z (cgpQ3Tags L Z) px) <
       ρ i.1 / 50 :=
-    gaf04_fd_projected L Z hΔ hΛ hsmall
+    fd_projected L Z hΔ hΛ hsmall
       (fun j : L.slim.finite_centres.toFinset => (.inr (.inl j) : CGPMarkerIndex L))
       (cgpQ3Tags L Z) (fun j => slim_mem_cgpQ3Tags L Z j)
       (fun j => {p | p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
@@ -259,10 +259,10 @@ theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
         exact h)
       (fun j p hp => by
         change L.slim.cutoff j.1 p = 1
-        rw [slimFamily_cutoff_eq_KA2 L ((Set.Finite.mem_toFinset _).mp j.2)]
+        rw [slimFamily_cutoff_eq L ((Set.Finite.mem_toFinset _).mp j.2)]
         exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp.1 hp.2)
       (fc27SlimSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
-  have hblk := dist_block_le_projMap_GAF L Z (slim_mem_cgpQ3Tags L Z i) pu px
+  have hblk := dist_block_le_projMap L Z (slim_mem_cgpQ3Tags L Z i) pu px
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff i.1 pu) •
       planeAxis ((L.slim.centre i.1 hi).coord pu), ρ i.1 * L.slim.cutoff i.1 pu))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis ((L.slim.centre i.1 hi).coord px), ρ i.1 * 1)) <
@@ -270,7 +270,7 @@ theorem gaf04_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
     rw [← hcutx]
     exact lt_of_le_of_lt hblk hFD
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri hℓ (by rw [norm_planeAxis]; linarith) hblk'
+  obtain ⟨hζ, hv⟩ := fv_of_block_dist hri hℓ (by rw [norm_planeAxis]; linarith) hblk'
   rw [norm_planeAxis] at hv
   have hcutu_ne : L.slim.cutoff i.1 pu ≠ 0 := by
     intro h

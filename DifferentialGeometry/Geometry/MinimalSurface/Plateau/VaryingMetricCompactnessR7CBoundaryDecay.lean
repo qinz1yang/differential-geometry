@@ -13,7 +13,7 @@ open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem one_sub_two_arccos_div_pi_le_R7C {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ2 : ρ ≤ 2) :
+theorem one_sub_two_arccos_div_pi_le {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ2 : ρ ≤ 2) :
     1 - 2 * (Real.arccos (ρ / 2) / Real.pi) ≤ ρ / 2 := by
   have hx0 : 0 ≤ ρ / 2 := by positivity
   have hx1 : ρ / 2 ≤ 1 := by linarith
@@ -35,7 +35,7 @@ variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace N] [ChartedSpace E N]
   [IsManifold 𝓘(ℝ, E) ∞ N] [T3Space N]
 
-theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
+theorem boundary_dyadic_decay (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (γ : freeLoop N)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {Λ E₀ η : ℝ} (hΛ : 0 ≤ Λ) (hE₀ : 0 ≤ E₀)
     (hη : 0 < η) :
     ∃ (K : ℕ) (θ ε₀ s₀ : ℝ), 0 ≤ θ ∧ θ < 1 ∧ 0 < ε₀ ∧ 0 < s₀ ∧ s₀ ≤ 1 / 8 ∧
@@ -55,10 +55,10 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
       ∀ c ∈ sphere (0 : ℂ) 1, ∀ k : ℕ,
         (∫ z in closedBall c (s₀ / 2 ^ (K + k)) ∩ closedBall (0 : ℂ) 1,
           diskMapEnergyDensity g (diskExtension u) z) ≤ θ ^ k * ε₀ := by
-  obtain ⟨ε₁, C, hε₁, hC, hhf⟩ := boundary_lens_hole_filling_qm_R7C g γ hγ
+  obtain ⟨ε₁, C, hε₁, hC, hhf⟩ := boundary_lens_hole_filling_qm g γ hγ
   set Kc : ℝ := Λ * C + 1 with hKc
   have hKc0 : 0 < Kc := by have := mul_nonneg hΛ hC; linarith
-  obtain ⟨K, hK⟩ := dyadic_decay_of_hole_filling_R7C hε₁ hKc0 hE₀
+  obtain ⟨K, hK⟩ := dyadic_decay_of_hole_filling hε₁ hKc0 hE₀
   set s₀ : ℝ := min η (1 / 8) with hs₀
   have hs₀0 : 0 < s₀ := lt_min hη (by norm_num)
   have hs₀8 : s₀ ≤ 1 / 8 := min_le_right _ _
@@ -84,7 +84,7 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
   have hvL := riemannian_lipschitz_rotatedDiskMap g hu (Circle.exp (2 * Real.pi * d))
   have hvtr : ∀ t : ℝ, v (diskBoundary (t : loopCircle)) = γ ((Ψ t : ℝ) : loopCircle) :=
     rotatedDiskMap_trace_lift u γ ψ htrace d
-  have hvqm := rotated_local_quasi_min_R7C g γ u hqm d
+  have hvqm := rotated_local_quasi_min g γ u hqm d
   have hlens : ∀ r : ℝ, (∫ z in boundaryLens r, diskMapEnergyDensity g (diskExtension v) z) =
       ∫ z in closedBall c r ∩ closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z := by
     intro r
@@ -106,7 +106,7 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
   have he0 : ∀ j, 0 ≤ e j := fun j => integral_nonneg hd0
   have heanti : Antitone e := fun i j hij =>
     setIntegral_mono_set (hdi.mono_set inter_subset_right) (Eventually.of_forall hd0)
-      (Eventually.of_forall fun z hz => ⟨closedBall_subset_closedBall (hradanti hij) hz.1, hz.2⟩)
+      (Eventually.of_forall fun z hz => ⟨_root_.Metric.closedBall_subset_closedBall (hradanti hij) hz.1, hz.2⟩)
   have heE : e 0 ≤ E₀ := by
     have hv0 : (∫ z in closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension v) z) ≤ E₀ := by
       rw [hv, integral_diskMapEnergyDensity_rotatedDiskMap]
@@ -122,14 +122,14 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
     have hs : 0 < s := hrad (j + 1)
     have hs4 : s < 1 / 4 := by linarith [hradle (j + 1)]
     have hsub : boundaryLens s ⊆ boundaryLens (2 * s) := fun z hz =>
-      ⟨closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
+      ⟨_root_.Metric.closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
     have hAnn : (∫ z in {z : ℂ | dist z (-1) ∈ Icc s (2 * s)} ∩ closedBall (0 : ℂ) 1,
         diskMapEnergyDensity g (diskExtension v) z) = e j - e (j + 1) := by
       have hm : MeasurableSet (boundaryLens s) :=
         (isClosed_closedBall.inter isClosed_closedBall).measurableSet
       have hsd := setIntegral_sdiff (μ := volume) (s := boundaryLens (2 * s)) (t := boundaryLens s)
         (f := diskMapEnergyDensity g (diskExtension v)) hm (hdi.mono_set inter_subset_right) hsub
-      rw [integral_annulus_closedDisk_eq_boundaryLens_sdiff_R7C, hsd]
+      rw [integral_annulus_closedDisk_eq_boundaryLens_sdiff, hsd]
       simp only [hedef, hstep]
       rfl
     have hshort : ∀ ρ ∈ Ioo s (2 * s), Ψ (1 - Real.arccos (ρ / 2) / Real.pi) -
@@ -137,7 +137,7 @@ theorem boundary_dyadic_decay_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (�
       intro ρ hρ
       have hρ0 : 0 ≤ ρ := (hs.trans hρ.1).le
       have hρ2 : ρ ≤ 2 := by linarith [hρ.2]
-      have hlen := one_sub_two_arccos_div_pi_le_R7C hρ0 hρ2
+      have hlen := one_sub_two_arccos_div_pi_le hρ0 hρ2
       have hapi : Real.arccos (ρ / 2) / Real.pi ≤ 1 / 2 := by
         rw [div_le_iff₀ Real.pi_pos]
         have := Real.arccos_le_pi_div_two.mpr (by positivity : 0 ≤ ρ / 2)

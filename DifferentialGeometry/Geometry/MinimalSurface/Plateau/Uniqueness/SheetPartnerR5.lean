@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaConsumerAREA
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocalR5
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 
 set_option autoImplicit false
 noncomputable section
@@ -15,28 +16,28 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-def sheetPartner_R5 (u q : C(closedDisk, M)) (z : ℂ) : ℂ := by
+def sheetPartner (u q : C(closedDisk, M)) (z : ℂ) : ℂ := by
   classical
   exact if h : ∃ W : ℂ, W ∈ ball (0 : ℂ) 1 ∧ diskExtension u z = diskExtension q W ∧
       Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W) then h.choose
     else 0
 
-theorem sheetPartner_eq_R5 {u q : C(closedDisk, M)}
+theorem sheetPartner_eq {u q : C(closedDisk, M)}
     (hcoin : coincidentGermPairs (q : closedDisk → M) = ∅) {z W : ℂ}
     (hW : W ∈ ball (0 : ℂ) 1) (hval : diskExtension u z = diskExtension q W)
     (hgerm : Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W)) :
-    sheetPartner_R5 u q z = W := by
+    sheetPartner u q z = W := by
   classical
   have h : ∃ W : ℂ, W ∈ ball (0 : ℂ) 1 ∧ diskExtension u z = diskExtension q W ∧
       Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W) :=
     ⟨W, hW, hval, hgerm⟩
-  unfold sheetPartner_R5
+  unfold sheetPartner
   rw [dite_eq_left h]
   obtain ⟨h1, h2, h3⟩ := h.choose_spec
-  exact eq_of_map_nhds_eq_of_coincidentGermPairs_R5 hcoin h1 hW (h2.symm.trans hval)
+  exact eq_of_map_nhds_eq_of_coincidentGermPairs hcoin h1 hW (h2.symm.trans hval)
     (h3.symm.trans hgerm)
 
-theorem sheetPartner_local_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem sheetPartner_local {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -50,16 +51,16 @@ theorem sheetPartner_local_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       ContDiffOn ℝ ∞ Φ N ∧ Φ z = W ∧ MapsTo Φ N (O ∩ ball (0 : ℂ) 1) ∧
       (∀ z' ∈ N, diskExtension u z' = diskExtension q (Φ z')) ∧
       ∀ z' ∈ N, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z') →
-        sheetPartner_R5 u q z' = Φ z' ∧
+        sheetPartner u q z' = Φ z' ∧
         Filter.map (diskExtension u) (𝓝 z') = Filter.map (diskExtension q) (𝓝 (Φ z')) ∧
         Injective (fderiv ℝ Φ z') ∧ ConformalAt Φ z' := by
   obtain ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, hΦmaps, hfac, hreg⟩ :=
-    exists_morrey_local_factor_R5 hu hq hVrank hz hW hval hgerm hO
+    exists_morrey_local_factor hu hq hVrank hz hW hval hgerm hO
   refine ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, hΦmaps, hfac, fun z' hz' hzi => ?_⟩
   obtain ⟨hg', hd', hc'⟩ := hreg z' hz' hzi
-  exact ⟨sheetPartner_eq_R5 hcoin (hΦmaps hz').2 (hfac z' hz') hg', hg', hd', hc'⟩
+  exact ⟨sheetPartner_eq hcoin (hΦmaps hz').2 (hfac z' hz') hg', hg', hd', hc'⟩
 
-theorem sheetInside_props_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem sheetInside_props {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -76,13 +77,13 @@ theorem sheetInside_props_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       ∃ W : ℂ, ‖W‖ < r ∧ diskExtension u z = diskExtension q W ∧
         Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W)}) ∧
       ∃ Φ : ℂ → ℂ, ContDiffAt ℝ ∞ Φ z ∧ ConformalAt Φ z ∧ Injective (fderiv ℝ Φ z) ∧
-        (∀ z' ∈ N, sheetPartner_R5 u q z' = Φ z') ∧
-        ‖sheetPartner_R5 u q z‖ < r ∧
-        diskExtension u z = diskExtension q (sheetPartner_R5 u q z) := by
+        (∀ z' ∈ N, sheetPartner u q z' = Φ z') ∧
+        ‖sheetPartner u q z‖ < r ∧
+        diskExtension u z = diskExtension q (sheetPartner u q z) := by
   obtain ⟨hzB, hzi, W, hWr, hval, hgerm⟩ := hz
   have hW : W ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (lt_of_lt_of_le hWr hr1)
   obtain ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, hΦmaps, hfac, hreg⟩ :=
-    sheetPartner_local_R5 hu hq hVrank hcoin hzB hW hval hgerm.le
+    sheetPartner_local hu hq hVrank hcoin hzB hW hval hgerm.le
       (isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hWr) : ball (0 : ℂ) r ∈ 𝓝 W)
   set R : Set ℂ := {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} with hR
@@ -98,18 +99,14 @@ theorem sheetInside_props_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   · rw [hp]
     exact hfac z hzN
 
-theorem exists_localBiLip_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
+theorem exists_localBiLip_of_contDiffAt {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
     (hinj : Injective (fderiv ℝ Φ z)) :
     ∃ W ∈ 𝓝 z, ∃ K L : ℝ≥0, LipschitzOnWith K Φ W ∧
-      ∀ y ∈ W, ∀ y' ∈ W, edist y y' ≤ (L : ℝ≥0∞) * edist (Φ y) (Φ y') := by
-  have hs : HasStrictFDerivAt Φ (fderiv ℝ Φ z) z := hΦ.hasStrictFDerivAt (by simp)
-  obtain ⟨W₁, hW₁, hlip⟩ := hs.exists_lipschitzOnWith_of_nnnorm_lt (‖fderiv ℝ Φ z‖₊ + 1)
-    (by simp)
-  obtain ⟨W₂, hW₂, L, hL⟩ := exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA hs hinj
-  exact ⟨W₁ ∩ W₂, Filter.inter_mem hW₁ hW₂, _, L, hlip.mono inter_subset_left,
-    fun y hy y' hy' => hL y hy.2 y' hy'.2⟩
+      ∀ y ∈ W, ∀ y' ∈ W, edist y y' ≤ (L : ℝ≥0∞) * edist (Φ y) (Φ y') :=
+  DifferentialGeometry.Analysis.HasStrictFDerivAt.exists_local_biLipschitz
+    (hΦ.hasStrictFDerivAt (by simp)) hinj
 
-theorem exists_partner_of_mem_closure_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem exists_partner_of_mem_closure [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,

@@ -5,6 +5,27 @@ import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
 import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -164,11 +185,11 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
   have hsm : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (@ball M m.toPseudoMetricSpace q 200) :=
     ((show ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x : M => (201 : ℝ)) (ball q 3)
       from contMDiffOn_const).smul hc).mono (fun x hx =>
-      ball_subset_ball (by norm_num) (h200 x hx))
+      _root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))
   have hder (x : M) (hx : x ∈ @ball M m.toPseudoMetricSpace q 200) :
       mvfderiv (I := I) η x = (201 : ℝ) • mvfderiv (I := I) ηc x := by
-    have hmd := (hc x (ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
-      (isOpen_ball.mem_nhds (ball_subset_ball (by norm_num) (h200 x hx)))
+    have hmd := (hc x (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
+      (isOpen_ball.mem_nhds (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx)))
       |>.mdifferentiableAt (by simp)
     simpa [η, mvfderiv_const] using
       (mvfderiv_fun_smul (I := I) (a := fun x : M => (201 : ℝ)) mdifferentiableAt_const hmd)
@@ -283,7 +304,7 @@ theorem exists_early_simultaneous_circle_packet_parameters :
   have hclose' : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10 :=
     fun x hx => (hclose x hx).trans hγone
   obtain ⟨h102, h2, hbundle, ζ, hζ, hc, hζ01, hζ1, hsupp⟩ :=
-    circlePacket_of_rank_two_coordinates g hEnorm F hβsmall hres' hη hrank hlip hq hclose'
+    circle_packet_of_rank_two_coordinates g hEnorm F hβsmall hres' hη hrank hlip hq hclose'
   refine ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle, ?_,
     ζ, hζ, hc, hζ01, hζ1, hsupp⟩
   intro hdim3 z

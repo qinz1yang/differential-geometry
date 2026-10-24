@@ -43,7 +43,7 @@ private theorem simplexRim_subset_graphSkeletonSpace
     {Ea : Type} {M : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {U : Set M} (𝒦 : LocallyFinitePLPieceIn Ea 3 M U)
-    (s : Section34SimplexIndex 𝒦 3) :
+    (s : SimplexIndex 𝒦 3) :
     simplexRim 𝒦 s.1 ⊆ graphSkeletonSpace 𝒦 := by
   rintro x hx
   obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.mp hx
@@ -66,21 +66,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem face_rim_subset_interior_of_deleted_family
-    (hQsep : ∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Section34Incident w.1 s.1)
+    (hQsep : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
-    {Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+    {Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦)) :
-    ∀ s : Section34SimplexIndex 𝒦 3,
+    ∀ s : SimplexIndex 𝒦 3,
       h '' simplexRim 𝒦 s.1 ⊆ interior (section34FaceTorus Dv s) := by
   intro s x hx
   obtain ⟨z, hz, rfl⟩ := hx
@@ -97,14 +97,14 @@ theorem face_rim_subset_interior_of_deleted_family
     obtain ⟨-, hrimQ, -, -, -⟩ := htor
     obtain ⟨w, hw, hzw⟩ := mem_iUnion₂.mp (hrimQ s ⟨z, hz, rfl⟩)
     exact mem_iUnion.mpr ⟨w, hzw⟩
-  have hnot (w : Section34VertexIndex 𝒦 𝒦')
-      (hw : ¬ Section34Incident w.1 s.1) : h z ∉ Dv w := by
+  have hnot (w : VertexIndex 𝒦 𝒦')
+      (hw : ¬ Incident w.1 s.1) : h z ∉ Dv w := by
     intro hzw
     exact hw (hQsep w s ⟨h z, hDvQ w hzw, hzbody⟩)
   have hincident := interior_iUnion_subfamily_of_locallyFinite_at
-    (D := Dv) (Q := Q) (P := fun w => Section34Incident w.1 s.1)
+    (D := Dv) (Q := Q) (P := fun w => Incident w.1 s.1)
     (fun w => (hDv w).isCompact.isClosed) hDvQ (hQlf (h z) hQz) hnot hnear
-  have hfamily : (⋃ w, ⋃ (_ : Section34Incident w.1 s.1), Dv w) =
+  have hfamily : (⋃ w, ⋃ (_ : Incident w.1 s.1), Dv w) =
       section34FaceTorus Dv s := by
     ext y
     constructor
@@ -113,7 +113,7 @@ theorem face_rim_subset_interior_of_deleted_family
       exact mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hyw⟩
     · intro hy
       obtain ⟨a, ha, hya⟩ := mem_iUnion₂.mp hy
-      have hws : Section34Incident a.1.2.1 s.1 := by
+      have hws : Incident a.1.2.1 s.1 := by
         change a.1.1 = s at ha
         simpa [ha] using a.2
       exact mem_iUnion₂.mpr ⟨a.1.2, hws, hya⟩

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 open Set MeasureTheory
@@ -79,7 +80,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open MeasureTheory

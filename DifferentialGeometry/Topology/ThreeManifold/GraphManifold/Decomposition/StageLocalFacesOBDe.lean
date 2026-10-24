@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -54,9 +54,9 @@ theorem localFaces_assemble_OBDe (F : JunctionFaceFacts74 A D R)
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
         R.circle.cbase ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} := by
   intro c hc
-  rcases R.frontier_classification_JN74 F rimBase hrim hreg hsub hc with
+  rcases R.frontier_classification F rimBase hrim hreg hsub hc with
     ⟨c', hc', hnf, rfl⟩ | ⟨e, rfl⟩ | ⟨x₀, Fl, hx₀, hx₀F, hnoE⟩
-  · exact R.localFaces_vertical_JN74 F rimBase hrim hreg hsub hconstT hc' hnf
+  · exact R.localFaces_vertical F rimBase hrim hreg hsub hconstT hc' hnf
   · obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := hprim e
     exact R.localFaces_corner_OBDe F cov hKR rimBase hrim hreg hsub hconstT e
       (hconstH (F.horizontal e)) b U heU hb hbreg hCU hNeq
@@ -64,4 +64,4 @@ theorem localFaces_assemble_OBDe (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

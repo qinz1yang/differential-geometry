@@ -16,7 +16,7 @@ open DifferentialGeometry.Topology.PiecewiseLinear
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology
 
-theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space M]
+theorem cut_data_of_triangulation {M : Type*} [TopologicalSpace M] [T2Space M]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
     (σ : OpenPartialHomeomorph ((ι × Torus) × ℝ) M)
     (hσ : σ.source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -41,9 +41,9 @@ theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space
   classical
   have hVe : Topology.IsClosedEmbedding (Subtype.val : K₀.space → EuclideanSpace ℝ (Fin N₀)) :=
     (isPolyhedron_space K₀).isClosed.isClosedEmbedding_subtypeVal
-  obtain ⟨hdense, hone⟩ := sideHyps_of_bicollar_LTP3 σ hσ W hside
+  obtain ⟨hdense, hone⟩ := sideHyps_of_bicollar σ hσ W hside
   obtain ⟨R, hRfin, hRsp, hRb, hRbd, hRo, hRcomp⟩ :=
-    exists_cut_manifold_of_side_LTP3 h₀ hK₀ hL hLY hWc hfront hdense hone
+    exists_cut_manifold_of_side h₀ hK₀ hL hLY hWc hfront hdense hone
   letI : Finite R.faces := hRfin.to_subtype
   have hsrc : ∀ (j : ι) (z : Torus), ((j, z), (0 : ℝ)) ∈ σ.source := fun j z => by
     rw [hσ]; exact ⟨by norm_num, by norm_num⟩
@@ -88,7 +88,7 @@ theorem cut_data_of_triangulation_LTP4 {M : Type*} [TopologicalSpace M] [T2Space
     exact (hside _ (hsrc j (1, 1))).mpr le_rfl
   obtain ⟨c, hc⟩ := hRcomp _ hx
   refine ⟨c, fun k => ?_⟩
-  rw [hc, hLg, connectedComponentIn_range_family_LTP4 g hgc hginj j (1, 1)]
+  rw [hc, hLg, connectedComponentIn_range_family g hgc hginj j (1, 1)]
   obtain ⟨k', hk', hhk⟩ := hkey k
   rw [hk', hhk]
   constructor

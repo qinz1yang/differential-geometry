@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-def halfSpaceProdFinZero_OCX (d : ℕ) :
+def halfSpaceProdFinZero (d : ℕ) :
     Diffeomorph ((𝓡∂ (d + 1)).prod 𝓘(ℝ, Fin 0 → ℝ)) (𝓡∂ (d + 1))
       (EuclideanHalfSpace (d + 1) × (Fin 0 → ℝ)) (EuclideanHalfSpace (d + 1)) ∞ where
   toFun q := q.1
@@ -24,7 +24,7 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem slice_chart_written_OCX (P : M → Prop)
+theorem slice_chart_written (P : M → Prop)
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
     (x₀ : {x // P x}) {u : EuclideanSpace ℝ (Fin (d + 1))}
@@ -60,7 +60,7 @@ variable {d : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
       (∀ y ∈ p.1.source, P y ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
-theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
+theorem slice_isImmersionAtOfComplement_val_bdry (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) (x : {x // P x}) :
     letI := sliceChartedSpace P Bd hP
     IsImmersionAtOfComplement (Fin 0 → ℝ) (𝓡∂ (d + 1)) (𝓡∂ (d + 1)) ∞
@@ -74,12 +74,12 @@ theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ 
   have hxsrc : x ∈ (sliceChart P (hP x.1 x.2).choose.1 hc hΦ x).source := hx
   let L := ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin (d + 1))) (Fin 0 → ℝ)
   by_cases hc0 : (hP x.1 x.2).choose.2 = 0
-  · let ψ := (hP x.1 x.2).choose.1.trans (halfSpaceProdFinZero_OCX d).toPartialDiffeomorph
+  · let ψ := (hP x.1 x.2).choose.1.trans (halfSpaceProdFinZero d).toPartialDiffeomorph
     apply IsImmersionAtOfComplement.mk_of_charts L (sliceChart P (hP x.1 x.2).choose.1 hc hΦ x)
-      ψ.toOpenPartialHomeomorph hxsrc ⟨hx, mem_univ _⟩ hφmem ψ.mem_maximalAtlas_OCX
+      ψ.toOpenPartialHomeomorph hxsrc ⟨hx, mem_univ _⟩ hφmem ψ.mem_maximalAtlas
       (fun y hy => ⟨hy, mem_univ _⟩)
     intro u hu
-    obtain ⟨-, h1, -⟩ := slice_chart_written_OCX P (hP x.1 x.2).choose.1 hc hΦ x hu
+    obtain ⟨-, h1, -⟩ := slice_chart_written P (hP x.1 x.2).choose.1 hc hΦ x hu
     change ((hP x.1 x.2).choose.1
       (((sliceChart P (hP x.1 x.2).choose.1 hc hΦ x).extend (𝓡∂ (d + 1))).symm u).1).1.1 =
       L (u, 0)
@@ -87,19 +87,19 @@ theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ 
     rfl
   · have hcpos : 0 < (hP x.1 x.2).choose.2 := lt_of_le_of_ne hc (Ne.symm hc0)
     let β := (hP x.1 x.2).choose.1.trans ((sliceHalfSpaceProd (d := d) (Fin 0 → ℝ)).symm.trans
-      (affineDiffeomorph_OCX L 0).toPartialDiffeomorph)
+      (affineDiffeomorph L 0).toPartialDiffeomorph)
     have hs₀I : ∀ v, v + s₀ ∈ range (𝓡∂ (d + 1)) ↔ v ∈ range (𝓡∂ (d + 1)) := by
       intro v
       rw [range_modelWithCornersEuclideanHalfSpace]
       simp [hs₀0]
-    refine isImmersionAtOfComplement_halfSpace_of_affine_OCX s₀ hs₀ hs₀I
+    refine isImmersionAtOfComplement_halfSpace_of_affine s₀ hs₀ hs₀I
       (sliceChart P (hP x.1 x.2).choose.1 hc hΦ x) hφmem hxsrc β ?_ L
       ((hP x.1 x.2).choose.2 • EuclideanSpace.single 0 1) ?_
     · intro y hy
       have hP' := (hΦ y.1 hy).mp y.2
       exact ⟨hy, lt_of_lt_of_le hcpos hP'.2, mem_univ _⟩
     · intro u hu
-      obtain ⟨-, h1, h2⟩ := slice_chart_written_OCX P (hP x.1 x.2).choose.1 hc hΦ x hu
+      obtain ⟨-, h1, h2⟩ := slice_chart_written P (hP x.1 x.2).choose.1 hc hΦ x hu
       change L (((hP x.1 x.2).choose.1
         (((sliceChart P (hP x.1 x.2).choose.1 hc hΦ x).extend (𝓡∂ (d + 1))).symm u).1).1.1,
         ((hP x.1 x.2).choose.1
@@ -108,19 +108,19 @@ theorem slice_isImmersionAtOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ 
       rw [h1, add_zero]
       rfl
 
-theorem slice_isImmersionOfComplement_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
+theorem slice_isImmersionOfComplement_val_bdry (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) :
     letI := sliceChartedSpace P Bd hP
     IsImmersionOfComplement (Fin 0 → ℝ) (𝓡∂ (d + 1)) (𝓡∂ (d + 1)) ∞
       (Subtype.val : {x // P x} → M) :=
-  fun x => slice_isImmersionAtOfComplement_val_bdry_OCX P Bd hP s₀ hs₀ hs₀0 x
+  fun x => slice_isImmersionAtOfComplement_val_bdry P Bd hP s₀ hs₀ hs₀0 x
 
-theorem slice_isSmoothEmbedding_val_bdry_OCX (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
+theorem slice_isSmoothEmbedding_val_bdry (s₀ : EuclideanSpace ℝ (Fin (d + 1)))
     (hs₀ : s₀ ≠ 0) (hs₀0 : s₀ 0 = 0) :
     letI := sliceChartedSpace P Bd hP
     IsSmoothEmbedding (𝓡∂ (d + 1)) (𝓡∂ (d + 1)) ∞ (Subtype.val : {x // P x} → M) := by
   let _ := sliceChartedSpace P Bd hP
-  exact ⟨(slice_isImmersionOfComplement_val_bdry_OCX P Bd hP s₀ hs₀ hs₀0).isImmersion,
+  exact ⟨(slice_isImmersionOfComplement_val_bdry P Bd hP s₀ hs₀ hs₀0).isImmersion,
     Topology.IsEmbedding.subtypeVal⟩
 
 end Immersion
@@ -134,7 +134,7 @@ open DifferentialGeometry.Manifold.RegularLevel
 variable {m : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (m + 1 + 1)) M] [IsManifold (𝓡∂ (m + 1 + 1)) ∞ M]
 
-theorem boundarySublevel_isSmoothEmbedding_val_OCX (f : M → ℝ) (r : ℝ)
+theorem boundarySublevel_isSmoothEmbedding_val (f : M → ℝ) (r : ℝ)
     (hf : ContMDiff (𝓡∂ (m + 1 + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = r → mfderiv (𝓡∂ (m + 1 + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
     (hint : ∀ x : M, f x = r → (𝓡∂ (m + 1 + 1)).IsInteriorPoint x) :
@@ -147,7 +147,7 @@ theorem boundarySublevel_isSmoothEmbedding_val_OCX (f : M → ℝ) (r : ℝ)
     simp at h1
   have hs₀0 : (EuclideanSpace.single 1 1 : EuclideanSpace ℝ (Fin (m + 1 + 1))) 0 = 0 := by
     simp
-  exact slice_isSmoothEmbedding_val_bdry_OCX _ _ (boundarySublevel_sliceCharts f r hf hreg hint)
+  exact slice_isSmoothEmbedding_val_bdry _ _ (boundarySublevel_sliceCharts f r hf hreg hint)
     _ hs₀ hs₀0
 
 end DifferentialGeometry.Topology.Manifold

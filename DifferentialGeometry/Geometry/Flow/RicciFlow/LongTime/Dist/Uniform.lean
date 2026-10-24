@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
+theorem exists_hgeom_of_K0_pinching_radius_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -119,12 +119,12 @@ theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window_C11G.{u}
+  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀
     ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius_C11G2 ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
     aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩
@@ -148,7 +148,7 @@ theorem exists_hgeom_of_K0_pinching_radius_uniform_C11G2 :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
+theorem exists_hgeom_pointwise_radius_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -253,13 +253,13 @@ theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window_C11G.{u}
+  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX a₀ ha₀ hpin q
     T₀ records
     hcan hacc0 hm hDm D T _hD _hT hwin hlate hscal hsepW
   obtain ⟨C, hC, hevC⟩ := hscal
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_pointwise_radius_C11G2 ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_pointwise_radius ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
     aSeed
     haT seedTrace s hst has y R r hR hsmall hclock hX hC hwin hlate ha₀ hpin hevC
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩
@@ -283,7 +283,7 @@ theorem exists_hgeom_pointwise_radius_uniform_C11G2 :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-theorem hdist_rel_pointwise_radius_uniform_C11G2 :
+theorem hdist_rel_pointwise_radius_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -353,7 +353,7 @@ theorem hdist_rel_pointwise_radius_uniform_C11G2 :
               ((seedTrace n).point ((Hs n).activeStage (s n)) ((Hs n).activeStage_mono (has n))
                 ((Hs n).activeStage_mono (hst n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_pointwise_radius_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_pointwise_radius_uniform.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 Hs t p aSeed haT seedTrace s hst has y R r L hR hL hsmall hclock hX a₀ ha₀
     hpin q T₀ records
@@ -362,7 +362,7 @@ theorem hdist_rel_pointwise_radius_uniform_C11G2 :
     hpin q T₀
     records hcan (fun n => (hacc0 n).trans (min_le_left _ _)) hm hDm D T hD hT hwin hlate hscal
     hsepW
-  obtain ⟨c, hc, hev⟩ := hrate_pointwise_C11G2 Hs t p aSeed haT seedTrace s hst has y R hR q T₀
+  obtain ⟨c, hc, hev⟩ := hrate_pointwise Hs t p aSeed haT seedTrace s hst has y R hR q T₀
     records (fun n e he => (records n e he).old_eq_retained) hcan
     (fun n => (hacc0 n).trans (min_le_right _ _)) hDm hT₀ hgeom
   filter_upwards [hev, hR, hL.eventually_ge_atTop (D + c * T)] with n hn hRn hLn
@@ -378,7 +378,7 @@ theorem hdist_rel_pointwise_radius_uniform_C11G2 :
         _ = c * T / Real.sqrt (R n) := by ring
     rw [h2, ← add_div]
     exact div_le_div_of_nonneg_right hLn hsq.le
-  exact (Hs n).hdist_rel_of_stage_bounds_C11D (haT n) (hst n) (has n) (seedTrace n) (y n) hΛ hnum
+  exact (Hs n).hdist_rel_of_stage_bounds (haT n) (hst n) (has n) (seedTrace n) (y n) hΛ hnum
     hsm hevt
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

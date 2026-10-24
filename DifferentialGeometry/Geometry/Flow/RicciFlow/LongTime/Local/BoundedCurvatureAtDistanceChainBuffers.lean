@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.TerminalBallProtection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_P6L
+theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_on_region
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
@@ -46,7 +47,7 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
       exact hz.le)
   rwa [hL] at h
 
-theorem OrientedThreeStage.ClosedSlab.eventually_moving_ball_subset_of_terminal_ball_P6L
+theorem OrientedThreeStage.ClosedSlab.eventually_moving_ball_subset_of_terminal_ball
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T) (U : Set P.Carrier)
     (p : P.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hUT : riemannianBallOf (A.flow.base.metric T) p (2 * ρ) ⊆ U) :
@@ -60,7 +61,7 @@ theorem OrientedThreeStage.ClosedSlab.eventually_moving_ball_subset_of_terminal_
     le_of_lt (show riemannianEDistOf (A.flow.base.metric t) p y < ENNReal.ofReal ρ from hy)
   exact hUT ((hδball t ⟨ht.1.le, ht.2.le⟩).1 hy')
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static_P6L
+theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb) (U : Set P.Carrier)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
@@ -74,8 +75,8 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
     (hp : A.flow.scalar T p ≤ Mb) :
     ∀ z ∈ riemannianBallOf (A.flow.base.metric T) p
       (localPropagationRadius C / (2 * Real.sqrt (2 * Mb))), A.flow.scalar T z ≤ 6 * Mb :=
-  A.scalar_le_six_mul_on_ball_of_gradient_bound_P6L C hMb hqMb U hgradient p
-    (A.eventually_moving_ball_subset_of_terminal_ball_P6L U p
+  A.scalar_le_six_mul_on_ball_of_gradient_bound_on_region C hMb hqMb U hgradient p
+    (A.eventually_moving_ball_subset_of_terminal_ball U p
       (by have := localPropagationRadius_pos C.coe_nonneg; positivity) hUT) hp
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

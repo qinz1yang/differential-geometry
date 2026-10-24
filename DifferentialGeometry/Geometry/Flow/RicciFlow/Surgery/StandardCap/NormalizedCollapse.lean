@@ -204,7 +204,7 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
     dsimp only [α, β]
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
       ← Real.sqrt_mul (inv_pos.mpr d.scalar_pos).le,
-      inv_mul_cancel₀ d.scalar_pos.ne', Real.sqrt_one, ENNReal.ofReal_one]
+      inv_mul_cancel₀ d.scalar_pos.ne', Real.sqrt_one, _root_.ENNReal.ofReal_one]
   exact ht.le.trans ((mul_right_mono hc).trans_eq
     ((congrArg (β * ·) hs).trans (by rw [← mul_assoc, hscale, one_mul])))
 

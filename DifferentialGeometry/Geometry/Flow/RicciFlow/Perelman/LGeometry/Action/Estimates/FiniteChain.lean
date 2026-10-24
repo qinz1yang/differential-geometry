@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Integral.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.FiniteChain
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 open Set MeasureTheory

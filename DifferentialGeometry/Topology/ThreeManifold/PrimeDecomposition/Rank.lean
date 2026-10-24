@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.RankAdditivity
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
 
 set_option autoImplicit false
 noncomputable section
@@ -32,6 +33,6 @@ theorem fundamentalGroupRank_lt_of_connectedSum
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
       (d (chosenPoint M)) (chosenPoint (connectedSum A B))).trans
         (fundamentalGroup_connectedSum_freeProduct A B).some)
-  exact DifferentialGeometry.GroupTheory.rank_lt_of_mulEquiv_coprod f
+  exact DifferentialGeometry.GroupTheory.rank_lt_of_nontrivial_split f
 
 end DifferentialGeometry.Topology

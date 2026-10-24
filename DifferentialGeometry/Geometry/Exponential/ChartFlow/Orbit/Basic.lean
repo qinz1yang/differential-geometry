@@ -271,7 +271,7 @@ theorem exists_chartFlow_orbit_eq_chartPhase_solution_eventually
   have hball_sub_chart : Metric.closedBall ((x₀, v_chart) : E × E) b.rIn ⊆
       (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := by
     refine Subset.trans ?_ hb_sub
-    exact Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
+    exact _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
   have hΦorbit_deriv : ∀ t ∈ Set.Ioo (-ε) ε,
       HasDerivAt Φorbit
         (chartPhaseVFCutoff (I := I) g p (x₀, v_chart) b (Φorbit t)) t := by

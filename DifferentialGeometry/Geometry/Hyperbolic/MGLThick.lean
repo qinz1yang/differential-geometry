@@ -55,7 +55,7 @@ private theorem mglA_mem_thickPart_of_mem_finiteLocus (Γ : Subgroup (PO 3 1))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_thick_uniformization_C12X :
+theorem exists_thick_uniformization :
     ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
       ∃ (Γ : Subgroup (PO 3 1)) (_ : DiscreteTopology Γ) (_ : IsCancelSMul Γ (HUpper 3))
         (e : Q[Γ] ≃ₜ H.Carrier),

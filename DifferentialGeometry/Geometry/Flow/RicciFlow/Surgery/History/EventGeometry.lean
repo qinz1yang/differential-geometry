@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedReconstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedDiscardedGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Topology
@@ -26,7 +27,7 @@ def HasMarkedDiscardedReconstruction
             D.comparison.trans D.geometric.presentation.diffeomorph ∧
           Nonempty (Fin D.atCap.presentation.factors.length)
 
-def ActualMetricEventGeometry
+def MetricEventGeometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : Topology.MetricCutCapEvent P Q a s) : Prop :=
   ∃ hc : SmoothCutCapCompletion E.transition,
@@ -39,11 +40,11 @@ def ActualMetricEventGeometry
       Nonempty (StandardGeometricPresentation
         (E.discarded.toClosedOrientedManifold.component C).toClosedOrientedManifold)
 
-theorem actual_metric_event_geometry
+theorem metric_event_geometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : Topology.MetricCutCapEvent P Q a s)
     (hbfr : E.transition.boundaryFrameReversing)
-    (hctrl : E.poincareStandardDiscarded) : ActualMetricEventGeometry E := by
+    (hctrl : E.poincareStandardDiscarded) : MetricEventGeometry E := by
   let hc := E.transition.toSmoothCutCapCompletion hbfr
   let X := DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition E.transition hc
   have hx : X.poincareControlled :=

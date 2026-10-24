@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessOrientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -231,7 +232,7 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
       ((parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀).scalar 0 x) 0)))))
     x (W.embedding y) ≤ _ at h1
   rw [ht, DifferentialGeometry.edistOf_scale, DifferentialGeometry.edistOf_scale,
-    Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h1
+    Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h1
   have hΛ0 : 0 < Λ⁻¹ := inv_pos.mpr (by linarith)
   have h2 := DifferentialGeometry.le_edistOf_of_quad StandardCap.metric (Q.val.metric T₀) hΛ0
     hΛ x (W.embedding y)

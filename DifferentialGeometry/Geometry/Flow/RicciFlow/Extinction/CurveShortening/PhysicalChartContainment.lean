@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Analysis.Calculus.ChartContainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalCoordinates
+import DifferentialGeometry.Analysis.Calculus.Displacement
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
@@ -93,17 +94,14 @@ theorem physicalLift_mem_chart_closedBall_and_displacement_le (c : ProductCurve 
     e.mapsTo_image_closedBall_of_integral_bound hsu hR hγ hstart (isCompact_closedBall _ _)
       htarget hfd (hv u) hvn hb ((hvint u).trans_lt hsmall)
   refine ⟨hstay, ?_⟩
-  intro t ht
-  have hsub : Icc s t ⊆ Icc s u := Icc_subset_Icc le_rfl ht.2
-  have hcont : ContinuousOn (e ∘ γ) (Icc s t) :=
-    e.continuousOn.comp (hγ.mono hsub) (fun τ hτ => hVs (hstay (hsub hτ)))
-  have hdiff : DifferentiableOn ℝ (e ∘ γ) (Ioo s t) := by
-    intro τ hτ
-    exact (hfd τ ⟨hτ.1, hτ.2.trans_le ht.2⟩
-      (hVs (hstay (hsub (Ioo_subset_Icc_self hτ))))).differentiableWithinAt
-  exact (norm_sub_le_integral_of_norm_deriv_le_of_le ht.1 hcont hdiff
-    (ae_of_all _ (fun τ hτ => hb τ ⟨hτ.1, hτ.2.trans_le ht.2⟩
-      (hstay (hsub (Ioo_subset_Icc_self hτ))))) (hv t)).trans_eq (hvint t)
+  exact DifferentialGeometry.Analysis.norm_sub_le_of_norm_deriv_le_sqrt_div
+    (f := e ∘ γ) hsu hC hK
+    (e.continuousOn.comp hγ (fun τ hτ => hVs (hstay hτ)))
+    (fun τ hτ => (hfd τ hτ (hVs (hstay (Ioo_subset_Icc_self hτ)))).differentiableWithinAt)
+    (fun τ hτ => (hb τ hτ (hstay (Ioo_subset_Icc_self hτ))).trans_eq (by
+      dsimp only [v]
+      rw [Real.sqrt_div hK, Real.rpow_neg (sub_nonneg.mpr hτ.1.le), ← Real.sqrt_eq_rpow]
+      ring))
 
 theorem physicalLift_arc_mem_chart_closedBall_and_displacement_le (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -165,24 +163,23 @@ theorem physicalLift_arc_mem_chart_closedBall_and_displacement_le (c : ProductCu
     e.mapsTo_image_closedBall_of_integral_bound_of_mem_Icc hx hR hγ.continuousOn hstart
       (isCompact_closedBall _ _) htarget (fun y _ hβ => hfd y hβ) hv (fun y _ => hvn y) hb
       (hvint.trans_lt hsmall)
-  have hordered {y z : ℝ} (hy : y ∈ Icc p q) (hz : z ∈ Icc p q) (hyz : y ≤ z) :
-      ‖e (γ z) - e (γ y)‖ ≤ C * c.arcLength g lambda p q t := by
-    have hsub : Icc y z ⊆ Icc p q := Icc_subset_Icc hy.1 hz.2
-    have hh := c.norm_physical_chart_sub_le_arcLength g lambda hlambda hc hi hyz ht A.toContinuousLinearMap β
-      (fun w hw => hVs (hstay (hsub hw)))
-      (fun w hw => hupper w ⟨hy.1.trans_lt hw.1, hw.2.trans_le hz.2⟩
-        (hstay (hsub (Ioo_subset_Icc_self hw))))
-    have hlen : c.arcLength g lambda y z t ≤ c.arcLength g lambda p q t :=
-      intervalIntegral.integral_mono_interval hy.1 hyz hz.2
-        (ae_of_all _ (fun w => c.speed_nonneg g lambda w t))
-        ((c.speed_contDiff_of_immersedOn g lambda hlambda hc hi t ht).continuous.intervalIntegrable p q)
-    exact hh.trans (mul_le_mul_of_nonneg_left hlen hC)
+  have hspeed : IntervalIntegrable (fun y => c.speed g lambda y t) volume p q :=
+    ((c.speed_contDiff_of_immersedOn g lambda hlambda hc hi t ht).continuous).intervalIntegrable p q
+  have hW : ContinuousOn (fun y => e (γ y)) (Icc p q) :=
+    e.continuousOn.comp hγ.continuousOn (fun y hy => hVs (hstay hy))
+  have hWd : DifferentiableOn ℝ (fun y => e (γ y)) (Ioo p q) := by
+    intro y hy
+    exact (hfd y (hVs (hstay (Ioo_subset_Icc_self hy)))).differentiableWithinAt
+  have hmain := DifferentialGeometry.Analysis.norm_sub_le_mul_integral_of_norm_deriv_le_mul
+    (f := fun y => e (γ y)) (v := fun y => c.speed g lambda y t)
+    hpq hW hWd hspeed (fun y _ => c.speed_nonneg g lambda y t) hC
+    (fun y hy => by
+      simpa only [Function.comp_def, v] using hb y hy (hstay (Ioo_subset_Icc_self hy)))
   refine ⟨hstay, ?_⟩
   intro y hy z hz
-  rcases le_total y z with hyz | hzy
-  · rw [norm_sub_rev]
-    exact hordered hy hz hyz
-  · exact hordered hz hy hzy
+  have := hmain y hy z hz
+  rw [ProductCurve.arcLength]
+  simpa only [γ, e] using this
 
 theorem physicalLift_arc_mem_chart_closedBall_and_time_displacement_le (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -211,7 +208,7 @@ theorem physicalLift_arc_mem_chart_closedBall_and_time_displacement_le (c : Prod
   let V₀ := e.symm '' Metric.closedBall (e (γ x s)) (R / 4)
   have hR₀ : 0 < R / 4 := by positivity
   have hball₀ : Metric.closedBall (e (γ x s)) (R / 4) ⊆ Metric.closedBall (e (γ x s)) R :=
-    Metric.closedBall_subset_closedBall (by linarith only [hR])
+    _root_.Metric.closedBall_subset_closedBall (by linarith only [hR])
   have hV₀ : V₀ ⊆ V := image_mono hball₀
   have hVsource : V ⊆ e.source := by
     rintro z ⟨w, hw, rfl⟩

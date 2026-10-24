@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessP6D
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ open private RetainedCoreHistory.metricScalarAt_extendAt_eq from
 
 namespace ObservedHistory
 
-theorem hsurvive_of_extendAt_P6D2
+theorem hsurvive_of_extendAt
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -94,7 +96,7 @@ theorem hsurvive_of_extendAt_P6D2
   · exact (mul_le_mul_of_nonneg_left (hqR n).le zero_le_two).trans
       (mul_le_mul_of_nonneg_right hQ2 hR0.le)
 
-theorem hextend_of_extendAt_P6D2
+theorem hextend_of_extendAt
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -153,7 +155,7 @@ theorem hextend_of_extendAt_P6D2
   exact depthExtendable_add_of_windowAnchorBound hphi hinit hend hGi hrec hqcan hpar hscale hθcap
     hpinch hslab hat hts hderG hqR hnot hRt hσ hT hM ys hys hext hanc
 
-theorem hanchor0_of_extendAt_P6D2
+theorem hanchor0_of_extendAt
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -184,7 +186,7 @@ theorem hanchor0_of_extendAt_P6D2
   exact (RetainedCoreHistory.scalar_ball_bound_extendAt_iff (H n) (hend n) (G n) (hGi n) (hat n)
     (hts n) (y n) (ys n) (hys n) _ _).mpr hn
 
-theorem hpinch_of_extendAt_P6D2
+theorem hpinch_of_extendAt
     {phi : ℝ → ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -219,7 +221,7 @@ theorem hpinch_of_extendAt_P6D2
     (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched (hend n) (G n) (hGi n) (hat n)
       (hts n) (hpinch n).1 (hpinch n).2 v _
 
-theorem hderiv_of_extendAt_P6D2
+theorem hderiv_of_extendAt
     {Ctime : ℝ≥0} {qcan : ℕ → ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -262,7 +264,7 @@ theorem hderiv_of_extendAt_P6D2
     (t₀ := ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n) : ℝ)) le_rfl
     hdin.1 hdin.2.1 hdin.2.2 v hvlt hreg _ hq
 
-theorem scal_of_extendAt_P6D2
+theorem scal_of_extendAt
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -284,7 +286,7 @@ theorem scal_of_extendAt_P6D2
   exact RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hend n) (G n) (hGi n) (hat n) (hts n)
     (y n) (ys n) (hys n)
 
-theorem exists_subseq_htraced_extendAt_P6D2
+theorem exists_subseq_htraced_extendAt
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -388,18 +390,18 @@ theorem exists_subseq_htraced_extendAt_P6D2
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
     exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
-  exact exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_P6D2 hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat
+  exact exists_subseq_forall_depthExtendable Hs ts ys R hR hRlim
+    (hsurvive_of_extendAt hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat
       hts hderG hqR hnot hRt Hs ts ys R hHs hts' hys hRn)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_P6D2 hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat
+    (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
+    (hextend_of_extendAt hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat
       hts hderG hqR hnot hRt Hs ts ys R hHs hts' hys hRn)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
-    (hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts')
+    (hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts')
     hε hεX hεN hqs hwit (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
-    (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
+    (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
 
-theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
+theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧
@@ -498,14 +500,14 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
         (Hs (σ (ψ i))).HasSpatialCanonicalTimeControl ε C C C.toNNReal (ts (σ (ψ i)))
           (ys (σ (ψ i))) := by
   obtain ⟨epsW, hepsW, hB⟩ :=
-    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{u}
+    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW
   refine ⟨C, hC, ?_⟩
   intro P₀ g₀ Ctime phi hphi D θcap qcan s t p₀ p δb ρb H records G y hinit hend hGi hrec hqcan
     hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot hRt hanchor0 Hs ts ys R hHs hts' hys hRn
     r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwit hbcad
-  obtain ⟨σ, hσ, hall⟩ := exists_subseq_htraced_extendAt_P6D2 hphi hinit hend hGi hrec hqcan
+  obtain ⟨σ, hσ, hall⟩ := exists_subseq_htraced_extendAt hphi hinit hend hGi hrec hqcan
     hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot hRt hanchor0 Hs ts ys R hHs hts' hys hRn
     hr₀ hw hseed hκ ρnc hradii hkappa hε hεX hεN hqs hwit hbcad
   have hR : ∀ n, 0 < R n := fun n => by
@@ -519,9 +521,9 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
     exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
-  have hscal := scal_of_extendAt_P6D2 hend hGi hat hts Hs ts ys R hHs hts' hys hRn
-  have hpinchL := hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts'
-  have hderivL := hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
+  have hscal := scal_of_extendAt hend hGi hat hts Hs ts ys R hHs hts' hys hRn
+  have hpinchL := hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts'
+  have hderivL := hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
   obtain ⟨-, ψ, hψ, hev⟩ := hB' (fun m => Hs (σ m)) (fun m => ts (σ m)) (fun m => ys (σ m))
     (fun m => R (σ m)) (fun m => hR (σ m)) (fun m => hscal (σ m)) (hRlim.comp hσ.tendsto_atTop)
     (fun A T hA hT => hall T hT A hA) hr₀ hw (hσ.tendsto_atTop.eventually hseed) hκ

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevel
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,15 +21,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
 
-theorem ckErr_congr_open_S110 (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
+theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
     (m : SmoothRiemannianMetric (𝓡 3) M') (f f' : H.Carrier → M') (W : Opens H.Carrier)
     (hff : ∀ q ∈ W, f q = f' q) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    ckErr_S45 H m c f j p = ckErr_S45 H m c f' j p := by
-  change ckErr_O19 H m c f j p = ckErr_O19 H m c f' j p
-  unfold ckErr_O19
+    metricPullbackError H m c f j p = metricPullbackError H m c f' j p := by
+  change ckErr H m c f j p = ckErr H m c f' j p
+  unfold ckErr
   congr 1
-  refine iteratedMetricCovariantDerivative_congr_open_O19 H.metric _ _ W.isOpen ?_ j p hp
+  refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq
   have hev : f =ᶠ[𝓝 q] f' :=
     Filter.eventually_of_mem (W.isOpen.mem_nhds hq) (fun z hz => hff z hz)
@@ -39,7 +40,7 @@ theorem ckErr_congr_open_S110 (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u
     rw [localPullInner_apply, localPullInner_apply, hd, hq']
   rw [key]
 
-theorem injective_mfderiv_of_heq_S110 (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
+theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (e : A = B) (W : Opens H.Carrier) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (φ : H.Carrier → N) (ψ : N → B.Carrier) (hψ : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ)
@@ -69,7 +70,7 @@ variable (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordere
   (stages : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ico a b →
     first ≤ K.activeStage r ∧ K.activeStage r ≤ last)
 
-def gStage_S110
+def gStage
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered)) (s : ℝ) :
     SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered) :=
   if h : s ∈ Ico a b ∧ s ∈ Icc (0 : ℝ) K.horizon then
@@ -79,24 +80,24 @@ def gStage_S110
       (K.backwardSurvivorMap_isLocalDiffeomorph first last ordered _ _ _)
   else g0
 
-theorem gStage_apply_S110
+theorem gStage_apply
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon) :
-    gStage_S110 K first last ordered a b stages g0 s =
+    gStage K first last ordered a b stages g0 s =
       localPullMetric (K.stageMetric (K.activeStage ⟨s, hs0⟩) s)
         (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
           (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2)
         (K.backwardSurvivorMap_isLocalDiffeomorph first last ordered _ _ _) := by
-  unfold gStage_S110
+  unfold gStage
   split_ifs with h
   · rfl
   · exact absurd ⟨hs, hs0⟩ h
 
-theorem gStage_inner_ricci_S110
+theorem gStage_inner_ricci
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon)
     (y : K.backwardSurvivorDomain first last ordered) (V : TangentSpace (𝓡 3) y) :
-    (gStage_S110 K first last ordered a b stages g0 s).inner y V V =
+    (gStage K first last ordered a b stages g0 s).inner y V V =
         (K.stageMetric (K.activeStage ⟨s, hs0⟩) s).inner
           (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 y)
@@ -104,7 +105,7 @@ theorem gStage_inner_ricci_S110
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2) y V)
           (mfderiv (𝓡 3) (𝓡 3) (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2) y V) ∧
-      ricciTensor (gStage_S110 K first last ordered a b stages g0 s) y V V =
+      ricciTensor (gStage K first last ordered a b stages g0 s) y V V =
         ricciTensor (K.stageMetric (K.activeStage ⟨s, hs0⟩) s)
           (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 y)
@@ -112,11 +113,11 @@ theorem gStage_inner_ricci_S110
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2) y V)
           (mfderiv (𝓡 3) (𝓡 3) (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2) y V) := by
-  rw [gStage_apply_S110 K first last ordered a b stages g0 hs hs0,
+  rw [gStage_apply K first last ordered a b stages g0 hs hs0,
     localPullMetric_inner, ricciTensor_localPullMetric]
   exact ⟨rfl, rfl⟩
 
-theorem defect_gStage_S110
+theorem defect_gStage
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon) (η : ℝ)
     (y : K.backwardSurvivorDomain first last ordered)
@@ -133,29 +134,29 @@ theorem defect_gStage_S110
           (K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
             (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 y) V' V')
     (V : TangentSpace (𝓡 3) y) :
-    |2 * s * ricciTensor (gStage_S110 K first last ordered a b stages g0 s) y V V +
-        (gStage_S110 K first last ordered a b stages g0 s).inner y V V| ≤
-      η * (gStage_S110 K first last ordered a b stages g0 s).inner y V V := by
-  obtain ⟨h1, h2⟩ := gStage_inner_ricci_S110 K first last ordered a b stages g0 hs hs0 y V
+    |2 * s * ricciTensor (gStage K first last ordered a b stages g0 s) y V V +
+        (gStage K first last ordered a b stages g0 s).inner y V V| ≤
+      η * (gStage K first last ordered a b stages g0 s).inner y V V := by
+  obtain ⟨h1, h2⟩ := gStage_inner_ricci K first last ordered a b stages g0 hs hs0 y V
   rw [h1, h2]
   exact hdef _
 
-theorem backwardSurvivorMap_contMDiff_S110 (j : Fin (K.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
+theorem backwardSurvivorMap_contMDiff (j : Fin (K.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (K.backwardSurvivorMap first last ordered j hj hl) :=
   (K.backwardSurvivorMap_isSmoothEmbedding first last ordered j hj hl).contMDiff
 
-theorem ckErr_gStage_S110 (H : FiniteVolumeHyperbolicModel.{u})
+theorem ckErr_gStage (H : FiniteVolumeHyperbolicModel.{u})
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon)
     (φ : H.Carrier → K.backwardSurvivorDomain first last ordered) (W : Opens H.Carrier)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    ckErr_S45 H (gStage_S110 K first last ordered a b stages g0 s) c φ j p =
-      ckErr_S45 H (K.stageMetric (K.activeStage ⟨s, hs0⟩) s) c
+    metricPullbackError H (gStage K first last ordered a b stages g0 s) c φ j p =
+      metricPullbackError H (K.stageMetric (K.activeStage ⟨s, hs0⟩) s) c
         (fun q => K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
           (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 (φ q)) j p := by
-  rw [gStage_apply_S110 K first last ordered a b stages g0 hs hs0]
-  exact ckErr_localPull_S98 H _ _ _
-    (backwardSurvivorMap_contMDiff_S110 K first last ordered _ _ _) φ W hφ c j p hp
+  rw [gStage_apply K first last ordered a b stages g0 hs hs0]
+  exact ckErr_localPull H _ _ _
+    (backwardSurvivorMap_contMDiff K first last ordered _ _ _) φ W hφ c j p hp
 
 end Generic
 
@@ -163,7 +164,7 @@ section Post
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem ckErr_gStage_eq_post_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
+theorem ckErr_gStage_eq_post (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) (F.tower.history n).horizon, (r : ℝ) ∈ Ico a b →
       first ≤ (F.tower.history n).toHistory.activeStage r ∧
@@ -178,21 +179,21 @@ theorem ckErr_gStage_eq_post_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ
         ((F.tower.history n).toHistory.activeStage ⟨t, ht0, hth⟩)
         (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).1 (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).2 (φ p)) (f p))
     (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    ckErr_S45 H (gStage_S110 (F.tower.history n).toHistory first last ordered a b stages g0 t)
-        t⁻¹ φ j p = ckErr_S45 H (postMetric F.observation t) t⁻¹ f j p := by
+    metricPullbackError H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 t)
+        t⁻¹ φ j p = metricPullbackError H (postMetric F.observation t) t⁻¹ f j p := by
   have hs : t ∈ Ico a b := ⟨hat, htb⟩
   have hs0 : t ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon := ⟨ht0, hth⟩
-  rw [ckErr_gStage_S110 _ first last ordered a b stages H g0 hs hs0 φ W hφ _ j p hp]
-  have h1 := ckErr_liftMap_S65 (F := F) H n first last ordered ⟨t, ht0, hth⟩
+  rw [ckErr_gStage _ first last ordered a b stages H g0 hs hs0 φ W hφ _ j p hp]
+  have h1 := ckErr_liftMap (F := F) H n first last ordered ⟨t, ht0, hth⟩
     (stages ⟨t, ht0, hth⟩ hs).1 (stages ⟨t, ht0, hth⟩ hs).2 φ t⁻¹ j p
   rw [← h1]
-  refine (ckErr_congr_open_S110 H _ _ _ W ?_ _ j p hp).symm
+  refine (ckErr_congr_open H _ _ _ W ?_ _ j p hp).symm
   intro q hq
   exact eq_of_heq ((hheq q hq).symm.trans
-    (liftMap_heq_S65 (F := F) n first last ordered ⟨t, ht0, hth⟩
+    (liftMap_heq (F := F) n first last ordered ⟨t, ht0, hth⟩
       (stages ⟨t, ht0, hth⟩ hs).1 (stages ⟨t, ht0, hth⟩ hs).2 (φ q)))
 
-theorem injective_mfderiv_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
+theorem injective_mfderiv_phi (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b t : ℝ)
     (stages : ∀ r : Icc (0 : ℝ) (F.tower.history n).horizon, (r : ℝ) ∈ Ico a b →
       first ≤ (F.tower.history n).toHistory.activeStage r ∧
@@ -206,8 +207,8 @@ theorem injective_mfderiv_phi_S110 (H : FiniteVolumeHyperbolicModel.{u}) (n : �
         (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).1 (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).2 (φ p)) (f p))
     (hinj : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
     ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
-  injective_mfderiv_of_heq_S110 H (postStage_eq_stage_active_CPD2 F.observation n ⟨t, ht0, hth⟩) W φ
-    _ (backwardSurvivorMap_contMDiff_S110 (F.tower.history n).toHistory first last ordered _
+  injective_mfderiv_of_heq H (postStage_eq_stage_active F.observation n ⟨t, ht0, hth⟩) W φ
+    _ (backwardSurvivorMap_contMDiff (F.tower.history n).toHistory first last ordered _
       (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).1 (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).2) hφ f hheq hinj
 
 end Post

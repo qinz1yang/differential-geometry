@@ -13,11 +13,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem exists_pieceInterior_partialDiffeomorph_GRIM (O : TopologicalSpace.Opens W.Carrier)
+theorem exists_pieceInterior_partialDiffeomorph (O : TopologicalSpace.Opens W.Carrier)
     [Nonempty (W.pieceInterior O)] :
     let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior O)
     ∃ ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model (W.pieceInterior O)
@@ -29,7 +29,7 @@ theorem exists_pieceInterior_partialDiffeomorph_GRIM (O : TopologicalSpace.Opens
     (M := W.pieceInterior O)).symm
   exact ⟨PartialDiffeomorph.liftTargetOpen Ψ.toPartialDiffeomorph rfl, rfl, fun _ => rfl⟩
 
-theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
+theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ lam, 0 < lam → lam ≤ l₀ →
       ∃ κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞,
@@ -97,14 +97,14 @@ theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
   have hcO : Pr.rows.junctions.rimBase e.1 ∈ O := by
     refine ⟨⟨safe.rimBase_mem e, hVc0⟩, hbase0, mem_iInter.mpr fun f => ⟨hbase0, fun h1 h2 => ?_⟩⟩
     exact hneg f h1 h2
-  obtain ⟨l₀, hl₀, hscale⟩ := exists_cornerScale_GRIM κ₀ hsrc hc0 hOo hcO (by norm_num : (0 : ℝ) < 3)
+  obtain ⟨l₀, hl₀, hscale⟩ := exists_cornerScale κ₀ hsrc hc0 hOo hcO (by norm_num : (0 : ℝ) < 3)
   refine ⟨l₀, hl₀, fun lam hlam hll => ?_⟩
   have hbox : ∀ v ∈ rimBox 3, lam • v ∈ κ₀.target :=
     fun v hv => (hscale lam hlam hll v hv.1.le hv.2.le).1
   have hgood : ∀ v ∈ rimBox 3, κ₀.toPartialEquiv.symm (lam • v) ∈ O :=
     fun v hv => (hscale lam hlam hll v hv.1.le hv.2.le).2
-  refine ⟨scaledChart_GRIM κ₀ lam 3 hlam hbox, rfl, fun v => rfl,
-    fun v hv => chart_scaledChart_GRIM κ₀ lam 3 hlam hbox hv, ?_, ?_, fun v h1 h2 =>
+  refine ⟨scaledChart κ₀ lam 3 hlam hbox, rfl, fun v => rfl,
+    fun v hv => chart_scaledChart κ₀ lam 3 hlam hbox hv, ?_, ?_, fun v h1 h2 =>
       ⟨(hscale lam hlam hll v h1 h2).1, (hscale lam hlam hll v h1 h2).2.1.1⟩, fun v hv => ?_,
     fun f v h1 h2 hv => ?_⟩
   · change κ₀.toPartialEquiv.symm (lam • ((0 : ℝ), (0 : ℝ))) = _
@@ -118,19 +118,19 @@ theorem FC39PreparedV2.exists_cornerChartScale_GRIM (Pr : FC39PreparedV2 W E)
     rw [← hc'] at hmem
     exact ⟨hmem.1.1, hmem.2.1⟩
   · have hmem := hgood v hv
-    have hk := chart_scaledChart_GRIM κ₀ lam 3 hlam hbox hv
+    have hk := chart_scaledChart κ₀ lam 3 hlam hbox hv
     obtain ⟨h1, h2⟩ := hVc _ hmem.1.2
     change GF.fn fv (κ₀.toPartialEquiv.symm (lam • v)) = _ ∧
       GF.fn fh (κ₀.toPartialEquiv.symm (lam • v)) = _
     rw [h1, h2]
-    change -(κ₀ (scaledChart_GRIM κ₀ lam 3 hlam hbox v)).1 = _ ∧
-      -(κ₀ (scaledChart_GRIM κ₀ lam 3 hlam hbox v)).2 = _
+    change -(κ₀ (scaledChart κ₀ lam 3 hlam hbox v)).1 = _ ∧
+      -(κ₀ (scaledChart κ₀ lam 3 hlam hbox v)).2 = _
     rw [hk]
     simp
   · have hmem := hgood v hv
     exact (mem_iInter.mp hmem.2.2 f).2 h1 h2
 
-theorem FC39RowsV2.proj_eq_chart_symm_GRIM (Rw : FC39RowsV2 W E) (e : Rw.edge.EdgeEnd)
+theorem Rows.proj_eq_chart_symm (Rw : Rows W E) (e : Rw.edge.EdgeEnd)
     {x : W.Carrier} (hx : x ∈ Rw.circle.tube (Rw.labelledTubes.base e))
     (hxs : x ∈ Rw.edge.source) {X Y : ℝ}
     (hX : Rw.edge.height ⟨x, hxs⟩ - Rw.edge.level = X)
@@ -158,4 +158,4 @@ theorem FC39RowsV2.proj_eq_chart_symm_GRIM (Rw : FC39RowsV2 W E) (e : Rw.edge.Ed
     rw [← hch]
     exact ((Rw.labelledTubes.chart e).toPartialEquiv.left_inv hsrc).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

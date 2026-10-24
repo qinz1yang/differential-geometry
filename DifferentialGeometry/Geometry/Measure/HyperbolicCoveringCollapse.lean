@@ -141,7 +141,7 @@ theorem exists_pos_volume_normalized_ball_lt_of_short_deck_displacement
     linarith
   have hfinal : (N : ℝ≥0∞) * riemannianVolumeMeasure I M gN
       (riemannianBallOf gN (UniversalCover.proj x) R) ≤ V :=
-    hbound.trans (MeasureTheory.measure_mono (Metric.ball_subset_ball hradius))
+    hbound.trans (MeasureTheory.measure_mono (_root_.Metric.ball_subset_ball hradius))
   by_contra hnot
   have hle := mul_le_mul_of_nonneg_left (le_of_not_gt hnot) (show 0 ≤ (N : ℝ≥0∞) from zero_le)
   exact (not_lt_of_ge (hle.trans hfinal)) hlarge

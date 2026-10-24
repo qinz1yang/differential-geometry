@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedBallFootprintCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem secondary_unit_ball_scalar_CXSP
+theorem secondary_unit_ball_scalar
     {P : OrientedThreeStage.{u}} {g : P.Metric} {y : P.Carrier} {eps C1 C2 C L Q : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 y)
     (hC : 1 ≤ C) (hC2 : 2 * C2 ≤ C) (hL : 3 ≤ L) (hQ : 0 < Q)
@@ -39,7 +40,7 @@ theorem secondary_unit_ball_scalar_CXSP
     _ ≤ C * (L * Q) := mul_le_mul_of_nonneg_right hC2 (mul_nonneg hL0 hQ.le)
     _ = (C * L) * Q := by ring
 
-theorem secondary_unit_ball_distance_CXSP
+theorem secondary_unit_ball_distance
     {P : OrientedThreeStage.{u}} (g : P.Metric) {p y : P.Carrier}
     {H0 r L Rn dCenter d0 : ℝ} (hH : 0 < H0) (hr : 0 < r) (hL : 3 ≤ L)
     (hlower : (H0 * (r ^ 2)⁻¹) * (L - 1) < Rn)
@@ -58,7 +59,7 @@ theorem secondary_unit_ball_distance_CXSP
     rw [one_div]
     exact (inv_le_inv₀ hsR hsQ).mpr (Real.sqrt_le_sqrt hQR)
   intro z hz
-  apply seed_closedBall_distance_CXSP g hH hr (by norm_num : (0 : ℝ) ≤ 1)
+  apply seed_closedBall_distance g hH hr (by norm_num : (0 : ℝ) ≤ 1)
     hdCenter hfit hcenter z
   exact hz.le.trans (ENNReal.ofReal_le_ofReal hradius)
 

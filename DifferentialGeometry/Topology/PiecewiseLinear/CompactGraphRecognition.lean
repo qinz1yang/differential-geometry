@@ -73,27 +73,27 @@ theorem section34CompactGraphRecognition
     (havoid : ∀ v ∈ K.vertices, ∀ s ∈ K.faces, v ∉ s →
       Disjoint (f '' (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space)
         (h '' convexHull ℝ (s : Set E3))) :
-    (∀ w : Section34CompactVertexIndex K K, h '' (w.1 : Set E3) ⊆
+    (∀ w : CompactVertexIndex K K, h '' (w.1 : Set E3) ⊆
       interior (section34CompactVertexBallImage (compactDualCutCell M K hKM) f w)) ∧
-    (∀ (e : Section34CompactEdgeIndex K K) (s : Section34CompactSimplexIndex K 3),
+    (∀ (e : CompactEdgeIndex K K) (s : CompactSimplexIndex K 3),
       (section34CompactSplitDiskImage (compactDualCutCell M K hKM) f e ∩
-        h '' convexHull ℝ (s.1 : Set E3)).Nonempty → Section34Incident e.1 s.1) ∧
-    (∀ (w : Section34CompactVertexIndex K K) (s : Section34CompactSimplexIndex K 3),
+        h '' convexHull ℝ (s.1 : Set E3)).Nonempty → Incident e.1 s.1) ∧
+    (∀ (w : CompactVertexIndex K K) (s : CompactSimplexIndex K 3),
       (section34CompactVertexBallImage (compactDualCutCell M K hKM) f w ∩
-        h '' convexHull ℝ (s.1 : Set E3)).Nonempty → Section34Incident w.1 s.1) ∧
-    (∀ s : Section34CompactSimplexIndex K 3, h '' section34CompactSimplexRim s.1 ⊆
+        h '' convexHull ℝ (s.1 : Set E3)).Nonempty → Incident w.1 s.1) ∧
+    (∀ s : CompactSimplexIndex K 3, h '' section34CompactSimplexRim s.1 ⊆
       interior (section34CompactFaceTorus
         (section34CompactVertexBallImage (compactDualCutCell M K hKM) f) s)) := by
   classical
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  have hinc (w : Section34CompactVertexIndex K K) (s : Finset E3) (hs : s ∈ K.faces)
+  have hinc (w : CompactVertexIndex K K) (s : Finset E3) (hs : s ∈ K.faces)
       (hx : (f '' compactDualVertexBall M K w ∩ h '' convexHull ℝ (s : Set E3)).Nonempty) :
-      Section34Incident w.1 s := by
+      Incident w.1 s := by
     by_contra hnot
     have hv : w.1.centroid ℝ id ∉ s := by
       intro hv
       apply hnot
-      rw [Section34Incident, ← singleton_centroid_eq_compactVertexIndex w,
+      rw [Incident, ← singleton_centroid_eq_compactVertexIndex w,
         Finset.coe_singleton, singleton_subset_iff]
       exact subset_convexHull ℝ _ hv
     obtain ⟨x, hx⟩ := hx

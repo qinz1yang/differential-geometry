@@ -106,47 +106,29 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.c
         (gradientFun (I := I) (G.metric t) (B.w k t) x) ≤
       cut.chi n t x * B.w (k + 1) t x +
         4 * cut.err n * B.w k t x := by
-  let a := gradientFun (I := I) (G.metric t) (cut.chi n t) x
-  let b := gradientFun (I := I) (G.metric t) (B.w k t) x
-  let c := (G.metric t).inner x a b
-  let p := cut.chi n t x * B.w (k + 1) t x
-  let q := 4 * cut.err n * B.w k t x
-  have hchi : 0 ≤ cut.chi n t x := (cut.range n t x ht).1
-  have herr : 0 ≤ cut.err n := cut.err_nonneg n
-  have hw : 0 ≤ B.w k t x := B.quantity_nonneg k t ht x
-  have hnext : 0 ≤ B.w (k + 1) t x := B.quantity_nonneg (k + 1) t ht x
-  have ha : (G.metric t).inner x a a ≤ cut.err n * cut.chi n t x := by
-    simpa [a] using cut.grad_sq_le n t ht htpos x
-  have hb : (G.metric t).inner x b b ≤ 4 * B.w k t x * B.w (k + 1) t x := by
-    simpa [b] using hgrad k hk t ht htpos x
-  have haa : 0 ≤ (G.metric t).inner x a a :=
-    DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) (G.metric t) x a
-  have hbb : 0 ≤ (G.metric t).inner x b b :=
-    DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) (G.metric t) x b
-  have hsq : c ^ 2 ≤ p * q := by
-    calc
-      c ^ 2 ≤
-          (G.metric t).inner x a a * (G.metric t).inner x b b := by
-        exact DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-          (I := I) (M := M) (G.metric t) x a b
-      _ ≤ (cut.err n * cut.chi n t x) *
-          (4 * B.w k t x * B.w (k + 1) t x) :=
-        mul_le_mul ha hb hbb (mul_nonneg herr hchi)
-      _ = p * q := by simp only [p, q]; ring
-  have hp : 0 ≤ p := mul_nonneg hchi hnext
-  have hq : 0 ≤ q := mul_nonneg (mul_nonneg (by norm_num) herr) hw
-  have hhalf : p * q ≤ ((p + q) / 2) ^ 2 := by
-    nlinarith [sq_nonneg (p - q)]
-  have habs : |c| ≤ (p + q) / 2 :=
-    abs_le_of_sq_le_sq (hsq.trans hhalf) (by positivity)
-  have hneg : -c ≤ (p + q) / 2 := (neg_le_abs c).trans habs
-  dsimp [c, p, q] at hneg ⊢
-  linarith
+  have h := DifferentialGeometry.Geometry.Operator.neg_two_mul_inner_gradient_pow_le
+      (g := G.metric t) (x := x)
+      (u := fun y => cut.chi n t y)
+      (w := gradientFun (I := I) (G.metric t) (B.w k t) x) (p := 0)
+      (a := 4 * B.w k t x) (b := B.w (k + 1) t x)
+      (ε := cut.err n) (δ := 1)
+      (cut.space_diff ht x) (cut.range n t x ht).1
+      (mul_nonneg (by norm_num) (B.quantity_nonneg k t ht x))
+      (B.quantity_nonneg (k + 1) t ht x)
+      (cut.err_nonneg n) (by norm_num)
+      (cut.grad_sq_le n t ht htpos x)
+      (hgrad k hk t ht htpos x)
+  have harg : (fun y : M => cut.chi n t y ^ (0 + 1)) = cut.chi n t := by
+    funext y
+    simp
+  rw [harg] at h
+  norm_num at h
+  ring_nf at h ⊢
+  exact h
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] [I.Boundaryless] in
+  [T2Space M] [I.Boundaryless]
+  [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) (n p : Nat)
@@ -155,91 +137,14 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.p
         (fun _ y => (0 : TangentSpace I y))
         (fun s y => (cut.chi n s y) ^ (p + 1)) t x ≤
       (((p + 1 : Nat) : Real) * cut.err n) * (cut.chi n t x) ^ p := by
-  induction p with
-  | zero =>
-      simpa using cut.parabolic_le n t ht htpos x
-  | succ p ih =>
-      have hu_time : DifferentiableWithinAt Real
-          (fun s : Real => (cut.chi n s x) ^ (p + 1)) (Set.Icc 0 T) t :=
-        (cut.time_diff n t ht htpos x).pow (p + 1)
-      have hv_time : DifferentiableWithinAt Real
-          (fun s : Real => cut.chi n s x) (Set.Icc 0 T) t :=
-        cut.time_diff n t ht htpos x
-      have hu_space : ∀ y : M,
-          MDifferentiableAt I 𝓘(Real, Real)
-            (fun z : M => (cut.chi n t z) ^ (p + 1)) y :=
-        fun y => (cut.space_diff ht y).pow (p + 1)
-      have hv_space : ∀ y : M,
-          MDifferentiableAt I 𝓘(Real, Real) (cut.chi n t) y :=
-        fun y => cut.space_diff ht y
-      have hu_grad : ∀ y : M,
-          MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
-            gradientFun (I := I) (G.metric t)
-              (fun q : M => (cut.chi n t q) ^ (p + 1)) z) y :=
-        fun y => gradientFun_mdiffAt (I := I) (G.metric t)
-          ((cut.space_smooth n t ht).pow (p + 1)) y
-      have hv_grad : ∀ y : M,
-          MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
-            gradientFun (I := I) (G.metric t) (cut.chi n t) z) y :=
-        fun y => cut.grad_diff ht y
-      have hmul := parabolic_mul (I := I) G T
-        (fun _ y => (0 : TangentSpace I y))
-        (fun s y => (cut.chi n s y) ^ (p + 1)) (cut.chi n) t x
-        hu_time hv_time hu_space hv_space hu_grad hv_grad
-      have hchi : 0 ≤ cut.chi n t x := (cut.range n t x ht).1
-      have hgrad := gradientFun_pow (I := I) (G.metric t)
-        (f := cut.chi n t) p (cut.space_diff (n := n) ht x)
-      have hinner : 0 ≤ (G.metric t).inner x
-          (gradientAt (I := I) G t
-            (fun y : M => (cut.chi n t y) ^ (p + 1)) x)
-          (gradientAt (I := I) G t (cut.chi n t) x) := by
-        simp only [gradientAt_eq, hgrad, map_smul,
-          smul_apply, smul_eq_mul]
-        exact mul_nonneg
-          (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hchi p))
-          (DifferentialGeometry.metric_inner_self_nonneg
-            (I := I) (M := M) (G.metric t) x
-              (gradientFun (I := I) (G.metric t) (cut.chi n t) x))
-      have hcross : -2 * (G.metric t).inner x
-          (gradientAt (I := I) G t
-            (fun y : M => (cut.chi n t y) ^ (p + 1)) x)
-          (gradientAt (I := I) G t (cut.chi n t) x) ≤ 0 :=
-        mul_nonpos_of_nonpos_of_nonneg (by norm_num) hinner
-      have hcut := cut.parabolic_le n t ht htpos x
-      have hcut_mul := mul_le_mul_of_nonneg_left hcut (pow_nonneg hchi (p + 1))
-      have hih_mul := mul_le_mul_of_nonneg_left ih hchi
-      calc
-        parabolicOperatorWithDrift (I := I) G T
-            (fun _ y => (0 : TangentSpace I y))
-            (fun s y => (cut.chi n s y) ^ (Nat.succ p + 1)) t x =
-            parabolicOperatorWithDrift (I := I) G T
-              (fun _ y => (0 : TangentSpace I y))
-              (fun s y => (cut.chi n s y) ^ (p + 1) * cut.chi n s y) t x := by
-                apply congrArg (fun u : Real → M → Real =>
-                  parabolicOperatorWithDrift (I := I) G T
-                    (fun _ y => (0 : TangentSpace I y)) u t x)
-                funext s y
-                rw [show Nat.succ p + 1 = (p + 1) + 1 by omega, pow_succ]
-        _ = (cut.chi n t x) ^ (p + 1) *
-              parabolicOperatorWithDrift (I := I) G T
-                (fun _ y => (0 : TangentSpace I y)) (cut.chi n) t x +
-            cut.chi n t x *
-              parabolicOperatorWithDrift (I := I) G T
-                (fun _ y => (0 : TangentSpace I y))
-                (fun s y => (cut.chi n s y) ^ (p + 1)) t x -
-            2 * (G.metric t).inner x
-              (gradientAt (I := I) G t
-                (fun y : M => (cut.chi n t y) ^ (p + 1)) x)
-              (gradientAt (I := I) G t (cut.chi n t) x) := hmul
-        _ ≤ (cut.chi n t x) ^ (p + 1) * cut.err n +
-            cut.chi n t x *
-              ((((p + 1 : Nat) : Real) * cut.err n) *
-                (cut.chi n t x) ^ p) := by
-              linarith
-        _ = (((Nat.succ p + 1 : Nat) : Real) * cut.err n) *
-            (cut.chi n t x) ^ Nat.succ p := by
-              simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one, pow_succ]
-              ring
+  simpa only [Pi.pow_apply] using
+    (DifferentialGeometry.Analysis.Parabolic.parabolic_pow_le_nhds
+      (I := I) (M := M) (G := G) (T := T)
+      (X := fun _ y => (0 : TangentSpace I y))
+      (u := cut.chi n) (t := t) (x := x) (b := cut.err n)
+      (cut.range n t x ht).1 (cut.time_diff n t ht htpos x)
+      (Filter.Eventually.of_forall fun y => cut.space_diff ht y)
+      (cut.grad_diff ht x) (cut.parabolic_le n t ht htpos x) p)
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
@@ -256,70 +161,20 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.p
       (1 / 2 : Real) * (cut.chi n t x) ^ (p + 1) * B.w (k + 1) t x +
         8 * (((p + 1 : Nat) : Real) ^ 2) * cut.err n *
           (cut.chi n t x) ^ p * B.w k t x := by
-  let a := gradientFun (I := I) (G.metric t) (cut.chi n t) x
-  let b := gradientFun (I := I) (G.metric t) (B.w k t) x
-  let c₀ := (G.metric t).inner x a b
-  let c := (G.metric t).inner x
-    (gradientFun (I := I) (G.metric t)
-      (fun y : M => (cut.chi n t y) ^ (p + 1)) x) b
-  let r : Real := ((p + 1 : Nat) : Real) * (cut.chi n t x) ^ p
-  let q₁ : Real := (1 / 2 : Real) * (cut.chi n t x) ^ (p + 1) * B.w (k + 1) t x
-  let q₂ : Real := 8 * (((p + 1 : Nat) : Real) ^ 2) * cut.err n *
-    (cut.chi n t x) ^ p * B.w k t x
-  have hchi : 0 ≤ cut.chi n t x := (cut.range n t x ht).1
-  have herr : 0 ≤ cut.err n := cut.err_nonneg n
-  have hw : 0 ≤ B.w k t x := B.quantity_nonneg k t ht x
-  have hnext : 0 ≤ B.w (k + 1) t x := B.quantity_nonneg (k + 1) t ht x
-  have ha : (G.metric t).inner x a a ≤ cut.err n * cut.chi n t x := by
-    simpa [a] using cut.grad_sq_le n t ht htpos x
-  have hb : (G.metric t).inner x b b ≤ 4 * B.w k t x * B.w (k + 1) t x := by
-    simpa [b] using hgrad k hk t ht htpos x
-  have haa : 0 ≤ (G.metric t).inner x a a :=
-    DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) (G.metric t) x a
-  have hbb : 0 ≤ (G.metric t).inner x b b :=
-    DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) (G.metric t) x b
-  have hsq₀ : c₀ ^ 2 ≤
-      (cut.err n * cut.chi n t x) *
-        (4 * B.w k t x * B.w (k + 1) t x) := by
-    calc
-      c₀ ^ 2 ≤ (G.metric t).inner x a a * (G.metric t).inner x b b := by
-        exact DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-          (I := I) (M := M) (G.metric t) x a b
-      _ ≤ (cut.err n * cut.chi n t x) *
-          (4 * B.w k t x * B.w (k + 1) t x) :=
-        mul_le_mul ha hb hbb (mul_nonneg herr hchi)
-  have hc : c = r * c₀ := by
-    dsimp [c, r, c₀, a]
-    rw [gradientFun_pow (I := I) (G.metric t)
-      (f := cut.chi n t) p (cut.space_diff (n := n) ht x)]
-    simp only [map_smul, smul_apply, smul_eq_mul]
-  have hr2 : 0 ≤ r ^ 2 := sq_nonneg r
-  have hsq : c ^ 2 ≤ q₁ * q₂ := by
-    rw [hc]
-    calc
-      (r * c₀) ^ 2 = r ^ 2 * c₀ ^ 2 := by ring
-      _ ≤ r ^ 2 * ((cut.err n * cut.chi n t x) *
-          (4 * B.w k t x * B.w (k + 1) t x)) :=
-        mul_le_mul_of_nonneg_left hsq₀ hr2
-      _ = q₁ * q₂ := by
-        dsimp [r, q₁, q₂]
-        rw [pow_succ]
-        ring
-  have hq₁ : 0 ≤ q₁ := by
-    dsimp [q₁]
-    positivity
-  have hq₂ : 0 ≤ q₂ := by
-    dsimp [q₂]
-    positivity
-  have hhalf : q₁ * q₂ ≤ ((q₁ + q₂) / 2) ^ 2 := by
-    nlinarith [sq_nonneg (q₁ - q₂)]
-  have habs : |c| ≤ (q₁ + q₂) / 2 :=
-    abs_le_of_sq_le_sq (hsq.trans hhalf) (by positivity)
-  have hneg : -c ≤ (q₁ + q₂) / 2 := (neg_le_abs c).trans habs
-  dsimp [c, q₁, q₂, b] at hneg ⊢
-  linarith
+  have h := DifferentialGeometry.Geometry.Operator.neg_two_mul_inner_gradient_pow_le
+    (g := G.metric t) (x := x)
+    (u := fun y => cut.chi n t y)
+    (w := gradientFun (I := I) (G.metric t) (B.w k t) x) (p := p)
+    (a := 4 * B.w k t x) (b := B.w (k + 1) t x)
+    (ε := cut.err n) (δ := (1 / 2 : Real))
+    (cut.space_diff ht x) (cut.range n t x ht).1
+    (mul_nonneg (by norm_num) (B.quantity_nonneg k t ht x))
+    (B.quantity_nonneg (k + 1) t ht x)
+    (cut.err_nonneg n) (by norm_num)
+    (cut.grad_sq_le n t ht htpos x)
+    (hgrad k hk t ht htpos x)
+  convert h using 1
+  all_goals ring
 
 end
 

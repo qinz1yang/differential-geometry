@@ -206,7 +206,7 @@ private abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace 
 open private projectiveQuotient_isLocalHomeomorph
   tautologicalLocalTrivialization tautologicalSectionTrivializationInv
   tautologicalSectionTrivializationInv_apply
-from DifferentialGeometry.Bundle.ProjectiveSpace.Tautological
+from DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
 local instance dihedralEndTautologicalContinuous : IsContinuousRiemannianBundle ℝ EndFiber := by
   refine ⟨fun p => innerSL ℝ, ?_, fun p v w => rfl⟩
   rw [continuous_iff_continuousAt]

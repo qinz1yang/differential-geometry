@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 set_option autoImplicit false
 

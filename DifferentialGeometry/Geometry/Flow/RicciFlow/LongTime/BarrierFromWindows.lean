@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hFront_of_collar_S95 {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem hFront_of_collar {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp) {Dc : ℝ}
     (hlocal : ∀ y ∈ frontier (range (H.event i).oldOutput),
       ∃ (b : (H.event i).RetainedBoundaryIndex)
@@ -31,7 +31,7 @@ theorem hFront_of_collar_S95 {H : ObservedHistory.{u}} {pp : CutoffParameters}
   obtain ⟨x, hx, hxe⟩ := hwin b c hc
   exact ⟨b, x, hxe, hx⟩
 
-theorem barrier_of_frontier_windows_S95 {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem barrier_of_frontier_windows {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp) {Dc : ℝ}
     (hFront : ∀ y ∈ frontier (range (H.event i).oldOutput),
       ∃ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
@@ -42,11 +42,11 @@ theorem barrier_of_frontier_windows_S95 {H : ObservedHistory.{u}} {pp : CutoffPa
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y) :
     U ⊆ interior (range (H.event i).oldOutput) := by
-  refine barrier_of_no_frontier_S88 hU hy hcross (Set.disjoint_left.mpr fun q hqU hqF => ?_)
+  refine barrier_of_no_frontier hU hy hcross (Set.disjoint_left.mpr fun q hqU hqF => ?_)
   obtain ⟨b, w, hw, hn⟩ := hFront q hqF
   exact hfree b w hn (hw ▸ hqU)
 
-theorem located_barrier_of_noCAP_S95 {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem located_barrier_of_noCAP {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
     (hFront : ∀ (j : Fin H.eventCount) (hj : T₀ - θ ≤ H.time j.succ),
@@ -76,12 +76,12 @@ theorem located_barrier_of_noCAP_S95 {H : ObservedHistory.{u}} {pp : CutoffParam
         U ⊆ interior (range (H.event i).oldOutput) := by
   intro i hW U hUb hU hs x y hy hc
   by_cases hi : T₀ - θ ≤ H.time i.succ
-  · refine barrier_of_frontier_windows_S95 (records i hi) (hFront i hi) hU ?_ hy hc
+  · refine barrier_of_frontier_windows (records i hi) (hFront i hi) hU ?_ hy hc
     intro b w hw hmem
     exact hno i (hAbs i hi hW U hUb hs ⟨b, w, hw, hmem⟩)
   · exact hold i hW hi U hUb hU hs x y hy hc
 
-theorem located_barrier_of_noCAP_young_S95 {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem located_barrier_of_noCAP_young {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (hyoung : ∀ i, W i → T₀ - θ ≤ H.time i.succ)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
@@ -103,10 +103,10 @@ theorem located_barrier_of_noCAP_young_S95 {H : ObservedHistory.{u}} {pp : Cutof
       ∀ (x : (H.event i).incoming.terminalRegularOpen) (y : (H.stage i.succ).Carrier),
         y ∈ U → (H.event i).RegularCrossing x.val y →
         U ⊆ interior (range (H.event i).oldOutput) :=
-  located_barrier_of_noCAP_S95 T₀ θ Dc r K W records hFront c CAPat hno hAbs
+  located_barrier_of_noCAP T₀ θ Dc r K W records hFront c CAPat hno hAbs
     (fun i hW hi => absurd (hyoung i hW) hi)
 
-theorem age_le_of_scalar_S95 {q a S c₀ θ τ r K : ℝ} (hq : 0 < q) (hc : 0 < c₀) (hr : 0 < r)
+theorem age_le_of_scalar {q a S c₀ θ τ r K : ℝ} (hq : 0 < q) (hc : 0 < c₀) (hr : 0 < r)
     (hτ : 0 < τ) (ha : a < τ * r ^ 2) (hS1 : c₀ * q ≤ S) (hS2 : S ≤ 9 * K / r ^ 2)
     (hτK : 9 * K * τ ≤ c₀ * θ) : a ≤ θ * q⁻¹ := by
   by_contra h

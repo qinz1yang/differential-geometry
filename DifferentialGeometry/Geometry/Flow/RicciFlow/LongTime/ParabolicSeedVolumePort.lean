@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionRecenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionVolumePort
+import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
 
 set_option autoImplicit false
 

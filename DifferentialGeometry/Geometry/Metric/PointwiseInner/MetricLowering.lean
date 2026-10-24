@@ -8,7 +8,7 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
 noncomputable section
 

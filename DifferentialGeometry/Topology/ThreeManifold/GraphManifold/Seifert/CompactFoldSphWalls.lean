@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Topology.GroupAction.Involution
 
 set_option autoImplicit false
 
@@ -18,7 +20,6 @@ theorem canon_of_oplus_sph {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
   rw [div_eq_iff (by positivity)]
   linear_combination (-1 : ℝ) * h
 
-
 theorem im_exp_mul_conj_eq_neg_sph (θ : ℝ) (w : ℂ) :
     (exp ((θ : ℂ) * I) * conj w).im = -(exp (-((θ : ℂ) * I)) * w).im := by
   rw [← CompactShape.conj_exp_neg_sph θ, ← map_mul, Complex.conj_im]
@@ -30,8 +31,6 @@ theorem one_le_normSq_one_add_sph {a : ℂ} (h : 0 ≤ a.re) : 1 ≤ Complex.nor
 namespace CompactShape
 
 variable {σ : CompactShape}
-
-
 
 section Spherical
 
@@ -63,11 +62,11 @@ theorem norm_rotOne_refl_one_sph (z : ℂ) : ‖σ.rotOne (σ.refl 1 z)‖ = ‖
 theorem norm_rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
   rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-    norm_exp_ofReal_mul_I, one_mul, one_mul]
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_zero_sph (z : ℂ) : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
   rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-    norm_exp_ofReal_mul_I, one_mul, one_mul]
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     ‖σ.rotTwo (σ.refl 2 z)‖ = ‖σ.rotTwo z‖ := by
@@ -143,23 +142,23 @@ omit hs in
 theorem sphReflNbhd_subset (i : Fin 3) (W : Set ℂ) : σ.sphReflNbhd i W ⊆ W := inter_subset_left
 
 theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W ⊆ σ.reflChart i) :
-    IsOpen (σ.sphReflNbhd i W) :=
-  ContinuousOn.isOpen_inter_preimage ((continuousOn_refl_sph hs i).mono hWc) hW hW
+    IsOpen (σ.sphReflNbhd i W) := by
+  simpa [sphReflNbhd] using
+    (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive
+      (isOpen_reflChart_sph hs i) (continuousOn_refl_sph hs i)
+      (fun z hz => refl_refl_sph hs i hz) hW hWc).1
 
 theorem refl_mapsTo_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
     MapsTo (σ.refl i) (σ.sphReflNbhd i W) (σ.sphReflNbhd i W) := by
-  intro z hz
-  refine ⟨hz.2, ?_⟩
-  change σ.refl i (σ.refl i z) ∈ W
-  rw [refl_refl_sph hs i (hWc hz.1)]
-  exact hz.1
+  simpa [sphReflNbhd] using
+    (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
+      (fun z hz => refl_refl_sph hs i hz) hWc)
 
 theorem mem_sphReflNbhd_of_wall (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) {z : ℂ}
     (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ σ.sphReflNbhd i W := by
-  refine ⟨hzW, ?_⟩
-  change σ.refl i z ∈ W
-  rw [refl_eq_self_sph hs i (hWc hzW) hw]
-  exact hzW
+  simpa [sphReflNbhd] using
+    (DifferentialGeometry.Topology.mem_inter_preimage_of_fixed hzW
+      (refl_eq_self_sph hs i (hWc hzW) hw))
 
 omit hs in
 theorem sphReflNbhd_subset_reflChart (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
@@ -177,7 +176,7 @@ theorem sphCanon_eq_of_oplus {j : Fin 3} {z : ℂ} {t τ' : ℝ} (h : σ.sphDist
   exact canon_of_oplus_sph (h ▸ σ.sphDist_nonneg j z) (sphTau_pos hs j).le ho
 
 theorem norm_rotOne_vertexTwo_sph : ‖σ.rotOne σ.vertexTwo‖ = σ.sphTOneTwo := by
-  rw [rotOne_vertexTwo_sph hs, norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [rotOne_vertexTwo_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph hs)]
 
 theorem norm_rotTwo_vertexOne_sph : ‖σ.rotTwo σ.vertexOne‖ = σ.sphTOneTwo := by
@@ -188,7 +187,7 @@ theorem norm_rotOne_zero_sph : ‖σ.rotOne 0‖ = σ.sphTOneThree := by
   rw [rotOne_zero_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneThree_pos_sph hs)]
 
 theorem norm_rotTwo_zero_sph : ‖σ.rotTwo 0‖ = σ.sphTTwoThree := by
-  rw [rotTwo_zero_sph hs, norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [rotTwo_zero_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
 
 theorem sphCanon_zero_vertexOne : σ.sphCanon 0 σ.vertexOne = -σ.sphTau 0 :=
@@ -345,7 +344,6 @@ theorem sphCanon_zero_lt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z �
     (sphCofZero_pos hs hd)
   linarith [sphCanon_add_one_wall hs hz hw]
 
-
 theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
   have hpos := HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)
@@ -424,7 +422,7 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
   set u := exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z with hu
   have him : u.im = 0 := im_rot_rotTwo_of_wallZero_sph hs hz hw
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
-    rw [hu, ← mul_assoc, exp_mul_exp_neg_sph, one_mul]
+    rw [hu, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hY : σ.sphSideTwo z = Real.sin σ.θ₂ * u.re := by
     rw [sphSideTwo, hW, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, him,
       mul_zero, zero_add]
@@ -433,7 +431,7 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
     have : 0 ≤ Real.sin σ.θ₂ * u.re := by rw [← hY]; exact s1
     exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos_sph).1 this
   have hn : ‖σ.rotTwo z‖ = u.re := by
-    rw [hW, norm_mul, norm_exp_ofReal_mul_I, one_mul]
+    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
     conv_lhs => rw [eq_ofReal_re_of_im_sph him]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre]
   rw [hY, hn]

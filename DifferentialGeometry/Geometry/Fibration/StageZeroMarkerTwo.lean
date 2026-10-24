@@ -39,7 +39,7 @@ local instance instMetricC_GAF7t2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageTwo_zeroMarker_GAF7
+theorem stageTwo_zeroMarker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -108,11 +108,11 @@ theorem gaf02_stageTwo_zeroMarker_GAF7
            (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p))),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have hdat := gafMarker_data_GAF7 P hΛ hΔ hLΛ hσs hσs1
-  have hin₀ := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 0 sel₀ hsel₀
-  have hin₁ := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 1 sel₁ hsel₁
-  have hloc0 := gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hzm := gaf02_stageOne_edgeZM_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
+  have hdat := gafMarker_data P hΛ hΔ hLΛ hσs hσs1
+  have hin₀ := gafStage_marker_inputs P hΔ hΛ hLΛ 0 sel₀ hsel₀
+  have hin₁ := gafStage_marker_inputs P hΔ hΛ hLΛ 1 sel₁ hsel₁
+  have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have hzm := stageOne_edgeZM P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ hc₀0 hc₀ hcum₁
   have hpert : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
         (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -120,8 +120,8 @@ theorem gaf02_stageTwo_zeroMarker_GAF7
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q := fun q =>
     (hcum₁ q).trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le)
   have hloc1 := fun q =>
-    (gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
-  have key := stage_markers_two_GAF7
+    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
+  have key := stage_markers_two
     (fun a => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun _ => norm_blockMarkerCLM_le _) (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a))
@@ -143,7 +143,7 @@ theorem gaf02_stageTwo_zeroMarker_GAF7
     (fun q => by convert hcum₂ q using 1)
   exact key
 
-theorem gaf02_stageThree_zeroMarker_GAF7
+theorem stageThree_zeroMarker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -247,12 +247,12 @@ theorem gaf02_stageThree_zeroMarker_GAF7
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)))),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have hdat := gafMarker_data_GAF7 P hΛ hΔ hLΛ hσs hσs1
-  have hin₀ := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 0 sel₀ hsel₀
-  have hin₁ := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 1 sel₁ hsel₁
-  have hin₂ := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 2 sel₂ hsel₂
-  have hloc0 := gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hzm := gaf02_stageOne_edgeZM_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
+  have hdat := gafMarker_data P hΛ hΔ hLΛ hσs hσs1
+  have hin₀ := gafStage_marker_inputs P hΔ hΛ hLΛ 0 sel₀ hsel₀
+  have hin₁ := gafStage_marker_inputs P hΔ hΛ hLΛ 1 sel₁ hsel₁
+  have hin₂ := gafStage_marker_inputs P hΔ hΛ hLΛ 2 sel₂ hsel₂
+  have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have hzm := stageOne_edgeZM P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ hc₀0 hc₀ hcum₁
   have hpert : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
         (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -260,8 +260,8 @@ theorem gaf02_stageThree_zeroMarker_GAF7
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q := fun q =>
     (hcum₁ q).trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le)
   have hloc1 := fun q =>
-    (gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
-  have h2 := gaf02_stageTwo_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
+    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
+  have h2 := stageTwo_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ sel₁ hsel₁ P₁ hP₁ hsg₁ hnear₁ hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁ hcum₁ hcum₂
   have hZM2 : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
@@ -273,7 +273,7 @@ theorem gaf02_stageThree_zeroMarker_GAF7
            (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)))| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h2.2.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := gaf02_familyZM_GAF7 P _ hZM2
+  have hfam := familyZM P _ hZM2
   have hpert2 : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1) P₁
         (gafStageTwoCutoff P.toLocalChartFamily P.zero)
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
@@ -282,8 +282,8 @@ theorem gaf02_stageThree_zeroMarker_GAF7
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q := fun q =>
     (hcum₂ q).trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le)
   have hloc2 := fun q =>
-    (gaf02_stageThree_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert2 hfam.2 q).1
-  have key := stage_markers_three_GAF7
+    (stageThree_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert2 hfam.2 q).1
+  have key := stage_markers_three
     (fun a => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun _ => norm_blockMarkerCLM_le _) (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a))

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
 import DifferentialGeometry.Geometry.Measure.LocalNoncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -48,7 +50,7 @@ private theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M
   rw [hd]
   rfl
 
-theorem exists_normalized_terminal_pointed_convergence_local_O3
+theorem exists_normalized_terminal_pointed_convergence_of_local_volume_test
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -127,7 +129,7 @@ theorem exists_normalized_terminal_pointed_convergence_local_O3
               (mfderiv ThreeModel ThreeModel (F'.map n) z v)
               (mfderiv ThreeModel ThreeModel (F'.map n) z v) ≤
             (1 + eps) * P.metric.inner z v v := by
-  have hvolLoc := normalized_inner_ball_volume_local_O3
+  have hvolLoc := exists_normalized_inner_ball_volume_of_local
     (M := fun n => (G n).terminalRegularOpen) (fun n => (L n).metric) x Q hQ hκ σ hσ hloc
   have hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ J : ℝ, 0 ≤ J →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
@@ -158,7 +160,7 @@ theorem exists_normalized_terminal_pointed_convergence_local_O3
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-theorem exists_nonnegative_local_flow_with_comparison_local_O3
+theorem exists_nonnegative_local_flow_with_comparison_of_local_volume_test
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -262,7 +264,7 @@ theorem exists_nonnegative_local_flow_with_comparison_local_O3
   let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
   let gQ (n : ℕ) : SmoothRiemannianMetric ThreeModel (G n).terminalRegularOpen :=
     scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric
-  have hconv := exists_normalized_terminal_pointed_convergence_local_O3
+  have hconv := exists_normalized_terminal_pointed_convergence_of_local_volume_test
     Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal one_pos
     hbuffer σ hκ hσ hloc
   dsimp only at hconv

@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,21 +36,21 @@ section CornerConst
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
-theorem circle_fibre_E_eq_OBDe (x y : R.circle.domain)
+theorem circle_fibre_E_eq (x y : R.circle.domain)
     (hxy : R.circle.proj y = R.circle.proj x) :
     C.toChain.E (x : W.Carrier) = C.toChain.E (y : W.Carrier) := by
   have hx : (x : W.Carrier) ∈ R.circle.fibre (R.circle.proj x) := ⟨x, rfl, rfl⟩
   have hy : (y : W.Carrier) ∈ R.circle.fibre (R.circle.proj x) := ⟨y, hxy, rfl⟩
-  have hset := C.circleFibre_set_OBD P R.circleFacts (R.circle.proj x)
+  have hset := C.circleFibre_set P R.circleFacts (R.circle.proj x)
   have hx' : (x : W.Carrier) ∈
       {y | C.toChain.stageMap 0 y = P.ιcircle (R.circle.proj x).1} := by
     rw [← hset]
@@ -61,14 +61,14 @@ theorem circle_fibre_E_eq_OBDe (x y : R.circle.domain)
     exact hy
   have h : C.toChain.stageMap 0 (x : W.Carrier) = C.toChain.stageMap 0 (y : W.Carrier) :=
     hx'.trans hy'.symm
-  rwa [C.stageMap_zero_eq_E_OBD, C.stageMap_zero_eq_E_OBD] at h
+  rwa [C.stageMap_zero_eq_E, C.stageMap_zero_eq_E] at h
 
-theorem cornerT_fibreConst_OBDe (x y : R.circle.domain) (hx : (x : W.Carrier) ∈ R.edge.source)
+theorem cornerT_fibreConst (x y : R.circle.domain) (hx : (x : W.Carrier) ∈ R.edge.source)
     (hy : (y : W.Carrier) ∈ R.edge.source) (hxy : R.circle.proj y = R.circle.proj x) :
     R.cornerT x = R.cornerT y := by
   have hxe : (x : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ hx
   have hye : (y : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ hy
-  have hE := C.circle_fibre_E_eq_OBDe P R x y hxy
+  have hE := C.circle_fibre_E_eq P R x y hxy
   have hT : C.toChain.heightRatio (x : W.Carrier) = C.toChain.heightRatio (y : W.Carrier) := by
     unfold BoundaryGaf02Chain.heightRatio BoundaryGaf02Chain.height BoundaryGaf02Chain.scale
     rw [hE]
@@ -79,7 +79,7 @@ theorem cornerT_fibreConst_OBDe (x y : R.circle.domain) (hx : (x : W.Carrier) �
   exact sub_left_inj.2 hHx
 
 include C in
-theorem zero_ratio_localConst_OBDe (i : Fin zc.zero.count) :
+theorem zero_ratio_localConst (i : Fin zc.zero.count) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ {x | zc.zero.ratio i x = 0} ⊆ Ω ∧
       ∀ x ∈ Ω, ∀ y ∈ Ω, C.toChain.E x = C.toChain.E y → zc.zero.ratio i x = zc.zero.ratio i y := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -94,19 +94,19 @@ theorem zero_ratio_localConst_OBDe (i : Fin zc.zero.count) :
     exact hx
   · intro x hx y hy hE
     rw [(hσ i).2, (hnear x hx).2, (hnear y hy).2]
-    unfold BoundaryGaf02Chain.zeroCoord_BIFc BoundaryGaf02Chain.zeroMarker_BIFc
+    unfold BoundaryGaf02Chain.zeroCoord BoundaryGaf02Chain.zeroMarker
     rw [hE]
 
 include C in
-theorem cusp_fn_const_OBDe (b : Fin S.packet.cusp.count) {x y : W.Carrier}
+theorem cusp_fn_const (b : Fin S.packet.cusp.count) {x y : W.Carrier}
     (hx : x ∈ (zc.cusp.near b : Set W.Carrier)) (hy : y ∈ (zc.cusp.near b : Set W.Carrier))
     (hE : C.toChain.E x = C.toChain.E y) : zc.cusp.cuspFn b x = zc.cusp.cuspFn b y := by
   rw [(zc.cusp_link b).2.2 x hx, (zc.cusp_link b).2.2 y hy]
-  unfold chainBoundaryU_BCG6K chainBoundaryV_BCG6K
+  unfold chainBoundaryU chainBoundaryV
   rw [hE]
 
 include C in
-theorem residual_localConst_nonNew_OBDe (Fl : R.slimPieces.ResidualFace)
+theorem residual_localConst_nonNew (Fl : R.slimPieces.ResidualFace)
     (hFl : ∀ en : R.slimPieces.NewEnd, Fl ≠ .inr en) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ R.slimPieces.residualSet Fl ⊆ Ω ∧
       ∀ x y : R.circle.domain,
@@ -115,26 +115,26 @@ theorem residual_localConst_nonNew_OBDe (Fl : R.slimPieces.ResidualFace)
         R.circle.proj y = R.circle.proj x →
         R.slimPieces.residualFn Fl x = R.slimPieces.residualFn Fl y := by
   rcases Fl with ⟨F | F, hF⟩ | en
-  · obtain ⟨Ω, hΩ, hsub, hconst⟩ := C.zero_ratio_localConst_OBDe (zc := zc) F.1
+  · obtain ⟨Ω, hΩ, hsub, hconst⟩ := C.zero_ratio_localConst (zc := zc) F.1
     refine ⟨Ω, hΩ, fun z hz => hsub ?_, fun x y hx hy hxy =>
-      hconst x hx.2 y hy.2 (C.circle_fibre_E_eq_OBDe P R x y hxy)⟩
-    exact R.slimPieces.residualFn_eq_zero_JN74 (.inl ⟨.inl F, hF⟩) hz
+      hconst x hx.2 y hy.2 (C.circle_fibre_E_eq P R x y hxy)⟩
+    exact R.slimPieces.residualFn_eq_zero (.inl ⟨.inl F, hF⟩) hz
   · obtain ⟨b, Fm, hFm⟩ := F
     refine ⟨(zc.cusp.near b : Set W.Carrier), (zc.cusp.near b).isOpen, fun z hz => ?_,
       fun x y hx hy hxy => ?_⟩
-    · exact R.slimPieces.residualSet_subset_residualNear_JN74 (.inl ⟨.inr ⟨b, Fm, hFm⟩, hF⟩) hz
-    · exact C.cusp_fn_const_OBDe (zc := zc) b hx.2 hy.2
-        (C.circle_fibre_E_eq_OBDe P R x y hxy)
+    · exact R.slimPieces.residualSet_subset_residualNear (.inl ⟨.inr ⟨b, Fm, hFm⟩, hF⟩) hz
+    · exact C.cusp_fn_const (zc := zc) b hx.2 hy.2
+        (C.circle_fibre_E_eq P R x y hxy)
   · exact absurd rfl (hFl en)
 
 include C in
-theorem exists_cornerDescent_nonNew_OBDe (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
+theorem exists_cornerDescent_nonNew (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
     (G : JunctionRimFacts74 P.stageGeometry P.cut R) (e : R.edge.EdgeEnd)
     (hlab : ∀ en : R.slimPieces.NewEnd, F.horizontal e ≠ .inr en) :
     Nonempty (CornerDescent74 F G e) := by
-  obtain ⟨Ω, hΩ, hsub, hconst⟩ := C.residual_localConst_nonNew_OBDe P R (F.horizontal e) hlab
-  refine exists_cornerDescent_loc_OBDe F G e Ω hΩ (fun x hx => hsub ?_)
-    (fun x y hx hy hxy => C.cornerT_fibreConst_OBDe P R x y hx hy hxy) hconst
+  obtain ⟨Ω, hΩ, hsub, hconst⟩ := C.residual_localConst_nonNew P R (F.horizontal e) hlab
+  refine exists_cornerDescent_loc F G e Ω hΩ (fun x hx => hsub ?_)
+    (fun x y hx hy hxy => C.cornerT_fibreConst P R x y hx hy hxy) hconst
   obtain ⟨z, ⟨hz1, hz2⟩, hzx⟩ := hx
   exact F.horizontal_disk e ⟨z, ⟨hz1, hz2.le⟩, hzx⟩
 

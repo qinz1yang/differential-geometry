@@ -11,14 +11,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepRhoPlus_future_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem sepRhoPlus_future {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     {σ N : ℝ} (hσ0 : 0 ≤ σ) (hσi : σ ≤ H.time i.succ) (hN : 1 ≤ N)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (hδ : p.delta (H.time i.succ) ^ 4 * (2 * N * max 1 (N * p.neckRadius 0 ^ 2)) ≤ 1) :
     N * max N (p.neckRadius σ ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
-  have hS := static_scale_gt_birth_P6HN R b hΛδ
+  have hS := static_scale_gt_birth R b hΛδ
   have ht : 0 ≤ H.time i.succ := hσ0.trans hσi
   have hρi := p.neckRadius_pos _ ht
   have hρσ := p.neckRadius_pos _ hσ0
@@ -74,7 +74,7 @@ theorem sepRhoPlus_future_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
       linarith
     exact h5.trans hS.le
 
-theorem hscaleK_of_sepRhoPlus_P6HN {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem hscaleK_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -91,7 +91,7 @@ theorem hscaleK_of_sepRhoPlus_P6HN {H : RetainedCoreHistory.{u}} {p : CutoffPara
   by_cases hiσ : H.time i.succ ≤ σ
   · exact hpast i hi b hiσ
   · have hlt : σ < H.time i.succ := lt_of_not_ge hiσ
-    exact sepRhoPlus_future_P6HN (records i hi) b hanti hσ0 hlt.le hN (hΛδ i hi hlt)
+    exact sepRhoPlus_future (records i hi) b hanti hσ0 hlt.le hN (hΛδ i hi hlt)
       (hδ i hi hlt)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

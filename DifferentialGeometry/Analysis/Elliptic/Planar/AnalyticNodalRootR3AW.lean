@@ -40,7 +40,7 @@ theorem shearEquivR3AW_apply (c d : ℝ) (hd : d ≠ 0) (q : ℝ × ℝ) :
     shearEquivR3AW c d hd q = (q.1, c * q.1 + d * q.2) := by
   simp [shearEquivR3AW]
 
-theorem hasFDerivAt_graphMap_R3AW {W : ℝ × ℝ → ℝ} {b : ℝ × ℝ} (hW : DifferentiableAt ℝ W b)
+theorem hasFDerivAt_graphMap {W : ℝ × ℝ → ℝ} {b : ℝ × ℝ} (hW : DifferentiableAt ℝ W b)
     (hd : fderiv ℝ W b (0, 1) ≠ 0) :
     HasFDerivAt (fun q : ℝ × ℝ => (q.1, W q))
       ((shearEquivR3AW (fderiv ℝ W b (1, 0)) (fderiv ℝ W b (0, 1)) hd :
@@ -60,7 +60,7 @@ theorem hasFDerivAt_graphMap_R3AW {W : ℝ × ℝ → ℝ} {b : ℝ × ℝ} (hW 
       ContinuousLinearMap.prod_apply]
     ring
 
-theorem exists_simple_root_arc_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
+theorem exists_simple_root_arc {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (hW : ContDiffOn ℝ ∞ W {q : ℝ × ℝ | |q.1| < ε}) {θs : ℝ}
     (h0 : W (0, θs) = 0) (hd : fderiv ℝ W (0, θs) (0, 1) ≠ 0) {η : ℝ} (hη : 0 < η) :
     ∃ η' : ℝ, 0 < η' ∧ η' ≤ η ∧ ∃ δ : ℝ, 0 < δ ∧ δ ≤ ε ∧ ∃ ϑ : ℝ → ℝ, ϑ 0 = θs ∧
@@ -80,7 +80,7 @@ theorem exists_simple_root_arc_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0
     fun q hq => contDiffAt_fst.prodMk (hWat q hq)
   have hfd : HasFDerivAt f ((shearEquivR3AW (fderiv ℝ W a (1, 0)) (fderiv ℝ W a (0, 1)) hd :
       (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ)) : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) a :=
-    hasFDerivAt_graphMap_R3AW ((hWat a haε).differentiableAt (by simp)) hd
+    hasFDerivAt_graphMap ((hWat a haε).differentiableAt (by simp)) hd
   let e : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
     (hfC a haε).toOpenPartialHomeomorph f hfd (by simp)
   have he : (e : ℝ × ℝ → ℝ × ℝ) = f := rfl
@@ -145,7 +145,7 @@ theorem exists_simple_root_arc_R3AW {W : ℝ × ℝ → ℝ} {ε : ℝ} (hε : 0
     have hbS := hball (Metric.ball_subset_ball hη'ρ hrb)
     have hndeg : fderiv ℝ W (e.symm (r, 0)) (0, 1) ≠ 0 := hbS.2
     have hbε : e.symm (r, 0) ∈ {q : ℝ × ℝ | |q.1| < ε} := hbS.1.2
-    have hfd' := hasFDerivAt_graphMap_R3AW ((hWat _ hbε).differentiableAt (by simp)) hndeg
+    have hfd' := hasFDerivAt_graphMap ((hWat _ hbε).differentiableAt (by simp)) hndeg
     have hcd : ContDiffAt ℝ ∞ e.symm (r, 0) :=
       e.contDiffAt_symm hrt (f₀' := shearEquivR3AW _ _ hndeg) hfd' (hfC _ hbε)
     have hcd2 : ContDiffAt ℝ ∞ ϑ r :=
@@ -213,7 +213,7 @@ theorem cholEquivR3AW_symm_apply (r s g : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) (z 
     (cholEquivR3AW r s g hr hs).symm z = ⟨1 / r * z.re, -g / (r * s) * z.re + 1 / s * z.im⟩ :=
   rfl
 
-theorem exists_normalizing_equiv_R3AW (m : Fin 2 → Fin 2 → ℝ) (hsymm : m 1 0 = m 0 1)
+theorem exists_normalizing_equiv (m : Fin 2 → Fin 2 → ℝ) (hsymm : m 1 0 = m 0 1)
     (h00 : 0 < m 0 0) (hdet : 0 < m 0 0 * m 1 1 - m 0 1 ^ 2) :
     ∃ T : ℂ ≃L[ℝ] ℂ,
       (∀ i j : Fin 2, ∑ l : Fin 2, ![Complex.re, Complex.im] i (T (![1, Complex.I] l)) *

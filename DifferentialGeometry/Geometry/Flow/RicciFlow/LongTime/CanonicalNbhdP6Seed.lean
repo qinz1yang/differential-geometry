@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,9 +13,9 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem physSeed_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem physSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
-    {a v : ℝ} (ha : 0 < a) (h : HasNormalizedSeed_S13 s p a v) :
+    {a v : ℝ} (ha : 0 < a) (h : HasNormalizedSeed s p a v) :
     (∀ q ∈ riemannianBallOf s.metric p (a * Real.sqrt s.time),
         SectionalBoundedBelowAt s.metric q (-((a * Real.sqrt s.time) ^ 2)⁻¹)) ∧
       ENNReal.ofReal (v * (a * Real.sqrt s.time) ^ 3) ≤
@@ -39,7 +40,7 @@ theorem physSeed_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [← hs] at h2
     exact (le_ballVolume_scaleMetric_iff hdim s.time⁻¹ hc).mp h2
 
-theorem hasSmall_of_traced_S23 {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem hasSmall_of_traced {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {ρ τ K r : ℝ} (h : H.isTracedRegion t p ρ τ K)
     (hr : 0 < r) (hrρ : r ≤ ρ) (hrτ : r ^ 2 ≤ τ) (hK0 : 0 ≤ K)
     (hK : K ≤ ((Real.sqrt 3 * r) ^ 2)⁻¹) :
@@ -51,7 +52,7 @@ theorem hasSmall_of_traced_S23 {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.ho
   obtain ⟨A, hA⟩ := htr x hx
   exact ⟨A, (A.isRmControlled_iff_isRmBoundedBy hr3).2 hA⟩
 
-theorem ball_norm_eq_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem ball_norm_eq {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
     (b : ℝ) :
     riemannianBallOf s.normalizedMetric p b =
@@ -66,14 +67,14 @@ theorem ball_norm_eq_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hs] at hb
   exact hb
 
-theorem normSeed_of_phys_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normSeed_of_phys {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
     {b w : ℝ}
     (hsec : ∀ q ∈ riemannianBallOf s.metric p (b * Real.sqrt s.time),
         SectionalBoundedBelowAt s.metric q (-((b * Real.sqrt s.time) ^ 2)⁻¹))
     (hvol : ENNReal.ofReal (w * (b * Real.sqrt s.time) ^ 3) ≤
         ballVolume s.metric p (b * Real.sqrt s.time)) :
-    HasNormalizedSeed_S13 s p b w := by
+    HasNormalizedSeed s p b w := by
   have ht := s.positive
   have hc : 0 < s.time⁻¹ := inv_pos.mpr ht
   have hs : Real.sqrt s.time⁻¹ * (b * Real.sqrt s.time) = b := by
@@ -83,7 +84,7 @@ theorem normSeed_of_phys_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · rw [show s.normalizedMetric = scaleMetric s.time⁻¹ hc s.metric from rfl,
       sectionalBoundedBelowAt_scaleMetric_iff hc]
     have hq' : q ∈ riemannianBallOf s.metric p (b * Real.sqrt s.time) := by
-      rw [← ball_norm_eq_S23]; exact hq
+      rw [← ball_norm_eq]; exact hq
     have h1 := hsec q hq'
     have hK : -(b ^ 2)⁻¹ * s.time⁻¹ = -((b * Real.sqrt s.time) ^ 2)⁻¹ := by
       rw [mul_pow, Real.sq_sqrt ht.le]; field_simp

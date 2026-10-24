@@ -29,9 +29,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace SlimCentreOn
 
-theorem isCompact_slab_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a : ℝ}
+theorem isCompact_slab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a : ℝ}
     (ha : a < 905 * 10 ^ 3 * Δ) :
-    IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord_BCG2 x| ≤ a} := by
+    IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} := by
   have hr := hρ j
   let P := c.packet
   let iZ := c.instZ
@@ -43,45 +43,10 @@ theorem isCompact_slab_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hr)
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
-  have h1 := P.toSlimChart.isCompact_closedSlab_FPRE ha
+  have h1 := P.toSlimChart.isCompact_closedSlab ha
   convert h1 using 1
   ext x
   exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 10 ^ 6 * Δ)).symm
-
-theorem standard_level_embedding_OWF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
-    (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (oM : DifferentialGeometry.ManifoldOrientation (𝓡 3) X 3) :
-    (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : ClosureSphere.{0} → X,
-      IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ e ∧
-        range e = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord_BCG2 x = a}) ∨
-    (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ e : Topology.Torus → X,
-      IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ e ∧
-        range e = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord_BCG2 x = a}) := by
-  have hr := hρ j
-  have hset : ∀ a : ℝ, {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace
-      j (10 ^ 6 * Δ) ∧ c.coord_BCG2 x = a} =
-        {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord_BCG2 x = a} := by
-    intro a
-    ext x
-    exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 10 ^ 6 * Δ))
-  let P := c.packet
-  let PM := c.model
-  let iZ := c.instZ
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hr)
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hr)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hr)
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
-  obtain ⟨Q⟩ := SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source_SSTD hK hΔ PM oM
-  rcases P.toSlimChart.exists_standard_level_embedding_SSTD.{0} hK hΔ PM Q with h | h
-  · refine Or.inl fun a ha => ?_
-    obtain ⟨e, he, hre⟩ := h a ha
-    exact ⟨e, he, hre.trans (hset a)⟩
-  · refine Or.inr fun a ha => ?_
-    obtain ⟨e, he, hre⟩ := h a ha
-    exact ⟨e, he, hre.trans (hset a)⟩
 
 end SlimCentreOn
 

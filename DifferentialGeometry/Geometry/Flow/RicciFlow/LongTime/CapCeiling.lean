@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem trace_transport_both_P6SB {H : ObservedHistory.{u}} {f l f' l' : Fin (H.eventCount + 1)}
+theorem trace_transport_both {H : ObservedHistory.{u}} {f l f' l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)
     (hf : f = f') (hl : l = l') (hx : HEq x x') (A : BackwardPointTrace H f l hle x) :
     ∃ A' : BackwardPointTrace H f' l' hle' x', ∀ (m m' : Fin (H.eventCount + 1)), m = m' →
@@ -30,7 +30,7 @@ theorem trace_transport_both_P6SB {H : ObservedHistory.{u}} {f l f' l' : Fin (H.
   subst hm
   exact HEq.rfl
 
-theorem RetainedCoreHistory.activeStage_eq_succ_P6SB (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.activeStage_eq_succ (K : RetainedCoreHistory.{u})
     (i j : Fin K.eventCount) (hl : i.succ ≤ j.castSucc) (a : Icc (0 : ℝ) K.toHistory.horizon)
     (ha : (a : ℝ) = K.time i.succ) : K.toHistory.activeStage a = i.succ := by
   have hlt : i.val + 1 < K.eventCount := by
@@ -46,16 +46,16 @@ theorem RetainedCoreHistory.activeStage_eq_succ_P6SB (K : RetainedCoreHistory.{u
     exact K.time_strictMono e.castSucc_lt_succ
   rw [K.activeStage_eq_of_mem_slab_P6SB e a h1 h2, he]
 
-theorem scalar_output_of_stage_P6SB (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem scalar_output_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.succ) (z : (H.stage m).Carrier)
     (z' : (H.stage i.succ).Carrier) (hz : HEq z z') :
     metricScalarAt (H.stageMetric m (H.time i.succ)) z =
       metricScalarAt (H.event i).outputMetric z' := by
   subst hm
   obtain rfl := eq_of_heq hz
-  rw [H.stageMetric_succ_time_C11G]
+  rw [H.stageMetric_succ_time]
 
-theorem ObservedHistory.capCeiling_of_firstExit_P6SB
+theorem ObservedHistory.capCeiling_of_firstExit
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -216,13 +216,13 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
     rw [haval]
     linarith [hRa n]
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
-    (K n).activeStage_eq_succ_P6SB i (j n) hl a haval
+    (K n).activeStage_eq_succ i (j n) hl a haval
   have hact_σ : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).eventCount := by
     rw [hact_σ]
     exact Fin.castSucc_lt_last (j n)
-  obtain ⟨A', hA'⟩ := trace_transport_both_P6SB ((K n).toHistory.activeStage_mono haσ) (y n)
+  obtain ⟨A', hA'⟩ := trace_transport_both ((K n).toHistory.activeStage_mono haσ) (y n)
     hact_a.symm hact_σ.symm (hyG n).symm A
   have hz : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
       (y n) ≤ 1 * R n := by
@@ -233,11 +233,11 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
     change riemannianEDistOf _ (y n) (y n) < ENNReal.ofReal (1 / Real.sqrt (R n))
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos one_pos (Real.sqrt_pos.mpr (hR n)))
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
     (Qb := Qb) (R := R n) (Rad := 1) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith)
     (by linarith)
   have hQb : max (max 1 Cg) 1 ≤ Qb := le_rfl
-  have hceil := ObservedHistory.scalar_le_two_mul_crossSlab_ceiling_CXJD (Cball := 1) (Qb := Qb)
+  have hceil := Topology.ObservedHistory.scalar_le_two_mul_crossSlab_ceiling (Cball := 1) (Qb := Qb)
     (T := T) (K := Qb * R n / κ ^ 2) (ℓ := κ / Real.sqrt (Qb * R n)) (D := 1) hC2
     (K n).toHistory (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n)
     (y n) (L n) (hR n) (hgood n) hQb hstep haS haσ hσlast haL hdepth hRa' hz A' hℓ hKℓ hℓr hKr
@@ -245,7 +245,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_P6SB
     (hprotC n a haS haσ (y n) A') hzy (hdσ n) hnum a le_rfl haσ
   have hpt := hA' i.succ ((K n).toHistory.activeStage a) hact_a.symm le_rfl hl
     ((K n).toHistory.activeStage_mono (le_refl a)) ((K n).toHistory.activeStage_mono haσ)
-  rw [scalar_output_of_stage_P6SB (K n).toHistory i hact_a _ _ hpt] at hceil
+  rw [scalar_output_of_stage (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -50,7 +50,7 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
     rw [le_inv_comm₀ (by linarith only [hH0]) hτ]
     rwa [one_div] at hτH
-  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
+  obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete hτ hτ1 hν
     (by linarith only [hν1]) ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
@@ -58,7 +58,7 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
     Ue₁ Ue₂ F E hEU hσL h3b hbH hb6 hs6 hμ j hj Tm _ t₀ ε₁ hε₁ φ
   have hρj := hρ j
   have hjU : j ∈ U₁ := hEU hj
-  obtain ⟨Y, mY, q, f, hc0, hval⟩ := E.exists_split_BCG1 hj
+  obtain ⟨Y, mY, q, f, hc0, hval⟩ := E.exists_split hj
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL j hjU
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) j 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
@@ -88,10 +88,10 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
     _ < 50 * τ' + μ * Δ := by linarith only [hmain, h2]
     _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
+theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -146,7 +146,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
     linarith only [this, hβ3pos]
-  obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 22 * Δ)
+  obtain ⟨hρ2, hband⟩ := P.reference_domain hεB4 hρ hΛ hlip hsmall (L := 22 * Δ)
     (C := 20 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ]) (by linarith only [hΛ20] : Λ * (20 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (22 * Δ)) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (20 * Δ * ρ j) := by
@@ -164,15 +164,15 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
     exact hεβ.trans (div_le_div_of_nonneg_right hβsqη (by norm_num))
   have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith only [hη19]
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith only [hη91]
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
+  have hKL := P.exists_kleinerLott_height hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (hEU hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -220,7 +220,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
         ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j η⁻¹ := by
     rw [hq₀j]
     exact himg
-  let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
+  let φ := @KleinerLottApprox.transportBall (W.pieceInterior ⊤) W.Carrier
     (WithLp 2 (ℝ × Topology.Torus)) ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj))
     ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
@@ -238,7 +238,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   rw [hfy] at h
   exact h
 
-theorem bcg02_edge_value_inherited_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edge_value_inherited {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -270,7 +270,7 @@ theorem bcg02_edge_value_inherited_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0
         ∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
             a * (F.edge.coord_BCG1 j hj y - F.edge.coord_BCG1 j hj j)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := bcg02_edge_value_on_BCG2 hθ hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := exists_sign_raw_alignment hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n ĝ hK hΛ
     hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hcN U₁ U₂ hU₁ F j hj bb

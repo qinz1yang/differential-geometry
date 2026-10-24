@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimSeam
+import DifferentialGeometry.Analysis.Real.StereographicHeight
+import DifferentialGeometry.Topology.LevelSet.Regular
 
 set_option autoImplicit false
 
@@ -9,14 +11,14 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem stereoHeight_lt_stereoHeight {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
-    (a - 4) / (a + 4) < (b - 4) / (b + 4) := by
-  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
-  nlinarith
+    (a - 4) / (a + 4) < (b - 4) / (b + 4) :=
+  DifferentialGeometry.Analysis.Real.stereoHeight_strictMonoOn (a := 4)
+    (by norm_num) ha (le_trans ha (le_of_lt hab)) hab
 
 theorem continuous_ambient_false : Continuous (cycleBallAmbient false) := by
   rw [← continuousOn_univ, ← cycleBallAmbient_source]
@@ -35,67 +37,17 @@ theorem exists_radial_path {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) :
 
 theorem mem_closure_height_above {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : sphereHeight x < c) :
-    x ∈ closure {z | sphereHeight x < sphereHeight z ∧ sphereHeight z < c} := by
-  obtain ⟨y, hy0, rfl, hpath⟩ := exists_radial_path hx
-  let f : ℝ → sphereW.Carrier := fun t => cycleBallAmbient false (t • y)
-  have hf : Continuous f := continuous_ambient_false.comp (continuous_id.smul continuous_const)
-  have hf1 : f 1 = cycleBallAmbient false y := by
-    change cycleBallAmbient false ((1 : ℝ) • y) = _
-    rw [one_smul]
-  have ht : Tendsto f (𝓝[>] 1) (𝓝 (cycleBallAmbient false y)) :=
-    hf1 ▸ (hf.tendsto 1).mono_left nhdsWithin_le_nhds
-  refine mem_closure_of_tendsto ht ?_
-  have hev1 : ∀ᶠ t in 𝓝[>] (1 : ℝ), sphereHeight (cycleBallAmbient false y) <
-      sphereHeight (f t) := by
-    refine eventually_nhdsWithin_of_forall fun t (ht1 : 1 < t) => ?_
-    have h0 := hpath 1 zero_le_one
-    rw [one_smul, one_pow, one_mul] at h0
-    change _ < sphereHeight (cycleBallAmbient false (t • y))
-    rw [h0, hpath t (by linarith)]
-    apply stereoHeight_lt_stereoHeight (sq_nonneg _)
-    have hn : 0 < ‖y‖ ^ 2 := by positivity
-    have ht2 : 1 < t ^ 2 := by nlinarith
-    calc ‖y‖ ^ 2 = 1 * ‖y‖ ^ 2 := by ring
-      _ < t ^ 2 * ‖y‖ ^ 2 := mul_lt_mul_of_pos_right ht2 hn
-  have hev2 : ∀ᶠ t in 𝓝[>] (1 : ℝ), sphereHeight (f t) < c := by
-    have hq : Tendsto (fun t => sphereHeight (f t)) (𝓝 1)
-        (𝓝 (sphereHeight (cycleBallAmbient false y))) :=
-      hf1 ▸ ((contMDiff_sphereHeight.continuous.comp hf).tendsto 1)
-    exact (hq.eventually (gt_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
-  exact hev1.and hev2
+    x ∈ closure {z | sphereHeight x < sphereHeight z ∧ sphereHeight z < c} :=
+  (DifferentialGeometry.Analysis.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
+    (f := sphereHeight) (x := x) (contMDiff_sphereHeight x)
+    (mfderiv_sphereHeight_ne_zero hx) c).1 hc
 
 theorem mem_closure_height_below {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) {c : ℝ}
     (hc : c < sphereHeight x) :
-    x ∈ closure {z | c < sphereHeight z ∧ sphereHeight z < sphereHeight x} := by
-  obtain ⟨y, hy0, rfl, hpath⟩ := exists_radial_path hx
-  let f : ℝ → sphereW.Carrier := fun t => cycleBallAmbient false (t • y)
-  have hf : Continuous f := continuous_ambient_false.comp (continuous_id.smul continuous_const)
-  have hf1 : f 1 = cycleBallAmbient false y := by
-    change cycleBallAmbient false ((1 : ℝ) • y) = _
-    rw [one_smul]
-  have ht : Tendsto f (𝓝[Ioo 0 1] 1) (𝓝 (cycleBallAmbient false y)) :=
-    hf1 ▸ (hf.tendsto 1).mono_left nhdsWithin_le_nhds
-  have : (𝓝[Ioo (0 : ℝ) 1] 1).NeBot := by
-    rw [← mem_closure_iff_nhdsWithin_neBot, closure_Ioo zero_ne_one]
-    exact ⟨zero_le_one, le_rfl⟩
-  refine mem_closure_of_tendsto ht ?_
-  have hev1 : ∀ᶠ t in 𝓝[Ioo 0 1] (1 : ℝ), sphereHeight (f t) <
-      sphereHeight (cycleBallAmbient false y) := by
-    refine eventually_nhdsWithin_of_forall fun t (ht1 : t ∈ Ioo (0 : ℝ) 1) => ?_
-    have h0 := hpath 1 zero_le_one
-    rw [one_smul, one_pow, one_mul] at h0
-    change sphereHeight (cycleBallAmbient false (t • y)) < _
-    rw [h0, hpath t ht1.1.le]
-    apply stereoHeight_lt_stereoHeight (by positivity)
-    have hn : 0 < ‖y‖ ^ 2 := by positivity
-    have ht2 : t ^ 2 < 1 := by nlinarith [ht1.1, ht1.2]
-    nlinarith
-  have hev2 : ∀ᶠ t in 𝓝[Ioo 0 1] (1 : ℝ), c < sphereHeight (f t) := by
-    have hq : Tendsto (fun t => sphereHeight (f t)) (𝓝 1)
-        (𝓝 (sphereHeight (cycleBallAmbient false y))) :=
-      hf1 ▸ ((contMDiff_sphereHeight.continuous.comp hf).tendsto 1)
-    exact (hq.eventually (lt_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
-  exact hev2.and hev1
+    x ∈ closure {z | c < sphereHeight z ∧ sphereHeight z < sphereHeight x} :=
+  (DifferentialGeometry.Analysis.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
+    (f := sphereHeight) (x := x) (contMDiff_sphereHeight x)
+    (mfderiv_sphereHeight_ne_zero hx) c).2 hc
 
 theorem not_mem_interior_of_mem_closure {X : Type*} [TopologicalSpace X] {A B : Set X} {x : X}
     (hx : x ∈ closure B) (hAB : Disjoint A B) : x ∉ interior A := by
@@ -131,43 +83,150 @@ theorem sphere_zero_union :
       change 3 / 5 - sphereHeight x ≤ 0
       linarith
 
+private theorem mfderiv_ne_zero_iff_mvfderiv_ne_zero {f : sphereW.Carrier → ℝ}
+    {x : sphereW.Carrier} :
+    mfderiv sphereW.model 𝓘(ℝ, ℝ) f x ≠ 0 ↔ mvfderiv sphereW.model f x ≠ 0 := by
+  have hmvf : mvfderiv sphereW.model f x =
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x)).toContinuousLinearMap.comp
+        (mfderiv sphereW.model 𝓘(ℝ, ℝ) f x) := rfl
+  constructor
+  · intro hmf hmv
+    apply hmf
+    ext v
+    apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x)).injective
+    have h := congrArg (fun L => L v) hmv
+    rw [hmvf, ContinuousLinearMap.comp_apply, zero_apply] at h
+    exact h
+  · intro hmv hmf
+    apply hmv
+    rw [hmvf, hmf]
+    exact ContinuousLinearMap.comp_zero _
+
+private theorem mvfderiv_shift_mul_ne_zero {c d : ℝ} (hcd : c ≠ d)
+    (hc : |c| < 1) (hd : |d| < 1) {x : sphereW.Carrier}
+    (hx : (sphereHeight x - c) * (sphereHeight x - d) = 0) :
+    mvfderiv sphereW.model
+      (fun y => (sphereHeight y - c) * (sphereHeight y - d)) x ≠ 0 := by
+  let F : sphereW.Carrier → ℝ := fun y => sphereHeight y - c
+  let G : sphereW.Carrier → ℝ := fun y => sphereHeight y - d
+  have hfac : sphereHeight x = c ∨ sphereHeight x = d := by
+    rcases mul_eq_zero.mp hx with h | h
+    · exact Or.inl (sub_eq_zero.mp h)
+    · exact Or.inr (sub_eq_zero.mp h)
+  have hne : mvfderiv sphereW.model sphereHeight x ≠ 0 :=
+    (mfderiv_ne_zero_iff_mvfderiv_ne_zero).1
+      (mfderiv_sphereHeight_ne_zero (x := x) (by
+        rcases hfac with h | h
+        · rw [h]; exact hc
+        · rw [h]; exact hd))
+  have hd1 : MDifferentiableAt sphereW.model 𝓘(ℝ, ℝ) F x :=
+    (contMDiff_sphereHeight.sub contMDiff_const).mdifferentiableAt (by simp)
+  have hd2 : MDifferentiableAt sphereW.model 𝓘(ℝ, ℝ) G x :=
+    (contMDiff_sphereHeight.sub contMDiff_const).mdifferentiableAt (by simp)
+  have hder1 : mvfderiv sphereW.model F x = mvfderiv sphereW.model sphereHeight x := by
+    change mvfderiv sphereW.model (sphereHeight - (fun _ : sphereW.Carrier => c)) x =
+      mvfderiv sphereW.model sphereHeight x
+    rw [mvfderiv_sub (contMDiff_sphereHeight.mdifferentiableAt (by simp)) mdifferentiableAt_const,
+      mvfderiv_const, sub_zero]
+  have hder2 : mvfderiv sphereW.model G x = mvfderiv sphereW.model sphereHeight x := by
+    change mvfderiv sphereW.model (sphereHeight - (fun _ : sphereW.Carrier => d)) x =
+      mvfderiv sphereW.model sphereHeight x
+    rw [mvfderiv_sub (contMDiff_sphereHeight.mdifferentiableAt (by simp)) mdifferentiableAt_const,
+      mvfderiv_const, sub_zero]
+  rcases hfac with hx1 | hx1
+  · change mvfderiv sphereW.model (F * G) x ≠ 0
+    rw [mvfderiv_mul hd1 hd2, hder1, hder2]
+    rw [show F x = 0 by simp [F, hx1]]
+    rw [zero_smul, zero_add]
+    exact smul_ne_zero (by simp only [G, hx1]; exact sub_ne_zero.mpr hcd) hne
+  · change mvfderiv sphereW.model (F * G) x ≠ 0
+    rw [show F * G = G * F by funext y; simp only [Pi.mul_apply]; ring]
+    rw [mvfderiv_mul hd2 hd1, hder1, hder2]
+    rw [show G x = 0 by simp [G, hx1]]
+    rw [zero_smul, zero_add]
+    exact smul_ne_zero (by simp only [F, hx1]; exact sub_ne_zero.mpr (Ne.symm hcd)) hne
+
+private theorem mfderiv_shift_mul_ne_zero {c d : ℝ} (hcd : c ≠ d)
+    (hc : |c| < 1) (hd : |d| < 1) {x : sphereW.Carrier}
+    (hx : (sphereHeight x - c) * (sphereHeight x - d) = 0) :
+    mfderiv sphereW.model 𝓘(ℝ, ℝ)
+      (fun y => (sphereHeight y - c) * (sphereHeight y - d)) x ≠ 0 :=
+  (mfderiv_ne_zero_iff_mvfderiv_ne_zero).2
+    (mvfderiv_shift_mul_ne_zero hcd hc hd hx)
+
 theorem sphere_interior_zero :
     interior ({x : sphereW.Carrier | sphereHeight x ≤ -15 / 17} ∪ {x | 3 / 5 ≤ sphereHeight x}) =
       {x | sphereHeight x < -15 / 17} ∪ {x | 3 / 5 < sphereHeight x} := by
-  have hc := contMDiff_sphereHeight.continuous
-  apply Subset.antisymm
-  · intro x hx
-    rcases interior_subset hx with h | h
-    · change sphereHeight x ≤ -15 / 17 at h
-      rcases h.lt_or_eq with h' | h'
-      · exact Or.inl h'
-      · exfalso
-        have hx1 : |sphereHeight x| < 1 := by rw [h', abs_lt]; constructor <;> norm_num
-        refine not_mem_interior_of_mem_closure
-          (mem_closure_height_above hx1 (c := 3 / 5) (by rw [h']; norm_num)) ?_ hx
-        rw [Set.disjoint_left]
-        rintro z (hz | hz) ⟨hz1, hz2⟩
-        · change sphereHeight z ≤ -15 / 17 at hz
-          linarith
-        · change 3 / 5 ≤ sphereHeight z at hz
-          linarith
-    · change 3 / 5 ≤ sphereHeight x at h
-      rcases h.lt_or_eq with h' | h'
-      · exact Or.inr h'
-      · exfalso
-        have hx1 : |sphereHeight x| < 1 := by rw [← h', abs_lt]; constructor <;> norm_num
-        refine not_mem_interior_of_mem_closure
-          (mem_closure_height_below hx1 (c := -15 / 17) (by rw [← h']; norm_num)) ?_ hx
-        rw [Set.disjoint_left]
-        rintro z (hz | hz) ⟨hz1, hz2⟩
-        · change sphereHeight z ≤ -15 / 17 at hz
-          linarith
-        · change 3 / 5 ≤ sphereHeight z at hz
-          linarith
-  · exact interior_maximal (union_subset_union
-      (fun x hx => show sphereHeight x ≤ -15 / 17 from le_of_lt hx)
-      (fun x hx => show 3 / 5 ≤ sphereHeight x from le_of_lt hx))
-      ((isOpen_lt hc continuous_const).union (isOpen_lt continuous_const hc))
+  let g : sphereW.Carrier → ℝ := fun x =>
+    (sphereHeight x - (-15 / 17)) * (sphereHeight x - 3 / 5)
+  have hg : ContMDiff sphereW.model 𝓘(ℝ, ℝ) ∞ (fun x => -g x) :=
+    ((contMDiff_sphereHeight.sub contMDiff_const).mul
+      (contMDiff_sphereHeight.sub contMDiff_const)).neg
+  have hreg : ∀ x, -g x = 0 → mfderiv sphereW.model 𝓘(ℝ, ℝ) (fun y => -g y) x ≠ 0 := by
+    intro x hx
+    have hx' : g x = 0 := neg_eq_zero.mp hx
+    have hne := mfderiv_shift_mul_ne_zero (c := -15 / 17) (d := 3 / 5)
+      (by norm_num) (by norm_num) (by norm_num) hx'
+    change mfderiv sphereW.model 𝓘(ℝ, ℝ) (-g) x ≠ 0
+    rw [mfderiv_neg]
+    exact neg_ne_zero.mpr hne
+  have h := DifferentialGeometry.Analysis.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
+    (f := fun x => -g x) hg hreg
+  have hleft : {y | -g y ≤ 0} =
+      ({x : sphereW.Carrier | sphereHeight x ≤ -15 / 17} ∪
+        {x | 3 / 5 ≤ sphereHeight x}) := by
+    ext x
+    change -g x ≤ 0 ↔ sphereHeight x ≤ -15 / 17 ∨ 3 / 5 ≤ sphereHeight x
+    constructor
+    · intro hx
+      by_cases h1 : sphereHeight x ≤ -15 / 17
+      · exact Or.inl h1
+      · right
+        by_contra h2
+        push Not at h1 h2
+        have hneg : (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) < 0 :=
+          mul_neg_of_pos_of_neg (by linarith) (by linarith)
+        simp only [g] at hx
+        linarith
+    · rintro (hx | hx)
+      · have hnonneg : 0 ≤ (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) :=
+          mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
+        simp only [g]
+        linarith
+      · have hnonneg : 0 ≤ (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) :=
+          mul_nonneg (by linarith) (by linarith)
+        simp only [g]
+        linarith
+  have hright : {y | -g y < 0} =
+      ({x : sphereW.Carrier | sphereHeight x < -15 / 17} ∪
+        {x | 3 / 5 < sphereHeight x}) := by
+    ext x
+    change -g x < 0 ↔ sphereHeight x < -15 / 17 ∨ 3 / 5 < sphereHeight x
+    constructor
+    · intro hx
+      by_cases h1 : sphereHeight x < -15 / 17
+      · exact Or.inl h1
+      · right
+        by_contra h2
+        push Not at h1 h2
+        have hnonpos : (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
+        simp only [g] at hx
+        ring_nf at hx
+        linarith
+    · rintro (hx | hx)
+      · have hpos : 0 < (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) :=
+          mul_pos_of_neg_of_neg (by linarith) (by linarith)
+        simp only [g]
+        ring_nf
+        linarith
+      · have hpos : 0 < (sphereHeight x + 15 / 17) * (sphereHeight x - 3 / 5) :=
+          mul_pos (by linarith) (by linarith)
+        simp only [g]
+        ring_nf
+        linarith
+  rw [← hleft, ← hright]
+  exact h
 
 theorem sphere_regionM1 :
     regionM1 sphereZeroDomains sphereCuspCores =
@@ -178,7 +237,7 @@ theorem sphere_regionM1 :
 
 theorem sphereSlimPieces_union :
     sphereSlimPieces.union = {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x ≤ -3 / 5} := by
-  rw [SlimPiecesV2.union, ← range_slimMap]
+  rw [SlimPieces.union, ← range_slimMap]
   ext x
   simp only [mem_iUnion]
   constructor
@@ -230,7 +289,7 @@ theorem sphere_regionM2 :
   · rintro ⟨h1, h2⟩
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
-theorem sphere_slim_M2 :
+theorem sphere_slim :
     sphereSlimPieces.union ∩ regionM2 sphereSlimPieces =
       ⋃ e : sphereSlimPieces.NewEnd, sphereSlimPieces.endSet e.1 := by
   rw [sphereSlimPieces_union, sphere_regionM2]
@@ -247,7 +306,7 @@ theorem sphere_slim_M2 :
     rw [he]
     norm_num
 
-theorem sphere_shared_removed (σ : ActualSharedFace sphereSlimPieces) :
+theorem sphere_shared_removed (σ : SharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆
       relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
   rw [eq_sphereSharedFace σ, sphereSharedFace_set, sphere_relInt_slim]
@@ -257,43 +316,73 @@ theorem sphere_shared_removed (σ : ActualSharedFace sphereSlimPieces) :
   rw [hx]
   norm_num
 
-theorem sphere_interior_M2 :
+theorem sphere_interior :
     interior {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} =
       {x | -3 / 5 < sphereHeight x ∧ sphereHeight x < 3 / 5} := by
-  have hc := contMDiff_sphereHeight.continuous
-  apply Subset.antisymm
-  · intro x hx
-    obtain ⟨h1, h2⟩ := interior_subset hx
-    refine ⟨?_, ?_⟩
-    · rcases h1.lt_or_eq with h' | h'
-      · exact h'
-      · exfalso
-        have hx1 : |sphereHeight x| < 1 := by rw [← h', abs_lt]; constructor <;> norm_num
-        refine not_mem_interior_of_mem_closure
-          (mem_closure_height_below hx1 (c := -1) (by rw [← h']; norm_num)) ?_ hx
-        rw [Set.disjoint_left]
-        rintro z ⟨hz1, -⟩ ⟨-, hz2⟩
-        rw [← h'] at hz2
+  let g : sphereW.Carrier → ℝ := fun x =>
+    (sphereHeight x - (-3 / 5)) * (sphereHeight x - 3 / 5)
+  have hg : ContMDiff sphereW.model 𝓘(ℝ, ℝ) ∞ g :=
+    (contMDiff_sphereHeight.sub contMDiff_const).mul
+      (contMDiff_sphereHeight.sub contMDiff_const)
+  have hreg : ∀ x, g x = 0 → mfderiv sphereW.model 𝓘(ℝ, ℝ) g x ≠ 0 := by
+    intro x hx
+    exact mfderiv_shift_mul_ne_zero (c := -3 / 5) (d := 3 / 5)
+      (by norm_num) (by norm_num) (by norm_num) hx
+  have h := DifferentialGeometry.Analysis.interior_setOf_le_eq_setOf_lt (I := sphereW.model)
+    (f := g) hg hreg
+  have hleft : {y | g y ≤ 0} =
+      {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
+    ext x
+    change g x ≤ 0 ↔ -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5
+    constructor
+    · intro hx
+      constructor
+      · by_contra h1
+        push Not at h1
+        have hpos : 0 < (sphereHeight x + 3 / 5) * (sphereHeight x - 3 / 5) :=
+          mul_pos_of_neg_of_neg (by linarith) (by linarith)
+        simp only [g] at hx
         linarith
-    · rcases h2.lt_or_eq with h' | h'
-      · exact h'
-      · exfalso
-        have hx1 : |sphereHeight x| < 1 := by rw [h', abs_lt]; constructor <;> norm_num
-        refine not_mem_interior_of_mem_closure
-          (mem_closure_height_above hx1 (c := 1) (by rw [h']; norm_num)) ?_ hx
-        rw [Set.disjoint_left]
-        rintro z ⟨-, hz1⟩ ⟨hz2, -⟩
-        rw [h'] at hz2
+      · by_contra h1
+        push Not at h1
+        have hpos : 0 < (sphereHeight x + 3 / 5) * (sphereHeight x - 3 / 5) :=
+          mul_pos (by linarith) (by linarith)
+        simp only [g] at hx
         linarith
-  · exact interior_maximal (fun x hx => ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
-      ((isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const))
+    · rintro ⟨h1, h2⟩
+      simp only [g]
+      exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
+  have hright : {y | g y < 0} =
+      {x : sphereW.Carrier | -3 / 5 < sphereHeight x ∧ sphereHeight x < 3 / 5} := by
+    ext x
+    change g x < 0 ↔ -3 / 5 < sphereHeight x ∧ sphereHeight x < 3 / 5
+    constructor
+    · intro hx
+      constructor
+      · by_contra h1
+        push Not at h1
+        have hnonneg : 0 ≤ (sphereHeight x + 3 / 5) * (sphereHeight x - 3 / 5) :=
+          mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
+        simp only [g] at hx
+        linarith
+      · by_contra h1
+        push Not at h1
+        have hnonneg : 0 ≤ (sphereHeight x + 3 / 5) * (sphereHeight x - 3 / 5) :=
+          mul_nonneg (by linarith) (by linarith)
+        simp only [g] at hx
+        linarith
+    · rintro ⟨h1, h2⟩
+      simp only [g]
+      exact mul_neg_of_pos_of_neg (by linarith) (by linarith)
+  rw [← hleft, ← hright]
+  exact h
 
-theorem sphere_frontier_M2 :
+theorem sphere_frontier :
     frontier (regionM2 sphereSlimPieces) = sphereSlimPieces.boundaryM2 := by
   have hc := contMDiff_sphereHeight.continuous
   have hcl : IsClosed {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} :=
     (isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const)
-  rw [sphere_regionM2, sphere_boundaryM2, frontier, sphere_interior_M2, hcl.closure_eq]
+  rw [sphere_regionM2, sphere_boundaryM2, frontier, sphere_interior, hcl.closure_eq]
   ext x
   simp only [Set.mem_sdiff, mem_ofPred_eq, mem_union, not_and, not_lt]
   constructor
@@ -318,11 +407,11 @@ theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs 
   rw [sphere_relInt_slim]
   exact ⟨hS.1, by linarith⟩
 
-theorem sphereSharedSeam_target_disjoint_M2 :
+theorem sphereSharedSeam_target_disjoint :
     Disjoint sphereSharedSeam.collar.target (regionM2 sphereSlimPieces) := by
   rw [sphere_regionM2, Set.disjoint_left]
   rintro x hx ⟨h1, -⟩
   have := sphereHeight_le_of_mem_sharedSeam hx
   linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

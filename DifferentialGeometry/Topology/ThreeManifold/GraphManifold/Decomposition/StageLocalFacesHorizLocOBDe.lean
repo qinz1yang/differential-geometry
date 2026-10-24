@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModelOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
+import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -20,7 +21,7 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-theorem fibre_subset_residualSet_loc_OBDe (Fl : R.slimPieces.ResidualFace) (Ω : Set W.Carrier)
+theorem fibre_subset_residualSet_loc (Fl : R.slimPieces.ResidualFace) (Ω : Set W.Carrier)
     (hΩF : R.slimPieces.residualSet Fl ⊆ Ω) {c : R.circle.Base}
     (hconstH : ∀ x y : R.circle.domain,
       (x : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) ∩ Ω →
@@ -32,48 +33,33 @@ theorem fibre_subset_residualSet_loc_OBDe (Fl : R.slimPieces.ResidualFace) (Ω :
       ∀ y ∈ O, R.slimPieces.residualFn Fl y = 0 → y ∈ R.slimPieces.residualSet Fl)
     {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.circle.fibre c) (hx₀F : x₀ ∈ R.slimPieces.residualSet Fl) :
     R.circle.fibre c ⊆ R.slimPieces.residualSet Fl := by
-  classical
-  choose! O hOo hxO hOn hOz using hmodel
-  have hFc := R.slimPieces.isClosed_residualSet_JN74 Fl
-  have hK : IsCompact (R.circle.fibre c ∩ R.slimPieces.residualSet Fl) :=
-    (R.circle.isCompact_fibre_GTR c).inter_right hFc
-  have : CompactSpace ↥(R.circle.fibre c ∩ R.slimPieces.residualSet Fl) :=
-    isCompact_iff_compactSpace.1 hK
-  have : Nonempty ↥(R.circle.fibre c ∩ R.slimPieces.residualSet Fl) := ⟨⟨x₀, hx₀, hx₀F⟩⟩
-  let T : Set W.Carrier := ⋃ x ∈ R.circle.fibre c ∩ R.slimPieces.residualSet Fl, O x
-  have hT : IsOpen T := isOpen_biUnion fun x hx => hOo x hx.2
-  have hrange := R.circle.range_eq_fibre_GRIM
-    (fun x : ↥(R.circle.fibre c ∩ R.slimPieces.residualSet Fl) => (x : W.Carrier))
-    continuous_subtype_val (c := c)
-    (by rintro _ ⟨x, rfl⟩; exact x.2.1) hT
-    (by
-      rintro _ ⟨x, rfl⟩
-      exact mem_biUnion x.2 (hxO x x.2.2))
-    (by
-      rintro y ⟨hyc, hyT⟩
-      obtain ⟨x, hx, hyO⟩ := mem_iUnion₂.1 hyT
-      obtain ⟨y', hy'c, rfl⟩ := hyc
-      obtain ⟨x', hx'c, hxx'⟩ := hx.1
-      have hxn : (x : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) ∩ Ω :=
-        ⟨R.slimPieces.residualSet_subset_residualNear_JN74 Fl hx.2, hΩF hx.2⟩
-      have hyn : (y' : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) ∩ Ω :=
-        hOn x hx.2 hyO
-      have hx0 : R.slimPieces.residualFn Fl x = 0 := R.slimPieces.residualFn_eq_zero_JN74 Fl hx.2
-      have hpp : R.circle.proj y' = R.circle.proj x' := by
-        have h1 : R.circle.proj y' = c := hy'c
-        have h2 : R.circle.proj x' = c := hx'c
-        rw [h1, h2]
-      have hx'x : (x' : W.Carrier) = x := hxx'
-      have hyz := hconstH x' y' (hx'x ▸ hxn) hyn hpp
-      rw [hx'x] at hyz
-      have hy0 : R.slimPieces.residualFn Fl y' = 0 := by rw [← hyz, hx0]
-      exact ⟨⟨(y' : W.Carrier), ⟨y', hy'c, rfl⟩, hOz x hx.2 y' hyO hy0⟩, rfl⟩)
-  intro y hy
-  rw [← hrange] at hy
-  obtain ⟨z, rfl⟩ := hy
-  exact z.2.2
+  let F : Set W.Carrier := R.slimPieces.residualSet Fl
+  have hF : IsClosed (Subtype.val ⁻¹' F : Set R.circle.domain) :=
+    (R.slimPieces.isClosed_residualSet Fl).preimage continuous_subtype_val
+  have hloc : ∀ x ∈ (Subtype.val ⁻¹' F : Set R.circle.domain),
+      ∃ O : Set R.circle.domain, IsOpen O ∧ x ∈ O ∧
+        O ∩ R.circle.proj ⁻¹' {R.circle.proj x} ⊆ Subtype.val ⁻¹' F := by
+    intro x hx
+    obtain ⟨O, hO, hxO, hOn, hOz⟩ := hmodel x.1 hx
+    refine ⟨Subtype.val ⁻¹' O, hO.preimage continuous_subtype_val, hxO, ?_⟩
+    rintro y ⟨hyO, hyp⟩
+    have hy0 : R.slimPieces.residualFn Fl y = 0 := by
+      rw [← hconstH x y ⟨R.slimPieces.residualSet_subset_residualNear Fl hx, hΩF hx⟩
+        (hOn hyO) hyp, R.slimPieces.residualFn_eq_zero Fl hx]
+    exact hOz y hyO hy0
+  have hne : (R.circle.proj ⁻¹' {c} ∩ Subtype.val ⁻¹' F).Nonempty := by
+    obtain ⟨x, hx, rfl⟩ := hx₀
+    exact ⟨x, hx, hx₀F⟩
+  have hconn : IsPreconnected (R.circle.proj ⁻¹' {c}) := by
+    apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
+    exact (R.circle.isConnected_fibre c).isPreconnected
+  have hsub := DifferentialGeometry.Topology.subset_of_isClosed_of_locally_saturated_fibre
+    (p := R.circle.proj) (F := Subtype.val ⁻¹' F) hF hloc hne hconn
+  rintro y hy
+  obtain ⟨x, hx, rfl⟩ := hy
+  exact hsub hx
 
-theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
+theorem localFaces_horizontal_loc (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -114,7 +100,7 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
     exact ⟨O ∩ Ω, ho.inter hΩ, ⟨hxo, hΩF hx⟩, fun y hy => ⟨hOn hy.1, hy.2⟩,
       fun y hy => hM y hy.1, fun y hy h0 => hz y hy.1 h0⟩
   have hfibF : R.circle.fibre c ⊆ R.slimPieces.residualSet Fl :=
-    R.fibre_subset_residualSet_loc_OBDe Fl Ω hΩF hconstH
+    R.fibre_subset_residualSet_loc Fl Ω hΩF hconstH
       (fun x hx => by
         obtain ⟨O, ho, hxo, hOn, -, hz⟩ := hmodel x hx
         exact ⟨O, ho, hxo, hOn, hz⟩) hx₀ hx₀F
@@ -132,7 +118,7 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
     intro x hx
     have hxf : (x : W.Carrier) ∈ R.circle.fibre c := ⟨x, hx, rfl⟩
     exact ⟨hfibP hxf, hnoE _ hxf⟩
-  obtain ⟨V, hVo, hcV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset_EFC hcl
+  obtain ⟨V, hVo, hcV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' O₀ : Set R.circle.domain))
     ((isOpen_interior.inter hEc.isOpen_compl).preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial
@@ -143,14 +129,14 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
     interior_subset (hO x hx).1
   have hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (R.slimPieces.residualFn Fl)
       (R.circle.tube (Vo : Set R.circle.Base)) := by
-    refine (R.slimPieces.residualFn_contMDiffOn_JN74 Fl).mono ?_
+    refine (R.slimPieces.residualFn_contMDiffOn Fl).mono ?_
     rintro _ ⟨x, hx, rfl⟩
     exact (hP x hx).1.1
   have hconst : ∀ x y : R.circle.domain, R.circle.proj x ∈ Vo →
       R.circle.proj y = R.circle.proj x →
       R.slimPieces.residualFn Fl x.1 = R.slimPieces.residualFn Fl y.1 := fun x y hx hxy =>
     hconstH x y (hP x hx).1 (hP y (by rw [hxy]; exact hx)).1 hxy
-  obtain ⟨hb, hbsm, hbdesc⟩ := exists_descended_of_fibreConst_JN74 R.circle Vo
+  obtain ⟨hb, hbsm, hbdesc⟩ := exists_descended_of_fibreConst R.circle Vo
     (R.slimPieces.residualFn Fl) hf hconst
   have hsign : ∀ x : R.circle.domain, R.circle.proj x ∈ V →
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.slimPieces.residualFn Fl x) := by
@@ -162,10 +148,10 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
     exact ⟨fun h => h.1, fun h => ⟨h, hrel⟩⟩
   have hcb : ∀ b : R.circle.Base, b ∈ V → (b ∈ R.circle.cbase ↔ 0 ≤ hb b) := by
     intro b hbV
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset_JN74 (R := R)]
+    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
     constructor
     · intro hsubM
-      obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty_JN74 b
+      obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty b
       have hxb : R.circle.proj x = b := hx
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
       have h1 := (hsign x hxV).1 (hsubM ⟨x, hx, rfl⟩)
@@ -181,12 +167,12 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
     have hxb : R.circle.proj x' = c := hx'c
     have hxV : R.circle.proj x' ∈ V := by rw [hxb]; exact hcV
     rw [← hxb, ← hbdesc x' hxV]
-    exact R.slimPieces.residualFn_eq_zero_JN74 Fl hx₀F
+    exact R.slimPieces.residualFn_eq_zero Fl hx₀F
   have key : ∀ p : R.circle.domain, R.circle.proj p ∈ V →
       (p : W.Carrier) ∈ R.slimPieces.residualSet Fl →
       mfderiv (𝓡 2) 𝓘(ℝ, ℝ) hb (R.circle.proj p) ≠ 0 := by
     intro p hpV hpF h0
-    apply R.slimPieces.residualFn_mfderiv_ne_zero_JN74 Fl hpF
+    apply R.slimPieces.residualFn_mfderiv_ne_zero Fl hpF
     have hbd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) hb (R.circle.proj p) :=
       (hbsm.contMDiffAt (hVo.mem_nhds hpV)).mdifferentiableAt (by simp)
     have hproj : MDifferentiableAt W.model (𝓡 2) R.circle.proj p :=
@@ -220,10 +206,10 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
       have h0 : R.slimPieces.residualFn Fl x = 0 := by rw [hbdesc x hxV, hxb]; exact hb0
       exact (hP x hxV).2.2 h0
     · intro hsubF
-      obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty_JN74 b
+      obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty b
       have hxb : R.circle.proj x = b := hx
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
-      have h0 := R.slimPieces.residualFn_eq_zero_JN74 Fl (hsubF ⟨x, hx, rfl⟩)
+      have h0 := R.slimPieces.residualFn_eq_zero Fl (hsubF ⟨x, hx, rfl⟩)
       rw [← hxb, ← hbdesc x hxV]
       exact h0
   have hsign' : R.circle.cbase ∩ Vo = {c'' | c'' ∈ Vo ∧ (fun b => -hb b) c'' ≤ 0} := by
@@ -234,7 +220,7 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
       exact ⟨hbV, (hcb b hbV).1 hbc'⟩
     · rintro ⟨hbV, hb'⟩
       exact ⟨(hcb b hbV).2 hb', hbV⟩
-  refine R.localFaces_one_JN74 Vo hcV (.horizontal Fl) (fun b => -hb b) hbsm.neg
+  refine R.localFaces_one Vo hcV (.horizontal Fl) (fun b => -hb b) hbsm.neg
     (by simp [hbc]) ?_ hface hsign'
   change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (-hb) c ≠ 0
   rw [mfderiv_neg]
@@ -242,4 +228,4 @@ theorem localFaces_horizontal_loc_OBDe (F : JunctionFaceFacts74 A D R)
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

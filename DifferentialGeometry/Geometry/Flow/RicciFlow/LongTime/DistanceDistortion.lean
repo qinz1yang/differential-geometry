@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureLocalC11SC2
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section Spread
 
-theorem scalar_spread_local_P6DL {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I3 M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
     (hNM : N ≤ Mb) (x : M) (hx : metricScalarAt g x ≤ Mb) (hρ : 0 < ρ)
@@ -82,15 +83,15 @@ end Spread
 
 section PickedTop
 
-theorem pickedBallTop_of_witness_spread_P6DL {Rad qthr ε C1 C2 Λ₀ : ℝ}
+theorem pickedBallTop_of_witness_spread {Rad qthr ε C1 C2 Λ₀ : ℝ}
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier)
-    (hW : PickedBallWitness_C11PB Rad qthr ε C1 C2 K j v w)
+    (hW : PickedBallWitness Rad qthr ε C1 C2 K j v w)
     (hq : 0 < (K.toHistory.event j).incoming.flow.scalar v w)
     (hC2 : 1 ≤ C2) (hΛ₀ : 1 ≤ Λ₀)
     (hthr : qthr ≤ Λ₀ * (K.toHistory.event j).incoming.flow.scalar v w)
     (hRad : Rad ^ 2 * (2 * C2 * Λ₀) ≤ 1) :
-    PickedBallTop_C11PB (2 * C2 * Λ₀) Rad K j v w := by
+    PickedBallTop (2 * C2 * Λ₀) Rad K j v w := by
   intro x hx
   set q := (K.toHistory.event j).incoming.flow.scalar v w with hqdef
   have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
@@ -113,7 +114,7 @@ theorem pickedBallTop_of_witness_spread_P6DL {Rad qthr ε C1 C2 Λ₀ : ℝ}
       intro y hy hyq
       obtain ⟨W, _⟩ := hW y hy hyq
       exact ⟨W⟩
-    have h := scalar_spread_local_P6DL ((K.toHistory.event j).incoming.flow.base.metric v) hC2
+    have h := scalar_spread_local ((K.toHistory.event j).incoming.flow.base.metric v) hC2
       hMb hthr w hw hρ hρM hcn x hx
     change metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) x ≤ 2 * C2 * Λ₀ * q
     calc metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) x
@@ -126,7 +127,7 @@ theorem pickedBallTop_of_witness_spread_P6DL {Rad qthr ε C1 C2 Λ₀ : ℝ}
     rw [ENNReal.ofReal_of_nonpos hle] at hx'
     exact (ENNReal.not_lt_zero hx')
 
-theorem pickedBallTop_of_hgood_P6DL {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
+theorem pickedBallTop_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
@@ -134,7 +135,7 @@ theorem pickedBallTop_of_hgood_P6DL {Cg : ℝ} (K : ℕ → RetainedCoreHistory.
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 Λ₀ : ℝ}
     {Ctime : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j : Fin (K n).eventCount) (v : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hv1 : (K n).time j.castSucc < v) (hv2 : (v : ℝ) < (K n).time j.succ)
@@ -154,9 +155,9 @@ theorem pickedBallTop_of_hgood_P6DL {Cg : ℝ} (K : ℕ → RetainedCoreHistory.
     (hC2 : 1 ≤ C2) (hΛ₀ : 1 ≤ Λ₀)
     (hthr : Cg * R n ≤ Λ₀ * ((K n).toHistory.event j).incoming.flow.scalar v w)
     (hRad : Rad ^ 2 * (2 * C2 * Λ₀) ≤ 1) :
-    PickedBallTop_C11PB (2 * C2 * Λ₀) Rad (K n) j v w :=
-  pickedBallTop_of_witness_spread_P6DL (K n) j v w
-    (pickedBallWitness_of_hgood_C11PB K hgood n j v hv1 hv2 hav hvs hvL h1 h2 w hRn hRw hRad0
+    PickedBallTop (2 * C2 * Λ₀) Rad (K n) j v w :=
+  pickedBallTop_of_witness_spread (K n) j v w
+    (pickedBallWitness_of_hgood K hgood n j v hv1 hv2 hav hvs hvL h1 h2 w hRn hRw hRad0
       hRadL hw)
     (hRn.trans_le hRw) hC2 hΛ₀ hthr hRad
 
@@ -164,7 +165,7 @@ end PickedTop
 
 section Single
 
-theorem ObservedHistory.scalar_ball_of_hgood_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -212,13 +213,13 @@ theorem ObservedHistory.scalar_ball_of_hgood_P6DL {eps C1' C2' : ℝ} {Ctime' : 
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R) :=
       (riemannianEDistOf_triangle _ (seedTrace.point j.castSucc h1 h2) x y').trans
         ((add_le_add le_rfl hy''.le).trans hGx)
-    obtain ⟨W, _⟩ := H.witness_of_hgood_slab_Cg_P6LS3 haT hsT has seedTrace y R L hgood j s hs1
+    obtain ⟨W, _⟩ := H.witness_of_hgood_slab_Cg haT hsT has seedTrace y R L hgood j s hs1
       hs2 haS hsσ hLs h1 h2 y' hd hR'.le
     exact ⟨W⟩
-  exact (scalar_spread_local_P6DL ((H.event j).incoming.flow.base.metric s) hC2 hMb hCgM x hxs
+  exact (scalar_spread_local ((H.event j).incoming.flow.base.metric s) hC2 hMb hCgM x hxs
     hℓ hℓM hcn z hz).le
 
-theorem ObservedHistory.endpointRicci_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -264,16 +265,16 @@ theorem ObservedHistory.endpointRicci_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime
         (3 / ℓ ^ 2) * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ := by
   have hσT : (σ : ℝ) ≤ Tn := Subtype.coe_le_coe.mpr hsT
   have hC0 : (0 : ℝ) ≤ 2 * C2' := by linarith
-  exact H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin j h1 h2 x hQ hℓ hKℓ hℓr
+  exact H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin j h1 h2 x hQ hℓ hKℓ hℓr
     hKr hC0 hKC hs1 hs2 haS (hsσ.trans hσT) hQs
-    (H.scalar_ball_of_hgood_P6DL haT hsT has seedTrace y hgood j hs1 hs2 haS hsσ hLs h1 h2 x hQ
+    (H.scalar_ball_of_hgood haT hsT has seedTrace y hgood j hs1 hs2 haS hsσ hLs h1 h2 x hQ
       hCgQ hC2 hxs hℓ hℓQ hGx)
 
 end Single
 
 section Window
 
-theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -325,7 +326,7 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
     hCgM.trans (by simpa only [two_mul] using
       (le_add_of_nonneg_right hM.le : M ≤ M + M))
   have hCM : (0 : ℝ) ≤ Ctime' * M := mul_nonneg Ctime'.coe_nonneg hM.le
-  refine H.firstExit_distance_stopped_C11SC2 j hℓ hτv hτ1 hv2
+  refine H.firstExit_distance_stopped j hℓ hτv hτ1 hv2
     (seedTrace.point j.castSucc h1 h2) x hmargin ?_
   intro s hs hG
   have hs1 : H.time j.castSucc < s := hτ1.trans hs.1
@@ -342,7 +343,7 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
       |derivWithin (fun w => (H.event j).incoming.flow.scalar w x) (Iic r') r'| ≤
         Ctime' * (H.event j).incoming.flow.scalar r' x ^ 2 := by
     intro r' hr' hMr
-    exact H.deriv_of_hgood_slab_Cg_C11SC2 haT hsT has seedTrace y R L hgood j r'
+    exact H.deriv_of_hgood_slab_Cg haT hsT has seedTrace y R L hgood j r'
       (hs1.trans hr'.1) (hr'.2.trans hv2) (haS.trans hr'.1.le) (hr'.2.le.trans hvσ)
       (hLs.trans hr'.1.le) h1 h2 x (hGood r' ⟨hr'.1.le, hr'.2.le⟩) (hCgM.trans hMr.le)
   have hbud' : (Ctime' : ℝ) * M * (v - s) ≤ 1 / 2 := by
@@ -350,7 +351,7 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
           mul_le_mul_of_nonneg_left (sub_le_sub_left hs.1.le v) hCM
       _ ≤ 1 / 2 := hbud
   have hxs : (H.event j).incoming.flow.scalar s x ≤ 2 * M :=
-    H.scalar_le_two_mul_of_localDeriv_C11SC2 j hM hs1.le hs.2.le hv2 x hloc hxv hbud' s
+    H.scalar_le_two_mul_of_localDeriv j hM hs1.le hs.2.le hv2 x hloc hxv hbud' s
       ⟨le_rfl, hs.2.le⟩
   have hGx : riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
       (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ℓ ≤
@@ -371,14 +372,14 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
           add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLc)
   have hQs : 1 ≤ 2 * M * s := by
     exact hMτ.trans (mul_le_mul_of_nonneg_left hs.1.le (mul_nonneg zero_le_two hM.le))
-  exact H.endpointRicci_of_witness_P6DL
+  exact H.endpointRicci_of_witness
     (eps := eps) (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg)
     (Tn := Tn) (aSeed := aSeed) (σ := σ) (pT := pT) (r := r) (a₀ := a₀)
     (R := R) (L := L) (s := s) (Q := 2 * M) (ℓ := ℓ) (K := K)
     haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
     hs1 hs2 haS hsσ hLs h1 h2 x h2M hCg2M hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs hGx
 
-theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -450,7 +451,7 @@ theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : 
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (Lc / Real.sqrt R) :=
           ENNReal.add_lt_add_left hfin
             ((ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (add_nonneg hv0 hd0) hdrift)).2 hdrift)
-  have hdist := H.hdistL_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood j
+  have hdist := H.hdistL_of_witness haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood j
     h1 h2 x hτ1 hτv hv2 haτ hvσ hLτ hM hCgM hC2 hxv hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc hLc0
     hmargin
   intro s hs

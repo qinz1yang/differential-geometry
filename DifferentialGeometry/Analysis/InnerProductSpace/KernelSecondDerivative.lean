@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Analysis
 
 open Filter
 open scoped Topology
@@ -41,7 +41,7 @@ private theorem symmetric_derivative
     exact (ht u w).symm
   exact (hl.congr_of_eventuallyEq heq).unique hr
 
-theorem inner_second_deriv_of_eventually_kernel
+theorem inner_deriv_deriv_eq_two_mul_inner_of_eventually_kernel
     {A : ℝ → V →L[ℝ] V} {v : ℝ → V} {x : ℝ}
     (hA : ContDiffAt ℝ 2 A x) (hv : ContDiffAt ℝ 2 v x)
     (hsym : ∀ᶠ t in 𝓝 x, (A t).toLinearMap.IsSymmetric)
@@ -89,6 +89,15 @@ theorem inner_second_deriv_of_eventually_kernel
   rw [hmiddle, hlast] at heq
   linarith
 
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.RicciFlow.Perelman
+
+open Filter
+open scoped Topology
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
 theorem inner_sum_second_deriv_of_eventually_kernel
     {J : Type*} [Fintype J]
     {A : J → ℝ → V →L[ℝ] V} {v : J → ℝ → V} {x : ℝ}
@@ -108,7 +117,7 @@ theorem inner_sum_second_deriv_of_eventually_kernel
       apply Finset.sum_congr rfl
       intro j _hj
       simpa only [hA0 j, hv0 j] using
-        inner_second_deriv_of_eventually_kernel (hA j) (hv j) (hsym j) (hker j)
+        DifferentialGeometry.Analysis.inner_deriv_deriv_eq_two_mul_inner_of_eventually_kernel (hA j) (hv j) (hsym j) (hker j)
     _ = _ := (Finset.mul_sum ..).symm
 
 theorem inner_sum_second_deriv_pos_of_eventually_kernel

@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceRoundFlow
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalar
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

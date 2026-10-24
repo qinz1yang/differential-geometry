@@ -1,4 +1,22 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -23,7 +41,7 @@ variable {r : ℕ∞}
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-theorem coe_ne_zero_of_two_le_CMS3REL (hr : 2 ≤ r) : (r : ℕ∞ω) ≠ 0 := by
+theorem coe_ne_zero_of_two_le (hr : 2 ≤ r) : (r : ℕ∞ω) ≠ 0 := by
   have h : (1 : ℕ∞) ≤ r := one_le_two.trans hr
   have h' : (1 : ℕ∞ω) ≤ r := by exact_mod_cast h
   exact (zero_lt_one.trans_le h').ne'
@@ -48,7 +66,7 @@ theorem hasMFDerivAt_expMap_smul_zero
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-theorem hasDerivAt_comp_of_hasMFDerivAt_CMS3REL {f : M → E} {γ : ℝ → M} {X : E}
+theorem hasDerivAt_comp_of_hasMFDerivAt {f : M → E} {γ : ℝ → M} {X : E}
     (hf : MDifferentiableAt I 𝓘(ℝ, E) f (γ 0))
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
     HasDerivAt (fun t => f (γ t)) (mfderiv I 𝓘(ℝ, E) f (γ 0) X) 0 := by
@@ -63,7 +81,7 @@ theorem hasDerivAt_comp_of_hasMFDerivAt_CMS3REL {f : M → E} {γ : ℝ → M} {
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] in
-theorem mfderiv_symm_apply_mfderiv_of_source_CMS3REL {k : WithTop ℕ∞} (hk : k ≠ 0)
+theorem mfderiv_symm_apply_mfderiv_of_source {k : WithTop ℕ∞} (hk : k ≠ 0)
     {c : PartialDiffeomorph 𝓘(ℝ, E) I E M k} {X : E} (hX : X ∈ c.source) (w : E) :
     mfderiv I 𝓘(ℝ, E) c.symm (c X) (mfderiv 𝓘(ℝ, E) I c X w) = w := by
   have hcdiff : MDifferentiableAt 𝓘(ℝ, E) I c X := c.mdifferentiableAt hk hX
@@ -195,7 +213,7 @@ theorem mfderiv_symm_mem_sliceTangent_of_inner
     e.symm p ∈ sliceTangent I (maxSliceLocusOfOrder I (r : ℕ∞ω) C) q ∧
       (mfderiv I 𝓘(ℝ, E) e.symm p v : E) ∈ sliceTangent I (maxSliceLocusOfOrder I (r : ℕ∞ω) C) q := by
   have hr1 : 1 ≤ r := one_le_two.trans hr
-  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le_CMS3REL hr
+  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le hr
   set Z := maxSliceLocusOfOrder I (r : ℕ∞ω) C with hZdef
   have hZ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) (maxSliceDimOfOrder I (r : ℕ∞ω) C) Z :=
     isEmbeddedSliceOfOrder_maxSliceLocusOfOrder g hr hnorm hconv
@@ -209,7 +227,7 @@ theorem mfderiv_symm_mem_sliceTangent_of_inner
     exact g.expMap_zero hr1 p
   have hγd := hasMFDerivAt_expMap_smul_zero g hr hnorm p v
   have hderiv : HasDerivAt (fun s => e.symm (γv s)) (mfderiv I 𝓘(ℝ, E) e.symm p v) 0 := by
-    have h := hasDerivAt_comp_of_hasMFDerivAt_CMS3REL (f := e.symm) (γ := γv)
+    have h := hasDerivAt_comp_of_hasMFDerivAt (f := e.symm) (γ := γv)
       (by rw [hγ0]; exact e.symm.mdifferentiableAt hk hpT) hγd
     rw [hγ0] at h
     exact h
@@ -244,7 +262,7 @@ theorem exists_inner_sub_smul
       g.expMap (⟨p, s • b⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ s in 𝓝[>] (0 : ℝ),
       g.expMap (⟨p, s • (a - ε • b)⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C := by
-  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le_CMS3REL hr
+  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le hr
   set Z := maxSliceLocusOfOrder I (r : ℕ∞ω) C with hZdef
   set d := maxSliceDimOfOrder I (r : ℕ∞ω) C with hddef
   have hZ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d Z :=
@@ -260,7 +278,7 @@ theorem exists_inner_sub_smul
     mfderiv_symm_apply_mfderiv_ofOrder hk (c := e.symm) hpT u
   have hAB : ∀ w : E, Aₗ (Bₗ w) = w := by
     intro w
-    have h := mfderiv_symm_apply_mfderiv_of_source_CMS3REL hk hpsrc w
+    have h := mfderiv_symm_apply_mfderiv_of_source hk hpsrc w
     have hep : e (e.symm p) = p := e.toPartialEquiv.right_inv hpT
     rw [hep] at h
     exact h
@@ -372,7 +390,7 @@ theorem expMap_smul_mem_maxSliceLocusOfOrder_of_notMem
       ← hflow] at h
     exact h
 
-theorem dist_expMap_lt_of_hinge_CMS3REL [NeZero (Module.finrank ℝ E)]
+theorem dist_expMap_lt_of_hinge [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -415,7 +433,7 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       g.expMap (⟨p, s • z⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C := by
   have hr1 : 1 ≤ r := one_le_two.trans hr
-  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le_CMS3REL hr
+  have hk : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le hr
   set Z := maxSliceLocusOfOrder I (r : ℕ∞ω) C with hZdef
   set B := relBoundaryOfOrder I (r : ℕ∞ω) C with hBdef
   have hclZ : closure Z ⊆ C := closure_minimal maxSliceLocusOfOrder_subset hCcl
@@ -500,7 +518,7 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     rw [hcur0]
     exact hsymm0
   have hUd : HasDerivAt U z 0 := by
-    have h := hasDerivAt_comp_of_hasMFDerivAt_CMS3REL (f := ep.symm) (γ := cur)
+    have h := hasDerivAt_comp_of_hasMFDerivAt (f := ep.symm) (γ := cur)
       (by rw [hcur0]; exact ep.symm.mdifferentiableAt hk hpTp) hcurd
     rw [hcur0] at h
     have hid : (mfderiv I 𝓘(ℝ, E) ep.symm p z : E) = z := by
@@ -583,7 +601,7 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
       g.expMap (⟨p, τ • e'⟩ : TangentBundle I M) ∉ B := by
     intro e' he' hwe' τ hτ
     apply hnotB
-    have h := dist_expMap_lt_of_hinge_CMS3REL g hr hnorm hsec hw hr₀ hmin hrad he' hwe' hτ.1
+    have h := dist_expMap_lt_of_hinge g hr hnorm hsec hw hr₀ hmin hrad he' hwe' hτ.1
       (lt_of_lt_of_le hτ.2 (min_le_left _ _)) (lt_of_lt_of_le hτ.2 (min_le_right _ _))
     rwa [hqw] at h
   have hgood : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ τ ∈ Ioo 0 τ₀,

@@ -201,8 +201,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     · simp [hXq]
   rw [hlhs, hG1]
   congr 1
-  ·
-    let F' : M → ℝ := fun p => tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  · let F' : M → ℝ := fun p => tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s x₀ T (extChartAt I x₀ p) (fun a : Fin s => b (c a.succ))
     have hsrc : ∀ᶠ p in 𝓝 q, p ∈ (chartAt H x₀).source :=
       (chartAt H x₀).open_source.mem_nhds hq
@@ -227,8 +226,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
       with y hy
     simp only [writtenInExtChartAt, F', Function.comp_apply, ext_chart_model_space_apply]
     rw [(extChartAt I x₀).right_inv hy]
-  ·
-    refine Finset.sum_congr rfl fun a _ => ?_
+  · refine Finset.sum_congr rfl fun a _ => ?_
     let W : (p : M) → TangentSpace I p := fun p =>
       leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p (X (c 0) p)
     have hbase : q ∈ (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet := by

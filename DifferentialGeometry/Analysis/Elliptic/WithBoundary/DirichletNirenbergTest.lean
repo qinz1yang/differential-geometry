@@ -46,7 +46,7 @@ theorem exists_h1ComplDirichlet_nirenbergTestFunction
   let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   let f := nirenbergTestFunction k h η v
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have hf : MemWkp 1 2 f Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hηs).mono_set
       (by norm_num) hΩ (subset_univ _)

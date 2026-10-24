@@ -614,7 +614,7 @@ theorem sectionalCurvature_scaleMetric
     ring
   rw [sectionalCurvature_def, sectionalCurvature_def,
     sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-    sectionalCurvatureNumerator_eq_metricRm04StandardAt, Curvature.metricRmStandard_scale, hd]
+    sectionalCurvatureNumerator_eq_metricRm04StandardAt, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, hd]
   by_cases hden : sectionalCurvatureDenominator (I := I) g x v w = 0
   · simp only [hden, mul_zero, div_zero]
   · field_simp [hc.ne', hden]

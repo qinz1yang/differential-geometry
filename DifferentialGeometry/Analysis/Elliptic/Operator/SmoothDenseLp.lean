@@ -297,7 +297,7 @@ theorem denseRange_smoothToLp (g : SmoothRiemannianMetric I M) :
   conv_lhs => rw [show v = (Lp.memLp v).toLp (v : M → ℝ) from h_v_eq]
   exact hf
 
-theorem denseRange_H1ComplToLp (g : SmoothRiemannianMetric I M) :
+theorem denseRange (g : SmoothRiemannianMetric I M) :
     DenseRange (H1ComplToLp (I := I) (M := M) g) := by
   refine Dense.mono ?_ (denseRange_smoothToLp (I := I) (M := M) g)
   rintro y ⟨u, hu⟩

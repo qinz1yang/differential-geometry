@@ -116,17 +116,17 @@ theorem compactDualCutBoundary_vertexBall_eq_union
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (w : Section34CompactVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (w : CompactVertexIndex K K) :
     compactDualCutBoundary M K hKM (.vertexBall w) =
-      ((⋃ (e : Section34CompactEdgeIndex K K) (_ : w.1 ⊆ e.1),
+      ((⋃ (e : CompactEdgeIndex K K) (_ : w.1 ⊆ e.1),
           compactDualCutCell M K hKM (.splitDisk e)) ∪
-        ⋃ (p : Section34CompactPatchIndex K K) (_ : p.1.2 = w),
+        ⋃ (p : CompactPatchIndex K K) (_ : p.1.2 = w),
           compactDualCutCell M K hKM (.patch p)) ∪
-      ⋃ (o : Section34CompactOuterVertexIndex K K) (_ : o.1 = w),
+      ⋃ (o : CompactOuterVertexIndex K K) (_ : o.1 = w),
         compactDualCutCell M K hKM (.outerFace o) := by
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let _ : Finite (Section34CompactSimplexIndex K 4) :=
+  let _ : Finite (CompactSimplexIndex K 4) :=
     finite_section34CompactSimplexIndex (Set.toFinite K.faces) 4
   let L := restrict K (section34CompactGraphSkeleton K)
   let v := w.1.centroid ℝ id
@@ -155,7 +155,7 @@ theorem compactDualCutBoundary_vertexBall_eq_union
   apply Subset.antisymm
   · intro x hxF
     have hxC := hCball.isPolyhedron.isClosed.frontier_subset hxF
-    by_cases hxD : x ∈ ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e
+    by_cases hxD : x ∈ ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e
     · obtain ⟨e, hxe⟩ := mem_iUnion.mp hxD
       have hve := mem_of_graphDualCell_inter_splittingDisk_nonempty M L (hLM hvL)
         (hKM e.2.1) ⟨x, hxC, hxe⟩
@@ -174,14 +174,14 @@ theorem compactDualCutBoundary_vertexBall_eq_union
           rw [hN]
           exact frontier_derivedNeighborhood_inter_subcomplex_subset_residual M K L hKM hLM
             (hN ▸ hNint) ⟨hxFN, hxK⟩
-        have hcover : K.space \ N ⊆ ⋃ t : Section34CompactSimplexIndex K 4,
+        have hcover : K.space \ N ⊆ ⋃ t : CompactSimplexIndex K 4,
             compactDualResidualCell M K t.1 := by
           rintro y ⟨hyK, hyN⟩
           obtain ⟨s, hs, hys⟩ := K.mem_space_iff.mp hyK
           obtain ⟨t, ht, hst, htcard⟩ := hK.exists_face_superset_card_eq hs
           exact mem_iUnion.mpr ⟨⟨t, ht, htcard⟩, subset_closure
             ⟨convexHull_mono (Finset.coe_subset.mpr hst) hys, hyN⟩⟩
-        have hclosed : IsClosed (⋃ t : Section34CompactSimplexIndex K 4,
+        have hclosed : IsClosed (⋃ t : CompactSimplexIndex K 4,
             compactDualResidualCell M K t.1) := isClosed_iUnion_of_finite fun _ => isClosed_closure
         obtain ⟨t, hxt⟩ := mem_iUnion.mp (closure_minimal hcover hclosed hxR)
         have hxtconv : x ∈ convexHull ℝ (t.1 : Set E3) :=
@@ -191,13 +191,13 @@ theorem compactDualCutBoundary_vertexBall_eq_union
           have h := graphDualCell_space_inter_convexHull_eq_empty L (hLM hvL) (hKM t.2.1) hvt
           exact (h ▸ (show x ∈ (graphDualCell M L v).space ∩
             convexHull ℝ (t.1 : Set E3) from ⟨hxC, hxtconv⟩)).elim
-        have hwt : Section34Incident w.1 t.1 := by
+        have hwt : Incident w.1 t.1 := by
           rw [← hws]
           intro z hz
           have hzv : z = v := by simpa only [Finset.coe_singleton, mem_singleton_iff] using hz
           subst z
           exact subset_convexHull ℝ _ hvt
-        let p : Section34CompactPatchIndex K K := ⟨(t, w), hwt⟩
+        let p : CompactPatchIndex K K := ⟨(t, w), hwt⟩
         exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨p, rfl, hxt, hxC⟩))
       · let Q := subcomplexGeneratedBy M K.facesᶜ
         have hQM : Q.faces ⊆ M.faces := subcomplexGeneratedBy_faces_subset M K.facesᶜ
@@ -221,7 +221,7 @@ theorem compactDualCutBoundary_vertexBall_eq_union
         have hwB : (w.1 : Set E3) ⊆ frontier K.space := by
           rw [← hws, Finset.coe_singleton]
           exact singleton_subset_iff.mpr hvB
-        let o : Section34CompactOuterVertexIndex K K := ⟨w, hwB⟩
+        let o : CompactOuterVertexIndex K K := ⟨w, hwB⟩
         refine Or.inr (mem_iUnion₂.mpr ⟨o, rfl, subset_closure ?_⟩)
         exact ⟨hxF, fun h => h.elim hxK hxD⟩
   · rintro x ((hxD | hxP) | hxO)

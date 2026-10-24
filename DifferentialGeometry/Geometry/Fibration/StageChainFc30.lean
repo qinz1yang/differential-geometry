@@ -33,13 +33,13 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem tube_open_smooth_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+theorem tube_open_smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     IsOpen (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) ∧
       ContDiffOn ℝ ∞ (C.slot st).map
         (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) :=
   ⟨isOpen_biUnion fun _ _ => isOpen_ball, (C.slot st).smooth⟩
 
-theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem row_chain (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (ContDiff ℝ ∞ (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
         (gafCircleVector P) (gafCircleMarker P)) ∧
       (∀ z, (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -96,7 +96,7 @@ theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have bindings := C.cutoff_bindings
   refine ⟨?_, ⟨isOpen_lt continuous_const
     (gafScaleMarker P.toLocalChartFamily P.zero).continuous, ?_⟩, ?_,
-    C.tube_open_smooth_G47⟩
+    C.tube_open_smooth⟩
   · refine And.imp_right ?_ bindings.1
     intro tail
     refine And.imp_right ?_ tail
@@ -127,8 +127,8 @@ theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
 
 end Gaf02Chain
 
-theorem fc30_final_family_chain_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem family_chain {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X) :
     ‖fderiv ℝ (gafStageTwoCutoff P.toLocalChartFamily P.zero) (C.g₁ p)‖ ≤ gafCutoffConstant / ρ p ∧

@@ -8,23 +8,23 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance edgeCircleCellCharts_X135 :
+local instance edgeCircleCellCharts :
     ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) := Handle.closedCellChartedSpaceSucc 1
 
-local instance edgeCircleCellSmooth_X135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance edgeCircleCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
-local instance edgeCircleClosedCharts_X135 :
+local instance edgeCircleClosedCharts :
     ChartedSpace (EuclideanHalfSpace 3) closedSolidTorusCarrier.Carrier :=
   closedSolidTorusCarrier.charts
 
-local instance edgeCircleClosedSmooth_X135 :
+local instance edgeCircleClosedSmooth :
     IsManifold (𝓡∂ 3) ∞ closedSolidTorusCarrier.Carrier := closedSolidTorusCarrier.smooth
 
 local instance carrierCharts_EdgeCircleX135 :
@@ -172,4 +172,4 @@ def radialEdgeCircle : GraphManifold.EdgeCirclePiece carrier where
         (show cliffordHeight q.val - (-(3 / 4 : ℝ)) ≤ 0 from q.property)).trans_lt
           (by norm_num))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

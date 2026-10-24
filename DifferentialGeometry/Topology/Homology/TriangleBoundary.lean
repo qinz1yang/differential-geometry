@@ -134,7 +134,7 @@ private theorem puncturedTriangleBoundaryChain_inclusion :
 
 private theorem puncturedTriangleBoundaryChain_eq :
     puncturedTriangleBoundaryChain = integralChainHom 1 standardTriangleBoundaryChain.{u} := by
-  apply integralChainHom_ext
+  apply DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext
   apply integralSingularChainInclusion_injective 1 puncturedPlane
   rw [puncturedTriangleBoundaryChain_inclusion, standardTriangleBoundaryChain_inclusion]
 
@@ -242,7 +242,7 @@ theorem triangleNegativeEdgeChain_boundary :
     triangleNegativeEdgeChain ≫ (integralSingularChains puncturedPlaneNegativeRayComplement.{u}).d 1 0 =
       integralChainHom 0 (integralVertexChain (triangleOverlapVertex 1).val -
         integralVertexChain (triangleOverlapVertex 0).val) := by
-  apply integralChainHom_ext
+  apply DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext
   apply planeNegativeChainInclusion_injective 0
   change (integralSingularChainMap planeNegativeInclusion).f 0
       ((integralSingularChains puncturedPlaneNegativeRayComplement).d 1 0

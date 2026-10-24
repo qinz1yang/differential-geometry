@@ -10,7 +10,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -110,7 +110,7 @@ theorem exists_stage_metric
               (X'.obj n).basepoint))
       rw [← d'.radius_eq n (c n)]
       exact hquarter.trans
-        (Metric.ball_subset_ball (by linarith [(d'.chart n (c n)).radius_pos]))
+        (_root_.Metric.ball_subset_ball (by linarith [(d'.chart n (c n)).radius_pos]))
     obtain ⟨σ, g, hσ, hg, hconv, hequiv⟩ :=
       d'.exists_chart_metric_limit_subsequence (I := I) (inp.realizes.subseq index)
         c (fun n => (hcenter n).le) Metric.isOpen_ball hsub

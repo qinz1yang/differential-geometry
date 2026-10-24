@@ -94,7 +94,7 @@ theorem exists_diffeomorph_halfBall_flat_cap
       have hcoord := congrArg Prod.snd (hkcoord p)
       change (k.toOpenPartialHomeomorph (Ψ p)).2 = _ at hcoord
       rwa [hpq, k.toOpenPartialHomeomorph.right_inv hq] at hcoord
-    rw [← hpq, hside p ⟨ball_subset_ball hRR'.le hp.1.1, hp.1.2⟩, hqcoord]
+    rw [← hpq, hside p ⟨_root_.Metric.ball_subset_ball hRR'.le hp.1.1, hp.1.2⟩, hqcoord]
     apply and_congr_left
     intro _
     constructor <;> intro h <;> nlinarith [norm_nonneg p.1]
@@ -119,7 +119,7 @@ theorem exists_diffeomorph_halfBall_flat_cap
       0 ≤ q.2.1 ∧ 0 ≤ q.2.2 ∧ q.2.1 + q.2.2 ≤ ε} ⊆ k.target := hkstrip ε hερ hεb
   obtain ⟨Φ, hΦ, _⟩ := exists_diffeomorph_flat_cap_rounding_closure df dg Ψ χ
     k.toOpenPartialHomeomorph hR' ha hab hε hε1 hεb hερ hσ hχS hcap hflat hfix hgfix
-    (fun p hp => hret p ⟨ball_subset_ball hRR'.le hp.1, hp.2⟩) hks
+    (fun p hp => hret p ⟨_root_.Metric.ball_subset_ball hRR'.le hp.1, hp.2⟩) hks
     (fun p _ _ => congrArg Prod.snd (hkcoord p)) hraw hstripe
   let C := L.toDiffeomorph.toPartialDiffeomorph.trans c
   let k₀ := OpenPartialHomeomorph.halfBallCorner 1 v

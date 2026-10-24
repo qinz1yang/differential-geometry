@@ -56,14 +56,14 @@ theorem contDiff_tcpNetwork (Δ : ℝ) (s : ι → ℝ) : ContDiff ℝ ∞ (tcpN
   contDiff_jointCutoffNetwork edgeProfiles_contDiff.1 edgeProfiles_contDiff.2.1 cgpEdgeH_contDiff
     edgeProfiles_contDiff.2.2.2 Δ s _ _
 
-theorem tsupport_cgpEdgeH_subset_KA6 : tsupport cgpEdgeH ⊆ Icc (1 / 5) 9 := by
+theorem tsupport_cgpEdgeH_subset : tsupport cgpEdgeH ⊆ Icc (1 / 5) 9 := by
   refine closure_minimal (fun x hx => ?_) isClosed_Icc
   by_contra hout
   rcases not_and_or.mp hout with h | h
   · exact hx (cgpEdgeH_eq_zero_of_le (le_of_lt (lt_of_not_ge h)))
   · exact hx (cgpEdgeH_eq_zero_of_ge (le_of_lt (lt_of_not_ge h)))
 
-theorem norm_euclideanProj_le_KA6 {κ : Type*} [Fintype κ] (o : κ) :
+theorem norm_euclideanProj_le {κ : Type*} [Fintype κ] (o : κ) :
     ‖(EuclideanSpace.proj o : EuclideanSpace ℝ κ →L[ℝ] ℝ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
     rw [one_mul]
@@ -85,9 +85,9 @@ theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀
     (edgeProfiles_contDiff.2.2.2.of_le (by simp)) hΔ hP
     (fun y => (edgeProfiles_mem_Icc y).1) (fun y => (edgeProfiles_mem_Icc y).2.1)
     cgpEdgeH_mem_Icc (fun y => (edgeProfiles_mem_Icc y).2.2.2)
-    hf.1 hg.1 hh.1 hc.1 hf.2 hg.2 hh.2 hc.2 edgeProfiles_support.1 tsupport_cgpEdgeH_subset_KA6
+    hf.1 hg.1 hh.1 hc.1 hf.2 hg.2 hh.2 hc.2 edgeProfiles_support.1 tsupport_cgpEdgeH_subset
     s hs (fun j => EuclideanSpace.proj (some j)) (EuclideanSpace.proj none)
-    (fun j => norm_euclideanProj_le_KA6 _) (norm_euclideanProj_le_KA6 _) y
+    (fun j => norm_euclideanProj_le _) (norm_euclideanProj_le _) y
   exact ⟨hb.2.1, hb.2.2⟩
 
 end Network
@@ -146,28 +146,28 @@ def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   | .inl j =>
       if j.1 = i then fun a => WithLp.toLp 2 (a, 1)
       else if (.inl j : CGPTag L Z) ∈ S then
-        fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
+        fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
           (Ac (.inl j) a + cc (.inl j))
       else 0
   | .inr (.inl j) =>
       if (.inr (.inl j) : CGPTag L Z) ∈ S then
-        fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
+        fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
           (A1 (.inr (.inl j)) a + c1 (.inr (.inl j))))
       else 0
   | .inr (.inr (.inl j)) =>
       if hj : j ∈ Se then
-        fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+        fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
           (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) (some ⟨j, hj⟩))
       else 0
   | .inr (.inr (.inr (.inl k))) =>
       if (.inr (.inr (.inr (.inl k))) : CGPTag L Z) ∈ S then
-        fun a => blockLift_KC3 (zeroModelBlock
+        fun a => blockLift (zeroModelBlock
           ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
           (A1 (.inr (.inr (.inr (.inl k)))) a + c1 (.inr (.inr (.inr (.inl k))))))
       else 0
   | .inr (.inr (.inr (.inr false))) => fun _ => WithLp.toLp 2 (0, 1)
   | .inr (.inr (.inr (.inr true))) =>
-      fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+      fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) none)
 
 def tcpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
@@ -181,7 +181,7 @@ end Model
 
 section BlockBounds
 
-theorem tcp_own_bounds_KA6 :
+theorem tcp_own_bounds :
     ContDiff ℝ ∞ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) ∧
       ∀ a : ℝ², ‖fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) a‖ ≤
           1 ∧
@@ -209,7 +209,7 @@ theorem tcp_own_bounds_KA6 :
   · rw [hD, fderiv_const_apply, norm_zero]
     exact zero_le_one
 
-theorem tcpBlockBound_ge_KA6 :
+theorem tcpBlockBound_ge :
     50 * (tcpProfileBound + 1) ≤ tcpBlockBound ∧
       4 * (fc07ActiveBound + 1) *
         (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
@@ -223,57 +223,57 @@ theorem tcpBlockBound_ge_KA6 :
   rw [tcpBlockBound]
   constructor <;> linarith
 
-theorem tcp_circle_block_bounds_KA6 {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (A : ℝ² →L[ℝ] ℝ²)
+theorem tcp_circle_block_bounds {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (A : ℝ² →L[ℝ] ℝ²)
     (hA : ‖A‖ ≤ 1) (c : ℝ²) (a : ℝ²) :
-    ‖fderiv ℝ (fun a => scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ) (A a + c)) a‖ ≤
+    ‖fderiv ℝ (fun a => scaledCutoffBlock s (circleCutoffBump : ℝ² → ℝ) (A a + c)) a‖ ≤
         tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ
-        (fun a => scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ) (A a + c))) a‖ ≤
+        (fun a => scaledCutoffBlock s (circleCutoffBump : ℝ² → ℝ) (A a + c))) a‖ ≤
         tcpBlockBound := by
   obtain ⟨hP, -, -, hbump, -⟩ := tcpProfileBound_spec
   have hs0 : 0 < s := by linarith [hs.1]
-  have hsupp : tsupport (circleCutoffBump_LC87 : ℝ² → ℝ) ⊆ closedBall 0 9 := by
-    rw [circleCutoffBump_LC87.tsupport_eq]
+  have hsupp : tsupport (circleCutoffBump : ℝ² → ℝ) ⊆ closedBall 0 9 := by
+    rw [circleCutoffBump.tsupport_eq]
     exact le_rfl
-  have hW := scaledCutoffBlock_derivative_bounds circleCutoffBump_LC87.contDiff
+  have hW := scaledCutoffBlock_derivative_bounds circleCutoffBump.contDiff
     hs0 (by norm_num : (0 : ℝ) ≤ 9) (by linarith : (0 : ℝ) ≤ tcpProfileBound)
     (by linarith : (0 : ℝ) ≤ tcpProfileBound)
-    (fun y => ⟨circleCutoffBump_LC87.nonneg, circleCutoffBump_LC87.le_one⟩) hsupp
+    (fun y => ⟨circleCutoffBump.nonneg, circleCutoffBump.le_one⟩) hsupp
     (fun y => (hbump y).1) (fun y => (hbump y).2)
   have hB : 0 ≤ 50 * (tcpProfileBound + 1) := by linarith
-  have h1 : ∀ y, ‖fderiv ℝ (scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ)) y‖ ≤
+  have h1 : ∀ y, ‖fderiv ℝ (scaledCutoffBlock s (circleCutoffBump : ℝ² → ℝ)) y‖ ≤
       50 * (tcpProfileBound + 1) := fun y => (hW y).1.trans (by linarith)
-  have h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ (scaledCutoffBlock s (circleCutoffBump_LC87 : ℝ² → ℝ))) y‖ ≤
+  have h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ (scaledCutoffBlock s (circleCutoffBump : ℝ² → ℝ))) y‖ ≤
       50 * (tcpProfileBound + 1) := by
     intro y
     refine (hW y).2.trans ?_
     rw [div_le_iff₀ hs0]
     nlinarith [hs.1]
-  have h := affine_comp_bounds_KA6
-    (contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff s) hB h1 h2 A hA c a
-  have hge := tcpBlockBound_ge_KA6.1
+  have h := affine_comp_bounds
+    (contDiff_scaledCutoffBlock circleCutoffBump.contDiff s) hB h1 h2 A hA c a
+  have hge := tcpBlockBound_ge.1
   constructor
   · exact h.1.trans (by linarith)
   · exact h.2.trans (by nlinarith)
 
-theorem tcp_lifted_block_bounds_KA6 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B : ℝ}
+theorem tcp_lifted_block_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B : ℝ}
     (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
     (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (a : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (W (A a + c))) a‖ ≤ B ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (W (A a + c)))) a‖ ≤ B := by
-  have haff := affine_comp_bounds_KA6 hW hB h1 h2 A hA c
+    ‖fderiv ℝ (fun a => blockLift (W (A a + c))) a‖ ≤ B ∧
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (W (A a + c)))) a‖ ≤ B := by
+  have haff := affine_comp_bounds hW hB h1 h2 A hA c
   have hWc : ContDiff ℝ 2 (fun a => W (A a + c)) := hW.comp (A.contDiff.add contDiff_const)
-  have h := clm_comp_bounds_KA6 blockLift_KC3 norm_blockLift_le_KC3 hWc
+  have h := clm_comp_derivative_bounds blockLift norm_blockLift_le hWc
     (fun y => (haff y).1.trans (by rw [one_mul])) (fun y => (haff y).2.trans (by norm_num)) a
   exact h
 
-theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
     (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ fc07ActiveBound)
     (A : Option ι → ℝ² →L[ℝ] ℝ) (hA : ∀ o, ‖A o‖ ≤ 2) (u₀ : EuclideanSpace ℝ (Option ι))
     (o : Option ι) (a : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)) a‖ ≤
+    ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)) a‖ ≤
         tcpBlockBound ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)))
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)))
         a‖ ≤ tcpBlockBound := by
   have hP := tcpProfileBound_spec.1
   have hN1 := one_le_fc07ActiveBound
@@ -333,7 +333,7 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
     exact (mul_le_mul_of_nonneg_right hsq (by norm_num)).trans_eq
       (mul_comm (Real.sqrt (NB + 1)) 2)
   have hc0 : 0 ≤ 2 * Real.sqrt (NB + 1) := by positivity
-  have haff := affine_comp_bounds_KA6 ((contDiff_tcpNetwork Δ s).of_le (by simp)) hBW0 hW1 hW2
+  have haff := affine_comp_bounds ((contDiff_tcpNetwork Δ s).of_le (by simp)) hBW0 hW1 hW2
     (tcpEdgeRows A) hM u₀
   set c : ℝ := 2 * Real.sqrt (NB + 1) with hc
   have hsqN : Real.sqrt (NB + 1) ^ 2 = NB + 1 := Real.sq_sqrt (by linarith only [hNB1])
@@ -345,23 +345,23 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
   have hc2B : c ^ 2 * BW = 4 * (NB + 1) * BW := by
     rw [hc, mul_pow, hsqN]
     ring
-  have hge := tcpBlockBound_ge_KA6.2
-  have hcomp : (fun a => blockLift_KC3 (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)) =
-      (blockLift_KC3.comp (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o)) ∘
+  have hge := tcpBlockBound_ge.2
+  have hcomp : (fun a => blockLift (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)) =
+      (blockLift.comp (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o)) ∘
         (fun a => tcpNetwork Δ s (tcpEdgeRows A a + u₀)) := rfl
-  have hLn : ‖blockLift_KC3.comp (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o)‖ ≤ 1 := by
+  have hLn : ‖blockLift.comp (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o)‖ ≤ 1 := by
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
     have hp : ‖(PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o :
         PiLp 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) →L[ℝ] WithLp 2 (ℝ × ℝ))‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
         rw [one_mul]
         exact PiLp.norm_apply_le x o
-    exact (mul_le_mul norm_blockLift_le_KC3 hp (norm_nonneg _) zero_le_one).trans_eq
+    exact (mul_le_mul norm_blockLift_le hp (norm_nonneg _) zero_le_one).trans_eq
       (one_mul (1 : ℝ))
   have hWc : ContDiff ℝ 2 (fun a => tcpNetwork Δ s (tcpEdgeRows A a + u₀)) :=
     ((contDiff_tcpNetwork Δ s).of_le (by simp)).comp ((tcpEdgeRows A).contDiff.add contDiff_const)
   rw [hcomp]
-  have h := clm_comp_bounds_KA6 _ hLn hWc (B := tcpBlockBound)
+  have h := clm_comp_derivative_bounds _ hLn hWc (B := tcpBlockBound)
     (fun y => (haff y).1.trans (hcB.trans hge))
     (fun y => (haff y).2.trans (by rw [hc2B]; exact hge)) a
   exact h
@@ -401,27 +401,27 @@ theorem contDiff_tcpModelComponent
     rw [tcpEdgeInput_eq]
     exact (tcpEdgeRows (fun o : Option Se => Option.elim o Bτ
       fun j => A1 (.inr (.inr (.inl j.1))))).contDiff.add contDiff_const
-  have hnet : ∀ o : Option Se, ContDiff ℝ ∞ (fun a => blockLift_KC3
+  have hnet : ∀ o : Option Se, ContDiff ℝ ∞ (fun a => blockLift
       (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o)) := by
     intro o
-    have hfun : (fun a => blockLift_KC3
+    have hfun : (fun a => blockLift
         (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o)) =
-        blockLift_KC3 ∘ ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o) ∘
+        blockLift ∘ ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o) ∘
           (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) ∘ tcpEdgeInput L Z Se A1 c1 Bτ cτ)) := rfl
     rw [hfun]
-    exact blockLift_KC3.contDiff.comp
+    exact blockLift.contDiff.comp
       ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o).contDiff.comp
         ((contDiff_tcpNetwork _ _).comp hU))
   rcases t with j | j | j | k | q
   · simp only [tcpModelComponent]
     split_ifs
-    · exact tcp_own_bounds_KA6.1
-    · exact (contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff _).comp
+    · exact tcp_own_bounds.1
+    · exact (contDiff_scaledCutoffBlock circleCutoffBump.contDiff _).comp
         ((Ac _).contDiff.add contDiff_const)
     · exact contDiff_const
   · simp only [tcpModelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_sgpModelBlock _ _).comp
+    · exact blockLift.contDiff.comp ((contDiff_sgpModelBlock _ _).comp
         ((A1 _).contDiff.add contDiff_const))
     · exact contDiff_const
   · simp only [tcpModelComponent]
@@ -430,7 +430,7 @@ theorem contDiff_tcpModelComponent
     · exact contDiff_const
   · simp only [tcpModelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_zeroModelBlock _).comp
+    · exact blockLift.contDiff.comp ((contDiff_zeroModelBlock _).comp
         ((A1 _).contDiff.add contDiff_const))
     · exact contDiff_const
   · cases q
@@ -494,7 +494,7 @@ theorem tcpModelComponent_eq_zero
   · simp only [tcpModelComponent, hS, ite_false]
   · exact (ht (Finset.mem_union_right _ (by cases q <;> simp [cgpScaleTag, cgpEdgeTag]))).elim
 
-theorem zero_block_bounds_KA6 (b : ℝ²) :
+theorem zero_block_bounds (b : ℝ²) :
     ‖fderiv ℝ (0 : ℝ² → WithLp 2 (ℝ² × ℝ)) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (0 : ℝ² → WithLp 2 (ℝ² × ℝ))) b‖ ≤ tcpBlockBound := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
@@ -505,7 +505,7 @@ theorem zero_block_bounds_KA6 (b : ℝ²) :
   rw [h1, fderiv_const_apply, norm_zero]
   exact ⟨hB0, by rw [norm_zero]; exact hB0⟩
 
-theorem scale_block_bounds_KA6 (b : ℝ²) :
+theorem scale_block_bounds (b : ℝ²) :
     ‖fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ))) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ)))) b‖ ≤
         tcpBlockBound := by
@@ -515,16 +515,16 @@ theorem scale_block_bounds_KA6 (b : ℝ²) :
   rw [h1, fderiv_const_apply, norm_zero]
   exact ⟨hB0, by rw [norm_zero]; exact hB0⟩
 
-theorem tcp_network_component_bounds_KA6
+theorem tcp_network_component_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
     (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
     (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (o : Option Se) (b : ℝ²) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+    ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o)) b‖ ≤ tcpBlockBound ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o))) b‖ ≤ tcpBlockBound := by
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k.1 k.2).2
   have hcard : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
@@ -536,12 +536,12 @@ theorem tcp_network_component_bounds_KA6
     cases o' with
     | none => exact hB
     | some k => exact (hE k.1 k.2).1
-  exact tcp_network_block_bounds_KA6 hΔ (fun k : Se => ρ k.1.1 / ρ i) hs hcard
+  exact tcp_network_block_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hs hcard
     (fun o' => Option.elim o' Bτ fun j => A1 (.inr (.inr (.inl j.1)))) hA
     (WithLp.toLp 2 (fun o' => Option.elim o' cτ fun j => c1 (.inr (.inr (.inl j.1))))) o b
 
 open Classical in
-theorem tcpModelComponent_bounds_KA6
+theorem tcpModelComponent_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -561,40 +561,40 @@ theorem tcpModelComponent_bounds_KA6
         tcpBlockBound := by
   have hB1 := one_le_tcpBlockBound
   have hB0 : 0 ≤ tcpBlockBound := by linarith
-  have hge := tcpBlockBound_ge_KA6.1
+  have hge := tcpBlockBound_ge.1
   have hP := tcpProfileBound_spec
-  have hnet := tcp_network_component_bounds_KA6 L Z i Se A1 c1 Bτ cτ hΔ hE hB hcountE
+  have hnet := tcp_network_component_bounds L Z i Se A1 c1 Bτ cτ hΔ hE hB hcountE
   rcases t with j | j | j | k | q
   · simp only [tcpModelComponent]
     split_ifs with hji hjS
-    · exact ⟨(tcp_own_bounds_KA6.2 b).1.trans hB1, (tcp_own_bounds_KA6.2 b).2.trans hB1⟩
-    · exact tcp_circle_block_bounds_KA6 (hC j hji hjS).2 _ (hC j hji hjS).1 _ b
-    · exact zero_block_bounds_KA6 b
+    · exact ⟨(tcp_own_bounds.2 b).1.trans hB1, (tcp_own_bounds.2 b).2.trans hB1⟩
+    · exact tcp_circle_block_bounds (hC j hji hjS).2 _ (hC j hji hjS).1 _ b
+    · exact zero_block_bounds b
   · simp only [tcpModelComponent]
     split_ifs with hjS
     · have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
       have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ (hS j hjS).2 y
       have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by linarith [hP.2.1]
-      exact tcp_lifted_block_bounds_KA6 ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
+      exact tcp_lifted_block_bounds ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
         (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) _ (hS j hjS).1 _ b
-    · exact zero_block_bounds_KA6 b
+    · exact zero_block_bounds b
   · simp only [tcpModelComponent]
     split_ifs with hj
     · exact hnet _ b
-    · exact zero_block_bounds_KA6 b
+    · exact zero_block_bounds b
   · simp only [tcpModelComponent]
     split_ifs with hkS
     · have hW (y : ℝ) := zeroModelBlock_derivative_bounds (hZ k hkS).2 y
       have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by linarith [hP.2.2.1]
-      exact tcp_lifted_block_bounds_KA6 ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
+      exact tcp_lifted_block_bounds ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
         (fun y => (hW y).1.trans hzP) (fun y => (hW y).2.trans hzP) _ (hZ k hkS).1 _ b
-    · exact zero_block_bounds_KA6 b
+    · exact zero_block_bounds b
   · cases q
-    · exact scale_block_bounds_KA6 b
+    · exact scale_block_bounds b
     · exact hnet none b
 
 open Classical in
-theorem tcpModelActive_card_le_KA6
+theorem tcpModelActive_card_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -614,7 +614,7 @@ theorem tcpModelActive_card_le_KA6
   linarith
 
 open Classical in
-theorem tcp05_model_bounds
+theorem firstGraph_model_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
@@ -635,13 +635,13 @@ theorem tcp05_model_bounds
       ‖fderiv ℝ (fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hblock := tcpModelComponent_bounds_KA6 L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
+  have hblock := tcpModelComponent_bounds L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
-  have hmain := orthogonalBlocks_support_bounds_KA6
+  have hmain := orthogonalBlocks_support_bounds
     (fun t => (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).of_le (by simp))
     (tcpModelActive L Z S Se) hB0 (tcpModelComponent_eq_zero L Z i S Se Ac cc A1 c1 Bτ cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
-  have hcard := tcpModelActive_card_le_KA6 L Z S Se hcount
+  have hcard := tcpModelActive_card_le L Z S Se hcount
   have hsq : Real.sqrt ((tcpModelActive L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
     rw [Real.sqrt_le_left (by linarith)]
     nlinarith [Nat.cast_nonneg (α := ℝ) (tcpModelActive L Z S Se).card]

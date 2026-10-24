@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,38 +31,38 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-theorem BoundaryActualDecompositionV2.bcf01_faces_slim_BCF01 {Φ : BoundaryInteriorSlots_BIF S}
+theorem Decomposition.faces_slim {Φ : BoundaryInteriorSlots S}
     {D : BoundaryAugmentedData S Φ} {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    (dec : BoundaryActualDecompositionV2 C) :
-    (dec.bases.slimPieceOf_BIFc dec.slim.K₃ ∩ dec.bases.M₂Of_BIFc dec.slim.K₃ =
-        frontier (dec.bases.slimPieceOf_BIFc dec.slim.K₃) \ frontier C.M₁_BIFc ∧
-      frontier (dec.bases.M₂Of_BIFc dec.slim.K₃) =
-        (frontier C.M₁_BIFc \ dec.bases.slimPieceOf_BIFc dec.slim.K₃) ∪
-          (frontier (dec.bases.slimPieceOf_BIFc dec.slim.K₃) \ frontier C.M₁_BIFc) ∧
-      Disjoint (frontier C.M₁_BIFc \ dec.bases.slimPieceOf_BIFc dec.slim.K₃)
-        (frontier (dec.bases.slimPieceOf_BIFc dec.slim.K₃) \ frontier C.M₁_BIFc)) ∧
+    (dec : Decomposition C) :
+    (dec.bases.slimPieceOf dec.slim.K₃ ∩ dec.bases.M₂Of dec.slim.K₃ =
+        frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc ∧
+      frontier (dec.bases.M₂Of dec.slim.K₃) =
+        (frontier C.M₁_BIFc \ dec.bases.slimPieceOf dec.slim.K₃) ∪
+          (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc) ∧
+      Disjoint (frontier C.M₁_BIFc \ dec.bases.slimPieceOf dec.slim.K₃)
+        (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc)) ∧
     ∀ Y ⊆ dec.bases.base 2, IsCompact Y → Y.Nonempty →
-      ¬ ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+      ¬ ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
         IsOpen O ∧ O ∩ dec.bases.base 2 = Y :=
-  ⟨bcf01_faces_BCF01 dec.zero dec.slim.slimCut_BIFc, fun _ hY hYc hYne =>
-    dec.bases.no_closed_slimBase_component_BCF01 dec.fibres hY hYc hYne⟩
+  ⟨slimCut_faces dec.zero dec.slim.slimCut, fun _ hY hYc hYne =>
+    dec.bases.no_closed_slimBase_component dec.fibres hY hYc hYne⟩
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
+variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-theorem emptyDecompositionV2_faces_BCF01
+theorem emptyDecomposition_faces
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
-    (C.emptyBasesV2_BIFc hc hF).slimPieceOf_BIFc ∅ ∩ (C.emptyBasesV2_BIFc hc hF).M₂Of_BIFc ∅ =
-      frontier ((C.emptyBasesV2_BIFc hc hF).slimPieceOf_BIFc ∅) \ frontier C.M₁_BIFc :=
-  (bcf01_faces_BCF01 (C.emptyActualZeroDomains_BIFc hc hF hz0) (C.emptySlimCut_BIFc hc hF)).1
+    (C.emptyBases hc hF).slimPieceOf ∅ ∩ (C.emptyBases hc hF).M₂Of ∅ =
+      frontier ((C.emptyBases hc hF).slimPieceOf ∅) \ frontier C.M₁_BIFc :=
+  (slimCut_faces (C.emptyZeroDomains hc hF hz0) (C.emptySlimCut hc hF)).1
 
 end BoundaryGaf02Chain
 

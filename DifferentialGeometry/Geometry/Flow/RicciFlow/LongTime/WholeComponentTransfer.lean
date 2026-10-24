@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SecLowerCompP6ST4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianBallOf_subset_connectedComponent_P6ST4 (g : SmoothRiemannianMetric I3 P)
+theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric I3 P)
     (x : P) (ρ : ℝ) : riemannianBallOf (I := I3) g x ρ ⊆ connectedComponent x := by
   intro y hy
   have hρ : 0 < ρ := by
@@ -38,18 +40,18 @@ theorem riemannianBallOf_subset_connectedComponent_P6ST4 (g : SmoothRiemannianMe
     (DifferentialGeometry.isPathConnected_riemannianBallOf g x hρ).isConnected.isPreconnected hx hy
 
 omit [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianClosedBallOf_subset_connectedComponent_P6ST4
+theorem riemannianClosedBallOf_subset_connectedComponent
     (g : SmoothRiemannianMetric I3 P) (x : P) (R : ℝ) :
     riemannianClosedBallOf (I := I3) g x R ⊆ connectedComponent x := by
   intro y hy
-  refine riemannianBallOf_subset_connectedComponent_P6ST4 g x (max R 0 + 1) ?_
+  refine riemannianBallOf_subset_connectedComponent g x (max R 0 + 1) ?_
   change riemannianEDistOf (I := I3) g x y < ENNReal.ofReal (max R 0 + 1)
   exact lt_of_le_of_lt (hy.trans (ENNReal.ofReal_le_ofReal (le_max_left R 0)))
     ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
 
 omit [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P] [IsManifold I3 ∞ N]
   [SigmaCompactSpace N] in
-theorem image_connectedComponent_P6ST4 (F : PartialDiffeomorph I3 I3 P N ∞) {x : P}
+theorem image_connectedComponent (F : PartialDiffeomorph I3 I3 P N ∞) {x : P}
     (hK : IsCompact (connectedComponent x)) (hsrc : connectedComponent x ⊆ F.source) :
     (F : P → N) '' connectedComponent x = connectedComponent (F x) := by
   have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
@@ -62,7 +64,7 @@ theorem image_connectedComponent_P6ST4 (F : PartialDiffeomorph I3 I3 P N ∞) {x
   exact subset_antisymm (hconn.subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩)
     (IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩ ⟨x, mem_connectedComponent, rfl⟩)
 
-theorem scalar_bounds_real_P6ST4 {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
+theorem scalar_bounds_real {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hθ : θ ≤ 1 / (2 * C2)) (hlo : C2⁻¹ * q ≤ a)
     (hhi : a ≤ C2 * q) (hclose : |a' - a| ≤ θ * q) (hq'2 : q / 2 ≤ q') (hq'4 : q' ≤ 2 * q) :
     C2'⁻¹ * q' ≤ a' ∧ a' ≤ C2' * q' := by
@@ -85,7 +87,7 @@ theorem scalar_bounds_real_P6ST4 {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 :
   have h6 : 4 * (C2 * q') ≤ C2' * q' := by nlinarith
   constructor <;> nlinarith
 
-theorem volume_lower_real_P6ST4 {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
+theorem volume_lower_real {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
     (hq' : q / 2 ≤ q') (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') :
     C2'⁻¹ / (q' * Real.sqrt q') ≤ Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := by
   have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
@@ -114,7 +116,7 @@ theorem volume_lower_real_P6ST4 {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq
   rw [he] at hL
   nlinarith
 
-theorem radius_upper_real_P6ST4 {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 < q')
+theorem radius_upper_real {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 < q')
     (hq'2 : q' ≤ 2 * q) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10) (hC1 : 1 ≤ C1) (hC1' : 2 * C1 ≤ C1')
     (hr : r ≤ C1 / Real.sqrt q) :
     max ((1 + δ) * r) (Real.sqrt q')⁻¹ ≤ C1' / Real.sqrt q' := by
@@ -140,7 +142,7 @@ theorem radius_upper_real_P6ST4 {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 <
   · rw [inv_eq_one_div]
     exact div_le_div_of_nonneg_right (by linarith) hsq'.le
 
-theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
+theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     (hδsec : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)))
@@ -214,14 +216,14 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   have hr'1 : (1 + δ) * W.radius ≤ r' := le_max_left _ _
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
-    exact image_connectedComponent_P6ST4 F hcK hsrc
+    exact image_connectedComponent F hcK hsrc
   have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
-    exact riemannianBallOf_subset_connectedComponent_P6ST4 g' (F x) r'
+    exact riemannianBallOf_subset_connectedComponent g' (F x) r'
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
-      riemannianClosedBallOf_subset_connectedComponent_P6ST4 g x _
+      riemannianClosedBallOf_subset_connectedComponent g x _
     have hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
@@ -268,7 +270,7 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
-    exact scalar_bounds_real_P6ST4 hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
+    exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
@@ -303,7 +305,7 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
     rw [hdim] at hV
     calc ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q'))
         ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (Q * Real.sqrt Q))) :=
-          ENNReal.ofReal_le_ofReal (volume_lower_real_P6ST4 hδ1 hQ hQ'2 hC2 hC2')
+          ENNReal.ofReal_le_ofReal (volume_lower_real hδ1 hQ hQ'2 hC2 hC2')
       _ = ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) :=
           ENNReal.ofReal_mul (Real.sqrt_nonneg _)
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure I3 P g
@@ -311,7 +313,7 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
       _ ≤ _ := hV
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
     rw [whole]
-    exact secLower_image_of_comparison_P6ST4 C U hsrc subset_rfl horder hδ0 hδhalf hδsec
+    exact secLower_image_of_comparison C U hsrc subset_rfl horder hδ0 hδhalf hδsec
       hC2 hC2' hRlow hRx hQ'4
       (by change SecLower g (C2⁻¹ * Q) (connectedComponent x); rw [← whole]; exact sec) hrmW'
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
@@ -328,7 +330,7 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
       center_inside := hxint
       radius := r'
       radius_lower := le_max_right _ _
-      radius_upper := radius_upper_real_P6ST4 hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
+      radius_upper := radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
       ball_inside := hin
       inside_ball := hout
       scalar_bounds := hsc
@@ -349,12 +351,12 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-theorem exists_positiveDelta_P6ST4 {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
+theorem exists_positiveDelta {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 10 ∧ δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2) ∧
       40 * δ ≤ C2 * Rlow ∧ δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
   have hC2p : 0 < C2 := by linarith
   have hA : 0 < 243 * (Rlow⁻¹ + 3 * C2) := by positivity
-  have hsec := secDelta_pos_P6ST4 hC2 hRlow
+  have hsec := secDelta_pos hC2 hRlow
   refine ⟨min (1 / 10) (min (1 / (2 * C2) / (243 * (Rlow⁻¹ + 3 * C2)))
     (min (C2 * Rlow / 40) (C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2))))),
     lt_min (by norm_num) (lt_min (by positivity) (lt_min (by positivity) hsec)),
@@ -374,7 +376,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem wholeComponent_positive_transfer_P6ST4 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i)))
@@ -387,17 +389,17 @@ theorem wholeComponent_positive_transfer_P6ST4 (E : MetricCutCapEvent P Q a s) {
     ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q ∧
       ∃ wh d sc, W.alternative = .positive wh d sc := by
-  obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor_P6ST3 hcross
-    (E.connectedComponent_subset_interior_old_P6ST4 hcross htube)
-  obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta_P6ST4 hC2 (half_pos hQ)
-  have hsc := E.scalar_tendsto_of_regularCrossing_P6ST3 hcross hv hvt
+  obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor hcross
+    (E.connectedComponent_subset_interior_old hcross htube)
+  obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2 (half_pos hQ)
+  have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hC : C2 ≤ C2out := by linarith
   have hgrad : ∀ w : TangentSpace I3 q,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
     intro w
-    obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing_P6ST3 hcross hv hvt w
+    obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing hcross hv hvt w
     have hev : ∀ᶠ n in atTop,
         |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
             (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)| ≤
@@ -411,13 +413,13 @@ theorem wholeComponent_positive_transfer_P6ST4 (E : MetricCutCapEvent P Q a s) {
     have hlim := le_of_tendsto_of_tendsto hu1.abs (hR.mul hu2.sqrt) hev
     exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  have hcmpn := (tendsto_nhdsLT_of_slab_P6ST3 hv hvt).eventually (hcmp 2 δ hδ)
+  have hcmpn := (tendsto_nhdsLT_of_slab hv hvt).eventually (hcmp 2 δ hδ)
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
       metricScalarAt (E.incoming.flow.base.metric (v n)) p :=
     hsc.eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨n, ⟨W, hpos⟩, ⟨C⟩, hlo⟩ := (hfine.and (hcmpn.and hlow)).exists
   subst hJ
-  exact exists_positive_wholeComponent_transport_P6ST4 hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK
+  exact exists_positive_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK
     hδsec _ p W hpos hlo E.outputMetric J le_rfl hsub C hη0 hη1 h1 h2 hgrad
 
 end MetricCutCapEvent

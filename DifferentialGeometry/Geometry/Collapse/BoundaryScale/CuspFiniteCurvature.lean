@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalOperatorBound
 import DifferentialGeometry.Geometry.Curvature.FiniteJetTransferInterior
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

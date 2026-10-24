@@ -27,22 +27,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 local instance instMetricNC14ASB_GAFS
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNC14ASB_GAFS
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+local instance instCharted
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCC14ASB_GAFS
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+local instance instMetric
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp01_scale_C14
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem blend_scale_derivative_bound_numerical
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -67,7 +67,7 @@ theorem edp01_scale_C14
   have hL0 : 0 ≤ gafDerivativeBound := le_trans zero_le_one one_le_gafDerivativeBound
   have hK₂ : 0 ≤ 80 * Nb * cw * gafDerivativeBound / (3 * S) := by positivity
   obtain ⟨hC1, hC2⟩ := EdgeDisk.adjustedScale_constant_le hL0 gafCutoffConstant_nonneg hN hc hS
-  obtain ⟨hd, hv, hD⟩ := edp01_blend_GAFS P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs
+  obtain ⟨hd, hv, hD⟩ := blend_scale_derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs
     hσs1 hσc hγc hεr (by norm_num : (0 : ℝ) ≤ 80 / 3) hK₂ hz p
   have hρp := hρ p
   have hval : |(1 - χ p) * ρ p + χ p * z p - ρ p| ≤ Cρ * Λ * ρ p := by

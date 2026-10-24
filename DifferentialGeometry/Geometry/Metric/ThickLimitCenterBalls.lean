@@ -23,7 +23,7 @@ private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : BorelSpa
 open private ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-theorem ballVolume_restrictOpen_of_buffer_CX8
+theorem ballVolume_restrictOpen_of_buffer
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) (x : U)
@@ -44,7 +44,7 @@ theorem ballVolume_restrictOpen_of_buffer_CX8
   rw [himage] at hvol
   exact hvol
 
-theorem seed_volume_on_open_ball_CX8 (v : ℝ) (hv : 0 < v) :
+theorem seed_volume_on_open_ball (v : ℝ) (hv : 0 < v) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -56,7 +56,7 @@ theorem seed_volume_on_open_ball_CX8 (v : ℝ) (hv : 0 < v) :
         ∀ hp : p ∈ U, ∀ ρ : ℝ, 0 < ρ → ρ ≤ b / 16 →
         ∀ x ∈ riemannianClosedBallOf (g.restrictOpen U) ⟨p, hp⟩ ρ,
           ENNReal.ofReal (κ * ρ ^ 3) ≤ ballVolume (g.restrictOpen U) x ρ := by
-  obtain ⟨κ, hκ, hvol⟩ := local_volume_of_volume_test_O3.{u} v hv
+  obtain ⟨κ, hκ, hvol⟩ := exists_local_ball_volume_lower_bound_of_volume_test.{u} v hv
   refine ⟨κ, hκ, ?_⟩
   intro M _ _ _ _ _ g p a b hb hba hsec hseed U hU hp ρ hρ hρb x hx
   have ha : 0 < a := hb.trans_le hba
@@ -78,7 +78,7 @@ theorem seed_volume_on_open_ball_CX8 (v : ℝ) (hv : 0 < v) :
       _ ≤ ENNReal.ofReal ρ + ENNReal.ofReal b := add_le_add hpx hy
       _ = ENNReal.ofReal (ρ + b) := (ENNReal.ofReal_add hρ.le hb.le).symm
       _ < ENNReal.ofReal (2 * b) := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
-  rw [ballVolume_restrictOpen_of_buffer_CX8 g U x hρ (by linarith : ρ < b) hsub]
+  rw [ballVolume_restrictOpen_of_buffer g U x hρ (by linarith : ρ < b) hsub]
   have h := hvol M g p a ha hsec hseed p hpp x hpx' ρ hρ hρa.le
   simpa only [ballVolume, ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hρ.le] using h
 

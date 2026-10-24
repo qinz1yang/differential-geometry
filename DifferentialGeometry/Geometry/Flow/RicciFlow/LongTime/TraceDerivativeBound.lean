@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem timeFootprint_of_hgood_stopped_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem timeFootprint_of_hgood_stopped {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace Kh (Kh.activeStage aSeed) (Kh.activeStage Tn)
@@ -57,7 +59,7 @@ theorem timeFootprint_of_hgood_stopped_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ�
   fun v hav hvt h1 h2 hR =>
     (hgood v (haS.trans hav) (hvt.trans htσ) (haL.trans hav) _ (hstop v hav hvt) hR.le).2 h1 h2
 
-theorem timeFootprint_sameSlab_of_hdistW_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem timeFootprint_sameSlab_of_hdistW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -112,13 +114,13 @@ theorem timeFootprint_sameSlab_of_hdistW_CXJT0 {eps C1' C2' : ℝ} {Ctime' : ℝ
             (A.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
               ((Kh n).activeStage_mono hvt)) ^ 2 := by
   intro D T hD hT
-  filter_upwards [eventually_window_scale_le_P6N hL T D, hwin T hT, hdistW D T hD hT]
+  filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdistW D T hD hT]
     with n hsc hw hd
   intro x hx a haσ hTa hact A
   have haS : aSeed n ≤ a := show (aSeed n : ℝ) ≤ a from hw.trans hTa
   have hLT : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - T / R n :=
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
-  refine timeFootprint_of_hgood_stopped_CXJT0 (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+  refine timeFootprint_of_hgood_stopped (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
     (R n) (L n) (hgood n) haσ le_rfl haS (hLT.trans hTa) A ?_
   intro v hav hvt
   have hvact : (Kh n).activeStage v = (Kh n).activeStage (σ n) :=
@@ -144,7 +146,7 @@ private theorem lt_time_succ_of_activeStage_eq_CXJT0 (H : ObservedHistory.{u})
   rw [he] at h
   exact h
 
-theorem timeFootprint_of_eventSlabsDerivative_CXJT0 (K : RetainedCoreHistory.{u}) {Ccap : ℝ≥0}
+theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Ccap : ℝ≥0}
     {q : ℝ} {k : Fin (K.eventCount + 1)} (hJ9 : K.EventSlabsDerivative Ccap q k)
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {z : (K.toHistory.stageAt t).Carrier}
@@ -191,7 +193,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem eventSlabsDerivative_rescaled_upto_CXJT0 {pBase : CutoffParameters}
+theorem eventSlabsDerivative_rescaled_upto {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -202,11 +204,11 @@ theorem eventSlabsDerivative_rescaled_upto_CXJT0 {pBase : CutoffParameters}
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) {c : ℝ}
     (hc : 0 < c) :
-    ((F.tower.history n).rescale_P6N c hc).EventSlabsDerivative C.Ctime
-      (c * qcanSup_P6WR S ((F.tower.history n).time (Fin.last (F.tower.history n).eventCount)))
+    ((F.tower.history n).rescale c hc).EventSlabsDerivative C.Ctime
+      (c * qcanSup S ((F.tower.history n).time (Fin.last (F.tower.history n).eventCount)))
       (Fin.last _) :=
-  RetainedCoreHistory.eventSlabsDerivative_rescale_P6X3 (F.tower.history n) hc
-    (eventSlabsDerivative_qcanSup_upto_CXJB S εcut Dcut mcut W hshift hoffset F hTower n
+  RetainedCoreHistory.eventSlabsDerivative_rescale (F.tower.history n) hc
+    (eventSlabsDerivative_qcanSup_upto S εcut Dcut mcut W hshift hoffset F hTower n
       (Fin.last _))
 
 end DifferentialGeometry.RicciFlow.LongTime

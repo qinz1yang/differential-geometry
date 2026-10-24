@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry
 
-theorem index_identity_GE {a1 a2 b1 b2 r R g1 g2 h11 h12 h21 h22 f f1 Yp : ℝ}
+theorem index_identity {a1 a2 b1 b2 r R g1 g2 h11 h12 h21 h22 f f1 Yp : ℝ}
     (hr : 0 < r) (hR : 0 < R) (hr2 : r ^ 2 = a1 ^ 2 + a2 ^ 2) {d2 d1 zp I : ℝ}
     (hd2 : d2 = (f * (-a2 / r)) * (f * (-a2 / r)) * h11 * r +
       (f * (-a2 / r)) * (f * (a1 / r)) * h12 * r +

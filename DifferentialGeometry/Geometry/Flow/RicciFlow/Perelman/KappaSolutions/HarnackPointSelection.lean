@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Harn
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
 import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

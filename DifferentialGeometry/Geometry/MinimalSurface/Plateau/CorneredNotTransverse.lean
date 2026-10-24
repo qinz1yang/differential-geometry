@@ -19,7 +19,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderivWithin_comp_eq_R13 {U : ℂ → M} {G : ℂ → ℂ} {S : Set ℂ} {z : ℂ}
+theorem mfderivWithin_comp_eq {U : ℂ → M} {G : ℂ → ℂ} {S : Set ℂ} {z : ℂ}
     (hS : UniqueDiffWithinAt ℝ S z) (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G z))
     (hG : DifferentiableWithinAt ℝ G S z) :
     (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (U ∘ G) S z) =
@@ -31,7 +31,7 @@ theorem mfderivWithin_comp_eq_R13 {U : ℂ → M} {G : ℂ → ℂ} {S : Set ℂ
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem seam_tangent_eq_of_real_R13 {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : ℝ} (ha : 0 < a)
+theorem seam_tangent_eq_of_real {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : ℝ} (ha : 0 < a)
     (hseg : ∀ x : ℝ, x ∈ Icc (-a) a → (x : ℂ) ∈ S)
     (hd₁ : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ S 0)
     (hd₂ : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ S 0)
@@ -59,7 +59,7 @@ theorem mfderivWithin_congr_R13 {F G : ℂ → M} {H : Set ℂ} (heq : EqOn F G 
   ext w
   exact congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
-theorem bijective_fderiv_partialDiffeomorph_R13
+theorem bijective_fderiv_partialDiffeomorph
     (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ χ.source) :
     Function.Bijective (fderiv ℝ (χ : ℂ → ℂ) x) := by
   have h := ((χ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hx).mfderivToContinuousLinearEquiv
@@ -68,7 +68,7 @@ theorem bijective_fderiv_partialDiffeomorph_R13
   rw [mfderiv_eq_fderiv] at h
   exact h
 
-theorem bijective_of_injective_R13 {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
+theorem bijective_of_injective {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
     Function.Bijective L :=
   ⟨h, LinearMap.injective_iff_surjective (f := L.toLinearMap).mp h⟩
 
@@ -122,19 +122,19 @@ private theorem not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
 
 variable [T3Space M]
 
-theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
+theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
     (hiU : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z))
     (hdim : Module.finrank ℝ E = 3)
     {Ω₁ Ω₂ : Set ℂ} {c₁ c₂ : ℝ → ℂ} {C₁ C₂ : Finset ℝ}
-    (h₁ : IsCorneredJordanDisk_R13 Ω₁ c₁ C₁) (h₂ : IsCorneredJordanDisk_R13 Ω₂ c₂ C₂)
+    (h₁ : IsCorneredJordanDisk Ω₁ c₁ C₁) (h₂ : IsCorneredJordanDisk Ω₂ c₂ C₂)
     (hsub₁ : Ω₁ ⊆ Metric.ball (0 : ℂ) 1) (hsub₂ : Ω₂ ⊆ Metric.ball (0 : ℂ) 1)
     {b : ℂ → ℂ} (hbij : BijOn b (frontier Ω₂) (frontier Ω₁))
     (hfb : ∀ w ∈ frontier Ω₂, diskExtension u (b w) = diskExtension u w)
     {t₀ : ℝ} (ht₀ : ∀ s ∈ C₂, ∀ m : ℤ, t₀ ≠ s + m)
-    {B : ℂ → ℂ} (hB : BilipschitzOn_R13 B Ω₂) (hBK : BijOn B Ω₂ Ω₁)
+    {B : ℂ → ℂ} (hB : BilipschitzOn B Ω₂) (hBK : BijOn B Ω₂ Ω₁)
     (hBb : EqOn B b (frontier Ω₂)) {δ : ℝ} (hδ : 0 < δ)
     (hBs : ContDiffOn ℝ ∞ B (Metric.ball (c₂ t₀) δ ∩ Ω₂))
     (hBi : ∀ z ∈ Metric.ball (c₂ t₀) δ ∩ Ω₂, Function.Injective (fderivWithin ℝ B Ω₂ z)) :
@@ -150,15 +150,15 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   have hUd : ∀ y ∈ Metric.ball (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U y := fun y hy =>
     (hUs.contMDiffAt (Metric.isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)
   obtain ⟨-, v, L, hvLip, hvtr, -, hvin, hvout, -, hvmin⟩ :=
-    exists_minimal_exchange_cornered_R13 hu hUext h₁ h₂ hsub₁ hsub₂ hbij hfb hB hBK hBb
+    exists_minimal_exchange_cornered hu hUext h₁ h₂ hsub₁ hsub₂ hbij hfb hB hBK hBb
       (W := Set.univ) (subset_univ _)
   obtain ⟨δ₀, hδ₀, hδ₀sub⟩ := Metric.isOpen_iff.mp Metric.isOpen_ball w (hsub₂ hwΩ)
   obtain ⟨χ, hsrc, himg, hχ0, hup, hdn, hdnint⟩ :=
-    exists_seam_chart_R13 h₂ ht₀ (δ := min δ δ₀) (lt_min hδ hδ₀)
+    exists_seam_chart h₂ ht₀ (δ := min δ δ₀) (lt_min hδ hδ₀)
   have hχball : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, χ z ∈ Metric.ball (0 : ℂ) 1 := fun z hz =>
-    hδ₀sub (Metric.ball_subset_ball (min_le_right _ _) (himg ⟨z, hz, rfl⟩))
+    hδ₀sub (_root_.Metric.ball_subset_ball (min_le_right _ _) (himg ⟨z, hz, rfl⟩))
   have hχδ : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, χ z ∈ Metric.ball w δ := fun z hz =>
-    Metric.ball_subset_ball (min_le_left _ _) (himg ⟨z, hz, rfl⟩)
+    _root_.Metric.ball_subset_ball (min_le_left _ _) (himg ⟨z, hz, rfl⟩)
   have hinside : χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 := by
     rintro _ ⟨z, hz, rfl⟩
     exact hχball z hz
@@ -237,7 +237,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
         ((fderiv ℝ (χ : ℂ → ℂ) (conj z)).comp (conjCLE : ℂ →L[ℝ] ℂ)) :=
       fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13 hcomp (hSuniq z hz)
     rw [hfd]
-    exact (hBi _ hy).comp ((bijective_fderiv_partialDiffeomorph_R13 χ hχs).injective.comp
+    exact (hBi _ hy).comp ((bijective_fderiv_partialDiffeomorph χ hχs).injective.comp
       conjCLE.injective)
   have hF₁S : EqOn (diskExtension v ∘ χ) (U ∘ χ) S := fun z hz =>
     hF₁ z (hSD z hz).1 (hSD z hz).2
@@ -264,7 +264,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       exact fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13
         hχd.hasFDerivAt.hasFDerivWithinAt (hSuniq z hz)
     exact (mfderivWithin_congr_R13 hF₁S hz).trans
-      ((mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hχS hz))
+      ((mfderivWithin_comp_eq (hSuniq z hz) (hUd _ (hχS hz))
         hχd.differentiableWithinAt).trans
         (congrArg (fun D : ℂ →L[ℝ] ℂ =>
           (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z)).comp D) hχfd))
@@ -273,12 +273,12 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z)).comp (fderivWithin ℝ G₂ S z) := by
     intro z hz
     exact (mfderivWithin_congr_R13 hF₂S hz).trans
-      (mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hG₂ball hz))
+      (mfderivWithin_comp_eq (hSuniq z hz) (hUd _ (hG₂ball hz))
         ((hG₂cd z hz).differentiableWithinAt (by simp)))
   have hi₁ : ∀ z ∈ S, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S z) := fun z hz =>
     injective_of_eq_comp_cornered_R13 (hD₁ z hz) (hiU _ (hχS hz))
-      (bijective_fderiv_partialDiffeomorph_R13 χ (hsrc (hSD z hz).1)).injective
+      (bijective_fderiv_partialDiffeomorph χ (hsrc (hSD z hz).1)).injective
   have hi₂ : ∀ z ∈ S, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) := fun z hz =>
     injective_of_eq_comp_cornered_R13 (hD₂ z hz) (hiU _ (hG₂ball hz)) (hG₂deriv z hz)
@@ -298,8 +298,8 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     have h := hG₂deriv z (hOS hz)
     rw [fderivWithin_of_mem_nhds_cornered_R13 hSn] at h
     rw [mfderiv_eq_fderiv]
-    exact bijective_of_injective_R13 h
-  have hsum := fold_seam_conormal_sum_eq_zero_of_minimal_R4C g v hvLip (W := Set.univ)
+    exact bijective_of_injective h
+  have hsum := fold_seam_conormal_sum_eq_zero_of_minimal g v hvLip (W := Set.univ)
     (subset_univ _) (fun v' h1 _ h3 => hvmin v' h1 h3) χ hsrc hinside U (χ : ℂ → ℂ) G₂ hUs
     hu.conformal hu.harmonic (p := 0) (R := 1 / 2) (by norm_num) (by norm_num) hU1 hUr1 hi₁ hi₂
     hψ₁ hψ₂ (fun z hz => hχS (hOS hz)) (fun z hz => hG₂ball (hOS hz)) hbij₁ hbij₂
@@ -309,7 +309,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S 0) 1 =
       (show ℂ →L[ℝ] E from
         mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S 0) 1 := by
-    refine seam_tangent_eq_of_real_R13 (a := 1 / 2) (by norm_num) ?_
+    refine seam_tangent_eq_of_real (a := 1 / 2) (by norm_num) ?_
       ((hU1 0 h0S).mdifferentiableWithinAt (by simp))
       ((hUr1 0 h0S).mdifferentiableWithinAt (by simp)) ?_
     · intro x hx
@@ -334,7 +334,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (b w))
     (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w)
     (fderiv ℝ (χ : ℂ → ℂ) 0) (fderivWithin ℝ G₂ S 0)
-    (bijective_fderiv_partialDiffeomorph_R13 χ (x := 0) (hsrc (by simp))).surjective
+    (bijective_fderiv_partialDiffeomorph χ (x := 0) (hsrc (by simp))).surjective
     hrange hdim htrans
 
 end DifferentialGeometry.Geometry

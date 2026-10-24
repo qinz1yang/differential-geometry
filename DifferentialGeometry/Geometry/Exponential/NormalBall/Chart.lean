@@ -28,7 +28,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false

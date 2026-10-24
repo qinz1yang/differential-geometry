@@ -141,8 +141,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     have h3 := le_of_mul_le_mul_right h2 hP
     exact not_lt_of_ge h3 hC
   rcases lt_or_ge (ENNReal.ofReal (S * l)) (distanceToBoundary W g q) with hint | hnearq
-  ·
-    have hincl2 : riemannianBallOf g q (S * l) ⊆ riemannianBallOf g p (4 * (S * l)) := by
+  · have hincl2 : riemannianBallOf g q (S * l) ⊆ riemannianBallOf g p (4 * (S * l)) := by
       intro y hy
       change riemannianEDistOf g q y < ENNReal.ofReal (S * l) at hy
       change riemannianEDistOf g p y < ENNReal.ofReal (4 * (S * l))
@@ -158,8 +157,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
     exact hfinal (Real.exp (1 / 2)) exp_half_lt_two
       (ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary W g q hu huSl hint
         fun y hy => hsec y (hincl2 hy))
-  ·
-    have hDp : distanceToBoundary W g p ≤ ENNReal.ofReal (S * l + d) := by
+  · have hDp : distanceToBoundary W g p ≤ ENNReal.ofReal (S * l + d) := by
       refine (distanceToBoundary_le_add W g p q).trans ?_
       rw [hdeq, ENNReal.ofReal_add hSl0.le hd0]
       exact add_le_add hnearq le_rfl

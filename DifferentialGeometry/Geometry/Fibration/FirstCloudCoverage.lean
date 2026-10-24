@@ -28,7 +28,7 @@ local instance instContinuousSMulPlaneBlock_KA8C : ContinuousSMul ℝ (WithLp 2 
 
 section Generic
 
-theorem fderiv_left_inverse_KA8 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem fderiv_left_inverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (Φ : E → F) (Pc : F →L[ℝ] E)
     (hgraph : ∀ u, Pc (Φ u) = u) {a : E} (hΦ : DifferentiableAt ℝ Φ a) (z : E) :
     Pc (fderiv ℝ Φ a z) = z := by
@@ -40,7 +40,7 @@ theorem fderiv_left_inverse_KA8 {E F : Type*} [NormedAddCommGroup E] [NormedSpac
   have h4 := congrArg (fun M : E →L[ℝ] E => M z) h3
   simpa using h4
 
-theorem tcp06_rank_block_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem rank_block {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {κ : Type*} [Fintype κ] (f : X → ℝ²) (F : X → BlockSpace (fun _ : κ => ℝ²))
     (T : ℝ² →L[ℝ] BlockSpace (fun _ : κ => ℝ²)) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C d e : ℝ}
@@ -60,7 +60,7 @@ theorem tcp06_rank_block_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       (∀ v, (∀ k, P k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (c ^ 2 * g.inner q v v) :=
-  tcp06_rank_metric_KA8 g q c f F T hT hTC hlow hup hD hde heC
+  firstCloud_rank_metric g q c f F T hT hTC hlow hup hD hde heC
 
 end Generic
 
@@ -72,7 +72,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem circle_coord_cover_KA8
+theorem circle_coord_cover
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {i : X}
     (hi : i ∈ L.circle.centres) {u : ℝ²} (hu : ‖u‖ < 9) :
     ∃ q ∈ ball i (200 * ρ i), cgpCircleCoord L i hi q = u := by
@@ -81,7 +81,7 @@ theorem circle_coord_cover_KA8
   let c := L.circle.chart i hi
   let mR : MetricSpace X := mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
   have hc : c.center = i := hcen
-  obtain ⟨sec, -, hs⟩ := c.exists_section_KC (R := 9) (by norm_num) (by norm_num)
+  obtain ⟨sec, -, hs⟩ := c.exists_section (R := 9) (by norm_num) (by norm_num)
   obtain ⟨hco, hb⟩ := hs ⟨u, mem_ball_zero_iff.mpr hu⟩
   rw [hc] at hb
   have hd : (ρ i)⁻¹ * @dist X mX.toDist (sec ⟨u, mem_ball_zero_iff.mpr hu⟩) i < 200 := hb
@@ -115,7 +115,7 @@ local instance instMetricC_TCP06_KA8
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp06_localization_KA8
+theorem firstCloud_localization
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     {p q : X} (hp : p ∈ ball i (200 * ρ i))
@@ -131,7 +131,7 @@ theorem tcp06_localization_KA8
   subst hji
   have hrj := hρ j
   have hcutp : P.circle.cutoff j p = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
+    circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
       ⟨j, hjmem⟩ hp (le_trans hη (by norm_num))
   obtain ⟨e', he'def⟩ : ∃ e', e' = (R + 1 / 100) / 2 := ⟨_, rfl⟩
   have he'0 : 0 < e' := by rw [he'def]; linarith
@@ -146,7 +146,7 @@ theorem tcp06_localization_KA8
         ρ j * e' := by
     rw [← hcutp]
     exact lt_of_le_of_lt hblk ((mul_lt_mul_of_pos_right he'R hrj).trans_eq (mul_comm _ _))
-  rw [dist_block_scale_GAF hrj, one_smul] at hblk'
+  rw [dist_block_scale hrj, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (P.circle.cutoff j q • cgpCircleCoord P.toLocalChartFamily j hi q,
       P.circle.cutoff j q))
       (WithLp.toLp 2 (cgpCircleCoord P.toLocalChartFamily j hi p, (1 : ℝ))) < e' :=
@@ -169,10 +169,10 @@ theorem tcp06_localization_KA8
       (cgpCircleCoord P.toLocalChartFamily j hi p)
     linarith
   refine ⟨hdom, ?_, hv', hqη⟩
-  exact circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
+  exact circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
     ⟨j, hjmem⟩ hdom hqη.le
 
-theorem tcp06_full_marker_KA8
+theorem firstCloud_full_marker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     {p q : X} (hp : p ∈ ball i (200 * ρ i))
@@ -186,7 +186,7 @@ theorem tcp06_full_marker_KA8
   subst hji
   have hrj := hρ j
   have hcutp : P.circle.cutoff j p = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
+    circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero
       ⟨j, hjmem⟩ hp hη
   have hblk : WithLp.toLp 2 ((ρ j * P.circle.cutoff j q) •
       cgpCircleCoord P.toLocalChartFamily j hi q, ρ j * P.circle.cutoff j q) =
@@ -209,7 +209,7 @@ theorem tcp06_full_marker_KA8
   rw [mem_ball]
   linarith
 
-theorem tcp06_own_coordinate_KA8
+theorem firstCloud_own_coordinate
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i) :
     ∃ Pc : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ²,
@@ -228,10 +228,10 @@ theorem tcp06_own_coordinate_KA8
     exact (WithLp.norm_fst_le _ _).trans (PiLp.norm_apply_le _ _)
   · rw [hPc, hz]
     rfl
-  · rw [hPc, PiLp.smul_apply, (tg_own_tag_KA7 P hi j hji hq hq8).1]
+  · rw [hPc, PiLp.smul_apply, (tg_own_tag P hi j hji hq hq8).1]
     rfl
 
-theorem tcp06_scaled_coverage_KA8
+theorem firstCloud_scaled_coverage
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     (Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -251,7 +251,7 @@ theorem tcp06_scaled_coverage_KA8
         closedBall ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero p) R) ≤
       3 * (2 * eg + Cd * R ^ 2 / 2) := by
   have hri := hρ i
-  obtain ⟨Pc, hP, hread, hPq⟩ := tcp06_own_coordinate_KA8 P hi j hji
+  obtain ⟨Pc, hP, hread, hPq⟩ := firstCloud_own_coordinate P hi j hji
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   have hp8 : ‖cgpCircleCoord P.toLocalChartFamily i hi p‖ ≤ 8 := le_trans hη (by norm_num)
   have hPx := hPq p hp hp8
@@ -274,7 +274,7 @@ theorem tcp06_scaled_coverage_KA8
       rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
         inv_mul_le_iff₀ hri] at hy
       linarith
-    obtain ⟨hqb, -, -, hηq⟩ := tcp06_localization_KA8 P hi j hji hp hη hR0.le hR1 hdist
+    obtain ⟨hqb, -, -, hηq⟩ := firstCloud_localization P hi j hji hp hη hR0.le hR1 hdist
     exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hqb hηq.le⟩
   have happrox : ∀ q ∈ {q | q ∈ ball i (200 * ρ i) ∧
       ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8},
@@ -294,7 +294,7 @@ theorem tcp06_scaled_coverage_KA8
     have hu8 : ‖u‖ ≤ 8 := by
       have := norm_sub_norm_le u (cgpCircleCoord P.toLocalChartFamily i hi p)
       linarith
-    obtain ⟨q, hqb, hqu⟩ := circle_coord_cover_KA8 P.toLocalChartFamily hi
+    obtain ⟨q, hqb, hqu⟩ := circle_coord_cover P.toLocalChartFamily hi
       (lt_of_le_of_lt hu8 (by norm_num))
     have hq8 : ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8 := by rw [hqu]; exact hu8
     refine ⟨q, ⟨hqb, hq8⟩, hqu, q, ?_, rfl⟩
@@ -323,18 +323,18 @@ theorem tcp06_scaled_coverage_KA8
   rw [hPx] at hk
   exact hk
 
-theorem tcp06_model_reference_KA8
+theorem firstCloud_model_reference
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     (Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hΦ : Differentiable ℝ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) (a z : ℝ²) :
     ‖z‖ ≤ ‖fderiv ℝ Φ a z‖ := by
-  obtain ⟨Pc, hP, hread, -⟩ := tcp06_own_coordinate_KA8 P hi j hji
+  obtain ⟨Pc, hP, hread, -⟩ := firstCloud_own_coordinate P hi j hji
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   have h := hP (fderiv ℝ Φ a z)
-  rwa [fderiv_left_inverse_KA8 Φ Pc hgraph (hΦ a) z] at h
+  rwa [fderiv_left_inverse Φ Pc hgraph (hΦ a) z] at h
 
-theorem tcp06_gram_low_KA8
+theorem gram_low
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) {i : X} (hi : i ∈ P.circle.centres) {q : X}
     (hq : q ∈ ball i (200 * ρ i)) :
@@ -345,7 +345,7 @@ theorem tcp06_gram_low_KA8
   obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2 P hβ hi hq ξ hξ
   exact ⟨w, hw, hlt.le⟩
 
-theorem tcp06_point_KA8
+theorem firstCloud_point
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -374,7 +374,7 @@ theorem tcp06_point_KA8
         ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg
           (cgpGlobalMap P.toLocalChartFamily P.zero p)) := by
   have hri := hρ i
-  have hTlow := tcp06_model_reference_KA8 P hi j hji Φ (hΦ.differentiable (by norm_num)) hown
+  have hTlow := firstCloud_model_reference P hi j hji Φ (hΦ.differentiable (by norm_num)) hown
     (cgpCircleCoord P.toLocalChartFamily i hi p)
   refine ⟨?_, ?_⟩
   · have hinj : Function.Injective (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p) :
@@ -393,15 +393,15 @@ theorem tcp06_point_KA8
         (cgpGlobalMap P.toLocalChartFamily P.zero p) = sg * ρ p := by
       rw [scaleRadius, cgpGlobalMap_scale]
     rw [hrad]
-    obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
-    have hrad2 := sgp06_radius_SGP5 hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
+    obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
+    have hrad2 := radius hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
       (by linarith only [hs2] : ρ p ≤ 5 * ρ i / 4)
     obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad2
-    have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
+    have hpar := parameters hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
     obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
-    have hcovR := tcp06_scaled_coverage_KA8 P hi j hji Φ hΦ hown hCd.le heg.le hD2 hTG hp hη
+    have hcovR := firstCloud_scaled_coverage P hi j hji Φ hΦ hown hCd.le heg.le hD2 hTG hp hη
       hRh0 hRh
-    have hcovt := tcp06_scaled_coverage_KA8 P hi j hji Φ hΦ hown hCd.le heg.le hD2 hTG hp hη
+    have hcovt := firstCloud_scaled_coverage P hi j hji Φ hΦ hown hCd.le heg.le hD2 hTG hp hη
       htR0 htR
     have hp8 : p ∈ fc04Set P.toLocalChartFamily P.zero 8 := by
       refine ⟨j, ?_, ?_⟩
@@ -410,7 +410,7 @@ theorem tcp06_point_KA8
         change j' = i at hji
         subst hji
         exact le_trans hη (by norm_num)
-    exact hausdorffEDist_ball_le_of_scaled_coverage_SGP5
+    exact hausdorffEDist_ball_le_of_scaled_coverage
       (cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 8)
       ((fun q => (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero q) ''
         fc04Set P.toLocalChartFamily P.zero 8)
@@ -418,7 +418,7 @@ theorem tcp06_point_KA8
       (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p))
       hRh0 ht0 ht1 (lt_of_le_of_lt hcovR hbud) (lt_of_le_of_lt hcovt hbudt) hslack hr hd
 
-theorem tcp06_rank_point_KA8
+theorem firstCloud_rank_point
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -444,12 +444,12 @@ theorem tcp06_rank_point_KA8
         1 / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
       ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) := by
   have hp8 : ‖cgpCircleCoord P.toLocalChartFamily i hi p‖ ≤ 8 := le_trans hη (by norm_num)
-  obtain ⟨hqb, hηq⟩ := tcp06_full_marker_KA8 P hi j hji hp hp8 hq
+  obtain ⟨hqb, hηq⟩ := firstCloud_full_marker P hi j hji hp hp8 hq
   have hq8 : ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8 := by rw [hηq]; exact hp8
-  have hTlow := tcp06_model_reference_KA8 P hi j hji Φ (hΦ.differentiable (by norm_num)) hown
+  have hTlow := firstCloud_model_reference P hi j hji Φ (hΦ.differentiable (by norm_num)) hown
     (cgpCircleCoord P.toLocalChartFamily i hi p)
-  have hlow := tcp06_gram_low_KA8 P hβ hi hqb
-  have hup := norm_mvfderiv_circleCoord_le_KA6 P hi hqb
+  have hlow := gram_low P hβ hi hqb
+  have hup := norm_mvfderiv_circleCoord_le P hi hqb
   have hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
       ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
         fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p)
@@ -460,7 +460,7 @@ theorem tcp06_rank_point_KA8
     exact hTGd q hqb hq8 v
   have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
   have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
-  apply tcp06_rank_block_KA8 (κ := CGPTag P.toLocalChartFamily P.zero)
+  apply rank_block (κ := CGPTag P.toLocalChartFamily P.zero)
   · exact hTlow
   · exact hD1 _
   · exact hlow

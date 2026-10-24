@@ -70,7 +70,7 @@ theorem slice_isImmersionAtOfComplement_val_OED
   let ψ : PartialDiffeomorph I I M H' ∞ :=
     Φ.trans ((sliceHalfSpaceProd (d := d) F).symm.trans
       ((sliceAffine L (-L (c • EuclideanSpace.single 0 1, 0))).toPartialDiffeomorph.trans
-        (DifferentialGeometry.Topology.Manifold.modelInverseInterior_GSF I ∞)))
+        (DifferentialGeometry.Topology.Manifold.modelInverseInterior I ∞)))
   have hψ : ∀ y ∈ Φ.source,
       ψ y = I.symm (L ((Φ y).1.1 - c • EuclideanSpace.single 0 1, (Φ y).2)) := by
     intro y _
@@ -125,7 +125,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {d : ℕ}
 
-theorem regularSublevel_isImmersionAt_of_chart_OED
+theorem regularSublevel_isImmersionAt_of_chart
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ)
     {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
@@ -158,7 +158,7 @@ theorem regularSublevel_isImmersionAt_of_chart_OED
     (by rw [hsrc]; exact ⟨hx, hx, hxpos⟩)
     (fun y hy => by rw [hsrc] at hy; exact hy.2.2)
 
-theorem regularSublevel_isSmoothEmbedding_val_OED
+theorem regularSublevel_isSmoothEmbedding_val
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
     {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ)
     {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
@@ -175,11 +175,11 @@ theorem regularSublevel_isSmoothEmbedding_val_OED
   rcases x.2.2.eq_or_lt with h0 | hpos
   · obtain ⟨Φ, hxΦ, hΦ1, hΦ⟩ := exists_sliceChart_of_zero hdim hΨ hB hint h0.symm
       (hregb x.1 x.2.1 h0.symm)
-    exact regularSublevel_isImmersionAt_of_chart_OED hdim hΨ hB hreg hregb x Φ zero_le_one hΦ
+    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ zero_le_one hΦ
       hxΦ (by rw [hΦ1]; exact one_pos)
   · obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos hdim hΨ hB hint hpos
       (hreg x.1 x.2.1 x.2.2)
-    exact regularSublevel_isImmersionAt_of_chart_OED hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
+    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
       (hΦpos x.1 hxΦ)
 
 end Sublevel

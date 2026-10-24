@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-theorem lfr05_bundle_trivial_over_interval
+theorem bundle_trivial_over_interval
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     {Y : Type} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
@@ -54,9 +54,9 @@ theorem lfr05_bundle_trivial_over_interval
     {a₀ b₀ : ℝ} (ha₀ : a < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀) (hb₀ : b₀ < b) :
     letI := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+      (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
         henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
     Nonempty (Hf ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)}) ∧
@@ -73,14 +73,14 @@ theorem lfr05_bundle_trivial_over_interval
       ∀ y, φ (f y) ∈ Ioo a₀ b₀ → 0 ≤ β (f y) → ∃ p, ΘH p = y := by
   let _ := regularSublevelChartedSpace (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (lfr05_source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
+    (source_regular (by omega) j hj hf hφ hF1 (htrans 1 (right_mem_Icc.2 zero_le_one))
       henc)
-    (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
   have : IsManifold (𝓡∂ (d + 1)) ∞ {y : Y // φ (f y) = 0 ∧ 0 ≤ β (f y)} :=
     regularSublevel_isManifold (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf) _ _
-  obtain ⟨e⟩ := lfr05_nonempty_smooth_diffeomorph hr hdim j hj hf hF hF0 hφ hβ hF1 htrans htransb
+  obtain ⟨e⟩ := nonempty_smooth_diffeomorph hr hdim j hj hf hF hF0 hφ hβ hF1 htrans htransb
     hQ hencl henc ψ
   obtain ⟨Θ, hΘs, hΘP, hΘ0, hΘi, O, hO, hΩO, R, hR, hRinv⟩ :=
     exists_sideBoundary_interval_trivialization (P := fun y => φ (f y))

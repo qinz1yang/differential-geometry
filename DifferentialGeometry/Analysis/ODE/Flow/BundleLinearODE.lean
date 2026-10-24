@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Analysis.ODE.Flow.Interval
-import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Equiv
 import DifferentialGeometry.Topology.Manifold.ExtChartAt
 
 set_option autoImplicit false

@@ -30,16 +30,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def Gaf02ChainE.slimPiece_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+def Gaf02ChainE.slimPiece
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
-  C.slimMap_ZSP35 ⁻¹' (Kb ∩ C.slimC3_ZSP35)
+  C.slimMap ⁻¹' (Kb ∩ C.slimC3)
 
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 private theorem slimPiece_topological_spec_ZSP35
@@ -175,103 +175,103 @@ private theorem slimPiece_topological_spec_ZSP35
     DifferentialGeometry.Topology.isCompact_relative_interior_removal _ _,
     hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩
 
-theorem slimPiece_spec_ZSP35
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem slimPiece_spec
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
-    (hKc : IsCompact Kb) (hKB : Kb ⊆ C.slimBs_ZSP35)
-    (hFK : C.slimFacePoints_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs_ZSP35))
-    (hDreg : Kb ∩ C.slimC3_ZSP35 ⊆ closure (Subtype.val '' interior
-      (Subtype.val ⁻¹' (Kb ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35))) :
-    C.slimPiece_ZSP35 Kb = (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' Kb ∧
-    IsCompact (C.slimPiece_ZSP35 Kb) ∧
-    closure (interior (C.slimPiece_ZSP35 Kb)) = C.slimPiece_ZSP35 Kb ∧
-    C.slimMap_ZSP35 '' C.slimPiece_ZSP35 Kb = Kb ∩ C.slimC3_ZSP35 ∧
-    C.slimPiece_ZSP35 Kb ∩ frontier (interior C.zeroUnion_ZSP35)ᶜ ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece_ZSP35 Kb :
-        Set ↥(interior C.zeroUnion_ZSP35)ᶜ) ∧
-    C.slimPiece_ZSP35 Kb ∩ frontier C.zeroUnion_ZSP35 =
+    (hKc : IsCompact Kb) (hKB : Kb ⊆ C.slimBs)
+    (hFK : C.slimFacePoints ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs))
+    (hDreg : Kb ∩ C.slimC3 ⊆ closure (Subtype.val '' interior
+      (Subtype.val ⁻¹' (Kb ∩ C.slimC3) : Set C.slimBs))) :
+    C.slimPiece Kb = (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' Kb ∧
+    IsCompact (C.slimPiece Kb) ∧
+    closure (interior (C.slimPiece Kb)) = C.slimPiece Kb ∧
+    C.slimMap '' C.slimPiece Kb = Kb ∩ C.slimC3 ∧
+    C.slimPiece Kb ∩ frontier (interior C.zeroUnion)ᶜ ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece Kb :
+        Set ↥(interior C.zeroUnion)ᶜ) ∧
+    C.slimPiece Kb ∩ frontier C.zeroUnion =
       ⋃ k ∈ {k : P.zero.finite_centres.toFinset |
-          (frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∩
-            C.slimPiece_ZSP35 Kb).Nonempty},
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∧
-    (let M₁ : Set X := (interior C.zeroUnion_ZSP35)ᶜ
-     let M₂ : Set X := M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece_ZSP35 Kb : Set M₁)
-     IsCompact M₂ ∧ C.zeroUnion_ZSP35 ∪ C.slimPiece_ZSP35 Kb ∪ M₂ = univ ∧
-      frontier M₂ = (frontier M₁ \ C.slimPiece_ZSP35 Kb) ∪
-        (frontier (C.slimPiece_ZSP35 Kb) \ frontier M₁) ∧
-      Disjoint (frontier M₁ \ C.slimPiece_ZSP35 Kb)
-        (frontier (C.slimPiece_ZSP35 Kb) \ frontier M₁) ∧
-      C.slimPiece_ZSP35 Kb ∩ M₂ = frontier (C.slimPiece_ZSP35 Kb) \ frontier M₁ ∧
-      Disjoint (interior C.zeroUnion_ZSP35) (interior (C.slimPiece_ZSP35 Kb)) ∧
-      Disjoint (interior (C.slimPiece_ZSP35 Kb)) (interior M₂) ∧
-      Disjoint (interior C.zeroUnion_ZSP35) (interior M₂)) := by
-  obtain ⟨hsatEq, hC3B, -, -, -⟩ := C.zsp03_slim_saturated_ZSP35 hεr
+          (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
+            C.slimPiece Kb).Nonempty},
+        frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
+    (let M₁ : Set X := (interior C.zeroUnion)ᶜ
+     let M₂ : Set X := M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece Kb : Set M₁)
+     IsCompact M₂ ∧ C.zeroUnion ∪ C.slimPiece Kb ∪ M₂ = univ ∧
+      frontier M₂ = (frontier M₁ \ C.slimPiece Kb) ∪
+        (frontier (C.slimPiece Kb) \ frontier M₁) ∧
+      Disjoint (frontier M₁ \ C.slimPiece Kb)
+        (frontier (C.slimPiece Kb) \ frontier M₁) ∧
+      C.slimPiece Kb ∩ M₂ = frontier (C.slimPiece Kb) \ frontier M₁ ∧
+      Disjoint (interior C.zeroUnion) (interior (C.slimPiece Kb)) ∧
+      Disjoint (interior (C.slimPiece Kb)) (interior M₂) ∧
+      Disjoint (interior C.zeroUnion) (interior M₂)) := by
+  obtain ⟨hsatEq, hC3B, -, -, -⟩ := C.slim_saturated hεr
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
-      IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := fun k =>
-    (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨-, hfrU⟩ := frontier_disjoint_iUnion_ZSP35
-    (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
-    hclk (fun k k' hkk => C.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)
-  exact slimPiece_topological_spec_ZSP35 C.slimMap_ZSP35 C.zeroUnion_ZSP35
-    C.slimBs_ZSP35 C.slimC3_ZSP35 C.slimFacePoints_ZSP35 Kb
+      IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
+    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  obtain ⟨-, hfrU⟩ := frontier_disjoint_iUnion
+    (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
+    hclk (fun k k' hkk => C.toGaf02ChainE.disjoint hεr hkk)
+  exact slimPiece_topological_spec_ZSP35 C.slimMap C.zeroUnion
+    C.slimBs C.slimC3 C.slimFacePoints Kb
     (fun k : P.zero.finite_centres.toFinset =>
-      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))
-    C.continuous_slimMap_ZSP35 C.isOpen_slimSource_ZSP35
-    (fun {W} hW hWo => C.slim_relOpen_ZSP35 (W := W) hW hWo) hsatEq hC3B
+      frontier (zspDomain P.toLocalChartFamily P.zero k C.E))
+    C.continuous_slimMap C.isOpen_slimSource
+    (fun {W} hW hWo => C.slim_relOpen (W := W) hW hWo) hsatEq hC3B
     (by rintro w ⟨p, -, hpw⟩; exact ⟨p, hpw⟩)
     hfrU
     (fun k x hx hxU => mem_iUnion.mpr ⟨k, x, ⟨hx, hxU⟩, rfl⟩)
-    (fun k x hx hxU => C.zsp03_slim_face_fibre_ZSP35 hεr k hx hxU)
+    (fun k x hx hxU => C.slim_face_fibre hεr k hx hxU)
     hKc hKB hFK hDreg
 
-theorem zsp04_row_ZSP35
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem exists_slim_piece
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-      C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∧
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
+      C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
       Disjoint (K₃.carrier \
-          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-        C.slimFacePoints_ZSP35 ∧
-      IsCompact (K₃.carrier ∩ C.slimC3_ZSP35) ∧
-      K₃.carrier ∩ C.slimC3_ZSP35 ⊆ closure (Subtype.val '' interior
-        (Subtype.val ⁻¹' (K₃.carrier ∩ C.slimC3_ZSP35) : Set C.slimBs_ZSP35)) ∧
-      C.slimPiece_ZSP35 K₃.carrier =
-        (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' K₃.carrier ∧
-      IsCompact (C.slimPiece_ZSP35 K₃.carrier) ∧
-      closure (interior (C.slimPiece_ZSP35 K₃.carrier)) = C.slimPiece_ZSP35 K₃.carrier ∧
-      C.slimMap_ZSP35 '' C.slimPiece_ZSP35 K₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35 ∧
-      zsp04SlimSlabs_ZSP35 P.toLocalChartPackets ∩ (interior C.zeroUnion_ZSP35)ᶜ ⊆
-        C.slimPiece_ZSP35 K₃.carrier ∧
-      C.slimPiece_ZSP35 K₃.carrier ∩ frontier (interior C.zeroUnion_ZSP35)ᶜ ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier :
-          Set ↥(interior C.zeroUnion_ZSP35)ᶜ) ∧
-      C.slimPiece_ZSP35 K₃.carrier ∩ frontier C.zeroUnion_ZSP35 =
+          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+        C.slimFacePoints ∧
+      IsCompact (K₃.carrier ∩ C.slimC3) ∧
+      K₃.carrier ∩ C.slimC3 ⊆ closure (Subtype.val '' interior
+        (Subtype.val ⁻¹' (K₃.carrier ∩ C.slimC3) : Set C.slimBs)) ∧
+      C.slimPiece K₃.carrier =
+        (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' K₃.carrier ∧
+      IsCompact (C.slimPiece K₃.carrier) ∧
+      closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
+      C.slimMap '' C.slimPiece K₃.carrier = K₃.carrier ∩ C.slimC3 ∧
+      zsp04SlimSlabs P.toLocalChartPackets ∩ (interior C.zeroUnion)ᶜ ⊆
+        C.slimPiece K₃.carrier ∧
+      C.slimPiece K₃.carrier ∩ frontier (interior C.zeroUnion)ᶜ ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
+          Set ↥(interior C.zeroUnion)ᶜ) ∧
+      C.slimPiece K₃.carrier ∩ frontier C.zeroUnion =
         ⋃ k ∈ {k : P.zero.finite_centres.toFinset |
-            (frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∩
-              C.slimPiece_ZSP35 K₃.carrier).Nonempty},
-          frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∧
-      (P.slim.centres = ∅ → C.slimPiece_ZSP35 K₃.carrier = ∅) := by
-  have hsat := C.zsp03_slim_saturated_ZSP35 hεr
+            (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
+              C.slimPiece K₃.carrier).Nonempty},
+          frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
+      (P.slim.centres = ∅ → C.slimPiece K₃.carrier = ∅) := by
+  have hsat := C.slim_saturated hεr
   have hC3B := hsat.2.1
   have hfront := hsat.2.2.2.2
-  have hI := C.toChain.zsp04_slab_image_ZSP35.2.1
-  have hFfin := (C.zsp03_slim_face_points_ZSP35 hεr).2
-  have hFB : C.slimFacePoints_ZSP35 ⊆ C.slimBs_ZSP35 := by
+  have hI := C.toChain.slab_image.2.1
+  have hFfin := (C.slim_face_points hεr).2
+  have hFB : C.slimFacePoints ⊆ C.slimBs := by
     intro w hw
     obtain ⟨k, p, ⟨-, hpU⟩, rfl⟩ := mem_iUnion.mp hw
     exact hpU
-  obtain ⟨K₃, hK⟩ := C.slimAtlas_ZSP35.exists_compact_oneManifold_choice_BCF
+  obtain ⟨K₃, hK⟩ := C.slimAtlas.exists_compact_oneManifold_choice
     (hI.union hFfin.isCompact)
-    (union_subset C.slimSlabImage_subset_slimBs_ZSP35 hFB) hFfin
-    (C.zsp03_slim_regular_ZSP35 hεr) (hfront.trans subset_union_right)
+    (union_subset C.slimSlabImage_subset_slimBs hFB) hFfin
+    (C.slim_regular hεr) (hfront.trans subset_union_right)
   have hKs := hK.1
   have hKF := hK.2.1
   have hKreg := hK.2.2
-  have hKc := K₃.isCompact_carrier_BCF
+  have hKc := K₃.isCompact_carrier
   have hKB := K₃.subset_base
-  have hspec := C.slimPiece_spec_ZSP35 hεr hKc hKB
+  have hspec := C.slimPiece_spec hεr hKc hKB
     (subset_union_right.trans hKs) hKreg
   have hSeq := hspec.1
   have hSc := hspec.2.1
@@ -279,14 +279,14 @@ theorem zsp04_row_ZSP35
   have himg := hspec.2.2.2.1
   have hcollar := hspec.2.2.2.2.1
   have hfaces := hspec.2.2.2.2.2.1
-  have hDc : IsCompact (K₃.carrier ∩ C.slimC3_ZSP35) := by
+  have hDc : IsCompact (K₃.carrier ∩ C.slimC3) := by
     rw [← himg]
-    exact hSc.image C.continuous_slimMap_ZSP35
+    exact hSc.image C.continuous_slimMap
   refine ⟨K₃, hKs, hKF, hDc, hKreg, hSeq, hSc, hreg, himg, ?_, hcollar, hfaces, fun h0 => ?_⟩
   · rintro p ⟨hp, hpM⟩
     rw [hSeq]
     refine ⟨hpM, ?_⟩
-    have hw : C.slimMap_ZSP35 p ∈ C.toChain.slimSlabImage_ZSP35 := ⟨p, hp, rfl⟩
+    have hw : C.slimMap p ∈ C.toChain.slimSlabImage := ⟨p, hp, rfl⟩
     obtain ⟨hwB, O, -, hwO, hOK⟩ :=
       DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp (hKs (Or.inl hw))
     exact hOK ⟨hwO, hwB⟩
@@ -295,54 +295,54 @@ theorem zsp04_row_ZSP35
     have hi := (Set.Finite.mem_toFinset _).mp i.2
     exact (Set.eq_empty_iff_forall_notMem.mp h0) _ hi
 
-theorem zsp05_row_ZSP35
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem exists_remainder_decomposition
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-      C.toChain.slimSlabImage_ZSP35 ∪ C.slimFacePoints_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∧
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
+      C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
       Disjoint (K₃.carrier \
-          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35))
-        C.slimFacePoints_ZSP35 ∧
-      IsCompact (C.slimPiece_ZSP35 K₃.carrier) ∧
-      closure (interior (C.slimPiece_ZSP35 K₃.carrier)) = C.slimPiece_ZSP35 K₃.carrier ∧
-      (let M₁ : Set X := (interior C.zeroUnion_ZSP35)ᶜ
+          Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
+        C.slimFacePoints ∧
+      IsCompact (C.slimPiece K₃.carrier) ∧
+      closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
+      (let M₁ : Set X := (interior C.zeroUnion)ᶜ
        let M₂ : Set X := M₁ \ Subtype.val '' interior
-         (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier : Set M₁)
-       IsCompact M₂ ∧ C.zeroUnion_ZSP35 ∪ C.slimPiece_ZSP35 K₃.carrier ∪ M₂ = univ ∧
-        frontier M₂ = (frontier M₁ \ C.slimPiece_ZSP35 K₃.carrier) ∪
-          (frontier (C.slimPiece_ZSP35 K₃.carrier) \ frontier M₁) ∧
-        Disjoint (frontier M₁ \ C.slimPiece_ZSP35 K₃.carrier)
-          (frontier (C.slimPiece_ZSP35 K₃.carrier) \ frontier M₁) ∧
-        C.slimPiece_ZSP35 K₃.carrier ∩ M₂ =
-          frontier (C.slimPiece_ZSP35 K₃.carrier) \ frontier M₁ ∧
-        Disjoint (interior C.zeroUnion_ZSP35) (interior (C.slimPiece_ZSP35 K₃.carrier)) ∧
-        Disjoint (interior (C.slimPiece_ZSP35 K₃.carrier)) (interior M₂) ∧
-        Disjoint (interior C.zeroUnion_ZSP35) (interior M₂)) := by
-  obtain ⟨K₃, h04⟩ := C.zsp04_row_ZSP35 hεr
-  have hspec := C.slimPiece_spec_ZSP35 hεr K₃.isCompact_carrier_BCF
+         (Subtype.val ⁻¹' C.slimPiece K₃.carrier : Set M₁)
+       IsCompact M₂ ∧ C.zeroUnion ∪ C.slimPiece K₃.carrier ∪ M₂ = univ ∧
+        frontier M₂ = (frontier M₁ \ C.slimPiece K₃.carrier) ∪
+          (frontier (C.slimPiece K₃.carrier) \ frontier M₁) ∧
+        Disjoint (frontier M₁ \ C.slimPiece K₃.carrier)
+          (frontier (C.slimPiece K₃.carrier) \ frontier M₁) ∧
+        C.slimPiece K₃.carrier ∩ M₂ =
+          frontier (C.slimPiece K₃.carrier) \ frontier M₁ ∧
+        Disjoint (interior C.zeroUnion) (interior (C.slimPiece K₃.carrier)) ∧
+        Disjoint (interior (C.slimPiece K₃.carrier)) (interior M₂) ∧
+        Disjoint (interior C.zeroUnion) (interior M₂)) := by
+  obtain ⟨K₃, h04⟩ := C.exists_slim_piece hεr
+  have hspec := C.slimPiece_spec hεr K₃.isCompact_carrier
     K₃.subset_base (subset_union_right.trans h04.1) h04.2.2.2.1
   exact ⟨K₃, h04.1, h04.2.1, h04.2.2.2.2.2.1, h04.2.2.2.2.2.2.1,
     hspec.2.2.2.2.2.2⟩
 
 end Gaf02ChainEJA
 
-theorem zsp0405_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem zsp0405 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
-    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF C.slimBs_ZSP35,
-      C.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs_ZSP35) ∧
-      IsCompact (C.slimPiece_ZSP35 K₃.carrier) ∧
-      IsCompact ((interior C.zeroUnion_ZSP35)ᶜ \ Subtype.val '' interior
-        (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier : Set ↥(interior C.zeroUnion_ZSP35)ᶜ)) ∧
-      C.zeroUnion_ZSP35 ∪ C.slimPiece_ZSP35 K₃.carrier ∪
-        ((interior C.zeroUnion_ZSP35)ᶜ \ Subtype.val '' interior
-          (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier : Set ↥(interior C.zeroUnion_ZSP35)ᶜ)) =
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
+      C.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
+      IsCompact (C.slimPiece K₃.carrier) ∧
+      IsCompact ((interior C.zeroUnion)ᶜ \ Subtype.val '' interior
+        (Subtype.val ⁻¹' C.slimPiece K₃.carrier : Set ↥(interior C.zeroUnion)ᶜ)) ∧
+      C.zeroUnion ∪ C.slimPiece K₃.carrier ∪
+        ((interior C.zeroUnion)ᶜ \ Subtype.val '' interior
+          (Subtype.val ⁻¹' C.slimPiece K₃.carrier : Set ↥(interior C.zeroUnion)ᶜ)) =
         univ := by
-  obtain ⟨K₃, h05⟩ := C.zsp05_row_ZSP35 hεr
+  obtain ⟨K₃, h05⟩ := C.exists_remainder_decomposition hεr
   exact ⟨K₃, subset_union_left.trans h05.1, h05.2.2.1,
     h05.2.2.2.2.1, h05.2.2.2.2.2.1⟩
 

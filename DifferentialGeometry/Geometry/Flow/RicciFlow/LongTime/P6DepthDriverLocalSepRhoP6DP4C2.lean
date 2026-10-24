@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthDriverFullP6DP4C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomySepRhoP6SD
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho_P6DP4C2
+theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -28,7 +30,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho_P6DP4C2
     (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n)
     (K : ℕ → RetainedCoreHistory.{u})
-    (hKF : K = fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n))
+    (hKF : K = fun n => (F.tower.history (ind n)).rescale (c n) (hc n))
     (Hs : ℕ → ObservedHistory.{u})
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -164,7 +166,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho_P6DP4C2
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      (pF.rescale_P6N (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
+      (pF.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
     (hacc : ∀ n : ℕ, (q n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (q n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (q n).modelOrder)
@@ -278,23 +280,23 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho_P6DP4C2
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
     have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
     linarith
-  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_of_C11G3_eventually_P6HQ.{u}
-  have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n)) j
+  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_of_C11G3_eventually.{u}
+  have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale (c n) (hc n)) j
     (fun n => (ts n : ℝ)) hjt (Filter.Eventually.of_forall htj) ts ys R r (fun n => L n / 4) Tn
     aSeed haT hsT has p seedTrace (Filter.Eventually.of_forall fun n => le_rfl) hhalf htime
     (Filter.Eventually.of_forall hR) (Filter.Tendsto.atTop_div_const (by norm_num) hL) hsmall
     hclock hRr le_rfl
-    (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records_P6HI F records ind c hc n) q T₀
+    (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀
     recordsK (Filter.Eventually.of_forall hcanK) (hacc_ev ε₁ hε₁) hordE hradE
     (fun T hT C hC => (hsep T hT C hC).mono fun n h i _ hi b => h i hi b) hT₀
-  have hb := ObservedHistory.hbcadC_of_hclosC_sepRho_P6SD (Cg := 4) (t := fun n => (ts n : ℝ))
-    (pF := fun n => pF.rescale_P6N (c n) (hc n)) (p := q) (Q := Q) hεle hκU hphi (by norm_num)
-    htj (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hHI hcanK hδF hacc hrad hord
+  have hb := ObservedHistory.scalar_comparison_at_distance_event_slab_of_traced_region (Cg := 4) (t := fun n => (ts n : ℝ))
+    (pF := fun n => pF.rescale (c n) (hc n)) (p := q) (Q := Q) hεle hκU hphi (by norm_num)
+    htj (fun n i => (records (ind n) i).rescale (c n) (hc n)) hHI hcanK hδF hacc hrad hord
     hscaleK hbirthA hpinchK0 hslabK _ rfl ts ys R (fun n => rfl) hR hRn1 hT₀' Tn aSeed haT hsT
     has p seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hclosC hrX hsmallX
     hclockX (fun _ => 0) (fun _ => le_rfl)
-    (fun n => hpin_rescaled_of_records_P6HI F records ind c hc n) hRa T₀X hT₀X hOldX hdfin
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_hPN_full_P6DP4C F ind c hc _
+    (fun n => hpin_rescaled_of_records F records ind c hc n) hRa T₀X hT₀X hOldX hdfin
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_hPN_full F ind c hc _
     rfl _ ts ys R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi
     hpinch hε hεX hεN hb Tn aSeed haT hsT has p seedTrace L hL hgood hwin rfl r hhalf htime hsmall
     hclock hRr records q T₀ recordsK (Filter.Eventually.of_forall hcanK) hordE hradE hsep hT₀

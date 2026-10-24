@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -46,22 +46,22 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Boundar
   congr 1
   exact h _ _
 
-def FC39RowsV2.transportEmpty74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (hk : W₀.kind = W₁.kind) (Rw : FC39RowsV2 W₀ (BoundaryTori.empty W₀)) :
-    FC39RowsV2 W₁ (BoundaryTori.empty W₁) :=
+def Rows.transportEmpty74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    (hk : W₀.kind = W₁.kind) (Rw : Rows W₀ (BoundaryTori.empty W₀)) :
+    Rows W₁ (BoundaryTori.empty W₁) :=
   (BoundaryTori.transport74_empty e) ▸ Rw.transport74 e hk
 
-theorem FC39RowsV2.cast_ports_fields {E₁ E₂ : BoundaryTori W₁ 0} (h : E₁ = E₂)
-    (R : FC39RowsV2 W₁ E₁) :
+theorem Rows.cast_ports_fields {E₁ E₂ : BoundaryTori W₁ 0} (h : E₁ = E₂)
+    (R : Rows W₁ E₁) :
     (h ▸ R).zero = R.zero ∧ (h ▸ R).edge = R.edge ∧ (h ▸ R).circle = R.circle := by
   subst h
   exact ⟨rfl, rfl, rfl⟩
 
-theorem FC39RowsV2.transportEmpty74_fields (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (hk : W₀.kind = W₁.kind) (Rw : FC39RowsV2 W₀ (BoundaryTori.empty W₀)) :
+theorem Rows.transportEmpty74_fields (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    (hk : W₀.kind = W₁.kind) (Rw : Rows W₀ (BoundaryTori.empty W₀)) :
     (Rw.transportEmpty74 e hk).zero = Rw.zero.mapCarrier74 e ∧
       (Rw.transportEmpty74 e hk).edge = Rw.edge.mapCarrier74 e hk ∧
       (Rw.transportEmpty74 e hk).circle = Rw.circle.mapCarrier74 e :=
-  FC39RowsV2.cast_ports_fields (BoundaryTori.transport74_empty e) (Rw.transport74 e hk)
+  Rows.cast_ports_fields (BoundaryTori.transport74_empty e) (Rw.transport74 e hk)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

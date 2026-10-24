@@ -7,10 +7,10 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance carrierCharts_SlimCoresX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -141,7 +141,7 @@ theorem slimLower_level : slimPiece.map '' slimModelEnd slimModel true =
   · intro hp
     exact (sub_eq_zero.mp hp.2).symm
 
-def radialSlims : SlimPiecesV2 carrier radialZeros radialCuspCores where
+def radialSlims : SlimPieces carrier radialZeros radialCuspCores where
   count := 1
   piece := fun _ => slimPiece
   model := radialSlimModel
@@ -168,4 +168,4 @@ def radialSlims : SlimPiecesV2 carrier radialZeros radialCuspCores where
     exact slimLower_level
   endFn_eq := fun _ => slimLower_near_eq
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

@@ -1,11 +1,13 @@
 import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
+import Mathlib.Data.Fintype.EquivFin
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormTrace
 
 noncomputable section
 
 open MeasureTheory Real Matrix
-open scoped RealInnerProductSpace InnerProductSpace TensorProduct
+open scoped RealInnerProductSpace InnerProductSpace
 namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
@@ -167,13 +169,45 @@ variable {V F : Type*}
 theorem lapEval_basis {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ V) (B : V →L[ℝ] V →L[ℝ] F) :
     lapEval B = ∑ i, B (e i) (e i) := by
-  let T : V ⊗[ℝ] V →ₗ[ℝ] F := TensorProduct.lift B.toLinearMap₁₂
-  have h := congrArg T
-    (InnerProductSpace.canonicalCovariantTensor_eq_sum V e)
-  simp only [T, InnerProductSpace.canonicalCovariantTensor, map_sum,
-    TensorProduct.lift.tmul, ContinuousLinearMap.toLinearMap₁₂_apply] at h
+  classical
+  let idx : ι ≃ Fin (Module.finrank ℝ V) :=
+    Fintype.equivFinOfCardEq (Module.finrank_eq_card_basis e.toBasis).symm
+  let b : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V := e.reindex idx
+  let U : V ≃ₗᵢ[ℝ] V := (stdOrthonormalBasis ℝ V).equiv b (Equiv.refl _)
+  have hU : ((U : V →L[ℝ] V).comp (U : V →L[ℝ] V).adjoint) = 1 := by
+    rw [LinearIsometryEquiv.adjoint_eq_symm]
+    ext x
+    exact U.apply_symm_apply x
+  have hL : (∑ i, B ((U : V →L[ℝ] V) ((stdOrthonormalBasis ℝ V) i))
+      ((U : V →L[ℝ] V) ((stdOrthonormalBasis ℝ V) i))) =
+      ∑ j, B (e j) (e j) := by
+    have hterm : ∀ i : Fin (Module.finrank ℝ V),
+        B ((U : V →L[ℝ] V) ((stdOrthonormalBasis ℝ V) i))
+          ((U : V →L[ℝ] V) ((stdOrthonormalBasis ℝ V) i)) =
+          B (e (idx.symm i)) (e (idx.symm i)) := by
+      intro i
+      have h1 : (U : V →L[ℝ] V) ((stdOrthonormalBasis ℝ V) i) = b i :=
+        OrthonormalBasis.equiv_apply_basis (stdOrthonormalBasis ℝ V) b (Equiv.refl _) i
+      have h2 : b i = e (idx.symm i) := OrthonormalBasis.reindex_apply e idx i
+      rw [h1.trans h2]
+    rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+    exact Equiv.sum_comp idx.symm (fun j => B (e j) (e j))
+  have hR : (∑ i, ∑ j, inner ℝ ((stdOrthonormalBasis ℝ V) i)
+      (((U : V →L[ℝ] V).comp (U : V →L[ℝ] V).adjoint) ((stdOrthonormalBasis ℝ V) j)) •
+      B ((stdOrthonormalBasis ℝ V) i) ((stdOrthonormalBasis ℝ V) j)) =
+      ∑ i, B ((stdOrthonormalBasis ℝ V) i) ((stdOrthonormalBasis ℝ V) i) := by
+    simp only [hU, one_apply_eq_self]
+    have horth := (stdOrthonormalBasis ℝ V).orthonormal
+    have hite : ∀ i j, inner ℝ ((stdOrthonormalBasis ℝ V) i)
+        ((stdOrthonormalBasis ℝ V) j) = if i = j then 1 else 0 :=
+      orthonormal_iff_ite.mp horth
+    simp only [hite, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ,
+      ite_true]
+  have hmain := OrthonormalBasis.sum_bilinear_diag_comp (stdOrthonormalBasis ℝ V)
+    (U : V →L[ℝ] V) B
+  rw [hL, hR] at hmain
   rw [lapEval_apply]
-  exact h
+  exact hmain.symm
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -195,91 +229,38 @@ theorem factorLap_pull (L : Euc n ≃L[ℝ] Euc n)
   unfold factorLap
   simp only [pushHess_apply, ContinuousLinearEquiv.symm_apply_apply]
   exact (lapEval_basis (EuclideanSpace.basisFun n ℝ) B).symm
-omit [DecidableEq n] in
-private theorem factorLap_self (L : Euc n ≃L[ℝ] Euc n)
-    (hL : IsSelfAdjoint (L : Euc n →L[ℝ] Euc n))
-    (B : Euc n →L[ℝ] Euc n →L[ℝ] F) :
-    factorLap L B =
-      ∑ i : n, ∑ j : n,
-        (⟪EuclideanSpace.basisFun n ℝ i,
-          L (L (EuclideanSpace.basisFun n ℝ j))⟫_ℝ) •
-            B (EuclideanSpace.basisFun n ℝ i)
-              (EuclideanSpace.basisFun n ℝ j) := by
-  let e := EuclideanSpace.basisFun n ℝ
-  have hdiag : ∀ k : n,
-      B (L (e k)) (L (e k)) =
-        ∑ i : n, ∑ j : n,
-          (⟪e i, L (e k)⟫_ℝ * ⟪e j, L (e k)⟫_ℝ) • B (e i) (e j) := by
-    intro k
-    have hk := e.sum_repr' (L (e k))
-    calc
-      B (L (e k)) (L (e k)) =
-          B (∑ i : n, ⟪e i, L (e k)⟫_ℝ • e i)
-            (∑ j : n, ⟪e j, L (e k)⟫_ℝ • e j) :=
-        (congrArg (fun z => B z z) hk).symm
-      _ = ∑ i : n, ∑ j : n,
-          (⟪e i, L (e k)⟫_ℝ * ⟪e j, L (e k)⟫_ℝ) • B (e i) (e j) := by
-        simp only [map_sum, map_smul, _root_.sum_apply,
-          _root_.smul_apply, Finset.smul_sum, smul_smul]
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro i hi
-        apply Finset.sum_congr rfl
-        intro j hj
-        rw [mul_comm]
-  have hcoef : ∀ i j : n,
-      (∑ k : n, ⟪e i, L (e k)⟫_ℝ * ⟪e j, L (e k)⟫_ℝ) =
-        ⟪e i, L (L (e j))⟫_ℝ := by
-    intro i j
-    calc
-      (∑ k : n, ⟪e i, L (e k)⟫_ℝ * ⟪e j, L (e k)⟫_ℝ) =
-          ∑ k : n, ⟪L (e i), e k⟫_ℝ * ⟪e k, L (e j)⟫_ℝ := by
-        apply Finset.sum_congr rfl
-        intro k hk
-        have hleft :
-            ⟪e i, L (e k)⟫_ℝ = ⟪L (e i), e k⟫_ℝ := by
-          change ⟪e i, (L : Euc n →L[ℝ] Euc n) (e k)⟫_ℝ =
-            ⟪(L : Euc n →L[ℝ] Euc n) (e i), e k⟫_ℝ
-          exact (hL.isSymmetric (e i) (e k)).symm
-        have hright :
-            ⟪e j, L (e k)⟫_ℝ = ⟪e k, L (e j)⟫_ℝ := by
-          calc
-            ⟪e j, L (e k)⟫_ℝ = ⟪L (e k), e j⟫_ℝ :=
-              real_inner_comm _ _
-            _ = ⟪e k, L (e j)⟫_ℝ := by
-              change ⟪(L : Euc n →L[ℝ] Euc n) (e k), e j⟫_ℝ =
-                ⟪e k, (L : Euc n →L[ℝ] Euc n) (e j)⟫_ℝ
-              exact hL.isSymmetric (e k) (e j)
-        rw [hleft, hright]
-      _ = ⟪L (e i), L (e j)⟫_ℝ := e.sum_inner_mul_inner _ _
-      _ = ⟪e i, L (L (e j))⟫_ℝ := hL.isSymmetric _ _
-  unfold factorLap
-  rw [Finset.sum_congr rfl (fun k _ => hdiag k)]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [← Finset.sum_smul, hcoef]
-
 theorem spd_factorLap (A : Matrix n n ℝ) (hA : A.PosDef)
     (B : Euc n →L[ℝ] Euc n →L[ℝ] F) :
     factorLap (spdSqrtEquiv A hA) B = matrixLap A B := by
-  rw [factorLap_self (spdSqrtEquiv A hA) (spdSqrt_selfAdj A hA)]
-  unfold matrixLap
-  apply Finset.sum_congr rfl
-  intro i hi
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [spdSqrt_comp]
-  have hentry :
-      (⟪EuclideanSpace.basisFun n ℝ i,
-        Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A
-          (EuclideanSpace.basisFun n ℝ j)⟫_ℝ) = A i j := by
+  let L : Euc n →L[ℝ] Euc n := spdSqrtEquiv A hA
+  let e : OrthonormalBasis n ℝ (Euc n) := EuclideanSpace.basisFun n ℝ
+  have hLadj : L.adjoint = L := (spdSqrt_selfAdj A hA).adjoint_eq
+  have hmain := OrthonormalBasis.sum_bilinear_diag_comp e L B
+  have hcoef : ∀ i j : n, inner ℝ (e i) ((L.comp L.adjoint) (e j)) = A i j := by
+    intro i j
+    rw [hLadj]
+    change inner ℝ (EuclideanSpace.basisFun n ℝ i)
+      (spdSqrtEquiv A hA (spdSqrtEquiv A hA (EuclideanSpace.basisFun n ℝ j))) = A i j
+    rw [spdSqrt_comp]
+    change (⟪EuclideanSpace.basisFun n ℝ i,
+      Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A
+        (EuclideanSpace.basisFun n ℝ j)⟫_ℝ) = A i j
     rw [Matrix.inner_toEuclideanCLM]
     simp [EuclideanSpace.basisFun_apply, dotProduct, Matrix.mulVec]
-  rw [hentry]
+  rw [show factorLap (spdSqrtEquiv A hA) B =
+      ∑ i, B (L (e i)) (L (e i)) from rfl]
+  rw [show matrixLap A B =
+      ∑ i, ∑ j, A i j • B (e i) (e j) from rfl]
+  calc
+    (∑ i, B (L (e i)) (L (e i))) =
+        ∑ i, ∑ j, inner ℝ (e i) ((L.comp L.adjoint) (e j)) • B (e i) (e j) :=
+      hmain
+    _ = ∑ i, ∑ j, A i j • B (e i) (e j) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [hcoef i j]
 
 end TraceAlgebra
 

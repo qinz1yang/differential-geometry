@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Analysis.Calculus.P6SeedArithmeticCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scaled_seed_closedBall_eq_CXSP
+theorem scaled_seed_closedBall_eq
     {P : OrientedThreeStage.{u}} (g : P.Metric) (y : P.Carrier)
     {Q : ℝ} (hQ : 0 < Q) (R : ℝ) :
     riemannianClosedBallOf (scaleMetric Q hQ g) y R =
@@ -23,7 +24,7 @@ theorem scaled_seed_closedBall_eq_CXSP
   conv_lhs => rw [show R = Real.sqrt Q * (R / Real.sqrt Q) by field_simp]
   exact riemannianClosedBallOf_scaleMetric Q hQ g y _
 
-theorem seed_closedBall_distance_CXSP
+theorem seed_closedBall_distance
     {P : OrientedThreeStage.{u}} (g : P.Metric) {p y : P.Carrier}
     {H0 r R dCenter d0 : ℝ} (hH : 0 < H0) (hr : 0 < r)
     (hR : 0 ≤ R) (hdCenter : 0 ≤ dCenter)
@@ -34,7 +35,7 @@ theorem seed_closedBall_distance_CXSP
   intro z hz
   have hroot : 0 < Real.sqrt H0 := Real.sqrt_pos.mpr hH
   have hrad : R / Real.sqrt (H0 * (r ^ 2)⁻¹) = (R / Real.sqrt H0) * r := by
-    rw [sqrt_seed_scale_CXSP hH hr]
+    rw [sqrt_seed_scale hH hr]
     field_simp
   have hz' : riemannianEDistOf g y z ≤ ENNReal.ofReal ((R / Real.sqrt H0) * r) := by
     change riemannianEDistOf g y z ≤ _ at hz

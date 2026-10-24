@@ -31,7 +31,7 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 

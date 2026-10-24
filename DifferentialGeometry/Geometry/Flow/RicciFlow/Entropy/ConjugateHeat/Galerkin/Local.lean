@@ -66,7 +66,7 @@ theorem galerkinVelocity_lift_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ m : Nat, ∃ w : Icc (0 : Real) tau →
@@ -272,7 +272,7 @@ theorem galerkinVelocity_lift_on
             (g := q) (r := 0) (s := 0) h0k
             (lapDiffHs (I := I) (M := M) q
               (S.family.metric ((T : Real) - t)) (m + 1) U) =
-          lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ := by
+          lapDiff (I := I) (M := M) S.family.metric T t U₂ := by
       rw [hleft, hU0]
       exact hEq t t.2 U₂
     have hPot :
@@ -353,7 +353,7 @@ theorem galerkinExt_deriv_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ m : Nat, ∃ w : Real →
@@ -459,7 +459,7 @@ theorem galerkinExt_ode_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ m : Nat, ∀ t ∈ Ioo (0 : Real) tau,
@@ -492,7 +492,7 @@ theorem galerkinExt_smooth_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ m : Nat, ContDiffOn Real ∞
@@ -618,7 +618,7 @@ theorem galerkinJet_mass_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ ⦃a b : Real⦄, 0 < a → a ≤ b → b < tau →
@@ -747,7 +747,7 @@ theorem galerkinJoint_fin_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ ⦃a b : Real⦄, 0 < a → a < b → b < tau → ∀ N : Nat,
@@ -808,7 +808,7 @@ theorem galerkinJoint_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
@@ -862,7 +862,7 @@ theorem galerkinPde_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     ∀ t ∈ Ioo (0 : Real) tau, ∀ x : M,
@@ -1132,7 +1132,7 @@ theorem gallim_on
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+            (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
           lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
             (S.family.metric ((T : Real) - s)) v) :
     DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn

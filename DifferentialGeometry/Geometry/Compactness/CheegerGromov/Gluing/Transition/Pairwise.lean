@@ -151,7 +151,7 @@ theorem MetricCompactnessAssumptions.atom_trans_small
       have hVy : Metric.ball (0 : E) (6 * L.lamInf (gamma : Nat)) ⊆
           Metric.ball 0 (Geometry.Riemannian.expMapC2Radius
             (I := I) (X.obj (L.φ k)).metric y) :=
-        Metric.ball_subset_ball ((by nlinarith :
+        _root_.Metric.ball_subset_ball ((by nlinarith :
           6 * L.lamInf (gamma : Nat) ≤ 8 * L.lamInf (gamma : Nat)).trans hGp)
       have hmaps : Set.MapsTo
           (fun w => Geometry.Riemannian.NormalCoordinates.expMapDiffeo
@@ -352,14 +352,14 @@ theorem MetricCompactnessAssumptions.pair_overlap_tail
   have hUmetric : Metric.ball (0 : E) (8 * L.lamInf (α.1 : Nat)) ⊆
       Metric.ball 0 (inp.normalBounds.radius (L.φ k)
         (seqCenterD inp.decay P L k (α.1 : Nat))) :=
-    Metric.ball_subset_ball <| (mul_le_mul_of_nonneg_right hfactor
+    _root_.Metric.ball_subset_ball <| (mul_le_mul_of_nonneg_right hfactor
       (inp.decay.lambda_pos inp.divisor_pos (L.rInf (α.1 : Nat))).le).trans
         (hmetrick α.1 (seqCenterD inp.decay P L k (α.1 : Nat)) hx)
   have hVmetric : Metric.ball (0 : E)
         (exponentialBallRadiusFactor inp.decay inp.D * L.lamInf (β.1 : Nat)) ⊆
       Metric.ball 0 (inp.normalBounds.radius (L.φ k)
         (seqCenterD inp.decay P L k (β.1 : Nat))) :=
-    Metric.ball_subset_ball <|
+    _root_.Metric.ball_subset_ball <|
       hmetrick β.1 (seqCenterD inp.decay P L k (β.1 : Nat)) hy
   have hUx : Metric.ball (0 : E) (8 * L.lamInf (α.1 : Nat)) ⊆
       Metric.ball 0 (Geometry.Riemannian.expMapC2Radius

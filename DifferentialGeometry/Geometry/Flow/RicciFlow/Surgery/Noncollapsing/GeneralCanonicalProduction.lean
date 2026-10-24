@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralInitialBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +25,7 @@ theorem general_finite_geometric_horizon
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+        DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon P g (general_strong_canonical P g) B hB
 
 end DifferentialGeometry.RicciFlow.Surgery

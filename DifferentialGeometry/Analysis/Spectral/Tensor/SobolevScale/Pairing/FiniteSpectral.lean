@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Elliptic
@@ -25,7 +26,61 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+variable (g : SmoothRiemannianMetric I M)
+variable (s : ℕ)
+
+private lemma tensorResolventL2_oneMinus (U : SmoothCcTensor g 0 s) :
+    tensorResolventL2 (I := I) (M := M) g 0 s
+        (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g 0 s U)) =
+      SmoothCcTensor.toL2 U := by
+  classical
+  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
+  let b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) hc
+  apply b.repr.injective
+  ext i
+  have hA : ∀ j, tensorResolventL2 (I := I) (M := M) g 0 s (b j) =
+      j.1.val • b j :=
+    tensorResolventHilbertEigenbasisSigma_ofCompact_isEigenvector
+      (I := I) (M := M) hc
+  have hgen := HilbertBasis.repr_aeval_eq_mul_repr b
+    (tensorResolventL2 (I := I) (M := M) g 0 s) (fun j => j.1.val) hA
+    (Polynomial.X) (SmoothCcTensor.toL2
+      (oneMinusConnLapSmooth (I := I) g 0 s U)) i
+  rw [Polynomial.aeval_X, Polynomial.eval_X] at hgen
+  have hcoeff := oneMinus_coeff (I := I) (M := M) g s hc U i
+  change b.repr (SmoothCcTensor.toL2
+      (oneMinusConnLapSmooth (I := I) g 0 s U)) i =
+    (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
+      b.repr (SmoothCcTensor.toL2 U) i at hcoeff
+  rw [hcoeff] at hgen
+  have hval : i.1.val * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) = 1 := by
+    rw [one_add_lambda_eq_inv_val (I := I) (M := M) (g := g) i]
+    field_simp [(tensorEigenIdx_val_pos (I := I) (M := M) (g := g) i).ne']
+  calc
+    b.repr (tensorResolventL2 (I := I) (M := M) g 0 s
+        (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g 0 s U))) i =
+        i.1.val * ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
+          b.repr (SmoothCcTensor.toL2 U) i) := hgen
+    _ = b.repr (SmoothCcTensor.toL2 U) i := by
+      rw [← mul_assoc, hval, one_mul]
+
+private lemma tensorResolventL2_pow_oneMinusIter (n : ℕ) (U : SmoothCcTensor g 0 s) :
+    ((tensorResolventL2 (I := I) (M := M) g 0 s) ^ n)
+        (SmoothCcTensor.toL2
+          (oneMinusConnLapSmoothIter (I := I) g 0 s n U)) =
+      SmoothCcTensor.toL2 U := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [pow_succ, oneMinusConnLapSmoothIter_succ]
+      change ((tensorResolventL2 (I := I) (M := M) g 0 s) ^ n)
+          (tensorResolventL2 (I := I) (M := M) g 0 s
+            (SmoothCcTensor.toL2
+              (oneMinusConnLapSmooth (I := I) g 0 s
+                (oneMinusConnLapSmoothIter (I := I) g 0 s n U)))) =
+        SmoothCcTensor.toL2 U
+      rw [tensorResolventL2_oneMinus]
+      exact ih
 
 theorem cc_iter_coeff
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
@@ -41,15 +96,33 @@ theorem cc_iter_coeff
         tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
           (SmoothCcTensor.toL2 U) i := by
-  induction n with
-  | zero => simp only [oneMinusConnLapSmoothIter_zero, pow_zero, one_mul]
-  | succ n ih =>
-      rw [oneMinusConnLapSmoothIter_succ,
-        oneMinus_coeff (I := I) (M := M) g s
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-          (oneMinusConnLapSmoothIter (I := I) g 0 s n U) i,
-        ih, pow_succ]
-      ring
+  classical
+  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
+  let b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) hc
+  let x := SmoothCcTensor.toL2
+    (oneMinusConnLapSmoothIter (I := I) g 0 s n U)
+  have hA : ∀ j, tensorResolventL2 (I := I) (M := M) g 0 s (b j) =
+      j.1.val • b j :=
+    tensorResolventHilbertEigenbasisSigma_ofCompact_isEigenvector
+      (I := I) (M := M) hc
+  have hgen := HilbertBasis.repr_aeval_eq_mul_repr b
+    (tensorResolventL2 (I := I) (M := M) g 0 s) (fun j => j.1.val) hA
+    (Polynomial.X ^ n) x i
+  simp only [Polynomial.aeval_X_pow, Polynomial.eval_X, Polynomial.eval_pow] at hgen
+  rw [tensorResolventL2_pow_oneMinusIter (I := I) (M := M) g s n U] at hgen
+  change b.repr x i =
+    (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n *
+      b.repr (SmoothCcTensor.toL2 U) i
+  have hα : i.1.val ≠ 0 := (tensorEigenIdx_val_pos (I := I) (M := M) (g := g) i).ne'
+  have hαn : (i.1.val) ^ n ≠ 0 := pow_ne_zero n hα
+  have hx : b.repr x i = ((i.1.val) ^ n)⁻¹ * b.repr (SmoothCcTensor.toL2 U) i := by
+    rw [hgen]
+    field_simp [hαn]
+  rw [hx]
+  have hcoef : ((i.1.val) ^ n)⁻¹ =
+      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
+    rw [← inv_pow, ← one_add_lambda_eq_inv_val (I := I) (M := M) (g := g) i]
+  rw [hcoef]
 
 omit [BoundarylessManifold I M] in
 theorem cc_l2_pair_tsum

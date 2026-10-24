@@ -179,8 +179,7 @@ theorem exists_unit_strict_outward_of_descent
         ⟨A j, t₂, ht₂, hgood₂, by rw [hA0 j], hAder j⟩
       have hWs0 : 0 ≤ ∑ i ∈ s, w i := Finset.sum_nonneg fun i _ => hw0 i
       rcases eq_or_lt_of_le hWs0 with hWs | hWs
-      ·
-        have hzero : ∀ i ∈ s, w i = 0 := (Finset.sum_eq_zero_iff_of_nonneg
+      · have hzero : ∀ i ∈ s, w i = 0 := (Finset.sum_eq_zero_iff_of_nonneg
           fun i _ => hw0 i).1 hWs.symm
         have hV : ∑ i ∈ s, w i • u i = 0 :=
           Finset.sum_eq_zero fun i hi => by rw [hzero i hi, zero_smul]

@@ -15,16 +15,16 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open Classical in
 theorem compactDualCutBoundary_edgeArc_eq_pair
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (i : Section34CompactEdgeArcIndex K K)
-    (s f : Section34CompactSimplexIndex K 3)
-    (hes : Section34Incident i.1.2.1 s.1) (hef : Section34Incident i.1.2.1 f.1)
-    (hst : Section34Incident s.1 i.1.1.1) (hft : Section34Incident f.1 i.1.1.1)
+    (hKM : K.faces ⊆ M.faces) (i : CompactEdgeArcIndex K K)
+    (s f : CompactSimplexIndex K 3)
+    (hes : Incident i.1.2.1 s.1) (hef : Incident i.1.2.1 f.1)
+    (hst : Incident s.1 i.1.1.1) (hft : Incident f.1 i.1.1.1)
     (hsf : s ≠ f) :
     compactDualCutBoundary M K hKM (.edgeArc i) =
       {({i.1.2.1.centroid ℝ id, s.1.centroid ℝ id} : Finset E3).centroid ℝ id,
         ({i.1.2.1.centroid ℝ id, f.1.centroid ℝ id} : Finset E3).centroid ℝ id} := by
   have hsub {a b : Finset E3} (ha : a ∈ K.faces) (hb : b ∈ K.faces)
-      (hab : Section34Incident a b) : a ⊆ b := by
+      (hab : Incident a b) : a ⊆ b := by
     intro v hv
     have hvK := K.down_closed ha (Finset.singleton_subset_iff.mpr hv)
       (Finset.singleton_nonempty _)

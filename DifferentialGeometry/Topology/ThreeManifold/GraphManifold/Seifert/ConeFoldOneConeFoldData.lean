@@ -46,7 +46,7 @@ theorem isPreconnected_triangle_diff : IsPreconnected (σ.triangle \ {σ.vertexO
   have hW := σ.width_pos
   have hv := σ.vertexOne_im_pos
   have hv1 : σ.vertexOne.im ≤ 1 / 4 := by
-    rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁]
+    rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁]
   set pt : ℝ → ℝ → ℂ := fun x t => (x : ℂ) + (t : ℂ) * I with hpt
   have hpt_re : ∀ x t, (pt x t).re = x := fun x t => by simp [hpt]
   have hpt_im : ∀ x t, (pt x t).im = t := fun x t => by simp [hpt]
@@ -315,7 +315,7 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
-      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁])
+      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁])
     have h0 : σ.foldH ≤ cuspZeroHeight z := by linarith [im_le_cuspZeroHeight hz]
     have h1 : σ.foldH ≤ σ.etaOne z := by linarith [σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by

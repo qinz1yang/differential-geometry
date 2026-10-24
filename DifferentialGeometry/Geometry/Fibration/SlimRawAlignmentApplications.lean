@@ -29,7 +29,7 @@ theorem sgp02_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
           ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i), ∀ y ∈ ball i (30 * (1000000 * Δ) * ρ i),
             |ρ j / ρ i * (sgpRaw Q.slim j x - sgpRaw Q.slim j y) -
               a * (sgpRaw Q.slim i x - sgpRaw Q.slim i y)| < 2 * E := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := sgp02_row hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := slim_raw_alignment hΔ hβ₂ hβ₂1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax Q hβ2 hβ1 hLmax hΛ hLΛ
     i hi j hj
@@ -51,25 +51,25 @@ theorem sgp02_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     _ < E + E := add_lt_add h1 h2
     _ = 2 * E := by ring
 
-theorem coisometry_fin_one_neg_SGP :
+theorem coisometry_fin_one_neg :
     ∃ a : ℝ, a = -1 ∧ ∀ t : ℝ,
-      (-ContinuousLinearMap.id ℝ E1) (realFinOneIso_SGP t) = realFinOneIso_SGP (a * t) := by
+      (-ContinuousLinearMap.id ℝ E1) (realFinOneIso t) = realFinOneIso (a * t) := by
   have hco : (-ContinuousLinearMap.id ℝ E1).comp
       (ContinuousLinearMap.adjoint (-ContinuousLinearMap.id ℝ E1)) =
         ContinuousLinearMap.id ℝ E1 := by
     rw [map_neg, ContinuousLinearMap.adjoint_id]
     ext v
     simp
-  obtain ⟨a, ha, hlin⟩ := coisometry_fin_one_SGP _ hco
+  obtain ⟨a, ha, hlin⟩ := coisometry_fin_one _ hco
   refine ⟨a, ?_, hlin⟩
   rcases ha with h | h
   · exfalso
     have h1 := hlin 1
     rw [h, one_mul] at h1
-    have h2 : realFinOneIso_SGP 1 = 0 := by
-      have : (-ContinuousLinearMap.id ℝ E1) (realFinOneIso_SGP 1) = -realFinOneIso_SGP 1 := rfl
+    have h2 : realFinOneIso 1 = 0 := by
+      have : (-ContinuousLinearMap.id ℝ E1) (realFinOneIso 1) = -realFinOneIso 1 := rfl
       rw [this] at h1
-      have h3 : (2 : ℝ) • realFinOneIso_SGP 1 = 0 := by
+      have h3 : (2 : ℝ) • realFinOneIso 1 = 0 := by
         rw [two_smul]
         nth_rewrite 1 [← h1]
         simp

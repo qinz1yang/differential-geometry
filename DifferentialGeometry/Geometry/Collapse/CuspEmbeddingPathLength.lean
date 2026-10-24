@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

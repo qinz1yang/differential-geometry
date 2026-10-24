@@ -19,29 +19,29 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
-theorem Section34NormalPlus.exists_residualBall
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.exists_residualBall
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
-      fblBd tgtD tgtDBd tgtA tgtABd tgtP) (t : Section34SimplexIndex 𝒦 4) :
+      fblBd tgtD tgtDBd tgtA tgtABd tgtP) (t : SimplexIndex 𝒦 4) :
     ∃ R : Set M₂, IsPLCellOn 3 R (frontier R) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 → tgtD s ⊆ frontier R) ∧
-      frontier R ⊆ (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+      (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → tgtD s ⊆ frontier R) ∧
+      frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
           section34VertexBallImage src f₁ w) ∪
-        ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s ∧
-      Disjoint (interior R) (⋃ (w : Section34VertexIndex 𝒦 𝒦')
-        (_ : Section34Incident w.1 t.1), section34VertexBallImage src f₁ w) ∧
+        ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s ∧
+      Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+        (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w) ∧
       R ⊆ H t.1 ∧
-      ∀ arc : Section34ArcIndex 𝒦 𝒦', Section34Incident arc.1.1.1 t.1 → ∀ y ∈ tgtA arc,
-        (∀ e : Section34EdgeIndex 𝒦 𝒦', y ∉ section34SplitDiskImage src f₁ e) →
+      ∀ arc : ArcIndex 𝒦 𝒦', Incident arc.1.1.1 t.1 → ∀ y ∈ tgtA arc,
+        (∀ e : EdgeIndex 𝒦 𝒦', y ∉ section34SplitDiskImage src f₁ e) →
         ∀ W ∈ 𝓝 y,
           (∃ z ∈ W, z ∈ frontier (section34VertexBallImage src f₁ arc.1.2) ∧ z ∈ R ∧
             z ∉ tgtD arc.1.1) ∧
@@ -61,7 +61,7 @@ theorem Section34NormalPlus.exists_residualBall
     𝒦.complex.down_closed ht (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
       (Finset.insert_nonempty _ _)
   have htri : ∀ {x y z : Ea}, x ∈ t.1 → y ∈ t.1 → z ∈ t.1 → x ≠ y → x ≠ z → y ≠ z →
-      ∃ s : Section34SimplexIndex 𝒦 3, s.1 = {x, y, z} := by
+      ∃ s : SimplexIndex 𝒦 3, s.1 = {x, y, z} := by
     intro x y z hx hy hz hxy hxz hyz
     refine ⟨⟨{x, y, z}, 𝒦.complex.down_closed ht ?_ (Finset.insert_nonempty _ _),
       Finset.card_eq_three.mpr ⟨_, _, _, hxy, hxz, hyz, rfl⟩⟩, rfl⟩
@@ -83,7 +83,7 @@ theorem Section34NormalPlus.exists_residualBall
   obtain ⟨-, hcar, -, hext, -, -, -, -, -, -, -, -, hfbl, -⟩ := id hdata
   obtain ⟨hD1, hD2, -, -, -, -, hA7, -⟩ := id hdisk
   have hDfbl : ∀ s, tgtD s ⊆ fbl s := fun s => (hD2 s).trans (hfbl s).boundary_subset
-  have hDchart : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+  have hDchart : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       tgtD s ⊆ chart.source := fun s hs => (hDfbl s).trans (hfchart s hs)
   obtain ⟨R₀, A, Ω, hR₀, hRf, hAB₁, hΩB₂, ⟨qA, hqA, hqAb⟩, ⟨qΩ, hqΩ, hqΩb⟩,
       hΩB₁, hAB₂, hdisj⟩ :=
@@ -95,10 +95,10 @@ theorem Section34NormalPlus.exists_residualBall
   set B₂ := section34ClawBall V d c a b
   let C₁ := chart '' B₁
   let C₂ := chart '' B₂
-  let F : Fin 4 → Section34SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
-  let Vs := ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1), V w
-  let Ds := ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s
-  have hfaces : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+  let F : Fin 4 → SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
+  let Vs := ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1), V w
+  let Ds := ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s
+  have hfaces : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       s = sacd ∨ s = sabc ∨ s = sbcd ∨ s = sabd := by
     intro s hs
     rcases section34SimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
@@ -110,8 +110,8 @@ theorem Section34NormalPlus.exists_residualBall
   have hsegt : ∀ {u v : Ea}, u ∈ t.1 → v ∈ t.1 → segment ℝ u v ⊆ convexHull ℝ (t.1 : Set Ea) :=
     fun hu hv => (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hu)
       (subset_convexHull ℝ _ hv)
-  have hFinc : ∀ {s : Section34SimplexIndex 𝒦 3} {x y z : Ea}, s.1 = {x, y, z} →
-      x ∈ t.1 → y ∈ t.1 → z ∈ t.1 → Section34Incident s.1 t.1 := by
+  have hFinc : ∀ {s : SimplexIndex 𝒦 3} {x y z : Ea}, s.1 = {x, y, z} →
+      x ∈ t.1 → y ∈ t.1 → z ∈ t.1 → Incident s.1 t.1 := by
     intro s x y z hs hx hy hz u hu
     rw [hs] at hu
     simp only [Finset.coe_insert, Finset.coe_singleton, mem_insert_iff, mem_singleton_iff] at hu
@@ -119,13 +119,13 @@ theorem Section34NormalPlus.exists_residualBall
     · exact subset_convexHull ℝ _ hx
     · exact subset_convexHull ℝ _ hy
     · exact subset_convexHull ℝ _ hz
-  have hpinc : ∀ {w : Section34VertexIndex 𝒦 𝒦'} {p : Ea}, w.1 = {p} →
-      p ∈ convexHull ℝ (t.1 : Set Ea) → Section34Incident w.1 t.1 := by
+  have hpinc : ∀ {w : VertexIndex 𝒦 𝒦'} {p : Ea}, w.1 = {p} →
+      p ∈ convexHull ℝ (t.1 : Set Ea) → Incident w.1 t.1 := by
     intro w p hw hp z hz
     rw [hw, Finset.coe_singleton] at hz
     rw [mem_singleton_iff.mp hz]
     exact hp
-  have hB₁inc : B₁ ⊆ ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+  have hB₁inc : B₁ ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
       V w := by
     intro z hz
     obtain ⟨w, ⟨p, hw, hp⟩, hzw⟩ := mem_iUnion₂.mp hz
@@ -134,7 +134,7 @@ theorem Section34NormalPlus.exists_residualBall
     · exact hsegt ha hb h
     · exact hsegt ha hc h
     · exact hsegt hb hd h
-  have hB₂inc : B₂ ⊆ ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+  have hB₂inc : B₂ ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
       V w := by
     intro z hz
     obtain ⟨w, ⟨p, hw, hp⟩, hzw⟩ := mem_iUnion₂.mp hz
@@ -162,12 +162,12 @@ theorem Section34NormalPlus.exists_residualBall
     hbd.symm hac.symm hab hchart hVchart
   obtain ⟨hB₁, hfr₁⟩ := hB₁M.isPLBall_image_chart hchart hB₁src
   obtain ⟨hB₂, hfr₂⟩ := hB₂M.isPLBall_image_chart hchart hB₂src
-  have hFt : ∀ k, Section34Incident (F k).1 t.1 := by
+  have hFt : ∀ k, Incident (F k).1 t.1 := by
     intro k
     fin_cases k
     exacts [hFinc hsacd ha hc hd, hFinc hsabc ha hb hc, hFinc hsbcd hb hc hd,
       hFinc hsabd ha hb hd]
-  have hDall : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+  have hDall : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       chart '' tgtD s ∩ C₁ ⊆ qA '' stdSimplexBoundary 2 ∧
         chart '' tgtD s ∩ C₂ ⊆ qΩ '' stdSimplexBoundary 2 := by
     intro s hs
@@ -176,7 +176,7 @@ theorem Section34NormalPlus.exists_residualBall
     · exact ⟨hqAb 1, hqΩb 1⟩
     · exact ⟨hqAb 2, hqΩb 2⟩
     · exact ⟨hqAb 3, hqΩb 3⟩
-  have hDfront : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+  have hDfront : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       chart '' tgtD s ⊆ frontier R₀ := by
     intro s hs z hz
     rw [hRf]
@@ -260,8 +260,8 @@ theorem Section34NormalPlus.exists_residualBall
     rw [← hRF]
     exact ⟨chart z, hDfront s hs (mem_image_of_mem chart hz), chart.left_inv (hDchart s hs hz)⟩
   · intro arc hs y hy hyE W hW
-    have hws : Section34Incident arc.1.2.1 arc.1.1.1 := arc.2
-    have hwt : Section34Incident arc.1.2.1 t.1 := fun z hz =>
+    have hws : Incident arc.1.2.1 arc.1.1.1 := arc.2
+    have hwt : Incident arc.1.2.1 t.1 := fun z hz =>
       convexHull_min hs (convex_convexHull ℝ _) (hws hz)
     have hyDV : y ∈ tgtDBd arc.1.1 ∩ V arc.1.2 := by
       rw [hA7 arc]
@@ -269,14 +269,14 @@ theorem Section34NormalPlus.exists_residualBall
     have hyD : y ∈ tgtD arc.1.1 := (hD1 arc.1.1).boundary_subset hyDV.1
     have hysrc : y ∈ chart.source := hVchart arc.1.2 hwt hyDV.2
     have hytarget : chart y ∈ chart.target := chart.map_source hysrc
-    let C : Section34VertexIndex 𝒦 𝒦' → Set E3 := fun w => chart '' V w
-    let O := (⋃ u ∈ {u : Section34VertexIndex 𝒦 𝒦' |
-      Section34Incident u.1 t.1 ∧ u ≠ arc.1.2}, C u)ᶜ
+    let C : VertexIndex 𝒦 𝒦' → Set E3 := fun w => chart '' V w
+    let O := (⋃ u ∈ {u : VertexIndex 𝒦 𝒦' |
+      Incident u.1 t.1 ∧ u ≠ arc.1.2}, C u)ᶜ
     have hfin := finite_setOf_section34Incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦)
       1 t.2.1
-    have hfin' : {u : Section34VertexIndex 𝒦 𝒦' |
-        Section34Incident u.1 t.1 ∧ u ≠ arc.1.2}.Finite := hfin.subset fun u hu => hu.1
-    have hCclosed : ∀ u : Section34VertexIndex 𝒦 𝒦', Section34Incident u.1 t.1 →
+    have hfin' : {u : VertexIndex 𝒦 𝒦' |
+        Incident u.1 t.1 ∧ u ≠ arc.1.2}.Finite := hfin.subset fun u hu => hu.1
+    have hCclosed : ∀ u : VertexIndex 𝒦 𝒦', Incident u.1 t.1 →
         IsClosed (C u) := fun u hu =>
       ((hcut.isPLCellOn_vertexBallImage hf₁ u).isCompact.image_of_continuousOn
         (chart.continuousOn.mono (hVchart u hu))).isClosed
@@ -298,7 +298,7 @@ theorem Section34NormalPlus.exists_residualBall
       Filter.inter_mem (hsymm.preimage_mem_nhds hW') (chart.open_target.mem_nhds hytarget)
     have hN' := Filter.inter_mem hN (hO.mem_nhds hyO)
     have hfrV : ∀ {B : Set E3} {z : E3}, IsClosed B →
-        (∀ z ∈ B, ∃ u, Section34Incident u.1 t.1 ∧ z ∈ C u) →
+        (∀ z ∈ B, ∃ u, Incident u.1 t.1 ∧ z ∈ C u) →
         C arc.1.2 ⊆ B → z ∈ frontier B → z ∈ O → z ∈ frontier (C arc.1.2) := by
       intro B z hBc hcov hVB hzB hzO
       obtain ⟨u, hut, hzu⟩ := hcov z (hBc.frontier_subset hzB)
@@ -306,11 +306,11 @@ theorem Section34NormalPlus.exists_residualBall
       · rw [huw] at hzu
         exact ⟨subset_closure hzu, fun hzi => hzB.2 (interior_mono hVB hzi)⟩
       · exact absurd (mem_iUnion₂.mpr ⟨u, ⟨hut, huw⟩, hzu⟩) hzO
-    have hcov₁ : ∀ z ∈ C₁, ∃ u, Section34Incident u.1 t.1 ∧ z ∈ C u := by
+    have hcov₁ : ∀ z ∈ C₁, ∃ u, Incident u.1 t.1 ∧ z ∈ C u := by
       rintro _ ⟨x, hx, rfl⟩
       obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp (hB₁inc hx)
       exact ⟨u, hu, mem_image_of_mem chart hxu⟩
-    have hcov₂ : ∀ z ∈ C₂, ∃ u, Section34Incident u.1 t.1 ∧ z ∈ C u := by
+    have hcov₂ : ∀ z ∈ C₂, ∃ u, Incident u.1 t.1 ∧ z ∈ C u := by
       rintro _ ⟨x, hx, rfl⟩
       obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp (hB₂inc hx)
       exact ⟨u, hu, mem_image_of_mem chart hxu⟩

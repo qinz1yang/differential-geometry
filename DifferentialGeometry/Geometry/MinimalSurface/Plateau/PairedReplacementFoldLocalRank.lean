@@ -270,18 +270,18 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
   have hbuffer (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       z ∈ c.source ∧ c z ∈ f₁.source ∧ c z ∈ f₂.source ∧
       f₁ (c z) ∈ Metric.ball (0 : ℂ) 1 ∧ f₂ (c z) ∈ Metric.ball (0 : ℂ) 1 := by
-    have h := hbuffer₀ z (Metric.closedBall_subset_closedBall
+    have h := hbuffer₀ z (_root_.Metric.closedBall_subset_closedBall
       (mul_le_mul_of_nonneg_left hRR₀ (by norm_num)) hz)
     obtain ⟨hf₁, hf₂⟩ := hfsource hz
     refine ⟨h.1, hf₁, hf₂, ?_, ?_⟩
     · rw [← hef₁ hf₁]; exact h.2.2.2.1
     · rw [← hef₂ hf₂]; exact h.2.2.2.2
   have hsmall : closedHalfDisk 0 R ⊆ closedHalfDisk 0 R₀ :=
-    fun z hz => ⟨hz.1, Metric.closedBall_subset_closedBall hRR₀ hz.2⟩
+    fun z hz => ⟨hz.1, _root_.Metric.closedBall_subset_closedBall hRR₀ hz.2⟩
   have heq₁ : EqOn (diskExtension v ∘ f₂ ∘ c) (diskExtension u ∘ f₁ ∘ c)
       (closedHalfDisk 0 R) := by
     intro z hz
-    have hf := hfsource (Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2)
+    have hf := hfsource (_root_.Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2)
     change diskExtension v (f₂ (c z)) = diskExtension u (f₁ (c z))
     rw [← hef₂ hf.2, ← hef₁ hf.1]
     exact heq₁₀ (hsmall hz)
@@ -290,7 +290,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     intro z hz
     have hzbar : conj z ∈ Metric.closedBall (0 : ℂ) (2 * R) := by
       simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using
-        Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2
+        _root_.Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2
     have hf := (hfsource hzbar).2
     change diskExtension v (f₂ (c (conj z))) = diskExtension u (f₂ (c (conj z)))
     rw [← hef₂ hf]
@@ -312,7 +312,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     exact mul_le_mul_of_nonneg_left (show ‖z‖ ≤ s by simpa only [Metric.mem_closedBall, dist_zero_right] using hz) ha.le
   have hscaledBuffer {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       a • z ∈ Metric.closedBall (0 : ℂ) (2 * R) :=
-    Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz)
+    _root_.Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz)
   have hbar {s : ℝ} {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) s) :
       conj z ∈ Metric.closedBall (0 : ℂ) s := by
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using hz
@@ -325,11 +325,11 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
       ⟨mem_univ _, ⟨⟨mem_univ _, h₂.1⟩, h₂.2.2.1⟩⟩⟩
   have hχsrc : Metric.closedBall (0 : ℂ) 1 ⊆ χ.source := by
     intro z hz
-    exact (hκsources (Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
+    exact (hκsources (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
   have hχinside : χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1 := by
     rintro _ ⟨z, hz, rfl⟩
     exact (hbuffer (a • z) (hscaledBuffer
-      (Metric.closedBall_subset_closedBall (by norm_num) hz))).2.2.2.2
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz))).2.2.2.2
   let d := diskThroughSourceChart v χ hχsrc
   have hdvalue {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 1) :
       diskExtension d z = diskExtension v (f₂ (c (a • z))) :=
@@ -337,7 +337,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
   have hB (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ))) :
       z ∈ ψ₁.source ∧ z ∈ ψ₂.source := by
     have hz₂ : z ∈ Metric.closedBall (0 : ℂ) 2 :=
-      Metric.closedBall_subset_closedBall (by norm_num) hz
+      _root_.Metric.closedBall_subset_closedBall (by norm_num) hz
     have hzball : z ∈ Metric.ball (0 : ℂ) 2 := Metric.closedBall_subset_ball (by norm_num) hz
     exact ⟨⟨(hκsources hz₂).1, hzball⟩, ⟨(hκsources hz₂).2.2, hzball⟩⟩
   have htarget₁ : ψ₁.target ⊆ Metric.ball (0 : ℂ) 1 := by
@@ -376,14 +376,14 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     exact (hef₂ hpf₂).symm
   have hscaledHalf {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 2)) :
       a • z ∈ closedHalfDisk 0 R := by
-    refine ⟨?_, Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz.2)⟩
+    refine ⟨?_, _root_.Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz.2)⟩
     change 0 ≤ (a • z).im
     simpa only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, add_zero] using mul_nonneg ha.le (show 0 ≤ z.im from hz.1)
   have hHunit : closedHalfDisk 0 (1 / 2) ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hquarterSub : closedHalfDisk 0 (1 / 4) ⊆ closedHalfDisk 0 (1 / 2) :=
-    fun _ hz => ⟨hz.1, Metric.closedBall_subset_closedBall (by norm_num) hz.2⟩
+    fun _ hz => ⟨hz.1, _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2⟩
   have hF₁ : EqOn (diskExtension d) (diskExtension u ∘ ψ₁) (closedHalfDisk 0 (1 / 2)) := by
     intro z hz
     rw [hdvalue (hHunit hz)]
@@ -421,7 +421,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
       (fun _ hz => paired_fold_chart_fderiv_bijective ψ₂ hz) hseam
   have hHsrc : closedHalfDisk 0 (1 / 4) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro z hz
-    exact hB z (Metric.closedBall_subset_closedBall (by norm_num) hz.2)
+    exact hB z (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2)
   obtain ⟨hreg₁, hrank₁⟩ := paired_fold_sheet_regular hu.smoothInterior ψ₁ htargetRank₁ hquarter
     (fun _ hz => (hHsrc hz).1) htarget₁
   obtain ⟨hreg₂, hrank₂⟩ := paired_fold_sheet_regular hu.smoothInterior ψ₂ htargetRank₂ hquarter

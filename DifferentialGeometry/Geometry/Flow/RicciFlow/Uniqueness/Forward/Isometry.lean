@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.NonnegativeRicci
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

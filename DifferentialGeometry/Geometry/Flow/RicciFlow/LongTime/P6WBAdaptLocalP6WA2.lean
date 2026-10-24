@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptP6WA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SLTLocalP6SL
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -110,8 +111,8 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6W
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
-  @RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL.{u}
-    hWBloc_of_shortSLT_guarded_P6WA2.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
+  @Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local.{u}
+    hWBloc_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
     hG t ht hts y q ρ hq hqy hR hRt p T₀ hT₀ records hcan hradius horder haccuracy hW hslabsLoc hder
     hgrad hpinch hpinchG hnc hρ D θ hD hθ hnot
 
@@ -206,7 +207,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6WA2
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
-  @RetainedCoreHistory.hanchor0_lateW_local_P6SL.{u} hWBloc_of_shortSLT_guarded_P6WA2.{u} ε hεle κ
+  @Topology.RetainedCoreHistory.hanchor0_lateW_local.{u} hWBloc_of_shortSLT_guarded.{u} ε hεle κ
     C1 C2 hκ Ctime Cgrad phi hphi D θcap s t ρ T₀ p δb H records G y hend hGi hcan hpar hθcap hpinch
     hat hts hnot hT₀ hRt hR hRpos Cq q hq hqC hslabsLoc hderSel hW hgrad hnc hρ
 
@@ -327,7 +328,7 @@ theorem hanchor0_eventSlab_local_P6WA2
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  @ObservedHistory.hanchor0_eventSlab_local_P6SL.{u} hWBloc_of_shortSLT_guarded_P6WA2.{u} ε C1' C2'
+  @ObservedHistory.hanchor0_eventSlab_local.{u} hWBloc_of_shortSLT_guarded.{u} ε C1' C2'
     Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hslabsLoc

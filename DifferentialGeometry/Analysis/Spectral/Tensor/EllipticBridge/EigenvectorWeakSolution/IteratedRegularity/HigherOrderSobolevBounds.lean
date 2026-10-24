@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrder
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -179,7 +180,7 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
       · rw [h_unfold]
         exact h_inner_mem.chosenWeakPartial_mem (dirs (Fin.last m))
       · rw [h_unfold]
-        have h_peel := wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E)
+        have h_peel := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           k (p := 2) (Ω := Ω)
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m (Fin.init dirs)) (dirs (Fin.last m))
@@ -519,7 +520,7 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le
       rw [ENNReal.ofReal_pow (by positivity)]
       congr 1
       rw [ENNReal.ofReal_add (by positivity) (by norm_num),
-        ENNReal.ofReal_natCast, ENNReal.ofReal_one]
+        ENNReal.ofReal_natCast, _root_.ENNReal.ofReal_one]
     rw [h_cast]
     exact h_gap_norm
 
@@ -580,7 +581,7 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
     rw [ENNReal.ofReal_pow (by positivity)]
     congr 1
     rw [ENNReal.ofReal_add (by positivity) (by norm_num),
-      ENNReal.ofReal_natCast, ENNReal.ofReal_one]
+      ENNReal.ofReal_natCast, _root_.ENNReal.ofReal_one]
   rw [h_cast]
   exact h_gap_norm
 

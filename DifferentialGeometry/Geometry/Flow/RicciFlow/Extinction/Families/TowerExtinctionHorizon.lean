@@ -1,4 +1,63 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.FiveLemma
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Algebra.Homology.ConcreteCategory
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Order.Interval.Set.IsoIoo
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.Subpath
+import Mathlib.Topology.UniformSpace.Ascoli
 
 noncomputable section
 
@@ -13,111 +72,9 @@ universe u
 
 namespace ObservedHistory
 
-def IsExtinctAtHorizon (H : ObservedHistory.{u}) : Prop :=
-  IsEmpty (H.stage (Fin.last H.eventCount)).Carrier
-
-theorem isExtinctAtHorizon_iff_of_samePresentation {H K : ObservedHistory.{u}}
-    (R : H.SamePresentation K) : H.IsExtinctAtHorizon ↔ K.IsExtinctAtHorizon := by
-  have hstage := R.stage_eq (Fin.last H.eventCount)
-  rw [show Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last H.eventCount) =
-      Fin.last K.eventCount from
-    Fin.ext (by rw [Fin.val_cast, Fin.val_last, Fin.val_last]; exact R.count_eq)] at hstage
-  unfold IsExtinctAtHorizon
-  rw [hstage]
-
 end ObservedHistory
 
 namespace ObservationTower
-
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-
-theorem observe_eq_history (T : ObservationTower P g) (n : ℕ) :
-    (T.observe (n : ℝ) (Nat.cast_nonneg n)).SamePresentation (T.history n) :=
-  (T.observe_eq_atIndex n (n : ℝ) (Nat.cast_nonneg n) le_rfl).trans
-    ((T.atIndex_independent n n (n : ℝ) (Nat.cast_nonneg n) le_rfl
-        (by exact_mod_cast le_rfl)).trans (T.integer_restrict n n le_rfl))
-
-theorem towerExtinct_iff_exists_extinct_level (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
-      (T.observe (n : ℝ) (Nat.cast_nonneg n)).IsExtinctAtHorizon := by
-  constructor
-  · rintro ⟨b, hb, hempty⟩
-    refine ⟨Nat.ceil b + 1, Nat.succ_pos _, ?_⟩
-    have hbn : b ≤ ((Nat.ceil b + 1 : ℕ) : ℝ) :=
-      (Nat.le_ceil b).trans (by exact_mod_cast Nat.le_succ (Nat.ceil b))
-    let : IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier := hempty
-    exact ObservationTower.empty_absorbing T b ((Nat.ceil b + 1 : ℕ) : ℝ) hb
-      (Nat.cast_nonneg (Nat.ceil b + 1)) hbn
-  · rintro ⟨n, _hn, h⟩
-    exact ⟨(n : ℝ), Nat.cast_nonneg n, h⟩
-
-theorem towerExtinct_iff_exists_eventually_extinct (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ b : ℝ, 0 < b ∧ ∀ (b' : ℝ) (hb' : 0 ≤ b'),
-      b ≤ b' → (T.observe b' hb').IsExtinctAtHorizon := by
-  constructor
-  · rintro ⟨b, hb, hempty⟩
-    rcases eq_or_lt_of_le hb with h0 | hpos
-    · subst h0
-      have h1 : (0 : ℝ) ≤ 1 := zero_le_one
-      let : IsEmpty ((T.observe 0 hb).stage (Fin.last (T.observe 0 hb).eventCount)).Carrier := hempty
-      have hfirst : IsEmpty ((T.observe 1 h1).stage
-          (Fin.last (T.observe 1 h1).eventCount)).Carrier :=
-        ObservationTower.empty_absorbing T 0 1 hb h1 zero_le_one
-      refine ⟨1, one_pos, fun b' hb' h1b' => ?_⟩
-      let : IsEmpty ((T.observe 1 h1).stage (Fin.last (T.observe 1 h1).eventCount)).Carrier := hfirst
-      exact ObservationTower.empty_absorbing T 1 b' h1 hb' h1b'
-    · refine ⟨b, hpos, fun b' hb' hbb' => ?_⟩
-      let : IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier := hempty
-      exact ObservationTower.empty_absorbing T b b' hb hb' hbb'
-  · rintro ⟨b, hb, h⟩
-    exact ⟨b, hb.le, h b hb.le le_rfl⟩
-
-theorem towerExtinct_iff_exists_eventually_extinct_level (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
-      ∀ m : ℕ, n ≤ m → (T.history m).IsExtinctAtHorizon := by
-  constructor
-  · intro h
-    obtain ⟨b, _hb, hbnd⟩ := (towerExtinct_iff_exists_eventually_extinct T).mp h
-    refine ⟨Nat.ceil b + 1, Nat.succ_pos _, fun m hm => ?_⟩
-    have hbm : b ≤ (m : ℝ) :=
-      (Nat.le_ceil b).trans
-        (by exact_mod_cast (le_trans (Nat.le_succ (Nat.ceil b)) hm))
-    have hobs : (T.observe (m : ℝ) (Nat.cast_nonneg m)).IsExtinctAtHorizon :=
-      hbnd (m : ℝ) (Nat.cast_nonneg m) hbm
-    exact (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T m)).mp hobs
-  · rintro ⟨n, hn, h⟩
-    exact (towerExtinct_iff_exists_extinct_level T).mpr
-      ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr
-        (h n le_rfl)⟩
-
-theorem towerExtinct_of_history_extinct (T : ObservationTower P g) {n : ℕ} (hn : 0 < n)
-    (h : (T.history n).IsExtinctAtHorizon) : towerExtinct T :=
-  (towerExtinct_iff_exists_extinct_level T).mpr
-    ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr h⟩
-
-theorem towerExtinct_of_records_above_threshold (T : ObservationTower P g) {c A : ℝ}
-    (h : ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
-      ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
-        (Fin.last (T.observe b hb.le).eventCount)).Carrier,
-        Nonempty (ObservedComparisonRecord (T.observe b hb.le) c A)) :
-    towerExtinct T := by
-  have hpos : 0 < max 1 (extinctionThreshold c A + 1) :=
-    lt_of_lt_of_le one_pos (le_max_left _ _)
-  refine ⟨max 1 (extinctionThreshold c A + 1), hpos.le, ?_⟩
-  have hlt : extinctionThreshold c A < max 1 (extinctionThreshold c A + 1) :=
-    lt_of_lt_of_le (lt_add_one _) (le_max_right _ _)
-  exact (T.records_iff_final_empty_of_threshold_lt _ hpos.le hlt).mp (h _ hpos hlt)
-
-theorem not_forall_isExtinctAtHorizon (T : ObservationTower P g) [Nonempty P.Carrier] :
-    ¬ ∀ (b : ℝ) (hb : 0 ≤ b), (T.observe b hb).IsExtinctAtHorizon :=
-  fun h => not_isEmpty_terminal_at_zero T (h 0 le_rfl)
-
-theorem isExtinctAtHorizon_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
-    (g : P.Metric) (n : ℕ) :
-    ((RetainedCoreObservationTower.empty P g).toObservationTower.history n).IsExtinctAtHorizon := by
-  unfold ObservedHistory.IsExtinctAtHorizon
-  change IsEmpty P.Carrier
-  exact hP
 
 end ObservationTower
 

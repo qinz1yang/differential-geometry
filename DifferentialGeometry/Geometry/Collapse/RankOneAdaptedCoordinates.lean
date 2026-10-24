@@ -104,7 +104,7 @@ private theorem smoothed_anchor_coordinate
           |(dist q a - dist x a) - (α.toFun x).fst| := abs_sub_le _ _ _
       _ < ε * dist x q + τ := add_lt_add_of_le_of_lt (hφanchor x) (hvalue x hx)
   · intro x hx z hz hxz w hw hwz
-    have hx2 : x ∈ Metric.ball q 2 := Metric.ball_subset_ball (by norm_num) hx
+    have hx2 : x ∈ Metric.ball q 2 := _root_.Metric.ball_subset_ball (by norm_num) hx
     have hxO : x ∈ O := hCO (Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx).le)
     have hFx := (hFO x hxO).contMDiffAt (hO.mem_nhds hxO)
     have hxY : 0 < Metric.infDist x ({a} : Set M) := by
@@ -241,7 +241,7 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
   have hεγ : ε ≤ γ := by dsimp [ε]; linarith only [hγ]
   have hετγ : ε + τ < γ := by dsimp [ε, τ]; linarith only [hγ]
   have hballR : Metric.ball q 1 ⊆ Metric.ball q R :=
-    Metric.ball_subset_ball (by linarith only [hR])
+    _root_.Metric.ball_subset_ball (by linarith only [hR])
   have hφrad (x : M) : |φ x| ≤ (1 + ε) * dist x q := by
     have hl := hφl.dist_le_mul x q
     rw [hφq, Real.dist_eq, sub_zero, Real.coe_toNNReal _ (by linarith only [hε])] at hl
@@ -297,7 +297,7 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
       (by simpa only [Real.dist_eq] using htotal.le)
   · intro x hx z hz hxz w hw hwz
     have hzR : z ∈ Metric.ball q R :=
-      Metric.ball_subset_ball (by dsimp [R]; linarith only []) hz
+      _root_.Metric.ball_subset_ball (by dsimp [R]; linarith only []) hz
     exact (hφtest x hx z hzR hxz w hw hwz).trans hετγ
 
 end DifferentialGeometry.Geometry.Collapse

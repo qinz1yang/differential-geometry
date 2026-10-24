@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubm
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
 import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
 import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 
 set_option autoImplicit false
 
@@ -38,13 +39,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem isCompact_circleSlab_OWF
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
-    IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord_BAUGP L j hj p‖ ≤ a} := by
+    IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖circleCoord L j hj p‖ ≤ a} := by
   have hr := hρ j
   have hc0 := L.circle.chart_center j hj
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = j := hc0
-  have h1 := c.isCompact_closedSlab_FPRE ha
+  have h1 := c.isCompact_closedSlab ha
   rw [hc] at h1
   convert h1 using 1
   ext x
@@ -53,7 +54,7 @@ theorem isCompact_circleSlab_OWF
 theorem isConnected_circleLevel_OWF
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
-    IsConnected {p | p ∈ ball j (200 * ρ j) ∧ cgpCircleCoord_BAUGP L j hj p = a} := by
+    IsConnected {p | p ∈ ball j (200 * ρ j) ∧ circleCoord L j hj p = a} := by
   have hr := hρ j
   have hc0 := L.circle.chart_center j hj
   let c := L.circle.chart j hj
@@ -84,16 +85,16 @@ theorem isConnected_circleLevel_OWF
     rw [hc] at hxR'
     exact ⟨(mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mp hxR', hy'⟩
 
-theorem circle_gram_right_inverse_OWF
+theorem circle_gram_right_inverse
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     ∃ R : ℝ² →L[ℝ] E3,
-      (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (cgpCircleCoord_BAUGP L j hj) x).comp R =
+      (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord L j hj) x).comp R =
         ContinuousLinearMap.id ℝ ℝ² ∧
       ∀ w, (ρ j)⁻¹ * Real.sqrt (g.inner x (R w) (R w)) ≤ 2 * ‖w‖ := by
   have hrj := hρ j
-  have hγ0 := circle_quality_nonneg_KA4_BAUGP L hj
+  have hγ0 := circle_adaptation_error_nonneg L hj
   have hβ0 : 0 ≤ β 2 := by
     let Aj := L.circleAdapted j hj
     let _ := Aj.instY
@@ -101,13 +102,13 @@ theorem circle_gram_right_inverse_OWF
       Aj.split).le
   let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hrj)
   have hnorm : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) :=
-    fun w => norm_tangent_radialScaled_KA4 g hrj x w
-  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (cgpCircleCoord_BAUGP L j hj) x :=
-    ((cgpCircleCoord_contMDiffOn_BAUGP L hj).contMDiffAt
+    fun w => norm_tangent_radialScaled g hrj x w
+  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord L j hj) x :=
+    ((circleCoord_contMDiffOn L hj).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
-  have hphys := (circleAdapted_physical_KA2_BAUGP L hγ0 hj).2
+  have hphys := (coord_sub_split_lt_and_lipschitz L hγ0 hj).2
   have hup : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 →
-      ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w‖ ≤ 1 + γ := by
+      ‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w‖ ≤ 1 + γ := by
     intro w hw
     have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hηd
       (L := (1 + γ) / ρ j) (by positivity) hphys w
@@ -115,31 +116,31 @@ theorem circle_gram_right_inverse_OWF
         (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
     have h1 : (ρ j)⁻¹ * Real.sqrt (g.inner x w w) = 1 := by rw [← hs, ← hnorm, hw]
-    calc ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w‖
+    calc ‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w‖
         ≤ (1 + γ) / ρ j * Real.sqrt (g.inner x w w) := h
       _ = (1 + γ) * ((ρ j)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
       _ = 1 + γ := by rw [h1, mul_one]
   have hlow : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 ∧
-      1 - (γ + β 2) < inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w) ξ := by
+      1 - (γ + β 2) < inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w) ξ := by
     intro ξ hξ
-    obtain ⟨w, hw1, hw2⟩ := circleAdapted_gram_lower_BBP L hβ hj hx ξ hξ
+    obtain ⟨w, hw1, hw2⟩ := circleAdapted_gram_lower_KA2_BAUGP L hβ hj hx ξ hξ
     refine ⟨w, by rw [hnorm, hw1, Real.sqrt_one], ?_⟩
-    have hcs : inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w - ξ) ξ ≥
-        -‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w - ξ‖ := by
-      have h := real_inner_le_norm (-(mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w - ξ)) ξ
+    have hcs : inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ) ξ ≥
+        -‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ‖ := by
+      have h := real_inner_le_norm (-(mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ)) ξ
       rw [inner_neg_left, norm_neg, hξ, mul_one] at h
       linarith
-    have hsplit : inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w) ξ =
-        inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x w - ξ) ξ +
+    have hsplit : inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w) ξ =
+        inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ) ξ +
           inner ℝ ξ ξ := by
       rw [inner_sub_left]
       ring
     have hξξ : inner ℝ ξ ξ = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hξ]; norm_num
     linarith
-  obtain ⟨-, R, hR, -, hR2⟩ := gram_external_right_inverse_FAM2
-    (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP L j hj) x) hγ0 (by linarith) hd hup hlow
+  obtain ⟨-, R, hR, -, hR2⟩ := gram_external_right_inverse
+    (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x) hγ0 (by linarith) hd hup hlow
   refine ⟨R, hR, fun w => ?_⟩
-  have hn := norm_tangent_radialScaled_KA4 g hrj x (R w)
+  have hn := norm_tangent_radialScaled g hrj x (R w)
   have hle : ‖R w‖ ≤ 2 * ‖w‖ :=
     (R.le_opNorm w).trans (mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w))
   have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x (R w) (R w)) =

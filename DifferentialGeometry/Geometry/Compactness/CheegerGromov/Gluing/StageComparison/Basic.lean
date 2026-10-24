@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.StageRoot
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -18,7 +19,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -512,7 +513,7 @@ theorem HasSupportedCenterMapConvergence.points_target_dist
   rw [← heq.1]
   exact hclose
 
-theorem HasSupportedCenterMapConvergence.actual_cm_tail
+theorem HasSupportedCenterMapConvergence.cm_tail
     (inp : MetricCompactnessAssumptions (I := I) X)
     (aMin : Real) (haMin : 0 < aMin)
     (hphys : 8 * Real.exp inp.decay.C < aMin * inp.D)
@@ -909,7 +910,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
       (Metric.ball (0 : E) rhoBase) := by
     intro w hw v
     exact inp.normalBounds.metric_equiv (Lphi.φ l) x0 w
-      (Metric.ball_subset_ball hρmetric hw) v
+      (_root_.Metric.ball_subset_ball hρmetric hw) v
   have hchart := NormalCoordMetricEquivOn.chart_dist_le
     (I := I) Yl (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l))
       (normal_enorm (I := I) Yl) hEquiv hjoin
@@ -1755,7 +1756,7 @@ theorem points_target_tail
     exact stageTarget_chart (I := I) inp P Lphi r k l
       alpha.1 target.1.1 z (chart := d.chart)
 
-theorem actual_cm_tail
+theorem cm_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
     (aMin : Real) (haMin : 0 < aMin)
@@ -2258,7 +2259,7 @@ theorem HasSupportedCenterMapConvergence.stage_root_tail
       Nroot, hrootTail⟩
   have heps : 0 < rootRho / 4 := by positivity
   obtain ⟨rad, hrad, hradSmall, Ncm, hcmTail⟩ :=
-    hdata.actual_cm_tail inp aMin haMin hphys h8 hradRatio
+    hdata.cm_tail inp aMin haMin hphys h8 hradRatio
       P L hstable hr phi hphi U C0 C1 aInf Jinf Jbarinf
       hcomplete hconn q δ hqdata hqAcc hbranch hscale alpha
       (rootRho / 4) heps
@@ -3342,7 +3343,7 @@ theorem HasStageJetConvergence.hloc_tail
   rintro ⟨x, hx⟩
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P r k := by
     let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
-    exact cball_subset_of_le hRr.le
+    exact Metric.closedBall_subset_closedBall hRr.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   have hcover := hdata.source_cover inp P L r hr U C0 C1 aInf
     Jinf Jbarinf k
@@ -3558,7 +3559,7 @@ theorem MetricCompactBase.exists_stage_jet_convergence
     have hhalfPhase : (q alpha : Real) / 2 <
         inp.normalRadius.phaseRadius (L.rInf (alpha.1 : Nat) + 1) :=
       hhalfSix.trans (hqWide alpha)
-    exact (hC1q alpha).trans (Metric.ball_subset_ball hhalfPhase.le)
+    exact (hC1q alpha).trans (_root_.Metric.ball_subset_ball hhalfPhase.le)
   refine ⟨inp, L, phi, hphi, U, C0, C1, aInf, Jinf, Jbarinf, gInf, ?_⟩
   dsimp only [HasStageJetConvergence]
   exact ⟨hdata, hmetric', hjet, hbase⟩

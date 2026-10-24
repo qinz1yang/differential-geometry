@@ -116,7 +116,7 @@ theorem IsGlueIso.card_image_right (h : IsGlueIso A B φ φ')
 open Classical in
 theorem IsGlueIso.eraseTriangleComplex (h : IsGlueIso A B φ φ')
     {t : Finset E} (ht : t ∈ A.faces) :
-    IsGlueIso (eraseTriangleComplex A t) (eraseTriangleComplex B (t.image φ)) φ φ' := by
+    IsGlueIso (PiecewiseLinear.eraseTriangleComplex A t) (PiecewiseLinear.eraseTriangleComplex B (t.image φ)) φ φ' := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · rintro s ⟨u, hu, hucard, hut, hsu, hs⟩
     have huB := h.image₁ u hu

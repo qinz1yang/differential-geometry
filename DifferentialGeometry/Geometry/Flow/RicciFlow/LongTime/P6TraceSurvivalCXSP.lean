@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_trace_of_cap_scale_and_birth_bounds_CXSP :
+theorem exists_trace_of_cap_scale_and_birth_bounds :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {params : CutoffParameters}
         (records : ∀ j, GeometricCutoffRecord H j params),
@@ -27,7 +27,7 @@ theorem exists_trace_of_cap_scale_and_birth_bounds_CXSP :
             metricScalarAt (H.stageMetric j.succ (H.time j.succ))
               (B.point j.succ le_rfl hl) ≤ 2 * M) →
         Nonempty (BackwardPointTrace H first last hle x) := by
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H params records hacc hord hcan hrad first last hle x M hscale hbound
   by_contra hnone
@@ -35,7 +35,7 @@ theorem exists_trace_of_cap_scale_and_birth_bounds_CXSP :
   obtain ⟨j, hf, hl, B, b, _z, z, _hno, _hcap, hnorm, hpoint⟩ :=
     H.exists_cap_capture records hcan hle x hempty
   have hR := hbound j hf hl B
-  rw [H.stageMetric_succ_time_C11G, hpoint] at hR
+  rw [H.stageMetric_succ_time, hpoint] at hR
   have hRlow := hlow (H.event j) hacc hord ((records j).static b) (hcan j b) z
     (hnorm.trans_lt hrad)
   linarith [hscale j hf hl b]

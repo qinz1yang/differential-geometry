@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowCXCW
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regionalKappa_of_seedWindow_center_CXSK {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -80,9 +81,9 @@ theorem regionalKappa_of_seedWindow_center_CXSK {P : OrientedThreeStage.{u}} {g 
               ((F.tower.history (ind n)).toHistory.activeStage_mono hav)
               ((F.tower.history (ind n)).toHistory.activeStage_mono hvt)) cc +
               ENNReal.ofReal ρU ≤ ENNReal.ofReal (A * r n)) →
-      RegionalKappa_C11Q3 (F.tower.history (ind n)) j U a v (r n / 200) κ := by
+      RegionalKappa (F.tower.history (ind n)) j U a v (r n / 200) κ := by
   obtain ⟨T, -, hK⟩ := hW
-  have hnrs := seedScale_of_seedWindow_CXCW hanti htime hseedWin
+  have hnrs := seedScale_of_seedWindow hanti htime hseedWin
   filter_upwards [hlate.eventually_ge_atTop T, hnrs] with n hn hns
   intro j c U a v ρU ha hv hUc hdistV τ haτ hτv hs1 hs2 z hz zz hzz b hb hbr hball
   have hr0 : 0 < r n := (hsmall n).1
@@ -94,7 +95,7 @@ theorem regionalKappa_of_seedWindow_center_CXSK {P : OrientedThreeStage.{u}} {g 
     change (τ : ℝ) ≤ (t n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := edist_lt_of_center_C11Q4
+  have hx := edist_lt_of_center
     ((F.tower.history (ind n)).toHistory.stageMetric
       ((F.tower.history (ind n)).toHistory.activeStage τ) τ)
     (hUc τ haτ hτv hs1 hs2 z hz zz _ hzz hcc)

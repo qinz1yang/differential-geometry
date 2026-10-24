@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.GluingHNN
+import DifferentialGeometry.Topology.VanKampen.InclusionInjective
 
 set_option autoImplicit false
 
@@ -121,51 +122,8 @@ theorem InjInto.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
     (hsurj : Function.Surjective (FundamentalGroup.map (toSubset f (A ∩ V) hf) t₀))
     (hfA : InjInto A f) (hfV : InjInto V f) :
     (∀ g, InjInto A g → InjInto (A ∪ V) g) ∧ (∀ g, InjInto V g → InjInto (A ∪ V) g) := by
-  have hAX : A ⊆ A ∪ V := Set.subset_union_left
-  have hVX : V ⊆ A ∪ V := Set.subset_union_right
-  have hIX : A ∩ V ⊆ A ∪ V := Set.inter_subset_left.trans hAX
-  have hU'o : IsOpen (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) :=
-    hA.preimage continuous_subtype_val
-  have hV'o : IsOpen (Subtype.val ⁻¹' V : Set (A ∪ V : Set M)) :=
-    hV.preimage continuous_subtype_val
-  have hcov : (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∪ Subtype.val ⁻¹' V = Set.univ :=
-    Set.eq_univ_of_forall fun y => y.2
-  have := pathConnectedSpace_preimage hApc hAX
-  have := pathConnectedSpace_preimage hVpc hVX
-  have hI : PathConnectedSpace ↑((Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∩
-      Subtype.val ⁻¹' V) := pathConnectedSpace_preimage hAVpc hIX
-  let F := liftTo (A ∪ V) (A ∩ V) hIX f hf
-  have hFs : Function.Surjective (FundamentalGroup.map F t₀) :=
-    surjective_liftTo (A ∪ V) (A ∩ V) hIX f hf t₀ hsurj
-  have hFU : Function.Injective (FundamentalGroup.map ((interToLeft
-      (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V)).comp F) t₀) :=
-    (injective_liftTo_iff (A ∪ V) A hAX f (fun t => (hf t).1) t₀).mpr (hfA.2 t₀)
-  have hFV : Function.Injective (FundamentalGroup.map ((interToRight
-      (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V)).comp F) t₀) :=
-    (injective_liftTo_iff (A ∪ V) V hVX f (fun t => (hf t).2) t₀).mpr (hfV.2 t₀)
-  have hl := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFU
-  have hr := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFV
-  have hleft := injective_fundamentalGroup_map_left _ _ hU'o hV'o hcov (F t₀) hl hr
-  have hright := injective_fundamentalGroup_map_right _ _ hU'o hV'o hcov (F t₀) hl hr
-  constructor
-  · rintro g ⟨hg, hginj⟩
-    refine ⟨fun t => hAX (hg t), fun t => ?_⟩
-    have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
-      (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _
-      (liftTo (A ∪ V) A hAX g hg t)).mp hleft
-    have h2 := (injective_liftTo_iff (A ∪ V) A hAX g hg t).mpr (hginj t)
-    have hc := h1.comp h2
-    rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
-    exact hc
-  · rintro g ⟨hg, hginj⟩
-    refine ⟨fun t => hVX (hg t), fun t => ?_⟩
-    have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
-      (subsetToAmbient (Subtype.val ⁻¹' V : Set (A ∪ V : Set M))) _
-      (liftTo (A ∪ V) V hVX g hg t)).mp hright
-    have h2 := (injective_liftTo_iff (A ∪ V) V hVX g hg t).mpr (hginj t)
-    have hc := h1.comp h2
-    rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
-    exact hc
+  have h := pi1Injective_union_of_amalgam hA hV hApc hVpc hAVpc f hf t₀ hsurj hfA hfV
+  exact ⟨fun g hg => h.1.injInto hg, fun g hg => h.2.injInto hg⟩
 
 theorem bijective_liftTo (X S : Set M) (h : S ⊆ X) (f : C(Torus, M)) (hf : ∀ t, f t ∈ S)
     (t : Torus) (hb : Function.Bijective (FundamentalGroup.map (toSubset f S hf) t)) :
@@ -208,64 +166,8 @@ theorem InjInto.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpe
     (hs₁ : Function.Surjective (FundamentalGroup.map (toSubset f₁ (A ∩ V) hf₁) t₀))
     (hi₁V : InjInto V f₁) (hi₀A : InjInto A f₀) (hi₁A : InjInto A f₁) :
     ∀ g, InjInto A g → InjInto (A ∪ V) g := by
-  have hAX : A ⊆ A ∪ V := Set.subset_union_left
-  have hVX : V ⊆ A ∪ V := Set.subset_union_right
-  have hIX : A ∩ V ⊆ A ∪ V := Set.inter_subset_left.trans hAX
-  let F₀ := liftTo (A ∪ V) (A ∩ V) hIX f₀ hf₀
-  let F₁ := liftTo (A ∪ V) (A ∩ V) hIX f₁ hf₁
-  have hF₀ := bijective_liftTo (A ∪ V) (A ∩ V) hIX f₀ hf₀ t₀ hb₀
-  have hF₁ := surjective_liftTo (A ∪ V) (A ∩ V) hIX f₁ hf₁ t₀ hs₁
-  have hsplit : ∀ y : M, y ∈ A ∩ V → (y ∈ N₀ ↔ y ∉ N₁) := fun y hy => by
-    rw [hN] at hy
-    rcases hy with h0 | h1
-    · exact ⟨fun _ h1 => hdisj.le_bot ⟨h0, h1⟩, fun _ => h0⟩
-    · exact ⟨fun h0 => (hdisj.le_bot ⟨h0, h1⟩).elim, fun h => (h h1).elim⟩
-  let K : TwoComponentCover (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V) :=
-    { left_connected := pathConnectedSpace_preimage hApc hAX
-      right_connected := pathConnectedSpace_preimage hVpc hVX
-      isOpen_left := hA.preimage continuous_subtype_val
-      isOpen_right := hV.preimage continuous_subtype_val
-      cover := Set.eq_univ_of_forall fun y => y.2
-      base := F₀ t₀
-      far := F₁ t₀
-      not_joined := not_joined_of_separated
-        ⟨fun y : ↑((Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∩ Subtype.val ⁻¹' V) => y.1.1,
-          continuous_subtype_val.comp continuous_subtype_val⟩ hN₀ hN₁ hdisj
-        (fun y => hN ▸ y.2) hf₀N hf₁N
-      joined := fun a => by
-        have ha : (a : M) ∈ A ∩ V := a.2
-        have hsub : ∀ N : Set M, N ⊆ A ∩ V → (Subtype.val ⁻¹' N : Set (A ∪ V : Set M)) ⊆
-            (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∩ Subtype.val ⁻¹' V :=
-          fun N hNs y hy => hNs hy
-        have hN₀s : N₀ ⊆ A ∩ V := hN ▸ Set.subset_union_left
-        have hN₁s : N₁ ⊆ A ∩ V := hN ▸ Set.subset_union_right
-        by_cases h0 : (a : M) ∈ N₀
-        · exact Or.inl ((((hN₀pc.preimage_coe (hN₀s.trans hIX)).joinedIn _ hf₀N _ h0).mono
-            (hsub N₀ hN₀s)).joined_subtype)
-        · have h1 : (a : M) ∈ N₁ := by
-            by_contra h1
-            exact h0 ((hsplit _ ha).mpr h1)
-          exact Or.inr ((((hN₁pc.preimage_coe (hN₁s.trans hIX)).joinedIn _ hf₁N _ h1).mono
-            (hsub N₁ hN₁s)).joined_subtype)
-      right_bijective := bijective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀
-        (bijective_liftTo (A ∪ V) V hVX f₀ (fun t => (hf₀ t).2) t₀ hb₀V)
-      left_injective := injective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀.2
-        ((injective_liftTo_iff (A ∪ V) A hAX f₀ (fun t => (hf₀ t).1) t₀).mpr (hi₀A.2 t₀))
-      left_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁
-        ((injective_liftTo_iff (A ∪ V) A hAX f₁ (fun t => (hf₁ t).1) t₀).mpr (hi₁A.2 t₀))
-      right_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁
-        ((injective_liftTo_iff (A ∪ V) V hVX f₁ (fun t => (hf₁ t).2) t₀).mpr (hi₁V.2 t₀)) }
-  have hleft := K.injective_fundamentalGroup_map_left
-  have := K.left_connected
-  rintro g ⟨hg, hginj⟩
-  refine ⟨fun t => hAX (hg t), fun t => ?_⟩
-  have h1 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff
-    (subsetToAmbient (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))) _
-    (liftTo (A ∪ V) A hAX g hg t)).mp hleft
-  have h2 := (injective_liftTo_iff (A ∪ V) A hAX g hg t).mpr (hginj t)
-  have hc := h1.comp h2
-  rw [← MonoidHom.coe_comp, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hc
-  exact hc
+  exact fun g hg => (pi1Injective_union_of_hnn hA hV hApc hVpc hN hN₀ hN₁ hdisj hN₀pc
+    hN₁pc f₀ f₁ hf₀ hf₁ t₀ hf₀N hf₁N hb₀ hb₀V hs₁ hi₁V hi₀A hi₁A).injInto hg
 
 theorem isClopen_preimage_of_cover {S X D : Set M} (hX : IsOpen X) (hD : IsOpen D)
     (hcov : S ⊆ X ∪ D) (hdisj : Disjoint X D) : IsClopen (Subtype.val ⁻¹' X : Set S) := by

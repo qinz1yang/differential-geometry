@@ -13,30 +13,30 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem tendsto_atTop_of_nat_succ_le_P6SN {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
+theorem tendsto_atTop_of_nat_succ_le {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
     Tendsto T atTop atTop :=
   tendsto_atTop_mono h (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
 
-theorem tendsto_Tn_atTop_P6SN {H : ℕ → ObservedHistory.{u}} (Tn : ∀ n, Icc (0 : ℝ) (H n).horizon)
+theorem tendsto_Tn_atTop {H : ℕ → ObservedHistory.{u}} (Tn : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (hlate : ∀ n : ℕ, (n : ℝ) + 1 ≤ (Tn n : ℝ)) :
     Tendsto (fun n => (Tn n : ℝ)) atTop atTop :=
-  tendsto_atTop_of_nat_succ_le_P6SN hlate
+  tendsto_atTop_of_nat_succ_le hlate
 
-theorem tendsto_Tn_comp_atTop_P6SN {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop) {ψ : ℕ → ℕ}
+theorem tendsto_Tn_comp_atTop {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop) {ψ : ℕ → ℕ}
     (hψ : Tendsto ψ atTop atTop) : Tendsto (fun n => Tn (ψ n)) atTop atTop :=
   hTn.comp hψ
 
-theorem tendsto_mul_Tn_atTop_P6SN {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ → ℝ}
+theorem tendsto_mul_Tn_atTop {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ → ℝ}
     (hr : ∀ k, 0 < r k) (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
     (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) :
-    Tendsto (fun k => r k ^ 2 * (((Ho k).rescaleTime_P6X (pow_pos (hr k) 2) (Tno k) :
-      Icc (0 : ℝ) ((Ho k).rescale_P6N (r k ^ 2) (pow_pos (hr k) 2)).toHistory.horizon) : ℝ))
+    Tendsto (fun k => r k ^ 2 * (((Ho k).rescaleTime (pow_pos (hr k) 2) (Tno k) :
+      Icc (0 : ℝ) ((Ho k).rescale (r k ^ 2) (pow_pos (hr k) 2)).toHistory.horizon) : ℝ))
       atTop atTop := by
-  refine tendsto_atTop_of_nat_succ_le_P6SN fun k => ?_
-  rw [(Ho k).mul_rescaleTime_P6X (pow_pos (hr k) 2) (Tno k)]
+  refine tendsto_atTop_of_nat_succ_le fun k => ?_
+  rw [(Ho k).mul_rescaleTime (pow_pos (hr k) 2) (Tno k)]
   exact hlate k
 
-theorem tendsto_Tn_atTop_of_scale_le_P6SN {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k, 0 < c k)
+theorem tendsto_Tn_atTop_of_scale_le {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k, 0 < c k)
     (hbd : ∀ k, c k ≤ C) (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * Tn k) :
     Tendsto Tn atTop atTop := by
   have hC : 0 < C := (hc 0).trans_le (hbd 0)
@@ -53,7 +53,7 @@ theorem tendsto_Tn_atTop_of_scale_le_P6SN {Tn c : ℕ → ℝ} {C : ℝ} (hc : �
     _ ≤ C * Tn k := mul_le_mul_of_nonneg_right (hbd k) hTk
     _ = Tn k * C := mul_comm _ _
 
-theorem smallAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem smallAtTn_of_tendsto {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -69,7 +69,7 @@ theorem smallAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {T₀ : 
   filter_upwards [hTn.eventually_ge_atTop T] with n hn i hti hi h
   exact hT (Tn n) hn n i hti hi h
 
-theorem deltaAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
+theorem deltaAtTn_of_tendsto {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
     {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop)
     (hδK : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2) :
@@ -79,7 +79,7 @@ theorem deltaAtTn_of_tendsto_P6SN {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ
   filter_upwards [hTn.eventually_ge_atTop (2 * Tδ)] with n hn i hti
   exact hδ n _ (by linarith [hti.1])
 
-theorem sepWK_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
+theorem sepWK_of_smallAtTn {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -133,7 +133,7 @@ theorem sepWK_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     have h3 := sq_nonneg (r n)
     linarith
   have hnom := hsmn i ⟨hti_lo, hti_hi⟩ hi ⟨b.1.1⟩
-  have hS := static_scale_ge_of_recenter_P6CD (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
+  have hS := static_scale_ge_of_recenter (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
   set rn := (recordsK n i hi).nominalRadius ⟨b.1.1⟩
   have hrn : 0 < rn := (recordsK n i hi).nominal_pos _
   set ρ0 := ρn n
@@ -174,7 +174,7 @@ theorem sepWK_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-theorem sepK_eventually_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}}
+theorem sepK_eventually_of_smallAtTn {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -231,7 +231,7 @@ theorem sepK_eventually_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     have h4 := hτn
     linarith
   have hnom := hsmn i ⟨hti_lo, hti_hi⟩ hi ⟨b.1.1⟩
-  have hSlow := static_scale_ge_of_recenter_P6CD (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
+  have hSlow := static_scale_ge_of_recenter (recordsK n i hi) (hδn i ⟨hti_lo, hti_hi⟩) b
   set rn := (recordsK n i hi).nominalRadius ⟨b.1.1⟩
   have hrn : 0 < rn := (recordsK n i hi).nominal_pos _
   set ρ0 := ρn n
@@ -257,13 +257,13 @@ theorem sepK_eventually_of_smallAtTn_P6SN {K : ℕ → RetainedCoreHistory.{u}}
     exact (lt_div_iff₀ hpos2).2 hkey
   exact hlt.trans_le (mul_le_mul_of_nonneg_left hSlow hη.le)
 
-theorem hdistC_of_native_late_P6SN {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_native_late {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -312,8 +312,8 @@ theorem hdistC_of_native_late_P6SN {K : ℕ → RetainedCoreHistory.{u}}
                   n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
-  exact hdistC_of_native_P6CD hjt htj σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
+  exact hdistC_of_native hjt htj σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
     hroom htime hsmall hclock hRr recordsK hcanK hacc hrad hord hT₀
-    (tendsto_Tn_atTop_P6SN Tn hlate) hsel4 hδK hnomId
+    (tendsto_Tn_atTop Tn hlate) hsel4 hδK hnomId
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

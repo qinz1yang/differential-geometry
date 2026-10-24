@@ -15,35 +15,35 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
 section Count
 
-variable (Λ : TorusPeriods_FXC1) {R : ℝ} (N : ℕ)
+variable (Λ : TorusPeriods) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hL0 hL1 in
-theorem torCentres_near_subset_image_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
+theorem torCentres_near_subset_image (hR : 0 < R) (x : Tor Λ) :
     ∃ B : Finset (ℤ × ℤ), B.card = 401 * 401 ∧
-      torCentres_FXC1 Λ R N ∩ {j | dist x j < 200 * R} ⊆
-        (fun z : ℤ × ℤ => torPi_FXC1 Λ (torNode_FXC1 R z.1 z.2)) '' (B : Set (ℤ × ℤ)) := by
-  obtain ⟨xt, rfl⟩ := torPi_surjective_FXC1 Λ x
+      torCentres Λ R N ∩ {j | dist x j < 200 * R} ⊆
+        (fun z : ℤ × ℤ => torPi Λ (torNode R z.1 z.2)) '' (B : Set (ℤ × ℤ)) := by
+  obtain ⟨xt, rfl⟩ := torPi_surjective Λ x
   let c₀ : ℤ := ⌊xt 0 / R⌋
   let c₁ : ℤ := ⌊xt 1 / R⌋
   refine ⟨Finset.Icc (c₀ - 200) (c₀ + 200) ×ˢ Finset.Icc (c₁ - 200) (c₁ + 200), ?_, ?_⟩
   · rw [Finset.card_product, Int.card_Icc, Int.card_Icc]
     congr 1 <;> omega
   · rintro j ⟨⟨⟨a, b⟩, -, rfl⟩, hj⟩
-    obtain ⟨y, hy, hxy⟩ := exists_lift_of_dist_lt_FXC1 Λ xt _ hj
+    obtain ⟨y, hy, hxy⟩ := exists_lift_of_dist_lt Λ xt _ hj
     obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp hy.symm
     have hy0 : y 0 = R * ((a + N * n.toInts 0 : ℤ) : ℝ) := by
       rw [hn]
-      simp only [PiLp.add_apply, torNode_zero_FXC1, latticeVec_apply_FXC1, hL0]
+      simp only [PiLp.add_apply, torNode_zero, latticeVec_apply, hL0]
       push_cast
       ring
     have hy1 : y 1 = R * ((b + N * n.toInts 1 : ℤ) : ℝ) := by
       rw [hn]
-      simp only [PiLp.add_apply, torNode_one_FXC1, latticeVec_apply_FXC1, hL1]
+      simp only [PiLp.add_apply, torNode_one, latticeVec_apply, hL1]
       push_cast
       ring
     have hbd : ∀ (i : Fin 3) (z : ℤ), y i = R * (z : ℝ) →
@@ -70,14 +70,14 @@ theorem torCentres_near_subset_image_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
       have e1 := hbd 1 _ hy1
       simp only [Finset.coe_product, Finset.coe_Icc, mem_prod, mem_Icc]
       exact ⟨⟨e0.1, e0.2⟩, ⟨e1.1, e1.2⟩⟩
-    · exact torPi_node_shift_FXC1 Λ N hL0 hL1 a b _ _
+    · exact torPi_node_shift Λ N hL0 hL1 a b _ _
 
 include hL0 hL1 in
-theorem torCentres_ncard_le_FXC1 (hR : 0 < R) (x : Tor_FXC1 Λ) :
-    (torCentres_FXC1 Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
-  obtain ⟨B, hB, hsub⟩ := torCentres_near_subset_image_FXC1 Λ N hL0 hL1 hR x
+theorem torCentres_ncard_le (hR : 0 < R) (x : Tor Λ) :
+    (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
+  obtain ⟨B, hB, hsub⟩ := torCentres_near_subset_image Λ N hL0 hL1 hR x
   have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
-  have h2 := Set.ncard_image_le (f := fun z : ℤ × ℤ => torPi_FXC1 Λ (torNode_FXC1 R z.1 z.2))
+  have h2 := Set.ncard_image_le (f := fun z : ℤ × ℤ => torPi Λ (torNode R z.1 z.2))
     (B.finite_toSet)
   rw [Set.ncard_coe_finset, hB] at h2
   exact h1.trans h2

@@ -12,7 +12,7 @@ variable {M N : Type*}
   [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
   [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
 
-theorem exists_isometric_diffeomorph_of_homotopyEquiv_HGI
+theorem exists_isometric_diffeomorph_of_homotopyEquiv
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (K : ℝ) (hK : K < 0)
     (hgcurvature : hasConstantSectionalCurvature g K)
@@ -23,7 +23,7 @@ theorem exists_isometric_diffeomorph_of_homotopyEquiv_HGI
     (u : ContinuousMap.HomotopyEquiv M N) :
     ∃ f : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N, ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       h.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p v) (mfderiv (𝓡 3) (𝓡 3) f p w) = g.inner p v w := by
-  obtain ⟨f, hf, -⟩ := mostow_prasad_HGI g h K hK hgcurvature hhcurvature hgcomplete hhcomplete
+  obtain ⟨f, hf, -⟩ := mostow_prasad g h K hK hgcurvature hhcurvature hgcomplete hhcomplete
     hgvolume hhvolume u
   exact ⟨f, hf.1⟩
 

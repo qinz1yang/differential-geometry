@@ -1,4 +1,28 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -21,7 +45,7 @@ theorem one_le_curvatureRadius_of_sectional_ball (g : SmoothRiemannianMetric I M
   have h := ofReal_le_curvatureRadius g (p := p) (r := 1) one_pos (by
     intro q hq
     simpa only [one_pow, inv_one] using hsec q hq)
-  rwa [ENNReal.ofReal_one] at h
+  rwa [_root_.ENNReal.ofReal_one] at h
 
 theorem curvatureRadius_le_of_negative_plane (g : SmoothRiemannianMetric I M) {p q : M}
     {s κ : ℝ} (hs : 0 < s) (hq : riemannianEDistOf g p q ≤ ENNReal.ofReal s)

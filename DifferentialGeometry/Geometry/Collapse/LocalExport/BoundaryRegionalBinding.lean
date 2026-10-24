@@ -20,8 +20,8 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Binding
 
@@ -30,11 +30,11 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 omit [ConnectedSpace W.Carrier] in
-theorem contMDiff_comp_val_BDRY5 {ρ : W.Carrier → ℝ} (hρ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ) :
+theorem contMDiff_comp_val {ρ : W.Carrier → ℝ} (hρ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : W.pieceInterior ⊤ => ρ x) :=
   hρ.comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
-theorem lipschitzWith_comp_val_completion_BDRY5
+theorem lipschitzWith_comp_val_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     {ρ : W.Carrier → ℝ} {Λ : ℝ}
@@ -45,9 +45,9 @@ theorem lipschitzWith_comp_val_completion_BDRY5
   have : Nonempty (W.pieceInterior ⊤) := ⟨x⟩
   rw [edist_dist, Real.dist_eq]
   exact (hlip x y).trans (mul_le_mul' (le_of_eq rfl)
-    (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle x y))
+    (riemannianEDistOf_val_le_completion W g ĝ hle x y))
 
-theorem ofReal_ten_lt_of_near_BDRY5
+theorem ofReal_ten_lt_of_near
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (v z : W.pieceInterior ⊤) {ρv V m n : ℝ} (hρv : 0 < ρv) (hV : 0 ≤ V) (hm : 0 < m)
@@ -81,7 +81,7 @@ theorem ofReal_ten_lt_of_near_BDRY5
     have hn : 0 < n := by nlinarith
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
-  have hdist := (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle v z).trans_lt hvz
+  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   have htri := distanceToBoundary_le_add W g z.val v.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g z < ENNReal.ofReal (10 + m) := by
@@ -94,7 +94,7 @@ theorem ofReal_ten_lt_of_near_BDRY5
           rw [← ENNReal.ofReal_add (by norm_num) hm.le]
   exact (lt_irrefl _) (hz.trans_lt hlt)
 
-theorem margin_completion_BDRY5
+theorem margin_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
       (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {Δ n : ℝ} (hΔ : 0 ≤ Δ) (hΔn : 13 * Δ ≤ 10 * n)
@@ -107,19 +107,19 @@ theorem margin_completion_BDRY5
         a ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := by
   let _ := inducedMetricSpace ĝ
   intro p hp a hap
-  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g a
+  obtain ⟨s, hs, hsD⟩ := exists_pos_ofReal_le_distanceToBoundary W g a
   have hDa : 0 < distanceToBoundary W g a := (ENNReal.ofReal_pos.mpr hs).trans_le hsD
   have hvz : riemannianEDistOf ĝ a p < ENNReal.ofReal (Δ * ρ a) := by
     rw [inducedMetricSpace_hmetric ĝ a p]
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).mpr hap
-  refine ofReal_ten_lt_of_near_BDRY5 W g ĝ hle a p (hρ a) hΔ (by norm_num : (0 : ℝ) < 10)
+  refine ofReal_ten_lt_of_near W g ĝ hle a p (hρ a) hΔ (by norm_num : (0 : ℝ) < 10)
     (by linarith) (hbcp a hDa) ?_ hvz
   have h20 : (10 : ℝ) + 10 = 20 := by norm_num
   rw [h20]
   exact hp
 
 omit [ConnectedSpace W.Carrier] in
-theorem sectional_of_normalized_buffer_BDRY5 {p : W.Carrier} {r n L : ℝ} (hr : 0 < r)
+theorem sectional_of_normalized_buffer {p : W.Carrier} {r n L : ℝ} (hr : 0 < r)
     (hsec : ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p (n / 4),
       SectionalBoundedBelowAt (normalizedCenterMetric g r hr) y (-((n / 4) ^ 2)⁻¹))
     (hL : 0 < L) (hLn : L ≤ n / 4) :
@@ -141,7 +141,7 @@ theorem sectional_of_normalized_buffer_BDRY5 {p : W.Carrier} {r n L : ℝ} (hr :
     exact mul_le_mul_of_nonneg_right hLn hr.le
   linarith
 
-theorem regional_point_data_BDRY5
+theorem regional_point_data
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 5 < distanceToBoundary W g q)
@@ -164,7 +164,7 @@ theorem regional_point_data_BDRY5
         curvatureDerivativeNorm (normalizedCenterMetric ĝ r hr) k y ≤ Aprof R) := by
   have hnpos : 0 < n := by linarith
   refine ⟨fun L hL hLL y hy => ?_, ?_, fun R hR hRL k hk y hy => ?_⟩
-  · have hpd := completion_pair_data_BDRY2 W g ĝ heq q hq hr hbcp (R := n / 8) (by positivity)
+  · have hpd := completion_pair_data W g ĝ heq q hq hr hbcp (R := n / 8) (by positivity)
       (by linarith)
     have hsecN := hpd.2.1 (-((n / 4) ^ 2)⁻¹) (fun y' hy' => hsec y'
       (riemannianBallOf_mono _ _ (by linarith) hy'))
@@ -185,15 +185,15 @@ theorem regional_point_data_BDRY5
       apply pow_le_pow_left₀ hLr.le
       exact mul_le_mul_of_nonneg_right hLn hr.le
     linarith
-  · have hpd := completion_pair_data_BDRY2 W g ĝ heq q hq hr hbcp (R := 1) zero_le_one
+  · have hpd := completion_pair_data W g ĝ heq q hq hr hbcp (R := 1) zero_le_one
       (by linarith)
-    rw [hpd.2.2.2, ballVolume_normalizedCenterMetric_one_BDRY2 finrank_euclideanSpace_fin g hr]
+    rw [hpd.2.2.2, ballVolume_normalizedCenterMetric_one finrank_euclideanSpace_fin g hr]
     exact hvol
-  · have hpd := completion_pair_data_BDRY2 W g ĝ heq q hq hr hbcp (R := R) hR.le (by linarith)
+  · have hpd := completion_pair_data W g ĝ heq q hq hr hbcp (R := R) hR.le (by linarith)
     exact hpd.2.2.1 K (Aprof R) (fun k' hk' y' hy' => hder R hR (by linarith) k' hk' y' hy')
       k hk y hy
 
-theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
+theorem model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -220,7 +220,7 @@ theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
             ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
           Nonempty (@KleinerLottApprox (W.pieceInterior ⊤) C
             ((inducedMetricSpace ĝ).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) mC q c σ) := by
-  obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmodel⟩ := exists_uniform_metric_model_completion_BDRY3.{u} hσ hσ1
+  obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmodel⟩ := exists_uniform_metric_model_completion.{u} hσ hσ1
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomp heq ρ hρ n hbcp hnL hn16 w hw hww hfirst hsecN q hq
   have hd : 0 < distanceToBoundary W g q.val := (zero_le).trans_lt hq
@@ -229,154 +229,11 @@ theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
   have hvol : ballVolume g q.val (firstVolumeScale g q.val w) =
       ENNReal.ofReal (w * firstVolumeScale g q.val w ^ 3) := by
     rw [← hhit, ENNReal.ofReal_toReal (ballVolume_ne_top g _ _)]
-  have hsec := sectional_of_normalized_buffer_BDRY5 W g (p := q.val) (hρ q) (hsecN q.val)
+  have hsec := sectional_of_normalized_buffer W g (p := q.val) (hρ q) (hsecN q.val)
     (L := L₀) ((by norm_num : (0 : ℝ) < 4).trans_le hL₀)
     (by linarith only [hL₀, hnL])
   exact hmodel W g ĝ hcomp heq ρ hρ hbcp hnL hn16 q hq hw
     hww hpos (by linarith only [hfirst q.val]) hvol hsec
-
-theorem exists_interior_chartFamilyEA_BDRY5
-    {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
-    ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
-      ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
-      ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
-      ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → Δ₀ ≤ Δ →
-      ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧
-      ∀ σc ε μ τ : ℝ, 0 < σc → σc ≤ σ₀ → 0 < ε → ε < 1 / 100 → 0 < μ → μ ≤ 1 / 1000000 →
-        0 < τ → τ ≤ τ₀ → 140 * Real.sqrt τ < ε ^ 2 / 20 →
-      ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
-        b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
-        b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
-      ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
-        100 * Δ * Λ ≤ 1 / 1000000 →
-        2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
-        Λ < s' / (100000000 * Δ ^ 2) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ →
-      ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → ∃ b₀ : ℝ, 0 < b₀ ∧
-      ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
-      ∀ Lmax : ℝ, ∃ L₀ : ℝ, 0 < L₀ ∧ ∀ Lbig : ℝ, L₀ ≤ Lbig → Lmax ≤ Lbig →
-      ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
-        (g : SmoothRiemannianMetric W.model W.Carrier)
-        (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
-        RiemannianMetricComplete (I := 𝓡 3) ĝ →
-        (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-          ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
-        (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-          (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) →
-      ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ →
-        (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) →
-        (∀ p, firstVolumeScale g p w / 2 < ρ p) →
-      ∀ n : ℝ, 8 * Lbig ≤ n → 13 * Δ ≤ 10 * n → 16 ≤ n →
-        (∀ p : W.Carrier,
-          w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-              (ballVolume g p (ρ p)).toReal / ρ p ^ 3 ∧
-          (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p (n / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric g (ρ p) (hρ p)) y
-              (-((n / 4) ^ 2)⁻¹)) ∧
-          (∀ R : ℝ, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
-            ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρ p)) p R,
-              curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρ p)) k y ≤
-                (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
-                  (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
-          (0 < distanceToBoundary W g p →
-            n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-              (distanceToBoundary W g p).toReal / ρ p)) →
-      letI := inducedMetricSpace ĝ
-      ∃ _ : CompleteSpace (W.pieceInterior ⊤),
-      ∃ L : ChartFamilyEOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
-          (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
-          {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-          {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x},
-        Nonempty (∀ j (hj : j ∈ L.circle.centres),
-          CircleAdaptedCentreOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
-            (fun x => ρ x) (fun x => hρ x) β γ
-            {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-            {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} L.circle j hj) := by
-  obtain ⟨a₂, ha₂, hRegional⟩ := exists_regional_chartFamilyEA_BDRY4 hσs hσs1 K hK
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hGamma⟩ := hRegional γ hγ hγ1
-  clear hRegional
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hCentres⟩ := hGamma βc γc hβc hβγ hγc hγc1
-  clear hGamma
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hScales⟩ := hCentres β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  clear hCentres
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hSmall⟩ := hScales σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  clear hScales
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
-  obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
-  refine ⟨w₀, hw₀, fun w hw hww b hb hbs hbc hbb₁ hsource => ?_⟩
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
-    div_pos hw (mul_pos (by norm_num)
-      (pow_pos (add_pos zero_lt_one (div_pos (by norm_num) hΛ)) 3))
-  let v : ℝ := w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2)
-  let Aprof : ℝ → ℝ := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
-    (w / (2 * (1 + 2 / Λ) ^ 3))
-  have hv : 0 < v :=
-    div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
-  obtain ⟨b₀, hb₀, hBeta⟩ := hSmall σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend v hv
-    Aprof b hb hbs hbc hbb₁ hsource
-  clear hSmall
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ3 Lmax => ?_⟩
-  obtain ⟨L₀, hL₀, hRadius⟩ := hBeta β hβ2 hβ1 hβ1b hβ3 Lmax
-  clear hBeta
-  refine ⟨max L₀ Lm, lt_max_of_lt_left hL₀, fun Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
-    hlip hfirst n hn8 hΔn hn16 hdata => ?_⟩
-  as_aux_lemma =>
-    let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-    have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion_BDRY2 W ĝ hcomp
-    have hpN : ProperSpace (W.pieceInterior ⊤) :=
-      inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
-    obtain ⟨o⟩ := nonempty_interiorOrientation_BDRY5 W
-    have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
-    have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
-    have hnLm : 8 * Lm ≤ n :=
-      (mul_le_mul_of_nonneg_left hLmb (by norm_num : (0 : ℝ) ≤ 8)).trans hn8
-    have hn8' : (8 : ℝ) ≤ n := (by norm_num : (8 : ℝ) ≤ 16).trans hn16
-    have hbcp : ∀ p, 0 < distanceToBoundary W g p →
-        n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-          (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
-    have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
-        ENNReal.ofReal 5 < distanceToBoundary W g q := fun q hq =>
-      lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
-        (by norm_num : (5 : ℝ) < 10)) hq
-    have hpt : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
-        (∀ L, 0 < L → L ≤ Lbig →
-          ∀ y ∈ @Metric.ball _ (inducedMetricSpace ĝ).toPseudoMetricSpace q (L * ρ q),
-            SectionalBoundedBelowAt ĝ y (-((L * ρ q) ^ 2)⁻¹)) ∧
-        v ≤ (ballVolume (normalizedCenterMetric ĝ (ρ q) (hρ q)) q 1).toReal ∧
-        (∀ R, 0 < R → R ≤ Lbig → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ (ρ q) (hρ q)) q R,
-            curvatureDerivativeNorm (normalizedCenterMetric ĝ (ρ q) (hρ q)) k y ≤ Aprof R) := by
-      intro q hq
-      exact regional_point_data_BDRY5 W g ĝ heq q (hpos5 q hq) (hρ q) (Aprof := Aprof)
-        (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
-    refine ⟨hcN, ?_⟩
-    exact hRadius Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
-      (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
-      (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
-      {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
-      {x | ENNReal.ofReal 10 ≤ distanceToBoundary W g x}
-      (isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num))
-      (fun x (hx : ENNReal.ofReal 10 < distanceToBoundary W g x) => show
-        ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
-      (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show
-        ENNReal.ofReal 10 < distanceToBoundary W g x from lt_of_lt_of_le
-          ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
-            (by norm_num : (10 : ℝ) < 20)) hx)
-      (margin_completion_BDRY5 W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
-      (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
-        (fun q => (hdata q).2.1) p (hpos5 p hp))
-      (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
 
 end Binding
 

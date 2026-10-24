@@ -1314,7 +1314,7 @@ theorem eventually_captured_ball_volume_le
         (mul_le_mul_right hlimitLe
           (ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E))))
 
-theorem buffered_pointedBallVolume_lower_of_source_AVR
+theorem buffered_pointedBallVolume_lower_of_source
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
@@ -1381,7 +1381,7 @@ theorem buffered_pointedBallVolume_lower_of_source_AVR
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         pointedBallVolume (I := I) L r := congrArg _ hlimitEq
 
-theorem pointedBallVolume_lower_of_source_AVR
+theorem pointedBallVolume_lower_of_source
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
@@ -1468,7 +1468,7 @@ theorem pointedBallVolume_lower_of_source_AVR
     ENNReal.Tendsto.const_mul hden (Or.inl hden_pos.ne')
   apply le_of_tendsto_of_tendsto hleft hright
   filter_upwards [] with m
-  exact buffered_pointedBallVolume_lower_of_source_AVR
+  exact buffered_pointedBallVolume_lower_of_source
     (I := I) C capture hcomplete hconn hAVR (hs_pos m) (hQ_one m) (hbuffer m)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1502,7 +1502,7 @@ theorem le_pointedAsymptoticVolumeRatio_of_ballVolume_lower
     (Or.inl ENNReal.ofReal_ne_top)).2
   simpa only [normalizedBallVolume, den, pointedBallVolume] using hvolume R.2
 
-theorem pointedAsymptoticVolumeRatio_lower_of_source_AVR
+theorem pointedAsymptoticVolumeRatio_lower_of_source
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
@@ -1518,7 +1518,7 @@ theorem pointedAsymptoticVolumeRatio_lower_of_source_AVR
     v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
   apply le_pointedAsymptoticVolumeRatio_of_ballVolume_lower (I := I) L
   intro r hr
-  exact pointedBallVolume_lower_of_source_AVR
+  exact pointedBallVolume_lower_of_source
     (I := I) C capture hcomplete hconn hAVR hr
 
 omit [CompleteSpace E] [I.Boundaryless] in
@@ -1539,7 +1539,7 @@ theorem not_compactSpace_of_pos_le_pointedAsymptoticVolumeRatio
     (I := I) Y.metric Y.basepoint hv
   simpa only [pointedAsymptoticVolumeRatio] using hAVR
 
-theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
+theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
@@ -1554,7 +1554,7 @@ theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
     (hAVR : ∀ i : ℕ, v ≤ pointedAsymptoticVolumeRatio (I := I) (X.obj i)) :
     (letI : TopologicalSpace L.M := L.topology; NoncompactSpace L.M) ∧
       v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
-  have hlimitAVR := pointedAsymptoticVolumeRatio_lower_of_source_AVR
+  have hlimitAVR := pointedAsymptoticVolumeRatio_lower_of_source
     (I := I) C capture hcomplete hconn hAVR
   refine ⟨?_, hlimitAVR⟩
   let : TopologicalSpace L.M := L.topology
@@ -1578,7 +1578,7 @@ theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR_real
       pointedAsymptoticVolumeRatio (I := I) (X.obj i)) :
     (letI : TopologicalSpace L.M := L.topology; NoncompactSpace L.M) ∧
       ENNReal.ofReal v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
-  exact pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
+  exact pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source
     (I := I) C capture hcomplete hconn (ENNReal.ofReal_pos.mpr hv) hAVR
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

@@ -17,7 +17,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {v : ℂ} (hv : v ≠ 0)
+theorem exists_strictMonoOn_dist {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {v : ℂ} (hv : v ≠ 0)
     (hC : ContDiffOn ℝ 1 γ (Icc 0 S)) (hd : HasDerivWithinAt γ v (Icc 0 S) 0) :
     ∃ s₁ ∈ Ioc 0 S, StrictMonoOn (fun s => ‖γ s - γ 0‖) (Icc 0 s₁) := by
   have hδ : 0 < ‖v‖ := norm_pos_iff.mpr hv
@@ -114,12 +114,12 @@ theorem exists_strictMonoOn_dist_F4A {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {
   have := hmono ha hb hab
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) this
 
-theorem exists_pos_le_finite_F4A {ι : Type*} [Finite ι] [Nonempty ι] (f : ι → ℝ)
+theorem exists_pos_le_finite {ι : Type*} [Finite ι] [Nonempty ι] (f : ι → ℝ)
     (hf : ∀ i, 0 < f i) : ∃ ε > 0, ∀ i, ε ≤ f i := by
   obtain ⟨i₀, hi₀⟩ := Finite.exists_min f
   exact ⟨f i₀, hf i₀, hi₀⟩
 
-theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁ : 0 < r₁) {k : ℕ} (hk : 1 ≤ k)
+theorem ballify {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁ : 0 < r₁) {k : ℕ} (hk : 1 ≤ k)
     {S : ℝ} (hS : 0 < S) (c d : Fin (2 * k) → ℝ → ℂ) (v v' : Fin (2 * k) → ℂ)
     (hc0 : ∀ m, c m 0 = z) (hd0 : ∀ m, d m 0 = w)
     (hcC : ∀ m, ContDiffOn ℝ 1 (c m) (Icc 0 S)) (hcinj : ∀ m, InjOn (c m) (Icc 0 S))
@@ -141,9 +141,9 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
       (∀ m, ∀ r ∈ Ioo 0 ρ, ∀ w' ∈ ball w ρ, R (Γ m r) w' → T (Γ m r) w') ∧
       (∀ m, ∃ σ : ℝ, 0 < σ ∧ σ * ρ ≤ S ∧ ∀ r, Γ m r = c m (σ * r)) := by
   have hne : Nonempty (Fin (2 * k)) := ⟨⟨0, by omega⟩⟩
-  choose s₁c hs₁c hmc using fun m => exists_strictMonoOn_dist_F4A hS (hcv m).1 (hcC m) (hcv m).2
-  choose s₁d hs₁d hmd using fun m => exists_strictMonoOn_dist_F4A hS (hdv m).1 (hdC m) (hdv m).2
-  obtain ⟨s₁, hs₁pos, hs₁le⟩ := exists_pos_le_finite_F4A
+  choose s₁c hs₁c hmc using fun m => exists_strictMonoOn_dist hS (hcv m).1 (hcC m) (hcv m).2
+  choose s₁d hs₁d hmd using fun m => exists_strictMonoOn_dist hS (hdv m).1 (hdC m) (hdv m).2
+  obtain ⟨s₁, hs₁pos, hs₁le⟩ := exists_pos_le_finite
     (fun p : Fin (2 * k) ⊕ Fin (2 * k) => Sum.elim s₁c s₁d p)
     (fun p => by rcases p with m | m; exacts [(hs₁c m).1, (hs₁d m).1])
   have hs₁c' : ∀ m, s₁ ≤ s₁c m := fun m => hs₁le (Sum.inl m)
@@ -178,7 +178,7 @@ theorem ballify_F4A {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁
     exact ⟨f m s', hfpos m s' ⟨hs₁pos.le.trans hs'.1, hs'.2⟩ (hs₁pos.trans_le hs'.1),
       fun s hs => hmin hs⟩
   choose μm hμpos hμle using hμ
-  obtain ⟨μ, hμ0, hμm⟩ := exists_pos_le_finite_F4A μm hμpos
+  obtain ⟨μ, hμ0, hμm⟩ := exists_pos_le_finite μm hμpos
   set ρ : ℝ := min r₁ μ with hρdef
   have hρpos : 0 < ρ := lt_min hr₁ hμ0
   have hρr : ρ ≤ r₁ := min_le_left _ _

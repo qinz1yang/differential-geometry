@@ -14,7 +14,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.LongTime
 
-def hyperbolicOrThin_nonnegative_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
+def hyperbolicOrThin_nonnegative {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -23,7 +23,7 @@ def hyperbolicOrThin_nonnegative_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
     (hnn : SectionalBoundedBelow (metric i) 0) : HyperbolicOrThin D metric thin K w i :=
   .nonnegative hnot hclosed hnn
 
-def hyperbolicOrThin_of_closed_dichotomy_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
+def hyperbolicOrThin_of_closed_dichotomy {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -37,7 +37,7 @@ def hyperbolicOrThin_of_closed_dichotomy_S27 {M : ConnectedClosedOrientedManifol
   · exact .nonnegative (fun ht => (hthin.mp ht) h) hclosed h
   · exact .thin (hthin.mpr h) (Or.inl ⟨hclosed, hcoll h⟩)
 
-theorem hyperbolicOrThin_of_trichotomy_S27 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem hyperbolicOrThin_of_trichotomy {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)

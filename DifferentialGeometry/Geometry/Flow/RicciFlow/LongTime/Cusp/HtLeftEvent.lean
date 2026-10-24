@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
 
-theorem tpw_of_window_compact_IM6 {D : Type*} [TopologicalSpace D]
+theorem tpw_of_window_compact {D : Type*} [TopologicalSpace D]
     (gX : SmoothRiemannianMetric 𝓘(ℝ, E) X) (gY : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
     {ι : D → X} (hι : Topology.IsOpenEmbedding ι) {φ : X → Y}
     (hφ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ (range ι)) {W₀ : Set X} {W₁ : Set Y}
@@ -44,7 +45,7 @@ section Top
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem ht_left_at_event_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
+theorem ht_left_at_event (M : PrescribedCuspMeridianTop cores)
     (hpkt : ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∈ F.observation.eventTimes →
       ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ), ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
@@ -97,7 +98,7 @@ theorem ht_left_at_event_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w := by
   obtain ⟨a, ha, T₀, h₀, -, -, hH⟩ :=
-    M.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP M.exterior.start
+    M.exists_eventual_confined_morrey_disk_interior_immersion M.exterior.start
   obtain ⟨T₁, -, hP⟩ := hpkt
   refine ⟨max T₀ T₁, h₀.trans (le_max_left _ _), fun t₀ ht₀ hT hE ε hε => ?_⟩
   obtain ⟨η, hη, hd⟩ := hP t₀ ht₀ ((le_max_right _ _).trans hT) hE ε hε
@@ -107,7 +108,7 @@ theorem ht_left_at_event_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
   have hT₀s : T₀ ≤ s := (le_max_left _ _).trans hTs
   obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, hint, -, -, hweak, hloc, ⟨Q, hQ⟩,
     himm⟩ := hH T₀ le_rfl s hT₀s
-  have h1 := morreyAreaS_eq_area_HC_AT F.observation M.exterior.region T₀
+  have h1 := morreyAreaS_eq_area F.observation M.exterior.region T₀
     (fun t ht => M.transported t (h₀.trans ht)) s hT₀s a ha ρ hρ hreg γU q hγ hsm hMor hrange
   have h2 := morreyAreaS_eq F.observation M.exterior.region T₀
     (fun t ht => M.transported t (h₀.trans ht)) s hT₀s

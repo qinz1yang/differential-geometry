@@ -14,13 +14,13 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
-theorem Section34CutFrame.mem_segment_of_mem_claw_of_mem_claw
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
+theorem CutFrame.mem_segment_of_mem_claw_of_mem_claw
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
     {a b c d : Ea} (htabcd : t = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {e : Section34EdgeIndex 𝒦 𝒦'} {p p' : Ea}
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {e : EdgeIndex 𝒦 𝒦'} {p p' : Ea}
     (hpe : p ∈ e.1) (hp'e : p' ∈ e.1)
     (hp : p ∈ segment ℝ a b ∨ (p ∈ segment ℝ a c ∧ p ≠ c) ∨ (p ∈ segment ℝ b d ∧ p ≠ d))
     (hp' : p' ∈ segment ℝ d c ∨ (p' ∈ segment ℝ d a ∧ p' ≠ a) ∨
@@ -51,7 +51,7 @@ theorem Section34CutFrame.mem_segment_of_mem_claw_of_mem_claw
   have hpp' : p ≠ p' := by
     rintro rfl
     exact SimplicialComplex.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
-  have hinc : Section34Incident e.1 t := by
+  have hinc : Incident e.1 t := by
     intro z hz
     have hpair : ({p, p'} : Finset Ea) = e.1 := Finset.eq_of_subset_of_card_le
       (Finset.insert_subset hpe (Finset.singleton_subset_iff.mpr hp'e))
@@ -136,11 +136,11 @@ theorem Section34CutFrame.mem_segment_of_mem_claw_of_mem_claw
     | exact Or.inr (Or.inr (Or.inr (hsbd (hsw hconv))))
 
 theorem exists_section34VertexIndex_pair_of_mem_edgeIndex
-    (e : Section34EdgeIndex 𝒦 𝒦') {u : Ea} (hu : u ∈ e.1) :
-    ∃ (w w' : Section34VertexIndex 𝒦 𝒦') (p' : Ea), w.1 = {u} ∧ w'.1 = {p'} ∧
+    (e : EdgeIndex 𝒦 𝒦') {u : Ea} (hu : u ∈ e.1) :
+    ∃ (w w' : VertexIndex 𝒦 𝒦') (p' : Ea), w.1 = {u} ∧ w'.1 = {p'} ∧
       p' ∈ e.1 ∧ p' ≠ u ∧ w.1 ⊆ e.1 ∧ w'.1 ⊆ e.1 := by
   classical
-  have hvert : ∀ {q : Ea}, q ∈ e.1 → ∃ w : Section34VertexIndex 𝒦 𝒦', w.1 = {q} := by
+  have hvert : ∀ {q : Ea}, q ∈ e.1 → ∃ w : VertexIndex 𝒦 𝒦', w.1 = {q} := by
     intro q hq
     have hsub : ({q} : Finset Ea) ⊆ e.1 := Finset.singleton_subset_iff.mpr hq
     refine ⟨⟨{q}, 𝒦'.complex.down_closed e.2.1 hsub (Finset.singleton_nonempty q),

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Classical in
-structure Section34CrossingCellChain (R Γ : Geometry.SimplicialComplex ℝ E) (A B N : Set E) where
+structure CrossingCellChain (R Γ : Geometry.SimplicialComplex ℝ E) (A B N : Set E) where
   count : ℕ
   countGe : 2 ≤ count
   face : ℕ → Finset E
@@ -66,7 +66,7 @@ theorem exists_crossing_cell_chain_of_chart_cover [FiniteDimensional ℝ E]
           (x ∈ q j i '' stdSimplexBoundary 2 ↔ x ∈ Γ.space))
     (hcover : ∀ s ∈ Γ.faces, ∃ j, (⋃ v ∈ s, closedStar R v) ⊆ W j ∧
       (derivedNeighborhoodCell R s).space ⊆ W j) :
-    Nonempty (Section34CrossingCellChain R Γ A B N) := by
+    Nonempty (CrossingCellChain R Γ A B N) := by
   obtain ⟨x, hx⟩ := hΓ.nonempty
   obtain ⟨s₀, hs₀, -⟩ := Γ.mem_space_iff.mp hx
   obtain ⟨m, s, D₀, D₁, q₀, q₁, y₀, y₁, hm, -, hs, -, -, -, hq₀, hq₁,

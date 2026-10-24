@@ -244,7 +244,7 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E₃ M] [IsManifold I₃ ∞ M]
 
-theorem has_hyperbolic_atlas_of_curvature_neg_one_HGI2
+theorem has_hyperbolic_atlas_of_curvature_neg_one
     (g : SmoothRiemannianMetric I₃ M)
     (hcurvature : hasConstantSectionalCurvature g (-1)) :
     DifferentialGeometry.Geometry.HasThurstonAtlas g .hyperbolic := by
@@ -306,7 +306,7 @@ theorem has_hyperbolic_atlas_scaleMetric
     (g : SmoothRiemannianMetric I₃ M) (κ : ℝ) (hκ : κ < 0)
     (hcurvature : hasConstantSectionalCurvature g κ) :
     DifferentialGeometry.Geometry.HasThurstonAtlas (scaleMetric (-κ) (neg_pos.mpr hκ) g) .hyperbolic := by
-  apply has_hyperbolic_atlas_of_curvature_neg_one_HGI2
+  apply has_hyperbolic_atlas_of_curvature_neg_one
   intro p v w hvw
   let U : TopologicalSpace.Opens M := ⟨(chartAt E₃ p).source, (chartAt E₃ p).open_source⟩
   let pU : U := ⟨p, mem_chart_source E₃ p⟩
@@ -364,7 +364,7 @@ def hyperbolicGeometricStructure_HGI2
   metric := scaleMetric (1 / 4 : ℝ) (by norm_num) g
   complete := hcomplete.scaleMetric _ (by norm_num)
   atlas := by
-    apply has_hyperbolic_atlas_of_curvature_neg_one_HGI2
+    apply has_hyperbolic_atlas_of_curvature_neg_one
     intro p v w hvw
     rw [Geometry.Riemannian.sectionalCurvature_scaleMetric, hcurvature p v w hvw]
     norm_num

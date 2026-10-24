@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 
 set_option autoImplicit false
 

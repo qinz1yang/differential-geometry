@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.BoundedGeometry
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.BoundedGeometry
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
@@ -11,9 +12,9 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology
+open Set Filter _root_.Topology
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -637,7 +638,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans (hST.trans hTr)).le hy
+    Metric.closedBall_subset_closedBall (hRS.trans (hST.trans hTr)).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := d.chart (Lphi.φ k)
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))

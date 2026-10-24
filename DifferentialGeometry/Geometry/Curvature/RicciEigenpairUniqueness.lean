@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Tensor.LinearAlgebra.OrientedUnitLine
+import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorP6AN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedBallSurvivalHIJ16
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 
 set_option autoImplicit false
 
@@ -15,37 +17,15 @@ universe u
 
 namespace ObservedHistory
 
-theorem eventually_exp_le_two_J16 {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+theorem eventually_exp_le_two {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (R : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ) :
     ∀ᶠ n in atTop, Real.exp (3 * Phi (9 * (K * R n)) * (θ / R n)) ≤ 2 := by
-  set M : ℝ := 9 * K + 1 with hMdef
-  have hM : 0 < M := by rw [hMdef]; linarith
   have hRt : Tendsto R atTop atTop :=
     tendsto_atTop_mono hR (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  have hMR : Tendsto (fun n => M * R n) atTop atTop := hRt.const_mul_atTop hM
-  have hq := hPhi.quotientTendsto.comp hMR
-  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
-  set ε : ℝ := Real.log 2 / (3 * M * θ) with hεdef
-  have hε : 0 < ε := by rw [hεdef]; positivity
-  filter_upwards [hq (Iio_mem_nhds hε)] with n hn
-  have hn' : Phi (M * R n) / (M * R n) < ε := hn
-  have hRn : 0 < R n := by have := hR n; have h0 : (0 : ℝ) ≤ n := n.cast_nonneg; linarith
-  have hMRn : 0 < M * R n := mul_pos hM hRn
-  have hPle : Phi (9 * (K * R n)) ≤ Phi (M * R n) := hPhi.mono (by rw [hMdef]; nlinarith)
-  have hPlt : Phi (M * R n) < ε * (M * R n) := (div_lt_iff₀ hMRn).mp hn'
-  have hkey : 3 * Phi (9 * (K * R n)) * (θ / R n) ≤ Real.log 2 := by
-    have h1 : 3 * Phi (9 * (K * R n)) * (θ / R n) ≤ 3 * (ε * (M * R n)) * (θ / R n) := by
-      have hθR : 0 ≤ θ / R n := div_nonneg hθ.le hRn.le
-      nlinarith
-    have h2 : 3 * (ε * (M * R n)) * (θ / R n) = Real.log 2 := by
-      rw [hεdef]
-      field_simp
-    linarith
-  calc Real.exp (3 * Phi (9 * (K * R n)) * (θ / R n)) ≤ Real.exp (Real.log 2) :=
-        Real.exp_le_exp.2 hkey
-    _ = 2 := Real.exp_log two_pos
+  exact _root_.DifferentialGeometry.Analysis.eventually_exp_pinching_mul_inv_le_two
+    hPhi.quotientTendsto hRt hK hθ
 
-theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
+theorem j16_slice_of_traced (H : ObservedHistory.{u})
     (Tn aSeed σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
     (pT : (H.stageAt Tn).Carrier)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -157,7 +137,7 @@ theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
     have e3 : Dw / Real.sqrt Rn + 2 * ((Dd + max Rad 0) / Real.sqrt Rn) +
         2 * (1 / Real.sqrt Rn) = (Dw + 2 * (Dd + max Rad 0) + 2 * 1) / Real.sqrt Rn := by ring
     linarith
-  have hsc := ObservedHistory.scalar_le_of_twoStep_survival_HI_J16 H σ y hPhi hbound hpinJ haP'
+  have hsc := ObservedHistory.scalar_le_of_twoStep_survival H σ y hPhi hbound hpinJ haP'
     htr (mul_nonneg hK hR.le) (div_pos (by linarith) hsR) (div_pos one_pos hsR) hrad x₁ hx₁ j'
     hjσ tr v hvθ hvσ hv1.le hv2 x hzx s hsθ (hsv.trans hvσ) hs1.le (lt_of_le_of_lt hsv hv2) z hz'
   calc (H.event j').incoming.flow.scalar s z ≤ 9 * (K * Rn) := hsc
@@ -167,7 +147,7 @@ theorem j16_slice_of_traced_HI_J16 (H : ObservedHistory.{u})
 
 end ObservedHistory
 
-theorem ObservedHistory.j16_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -224,18 +204,18 @@ theorem ObservedHistory.j16_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u}
   have hρ : 0 < Dw + 2 * (Dd + max Rad 0) + 2 * 1 := by
     have := le_max_right Rad 0
     linarith
-  refine exists_const_eventually_of_subseq_P6AN ?_
+  refine exists_const_eventually_of_subseq ?_
   intro φ hφ
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK, htr⟩ := hdx _ hθ _ hρ
   have hφψ : Tendsto (φ ∘ ψ) atTop atTop := (hφ.comp hψ).tendsto_atTop
-  have hE := hφψ.eventually (ObservedHistory.eventually_exp_le_two_J16 hPhi R hRr hK hθ)
+  have hE := hφψ.eventually (Topology.ObservedHistory.eventually_exp_le_two hPhi R hRr hK hθ)
   have hW := hφψ.eventually (hwin _ hθ)
   refine ⟨ψ, hψ, max (9 * K) 1, ?_⟩
   filter_upwards [htr, hE, hW] with i htri hEi hWi
   intro C hC
   simp only [Function.comp_apply] at htri hEi hWi
-  exact ObservedHistory.j16_slice_of_traced_HI_J16 (Kh (φ (ψ i))) (Tn (φ (ψ i)))
+  exact Topology.ObservedHistory.j16_slice_of_traced (Kh (φ (ψ i))) (Tn (φ (ψ i)))
     (aSeed (φ (ψ i))) (σ (φ (ψ i))) (haT _) (hsT _) (has _) (pT _) (seedTrace _) (y _)
     (R (φ (ψ i))) (L (φ (ψ i))) (hR _) hPhi hbound (aP _) (haP _) (hpin _) Rad B σ₁ σ₂ hσ₂
     Dw Dd hDd K hK htri hEi (ha1 _) hWi C hC

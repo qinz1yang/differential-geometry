@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TerminalTimeTranslation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -73,11 +74,11 @@ theorem translated_event_singular {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (translate_retained_event E c).incoming.SingularEndpoint ↔ E.incoming.SingularEndpoint :=
   E.incoming.timeTranslate_singularEndpoint_iff c
 
-theorem translated_event_actual_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem translated_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (hb : E.transition.boundaryFrameReversing)
     (hd : E.toMetricCutCapEvent.poincareStandardDiscarded) :
-    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (translate_retained_event E c).toMetricCutCapEvent :=
-  DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (translate_retained_event E c).toMetricCutCapEvent hb hd
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (translate_retained_event E c).toMetricCutCapEvent :=
+  DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry (translate_retained_event E c).toMetricCutCapEvent hb hd
 
 end DifferentialGeometry.RicciFlow.Surgery

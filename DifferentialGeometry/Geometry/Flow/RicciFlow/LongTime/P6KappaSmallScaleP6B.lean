@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem volume_ge_small_scale_of_controlled_P6B :
+theorem volume_ge_small_scale_of_controlled :
     ∃ c : ℝ, 0 < c ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       (x : (H.stageAt t).Carrier) {ℓ κ r : ℝ}, 0 ≤ κ →
       H.isParabolicallyRmControlledBall t x ℓ →
@@ -43,10 +44,10 @@ theorem volume_ge_small_scale_of_controlled_P6B :
           ballVolume (H.stageMetric (H.activeStage t) t) x ℓ := by gcongr
     _ ≤ ballVolume (H.stageMetric (H.activeStage t) t) x r := hcmp
 
-theorem localKappaWindow_small_scale_P6B :
+theorem localKappaWindow_small_scale :
     ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ}, 0 ≤ κ →
-      LocalKappaWindowAt_P6B F nr A κ →
+      LocalKappaWindowAt F nr A κ →
       ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -67,7 +68,7 @@ theorem localKappaWindow_small_scale_P6B :
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ nr v / 100 →
           ENNReal.ofReal (c * κ * r'' ^ 3) ≤
             ballVolume (H.stageMetric (H.activeStage v) v) x r'' := by
-  obtain ⟨c, hc, hsmall⟩ := volume_ge_small_scale_of_controlled_P6B.{u}
+  obtain ⟨c, hc, hsmall⟩ := volume_ge_small_scale_of_controlled.{u}
   refine ⟨c, hc, ?_⟩
   intro P g F nr A κ hκ hW
   obtain ⟨T, hT, hK⟩ := hW

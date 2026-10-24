@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParentInj
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem kernel_le_exterior_of_regularCrossing_CPD8 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem kernel_le_exterior_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) (OP : Set P.Carrier) (OQ : Set Q.Carrier)
     (hOP : IsOpen OP) [LocallyPathConnectedSpace ↥OPᶜ]
     (hP : ∀ p ∈ OP, ∃ q, E.RegularCrossing p q)
@@ -59,7 +60,7 @@ theorem kernel_le_exterior_of_regularCrossing_CPD8 {P Q : OrientedThreeStage.{u}
     exact this
   let a' : C(X, ↥C) := ⟨fun y => ⟨u y, huC y⟩, u.continuous.subtype_mk _⟩
   have hinj : Function.Injective (FundamentalGroup.map (subsetToAmbient C) (a' x)) :=
-    injective_coreComponent_exterior_CPD8 Etr (OP) hOP hOc (u x) hxc
+    injective_coreComponent_exterior Etr (OP) hOP hOc (u x) hxc
   let jA : C(↥C, Y) := subsetToAmbient C
   have hCc : ∀ c : ↥C, c.1.1 ∈ T.core := fun c => connectedComponentIn_subset coreY (u x) c.2
   let tc : C(↥C, T.core) := ⟨fun c => ⟨c.1.1, hCc c⟩,

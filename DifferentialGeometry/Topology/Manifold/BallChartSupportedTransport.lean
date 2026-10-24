@@ -19,7 +19,7 @@ variable {M : ClosedOrientedManifold.{u} 3}
 def pushforward (c : OrientedBallChart M) (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier)
     (hF : F.preservesOrientation M.orientation M.orientation) : OrientedBallChart M where
   toBallChart := BallChart.pullback c.toBallChart F.symm
-  preserves_orientation := OrientationAssembly.ballChart_pullback_preserves_orientation c F.symm
+  preserves_orientation := SeamOrientation.ballChart_pullback_preserves_orientation c F.symm
     (Diffeomorph.preservesOrientation_symm hF)
 
 theorem pushforward_apply (c : OrientedBallChart M) (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier)

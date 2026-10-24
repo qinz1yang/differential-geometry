@@ -30,7 +30,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem surjective_mfderiv_pair_const_sub_OED {g : N → ℝ¹} {t : N → ℝ} {x : N} (a : ℝ)
+theorem surjective_mfderiv_pair_const_sub {g : N → ℝ¹} {t : N → ℝ} {x : N} (a : ℝ)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ¹) g x) (ht : MDifferentiableAt I 𝓘(ℝ, ℝ) t x)
     (hs : Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x)) :
     Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, a - t z)) x) := by
@@ -55,7 +55,7 @@ theorem surjective_mfderiv_pair_const_sub_OED {g : N → ℝ¹} {t : N → ℝ} 
   rw [hv, add_zero]
   exact Prod.ext rfl (neg_neg _)
 
-theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 1 + 1)
+theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 1)
     (ι : N → M) (hιe : IsEmbedding ι)
     (hιc : ∀ Φ : ℝ¹ × ClosedCell 2 → N, IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ →
       IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) IM ∞ (ι ∘ Φ))
@@ -80,12 +80,12 @@ theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 
     (ψ : ClosedCell 2 → N) (hψ : IsSmoothEmbedding (𝓡∂ 2) I ∞ ψ)
     (hψr : range ψ = {x | ι x ∈ X ∧ f (ι x) = y})
     (hψrim : ∀ w, T (ι (ψ w)) = a ↔ ‖(w : ℝ²)‖ = 1) :
-    SmoothDiskChartAt_BIFc IM 1 f T a X B y := by
+    SmoothDiskChartAt IM 1 f T a X B y := by
   classical
   have hyWO : y ∈ Wb ∩ O' := hB ▸ hy
   have hy' : y ∈ Wb ∩ (O' ∩ Pi) ∩ Mk := ⟨⟨hyWO.1, hyWO.2, hyP⟩, hyM⟩
   obtain ⟨hκy, hσy⟩ := hc y ⟨hyWO.1, hyM⟩
-  obtain ⟨ε, hε, hsub, hO⟩ := exists_radius_baseChart_OWF σ₀ (O' ∩ Pi) (hO'.inter hPi) hD ha hκy
+  obtain ⟨ε, hε, hsub, hO⟩ := exists_radius_base_chart σ₀ (O' ∩ Pi) (hO'.inter hPi) hD ha hκy
     (by rw [hσy]; exact ⟨hyWO.2, hyP⟩)
   let g : N → ℝ¹ := fun x => κ (f (ι x))
   let Bh : N → ℝ := fun x => a - T (ι x)
@@ -155,7 +155,7 @@ theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 
       Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, Bh z)) x) := by
     intro x hx hxB
     have hTa : T (ι x) = a := (sub_eq_zero.mp hxB).symm
-    exact surjective_mfderiv_pair_const_sub_OED a ((hg x).mdifferentiableAt (by simp))
+    exact surjective_mfderiv_pair_const_sub a ((hg x).mdifferentiableAt (by simp))
       ((hT x).mdifferentiableAt (by simp))
       (hregb x ((hXmem x).mpr ⟨hx.1, hxB.ge⟩) hTa hx.2.1.1 hx.2.1.2)
   have hrim : ∀ w, Bh (ψ w) = 0 ↔ ‖(w : ℝ²)‖ = 1 := by
@@ -163,9 +163,9 @@ theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 
     rw [← hψrim w]
     exact sub_eq_zero.trans eq_comm
   obtain ⟨ε', hε', hball, Φ, hΦemb, hΦrange, hΦg, hΦrim⟩ :=
-    exists_diskChart_of_sideBoundary_trivialization_OED hdim g Bh hg hBh R hR hε hregR hregbR
+    exists_diskChart_of_sideBoundary_trivialization hdim g Bh hg hBh R hR hε hregR hregbR
       hhprop ψ hψ hψr' hrim
-  obtain ⟨h0, hσsm, hσemb, hσinj, -, hσrange⟩ := baseChart_of_localRecord_OWF κ σ₀ Wb Mk
+  obtain ⟨h0, hσsm, hσemb, hσinj, -, hσrange⟩ := baseChart_of_localRecord κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
   set c := OpenPartialHomeomorph.univBall (κ y) ε' with hcdef
   have hιΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) IM ∞ (ι ∘ Φ) := hιc Φ hΦemb
@@ -205,7 +205,7 @@ theorem smoothDiskChartAt_of_localRecord_OED (hdim : Module.finrank ℝ E = 1 + 
     exact eq_comm
 
 omit [T2Space N] [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem isSmoothEmbedding_comp_diskChart_of_boundaryless_OED [FiniteDimensional ℝ EM]
+theorem isSmoothEmbedding_comp_diskChart_of_boundaryless [FiniteDimensional ℝ EM]
     [IM.Boundaryless] {ι : N → M} (hι : IsSmoothEmbedding I IM ∞ ι)
     (Φ : ℝ¹ × ClosedCell 2 → N) (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) IM ∞ (ι ∘ Φ) :=

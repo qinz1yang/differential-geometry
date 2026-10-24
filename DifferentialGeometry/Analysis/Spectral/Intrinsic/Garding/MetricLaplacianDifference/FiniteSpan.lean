@@ -38,17 +38,17 @@ theorem lapA20_span
         ∀ h : Real, 0 < h → h ≤ ρ → a ≤ (T : Real) - h →
           (∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) ∧
           ContinuousOn
-            (fun s : Real ↦ lapDiffA20 (I := I) (M := M) g_fam T s)
+            (fun s : Real ↦ lapDiff (I := I) (M := M) g_fam T s)
             (Set.Icc (0 : Real) h) ∧
           ∃ C2 : NNReal,
             (∀ s ∈ Set.Icc (0 : Real) h,
-              ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ (C2 : Real)) ∧
+              ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ (C2 : Real)) ∧
             ∀ s ∈ Set.Icc (0 : Real) h,
               ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
                 tensorHsZeroEquivL2 (I := I) (M := M)
                     (tensorResolventL2_isCompactOperator
                       (I := I) (M := M) (g_fam (T : Real)) 0 0)
-                    (lapDiffA20 (I := I) (M := M) g_fam T s v.1) =
+                    (lapDiff (I := I) (M := M) g_fam T s v.1) =
                   lapDiffCore (I := I) (M := M) (g_fam (T : Real))
                     (g_fam ((T : Real) - s)) v := by
   classical
@@ -113,26 +113,26 @@ theorem lapA20_span
       (Set.Icc (0 : Real) h) :=
     lapDiffA2_cont (I := I) (M := M) g_fam hG T hreg hsmall
   have hA20cont : ContinuousOn
-      (fun s : Real ↦ lapDiffA20 (I := I) (M := M) g_fam T s)
+      (fun s : Real ↦ lapDiff (I := I) (M := M) g_fam T s)
       (Set.Icc (0 : Real) h) :=
     lapDiffA20_cont_of (I := I) (M := M) g_fam T hA2cont
   have hnorm : ContinuousOn
-      (fun s : Real ↦ ‖lapDiffA20 (I := I) (M := M) g_fam T s‖)
+      (fun s : Real ↦ ‖lapDiff (I := I) (M := M) g_fam T s‖)
       (Set.Icc (0 : Real) h) :=
     continuous_norm.comp_continuousOn hA20cont
   obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image hnorm
   let C2 : NNReal := ⟨max C 0, le_max_right _ _⟩
   have hbound : ∀ s ∈ Set.Icc (0 : Real) h,
-      ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ (C2 : Real) := by
+      ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ (C2 : Real) := by
     intro s hs
-    change ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ max C 0
+    change ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ max C 0
     exact (hC ⟨s, hs, rfl⟩).trans (le_max_left _ _)
   have hcore : ∀ s ∈ Set.Icc (0 : Real) h,
       ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
         tensorHsZeroEquivL2 (I := I) (M := M)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) (g_fam (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) g_fam T s v.1) =
+            (lapDiff (I := I) (M := M) g_fam T s v.1) =
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v := by
     intro s hs v

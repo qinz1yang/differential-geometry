@@ -13,15 +13,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-noncomputable def koszul_O52 (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
+noncomputable def koszul (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   T + T.flip -
     (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp T.flip
 
 theorem koszul_O52_apply (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (a b c : E) :
-    koszul_O52 T a b c = T a b c + T b a c - T c a b := by
-  simp [koszul_O52]
+    koszul T a b c = T a b c + T b a c - T c a b := by
+  simp [koszul]
 
-theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
+theorem fderiv_pullbackForm_comp {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
     (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y) (e a b : E) :
     fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y e a b =
       fderiv ℝ P (Ψ y) (fderiv ℝ Ψ y e) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b) +
@@ -64,26 +64,26 @@ theorem fderiv_pullbackForm_comp_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ
   rw [h4]
   ring
 
-theorem koszul_pullback_O52 {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
+theorem koszul_pullback {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {y : E}
     (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y)
     (hsym : ∀ v w, P (Ψ y) v w = P (Ψ y) w v) (a b c : E) :
-    koszul_O52 (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b c =
-      koszul_O52 (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b) (fderiv ℝ Ψ y c) +
+    koszul (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b c =
+      koszul (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b) (fderiv ℝ Ψ y c) +
         2 * P (Ψ y) (fderiv ℝ (fderiv ℝ Ψ) y a b) (fderiv ℝ Ψ y c) := by
   have hsymm : IsSymmSndFDerivAt ℝ Ψ y := hΨ.isSymmSndFDerivAt (by simp)
-  rw [koszul_O52_apply, koszul_O52_apply, fderiv_pullbackForm_comp_O52 hP hΨ,
-    fderiv_pullbackForm_comp_O52 hP hΨ, fderiv_pullbackForm_comp_O52 hP hΨ,
+  rw [koszul_O52_apply, koszul_O52_apply, fderiv_pullbackForm_comp hP hΨ,
+    fderiv_pullbackForm_comp hP hΨ, fderiv_pullbackForm_comp hP hΨ,
     hsymm b a, hsymm c a, hsymm c b,
     hsym (fderiv ℝ (fderiv ℝ Ψ) y a c) (fderiv ℝ Ψ y b)]
   ring
 
-theorem secondDeriv_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Ψ : E → E}
+theorem secondDeriv_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Ψ : E → E}
     {y : E} (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ 2 Ψ y)
     (hsym : ∀ v w, P (Ψ y) v w = P (Ψ y) w v)
     (hA : (pullbackForm (P (Ψ y), fderiv ℝ Ψ y)).IsInvertible) (a b : E) :
     fderiv ℝ (fderiv ℝ Ψ) y a b = fderiv ℝ Ψ y ((pullbackForm (P (Ψ y), fderiv ℝ Ψ y)).inverse
-      ((1 / 2 : ℝ) • (koszul_O52 (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b -
-        (koszul_O52 (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b)).comp
+      ((1 / 2 : ℝ) • (koszul (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b -
+        (koszul (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b)).comp
           (fderiv ℝ Ψ y)))) := by
   have hAinj : Function.Injective (pullbackForm (P (Ψ y), fderiv ℝ Ψ y)) := hA.injective
   have hMinj : Function.Injective (fderiv ℝ Ψ y) := by
@@ -102,8 +102,8 @@ theorem secondDeriv_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     have : v' = 0 := hAinj (by rw [h0, map_zero])
     simp [this]
   set R : E →L[ℝ] ℝ := (1 / 2 : ℝ) •
-    (koszul_O52 (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b -
-      (koszul_O52 (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b)).comp (fderiv ℝ Ψ y))
+    (koszul (fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) y) a b -
+      (koszul (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b)).comp (fderiv ℝ Ψ y))
     with hR
   have hx := hA.self_apply_inverse R
   have key : ∀ c, P (Ψ y) (fderiv ℝ Ψ y ((pullbackForm (P (Ψ y), fderiv ℝ Ψ y)).inverse R))
@@ -111,9 +111,9 @@ theorem secondDeriv_eq_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     intro c
     have h1 : P (Ψ y) (fderiv ℝ Ψ y ((pullbackForm (P (Ψ y), fderiv ℝ Ψ y)).inverse R))
         (fderiv ℝ Ψ y c) = R c := congrArg (fun L => L c) hx
-    have h2 := koszul_pullback_O52 hP hΨ hsym a b c
-    have hRc : R c = 1 / 2 * (koszul_O52 (fderiv ℝ (fun x => pullbackForm (P (Ψ x),
-        fderiv ℝ Ψ x)) y) a b c - koszul_O52 (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a)
+    have h2 := koszul_pullback hP hΨ hsym a b c
+    have hRc : R c = 1 / 2 * (koszul (fderiv ℝ (fun x => pullbackForm (P (Ψ x),
+        fderiv ℝ Ψ x)) y) a b c - koszul (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a)
           (fderiv ℝ Ψ y b) (fderiv ℝ Ψ y c)) := by
       rw [hR]
       simp

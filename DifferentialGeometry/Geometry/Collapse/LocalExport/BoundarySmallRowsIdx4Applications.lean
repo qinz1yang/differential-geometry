@@ -20,7 +20,7 @@ open DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem bsa04_standing_eventually_bbr03_IDX4 :
+theorem standing_eventually_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
           NearlyCuspidalBoundary W g K w → Prop),
@@ -38,7 +38,7 @@ theorem bsa04_standing_eventually_bbr03_IDX4 :
       ∀ᶠ n : ℕ in atTop, ∀ p : (W n).Carrier,
         ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) <
           curvatureRadius (g n) p := by
-  obtain ⟨δS, hδS, hP⟩ := bsa04_standing_eventually_IDX4.{u}
+  obtain ⟨δS, hδS, hP⟩ := standing_eventually.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -46,7 +46,7 @@ theorem bsa04_standing_eventually_bbr03_IDX4 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem bsa06_scaled_ball_interior_eventually_bbr03_IDX4 :
+theorem scaled_ball_interior_eventually_bbr03 :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -66,7 +66,7 @@ theorem bsa06_scaled_ball_interior_eventually_bbr03_IDX4 :
           ∃ ρ : ∀ n, (W n).Carrier → ℝ, ∀ᶠ n : ℕ in atTop, (∀ p, 0 < ρ n p) ∧
             ∀ p : (W n).Carrier, ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) p →
               riemannianBallOf (g n) p (b * ρ n p) ⊆ (W n).model.interior (W n).Carrier := by
-  obtain ⟨δS, hδS, hP⟩ := bsa06_scaled_ball_interior_eventually_IDX4.{u}
+  obtain ⟨δS, hδS, hP⟩ := scaled_ball_interior_eventually.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -79,13 +79,13 @@ section Completion
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem eventually_zero_shell_rank_scale_boundary_bbr03_IDX4 :
+theorem eventually_zero_shell_rank_scale_boundary_bbr03 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -131,7 +131,7 @@ theorem eventually_zero_shell_rank_scale_boundary_bbr03_IDX4 :
               ((inducedMetricSpace (ĝ n)).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0) ∧
           ∀ c (hc : c ∈ F.centres), ∀ q, dist c q ≤ 10 * (F.zero c hc).radius →
             ρ q ≤ 20 * (F.zero c hc).radius / T := by
-  obtain ⟨δS, hδS, hP⟩ := eventually_zero_shell_rank_scale_boundary_BZ1_IDX4
+  obtain ⟨δS, hδS, hP⟩ := eventually_zero_shell_rank_scale_boundary
   refine ⟨δS, hδS, fun K hK A hA β hβ hβ1 ζ cap hβζ hζ1 hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, hεrcap, hδ', hΛ', hP⟩ := hP K hK A hA hβ hβ1 hβζ hζ1 hcap
   refine ⟨εr, δ', Λ', hεr, hεrcap, hδ', hΛ', ?_⟩
@@ -141,7 +141,7 @@ theorem eventually_zero_shell_rank_scale_boundary_bbr03_IDX4 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hT hTΛ he he1 hΛ hw hwc hδ₀ hδ₀S W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem eventually_zero_shell_coordinate_original_bbr03_IDX4 :
+theorem eventually_zero_shell_coordinate_original_bbr03 :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -201,7 +201,7 @@ theorem eventually_zero_shell_coordinate_original_bbr03_IDX4 :
             ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius),
               SectionalBoundedBelowAt (g n) y
                 (-((1 / 60) ^ 2 * ((F.zero c hc).radius)⁻¹ ^ 2)) := by
-  obtain ⟨δS, hδS, hP⟩ := eventually_zero_shell_coordinate_original_BZ1_IDX4
+  obtain ⟨δS, hδS, hP⟩ := eventually_zero_shell_coordinate_original
   refine ⟨δS, hδS, fun K hK A hA β hβ hβ1 ζ cap hβζ hζ1 hcap => ?_⟩
   obtain ⟨εr, δ', Λ', hεr, hεrcap, hδ', hΛ', hP⟩ := hP K hK A hA hβ hβ1 hβζ hζ1 hcap
   refine ⟨εr, δ', Λ', hεr, hεrcap, hδ', hΛ', ?_⟩

@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HistoryPinchingCX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedRecordsCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedRecordScaleCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceAnalyticFirstExitCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,19 +21,19 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_prepared_seed_firstExit (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ
-        let C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+        let C1 := C1P6.{u} p6X1std.{u} Γ
+        let C2 := C2P6.{u} p6X2std.{u} Γ
         ∀ {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {r M : ℝ},
         T₀ ≤ (t : ℝ) → (t : ℝ) / 2 ≤ a → 0 < r → q.neckRadius t ≤ r →
         M * r ^ 2 ≤ L →
@@ -48,11 +50,11 @@ theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.
         0 < ℓ → 0 < Q → 1 ≤ Q * (a : ℝ) →
         (C2.toNNReal : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4 → K * ℓ ^ 2 ≤ 1 →
         2 * Real.sqrt 3 * (4 * M / Q + max (8 * M / Q) (2 * Real.exp 4)) * Q ≤ K →
-        A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < X →
         ∀ (_hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → ∀ z : (H.stageAt w).Carrier,
             (z = A.point (H.activeStage w) (H.activeStage_mono haw)
@@ -63,7 +65,7 @@ theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.
             H.HasSpatialCanonicalTimeControl Γ.epsilon C1 C2 Γ.Ctime w z)
         (_hgrad : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → H.time (H.activeStage w) < (w : ℝ) →
             ∀ z : (H.stageAt w).Carrier,
@@ -81,24 +83,24 @@ theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.
                   Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage w) w) z) *
                   Real.sqrt ((H.stageMetric (H.activeStage w) w).inner z ξ ξ)),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-          A.pairEDist_CXSP (hat := hat) B v hav hvt < X ∧
-            A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-              A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          A.pairEDist (hat := hat) B v hav hvt < X ∧
+            A.pairEDist (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B t hat le_rfl +
                 ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨ε₀, hε₀, hfirst⟩ := BackwardPointTrace.exists_pair_firstExit_of_local_analytic_CXSP.{u}
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨ε₀, hε₀, hfirst⟩ := BackwardPointTrace.exists_pair_firstExit_of_local_analytic.{u}
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γ S F q hTower hdiag hacc hrad hord
   obtain ⟨params, records, hmodelR, hmodelO, hmodelA, hparams, hcan, hOld, hdecay, hrecent⟩ :=
-    exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    exists_records_of_prepared_chain S F hTower q hdiag
   have hacc' : params.modelAccuracy ≤ ε₀ := by rwa [hmodelA]
   have hord' : 2 ≤ params.modelOrder := by rwa [hmodelO]
   have hrad' : StandardCap.transitionEnd + 10 < params.modelRadius := by
     rw [hmodelR]
-    unfold capWindowRadius_C11E at hrad
+    unfold capWindowRadius at hrad
     linarith [StandardCap.transitionEnd_pos]
   intro L
-  obtain ⟨T₀, hT₀, hscale⟩ := exists_late_seed_record_scale_CXSP
+  obtain ⟨T₀, hT₀, hscale⟩ := exists_late_seed_record_scale
     (fun n => (F.tower.history n).toHistory) params records hdecay hrecent L
   refine ⟨T₀, hT₀, ?_⟩
   intro n H C1 C2 a t hat r M ht hhalf hr hguard hML p x A B qcan Q K ℓ X
@@ -110,7 +112,7 @@ theorem exists_prepared_seed_firstExit_CXSP (P : OrientedThreeStage.{u}) (g : P.
     hM hqM hscalarA hscalarB htime ?_ hℓ ha₀.le hQ hlate hspace hKℓ hK hmargin
     hgood hgrad ?_
   · intro e hf hl b
-    exact hscale t ht n e (crossed_event_mem_half_window_CXSP H hhalf e hf hl)
+    exact hscale t ht n e (crossed_event_mem_half_window H hhalf e hf hl)
       r M hr hguard' hML b
   · intro _v _hav _hvt _hstay w _haw _hwt _hvw _hwtlt _hage z _hz
     exact hHI F n (records n) w z

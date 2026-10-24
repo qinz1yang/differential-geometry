@@ -76,25 +76,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34VertexModification_eqOn_other_tubes
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') (φ : M₂ → M₂)
+    (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ → M₂)
     (hfix : EqOn φ id (interior (Sp e₀))ᶜ)
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     EqOn (section34VertexModification G (ends e₀).1 φ (ends e).1) (G (ends e).1) (Sn e) ∧
       EqOn (section34VertexModification G (ends e₀).1 φ (ends e).2) (G (ends e).2) (Sn e) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hSnCc, hdisj, -⟩ := hprep
@@ -114,11 +114,11 @@ theorem section34VertexModification_eqOn_other_tubes
   exact ⟨hfixw _ (Or.inl rfl), hfixw _ (Or.inr rfl)⟩
 
 theorem section34VertexModification_carrier
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
+    (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hfix : EqOn φ id (interior (Sp e₀))ᶜ) :
     ∀ w, section34VertexModification G (ends e₀).1 φ w '' Cc w ⊆ Q w := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hSnCc, -⟩ := hprep
@@ -139,11 +139,11 @@ theorem section34VertexModification_carrier
     exact hQ w hy
 
 theorem section34VertexModification_cross_carriers
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
+    (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hfix : EqOn φ id (interior (Sp e₀))ᶜ) :
     ∀ e, section34VertexModification G (ends e₀).1 φ (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧
       section34VertexModification G (ends e₀).1 φ (ends e).1 '' Sn e ⊆ Q (ends e).2 := by
@@ -161,11 +161,11 @@ theorem section34VertexModification_cross_carriers
     exact hQ e
 
 theorem section34VertexModification_tube_images_of_image_eq
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
+    (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hfix : EqOn φ id (interior (Sp e₀))ᶜ) (hinner : φ '' Tp e₀ = Tp e₀) :
     ∀ e, Sp e = section34VertexModification G (ends e₀).1 φ (ends e).1 '' Sn e ∧
       Tp e = section34VertexModification G (ends e₀).1 φ (ends e).1 '' Tn e := by
@@ -185,11 +185,11 @@ theorem section34VertexModification_tube_images_of_image_eq
     exact hSp e
 
 theorem section34VertexModification_tube_images
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (e₀ : Section34EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
+    (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hfix : EqOn φ id (interior (Tp e₀))ᶜ) :
     ∀ e, Sp e = section34VertexModification G (ends e₀).1 φ (ends e).1 '' Sn e ∧
       Tp e = section34VertexModification G (ends e₀).1 φ (ends e).1 '' Tn e := by

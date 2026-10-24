@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductWindowSmoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

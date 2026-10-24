@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -49,7 +50,7 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L (G : P.IncomingSlab a s)
+theorem lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point (G : P.IncomingSlab a s)
     {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q) (hts : t < s) (y : P.Carrier)
     (hG : ∀ v ∈ Ioo a t, qcan < G.flow.scalar v y →
       |derivWithin (fun w => G.flow.scalar w y) (Iic v) v| ≤ Ctime * G.flow.scalar v y ^ 2) :
@@ -91,10 +92,10 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_P6L (k : Fin (K.event
       exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
   | cast i =>
     simp only [ObservedHistory.stageMetric_castSucc_apply]
-    exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_P6L hq
+    exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point hq
       hqcan (hnext i rfl) x (hcurrent i x rfl HEq.rfl)
 
-theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_P6L
+theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_of_footprint
     {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
     (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t : ℝ}
     (hq : 0 < q) (hqcan : qcan ≤ q) (htk : K.time k ≤ t)
@@ -172,7 +173,7 @@ private theorem lt_time_succ_of_activeStage_eq_P6L (t : Icc (0 : ℝ) H.toHistor
   rw [he] at h
   exact h
 
-theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L
+theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_of_footprint
     {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
@@ -208,7 +209,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L
         (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
           (H.toHistory.activeStage_mono hvt)) ≤ 2 * M := by
   intro v huv hvt
-  have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_P6L hM hqcan
+  have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_of_footprint hM hqcan
     (H.toHistory.activeStage_time_le t)
     (fun i hi => H.lt_time_succ_of_activeStage_eq_P6L t i hi) t.2.2 hslabs hcurrent hfinal
     (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)

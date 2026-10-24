@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -132,7 +134,7 @@ theorem KLim.curvatureRescaledFlow (hK : KLim kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (x0 : F.M) (hscalar : F.S.scalar t0 x0 ≠ 0) :
     KLim kappa
-      (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0) := by
+      (KappaSolutions.curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0) := by
   have ht0le : t0 ≤ 0 := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht0
   have hmem (s : ℝ) (hs : s ∈ ancientTimeInterval.carrier) :
       parabolicTime t0 Q s ∈ D.carrier := by
@@ -161,7 +163,7 @@ theorem KLim.curvatureRescaledFlow (hK : KLim kappa F)
   · exact curvatureNormalizedSolution_noncollapsed
       F.S hK.carrier_eq t0 Q hQ ht0 kappa hK.noncollapsed
   · apply pointedFlowNotFlat_of_scalar_ne_zero
-      (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0)
+      (KappaSolutions.curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0)
       (t := 0) (by simp) x0
     change (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar 0 x0 ≠ 0
     rw [curvatureNormalizedSolution_scalar]
@@ -175,7 +177,7 @@ theorem KLim.curvatureNormalizedFlow (hK : KLim kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (x0 : F.M) (hvalue : F.S.scalar t0 x0 = Q) :
     KLim kappa
-      (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0) := by
+      (KappaSolutions.curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0) := by
   exact KLim.curvatureRescaledFlow F hK t0 Q hQ ht0 x0
     (by simpa only [hvalue] using hQ.ne')
 

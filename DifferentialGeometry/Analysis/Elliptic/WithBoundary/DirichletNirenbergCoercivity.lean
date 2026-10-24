@@ -80,7 +80,7 @@ theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
   intro e ρ A B U P D R hcoer hAL hRL hBL hηd d ε Cg Cw C
   have htarget : closure Ω ⊆ chartTargetEuclid (I := I_hs) α := hΩs.trans (image_mono interior_subset)
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hAcont (i j) : ContinuousOn (A i j) Ω :=
     (invGramOnEuclid_contDiffOn h α i j).continuousOn.mono (subset_closure.trans htarget)
   have hRcont (i j) : ContinuousOn (R i j) Ω :=

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ theorem general_controlled_history_extension
     (hH : HistoryEventControl H) (B : ℝ) (hB : H.horizon < B) :
     ∃ (J : RetainedCoreHistory.{u}) (A' : InitialIdentification P g J.toHistory),
       J.horizon = B ∧ A.IsPrefixOf A' ∧ HistoryEventControl J ∧
-      ∀ i, DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
+      ∀ i, DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (J.coreEvent i).toMetricCutCapEvent := by
   let Q := H.stage (Fin.last H.eventCount)
   let m := H.initialMetric (Fin.last H.eventCount)
   let c := H.time (Fin.last H.eventCount)

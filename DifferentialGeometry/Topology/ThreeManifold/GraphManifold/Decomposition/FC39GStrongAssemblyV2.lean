@@ -12,28 +12,28 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem coverLayer_of_adapted_GGFF (Pr : FC39PreparedV2 W E)
+theorem coverLayer_of_adapted_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) : CoverLayer W V A.edges A.circ :=
-  coverLayer_of_links_GCVP Pr.rows V vlink A.edges A.components A.circ A.circle
+  coverLayer_of_links Pr.rows V vlink A.edges A.components A.circ A.circle
 
-theorem verticalLayer_of_adapted_GGFF (Pr : FC39PreparedV2 W E)
+theorem verticalLayer_of_adapted_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
     VerticalLayer W A.edges A.circ :=
-  verticalLayer_of_links_GCVP Pr.rows A.edges A.components A.circ A.circle
+  verticalLayer_of_links Pr.rows A.edges A.components A.circ A.circle
 
-theorem AdaptedEdgeRimDataV2.rim_target_subset_GCVP {Pr : FC39PreparedV2 W E}
+theorem AdaptedEdgeRimDataV2.rim_target_subset {Pr : PreparedGraphManifoldRows W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆
       closure (safe.corner (A.labelled.edgeLink.endOfHandle h b)) :=
   subset_closure.trans ((A.rim_closure_in_safe h b).trans subset_closure)
 
-theorem protectionLayer_of_adapted_GGFF (Pr : FC39PreparedV2 W E)
+theorem protectionLayer_of_adapted_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
     (S : SeamLayer W V A.circ) {F : FaceLayer W E V S O}
@@ -41,29 +41,29 @@ theorem protectionLayer_of_adapted_GGFF (Pr : FC39PreparedV2 W E)
     ProtectionLayer W E A.edges A.circ S A.rims where
   external_region_disjoint i := by
     rw [A.circle.region_eq]
-    exact disjoint_collar_region_GCVP Pr.rows i
-  external_handle_disjoint i h := disjoint_collar_handle_GCVP Pr.rows A.components i h
-  external_edgeCircle_disjoint i e := disjoint_collar_edgeCircle_GCVP Pr.rows A.components i e
+    exact disjoint_collar_region Pr.rows i
+  external_handle_disjoint i h := disjoint_collar_handle Pr.rows A.components i h
+  external_edgeCircle_disjoint i e := disjoint_collar_edgeCircle Pr.rows A.components i e
   external_torusSeam_disjoint i c :=
-    ((safe.shared_safe.off_external _ i).mono_left (sf.torus_target_subset_GCVP c)).symm
+    ((safe.shared_safe.off_external _ i).mono_left (sf.torus_target_subset c)).symm
   external_sphereSeam_disjoint i c :=
-    ((safe.shared_safe.off_external _ i).mono_left (sf.sphere_target_subset_GCVP c)).symm
+    ((safe.shared_safe.off_external _ i).mono_left (sf.sphere_target_subset c)).symm
   rim_external_disjoint h b i :=
-    (safe.corner_off_external _ i).mono_left (A.rim_target_subset_GCVP h b)
+    (safe.corner_off_external _ i).mono_left (A.rim_target_subset h b)
   rim_torusSeam_disjoint h b c :=
-    (safe.corner_off_shared _ _).mono (A.rim_target_subset_GCVP h b)
-      (sf.torus_target_subset_GCVP c)
+    (safe.corner_off_shared _ _).mono (A.rim_target_subset h b)
+      (sf.torus_target_subset c)
   rim_sphereSeam_disjoint h b c :=
-    (safe.corner_off_shared _ _).mono (A.rim_target_subset_GCVP h b)
-      (sf.sphere_target_subset_GCVP c)
+    (safe.corner_off_shared _ _).mono (A.rim_target_subset h b)
+      (sf.sphere_target_subset c)
   sphereSeam_region_disjoint c := by
     rw [A.circle.region_eq]
-    exact (safe.shared_safe.off_region _).mono_left (sf.sphere_target_subset_GCVP c)
+    exact (safe.shared_safe.off_region _).mono_left (sf.sphere_target_subset c)
   sphereSeam_handle_disjoint c h :=
-    (safe.shared_safe.off_edge _).mono (sf.sphere_target_subset_GCVP c)
-      (A.components.range_handle_subset_edgePiece_GCVP h)
+    (safe.shared_safe.off_edge _).mono (sf.sphere_target_subset c)
+      (A.components.range_handle_subset_edgePiece h)
 
-theorem cover_vertical_protection_GGFF (Pr : FC39PreparedV2 W E)
+theorem cover_vertical_protection_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
@@ -73,7 +73,7 @@ theorem cover_vertical_protection_GGFF (Pr : FC39PreparedV2 W E)
   ⟨coverLayer_of_adapted_GGFF Pr safe A V vlink, verticalLayer_of_adapted_GGFF Pr safe A,
     protectionLayer_of_adapted_GGFF Pr safe A S sf⟩
 
-def strongCertificateOfLayers_GGFF (Pr : FC39PreparedV2 W E)
+def strongCertificateOfLayers_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) (O : PortLayer W E V)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
@@ -86,7 +86,7 @@ def strongCertificateOfLayers_GGFF (Pr : FC39PreparedV2 W E)
 
 section Identities
 
-variable (Pr : FC39PreparedV2 W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+variable (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
   (A : AdaptedEdgeRimDataV2 Pr safe) (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
   (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
   (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
@@ -149,7 +149,7 @@ theorem strongCertificateOfLayers_GGFF_handleEnd_index (h : Fin A.edges.handleCo
 
 end Identities
 
-theorem exists_strongCertificate_of_layers_GGFF (Pr : FC39PreparedV2 W E)
+theorem exists_strongCertificate_of_layers_GGFF (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) (O : PortLayer W E V)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
@@ -158,7 +158,7 @@ theorem exists_strongCertificate_of_layers_GGFF (Pr : FC39PreparedV2 W E)
     (Arc : ArcLayer W A.edges A.circ F HE A.rims) : Nonempty (StrongCertificate W E) :=
   ⟨strongCertificateOfLayers_GGFF Pr safe A V vlink O S F sf HE RR Arc⟩
 
-theorem strongCertificateOfLayers_GGFF_toV2 (Pr : FC39Prepared W E)
+theorem strongCertificateOfLayers_GGFF_toV2 (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) (O : PortLayer W E V)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
@@ -166,7 +166,7 @@ theorem strongCertificateOfLayers_GGFF_toV2 (Pr : FC39Prepared W E)
     (HE : HandleEndLayer W V A.edges F) (RR : RimRegionLayer W V A.edges A.circ HE A.rims)
     (Arc : ArcLayer W A.edges A.circ F HE A.rims) :
     strongCertificateOfLayers_GGFF Pr.toV2 safe A.toV2 V vlink O S F sf HE RR Arc =
-      strongCertificateOfLayers_GCVP Pr safe A V vlink O S F sf HE RR Arc :=
+      strongCertificateOfLayers Pr safe A V vlink O S F sf HE RR Arc :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

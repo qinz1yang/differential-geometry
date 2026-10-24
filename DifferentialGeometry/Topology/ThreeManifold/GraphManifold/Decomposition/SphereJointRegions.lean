@@ -10,9 +10,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem relInt_eq_diff_region_JOINT {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
+theorem relInt_eq_diff_region {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hlim : ∀ p ∈ X ∩ sphereCircleBundle.region, p ∈ closure (A \ X)) :
     relInt A X = X \ sphereCircleBundle.region := by
@@ -31,7 +31,7 @@ theorem relInt_eq_diff_region_JOINT {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     rintro ⟨z, hzA⟩ (hz : z ∉ sphereCircleBundle.region)
     exact hcov ⟨hzA, hz⟩
 
-theorem diff_relInt_eq_JOINT {A X : Set sphereW.Carrier}
+theorem diff_relInt_eq {A X : Set sphereW.Carrier}
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hrel : relInt A X = X \ sphereCircleBundle.region) :
     A \ relInt A X = sphereCircleBundle.region ∩ A := by
@@ -56,14 +56,14 @@ theorem sphere_relInt_edge :
     relInt (regionM2 sphereSlimPieces) sphereEdgeBundle.edgePiece =
       sphereEdgeBundle.edgePiece \ sphereCircleBundle.region := by
   rw [sphere_regionM2]
-  refine relInt_eq_diff_region_JOINT (fun x hx => sphereHeight_edgePiece hx)
+  refine relInt_eq_diff_region (fun x hx => sphereHeight_edgePiece hx)
     (fun x hx => band_diff_region_subset_edge hx.1 hx.2) ?_
   rintro p ⟨hpE, hpR⟩
   have hpV : p ∈ sphereEdgeBundle.vertical := by
     rw [← sphere_edge_region]
     exact ⟨hpE, hpR⟩
   have hpB := sphereHeight_edgePiece hpE
-  refine closure_mono ?_ (vertical_mem_closure_JOINT hpV)
+  refine closure_mono ?_ (vertical_mem_closure hpV)
   rintro z ⟨hz, hzE⟩
   refine ⟨⟨?_, ?_⟩, hzE⟩
   · rw [hz]
@@ -77,14 +77,14 @@ theorem sphere_region_eq :
       sphereEdgeBundle.edgePiece := by
     rw [sphere_regionM2]
     exact fun x hx => band_diff_region_subset_edge hx.1 hx.2
-  rw [regionM3, diff_relInt_eq_JOINT hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
+  rw [regionM3, diff_relInt_eq hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
   exact sphereCircleRegion_subset_band
 
 theorem sphere_horizontalDisks_eq :
     sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.edgePiece ∩ sphereSlimPieces.boundaryM2 := by
   ext x
-  simp only [EdgeBundle.horizontalDisks, SlimPiecesV2.boundaryM2, mem_iUnion, mem_inter_iff]
+  simp only [EdgeBundle.horizontalDisks, SlimPieces.boundaryM2, mem_iUnion, mem_inter_iff]
   constructor
   · rintro ⟨e, he⟩
     have h : x ∈ sphereEdgeBundle.edgePiece ∩
@@ -114,14 +114,14 @@ theorem sphere_relInt_horizontal :
     relInt sphereSlimPieces.boundaryM2 sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.horizontalDisks \ sphereCircleBundle.region := by
   rw [sphere_horizontalDisks_eq]
-  refine relInt_eq_diff_region_JOINT inter_subset_right ?_ ?_
+  refine relInt_eq_diff_region inter_subset_right ?_ ?_
   · rintro x ⟨hxB, hxR⟩
     exact ⟨band_diff_region_subset_edge (sphere_boundaryM2_subset_band hxB) hxR, hxB⟩
   · rintro p ⟨⟨hpE, hpBd⟩, hpR⟩
     have hpV : p ∈ sphereEdgeBundle.vertical := by
       rw [← sphere_edge_region]
       exact ⟨hpE, hpR⟩
-    refine closure_mono ?_ (vertical_mem_closure_JOINT hpV)
+    refine closure_mono ?_ (vertical_mem_closure hpV)
     rintro z ⟨hz, hzE⟩
     refine ⟨?_, fun h => hzE h.1⟩
     rw [sphere_boundaryM2] at hpBd ⊢
@@ -144,7 +144,7 @@ theorem sphere_region_boundary :
     rw [sphere_horizontalDisks_eq]
     rintro x ⟨hxB, hxR⟩
     exact ⟨band_diff_region_subset_edge (sphere_boundaryM2_subset_band hxB) hxR, hxB⟩
-  rw [diff_relInt_eq_JOINT hcov sphere_relInt_horizontal]
+  rw [diff_relInt_eq hcov sphere_relInt_horizontal]
 
 theorem mem_sphereZminus_iff {x : sphereW.Carrier} :
     x ∈ allPieces sphereSlimPieces sphereEdgeBundle sphereCircleBundle (.inl (.inl (0 : Fin 2))) ↔
@@ -183,7 +183,7 @@ theorem sphere_cover :
   · exact ⟨.inr true, h⟩
   · exact ⟨.inr false, h⟩
 
-theorem disjoint_interior_of_height_JOINT {A B : Set sphereW.Carrier} {c : ℝ} (hc : |c| < 1)
+theorem disjoint_interior_of_height {A B : Set sphereW.Carrier} {c : ℝ} (hc : |c| < 1)
     (hA : ∀ x ∈ A, sphereHeight x ≤ c) (hB : ∀ x ∈ B, c ≤ sphereHeight x) :
     Disjoint (interior A) (interior B) := by
   rw [Set.disjoint_left]
@@ -207,7 +207,7 @@ theorem disjoint_interior_edge_region :
   have hxV : x ∈ sphereEdgeBundle.vertical := by
     rw [← sphere_edge_region]
     exact ⟨interior_subset hxE, interior_subset hxR⟩
-  refine not_mem_interior_of_mem_closure (vertical_mem_closure_JOINT hxV) ?_ hxE
+  refine not_mem_interior_of_mem_closure (vertical_mem_closure hxV) ?_ hxE
   rw [Set.disjoint_left]
   rintro z hz ⟨-, hz'⟩
   exact hz' hz
@@ -234,16 +234,16 @@ theorem sphere_interiors_disjoint :
   have c1 : |(-15 / 17 : ℝ)| < 1 := by rw [abs_lt]; constructor <;> norm_num
   have c2 : |(-3 / 5 : ℝ)| < 1 := by rw [abs_lt]; constructor <;> norm_num
   have c3 : |(3 / 5 : ℝ)| < 1 := by rw [abs_lt]; constructor <;> norm_num
-  have d01 := disjoint_interior_of_height_JOINT c1 hZm (fun x hx => by linarith [hZp x hx])
-  have d0S := disjoint_interior_of_height_JOINT c1 hZm (fun x hx => (hS x hx).1)
-  have d0E := disjoint_interior_of_height_JOINT c1 hZm (fun x hx => by linarith [(hE x hx).1])
-  have d0R := disjoint_interior_of_height_JOINT c1 hZm (fun x hx => by linarith [(hR x hx).1])
-  have dS1 := disjoint_interior_of_height_JOINT c3 (fun x hx => by linarith [(hS x hx).2]) hZp
-  have dE1 := disjoint_interior_of_height_JOINT c3 (fun x hx => (hE x hx).2) hZp
-  have dR1 := disjoint_interior_of_height_JOINT c3 (fun x hx => (hR x hx).2) hZp
-  have dSE := disjoint_interior_of_height_JOINT c2 (fun x hx => (hS x hx).2)
+  have d01 := disjoint_interior_of_height c1 hZm (fun x hx => by linarith [hZp x hx])
+  have d0S := disjoint_interior_of_height c1 hZm (fun x hx => (hS x hx).1)
+  have d0E := disjoint_interior_of_height c1 hZm (fun x hx => by linarith [(hE x hx).1])
+  have d0R := disjoint_interior_of_height c1 hZm (fun x hx => by linarith [(hR x hx).1])
+  have dS1 := disjoint_interior_of_height c3 (fun x hx => by linarith [(hS x hx).2]) hZp
+  have dE1 := disjoint_interior_of_height c3 (fun x hx => (hE x hx).2) hZp
+  have dR1 := disjoint_interior_of_height c3 (fun x hx => (hR x hx).2) hZp
+  have dSE := disjoint_interior_of_height c2 (fun x hx => (hS x hx).2)
     (fun x hx => (hE x hx).1)
-  have dSR := disjoint_interior_of_height_JOINT c2 (fun x hx => (hS x hx).2)
+  have dSR := disjoint_interior_of_height c2 (fun x hx => (hS x hx).2)
     (fun x hx => (hR x hx).1)
   have dER := disjoint_interior_edge_region
   intro a a' hne
@@ -277,4 +277,4 @@ theorem sphere_interiors_disjoint :
       | exact d0E.symm | exact d0R.symm | exact dE1 | exact dR1 | exact dSE.symm
       | exact dSR.symm | exact dER | exact dER.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

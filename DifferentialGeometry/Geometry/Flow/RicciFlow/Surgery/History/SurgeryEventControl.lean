@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -34,8 +35,8 @@ theorem event_control_translate {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem controlled_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) :
-    DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent :=
-  DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent h.2.1 h.2.2
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry E.toMetricCutCapEvent :=
+  DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry E.toMetricCutCapEvent h.2.1 h.2.2
 
 theorem history_control_append {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) {s : ℝ}

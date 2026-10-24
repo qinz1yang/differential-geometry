@@ -400,7 +400,7 @@ private theorem sharpRawPullCenter_le_jetSum
           mul_le_mul_of_nonneg_right (Finset.le_sup' Cjfun hj)
             (mul_nonneg hKmax_nn hJS_nn)
   have hy₁_cb : y₁ ∈ Metric.closedBall y₀ R :=
-    ((Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall) hy₁
+    ((_root_.Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall) hy₁
   have hftil_y1 : ftil y₁ =
       tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁)) := by
@@ -475,7 +475,7 @@ private theorem sharpUniformRawPull_le_jetSum
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
       intro z hz
       have hz' : z ∈ Metric.ball (y : EuclN) δ :=
-        Metric.ball_subset_ball hhalf_le hz
+        _root_.Metric.ball_subset_ball hhalf_le hz
       exact hρ_lb z (hδ_sub y y.2 hz')
     exact sharpRawPullCenter_le_jetSum (I := I) (M := M) g r s α IJ
       hδ2_pos hc_pos hcb_sub hρ_ball

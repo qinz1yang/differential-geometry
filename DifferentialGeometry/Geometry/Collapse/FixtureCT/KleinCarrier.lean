@@ -28,7 +28,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-structure KleinPeriods_OFT where
+structure KleinPeriods where
   a : ℝ
   b : ℝ
   L : ℝ
@@ -36,71 +36,71 @@ structure KleinPeriods_OFT where
   b_pos : 0 < b
   L_pos : 0 < L
 
-def kSign_OFT (k : ℤ) : ℤ := (k.negOnePow : ℤ)
+def kSign (k : ℤ) : ℤ := (k.negOnePow : ℤ)
 
-theorem kSign_add_OFT (k k' : ℤ) : kSign_OFT (k + k') = kSign_OFT k * kSign_OFT k' := by
-  simp [kSign_OFT, Int.negOnePow_add]
+theorem kSign_add (k k' : ℤ) : kSign (k + k') = kSign k * kSign k' := by
+  simp [kSign, Int.negOnePow_add]
 
-theorem kSign_zero_OFT : kSign_OFT 0 = 1 := by simp [kSign_OFT]
+theorem kSign_zero : kSign 0 = 1 := by simp [kSign]
 
-theorem kSign_neg_OFT (k : ℤ) : kSign_OFT (-k) = kSign_OFT k := by
-  simp [kSign_OFT, Int.negOnePow_neg]
+theorem kSign_neg (k : ℤ) : kSign (-k) = kSign k := by
+  simp [kSign, Int.negOnePow_neg]
 
-theorem kSign_mul_self_OFT (k : ℤ) : kSign_OFT k * kSign_OFT k = 1 := by
-  rw [← abs_mul_abs_self, kSign_OFT, Int.abs_negOnePow]
+theorem kSign_mul_self (k : ℤ) : kSign k * kSign k = 1 := by
+  rw [← abs_mul_abs_self, kSign, Int.abs_negOnePow]
   norm_num
 
-theorem kSign_real_mul_self_OFT (k : ℤ) : (kSign_OFT k : ℝ) * (kSign_OFT k : ℝ) = 1 := by
-  exact_mod_cast kSign_mul_self_OFT k
+theorem kSign_real_mul_self (k : ℤ) : (kSign k : ℝ) * (kSign k : ℝ) = 1 := by
+  exact_mod_cast kSign_mul_self k
 
-@[ext] structure KleinGroup_OFT (_P : KleinPeriods_OFT) where
+@[ext] structure KleinGroup (_P : KleinPeriods) where
   m : ℤ
   n : ℤ
   k : ℤ
 
-variable {P : KleinPeriods_OFT}
+variable {P : KleinPeriods}
 
-instance : Mul (KleinGroup_OFT P) :=
-  ⟨fun g h => ⟨g.m + h.m, g.n + kSign_OFT g.k * h.n, g.k + h.k⟩⟩
+instance : Mul (KleinGroup P) :=
+  ⟨fun g h => ⟨g.m + h.m, g.n + kSign g.k * h.n, g.k + h.k⟩⟩
 
-instance : One (KleinGroup_OFT P) := ⟨⟨0, 0, 0⟩⟩
+instance : One (KleinGroup P) := ⟨⟨0, 0, 0⟩⟩
 
-instance : Inv (KleinGroup_OFT P) := ⟨fun g => ⟨-g.m, -(kSign_OFT g.k * g.n), -g.k⟩⟩
+instance : Inv (KleinGroup P) := ⟨fun g => ⟨-g.m, -(kSign g.k * g.n), -g.k⟩⟩
 
-@[simp] theorem kleinMul_m_OFT (g h : KleinGroup_OFT P) : (g * h).m = g.m + h.m := rfl
-@[simp] theorem kleinMul_n_OFT (g h : KleinGroup_OFT P) :
-    (g * h).n = g.n + kSign_OFT g.k * h.n := rfl
-@[simp] theorem kleinMul_k_OFT (g h : KleinGroup_OFT P) : (g * h).k = g.k + h.k := rfl
-@[simp] theorem kleinOne_m_OFT : (1 : KleinGroup_OFT P).m = 0 := rfl
-@[simp] theorem kleinOne_n_OFT : (1 : KleinGroup_OFT P).n = 0 := rfl
-@[simp] theorem kleinOne_k_OFT : (1 : KleinGroup_OFT P).k = 0 := rfl
-@[simp] theorem kleinInv_m_OFT (g : KleinGroup_OFT P) : g⁻¹.m = -g.m := rfl
-@[simp] theorem kleinInv_n_OFT (g : KleinGroup_OFT P) : g⁻¹.n = -(kSign_OFT g.k * g.n) := rfl
-@[simp] theorem kleinInv_k_OFT (g : KleinGroup_OFT P) : g⁻¹.k = -g.k := rfl
+@[simp] theorem kleinMul_m (g h : KleinGroup P) : (g * h).m = g.m + h.m := rfl
+@[simp] theorem kleinMul_n (g h : KleinGroup P) :
+    (g * h).n = g.n + kSign g.k * h.n := rfl
+@[simp] theorem kleinMul_k (g h : KleinGroup P) : (g * h).k = g.k + h.k := rfl
+@[simp] theorem kleinOne_m : (1 : KleinGroup P).m = 0 := rfl
+@[simp] theorem kleinOne_n : (1 : KleinGroup P).n = 0 := rfl
+@[simp] theorem kleinOne_k : (1 : KleinGroup P).k = 0 := rfl
+@[simp] theorem kleinInv_m (g : KleinGroup P) : g⁻¹.m = -g.m := rfl
+@[simp] theorem kleinInv_n (g : KleinGroup P) : g⁻¹.n = -(kSign g.k * g.n) := rfl
+@[simp] theorem kleinInv_k (g : KleinGroup P) : g⁻¹.k = -g.k := rfl
 
-instance (P : KleinPeriods_OFT) : Group (KleinGroup_OFT P) :=
+instance (P : KleinPeriods) : Group (KleinGroup P) :=
   Group.ofLeftAxioms
     (fun a b c => by
       ext
-      · simp only [kleinMul_m_OFT]; ring
-      · simp only [kleinMul_n_OFT, kleinMul_k_OFT, kSign_add_OFT]; ring
-      · simp only [kleinMul_k_OFT]; ring)
+      · simp only [kleinMul_m]; ring
+      · simp only [kleinMul_n, kleinMul_k, kSign_add]; ring
+      · simp only [kleinMul_k]; ring)
     (fun a => by
       ext
       · simp
-      · simp [kSign_zero_OFT]
+      · simp [kSign_zero]
       · simp)
     (fun a => by
       ext
       · simp
-      · simp only [kleinMul_n_OFT, kleinInv_n_OFT, kleinInv_k_OFT, kSign_neg_OFT,
-          kleinOne_n_OFT]
+      · simp only [kleinMul_n, kleinInv_n, kleinInv_k, kSign_neg,
+          kleinOne_n]
         ring
       · simp)
 
-def kleinLin_OFT (k : ℤ) : E3 →L[ℝ] E3 :=
+def kleinLin (k : ℤ) : E3 →L[ℝ] E3 :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun v => WithLp.toLp 2 ![v 0, (kSign_OFT k : ℝ) * v 1, v 2]
+    { toFun := fun v => WithLp.toLp 2 ![v 0, (kSign k : ℝ) * v 1, v 2]
       map_add' := fun v w => by
         ext i
         fin_cases i <;> simp; ring
@@ -108,56 +108,56 @@ def kleinLin_OFT (k : ℤ) : E3 →L[ℝ] E3 :=
         ext i
         fin_cases i <;> simp; ring }
 
-theorem kleinLin_apply_OFT (k : ℤ) (v : E3) :
-    kleinLin_OFT k v = WithLp.toLp 2 ![v 0, (kSign_OFT k : ℝ) * v 1, v 2] := rfl
+theorem kleinLin_apply (k : ℤ) (v : E3) :
+    kleinLin k v = WithLp.toLp 2 ![v 0, (kSign k : ℝ) * v 1, v 2] := rfl
 
-def kleinVec_OFT (P : KleinPeriods_OFT) (g : KleinGroup_OFT P) : E3 :=
+def kleinVec (P : KleinPeriods) (g : KleinGroup P) : E3 :=
   WithLp.toLp 2 ![(g.m : ℝ) * P.a, (g.n : ℝ) * P.b, (g.k : ℝ) * (P.L / 2)]
 
-instance (P : KleinPeriods_OFT) : MulAction (KleinGroup_OFT P) E3 where
-  smul g v := kleinLin_OFT g.k v + kleinVec_OFT P g
+instance (P : KleinPeriods) : MulAction (KleinGroup P) E3 where
+  smul g v := kleinLin g.k v + kleinVec P g
   one_smul v := by
-    change kleinLin_OFT (1 : KleinGroup_OFT P).k v + kleinVec_OFT P 1 = v
+    change kleinLin (1 : KleinGroup P).k v + kleinVec P 1 = v
     ext i
-    fin_cases i <;> simp [kleinLin_apply_OFT, kleinVec_OFT, kSign_zero_OFT]
+    fin_cases i <;> simp [kleinLin_apply, kleinVec, kSign_zero]
   mul_smul g h v := by
-    change kleinLin_OFT (g * h).k v + kleinVec_OFT P (g * h) =
-      kleinLin_OFT g.k (kleinLin_OFT h.k v + kleinVec_OFT P h) + kleinVec_OFT P g
+    change kleinLin (g * h).k v + kleinVec P (g * h) =
+      kleinLin g.k (kleinLin h.k v + kleinVec P h) + kleinVec P g
     ext i
-    fin_cases i <;> simp [kleinLin_apply_OFT, kleinVec_OFT, kSign_add_OFT] <;> ring
+    fin_cases i <;> simp [kleinLin_apply, kleinVec, kSign_add] <;> ring
 
-theorem kleinSmul_def_OFT (g : KleinGroup_OFT P) (v : E3) :
-    g • v = kleinLin_OFT g.k v + kleinVec_OFT P g := rfl
+theorem kleinSmul_def (g : KleinGroup P) (v : E3) :
+    g • v = kleinLin g.k v + kleinVec P g := rfl
 
-theorem kleinSmul_zero_OFT (g : KleinGroup_OFT P) (v : E3) :
+theorem kleinSmul_zero (g : KleinGroup P) (v : E3) :
     (g • v) 0 = v 0 + (g.m : ℝ) * P.a := by
-  simp [kleinSmul_def_OFT, kleinLin_apply_OFT, kleinVec_OFT]
+  simp [kleinSmul_def, kleinLin_apply, kleinVec]
 
-theorem kleinSmul_one_OFT (g : KleinGroup_OFT P) (v : E3) :
-    (g • v) 1 = (kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b := by
-  simp [kleinSmul_def_OFT, kleinLin_apply_OFT, kleinVec_OFT]
+theorem kleinSmul_one (g : KleinGroup P) (v : E3) :
+    (g • v) 1 = (kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b := by
+  simp [kleinSmul_def, kleinLin_apply, kleinVec]
 
-theorem kleinSmul_two_OFT (g : KleinGroup_OFT P) (v : E3) :
+theorem kleinSmul_two (g : KleinGroup P) (v : E3) :
     (g • v) 2 = v 2 + (g.k : ℝ) * (P.L / 2) := by
-  simp [kleinSmul_def_OFT, kleinLin_apply_OFT, kleinVec_OFT]
+  simp [kleinSmul_def, kleinLin_apply, kleinVec]
 
-theorem kleinLin_kleinLin_OFT (k : ℤ) (v : E3) : kleinLin_OFT k (kleinLin_OFT k v) = v := by
+theorem kleinLin_kleinLin (k : ℤ) (v : E3) : kleinLin k (kleinLin k v) = v := by
   ext i
-  fin_cases i <;> simp [kleinLin_apply_OFT, ← mul_assoc, kSign_real_mul_self_OFT]
+  fin_cases i <;> simp [kleinLin_apply, ← mul_assoc, kSign_real_mul_self]
 
-instance (P : KleinPeriods_OFT) : ContinuousConstSMul (KleinGroup_OFT P) E3 :=
-  ⟨fun g => (kleinLin_OFT g.k).continuous.add continuous_const⟩
+instance (P : KleinPeriods) : ContinuousConstSMul (KleinGroup P) E3 :=
+  ⟨fun g => (kleinLin g.k).continuous.add continuous_const⟩
 
-instance (P : KleinPeriods_OFT) : IsCancelSMul (KleinGroup_OFT P) E3 where
+instance (P : KleinPeriods) : IsCancelSMul (KleinGroup P) E3 where
   left_cancel' g x y h := by
-    rw [kleinSmul_def_OFT, kleinSmul_def_OFT] at h
-    have h' := congrArg (kleinLin_OFT g.k) (add_right_cancel h)
-    rwa [kleinLin_kleinLin_OFT, kleinLin_kleinLin_OFT] at h'
+    rw [kleinSmul_def, kleinSmul_def] at h
+    have h' := congrArg (kleinLin g.k) (add_right_cancel h)
+    rwa [kleinLin_kleinLin, kleinLin_kleinLin] at h'
   right_cancel' g h x hgh := by
     have h0 := congrArg (fun v : E3 => v 0) hgh
     have h1 := congrArg (fun v : E3 => v 1) hgh
     have h2 := congrArg (fun v : E3 => v 2) hgh
-    simp only [kleinSmul_zero_OFT, kleinSmul_one_OFT, kleinSmul_two_OFT] at h0 h1 h2
+    simp only [kleinSmul_zero, kleinSmul_one, kleinSmul_two] at h0 h1 h2
     have hm : g.m = h.m := by
       have := mul_right_cancel₀ P.a_pos.ne' (add_left_cancel h0)
       exact_mod_cast this
@@ -168,13 +168,13 @@ instance (P : KleinPeriods_OFT) : IsCancelSMul (KleinGroup_OFT P) E3 where
     have hn : g.n = h.n := by
       have := mul_right_cancel₀ P.b_pos.ne' (add_left_cancel h1)
       exact_mod_cast this
-    exact KleinGroup_OFT.ext hm hn hk
+    exact KleinGroup.ext hm hn hk
 
-instance (P : KleinPeriods_OFT) : ContMDiffConstSMul 𝓘(ℝ, E3) ∞ (KleinGroup_OFT P) E3 :=
-  ⟨fun g => ((kleinLin_OFT g.k).contDiff.add contDiff_const).contMDiff⟩
+instance (P : KleinPeriods) : ContMDiffConstSMul 𝓘(ℝ, E3) ∞ (KleinGroup P) E3 :=
+  ⟨fun g => ((kleinLin g.k).contDiff.add contDiff_const).contMDiff⟩
 
-theorem finite_kleinGroup_bounded_OFT (P : KleinPeriods_OFT) (B : ℝ) :
-    {g : KleinGroup_OFT P | |(g.m : ℝ)| * P.a ≤ B ∧ |(g.n : ℝ)| * P.b ≤ B ∧
+theorem finite_kleinGroup_bounded (P : KleinPeriods) (B : ℝ) :
+    {g : KleinGroup P | |(g.m : ℝ)| * P.a ≤ B ∧ |(g.n : ℝ)| * P.b ≤ B ∧
       |(g.k : ℝ)| * (P.L / 2) ≤ B}.Finite := by
   have hbox : ∀ c : ℝ, 0 < c → ∀ z : ℤ, |(z : ℝ)| * c ≤ B →
       z ∈ Icc (-⌈B / c⌉) ⌈B / c⌉ := by
@@ -187,15 +187,15 @@ theorem finite_kleinGroup_bounded_OFT (P : KleinPeriods_OFT) (B : ℝ) :
   have hfin := ((Set.finite_Icc (-⌈B / P.a⌉) ⌈B / P.a⌉).prod
     ((Set.finite_Icc (-⌈B / P.b⌉) ⌈B / P.b⌉).prod
       (Set.finite_Icc (-⌈B / (P.L / 2)⌉) ⌈B / (P.L / 2)⌉))).image
-    (fun z : ℤ × ℤ × ℤ => (⟨z.1, z.2.1, z.2.2⟩ : KleinGroup_OFT P))
+    (fun z : ℤ × ℤ × ℤ => (⟨z.1, z.2.1, z.2.2⟩ : KleinGroup P))
   refine hfin.subset fun g hg => ?_
   exact ⟨(g.m, g.n, g.k), ⟨hbox P.a P.a_pos g.m hg.1, hbox P.b P.b_pos g.n hg.2.1,
     hbox (P.L / 2) (half_pos P.L_pos) g.k hg.2.2⟩, rfl⟩
 
-instance (P : KleinPeriods_OFT) : ProperlyDiscontinuousSMul (KleinGroup_OFT P) E3 where
+instance (P : KleinPeriods) : ProperlyDiscontinuousSMul (KleinGroup P) E3 where
   finite_disjoint_inter_image {K L} hK hL := by
     obtain ⟨r, hr⟩ := (hK.isBounded.union hL.isBounded).subset_closedBall (0 : E3)
-    refine (finite_kleinGroup_bounded_OFT P (2 * r)).subset fun g hg => ?_
+    refine (finite_kleinGroup_bounded P (2 * r)).subset fun g hg => ?_
     obtain ⟨y, ⟨x, hx, rfl⟩, hyL⟩ := hg
     have hx' := hr (Or.inl hx)
     have hy' := hr (Or.inr hyL)
@@ -210,13 +210,13 @@ instance (P : KleinPeriods_OFT) : ProperlyDiscontinuousSMul (KleinGroup_OFT P) E
     have hy0 := hc _ 0 hy'
     have hy1 := hc _ 1 hy'
     have hy2 := hc _ 2 hy'
-    rw [kleinSmul_zero_OFT] at hy0
-    rw [kleinSmul_one_OFT] at hy1
-    rw [kleinSmul_two_OFT] at hy2
-    have hs : |(kSign_OFT g.k : ℝ) * x 1| ≤ r := by
+    rw [kleinSmul_zero] at hy0
+    rw [kleinSmul_one] at hy1
+    rw [kleinSmul_two] at hy2
+    have hs : |(kSign g.k : ℝ) * x 1| ≤ r := by
       rw [abs_mul]
-      have : |(kSign_OFT g.k : ℝ)| = 1 := by
-        rw [kSign_OFT]
+      have : |(kSign g.k : ℝ)| = 1 := by
+        rw [kSign]
         exact_mod_cast Int.abs_negOnePow g.k
       rw [this, one_mul]
       exact hx1
@@ -226,7 +226,7 @@ instance (P : KleinPeriods_OFT) : ProperlyDiscontinuousSMul (KleinGroup_OFT P) E
       rw [add_sub_cancel_left] at this
       linarith
     · rw [← abs_of_pos P.b_pos, ← abs_mul]
-      have := abs_sub ((kSign_OFT g.k : ℝ) * x 1 + (g.n : ℝ) * P.b) ((kSign_OFT g.k : ℝ) * x 1)
+      have := abs_sub ((kSign g.k : ℝ) * x 1 + (g.n : ℝ) * P.b) ((kSign g.k : ℝ) * x 1)
       rw [add_sub_cancel_left] at this
       linarith
     · have hL2 := half_pos P.L_pos
@@ -235,17 +235,17 @@ instance (P : KleinPeriods_OFT) : ProperlyDiscontinuousSMul (KleinGroup_OFT P) E
       rw [add_sub_cancel_left] at this
       linarith
 
-abbrev Klein_OFT (P : KleinPeriods_OFT) : Type :=
-  MulAction.orbitRel.Quotient (KleinGroup_OFT P) E3
+abbrev Klein (P : KleinPeriods) : Type :=
+  MulAction.orbitRel.Quotient (KleinGroup P) E3
 
-def kleinPi_OFT (P : KleinPeriods_OFT) : E3 → Klein_OFT P := Quotient.mk''
+def kleinPi (P : KleinPeriods) : E3 → Klein P := Quotient.mk''
 
-theorem kleinPi_surjective_OFT (P : KleinPeriods_OFT) : Surjective (kleinPi_OFT P) :=
+theorem kleinPi_surjective (P : KleinPeriods) : Surjective (kleinPi P) :=
   Quotient.mk''_surjective
 
-theorem kleinPi_eq_iff_OFT {P : KleinPeriods_OFT} {x y : E3} :
-    kleinPi_OFT P x = kleinPi_OFT P y ↔ ∃ g : KleinGroup_OFT P, y = g • x := by
-  change (Quotient.mk'' x : Klein_OFT P) = Quotient.mk'' y ↔ _
+theorem pi_eq_iff {P : KleinPeriods} {x y : E3} :
+    kleinPi P x = kleinPi P y ↔ ∃ g : KleinGroup P, y = g • x := by
+  change (Quotient.mk'' x : Klein P) = Quotient.mk'' y ↔ _
   rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_symm,
     MulAction.mem_orbit_iff]
   constructor
@@ -254,18 +254,18 @@ theorem kleinPi_eq_iff_OFT {P : KleinPeriods_OFT} {x y : E3} :
   · rintro ⟨g, hg⟩
     exact ⟨g, hg.symm⟩
 
-theorem kleinPi_isLocalDiffeomorph_OFT (P : KleinPeriods_OFT) :
-    IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (kleinPi_OFT P) :=
+theorem kleinPi_isLocalDiffeomorph (P : KleinPeriods) :
+    IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (kleinPi P) :=
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul 𝓘(ℝ, E3)
 
-theorem kleinPi_isCoveringMap_OFT (P : KleinPeriods_OFT) : IsCoveringMap (kleinPi_OFT P) :=
+theorem kleinPi_isCoveringMap (P : KleinPeriods) : IsCoveringMap (kleinPi P) :=
   isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap
 
-theorem contMDiff_kleinPi_OFT (P : KleinPeriods_OFT) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (kleinPi_OFT P) :=
-  (kleinPi_isLocalDiffeomorph_OFT P).contMDiff
+theorem contMDiff_kleinPi (P : KleinPeriods) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (kleinPi P) :=
+  (kleinPi_isLocalDiffeomorph P).contMDiff
 
-theorem exists_int_reduce_OFT (u c : ℝ) (hc : 0 < c) :
+theorem exists_int_reduce (u c : ℝ) (hc : 0 < c) :
     ∃ z : ℤ, 0 ≤ u + (z : ℝ) * c ∧ u + (z : ℝ) * c < c := by
   refine ⟨-⌊u / c⌋, ?_, ?_⟩
   · have h1 := Int.floor_le (u / c)
@@ -277,21 +277,21 @@ theorem exists_int_reduce_OFT (u c : ℝ) (hc : 0 < c) :
     push_cast
     linarith
 
-theorem exists_box_rep_OFT (P : KleinPeriods_OFT) (x : E3) :
-    ∃ g : KleinGroup_OFT P, (0 ≤ (g • x) 0 ∧ (g • x) 0 < P.a) ∧
+theorem exists_box_rep (P : KleinPeriods) (x : E3) :
+    ∃ g : KleinGroup P, (0 ≤ (g • x) 0 ∧ (g • x) 0 < P.a) ∧
       (0 ≤ (g • x) 1 ∧ (g • x) 1 < P.b) ∧ (0 ≤ (g • x) 2 ∧ (g • x) 2 < P.L / 2) := by
-  obtain ⟨k, hk⟩ := exists_int_reduce_OFT (x 2) (P.L / 2) (half_pos P.L_pos)
-  obtain ⟨n, hn⟩ := exists_int_reduce_OFT ((kSign_OFT k : ℝ) * x 1) P.b P.b_pos
-  obtain ⟨m, hm⟩ := exists_int_reduce_OFT (x 0) P.a P.a_pos
+  obtain ⟨k, hk⟩ := exists_int_reduce (x 2) (P.L / 2) (half_pos P.L_pos)
+  obtain ⟨n, hn⟩ := exists_int_reduce ((kSign k : ℝ) * x 1) P.b P.b_pos
+  obtain ⟨m, hm⟩ := exists_int_reduce (x 0) P.a P.a_pos
   refine ⟨⟨m, n, k⟩, ?_, ?_, ?_⟩
-  · rw [kleinSmul_zero_OFT]; exact hm
-  · rw [kleinSmul_one_OFT]; exact hn
-  · rw [kleinSmul_two_OFT]; exact hk
+  · rw [kleinSmul_zero]; exact hm
+  · rw [kleinSmul_one]; exact hn
+  · rw [kleinSmul_two]; exact hk
 
-theorem exists_mem_closedBall_kleinPi_eq_OFT (P : KleinPeriods_OFT) (x : E3) :
-    ∃ y ∈ closedBall (0 : E3) (P.a + P.b + P.L), kleinPi_OFT P y = kleinPi_OFT P x := by
-  obtain ⟨g, h0, h1, h2⟩ := exists_box_rep_OFT P x
-  refine ⟨g • x, ?_, (kleinPi_eq_iff_OFT.mpr ⟨g, rfl⟩).symm⟩
+theorem exists_mem_closedBall_kleinPi_eq (P : KleinPeriods) (x : E3) :
+    ∃ y ∈ closedBall (0 : E3) (P.a + P.b + P.L), kleinPi P y = kleinPi P x := by
+  obtain ⟨g, h0, h1, h2⟩ := exists_box_rep P x
+  refine ⟨g • x, ?_, (pi_eq_iff.mpr ⟨g, rfl⟩).symm⟩
   rw [mem_closedBall, dist_zero_right, EuclideanSpace.norm_eq]
   have la := P.a_pos
   have lb := P.b_pos
@@ -304,15 +304,15 @@ theorem exists_mem_closedBall_kleinPi_eq_OFT (P : KleinPeriods_OFT) (x : E3) :
   have a2 : ((g • x) 2) ^ 2 ≤ P.L ^ 2 := by nlinarith
   nlinarith [mul_pos la lb, mul_pos la lL, mul_pos lb lL]
 
-instance (P : KleinPeriods_OFT) : CompactSpace (Klein_OFT P) := by
+instance (P : KleinPeriods) : CompactSpace (Klein P) := by
   refine ⟨?_⟩
-  have h : (univ : Set (Klein_OFT P)) =
-      kleinPi_OFT P '' closedBall (0 : E3) (P.a + P.b + P.L) := by
+  have h : (univ : Set (Klein P)) =
+      kleinPi P '' closedBall (0 : E3) (P.a + P.b + P.L) := by
     ext z
-    obtain ⟨x, rfl⟩ := kleinPi_surjective_OFT P z
-    obtain ⟨y, hy, hyx⟩ := exists_mem_closedBall_kleinPi_eq_OFT P x
+    obtain ⟨x, rfl⟩ := kleinPi_surjective P z
+    obtain ⟨y, hy, hyx⟩ := exists_mem_closedBall_kleinPi_eq P x
     exact ⟨fun _ => ⟨y, hy, hyx⟩, fun _ => mem_univ _⟩
   rw [h]
-  exact (isCompact_closedBall _ _).image (contMDiff_kleinPi_OFT P).continuous
+  exact (isCompact_closedBall _ _).image (contMDiff_kleinPi P).continuous
 
 end DifferentialGeometry.Geometry.Collapse

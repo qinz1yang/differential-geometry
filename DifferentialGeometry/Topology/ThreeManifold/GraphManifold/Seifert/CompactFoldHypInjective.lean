@@ -128,8 +128,6 @@ theorem hyp_convex_angle {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - s) * x + s * y ∧ (1 - s) * x + s * y ≤ Real.pi := by
   constructor <;> nlinarith
 
-
-
 def hypArc (v u : ℂ) (ϖ φ : ℝ) : ℂ := mobInv v (u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)))
 
 section Arc
@@ -139,7 +137,7 @@ include hv hu hϖ0 hϖ1
 
 omit hv in
 theorem norm_hypArc_arg (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))‖ < 1 := by
-  rw [norm_mul, hu, one_mul, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [norm_mul, hu, one_mul, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg hϖ0]
   exact hϖ1
 
@@ -400,7 +398,7 @@ theorem hypArcThree_valid {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {r φ : �
   rw [hypArc_zero_one hr0.le hr1]
   set y := (r : ℂ) * exp ((φ : ℂ) * I) with hy
   have hy1 : ‖y‖ < 1 := by
-    rw [hy, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+    rw [hy, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hr0]
     exact hr1
   obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hr0 hφ0 hφ1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
@@ -749,7 +747,7 @@ theorem hypPreFold_regionLens
   have n3 : ¬ ‖z‖ < L.g₃ := not_lt.2 (by linarith [hlens z hT c0 c1 (by linarith)])
   have n4 : ¬ canon σ 0 z < -L.e := not_lt.2 c0
   have n5 : ¬ canon σ 1 z < -L.e := not_lt.2 c1
-  have n6 : |lensCoord σ z| < L.β := by rwa [abs_of_nonneg (lensCoord_nonneg_of_mem h hT)]
+  have n6 : |lensCoord σ z| < L.β := by rwa [abs_of_nonneg (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.lensCoord_nonneg_of_mem h hT)]
   simp only [hypPreFold, n1, n2, n3, n4, n5, n6, ↓reduceIte]
 
 theorem image_hypRegionLens
@@ -777,7 +775,7 @@ theorem hypPreFold_regionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
   have n4 : ¬ canon σ 0 z < -L.e := not_lt.2 c0
   have n5 : ¬ canon σ 1 z < -L.e := not_lt.2 c1
   have n6 : ¬ |lensCoord σ z| < L.β := by
-    rw [abs_of_nonneg (lensCoord_nonneg_of_mem h hT)]
+    rw [abs_of_nonneg (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.lensCoord_nonneg_of_mem h hT)]
     exact not_lt.2 hl
   by_cases n3 : ‖z‖ < L.g₃
   · simp only [hypPreFold, n1, n2, n3, ↓reduceIte]
@@ -789,7 +787,7 @@ theorem norm_hypPreFold_regionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
   have hg := hypOuterRadial_gt (p := σ.p₃) (a := L.a₃) (b := L.b₃) (tauThree_pos h)
     (tauThree_lt_one (σ := σ)) (norm_nonneg z) (norm_lt_one_of_mem h hz.1)
   rw [hypPreFold_regionThree h hp hz, cornerThree, ofReal_zero, zero_add, norm_mul,
-    Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+    _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (by linarith)]
 
 theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :

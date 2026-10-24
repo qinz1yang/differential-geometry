@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.NormalKernel
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
+import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
 
 set_option autoImplicit false
 noncomputable section
@@ -22,13 +23,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_congr_point_CV (g : SmoothRiemannianMetric I M) {p q : M} (h : p = q) (v w : E) :
+theorem inner_congr_point (g : SmoothRiemannianMetric I M) {p q : M} (h : p = q) (v w : E) :
     g.inner p v w = g.inner q v w := by
   subst h
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mfderiv_subtype_val_comp_CV (O : TopologicalSpace.Opens M) {β : ℝ → O} {s : ℝ}
+theorem mfderiv_subtype_val_comp (O : TopologicalSpace.Opens M) {β : ℝ → O} {s : ℝ}
     (hβ : MDifferentiableAt 𝓘(ℝ, ℝ) I β s) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun r => (β r : M)) s 1 : E) = mfderiv 𝓘(ℝ, ℝ) I β s 1 := by
   have hval : MDifferentiableAt I I (Subtype.val : O → M) (β s) :=
@@ -37,7 +38,7 @@ theorem mfderiv_subtype_val_comp_CV (O : TopologicalSpace.Opens M) {β : ℝ →
   change (mfderiv 𝓘(ℝ, ℝ) I (Subtype.val ∘ β) s 1 : E) = _
   rw [hc, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
 
-theorem covDerivAlong_velocity_restrictOpen_CV [I.Boundaryless] [T2Space M]
+theorem covDerivAlong_velocity_restrictOpen [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (O : TopologicalSpace.Opens M) {β : ℝ → O} (hβ : ContMDiff 𝓘(ℝ, ℝ) I ∞ β) (t : ℝ) :
     (covDerivAlong (g.restrictOpen O) β (fun s => mfderiv 𝓘(ℝ, ℝ) I β s 1) t : E) =
@@ -46,7 +47,7 @@ theorem covDerivAlong_velocity_restrictOpen_CV [I.Boundaryless] [T2Space M]
   rw [covDerivAlong_restrictOpen g O β _ t (hβ t).continuousAt]
   exact covDerivAlong_congr_curve g _ _ (Filter.EventuallyEq.refl _ _)
     (Filter.Eventually.of_forall fun s =>
-      (mfderiv_subtype_val_comp_CV O ((hβ s).mdifferentiableAt (by simp))).symm)
+      (mfderiv_subtype_val_comp O ((hβ s).mdifferentiableAt (by simp))).symm)
 
 end Restrict
 
@@ -54,11 +55,11 @@ section Slice
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (τ : HyperbolicTruncation H) (j : Fin τ.count)
 
-theorem slice_contMDiff_CV :
+theorem slice_contMDiff :
     ContMDiff torusModel (𝓡 3) ∞ (fun x : Torus => τ.cuspMap j (x, halfZero)) :=
   (τ.cuspEmbedding j).contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-theorem slice_mfderiv_apply_CV (x : Torus) (u : TangentSpace torusModel x) :
+theorem slice_mfderiv_apply (x : Torus) (u : TangentSpace torusModel x) :
     mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u =
       mfderiv halfCollarModel (𝓡 3) (τ.cuspMap j) (x, halfZero)
         ((u, 0) : TangentSpace halfCollarModel ((x, halfZero) : CuspHalfSpace)) := by
@@ -96,12 +97,12 @@ theorem slice_mfderiv_apply_CV (x : Torus) (u : TangentSpace torusModel x) :
     x u = _
   rw [hc, ContinuousLinearMap.comp_apply, hv]
 
-theorem slice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
+theorem slice_inner (x : Torus) (u v : TangentSpace torusModel x) :
     H.metric.inner (τ.cuspMap j (x, halfZero))
         (mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u)
         (mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x v) =
       (τ.cusp j).torusMetric.inner x u v := by
-  rw [slice_mfderiv_apply_CV, slice_mfderiv_apply_CV]
+  rw [slice_mfderiv_apply, slice_mfderiv_apply]
   refine (τ.cuspIsometry j _ _ _).trans (((τ.cusp j).metric_formula _ _ _).trans ?_)
   have hz : Real.exp (-(halfZero : EuclideanHalfSpace 1).val 0) = 1 := by
     have h0 : (halfZero : EuclideanHalfSpace 1).val 0 = 0 := rfl
@@ -124,100 +125,100 @@ section Collar
 variable {H : FiniteVolumeHyperbolicModel.{u}} {τ : HyperbolicTruncation H} {j : Fin τ.count}
   (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => τ.cuspMap j (s, halfZero)))
 
-def collarSlice_CV (x : Torus) : d.neighborhood :=
+def collarSlice (x : Torus) : d.neighborhood :=
   d.toDiffeomorph (x, ⟨0, neg_lt_zero.mpr d.radius_pos, d.radius_pos⟩)
 
-theorem collarSlice_val_CV (x : Torus) :
-    (collarSlice_CV d x : H.Carrier) = τ.cuspMap j (x, halfZero) :=
+theorem collarSlice_val (x : Torus) :
+    (collarSlice d x : H.Carrier) = τ.cuspMap j (x, halfZero) :=
   d.zero_eq x
 
-theorem collarSlice_contMDiff_CV : ContMDiff torusModel (𝓡 3) ∞ (collarSlice_CV d) :=
+theorem collarSlice_contMDiff : ContMDiff torusModel (𝓡 3) ∞ (collarSlice d) :=
   d.toDiffeomorph.contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-theorem collarHeight_collarSlice_CV (x : Torus) :
-    collarHeight H τ j d (collarSlice_CV d x) = 0 := by
-  unfold collarHeight collarSlice_CV
+theorem collarHeight_collarSlice (x : Torus) :
+    collarHeight H τ j d (collarSlice d x) = 0 := by
+  unfold collarHeight collarSlice
   rw [Diffeomorph.symm_apply_apply]
 
-theorem collarRho_collarSlice_CV (x : Torus) :
-    collarRho H τ j d (collarSlice_CV d x) = 0 := by
-  rw [collarRho, collarHeight_collarSlice_CV, neg_zero, Real.exp_zero, sub_self]
+theorem collarRho_collarSlice (x : Torus) :
+    collarRho H τ j d (collarSlice d x) = 0 := by
+  rw [collarRho, collarHeight_collarSlice, neg_zero, Real.exp_zero, sub_self]
 
-theorem collarSlice_mfderiv_CV (x : Torus) (u : TangentSpace torusModel x) :
-    (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u : EuclideanSpace ℝ (Fin 3)) =
+theorem collarSlice_mfderiv (x : Torus) (u : TangentSpace torusModel x) :
+    (mfderiv torusModel (𝓡 3) (collarSlice d) x u : EuclideanSpace ℝ (Fin 3)) =
       mfderiv torusModel (𝓡 3) (fun x : Torus => τ.cuspMap j (x, halfZero)) x u := by
   have hval : MDifferentiableAt (𝓡 3) (𝓡 3) (Subtype.val : d.neighborhood → H.Carrier)
-      (collarSlice_CV d x) := (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
-  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice_CV d) x :=
-    ((collarSlice_contMDiff_CV d) x).mdifferentiableAt (by simp)
+      (collarSlice d x) := (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice d) x :=
+    ((collarSlice_contMDiff d) x).mdifferentiableAt (by simp)
   have hc := mfderiv_comp (I := torusModel) (I' := 𝓡 3) (I'' := 𝓡 3) x hval hι
-  have h1 : mfderiv torusModel (𝓡 3) (Subtype.val ∘ collarSlice_CV d) x u =
-      mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u := by
+  have h1 : mfderiv torusModel (𝓡 3) (Subtype.val ∘ collarSlice d) x u =
+      mfderiv torusModel (𝓡 3) (collarSlice d) x u := by
     rw [hc, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-  have he : (Subtype.val ∘ collarSlice_CV d) = fun x : Torus => τ.cuspMap j (x, halfZero) :=
-    funext (collarSlice_val_CV d)
+  have he : (Subtype.val ∘ collarSlice d) = fun x : Torus => τ.cuspMap j (x, halfZero) :=
+    funext (collarSlice_val d)
   rw [he] at h1
   exact h1.symm
 
-theorem collarSlice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
-    (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d x)
-        (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u)
-        (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x v) =
+theorem collarSlice_inner (x : Torus) (u v : TangentSpace torusModel x) :
+    (H.metric.restrictOpen d.neighborhood).inner (collarSlice d x)
+        (mfderiv torusModel (𝓡 3) (collarSlice d) x u)
+        (mfderiv torusModel (𝓡 3) (collarSlice d) x v) =
       (τ.cusp j).torusMetric.inner x u v := by
-  rw [restrictOpen_inner_CV, collarSlice_mfderiv_CV, collarSlice_mfderiv_CV]
-  exact (inner_congr_point_CV H.metric (collarSlice_val_CV d x) _ _).trans
-    (slice_inner_CV τ j x u v)
+  rw [restrictOpen_inner_CV, collarSlice_mfderiv, collarSlice_mfderiv]
+  exact (inner_congr_point H.metric (collarSlice_val d x) _ _).trans
+    (slice_inner τ j x u v)
 
-theorem mvfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
-    (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice_CV d x) = 0)
+theorem mvfderiv_collarSlice_eq_zero {f : d.neighborhood → ℝ}
+    (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice d x) = 0)
     (x : Torus) (u : TangentSpace torusModel x) :
-    mvfderiv (𝓡 3) f (collarSlice_CV d x) (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u) =
+    mvfderiv (𝓡 3) f (collarSlice d x) (mfderiv torusModel (𝓡 3) (collarSlice d) x u) =
       0 := by
-  have hfd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice_CV d x) :=
+  have hfd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice d x) :=
     (hf _).mdifferentiableAt (by simp)
-  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice_CV d) x :=
-    ((collarSlice_contMDiff_CV d) x).mdifferentiableAt (by simp)
+  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice d) x :=
+    ((collarSlice_contMDiff d) x).mdifferentiableAt (by simp)
   rw [← mvfderiv_comp_apply x hfd hι u]
-  have he : f ∘ collarSlice_CV d = fun _ => (0 : ℝ) := funext hconst
+  have he : f ∘ collarSlice d = fun _ => (0 : ℝ) := funext hconst
   rw [he, mvfderiv_const]
   rfl
 
-theorem mfderiv_collarSlice_eq_zero_CV {f : d.neighborhood → ℝ}
-    (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice_CV d x) = 0)
+theorem mfderiv_collarSlice_eq_zero {f : d.neighborhood → ℝ}
+    (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hconst : ∀ x, f (collarSlice d x) = 0)
     (x : Torus) (u : TangentSpace torusModel x) :
-    mfderiv (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice_CV d x)
-      (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u) = 0 := by
-  have hfd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice_CV d x) :=
+    mfderiv (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice d x)
+      (mfderiv torusModel (𝓡 3) (collarSlice d) x u) = 0 := by
+  have hfd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) f (collarSlice d x) :=
     (hf _).mdifferentiableAt (by simp)
-  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice_CV d) x :=
-    ((collarSlice_contMDiff_CV d) x).mdifferentiableAt (by simp)
+  have hι : MDifferentiableAt torusModel (𝓡 3) (collarSlice d) x :=
+    ((collarSlice_contMDiff d) x).mdifferentiableAt (by simp)
   rw [← mfderiv_comp_apply x hfd hι u]
-  have he : f ∘ collarSlice_CV d = fun _ => (0 : ℝ) := funext hconst
+  have he : f ∘ collarSlice d = fun _ => (0 : ℝ) := funext hconst
   rw [he, mfderiv_const]
   rfl
 
-theorem collar_horocycle_acceleration_CV
+theorem collar_horocycle_acceleration
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
       d.toFun p = τ.cuspMap j (p.1, halfSpacePoint p.2.val hp))
     {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (t : ℝ) :
-    (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice_CV d (γ s))
-          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t)
-        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice_CV d (γ s))
-          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t) =
-      (1 / 2 * (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)) ^ 2 := by
+    (H.metric.restrictOpen d.neighborhood).inner (collarSlice d (γ t))
+        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice d (γ s))
+          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) s 1) t)
+        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice d (γ s))
+          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) s 1) t) =
+      (1 / 2 * (H.metric.restrictOpen d.neighborhood).inner (collarSlice d (γ t))
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) t 1)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) t 1)) ^ 2 := by
   let g := H.metric.restrictOpen d.neighborhood
-  let ι := collarSlice_CV d
+  let ι := collarSlice d
   let β : ℝ → d.neighborhood := ι ∘ γ
   let p := ι (γ t)
   let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β t 1
   let a := covDerivAlong g β (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β s 1) t
   let n := gradFun g (collarRho H τ j d) p
   change g.inner p a a = (1 / 2 * g.inner p v v) ^ 2
-  have hιs : ContMDiff torusModel (𝓡 3) ∞ ι := collarSlice_contMDiff_CV d
+  have hιs : ContMDiff torusModel (𝓡 3) ∞ ι := collarSlice_contMDiff d
   have hβ : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ β := hιs.comp hγ
   have hρ := collarRho_smooth H τ j d
   have hvel : v = mfderiv torusModel (𝓡 3) ι (γ t)
@@ -226,25 +227,25 @@ theorem collar_horocycle_acceleration_CV
       ((hγ t).mdifferentiableAt (by simp)) 1
   have hGauss : ∀ w : TangentSpace torusModel (γ t),
       g.inner p a (mfderiv torusModel (𝓡 3) ι (γ t) w) = 0 :=
-    inner_acceleration_comp_mfderiv_eq_zero_CV (τ.cusp j).torusMetric
-      g hιs (collarSlice_inner_CV d) hγ hgeo t
-  have hq0 : collarHeight H τ j d p = 0 := collarHeight_collarSlice_CV d (γ t)
-  obtain ⟨hHess, hgrad⟩ := actual_cusp_barrier_data H τ j d heq p hq0.ge
+    inner_acceleration_comp_mfderiv_eq_zero (τ.cusp j).torusMetric
+      g hιs (collarSlice_inner d) hγ hgeo t
+  have hq0 : collarHeight H τ j d p = 0 := collarHeight_collarSlice d (γ t)
+  obtain ⟨hHess, hgrad⟩ := cusp_barrier_data H τ j d heq p hq0.ge
   have hnL : ∀ w : TangentSpace torusModel (γ t),
       g.inner p n (mfderiv torusModel (𝓡 3) ι (γ t) w) = 0 := by
     intro w
     rw [inner_gradFun]
-    exact mfderiv_collarSlice_eq_zero_CV d hρ (collarRho_collarSlice_CV d) (γ t) w
+    exact mfderiv_collarSlice_eq_zero d hρ (collarRho_collarSlice d) (γ t) w
   have hn : g.inner p n n = 1 :=
     hgrad.trans (by rw [hq0, mul_zero, Real.exp_zero])
   have hN : g.inner p n a = _ :=
-    inner_gradFun_acceleration_eq_neg_hessFun_CV g hρ hβ
-      (fun s => (collarRho_collarSlice_CV d (γ s)).trans
-        (collarRho_collarSlice_CV d (γ 0)).symm) t
+    inner_gradFun_acceleration_eq_neg_hessFun g hρ hβ
+      (fun s => (collarRho_collarSlice d (γ s)).trans
+        (collarRho_collarSlice d (γ 0)).symm) t
   have hdh : mvfderiv (𝓡 3) (collarHeight H τ j d) p v = 0 :=
     (congrArg (mvfderiv (𝓡 3) (collarHeight H τ j d) p) hvel).trans
-      (mvfderiv_collarSlice_eq_zero_CV d (collarHeight_smooth H τ j d)
-        (collarHeight_collarSlice_CV d) (γ t) _)
+      (mvfderiv_collarSlice_eq_zero d (collarHeight_smooth H τ j d)
+        (collarHeight_collarSlice d) (γ t) _)
   have hH : _ = 1 / 2 * g.inner p v v := (hHess v v).trans (by
     rw [hq0, neg_zero, Real.exp_zero, hdh, mul_zero, add_zero])
   have hL : ∀ w : TangentSpace torusModel (γ t), w ≠ 0 →
@@ -252,13 +253,13 @@ theorem collar_horocycle_acceleration_CV
         (mfderiv torusModel (𝓡 3) ι (γ t) w) := by
     intro w hw
     exact lt_of_lt_of_eq ((τ.cusp j).torusMetric.pos _ w hw)
-      (collarSlice_inner_CV d (γ t) w w).symm
+      (collarSlice_inner d (γ t) w w).symm
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (TangentSpace torusModel (γ t)) + 1 := by
     change _ = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) + 1
     simp only [Module.finrank_prod, finrank_euclideanSpace, Fintype.card_fin]
   have hsq : g.inner p a a = (g.inner p a n) ^ 2 :=
-    inner_self_eq_sq_of_normal_CV g p
+    inner_self_eq_sq_of_normal g p
       (mfderiv torusModel (𝓡 3) ι (γ t)).toLinearMap hL hdim n a hn hnL hGauss
   exact hsq.trans ((congrArg (fun r : ℝ => r ^ 2)
     ((g.symm p a n).trans (hN.trans (congrArg (fun r : ℝ => -r) hH)))).trans (neg_sq _))
@@ -269,7 +270,7 @@ section Main
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {τ : HyperbolicTruncation H} {j : Fin τ.count}
 
-theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
+theorem horocycle_acceleration {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (t : ℝ) :
     Real.sqrt (H.metric.inner (τ.cuspMap j (γ t, halfZero))
         (covDerivAlong H.metric (fun s => τ.cuspMap j (γ s, halfZero))
@@ -279,40 +280,40 @@ theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ
       1 / 2 * H.metric.inner (τ.cuspMap j (γ t, halfZero))
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) t 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) t 1) := by
-  obtain ⟨d, -, heq, -⟩ := exists_actual_cusp_barrier H τ j 1 one_pos
-  have hβd : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s => collarSlice_CV d (γ s)) :=
-    (collarSlice_contMDiff_CV d).comp hγ
-  have hcurve : (fun s => (collarSlice_CV d (γ s) : H.Carrier)) =
-      fun s => τ.cuspMap j (γ s, halfZero) := funext fun s => collarSlice_val_CV d (γ s)
-  have hD := covDerivAlong_velocity_restrictOpen_CV H.metric d.neighborhood hβd t
+  obtain ⟨d, -, heq, -⟩ := exists_cusp_barrier H τ j 1 one_pos
+  have hβd : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s => collarSlice d (γ s)) :=
+    (collarSlice_contMDiff d).comp hγ
+  have hcurve : (fun s => (collarSlice d (γ s) : H.Carrier)) =
+      fun s => τ.cuspMap j (γ s, halfZero) := funext fun s => collarSlice_val d (γ s)
+  have hD := covDerivAlong_velocity_restrictOpen H.metric d.neighborhood hβd t
   rw [hcurve] at hD
-  have hv := mfderiv_subtype_val_comp_CV d.neighborhood ((hβd t).mdifferentiableAt (by simp))
+  have hv := mfderiv_subtype_val_comp d.neighborhood ((hβd t).mdifferentiableAt (by simp))
   rw [hcurve] at hv
-  have hsq := collar_horocycle_acceleration_CV d heq hγ hgeo t
-  have hpt := collarSlice_val_CV d (γ t)
+  have hsq := collar_horocycle_acceleration d heq hγ hgeo t
+  have hpt := collarSlice_val d (γ t)
   have e1 : H.metric.inner (τ.cuspMap j (γ t, halfZero))
       (covDerivAlong H.metric (fun s => τ.cuspMap j (γ s, halfZero))
         (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) s 1) t)
       (covDerivAlong H.metric (fun s => τ.cuspMap j (γ s, halfZero))
         (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) s 1) t) =
-      (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice_CV d (γ s))
-          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t)
-        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice_CV d (γ s))
-          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t) := by
+      (H.metric.restrictOpen d.neighborhood).inner (collarSlice d (γ t))
+        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice d (γ s))
+          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) s 1) t)
+        (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice d (γ s))
+          (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) s 1) t) := by
     rw [restrictOpen_inner_CV, hD]
-    exact inner_congr_point_CV H.metric hpt.symm _ _
+    exact inner_congr_point H.metric hpt.symm _ _
   have e2 : H.metric.inner (τ.cuspMap j (γ t, halfZero))
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) t 1)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) t 1) =
-      (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1) := by
+      (H.metric.restrictOpen d.neighborhood).inner (collarSlice d (γ t))
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) t 1)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice d (γ s)) t 1) := by
     rw [restrictOpen_inner_CV, ← hv]
-    exact inner_congr_point_CV H.metric hpt.symm _ _
+    exact inner_congr_point H.metric hpt.symm _ _
   rw [e1, e2, hsq, Real.sqrt_sq (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))]
 
-theorem horocycle_acceleration_restrictOpen_CV (O : TopologicalSpace.Opens H.Carrier)
+theorem horocycle_acceleration_restrictOpen (O : TopologicalSpace.Opens H.Carrier)
     {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ γ)
     (hgeo : IsGeodesic (τ.cusp j).torusMetric γ) (hO : ∀ s, τ.cuspMap j (γ s, halfZero) ∈ O)
     (t : ℝ) :
@@ -329,13 +330,13 @@ theorem horocycle_acceleration_restrictOpen_CV (O : TopologicalSpace.Opens H.Car
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => (⟨τ.cuspMap j (γ s, halfZero), hO s⟩ : O)) t 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => (⟨τ.cuspMap j (γ s, halfZero), hO s⟩ : O)) t 1) := by
   have hβ : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s => τ.cuspMap j (γ s, halfZero)) :=
-    (slice_contMDiff_CV τ j).comp hγ
+    (slice_contMDiff τ j).comp hγ
   have hβO : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s => (⟨τ.cuspMap j (γ s, halfZero), hO s⟩ : O)) :=
     fun s => codRestr_contMDiffAt hO (hβ s)
-  have hD := covDerivAlong_velocity_restrictOpen_CV H.metric O hβO t
-  have hv := mfderiv_subtype_val_comp_CV O ((hβO t).mdifferentiableAt (by simp))
+  have hD := covDerivAlong_velocity_restrictOpen H.metric O hβO t
+  have hv := mfderiv_subtype_val_comp O ((hβO t).mdifferentiableAt (by simp))
   rw [restrictOpen_inner_CV, restrictOpen_inner_CV, hD, ← hv]
-  exact horocycle_acceleration_CV hγ hgeo t
+  exact horocycle_acceleration hγ hgeo t
 
 end Main
 

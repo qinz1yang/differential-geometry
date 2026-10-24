@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
 
 noncomputable section
 
@@ -18,46 +19,7 @@ private theorem hasDerivAt_deriv_sqrt_gram
     HasDerivAt (deriv (fun r => Real.sqrt (a r * b r - c r ^ 2)))
       ((deriv (deriv a) t + deriv (deriv b) t) / 2 -
         ((deriv a t - deriv b t) ^ 2 + 4 * deriv c t ^ 2) / (4 * a t)) t := by
-  have ha₀ := (ha.differentiableAt (by norm_num)).hasDerivAt
-  have hb₀ := (hb.differentiableAt (by norm_num)).hasDerivAt
-  have hc₀ := (hc.differentiableAt (by norm_num)).hasDerivAt
-  have ha₁ := ((ha.derivWithin (m := 1) (by norm_num)).differentiableAt
-    (by norm_num)).hasDerivAt
-  have hb₁ := ((hb.derivWithin (m := 1) (by norm_num)).differentiableAt
-    (by norm_num)).hasDerivAt
-  have hc₁ := ((hc.derivWithin (m := 1) (by norm_num)).differentiableAt
-    (by norm_num)).hasDerivAt
-  have hdet : a t * b t - c t ^ 2 ≠ 0 := by
-    rw [horth, ← heq]
-    nlinarith
-  have hsqrt : Real.sqrt (a t * b t - c t ^ 2) = a t := by
-    rw [horth, ← heq]
-    simpa using Real.sqrt_mul_self hpos.le
-  have hnear : ∀ᶠ r in 𝓝 t, a r * b r - c r ^ 2 ≠ 0 :=
-    ((ha.continuousAt.mul hb.continuousAt).sub (hc.continuousAt.pow 2)).eventually_ne hdet
-  have hfirst : deriv (fun r => Real.sqrt (a r * b r - c r ^ 2)) =ᶠ[𝓝 t]
-      fun r => (deriv a r * b r + a r * deriv b r - 2 * c r * deriv c r) /
-        (2 * Real.sqrt (a r * b r - c r ^ 2)) := by
-    filter_upwards [ha.eventually (by norm_num), hb.eventually (by norm_num),
-      hc.eventually (by norm_num), hnear] with r har hbr hcr hdr
-    have hd := (((har.differentiableAt (by norm_num)).hasDerivAt.mul
-      (hbr.differentiableAt (by norm_num)).hasDerivAt).sub
-      ((hcr.differentiableAt (by norm_num)).hasDerivAt.pow 2)).sqrt hdr
-    simpa only [Pi.mul_apply, Pi.sub_apply, Pi.pow_apply, Nat.reduceSub, pow_one,
-      Nat.cast_ofNat] using hd.deriv
-  have hnum := ((ha₁.mul hb₀).add (ha₀.mul hb₁)).sub ((hc₀.const_mul 2).mul hc₁)
-  have hden := (((ha₀.mul hb₀).sub (hc₀.pow 2)).sqrt hdet).const_mul 2
-  have hden_ne : 2 * Real.sqrt (a t * b t - c t ^ 2) ≠ 0 := by
-    rw [hsqrt]
-    positivity
-  have hquot := hnum.div hden hden_ne
-  have hquot' := hquot.congr_of_eventuallyEq hfirst
-  apply hquot'.congr_deriv
-  simp only [Pi.mul_apply, Pi.sub_apply, Pi.add_apply, Pi.pow_apply, Nat.reduceSub,
-    pow_one, Nat.cast_ofNat, hsqrt]
-  simp only [horth, ← heq]
-  field_simp [ne_of_gt hpos]
-  ring
+  exact Real.hasDerivAt_deriv_sqrt_gram_of_conformal ha hb hc hpos heq horth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

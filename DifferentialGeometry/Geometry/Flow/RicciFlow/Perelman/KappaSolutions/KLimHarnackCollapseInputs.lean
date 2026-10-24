@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -307,7 +310,7 @@ theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : â„
     exact euclideanMetric_ball_volume B.center B.radius_pos
   have hrad : B.radius = 1 := rfl
   rw [hvolB, hrad] at hle
-  simp only [one_pow, ENNReal.ofReal_one, mul_one] at hle
+  simp only [one_pow, _root_.ENNReal.ofReal_one, mul_one] at hle
   exact not_le.mpr hvol hle
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

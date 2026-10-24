@@ -2,6 +2,55 @@ import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRea
 import DifferentialGeometry.Topology.ThreeManifold.CutCapEventSumRealization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.FiveLemma
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Algebra.Homology.ConcreteCategory
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 noncomputable section
 
@@ -190,32 +239,6 @@ theorem SmoothCutCapTransition.componentConnectedSumDecomposition_of_cutComponen
     _ S hS hinj hpiece hcount
 
 namespace RetainedCoreEventData
-
-theorem componentConnectedSumDecomposition_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    (R : RetainedCoreEventData P Q a s)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).componentConnectedSumDecomposition :=
-  R.transition.componentConnectedSumDecomposition_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    R.completion hglue hcount
-
-theorem graphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    (R : RetainedCoreEventData P Q a s)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).graphSumRealization :=
-  R.transition.graphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    R.completion hglue hcount
-
-theorem sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    (R : RetainedCoreEventData P Q a s)
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hglue : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutComponentGluing)
-    (hcount : (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).cutCapSummandCountDeterminedOnCutComponents) :
-    (SphericalCutCapTransition.ofSmoothCutCapTransition R.transition R.completion).sphericalGraphSumRealization S :=
-  R.transition.sphericalGraphSumRealization_of_cutComponentGluing_of_cutCapSummandCountDeterminedOnCutComponents
-    R.completion S hS hglue hcount
 
 end RetainedCoreEventData
 

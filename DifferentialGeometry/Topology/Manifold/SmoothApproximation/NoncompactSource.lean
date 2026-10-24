@@ -165,20 +165,17 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     exact (ha (j + a) (Nat.le_add_left a j) z).le
   let hs : ℕ → A → B := fun j x => rt (g' (j + a) (es x))
   refine ⟨W, hW, hCW, hWU, hs, ?_, ?_, ?_, ?_⟩
-  ·
-    intro j x hx
+  · intro j x hx
     have hz : g' (j + a) (es x) ∈ Vt := hδV (hcap j (es x) (subset_closure hx.2))
     have h1 : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) J ∞ rt (g' (j + a) (es x)) :=
       (hrt _ hz).contMDiffAt (hVt.mem_nhds hz)
     exact (h1.comp x ((hg'sm (j + a)).contMDiff.contMDiffAt.comp x
       hes.contMDiffAt)).contMDiffWithinAt
-  ·
-    intro j
+  · intro j
     change rt (g' (j + a) (es x₀)) = h x₀
     rw [hg'x₀]
     exact hfixW x₀ (hCW hx₀)
-  ·
-    rw [Metric.tendstoUniformlyOn_iff]
+  · rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
     have hcomp : IsCompact (Metric.cthickening δ (G '' closure O2)) := hKt.cthickening
     have huc : UniformContinuousOn rt (Metric.cthickening δ (G '' closure O2)) :=
@@ -191,8 +188,7 @@ theorem exists_smooth_seq_chart_tendsto_near_isCompact (k : ℕ) {U : Set A} (hU
     rw [← hfixW x hx]
     exact hηε _ (Metric.self_subset_cthickening _ (mem_image_of_mem G hxz)) _ (hcap j _ hxz)
       (hb (j + a) (hj.trans (Nat.le_add_right j a)) (es x))
-  ·
-    intro p q K hK hKW hKm
+  · intro p q K hK hKW hKm
     let Up : Set E := (extChartAt I p).target ∩
       (extChartAt I p).symm ⁻¹' (W ∩ h ⁻¹' (extChartAt J q).source)
     have hWq : IsOpen (W ∩ h ⁻¹' (extChartAt J q).source) :=

@@ -101,7 +101,7 @@ theorem exists_local_distance_approximation (g : SmoothRiemannianMetric I M)
     ?_, ?_, ?_⟩
   · intro x hx
     have hxs : x ∈ φ.source := by rw [hφ, extChartAt_source]; exact hx.1.1
-    have hmem : φ x ∈ B := Metric.ball_subset_ball (by linarith) hx.1.2
+    have hmem : φ x ∈ B := _root_.Metric.ball_subset_ball (by linarith) hx.1.2
     have := (hball hmem).2
     rw [Set.mem_preimage, φ.left_inv hxs] at this
     exact this.1

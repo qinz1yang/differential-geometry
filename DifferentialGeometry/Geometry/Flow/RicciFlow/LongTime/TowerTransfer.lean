@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEmbed
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,31 +12,31 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem contMDiff_carrierHomeo_S55 {A B : OrientedThreeStage.{u}} (h : A = B) :
-    ContMDiff (𝓡 3) (𝓡 3) ∞ (carrierHomeo_CPD2 h) := by
+theorem contMDiff_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B) :
+    ContMDiff (𝓡 3) (𝓡 3) ∞ (carrierHomeo h) := by
   subst h
   exact contMDiff_id
 
-theorem contMDiff_domMap_S55 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
+theorem contMDiff_domMap {H K : ObservedHistory.{u}} (E : HistEmb H K)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (E.domMap first last hle) := by
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
-  exact (contMDiff_carrierHomeo_S55 (E.stage_eq last)).comp contMDiff_subtype_val
+  exact (contMDiff_carrierHomeo (E.stage_eq last)).comp contMDiff_subtype_val
 
-theorem embed_lift_heq_S55 {H K : ObservedHistory.{u}} (E : HistEmb_CPD6 H K)
+theorem embed_lift_heq {H K : ObservedHistory.{u}} (E : HistEmb H K)
     {first last : Fin (H.eventCount + 1)} (ordered : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj1 : first ≤ j) (hj2 : j ≤ last)
-    (j' : Fin (K.eventCount + 1)) (hj' : j' = embIdx_CPD6 E.le j)
-    (h1 : embIdx_CPD6 E.le first ≤ j') (h2 : j' ≤ embIdx_CPD6 E.le last)
+    (j' : Fin (K.eventCount + 1)) (hj' : j' = embIdx E.le j)
+    (h1 : embIdx E.le first ≤ j') (h2 : j' ≤ embIdx E.le last)
     (z : H.backwardSurvivorDomain first last ordered) :
-    HEq (K.backwardSurvivorMap (embIdx_CPD6 E.le first) (embIdx_CPD6 E.le last)
-      (embIdx_le_CPD6 E.le ordered) j' h1 h2 (E.domMap first last ordered z))
+    HEq (K.backwardSurvivorMap (embIdx E.le first) (embIdx E.le last)
+      (embIdx_le E.le ordered) j' h1 h2 (E.domMap first last ordered z))
       (H.backwardSurvivorMap first last ordered j hj1 hj2 z) := by
   subst hj'
   exact ((E.survivorMap_domMap first last ordered j hj1 hj2 z).symm ▸
-    (carrierHomeo_heq_CPD2 (E.stage_eq j) _))
+    (carrierHomeo_heq (E.stage_eq j) _))
 
-theorem tower_lift_transfer_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {n N : ℕ} (hnN : n ≤ N)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {S : Set X}
     {first last : Fin ((T.history n).eventCount + 1)} (ordered : first ≤ last)
@@ -52,23 +53,23 @@ theorem tower_lift_transfer_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((T.history N).activeStage r') hr'.1 hr'.2 (φ' p))
             ((T.history n).backwardSurvivorMap first last ordered
               ((T.history n).activeStage r) hr.1 hr.2 (φ p)) := by
-  let E := towerEmb_CPD6 T n N hnN
-  refine ⟨embIdx_CPD6 E.le first, embIdx_CPD6 E.le last, embIdx_le_CPD6 E.le ordered,
+  let E := towerEmb T n N hnN
+  refine ⟨embIdx E.le first, embIdx E.le last, embIdx_le E.le ordered,
     fun x => E.domMap first last ordered (φ x), ?_, ?_⟩
-  · exact (contMDiff_domMap_S55 E first last ordered).comp_contMDiffOn hφ
+  · exact (contMDiff_domMap E first last ordered).comp_contMDiffOn hφ
   · intro r r' hrr hr
-    have hact : (T.history N).activeStage r' = embIdx_CPD6 E.le ((T.history n).activeStage r) := by
-      have h := E.activeStage_CPD6 r
+    have hact : (T.history N).activeStage r' = embIdx E.le ((T.history n).activeStage r) := by
+      have h := E.activeStage r
       have hr'' : r' = ⟨r.1, r.2.1, r.2.2.trans E.horizon_le⟩ := Subtype.ext hrr
       rw [hr'', ← h]
-    have h1 : embIdx_CPD6 E.le first ≤ (T.history N).activeStage r' := by
-      rw [hact]; exact embIdx_le_CPD6 E.le hr.1
-    have h2 : (T.history N).activeStage r' ≤ embIdx_CPD6 E.le last := by
-      rw [hact]; exact embIdx_le_CPD6 E.le hr.2
+    have h1 : embIdx E.le first ≤ (T.history N).activeStage r' := by
+      rw [hact]; exact embIdx_le E.le hr.1
+    have h2 : (T.history N).activeStage r' ≤ embIdx E.le last := by
+      rw [hact]; exact embIdx_le E.le hr.2
     exact ⟨⟨h1, h2⟩, fun p =>
-      embed_lift_heq_S55 E ordered _ hr.1 hr.2 _ hact h1 h2 (φ p)⟩
+      embed_lift_heq E ordered _ hr.1 hr.2 _ hact h1 h2 (φ p)⟩
 
-theorem lift_uniform_S55 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem lift_uniform {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     (W : Set ℝ) (B : ℝ → Type u) (w : ∀ r : ℝ, r ∈ W → X → B r) (s : ℝ)
     (h0 : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -101,7 +102,7 @@ theorem lift_uniform_S55 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differ
   refine ⟨a, b, has, hsb, n, by simpa [F.tower.horizon_eq n] using hb, ?_⟩
   intro N hnN
   obtain ⟨first', last', ordered', φ', hφ', hT⟩ :=
-    tower_lift_transfer_S55 F.observation hnN ordered φ hφ
+    tower_lift_transfer F.observation hnN ordered φ hφ
   have hbN : ∀ r : Icc (0 : ℝ) (F.tower.history N).horizon, (r : ℝ) ∈ Ioo a b →
       (r : ℝ) ≤ (F.tower.history n).horizon := fun r hr => by
     have := F.tower.horizon_eq n

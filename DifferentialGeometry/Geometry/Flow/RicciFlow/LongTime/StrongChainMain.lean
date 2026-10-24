@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
@@ -40,7 +42,7 @@ theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthCon
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
                 G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
-              (S.state n).history.toHistory.HistoryStrongNeckFull_C12X
+              (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
@@ -51,7 +53,7 @@ theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthCon
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
               G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
-            s.history.HistoryStrongNeckFull_C12X (Fin.last s.history.eventCount) G C.epsilon x
+            s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G C.epsilon x
               s.time := by
   obtain ⟨Ftower, Fctrl⟩ := F
   change Ftower = S.tower at hTower
@@ -105,15 +107,15 @@ theorem hfull_of_stateStrong_C12X {pBase : CutoffParameters} {C : ClosedBirthCon
   refine ⟨W', hW', fun nk' hnk' => ?_⟩
   obtain ⟨nk, hnk⟩ := hrefl nk' hnk'
   obtain ⟨s', G, hGa, hGf⟩ := hneck nk hnk
-  have hK := H.toHistory.historyStrongNeckFull_restrict_C12X tH (Fin.last _) G hGf
-  have hGK := H.toHistory.incomingAgree_restrict_last_C12X tH G (t := s.time) le_rfl hGa
+  have hK := H.toHistory.historyStrongNeckFull_restrict tH (Fin.last _) G hGf
+  have hGK := H.toHistory.incomingAgree_restrict_last tH G (t := s.time) le_rfl hGa
   refine ⟨s', s16d_castSlab hstage htime G, ?_, ?_⟩
-  · exact ObservedHistory.incomingAgree_of_samePresentation_last_C12X R1
+  · exact ObservedHistory.incomingAgree_of_samePresentation_last R1
       (s16d_castSlab_heq hstage htime G) le_rfl hGK
-  · exact ObservedHistory.HistoryStrongNeckFull_C12X.of_samePresentation_C12X R1 R1.count_eq
+  · exact ObservedHistory.HistoryStrongNeckFull.of_samePresentation R1 R1.count_eq
       (s16d_castSlab_heq hstage htime G) hxH hK
 
-theorem strongCanonicalSupplyV2_of_stateStrong_C12X {pBase : CutoffParameters}
+theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
@@ -138,16 +140,16 @@ theorem strongCanonicalSupplyV2_of_stateStrong_C12X {pBase : CutoffParameters}
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
                 G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
-              (S.state n).history.toHistory.HistoryStrongNeckFull_C12X
+              (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
-    StrongCanonicalSupplyV2_C11E F q.neckRadius C.epsilon C1 C2 :=
+    strongCanonicalSupply F q.neckRadius C.epsilon C1 C2 :=
   strongCanonicalSupplyV2_of_towerFull_C12X
-    (hfull_of_stateStrong_C12X S F hTower q hpref C1 C2 hstrong)
+    (hfull_of_stateStrong S F hTower q hpref C1 C2 hstrong)
 
-theorem exists_w1_params_strong_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (hP3 : CollarWindowSupply_C11E.{u} pBase)
-    (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
+    (hP3 : CollarWindowSupply.{u} pBase)
+    (hprof : ModelConstraintsSupply pBase εProf.{u})
     (hstrong : ∀ n : ℕ, ∀ t : Icc (0 : ℝ) (S.state n).history.toHistory.horizon,
       (t : ℝ) < preparedSpatialHorizon n →
       (S.state n).history.time ((S.state n).history.toHistory.activeStage t) < (t : ℝ) →
@@ -167,33 +169,33 @@ theorem exists_w1_params_strong_C12X {pBase : CutoffParameters} {C : ClosedBirth
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
                 G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
-              (S.state n).history.toHistory.HistoryStrongNeckFull_C12X
+              (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
-      (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
+      (records : CutoffRecords F q) (ε C1 C2 : ℝ),
       F.tower = S.tower ∧ ε = C.epsilon ∧
       (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
         q.modelOrder = pBase.modelOrder ∧ q.modelAccuracy = pBase.modelAccuracy) ∧
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t) ∧
-      CanonicalConstantsSupply_C11S ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t) ∧
+      CanonicalConstantsSupply ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
       AntitoneOn q.delta (Ici 0) ∧ AntitoneOn q.neckRadius (Ici 0) ∧
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 ∧
+      HistoryCanonicalSupply F q.neckRadius ε C1 C2 ∧
       (∀ n i b, ((records n i).static b).hasCanonicalWindow) ∧
       (∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
         (F.tower.history n).NoncollapsedBefore (κ t) ε t) ∧
-      Tendsto q.delta atTop (𝓝 0) ∧ RecentCutoffSupply_C11S records ∧
-      CollarWindowSupply_C11E.{u} q ∧ ModelConstraintsSupply_C11E q εProf_C11E.{u} ∧
-      ConeEpsilonSupply_C11E ε ∧ StrongCanonicalSupplyV2_C11E F q.neckRadius ε C1 C2 := by
+      Tendsto q.delta atTop (𝓝 0) ∧ RecentCutoffSupply records ∧
+      CollarWindowSupply.{u} q ∧ ModelConstraintsSupply q εProf.{u} ∧
+      ConeEpsilonSupply ε ∧ strongCanonicalSupply F q.neckRadius ε C1 C2 := by
   obtain ⟨F, q, κ, records, hTower, hstatic, hκ, hκanti, hδanti, hρanti, hpref, -, hcan, hwin,
     hnc, -, hδlim, hrecent⟩ := S.exists_surgery_with_spatial_control_and_decay
   obtain ⟨hfixed, hrad, hord, hacc, -⟩ := hstatic
   refine ⟨F, q, κ, records, C.epsilon, max C.C1s C.Cbirth,
     max C.C2s (max C.Cbirth (C.Cgrad : ℝ)), hTower, rfl, ⟨hfixed, hrad, hord, hacc⟩, fun t ht => ?_,
-    canonicalConstantsSupply_of_closedBirthConstants_C11A C, hκ, hκanti, hδanti, hρanti,
-    hcan, hwin, hnc, hδlim, hrecent, collarWindowSupply_of_static_C11P2 hfixed hrad hP3,
-    modelConstraintsSupply_of_static_C11P2 hacc hord hrad hprof,
-    coneEpsilonSupply_of_closedBirth_C11P2 C,
-    strongCanonicalSupplyV2_of_stateStrong_C12X S F hTower q (fun n t ht => (hpref n t ht).2.1)
+    canonicalConstantsSupply_of_closedBirthConstants C, hκ, hκanti, hδanti, hρanti,
+    hcan, hwin, hnc, hδlim, hrecent, collarWindowSupply_of_static hfixed hrad hP3,
+    modelConstraintsSupply_of_static hacc hord hrad hprof,
+    coneEpsilonSupply_of_closedBirth C,
+    strongCanonicalSupply_of_stateStrong S F hTower q (fun n t ht => (hpref n t ht).2.1)
       _ _ hstrong⟩
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1

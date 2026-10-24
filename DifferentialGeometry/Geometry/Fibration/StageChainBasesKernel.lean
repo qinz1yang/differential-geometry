@@ -17,7 +17,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem ker_mfderiv_comp_eq_of_left_inverse_BAS {E H' : Type*} [NormedAddCommGroup E]
+theorem ker_mfderiv_comp_eq_of_left_inverse {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {F G : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] {f : M → F} {Θ : F → G}
@@ -44,16 +44,16 @@ theorem ker_mfderiv_comp_eq_of_left_inverse_BAS {E H' : Type*} [NormedAddCommGro
   · intro h
     rw [h1, ContinuousLinearMap.comp_apply, h, map_zero]
 
-theorem ker_mfderiv_final_of_patch_BAS {E H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ker_mfderiv_of_patch {E H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] {H E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] (Z : Set H) (u : H →L[ℝ] E') (vm : H →L[ℝ] ℝ)
     (R ℓ : ℝ) (Θ : H → H) (φ : E' → H) {f : M → H} {p : M} (hfc : Continuous f)
     (hfd : MDifferentiableAt I 𝓘(ℝ, H) f p) (hΘ : DifferentiableAt ℝ Θ (f p))
     (hret : ∀ w, u (Θ w) = u w) (hφ : ContDiffOn ℝ ∞ φ (ball (0 : E') (11 / 2 * ℓ)))
-    (hinv : InvOn φ (R⁻¹ • u) (markedPatch_BPRE Z u vm R ℓ) (ball (0 : E') (11 / 2 * ℓ)))
-    (hmaps : MapsTo (R⁻¹ • u) (markedPatch_BPRE Z u vm R ℓ) (ball (0 : E') (11 / 2 * ℓ)))
-    (hp : f p ∈ markedPatch_BPRE Z u vm R ℓ) (hZ : ∀ᶠ q in 𝓝 p, f q ∈ Z) :
+    (hinv : InvOn φ (R⁻¹ • u) (markedPatch Z u vm R ℓ) (ball (0 : E') (11 / 2 * ℓ)))
+    (hmaps : MapsTo (R⁻¹ • u) (markedPatch Z u vm R ℓ) (ball (0 : E') (11 / 2 * ℓ)))
+    (hp : f p ∈ markedPatch Z u vm R ℓ) (hZ : ∀ᶠ q in 𝓝 p, f q ∈ Z) :
     LinearMap.ker (mfderiv I 𝓘(ℝ, H) (Θ ∘ f) p).toLinearMap =
       LinearMap.ker (mfderiv I 𝓘(ℝ, H) f p).toLinearMap := by
   let κ : H →L[ℝ] E' := R⁻¹ • u
@@ -63,9 +63,9 @@ theorem ker_mfderiv_final_of_patch_BAS {E H' : Type*} [NormedAddCommGroup E] [No
     (hκ (f p)).symm ▸ hmaps hp
   have hφd : DifferentiableAt ℝ φ (κ (Θ (f p))) :=
     (hφ.contDiffAt (isOpen_ball.mem_nhds hb)).differentiableAt (by decide)
-  have hmark : ∀ᶠ q in 𝓝 p, f q ∈ markedCondition_BPRE u vm R ℓ :=
-    hfc.continuousAt.eventually_mem ((isOpen_markedCondition_BPRE u vm R ℓ).mem_nhds hp.2)
-  exact ker_mfderiv_comp_eq_of_left_inverse_BAS hfd hΘ
+  have hmark : ∀ᶠ q in 𝓝 p, f q ∈ markedCondition u vm R ℓ :=
+    hfc.continuousAt.eventually_mem ((isOpen_markedCondition u vm R ℓ).mem_nhds hp.2)
+  exact ker_mfderiv_comp_eq_of_left_inverse hfd hΘ
     (hφd.comp _ κ.differentiableAt)
     ((hZ.and hmark).mono fun q hq =>
       (congrArg φ (hκ (f q))).trans (hinv.1 ⟨hq.1, hq.2⟩))
@@ -78,139 +78,139 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem final_eq_comp_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3) :
+theorem eq_comp (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3) :
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p)) =
-      C.Θ_BAS st ∘ C.stageMap_BAS st :=
-  funext (C.final_factor_BAS st)
+      C.laterTransport st ∘ C.stageMap st :=
+  funext (C.factor st)
 
-theorem eventually_mem_zeroSet_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (st : Fin 3) {p : X} (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets st) :
-    ∀ᶠ q in 𝓝 p, C.stageMap_BAS st q ∈ (C.slot st).zeroSet :=
-  Filter.eventually_of_mem ((isOpen_gafStagePlateau_BAS P.toLocalChartPackets st).mem_nhds hp)
-    fun _ hq => C.plat_mem_zeroSet_BAS hq
+theorem eventually_mem_zeroSet (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+    (st : Fin 3) {p : X} (hp : p ∈ gafStagePlateau P.toLocalChartPackets st) :
+    ∀ᶠ q in 𝓝 p, C.stageMap st q ∈ (C.slot st).zeroSet :=
+  Filter.eventually_of_mem ((isOpen_gafStagePlateau P.toLocalChartPackets st).mem_nhds hp)
+    fun _ hq => C.plat_mem_zeroSet hq
 
-theorem domain5_subset_carrier_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem domain5_subset_carrier (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (st : Fin 3) :
-    gafStageDomain5_BAS P.toLocalChartPackets st ⊆ C.carrier_BAS st := fun _ hp =>
-  ⟨gafStageDomain5_subset_plateau_BAS P.toLocalChartPackets (zero_le_one.trans C.std.2.1) st hp,
-    C.stageMap_mem_markedBase_R74 st hp⟩
+    gafStageDomain5 P.toLocalChartPackets st ⊆ C.carrier st := fun _ hp =>
+  ⟨gafStageDomain5_subset_plateau P.toLocalChartPackets (zero_le_one.trans C.std.2.1) st hp,
+    C.stageMap_mem_markedBase st hp⟩
 
 end Gaf02Chain
 
 namespace Gaf02Bases
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
 
-theorem ker_final_circle_BAS (B : Gaf02Bases C R)
+theorem ker_circle (B : Gaf02Bases C R)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
-    (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets 0)
-    (hpj : C.stageMap_BAS 0 p ∈ C.circlePatch_BAS j) :
+    (hp : p ∈ gafStagePlateau P.toLocalChartPackets 0)
+    (hpj : C.stageMap 0 p ∈ C.circlePatch j) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS 0) p).toLinearMap := by
-  rw [C.final_eq_comp_BAS 0]
-  exact ker_mfderiv_final_of_patch_BAS (C.slot 0).zeroSet (gafCircleVector P.toLocalChartPackets j)
-    (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 (C.Θ_BAS 0) (B.circle.chart j)
-    (C.stageMap_contMDiff_BAS 0).continuous
-    ((C.stageMap_contMDiff_BAS 0).mdifferentiableAt (by simp))
-    ((C.contDiffAt_theta_BAS 0 p).differentiableAt (by simp))
-    (fun w => (C.theta_retains_circle_BAS j w).1) (B.circle.spec.patch j).2.1
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap 0) p).toLinearMap := by
+  rw [C.eq_comp 0]
+  exact ker_mfderiv_of_patch (C.slot 0).zeroSet (gafCircleVector P.toLocalChartPackets j)
+    (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 (C.laterTransport 0) (B.circle.chart j)
+    (C.stageMap_contMDiff 0).continuous
+    ((C.stageMap_contMDiff 0).mdifferentiableAt (by simp))
+    ((C.contDiffAt_theta 0 p).differentiableAt (by simp))
+    (fun w => (C.theta_retains_circle j w).1) (B.circle.spec.patch j).2.1
     (B.circle.spec.patch j).2.2.1 (B.circle.spec.patch j).1.mapsTo hpj
-    (C.eventually_mem_zeroSet_BAS 0 hp)
+    (C.eventually_mem_zeroSet 0 hp)
 
-theorem ker_final_edge_BAS (B : Gaf02Bases C R) (j : P.edge.finite_centres.toFinset) {p : X}
-    (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets 1)
-    (hpj : C.stageMap_BAS 1 p ∈ C.edgePatch_BAS j) :
+theorem ker_edge (B : Gaf02Bases C R) (j : P.edge.finite_centres.toFinset) {p : X}
+    (hp : p ∈ gafStagePlateau P.toLocalChartPackets 1)
+    (hpj : C.stageMap 1 p ∈ C.edgePatch j) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS 1) p).toLinearMap := by
-  rw [C.final_eq_comp_BAS 1]
-  exact ker_mfderiv_final_of_patch_BAS (C.slot 1).zeroSet
-    (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-    (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ (C.Θ_BAS 1) (B.edge.chart j)
-    (C.stageMap_contMDiff_BAS 1).continuous
-    ((C.stageMap_contMDiff_BAS 1).mdifferentiableAt (by simp))
-    ((C.contDiffAt_theta_BAS 1 p).differentiableAt (by simp))
-    (fun w => (C.theta_retains_edgeAxis_BAS j w).1) (B.edge.spec.patch j).2.1
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap 1) p).toLinearMap := by
+  rw [C.eq_comp 1]
+  exact ker_mfderiv_of_patch (C.slot 1).zeroSet
+    (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ (C.laterTransport 1) (B.edge.chart j)
+    (C.stageMap_contMDiff 1).continuous
+    ((C.stageMap_contMDiff 1).mdifferentiableAt (by simp))
+    ((C.contDiffAt_theta 1 p).differentiableAt (by simp))
+    (fun w => (C.theta_retains_edgeAxis j w).1) (B.edge.spec.patch j).2.1
     (B.edge.spec.patch j).2.2.1 (B.edge.spec.patch j).1.mapsTo hpj
-    (C.eventually_mem_zeroSet_BAS 1 hp)
+    (C.eventually_mem_zeroSet 1 hp)
 
-theorem ker_final_slim_BAS (B : Gaf02Bases C R) (j : P.slim.finite_centres.toFinset) {p : X}
-    (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets 2)
-    (hpj : C.stageMap_BAS 2 p ∈ C.slimPatch_BAS j) :
+theorem ker_slim (B : Gaf02Bases C R) (j : P.slim.finite_centres.toFinset) {p : X}
+    (hp : p ∈ gafStagePlateau P.toLocalChartPackets 2)
+    (hpj : C.stageMap 2 p ∈ C.slimPatch j) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS 2) p).toLinearMap := by
-  rw [C.final_eq_comp_BAS 2]
-  exact ker_mfderiv_final_of_patch_BAS (C.slot 2).zeroSet
-    (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-    (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) (C.Θ_BAS 2) (B.slim.chart j)
-    (C.stageMap_contMDiff_BAS 2).continuous
-    ((C.stageMap_contMDiff_BAS 2).mdifferentiableAt (by simp))
-    ((C.contDiffAt_theta_BAS 2 p).differentiableAt (by simp))
-    (fun w => by rw [C.theta_two_eq_id_BAS]; rfl) (B.slim.spec.patch j).2.1
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap 2) p).toLinearMap := by
+  rw [C.eq_comp 2]
+  exact ker_mfderiv_of_patch (C.slot 2).zeroSet
+    (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) (C.laterTransport 2) (B.slim.chart j)
+    (C.stageMap_contMDiff 2).continuous
+    ((C.stageMap_contMDiff 2).mdifferentiableAt (by simp))
+    ((C.contDiffAt_theta 2 p).differentiableAt (by simp))
+    (fun w => by rw [C.theta_two_eq_id]; rfl) (B.slim.spec.patch j).2.1
     (B.slim.spec.patch j).2.2.1 (B.slim.spec.patch j).1.mapsTo hpj
-    (C.eventually_mem_zeroSet_BAS 2 hp)
+    (C.eventually_mem_zeroSet 2 hp)
 
-theorem ker_final_eq_BAS (B : Gaf02Bases C R) (st : Fin 3) {p : X}
-    (hp : p ∈ C.carrier_BAS st) :
+theorem ker_eq (B : Gaf02Bases C R) (st : Fin 3) {p : X}
+    (hp : p ∈ C.carrier st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS st) p).toLinearMap := by
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap st) p).toLinearMap := by
   rcases (by decide : ∀ s : Fin 3, s = 0 ∨ s = 1 ∨ s = 2) st with rfl | rfl | rfl
-  · have hm : C.stageMap_BAS 0 p ∈ ⋃ j, C.circlePatch_BAS j := hp.2
-    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_final_circle_BAS j hp.1 hj
-  · have hm : C.stageMap_BAS 1 p ∈ ⋃ j, C.edgePatch_BAS j := hp.2
-    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_final_edge_BAS j hp.1 hj
-  · have hm : C.stageMap_BAS 2 p ∈ ⋃ j, C.slimPatch_BAS j := hp.2
-    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_final_slim_BAS j hp.1 hj
+  · have hm : C.stageMap 0 p ∈ ⋃ j, C.circlePatch j := hp.2
+    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_circle j hp.1 hj
+  · have hm : C.stageMap 1 p ∈ ⋃ j, C.edgePatch j := hp.2
+    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_edge j hp.1 hj
+  · have hm : C.stageMap 2 p ∈ ⋃ j, C.slimPatch j := hp.2
+    exact (mem_iUnion.mp hm).elim fun j hj => B.ker_slim j hp.1 hj
 
 theorem mfderiv_final_eq_zero_iff_BAS (B : Gaf02Bases C R) {st : Fin 3} {p : X}
-    (hp : p ∈ C.carrier_BAS st) {v : TangentSpace 𝓘(ℝ, E3) p} :
+    (hp : p ∈ C.carrier st) {v : TangentSpace 𝓘(ℝ, E3) p} :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p v = 0 ↔
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (C.stageMap_BAS st) p v = 0 := by
-  have h := congrArg (fun K => v ∈ K) (B.ker_final_eq_BAS st hp)
+        (C.stageMap st) p v = 0 := by
+  have h := congrArg (fun K => v ∈ K) (B.ker_eq st hp)
   simpa only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, eq_iff_iff] using h
 
-theorem ker_final_eq_domain5_BAS (B : Gaf02Bases C R) (st : Fin 3) {p : X}
-    (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st) :
+theorem ker_eq_domain5 (B : Gaf02Bases C R) (st : Fin 3) {p : X}
+    (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS st) p).toLinearMap :=
-  B.ker_final_eq_BAS st (C.domain5_subset_carrier_BAS st hp)
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap st) p).toLinearMap :=
+  B.ker_eq st (C.domain5_subset_carrier st hp)
 
 end Gaf02Bases
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem ker_final_eq_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (st : Fin 3) {p : X} (hp : p ∈ C.carrier_BAS st) :
+theorem ker_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+    (R : Gaf02RoughData C) (st : Fin 3) {p : X} (hp : p ∈ C.carrier st) :
     LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (fun q =>
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p).toLinearMap =
       LinearMap.ker (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace
-        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap_BAS st) p).toLinearMap :=
-  (C.gaf02Bases_BAS R).ker_final_eq_BAS st hp
+        (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (C.stageMap st) p).toLinearMap :=
+  (C.gaf02Bases R).ker_eq st hp
 
 end Gaf02Chain
 

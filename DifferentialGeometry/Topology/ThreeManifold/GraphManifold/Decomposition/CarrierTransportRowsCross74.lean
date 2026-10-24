@@ -12,15 +12,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0 diskChartsEdges_FC39P0
+attribute [local instance] diskChartsBase diskChartsEdges
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-def FC39RowsV2.transportCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} (Rw : FC39RowsV2 W₀ E) :
-    FC39RowsV2 W₁ (E.transport74 e) where
+def Rows.transportCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    {E : BoundaryTori W₀ n} (Rw : Rows W₀ E) :
+    Rows W₁ (E.transport74 e) where
   zero := Rw.zero.mapCarrier74 e
   cusp := Rw.cusp.mapCarrier74 e
   slim := Rw.slim.mapCarrier74 e
@@ -33,33 +33,33 @@ def FC39RowsV2.transportCross74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mode
 section Projections
 
 variable (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) {E : BoundaryTori W₀ n}
-  (Rw : FC39RowsV2 W₀ E)
+  (Rw : Rows W₀ E)
 
-theorem FC39RowsV2.transportCross74_zero :
+theorem Rows.transportCross74_zero :
     (Rw.transportCross74 e).zero = Rw.zero.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_cusp :
+theorem Rows.transportCross74_cusp :
     (Rw.transportCross74 e).cusp = Rw.cusp.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_slim :
+theorem Rows.transportCross74_slim :
     (Rw.transportCross74 e).slim = Rw.slim.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_edge :
+theorem Rows.transportCross74_edge :
     (Rw.transportCross74 e).edge = Rw.edge.mapCarrierCross74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_circle :
+theorem Rows.transportCross74_circle :
     (Rw.transportCross74 e).circle = Rw.circle.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_junctions :
+theorem Rows.transportCross74_junctions :
     (Rw.transportCross74 e).junctions = Rw.junctions.mapCarrierCross74 e :=
   rfl
 
-theorem FC39RowsV2.transportCross74_sets :
+theorem Rows.transportCross74_sets :
     (⋃ i, range ((Rw.transportCross74 e).zero.piece i).map) =
         e '' ⋃ i, range (Rw.zero.piece i).map ∧
       (Rw.transportCross74 e).slim.union = e '' Rw.slim.union ∧
@@ -78,4 +78,4 @@ theorem FC39RowsV2.transportCross74_sets :
 
 end Projections
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry
 
 section Faces
 
-theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
+theorem volume_convexHull_inter_eq_zero {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
     volume (convexHull ℝ (s : Set ℂ) ∩ convexHull ℝ (t : Set ℂ)) = 0 := by
@@ -44,46 +44,46 @@ theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComp
   exact measure_mono_null (hsub.trans (convexHull_subset_affineSpan _))
     (Measure.addHaar_affineSubspace (E := ℂ) volume _ hspan)
 
-theorem aedisjoint_openFace_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
+theorem aedisjoint_openFace {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
-    AEDisjoint volume (openFace_AREA s) (openFace_AREA t) :=
+    AEDisjoint volume (openFace s) (openFace t) :=
   measure_mono_null (inter_subset_inter (sdiff_subset.trans interior_subset)
-    (sdiff_subset.trans interior_subset)) (volume_convexHull_inter_eq_zero_AREA hs ht hcs hct hne)
+    (sdiff_subset.trans interior_subset)) (volume_convexHull_inter_eq_zero hs ht hcs hct hne)
 
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem sum_faces_area_le_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem sum_faces_area_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h)
+    (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h)
     {u : ℂ → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     {κ : Type*} [Fintype κ] (face : κ → Finset ℂ)
     (hface : ∀ k, face k ∈ T.faces ∧ (face k).card = 3) (hfinj : Function.Injective face) :
-    ∑ k, riemannianArea g u (α '' openFace_AREA (face k)) ≤
+    ∑ k, riemannianArea g u (α '' openFace (face k)) ≤
       riemannianArea g u (closedBall 0 1) := by
   obtain ⟨K, hK⟩ := hprep.alpha_lip
   obtain ⟨Φ, hΦ, heΦ⟩ := hK.extend_finite_dimension (E' := ℂ)
-  have hτS (k : κ) : openFace_AREA (face k) ⊆ T.space :=
-    openFace_subset_space_AREA (hface k).1
-  have hBsub (k : κ) : α '' openFace_AREA (face k) ⊆ closedBall 0 1 :=
+  have hτS (k : κ) : openFace (face k) ⊆ T.space :=
+    openFace_subset_space (hface k).1
+  have hBsub (k : κ) : α '' openFace (face k) ⊆ closedBall 0 1 :=
     (hprep.alpha_bij.mapsTo.mono_left (hτS k)).image_subset
-  have hBm (k : κ) : MeasurableSet (α '' openFace_AREA (face k)) :=
-    MeasurableSet.image_of_continuousOn_injOn (β := ℂ) (s := openFace_AREA (face k)) (f := α)
-      (isOpen_openFace_AREA (face k)).measurableSet
+  have hBm (k : κ) : MeasurableSet (α '' openFace (face k)) :=
+    MeasurableSet.image_of_continuousOn_injOn (β := ℂ) (s := openFace (face k)) (f := α)
+      (isOpen_openFace (face k)).measurableSet
       (hK.continuousOn.mono (hτS k)) (hprep.alpha_bij.injOn.mono (hτS k))
-  have hd : Pairwise (fun i j => AEDisjoint volume (α '' openFace_AREA (face i))
-      (α '' openFace_AREA (face j))) := by
+  have hd : Pairwise (fun i j => AEDisjoint volume (α '' openFace (face i))
+      (α '' openFace (face j))) := by
     intro i j hij
-    have hnull := aedisjoint_openFace_AREA (hface i).1 (hface j).1 (hface i).2 (hface j).2
+    have hnull := aedisjoint_openFace (hface i).1 (hface j).1 (hface i).2 (hface j).2
       (hfinj.ne hij)
-    have himg : volume (α '' (openFace_AREA (face i) ∩ openFace_AREA (face j))) = 0 := by
+    have himg : volume (α '' (openFace (face i) ∩ openFace (face j))) = 0 := by
       rw [(heΦ.mono (inter_subset_left.trans (hτS i))).image_eq]
       exact DifferentialGeometry.Analysis.volume_image_eq_zero_of_lipschitz hΦ hnull
     refine measure_mono_null ?_ himg
@@ -94,7 +94,7 @@ theorem sum_faces_area_le_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
   have hint : IntegrableOn (riemannianAreaDensity g u) (closedBall 0 1) :=
     integrableOn_riemannianAreaDensity_of_lipschitz g hu _
-  rw [← riemannianArea_finite_decomposition g u (fun k => α '' openFace_AREA (face k)) hBm hd
+  rw [← riemannianArea_finite_decomposition g u (fun k => α '' openFace (face k)) hBm hd
     (hint.mono_set (iUnion_subset hBsub))]
   exact setIntegral_mono_set (E := ℝ) hint (Eventually.of_forall (riemannianAreaDensity_nonneg g u))
     (LE.le.eventuallySubset (iUnion_subset hBsub))
@@ -103,7 +103,7 @@ end Faces
 
 section Algebra
 
-theorem caps_area_le_two_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
+theorem caps_area_le_two {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
     (hmult : ∀ k, mp k + mm k ≤ 2) (ha : ∀ k, 0 ≤ a k) (hsum : ∑ k, a k ≤ B)
     (hp : Xp = ∑ k, mp k * a k) (hm : Xm = ∑ k, mm k * a k) : Xp + Xm ≤ 2 * B := by
   have h1 : Xp + Xm = ∑ k, (mp k + mm k) * a k := by
@@ -115,7 +115,7 @@ theorem caps_area_le_two_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {
     _ = 2 * ∑ k, a k := (Finset.mul_sum _ _ _).symm
     _ ≤ 2 * B := mul_le_mul_of_nonneg_left hsum zero_le_two
 
-theorem caps_multiplicity_extremal_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
+theorem caps_multiplicity_extremal {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {Xp Xm B : ℝ}
     (hmult : ∀ k, mp k + mm k ≤ 2) (ha : ∀ k, 0 ≤ a k) (hsum : ∑ k, a k ≤ B)
     (hp : Xp = ∑ k, mp k * a k) (hm : Xm = ∑ k, mm k * a k) (heq : Xp + Xm = 2 * B) :
     ∑ k, a k = B ∧ ∀ k, 0 < a k → mp k + mm k = 2 := by
@@ -151,23 +151,23 @@ universe v
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem caps_diskArea_le_two_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem caps_diskArea_le_two (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h) {C : ℝ≥0}
+    (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) {C : ℝ≥0}
     (hf : ∀ x y : closedDisk, riemannianEDistOf g (f x) (f y) ≤ (C : ℝ≥0∞) * edist x y)
     {κ : Type*} [Fintype κ] (face : κ → Finset ℂ)
     (hface : ∀ k, face k ∈ T.faces ∧ (face k).card = 3) (hfinj : Function.Injective face)
     {ap am : closedDisk → M} (mp mm : κ → ℝ) (hmult : ∀ k, mp k + mm k ≤ 2)
     (hp : riemannianDiskArea g ap = ∑ k, mp k *
-      riemannianArea g (diskExtension f) (α '' openFace_AREA (face k)))
+      riemannianArea g (diskExtension f) (α '' openFace (face k)))
     (hm : riemannianDiskArea g am = ∑ k, mm k *
-      riemannianArea g (diskExtension f) (α '' openFace_AREA (face k))) :
+      riemannianArea g (diskExtension f) (α '' openFace (face k))) :
     riemannianDiskArea g ap + riemannianDiskArea g am ≤ 2 * riemannianDiskArea g f :=
-  caps_area_le_two_AREA mp mm _ hmult (fun _ => riemannianArea_nonneg g _ _)
-    (sum_faces_area_le_AREA g hprep (diskExtension_riemannian_lipschitz g hf) face hface hfinj)
+  caps_area_le_two mp mm _ hmult (fun _ => riemannianArea_nonneg g _ _)
+    (sum_faces_area_le g hprep (diskExtension_riemannian_lipschitz g hf) face hface hfinj)
     hp hm
 
 end Hcaps

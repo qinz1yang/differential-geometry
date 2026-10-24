@@ -13,7 +13,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Tensor.Mixed.Field
+import DifferentialGeometry.Geometry.TensorField.Mixed.Field
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

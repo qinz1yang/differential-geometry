@@ -47,7 +47,7 @@ import Mathlib.Combinatorics.Graph.Maps
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Finite.Sigma
+import Mathlib.Basic.Finite.Sigma
 import Mathlib.Data.Nat.Nth
 import Mathlib.Dynamics.Flow
 import Mathlib.Geometry.Euclidean.Inversion.Basic
@@ -90,7 +90,7 @@ open Set Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology
 
-theorem connectedComponentIn_range_family_LTP4 {E : Type*} [TopologicalSpace E] [T2Space E]
+theorem connectedComponentIn_range_family {E : Type*} [TopologicalSpace E] [T2Space E]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
     (g : ι × Torus → E) (hg : Continuous g) (hinj : Function.Injective g) (j : ι) (z₀ : Torus) :
     connectedComponentIn (range g) (g (j, z₀)) = range (fun z : Torus => g (j, z)) := by

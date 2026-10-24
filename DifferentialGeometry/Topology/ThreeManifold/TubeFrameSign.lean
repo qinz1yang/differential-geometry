@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.Interval.TangentLift

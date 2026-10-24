@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

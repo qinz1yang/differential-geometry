@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 
 noncomputable section
 open Set Filter Topology

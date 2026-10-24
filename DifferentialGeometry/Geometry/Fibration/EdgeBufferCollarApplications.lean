@@ -55,8 +55,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem edp03_efree_C14
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem efree
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
@@ -86,24 +86,24 @@ theorem edp03_efree_C14
         9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
   intro η t H₀ Y
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨hY8, hηs, hHs, hder, hQ⟩ := edp03_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
-  refine ⟨hY8, hηs, hHs, fun p hp ht => ?_, hder, hQ, fun p hp => edgeRowHeight_le_two_EDP3 hΔ0 hp,
-    fun p hp => edgeRowHeight_eq_self_EDP3 hΔ0 hp, fun p hp ht1 ht2 => ?_⟩
+  obtain ⟨hY8, hηs, hHs, hder, hQ⟩ := edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
+  refine ⟨hY8, hηs, hHs, fun p hp ht => ?_, hder, hQ, fun p hp => edgeRowHeight_le_two hΔ0 hp,
+    fun p hp => edgeRowHeight_eq_self hΔ0 hp, fun p hp ht1 ht2 => ?_⟩
   · exact L.edge.contMDiffAt_height_of_collar hj hp.1 (by linarith [hp.2.1]) ht
       (by linarith [hp.2.2])
-  · obtain ⟨hratio, hco⟩ := L.edge.collar_conorm_phys_EDP3 hγc hγc1 hβc1 hΔ0 hj hp.1 hp.2.1 ht1 ht2
-    obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm_EDP3 hγc hγc1 hβc1 hΔ0 hj hp.1 hp.2.1 ht1
+  · obtain ⟨hratio, hco⟩ := L.edge.collar_conorm_phys hγc hγc1 hβc1 hΔ0 hj hp.1 hp.2.1 ht1 ht2
+    obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hp.1 hp.2.1 ht1
       ht2
     refine ⟨hratio, hev, hD, ?_, hco⟩
-    refine surjective_of_conorm_pos_EDP6
+    refine surjective_of_conorm_pos
       (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p).toLinearMap (fun ξ hξ => ?_)
     obtain ⟨W, -, -, h9⟩ := hco ξ hξ
     exact ⟨W, by
       change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ
       linarith⟩
 
-theorem edp03_efree_staged_EDP3 (P : C14PreFinal)
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
+theorem efree_staged (P : C14Pre)
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)
     {j : X} (hj : j ∈ L.edge.centres) :
     let η := L.edge.coord j
@@ -130,6 +130,6 @@ theorem edp03_efree_staged_EDP3 (P : C14PreFinal)
           inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ ∧
         9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
   obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := c14_edp03_params_EDP3 P.toC14PreSplit
-  exact edp03_efree_C14 L hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj
+  exact efree L hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj
 
 end DifferentialGeometry.Geometry.Collapse

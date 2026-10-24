@@ -15,7 +15,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem exists_arc_of_plane_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσe : IsEmbedding σ)
+theorem exists_arc_of_plane {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσe : IsEmbedding σ)
     (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H} (hOσ : IsOpen Oσ)
     (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2} (hP : IsOpen P)
     (h0 : (0 : E2) ∈ P) (hu : ContDiffOn ℝ ∞ u P) (hw : ContDiffOn ℝ ∞ w P) (hu0 : u 0 = 0)
@@ -30,7 +30,7 @@ theorem exists_arc_of_plane_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσ
       (∀ z, z ∈ T ∩ O₀ → ∃ x ∈ N, σ x = z) ∧ (∀ x ∈ N, σ x ∈ O₀) ∧
       (∀ x ∈ N, u x = 0 → w x ∈ Ioo (-ε) ε ∧ c (w x) = x) := by
   obtain ⟨ε, N, c, hε, hN, h0N, hNP, hc, hc0, hprop, hback, hder⟩ :=
-    exists_curve_of_independent_BCF hP h0 hu hw hu0 hw0 hind
+    exists_curve_of_independent hP h0 hu hw hu0 hw0 hind
   obtain ⟨G, hG, hGN⟩ := hσe.isInducing.isOpen_iff.mp hN
   have hJ : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
   have hσat : ∀ x, DifferentiableAt ℝ σ x := fun x => (hσ.differentiable (by simp)) x
@@ -90,16 +90,16 @@ theorem exists_arc_of_plane_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ) (hσ
       rw [hrange] at this
       exact this.2
 
-theorem exists_halfChart_of_plane_corner_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
+theorem exists_halfChart_of_plane_corner {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H}
     (hOσ : IsOpen Oσ) (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2}
     (hP : IsOpen P) (h0 : (0 : E2) ∈ P) (hu : ContDiffOn ℝ ∞ u P) (hw : ContDiffOn ℝ ∞ w P)
     (hu0 : u 0 = 0) (hw0 : w 0 = 0)
     (hind : Injective fun v : E2 => (fderiv ℝ u 0 v, fderiv ℝ w 0 v))
     (hZ : ∀ x ∈ P, σ x ∈ T ↔ (u x = 0 ∧ w x ≤ 0)) :
-    ∃ (B : Set H) (d : HalfChart_BCF B T), σ 0 ∈ d.O ∧ d.L (σ 0) + d.κ = 0 := by
+    ∃ (B : Set H) (d : HalfChart B T), σ 0 ∈ d.O ∧ d.L (σ 0) + d.κ = 0 := by
   obtain ⟨ε, c, N, O₀, hε, hN, hNP, h0N, hO₀, h0O, hc0, hτ, hd, hloc, hprop, hT1, hNO, hback⟩ :=
-    exists_arc_of_plane_BCF hσ hσe hσd hOσ hrange hTB hP h0 hu hw hu0 hw0 hind
+    exists_arc_of_plane hσ hσe hσd hOσ hrange hTB hP h0 hu hw hu0 hw0 hind
   have hJ : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
   have hτ0 : σ (c 0) = σ 0 := by rw [hc0]
   have hT : T ∩ O₀ = (fun t => σ (c t)) '' (Ioo (-ε) ε ∩ Iic 0) ∩ O₀ := by
@@ -117,9 +117,9 @@ theorem exists_halfChart_of_plane_corner_BCF {σ : E2 → H} (hσ : ContDiff ℝ
       refine ⟨?_, hzO⟩
       exact (hZ (c t) (hNP hcN)).mpr ⟨hcu, by rw [hcw]; exact ht0⟩
   obtain ⟨L, κ, π, W, V, O, hW, hV, hVW, hπ, hcoord, hπO, hO, h0O', hTO, hLκ⟩ :=
-    exists_halfChart_data_corner_BCF (J := Ioo (-ε) ε) isOpen_Ioo hJ hτ hloc hd hO₀
+    exists_halfChart_data_corner (J := Ioo (-ε) ε) isOpen_Ioo hJ hτ hloc hd hO₀
       (by rw [hτ0]; exact h0O) hT
-  refine ⟨T ∪ π '' W, HalfChart_BCF.ofData_BCF L κ π W V O hW hV hVW hπ hcoord hπO hO hTO, ?_, ?_⟩
+  refine ⟨T ∪ π '' W, HalfChart.ofData L κ π W V O hW hV hVW hπ hcoord hπO hO hTO, ?_, ?_⟩
   · change σ 0 ∈ O
     have : (fun t => σ (c t)) 0 = σ 0 := by simp [hc0]
     rw [← this]
@@ -129,16 +129,16 @@ theorem exists_halfChart_of_plane_corner_BCF {σ : E2 → H} (hσ : ContDiff ℝ
     rw [← this]
     exact hLκ
 
-theorem exists_halfChart_of_plane_interior_BCF {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
+theorem exists_halfChart_of_plane_interior {σ : E2 → H} (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) {T Bs₀ Oσ : Set H}
     (hOσ : IsOpen Oσ) (hrange : range σ = Bs₀ ∩ Oσ) (hTB : T ⊆ Bs₀) {u w : E2 → ℝ} {P : Set E2}
     (hP : IsOpen P) (h0 : (0 : E2) ∈ P) (hu : ContDiffOn ℝ ∞ u P) (hw : ContDiffOn ℝ ∞ w P)
     (hu0 : u 0 = 0) (hw0 : w 0 = 0)
     (hind : Injective fun v : E2 => (fderiv ℝ u 0 v, fderiv ℝ w 0 v))
     (hZ : ∀ x ∈ P, σ x ∈ T ↔ u x = 0) :
-    ∃ (B : Set H) (d : HalfChart_BCF B T), σ 0 ∈ d.O ∧ 0 < d.L (σ 0) + d.κ := by
+    ∃ (B : Set H) (d : HalfChart B T), σ 0 ∈ d.O ∧ 0 < d.L (σ 0) + d.κ := by
   obtain ⟨ε, c, N, O₀, hε, hN, hNP, h0N, hO₀, h0O, hc0, hτ, hd, hloc, hprop, hT1, hNO, hback⟩ :=
-    exists_arc_of_plane_BCF hσ hσe hσd hOσ hrange hTB hP h0 hu hw hu0 hw0 hind
+    exists_arc_of_plane hσ hσe hσd hOσ hrange hTB hP h0 hu hw hu0 hw0 hind
   have hJ : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
   have hτ0 : σ (c 0) = σ 0 := by rw [hc0]
   have hT : T ∩ O₀ = (fun t => σ (c t)) '' Ioo (-ε) ε ∩ O₀ := by
@@ -155,9 +155,9 @@ theorem exists_halfChart_of_plane_interior_BCF {σ : E2 → H} (hσ : ContDiff �
       obtain ⟨hcN, hcu, hcw⟩ := hprop t htJ
       exact ⟨(hZ (c t) (hNP hcN)).mpr hcu, hzO⟩
   obtain ⟨L, κ, π, W, V, O, hW, hV, hVW, hπ, hcoord, hπO, hO, h0O', hTO, hLκ⟩ :=
-    exists_halfChart_data_interior_BCF (J := Ioo (-ε) ε) isOpen_Ioo hJ hτ hloc hd hO₀
+    exists_halfChart_data_interior (J := Ioo (-ε) ε) isOpen_Ioo hJ hτ hloc hd hO₀
       (by rw [hτ0]; exact h0O) hT
-  refine ⟨T ∪ π '' W, HalfChart_BCF.ofData_BCF L κ π W V O hW hV hVW hπ hcoord hπO hO hTO, ?_, ?_⟩
+  refine ⟨T ∪ π '' W, HalfChart.ofData L κ π W V O hW hV hVW hπ hcoord hπO hO hTO, ?_, ?_⟩
   · change σ 0 ∈ O
     have : (fun t => σ (c t)) 0 = σ 0 := by simp [hc0]
     rw [← this]

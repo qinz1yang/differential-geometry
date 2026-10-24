@@ -1,6 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem terminal_defect_of_flow_defect_S85 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (gbar : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
     (hconv : G.TerminalMetricConverges gbar) (z : G.terminalRegularOpen)
     (V : TangentSpace ThreeModel z) {η a' : ℝ} (ha' : a' < s)
@@ -53,14 +54,14 @@ theorem terminal_defect_of_flow_defect_S85 {P : OrientedThreeStage.{u}} {a s : �
       (𝓝 (ricciTensor gbar z V V)) := by
     rw [Metric.tendsto_nhds]
     intro ε hε
-    obtain ⟨δ, hδ, hu⟩ := ricci_inner_close_of_jet_S85 gbar z V hε
+    obtain ⟨δ, hδ, hu⟩ := ricci_inner_close_of_jet gbar z V hε
     filter_upwards [hev δ hδ] with t ht
     rw [Real.dist_eq]
     exact (hu (gt t) ht).1
   have hInn : Tendsto (fun t => (gt t).inner z V V) (𝓝[<] s) (𝓝 (gbar.inner z V V)) := by
     rw [Metric.tendsto_nhds]
     intro ε hε
-    obtain ⟨δ, hδ, hu⟩ := ricci_inner_close_of_jet_S85 gbar z V hε
+    obtain ⟨δ, hδ, hu⟩ := ricci_inner_close_of_jet gbar z V hε
     filter_upwards [hev δ hδ] with t ht
     rw [Real.dist_eq]
     exact (hu (gt t) ht).2

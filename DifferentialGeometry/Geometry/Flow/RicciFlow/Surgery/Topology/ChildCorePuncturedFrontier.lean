@@ -4,6 +4,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 import Mathlib.Order.Interval.Set.IsoIoo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

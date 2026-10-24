@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

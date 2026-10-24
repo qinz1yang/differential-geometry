@@ -18,11 +18,11 @@ section Props
 variable {W₀ P : CompactCarrier.{u}} (c : P.Carrier → W₀.Carrier)
   (L : CuspHalfSpace → P.Carrier) (φ : CuspHalfSpace → W₀.Carrier)
 
-theorem injOn_lift_S34 (hb : ∀ p ∈ cuspDomain, c (L p) = φ p)
+theorem injOn_lift (hb : ∀ p ∈ cuspDomain, c (L p) = φ p)
     (hφ : InjOn φ cuspDomain) : InjOn L cuspDomain := fun p hp q hq h =>
   hφ hp hq (by rw [← hb p hp, ← hb q hq, h])
 
-theorem isEmbedding_lift_S34 (hc : ContMDiff P.model W₀.model ∞ c)
+theorem isEmbedding_lift (hc : ContMDiff P.model W₀.model ∞ c)
     (hL : ContMDiffOn halfCollarModel P.model ∞ L cuspDomain)
     (hb : ∀ p ∈ cuspDomain, c (L p) = φ p)
     (hφ : _root_.Topology.IsEmbedding (fun p : cuspDomain => φ p)) :
@@ -33,7 +33,7 @@ theorem isEmbedding_lift_S34 (hc : ContMDiff P.model W₀.model ∞ c)
     funext fun p => hb p p.2
   rw [this]; exact hφ
 
-theorem immersion_lift_S34 (hc : ContMDiff P.model W₀.model ∞ c)
+theorem immersion_lift (hc : ContMDiff P.model W₀.model ∞ c)
     (hL : ContMDiffOn halfCollarModel P.model ∞ L cuspDomain)
     (hb : ∀ p ∈ cuspDomain, c (L p) = φ p)
     (hφ : ∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel W₀.model φ p)) :

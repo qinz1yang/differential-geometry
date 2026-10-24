@@ -10,8 +10,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Filter Topology
-open scoped Manifold ContDiff ENNReal NNReal Topology Bundle
+open Bundle Set Filter _root_.Topology
+open scoped Manifold ContDiff ENNReal NNReal _root_.Topology Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -177,7 +177,7 @@ def metricBoundsTwoPiece
   have hr : 0 < (d.chart j x).radius := (d.chart j x).radius_pos
   have hsub : Metric.ball (0 : E) ((d.chart j x).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart j x).radius :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hx : riemannianEDistOf (I := I) (X.obj j).metric
       (X.obj j).basepoint x ≤ ENNReal.ofReal (n : Real) :=
     InjectivityRadiusDecay.riemannianEDistOf_basepoint_le_of_dist_le
@@ -378,7 +378,7 @@ theorem metric_deriv_le_on_phaseBall
     d.phaseRadius_chart (I := I) hdist
   have hquarter : Metric.ball (0 : E) ((d.chart k (c k)).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart k (c k)).radius :=
-    Metric.ball_subset_ball (by linarith [(d.chart k (c k)).radius_pos])
+    _root_.Metric.ball_subset_ball (by linarith [(d.chart k (c k)).radius_pos])
   have hx : riemannianEDistOf (I := I) (X.obj k).metric
       (X.obj k).basepoint (c k) ≤ ENNReal.ofReal (n : Real) :=
     InjectivityRadiusDecay.riemannianEDistOf_basepoint_le_of_dist_le

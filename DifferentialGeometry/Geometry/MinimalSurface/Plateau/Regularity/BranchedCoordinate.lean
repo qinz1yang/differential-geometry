@@ -156,8 +156,8 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
       C * ‖z - a‖ ^ (m + 2) at hexp
   let R0 := min r₁ r₂
   have hR0 : 0 < R0 := lt_min hr₁ hr₂
-  have hleft : ball a R0 ⊆ ball a r₁ := ball_subset_ball (min_le_left _ _)
-  have hright : ball a R0 ⊆ ball a r₂ := ball_subset_ball (min_le_right _ _)
+  have hleft : ball a R0 ⊆ ball a r₁ := _root_.Metric.ball_subset_ball (min_le_left _ _)
+  have hright : ball a R0 ⊆ ball a r₂ := _root_.Metric.ball_subset_ball (min_le_right _ _)
   have hF : ContDiffOn ℝ 1 F (ball a R0) := by
     intro z hz
     have hX : ContDiffAt ℝ 1
@@ -180,8 +180,8 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
     ‖fderiv ℝ F z v - (z - a) ^ m * v‖ ≤ D * ‖z - a‖ ^ (m + 1) * ‖v‖ at hderiv
   let R₁ := min r r₃
   have hR₁ : 0 < R₁ := lt_min hr hr₃
-  have hR₁r : ball a R₁ ⊆ ball a r := ball_subset_ball (min_le_left _ _)
-  have hR₁r₃ : ball a R₁ ⊆ ball a r₃ := ball_subset_ball (min_le_right _ _)
+  have hR₁r : ball a R₁ ⊆ ball a r := _root_.Metric.ball_subset_ball (min_le_left _ _)
+  have hR₁r₃ : ball a R₁ ⊆ ball a r₃ := _root_.Metric.ball_subset_ball (min_le_right _ _)
   have hR₁R0 : ball a R₁ ⊆ ball a R0 :=
     hR₁r.trans ((ball_subset_closedBall).trans hclosed)
   have hexp₁ : ∀ z ∈ ball a R₁,
@@ -191,7 +191,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
   obtain ⟨t, ht, htR₁, hslit⟩ :=
     DifferentialGeometry.Analysis.exists_ball_normalized_complex_power_mem_slitPlane
       (Nat.succ_pos m) hC.le hR₁ hexp₁
-  have htR₁sub : ball a t ⊆ ball a R₁ := ball_subset_ball htR₁.le
+  have htR₁sub : ball a t ⊆ ball a R₁ := _root_.Metric.ball_subset_ball htR₁.le
   have htr : t < r := htR₁.trans_le (min_le_left _ _)
   have hFt : ContDiffOn ℝ ∞ F (ball a t) := by
     intro z hz
@@ -217,7 +217,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
           (((m + 1 : ℕ) : ℂ) * (F z - F a) / (z - a) ^ (m + 1)) /
             ((m + 1 : ℕ) : ℂ))
   change (e : ℂ → ℂ) = Ψ at he
-  have hρtsub : ball a ρ ⊆ ball a t := ball_subset_ball hρt.le
+  have hρtsub : ball a ρ ⊆ ball a t := _root_.Metric.ball_subset_ball hρt.le
   have heSmooth : ContDiffOn ℝ ∞ (e : ℂ → ℂ) (e.source \ {a}) := by
     intro z hz
     have hzt : z ∈ ball a t := hρtsub (hesource ▸ hz.1)

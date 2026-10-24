@@ -18,7 +18,7 @@ variable {V E H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ V] [FiniteDimensional ℝ E]
 
-theorem finite_packet_actual_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
+theorem finite_packet_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
     (hQ : ‖Q‖ ≤ 1) (hgraph : ∀ u, Q (Φ u) = u)
     (η : V → E) (f : V → H) (x : V)
     (hΦ : DifferentiableAt ℝ Φ (η x)) {a e b l : ℝ}
@@ -44,7 +44,7 @@ theorem finite_packet_actual_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
   exact ContinuousLinearMap.projected_range_surjective_of_approximation _ _ _ ha he hl
     hlower hT hL herror
 
-theorem finite_packet_actual_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
+theorem finite_packet_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
     (Q : H →L[ℝ] E) (hK : ‖K‖ ≤ 1) (hQ : ‖Q‖ ≤ 1)
     (hgraph : ∀ u, Q (K (Φ u)) = u)
     (η : V → E) (f : V → H) (x : V) (hf : DifferentiableAt ℝ f x)

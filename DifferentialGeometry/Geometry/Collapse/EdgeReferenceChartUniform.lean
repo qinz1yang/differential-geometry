@@ -160,7 +160,7 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     hborder hbordercover x hx hxA hxA'
   have hb := coarseBorder_abs_infDist_sub_height_le hΔpos
     (hτbound.trans (by norm_num)) hQp hdist hheight hpA hborder hbordercover
-    (ball_subset_ball (by linarith) hx)
+    (_root_.Metric.ball_subset_ball (by linarith) hx)
   have hτΔ : τ * Δ ≤ Δ / 10000 := by
     have hh := mul_le_mul_of_nonneg_right hτbound hΔpos.le
     linarith only [hh]
@@ -346,8 +346,8 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       ‖χ y - χ z‖ ≤ (1 + γ / 4) * (dist y z / q) := by
     intro y hy z hz
     have hh := edgeReferenceCoordinates_lipschitz g hEnorm hc
-      (fun j => (hf j).mono (ball_subset_ball (by linarith)))
-      (fun y hy i j => (hgram y (ball_subset_ball (by linarith) hy) i j).le) hy hz
+      (fun j => (hf j).mono (_root_.Metric.ball_subset_ball (by linarith)))
+      (fun y hy i j => (hgram y (_root_.Metric.ball_subset_ball (by linarith) hy) i j).le) hy hz
     change ‖q⁻¹ • F y - q⁻¹ • F z‖ ≤ _
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
     have hh' := hh.trans (mul_le_mul_of_nonneg_right hsqrt dist_nonneg)
@@ -358,7 +358,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       ‖χ y - planeReferenceIsometry (planeComparisonMap Q p x Δ q y)‖ < γ := by
     intro y hy
     have hRy : y ∈ ball x (R + 3) :=
-      ball_subset_ball (by linarith only [hR, hq']) hy
+      _root_.Metric.ball_subset_ball (by linarith only [hR, hq']) hy
     have he : ‖F y - planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)‖ ≤
         2 * (ε * dist y x + ε ^ 2 / 40) := by
       apply uniformReference_pair_norm (by positivity)
@@ -412,7 +412,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       Real.sqrt (g.inner y (q • gradFun g (fun z => χ z j) y - v)
         (q • gradFun g (fun z => χ z j) y - v)) < ι := by
     intro j y hy v hv
-    have hy305 := ball_subset_ball h300.le hy
+    have hy305 := _root_.Metric.ball_subset_ball h300.le hy
     have hgradχ : q • gradFun g (fun z => χ z j) y = gradFun g (f j) y := by
       change q • gradFun g (q⁻¹ • f j) y = _
       rw [DifferentialGeometry.Geometry.Connection.gradFun_const_smul g q⁻¹
@@ -423,10 +423,10 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   have hχsmooth : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ χ (ball x 305) :=
     (((q⁻¹ : ℝ) • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))).contDiff.contMDiff)
       |>.comp_contMDiffOn hF
-  refine ⟨anchors, χ, hanchors, hχsmooth.mono (ball_subset_ball h300.le),
+  refine ⟨anchors, χ, hanchors, hχsmooth.mono (_root_.Metric.ball_subset_ball h300.le),
     hχ0, ?_, ?_, hAnchorGradient, ?_, hLip, hImages.1, hImages.2, ?_, hclose, hPhi q hq hq'⟩
   · intro y hy
-    have hy305 := ball_subset_ball h300.le hy
+    have hy305 := _root_.Metric.ball_subset_ball h300.le hy
     have hs : Function.Surjective (mvfderiv (I := I) F y) :=
       surjective_of_gram_perturbation hγ1 (hGram y hy305) (by
         rw [sub_self, norm_zero]
@@ -440,16 +440,16 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     simpa only [smul_smul, inv_mul_cancel₀ hqpos.ne', one_smul] using he'
   · intro y hy
     dsimp only
-    rw [hD y (ball_subset_ball h300.le hy)]
-    exact hGram y (ball_subset_ball h300.le hy)
+    rw [hD y (_root_.Metric.ball_subset_ball h300.le hy)]
+    exact hGram y (_root_.Metric.ball_subset_ball h300.le hy)
   · intro j y hy v hv
     dsimp only
     rw [edgeRescaled_gradient_norm g (fun z => χ z j) y q hqpos v]
     exact hAnchorGradient j y hy v hv
   · intro y hy z hz hyz W hW hWz
-    have hy305 := ball_subset_ball h100.le hy
+    have hy305 := _root_.Metric.ball_subset_ball h100.le hy
     have hzR : z ∈ ball x (R + 3) := by
-      apply ball_subset_ball _ hz
+      apply _root_.Metric.ball_subset_ball _ hz
       dsimp [R]
       have hh : 400 * q / γ ≤ 500 / γ :=
         div_le_div_of_nonneg_right (by linarith only [hq']) hγ.le

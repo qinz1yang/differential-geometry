@@ -43,7 +43,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def coprimeNormalizer_CPP (p q a b : ℤ) (hab : a * p + b * q = 1) :
+def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :
     Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ :=
   { toFun := fun z =>
       (Multiplicative.ofAdd (a * z.1.toAdd + b * z.2.toAdd),
@@ -77,16 +77,16 @@ def coprimeNormalizer_CPP (p q a b : ℤ) (hab : a * p + b * q = 1) :
       constructor <;> (apply congrArg Multiplicative.ofAdd; simp only [toAdd_ofAdd]; ring) }
 
 theorem coprimeNormalizer_CPP_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
-    coprimeNormalizer_CPP p q a b hab (Multiplicative.ofAdd p, Multiplicative.ofAdd q) =
+    coprimeNormalizer p q a b hab (Multiplicative.ofAdd p, Multiplicative.ofAdd q) =
       (Multiplicative.ofAdd 1, 1) := by
-  simp only [coprimeNormalizer_CPP, MulEquiv.coe_mk, Equiv.coe_fn_mk, toAdd_ofAdd, Prod.mk.injEq]
+  simp only [coprimeNormalizer, MulEquiv.coe_mk, Equiv.coe_fn_mk, toAdd_ofAdd, Prod.mk.injEq]
   constructor
   · apply congrArg Multiplicative.ofAdd; linear_combination hab
   · change Multiplicative.ofAdd _ = Multiplicative.ofAdd (0 : ℤ)
     apply congrArg Multiplicative.ofAdd
     ring
 
-theorem primitive_of_coprime_CPP
+theorem primitive_of_coprime
     (hcop : ∀ γ : freeLoop DifferentialGeometry.Topology.Torus, Topology.IsEmbedding γ → ¬ γ.Nullhomotopic →
       ∀ β : Path ((1 : Circle), (1 : Circle)) (γ 0),
         IsCoprime
@@ -106,11 +106,11 @@ theorem primitive_of_coprime_CPP
   set v := torusFundamentalGroup
     (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1)) with hv
   refine ⟨((fundamentalGroupChangeBasepoint β).trans
-    torusFundamentalGroup).trans (coprimeNormalizer_CPP _ _ a b hab), ?_⟩
-  change coprimeNormalizer_CPP _ _ a b hab (torusFundamentalGroup
+    torusFundamentalGroup).trans (coprimeNormalizer _ _ a b hab), ?_⟩
+  change coprimeNormalizer _ _ a b hab (torusFundamentalGroup
     (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1))) = _
   have : v = (Multiplicative.ofAdd v.1.toAdd, Multiplicative.ofAdd v.2.toAdd) := rfl
-  exact (congrArg (coprimeNormalizer_CPP _ _ a b hab) this).trans
+  exact (congrArg (coprimeNormalizer _ _ a b hab) this).trans
     (coprimeNormalizer_CPP_apply _ _ a b hab)
 
 end DifferentialGeometry.RicciFlow.LongTime

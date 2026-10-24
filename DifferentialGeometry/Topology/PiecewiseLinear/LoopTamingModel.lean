@@ -50,7 +50,7 @@ import Mathlib.Combinatorics.Graph.Maps
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Finite.Sigma
+import Mathlib.Basic.Finite.Sigma
 import Mathlib.Data.Nat.Nth
 import Mathlib.Dynamics.Flow
 import Mathlib.Geometry.Euclidean.Inversion.Calculus
@@ -100,7 +100,7 @@ open DifferentialGeometry.Topology
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_bounded_polyhedral_bicollar_LTP2 :
+theorem exists_bounded_polyhedral_bicollar :
     ∃ Φ : OpenPartialHomeomorph (Torus × ℝ) ℝ³,
       Φ.source = {p | -1 < p.2 ∧ p.2 < 1} ∧ IsPolyhedron (range fun t => Φ (t, 0)) ∧
         ∃ R : ℝ, ∀ p ∈ Φ.source, ‖Φ p‖ < R := by
@@ -153,11 +153,11 @@ theorem exists_bounded_polyhedral_bicollar_LTP2 :
 
 variable {ι : Type} [Finite ι] [Nonempty ι] [TopologicalSpace ι] [DiscreteTopology ι]
 
-theorem exists_polyhedral_bicollar_model_family_LTP2 :
+theorem exists_polyhedral_bicollar_model_family :
     ∃ Φ : OpenPartialHomeomorph ((ι × Torus) × ℝ) ℝ³,
       Φ.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
         IsPolyhedron (range fun x : ι × Torus => Φ (x, 0)) := by
-  obtain ⟨Φ1, hΦ1, hQ, R0, hR0⟩ := exists_bounded_polyhedral_bicollar_LTP2
+  obtain ⟨Φ1, hΦ1, hQ, R0, hR0⟩ := exists_bounded_polyhedral_bicollar
   set R : ℝ := max R0 1 with hR
   have hR1 : 1 ≤ R := le_max_right _ _
   have hRb : ∀ p ∈ Φ1.source, ‖Φ1 p‖ < R := fun p hp => (hR0 p hp).trans_le (le_max_left _ _)

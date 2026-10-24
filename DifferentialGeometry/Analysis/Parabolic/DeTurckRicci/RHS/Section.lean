@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
-import DifferentialGeometry.Tensor.Mixed.Field
-import DifferentialGeometry.Tensor.Multilinear.Curry.FiniteNorm
+import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
 
 open DifferentialGeometry.Tensor.Multilinear
 

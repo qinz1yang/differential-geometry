@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CoordinateRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -45,7 +46,7 @@ private theorem rm04_chart_contMDiffAt_of_solution
   exact coordRmSmoothInf (I := I) hS' x ⟨t, hct, htb⟩ x
     (self_mem_chartLeviCivitaGoodSet (I := I) x) K
 
-theorem rm04_contMDiffOn_regular_of_solution
+theorem contMDiffOn_regular_of_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I)
@@ -79,7 +80,7 @@ theorem rm04_contMDiffOn_regular_of_solution
   exact (rm04_chart_contMDiffAt_of_solution S hS hp.1 p.2 K).contMDiffWithinAt
 
 omit [I.Boundaryless] in
-theorem rm04_continuousOn_carrier_of_solution
+theorem continuousOn_carrier_of_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) :
     ContinuousOn

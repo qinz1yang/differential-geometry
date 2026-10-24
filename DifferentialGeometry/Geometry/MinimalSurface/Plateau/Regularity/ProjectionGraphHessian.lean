@@ -156,9 +156,9 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
   let ε := min ε0 s
   have hε : 0 < ε := lt_min hε0 hs
   have hsubε : Metric.ball (0 : ℂ) ε ⊆ Metric.ball (0 : ℂ) ε0 :=
-    Metric.ball_subset_ball (min_le_left ε0 s)
+    _root_.Metric.ball_subset_ball (min_le_left ε0 s)
   have htarget : Metric.ball (0 : ℂ) ε ⊆ e.target :=
-    (Metric.ball_subset_ball (min_le_right ε0 s)).trans hstarget
+    (_root_.Metric.ball_subset_ball (min_le_right ε0 s)).trans hstarget
   refine ⟨ε, hε, K, hK, htarget, ?_, ?_, hLip'.mono hsubε, ?_⟩
   · intro w hw
     exact hsize' w (hsubε hw)

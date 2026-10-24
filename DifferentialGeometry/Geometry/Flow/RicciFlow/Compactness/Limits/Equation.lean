@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -27,66 +28,11 @@ theorem hasDerivWithinAt_lim
     (huniform : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ s, |f' k u - h u| < ε) :
     HasDerivWithinAt g (h t) s t := by
-  rw [hasDerivWithinAt_iff_isLittleO, isLittleO_iff]
-  intro c hc
-  have hc4 : (0 : Real) < c / 4 := by positivity
-  obtain ⟨k0, hk0⟩ := huniform (c / 4) hc4
-  have hA : ∀ u ∈ s, |f k0 u - g u - (f k0 t - g t)| ≤ 2 * (c / 4) * |u - t| := by
-    intro u hu
-    have hAm : ∀ m : Nat, k0 ≤ m →
-        |f k0 u - f m u - (f k0 t - f m t)| ≤ 2 * (c / 4) * |u - t| := by
-      intro m hm
-      have hφ : ∀ r ∈ s, HasDerivWithinAt (fun r' => f k0 r' - f m r')
-          (f' k0 r - f' m r) s r :=
-        fun r hr => (hderiv k0 r hr).sub (hderiv m r hr)
-      have hbound : ∀ r ∈ s, ‖f' k0 r - f' m r‖ ≤ 2 * (c / 4) := by
-        intro r hr
-        have h1 := hk0 k0 le_rfl r hr
-        have h2 := hk0 m hm r hr
-        rw [Real.norm_eq_abs]
-        calc |f' k0 r - f' m r|
-            ≤ |f' k0 r - h r| + |h r - f' m r| := abs_sub_le _ _ _
-          _ ≤ c / 4 + c / 4 := by
-              rw [abs_sub_comm (h r) (f' m r)]
-              exact add_le_add h1.le h2.le
-          _ = 2 * (c / 4) := by ring
-      have hmvt := hs.norm_image_sub_le_of_norm_hasDerivWithin_le hφ hbound ht hu
-      simpa [Real.norm_eq_abs] using hmvt
-    have hlim : Filter.Tendsto (fun m => |f k0 u - f m u - (f k0 t - f m t)|)
-        Filter.atTop (nhds (|f k0 u - g u - (f k0 t - g t)|)) :=
-      (((tendsto_const_nhds.sub (hfg u hu)).sub
-        (tendsto_const_nhds.sub (hfg t ht)))).abs
-    refine le_of_tendsto hlim ?_
-    filter_upwards [Filter.eventually_ge_atTop k0] with m hm
-    exact hAm m hm
-  have hB := hderiv k0 t ht
-  rw [hasDerivWithinAt_iff_isLittleO, isLittleO_iff] at hB
-  have hBev := hB hc4
-  have hC : |f' k0 t - h t| < c / 4 := hk0 k0 le_rfl t ht
-  filter_upwards [hBev, self_mem_nhdsWithin] with u hu_taylor hu_mem
-  simp only [Real.norm_eq_abs, smul_eq_mul] at hu_taylor ⊢
-  have hAu := hA u hu_mem
-  have hdecomp : g u - g t - (u - t) * h t
-      = (-(f k0 u - g u - (f k0 t - g t)))
-        + (f k0 u - f k0 t - (u - t) * f' k0 t)
-        + ((u - t) * (f' k0 t - h t)) := by ring
-  have htri : |g u - g t - (u - t) * h t|
-      ≤ |f k0 u - g u - (f k0 t - g t)|
-        + |f k0 u - f k0 t - (u - t) * f' k0 t|
-        + |(u - t) * (f' k0 t - h t)| := by
-    rw [hdecomp]
-    refine le_trans (abs_add_le _ _) ?_
-    have habs2 := abs_add_le (-(f k0 u - g u - (f k0 t - g t)))
-      (f k0 u - f k0 t - (u - t) * f' k0 t)
-    rw [abs_neg] at habs2
-    linarith
-  have hCterm : |(u - t) * (f' k0 t - h t)| ≤ |u - t| * (c / 4) := by
-    rw [abs_mul]
-    exact mul_le_mul_of_nonneg_left hC.le (abs_nonneg _)
-  have habs : (0 : Real) ≤ |u - t| := abs_nonneg _
-  calc |g u - g t - (u - t) * h t|
-      ≤ 2 * (c / 4) * |u - t| + c / 4 * |u - t| + |u - t| * (c / 4) := by linarith
-    _ = c * |u - t| := by ring
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    hs ht (f := f) (f' := f') (g := g) (h := h) ⟨0, fun k _ => hderiv k⟩ hfg ?_
+  intro ε hε
+  obtain ⟨k0, hk0⟩ := huniform ε hε
+  exact ⟨k0, fun k hk u hu => by simpa only [Real.norm_eq_abs] using hk0 k hk u hu⟩
 
 theorem hasDeriv_lim_tail
     {s : Set Real} (hs : Convex Real s) {t : Real} (ht : t ∈ s)
@@ -97,17 +43,11 @@ theorem hasDeriv_lim_tail
     (huniform : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ s, |f' k u - h u| < ε) :
     HasDerivWithinAt g (h t) s t := by
-  obtain ⟨k0, hk0⟩ := hderiv
-  refine hasDerivWithinAt_lim hs ht
-    (fun k => f (k + k0)) (fun k => f' (k + k0)) g h ?_ ?_ ?_
-  · intro k u hu
-    exact hk0 (k + k0) (by omega) u hu
-  · intro u hu
-    exact (hfg u hu).comp (tendsto_add_atTop_nat k0)
-  · intro ε hε
-    obtain ⟨k1, hk1⟩ := huniform ε hε
-    refine ⟨k1, fun k hk u hu => hk1 (k + k0) ?_ u hu⟩
-    omega
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    hs ht (f := f) (f' := f') (g := g) (h := h) hderiv hfg ?_
+  intro ε hε
+  obtain ⟨k0, hk0⟩ := huniform ε hε
+  exact ⟨k0, fun k hk u hu => by simpa only [Real.norm_eq_abs] using hk0 k hk u hu⟩
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -186,16 +126,18 @@ theorem metric_limit_pde_of_metric_sequence
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
     HasDerivWithinAt (fun s : Real => (gInf s).inner x v w)
       (-2 * ricciTensor (I := I) (gInf t) x v w) (Set.Icc β ψ) t := by
-  refine hasDeriv_lim_tail (convex_Icc β ψ) ht
-    (fun k s => (gSeq k s).inner x v w)
-    (fun k u => -2 * ricciTensor (I := I) (gSeq k u) x v w)
-    (fun s => (gInf s).inner x v w)
-    (fun u => -2 * ricciTensor (I := I) (gInf u) x v w)
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    (convex_Icc β ψ) ht
+    (f := fun k s => (gSeq k s).inner x v w)
+    (f' := fun k u => -2 * ricciTensor (I := I) (gSeq k u) x v w)
+    (g := fun s => (gInf s).inner x v w)
+    (h := fun u => -2 * ricciTensor (I := I) (gInf u) x v w)
     hderiv hinner ?_
   intro ε hε
   obtain ⟨k0, hk0⟩ := hRicConvergence (ε / 2) (by positivity)
   refine ⟨k0, fun k hk u hu => ?_⟩
   have h1 := hk0 k hk u hu
+  rw [Real.norm_eq_abs]
   have hfactor : -2 * ricciTensor (I := I) (gSeq k u) x v w
       - -2 * ricciTensor (I := I) (gInf u) x v w
       = -2 * (ricciTensor (I := I) (gSeq k u) x v w

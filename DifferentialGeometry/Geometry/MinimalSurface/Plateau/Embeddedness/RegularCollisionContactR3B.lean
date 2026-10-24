@@ -16,7 +16,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_difference_with_contact_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -80,7 +80,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_differenc
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
       hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, hrecon,
       A, beta, c, hA, hbeta, hc, hpde⟩ :=
-      CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference_R3B
+      _root_.CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
   let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
   let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)
@@ -139,7 +139,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -220,7 +220,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference
       hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
       hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
       hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros⟩ :=
-      CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_difference_with_contact_R3B
+      _root_.CuspIncompressibility.ConsumerAudit.confHarm_isothermal_height_difference_with_contact
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
   let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
   let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)
@@ -331,7 +331,7 @@ private theorem pair_bounded_gauge_contact_data
   exact ⟨R, hR, hRT, hk, K, hKmeas, hKeq, hKbound, hKzero,
     P, hnear, hunit, hH0, hweak⟩
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -439,7 +439,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_
       hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
       hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
       T, C, hTo, h0T, hTe, hC, hbound⟩ :=
-      CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact_R3B
+      _root_.CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
@@ -464,7 +464,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact_R3B
+theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -572,7 +572,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_con
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
-      CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_R3B
+      _root_.CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
     obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
     obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2

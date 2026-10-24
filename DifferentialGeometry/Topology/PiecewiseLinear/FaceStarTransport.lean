@@ -68,7 +68,7 @@ theorem IsGlueIso.image_convexHull (h : IsGlueIso K L φ ψ)
 open Classical in
 theorem IsGlueIso.faceStarComplex (h : IsGlueIso K L φ ψ)
     {s : Finset E} (hs : s ∈ K.faces) :
-    IsGlueIso (faceStarComplex K s) (faceStarComplex L (s.image φ)) φ ψ := by
+    IsGlueIso (PiecewiseLinear.faceStarComplex K s) (PiecewiseLinear.faceStarComplex L (s.image φ)) φ ψ := by
   have hdE : dE = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   have hdF : dF = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst dE

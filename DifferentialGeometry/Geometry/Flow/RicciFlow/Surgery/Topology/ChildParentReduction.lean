@@ -1,6 +1,7 @@
 import Mathlib.Topology.Homotopy.Equiv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

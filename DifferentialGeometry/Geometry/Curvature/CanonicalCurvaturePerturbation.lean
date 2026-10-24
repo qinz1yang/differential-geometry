@@ -11,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem riemann_difference_bound_CX10
+theorem riemann_difference_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -120,7 +120,7 @@ theorem riemann_difference_bound_CX10
   dsimp only [N]
   ring
 
-theorem metricRm04_lower_bound_CX10
+theorem metricRm04_lower_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -156,7 +156,7 @@ theorem metricRm04_lower_bound_CX10
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   apply metricRm04StandardAt_lower_bound_of_riemannOp_sub_le g G x heps0
     (by norm_num : (0 : ℝ) ≤ 1 / 12) (by norm_num : (0 : ℝ) ≤ 11 / 10) hm
-    (riemann_difference_bound_CX10 g G x eps heps hsmall) hmodel ?_ hsec ?_ v w
+    (riemann_difference_bound g G x eps heps hsmall) hmodel ?_ hsec ?_ v w
   · intro a
     have h := hm a a
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg G x a)] at h

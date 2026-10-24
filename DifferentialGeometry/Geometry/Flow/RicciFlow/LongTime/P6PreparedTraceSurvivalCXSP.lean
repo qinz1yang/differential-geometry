@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceSurvivalCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,24 +18,24 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_trace_survival_CXSP
+theorem exists_prepared_trace_survival
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        LargerBallCanonicalLateSupply_C11E F Γ.epsilon
-          (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon
+          (C1P6.{u} p6X1std.{u} Γ)
+          (C2P6.{u} p6X2std.{u} Γ) →
       ∀ Afac : ℝ, 1 < Afac → ∃ Kwin : ℝ, 4 ≤ Kwin ∧
         ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ
-        let C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ
+        let C1 := C1P6.{u} p6X1std.{u} Γ
+        let C2 := C2P6.{u} p6X2std.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
         ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
@@ -63,7 +65,7 @@ theorem exists_prepared_trace_survival_CXSP
             ∀ (v : Icc (0 : ℝ) H.horizon) (_huv : u ≤ v) (_hvt : v ≤ t),
               (∀ (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t),
                 v < w → w < t →
-                A.pairEDist_CXSP (hat := hut) B w huw hwt < ENNReal.ofReal D) →
+                A.pairEDist (hat := hut) B w huw hwt < ENNReal.ofReal D) →
               ∀ (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t),
                 v < w → w < t →
                 qcan ≤ metricScalarAt (H.stageMetric (H.activeStage w) w)
@@ -76,30 +78,30 @@ theorem exists_prepared_trace_survival_CXSP
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal D ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-                A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+            A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal D ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                A.pairEDist (hat := hat) B t hat le_rfl +
                   ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨εF, hεF, hfirst⟩ := exists_prepared_firstExit_of_regular_supply_CXSP P g
-  obtain ⟨εS, hεS, hsurvive⟩ := exists_trace_of_cap_scale_and_birth_bounds_CXSP.{u}
+  obtain ⟨εF, hεF, hfirst⟩ := exists_prepared_firstExit_of_regular_supply P g
+  obtain ⟨εS, hεS, hsurvive⟩ := exists_trace_of_cap_scale_and_birth_bounds.{u}
   refine ⟨min εF εS, lt_min hεF hεS, ?_⟩
   intro pBase Γ S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨Kwin, hKwin, hfirstL⟩ := hfirst S F q hTower hdiag
     (hacc.trans (min_le_left _ _)) hrad hord hb Afac hA
   obtain ⟨params, records, hmodelR, hmodelO, hmodelA, hparams, hcan, _hOld,
-    hdecay, hrecent⟩ := exists_records_of_prepared_chain_CXSP S F hTower q hdiag
+    hdecay, hrecent⟩ := exists_records_of_prepared_chain S F hTower q hdiag
   have haccS : params.modelAccuracy ≤ εS := by
     rw [hmodelA]
     exact hacc.trans (min_le_right _ _)
   have hordS : 2 ≤ params.modelOrder := by rwa [hmodelO]
   have hradS : StandardCap.transitionEnd < params.modelRadius := by
     rw [hmodelR]
-    unfold capWindowRadius_C11E at hrad
+    unfold capWindowRadius at hrad
     linarith [StandardCap.transitionEnd_pos]
   refine ⟨Kwin, hKwin, ?_⟩
   intro L
   obtain ⟨TF, hTF, hfirstN⟩ := hfirstL L
-  obtain ⟨TS, hTS, hscale⟩ := exists_late_seed_record_scale_CXSP
+  obtain ⟨TS, hTS, hscale⟩ := exists_late_seed_record_scale
     (fun n => (F.tower.history n).toHistory) params records hdecay hrecent L
   refine ⟨max TF TS, hTF.trans_le (le_max_left _ _), ?_⟩
   intro n H C1 C2 t p r ht htime hsmall hvol hguard aSeed haT hclock seedTrace a haa hat
@@ -115,9 +117,9 @@ theorem exists_prepared_trace_survival_CXSP
       let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
         (H.activeStage_mono hut)
       ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-        A.pairEDist_CXSP (hat := hut) B v huv hvt < ENNReal.ofReal D ∧
-          A.pairEDist_CXSP (hat := hut) B v huv hvt ≤
-            A.pairEDist_CXSP (hat := hut) B t hut le_rfl +
+        A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal D ∧
+          A.pairEDist (hat := hut) B v huv hvt ≤
+            A.pairEDist (hat := hut) B t hut le_rfl +
               ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
     let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
       (H.activeStage_mono hut)
@@ -126,11 +128,11 @@ theorem exists_prepared_trace_survival_CXSP
         (mul_nonneg Γ.Ctime.coe_nonneg hM.le)).trans hbudget
     have hlateU : 1 ≤ Q * (u : ℝ) :=
       hlate.trans (mul_le_mul_of_nonneg_left hau hQ.le)
-    have hdist : A.pairEDist_CXSP (hat := hut) B t hut le_rfl =
+    have hdist : A.pairEDist (hat := hut) B t hut le_rfl =
         riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x := by
-      unfold BackwardPointTrace.pairEDist_CXSP
+      unfold BackwardPointTrace.pairEDist
       rw [A.endpoint_eq, B.endpoint_eq]
-    have hmarginU : A.pairEDist_CXSP (hat := hut) B t hut le_rfl +
+    have hmarginU : A.pairEDist (hat := hut) B t hut le_rfl +
         ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - u)) < ENNReal.ofReal D := by
       rw [hdist]
       exact (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
@@ -149,7 +151,7 @@ theorem exists_prepared_trace_survival_CXSP
         rw [(hparams t t.2.1).2]
         exact hguard
       exact hscale t ((le_max_right _ _).trans ht) n j
-        (crossed_event_mem_half_window_CXSP H (by nlinarith) j hf hl)
+        (crossed_event_mem_half_window H (by nlinarith) j hf hl)
         r M hr hguardS hML b
     · intro j hf hl B
       let u := H.stageTime j.succ
@@ -163,7 +165,7 @@ theorem exists_prepared_trace_survival_CXSP
       have hact : H.activeStage u = j.succ := H.activeStage_stageTime _
       let B' := B.restrictFirst (le_of_eq hact.symm) (H.activeStage_mono hut)
       have hstay := hfirstU u hau hut B'
-      have hbound := B'.scalar_at_stage_time_le_two_mul_CXSP (s := (u : ℝ)) hut hM hqM
+      have hbound := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hM hqM
         (fun w huw hwt huwl hwtl hR =>
           hgood u hau hut B' u le_rfl hut
             (fun v huv hvt _huvlt _hvtlt => (hstay v huv hvt).1)

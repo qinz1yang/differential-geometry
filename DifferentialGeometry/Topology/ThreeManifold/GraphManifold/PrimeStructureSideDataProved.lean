@@ -1,5 +1,18 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureProved
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEuler
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 
 set_option autoImplicit false
 
@@ -9,7 +22,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-theorem graphPrimeStructure_of_sideData_proved
+theorem graphPrimeStructure_of_cappedSolidTori
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
@@ -20,7 +33,7 @@ theorem graphPrimeStructure_of_sideData_proved
     GraphPrimeStructure.{u} :=
   graphPrimeStructure_of_sideData_of_nonneg_of_elementarize hN4 closedTriangle_fibre_nontrivial
 
-theorem endpoint_prime_decomposition_of_sideData_proved
+theorem exists_prime_decomposition_of_rawGraphPresentation_of_cappedSolidTori
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
@@ -33,9 +46,9 @@ theorem endpoint_prime_decomposition_of_sideData_proved
       ∀ i : Fin D.factors.length,
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
   exists_prime_decomposition_of_rawGraphPresentation_of_graphPrimeStructure
-    (graphPrimeStructure_of_sideData_proved hN4) M G
+    (graphPrimeStructure_of_cappedSolidTori hN4) M G
 
-theorem endpoint_geometrizes_of_sideData_proved
+theorem geometrizes_of_rawGraphPresentation_of_cappedSolidTori
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
@@ -48,6 +61,6 @@ theorem endpoint_geometrizes_of_sideData_proved
     (M : ConnectedClosedOrientedManifold.{u} 3) (G : RawGraphPresentation (NoCuts.carrier M)) :
     Geometrizes M :=
   geometrizes_of_rawGraphPresentation_of_graphPrimeStructure
-    (graphPrimeStructure_of_sideData_proved hN4) hgeo M G
+    (graphPrimeStructure_of_cappedSolidTori hN4) hgeo M G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

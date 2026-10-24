@@ -11,11 +11,11 @@ open scoped Manifold ContDiff
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-namespace DifferentialGeometry.Geometry.QuaternionProjectiveX127
+namespace DifferentialGeometry.Geometry.QuaternionProjective
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-def conjugateQuaternion_X127 : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
+def conjugateQuaternion : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
   toFun := star
   invFun := star
   left_inv := star_star
@@ -24,24 +24,24 @@ def conjugateQuaternion_X127 : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ wher
   map_smul' := Quaternion.star_smul
   norm_map' := Quaternion.norm_star
 
-def conjugateAmbient_X127 : E4 ≃ₗᵢ[ℝ] E4 :=
-  (s3Quat.trans conjugateQuaternion_X127).trans s3Quat.symm
+def conjugateAmbient : E4 ≃ₗᵢ[ℝ] E4 :=
+  (s3Quat.trans conjugateQuaternion).trans s3Quat.symm
 
-def projectedHopf_X127 (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
+def projectedHopf (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
   realProjectivePlaneQuotientMap (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127 x))).down
+    (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient x))).down
 
-local instance instFinrankThree_X127 :
+local instance instFinrankThree :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-theorem conjugateAmbient_quaternion_X127 (x : E4) :
-    s3Quat (conjugateAmbient_X127 x) = star (s3Quat x) := by
+theorem conjugateAmbient_quaternion (x : E4) :
+    s3Quat (conjugateAmbient x) = star (s3Quat x) := by
   change s3Quat (s3Quat.symm (star (s3Quat x))) = star (s3Quat x)
   exact s3Quat.apply_symm_apply _
 
-theorem projectedHopf_smooth_X127 :
-    ContMDiff (𝓡 3) (𝓡 2) ∞ projectedHopf_X127 := by
-  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127).trans
+theorem projectedHopf_smooth :
+    ContMDiff (𝓡 3) (𝓡 2) ∞ projectedHopf := by
+  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
   have hHopf : ContMDiff (𝓡 3) (𝓡 2) ∞
       (fun x => (hopfMap (d x)).down) :=
@@ -50,8 +50,8 @@ theorem projectedHopf_smooth_X127 :
         (contMDiff_hopfMap.comp d.contMDiff)
   exact realProjectiveSpaceQuotientMap_isLocalDiffeomorph.contMDiff.comp hHopf
 
-theorem projectedHopf_surjective_X127 : Function.Surjective projectedHopf_X127 := by
-  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient_X127).trans
+theorem projectedHopf_surjective : Function.Surjective projectedHopf := by
+  let d := (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
     standardThreeSphereLiftDiffeomorph.{0}
   intro b
   obtain ⟨y, hy⟩ := realProjectivePlaneQuotientMap_surjective b
@@ -61,77 +61,77 @@ theorem projectedHopf_surjective_X127 : Function.Surjective projectedHopf_X127 :
   rw [d.apply_symm_apply, hz]
   exact hy
 
-def ambientHopf_X127 (x : E4) : EuclideanSpace ℝ (Fin 3) :=
+def ambientHopf (x : E4) : EuclideanSpace ℝ (Fin 3) :=
   !₂[2 * (x 0 * x 2 + x 1 * x 3), 2 * (x 1 * x 2 - x 0 * x 3),
     x 0 ^ 2 + x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2]
 
-theorem conjugateAmbient_apply_X127 (x : E4) :
-    conjugateAmbient_X127 x = !₂[x 0, -x 1, -x 2, -x 3] := by
+theorem conjugateAmbient_apply (x : E4) :
+    conjugateAmbient x = !₂[x 0, -x 1, -x 2, -x 3] := by
   apply s3Quat.injective
-  rw [conjugateAmbient_quaternion_X127]
+  rw [conjugateAmbient_quaternion]
   ext <;> simp [s3Quat]
 
-theorem hopfMap_ambient_X127 (p : SphereCarrier.{0}) :
-    ((hopfMap p).down : EuclideanSpace ℝ (Fin 3)) = ambientHopf_X127 (sphereDown p) := by
+theorem hopfMap_ambient (p : SphereCarrier.{0}) :
+    ((hopfMap p).down : EuclideanSpace ℝ (Fin 3)) = ambientHopf (sphereDown p) := by
   change planeHeightCoordinates.symm (hopfPlane p, cliffordHeight p) =
-    ambientHopf_X127 (sphereDown p)
+    ambientHopf (sphereDown p)
   ext i
   fin_cases i <;>
     simp [planeHeightCoordinates, hopfPlane, cliffordHeight, sphereFirst, sphereSecond,
-      pairCoordinates, ambientHopf_X127, Complex.sq_norm, Complex.normSq_apply] <;> ring
+      pairCoordinates, ambientHopf, Complex.sq_norm, Complex.normSq_apply] <;> ring
 
-theorem hopfMap_lift_ambient_X127 (x : Metric.sphere (0 : E4) 1) :
+theorem hopfMap_lift_ambient (x : Metric.sphere (0 : E4) 1) :
     ((hopfMap (standardThreeSphereLiftDiffeomorph.{0} x)).down :
-      EuclideanSpace ℝ (Fin 3)) = ambientHopf_X127 (x : E4) := by
+      EuclideanSpace ℝ (Fin 3)) = ambientHopf (x : E4) := by
   have hdown : sphereDown (standardThreeSphereLiftDiffeomorph.{0} x) = (x : E4) :=
     congrArg (fun z : Metric.sphere (0 : E4) 1 => (z : E4))
       (standardThreeSphereLiftDiffeomorph.{0}.symm_apply_apply x)
-  exact (hopfMap_ambient_X127 _).trans (congrArg ambientHopf_X127 hdown)
+  exact (hopfMap_ambient _).trans (congrArg ambientHopf hdown)
 
-def quaternionEightHopfAxis_X127 : Quaternion ℝ := ⟨0, 0, 0, 1⟩
+def quaternionEightHopfAxis : Quaternion ℝ := ⟨0, 0, 0, 1⟩
 
-theorem quaternionEightHom_a_value_X127 (i : Fin 4) :
+theorem quaternionEightHom_a_value (i : Fin 4) :
     (quaternionEightHom (QuaternionGroup.a i) : Quaternion ℝ) =
       ![(1 : Quaternion ℝ), ⟨0, 1, 0, 0⟩, -1, ⟨0, -1, 0, 0⟩] i := by
   fin_cases i <;> rfl
 
-theorem quaternionEightHom_xa_value_X127 (i : Fin 4) :
+theorem quaternionEightHom_xa_value (i : Fin 4) :
     (quaternionEightHom (QuaternionGroup.xa i) : Quaternion ℝ) =
       ![⟨0, 0, 1, 0⟩, ⟨0, 0, 0, -1⟩, ⟨0, 0, -1, 0⟩, ⟨0, 0, 0, 1⟩] i := by
   fin_cases i <;> rfl
 
-theorem quaternionEightHom_star_normalizes_hopf_axis_X127
+theorem quaternionEightHom_star_normalizes_hopf_axis
     (q : QuaternionGroup 2) :
-    star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis_X127 *
-        (quaternionEightHom q : Quaternion ℝ) = quaternionEightHopfAxis_X127 ∨
-      star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis_X127 *
-        (quaternionEightHom q : Quaternion ℝ) = -quaternionEightHopfAxis_X127 := by
+    star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis *
+        (quaternionEightHom q : Quaternion ℝ) = quaternionEightHopfAxis ∨
+      star (quaternionEightHom q : Quaternion ℝ) * quaternionEightHopfAxis *
+        (quaternionEightHom q : Quaternion ℝ) = -quaternionEightHopfAxis := by
   rcases q with i | i
   · fin_cases i
     · left
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_a_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_a_value]
     · right
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_a_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_a_value]
     · left
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_a_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_a_value]
     · right
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_a_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_a_value]
   · fin_cases i
     · right
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_xa_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_xa_value]
     · left
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_xa_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_xa_value]
     · right
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_xa_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_xa_value]
     · left
-      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis_X127,
-        quaternionEightHom_xa_value_X127]
+      apply Quaternion.ext <;> norm_num [quaternionEightHopfAxis,
+        quaternionEightHom_xa_value]
 
-end DifferentialGeometry.Geometry.QuaternionProjectiveX127
+end DifferentialGeometry.Geometry.QuaternionProjective

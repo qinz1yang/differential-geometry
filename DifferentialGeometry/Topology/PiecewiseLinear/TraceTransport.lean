@@ -27,8 +27,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 open Classical in
 theorem section34TraceComponents_update_image
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3)
     (Ψ : M₂ ≃ₜ M₂) (hSf : Ψ '' frontier (⋃ w, tgtV w) = frontier (⋃ w, tgtV w)) :
     section34TraceComponents tgtV (Function.update fblBd s (Ψ '' fblBd s)) s =
       (fun A : Set M₂ => Ψ '' A) '' section34TraceComponents tgtV fblBd s := by
@@ -40,8 +40,8 @@ theorem section34TraceComponents_update_image
 
 open Classical in
 theorem section34TraceCount_update_image
-    (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
-    (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3)
     (Ψ : M₂ ≃ₜ M₂) (hSf : Ψ '' frontier (⋃ w, tgtV w) = frontier (⋃ w, tgtV w)) :
     section34TraceCount tgtV (Function.update fblBd s (Ψ '' fblBd s)) s =
       section34TraceCount tgtV fblBd s := by

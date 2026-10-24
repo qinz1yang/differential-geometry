@@ -37,7 +37,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix

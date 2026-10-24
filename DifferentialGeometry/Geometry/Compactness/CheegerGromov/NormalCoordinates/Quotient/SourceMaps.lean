@@ -127,11 +127,11 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
       g hEnorm hρ (c j) ha (hell j) (hBsmooth j) (hBconv j)
   have htarget : ∀ k, Metric.closedBall (0 : E × E) ε ⊆ (e k).target := by
     intro k
-    exact (Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_left _ _)))).trans
+    exact (_root_.Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_left _ _)))).trans
       (hstage k).2.2.2.1
   have htargetInf' : Metric.ball (0 : E × E) ε ⊆ eInf.target :=
     (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_right _ _))))).trans
+      (_root_.Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_right _ _))))).trans
         htargetInf
   have hinvC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E)
       (Metric.ball (0 : E × E) ε) := Eventually.of_forall fun k =>
@@ -305,7 +305,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
     have hTK : IsCompact (T '' K) := hK.image_of_continuousOn
       ((hcont ⟨(b.1, a.1), hba⟩).mono (hKU.trans (by
         intro z hz
-        exact Metric.ball_subset_ball (by linarith) hz)))
+        exact _root_.Metric.ball_subset_ball (by linarith) hz)))
     have himageU : T '' K ⊆ U := image_subset_iff.mpr hTU
     have hrep (z : U) (hz : (z : E) ∈ K) :
         D.toGlueData.ι b.1 z = D.toGlueData.ι a.1 ⟨T z, hTU hz⟩ :=
@@ -365,7 +365,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       (weights a) (weights b) (xi a) (xi b) (Phi a) (Phi b) points (W a) (W b) K
       (hxi a) (hxi b) (hPhi b) (hWsub b) hK hKW hJK (hWsub a)
       (fun z hz => (hcenter a z (subset_closure hz)).2)
-      (fun z hz => ⟨Metric.ball_subset_ball (le_of_lt (hqInnerLt b))
+      (fun z hz => ⟨_root_.Metric.ball_subset_ball (le_of_lt (hqInnerLt b))
         (hcenter b z (subset_closure hz)).1, (hcenter b z (subset_closure hz)).2⟩)
       hweights hatoms hroot hunique
     filter_upwards [heq] with k hk z hz

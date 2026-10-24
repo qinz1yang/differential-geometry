@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ section Isotopy
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem exists_window_isotopy_SG (cores : PersistentHyperbolicCores F K) (N : ℕ)
+theorem exists_window_isotopy (cores : PersistentHyperbolicCores F K) (N : ℕ)
     (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
     (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
@@ -29,7 +30,7 @@ theorem exists_window_isotopy_SG (cores : PersistentHyperbolicCores F K) (N : �
     (hUd : ∀ i, ∀ t ∈ J, cores.start ≤ t → U i ⊆ cores.domain i t)
     (hz : ∀ i, ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (z i) (J ×ˢ U i))
     (hag : ∀ i (t : ℝ) (ht : t ∈ J) (hts : cores.start ≤ t) (y : (cores.model i).Carrier),
-      y ∈ U i → windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
+      y ∈ U i → windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
         cores.map i t hts y)
     {a b : ℝ} (hab : a ≤ b) (hJab : Icc a b ⊆ J) :
     ∃ (Φ : ℝ → ℝ → (F.observation.history N).backwardSurvivorDomain Fs Ls hFL →
@@ -54,25 +55,25 @@ theorem exists_window_isotopy_SG (cores : PersistentHyperbolicCores F K) (N : �
     have hmap : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (cores.map i t hts) x :=
       (cores.smooth i t hts).contMDiffAt ((cores.domain i t).isOpen.mem_nhds hdx)
     have hinjmap : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (cores.map i t hts) x) :=
-      mfderiv_injective_of_subtype_CPD7 (cores.domain i t) _ ⟨x, hdx⟩
+      mfderiv_injective_of_subtype (cores.domain i t) _ ⟨x, hdx⟩
         (hmap.mdifferentiableAt (by simp))
         ((cores.embedding i t hts).isImmersion.mfderiv_injective (by decide) ⟨x, hdx⟩)
-    have hev : (fun y => windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)))
+    have hev : (fun y => windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)))
         =ᶠ[nhds x] cores.map i t hts := by
       filter_upwards [(hUo i).mem_nhds hx] with y hy
       exact hag i t ht hts y hy
     have h3 : mfderiv (𝓡 3) (𝓡 3)
-        (fun y => windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y))) x =
-        (mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht)
+        (fun y => windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y))) x =
+        (mfderiv (𝓡 3) (𝓡 3) (windowEmbed F.observation N Fs Ls hFL J hJh hst t ht)
           (z i (t, x))).comp (mfderiv (𝓡 3) (𝓡 3) (fun y => z i (t, y)) x) :=
       mfderiv_comp x
-        ((windowEmbed_contMDiff_SG F.observation N Fs Ls hFL J hJh hst t ht).contMDiffAt
+        ((windowEmbed_contMDiff F.observation N Fs Ls hFL J hJh hst t ht).contMDiffAt
           |>.mdifferentiableAt (by simp))
         (hgat.mdifferentiableAt (by simp))
     have h4 := hev.mfderiv_eq (I := 𝓡 3) (I' := 𝓡 3)
     rw [h3] at h4
     have h5 : Function.Injective
-        ((mfderiv (𝓡 3) (𝓡 3) (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht)
+        ((mfderiv (𝓡 3) (𝓡 3) (windowEmbed F.observation N Fs Ls hFL J hJh hst t ht)
           (z i (t, x))).comp (mfderiv (𝓡 3) (𝓡 3) (fun y => z i (t, y)) x)) := by
       rw [h4]
       exact hinjmap
@@ -80,7 +81,7 @@ theorem exists_window_isotopy_SG (cores : PersistentHyperbolicCores F K) (N : �
   have hinj : ∀ i, ∀ t ∈ J, InjOn (fun y => z i (t, y)) (S i) := by
     intro i t ht
     have hts : cores.start ≤ t := (hJstart ht).le
-    exact (windowPoint_injOn_SG cores i N Fs Ls hFL J hJh hst (z i) (U i) t ht hts
+    exact (windowPoint_injOn cores i N Fs Ls hFL J hJh hst (z i) (U i) t ht hts
       (hUd i t ht hts) (fun y hy => hag i t ht hts y hy)).mono (hSU i)
   have hdisj : ∀ i j, i ≠ j → ∀ t ∈ J, ∀ x ∈ S i, ∀ x' ∈ S j, z i (t, x) ≠ z j (t, x') := by
     intro i j hij t ht x hx x' hx' h
@@ -90,7 +91,7 @@ theorem exists_window_isotopy_SG (cores : PersistentHyperbolicCores F K) (N : �
       exact congrArg _ h
     exact Set.disjoint_left.mp (cores.disjoint t hts hij)
       ⟨x, hUd i t ht hts (hSU i hx), rfl⟩ (h12 ▸ ⟨x', hUd j t ht hts (hSU j hx'), rfl⟩)
-  exact exists_ambient_isotopy_of_smooth_families_CPD5 (F := z) hJo hUo hSc hSU hab hJab hz himm
+  exact exists_ambient_isotopy_of_smooth_families (F := z) hJo hUo hSc hSU hab hJab hz himm
     hinj hdisj
 
 end Isotopy
@@ -103,84 +104,84 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) 
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (T.history N).horizon), t ∈ J →
       Fs ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧ (T.history N).activeStage ⟨t, h0, h1⟩ ≤ Ls)
 
-def windowTransport_SG
+def windowTransport
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (s t : ℝ) (hs : s ∈ J) (ht : t ∈ J) (w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL) :
     (postStage T s).Carrier → (postStage T t).Carrier :=
-  Function.extend (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs)
-    (fun w => windowEmbed_SG T N Fs Ls hFL J hJh hst t ht (Φ s t w))
-    (fun _ => windowEmbed_SG T N Fs Ls hFL J hJh hst t ht w₀)
+  Function.extend (windowEmbed T N Fs Ls hFL J hJh hst s hs)
+    (fun w => windowEmbed T N Fs Ls hFL J hJh hst t ht (Φ s t w))
+    (fun _ => windowEmbed T N Fs Ls hFL J hJh hst t ht w₀)
 
 variable
     (Φ : ℝ → ℝ → (T.history N).backwardSurvivorDomain Fs Ls hFL →
       (T.history N).backwardSurvivorDomain Fs Ls hFL)
     (s t : ℝ) (hs : s ∈ J) (ht : t ∈ J) (w₀ : (T.history N).backwardSurvivorDomain Fs Ls hFL)
 
-theorem windowTransport_apply_SG (w : (T.history N).backwardSurvivorDomain Fs Ls hFL) :
-    windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀
-        (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs w) =
-      windowEmbed_SG T N Fs Ls hFL J hJh hst t ht (Φ s t w) :=
-  (windowEmbed_injective_SG T N Fs Ls hFL J hJh hst s hs).extend_apply _ _ w
+theorem windowTransport_apply (w : (T.history N).backwardSurvivorDomain Fs Ls hFL) :
+    windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀
+        (windowEmbed T N Fs Ls hFL J hJh hst s hs w) =
+      windowEmbed T N Fs Ls hFL J hJh hst t ht (Φ s t w) :=
+  (windowEmbed_injective T N Fs Ls hFL J hJh hst s hs).extend_apply _ _ w
 
-theorem isotopy_slice_contMDiff_SG
+theorem isotopy_slice_contMDiff
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : (ℝ × ℝ) × (T.history N).backwardSurvivorDomain Fs Ls hFL => Φ q.1.1 q.1.2 q.2)) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (Φ s t) :=
   hsm.comp (f := fun y => ((s, t), y)) (contMDiff_const.prodMk contMDiff_id)
 
-theorem windowTransport_contMDiffOn_SG
+theorem windowTransport_contMDiffOn
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : (ℝ × ℝ) × (T.history N).backwardSurvivorDomain Fs Ls hFL => Φ q.1.1 q.1.2 q.2)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-      (range (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs)) := by
+    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+      (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) := by
   have : Nonempty ((T.history N).backwardSurvivorDomain Fs Ls hFL) := ⟨w₀⟩
-  obtain ⟨ψ, hψs, -, hψ⟩ := exists_partialDiffeomorph_of_open_embeddings_SG
-    (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs) (id : (T.history N).backwardSurvivorDomain
+  obtain ⟨ψ, hψs, -, hψ⟩ := exists_partialDiffeomorph_of_open_embeddings
+    (windowEmbed T N Fs Ls hFL J hJh hst s hs) (id : (T.history N).backwardSurvivorDomain
       Fs Ls hFL → (T.history N).backwardSurvivorDomain Fs Ls hFL)
-    (windowEmbed_isLocalDiffeomorph_SG T N Fs Ls hFL J hJh hst s hs)
+    (windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst s hs)
     (Diffeomorph.refl (𝓡 3) _ ∞).isLocalDiffeomorph
-    (windowEmbed_injective_SG T N Fs Ls hFL J hJh hst s hs) Function.injective_id
+    (windowEmbed_injective T N Fs Ls hFL J hJh hst s hs) Function.injective_id
   have hcomp : ContMDiffOn (𝓡 3) (𝓡 3) ∞
-      (fun p => windowEmbed_SG T N Fs Ls hFL J hJh hst t ht (Φ s t (ψ p))) ψ.source :=
-    (windowEmbed_contMDiff_SG T N Fs Ls hFL J hJh hst t ht).comp_contMDiffOn
-      ((isotopy_slice_contMDiff_SG T N Fs Ls hFL Φ s t hsm).comp_contMDiffOn
+      (fun p => windowEmbed T N Fs Ls hFL J hJh hst t ht (Φ s t (ψ p))) ψ.source :=
+    (windowEmbed_contMDiff T N Fs Ls hFL J hJh hst t ht).comp_contMDiffOn
+      ((isotopy_slice_contMDiff T N Fs Ls hFL Φ s t hsm).comp_contMDiffOn
         ψ.contMDiffOn_toFun)
   rw [hψs] at hcomp
   refine hcomp.congr ?_
   rintro p ⟨w, rfl⟩
-  rw [windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w, hψ w]
+  rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w, hψ w]
   rfl
 
-theorem isotopy_slice_injective_SG
+theorem isotopy_slice_injective
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
     Function.Injective (Φ s t) := by
   intro y y' h
   have h1 : ∀ y, Φ t s (Φ s t y) = y := fun y => by rw [hcoc, hself]
   rw [← h1 y, ← h1 y', h]
 
-theorem windowTransport_injOn_SG
+theorem windowTransport_injOn
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
-    InjOn (windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
-      (range (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs)) := by
+    InjOn (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
+      (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) := by
   rintro _ ⟨w, rfl⟩ _ ⟨w', rfl⟩ h
-  rw [windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w,
-    windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w'] at h
-  rw [isotopy_slice_injective_SG T N Fs Ls hFL Φ s t hself hcoc
-    (windowEmbed_injective_SG T N Fs Ls hFL J hJh hst t ht h)]
+  rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w,
+    windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w'] at h
+  rw [isotopy_slice_injective T N Fs Ls hFL Φ s t hself hcoc
+    (windowEmbed_injective T N Fs Ls hFL J hJh hst t ht h)]
 
-theorem windowTransport_image_SG
+theorem windowTransport_image
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
-    windowTransport_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ ''
-        (range (windowEmbed_SG T N Fs Ls hFL J hJh hst s hs)) =
-      range (windowEmbed_SG T N Fs Ls hFL J hJh hst t ht) := by
+    windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ ''
+        (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) =
+      range (windowEmbed T N Fs Ls hFL J hJh hst t ht) := by
   ext q
   constructor
   · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
-    exact ⟨Φ s t w, (windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w).symm⟩
+    exact ⟨Φ s t w, (windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w).symm⟩
   · rintro ⟨v, rfl⟩
-    refine ⟨windowEmbed_SG T N Fs Ls hFL J hJh hst s hs (Φ t s v), ⟨_, rfl⟩, ?_⟩
-    rw [windowTransport_apply_SG T N Fs Ls hFL J hJh hst Φ s t hs ht w₀, hcoc, hself]
+    refine ⟨windowEmbed T N Fs Ls hFL J hJh hst s hs (Φ t s v), ⟨_, rfl⟩, ?_⟩
+    rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀, hcoc, hself]
 
 end Transport
 
@@ -217,7 +218,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
       (F.observation.history N).backwardSurvivorDomain Fs Ls hFL)
     (U S : ∀ i, Set (cores.model i).Carrier) (hSU : ∀ i, S i ⊆ U i)
     (hag : ∀ i (t : ℝ) (ht : t ∈ J) (hts : cores.start ≤ t) (y : (cores.model i).Carrier),
-      y ∈ U i → windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
+      y ∈ U i → windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)) =
         cores.map i t hts y)
     (Φ : ℝ → ℝ → (F.observation.history N).backwardSurvivorDomain Fs Ls hFL →
       (F.observation.history N).backwardSurvivorDomain Fs Ls hFL)
@@ -226,29 +227,29 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 include hSU hag
 
-theorem windowTransport_core_SG (i : Fin cores.count)
+theorem windowTransport_core (i : Fin cores.count)
     (hΦ : ∀ x ∈ S i, Φ s t (z i (s, x)) = z i (t, x)) (x : (cores.model i).Carrier)
     (hx : x ∈ S i) :
-    windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀
+    windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀
         (cores.map i s hs' x) = cores.map i t ht' x := by
-  rw [← hag i s hs hs' x (hSU i hx), windowTransport_apply_SG F.observation N Fs Ls hFL J hJh hst
+  rw [← hag i s hs hs' x (hSU i hx), windowTransport_apply F.observation N Fs Ls hFL J hJh hst
     Φ s t hs ht w₀, hΦ x hx, hag i t ht ht' x (hSU i hx)]
 
-theorem windowTransport_region_SG (E : PersistentCuspExterior cores)
+theorem windowTransport_region (E : PersistentCuspExterior cores)
     (hSE : ∀ i, range (E.truncation i).inclusion ⊆ S i)
     (hΦ : ∀ i, ∀ x ∈ S i, Φ s t (z i (s, x)) = z i (t, x))
     (hΦ' : ∀ i, ∀ x ∈ S i, Φ t s (z i (t, x)) = z i (s, x))
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y)
     (hsE : E.start ≤ s) (htE : E.start ≤ t) :
-    windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀ ''
-        (E.region s ∩ range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hs)) =
-      E.region t ∩ range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t ht) := by
+    windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀ ''
+        (E.region s ∩ range (windowEmbed F.observation N Fs Ls hFL J hJh hst s hs)) =
+      E.region t ∩ range (windowEmbed F.observation N Fs Ls hFL J hJh hst t ht) := by
   have hinjΦ : ∀ a b, Function.Injective (Φ a b) := fun a b =>
-    isotopy_slice_injective_SG F.observation N Fs Ls hFL Φ a b hself hcoc
+    isotopy_slice_injective F.observation N Fs Ls hFL Φ a b hself hcoc
   have key : ∀ (a b : ℝ) (ha : a ∈ J) (hb : b ∈ J) (ha' : E.start ≤ a) (hb' : E.start ≤ b),
       (∀ i, ∀ x ∈ S i, Φ a b (z i (a, x)) = z i (b, x)) → ∀ w,
-      windowEmbed_SG F.observation N Fs Ls hFL J hJh hst a ha w ∈ E.region a →
-        windowEmbed_SG F.observation N Fs Ls hFL J hJh hst b hb (Φ a b w) ∈ E.region b := by
+      windowEmbed F.observation N Fs Ls hFL J hJh hst a ha w ∈ E.region a →
+        windowEmbed F.observation N Fs Ls hFL J hJh hst b hb (Φ a b w) ∈ E.region b := by
     intro a b ha hb ha' hb' hΦab w hw
     rw [mem_region_iff_SG hb']
     intro i c hc hp
@@ -257,7 +258,7 @@ theorem windowTransport_region_SG (E : PersistentCuspExterior cores)
     have hmem : (E.truncation i).inclusion c ∈ S i := hSE i ⟨c, rfl⟩
     have h1 := hag i b hb (E.after_cores.trans hb') _ (hSU i hmem)
     have h2 : Φ a b w = z i (b, (E.truncation i).inclusion c) :=
-      windowEmbed_injective_SG F.observation N Fs Ls hFL J hJh hst b hb (hp.trans h1.symm)
+      windowEmbed_injective F.observation N Fs Ls hFL J hJh hst b hb (hp.trans h1.symm)
     have h3 : w = z i (a, (E.truncation i).inclusion c) :=
       hinjΦ a b (h2.trans (hΦab i _ hmem).symm)
     rw [h3]
@@ -265,24 +266,24 @@ theorem windowTransport_region_SG (E : PersistentCuspExterior cores)
   ext q
   constructor
   · rintro ⟨_, ⟨hr, ⟨w, rfl⟩⟩, rfl⟩
-    rw [windowTransport_apply_SG F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w]
+    rw [windowTransport_apply F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w]
     exact ⟨key s t hs ht hsE htE hΦ w hr, ⟨_, rfl⟩⟩
   · rintro ⟨hq, ⟨v, rfl⟩⟩
-    refine ⟨windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s hs (Φ t s v),
+    refine ⟨windowEmbed F.observation N Fs Ls hFL J hJh hst s hs (Φ t s v),
       ⟨key t s ht hs htE hsE hΦ' v hq, ⟨_, rfl⟩⟩, ?_⟩
-    rw [windowTransport_apply_SG F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀, hcoc, hself]
+    rw [windowTransport_apply F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀, hcoc, hself]
 
-theorem windowTransport_transported_SG (M : PrescribedCuspMeridian cores)
+theorem windowTransport_transported (M : PrescribedCuspMeridian cores)
     (hSM : range (M.exterior.truncation M.model).inclusion ⊆ S M.model)
     (hΦ : ∀ x ∈ S M.model, Φ s t (z M.model (s, x)) = z M.model (t, x))
     (hsE : M.exterior.start ≤ s) (htE : M.exterior.start ≤ t) (x : loopCircle) :
-    windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀
+    windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t hs ht w₀
         (M.transported s hsE x) = M.transported t htE x := by
   have hmem : (M.exterior.truncation M.model).cuspMap M.port (M.loop x, halfZero) ∈
       S M.model := hSM ⟨(M.exterior.truncation M.model).boundary.torusMap M.port (M.loop x),
         ((M.exterior.truncation M.model).cusp_zero M.port (M.loop x)).symm⟩
   rw [M.prescribed s hsE x, M.prescribed t htE x]
-  exact windowTransport_core_SG cores N Fs Ls hFL J hJh hst z U S hSU hag Φ s t hs ht
+  exact windowTransport_core cores N Fs Ls hFL J hJh hst z U S hSU hag Φ s t hs ht
     (M.exterior.after_cores.trans hsE) (M.exterior.after_cores.trans htE) w₀ M.model hΦ _ hmem
 
 end CoreTransport
@@ -291,7 +292,7 @@ section Final
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem exists_surgery_transport_SG (cores : PersistentHyperbolicCores F K)
+theorem exists_surgery_transport (cores : PersistentHyperbolicCores F K)
     (M : PrescribedCuspMeridian cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :
     ∃ (N : ℕ) (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls)
       (J : Set ℝ) (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (F.observation.history N).horizon)
@@ -311,26 +312,26 @@ theorem exists_surgery_transport_SG (cores : PersistentHyperbolicCores F K)
       (∀ s t y, y ∉ C → Φ s t y = y) ∧
       ∀ (s : ℝ) (hs : s ∈ Icc a b) (t : ℝ) (ht : t ∈ Icc a b)
         (w₀ : (F.observation.history N).backwardSurvivorDomain Fs Ls hFL),
-        IsOpen (range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
+        IsOpen (range (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞
-          (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
-          (range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
-        InjOn (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
-          (range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
-        windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀ ''
-            (range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs))) =
-          range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t (hJab ht)) ∧
+          (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
+          (range (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
+        InjOn (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
+          (range (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs))) ∧
+        windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀ ''
+            (range (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs))) =
+          range (windowEmbed F.observation N Fs Ls hFL J hJh hst t (hJab ht)) ∧
         (∀ w, w ∉ C →
-          windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
-              (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs) w) =
-            windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t (hJab ht) w) ∧
-        (∀ x, windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
+          windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
+              (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs) w) =
+            windowEmbed F.observation N Fs Ls hFL J hJh hst t (hJab ht) w) ∧
+        (∀ x, windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
             (M.transported s (hE s hs) x) = M.transported t (hE t ht) x) ∧
-        windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀ ''
+        windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀ ''
             (M.exterior.region s ∩
-              range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst s (hJab hs))) =
+              range (windowEmbed F.observation N Fs Ls hFL J hJh hst s (hJab hs))) =
           M.exterior.region t ∩
-            range (windowEmbed_SG F.observation N Fs Ls hFL J hJh hst t (hJab ht)) := by
+            range (windowEmbed F.observation N Fs Ls hFL J hJh hst t (hJab ht)) := by
   have hEs : M.exterior.start ≤ τ₀ := hτ₀.le
   have hcs : cores.start < τ₀ := lt_of_le_of_lt M.exterior.after_cores hτ₀
   have hSc : ∀ i, IsCompact (range (M.exterior.truncation i).inclusion) := fun i =>
@@ -339,7 +340,7 @@ theorem exists_surgery_transport_SG (cores : PersistentHyperbolicCores F K)
     fun i y hy => cores.advertised_ball i τ₀ (M.exterior.after_cores.trans hEs)
       (M.exterior.in_ball i τ₀ hEs hy)
   obtain ⟨N, Fs, Ls, hFL, J, U, z, hJh, hst, hτJ, hJo, -, hJstart, hUo, hSU, hUd, hz, -, hag, -⟩ :=
-    exists_static_identification_SG cores hcs (fun i => range (M.exterior.truncation i).inclusion)
+    exists_static_identification cores hcs (fun i => range (M.exterior.truncation i).inclusion)
       hSc hdom
   have hJ' : IsOpen (J ∩ Ioi M.exterior.start) := hJo.inter isOpen_Ioi
   obtain ⟨l, u, ⟨hl, hu⟩, hIoo⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hJ'.mem_nhds ⟨hτJ, hτ₀⟩)
@@ -349,7 +350,7 @@ theorem exists_surgery_transport_SG (cores : PersistentHyperbolicCores F K)
       fun t ht => hIoo ⟨by linarith [ht.1], by linarith [ht.2]⟩⟩
   have hJab : Icc a b ⊆ J := fun t ht => (hIcc ht).1
   have hE : ∀ t ∈ Icc a b, M.exterior.start ≤ t := fun t ht => (hIcc ht).2.le
-  obtain ⟨Φ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ := exists_window_isotopy_SG cores N Fs Ls hFL
+  obtain ⟨Φ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ := exists_window_isotopy cores N Fs Ls hFL
     J hJh hst z U (fun i => range (M.exterior.truncation i).inclusion) hJo hJstart hUo hSc hSU hUd
     hz hag (a := a) (b := b) (hτab.1.le.trans hτab.2.le) hJab
   refine ⟨N, Fs, Ls, hFL, J, hJh, hst, a, b, hJab, hE, Φ, C, hτab.1, hτab.2,
@@ -359,26 +360,26 @@ theorem exists_surgery_transport_SG (cores : PersistentHyperbolicCores F K)
       Φ s t (z i (s, x)) = z i (t, x) := fun i x hx => hmap i s hs t ht x hx
   have hΦ' : ∀ i, ∀ x ∈ range (M.exterior.truncation i).inclusion,
       Φ t s (z i (t, x)) = z i (s, x) := fun i x hx => hmap i t ht s hs x hx
-  refine ⟨(windowEmbed_isOpenEmbedding_SG F.observation N Fs Ls hFL J hJh hst s
+  refine ⟨(windowEmbed_isOpenEmbedding F.observation N Fs Ls hFL J hJh hst s
       (hJab hs)).isOpen_range,
-    windowTransport_contMDiffOn_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht)
+    windowTransport_contMDiffOn F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht)
       w₀ hsm,
-    windowTransport_injOn_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
+    windowTransport_injOn F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
       hself hcoc,
-    windowTransport_image_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
+    windowTransport_image F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀
       hself hcoc, ?_, ?_, ?_⟩
   · intro w hw
-    rw [windowTransport_apply_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht)
+    rw [windowTransport_apply F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht)
       w₀ w, hsupp s t w hw]
   · intro x
-    exact windowTransport_transported_SG cores N Fs Ls hFL J hJh hst z U
+    exact windowTransport_transported cores N Fs Ls hFL J hJh hst z U
       (fun i => range (M.exterior.truncation i).inclusion) hSU hag Φ s t (hJab hs) (hJab ht) w₀
       M (fun _ hx => hx) (hΦ M.model) (hE s hs) (hE t ht) x
-  · exact windowTransport_region_SG cores N Fs Ls hFL J hJh hst z U
+  · exact windowTransport_region cores N Fs Ls hFL J hJh hst z U
       (fun i => range (M.exterior.truncation i).inclusion) hSU hag Φ s t (hJab hs) (hJab ht)
       w₀ M.exterior (fun _ _ hx => hx) hΦ hΦ' hself hcoc (hE s hs) (hE t ht)
 
-theorem exists_tpw_nonmetric_SG (cores : PersistentHyperbolicCores F K)
+theorem exists_tpw_nonmetric (cores : PersistentHyperbolicCores F K)
     (M : PrescribedCuspMeridian cores) {τ₀ : ℝ} (hτ₀ : M.exterior.start < τ₀) :
     ∃ (a b : ℝ) (hE : ∀ t ∈ Icc a b, M.exterior.start ≤ t), a < τ₀ ∧ τ₀ < b ∧
       ∀ (s : ℝ) (hs : s ∈ Icc a b) (t : ℝ) (ht : t ∈ Icc a b),
@@ -388,13 +389,13 @@ theorem exists_tpw_nonmetric_SG (cores : PersistentHyperbolicCores F K)
           MapsTo φ (K₀ ∩ M.exterior.region s) (M.exterior.region t) ∧
           ∀ θ, φ (M.transported s (hE s hs) θ) = M.transported t (hE t ht) θ := by
   obtain ⟨N, Fs, Ls, hFL, J, hJh, hst, a, b, hJab, hE, Φ, C, hτa, hτb, ⟨w₀⟩, hCc, hsm, hself, hcoc,
-    hsupp, hall⟩ := exists_surgery_transport_SG cores M hτ₀
+    hsupp, hall⟩ := exists_surgery_transport cores M hτ₀
   refine ⟨a, b, hE, hτa, hτb, fun s hs t ht => ?_⟩
   obtain ⟨hopen, hsmooth, -, -, -, htr, hreg⟩ := hall s hs t ht w₀
   refine ⟨_, _, hopen, hsmooth, ?_, htr⟩
   intro p hp
   have hmem := mem_image_of_mem
-    (windowTransport_SG F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
+    (windowTransport F.observation N Fs Ls hFL J hJh hst Φ s t (hJab hs) (hJab ht) w₀)
     (show p ∈ M.exterior.region s ∩ _ from ⟨hp.2, hp.1⟩)
   rw [hreg] at hmem
   exact hmem.1

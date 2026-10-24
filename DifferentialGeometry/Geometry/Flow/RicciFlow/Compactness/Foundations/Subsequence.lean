@@ -1,5 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SameManifoldSlabWindowLink
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
 set_option autoImplicit false
 
@@ -366,14 +377,6 @@ theorem of_exhausting_windows
 end SourceSpacetimeConvergenceData
 
 namespace PointedCGHMaps
-
-theorem atTimeSlice_compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {subseq : Nat -> Nat}
-    (Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
-    (φ : Nat -> Nat) (hφ : StrictMono φ) (t : Real) :
-    (Φ.compSubseq φ hφ).atTimeSlice (I := I) t =
-      (Φ.atTimeSlice (I := I) t).compSubseq φ hφ := rfl
 
 end PointedCGHMaps
 

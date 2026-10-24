@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem event_step_S74 {H : ObservedHistory.{u}} (i : Fin H.eventCount) {p : CutoffParameters}
+theorem event_step_backward_trace {H : ObservedHistory.{u}} (i : Fin H.eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {C₁ r0 M β C u a0 : ℝ} (hC : 0 < C) (hβ : 0 < β)
     (hβM : β * M < 1) (hC₁ : 0 < C₁) (hr0 : 0 < r0)
     (hscale : ∀ (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
@@ -40,13 +40,13 @@ theorem event_step_S74 {H : ObservedHistory.{u}} (i : Fin H.eventCount) {p : Cut
     have : 2 * C * (u - H.time i.succ) ≤ 2 * C * (u - a0) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     linarith
-  obtain ⟨p', hp'⟩ := exists_regularCrossing_of_scalar_lt_S74 R hC₁ hr0 hscale hrc hnom q
+  obtain ⟨p', hp'⟩ := exists_regularCrossing_of_scalar_lt R hC₁ hr0 hscale hrc hnom q
     (lt_of_le_of_lt (hout.trans hmono) hcapB)
   refine ⟨p', hp', fun t ht hat => ?_⟩
-  have hL := flow_scalar_tendsto_of_regularCrossing_S74 (H.event i) hp'
+  have hL := flow_scalar_tendsto_of_regularCrossing (H.event i) hp'
   have hc1 : H.time i.castSucc ≤ max a0 (H.time i.castSucc) := le_max_right _ _
   have hc2 : max a0 (H.time i.castSucc) < H.time i.succ := max_lt ha0 hlt
-  have hbar := incoming_scalar_backward_barrier_Ico_S74 (H.event i).incoming p' hC (θ := θ)
+  have hbar := incoming_scalar_backward_barrier_Ico (H.event i).incoming p' hC (θ := θ)
     (hP2 p') (c := max a0 (H.time i.castSucc)) hc1 hc2 hβ hβM (σ0 := u - H.time i.succ)
     (by linarith) hθ
     (by

@@ -17,7 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongS
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
@@ -208,7 +208,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_good_mono_O30 (H : ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.horizon)
+theorem window_claim_mono (H : ObservedHistory.{u}) (top a : Icc (0 : ℝ) H.horizon)
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
       (H.activeStage_mono hat) x0)

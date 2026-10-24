@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,8 +21,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem scalar_neg_of_defect_S23 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
-    (hdef : sSup (defectSet_O5 g p) < 1) : metricScalarAt g p < 0 := by
+theorem scalar_neg_of_defect (g : SmoothRiemannianMetric ThreeModel M) (p : M)
+    (hdef : sSup (defectSet g p) < 1) : metricScalarAt g p < 0 := by
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel p) = 3 := finrank_euclideanSpace_fin
   obtain ⟨basis, -, -, -, horth, -⟩ := exists_orthonormal_curvature_eigenframe g p hdim
   have hON : ∀ i j, g.inner p (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
@@ -30,7 +31,7 @@ theorem scalar_neg_of_defect_S23 (g : SmoothRiemannianMetric ThreeModel M) (p : 
     fin_cases i <;> fin_cases j <;> simp [delta3]
   have hneg : ∀ i, ricciTensor g p (basis i) (basis i) < 0 := by
     intro i
-    have h1 := defect_quad_le_O5 g p (basis i)
+    have h1 := defect_quad_le g p (basis i)
     simp only [hON i i, ite_true, mul_one] at h1
     have := (abs_le.mp h1).2
     linarith
@@ -55,13 +56,13 @@ theorem exists_level_point_S23 {M : Type*} [TopologicalSpace M] [ChartedSpace Th
   obtain ⟨z, hz, hzc⟩ := this
   exact ⟨z, hz, hzc, hpc.isConnected.isPreconnected.subset_connectedComponent hpm hz⟩
 
-theorem seed_of_witness_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_of_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
     (z : s.stage.Carrier) (W : SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
     (hκ : ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)
     (hb : 0 < b) (hbQ : b ^ 2 * C2 * (s.time * metricScalarAt s.metric z) ≤ 1) :
-    HasNormalizedSeed_S13 s z b κ := by
+    HasNormalizedSeed s z b κ := by
   have ht := s.positive
   have hQ := W.Q_pos
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
@@ -85,7 +86,7 @@ theorem seed_of_witness_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (riemannianBallOf_mono s.metric z hρrad).trans W.ball_inside
   have hCQ : C2 * Q ≤ (ρ ^ 2)⁻¹ := by
     rw [← one_div, le_div_iff₀ (by positivity)]; nlinarith
-  refine normSeed_of_phys_S23 s z (b := b) (w := κ) (fun q hq => ?_) ?_
+  refine normSeed_of_phys s z (b := b) (w := κ) (fun q hq => ?_) ?_
   · have hrm := W.rm_bound q (hsub hq)
     have := sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le s.metric q hrm
     exact this.mono (by linarith)

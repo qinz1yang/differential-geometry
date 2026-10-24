@@ -92,13 +92,13 @@ section Escape
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] {U : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
 theorem exists_tetra_section34Incident_not_incident [FiniteDimensional ℝ Ea]
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (s : Section34SimplexIndex 𝒦 3)
-    {w : Section34VertexIndex 𝒦 𝒦'} (hw : ¬ Section34Incident w.1 s.1) :
-    ∃ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 ∧
-      ¬ Section34Incident w.1 t.1 := by
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3)
+    {w : VertexIndex 𝒦 𝒦'} (hw : ¬ Incident w.1 s.1) :
+    ∃ t : SimplexIndex 𝒦 4, Incident s.1 t.1 ∧
+      ¬ Incident w.1 t.1 := by
   classical
   obtain ⟨hK, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hcof⟩ := hcut
   obtain ⟨t₁, hst₁⟩ := hcof s
@@ -122,9 +122,9 @@ theorem exists_tetra_section34Incident_not_incident [FiniteDimensional ℝ Ea]
   obtain ⟨z, hzs, hzd, hz⟩ := 𝒦.exists_insert_mem_faces_ne hK s.2.1 s.2.2 hds hins
   have hzcard : (insert z s.1).card = 4 := by
     rw [Finset.card_insert_of_notMem hzs, s.2.2]
-  have hst₂ : Section34Incident s.1 (insert z s.1) := fun x hx =>
+  have hst₂ : Incident s.1 (insert z s.1) := fun x hx =>
     subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_of_mem (Finset.mem_coe.mp hx)))
-  by_cases hw₁ : Section34Incident w.1 t₁.1
+  by_cases hw₁ : Incident w.1 t₁.1
   · refine ⟨⟨insert z s.1, hz, hzcard⟩, hst₂, fun hw₂ => hw fun x hx => ?_⟩
     have hmem := 𝒦.complex.inter_subset_convexHull t₁.2.1 hz ⟨hw₁ hx, hw₂ hx⟩
     rw [ht₁eq] at hmem
@@ -138,11 +138,11 @@ theorem exists_tetra_section34Incident_not_incident [FiniteDimensional ℝ Ea]
     · exact hy1
   · exact ⟨t₁, hst₁, hw₁⟩
 
-theorem Section34Exterior.notMem_of_frontier_subset
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} (hext : Section34Exterior 𝒦 𝒦' h H tgtV fbl)
-    {t : Section34SimplexIndex 𝒦 4} {w : Section34VertexIndex 𝒦 𝒦'}
-    (hw : ¬ Section34Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
+theorem Exterior.notMem_of_frontier_subset
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
+    {t : SimplexIndex 𝒦 4} {w : VertexIndex 𝒦 𝒦'}
+    (hw : ¬ Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
     (hyH : y ∈ H t.1) {K : Set M₂} (hK : frontier K ⊆ section34TetraObstacle tgtV fbl t)
     (hKH : Disjoint K (frontier (H t.1))) : y ∉ K := by
   obtain ⟨-, -, h3⟩ := hext

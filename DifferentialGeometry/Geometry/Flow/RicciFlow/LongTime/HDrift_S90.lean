@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,20 +14,20 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem mem_image_ball_of_lower_metric_bound {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hαpos : ∀ t, start ≤ t → 0 < α t)
     (hαlim : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
-    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice_CX5 Ω t))
+    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice Ω t))
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold t ht x))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold t ht x))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (Rold L : ℝ) (hL : 0 < L) :
     ∃ T0 : ℝ, ∀ r (hr : start ≤ r), T0 ≤ r → ∀ y : (postStage F.observation r).Carrier,
       (∃ q ∈ riemannianBallOf Hold.metric Hold.basepoint (Rold - L),
@@ -50,8 +51,8 @@ theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeom
     linarith
   have hrpos : 0 < r := hstart.trans_le hr
   let U : TopologicalSpace.Opens Hold.Carrier :=
-    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α r)⁻¹), isOpen_riemannianBallOf_S61 Hold _⟩
-  have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice_CX5 Ω r := hball r hr
+    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α r)⁻¹), isOpen_riemannianBallOf Hold _⟩
+  have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice Ω r := hball r hr
   have hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold r hr) (U : Set Hold.Carrier) := (hsm r hr).mono hUs
   have hinj : Set.InjOn (mold r hr) (U : Set Hold.Carrier) := by
     intro a ha b hb hab
@@ -73,14 +74,40 @@ theorem hD_S90 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeom
           (mfderiv (𝓡 3) (𝓡 3) (mold r hr) p w) (mfderiv (𝓡 3) (𝓡 3) (mold r hr) p w) := by
     intro p hp w
     have h0 := hck r hr 0 (Nat.zero_le _) p hp
-    have := pullback_inner_ge_of_ckErr_S90 Hold (postMetric F.observation r) r⁻¹ (mold r hr) p h0 w
+    have := pullback_inner_ge_of_ckErr Hold (postMetric F.observation r) r⁻¹ (mold r hr) p h0 w
     simpa using this
   have hsq : 1 / 2 < Real.sqrt (1 - α r) := by
     rw [Real.lt_sqrt (by norm_num)]
     nlinarith
   obtain ⟨q, hq, hd⟩ := hy
-  refine member_of_drift_S90 Hold _ (mold r hr) U hf hinj (δ := α r) (by linarith) hlow hL hRU
-    (A := L / 2) ?_ ⟨q, hq, hd⟩
-  nlinarith
+  have hsqrt : 0 < Real.sqrt (1 - α r) := Real.sqrt_pos.mpr (by linarith)
+  have hhalf : (L / 2) / Real.sqrt (1 - α r) < L := by
+    rw [div_lt_iff₀ hsqrt]
+    nlinarith [hL, hsq]
+  have hRL : 0 < Rold - L := ENNReal.ofReal_pos.mp (lt_of_le_of_lt (by simp) hq)
+  have hsum : (L / 2) / Real.sqrt (1 - α r) + (Rold - L) < Rold := by
+    linarith
+  let R' : ℝ := ((L / 2) / Real.sqrt (1 - α r) + (Rold - L) + Rold) / 2
+  have hR1 : (L / 2) / Real.sqrt (1 - α r) + (Rold - L) < R' := by
+    dsimp [R']
+    linarith
+  have hR2 : R' < Rold := by
+    dsimp [R']
+    linarith
+  have hRU' : riemannianClosedBallOf Hold.metric Hold.basepoint R' ⊆ (U : Set Hold.Carrier) :=
+    (riemannianClosedBallOf_mono Hold.metric Hold.basepoint hR2.le).trans hRU
+  have hcpt : IsCompact (riemannianClosedBallOf Hold.metric Hold.basepoint R') :=
+    isCompact_riemannianClosedBallOf Hold.complete _ _
+  have : T2Space Hold.Carrier := inferInstance
+  have : LocallyCompactSpace Hold.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hold.Carrier
+  have : RegularSpace Hold.Carrier := inferInstance
+  have hcover := Geometry.Metric.ball_subset_image_of_metric_lower
+    (h := Hold.metric) (g := scaleMetric r⁻¹ (inv_pos.mpr (hstart.trans_le hr))
+      (postMetric F.observation r)) (basepoint := Hold.basepoint) (f := mold r hr) U hf hinj
+    (δ := α r) (by linarith) hlow hcpt hRU' (q := q) (r := Rold - L) (A := L / 2) hq hR1
+  obtain ⟨x, hx, hxy⟩ := hcover hd
+  refine ⟨x, ?_, hxy⟩
+  exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR2)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.Analysis.X81Sol
+namespace DifferentialGeometry.Analysis
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -118,4 +118,4 @@ theorem finite_scaledCutoffBlock_domain_c1_le {ι X : Type*} [Fintype ι]
     (fun i => (le_max_right _ _).trans (hblock i))
   exact max_le h.1 h.2
 
-end DifferentialGeometry.Analysis.X81Sol
+end DifferentialGeometry.Analysis

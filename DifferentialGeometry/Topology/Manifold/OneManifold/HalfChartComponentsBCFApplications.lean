@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) where
+def segmentLeftChart : HalfChart (univ : Set ℝ) (Icc (0 : ℝ) 1) where
   L := ContinuousLinearMap.id ℝ ℝ
   κ := 0
   π := id
@@ -31,7 +31,7 @@ def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) wher
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
       exact ⟨⟨ht0, by have : t < 3 / 4 := ht; change t ≤ 1; linarith only [this]⟩, ht⟩
 
-def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) where
+def segmentRightChart : HalfChart (univ : Set ℝ) (Icc (0 : ℝ) 1) where
   L := -ContinuousLinearMap.id ℝ ℝ
   κ := 1
   π := fun t => 1 - t
@@ -62,7 +62,7 @@ def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) whe
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
       exact ⟨⟨by linarith only [ht], by linarith only [ht0]⟩, by linarith only [ht]⟩
 
-theorem exists_components_segment_BCF :
+theorem exists_components_segment :
     ∃ (n m : ℕ) (a : Fin n → ℝ → ℝ) (l : Fin m → Circle → ℝ),
       (∀ k, ContinuousOn (a k) (Icc 0 1) ∧ InjOn (a k) (Icc 0 1)) ∧
       (∀ j, Continuous (l j) ∧ Injective (l j)) ∧
@@ -73,8 +73,8 @@ theorem exists_components_segment_BCF :
       (∀ k, ∃ G : Set ℝ, IsOpen G ∧ G ∩ Icc 0 1 = a k '' Icc 0 1) ∧
       (∀ j, ∃ G : Set ℝ, IsOpen G ∧ G ∩ Icc 0 1 = range (l j)) ∧ True ∧ True := by
   classical
-  let d : ∀ y : Icc (0 : ℝ) 1, HalfChart_BCF ((fun _ => (univ : Set ℝ)) y) (Icc (0 : ℝ) 1) :=
-    fun y => if (y : ℝ) ≤ 1 / 2 then segmentLeftChart_BCF else segmentRightChart_BCF
+  let d : ∀ y : Icc (0 : ℝ) 1, HalfChart ((fun _ => (univ : Set ℝ)) y) (Icc (0 : ℝ) 1) :=
+    fun y => if (y : ℝ) ≤ 1 / 2 then segmentLeftChart else segmentRightChart
   have hd : ∀ y : Icc (0 : ℝ) 1, (y : ℝ) ∈ (d y).O := by
     intro y
     by_cases h : (y : ℝ) ≤ 1 / 2
@@ -85,7 +85,7 @@ theorem exists_components_segment_BCF :
       change (y : ℝ) ∈ Ioi (1 / 4)
       exact mem_Ioi.mpr (by have := not_le.mp h; linarith only [this])
   obtain ⟨n, m, a, l, h1, h2, h3, h4, h5, h6, h7, h8, -, -⟩ :=
-    exists_components_of_halfCharts_BCF (T := Icc (0 : ℝ) 1) isCompact_Icc
+    exists_components_of_halfCharts (T := Icc (0 : ℝ) 1) isCompact_Icc
       (fun _ => (univ : Set ℝ)) d hd
   exact ⟨n, m, a, l, h1, h2, h3, h4, h5, h6, h7, h8, trivial, trivial⟩
 

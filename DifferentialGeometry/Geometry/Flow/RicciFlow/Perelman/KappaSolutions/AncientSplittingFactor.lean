@@ -3,6 +3,8 @@ import Mathlib.Topology.Homotopy.Contractible
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TerminalScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitting.Basic
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 

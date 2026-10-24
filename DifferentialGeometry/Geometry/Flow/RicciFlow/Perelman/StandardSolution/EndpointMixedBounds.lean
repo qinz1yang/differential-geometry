@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TerminalSpatialBounds
+import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -116,7 +117,7 @@ theorem curvature_endpoint_mixed_bound (T : ℝ) (hT : 0 ≤ T) (N : ℕ) (K : �
         intro j hj t ht x
         apply (hh j hj t ht x).trans
         unfold spatialBound completeCurvatureEndpointBound
-        linarith [Real.sqrt_nonneg (DifferentialGeometry.Analysis.completeEndpointTowerBound
+        linarith [Real.sqrt_nonneg (DifferentialGeometry.Analysis.endpointTowerBoundWithGradient
           (∑ k ∈ Finset.range (N + 1), rmTowerCost (Module.finrank ℝ E) k) (max 0 K) T A N)]
     intro a b hab t ht x
     have ho := CurvatureExpression.maxOrder_timeIter_le (.curvature a) b

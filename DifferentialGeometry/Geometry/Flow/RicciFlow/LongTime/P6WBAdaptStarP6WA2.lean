@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptP6WA2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,10 +18,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem coe_max_one_P6WA2 (C : ℝ≥0) : ((max C 1 : ℝ≥0) : ℝ) = max (C : ℝ) 1 := by
+theorem coe_max_one (C : ℝ≥0) : ((max C 1 : ℝ≥0) : ℝ) = max (C : ℝ) 1 := by
   rw [NNReal.coe_max, NNReal.coe_one]
 
-theorem hWBlocStar_of_shortSLT_guarded_P6WA2 :
+theorem hWBlocStar_of_shortSLT_guarded :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -94,7 +95,7 @@ theorem hWBlocStar_of_shortSLT_guarded_P6WA2 :
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
   have hC1 : (1 : ℝ) ≤ ((max Ctime 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Ctime 1
   have hC0 : (0 : ℝ) < ((max Ctime 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
-  have hS : ShortSLTGuarded_C11KX.{u} θ := shortSLT_guarded_C11KX hθ
+  have hS : ShortSLTGuarded.{u} θ := shortSLT_guarded hθ
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
     hS hεle κ C1 C2 hκ (max Ctime 1) Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, θ, hQ, hΛ, hD, hDR, hζ, hθ, ?_⟩
@@ -103,17 +104,17 @@ theorem hWBlocStar_of_shortSLT_guarded_P6WA2 :
   refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard_P6WA2 hC0 hg
-    rw [coe_max_one_P6WA2] at hc
-    exact abs_le_maxOne_mul_sq_P6WA2 (hslabs j first hf z hz B v hv hvw hc hqv)
+    have hc := mul_max_le_cstar_of_guard hC0 hg
+    rw [coe_max_one] at hc
+    exact abs_le_maxOne_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
   · intro x hx v hv hvw hqv _
-    exact abs_le_maxOne_mul_sq_P6WA2 (hder x hx v hv hvw hqv)
+    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv)
   · intro x hx v hv hvw hqv _
     exact hgrad x hx v hv hvw hqv
   · intro T hT hTs hTt hTw _ _ z hz _
     exact hnc T hT hTs hTt hTw z hz
 
-theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_P6WA2
+theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -208,7 +209,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, _, _, _, hζ₀, _, hmain⟩ :=
-    hWBlocStar_of_shortSLT_guarded_P6WA2 ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ₀ hθ₀
+    hWBlocStar_of_shortSLT_guarded ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ₀ hθ₀
   refine ⟨Q, hQ, ?_⟩
   filter_upwards [hradius.eventually_ge_atTop Rrad, haccuracy ζ₀ hζ₀, hR.eventually_ge_atTop Λ,
     hRt.eventually_ge_atTop Λ, hρ.eventually_ge_atTop Λ, hD.eventually_ge_atTop Dcap, hT₀ Bw,
@@ -222,7 +223,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
-theorem RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
+theorem RetainedCoreHistory.hanchor0_lateW_local_star
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap s t ρ T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -333,7 +334,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
   have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (by omega) (hpar n).2.2.2.1
   intro A hA
   obtain ⟨Q, hQ, hev⟩ :=
-    RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star_P6WA2
+    Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_star
     (Ctime := Ctime) (Cq := Cq) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
     hat hts y q ρ hq hqC hR hRt T₀ hT₀
     records hcan hradius hord hacc hW hslabsLocStar hderSel hgrad
@@ -348,7 +349,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
 
 namespace ObservedHistory
 
-theorem hanchor0_eventSlab_local_star_P6WA2
+theorem hanchor0_eventSlab_local_star
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -467,16 +468,16 @@ theorem hanchor0_eventSlab_local_star_P6WA2
   subst hKh
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
-  have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hvolK
+  have hnc := hnc_window_of_tracedKappa hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_of_selection_Cg_P6M3 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_of_selection_Cg hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
+  have hgrad := hgrad_of_selection_sameSlab_Cg hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
-  have hder := hderSel_of_selection_sameSlab_Cg_P6JG3 hjt htj σ hσ y yG hyG R hRpos hRn Tn
+  have hder := hderSel_of_selection_sameSlab_Cg hjt htj σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
   have hRlim : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
       atTop atTop :=
@@ -486,7 +487,7 @@ theorem hanchor0_eventSlab_local_star_P6WA2
   have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (zero_lt_two.trans_le hCg) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => (congrArg (fun r : ℝ => Cg * r) (hRn n)).le
-  exact RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
+  exact RetainedCoreHistory.hanchor0_lateW_local_star
     (ε := ε) (κ := κd) (C1 := C1') (C2 := C2') (Ctime := Ctime') (phi := phi)
     (D := D) (θcap := θcap) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records)
     (H := fun n => (K n).prefixAt (j n).castSucc)

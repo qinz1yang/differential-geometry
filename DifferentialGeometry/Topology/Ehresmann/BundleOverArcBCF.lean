@@ -13,7 +13,7 @@ section Arc
 
 variable {Q Wt Z : Type*} {π : Wt → Z} {a : ℝ → Z} {P : Set Wt}
 
-theorem image_slice_BCF {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1)) (hA : A ⊆ Icc 0 1)
+theorem image_slice {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1)) (hA : A ⊆ Icc 0 1)
     (hFπ : ∀ z, ∀ s ∈ A, π (F (z, s)) = a s)
     (hFim : F '' (univ ×ˢ A) = P ∩ π ⁻¹' (a '' A)) {b : ℝ} (hb : b ∈ A) :
     F '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} := by
@@ -37,7 +37,7 @@ theorem image_slice_BCF {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0
     have : s = b := ha (hA hs) (hA hb) hsb
     exact ⟨(z, s), ⟨mem_univ _, this⟩, rfl⟩
 
-theorem image_restrict_BCF {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
+theorem image_restrict {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
     (hA : A ⊆ Icc 0 1) (hS : S ⊆ A) (hFπ : ∀ z, ∀ s ∈ A, π (F (z, s)) = a s)
     (hFim : F '' (univ ×ˢ A) = P ∩ π ⁻¹' (a '' A)) :
     F '' (univ ×ˢ S) = P ∩ π ⁻¹' (a '' S) := by
@@ -61,7 +61,7 @@ theorem image_restrict_BCF {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (
 
 variable [TopologicalSpace Q] [TopologicalSpace Wt] [CompactSpace Q] [Nonempty Q] [T2Space Wt]
 
-theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ 1)
+theorem glue_step (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ 1)
     {E : Q × ℝ → Wt} (hEc : ContinuousOn E (univ ×ˢ Icc 0 b)) (hEi : InjOn E (univ ×ˢ Icc 0 b))
     (hEπ : ∀ z, ∀ s ∈ Icc (0 : ℝ) b, π (E (z, s)) = a s)
     (hEim : E '' (univ ×ˢ Icc 0 b) = P ∩ π ⁻¹' (a '' Icc 0 b))
@@ -77,9 +77,9 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
   have hIcc : Icc b c ⊆ U ∩ Icc (0 : ℝ) 1 := fun s hs =>
     ⟨hIU hs, hb.trans hs.1, hs.2.trans hc⟩
   have hEb : E '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
-    image_slice_BCF ha (fun s hs => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
+    image_slice ha (fun s hs => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
   have hτb : τ '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
-    image_slice_BCF ha inter_subset_right hτπ hτim hbI
+    image_slice ha inter_subset_right hτπ hτim hbI
   set g : Q → Wt := fun z => E (z, b) with hg
   set h : Q → Wt := fun z => τ (z, b) with hh
   have hgc : Continuous g :=
@@ -223,7 +223,7 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
         obtain ⟨z, rfl⟩ := hρs z'
         exact ⟨(z, s), ⟨mem_univ _, hs0', hsc'⟩, by simp [E', hs]⟩
 
-theorem exists_bundle_trivialization_over_arc_BCF (ha : InjOn a (Icc 0 1))
+theorem exists_bundle_trivialization_over_arc (ha : InjOn a (Icc 0 1))
     (hloc : ∀ t ∈ Icc (0 : ℝ) 1, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ∃ τ : Q × ℝ → Wt,
       ContinuousOn τ (univ ×ˢ (U ∩ Icc 0 1)) ∧ InjOn τ (univ ×ˢ (U ∩ Icc 0 1)) ∧
       (∀ z, ∀ s ∈ U ∩ Icc (0 : ℝ) 1, π (τ (z, s)) = a s) ∧
@@ -264,7 +264,7 @@ theorem exists_bundle_trivialization_over_arc_BCF (ha : InjOn a (Icc 0 1))
       · exact (hτc t₀).mono (prod_mono subset_rfl hI)
       · exact (hτi t₀).mono (prod_mono subset_rfl hI)
       · exact fun z s hs => hτπ t₀ z s (hI hs)
-      · exact image_restrict_BCF ha inter_subset_right hI (hτπ t₀) (hτim t₀)
+      · exact image_restrict ha inter_subset_right hI (hτπ t₀) (hτim t₀)
     | succ k ih =>
       intro hk
       obtain ⟨E, hEc, hEi, hEπ, hEim⟩ := ih (by omega)
@@ -290,7 +290,7 @@ theorem exists_bundle_trivialization_over_arc_BCF (ha : InjOn a (Icc 0 1))
         have : s - b ≤ c - b := by linarith [hs.2]
         rw [hcb] at this
         linarith)
-      exact glue_step_BCF ha hb0 hbc hc1 hEc hEi hEπ hEim hIU (hτc t) (hτi t) (hτπ t) (hτim t)
+      exact glue_step ha hb0 hbc hc1 hEc hEi hEπ hEim hIU (hτc t) (hτi t) (hτπ t) (hτim t)
   obtain ⟨E, h1, h2, h3, h4⟩ := key (N + 1) le_rfl
   have hone : (((N + 1 : ℕ) : ℝ)) / ((N : ℝ) + 1) = 1 := by
     push_cast

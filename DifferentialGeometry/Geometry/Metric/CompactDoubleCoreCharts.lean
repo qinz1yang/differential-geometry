@@ -19,7 +19,7 @@ def compactDoubleCorePartialDiffeomorph (north : S3) (R : ℝ) :
   let Φ := compactDoubleCapPartialDiffeomorph north R
   have hsrc : Metric.ball (0 : E3) (R - 2) ⊆ Φ.source := by
     change Metric.ball (0 : E3) (R - 2) ⊆ Metric.ball 0 (R + 1)
-    exact Metric.ball_subset_ball (by linarith)
+    exact _root_.Metric.ball_subset_ball (by linarith)
   exact PartialDiffeomorph.ofOpenPartialHomeomorphRestr
     Φ.toOpenPartialHomeomorph
     (Metric.ball 0 (R - 2)) Metric.isOpen_ball hsrc

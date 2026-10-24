@@ -8,7 +8,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a κ C B r m : ℝ}
+theorem exists_weighted_radial_selection {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a κ C B r m : ℝ}
     (hκ : 0 < κ) (hC : 0 < C) (hB : 0 < B) (hm : 0 < m) (hT₀ : T₀ ⊆ T)
     (hT : ∀ p ∈ T, a < time p ∧ 0 ≤ d p ∧ d p < r)
     (hT₀m : ∀ p ∈ T₀, d p + m ≤ r) (hbdd : BddAbove (R '' T))
@@ -66,8 +66,7 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
     fun p hp hpbad => hscoreBound p ⟨hp, hpbad⟩, ?_⟩
   intro p hp hwin hdp
   by_cases hpS : C * κ + B / (time p - a) < R p
-  ·
-    have hyg := hgeom p ⟨hp, hpS⟩
+  · have hyg := hgeom p ⟨hp, hpS⟩
     have hbuffer : 3 * (r - d x) / 4 ≤ r - d p := by linarith
     have hbuffer2 : 9 * (r - d x) ^ 2 / 16 ≤ (r - d p) ^ 2 := by
       convert pow_le_pow_left₀ (by positivity : 0 ≤ 3 * (r - d x) / 4) hbuffer 2 using 1
@@ -80,8 +79,7 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
     have hlarge : 4 * R x < R p := lt_of_not_ge hn
     have hprod := mul_pos (sub_pos.mpr hlarge) hsquare
     nlinarith
-  ·
-    have hpR : R p ≤ C * κ + B / (time p - a) := le_of_not_gt hpS
+  · have hpR : R p ≤ C * κ + B / (time p - a) := le_of_not_gt hpS
     have htp : a < time p := (hT p hp).1
     have hage : B ≤ R x * (time x - a) := by
       have h := (div_lt_iff₀ (sub_pos.mpr htx)).mp (show B / (time x - a) < R x by
@@ -90,7 +88,7 @@ theorem kl82_select_O30 {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a �
       linarith
     have hcut : B / (time p - a) * (time p - a) ≤ B := by
       rw [div_mul_cancel₀ _ (sub_pos.mpr htp).ne']
-    have h2 := scalar_le_two_of_age_cutoff_CX11 hB hxg.1 hage hwin hcut
+    have h2 := scalar_le_two_of_age_cutoff hB hxg.1 hage hwin hcut
     have hCk : C * κ < R x := by
       have : 0 < B / (time x - a) := div_pos hB (sub_pos.mpr htx)
       linarith

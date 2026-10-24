@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
 import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -228,7 +229,7 @@ theorem MetricComparisonOn.volume_image_ge
       ENNReal.ofReal (Real.sqrt (((1 - eps)⁻¹) ^ Module.finrank ℝ E')) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
       ← Real.sqrt_mul (pow_nonneg h1e.le (Module.finrank ℝ E')), ← mul_pow,
-      mul_inv_cancel₀ (ne_of_gt h1e), one_pow, Real.sqrt_one, ENNReal.ofReal_one]
+      mul_inv_cancel₀ (ne_of_gt h1e), one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one]
   calc ENNReal.ofReal (Real.sqrt ((1 - eps) ^ Module.finrank ℝ E')) *
         riemannianVolumeMeasure J P (h s) K
       ≤ ENNReal.ofReal (Real.sqrt ((1 - eps) ^ Module.finrank ℝ E')) *

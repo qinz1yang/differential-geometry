@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -41,7 +42,7 @@ private def s16d_rawBody {n : ℕ} (times : Fin (n + 1) → ℝ)
 private theorem s16d_full_iff_rawBody {K : ObservedHistory.{u}} {k : Fin (K.eventCount + 1)}
     {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s} {eps : ℝ} {y : (K.stage k).Carrier}
     {t : ℝ} :
-    K.HistoryStrongNeckFull_C12X k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1))
+    K.HistoryStrongNeckFull k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1))
       (hle : first ≤ k),
       s16d_rawBody K.time K.stage K.event k G eps y t first
         (K.backwardSurvivorDomain first k hle) (K.backwardSurvivorTerminalMap first k hle)
@@ -150,7 +151,7 @@ private def s16d_traceToRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.
   endpoint_eq := A.endpoint_eq
   crossing i hf hl := A.crossing (Fin.castLE (H.s16d_restrict_count_le b) i) hf hl
 
-theorem backwardSurvivorDomain_restrict_C12X (H : ObservedHistory.{u})
+theorem backwardSurvivorDomain_restrict (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (first k : Fin ((H.restrict b).eventCount + 1))
     (hle : first ≤ k) :
     H.backwardSurvivorDomain (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first)
@@ -160,20 +161,20 @@ theorem backwardSurvivorDomain_restrict_C12X (H : ObservedHistory.{u})
   ext q
   exact ⟨fun ⟨A⟩ => ⟨s16d_traceToRestrict H b A⟩, fun ⟨A⟩ => ⟨s16d_traceOfRestrict H b A⟩⟩
 
-theorem historyStrongNeckFull_restrict_C12X (H : ObservedHistory.{u})
+theorem historyStrongNeckFull_restrict (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {eps : ℝ}
     {y : ((H.restrict b).stage k).Carrier} {t : ℝ}
-    (h : H.HistoryStrongNeckFull_C12X
+    (h : H.HistoryStrongNeckFull
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k) G eps y t) :
-    (H.restrict b).HistoryStrongNeckFull_C12X k G eps y t := by
+    (H.restrict b).HistoryStrongNeckFull k G eps y t := by
   obtain ⟨first, hle, hb⟩ := s16d_full_iff_rawBody.mp h
   have hfk : first.val ≤ k.val := hle
   let first' : Fin ((H.restrict b).eventCount + 1) := ⟨first.val, by
     have := k.isLt
     omega⟩
   have hle' : first' ≤ k := hfk
-  have hO := H.backwardSurvivorDomain_restrict_C12X b first' k hle'
+  have hO := H.backwardSurvivorDomain_restrict b first' k hle'
   refine s16d_full_iff_rawBody.mpr ⟨first', hle', ?_⟩
   obtain ⟨hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, hnk⟩ := hb
   have hre : s16d_rawBody (H.restrict b).time (H.restrict b).stage (H.restrict b).event k G eps y t
@@ -193,7 +194,7 @@ theorem historyStrongNeckFull_restrict_C12X (H : ObservedHistory.{u})
       (j.castSucc_lt_succ.le.trans hl) ⟨x.val, hO ▸ x.property⟩
       (s16d_traceToRestrict H b A)).symm
 
-theorem incomingAgree_restrict_last_C12X (H : ObservedHistory.{u})
+theorem incomingAgree_restrict_last (H : ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) {s : ℝ}
     (G : ((H.restrict b).stage (Fin.last (H.restrict b).eventCount)).IncomingSlab
       ((H.restrict b).time (Fin.last (H.restrict b).eventCount)) s) {t : ℝ}
@@ -212,13 +213,13 @@ theorem incomingAgree_restrict_last_C12X (H : ObservedHistory.{u})
   rw [hG τ hτ]
   exact (eq_of_heq (H.restrict_stageMetric b _ τ hdom)).symm
 
-theorem HistoryStrongNeckFull_C12X.of_samePresentation_C12X {H K : ObservedHistory.{u}}
+theorem HistoryStrongNeckFull.of_samePresentation {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)}
     (hk : k.val = k'.val) {s : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
     {G' : (K.stage k').IncomingSlab (K.time k') s} (hG : HEq G G')
     {y : (H.stage k).Carrier} {y' : (K.stage k').Carrier} (hy : HEq y y') {eps t : ℝ}
-    (h : H.HistoryStrongNeckFull_C12X k G eps y t) :
-    K.HistoryStrongNeckFull_C12X k' G' eps y' t := by
+    (h : H.HistoryStrongNeckFull k G eps y t) :
+    K.HistoryStrongNeckFull k' G' eps y' t := by
   rcases H with ⟨T, hT, n, times, htimes, hzero, hlast, stages, initH, evH, hinitH, houtH,
     finH, hfinH⟩
   rcases K with ⟨T', hT', n', times', htimes', hzero', hlast', stages', initK, evK, hinitK,
@@ -250,7 +251,7 @@ theorem HistoryStrongNeckFull_C12X.of_samePresentation_C12X {H K : ObservedHisto
     A).trans (KH.backwardSurvivorMap_eq_point first k hle j.castSucc hj
       (j.castSucc_lt_succ.le.trans hl) ⟨x.val, hO ▸ x.property⟩ (toK A)).symm
 
-theorem incomingAgree_of_samePresentation_last_C12X {H K : ObservedHistory.{u}}
+theorem incomingAgree_of_samePresentation_last {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) {s t : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
     {G' : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) s}

@@ -3,12 +3,17 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Topology
+open Set Filter Topology Real
 open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
@@ -229,5 +234,352 @@ theorem exists_slow_log_interpolation
       exact hSmono (hpos n) htpos ht.1
     · rw [← (hSflat (n + 1)).eq_of_nhds]
       exact hSmono htpos (hpos (n + 1)) ht.2
+
+private def plateau (c₁ c₂ δ t : ℝ) : ℝ :=
+  smoothTransition ((t - (c₁ - δ)) / δ) * smoothTransition ((c₂ + δ - t) / δ)
+
+private theorem contDiff_plateau (c₁ c₂ δ : ℝ) : ContDiff ℝ ∞ (plateau c₁ c₂ δ) := by
+  unfold plateau
+  exact (smoothTransition.contDiff.comp ((contDiff_id.sub contDiff_const).div_const δ)).mul
+    (smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const δ))
+
+private theorem plateau_nonneg (c₁ c₂ δ t : ℝ) : 0 ≤ plateau c₁ c₂ δ t :=
+  mul_nonneg (smoothTransition.nonneg _) (smoothTransition.nonneg _)
+
+private theorem plateau_le_one (c₁ c₂ δ t : ℝ) : plateau c₁ c₂ δ t ≤ 1 := by
+  unfold plateau
+  have h1 := smoothTransition.le_one ((t - (c₁ - δ)) / δ)
+  have h2 := smoothTransition.le_one ((c₂ + δ - t) / δ)
+  have h3 := smoothTransition.nonneg ((t - (c₁ - δ)) / δ)
+  have h4 := smoothTransition.nonneg ((c₂ + δ - t) / δ)
+  nlinarith
+
+private theorem plateau_eq_one {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : t ∈ Icc c₁ c₂) :
+    plateau c₁ c₂ δ t = 1 := by
+  unfold plateau
+  rw [smoothTransition.one_of_one_le, smoothTransition.one_of_one_le, mul_one]
+  · rw [le_div_iff₀ hδ]
+    linarith [ht.2]
+  · rw [le_div_iff₀ hδ]
+    linarith [ht.1]
+
+private theorem plateau_eq_zero_of_le {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : c₂ + δ ≤ t) :
+    plateau c₁ c₂ δ t = 0 := by
+  unfold plateau
+  rw [smoothTransition.zero_of_nonpos (x := (c₂ + δ - t) / δ), mul_zero]
+  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
+
+private theorem plateau_eq_zero_of_ge {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ c₁ - δ) :
+    plateau c₁ c₂ δ t = 0 := by
+  unfold plateau
+  rw [smoothTransition.zero_of_nonpos (x := (t - (c₁ - δ)) / δ), zero_mul]
+  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
+
+private def rimWeight (t : ℝ) : ℝ := 1 / (1 + t ^ 2)
+
+private theorem contDiff_rimWeight : ContDiff ℝ ∞ rimWeight := by
+  unfold rimWeight
+  exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity)
+
+private theorem rimWeight_pos (t : ℝ) : 0 < rimWeight t := by
+  unfold rimWeight
+  positivity
+
+private theorem rimWeight_le_one (t : ℝ) : rimWeight t ≤ 1 := by
+  unfold rimWeight
+  rw [div_le_one (by positivity)]
+  nlinarith [sq_nonneg t]
+
+private def compressionDensity (c₁ c₂ δ θ t : ℝ) : ℝ :=
+  plateau c₁ c₂ δ t + (1 - plateau c₁ c₂ δ t) * (θ * rimWeight t)
+
+private theorem contDiff_compressionDensity (c₁ c₂ δ θ : ℝ) :
+    ContDiff ℝ ∞ (compressionDensity c₁ c₂ δ θ) := by
+  unfold compressionDensity
+  exact (contDiff_plateau c₁ c₂ δ).add
+    ((contDiff_const.sub (contDiff_plateau c₁ c₂ δ)).mul (contDiff_const.mul contDiff_rimWeight))
+
+private theorem compressionDensity_pos {c₁ c₂ δ θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (t : ℝ) :
+    0 < compressionDensity c₁ c₂ δ θ t := by
+  unfold compressionDensity
+  have hB0 := plateau_nonneg c₁ c₂ δ t
+  have hB1 := plateau_le_one c₁ c₂ δ t
+  have hw := rimWeight_pos t
+  have hw1 := rimWeight_le_one t
+  have hθw : θ * rimWeight t ≤ 1 := by nlinarith
+  have hθw0 : 0 < θ * rimWeight t := mul_pos hθ hw
+  nlinarith
+
+private theorem compressionDensity_le {c₁ c₂ δ θ : ℝ} (hθ : 0 < θ) (t : ℝ) :
+    compressionDensity c₁ c₂ δ θ t ≤ plateau c₁ c₂ δ t + θ * rimWeight t := by
+  unfold compressionDensity
+  have hB0 := plateau_nonneg c₁ c₂ δ t
+  have : 0 ≤ θ * rimWeight t := (mul_pos hθ (rimWeight_pos t)).le
+  nlinarith
+
+private theorem compressionDensity_eq_one {c₁ c₂ δ θ t : ℝ} (hδ : 0 < δ) (ht : t ∈ Icc c₁ c₂) :
+    compressionDensity c₁ c₂ δ θ t = 1 := by
+  unfold compressionDensity
+  rw [plateau_eq_one hδ ht]
+  ring
+
+private theorem integral_plateau_right_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : c₂ ≤ y) :
+    ∫ t in c₂..y, plateau c₁ c₂ δ t ≤ δ := by
+  have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
+    fun a b => (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable a b
+  by_cases hym : y ≤ c₂ + δ
+  · calc ∫ t in c₂..y, plateau c₁ c₂ δ t ≤ ∫ _ in c₂..y, (1 : ℝ) :=
+          intervalIntegral.integral_mono_on hy (hint _ _) intervalIntegrable_const
+            (fun t _ => plateau_le_one c₁ c₂ δ t)
+      _ = y - c₂ := by simp
+      _ ≤ δ := by linarith
+  · have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint c₂ (c₂ + δ))
+      (hint (c₂ + δ) y)
+    have hzero : ∫ t in (c₂ + δ)..y, plateau c₁ c₂ δ t = 0 := by
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
+      · simp
+      · intro t ht
+        rw [uIcc_of_le (le_of_not_ge hym)] at ht
+        exact plateau_eq_zero_of_le hδ ht.1
+    have hfirst : ∫ t in c₂..(c₂ + δ), plateau c₁ c₂ δ t ≤ δ := by
+      calc ∫ t in c₂..(c₂ + δ), plateau c₁ c₂ δ t ≤ ∫ _ in c₂..(c₂ + δ), (1 : ℝ) :=
+            intervalIntegral.integral_mono_on (by linarith) (hint _ _) intervalIntegrable_const
+              (fun t _ => plateau_le_one c₁ c₂ δ t)
+        _ = δ := by simp
+    linarith
+
+private theorem integral_plateau_left_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : y ≤ c₁) :
+    ∫ t in y..c₁, plateau c₁ c₂ δ t ≤ δ := by
+  have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
+    fun a b => (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable a b
+  by_cases hym : c₁ - δ ≤ y
+  · calc ∫ t in y..c₁, plateau c₁ c₂ δ t ≤ ∫ _ in y..c₁, (1 : ℝ) :=
+          intervalIntegral.integral_mono_on hy (hint _ _) intervalIntegrable_const
+            (fun t _ => plateau_le_one c₁ c₂ δ t)
+      _ = c₁ - y := by simp
+      _ ≤ δ := by linarith
+  · have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint y (c₁ - δ))
+      (hint (c₁ - δ) c₁)
+    have hzero : ∫ t in y..(c₁ - δ), plateau c₁ c₂ δ t = 0 := by
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
+      · simp
+      · intro t ht
+        rw [uIcc_of_le (le_of_not_ge hym)] at ht
+        exact plateau_eq_zero_of_ge hδ ht.2
+    have hsecond : ∫ t in (c₁ - δ)..c₁, plateau c₁ c₂ δ t ≤ δ := by
+      calc ∫ t in (c₁ - δ)..c₁, plateau c₁ c₂ δ t ≤ ∫ _ in (c₁ - δ)..c₁, (1 : ℝ) :=
+            intervalIntegral.integral_mono_on (by linarith) (hint _ _) intervalIntegrable_const
+              (fun t _ => plateau_le_one c₁ c₂ δ t)
+        _ = δ := by simp
+    linarith
+
+private theorem integral_weight_le {θ : ℝ} (hθ : 0 < θ) (a b : ℝ) :
+    ∫ t in a..b, θ * rimWeight t < θ * π := by
+  rw [intervalIntegral.integral_const_mul]
+  unfold rimWeight
+  rw [integral_one_div_one_add_sq]
+  have h1 := arctan_lt_pi_div_two b
+  have h2 := neg_pi_div_two_lt_arctan a
+  have : arctan b - arctan a < π := by linarith
+  exact mul_lt_mul_of_pos_left this hθ
+
+theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ : 0 < κ) :
+    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ (∀ y, 0 < deriv g y) ∧ (∀ y ∈ Icc c₁ c₂, g y = y) ∧
+      ∀ y, c₁ - κ < g y ∧ g y < c₂ + κ := by
+  set δ : ℝ := κ / 2 with hδdef
+  set θ : ℝ := min 1 (κ / (4 * π)) with hθdef
+  have hδ : 0 < δ := by positivity
+  have hθ : 0 < θ := lt_min one_pos (by positivity)
+  have hθ1 : θ ≤ 1 := min_le_left _ _
+  have hθπ : θ * π ≤ κ / 4 := by
+    have h := mul_le_mul_of_nonneg_right (min_le_right 1 (κ / (4 * π))) pi_pos.le
+    rw [← hθdef] at h
+    calc θ * π ≤ κ / (4 * π) * π := h
+      _ = κ / 4 := by field_simp
+  let h : ℝ → ℝ := compressionDensity c₁ c₂ δ θ
+  have hh : ContDiff ℝ ∞ h := contDiff_compressionDensity c₁ c₂ δ θ
+  have hcont : Continuous h := hh.continuous
+  let g : ℝ → ℝ := fun y => c₁ + ∫ t in c₁..y, h t
+  have hgd : ∀ y, HasDerivAt g (h y) y := fun y =>
+    ((hcont.integral_hasStrictDerivAt c₁ y).hasDerivAt).const_add c₁
+  have hderiv : deriv g = h := funext fun y => (hgd y).deriv
+  have hint : ∀ a b : ℝ, IntervalIntegrable h MeasureTheory.volume a b :=
+    fun a b => hcont.intervalIntegrable a b
+  have hid : ∀ y ∈ Icc c₁ c₂, g y = y := by
+    intro y hy
+    change c₁ + ∫ t in c₁..y, h t = y
+    rw [intervalIntegral.integral_congr (g := fun _ => (1 : ℝ))]
+    · simp
+    · intro t ht
+      rw [uIcc_of_le hy.1] at ht
+      exact compressionDensity_eq_one hδ ⟨ht.1, ht.2.trans hy.2⟩
+  have hmono : StrictMono g := strictMono_of_deriv_pos (fun y => by
+    rw [hderiv]
+    exact compressionDensity_pos hθ hθ1 y)
+  refine ⟨g, ?_, ?_, hid, ?_⟩
+  · rw [contDiff_infty_iff_deriv]
+    exact ⟨fun y => (hgd y).differentiableAt, hderiv ▸ hh⟩
+  · intro y
+    rw [hderiv]
+    exact compressionDensity_pos hθ hθ1 y
+  · intro y
+    have hgc₁ : g c₁ = c₁ := hid c₁ ⟨le_rfl, hc.le⟩
+    have hgc₂ : g c₂ = c₂ := hid c₂ ⟨hc.le, le_rfl⟩
+    constructor
+    · by_cases hy : c₁ ≤ y
+      · have := hmono.monotone hy
+        linarith
+      · push Not at hy
+        have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint c₁ y) (hint y c₁)
+        rw [intervalIntegral.integral_same] at hsplit
+        have hP : IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume y c₁ :=
+          (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable _ _
+        have hW : IntervalIntegrable (fun t => θ * rimWeight t) MeasureTheory.volume y c₁ :=
+          (continuous_const.mul contDiff_rimWeight.continuous).intervalIntegrable _ _
+        have hbound : ∫ t in y..c₁, h t ≤
+            ∫ t in y..c₁, (plateau c₁ c₂ δ t + θ * rimWeight t) :=
+          intervalIntegral.integral_mono_on hy.le (hint _ _) (hP.add hW)
+            (fun t _ => compressionDensity_le hθ t)
+        rw [intervalIntegral.integral_add hP hW] at hbound
+        have h1 := integral_plateau_left_le (c₂ := c₂) hδ hy.le
+        have h2 := integral_weight_le hθ y c₁
+        change c₁ - κ < c₁ + ∫ t in c₁..y, h t
+        linarith
+    · by_cases hy : y ≤ c₂
+      · have := hmono.monotone hy
+        linarith
+      · push Not at hy
+        have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint c₁ c₂) (hint c₂ y)
+        have hc₂' : ∫ t in c₁..c₂, h t = c₂ - c₁ := by
+          have := hgc₂
+          change c₁ + ∫ t in c₁..c₂, h t = c₂ at this
+          linarith
+        have hP : IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume c₂ y :=
+          (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable _ _
+        have hW : IntervalIntegrable (fun t => θ * rimWeight t) MeasureTheory.volume c₂ y :=
+          (continuous_const.mul contDiff_rimWeight.continuous).intervalIntegrable _ _
+        have hbound : ∫ t in c₂..y, h t ≤
+            ∫ t in c₂..y, (plateau c₁ c₂ δ t + θ * rimWeight t) :=
+          intervalIntegral.integral_mono_on hy.le (hint _ _) (hP.add hW)
+            (fun t _ => compressionDensity_le hθ t)
+        rw [intervalIntegral.integral_add hP hW] at hbound
+        have h1 := integral_plateau_right_le (c₁ := c₁) hδ hy.le
+        have h2 := integral_weight_le hθ c₂ y
+        change c₁ + ∫ t in c₁..y, h t < c₂ + κ
+        linarith
+
+theorem exists_contDiff_strictMono_eqOn_Icc_bounded {φ : ℝ → ℝ}
+    (hφ : ContDiff ℝ ∞ φ) (hmono : StrictMono φ) {a b : ℝ} (hab : a < b)
+    (hderiv : ∀ x ∈ Set.Icc a b, 0 < deriv φ x) :
+    ∃ H : ℝ → ℝ, ContDiff ℝ ∞ H ∧ StrictMono H ∧
+      (∀ x, 0 < deriv H x) ∧ (∀ x ∈ Set.Icc a b, H x = φ x) ∧
+      ∃ c d : ℝ, c < d ∧ Set.MapsTo H Set.univ (Set.Ioo c d) := by
+  classical
+  obtain ⟨g, hg, hgpos, hgid, hgb⟩ :=
+    exists_compression_profile (c₁ := φ a) (c₂ := φ b) (κ := 1) (hmono hab) (by norm_num)
+  have hgstrict : StrictMono g := strictMono_of_deriv_pos hgpos
+  let h : ℝ → ℝ := fun t => -expNegInvGlue (a - t) + expNegInvGlue (t - b)
+  have hh : ContDiff ℝ ∞ h := by
+    dsimp only [h]
+    fun_prop
+  have hexp_deriv (x : ℝ) :
+      HasDerivAt expNegInvGlue (x⁻¹ ^ 2 * expNegInvGlue x) x := by
+    have hp : (Polynomial.X ^ 2 * ((1 : Polynomial ℝ) - Polynomial.derivative (1 : Polynomial ℝ))).eval x⁻¹ = x⁻¹ ^ 2 := by
+      simp
+    simpa only [hp, Polynomial.eval_one, one_mul] using
+      (expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (1 : Polynomial ℝ) x)
+  have hh_deriv (t : ℝ) :
+      deriv h t = (a - t)⁻¹ ^ 2 * expNegInvGlue (a - t) +
+        (t - b)⁻¹ ^ 2 * expNegInvGlue (t - b) := by
+    have h1 : HasDerivAt (fun s : ℝ => expNegInvGlue (a - s))
+        (-((a - t)⁻¹ ^ 2 * expNegInvGlue (a - t))) t := by
+      have hsub : HasDerivAt (fun s : ℝ => a - s) (-1) t := by
+        have h := (hasDerivAt_const (x := t) a).sub (hasDerivAt_id t)
+        convert h using 1
+        · funext s
+          simp only [Pi.sub_apply, id_eq, sub_eq_add_neg]
+        · norm_num
+      have hc := (hexp_deriv (a - t)).comp t hsub
+      simpa only [Function.comp_def, id_eq, mul_neg, mul_one, neg_neg] using hc
+    have h2 : HasDerivAt (fun s : ℝ => expNegInvGlue (s - b))
+        ((t - b)⁻¹ ^ 2 * expNegInvGlue (t - b)) t := by
+      have hc := (hexp_deriv (t - b)).comp t ((hasDerivAt_id t).sub_const b)
+      simpa only [Function.comp_def, id_eq, mul_one] using hc
+    have h3 := h1.neg.add h2
+    change deriv ((-fun s : ℝ => expNegInvGlue (a - s)) +
+      fun s : ℝ => expNegInvGlue (s - b)) t = _
+    rw [h3.deriv]
+    ring
+  have hh_deriv_nonneg (t : ℝ) : 0 ≤ deriv h t := by
+    rw [hh_deriv]
+    have h1 : 0 ≤ (a - t)⁻¹ ^ 2 * expNegInvGlue (a - t) :=
+      mul_nonneg (sq_nonneg _) (expNegInvGlue.nonneg _)
+    have h2 : 0 ≤ (t - b)⁻¹ ^ 2 * expNegInvGlue (t - b) :=
+      mul_nonneg (sq_nonneg _) (expNegInvGlue.nonneg _)
+    linarith
+  have hh_deriv_pos_of_not_mem (t : ℝ) (ht : t ∉ Icc a b) : 0 < deriv h t := by
+    rw [hh_deriv]
+    have ht' : t < a ∨ b < t := by
+      simpa only [Set.mem_Icc, not_and_or, not_le] using ht
+    rcases ht' with hlt | hgt
+    · have hx : 0 < a - t := by linarith
+      have h1 : 0 < (a - t)⁻¹ ^ 2 * expNegInvGlue (a - t) :=
+        mul_pos (sq_pos_of_ne_zero (inv_ne_zero hx.ne')) (expNegInvGlue.pos_of_pos hx)
+      have h2 : 0 ≤ (t - b)⁻¹ ^ 2 * expNegInvGlue (t - b) :=
+        mul_nonneg (sq_nonneg _) (expNegInvGlue.nonneg _)
+      linarith
+    · have hx : 0 < t - b := by linarith
+      have h1 : 0 ≤ (a - t)⁻¹ ^ 2 * expNegInvGlue (a - t) :=
+        mul_nonneg (sq_nonneg _) (expNegInvGlue.nonneg _)
+      have h2 : 0 < (t - b)⁻¹ ^ 2 * expNegInvGlue (t - b) :=
+        mul_pos (sq_pos_of_ne_zero (inv_ne_zero hx.ne')) (expNegInvGlue.pos_of_pos hx)
+      linarith
+  have hh_deriv_zero_of_mem (t : ℝ) (ht : t ∈ Icc a b) : deriv h t = 0 := by
+    rw [hh_deriv]
+    have h1 : expNegInvGlue (a - t) = 0 := expNegInvGlue.zero_of_nonpos (by linarith [ht.1])
+    have h2 : expNegInvGlue (t - b) = 0 := expNegInvGlue.zero_of_nonpos (by linarith [ht.2])
+    rw [h1, h2, mul_zero, mul_zero, add_zero]
+  have hh_zero_of_mem (t : ℝ) (ht : t ∈ Icc a b) : h t = 0 := by
+    dsimp only [h]
+    rw [expNegInvGlue.zero_of_nonpos (by linarith [ht.1]),
+      expNegInvGlue.zero_of_nonpos (by linarith [ht.2])]
+    ring
+  let ψ : ℝ → ℝ := fun t => φ t + h t
+  have hψ : ContDiff ℝ ∞ ψ := hφ.add hh
+  have hψ_deriv (t : ℝ) : deriv ψ t = deriv φ t + deriv h t := by
+    change deriv (φ + h) t = deriv φ t + deriv h t
+    rw [deriv_add (hφ.differentiable (by simp) t) (hh.differentiable (by simp) t)]
+  have hψ_deriv_pos (t : ℝ) : 0 < deriv ψ t := by
+    rw [hψ_deriv]
+    by_cases ht : t ∈ Icc a b
+    · rw [hh_deriv_zero_of_mem t ht, add_zero]
+      exact hderiv t ht
+    · have hφnonneg : 0 ≤ deriv φ t := hmono.monotone.deriv_nonneg
+      have hhpos := hh_deriv_pos_of_not_mem t ht
+      linarith
+  have hψ_strict : StrictMono ψ := strictMono_of_deriv_pos hψ_deriv_pos
+  have hψ_eq (t : ℝ) (ht : t ∈ Icc a b) : ψ t = φ t := by
+    dsimp only [ψ]
+    rw [hh_zero_of_mem t ht, add_zero]
+  let H : ℝ → ℝ := fun t => g (ψ t)
+  refine ⟨H, ?_, ?_, ?_, ?_, ?_⟩
+  · exact hg.comp hψ
+  · exact hgstrict.comp hψ_strict
+  · intro t
+    have hH_deriv : deriv H t = deriv g (ψ t) * deriv ψ t := by
+      dsimp only [H]
+      exact deriv_comp (x := t) (hg.differentiable (by simp) (ψ t))
+        (hψ.differentiable (by simp) t)
+    rw [hH_deriv]
+    exact mul_pos (hgpos (ψ t)) (hψ_deriv_pos t)
+  · intro t ht
+    dsimp only [H]
+    rw [hψ_eq t ht]
+    exact hgid (φ t) ⟨hmono.monotone ht.1, hmono.monotone ht.2⟩
+  · refine ⟨φ a - 1, φ b + 1, by linarith [hmono hab], ?_⟩
+    intro t _
+    dsimp only [H]
+    obtain ⟨h1, h2⟩ := hgb (ψ t)
+    exact ⟨by linarith, by linarith⟩
 
 end DifferentialGeometry.Analysis

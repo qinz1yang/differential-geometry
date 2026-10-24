@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-theorem radius_le_of_second_variation_GE
+theorem radius_le_of_second_variation
     {u lam q ρ : ℂ → ℝ} {μ σ r L : ℝ} {c : ℝ → ℂ}
     (hL : 0 < L) (hσ : 0 < σ) (hrL : r ≤ L) (hμ : 0 ≤ μ)
     (hu : ContDiff ℝ 2 u) (hu0 : ∀ p, 0 < u p) (hlam : ContDiff ℝ 2 lam) (hlam0 : ∀ p, 0 < lam p)
@@ -47,15 +47,15 @@ theorem radius_le_of_second_variation_GE
     have h2 : Continuous fun s => fderiv ℝ (fun p => Real.log (u p)) (c s) Complex.I :=
       (hfd.comp hcc).clm_apply continuous_const
     exact ((hq.comp hcc).add continuous_const).add (hl.mul ((h1.pow 2).add (h2.pow 2)))
-  have hstab := weighted_stability_of_second_variation_GE (u := u) (lam := lam) (q := q) (ρ := ρ)
+  have hstab := weighted_stability_of_second_variation (u := u) (lam := lam) (q := q) (ρ := ρ)
     (μ := μ) (c := c) (L := L) (v := fun s => Real.log (u (c s)))
     (Q := fun s => q (c s) + μ + (lam (c s))⁻¹ *
       (fderiv ℝ (fun p => Real.log (u p)) (c s) 1 ^ 2 +
         fderiv ℝ (fun p => Real.log (u p)) (c s) Complex.I ^ 2)) hL.le hρ
     (fun s _ => hu0 _) (fun s _ => hlam0 _) (fun s _ => hu.contDiffAt) (fun s _ => hlam.contDiffAt)
     hpde harc (fun s _ => rfl) (fun s _ => rfl) hd
-  have hsq := mul_sq_le_of_weighted_stability_IF (σ := σ) (L := L) hL hv hv' hQc.continuousOn
-    (fun s hs => sigma_half_add_sq_le_GE (hlam0 (c s)) (harc s hs) (hqσ s hs) hμ) hstab
-  exact le_two_pi_sqrt_of_mul_sq_le_IF hσ hL.le hrL hsq
+  have hsq := mul_sq_le_of_weighted_stability (σ := σ) (L := L) hL hv hv' hQc.continuousOn
+    (fun s hs => sigma_half_add_sq_le (hlam0 (c s)) (harc s hs) (hqσ s hs) hμ) hstab
+  exact le_two_pi_sqrt_of_mul_sq_le hσ hL.le hrL hsq
 
 end DifferentialGeometry.Geometry

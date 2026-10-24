@@ -69,11 +69,11 @@ private theorem cylinder_level_image_eq_radial_level_image
     subst a
     exact ⟨(q r, t), ⟨rfl, ht⟩, rfl⟩
 
-theorem Section34SeamMarkedBandFilling.exists_enlargement_with_individual_sheet_traces
+theorem SeamMarkedBandFilling.exists_enlargement_with_individual_sheet_traces
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
     ∃ (P V : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (H : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (c : ℝ)
       (C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3)))

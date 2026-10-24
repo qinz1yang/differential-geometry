@@ -1,7 +1,19 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SurfaceCommonExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositiveApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
+import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositive
 
 set_option autoImplicit false
 
@@ -101,7 +113,7 @@ theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
 theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       SectionalBoundedBelow h 0 :=
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
   exists_smooth_curvature_nonneg_of_metric2_dim_two finrank_euclideanSpace_fin
     (SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric) fun x v w =>
       (sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric x v w).symm ▸

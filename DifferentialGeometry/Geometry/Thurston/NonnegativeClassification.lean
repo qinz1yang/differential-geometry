@@ -1,4 +1,9 @@
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Thurston.Atlas
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 noncomputable section
@@ -6,14 +11,5 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 universe u
-
-theorem closed_nonnegative_sectional_classification
-    (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    (g : SmoothRiemannianMetric W.model W.Carrier)
-    (hboundary : W.model.boundary W.Carrier = ∅)
-    (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :
-    ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
-      G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
-  DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W g hboundary hsec
 
 end DifferentialGeometry.Geometry

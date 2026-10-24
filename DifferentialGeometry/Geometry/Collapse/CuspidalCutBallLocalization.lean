@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
 import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
 import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

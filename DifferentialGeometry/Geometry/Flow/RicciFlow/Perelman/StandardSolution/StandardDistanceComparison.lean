@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
 import DifferentialGeometry.Geometry.Metric.Distance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Monotonicity
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
@@ -20,18 +21,12 @@ theorem PartialStandardSolution.riemannianEDistOf_le_initial
     intro s hs
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt htime.2⟩
-  have hquad : ∀ z : E3, ∀ v : TangentSpace (𝓡 3) z,
-      (S.metric t).inner z v v ≤ (1 : ℝ) * StandardCap.metric.inner z v v := by
-    intro z v
-    have hanti := Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
-      S.toSolutionOn S.isSolutionOn hslab hreg (fun s hs z v => by
-        change 0 ≤ metricRicciAt (S.metric s) z (vec2 v v)
-        rw [metricRicciAt_apply_eq_ricciTensor]
-        exact S.ricciTensor_nonnegative s (hslab ⟨hs.1.le, hs.2.le⟩) z v) z v
-    have hh := hanti ⟨le_rfl, htime.1⟩ ⟨htime.1, le_rfl⟩ htime.1
-    simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial, one_mul] using hh
-  have h := edistOf_le_of_quad StandardCap.metric (S.metric t) zero_lt_one hquad x y
-  simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+  have hanti := riemannianEDistOf_antitone_of_ricci_nonnegative
+    S.toSolutionOn S.isSolutionOn htime.1 hslab hreg
+    (fun s hs z v =>
+      S.ricciTensor_nonnegative s (hslab ⟨hs.1.le, hs.2.le⟩) z v) x y
+  have h := hanti ⟨le_rfl, htime.1⟩ ⟨htime.1, le_rfl⟩ htime.1
+  simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using h
 
 theorem PartialStandardSolution.euclidean_ball_subset_riemannianBallOf
     (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (p x : E3) {R : ℝ}

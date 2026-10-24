@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 
@@ -37,7 +39,7 @@ theorem CapCore.nonempty_union_cylinder
     exact ⟨CapCore.ball B hB (hX ▸ hBi)⟩
   | projective Z pr b hb P hP hX =>
     have hb1 : closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
-      (closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
     have hK : IsCompact (b '' Metric.ball (0 : ThreeSpace) 1)ᶜ :=
       (b.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
         (ball_subset_closedBall.trans hb1)).isClosed_compl.isCompact

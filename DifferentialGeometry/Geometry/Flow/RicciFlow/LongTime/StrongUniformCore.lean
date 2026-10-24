@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ private local instance s16f_capWindowCoreSigmaCompact (D : ℝ) :
 
 namespace RetainedCoreHistory
 
-theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
+theorem exists_capWindowCore_nonNeck_uniform {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (Dw θcap : ℝ) (hDw : 0 < Dw) (hθcap : θcap < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0),
@@ -217,7 +219,7 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   rw [SpatialCanonicalWitness.domain_scaleMetric]
   exact W.isPreconnected_frontier_pushforwardOfInjectiveULift hΦ hinj hWr hcpt hWf
 
-theorem exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X {ε : ℝ} (hε : 0 < ε)
+theorem exists_capWindowCore_stronglyCanonicalWhereFull_uniform {ε : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) (Dw θcap : ℝ) (hDw : 0 < Dw) (hθcap : θcap < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime Cgrad : ℝ≥0),
@@ -235,9 +237,9 @@ theorem exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X {ε : ℝ} 
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
-    ∀ ε₁ : ℝ, H.StronglyCanonicalWhereFull_C12X k Gk ε ε₁ Cs (max Cs (Cgrad : ℝ)) qcan
+    ∀ ε₁ : ℝ, H.StronglyCanonicalWhereFull k Gk ε ε₁ Cs (max Cs (Cgrad : ℝ)) qcan
       fun y t => H.CapWindowPoint records k y t Dw θcap := by
-  obtain ⟨Cs, hCs, hP⟩ := exists_capWindowCore_nonNeck_uniform_C12X.{u} hε hε' Dw θcap hDw hθcap
+  obtain ⟨Cs, hCs, hP⟩ := exists_capWindowCore_nonNeck_uniform.{u} hε hε' Dw θcap hDw hθcap
   refine ⟨Cs, hCs, fun P₀ g₀ Ctime Cgrad => ?_⟩
   obtain ⟨Rcap, mcap, hRcap, hq⟩ := hP P₀ g₀ Ctime Cgrad
   refine ⟨Rcap, mcap, hRcap, fun qcan hqcan => ?_⟩

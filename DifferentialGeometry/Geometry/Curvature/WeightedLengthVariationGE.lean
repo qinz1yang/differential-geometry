@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Analysis.Calculus.ParamVariationGE
 import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
+import DifferentialGeometry.Analysis.Calculus.Variation.WeightedLength
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-theorem exists_variation_window_GE {W : Set ℂ} (hW : IsOpen W) {c X : ℝ → ℂ} {L : ℝ}
+theorem exists_variation_window {W : Set ℂ} (hW : IsOpen W) {c X : ℝ → ℂ} {L : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hcW : ∀ s ∈ Icc 0 L, c s ∈ W) (hreg : ∀ s ∈ Icc 0 L, deriv c s ≠ 0) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
@@ -51,7 +52,7 @@ theorem exists_variation_window_GE {W : Set ℂ} (hW : IsOpen W) {c X : ℝ → 
     constructor <;> linarith [ht.1, ht.2]
   exact hth hmem
 
-theorem wl_continuity_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
+theorem wl_continuity {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L ε₀ : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
@@ -107,7 +108,7 @@ theorem wl_continuity_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     have hn : Continuous fun s => ‖deriv c s + ε • deriv X s‖ := by fun_prop
     exact h0.mul hn.continuousOn
 
-theorem wl_minimality_GE {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L ε₀ : ℝ}
+theorem wl_minimality {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L ε₀ : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X) (hX0 : X 0 = 0) (hXL : X L = 0)
     (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
       c s + t • X s ∈ W ∧ deriv c s + t • deriv X s ≠ 0)
@@ -131,26 +132,7 @@ theorem wl_minimality_GE {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L
     (fun s hs => (hwin ε hε s hs).1) (by simp [hX0]) (by simp [hXL])
   simpa using this
 
-theorem wl_slice_derivs_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
-    (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L ε₀ : ℝ}
-    (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
-      c s + t • X s ∈ W ∧ deriv c s + t • deriv X s ≠ 0) :
-    (∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀,
-      HasDerivAt (fun ε => wlF ρ (c s) (X s) (deriv c s) (deriv X s) ε)
-        (wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) t) t) ∧
-    (∀ s ∈ Icc 0 L, ∀ t ∈ Icc (-ε₀) ε₀,
-      HasDerivAt (fun ε => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε)
-        (wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) t) t) := by
-  have hρ1 : ∀ z ∈ W, DifferentiableAt ℝ ρ z := fun z hz =>
-    (hρ.contDiffAt (hW.mem_nhds hz)).differentiableAt (by norm_num)
-  have hρ2 : ∀ z ∈ W, DifferentiableAt ℝ (fderiv ℝ ρ) z := fun z hz =>
-    ((hρ.fderiv_of_isOpen hW (m := 1) (by norm_num)).contDiffAt (hW.mem_nhds hz)).differentiableAt
-      (by norm_num)
-  exact ⟨fun s hs t ht => hasDerivAt_wlF_GE (hρ1 _ (hwin t ht s hs).1) (hwin t ht s hs).2,
-    fun s hs t ht => hasDerivAt_wlG1_GE (hρ1 _ (hwin t ht s hs).1) (hρ2 _ (hwin t ht s hs).1)
-      (hwin t ht s hs).2⟩
-
-theorem continuousOn_slice_zero_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
+theorem continuousOn_slice_zero {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L)) :
     ContinuousOn (fun s => G 0 s) (Icc 0 L) := by
   have h00 : ∀ s ∈ Icc 0 L, ((0 : ℝ), s) ∈ Icc (-ε₀) ε₀ ×ˢ Icc 0 L := fun s hs =>
@@ -161,7 +143,7 @@ theorem continuousOn_slice_zero_GE {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (h�
     hG hpair h00
   exact this
 
-theorem weightedLength_variation_wl_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
+theorem weightedLength_variation_wl {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hcW : ∀ s ∈ Icc 0 L, c s ∈ W) (hreg : ∀ s ∈ Icc 0 L, deriv c s ≠ 0)
@@ -174,26 +156,23 @@ theorem weightedLength_variation_wl_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ �
         MeasureTheory.volume 0 L ∧
     (∫ s in (0 : ℝ)..L, wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 ∧
     0 ≤ ∫ s in (0 : ℝ)..L, wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0 := by
-  obtain ⟨ε₀, hε₀, hwin⟩ := exists_variation_window_GE hW hc hX hcW hreg
-  obtain ⟨hG1c, hG2c, hFc⟩ := wl_continuity_GE hW hρ hc hX hwin
-  have hmin' := wl_minimality_GE hc hX hX0 hXL hwin hmin
-  obtain ⟨h1, h2⟩ := wl_slice_derivs_GE hW hρ hwin
+  obtain ⟨ε₀, hε₀, hwin⟩ := exists_variation_window hW hc hX hcW hreg
+  obtain ⟨hG1c, hG2c, hFc⟩ := wl_continuity hW hρ hc hX hwin
   have hc1 : ContinuousOn (fun s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) (Icc 0 L) :=
-    continuousOn_slice_zero_GE
+    continuousOn_slice_zero
       (G := fun ε s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hε₀ hG1c
   have hc2 : ContinuousOn (fun s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0) (Icc 0 L) :=
-    continuousOn_slice_zero_GE
+    continuousOn_slice_zero
       (G := fun ε s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hε₀ hG2c
-  refine ⟨hc1.intervalIntegrable_of_Icc hL, hc2.intervalIntegrable_of_Icc hL, ?_, ?_⟩
-  · exact integral_first_eq_zero_GE
-      (F := fun ε s => wlF ρ (c s) (X s) (deriv c s) (deriv X s) ε)
-      (G1 := fun ε s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hL hε₀ h1 hG1c hFc hmin'
-  · exact integral_second_nonneg_GE
-      (F := fun ε s => wlF ρ (c s) (X s) (deriv c s) (deriv X s) ε)
-      (G1 := fun ε s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε)
-      (G2 := fun ε s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hL hε₀ h1 h2 hG2c hFc hmin'
-
-theorem weightedLength_variation_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
+  obtain ⟨h3, h4⟩ :=
+    DifferentialGeometry.Analysis.weightedLength_firstVariation_eq_zero_and_secondVariation_nonneg
+      hW hρ hL hc hX hcW hreg hX0 hXL hmin
+  have h3' : (∫ s in (0 : ℝ)..L, wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 := by
+    simpa only [wlG1, zero_smul, add_zero] using h3
+  have h4' : 0 ≤ ∫ s in (0 : ℝ)..L, wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0 := by
+    simpa only [wlG2, zero_smul, add_zero] using h4
+  exact ⟨hc1.intervalIntegrable_of_Icc hL, hc2.intervalIntegrable_of_Icc hL, h3', h4'⟩
+theorem weightedLength_variation {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hcW : ∀ s ∈ Icc 0 L, c s ∈ W) (hreg : ∀ s ∈ Icc 0 L, deriv c s ≠ 0)
@@ -212,7 +191,7 @@ theorem weightedLength_variation_GE {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → 
         2 * fderiv ℝ ρ (c s) (X s) * (inner ℝ (deriv c s) (deriv X s) / ‖deriv c s‖) +
         ρ (c s) * ((‖deriv X s‖ ^ 2 - (inner ℝ (deriv c s) (deriv X s) / ‖deriv c s‖) ^ 2) /
           ‖deriv c s‖)) := by
-  obtain ⟨h1, h2, h3, h4⟩ := weightedLength_variation_wl_GE hW hρ hL hc hX hcW hreg hX0 hXL hmin
+  obtain ⟨h1, h2, h3, h4⟩ := weightedLength_variation_wl hW hρ hL hc hX hcW hreg hX0 hXL hmin
   simp only [wlG1, wlG2, zero_smul, add_zero] at h1 h2 h3 h4
   exact ⟨h1, h2, h3, h4⟩
 

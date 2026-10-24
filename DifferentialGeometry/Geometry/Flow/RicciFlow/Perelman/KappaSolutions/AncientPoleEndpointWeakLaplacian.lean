@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curve.Connecting
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthWeakLaplacian
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

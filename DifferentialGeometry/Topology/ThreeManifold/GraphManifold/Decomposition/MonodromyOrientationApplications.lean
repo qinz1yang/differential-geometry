@@ -12,10 +12,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsMonodromyApp_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsMonodromyApp : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothMonodromyApp_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothMonodromyApp : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem exists_inverseMonodromy_preservesOrientation {M : Type u} [TopologicalSpace M]

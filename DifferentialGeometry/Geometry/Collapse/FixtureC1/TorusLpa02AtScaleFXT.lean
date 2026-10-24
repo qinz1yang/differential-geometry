@@ -22,9 +22,9 @@ local notation "gE3" => DifferentialGeometry.euclideanMetric (E := EuclideanSpac
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS_FXC1
+attribute [local instance] torMS
 
-def weakMetric_FXT {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
+def weakMetric {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
     (n : ℕ∞ω) (hn : n ≤ ∞) (g : SmoothRiemannianMetric I3 X) :
     ContMDiffRiemannianMetric I3 n E3 (TangentSpace I3 : X → Type _) where
   inner := g.inner
@@ -33,27 +33,27 @@ def weakMetric_FXT {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifo
   isVonNBounded := g.isVonNBounded
   contMDiff := g.contMDiff.of_le hn
 
-theorem weakMetric_sectional_FXT {X : Type} [TopologicalSpace X] [T2Space X]
+theorem weakMetric_sectional {X : Type} [TopologicalSpace X] [T2Space X]
     [ChartedSpace E3 X] [IsManifold I3 ∞ X] (n : ℕ∞ω) (hn : n ≤ ∞)
     (g : SmoothRiemannianMetric I3 X)
     (hg : ∀ y, SectionalBoundedBelowAt g y 0) (x : X) (v w : TangentSpace I3 x) :
-    0 ≤ (weakMetric_FXT n hn g).sectionalCurvature x v w :=
+    0 ≤ (weakMetric n hn g).sectionalCurvature x v w :=
   MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg x v w
 
-theorem isRiemannianManifold_weak_FXT {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
+theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
     [IsManifold I3 ∞ Y] (n : ℕ∞ω) (hn : n ≤ ∞) (g : SmoothRiemannianMetric I3 Y)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
     letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
-      ⟨(weakMetric_FXT n hn g).toRiemannianMetric⟩
+      ⟨(weakMetric n hn g).toRiemannianMetric⟩
     IsRiemannianManifold I3 Y := by
   let instRB_FXT : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
-    ⟨(weakMetric_FXT n hn g).toRiemannianMetric⟩
+    ⟨(weakMetric n hn g).toRiemannianMetric⟩
   constructor
   intro a b
   change edist a b = riemannianEDistOf g a b
   rw [edist_dist, hmetric]
 
-theorem klPoint_FXT {N : Type*} [mN : MetricSpace N] (n : N)
+theorem klPoint {N : Type*} [mN : MetricSpace N] (n : N)
     (hb : Bornology.IsBounded (univ : Set N)) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (R : ℝ)
     (hR : 0 < R) (hRε : Metric.diam (univ : Set N) ≤ ε * R) :
     Nonempty (@KleinerLottApprox N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit
@@ -75,90 +75,90 @@ theorem klPoint_FXT {N : Type*} [mN : MetricSpace N] (n : N)
     rw [Metric.infDist_zero_of_mem hmem]
     exact hε.le
 
-theorem torAtBig_FXT (Λ : TorusPeriods_FXC1) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+theorem torAtBig (Λ : TorusPeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ) (hδ2 : δ < radialSmoothingConeError (ε / 4))
-    (p : Tor_FXC1 Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
-    (hdiam : Metric.diam (univ : Set (Tor_FXC1 Λ)) ≤ δ * (s * r)) :
-    Lpa02WitnessAtV2 (torMetric_FXC1 Λ) K ε e δ p r s hr hs := by
+    (p : Tor Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
+    (hdiam : Metric.diam (univ : Set (Tor Λ)) ≤ δ * (s * r)) :
+    Lpa02WitnessAt (torMetric Λ) K ε e δ p r s hr hs := by
   have hδ1 : δ < 1 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr : 0 < s * r := mul_pos hs hr
-  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric_FXC1 Λ) y 0 := fun y =>
-    torMetric_sectional_FXC1 Λ y le_rfl
-  obtain ⟨φ⟩ := klPoint_FXT p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
-  have hF := exists_buffered_radial_cutoff_at_scale (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ)
+  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric Λ) y 0 := fun y =>
+    torMetric_sectional Λ y le_rfl
+  obtain ⟨φ⟩ := klPoint p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
+  have hF := exists_buffered_radial_cutoff_at_scale (torMetric Λ) (torMS_hmetric Λ)
     hsr φ RadialConeData.punit
-    (fun y _ => torMetric_sectional_FXC1 Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
+    (fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
     hε hε1 hδ2 he he1
   have hδ5 : δ < 1 / 5 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
-  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor_FXC1 Λ)
-      (Tor_FXC1 Λ) ∞, Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ := by
+  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ)
+      (Tor Λ) ∞, Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ := by
     intro ρ' hρ'
-    refine ⟨(Diffeomorph.refl I3 (Tor_FXC1 Λ) ∞).toPartialDiffeomorph, ?_, rfl⟩
+    refine ⟨(Diffeomorph.refl I3 (Tor Λ) ∞).toPartialDiffeomorph, ?_, rfl⟩
     symm
     refine eq_univ_of_forall fun x => ?_
     rw [Metric.mem_ball]
-    have h1 : dist x p ≤ Metric.diam (univ : Set (Tor_FXC1 Λ)) :=
+    have h1 : dist x p ≤ Metric.diam (univ : Set (Tor Λ)) :=
       Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ p)
     exact h1.trans_lt (hdiam.trans_lt
       ((mul_lt_mul_of_pos_right hδ5 hsr).trans_le
         (mul_le_mul_of_nonneg_right hρ'.1 hsr.le)))
   have : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  unfold Lpa02WitnessAtV2
-  refine ⟨Tor_FXC1 Λ, torMS_FXC1 Λ, inferInstance, inferInstance,
-    weakMetric_FXT _ hn (torMetric_FXC1 Λ), p, inferInstance, inferInstance,
-    isRiemannianManifold_weak_FXT _ hn (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ),
-    weakMetric_sectional_FXT _ hn (torMetric_FXC1 Λ) hsec,
-    fourPointComparison_zero_univ_of_sectional_nonneg (torMetric_FXC1 Λ)
-      (torMS_hmetric_FXC1 Λ) hsec,
-    segments_of_riemannianEDistOf_eq (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ),
+  unfold Lpa02WitnessAt
+  refine ⟨Tor Λ, torMS Λ, inferInstance, inferInstance,
+    weakMetric _ hn (torMetric Λ), p, inferInstance, inferInstance,
+    isRiemannianManifold_weak _ hn (torMetric Λ) (torMS_hmetric Λ),
+    weakMetric_sectional _ hn (torMetric Λ) hsec,
+    fourPointComparison_zero_univ_of_sectional_nonneg (torMetric Λ)
+      (torMS_hmetric Λ) hsec,
+    segments_of_riemannianEDistOf_eq (torMetric Λ) (torMS_hmetric Λ),
     PUnit.{1}, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
     fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
-    Tor_FXC1 Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
-    fun y _ => torMetric_sectional_FXC1 Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
+    Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
+    fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
-theorem euclid_hmetric_FXT (a b : E3) :
+theorem euclid_hmetric (a b : E3) :
     riemannianEDistOf (gE3) a b = ENNReal.ofReal (dist a b) := by
-  rw [riemannianEDistOf_euclid_FXC1, dist_eq_norm]
+  rw [riemannianEDistOf_euclid, dist_eq_norm]
 
-theorem euclid_sec_FXT (x : E3) : SectionalBoundedBelowAt (gE3) x 0 := by
+theorem euclid_sec (x : E3) : SectionalBoundedBelowAt (gE3) x 0 := by
   intro v w
   simp only [zero_mul, metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero,
     zero_apply, le_refl]
 
-theorem torAtSmall_FXT (Λ : TorusPeriods_FXC1) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
+theorem torAtSmall (Λ : TorusPeriods) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
     (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ)
-    (hδ2 : δ < radialSmoothingConeError (ε / 4)) (p : Tor_FXC1 Λ) {r s : ℝ} (hr : 0 < r)
+    (hδ2 : δ < radialSmoothingConeError (ε / 4)) (p : Tor Λ) {r s : ℝ} (hr : 0 < r)
     (hs : 0 < s) (hsr : s * r ≤ δ * (f / 4)) :
-    Lpa02WitnessAtV2 (torMetric_FXC1 Λ) K ε e δ p r s hr hs := by
+    Lpa02WitnessAt (torMetric Λ) K ε e δ p r s hr hs := by
   have hδ1 : δ < 1 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr0 : 0 < s * r := mul_pos hs hr
-  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric_FXC1 Λ) y 0 := fun y =>
-    torMetric_sectional_FXC1 Λ y le_rfl
+  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric Λ) y 0 := fun y =>
+    torMetric_sectional Λ y le_rfl
   have hbuf : ∀ y ∈ Metric.ball p (400 * (s * r)),
-      SectionalBoundedBelowAt (torMetric_FXC1 Λ) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) :=
-    fun y _ => torMetric_sectional_FXC1 Λ y (by
+      SectionalBoundedBelowAt (torMetric Λ) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) :=
+    fun y _ => torMetric_sectional Λ y (by
       have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
       linarith)
-  obtain ⟨pt, rfl⟩ := torPi_surjective_FXC1 Λ p
-  obtain ⟨φ⟩ := klSmall_FXT Λ hf0 hf (torPi_FXC1 Λ pt) hsr0 hδ hδ1 hsr
-  have hF := exists_buffered_radial_cutoff_at_scale (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ)
+  obtain ⟨pt, rfl⟩ := torPi_surjective Λ p
+  obtain ⟨φ⟩ := klSmall Λ hf0 hf (torPi Λ pt) hsr0 hδ hδ1 hsr
+  have hF := exists_buffered_radial_cutoff_at_scale (torMetric Λ) (torMS_hmetric Λ)
     hsr0 φ (RadialConeData.ofInnerProductSpace E3) hbuf hε hε1 hδ2 he he1
-  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor_FXC1 Λ) E3 ∞,
-      Ψ.source = Metric.ball (torPi_FXC1 Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by
+  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ) E3 ∞,
+      Ψ.source = Metric.ball (torPi Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by
     intro ρ' hρ'
-    refine exists_ballDiffeo_FXT Λ hf0 hf pt (mul_pos (by linarith [hρ'.1]) hsr0) ?_
+    refine exists_ballDiffeo Λ hf0 hf pt (mul_pos (by linarith [hρ'.1]) hsr0) ?_
     nlinarith [hρ'.2]
   have : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  unfold Lpa02WitnessAtV2
+  unfold Lpa02WitnessAt
   refine ⟨E3, inferInstance, inferInstance, inferInstance,
-    weakMetric_FXT _ hn (gE3), 0, inferInstance, inferInstance,
-    isRiemannianManifold_weak_FXT _ hn (gE3) euclid_hmetric_FXT,
-    weakMetric_sectional_FXT _ hn (gE3) euclid_sec_FXT,
+    weakMetric _ hn (gE3), 0, inferInstance, inferInstance,
+    isRiemannianManifold_weak _ hn (gE3) euclid_hmetric,
+    weakMetric_sectional _ hn (gE3) euclid_sec,
     fourPointComparison_zero_univ_of_sectional_nonneg (gE3)
-      euclid_hmetric_FXT euclid_sec_FXT,
-    segments_of_riemannianEDistOf_eq (gE3) euclid_hmetric_FXT,
+      euclid_hmetric euclid_sec,
+    segments_of_riemannianEDistOf_eq (gE3) euclid_hmetric,
     E3, inferInstance, 0, ⟨RadialConeData.ofInnerProductSpace E3⟩, inferInstance,
     fun τ hτ hτ1 => ⟨0, fun R' hR' _ =>
       RadialConeData.nonempty_kleinerLottApprox_rescale_self

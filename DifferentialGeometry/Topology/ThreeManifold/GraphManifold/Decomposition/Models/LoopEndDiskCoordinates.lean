@@ -17,7 +17,7 @@ private theorem endDiskCap_target (w : ClosedCell 2) : (w.val,(0 : ℝ)) ∈ cap
     linarith [w.property]
 
 private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
-    loopActualBallChart (capInv b (w.val,0)) =
+    loopBallChart (capInv b (w.val,0)) =
     (standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b) := by
   have ht := endDiskCap_target w
@@ -51,21 +51,21 @@ private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map x =
       (standardLoopBallHandleCycle.handle
         ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b) := hcap.trans hH.symm
-  exact (loopActualBallChart_ball x).trans hmap
+  exact (loopBallChart_ball x).trans hmap
 
 theorem loopHandleEnd_ballInverse (b : Bool) (w : ClosedCell 2) :
-    loopActualBallChart.symm ((standardLoopBallHandleCycle.handle
+    loopBallChart.symm ((standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b)) = capInv b (w.val,0) := by
   have hn : ‖capInv b (w.val,0)‖ = 1 := by
     simpa using loopCapInverse_norm b (w.val,0) (by norm_num)
-  have hs : capInv b (w.val,0) ∈ loopActualBallChart.source := by
-    rw [loopActualBallChart_source,Metric.mem_ball,dist_zero_right,hn]
+  have hs : capInv b (w.val,0) ∈ loopBallChart.source := by
+    rw [loopBallChart_source,Metric.mem_ball,dist_zero_right,hn]
     norm_num
   rw [← endDiskCap_model b w]
-  exact loopActualBallChart.left_inv hs
+  exact loopBallChart.left_inv hs
 
 theorem loopHandleEnd_ballHeight (b : Bool) (w : ClosedCell 2) :
-    (ballCoord (loopActualBallChart.symm ((standardLoopBallHandleCycle.handle
+    (ballCoord (loopBallChart.symm ((standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b)))).2 =
     if b then capCos ‖w.val‖ else -capCos ‖w.val‖ := by
   rw [loopHandleEnd_ballInverse,loopCapInverse_height]

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Homotopy
+import DifferentialGeometry.Topology.VectorBundle.Homotopy
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 
 set_option autoImplicit false

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-theorem IncomingBackwardNeck.derivNorm_le_NK (B : IncomingBackwardNeck H i neck r)
+theorem IncomingBackwardNeck.derivNorm_le (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) :
     ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-1 : ℝ) 0 → ∀ x ∈ neckClosedTest δ, ∀ m : ℕ, m ≤ 2 →
       metricDerivNorm m (B.metric v)
@@ -52,7 +53,7 @@ theorem IncomingBackwardNeck.derivNorm_le_NK (B : IncomingBackwardNeck H i neck 
   rw [← h2]
   exact h
 
-theorem real_aux_NK (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 * b ≤ U)
+theorem real_aux (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 * b ≤ U)
     (hcs : p ^ 2 ≤ a * b) (hp : U = p) (hU0 : 0 ≤ U) (hW0 : 0 ≤ W) : U ≤ W / 4 := by
   subst hp
   have h1 : (2 * a) * (2 * b) ≤ W * U := mul_le_mul hW hU (by positivity) hW0
@@ -63,7 +64,7 @@ theorem real_aux_NK (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 
     have hmul : 0 < (4 * U - W) * U := mul_pos (by linarith only [hn]) hpos
     nlinarith only [h4, hmul]
 
-theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x : neckBuffer δ)
+theorem ricciSharp_shrinkingCylinder_norm_le {δ v : ℝ} (hv : v ≤ 0) (x : neckBuffer δ)
     (w : TangentSpace NeckCylinderModel x) :
     let gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
       (neckBuffer δ)
@@ -102,19 +103,19 @@ theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x :
     rw [hinner]
     exact (mul_le_mul_of_nonneg_right hcoeff hb).trans
       (le_add_of_nonneg_right (mul_self_nonneg u.2))
-  have hle := real_aux_NK _ _ _ _ _ hb hW hU hcs hUdef hU0 hW0
+  have hle := real_aux _ _ _ _ _ hb hW hU hcs hUdef hU0 hW0
   rw [Real.sqrt_le_left (by positivity)]
   rw [mul_pow, Real.sq_sqrt hW0]
   linarith only [hle]
 
-theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k)
+theorem IncomingBackwardNeck.band_cyl (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 40000) :
     ∀ v : ℝ, v ∈ Icc (-1 / 2 : ℝ) 0 → ∀ x : neckBuffer δ, x ∈ neckClosedTest δ →
       3 / 5 ≤ metricScalarAt (B.metric v) x ∧
       ∀ w : TangentSpace NeckCylinderModel x,
         (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
           2 * (B.metric v).inner x w w := by
-  obtain ⟨η, hη, hbound⟩ := B.derivNorm_le_NK hk
+  obtain ⟨η, hη, hbound⟩ := B.derivNorm_le hk
   intro v hv x hx
   have hv' : v ∈ Icc (-1 : ℝ) 0 := ⟨by linarith only [hv.1], hv.2⟩
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
@@ -126,7 +127,7 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
   refine ⟨?_, fun w => ?_⟩
   · have h := abs_scalar_curvature_sub_le_of_small_metric_derivatives (B.metric v) gRef x η
       (by linarith only [hηs]) hsmall (1 / 2)
-      (fun w => ricciSharp_shrinkingCylinder_norm_le_NK hv.2 x w)
+      (fun w => ricciSharp_shrinkingCylinder_norm_le hv.2 x w)
     have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
     rw [hdim] at h
     have hR : metricScalarAt gRef x = (1 - v)⁻¹ := by
@@ -161,7 +162,7 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
       nlinarith only [mul_nonneg (by linarith only [hv.2] : (0 : ℝ) ≤ 2 * (1 - v)) hround]
     have hhalf : (1 / 2 : ℝ) * gRef.inner x w w ≤ (B.metric v).inner x w w :=
       (mul_le_mul_of_nonneg_right (by linarith only [hηs]) hA).trans hsq
-    rw [mfderiv_height_apply_NK]
+    rw [mfderiv_height_apply]
     linarith only [hlow, hhalf]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

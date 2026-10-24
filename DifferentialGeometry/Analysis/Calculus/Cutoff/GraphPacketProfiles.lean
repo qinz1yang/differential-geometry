@@ -84,11 +84,11 @@ section ModelBlock
 
 noncomputable def scaledEdgeCoordinateProfile (ℓ : ℝ) (z : ℝ) : ℝ := edgeCoordinateProfile (z / ℓ)
 
-noncomputable def graphPacketModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
+noncomputable def scaledModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
   scaledCutoffBlock s (scaledEdgeCoordinateProfile ℓ)
 
 theorem graphPacketModelBlock_apply (ℓ s x : ℝ) :
-    graphPacketModelBlock ℓ s x =
+    scaledModelBlock ℓ s x =
       WithLp.toLp 2 (edgeCoordinateProfile (x / (s * ℓ)) * x,
         s * edgeCoordinateProfile (x / (s * ℓ))) := by
   have h : x / (s * ℓ) = s⁻¹ * x / ℓ := by ring
@@ -140,13 +140,13 @@ theorem scaledEdgeCoordinateProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
     rw [scaledEdgeCoordinateProfile_eq_comp]
     exact (hd x).2
 
-theorem contDiff_graphPacketModelBlock (ℓ s : ℝ) : ContDiff ℝ ∞ (graphPacketModelBlock ℓ s) :=
+theorem contDiff_graphPacketModelBlock (ℓ s : ℝ) : ContDiff ℝ ∞ (scaledModelBlock ℓ s) :=
   contDiff_scaledCutoffBlock (contDiff_scaledEdgeCoordinateProfile ℓ) s
 
 theorem graphPacketModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s)
     (x : ℝ) :
-    ‖fderiv ℝ (graphPacketModelBlock ℓ s) x‖ ≤ 50 * (edgeProfileDerivativeBound + 1) ∧
-      ‖fderiv ℝ (fderiv ℝ (graphPacketModelBlock ℓ s)) x‖ ≤
+    ‖fderiv ℝ (scaledModelBlock ℓ s) x‖ ≤ 50 * (edgeProfileDerivativeBound + 1) ∧
+      ‖fderiv ℝ (fderiv ℝ (scaledModelBlock ℓ s)) x‖ ≤
         50 * (edgeProfileDerivativeBound + 1) := by
   have hℓ0 : 0 < ℓ := by linarith
   have hs0 : 0 < s := by linarith
@@ -182,12 +182,12 @@ theorem graphPacketModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] 
     (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x) {θ : ℝ} (hθ : 0 ≤ θ)
     (hclose : ‖U x - V x‖ ≤ θ) (hDclose : ‖fderiv ℝ U x - fderiv ℝ V x‖ ≤ θ)
     (hDV : ‖fderiv ℝ V x‖ ≤ 2) :
-    max ‖graphPacketModelBlock ℓ s (U x) - graphPacketModelBlock ℓ s (V x)‖
-      ‖fderiv ℝ (graphPacketModelBlock ℓ s ∘ U) x - fderiv ℝ (graphPacketModelBlock ℓ s ∘ V) x‖ ≤
+    max ‖scaledModelBlock ℓ s (U x) - scaledModelBlock ℓ s (V x)‖
+      ‖fderiv ℝ (scaledModelBlock ℓ s ∘ U) x - fderiv ℝ (scaledModelBlock ℓ s ∘ V) x‖ ≤
       200 * (edgeProfileDerivativeBound + 1) * θ := by
   have hP := edgeProfileDerivativeBound_ge_one
   have hW := contDiff_graphPacketModelBlock ℓ s
-  have hDW : Differentiable ℝ (fderiv ℝ (graphPacketModelBlock ℓ s)) :=
+  have hDW : Differentiable ℝ (fderiv ℝ (scaledModelBlock ℓ s)) :=
     ((contDiff_succ_iff_fderiv (n := 1)).mp (hW.of_le (by simp))).2.2.differentiable
       (by norm_num)
   have hb (y : ℝ) := graphPacketModelBlock_derivative_bounds hℓ hs y

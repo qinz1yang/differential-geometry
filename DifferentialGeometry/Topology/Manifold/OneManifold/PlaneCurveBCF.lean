@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem exists_curve_of_independent_BCF {u w : E2 → ℝ} {P : Set E2} (hP : IsOpen P)
+theorem exists_curve_of_independent {u w : E2 → ℝ} {P : Set E2} (hP : IsOpen P)
     (h0 : (0 : E2) ∈ P)
     (hu : ContDiffOn ℝ ∞ u P) (hw : ContDiffOn ℝ ∞ w P) (hu0 : u 0 = 0) (hw0 : w 0 = 0)
     (hind : Injective fun v : E2 => (fderiv ℝ u 0 v, fderiv ℝ w 0 v)) :

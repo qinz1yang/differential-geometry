@@ -376,7 +376,7 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
   have hfun : divergenceG gN Z = T := funext hdiv
   constructor
   · rw [← hfun]
-    exact Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure gN
+    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure gN
       (divergence_g_contMDiff gN Z).continuous (hasCompactSupport_divergence_g gN hZc)
   · rw [← hfun]
     exact integral_divergence_eq_zero_of_hasCompactSupport gN Z hZc

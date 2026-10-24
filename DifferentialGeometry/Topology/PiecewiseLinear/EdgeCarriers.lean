@@ -19,8 +19,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem exists_coarse_edge_of_section34_edge (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
-    (hmap : 𝒦'.map = 𝒦.map) (e : Section34EdgeIndex 𝒦 𝒦') :
-    ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ Section34Incident e.1 E := by
+    (hmap : 𝒦'.map = 𝒦.map) (e : EdgeIndex 𝒦 𝒦') :
+    ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ Incident e.1 E := by
   let Γ : Set Ea := ⋃ t ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2},
     convexHull ℝ (t : Set Ea)
   have hΓ (t : Finset Ea) (ht : t ∈ 𝒦.complex.faces) (hc : t.card ≤ 2) :
@@ -58,10 +58,10 @@ omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem exists_unique_section34_edge_at_coarse_edge
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w : Section34VertexIndex 𝒦 𝒦') {a : Ea} (hwa : w.1 = {a}) {E : Finset Ea}
+    (w : VertexIndex 𝒦 𝒦') {a : Ea} (hwa : w.1 = {a}) {E : Finset Ea}
     (hE : E ∈ 𝒦.complex.faces) (hcard : E.card = 2) (ha : a ∈ E) :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 ∧ Section34Incident e.1 E ∧
-      ∀ d : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Section34Incident d.1 E → d = e := by
+    ∃ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 ∧ Incident e.1 E ∧
+      ∀ d : EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Incident d.1 E → d = e := by
   have herase : (E.erase a).card = 1 := by rw [Finset.card_erase_of_mem ha, hcard]
   obtain ⟨b, hb⟩ := Finset.card_eq_one.mp herase
   have hbE : b ∈ E.erase a := hb.symm ▸ Finset.mem_singleton_self b
@@ -75,7 +75,7 @@ theorem exists_unique_section34_edge_at_coarse_edge
       convexHull ℝ (({a, b} : Finset Ea) : Set Ea) := by
     rw [Finset.coe_pair, Finset.coe_pair, convexHull_pair]
     exact insert_subset_iff.mpr ⟨left_mem_segment ℝ a b, singleton_subset_iff.mpr hc⟩
-  let e : Section34EdgeIndex 𝒦 𝒦' :=
+  let e : EdgeIndex 𝒦 𝒦' :=
     ⟨{a, c}, hac, Finset.card_pair hca.symm, by
       rintro _ ⟨z, hz, rfl⟩
       rw [hmap]
@@ -101,11 +101,11 @@ theorem exists_unique_section34_edge_at_coarse_edge
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem exists_other_section34_face_of_edge_subset
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (s : Section34SimplexIndex 𝒦 3) {E : Finset Ea}
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (s : SimplexIndex 𝒦 3) {E : Finset Ea}
     (hEcard : E.card = 2) (hEs : E ⊆ s.1) :
-    ∃ t : Section34SimplexIndex 𝒦 3, t ≠ s ∧ E ⊆ t.1 := by
+    ∃ t : SimplexIndex 𝒦 3, t ≠ s ∧ E ⊆ t.1 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, htetra⟩ := hcut
   obtain ⟨T, hsT⟩ := htetra s
   have hsT' : s.1 ⊆ T.1 := fun x hx =>
@@ -119,7 +119,7 @@ theorem exists_other_section34_face_of_edge_subset
     omega
   obtain ⟨a, haT, has⟩ := Finset.not_subset.mp hnot
   have haE : a ∉ E := fun ha => has (hEs ha)
-  let t : Section34SimplexIndex 𝒦 3 :=
+  let t : SimplexIndex 𝒦 3 :=
     ⟨insert a E, 𝒦.complex.down_closed T.2.1
       (Finset.insert_subset_iff.mpr ⟨haT, hEs.trans hsT'⟩) (Finset.insert_nonempty a E),
       by rw [Finset.card_insert_of_notMem haE, hEcard]⟩

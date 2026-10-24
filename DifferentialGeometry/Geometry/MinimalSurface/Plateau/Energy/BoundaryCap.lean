@@ -355,7 +355,7 @@ theorem exists_uniform_boundary_cap_energy_estimate
       (metric_inner_self_nonneg g _ _)) (by norm_num)
   have hsub : boundaryLens a ⊆ boundaryLens ρ := by
     intro z hz
-    exact ⟨(closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
+    exact ⟨(_root_.Metric.closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
   have hmono : (∫ z in boundaryLens a, e f z) ≤ ∫ z in boundaryLens ρ, e f z :=
     setIntegral_mono_set (hi.mono_set inter_subset_right)
       (Filter.Eventually.of_forall hnonneg) (Filter.Eventually.of_forall hsub)

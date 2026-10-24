@@ -48,7 +48,7 @@ theorem section34GraphResidualCell_subset_iff
       · exact section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap
           (𝒦.complex.down_closed hq Finset.inter_subset_left hqt) hqIt
     obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap
-      (⟨q, hq, hqcard⟩ : Section34SimplexIndex 𝒦 3)
+      (⟨q, hq, hqcard⟩ : SimplexIndex 𝒦 3)
     obtain ⟨x, hx⟩ := hB.nonempty
     have hxI : x ∈ section34GraphResidualCell 𝒦 𝒦' q ∩ section34GraphResidualCell 𝒦 𝒦' t :=
       ⟨hx, hst (hqR hx)⟩
@@ -62,21 +62,21 @@ theorem section34GraphResidualCell_not_subset_vertex_union
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hcard : 3 ≤ t.card) :
     ¬ section34GraphResidualCell 𝒦 𝒦' t ⊆
-      ⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
+      ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
   obtain ⟨s, hst, hscard⟩ := Finset.exists_subset_card_eq hcard
   have hs := 𝒦.complex.down_closed ht hst (Finset.card_pos.mp (by omega : 0 < s.card))
   have hRs : section34GraphResidualCell 𝒦 𝒦' s ⊆ section34GraphResidualCell 𝒦 𝒦' t :=
     section34GraphResidualCell_mono_of_incident fun x hx =>
       subset_convexHull ℝ _ (hst hx)
   obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap
-    (⟨s, hs, hscard⟩ : Section34SimplexIndex 𝒦 3)
+    (⟨s, hs, hscard⟩ : SimplexIndex 𝒦 3)
   obtain ⟨x, hx⟩ := closure_nonempty_iff.mp hB.nonempty
   intro h
   exact hx.2 (h (hRs (subset_closure hx)))
 
 theorem section34GraphResidualTetrahedron_subset_iff
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s t : Section34SimplexIndex 𝒦 4) :
+    (s t : SimplexIndex 𝒦 4) :
     section34GraphResidualCell 𝒦 𝒦' s.1 ⊆ section34GraphResidualCell 𝒦 𝒦' t.1 ↔ s = t := by
   rw [section34GraphResidualCell_subset_iff hsub hmap s.2.1 t.2.1 (by omega)]
   exact ⟨fun h => Subtype.ext (Finset.eq_of_subset_of_card_le h (by rw [s.2.2, t.2.2])),
@@ -84,20 +84,20 @@ theorem section34GraphResidualTetrahedron_subset_iff
 
 theorem section34GraphCutFamily_subset_strict_on_tetrahedra
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (t : Section34SimplexIndex 𝒦 4) (l : Section34CutLabelOf 𝒦 𝒦')
+    (t : SimplexIndex 𝒦 4) (l : CutLabelOf 𝒦 𝒦')
     (h : section34GraphCutFamily 𝒦 𝒦' (.tetraBall t) ⊆ section34GraphCutFamily 𝒦 𝒦' l) :
-    (.tetraBall t : Section34CutLabelOf 𝒦 𝒦') = l := by
+    (.tetraBall t : CutLabelOf 𝒦 𝒦') = l := by
   let C := section34GraphVertexCell 𝒦 𝒦'
   let N := ⋃ w, C w
   have hRN : ¬ section34GraphResidualCell 𝒦 𝒦' t.1 ⊆ N :=
     section34GraphResidualCell_not_subset_vertex_union hsub hmap t.2.1 (by omega)
-  have hEN (e : Section34EdgeIndex 𝒦 𝒦') : section34GraphSplitCell 𝒦 𝒦' e ⊆ N := by
+  have hEN (e : EdgeIndex 𝒦 𝒦') : section34GraphSplitCell 𝒦 𝒦' e ⊆ N := by
     obtain ⟨w, z, -, -, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
     exact (heq.subset.trans inter_subset_left).trans (subset_iUnion C w)
   cases l with
   | vertexBall w => exact (hRN (h.trans (subset_iUnion C w))).elim
   | tetraBall s =>
-      exact congrArg Section34Label.tetraBall
+      exact congrArg Label.tetraBall
         ((section34GraphResidualTetrahedron_subset_iff hsub hmap t s).mp h)
   | splitDisk e => exact (hRN (h.trans (hEN e))).elim
   | faceDisk s =>

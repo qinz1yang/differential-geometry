@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapseRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformObservationEstimatePacket
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -220,8 +221,8 @@ theorem exists_prepared_extension_with_reserved_later_class :
         HEq (records (A.eventIndex i)).delta (native i).delta ∧
         HEq (records (A.eventIndex i)).order (native i).order ∧
         HEq (records (A.eventIndex i)).neck (native i).neck) ∧
-      ∃ (hwinNew : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow_C12X)
-        (_hrecKNew : RecordHypFar_C12X (5 / 4) L native)
+      ∃ (hwinNew : ∀ i b, ((native i).static b).hasLinkedCanonicalWindow)
+        (_hrecKNew : RecordHypFar (5 / 4) L native)
         (hDNew : pNew.modelRadius ≤ pF.modelRadius)
         (hmNew : pNew.modelOrder ≤ pF.modelOrder)
         (haccNew : pF.modelAccuracy ≤ pNew.modelAccuracy),

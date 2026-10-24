@@ -144,7 +144,7 @@ theorem edgeHeight_quotient_deriv_lt {V : Type*} [NormedAddCommGroup V] [NormedS
       5 * Δ * (102 / 100) * κ < 2 * c₃ + 20 * (κ * Δ) := by nlinarith
   linarith
 
-theorem edgeHeight_EH {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem edgeHeight {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {dp dq dS dB : V} (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hB : |B - p| < c₃ * q)
     (ht0 : 0 ≤ p / q) (ht : p / q < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ)
     (hϑ : κ * Δ < 1 / 1000000) (hc₃ : c₃ < 1 / 100000) (hdS : ‖dS‖ ≤ κ) (hdq : ‖dq‖ ≤ κ)

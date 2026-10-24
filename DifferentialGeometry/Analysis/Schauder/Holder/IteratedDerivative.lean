@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
 import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
 import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
+import DifferentialGeometry.Analysis.Calculus.HolderProduct
 
 noncomputable section
 open Set
@@ -71,18 +72,12 @@ theorem exists_holderOnWith_piLp_of_components
     {s : Set X} {f : X → F} {α : ℝ≥0}
     (hf : ∀ i, ∃ K : ℝ≥0, HolderOnWith K α (fun x => f x i) s) :
     ∃ K : ℝ≥0, HolderOnWith K α f s := by
-  classical
-  choose K hK using hf
-  have hp : HolderOnWith (∑ i, K i) α (fun x i => f x i) s := by
-    intro x hx y hy
-    apply edist_pi_le_iff.mpr
-    intro i
-    apply (hK i x hx y hy).trans
-    gcongr
-    exact Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ i)
+  obtain ⟨K, hK⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_holderOnWith_pi_of_components
+      (Y := fun _ : ι => ℝ) (f := fun x i => f x i) hf
   let e := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm
-  have hh := e.lipschitzWith.holderWith.comp_holderOnWith hp
-  refine ⟨‖e.toContinuousLinearMap‖₊ * ∑ i, K i, ?_⟩
+  have hh := e.lipschitzWith.holderWith.comp_holderOnWith hK
+  refine ⟨‖e.toContinuousLinearMap‖₊ * K, ?_⟩
   intro x hx y hy
   have he (x : X) : e (fun i => f x i) = f x := rfl
   simpa only [Function.comp_def, he, NNReal.coe_one, NNReal.rpow_one, one_mul] using hh x hx y hy

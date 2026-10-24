@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosGF_C_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -88,7 +88,7 @@ theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHisto
   set θb : ℝ := max B 0 - σ₁ + 1 with hθbdef
   set D : ℝ := Dw + 2 * (Dd + max Rad 0) + 1 with hDdef
   have hD : 0 < D := by rw [hDdef]; linarith
-  obtain ⟨C₀, -, hfin⟩ := exists_const_eventually_of_subseq_P6AN (P := fun n (_ : ℝ) =>
+  obtain ⟨C₀, -, hfin⟩ := exists_const_eventually_of_subseq (P := fun n (_ : ℝ) =>
         ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
         v < (Kh n).horizon → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
@@ -128,7 +128,7 @@ theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHisto
     have htr' : ∀ᶠ n in map (φ ∘ ψ) atTop, (Kh n).isTracedRegion (σ n) (y n)
         (2 * D / Real.sqrt (R n)) (θb / R n) (K * R n) := Filter.eventually_map.mpr htr
     have hfoot := hdistC (φ ∘ ψ) (hφ.comp hψ) D θb K hD hθ hK htr'
-    have hE := (ObservedHistory.eventually_exp_le_two_J16 hPhi R hRr hK hθ).filter_mono hφψ
+    have hE := (Topology.ObservedHistory.eventually_exp_le_two hPhi R hRr hK hθ).filter_mono hφψ
     have hW := (hwin θb hθ).filter_mono hφψ
     have hL0 := (hL.eventually_ge_atTop 0).filter_mono hφψ
     refine ⟨ψ, hψ, 1, ?_⟩
@@ -224,7 +224,7 @@ theorem ObservedHistory.hclosGF_C_of_depthExt_HI_J16 (Kh : ℕ → ObservedHisto
       linarith
     have htrD : (Kh n).isTracedRegion (σ n) (y n) (D / Real.sqrt (R n)) (θb / R n) (K * R n) :=
       htri.mono_radius (div_pos hD hsR) (div_le_div_of_nonneg_right (by linarith) hsR.le)
-    have hcl := seed_closure_final_of_survival_HI_J16 (Kh n) (haT n) (hsT n) (has n)
+    have hcl := seed_closure_of_survival (Kh n) (haT n) (hsT n) (has n)
       (seedTrace n) (y n) hPhi hbound hpinJ haP' htrD (mul_nonneg hK hRn.le) hℓ hrad hfi x₁ hx₁
       hjσ tr v hvθ hvσ hv1.le x hzx τ hτθ (hτv.trans hvσ) hτ1 (hWi.trans hτθ) h1 h2
     refine hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))

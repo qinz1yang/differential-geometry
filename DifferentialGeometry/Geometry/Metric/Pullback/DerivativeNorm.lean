@@ -24,13 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-def rawPullbackError_C4 (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
+def rawPullbackError (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     (Fm : M → N) (y : M) : Tensor0SSpace 2 I y :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I y) ℝ).symm.toContinuousLinearMap.comp
     (localPullInner g Fm y - G.inner y)).uncurryLeft
 
-theorem mfderiv_comp_val_C4 (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) (x : U)
+theorem mfderiv_comp_val (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) (x : U)
     (v : TangentSpace I x) :
     mfderiv I J (fun z : U => Fm z) x v = mfderiv I J Fm (x : M) v := by
   have hx : ContMDiffAt I J ∞ Fm (x : M) := hF.contMDiffAt (U.isOpen.mem_nhds x.property)
@@ -43,46 +42,46 @@ theorem mfderiv_comp_val_C4 (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J �
   simp only [ContinuousLinearMap.comp_apply]
   rw [DifferentialGeometry.mfderiv_subtype_val_apply (I := I) U x v]
 
-theorem contMDiff_restrict_C4 (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) :
+theorem contMDiff_restrict (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) :
     ContMDiff I J ∞ (fun z : U => Fm z) := by
   intro x
   exact (hF.contMDiffAt (U.isOpen.mem_nhds x.property)).comp x
     (contMDiff_subtype_val (I := I) (U := U) x)
 
-theorem rawNorm_eq_metricDerivNorm_C4 (g : SmoothRiemannianMetric J N)
+theorem rawNorm_eq_metricDerivNorm (g : SmoothRiemannianMetric J N)
     (G : SmoothRiemannianMetric I M) (Fm : M → N) (U : Opens M)
     (hF : ContMDiffOn I J ∞ Fm U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv I J Fm y)) (k : ℕ) (x : U) :
     tensor0SFiberNorm G (x : M) (2 + k)
-        (iteratedMetricCovariantDerivative G 2 (rawPullbackError_C4 g G Fm) k (x : M)) =
+        (iteratedMetricCovariantDerivative G 2 (rawPullbackError g G Fm) k (x : M)) =
       metricDerivNorm k
-        (g.pullbackOfImmersion (I := I) (fun z : U => Fm z) (contMDiff_restrict_C4 Fm U hF)
+        (g.pullbackOfImmersion (I := I) (fun z : U => Fm z) (contMDiff_restrict Fm U hF)
           (fun z => by
             intro v w hvw
             exact hinj z z.property
-              ((mfderiv_comp_val_C4 Fm U hF z v).symm.trans
-                (hvw.trans (mfderiv_comp_val_C4 Fm U hF z w)))))
+              ((mfderiv_comp_val Fm U hF z v).symm.trans
+                (hvw.trans (mfderiv_comp_val Fm U hF z w)))))
         (G.restrictOpen U) (G.restrictOpen U) x := by
   rw [metricDerivNorm_eq_iterated_inner_difference]
   rw [← tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen G U
-    (rawPullbackError_C4 g G Fm) k x]
+    (rawPullbackError g G Fm) k x]
   congr 3
   funext z
-  have h1 : (g.pullbackOfImmersion (I := I) (fun z : U => Fm z) (contMDiff_restrict_C4 Fm U hF)
+  have h1 : (g.pullbackOfImmersion (I := I) (fun z : U => Fm z) (contMDiff_restrict Fm U hF)
       (fun z => by
         intro v w hvw
         exact hinj z z.property
-          ((mfderiv_comp_val_C4 Fm U hF z v).symm.trans
-            (hvw.trans (mfderiv_comp_val_C4 Fm U hF z w))))).inner z =
+          ((mfderiv_comp_val Fm U hF z v).symm.trans
+            (hvw.trans (mfderiv_comp_val Fm U hF z w))))).inner z =
       localPullInner (I := I) (J := J) g Fm (z : M) := by
     ext v w
     change localPullInner (I := I) (J := J) g (fun z : U => Fm z) z v w = _
-    rw [localPullInner_apply, mfderiv_comp_val_C4 Fm U hF z v, mfderiv_comp_val_C4 Fm U hF z w]
+    rw [localPullInner_apply, mfderiv_comp_val Fm U hF z v, mfderiv_comp_val Fm U hF z w]
     exact (localPullInner_apply (I := I) (J := J) g Fm (z : M) v w).symm
   rw [h1]
   rfl
 
-theorem continuous_metricDerivNorm_C4 (g h G : SmoothRiemannianMetric I M) (k : ℕ) :
+theorem continuous_metricDerivNorm (g h G : SmoothRiemannianMetric I M) (k : ℕ) :
     Continuous (fun x : M => metricDerivNorm k g h G x) := by
   have hfun : (fun x : M => metricDerivNorm k g h G x) = fun x =>
       Real.sqrt (normSq0S G x (2 + k)

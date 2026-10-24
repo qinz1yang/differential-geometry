@@ -114,12 +114,12 @@ theorem exists_foldFactor_orientation :
   obtain ⟨q, hq, hq32, hqy⟩ := X.exists_coreFold_point j DQ
   let x₀ : (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier := ⟨q, hq⟩
   have hx₀ : x₀ ∈ β.interior := fun h =>
-    hq32 (image_mono (Metric.closedBall_subset_closedBall (by norm_num))
+    hq32 (image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))
       ((mem_chart_image_closedBall_iff_of_isometry hβ (by norm_num)).mp h))
   have hcpt : IsCompact (X.shellChart j '' Metric.closedBall 0 (3 / 2)) :=
     (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (3 / 2)).image_of_continuousOn
       ((X.shellChart j).contMDiffOn.continuousOn.mono
-        ((Metric.closedBall_subset_closedBall (by norm_num)).trans
+        ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans
           (X.closedBall_subset_shellChart_source j)))
   have hcont : Continuous fun x' : β.interior => (Subtype.val x'.val : X.Q.Carrier) :=
     continuous_subtype_val.comp continuous_subtype_val

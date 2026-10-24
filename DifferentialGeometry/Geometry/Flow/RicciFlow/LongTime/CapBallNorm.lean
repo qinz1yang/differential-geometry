@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Metric.Distance
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem norm_le_add_of_quad_edist_S64
+theorem norm_le_add_of_quad_edist
     (g : SmoothRiemannianMetric I3 (EuclideanSpace ℝ (Fin 3))) {c : ℝ} (hc : 0 < c)
     (hu : ∀ (x : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace I3 x),
       StandardCap.metric.inner x v v ≤ c * g.inner x v v)

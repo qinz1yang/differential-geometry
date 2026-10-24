@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CylinderReset
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Cylindrical
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 noncomputable section

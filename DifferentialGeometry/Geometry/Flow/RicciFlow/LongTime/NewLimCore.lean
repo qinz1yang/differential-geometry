@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HConvS
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thickTransport_O68 {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric)
+theorem thickTransport {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric)
     (mB : B.Metric) (hm : HEq mA mB) (c : ℝ) (hc hc' : 0 < c) (x : A.Carrier) (r : ℝ) :
     curvatureRadius (scaleMetric c hc mB) (cast (congrArg (fun Q : OrientedThreeStage.{u} =>
         Q.Carrier) h) x) = curvatureRadius (scaleMetric c hc' mA) x ∧
@@ -26,21 +27,21 @@ theorem thickTransport_O68 {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Me
   obtain rfl := eq_of_heq hm
   exact ⟨rfl, rfl⟩
 
-theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem newLimCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
-    (hcpt : 0 < wstar → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S wstar →
+    (hcpt : 0 < wstar → ∀ S : LatePointSequence F, IsWThickSequence S wstar →
       ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
-        PointedSmoothConverges_S13 (S.subsequence σ hσ) M)
+        PointedSmoothConverges (S.subsequence σ hσ) M)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -53,14 +54,14 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ m, ∃ R'' : ℝ, R₀ ≤ R'' ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
+          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
           (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -70,7 +71,7 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
+                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
   obtain ⟨εT, RT, TT, kT, hεT, hTT, hthick⟩ := hthickW
   refine ⟨εT, max RT 1, kT, hεT, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
   intro t ht hreg
@@ -78,11 +79,11 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain rfl : t = fun m => (s m).time := funext fun m => (hs m).symm
   intro q hgood hesc
   obtain ⟨M₀, hM₀⟩ := Filter.eventually_atTop.1 (ht.eventually_ge_atTop TT)
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := fun j => s (j + M₀)
       times_tendsto := ht.comp (Filter.tendsto_add_atTop_nat M₀)
-      point := fun j => sliceCast_CX4 (s (j + M₀)) (q (j + M₀) H.basepoint) }
-  have hthickS : IsWThickSequence_S13 S wstar := by
+      point := fun j => sliceCast (s (j + M₀)) (q (j + M₀) H.basepoint) }
+  have hthickS : IsWThickSequence S wstar := by
     intro j
     obtain ⟨R'', hR'', hsm, hck⟩ := hgood (j + M₀)
     have hbp : H.basepoint ∈ riemannianBallOf H.metric H.basepoint (4 * R'') := by
@@ -92,7 +93,7 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
         have := lt_of_lt_of_le (lt_of_lt_of_le one_pos (le_max_right RT 1)) hR''; linarith)
     obtain ⟨r, hr, hcr, hv⟩ := hthick _ (hM₀ (j + M₀) (Nat.le_add_left M₀ j)) (q (j + M₀)) R''
       (le_trans (le_max_left _ _) hR'') hsm (fun k'' hk p hp => hck k'' hk p hp) H.basepoint hbp
-    have T := thickTransport_O68 (postStage_eq_sliceStage_CX4 (s (j + M₀)))
+    have T := thickTransport (postStage_eq_sliceStage (s (j + M₀)))
       (postMetric F.observation (s (j + M₀)).time) (s (j + M₀)).metric
       (postMetric_regularSlice F.observation (s (j + M₀))) (s (j + M₀)).time⁻¹
       (inv_pos.mpr (s (j + M₀)).positive)
@@ -105,8 +106,8 @@ theorem newLimCore_O68 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨Φ, C, hcan⟩ := hconv
   refine ⟨fun m => σ' m + M₀, fun a b hab => Nat.add_lt_add_right (hσ' hab) M₀, H',
     S.subsequence σ' hσ', fun j => hthickS (σ' j), ⟨Φ, C, hcan⟩, ?_,
-    fun m => sliceApprox_O32 (S.subsequence σ' hσ') H' Φ m, ?_,
-    hconvS_O32 F H' (S.subsequence σ' hσ') Φ C hcan⟩
+    fun m => sliceApprox (S.subsequence σ' hσ') H' Φ m, ?_,
+    hconvS F H' (S.subsequence σ' hσ') Φ C hcan⟩
   · intro i R
     obtain ⟨M, hM⟩ := hesc i R
     refine ⟨M, fun j hj hij => ?_⟩

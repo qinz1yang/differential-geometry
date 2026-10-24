@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.WeakEquationManifold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Viscosity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Lipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatTest
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

@@ -29,8 +29,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalChartPacketsC14Z.zero_sublevel_regular_FAMZ
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.zero_sublevel_regular
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
     frontier {x | (P.zero.zero c hc).radial x ≤ a} = {x | (P.zero.zero c hc).radial x = a} ∧
     (∀ q, (P.zero.zero c hc).radial q = a →
@@ -72,8 +72,8 @@ theorem LocalChartPacketsC14Z.zero_sublevel_regular_FAMZ
     rw [inv_mul_lt_iff₀ hR] at h2
     linarith
 
-theorem LocalChartPacketsC14Z.zsp02_zero_sublevel_FAMZ
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.zero_sublevel
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) :
     IsCompact {x | (P.zero.zero c hc).radial x ≤ 2 / 5} ∧
     frontier {x | (P.zero.zero c hc).radial x ≤ 2 / 5} =
@@ -104,10 +104,10 @@ theorem LocalChartPacketsC14Z.zsp02_zero_sublevel_FAMZ
         Ψ '' {x | (P.zero.zero c hc).radial x = 2 / 5} =
           frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ 2 / 5})) := by
   have ha : (2 / 5 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 := ⟨by norm_num, by norm_num⟩
-  obtain ⟨hfr, htr, hin, hout⟩ := P.zero_sublevel_regular_FAMZ hc ha
-  refine ⟨(P.isClosed_zero_sublevel_FAMZ hc (2 / 5)).isCompact, hfr, htr, hin, hout,
+  obtain ⟨hfr, htr, hin, hout⟩ := P.zero_sublevel_regular hc ha
+  refine ⟨(P.isClosed_zero_sublevel hc (2 / 5)).isCompact, hfr, htr, hin, hout,
     P.zero_sublevel_types c hc (2 / 5) ha, ?_⟩
-  rcases P.zero_sublevel_carrier_FAMZ hc ha with hu | ⟨Ψ, hΨs, hΨc, hΨf⟩
+  rcases P.zero_sublevel_carrier hc ha with hu | ⟨Ψ, hΨs, hΨc, hΨf⟩
   · exact Or.inl hu
   · exact Or.inr ⟨Ψ, hΨs, hΨc, hfr ▸ hΨf⟩
 

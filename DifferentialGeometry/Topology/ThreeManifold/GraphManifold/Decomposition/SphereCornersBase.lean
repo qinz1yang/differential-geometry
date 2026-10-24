@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersFn
+import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -37,28 +38,38 @@ theorem circCoordL_symm (a : Bool) (u v : ℝ) :
     circCoordL a (sphereCircleEquiv.symm (u, v)) = if a then v else u := by
   cases a <;> simp [circCoordL]
 
+private theorem surjective_circCoordL_base :
+    Surjective fun w : E2 => (circCoordL false w, circCoordL true w) := by
+  intro q
+  refine ⟨sphereCircleEquiv.symm q, ?_⟩
+  simp [circCoordL_false, circCoordL_true]
+
+private theorem linearIndependent_circCoordL_base :
+    LinearIndependent ℝ ![circCoordL false, circCoordL true] :=
+  linearIndependent_of_surjective_prod (circCoordL false) (circCoordL true)
+    surjective_circCoordL_base
+
+private theorem linearIndependent_circCoordL_smul_pair {L L' : E2 →L[ℝ] ℝ}
+    (h : LinearIndependent ℝ ![L, L']) {α β : ℝ} (hα : α ≠ 0) (hβ : β ≠ 0) :
+    LinearIndependent ℝ ![α • L, β • L'] :=
+  (LinearIndependent.pair_smul_smul_iff (isUnit_iff_ne_zero.mpr hα)
+    (isUnit_iff_ne_zero.mpr hβ)).2 h
+
 theorem surjective_circCoordL_pair {a a' : Bool} (h : a ≠ a') {α β : ℝ} (hα : α ≠ 0)
     (hβ : β ≠ 0) : Surjective fun w : E2 => ((α • circCoordL a) w, (β • circCoordL a') w) := by
-  intro q
-  cases a <;> cases a'
-  · exact absurd rfl h
-  · refine ⟨sphereCircleEquiv.symm (q.1 / α, q.2 / β), ?_⟩
-    simp only [smul_apply, circCoordL_symm, smul_eq_mul, Bool.false_eq_true,
-      ite_false, ite_true]
-    rw [mul_div_cancel₀ _ hα, mul_div_cancel₀ _ hβ]
-  · refine ⟨sphereCircleEquiv.symm (q.2 / β, q.1 / α), ?_⟩
-    simp only [smul_apply, circCoordL_symm, smul_eq_mul, Bool.false_eq_true,
-      ite_false, ite_true]
-    rw [mul_div_cancel₀ _ hα, mul_div_cancel₀ _ hβ]
-  · exact absurd rfl h
+  have hLI : LinearIndependent ℝ ![α • circCoordL a, β • circCoordL a'] := by
+    cases a <;> cases a'
+    · exact absurd rfl h
+    · exact linearIndependent_circCoordL_smul_pair linearIndependent_circCoordL_base hα hβ
+    · exact linearIndependent_circCoordL_smul_pair
+        (LinearIndependent.pair_symm_iff.mp linearIndependent_circCoordL_base) hα hβ
+    · exact absurd rfl h
+  simpa only using surjective_prod_of_linearIndependent
+    (α • circCoordL a) (β • circCoordL a') hLI
 
 theorem circCoordL_combination_eq_zero {α β : ℝ}
-    (h : α • circCoordL false + β • circCoordL true = 0) : α = 0 ∧ β = 0 := by
-  have h1 := congrArg (fun L : E2 →L[ℝ] ℝ => L (sphereCircleEquiv.symm (1, 0))) h
-  have h2 := congrArg (fun L : E2 →L[ℝ] ℝ => L (sphereCircleEquiv.symm (0, 1))) h
-  simp only [add_apply, smul_apply, circCoordL_symm,
-    smul_eq_mul, Bool.false_eq_true, ite_false, ite_true, zero_apply] at h1 h2
-  constructor <;> linarith
+    (h : α • circCoordL false + β • circCoordL true = 0) : α = 0 ∧ β = 0 :=
+  (LinearIndependent.pair_iff.mp linearIndependent_circCoordL_base) α β h
 
 theorem circCoordL_smul_ne_zero (a : Bool) {α : ℝ} (hα : α ≠ 0) : α • circCoordL a ≠ 0 := by
   intro h
@@ -209,4 +220,4 @@ theorem sphereCircleCbase_eq :
       circFaceFn_nonpos_false.1 (h true false),
       circFaceFn_nonpos_true.1 (h true true)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

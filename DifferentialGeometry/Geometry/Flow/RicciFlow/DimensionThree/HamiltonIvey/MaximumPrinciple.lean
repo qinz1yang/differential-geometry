@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -1685,13 +1687,13 @@ private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
             funext p
             simp [Finset.sum_apply]
           rw [hfun]
-          rw [mvfderiv_finset_sum (I := I) (t := Finset.univ)
+          rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
             (f := fun k : ι => fun p : M => c k * α p (fun a : Fin s => V (perms k a) p))
             (x := x) (v := X x) (by
               intro k _
               exact mdiffAt_const_mul (c k) (hgdiff k))]
       _ = 0 := by
-          rw [mvfderiv_congr_eventually (I := I) (v := X x) hgzero]
+          rw [oneForm_mvfderiv_congr_eventually (I := I) (v := X x) hgzero]
           exact mvfderiv_zero_at (I := I) (X x)
   have hreindex : ∀ k : ι,
       (∑ a : Fin s, α x (Function.update (fun b : Fin s => V (perms k b) x) a
@@ -4908,7 +4910,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

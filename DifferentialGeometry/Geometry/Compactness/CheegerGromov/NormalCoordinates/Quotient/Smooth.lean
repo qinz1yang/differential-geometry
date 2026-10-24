@@ -48,8 +48,8 @@ theorem IntrinsicBallChart.exists_smooth_atlas_bufferedTransitionGlueData
   let : Nonempty U := ⟨⟨0, Metric.mem_ball_self (by positivity)⟩⟩
   dsimp only [IntrinsicBallChart.bufferedTransitionGlueData]
   exact TopCat.GlueData.exists_smooth_atlas_ofTransitionMaps U near J
-    (fun a => (hcont a).mono (Metric.ball_subset_ball (by linarith)))
-    _ _ _ _ _ (fun a => (hsmooth a).mono (Metric.ball_subset_ball (by linarith)))
+    (fun a => (hcont a).mono (_root_.Metric.ball_subset_ball (by linarith)))
+    _ _ _ _ _ (fun a => (hsmooth a).mono (_root_.Metric.ball_subset_ball (by linarith)))
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

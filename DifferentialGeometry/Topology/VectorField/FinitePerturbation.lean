@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.FinitePatch
+import DifferentialGeometry.Geometry.Bundle.FinitePatch
 import DifferentialGeometry.Topology.VectorField.ChartPerturbation
 import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
 

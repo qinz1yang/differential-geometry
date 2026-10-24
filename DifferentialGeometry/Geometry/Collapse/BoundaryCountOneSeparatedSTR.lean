@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 private theorem fin_eq_of_count_one_STR {k : ℕ} (h : k = 1) (i j : Fin k) : i = j := by
   subst k
@@ -35,7 +35,7 @@ theorem separated_of_count_one_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ
     {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz W g δn n B oM)
-    (hc : B.count = 1) : S.SeparatedCollarZero_BIF := by
+    (hc : B.count = 1) : S.SeparatedCollarZero := by
   rcases S.geometric_cases_BIF with ⟨i, j, hij, -⟩ | h
   · exfalso
     have hcount : S.packet.cusp.count = 1 :=
@@ -51,7 +51,7 @@ theorem separated_of_count_one_supply_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ 
     {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz θ W g δn n B oM)
-    (hc : B.count = 1) : S.SeparatedCollarZero_BIF :=
+    (hc : B.count = 1) : S.SeparatedCollarZero :=
   separated_of_count_one_STR S.toBoundarySupplyCore hc
 
 end DifferentialGeometry.Geometry.Collapse

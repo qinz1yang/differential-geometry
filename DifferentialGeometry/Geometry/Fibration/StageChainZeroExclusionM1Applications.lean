@@ -44,14 +44,14 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
         εr < 1 / 2 → e ≤ 1 / 1000 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw),
+          (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw),
         ∀ j ∈ P.edge.centres, ∀ q : Y i, q ∈ ball j (100 * Δ * ρY j) →
           |P.edge.coord j q| ≤ 401 / 100 * Δ → P.edge.smoothing q / ρY q ≤ 401 / 100 * Δ →
           q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-            zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))ᶜ →
+            zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ →
           (∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρY k →
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
           j ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 1 ∧
@@ -72,7 +72,7 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q))‖ / ρY k.1 < 3 * Δ ∧
             (gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
-                1).starProjection (Ĉ.toChain.E q) ∈ Ĉ.toChain.finalBase_BAS 1 ∧
+                1).starProjection (Ĉ.toChain.E q) ∈ Ĉ.toChain.finalBase 1 ∧
             9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : CGPTag
                 P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
                 (.inr (.inr (.inl k)))
@@ -86,7 +86,7 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
                 P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q)) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01 hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
@@ -95,7 +95,7 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq hM₁ hS
   exact hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq
-    (Ĉ.zero_far_verbatim_of_mem_M1_EFC hεr he hM₁) hS
+    (Ĉ.zero_far_verbatim_of_mem hεr he hM₁) hS
 
 theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
@@ -118,19 +118,19 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
         εr < 1 / 2 → e ≤ 1 / 1000 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+          (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
           (Z Sl M₁ M₂ : Set (Y i)),
           Z = ⋃ k : P.zero.finite_centres.toFinset,
-            zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E →
+            zspDomain P.toLocalChartFamily P.zero k Ĉ.E →
           M₁ = (interior Z)ᶜ → M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Sl : Set M₁) →
           (∀ q ∈ M₂, ∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρY k →
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
           M₂ ∩ ({x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
-                Ĉ.toChain.finalBase_BAS 1 ∧
+                Ĉ.toChain.finalBase 1 ∧
               ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
                 9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : CGPTag
                     P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
@@ -185,7 +185,7 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
               ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
                   P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_actual_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_piece_compact_and_witnessed hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
@@ -194,7 +194,7 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   have hM : IsClosed M₂ ∧
       ∀ (q : Y n), q ∈ M₂ → ∀ (z : Y n) (hz : z ∈ P.zero.centres),
         (38 / 100 : ℝ) * (P.zero.zero z hz).radius ≤ dist q z :=
-    Ĉ.relative_removal_zero_far_EFC (Z := Z) (Sl := Sl) (M₁ := M₁) (M₂ := M₂)
+    Ĉ.relative_removal_zero_far (Z := Z) (Sl := Sl) (M₁ := M₁) (M₂ := M₂)
       hεr he hZ hM₁ hM₂
   apply hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂
@@ -202,7 +202,7 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   · exact hM.2
   · exact hS
 
-theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
+theorem eventually_fdc04 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -223,13 +223,13 @@ theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
         εr < 1 / 2 → e ≤ 1 / 1000 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+          (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
           (Z Sl M₁ M₂ A M₃ : Set (Y i)),
           Z = ⋃ k : P.zero.finite_centres.toFinset,
-            zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
+            zspDomain P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
           M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Sl : Set M₁) →
           A = M₂ ∩ ({p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪
             {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
@@ -254,7 +254,7 @@ theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
             Disjoint (interior Z) (interior Sl) ∧ Disjoint (interior Z) (interior A) ∧
             Disjoint (interior Z) (interior M₃) ∧ Disjoint (interior Sl) (interior A) ∧
             Disjoint (interior Sl) (interior M₃) ∧ Disjoint (interior A) (interior M₃) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc04_cover_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_four_piece_cover hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
@@ -264,6 +264,6 @@ theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     hSM hreg hcollar hS
   exact hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ Z Sl M₁ M₂ A M₃ hM₁ hM₂ hA hM₃ hSM hreg
-    hcollar (Ĉ.relative_removal_zero_far_EFC hεr he hZ hM₁ hM₂).2 hS
+    hcollar (Ĉ.relative_removal_zero_far hεr he hZ hM₁ hM₂).2 hS
 
 end DifferentialGeometry.Geometry.Collapse

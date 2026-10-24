@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hyperbolicInteriorGeometry_of_diffeomorph_CX1
+theorem hyperbolicInteriorGeometry_of_diffeomorph
     (H : FiniteVolumeHyperbolicModel.{u}) {C : CompactCarrier.{u}}
     {U : TopologicalSpace.Opens C.Carrier}
     (D : Diffeomorph C.model (𝓡 3) (C.pieceInterior U) H.Carrier ∞) :
@@ -25,7 +25,7 @@ theorem hyperbolicInteriorGeometry_of_diffeomorph_CX1
   exact ⟨(hyperbolicGeometricStructure H.metric H.curvature H.complete H.finite_volume).pullback E,
     rfl⟩
 
-theorem hyperbolicAlternative_of_diffeomorph_CX1
+theorem hyperbolicAlternative_of_diffeomorph
     (H : FiniteVolumeHyperbolicModel.{u})
     {P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
     (D : DifferentialGeometry.Topology.TorusDecomposition P)
@@ -35,7 +35,7 @@ theorem hyperbolicAlternative_of_diffeomorph_CX1
     (E : Diffeomorph D.carrier.model (𝓡 3)
       (D.carrier.pieceInterior (D.components.piece i)) H.Carrier ∞) :
     Nonempty (HyperbolicOrThin D metric thin K w i) := by
-  obtain ⟨geometry, hgeometry⟩ := hyperbolicInteriorGeometry_of_diffeomorph_CX1 H E
+  obtain ⟨geometry, hgeometry⟩ := hyperbolicInteriorGeometry_of_diffeomorph H E
   exact ⟨.hyperbolic hnot geometry hgeometry⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

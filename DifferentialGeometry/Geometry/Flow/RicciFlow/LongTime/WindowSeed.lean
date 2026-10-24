@@ -16,7 +16,7 @@ universe u
 
 section PointAnchor
 
-theorem ObservedHistory.windowSeed_pointAnchor_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.windowSeed_pointAnchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -101,10 +101,10 @@ theorem ObservedHistory.windowSeed_pointAnchor_C11WB {eps C1' C2' : ℝ} {Ctime'
     have hRs : R * (v - β / q) ≤ R * s := mul_le_mul_of_nonneg_left hs hR.le
     have hqs : R * s ≤ q * s := mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
     linarith
-  have hcl := H.seed_closure_firstExit_stopped_C11SC2 haT hsmall hclock seedTrace ha₀
+  have hcl := H.seed_closure_firstExit_stopped haT hsmall hclock seedTrace ha₀
     hpin j h1 h2 x x hdσ ENNReal.toReal_nonneg hR hRq hC1 hRr hL' hxG hxx hwin hv'v hv'1 hv2
     (hav.trans hwin) (hvσ.trans hsT) (hlate' v' hwin)
-    (fun s hs1 hsv hs0 hG z hz => windowScal_of_pickedTop_local_C11SC2 hC2 H haT hsT
+    (fun s hs1 hsv hs0 hG z hz => windowScal_of_pickedTop_local hC2 H haT hsT
       has seedTrace y hR hgood j h1 h2 hv2 hq hRq hΛ hCgΛ hbud hΛC hρC hρL hLc0 hvσ x
       hxv s hs1 hsv hs0 (hav.trans hs1) (hσL.trans hs1) (fun r hr => (hG r hr).le) z hz)
   exact hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL))
@@ -113,7 +113,7 @@ end PointAnchor
 
 section TwoScale
 
-theorem seedDist_slice_C11WB (K : RetainedCoreHistory.{u})
+theorem seedDist_slice (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
@@ -157,7 +157,7 @@ theorem seedDist_slice_C11WB (K : RetainedCoreHistory.{u})
   let vI : Icc (0 : ℝ) K.toHistory.horizon :=
     ⟨v, (K.toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : K.toHistory.activeStage vI = j'.castSucc :=
-    K.activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    K.activeStage_eq_castSucc j' vI hv1 hv2
   have hav : aSeed ≤ vI := by
     change (aSeed : ℝ) ≤ v
     linarith
@@ -198,7 +198,7 @@ theorem seedDist_slice_C11WB (K : RetainedCoreHistory.{u})
           ENNReal.ofReal ((L / 4 + Dc) / Real.sqrt Rn) := by
         rw [add_assoc, ← ENNReal.ofReal_add ha0 hb0, ← add_div]
 
-theorem pickedCenterWindowSeed_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_twoScale {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -280,7 +280,7 @@ theorem pickedCenterWindowSeed_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   let vI : Icc (0 : ℝ) K.toHistory.horizon :=
     ⟨v, (K.toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : K.toHistory.activeStage vI = j'.castSucc :=
-    K.activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    K.activeStage_eq_castSucc j' vI hv1 hv2
   have havI : aSeed ≤ vI := by
     change (aSeed : ℝ) ≤ v
     linarith
@@ -288,7 +288,7 @@ theorem pickedCenterWindowSeed_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
     hact ▸ K.toHistory.activeStage_mono havI
   have h2 : j'.castSucc ≤ K.toHistory.activeStage Tn :=
     hjσ.trans (K.toHistory.activeStage_mono hsT)
-  have hxG0 := seedDist_slice_C11WB K haT hsT has seedTrace y hR hL0 hDc
+  have hxG0 := seedDist_slice K haT hsT has seedTrace y hR hL0 hDc
     hdl haS' j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   have hxG : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
       (seedTrace.point j'.castSucc h1 h2) x ≤
@@ -316,7 +316,7 @@ theorem pickedCenterWindowSeed_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
       max θ 0 ≤ Lc := by
     rw [max_eq_left hθ]
     exact hL
-  have h := K.toHistory.windowSeed_pointAnchor_C11WB hC2 haT hsT has hsmall hclock seedTrace
+  have h := K.toHistory.windowSeed_pointAnchor hC2 haT hsT has hsmall hclock seedTrace
     ha₀ hpin y hR hgood j' h1 h2 hv2 hRq hΛ hCgq hbud hC1 hΛC hρC hRr hLθ hρL hav hvσ hσL
     hlate' x hxG hxv v' hwin hv'.2.le hv'.1
   rw [hO j' h1 h2]
@@ -326,7 +326,7 @@ end TwoScale
 
 section CeilCyl
 
-theorem pickedCenterWindowSeed_ceilCyl_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_ceilCyl {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -392,7 +392,7 @@ theorem pickedCenterWindowSeed_ceilCyl_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
               (K.toHistory.activeStage_mono hsT)) y +
           ENNReal.ofReal (L / Real.sqrt Rn) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx M hΛM hxM v' hv' hwin
-  refine pickedCenterWindowSeed_twoScale_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
+  refine pickedCenterWindowSeed_twoScale hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
     y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v hv1 hv2
     hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' (le_trans ?_ hwin)
   have hM : 0 < M := (mul_pos hΛ hR).trans_le hΛM
@@ -413,7 +413,7 @@ end CeilCyl
 
 section BaseContract
 
-def WindowSeedBase_C11WB (Dw Dc Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
+def WindowSeedBase (Dw Dc Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
@@ -429,10 +429,10 @@ def WindowSeedBase_C11WB (Dw Dc Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory
     qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
     riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v') (O j') x ≤ D
 
-theorem windowSeedBase_zero_C11WB (Dw Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
+theorem windowSeedBase_zero (Dw Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreHistory.{u})
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (y : (K.toHistory.stageAt σ).Carrier)
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier) (D : ℝ≥0∞) :
-    WindowSeedBase_C11WB Dw 0 Tc θ Rn Λ qthr K σ y O D := by
+    WindowSeedBase Dw 0 Tc θ Rn Λ qthr K σ y O D := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
   have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
@@ -440,7 +440,7 @@ theorem windowSeedBase_zero_C11WB (Dw Tc θ Rn Λ qthr : ℝ) (K : RetainedCoreH
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
 
-theorem pickedCenterWindowSeed_of_base_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_of_base {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -490,18 +490,18 @@ theorem pickedCenterWindowSeed_of_base_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (O : ∀ j' : Fin K.eventCount, (K.stage j'.castSucc).Carrier)
     (hO : ∀ (j' : Fin K.eventCount) (h1 : K.toHistory.activeStage aSeed ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ K.toHistory.activeStage Tn), O j' = seedTrace.point j'.castSucc h1 h2)
-    (hbase : WindowSeedBase_C11WB Dw Dc Tc θ Rn Λ qthr K σ y O
+    (hbase : WindowSeedBase Dw Dc Tc θ Rn Λ qthr K σ y O
       (riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt Rn))) :
-    PickedCenterWindowSeed_C11PT Dw Dc Tc θ Rn qthr K σ y O
+    PickedCenterWindowSeed Dw Dc Tc θ Rn qthr K σ y O
       (riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt Rn)) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin hq
   rcases le_or_gt (v - θ / max Rn ((K.toHistory.event j').incoming.flow.scalar v x / Λ)) v' with
     h | h
-  · exact pickedCenterWindowSeed_twoScale_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀
+  · exact pickedCenterWindowSeed_twoScale hC2 K haT hsT has hsmall hclock seedTrace ha₀
       hpin y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v
       hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' h
   · exact hbase j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin h hq
@@ -510,7 +510,7 @@ end BaseContract
 
 section FirstFailure
 
-theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem windowSeedBase_of_firstFailure {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -576,7 +576,7 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (Lc / Real.sqrt Rn)) →
       (K.toHistory.event j').incoming.flow.scalar s x ≤ ΛL * Rn) :
-    WindowSeedBase_C11WB Dw Dc Tc θ Rn Λ qthr K σ y O
+    WindowSeedBase Dw Dc Tc θ Rn Λ qthr K σ y O
       (riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt Rn)) := by
@@ -613,7 +613,7 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   let vI : Icc (0 : ℝ) K.toHistory.horizon :=
     ⟨v, (K.toHistory.time_nonneg _).trans hv1.le, hvh⟩
   have hact : K.toHistory.activeStage vI = j'.castSucc :=
-    K.activeStage_eq_castSucc_C11PB j' vI hv1 hv2
+    K.activeStage_eq_castSucc j' vI hv1 hv2
   have havI : aSeed ≤ vI := by
     change (aSeed : ℝ) ≤ v
     linarith
@@ -621,7 +621,7 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
     hact ▸ K.toHistory.activeStage_mono havI
   have h2 : j'.castSucc ≤ K.toHistory.activeStage Tn :=
     hjσ.trans (K.toHistory.activeStage_mono hsT)
-  have hxG0 := seedDist_slice_C11WB K haT hsT has seedTrace y hR hL0 hDc
+  have hxG0 := seedDist_slice K haT hsT has seedTrace y hR hL0 hDc
     hdl haS' j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   have hxG : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
       (seedTrace.point j'.castSucc h1 h2) x ≤
@@ -654,7 +654,7 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   · rw [hT, top_add]
     exact le_top
   have hdσ : dσ = ENNReal.ofReal dσ.toReal := (ENNReal.ofReal_toReal hT).symm
-  have hcl := K.toHistory.seed_closure_firstExit_stopped_C11SC2 haT hsmall hclock seedTrace ha₀
+  have hcl := K.toHistory.seed_closure_firstExit_stopped haT hsmall hclock seedTrace ha₀
     hpin j' h1 h2 x x hdσ ENNReal.toReal_nonneg hR le_rfl hC1 hRr hL' hxG hxx hwin hv'.2.le
     hv'.1 hv2 (by linarith) (hvσ.trans hsT) hQτ
     (fun s hs1 hsv hs0 hG z hz => by
@@ -665,14 +665,14 @@ theorem windowSeedBase_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
         rw [hO j' h1 h2]
         exact (hG s' hs').le
       have hxs := hceil j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx hhigh s hs1 hsv hs0 hG'
-      exact windowScal_of_pickedTop_local_C11SC2 (v := s) (β := 0) hC2 K.toHistory haT hsT has
+      exact windowScal_of_pickedTop_local (v := s) (β := 0) hC2 K.toHistory haT hsT has
         seedTrace y hR hgood j' h1 h2 (hsv.trans_lt hv2) hR le_rfl hΛL hCgL hbud0 hΛC hρC hρL
         hLc0 (hsv.trans hvσ) x hxs s (by rw [zero_div, sub_zero]) le_rfl hs0 (by linarith)
         (by linarith) (fun r hr => (hG r ⟨hr.1, hr.2.trans hsv⟩).le) z hz)
   rw [hO j' h1 h2]
   exact hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL))
 
-theorem pickedCenterWindowSeed_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_of_firstFailure {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -744,20 +744,20 @@ theorem pickedCenterWindowSeed_of_firstFailure_C11WB {eps C1' C2' : ℝ} {Ctime'
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (Lc / Real.sqrt Rn)) →
       (K.toHistory.event j').incoming.flow.scalar s x ≤ ΛL * Rn) :
-    PickedCenterWindowSeed_C11PT Dw Dc Tc θ Rn qthr K σ y O
+    PickedCenterWindowSeed Dw Dc Tc θ Rn qthr K σ y O
       (riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt Rn)) :=
-  pickedCenterWindowSeed_of_base_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin y hR
+  pickedCenterWindowSeed_of_base hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin y hR
     hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO
-    (windowSeedBase_of_firstFailure_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin y hR
+    (windowSeedBase_of_firstFailure hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin y hR
       hgood hDc hθ hDcL hTL haS hlate hΛ hΛL hCgΛL hC1L hΛCL hρCL hRrL hLL hρLL hdl O hO hceil)
 
 end FirstFailure
 
 section GuardForm
 
-theorem pickedCenterWindowSeed_guardKX_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_guardKX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -828,7 +828,7 @@ theorem pickedCenterWindowSeed_guardKX_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
   set M := max ((K.toHistory.event j').incoming.flow.scalar v x) q with hMdef
   have hqM : q ≤ M := le_max_right _ _
   have hM : 0 < M := ((mul_pos hΛ hR).trans_le hq).trans_le hqM
-  refine pickedCenterWindowSeed_ceilCyl_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
+  refine pickedCenterWindowSeed_ceilCyl hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
     y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v hv1 hv2
     hvT hvσ x₁ hx₁ hjσ tr x hx M (hq.trans hqM) (le_max_left _ _) v' hv' ?_
   have hCt : 0 < (Ctime' : ℝ) := by
@@ -851,7 +851,7 @@ end GuardForm
 
 section Footprint
 
-theorem pickedCenterFootprint_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterFootprint_twoScale {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -918,7 +918,7 @@ theorem pickedCenterFootprint_twoScale_C11WB {eps C1' C2' : ℝ} {Ctime' : ℝ�
       riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v') (O j') x <
         ENNReal.ofReal (A * r) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin
-  have h := pickedCenterWindowSeed_twoScale_C11WB hC2 K haT hsT has hsmall hclock seedTrace ha₀
+  have h := pickedCenterWindowSeed_twoScale hC2 K haT hsT has hsmall hclock seedTrace ha₀
     hpin y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v
     hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin
   have hfin : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)

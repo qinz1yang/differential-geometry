@@ -64,7 +64,7 @@ variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 theorem cutoff_eq_one_of_abs_coord_le (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord x| ≤ 8 * 10 ^ 5 * Δ) : c.cutoff x = 1 := by
-  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -137,7 +137,7 @@ def coord (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) 
 theorem cutoff_eq_one_of_le (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hη : |F.coord j x| ≤ 8 * Δ) (hF : F.smoothing x / ρ x ≤ 8 * Δ) : F.cutoff j x = 1 := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x

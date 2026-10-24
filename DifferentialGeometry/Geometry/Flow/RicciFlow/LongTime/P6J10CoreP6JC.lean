@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHI
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem crossingTracedHI_noJ10_P6JC
+theorem crossingTracedHI_no
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -96,7 +97,7 @@ theorem crossingTracedHI_noJ10_P6JC
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) ŷ
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))
         (T / (G n).flow.scalar (t n) (y n)) (K₀ * (G n).flow.scalar (t n) (y n)) := by
-  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_win_P6LL.{u}
+  obtain ⟨c, hc, hB5⟩ := exists_isTracedRegion_or_capWindowPoint_at_scale_win.{u}
   have hφ0 := hphi.pos 0
   have hφ1 := hphi.pos 1
   have hTQ : 0 < 8 * T * Q := by positivity
@@ -114,7 +115,7 @@ theorem crossingTracedHI_noJ10_P6JC
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB5⟩ := hB5 Dcap hDs
-  have hev := persistence_inputs_eventually_lateHI_P6LL hqcan hpar hscale hbirthA
+  have hev := persistence_inputs_eventually_lateHI hqcan hpar hscale hbirthA
   have hDev : ∀ᶠ n : ℕ in atTop, Dcap ≤ D n := by
     obtain ⟨N, hN⟩ := exists_nat_ge Dcap
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -161,7 +162,7 @@ theorem crossingTracedHI_noJ10_P6JC
       (fun i hi b => (hbirth i hi b).2) phi hphi
       (hpinch n).1 uu
       ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) hut (by rw [huu]; exact hTn)
-      (fun _ => extendHorizon_finalSlab_phiAlmostNonnegative_window_P6LL (H := H n)
+      (fun _ => extendHorizon_finalSlab_phiAlmostNonnegative_window (H := H n)
         (hHT := (hend n) ▸ (hat n).le) (hpinch n).2)
       hdin.1 hdin.2.1 hdin.2.2 ŷ
       ((G n).flow.scalar (t n) (y n)) A T Q Dcap θ₁ hR0 hA hT
@@ -170,7 +171,7 @@ theorem crossingTracedHI_noJ10_P6JC
       (by rw [hDcap]; linarith) with htr | hcw
   · rw [mul_assoc]
     exact htr
-  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon_P6LL (H n) (records n)
+  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon (H n) (records n)
       ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n) hlast hŷ hcw
     exact absurd ⟨j, hj, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j hj).static b).neck.scale_pos.le))⟩ (hnot n)

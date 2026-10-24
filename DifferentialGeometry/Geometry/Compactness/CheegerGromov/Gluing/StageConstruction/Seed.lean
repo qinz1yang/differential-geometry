@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -432,7 +432,7 @@ theorem MetricCompactBase.exists_stage_seed
     have hhalfPhase : (q alpha : Real) / 2 <
         inp.normalRadius.phaseRadius (L.rInf (alpha.1 : Nat) + 1) :=
       hhalfSix.trans (hqWide0 alpha)
-    exact (hC1q alpha).trans (Metric.ball_subset_ball hhalfPhase.le)
+    exact (hC1q alpha).trans (_root_.Metric.ball_subset_ball hhalfPhase.le)
   refine ⟨theta, htheta, U, C0, C1, aInf, Jinf, Jbarinf, gInf, ?_⟩
   dsimp only [HasStageJetConvergence]
   exact ⟨hconvTheta, hmetric', hjet, hbase⟩

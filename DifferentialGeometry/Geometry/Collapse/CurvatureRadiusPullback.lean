@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 import DifferentialGeometry.Geometry.Metric.Pullback.MetricBounds
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

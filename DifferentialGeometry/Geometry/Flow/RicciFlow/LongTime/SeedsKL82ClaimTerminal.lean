@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem terminal_rmNormSq_le_O36 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {B d : ℝ} (hd : d < s)
     (hb : ∀ v ∈ Ioo d s, normSq0S (G.flow.base.metric v) (x : P.Carrier) 4
@@ -64,7 +65,7 @@ theorem terminal_rmNormSq_le_O36 {P : OrientedThreeStage.{u}} {a s : ℝ}
   rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
   exact hb _ (hτ k)
 
-theorem isRmBoundedBy_of_stage_O36 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
+theorem isRmBoundedBy_of_stage (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     {hat : a ≤ t} {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {K : ℝ}
@@ -95,7 +96,7 @@ theorem isRmBoundedBy_of_stage_O36 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ
     (hmono hl).trans (H.activeStage_time_le t)
   have hd : max (a : ℝ) (H.time i.castSucc) < H.time i.succ :=
     max_lt hat_lt (H.time_strictMono (i.castSucc_lt_succ))
-  apply terminal_rmNormSq_le_O36 (H.event i).incoming (H.event i).terminal _ hd
+  apply terminal_rmNormSq_le (H.event i).incoming (H.event i).terminal _ hd
   intro v hv
   have hav : (a : ℝ) ≤ v := (le_max_left _ _).trans hv.1.le
   have hiv : H.time i.castSucc ≤ v := (le_max_right _ _).trans hv.1.le

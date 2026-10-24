@@ -35,6 +35,7 @@ import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -643,7 +644,7 @@ theorem riemann_pair_eq_rm04 (G : SolutionFamily (I := I) (M := M))
       (G.rm04At t p) (vec4 A V V A) :=
     metricRm04StandardAt_apply (I := I) (G.metric t) p A V V A
   rw [riemannVector_eq_riemannOp G t p A V V, ← hrm,
-    rm04_eq_inner (I := I) (G.metric t) p A V A]
+    eq_inner (I := I) (G.metric t) p A V A]
   exact ((G.metric t).symm p A _).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -1216,7 +1217,7 @@ theorem rfs_csf_curvature (B : RicciBackground (I := I) (M := M) D a b)
   linarith [hC]
 
 omit [SigmaCompactSpace M] hBoundary in
-theorem rm04_unit_le (B : RicciBackground (I := I) (M := M) D a b)
+theorem unit_le (B : RicciBackground (I := I) (M := M) D a b)
     (t : ℝ) (ht : t ∈ Icc a b) {p : M} (X T : TangentSpace I p)
     (hTT : (B.family.metric t).inner p T T = 1) :
     (B.family.rm04At t p) (vec4 X T T X) ≤
@@ -1572,7 +1573,7 @@ theorem curvature_evolution_le_of_rfs_csf_curvature
       (c.curvatureVector B.family.metric x t) ≤ B.B₁ * c.curvatureSq B.family.metric x t := by
     rw [riemann_pair_eq_rm04 B.family t (c.lift x t) (c.curvatureVector B.family.metric x t)
       (c.unitTangent B.family.metric x t)]
-    exact rm04_unit_le B t (hwindow ht) (c.curvatureVector B.family.metric x t)
+    exact unit_le B t (hwindow ht) (c.curvatureVector B.family.metric x t)
       (c.unitTangent B.family.metric x t) htt
   have hN1 : -(B.B₂ * c.curvature B.family.metric x t) ≤
       nablaRicci B.family t (c.lift x t) (c.unitTangent B.family.metric x t)
@@ -1718,7 +1719,7 @@ theorem CurveMap.ds_curvatureSq_sq_le_mul_normSq_normalCurvatureDerivative
     (c.ds g (c.curvatureSq g) x t) ^ 2 ≤
       4 * c.curvatureSq g x t * c.normSq g (c.normalCurvatureDerivative g) x t := by
   have hkey := CurveMap.inner_normalCurvatureDerivative_curvatureVector_sq g c J hc hi x t ht
-  have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
+  have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
     (I := I) (M := M) (g t) (c.lift x t)
     (c.normalCurvatureDerivative g x t) (c.curvatureVector g x t)
   have hnn : c.normSq g (c.normalCurvatureDerivative g) x t =

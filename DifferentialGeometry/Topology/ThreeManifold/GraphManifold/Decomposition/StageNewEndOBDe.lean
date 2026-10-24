@@ -12,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem newEnd_subset_M₂ (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (e : R.slimPieces.NewEnd)
     (hfree : ∀ x ∈ R.slimPieces.endSet e.1, x ∉ frontier (regionM1 A.zero A.cusp)) :
     R.slimPieces.endSet e.1 ⊆ D.M₂ := by
@@ -36,7 +36,7 @@ theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
   have hM1 : x₀ ∈ regionM1 A.zero A.cusp := cov.slimSet_subset_M₁ hsl
   refine ⟨hM1, fun hrel => ?_⟩
-  obtain ⟨-, O', hO', hx₀O', hO'S⟩ := mem_relInt_iff_exists_open_JN74.1 hrel
+  obtain ⟨-, O', hO', hx₀O', hO'S⟩ := mem_relInt_iff_exists_open.1 hrel
   have hint : x₀ ∈ interior (regionM1 A.zero A.cusp) := by
     by_contra h
     exact hfree x₀ hx₀ ⟨subset_closure hM1, h⟩
@@ -54,7 +54,7 @@ theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 
   have hV : (O' ∩ interior (regionM1 A.zero A.cusp) ∩
       (R.slimPieces.endNear e : Set W.Carrier) ∩ Sjᶜ) ∈ 𝓝 x₀ :=
     hVo.mem_nhds ⟨⟨⟨hx₀O', hint⟩, hxn⟩, hnoSj⟩
-  obtain ⟨-, y, ⟨⟨⟨hyO', hyint⟩, hyn⟩, hySj⟩, hypos⟩ := exists_mem_lt_of_regular_JN74
+  obtain ⟨-, y, ⟨⟨⟨hyO', hyint⟩, hyn⟩, hySj⟩, hypos⟩ := exists_mem_lt_of_regular
     (R.slimPieces.endNear_interior e hxn)
     (((R.slimPieces.endFn_smooth e).contMDiffAt
       ((R.slimPieces.endNear e).isOpen.mem_nhds hxn)).mdifferentiableAt (by simp)) hfn0
@@ -69,11 +69,11 @@ theorem newEnd_subset_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 
   have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
   exact absurd this.2 (not_le.2 hypos)
 
-theorem frontier_slimSet_subset_ends_OBDe (R : StageCutRows74 A D) :
+theorem frontier_slimSet_subset_ends (R : StageCutRows74 A D) :
     frontier D.slimSet ⊆ ⋃ e : R.slimPieces.End, R.slimPieces.endSet e := by
   classical
   intro x ⟨hxc, hxi⟩
-  have hclosed : IsClosed D.slimSet := isClosed_slimSet_JN74 R
+  have hclosed : IsClosed D.slimSet := isClosed_slimSet R
   have hxS : x ∈ D.slimSet := hclosed.closure_eq ▸ hxc
   have hxS' := hxS
   rw [← R.slim.union_eq] at hxS'
@@ -81,7 +81,7 @@ theorem frontier_slimSet_subset_ends_OBDe (R : StageCutRows74 A D) :
   by_cases hbd : x ∈ pieceBoundary (R.slimPieces.piece j)
   · obtain ⟨q, hq, rfl⟩ := hbd
     let Fm : ModelBoundaryFace (R.slimPieces.piece j) :=
-      ActualComponent.of (S := (𝓡∂ 3).boundary (R.slimPieces.piece j).Piece) hq
+      Component.of (S := (𝓡∂ 3).boundary (R.slimPieces.piece j).Piece) hq
     have hmem : q ∈ Fm.1 := mem_connectedComponentIn hq
     obtain ⟨b, hint, hF⟩ := R.slimPieces.endFace_exhausted j Fm
     refine mem_iUnion.2 ⟨⟨(j, b), hint⟩, ?_⟩
@@ -92,11 +92,11 @@ theorem frontier_slimSet_subset_ends_OBDe (R : StageCutRows74 A D) :
       exact hq'
     exact ⟨q, h2, rfl⟩
   · exact absurd (by
-      have h1 := range_diff_pieceBoundary_subset_interior_OBDe (R.slimPieces.piece j) ⟨hj, hbd⟩
+      have h1 := range_diff_pieceBoundary_subset_interior (R.slimPieces.piece j) ⟨hj, hbd⟩
       rw [← R.slim.union_eq]
       exact interior_mono (subset_iUnion (fun j => range (R.slimPieces.piece j).map) j) h1) hxi
 
-theorem slim_M2_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem slim (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
@@ -106,11 +106,11 @@ theorem slim_M2_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
   ext x
   constructor
   · rintro ⟨hxS, hxM⟩
-    have hclosed : IsClosed D.slimSet := isClosed_slimSet_JN74 R
+    have hclosed : IsClosed D.slimSet := isClosed_slimSet R
     have hfr : x ∈ frontier D.slimSet := by
       refine ⟨subset_closure hxS, fun hint => ?_⟩
-      exact hxM.2 (interior_subset_relInt_JN74 cov.slimSet_subset_M₁ hint)
-    obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends_OBDe R hfr)
+      exact hxM.2 (interior_subset_relInt cov.slimSet_subset_M₁ hint)
+    obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends R hfr)
     have hk : R.slimPieces.endKind e = none := by
       rcases hk : R.slimPieces.endKind e with _ | F
       · rfl
@@ -121,12 +121,12 @@ theorem slim_M2_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     exact mem_iUnion.2 ⟨⟨e, hk⟩, he⟩
   · intro hx
     obtain ⟨e, he⟩ := mem_iUnion.1 hx
-    refine ⟨?_, newEnd_subset_M₂_OBDe R cov e (hfree e) he⟩
+    refine ⟨?_, newEnd_subset_M₂ R cov e (hfree e) he⟩
     rw [← R.slim.union_eq]
     obtain ⟨p, -, rfl⟩ := he
     exact mem_iUnion.2 ⟨e.1.1.1, p, rfl⟩
 
-theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem frontier_M₂ (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
@@ -138,9 +138,9 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       neighbourSet F) :
     frontier D.M₂ = R.slimPieces.boundaryM2 := by
   classical
-  have hM1c : IsClosed (regionM1 A.zero A.cusp) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isClosed_regionM1 A.zero A.cusp
-  have hM2c : IsClosed D.M₂ := isClosed_M₂_JN74 D
-  have hSc : IsClosed D.slimSet := isClosed_slimSet_JN74 R
+  have hM1c : IsClosed (regionM1 A.zero A.cusp) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM1 A.zero A.cusp
+  have hM2c : IsClosed D.M₂ := isClosed_M₂ D
+  have hSc : IsClosed D.slimSet := isClosed_slimSet R
   ext x
   constructor
   · intro hxf
@@ -169,8 +169,8 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
         exact ⟨interior_subset hy1, fun hr => hy2 (relInt_subset_JN74 hr)⟩
       have hfrS : x ∈ frontier D.slimSet := by
         refine ⟨subset_closure hxS, fun hint => ?_⟩
-        exact hxM.2 (interior_subset_relInt_JN74 cov.slimSet_subset_M₁ hint)
-      obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends_OBDe R hfrS)
+        exact hxM.2 (interior_subset_relInt cov.slimSet_subset_M₁ hint)
+      obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends R hfrS)
       have hk : R.slimPieces.endKind e = none := by
         rcases hk : R.slimPieces.endKind e with _ | F
         · rfl
@@ -192,7 +192,7 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       refine ⟨subset_closure hxM, fun hint => ?_⟩
       exact hxb.2 (interior_mono (fun y hy => hy.1) hint)
     · have hxM : x ∈ D.M₂ :=
-        newEnd_subset_M₂_OBDe R cov e (hfree e) hxFl
+        newEnd_subset_M₂ R cov e (hfree e) hxFl
       have hlevel : R.slimPieces.endSet e.1 =
           {x | x ∈ R.slimPieces.endNear e ∧ R.slimPieces.endFn e x = 0} :=
         R.slimPieces.endFn_level e
@@ -203,7 +203,7 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       refine ⟨subset_closure hxM, fun hint => ?_⟩
       have hV : interior D.M₂ ∩ O ∈ 𝓝 x :=
         (isOpen_interior.inter hOo).mem_nhds ⟨hint, hxO⟩
-      obtain ⟨⟨y, ⟨hyi, hyO⟩, hyneg⟩, -⟩ := exists_mem_lt_of_regular_JN74
+      obtain ⟨⟨y, ⟨hyi, hyO⟩, hyneg⟩, -⟩ := exists_mem_lt_of_regular
         (R.slimPieces.endNear_interior e hxn)
         (((R.slimPieces.endFn_smooth e).contMDiffAt
           ((R.slimPieces.endNear e).isOpen.mem_nhds hxn)).mdifferentiableAt (by simp)) hfn0
@@ -211,7 +211,7 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       have := (hOM y hyO).1 (interior_subset hyi)
       exact absurd this (not_le.2 hyneg)
 
-theorem neighbourSet_disjoint_OBDe (cov : CutCoverFacts74 A D)
+theorem neighbourSet_disjoint (cov : CutCoverFacts74 A D)
     {F F' : NeighbourFace A.zero A.cusp} (hne : F ≠ F') :
     Disjoint (neighbourSet F) (neighbourSet F') := by
   classical
@@ -224,7 +224,7 @@ theorem neighbourSet_disjoint_OBDe (cov : CutCoverFacts74 A D)
       have hpp' : p' = p := (A.zero.piece i).injective hpp
       subst hpp'
       apply hne
-      have hFm : Fm = Fm' := ActualComponent.eq_of_mem hp hp'
+      have hFm : Fm = Fm' := Component.eq_of_mem hp hp'
       subst hFm
       rfl
     · exact disjoint_left.1 (A.zero.disjoint hii) ⟨p, rfl⟩ ⟨p', hpp⟩
@@ -247,7 +247,7 @@ theorem neighbourSet_disjoint_OBDe (cov : CutCoverFacts74 A D)
       obtain ⟨p', -, hpp⟩ := hx'
       exact disjoint_left.1 (A.cusp.disjoint hbb) ⟨p, rfl⟩ ⟨p', hpp⟩
 
-theorem hshare_of_ends_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem hshare_of_ends (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hFb : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ⊆ frontier (regionM1 A.zero A.cusp))
     (hend : ∀ x ∈ D.slimSet ∩ frontier (regionM1 A.zero A.cusp),
       ∃ e F', R.slimPieces.endKind e = some F' ∧ x ∈ R.slimPieces.endSet e)
@@ -259,7 +259,7 @@ theorem hshare_of_ends_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
   rw [hset] at hxe
   have hFF : F' = F := by
     by_contra h
-    exact disjoint_left.1 (neighbourSet_disjoint_OBDe cov h) hxe hxF
+    exact disjoint_left.1 (neighbourSet_disjoint cov h) hxe hxF
   exact ⟨e, hFF ▸ hk⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

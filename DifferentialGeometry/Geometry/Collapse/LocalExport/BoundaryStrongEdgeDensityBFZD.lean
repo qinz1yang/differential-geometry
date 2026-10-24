@@ -16,10 +16,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem exists_strong_edge_density_boundary_BFZD {Δ β₂ s : ℝ} (hβ₂ : 0 < β₂)
+theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) (hs : 0 < s) (hssmall : s < 1 / 100) :
     ∃ bD : ℝ → ℝ, (∀ βE : ℝ, 0 < βE → βE < 1 / 100 → 0 < bD βE) ∧
       ∃ wD : ℝ, 0 < wD ∧ ∃ LD : ℝ, 4 ≤ LD ∧
@@ -62,13 +62,13 @@ theorem exists_strong_edge_density_boundary_BFZD {Δ β₂ s : ℝ} (hβ₂ : 0 
   obtain ⟨a₀, ha₀, hpar⟩ := exists_strong_edge_density_riemannian.{0, 0, 0, 0}
     (I := 𝓘(ℝ, E3)) hβ₂ hβ₂small hΔ hs hssmall
   choose! bD hbD hdata using hpar
-  obtain ⟨wD, hwD, -, LD, hLD, hmodel⟩ := model_completion_BDRY5.{0} (σ := min a₀ (1 / 2))
+  obtain ⟨wD, hwD, -, LD, hLD, hmodel⟩ := model_completion.{0} (σ := min a₀ (1 / 2))
     (lt_min ha₀ (by norm_num)) ((min_le_right _ _).trans_lt (by norm_num))
   refine ⟨bD, hbD, wD, hwD, LD, hLD, ?_⟩
   intro W _ g ĝ hcomp heq hle ρ hρ n hbcp hnL hn16 w hw hww hfirst hsecN Λ hlip hΛ βE hβE hβE' β
     hβ2 hβ1 p hp5 hp hns b' s' q hb' hs' hq hqp
   let _ := inducedMetricSpace ĝ
-  have _ : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion_BDRY2 W ĝ hcomp
+  have _ : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion W ĝ hcomp
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / (1000000 * Δ) := by
     rw [Real.coe_toNNReal']
@@ -78,7 +78,7 @@ theorem exists_strong_edge_density_boundary_BFZD {Δ β₂ s : ℝ} (hβ₂ : 0 
   let _ := mC
   have _ := hcC
   exact (hdata βE hβE hβE' (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (Real.toNNReal Λ)
-    (fun x => ρ x) (fun x => hρ x) (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip) hΛc β
+    (fun x => ρ x) (fun x => hρ x) (lipschitzWith_comp_val_completion W g ĝ hle hlip) hΛc β
     hβ2 hβ1 p hp (fun Z _ z hbdd hdiam hne => hns ⟨Z, _, z, hbdd, hdiam, hne⟩) C c
     (min a₀ (1 / 2)) hsegC hdimC hcompC (min_le_left _ _) hf).2 b' s' q hb' hs' hq hqp
 

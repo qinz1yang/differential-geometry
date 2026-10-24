@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
 import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
 import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
+import DifferentialGeometry.Analysis.Calculus.Barrier
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold
@@ -1217,40 +1218,46 @@ private theorem saddle_height_le_on_exp_smul_trace
     (1 - (B.symm (G (Real.exp (μ * (t - b)) • x))).1 ^ 2) *
       ((B.symm (G (Real.exp (μ * (t - b)) • x))).2 ^ 2 + 2 * s) / 2 ≤ s + τ := by
   let z : ℝ → ℝ × ℝ := fun v => B.symm (G (Real.exp (μ * (v - b)) • x))
-  let f : ℝ → ℝ := fun v => (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ
-  have hf : Continuous f := by dsimp [f, z]; fun_prop
-  have hfb : f b ≤ 0 := by simpa [f, z, add_comm] using sub_nonpos.mpr hstart
-  by_contra hn
-  have hft : 0 < f t := by dsimp only [f, z]; linarith only [lt_of_not_ge hn]
-  obtain ⟨v, hv, hvzero⟩ := intermediate_value_Icc' ht.le hf.continuousOn
-    (show (0 : ℝ) ∈ Icc (f b) (f t) from ⟨hfb, hft.le⟩)
-  have htv : t < v := lt_of_le_of_ne hv.1 (fun heq => by
-    rw [← heq] at hvzero
-    exact hft.ne' hvzero)
-  have hvlevel : (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 = s + τ := by
-    change (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ = 0 at hvzero
-    linarith only [hvzero]
-  have hvdom := hdomain v hv
-  have hzcurve := eq_saddleBandLevelCurve_of_height_eq_of_lower_bound hs hσ hv₀ hv₀τ
-    hvdom.2 hvlevel
-  change z v = saddleBandLevelCurve s τ σ (z v).1 at hzcurve
-  have hC : B (z v) ∈ G '' sphere 0 r := by
-    rw [hzcurve]
-    exact hcurve (z v).1 hvdom.1
-  obtain ⟨y, hy, heq⟩ := hC
-  have hynorm : ‖y‖ = r := mem_sphere_zero_iff_norm.mp hy
-  have hyx : y = Real.exp (μ * (v - b)) • x := by
-    apply G.injective
-    exact heq.trans (B.apply_symm_apply _)
-  rw [hyx, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hynorm
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hout
-  have hxn : 0 < ‖x‖ := by
-    have hmul : 0 < Real.exp (μ * (t - b)) * ‖x‖ := hr.trans_le hout
-    exact (mul_pos_iff.mp hmul).resolve_right (fun h => (Real.exp_pos _).not_gt h.1) |>.2
-  have hexp : Real.exp (μ * (t - b)) < Real.exp (μ * (v - b)) :=
-    Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left (sub_lt_sub_right htv b) hμ)
-  have hnormlt := mul_lt_mul_of_pos_right hexp hxn
-  linarith only [hnormlt, hynorm, hout]
+  let h : ℝ → ℝ := fun v => (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ
+  let N : ℝ → ℝ := fun v => ‖Real.exp (μ * (v - b)) • x‖
+  have hh : ContinuousOn h (Icc t b) := by
+    dsimp only [h, z]
+    fun_prop
+  have hb : h b ≤ 0 := by simpa [h, z, add_comm] using sub_nonpos.mpr hstart
+  have hxpos : 0 < ‖x‖ := by
+    have hout' : r ≤ Real.exp (μ * (t - b)) * ‖x‖ := by
+      simpa only [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using hout
+    exact (mul_pos_iff.mp (lt_of_lt_of_le hr hout')).resolve_right
+      (fun h => (Real.exp_pos _).not_gt h.1) |>.2
+  have hN : StrictMonoOn N (Icc t b) := by
+    intro u _ v _ huv
+    simp only [N, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact mul_lt_mul_of_pos_right
+      (Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left (sub_lt_sub_right huv b) hμ)) hxpos
+  have hzero : ∀ v ∈ Icc t b, h v = 0 → N v = r := by
+    intro v hv hvzero
+    have hvlevel : (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 = s + τ := by
+      change (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ = 0 at hvzero
+      linarith only [hvzero]
+    have hvdom := hdomain v hv
+    have hzcurve := eq_saddleBandLevelCurve_of_height_eq_of_lower_bound hs hσ hv₀ hv₀τ
+      hvdom.2 hvlevel
+    change z v = saddleBandLevelCurve s τ σ (z v).1 at hzcurve
+    have hC : B (z v) ∈ G '' sphere 0 r := by
+      rw [hzcurve]
+      exact hcurve (z v).1 hvdom.1
+    obtain ⟨y, hy, heq⟩ := hC
+    have hynorm : ‖y‖ = r := mem_sphere_zero_iff_norm.mp hy
+    have hyx : y = Real.exp (μ * (v - b)) • x := by
+      apply G.injective
+      exact heq.trans (B.apply_symm_apply _)
+    rw [hyx, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hynorm
+    change ‖Real.exp (μ * (v - b)) • x‖ = r
+    simpa only [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using hynorm
+  have htmain : h t ≤ 0 :=
+    DifferentialGeometry.Analysis.le_of_forall_zero_eq_of_strictMono ht hh hb hN hout hzero
+  dsimp only [h] at htmain
+  linarith only [htmain]
 
 theorem exists_disjoint_exp_smul_saddle_cutoff_trace
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -1584,7 +1584,7 @@ theorem pair_mem_of_closed
       rw [dist_zero_right]
       exact (norm_snd_le w).trans_lt (hwnorm.trans_lt hρExp)
   have hwe : w ∈ e.target :=
-    htarget (Metric.closedBall_subset_closedBall hρδ hw)
+    htarget (_root_.Metric.closedBall_subset_closedBall hρδ hw)
   have hwinv : e.symm w ∈ e.source := e.map_target hwe
   have hwinvBall : e.symm w ∈ Metric.ball (0 : E × E) q := by
     rw [← hsource]

@@ -632,7 +632,7 @@ private theorem rawPullCenter_le_hsNorm
   obtain ⟨ftil, hftil_smooth, hftil_eq⟩ :=
     exists_global_smooth_eqOn_ball_of_rawPull (I := I) (M := M) g r s T' α IJ.1 IJ.2 hball
   have hy₁_cb : y₁ ∈ Metric.closedBall y₀ R :=
-    (Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall hy₁
+    (_root_.Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall hy₁
   have h_local := hCloc (f := ftil) hftil_smooth y₁ hy₁
   have hftil_y0 : ftil y₁ =
       tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
@@ -781,7 +781,7 @@ private theorem uniformRawPull_le_hsNorm
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
       intro z hz
       have hz' : z ∈ Metric.ball (y : EuclN) δ :=
-        Metric.ball_subset_ball hhalf_le hz
+        _root_.Metric.ball_subset_ball hhalf_le hz
       exact hρ_lb z (hδ_sub y y.2 hz')
     obtain ⟨Cy, hCy_nn, hCy⟩ :=
       rawPullCenter_le_hsNorm (I := I) (M := M) g r s k hk

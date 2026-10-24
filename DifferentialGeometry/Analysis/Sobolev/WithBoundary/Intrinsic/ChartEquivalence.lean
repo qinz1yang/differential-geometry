@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
 import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -195,11 +196,11 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
   have h_int_mul : Integrable (fun x : M =>
       u x * divergenceGWithBoundary (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hMul_cont hMul_cs
   have h_int_act : Integrable (tangentSectionAction (I := I) X u)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    WithBoundary.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hAct_cont hAct_cs
   have h_int_split :
       ∫ x, (u x * divergenceGWithBoundary (I := I) g X x +

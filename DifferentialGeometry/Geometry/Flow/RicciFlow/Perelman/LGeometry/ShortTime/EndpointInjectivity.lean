@@ -8,8 +8,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set Topology
-open scoped ContDiff Manifold Topology
+open Bundle Filter Set _root_.Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 

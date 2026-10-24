@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.stay_of_hstop_bridge_P6JW (H : ObservedHistory.{u})
+theorem ObservedHistory.stay_of_hstop_bridge (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -45,13 +46,13 @@ theorem ObservedHistory.stay_of_hstop_bridge_P6JW (H : ObservedHistory.{u})
   exact hstop v hav hvt hlo z (fun z'' h => (eq_of_heq h) ▸ hz) (B.restrictFirst hf hm) v le_rfl
     hvt
 
-theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hstayΩ_of_hstop {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstopE :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -110,7 +111,7 @@ theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -177,18 +178,18 @@ theorem hstayΩ_of_hstop_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, htσ'.trans (σ k).2.2⟩
   have htσ : tt ≤ σ k := htσ'
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt hti.1.le hti.2
-  exact (Kh k).stay_of_hstop_bridge_P6JW (haT k) (hsT k) (seedTrace k) _ (t - T / R k) htσ he
+    (Kh k).activeStage_eq_of_mem_slab (i k) tt hti.1.le hti.2
+  exact (Kh k).stay_of_hstop_bridge (haT k) (hsT k) (seedTrace k) _ (t - T / R k) htσ he
     (fun z => z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
       (r / Real.sqrt (R k))) (ht tt rfl htσ) hfl z hz B m hf hm v hav hvt hlo hvm zz hzz
 
-theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hderivL_of_hgood_firstExit {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hstopE :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -247,7 +248,7 @@ theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metr
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -303,6 +304,6 @@ theorem hderivL_of_hgood_firstExit_P6JW {P : OrientedThreeStage.{u}} {g : P.Metr
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 :=
-  hderivL_of_hgood_P6F3 (hstayΩ_of_hstop_P6JW hstopE)
+  hderivL_of_hgood (hstayΩ_of_hstop hstopE)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffersWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -92,33 +95,28 @@ private theorem terminal_ball_subset_of_scaled_dist_lt_P6WB {P : OrientedThreeSt
     (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
       Rad, y.val ∈ U) :
     riemannianBallOf (A.flow.base.metric s) c.val r ⊆ U := by
+  let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
+    {y | y.val ∈ U}
+  have hU' : riemannianBallOf (scaleMetric Q hQ
+      (A.endpointTerminalLimitMetric P).metric) x Rad ⊆ U' := by
+    intro y hy
+    exact hU y hy
+  have hsub : riemannianBallOf (A.endpointTerminalLimitMetric P).metric c r ⊆ U' :=
+    DifferentialGeometry.riemannianBallOf_subset_of_scaled_edist_lt
+      (g := (A.endpointTerminalLimitMetric P).metric) (Q := Q) (rho := rho)
+      (Rad := Rad) (r := r) (x := x) (c := c) (U := U') hQ hc hrho hr0 hr hU'
   intro w hw
   have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
     change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ _]
+    rw [A.terminalRegularRegion_eq_univ P]
     trivial
-  apply hU ⟨w, hmem⟩
-  change riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-    ⟨w, hmem⟩ < ENNReal.ofReal Rad
-  have hw' : riemannianEDistOf (A.flow.base.metric s) c.val w < ENNReal.ofReal r := hw
-  have hsq : ENNReal.ofReal (Real.sqrt Q) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hQ)).ne'
-  have hcw : riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) c
-      ⟨w, hmem⟩ < ENNReal.ofReal (Real.sqrt Q * r) := by
-    rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric,
-      ENNReal.ofReal_mul (Real.sqrt_nonneg Q)]
-    have h := ENNReal.mul_lt_mul_left hsq ENNReal.ofReal_ne_top hw'
-    rwa [mul_comm, mul_comm (ENNReal.ofReal r)] at h
-  calc riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x ⟨w, hmem⟩
-      ≤ riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x c +
-          riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) c
-            ⟨w, hmem⟩ := riemannianEDistOf_triangle _ _ _ _
-    _ < ENNReal.ofReal rho + ENNReal.ofReal (Real.sqrt Q * r) := ENNReal.add_lt_add hc hcw
-    _ = ENNReal.ofReal (rho + Real.sqrt Q * r) :=
-        (ENNReal.ofReal_add hrho (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
-    _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
+  have hw' : riemannianEDistOf (A.endpointTerminalLimitMetric P).metric c ⟨w, hmem⟩ <
+      ENNReal.ofReal r := by
+    rw [A.riemannianEDistOf_endpointTerminalLimitMetric]
+    exact hw
+  exact hsub hw'
 
-theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window_P6WB
+theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window
     (H : RetainedCoreHistory.{u}) {T : ℝ}
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -187,7 +185,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
       metricScalarAt (scaleMetric (A.flow.scalar T x.val) (zero_lt_one.trans_le hQ)
         (A.endpointTerminalLimitMetric (H.stage (Fin.last H.eventCount))).metric) (pt k) := by
     rw [A.scaled_endpoint_scalar_eq, ← mul_assoc, mul_inv_cancel₀ hQpos.ne', one_mul]
-  refine RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_window_P6WB H A x hQ
+  refine Topology.RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_window H A x hQ
     hPhi hlam hθ U a ha htrace hqQ hgradient hW hK hL (fun k => (pt k).val) (by rw [hpt0])
     (fun k hk => ?_) hchainU hendU hlastU (fun k hk => ?_) ?_ ?_ hT hD
   · rw [hflow k]
@@ -211,7 +209,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith only [hQpos, hL, this]
 
-theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window_P6WB
+theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_window
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -398,7 +396,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
     exact terminal_ball_subset_of_scaled_dist_lt_P6WB (A (f n)) hQn (x (f n))
       (F.map n (g (sk N))) (U (f n)) hrho0.le (inv_nonneg.mpr hsR.le) (hd N le_rfl)
       (by linarith only [hRad, hle]) (hU (f n))
-  have key := RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window_P6WB
+  have key := Topology.RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window
     (H (f n)) (A (f n)) (x (f n)) (hQ (f n)) hPhi hlam hθ (U (f n)) (a (f n)) (ha (f n))
     (htrace (f n)) (hqQ (f n)) (hgradient (f n)) (hW (f n)) hK1 hL3 (N := N)
     (fun k => F.map n (g (sk k)))

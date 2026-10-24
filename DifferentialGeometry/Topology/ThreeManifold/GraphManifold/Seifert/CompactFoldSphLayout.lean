@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ theorem re_sphMoeb_nonpos_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   set q := sphMoeb (σ.sphTOneTwo : ℂ) (σ.rotTwo z)
   have hq : q = -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) := by
     rw [e]
-    have := exp_mul_exp_neg_sph σ.θ₁
+    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
     linear_combination (-q) * this
   rw [hq, neg_re, exp_neg_ofReal_mul_I_sph]
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
@@ -238,9 +239,9 @@ theorem sphScale_le_tau_sin :
   have s1 := σ.sin_θ₁_pos_sph
   have s2 := σ.sin_θ₂_pos_sph
   have s3 := σ.sin_θ₃_pos_sph
-  have l1 := Real.sin_le_one σ.θ₁
-  have l2 := Real.sin_le_one σ.θ₂
-  have l3 := Real.sin_le_one σ.θ₃
+  have l1 := _root_.Real.sin_le_one σ.θ₁
+  have l2 := _root_.Real.sin_le_one σ.θ₂
+  have l3 := _root_.Real.sin_le_one σ.θ₃
   have a : σ.sphTau 1 * σ.sphTau 2 * (Real.sin σ.θ₂ * Real.sin σ.θ₃) ≤ 1 := by
     have h1 : σ.sphTau 1 * σ.sphTau 2 ≤ 1 := by nlinarith
     have h2 : Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 := by nlinarith
@@ -305,7 +306,7 @@ theorem sphCore_ineqs {ζ : ℂ}
   have cs1 := σ.cos_θ₁_nonneg_sph
   have cl1 := Real.cos_le_one σ.θ₁
   have cl2 := Real.cos_le_one σ.θ₂
-  have sl1 := Real.sin_le_one σ.θ₁
+  have sl1 := _root_.Real.sin_le_one σ.θ₁
   have ht := tOneTwo_pos_sph hs
   have ht1 := tOneTwo_le_one_sph hs
   have hplus := sphTau_oplus_onetwo hs

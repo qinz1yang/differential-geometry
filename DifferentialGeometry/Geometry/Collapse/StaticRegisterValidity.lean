@@ -115,9 +115,9 @@ def Cfs15ModulusOut (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
                 (∀ t ∈ ball (0 : P x) (4 * (Ξ Γ)⁻¹ * r x), ∀ j ≤ K + 1,
                   ‖iteratedFDeriv ℝ j (g x) t‖ ≤ ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j)))
 
-theorem exists_cfs15ModulusOut_VAL (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
+theorem exists_cfs15ModulusOut (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
     ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K B Ξ := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_modulus_row.{0} k K B hB
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := modulus_row.{0} k K B hB
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
 end DifferentialGeometry.MetricGeometry
@@ -142,7 +142,7 @@ def Lc09Out (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric
         Nonempty (@KleinerLottApprox M.X Y (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) mY p q
           σ)
 
-theorem eventually_lc09Out_VAL {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
+theorem eventually_lc09Out {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Wseq : ℕ → CompactCarrier.{u})
         (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -150,7 +150,7 @@ theorem eventually_lc09Out_VAL {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ
         (∀ m (p : (M m).X), ENNReal.ofReal (α m * firstVolumeScale (M m).gX p (α m)⁻¹) ≤
           curvatureRadius (M m).gX p) →
         ∀ᶠ m in atTop, Lc09Out σ Λ w (M m) := by
-  obtain ⟨w₀, hw₀, h⟩ := exists_kl618_metric_model_tail (I := 𝓘(ℝ, E3))
+  obtain ⟨w₀, hw₀, h⟩ := exists_metric_model_tail (I := 𝓘(ℝ, E3))
     finrank_euclideanSpace_fin hσ hσ1 hΛ
   exact ⟨w₀, hw₀, fun w hw hww hwc Wseq gseq M α hα hst =>
     h w hw hww hwc (fun m => (M m).X) (fun m => (M m).gX) (fun m => (M m).hmetric) α hα hst⟩
@@ -162,7 +162,7 @@ structure ClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresh
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  family : LocalChartPacketsC14 M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.famβ R.later.excl.Δ
+  family : LocalChartFamilyWithZeroCurvatureAndEdgeSections M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.famβ R.later.excl.Δ
     R.famσs K R.famσc R.later.err.μ R.later.split.b R.fams R.famb' R.fams' R.famε R.famγc R.famβc
     R.famLmax R.later.err.τ R.later.circle.γ δ εr R.later.err.e₀ R.later.split.T₀ R.later.split.V
     R.later.err.ve R.famζ Λz
@@ -199,14 +199,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
   {D : ClosedEarlyData} {T : ClosedThresholds D}
 
-theorem exists_family_on_tail_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T)
+theorem exists_family_on_tail (hv : ClosedThresholdValidity K A Wseq gseq D T)
     (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, ∀ m, N ≤ m →
       ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty (ClosedFamilyInstance K R M δ εr Λz) := by
   obtain ⟨δ, εr, Λz, -, -, -, -, -, h⟩ := hv.family hf R
   exact ⟨R.later.tail, le_rfl, δ, εr, Λz, fun m hm => (h m hm).imp fun _ hM => hM.1⟩
 
-theorem standing_on_model_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : ℕ)
+theorem standing_on_model (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : ℕ)
     (M : ClosedModel (Wseq m) (gseq m)) (p : M.X) :
     ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
@@ -220,14 +220,14 @@ theorem standing_on_model_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T) (
   rw [M.curvatureDerivativeNorm_eq, M.firstVolumeScale_eq]
   exact h2 v hv0 hvc hvH C hC hCH k hk (M.ψ y) hy
 
-theorem famβ_three_le_VAL (hv : ClosedThresholdValidity K A Wseq gseq D T)
+theorem famβ_three_le (hv : ClosedThresholdValidity K A Wseq gseq D T)
     (R : ClosedRegister D T) : R.famβ 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
-  rw [ClosedRegister.famβ_three_VAL]
+  rw [ClosedRegister.famβ_three]
   exact (R.later.β₃_lt.trans_le hv.lc18_le).le
 
 end ClosedThresholdValidity
 
-theorem closed_standing_clauses_VAL (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
+theorem closed_standing_clauses (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     (m : ℕ) (p : (Wseq m).Carrier) :

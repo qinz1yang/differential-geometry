@@ -25,13 +25,9 @@ open DifferentialGeometry.Topology.Handle
 
 structure TwoSidedCellCollar {M : Type u} [TopologicalSpace M]
     (c : ClosedCell 3 → M) where
-
   toFun : CellBoundary 3 × ℝ → M
-
   isOpenEmbedding_toFun : IsOpenEmbedding toFun
-
   zero_eq : ∀ b, toFun (b, 0) = c (cellBoundaryInclusion 3 b)
-
   mem_complement_iff : ∀ p,
     toFun p ∈ embeddedCellComplement c ↔ 0 ≤ p.2
 

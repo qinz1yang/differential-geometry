@@ -20,19 +20,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem exists_section34_model_trace_crosscut_in_return_disk
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hnc : ∀ t, ¬ Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (e : Section34EdgeIndex 𝒦 𝒦') {P B R D : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') {P B R D : Set E3} {u : E3 → M₂}
     {β : ℝ → E3} {q : (Fin 3 → ℝ) → E3}
     (hu : IsPLHomeomorphInto 3 u P) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)
     (hBF : B ⊆ u ⁻¹' fblBd s) (hR : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e)
@@ -41,11 +41,11 @@ theorem exists_section34_model_trace_crosscut_in_return_disk
     (hqB : q '' stdSimplexBoundary 2 = B ∪ R) (hDP : D ⊆ P)
     (hDloc : D ⊆ u ⁻¹' (section34VertexBallImage srcBd f₁ w ∩
       frontier (⋃ v, section34VertexBallImage src f₁ v)))
-    (hother : ∀ d : Section34EdgeIndex 𝒦 𝒦', d ≠ e →
+    (hother : ∀ d : EdgeIndex 𝒦 𝒦', d ≠ e →
       Disjoint D (u ⁻¹' section34SplitDiskImage src f₁ d))
-    (hdirty : ((D \ (B ∪ R)) ∩ ⋃ t : Section34SimplexIndex 𝒦 3,
+    (hdirty : ((D \ (B ∪ R)) ∩ ⋃ t : SimplexIndex 𝒦 3,
       u ⁻¹' fblBd t).Nonempty) :
-    ∃ (t : Section34SimplexIndex 𝒦 3) (A : Set E3) (α : ℝ → E3),
+    ∃ (t : SimplexIndex 𝒦 3) (A : Set E3) (α : ℝ → E3),
       IsPLHomeomorphOn α (Icc 0 1) A ∧ A ⊆ u ⁻¹' fblBd t ∧ A ⊆ D ∧
       A ∩ (B ∪ R) = {α 0, α 1} ∧ ({α 0, α 1} : Set E3) ⊆ R \ {β 0, β 1} := by
   classical

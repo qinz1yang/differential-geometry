@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterReal1_HC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterReal2_HC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterReal3_HC2
 import DifferentialGeometry.Topology.LoopSpace.P2AdapterOpenRB
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -23,14 +24,13 @@ section Frontier
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
 
-
 end Frontier
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.transported_subset_frontier_eventually_P2A_HC2
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem PrescribedCuspMeridianTop.transported_subset_frontier_eventually
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀, tmin ≤ T₀ ∧ 1 ≤ T₀ ∧
       ∀ (t : ℝ) (ht : T₀ ≤ t),
         Set.range (M.transported t (h₀.trans ht)) ⊆ frontier (M.exterior.region t) := by
@@ -41,11 +41,11 @@ theorem PrescribedCuspMeridianTop_CPQ.transported_subset_frontier_eventually_P2A
   rintro _ ⟨θ, rfl⟩
   rw [hregion, M.prescribed t (h₀.trans ht) θ]
   have hz := hzero M.model M.port (M.loop θ)
-  exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile_RB hz
+  exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile hz
     (hpos _ (hz.symm.le) (hz ▸ ha)).1 hρ.continuous
 
-theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
-    (M : PrescribedCuspMeridianTop_CPQ cores)
+theorem PrescribedCuspMeridianTop.profile_disk_confinement
+    (M : PrescribedCuspMeridianTop cores)
     (T : ℝ) (hT : M.exterior.start ≤ T) (t : ℝ) (ht : T ≤ t)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ)
@@ -62,10 +62,10 @@ theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -80,17 +80,17 @@ theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
       DiskWeakJordanTrace (M.transported t (hT.trans ht)) (ι.comp q) ∧
       ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
         G.inner y = ((postMetric F.observation t).restrictOpen U).inner y ∧
-          barrier_P2A a (ρ (y : (postStage F.observation t).Carrier)) =
+          barrier a (ρ (y : (postStage F.observation t).Carrier)) =
             ρ (y : (postStage F.observation t).Carrier) := by
   intro U δ hδ hU G ι γU q hγeq hγ hq
   let ρU : U → ℝ := fun x => ρ (x : (postStage F.observation t).Carrier)
   have hρU : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρU :=
     hρ.comp contMDiff_subtype_val
   have hρUa : ∀ x : U, ρU x < a := fun x => x.property
-  have hG : G = profileMetric_P2A ((postMetric F.observation t).restrictOpen U)
+  have hG : G = profileMetric ((postMetric F.observation t).restrictOpen U)
       a ha ρU hρU hρUa := rfl
   have hqProfile : IsMorreyDisk
-      (profileMetric_P2A ((postMetric F.observation t).restrictOpen U) a ha ρU hρU hρUa)
+      (profileMetric ((postMetric F.observation t).restrictOpen U) a ha ρU hρU hρUa)
       γU q := hG ▸ hq
   have hbaseU (x : U) (hx : 0 < ρU x) (v : TangentSpace (𝓡 3) x) :
       0 ≤ hessFun ((postMetric F.observation t).restrictOpen U) ρU x v v := by
@@ -118,7 +118,7 @@ theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
     rw [hγpoint θ]
     exact hmem
   obtain ⟨hweak, hstrict, hgerms⟩ :=
-    IsMorreyDisk.profile_confinement_P2A_HC2 ((postMetric F.observation t).restrictOpen U)
+    IsMorreyDisk.profile_confinement ((postMetric F.observation t).restrictOpen U)
       a ha ρU hρU hρUa hbaseU hcontactU hqProfile hγ hboundary
   have hstrictRegion : {x : (postStage F.observation t).Carrier | ρ x < 0} ⊆
       interior (M.exterior.region t) := by
@@ -158,8 +158,8 @@ theorem PrescribedCuspMeridianTop_CPQ.profile_disk_confinement_P2A_HC2
     rw [hG]
     exact hgerms z
 
-theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P2A_HC2
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem PrescribedCuspMeridianTop.exists_eventual_profile_disk_confinement
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀,
       tmin ≤ T₀ ∧ 1 ≤ T₀ ∧ ∀ (T : ℝ) (h : T₀ ≤ T) (t : ℝ) (ht : T ≤ t),
         ∃ ρ : (postStage F.observation t).Carrier → ℝ,
@@ -176,10 +176,10 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
           let ι : C(U, (postStage F.observation t).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -194,7 +194,7 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P
             DiskWeakJordanTrace (M.transported t ((h₀.trans h).trans ht)) (ι.comp q) ∧
             ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t).Carrier)) =
                   ρ (y : (postStage F.observation t).Carrier) := by
   obtain ⟨a, ha, T₀, h₀, htmin, htime, hprofiles⟩ :=
     PersistentCuspExterior.exists_eventual_convex_profiles_P2A_HC2 cores M.exterior tmin
@@ -206,9 +206,9 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P
     rintro _ ⟨θ, rfl⟩
     rw [hregion, M.prescribed t ((h₀.trans h).trans ht) θ]
     have hz := hzero M.model M.port (M.loop θ)
-    exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile_RB hz (hpositive _ hz.symm.le (hz ▸ ha)).1 hρ.continuous
+    exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile hz (hpositive _ hz.symm.le (hz ▸ ha)).1 hρ.continuous
   refine ⟨ρ, hρ, hregion, hcompact, hfront, hpositive, ?_⟩
-  apply M.profile_disk_confinement_P2A_HC2 T (h₀.trans h) t ht a ha ρ hρ hregion hfront
+  apply M.profile_disk_confinement T (h₀.trans h) t ht a ha ρ hρ hregion hfront
   · intro x hx hxa v
     by_cases hv : v = 0
     · subst v
@@ -217,8 +217,8 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_profile_disk_confinement_P
   · intro x hx v hv
     exact (hpositive x (by rw [hx]) (hx.trans_lt ha)).2 v hv
 
-theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_HC2
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ)
+theorem PrescribedCuspMeridianTop.exists_eventual_confined_morrey_disk_P2A_HC2
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ)
     (hloop : ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) (M.transported t ht))
     (hcomp : ∀ (t : ℝ) (ht : M.exterior.start ≤ t)
@@ -242,10 +242,10 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
           let ι : C(U, (postStage F.observation t).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∃ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -260,10 +260,10 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
             DiskWeakJordanTrace (M.transported t ((h₀.trans h).trans ht)) (ι.comp q) ∧
             ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t).Carrier)) =
                   ρ (y : (postStage F.observation t).Carrier) := by
   obtain ⟨a, ha, T₀, h₀, htmin, htime, hprofiles⟩ :=
-    M.exists_eventual_profile_disk_confinement_P2A_HC2 tmin
+    M.exists_eventual_profile_disk_confinement tmin
   refine ⟨a, ha, T₀, h₀, htmin, htime, ?_⟩
   intro T h t ht
   obtain ⟨ρ, hρ, hregion, hcompact, hfront, hpositive, hconfine⟩ := hprofiles T h t ht
@@ -272,7 +272,7 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
     ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
   let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
   have hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-    (cutoff_smooth_P2A a).contMDiff.comp hρ
+    (cutoff_smooth a).contMDiff.comp hρ
   have hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
     fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
   have hWU : M.exterior.region t ⊆ U := by
@@ -298,13 +298,13 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_P2A_H
   have hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γU :=
     (isSmoothEmbeddedLoop_open_inclusion_iff U γU).mp (hγeq.symm ▸ hloop t hts)
   obtain ⟨hcomplete, hregular⟩ :=
-    canonicalPositiveDomainMetric_complete_homogeneous_P2A_HC2 (postMetric F.observation t) hδ U hU
+    canonicalPositiveDomainMetric_complete_homogeneous (postMetric F.observation t) hδ U hU
       hcompact (by simp)
   have hfinite := hcomp t hts U
-    (canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU)
+    (canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU)
     γU hγeq hγ hWU
   obtain ⟨q, hq⟩ := exists_morrey_disk
-    (canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU)
+    (canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU)
     hcomplete hregular γU hγ hfinite
   exact ⟨γU, q, hγeq, hγ, hq, hconfine γU q hγeq hγ hq⟩
 

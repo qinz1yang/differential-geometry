@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -221,7 +222,7 @@ theorem exists_regular_observation_noncollapsed
       have hncL : L.NoncollapsedBefore κ ε H.horizon := by
         exact hn H.horizon hlast hHs ht₀.le
       have hp : H.toHistory.IsPrefixOf L.toHistory :=
-        actual_closed_extension_preserves_prefix H le_rfl S hinit
+        closed_extension_preserves_prefix H le_rfl S hinit
       have hsame : L.toHistory.SamePresentation H.toHistory :=
         L.toHistory.restrict_self.symm.trans hp.presentation
       exact (RetainedCoreHistory.noncollapsedBefore_iff_of_samePresentation

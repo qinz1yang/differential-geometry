@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.P2AdapterCompetitorHC
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,8 +17,8 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.competitors_nonempty_HC
-    (M : PrescribedCuspMeridianTop_CPQ cores) :
+theorem PrescribedCuspMeridianTop.competitors_nonempty
+    (M : PrescribedCuspMeridianTop cores) :
     ∀ (t : ℝ) (ht : M.exterior.start ≤ t)
       (U : Opens (postStage F.observation t).Carrier)
       (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U),
@@ -34,6 +35,6 @@ theorem PrescribedCuspMeridianTop_CPQ.competitors_nonempty_HC
     have h1 := congrArg (fun η : freeLoop (postStage F.observation t).Carrier => η θ) hγeq
     have h2 := congrArg (fun η : freeLoop (postStage F.observation t).Carrier => η θ) hu
     exact h2.trans h1.symm
-  exact spanningDiskCompetitors_nonempty_of_filling_HC G hγ.smooth ⟨u', hu'⟩
+  exact spanningDiskCompetitors_nonempty_of_filling G hγ.smooth ⟨u', hu'⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

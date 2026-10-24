@@ -26,7 +26,7 @@ theorem exists_local_volume_packet
     (hcomp : fourPointComparison 0 (univ : Set X))
     (hdimlo : 2 < dimH (univ : Set X)) (hdimhi : dimH (univ : Set X) ≤ 3) (x : X) :
     ∃ q ∈ ball x (1 / 4), ∃ a b : Fin 3 → X,
-      PairedComparisonPacket (1 / 320000) {q} a b ∧
+      PairedAngleComparison (1 / 320000) {q} a b ∧
       Function.Injective (Sum.elim a b) ∧ q ∉ range a ∪ range b := by
   obtain ⟨q, hq, a, b, hp⟩ := exists_rank_three_packet_near_of_dimH_gt_two
     hcurves hcomp hdimlo hdimhi x (r := 1 / 4) (ε := 1 / 320000) (by norm_num) (by norm_num)
@@ -48,14 +48,14 @@ theorem exists_uniform_local_volume_cubes
       ∃ c : unitInterval → Z n, Continuous c ∧ c 0 = v ∧ c 1 = w ∧
         eVariationOn c univ < ENNReal.ofReal (dist v w + η))
     (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R))
-    (hpacket : PairedComparisonPacket (1 / 320000) {q} a b)
+    (hpacket : PairedAngleComparison (1 / 320000) {q} a b)
     (hq : dist q x < 1 / 4) :
     ∃ a₀ A r R : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 0 < R ∧
       0 < localVolumeCubeRadius a₀ A r ∧ ∀ᶠ n in atTop,
       ∃ y : Z n, ∃ c d : Fin 3 → Z n,
         dist y (p n) < 1 / 2 ∧ fourPointComparison 1 (ball (p n) R) ∧
         range c ∪ range d ⊆ ball (p n) R ∧ ball y (2 * r) ⊆ ball (p n) R ∧
-        PairedComparisonPacket (1 / 600) (ball y (2 * r)) c d ∧
+        PairedAngleComparison (1 / 600) (ball y (2 * r)) c d ∧
         IsComplete (closedBall y r) ∧
         (∀ z ∈ ball y (2 * r), ∀ v ∈ range c ∪ range d,
           dist z v ∈ Icc (a₀ / 2) (A + 1)) ∧

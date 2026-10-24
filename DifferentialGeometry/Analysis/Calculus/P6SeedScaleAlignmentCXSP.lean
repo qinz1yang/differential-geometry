@@ -8,11 +8,11 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem seed_primary_aux_scale_CXSP {Hbase Haux r : ℝ} (haux : 0 < Haux) :
+theorem seed_primary_aux_scale {Hbase Haux r : ℝ} (haux : 0 < Haux) :
     Hbase * (r ^ 2)⁻¹ = (Hbase / Haux) * (Haux * (r ^ 2)⁻¹) := by
   field_simp
 
-theorem auxiliary_scalar_band_CXSP {χ Qaux Rn L : ℝ} (hχ : 0 < χ) (hQ : 0 < Qaux)
+theorem auxiliary_scalar_band {χ Qaux Rn L : ℝ} (hχ : 0 < χ) (hQ : 0 < Qaux)
     (herr : |Rn / (χ * Qaux) - L| < 1 / χ) :
     Qaux * (χ * L - 1) < Rn ∧ Rn < Qaux * (χ * L + 1) := by
   have heq : Rn / Qaux - χ * L = χ * (Rn / (χ * Qaux) - L) := by
@@ -29,13 +29,13 @@ theorem auxiliary_scalar_band_CXSP {χ Qaux Rn L : ℝ} (hχ : 0 < χ) (hQ : 0 <
   · have hh := (div_lt_iff₀ hQ).mp hhi
     nlinarith only [hh]
 
-theorem auxiliary_window_primary_clock_CXSP {χ Qaux C L β0 : ℝ}
+theorem auxiliary_window_primary_clock {χ Qaux C L β0 : ℝ}
     (hχ : 0 < χ) (hQ : 0 < Qaux) :
     (β0 / (C * (χ * L) + 1)) / Qaux =
       (χ * β0 / (C * (χ * L) + 1)) / (χ * Qaux) := by
   field_simp
 
-theorem eventually_auxiliary_window_fits_CXSP {χ C β0 βbase : ℝ}
+theorem eventually_auxiliary_window_fits {χ C β0 βbase : ℝ}
     (hχ : 0 < χ) (hC : 0 < C) (hbase : 0 < βbase)
     {L : ℕ → ℝ} (hL : Tendsto L atTop atTop) :
     ∀ᶠ j in atTop, χ * β0 / (C * (χ * L j) + 1) ≤ βbase := by

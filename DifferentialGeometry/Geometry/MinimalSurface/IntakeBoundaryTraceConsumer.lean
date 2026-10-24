@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem boundary_phase_injective_and_fibers_singleton_IM
+theorem boundary_phase_injective_and_fibers_singleton
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
@@ -29,7 +29,7 @@ theorem boundary_phase_injective_and_fibers_singleton_IM
   ⟨hQ.injective_boundary_phase hγ hσ htrace hrank,
     hQ.boundary_fiber_eq hγ hσ htrace hrank hseparate⟩
 
-theorem exists_open_pullback_neighborhood_IM
+theorem exists_open_pullback_neighborhood
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
     (himm : ∀ z ∈ closedBall (0 : ℂ) 1,
@@ -38,7 +38,7 @@ theorem exists_open_pullback_neighborhood_IM
   obtain ⟨N, _, _, hN, _⟩ := hU.exists_pullback_metric_neighborhood g himm
   exact ⟨N, hN⟩
 
-theorem factor_degree_one_or_neg_one_IM
+theorem factor_degree_one_or_neg_one
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : DiskWeakJordanTrace γ u)
     (hγ : Function.Injective γ) {τ ρ : C(loopCircle, loopCircle)}
     (hfactor : diskTrace u = (γ.comp τ).comp ρ) (F : C(ℝ, ℝ)) (n : ℤ)

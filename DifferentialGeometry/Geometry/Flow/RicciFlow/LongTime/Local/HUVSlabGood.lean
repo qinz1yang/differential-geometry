@@ -18,14 +18,14 @@ universe u
 
 namespace ObservedHistory
 
-theorem activeStage_eq_of_slab_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
+theorem activeStage_eq_of_slab (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
     H.activeStage τ = j.castSucc :=
   (H.mem_stageDomain_iff τ j.castSucc).mp (by
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
 
-theorem witness_of_stage_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
+theorem witness_of_stage (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = j.castSucc) (τ : ℝ) {eps C1 C2 : ℝ}
     (xm : (H.stage m).Carrier) (x : (H.stage j.castSucc).Carrier) (hx : HEq xm x)
     (h : ∃ W : SpatialCanonicalWitness (H.stageMetric m τ) eps C1 C2 xm,
@@ -37,7 +37,7 @@ theorem witness_of_stage_P6L3 (H : ObservedHistory.{u}) (j : Fin H.eventCount)
   rw [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem witness_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem witness_of_hgood_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -70,13 +70,13 @@ theorem witness_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       W.capTubeHasNeckChart eps := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   let xm : (H.stage (H.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (H.stageMetric (H.activeStage τI) τI)
       (seedTrace.point (H.activeStage τI) (H.activeStage_mono hav)
@@ -85,12 +85,12 @@ theorem witness_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq_P6L2 j hact τ _ xm _ x hs hxm).trans_le hd
+    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : 4 * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq_P6L2 j hact τ xm x hxm).symm
-  exact H.witness_of_stage_P6L3 j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
+    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
+  exact H.witness_of_stage j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
-theorem gradient_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem gradient_of_hgood_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -123,7 +123,7 @@ theorem gradient_of_hgood_slab_P6L3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 
       (C2'.toNNReal : ℝ) * (H.event j).incoming.flow.scalar τ x *
         Real.sqrt ((H.event j).incoming.flow.scalar τ x) *
         Real.sqrt (((H.event j).incoming.flow.base.metric τ).inner x ξ ξ) := by
-  obtain ⟨W, -⟩ := H.witness_of_hgood_slab_P6L3 (Ctime' := Ctime') haT hsT has seedTrace y R L
+  obtain ⟨W, -⟩ := H.witness_of_hgood_slab (Ctime' := Ctime') haT hsT has seedTrace y R L
     hgood j τ hτ1 hτ2 haτ hτσ hLτ h1 h2 x hd hR
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient ξ

@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -22,16 +22,16 @@ def circHandleS : Bool → ℝ → ℝ
 
 def circHandleW : Bool → ℝ → Circle → E2
   | false, ψ, θ => ψ • planeOfCircle θ
-  | true, ψ, θ => (4 / ψ) • planeOfCircle (circleAntipode_CIRCA θ)
+  | true, ψ, θ => (4 / ψ) • planeOfCircle (circleAntipode θ)
 
-theorem abs_sixteen_mul_lt_CIRCC {s : ℝ} (h : |16 * s| < 2) : -(1 / 8) < s ∧ s < 1 / 8 := by
+theorem abs_sixteen_mul_lt {s : ℝ} (h : |16 * s| < 2) : -(1 / 8) < s ∧ s < 1 / 8 := by
   rw [abs_lt] at h
   constructor <;> linarith [h.1, h.2]
 
 theorem circHandleS_mem (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlack true σ' r| < 2) :
     circHandleS σ' r ∈ Ioo (-1 / 2 : ℝ) (3 / 2) ∧ cycleHandleRadius (circHandleS σ' r) = r ∧
       (σ' = false → circHandleS σ' r ≤ 1 / 4) ∧ (σ' = true → 3 / 4 ≤ circHandleS σ' r) := by
-  have hb := abs_sixteen_mul_lt_CIRCC h
+  have hb := abs_sixteen_mul_lt h
   have hD : 0 < 5 * (r ^ 2 + 4) := by positivity
   cases σ'
   · simp only [circSlack] at hb
@@ -65,8 +65,8 @@ theorem circHandleS_mem (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlack
 theorem circHandleW_norm (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
     ‖circHandleW b ψ θ‖ = if b then 4 / ψ else ψ := by
   cases b
-  · exact norm_smul_planeOfCircle_CIRCA hψ θ
-  · exact norm_smul_planeOfCircle_CIRCA (div_pos (by norm_num) hψ) _
+  · exact norm_smul_planeOfCircle hψ θ
+  · exact norm_smul_planeOfCircle (div_pos (by norm_num) hψ) _
 
 theorem circHandleW_norm_sq (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
     ‖circHandleW b ψ θ‖ ^ 2 = circSlack false b ψ + 1 := by
@@ -79,7 +79,7 @@ theorem circHandleW_norm_sq (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
 
 theorem circHandleW_mem_ball (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
     (h : |16 * circSlack false b ψ| < 2) : circHandleW b ψ θ ∈ Metric.ball (0 : E2) 2 := by
-  have hb := abs_sixteen_mul_lt_CIRCC h
+  have hb := abs_sixteen_mul_lt h
   rw [Metric.mem_ball, dist_zero_right]
   have hsq := circHandleW_norm_sq b hψ θ
   have hn := norm_nonneg (circHandleW b ψ θ)
@@ -91,7 +91,7 @@ theorem circTube_mem_edgeBox {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPla
   ⟨circHandleW_mem_ball b hu.1 θ hu.2.2.1,
     handleRadiusParam_mem_Ioo b (circHandleS_mem σ' hu.2.1 hu.2.2.2).1⟩
 
-theorem handleRadiusParam_involutive_CIRCC (b : Bool) (s : ℝ) :
+theorem handleRadiusParam_involutive (b : Bool) (s : ℝ) :
     handleRadiusParam b (handleRadiusParam b s) = s := by
   cases b <;> simp [handleRadiusParam]
 
@@ -101,17 +101,17 @@ theorem sphereCircleChart_eq_handle {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ 
       cycleHandleChart b (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) := by
   have hr := (circHandleS_mem σ' hu.2.1 hu.2.2.2).2.1
   have hψ : 0 < u.1 := hu.1
-  rw [show u = (u.1, u.2) from rfl, sphereCircleChart_equiv_symm, cycleHandleChart_eq_FC39P0]
+  rw [show u = (u.1, u.2) from rfl, sphereCircleChart_equiv_symm, cycleHandleChart_eq]
   dsimp only
   cases b
   · simp only [handleRadiusParam, Bool.cond_false, Bool.false_eq_true, ↓reduceIte, hr]
     rfl
   · simp only [handleRadiusParam, Bool.cond_true, ↓reduceIte, sub_sub_cancel, hr]
     have hs := sphereCircleChart_neg (div_pos (by norm_num : (0 : ℝ) < 4) hψ) u.2
-      (circleAntipode_CIRCA θ)
-    rw [circleAntipode_antipode_CIRCA] at hs
+      (circleAntipode θ)
+    rw [circleAntipode_antipode] at hs
     rw [show 4 / (4 / u.1) = u.1 by field_simp] at hs
-    rw [show circHandleW true u.1 θ = (4 / u.1) • planeOfCircle (circleAntipode_CIRCA θ) from rfl,
+    rw [show circHandleW true u.1 θ = (4 / u.1) • planeOfCircle (circleAntipode θ) from rfl,
       hs, sphereCircleChart_equiv_symm]
 
 theorem circDomain_eq_chart (x : sphereCircleDomain) :
@@ -185,4 +185,4 @@ theorem circTube_projE
 
 end Tube
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -3,11 +3,11 @@ import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Manifold
+open _root_.Manifold
 open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Homotopy
 open DifferentialGeometry.Analysis.ODE
-open scoped _root_.Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 noncomputable section
 

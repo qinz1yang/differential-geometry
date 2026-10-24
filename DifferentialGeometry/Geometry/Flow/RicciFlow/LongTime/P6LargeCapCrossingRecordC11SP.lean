@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CapWindowDisjC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ universe u
 variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
-theorem pairEDist_window_of_largeCap_count_record_C11SP
+theorem pairEDist_window_of_largeCap_count_record
     {params : CutoffParameters}
     (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
@@ -57,30 +59,30 @@ theorem pairEDist_window_of_largeCap_count_record_C11SP
     (hslab : ∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
       (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-        A.pairEDist_CXSP (hat := hat) B s has hst < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B s has hst < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
         ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
             ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
               (StandardCap.transitionEnd + 11) ^ 2)))
             (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
-          (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          (A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal (Λ * ((t : ℝ) - v))) :=
-  pairEDist_window_of_largeCap_count_C11SP records (fun e => (records e).old_eq_retained) hcan hε hD
-    (fun e => (records e).hdisj_C11SP) A B hΛ n₀ hclassA hclassB hCCA hCCB hslab
+  pairEDist_window_of_largeCap_count records (fun e => (records e).old_eq_retained) hcan hε hD
+    (fun e => (records e).hdisj) A B hΛ n₀ hclassA hclassB hCCA hCCB hslab
 
-theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem pairEDist_window_of_CC_record (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -125,9 +127,9 @@ theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -195,21 +197,21 @@ theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.
         (∀ (v w : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (haw : a ≤ w)
           (hwt : w ≤ t), v ≤ w → H.activeStage v = H.activeStage w →
           (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-            A.pairEDist_CXSP (hat := hat) A' s has hst < X) →
-          A.pairEDist_CXSP (hat := hat) A' v hav hvt ≤
-            A.pairEDist_CXSP (hat := hat) A' w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) →
+            A.pairEDist (hat := hat) A' s has hst < X) →
+          A.pairEDist (hat := hat) A' v hav hvt ≤
+            A.pairEDist (hat := hat) A' w haw hwt + ENNReal.ofReal (Λ * ((w : ℝ) - v))) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
         (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), v < s →
-          A.pairEDist_CXSP (hat := hat) A' s has hst < X) →
-        A.pairEDist_CXSP (hat := hat) A' v hav hvt ≤
+          A.pairEDist (hat := hat) A' s has hst < X) →
+        A.pairEDist (hat := hat) A' v hav hvt ≤
           ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
               ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
                 (StandardCap.transitionEnd + 11) ^ 2)))
               (4 * (StandardCap.transitionEnd + 11) *
                 (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
-            (A.pairEDist_CXSP (hat := hat) A' t hat le_rfl +
+            (A.pairEDist (hat := hat) A' t hat le_rfl +
               ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
-  have h := pairEDist_window_of_CC_C11SP P g hCC
+  have h := pairEDist_window_le_of_crossing_count P g hCC
   obtain ⟨ε₀, hε₀, θbar, n₀, hθbar, h⟩ := h
   refine ⟨ε₀, hε₀, θbar, n₀, hθbar, ?_⟩
   intro pBase Γf S F hT q hdiag hacc hrad hord params records h1 h2 h3 h4 h5 h6 h7 h8 B hB
@@ -218,6 +220,6 @@ theorem pairEDist_window_of_CC_record_C11SP (P : OrientedThreeStage.{u}) (g : P.
   refine ⟨T₀, hT₀, ?_⟩
   intro n θ hθ hθB H t ht Q hQ a hat hwin y x A A' hRA hRA' hε hD
   exact hmain n θ hθ hθB t ht Q hQ a hat hwin y x A A' hRA hRA' hε hD
-    (fun e => (records n e).hdisj_C11SP)
+    (fun e => (records n e).hdisj)
 
 end DifferentialGeometry.RicciFlow.LongTime

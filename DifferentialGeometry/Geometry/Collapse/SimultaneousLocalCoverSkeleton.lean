@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

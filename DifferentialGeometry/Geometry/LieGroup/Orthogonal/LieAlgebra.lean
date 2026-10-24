@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.LieGroup.Orthogonal
 import DifferentialGeometry.Geometry.LieGroup.Representation
 

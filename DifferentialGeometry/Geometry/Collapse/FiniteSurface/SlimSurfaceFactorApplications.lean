@@ -1,5 +1,18 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 
@@ -29,7 +42,7 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_surfaceApp_LFR20CMP :
+local instance nezero_finrank_euclidean_three_surfaceApp :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

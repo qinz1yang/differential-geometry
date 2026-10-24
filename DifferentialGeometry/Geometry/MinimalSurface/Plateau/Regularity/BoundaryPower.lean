@@ -212,7 +212,7 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
     intro s hs t ht hst
     apply setIntegral_mono_set (hGi.mono_set inter_subset_left)
       (Eventually.of_forall hG0)
-    exact Eventually.of_forall (inter_subset_inter_right _ (ball_subset_ball hst))
+    exact Eventually.of_forall (inter_subset_inter_right _ (_root_.Metric.ball_subset_ball hst))
   obtain ⟨α, C, hα, hα1, hC, hpower⟩ := exists_radius_power_bound_of_dyadic_decay energy
     hδ hθ hθ1 (mul_nonneg hH hB) hmono (fun c k => hdyadic c c.property k)
   exact ⟨α, C, δ, hα, hα1, hC, hδ, fun c hc s hs => hpower ⟨c, hc⟩ s hs⟩

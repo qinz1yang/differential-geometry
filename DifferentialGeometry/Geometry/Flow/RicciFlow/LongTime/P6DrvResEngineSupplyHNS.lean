@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetKer2P6HA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusRecentP6SF
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,20 +14,20 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def recentThrN_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
+def recentThrN {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
-    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records) (Nf : ℕ → ℝ) (n : ℕ) : ℝ :=
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records) (Nf : ℕ → ℝ) (n : ℕ) : ℝ :=
   Classical.choose (hrcs (1 / (2 * max ((n : ℝ) + 1) (Nf n))) (by positivity))
 
-theorem birthN_of_recent_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem birthN_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
-    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (ind : ℕ → ℕ) (Nf : ℕ → ℝ) {T₀ c σ L R Tn Tno : ℕ → ℝ}
-    (hTr : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n)
-    (hT₀Λ : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n) (hseed : ∀ n, T₀ n ≤ Tno n)
+    (hTr : ∀ n, recentThrN hrcs Nf n ≤ T₀ n)
+    (hT₀Λ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) (hseed : ∀ n, T₀ n ≤ Tno n)
     (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n) (hTno0 : ∀ n, 0 ≤ Tno n)
     (h2c : ∀ n, 2 * c n < Tno n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (n : ℕ) (i : Fin (F.tower.history (ind n)).eventCount)
@@ -45,7 +46,7 @@ theorem birthN_of_recent_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTn : Tn n = Tno n / c n := by
     rw [hTno n]; field_simp [(hc n).ne']
   have hlate : Tno n ≤ 2 * (F.tower.history (ind n)).time i.succ := by
-    have := late_of_Ldomain_P6SF (hc n) hTn (h2c n) hR1 (hroom n)
+    have := late_of_Ldomain (hc n) hTn (h2c n) hR1 (hroom n)
       ((le_max_right _ _).trans hi)
     linarith
   set η : ℝ := 1 / (2 * max ((n : ℝ) + 1) (Nf n)) with hηdef
@@ -56,14 +57,14 @@ theorem birthN_of_recent_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [heq, div_le_one (by positivity)]
     linarith
   obtain ⟨-, hrec⟩ := Classical.choose_spec (hrcs η (by positivity))
-  exact sepRhoPlus'_of_recentSupply_P6SF (records (ind n) i) b hanti
-    (lateLambda_of_thr_P6HA q hδq ((hT₀Λ n).trans ((le_max_left _ _).trans hi)))
+  exact sepRhoPlus'_of_recentSupply (records (ind n) i) b hanti
+    (lateLambda_of_thr q hδq ((hT₀Λ n).trans ((le_max_left _ _).trans hi)))
     hηpos.le hηN (hTno0 n) ((hTr n).trans (hseed n)) hlate
     (fun t ht hm h => hrec t ht (ind n) i hm h)
 
-theorem lateScale_of_delta_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateScale_of_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     {S : ℝ} (hS1 : 1 ≤ S) :
     ∃ Ts : ℝ, ∀ (m : ℕ) (i : Fin (F.tower.history m).eventCount),
@@ -98,7 +99,7 @@ theorem lateScale_of_delta_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
       have := q.delta_lt_one _ ht0
       nlinarith
     exact (mul_le_mul_of_nonneg_right h5 hρ₁.le).trans h4
-  have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta_P6M3
+  have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
     (records m i) (δ₀ := q.delta ((F.tower.history m).time i.succ)) (ρ₁ := q.neckRadius 0)
     (ρ₀ := 1 / (2 * S)) hΛδ le_rfl hρle hδρ b
   have heq : (2 * (1 / (2 * S)) ^ 2)⁻¹ = 2 * S ^ 2 := by
@@ -106,10 +107,10 @@ theorem lateScale_of_delta_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [heq] at hlt
   nlinarith [hS1]
 
-theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem drvResE_records_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q)
-    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply_C11S records)
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hδq : Tendsto q.delta atTop (𝓝 0))
     (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
       D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -134,46 +135,46 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
         (∀ n, (p n).modelAccuracy ≤ ζ n) ∧ (∀ n, Rn n ≤ (p n).modelRadius) ∧
         (∀ n, m₀ n ≤ (p n).modelOrder) ∧
         (∀ n i hi b, ((recKHo n i hi).static b).hasCanonicalWindow) ∧
-        (∀ n (i : Fin ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).eventCount),
+        (∀ n (i : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount),
           max 1 (max (T₀ n) (c n * (σ n - L n / R n)) / c n) ≤
-            ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ →
-          (q.rescale_P6N (c n) (hc n)).delta
-            (((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ) ≤ δ₀ n) ∧
-        (∀ n (i : Fin ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).eventCount)
+            ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ →
+          (q.rescale (c n) (hc n)).delta
+            (((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ) ≤ δ₀ n) ∧
+        (∀ n (i : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount)
           (hi : max 1 (max (T₀ n) (c n * (σ n - L n / R n)) / c n) ≤
-            ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ) b,
+            ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ) b,
           max ((n : ℝ) + 1) (Nf n) * max ((n : ℝ) + 1)
-              ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
-            ((((F.tower.history (ind n)).recordsKRescale_P6X3 (hc n) (recKHo n) i hi).static b
+              ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
+            ((((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) i hi).static b
               ).neck.scale)) ∧
-        (∀ n (i : Fin ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).eventCount)
+        (∀ n (i : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount)
           (hi : max 1 (max (T₀ n) (c n * (σ n - L n / R n)) / c n) ≤
-            ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ) b,
+            ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ) b,
           1 ≤ a₀ / c n *
-            ((((F.tower.history (ind n)).recordsKRescale_P6X3 (hc n) (recKHo n) i hi).static b
+            ((((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) i hi).static b
               ).neck.scale)) ∧
         (∀ n x, InFixedHamiltonIveyRegion
-            (((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).initialMetric 0) (a₀ / c n) x ∧
+            (((F.tower.history (ind n)).rescale (c n) (hc n)).initialMetric 0) (a₀ / c n) x ∧
           -3 / (a₀ / c n) ≤ metricScalarAt
-            (((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).initialMetric 0) x) := by
+            (((F.tower.history (ind n)).rescale (c n) (hc n)).initialMetric 0) x) := by
   classical
-  obtain ⟨Ts, hTs⟩ := lateScale_of_delta_HNS records hanti hδq
+  obtain ⟨Ts, hTs⟩ := lateScale_of_delta records hanti hδq
     (S := max 1 (1 / a₀)) (le_max_left _ _)
   choose Tf hTf using fun n => hfine (Rn n) (ζ n) (m₀ n) (hζ n)
   have hd : ∀ n, ∃ T : ℝ, ∀ s ≥ T, q.delta s ≤ δ₀ n := fun n =>
     Filter.eventually_atTop.mp (hδq.eventually (ge_mem_nhds (hδ₀ n)))
   choose Td hTd using hd
-  refine ⟨fun n => max (Tf n) (max (recentThrN_HNS hrcs Nf n) (max (Td n)
-    (max (lateLambdaThr_P6HA q hδq) Ts))), ?_⟩
+  refine ⟨fun n => max (Tf n) (max (recentThrN hrcs Nf n) (max (Td n)
+    (max (lateLambdaThr q hδq) Ts))), ?_⟩
   intro T₀ hT ind c σ L R Tn Tno hc hTno hTno0 h2c hseed hroom hRr hRρ
   choose p hpD hpacc hpord rec' hcan hsc using fun n => hTf n (ind n)
   have hle1 : ∀ n s, T₀ n ≤ s → Tf n ≤ s := fun n s h =>
     ((le_max_left _ _).trans (hT n)).trans h
-  have hle2 : ∀ n s, T₀ n ≤ s → recentThrN_HNS hrcs Nf n ≤ s := fun n s h =>
+  have hle2 : ∀ n s, T₀ n ≤ s → recentThrN hrcs Nf n ≤ s := fun n s h =>
     (((le_max_left _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   have hle3 : ∀ n s, T₀ n ≤ s → Td n ≤ s := fun n s h =>
     ((((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans (hT n)).trans h
-  have hle4 : ∀ n s, T₀ n ≤ s → lateLambdaThr_P6HA q hδq ≤ s := fun n s h =>
+  have hle4 : ∀ n s, T₀ n ≤ s → lateLambdaThr q hδq ≤ s := fun n s h =>
     (((((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans
       (le_max_right _ _)).trans (hT n)).trans h
   have hle5 : ∀ n s, T₀ n ≤ s → Ts ≤ s := fun n s h =>
@@ -183,10 +184,10 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
       Tf n ≤ (F.tower.history (ind n)).time i.succ := fun n i hi =>
     hle1 n _ ((le_max_left _ _).trans hi)
-  have hTrN : ∀ n, recentThrN_HNS hrcs Nf n ≤ T₀ n := fun n =>
+  have hTrN : ∀ n, recentThrN hrcs Nf n ≤ T₀ n := fun n =>
     ((le_max_left _ _).trans (le_max_right _ _)).trans (hT n)
-  have hΛN : ∀ n, lateLambdaThr_P6HA q hδq ≤ T₀ n := fun n => hle4 n _ le_rfl
-  have hρK : ∀ n, ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ =
+  have hΛN : ∀ n, lateLambdaThr q hδq ≤ T₀ n := fun n => hle4 n _ le_rfl
+  have hρK : ∀ n, ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ =
       c n * (q.neckRadius (Tno n) ^ 2)⁻¹ := by
     intro n
     change ((q.neckRadius (c n * Tn n) / Real.sqrt (c n)) ^ 2)⁻¹ = _
@@ -197,19 +198,19 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
         ((rec' n i (hrec n i hi)).static b).neck.scale := by
     intro n i hi b
     rw [hsc n i (hrec n i hi) b]
-    exact birthN_of_recent_HNS records hrcs hanti hδq ind Nf hTrN hΛN hseed hc hTno hTno0 h2c
+    exact birthN_of_recent records hrcs hanti hδq ind Nf hTrN hΛN hseed hc hTno hTno0 h2c
       hroom hRr n i hi b
   refine ⟨p, fun n i hi => rec' n i (hrec n i hi), hpacc, hpD, hpord,
     fun n i hi b => hcan n i (hrec n i hi) b, ?_, ?_, ?_, ?_⟩
   · intro n i hi
-    exact (F.tower.history (ind n)).hδF_rescale_P6X3 (hc n) (pF := q)
+    exact (F.tower.history (ind n)).hδF_rescale (hc n) (pF := q)
       (T₀ := max (T₀ n) (c n * (σ n - L n / R n))) (δ := δ₀ n)
       (fun i' hi' => hTd n _ (hle3 n _ ((le_max_left _ _).trans hi'))) i hi
   · intro n i hi b
     have habs : ((n : ℝ) + 1) / c n ≤ (q.neckRadius (Tno n) ^ 2)⁻¹ := by
       rw [div_le_iff₀ (hc n), mul_comm]
       exact (hRr n).trans (hRρ n)
-    have key := (F.tower.history (ind n)).hscaleK_rescale_P6X3 (hc n)
+    have key := (F.tower.history (ind n)).hscaleK_rescale (hc n)
       (fun i' hi' => rec' n i' (hrec n i' hi')) (T₀ := max (T₀ n) (c n * (σ n - L n / R n)))
       (A := max ((n : ℝ) + 1) (Nf n)) (B := (n : ℝ) + 1) (Q := (q.neckRadius (Tno n) ^ 2)⁻¹)
       (fun i' hi' b' => by
@@ -218,7 +219,7 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
     rw [hρK n]
     exact key
   · intro n i hi b
-    refine (F.tower.history (ind n)).hbirthA_rescale_P6X3 (hc n)
+    refine (F.tower.history (ind n)).hbirthA_rescale (hc n)
       (fun i' hi' => rec' n i' (hrec n i' hi')) (T₀ := max (T₀ n) (c n * (σ n - L n / R n)))
       (a₀ := a₀) (fun i' hi' b' => ?_) i hi b
     have hS := hTs (ind n) i' (hle5 n _ ((le_max_left _ _).trans hi')) b'
@@ -229,9 +230,9 @@ theorem drvResE_records_of_engine_HNS {P : OrientedThreeStage.{u}} {g : P.Metric
     rw [div_le_iff₀ ha₀] at h1
     linarith
   · intro n x
-    exact (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (fun x' => hHI (ind n) x') x
+    exact (F.tower.history (ind n)).hHI_rescale (hc n) (fun x' => hHI (ind n) x') x
 
-theorem t0K_tail_HNS {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
+theorem t0K_tail {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hT₀a : ∀ n, T₀ n ≤ c n * a n) (h1 : ∀ n, 1 ≤ a n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ σ n - T / R n)
     (hL : Tendsto L atTop atTop) :

@@ -21,8 +21,9 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowDom
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionTheorem
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowDom
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.GluingInjectionTheorem
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -31,11 +32,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciF
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def NonSurgeryTime_CPD7 {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+def NonSurgeryTime {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     (τ : ℝ) : Prop :=
   ∀ (N : ℕ) (k : Fin ((T.history N).eventCount + 1)), (T.history N).time k ≠ τ
 
-theorem exists_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ} (h0 : 0 ≤ τ)
+theorem exists_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (h0 : 0 ≤ τ)
     (h1 : τ ≤ H.horizon) (hne : ∀ k, H.time k ≠ τ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (t : ℝ) (h0' : 0 ≤ t) (h1' : t ≤ H.horizon), |t - τ| < δ →
       H.activeStage ⟨t, h0', h1'⟩ = H.activeStage ⟨τ, h0, h1⟩ := by
@@ -65,7 +66,7 @@ theorem exists_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ} (h0 :
     constructor <;> linarith
   exact le_antisymm (H.le_activeStage ⟨τ, h0, h1⟩ j' hjτ) (H.le_activeStage ⟨t, h0', h1'⟩ j hjt)
 
-theorem exists_right_const_activeStage_CPD7 (H : ObservedHistory.{u}) {τ : ℝ} (h0 : 0 ≤ τ)
+theorem exists_right_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (h0 : 0 ≤ τ)
     (h1 : τ ≤ H.horizon) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (t : ℝ) (h0' : 0 ≤ t) (h1' : t ≤ H.horizon), τ ≤ t → t < τ + δ →
       H.activeStage ⟨t, h0', h1'⟩ = H.activeStage ⟨τ, h0, h1⟩ := by

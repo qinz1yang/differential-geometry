@@ -15,11 +15,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 def cutoff_P2A (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
 
-def logWeight_P2A (a r : ℝ) : ℝ := -Real.log (cutoff_P2A a r)
+def logWeight (a r : ℝ) : ℝ := -Real.log (cutoff_P2A a r)
 
-def barrier_P2A (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (cutoff_P2A a s)⁻¹ ^ 2
+def barrier (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (cutoff_P2A a s)⁻¹ ^ 2
 
-theorem cutoff_smooth_P2A (a : ℝ) : ContDiff ℝ ∞ (cutoff_P2A a) := by
+theorem cutoff_smooth (a : ℝ) : ContDiff ℝ ∞ (cutoff_P2A a) := by
   unfold cutoff_P2A
   fun_prop
 
@@ -39,9 +39,9 @@ theorem cutoff_pos_iff_P2A {a : ℝ} (ha : 0 < a) (r : ℝ) :
       linarith
     exact sub_pos.mpr (Real.smoothTransition.lt_one_of_lt_one hh)
 
-theorem logWeight_smoothOn_P2A {a : ℝ} (ha : 0 < a) :
-    ContDiffOn ℝ ∞ (logWeight_P2A a) (Iio a) :=
-  ((cutoff_smooth_P2A a).contDiffOn.log
+theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
+    ContDiffOn ℝ ∞ (logWeight a) (Iio a) :=
+  ((cutoff_smooth a).contDiffOn.log
     (fun r hr => ((cutoff_pos_iff_P2A ha r).2 hr).ne')).neg
 
 section Geometry
@@ -50,7 +50,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
-theorem contMDiff_comp_of_contDiffOn_P2A
+theorem contMDiff_comp_of_contDiffOn
     {f : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hmem : ∀ x, u x ∈ s) :
     ContMDiff I 𝓘(ℝ) ∞ (fun x => f (u x)) := by
@@ -58,11 +58,11 @@ theorem contMDiff_comp_of_contDiffOn_P2A
   exact ((hf (u x) (hmem x)).contDiffAt (hs.mem_nhds (hmem x))).comp_contMDiffAt
     hu.contMDiffAt
 
-def profileMetric_P2A (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
+def profileMetric (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     SmoothRiemannianMetric I M :=
-  conformalMetricOfContDiff g (fun x => logWeight_P2A a (ρ x))
-    (contMDiff_comp_of_contDiffOn_P2A isOpen_Iio (logWeight_smoothOn_P2A ha) hρ hρa)
+  conformalMetricOfContDiff g (fun x => logWeight a (ρ x))
+    (contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
 
 end Geometry
 
@@ -72,7 +72,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-theorem contMDiff_neg_log_on_positive_domain_P2A {δ : M → ℝ}
+theorem contMDiff_neg_log_on_positive_domain {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => -Real.log (δ (x : M))) := by
@@ -84,13 +84,13 @@ theorem contMDiff_neg_log_on_positive_domain_P2A {δ : M → ℝ}
       hd.contMDiffAt
   exact hlog.neg
 
-def canonicalPositiveDomainMetric_P2A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {δ : M → ℝ} (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
     SmoothRiemannianMetric 𝓘(ℝ, E) U :=
   DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff (g.restrictOpen U)
     (fun x : U => -Real.log (δ (x : M)))
-    (contMDiff_neg_log_on_positive_domain_P2A hδ U hU)
+    (contMDiff_neg_log_on_positive_domain hδ U hU)
 
 end PositiveDomain
 

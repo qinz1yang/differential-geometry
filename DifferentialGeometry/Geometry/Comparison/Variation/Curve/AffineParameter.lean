@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 

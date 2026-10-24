@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceScalarControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -67,7 +68,7 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_P6L
     have := hphi.pos 0
     have := hphi.pos 1
     positivity
-  have hscal := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_P6L hut A hslabs
+  have hscal := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_of_footprint hut A hslabs
     hcurrent hfinal (by linarith) hqcan hscalar htime v huv hvt
   have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v
     (fun h => hlast (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)))

@@ -27,35 +27,4 @@ theorem two_le_coe_add_one_of_three_le {r : ℕ∞} (hr : 3 ≤ r) : (2 : ℕ∞
   calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
     _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
-theorem finiteSurface_types (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
-    (k : Bundle.ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
-    (hr : 3 ≤ r)
-    (hnorm : ∀ (x : Z) (w : TangentSpace (𝓡 2) x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x w w)))
-    (hK : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ k.sectionalCurvature x v w) :
-    (CompactSpace Z ∧ (Nonempty (Z ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) ∨
-      (Nonempty (Z ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ T2) ∧
-        ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0))) ∨
-    (NoncompactSpace Z ∧ (Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ))) := by
-  by_cases hc : CompactSpace Z
-  · exact Or.inl ⟨hc, finiteSurface_sphere_or_flat_torus o (two_le_coe_add_one_of_three_le hr) k hK⟩
-  · have : NoncompactSpace Z := not_compactSpace_iff.mp hc
-    exact Or.inr ⟨this, FiniteSoul.nonempty_homeomorph_plane_or_cylinder_finite k hr hnorm hK
-      (by simp) o⟩
-
-theorem finiteSurface_homeomorph_types (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
-    (k : Bundle.ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
-    (hr : 3 ≤ r)
-    (hnorm : ∀ (x : Z) (w : TangentSpace (𝓡 2) x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x w w)))
-    (hK : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ k.sectionalCurvature x v w) :
-    Nonempty (Z ≃ₜ S2) ∨
-      (Nonempty (Z ≃ₜ T2) ∧ ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0) ∨
-      Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ) := by
-  rcases finiteSurface_types o k hr hnorm hK with ⟨-, hS | ⟨hT, hflat⟩⟩ | ⟨-, h | h⟩
-  · obtain ⟨Φ⟩ := hS
-    exact Or.inl ⟨Φ.toHomeomorph⟩
-  · obtain ⟨Φ⟩ := hT
-    exact Or.inr (Or.inl ⟨⟨Φ.toHomeomorph⟩, hflat⟩)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr h))
-
 end DifferentialGeometry.Geometry.Collapse

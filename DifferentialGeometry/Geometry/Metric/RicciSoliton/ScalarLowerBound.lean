@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 
@@ -324,7 +325,7 @@ private theorem exists_log_one_add_sq_distance_base_support
     rw [hphi_value]
     exact le_trans (Real.log_nonneg (by norm_num)) hy
   have hgrad_zero : gradientFun (I := I) g phi O = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hlocalMin
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hlocalMin
       (hphiO.mdifferentiableAt (by simp))
   refine ⟨phi, hphiO, ?_, hupper, hphi_eventually, hgrad_phi, ?_, ?_⟩
   · change phi O = Real.log
@@ -1356,7 +1357,7 @@ private theorem weighted_scalar_cutoff_estimate
       (I := I) (LeviCivita (I := I) g) g hmetric
         hmin hv_mdiff hv_eventually hgrad_v
   have hgrad_v_zero : gradientFun (I := I) g v x = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hmin hv_mdiff
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hmin hv_mdiff
   have houter_diff : Differentiable Real outer :=
     fun t => (squared_cutoff_hasDerivAt T t).differentiableAt
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by

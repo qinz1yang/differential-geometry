@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
+import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 
 noncomputable section
 
@@ -37,22 +38,15 @@ omit [FiniteDimensional ℝ V] in
 theorem kochLammTermTime_int (t : ℝ) :
     ∫ s : ℝ in t / 2..t, (t - s) ^ kochLammHeatExp V =
       (t / 2) ^ (kochLammHeatExp V + 1) / (kochLammHeatExp V + 1) := by
-  rw [intervalIntegral.integral_comp_sub_left
-    (fun u : ℝ ↦ u ^ kochLammHeatExp V) t]
-  simp only [sub_self]
-  rw [show t - t / 2 = t / 2 by ring]
-  rw [integral_rpow (Or.inl (kochLammHeatExp_gt (V := V)))]
-  have hexp : 0 < kochLammHeatExp V + 1 := by
-    linarith [kochLammHeatExp_gt (V := V)]
-  rw [Real.zero_rpow hexp.ne']
-  ring
+  exact DifferentialGeometry.Analysis.Calculus.integral_interval_comp_sub_left_rpow
+    (a := kochLammHeatExp V) (t := t) (kochLammHeatExp_gt (V := V))
 
 omit [FiniteDimensional ℝ V] in
 theorem kochLammTermTime_set {t : ℝ} (ht : 0 < t) :
     ∫ s : ℝ in Set.Ioc (t / 2) t, (t - s) ^ kochLammHeatExp V =
       (t / 2) ^ (kochLammHeatExp V + 1) / (kochLammHeatExp V + 1) := by
-  rw [← intervalIntegral.integral_of_le (by linarith : t / 2 ≤ t)]
-  exact kochLammTermTime_int (V := V) t
+  exact DifferentialGeometry.Analysis.Calculus.integral_Ioc_comp_sub_left_rpow
+    (a := kochLammHeatExp V) (t := t) (kochLammHeatExp_gt (V := V)) ht.le
 
 end Euclidean
 end Parabolic

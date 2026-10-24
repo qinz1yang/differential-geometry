@@ -15,7 +15,7 @@ section HadamardJets
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-theorem norm_iteratedFDeriv_id_le_S112 (x : E) {i : ℕ} (hi : 1 ≤ i) :
+theorem norm_iteratedFDeriv_id_le (x : E) {i : ℕ} (hi : 1 ≤ i) :
     ‖iteratedFDeriv ℝ i (id : E → E) x‖ ≤ 1 := by
   obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
   rw [← norm_iteratedFDeriv_fderiv]
@@ -28,7 +28,7 @@ theorem norm_iteratedFDeriv_id_le_S112 (x : E) {i : ℕ} (hi : 1 ≤ i) :
   · rw [iteratedFDeriv_const_of_ne hj.ne']
     simp
 
-theorem norm_iteratedFDeriv_prodMk_le_S112 {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+theorem norm_iteratedFDeriv_prodMk_le {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] {f : E → A} {g : E → B} {x : E}
     (hf : ContDiffAt ℝ ∞ f x) (hg : ContDiffAt ℝ ∞ g x) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (fun y => (f y, g y)) x‖ ≤
@@ -49,13 +49,13 @@ theorem norm_iteratedFDeriv_prodMk_le_S112 {A B : Type} [NormedAddCommGroup A] [
       (hg.of_le (by exact_mod_cast le_top)) le_rfl).trans ?_
     exact mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ A B)
 
-theorem norm_iteratedFDeriv_graph_le_S112 {ζ : E → Z} {x : E} (hζ : ContDiffAt ℝ ∞ ζ x)
+theorem norm_iteratedFDeriv_graph_le {ζ : E → Z} {x : E} (hζ : ContDiffAt ℝ ∞ ζ x)
     {i : ℕ} (hi : 1 ≤ i) :
     ‖iteratedFDeriv ℝ i (fun y => (y, ζ y)) x‖ ≤ 1 + ‖iteratedFDeriv ℝ i ζ x‖ := by
-  have := norm_iteratedFDeriv_prodMk_le_S112 (f := (id : E → E)) (g := ζ) contDiffAt_id hζ i
-  exact this.trans (add_le_add (norm_iteratedFDeriv_id_le_S112 x hi) le_rfl)
+  have := norm_iteratedFDeriv_prodMk_le (f := (id : E → E)) (g := ζ) contDiffAt_id hζ i
+  exact this.trans (add_le_add (norm_iteratedFDeriv_id_le x hi) le_rfl)
 
-theorem fderiv_graph_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+theorem fderiv_graph {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {Θ : E × Z → W} (hΘ : ContDiff ℝ ∞ Θ) {ζ : E → Z} {y : E} (hζ : DifferentiableAt ℝ ζ y) :
     fderiv ℝ (fun y => Θ (y, ζ y)) y =
       (fderiv ℝ Θ (y, ζ y)).comp (ContinuousLinearMap.inl ℝ E Z) +
@@ -75,7 +75,7 @@ theorem fderiv_graph_S112 {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
   rw [← map_add]
   simp
 
-theorem norm_iteratedFDeriv_precomp_le_S112 {A B W : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+theorem norm_iteratedFDeriv_precomp_le {A B W : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup W] [NormedSpace ℝ W]
     {Θ : B → W} (hΘ : ContDiff ℝ ∞ Θ) (T : A →L[ℝ] B) (hT : ‖T‖ ≤ 1) (p : B) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (fun q => (fderiv ℝ Θ q).comp T) p‖ ≤
@@ -96,7 +96,7 @@ theorem norm_iteratedFDeriv_precomp_le_S112 {A B W : Type} [NormedAddCommGroup A
   rw [hfun, ← hn]
   exact (L.norm_iteratedFDeriv_comp_left hd (by exact_mod_cast le_top)).trans (mul_le_of_le_one_left (norm_nonneg _) hL)
 
-theorem hadamard_jets_S112 (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
+theorem hadamard_jets (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (W : Type) [NormedAddCommGroup W] [NormedSpace ℝ W] (Θ : E × Z → W),
       ContDiff ℝ ∞ Θ → (∀ y, Θ (y, 0) = 0) →
       (∀ i ≤ l + 1, ∀ y ∈ Ks, ∀ z : Z, ‖z‖ ≤ 1 → ‖iteratedFDeriv ℝ i Θ (y, z)‖ ≤ M) →
@@ -150,7 +150,7 @@ theorem hadamard_jets_S112 (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
       exact h1.unique h2
     have hM₁ : ∀ i ≤ l + 1, ∀ y ∈ Ks, ∀ z : Z, ‖z‖ ≤ 1 →
         ‖iteratedFDeriv ℝ i Θ₁ (y, z)‖ ≤ M := fun i hi y hy z hz =>
-      (norm_iteratedFDeriv_precomp_le_S112 hΘ (ContinuousLinearMap.inl ℝ E Z)
+      (norm_iteratedFDeriv_precomp_le hΘ (ContinuousLinearMap.inl ℝ E Z)
         (ContinuousLinearMap.norm_inl_le_one ℝ E Z) (y, z) i).trans (hM (i + 1) (by omega) y hy z hz)
     have hIH := h₁ (E →L[ℝ] W) Θ₁ hΘ₁c hΘ₁0 hM₁ ζ V hV hζ x hx hxK
       (fun i hi => hj i (by omega))
@@ -159,7 +159,7 @@ theorem hadamard_jets_S112 (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
     have heq : fderiv ℝ (fun y => Θ (y, ζ y)) =ᶠ[𝓝 x]
         fun y => Θ₁ (y, ζ y) + (ContinuousLinearMap.compL ℝ E Z W) (Θ₂ (y, ζ y)) (fderiv ℝ ζ y) := by
       filter_upwards [hV.mem_nhds hx] with y hy
-      exact fderiv_graph_S112 hΘ (((hζ.differentiableOn (by simp)).differentiableAt (hV.mem_nhds hy)))
+      exact fderiv_graph hΘ (((hζ.differentiableOn (by simp)).differentiableAt (hV.mem_nhds hy)))
     rw [← norm_iteratedFDeriv_fderiv, (heq.iteratedFDeriv ℝ l).eq_of_nhds]
     have hT₁ : ContDiffAt ℝ l (fun y => Θ₁ (y, ζ y)) x :=
       ((hΘ₁c.contDiffAt.comp x hγx).of_le (by exact_mod_cast le_top))
@@ -189,14 +189,14 @@ theorem hadamard_jets_S112 (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
       have hC : ∀ j ≤ i, ‖iteratedFDerivWithin ℝ j Θ₂ univ ((fun y => (y, ζ y)) x)‖ ≤ M := by
         intro j hjl
         rw [iteratedFDerivWithin_univ]
-        exact (norm_iteratedFDeriv_precomp_le_S112 hΘ (ContinuousLinearMap.inr ℝ E Z)
+        exact (norm_iteratedFDeriv_precomp_le hΘ (ContinuousLinearMap.inr ℝ E Z)
           (ContinuousLinearMap.norm_inr_le_one ℝ E Z) (x, ζ x) j).trans
           (hM (j + 1) (by omega) x hxK (ζ x) hz1)
       have hD : ∀ j, 1 ≤ j → j ≤ i →
           ‖iteratedFDerivWithin ℝ j (fun y => (y, ζ y)) V x‖ ≤ (2 : ℝ) ^ j := by
         intro j hj1 hji
         rw [iteratedFDerivWithin_of_isOpen j hV hx]
-        calc _ ≤ 1 + ‖iteratedFDeriv ℝ j ζ x‖ := norm_iteratedFDeriv_graph_le_S112 hζx hj1
+        calc _ ≤ 1 + ‖iteratedFDeriv ℝ j ζ x‖ := norm_iteratedFDeriv_graph_le hζx hj1
           _ ≤ 1 + 1 := by linarith [hj j (by omega)]
           _ = (2 : ℝ) ^ 1 := by norm_num
           _ ≤ (2 : ℝ) ^ j := pow_le_pow_right₀ (by norm_num) hj1

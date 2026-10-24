@@ -98,6 +98,56 @@ theorem laplacian_exponentialTimeRescale
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     ((gradG (I := I) g ut.toContMDiffMap).mdifferentiable x)
 
+omit [I.Boundaryless] [T2Space M] in
+theorem exponential_time_rescale_supersolution_at
+    (g : SmoothRiemannianMetric I M)
+    (rate center : ℝ) (hrate : 0 ≤ rate)
+    (u : ℝ → M → ℝ)
+    {t : ℝ} {x : M}
+    (hu_space : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (u t) x)
+    (hu_time : HasDerivAt (fun s => u s x)
+      (deriv (fun s => u s x) t) t)
+    (hpos : 0 < u t x)
+    (hpde : laplacian (I := I) (LeviCivita (I := I) g) g (u t) x ≤
+      deriv (fun s => u s x) t) :
+    laplacian (I := I) (LeviCivita (I := I) g) g
+        (fun y => Real.exp (rate * t - center) * u t y) x ≤
+      deriv (fun s => Real.exp (rate * s - center) * u s x) t := by
+  let c : ℝ := Real.exp (rate * t - center)
+  have hc : 0 < c := Real.exp_pos _
+  have hspace : ∀ᶠ y in 𝓝 x,
+      MDifferentiableAt I 𝓘(ℝ, ℝ) (u t) y :=
+    ((contMDiffAt_iff_contMDiffAt_nhds (I := I) (I' := 𝓘(ℝ, ℝ))
+      (n := 2) (by norm_num)).mp hu_space).mono
+      (fun y hy => hy.mdifferentiableAt (by norm_num))
+  have hgrad : MDiffAt (T% fun y : M =>
+      gradientFun (I := I) g (u t) y) x :=
+    (gradientFun_contMDiffAt_one (I := I) g hu_space).mdifferentiableAt
+      (by norm_num)
+  have hlap :
+      laplacian (I := I) (LeviCivita (I := I) g) g
+          (fun y => c * u t y) x =
+        c * laplacian (I := I) (LeviCivita (I := I) g) g (u t) x := by
+    have hsmul : (fun y : M => c * u t y) = c • u t := by
+      funext y
+      rw [Pi.smul_apply, smul_eq_mul]
+    rw [hsmul]
+    exact laplacian_smul_at (I := I) (LeviCivita (I := I) g) g c hspace hgrad
+  have hscale : HasDerivAt (fun s : ℝ => Real.exp (rate * s - center))
+      (rate * c) t := by
+    simpa only [c, id_eq, mul_one, mul_comm] using
+      (((hasDerivAt_id t).const_mul rate).sub_const center).exp
+  have hderiv :
+      deriv (fun s => Real.exp (rate * s - center) * u s x) t =
+        c * (deriv (fun s => u s x) t + rate * u t x) := by
+    have hmul : (fun s : ℝ => Real.exp (rate * s - center) * u s x) =
+        (fun s : ℝ => Real.exp (rate * s - center)) * fun s : ℝ => u s x := rfl
+    rw [hmul, (hscale.mul hu_time).deriv]
+    ring
+  rw [hlap, hderiv]
+  exact mul_le_mul_of_nonneg_left
+    (hpde.trans (le_add_of_nonneg_right (mul_nonneg hrate hpos.le))) hc.le
+
 theorem exponential_time_rescale_supersolution
     (g : SmoothRiemannianMetric I M)
     (rate center : ℝ) (hrate : 0 ≤ rate)
@@ -113,11 +163,41 @@ theorem exponential_time_rescale_supersolution
         (smoothScalarSlice (I := I) g (exponentialTimeRescale rate center u)
           (contMDiff_exponentialTimeRescale rate center u hu) t).toContMDiffMap x ≤
       deriv (fun s => exponentialTimeRescale rate center u s x) t := by
-  rw [laplacian_exponentialTimeRescale (I := I) (M := M) g rate center u hu t x,
-    deriv_exponentialTimeRescale (I := I) (M := M) rate center u hu t x]
-  have hscale : 0 ≤ Real.exp (rate * t - center) := (Real.exp_pos _).le
-  have hreaction : 0 ≤ rate * u t x := mul_nonneg hrate (hpos t x).le
-  exact mul_le_mul_of_nonneg_left (hpde.trans (le_add_of_nonneg_right hreaction)) hscale
+  let c : ℝ := Real.exp (rate * t - center)
+  have hu_t : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) :=
+    hu.comp (contMDiff_const.prodMk contMDiff_id)
+  have htime_contDiff : ContDiff ℝ ∞ (fun s => u s x) :=
+    contMDiff_iff_contDiff.mp
+      (hu.comp (contMDiff_id.prodMk contMDiff_const))
+  have hspace : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (u t) x :=
+    hu_t.contMDiffAt.of_le (by norm_num)
+  have htime : HasDerivAt (fun s => u s x)
+      (deriv (fun s => u s x) t) t :=
+    (htime_contDiff.differentiable (by norm_num) t).hasDerivAt
+  have hpde_lap :
+      laplacian (I := I) (LeviCivita (I := I) g) g (u t) x ≤
+        deriv (fun s => u s x) t := by
+    have harg : (smoothScalarSlice (I := I) g u hu t).toContMDiffMap =
+        (⟨u t, hu_t⟩ : C^∞⟮I, M; ℝ⟯) := by
+      ext y
+      rfl
+    rw [laplacian_levi_eq (I := I) g hu_t x, ← harg]
+    exact hpde
+  have hlocal :=
+    exponential_time_rescale_supersolution_at (I := I) (M := M)
+      g rate center hrate u hspace htime (hpos t x) hpde_lap
+  have hscaled_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (fun y => exponentialTimeRescale rate center u t y) :=
+    (contMDiff_exponentialTimeRescale rate center u hu).comp
+      (contMDiff_const.prodMk contMDiff_id)
+  have harg : (smoothScalarSlice (I := I) g (exponentialTimeRescale rate center u)
+      (contMDiff_exponentialTimeRescale rate center u hu) t).toContMDiffMap =
+      (⟨fun y => exponentialTimeRescale rate center u t y,
+        hscaled_smooth⟩ : C^∞⟮I, M; ℝ⟯) := by
+    ext y
+    rfl
+  rw [harg, ← laplacian_levi_eq (I := I) g hscaled_smooth x]
+  simpa only [exponentialTimeRescale] using hlocal
 
 end DifferentialGeometry.Analysis.Parabolic
 

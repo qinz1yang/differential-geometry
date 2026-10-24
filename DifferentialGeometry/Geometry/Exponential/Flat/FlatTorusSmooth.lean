@@ -25,7 +25,7 @@ theorem riemannOp_eq_zero_of_rm04_eq_zero (h : SmoothRiemannianMetric (𝓡 2) Z
     riemannOp (LeviCivita (I := 𝓡 2) h) x X Y W = 0 := by
   by_contra hne
   have hpos := h.pos x _ hne
-  rw [← rm04_eq_inner_riem h x X Y W, hflat] at hpos
+  rw [← eq_inner_riem h x X Y W, hflat] at hpos
   exact lt_irrefl 0 hpos
 
 private instance finrankTwoNeZero : NeZero (Module.finrank ℝ E2) := ⟨by simp⟩

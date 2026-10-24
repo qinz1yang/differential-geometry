@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TraceScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem event_step_nc_S138 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
+theorem event_step_nc {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {M β C u a0 : ℝ} (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1)
     {θ : ℝ → ℝ} (hθ : ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), θ t ≤ M)
     (hP2 : ∀ y : (H.stage i.castSucc).Carrier, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -31,10 +32,10 @@ theorem event_step_nc_S138 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     rw [H.event_output i]; exact hq
   obtain ⟨p', hp'⟩ := hcross
   refine ⟨p', hp', fun t ht hat => ?_⟩
-  have hL := flow_scalar_tendsto_of_regularCrossing_S74 (H.event i) hp'
+  have hL := flow_scalar_tendsto_of_regularCrossing (H.event i) hp'
   have hc1 : H.time i.castSucc ≤ max a0 (H.time i.castSucc) := le_max_right _ _
   have hc2 : max a0 (H.time i.castSucc) < H.time i.succ := max_lt ha0 hlt
-  have hbar := incoming_scalar_backward_barrier_Ico_S74 (H.event i).incoming p' hC (θ := θ)
+  have hbar := incoming_scalar_backward_barrier_Ico (H.event i).incoming p' hC (θ := θ)
     (hP2 p') (c := max a0 (H.time i.castSucc)) hc1 hc2 hβ hβM (σ0 := u - H.time i.succ)
     (by linarith) hθ
     (by
@@ -54,7 +55,7 @@ theorem event_step_nc_S138 {H : ObservedHistory.{u}} (i : Fin H.eventCount)
   rw [hs]
   exact hbar
 
-theorem exists_backwardTrace_of_step_tr_S138 (H : ObservedHistory.{u})
+theorem exists_backwardTrace_of_step_tr (H : ObservedHistory.{u})
     (Good : ∀ j : Fin (H.eventCount + 1), (H.stage j).Carrier → Prop)
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {y : (H.stage last).Carrier}
     (hy : Good last y)
@@ -104,7 +105,7 @@ theorem exists_backwardTrace_of_step_tr_S138 (H : ObservedHistory.{u})
           exact hA j hsucc hl
   exact key first le_rfl hle
 
-theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
+theorem exists_trace_scalar_bound_nc (H : ObservedHistory.{u})
     {C M β : ℝ} {θ : ℝ → ℝ} (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1)
     (hP2e : ∀ (i : Fin H.eventCount) (y : (H.stage i.castSucc).Carrier),
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -136,7 +137,7 @@ theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
     ∀ t ∈ H.stageDomain j, (a : ℝ) ≤ t → t ≤ (u : ℝ) →
       metricScalarAt (H.stageMetric j t) q ≤ (β - 2 * C * ((u : ℝ) - t))⁻¹
   have hy : Good (H.activeStage u) x0 :=
-    top_stage_barrier_S74 H hC hβ hβM hP2e hP2f u (fun t _ ht => hθ t ht) hreg hau hden x0 hx0
+    top_stage_barrier H hC hβ hβM hP2e hP2f u (fun t _ ht => hθ t ht) hreg hau hden x0 hx0
   have hstep : ∀ i : Fin H.eventCount, H.activeStage a ≤ i.castSucc → ∀ hl : i.succ ≤ H.activeStage u,
       ∀ A : BackwardPointTrace H i.succ (H.activeStage u) hl x0,
       Good i.succ (A.point i.succ le_rfl hl) →
@@ -152,7 +153,7 @@ theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
       exact absurd (hf.trans_lt (Fin.castSucc_lt_succ (i := i))) (not_lt.mpr h1)
     have hq0 : metricScalarAt (H.initialMetric i.succ) (A.point i.succ le_rfl hl) ≤
         (β - 2 * C * ((u : ℝ) - H.time i.succ))⁻¹ := by
-      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.LongTime.stage_start_mem_CX9 H i.succ) hlt.le hlast
+      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.time_mem_stageDomain H i.succ) hlt.le hlast
       rwa [H.stageMetric_initial] at this
     have hmono : (β - 2 * C * ((u : ℝ) - H.time i.succ))⁻¹ ≤ (β - 2 * C * ((u : ℝ) - a))⁻¹ := by
       apply inv_anti₀ hden
@@ -162,7 +163,7 @@ theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
     have hout : metricScalarAt (H.event i).outputMetric (A.point i.succ le_rfl hl) ≤
         (β - 2 * C * ((u : ℝ) - a))⁻¹ := by
       rw [H.event_output i]; exact hq0.trans hmono
-    obtain ⟨p', hp', hbd⟩ := event_step_nc_S138 i (M := M) (β := β) (C := C) (u := u)
+    obtain ⟨p', hp', hbd⟩ := event_step_nc i (M := M) (β := β) (C := C) (u := u)
       (a0 := (a : ℝ)) (θ := θ) hC hβ hβM
       (fun t ht => hθ t (ht.2.le.trans hlast)) (hP2e i) hlast hlt hden _ hq0
       (hcross i hf hl A hout)
@@ -170,7 +171,7 @@ theorem exists_trace_scalar_bound_nc_S138 (H : ObservedHistory.{u})
     have ht' : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
       simpa [ObservedHistory.stageDomain] using ht
     exact hbd t ht' hat
-  obtain ⟨X, hX⟩ := exists_backwardTrace_of_step_tr_S138 H Good (H.activeStage_mono hau) hy hstep
+  obtain ⟨X, hX⟩ := exists_backwardTrace_of_step_tr H Good (H.activeStage_mono hau) hy hstep
   refine ⟨X, fun w haw hwu => ?_⟩
   exact hX (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwu) w
     (H.activeStage_mem w) haw hwu

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenProducerP6HE
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem witness_heq_P6BT {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
+theorem witness_heq {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
     {gB : B.Metric} (hg : HEq gA gB) {a : A.Carrier} {b : B.Carrier} (hab : HEq a b)
     {ε C1 C2 : ℝ}
     (h : ∃ W : SpatialCanonicalWitness gA ε C1 C2 a, W.capTubeHasNeckChart ε) :
@@ -29,7 +31,7 @@ theorem witness_heq_P6BT {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Me
 
 namespace ObservedHistory
 
-theorem scalar_eq_of_heq_P6BT (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem scalar_eq_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
     {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
     metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
@@ -39,15 +41,15 @@ theorem scalar_eq_of_heq_P6BT (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     congrArg H.stage (H.activeStage_stageTime i.succ)
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx_P6S2 H (H.activeStage_stageTime i.succ) _).trans
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq_P6S2 hP hg hq
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
 
 end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem eventually_witness_of_hwin_P6BT (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -113,9 +115,9 @@ theorem eventually_witness_of_hwin_P6BT (K : RetainedCoreHistory.{u}) (j : Fin K
         (K.toHistory.activeStage_mono (hvs.trans hsT))) x'' =
       riemannianEDistOf (K.toHistory.stageMetric j.castSucc t)
         (seedTrace.point j.castSucc h1 h2) x' :=
-    edist_heq_P6ST4 (congrArg K.toHistory.stage hact)
-      (ObservedHistory.stageMetric_heq_of_idx_P6S2 K.toHistory hact t)
-      (seedTrace.point_heq_P6HE hact _ _ _ _) hxx
+    edist_heq (congrArg K.toHistory.stage hact)
+      (ObservedHistory.stageMetric_heq_of_idx K.toHistory hact t)
+      (seedTrace.point_heq hact _ _ _ _) hxx
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hhalf : L / (2 * Real.sqrt R) + L / (2 * Real.sqrt R) = L / Real.sqrt R := by
     field_simp
@@ -147,11 +149,11 @@ theorem eventually_witness_of_hwin_P6BT (K : RetainedCoreHistory.{u}) (j : Fin K
       _ = _ := by rw [add_assoc, ← ENNReal.ofReal_add hLh hLh, hhalf]
   have hsc : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t') t') x'' =
       (K.toHistory.event j).incoming.flow.scalar t x' :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq_P6S2 (congrArg K.toHistory.stage hact)
-      (ObservedHistory.stageMetric_slab_heq_P6ST2 j (t := t') ht1.1.le ht1.2) hxx
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq (congrArg K.toHistory.stage hact)
+      (ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx
   have hgood := hwin t' hav hvs hwinT x'' hdist (by rw [hsc]; exact hq.trans hqx.le)
-  exact witness_heq_P6BT (congrArg K.toHistory.stage hact)
-    (ObservedHistory.stageMetric_slab_heq_P6ST2 j (t := t') ht1.1.le ht1.2) hxx hgood.1
+  exact witness_heq (congrArg K.toHistory.stage hact)
+    (ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx hgood.1
 
 private theorem sqrt_le_two_mul_sqrt_P6BT {a b : ℝ} (h : a ≤ 4 * b) :
     Real.sqrt a ≤ 2 * Real.sqrt b := by
@@ -161,7 +163,7 @@ private theorem sqrt_le_two_mul_sqrt_P6BT {a b : ℝ} (h : a ≤ 4 * b) :
   rw [← h4]
   exact Real.sqrt_le_sqrt h
 
-theorem terminal_scalar_bound_P6BT {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
+theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ 0 < ζ₀ ∧ 0 < Bw ∧
@@ -202,7 +204,7 @@ theorem terminal_scalar_bound_P6BT {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ 
       ∀ z ∈ riemannianBallOf (K.toHistory.event j).terminal.metric x (A / Real.sqrt Rk),
         metricScalarAt (K.toHistory.event j).terminal.metric z ≤ 2 * Q * Rk := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, -, -, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_P6LS3 hεle κ C1
+    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch hεle κ C1
       C2 hκ Cder Cgrad hphi (2 * A) (by positivity) (2 * Cq)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, ?_⟩
   intro K j p T₀ records hcan hRr hord hacc hpinch x Rk q qd ρ hRx hRk hq hqC hqd hΛR hΛt hΛρ

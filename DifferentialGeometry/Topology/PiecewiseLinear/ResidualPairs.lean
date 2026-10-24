@@ -19,32 +19,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34FaceDiskFamily.interior_residual_inter_residual_eq_empty
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+theorem FaceDiskFamily.interior_residual_inter_residual_eq_empty
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {Rf : Section34SimplexIndex 𝒦 4 → Set M₂} (hR : ∀ t, IsPLCellOn 3 (Rf t) (frontier (Rf t)))
-    (hDR : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident s.1 t.1 → tgtD s ⊆ frontier (Rf t))
-    (hfr : ∀ t : Section34SimplexIndex 𝒦 4, frontier (Rf t) ⊆
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+    {Rf : SimplexIndex 𝒦 4 → Set M₂} (hR : ∀ t, IsPLCellOn 3 (Rf t) (frontier (Rf t)))
+    (hDR : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      Incident s.1 t.1 → tgtD s ⊆ frontier (Rf t))
+    (hfr : ∀ t : SimplexIndex 𝒦 4, frontier (Rf t) ⊆
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w) ∪
-      ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s)
-    (hint : ∀ t : Section34SimplexIndex 𝒦 4, Disjoint (interior (Rf t))
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : ∀ t : SimplexIndex 𝒦 4, Disjoint (interior (Rf t))
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w))
-    (h7 : ∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅)
-    (h9 : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      ¬ Section34Incident s.1 t.1 → Rf t ∩ tgtD s = ∅)
-    {t t' : Section34SimplexIndex 𝒦 4} (htt : t ≠ t') :
+    (h7 : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅)
+    (h9 : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      ¬ Incident s.1 t.1 → Rf t ∩ tgtD s = ∅)
+    {t t' : SimplexIndex 𝒦 4} (htt : t ≠ t') :
     interior (Rf t') ∩ Rf t = ∅ := by
   classical
   obtain ⟨hD1, -⟩ := id hdisk
@@ -63,12 +63,12 @@ theorem Section34FaceDiskFamily.interior_residual_inter_residual_eq_empty
   have hxyz : ({x, y, z} : Finset Ea) ⊆ t'.1 := Finset.insert_subset hxt'
     (Finset.insert_subset (Finset.mem_of_mem_erase hy)
       (Finset.singleton_subset_iff.mpr (Finset.mem_of_mem_erase hz)))
-  let s : Section34SimplexIndex 𝒦 3 :=
+  let s : SimplexIndex 𝒦 3 :=
     ⟨{x, y, z}, 𝒦.complex.down_closed t'.2.1 hxyz (Finset.insert_nonempty _ _),
       Finset.card_eq_three.mpr ⟨x, y, z, (Finset.ne_of_mem_erase hy).symm,
         (Finset.ne_of_mem_erase hz).symm, hyz, rfl⟩⟩
-  have hs' : Section34Incident s.1 t'.1 := fun q hq => subset_convexHull ℝ _ (hxyz hq)
-  have hs : ¬ Section34Incident s.1 t.1 :=
+  have hs' : Incident s.1 t'.1 := fun q hq => subset_convexHull ℝ _ (hxyz hq)
+  have hs : ¬ Incident s.1 t.1 :=
     SimplicialComplex.not_section34Incident_of_notMem_left t.2.1
       (𝒦.complex.down_closed t'.2.1 (Finset.singleton_subset_iff.mpr hxt')
         (Finset.singleton_nonempty x))
@@ -77,14 +77,14 @@ theorem Section34FaceDiskFamily.interior_residual_inter_residual_eq_empty
     refine Set.disjoint_left.mpr fun q hq hqR => ?_
     rcases hfr t hqR with hq' | hq'
     · obtain ⟨w, -, hqw⟩ := mem_iUnion₂.mp hq'
-      by_cases hw' : Section34Incident w.1 t'.1
+      by_cases hw' : Incident w.1 t'.1
       · exact Set.disjoint_left.mp (hint t') hq (mem_iUnion₂.mpr ⟨w, hw', hqw⟩)
       · have h0 : q ∈ Rf t' ∩ section34VertexBallImage src f₁ w :=
           ⟨interior_subset hq, hqw⟩
         rw [h7 t' w hw'] at h0
         exact h0
     · obtain ⟨s', -, hqs'⟩ := mem_iUnion₂.mp hq'
-      by_cases hs'' : Section34Incident s'.1 t'.1
+      by_cases hs'' : Incident s'.1 t'.1
       · exact Set.disjoint_left.mp disjoint_interior_frontier hq (hDR t' s' hs'' hqs')
       · have h0 : q ∈ Rf t' ∩ tgtD s' := ⟨interior_subset hq, hqs'⟩
         rw [h9 t' s' hs''] at h0
@@ -106,28 +106,28 @@ theorem Section34FaceDiskFamily.interior_residual_inter_residual_eq_empty
   · exact eq_empty_iff_forall_notMem.mpr fun q hq => hsub' hq.1 hq.2
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34NormalPlus.residual_inter_residual_subset
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.residual_inter_residual_subset
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {Rf : Section34SimplexIndex 𝒦 4 → Set M₂} (hR : ∀ t, IsPLCellOn 3 (Rf t) (frontier (Rf t)))
-    (hDR : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident s.1 t.1 → tgtD s ⊆ frontier (Rf t))
-    (hfr : ∀ t : Section34SimplexIndex 𝒦 4, frontier (Rf t) ⊆
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+    {Rf : SimplexIndex 𝒦 4 → Set M₂} (hR : ∀ t, IsPLCellOn 3 (Rf t) (frontier (Rf t)))
+    (hDR : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      Incident s.1 t.1 → tgtD s ⊆ frontier (Rf t))
+    (hfr : ∀ t : SimplexIndex 𝒦 4, frontier (Rf t) ⊆
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w) ∪
-      ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s)
-    (hint : ∀ t : Section34SimplexIndex 𝒦 4, Disjoint (interior (Rf t))
-      (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : ∀ t : SimplexIndex 𝒦 4, Disjoint (interior (Rf t))
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w))
-    (h7 : ∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅)
-    (h9 : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      ¬ Section34Incident s.1 t.1 → Rf t ∩ tgtD s = ∅)
-    {t t' : Section34SimplexIndex 𝒦 4} (htt : t ≠ t') :
+    (h7 : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅)
+    (h9 : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      ¬ Incident s.1 t.1 → Rf t ∩ tgtD s = ∅)
+    {t t' : SimplexIndex 𝒦 4} (htt : t ≠ t') :
     Rf t ∩ Rf t' ⊆ ⋃ s, tgtD s := by
   obtain ⟨hD1, -⟩ := id hdisk
   have hDc : ∀ s, IsClosed (tgtD s) := fun s => (hD1 s).isCompact.isClosed
@@ -135,7 +135,7 @@ theorem Section34NormalPlus.residual_inter_residual_subset
   have hb' := hdisk.interior_residual_inter_residual_eq_empty hR hDR hfr hint h7 h9 htt.symm
   intro y hy
   by_contra hyD
-  have hyD' : ∀ s : Section34SimplexIndex 𝒦 3, y ∉ tgtD s := fun s hys =>
+  have hyD' : ∀ s : SimplexIndex 𝒦 3, y ∉ tgtD s := fun s hys =>
     hyD (mem_iUnion.mpr ⟨s, hys⟩)
   have hyi : y ∉ interior (Rf t) := fun hyi => by
     have h0 : y ∈ interior (Rf t) ∩ Rf t' := ⟨hyi, hy.2⟩
@@ -148,7 +148,7 @@ theorem Section34NormalPlus.residual_inter_residual_subset
       have hyc := (hR t).subset_closure_interior hy.1
       obtain ⟨q, hqV, hqR⟩ := mem_closure_iff.mp hyc _ isOpen_interior hyint
       obtain ⟨u, hqu⟩ := mem_iUnion.mp (interior_subset hqV)
-      by_cases hu : Section34Incident u.1 t.1
+      by_cases hu : Incident u.1 t.1
       · exact Set.disjoint_left.mp (hint t) hqR (mem_iUnion₂.mpr ⟨u, hu, hqu⟩)
       · have h0 : q ∈ Rf t ∩ section34VertexBallImage src f₁ u :=
           ⟨interior_subset hqR, hqu⟩

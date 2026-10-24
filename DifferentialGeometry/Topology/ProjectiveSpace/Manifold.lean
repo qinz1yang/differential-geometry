@@ -3,6 +3,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Covering.SimplyConnected
 import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Topology.ProjectiveSpace.Real
+import DifferentialGeometry.Topology.Covering.NonSimplyConnectedQuotient
 
 set_option autoImplicit false
 
@@ -33,28 +34,31 @@ theorem realProjectiveSpaceQuotientMap_isLocalDiffeomorph :
 
 theorem not_simplyConnectedSpace_realProjectiveSpace (hn : 1 ≤ n) :
     ¬ SimplyConnectedSpace (RealProjectiveSpace E) := by
-  intro h
-  let _ : SimplyConnectedSpace (RealProjectiveSpace E) := h
   have hdim : 1 < Module.finrank Real E := by
     rw [show Module.finrank Real E = n + 1 from Fact.out]
     omega
-  let _ : Nontrivial E :=
-    Module.nontrivial_of_finrank_pos (lt_trans Nat.zero_lt_one hdim)
-  let _ : LocallyPathConnectedSpace (RealProjectiveSpace E) :=
-    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace Real (Fin n)) _
-  let _ : PreconnectedSpace (Metric.sphere (0 : E) 1) :=
-    Subtype.preconnectedSpace
-      (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank hdim) 0 1)
-  obtain ⟨x, hx⟩ := NormedSpace.sphere_nonempty (E := E).2 zero_le_one
-  let y : Metric.sphere (0 : E) 1 := ⟨x, hx⟩
-  let _ : Nonempty (Metric.sphere (0 : E) 1) := ⟨y⟩
-  have hinj := (realProjectiveSpaceQuotientMap_isCoveringMap (E := E)).bijective_sc.1
-  have heq : realProjectiveSpaceQuotientMap
-      (realProjectiveSpaceAntipodalHomeomorph E y) =
-        realProjectiveSpaceQuotientMap y := by
-    apply realProjectiveSpaceQuotientMap_eq_iff.mpr
-    exact Or.inr (realProjectiveSpaceAntipodalHomeomorph_coe y)
-  exact realProjectiveSpaceAntipodalHomeomorph_fixed_point_free y (hinj heq)
+  have hrank : 1 < Module.rank Real E := Module.one_lt_rank_of_one_lt_finrank hdim
+  let _ : PathConnectedSpace (Metric.sphere (0 : E) 1) :=
+    isPathConnected_iff_pathConnectedSpace.mp
+      (isPathConnected_sphere hrank 0 zero_le_one)
+  let p : Metric.sphere (0 : E) 1 → RealProjectiveSpace E :=
+    realProjectiveSpaceQuotientMap (E := E)
+  let tau : deck p :=
+    ⟨realProjectiveSpaceAntipodalHomeomorph E, by
+      funext z
+      exact realProjectiveSpaceQuotientMap_eq_iff.mpr
+        (Or.inr (realProjectiveSpaceAntipodalHomeomorph_coe z))⟩
+  have htau : tau ≠ 1 := by
+    intro h
+    let y : Metric.sphere (0 : E) 1 := Classical.ofNonempty
+    have hy : realProjectiveSpaceAntipodalHomeomorph E y = y := by
+      have hc := congrArg
+        (fun t : deck p =>
+          (t : Metric.sphere (0 : E) 1 ≃ₜ Metric.sphere (0 : E) 1) y) h
+      simpa using hc
+    exact realProjectiveSpaceAntipodalHomeomorph_fixed_point_free y hy
+  exact Topology.not_simplyConnectedSpace_of_nontrivialCovering
+    (realProjectiveSpaceQuotientMap_isCoveringMap (E := E)) tau htau
 
 theorem not_simplyConnectedSpace_realProjectivePlane :
     ¬ SimplyConnectedSpace RealProjectivePlane := by

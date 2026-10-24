@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBandBinding
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelKernels
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

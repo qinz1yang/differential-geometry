@@ -85,7 +85,7 @@ theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifo
         (E.capComponentBallChart (a, false)).interior := by
     rintro y' h ⟨z, hz, hzy⟩
     exact capComponentBallChart_ne_core E y' (a, false) h
-      (closedBall_subset_closedBall (by norm_num) hz) hzy
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz) hzy
   let x₀ : (E.capComponentBallChart (a, false)).interior :=
     ⟨⟨E.capping.coreInclusion y, hyA⟩, hmem y hyA⟩
   let g : E.tubes.core → (E.capComponentBallChart (a, false)).interior := fun y' =>

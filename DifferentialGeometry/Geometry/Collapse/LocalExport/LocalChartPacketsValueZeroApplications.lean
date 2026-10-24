@@ -47,7 +47,7 @@ local instance instMetricCRVZ_ZERO {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgp02_zero_smooth_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem zero_smooth {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -64,7 +64,7 @@ theorem sgp02_zero_smooth_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
             ((P.zero.zero k hk).radial y)) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty →
           ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (10 ^ 6 * Δ * ρ i),
             |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * (P.slim.centre i hi).coord x| < E + vs := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := sgp02_zero_supplier_ZERO hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := zero_alignment_supplier hΔ hβ₂ hβ₂1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT i hi k hk hmeet
@@ -73,7 +73,7 @@ theorem sgp02_zero_smooth_ZERO {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
   refine ⟨a₀, ha₀, fun x hx => ?_⟩
   have hri := hρ i
   have hx30 : x ∈ ball i (30 * (1000000 * Δ) * ρ i) := by
-    refine ball_subset_ball ?_ hx
+    refine _root_.Metric.ball_subset_ball ?_ hx
     nlinarith
   have h1 := hal x hx30
   have h2 := P.toLocalChartPacketsRV.slim_value_sgpRaw hi hx

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
+import DifferentialGeometry.Geometry.Neck.RicciActionExpression
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 
 set_option autoImplicit false
 noncomputable section
@@ -9,9 +11,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor Bundle.continuousMultilinearMap
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
-
-def ricciSlotPermutation (s : ℕ) (q : Fin s) : Fin (2 + s) ≃ Fin (s + 2) :=
-  (finCongr (Nat.add_comm 2 s)).trans (Equiv.swap 0 q.succ.succ)
 
 private theorem slot_cast_zero (s : ℕ) (q : Fin s) :
     ricciSlotPermutation s q (Fin.castAdd s (0 : Fin 2)) = q.succ.succ := by
@@ -84,12 +83,6 @@ private theorem slot_right {V : Type*} (s : ℕ) (q : Fin s) (u w : V) (v : Fin 
   · subst a
     simp only [Function.comp_apply, slot_nat_self, Fin.cons_zero, Function.update_self]
   · simp only [Function.comp_apply, slot_nat_ne s q a ha, Fin.cons_succ, Function.update_of_ne ha]
-
-def CurvatureExpression.ricci : CurvatureExpression 2 :=
-  .trace (.perm covariantFourTracePerm (.curvature 0))
-
-def CurvatureExpression.ricciAction {s : ℕ} (A : CurvatureExpression s) : CurvatureExpression s :=
-  sumFin s (fun q => .trace (.perm (ricciSlotPermutation s q) (.product ricci A)))
 
 def CurvatureExpression.timeLeaf (k : ℕ) : CurvatureExpression (4 + k) :=
   .add (.add (.trace (.curvature (k + 2))) (residual k)) (.ricciAction (.curvature k))

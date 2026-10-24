@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ theorem exists_uniform_initial_curvature_bound (P : OrientedThreeStage.{u}) (g :
         G.flow.scalar t x ≤ K ∧ G.riemannNorm t x ≤ K := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by omega⟩
-  obtain ⟨K₂, _, hcurv₂⟩ := exists_rm04_bound g
+  obtain ⟨K₂, _, hcurv₂⟩ := exists_normSq_metricRm04_bound g
   let K₀ := Real.sqrt K₂
   let B := Real.sqrt (2 * K₀ ^ 2 + 1)
   have hB : 0 ≤ B := Real.sqrt_nonneg _

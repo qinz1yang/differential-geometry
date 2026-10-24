@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem slice_inFixedHamiltonIveyRegion_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_inFixedHamiltonIveyRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) :
     InFixedHamiltonIveyRegion s.metric (H.pinchingShift + s.time) y := by
@@ -29,7 +30,7 @@ theorem slice_inFixedHamiltonIveyRegion_S20 {P : OrientedThreeStage.{u}} {g : P.
   exact key s.stage (postStage_regularSlice F.observation s) s.metric
     (postMetric_regularSlice F.observation s) y
 
-theorem sec_lower_of_normScalar_le_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem sec_lower_of_normScalar_le {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {K : ℝ}
     (hK : metricScalarAt s.normalizedMetric y ≤ K) :
@@ -43,7 +44,7 @@ theorem sec_lower_of_normScalar_le_S20 {P : OrientedThreeStage.{u}} {g : P.Metri
     rw [le_div_iff₀ ht]; nlinarith
   have hpos : 0 < H.pinchingShift + s.time := by linarith [H.pinchingShift_pos]
   have hbd := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion s.metric y hpos le_rfl
-    (slice_inFixedHamiltonIveyRegion_S20 H s y) hB
+    (slice_inFixedHamiltonIveyRegion H s y) hB
   have hbd2 : Real.sqrt (normSq0S s.metric y 4 (metricRm04At s.metric y)) ≤
       2 * Real.sqrt 3 * (max K 0 / 2 + max K (Real.exp 4)) / s.time := by
     refine hbd.trans ?_
@@ -69,16 +70,16 @@ theorem sec_lower_of_normScalar_le_S20 {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [heq] at this
   exact this
 
-theorem hcurv_of_scalar_upper_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hcurv_of_scalar_upper {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hscal : ∀ a v L : ℝ, 0 < a → 0 < v → 0 < L → ∃ K : ℝ,
-      ∀ S : LatePointSequence_S13 F,
-        (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
+      ∀ S : LatePointSequence F,
+        (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v) →
         ∀ᶠ j in atTop, ∀ y ∈ riemannianBallOf (S.slices j).normalizedMetric (S.point j) L,
           metricScalarAt (S.slices j).normalizedMetric y ≤ K) :
     ∀ a v L : ℝ, 0 < a → 0 < v → 0 < L → ∃ Λ : ℝ, 0 ≤ Λ ∧
-      ∀ S : LatePointSequence_S13 F,
-        (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
+      ∀ S : LatePointSequence F,
+        (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v) →
         ∀ᶠ j in atTop, ∀ y ∈ riemannianBallOf (S.slices j).normalizedMetric (S.point j) L,
           SectionalBoundedBelowAt (S.slices j).normalizedMetric y (-Λ) := by
   intro a v L ha hv hL
@@ -88,6 +89,6 @@ theorem hcurv_of_scalar_upper_S20 {P : OrientedThreeStage.{u}} {g : P.Metric}
     positivity
   · intro S hS
     refine (hK S hS).mono fun j hj y hy => ?_
-    exact sec_lower_of_normScalar_le_S20 H (S.slices j) y (hj y hy)
+    exact sec_lower_of_normScalar_le H (S.slices j) y (hj y hy)
 
 end DifferentialGeometry.RicciFlow.LongTime

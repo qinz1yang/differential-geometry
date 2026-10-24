@@ -12,7 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-theorem add_section_contMDiffWithinAt_CPD5
+theorem add_section_contMDiffWithinAt
     (X Y : ℝ → ∀ x : M, TangentSpace I x)
     {u : Set (ℝ × M)} {q₀ : ℝ × M}
     (hX : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
@@ -40,7 +40,7 @@ theorem add_section_contMDiffWithinAt_CPD5
       (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).1 (X q₀.1 q₀.2) (Y q₀.1 q₀.2)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-theorem contMDiff_finset_sum_section_CPD5 {ι : Type*} [DecidableEq ι]
+theorem contMDiff_finset_sum_section {ι : Type*} [DecidableEq ι]
     (Z : ι → ℝ → ∀ x : M, TangentSpace I x)
     (hZ : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, Z i q.1 q.2⟩ : TangentBundle I M))) (s : Finset ι) :
@@ -55,7 +55,7 @@ theorem contMDiff_finset_sum_section_CPD5 {ι : Type*} [DecidableEq ι]
     exact h0
   | insert j s hj ih =>
     intro q
-    have h := add_section_contMDiffWithinAt_CPD5 (I := I) (Z j) (fun t y => ∑ i ∈ s, Z i t y)
+    have h := add_section_contMDiffWithinAt (I := I) (Z j) (fun t y => ∑ i ∈ s, Z i t y)
       (u := univ) (q₀ := q) (hZ j q).contMDiffWithinAt (ih q).contMDiffWithinAt
     simp only [Finset.sum_insert hj]
     exact contMDiffWithinAt_univ.mp h
@@ -63,7 +63,7 @@ theorem contMDiff_finset_sum_section_CPD5 {ι : Type*} [DecidableEq ι]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ι → Type*}
   [∀ i, TopologicalSpace (N i)] [∀ i, ChartedSpace H (N i)] [∀ i, IsManifold I ∞ (N i)]
 
-theorem exists_field_multi_CPD5 [T2Space M] [SigmaCompactSpace M]
+theorem exists_field_multi [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
     {K : ∀ i, Set (N i)} (hK : ∀ i, IsCompact (K i)) (hKU : ∀ i, K i ⊆ U i) {c d : ℝ}
@@ -80,10 +80,10 @@ theorem exists_field_multi_CPD5 [T2Space M] [SigmaCompactSpace M]
         W s (F i (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I (F i) (s, x) ((1 : ℝ), (0 : E)) := by
   classical
   choose T X hT hST hXsm hXval using fun i =>
-    exists_localField_CPD5 hJ (hU i) (hK i) (hKU i) hJcd (hF i) (himm i) (hinj i)
-  let S' : ∀ i, Set (ℝ × M) := fun i => graphMap_CPD5 (F i) '' (Icc c d ×ˢ K i)
+    exists_localField hJ (hU i) (hK i) (hKU i) hJcd (hF i) (himm i) (hinj i)
+  let S' : ∀ i, Set (ℝ × M) := fun i => graphMap (F i) '' (Icc c d ×ˢ K i)
   have hS'c : ∀ i, IsCompact (S' i) := fun i => by
-    have hGcont : ContinuousOn (graphMap_CPD5 (F i)) (J ×ˢ U i) :=
+    have hGcont : ContinuousOn (graphMap (F i)) (J ×ˢ U i) :=
       (contMDiffOn_fst.prodMk (hF i)).continuousOn
     exact (isCompact_Icc.prod (hK i)).image_of_continuousOn
       (hGcont.mono (prod_mono hJcd (hKU i)))
@@ -101,10 +101,10 @@ theorem exists_field_multi_CPD5 [T2Space M] [SigmaCompactSpace M]
       obtain ⟨⟨j, hj⟩, hqj⟩ := Set.mem_iUnion.mp hA
       exact hS'disj i j (Ne.symm hj) q hq hqj⟩
   choose Z L hLc hLT hZsm hZ0 hZX using fun i =>
-    exists_bumpSection_CPD5 (hT' i) (hS'c i) (hS'T' i) ((hXsm i).mono inter_subset_left)
+    exists_bumpSection (hT' i) (hS'c i) (hS'T' i) ((hXsm i).mono inter_subset_left)
   refine ⟨fun s y => ∑ i, Z i s y, ⋃ i, Prod.snd '' L i,
     isCompact_iUnion fun i => (hLc i).image continuous_snd,
-    contMDiff_finset_sum_section_CPD5 Z hZsm Finset.univ, ?_, ?_⟩
+    contMDiff_finset_sum_section Z hZsm Finset.univ, ?_, ?_⟩
   · intro s y hy
     refine Finset.sum_eq_zero fun i _ => hZ0 i s y (fun h => hy (Set.mem_iUnion.mpr ⟨i, _, h, rfl⟩))
   · intro i s hs x hx
@@ -118,7 +118,7 @@ theorem exists_field_multi_CPD5 [T2Space M] [SigmaCompactSpace M]
       exact (hLT j hL).2 (Set.mem_iUnion.mpr ⟨⟨i, Ne.symm hji⟩, hq⟩)
     · exact fun h => absurd (Finset.mem_univ i) h
 
-theorem exists_ambient_isotopy_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSpace M]
+theorem exists_ambient_isotopy_of_smooth_families [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
     {K : ∀ i, Set (N i)} (hK : ∀ i, IsCompact (K i)) (hKU : ∀ i, K i ⊆ U i) {a b : ℝ}
@@ -133,20 +133,20 @@ theorem exists_ambient_isotopy_of_smooth_families_CPD5 [T2Space M] [SigmaCompact
       (∀ s y, Φ s s y = y) ∧ (∀ s t u y, Φ t u (Φ s t y) = Φ s u y) ∧
       (∀ s t y, y ∉ C → Φ s t y = y) ∧
       ∀ i, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K i, Φ s t (F i (s, x)) = F i (t, x) := by
-  obtain ⟨δ, hδ, hJ2⟩ := exists_thickening_Icc_subset_CPD5 hJ hab hJab
-  obtain ⟨W, C, hCc, hWsm, hWsupp, hWF⟩ := exists_field_multi_CPD5 hJ hU hK hKU
+  obtain ⟨δ, hδ, hJ2⟩ := exists_thickening_Icc_subset hJ hab hJab
+  obtain ⟨W, C, hCc, hWsm, hWsupp, hWF⟩ := exists_field_multi hJ hU hK hKU
     (c := a - 2 * δ) (d := b + 2 * δ) hJ2 hF himm hinj
     (fun i j hij t ht => hdisj i j hij t (hJ2 ht))
-  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_flow_of_reparamField_CPD5 W hCc hWsm hWsupp
-    (contDiff_timeReparam_CPD5 a b δ)
+  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_flow_of_reparamField W hCc hWsm hWsupp
+    (contDiff_timeReparam a b δ)
   refine ⟨Φ, C, hCc, h1, h2, h3, h4, ?_⟩
   intro i s hs t ht x hx
-  have := h5 (fun τ => F i (timeReparam_CPD5 a b δ τ, x))
-    (fun τ => hasMFDerivAt_reparamCurve_CPD5 hJ (hU i) hδ hab hJ2 (hF i) (hKU i hx) W
+  have := h5 (fun τ => F i (timeReparam a b δ τ, x))
+    (fun τ => hasMFDerivAt_reparamCurve hJ (hU i) hδ hab hJ2 (hF i) (hKU i hx) W
       (fun s hs => hWF i s hs x hx) τ) s t
-  simpa [timeReparam_eq_self_CPD5 hδ hs, timeReparam_eq_self_CPD5 hδ ht] using this.symm
+  simpa [timeReparam_eq_self hδ hs, timeReparam_eq_self hδ ht] using this.symm
 
-theorem exists_ambient_homeo_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSpace M]
+theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
     {K : ∀ i, Set (N i)} (hK : ∀ i, IsCompact (K i)) (hKU : ∀ i, K i ⊆ U i) {a b : ℝ}
@@ -163,9 +163,9 @@ theorem exists_ambient_homeo_of_smooth_families_CPD5 [T2Space M] [SigmaCompactSp
     (hft : ∀ i, ∀ x ∈ K i, ft i x = ιt (F i (t, x))) :
     ∃ Φ : Ys ≃ₜ Yt, ∀ i, ∀ x ∈ K i, Φ (fs i x) = ft i x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
-    exists_ambient_isotopy_of_smooth_families_CPD5 hJ hU hK hKU hab hJab hF himm hinj hdisj
-  let ψ : M ≃ₜ M := isotopyHomeo_CPD5 Ψ hsm.continuous hself hcoc s t
-  obtain ⟨ψ', hψ', -⟩ := exists_homeo_extension_CPD5 hιs hCc ψ (fun x hx => hsupp s t x hx)
+    exists_ambient_isotopy_of_smooth_families hJ hU hK hKU hab hJab hF himm hinj hdisj
+  let ψ : M ≃ₜ M := isotopyHomeo Ψ hsm.continuous hself hcoc s t
+  obtain ⟨ψ', hψ', -⟩ := exists_homeo_extension hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun i x hx => ?_⟩
   change e (ψ' (fs i x)) = ft i x
   rw [hfs i x hx, hψ', he, hft i x hx]

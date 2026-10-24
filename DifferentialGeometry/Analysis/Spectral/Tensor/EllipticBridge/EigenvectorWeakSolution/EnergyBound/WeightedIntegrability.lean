@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
+import DifferentialGeometry.Analysis.Integration.MeasureComparison
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -109,23 +110,20 @@ theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
   have hwK' : ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict Ω),
       y ∉ K → w y = 0 :=
     h_abs.ae_le hwK
-  have h_ind : w =ᵐ[(chartPulledWeightedMeasure (I := I) g α).restrict Ω]
-      K.indicator w := by
-    filter_upwards [hwK'] with y hy
-    by_cases hyK : y ∈ K
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK]
-  refine MemLp.ae_eq h_ind.symm ?_
-  rw [memLp_indicator_iff_restrict hK_meas]
-  rw [Measure.restrict_restrict hK_meas, Set.inter_eq_self_of_subset_left hK_in]
-  obtain ⟨c, _hc_pos, h_le⟩ :=
+  obtain ⟨c, hc_pos, h_le⟩ :=
     chartPulledWeightedMeasure_restrict_le_volume_of_compact (I := I) (M := M)
-      α hK_compact hK_meas hK_in
-  have hw_K : MemLp w 2 ((volume : Measure EuclN).restrict K) := by
-    refine hw.mono_measure ?_
-    rw [hΩ_def]
-    exact Measure.restrict_mono hK_in le_rfl
-  exact hw_K.of_measure_le_smul (c := ENNReal.ofReal c) ENNReal.ofReal_ne_top h_le
+      (g := g) α hK_compact hK_meas hK_in
+  have h_le_Ω : ((chartPulledWeightedMeasure (I := I) g α).restrict Ω).restrict K ≤
+      ENNReal.ofReal c • ((volume : Measure EuclN).restrict Ω).restrict K := by
+    simpa only [Measure.restrict_restrict hK_meas,
+      Set.inter_eq_self_of_subset_left hK_in] using h_le
+  have hbound := MeasureTheory.eLpNorm_le_eLpNorm_of_restrict_le_smul_of_ae_eq_zero_off
+    (μ := (chartPulledWeightedMeasure (I := I) g α).restrict Ω)
+    (ν := (volume : Measure EuclN).restrict Ω) (K := K) hK_meas (le_of_lt hc_pos)
+    h_le_Ω (f := w) hwK'
+  rw [memLp_iff]
+  exact lt_of_le_of_lt hbound
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hw.eLpNorm_lt_top)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem curvatureRadius_bounds_S35 (g : SmoothRiemannianMetric I M) (x : M) {r₀ : ℝ}
+theorem curvatureRadius_bounds (g : SmoothRiemannianMetric I M) (x : M) {r₀ : ℝ}
     (hr₀ : 0 < r₀)
     (hlow : ∀ q ∈ riemannianBallOf g x r₀, SectionalBoundedBelowAt g q (-(r₀ ^ 2)⁻¹))
     (hup : ¬ SectionalBoundedBelowAt g x (-(1 / 8 : ℝ)))

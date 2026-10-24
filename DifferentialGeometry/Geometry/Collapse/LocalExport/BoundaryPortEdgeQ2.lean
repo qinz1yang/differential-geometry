@@ -35,26 +35,26 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-def cgpInQ2_BPE : CGPTag_BAUGP L Z → Bool
+def cgpInQ2_BPE : BlockTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => true
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def cgpQ2Tags_BPE : Finset (CGPTag_BAUGP L Z) :=
+def cgpQ2Tags_BPE : Finset (BlockTag L Z) :=
   Finset.univ.filter fun t => cgpInQ2_BPE L Z t = true
 
-theorem cgpQ2Tags_slim_mem_BPE (j : L.slim.finite_centres.toFinset) :
-    (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ cgpQ2Tags_BPE L Z :=
+theorem cgpQ2Tags_slim_mem (j : L.slim.finite_centres.toFinset) :
+    (.inr (.inl j) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
-theorem cgpQ2Tags_edge_mem_BPE (j : L.edgeB.finite_centres.toFinset) :
-    (.inr (.inr (.inl j)) : CGPTag_BAUGP L Z) ∈ cgpQ2Tags_BPE L Z :=
+theorem cgpQ2Tags_edge_mem (j : L.edgeB.finite_centres.toFinset) :
+    (.inr (.inr (.inl j)) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
-theorem cgpQ2Tags_zero_mem_BPE (k : Z.finite_centres.toFinset) :
-    (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ cgpQ2Tags_BPE L Z :=
+theorem cgpQ2Tags_zero_mem (k : Z.finite_centres.toFinset) :
+    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end Tags
@@ -76,7 +76,7 @@ theorem ncard_zeroMeetingList_le_one_BPE
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
     (zeroMeetingList_BPE Z p ℓ).ncard ≤ 1 := by
-  have huniq := (zero_supports_meeting_ball_shell_BAUGP Z hρL he hT p hℓ hsmall).1
+  have huniq := (subsingleton_annular_supports_meeting_ball Z hρL he hT p hℓ hsmall).1
   have hfin : (zeroMeetingList_BPE Z p ℓ).Finite :=
     Z.finite_centres.subset fun k hk => hk.choose
   refine (Set.ncard_le_one hfin).mpr ?_

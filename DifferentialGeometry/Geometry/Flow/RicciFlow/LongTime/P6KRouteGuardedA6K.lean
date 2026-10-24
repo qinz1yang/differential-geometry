@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthExtendCXJ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10CeilP6JG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRoutePrefixNoJ10P6JG
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem hceil_of_firstExit_extendAt_ev_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
+theorem hceil_of_firstExit_extendAt_ev {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -99,9 +101,9 @@ theorem hceil_of_firstExit_extendAt_ev_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, hCX⟩ := exists_extendAt_ceiling.{u}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQ1 hr
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQ1 hr
   intro D T hD hT hstep
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ ε₀ :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hε₀)
@@ -131,7 +133,7 @@ theorem hceil_of_firstExit_extendAt_ev_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
     (hcan n) hDmn ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hsc e he b (lt_of_le_of_lt haS hlt)) hx hfinn hmarg v hwv hvσ
 
-theorem hceilQ_of_firstExit_sep_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
+theorem hceilQ_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -203,12 +205,12 @@ theorem hceilQ_of_firstExit_sep_A6K {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Q Cg) 1 * R n) := by
   intro Q hQ
   have hQb0 : (0 : ℝ) ≤ max (max Q Cg) 1 := le_trans zero_le_one (le_max_right _ _)
-  exact hceil_of_firstExit_extendAt_ev_A6K (Cball := Q) hC2 hr hend hGi hat hts Kh hKh Tn aSeed σ
+  exact hceil_of_firstExit_extendAt_ev (Cball := Q) hC2 hr hend hGi hat hts Kh hKh Tn aSeed σ
     haT hsT has pT hsmall hclock seedTrace a₀ ha₀ hpin y R L hR hRlim hL hgood le_rfl hwin hRa q T₀
     hT₀ records hOld hcan hDm hacc hm
-    (hscale_ev_of_sep_P6JG hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
+    (hscale_ev_of_sep hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
 
-theorem kRouteHICond_noJ10_firstExit_A6K
+theorem kRouteHICond_noJ10_firstExit
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -401,18 +403,18 @@ theorem kRouteHICond_noJ10_firstExit_A6K
           M * R (σ i)) →
       DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Cext : ℝ) + 1) * (M + 1)))) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T :=
-  kRouteHICond_noJ10_P6JG hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+  kRouteHICond_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt hanchor0 Hs ts ys R hHs hts' hys hRn hr₀ hw hseed hκ ρnc hradii
     hkappa hε hεX hεN hqs hwitC hbcadC hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin
     hdistC
-    (hceilQ_of_firstExit_sep_A6K hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
+    (hceilQ_of_firstExit_sep hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
       hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX hOldX
       hcanX hDmX haccX hmX hsepX hfinX) hextend
 
 end ObservedHistory
 
 open ObservedHistory in
-theorem crossingDepthHI_extend_noJ10_A6K
+theorem crossingDepthHI_extend_no
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -581,12 +583,12 @@ theorem crossingDepthHI_extend_noJ10_A6K
     linarith
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
-  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_noJ10_P6JC hphi recordsF hHI
+  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
-    (eventually_one_le_of_tendsto_P6JC hRlim (fun _ => rfl)) hnot hT₀
+    (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQb1 hr
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQb1 hr
   have hεm : 0 < min ε₀ (1 / 2) := lt_min hε₀ (by norm_num)
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ min ε₀ (1 / 2) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hεm)
@@ -629,7 +631,7 @@ theorem crossingDepthHI_extend_noJ10_A6K
   obtain ⟨A₁, hA₁⟩ := htr x hx
   have huw' : t n - Tg / Rn ≤ (w : ℝ) := huw
   by_cases hwa : a₁ ≤ w
-  · exact scalar_le_of_isRmBounded_CXJP KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
+  · exact scalar_le_of_isRmBounded KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
       (hwa.trans hwv) hvt
   have hwa' : w ≤ a₁ := (lt_of_not_ge hwa).le
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
@@ -657,7 +659,7 @@ theorem crossingDepthHI_extend_noJ10_A6K
     linarith only [huw']
   have hancB := h2 x hx a₁ ha₁ ha₁t (B.restrictFirst (KH.toHistory.activeStage_mono hwa')
     (KH.toHistory.activeStage_mono ha₁t))
-  have hscalC := hscalC_of_traced_anchor_CXJP (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
+  have hscalC := hscalC_of_traced_anchor (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
     (hsT n) (has n) (ys n) (L n) hR' hL0 (hgood n) hstep hQaQb hK₁9 hK₁ haS hwa' ha₁t haL
     hdepthx B A₁ hA₁ hancB
   have hnc : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀X n ≤ KH.toHistory.time e.succ)
@@ -677,12 +679,12 @@ theorem crossingDepthHI_extend_noJ10_A6K
     intro e he b hlt
     have h := hsc e he b (lt_of_le_of_lt haS hlt)
     have hr2 : 0 ≤ 3 / r ^ 2 := by positivity
-    exact lt_of_le_of_lt (two_max_le_CXJP hr2 (zero_le_one.trans hQb1) hRn1) h
-  have hprotC := hprotC_scalC_CXJP KH (haT n) (hsmall n) (hclock n) (seedTrace n) (hsT n)
+    exact lt_of_le_of_lt (two_max_le hr2 (zero_le_one.trans hQb1) hRn1) h
+  have hprotC := hprotC_scalC KH (haT n) (hsmall n) (hclock n) (seedTrace n) (hsT n)
     (has n) (ys n) (L n) haS hwt B hscalC (recordsX n) h6 hnc hscale'
-  have hgV := hgoodV_scalC_CXJP hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
+  have hgV := hgoodV_scalC hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
     (hpinX n) (hsT n) (has n) (ys n) (L n) hR' (hgood n) hCgQb haS hwt
-    (hUSCtop_extendAt_CXJF2 (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
+    (hUSCtop_extendAt (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
     haL hdepth hRa' B hscalC hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀w (recordsX n)
     (hOldX n) (hcanX n) ((haccX n).trans (hεn.trans (min_le_right _ _))) h6 hprotC hx
     h7 hmarg
@@ -690,7 +692,7 @@ theorem crossingDepthHI_extend_noJ10_A6K
 
 namespace ObservedHistory
 
-theorem kRouteHICond_noJ10_full_A6K
+theorem kRouteHICond_noJ10_full
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -890,7 +892,7 @@ theorem kRouteHICond_noJ10_full_A6K
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T  :=
-  kRouteHICond_noJ10_firstExit_A6K (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
+  kRouteHICond_noJ10_firstExit (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
     (recordsF := recordsF) (hHI := hHI) (hend := hend) (hGi := hGi) (hcan := hcan) (hδF := hδF)
     (hqcan := hqcan) (hpar := hpar) (hscale := hscale) (hbirthA := hbirthA) (hθcap := hθcap)
     (hpinch := hpinch) (hslab := hslab) (hat := hat) (hts := hts) (hderG := hderG) (hnot := hnot)
@@ -904,12 +906,12 @@ theorem kRouteHICond_noJ10_full_A6K
     (hpinX := hpinX) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
     (hOldX := hOldX) (hcanX := hcanX) (hDmX := hDmX) (haccX := haccX) (hmX := hmX) (hsepX := hsepX)
     (hfinX := hfinX)
-    (hextend := crossingDepthHI_extend_noJ10_A6K hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+    (hextend := crossingDepthHI_extend_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar
       hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
       hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
       hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX)
 
-theorem exists_hctrl_lateHI_noJ10_A6K
+theorem exists_controlled_ball_radius
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -1055,17 +1057,17 @@ theorem exists_hctrl_lateHI_noJ10_A6K
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  have hgoodE := hgood_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK := has)
+  have hgoodE := hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK := has)
     (haTE := haTE) (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood
-  have hwinE := hwinE_of_clock_P6JA hsTE (fun _ => rfl) hrX hclock hRlim
-  have hceilQ := hceilQ_of_firstExit_sep_A6K
+  have hwinE := hwinE_of_clock hsTE (fun _ => rfl) hrX hclock hRlim
+  have hceilQ := hceilQ_of_firstExit_sep
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) hC2G hrX
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj Hs rfl
     TnE aE ts haTE hsTE hasE pTE hsmall hclock seedE a₀X ha₀X hpinX ys R L hR hRlim hL hgoodE
     hwinE hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt_P6D2
+  obtain ⟨Q, hQ, hball⟩ := hanchor0_of_extendAt
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG)
@@ -1080,7 +1082,7 @@ theorem exists_hctrl_lateHI_noJ10_A6K
       (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by linarith)]
     linarith
-  obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q)
+  obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_no (Cball := Q)
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -1094,15 +1096,15 @@ theorem exists_hctrl_lateHI_noJ10_A6K
     Real.sqrt_pos.2 hm, fun r hr hrm => ?_⟩
   filter_upwards [hev, hball] with n hn hb
   have hRn0 : 0 < R n := hR n
-  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith_P6M2 hK₀ hRn0 hr hrm
+  obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith hK₀ hRn0 hr hrm
   have htr := hn hb
   have hE : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r / Real.sqrt (R n)) :=
     ((Hs n).isParabolicallyRmControlledBall_iff_isTracedRegion (ts n) (ys n) _).2
       (htr.mono (by positivity) h1 (by positivity) h2 (by positivity) h3)
-  exact (K n).isParabolicallyRmControlledBall_of_eventPrefix_P6M (j n) (hjt n) (htj n) (ts n)
+  exact (K n).isParabolicallyRmControlledBall_of_eventPrefix (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-theorem false_of_selection_eventSlab_lateHI_prefix_full_exp_A6K :
+theorem false_of_selection_eventSlab_lateHI_prefix_full_exp :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →
@@ -1451,7 +1453,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_exp_A6K :
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_A6K
+  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -1459,27 +1461,27 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_exp_A6K :
     hscale hbirthA hθcap hpinch hslab hjt htj hderG hnot hT₀ hRt hanchor0 Hs ts ys R rfl
     HEq.rfl hys
     hRn
-    hr₀ hw (hseed_seq_of_eventPrefix_P6M hHs' hσ' hysK hseed) hκ ρnc hradii
-    (hkappa_seq_of_eventPrefix_P6M hHs' hσ' hysK hkappa) hε hεX hεN hqs
-    (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
-    (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
+    hr₀ hw (hseed_seq_of_eventPrefix hHs' hσ' hysK hseed) hκ ρnc hradii
+    (hkappa_seq_of_eventPrefix hHs' hσ' hysK hkappa) hε hεX hεN hqs
+    (hwitC_seq_of_eventPrefix hHs' hσ' hysK hwitC)
+    (hbcadC_seq_of_eventPrefix hHs' hσ' hysK hbcadC)
     hR hRlim TnE aE haTE hsTE hasE pTE seedE L hL
-    (hgood_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
+    (hgood_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood)
-    (hwinE_of_clock_P6JA hsTE (fun _ => rfl) hrX hclock hRlim)
-    (hdistC_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
+    (hwinE_of_clock hsTE (fun _ => rfl) hrX hclock hRlim)
+    (hdistC_seq_of_eventPrefix (haTK := haT) (hsTK := hsT) (hasK := has) (haTE := haTE)
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hdistC)
     hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
-    fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
-  have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
+    fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)
+  have hscalE := scal_of_extendAt (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
+    (scalar_eq_of_eventPrefix (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
@@ -1495,7 +1497,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_exp_A6K :
       obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
-  exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
+  exact false_of_not_good_of_eventually_good hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
 
 end ObservedHistory

@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypLifts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -221,7 +222,7 @@ theorem f_main_props {z : ℂ} (hm : z ∈ mainSet D) :
   · have h0 : z ≠ 0 := by
       rintro rfl
       have := h.2.1
-      rw [HypFold.wallSide_one_zero] at this
+      rw [CompactShape.wallSide_one_zero_sph] at this
       linarith only [hk, this]
     exact ⟨hnorm 0 h0 h.1 (refl_mem_intT_of_patchZero hσ h),
       hre _ (Or.inl h.2.2.2.2.2.1)⟩

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullConsumer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -152,8 +154,8 @@ private theorem rfca_side (R : GeometricCutoffRecord H i pp) (x : (H.event i).ol
   rw [hpt, (H.event i).oldOutput_eq x] at h1
   exact (Sum.inl_injective h1).symm
 
-theorem frontierCollarClause_C12X (R : GeometricCutoffRecord H i pp) :
-    FrontierCollarClause_C11E R := by
+theorem frontierCollarClause (R : GeometricCutoffRecord H i pp) :
+    FrontierCollarClause R := by
   intro y hy
   have : CompactSpace (H.event i).old := isCompact_iff_compactSpace.mp (H.event i).old_compact
   obtain ⟨x, rfl⟩ :=
@@ -187,62 +189,62 @@ theorem frontierCollarClause_C12X (R : GeometricCutoffRecord H i pp) :
 
 end Record
 
-theorem frontierCollarSupplyFull_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem frontierCollarSupplyFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) :
-    FrontierCollarSupplyFull_C11F F q :=
-  fun _ _ _ _ _ _ _ _ _ _ R _ => frontierCollarClause_C12X R
+    FrontierCollarSupplyFull F q :=
+  fun _ _ _ _ _ _ _ _ _ _ R _ => frontierCollarClause R
 
-theorem frontierCollarSupply_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : FrontierCollarSupply_C11E F q :=
-  frontierCollarSupply_of_full_C11F (frontierCollarSupplyFull_C12X F q)
+theorem frontierCollarSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : FrontierCollarSupply F q :=
+  frontierCollarSupply_of_full (frontierCollarSupplyFull F q)
 
-theorem rfcaFull_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem rfcaFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    RFCaFull_C11F Hp :=
-  frontierCollarSupplyFull_C12X F Hp.parameters
+    RFCaFull Hp :=
+  frontierCollarSupplyFull F Hp.parameters
 
-theorem hasEnhancedAdmissibilityFull_of_enhanced_C12X {P : OrientedThreeStage.{u}}
+theorem hasEnhancedAdmissibilityFull_of_enhanced {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
-    (h : hasEnhancedAdmissibility_C11E F δ) : hasEnhancedAdmissibilityFull_C11F F δ :=
+    (h : hasEnhancedAdmissibility F δ) : hasEnhancedAdmissibilityFull F δ :=
   let ⟨E⟩ := h
-  ⟨E.toFull_C12X (rfcaFull_C12X _)⟩
+  ⟨E.toFull (rfcaFull _)⟩
 
 theorem hasEnhancedAdmissibilityFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} :
-    hasEnhancedAdmissibilityFull_C11F F δ ↔ hasEnhancedAdmissibility_C11E F δ :=
-  ⟨hasEnhancedAdmissibility_of_full_C11F, hasEnhancedAdmissibilityFull_of_enhanced_C12X⟩
+    hasEnhancedAdmissibilityFull F δ ↔ hasEnhancedAdmissibility F δ :=
+  ⟨hasEnhancedAdmissibility_of_full, hasEnhancedAdmissibilityFull_of_enhanced⟩
 
 theorem a12EnhancedFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric} :
-    A12EnhancedFullConclusion_C11F P g ↔ A12EnhancedConclusion_C11E P g :=
-  ⟨a12EnhancedConclusion_of_full_C11F, fun ⟨δ, F, ha, hd, hE⟩ =>
-    ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced_C12X hE⟩⟩
+    A12EnhancedFullConclusion P g ↔ A12EnhancedConclusion P g :=
+  ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
+    ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩
 
-theorem a12EnhancedFull_of_chain_noRFCa_C12X {pBase : CutoffParameters}
+theorem a12EnhancedFull_of_chain_noRFCa {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (hP3 : CollarWindowSupply_C11E.{u} pBase)
-    (hprof : ModelConstraintsSupply_C11E pBase εProf_C11E.{u})
+    (hP3 : CollarWindowSupply.{u} pBase)
+    (hprof : ModelConstraintsSupply pBase εProf.{u})
     (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
-        (records : CutoffRecords_C11S F q) (ε C1 C2 : ℝ),
+        (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧
         (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
           q.modelOrder = pBase.modelOrder ∧ q.modelAccuracy = pBase.modelAccuracy) ∧
-        CanonicalConstantsSupply_C11S ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
+        CanonicalConstantsSupply ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
         AntitoneOn q.delta (Ici 0) ∧ AntitoneOn q.neckRadius (Ici 0) ∧
-        HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 ∧
+        HistoryCanonicalSupply F q.neckRadius ε C1 C2 ∧
         (∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
           (F.tower.history n).NoncollapsedBefore (κ t) ε t) ∧
-        Tendsto q.delta atTop (𝓝 0) ∧ RecentCutoffSupply_C11S records ∧
-        LargerBallScalarLargeSupply_C11S F q.delta (diagonalAccuracy_C11S q.delta) ∧
-        LinkedWindowsSupply_C11E records ∧ TimeDerivativeSupply_C11E F q.neckRadius C.Ctime ∧
-        LateLinkedRecordsSupply_C11E F q ∧ LargerBallCanonicalLateSupply_C11E F ε C1 C2 ∧
-        StrongCanonicalSupplyV2_C11E F q.neckRadius ε C1 C2 ∧
-        CompatibleCapsSupply_C11E F q records) :
-    A12EnhancedFullConclusion_C11F P g := by
+        Tendsto q.delta atTop (𝓝 0) ∧ RecentCutoffSupply records ∧
+        LargerBallScalarLargeSupply F q.delta (diagonalAccuracy q.delta) ∧
+        LinkedWindowsSupply records ∧ TimeDerivativeSupply F q.neckRadius C.Ctime ∧
+        LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
+        strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
+        CompatibleCapsSupply F q records) :
+    A12EnhancedFullConclusion P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, h19⟩ := hext
-  exact a12EnhancedFull_of_chain_C12X hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
+  exact a12EnhancedFull_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
     h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
-    frontierCollarSupplyFull_C12X F q⟩
+    frontierCollarSupplyFull F q⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

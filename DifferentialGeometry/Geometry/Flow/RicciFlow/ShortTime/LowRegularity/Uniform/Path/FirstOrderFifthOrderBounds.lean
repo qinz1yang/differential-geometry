@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.RemainderConvexBounds
+import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
 
 set_option autoImplicit false
 
@@ -37,14 +38,15 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
     2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand : eta⁻¹ * (eta * x - y) ^ 2 =
-      eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
+  have hsqrt : Real.sqrt eta ≠ 0 := by positivity
+  have h := two_mul_le_add_sq (Real.sqrt eta * x) (y / Real.sqrt eta)
+  have hleft : 2 * (Real.sqrt eta * x) * (y / Real.sqrt eta) = 2 * x * y := by
+    field_simp [hsqrt]
+  have hright : (Real.sqrt eta * x) ^ 2 + (y / Real.sqrt eta) ^ 2 =
+      eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
+    rw [mul_pow, div_pow, Real.sq_sqrt heta.le]
     field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
+  rwa [hleft, hright] at h
 
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤
@@ -96,48 +98,8 @@ private lemma low1_second_poly
     Ca * ((A0 + A1 * y) ^ 2 * (q ^ 2 + Cw * y ^ 2)) ≤
       (2 * Ca * A0 ^ 2) * q ^ 2 +
         (2 * Ca * A1 ^ 2 + 2 * Ca * Cw * (A0 ^ 2 + A1 ^ 2)) *
-          (y + y * q + y ^ 2) ^ 2 := by
-  let P : ℝ := y + y * q + y ^ 2
-  have hyP : y ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ hy (by
-    dsimp only [P]
-    nlinarith only [mul_nonneg hy hq, sq_nonneg y]) 2
-  have hyqP : (y * q) ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (mul_nonneg hy hq) (by
-    dsimp only [P]
-    nlinarith only [hy, mul_nonneg hy hq, sq_nonneg y]) 2
-  have hy2P : (y ^ 2) ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (sq_nonneg y) (by
-    dsimp only [P]
-    nlinarith only [hy, mul_nonneg hy hq, sq_nonneg y]) 2
-  have hsum : (A0 + A1 * y) ^ 2 ≤ 2 * (A0 ^ 2 + (A1 * y) ^ 2) := by
-    nlinarith only [sq_nonneg (A0 - A1 * y)]
-  have hfac : 0 ≤ q ^ 2 + Cw * y ^ 2 :=
-    add_nonneg (sq_nonneg q) (mul_nonneg hCw (sq_nonneg y))
-  have hraw := mul_le_mul_of_nonneg_right hsum hfac
-  have hraw' := mul_le_mul_of_nonneg_left hraw hCa
-  have h1 : 2 * Ca * A1 ^ 2 * (y * q) ^ 2 ≤
-      2 * Ca * A1 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hyqP
-      (mul_nonneg (mul_nonneg (by norm_num) hCa) (sq_nonneg A1))
-  have h2 : 2 * Ca * Cw * A0 ^ 2 * y ^ 2 ≤
-      2 * Ca * Cw * A0 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hyP
-      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCa) hCw) (sq_nonneg A0))
-  have h3 : 2 * Ca * Cw * A1 ^ 2 * (y ^ 2) ^ 2 ≤
-      2 * Ca * Cw * A1 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hy2P
-      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCa) hCw) (sq_nonneg A1))
-  calc
-    Ca * ((A0 + A1 * y) ^ 2 * (q ^ 2 + Cw * y ^ 2)) ≤
-        Ca * (2 * (A0 ^ 2 + (A1 * y) ^ 2) * (q ^ 2 + Cw * y ^ 2)) := hraw'
-    _ = (2 * Ca * A0 ^ 2) * q ^ 2 +
-        2 * Ca * A1 ^ 2 * (y * q) ^ 2 +
-        2 * Ca * Cw * A0 ^ 2 * y ^ 2 +
-        2 * Ca * Cw * A1 ^ 2 * (y ^ 2) ^ 2 := by ring
-    _ ≤ (2 * Ca * A0 ^ 2) * q ^ 2 +
-        2 * Ca * A1 ^ 2 * P ^ 2 +
-        2 * Ca * Cw * A0 ^ 2 * P ^ 2 +
-        2 * Ca * Cw * A1 ^ 2 * P ^ 2 := by linarith only [h1, h2, h3]
-    _ = (2 * Ca * A0 ^ 2) * q ^ 2 +
-        (2 * Ca * A1 ^ 2 + 2 * Ca * Cw * (A0 ^ 2 + A1 ^ 2)) * P ^ 2 := by ring
+          (y + y * q + y ^ 2) ^ 2 :=
+  DifferentialGeometry.Analysis.weighted_sq_mul_le hCa hCw hy hq
 
 theorem low1_path_h3
     (hDim : Module.finrank ℝ E = 3)

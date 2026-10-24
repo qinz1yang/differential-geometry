@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem slice_canonical_neck_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
@@ -55,54 +57,54 @@ theorem slice_canonical_neck_S87 {F : DifferentialGeometry.RicciFlow.Surgery.Raw
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (fun x hx => Hp.canonical v hv0 x hx)
 
-theorem canonical_prefix_neck_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem canonical_prefix_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
-    (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hvs : (v : ℝ) ≤ s.time) :
-    ∀ x : ((sliceTowerHistory_CX2 s).stage ((sliceTowerHistory_CX2 s).activeStage v)).Carrier,
+    (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hvs : (v : ℝ) ≤ s.time) :
+    ∀ x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage v)).Carrier,
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
-        metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
-          ((sliceTowerHistory_CX2 s).activeStage v) v) x →
-      ∃ W : SpatialCanonicalWitness ((sliceTowerHistory_CX2 s).stageMetric
-        ((sliceTowerHistory_CX2 s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x,
+        metricScalarAt ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage v) v) x →
+      ∃ W : SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨v1, h0, h1⟩ := v
-  set N := sliceTowerHistory_CX2 s
-  set cut := sliceTowerTime_CX2 s
+  set N := sliceTowerHistory s
+  set cut := sliceTowerTime s
   let v' : Icc (0 : ℝ) s.history.horizon := ⟨v1, h0, hvs⟩
   have hst : s.history.stage (s.history.activeStage v') =
-      N.stage (N.activeStage (restrictTime_CX2 N cut v')) := N.restrict_stageAt cut v'
+      N.stage (N.activeStage (restrictTime N cut v')) := N.restrict_stageAt cut v'
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
-      (N.stageMetric (N.activeStage (restrictTime_CX2 N cut v')) (restrictTime_CX2 N cut v')) :=
+      (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
   exact stageMetric_transport_O3 hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v1 ^ 2)⁻¹ < metricScalarAt m x →
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
-    (slice_canonical_neck_S87 Hp s v')
+    (slice_canonical_neck Hp s v')
 
-theorem top_scalar_le_S87 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (s : RegularSlice F.observation)
-      (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), (u : ℝ) ≤ s.time →
-      ∀ (x0 : ((sliceTowerHistory_CX2 s).stageAt u).Carrier) {r0 : ℝ}, 0 < r0 →
+      (u : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (u : ℝ) ≤ s.time →
+      ∀ (x0 : ((sliceTowerHistory s).stageAt u).Carrier) {r0 : ℝ}, 0 < r0 →
         r0 ≤ Hp.parameters.neckRadius u → ∀ {ε : ℝ}, ε ≤ 3 / 4 →
-        (∀ z ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage u) u) x0 (r0 / 2),
+        (∀ z ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage u) u) x0 (r0 / 2),
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 / 2 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory_CX2 s).stageMetric
-                ((sliceTowerHistory_CX2 s).activeStage u) u) z ρ) →
-        metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
-          ((sliceTowerHistory_CX2 s).activeStage u) u) x0 ≤ 4 * A / r0 ^ 2 := by
-  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean_O10.{u} Hp.C1 Hp.C2
+              ballVolume ((sliceTowerHistory s).stageMetric
+                ((sliceTowerHistory s).activeStage u) u) z ρ) →
+        metricScalarAt ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage u) u) x0 ≤ 4 * A / r0 ^ 2 := by
+  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean.{u} Hp.C1 Hp.C2
   refine ⟨A, hA, fun s u hus x0 r0 hr0 hrad ε hε hEuc => ?_⟩
-  have hg : RiemannianMetricComplete (I := I3) ((sliceTowerHistory_CX2 s).stageMetric
-      ((sliceTowerHistory_CX2 s).activeStage u) u) :=
+  have hg : RiemannianMetricComplete (I := I3) ((sliceTowerHistory s).stageMetric
+      ((sliceTowerHistory s).activeStage u) u) :=
     RiemannianMetricComplete.of_compact _
-  have h := hS ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage u) u)
+  have h := hS ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u)
     hg Hp.epsilon_small
     ((Hp.parameters.neckRadius u ^ 2)⁻¹)
-    (fun z hz => canonical_prefix_neck_S87 Hp s u hus z hz) hε x0 (half_pos hr0) hEuc x0
-    (mem_riemannianBallOf_self_S33 _ _ (by positivity))
+    (fun z hz => canonical_prefix_neck Hp s u hus z hz) hε x0 (half_pos hr0) hEuc x0
+    (mem_riemannianBallOf_self _ _ (by positivity))
   refine h.trans (max_le ?_ ?_)
   · have hsq : r0 ^ 2 ≤ Hp.parameters.neckRadius u ^ 2 := pow_le_pow_left₀ hr0.le hrad 2
     calc (Hp.parameters.neckRadius u ^ 2)⁻¹ ≤ (r0 ^ 2)⁻¹ := inv_anti₀ (by positivity) hsq

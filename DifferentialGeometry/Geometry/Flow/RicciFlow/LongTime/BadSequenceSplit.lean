@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularizedBadSequence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem native_forward_split_C11SP
+theorem native_forward_split
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (A : ℝ) (hA : 0 < A)
     (idx : ℕ → ℕ) :
@@ -54,7 +55,7 @@ theorem native_forward_split_C11SP
   have hφt := hφ.tendsto_atTop
   obtain ⟨N, τ, s, p', x', ρ, -, -, -, -, hs, -, -, -, -, -, -, htime', hsmall', hvol', hx',
       -, -, -, hRlim, hρlim, hτlim, -, -⟩ :=
-    exists_regularized_scalar_bad_sequence_CXSP F hA (fun i => idx (φ i))
+    exists_regularized_scalar_bad_sequence F hA (fun i => idx (φ i))
       (fun i => t (φ i)) (fun i => p (φ i)) (fun i => x (φ i)) (fun i => r (φ i))
       (fun i => htime (φ i)) (fun i => hsmall (φ i)) (fun i => hvol (φ i))
       (fun i => hx (φ i)) hbad (hratio.comp hφt) (hescape.comp hφt) (hlate.comp hφt)

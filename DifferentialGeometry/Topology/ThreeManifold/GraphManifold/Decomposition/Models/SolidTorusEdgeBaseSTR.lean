@@ -11,9 +11,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_BaseSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -26,7 +26,7 @@ local instance carrierSmooth_BaseSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-theorem rank_two_restrict_STR {W : CompactCarrier.{0}} (E : EdgeStage74 W)
+theorem rank_two_restrict {W : CompactCarrier.{0}} (E : EdgeStage74 W)
     (V : TopologicalSpace.Opens E.Base) (x : E.restrictParent V)
     (h : Surjective fun v : TangentSpace W.model (E.restrictIncl V x : W.Carrier) =>
       (mfderiv W.model (𝓡 1) E.proj (E.restrictIncl V x) v,
@@ -74,55 +74,55 @@ def e1_STR : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
         intro t
         simp }
 
-theorem e1_apply_STR (v : EuclideanSpace ℝ (Fin 1)) : e1_STR v = v 0 := rfl
+theorem e1_apply (v : EuclideanSpace ℝ (Fin 1)) : e1_STR v = v 0 := rfl
 
-def coordHomeo_STR : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) ≃ₜ ℝ :=
+def coordHomeo : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) ≃ₜ ℝ :=
   (openDiffeomorphOfForall (I := 𝓡 1) (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
     (fun _ => trivial)).toHomeomorph.trans e1_STR.toHomeomorph
 
-theorem coordHomeo_apply_STR (c : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) :
-    coordHomeo_STR c = c.val 0 := rfl
+theorem coordHomeo_apply (c : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) :
+    coordHomeo c = c.val 0 := rfl
 
-def edgeC2_STR : Set (EuclideanSpace ℝ (Fin 1)) := {v | 0 ≤ v 0 ∧ v 0 ≤ 1}
+def edgeC2 : Set (EuclideanSpace ℝ (Fin 1)) := {v | 0 ≤ v 0 ∧ v 0 ≤ 1}
 
-theorem cbase_eq_STR :
-    (Subtype.val ⁻¹' edgeC2_STR : Set (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) =
-      coordHomeo_STR ⁻¹' Icc (0 : ℝ) 1 := rfl
+theorem cbase_eq :
+    (Subtype.val ⁻¹' edgeC2 : Set (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) =
+      coordHomeo ⁻¹' Icc (0 : ℝ) 1 := rfl
 
-theorem cbase_compact_STR :
-    IsCompact (Subtype.val ⁻¹' edgeC2_STR :
+theorem cbase_compact :
+    IsCompact (Subtype.val ⁻¹' edgeC2 :
       Set (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) := by
-  rw [cbase_eq_STR]
-  exact coordHomeo_STR.isCompact_preimage.mpr isCompact_Icc
+  rw [cbase_eq]
+  exact coordHomeo.isCompact_preimage.mpr isCompact_Icc
 
-theorem frontier_cbase_STR :
-    frontier (Subtype.val ⁻¹' edgeC2_STR :
+theorem frontier_cbase :
+    frontier (Subtype.val ⁻¹' edgeC2 :
       Set (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) =
       {c | c.val 0 = 0 ∨ c.val 0 = 1} := by
-  rw [cbase_eq_STR, ← coordHomeo_STR.preimage_frontier, frontier_Icc zero_le_one]
+  rw [cbase_eq, ← coordHomeo.preimage_frontier, frontier_Icc zero_le_one]
   rfl
 
-abbrev Base1_STR : Type := (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
+abbrev Base1 : Type := (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
 
-theorem hasFDerivAt_coord_STR (a b : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
+theorem hasFDerivAt_coord (a b : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
     HasFDerivAt (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0)
       (a • (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)) v :=
   (((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).hasFDerivAt).const_mul
     a).const_add b
 
-theorem contMDiff_coord_STR (a b : ℝ) :
-    ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun c : Base1_STR => b + a * c.val 0) := by
+theorem contMDiff_coord (a b : ℝ) :
+    ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun c : Base1 => b + a * c.val 0) := by
   have h : ContDiff ℝ ∞ (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0) :=
     contDiff_const.add (contDiff_const.mul (EuclideanSpace.proj (0 : Fin 1) :
       EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff)
   exact h.contMDiff.comp contMDiff_subtype_val
 
-theorem mfderiv_coord_ne_zero_STR {a : ℝ} (b : ℝ) (ha : a ≠ 0) (c : Base1_STR) :
-    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' : Base1_STR => b + a * c'.val 0) c ≠ 0 := by
+theorem mfderiv_coord_ne_zero {a : ℝ} (b : ℝ) (ha : a ≠ 0) (c : Base1) :
+    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' : Base1 => b + a * c'.val 0) c ≠ 0 := by
   rw [DifferentialGeometry.mfderiv_restrict_open (I := 𝓡 1) (J := 𝓘(ℝ, ℝ))
     (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0)
     (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) c, mfderiv_eq_fderiv,
-    (hasFDerivAt_coord_STR a b c.val).fderiv]
+    (hasFDerivAt_coord a b c.val).fderiv]
   intro h
   have h1 := congrArg (fun L => L (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) h
   have h2 : a * (EuclideanSpace.single (0 : Fin 1) (1 : ℝ) (0 : Fin 1)) = 0 := h1
@@ -130,18 +130,18 @@ theorem mfderiv_coord_ne_zero_STR {a : ℝ} (b : ℝ) (ha : a ≠ 0) (c : Base1_
   rw [h3, mul_one] at h2
   exact ha h2
 
-theorem cbase_domain_STR : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR),
-    ∃ U : TopologicalSpace.Opens Base1_STR, c ∈ U ∧
-      ∃ φ : Base1_STR → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
+theorem cbase_domain : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1),
+    ∃ U : TopologicalSpace.Opens Base1, c ∈ U ∧
+      ∃ φ : Base1 → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
         mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
-        (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
+        (Subtype.val ⁻¹' edgeC2 : Set Base1) ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
   intro c hc
-  rw [frontier_cbase_STR] at hc
+  rw [frontier_cbase] at hc
   rcases hc with h0 | h1
   · refine ⟨⟨{c' | c'.val 0 < 1 / 2}, isOpen_lt
       ((EuclideanSpace.proj (0 : Fin 1)).continuous.comp continuous_subtype_val)
-      continuous_const⟩, ?_, fun c' => 0 + 1 * c'.val 0, (contMDiff_coord_STR 1 0).contMDiffOn,
-      ?_, mfderiv_coord_ne_zero_STR 0 one_ne_zero c, ?_⟩
+      continuous_const⟩, ?_, fun c' => 0 + 1 * c'.val 0, (contMDiff_coord 1 0).contMDiffOn,
+      ?_, mfderiv_coord_ne_zero 0 one_ne_zero c, ?_⟩
     · change c.val 0 < 1 / 2
       rw [h0]
       norm_num
@@ -155,8 +155,8 @@ theorem cbase_domain_STR : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : S
         exact ⟨⟨by linarith, by linarith⟩, hU⟩
   · refine ⟨⟨{c' | 1 / 2 < c'.val 0}, isOpen_lt continuous_const
       ((EuclideanSpace.proj (0 : Fin 1)).continuous.comp continuous_subtype_val)⟩, ?_,
-      fun c' => 1 + (-1) * c'.val 0, (contMDiff_coord_STR (-1) 1).contMDiffOn,
-      ?_, mfderiv_coord_ne_zero_STR 1 (by norm_num) c, ?_⟩
+      fun c' => 1 + (-1) * c'.val 0, (contMDiff_coord (-1) 1).contMDiffOn,
+      ?_, mfderiv_coord_ne_zero 1 (by norm_num) c, ?_⟩
     · change 1 / 2 < c.val 0
       rw [h1]
       norm_num
@@ -170,106 +170,106 @@ theorem cbase_domain_STR : ∀ c ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : S
         have hU' : 1 / 2 < c'.val 0 := hU
         exact ⟨⟨by linarith, by linarith⟩, hU⟩
 
-def circleStage_STR : StageProj74 Wc 2 where
-  Base := X135Radial.radialCircleBundle.Base
-  parent := X135Radial.radialCircleBundle.domain
-  parent_interior := X135Radial.radialCircleBundle.domain_interior
-  proj := X135Radial.radialCircleBundle.proj
-  proj_smooth := X135Radial.radialCircleBundle.proj_smooth
-  proj_submersion := X135Radial.radialCircleBundle.proj_submersion
+def circleStage : StageProj74 Wc 2 where
+  Base := RadialBand.radialCircleBundle.Base
+  parent := RadialBand.radialCircleBundle.domain
+  parent_interior := RadialBand.radialCircleBundle.domain_interior
+  proj := RadialBand.radialCircleBundle.proj
+  proj_smooth := RadialBand.radialCircleBundle.proj_smooth
+  proj_submersion := RadialBand.radialCircleBundle.proj_submersion
 
-def stageGeometry_STR (Z : ZeroDomains Wc) : SmoothStageGeometry74 Wc X135Radial.boundary where
+def stageGeometry (Z : ZeroDomains Wc) : SmoothStageGeometry74 Wc RadialBand.boundary where
   zero := Z
-  cusp := X135Radial.radialCuspCores
+  cusp := RadialBand.radialCuspCores
   slim := SlimStage74.empty Wc
-  edge := edgeStage_STR
-  circle := circleStage_STR
+  edge := edgeStage
+  circle := circleStage
 
-def qOfBase_STR (b : circleStage_STR.Base) : ℂ := modelPlaneComplex b.val.val
+def qOfBase (b : circleStage.Base) : ℂ := modelPlaneComplex b.val.val
 
-def circleC1_STR : Set circleStage_STR.Base :=
-  {b | 5 / 8 ≤ ‖qOfBase_STR b‖ ^ 2 ∧ ‖qOfBase_STR b‖ ^ 2 ≤ 15 / 16 ∧ (qOfBase_STR b).re ≤ 4 / 5}
+def circleC1 : Set circleStage.Base :=
+  {b | 5 / 8 ≤ ‖qOfBase b‖ ^ 2 ∧ ‖qOfBase b‖ ^ 2 ≤ 15 / 16 ∧ (qOfBase b).re ≤ 4 / 5}
 
-theorem edgeC2_nonempty_STR : edgeC2_STR ≠ ∅ := by
+theorem edgeC2_nonempty : edgeC2 ≠ ∅ := by
   intro h
-  have : EuclideanSpace.single (0 : Fin 1) (0 : ℝ) ∈ edgeC2_STR := by simp [edgeC2_STR]
+  have : EuclideanSpace.single (0 : Fin 1) (0 : ℝ) ∈ edgeC2 := by simp [edgeC2]
   rw [h] at this
   exact this
 
-theorem slimReq_STR : (SlimStage74.empty Wc).slabImage ∪ (SlimStage74.empty Wc).facePoints ⊆
+theorem slimReq : (SlimStage74.empty Wc).slabImage ∪ (SlimStage74.empty Wc).facePoints ⊆
     interior (∅ : Set (SlimStage74.empty Wc).Base) := by
   change (∅ : Set PEmpty.{1}) ∪ ∅ ⊆ interior ∅
   simp
 
-def cutChoice_STR (Z : ZeroDomains Wc) : StageCutChoice74 (stageGeometry_STR Z) where
+def cutChoice (Z : ZeroDomains Wc) : StageCutChoice74 (stageGeometry Z) where
   K₃ := ∅
   D₃ := ∅
-  C₂ := edgeC2_STR
-  C₁ := circleC1_STR
+  C₂ := edgeC2
+  C₁ := circleC1
   edgeBaseOpen := ⊤
   circleBaseOpen := ⊤
   K₃_compact := isCompact_empty
   D₃_compact := isCompact_empty
   D₃_eq := (empty_inter _).symm
-  K₃_req := slimReq_STR
+  K₃_req := slimReq
   K₃_faces := by
     change Disjoint (frontier (∅ : Set PEmpty.{1})) (∅ : Set PEmpty.{1})
     simp
   C₂_sub := fun _ _ => trivial
   C₁_sub := fun _ _ => trivial
-  edgeBaseOpen_empty := fun h => absurd h edgeC2_nonempty_STR
+  edgeBaseOpen_empty := fun h => absurd h edgeC2_nonempty
 
-theorem edgeFacts_proper_STR (Z : ZeroDomains Wc)
-    (K : Set (cutChoice_STR Z).edgeBaseOpen) (hK : IsCompact K) :
-    IsCompact (Subtype.val '' {x : (cutChoice_STR Z).edgeSource |
-      (stageGeometry_STR Z).edge.restrictProj (cutChoice_STR Z).edgeBaseOpen x ∈ K ∧
-        (cutChoice_STR Z).edgeHeight x ≤ (stageGeometry_STR Z).edge.level}) := by
+theorem edgeFacts_proper (Z : ZeroDomains Wc)
+    (K : Set (cutChoice Z).edgeBaseOpen) (hK : IsCompact K) :
+    IsCompact (Subtype.val '' {x : (cutChoice Z).edgeSource |
+      (stageGeometry Z).edge.restrictProj (cutChoice Z).edgeBaseOpen x ∈ K ∧
+        (cutChoice Z).edgeHeight x ≤ (stageGeometry Z).edge.level}) := by
   have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
-  convert edgeProper_STR _ hK' using 1
+  convert edgeProper _ hK' using 1
   ext y
   constructor
   · rintro ⟨x, ⟨hk, hh⟩, rfl⟩
-    exact ⟨(stageGeometry_STR Z).edge.restrictParent_le _ x.2, ⟨_, hk, rfl⟩, hh⟩
+    exact ⟨(stageGeometry Z).edge.restrictParent_le _ x.2, ⟨_, hk, rfl⟩, hh⟩
   · rintro ⟨hy, ⟨k, hk, hkv⟩, hh⟩
-    refine ⟨⟨y, (stageGeometry_STR Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, hh⟩, rfl⟩
-    have : (stageGeometry_STR Z).edge.restrictProj (cutChoice_STR Z).edgeBaseOpen
-        ⟨y, (stageGeometry_STR Z).edge.mem_restrictParent_of hy trivial⟩ = k :=
+    refine ⟨⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, hh⟩, rfl⟩
+    have : (stageGeometry Z).edge.restrictProj (cutChoice Z).edgeBaseOpen
+        ⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩ = k :=
       Subtype.ext hkv.symm
     rw [this]
     exact hk
 
-theorem edgeFacts_fibre_STR (Z : ZeroDomains Wc) (c : (cutChoice_STR Z).edgeBaseOpen) :
+theorem edgeFacts_fibre (Z : ZeroDomains Wc) (c : (cutChoice Z).edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → Wc.Carrier, IsSmoothEmbedding (𝓡∂ 2) Wc.model ∞ φ ∧
-      range φ = Subtype.val '' {x : (cutChoice_STR Z).edgeSource |
-        (stageGeometry_STR Z).edge.restrictProj (cutChoice_STR Z).edgeBaseOpen x = c ∧
-          (cutChoice_STR Z).edgeHeight x ≤ (stageGeometry_STR Z).edge.level} := by
+      range φ = Subtype.val '' {x : (cutChoice Z).edgeSource |
+        (stageGeometry Z).edge.restrictProj (cutChoice Z).edgeBaseOpen x = c ∧
+          (cutChoice Z).edgeHeight x ≤ (stageGeometry Z).edge.level} := by
   let v : EuclideanSpace ℝ (Fin 1) := c.val
-  refine ⟨fun w => edgeToW_STR (cellPt_STR w (v 0)), edgeSlice_embedding_STR (v 0), ?_⟩
-  rw [range_edgeSlice_STR]
+  refine ⟨fun w => edgeToW (cellPt w (v 0)), edgeSlice_embedding (v 0), ?_⟩
+  rw [range_edgeSlice]
   ext y
   constructor
   · rintro ⟨hy, ht, h1⟩
-    refine ⟨⟨y, (stageGeometry_STR Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
+    refine ⟨⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
     apply Subtype.ext
-    change edgeProj_STR ⟨y, hy⟩ = v
-    rw [edgeProj_eq_single_STR hy, ht]
+    change edgeProj ⟨y, hy⟩ = v
+    rw [edgeProj_eq_single hy, ht]
     ext i
     fin_cases i
     simp
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
-    have hy : x.val ∈ edgeParent_STR := (stageGeometry_STR Z).edge.restrictParent_le _ x.2
+    have hy : x.val ∈ edgeParent := (stageGeometry Z).edge.restrictParent_le _ x.2
     refine ⟨hy, ?_, hh⟩
-    have h0 : (edgeProj_STR ⟨x.val, hy⟩) 0 = v 0 :=
+    have h0 : (edgeProj ⟨x.val, hy⟩) 0 = v 0 :=
       congrArg (fun k => (k.val : EuclideanSpace ℝ (Fin 1)) 0) hc
-    rw [edgeProj_val_STR] at h0
+    rw [edgeProj_val] at h0
     exact h0
 
-theorem edgeFacts_STR (Z : ZeroDomains Wc) :
-    EdgeCutFacts74 (stageGeometry_STR Z) (cutChoice_STR Z) where
-  rank_two x hx := rank_two_restrict_STR edgeStage_STR ⊤ x (edgeRank_two_STR _ hx)
-  proper := edgeFacts_proper_STR Z
-  fibre_disk := edgeFacts_fibre_STR Z
-  cbase_compact := cbase_compact_STR
-  cbase_domain := cbase_domain_STR
+theorem edgeFacts (Z : ZeroDomains Wc) :
+    EdgeCutFacts74 (stageGeometry Z) (cutChoice Z) where
+  rank_two x hx := rank_two_restrict edgeStage ⊤ x (edgeRank_two _ hx)
+  proper := edgeFacts_proper Z
+  fibre_disk := edgeFacts_fibre Z
+  cbase_compact := cbase_compact
+  cbase_domain := cbase_domain
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

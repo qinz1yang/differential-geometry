@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
+import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 
 set_option autoImplicit false
 noncomputable section

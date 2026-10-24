@@ -23,7 +23,7 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem cfs08_of_scale_ratio_KA3 (S St : Set H) (hSSt : S ⊆ St) (r : H → ℝ)
+theorem of_scale_ratio (S St : Set H) (hSSt : S ⊆ St) (r : H → ℝ)
     (hr : ∀ x ∈ S, 0 < r x) (k : ℕ) (plane : H → Submodule ℝ H)
     [∀ x, FiniteDimensional ℝ (plane x)] (hdim : ∀ x ∈ S, Module.finrank ℝ (plane x) = k)
     {L' δc : ℝ} (hL' : 1 ≤ L')
@@ -75,7 +75,7 @@ theorem fc27SlimSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
   have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity
   nlinarith
 
-theorem cfs08_first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
+theorem first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
     (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
     (hdim : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7, Module.finrank ℝ (plane x) = 2)
@@ -92,8 +92,8 @@ theorem cfs08_first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLs
         (scaleRadius (cgpScaleTag L Z) sg y) →
       ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ δc * scaleRadius (cgpScaleTag L Z) sg x ∧
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  obtain ⟨hr, -, hmc⟩ := fc04_first_cloud_scale L Z hsg.le hLsg
-  refine cfs08_of_scale_ratio_KA3 _ _ (image_mono (fc04Set_mono L Z (by norm_num))) _ ?_ 2
+  obtain ⟨hr, -, hmc⟩ := first_cloud_scale L Z hsg.le hLsg
+  refine of_scale_ratio _ _ (image_mono (fc04Set_mono L Z (by norm_num))) _ ?_ 2
     plane hdim hL' ?_ hδ hδsmall hcloud
   · rintro _ ⟨p, -, rfl⟩
     rw [hr]
@@ -101,7 +101,7 @@ theorem cfs08_first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLs
   · rintro x ⟨p, -, rfl⟩ y ⟨q, -, rfl⟩ hd
     exact hmc _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ (by rw [max_comm]; exact hd)
 
-theorem cfs08_edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8,
       cgpProjMap L Z (cgpQ2Tags L Z) (select x) = x)
@@ -124,13 +124,13 @@ theorem cfs08_edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   have hsub := image_mono (f := cgpProjMap L Z (cgpQ2Tags L Z))
     (fc27EdgeSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
-  have hmc := fc27_edge_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
-  refine cfs08_of_scale_ratio_KA3 _ _ hsub (fun x => sg * ρ (select x))
+  have hmc := edge_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
+  refine of_scale_ratio _ _ hsub (fun x => sg * ρ (select x))
     (fun x _ => mul_pos hsg (hρ _)) 1 plane hdim hL' ?_ hδ hδsmall hcloud
   intro x hx y hy hd
   exact hmc x (hsub hx) y (hsub hy) (by rw [max_comm]; exact hd)
 
-theorem cfs08_slim_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem slim_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8,
       cgpProjMap L Z (cgpQ3Tags L Z) (select x) = x)
@@ -153,8 +153,8 @@ theorem cfs08_slim_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   have hsub := image_mono (f := cgpProjMap L Z (cgpQ3Tags L Z))
     (fc27SlimSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
-  have hmc := fc27_slim_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
-  refine cfs08_of_scale_ratio_KA3 _ _ hsub (fun x => sg * ρ (select x))
+  have hmc := slim_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
+  refine of_scale_ratio _ _ hsub (fun x => sg * ρ (select x))
     (fun x _ => mul_pos hsg (hρ _)) 1 plane hdim hL' ?_ hδ hδsmall hcloud
   intro x hx y hy hd
   exact hmc x (hsub hx) y (hsub hy) (by rw [max_comm]; exact hd)

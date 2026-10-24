@@ -68,7 +68,7 @@ theorem gradientRicciSoliton_ricciReactionDefectAt_eq_zero_of_compact_of_finrank
     exact ((U.contMDiff.continuous.mul hweighted.continuous).add hinner.continuous).mul
       (Real.continuous_exp.comp f.contMDiff.continuous.neg)
   have hkint : Integrable k μ := by
-    exact Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hkcont (HasCompactSupport.of_compactSpace _)
   have hkformula (y : M) :
       k y =

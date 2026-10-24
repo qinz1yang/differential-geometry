@@ -17,7 +17,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open Classical in
 theorem compactDualCutBoundary_faceDisk_eq_local
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     compactDualCutBoundary M K hKM (.faceDisk s) =
       (boundaryComplex 2
         (derivedNeighborhoodCell (restrict M (convexHull ℝ (s.1 : Set E3))) s.1)).space := by
@@ -38,7 +38,7 @@ theorem compactDualCutBoundary_faceDisk_eq_local
 open Classical in
 theorem mem_compactTriangleGraph_faces_iff
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (s : Section34CompactSimplexIndex K 3) (r : Finset E3) :
+    (s : CompactSimplexIndex K 3) (r : Finset E3) :
     r ∈ (restrict (restrict K (section34CompactGraphSkeleton K))
       (restrict M (convexHull ℝ (s.1 : Set E3))).space).faces ↔
       r ∈ (restrict M (convexHull ℝ (s.1 : Set E3))).faces ∧ r ≠ s.1 := by
@@ -68,7 +68,7 @@ theorem mem_compactTriangleGraph_faces_iff
 open Classical in
 theorem compactDualFaceArc_eq_localTrace
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K) :
     let S := restrict M (convexHull ℝ (a.1.1.1 : Set E3))
     let H := restrict (restrict K (section34CompactGraphSkeleton K)) S.space
     compactDualCutCell M K hKM (.faceArc a) =
@@ -106,9 +106,9 @@ theorem compactDualFaceArc_eq_localTrace
 open Classical in
 theorem compactDualCutBoundary_faceDisk_eq_iUnion_faceArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     compactDualCutBoundary M K hKM (.faceDisk s) =
-      ⋃ (a : Section34CompactArcIndex K K) (_ : a.1.1 = s),
+      ⋃ (a : CompactArcIndex K K) (_ : a.1.1 = s),
         compactDualCutCell M K hKM (.faceArc a) := by
   let S := restrict M (convexHull ℝ (s.1 : Set E3))
   let H := restrict (restrict K (section34CompactGraphSkeleton K)) S.space
@@ -131,14 +131,14 @@ theorem compactDualCutBoundary_faceDisk_eq_iUnion_faceArc
     obtain ⟨v, hvs, hxv⟩ := mem_iUnion₂.mp hx
     have hvK : {v} ∈ K.faces := K.down_closed s.2.1
       (Finset.singleton_subset_iff.mpr hvs) (Finset.singleton_nonempty _)
-    let w : Section34CompactVertexIndex K K := ⟨{v}, hvK, Finset.card_singleton _,
+    let w : CompactVertexIndex K K := ⟨{v}, hvK, Finset.card_singleton _,
       convexHull_subset_section34CompactGraphSkeleton hvK (by simp)⟩
-    have hinc : Section34Incident w.1 s.1 := by
+    have hinc : Incident w.1 s.1 := by
       intro y hy
       have hyv : y = v := Finset.mem_singleton.mp hy
       subst y
       exact subset_convexHull ℝ _ hvs
-    let a : Section34CompactArcIndex K K := ⟨(s, w), hinc⟩
+    let a : CompactArcIndex K K := ⟨(s, w), hinc⟩
     refine mem_iUnion₂.mpr ⟨a, rfl, ?_⟩
     rw [compactDualFaceArc_eq_localTrace M K hKM a]
     simpa only [a, w, Finset.centroid_singleton, id_eq] using hxv

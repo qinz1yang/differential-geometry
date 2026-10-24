@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 
@@ -32,7 +33,7 @@ private local instance s16h_terminalLocallyCompact (H : ObservedHistory.{u})
     LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
   ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
 
-theorem NormalizedNeck.chart_isLocalDiffeomorph_C12X {M : Type*} [TopologicalSpace M]
+theorem NormalizedNeck.chart_isLocalDiffeomorph {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
     IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart :=
@@ -41,26 +42,26 @@ theorem NormalizedNeck.chart_isLocalDiffeomorph_C12X {M : Type*} [TopologicalSpa
     (fun x => immersionAt_mfderiv_injective (N.chart_smooth.isImmersion.isImmersionAt x))
     (by simp [Module.finrank_prod, ThreeSpace])
 
-theorem NormalizedNeck.normalizedMetric_eq_C12X {M : Type*} [TopologicalSpace M]
+theorem NormalizedNeck.normalizedMetric_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
     N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos h) N.chart
-      N.chart_isLocalDiffeomorph_C12X := by
+      N.chart_isLocalDiffeomorph := by
   apply SmoothRiemannianMetric.ext_inner
   intro x V W
   rw [N.normalized_inner, localPullMetric_inner, scaleMetric_inner]
 
-theorem NormalizedNeck.scalar_normalized_eq_C12X {M : Type*} [TopologicalSpace M]
+theorem NormalizedNeck.scalar_normalized_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
     (x : neckBuffer δ) :
     metricScalarAt N.normalizedMetric x = N.scale⁻¹ * metricScalarAt h (N.chart x) := by
-  rw [N.normalizedMetric_eq_C12X, metricScalarAt_localPullMetric_scaleMetric]
+  rw [N.normalizedMetric_eq, metricScalarAt_localPullMetric_scaleMetric]
 
-theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : ObservedHistory.{u}}
+theorem IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
-    (D : IncomingBackwardNeckDeep_C12X H i neck r θ) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
+    (D : IncomingBackwardNeckDeep H i neck r θ) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
     (hscale : neck.scale = (r ^ 2)⁻¹) (x : neckBuffer δ) (hx : x ∈ neckClosedTest δ) :
     |metricScalarAt (H.event i).terminal.metric (neck.chart x) * r ^ 2 - 1| ≤
       3 * ((240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ)) := by
@@ -72,9 +73,9 @@ theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : Observed
         x ≤ η :=
     fun m hm => hb 0 ⟨hθ, le_rfl⟩ x hx m (hm.trans hk)
   have hη0 : 0 ≤ η := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have h := abs_scalar_sub_le_of_cylFam_close_C12X (v := 0) (by norm_num) (neckBuffer δ)
+  have h := abs_scalar_sub_le_of_cylFam_close (v := 0) (by norm_num) (neckBuffer δ)
     (D.metric 0) x (by linarith) hsmall
-  rw [D.terminal_metric, neck.scalar_normalized_eq_C12X, hscale, inv_inv] at h
+  rw [D.terminal_metric, neck.scalar_normalized_eq, hscale, inv_inv] at h
   have hr : metricScalarAt (H.event i).terminal.metric (neck.chart x) * r ^ 2 - 1 =
       r ^ 2 * metricScalarAt (H.event i).terminal.metric (neck.chart x) - (1 - 0)⁻¹ := by
     norm_num [mul_comm]
@@ -89,10 +90,10 @@ theorem IncomingBackwardNeckDeep_C12X.abs_scalar_ratio_sub_le_C12X {H : Observed
     nlinarith
   linarith
 
-theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le_C12X {H : ObservedHistory.{u}}
+theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {θ : ℝ}
-    (D : IncomingBackwardNeckDeep_C12X H i (R.neck b.1.1) (R.nominalRadius ⟨b.1.1⟩) θ)
+    (D : IncomingBackwardNeckDeep H i (R.neck b.1.1) (R.nominalRadius ⟨b.1.1⟩) θ)
     (hk : 2 ≤ R.order b.1.1) (hδ : R.delta b.1.1 ≤ 1 / 2) :
     |(R.static b).neck.scale * (R.nominalRadius ⟨b.1.1⟩) ^ 2 - 1| ≤
       3 * ((240 * 3 * R.delta b.1.1 + R.delta b.1.1 * (2 * (1 - 0))⁻¹) /
@@ -113,7 +114,7 @@ theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le_C12X {H : ObservedHist
     change -(R.delta b.1.1)⁻¹ ≤ (if b.1.2 then 1 else -1) * (1 + (0 : ℝ)) ∧
       (if b.1.2 then 1 else -1) * (1 + (0 : ℝ)) ≤ (R.delta b.1.1)⁻¹
     split_ifs <;> constructor <;> linarith
-  have h := D.abs_scalar_ratio_sub_le_C12X hk hδ (R.scale_eq b.1.1) x1 hx1c
+  have h := D.abs_scalar_ratio_sub_le hk hδ (R.scale_eq b.1.1) x1 hx1c
   have hq : (R.static b).neck.scale =
       metricScalarAt (H.event i).terminal.metric ((R.neck b.1.1).chart x1) := by
     rw [(R.static b).neck.scale_scalar, ← hmark, hchart]
@@ -156,7 +157,7 @@ private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     le_mul_of_one_le_left (inv_pos.mpr hR).le (by linarith)
   refine ⟨hR, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
+theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     {θ : ℝ} (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∃ δ₁ : ℝ, 0 < δ₁ ∧
     ∀ {H : RetainedCoreHistory.{u}} {p₀ pp : CutoffParameters} {δbound ρbound : ℝ}
@@ -165,11 +166,11 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
       p ≤ p₀.modelOrder →
     ∀ {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
       {y : (H.stage k).Carrier} {t Dw θw : ℝ}, t ∈ Ioo (H.time k) s →
-    ∀ (d : H.WindowDatum_C12X records k y t Dw θw), t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
-    ∀ (D : IncomingBackwardNeckDeep_C12X H.toHistory d.j ((records d.j).neck d.b.1.1)
+    ∀ (d : H.WindowDatum records k y t Dw θw), t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
+    ∀ (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
         ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
-      (Sv : H.toHistory.SpliceSurvivor_C12X D k d.hl)
-      (P : H.toHistory.SurvivorNeckPackage_C12X k Gk Sv.first Sv.hle) (u : Sv.U)
+      (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+      (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
       (ys : neckBuffer ((records d.j).static d.b).delta),
       0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹ →
       (Sv.Ψ u).val = y →
@@ -181,13 +182,13 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
         ∃ hw : w ∈ Sv.U, ∀ q ≤ p,
           metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
               (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
-            (((cylFam_C12X τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
+            (((cylFam τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
               Sv.U)
-            (((cylFam_C12X τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
+            (((cylFam τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
               Sv.U) ⟨w, hw⟩ < η) →
-      H.toHistory.HistoryStrongNeckFull_C12X k Gk ε y t := by
+      H.toHistory.HistoryStrongNeckFull k Gk ε y t := by
   have hμ : 0 < (θ - 1) / 2 := by linarith only [hθ]
-  obtain ⟨η₂, hη₂, p₂, hTF⟩ := exists_strongNeck_of_two_frames_C12X.{u} hε hε11 hμ hθ₀
+  obtain ⟨η₂, hη₂, p₂, hTF⟩ := exists_strongNeck_of_two_frames.{u} hε hε11 hμ hθ₀
   have hθ0 : 0 < θ := by linarith only [hθ]
   set ϑ : ℝ := (θ - 1) / (4 * θ) with hϑdef
   have hϑ0 : 0 < ϑ := div_pos (by linarith only [hθ]) (by linarith only [hθ0])
@@ -228,7 +229,7 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
   have horder : max p₂ 2 ≤ (records d.j).order d.b.1.1 :=
     (Nat.le_add_right _ _).trans hk2
   have hqr : |d.scale * ((records d.j).nominalRadius ⟨d.b.1.1⟩) ^ 2 - 1| ≤ η :=
-    ((records d.j).abs_static_scale_mul_sub_le_C12X d.b D
+    ((records d.j).abs_static_scale_mul_sub_le d.b D
       ((Nat.le_max_right p₂ 2).trans horder) (by linarith only [hδαη, hη8])).trans
       (s16h_err_le hη8 hδα0 hδαη)
   have hq0 : 0 < d.scale := d.scale_pos

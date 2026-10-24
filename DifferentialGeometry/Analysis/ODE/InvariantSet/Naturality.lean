@@ -66,7 +66,7 @@ theorem ContinuousLinearEquiv.image_posTangentConeAt
 
 theorem VectorFieldTangentTo.pushForwardVectorField
     {f : ℝ → E → E} {C : Set E} (h : VectorFieldTangentTo f C) (e : E ≃L[ℝ] F) :
-    VectorFieldTangentTo (pushForwardVectorField e f) (e '' C) := by
+    VectorFieldTangentTo (ODE.pushForwardVectorField e f) (e '' C) := by
   intro t y hy
   obtain ⟨x, hx, rfl⟩ := hy
   simpa using ContinuousLinearEquiv.mapsTo_posTangentConeAt e (h t x hx)
@@ -74,7 +74,7 @@ theorem VectorFieldTangentTo.pushForwardVectorField
 theorem IsIntegralCurveOn.pushForwardVectorField
     {f : ℝ → E → E} {s : Set ℝ} {gamma : ℝ → E}
     (h : IsIntegralCurveOn gamma f s) (e : E ≃L[ℝ] F) :
-    IsIntegralCurveOn (fun t ↦ e (gamma t)) (pushForwardVectorField e f) s := by
+    IsIntegralCurveOn (fun t ↦ e (gamma t)) (ODE.pushForwardVectorField e f) s := by
   intro t ht
   simpa [Function.comp_def] using
     (e.toContinuousLinearMap.hasFDerivAt (x := gamma t)).comp_hasDerivWithinAt t (h t ht)
@@ -82,7 +82,7 @@ theorem IsIntegralCurveOn.pushForwardVectorField
 theorem IsIntegralCurve.pushForwardVectorField
     {f : ℝ → E → E} {gamma : ℝ → E}
     (h : IsIntegralCurve gamma f) (e : E ≃L[ℝ] F) :
-    IsIntegralCurve (fun t ↦ e (gamma t)) (pushForwardVectorField e f) := by
+    IsIntegralCurve (fun t ↦ e (gamma t)) (ODE.pushForwardVectorField e f) := by
   intro t
   simpa [Function.comp_def] using
     (e.toContinuousLinearMap.hasFDerivAt (x := gamma t)).comp_hasDerivAt t (h t)
@@ -90,7 +90,7 @@ theorem IsIntegralCurve.pushForwardVectorField
 theorem IsIntegralCurveAt.pushForwardVectorField
     {f : ℝ → E → E} {gamma : ℝ → E} {t₀ : ℝ}
     (h : IsIntegralCurveAt gamma f t₀) (e : E ≃L[ℝ] F) :
-    IsIntegralCurveAt (fun t ↦ e (gamma t)) (pushForwardVectorField e f) t₀ := by
+    IsIntegralCurveAt (fun t ↦ e (gamma t)) (ODE.pushForwardVectorField e f) t₀ := by
   filter_upwards [h] with t ht
   simpa [Function.comp_def] using
     (e.toContinuousLinearMap.hasFDerivAt (x := gamma t)).comp_hasDerivAt t ht
@@ -138,7 +138,7 @@ theorem vectorFieldTangentTo_pushForwardVectorField_iff
 theorem IsForwardInvariantForODEOn.pushForwardVectorField
     {f : ℝ → E → E} {C : Set E} {J : Set ℝ}
     (h : IsForwardInvariantForODEOn f C J) (e : E ≃L[ℝ] F) :
-    IsForwardInvariantForODEOn (pushForwardVectorField e f) (e '' C) J := by
+    IsForwardInvariantForODEOn (ODE.pushForwardVectorField e f) (e '' C) J := by
   intro a b hab hJ gamma hgamma hgammaa
   have hback : IsIntegralCurveOn (fun t ↦ e.symm (gamma t)) f (Icc a b) := by
     simpa using IsIntegralCurveOn.pushForwardVectorField hgamma e.symm
@@ -161,7 +161,7 @@ theorem isForwardInvariantForODEOn_pushForwardVectorField_iff
 
 theorem IsForwardInvariantForODE.pushForwardVectorField
     {f : ℝ → E → E} {C : Set E} (h : IsForwardInvariantForODE f C) (e : E ≃L[ℝ] F) :
-    IsForwardInvariantForODE (pushForwardVectorField e f) (e '' C) :=
+    IsForwardInvariantForODE (ODE.pushForwardVectorField e f) (e '' C) :=
   isForwardInvariantForODEOn_univ.mp
     ((isForwardInvariantForODEOn_univ.mpr h).pushForwardVectorField e)
 

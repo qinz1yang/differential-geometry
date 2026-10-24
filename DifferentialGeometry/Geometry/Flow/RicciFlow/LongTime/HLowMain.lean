@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +25,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {dom : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {mp : (t : ℝ) → st ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
 
-theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
+theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
       (∀ t, st ≤ t → riemannianBallOf Hm.metric Hm.basepoint (2 * (acc t)⁻¹) ⊆ dom t) ∧
       (∀ t (ht : st ≤ t),
@@ -47,9 +49,9 @@ theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
   have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := isOpen_riemannianBallOf Hm.metric y (r / 2)
   have hSR : riemannianBallOf Hm.metric y (r / 2) ⊆ riemannianClosedBallOf Hm.metric y (r / 2) :=
     fun z hz => (show riemannianEDistOf Hm.metric y z < ENNReal.ofReal (r / 2) from hz).le
-  have h1 := image_volume_lower_S100 hst hD t ht y hy (R := r / 2) (by linarith) hδ hS hSR
-  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
-  have hsub := closedBall_subset_buffer_O27 hD t ht y hy hrn
+  have h1 := image_volume_lower hst hD t ht y hy (R := r / 2) (by linarith) hδ hS hSR
+  obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
+  have hsub := closedBall_subset_buffer hD t ht y hy hrn
   have hy2 : y ∈ (dom t : Set Hm.Carrier) :=
     hD.2.2.1 t ht (riemannianBallOf_mono _ _ (by linarith) hy)
   set gb := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t) with hgb
@@ -67,7 +69,7 @@ theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
       mfderiv_comp x hmd (hasMFDerivAt_subtype_val (I := 𝓡 3) (dom t) x).mdifferentiableAt
     rw [hcomp]
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-    have hup := bufferedMap_metric_upper_O27 hst hD t ht x.val (hsub hx) v
+    have hup := bufferedMap_metric_upper hst hD t ht x.val (hsub hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x.val v
     have hacc : acc t ≤ 1 / 8 := hδ
     change gb.inner _ _ _ ≤ _ at hup
@@ -87,15 +89,15 @@ theorem ball_image_volume_lower_S114 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
 
 end Image
 
-theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem HLOW {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH) (αH : ℝ → ℝ)
       (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
       (mapH : (t : ℝ) → sH ≤ t → H.Carrier → (postStage F.observation t).Carrier),
       (∀ t, sH ≤ t → 0 < αH t) → (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αH t < ε) →
-      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 ΩH t)) →
-      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 ΩH t => mapH t ht x)) →
-      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice_CX5 ΩH t) →
+      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) →
+      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice ΩH t => mapH t ht x)) →
+      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
           ckErr_O21 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
@@ -106,9 +108,9 @@ theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hsH.trans_le ht)) (postMetric F.observation t)) (mapH t ht y) r := by
   intro H sH hsH αH ΩH mapH hpos hdec hsm hemb hball hck R
-  have hD : ((∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 ΩH t)) ∧
-      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 ΩH t => mapH t ht x)) ∧
-      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice_CX5 ΩH t) ∧
+  have hD : ((∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) ∧
+      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice ΩH t => mapH t ht x)) ∧
+      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) ∧
       (∀ t (ht : sH ≤ t),
         let h := H.metric; let error := fun p : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
@@ -120,10 +122,10 @@ theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αH t < ε)) :=
     ⟨hsm, hemb, hball, fun t ht => by intro h error k hk p hp; exact hck t ht k hk p hp,
       hpos, hdec⟩
-  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv_O27 hsH hD (hUp_O27 hsH hD)
-    (hLow_O27 hsH hD (hC0_O27 hsH hD))
-  obtain ⟨T₂, -, hT₂⟩ := accuracy_inv_large_O27 hD (max R 8)
-  obtain ⟨v, hv, hvol⟩ := exists_uniform_ball_volume_S114 H R (ρ := c₀ / 2) (by positivity)
+  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv hsH hD (hUp hsH hD)
+    (hLow hsH hD (hC0 hsH hD))
+  obtain ⟨T₂, -, hT₂⟩ := accuracy_inv_large hD (max R 8)
+  obtain ⟨v, hv, hvol⟩ := exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
   refine ⟨2 / 3 * v / 27, by positivity, max T₁ T₂, fun t ht hTt y hy => ?_⟩
   have hn := hT₂ t ((le_max_right _ _).trans hTt)
   have hn8 : (8 : ℝ) ≤ (αH t)⁻¹ := (le_max_right _ _).trans hn
@@ -134,13 +136,13 @@ theorem HLOW_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hyB : y ∈ riemannianBallOf H.metric H.basepoint (αH t)⁻¹ :=
     riemannianBallOf_mono _ _ hnR hy
   obtain ⟨hlow, hup, -⟩ := hT t ht ((le_max_left _ _).trans hTt) y hyB
-  obtain ⟨r, hr, hcr, hcr1, hr8⟩ := exists_curvatureRadius_real_S114 _ _ hc₀ hlow hup
+  obtain ⟨r, hr, hcr, hcr1, hr8⟩ := exists_curvatureRadius_real _ _ hc₀ hlow hup
   refine ⟨r, hr, hcr, ?_⟩
   have hr3 : r ≤ 3 := by nlinarith
   have hr27 : r ^ 3 ≤ 27 := by
     calc r ^ 3 ≤ 3 ^ 3 := pow_le_pow_left₀ hr.le hr3 3
       _ = 27 := by norm_num
-  have hB := ball_image_volume_lower_S114 hsH hD t ht y hyB hδ hr (by linarith)
+  have hB := ball_image_volume_lower hsH hD t ht y hyB hδ hr (by linarith)
   have hmono : riemannianBallOf H.metric y (c₀ / 2) ⊆ riemannianBallOf H.metric y (r / 2) :=
     riemannianBallOf_mono _ _ (by linarith)
   refine le_trans ?_ hB

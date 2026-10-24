@@ -1,6 +1,7 @@
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 
 set_option autoImplicit false
 

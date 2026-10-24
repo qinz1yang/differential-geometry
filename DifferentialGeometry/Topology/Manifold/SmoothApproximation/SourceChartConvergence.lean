@@ -150,8 +150,7 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
         change j.symm ((extChartAt J q).symm (extChartAt J q (hs n ((extChartAt I p).symm y))))
           ∈ (extChartAt I p).source at h
         rwa [(extChartAt J q).left_inv (hsrc hy)] at h
-    ·
-      obtain ⟨D', hD', hDD', hD'U, hD'c⟩ :=
+    · obtain ⟨D', hD', hDD', hD'U, hD'c⟩ :=
         exists_open_between_and_isCompact_closure hD (hU q) hDU
       have hcap := (hconv p q (closure D') hD'c (hpiece q _ hD'c hD'U).1
         (hpiece q _ hD'c hD'U).2).1

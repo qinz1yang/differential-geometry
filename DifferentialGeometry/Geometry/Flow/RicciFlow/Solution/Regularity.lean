@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow
@@ -183,7 +184,6 @@ theorem ricciRegularityOfSolution
       rm04_cont := hS.rm04Cont
       ricci_norm_space := hS.ricciNormSpace
       ricci_norm_grad := hS.ricciNormGrad }
-
 
 omit [SigmaCompactSpace M] in
 theorem ricciEvolutionOfSolution
@@ -648,7 +648,7 @@ theorem ricciLapOfSolution
       ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (f t) := by
     intro t
     simpa [f, A] using
-      DifferentialGeometry.Geometry.Curvature.norm02_smooth (I := I) (M := M) (S.base.metric t)
+      DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M) (S.base.metric t)
         (S.ricci t)
   let du : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=

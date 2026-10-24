@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalPacketsOnBFRZ.frontier_zero_sublevel_OCX
+theorem LocalPacketsOnBFRZ.frontier_zero_sublevel
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ}
     (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
@@ -48,7 +48,7 @@ theorem LocalPacketsOnBFRZ.frontier_zero_sublevel_OCX
     ⟨((hO'sm.contMDiffAt (hO'o.mem_nhds (hlevel q hq))).of_le (by norm_num)),
       mfderiv_ne_zero_of_gradFun_ne_zero _ (hne q (hlevel q hq))⟩
 
-theorem LocalPacketsOnBFRZ.zero_face_standard_param_OCX
+theorem LocalPacketsOnBFRZ.zero_face_standard_param
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ}
     (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
@@ -57,8 +57,8 @@ theorem LocalPacketsOnBFRZ.zero_face_standard_param_OCX
       range e = {x | (P.zero.zero c hc).radial x = a}) ∨
     (∃ e : Topology.Torus → X, IsSmoothEmbedding torusModel I3 ∞ e ∧
       range e = {x | (P.zero.zero c hc).radial x = a}) := by
-  have hfr := P.frontier_zero_sublevel_OCX hc ha
-  have hA := P.isClosed_zero_sublevel_BFZD hc a
+  have hfr := P.frontier_zero_sublevel hc ha
+  have hA := P.isClosed_zero_sublevel hc a
   rcases P.zero_sublevel_types c hc a ha with h | h | h | h | h
   · obtain ⟨-, hN, ⟨D⟩, -⟩ := h
     refine Or.inl ⟨?_⟩
@@ -66,15 +66,15 @@ theorem LocalPacketsOnBFRZ.zero_face_standard_param_OCX
     have h2 : range D.symm = univ := D.symm.toEquiv.surjective.range_eq
     rw [h2] at h1
     exact h1
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param_ZSP35 hA
-    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere_ZSP35 he
+  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
+    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere he
     exact Or.inr (Or.inl ⟨_, he', (hr'.trans hr).trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param_ZSP35 hA
+  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
     exact Or.inr (Or.inr ⟨e, he, hr.trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param_ZSP35 hA
-    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere_ZSP35 he
+  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
+    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere he
     exact Or.inr (Or.inl ⟨_, he', (hr'.trans hr).trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param_ZSP35 hA
+  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
     exact Or.inr (Or.inr ⟨e, he, hr.trans hfr⟩)
 
 end DifferentialGeometry.Geometry.Collapse

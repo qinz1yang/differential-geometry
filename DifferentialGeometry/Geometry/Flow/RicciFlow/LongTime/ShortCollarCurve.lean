@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,10 +18,10 @@ open private exceptional_mem_inner_window actual_window_quad_bounds exists_windo
 
 universe u
 
-local instance instContinuousSMulThreeSpace_C11SP : ContinuousSMul ℝ ThreeSpace :=
+local instance instContinuousSMulThreeSpace : ContinuousSMul ℝ ThreeSpace :=
   IsBoundedSMul.continuousSMul
 
-theorem pi_div_four_le_transitionStart_div_C11SP :
+theorem pi_div_four_le_transitionStart_div :
     Real.pi / 4 ≤ StandardCap.transitionStart / Real.sqrt 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
@@ -33,7 +34,7 @@ theorem pi_div_four_le_transitionStart_div_C11SP :
   rw [le_div_iff₀ hs0, StandardCap.transitionStart, hdiv]
   nlinarith
 
-theorem transitionStart_div_le_pi_div_two_C11SP :
+theorem transitionStart_div_le_pi_div_two :
     StandardCap.transitionStart / Real.sqrt 2 ≤ Real.pi / 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
@@ -43,7 +44,7 @@ theorem transitionStart_div_le_pi_div_two_C11SP :
   rw [div_le_iff₀ hs0, StandardCap.transitionStart, hdiv]
   nlinarith
 
-theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
+theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
     (hK : Real.pi / 2 ≤ K) : r / K ≤ StandardCap.warpingFunction r := by
   have hpi := Real.pi_pos
   have hKpos : 0 < K := lt_of_lt_of_le (by positivity) hK
@@ -53,7 +54,7 @@ theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
   · rw [StandardCap.warpingFunction_eq_sqrt_two_mul_sin hrs]
     have hy0 : 0 ≤ r / Real.sqrt 2 := div_nonneg hr.le hs0.le
     have hy1 : r / Real.sqrt 2 ≤ Real.pi / 2 :=
-      (div_le_div_of_nonneg_right hrs hs0.le).trans transitionStart_div_le_pi_div_two_C11SP
+      (div_le_div_of_nonneg_right hrs hs0.le).trans transitionStart_div_le_pi_div_two
     have hj := Real.mul_le_sin hy0 hy1
     have h3 : Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) = 2 * r / Real.pi := by
       field_simp
@@ -64,7 +65,7 @@ theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
       _ = Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) := h3.symm
       _ ≤ Real.sqrt 2 * Real.sin (r / Real.sqrt 2) := mul_le_mul_of_nonneg_left hj hs0.le
   · have hang : Real.pi / 4 ≤ StandardCap.angle r :=
-      pi_div_four_le_transitionStart_div_C11SP.trans
+      pi_div_four_le_transitionStart_div.trans
         ((StandardCap.angle_eq_div_sqrt_two le_rfl).symm.le.trans (StandardCap.monotone_angle hrs))
     have hsin : Real.sin (Real.pi / 4) ≤ Real.sin (StandardCap.angle r) :=
       Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith) (StandardCap.angle_le_pi_div_two r) hang
@@ -76,7 +77,7 @@ theorem warpingFunction_ge_div_C11SP {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
     calc r / K ≤ 1 := (div_le_one hKpos).mpr hrK
       _ ≤ _ := hw1
 
-theorem norm_sq_le_metric_C11SP {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
+theorem norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
     (hK : Real.pi / 2 ≤ K) :
     ‖v‖ ^ 2 ≤ K ^ 2 * StandardCap.metric.inner y v v := by
   have hpi := Real.pi_pos
@@ -91,7 +92,7 @@ theorem norm_sq_le_metric_C11SP {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ 
     have hlow := DifferentialGeometry.Geometry.Riemannian.radialBilinearField_lower_bound
       StandardCap.warpingFunction hy v
     rw [← StandardCap.metric_inner_of_ne_zero hy] at hlow
-    have hw := warpingFunction_ge_div_C11SP hr hyK hK
+    have hw := warpingFunction_ge_div hr hyK hK
     have hq0 : 1 / K ≤ StandardCap.warpingFunction ‖y‖ / ‖y‖ := by
       rw [le_div_iff₀ hr, one_div_mul_eq_div]
       exact hw
@@ -107,7 +108,7 @@ theorem norm_sq_le_metric_C11SP {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ 
     calc ‖v‖ ^ 2 = K ^ 2 * ((1 / K) ^ 2 * ‖v‖ ^ 2) := by field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_left h1 (sq_nonneg K)
 
-theorem norm_add_smul_sub_sq_C11SP (x z : ThreeSpace) (τ : ℝ) :
+theorem norm_add_smul_sub_sq (x z : ThreeSpace) (τ : ℝ) :
     ‖x + τ • (z - x)‖ ^ 2 =
       (1 - τ) * ‖x‖ ^ 2 + τ * ‖z‖ ^ 2 - τ * (1 - τ) * ‖z - x‖ ^ 2 := by
   have h1 : ‖x + τ • (z - x)‖ ^ 2 =
@@ -141,7 +142,7 @@ private theorem collarPath_radial_lower_bound_C11SP {a m q : ℝ}
   exact (pow_le_pow_iff_left₀ (by linarith only [hm1])
     (mul_nonneg (by linarith only [ha0]) hq0) two_ne_zero).mp hsq
 
-theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
+theorem collarPath_bounds {x z : ThreeSpace} {R m τ : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
     (hh : ‖z - x‖ ≤ 1) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
     m ≤ ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ ∧
@@ -176,7 +177,7 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
   have hq2 : ‖q‖ ^ 2 =
       (1 - τ) * ‖x‖ ^ 2 + τ * ‖z‖ ^ 2 - τ * (1 - τ) * h ^ 2 := by
     rw [hq_def, hh_def]
-    exact norm_add_smul_sub_sq_C11SP x z τ
+    exact norm_add_smul_sub_sq x z τ
   set a : ℝ := h ^ 2 * (τ * (1 - τ)) with ha_def
   have ha0 : 0 ≤ a := by
     rw [ha_def]
@@ -220,7 +221,7 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
             mul_le_mul_of_nonneg_right (by linarith only [ha1]) hh0
           linarith only [h2, h3]
 
-theorem hasDerivAt_cosParam_C11SP (t : ℝ) :
+theorem hasDerivAt_cosParam (t : ℝ) :
     HasDerivAt (fun t : ℝ => (1 - Real.cos (Real.pi * t)) / 2)
       (Real.pi * Real.sin (Real.pi * t) / 2) t := by
   have h1 : HasDerivAt (fun t : ℝ => Real.cos (Real.pi * t))
@@ -229,7 +230,7 @@ theorem hasDerivAt_cosParam_C11SP (t : ℝ) :
   convert (h1.const_sub 1).div_const 2 using 1
   ring
 
-theorem hasDerivAt_collarPath_C11SP (x z : ThreeSpace) (h τ : ℝ) :
+theorem hasDerivAt_collarPath (x z : ThreeSpace) (h τ : ℝ) :
     HasDerivAt (fun τ : ℝ => (1 + h ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x)))
       ((h ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) + (1 + h ^ 2 * (τ * (1 - τ))) • (z - x)) τ := by
   have h1 : HasDerivAt (fun τ : ℝ => τ * (1 - τ)) (1 * (1 - τ) + τ * (0 - 1)) τ :=
@@ -244,7 +245,7 @@ theorem hasDerivAt_collarPath_C11SP (x z : ThreeSpace) (h τ : ℝ) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_minimizing_curve_speed_C11SP
+theorem exists_minimizing_curve_speed
     (Q : OrientedThreeStage.{u}) (g : SmoothRiemannianMetric ThreeModel Q.Carrier)
     (p q : Q.Carrier) (hfin : riemannianEDistOf g p q ≠ ⊤) :
     ∃ (γ : ℝ → Q.Carrier) (c : ℝ), 0 ≤ c ∧
@@ -315,7 +316,7 @@ theorem exists_minimizing_curve_speed_C11SP
 
 local notation "𝒯" => StandardCap.transitionEnd
 
-theorem exists_collarPath_C11SP {x z : ThreeSpace} {R m : ℝ}
+theorem exists_collarPath {x z : ThreeSpace} {R m : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
     (hh : ‖z - x‖ ≤ 1) :
     ∃ p : ℝ → ThreeSpace, ContDiff ℝ ∞ p ∧ p 0 = x ∧ p 1 = z ∧
@@ -354,12 +355,12 @@ theorem exists_collarPath_C11SP {x z : ThreeSpace} {R m : ℝ}
     change (1 + ‖z - x‖ ^ 2 * (1 * (1 - 1))) • (x + (1 : ℝ) • (z - x)) = z
     simp
   · obtain ⟨hlo, hhi, hder⟩ :=
-      collarPath_bounds_C11SP hxR hzR hm1 hmx hmz hh (hθ0 t) (hθ1 t)
+      collarPath_bounds hxR hzR hm1 hmx hmz hh (hθ0 t) (hθ1 t)
     refine ⟨hlo, hhi, (Real.pi * Real.sin (Real.pi * t) / 2) •
       ((‖z - x‖ ^ 2 * (1 - 2 * θ t)) • (x + θ t • (z - x)) +
         (1 + ‖z - x‖ ^ 2 * (θ t * (1 - θ t))) • (z - x)), ?_, ?_⟩
-    · exact (hasDerivAt_collarPath_C11SP x z ‖z - x‖ (θ t)).scomp t
-        (hasDerivAt_cosParam_C11SP t)
+    · exact (hasDerivAt_collarPath x z ‖z - x‖ (θ t)).scomp t
+        (hasDerivAt_cosParam t)
     · have hth : |Real.pi * Real.sin (Real.pi * t) / 2| ≤ Real.pi / 2 := by
         rw [abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
         have h := mul_le_mul_of_nonneg_left (Real.abs_sin_le_one (Real.pi * t)) Real.pi_pos.le
@@ -367,7 +368,7 @@ theorem exists_collarPath_C11SP {x z : ThreeSpace} {R m : ℝ}
       rw [norm_smul, Real.norm_eq_abs]
       exact mul_le_mul hth hder (norm_nonneg _) (by positivity)
 
-theorem speed_arith_C11SP {sc S h K T c₀ : ℝ} (hsc : 0 < sc) (hc₀ : 0 ≤ c₀) (hK : 0 ≤ K)
+theorem speed_arith {sc S h K T c₀ : ℝ} (hsc : 0 < sc) (hc₀ : 0 ≤ c₀) (hK : 0 ≤ K)
     (hT : 0 ≤ T) (hS0 : 0 ≤ S) (hh2 : h ^ 2 ≤ 4 * (K ^ 2 * (sc * c₀ ^ 2)))
     (hS : sc * S ^ 2 ≤ 3 / 2 * (Real.pi / 2 * (h * T)) ^ 2) :
     S ≤ 4 * K * T * c₀ := by
@@ -392,7 +393,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem lift_deriv_norm_le_C11SP {E : MetricCutCapEvent P Q a s}
+theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
     (hε : ε ≤ 1 / 2) {γ : ℝ → Q.Carrier} {η : ℝ → standardCapWindow D} {t c₀ K : ℝ}
@@ -438,7 +439,7 @@ theorem lift_deriv_norm_le_C11SP {E : MetricCutCapEvent P Q a s}
         (fun (p : Q.Carrier) (v : ThreeSpace) => E.outputMetric.inner p v v)
         hpoint.symm hγD)
     have hquad := (actual_window_quad_bounds S hcanonical hε (η t) hD v).1
-    have hlow := norm_sq_le_metric_C11SP (v := v) hK hKpi
+    have hlow := norm_sq_le_metric (v := v) hK hKpi
     have hY0 := metric_inner_self_nonneg E.outputMetric (S.window (η t))
       (mfderiv ThreeModel ThreeModel S.window (η t) v)
     rw [hspeed] at hγspeed
@@ -462,7 +463,7 @@ theorem lift_deriv_norm_le_C11SP {E : MetricCutCapEvent P Q a s}
     have hc0 : 0 ≤ c₀ := by rw [hγspeed]; exact Real.sqrt_nonneg _
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (by positivity)] at h
 
-theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
+theorem short_lift (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b₀ : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b₀) (hcanonical : S.hasCanonicalWindow)
     (hε : ε ≤ 1 / 2) {x : standardCapWindow D} {q : Q.Carrier} {c : ℝ}
@@ -479,7 +480,7 @@ theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
   have hσ : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hsc
   have hfin : riemannianEDistOf E.outputMetric (S.window x) q ≠ ⊤ := ne_top_of_lt hlt
   obtain ⟨γ, c₀, hc₀, hγ, hγ0, hγ1, hspeed, hlen, hseg⟩ :=
-    exists_minimizing_curve_speed_C11SP Q E.outputMetric (S.window x) q hfin
+    exists_minimizing_curve_speed Q E.outputMetric (S.window x) q hfin
   have hd : riemannianEDistOf E.outputMetric (S.window x) q = ENNReal.ofReal c₀ := by
     have h := hseg 0 1 le_rfl zero_le_one le_rfl
     rw [hγ0, hγ1, sub_zero, mul_one] at h
@@ -544,7 +545,7 @@ theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
     have hnear : S.window ∘ η =ᶠ[𝓝 t] γ := by
       filter_upwards [hU.mem_nhds (hrange t ht)] with r hr
       exact (hη r hr).2
-    exact lift_deriv_norm_le_C11SP S hcanonical hε (hspeed t) (hη t (hrange t ht)).1 hnear
+    exact lift_deriv_norm_le S hcanonical hε (hspeed t) (hη t (hrange t ht)).1 hnear
       (hpoint t ht) ((hηR t ht).trans (by linarith)) hpi2 (lt_of_le_of_lt (hηR t ht) hRD)
   have hdisp : ‖(η 1).val - x.val‖ ≤ 2 * (𝒯 + 11) * (Real.sqrt S.neck.scale * c₀) := by
     have h := norm_image_sub_le_of_norm_deriv_le_segment' (a := (0 : ℝ)) (b := 1)
@@ -556,7 +557,7 @@ theorem short_lift_C11SP (E : MetricCutCapEvent P Q a s)
   exact ⟨c₀, η 1, hc₀, hd, hσc, (hpoint 1 ⟨zero_le_one, le_rfl⟩).trans hγ1,
     hηR 1 ⟨zero_le_one, le_rfl⟩, hdisp⟩
 
-theorem window_curve_of_path_C11SP (E : MetricCutCapEvent P Q a s)
+theorem window_curve_of_path (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
@@ -628,7 +629,7 @@ theorem window_curve_of_path_C11SP (E : MetricCutCapEvent P Q a s)
     rw [hsp, Real.sq_sqrt hY0]
     linarith
 
-theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
+theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
@@ -694,7 +695,7 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
   have hσsq : Real.sqrt (S b₀).neck.scale ^ 2 = (S b₀).neck.scale := Real.sq_sqrt hsc.le
   rw [← hxu] at hlt ⊢
   obtain ⟨c₀, z, hc₀, hd, hσc, hη1, hzR, hdisp⟩ :=
-    short_lift_C11SP E (S b₀) (hcanonical b₀) hε hc0 hx2 hRD h4c1 hlt
+    short_lift E (S b₀) (hcanonical b₀) hε hc0 hx2 hRD h4c1 hlt
   have hinj := (S b₀).window_smooth.isEmbedding.injective
   have hzTE : 𝒯 < ‖z.val‖ := by
     rcases hw with hprot | ⟨b₁, x', hx'1, _, hx'w⟩
@@ -712,7 +713,7 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
   have hhK : ‖z.val - x.val‖ < 2 * (𝒯 + 11) * c := lt_of_le_of_lt hdisp hKσ
   have hh1 : ‖z.val - x.val‖ ≤ 1 := by linarith only [hhK, hc1]
   have hm1 : 1 ≤ min ‖x.val‖ ‖z.val‖ := le_min (by linarith only [hTE1, hx1]) (by linarith only [hTE1, hzTE])
-  obtain ⟨p, hp, hp0, hp1, hpb⟩ := exists_collarPath_C11SP (R := 𝒯 + 10 + 2 * c)
+  obtain ⟨p, hp, hp0, hp1, hpb⟩ := exists_collarPath (R := 𝒯 + 10 + 2 * c)
     (by linarith only [hx2, hc0]) hzR hm1 (min_le_left _ _) (min_le_right _ _) hh1
   have hRK : 𝒯 + 10 + 2 * c ≤ 𝒯 + 11 := by linarith only [h4c1]
   have hphi (t : ℝ) : ‖p t‖ < D := by
@@ -732,7 +733,7 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
     have h2 : ‖z.val - x.val‖ * (𝒯 + 10 + 2 * c + 2) ≤ ‖z.val - x.val‖ * (𝒯 + 13) :=
       mul_le_mul_of_nonneg_left (by linarith only [h4c1]) (norm_nonneg _)
     exact mul_le_mul_of_nonneg_left h2 (by positivity)
-  obtain ⟨γ, hγ, hγ0, hγ1, hmap, hspeed⟩ := window_curve_of_path_C11SP E S hOld hcanonical hε
+  obtain ⟨γ, hγ, hγ0, hγ1, hmap, hspeed⟩ := window_curve_of_path E S hOld hcanonical hε
     hdisj b₀ hp (fun t => lt_of_lt_of_le (lt_min hx1 hzTE) (hpb t).1) hphi hder x z
     hp0 hp1
   refine ⟨γ, hγ, hγ0, hγ1.trans hη1, hmap, ?_⟩
@@ -744,13 +745,13 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
     linarith only [h]
   have hspeed' (t : ℝ) : riemannianCurveSpeed E.outputMetric γ t ≤
       4 * (𝒯 + 11) * (𝒯 + 13) * c₀ := by
-    exact speed_arith_C11SP hsc hc₀ hKpos.le (by linarith only [hTE0]) (riemannianCurveSpeed_nonneg _ _ _)
+    exact speed_arith hsc hc₀ hKpos.le (by linarith only [hTE0]) (riemannianCurveSpeed_nonneg _ _ _)
       hh2 (hspeed t)
   have hle : riemannianCurveELength E.outputMetric γ 0 1 ≤
       ∫⁻ _ in Icc (0 : ℝ) 1, ENNReal.ofReal (4 * (𝒯 + 11) * (𝒯 + 13) * c₀) := by
     unfold riemannianCurveELength
     exact lintegral_mono fun t => ENNReal.ofReal_le_ofReal (hspeed' t)
-  rw [setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one] at hle
+  rw [setLIntegral_const, Real.volume_Icc, sub_zero, _root_.ENNReal.ofReal_one, mul_one] at hle
   rw [hd, ← ENNReal.ofReal_mul (by positivity)]
   exact hle
 
@@ -758,7 +759,7 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-theorem hshort_of_collar_history_C11SP (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem hshort_of_collar_history (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
@@ -789,7 +790,7 @@ theorem hshort_of_collar_history_C11SP (H : ObservedHistory.{u}) (e : Fin H.even
           ENNReal.ofReal (4 * (StandardCap.transitionEnd + 11) *
             (StandardCap.transitionEnd + 13)) * riemannianEDistOf (H.event e).outputMetric
             ((H.event e).oldOutput u) ((H.event e).oldOutput w) :=
-  (H.event e).hshort_of_collar_C11SP S hOld hcanonical hε hD hdisj
+  (H.event e).hshort_of_collar S hOld hcanonical hε hD hdisj
 
 end ObservedHistory
 

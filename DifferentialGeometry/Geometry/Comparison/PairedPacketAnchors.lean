@@ -9,8 +9,8 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedComparisonPacket.injective_anchors
-    {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedComparisonPacket δ {q} a b)
+theorem PairedAngleComparison.injective_anchors
+    {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : δ < Real.pi / 2) : Function.Injective (Sum.elim a b) := by
   have hne := hpacket.not_mem_anchors (q := q) (by simp) hδ
   have hqa (i : ι) : q ≠ a i := fun h => hne (Or.inl ⟨i, h.symm⟩)
@@ -48,8 +48,8 @@ theorem PairedComparisonPacket.injective_anchors
       exact hcross i j hn (b i) (b j) (by simp) (by simp) h
     exact congrArg Sum.inr hij
 
-theorem PairedComparisonPacket.exists_positive_anchor_bounds [Finite ι]
-    {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedComparisonPacket δ {q} a b)
+theorem PairedAngleComparison.exists_positive_anchor_bounds [Finite ι]
+    {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : 0 < δ) (hδpi : δ < Real.pi / 2) :
     ∃ a₀ A : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧
       ∀ j : ι ⊕ ι, dist q (Sum.elim a b j) ∈ Icc a₀ A := by

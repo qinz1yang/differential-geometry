@@ -69,7 +69,7 @@ theorem exists_short_geodesics_of_metric_C2_eventually {U : Set E} (hU : IsOpen 
       _ ≤ ‖b i x - bInf x‖ + ‖bInf x‖ := norm_add_le _ _
       _ ≤ 1 + max B₀ 0 := add_le_add hd.le ((hB₀ x hx).trans (le_max_left _ _))
       _ = B := by rw [hB_def]; ring
-  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_metric_C2 hU'o
+  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_contDiff_two hU'o
     (b := fun k => b (k + N)) (bInf := bInf)
     (fun k => (hN (k + N) (Nat.le_add_left N k)).1.mono hU'U) (hbInf.mono hU'U)
     (fun k x hx => hcoQ (k + N) (Nat.le_add_left N k) x (hU'Q hx)) (fun x hx => hco x (hU'U hx))

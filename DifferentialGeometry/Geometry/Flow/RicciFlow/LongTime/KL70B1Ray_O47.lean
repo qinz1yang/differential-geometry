@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ray_of_isometry_O47 {X : Type u} [PseudoEMetricSpace X] (dX : X → X → ℝ≥0∞)
+theorem ray_of_isometry {X : Type u} [PseudoEMetricSpace X] (dX : X → X → ℝ≥0∞)
     (hd : ∀ a b, edist a b = dX a b) {ρ : ℝ} (hρ : 0 < ρ) (g : C(Ico (0 : ℝ) ρ, X))
     (hg : Isometry g) (Rf : X → ℝ)
     (hblow : Tendsto (fun t => Rf (g t)) (comap (Subtype.val : Ico (0 : ℝ) ρ → ℝ) (𝓝 ρ)) atTop)
@@ -64,7 +65,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem escape_ray_necks_O47
+theorem escape_ray_necks
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
     (htime : ∀ i y, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
@@ -140,7 +141,7 @@ theorem escape_ray_necks_O47
     P a s A Ctime Cgrad q htime hgradient x hQ hqQ hqlim halpha halpha1 heps hW hrho f hf r hr
     hrlim Pl F M hcanonical hradial hcompact hcapture hlower z hfinite hdist hhigh
   obtain ⟨γ, -, hγ0, hiso, hγblow, t₀, ht₀, ht₀ρ, hγnk⟩ :=
-    ray_of_isometry_O47 (riemannianEDistOf Pl.metric) (fun _ _ => rfl) hrho g hg
+    ray_of_isometry (riemannianEDistOf Pl.metric) (fun _ _ => rfl) hrho g hg
       (metricScalarAt Pl.metric) hblow (fun y => Nonempty (SpatialNeck Pl.metric alpha y)) hnecks
   exact ⟨hfin, γ, hγ0.trans hg0, hiso, hγblow, t₀, ht₀, ht₀ρ, hγnk⟩
 

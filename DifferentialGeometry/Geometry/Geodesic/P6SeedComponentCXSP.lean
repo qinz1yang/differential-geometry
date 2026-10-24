@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_seed_segment_of_compact_CXSP
+theorem exists_seed_segment_of_compact
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p x : M) {ρ : ℝ}

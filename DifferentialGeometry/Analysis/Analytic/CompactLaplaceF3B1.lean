@@ -45,7 +45,7 @@ section InnerClip
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-def innerClipCLM_F3B1 {R : ℝ} (hR : 0 < R) : E →L[ℝ] (E →ᵇ ℝ) :=
+def innerClipCLM {R : ℝ} (hR : 0 < R) : E →L[ℝ] (E →ᵇ ℝ) :=
   LinearMap.mkContinuous
     { toFun := fun a =>
         BoundedContinuousFunction.ofNormedAddCommGroup (fun y => inner ℝ a (clipF3B1 R y))
@@ -66,7 +66,7 @@ def innerClipCLM_F3B1 {R : ℝ} (hR : 0 < R) : E →L[ℝ] (E →ᵇ ℝ) :=
         (mul_le_mul_of_nonneg_left (norm_clipF3B1_le hR y) (norm_nonneg _))
 
 theorem innerClipCLM_F3B1_apply {R : ℝ} (hR : 0 < R) (a y : E) :
-    innerClipCLM_F3B1 hR a y = inner ℝ a (clipF3B1 R y) := rfl
+    innerClipCLM hR a y = inner ℝ a (clipF3B1 R y) := rfl
 
 end InnerClip
 
@@ -76,7 +76,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurab
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (μ : Measure E)
   [IsFiniteMeasureOnCompacts μ]
 
-def integralSmulCLM_F3B1 {g : E → F} (hg : Continuous g)
+def integralSmulCLM {g : E → F} (hg : Continuous g)
     (hc : HasCompactSupport g) : (E →ᵇ ℝ) →L[ℝ] F :=
   LinearMap.mkContinuous
     { toFun := fun h => ∫ y, h y • g y ∂μ
@@ -103,7 +103,7 @@ def integralSmulCLM_F3B1 {g : E → F} (hg : Continuous g)
 
 omit [CompleteSpace F] in
 theorem integralSmulCLM_F3B1_apply {g : E → F} (hg : Continuous g) (hc : HasCompactSupport g)
-    (h : E →ᵇ ℝ) : integralSmulCLM_F3B1 μ hg hc h = ∫ y, h y • g y ∂μ := rfl
+    (h : E →ᵇ ℝ) : integralSmulCLM μ hg hc h = ∫ y, h y • g y ∂μ := rfl
 
 end IntegralCLM
 
@@ -111,7 +111,7 @@ section ExpEval
 
 variable {E : Type*} [TopologicalSpace E]
 
-theorem exp_apply_F3B1 (h : E →ᵇ ℝ) (y : E) : NormedSpace.exp h y = Real.exp (h y) := by
+theorem exp_apply (h : E →ᵇ ℝ) (y : E) : NormedSpace.exp h y = Real.exp (h y) := by
   have h1 := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) h
   have h2 := h1.mapL (BoundedContinuousFunction.evalCLM ℝ y)
   have h3 := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (h y)
@@ -129,7 +129,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperS
   [CompleteSpace F] (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
 
 omit [ProperSpace E] [CompleteSpace F] in
-theorem analyticOnNhd_integral_exp_inner_smul_F3B1 {g : E → F} (hg : Continuous g)
+theorem analyticOnNhd_integral_exp_inner_smul {g : E → F} (hg : Continuous g)
     (hc : HasCompactSupport g) :
     AnalyticOnNhd ℝ (fun a : E => ∫ y, Real.exp (inner ℝ a y) • g y ∂μ) univ := by
   obtain ⟨R₀, hR₀⟩ := hc.isCompact.isBounded.subset_closedBall (0 : E)
@@ -140,19 +140,19 @@ theorem analyticOnNhd_integral_exp_inner_smul_F3B1 {g : E → F} (hg : Continuou
     rw [Metric.mem_closedBall, dist_zero_right] at this
     exact this.trans (le_max_left _ _)
   have heq : (fun a : E => ∫ y, Real.exp (inner ℝ a y) • g y ∂μ) =
-      fun a => integralSmulCLM_F3B1 μ hg hc (NormedSpace.exp (innerClipCLM_F3B1 hR a)) := by
+      fun a => integralSmulCLM μ hg hc (NormedSpace.exp (innerClipCLM hR a)) := by
     funext a
     rw [integralSmulCLM_F3B1_apply]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     by_cases hy : g y = 0
     · simp [hy]
-    · simp only [exp_apply_F3B1, innerClipCLM_F3B1_apply, clipF3B1_of_norm_le hR (hsupp y hy)]
+    · simp only [exp_apply, innerClipCLM_F3B1_apply, clipF3B1_of_norm_le hR (hsupp y hy)]
   rw [heq]
   intro a _
-  have h1 : AnalyticAt ℝ (fun a => innerClipCLM_F3B1 hR a) a := (innerClipCLM_F3B1 hR).analyticAt a
-  have h2 : AnalyticAt ℝ (NormedSpace.exp : (E →ᵇ ℝ) → (E →ᵇ ℝ)) (innerClipCLM_F3B1 hR a) :=
+  have h1 : AnalyticAt ℝ (fun a => innerClipCLM hR a) a := (innerClipCLM hR).analyticAt a
+  have h2 : AnalyticAt ℝ (NormedSpace.exp : (E →ᵇ ℝ) → (E →ᵇ ℝ)) (innerClipCLM hR a) :=
     NormedSpace.exp_analytic _
-  exact (integralSmulCLM_F3B1 μ hg hc).analyticAt _ |>.comp (h2.comp h1)
+  exact (integralSmulCLM μ hg hc).analyticAt _ |>.comp (h2.comp h1)
 
 end Laplace
 

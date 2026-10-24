@@ -9,11 +9,11 @@ open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
 
-theorem labelledCornerTube_fields_EFC (W : CompactCarrier.{u}) (R : CircleBundle W)
+theorem labelledCornerTube_fields (W : CompactCarrier.{u}) (R : CircleBundle W)
     (hcl : IsClosedMap R.proj) (source : TopologicalSpace.Opens W.Carrier) (height : source → ℝ)
     (level : ℝ) (res : R.domain → ℝ) (near : Set W.Carrier) {Vtx Edg Reg : Set W.Carrier}
     (c₀ : R.Base) {T : R.domain → ℝ}
@@ -66,4 +66,4 @@ theorem labelledCornerTube_fields_EFC (W : CompactCarrier.{u}) (R : CircleBundle
   · intro x hx
     exact (hside x hx).2.2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

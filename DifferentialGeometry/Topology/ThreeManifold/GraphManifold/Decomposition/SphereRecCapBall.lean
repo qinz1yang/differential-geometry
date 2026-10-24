@@ -18,13 +18,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsCapBall_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsCapBall : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothCapBall_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothCapBall : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance sphereDimFourCapBall_ASMSPH :
+local instance sphereDimFourCapBall :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
@@ -94,7 +94,7 @@ theorem isOpen_capUnion (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSph
   have hcopen : IsOpen (c '' Metric.ball 0 1) :=
     c.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
       (Metric.ball_subset_closedBall.trans
-        ((Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hsrc))
+        ((_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hsrc))
   have hcU : c '' Metric.ball 0 1 ⊆ U := by
     rw [hball]
     rintro y (hy | ⟨_, ⟨⟨z, h⟩, hp, rfl⟩, rfl⟩)

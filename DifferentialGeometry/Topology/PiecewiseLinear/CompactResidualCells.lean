@@ -142,7 +142,7 @@ theorem mem_restrict_section34CompactGraphSkeleton_iff {K : Geometry.SimplicialC
 
 open Classical in
 theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_three [Finite M.faces]
-    (s : Section34CompactSimplexIndex (restrict M C) 3) :
+    (s : CompactSimplexIndex (restrict M C) 3) :
     closure (convexHull ℝ (s.1 : Set E3) \ ⋃ v ∈ (restrict M C).vertices,
       (graphDualCell M (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C)))
         v).space) =
@@ -173,7 +173,7 @@ theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_three [Finite M
 
 open Classical in
 theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_four [Finite M.faces]
-    (t : Section34CompactSimplexIndex (restrict M C) 4) :
+    (t : CompactSimplexIndex (restrict M C) 4) :
     closure (convexHull ℝ (t.1 : Set E3) \ ⋃ v ∈ (restrict M C).vertices,
       (graphDualCell M (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C)))
         v).space) =

@@ -13,10 +13,10 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
 
 private theorem space_restrict_section34CompactSimplexRim (hsub : IsSubdivision K' K)
-    (s : Section34CompactSimplexIndex K 3) :
+    (s : CompactSimplexIndex K 3) :
     (restrict K' (section34CompactSimplexRim s.1)).space = section34CompactSimplexRim s.1 := by
   have hRK : (restrict K (section34CompactSimplexRim s.1)).space =
       section34CompactSimplexRim s.1 := by
@@ -38,21 +38,21 @@ private theorem space_restrict_section34CompactSimplexRim (hsub : IsSubdivision 
   rwa [hRK] at h
 
 theorem exists_cycle_order_compact_face_vertex_balls
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : Section34CompactSimplexIndex K 3) :
-    ∃ (n : ℕ) (v : Fin (n + 3) → Section34CompactVertexIndex K K'),
+      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
+    ∃ (n : ℕ) (v : Fin (n + 3) → CompactVertexIndex K K'),
       Function.Injective v ∧
-      (∀ w, Section34Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
+      (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
       (∀ i j, i ≠ j → ((SimpleGraph.cycleGraph (n + 3)).Adj i j ↔
         (section34CompactVertexBallImage src f₁ (v i) ∩
           section34CompactVertexBallImage src f₁ (v j)).Nonempty)) ∧
       (∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j →
-        ∃ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 ∧
+        ∃ e : CompactEdgeIndex K K', Incident e.1 s.1 ∧
           section34CompactSplitDiskImage src f₁ e =
             section34CompactVertexBallImage src f₁ (v i) ∩
               section34CompactVertexBallImage src f₁ (v j)) ∧
-      (∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 →
+      (∀ e : CompactEdgeIndex K K', Incident e.1 s.1 →
         ∃ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j ∧
           section34CompactSplitDiskImage src f₁ e =
             section34CompactVertexBallImage src f₁ (v i) ∩
@@ -80,7 +80,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
   let _ : Fintype L.vertices := (SimplicialComplex.finite_vertices L).fintype
   have hdeg : ∀ v, ((SimplicialComplex.edgeGraph L).neighborSet v).ncard = 2 :=
     ncard_neighborSet_edgeGraph_eq_two hLman
-  let wv : L.vertices → Section34CompactVertexIndex K K' := fun v =>
+  let wv : L.vertices → CompactVertexIndex K K' := fun v =>
     ⟨{(v : E3)}, v.2.1, Finset.card_singleton _,
       v.2.2.trans (section34CompactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
   have hwvinj : Function.Injective wv := by
@@ -88,13 +88,13 @@ theorem exists_cycle_order_compact_face_vertex_balls
     apply Subtype.ext
     have h := congrArg Subtype.val hab
     exact Finset.singleton_inj.mp h
-  have hwvinc : ∀ v, Section34Incident (wv v).1 s.1 := by
+  have hwvinc : ∀ v, Incident (wv v).1 s.1 := by
     intro v
     change (({(v : E3)} : Finset E3) : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
     rw [Finset.coe_singleton]
     exact singleton_subset_iff.mpr
       (section34CompactSimplexRim_subset s.1 (v.2.2 (subset_convexHull ℝ _ (by simp))))
-  have hwvsurj : ∀ w : Section34CompactVertexIndex K K', Section34Incident w.1 s.1 →
+  have hwvsurj : ∀ w : CompactVertexIndex K K', Incident w.1 s.1 →
       ∃ v, wv v = w := by
     intro w hw
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -122,7 +122,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
     rw [hmeet, Set.image_nonempty]
     constructor
     · rintro ⟨-, hvL⟩
-      let e : Section34CompactEdgeIndex K K' :=
+      let e : CompactEdgeIndex K K' :=
         ⟨{(v : E3), (v' : E3)}, hvL.1,
           Finset.card_pair (fun h => hvv (Subtype.ext h)),
           hvL.2.trans (section34CompactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
@@ -170,7 +170,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
   rw [hn] at g
   let v := wv ∘ g
   have hvinj : Function.Injective v := hwvinj.comp g.injective
-  have hvsurj : ∀ w, Section34Incident w.1 s.1 ↔ ∃ i, v i = w := by
+  have hvsurj : ∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w := by
     intro w
     constructor
     · intro hw
@@ -184,10 +184,10 @@ theorem exists_cycle_order_compact_face_vertex_balls
         section34CompactVertexBallImage src f₁ (v j)).Nonempty) := by
     intro i j hij
     exact g.map_adj_iff.symm.trans (hadj (g i) (g j) (fun h => hij (g.injective h)))
-  have heinc : ∀ e : Section34CompactEdgeIndex K K',
+  have heinc : ∀ e : CompactEdgeIndex K K',
       ∀ i j, i ≠ j → section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ (v i) ∩
-          section34CompactVertexBallImage src f₁ (v j) → Section34Incident e.1 s.1 := by
+          section34CompactVertexBallImage src f₁ (v j) → Incident e.1 s.1 := by
     intro e i j hij heq
     obtain ⟨x, hx⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).nonempty
     have hxij := heq.subset hx
@@ -223,11 +223,11 @@ theorem exists_cycle_order_compact_face_vertex_balls
     exact ⟨e, heinc e i j hij.ne heq, heq⟩
   · intro e he
     obtain ⟨a, b, hab, heab, hD⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-    have ha : Section34Incident a.1 s.1 := by
+    have ha : Incident a.1 s.1 := by
       apply Subset.trans ?_ he
       rw [heab]
       exact subset_union_left
-    have hb : Section34Incident b.1 s.1 := by
+    have hb : Incident b.1 s.1 := by
       apply Subset.trans ?_ he
       rw [heab]
       exact subset_union_right
@@ -256,7 +256,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
         mem_iUnion₂.mpr ⟨⟨(s, v i), (hvsurj _).mpr ⟨i, rfl⟩⟩, rfl, hx⟩
     · intro x hx
       obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
-      have hinc : Section34Incident a.1.2.1 s.1 := ha ▸ a.2
+      have hinc : Incident a.1.2.1 s.1 := ha ▸ a.2
       obtain ⟨i, hi⟩ := (hvsurj _).mp hinc
       exact mem_iUnion.mpr ⟨i, hi.symm ▸ hxa⟩
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvHI
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_ge_of_not_sectionalBoundedBelow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {Λ : ℝ}
     (hΛ : Real.exp 3 ≤ 2 * Λ)
@@ -45,7 +46,7 @@ theorem scalar_ge_of_not_sectionalBoundedBelow_S37 {P : OrientedThreeStage.{u}} 
   set lam := leastCurvatureOperatorEigenvalueAt s.metric y
     (metricAlgebraicCurvatureTensorAt s.metric y) with hlamdef
   have hreg := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion s.metric
-    (H.pinchingShift + s.time) y).mp (slice_inFixedHamiltonIveyRegion_S20 H s y)
+    (H.pinchingShift + s.time) y).mp (slice_inFixedHamiltonIveyRegion H s y)
   rw [← hlamdef] at hreg
   have hXpos : 0 < -(2 * lam) := by
     have : 0 < Λ / s.time := div_pos (by linarith) ht

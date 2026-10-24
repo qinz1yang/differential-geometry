@@ -1,0 +1,125 @@
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+
+set_option autoImplicit false
+noncomputable section
+open scoped Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Tensor0SBundle MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal
+
+universe u
+
+abbrev I3 := ThreeModel
+abbrev Cylinder := Sphere 2 × ℝ
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+def metricDistance (g : SmoothRiemannianMetric I3 M) (x y : M) : ℝ :=
+  (riemannianEDistOf (I := I3) g x y).toReal
+
+structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] where
+  carrier : Set M
+  compact : IsCompact carrier
+  connected : IsConnected carrier
+  regular_closed : closure (interior carrier) = carrier
+  boundary_chart : ∀ x ∈ frontier carrier,
+    ∃ F : PartialDiffeomorph I3 I3 M ThreeSpace ∞,
+      x ∈ F.source ∧ (F x) 0 = 0 ∧
+      ∀ y ∈ F.source, (y ∈ carrier ↔ (F y) 0 ≤ 0)
+
+structure MetricComparisonOn
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [FiniteDimensional ℝ E'] [CompleteSpace E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    [T2Space N] [SigmaCompactSpace N]
+    (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric I3 M)
+    (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
+  pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
+  pullback_eq : ∀ s, ∀ y ∈ U, ∀ (v : Fin 2 → TangentSpace J y),
+    pullback s y v = (g s).inner (F y)
+      (mfderiv J I3 F y (v 0)) (mfderiv J I3 F y (v 1))
+  jet : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
+  jet_zero : ∀ s y v,
+    jet 0 s y v = pullback s y v - (h s).inner y (v 0) (v 1)
+  jet_succ : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v,
+    jet (b + 1) s y v = derivWithin (fun a => jet b a y v) times s
+  equivalence : ∀ s ∈ times, ∀ y ∈ U, ∀ v : TangentSpace J y,
+    (1 - eps) * (h s).inner y v v ≤ pullback s y (fun _ => v) ∧
+      pullback s y (fun _ => v) ≤ (1 + eps) * (h s).inner y v v
+  close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
+    tensor02CovDerivNormWith (I := J) a (jet b s) (h s) (h s) y ≤ eps
+
+structure ProjectivePresentation
+    (Z : Type*) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] where
+  quotient : Sphere 3 → Z
+  smooth : ContMDiff (𝓡 3) I3 ∞ quotient
+  onto : Function.Surjective quotient
+  fibers : ∀ a b : Sphere 3,
+    quotient a = quotient b ↔ a = b ∨ (a : EuclideanSpace ℝ (Fin 4)) = -(b : EuclideanSpace ℝ (Fin 4))
+  local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) I3 quotient a)
+
+inductive CapCore (X : Set M) : Type (u + 1)
+  | ball (F : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+      (contains : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source)
+      (image_eq : F '' Metric.closedBall (0 : ThreeSpace) 1 = X) : CapCore X
+  | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+      (presentation : ProjectivePresentation Z)
+      (ball : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
+      (contains_ball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
+      (F : PartialDiffeomorph I3 I3 Z M ∞)
+      (contains : (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+      (image_eq : F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ = X) : CapCore X
+
+inductive PositiveComponent (U : Set M) : Type (u + 1)
+  | sphere (F : PartialDiffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
+      (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
+  | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+      (presentation : ProjectivePresentation Z)
+      (F : PartialDiffeomorph I3 I3 Z M ∞)
+      (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

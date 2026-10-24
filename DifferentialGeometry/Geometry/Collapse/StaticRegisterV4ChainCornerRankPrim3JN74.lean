@@ -10,67 +10,67 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-abbrev rows3At_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
-    StageCutRows74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut :=
-  (S.stagesAtZ_OCL B hT hεr A).rows
-    (S.zsp04ExitAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr) (S.slimExitAt3_OCL B hT hεr A hK))
-    (S.edgeExitAtZ_OCL B hT hNb hcw hεr A Htail)
-    (S.finalExitAtZ_OCL B hT hNb hcw hεr A Htail
-      (S.cut_M₃_eq_circleRegion_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
+abbrev rows3At (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
+    StageCutRows74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
+  (S.stagesAtZ B hT hεr A).rows
+    (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr) (S.slimExitAt3 B hT hεr A hK))
+    (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
+    (S.finalExitAtZ B hT hNb hcw hεr A Htail
+      (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
 
-theorem closed_rows_gate_prim3_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
-    (faces : EDP05HorizontalExitU74 (S.stagesAtZ_OCL B hT hεr A)
-      (S.zsp04ExitAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)
-        (S.slimExitAt3_OCL B hT hεr A hK))
-      (S.edgeExitAtZ_OCL B hT hNb hcw hεr A Htail)
-      (S.finalExitAtZ_OCL B hT hNb hcw hεr A Htail
-        (S.cut_M₃_eq_circleRegion_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw)))
-    (rims : JunctionRimFacts74 (S.stagesAtZ_OCL B hT hεr A).A (S.stagesAtZ_OCL B hT hεr A).cut
-      (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail))
-    (hprim : ∀ e : (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.EdgeEnd,
-      ∃ (b : (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.Base → ℝ)
-        (U : TopologicalSpace.Opens (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.Base),
+theorem closed_rows_gate_prim3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+    (faces : EDP05HorizontalExitU74 (S.stagesAtZ B hT hεr A)
+      (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
+        (S.slimExitAt3 B hT hεr A hK))
+      (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
+      (S.finalExitAtZ B hT hNb hcw hεr A Htail
+        (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw)))
+    (rims : JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
+      (S.rows3At B hT hεr A hK hNb hcw Htail))
+    (hprim : ∀ e : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.EdgeEnd,
+      ∃ (b : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.Base → ℝ)
+        (U : TopologicalSpace.Opens (S.rows3At B hT hεr A hK hNb hcw Htail).edge.Base),
         e.1 ∈ U ∧ ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0 ∧
-        (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.cbase ∩ U =
+        (S.rows3At B hT hεr A hK hNb hcw Htail).edge.cbase ∩ U =
           {c | c ∈ U ∧ 0 ≤ b c} ∧
         ∃ N' : Set W.Carrier, IsOpen N' ∧
-          (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
-          ∃ hx : x ∈ (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.source,
-            (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).slimPieces.residualFn
+          (S.rows3At B hT hεr A hK hNb hcw Htail).edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
+          ∃ hx : x ∈ (S.rows3At B hT hεr A hK hNb hcw Htail).edge.source,
+            (S.rows3At B hT hεr A hK hNb hcw Htail).slimPieces.residualFn
               (faces.facts.horizontal e) x =
-              b ((S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.proj ⟨x, hx⟩)) :
-    ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W),
-      ClosedRowsLinkAtU74 S B (S.goodCut_OCL B hT hεr) Rw ∧
+              b ((S.rows3At B hT hεr A hK hNb hcw Htail).edge.proj ⟨x, hx⟩)) :
+    ∃ Rw : Rows W (BoundaryTori.empty W),
+      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate6e_JN74 B hT hεr A hK hNb hcw Htail faces rims fun e => by
+  S.closed_rows_gate6e B hT hεr A hK hNb hcw Htail faces rims fun e => by
     obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := hprim e
-    exact StageCutRows74.cornerRankDescended_of_prim_JN74
+    exact StageCutRows74.cornerRankDescended_of_prim
       (S.zeroFace_slim_relInt_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)) e
-      (S.cornerDescent_at3_JN74 B hT hεr A hK _ _ _ rfl faces.facts rims e) b U heU hb hbreg hCU hN
+      (S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl faces.facts rims e) b U heU hb hbreg hCU hN
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

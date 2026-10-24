@@ -26,7 +26,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N :=
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem deriv2_areaDensity_eq_jacobi_WS (hdim : Module.finrank ℝ E = 3)
+theorem deriv2_areaDensity_eq_jacobi (hdim : Module.finrank ℝ E = 3)
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hi : ∀ q : N, Function.Injective
@@ -67,7 +67,7 @@ theorem deriv2_areaDensity_eq_jacobi_WS (hdim : Module.finrank ℝ E = 3)
                 g.inner (U z) (II (b i) (b j)) (II (b i) (b j)))) := by
   classical
   intro gN II
-  have hpt := (hasDerivAt_deriv_areaDensity_param_normal_WS N g U hU hi ν hnormal φ Wsec hW_eq
+  have hpt := (hasDerivAt_deriv_areaDensity_param_normal N g U hU hi ν hnormal φ Wsec hW_eq
     hV hVN hF h0V hF0 hvel hacc z b hb).deriv
   rw [hpt]
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U z)
@@ -169,7 +169,7 @@ private theorem contMDiff_tangent_smul_WS2 :
   exact (e.linear ℝ hy).map_smul y.1 y.2.snd
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem contMDiffOn_normalSection_WS (N : TopologicalSpace.Opens ℂ) (U : ℂ → M)
+theorem contMDiffOn_normalSection (N : TopologicalSpace.Opens ℂ) (U : ℂ → M)
     (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
     (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
       (fun q : N => (⟨U q, ν q⟩ : TangentBundle 𝓘(ℝ, E) M)))
@@ -201,7 +201,7 @@ private theorem gradFun_eq_zero_of_notMem_tsupport_WS {N : TopologicalSpace.Open
   rw [gradFun_def, hd]
   exact map_zero _
 
-theorem stability_inequality_regular_WS (hdim : Module.finrank ℝ E = 3)
+theorem stability_inequality_regular (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
     (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
@@ -245,7 +245,7 @@ theorem stability_inequality_regular_WS (hdim : Module.finrank ℝ E = 3)
     rwa [DifferentialGeometry.mfderiv_restrict_open (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) U N
       ⟨z, hz⟩] at h'
   obtain ⟨F, V, hV, hVN, h0V, hF, hF0, hvel, hacc, htriv⟩ :=
-    exists_normalGeodesicFamily_WS hdim g N U ν hν φ hφ
+    exists_normalGeodesicFamily hdim g N U ν hν φ hφ
   have hK : IsCompact (Subtype.val '' tsupport φ) := hφc.image continuous_subtype_val
   have hKN : (Subtype.val '' tsupport φ) ⊆ (N : Set ℂ) := by
     rintro _ ⟨q, _, rfl⟩
@@ -258,19 +258,19 @@ theorem stability_inequality_regular_WS (hdim : Module.finrank ℝ E = 3)
     refine htriv z hz ?_ t
     by_contra hne
     exact hzK ⟨⟨z, hz⟩, subset_tsupport _ (Function.mem_support.mpr hne), rfl⟩
-  obtain ⟨hI2, -, -, h2⟩ := area_variation_nonneg_of_family_WS g W γ hExt hW htr hmin N hNball
+  obtain ⟨hI2, -, -, h2⟩ := area_variation_nonneg_of_family g W γ hExt hW htr hmin N hNball
     hi hV h0V hF hF0 hK hKN (fun z hz => hint z (hKN hz)) htriv'
   let Wsec : ∀ q : ℂ, TangentSpace 𝓘(ℝ, E) (U q) := fun q =>
     if h : q ∈ N then (φ ⟨q, h⟩ • ν ⟨q, h⟩ : TangentSpace 𝓘(ℝ, E) (U q)) else 0
   have hW_eq : ∀ q : N, (Wsec q : E) = φ q • (ν q : E) := by
     intro q
     simp only [Wsec, q.property, ↓reduceDIte]
-  have hWc := contMDiffOn_normalSection_WS N U ν hν φ hφ Wsec hW_eq
+  have hWc := contMDiffOn_normalSection N U ν hν φ hφ Wsec hW_eq
   let d₂ : ℂ → ℝ := fun z =>
     deriv (deriv (fun t => riemannianAreaDensity g (fun y => F (t, y)) z)) 0
   let J₀ : N → ℝ := fun q => riemannianAreaDensity g U q
   have hpoint (q : N) : d₂ q = J₀ q * J q :=
-    deriv2_areaDensity_eq_jacobi_WS hdim N g U hUN hiN ν hν hunit hnormal φ hφ Wsec hWc hW_eq
+    deriv2_areaDensity_eq_jacobi hdim N g U hUN hiN ν hν hunit hnormal φ hφ Wsec hWc hW_eq
       hV hVN hF h0V hF0 hvel hacc q (b q) (hb q) (hmean q (b q) (hb q))
   have hJzero (q : N) (hq : q ∉ tsupport φ) : J q = 0 := by
     have hφq : φ q = 0 := by

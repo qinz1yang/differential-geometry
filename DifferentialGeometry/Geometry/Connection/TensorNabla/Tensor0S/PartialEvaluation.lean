@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
 noncomputable section
 

@@ -415,24 +415,24 @@ private theorem exists_manifoldOrientation_of_ballCharts
     ∃ O : ManifoldOrientation (𝓡 3)
         (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph) 3,
       (∀ x : c.toBallChart.interior, Orientation.map (Fin 3)
-        ((OrientationAssembly.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1).mfderivToContinuousLinearEquiv
+        ((ThreeManifold.ConnectedSum.SeamOrientation.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv (M.orientation.orientation x)
         = O.orientation (ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1 x)) ∧
       (∀ x : d.toBallChart.interior, Orientation.map (Fin 3)
-        ((OrientationAssembly.interiorRight_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1).mfderivToContinuousLinearEquiv
+        ((ThreeManifold.ConnectedSum.SeamOrientation.interiorRight_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv (N.orientation.orientation x)
         = O.orientation (ConnectedSumQuotient.interiorRight c.toBallChart d.toBallChart a.1 x)) := by
   let _ := ConnectedSumQuotient.csChartedSpace c.toBallChart d.toBallChart a.1.toHomeomorph
   let _ := ConnectedSumQuotient.csIsManifold c.toBallChart d.toBallChart a.1.toHomeomorph
     (ConnectedSumQuotient.contDiffOn_reflectMap a.1)
     (ConnectedSumQuotient.contDiffOn_reflectMapInv a.1)
-  exact OrientationAssembly.exists_manifoldOrientation_of_pieces (M := M.toClosedOrientedManifold)
+  exact ThreeManifold.ConnectedSum.SeamOrientation.exists_manifoldOrientation_of_pieces (M := M.toClosedOrientedManifold)
     (N := N.toClosedOrientedManifold) c d a.1
     (fun f hf =>
-      OrientationAssembly.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph f hf)
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph f hf)
     (fun g hg =>
-      OrientationAssembly.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hg)
-    (OrientationAssembly.mem_atlas_seamChartX c.toBallChart d.toBallChart a.1.toHomeomorph) a.2
+      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hg)
+    (ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_seamChartX c.toBallChart d.toBallChart a.1.toHomeomorph) a.2
 
 def orientedBallChart (M : ConnectedClosedOrientedManifold.{u} 3) :
     OrientedBallChart M.toClosedOrientedManifold :=
@@ -468,11 +468,11 @@ def smoothConnectedSum (M : ConnectedClosedOrientedManifold.{u} 3)
       connected := inferInstance
       orientation := Classical.choose hO
       interiorLeft_localDiffeomorph :=
-        OrientationAssembly.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
+        ThreeManifold.ConnectedSum.SeamOrientation.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
       interiorRight_localDiffeomorph :=
-        OrientationAssembly.interiorRight_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
+        ThreeManifold.ConnectedSum.SeamOrientation.interiorRight_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
       collar_localDiffeomorph :=
-        OrientationAssembly.collarMap_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
+        ThreeManifold.ConnectedSum.SeamOrientation.collarMap_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1
       interiorLeft_preserves_orientation := (Classical.choose_spec hO).1
       interiorRight_preserves_orientation := (Classical.choose_spec hO).2 }
 
@@ -498,7 +498,7 @@ theorem smoothConnectedSum_interiorLeft_localDiffeomorph
     (c : OrientedBallChart M.toClosedOrientedManifold)
     (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment) :
     (smoothConnectedSum M N c d a).interiorLeft_localDiffeomorph =
-      OrientationAssembly.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1 := rfl
+      ThreeManifold.ConnectedSum.SeamOrientation.interiorLeft_isLocalDiffeomorph' c.toBallChart d.toBallChart a.1 := rfl
 
 def connectedSum (M : ConnectedClosedOrientedManifold.{u} 3)
     (N : ConnectedClosedOrientedManifold.{v} 3) : ConnectedClosedOrientedManifold.{max u v} 3 :=

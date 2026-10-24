@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 set_option autoImplicit false
 noncomputable section

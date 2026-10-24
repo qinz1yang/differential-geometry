@@ -10,13 +10,12 @@ open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-
 theorem discAngle_zero : discAngle 0 = 0 := by
   simp [discAngle, halfArg]
 
 theorem norm_exp_two_mul_I (θ : ℝ) : ‖exp (2 * (θ : ℂ) * I)‖ = 1 := by
   rw [show 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I]
+    _root_.Complex.norm_exp_ofReal_mul_I]
 
 theorem exp_neg_mul_I_eq_conj (θ : ℝ) : exp (((-θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
   rw [← Complex.exp_conj]
@@ -41,7 +40,7 @@ theorem discOne_refl_two {z : ℂ} (hz : 0 < z.im) :
 
 theorem norm_discOne_refl_two {z : ℂ} (hz : 0 < z.im) :
     ‖σ.discOne (σ.refl 2 z)‖ = ‖σ.discOne z‖ := by
-  rw [σ.discOne_refl_two hz, norm_mul, Complex.norm_conj, Complex.norm_exp_ofReal_mul_I, mul_one]
+  rw [σ.discOne_refl_two hz, norm_mul, Complex.norm_conj, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem etaOne_refl_two {z : ℂ} (hz : 0 < z.im) : σ.etaOne (σ.refl 2 z) = σ.etaOne z := by
   simp only [etaOne, coneHeight]

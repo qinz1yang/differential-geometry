@@ -26,36 +26,36 @@ local instance instContinuousSMulPlaneBlock_KA7S : ContinuousSMul ℝ (WithLp 2 
 
 section Plateau
 
-theorem scaledCutoffBlock_one_eq_KA7 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
-    scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ) v = WithLp.toLp 2 (v, 1) := by
-  have h1 : circleCutoffBump_LC87 v = 1 :=
-    circleCutoffBump_LC87.one_of_mem_closedBall (mem_closedBall_zero_iff.mpr hv)
+theorem scaledCutoffBlock_one_eq {v : ℝ²} (hv : ‖v‖ ≤ 8) :
+    scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ) v = WithLp.toLp 2 (v, 1) := by
+  have h1 : circleCutoffBump v = 1 :=
+    circleCutoffBump.one_of_mem_closedBall (mem_closedBall_zero_iff.mpr hv)
   rw [scaledCutoffBlock, inv_one, one_smul, h1, one_smul, mul_one]
 
-theorem fderiv_scaledCutoffBlock_one_eq_KA7 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
-    fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ)) v =
+theorem fderiv_scaledCutoffBlock_one_eq {v : ℝ²} (hv : ‖v‖ ≤ 8) :
+    fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ)) v =
       fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) v := by
-  have hc1 : Continuous (fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ))) :=
-    ((contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff 1).of_le
+  have hc1 : Continuous (fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ))) :=
+    ((contDiff_scaledCutoffBlock circleCutoffBump.contDiff 1).of_le
       (by simp : (1 : WithTop ℕ∞) ≤ ∞)).continuous_fderiv (by simp)
   have hc2 : Continuous
       (fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)))) :=
-    (tcp_own_bounds_KA6.1.of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).continuous_fderiv (by simp)
+    (tcp_own_bounds.1.of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).continuous_fderiv (by simp)
   have hclosed : IsClosed {v : ℝ² |
-      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ)) v =
+      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ)) v =
         fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) v} :=
     isClosed_eq hc1 hc2
   have hball : ball (0 : ℝ²) 8 ⊆ {v : ℝ² |
-      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ)) v =
+      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ)) v =
         fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) v} := by
     intro y hy
-    have hev : scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ) =ᶠ[𝓝 y]
+    have hev : scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ) =ᶠ[𝓝 y]
         fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)) := by
       filter_upwards [isOpen_ball.mem_nhds hy] with z hz
-      exact scaledCutoffBlock_one_eq_KA7 (mem_closedBall_zero_iff.mp (ball_subset_closedBall hz))
+      exact scaledCutoffBlock_one_eq (mem_closedBall_zero_iff.mp (ball_subset_closedBall hz))
     exact hev.fderiv_eq
   have hcl : closedBall (0 : ℝ²) 8 ⊆ {v : ℝ² |
-      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ)) v =
+      fderiv ℝ (scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ)) v =
         fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ))) v} := by
     rw [← closure_ball (0 : ℝ²) (by norm_num : (8 : ℝ) ≠ 0)]
     exact closure_minimal hball hclosed
@@ -73,7 +73,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem tg_unlisted_tag_KA7
+theorem tg_unlisted_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {t : CGPTag L Z} {x : X}
     (hx : x ∉ tsupport (cgpCutoff L Z t)) :
@@ -84,14 +84,14 @@ theorem tg_unlisted_tag_KA7
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-theorem cgpGlobalMap_scale_eq_KA7
+theorem cgpGlobalMap_scale_eq
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (y : X) :
     cgpGlobalMap L Z y (cgpScaleTag L Z) = WithLp.toLp 2 (0, ρ y) := by
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
 
-theorem tg_scale_tag_KA7
+theorem tg_scale_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i)) :
@@ -113,7 +113,7 @@ theorem tg_scale_tag_KA7
     ⟨(WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm.toContinuousLinearMap.comp
       (ContinuousLinearMap.inr ℝ ℝ² ℝ), fun t => rfl⟩
   refine ⟨?_, fun w => ?_⟩
-  · rw [cgpGlobalMap_scale_eq_KA7, hsm]
+  · rw [cgpGlobalMap_scale_eq, hsm]
     have he : (WithLp.toLp 2 ((0 : ℝ²), (ρ i)⁻¹ * ρ x) : WithLp 2 (ℝ² × ℝ)) -
         WithLp.toLp 2 (0, 1) = WithLp.toLp 2 (0, (ρ i)⁻¹ * ρ x - 1) := by
       rw [← WithLp.toLp_sub]
@@ -128,7 +128,7 @@ theorem tg_scale_tag_KA7
       L.contMDiff_scale.mdifferentiableAt (by simp)
     have hfun : (fun y => cgpGlobalMap L Z y (cgpScaleTag L Z)) = fun y => J (ρ y) := by
       funext y
-      rw [cgpGlobalMap_scale_eq_KA7, hJ]
+      rw [cgpGlobalMap_scale_eq, hJ]
     have hd : mvfderiv 𝓘(ℝ, E3) (fun y => J (ρ y)) x w = J (mvfderiv 𝓘(ℝ, E3) ρ x w) :=
       mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
     rw [hfun, hd, hJ, hsm, WithLp.norm_toLp_snd, Real.norm_eq_abs, abs_mul,
@@ -167,7 +167,7 @@ local instance instMetricC_TCP05_KA7
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tg_own_tag_KA7
+theorem tg_own_tag
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     {x : X} (hxi : x ∈ ball i (200 * ρ i))
@@ -185,27 +185,27 @@ theorem tg_own_tag_KA7
   subst hji
   have hri := hρ j
   set η := cgpCircleCoord P.toLocalChartFamily j hi with hη
-  set G := scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ) with hG
+  set G := scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ) with hG
   have hf : (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y (.inl ⟨j, hjmem⟩)) =ᶠ[𝓝 x]
       fun y => ρ j • G (η y) := by
-    filter_upwards [circle_cutoff_eventuallyEq_KA2 P.toLocalChartFamilyE.toLocalChartFamilyQ hi
+    filter_upwards [circle_cutoff_eventuallyEq P.toLocalChartFamilyE.toLocalChartFamilyQ hi
       hxi] with y hy
-    have h := cgpGlobalMap_circle_eq_KA6 P ⟨j, hjmem⟩ hri hy
+    have h := cgpGlobalMap_circle_eq P ⟨j, hjmem⟩ hri hy
     rw [h, div_self hri.ne', one_smul]
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η x :=
     ((cgpCircleCoord_contMDiffOn P.toLocalChartFamily hi).contMDiffAt
       (isOpen_ball.mem_nhds hxi)).mdifferentiableAt (by simp)
   have hGd : Differentiable ℝ G :=
-    (contDiff_scaledCutoffBlock (n := 1) circleCutoffBump_LC87.contDiff 1).differentiable
+    (contDiff_scaledCutoffBlock (n := 1) circleCutoffBump.contDiff 1).differentiable
       one_ne_zero
   have hφ : HasFDerivAt (fun z => ρ j • G z) (ρ j • fderiv ℝ G (η x)) (η x) :=
     (hGd (η x)).hasFDerivAt.const_smul (ρ j)
   refine ⟨?_, fun w => ?_⟩
   · rw [hf.eq_of_nhds, smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG]
-    exact scaledCutoffBlock_one_eq_KA7 h8
-  · rw [mvfderiv_apply_congr_KA2 hf w, mvfderiv_comp_hasFDerivAt hηd hφ w]
+    exact scaledCutoffBlock_one_eq h8
+  · rw [mvfderiv_apply_congr hf w, mvfderiv_comp_hasFDerivAt hηd hφ w]
     change (ρ j)⁻¹ • (ρ j • fderiv ℝ G (η x) (mvfderiv 𝓘(ℝ, E3) η x w)) = _
-    rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq_KA7 h8]
+    rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq h8]
 
 end Own
 

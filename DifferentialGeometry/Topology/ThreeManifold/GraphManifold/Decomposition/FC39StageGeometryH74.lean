@@ -11,9 +11,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsStageH74 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsStage : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
@@ -112,8 +112,8 @@ theorem region_circleBundle74_eq_M₃ (F : CircleCutFacts74 A D) :
 end StageCutChoice74
 
 structure SlimCutPieces74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
-  pieces : SlimPiecesV2 W A.zero A.cusp
-  componentEquiv : Fin pieces.count ≃ ActualComponent D.D₃
+  pieces : SlimPieces W A.zero A.cusp
+  componentEquiv : Fin pieces.count ≃ Component D.D₃
   piece_range : ∀ j, range (pieces.piece j).map =
     {x | ∃ h : x ∈ A.slim.parent, A.slim.proj ⟨x, h⟩ ∈ (componentEquiv j).1}
   shared_eq : ∀ e F, pieces.endKind e = some F → pieces.endSet e = neighbourSet F
@@ -128,7 +128,7 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-abbrev slimPieces : SlimPiecesV2 W A.zero A.cusp :=
+abbrev slimPieces : SlimPieces W A.zero A.cusp :=
   R.slim.pieces
 
 abbrev edge : EdgeBundle W :=
@@ -156,7 +156,7 @@ structure JunctionFaceFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoic
   region_boundary : D.M₃ ∩ R.slimPieces.boundaryM2 =
     R.slimPieces.boundaryM2 \ relInt R.slimPieces.boundaryM2 R.edge.horizontalDisks
   slim_M2 : D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1
-  shared_removed : ∀ σ : ActualSharedFace R.slimPieces,
+  shared_removed : ∀ σ : SharedFace R.slimPieces,
     R.slimPieces.endSet σ.1 ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet
 
 structure JunctionRimFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
@@ -241,4 +241,4 @@ structure StageCutGeometry74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice
   rims : JunctionRimFacts74 A D rows
   corners : CornerCutFacts74 faces rims
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

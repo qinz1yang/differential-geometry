@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorImage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorTimeInvariance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Nullity
 import DifferentialGeometry.Geometry.Metric.HomModelNorm
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

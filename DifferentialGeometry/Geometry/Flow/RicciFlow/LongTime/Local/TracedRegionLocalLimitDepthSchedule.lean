@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.A13bSeedVolume
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -112,7 +114,7 @@ private theorem exists_curvDerivNorm_bound_of_inner_window_P6L {θ c K r₀ : �
   simp only [hab] at key
   exact key
 
-theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
+theorem exists_local_pointed_flow_limits_of_depth_schedule
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ k, 0 < τ k)
@@ -525,7 +527,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     intro σ hσ z r hr hrρ hsub hcpt hcurv
     have hlow := (hsub ⟨le_rfl, sub_le_self σ (sq_nonneg r)⟩).1
     obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.2.2
-    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
+    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n) (hR n)
       a hat ha f hf hinj hc hlast hp hκ.le ?_ hr hrρ hlow hσ.2 z hcpt hcurv
     intro x v hvt hav tr r'' hr'' hρ hpc
     have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈

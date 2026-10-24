@@ -8,6 +8,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 noncomputable section
 

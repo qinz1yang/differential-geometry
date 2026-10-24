@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -83,7 +83,7 @@ theorem sphere_wholeVertical_eq (σ : Bool) :
         sphereCircleBaseOpens) : E2)).2 ∈ Icc (1 : ℝ) 4
     rw [sphereRimBase_interval, ContinuousLinearEquiv.apply_symm_apply]
     exact ⟨(circEndVal_eq_cond σ).symm,
-      cycleHandleRadius_mem_Icc_CIRCA (handleRadiusParam_mem_Icc σ t.2)⟩
+      cycleHandleRadius_mem_Icc (handleRadiusParam_mem_Icc σ t.2)⟩
   · rintro ⟨y, hyV, rfl⟩
     change sphereCircleProj y ∈ sphereVerticalBase σ at hyV
     obtain ⟨hψ, hr⟩ := hyV
@@ -107,10 +107,10 @@ theorem sphere_wholeVertical_eq (σ : Bool) :
     rw [Equiv.apply_symm_apply]
     exact ⟨t, hz1.symm⟩
 
-def sphereComponentEquiv : Fin 2 ⊕ Fin 0 ≃ ActualComponent edgeCbase :=
+def sphereComponentEquiv : Fin 2 ⊕ Fin 0 ≃ Component edgeCbase :=
   Equiv.ofBijective edgeComponentFun edgeComponentFun_bijective
 
-def sphereComponentSide (C : ActualComponent edgeCbase) : Bool :=
+def sphereComponentSide (C : Component edgeCbase) : Bool :=
   Sum.elim (fun i => finTwoEquiv i) (fun j => j.elim0) (sphereComponentEquiv.symm C)
 
 theorem sphereComponentSide_edgeComponent (σ : Bool) :
@@ -120,7 +120,7 @@ theorem sphereComponentSide_edgeComponent (σ : Bool) :
     sphereComponentEquiv.symm_apply_eq.2 rfl
   rw [sphereComponentSide, h, Sum.elim_inl, Equiv.apply_symm_apply]
 
-theorem edgeComponent_sphereComponentSide (C : ActualComponent edgeCbase) :
+theorem edgeComponent_sphereComponentSide (C : Component edgeCbase) :
     edgeComponent (finTwoEquiv.symm (sphereComponentSide C)) = C := by
   obtain ⟨k, rfl⟩ := sphereComponentEquiv.surjective C
   rcases k with i | j
@@ -242,8 +242,7 @@ theorem sphere_local_faces : ∀ c ∈ frontier sphereCircleCbase,
     exact Prod.ext h1 h2'
   have hcU : c ∈ sphereFaceNbhd c := fun k => (hcle k).eq_or_lt
   refine ⟨sphereFaceNbhd c, hcU, L, sphereFaceFn, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    rw [Finset.card_image_of_injective _ sphereFaceLabel_injective, Nat.one_le_iff_ne_zero,
+  · rw [Finset.card_image_of_injective _ sphereFaceLabel_injective, Nat.one_le_iff_ne_zero,
       Ne, Finset.card_eq_zero]
     intro hK0
     have hall : ∀ k : Bool × Bool, circFaceFn k.1 k.2 c < 0 := by
@@ -259,8 +258,7 @@ theorem sphere_local_faces : ∀ c ∈ frontier sphereCircleCbase,
       · exact absurd h (hall k).ne
       · exact h.le
     exact hc.2 (interior_maximal hsub (sphereFaceNbhd c).isOpen hcU)
-  ·
-    refine (Finset.card_image_le).trans ?_
+  · refine (Finset.card_image_le).trans ?_
     calc K.card ≤ (Finset.univ : Finset Bool).card :=
           Finset.card_le_card_of_injOn Prod.fst (fun _ _ => Finset.mem_univ _)
             (fun k hk k' hk' h => hKinj hk hk' h)
@@ -276,8 +274,7 @@ theorem sphere_local_faces : ∀ c ∈ frontier sphereCircleCbase,
       exact ⟨hU, hC, (sphere_fibre_subset_face_iff hC).2 h0⟩
     · rintro ⟨hU, hC, h0⟩
       exact ⟨hU, hC, (sphere_fibre_subset_face_iff hC).1 h0⟩
-  ·
-    intro g
+  · intro g
     let gr : L → ℝ := fun f => g f
     let α : Bool × Bool → ℝ := fun k => -circSlackDeriv k.1 k.2 (circCoordL k.1 c.val)
     have hα : ∀ k, α k ≠ 0 := fun k =>
@@ -311,8 +308,7 @@ theorem sphere_local_faces : ∀ c ∈ frontier sphereCircleCbase,
     have hif : (if k.1 then pick true else pick false) = pick k.1 := by
       rcases k.1 with _ | _ <;> rfl
     rw [hif, hpick, mul_div_cancel₀ _ (hα k)]
-  ·
-    ext c'
+  · ext c'
     simp only [mem_inter_iff, mem_ofPred_eq]
     constructor
     · rintro ⟨hC, hU⟩
@@ -327,4 +323,4 @@ theorem sphere_local_faces : ∀ c ∈ frontier sphereCircleCbase,
         rwa [sphereFaceFn_label] at this
       · exact h.le
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

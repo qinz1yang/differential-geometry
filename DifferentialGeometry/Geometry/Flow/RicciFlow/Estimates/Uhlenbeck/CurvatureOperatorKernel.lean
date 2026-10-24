@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Pullback
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.BundleEquivalence
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

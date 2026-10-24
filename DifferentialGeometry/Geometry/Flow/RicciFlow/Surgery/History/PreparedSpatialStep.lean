@@ -10,6 +10,35 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Prepar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.RadialWindowTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StrongStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Neck.CapProfile
 
 set_option autoImplicit false
 noncomputable section
@@ -133,7 +162,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     change H.horizon = K.horizon + c at h1
     linarith only [h1, h2, h3]
   have hstr : 1 ≤ C.C1 ∧ 1 ≤ C.C2 ∧ 1 ≤ C.C1s ∧ 1 ≤ C.C2s ∧ 0 < C.tauMin ∧
-      C.epsilon ≤ εStrong_C12X.{u} :=
+      C.epsilon ≤ εStrong.{u} :=
     ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos,
       L.prepared.epsilon_strong⟩
   obtain ⟨pNew, δNew, ρNew, εNew, stepTail0⟩ :=
@@ -303,33 +332,33 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
             exact hdOld) hdeltaFine
       have hlinkCoarseH : ∀ i b, (((native i).restrictModelWindow
           (fun b => (hwin i b).hasCanonicalWindow) L.parameters.modelRadius_pos hDH hmH
-            haccH).static b).hasLinkedCanonicalWindow_C12X :=
-        fun i b => GeometricCutoffRecord.hasLinkedCanonicalWindow_restrictModelWindow_C11SL
+            haccH).static b).hasLinkedCanonicalWindow :=
+        fun i b => GeometricCutoffRecord.hasLinkedCanonicalWindow_restrictModelWindow
           (native i) (fun b => (hwin i b).hasCanonicalWindow) (hwin i)
           L.parameters.modelRadius_pos hDH hmH haccH L.modelRadius_bound b
-      have hlinkJoined : ∀ j b, ((joinedH j).static b).hasLinkedCanonicalWindow_C12X :=
-        joined_static_linked_C11SL (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
+      have hlinkJoined : ∀ j b, ((joinedH j).static b).hasLinkedCanonicalWindow :=
+        joined_static_linked (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
           ⟨rfl, rfl, rfl, rfl⟩
           ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
           (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             L.parameters.modelRadius_pos hDH hmH haccH)
           joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.linked
           hlinkCoarseH
-      have hradJoined : RadialWindows_C12X J joinedH :=
-        joined_static_radial_C12X (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
+      have hradJoined : RadialWindows J joinedH :=
+        joined_static_radial (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
           ⟨rfl, rfl, rfl, rfl⟩
           ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
           (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             L.parameters.modelRadius_pos hDH hmH haccH)
           joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.radial
-          (radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
+          (radialWindows_restrictModelWindow native (fun i b => (hwin i b).hasCanonicalWindow)
             L.parameters.modelRadius_pos hDH hmH haccH hrecK.2)
       obtain ⟨recordsDelta, hrecordsDelta, hwindowsDelta⟩ := accuracyRecords joinedH hwinJ
-      have hradDelta : RadialWindows_C12X J recordsDelta :=
-        fun i => radial_of_record_static_heq_C12X (joinedH i) (recordsDelta i) rfl rfl rfl rfl
+      have hradDelta : RadialWindows J recordsDelta :=
+        fun i => radial_of_record_static_heq (joinedH i) (recordsDelta i) rfl rfl rfl rfl
           (hrecordsDelta i).2.2.2.2.2 (hradJoined i)
-      have hlinkDelta : ∀ i b, ((recordsDelta i).static b).hasLinkedCanonicalWindow_C12X :=
-        fun i => linked_of_record_static_heq_C11SL (joinedH i) (recordsDelta i) rfl rfl rfl rfl
+      have hlinkDelta : ∀ i b, ((recordsDelta i).static b).hasLinkedCanonicalWindow :=
+        fun i => linked_of_record_static_heq (joinedH i) (recordsDelta i) rfl rfl rfl rfl
           (hrecordsDelta i).2.2.2.2.2 (hlinkJoined i)
       let pFinal := ({ qDelta with
         neckRadius := L.parameters.neckRadius,
@@ -346,12 +375,12 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           (L.horizon_eq.trans_le hEactivation) hradiusFine
       obtain ⟨recordsFinal, hrecordsFinal, hwindowsFinal⟩ :=
         radiusRecords recordsDelta hwindowsDelta
-      have hlinkedFinal : ∀ i b, ((recordsFinal i).static b).hasLinkedCanonicalWindow_C12X :=
-        fun i => linked_of_record_static_heq_C11SL (recordsDelta i) (recordsFinal i)
+      have hlinkedFinal : ∀ i b, ((recordsFinal i).static b).hasLinkedCanonicalWindow :=
+        fun i => linked_of_record_static_heq (recordsDelta i) (recordsFinal i)
           hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
           (hrecordsFinal i).2.2.2.2.2 (hlinkDelta i)
-      have hradFinal : RadialWindows_C12X J recordsFinal :=
-        fun i => radial_of_record_static_heq_C12X (recordsDelta i) (recordsFinal i)
+      have hradFinal : RadialWindows J recordsFinal :=
+        fun i => radial_of_record_static_heq (recordsDelta i) (recordsFinal i)
           hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
           (hrecordsFinal i).2.2.2.2.2 (hradDelta i)
       have hPast : ∀ t : ℝ, t ≤ E →
@@ -460,10 +489,10 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       let reserved : ∀ i : Fin N.eventCount, GeometricCutoffRecord N.toHistory i pReserve :=
         fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pNew.modelRadius_pos hDNew hmNew haccNew
-      have hrecKplus : RecordHypFar_C12X (5 / 4) Kplus joinedK := by
+      have hrecKplus : RecordHypFar (5 / 4) Kplus joinedK := by
         as_aux_lemma =>
           refine ⟨?_, ?_⟩
-          · exact deepNecks_join_C12X AK (L.native.toHistory.time_nonneg _) IoldK IoldK.count_le
+          · exact deepNecks_join AK (L.native.toHistory.time_nonneg _) IoldK IoldK.count_le
               L.nativeRecords native joinedK
               (fun i => ⟨(hOldK i).1, (hOldK i).2.1, (hOldK i).2.2.1, (hOldK i).2.2.2.1⟩)
               (fun i => ⟨(hTailK i).1, (hTailK i).2.1, (hTailK i).2.2.1, (hTailK i).2.2.2.1⟩)
@@ -471,7 +500,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           · let pCK5 := pF.withModelWindow L.nativeParameters.modelRadius
               L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
-            exact DifferentialGeometry.RicciFlow.Surgery.joined_static_radial_C12X (pH := L.nativeParameters) (pC := pCK5)
+            exact DifferentialGeometry.RicciFlow.Surgery.joined_static_radial (pH := L.nativeParameters) (pC := pCK5)
               (q := L.nativeParameters.spliceAfter
                 (translate_cutoff_parameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
               IoldK AK ⟨rfl, rfl, rfl, rfl⟩
@@ -481,7 +510,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
                 L.nativeParameters.modelRadius_pos hDK hmK haccK)
               joinedK (fun i => (hOldK i).2.2.2.2) (fun i => (hTailK i).2.2.2.2)
               L.nativeRecordHyp.2
-              (radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
+              (radialWindows_restrictModelWindow native (fun i b => (hwin i b).hasCanonicalWindow)
                 L.nativeParameters.modelRadius_pos hDK hmK haccK hrecK.2)
       have hKstr := L.prepared.strongControl Kplus IKplus _ joinedK hKplusB.le hclassKplus
         hrecKplus
@@ -490,13 +519,13 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         change N.horizon + b = N.horizon + a + c
         rw [hba]
         ring
-      have hstrong := step_strong_C11SG (H := H) (J := J) (Kp := Kplus) (c := c) (E := E) (B := B)
+      have hstrong := step_strong (H := H) (J := J) (Kp := Kplus) (c := c) (E := E) (B := B)
         (r := L.radius) (qS := L.prepared.qStrong) (ε := C.epsilon) (C1 := L.C1S) (C2 := L.C2S)
         (C1c := L.prepared.C1strong) (C2c := L.prepared.C2strong)
         (C1' := max L.C1S L.prepared.C1strong) (C2' := max L.C2S L.prepared.C2strong)
         L.parameters.neckRadius pFinal.neckRadius L.horizon_eq hJB' hIJ.1
-        (affineEventPrefix_join_C12X L.affine IoldH AJ IoldK AK hba) hJhorK
-        (finalMetric_join_C11SG hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
+        (affineEventPrefix_join L.affine IoldH AJ IoldK AK hba) hJhorK
+        (finalMetric_join hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
         (fun t ht => pFinal.neckRadius_pos t ht) hRadiusBound L.strong_threshold_le
         (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) (le_max_right _ _)
         (fun t ht hreg x hx => L.strong t ht hreg x hx) hKstr.1 hKstr.2
@@ -526,7 +555,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         prepared := nextClass
         nativeClass := hclassNew
         nativeRecordHyp := ⟨fun i => hrecK.1 i,
-          radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
+          radialWindows_restrictModelWindow native (fun i b => (hwin i b).hasCanonicalWindow)
             pNew.modelRadius_pos hDNew hmNew haccNew hrecK.2⟩
         nativeEventControl := hcontrolN
         affine := AJ

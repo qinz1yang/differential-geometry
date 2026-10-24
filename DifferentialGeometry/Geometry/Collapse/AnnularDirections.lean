@@ -3,12 +3,13 @@ import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+import DifferentialGeometry.Analysis.InnerProductSpace.Angle
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Manifold Set Real
-open scoped Topology ContDiff Manifold
+open scoped Topology ContDiff Manifold InnerProductSpace
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -48,33 +49,21 @@ theorem sqrt_gInner_sub_lt_of_angle_gt {M : Type*} [TopologicalSpace M] [Charted
     (hw : g.inner q w w = 1) {τ : ℝ} (hτ : 0 < τ) (hτπ : τ ≤ π)
     (h : π - τ < Real.arccos (g.inner q v w)) (h' : π - τ < Real.arccos (g.inner q v' w)) :
     Real.sqrt (g.inner q (v - v') (v - v')) < 4 * Real.sin (τ / 2) := by
-  have hsin : 0 < Real.sin (τ / 2) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])
-  have hcos : Real.cos τ = 1 - 2 * Real.sin (τ / 2) ^ 2 := by
-    have h2 := Real.cos_two_mul (τ / 2)
-    rw [show 2 * (τ / 2) = τ by ring] at h2
-    nlinarith [Real.sin_sq_add_cos_sq (τ / 2)]
-  have hlt (u : TangentSpace I q) (hu : g.inner q u u = 1)
-      (hu' : π - τ < Real.arccos (g.inner q u w)) :
-      Real.sqrt (g.inner q (u + w) (u + w)) < 2 * Real.sin (τ / 2) := by
-    have hx : g.inner q u w < -Real.cos τ := by
-      by_contra hx
-      have hle := Real.arccos_le_arccos (le_of_not_gt hx)
-      rw [Real.arccos_neg, Real.arccos_cos hτ.le hτπ] at hle
-      linarith
-    have hexp : g.inner q (u + w) (u + w) =
-        g.inner q u u + 2 * g.inner q u w + g.inner q w w := by
-      simp only [map_add, add_apply, g.symm q w u]
-      ring
-    rw [Real.sqrt_lt' (by positivity), hexp, hu, hw]
-    nlinarith
-  have htri : ‖v - v'‖ ≤ ‖v + w‖ + ‖v' + w‖ := by
-    have hsplit : v - v' = (v + w) - (v' + w) := by abel
-    rw [hsplit]
-    exact norm_sub_le _ _
-  rw [norm_tangent_eq_sqrt_gInner hEnorm, norm_tangent_eq_sqrt_gInner hEnorm,
-    norm_tangent_eq_sqrt_gInner hEnorm] at htri
-  linarith [hlt v hv h, hlt v' hv' h']
+  have hvnorm : ‖v‖ = 1 := by
+    rw [norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]
+  have hv'norm : ‖v'‖ = 1 := by
+    rw [norm_tangent_eq_sqrt_gInner hEnorm, hv', Real.sqrt_one]
+  have hwnorm : ‖w‖ = 1 := by
+    rw [norm_tangent_eq_sqrt_gInner hEnorm, hw, Real.sqrt_one]
+  have hh : Real.pi - τ < Real.arccos ⟪v, w⟫_ℝ := by
+    simpa only [hEnorm.inner_eq] using h
+  have hh' : Real.pi - τ < Real.arccos ⟪v', w⟫_ℝ := by
+    simpa only [hEnorm.inner_eq] using h'
+  have hmain := DifferentialGeometry.Analysis.InnerProductSpace.norm_sub_lt_four_mul_sin_half_of_arccos_inner_gt
+    hvnorm hv'norm hwnorm hτ hτπ hh hh'
+  rw [← norm_tangent_eq_sqrt_gInner hEnorm (v - v')]
+  exact hmain
+
 
 theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ a b κ τ : ℝ}

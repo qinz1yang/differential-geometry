@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P5LLinkedTransportC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -82,7 +83,7 @@ private theorem p5l_metric_cast_open_heq {P : OrientedThreeStage.{u}}
   cases hUV
   exact HEq.rfl
 
-theorem native_tower_components_C12X {H K : RetainedCoreHistory.{u}} {j : Fin H.eventCount}
+theorem native_tower_components {H K : RetainedCoreHistory.{u}} {j : Fin H.eventCount}
     {i : Fin K.eventCount} {c : ℝ}
     (hsame : MetricCutCapEvent.SamePresentation
       (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent
@@ -102,7 +103,7 @@ theorem native_tower_components_C12X {H K : RetainedCoreHistory.{u}} {j : Fin H.
     hsame.transition_heq, (heq_of_eq hopen.symm).trans hsame.terminalRegion_heq,
     hmetric.symm.trans hsame.terminalMetric_heq⟩
 
-theorem exists_rewindowed_linked_record_C12X {H K : RetainedCoreHistory.{u}}
+theorem exists_rewindowed_linked_record {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory j q) (FR : GeometricCutoffRecord K.toHistory i fp)
     (hsame : MetricCutCapEvent.SamePresentation
@@ -117,13 +118,13 @@ theorem exists_rewindowed_linked_record_C12X {H K : RetainedCoreHistory.{u}}
         HEq b b' ∧ raw.hasCanonicalWindow ∧ raw.delta = (FR.static b).delta ∧
         raw.order = (FR.static b).order ∧ HEq raw.neck (FR.static b).neck ∧
         raw.witness.windowMetric = (FR.static b).witness.windowMetric)
-    (hlink : ∀ b, linkedCanonicalWindow_C11E (FR.static b))
+    (hlink : ∀ b, linkedCanonicalWindow (FR.static b))
     {D ζ : ℝ} {m : ℕ} (hD : 0 < D) (hcap : StandardCap.transitionEnd < D + 1)
     (hDfp : D ≤ fp.modelRadius) (hm : m ≤ fp.modelOrder) (hζ : fp.modelAccuracy ≤ ζ) :
     ∃ R' : GeometricCutoffRecord H.toHistory j
         (q.withModelWindow D m ζ hD (fp.modelAccuracy_pos.trans_le hζ)),
-      ∀ b', linkedCanonicalWindow_C11E (R'.static b') := by
-  obtain ⟨hP, hQ, hD₀, hN₀, hX, hU, hh⟩ := native_tower_components_C12X hsame
+      ∀ b', linkedCanonicalWindow (R'.static b') := by
+  obtain ⟨hP, hQ, hD₀, hN₀, hX, hU, hh⟩ := native_tower_components hsame
   choose bf raw hb hcan hrd hro hrn hrw using hraw
   have ht := fun b' => p5l_recenter_transport hP hQ hD₀ hN₀ hX hU hh hδ ho hN (bf b') b'
     (hb b') (hrd b') (hro b') (hrn b') q.recenterConstant
@@ -146,8 +147,8 @@ theorem exists_rewindowed_linked_record_C12X {H K : RetainedCoreHistory.{u}}
       recenter_chart := fun b' => (ht b').2.2.2.2.1 (FR.recenter_chart (bf b'))
       recenter_in_buffer := fun b' => (ht b').2.2.2.2.2 (FR.recenter_in_buffer (bf b')) }, ?_⟩
   intro b'
-  exact linkedCanonicalWindow_restrictCanonicalWindow_C12X (raw b') (hcan b') hD hDfp hm hζ hcap
-    (linkedCanonicalWindow_of_terminal_heq_C12X hP hU hh hfixed (FR.static (bf b')) (raw b')
+  exact linkedCanonicalWindow_restrictCanonicalWindow (raw b') (hcan b') hD hDfp hm hζ hcap
+    (linkedCanonicalWindow_of_terminal_heq hP hU hh hfixed (FR.static (bf b')) (raw b')
       (hcan b') (hrd b') (ht b').1 (hrw b') (hlink (bf b')))
 
 end DifferentialGeometry.RicciFlow.LongTime

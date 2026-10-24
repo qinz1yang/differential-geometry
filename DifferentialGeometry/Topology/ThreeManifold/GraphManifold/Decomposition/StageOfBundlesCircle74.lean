@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -20,7 +20,7 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-theorem isCompact_preimage_nbhd_JN74 (c : R.Base) {K : Set R.Base} (hK : IsCompact K)
+theorem isCompact_preimage_nbhd (c : R.Base) {K : Set R.Base} (hK : IsCompact K)
     (hKN : K ⊆ R.neighborhood c) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
   let N := R.neighborhood c
@@ -54,7 +54,7 @@ theorem isCompact_preimage_nbhd_JN74 (c : R.Base) {K : Set R.Base} (hK : IsCompa
     rw [← h]
     exact hp1
 
-theorem proj_proper_JN74 {K : Set R.Base} (hK : IsCompact K) :
+theorem proj_proper {K : Set R.Base} (hK : IsCompact K) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
   have hloc : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
@@ -74,7 +74,7 @@ theorem proj_proper_JN74 {K : Set R.Base} (hK : IsCompact K) :
       exact ⟨y, hy.1, rfl⟩
   rw [hunion]
   exact t.finite_toSet.isCompact_biUnion fun c hc =>
-    R.isCompact_preimage_nbhd_JN74 c (hK.inter_right (hLc c).isClosed)
+    R.isCompact_preimage_nbhd c (hK.inter_right (hLc c).isClosed)
       (inter_subset_right.trans (hLN c))
 
 end CircleBundle
@@ -92,14 +92,14 @@ def circleCutFacts_ofBundles74
       (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).circleRegion) :
     CircleCutFacts74 (SmoothStageGeometry74.ofBundles74 Z C Sl P R)
       (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces) where
-  neighborhood c := R.stageNeighborhood_JN74 ⊤ c
-  mem_neighborhood c := R.mem_stageNeighborhood_JN74 ⊤ c
-  trivialization c := R.stageTrivialization_JN74 ⊤ c
-  projection_trivialization c x := R.stageProjection_trivialization_JN74 ⊤ c x
+  neighborhood c := R.stageNeighborhood ⊤ c
+  mem_neighborhood c := R.mem_stageNeighborhood ⊤ c
+  trivialization c := R.stageTrivialization ⊤ c
+  projection_trivialization c x := R.stageProjection_trivialization ⊤ c x
   proper K hK' := by
     have hc : IsCompact (Subtype.val '' K : Set R.Base) := hK'.image continuous_subtype_val
-    have h := R.proj_proper_JN74 hc
-    have heq := image_restrictTop_JN74 (StageProj74.ofCircleBundle74 R)
+    have h := R.proj_proper hc
+    have heq := image_restrictTop (StageProj74.ofCircleBundle74 R)
       (fun y => R.proj y ∈ Subtype.val '' K)
     have hset : Subtype.val '' {x : (StageCutChoice74.ofBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃
         hreq hfaces).circleSource |
@@ -112,9 +112,9 @@ def circleCutFacts_ofBundles74
       simp only [mem_ofPred_eq]
       exact (Subtype.val_injective.mem_set_image).symm
     exact Eq.mpr (congrArg IsCompact (by exact hset)) h
-  cbase_compact := isCompact_preimage_top_JN74 R.cbase_compact
+  cbase_compact := isCompact_preimage_top R.cbase_compact
   saturation := hsat
 
 end CircleFacts
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

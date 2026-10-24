@@ -18,15 +18,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.intrinsic_splitDisk_meridian
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.intrinsic_splitDisk_meridian
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : Section34Incident e.1 s.1) :
+    (e : EdgeIndex 𝒦 𝒦') (he : Incident e.1 s.1) :
     let D := Function.invFunOn u P '' section34SplitDiskImage src f₁ e
     let G := Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e
     (∃ q : (Fin 3 → ℝ) → E3,
@@ -94,18 +94,18 @@ theorem Section34CutFrame.intrinsic_splitDisk_meridian
   exact ⟨⟨q, hq, hqb⟩, hDP, hmeet, hDint, hess⟩
 
 theorem split_disks_form_intrinsic_marked_meridian_system
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s) :
     ∃ (J Q : Set E3) (f : E3 × E3 → E3)
-      (p : {e : Section34EdgeIndex 𝒦 𝒦' // Section34Incident e.1 s.1} → E3),
+      (p : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1} → E3),
       IsPLSphere 1 J ∧ IsPLSphere 1 Q ∧ IsPLHomeomorphOn f (J ×ˢ Q) (frontier P) ∧
       (∀ e, p e ∈ Q) ∧ Function.Injective p ∧
       (∀ e, Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 =
         f '' (J ×ˢ {p e})) ∧
-      ∀ e : {e : Section34EdgeIndex 𝒦 𝒦' // Section34Incident e.1 s.1},
+      ∀ e : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1},
         Function.invFunOn u P '' section34SplitDiskImage src f₁ e.1 ⊆ P ∧
           frontier P ∩ Function.invFunOn u P '' section34SplitDiskImage src f₁ e.1 =
             Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 ∧
@@ -113,7 +113,7 @@ theorem split_disks_form_intrinsic_marked_meridian_system
             Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 ⊆ interior P := by
   classical
   obtain ⟨-, hsubdiv, hmap, -⟩ := id hcut
-  let I := {e : Section34EdgeIndex 𝒦 𝒦' // Section34Incident e.1 s.1}
+  let I := {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1}
   have hIfin := finite_setOf_section34Incident_graphIndex hsubdiv (graphSkeletonSpace 𝒦) 2 s.2.1
   let _ : Finite I := hIfin.to_subtype
   let _ : Fintype I := Fintype.ofFinite I

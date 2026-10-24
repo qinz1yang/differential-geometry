@@ -17,28 +17,28 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-def prefixLateRecords_P6N (k : Fin (K.eventCount + 1)) {p : CutoffParameters} {T₀ : ℝ}
+def prefixLateRecords (k : Fin (K.eventCount + 1)) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p) :
     ∀ i : Fin (K.prefixAt k).eventCount, T₀ ≤ (K.prefixAt k).time i.succ →
       GeometricCutoffRecord (K.prefixAt k).toHistory i p :=
   fun i hi =>
     K.geometricCutoffRecordOfPrefix k (records (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) hi)
 
-theorem prefixLateRecords_static_P6N (k : Fin (K.eventCount + 1)) {p : CutoffParameters}
+theorem prefixLateRecords_static (k : Fin (K.eventCount + 1)) {p : CutoffParameters}
     {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
     (i : Fin (K.prefixAt k).eventCount) (hi : T₀ ≤ (K.prefixAt k).time i.succ) :
-    (K.prefixLateRecords_P6N k records i hi).static =
+    (K.prefixLateRecords k records i hi).static =
       (records (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) hi).static :=
   rfl
 
-theorem prefixLateRecords_hcan_P6N (k : Fin (K.eventCount + 1)) {p : CutoffParameters} {T₀ : ℝ}
+theorem prefixLateRecords_hcan (k : Fin (K.eventCount + 1)) {p : CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
     (hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow) :
-    ∀ i hi b, ((K.prefixLateRecords_P6N k records i hi).static b).hasCanonicalWindow :=
+    ∀ i hi b, ((K.prefixLateRecords k records i hi).static b).hasCanonicalWindow :=
   fun i hi b => hcan (Fin.castLE (Nat.le_of_lt_succ k.isLt) i) hi b
 
-theorem not_capWindowPoint_prefix_of_late_P6N (k : Fin (K.eventCount + 1)) {p : CutoffParameters}
+theorem not_capWindowPoint_prefix_of_late (k : Fin (K.eventCount + 1)) {p : CutoffParameters}
     {T₀ t Dcap θ : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
     (y : (K.stage k).Carrier)
@@ -53,10 +53,10 @@ theorem not_capWindowPoint_prefix_of_late_P6N (k : Fin (K.eventCount + 1)) {p : 
         (Fin.last (K.prefixAt k).eventCount) hl y)
       (b : ((K.prefixAt k).toHistory.event j).RetainedBoundaryIndex)
       (x : standardCapWindow p.modelRadius),
-      A.point j.succ le_rfl hl = ((K.prefixLateRecords_P6N k records j hT).static b).window x ∧
+      A.point j.succ le_rfl hl = ((K.prefixLateRecords k records j hT).static b).window x ∧
         ‖x.val‖ < Dcap + 1 ∧
         t - (K.prefixAt k).time j.succ ≤
-          θ * (((K.prefixLateRecords_P6N k records j hT).static b).neck.scale)⁻¹ := by
+          θ * (((K.prefixLateRecords k records j hT).static b).neck.scale)⁻¹ := by
   rintro ⟨j, hT, hl, A, b, x, h1, h2, h3⟩
   exact hnot ⟨Fin.castLE (Nat.le_of_lt_succ k.isLt) j, hT,
     Fin.le_iff_val_le_val.mpr (by

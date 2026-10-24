@@ -54,8 +54,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTetrahedron
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦')
-    (hwt : Section34Incident w.1 t.1) :
+    (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦')
+    (hwt : Incident w.1 t.1) :
     ∃ B, IsPLCellOn 2 (section34GraphVertexCell 𝒦 𝒦' w ∩
       section34GraphResidualCell 𝒦 𝒦' t.1) B := by
   classical
@@ -161,9 +161,9 @@ theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTetrahedron
 open Classical in
 theorem section34GraphCutFamily_subset_strict_on_patches
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (p : Section34PatchIndex 𝒦 𝒦') (l : Section34CutLabelOf 𝒦 𝒦')
+    (p : PatchIndex 𝒦 𝒦') (l : CutLabelOf 𝒦 𝒦')
     (h : section34GraphCutFamily 𝒦 𝒦' (.patch p) ⊆ section34GraphCutFamily 𝒦 𝒦' l) :
-    (.patch p : Section34CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l := by
+    (.patch p : CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l := by
   classical
   let P := section34GraphCutFamily 𝒦 𝒦' (.patch p)
   let C := section34GraphVertexCell 𝒦 𝒦'
@@ -177,7 +177,7 @@ theorem section34GraphCutFamily_subset_strict_on_patches
   have hPR : P ⊆ R p.1.1.1 := inter_subset_left
   have hPE : ∀ e, ¬ P ⊆ E e := by
     intro e hPE
-    have het : Section34Incident e.1 p.1.1.1 := by
+    have het : Incident e.1 p.1.1.1 := by
       by_contra hnot
       obtain ⟨x, hx⟩ := hcell.nonempty
       have hx' : x ∈ R p.1.1.1 ∩ E e := ⟨hPR hx, hPE hx⟩
@@ -188,9 +188,9 @@ theorem section34GraphCutFamily_subset_strict_on_patches
       hsub hmap p.1.1 e het
     have hdim := hcell.dim_le_of_subset hB (subset_inter hPE hPR)
     omega
-  have hPF : ∀ s : Section34SimplexIndex 𝒦 3, ¬ P ⊆ R s.1 := by
+  have hPF : ∀ s : SimplexIndex 𝒦 3, ¬ P ⊆ R s.1 := by
     intro s hPF
-    have hws : Section34Incident p.1.2.1 s.1 := by
+    have hws : Incident p.1.2.1 s.1 := by
       by_contra hnot
       obtain ⟨x, hx⟩ := hcell.nonempty
       have hx' : x ∈ R s.1 ∩ C p.1.2 := ⟨hPF hx, hPC hx⟩
@@ -211,7 +211,7 @@ theorem section34GraphCutFamily_subset_strict_on_patches
     change P ⊆ section34GraphSplitCell 𝒦 𝒦' e
     rw [he]
     exact subset_inter hPC hPw
-  have hPT : ∀ t : Section34SimplexIndex 𝒦 4, P ⊆ R t.1 → p.1.1 = t := by
+  have hPT : ∀ t : SimplexIndex 𝒦 4, P ⊆ R t.1 → p.1.1 = t := by
     intro t hPt
     by_contra hne
     let q := p.1.1.1 ∩ t.1
@@ -251,7 +251,7 @@ theorem section34GraphCutFamily_subset_strict_on_patches
   | patch q =>
       have ht := hPT q.1.1 (h.trans inter_subset_left)
       have hw := hPV q.1.2 (h.trans inter_subset_right)
-      exact Or.inl (congrArg Section34Label.patch (Subtype.ext (Prod.ext ht hw)))
+      exact Or.inl (congrArg Label.patch (Subtype.ext (Prod.ext ht hw)))
   | faceArc a => exact (hPF a.1.1 (h.trans inter_subset_right)).elim
   | edgeArc a => exact (hPE a.1.2 (h.trans inter_subset_right)).elim
   | markedPoint a => exact (hPE a.1.2 (h.trans inter_subset_left)).elim

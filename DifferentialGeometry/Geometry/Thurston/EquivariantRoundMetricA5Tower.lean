@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Shi
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 
 set_option autoImplicit false
 

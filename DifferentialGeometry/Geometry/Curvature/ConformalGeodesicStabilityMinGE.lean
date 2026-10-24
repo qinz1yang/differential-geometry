@@ -9,7 +9,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem index_form_of_minimizing_GE {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ → ℂ} (hL : 0 ≤ L)
+theorem index_form_of_minimizing {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ → ℂ} (hL : 0 ≤ L)
     (hρt : ContDiff ℝ 2 ρt) (hρtpos : ∀ z, 0 < ρt z)
     (hloc : ∀ s ∈ Icc 0 L, ρt =ᶠ[𝓝 (c s)] fun p => u p * Real.sqrt (lam p))
     (hc : ContDiff ℝ 2 c) (hreg : ∀ s, deriv c s ≠ 0)
@@ -21,7 +21,7 @@ theorem index_form_of_minimizing_GE {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ
           Laplacian.laplacian (fun p => Real.log (u p * Real.sqrt (lam p))) (c s)) *
           ((u (c s) * Real.sqrt (lam (c s))) * ‖deriv c s‖) * φ s ^ 2) := by
   intro φ φ' h1 h2 h3 h4
-  have := index_form_nonneg_GE hρt hρtpos hc hreg hL hmin h1 h2 h3 h4
+  have := index_form_nonneg hρt hρtpos hc hreg hL hmin h1 h2 h3 h4
   refine this.trans_eq (intervalIntegral.integral_congr fun s hs => ?_)
   have hs' : s ∈ Icc 0 L := by rwa [uIcc_of_le hL] at hs
   have e1 : ρt (c s) = u (c s) * Real.sqrt (lam (c s)) := (hloc s hs').eq_of_nhds
@@ -32,7 +32,7 @@ theorem index_form_of_minimizing_GE {u lam ρt : ℂ → ℝ} {L : ℝ} {c : ℝ
     rw [hp]
   rw [e1, e2]
 
-theorem weighted_stability_of_minimizing_GE
+theorem weighted_stability_of_minimizing
     {u lam q ρt : ℂ → ℝ} {μ L : ℝ} {c : ℝ → ℂ} {v Q : ℝ → ℝ} (hL : 0 ≤ L)
     (hρt : ContDiff ℝ 2 ρt) (hρtpos : ∀ z, 0 < ρt z)
     (hloc : ∀ s ∈ Icc 0 L, ρt =ᶠ[𝓝 (c s)] fun p => u p * Real.sqrt (lam p))
@@ -52,11 +52,11 @@ theorem weighted_stability_of_minimizing_GE
         fderiv ℝ (fun p => Real.log (u p)) (c s) Complex.I ^ 2)) :
     ∀ φ φ' : ℝ → ℝ, (∀ s, HasDerivAt φ (φ' s) s) → Continuous φ' → φ 0 = 0 → φ L = 0 →
       0 ≤ ∫ s in (0 : ℝ)..L, Real.exp (-v s) * (φ' s ^ 2 - Q s * φ s ^ 2) :=
-  weighted_stability_of_second_variation_GE (ρ := fun p => u p * Real.sqrt (lam p)) hL
+  weighted_stability_of_second_variation (ρ := fun p => u p * Real.sqrt (lam p)) hL
     (fun _ => rfl) hu0 hlam0 hu hlam hpde harc hv hQ
-    (index_form_of_minimizing_GE hL hρt hρtpos hloc hc hreg hmin)
+    (index_form_of_minimizing hL hρt hρtpos hloc hc hreg hmin)
 
-theorem radius_le_of_minimizing_GE
+theorem radius_le_of_minimizing
     {u lam q ρt : ℂ → ℝ} {μ σ r L : ℝ} {c : ℝ → ℂ}
     (hL : 0 < L) (hσ : 0 < σ) (hrL : r ≤ L) (hμ : 0 ≤ μ)
     (hu : ContDiff ℝ 2 u) (hu0 : ∀ p, 0 < u p) (hlam : ContDiff ℝ 2 lam) (hlam0 : ∀ p, 0 < lam p)
@@ -71,8 +71,8 @@ theorem radius_le_of_minimizing_GE
         u (c s))
     (harc : ∀ s ∈ Icc 0 L, lam (c s) * ‖deriv c s‖ ^ 2 = 1) :
     r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) :=
-  radius_le_of_second_variation_GE (ρ := fun p => u p * Real.sqrt (lam p)) hL hσ hrL hμ hu hu0
+  radius_le_of_second_variation (ρ := fun p => u p * Real.sqrt (lam p)) hL hσ hrL hμ hu hu0
     hlam hlam0 hq (hc.of_le (by norm_num)) (fun _ => rfl) hqσ hpde harc
-    (index_form_of_minimizing_GE hL.le hρt hρtpos hloc hc hreg hmin)
+    (index_form_of_minimizing hL.le hρt hρtpos hloc hc hreg hmin)
 
 end DifferentialGeometry.Geometry

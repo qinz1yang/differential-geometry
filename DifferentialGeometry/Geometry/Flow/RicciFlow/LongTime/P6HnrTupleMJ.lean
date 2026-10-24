@@ -18,13 +18,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
+theorem hnotPackEx {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
     ∃ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Nf n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ Rn n) ∧
       (∀ n, 0 < δ₀ n) ∧ (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C1' →
-      DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} ε ≤ Ctime' →
+    ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C1' →
+      DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C2' → DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε ≤ Ctime' →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon),
       (∀ n, (K n).time (j n).castSucc < (σ n : ℝ)) → (∀ n, (σ n : ℝ) < (K n).time (j n).succ) →
@@ -61,15 +61,15 @@ theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ�
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
-  have e1 : DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2.{u} ε =
+  have hX := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
+  have e1 : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε =
       Classical.choose (Classical.choose_spec hX) := by
-    unfold DifferentialGeometry.RicciFlow.LongTime.csSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
-  have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2.{u} ε = Classical.choose hX := by
-    unfold DifferentialGeometry.RicciFlow.LongTime.ctSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
+    unfold DifferentialGeometry.RicciFlow.LongTime.csSeq; rw [dite_eq_left ⟨hε, hε'⟩]
+  have e2 : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε = Classical.choose hX := by
+    unfold DifferentialGeometry.RicciFlow.LongTime.ctSeq; rw [dite_eq_left ⟨hε, hε'⟩]
   obtain ⟨-, -, hall⟩ := Classical.choose_spec (Classical.choose_spec hX)
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
+    hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
   have hte : (0 : ℝ) < StandardCap.transitionEnd + 11 := by
     have := StandardCap.transitionEnd_pos
     linarith
@@ -94,33 +94,33 @@ theorem hnotPackEx_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ�
     (fun n i hi b hl hage => (inv_mul_le_iff₀ (hCb n)).mp (hbirth n i hi b hl hage))
     hbirthA y hyG hsel
 
-def hnotNf_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (hnotPackEx_MJ.{u} hε hε' Ctd)
+def hnotNf {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (hnotPackEx.{u} hε hε' Ctd)
 
-def hnotζ_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd))
+def hnotζ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (Classical.choose_spec (hnotPackEx.{u} hε hε' Ctd))
 
-def hnotRn_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
-  Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd)))
+def hnotRn {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+  Classical.choose (Classical.choose_spec (Classical.choose_spec (hnotPackEx.{u} hε hε' Ctd)))
 
-def hnotδ_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
+def hnotδ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℝ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (hnotPackEx_MJ.{u} hε hε' Ctd))))
+    (hnotPackEx.{u} hε hε' Ctd))))
 
-def hnotm_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
+def hnotm {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) : ℕ → ℕ :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd)))))
+    (Classical.choose_spec (hnotPackEx.{u} hε hε' Ctd)))))
 
-theorem hnotPack_spec_MJ {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
-    (∀ n, 0 < hnotNf_MJ.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζ_MJ.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, hnotζ_MJ.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
-      (∀ n : ℕ, (n : ℝ) + 1 ≤ hnotRn_MJ.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ hnotRn_MJ.{u} hε hε' Ctd n) ∧
-      (∀ n, 0 < hnotδ_MJ.{u} hε hε' Ctd n) ∧
-      (∀ n : ℕ, hnotδ_MJ.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
-      (∀ n : ℕ, n + 2 ≤ hnotm_MJ.{u} hε hε' Ctd n) := by
+theorem hnotPack_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) (Ctd : ℝ≥0) :
+    (∀ n, 0 < hnotNf.{u} hε hε' Ctd n) ∧ (∀ n, 0 < hnotζ.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, hnotζ.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
+      (∀ n : ℕ, (n : ℝ) + 1 ≤ hnotRn.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, StandardCap.transitionEnd + 11 ≤ hnotRn.{u} hε hε' Ctd n) ∧
+      (∀ n, 0 < hnotδ.{u} hε hε' Ctd n) ∧
+      (∀ n : ℕ, hnotδ.{u} hε hε' Ctd n ≤ 1 / ((n : ℝ) + 1)) ∧
+      (∀ n : ℕ, n + 2 ≤ hnotm.{u} hε hε' Ctd n) := by
   have hs := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (Classical.choose_spec (hnotPackEx_MJ.{u} hε hε' Ctd)))))
+    (Classical.choose_spec (Classical.choose_spec (hnotPackEx.{u} hε hε' Ctd)))))
   exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1, hs.2.2.2.2.2.1, hs.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.1⟩
 

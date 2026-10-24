@@ -11,7 +11,7 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNor
 import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
-import DifferentialGeometry.Tensor.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature

@@ -71,7 +71,7 @@ theorem exists_interiorIsotopy_translate_in_chart
     · exact ite_eq_right hx
   · intro y hy
     have hyS : y ∈ φ.source := htube 0 ⟨le_rfl, zero_le_one⟩
-      (by simpa only [zero_smul, add_zero] using closedBall_subset_closedBall hεδ.le hy)
+      (by simpa only [zero_smul, add_zero] using _root_.Metric.closedBall_subset_closedBall hεδ.le hy)
     have hφy : φ y ∈ e.source := φ.map_source hyS
     rw [(hJe 1 (φ y)).1]
     rw [show DifferentialGeometry.Topology.Manifold.extendChartById e (T 1) (φ y) =
@@ -121,7 +121,7 @@ theorem isInteriorPoint_imp_of_chart_moves [PreconnectedSpace M] {P : M → Prop
             linarith
         _ < r₀ := by simp only [r]; linarith
     refine ⟨φ '' ball a₀ r, φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-      isOpen_ball (fun z hz => hball (ball_subset_ball (by simp only [r]; linarith) hz)),
+      isOpen_ball (fun z hz => hball (_root_.Metric.ball_subset_ball (by simp only [r]; linarith) hz)),
       ⟨a₀, mem_ball_self hr, hφa₀⟩, ?_⟩
     rintro _ ⟨d, hd, rfl⟩
     have ha₀b : a₀ ∈ ball a₀ r := mem_ball_self hr
@@ -233,7 +233,7 @@ theorem exists_interiorIsotopy_image_subset_of_ballChart [PreconnectedSpace M]
     have hεδ : ε < δ := (min_le_right _ _).trans_lt (half_lt_self hδ)
     have hεε₀ : ε < ε₀ := (min_le_left _ _).trans_lt (half_lt_self hε₀)
     have haball : ball a ε ⊆ φ.source := fun z hz => htube 0 ⟨le_rfl, zero_le_one⟩
-      (by rw [zero_smul, add_zero]; exact ball_subset_closedBall (ball_subset_ball hεδ.le hz))
+      (by rw [zero_smul, add_zero]; exact ball_subset_closedBall (_root_.Metric.ball_subset_ball hεδ.le hz))
     obtain ⟨Ψ₁, h₁, h₁0, ⟨K₁, hK₁, hK₁I, hfix₁⟩, hA₁⟩ :=
       hPa (φ '' ball a ε) (φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source
         isOpen_ball haball) ⟨a, mem_ball_self hε, rfl⟩
@@ -261,10 +261,10 @@ end Isotopy
 
 section Cap
 
-local instance relocationCellCharts_ASML2b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance relocationCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 
-local instance relocationCellSmooth_ASML2b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance relocationCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
 theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [ConnectedSpace Q.Carrier]

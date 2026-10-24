@@ -266,23 +266,38 @@ theorem lipschitzWith_parameterPrincipalOperatorHsPi
   let m := scalarHsMul g 1 (by norm_num)
   let Q := parameterSecondDerivativeHs g 1
   let L := (ContinuousLinearMap.piLpMapL 2).comp
-    (ContinuousLinearMap.pi fun _ : ι => (Q.precomp _).comp m)
+    (ContinuousLinearMap.pi fun _ : ι => ((Q.precomp _).comp m))
   let c := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
-  apply LipschitzWith.of_dist_le_mul
-  intro a b
-  have heq : parameterPrincipalOperatorHsPi (ι := ι) g a -
-      parameterPrincipalOperatorHsPi (ι := ι) g b = L (a - b) := by
-    change L (a - c) - L (b - c) = L (a - b)
-    rw [← map_sub]
-    congr 1
-    abel
-  have hnorm : ‖L (a - b)‖ ≤ ‖m‖ * ‖a - b‖ * ‖Q‖ := by
+  have hLx : ∀ x : TensorHs g 0 0 ((1 : ℕ) : ℝ), ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖Q‖ := by
+    intro x
     apply ContinuousLinearMap.norm_piLpMap_le _ (by positivity)
     intro i
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_mul_of_nonneg_right (m.le_opNorm _) (norm_nonneg _))
-  rw [dist_eq_norm, heq, dist_eq_norm, NNReal.coe_mul, coe_nnnorm, coe_nnnorm]
-  exact hnorm.trans_eq (by ring)
+  have hL : ‖L‖ ≤ ‖m‖ * ‖Q‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro x
+    calc ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖Q‖ := hLx x
+      _ = (‖m‖ * ‖Q‖) * ‖x‖ := by ring
+  have hLnn : ‖L‖₊ ≤ ‖m‖₊ * ‖Q‖₊ := by
+    rw [← NNReal.coe_le_coe]
+    simpa [coe_nnnorm, NNReal.coe_mul] using hL
+  have hlip : LipschitzWith (‖m‖₊ * ‖Q‖₊) L :=
+    L.lipschitzWith.weaken hLnn
+  have htrans : LipschitzWith 1
+      (fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => a - c) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro a b
+    rw [dist_eq_norm, dist_eq_norm]
+    rw [show a - c - (b - c) = a - b by abel]
+    simp
+  have hfun : parameterPrincipalOperatorHsPi (ι := ι) g =
+      fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => L (a - c) := by
+    funext a
+    change L (a - c) = L (a - c)
+    rfl
+  rw [hfun]
+  exact (hlip.comp htrans).weaken (le_of_eq (by rw [mul_one]))
 
 theorem lipschitzWith_parameterDriftOperatorHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -291,26 +306,41 @@ theorem lipschitzWith_parameterDriftOperatorHsPi
   let m := scalarHsMul g 1 (by norm_num)
   let D := parameterDerivativeHs g 1
   let L := (ContinuousLinearMap.piLpMapL 2).comp
-    (ContinuousLinearMap.pi fun _ : ι => (D.precomp _).comp m)
+    (ContinuousLinearMap.pi fun _ : ι => ((D.precomp _).comp m))
   let c := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
-  apply LipschitzWith.of_dist_le_mul
-  intro a b
-  have heq : parameterDriftOperatorHsPi (ι := ι) g a -
-      parameterDriftOperatorHsPi (ι := ι) g b = L (D (a - b)) := by
-    change L (D a - c) - L (D b - c) = L (D (a - b))
-    calc
-      _ = L ((D a - c) - (D b - c)) := (map_sub L _ _).symm
-      _ = L (D a - D b) := congrArg L (by abel)
-      _ = L (D (a - b)) := congrArg L (map_sub D a b).symm
-  have hnorm' : ‖L (D (a - b))‖ ≤ ‖m‖ * ‖D (a - b)‖ * ‖D‖ := by
+  have hLx : ∀ x : TensorHs g 0 0 ((1 : ℕ) : ℝ), ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖D‖ := by
+    intro x
     apply ContinuousLinearMap.norm_piLpMap_le _ (by positivity)
     intro i
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_mul_of_nonneg_right (m.le_opNorm _) (norm_nonneg _))
-  have hnorm : ‖L (D (a - b))‖ ≤ ‖m‖ * (‖D‖ * ‖a - b‖) * ‖D‖ :=
-    hnorm'.trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (D.le_opNorm _) (norm_nonneg m)) (norm_nonneg D))
-  rw [dist_eq_norm, heq, dist_eq_norm, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm, coe_nnnorm]
-  exact hnorm.trans_eq (by ring)
+  have hL : ‖L‖ ≤ ‖m‖ * ‖D‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro x
+    calc ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖D‖ := hLx x
+      _ = (‖m‖ * ‖D‖) * ‖x‖ := by ring
+  have hLnn : ‖L‖₊ ≤ ‖m‖₊ * ‖D‖₊ := by
+    rw [← NNReal.coe_le_coe]
+    simpa [coe_nnnorm, NNReal.coe_mul] using hL
+  have hlip : LipschitzWith (‖m‖₊ * ‖D‖₊) L :=
+    L.lipschitzWith.weaken hLnn
+  have htrans : LipschitzWith 1
+      (fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => a - c) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro a b
+    rw [dist_eq_norm, dist_eq_norm]
+    rw [show a - c - (b - c) = a - b by abel]
+    simp
+  have hfun : parameterDriftOperatorHsPi (ι := ι) g =
+      (fun y : TensorHs g 0 0 ((1 : ℕ) : ℝ) => L (y - c)) ∘ D := by
+    funext a
+    change L (D a - c) = L (D a - c)
+    rfl
+  rw [hfun]
+  have hcomp := hlip.comp htrans
+  have hD := D.lipschitzWith
+  refine (hcomp.comp hD).weaken (le_of_eq ?_)
+  rw [pow_two]
+  ring
 
 end AddCircle

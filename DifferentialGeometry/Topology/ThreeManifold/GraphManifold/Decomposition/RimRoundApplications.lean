@@ -13,11 +13,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem CircleBundle.isOpenMap_proj_GRND (R : CircleBundle W) : IsOpenMap R.proj := by
+theorem CircleBundle.isOpenMap_proj (R : CircleBundle W) : IsOpenMap R.proj := by
   intro V hV
   rw [isOpen_iff_forall_mem_open]
   rintro _ ⟨x, hxV, rfl⟩
@@ -35,19 +35,19 @@ theorem CircleBundle.isOpenMap_proj_GRND (R : CircleBundle W) : IsOpenMap R.proj
   · exact ⟨(τ ⟨x, hxS⟩).1, ⟨τ ⟨x, hxS⟩, ⟨⟨x, hxS⟩, hxV, rfl⟩, rfl⟩,
       R.projection_trivialization (R.proj x) ⟨x, hxS⟩⟩
 
-theorem CircleBundle.secondCountableTopology_base_GRND (R : CircleBundle W) :
+theorem CircleBundle.secondCountableTopology_base (R : CircleBundle W) :
     SecondCountableTopology R.Base :=
   _root_.Topology.IsOpenQuotientMap.secondCountableTopology
-    ⟨R.proj_surjective_GGFF, R.proj.continuous, R.isOpenMap_proj_GRND⟩
+    ⟨R.proj_surjective, R.proj.continuous, R.isOpenMap_proj⟩
 
-theorem CircleBundle.sigmaCompactSpace_opens_GRND (R : CircleBundle W)
+theorem CircleBundle.sigmaCompactSpace_opens (R : CircleBundle W)
     (O : TopologicalSpace.Opens R.Base) : SigmaCompactSpace O := by
-  have := R.secondCountableTopology_base_GRND
+  have := R.secondCountableTopology_base
   have : LocallyCompactSpace O :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) O
   infer_instance
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.exists_rounding_of_largerCorners_GRND (circ : CircleRegion W)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.exists_rounding_of_largerCorners (circ : CircleRegion W)
     [SigmaCompactSpace circ.Base]
     (K : Fin circ.cornerCount → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) circ.Base ∞)
     (hK : ∀ k, (K k).source = rimBox 3)
@@ -67,12 +67,12 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
         circ.cornerBase \ ⋃ k, circ.cornerChart k '' rimBox 1 ∧
       IsCompact {b | r b ≤ 0} ∧
       symmDiff {b | r b ≤ 0} circ.cornerBase ⊆ ⋃ k, circ.cornerChart k '' rimBox 1 :=
-  exists_rounding_relative_normalizedCorners_GRND circ.defining circ.defining_smooth
+  exists_rounding_relative_normalizedCorners circ.defining circ.defining_smooth
     circ.defining_regular circ.cornerBase_eq circ.cornerBase_compact circ.cornerChart K hK hκK
     hKdisj circ.cornerFirst circ.cornerSecond circ.cornerScale circ.cornerScale_pos hfirst hsecond
     hother circ.corner_center
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.symmDiff_rounded_subset_GRND (circ : CircleRegion W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.symmDiff_rounded_subset (circ : CircleRegion W) :
     symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase ⊆ ⋃ k, circ.cornerChart k '' rimBox 1 := by
   intro c hc
   by_contra hn
@@ -83,14 +83,14 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
   · exact h2 (hiff.1 ⟨h1, hn⟩).1
   · exact h2 (hiff.2 ⟨h1, hn⟩).1
 
-theorem LabelledCornerCompatibilityV2.rounding_in_safe_GRND {Pr : FC39PreparedV2 W E}
+theorem LabelledCornerCompatibilityV2.rounding_in_safe {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibilityV2 Pr H circ K) {safe : ProducerSafeNeighbourhoods Pr.rows}
     (hsafe : ∀ h b, closure (K.rimChart h b).target ⊆ safe.corner (L.edgeLink.endOfHandle h b)) :
     Subtype.val '' (circ.proj ⁻¹' symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase) ⊆
       ⋃ e, safe.corner e := by
   rintro _ ⟨x, hx, rfl⟩
-  obtain ⟨k, v, hv, hkv⟩ := mem_iUnion.1 (circ.symmDiff_rounded_subset_GRND hx)
+  obtain ⟨k, v, hv, hkv⟩ := mem_iUnion.1 (circ.symmDiff_rounded_subset hx)
   obtain ⟨⟨h, b⟩, hhb⟩ := K.handleCorner_bijective.2 k
   have hhb' : K.handleCorner h b = k := hhb
   have hvs : v ∈ (circ.cornerChart k).source := by
@@ -126,7 +126,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
       exact mul_nonneg hl.le h2
     exact (circ.chart_other k l v hl1 hl2 hv).le
 
-theorem RimChartLayer.rimChart_mem_region_iff_GRND {H : EdgeLayer W} {circ : CircleRegion W}
+theorem RimChartLayer.rimChart_mem_region_iff {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (K.rimChart h b).source) :
     K.rimChart h b p ∈ circ.region ↔ (0 ≤ p.2.1 ∧ 0 ≤ p.2.2) := by
@@ -141,7 +141,7 @@ theorem RimChartLayer.rimChart_mem_region_iff_GRND {H : EdgeLayer W} {circ : Cir
   · intro hmem
     exact ⟨⟨K.rimChart h b p, hx⟩, hmem, rfl⟩
 
-theorem RimChartLayer.rimChart_mem_rounded_iff_GRND {H : EdgeLayer W} {circ : CircleRegion W}
+theorem RimChartLayer.rimChart_mem_rounded_iff {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (K.rimChart h b).source) :
     K.rimChart h b p ∈ circ.rounded ↔ 0 ≤ standardRimRounding p.2 := by
@@ -163,4 +163,4 @@ theorem RimChartLayer.rimChart_mem_rounded_iff_GRND {H : EdgeLayer W} {circ : Ci
   · intro hmem
     exact ⟨⟨K.rimChart h b p, hx⟩, hmem, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

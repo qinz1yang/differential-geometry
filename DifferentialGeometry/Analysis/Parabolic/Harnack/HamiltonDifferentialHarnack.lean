@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+import DifferentialGeometry.Analysis.Calculus.Bilinear
 
 noncomputable section
 
@@ -37,43 +38,7 @@ theorem hasDerivAt_inner_self_of_hasDerivAt
     {G : ℝ → TangentSpace I x} {G' : TangentSpace I x} {t : ℝ}
     (hG : HasDerivAt G G' t) :
     HasDerivAt (fun s => g.inner x (G s) (G s)) (2 * g.inner x G' (G t)) t := by
-  have hB := ContinuousLinearMap.hasFDerivAt_of_bilinear
-    (B := g.inner x) (f := G) (g := G) (x := t)
-    hG.hasFDerivAt hG.hasFDerivAt
-  let Gf : ℝ →L[ℝ] TangentSpace I x := ContinuousLinearMap.toSpanSingleton ℝ G'
-  have hGf1 : Gf (1 : ℝ) = G' := by
-    simp [Gf, ContinuousLinearMap.toSpanSingleton]
-  have hder : HasDerivAt (fun s => g.inner x (G s) (G s))
-      (((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) t := by
-    rw [hasDerivAt_iff_hasFDerivAt]
-    have hB' : HasFDerivAt (fun s => g.inner x (G s) (G s))
-        ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) t := by
-      simpa [Gf] using hB
-    have hL : ContinuousLinearMap.toSpanSingleton ℝ
-          (((g.inner x).precompR ℝ (G t) Gf +
-            (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) =
-        ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) :=
-      ContinuousLinearMap.toSpanSingleton_apply_map_one (R₁ := ℝ)
-        (c := ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)))
-    rwa [← hL] at hB'
-  have hval : (((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) =
-      2 * g.inner x G' (G t) := by
-    rw [add_apply]
-    have hr : ((g.inner x).precompR ℝ (G t) Gf) (1 : ℝ) =
-        g.inner x (G t) (Gf (1 : ℝ)) := by
-      rfl
-    have hl : ((g.inner x).precompL ℝ Gf (G t)) (1 : ℝ) =
-        g.inner x (Gf (1 : ℝ)) (G t) := by
-      rfl
-    rw [hr, hl, hGf1]
-    rw [g.symm x (G t) G']
-    ring
-  rwa [hval] at hder
+  exact hasDerivAt_bilin_self (B := g.inner x) (fun u v => g.symm x u v) hG
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSq_timeDeriv_of_log_heat

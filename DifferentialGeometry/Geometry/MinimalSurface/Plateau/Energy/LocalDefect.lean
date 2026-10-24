@@ -168,12 +168,12 @@ theorem exists_local_energy_bound_by_annulus_add_minimizing_defect
     have hd := mem_closedBall.mp hz
     exact mem_closedBall.mpr (by rw [dist_zero_right]; linarith)
   have hi := (weaklyMonotoneDiskCompetitor_integrable_energy g hu).mono_set
-    ((closedBall_subset_closedBall hρ.2).trans hball)
+    ((_root_.Metric.closedBall_subset_closedBall hρ.2).trans hball)
   have hnonneg (z : ℂ) : 0 ≤ diskMapEnergyDensity g (diskExtension u) z :=
     div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _) (metric_inner_self_nonneg g _ _))
       (by norm_num)
   have hle := setIntegral_mono_set hi (Eventually.of_forall hnonneg)
-    (Eventually.of_forall (closedBall_subset_closedBall hρ.1))
+    (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall hρ.1))
   apply hle.trans (hlocalρ.trans ?_)
   simpa only [mul_assoc] using add_le_add_left (mul_le_mul_of_nonneg_left hD hC.le)
     (riemannianDiskEnergy g u - sInf ((fun w : C(closedDisk, M) => riemannianDiskEnergy g w)
@@ -214,7 +214,7 @@ private theorem integral_annular_energy_eq_sub
     · rintro ⟨hR, hr⟩
       exact ⟨(lt_of_not_ge hr).le, hR⟩
   rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
+  exact setIntegral_sdiff measurableSet_closedBall hf (_root_.Metric.closedBall_subset_closedBall hrR)
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

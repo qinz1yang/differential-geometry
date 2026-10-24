@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,13 +20,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance sigmaCompactSpace_terminalRegularOpen_P6SLw {P : OrientedThreeStage.{u}}
+local instance sigmaCompactSpace_terminalRegularOpen {P : OrientedThreeStage.{u}}
     {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem mem_of_edist_le_of_lt_P6SLw {M : Type*} [TopologicalSpace M]
+theorem mem_of_edist_le_of_lt {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ r) (hU : ∀ x ∈ riemannianBallOf g y r, x ∈ U)
@@ -39,7 +41,7 @@ theorem mem_of_edist_le_of_lt_P6SLw {M : Type*} [TopologicalSpace M]
     _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
 
-theorem edist_chain_le_P6SLw {M : Type*} [TopologicalSpace M]
+theorem edist_chain_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
     (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) r₀) :
@@ -64,7 +66,7 @@ theorem edist_chain_le_P6SLw {M : Type*} [TopologicalSpace M]
           push_cast
           ring
 
-theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
+theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
     (hA : 0 < A) (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20) (hRad : A + 1 ≤ Rad)
@@ -77,7 +79,7 @@ theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hb : c / Real.sqrt (2 * m) ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR hs
   have hc' : c / Real.sqrt R ≤ (1 / 20) / Real.sqrt R := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt_P6SLw g U y w v (a := A / Real.sqrt R)
+  refine mem_of_edist_le_of_lt g U y w v (a := A / Real.sqrt R)
     (b := 2 * (2 * (c / Real.sqrt (2 * m)))) (div_nonneg hA.le (Real.sqrt_nonneg R))
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2)
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (div_nonneg hc0.le (Real.sqrt_nonneg _)))) ?_ hUy hw.le hv
@@ -89,7 +91,7 @@ theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     ring
   linarith only [hsum, h4, hb, hc']
 
-theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
+theorem chain_ball_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
     {A R m c Rad : ℝ} {Nc : ℕ} (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20)
@@ -106,7 +108,7 @@ theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hm : 0 < Real.sqrt (2 * m) := hsR.trans_le hs
   have hr₀ : 0 < c / (2 * Real.sqrt (2 * m)) := div_pos hc0 (mul_pos two_pos hm)
-  have hd := edist_chain_le_P6SLw g pc hr₀.le hchain k hk.le
+  have hd := edist_chain_le g pc hr₀.le hchain k hk.le
   rw [hpc0] at hd
   have hkN : (k : ℝ) * (c / (2 * Real.sqrt (2 * m))) ≤
       (Nc : ℝ) * (c / (2 * Real.sqrt (2 * m))) :=
@@ -116,7 +118,7 @@ theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
       linarith only [hsR, hs]
     calc _ ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR h2
       _ ≤ _ := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt_P6SLw g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
+  refine mem_of_edist_le_of_lt g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
     (b := c / (2 * Real.sqrt (2 * m))) (mul_nonneg (Nat.cast_nonneg k) hr₀.le) hr₀.le ?_ hUy hd hw
   have hsum : 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) ≤ Rad / Real.sqrt R := by
     rw [show 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) =
@@ -124,7 +126,7 @@ theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     exact div_le_div_of_nonneg_right (by linarith only [hRad]) hsR.le
   linarith only [hkN, hNc, hr₀le, hsum]
 
-theorem scaled_ball_subset_of_base_ball_P6SLw {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem scaled_ball_subset_of_base_ball {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
     (U : Set P.Carrier)
@@ -145,7 +147,7 @@ theorem scaled_ball_subset_of_base_ball_P6SLw {P : OrientedThreeStage.{u}} {a s 
     rwa [A.riemannianEDistOf_endpointTerminalLimitMetric] at h
   have hle : Rtp / Real.sqrt Q ≤ Rtp / Real.sqrt R :=
     div_le_div_of_nonneg_left hRtp hsR (Real.sqrt_le_sqrt hRQ)
-  refine mem_of_edist_le_of_lt_P6SLw _ U y x.val w.val (a := Ar / Real.sqrt R)
+  refine mem_of_edist_le_of_lt _ U y x.val w.val (a := Ar / Real.sqrt R)
     (b := Rtp / Real.sqrt Q) (div_nonneg hAr (Real.sqrt_nonneg R))
       (div_nonneg hRtp (Real.sqrt_nonneg Q)) ?_ hUy hxy.le hw'
   have hsum : Ar / Real.sqrt R + Rtp / Real.sqrt R ≤ Rad / Real.sqrt R := by
@@ -153,7 +155,7 @@ theorem scaled_ball_subset_of_base_ball_P6SLw {P : OrientedThreeStage.{u}} {a s 
     exact div_le_div_of_nonneg_right hRad hsR.le
   linarith only [hsum, hle]
 
-theorem rebase_lam_bound_P6SLw {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
+theorem rebase_lam_bound {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
     (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
     {N : ℕ} (hN : (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀) :
     (N : ℝ) * r₀ ≤ (2 * A * Real.sqrt K + L) / Real.sqrt Q := by
@@ -178,7 +180,7 @@ theorem rebase_lam_bound_P6SLw {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K
       linarith only [h1, h2]
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
-theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local_P6SL
+theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -268,7 +270,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
       rw [show 4 * M * τ = 4 * (τ * M) by ring] at h4'
       linarith only [h4']
     linarith only [h1', h2', h3, hcB]
-  exact RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N H hend G hG
+  exact Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late H hend G hG
     ht hts records hcan hscale hacc hphi (t - τ) (hTa.trans haτ)
     (fun j v hv w => hpinch j v ⟨hv.1, haτ.trans hv.2⟩ w)
     (fun v hv w => hpinchG v ⟨hv.1, haτ.trans hv.2⟩ w)
@@ -280,7 +282,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     N pp δ M τ h0 hδ (fun k hk z hz => ⟨hUpp k hk z hz, hb k hk z hz⟩) hch hb hMcM hq hM1 hτ0 hτt
     le_rfl hC h4 hD
 
-theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
+theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -506,10 +508,10 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     have : 0 ≤ 2 * A * Real.sqrt K :=
       mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
     linarith only [hRad, this, hA.le]
-  have hUreb (n : ℕ) := rebase_ball_subset_P6SLw ((G n).flow.base.metric (t n)) (U n) (y n) hA
+  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
-    (Asl n).exists_rebase_chain_window_P6WB Cgrad (hq n) (U n) (a n) (hat n)
+    (Asl n).exists_rebase_chain_window Cgrad (hq n) (U n) (a n) (hat n)
       (fun y' hy' t' ht' hat' hq' v => hgrad n y' hy' t' ht' hat' hq' v)
       (y n) (z n) (hz n) (hzmax n) (hUreb n)
   have hQy (n : ℕ) : (G n).flow.scalar (t n) (y n) ≤ max (q n) ((G n).flow.scalar (t n) (y n)) :=
@@ -539,16 +541,16 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
-    exact rebase_lam_bound_P6SLw hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
+    exact rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K :=
       mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
     linarith only [hRad, this, hA.le]
-  have hchainUc (n : ℕ) := chain_ball_subset_P6SLw ((G n).flow.base.metric (t n)) (U n) (y n)
+  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
-    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local_P6SL
+    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (a n) (hT0 n) (hpinch n) (hpinchG n) (U n) (Bw n)
     ((div_le_self hθ.le (by norm_num)).trans (hBwθ n)) (hq n)
@@ -559,7 +561,7 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
   have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by
     linarith only [hRad, hA.le]
-  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_P6SLw (Asl n)
+  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
     (add_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le)
@@ -722,7 +724,7 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
 theorem
-    RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local_P6SL
+    RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -921,7 +923,7 @@ theorem
       ((records n i hi).static b) (hcan n i hi b) w
   have hAG (n : ℕ) : ((G n).closedPrefix (t n) (ht n) (hts n)).flow.scalar =
       (G n).flow.scalar := scalar_timeRestrict _ _
-  refine false_of_terminal_counterexamples_window_local_P6SL hTPloc heps hκ hphi hA hθ rfl
+  refine false_of_terminal_counterexamples_window_local hTPloc heps hκ hphi hA hθ rfl
     (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun n => (n : ℝ) + 1 + θ)
     (fun n => by linarith only [hθ])
     (fun n => by linarith only [hn0 n])
@@ -934,7 +936,7 @@ theorem
       exact absurd h3 (not_le.mpr (hnot n j hT hl B b x h1 h2))) z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-theorem hWBloc_of_hTPloc_P6SL
+theorem hWBloc_of_hTPloc
     (hTPloc : ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -1099,7 +1101,7 @@ theorem hWBloc_of_hTPloc_P6SL
         ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
           G.flow.scalar t z ≤ Q * G.flow.scalar t y :=
   fun _ hεle κ C1 C2 hκ Ctime Cgrad _ hphi A hA Cq θ hθ =>
-    RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local_P6SL
+    RetainedCoreHistory.exists_scalar_bound_at_distance_terminal_window_local
       hTPloc hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq θ hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

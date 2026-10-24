@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -15,9 +16,9 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology
+open Set Filter _root_.Topology
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -1025,7 +1026,7 @@ theorem HasStageJetConvergence.cov_comp_tail
           have hquarter' : D ⊆ Metric.ball (0 : E)
               (expMapC2Radius (I := I) Yl.metric cl / 4) := by
             simpa only [D, Ralpha, Yl, cl, Lphi] using hquarter
-          exact hquarter'.trans (Metric.ball_subset_ball (by
+          exact hquarter'.trans (_root_.Metric.ball_subset_ball (by
             nlinarith [expMapC2Radius_pos (I := I) Yl.metric cl]))
         simpa only [B, Yl, cl, Lphi] using
           (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono hDexp
@@ -1133,7 +1134,7 @@ theorem HasStageJetConvergence.cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans hSr).le hy
+    Metric.closedBall_subset_closedBall (hRS.trans hSr).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
@@ -1436,7 +1437,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
         (expMapC2Radius (I := I) Yk.metric ck) := by
       intro w hw
       have hwq := hVQ hw
-      exact Metric.ball_subset_ball (by
+      exact _root_.Metric.ball_subset_ball (by
         nlinarith [expMapC2Radius_pos (I := I) Yk.metric ck]) hwq
     have hraw :=
       (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yk ck).mono hVexp
@@ -1704,7 +1705,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     have hzy' : chiK.symm z = y := by
       simpa only [chiK, ck, Yk, Lphi] using hzy
     rw [hzy']
-    exact cball_subset_of_le hRS.le hy
+    exact Metric.closedBall_subset_closedBall hRS.le hy
   have hkMove : Nmove alpha ≤ k := by
     exact (hmoveLe alpha).trans (by dsimp only [N] at hk; omega)
   have hlMove : Nmove alpha ≤ l := by
@@ -1793,7 +1794,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     exact hb
   have hBallSsub : Metric.ball Yk.basepoint S ⊆ Phi.source := by
     rw [hPhiSource]
-    exact Metric.ball_subset_ball hST.le
+    exact _root_.Metric.ball_subset_ball hST.le
   have hImageOpen : IsOpen ((Phi : Yk.M → Yl.M) ''
       Metric.ball Yk.basepoint S) :=
     Phi.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -1823,7 +1824,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     rw [Metric.mem_ball]
     exact hyR.trans_lt hRS
   have hPhiY : (Phi : Yk.M → Yl.M) y = F y :=
-    hPhiEq (Metric.ball_subset_ball hST.le hySopen)
+    hPhiEq (_root_.Metric.ball_subset_ball hST.le hySopen)
   have hPhiSymmY : (Phi.symm : Yl.M → Yk.M) (F y) = y := by
     rw [← hPhiY]
     exact Phi.toPartialEquiv.left_inv (hBallSsub hySopen)
@@ -1862,7 +1863,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     rw [hdLA]
     refine ⟨⟨y, hySopen, hPhiY⟩, ?_, ?_⟩
     · rw [hPhiTarget]
-      exact ⟨y, Metric.ball_subset_ball hST.le hySopen, rfl⟩
+      exact ⟨y, _root_.Metric.ball_subset_ball hST.le hySopen, rfl⟩
     · change Phi.symm (F y) ∈ dK.target
       rw [hPhiSymmY]
       exact hyDK
@@ -1878,7 +1879,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hImageEq : (Phi : Yk.M → Yl.M) '' Metric.ball Yk.basepoint S =
       F '' Metric.ball Yk.basepoint S :=
     Set.EqOn.image_eq (fun x hx =>
-      hPhiEq (Metric.ball_subset_ball hST.le hx))
+      hPhiEq (_root_.Metric.ball_subset_ball hST.le hx))
   have hHcdOn : ContMDiffOn I I ∞ Hinv Phi.target :=
     Phi.symm.contMDiffOn_toFun.congr
       (fun q hq => (hsymmEq hq).symm)

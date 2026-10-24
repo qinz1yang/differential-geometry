@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem window_cover_P6F4 {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) {N : ℕ} (hN0 : 0 < N)
+theorem window_cover {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) {N : ℕ} (hN0 : 0 < N)
     (hN : D ≤ N * β)
     (hseg : ∀ j : ℕ, j < N → ∀ v : ℝ, t - (j + 1) * β ≤ v → v ≤ t - j * β → Φ v) :
     ∀ v : ℝ, t - D ≤ v → v ≤ t → Φ v := by
@@ -40,14 +40,14 @@ theorem window_cover_P6F4 {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) {N :
       have : 0 ≤ β := hβ.le
       nlinarith
 
-theorem window_cover_one_P6F4 {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) (hD : D ≤ β)
+theorem window_cover_one {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) (hD : D ≤ β)
     (hshort : ∀ v : ℝ, t - β ≤ v → v ≤ t → Φ v) :
     ∀ v : ℝ, t - D ≤ v → v ≤ t → Φ v :=
-  window_cover_P6F4 hβ Nat.one_pos (by simpa using hD) fun j hj v h1 h2 => by
+  window_cover hβ Nat.one_pos (by simpa using hD) fun j hj v h1 h2 => by
     obtain rfl : j = 0 := by omega
     exact hshort v (by simpa using h1) (by simpa using h2)
 
-theorem ode_budget_geometric_P6F4 {β : ℝ} (hβ : 0 < β) (N : ℕ) :
+theorem ode_budget_geometric {β : ℝ} (hβ : 0 < β) (N : ℕ) :
     ∑ j ∈ Finset.range N, β / 2 ^ j < 2 * β := by
   have h : ∑ j ∈ Finset.range N, β / 2 ^ j = β * ∑ j ∈ Finset.range N, (1 / 2 : ℝ) ^ j := by
     rw [Finset.mul_sum]

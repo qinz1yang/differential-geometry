@@ -8,9 +8,9 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι κ : Type*} [MetricSpace X]
 
-theorem PairedComparisonPacket.reindex {δ : ℝ} {V : Set X} {a b : ι → X}
-    (h : PairedComparisonPacket δ V a b) (e : κ ≃ ι) :
-    PairedComparisonPacket δ V (a ∘ e) (b ∘ e) := by
+theorem PairedAngleComparison.reindex {δ : ℝ} {V : Set X} {a b : ι → X}
+    (h : PairedAngleComparison δ V a b) (e : κ ≃ ι) :
+    PairedAngleComparison δ V (a ∘ e) (b ∘ e) := by
   constructor
   · intro z hz i
     exact h.opposite z hz (e i)

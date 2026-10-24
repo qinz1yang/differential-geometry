@@ -15,31 +15,31 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem section34_trace_of_intrinsic_operation_dichotomies
-    (hcircles : ∀ s : Section34SimplexIndex 𝒦 3, ∃ (r : ℕ) (J : Fin r → Set M₂),
+    (hcircles : ∀ s : SimplexIndex 𝒦 3, ∃ (r : ℕ) (J : Fin r → Set M₂),
       0 < r ∧ (∀ i, IsPolyhedralSphere (n := 3) 1 (J i)) ∧
       Pairwise (fun i j => Disjoint (J i) (J j)) ∧
       fblBd s ∩ frontier (⋃ w, tgtV w) = ⋃ i, J i ∧
       fblBd s ∩ frontier (section34FaceTorus tgtV s) = ⋃ i, J i)
-    (hmeet : ∀ (s : Section34SimplexIndex 𝒦 3) (J : Set M₂),
+    (hmeet : ∀ (s : SimplexIndex 𝒦 3) (J : Set M₂),
       IsPolyhedralSphere (n := 3) 1 J → J ⊆ fblBd s ∩ frontier (⋃ w, tgtV w) →
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
         (J ∩ tgtEBd e).Nonempty ∨ ∃ t,
-          Section34Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
-          Section34BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t)
-    (hexcess : ∀ (s : Section34SimplexIndex 𝒦 3) (J : Set M₂),
+          Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
+          BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t)
+    (hexcess : ∀ (s : SimplexIndex 𝒦 3) (J : Set M₂),
       IsPolyhedralSphere (n := 3) 1 J → J ⊆ fblBd s ∩ frontier (⋃ w, tgtV w) →
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
         (J ∩ tgtEBd e).Nontrivial → ∃ t,
-          Section34Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
-          Section34BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t)
-    (hnc : ∀ s, ¬ Section34Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd s)
-    (hnb : ∀ s, ¬ Section34BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd s) :
-    Section34Trace 𝒦 𝒦' tgtV tgtEBd fblBd := by
+          Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
+          BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t)
+    (hnc : ∀ s, ¬ Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd s)
+    (hnb : ∀ s, ¬ BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd s) :
+    Trace 𝒦 𝒦' tgtV tgtEBd fblBd := by
   classical
   choose r F hr hF hdis hFN hFT using hcircles
   let J := fun s (i : ℕ) => if hi : i < r s then F s ⟨i, hi⟩ else ∅
@@ -55,8 +55,8 @@ theorem section34_trace_of_intrinsic_operation_dichotomies
   have hsub (s) (i : Fin (r s)) : F s i ⊆ fblBd s ∩ frontier (⋃ w, tgtV w) := by
     intro x hx
     exact (hFN s).symm.subset (mem_iUnion.mpr ⟨i, hx⟩)
-  have hop (t) : ¬ (Section34Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
-      Section34BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t) :=
+  have hop (t) : ¬ (Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd t ∨
+      BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd t) :=
     fun h => h.elim (hnc t) (hnb t)
   refine ⟨r, J, hr, ?_, ?_, ?_, ?_, ?_⟩
   · intro s i hi

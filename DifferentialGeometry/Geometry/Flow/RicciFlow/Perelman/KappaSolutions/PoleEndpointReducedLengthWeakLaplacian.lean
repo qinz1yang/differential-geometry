@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.WeakEquation.MatrixDrift
 import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PositiveRankOneCoefficients
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartUpperContact
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

@@ -13,24 +13,24 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactFaceBallInvariants.trace_circle_inter_splitDiskBoundary_nonempty
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_inter_splitDiskBoundary_nonempty
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
-    (e : Section34CompactEdgeIndex K K') (he : Section34Incident e.1 s.1) :
+    (e : CompactEdgeIndex K K') (he : Incident e.1 s.1) :
     (J ∩ section34CompactSplitDiskImage srcBd f₁ e).Nonempty := by
   obtain ⟨M, Q, f, hf, p, hJΘ, eJ, eQ, -, hQ, -, hmarked, honto, -⟩ :=
     hinv.exists_primitive_marked_meridian_coordinates_of_no_operation

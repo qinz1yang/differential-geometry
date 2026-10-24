@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem minimality_transport_of_completion_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem minimality_transport_of_completion (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)
     (hcomp : ∀ v : C(closedDisk, M), DiskWeakJordanTrace Γ v →
@@ -26,15 +26,15 @@ theorem minimality_transport_of_completion_R7E (G Ghat : SmoothRiemannianMetric 
     riemannianDiskArea G u ≤ riemannianDiskArea G v := by
   obtain ⟨w, hwC, hwt, hwL, hwA⟩ := hcomp v hv hvL
   have h1 : riemannianDiskArea G u = riemannianDiskArea Ghat u :=
-    riemannianDiskArea_congr_inner_AT fun z => (hagree _ (huC ⟨z, rfl⟩)).symm
+    riemannianDiskArea_congr_inner fun z => (hagree _ (huC ⟨z, rfl⟩)).symm
   have h2 : riemannianDiskArea Ghat w = riemannianDiskArea G w :=
-    riemannianDiskArea_congr_inner_AT fun z => hagree _ (hwC ⟨z, rfl⟩)
+    riemannianDiskArea_congr_inner fun z => hagree _ (hwC ⟨z, rfl⟩)
   calc riemannianDiskArea G u = riemannianDiskArea Ghat u := h1
     _ ≤ riemannianDiskArea Ghat w := hu.minimizesLipschitz _ hwt hwL
     _ = riemannianDiskArea G w := h2
     _ ≤ riemannianDiskArea G v := hwA
 
-theorem minimality_transport_of_retraction_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem minimality_transport_of_retraction (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)
     (r : C(M, M))
@@ -47,10 +47,10 @@ theorem minimality_transport_of_retraction_R7E (G Ghat : SmoothRiemannianMetric 
     ∀ v : C(closedDisk, M), DiskWeakJordanTrace Γ v →
       (∃ L : ℝ≥0, ∀ z w, riemannianEDistOf G (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w) →
       riemannianDiskArea G u ≤ riemannianDiskArea G v :=
-  minimality_transport_of_completion_R7E G Ghat hagree hu huC
+  minimality_transport_of_completion G Ghat hagree hu huC
     (fun v hv hvL => ⟨r.comp v, hr v hv hvL⟩)
 
-theorem isMorreyDisk_of_completion_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem isMorreyDisk_of_completion (G Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {C₀ : Set M} (hagree : ∀ x ∈ C₀, Ghat.inner x = G.inner x) {Γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk Ghat Γ u) (huC : Set.range u ⊆ C₀)
     (hgerm : ∀ z : closedDisk, ∀ᶠ y in 𝓝 (u z), Ghat.inner y = G.inner y)
@@ -78,12 +78,12 @@ theorem isMorreyDisk_of_completion_R7E (G Ghat : SmoothRiemannianMetric 𝓘(ℝ
     rw [hpt z, hpt z]
   refine isMorreyDisk_of_minimizesLipschitz G hu.smoothInterior ?_ ?_ ?_ hu.trace ?_
   · intro z hz
-    exact (diskMapConformalAt_congr_of_metric_GB Ghat G (hpt z)).mp (hu.conformal z hz)
+    exact (diskMapConformalAt_congr_of_metric Ghat G (hpt z)).mp (hu.conformal z hz)
   · intro z hz
-    rw [← diskMapTension_congr_of_metric_eventuallyEq_GB Ghat G (hnhds z)]
+    rw [← diskMapTension_congr_of_metric_eventuallyEq Ghat G (hnhds z)]
     exact hu.harmonic z hz
   · rw [← henergy]
     exact hu.finiteEnergy
-  · exact minimality_transport_of_completion_R7E G Ghat hagree hu huC hcomp
+  · exact minimality_transport_of_completion G Ghat hagree hu huC hcomp
 
 end DifferentialGeometry.Geometry

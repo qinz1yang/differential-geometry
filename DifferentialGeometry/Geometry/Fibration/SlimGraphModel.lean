@@ -44,56 +44,56 @@ end Embed
 
 section Profile
 
-theorem slimCutoffProfile_mem_Icc_SGP3 (t : ℝ) : slimCutoffProfile_LC87 t ∈ Icc 0 1 :=
+theorem slimCutoffProfile_mem_Icc (t : ℝ) : slimCutoffProfile t ∈ Icc 0 1 :=
   intervalPlateauProfile_mem_Icc _ _ _ _ t
 
-theorem differentiable_slimCutoffProfile_SGP3 : Differentiable ℝ slimCutoffProfile_LC87 :=
+theorem differentiable_slimCutoffProfile : Differentiable ℝ slimCutoffProfile :=
   (contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).differentiable (by simp)
 
 theorem fderiv_slimCutoffProfile_eq_zero_of_abs_le {t : ℝ} (ht : |t| ≤ 8) :
-    fderiv ℝ slimCutoffProfile_LC87 t = 0 := by
+    fderiv ℝ slimCutoffProfile t = 0 := by
   apply IsLocalMax.fderiv_eq_zero
-  have h1 : slimCutoffProfile_LC87 t = 1 :=
+  have h1 : slimCutoffProfile t = 1 :=
     intervalPlateauProfile_one (by norm_num) (by norm_num)
       ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
   exact Filter.Eventually.of_forall fun y => by
     rw [h1]
-    exact (slimCutoffProfile_mem_Icc_SGP3 y).2
+    exact (slimCutoffProfile_mem_Icc y).2
 
-theorem fderiv_slimCutoffProfile_eq_zero_of_eq_zero {t : ℝ} (ht : slimCutoffProfile_LC87 t = 0) :
-    fderiv ℝ slimCutoffProfile_LC87 t = 0 := by
+theorem fderiv_slimCutoffProfile_eq_zero_of_eq_zero {t : ℝ} (ht : slimCutoffProfile t = 0) :
+    fderiv ℝ slimCutoffProfile t = 0 := by
   apply IsLocalMin.fderiv_eq_zero
   exact Filter.Eventually.of_forall fun y => by
     rw [ht]
-    exact (slimCutoffProfile_mem_Icc_SGP3 y).1
+    exact (slimCutoffProfile_mem_Icc y).1
 
 theorem deriv_slimCutoffProfile_eq_zero_of_fderiv {t : ℝ}
-    (h : fderiv ℝ slimCutoffProfile_LC87 t = 0) : deriv slimCutoffProfile_LC87 t = 0 := by
-  change fderiv ℝ slimCutoffProfile_LC87 t 1 = 0
+    (h : fderiv ℝ slimCutoffProfile t = 0) : deriv slimCutoffProfile t = 0 := by
+  change fderiv ℝ slimCutoffProfile t 1 = 0
   rw [h]
   rfl
 
-theorem hasDerivAt_sgpModelBlock_SGP3 (ℓ s y : ℝ) :
+theorem hasDerivAt_sgpModelBlock (ℓ s y : ℝ) :
     HasDerivAt (sgpModelBlock ℓ s)
-      (WithLp.toLp 2 (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ) * y +
-          slimCutoffProfile_LC87 (y / (s * ℓ)),
-        s * (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ)))) y := by
-  have hf := differentiable_slimCutoffProfile_SGP3
-  have h1 : HasDerivAt (fun y => slimCutoffProfile_LC87 (y / (s * ℓ)))
-      (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ)) y := by
+      (WithLp.toLp 2 (deriv slimCutoffProfile (y / (s * ℓ)) / (s * ℓ) * y +
+          slimCutoffProfile (y / (s * ℓ)),
+        s * (deriv slimCutoffProfile (y / (s * ℓ)) / (s * ℓ)))) y := by
+  have hf := differentiable_slimCutoffProfile
+  have h1 : HasDerivAt (fun y => slimCutoffProfile (y / (s * ℓ)))
+      (deriv slimCutoffProfile (y / (s * ℓ)) / (s * ℓ)) y := by
     have h := (hf (y / (s * ℓ))).hasDerivAt.comp y ((hasDerivAt_id y).div_const (s * ℓ))
     exact h.congr_deriv (by rw [mul_one_div])
-  have h2 : HasDerivAt (fun y => slimCutoffProfile_LC87 (y / (s * ℓ)) * y)
-      (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ) * y +
-        slimCutoffProfile_LC87 (y / (s * ℓ)) * 1) y := h1.mul (hasDerivAt_id y)
-  have h3 : HasDerivAt (fun y => s * slimCutoffProfile_LC87 (y / (s * ℓ)))
-      (s * (deriv slimCutoffProfile_LC87 (y / (s * ℓ)) / (s * ℓ))) y := h1.const_mul s
+  have h2 : HasDerivAt (fun y => slimCutoffProfile (y / (s * ℓ)) * y)
+      (deriv slimCutoffProfile (y / (s * ℓ)) / (s * ℓ) * y +
+        slimCutoffProfile (y / (s * ℓ)) * 1) y := h1.mul (hasDerivAt_id y)
+  have h3 : HasDerivAt (fun y => s * slimCutoffProfile (y / (s * ℓ)))
+      (s * (deriv slimCutoffProfile (y / (s * ℓ)) / (s * ℓ))) y := h1.const_mul s
   have hp := h2.prodMk h3
   have hc := ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm :
     (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ × ℝ)).hasFDerivAt.comp_hasDerivAt y hp
   have hfun : sgpModelBlock ℓ s = (((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm :
-      (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ × ℝ)) ∘ fun y => (slimCutoffProfile_LC87 (y / (s * ℓ)) * y,
-        s * slimCutoffProfile_LC87 (y / (s * ℓ)))) := by
+      (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ × ℝ)) ∘ fun y => (slimCutoffProfile (y / (s * ℓ)) * y,
+        s * slimCutoffProfile (y / (s * ℓ)))) := by
     funext x
     rw [sgpModelBlock_apply]
     rfl
@@ -102,25 +102,25 @@ theorem hasDerivAt_sgpModelBlock_SGP3 (ℓ s y : ℝ) :
   rw [mul_one]
   rfl
 
-theorem fderiv_sgpModelBlock_eq_zero_SGP3 {ℓ s y : ℝ}
-    (h : slimCutoffProfile_LC87 (y / (s * ℓ)) = 0) : fderiv ℝ (sgpModelBlock ℓ s) y = 0 := by
+theorem fderiv_sgpModelBlock_eq_zero {ℓ s y : ℝ}
+    (h : slimCutoffProfile (y / (s * ℓ)) = 0) : fderiv ℝ (sgpModelBlock ℓ s) y = 0 := by
   have hd := deriv_slimCutoffProfile_eq_zero_of_fderiv
     (fderiv_slimCutoffProfile_eq_zero_of_eq_zero h)
-  rw [(hasDerivAt_sgpModelBlock_SGP3 ℓ s y).hasFDerivAt.fderiv, h, hd]
+  rw [(hasDerivAt_sgpModelBlock ℓ s y).hasFDerivAt.fderiv, h, hd]
   ext1
   simp
 
-theorem fderiv_sgpModelBlock_one_apply_SGP3 {ℓ a : ℝ} (hℓ : 0 < ℓ) (ha : |a| ≤ 8 * ℓ) (h : ℝ) :
+theorem fderiv_sgpModelBlock_one_apply {ℓ a : ℝ} (hℓ : 0 < ℓ) (ha : |a| ≤ 8 * ℓ) (h : ℝ) :
     fderiv ℝ (sgpModelBlock ℓ 1) a h = WithLp.toLp 2 (h, 0) := by
   have hq : |a / (1 * ℓ)| ≤ 8 := by
     rw [one_mul, abs_div, abs_of_pos hℓ, div_le_iff₀ hℓ]
     exact ha
-  have h1 : slimCutoffProfile_LC87 (a / (1 * ℓ)) = 1 :=
+  have h1 : slimCutoffProfile (a / (1 * ℓ)) = 1 :=
     intervalPlateauProfile_one (by norm_num) (by norm_num)
       ⟨by linarith [neg_abs_le (a / (1 * ℓ))], by linarith [le_abs_self (a / (1 * ℓ))]⟩
   have hd := deriv_slimCutoffProfile_eq_zero_of_fderiv
     (fderiv_slimCutoffProfile_eq_zero_of_abs_le hq)
-  rw [(hasDerivAt_sgpModelBlock_SGP3 ℓ 1 a).hasFDerivAt.fderiv, h1, hd]
+  rw [(hasDerivAt_sgpModelBlock ℓ 1 a).hasFDerivAt.fderiv, h1, hd]
   rw [ContinuousLinearMap.toSpanSingleton_apply, ← WithLp.toLp_smul]
   congr 1
   simp
@@ -253,7 +253,7 @@ end Model
 
 section Bounds
 
-theorem norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 {ι : Type*} [Fintype ι] {F : ι → Type*}
+theorem norm_iteratedFDeriv_orthogonalBlocks_le {ι : Type*} [Fintype ι] {F : ι → Type*}
     [∀ t, NormedAddCommGroup (F t)] [∀ t, InnerProductSpace ℝ (F t)] (f : ∀ t, ℝ → F t)
     (hf : ∀ t, ContDiff ℝ 2 (f t)) {n : ℕ} (hn : n ≤ 2) (a : ℝ) (bd : ι → ℝ)
     (hb : ∀ t, ‖iteratedFDeriv ℝ n (f t) a‖ ≤ bd t) :
@@ -287,12 +287,12 @@ theorem norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 {ι : Type*} [Fintype ι] {
     ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a m‖), norm_nonneg (iteratedFDeriv ℝ n
       (orthogonalBlocks f) a m)]
 
-theorem norm_iteratedFDeriv_two_eq_SGP3 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem norm_iteratedFDeriv_two_eq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
     ‖iteratedFDeriv ℝ 2 f x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖ := by
   rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
 
-theorem affine_block_derivative_bounds_SGP3 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
+theorem affine_block_derivative_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
     {B : ℝ} (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) {σ c : ℝ} (hσ : |σ| ≤ 1) (a : ℝ) {n : ℕ}
     (hn1 : 1 ≤ n) (hn : n ≤ 2) :
@@ -326,10 +326,10 @@ theorem affine_block_derivative_bounds_SGP3 {W : ℝ → WithLp 2 (ℝ × ℝ)} 
   interval_cases n
   · rw [norm_iteratedFDeriv_one]
     simpa using hb1
-  · rw [norm_iteratedFDeriv_two_eq_SGP3]
+  · rw [norm_iteratedFDeriv_two_eq]
     simpa using hb2
 
-theorem own_block_derivative_bounds_SGP3 (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
+theorem own_block_derivative_bounds (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (fun a : ℝ => (WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :
       WithLp 2 (ℝ² × ℝ))) a‖ ≤ 1 := by
   obtain ⟨L₁, hL₁⟩ : ∃ L₁ : ℝ →L[ℝ] WithLp 2 (ℝ × ℝ), ∀ y, L₁ y = WithLp.toLp 2 (y, 0) :=
@@ -364,10 +364,10 @@ theorem own_block_derivative_bounds_SGP3 (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn
     rw [norm_iteratedFDeriv_one, hd]
     exact hnorm
   · obtain rfl : n = 2 := by omega
-    rw [norm_iteratedFDeriv_two_eq_SGP3, hDD, norm_zero]
+    rw [norm_iteratedFDeriv_two_eq, hDD, norm_zero]
     exact zero_le_one
 
-theorem zero_block_iteratedFDeriv_SGP3 (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) :
+theorem zero_block_iteratedFDeriv (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) :
     ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
   rw [iteratedFDeriv_const_of_ne (by omega)]
   simp
@@ -388,7 +388,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-theorem card_slim_listed_le_SGP3 (i : L.slim.finite_centres.toFinset) :
+theorem card_slim_listed_le (i : L.slim.finite_centres.toFinset) :
     ((Finset.univ.filter fun j : L.slim.finite_centres.toFinset =>
       j = i ∨ j.1 ∈ sgpSlimList L.slim i.1).card : ℝ) ≤
       ((sgpSlimList L.slim i.1).ncard : ℝ) + 1 := by
@@ -422,7 +422,7 @@ theorem card_slim_listed_le_SGP3 (i : L.slim.finite_centres.toFinset) :
   exact h2.trans h3
 
 open Classical in
-theorem sum_cgpTag_le_SGP3 (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z → ℝ)
+theorem sum_cgpTag_le (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z → ℝ)
     {c Nc : ℝ} (hc : 0 ≤ c) (hcirc : ∀ j, f (.inl j) ≤ 0)
     (hslim : ∀ j : L.slim.finite_centres.toFinset,
       f (.inr (.inl j)) ≤ if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then c else 0)
@@ -445,13 +445,13 @@ theorem sum_cgpTag_le_SGP3 (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z 
           rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
       _ ≤ (Nc + 1) * c := by
           refine mul_le_mul_of_nonneg_right ?_ hc
-          have := card_slim_listed_le_SGP3 L i
+          have := card_slim_listed_le L i
           linarith
   nlinarith
 
 omit [CompactSpace X] in
 open Classical in
-theorem sum_zeroTag_le_SGP3 (i : X) (f : Z.finite_centres.toFinset → ℝ) {c : ℝ} (hc : 0 ≤ c)
+theorem sum_zeroTag_le (i : X) (f : Z.finite_centres.toFinset → ℝ) {c : ℝ} (hc : 0 ≤ c)
     (hf : ∀ k : Z.finite_centres.toFinset,
       f k ≤ if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i k.1 ((Set.Finite.mem_toFinset _).mp k.2) then c
         else 0)
@@ -510,7 +510,7 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   · have hf : sgpSlimModelBlock L i sgn c j = fun a => WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :=
       funext fun a => by simp [sgpSlimModelBlock, hji]
     rw [hf, ite_eq_left (Or.inl hji)]
-    exact (own_block_derivative_bounds_SGP3 a hn1 hn).trans hB
+    exact (own_block_derivative_bounds a hn1 hn).trans hB
   by_cases hjl : j.1 ∈ sgpSlimList L.slim i.1
   · have hf : sgpSlimModelBlock L i sgn c j = fun a => sgpBlockEmbed
         (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * a + c j.1)) :=
@@ -519,7 +519,7 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have hs := (sgpSlimList_bounds L (by linarith) hΛ hLΛ hjl).2.1
     have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
     have hP := le_max_left sgpProfileBound zeroProfileBound
-    refine (affine_block_derivative_bounds_SGP3 ((contDiff_sgpModelBlock _ _).of_le (by simp))
+    refine (affine_block_derivative_bounds ((contDiff_sgpModelBlock _ _).of_le (by simp))
       (by linarith [sgpProfileBound_spec.1])
       (fun y => (sgpModelBlock_derivative_bounds hℓ hs.le y).1)
       (fun y => (sgpModelBlock_derivative_bounds hℓ hs.le y).2) (hsgn j.1) a hn1 hn).trans ?_
@@ -527,7 +527,7 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     linarith
   · have hf : sgpSlimModelBlock L i sgn c j = fun _ => 0 :=
       funext fun a => by simp [sgpSlimModelBlock, hji, hjl]
-    rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1]
+    rw [hf, zero_block_iteratedFDeriv a hn1]
     split_ifs <;> linarith
 
 theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
@@ -547,7 +547,7 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
     rw [hf, ite_eq_left hm]
     have hs := hs0 hm
     have hP := le_max_right sgpProfileBound zeroProfileBound
-    refine (affine_block_derivative_bounds_SGP3 ((contDiff_zeroModelBlock _).of_le (by simp))
+    refine (affine_block_derivative_bounds ((contDiff_zeroModelBlock _).of_le (by simp))
       (by linarith [zeroProfileBound_spec.1])
       (fun y => (zeroModelBlock_derivative_bounds hs y).1)
       (fun y => (zeroModelBlock_derivative_bounds hs y).2) (hzsgn k.1) a hn1 hn).trans ?_
@@ -555,7 +555,7 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
     linarith
   · have hf : sgpZeroModelBlock L Z i zsgn zc k = fun _ => 0 :=
       funext fun a => by simp [sgpZeroModelBlock, hm]
-    rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1, ite_eq_right hm]
+    rw [hf, zero_block_iteratedFDeriv a hn1, ite_eq_right hm]
 
 theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp02SlimCount) :
     Real.sqrt ((Nc + 2) * sgpBlockBound ^ 2) ≤ sgpGraphBound := by
@@ -599,28 +599,28 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hbd : ∀ t, ‖iteratedFDeriv ℝ n (sgpFullTag L Z i sgn c zsgn zc t) a‖ ≤ bd t := by
     intro t
     rcases t with j | j | j | k | bb
-    · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
+    · exact (zero_block_iteratedFDeriv a hn1).le
     · exact sgpSlimModelBlock_iteratedFDeriv_le L hΔ hΛ hLΛ i sgn c hsgn j a hn1 hn
-    · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
+    · exact (zero_block_iteratedFDeriv a hn1).le
     · exact sgpZeroModelBlock_iteratedFDeriv_le L Z i zsgn zc hzsgn k (hs0 _ _) a hn1 hn
-    · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
-  have hmain := norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 (sgpFullTag L Z i sgn c zsgn zc)
+    · exact (zero_block_iteratedFDeriv a hn1).le
+  have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (sgpFullTag L Z i sgn c zsgn zc)
     (fun t => (contDiff_sgpFullTag L Z i sgn c zsgn zc t).of_le (by simp)) hn a bd hbd
-  have hN := sgpSlimList_ncard_le_ZERO L hΔ0 hΛ hLΛ i.1
+  have hN := sgpSlimList_ncard_le L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((sgpSlimList L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
   have hsum : ∑ t, bd t ^ 2 ≤ (((sgpSlimList L.slim i.1).ncard : ℝ) + 2) * sgpBlockBound ^ 2 := by
-    refine sum_cgpTag_le_SGP3 L Z i (fun t => bd t ^ 2) (by positivity) (fun j => by simp [bd])
+    refine sum_cgpTag_le L Z i (fun t => bd t ^ 2) (by positivity) (fun j => by simp [bd])
       (fun j => ?_) (fun j => by simp [bd]) ?_ (fun bb => by simp [bd]) le_rfl
     · change (if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0) ^ 2 ≤ _
       split_ifs <;> simp
-    · refine sum_zeroTag_le_SGP3 Z i.1 _ (by positivity) (fun k => ?_)
+    · refine sum_zeroTag_le Z i.1 _ (by positivity) (fun k => ?_)
         (fun k₁ k₂ h₁ h₂ => Subtype.ext (huniq _ _ _ _ h₁ h₂))
       change (if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2)
         then sgpBlockBound else 0) ^ 2 ≤ _
       split_ifs <;> simp
   exact hmain.trans ((Real.sqrt_le_sqrt hsum).trans (sqrt_count_le_sgpGraphBound hN0 hN))
 
-theorem sgp04_full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hs0 : ∀ k (hk : k ∈ Z.centres), sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k hk →
@@ -637,10 +637,10 @@ theorem sgp04_full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (by norm_num) le_rfl
   rw [norm_iteratedFDeriv_one] at h1
   refine ⟨h1, ?_, h2⟩
-  rw [← norm_iteratedFDeriv_two_eq_SGP3]
+  rw [← norm_iteratedFDeriv_two_eq]
   exact h2
 
-theorem sgp04_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (a : ℝ) :
     ‖fderiv ℝ (sgpModelGraph L Z i sgn c) a‖ ≤ sgpGraphBound ∧
       ‖fderiv ℝ (fderiv ℝ (sgpModelGraph L Z i sgn c)) a‖ ≤ sgpGraphBound ∧
@@ -648,7 +648,7 @@ theorem sgp04_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
   classical
   have hΔ0 : 0 < Δ := by linarith
   have hB := one_le_sgpBlockBound
-  have hN := sgpSlimList_ncard_le_ZERO L hΔ0 hΛ hLΛ i.1
+  have hN := sgpSlimList_ncard_le L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((sgpSlimList L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
   let bd : CGPTag L Z → ℝ
     | .inr (.inl j) => if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0
@@ -659,16 +659,16 @@ theorem sgp04_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
     have hbd : ∀ t, ‖iteratedFDeriv ℝ n (sgpModelTag L Z i sgn c t) a‖ ≤ bd t := by
       intro t
       rcases t with j | j | j | k | bb
-      · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
+      · exact (zero_block_iteratedFDeriv a hn1).le
       · exact sgpSlimModelBlock_iteratedFDeriv_le L hΔ hΛ hLΛ i sgn c hsgn j a hn1 hn
-      · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
-      · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
-      · exact (zero_block_iteratedFDeriv_SGP3 a hn1).le
-    have hmain := norm_iteratedFDeriv_orthogonalBlocks_le_SGP3 (sgpModelTag L Z i sgn c)
+      · exact (zero_block_iteratedFDeriv a hn1).le
+      · exact (zero_block_iteratedFDeriv a hn1).le
+      · exact (zero_block_iteratedFDeriv a hn1).le
+    have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (sgpModelTag L Z i sgn c)
       (fun t => (contDiff_sgpModelTag L Z i sgn c t).of_le (by simp)) hn a bd hbd
     have hsum : ∑ t, bd t ^ 2 ≤
         (((sgpSlimList L.slim i.1).ncard : ℝ) + 2) * sgpBlockBound ^ 2 := by
-      refine sum_cgpTag_le_SGP3 L Z i (fun t => bd t ^ 2) (by positivity) (fun j => by simp [bd])
+      refine sum_cgpTag_le L Z i (fun t => bd t ^ 2) (by positivity) (fun j => by simp [bd])
         (fun j => ?_) (fun j => by simp [bd]) ?_ (fun bb => by simp [bd]) le_rfl
       · change (if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0) ^ 2 ≤ _
         split_ifs <;> simp
@@ -681,7 +681,7 @@ theorem sgp04_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
   have h2 := hgen (by norm_num : 1 ≤ 2) le_rfl
   rw [norm_iteratedFDeriv_one] at h1
   refine ⟨h1, ?_, h2⟩
-  rw [← norm_iteratedFDeriv_two_eq_SGP3]
+  rw [← norm_iteratedFDeriv_two_eq]
   exact h2
 
 end ModelBounds

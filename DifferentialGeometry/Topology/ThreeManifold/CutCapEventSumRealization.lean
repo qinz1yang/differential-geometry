@@ -1,8 +1,59 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.FiveLemma
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Algebra.Homology.ConcreteCategory
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Order.Interval.Set.IsoIoo
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -143,79 +194,6 @@ universe u
 
 open DifferentialGeometry.Topology (SphericalCutCapTransition)
 
-theorem metricCutCapEvent_hsum_of_event_data
-    {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3} {a s : ℝ}
-    (E : MetricCutCapEvent M Q a s)
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hnoTube : E.transition.NoTubeRealization)
-    (hglue : E.transition.cutComponentGluing)
-    (hcount : E.transition.cutCapSummandCountDetermined) :
-    E.transition.sphericalGraphSumRealization S :=
-  SphericalCutCapTransition.hsum_of_event_data E.transition S hS hnoTube hglue hcount
-
-theorem metricCutCapEvent_hsum_of_frontier
-    {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3} {a s : ℝ}
-    (E : MetricCutCapEvent M Q a s)
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (h : SphericalCutCapTransition.cutCapSummandFrontier E.transition) :
-    E.transition.sphericalGraphSumRealization S :=
-  SphericalCutCapTransition.sphericalGraphSumRealization_of_cutCapSummandFrontier
-    E.transition S hS h
-
-theorem metricCutCapEvent_hsum_of_capping_and_presentation
-    {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3} {a s : ℝ}
-    (E : MetricCutCapEvent M Q a s)
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hcap : E.transition.UncutCappingRealization)
-    (hpres : E.transition.CappedPresentationRealization)
-    (hglue : E.transition.cutComponentGluing)
-    (hcount : E.transition.cutCapSummandCountDetermined) :
-    E.transition.sphericalGraphSumRealization S :=
-  SphericalCutCapTransition.hsum_of_event_data_of_uncutCappingRealization
-    E.transition S hS hcap hpres hglue hcount
-
-theorem finiteSurgeryHistory_cutCapTrace_transition_eq_event
-    (H : FiniteSurgeryHistory.{u}) (i : Fin H.eventCount) :
-    H.cutCapTrace.transition i = (H.event i).transition := rfl
-
-theorem finiteSurgeryHistory_event_hsum_of_event_data
-    (H : FiniteSurgeryHistory.{u})
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hnoTube : ∀ i : Fin H.eventCount, (H.event i).transition.NoTubeRealization)
-    (hglue : ∀ i : Fin H.eventCount, (H.event i).transition.cutComponentGluing)
-    (hcount : ∀ i : Fin H.eventCount, (H.event i).transition.cutCapSummandCountDetermined) :
-    ∀ i : Fin H.eventCount, (H.cutCapTrace.transition i).sphericalGraphSumRealization S :=
-  fun i => metricCutCapEvent_hsum_of_event_data (H.event i) S hS (hnoTube i) (hglue i)
-    (hcount i)
-
-theorem finiteSurgeryHistory_event_hsum_of_capping_and_presentation
-    (H : FiniteSurgeryHistory.{u})
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (hcap : ∀ i : Fin H.eventCount, (H.event i).transition.UncutCappingRealization)
-    (hpres : ∀ i : Fin H.eventCount, (H.event i).transition.CappedPresentationRealization)
-    (hglue : ∀ i : Fin H.eventCount, (H.event i).transition.cutComponentGluing)
-    (hcount : ∀ i : Fin H.eventCount, (H.event i).transition.cutCapSummandCountDetermined) :
-    ∀ i : Fin H.eventCount, (H.cutCapTrace.transition i).sphericalGraphSumRealization S :=
-  fun i => metricCutCapEvent_hsum_of_capping_and_presentation (H.event i) S hS
-    (hcap i) (hpres i) (hglue i) (hcount i)
-
-theorem finiteSurgeryHistory_componentConnectedSumDecomposition_of_event_data
-    (H : FiniteSurgeryHistory.{u})
-    (hnoTube : ∀ i : Fin H.eventCount, (H.event i).transition.NoTubeRealization)
-    (hglue : ∀ i : Fin H.eventCount, (H.event i).transition.cutComponentGluing)
-    (hcount : ∀ i : Fin H.eventCount, (H.event i).transition.cutCapSummandCountDetermined) :
-    ∀ i : Fin H.eventCount, (H.cutCapTrace.transition i).componentConnectedSumDecomposition :=
-  fun i =>
-    SphericalCutCapTransition.componentConnectedSumDecomposition_of_cutCapSummandFrontier
-      (H.cutCapTrace.transition i)
-      (SphericalCutCapTransition.cutCapSummandFrontier_of_noTube_of_gluing_of_count
-        _ (hnoTube i) (hglue i) (hcount i))
-
 end DifferentialGeometry.RicciFlow.Surgery
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -223,27 +201,5 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Topology (SphericalCutCapTransition)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition
-
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-
-theorem retainedCoreEventData_hsum_of_frontier
-    (D : RetainedCoreEventData P Q a s)
-    (S : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (hS : DifferentialGeometry.Topology.isSphereTwoTimesCircleFactor S)
-    (h : SphericalCutCapTransition.cutCapSummandFrontier
-      (ofSmoothCutCapTransition D.transition D.completion)) :
-    (ofSmoothCutCapTransition D.transition D.completion).sphericalGraphSumRealization S :=
-  SphericalCutCapTransition.sphericalGraphSumRealization_of_cutCapSummandFrontier _ S hS h
-
-theorem retainedCoreEventData_every_component_meets_core_of_completion
-    (D : RetainedCoreEventData P Q a s) :
-    ∀ c : ConnectedComponents Q.Carrier,
-      ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition D.transition).core,
-        ∃ q : Q.Carrier,
-          (ofSmoothCutCapTransition D.transition D.completion).presentation
-              ((ofSmoothCutCapTransition D.transition D.completion).capping.coreInclusion x) =
-            Sum.inl q ∧ ConnectedComponents.mk q = c :=
-  D.completion.every_component_meets_core
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

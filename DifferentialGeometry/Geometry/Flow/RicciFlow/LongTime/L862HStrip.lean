@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,13 +20,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hStrip_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hStrip {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose ∧
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
     ∀ B : ℝ, 0 < B → ∃ C₀ b₂ T₂ : ℝ, 1 ≤ C₀ ∧ 0 < b₂ ∧ 0 < T₂ ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₂ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
       ∀ (r : ℝ), 0 < r → r ≤ b₂ * Real.sqrt u →
       ∀ (a ae : Icc (0 : ℝ) N.horizon), a ≤ u → (u : ℝ) - 2 * r ^ 2 ≤ ae → ae ≤ a →
@@ -40,14 +41,14 @@ theorem hStrip_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
             y ∈ U → (N.event i).RegularCrossing x.val y →
             U ⊆ interior (range (N.event i).oldOutput) := by
   intro B hB
-  obtain ⟨Trc, hrc⟩ := DifferentialGeometry.RicciFlow.LongTime.hrc_of_decay_C11S Hp hdec
-  have hscale := (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose_spec.2 Hp hprof
+  obtain ⟨Trc, hrc⟩ := DifferentialGeometry.RicciFlow.LongTime.hrc_of_decay Hp hdec
+  have hscale := (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof
   have hT1 : (1 : ℝ) ≤ max Trc 1 := le_max_right _ _
   refine ⟨18 * B + 2, 1 / 2, 2 * max Trc 1, by linarith, by norm_num, by positivity, ?_⟩
   intro s N u hTu _hus r hr hrb a ae _hau hue hea hnom i hf hl U _hpre hUR _x _y _hy _hcr
   have hC₀ : (0 : ℝ) < 18 * B + 2 := by linarith
   have hae : (ae : ℝ) ≤ N.time i.succ :=
-    (time_lt_of_activeStage_lt_CX2 N ae i.succ (hf.trans_lt i.castSucc_lt_succ)).le
+    (time_lt_of_activeStage_lt N ae i.succ (hf.trans_lt i.castSucc_lt_succ)).le
   have het : N.time i.succ ≤ (a : ℝ) :=
     (N.time_strictMono.monotone hl).trans (N.activeStage_time_le a)
   have hwin : N.time i.succ ∈ Icc (ae : ℝ) a := ⟨hae, het⟩
@@ -62,7 +63,7 @@ theorem hStrip_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h2b : (u : ℝ) / 2 ≤ (u : ℝ) - 2 * r ^ 2 := by linarith [hr2]
     have h2 : max Trc 1 ≤ (ae : ℝ) := h2a.trans (h2b.trans hue)
     exact h1.trans (h2.trans hae)
-  have hrc' := hrc (sliceTowerIndex_CX2 s) i hTrc
+  have hrc' := hrc (sliceTowerIndex s) i hTrc
   have hlt : 9 * B / r ^ 2 < (18 * B + 2) ^ 2 / (4 * r ^ 2) := by
     have hrr : 0 < r ^ 2 := by positivity
     rw [div_lt_div_iff₀ hrr (by positivity)]
@@ -76,9 +77,9 @@ theorem hStrip_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
       metricScalarAt (N.event i).outputMetric q < (18 * B + 2) ^ 2 / (4 * r ^ 2)} ⊆
       range (N.event i).oldOutput := by
     intro q hq
-    obtain ⟨p', hcross⟩ := exists_regularCrossing_of_scalar_lt_S74
-      (Hp.records (sliceTowerIndex_CX2 s) i) hC₀ hr (hscale (sliceTowerIndex_CX2 s) i) hrc'
-      (hnom (sliceTowerIndex_CX2 s) i hwin) q hq
+    obtain ⟨p', hcross⟩ := exists_regularCrossing_of_scalar_lt
+      (Hp.records (sliceTowerIndex s) i) hC₀ hr (hscale (sliceTowerIndex s) i) hrc'
+      (hnom (sliceTowerIndex s) i hwin) q hq
     obtain ⟨x, -, -, hx⟩ := hcross
     exact ⟨x, hx⟩
   intro z hz

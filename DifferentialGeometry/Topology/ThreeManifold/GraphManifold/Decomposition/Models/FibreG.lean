@@ -17,13 +17,13 @@ def DecompositionCertificate.EdgeCircleFibreCompatible
         {q | (𝓡∂ 3).IsBoundaryPoint q ∧ (D.edgeCircle e).proj q = z} =
       Subtype.val '' (D.circ.proj ⁻¹' {b})
 
-namespace FC39P0
+namespace Decomposition
 
 theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
     {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-    (Pr : FC39PreparedV2 W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+    (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
     (A : AdaptedEdgeRimDataV2 Pr safe) :
-    (strongCertificateOfAdapted_GFIN Pr safe A).1.EdgeCircleFibreCompatible := by
+    (strongCertificateOfAdapted Pr safe A).1.EdgeCircleFibreCompatible := by
   change ∀ e : Fin A.edges.edgeCircleCount, ∀ z : Circle,
     ∃ b : A.circ.Base, (A.edges.edgeCircle e).piece.map ''
     {q | (𝓡∂ 3).IsBoundaryPoint q ∧ (A.edges.edgeCircle e).proj q = z} =
@@ -31,19 +31,19 @@ theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
   intro e z
   let c := Pr.rows.edgeModels.circleBase (A.components.circleEquiv e) z
   have hc : c ∈ Pr.rows.edge.cbase := by
-    apply ActualComponent.subset
+    apply Component.subset
     rw [← Pr.rows.edgeModels.circleBase_range]
     exact mem_range_self z
-  obtain ⟨x, hx⟩ := Pr.rows.circle.fibre_nonempty_GCVP (Pr.rows.junctions.rimBase c)
+  obtain ⟨x, hx⟩ := Pr.rows.circle.fibre_nonempty (Pr.rows.junctions.rimBase c)
   have hxr : x ∈ Pr.rows.edge.rim c := by
     rw [Pr.rows.junctions.rim_fibre c hc]
     exact hx
   have hxd : x ∈ (A.circ.domain : Set W.Carrier) := by
     apply A.circ.region_subset_domain
     rw [A.circle.region_eq]
-    exact Pr.rows.vertical_subset_region_GCVP
-      (Pr.rows.edge.rim_subset_vertical_GCVP hc hxr)
-  obtain ⟨b, hb⟩ := A.circle.exists_fibre_eq_GCVP hx hxd
+    exact Pr.rows.vertical_subset_region
+      (Pr.rows.edge.rim_subset_vertical hc hxr)
+  obtain ⟨b, hb⟩ := A.circle.exists_fibre_eq hx hxd
   refine ⟨b, ?_⟩
   have hr : (A.edges.edgeCircle e).piece.map ''
       {q | (𝓡∂ 3).IsBoundaryPoint q ∧ (A.edges.edgeCircle e).proj q = z} =
@@ -52,5 +52,5 @@ theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
   rw [hr, Pr.rows.junctions.rim_fibre c hc]
   exact hb.symm
 
-end FC39P0
+end Decomposition
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

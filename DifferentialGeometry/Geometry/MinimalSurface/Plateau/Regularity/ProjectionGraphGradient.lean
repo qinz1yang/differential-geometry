@@ -126,7 +126,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
   refine ⟨N, hNN, hN, hsplit, ?_⟩
   intro w hw hw0
   have hzρ : e.symm w ∈ Metric.ball a ρ := hesource ▸ e.map_target hw
-  have hzr : e.symm w ∈ Metric.ball a r := Metric.ball_subset_ball hρr.le hzρ
+  have hzr : e.symm w ∈ Metric.ball a r := _root_.Metric.ball_subset_ball hρr.le hzρ
   have hza : e.symm w ≠ a := by
     intro hza
     have hright := e.right_inv hw

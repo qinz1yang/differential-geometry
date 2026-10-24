@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThreshold
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_regularCrossing_of_protected_S56
+theorem exists_regularCrossing_of_protected
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
@@ -30,7 +31,7 @@ theorem exists_regularCrossing_of_protected_S56
     (H.event i).exists_survivor_partialDiffeomorph W ⟨x, hx⟩ (fun _ hy => hy)
   exact ⟨F x, hcross x hx⟩
 
-theorem terminal_scalar_le_of_eventually_S56
+theorem terminal_scalar_le_of_eventually
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (T : G.TerminalLimitMetric) (x : G.terminalRegularOpen) {L : ℝ}
     (h : ∀ᶠ t in 𝓝[<] s, metricScalarAt (G.flow.base.metric t) x.val ≤ L) :
@@ -42,7 +43,7 @@ theorem terminal_scalar_le_of_eventually_S56
   rw [abs_lt] at this
   linarith [this.1]
 
-theorem exists_regularCrossing_of_flow_nonpos_S56
+theorem exists_regularCrossing_of_flow_nonpos
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
@@ -50,11 +51,11 @@ theorem exists_regularCrossing_of_flow_nonpos_S56
     (hflow : ∀ᶠ t in 𝓝[<] (H.time i.succ),
       metricScalarAt ((H.event i).incoming.flow.base.metric t) x.val ≤ 0) :
     ∃ q : (H.stage i.succ).Carrier, (H.event i).RegularCrossing x.val q :=
-  exists_regularCrossing_of_protected_S56 R hOld x
-    ((terminal_scalar_le_of_eventually_S56 (H.event i).terminal x hflow).trans
+  exists_regularCrossing_of_protected R hOld x
+    ((terminal_scalar_le_of_eventually (H.event i).terminal x hflow).trans
       (inv_nonneg.mpr (sq_nonneg _)))
 
-theorem survivor_chart_of_protected_anchor_S56
+theorem survivor_chart_of_protected_anchor
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -73,12 +74,12 @@ theorem survivor_chart_of_protected_anchor_S56
         (H.event i).outputMetric.inner (E z)
           (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
-  obtain ⟨q, hq⟩ := exists_regularCrossing_of_protected_S56 R R.old_eq_retained x hanchor
+  obtain ⟨q, hq⟩ := exists_regularCrossing_of_protected R R.old_eq_retained x hanchor
   obtain ⟨E, hUE, _, hcrossE, hmetric⟩ :=
-    survivor_chart_of_nominal_threshold_CX2 R hr hΛ hKΛ hδ hnom hU hscalar hx hq
+    survivor_chart_of_nominal_threshold R hr hΛ hKΛ hδ hnom hU hscalar hx hq
   exact ⟨E, hUE, hcrossE, hmetric⟩
 
-theorem survivor_chart_of_flow_scalar_S56
+theorem survivor_chart_of_flow_scalar
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -98,9 +99,9 @@ theorem survivor_chart_of_flow_scalar_S56
         (H.event i).outputMetric.inner (E z)
           (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w :=
-  survivor_chart_of_protected_anchor_S56 R hr hΛ hKΛ hδ hnom hU
-    (fun y hy => terminal_scalar_le_of_eventually_S56 (H.event i).terminal y (hflowU y hy)) hx
-    ((terminal_scalar_le_of_eventually_S56 (H.event i).terminal x hflowx).trans
+  survivor_chart_of_protected_anchor R hr hΛ hKΛ hδ hnom hU
+    (fun y hy => terminal_scalar_le_of_eventually (H.event i).terminal y (hflowU y hy)) hx
+    ((terminal_scalar_le_of_eventually (H.event i).terminal x hflowx).trans
       (inv_nonneg.mpr (sq_nonneg _)))
 
 end DifferentialGeometry.RicciFlow.LongTime

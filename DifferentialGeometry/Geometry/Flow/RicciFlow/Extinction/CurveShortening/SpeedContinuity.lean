@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.VelocityLift.Continuity
+import DifferentialGeometry.Geometry.Bundle.VelocityLift.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
 open Set Bundle

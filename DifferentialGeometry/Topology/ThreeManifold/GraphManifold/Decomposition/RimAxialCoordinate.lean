@@ -9,52 +9,52 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance cellOneCharts_GRIM : ChartedSpace (EuclideanHalfSpace 1) (ClosedCell 1) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
 
-local instance cellOneSmooth_GRIM : IsManifold (𝓡∂ 1) ∞ (ClosedCell 1) :=
+local instance cellOneSmooth : IsManifold (𝓡∂ 1) ∞ (ClosedCell 1) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 0
 
-local instance cellOneCharts'_GRIM :
+local instance cellOneCharts' :
     ChartedSpace (EuclideanHalfSpace (0 + 1)) (ClosedCell (0 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
 
-local instance cellOneSmooth'_GRIM : IsManifold (𝓡∂ (0 + 1)) ∞ (ClosedCell (0 + 1)) :=
+local instance cellOneSmooth' : IsManifold (𝓡∂ (0 + 1)) ∞ (ClosedCell (0 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 0
 
-theorem isImmersion_cellOne_val_GRIM :
+theorem isImmersion_cellOne_val :
     Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : ClosedCell 1 → EuclideanSpace ℝ (Fin 1)) :=
   (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 0).isImmersion
 
-theorem abs_apply_le_one_GRIM (z : ClosedCell 1) : |(z : EuclideanSpace ℝ (Fin 1)) 0| ≤ 1 :=
+theorem abs_apply_le_one (z : ClosedCell 1) : |(z : EuclideanSpace ℝ (Fin 1)) 0| ≤ 1 :=
   (PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.2
 
-theorem single_apply_zero_GRIM (a : ℝ) : (EuclideanSpace.single (0 : Fin 1) a) 0 = a := by
+theorem single_apply_zero (a : ℝ) : (EuclideanSpace.single (0 : Fin 1) a) 0 = a := by
   simp
 
-theorem eq_single_GRIM (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single (0 : Fin 1) (x 0) = x := by
+theorem eq_single (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single (0 : Fin 1) (x 0) = x := by
   ext i
   fin_cases i
   simp
 
-def cellOneToIcc_GRIM (z : ClosedCell 1) : Icc (0 : ℝ) 1 :=
+def cellOneToIcc (z : ClosedCell 1) : Icc (0 : ℝ) 1 :=
   ⟨((z : EuclideanSpace ℝ (Fin 1)) 0 + 1) / 2, by
-    have h := abs_le.mp (abs_apply_le_one_GRIM z)
+    have h := abs_le.mp (abs_apply_le_one z)
     constructor <;> linarith [h.1, h.2]⟩
 
-def iccToCellOne_GRIM (t : Icc (0 : ℝ) 1) : ClosedCell 1 :=
+def iccToCellOne (t : Icc (0 : ℝ) 1) : ClosedCell 1 :=
   ⟨EuclideanSpace.single 0 (2 * (t : ℝ) - 1), by
     have : ‖EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)‖ = |2 * (t : ℝ) - 1| := by
       simp
     rw [this, abs_le]
     constructor <;> linarith [t.2.1, t.2.2]⟩
 
-theorem contMDiff_cellOneToIcc_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ cellOneToIcc_GRIM := by
+theorem contMDiff_cellOneToIcc : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ cellOneToIcc := by
   rw [contMDiff_iff_comp_subtypeVal_Icc]
   have hval : ContMDiff (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : ClosedCell 1 → EuclideanSpace ℝ (Fin 1)) :=
-    isImmersion_cellOne_val_GRIM.contMDiff
+    isImmersion_cellOne_val.contMDiff
   have hc : ContDiff ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => x 0) :=
     (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff
   have haff : ContDiff ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => (x 0 + 1) / 2) :=
@@ -62,8 +62,8 @@ theorem contMDiff_cellOneToIcc_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ cell
   refine ⟨?_, haff.contMDiff.comp hval⟩
   exact ((hc.continuous.comp continuous_subtype_val).add continuous_const |>.div_const 2).subtype_mk _
 
-theorem contMDiff_iccToCellOne_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ iccToCellOne_GRIM := by
-  rw [ContMDiff.iff_comp_isImmersion isImmersion_cellOne_val_GRIM]
+theorem contMDiff_iccToCellOne : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ iccToCellOne := by
+  rw [ContMDiff.iff_comp_isImmersion isImmersion_cellOne_val]
   have hlin : ContDiff ℝ ∞ (fun s : ℝ => EuclideanSpace.single (0 : Fin 1) (2 * s - 1)) := by
     refine contDiff_euclidean.2 fun i => ?_
     fin_cases i
@@ -72,33 +72,33 @@ theorem contMDiff_iccToCellOne_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ iccT
   refine ⟨?_, hlin.contMDiff.comp contMDiff_subtypeVal_Icc⟩
   exact (hlin.continuous.comp continuous_subtype_val).subtype_mk _
 
-def cellOneIccDiffeo_GRIM : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1 where
-  toFun := cellOneToIcc_GRIM
-  invFun := iccToCellOne_GRIM
+def cellOneIccDiffeo : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1 where
+  toFun := cellOneToIcc
+  invFun := iccToCellOne
   left_inv z := by
     apply Subtype.ext
     change EuclideanSpace.single 0 (2 * (((z : EuclideanSpace ℝ (Fin 1)) 0 + 1) / 2) - 1) = _
     rw [show 2 * (((z : EuclideanSpace ℝ (Fin 1)) 0 + 1) / 2) - 1 = (z : EuclideanSpace ℝ (Fin 1)) 0
       by ring]
-    exact eq_single_GRIM _
+    exact eq_single _
   right_inv t := by
     apply Subtype.ext
     change ((EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)) 0 + 1) / 2 = t
-    rw [single_apply_zero_GRIM]
+    rw [single_apply_zero]
     ring
-  contMDiff_toFun := contMDiff_cellOneToIcc_GRIM
-  contMDiff_invFun := contMDiff_iccToCellOne_GRIM
+  contMDiff_toFun := contMDiff_cellOneToIcc
+  contMDiff_invFun := contMDiff_iccToCellOne
 
-def cellAffine_GRIM (x : EuclideanSpace ℝ (Fin 1)) : ℝ := (x 0 + 1) / 2
+def cellAffine (x : EuclideanSpace ℝ (Fin 1)) : ℝ := (x 0 + 1) / 2
 
-theorem contDiff_cellAffine_GRIM : ContDiff ℝ ∞ cellAffine_GRIM :=
+theorem contDiff_cellAffine : ContDiff ℝ ∞ cellAffine :=
   (((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff).add
     contDiff_const).div_const 2
 
-theorem norm_eq_abs_GRIM (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
+theorem norm_eq_abs (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
 
-theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
+theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] [IsManifold (𝓡 1) ∞ N] [T2Space N]
     (β : Icc (0 : ℝ) 1 → N) (hβ : ContMDiff (𝓡∂ 1) (𝓡 1) ∞ β) (hβinj : Injective β)
     (hβimm : ∀ t, Injective (mfderiv (𝓡∂ 1) (𝓡 1) β t)) :
@@ -113,7 +113,7 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
     inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin 1)) N)
   have _ : IsManifold (𝓡 (0 + 1)) ∞ N := inferInstanceAs (IsManifold (𝓡 1) ∞ N)
   obtain ⟨j, hjs, hjD⟩ := DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_extend_diskModel (m := 0) (N := N)
-    cellOneIccDiffeo_GRIM β hβ hβinj hβimm
+    cellOneIccDiffeo β hβ hβinj hβimm
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
   obtain ⟨δ, hδ, hsub⟩ : ∃ δ > 0,
       Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) ⊆ j.source := by
@@ -124,31 +124,31 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
   have hleft : ∀ y ∈ j.source, j.symm (j y) = y := fun y hy => j.toPartialEquiv.left_inv hy
   have hright : ∀ c ∈ j.target, j (j.symm c) = c := fun c hc => j.toPartialEquiv.right_inv hc
   have hmapt : ∀ c ∈ j.target, j.symm c ∈ j.source := fun c hc => j.toPartialEquiv.map_target hc
-  let φ : N → ℝ := fun c => cellAffine_GRIM (j.symm c)
+  let φ : N → ℝ := fun c => cellAffine (j.symm c)
   let V : Set N := j.target ∩ j.symm ⁻¹' Metric.ball 0 (δ + 1)
   have hballsrc : ∀ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1), x ∈ j.source :=
     fun x hx => hsub (Metric.ball_subset_closedBall hx)
   have hjV : ∀ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1), j x ∈ V ∧ φ (j x) =
-      cellAffine_GRIM x := by
+      cellAffine x := by
     intro x hx
     have hl : j.symm (j x) = x := hleft x (hballsrc x hx)
     refine ⟨⟨j.map_source (hballsrc x hx), ?_⟩, ?_⟩
     · rw [mem_preimage, hl]
       exact hx
-    · change cellAffine_GRIM (j.symm (j x)) = _
+    · change cellAffine (j.symm (j x)) = _
       rw [hl]
-  have hβj : ∀ t, β t = j (iccToCellOne_GRIM t : EuclideanSpace ℝ (Fin 1)) := by
+  have hβj : ∀ t, β t = j (iccToCellOne t : EuclideanSpace ℝ (Fin 1)) := by
     intro t
     rw [hjD]
-    exact congrArg β (cellOneIccDiffeo_GRIM.apply_symm_apply t).symm
-  have hzball : ∀ t, (iccToCellOne_GRIM t : EuclideanSpace ℝ (Fin 1)) ∈
+    exact congrArg β (cellOneIccDiffeo.apply_symm_apply t).symm
+  have hzball : ∀ t, (iccToCellOne t : EuclideanSpace ℝ (Fin 1)) ∈
       Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := fun t => by
     rw [mem_ball_zero_iff]
-    exact lt_of_le_of_lt (iccToCellOne_GRIM t).2 (by linarith)
-  have haffz : ∀ t, cellAffine_GRIM (iccToCellOne_GRIM t : EuclideanSpace ℝ (Fin 1)) = t := by
+    exact lt_of_le_of_lt (iccToCellOne t).2 (by linarith)
+  have haffz : ∀ t, cellAffine (iccToCellOne t : EuclideanSpace ℝ (Fin 1)) = t := by
     intro t
     change ((EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)) 0 + 1) / 2 = t
-    rw [single_apply_zero_GRIM]
+    rw [single_apply_zero]
     ring
   have hVopen : IsOpen V :=
     j.symm.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_target Metric.isOpen_ball
@@ -156,7 +156,7 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
   · rintro _ ⟨t, rfl⟩
     rw [hβj]
     exact (hjV _ (hzball t)).1
-  · exact contDiff_cellAffine_GRIM.contMDiff.comp_contMDiffOn
+  · exact contDiff_cellAffine.contMDiff.comp_contMDiffOn
       (j.symm.contMDiffOn.mono inter_subset_left)
   · intro t
     rw [hβj, (hjV _ (hzball t)).2, haffz]
@@ -165,27 +165,27 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
       have := hcc
       change ((j.symm c) 0 + 1) / 2 = ((j.symm c') 0 + 1) / 2 at this
       linarith
-    have h1 : j.symm c = j.symm c' := by rw [← eq_single_GRIM (j.symm c), h0, eq_single_GRIM]
+    have h1 : j.symm c = j.symm c' := by rw [← eq_single (j.symm c), h0, eq_single]
     rw [← hright c hc.1, ← hright c' hc'.1]
     exact congrArg j h1
   · intro c hc
     set x := j.symm c with hx
     have hxs : x ∈ j.source := hmapt c hc.1
     have hcx : j x = c := hright c hc.1
-    have hev : φ ∘ j =ᶠ[𝓝 x] cellAffine_GRIM := by
+    have hev : φ ∘ j =ᶠ[𝓝 x] cellAffine := by
       filter_upwards [j.open_source.mem_nhds hxs] with y hy
-      change cellAffine_GRIM (j.symm (j y)) = cellAffine_GRIM y
+      change cellAffine (j.symm (j y)) = cellAffine y
       rw [hleft y hy]
-    have hlin : HasFDerivAt cellAffine_GRIM
+    have hlin : HasFDerivAt cellAffine
         ((1 / 2 : ℝ) • (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)) x := by
       have h := ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).hasFDerivAt
         (x := x)).add_const (1 : ℝ)
       have h2 := h.const_mul (1 / 2 : ℝ)
       refine h2.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)
-      simp [cellAffine_GRIM]
+      simp [cellAffine]
       ring
     have hφd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) φ c :=
-      ((contDiff_cellAffine_GRIM.contMDiff.comp_contMDiffOn
+      ((contDiff_cellAffine.contMDiff.comp_contMDiffOn
         (j.symm.contMDiffOn.mono inter_subset_left)).contMDiffAt
         (hVopen.mem_nhds hc)).mdifferentiableAt hn
     have hjd : MDifferentiableAt (𝓡 1) (𝓡 1) j x :=
@@ -200,7 +200,7 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
       let r' : ℝ := r
       refine ⟨EuclideanSpace.single 0 (2 * r'), ?_⟩
       change (1 / 2 : ℝ) • ((EuclideanSpace.single (0 : Fin 1) (2 * r')) 0) = r'
-      rw [single_apply_zero_GRIM, smul_eq_mul]
+      rw [single_apply_zero, smul_eq_mul]
       ring
     rw [hcomp] at hsurj
     exact Surjective.of_comp hsurj
@@ -209,30 +209,30 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
     · rintro ⟨c, hc, rfl⟩
       have hb := hc.2
       change j.symm c ∈ Metric.ball 0 (δ + 1) at hb
-      rw [mem_ball_zero_iff, norm_eq_abs_GRIM, abs_lt] at hb
+      rw [mem_ball_zero_iff, norm_eq_abs, abs_lt] at hb
       change ((j.symm c) 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2)
       constructor <;> linarith [hb.1, hb.2]
     · intro hs
       have hxb : EuclideanSpace.single (0 : Fin 1) (2 * s - 1) ∈
           Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
-        rw [mem_ball_zero_iff, norm_eq_abs_GRIM, single_apply_zero_GRIM, abs_lt]
+        rw [mem_ball_zero_iff, norm_eq_abs, single_apply_zero, abs_lt]
         constructor <;> linarith [hs.1, hs.2]
       refine ⟨_, (hjV _ hxb).1, ?_⟩
       rw [(hjV _ hxb).2]
       change ((EuclideanSpace.single (0 : Fin 1) (2 * s - 1)) 0 + 1) / 2 = s
-      rw [single_apply_zero_GRIM]
+      rw [single_apply_zero]
       ring
   · intro K hK hKsub
-    have hAball : cellAffine_GRIM ⁻¹' K ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
+    have hAball : cellAffine ⁻¹' K ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
       intro x hx
       have h := hKsub hx
       change (x 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2) at h
-      rw [mem_ball_zero_iff, norm_eq_abs_GRIM, abs_lt]
+      rw [mem_ball_zero_iff, norm_eq_abs, abs_lt]
       constructor <;> linarith [h.1, h.2]
-    have hAc : IsCompact (cellAffine_GRIM ⁻¹' K) :=
-      Metric.isCompact_of_isClosed_isBounded (hK.isClosed.preimage contDiff_cellAffine_GRIM.continuous)
+    have hAc : IsCompact (cellAffine ⁻¹' K) :=
+      Metric.isCompact_of_isClosed_isBounded (hK.isClosed.preimage contDiff_cellAffine.continuous)
         (Metric.isBounded_ball.subset hAball)
-    have heq : V ∩ φ ⁻¹' K = j '' (cellAffine_GRIM ⁻¹' K) := by
+    have heq : V ∩ φ ⁻¹' K = j '' (cellAffine ⁻¹' K) := by
       ext c
       constructor
       · rintro ⟨hc, hcK⟩
@@ -246,4 +246,4 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
     exact hAc.image_of_continuousOn (j.contMDiffOn.continuousOn.mono
       (fun x hx => hballsrc x (hAball hx)))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

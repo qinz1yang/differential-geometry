@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerC1
 import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

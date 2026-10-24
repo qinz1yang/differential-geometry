@@ -12,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem exists_open_preconnected_subset_JN74 {Y : Type*} [TopologicalSpace Y]
+theorem exists_open_preconnected_subset {Y : Type*} [TopologicalSpace Y]
     [LocallyConnectedSpace Y] {S : Set Y} {c : Y} (hc : c ∈ interior S) :
     ∃ V : Set Y, IsOpen V ∧ c ∈ V ∧ IsPreconnected V ∧ V ⊆ S :=
   ⟨connectedComponentIn (interior S) c, isOpen_interior.connectedComponentIn,
@@ -28,7 +28,7 @@ namespace StageCutRows74
 
 variable (R : StageCutRows74 A D)
 
-theorem localFaces_one_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
+theorem localFaces_one {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
     (hcN : c ∈ N)
     (l : CircleFaceLabel R.slimPieces.ResidualFace R.edge.EdgeBaseComponent)
     (f : R.circle.Base → ℝ) (hf : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ f N) (hfc : f c = 0)
@@ -56,7 +56,7 @@ theorem localFaces_one_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.ci
     subst hl'
     exact ⟨hf, hfc, hface⟩
   · intro g
-    have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) f c) := surjective_of_ne_zero_JN74 hdf
+    have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) f c) := surjective_of_ne_zero hdf
     obtain ⟨w, hw⟩ := hsurj (g ⟨l, Finset.mem_singleton_self l⟩)
     refine ⟨w, funext fun l' => ?_⟩
     have : l'.1 = l := Finset.mem_singleton.mp l'.2
@@ -67,7 +67,7 @@ theorem localFaces_one_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.ci
     simp only [mem_inter_iff, mem_ofPred_eq, Finset.mem_singleton, forall_eq]
     exact (Set.ext_iff.1 hsign c')
 
-theorem localFaces_two_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
+theorem localFaces_two {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
     (hcN : c ∈ N)
     (l₁ l₂ : CircleFaceLabel R.slimPieces.ResidualFace R.edge.EdgeBaseComponent) (hne : l₁ ≠ l₂)
     (f₁ f₂ : R.circle.Base → ℝ) (hf₁ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ f₁ N)
@@ -128,7 +128,7 @@ theorem localFaces_two_JN74 {c : R.circle.Base} (N : TopologicalSpace.Opens R.ci
     exact (Set.ext_iff.1 hsign c').trans (by
       simp only [mem_ofPred_eq])
 
-theorem mfderiv_cornerT_ne_zero_JN74 (p : R.circle.domain)
+theorem mfderiv_cornerT_ne_zero (p : R.circle.domain)
     (hpS : (p : W.Carrier) ∈ R.edge.source)
     (hph : R.edge.height ⟨p, hpS⟩ = R.edge.level) :
     mfderiv W.model 𝓘(ℝ, ℝ) R.cornerT p ≠ 0 := by
@@ -147,7 +147,7 @@ theorem mfderiv_cornerT_ne_zero_JN74 (p : R.circle.domain)
   have e2 : mfderiv W.model 𝓘(ℝ, ℝ) T (p : W.Carrier) =
       mfderiv W.model 𝓘(ℝ, ℝ) R.edge.height ⟨p, hpS⟩ := by
     have := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.edge.source ⟨p, hpS⟩
-    rw [hTfun, mfderiv_sub_const_JN74] at this
+    rw [hTfun, mfderiv_sub_const] at this
     exact this.symm
   have hrest := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.circle.domain p
   have hfun : (R.cornerT : R.circle.domain → ℝ) = fun z : R.circle.domain => T z := rfl
@@ -160,4 +160,4 @@ theorem mfderiv_cornerT_ne_zero_JN74 (p : R.circle.domain)
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

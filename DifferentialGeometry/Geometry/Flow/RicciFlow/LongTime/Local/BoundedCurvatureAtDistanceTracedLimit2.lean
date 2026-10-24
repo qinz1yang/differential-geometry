@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone_P6L
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -60,7 +62,7 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThree
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L
+theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
@@ -200,7 +202,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
       exact mul_pos (by norm_num) (div_pos hlpr (hsQ.trans_le hs2))
-    exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
+    exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_P6L (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
@@ -296,7 +298,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
     exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
   have hvol :=
-    RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_P6L
+    Topology.RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_on_region
     Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
     (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
@@ -308,7 +310,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
+    ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_on_region
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))

@@ -20,12 +20,12 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-theorem pieceInteriorMetric_eq_pullback_BCG7 :
+theorem pieceInteriorMetric_eq_pullback :
     pieceInteriorMetric W g ⊤ = Diffeomorph.pullbackMetricCross
       (g.restrictOpen (W.pieceInterior ⊤))
       (Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.pieceInterior ⊤)).symm := by
@@ -57,13 +57,13 @@ theorem pieceInteriorMetric_eq_pullback_BCG7 :
       (mfderiv (𝓡 3) W.model Φ.symm x v) (mfderiv (𝓡 3) W.model Φ.symm x w)
   rw [hcompV, hcompW]
 
-theorem hasGeodesicEquationAt_val_BCG7 (γ : ℝ → W.pieceInterior ⊤) (t : ℝ)
+theorem hasGeodesicEquationAt_val (γ : ℝ → W.pieceInterior ⊤) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ t)
     (hgeo : HasGeodesicEquationAt (pieceInteriorMetric W g ⊤) γ t) :
     HasGeodesicEquationAt g (fun s => (γ s).val) t := by
   let U := W.pieceInterior ⊤
   let Φ := Manifold.interiorAtlasDiffeomorph W.model ∞ (M := U)
-  rw [pieceInteriorMetric_eq_pullback_BCG7] at hgeo
+  rw [pieceInteriorMetric_eq_pullback] at hgeo
   have hmapped := geoEq_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hgeo
   change HasGeodesicEquationAt (g.restrictOpen U) γ t at hmapped
   exact (VolumeComparison.boundaryOpen_geodesicEquation_iff (g := g) (U := U)
@@ -72,7 +72,7 @@ theorem hasGeodesicEquationAt_val_BCG7 (γ : ℝ → W.pieceInterior ⊤) (t : �
 
 variable (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem hasGeodesicEquationAt_val_of_completion_BCG7
+theorem hasGeodesicEquationAt_val_of_completion
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (γ : ℝ → W.pieceInterior ⊤) (t : ℝ) (hγ : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ t)
@@ -80,26 +80,26 @@ theorem hasGeodesicEquationAt_val_of_completion_BCG7
     (hD : ENNReal.ofReal 4 < distanceToBoundary W g (γ t)) :
     HasGeodesicEquationAt g (fun s => (γ s).val) t := by
   have hO : IsOpen {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} :=
-    (isOpen_lt_distanceToBoundary_BDRY1 W g 4).preimage continuous_subtype_val
+    (isOpen_lt_distanceToBoundary W g 4).preimage continuous_subtype_val
   have hev : ∀ᶠ x in 𝓝 (γ t), ∀ v w : TangentSpace (𝓡 3) x,
       ĝ.inner x v w = (pieceInteriorMetric W g ⊤).inner x v w := by
     filter_upwards [hO.mem_nhds hD] with x hx v w
     rw [heq x (le_of_lt hx)]
-  exact hasGeodesicEquationAt_val_BCG7 W g γ t hγ
+  exact hasGeodesicEquationAt_val W g γ t hγ
     ((hasGeodesicEquationAt_iff_of_metric_eventuallyEq ĝ (pieceInteriorMetric W g ⊤) hev).mp hgeo)
 
 omit g in
-theorem mdifferentiableAt_val_BCG7 (x : W.pieceInterior ⊤) :
+theorem mdifferentiableAt_val (x : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x :=
   ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff x).mdifferentiableAt (by simp)
 
 omit g in
-theorem mvfderiv_comp_val_BCG7 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem mvfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : W.Carrier → F) (x : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x)
     (u : TangentSpace (𝓡 3) x) :
     mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => f y) x u =
       mvfderiv W.model f x (mfderiv (𝓡 3) W.model Subtype.val x u) := by
-  have hcomp := mfderiv_comp x hf (mdifferentiableAt_val_BCG7 W x)
+  have hcomp := mfderiv_comp x hf (mdifferentiableAt_val W x)
   change (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
       (mfderiv (𝓡 3) 𝓘(ℝ, F) (f ∘ Subtype.val) x u) =
     (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
@@ -107,7 +107,7 @@ theorem mvfderiv_comp_val_BCG7 {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   rw [hcomp]
   rfl
 
-theorem inner_mfderiv_val_BCG7
+theorem inner_mfderiv_val
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (x : W.pieceInterior ⊤) (hx : ENNReal.ofReal 4 ≤ distanceToBoundary W g x)
@@ -116,7 +116,7 @@ theorem inner_mfderiv_val_BCG7
       ĝ.inner x u w := by
   rw [heq x hx, pieceInteriorMetric_inner W g ⊤ x u w]
 
-theorem deriv_comp_eq_mvfderiv_BCG7 {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem deriv_comp_eq_mvfderiv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     (f : M → ℝ) (γ : ℝ → M) (t : ℝ) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t))
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) :
@@ -125,7 +125,7 @@ theorem deriv_comp_eq_mvfderiv_BCG7 {E H M : Type*} [NormedAddCommGroup E] [Norm
 
 variable {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem abs_mvfderiv_height_completion_le_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem abs_mvfderiv_height_completion_le (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -134,14 +134,14 @@ theorem abs_mvfderiv_height_completion_le_BCG7 (P : BoundaryCollarPacket W g K A
     (hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x) (u : TangentSpace (𝓡 3) x) :
     |mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => P.height i y) x u| ≤
       (1 + 2 * (ε + w₀)) * Real.sqrt (ĝ.inner x u u) := by
-  have h := (P.cusp_norm_hessian_BCUSP1 hK hε i hp h2 h98).2.1
+  have h := (P.cusp_norm_hessian hK hε i hp h2 h98).2.1
   rw [← hx] at h
   have hη : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height i) x :=
     ((P.contMDiff_height i) _).mdifferentiableAt (by simp)
-  rw [mvfderiv_comp_val_BCG7 W (P.height i) x hη u, ← inner_mfderiv_val_BCG7 W g ĝ heq x hD]
+  rw [mvfderiv_comp_val W (P.height i) x hη u, ← inner_mfderiv_val W g ĝ heq x hD]
   exact h _
 
-theorem abs_mvfderiv_affineHeight_completion_le_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -155,11 +155,11 @@ theorem abs_mvfderiv_affineHeight_completion_le_BCG7 (P : BoundaryCollarPacket W
   have hη : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height i) x :=
     ((P.contMDiff_height i) _).mdifferentiableAt (by simp)
   have hηv : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun y : W.pieceInterior ⊤ => P.height i y) x :=
-    hη.comp x (mdifferentiableAt_val_BCG7 W x)
-  exact abs_mvfderiv_affineHeight_le_BCG7 ĝ hηv a hR
-    (abs_mvfderiv_height_completion_le_BCG7 W g ĝ P hK hε heq i hp h2 h98 x hx hD) u
+    hη.comp x (mdifferentiableAt_val W x)
+  exact abs_mvfderiv_affineHeight_le ĝ hηv a hR
+    (abs_mvfderiv_height_completion_le W g ĝ P hK hε heq i hp h2 h98 x hx hD) u
 
-theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_taylor_completion (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -192,12 +192,12 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
   have hc' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 cW t := fun t ht =>
     ((hvalc (c t)).comp t (hc t (hIcc t ht))).of_le (by simp)
   have hgeo' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), HasGeodesicEquationAt g cW t :=
-    fun t ht => hasGeodesicEquationAt_val_of_completion_BCG7 W g ĝ heq c t (hc t (hIcc t ht))
+    fun t ht => hasGeodesicEquationAt_val_of_completion W g ĝ heq c t (hc t (hIcc t ht))
       (hgeo t (hIcc t ht)) (hD t (hIcc t ht))
   have hvel : ∀ t ∈ Icc (0 : ℝ) ℓ, dcW t = dval t (dc t) := by
     intro t ht
     have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) c t := (hc t ht).mdifferentiableAt (by simp)
-    have hcomp := mfderiv_comp t (mdifferentiableAt_val_BCG7 W (c t)) hcd
+    have hcomp := mfderiv_comp t (mdifferentiableAt_val W (c t)) hcd
     change mfderiv 𝓘(ℝ, ℝ) W.model (Subtype.val ∘ c) t 1 = _
     exact congrArg (fun B : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ]
       TangentSpace W.model (cW t) => B 1) hcomp
@@ -209,9 +209,9 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
           g.inner (cW t) (dval t (dc t)) (dval t (dc t)) :=
         congrArg (fun u : TangentSpace W.model (cW t) => g.inner (cW t) u u) (hvel t ht')
       _ = ĝ.inner (c t) (dc t) (dc t) :=
-        inner_mfderiv_val_BCG7 W g ĝ heq (c t) (le_of_lt (hD t ht')) (dc t) (dc t)
+        inner_mfderiv_val W g ĝ heq (c t) (le_of_lt (hD t ht')) (dc t) (dc t)
       _ ≤ R ^ 2 := hspeed t ht'
-  have htay := (P.cusp_taylor_BCUSP1 hK hε i (a := a) hR cW 0 ℓ hℓ hc'
+  have htay := (P.cusp_taylor hK hε i (a := a) hR cW 0 ℓ hℓ hc'
     hgeo' hspeed' hp0 h2 h98).2
   have h0 : (0 : ℝ) ∈ Icc 0 ℓ := ⟨le_rfl, hℓ.le⟩
   have hU : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ)
@@ -220,12 +220,12 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
       ((P.contMDiff_height i) _).mdifferentiableAt (by simp)
     have hηv : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ)
         (fun y : W.pieceInterior ⊤ => P.height i y) (c 0) :=
-      hη.comp (c 0) (mdifferentiableAt_val_BCG7 W (c 0))
+      hη.comp (c 0) (mdifferentiableAt_val W (c 0))
     have hφ : DifferentiableAt ℝ (fun t : ℝ => (t - a) / R) (P.height i (c 0)) :=
       (differentiableAt_id.sub_const a).div_const R
     exact DifferentiableAt.comp_mdifferentiableAt (f := fun y : W.pieceInterior ⊤ => P.height i y)
       hφ hηv
-  have hderiv := deriv_comp_eq_mvfderiv_BCG7 (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R)
+  have hderiv := deriv_comp_eq_mvfderiv (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R)
     c 0 hU ((hc 0 h0).mdifferentiableAt (by simp))
   rw [zero_add] at htay
   have hbound : F (c 0) (dc 0) ≤ R * ℓ :=
@@ -233,7 +233,7 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
       |z - ((P.height i (c ℓ) - a) / R - (P.height i (c 0) - a) / R) / ℓ|) hderiv).symm.le.trans htay
   exact (congrArg₂ F hx0 hv).symm.le.trans hbound
 
-theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
+theorem lt_distanceToBoundary_of_consumer [ConnectedSpace W.Carrier]
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
@@ -246,7 +246,7 @@ theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
       4 * C * ρ j ≤ 1 → ∀ y : W.pieceInterior ⊤, dist y j < 4 * C * ρ j →
         ENNReal.ofReal 4 < distanceToBoundary W g y := by
   intro j hj hCρ y hy
-  have himg := (consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hC hbcp hn j hj).1
+  have himg := (consumer_domain_completion W g ĝ heq ρ hρ hC hbcp hn j hj).1
   have hyb : y.val ∈ riemannianBallOf g j.val (4 * C * ρ j) := by
     rw [← himg]
     exact ⟨y, hy, rfl⟩
@@ -258,14 +258,14 @@ theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
       _ = 5 := by norm_num
   have hp : ENNReal.ofReal (4 * C * ρ j + 4) ≤ distanceToBoundary W g j :=
     le_of_lt (lt_of_le_of_lt (ENNReal.ofReal_le_ofReal hsum) hj)
-  exact riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g hr (by norm_num) hp hyb
+  exact riemannianBallOf_subset_lt_distanceToBoundary W g hr (by norm_num) hp hyb
 
 section Rescaled
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X]
 
-theorem radialScaled_geodesic_facts_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) (x : X) (w : TangentSpace 𝓘(ℝ, E3) x)
     (hw : (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x w w = 1)
@@ -326,7 +326,7 @@ theorem radialScaled_geodesic_facts_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E
 
 end Rescaled
 
-theorem bcg02_taylor_test_BCG7 [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -364,11 +364,11 @@ theorem bcg02_taylor_test_BCG7 [ConnectedSpace W.Carrier] (P : BoundaryCollarPac
   intro hc j hj hCρ x w hw Γ hΓ ℓ hℓ hdist p hp h2 h98
   let instM : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   obtain ⟨hsm, hgeo, h0, hvel, hsp, hd⟩ :=
-    @radialScaled_geodesic_facts_BCG7 (W.pieceInterior ⊤) instM _ _ hc _ ĝ
+    @radialScaled_geodesic_facts (W.pieceInterior ⊤) instM _ _ hc _ ĝ
       (inducedMetricSpace_hmetric ĝ) R hR x w hw Γ hΓ
   have hD : ∀ t ∈ Icc 0 ℓ, ENNReal.ofReal 4 < distanceToBoundary W g (Γ t) := by
     intro t ht
-    refine lt_distanceToBoundary_of_consumer_BCG7 W g ĝ heq ρ hρ hC hbcp hn j hj hCρ (Γ t) ?_
+    refine lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ hC hbcp hn j hj hCρ (Γ t) ?_
     calc
       dist (Γ t) j ≤ dist (Γ t) x + dist x j := dist_triangle (Γ t) x j
       _ ≤ R * t + dist x j := add_le_add ((dist_comm (Γ t) x).trans_le (hd t ht.1)) le_rfl
@@ -376,7 +376,7 @@ theorem bcg02_taylor_test_BCG7 [ConnectedSpace W.Carrier] (P : BoundaryCollarPac
         add_le_add (mul_le_mul_of_nonneg_left ht.2 hR.le) le_rfl
       _ = dist x j + R * ℓ := add_comm _ _
       _ < 4 * C * ρ j := hdist
-  exact cusp_taylor_completion_BCG7 W g ĝ P hK hε heq i hR Γ ℓ hℓ (fun t _ => hsm t)
+  exact cusp_taylor_completion W g ĝ P hK hε heq i hR Γ ℓ hℓ (fun t _ => hsm t)
     (fun t _ => hgeo t) hD (fun t _ => le_of_eq (hsp t)) x h0 w hvel hp h2 h98
 
 end DifferentialGeometry.Geometry.Collapse

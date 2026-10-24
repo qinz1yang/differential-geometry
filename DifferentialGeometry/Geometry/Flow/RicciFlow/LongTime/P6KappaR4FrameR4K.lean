@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC11PK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayFixTR4K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayTRpcP6KA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hkappaC_R4frame_of_fresh_R4K :
+theorem hkappaC_R4frame_of_fresh :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}
@@ -33,8 +34,8 @@ theorem hkappaC_R4frame_of_fresh_R4K :
       ∀ (q : CutoffParameters) {Aseed κ Tf : ℝ}, 0 < Aseed →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
-        (∀ k, KappaSeedWindowFwd_C11PK
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
+        (∀ k, KappaSeedWindowFwd
             (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
             (Tf / c k) (Kh k)) →
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
@@ -79,7 +80,7 @@ theorem hkappaC_R4frame_of_fresh_R4K :
         (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale) →
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale) →
         ∀ (pm : ∀ k, ((Kh k).stage (i k).castSucc).Carrier)
           (t : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y' : ∀ k, ((Kh k).stageAt (t k)).Carrier)
           (hat : ∀ k, aSeed k ≤ t k) (hts : ∀ k, t k ≤ σ k),
@@ -107,7 +108,7 @@ theorem hkappaC_R4frame_of_fresh_R4K :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'' := by
-  obtain ⟨ε₃, hε₃, hB⟩ := ObservedHistory.hstopE_body_deep_fixT_R4K.{u}
+  obtain ⟨ε₃, hε₃, hB⟩ := ObservedHistory.hstopE_body_deep_fixT.{u}
   refine ⟨ε₃, hε₃, ?_⟩
   intro P g F C2 Ctime pF ε C1 records hcanF hacc hord hrad hC2 q Aseed κ Tf hAs ind c hc Kh hsupK
     Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R hsT has L hRpos hRr hL hgood
@@ -122,7 +123,7 @@ theorem hkappaC_R4frame_of_fresh_R4K :
   have hβs : 2 * (Ctime : ℝ) * Qb * β ≤ 1 := by
     rw [hβdef, mul_one_div, div_le_one (by linarith only [hX])]
     linarith only []
-  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) (r := 1) hC2 hQ1 one_pos
+  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics (C2' := C2) (r := 1) hC2 hQ1 one_pos
   have hTf : ∀ᶠ k in atTop, Tf ≤ c k * (Tn k : ℝ) := by
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with k hk
     have h1 := hTc k
@@ -199,14 +200,14 @@ theorem hkappaC_R4frame_of_fresh_R4K :
     have hth : (t k : ℝ) ≤ (Kh k).horizon := (t k).2.2
     have h9 : 9 * K * R k ≤ Qb * R k := mul_le_mul_of_nonneg_right h9Q hRk.le
     have hst := hB (Cg := 4) (Cball := 9 * K) (Qb := Qb) (ρb := 2 * D) (β := β) hC2
-      ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (Kh k) rfl (haT k) (hsm k) (hclock k)
+      ((F.tower.history (ind k)).rescale (c k) (hc k)) (Kh k) rfl (haT k) (hsm k) (hclock k)
       (seedTrace k) le_rfl
-      (fun τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
+      (fun τ x => ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x)
       (hsT k) (has k) (y k) (L k) hRk (hgood k) hQb hβ hβs hT hTL hL0 hRa haσ hℓ hKℓ hℓr hKr hKC
       hℓρ hρL hnum (T₀ := 0) (aSeed k).2.1
-      (fun e _ => (records (ind k) e).rescale_P6M (c k) (hc k))
-      (fun e _ => ((records (ind k) e).rescale_P6M (c k) (hc k)).old_eq_retained)
-      (fun e _ b => ((records (ind k) e).static b).hasCanonicalWindow_rescale_P6M
+      (fun e _ => (records (ind k) e).rescale (c k) (hc k))
+      (fun e _ => ((records (ind k) e).rescale (c k) (hc k)).old_eq_retained)
+      (fun e _ b => ((records (ind k) e).static b).hasCanonicalWindow_rescale
         (hcanF _ _ b) _ _)
       hrad hacc hord hTlo
       (fun e _ b hlt => by
@@ -220,12 +221,12 @@ theorem hkappaC_R4frame_of_fresh_R4K :
         obtain rfl : tt = t k := Subtype.ext htt
         obtain rfl : y'' = y' k := eq_of_heq (hy''.trans (hy' k).symm)
         exact (hcompR k).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdiv)))
-      (fun z hz => ((Kh k).ballAt_of_TRat_P6KA (i k) (pm k) hRk hK ht1 ht2 hth hTRt z hz))
+      (fun z hz => ((Kh k).ballAt_of_TRat (i k) (pm k) hRk hK ht1 ht2 hth hTRt z hz))
       (fun tt h1 h2 a h3 hat' h4 z' hP A j hj w haw hwt hw =>
-        ((Kh k).gridAt_of_TRat_P6KA (i k) (pm k) hRk hK ht1 ht2 hTRt tt h1 h2 a h3 hat' h4
+        ((Kh k).gridAt_of_TRat (i k) (pm k) hRk hK ht1 ht2 hTRt tt h1 h2 a h3 hat' h4
           z' hP A j hj w haw hwt hw).trans h9)
     have he : (Kh k).activeStage (t k) = (i k).castSucc :=
-      (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) (t k) ht1.le ht2
+      (Kh k).activeStage_eq_of_mem_slab (i k) (t k) ht1.le ht2
     have hx2 : x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
         (2 * D / Real.sqrt (R k)) :=
       riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsR) hx
@@ -233,7 +234,7 @@ theorem hkappaC_R4frame_of_fresh_R4K :
         z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric (t k)) (pm k)
           (2 * D / Real.sqrt (R k)) := by
       intro z hz
-      have h1 := (ObservedHistory.ball_transport_P6BB he rfl x (y' k) z (pm k) hz (hy' k)).mp hx2
+      have h1 := (ObservedHistory.ball_transport he rfl x (y' k) z (pm k) hz (hy' k)).mp hx2
       rwa [ObservedHistory.stageMetric_castSucc_apply] at h1
     have haSv : aSeed k ≤ v := by
       change (aSeed k : ℝ) ≤ v

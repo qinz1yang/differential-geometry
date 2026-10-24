@@ -105,7 +105,7 @@ theorem outerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤
 
 theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
     ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ = S := by
-  rw [add_sub_cancel_left, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg hS]
 
 theorem normSq_polar_sub_real (M c Θ : ℝ) :
@@ -396,7 +396,7 @@ theorem norm_preFold_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
     ‖σ.preFold z‖ = outerRadial σ.p₃ σ.outerBlendStart σ.outerBlendEnd σ.radThree ‖z‖ := by
   have hS := (σ.outerRadial_gt hz.1).le
   rw [σ.preFold_regionThree hz, foldCornerThree, cornerThree, ofReal_zero, zero_add, norm_mul,
-    Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+    _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (by linarith)]
 
 theorem im_bridgeOne_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.bridgeOne z).im := by
@@ -644,11 +644,11 @@ theorem rotTwo_arcTwo (d φ : ℝ) : σ.rotTwo (σ.arcTwo d φ) = (d : ℂ) * ex
   linear_combination (d : ℂ) * exp ((φ : ℂ) * I) * e
 
 theorem norm_arcOne {d φ : ℝ} (hd : 0 ≤ d) : ‖σ.arcOne d φ - σ.vertexOne‖ = d := by
-  rw [← norm_rotOne, rotOne_arcOne, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+  rw [← norm_rotOne, rotOne_arcOne, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one,
     Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hd]
 
 theorem norm_arcTwo {d φ : ℝ} (hd : 0 ≤ d) : ‖σ.arcTwo d φ - σ.vertexTwo‖ = d := by
-  rw [← norm_rotTwo, rotTwo_arcTwo, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+  rw [← norm_rotTwo, rotTwo_arcTwo, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one,
     Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hd]
 
 theorem eq_arcOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
@@ -937,7 +937,7 @@ private theorem valid_three_of_norm_le_one {z : ℂ} (hn : ‖z‖ ≤ 1)
       have := norm_add_re_pos_of_im_ne hne
       have hnorm : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
         rw [norm_mul, ← neg_mul, ← ofReal_neg,
-          Complex.norm_exp_ofReal_mul_I, one_mul]
+          _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
       rwa [hnorm] at this
     · have hne : (σ.rotOne z).im ≠ 0 := by
         rw [← wallSide_one_eq_im_rotOne]
@@ -965,13 +965,13 @@ private theorem valid_three_of_norm_le_one {z : ℂ} (hn : ‖z‖ ≤ 1)
     calc
       ‖z - σ.vertexOne‖ ≤ ‖z‖ + ‖σ.vertexOne‖ := norm_sub_le _ _
       _ = ‖z‖ + Real.sin σ.θ₂ := by rw [norm_vertexOne]
-      _ ≤ 1 + 1 := add_le_add hn (Real.sin_le_one _)
+      _ ≤ 1 + 1 := add_le_add hn (_root_.Real.sin_le_one _)
       _ = 2 := one_add_one_eq_two
   have hd2 : ‖z - σ.vertexTwo‖ ≤ 2 := by
     calc
       ‖z - σ.vertexTwo‖ ≤ ‖z‖ + ‖σ.vertexTwo‖ := norm_sub_le _ _
       _ = ‖z‖ + Real.sin σ.θ₁ := by rw [norm_vertexTwo]
-      _ ≤ 1 + 1 := add_le_add hn (Real.sin_le_one _)
+      _ ≤ 1 + 1 := add_le_add hn (_root_.Real.sin_le_one _)
       _ = 2 := one_add_one_eq_two
   have hM1 : σ.modOne z ≤ σ.modThree z := by
     rw [modOne_eq]
@@ -1013,7 +1013,7 @@ theorem valid_arc_three {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ0 : 0 < �
   have hs2 : 0 < Real.sin (σ.θ₃ - φ) :=
     Real.sin_pos_of_pos_of_lt_pi (sub_pos.2 hφ1) ((sub_lt_self _ hφ0).trans hθpi)
   apply σ.valid_three_of_norm_le_one
-  · rwa [arcThree, zero_add, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+  · rwa [arcThree, zero_add, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one,
       Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr0]
   · rw [arcThree, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
     exact mul_pos hr0 hs1

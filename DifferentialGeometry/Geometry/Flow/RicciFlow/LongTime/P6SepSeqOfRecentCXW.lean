@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusFixV2P6SF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,11 +33,11 @@ private theorem ceiling_absorption_CXW (q : CutoffParameters)
       _ ≤ max N (N ^ 2 * q.neckRadius 0 ^ 2) := le_max_right _ _
   · exact mul_le_mul_of_nonneg_right (le_max_left _ _) (inv_nonneg.mpr (sq_nonneg _))
 
-theorem sepRhoPlus_young_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+theorem sepRhoPlus_young_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply_C11S records) :
+    (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply records) :
     ∀ m : ℕ, ∃ T : ℝ, 0 < T ∧
       ∀ n (i : Fin (F.tower.history n).eventCount)
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (t : ℝ),
@@ -48,7 +50,7 @@ theorem sepRhoPlus_young_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metri
     lt_of_lt_of_le (by norm_num) q.recenterConstant_ge_four
   have hε : 0 < (1 / 2 : ℝ) / q.recenterConstant := div_pos (by norm_num) hΛ
   obtain ⟨B, hB⟩ := eventually_atTop.mp (hlim.eventually (gt_mem_nhds hε))
-  obtain ⟨Ty, _, hy⟩ := young_cap_birth_late_P6EV F q records hcan heps hanti hlim
+  obtain ⟨Ty, _, hy⟩ := young_cap_birth_late F q records hcan heps hanti hlim
     (1 / 4) (by norm_num) B
   intro m
   let N : ℝ := (m : ℝ) + 1
@@ -78,15 +80,15 @@ theorem sepRhoPlus_young_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metri
     simpa only [mul_comm] using hh
   have hrec : ∀ h, (records n i).nominalRadius h ≤ η * q.neckRadius t :=
     hr t htr n i ⟨by linarith only [hhalf], hupper⟩
-  have hs := sepRhoPlus'_of_recent_P6SF (records n i) b hΛδ
+  have hs := sepRhoPlus'_of_recent (records n i) b hΛδ
     (q.neckRadius_pos t ht0) hrec hbudget
   exact (ceiling_absorption_CXW q hanti ht0 hN.le).trans hs
 
-theorem sepSeq_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+theorem sepSeq_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply_C11S records) :
+    (hlim : Tendsto q.delta atTop (𝓝 0)) (hrecent : RecentCutoffSupply records) :
     ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop → ∀ m : ℕ,
       ∀ᶠ k in atTop, ∀ (i : Fin (F.tower.history (ν k)).eventCount)
         (b : ((F.tower.history (ν k)).toHistory.event i).RetainedBoundaryIndex),
@@ -97,19 +99,19 @@ theorem sepSeq_of_recent_CXW {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((records (ν k) i).static b).neck.scale := by
   intro ν t ht m
   obtain ⟨T, _, hT⟩ :=
-    sepRhoPlus_young_of_recent_CXW F q records hcan heps hanti hlim hrecent m
+    sepRhoPlus_young_of_recent F q records hcan heps hanti hlim hrecent m
   filter_upwards [ht.eventually_ge_atTop T] with k hk i b hupper hage
   exact hT (ν k) i b (t k) hk hupper hage
 
-theorem sepSeq_of_scrsPlus_CXW {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem sepSeq_of_scrsPlus {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
-    (h : SameConstructionRetentionSupplyPlus_C11GT6 T) (heps : pB.modelAccuracy ≤ 1 / 2) :
+    {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
+    (h : SameConstructionRetentionSupplyPlus T) (heps : pB.modelAccuracy ≤ 1 / 2) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-      (records : CutoffRecords_C11S F q),
+      (records : CutoffRecords F q),
       F.tower = T.toChain.tower ∧
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
       q.recenterConstant = pB.recenterConstant ∧
       ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop → ∀ m : ℕ,
         ∀ᶠ k in atTop, ∀ (i : Fin (F.tower.history (ν k)).eventCount)
@@ -124,6 +126,6 @@ theorem sepSeq_of_scrsPlus_CXW {pB : CutoffParameters} {Γ : ClosedBirthConstant
     rw [hsame.2.2.2.2.2.1]
     exact heps
   exact ⟨F, q, records, hsame.1, hsame.2.1, hsame.2.2.2.2.2.2,
-    sepSeq_of_recent_CXW F q records hcaps.1 hqeps hprof.2.1 hprof.2.2 hcaps.2.1⟩
+    sepSeq_of_recent F q records hcaps.1 hqeps hprof.2.1 hprof.2.2 hcaps.2.1⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

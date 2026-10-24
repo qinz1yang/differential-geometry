@@ -12,14 +12,14 @@ namespace DifferentialGeometry.Topology
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem relInterior_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X} :
+theorem relInterior_inter {X : Type*} [TopologicalSpace X] {Bs K C : Set X} :
     Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
       Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩
         Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) := by
   rw [preimage_inter, interior_inter, image_inter Subtype.val_injective]
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem relFrontier_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X}
+theorem relFrontier_inter {X : Type*} [TopologicalSpace X] {Bs K C : Set X}
     (hdisj : Disjoint (K \ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs))
       (C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs))) :
     (K ∩ C) \ Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
@@ -37,7 +37,7 @@ theorem relFrontier_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X}
   have hIC : Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) ⊆ C := by
     rintro _ ⟨y, hy, rfl⟩
     exact (interior_subset hy : y ∈ Subtype.val ⁻¹' C)
-  rw [relInterior_inter_BCF]
+  rw [relInterior_inter]
   refine ⟨?_, ?_⟩
   · ext x
     constructor
@@ -54,12 +54,12 @@ theorem relFrontier_inter_BCF {X : Type*} [TopologicalSpace X] {Bs K C : Set X}
     rintro x ⟨⟨-, hk⟩, -⟩ ⟨hk', -⟩
     exact hk hk'
 
-namespace HalfChart_BCF
+namespace HalfChart
 
-variable {Bs T : Set H} (d : HalfChart_BCF Bs T)
+variable {Bs T : Set H} (d : HalfChart Bs T)
 
-def restrict_BCF {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) :
-    HalfChart_BCF Bs T' where
+def restrict {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) :
+    HalfChart Bs T' where
   L := d.L
   κ := d.κ
   π := d.π
@@ -67,7 +67,7 @@ def restrict_BCF {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O �
   V := d.V ∩ (d.W ∩ d.π ⁻¹' G)
   O := d.O ∩ G
   isOpen_W := d.isOpen_W
-  isOpen_V := d.isOpen_V.inter (d.continuousOn_π_BCF.isOpen_inter_preimage d.isOpen_W hG)
+  isOpen_V := d.isOpen_V.inter (d.continuousOn_π.isOpen_inter_preimage d.isOpen_W hG)
   V_subset := fun _ ht => d.V_subset ht.1
   smooth := d.smooth
   coord := d.coord
@@ -83,41 +83,41 @@ def restrict_BCF {T' : Set H} (G : Set H) (hG : IsOpen G) (hTT' : T' ∩ (d.O �
     · rintro ⟨t, ⟨⟨htV, -, htG⟩, ht0⟩, rfl⟩
       exact ⟨⟨t, ⟨htV, ht0⟩, rfl⟩, htG⟩
 
-theorem restrict_O_BCF {T' : Set H} (G : Set H) (hG : IsOpen G)
-    (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) : (d.restrict_BCF G hG hTT').O = d.O ∩ G := rfl
+theorem restrict_O {T' : Set H} (G : Set H) (hG : IsOpen G)
+    (hTT' : T' ∩ (d.O ∩ G) = T ∩ (d.O ∩ G)) : (d.restrict G hG hTT').O = d.O ∩ G := rfl
 
-theorem mem_closure_relInterior_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
+theorem mem_closure_relInterior {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
     z ∈ closure (Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs)) := by
-  obtain ⟨ht, hz⟩ := d.exists_param_BCF hzT hzO
+  obtain ⟨ht, hz⟩ := d.exists_param hzT hzO
   set t₀ := d.L z + d.κ with ht₀
   have hcont : ContinuousWithinAt d.π (Ioi t₀) t₀ :=
-    (d.continuousOn_π_BCF.continuousAt (d.isOpen_W.mem_nhds (d.V_subset ht.1))).continuousWithinAt
+    (d.continuousOn_π.continuousAt (d.isOpen_W.mem_nhds (d.V_subset ht.1))).continuousWithinAt
   have hev : ∀ᶠ t in 𝓝[>] t₀,
       d.π t ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
     filter_upwards [nhdsWithin_le_nhds (d.isOpen_V.mem_nhds ht.1), self_mem_nhdsWithin]
       with t htV htlt
     have hpos : 0 < t := lt_of_le_of_lt (mem_Ici.mp ht.2) htlt
     have hπT : d.π t ∈ T ∩ d.O := d.inter_eq ▸ ⟨t, ⟨htV, mem_Ici.mpr hpos.le⟩, rfl⟩
-    refine d.mem_relInterior_of_pos_BCF hπT.1 hπT.2 ?_
+    refine d.mem_relInterior_of_pos hπT.1 hπT.2 ?_
     rw [d.coord t (d.V_subset htV)]
     exact hpos
   have hlim : Tendsto d.π (𝓝[>] t₀) (𝓝 z) := hz ▸ hcont.tendsto
   exact mem_closure_of_tendsto hlim hev
 
-end HalfChart_BCF
+end HalfChart
 
-namespace GraphAtlas1_BCF
+namespace GraphAtlas1
 
-variable {ι : Type*} {Bs : Set H} (At : GraphAtlas1_BCF ι Bs)
+variable {ι : Type*} {Bs : Set H} (At : GraphAtlas1 ι Bs)
 
 include At in
-theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact Kset)
+theorem exists_compact_intersection_faces {Kset C : Set H} (hK : IsCompact Kset)
     (hKB : Kset ⊆ Bs) (hCcl : ∃ F : Set H, IsClosed F ∧ C = F ∩ Bs)
     (hCfin : (C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)).Finite)
     (hCch : ∀ y ∈ C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs),
-      ∃ d : HalfChart_BCF Bs C, y ∈ d.O)
+      ∃ d : HalfChart Bs C, y ∈ d.O)
     (hfront : C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) ⊆ Kset) :
-    ∃ K D : SmoothCompactOneDomain_BCF Bs,
+    ∃ K D : SmoothCompactOneDomain Bs,
       D.carrier = K.carrier ∩ C ∧
       Kset ⊆ Subtype.val '' interior (Subtype.val ⁻¹' K.carrier : Set Bs) ∧
       Disjoint (K.carrier \ Subtype.val '' interior (Subtype.val ⁻¹' K.carrier : Set Bs))
@@ -139,19 +139,19 @@ theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact K
     by_cases hyI : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)
     · exact subset_closure hyI
     · obtain ⟨d, hyd⟩ := hCch y ⟨hy, hyI⟩
-      exact d.mem_closure_relInterior_BCF hy hyd
+      exact d.mem_closure_relInterior hy hyd
   obtain ⟨n, c, a, b, hab, hgen, hcpt, hsub, hcov, hreg⟩ :=
-    At.exists_cover_union_generic_BCF hK hKB hCfin hDreg hfront
+    At.exists_cover_union_generic hK hKB hCfin hDreg hfront
   set T := ⋃ r, At.param (c r) '' Icc (a r) (b r) with hT
-  have hch : ∀ y : T, ∃ d : HalfChart_BCF Bs T, (y : H) ∈ d.O := fun y =>
-    At.exists_halfChart_of_cover_BCF (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
+  have hch : ∀ y : T, ∃ d : HalfChart Bs T, (y : H) ∈ d.O := fun y =>
+    At.exists_halfChart_of_cover (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
   have hdisj : Disjoint (T \ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs))
       (C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)) := by
     rw [Set.disjoint_left]
     rintro y ⟨hyT, hyI⟩ hyF
     obtain ⟨r, t, ht, rfl⟩ := mem_iUnion.mp hyT
     by_cases hto : t ∈ Ioo (a r) (b r)
-    · exact hyI (At.image_Ioo_subset_relInterior_BCF (hab r).2.1
+    · exact hyI (At.image_Ioo_subset_relInterior (hab r).2.1
         (subset_iUnion (fun r => At.param (c r) '' Icc (a r) (b r)) r) ⟨t, hto, rfl⟩)
     · have hend : t = a r ∨ t = b r := by
         by_contra h
@@ -160,7 +160,7 @@ theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact K
       rcases hend with rfl | rfl
       · exact (hab r).2.2.1 hyF
       · exact (hab r).2.2.2 hyF
-  have hchD : ∀ y : ↥(T ∩ C), ∃ d : HalfChart_BCF Bs (T ∩ C), (y : H) ∈ d.O := by
+  have hchD : ∀ y : ↥(T ∩ C), ∃ d : HalfChart Bs (T ∩ C), (y : H) ∈ d.O := by
     rintro ⟨y, hyT, hyC⟩
     by_cases hyI : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)
     · obtain ⟨-, G, hG, hyG, hGC⟩ := mem_image_interior_preimage_val_iff.mp hyI
@@ -172,7 +172,7 @@ theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact K
           exact ⟨hzT, hz⟩
         · rintro ⟨hzT, hzO, hzG⟩
           exact ⟨⟨hzT, hGC ⟨hzG, hsub hzT⟩⟩, hzO, hzG⟩
-      exact ⟨d.restrict_BCF G hG hTT', hyd, hyG⟩
+      exact ⟨d.restrict G hG hTT', hyd, hyG⟩
     · have hyK : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
         by_contra h
         exact hdisj.ne_of_mem ⟨hyT, h⟩ ⟨hyC, hyI⟩ rfl
@@ -185,21 +185,21 @@ theorem exists_compact_intersection_faces_BCF {Kset C : Set H} (hK : IsCompact K
           exact ⟨hzC, hz⟩
         · rintro ⟨hzC, hzO, hzG⟩
           exact ⟨⟨hGT ⟨hzG, hCB hzC⟩, hzC⟩, hzO, hzG⟩
-      exact ⟨d.restrict_BCF G hG hTT', hyd, hyG⟩
+      exact ⟨d.restrict G hG hTT', hyd, hyG⟩
   choose chT hchT using hch
   choose chD hchD using hchD
-  obtain ⟨K, hKT⟩ := exists_smoothCompactOneDomain_BCF ⟨chT, hchT⟩ hcpt
+  obtain ⟨K, hKT⟩ := exists_smoothCompactOneDomain ⟨chT, hchT⟩ hcpt
   have hTC : T ∩ C = T ∩ F := by
     rw [hCF]
     ext z
     exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, hsub h.1⟩⟩
   have hTCcpt : IsCompact (T ∩ C) := hTC ▸ hcpt.inter_right hF
-  obtain ⟨D, hDT⟩ := exists_smoothCompactOneDomain_BCF ⟨chD, hchD⟩ hTCcpt
-  have hfaces := relFrontier_inter_BCF hdisj
+  obtain ⟨D, hDT⟩ := exists_smoothCompactOneDomain ⟨chD, hchD⟩ hTCcpt
+  have hfaces := relFrontier_inter hdisj
   refine ⟨K, D, by rw [hDT, hKT], hKT ▸ hcov, hKT ▸ hdisj, ?_, hKT ▸ hfaces.2, hDT ▸ hreg⟩
   rw [hDT, hKT]
   exact hfaces.1
 
-end GraphAtlas1_BCF
+end GraphAtlas1
 
 end DifferentialGeometry.Topology

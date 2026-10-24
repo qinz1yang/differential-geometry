@@ -13,9 +13,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {K K' : Geometry.SimplicialComplex ℝ E3}
 
-theorem coarse_edge_subset_of_incident_compact_edge (e : Section34CompactEdgeIndex K K')
+theorem coarse_edge_subset_of_incident_compact_edge (e : CompactEdgeIndex K K')
     {E F : Finset E3} (hE : E ∈ K.faces) (hF : F ∈ K.faces) (hEcard : E.card = 2)
-    (heE : Section34Incident e.1 E) (heF : Section34Incident e.1 F) : E ⊆ F := by
+    (heE : Incident e.1 E) (heF : Incident e.1 F) : E ⊆ F := by
   classical
   have hsub : (e.1 : Set E3) ⊆ affineSpan ℝ ((E ∩ F : Finset E3) : Set E3) := by
     intro x hx
@@ -29,19 +29,19 @@ theorem coarse_edge_subset_of_incident_compact_edge (e : Section34CompactEdgeInd
     exact hcard)
   exact Finset.inter_eq_left.mp hleft
 
-theorem coarse_edges_eq_of_compact_edge (e : Section34CompactEdgeIndex K K')
+theorem coarse_edges_eq_of_compact_edge (e : CompactEdgeIndex K K')
     {E F : Finset E3} (hE : E ∈ K.faces) (hF : F ∈ K.faces)
     (hEcard : E.card = 2) (hFcard : F.card = 2)
-    (heE : Section34Incident e.1 E) (heF : Section34Incident e.1 F) : E = F :=
+    (heE : Incident e.1 E) (heF : Incident e.1 F) : E = F :=
   Finset.eq_of_subset_of_card_le
     (coarse_edge_subset_of_incident_compact_edge e hE hF hEcard heE heF)
     (by rw [hEcard, hFcard])
 
 theorem exists_coarse_edge_at_subdivision_vertex (hsub : IsSubdivision K' K)
-    (w : Section34CompactVertexIndex K K') {v : E3} (hwv : w.1 = {v}) (hv : {v} ∉ K.faces)
-    (e : Section34CompactEdgeIndex K K') (hwe : w.1 ⊆ e.1) :
+    (w : CompactVertexIndex K K') {v : E3} (hwv : w.1 = {v}) (hv : {v} ∉ K.faces)
+    (e : CompactEdgeIndex K K') (hwe : w.1 ⊆ e.1) :
     ∃ E ∈ K.faces, E.card = 2 ∧ v ∈ openSimplex E ∧
-      ∀ d : Section34CompactEdgeIndex K K', w.1 ⊆ d.1 → Section34Incident d.1 E := by
+      ∀ d : CompactEdgeIndex K K', w.1 ⊆ d.1 → Incident d.1 E := by
   classical
   obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e
   have hvw : v ∈ w.1 := hwv.symm ▸ Finset.mem_singleton_self v
@@ -66,12 +66,12 @@ theorem exists_coarse_edge_at_subdivision_vertex (hsub : IsSubdivision K' K)
   rwa [← heq] at hdD
 theorem exists_compact_edge_parametrization_of_vertex_link [DecidableEq E3]
     (hsub : IsSubdivision K' K) (hK' : K'.faces.Finite)
-    (w : Section34CompactVertexIndex K K') {v : E3} (hwv : w.1 = {v})
+    (w : CompactVertexIndex K K') {v : E3} (hwv : w.1 = {v})
     (hv : ({v} : Finset E3) ∈ K.faces) :
-    ∃ f : (SimplicialComplex.geometricLink K {v}).vertices → Section34CompactEdgeIndex K K',
+    ∃ f : (SimplicialComplex.geometricLink K {v}).vertices → CompactEdgeIndex K K',
       (∀ x, w.1 ⊆ (f x).1) ∧
-      (∀ x, Section34Incident (f x).1 {v, (x : E3)}) ∧ Function.Injective f ∧
-      ∀ e : Section34CompactEdgeIndex K K', w.1 ⊆ e.1 → ∃ x, f x = e := by
+      (∀ x, Incident (f x).1 {v, (x : E3)}) ∧ Function.Injective f ∧
+      ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 → ∃ x, f x = e := by
   classical
   let L := SimplicialComplex.geometricLink K {v}
   have hneighbor : ∀ x : L.vertices, (x : E3) ≠ v ∧ ({v, (x : E3)} : Finset E3) ∈ K.faces := by

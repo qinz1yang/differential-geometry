@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.Calculus.TangentCone.Pi
 import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Topology.Manifold.FunctionExtension
 import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
 

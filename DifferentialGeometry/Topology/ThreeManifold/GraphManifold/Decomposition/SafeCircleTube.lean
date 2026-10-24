@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
@@ -30,37 +30,37 @@ theorem tube_disjoint_GSAFE {V V' : Set R.Base} (h : Disjoint V V') :
   subst hxy
   exact Set.disjoint_left.1 h hx hy
 
-def trivInv_GSAFE (c : R.Base) : R.neighborhood c × Circle → W.Carrier :=
+def trivInv (c : R.Base) : R.neighborhood c × Circle → W.Carrier :=
   fun p => ((R.trivialization c).symm p).1.1
 
-theorem continuous_trivInv_GSAFE (c : R.Base) : Continuous (R.trivInv_GSAFE c) :=
+theorem continuous_trivInv (c : R.Base) : Continuous (R.trivInv c) :=
   continuous_subtype_val.comp (continuous_subtype_val.comp (R.trivialization c).symm.continuous)
 
-theorem trivInv_mem_fibre_GSAFE (c : R.Base) (p : R.neighborhood c × Circle) :
-    R.trivInv_GSAFE c p ∈ R.fibre (p.1 : R.Base) := by
+theorem trivInv_mem_fibre (c : R.Base) (p : R.neighborhood c × Circle) :
+    R.trivInv c p ∈ R.fibre (p.1 : R.Base) := by
   refine ⟨((R.trivialization c).symm p).1, ?_, rfl⟩
   have h := R.projection_trivialization c ((R.trivialization c).symm p)
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 
-theorem exists_trivInv_eq_GSAFE (c : R.Base) (y : R.domain) (hy : R.proj y ∈ R.neighborhood c) :
-    ∃ p : R.neighborhood c × Circle, (p.1 : R.Base) = R.proj y ∧ R.trivInv_GSAFE c p = y := by
+theorem exists_trivInv_eq (c : R.Base) (y : R.domain) (hy : R.proj y ∈ R.neighborhood c) :
+    ∃ p : R.neighborhood c × Circle, (p.1 : R.Base) = R.proj y ∧ R.trivInv c p = y := by
   let z : TopologicalSpace.Opens.comap R.proj (R.neighborhood c) := ⟨y, hy⟩
   refine ⟨R.trivialization c z, R.projection_trivialization c z, ?_⟩
   change ((R.trivialization c).symm (R.trivialization c z)).1.1 = y
   rw [Diffeomorph.symm_apply_apply]
 
-theorem tube_eq_image_GSAFE (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighborhood c) :
-    R.tube K = R.trivInv_GSAFE c '' ((Subtype.val ⁻¹' K) ×ˢ univ) := by
+theorem tube_eq_image (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighborhood c) :
+    R.tube K = R.trivInv c '' ((Subtype.val ⁻¹' K) ×ˢ univ) := by
   apply subset_antisymm
   · rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨p, hp, hpy⟩ := R.exists_trivInv_eq_GSAFE c y (hK hy)
+    obtain ⟨p, hp, hpy⟩ := R.exists_trivInv_eq c y (hK hy)
     refine ⟨p, ⟨?_, mem_univ _⟩, hpy⟩
     change (p.1 : R.Base) ∈ K
     rw [hp]
     exact hy
   · rintro _ ⟨p, ⟨hp, -⟩, rfl⟩
-    obtain ⟨y, hy, hyx⟩ := R.trivInv_mem_fibre_GSAFE c p
+    obtain ⟨y, hy, hyx⟩ := R.trivInv_mem_fibre c p
     refine ⟨y, ?_, hyx⟩
     change R.proj y ∈ K
     rw [mem_preimage, mem_singleton_iff] at hy
@@ -68,17 +68,17 @@ theorem tube_eq_image_GSAFE (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighbor
     exact hp
 
 theorem fibre_nonempty_GSAFE (c : R.Base) : (R.fibre c).Nonempty :=
-  ⟨_, R.trivInv_mem_fibre_GSAFE c (⟨c, R.mem_neighborhood c⟩, 1)⟩
+  ⟨_, R.trivInv_mem_fibre c (⟨c, R.mem_neighborhood c⟩, 1)⟩
 
-theorem isCompact_tube_of_subset_GSAFE (c : R.Base) {K : Set R.Base} (hKc : IsCompact K)
+theorem isCompact_tube_of_subset (c : R.Base) {K : Set R.Base} (hKc : IsCompact K)
     (hK : K ⊆ R.neighborhood c) : IsCompact (R.tube K) := by
-  rw [R.tube_eq_image_GSAFE c hK]
-  refine IsCompact.image (IsCompact.prod ?_ isCompact_univ) (R.continuous_trivInv_GSAFE c)
+  rw [R.tube_eq_image c hK]
+  refine IsCompact.image (IsCompact.prod ?_ isCompact_univ) (R.continuous_trivInv c)
   rw [Subtype.isCompact_iff, image_preimage_eq_inter_range, Subtype.range_coe,
     inter_eq_left.2 hK]
   exact hKc
 
-theorem isCompact_tube_GSAFE {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) := by
+theorem isCompact_tube {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
   have hloc : ∀ c ∈ K, ∃ L : Set R.Base, IsCompact L ∧ c ∈ interior L ∧
@@ -95,22 +95,22 @@ theorem isCompact_tube_GSAFE {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.
     · exact iUnion₂_subset fun c _ => R.tube_mono_GSAFE inter_subset_left
   rw [heq]
   exact t.isCompact_biUnion fun c hc =>
-    R.isCompact_tube_of_subset_GSAFE c (hK.inter_right (hLc c (htK c hc)).isClosed)
+    R.isCompact_tube_of_subset c (hK.inter_right (hLc c (htK c hc)).isClosed)
       (inter_subset_right.trans (hLN c (htK c hc)))
 
-theorem exists_tube_closure_subset_GSAFE (c : R.Base) {O : Set W.Carrier} (hO : IsOpen O)
+theorem exists_tube_closure_subset (c : R.Base) {O : Set W.Carrier} (hO : IsOpen O)
     (hcO : R.fibre c ⊆ O) {V₀ : Set R.Base} (hV₀ : IsOpen V₀) (hc : c ∈ V₀) :
     ∃ V : Set R.Base, IsOpen V ∧ c ∈ V ∧ V ⊆ V₀ ∧ closure (R.tube V) ⊆ O ∩ R.tube V₀ := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
   let c' : R.neighborhood c := ⟨c, R.mem_neighborhood c⟩
-  have hA : IsOpen (R.trivInv_GSAFE c ⁻¹' O) := hO.preimage (R.continuous_trivInv_GSAFE c)
+  have hA : IsOpen (R.trivInv c ⁻¹' O) := hO.preimage (R.continuous_trivInv c)
   have hsub : ({c'} : Set (R.neighborhood c)) ×ˢ (univ : Set Circle) ⊆
-      R.trivInv_GSAFE c ⁻¹' O := by
+      R.trivInv c ⁻¹' O := by
     rintro ⟨m, z⟩ ⟨hm, -⟩
     rw [mem_singleton_iff] at hm
     subst hm
-    exact hcO (R.trivInv_mem_fibre_GSAFE c (c', z))
+    exact hcO (R.trivInv_mem_fibre c (c', z))
   obtain ⟨u, v, hu, -, hcu, hv, huv⟩ :=
     generalized_tube_lemma isCompact_singleton isCompact_univ hA hsub
   have hu' : IsOpen (Subtype.val '' u : Set R.Base) :=
@@ -124,9 +124,9 @@ theorem exists_tube_closure_subset_GSAFE (c : R.Base) {O : Set W.Carrier} (hO : 
     interior_subset.trans (hKsub.trans inter_subset_left), ?_⟩
   have hcl : closure (R.tube (interior K)) ⊆ R.tube K :=
     closure_minimal (R.tube_mono_GSAFE interior_subset)
-      (R.isCompact_tube_of_subset_GSAFE c hK hKN).isClosed
+      (R.isCompact_tube_of_subset c hK hKN).isClosed
   refine hcl.trans (subset_inter ?_ (R.tube_mono_GSAFE (hKsub.trans inter_subset_left)))
-  rw [R.tube_eq_image_GSAFE c hKN]
+  rw [R.tube_eq_image c hKN]
   rintro _ ⟨p, ⟨hp, -⟩, rfl⟩
   have hpu : p.1 ∈ u := by
     obtain ⟨m, hm, hm'⟩ := (hKsub hp).2
@@ -137,4 +137,4 @@ theorem exists_tube_closure_subset_GSAFE (c : R.Base) {O : Set W.Carrier} (hO : 
 
 end CircleBundle
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

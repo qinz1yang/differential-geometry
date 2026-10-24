@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 import DifferentialGeometry.Topology.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

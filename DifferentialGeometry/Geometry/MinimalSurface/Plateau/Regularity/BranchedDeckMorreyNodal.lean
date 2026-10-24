@@ -206,9 +206,9 @@ private theorem morrey_nodal_deck_radius_of_scalar_equations
   let ε : ℝ := min εP εM
   have hε : 0 < ε := lt_min hεP hεM
   have hεPsub : ball (0 : ℂ) ε ⊆ ball (0 : ℂ) εP :=
-    ball_subset_ball (min_le_left _ _)
+    _root_.Metric.ball_subset_ball (min_le_left _ _)
   have hεMsub : ball (0 : ℂ) ε ⊆ ball (0 : ℂ) εM :=
-    ball_subset_ball (min_le_right _ _)
+    _root_.Metric.ball_subset_ball (min_le_right _ _)
   have hεRoot : ball (0 : ℂ) ε ⊆ eRoot.target := hεPsub.trans hεPRoot
   have hε1 : ε ≤ 1 := (min_le_left _ _).trans hεP1
   refine ⟨ε, hε, hε1, hεRoot, ?_⟩
@@ -404,7 +404,7 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
   have hae : a ∈ eRoot.source := by rw [hesource]; exact mem_ball_self hρ
   have hrootBall : eRoot.source ⊆ ball a r := by
     rw [hesource]
-    exact ball_subset_ball hρr.le
+    exact _root_.Metric.ball_subset_ball hρr.le
   have hrootClosed : eRoot.source ⊆ closedBall a r :=
     hrootBall.trans ball_subset_closedBall
   have hrootInterior : eRoot.source ⊆ ball (0 : ℂ) 1 := hrootClosed.trans hsub

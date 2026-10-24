@@ -5,6 +5,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 
 set_option autoImplicit false
 
@@ -265,7 +267,6 @@ theorem phase_e : K.phase.e = -(K.k₁ + K.k₂ + K.k₃) := rfl
 
 theorem phase_closing : -K.phase.c * planeCrossC K.phase.v₁ K.phase.v₂ = K.phase.ℓ * K.phase.e :=
   K.closing
-
 
 theorem norm_rotOne_pow_le {z : ℂ} (hd : z ∈ discOne K.D) : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 := by
   rw [norm_rotOne]
@@ -650,27 +651,11 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
     (hg := K.isLocalDiffeomorphAt_liftP hm')
   exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := conjPairDiffeo.isLocalDiffeomorph _)
 
-
-omit K in
-theorem contDiff_rotTwo (σ : EuclidShape) : ContDiff ℝ ∞ σ.rotTwo := by
-  unfold EuclidShape.rotTwo
-  exact (contDiff_const.mul (contDiff_id.sub contDiff_const)).neg
-
-omit K in
-theorem contDiff_apexOne (σ : EuclidShape) : ContDiff ℝ ∞ σ.apexOne := by
-  unfold EuclidShape.apexOne
-  exact contDiff_const.add (((DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_rotOne σ).pow _).div_const _)
-
-omit K in
-theorem contDiff_apexTwo (σ : EuclidShape) : ContDiff ℝ ∞ σ.apexTwo := by
-  unfold EuclidShape.apexTwo
-  exact contDiff_const.add (((contDiff_rotTwo σ).pow _).div_const _)
-
 theorem contDiffOn_betaOne : ContDiffOn ℝ ∞ K.betaOne (discOne K.D) := by
   intro z hz
   have hph := contDiffAt_phaseArg (c := -(3 / 2)) (mem_phaseDomain_of_re_ne
     (ne_of_gt (K.re_apexOne_gt hz)))
-  have h := hph.comp z (contDiff_apexOne K.σ).contDiffAt
+  have h := hph.comp z (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_apexOne K.σ).contDiffAt
   exact ((((K.phase.contDiff_psi _).contDiffAt.div_const _).neg).sub
     (((contDiffAt_const.mul h).sub contDiffAt_const).div_const _)).contDiffWithinAt
 
@@ -678,7 +663,7 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
   intro z hz
   have hph := contDiffAt_phaseArg (c := 3 / 2) (mem_phaseDomain_of_re_ne
     (ne_of_lt (K.re_apexTwo_lt hz)))
-  have h := hph.comp z (contDiff_apexTwo K.σ).contDiffAt
+  have h := hph.comp z (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_apexTwo K.σ).contDiffAt
   exact ((((K.phase.contDiff_psi _).contDiffAt.div_const _).neg).sub
     ((contDiffAt_const.mul h).div_const _)).contDiffWithinAt
 

@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianEDistOf_val_le_two_mul_R7C (W : Opens M)
+theorem riemannianEDistOf_val_le_two_mul (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ 4 * Ghat.inner x v v)
     (a b : W) :
@@ -41,7 +41,7 @@ theorem riemannianEDistOf_val_le_two_mul_R7C (W : Opens M)
     exact hle z v) a b
   rwa [happ a, happ b] at h
 
-theorem riemannianAreaDensity_val_le_R7C [T2Space M] (W : Opens M)
+theorem riemannianAreaDensity_val_le [T2Space M] (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {c : ℝ} (hc : 0 < c)
     (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ c * Ghat.inner x v v)
@@ -55,7 +55,7 @@ theorem riemannianAreaDensity_val_le_R7C [T2Space M] (W : Opens M)
   rw [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
   exact hle _ v
 
-theorem local_quasi_minimality_R7C [T3Space M]
+theorem local_quasi_minimality [T3Space M]
     {G g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) {O : Set M}
     (hupper : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ 2 * Ghat.inner x v v)
@@ -78,7 +78,7 @@ theorem local_quasi_minimality_R7C [T3Space M]
       linarith)
   have hvL : ∀ z z', riemannianEDistOf g (v z) (v z') ≤ ((2 * L : ℝ≥0) : ℝ≥0∞) * edist z z' := by
     intro z z'
-    refine (riemannianEDistOf_val_le_two_mul_R7C W Ghat g hle4 (w z) (w z')).trans ?_
+    refine (riemannianEDistOf_val_le_two_mul W Ghat g hle4 (w z) (w z')).trans ?_
     calc (2 : ℝ≥0∞) * riemannianEDistOf Ghat (w z) (w z')
         ≤ 2 * ((L : ℝ≥0∞) * edist z z') := by gcongr; exact hwL z z'
       _ = ((2 * L : ℝ≥0) : ℝ≥0∞) * edist z z' := by
@@ -156,7 +156,7 @@ theorem local_quasi_minimality_R7C [T3Space M]
       2 * diskMapEnergyDensity Ghat (diskExtension w) z := by
     intro z
     rw [hdv]
-    exact (riemannianAreaDensity_val_le_R7C W Ghat g two_pos hupper _ z).trans
+    exact (riemannianAreaDensity_val_le W Ghat g two_pos hupper _ z).trans
       (mul_le_mul_of_nonneg_left (riemannianAreaDensity_le_diskMapEnergyDensity Ghat _ z)
         (by norm_num))
   have hiw : IntegrableOn (diskMapEnergyDensity Ghat (diskExtension w)) D :=

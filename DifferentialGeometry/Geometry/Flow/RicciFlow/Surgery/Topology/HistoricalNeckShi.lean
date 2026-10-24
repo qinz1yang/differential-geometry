@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckDistance
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 noncomputable section
 open Set Bundle Manifold
@@ -100,7 +101,7 @@ theorem NormalizedNeck.exists_historical_footprint_curvature_derivative_bounds
     have heq : (r : ℝ≥0∞) = ENNReal.ofReal R := (ENNReal.ofReal_coe_nnreal (p := r)).symm
     rw [heq] at hh
     apply hh
-    simp only [sub_self, abs_zero, mul_zero, Real.exp_zero, ENNReal.ofReal_one, one_mul]
+    simp only [sub_self, abs_zero, mul_zero, Real.exp_zero, _root_.ENNReal.ofReal_one, one_mul]
     exact le_rfl
   refine ⟨p,G,hp,hslabs,hlast,hterminal,hsol,hRm,hcpt,?_⟩
   let S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)

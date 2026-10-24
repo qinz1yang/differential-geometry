@@ -23,7 +23,7 @@ theorem sqrt_midpoint_one_lt {δ : ℝ} (hδ : 1 < δ) :
   · linarith
   · linarith
 
-theorem one_sub_sq_mem_Icc_of_mem_final_tail
+theorem one_sub_sq_mem_Icc_of_mem_tail
     {δ T tau s : ℝ} (hδ : 1 < δ) (htau : tau ∈ Set.Icc δ T)
     (hs : s ∈ Set.Icc (max (sqrt ((1 + δ) / 2)) (sqrt tau / 2)) (sqrt tau)) :
     1 - s ^ 2 ∈ Set.Icc (1 - T) (-(δ - 1) / 2) := by

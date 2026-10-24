@@ -381,7 +381,7 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
       (isClosed_le continuous_const (hβ.continuous.comp hc))
   have : CompactSpace {x : M // (fun y : ℝ × ℝ => y.1) (F (0, x)) = 0 ∧
       0 ≤ (fun y : ℝ × ℝ => e - y.2) (F (0, x))} := isCompact_iff_compactSpace.mp hS
-  obtain ⟨⟨e₁⟩, hΘ, -⟩ := lfr05_bundle_trivial_over_interval hr hdim j hj hu hF hF0 hφ hβ hF1
+  obtain ⟨⟨e₁⟩, hΘ, -⟩ := bundle_trivial_over_interval hr hdim j hj hu hF hF0 hφ hβ hF1
     htrans htransb hQ hencl henc0 (Diffeomorph.refl _ _ _)
     (edgeInterp_source_regular hr1 j hj hu hval hrow henc)
     (edgeInterp_source_regular_boundary hr1 j hj hu hval hpair henc) hprop ha₀ h0 hb₀

@@ -14,11 +14,11 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 theorem section34_splitDisks_disjoint
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    {e d : Section34EdgeIndex 𝒦 𝒦'} (hne : e ≠ d) :
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    {e d : EdgeIndex 𝒦 𝒦'} (hne : e ≠ d) :
     Disjoint (src (.splitDisk e)) (src (.splitDisk d)) := by
   classical
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,

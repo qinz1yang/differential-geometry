@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Flat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedFlatLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedFlowCompactness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -76,7 +78,7 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
       (hK 0).kappa_pos (hNC time0) B
     change seedTerminalUnitVolume L = euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal ((1 : ℝ) ^ Module.finrank ℝ E) at h
-    simpa only [hdim, one_pow, ENNReal.ofReal_one, mul_one] using h
+    simpa only [hdim, one_pow, _root_.ENNReal.ofReal_one, mul_one] using h
   have hsourceComplete : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
     ⟨fun i => (hK i).complete 0 ht0⟩
   have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((X.term i).S.base.metric 0) 0 := by

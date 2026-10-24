@@ -11,14 +11,14 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
   {C : CuspCores W E}
 
 def slimPiecesOfExits74 {m : ℕ} (X : Fin m → SlimPieceExit74 Z C)
     (hdisj : Pairwise fun j j' => Disjoint (range (X j).piece.map) (range (X j').piece.map)) :
-    SlimPiecesV2 W Z C where
+    SlimPieces W Z C where
   count := m
   piece j := (X j).piece
   model j := (X j).model
@@ -46,7 +46,7 @@ theorem slimPiecesOfExits74_shared_eq {m : ℕ} (X : Fin m → SlimPieceExit74 Z
 structure SlimExit74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
   count : ℕ
   exit : Fin count → SlimPieceExit74 A.zero A.cusp
-  componentEquiv : Fin count ≃ ActualComponent D.D₃
+  componentEquiv : Fin count ≃ Component D.D₃
   piece_range : ∀ j, range (exit j).piece.map =
     {x | ∃ h : x ∈ A.slim.parent, A.slim.proj ⟨x, h⟩ ∈ (componentEquiv j).1}
 
@@ -57,7 +57,7 @@ theorem SlimExit74.disjoint {A : SmoothStageGeometry74 W E} {D : StageCutChoice7
   rw [X.piece_range j, X.piece_range j']
   refine Set.disjoint_left.2 ?_
   rintro x ⟨h, hx⟩ ⟨h', hx'⟩
-  have hc := ActualComponent.disjoint_of_ne (fun h0 => hne (X.componentEquiv.injective h0))
+  have hc := Component.disjoint_of_ne (fun h0 => hne (X.componentEquiv.injective h0))
   exact Set.disjoint_left.1 hc hx hx'
 
 def slimCutPieces_of_exit74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
@@ -67,4 +67,4 @@ def slimCutPieces_of_exit74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice7
   piece_range := X.piece_range
   shared_eq := slimPiecesOfExits74_shared_eq X.exit X.disjoint
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

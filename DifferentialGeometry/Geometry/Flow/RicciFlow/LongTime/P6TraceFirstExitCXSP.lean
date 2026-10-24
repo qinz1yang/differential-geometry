@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-theorem pair_distance_of_unexited_suffix_CXSP
+theorem pair_distance_of_unexited_suffix
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -26,7 +26,7 @@ theorem pair_distance_of_unexited_suffix_CXSP
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {X : ℝ≥0∞}
     (hprot : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a < v) (_hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+        v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
       ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t), H.time e.succ = (v : ℝ) → ∀ b,
       A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
@@ -37,25 +37,25 @@ theorem pair_distance_of_unexited_suffix_CXSP
           ((records e).static b).window ''
             {z : standardCapWindow params.modelRadius |
               ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
-    (hmargin : A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+    (hmargin : A.pairEDist (hat := hat) B t hat le_rfl +
       ENNReal.ofReal (Λ * ((t : ℝ) - a)) < X)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-        v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
-      A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-        A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
+      A.pairEDist (hat := hat) B v hav hvt ≤
+        A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal (Λ * ((t : ℝ) - v))) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-      A.pairEDist_CXSP (hat := hat) B v hav hvt < X ∧
-        A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-          A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+      A.pairEDist (hat := hat) B v hav hvt < X ∧
+        A.pairEDist (hat := hat) B v hav hvt ≤
+          A.pairEDist (hat := hat) B t hat le_rfl +
             ENNReal.ofReal (Λ * ((t : ℝ) - v)) := by
   classical
   let D : ℝ → ℝ≥0∞ := fun s => if hs : s ∈ Icc (a : ℝ) (t : ℝ) then
-    A.pairEDist_CXSP (hat := hat) B
+    A.pairEDist (hat := hat) B
       ⟨s, a.2.1.trans hs.1, hs.2.trans t.2.2⟩ hs.1 hs.2 else 0
   have hDval (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) :
-      D v = A.pairEDist_CXSP (hat := hat) B v hav hvt := by
+      D v = A.pairEDist (hat := hat) B v hav hvt := by
     simp only [D, dite_eq_left (show (v : ℝ) ∈ Icc (a : ℝ) (t : ℝ) from ⟨hav, hvt⟩)]
   have hmarginD : D t + ENNReal.ofReal (Λ * ((t : ℝ) - a)) < X := by
     rw [hDval t hat le_rfl]
@@ -98,10 +98,10 @@ theorem pair_distance_of_unexited_suffix_CXSP
     have hlt : (a : ℝ) < sInf S := lt_of_le_of_ne hastar (Ne.symm hneq)
     let v : Icc (0 : ℝ) H.horizon :=
       ⟨sInf S, a.2.1.trans hastar, hstart.trans t.2.2⟩
-    have hpost : A.pairEDist_CXSP (hat := hat) B v hlt.le hstart < X := by
+    have hpost : A.pairEDist (hat := hat) B v hlt.le hstart < X := by
       rw [← hDval v hlt.le hstart]
       exact hstar_lt
-    obtain ⟨d, hd, hnear⟩ := A.exists_left_pair_distance_window_CXSP (hat := hat) B
+    obtain ⟨d, hd, hnear⟩ := A.exists_left_pair_distance_window (hat := hat) B
       records hOld hcan hacc hD v hlt hstart (hprot v hlt hstart (by
         intro w haw hwt hvw hwt'
         rw [← hDval w haw hwt]

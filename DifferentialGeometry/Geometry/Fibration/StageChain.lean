@@ -44,7 +44,7 @@ def gafStageCentres (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc
     Fin 3 → Set X :=
   ![P.circle.centres, P.edge.centres, P.slim.centres]
 
-theorem gafCloud_eq_empty_GAF8 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
+theorem gafCloud_eq_empty (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : gafCloud P.toLocalChartFamily P.zero st = ∅ := by
   have hcore : gafStageCore P.toLocalChartFamily P.zero st = ∅ := by
@@ -98,7 +98,7 @@ theorem smooth (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
   cases σ with
   | active O => exact O.ambient_contDiffOn
   | inactive h =>
-    rw [gafCloud_eq_empty_GAF8 P h]
+    rw [gafCloud_eq_empty P h]
     simp
 
 theorem bounds (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
@@ -116,10 +116,10 @@ theorem bounds (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
   | active O =>
     intro x hx z hz
     have hvd := O.ambient_value_deriv hx hz
-    exact ⟨hvd.1, hvd.2.1, hvd.2.2, fun Kk c hc => (O.locality_of_cloud_C15 hx Kk c hc).2.2 z hz⟩
+    exact ⟨hvd.1, hvd.2.1, hvd.2.2, fun Kk c hc => (O.locality_of_cloud hx Kk c hc).2.2 z hz⟩
   | inactive h =>
     intro x hx
-    rw [gafCloud_eq_empty_GAF8 P h] at hx
+    rw [gafCloud_eq_empty P h] at hx
     exact absurd hx (Set.notMem_empty x)
 
 theorem mean (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
@@ -139,10 +139,10 @@ theorem mean (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
   cases σ with
   | active O =>
     intro x hx z hz ℓ hpl R₀ βm hβ
-    exact O.smv_of_cloud_C15 hx ℓ hpl R₀ βm hβ z hz
+    exact O.smv_of_cloud hx ℓ hpl R₀ βm hβ z hz
   | inactive h =>
     intro x hx
-    have hempty : x ∈ (∅ : Set _) := (gafCloud_eq_empty_GAF8 P h) ▸ hx
+    have hempty : x ∈ (∅ : Set _) := (gafCloud_eq_empty P h) ▸ hx
     exact (Set.notMem_empty x hempty).elim
 
 end Gaf02StageSlot
@@ -430,7 +430,7 @@ theorem stage_one_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.numbers
   obtain ⟨hΞ₀, hsg₀, hmo₀, heg₀⟩ := hnum 0
   have t0 := C.test0
-  have k := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have k := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
@@ -466,7 +466,7 @@ theorem stage_two_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have t0 := C.test0
   obtain ⟨hΞ₁, hsg₁, hmo₁, heg₁⟩ := hnum 1
   have t1 := C.test1
-  have k := gaf02_core_stageTwo_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have k := core_stageTwo P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
@@ -508,7 +508,7 @@ theorem stage_three_core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have t1 := C.test1
   obtain ⟨hΞ₂, hsg₂, hmo₂, heg₂⟩ := hnum 2
   have t2 := C.test2
-  have k := gaf02_core_stageThree_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  have k := core_stageThree P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
@@ -654,21 +654,21 @@ theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : 
     (∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 1 → C.Ψ₂ z t = z t) ∧
     ∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 2 → C.Ψ₃ z t = z t := by
   rw [C.Ψ_eq.1, C.Ψ_eq.2.1, C.Ψ_eq.2.2]
-  have h1 := adjustmentMap_sub_mem_GAF8 (gafStageQ P.toLocalChartFamily P.zero 0) (C.slot 0).map
+  have h1 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 0) (C.slot 0).map
     (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)) z
-  have h2 := adjustmentMap_sub_mem_GAF8 (gafStageQ P.toLocalChartFamily P.zero 1) (C.slot 1).map
+  have h2 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 1) (C.slot 1).map
     (gafStageTwoCutoff P.toLocalChartFamily P.zero) z
-  have h3 := adjustmentMap_sub_mem_GAF8 (gafStageQ P.toLocalChartFamily P.zero 2) (C.slot 2).map
+  have h3 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 2) (C.slot 2).map
     (gafStageThreeCutoff P.toLocalChartFamily P.zero) z
   refine ⟨h1, h2, h3, ?_, ?_, fun t ht => ?_, fun t ht => ?_⟩
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
     exact Submodule.le_orthogonal_orthogonal _ h2
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
     exact Submodule.le_orthogonal_orthogonal _ h3
-  · have h2t := gafStageQ_apply_eq_zero_GAF8 P.toLocalChartFamily P.zero (st := 1) h2 ht
+  · have h2t := gafStageQ_apply_eq_zero P.toLocalChartFamily P.zero (st := 1) h2 ht
     rwa [PiLp.sub_apply, sub_eq_zero] at h2t
-  · have h3t := gafStageQ_apply_eq_zero_GAF8 P.toLocalChartFamily P.zero (st := 2) h3 ht
+  · have h3t := gafStageQ_apply_eq_zero P.toLocalChartFamily P.zero (st := 2) h3 ht
     rwa [PiLp.sub_apply, sub_eq_zero] at h3t
 
 theorem keeps_earlier_family_blocks (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
@@ -682,7 +682,7 @@ theorem keeps_earlier_family_blocks (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X
     ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
       C.E p (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) =
         C.g₂ p (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) := by
-  obtain ⟨hs1, hs2, he1, he2, hc, hed, -⟩ := gafStage_kept_tags_GAF8 P.toLocalChartFamily P.zero
+  obtain ⟨hs1, hs2, he1, he2, hc, hed, -⟩ := gafStage_kept_tags P.toLocalChartFamily P.zero
   have k2 : ∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 1 → C.g₂ p t = C.g₁ p t := fun t ht =>
     ((C.keeps_orthogonal_coordinates (C.g₁ p)).2.2.2.2.2.1 t ht)
   have k3 : ∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 2 → C.E p t = C.g₂ p t := fun t ht =>
@@ -705,8 +705,8 @@ theorem scale_eq_first_blend (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have hc01 : c 0 ≤ 1 := by
     obtain ⟨-, -, hc₀, -⟩ := C.numbers
     linarith
-  have hx := gafScale_exit_GAF8 P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
-  have hb := gafStageOne_scale_blend_GAF8 P.toLocalChartFamily P.zero (C.slot 0).map
+  have hx := gafScale_exit P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
+  have hb := gafStageOne_scale_blend P.toLocalChartFamily P.zero (C.slot 0).map
     (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)) p
   exact ⟨hx.1, hx.1.trans hb⟩
@@ -719,7 +719,7 @@ theorem scale_pos (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have hc01 : c 0 ≤ 1 := by
     obtain ⟨-, -, hc₀, -⟩ := C.numbers
     linarith
-  have hx := gafScale_exit_GAF8 P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
+  have hx := gafScale_exit P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
   exact hx.2
 
 theorem inactive_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
@@ -727,18 +727,18 @@ theorem inactive_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∀ h, C.slot 2 = .inactive h → C.Ψ₃ = id := by
   refine ⟨fun h hs => ?_, fun h hs => ?_, fun h hs => ?_⟩
   · rw [Gaf02Chain.Ψ₁, hs]
-    exact adjustmentMap_starProjection_eq_id_GAF8 _ _
+    exact adjustmentMap_starProjection_eq_id _ _
   · rw [Gaf02Chain.Ψ₂, hs]
-    exact adjustmentMap_starProjection_eq_id_GAF8 _ _
+    exact adjustmentMap_starProjection_eq_id _ _
   · rw [Gaf02Chain.Ψ₃, hs]
-    exact adjustmentMap_starProjection_eq_id_GAF8 _ _
+    exact adjustmentMap_starProjection_eq_id _ _
 
 theorem empty_family_stage_id (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     (P.circle.centres = ∅ → C.Ψ₁ = id) ∧ (P.edge.centres = ∅ → C.Ψ₂ = id) ∧
     (P.slim.centres = ∅ → C.Ψ₃ = id) :=
-  ⟨fun h => adjustmentMap_eq_id_of_cutoff_GAF8 _ _ ((gafStage_cutoff_empty_GAF8 P).1 h),
-    fun h => adjustmentMap_eq_id_of_cutoff_GAF8 _ _ ((gafStage_cutoff_empty_GAF8 P).2.1 h),
-    fun h => adjustmentMap_eq_id_of_cutoff_GAF8 _ _ ((gafStage_cutoff_empty_GAF8 P).2.2 h)⟩
+  ⟨fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).1 h),
+    fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).2.1 h),
+    fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).2.2 h)⟩
 
 theorem stage_id_off_support (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun _ : CGPTag
     P.toLocalChartFamily P.zero => ℝ²)) :
@@ -747,9 +747,9 @@ theorem stage_id_off_support (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpa
       (gafCircleMarker P)) → C.Ψ₁ =ᶠ[𝓝 z] id) ∧
     (z ∉ tsupport (gafStageTwoCutoff P.toLocalChartFamily P.zero) → C.Ψ₂ =ᶠ[𝓝 z] id) ∧
     (z ∉ tsupport (gafStageThreeCutoff P.toLocalChartFamily P.zero) → C.Ψ₃ =ᶠ[𝓝 z] id) :=
-  ⟨fun h => adjustmentMap_eventuallyEq_id_GAF5 _ _ h,
-    fun h => adjustmentMap_eventuallyEq_id_GAF5 _ _ h,
-    fun h => adjustmentMap_eventuallyEq_id_GAF5 _ _ h⟩
+  ⟨fun h => adjustmentMap_eventuallyEq_id _ _ h,
+    fun h => adjustmentMap_eventuallyEq_id _ _ h,
+    fun h => adjustmentMap_eventuallyEq_id _ _ h⟩
 
 theorem stage_input_mem_tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     (cgpGlobalMap P.toLocalChartFamily P.zero p ∈ tsupport (markerLocalitySourceCutoff
@@ -791,21 +791,21 @@ theorem stage_input_mem_tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
       :=
     fun q => (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le)
   refine ⟨fun hp => ?_, fun hp => ?_, fun hp => ?_⟩
-  · exact ⟨gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p hp,
+  · exact ⟨stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p hp,
       mem_ball_self (mul_pos (hnum 0).2.1 (hρ _))⟩
-  · have hx := (gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₁
-      (gaf02_familyZM_GAF7 P _ k13).1 p).1 hp
-    exact ⟨hx, stage_step_mem_ball_GAF6 (gafStageQ P.toLocalChartFamily P.zero 1) (gafCloud
+  · have hx := (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₁
+      (familyZM P _ k13).1 p).1 hp
+    exact ⟨hx, stage_step_mem_ball (gafStageQ P.toLocalChartFamily P.zero 1) (gafCloud
         P.toLocalChartFamily P.zero 1) (C.sel 1) ρ
       (hnum 1).2.1 hc₀s (cgpGlobalMap P.toLocalChartFamily P.zero) C.g₁ (hρ p) hx
-      (gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 (C.sel 1)
+      (gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 (C.sel 1)
           (C.hsel 1)) (k4 p).le⟩
-  · have hx := (gaf02_stageThree_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _
-      hpert₂ (gaf02_familyZM_GAF7 P _ k14).2 p).1 hp
-    exact ⟨hx, stage_step_mem_ball_GAF6 (gafStageQ P.toLocalChartFamily P.zero 2) (gafCloud
+  · have hx := (stageThree_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _
+      hpert₂ (familyZM P _ k14).2 p).1 hp
+    exact ⟨hx, stage_step_mem_ball (gafStageQ P.toLocalChartFamily P.zero 2) (gafCloud
         P.toLocalChartFamily P.zero 2) (C.sel 2) ρ
       (hnum 2).2.1 hc₁s (cgpGlobalMap P.toLocalChartFamily P.zero) C.g₂ (hρ p) hx
-      (gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (C.sel 2)
+      (gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (C.sel 2)
           (C.hsel 2)) (k5 p).le⟩
 
 theorem cutoff_bindings (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
@@ -864,11 +864,11 @@ theorem cutoff_bindings (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have hpert₂ : ∀ q, ‖C.g₂ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q
       :=
     fun q => (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le)
-  exact ⟨gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1,
-    gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₁
-      (gaf02_familyZM_GAF7 P _ k13).1,
-    gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₂
-      (gaf02_familyZM_GAF7 P _ k14).2⟩
+  exact ⟨stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1,
+    stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₁
+      (familyZM P _ k13).1,
+    stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert₂
+      (familyZM P _ k14).2⟩
 
 theorem core (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞ C.g₁ ∧

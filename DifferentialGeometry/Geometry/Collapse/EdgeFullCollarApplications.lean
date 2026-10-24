@@ -80,7 +80,7 @@ theorem exists_low_collar_smoothing_with_rankTwo_collar :
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hCO, hFO, hF0, hFL, hval, -, -, hgrad, -⟩ :=
     exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
-      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (ball_subset_ball (by linarith) hz))
+      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith) hz))
       hε hε1 hμ (by linarith) hθ hρ hρp hρs.contMDiffOn (by linarith)
   refine ⟨F, hF0, hFL, hval, fun f hfs hfL hfval htest x hx hfx hη hη' y hy => ?_⟩
   obtain ⟨-, -, hJ⟩ := hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1

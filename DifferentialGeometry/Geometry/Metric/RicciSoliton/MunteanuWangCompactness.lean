@@ -190,7 +190,7 @@ theorem munteanu_wang_compactness
       (I := I) (M := M) gHat x).mpr
     intro v w
     rw [show gHat = scaleMetric (I := I) sigma hsigma g by rfl,
-      Curvature.metricRmStandard_scale]
+      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     exact mul_nonneg hsigma.le
       ((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
         (I := I) (M := M) g x).mp (hsec x) v w)

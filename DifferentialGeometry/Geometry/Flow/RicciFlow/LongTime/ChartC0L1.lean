@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
 
 set_option autoImplicit false
 
@@ -24,7 +24,7 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem chart_C0_of_dist_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
+theorem chart_C0_of_dist (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {K : Set H.Carrier} (hK : IsCompact K) (hKs : K ⊆ (extChartAt (𝓡 3) c).source)
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ p ∈ K, ∀ q : H.Carrier,
@@ -75,7 +75,7 @@ theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
   · have h := hδ₂U (a := y) (b := z) (hd.trans_le (min_le_right _ _)) hy
     exact edist_lt_ofReal.2 h
 
-theorem approximatesLinearOn_of_fderiv_O58 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem approximatesLinearOn_of_fderiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : E → E} {s : Set E} (hs : Convex ℝ s) (hd : ∀ y ∈ s, DifferentiableAt ℝ u y)
     (hD : ∀ y ∈ s, ‖fderiv ℝ u y‖ ≤ 1 / 2) :
     ApproximatesLinearOn (fun y => y + u y) ((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E) :
@@ -88,11 +88,11 @@ theorem approximatesLinearOn_of_fderiv_O58 {E : Type*} [NormedAddCommGroup E] [N
   rw [this]
   exact h
 
-theorem exists_preimage_of_small_O58 {u : E3 → E3} {y₀ : E3} {ε : ℝ} (hε : 0 < ε)
+theorem exists_preimage_of_small {u : E3 → E3} {y₀ : E3} {ε : ℝ} (hε : 0 < ε)
     (hd : ∀ y ∈ closedBall y₀ ε, DifferentiableAt ℝ u y)
     (hD : ∀ y ∈ closedBall y₀ ε, ‖fderiv ℝ u y‖ ≤ 1 / 2) (h0 : ‖u y₀‖ ≤ ε / 2) :
     ∃ y ∈ closedBall y₀ ε, y + u y = y₀ := by
-  have hf := approximatesLinearOn_of_fderiv_O58 (convex_closedBall y₀ ε) hd hD
+  have hf := approximatesLinearOn_of_fderiv (convex_closedBall y₀ ε) hd hD
   have hS := hf.surjOn_closedBall_of_nonlinearRightInverse
     (ContinuousLinearEquiv.refl ℝ E3).toNonlinearRightInverse hε.le subset_rfl
   have hN : (((ContinuousLinearEquiv.refl ℝ E3).toNonlinearRightInverse.nnnorm : ℝ≥0) : ℝ) = 1 := by

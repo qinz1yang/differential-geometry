@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem iterate_interp_S66 (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
+theorem iterate_interp (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
     (hε1 : ε ≤ 1) (ha : ∀ j ≤ N + 1, 0 ≤ a j)
     (hrec : ∀ j, 1 ≤ j → j ≤ N → a j ≤ C * (√(a (j - 1) * a (j + 1)) + a (j - 1)))
     (h0 : a 0 ≤ ε) (hN : a (N + 1) ≤ B) :

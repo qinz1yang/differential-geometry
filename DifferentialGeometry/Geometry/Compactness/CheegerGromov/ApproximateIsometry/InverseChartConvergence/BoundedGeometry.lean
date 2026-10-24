@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.StageJet
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricConvergence.BoundedGeometry
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.InjectivityHigherRegularity
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
@@ -11,8 +12,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Set Filter _root_.Topology Bundle Manifold
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
@@ -263,10 +264,10 @@ theorem BoundedGeometryNormalChartData.inv_chart_convergence
       have hwU : w ∈ U alpha := hIntU (hWint hw)
       have hzT : chiK.hom z ∈
           Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hz)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hz)
       have hwT : chiK.hom w ∈
           Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hw)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hw)
       have hFzT : F (chiK.hom z) ∈ chiL.restrictBall.target :=
         (hjet z hz).1
       have hFwT : F (chiK.hom w) ∈ chiL.restrictBall.target :=

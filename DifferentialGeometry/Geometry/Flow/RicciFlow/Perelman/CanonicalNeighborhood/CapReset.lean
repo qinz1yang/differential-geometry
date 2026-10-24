@@ -2,8 +2,9 @@ import Mathlib.Data.Nat.Nth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
-import DifferentialGeometry.Topology.Manifold.SpatialCapConnectedInterior
-import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

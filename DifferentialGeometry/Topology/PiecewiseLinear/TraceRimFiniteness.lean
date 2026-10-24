@@ -18,27 +18,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {H : Finset Ea → Set M₂} {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem finite_section34Trace_inter_vertex_rim
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') {R : Set M₂}
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') {R : Set M₂}
     (hRV : R ⊆ section34VertexBallImage src f₁ w)
     (hRE : R ⊆ section34SplitDiskImage srcBd f₁ e) :
-    (R ∩ ⋃ t : Section34SimplexIndex 𝒦 3, fblBd t).Finite := by
+    (R ∩ ⋃ t : SimplexIndex 𝒦 3, fblBd t).Finite := by
   have hfaces := finite_setOf_section34Faces_incident_vertex hcut.2.1 w 3
   have hfinite := hinv.2.2.2.2.2.2.2.1
-  have hfin : (⋃ t ∈ {t : Section34SimplexIndex 𝒦 3 | Section34Incident w.1 t.1},
-      fblBd t ∩ ⋃ d : Section34EdgeIndex 𝒦 𝒦', section34SplitDiskImage srcBd f₁ d).Finite :=
+  have hfin : (⋃ t ∈ {t : SimplexIndex 𝒦 3 | Incident w.1 t.1},
+      fblBd t ∩ ⋃ d : EdgeIndex 𝒦 𝒦', section34SplitDiskImage srcBd f₁ d).Finite :=
     hfaces.biUnion fun t _ => hfinite t
   apply hfin.subset
   rintro x ⟨hxR, hxF⟩
   obtain ⟨t, hxt⟩ := mem_iUnion.mp hxF
-  have hwt : Section34Incident w.1 t.1 := by
+  have hwt : Incident w.1 t.1 := by
     by_contra hnot
     exact notMem_empty x (hinv.2.2.1 t w hnot ▸
       ⟨(hinv.1 t).boundary_subset hxt, hRV hxR⟩)
@@ -46,14 +46,14 @@ theorem finite_section34Trace_inter_vertex_rim
 
 omit [FiniteDimensional ℝ Ea] in
 theorem finite_section34Trace_inter_model_vertex_rim
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {P R : Set E3} {u : E3 → M₂} (hu : InjOn u P) (hRP : R ⊆ P)
     (hRV : R ⊆ u ⁻¹' section34VertexBallImage src f₁ w)
     (hRE : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e) :
-    (R ∩ ⋃ t : Section34SimplexIndex 𝒦 3, u ⁻¹' fblBd t).Finite := by
+    (R ∩ ⋃ t : SimplexIndex 𝒦 3, u ⁻¹' fblBd t).Finite := by
   have hfin := finite_section34Trace_inter_vertex_rim hcut hinv w e
     (image_subset_iff.mpr hRV) (image_subset_iff.mpr hRE)
   apply Set.Finite.of_finite_image (f := u) (hfin.subset ?_)

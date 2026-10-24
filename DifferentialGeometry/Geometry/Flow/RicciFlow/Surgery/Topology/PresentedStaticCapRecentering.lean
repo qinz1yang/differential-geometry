@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSid
 import DifferentialGeometry.Geometry.Neck.Orientation
 import DifferentialGeometry.Geometry.Neck.Recentering
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_ric_of_scal_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
+theorem ric_of_scal_R (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ t) {p : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {r0 Λ C ρ R0 : ℝ} (hΛ : 0 ≤ Λ)
@@ -64,7 +64,7 @@ theorem kl82_ric_of_scal_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.
     linarith
   exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
 
-theorem kl82_trace_buffer_R_O78
+theorem trace_buffer_R
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p x q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -149,16 +149,16 @@ theorem kl82_trace_buffer_R_O78
         mul_le_mul_of_nonneg_right (by linarith) hs.le
       linarith
     exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
-  have hb := dist_trace_boot_R_O78 H hat X A (C := C) (ρ := ρ) (R0 := R0) hC hρ hpqρ
+  have hb := dist_trace_boot_R H hat X A (C := C) (ρ := ρ) (R0 := R0) hC hρ hpqρ
     (by linarith) (by linarith) hEvt hRic v hav hvt
-  rw [traceEDist_at_stage_CX11 H X A v hav hvt (H.activeStage v) rfl
+  rw [traceEDist_at_stage H X A v hav hvt (H.activeStage v) rfl
     (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
   refine hb.trans (ENNReal.ofReal_le_ofReal ?_)
   have h1 : 0 ≤ Real.sqrt ((v : ℝ) - a) := Real.sqrt_nonneg _
   have h2 : 0 ≤ Real.sqrt (C / 3) := Real.sqrt_nonneg _
   nlinarith
 
-theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
+theorem blowup_traced_R (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 : ℝ} (hr0 : 0 < r0)
@@ -198,7 +198,7 @@ theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hT3 : 0 < 3 * T := by positivity
   have hδ : 0 < Aa / Real.sqrt Q := div_pos hAa hsQ
-  have herr := kl82_boot_error_O36 hQ hT
+  have herr := boot_error hQ hT
   rw [← hwin] at herr
   have hsq0 : 0 ≤ Real.sqrt (3 * ((ts : ℝ) - as) / (3 * T)) := Real.sqrt_nonneg _
   have hsplit : (Aa + 16 * T + 1) / Real.sqrt Q = Aa / Real.sqrt Q + (16 * T + 1) / Real.sqrt Q := by
@@ -208,7 +208,7 @@ theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ
   have hR0r : R0 < r0 := by linarith
   have hprod : 0 ≤ 16 * Real.sqrt (3 * T / 3) * Real.sqrt ((ts : ℝ) - as) := by positivity
   have hR0pos : 0 < R0 := by linarith
-  let Xb := (traceRestrict_O30 X (H.activeStage_mono has)
+  let Xb := (traceRestrict X (H.activeStage_mono has)
       (H.activeStage_mono (hast.trans hts))).restrictLast (H.activeStage_mono hast)
       (H.activeStage_mono hts)
   have hΛC : (4 * Q / 2 + (r0 ^ 2)⁻¹) * ((ts : ℝ) - as) ≤ 3 * T := by
@@ -228,7 +228,7 @@ theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ
         (Xb.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) z (-(r0 ^ 2)⁻¹) :=
     fun v' hav' hvt' z hz => hsec v' (has.trans hav') (hvt'.trans hts) z hz
-  have hRicb := kl82_ric_of_scal_R_O78 H hast Xb (r0 := r0) (Λ := 4 * Q) (C := 3 * T) (ρ := r0)
+  have hRicb := ric_of_scal_R H hast Xb (r0 := r0) (Λ := 4 * Q) (C := 3 * T) (ρ := r0)
     (R0 := R0) (by positivity) hΛC hR0r.le hsecb (fun v' hav' hvt' _ z hz => hscal v' hav' hvt' z hz)
   have hbuf : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage ts) ts) y (Aa / Real.sqrt Q),
       ∀ Y : BackwardPointTrace H (H.activeStage as) (H.activeStage ts)
@@ -240,7 +240,7 @@ theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ
           (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) <
           ENNReal.ofReal R0 := by
     intro q hq Y v hav hvt
-    have h := kl82_trace_buffer_R_O78.{u} H hast Xb Y
+    have h := trace_buffer_R.{u} H hast Xb Y
       (r0 := r0) (Λ := 4 * Q) (C := 3 * T) (d := ds) (δ := Aa / Real.sqrt Q) (ρ := r0)
       (R0 := R0) (by positivity) hT3 hr0 hds hΛC hR0r.le hy hq (by linarith) (by linarith)
       hEvtb hsecb
@@ -271,20 +271,20 @@ theorem kl82_blowup_traced_R_O78 (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ
           (H.activeStage_mono hts)) q < ENNReal.ofReal r0 :=
       hqs.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
     have hqsR' : (riemannianEDistOf (H.stageMetric (H.activeStage ts) ts)
-        ((traceRestrict_O30 X (H.activeStage_mono has)
+        ((traceRestrict X (H.activeStage_mono has)
           (H.activeStage_mono (hast.trans hts))).point (H.activeStage ts)
             (H.activeStage_mono hast) (H.activeStage_mono hts)) q).toReal ≤
         ds + Aa / Real.sqrt Q := hqsR
-    obtain ⟨A⟩ := trace_start_R_O78 H hast Xb (C := 3 * T) (ρ := r0) (R0 := R0) hT3 hr0 hqr0
+    obtain ⟨A⟩ := trace_start_R H hast Xb (C := 3 * T) (ρ := r0) (R0 := R0) hT3 hr0 hqr0
       (by linarith) (by linarith) hEvtb hRicb
     refine ⟨A, ?_⟩
-    apply isRmBoundedBy_of_stage_O36
+    apply isRmBoundedBy_of_stage
     intro s has' hst'
     have hd := hbuf q hq A s has' hst'
     have hR := hscal s has' hst' _ hd
     have hs := hsec s (has.trans has') (hst'.trans hts) _
       (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
-    refine (rm_normSq_le_of_sec_O30 _ _ (by positivity) (by positivity) hs hR).trans ?_
+    refine (rm_normSq_le_of_sec _ _ (by positivity) (by positivity) hs hR).trans ?_
     have h3 : 0 ≤ 2 * Real.sqrt 3 := by positivity
     have hle : 2 * Real.sqrt 3 * (4 * Q / 2 + 2 * (r0 ^ 2)⁻¹) ≤ 8 * Real.sqrt 3 * Q := by
       have := mul_le_mul_of_nonneg_left

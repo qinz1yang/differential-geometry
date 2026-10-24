@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometr
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

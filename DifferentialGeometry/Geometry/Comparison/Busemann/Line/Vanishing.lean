@@ -115,7 +115,7 @@ theorem IsMinimizingLine.busemann_add_reverse_eq_zero
       simpa only [uE, u, c] using huW
     have huW_R : DeGiorgi.MemW1p 2 uE (Metric.ball c R) :=
       ((DeGiorgi.MemW1p.someWitness huW').restrict Metric.isOpen_ball
-        (Metric.ball_subset_ball hR_le_rW)).memW1p
+        (_root_.Metric.ball_subset_ball hR_le_rW)).memW1p
     obtain ⟨A, s, hs, hA⟩ :=
       exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
         (I := I) g alpha hR hclosure

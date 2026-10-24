@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalMetricExtraction
 import DifferentialGeometry.Geometry.Metric.ThickLimitCenterBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterRealized
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -27,17 +29,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_center_defect_lt_of_survivors_CX8
+theorem exists_center_defect_lt_of_survivors
     {P : OrientedThreeStage.{u}} {g₀ : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (S : LatePointSequence_S13 F) {a v b θ K : ℝ}
+    (S : LatePointSequence F) {a v b θ K : ℝ}
     (hv : 0 < v) (hb : 0 < b) (hba : b ≤ a) (hθ : 0 < θ) (hθ1 : θ < 1) (hK : 0 < K)
-    (hseed : ∀ n, HasNormalizedSeed_S13 (S.slices n) (S.point n) a v)
+    (hseed : ∀ n, HasNormalizedSeed (S.slices n) (S.point n) a v)
     (W : ∀ n, Opens (S.slices n).stage.Carrier)
     (h : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel (W n))
     (hW : ∀ n, (W n : Set (S.slices n).stage.Carrier) =
       riemannianBallOf (S.slices n).normalizedMetric (S.point n) (2 * b))
-    (hsol : ∀ n, IsSolutionOn (flowOn_O7 (h n) θ hθ.le))
+    (hsol : ∀ n, IsSolutionOn (flowOn (h n) θ hθ.le))
     (hzero : ∀ n, h n 0 = (S.slices n).normalizedMetric.restrictOpen (W n))
     (hcurv : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ x : W n, curvDerivNormSq 0 (h n s) x ≤ K ^ 2)
     (hreal : ∀ n, ∀ s ∈ Icc (-θ) 0, ∃ (X : OrientedThreeStage.{u}) (m : X.Metric)
@@ -47,11 +49,11 @@ theorem exists_center_defect_lt_of_survivors_CX8
         (localPullMetric m f hf) ∧
       (∀ x : X.Carrier, -3 / (2 * ((S.slices n).time * (1 + s) + Hp.scalarShift)) ≤
         metricScalarAt m x) ∧
-      metricDeficit_O7 m Hp.scalarShift ((S.slices n).time * (1 + s)) =
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation ((S.slices n).time * (1 + s)))
+      metricDeficit m Hp.scalarShift ((S.slices n).time * (1 + s)) =
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation ((S.slices n).time * (1 + s)))
           Hp.scalarShift ((S.slices n).time * (1 + s)))
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ n, NormalizedRicciDefect_S13 (S.slices n) (S.point n) < ε := by
+    ∃ n, NormalizedRicciDefect (S.slices n) (S.point n) < ε := by
   have hp (n : ℕ) : S.point n ∈ W n := by
     change S.point n ∈ (W n : Set _)
     rw [hW]
@@ -70,7 +72,7 @@ theorem exists_center_defect_lt_of_survivors_CX8
     ObservedHistory.exists_small_volume_radius (r := 0) (R' := b / 32) (C := K) (K := 0)
       (by positivity) hK.le le_rfl
   have hrb' : r ≤ b / 32 := by simpa only [zero_add] using hrb
-  obtain ⟨κ, hκ, hvol⟩ := seed_volume_on_open_ball_CX8.{u} v hv
+  obtain ⟨κ, hκ, hvol⟩ := seed_volume_on_open_ball.{u} v hv
   have hcompact : ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint b) := by
     apply Eventually.of_forall
@@ -97,7 +99,7 @@ theorem exists_center_defect_lt_of_survivors_CX8
       (by linarith only [hrb', hb]) x hx
   have hlimit :=
     exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound X
-      (fun n => flowOn_O7 (h n) θ hθ.le) hsol hconn
+      (fun n => flowOn (h n) θ hθ.le) hsol hconn
       (R := b) (r := r) (a := r) (κ := κ) (K := K)
       hr.le hr (by linarith only [hrb', hb]) hκ hK hrK (neg_neg_of_pos hθ)
       (fun _ hs => hs) (fun _ hs => hs) (fun _ => rfl) hcompact
@@ -139,11 +141,11 @@ theorem exists_center_defect_lt_of_survivors_CX8
   have hsub : Icc (-(θ / 2)) 0 ⊆ Icc (-θ) 0 :=
     fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩
   simp only [add_zero, neg_div] at hgsol hconv
-  have hgsol' : IsSolutionOn (flowOn_O7 g (θ / 2) hhalf.le) := by
+  have hgsol' : IsSolutionOn (flowOn g (θ / 2) hhalf.le) := by
     exact isSolutionOn_timeRestrict hgsol
       (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
       (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
-  have hLS' : ∀ n, IsSolutionOn (flowOn_O7 (fun s => (L (ρ n)).base.metric s) (θ / 2) hhalf.le) := by
+  have hLS' : ∀ n, IsSolutionOn (flowOn (fun s => (L (ρ n)).base.metric s) (θ / 2) hhalf.le) := by
     intro n
     exact isSolutionOn_timeRestrict (hLS (ρ n)) hsub
       (fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩)
@@ -160,8 +162,8 @@ theorem exists_center_defect_lt_of_survivors_CX8
           (inv_pos.mpr (S.slices (φ (ρ n))).positive) (localPullMetric m k hk) ∧
         (∀ x : Y.Carrier, -3 / (2 * ((S.slices (φ (ρ n))).time * (1 + s) + Hp.scalarShift)) ≤
           metricScalarAt m x) ∧
-        metricDeficit_O7 m Hp.scalarShift ((S.slices (φ (ρ n))).time * (1 + s)) =
-          metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation
+        metricDeficit m Hp.scalarShift ((S.slices (φ (ρ n))).time * (1 + s)) =
+          metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation
             ((S.slices (φ (ρ n))).time * (1 + s))) Hp.scalarShift
               ((S.slices (φ (ρ n))).time * (1 + s)) := by
     intro n s hs
@@ -169,8 +171,8 @@ theorem exists_center_defect_lt_of_survivors_CX8
     refine ⟨Y, m, k ∘ f (ρ n), isLocalDiffeomorph_comp hk (hf (ρ n)),
       hinj.comp (hfinj (ρ n)), ?_, hlow, hdef⟩
     rw [hpull, hm, localPullMetric_scaleMetric, localPullMetric_comp]
-  have hev : ∀ᶠ n in atTop, sSup (defectSet_O5 ((L (ρ n)).base.metric 0) ⟨q, hq⟩) < ε :=
-    eventually_defect_lt_of_realized_limit_CX8 Hp g
+  have hev : ∀ᶠ n in atTop, sSup (defectSet ((L (ρ n)).base.metric 0) ⟨q, hq⟩) < ε :=
+    eventually_defect_lt_of_realized_limit Hp g
     (fun n s => (L (ρ n)).base.metric s) hhalf
     (by linarith only [hθ1, hθ]) hK.le hgsol' hLS' hcurv'
     (fun A hA ε hε => by simpa only [hgzero] using hconv A hA 2 ε hε)
@@ -178,11 +180,11 @@ theorem exists_center_defect_lt_of_survivors_CX8
     (S.times_tendsto.comp (hφ.comp hρ).tendsto_atTop) hreal' ⟨q, hq⟩ ε hε
   obtain ⟨n, hn⟩ := hev.exists
   refine ⟨φ (ρ n), ?_⟩
-  rw [hpull, defectSet_localPullMetric_CX8] at hn
-  change sSup (defectSet_O5 (h (φ (ρ n)) 0) (Φ (ρ n) q)) < ε at hn
+  rw [hpull, defectSet_localPullMetric] at hn
+  change sSup (defectSet (h (φ (ρ n)) 0) (Φ (ρ n) q)) < ε at hn
   rw [hbase] at hn
-  change sSup (defectSet_O5 (h (φ (ρ n)) 0) ⟨S.point (φ (ρ n)), hp (φ (ρ n))⟩) < ε at hn
-  rw [hzero, defectSet_restrictOpen_CX8] at hn
+  change sSup (defectSet (h (φ (ρ n)) 0) ⟨S.point (φ (ρ n)), hp (φ (ρ n))⟩) < ε at hn
+  rw [hzero, defectSet_restrictOpen] at hn
   exact hn
 
 end DifferentialGeometry.RicciFlow.LongTime

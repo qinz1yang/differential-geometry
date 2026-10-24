@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -23,9 +25,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-def surfaceArea (g : SmoothRiemannianMetric I M) : ℝ :=
-  (riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ
-
 def totalScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
   ∫ x, metricScalarAt (I := I) g x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
@@ -48,25 +47,6 @@ theorem metricScalarAt_scaleMetric
   change metricScalarAt (I := I) (scaleMetric c hc g) x =
     c⁻¹ * metricScalarAt (I := I) g x at h
   exact h
-
-omit [CompleteSpace E] in
-theorem surfaceVolume_scaleMetric
-    (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
-    (c : ℝ) (hc : 0 < c) :
-    riemannianVolumeMeasure (I := I) (M := M) (scaleMetric c hc g) =
-      ENNReal.ofReal c • riemannianVolumeMeasure (I := I) (M := M) g := by
-  have h := volume_scaleMetric (I := I) (M := M) c hc g
-  rw [hdim, ← ENNReal.ofReal_pow (Real.sqrt_nonneg c), Real.sq_sqrt hc.le] at h
-  exact h
-
-omit [CompleteSpace E] in
-theorem surfaceArea_scaleMetric
-    (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
-    (c : ℝ) (hc : 0 < c) :
-    surfaceArea (scaleMetric c hc g) = c * surfaceArea g := by
-  unfold surfaceArea
-  rw [surfaceVolume_scaleMetric g hdim c hc, measureReal_ennreal_smul_apply,
-    ENNReal.toReal_ofReal hc.le]
 
 theorem totalScalarCurvature_scaleMetric
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)

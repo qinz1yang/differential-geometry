@@ -351,7 +351,7 @@ theorem localTerminalRegionEDistComparison_self_of_metric_eq
     ((H.event i).incoming.terminalRegularRegion_isOpen.preimage
       continuous_subtype_val).mem_nhds ((Kc c).support_terminal x hx), fun y hy => hy, ?_⟩
   intro y _ z _ hy' hz'
-  rw [hmetric s, ENNReal.ofReal_one, one_mul]
+  rw [hmetric s, _root_.ENNReal.ofReal_one, one_mul]
 
 def CollapseDegreeRegionMetricHalfFrontier (G : GeometricCutoffRecord H i parameters) : Prop :=
   ∃ Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c,

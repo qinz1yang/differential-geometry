@@ -18,20 +18,20 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type v} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem exists_section34Compression_of_pl_model
     {u : E3 → M₂} {P : Set E3} (hu : IsPLHomeomorphInto 3 u P)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {D J : Set E3} (hD : IsPLCellOn 2 D J) (hDP : D ⊆ P)
     (hDV : D ⊆ u ⁻¹' tgtVBd w) (hJF : J ⊆ u ⁻¹' fblBd s)
     (hDF : D ∩ u ⁻¹' fblBd s = J)
-    (hDE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint D (u ⁻¹' tgtE e))
-    (hclean : ∀ t : Section34SimplexIndex 𝒦 3, t ≠ s →
+    (hDE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint D (u ⁻¹' tgtE e))
+    (hclean : ∀ t : SimplexIndex 𝒦 3, t ≠ s →
       Disjoint (D \ J) (u ⁻¹' fbl t)) :
-    Section34Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd s := by
+    Compression 𝒦 𝒦' tgtVBd tgtE fbl fblBd s := by
   refine ⟨w, u '' D, u '' J, hD.image (hu.mono_of_model_cell hD hDP),
     image_subset_iff.mpr hDV, image_subset_iff.mpr hJF, ?_, ?_, ?_⟩
   · rw [← image_inter_preimage, hDF]
@@ -45,18 +45,18 @@ theorem exists_section34Compression_of_pl_model
 
 theorem exists_section34BigonSlide_of_pl_model
     {u : E3 → M₂} {P : Set E3} (hu : IsPLHomeomorphInto 3 u P)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (e : Section34EdgeIndex 𝒦 𝒦') {B B' Bb D J : Set E3}
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') {B B' Bb D J : Set E3}
     (hB : IsPLCellOn 1 B Bb) (hBP : B ⊆ P)
     (hBF : B ⊆ u ⁻¹' fblBd s) (hBV : B ⊆ u ⁻¹' tgtVBd w)
     (hBbE : Bb ⊆ u ⁻¹' tgtEBd e)
-    (hBE : B ∩ u ⁻¹' (⋃ d : Section34EdgeIndex 𝒦 𝒦', tgtE d) = Bb)
+    (hBE : B ∩ u ⁻¹' (⋃ d : EdgeIndex 𝒦 𝒦', tgtE d) = Bb)
     (hB' : IsPLCellOn 1 B' Bb) (hB'P : B' ⊆ P) (hB'E : B' ⊆ u ⁻¹' tgtEBd e)
     (hBB' : B ∩ B' = Bb) (hD : IsPLCellOn 2 D J) (hDP : D ⊆ P)
-    (hDN : D ⊆ u ⁻¹' (tgtVBd w ∩ frontier (⋃ v : Section34VertexIndex 𝒦 𝒦', tgtV v)))
+    (hDN : D ⊆ u ⁻¹' (tgtVBd w ∩ frontier (⋃ v : VertexIndex 𝒦 𝒦', tgtV v)))
     (hJ : J = B ∪ B')
-    (hclean : ∀ t : Section34SimplexIndex 𝒦 3, Disjoint (D \ J) (u ⁻¹' fblBd t)) :
-    Section34BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd s := by
+    (hclean : ∀ t : SimplexIndex 𝒦 3, Disjoint (D \ J) (u ⁻¹' fblBd t)) :
+    BigonSlide 𝒦 𝒦' tgtV tgtVBd tgtE tgtEBd fblBd s := by
   refine ⟨w, e, u '' B, u '' B', u '' Bb, u '' D, u '' J,
     hB.image (hu.mono_of_model_cell hB hBP), image_subset_iff.mpr hBF,
     image_subset_iff.mpr hBV, image_subset_iff.mpr hBbE, ?_,

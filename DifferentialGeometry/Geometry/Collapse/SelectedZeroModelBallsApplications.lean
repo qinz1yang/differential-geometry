@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -175,7 +176,7 @@ theorem exists_selected_zero_packets_with_model_balls (hE : Module.finrank ℝ E
     (hMc := fun α => inducedMetricSpace_completeSpace (g α)) g
     (fun α => inducedMetricSpace_hmetric (g α)) ρ hρ gN hgN hsecN n o Hc hcone hmodel
     (T := 20 * Λ') hε (by linarith) hδ' he he1
-  have hmodelN := fun b => model_lcp04_clauses_of_sectional_nonneg (gN b) (hgN b) (hsecN b)
+  have hmodelN := fun b => model_clauses_of_sectional_nonneg (gN b) (hgN b) (hsecN b)
   have : ∀ b, ProperSpace (N b) := fun b => (hmodelN b).1
   have hT : (0 : ℝ) < 20 * Λ' := by positivity
   refine ⟨ε, δ, Λ', 20 * Λ', V, hε, hεq, hδ0, hΛ', hT, le_rfl, hTV, α₀, fun α hα => ?_⟩

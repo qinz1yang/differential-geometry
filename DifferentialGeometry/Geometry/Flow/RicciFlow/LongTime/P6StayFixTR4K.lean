@@ -18,7 +18,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hstopE_body_deep_fixT_R4K :
+theorem hstopE_body_deep_fixT :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb β : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) (H : ObservedHistory.{u}) (_ : KH.toHistory = H)
@@ -109,7 +109,7 @@ theorem hstopE_body_deep_fixT_R4K :
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ ρb β hC2 KH H hKH Tn aSeed σ haT pT r hsmall hclock
     seedTrace a₀ ha₀ hpin hsT has y R L hR hgood hQb hβ hβs hT hTL hL hRa haσ hℓ hKℓ hℓr hKr hKC
@@ -149,10 +149,10 @@ theorem hstopE_body_deep_fixT_R4K :
   have hq4 : (L / 2) ^ 2 / R = 1 / 4 * (L ^ 2 / R) := by ring
   intro tt htt htσ a haS' hat hlo z' hP A v hav hvt
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab_P6F3 i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
+    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
-  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt_P6JW he p'
+  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'
   have hdy := hdy0 tt htt haStt httT y' hy'
   have htt' : (tt : ℝ) = t := htt
   have hgood' : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ tt),
@@ -176,9 +176,9 @@ theorem hstopE_body_deep_fixT_R4K :
   have hdepth : (tt : ℝ) - a ≤ T / R := by linarith only [hlo, htt]
   have haS'' : (aSeed : ℝ) ≤ a := haS'
   have hRa' : 1 ≤ R * a := hRa.trans (mul_le_mul_of_nonneg_left haS'' hR.le)
-  obtain ⟨zc, hzc⟩ := H.exists_heq_stage_P6JW he z'
+  obtain ⟨zc, hzc⟩ := H.exists_heq_stage he z'
   have hzball := hP zc hzc
-  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage_P6JW haT seedTrace haStt httT he htt z' zc
+  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage haT seedTrace haStt httT he htt z' zc
     hzc h1i h2c
   have hzy : z' ∈ riemannianBallOf (H.stageMetric (H.activeStage tt) tt) y'
       (ρb / Real.sqrt R) := by
@@ -216,11 +216,11 @@ theorem hstopE_body_deep_fixT_R4K :
   have hQQ : max (max Qb Cg) 1 ≤ Qb :=
     max_le (max_le le_rfl ((le_max_right _ _).trans ((le_max_left _ _).trans hQb)))
       ((le_max_right _ _).trans hQb)
-  have hscalC := hballT_grid_of_depthInduction_P6BB KH.toHistory haT seedTrace httT haStt y'
+  have hscalC := hballT_grid_of_depthInduction KH.toHistory haT seedTrace httT haStt y'
     (L / 2) hR (by linarith only [hL]) hgood' hβ hβs hQQ haS' hat haL A hgrid0
-  have hprotC := hprotC_scalC_CXJP KH haT hsmall hclock seedTrace httT haStt y' (L / 2) haS' hat A
+  have hprotC := hprotC_scalC KH haT hsmall hclock seedTrace httT haStt y' (L / 2) haS' hat A
     hscalC records hDm hnc (fun e he' b hlt => hscale e he' b (lt_of_le_of_lt (hTlo.trans hlo) hlt))
-  have hres := hgoodV_scalC_CXJP hC2 KH haT hsmall hclock seedTrace ha₀ hpin httT haStt y' (L / 2)
+  have hres := hgoodV_scalC hC2 KH haT hsmall hclock seedTrace ha₀ hpin httT haStt y' (L / 2)
     hR hgood' hQb' haS' hat (fun h => absurd h (ne_of_lt httH)) haL hdepth hRa' A hscalC hℓ hKℓ hℓr
     hKr hKC hℓρ hρL (hT₀.trans haS'') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC
     hzy hdfin hnum v hav hvt

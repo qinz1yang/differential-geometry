@@ -1,6 +1,6 @@
 import Mathlib.Topology.UnitInterval
 import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
 
 noncomputable section

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWFinal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftPacketLeavesWA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssemblyWA6
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (h6E : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores,
+    (h6E : ∀ M : PrescribedCuspMeridianTop L.cores,
       ∃ T₁ : ℝ, ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
       ∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
           (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -41,13 +42,13 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10
           (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
               ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension
@@ -56,7 +57,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10
             r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6 K hK δ H hdec L j hj C
-    (fun M => M.hbarW_CV) (fun M => hpkt_of_leaves_WA2 H hdec M (h6E M))
+    (fun M => M.hbarW) (fun M => hpkt_of_leaves H hdec M (h6E M))
 
 theorem hasExteriorAreaObstructionAfter_of_routeW_WA10
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -64,7 +65,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA10
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (h6E : ∀ M : PrescribedCuspMeridianTop_CPQ L.cores,
+    (h6E : ∀ M : PrescribedCuspMeridianTop L.cores,
       ∃ T₁ : ℝ, ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
       ∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
           (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -84,13 +85,13 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA10
           (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
               ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension

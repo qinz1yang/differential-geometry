@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricT
 import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryProducerBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-abbrev stageCarrier_S62 (Q : ClosedOrientedManifold.{u} 3) : CompactCarrier.{u} where
+abbrev stageCarrier (Q : ClosedOrientedManifold.{u} 3) : CompactCarrier.{u} where
   kind := .closed
   Carrier := Q.Carrier
   charts := inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q.Carrier)
@@ -33,47 +34,47 @@ section Err
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
-    (D : TruncatedCutData_IF4 B.toCores t)
+theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
+    (D : TruncatedCutData B.toCores t)
     (hball : ∀ i (q : Fin (D.base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ D.level + 200 →
       (D.base i).cuspMap q p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
         (2 * (B.accuracy t)⁻¹))
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)
-    (x : CIdx_S19 D ht C) (φ : CuspHalfSpace → (sliceM_S28 C).Carrier)
+    (x : CIdx D ht C) (φ : CuspHalfSpace → (sliceM C).Carrier)
     (hφ : ∀ p ∈ cuspDomain, (φ p).val =
       B.toCores.map x.1.1 t ht ((D.truncation x.1.1).cuspMap x.1.2 p))
     (hsm : ContMDiffOn halfCollarModel (𝓡 3) ∞ φ cuspDomain) :
-    cuspMetricErrorBound (W := NoCuts.carrier (sliceM_S28 C))
+    cuspMetricErrorBound (W := NoCuts.carrier (sliceM C))
       ((scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)).restrictOpen
         ((postStage F.observation t).toClosedOrientedManifold.componentOpen C))
       K (B.accuracy t) ((D.truncation x.1.1).cusp x.1.2) φ := by
   set gs := scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t) with hgs
-  set W := stageCarrier_S62 (postStage F.observation t).toClosedOrientedManifold
+  set W := stageCarrier (postStage F.observation t).toClosedOrientedManifold
   have hrange : ∀ p ∈ cuspDomain, (D.truncation x.1.1).cuspMap x.1.2 p ∈ B.toCores.domain x.1.1 t :=
-    fun p hp => stageCusp_mem_domain_S51 D x.1 hp
+    fun p hp => stageCusp_mem_domain D x.1 hp
   have hf : ContMDiffOn (𝓡 3) W.model ∞ (B.toCores.map x.1.1 t ht) (B.toCores.domain x.1.1 t) :=
     B.toCores.smooth x.1.1 t ht
   have himm : ∀ y : (B.model x.1.1).Carrier, y ∈ B.toCores.domain x.1.1 t →
       Function.Injective (mfderiv (𝓡 3) W.model (B.toCores.map x.1.1 t ht) y) := by
     intro y hy
-    exact ((isLocalDiffeomorphAt_map_S28 ht x.1.1 hy).mfderivToContinuousLinearEquiv (by simp)).injective
-  have e : rawPullbackError_C4 gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht) =
+    exact ((isLocalDiffeomorphAt_map ht x.1.1 hy).mfderivToContinuousLinearEquiv (by simp)).injective
+  have e : rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht) =
       fun y : (B.model x.1.1).Carrier => ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) y) ℝ).symm.toContinuousLinearMap.comp
         ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y -
           (B.model x.1.1).metric.inner y)).uncurryLeft := by
     funext y
-    unfold rawPullbackError_C4
+    unfold rawPullbackError
     have hl : localPullInner (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
         (postMetric F.observation t)) (B.toCores.map x.1.1 t ht) y =
         t⁻¹ • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y :=
-      localPullInner_scaleMetric_S41 _ _ _ _ _
+      localPullInner_scaleMetric _ _ _ _ _
     rw [hgs]
     erw [hl]
     rfl
   have herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm (B.model x.1.1).metric ((D.truncation x.1.1).cuspMap x.1.2 p) (2 + k)
         (iteratedMetricCovariantDerivative (B.model x.1.1).metric 2
-          (rawPullbackError_C4 gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht)) k
+          (rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht)) k
           ((D.truncation x.1.1).cuspMap x.1.2 p)) ≤ B.accuracy t := by
     intro k hk p hp
     have hp100 : p.2.val 0 < 100 := hp
@@ -92,10 +93,10 @@ theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start �
     exact hbe.le
   have hstage : cuspMetricErrorBound (W := W) gs K (B.accuracy t) ((D.truncation x.1.1).cusp x.1.2)
       (B.toCores.map x.1.1 t ht ∘ (D.truncation x.1.1).cuspMap x.1.2) :=
-    cuspMetricErrorBound_of_H_C4 (W := W) (D.truncation x.1.1) x.1.2 gs K (B.accuracy t)
+    cuspMetricErrorBound_of_H (W := W) (D.truncation x.1.1) x.1.2 gs K (B.accuracy t)
       (B.toCores.map x.1.1 t ht) (B.toCores.domain x.1.1 t) hrange hf himm herr
-  refine cuspMetricErrorBound_transfer_S34 (W₀ := W)
-    (P := NoCuts.carrier (sliceM_S28 C)) gs Subtype.val ?_ _ ?_ K (B.accuracy t)
+  refine cuspMetricErrorBound_transfer (W₀ := W)
+    (P := NoCuts.carrier (sliceM C)) gs Subtype.val ?_ _ ?_ K (B.accuracy t)
     ((D.truncation x.1.1).cusp x.1.2) φ _ hsm (fun p hp => hφ p hp) hstage
   · exact contMDiff_subtype_val
   · intro y v w
@@ -109,16 +110,16 @@ end Err
 
 section Diam
 
-theorem exists_torus_diam_S62 {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicModel.{u}}
+theorem exists_torus_diam {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicModel.{u}}
     (base : ∀ i, HyperbolicTruncation (H i)) :
     ∃ Dm : ℝ, 0 ≤ Dm ∧ ∀ (S : ℝ) (hS : 2 ≤ S) (i : Fin n) (q : Fin (base i).count) (x y : Torus),
-      riemannianEDistOf ((truncationAtLevel_C1 (base i) hS).cusp q).torusMetric x y ≤
+      riemannianEDistOf ((truncationAtLevel (base i) hS).cusp q).torusMetric x y ≤
         ENNReal.ofReal (Real.exp (-S / 2) * Dm) := by
   classical
   have hc : ∀ a : (Σ i : Fin n, Fin (base i).count), ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : Torus,
       riemannianEDistOf ((base a.1).cusp a.2).torusMetric x y ≤ ENNReal.ofReal D := by
     intro a
-    obtain ⟨D, hD0, hD⟩ := exists_connecting_path_bound_C1 ((base a.1).cusp a.2)
+    obtain ⟨D, hD0, hD⟩ := exists_uniform_speed_path ((base a.1).cusp a.2)
     refine ⟨D, hD0, fun x y => ?_⟩
     obtain ⟨c, hc, h0, h1, hs⟩ := hD x y
     have h := riemannianEDistOf_le_of_curve_speed_bound ((base a.1).cusp a.2).torusMetric
@@ -129,20 +130,20 @@ theorem exists_torus_diam_S62 {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicMod
     simpa using h
   choose D hD0 hD using hc
   refine ⟨∑ a, D a, Finset.sum_nonneg (fun a _ => hD0 a), fun S hS i q x y => ?_⟩
-  have h1 := deepTorus_edist_C4 ((base i).cusp q) S (D ⟨i, q⟩) (hD ⟨i, q⟩) x y
+  have h1 := deepTorus_edist ((base i).cusp q) S (D ⟨i, q⟩) (hD ⟨i, q⟩) x y
   exact h1.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
     (Finset.single_le_sum (f := D) (fun a _ => hD0 a) (Finset.mem_univ (⟨i, q⟩ : Σ i : Fin n, Fin (base i).count)))
     (Real.exp_pos _).le))
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem truncCusp_diam_S62 (cores : PersistentHyperbolicCores F K)
+theorem truncCusp_diam (cores : PersistentHyperbolicCores F K)
     (base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i)) :
-    ∃ Dm : ℝ, 0 ≤ Dm ∧ ∀ (t : ℝ) (D : TruncatedCutData_IF4 cores t), D.base = base →
+    ∃ Dm : ℝ, 0 ≤ Dm ∧ ∀ (t : ℝ) (D : TruncatedCutData cores t), D.base = base →
       ∀ (c : Fin cores.count) (q : Fin (D.base c).count) (x y : Torus),
         riemannianEDistOf ((D.truncation c).cusp q).torusMetric x y ≤
           ENNReal.ofReal (Real.exp (-D.level / 2) * Dm) := by
-  obtain ⟨Dm, hDm, h⟩ := exists_torus_diam_S62 base
+  obtain ⟨Dm, hDm, h⟩ := exists_torus_diam base
   refine ⟨Dm, hDm, fun t D hD c q x y => ?_⟩
   subst hD
   exact h D.level D.two_le c q x y

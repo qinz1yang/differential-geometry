@@ -89,14 +89,14 @@ theorem exists_chart_diagonal_inverse_with_radius
   have hdiag : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       c.pair (e z) = diagExp g hEnorm (c.tangent z) := by
     intro z hz
-    have hend := c.phase_endpoint_eq_expMapIntrinsic g hEnorm hrQuarter
+    have hend := c.eq_expMapIntrinsic_of_phaseFlow g hEnorm hrQuarter
       (hΦcont z hz) (hΦwithin z hz) (hΦbox z hz)
     rw [hΦ0 z hz] at hend
     rw [hcoe]
     exact Prod.ext rfl hend
   have hrChart : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) c.radius := by
     intro z hz
-    exact Metric.ball_subset_ball (by nlinarith [c.radius_pos]) (hrQuarter hz)
+    exact _root_.Metric.ball_subset_ball (by nlinarith [c.radius_pos]) (hrQuarter hz)
   have hfence : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       z.1 ∈ Metric.ball (0 : E) c.radius ∧
       (e z).1 ∈ Metric.ball (0 : E) c.radius ∧
@@ -314,7 +314,7 @@ theorem exists_metric_diagonal_inverse_lt
     g hChart hr hrR (le_max_left _ _) hbound
   have hrMetric : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) b.radius := by rw [hb]
   have hrQuarter : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) (c.radius / 4) := by
-    apply Metric.ball_subset_ball
+    apply _root_.Metric.ball_subset_ball
     change r ≤ max R (4 * r) / 4
     linarith [le_max_right R (4 * r)]
   have hsmall : 0 < min r (6 * qStage) := lt_min hr (mul_pos (by norm_num) hqStage)

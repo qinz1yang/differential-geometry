@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -40,8 +40,8 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topolog
   [TopologicalSpace F] [ChartedSpace HF F] {IF : ModelWithCorners ℝ EF HF}
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem SmoothProductChartAt_BIFc.exists_base_immersion_BCF {f : M → H} {X : Set M} {Bs : Set H}
-    {y : H} (h : SmoothProductChartAt_BIFc IM IF (F := F) 1 f X Bs y) :
+theorem SmoothProductChartAt.exists_base_immersion {f : M → H} {X : Set M} {Bs : Set H}
+    {y : H} (h : SmoothProductChartAt IM IF (F := F) 1 f X Bs y) :
     ∃ (σ : EuclideanSpace ℝ (Fin 1) → H) (O : Set H), σ 0 = y ∧ ContDiff ℝ ∞ σ ∧ IsEmbedding σ ∧
       (∀ x, Injective (fderiv ℝ σ x)) ∧ IsOpen O ∧ range σ = Bs ∩ O := by
   obtain ⟨σ, -, O, h0, hs, he, hi, hO, hr, -⟩ := h
@@ -49,19 +49,19 @@ theorem SmoothProductChartAt_BIFc.exists_base_immersion_BCF {f : M → H} {X : S
 
 end ProductChart
 
-theorem BoundaryWholeFiberSpecV2.slimBase_graphAtlas_BCF {Φ : BoundaryInteriorSlots_BIF S}
+theorem WholeFiberSpec.slimBase_graphAtlas {Φ : BoundaryInteriorSlots S}
     {D : BoundaryAugmentedData S Φ} {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    {Bs : BoundaryGaf02BasesV2 C} (WF : BoundaryWholeFiberSpecV2 C Bs) :
-    Nonempty (GraphAtlas1_BCF (Bs.base 2) (Bs.base 2)) := by
-  refine exists_graphAtlas_of_immersions_BCF fun y hy => ?_
+    {Bs : Bases C} (WF : WholeFiberSpec C Bs) :
+    Nonempty (GraphAtlas1 (Bs.base 2) (Bs.base 2)) := by
+  refine exists_graphAtlas_of_immersions fun y hy => ?_
   rcases WF.slim_chart y hy with h | h
-  · exact h.exists_base_immersion_BCF
-  · exact h.exists_base_immersion_BCF
+  · exact h.exists_base_immersion
+  · exact h.exists_base_immersion
 
-theorem exists_graphAtlas_euclidLine_BCF :
-    Nonempty (GraphAtlas1_BCF (univ : Set (EuclideanSpace ℝ (Fin 1)))
+theorem exists_graphAtlas_euclidLine :
+    Nonempty (GraphAtlas1 (univ : Set (EuclideanSpace ℝ (Fin 1)))
       (univ : Set (EuclideanSpace ℝ (Fin 1)))) := by
-  refine exists_graphAtlas_of_immersions_BCF fun y _ => ⟨fun x => x + y, univ, by simp, ?_, ?_, ?_,
+  refine exists_graphAtlas_of_immersions fun y _ => ⟨fun x => x + y, univ, by simp, ?_, ?_, ?_,
     isOpen_univ, ?_⟩
   · exact contDiff_id.add contDiff_const
   · exact (Homeomorph.addRight y).isEmbedding
@@ -73,14 +73,14 @@ theorem exists_graphAtlas_euclidLine_BCF :
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
+variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
-theorem emptySlimBase_graphAtlas_BCF :
-    Nonempty (GraphAtlas1_BCF ((C.emptyBasesV2_BIFc hc hF).base 2)
-      ((C.emptyBasesV2_BIFc hc hF).base 2)) :=
-  (C.emptyWholeFiberSpecV2_BIFc hc hF).slimBase_graphAtlas_BCF
+theorem emptySlimBase_graphAtlas :
+    Nonempty (GraphAtlas1 ((C.emptyBases hc hF).base 2)
+      ((C.emptyBases hc hF).base 2)) :=
+  (C.emptyWholeFiberSpec hc hF).slimBase_graphAtlas
 
 end BoundaryGaf02Chain
 

@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart_O43
 import DifferentialGeometry.Analysis.Calculus.HadamardJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaModel
 import DifferentialGeometry.Geometry.Exponential.TransferField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
 
 set_option autoImplicit false
 
@@ -25,49 +25,49 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem model_eq_theta_S112 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
+theorem model_eq_theta (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {F : H.Carrier → H.Carrier} {O : Set H.Carrier} (hO : IsOpen O)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O) {y : E3}
     (hy : y ∈ (extChartAt (𝓡 3) c).target) (hyO : (extChartAt (𝓡 3) c).symm y ∈ O)
     (hFy : F ((extChartAt (𝓡 3) c).symm y) ∈ (extChartAt (𝓡 3) c).source)
-    (hu : DifferentiableAt ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y)
+    (hu : DifferentiableAt ℝ (chartDisplacement (I := 𝓡 3) c F) y)
     (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ))
     (h1 : P' y = pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm y)
-    (h2 : P' (y + chartDisplacement_CX3 (I := 𝓡 3) c F y) =
+    (h2 : P' (y + chartDisplacement (I := 𝓡 3) c F y) =
       pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm
-        (y + chartDisplacement_CX3 (I := 𝓡 3) c F y)) :
+        (y + chartDisplacement (I := 𝓡 3) c F y)) :
     tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft) y =
-      thetaS112 P' (y, (chartDisplacement_CX3 (I := 𝓡 3) c F y,
-        fderiv ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y)) := by
+      theta P' (y, (chartDisplacement (I := 𝓡 3) c F y,
+        fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y)) := by
   have hF' : MDifferentiableAt (𝓡 3) (𝓡 3) F ((extChartAt (𝓡 3) c).symm y) :=
     (hF.contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
-  rw [errModel_eq_O43 H c hy hF' hFy]
+  rw [errModel_eq H c hy hF' hFy]
   have hfd : fderiv ℝ (extChartAt (𝓡 3) c ∘ F ∘ (extChartAt (𝓡 3) c).symm) y =
-      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y := by
+      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y := by
     have : (extChartAt (𝓡 3) c ∘ F ∘ (extChartAt (𝓡 3) c).symm) =
-        fun z => z + chartDisplacement_CX3 (I := 𝓡 3) c F z := by
-      funext z; simp [chartDisplacement_CX3]
+        fun z => z + chartDisplacement (I := 𝓡 3) c F z := by
+      funext z; simp [chartDisplacement]
     rw [this]
     exact ((hasFDerivAt_id y).add hu.hasFDerivAt).fderiv
   rw [hfd]
-  change bilinearTensor02_O43 (pullbackForm (pullbackMetricCoefficients H.metric
-      (interiorChart (𝓡 3) ∞ c).symm (y + chartDisplacement_CX3 (I := 𝓡 3) c F y),
-      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y) -
+  change bilinearTensor02 (pullbackForm (pullbackMetricCoefficients H.metric
+      (interiorChart (𝓡 3) ∞ c).symm (y + chartDisplacement (I := 𝓡 3) c F y),
+      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y) -
       pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm y) =
-    bilinearTensor02_O43 (pullbackForm (P' (y + chartDisplacement_CX3 (I := 𝓡 3) c F y),
-      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement_CX3 (I := 𝓡 3) c F) y) - P' y)
+    bilinearTensor02 (pullbackForm (P' (y + chartDisplacement (I := 𝓡 3) c F y),
+      ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y) - P' y)
   rw [h1, h2]
 
-theorem norm_iteratedFDeriv_pair_le_S112 {u : E3 → E3} {x : E3} (hu : ContDiffAt ℝ ∞ u x)
+theorem norm_iteratedFDeriv_pair_le {u : E3 → E3} {x : E3} (hu : ContDiffAt ℝ ∞ u x)
     (hdu : ContDiffAt ℝ ∞ (fderiv ℝ u) x) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (fun y => (u y, fderiv ℝ u y)) x‖ ≤
       ‖iteratedFDeriv ℝ i u x‖ + ‖iteratedFDeriv ℝ (i + 1) u x‖ := by
-  refine (norm_iteratedFDeriv_prodMk_le_S112 hu hdu i).trans ?_
+  refine (norm_iteratedFDeriv_prodMk_le hu hdu i).trans ?_
   rw [norm_iteratedFDeriv_fderiv]
 
-theorem sum_pair_le_S112 (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (hl : l ≤ k) :
+theorem sum_pair_le (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (hl : l ≤ k) :
     ∑ i ∈ Finset.range (l + 1), (a i + a (i + 1)) ≤ 2 * ∑ j ∈ Finset.range (k + 2), a j := by
   rw [Finset.sum_add_distrib]
   have h1 : ∑ i ∈ Finset.range (l + 1), a i ≤ ∑ j ∈ Finset.range (k + 2), a j :=
@@ -80,18 +80,18 @@ theorem sum_pair_le_S112 (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (
     linarith [ha 0]
   linarith
 
-theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
     ∀ (c : H.Carrier) (K : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ), IsCompact K →
       K ⊆ (extChartAt (𝓡 3) c).target → ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → ∀ x ∈ K, (extChartAt (𝓡 3) c).symm x ∈ O →
           F ((extChartAt (𝓡 3) c).symm x) ∈ (extChartAt (𝓡 3) c).source →
-          (∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement_CX3 (I := 𝓡 3) c F) x‖ < δ) →
+          (∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement (I := 𝓡 3) c F) x‖ < δ) →
           ∀ l ≤ k, ‖iteratedFDeriv ℝ l (tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
             ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
               ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft)) x‖ ≤
             C * ∑ l' ∈ Finset.range (k + 2),
-              ‖iteratedFDeriv ℝ l' (chartDisplacement_CX3 (I := 𝓡 3) c F) x‖ := by
+              ‖iteratedFDeriv ℝ l' (chartDisplacement (I := 𝓡 3) c F) x‖ := by
   intro c K k hK hKt
   have hdt : (interiorChart (𝓡 3) ∞ c).target = (extChartAt (𝓡 3) c).target := by
     rw [interiorChart_target, (isOpen_extChartAt_target c).interior_eq]
@@ -101,16 +101,16 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
     contDiffOn_pullback_metric_coefficients H.metric (interiorChart (𝓡 3) ∞ c).open_target
       (interiorChart (𝓡 3) ∞ c).contMDiffOn_invFun
   obtain ⟨r, P', hr, hrU, hP'c, hP'eq⟩ :=
-    exists_cutoff_S112 hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
+    exists_cutoff hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
   have hΘ := thetaS112_contDiff hP'c
-  obtain ⟨M, hM0, hM⟩ := exists_jet_bound_S112 (Z := E3 × (E3 →L[ℝ] E3)) hΘ hK k
+  obtain ⟨M, hM0, hM⟩ := exists_jet_bound (Z := E3 × (E3 →L[ℝ] E3)) hΘ hK k
   choose Cl hCl0 hCl using fun l =>
-    hadamard_jets_S112 (E := E3) (Z := E3 × (E3 →L[ℝ] E3)) K M hM0 l
+    hadamard_jets (E := E3) (Z := E3 × (E3 →L[ℝ] E3)) K M hM0 l
   refine ⟨min (r / 2) (1 / 2), 2 * ∑ l ∈ Finset.range (k + 1), Cl l,
     lt_min (by positivity) (by norm_num),
     mul_nonneg (by norm_num) (Finset.sum_nonneg fun l _ => hCl0 l), ?_⟩
   intro F O hO hF x hxK hxO hxs hjet l hl
-  set u := chartDisplacement_CX3 (I := 𝓡 3) c F with hu_def
+  set u := chartDisplacement (I := 𝓡 3) c F with hu_def
   have hxt : x ∈ (extChartAt (𝓡 3) c).target := hKt hxK
   have hO' : IsOpen (O ∩ F ⁻¹' (extChartAt (𝓡 3) c).source) :=
     hF.continuousOn.isOpen_inter_preimage hO (isOpen_extChartAt_source c)
@@ -121,7 +121,7 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
       (extChartAt (𝓡 3) c).symm ⁻¹' (O ∩ F ⁻¹' (extChartAt (𝓡 3) c).source) with hV₀def
   have hxV₀ : x ∈ V₀ := ⟨hxt, hxO, hxs⟩
   have hu : ContDiffOn ℝ ∞ u V₀ := fun y hy =>
-    (chartDisplacement_contDiffAt_CX3 c hO hF hy.1 hy.2.1 hy.2.2).contDiffWithinAt
+    (chartDisplacement_contDiffAt c hO hF hy.1 hy.2.1 hy.2.2).contDiffWithinAt
   have hdu : ContDiffOn ℝ ∞ (fderiv ℝ u) V₀ := hu.fderiv_of_isOpen hV₀ (by simp)
   have hu0 : ‖u x‖ < min (r / 2) (1 / 2) := by
     simpa [norm_iteratedFDeriv_zero] using hjet 0 (Nat.zero_le _)
@@ -139,7 +139,7 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
   have hζ : ContDiffOn ℝ ∞ ζ V := (hu.mono hVV₀).prodMk (hdu.mono hVV₀)
   have hζ1 : ∀ i ≤ l, ‖iteratedFDeriv ℝ i ζ x‖ ≤ 1 := by
     intro i hi
-    refine (norm_iteratedFDeriv_pair_le_S112 huAt hduAt i).trans ?_
+    refine (norm_iteratedFDeriv_pair_le huAt hduAt i).trans ?_
     have h1 := hjet i (by omega)
     have h2 := hjet (i + 1) (by omega)
     calc
@@ -149,7 +149,7 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           (((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q) :
             TangentSpace (𝓡 3) q →L[ℝ] TangentSpace (𝓡 3) q →L[ℝ] ℝ)).uncurryLeft) =ᶠ[𝓝 x]
-      fun y => thetaS112 P' (y, ζ y) := by
+      fun y => theta P' (y, ζ y) := by
     filter_upwards [hV.mem_nhds hxV] with y hy
     have hycth : y ∈ cthickening r K :=
       mem_cthickening_of_dist_le y x r K hxK (mem_ball.1 hy.2).le
@@ -160,18 +160,18 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
       calc dist (y + u y) x ≤ dist (y + u y) (x + u x) + dist (x + u x) x := dist_triangle _ _ _
         _ ≤ r / 2 + r / 2 := add_le_add h1.le (h2.le.trans (hu0.le.trans hδr))
         _ = r := add_halves r
-    exact model_eq_theta_S112 H c hO hF hy.1.1.1 hy.1.1.2.1 hy.1.1.2.2
+    exact model_eq_theta H c hO hF hy.1.1.1 hy.1.1.2.1 hy.1.1.2.2
       ((hu.differentiableOn (by simp)).differentiableAt (hV₀.mem_nhds hy.1.1)) P'
       (hP'eq y hycth) (hP'eq _ hΨcth)
   rw [(heq.iteratedFDeriv ℝ l).eq_of_nhds]
-  have hmain := hCl l (Tensor0SModel 2 ℝ E3) (thetaS112 P') hΘ (thetaS112_zero P')
+  have hmain := hCl l (Tensor0SModel 2 ℝ E3) (theta P') hΘ (thetaS112_zero P')
     (fun i hi y hy z hz => hM i (by omega) y hy z hz) ζ V hV hζ x hxV hxK hζ1
   refine hmain.trans ?_
   set A : ℝ := ∑ j ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ j u x‖ with hA
   have hA0 : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hsum : ∑ i ∈ Finset.range (l + 1), ‖iteratedFDeriv ℝ i ζ x‖ ≤ 2 * A :=
-    (Finset.sum_le_sum fun i _ => norm_iteratedFDeriv_pair_le_S112 huAt hduAt i).trans
-      (sum_pair_le_S112 (fun j => ‖iteratedFDeriv ℝ j u x‖) (fun _ => norm_nonneg _) hl)
+    (Finset.sum_le_sum fun i _ => norm_iteratedFDeriv_pair_le huAt hduAt i).trans
+      (sum_pair_le (fun j => ‖iteratedFDeriv ℝ j u x‖) (fun _ => norm_nonneg _) hl)
   have hCle : Cl l ≤ ∑ l' ∈ Finset.range (k + 1), Cl l' :=
     Finset.single_le_sum (f := Cl) (fun _ _ => hCl0 _) (Finset.mem_range.2 (by omega))
   calc Cl l * ∑ i ∈ Finset.range (l + 1), ‖iteratedFDeriv ℝ i ζ x‖ ≤ Cl l * (2 * A) :=

@@ -192,7 +192,7 @@ theorem wkpNorm_classicalPartial_le
   have h_ae := chosenWeakPartial_smooth_ae_eq (d := d)
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ_W1 l
   rw [← wkpNorm_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae]
-  exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k ψ l
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k ψ l
 
 private theorem exists_wkpNorm_smul_smooth_le_on_precompact
     (k : ℕ) {Ω : Set EE} (hΩ_open : IsOpen Ω)

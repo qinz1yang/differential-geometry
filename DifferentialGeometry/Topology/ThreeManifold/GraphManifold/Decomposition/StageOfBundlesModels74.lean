@@ -13,9 +13,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsModelsJN74 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsModels : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
@@ -78,16 +78,16 @@ end Setup
 section Components
 
 def baseComponentEquiv74 {B : Type u} [TopologicalSpace B] (S : Set B) :
-    ActualComponent S ≃ ActualComponent (Subtype.val ⁻¹' S : Set (⊤ : TopologicalSpace.Opens B)) :=
-  (actualComponentEquivOfEq_OCL (image_preimage_eq_of_subset
+    Component S ≃ Component (Subtype.val ⁻¹' S : Set (⊤ : TopologicalSpace.Opens B)) :=
+  (actualComponentEquivOfEq (image_preimage_eq_of_subset
     (fun c _ => ⟨⟨c, TopologicalSpace.Opens.mem_top c⟩, rfl⟩) :
       Subtype.val '' (Subtype.val ⁻¹' S : Set (⊤ : TopologicalSpace.Opens B)) = S).symm).trans
-    (actualComponentEquiv_OCL Subtype.val
+    (actualComponentEquiv Subtype.val
       (⊤ : TopologicalSpace.Opens B).isOpen.isOpenEmbedding_subtypeVal.isEmbedding _).symm
 
 theorem baseComponentEquiv74_val {B : Type u} [TopologicalSpace B] (S : Set B)
-    (C : ActualComponent S) : (baseComponentEquiv74 S C).1 = Subtype.val ⁻¹' C.1 := by
-  change Subtype.val ⁻¹' (actualComponentEquivOfEq_OCL _ C).1 = _
+    (C : Component S) : (baseComponentEquiv74 S C).1 = Subtype.val ⁻¹' C.1 := by
+  change Subtype.val ⁻¹' (actualComponentEquivOfEq _ C).1 = _
   rw [actualComponentEquivOfEq_OCL_val]
 
 def frontierTopEquiv74 {B : Type u} [TopologicalSpace B] (S : Set B) :
@@ -121,7 +121,7 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimStage74 W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-theorem wholeComponent_ofBundles74 (C' : ActualComponent P.cbase) :
+theorem wholeComponent_ofBundles74 (C' : Component P.cbase) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).wholeComponent
       (baseComponentEquiv74 P.cbase C') = P.wholeComponent C' := by
   have hv := Set.ext_iff.1 (baseComponentEquiv74_val P.cbase C')
@@ -133,7 +133,7 @@ theorem wholeComponent_ofBundles74 (C' : ActualComponent P.cbase) :
     exact ⟨⟨y.1, (EdgeStage74.ofBundle74 P).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, ⟨(hv _).2 h1, h2⟩, rfl⟩
 
-theorem wholeVertical_ofBundles74 (C' : ActualComponent P.cbase) :
+theorem wholeVertical_ofBundles74 (C' : Component P.cbase) :
     (edgeBundleOfBundles74 Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).wholeVertical
       (baseComponentEquiv74 P.cbase C') = P.wholeVertical C' := by
   have hv := Set.ext_iff.1 (baseComponentEquiv74_val P.cbase C')
@@ -242,4 +242,4 @@ def edgeModels_ofBundles74 (M : EdgeComponentModels P) :
 
 end Models
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

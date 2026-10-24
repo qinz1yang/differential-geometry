@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace CircleChart
 
-theorem isCompact_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
+theorem isCompact_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
   set f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
     c.contMDiffOn_coord.continuousOn 100
@@ -56,11 +56,11 @@ theorem isCompact_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100)
   rw [← heq]
   exact (c.isProperMap.isCompact_preimage hK).image continuous_subtype_val
 
-theorem closedSlab_subset_ball_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
+theorem closedSlab_subset_ball (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} ⊆ ball c.center 102 :=
   fun x hx => c.enclosure x hx.1 (hx.2.trans_lt ha)
 
-theorem coord_image_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
+theorem coord_image_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     c.coord '' {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} = closedBall 0 a := by
   ext w
   constructor
@@ -73,16 +73,16 @@ theorem coord_image_closedSlab_FPRE (c : CircleChart I M) {a : ℝ} (ha : a < 10
     have hu' : c.coord u.1 = w := congrArg Subtype.val hu
     exact ⟨u.1, ⟨u.2.1, by rw [hu']; exact hw⟩, hu'⟩
 
-theorem gaf07_slab_buffer_FPRE (c : CircleChart I M) :
+theorem slab_buffer (c : CircleChart I M) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ 401 / 100} ∧
       {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ 401 / 100} ⊆ ball c.center 102 ∧
       IsOpen {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ < 5} ∧
       ∃ δ, 0 < δ ∧ cthickening δ {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ 401 / 100} ⊆
         {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ < 5} := by
-  have hQ := c.isCompact_closedSlab_FPRE (a := 401 / 100) (by norm_num)
+  have hQ := c.isCompact_closedSlab (a := 401 / 100) (by norm_num)
   have hY : IsOpen {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ < 5} :=
     (c.contMDiffOn_coord.continuousOn.norm).isOpen_inter_preimage isOpen_ball isOpen_Iio
-  refine ⟨hQ, c.closedSlab_subset_ball_FPRE (by norm_num), hY, ?_⟩
+  refine ⟨hQ, c.closedSlab_subset_ball (by norm_num), hY, ?_⟩
   exact hQ.exists_cthickening_subset_open hY fun x hx => ⟨hx.1, by linarith [hx.2]⟩
 
 end CircleChart
@@ -109,7 +109,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 namespace SlimChart
 
-theorem isCompact_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
+theorem isCompact_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
   set f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
@@ -141,12 +141,12 @@ theorem isCompact_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
   rw [← heq]
   exact (c.isProperMap.isCompact_preimage hK).image continuous_subtype_val
 
-theorem closedSlab_subset_ball_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
+theorem closedSlab_subset_ball (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a ≤ 905 * 10 ^ 3 * Δ) :
     {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} ⊆ ball p (91 / 100 * (10 ^ 6 * Δ)) :=
   fun x hx => c.enclosure x hx.1 (hx.2.trans ha)
 
-theorem coord_image_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
+theorem coord_image_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     (ha : a ≤ 905 * 10 ^ 3 * Δ) :
     c.coord '' {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} = Icc (-a) a := by
   ext t
@@ -157,7 +157,7 @@ theorem coord_image_closedSlab_FPRE (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     obtain ⟨x, hx, hxt⟩ := c.surjective ⟨by linarith [ht.1], ht.2.trans ha⟩
     exact ⟨x, ⟨hx, by rw [hxt]; exact abs_le.mpr ht⟩, hxt⟩
 
-theorem gaf07_slab_buffer_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
+theorem slab_buffer (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ∧
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ⊆
         ball p (91 / 100 * (10 ^ 6 * Δ)) ∧
@@ -165,10 +165,10 @@ theorem gaf07_slab_buffer_FPRE (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) 
       ∃ δ, 0 < δ ∧
         cthickening δ {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ 401 / 100 * (10 ^ 5 * Δ)} ⊆
           {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| < 5 * (10 ^ 5 * Δ)} := by
-  have hQ := c.isCompact_closedSlab_FPRE (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith)
+  have hQ := c.isCompact_closedSlab (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith)
   have hY : IsOpen {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| < 5 * (10 ^ 5 * Δ)} :=
     (c.lipschitz.continuous.abs.continuousOn).isOpen_inter_preimage isOpen_ball isOpen_Iio
-  refine ⟨hQ, c.closedSlab_subset_ball_FPRE (by nlinarith), hY, ?_⟩
+  refine ⟨hQ, c.closedSlab_subset_ball (by nlinarith), hY, ?_⟩
   exact hQ.exists_cthickening_subset_open hY fun x hx => ⟨hx.1, by nlinarith [hx.2]⟩
 
 end SlimChart

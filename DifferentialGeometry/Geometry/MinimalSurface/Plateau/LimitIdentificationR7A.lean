@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem limit_identification_chain_R7A [T3Space M]
+theorem limit_identification_chain [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -43,15 +43,15 @@ theorem limit_identification_chain_R7A [T3Space M]
   have hfin : IntegrableOn (diskMapEnergyDensity G (diskExtension w)) (Metric.closedBall 0 1) :=
     integrable_diskMapEnergyDensity G hL
   have hAn : Tendsto (fun n => riemannianDiskArea (Gn n) q) atTop
-      (𝓝 (riemannianDiskArea G q)) := area_tendsto_of_metric_tendsto_R7A hrel hqB hq.integrableArea
+      (𝓝 (riemannianDiskArea G q)) := area_tendsto_of_metric_tendsto hrel hqB hq.integrableArea
   have hle_n : ∀ n, riemannianDiskArea (Gn n) (u n) ≤ riemannianDiskArea (Gn n) q :=
-    area_le_common_competitor_R7A hq hQ hu
+    area_le_common_competitor hq hQ hu
   have hint : ∀ n, IntegrableOn (riemannianAreaDensity (Gn n) (diskExtension (u n)))
       (Metric.closedBall (0 : ℂ) 1) := fun n => (hu n).integrableArea
   have hup : ∀ c, riemannianDiskArea G q < c →
       IntegrableOn (riemannianAreaDensity G (diskExtension w)) (Metric.closedBall (0 : ℂ) 1) ∧
         riemannianDiskArea G w ≤ c := fun c hc =>
-    area_lsc_of_bound_R7A hrel huB hCk hint
+    area_lsc_of_bound hrel huB hCk hint
       (((tendsto_order.1 hAn).2 c hc).mono fun n hn => (hle_n n).trans hn.le)
   have hwA : riemannianDiskArea G w ≤ riemannianDiskArea G q :=
     le_of_forall_gt_imp_ge_of_dense fun c hc => (hup c hc).2
@@ -66,7 +66,7 @@ theorem limit_identification_chain_R7A [T3Space M]
   · rcases lt_or_ge c 0 with hc0 | hc0
     · exact Eventually.of_forall fun n => hc0.trans_le (riemannianDiskArea_nonneg _ _)
     · have hwint := (hup _ (lt_add_one _)).1
-      have hlsc := area_lsc_R7A hrel huB hCk hint
+      have hlsc := area_lsc hrel huB hCk hint
       rw [← ofReal_integral_eq_lintegral_ofReal hwint
         (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)] at hlsc
       have hApos : 0 < riemannianDiskArea G q := hc0.trans_lt hc
@@ -79,7 +79,7 @@ theorem limit_identification_chain_R7A [T3Space M]
       exact (ENNReal.ofReal_lt_ofReal_iff'.mp hn).1
   · exact ((tendsto_order.1 hAn).2 c hc).mono fun n hn => (hle_n n).trans_lt hn
 
-theorem eventually_of_subseq_R7A {P : ℕ → Prop}
+theorem eventually_of_subseq {P : ℕ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ k in atTop, P (φ (ψ k))) :
     ∀ᶠ n in atTop, P n := by
   by_contra hne
@@ -89,7 +89,7 @@ theorem eventually_of_subseq_R7A {P : ℕ → Prop}
   obtain ⟨k, hk⟩ := hk.exists
   exact hφP (ψ k) hk
 
-theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
+theorem varying_metric_compactness_of_subsequence [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -142,14 +142,14 @@ theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
     have hrel' : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
         |(Gn (φ (ψ k))).inner x v v - G.inner x v v| ≤ ε * G.inner x v v := fun ε hε =>
       hat.eventually (hrel ε hε)
-    obtain ⟨hM, -, hT⟩ := limit_identification_chain_R7A (u := fun k => u (φ (ψ k)))
+    obtain ⟨hM, -, hT⟩ := limit_identification_chain (u := fun k => u (φ (ψ k)))
       (Gn := fun k => Gn (φ (ψ k))) hrel' hΓ hq hQ hqB (fun k => hu _) (fun k => huB _)
       hwi hwconf hwharm hwtr hCk
     have hθw : ∀ j, diskTrace w (θ j) = Γ (θ j) := by
       intro j
       by_contra hne
       have hne' : riemannianEDistOf G (w (diskBoundary (θ j))) (Γ (θ j)) ≠ 0 := fun h0 =>
-        hne (eq_of_riemannianEDistOf_eq_zero_R8 G h0)
+        hne (eq_of_riemannianEDistOf_eq_zero G h0)
       obtain ⟨k, hk⟩ := (hC0 _ (pos_iff_ne_zero.mpr hne')).exists
       have hk' := hk (diskBoundary (θ j))
       have hu0 : u (φ (ψ k)) (diskBoundary (θ j)) = Γ (θ j) := huθ _ j
@@ -158,23 +158,23 @@ theorem varying_metric_compactness_of_subsequence_R7A [T3Space M]
     have hwq : w = q := huniq w hM hθw
     rw [hwq] at hC0 hCk
     exact ⟨ψ, hψ, hC0, hCk, hT⟩
-  refine ⟨fun ε hε => eventually_of_subseq_R7A fun φ hφ => ?_, fun p Kc hKc hKs => ⟨?_, ?_⟩, ?_⟩
+  refine ⟨fun ε hε => eventually_of_subseq fun φ hφ => ?_, fun p Kc hKc hKs => ⟨?_, ?_⟩, ?_⟩
   · obtain ⟨ψ, hψ, hC0, -, -⟩ := key φ hφ
     exact ⟨ψ, hψ, hC0 ε hε⟩
-  · refine eventually_of_subseq_R7A fun φ hφ => ?_
+  · refine eventually_of_subseq fun φ hφ => ?_
     obtain ⟨ψ, hψ, -, hCk, -⟩ := key φ hφ
     exact ⟨ψ, hψ, (hCk p Kc hKc hKs).1⟩
   · intro k U hU
-    refine eventually_of_subseq_R7A fun φ hφ => ?_
+    refine eventually_of_subseq fun φ hφ => ?_
     obtain ⟨ψ, hψ, -, hCk, -⟩ := key φ hφ
     exact ⟨ψ, hψ, (hCk p Kc hKc hKs).2 k U hU⟩
   · rw [Metric.tendsto_nhds]
     intro ε hε
-    refine eventually_of_subseq_R7A fun φ hφ => ?_
+    refine eventually_of_subseq fun φ hφ => ?_
     obtain ⟨ψ, hψ, -, -, hT⟩ := key φ hφ
     exact ⟨ψ, hψ, Metric.tendsto_nhds.mp hT ε hε⟩
 
-theorem second_trim_regular_collar_of_subsequence_R7A [T3Space M]
+theorem second_trim_regular_collar_of_subsequence [T3Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -212,9 +212,9 @@ theorem second_trim_regular_collar_of_subsequence_R7A [T3Space M]
         affineSubdisk (u n) 0 s z = affineSubdisk (u n) 0 s w → z = w) ∧
       IsSmoothEmbeddedLoop (E := E) (diskTrace (affineSubdisk (u n) 0 s)) ∧
       IsMorreyDisk (Gn n) (diskTrace (affineSubdisk (u n) 0 s)) (affineSubdisk (u n) 0 s) := by
-  obtain ⟨hC0, hCk, -⟩ := varying_metric_compactness_of_subsequence_R7A hrel hΓ hq hQ hqB θ huniq
+  obtain ⟨hC0, hCk, -⟩ := varying_metric_compactness_of_subsequence hrel hΓ hq hQ hqB θ huniq
     hu huθ huB hsub
-  exact second_trim_regular_collar_R8 hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
+  exact second_trim_regular_collar hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
 
 end DifferentialGeometry.Geometry
 

@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricHorizons
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -48,7 +51,7 @@ theorem finite_geometric_horizon_of_production
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent := by
+        DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent := by
   classical
   obtain ⟨c,hc,hscalar0⟩ := initial_scalar_barrier_for_stage P g
   obtain ⟨p₀,v,Inv,hv,hInv,hstep⟩ := hproduce B hB
@@ -179,7 +182,7 @@ theorem finite_geometric_horizon_of_production
     refine ⟨J,A,p J hJ,hJB,?_,hrecords J hJ,hbfr J hJ,hctrl J hJ,?_⟩
     · exact ⟨hJ.1,((InitialIdentification.atZero P g).map_of_stageZero_heq _ _).symm⟩
     · intro i
-      exact DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (J.coreEvent i).toMetricCutCapEvent
+      exact DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry (J.coreEvent i).toMetricCutCapEvent
         (hbfr J hJ i) (hctrl J hJ i)
   · let K := J.extendHorizon B hJB G hG
     let A := (InitialIdentification.atZero P g).ofStageZero
@@ -190,7 +193,7 @@ theorem finite_geometric_horizon_of_production
       exact GeometricCutoffRecord.extendHorizon B hJB G hG
         (Classical.choice (hrecords J hJ) i)
     · intro i
-      exact DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry (K.coreEvent i).toMetricCutCapEvent
+      exact DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry (K.coreEvent i).toMetricCutCapEvent
         (hbfr J hJ i) (hctrl J hJ i)
 
 theorem finite_geometric_horizon
@@ -203,7 +206,7 @@ theorem finite_geometric_horizon
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+        DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon_of_production P g (geometric_horizon_production P g hcn) B hB
 
 end

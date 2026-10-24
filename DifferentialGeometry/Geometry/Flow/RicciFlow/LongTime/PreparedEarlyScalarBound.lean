@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FiniteHistorySeedBoundCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -60,7 +62,7 @@ private theorem early_tower_slice_transport_CXSP
       ((R.sliceMetric_heq uK).trans ((T.history N).restrict_sliceMetric tN uL))
   exact early_metric_points_transport_CXSP e hm p x
 
-theorem exists_prepared_early_scalar_bound_CXSP
+theorem exists_prepared_early_scalar_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -74,7 +76,7 @@ theorem exists_prepared_early_scalar_bound_CXSP
             metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ K * (r ^ 2)⁻¹ := by
   rw [hTower]
   let V := (S.observation N).history
-  obtain ⟨r0, K, hr0, hK, hfinite⟩ := exists_finite_history_low_base_scalar_bound_CXSP
+  obtain ⟨r0, K, hr0, hK, hfinite⟩ := exists_finite_history_low_base_scalar_bound
     V (S.observation N).initial (S.observation N).parameters (S.observation N).records
     (S.observation N).kappa C.epsilon (S.observation N).kappa_pos C.epsilon_pos
     (S.observation N).noncollapsed A hA
@@ -95,7 +97,7 @@ theorem exists_prepared_early_scalar_bound_CXSP
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hseed := (le_abs_self _).trans
-    (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hpmem)
+    (hasSmallParabolicCurvature_scalar_abs_le hsmall hpmem)
   let T := S.tower.toObservationTower
   let tN : Icc (0 : ℝ) V.horizon :=
     ⟨t, t.2.1, by change (t : ℝ) ≤ (N : ℝ); exact htN⟩

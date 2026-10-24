@@ -35,15 +35,6 @@ private lemma isOpen_interior_M : IsOpen (I.interior M) :=
   I.isOpen_interior (M := M) (n := ∞)
     (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
-lemma Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : Continuous f) (hcs : HasCompactSupport f) :
-    Integrable f (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
-  exact hf.integrable_of_hasCompactSupport hcs
-
 lemma tangentSectionAction_continuous_of_interior_support
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)

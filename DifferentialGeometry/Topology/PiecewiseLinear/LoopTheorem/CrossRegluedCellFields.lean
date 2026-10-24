@@ -4,10 +4,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+private theorem exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {p : Y → Z} (hp : IsLocallyInjective p) {f : X → Y} {s : Set X} {x : X}
+    (hf : ContinuousWithinAt f s x) (hinj : InjOn f s) (_hx : x ∈ s) :
+    ∃ U, U ⊆ s ∧ U ∈ nhdsWithin x s ∧ InjOn (p ∘ f) U := by
+  obtain ⟨U, hU, hxU, hinjU⟩ := hp (f x)
+  refine ⟨s ∩ f ⁻¹' U, inter_subset_left, Filter.inter_mem self_mem_nhdsWithin
+    (hf.preimage_mem_nhdsWithin (hU.mem_nhds hxU)), ?_⟩
+  intro a ha b hb hab
+  apply hinj ha.1 hb.1
+  exact hinjU ha.2 hb.2 hab
 
 universe u
 
@@ -345,16 +358,39 @@ theorem NormalSingularCellData.exists_mem_nhdsWithin_injOn_of_eqOn_comp
     {x : EuclideanSpace ℝ (Fin 2)} (hS : S ∈ 𝓝[G.domain] x) (hxS : x ∈ S)
     (hcont : ContinuousWithinAt φ S x) (hmaps : MapsTo φ S D.domain) (hinj : InjOn φ S)
     (heq : EqOn G (D ∘ φ) S) : ∃ V ∈ 𝓝[G.domain] x, InjOn (⇑G) V := by
-  obtain ⟨U, hU, hinjU⟩ := hD.locallyInjective (φ x) (hmaps hxS)
-  have hpre : φ ⁻¹' U ∈ 𝓝[S] x := hcont.tendsto_nhdsWithin hmaps hU
-  refine ⟨S ∩ φ ⁻¹' U, mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin
-    (Filter.inter_mem self_mem_nhdsWithin hpre) hS, ?_⟩
-  intro w hw z hz hwz
-  apply hinj hw.1 hz.1
-  apply hinjU hw.2 hz.2
-  have h₁ : ⇑G w = ⇑D (φ w) := heq hw.1
-  have h₂ : ⇑G z = ⇑D (φ z) := heq hz.1
-  rw [← h₁, ← h₂, hwz]
+  classical
+  let p : D.domain → M := fun y => D.toFun (y : EuclideanSpace ℝ (Fin 2))
+  have hp : IsLocallyInjective p := by
+    intro y
+    obtain ⟨U, hU, hUinj⟩ := hD.locallyInjective (y : EuclideanSpace ℝ (Fin 2)) y.2
+    rw [mem_nhdsWithin] at hU
+    obtain ⟨V, hVopen, hyV, hVsub⟩ := hU
+    refine ⟨Subtype.val ⁻¹' V, hVopen.preimage continuous_subtype_val, hyV, ?_⟩
+    intro a ha b hb hab
+    apply Subtype.ext
+    exact hUinj (hVsub ⟨ha, a.2⟩) (hVsub ⟨hb, b.2⟩) hab
+  let φ' : EuclideanSpace ℝ (Fin 2) → D.domain :=
+    fun y => if hy : y ∈ S then ⟨φ y, hmaps hy⟩ else ⟨φ x, hmaps hxS⟩
+  have hφ'eq : (fun y => (φ' y : D.domain).val) =ᶠ[𝓝[S] x] φ := by
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    simp only [φ', dite_eq_left hy]
+  have hcont' : ContinuousWithinAt φ' S x := by
+    rw [ContinuousWithinAt, tendsto_subtype_rng]
+    have hφx : (φ' x : D.domain).val = φ x := by
+      simp only [φ', dite_eq_left hxS]
+    rw [hφx]
+    exact hcont.congr' hφ'eq.symm
+  have hinj' : InjOn φ' S := by
+    intro a ha b hb hab
+    apply hinj ha hb
+    have hval : (φ' a : D.domain).val = (φ' b : D.domain).val := congrArg Subtype.val hab
+    simpa only [φ', dite_eq_left ha, dite_eq_left hb] using hval
+  obtain ⟨V, hVS, hV, hinjV⟩ :=
+    exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt hp hcont' hinj' hxS
+  refine ⟨V, mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin hV hS, ?_⟩
+  exact InjOn.congr hinjV (fun y hy => by
+    simp only [Function.comp_apply, p, φ', dite_eq_left (hVS hy)]
+    exact (heq (hVS hy)).symm)
 
 theorem NormalSingularCellData.doublePointSet_crossReglued_eq
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}

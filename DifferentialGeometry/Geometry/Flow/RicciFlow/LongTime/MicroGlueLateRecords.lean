@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -386,7 +388,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
     rw [hxz, ← hzc, ← hΦz, riemannianEDistOf_comm]
     rw [hexp] at hz''
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     refine hz''.le.trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_left hmono (Real.exp_pos _).le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
@@ -403,7 +405,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_O3
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hj, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_O3L
+theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
     (H : RetainedCoreHistory.{u})
     {p : CutoffParameters}
     (T₀ : ℝ)
@@ -502,7 +504,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_O
   subst hk
   intro j hj z hz
   by_contra hne
-  exact hnot (capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_O3L H T₀ records
+  exact hnot (capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last H T₀ records
     hcan hscale hacc hphi hpinch hut hT₀u h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ hwin)
 
@@ -515,7 +517,7 @@ private theorem sum_range_ite_add_O3L {Nc N : ℕ} (a b : ℕ → ℝ) :
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
-theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_O3L
+theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -928,7 +930,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
     exact rebase_lam_bound_O3L hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
-  have htr (n : ℕ) := chain_traces_of_not_capWindowPoint_of_incomingSlab_O3L
+  have htr (n : ℕ) := chain_traces_of_not_capWindowPoint_of_incomingSlab
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (T₀ n) (hT₀ n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (hpinch n) (hpinchG n) (hslabs n) (hder n) le_rfl (hradius n) (y n) (hnot n) (pc n)
     (fun _ => localPropagationRadius Cgrad /
@@ -1021,7 +1023,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
   exact false_of_counterexample_scalar_bound_O3L hK1 (hRpos n) (hQy n) (hQK n)
     hceil hle (hbad n)
 
-theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late_O3L
+theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
@@ -1097,7 +1099,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late_O3L
     z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
-theorem chain_traces_of_not_capWindowPoint_of_closedSlab_O3L
+theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
     (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -1363,7 +1365,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
     exact rebase_lam_bound_O3L hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
-  have htr (n : ℕ) := chain_traces_of_not_capWindowPoint_of_closedSlab_O3L
+  have htr (n : ℕ) := chain_traces_of_not_capWindowPoint_of_closedSlab
     (H n) (hend n) (S n) (hS n) (T₀ n) (hT₀ n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (hpinch n) (hpinchS n) (hslabs n) (hder n) le_rfl (hradius n) (y n) (hnot n) (pc n)
     (fun _ => localPropagationRadius Cgrad /
@@ -1539,7 +1541,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
       mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith only [hQy n, hRyn])
     nlinarith only [h1, hle, hbig, hK1, hRyn, hn1]
 
-theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late_O3L
+theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :

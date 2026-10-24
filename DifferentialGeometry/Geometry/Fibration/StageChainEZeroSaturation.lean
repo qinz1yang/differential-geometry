@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem frontier_disjoint_iUnion_ZSP35 {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
+theorem frontier_disjoint_iUnion {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
     (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) :
     (∀ i, frontier (Zs i) ⊆ (interior (⋃ i, Zs i))ᶜ) ∧
@@ -64,86 +64,86 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02ChainE.zsp03_face_saturated_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.face_saturated
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw} (hεr : εr < 1 / 2) (st : Fin 3)
     {k : P.zero.finite_centres.toFinset} {p q : X}
     (hpq : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E p) =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E q)) :
-    p ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ↔
-      q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
-  rw [(Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1]
-  exact (Ĉ.toChain.zero_face_saturated_ZSP35 st k hpq).2.1
+    p ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ↔
+      q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := by
+  rw [(Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1]
+  exact (Ĉ.toChain.zero_face_saturated st k hpq).2.1
 
-theorem Gaf02ChainE.zsp03_whole_fibre_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.whole_fibre
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) {p : X}
-    (hp : p ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) :
+    (hp : p ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) :
     (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E q)) ⁻¹'
         {(gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E p)} ⊆
-      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := fun _ hq =>
-  (Gaf02ChainE.zsp03_face_saturated_ZSP35 (Ĉ := Ĉ) (k := k) hεr st
+      frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := fun _ hq =>
+  (Collapse.Gaf02ChainE.face_saturated (Ĉ := Ĉ) (k := k) hεr st
     (show _ = _ from hq.symm)).mp hp
 
-theorem Gaf02ChainEJA.zsp03_circle_fibre_ZSP35 {cadj : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainEJA.circle_fibre {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) :
+    (hw : w ∈ C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) :
     ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
         interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∨
+          zspDomain P.toLocalChartFamily P.zero k C.E) ∨
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
         (interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ) ∧
+          zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ) ∧
     ∀ k : P.zero.finite_centres.toFinset,
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ∩
-          frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)).Nonempty →
+          frontier (zspDomain P.toLocalChartFamily P.zero k C.E)).Nonempty →
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
-          frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
+          frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
-      IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := fun k =>
-    (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion_ZSP35
-    (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
-    hclk (fun k k' hkk => C.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)
+      IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
+    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion
+    (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
+    hclk (fun k k' hkk => C.toGaf02ChainE.disjoint hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
   have hcon : IsConnected
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w}) :=
-    (Gaf02ChainE.gaf07_circle_whole_fibre_GAFC C.toGaf02ChainE C.c_two_lt hβ hd w hw.1 i hi.1
+    (Gaf02ChainE.circle_whole_fibre C.toGaf02ChainE C.c_two_lt hβ hd w hw.1 i hi.1
         hi.2).2.2.2
   have hsat : ∀ k : P.zero.finite_centres.toFinset,
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ∩
-          frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)).Nonempty →
+          frontier (zspDomain P.toLocalChartFamily P.zero k C.E)).Nonempty →
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
-          frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
+          frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
     rintro k ⟨p, hpF, hp⟩ q hq
     have hpq : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q) :=
       (show _ = w from hpF).trans (show _ = w from hq).symm
-    exact (Gaf02ChainE.zsp03_face_saturated_ZSP35 (Ĉ := C.toGaf02ChainE) (k := k) hεr 0
+    exact (Gaf02ChainE.face_saturated (Ĉ := C.toGaf02ChainE) (k := k) hεr 0
       hpq).mp hp
   refine ⟨?_, hsat⟩
   by_cases hmeet : ∃ k : P.zero.finite_centres.toFinset,
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ∩
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)).Nonempty
+        frontier (zspDomain P.toLocalChartFamily P.zero k C.E)).Nonempty
   · obtain ⟨k, hk⟩ := hmeet
     exact Or.inr ((hsat k hk).trans (hfrk k))
   · push Not at hmeet
     have hF : (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
         interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∪
+          zspDomain P.toLocalChartFamily P.zero k C.E) ∪
         (closure (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ := by
+          zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ := by
       intro x hx
       by_cases hxi : x ∈ interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
+          zspDomain P.toLocalChartFamily P.zero k C.E)
       · exact Or.inl hxi
       · refine Or.inr fun hxc => ?_
         have hxf : x ∈ frontier (⋃ k : P.zero.finite_centres.toFinset,
-            zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := ⟨hxc, hxi⟩
+            zspDomain P.toLocalChartFamily P.zero k C.E) := ⟨hxc, hxi⟩
         rw [hfrU] at hxf
         obtain ⟨k, hk⟩ := mem_iUnion.mp hxf
         have hne := hmeet k
@@ -155,53 +155,53 @@ theorem Gaf02ChainEJA.zsp03_circle_fibre_ZSP35 {cadj : ℝ}
     · exact Or.inl h
     · exact Or.inr (h.trans (compl_subset_compl.mpr interior_subset_closure))
 
-theorem Gaf02ChainEJA.zsp03_circle_saturated_ZSP35 {cadj : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainEJA.circle_saturated {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) :
     (∀ p q : X, (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p ∈
-        (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) → (fun p =>
+        (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) → (fun p =>
             (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p = (fun p =>
                 (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) q →
       (p ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ ↔ q ∈ (interior (⋃ k :
+          zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ↔ q ∈ (interior (⋃ k :
               P.zero.finite_centres.toFinset,
-                  zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ)) ∧
+                  zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ)) ∧
     (interior (⋃ k : P.zero.finite_centres.toFinset,
-        zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
-            P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' (C.toChain.finalBase_BAS 0
-                ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) =
+        zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
+            P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' (C.toChain.finalBase 0
+                ∩ gaf07CircleRatio P.toLocalChartPackets) =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
-          (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) ∩ (fun p =>
+          (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) ∩ (fun p =>
               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' ((fun p =>
                   (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) '' ((interior
                       (⋃ k : P.zero.finite_centres.toFinset,
-                          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p =>
+                          zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p =>
                               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))
-                                  ⁻¹' (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47
+                                  ⁻¹' (C.toChain.finalBase 0 ∩ gaf07CircleRatio
                                       P.toLocalChartPackets))) ∧
     IsClosed ((↑) ⁻¹' ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))
         '' ((interior (⋃ k : P.zero.finite_centres.toFinset,
-            zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
+            zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
                 P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
-                    (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets))) :
-                        Set ↥(C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47
+                    (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets))) :
+                        Set ↥(C.toChain.finalBase 0 ∩ gaf07CircleRatio
                             P.toLocalChartPackets)) := by
   have hsat : ∀ p q : X,
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p ∈
-          (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) → (fun p =>
+          (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) → (fun p =>
               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p = (fun p =>
                   (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) q →
       (p ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ ↔ q ∈ (interior (⋃ k :
+          zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ↔ q ∈ (interior (⋃ k :
               P.zero.finite_centres.toFinset,
-                  zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ) := by
+                  zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ) := by
     intro p q hp hpq
     have hpF : p ∈ (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
         {(fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p} := rfl
     have hqF : q ∈ (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
         {(fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p} := hpq.symm
-    rcases (C.zsp03_circle_fibre_ZSP35 hβ hd hεr hp).1 with h | h
+    rcases (C.circle_fibre hβ hd hεr hp).1 with h | h
     · exact ⟨fun h' => absurd (h hpF) h', fun h' => absurd (h hqF) h'⟩
     · exact ⟨fun _ => h hqF, fun _ => h hpF⟩
   refine ⟨hsat, ?_, ?_⟩
@@ -211,12 +211,12 @@ theorem Gaf02ChainEJA.zsp03_circle_saturated_ZSP35 {cadj : ℝ}
       exact ⟨hpX, p, ⟨hp, hpX⟩, rfl⟩
     · rintro ⟨hpX, q, ⟨hq, hqX⟩, hqp⟩
       exact ⟨(hsat q p hqX hqp).mp hq, hpX⟩
-  · have hprop := (C.toChain.gaf07_proper_G47 0 (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47
+  · have hprop := (C.toChain.proper 0 (C.toChain.finalBase 0 ∩ gaf07CircleRatio
       P.toLocalChartPackets)).1
     have hcl : IsClosed {x : (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
-        (C.E p)) ⁻¹' (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) | (x
+        (C.E p)) ⁻¹' (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) | (x
             : X) ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
-                zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))ᶜ} :=
+                zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ} :=
       isOpen_interior.isClosed_compl.preimage continuous_subtype_val
     convert hprop.isClosedMap _ hcl using 1
     ext ⟨w, hw⟩
@@ -226,17 +226,17 @@ theorem Gaf02ChainEJA.zsp03_circle_saturated_ZSP35 {cadj : ℝ}
     · rintro ⟨⟨p, hpX⟩, hp, hpw⟩
       exact ⟨p, ⟨hp, hpX⟩, congrArg Subtype.val hpw⟩
 
-theorem Gaf02ChainE.zsp05_closed_zero_component_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02ChainE.closed_zero_component {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    {Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw}
+    {Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw}
     (hεr : εr < 1 / 2) {k : P.zero.finite_centres.toFinset} :
-    frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) = ∅ ↔
-      zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E = univ := by
+    frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) = ∅ ↔
+      zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ := by
   constructor
   · intro h0
-    rw [(Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1] at h0
-    rcases (Ĉ.zsp02_types_ZSP35 hεr k).2.2.1 with ⟨-, hu⟩ | ⟨⟨e1⟩⟩ | ⟨⟨e1⟩⟩
+    rw [(Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1] at h0
+    rcases (Ĉ.zeroDomain_types hεr k).2.2.1 with ⟨-, hu⟩ | ⟨⟨e1⟩⟩ | ⟨⟨e1⟩⟩
     · exact hu
     · obtain ⟨x, hx⟩ := (NormedSpace.sphere_nonempty (x := (0 : E3)) (r := 1)).mpr zero_le_one
       exact (Set.eq_empty_iff_forall_notMem.mp h0 _ (e1.symm ⟨x, hx⟩).2).elim

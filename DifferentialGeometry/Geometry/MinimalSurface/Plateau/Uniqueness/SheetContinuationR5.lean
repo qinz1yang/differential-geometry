@@ -17,7 +17,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem integrableOn_density_of_bounded_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem integrableOn_density_of_bounded (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {C : ℝ≥0}
     (hU : ∀ x y, riemannianEDistOf g (U x) (U y) ≤ (C : ℝ≥0∞) * edist x y)
     {s : Set ℂ} (hs : Bornology.IsBounded s) : IntegrableOn (riemannianAreaDensity g U) s := by
@@ -25,7 +25,7 @@ theorem integrableOn_density_of_bounded_R5 (g : SmoothRiemannianMetric 𝓘(ℝ,
     isFiniteMeasure_restrict.mpr hs.measure_lt_top.ne
   exact integrableOn_riemannianAreaDensity_of_lipschitz g hU s
 
-theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem proper_sheet_continuation {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -56,22 +56,22 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   set Ω : Set ℂ := {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) ∧
       ∃ W : ℂ, ‖W‖ < r ∧ U z = V W ∧ Filter.map U (𝓝 z) = Filter.map V (𝓝 W)} with hΩ
-  set φ := sheetPartner_R5 u q with hφ
+  set φ := sheetPartner u q with hφ
   have hr0 : 0 < r := lt_of_le_of_lt (norm_nonneg _) hW₀
   have hr1' : r ≤ 1 := hr1.le
-  have hRo : IsOpen R := isOpen_morrey_regular_R5 hu hΓ
-  have hBc : (ball (0 : ℂ) 1 \ R).Countable := countable_morrey_branch_R5 hu hΓ
-  have hRc : IsPreconnected R := isPreconnected_morrey_regular_R5 hu hΓ
+  have hRo : IsOpen R := isOpen_morrey_regular hu hΓ
+  have hBc : (ball (0 : ℂ) 1 \ R).Countable := countable_morrey_branch hu hΓ
+  have hRc : IsPreconnected R := isPreconnected_morrey_regular hu hΓ
   have hUc : Continuous U := u.continuous.comp diskRetraction_lipschitz.continuous
   have hVc : Continuous V := q.continuous.comp diskRetraction_lipschitz.continuous
   have hprops := fun z (hz : z ∈ Ω) =>
-    sheetInside_props_R5 hu hq hVrank hcoin hr1' hRo hz
+    sheetInside_props hu hq hVrank hcoin hr1' hRo hz
   have hφΩ : ∀ z ∈ Ω, ‖φ z‖ < r ∧ U z = V (φ z) ∧
       Filter.map U (𝓝 z) = Filter.map V (𝓝 (φ z)) := by
     intro z hz
     obtain ⟨hzB, hzi, W, hWr, hval, hgerm⟩ := hz
     have hWB : W ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (lt_of_lt_of_le hWr hr1')
-    have hpW : φ z = W := sheetPartner_eq_R5 hcoin hWB hval hgerm
+    have hpW : φ z = W := sheetPartner_eq hcoin hWB hval hgerm
     rw [hpW]
     exact ⟨hWr, hval, hgerm⟩
   have hΩR : Ω ⊆ R := fun z hz => ⟨hz.1, hz.2.1⟩
@@ -84,9 +84,9 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hW₀B : W₀ ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (lt_of_lt_of_le hW₀ hr1')
   have hΩne : Ω.Nonempty := by
     obtain ⟨N, Φ, hNo, hz₀N, hNB, -, -, hΦmaps, hfac, hreg⟩ :=
-      sheetPartner_local_R5 hu hq hVrank hcoin hz₀ hW₀B hval₀ hgerm₀
+      sheetPartner_local hu hq hVrank hcoin hz₀ hW₀B hval₀ hgerm₀
         (isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hW₀) : ball (0 : ℂ) r ∈ 𝓝 W₀)
-    obtain ⟨z₁, hz₁N, hz₁R⟩ := nonempty_inter_morrey_regular_R5 hu hΓ hNo ⟨z₀, hz₀N⟩ hNB
+    obtain ⟨z₁, hz₁N, hz₁R⟩ := nonempty_inter_morrey_regular hu hΓ hNo ⟨z₀, hz₀N⟩ hNB
     obtain ⟨-, hg, -, -⟩ := hreg z₁ hz₁N hz₁R.2
     exact ⟨z₁, hz₁R.1, hz₁R.2, Φ z₁, mem_ball_zero_iff.mp (hΦmaps hz₁N).1, hfac z₁ hz₁N, hg⟩
   set C : Set ℂ := closedBall (0 : ℂ) 1 ∩ V ⁻¹' (U '' (ball (0 : ℂ) 1 \ R)) with hC
@@ -100,11 +100,11 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       exact (diskExtension_coe (q : closedDisk → M) ⟨w, hwK⟩).symm
     exact (h1.biUnion fun p _ => ((hfin p).image _).countable).mono h2
   have hcover : ball (0 : ℂ) r \ C ⊆ φ '' Ω :=
-    sheetPartner_image_cover_R5 hu hq hd3 hVrank hcoin hr1 hfiber hRo hCc hΩne
+    sheetPartner_image_cover hu hq hd3 hVrank hcoin hr1 hfiber hRo hCc hΩne
   have hUint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g U) s :=
-    fun s hs => integrableOn_density_of_bounded_R5 g hULip hs
+    fun s hs => integrableOn_density_of_bounded g hULip hs
   have hVint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g V) s :=
-    fun s hs => integrableOn_density_of_bounded_R5 g hVLip hs
+    fun s hs => integrableOn_density_of_bounded g hVLip hs
   have hφr : φ '' Ω ⊆ ball (0 : ℂ) r := by
     rintro _ ⟨z, hz, rfl⟩
     exact mem_ball_zero_iff.mpr (hφΩ z hz).1
@@ -134,7 +134,7 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
         ∀ y ∈ W, ∀ z ∈ W, edist y z ≤ (L : ℝ≥0∞) * edist (φ y) (φ z) := by
       intro x hx
       obtain ⟨N, hN, -, Φ, hΦ, -, hΦi, hφΦ, -, -⟩ := hprops x hx
-      obtain ⟨W, hW, K, L, hlip, hlow⟩ := exists_localBiLip_of_contDiffAt_R5 hΦ hΦi
+      obtain ⟨W, hW, K, L, hlip, hlow⟩ := exists_localBiLip_of_contDiffAt hΦ hΦi
       have hφΦ' : ∀ z' ∈ N, φ z' = Φ z' := hφΦ
       refine ⟨W ∩ N, Filter.inter_mem hW hN, K, L, ?_, ?_⟩
       · intro y hy z hz
@@ -143,7 +143,7 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       · intro y hy z hz
         rw [hφΦ' y hy.2, hφΦ' z hz.2]
         exact hlow y hy.1 z hz.1
-    have h2 := riemannianArea_image_le_R5 g hVLip hΩo (isBounded_ball.subset hφr) hint hcont hloc
+    have h2 := riemannianArea_image_le g hVLip hΩo (isBounded_ball.subset hφr) hint hcont hloc
     have h3 : riemannianArea g (V ∘ φ) Ω = riemannianArea g U Ω := by
       unfold riemannianArea
       exact setIntegral_congr_fun hΩo.measurableSet hdens
@@ -156,15 +156,15 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hcl : closure Ω ∩ R ⊆ Ω := by
     rintro z ⟨hzcl, hzR⟩
     obtain ⟨W, hWK, hval, hgerm⟩ :=
-      exists_partner_of_mem_closure_R5 hu hq hd3 hVrank hr1 hzR.1 hzR.2 hzcl
+      exists_partner_of_mem_closure hu hq hd3 hVrank hr1 hzR.1 hzR.2 hzcl
     rcases lt_or_eq_of_le (mem_closedBall_zero_iff.mp hWK) with hlt | heq
     · exact ⟨hzR.1, hzR.2, W, hlt, hval, hgerm⟩
     exfalso
     have hWB : W ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (by rw [heq]; exact hr1)
     obtain ⟨N, Φ, hNo, hzN, hNB, hΦ, hΦz, -, hfac, hreg⟩ :=
-      sheetPartner_local_R5 hu hq hVrank hcoin hzR.1 hWB hval hgerm.le Filter.univ_mem
+      sheetPartner_local hu hq hVrank hcoin hzR.1 hWB hval hgerm.le Filter.univ_mem
     obtain ⟨-, -, hdi, -⟩ := hreg z hzN hzR.2
-    have him := image_mem_nhds_of_contDiffAt_R5 ((hΦ z hzN).contDiffAt (hNo.mem_nhds hzN)) hdi
+    have him := image_mem_nhds_of_contDiffAt ((hΦ z hzN).contDiffAt (hNo.mem_nhds hzN)) hdi
       (Filter.inter_mem (hNo.mem_nhds hzN) (hRo.mem_nhds hzR))
     rw [hΦz] at him
     obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp him
@@ -237,14 +237,14 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   have hbound : ∀ z ∈ R, ‖φ z‖ ≤ r := fun z hz => (hφΩ z (hRΩ hz)).1.le
   have hdisc : ∀ b ∈ ball (0 : ℂ) 1, ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧
       ∀ z ∈ ball b ε, z ≠ b → z ∈ R := fun b hb =>
-    punctured_subset_morrey_regular_R5 hu hΓ hb
+    punctured_subset_morrey_regular hu hΓ hb
   obtain ⟨φ', hφ'an, hφ'R⟩ : ∃ φ' : ℂ → ℂ, (AnalyticOnNhd ℂ φ' (ball 0 1) ∨
       AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ' z)) (ball 0 1)) ∧ ∀ z ∈ R, φ' z = φ z := by
     rcases hor with han | han
-    · obtain ⟨f, hf, hfR⟩ := exists_differentiableOn_extension_R5 hRo hdisc han.differentiableOn
+    · obtain ⟨f, hf, hfR⟩ := exists_differentiableOn_extension hRo hdisc han.differentiableOn
         hbound
       exact ⟨f, Or.inl (hf.analyticOnNhd isOpen_ball), hfR⟩
-    · obtain ⟨f, hf, hfR⟩ := exists_differentiableOn_extension_R5 hRo hdisc han.differentiableOn
+    · obtain ⟨f, hf, hfR⟩ := exists_differentiableOn_extension hRo hdisc han.differentiableOn
         (C := r) (fun z hz => by
           rw [Complex.conjCLE_apply, Complex.norm_conj]
           exact hbound z hz)
@@ -299,7 +299,7 @@ theorem proper_sheet_continuation_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       exact (hφΩ w (hRΩ hw)).2.1
     exact tendsto_nhds_unique (h1.congr' h3) h2
 
-theorem morrey_interior_avoids_trace_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem morrey_interior_avoids_trace {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hd3 : Module.finrank ℝ E = 3) {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -319,7 +319,7 @@ theorem morrey_interior_avoids_trace_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (hval₀ : diskExtension u z₀ = diskExtension q W₀)
     (hgerm₀ : Filter.map (diskExtension u) (𝓝 z₀) ≤ Filter.map (diskExtension q) (𝓝 W₀)) :
     ∀ z ∈ ball (0 : ℂ) 1, diskExtension u z ∉ range Γ := by
-  obtain ⟨φ, -, hmaps, hfac⟩ := proper_sheet_continuation_R5 hd3 hq hVrank hcoin hfin hVLip hr1
+  obtain ⟨φ, -, hmaps, hfac⟩ := proper_sheet_continuation hd3 hq hVrank hcoin hfin hVLip hr1
     hfiber hu hΓ hULip hArea hz₀ hW₀ hval₀ hgerm₀
   intro z hz hmem
   have hφ : ‖φ z‖ < r := mem_ball_zero_iff.mp (hmaps hz)

@@ -10,7 +10,7 @@ import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
 import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChristoffelBilinear
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
@@ -31,10 +31,11 @@ import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -77,29 +78,9 @@ private theorem exists_iteratedFDeriv_norm_bound_on_compact
     (f : F → G) (U K : Set F) (hU_open : IsOpen U)
     (hK_compact : IsCompact K) (hK_sub : K ⊆ U)
     (hf : ContDiffOn ℝ ∞ f U) (j : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖iteratedFDeriv ℝ j f y‖ ≤ C := by
-  have hU_uniqueDiff : UniqueDiffOn ℝ U := hU_open.uniqueDiffOn
-  have hwithin_eq : ∀ y ∈ U,
-      iteratedFDerivWithin ℝ j f U y = iteratedFDeriv ℝ j f y :=
-    fun y hy => iteratedFDerivWithin_of_isOpen j hU_open hy
-  have hcont : ContinuousOn (fun y => iteratedFDerivWithin ℝ j f U y) U :=
-    hf.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) hU_uniqueDiff
-  by_cases hKne : K.Nonempty
-  · have hiter : ContinuousOn (iteratedFDerivWithin ℝ j f U) K :=
-      hcont.mono hK_sub
-    have hnorm : ContinuousOn (fun y =>
-        ‖iteratedFDerivWithin ℝ j f U y‖) K :=
-      continuous_norm.comp_continuousOn hiter
-    obtain ⟨y₀, hy₀_K, hy₀_max⟩ := hK_compact.exists_isMaxOn hKne hnorm
-    refine ⟨‖iteratedFDerivWithin ℝ j f U y₀‖, norm_nonneg _, ?_⟩
-    intro y hy
-    have hle : ‖iteratedFDerivWithin ℝ j f U y‖ ≤
-        ‖iteratedFDerivWithin ℝ j f U y₀‖ := hy₀_max hy
-    rw [hwithin_eq y (hK_sub hy)] at hle
-    exact hle
-  · refine ⟨0, le_refl _, ?_⟩
-    intro y hy
-    exact (hKne ⟨y, hy⟩).elim
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖iteratedFDeriv ℝ j f y‖ ≤ C :=
+  DifferentialGeometry.Analysis.exists_bound_iteratedFDeriv_on_compact
+    hU_open hf hK_compact hK_sub j
 
 private theorem exists_iteratedFDeriv_norm_bound_on_compact_range
     {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -109,18 +90,9 @@ private theorem exists_iteratedFDeriv_norm_bound_on_compact_range
     (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ j ∈ Finset.range k, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ j f y‖ ≤ C := by
-  induction k with
-  | zero =>
-    exact ⟨0, le_rfl, fun j hj => (Finset.notMem_empty j hj).elim⟩
-  | succ k ih =>
-    obtain ⟨C, hC, hC_bound⟩ := ih
-    obtain ⟨D, hD, hD_bound⟩ :=
-      exists_iteratedFDeriv_norm_bound_on_compact f U K hU_open hK_compact hK_sub hf k
-    refine ⟨max C D, hC.trans (le_max_left C D), ?_⟩
-    intro j hj y hy
-    rcases lt_or_eq_of_le (Finset.mem_range_succ_iff.mp hj) with hj | rfl
-    · exact (hC_bound j (Finset.mem_range.mpr hj) y hy).trans (le_max_left C D)
-    · exact (hD_bound y hy).trans (le_max_right C D)
+  simpa only [Finset.mem_range] using
+    DifferentialGeometry.Analysis.Calculus.exists_bound_iteratedFDeriv_on_compact_range
+      hU_open hf hK_compact hK_sub k
 
 private theorem smulRight_pair_smul
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

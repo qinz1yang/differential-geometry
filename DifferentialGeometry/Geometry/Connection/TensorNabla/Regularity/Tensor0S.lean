@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.LocalFrame
 
@@ -657,67 +657,6 @@ theorem localCovariantDerivTensor0SAt_constInChart_contMDiffAt
         tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
       congr)
 
-theorem nabla0SFun_eval_smooth_slots {s : ℕ}
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s)
-    (x₀ : M) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-      s cov X α x₀) (fun a : Fin s => V a x₀) =
-      mvfderiv (I := I) (fun p : M => α p (fun a : Fin s => V a p))
-        x₀ (X x₀) -
-        ∑ a : Fin s,
-          α x₀
-            (Function.update (fun b : Fin s => V b x₀) a
-              ((cov (fun p : M => V a p) x₀) (X x₀))) := by
-  let W : Fin s -> (p : M) -> TangentSpace I p := fun a p => V a p
-  have hV_at : ∀ a : Fin s,
-      ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
-        (fun y : M => (⟨y, W a y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
-    intro a
-    exact (V a).contMDiff.contMDiffAt
-  have hpair : MDifferentiableAt I 𝓘(𝕜, 𝕜)
-      (fun p : M => α p (fun a : Fin s => W a p)) x₀ := by
-    have hpair_top :
-        ContMDiffAt I 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
-          (fun p : M => α p (fun a : Fin s => W a p)) x₀ := by
-      have hα_top := α.contMDiff x₀
-      have hα := hα_top.of_le
-        (by simp : (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-      have hEval := TensorMultilinear.contMDiffAt_section_apply
-        (I := I) (M := M) (n := s) (x₀ := x₀)
-        (T := fun y : M => α y) hα
-        (v := fun a : Fin s => W a)
-        (hv := hV_at)
-      let h : ContMDiffAt I 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
-          (fun p : M => α p (fun a : Fin s => W a p)) x₀ := hEval
-      exact h
-    exact hpair_top.mdifferentiableAt (by simp)
-  have hV_md : ∀ a : Fin s, MDiffAt (T% (W a)) x₀ :=
-    fun a => (hV_at a).mdifferentiableAt (by simp)
-  have hVmodel : ∀ a : Fin s,
-      DifferentiableWithinAt 𝕜
-        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ (W a))
-        (Set.range I) (extChartAt I x₀ x₀) :=
-    fun a =>
-      tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
-        (I := I) (W a) x₀ (hV_at a)
-  have hcoord : ∀ a : Fin s, ∀ i : Fin (Module.finrank 𝕜 E),
-      MDifferentiableAt I 𝓘(𝕜, 𝕜)
-        (fun p : M =>
-          (Module.finBasis 𝕜 E).coord i
-            (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ (W a)
-              (extChartAt I x₀ p))) x₀ :=
-    fun a i =>
-      tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
-        (I := I) (W a) x₀ (hV_at a) i
-  simpa [W] using
-    nabla0SFun_eval_coordFrame_moving
-      (I := I) cov X W α x₀ hpair hV_md hVmodel hcoord
-
 omit [IsManifold I 2 M] in
 theorem tensor0SField_eval_smooth_slots_contMDiffAt {s : ℕ}
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -824,6 +763,28 @@ theorem nabla0SFun_eval_C1_slots {s : ℕ}
   exact
     nabla0SFun_eval_coordFrame_moving
       (I := I) cov X V α x₀ hpair hV_md hVmodel hcoord
+
+theorem nabla0SFun_eval_smooth_slots {s : ℕ}
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
+    (V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
+      (TangentSpace I : M -> Type _))
+    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (x₀ : M) :
+    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      s cov X α x₀) (fun a : Fin s => V a x₀) =
+      mvfderiv (I := I) (fun p : M => α p (fun a : Fin s => V a p))
+        x₀ (X x₀) -
+        ∑ a : Fin s,
+          α x₀
+            (Function.update (fun b : Fin s => V b x₀) a
+              ((cov (fun p : M => V a p) x₀) (X x₀))) := by
+  simpa using
+    nabla0SFun_eval_C1_slots
+      (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (s := s) cov X (fun a p => V a p) α x₀
+      (fun a => (V a).contMDiff.contMDiffAt.of_le (by simp))
 
 theorem nabla0SFun_eval_tangentConstInChart_contMDiffAt
     {s : ℕ}

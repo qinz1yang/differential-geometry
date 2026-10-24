@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,7 +32,7 @@ private theorem requiresVolume_of_scalar_gap_CXSP {P : OrientedThreeStage.{u}}
   | positive whole data sec => trivial
   | round whole data => exact (hproper whole).elim
 
-theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap_CXSP (ε C1 C2 : ℝ) :
+theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       ∀ p ∈ connectedComponent x, C2 * metricScalarAt g p < metricScalarAt g x →

@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace N] [SemilocallySimplyConnectedSpace N] [Inhabited N]
 
 structure TerminalSurfaceProduct (g : SmoothRiemannianMetric I N) where
-
   S : Type u
   [topology : TopologicalSpace S]
   [charted : ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
@@ -31,17 +30,13 @@ structure TerminalSurfaceProduct (g : SmoothRiemannianMetric I N) where
   [sigmaCompact : SigmaCompactSpace S]
   [connected : ConnectedSpace S]
   h : SmoothRiemannianMetric (𝓡 2) S
-
   Phi : (S × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover N
-
   product : ∀ (y : S) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
     (UniversalCover.liftedMetric (I := I) g).inner (Phi (y, s))
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
       h.inner y v w + a * c
-
   complete : RiemannianMetricComplete (I := 𝓡 2) h
-
   positive : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := 𝓡 2) h
 
 attribute [instance] TerminalSurfaceProduct.topology TerminalSurfaceProduct.charted

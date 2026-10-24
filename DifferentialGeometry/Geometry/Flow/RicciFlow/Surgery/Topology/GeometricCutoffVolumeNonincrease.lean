@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzIma
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ private theorem compact_collapseBandOutput_volume_le
     have h := edistOf_le_of_quad_of_localDiffeomorph w.metric (H.event i).outputMetric
       S.inclusion hlocal (c := 1) zero_lt_one
       (fun z v => by rw [← S.inclusion_metric, one_mul]) x y
-    simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+    simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
   have hshort (p : U) : ∃ V ∈ 𝓝 p, ∀ y ∈ V, ∀ z ∈ V,
       riemannianEDistOf (H.event i).outputMetric (F y) (F z) ≤
         riemannianEDistOf ((H.event i).terminal.metric.restrictOpen U) y z := by

@@ -16,16 +16,16 @@ theorem compactDualCutBoundary_splitDisk_eq_union
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (e : Section34CompactEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.splitDisk e) =
-      (⋃ (i : Section34CompactEdgeArcIndex K K) (_ : i.1.2 = e),
+      (⋃ (i : CompactEdgeArcIndex K K) (_ : i.1.2 = e),
         compactDualCutCell M K hKM (.edgeArc i)) ∪
-      ⋃ (q : Section34CompactOuterEdgeIndex K K) (_ : q.1 = e),
+      ⋃ (q : CompactOuterEdgeIndex K K) (_ : q.1 = e),
         compactDualCutCell M K hKM (.outerArc q) := by
   let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let _ : Finite (Section34CompactSimplexIndex K 4) :=
+  let _ : Finite (CompactSimplexIndex K 4) :=
     finite_section34CompactSimplexIndex (Set.toFinite K.faces) 4
   let L := restrict K (section34CompactGraphSkeleton K)
   let G := splittingDisk M e.1 (hKM e.2.1)
@@ -74,23 +74,23 @@ theorem compactDualCutBoundary_splitDisk_eq_union
         rw [hN] at hxFN ⊢
         exact frontier_derivedNeighborhood_inter_subcomplex_subset_residual M K L hKM hLM
           (hN ▸ hNint) ⟨hxFN, hxK⟩
-      have hcover : K.space \ N ⊆ ⋃ t : Section34CompactSimplexIndex K 4,
+      have hcover : K.space \ N ⊆ ⋃ t : CompactSimplexIndex K 4,
           compactDualResidualCell M K t.1 := by
         rintro y ⟨hyK, hyN⟩
         obtain ⟨s, hs, hys⟩ := K.mem_space_iff.mp hyK
         obtain ⟨t, ht, hst, htcard⟩ := hK.exists_face_superset_card_eq hs
         exact mem_iUnion.mpr ⟨⟨t, ht, htcard⟩, subset_closure
           ⟨convexHull_mono (Finset.coe_subset.mpr hst) hys, hyN⟩⟩
-      have hclosed : IsClosed (⋃ t : Section34CompactSimplexIndex K 4,
+      have hclosed : IsClosed (⋃ t : CompactSimplexIndex K 4,
           compactDualResidualCell M K t.1) := isClosed_iUnion_of_finite fun _ => isClosed_closure
       obtain ⟨t, hxt⟩ := mem_iUnion.mp (closure_minimal hcover hclosed hxR)
       have hxtconv : x ∈ convexHull ℝ (t.1 : Set E3) :=
         closure_minimal sdiff_subset (t.1.finite_toSet.isCompact_convexHull ℝ).isClosed hxt
       have het : e.1 ⊆ t.1 := subset_of_mem_dualCell_of_mem_convexHull M (hKM e.2.1)
         (hKM t.2.1) (splittingDisk_space_subset_dualCell M (hKM e.2.1) hxD) hxtconv
-      have hinc : Section34Incident e.1 t.1 :=
+      have hinc : Incident e.1 t.1 :=
         (Finset.coe_subset.mpr het).trans (subset_convexHull ℝ _)
-      let i : Section34CompactEdgeArcIndex K K := ⟨(t, e), hinc⟩
+      let i : CompactEdgeArcIndex K K := ⟨(t, e), hinc⟩
       exact Or.inl (mem_iUnion₂.mpr ⟨i, rfl, hxt, hxD⟩)
     · let Q := subcomplexGeneratedBy M K.facesᶜ
       have hQM : Q.faces ⊆ M.faces := subcomplexGeneratedBy_faces_subset M K.facesᶜ
@@ -109,7 +109,7 @@ theorem compactDualCutBoundary_splitDisk_eq_union
         intro y hy
         exact ⟨K.convexHull_subset_space e.2.1 hy,
           hQsp ▸ Q.convexHull_subset_space heQ hy⟩
-      let q : Section34CompactOuterEdgeIndex K K := ⟨e, heB⟩
+      let q : CompactOuterEdgeIndex K K := ⟨e, heB⟩
       have hxBNative : x ∈ (@boundaryComplex E3 _ _ dNative 2 G).space :=
         hGTransport.symm ▸ hxB
       exact Or.inr (mem_iUnion₂.mpr ⟨q, rfl, subset_closure ⟨hxBNative, hxK⟩⟩)

@@ -16,10 +16,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsCapProj_ASMSPH3b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsCapProj : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothCapProj_ASMSPH3b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothCapProj : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem shellRadial_iccZero (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -132,7 +132,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
   set L := X.liftPiece P j hside with hLdef
   set J := Fin.cast X.h2.symm j with hJdef
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
-    (Metric.closedBall_subset_closedBall (by norm_num)).trans hc
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc
   have hcinj : ∀ {w w'}, w ∈ c.source → w' ∈ c.source → c w = c w' → w = w' :=
     fun hw hw' h => c.toPartialEquiv.injOn hw hw' h
   have hc2 : ∀ {w : EuclideanSpace ℝ (Fin 3)}, ‖w‖ ≤ 2 → w ∈ c.source := fun hw =>

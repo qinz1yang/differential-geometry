@@ -212,8 +212,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     have hfx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x := hfs.contMDiffAt (hball.mem_nhds hxb)
     have hηx := hηc.continuousAt (hball.mem_nhds hxb)
     rcases lt_or_ge (F x / ρ x) (8 * Δ) with hlow | hge
-    ·
-      have hev : ∀ᶠ y in 𝓝 x, y ∈ ball p (100 * Δ) ∧ F y / ρ y < 8 * Δ :=
+    · have hev : ∀ᶠ y in 𝓝 x, y ∈ ball p (100 * Δ) ∧ F y / ρ y < 8 * Δ :=
         (hball.eventually_mem hxb).and (hηx.eventually (gt_mem_nhds hlow))
       have he : ζ =ᶠ[𝓝 x] fun y => φ₁ (f y / Δ) := by
         filter_upwards [hev] with y hy
@@ -223,16 +222,14 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
           (by rw [div_le_iff₀ hΔ]; exact hy.2.le), mul_one]
       exact (hc1.comp_contMDiffAt hfx).congr_of_eventuallyEq he
     rcases lt_or_ge (89 / 10 * Δ) (F x / ρ x) with hhigh | hmid
-    ·
-      have he : ζ =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
+    · have he : ζ =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
         filter_upwards [hball.mem_nhds hxb, hηx.eventually (lt_mem_nhds hhigh)] with y hy hyη
         rw [hζ, indicator_of_mem hy]
         change φ₁ (f y / Δ) * φ₂ (F y / ρ y / Δ) = 0
         rw [hφ₂, descendingIntervalProfile_zero (by norm_num)
           (by rw [le_div_iff₀ hΔ]; exact hyη.le), mul_zero]
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
-    ·
-      obtain ⟨hρ1, hρ2⟩ := hρb x hxb
+    · obtain ⟨hρ1, hρ2⟩ := hρb x hxb
       have hρpos : 0 < ρ x := (by norm_num : (0 : ℝ) < 99 / 100).trans_le hρ1
       have hFx : F x = F x / ρ x * ρ x :=
         (div_mul_cancel₀ (F x) hρpos.ne').symm
@@ -266,8 +263,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
         hFAt.div₀ hρAt hρpos.ne'
       exact ((hc1.comp_contMDiffAt hfx).mul (hc2.comp_contMDiffAt hηAt)).congr_of_eventuallyEq
         hζP
-  ·
-    have hsub : tsupport ζ ⊆ closedBall p (129 / 10 * Δ) := by
+  · have hsub : tsupport ζ ⊆ closedBall p (129 / 10 * Δ) := by
       apply closure_minimal _ isClosed_closedBall
       intro x hx
       by_contra hout
@@ -295,8 +291,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
       · rw [div_le_iff₀ hΔ]; exact h.2
     rw [hφ₁, hφ₂, intervalPlateauProfile_one (by norm_num) (by norm_num) hf1,
       descendingIntervalProfile_one (by norm_num) (by rw [div_le_iff₀ hΔ]; exact hηx), one_mul]
-  ·
-    let G : M → ℝ := fun x => max |f x| (F x / ρ x)
+  · let G : M → ℝ := fun x => max |f x| (F x / ρ x)
     have hcb : closedBall p (129 / 10 * Δ) ⊆ ball p (100 * Δ) :=
       closedBall_subset_ball hchart
     have habs : ContinuousOn (fun x => |f x|) (closedBall p (129 / 10 * Δ)) :=

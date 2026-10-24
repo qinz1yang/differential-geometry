@@ -1,7 +1,7 @@
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 open DifferentialGeometry.TensorMetric
   (coframeS

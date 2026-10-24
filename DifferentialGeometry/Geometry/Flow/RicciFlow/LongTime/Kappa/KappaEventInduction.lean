@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedMin_le_of_eventContact {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
     (parameters : CutoffParameters) (records : ∀ j, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier) {r A ϱ₀ : ℝ}
@@ -28,22 +29,22 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     {nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ}
-    (hnode : EventNodeData_C11Q4 P g Cderiv H parameters records t x r A
+    (hnode : EventNodeData P g Cderiv H parameters records t x r A
       nodeA nodeE nodeR nodeQ nodeRho)
-    (hcontact : EventLowSublevelContact_C11Q4 H parameters (windowBarrierA₀_C11Q2 P g) t p x r A
+    (hcontact : EventLowSublevelContact H parameters (windowBarrierA₀ P g) t p x r A
       aSeed hSeedTime seedTrace) :
     ∀ w ∈ Ioc (0 : ℝ) (r / Real.sqrt 2),
       H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace
-          (3 / windowBarrierA₀_C11Q2 P g) r A w ≤
-        ((2 * r * w * Real.exp (cutoffBarrierConst_C11Q3 A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
+          (3 / windowBarrierA₀ P g) r A w ≤
+        ((2 * r * w * Real.exp (cutoffBarrierConst A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
           WithTop ℝ) := by
   have hr : 0 < r := hseed.1
   have hmain : ∀ n : ℕ, ∀ j : Fin (H.eventCount + 1), j.val + n = (H.activeStage t).val →
       ∀ c : ℝ, 0 < c → c ≤ r / Real.sqrt 2 → H.time j < t.val - c ^ 2 →
       ∀ w ∈ Ioc (0 : ℝ) c,
         H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace
-            (3 / windowBarrierA₀_C11Q2 P g) r A w ≤
-          ((2 * r * w * Real.exp (cutoffBarrierConst_C11Q3 A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
+            (3 / windowBarrierA₀ P g) r A w ≤
+          ((2 * r * w * Real.exp (cutoffBarrierConst A * w ^ 2 / r ^ 2 + 32 * w / r) : ℝ) :
             WithTop ℝ) := by
     intro n
     induction n with
@@ -51,7 +52,7 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
       intro j hj c hc0 hc hage
       have hjl : j = H.activeStage t := Fin.ext (by simpa using hj)
       subst hjl
-      exact tracedMin_le_of_stageStart_C11Q4 H identification parameters records t p x hA hT
+      exact tracedMin_le_of_stageStart H identification parameters records t p x hA hT
         hseed hdist htest aSeed hSeedTime hSeedClock seedTrace hc0 hc hage
     | succ n ih =>
       intro j hj c hc0 hc hage
@@ -76,7 +77,7 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
           have h1 := H.time_strictMono hlt'
           have h2 := H.activeStage_time_le t
           linarith
-        exact tracedMin_le_of_birth_C11Q4 Cderiv H identification parameters records t p x hA hT
+        exact tracedMin_le_of_birth Cderiv H identification parameters records t p x hA hT
           hseed hdist aSeed hSeedTime hSeedClock seedTrace hnode i hactive hbirth.symm hc0 hc hage
       have hkpos : 0 < t.val - H.time i.succ := by linarith
       obtain ⟨k, hk, hksq⟩ : ∃ k : ℝ, 0 < k ∧ k ^ 2 = t.val - H.time i.succ :=
@@ -85,13 +86,13 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
       have hkc : k ≤ c := (sq_le_sq₀ hk.le hc0.le).mp (by linarith)
       have hbelow : ∀ w ∈ Ioo (0 : ℝ) k,
           H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace
-              (3 / windowBarrierA₀_C11Q2 P g) r A w ≤
-            ((2 * r * w * Real.exp (cutoffBarrierConst_C11Q3 A * w ^ 2 / r ^ 2 + 32 * w / r) :
+              (3 / windowBarrierA₀ P g) r A w ≤
+            ((2 * r * w * Real.exp (cutoffBarrierConst A * w ^ 2 / r ^ 2 + 32 * w / r) :
               ℝ) : WithTop ℝ) := by
         intro w hw
         have hw2 : w ^ 2 < k ^ 2 := pow_lt_pow_left₀ hw.2 hw.1.le two_ne_zero
         exact hIH w hw.1 (hw.2.le.trans (hkc.trans hc)) (by linarith) w ⟨hw.1, le_rfl⟩
-      have hstep := tracedMin_le_of_eventStep_C11Q4 Cderiv H identification parameters records t
+      have hstep := tracedMin_le_of_eventStep Cderiv H identification parameters records t
         p x hA hT hseed aSeed hSeedTime hSeedClock seedTrace hnode hcontact i hil hk hkc hc
         hevent hage hbelow
       intro w hw
@@ -107,7 +108,7 @@ theorem tracedMin_le_of_eventContact_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
   exact hmain ((H.activeStage t).val - (H.activeStage aSeed).val) (H.activeStage aSeed)
     (by omega) (r / Real.sqrt 2) (div_pos hr hs2) le_rfl (by rw [hb2]; linarith)
 
-theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem weightedMinBoundEnd_of_event {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (params : CutoffParameters)
     (records : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i params)
@@ -121,7 +122,7 @@ theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          EventNodeData_C11Q4 P g Cderiv H params (records n) t x r (max A 1)
+          EventNodeData P g Cderiv H params (records n) t x r (max A 1)
             nodeA nodeE nodeR nodeQ nodeRho)
     (hcontact : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -134,10 +135,10 @@ theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         (t : ℝ) - r ^ 2 / 2 ≤ H.time (H.activeStage t) →
-        EventLowSublevelContact_C11Q4 H params (windowBarrierA₀_C11Q2 P g) t p x r (max A 1) b
+        EventLowSublevelContact H params (windowBarrierA₀ P g) t p x r (max A 1) b
           hbt seedTrace) :
-    WeightedMinBoundEnd_C11Q3 F δ α nr (fun A => cutoffBarrierConst_C11Q3 (max A 1)) := by
-  refine weightedMinBoundEnd_of_noEvent_C11Q3 params records ?_
+    WeightedMinBoundEnd F δ α nr (fun A => cutoffBarrierConst (max A 1)) := by
+  refine weightedMinBoundEnd_of_noEvent params records ?_
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball Bf hBf hev
   have hr0 : 0 < r := hsmall.1
   have hs2 : 0 < Real.sqrt 2 := by positivity
@@ -149,13 +150,13 @@ theorem weightedMinBoundEnd_of_event_C11Q4 {P : OrientedThreeStage.{u}} {g : P.M
   have hN := hnode A hA n t p r hr hacc hsmall hvol x hx ϱ₀ hϱ₀ hball hev
   obtain ⟨nodeA, nodeE, nodeR, nodeQ, nodeRho, hN'⟩ := hN
   have hC := hcontact A hA n t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball hev
-  have hspec := windowBarrierA₀_spec_C11Q2 P g
-  have hbound := tracedMin_le_of_eventContact_C11Q4 Cderiv H (F.tower.initial n) params
-    (records n) t p x hA1 hr (isParabolicallyRmControlledBall_of_seed_C11Q hsmall) hx' hball b hbt
+  have hspec := windowBarrierA₀_spec P g
+  have hbound := tracedMin_le_of_eventContact Cderiv H (F.tower.initial n) params
+    (records n) t p x hA1 hr (isParabolicallyRmControlledBall_of_seed hsmall) hx' hball b hbt
     hb seedTrace hN' hC
-  have h := weightedMinBound_of_traced_C11Q2 R (F.tower.initial n) (records n) hspec.1 hspec.2.1
+  have h := weightedMinBound_of_traced R (F.tower.initial n) (records n) hspec.1 hspec.2.1
     hBf hbt seedTrace hb x hr hbound (r / Real.sqrt 2) ⟨div_pos hr0 hs2, le_rfl⟩
-  rw [cutoffMin_halfClock_eq_C11Q3 R hr0 A (max A 1) hbt seedTrace x]
+  rw [cutoffMin_halfClock_eq R hr0 A (max A 1) hbt seedTrace x]
   exact h
 
 end DifferentialGeometry.RicciFlow.LongTime

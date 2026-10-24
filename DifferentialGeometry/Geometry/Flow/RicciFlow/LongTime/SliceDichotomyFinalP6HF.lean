@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowStdC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceHistoryBridgeP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -23,14 +24,14 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.stageMetric_last_restrict_P6HF (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.stageMetric_last_restrict (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
     K.toHistory.stageMetric (Fin.last K.eventCount) v =
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric v := by
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
   rfl
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both_P6HF
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -140,13 +141,13 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinc
         GF.flow.scalar v z ≤
           Q * GF.flow.scalar v w) := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB
+    Topology.RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window
       hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq (1 / 2) (by norm_num)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, ?_, ?_⟩
   · intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW
       qd hqd hslabK hderG hgrad hnc hnot
     have hslabP := K.eventSlabsDerivative_prefixAt j.castSucc (fun i hi => hslabK i hi)
-    have hncB := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ)
+    have hncB := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ)
       (a := v - Bw / (K.toHistory.event j).incoming.flow.scalar v w) (t := v) U hnc
       (K.prefixAt_time_last _)
     exact hmain (K.prefixAt j.castSucc) (K.prefixAt_time_last _) (K.toHistory.event j).incoming
@@ -171,7 +172,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinc
       qd hqd hslabK hderG hgrad hnc hnot
     subst hGF
     have hslabP := K.eventSlabsDerivative_prefixAt (Fin.last K.eventCount) (fun i hi => hslabK i hi)
-    have hncB := K.tested_noncollapse_final_P6M hfin (κ := κ) (ρ := ρ)
+    have hncB := K.tested_noncollapse hfin (κ := κ) (ρ := ρ)
       (a := v - Bw / ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v w) (t :=
         v) U hnc
       (K.prefixAt_time_last _)
@@ -196,7 +197,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinc
             Btr, b, x, h1,
           h2, h3⟩)
 
-theorem RetainedCoreHistory.capWindow_branch_late_both_P6HF (C : ℝ≥0) :
+theorem RetainedCoreHistory.capWindow_branch_late_both (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ (Dw D₂ η : ℝ), 0 < Dw → Dw < D₂ → 0 < η →
     ∃ Rr : ℝ, D₂ + 1 < Rr ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧
@@ -270,7 +271,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_both_P6HF (C : ℝ≥0) :
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
             (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η) := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
-    RetainedCoreHistory.exists_capWindow_embedding_standard_close_late_P6LL.{u} C
+    Topology.RetainedCoreHistory.exists_capWindow_embedding_standard_close_late.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩
   obtain ⟨Rr, hRr, m₀, hm₀, ζ₀, δ₀, hζ₀, hδ₀, hP'⟩ := hP Dw D₂ η hDw hD₂ hη
   refine ⟨Rr, hRr, m₀, hm₀, ζ₀, δ₀, hζ₀, hδ₀, ?_, ?_⟩
@@ -290,10 +291,10 @@ theorem RetainedCoreHistory.capWindow_branch_late_both_P6HF (C : ℝ≥0) :
         (K.final_initial hfin) hslab
       v hv1 hv2 hder w hcw
     obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, i, hi, b, Q, τw, hτw, hcl⟩ := h
-    rw [K.stageMetric_last_restrict_P6HF hfin]
+    rw [K.stageMetric_last_restrict hfin]
     exact ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, _, _, Q, τw, hτw, hcl⟩
 
-theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both_P6HF
+theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
     (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
@@ -468,11 +469,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both_P6HF
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_both_P6HF.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late_both.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, -, hζ₀, hBw, hmain, hmainF⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both_P6HF hεle κ C1 C2
+    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both hεle κ C1 C2
       hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
@@ -534,7 +535,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both_P6HF
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      rw [K.stageMetric_last_restrict_P6HF hfin] at hzd hzw hRw hx ⊢
+      rw [K.stageMetric_last_restrict hfin] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
         le_rfl).flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=

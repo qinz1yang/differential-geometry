@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem isInvertible_of_pos_O52 [FiniteDimensional ℝ E] {A : E →L[ℝ] E →L[ℝ] ℝ}
+theorem isInvertible_of_pos [FiniteDimensional ℝ E] {A : E →L[ℝ] E →L[ℝ] ℝ}
     (hpos : ∀ v, v ≠ 0 → 0 < A v v) : A.IsInvertible := by
   have hinj : Function.Injective A := by
     rw [injective_iff_map_eq_zero]
@@ -34,7 +34,7 @@ theorem isInvertible_of_pos_O52 [FiniteDimensional ℝ E] {A : E →L[ℝ] E →
   ext v
   rfl
 
-theorem exists_coercive_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Kz : Set E}
+theorem exists_coercive [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {Kz : Set E}
     (hKz : IsCompact Kz) (hPc : ContinuousOn P Kz) (hpos : ∀ z ∈ Kz, ∀ v, v ≠ 0 → 0 < P z v v) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ z ∈ Kz, ∀ v, lam * ‖v‖ ^ 2 ≤ P z v v := by
   have hmem : ∀ z ∈ Kz, ∀ v : E, v ≠ 0 → (z, ‖v‖⁻¹ • v) ∈ Kz ×ˢ sphere (0 : E) 1 := by
@@ -69,7 +69,7 @@ theorem exists_coercive_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     · simp
     · exact absurd ⟨_, hmem z hz v hv⟩ hne
 
-theorem norm_le_of_coercive_O52 {Q : E →L[ℝ] E →L[ℝ] ℝ} {lam c : ℝ} (hlam : 0 < lam)
+theorem norm_le_of_coercive {Q : E →L[ℝ] E →L[ℝ] ℝ} {lam c : ℝ} (hlam : 0 < lam)
     (hcoer : ∀ v, lam * ‖v‖ ^ 2 ≤ Q v v) (N : E →L[ℝ] E) (hG : ‖pullbackForm (Q, N)‖ ≤ c) :
     ‖N‖ ≤ max 1 (c / lam) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (le_trans zero_le_one (le_max_left _ _))
@@ -96,7 +96,7 @@ theorem norm_le_of_coercive_O52 {Q : E →L[ℝ] E →L[ℝ] ℝ} {lam c : ℝ} 
       _ = (R * ‖v‖) ^ 2 := by ring
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h2
 
-theorem norm_iteratedFDeriv_pair_fderiv_le_O52 {F : Type*} [NormedAddCommGroup F]
+theorem norm_iteratedFDeriv_pair_fderiv_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : E → F} {V : Set E} (hV : IsOpen V) (hg : ContDiffOn ℝ ∞ g V)
     {x : E} (hx : x ∈ V) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (fun z => (g z, fderiv ℝ g z)) x‖ =
@@ -107,7 +107,7 @@ theorem norm_iteratedFDeriv_pair_fderiv_le_O52 {F : Type*} [NormedAddCommGroup F
   rw [iteratedFDeriv_prodMk hga hda (by exact_mod_cast le_top),
     ContinuousMultilinearMap.opNorm_prod, norm_iteratedFDeriv_fderiv]
 
-theorem pullback_jet_le_O52 {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} (hT : IsOpen T)
+theorem pullback_jet_le {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} (hT : IsOpen T)
     (hP : ContDiffOn ℝ ∞ P T) {Kz : Set E} (hKzT : Kz ⊆ T) {CP : ℕ → ℝ}
     (hCP : ∀ i, ∀ z ∈ Kz, ‖iteratedFDeriv ℝ i P z‖ ≤ CP i) {η : ℝ} {n : ℕ} {Ψ : E → E}
     {V : Set E} (hV : IsOpen V) (hVK : V ⊆ Kz) (hΨ : ContDiffOn ℝ ∞ Ψ V) (hΨK : MapsTo Ψ V Kz)
@@ -133,7 +133,7 @@ theorem pullback_jet_le_O52 {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} 
     ((hDiff.contDiffAt (hV.mem_nhds hx)).of_le (by exact_mod_cast le_top))]
   exact (norm_add_le _ _).trans (add_le_add (hCP i x (hVK hx)) (hjet i hi x hx))
 
-theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
+theorem chart_value_set [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T) (hpos : ∀ z ∈ T, ∀ v, v ≠ 0 → 0 < P z v v)
     {Kz : Set E} (hKz : IsCompact Kz) (hKzT : Kz ⊆ T) (n : ℕ) :
     ∃ η > 0, ∃ K : Set (((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) ×
@@ -151,7 +151,7 @@ theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
             fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) x)) x‖ ≤ B) := by
   have hPc : ContinuousOn P T := hP.continuousOn
   obtain ⟨lam, hlam, hcoer⟩ :=
-    exists_coercive_O52 hKz (hPc.mono hKzT) (fun z hz => hpos z (hKzT hz))
+    exists_coercive hKz (hPc.mono hKzT) (fun z hz => hpos z (hKzT hz))
   have hjetP : ∀ i : ℕ, ∃ Ci : ℝ, ∀ z ∈ Kz, ‖iteratedFDeriv ℝ i P z‖ ≤ Ci := by
     intro i
     have hc : ContinuousOn (iteratedFDeriv ℝ i P) T :=
@@ -161,7 +161,7 @@ theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
   choose CP hCP using hjetP
   have hinvK : P '' Kz ⊆ {A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} := by
     rintro _ ⟨z, hz, rfl⟩
-    exact isInvertible_of_pos_O52 (hpos z (hKzT hz))
+    exact isInvertible_of_pos (hpos z (hKzT hz))
   obtain ⟨δ, hδ, hδsub⟩ := (hKz.image_of_continuousOn (hPc.mono hKzT)).exists_thickening_subset_open
     ContinuousLinearMap.isOpen_setOfPred_isInvertible hinvK
   obtain ⟨η, hη_def⟩ : ∃ η : ℝ, η = min (δ / 2) 1 := ⟨_, rfl⟩
@@ -195,7 +195,7 @@ theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     rintro ⟨⟨A, A'⟩, z, N⟩ ⟨⟨hA, -⟩, hz, -⟩
     exact ⟨⟨hKAinv hA, mem_univ _⟩, hKzT hz, mem_univ _⟩
   intro Ψ V hV hVK hΨ hΨK hjet
-  obtain ⟨hGt, hGjet⟩ := pullback_jet_le_O52 hT hP hKzT hCP hV hVK hΨ hΨK hjet
+  obtain ⟨hGt, hGjet⟩ := pullback_jet_le hT hP hKzT hCP hV hVK hΨ hΨK hjet
   refine ⟨hGt, fun x hx => ?_, fun i hi x hx => ?_⟩
   · rw [hK_def]
     have h0 := hGjet 0 (Nat.zero_le _) x hx
@@ -206,18 +206,18 @@ theorem chart_value_set_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     · rw [mem_closedBall_zero_iff, ← norm_iteratedFDeriv_one]
       exact hGjet 1 (by omega) x hx
     · rw [mem_closedBall_zero_iff]
-      exact norm_le_of_coercive_O52 hlam (hcoer _ (hΨK hx)) _ h0
+      exact norm_le_of_coercive hlam (hcoer _ (hΨK hx)) _ h0
   · have hB : ∀ j, j ≤ n + 1 → CP j + η ≤ ∑ j ∈ Finset.range (n + 2), |CP j| + η := by
       intro j hj
       have := Finset.single_le_sum (f := fun j => |CP j|) (fun j _ => abs_nonneg _)
         (Finset.mem_range.2 (Nat.lt_succ_of_le hj))
       have := le_abs_self (CP j)
       linarith
-    rw [norm_iteratedFDeriv_pair_fderiv_le_O52 hV hGt hx]
+    rw [norm_iteratedFDeriv_pair_fderiv_le hV hGt hx]
     exact max_le ((hGjet i (by omega) x hx).trans (hB i (by omega)))
       ((hGjet (i + 1) (by omega) x hx).trans (hB (i + 1) (by omega)))
 
-theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
+theorem chart_jet_bound [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T)
     (hsym : ∀ z ∈ T, ∀ v w, P z v w = P z w v) (hpos : ∀ z ∈ T, ∀ v, v ≠ 0 → 0 < P z v v)
     {Kz : Set E} (hKz : IsCompact Kz) (hKzT : Kz ⊆ T) (n : ℕ) :
@@ -226,21 +226,21 @@ theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
       (∀ i : ℕ, i ≤ n + 1 → ∀ y ∈ V,
         ‖iteratedFDeriv ℝ i (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x) - P x) y‖ ≤ η) →
       ∀ i : ℕ, i ≤ n + 2 → ∀ y ∈ V, ‖iteratedFDeriv ℝ i Ψ y‖ ≤ C := by
-  obtain ⟨η, hη, K, hK, hKt, B, hval⟩ := chart_value_set_O52 hT hP hpos hKz hKzT n
+  obtain ⟨η, hη, K, hK, hKt, B, hval⟩ := chart_value_set hT hP hpos hKz hKzT n
   have ht : IsOpen (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
       (univ : Set (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ))) ×ˢ (T ×ˢ (univ : Set (E →L[ℝ] E)))) :=
     (ContinuousLinearMap.isOpen_setOfPred_isInvertible.prod isOpen_univ).prod
       (hT.prod isOpen_univ)
-  have hΦ : ContDiffOn ℝ ∞ (chartODE_O52 P) (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
+  have hΦ : ContDiffOn ℝ ∞ (chartODE P) (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
       (univ : Set (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ))) ×ˢ (T ×ˢ (univ : Set (E →L[ℝ] E)))) :=
-    contDiffOn_chartODE_O52 hT hP
-  obtain ⟨C, hC⟩ := bootstrap_jet_bound_O52 (E := E) (Φ := chartODE_O52 P) ht hΦ hK hKt B n
+    contDiffOn_chartODE hT hP
+  obtain ⟨C, hC⟩ := bootstrap_jet_bound (E := E) (Φ := chartODE P) ht hΦ hK hKt B n
   refine ⟨η, hη, C, ?_⟩
   intro Ψ V hV hVK hΨ hΨK hjet
   obtain ⟨hGt, hmem, hγB⟩ := hval Ψ V hV hVK hΨ hΨK hjet
   have hdΨ : ContDiffOn ℝ ∞ (fderiv ℝ Ψ) V := hΨ.fderiv_of_isOpen hV (by exact_mod_cast le_top)
   have hODE : ∀ x ∈ V, fderiv ℝ (fun x => (Ψ x, fderiv ℝ Ψ x)) x =
-      chartODE_O52 P ((pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
+      chartODE P ((pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
         fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) x), (Ψ x, fderiv ℝ Ψ x)) := by
     intro x hx
     have hz : Ψ x ∈ T := hKzT (hΨK hx)
@@ -250,7 +250,7 @@ theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
       exact h.1.1
     have hPd : DifferentiableAt ℝ P (Ψ x) :=
       (hP.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)
-    exact fderiv_chartPair_eq_O52 hPd (hΨ.contDiffAt (hV.mem_nhds hx)) (hsym _ hz) hinv
+    exact fderiv_chartPair_eq hPd (hΨ.contDiffAt (hV.mem_nhds hx)) (hsym _ hz) hinv
   have hw := hC (fun x => (pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
       fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) x))
     (fun x => (Ψ x, fderiv ℝ Ψ x)) V hV (hGt.prodMk (hGt.fderiv_of_isOpen hV (by exact_mod_cast le_top)))
@@ -258,11 +258,11 @@ theorem chart_jet_bound_O52 [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
   intro i hi y hy
   rcases Nat.lt_or_ge i (n + 2) with h | h
   · have := hw i (by omega) y hy
-    rw [norm_iteratedFDeriv_pair_fderiv_le_O52 hV hΨ hy] at this
+    rw [norm_iteratedFDeriv_pair_fderiv_le hV hΨ hy] at this
     exact (le_max_left _ _).trans this
   · obtain rfl : i = n + 2 := by omega
     have := hw (n + 1) le_rfl y hy
-    rw [norm_iteratedFDeriv_pair_fderiv_le_O52 hV hΨ hy] at this
+    rw [norm_iteratedFDeriv_pair_fderiv_le hV hΨ hy] at this
     exact (le_max_right _ _).trans this
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalEn
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeClosedGramC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-theorem exists_initial_shi_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
+theorem exists_initial_shi_scaled (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
       [IsManifold ThreeModel ∞ X] [T2Space X] [SigmaCompactSpace X],
@@ -156,7 +158,7 @@ theorem exists_initial_shi_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A 
   rw [heq] at hmul
   linarith [hmul, mul_comm (Q ^ (2 + k)) B]
 
-theorem exists_reset_shi_commonFlow_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R)
+theorem exists_reset_shi_commonFlow_scaled (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       (Q : ℝ) (hQ : 0 < Q),
@@ -183,7 +185,7 @@ theorem exists_reset_shi_commonFlow_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0
             (f ⟨H.activeStage a, le_rfl, H.activeStage_mono hat⟩ x) ≤ A k * Q ^ (2 + k)) →
       ∀ k ≤ N, curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) pU.val ≤
         Real.sqrt B := by
-  obtain ⟨B, hB, hb⟩ := exists_initial_shi_scaled_C11SP.{u} N T R K hR A hA
+  obtain ⟨B, hB, hb⟩ := exists_initial_shi_scaled.{u} N T R K hR A hA
   refine ⟨B, hB, ?_⟩
   intro H a t hat Q hQ hlt hT hpos U f hf S hS hmetric hRm hterm pU Rbig hball hfit hinit k hk
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -201,7 +203,7 @@ theorem exists_reset_shi_commonFlow_scaled_C11SP (N : ℕ) (T R K : ℝ) (hR : 0
         (Icc 0 (t.val - a.val) ×ˢ
           (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
     intro x₀ i j
-    have hG := commonFlow_closedGram_C11SP H hat hlt hpos f hf S hS hmetric x₀ i j
+    have hG := commonFlow_closedGram H hat hlt hpos f hf S hS hmetric x₀ i j
     have hφ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
         (fun q : ℝ × U => (q.1 + a.val, q.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd

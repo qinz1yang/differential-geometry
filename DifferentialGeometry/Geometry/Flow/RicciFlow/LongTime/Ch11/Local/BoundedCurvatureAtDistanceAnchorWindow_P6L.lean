@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 
 universe u
 
-theorem ObservedHistory.hscal_of_window_dichotomy_P6L :
+theorem ObservedHistory.hscal_of_window_dichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Hs : ℕ → ObservedHistory.{u}) (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
       (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -119,11 +119,11 @@ theorem ObservedHistory.hscal_of_window_dichotomy_P6L :
   filter_upwards [hev, hR] with n hn hRn
   refine ⟨fun x hx τ h1 h2 h3 z hz => ?_, fun x hx v hav hvs hv tr e h3 h4 t' h5 h6 h7 z hz => ?_⟩
   · obtain ⟨hcen, CWP, hB3e, hP1⟩ := hn.1 x hx τ h1 h2 h3
-    exact scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP x (AB := 2 * Real.sqrt A + 1)
+    exact scalar_le_of_rebase_capWindow_dichotomy _ CWP x (AB := 2 * Real.sqrt A + 1)
       (r := 2 * Lc * Real.sqrt (2 * A) + 1) hRn hA one_pos hQB hCup hLc (by linarith)
       (by linarith) hD₂ hB3e hP1 hP3 z hcen hz
   · obtain ⟨hcen, CWP, hB3e, hP1⟩ := hn.2 x hx v hav hvs hv tr e h3 h4 t' h5 h6 h7
-    exact scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (AB := 2 * Real.sqrt A + 1)
+    exact scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (AB := 2 * Real.sqrt A + 1)
       (r := 2 * Lc * Real.sqrt (2 * A) + 1) hRn hA one_pos hQB hCup hLc (by linarith)
       (by linarith) hD₂ hB3e hP1 hP3 z hcen hz
 

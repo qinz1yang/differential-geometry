@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -74,7 +75,7 @@ theorem isCompact_of_core_cases {Y : Type*} [TopologicalSpace Y] [ChartedSpace E
   rw [← hsymm]
   exact hcore.image_of_continuousOn (Ψ.symm.contMDiffOn.continuousOn.mono htgt)
 
-theorem lpa05_selected_sublevels_compact_withCarrier
+theorem selected_sublevels_compact_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
     ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
@@ -102,7 +103,7 @@ theorem lpa05_selected_sublevels_compact_withCarrier
           ∀ c (hc : c ∈ Z.centres), ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
             IsCompact {x | (Z.zero c hc).radial x ≤ ρ'} := by
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    lpa05_selected_zero_packets_with_witnesses_withCarrier hβ hβone hβζ hζone
+    selected_zero_packets_with_witnesses_withCarrier hβ hβone hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA hder

@@ -13,11 +13,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_edge_tube_JN74 (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω)
+theorem exists_edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω)
     {c : P.Base} (hc : P.disk c ⊆ Ω) :
     ∃ V : TopologicalSpace.Opens P.Base, c ∈ V ∧ ∀ c' ∈ V, P.disk c' ⊆ Ω := by
   have : LocallyCompactSpace P.Base :=
@@ -64,21 +64,21 @@ variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : S
 namespace StageCutRows74
 
 open DifferentialGeometry.Topology.Handle in
-theorem disk_nonempty_JN74 (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
+theorem disk_nonempty (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
   obtain ⟨φ, -, hφ⟩ := R.edge.fibre_disk c
   exact ⟨φ ⟨0, by simp⟩, hφ ▸ mem_range_self _⟩
 
-theorem label_eq_of_disk_JN74 [IsEmpty (Fin n)]
+theorem label_eq_of_disk [IsEmpty (Fin n)]
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂) (c : R.edge.Base)
     {F₁ F₂ : R.slimPieces.ResidualFace} (h₁ : R.edge.disk c ⊆ R.slimPieces.residualSet F₁)
     (h₂ : R.edge.disk c ⊆ R.slimPieces.residualSet F₂) : F₁ = F₂ := by
   by_contra hne
-  obtain ⟨z, hz⟩ := R.disk_nonempty_JN74 c
-  exact disjoint_left.1 (residualSet_disjoint_JN74 R hKR hNew hne) (h₁ hz) (h₂ hz)
+  obtain ⟨z, hz⟩ := R.disk_nonempty c
+  exact disjoint_left.1 (residualSet_disjoint R hKR hNew hne) (h₁ hz) (h₂ hz)
 
-theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFace)
+theorem mfderiv_ne_zero_of_eq (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFace)
     (hdisk : R.edge.disk e.1 ⊆ R.slimPieces.residualSet Fl) (b : R.edge.Base → ℝ)
     (U₀ : TopologicalSpace.Opens R.edge.Base) (heU₀ : e.1 ∈ U₀)
     (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U₀)
@@ -86,15 +86,15 @@ theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.Resid
       R.slimPieces.residualFn Fl x = b (R.edge.proj ⟨x, hx⟩)) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0 := by
   intro h0
-  obtain ⟨x₀, hx₀⟩ := R.disk_nonempty_JN74 e.1
+  obtain ⟨x₀, hx₀⟩ := R.disk_nonempty e.1
   have hmem := hdisk hx₀
   obtain ⟨z, ⟨hzc, -⟩, rfl⟩ := hx₀
-  have hreg := R.slimPieces.residualFn_mfderiv_ne_zero_JN74 Fl hmem
+  have hreg := R.slimPieces.residualFn_mfderiv_ne_zero Fl hmem
   have hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (R.slimPieces.residualFn Fl) (z : W.Carrier) := by
     by_contra hn
     exact hreg (mfderiv_zero_of_not_mdifferentiableAt hn)
   have hnear : (z : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) :=
-    R.slimPieces.residualSet_subset_residualNear_JN74 Fl hmem
+    R.slimPieces.residualSet_subset_residualNear Fl hmem
   have hev : (fun w : R.edge.source => R.slimPieces.residualFn Fl w.1) =ᶠ[nhds z]
       fun w => b (R.edge.proj w) := by
     have hopen : IsOpen {w : R.edge.source |
@@ -103,7 +103,7 @@ theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.Resid
     filter_upwards [hopen.mem_nhds hnear] with w hw using hEq w.1 w.2 hw
   have hg1 : mfderiv W.model 𝓘(ℝ, ℝ) (fun w : R.edge.source => R.slimPieces.residualFn Fl w.1) z =
       mfderiv W.model 𝓘(ℝ, ℝ) (R.slimPieces.residualFn Fl) (z : W.Carrier) :=
-    DifferentialGeometry.Topology.Manifold.mfderiv_comp_subtype_val_R74 R.edge.source
+    DifferentialGeometry.Topology.Manifold.mfderiv_comp_subtype_val R.edge.source
       (fun _ => rfl) z hF
   have hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj z) :=
     (hb.contMDiffAt (U₀.isOpen.mem_nhds (by rw [hzc]; exact heU₀))).mdifferentiableAt (by simp)
@@ -119,7 +119,7 @@ theorem mfderiv_ne_zero_of_eq_JN74 (e : R.edge.EdgeEnd) (Fl : R.slimPieces.Resid
   rw [hg2, h0']
   exact ContinuousLinearMap.zero_comp _
 
-theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
+theorem hprim_of_eq [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hCM : ∀ c : R.edge.Base, c ∈ R.edge.cbase ↔ ∃ x ∈ R.edge.disk c, x ∈ D.M₂)
@@ -139,7 +139,7 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn (F.horizontal e) y = 0 →
         y ∈ R.slimPieces.residualSet (F.horizontal e) :=
-    fun x hx => exists_faceModel_JN74 R F hKR (F.horizontal e) (F.horizontal_disk e hx)
+    fun x hx => exists_faceModel R F hKR (F.horizontal e) (F.horizontal_disk e hx)
   choose! O hOo hxO hOn hOM hO0 using hmodel
   let Ω : Set W.Carrier := ⋃ x ∈ R.edge.disk e.1, O x
   have hΩo : IsOpen Ω := isOpen_biUnion fun x hx => hOo x hx
@@ -149,7 +149,7 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     intro z hz
     obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.1 hz
     exact ⟨hOn x hx hzx, hOM x hx z hzx⟩
-  obtain ⟨V, heV, hV⟩ := exists_edge_tube_JN74 R.edge hΩo hdΩ
+  obtain ⟨V, heV, hV⟩ := exists_edge_tube R.edge hΩo hdΩ
   have hdiskb : ∀ c : R.edge.Base, ∀ x ∈ R.edge.disk c, ∃ hx : x ∈ R.edge.source,
       R.edge.proj ⟨x, hx⟩ = c := by
     rintro c x ⟨z, ⟨hz, -⟩, rfl⟩
@@ -160,7 +160,7 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     rw [← hxc]
     exact hEq x hxs (hΩ x (hV c hc hx)).1
   refine ⟨V ⊓ U₀, ⟨heV, heU₀⟩, hb.mono inf_le_right,
-    R.mfderiv_ne_zero_of_eq_JN74 e (F.horizontal e) (F.horizontal_disk e) b U₀ heU₀ hb hEq,
+    R.mfderiv_ne_zero_of_eq e (F.horizontal e) (F.horizontal_disk e) b U₀ heU₀ hb hEq,
     ?_, ?_⟩
   · ext c
     constructor
@@ -170,7 +170,7 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       rw [hbval c hcU.1 x hx] at h1
       exact ⟨hcU, h1⟩
     · rintro ⟨hcU, hc0⟩
-      obtain ⟨x, hx⟩ := R.disk_nonempty_JN74 c
+      obtain ⟨x, hx⟩ := R.disk_nonempty c
       refine ⟨(hCM c).2 ⟨x, hx, ?_⟩, hcU⟩
       refine (hΩ x (hV c hcU.1 hx)).2.2 ?_
       rw [hbval c hcU.1 x hx]
@@ -179,9 +179,9 @@ theorem hprim_of_eq_JN74 [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       (R.slimPieces.residualNear (F.horizontal e)).isOpen.inter R.edge.source.isOpen, ?_,
       fun x hx => ⟨hx.2, hEq x hx.2 hx.1⟩⟩
     rintro x ⟨z, ⟨hz, hh⟩, rfl⟩
-    exact ⟨R.slimPieces.residualSet_subset_residualNear_JN74 (F.horizontal e)
+    exact ⟨R.slimPieces.residualSet_subset_residualNear (F.horizontal e)
       (F.horizontal_disk e ⟨z, ⟨hz, hh.le⟩, rfl⟩), z.2⟩
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

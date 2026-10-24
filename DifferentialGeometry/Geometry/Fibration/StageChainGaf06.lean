@@ -33,12 +33,12 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem small_range_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
+theorem small_scale_bound (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
   obtain ⟨-, -, -, -, hLΛ, -⟩ := C.std
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
 
-theorem segment_am0_param_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem segment_am0_param (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, cgpMarkerCutoff P.toLocalChartFamily i p = 0 →
       |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -48,7 +48,7 @@ theorem segment_am0_param_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   intro p t ht hp
   exact C.segment_am0 i p hp _ ⟨1 - t, t, by linarith [ht.2], ht.1, by ring, rfl⟩
 
-theorem gaf06_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ} (hℓ : 1 ≤ ℓ)
+theorem coordinate_lt_of_ratio_on_segment (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ} (hℓ : 1 ≤ ℓ)
     (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <
@@ -69,12 +69,12 @@ theorem gaf06_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {�
   intro p t ht hmark hratio
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨hpos, hη⟩ := gaf06_segment_localization P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ
-    C.small_range_G47 C.E hc hℓ i (C.segment_am0_param_G47 i) C.stage_error_lt.2.2 p t ht hmark
+  obtain ⟨hpos, hη⟩ := segment_localization P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ
+    C.small_scale_bound C.E hc hℓ i (C.segment_am0_param i) C.stage_error_lt.2.2 p t ht hmark
     hratio
   exact ⟨hpos, cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 i p hpos.ne', hη⟩
 
-theorem gaf06_circle_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.circle.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -87,13 +87,13 @@ theorem gaf06_circle_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 401 / 100 ∧
         P.circle.cutoff j.1 p = 1 := by
   intro p t ht hmark hratio
-  obtain ⟨-, hdom, hη⟩ := C.gaf06_G47 hc le_rfl (.inl j) p t ht hmark
+  obtain ⟨-, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc le_rfl (.inl j) p t ht hmark
     (by rw [mul_one]; exact hratio)
   have hp : p ∈ ball j.1 (200 * ρ j.1) := hdom
   have hη' : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 401 / 100 := by
     have h1 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 401 / 100 * 1 := hη
     linarith
-  exact ⟨hp, hη', circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyQ P.zero j hp
+  exact ⟨hp, hη', circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyQ P.zero j hp
     (by linarith)⟩
 
 theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
@@ -113,12 +113,12 @@ theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
   obtain ⟨-, hΔ, -⟩ := C.std
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  obtain ⟨-, hdom, hη⟩ := C.gaf06_G47 hc hℓ (.inr (.inl j)) p t ht hmark hratio
+  obtain ⟨-, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc hℓ (.inr (.inl j)) p t ht hmark hratio
   have hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1) := hdom
   change ‖planeAxis ((P.slim.centre j.1 hj).coord p)‖ < 401 / 100 * (10 ^ 5 * Δ) at hη
   rw [norm_planeAxis] at hη
   refine ⟨hp, hη, ?_⟩
-  rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+  rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
   refine (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ ?_
   · convert hp using 2
     norm_num
@@ -140,7 +140,7 @@ theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
         |P.edge.coord j.1 p| < 401 / 100 * Δ := by
   intro p t ht hmark hratio
   obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨hpos, hdom, hη⟩ := C.gaf06_G47 hc hΔ (.inr (.inr j)) p t ht hmark hratio
+  obtain ⟨hpos, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc hΔ (.inr (.inr j)) p t ht hmark hratio
   change ‖planeAxis (P.edge.coord j.1 p)‖ < 401 / 100 * Δ at hη
   rw [norm_planeAxis] at hη
   exact ⟨hpos, hdom, hη⟩
@@ -148,7 +148,7 @@ theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
 end Gaf02Chain
 
 theorem gaf06_final_family_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) (p : X) :
     (∀ j : P.circle.finite_centres.toFinset,
@@ -180,7 +180,7 @@ theorem gaf06_final_family_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(
     rw [sub_self, zero_smul, zero_add, one_smul]
   have ht : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   refine ⟨fun j hm hr => ?_, fun j hm hr => ?_, fun j hm hr => ?_⟩
-  · exact (C.gaf06_circle_G47 hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
+  · exact (C.circle hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
   · exact (C.gaf06_slim_G47 hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
   · exact (C.gaf06_edge_G47 hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
 

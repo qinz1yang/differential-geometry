@@ -80,14 +80,14 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
   have ha : 0 < a := (by norm_num : (0 : ℝ) < 1 / 2).trans_le (le_max_right _ _)
   have ha1 : a < 1 := max_lt ha₀ (by norm_num)
   have hφa : tsupport φ ⊆ Metric.ball (0 : V) a :=
-    hφa₀.trans (Metric.ball_subset_ball (le_max_left _ _))
+    hφa₀.trans (_root_.Metric.ball_subset_ball (le_max_left _ _))
   let c : ℝ := (a + 1) / 2
   have hac : a < c := by dsimp only [c]; linarith
   have hc1 : c < 1 := by dsimp only [c]; linarith
   let hwa (i : Fin n) : DeGiorgi.MemW1pWitness 2 (fun x => w x i) (Metric.ball (0 : V) a) :=
-    DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball (Metric.ball_subset_ball ha1.le) (hw i)
+    DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball (_root_.Metric.ball_subset_ball ha1.le) (hw i)
   have hwKa : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) a), w x ∈ K :=
-    ae_mono (Measure.restrict_mono_set volume (Metric.ball_subset_ball ha1.le)) hwK
+    ae_mono (Measure.restrict_mono_set volume (_root_.Metric.ball_subset_ball ha1.le)) hwK
   have hret : ContDiffOn ℝ ∞ (Φ ∘ r) U := (hΦ.comp_contMDiffOn hr).contDiffOn
   have hretK : MapsTo (Φ ∘ r) U K := fun y _ => mem_range_self _
   have hretfix : ∀ y ∈ K, (Φ ∘ r) y = y := by
@@ -112,17 +112,17 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
       simpa only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs] using ht
     have htU : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) c), w x + t • φ x ∈ Ut := by
       filter_upwards [ae_mono (Measure.restrict_mono_set volume
-        (Metric.ball_subset_ball hc1.le)) hwK] with x hx
+        (_root_.Metric.ball_subset_ball hc1.le)) hwK] with x hx
       exact (hbound (w x) hx (φ x) (hPφ x) t htδ).1
     obtain ⟨hqt, _, hqtK, hqtOutside, _, hqtEnergy⟩ :=
       exists_retracted_affine_variation_memW1p_energy_eq g (hΦ.of_le (by simp)) hU
         (hr.of_le (by simp)) hleft hUt hKUt hUtU T (hT.of_le (by simp)) hTL hTeq
         Metric.isOpen_ball hw hwK (Metric.closedBall_subset_ball hc1)
-        hφ (hφa.trans (Metric.ball_subset_ball hac.le)) t htU
+        hφ (hφa.trans (_root_.Metric.ball_subset_ball hac.le)) t htU
     have hqtCollar : (fun x => T (w x + t • φ x)) =ᵐ[
         volume.restrict (Metric.ball (0 : V) c \ Metric.closedBall 0 a)] w := by
       have hsub : Metric.ball (0 : V) c \ Metric.closedBall 0 a ⊆ Metric.ball (0 : V) 1 :=
-        sdiff_subset.trans (Metric.ball_subset_ball hc1.le)
+        sdiff_subset.trans (_root_.Metric.ball_subset_ball hc1.le)
       filter_upwards [ae_mono (Measure.restrict_mono_set volume hsub) hqtOutside,
         ae_restrict_mem (Metric.isOpen_ball.measurableSet.diff measurableSet_closedBall)]
         with x hx hxC
@@ -168,7 +168,7 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
       rw [← restrict_ball_eq_restrict_closedBall_plane]
       apply integral_congr_ae
       filter_upwards [ae_mono (Measure.restrict_mono_set volume
-        (Metric.ball_subset_ball hac.le)) hqtEnergy] with x hx
+        (_root_.Metric.ball_subset_ball hac.le)) hqtEnergy] with x hx
       change A (T (w x + t • φ x)) (DeGiorgi.weakGradientColumn hqt x j)
           (DeGiorgi.weakGradientColumn hqt x j) =
         A (w x + t • φ x)
@@ -204,7 +204,7 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
       (DeGiorgi.weakGradientColumn hw x j) + 2 * A (w x) (DeGiorgi.weakGradientColumn hw x j)
         (fderiv ℝ φ x (EuclideanSpace.single j 1)))) = 0
   rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Metric.isOpen_ball.measurableSet
-    (Metric.ball_subset_ball ha1.le) (fun x hx => houtside x hx.2)]
+    (_root_.Metric.ball_subset_ball ha1.le) (fun x hx => houtside x hx.2)]
   exact hel
 
 end DifferentialGeometry.Geometry

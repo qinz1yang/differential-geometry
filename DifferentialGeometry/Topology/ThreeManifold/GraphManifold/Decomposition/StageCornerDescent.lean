@@ -11,22 +11,22 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
-variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
 
-theorem residualFn_contMDiffOn_JN74 (F : S.ResidualFace) :
+theorem residualFn_contMDiffOn (F : S.ResidualFace) :
     ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (S.residualFn F) (S.residualNear F) := by
   rcases F with ⟨F | F, hF⟩ | e
   · exact (Z.ratio_smooth F.1).contMDiffOn
   · exact C.fn_smooth F.1
   · exact S.endFn_smooth e
 
-theorem residualFn_eq_zero_JN74 (F : S.ResidualFace) {x : W.Carrier}
+theorem residualFn_eq_zero (F : S.ResidualFace) {x : W.Carrier}
     (hx : x ∈ S.residualSet F) : S.residualFn F x = 0 := by
   rcases F with ⟨F | F, hF⟩ | e
   · obtain ⟨p, hp, rfl⟩ := hx
@@ -48,14 +48,14 @@ theorem residualFn_eq_zero_JN74 (F : S.ResidualFace) {x : W.Carrier}
     rw [h] at hx'
     exact hx'.2
 
-end SlimPiecesV2
+end SlimPieces
 
 section Descent
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
 open Classical in
-def cornerDescent_ofFibreConst_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+def cornerDescent_ofFibreConst (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
     (e : R.edge.EdgeEnd) (N : TopologicalSpace.Opens R.circle.Base) (hN : G.rimBase e.1 ∈ N)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
       (x : W.Carrier) ∈ R.slimPieces.residualNear (F.horizontal e))
@@ -66,13 +66,13 @@ def cornerDescent_ofFibreConst_JN74 (F : JunctionFaceFacts74 A D R) (G : Junctio
       R.slimPieces.residualFn (F.horizontal e) x.1 = R.slimPieces.residualFn (F.horizontal e) y.1)
     (hfib : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1) :
     CornerDescent74 F G e :=
-  let hT := cornerT_descends_JN74 R N (fun x hx => (hsrc x hx).1) hconstT
+  let hT := cornerT_descends R N (fun x hx => (hsrc x hx).1) hconstT
   let hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (R.slimPieces.residualFn (F.horizontal e))
       (R.circle.tube (N : Set R.circle.Base)) :=
-    (R.slimPieces.residualFn_contMDiffOn_JN74 (F.horizontal e)).mono (by
+    (R.slimPieces.residualFn_contMDiffOn (F.horizontal e)).mono (by
       rintro _ ⟨x, hx, rfl⟩
       exact (hsrc x hx).2)
-  let hH := exists_descended_of_fibreConst_JN74 R.circle N
+  let hH := exists_descended_of_fibreConst R.circle N
     (R.slimPieces.residualFn (F.horizontal e)) hf hconstH
   { patch := N
     rim_mem := hN
@@ -102,9 +102,9 @@ def cornerDescent_ofFibreConst_JN74 (F : JunctionFaceFacts74 A D R) (G : Junctio
       · have h1 := (Classical.choose_spec hH).2 p hpN
         rw [hp] at h1
         rw [← h1]
-        refine R.slimPieces.residualFn_eq_zero_JN74 (F.horizontal e) (F.horizontal_disk e ?_)
+        refine R.slimPieces.residualFn_eq_zero (F.horizontal e) (F.horizontal_disk e ?_)
         exact ⟨x, ⟨hxproj, le_of_eq hxh⟩, hxp⟩ }
 
 end Descent
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

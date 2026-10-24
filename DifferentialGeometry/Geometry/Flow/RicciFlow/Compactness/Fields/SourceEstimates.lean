@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

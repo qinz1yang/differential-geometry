@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem traced_set_volume_CX11
+theorem traced_set_volume
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (p : (H.stageAt t).Carrier) {ρ K k : ℝ} (hρ : 0 < ρ)
     (htr : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ,
@@ -71,7 +71,7 @@ theorem traced_set_volume_CX11
     rw [hmetric j v hv (H.activeStage_mem v'), ricciTensor_localPullMetric,
       localPullMetric_inner]
     exact hRic x.val hx (trace x) v' hav hvt (mfderiv ThreeModel ThreeModel (f j) x w)
-  have hvol := setVolume_ge_exp_of_ricci_lower_CX11 S hS hat.le
+  have hvol := setVolume_ge_exp_of_ricci_lower S hS hat.le
     (by intro v hv; exact hv) (by intro v hv; exact hv) hB' hRic'
   let ja : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage a, le_rfl, H.activeStage_mono hat.le⟩
@@ -115,7 +115,7 @@ theorem traced_set_volume_CX11
   rw [hvolt, hvola, himt, hima] at hvol
   exact hvol
 
-theorem traced_set_volume_of_sec_CX11
+theorem traced_set_volume_of_sec
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (p : (H.stageAt t).Carrier) {ρ K r0 : ℝ} (hρ : 0 < ρ)
     (htr : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ,
@@ -137,7 +137,7 @@ theorem traced_set_volume_of_sec_CX11
         {z | ∃ q ∈ B, ∃ A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat.le) q,
             A.point (H.activeStage a) le_rfl (H.activeStage_mono hat.le) = z} := by
-  have hh := traced_set_volume_CX11 H hat p hρ htr B hB hBball (k := 2 / r0 ^ 2)
+  have hh := traced_set_volume H hat p hρ htr B hB hBball (k := 2 / r0 ^ 2)
     (fun q hq A v hav hvt w => by
       have h := ricci_lower_of_sectionalBoundedBelowAt _ _ (hsec q hq A v hav hvt) w
       norm_num [ThreeSpace] at h

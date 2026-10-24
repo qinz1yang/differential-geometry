@@ -19,12 +19,12 @@ section Edges
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 theorem section34_edge_eq_of_ends_eq
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    {e d : Section34EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).1)
+    {e d : EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).1)
     (h₂ : (ends e).2 = (ends d).2) : e = d := by
   apply Subtype.ext
   apply Finset.coe_injective
@@ -32,7 +32,7 @@ theorem section34_edge_eq_of_ends_eq
 
 theorem section34_edge_eq_of_ends_swap
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    {e d : Section34EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).2)
+    {e d : EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).2)
     (h₂ : (ends e).2 = (ends d).1) : e = d := by
   apply Subtype.ext
   apply Finset.coe_injective
@@ -42,22 +42,22 @@ variable {M₂ : Type u} [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (F
 
 theorem exists_section34_vertex_supported_motions
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (K O : Section34EdgeIndex 𝒦 𝒦' → Set M₂) (ψ : Section34EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
+    (K O : EdgeIndex 𝒦 𝒦' → Set M₂) (ψ : EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
     (hdis : Pairwise (Disjoint on K)) (hfix : ∀ e, EqOn (ψ e) id (K e)ᶜ)
     (hK : ∀ e, IsClosed (K e)) (hO : ∀ e, IsOpen (O e)) (hKO : ∀ e, K e ⊆ O e)
     (hψ : ∀ e, IsPLOn 3 3 (ψ e) (O e)) :
-    ∃ Ψ : Section34VertexIndex 𝒦 𝒦' → M₂ ≃ₜ M₂,
+    ∃ Ψ : VertexIndex 𝒦 𝒦' → M₂ ≃ₜ M₂,
       (∀ e, EqOn (Ψ (ends e).2) (ψ e) (K e)) ∧
       (∀ w, EqOn (Ψ w) id (⋃ e, ⋃ (_ : (ends e).2 = w), K e)ᶜ) ∧
       ∀ w, ∀ {d : ℕ} {D Bd : Set M₁} (f : M₁ → M₂), IsPLHomeomorphInto 3 f D →
         IsPLCellOn d D Bd → IsPLHomeomorphInto 3 (Ψ w ∘ f) D := by
   classical
-  have hfinite (w : Section34VertexIndex 𝒦 𝒦') :
-      {e : Section34EdgeIndex 𝒦 𝒦' | (ends e).2 = w}.Finite := by
-    have hi : {e : Section34EdgeIndex 𝒦 𝒦' | w = (ends e).1 ∨ w = (ends e).2}.Finite :=
+  have hfinite (w : VertexIndex 𝒦 𝒦') :
+      {e : EdgeIndex 𝒦 𝒦' | (ends e).2 = w}.Finite := by
+    have hi : {e : EdgeIndex 𝒦 𝒦' | w = (ends e).1 ∨ w = (ends e).2}.Finite :=
       Set.finite_coe_iff.mp (section34_incident_edges_finite hends w)
     exact hi.subset fun _ he => Or.inr he.symm
-  have hw (w : Section34VertexIndex 𝒦 𝒦') :=
+  have hw (w : VertexIndex 𝒦 𝒦') :=
     exists_homeomorph_of_finite_disjoint_supported_isPLOn (M := M₁) (hfinite w).toFinset K O ψ
       hdis (fun e _ => hfix e) (fun e _ => hK e) (fun e _ => hO e) (fun e _ => hKO e)
       (fun e _ => hψ e)
@@ -77,24 +77,24 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (k : ∀ e, Fin (cnt e)) (K : Section34EdgeIndex 𝒦 𝒦' → Set M₂)
-    (ψ : Section34EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
+    (k : ∀ e, Fin (cnt e)) (K : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (ψ : EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
     (hK : ∀ e, IsCompact (K e)) (hKS : ∀ e, K e ⊆ interior (Sp e))
     (hfix : ∀ e, EqOn (ψ e) id (K e)ᶜ)
     (hψ : ∀ e, IsPLOn 3 3 (ψ e) (interior (G (ends e).1 '' Cc (ends e).1)))
@@ -103,14 +103,14 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     (hkeep : ∀ e, Disjoint (K e) (Pg e (k e).val))
     (hcancel : ∀ e, G (ends e).1 '' CpBd (ends e).1 ∩
       ψ e '' (G (ends e).2 '' CpBd (ends e).2) = Pg e (k e).val)
-    (Ψ : Section34VertexIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
+    (Ψ : VertexIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
     (hΨeq : ∀ e, EqOn (Ψ (ends e).2) (ψ e) (K e))
     (hΨfix : ∀ w, EqOn (Ψ w) id (⋃ e, ⋃ (_ : (ends e).2 = w), K e)ᶜ)
     (hΨpl : ∀ w, IsPLHomeomorphInto 3 (Ψ w ∘ G w) (Cc w))
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (hG' : ∀ w, G' w = Ψ w ∘ G w)
-    (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ) (hcnt' : ∀ e, cnt' e = 1)
-    (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) (hPg' : ∀ e i, Pg' e i = Pg e (k e).val) :
-    Section34ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (hG' : ∀ w, G' w = Ψ w ∘ G w)
+    (cnt' : EdgeIndex 𝒦 𝒦' → ℕ) (hcnt' : ∀ e, cnt' e = 1)
+    (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂) (hPg' : ∀ e i, Pg' e i = Pg e (k e).val) :
+    ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
         Bb₁ Sp Tp cnt' Pg' G' ∧
       (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | ∀ e, G w x ∉ interior (Sp e)}) ∧
       ∀ w, EqOn (G' w) (G w) (simplexBody 𝒦' w.1) := by
@@ -145,9 +145,9 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     intro e
     rw [(htube e).1]
     exact subset_inter ((image_mono (hSnCc e _ (Or.inl rfl))).trans (hQ _)) (hSn e).2
-  have hincFin : ∀ w, {d : Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = w}.Finite := by
+  have hincFin : ∀ w, {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = w}.Finite := by
     intro w
-    have hi : {d : Section34EdgeIndex 𝒦 𝒦' | w = (ends d).1 ∨ w = (ends d).2}.Finite :=
+    have hi : {d : EdgeIndex 𝒦 𝒦' | w = (ends d).1 ∨ w = (ends d).2}.Finite :=
       Set.finite_coe_iff.mp (section34_incident_edges_finite hends' w)
     exact hi.subset fun _ hd => Or.inr hd.symm
   have hnotEnd₂ : ∀ e d, (ends d).2 = (ends e).1 →
@@ -305,16 +305,16 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     rw [hAfix e _ ((image_mono (hAa e).2.first_subset).trans (hAaSp e)),
       hAfix e _ ((image_mono (hAa e).2.second_subset).trans (hAaSp e))]
     obtain ⟨hside1, hside2⟩ := (hout e).2.1
-    have hfinite : {d : Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧ d ≠ e}.Finite :=
+    have hfinite : {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧ d ≠ e}.Finite :=
       (hincFin (ends e).2).subset fun _ hd => hd.1
-    have hclosed : IsClosed (⋃ d ∈ {d : Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
+    have hclosed : IsClosed (⋃ d ∈ {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
         d ≠ e}, K d) :=
       hfinite.isClosed_biUnion fun d _ => (hK d).isClosed
-    have hinter := hΨinter₂ e (⋃ d ∈ {d : Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
+    have hinter := hΨinter₂ e (⋃ d ∈ {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
         d ≠ e}, K d)ᶜ (G (ends e).2 '' Cp (ends e).2) fun d hd hde =>
       disjoint_left.mpr fun y hyK hyV => hyV (subset_biUnion_of_mem (u := K) (show d ∈ {d |
         (ends d).2 = (ends e).2 ∧ d ≠ e} from ⟨hd, hde⟩) hyK)
-    have hSpV : Sp e ⊆ (⋃ d ∈ {d : Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
+    have hSpV : Sp e ⊆ (⋃ d ∈ {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧
         d ≠ e}, K d)ᶜ := by
       intro y hy hyK
       obtain ⟨d, ⟨-, hde⟩, hyd⟩ := mem_iUnion₂.mp hyK
@@ -330,7 +330,7 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     · refine disjoint_left.mpr fun y hy hy' => ?_
       have hyV := hSpV (hAaSp e (image_mono (hAa e).2.second_subset hy))
       have hmem : y ∈ Ψ (ends e).2 '' (G (ends e).2 '' Cp (ends e).2) ∩ (⋃ d ∈ {d :
-          Section34EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧ d ≠ e}, K d)ᶜ := ⟨hy', hyV⟩
+          EdgeIndex 𝒦 𝒦' | (ends d).2 = (ends e).2 ∧ d ≠ e}, K d)ᶜ := ⟨hy', hyV⟩
       rw [hinter] at hmem
       exact disjoint_left.mp hside2 hy hmem.1
   · simp only [hG', image_comp]
@@ -450,13 +450,13 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     exact hΨid w (G w x) fun d _ hxd => disjoint_left.mp (hmark w d) ⟨x, hx, rfl⟩ (hKSp d hxd)
 
 theorem exists_section34ConfinedTubePiercingConditions_count_eq_one
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) :
-    ∃ (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg' : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
-      Section34ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    ∃ (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt' : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg' : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
+      ConfinedTubePiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
           Bb₁ Sp Tp cnt' Pg' G' ∧
         (∀ e, cnt' e = 1) ∧
         (∀ w, EqOn (G' w) (G w) {x ∈ Cc w | ∀ e, G w x ∉ interior (Sp e)}) ∧

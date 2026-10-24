@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862ExtBoot
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862StripBarrier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,11 +17,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hU_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBig : ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₁ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
       ∀ (r : ℝ), 0 < r → r ≤ b₁ * Real.sqrt u →
       ∀ (a : Icc (0 : ℝ) N.horizon), a ≤ u → (u : ℝ) - r ^ 2 ≤ a →
@@ -53,7 +54,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
         Hp.parameters.delta ((F.tower.history n).toHistory.time i.succ) ≤ 1 / 2) :
     ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
       ∃ B c C₀ b₀ T₀ : ℝ, 0 < B ∧ 0 < c ∧ c ≤ ℓ ∧ 1 ≤ C₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₀ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
       ∀ (x : (N.stageAt u).Carrier) (r : ℝ), 0 < r → r ≤ b₀ * Real.sqrt u →
       ∀ (a : Icc (0 : ℝ) N.horizon) (hau : a ≤ u)
@@ -184,10 +185,10 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 : 2 * Trc ≤ (u : ℝ) := (le_max_right _ _).trans hTu
     have : (u : ℝ) - r ^ 2 ≤ a := hua
     linarith only [h1, this, hr2u, hcr]
-  have hbarY := strip_barrier_slice_O70 Hp hscale hrcT s (B := B) (C₀ := 2 * B + 2) (r := r)
+  have hbarY := strip_barrier_slice Hp hscale hrcT s (B := B) (C₀ := 2 * B + 2) (r := r)
     (ρ := 50 * r) (by positivity) hr (by nlinarith only [hB, sq_nonneg B]) ha'e haa hTrc
     (fun m i hi h => hbud m i hi h) Y (fun w haw hwa q hq => (hBigY w haw hwa q hq).2.1)
-  let Yae := traceRestrict_O30 Y (N.activeStage_mono ha'e) (N.activeStage_mono haa)
+  let Yae := traceRestrict Y (N.activeStage_mono ha'e) (N.activeStage_mono haa)
   have e20 : (20 : ℝ) * (5 * r / 2) = 50 * r := by ring
   have eK : KY / (5 * r / 2) ^ 2 = B / r ^ 2 := by rw [hKY]; field_simp; ring
   have hwin : (a : ℝ) - ae ≤ τ * (5 * r / 2) ^ 2 := by
@@ -196,7 +197,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have e : τ * (5 * r / 2) ^ 2 = 25 * τ / 4 * r ^ 2 := by ring
     rw [e]
     linarith only [h1]
-  have htb := traces_to_bottom_O71 N haa (by positivity) hKY0 hexp hwin Yae
+  have htb := traces_to_bottom N haa (by positivity) hKY0 hexp hwin Yae
     (fun v hav hvt q hq => by
       rw [e20] at hq
       rw [eK]
@@ -214,7 +215,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hYa, riemannianEDistOf_comm]
     exact lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith only [hr.le]))
   let Z := Classical.choice (htb a haa (le_refl a) _ hxa)
-  have hdist := boot_O71 N ha'e haa (le_refl a) ha' Y (ρ := 5 * r) (d := r / 2) hr hc0 hcB
+  have hdist := boot N ha'e haa (le_refl a) ha' Y (ρ := 5 * r) (d := r / 2) hr hc0 hcB
     (by rw [haeval]; linarith only [])
     (fun v hav hva q hq => (hBigY v hav hva q
       (lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal (by linarith only [hr.le])))).1)
@@ -232,7 +233,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Y.point (N.activeStage v) (N.activeStage_mono (ha'e.trans hav))
           (N.activeStage_mono hva)) (50 * r) := by
     intro v hav hva β hβ0 hβ
-    exact ball_subset_O71 N v (by positivity) hβ0 (hdist v hav hva)
+    exact ball_subset N v (by positivity) hβ0 (hdist v hav hva)
       (by linarith only [hβ, hr.le])
   have hout : ∀ (i : Fin N.eventCount) (hf : N.activeStage ae ≤ i.castSucc)
       (hl : i.succ ≤ N.activeStage a),
@@ -244,7 +245,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro i hf hl
     let e : Icc (0 : ℝ) N.horizon := ⟨N.time i.succ, N.time_nonneg _, N.time_le_horizon_at _⟩
     have hae : ae ≤ e :=
-      (time_lt_of_activeStage_lt_CX2 N ae i.succ (hf.trans_lt i.castSucc_lt_succ)).le
+      (time_lt_of_activeStage_lt N ae i.succ (hf.trans_lt i.castSucc_lt_succ)).le
     have hea : e ≤ a := (N.time_strictMono.monotone hl).trans (N.activeStage_time_le a)
     have hej : N.activeStage e = i.succ := N.activeStage_at_time i.succ
     have key : ∀ (j : Fin (N.eventCount + 1)) (hj : N.activeStage e = j)

@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 namespace CheegerGromovCompactness
 
-open scoped Topology
+open scoped _root_.Topology
 
 theorem implicitFunction_firstComponent_hasStrictFDerivAt
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]

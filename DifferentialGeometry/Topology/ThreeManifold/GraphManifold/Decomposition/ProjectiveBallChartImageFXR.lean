@@ -7,20 +7,20 @@ noncomputable section
 open Set Function Metric Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-theorem exists_rp3BallChart_FXR :
+theorem exists_rp3BallChart :
     ∃ d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0}.Carrier,
       ∀ x ∈ closedBall (0 : E3) 2,
-        d.chart x = rp3Cover_FXR (cycleBallAmbient true ((2 / 3 : ℝ) • x)) := by
-  have hU : ∀ x ∈ closedBall (0 : E3) 2, rp3SphereChart_FXR.chart x ∈ rp3Hemisphere_FXR := by
+        d.chart x = rp3Cover (cycleBallAmbient true ((2 / 3 : ℝ) • x)) := by
+  have hU : ∀ x ∈ closedBall (0 : E3) 2, rp3SphereChart.chart x ∈ rp3Hemisphere := by
     intro x hx
-    rw [rp3SphereChart_apply_FXR]
+    rw [rp3SphereChart_apply]
     change 0 < sphereHeight (cycleBallAmbient true ((2 / 3 : ℝ) • x))
     rw [sphereHeight_ambient_true]
     have hx2 : ‖x‖ ≤ 2 := by simpa [mem_closedBall, dist_eq_norm] using hx
@@ -31,20 +31,20 @@ theorem exists_rp3BallChart_FXR :
     have hneg : ‖(2 / 3 : ℝ) • x‖ ^ 2 - 4 < 0 := by nlinarith
     exact neg_pos.2 (div_neg_of_neg_of_pos hneg (by positivity))
   have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (fun u : rp3Hemisphere_FXR => rp3Cover_FXR u.val) :=
-    isLocalDiffeomorph_comp (f := (Subtype.val : rp3Hemisphere_FXR → sphereW.Carrier))
-      (g := rp3Cover_FXR) isLocalDiffeomorph_rp3Cover_FXR
-      (isLocalDiffeomorph_subtype_val (I := 𝓡 3) rp3Hemisphere_FXR)
-  have hinj : Injective (fun u : rp3Hemisphere_FXR => rp3Cover_FXR u.val) := fun u v h =>
-    Subtype.ext (rp3Cover_injOn_FXR _ _ u.2 v.2 h)
-  obtain ⟨d, -, -, hd⟩ := BallChart.exists_ballChart_of_open_embedding rp3SphereChart_FXR
-    rp3Hemisphere_FXR _ hf hinj hU
-  exact ⟨d, fun x hx => (hd x hx).trans (congrArg rp3Cover_FXR (rp3SphereChart_apply_FXR x))⟩
+      (fun u : rp3Hemisphere => rp3Cover u.val) :=
+    isLocalDiffeomorph_comp (f := (Subtype.val : rp3Hemisphere → sphereW.Carrier))
+      (g := rp3Cover) isLocalDiffeomorph_rp3Cover
+      (isLocalDiffeomorph_subtype_val (I := 𝓡 3) rp3Hemisphere)
+  have hinj : Injective (fun u : rp3Hemisphere => rp3Cover u.val) := fun u v h =>
+    Subtype.ext (rp3Cover_injOn _ _ u.2 v.2 h)
+  obtain ⟨d, -, -, hd⟩ := BallChart.exists_ballChart_of_open_embedding rp3SphereChart
+    rp3Hemisphere _ hf hinj hU
+  exact ⟨d, fun x hx => (hd x hx).trans (congrArg rp3Cover (rp3SphereChart_apply x))⟩
 
-theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0}.Carrier)
+theorem rp3BallChart_image (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0}.Carrier)
     (hd : ∀ x ∈ closedBall (0 : E3) 2,
-      d.chart x = rp3Cover_FXR (cycleBallAmbient true ((2 / 3 : ℝ) • x))) :
-    d.chart '' ball (0 : E3) 1 = {y | 16 / 25 < rp3Height2_FXR y} := by
+      d.chart x = rp3Cover (cycleBallAmbient true ((2 / 3 : ℝ) • x))) :
+    d.chart '' ball (0 : E3) 1 = {y | 16 / 25 < rp3Height2 y} := by
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -61,16 +61,16 @@ theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLif
     have h45 := (neg_stereo_gt_iff_FXR (norm_nonneg ((2 / 3 : ℝ) • x))).2 hn
     nlinarith
   · intro hy
-    obtain ⟨p, rfl⟩ := rp3Cover_surjective_FXR y
+    obtain ⟨p, rfl⟩ := rp3Cover_surjective y
     have hp : 16 / 25 < sphereHeight p ^ 2 := hy
-    obtain ⟨p', hp'c, hp'h⟩ : ∃ p' : sphereW.Carrier, rp3Cover_FXR p' = rp3Cover_FXR p ∧
+    obtain ⟨p', hp'c, hp'h⟩ : ∃ p' : sphereW.Carrier, rp3Cover p' = rp3Cover p ∧
         4 / 5 < sphereHeight p' := by
       rcases lt_or_gt_of_ne (show sphereHeight p ≠ 0 by
           intro h
           rw [h] at hp
           norm_num at hp) with hneg | hpos
-      · refine ⟨ULift.up (-spherePoint p), rp3Cover_neg_FXR p, ?_⟩
-        rw [sphereHeight_neg_FXR]
+      · refine ⟨ULift.up (-spherePoint p), rp3Cover_neg p, ?_⟩
+        rw [sphereHeight_neg]
         nlinarith
       · exact ⟨p, rfl, by nlinarith⟩
     have hne : spherePoint p' ≠ -cycleBallPole := by
@@ -92,11 +92,11 @@ theorem rp3BallChart_image_FXR (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLif
         linarith
       rw [hd _ hxc, smul_smul, show (2 / 3 : ℝ) * (3 / 2) = 1 by norm_num, one_smul, hy', hp'c]
 
-theorem exists_rp3OrientedBallChart_FXR :
+theorem exists_rp3OrientedBallChart :
     ∃ c : OrientedBallChart projectiveThreeSpaceLift.{0}.toClosedOrientedManifold,
-      c.chart '' ball (0 : E3) 1 = {y | 16 / 25 < rp3Height2_FXR y} := by
-  obtain ⟨d, hd⟩ := exists_rp3BallChart_FXR
-  have himg := rp3BallChart_image_FXR d hd
+      c.chart '' ball (0 : E3) 1 = {y | 16 / 25 < rp3Height2 y} := by
+  obtain ⟨d, hd⟩ := exists_rp3BallChart
+  have himg := rp3BallChart_image d hd
   rcases BallChart.exists_oriented d with ⟨c, hc⟩ | ⟨c, hc⟩
   · refine ⟨c, ?_⟩
     rw [← himg]

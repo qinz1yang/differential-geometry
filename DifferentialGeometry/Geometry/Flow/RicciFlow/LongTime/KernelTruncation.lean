@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapContractsLocP6KT2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestNoJ10P6JB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,11 +19,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6FineEta_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-def NotKKernelT_P6KT2 : Prop :=
+def NotKKernelT : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -208,8 +209,8 @@ def NotKKernelT_P6KT2 : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT_P6KT2.{u}) :
-    NotKKernelNoJ10_P6JB.{u} := by
+theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT.{u}) :
+    NotKKernelNo.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
   refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩
   intro C1' C2' Ctime' _h0 _h1 _h2 Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF
@@ -220,24 +221,24 @@ theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT_P6KT2.{u}) :
     (K := K) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
     (recordsK := recordsK) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
     _h0 _h1 _h2 hphi recordsF hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y
+    hbirthA hpinchK0 (fun n j => dbb_min (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT
     seedTrace L hL Cg hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
-def NotKKernelDecT_P6KT2 : Prop :=
+def NotKKernelDecT : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -423,8 +424,8 @@ def NotKKernelDecT_P6KT2 : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem notKKernelDecNoJ10_of_T_P6KT2 (h : NotKKernelDecT_P6KT2.{u}) :
-    NotKKernelDecNoJ10_P6JB.{u} := by
+theorem notKKernelDecNoJ10_of_T (h : NotKKernelDecT.{u}) :
+    NotKKernelDecNo.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi
     hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
     hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL Tn aSeed haT hsT has
@@ -436,11 +437,11 @@ theorem notKKernelDecNoJ10_of_T_P6KT2 (h : NotKKernelDecT_P6KT2.{u}) :
     (recordsK := recordsK) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
     _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 hphi recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
-    (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y hpos R hRdef hRpos
+    (fun n j => dbb_min (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y hpos R hRdef hRpos
     hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT seedTrace L hL Cg
     hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
-def FinalKernelT_P6KT2 : Prop :=
+def KernelT : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -672,8 +673,8 @@ def FinalKernelT_P6KT2 : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem finalKernelNoJ10_of_T_P6KT2 (h : FinalKernelT_P6KT2.{u}) :
-    FinalKernelNoJ10_P6JB.{u} := by
+theorem finalKernelNoJ10_of_T_P6KT2 (h : KernelT.{u}) :
+    KernelNo.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
   refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩
   intro C1' C2' Ctime' _h0 _h1 _h2 Ctime phi _h3 K t htl htK G _h4 Q T₀ p pF recordsK _h5 yG a₀ _h6
@@ -684,25 +685,25 @@ theorem finalKernelNoJ10_of_T_P6KT2 (h : FinalKernelT_P6KT2.{u}) :
     (K := K) (t := t) (G := G) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
     (recordsK := recordsK) (yG := yG) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
     _h0 _h1 _h2 _h3 htl htK _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12
-    _h13 _h14 _h15 (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h16 n j (Fin.castSucc_lt_last j)))
-    (fun n => dbb_min_P6KT2 (G := G n) ((Tn n : ℝ)) (_h17 n)) _h18 _h19 Kh _h20 σ y R _h21 _h22 _h23 hRpos hκd hvolK haP
+    _h13 _h14 _h15 (fun n j => dbb_min (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h16 n j (Fin.castSucc_lt_last j)))
+    (fun n => dbb_min (G := G n) ((Tn n : ℝ)) (_h17 n)) _h18 _h19 Kh _h20 σ y R _h21 _h22 _h23 hRpos hκd hvolK haP
     hpinL _h24 Tn aSeed haT hsT has (fun _ => le_rfl) pT seedTrace L _h25 Cg _h26 _h27 _h28 _h29
     _h30 r ρV _h31 _h32 _h33 _h34 _h35 hκRF hclosGF _h36
 
-def FinalKernelDecT_P6KT2 : Prop :=
+def KernelDecT : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
     (_ : 0 < ε)
-    (_ : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (_ : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (_ : ε ≤ crossingWindowNeckAccuracy.{u})
     (_ : ε ≤ crossingNeckAccuracy.{u})
     (_ : ε ≤ coneAccuracy)
     {C1₁ C2₁ : ℝ}
     {Ctime₁ : ℝ≥0}
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁)
-    (_ : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (_ : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
+    (_ : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (_ : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
@@ -934,8 +935,8 @@ def FinalKernelDecT_P6KT2 : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem finalKernelDecNoJ10_of_T_P6KT2 (h : FinalKernelDecT_P6KT2.{u}) :
-    FinalKernelDecNoJ10_P6JB.{u} := by
+theorem finalKernelDecNoJ10_of_T (h : KernelDecT.{u}) :
+    KernelDecNo.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi _h0
     K t htl htK G _h1 Q T₀ p pF recordsK _h2 yG a₀ _h3 _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12 _h13
     _h14 _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos κd hκd hvolK aP haP hpinL _h21 Tn aSeed haT
@@ -947,8 +948,8 @@ theorem finalKernelDecNoJ10_of_T_P6KT2 (h : FinalKernelDecT_P6KT2.{u}) :
     (recordsK := recordsK) (yG := yG) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
     _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 _h0 htl htK _h1
     _h2 _h3 _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12
-    (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h13 n j (Fin.castSucc_lt_last j)))
-    (fun n => dbb_min_P6KT2 (G := G n) ((Tn n : ℝ)) (_h14 n)) _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos hκd hvolK haP
+    (fun n j => dbb_min (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h13 n j (Fin.castSucc_lt_last j)))
+    (fun n => dbb_min (G := G n) ((Tn n : ℝ)) (_h14 n)) _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos hκd hvolK haP
     hpinL _h21 Tn aSeed haT hsT has (fun _ => le_rfl) pT seedTrace L _h22 Cg _h23 _h24 _h25 _h26
     _h27 r ρV _h28 _h29 _h30 _h31 _h32 hκRF hclosGF _h33
 

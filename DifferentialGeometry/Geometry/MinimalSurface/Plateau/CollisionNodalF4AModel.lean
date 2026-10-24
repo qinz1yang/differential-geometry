@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AChart
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACross
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATang
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem coprod_surjective_transfer_F4A {e : OpenPartialHomeomorph M E}
+theorem coprod_surjective_transfer {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {F : ℂ → M} {z w : ℂ}
     (hFz : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z) (hFw : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F w)
     (hzs : F z ∈ e.source) (hws : F w ∈ e.source) (hFeq : F z = F w)
@@ -25,16 +26,16 @@ theorem coprod_surjective_transfer_F4A {e : OpenPartialHomeomorph M E}
     Function.Surjective ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z).coprod
       (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w))) := by
   let A : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm (e (F z))
-  have hAinj : Function.Injective A := mfderiv_symm_injective_F3A he (e.map_source hzs)
+  have hAinj : Function.Injective A := mfderiv_symm_injective he (e.map_source hzs)
   have hAsurj : Function.Surjective A := by
     have : Function.Injective (A : E →ₗ[ℝ] E) := hAinj
     exact LinearMap.surjective_of_injective this
   have hz : ∀ v : ℂ, (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z) v =
-      A (fderiv ℝ (e ∘ F) z v) := fun v => (mfderiv_symm_comp_F4A he hFz hzs v).symm
+      A (fderiv ℝ (e ∘ F) z v) := fun v => (mfderiv_symm_comp he hFz hzs v).symm
   have hw : ∀ v : ℂ, (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w) v =
       A (fderiv ℝ (e ∘ F) w v) := by
     intro v
-    have h := (mfderiv_symm_comp_F4A he hFw hws v).symm
+    have h := (mfderiv_symm_comp he hFw hws v).symm
     have hew : e (F w) = e (F z) := by rw [hFeq]
     rw [hew] at h
     exact h
@@ -50,7 +51,7 @@ theorem coprod_surjective_transfer_F4A {e : OpenPartialHomeomorph M E}
     rw [← map_neg, ← map_add, hu, hx]
   exact (congrArg₂ (fun p q : E => p + q) (hz u) (congrArg (fun p : E => -p) (hw u'))).trans h1
 
-theorem collision_arcs_model_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem collision_arcs_model (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s)
     (hXs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ X s) (hXa : AnalyticOnNhd ℝ X s)
     (hconf : ∀ z ∈ s, DiskMapConformalAt g X z) (hharm : ∀ z ∈ s, diskMapTension g X z = 0)
@@ -74,13 +75,10 @@ theorem collision_arcs_model_F4A (hd3 : Module.finrank ℝ E = 3)
         Function.Surjective ((fderiv ℝ X z').coprod (-(fderiv ℝ X w')))) ∧
       (∀ m, ∀ t ∈ Icc 0 S, c m t ∈ s ∧ d m t ∈ s) ∧
       (∀ m, ContDiffOn ℝ ∞ (c m) (Icc 0 S)) := by
-  by_cases htr : Function.Surjective ((fderiv ℝ X a).coprod (-(fderiv ℝ X b)))
-  · have hX : ContDiffOn ℝ ∞ X s := contMDiffOn_iff_contDiffOn.mp hXs
-    obtain ⟨r₂, S, c, d, v, v', h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15,
-      h16⟩ :=
-      transverse_collision_arcs_F4A hd3 hs hX ha hb hv (hrank a ha) (hrank b hb) htr hr₁
-    exact ⟨1, r₂, S, c, d, v, v', le_rfl, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-      h14, h15, h16⟩
-  · exact tangent_collision_arcs_F4A hd3 g hs hXs hXa hconf hharm hrank hncX ha hb hab hv htr hr₁
+  obtain ⟨k, hk, r₂, S, c, d, v, v', h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
+    h14, h15, h16⟩ :=
+    exists_collision_arcs hd3 g hs hXs hXa hconf hharm hrank hncX ha hb hab hv hr₁
+  exact ⟨k, r₂, S, c, d, v, v', hk, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
+    h14, h15, h16⟩
 
 end DifferentialGeometry.Geometry

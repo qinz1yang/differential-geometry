@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem image_frontier_of_isOpenEmbedding_OBD {X Y : Type*} [TopologicalSpace X]
+theorem image_frontier_of_isOpenEmbedding {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {ι : X → Y} (hι : Topology.IsOpenEmbedding ι) {A : Set X}
     (hA : IsCompact A) : ι '' frontier A = frontier (ι '' A) := by
   have hpre : ι ⁻¹' frontier (ι '' A) = frontier A := by
@@ -31,7 +31,7 @@ variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡
 
 namespace SolidParam74
 
-theorem mfderiv_comp_bijective_OBD (S : SolidParam74.{u, v} A) {ι : X → W.Carrier}
+theorem mfderiv_comp_bijective (S : SolidParam74.{u, v} A) {ι : X → W.Carrier}
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (q : S.Piece) : Bijective (mfderiv (𝓡∂ 3) W.model (ι ∘ S.param) q) := by
   have h1 : MDifferentiableAt (𝓡∂ 3) (𝓡 3) S.param q :=
@@ -40,33 +40,33 @@ theorem mfderiv_comp_bijective_OBD (S : SolidParam74.{u, v} A) {ι : X → W.Car
   rw [mfderiv_comp q h2 h1]
   exact (hιb _).comp (S.mfderiv_bijective q)
 
-def toPieceVia_OBD (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
+def toPieceVia (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) : PieceEmbedding W :=
   PieceEmbedding.ofComp74 S.Piece (ι ∘ S.param) (hι.comp S.embedding.contMDiff)
-    (S.mfderiv_comp_bijective_OBD hι hιb) (hιi.comp S.embedding.isEmbedding.injective) Ψ
+    (S.mfderiv_comp_bijective hι hιb) (hιi.comp S.embedding.isEmbedding.injective) Ψ
 
-theorem toPieceVia_map_OBD (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
+theorem toPieceVia_map (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (q : S.Piece) :
-    (S.toPieceVia_OBD ι hι hιb hιi Ψ).map q = Ψ (ι (S.param q)) :=
+    (S.toPieceVia ι hι hιb hιi Ψ).map q = Ψ (ι (S.param q)) :=
   rfl
 
-theorem range_toPieceVia_OBD (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
+theorem range_toPieceVia (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
-    range (S.toPieceVia_OBD ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) := by
+    range (S.toPieceVia ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) := by
   change range (Ψ ∘ ι ∘ S.param) = _
   rw [range_comp, range_comp, S.range_eq]
 
-theorem pieceBoundary_toPieceVia_OBD [T2Space X] (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
+theorem pieceBoundary_toPieceVia [T2Space X] (S : SolidParam74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
-    FC39P0.pieceBoundary (S.toPieceVia_OBD ι hι hιb hιi Ψ) = Ψ '' (ι '' frontier A) := by
+    Decomposition.pieceBoundary (S.toPieceVia ι hι hιb hιi Ψ) = Ψ '' (ι '' frontier A) := by
   change (Ψ ∘ ι ∘ S.param) '' (𝓡∂ 3).boundary S.Piece = _
   rw [image_comp, image_comp, S.boundary_eq]
 
-theorem isCompact_OBD (S : SolidParam74.{u, v} A) : IsCompact A := by
+theorem isCompact (S : SolidParam74.{u, v} A) : IsCompact A := by
   rw [← S.range_eq]
   exact isCompact_range S.embedding.contMDiff.continuous
 
@@ -74,43 +74,43 @@ end SolidParam74
 
 namespace SelectedSmoothCore74
 
-def pieceVia_OBD (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
+def pieceVia (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) : PieceEmbedding W :=
-  Q.solid.toPieceVia_OBD ι hι hιb hιi Ψ
+  Q.solid.toPieceVia ι hι hιb hιi Ψ
 
-def modelVia_OBD (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
+def modelVia (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
-    ZeroModel (Q.pieceVia_OBD ι hι hιb hιi Ψ) ⊕
-      {C : ClosedZeroPiece W // C.piece = Q.pieceVia_OBD ι hι hιb hιi Ψ} :=
+    ZeroModel (Q.pieceVia ι hι hιb hιi Ψ) ⊕
+      {C : ClosedZeroPiece W // C.piece = Q.pieceVia ι hι hιb hιi Ψ} :=
   match Q with
   | .ball _ eb => .inl (.ball eb)
   | .solidTorus _ es => .inl (.solidTorus es)
   | .twistedIBundle _ em => .inl (.twistedIBundle em)
   | .puncturedRP3 _ c f hf hr => .inl (.puncturedRP3 c f hf hr)
   | .closed S Qm metric nonneg ident be =>
-      .inr ⟨⟨S.toPieceVia_OBD ι hι hιb hιi Ψ, be, Qm, metric, nonneg, ident⟩, rfl⟩
+      .inr ⟨⟨S.toPieceVia ι hι hιb hιi Ψ, be, Qm, metric, nonneg, ident⟩, rfl⟩
 
 theorem modelVia_isRight_iff_OBD {Q : SelectedSmoothCore74.{u, v} A} (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
-    (Q.modelVia_OBD ι hι hιb hιi Ψ).isRight = true ↔ Q.IsClosed := by
-  cases Q <;> simp [modelVia_OBD, IsClosed]
+    (Q.modelVia ι hι hιb hιi Ψ).isRight = true ↔ Q.IsClosed := by
+  cases Q <;> simp [modelVia, IsClosed]
 
-theorem range_pieceVia_OBD (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
+theorem range_pieceVia (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
-    range (Q.pieceVia_OBD ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) :=
-  Q.solid.range_toPieceVia_OBD ι hι hιb hιi Ψ
+    range (Q.pieceVia ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) :=
+  Q.solid.range_toPieceVia ι hι hιb hιi Ψ
 
-theorem pieceBoundary_pieceVia_OBD [T2Space X] (Q : SelectedSmoothCore74.{u, v} A)
+theorem pieceBoundary_pieceVia [T2Space X] (Q : SelectedSmoothCore74.{u, v} A)
     (ι : X → W.Carrier) (hι : ContMDiff (𝓡 3) W.model ∞ ι)
     (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x)) (hιi : Injective ι)
     (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (hιo : Topology.IsOpenEmbedding ι) :
-    FC39P0.pieceBoundary (Q.pieceVia_OBD ι hι hιb hιi Ψ) = frontier (Ψ '' (ι '' A)) := by
-  refine (Q.solid.pieceBoundary_toPieceVia_OBD ι hι hιb hιi Ψ).trans ?_
-  rw [image_frontier_of_isOpenEmbedding_OBD hιo Q.solid.isCompact_OBD]
+    Decomposition.pieceBoundary (Q.pieceVia ι hι hιb hιi Ψ) = frontier (Ψ '' (ι '' A)) := by
+  refine (Q.solid.pieceBoundary_toPieceVia ι hι hιb hιi Ψ).trans ?_
+  rw [image_frontier_of_isOpenEmbedding hιo Q.solid.isCompact]
   exact Ψ.toHomeomorph.image_frontier _
 
 end SelectedSmoothCore74

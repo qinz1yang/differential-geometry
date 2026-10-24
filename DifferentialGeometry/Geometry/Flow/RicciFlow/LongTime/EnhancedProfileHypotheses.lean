@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,13 +18,13 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-def εKL70_O2 : ℝ :=
+def coneTolerance : ℝ :=
   min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
 
-theorem εKL70_pos_O2 : 0 < εKL70_O2 := by
+theorem εKL70_pos_O2 : 0 < coneTolerance := by
   have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
-  unfold εKL70_O2
+  unfold coneTolerance
   positivity
 
 def capWindowRadius_O2 : ℝ := 64 * (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002 + 1000) + 1
@@ -58,12 +59,12 @@ end LinkedWindow
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-def P1_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def hasLinkedCanonicalWindows (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ n (i : Fin (F.tower.history n).eventCount)
     (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
     linkedCanonicalWindow_O2 ((Hp.records n i).static b)
 
-def P2_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
+def hasUniformScalarTimeDerivativeBound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
   (∀ n (j : Fin (F.tower.history n).eventCount)
       (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ),
       t ∈ Ioo ((F.tower.history n).time j.castSucc) ((F.tower.history n).time j.succ) →
@@ -92,15 +93,15 @@ def collarAdmitsAllOrders_O2 (A : ℝ) (hA : 0 < A) : Prop :=
         Nonempty (DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
           d A hA D m ε)
 
-def P3_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def hasAllOrderCanonicalCollarWitnesses (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   collarAdmitsAllOrders_O2.{u} Hp.parameters.fixed.collarLength Hp.parameters.fixed.collar_pos ∧
     capWindowRadius_O2 + 1 ≤ Hp.parameters.modelRadius
 
-def P4_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
-  Hp.epsilon ≤ εKL70_O2
+def hasExplicitConeToleranceBound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+  Hp.epsilon ≤ coneTolerance
 
 theorem canonical_windows_of_P1_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hP1 : P1_O2 Hp) (n : ℕ) (i : Fin (F.tower.history n).eventCount)
+    (hP1 : hasLinkedCanonicalWindows Hp) (n : ℕ) (i : Fin (F.tower.history n).eventCount)
     (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) :
     ((Hp.records n i).static b).hasCanonicalWindow :=
   linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hP1 n i b)
@@ -115,9 +116,9 @@ theorem exists_collarLength_P3_O2 :
   refine ⟨δ₀, hδ₀, fun δ' hδ' hle M _ _ _ _ hm x₀ d => ?_⟩
   exact hb δ' hδ' hle hm x₀ d
 
-theorem late_window_datum_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_window_datum (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP1 : P1_O2 Hp) (m : ℕ) (δ₀ : ℝ) (hδ₀ : 0 < δ₀) :
+    (hP1 : hasLinkedCanonicalWindows Hp) (m : ℕ) (δ₀ : ℝ) (hδ₀ : 0 < δ₀) :
     ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
       T < (F.tower.history n).time i.succ →
@@ -172,7 +173,7 @@ theorem late_window_datum_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
   omega
 
 theorem eventSlab_derivative_of_P2_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
+    {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     (q : ℝ) (hq : (Hp.parameters.neckRadius ((F.tower.history n).time j.succ) ^ 2)⁻¹ ≤ q)
     (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ)
     (ht : t ∈ Ioo ((F.tower.history n).time j.castSucc) ((F.tower.history n).time j.succ))
@@ -193,7 +194,7 @@ theorem eventSlab_derivative_of_P2_O2 (Hp : DifferentialGeometry.RicciFlow.LongT
     inv_anti₀ (by positivity) hsq
   exact (hinv.trans hq).trans_lt hqy
 
-def P5_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def hasLateLargeCapWindows (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
     p.delta = Hp.parameters.delta ∧ p.neckRadius = Hp.parameters.neckRadius ∧
     p.fixed = Hp.parameters.fixed ∧
@@ -206,7 +207,7 @@ def P5_O3 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F
 section P6
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 
-def P6_S23 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def hasLateCanonicalNeighbourhoods (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ A : ℝ, 0 < A → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
     ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
     ∀ (p : (s.history.stageAt ⟨s.time, s.positive.le, le_rfl⟩).Carrier) (r : ℝ),

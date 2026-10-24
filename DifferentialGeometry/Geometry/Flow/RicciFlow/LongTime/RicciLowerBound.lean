@@ -23,7 +23,7 @@ private theorem activeStage_eq_of_mem_CXJF2b (H : ObservedHistory.{u}) (e : Fin 
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT : (KH.toHistory.stageAt
       Tn).Carrier}
@@ -123,7 +123,7 @@ theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     ring
   let A' := A.restrictFirst (KH.toHistory.activeStage_mono hatI)
     (KH.toHistory.activeStage_mono htIσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 KH.toHistory haT hσT has seedTrace y L hR
+  have hceil := scalar_le_two_mul_stopped_ceiling KH.toHistory haT hσT has seedTrace y L hR
     hgood hQb
     hstep htIσ le_rfl (haS.trans hatI) (haL.trans hat.le) (by
       change (σ : ℝ) - t ≤ T / R
@@ -162,8 +162,7 @@ theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have hterm : 0 ≤ C * s * Real.sqrt s * Real.sqrt g := by positivity
     nlinarith
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
-  ·
-    have hte := hnext e rfl
+  · have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
       activeStage_eq_of_mem_CXJF2b KH.toHistory e tI hkt.le hte
     have hxR : (KH.toHistory.event e).incoming.flow.scalar t (A.point e.castSucc hka hkσ) ≤
@@ -191,7 +190,7 @@ theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       scalar_le_on_ball_of_gradient_bound_P6L (KH.toHistory.event e).incoming.flow hC2 hQ0 U hU
       (fun w hwU hw v => by
         have hRw : Cg * R ≤ (KH.toHistory.event e).incoming.flow.scalar t w := by linarith
-        have hg := gradient_of_hgood_slab_Cg_P6LS3 (Ctime' := Ctime') hC2 KH.toHistory haT hσT has
+        have hg := gradient_of_hgood_slab_Cg (Ctime' := Ctime') hC2 KH.toHistory haT hσT has
           seedTrace y R L hgood e t hkt hte (show (aSeed : ℝ) ≤ t from (haS.trans hatI)) htσ.le
           hσL h1 h2 w hwU hRw v
         exact hgradle _ _ _ (by linarith) (metric_inner_self_nonneg _ w v)
@@ -203,13 +202,12 @@ theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       intro w hw'
       have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
       linarith
-    have hric := KH.toHistory.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin e h1 h2
+    have hric := KH.toHistory.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin e h1 h2
       (A.point e.castSucc hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr (by linarith) hKC
       hkt hte (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt hscal
     rw [stageMetric_castSucc_apply] at hw ⊢
     exact hric w ξ hw
-  ·
-    have hfin : KH.time (Fin.last KH.eventCount) < KH.horizon :=
+  · have hfin : KH.time (Fin.last KH.eventCount) < KH.horizon :=
       hkt.trans (htσ.trans_le σ.2.2)
     have hact : KH.toHistory.activeStage tI = Fin.last KH.toHistory.eventCount :=
       KH.toHistory.activeStage_eq_last_of_time_last_le tI hkt.le
@@ -252,7 +250,7 @@ theorem hRicC_top_of_hgood_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         have hRw : Cg * R ≤
             ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w := by
           linarith
-        have hg := RetainedCoreHistory.gradient_of_hgood_final_P6HF (Ctime' := Ctime') hC2 KH hfin
+        have hg := RetainedCoreHistory.gradient_of_hgood (Ctime' := Ctime') hC2 KH hfin
           haT hσT has
           seedTrace y R L hgood t hkt (show (aSeed : ℝ) ≤ t from (haS.trans hatI)) htσ.le
           hσL h1 h2 w hwU hRw v

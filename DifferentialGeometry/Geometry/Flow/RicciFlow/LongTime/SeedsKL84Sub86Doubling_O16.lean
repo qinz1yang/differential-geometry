@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM : 0 < M)
+theorem backward_doubling {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM : 0 < M)
     (hcont : ContinuousOn f (Icc c b))
     (hdiff : ∀ t ∈ Ioc c b, DifferentiableWithinAt ℝ f (Iic t) t)
     (hP2 : ∀ t ∈ Ioc c b, M < f t → |derivWithin f (Iic t) t| ≤ C * f t ^ 2)
@@ -118,7 +119,7 @@ theorem backward_doubling_O16 {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM
   have : h (b - t0) = f t0 := by simp only [h, sub_sub_cancel]
   linarith
 
-theorem incoming_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ≥0}
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -129,7 +130,7 @@ theorem incoming_scalar_backward_doubling_O16 {P : OrientedThreeStage.{u}} {a s 
       (scalarEvolutionRate (G.flow.base.metric t) y) t := fun t ht =>
     G.hasDerivAt_scalar_scalarEvolutionRate (hcb ht) y
   have hC1 : (0 : ℝ) < (C : ℝ) + 1 := by positivity
-  refine backward_doubling_O16 hC1 hM ?_ ?_ ?_ hb hwin
+  refine backward_doubling hC1 hM ?_ ?_ ?_ hb hwin
   · exact fun t ht => (hder t ht).continuousAt.continuousWithinAt
   · exact fun t ht => (hder t (Ioc_subset_Icc_self ht)).differentiableAt.differentiableWithinAt
   · intro t ht hMt
@@ -144,15 +145,15 @@ section Profile
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem event_scalar_backward_doubling_O16 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
+theorem event_scalar_backward_doubling (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     (y : ((F.tower.history n).stage j.castSucc).Carrier) {c b M : ℝ} (hM : 0 < M)
     (hcb : Icc c b ⊆ Ioo ((F.tower.history n).time j.castSucc) ((F.tower.history n).time j.succ))
     (hneck : ∀ t ∈ Icc c b, (Hp.parameters.neckRadius t ^ 2)⁻¹ ≤ M)
     (hb : ((F.tower.history n).toHistory.event j).incoming.flow.scalar b y ≤ M)
     (hwin : b - c ≤ (12 * ((Ctime : ℝ) + 1) * M)⁻¹) :
     ∀ t ∈ Icc c b, ((F.tower.history n).toHistory.event j).incoming.flow.scalar t y ≤ 2 * M :=
-  incoming_scalar_backward_doubling_O16 ((F.tower.history n).toHistory.event j).incoming y
+  incoming_scalar_backward_doubling ((F.tower.history n).toHistory.event j).incoming y
     (θ := fun t => (Hp.parameters.neckRadius t ^ 2)⁻¹) (fun t ht hlt => hP2.1 n j y t ht hlt)
     hM hcb hneck hb hwin
 

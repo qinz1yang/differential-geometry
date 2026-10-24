@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByP
 import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
 import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.SliceBound
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder

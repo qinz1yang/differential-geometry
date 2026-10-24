@@ -32,7 +32,7 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : T
     Ehresmann.CircleFibre.exists_circleSlabs p hp hsub f hf hr
   exact DoubleCylinder.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
     (Manifold.smoothOrientationOfManifoldOrientation (𝓡 3)
-      (OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr o.dimension_eq.symm) o))
+      (ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr o.dimension_eq.symm) o))
     A P φ (Diffeomorph.refl (𝓡 2) _ ∞) hA hP h0 h1 hmeet hcover
 
 theorem exists_sphereTwoTimesCircle_of_sphereBundle (W : CompactCarrier.{u})

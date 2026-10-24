@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-def circleSphereHomeomorph_BCF : Circle ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+def circleSphereHomeomorph : Circle ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
     change z ∈ Metric.sphere (0 : ℂ) 1 ↔ Complex.orthonormalBasisOneI.repr z ∈ Metric.sphere 0 1
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
@@ -21,7 +21,7 @@ section Arc
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H] {X : Set Wt} {f : Wt → H} {Bs : Set H} {a : ℝ → H}
 
-theorem exists_localTriv_over_arc_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
+theorem exists_localTriv_over_arc (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
     (haB : a '' Icc 0 1 ⊆ Bs)
     (hchart : ∀ y ∈ a '' Icc 0 1, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E),
       σ x₀ = y ∧ IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧ Injective φ ∧
@@ -89,7 +89,7 @@ theorem exists_localTriv_over_arc_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : Inj
 
 variable [CompactSpace Q] [Nonempty Q] [T2Space Wt]
 
-theorem exists_annulus_param_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
+theorem exists_annulus_param (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
     (haB : a '' Icc 0 1 ⊆ Bs)
     (hchart : ∀ y ∈ a '' Icc 0 1, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E),
       σ x₀ = y ∧ IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧ Injective φ ∧
@@ -98,12 +98,12 @@ theorem exists_annulus_param_BCF (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a 
       range e = X ∩ f ⁻¹' (a '' Icc 0 1) ∧ (∀ q, f (e q) = a q.2) ∧
       e '' {q | (q.2 : ℝ) = 0} = X ∩ f ⁻¹' {a 0} ∧
       e '' {q | (q.2 : ℝ) = 1} = X ∩ f ⁻¹' {a 1} := by
-  obtain ⟨F, hFc, hFi, hFπ, hFim⟩ := exists_bundle_trivialization_over_arc_BCF (π := f) (P := X)
-    hai (exists_localTriv_over_arc_BCF ha hai haB hchart)
+  obtain ⟨F, hFc, hFi, hFπ, hFim⟩ := exists_bundle_trivialization_over_arc (π := f) (P := X)
+    hai (exists_localTriv_over_arc ha hai haB hchart)
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.2 zero_le_one
   have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := right_mem_Icc.2 zero_le_one
   have hslice : ∀ b ∈ Icc (0 : ℝ) 1, F '' (univ ×ˢ {b}) = X ∩ f ⁻¹' {a b} := fun b hb =>
-    image_slice_BCF (π := f) (P := X) hai subset_rfl hFπ hFim hb
+    image_slice (π := f) (P := X) hai subset_rfl hFπ hFim hb
   let e : Q × Icc (0 : ℝ) 1 → Wt := fun q => F (q.1, q.2)
   have hcont : Continuous e := by
     have h := hFc.comp_continuous (f := fun q : Q × Icc (0 : ℝ) 1 => ((q.1, (q.2 : ℝ)) : Q × ℝ))

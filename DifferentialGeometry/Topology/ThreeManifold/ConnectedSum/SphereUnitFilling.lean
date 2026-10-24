@@ -29,6 +29,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+import Mathlib.Analysis.RCLike.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -41,8 +42,6 @@ abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev S3 := Metric.sphere (0 : E4) 1
 private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
-
-lemma starRingEnd_real (c : ℝ) : (starRingEnd ℝ) c = c := rfl
 
 lemma norm_coe_sphere (x : S3) : ‖(x : E4)‖ = 1 := by
   simpa only [Metric.mem_sphere, dist_zero_right] using x.2
@@ -59,7 +58,7 @@ lemma inner_stereographic_symm_apply (P : S3) (v : E3) :
     rw [inner_self_eq_norm_sq_to_K, norm_coe_sphere P]
     norm_num
   simp only [inner_add_left, inner_smul_left, horth, hP, hnorm, mul_zero, mul_one,
-    starRingEnd_real]
+    RCLike.conj_to_real]
   field_simp
   ring
 

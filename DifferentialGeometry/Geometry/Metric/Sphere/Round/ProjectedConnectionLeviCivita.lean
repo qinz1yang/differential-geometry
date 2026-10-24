@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
+import DifferentialGeometry.Analysis.Calculus.InnerProduct
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
@@ -25,38 +26,21 @@ noncomputable def innerCoordFun (w : E) : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ�
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_innerCoordFun (w : E) (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p v = ⟪w, dIncl (n := n) p v⟫ := by
-  have : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (↑p : E)) :=
-    inferInstanceAs (InnerProductSpace ℝ E)
-  have hιC : ContMDiffAt (𝓡 n) 𝓘(ℝ, E) ∞ ((↑) : sphere (0 : E) 1 → E) p :=
-    contMDiff_coe_sphere.contMDiffAt
-  have hι : HasMFDerivAt (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p (dIncl (n := n) p) :=
-    (hιC.mdifferentiableAt (by simp)).hasMFDerivAt
-  have hL : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (innerSL ℝ w) ((↑p : E)) (innerSL ℝ w) :=
-    (innerSL ℝ w).hasFDerivAt.hasMFDerivAt
-  have hfun : (⇑(innerCoordFun (E := E) (n := n) w)) = (innerSL ℝ w) ∘
-    ((↑) : sphere (0 : E) 1 → E) := by
-    funext q
-    rfl
-  have hcomp : HasMFDerivAt (𝓡 n) 𝓘(ℝ, ℝ) ((innerSL ℝ w) ∘ ((↑) : sphere (0 : E) 1 → E)) p
-      ((innerSL ℝ w).comp (dIncl (n := n) p)) := hL.comp p hι
-  rw [hfun, hcomp.mfderiv]
-  rfl
+  have hcoe : MDifferentiableAt (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p :=
+    contMDiff_coe_sphere.mdifferentiableAt one_ne_zero
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun q : sphere (0 : E) 1 => ⟪w, (↑q : E)⟫) p v =
+    ⟪w, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner_left (I := 𝓡 n)
+    (M := sphere (0 : E) 1) w hcoe v
 
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_inner_left (w : E) {F : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
     (hF : MDifferentiableAt (𝓡 n) 𝓘(ℝ, E) F x) (v : TangentSpace (𝓡 n) x) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun p => ⟪w, F p⟫) x v
       = ⟪w, mfderiv (𝓡 n) 𝓘(ℝ, E) F x v⟫ := by
-  have : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (F x)) :=
-    inferInstanceAs (InnerProductSpace ℝ E)
-  have hL : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (innerSL ℝ w) (F x) (innerSL ℝ w) :=
-    (innerSL ℝ w).hasFDerivAt.hasMFDerivAt
-  have hcomp : HasMFDerivAt (𝓡 n) 𝓘(ℝ, ℝ) ((innerSL ℝ w) ∘ F) x
-      ((innerSL ℝ w).comp (mfderiv (𝓡 n) 𝓘(ℝ, E) F x)) := hL.comp x hF.hasMFDerivAt
-  have hfun : (fun p => ⟪w, F p⟫) = (innerSL ℝ w) ∘ F := by
-    funext q; simp
-  rw [hfun, hcomp.mfderiv]
-  rfl
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun p => ⟪w, F p⟫) x v =
+    ⟪w, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) F x v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner_left (I := 𝓡 n) w hF v
 
 omit [FiniteDimensional ℝ E] in
 theorem mvfderiv_inner_left (w : E) {F : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
@@ -74,18 +58,10 @@ theorem mfderiv_inner {F G : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
     (v : TangentSpace (𝓡 n) x) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun b => ⟪F b, G b⟫) x v
       = ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫ + ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫ := by
-  have hB : HasMFDerivAt 𝓘(ℝ, E × E) 𝓘(ℝ, ℝ) (fun p : E × E => ⟪p.1, p.2⟫) (F x, G x)
-      (fderivInnerCLM ℝ (F x, G x)) :=
-    (isBoundedBilinearMap_inner (𝕜 := ℝ) (E := E) |>.hasFDerivAt (F x, G x)).hasMFDerivAt
-  have hpair : HasMFDerivAt (𝓡 n) 𝓘(ℝ, E × E) (fun b => (F b, G b)) x
-      ((mfderiv (𝓡 n) 𝓘(ℝ, E) F x).prod (mfderiv (𝓡 n) 𝓘(ℝ, E) G x)) :=
-    hF.hasMFDerivAt.prodMk hG.hasMFDerivAt
-  have hcomp := (hB.comp x hpair).mfderiv
-  rw [show (fun b => ⟪F b, G b⟫) = (fun p : E × E => ⟪p.1, p.2⟫) ∘ (fun b => (F b, G b)) from rfl,
-    hcomp]
-  change ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫ + ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫
-    = ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫ + ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫
-  ring
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun b => ⟪F b, G b⟫) x v =
+    ⟪(show E from mfderiv (𝓡 n) 𝓘(ℝ, E) F x v), G x⟫ +
+      ⟪F x, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) G x v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner (I := 𝓡 n) hF hG v
 
 omit [FiniteDimensional ℝ E] in
 theorem dIncl_mlieBracket

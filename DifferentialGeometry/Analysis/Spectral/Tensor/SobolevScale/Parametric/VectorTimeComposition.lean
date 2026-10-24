@@ -46,7 +46,7 @@ theorem exists_vectorH1_time_composition_on_symmetric_time_interval
   let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
   let incl (j : Option (Fin n)) :
       S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (r j) :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (hRle j)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (hRle j)) u.2⟩
   let K : ℝ≥0 := Finset.univ.sup C
   have hCle (j : Option (Fin n)) : C j ≤ K := Finset.le_sup (Finset.mem_univ j)
   let f : ℝ × S → Fin n → TensorHs g 0 0 1 := fun p j => Nj (some j) p.1 (incl (some j) p.2)
@@ -67,7 +67,7 @@ theorem exists_vectorH1_time_composition_on_symmetric_time_interval
   refine ⟨R, hR, _, N, hN, ?_, ?_⟩
   · intro t ht u hu
     exact hRange none t ⟨(neg_le_neg (hRle none)).trans ht.1, ht.2.trans (hRle none)⟩ u
-      ((Metric.closedBall_subset_closedBall (hRle none)) hu)
+      ((_root_.Metric.closedBall_subset_closedBall (hRle none)) hu)
   · intro t ht u x j
     exact hEval (some j) t
       ⟨(neg_le_neg (hRle (some j))).trans ht.1, ht.2.trans (hRle (some j))⟩
@@ -107,7 +107,7 @@ theorem exists_vectorH1_time_composition_on_closedBall
   have hRle (j : Option (Fin n)) : R ≤ r j := Finset.inf'_le r (Finset.mem_univ j)
   let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
   let incl (j : Option (Fin n)) : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (r j) :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (hRle j)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (hRle j)) u.2⟩
   let K : ℝ≥0 := Finset.univ.sup C
   have hCle (j : Option (Fin n)) : C j ≤ K := Finset.le_sup (Finset.mem_univ j)
   let f : ℝ × S → Fin n → TensorHs g 0 0 1 := fun p j => Nj (some j) p.1 (incl (some j) p.2)
@@ -126,7 +126,7 @@ theorem exists_vectorH1_time_composition_on_closedBall
   refine ⟨R, hR, _, N, hN, ?_, ?_⟩
   · intro t ht u hu
     exact hRange none t ⟨ht.1, ht.2.trans (hRle none)⟩ u
-      ((Metric.closedBall_subset_closedBall (hRle none)) hu)
+      ((_root_.Metric.closedBall_subset_closedBall (hRle none)) hu)
   · intro t ht u x j
     exact hEval (some j) t ⟨ht.1, ht.2.trans (hRle (some j))⟩ (incl (some j) u) x
 

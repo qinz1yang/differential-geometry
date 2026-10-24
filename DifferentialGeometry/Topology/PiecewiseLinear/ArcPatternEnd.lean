@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
 
-theorem exists_arcPatternStraightening_final {ι : Type*} (P : ι → Set (ℝ × ℝ))
+theorem exists_arcPatternStraightening_at_end {ι : Type*} (P : ι → Set (ℝ × ℝ))
     (hP : ∀ i v (t : ℝ), 0 < t → (t • v ∈ P i ↔ v ∈ P i))
     (H : Set (ℝ × ℝ)) (hH : ∀ v (t : ℝ), 0 < t → (t • v ∈ H ↔ v ∈ H))
     {S B D Bd : Set A} {Z : ι → Set A} {γ : ℝ → A}

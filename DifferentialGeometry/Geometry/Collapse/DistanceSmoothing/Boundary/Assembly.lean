@@ -128,8 +128,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
     simp only [F, finsum_eq_sum_of_fintype, smul_eq_mul]
   intro x y
   by_cases hxy : riemannianEDistOf g x y < r₀
-  ·
-    obtain ⟨z, hz⟩ := hleb x
+  · obtain ⟨z, hz⟩ := hleb x
     have hxz : x ∈ G z := hz (by
       change riemannianEDistOf g x x < r₀
       rw [riemannianEDistOf_self]; exact hr₀)
@@ -199,8 +198,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
           ENNReal.ofReal_le_ofReal hbound
       _ = ENNReal.ofReal (K + η) * riemannianEDistOf g x y := by
           rw [hDeq, ENNReal.ofReal_mul (by positivity)]
-  ·
-    rw [not_lt] at hxy
+  · rw [not_lt] at hxy
     by_cases hfin : riemannianEDistOf g x y = ⊤
     · rw [hfin, ENNReal.mul_top (by simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; positivity)]
       exact le_top

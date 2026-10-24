@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -33,7 +34,6 @@ structure SourceMetricCovariantLipschitzBounds
       SmoothRiemannianMetric I P.M)
     (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
     (β ψ : ℝ) : Prop where
-
   cov :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -57,7 +57,6 @@ structure SourceMetricCovariantLipschitzBounds
             metricCovDerivNorm (I := I) q
                 (sourceMetric (I := I) Φ hsrc htgt k t)
                 (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq
-
   lip :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted

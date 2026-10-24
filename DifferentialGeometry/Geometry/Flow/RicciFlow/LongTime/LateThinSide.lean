@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M)
     (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
@@ -39,7 +40,7 @@ theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.
         ht (distanceToBoundary_eq_top_of_boundary_empty _ _ hb p)
       obtain ⟨B₀⟩ := hbd hb
       have hneg := hG2 _ _ B₀ p hD (lt_top_iff_ne_top.mpr ht)
-      have hle := curvatureRadius_le_sub_one_of_negative_planes_T2 _ p hD (fun η hη => by
+      have hle := curvatureRadius_le_sub_one_of_negative_planes _ p hD (fun η hη => by
         obtain ⟨q, _, hq1, hq2⟩ := hneg η hη
         exact ⟨q, hq1, hq2⟩)
       exact hle.trans_lt (ENNReal.sub_lt_self ht (by
@@ -62,7 +63,7 @@ theorem hasThinVolumeGeometry_of_piece_O17 {M : ConnectedClosedOrientedManifold.
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem exists_late_cut_family_thin_O17
+theorem exists_late_cut_family_thin
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -77,64 +78,64 @@ theorem exists_late_cut_family_thin_O17
         (base i).cuspMap q p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
           (2 * (B.accuracy (slices j).time)⁻¹))
     (hcore : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ i : Fin B.count,
-      Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
+      Set.range (trunc B base level two_le j i).inclusion ⊆
         riemannianBallOf (B.model i).metric (B.model i).basepoint
           (B.accuracy (slices j).time)⁻¹)
     (hG2 : CollarNegativePlane.{u} K)
     (hNP : ∀ (W : CompactCarrier.{u}) (h : SmoothRiemannianMetric W.model W.Carrier),
       NearlyCuspidalBoundary W h (K + 4) (1 / 10000) → ∃ q, ¬ SectionalBoundedBelowAt h q (-(1 / 81 : ℝ)))
     (hNCB : ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
-      ∀ C (i : Fin (realDec_S31 B base level two_le slices htimes hball j C).components.count),
+      ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
         (∀ c : Fin B.count,
           Disjoint
-            ((fun x => (((realDec_S31 B base level two_le slices htimes hball j C).reconstruction.val
-                ((realDec_S31 B base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
+            ((fun x => (((realDec B base level two_le slices htimes hball j C).reconstruction.val
+                ((realDec B base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
                   (slices j).stage.Carrier)) ''
-              ((realDec_S31 B base level two_le slices htimes hball j C).carrier.pieceInterior
-                ((realDec_S31 B base level two_le slices htimes hball j C).components.piece i) :
+              ((realDec B base level two_le slices htimes hball j C).carrier.pieceInterior
+                ((realDec B base level two_le slices htimes hball j C).components.piece i) :
                   Set _))
-            ((fun x => sliceCast_CX4 (slices j)
-                (B.toCores.map c (slices j).time (ceil_le_time_S31 B slices htimes j hj)
-                  ((trunc_S24 B base level two_le j c).inclusion x))) ''
-              ((trunc_S24 B base level two_le j c).core.interior : Set _))) →
-        ((realDec_S31 B base level two_le slices htimes hball j C).component i).model.boundary
-            ((realDec_S31 B base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
+            ((fun x => sliceCast (slices j)
+                (B.toCores.map c (slices j).time (ceil_le_time B slices htimes j hj)
+                  ((trunc B base level two_le j c).inclusion x))) ''
+              ((trunc B base level two_le j c).core.interior : Set _))) →
+        ((realDec B base level two_le slices htimes hball j C).component i).model.boundary
+            ((realDec B base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
-          ((realDec_S31 B base level two_le slices htimes hball j C).component i)
-          (cutMetric_S25 ((slices j).componentMetric C)
-            (realDec_S31 B base level two_le slices htimes hball j C) i) (K + 4) w))
+          ((realDec B base level two_le slices htimes hball j C).component i)
+          (cutMetric ((slices j).componentMetric C)
+            (realDec B base level two_le slices htimes hball j C) i) (K + 4) w))
     (hAmbS : ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
-      ∀ C (i : Fin (realDec_S31 B base level two_le slices htimes hball j C).components.count),
+      ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
         (∀ c : Fin B.count,
           Disjoint
-            ((fun x => (((realDec_S31 B base level two_le slices htimes hball j C).reconstruction.val
-                ((realDec_S31 B base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
+            ((fun x => (((realDec B base level two_le slices htimes hball j C).reconstruction.val
+                ((realDec B base level two_le slices htimes hball j C).boundary.quotientMap x)).val :
                   (slices j).stage.Carrier)) ''
-              ((realDec_S31 B base level two_le slices htimes hball j C).carrier.pieceInterior
-                ((realDec_S31 B base level two_le slices htimes hball j C).components.piece i) :
+              ((realDec B base level two_le slices htimes hball j C).carrier.pieceInterior
+                ((realDec B base level two_le slices htimes hball j C).components.piece i) :
                   Set _))
-            ((fun x => sliceCast_CX4 (slices j)
-                (B.toCores.map c (slices j).time (ceil_le_time_S31 B slices htimes j hj)
-                  ((trunc_S24 B base level two_le j c).inclusion x))) ''
-              ((trunc_S24 B base level two_le j c).core.interior : Set _))) →
-        ∀ p : ((realDec_S31 B base level two_le slices htimes hball j C).component i).Carrier,
+            ((fun x => sliceCast (slices j)
+                (B.toCores.map c (slices j).time (ceil_le_time B slices htimes j hj)
+                  ((trunc B base level two_le j c).inclusion x))) ''
+              ((trunc B base level two_le j c).core.interior : Set _))) →
+        ∀ p : ((realDec B base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
-            distanceToBoundary ((realDec_S31 B base level two_le slices htimes hball j C).component i)
-              (cutMetric_S25 ((slices j).componentMetric C)
-                (realDec_S31 B base level two_le slices htimes hball j C) i) p →
+            distanceToBoundary ((realDec B base level two_le slices htimes hball j C).component i)
+              (cutMetric ((slices j).componentMetric C)
+                (realDec B base level two_le slices htimes hball j C) i) p →
           volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
-            (cutPieceMap (realDec_S31 B base level two_le slices htimes hball j C) i p)) :
+            (cutPieceMap (realDec B base level two_le slices htimes hball j C) i p)) :
     Nonempty (LateCutFamily F K slices) := by
-  refine exists_late_cut_family_assembly_S31 F K hK δ hadm hdec slices htimes hnonempty B base level
+  refine exists_lateCutFamily F K hK δ hadm hdec slices htimes hnonempty B base level
     two_le hball hcore
     (fun j C i =>
-      ¬ (((realDec_S31 B base level two_le slices htimes hball j C).component i).model.boundary
-            ((realDec_S31 B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
+      ¬ (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
+            ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-            (cutMetric_S25 ((slices j).componentMetric C)
-              (realDec_S31 B base level two_le slices htimes hball j C) i) 0) ∧
-        ∀ p, curvatureRadius (cutMetric_S25 ((slices j).componentMetric C)
-          (realDec_S31 B base level two_le slices htimes hball j C) i) p ≠ ⊤)
+            (cutMetric ((slices j).componentMetric C)
+              (realDec B base level two_le slices htimes hball j C) i) 0) ∧
+        ∀ p, curvatureRadius (cutMetric ((slices j).componentMetric C)
+          (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
     (fun _ _ _ _ hi => hi.2) ?_
   intro w hw _
   obtain ⟨N₁, h₁⟩ := hNCB (1 / 10000) (by norm_num)
@@ -144,25 +145,25 @@ theorem exists_late_cut_family_thin_O17
   have hN1 : N₁ ≤ j := (le_max_left _ _).trans hN
   have hN2 : N₂ ≤ j := ((le_max_left _ _).trans (le_max_right _ _)).trans hN
   have hN3 : N₃ ≤ j := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
-  have : ConnectedSpace ((realDec_S31 B base level two_le slices htimes hball j C).component i).Carrier :=
-    (realDec_S31 B base level two_le slices htimes hball j C).components.connected i
-  by_cases hcn : ((realDec_S31 B base level two_le slices htimes hball j C).component i).model.boundary
-        ((realDec_S31 B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
+  have : ConnectedSpace ((realDec B base level two_le slices htimes hball j C).component i).Carrier :=
+    (realDec B base level two_le slices htimes hball j C).components.connected i
+  by_cases hcn : ((realDec B base level two_le slices htimes hball j C).component i).model.boundary
+        ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
       DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-        (cutMetric_S25 ((slices j).componentMetric C)
-          (realDec_S31 B base level two_le slices htimes hball j C) i) 0
+        (cutMetric ((slices j).componentMetric C)
+          (realDec B base level two_le slices htimes hball j C) i) 0
   · exact Or.inr ⟨fun h => h.1 hcn, hcn.1, hcn.2⟩
-  · have hfin : ∀ p, curvatureRadius (cutMetric_S25 ((slices j).componentMetric C)
-        (realDec_S31 B base level two_le slices htimes hball j C) i) p ≠ ⊤ := by
+  · have hfin : ∀ p, curvatureRadius (cutMetric ((slices j).componentMetric C)
+        (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤ := by
       by_cases hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-          (cutMetric_S25 ((slices j).componentMetric C)
-            (realDec_S31 B base level two_le slices htimes hball j C) i) 0
+          (cutMetric ((slices j).componentMetric C)
+            (realDec B base level two_le slices htimes hball j C) i) 0
       · obtain ⟨B₀⟩ := h₁ j hj hN1 C i hnc (fun hb => hcn ⟨hb, hsec⟩)
         obtain ⟨q, hq⟩ := hNP _ _ B₀
         exact fun p htop => hq (((curvatureRadius_eq_top_iff p).mp htop q).mono (by norm_num))
       · exact fun p htop => hsec ((curvatureRadius_eq_top_iff p).mp htop)
-    exact Or.inl ⟨⟨hcn, hfin⟩, hasThinVolumeGeometry_of_piece_O17 _ _ i _
-      (isInducedCutMetric_cutMetric_S25 _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
+    exact Or.inl ⟨⟨hcn, hfin⟩, hasThinVolumeGeometry_of_piece _ _ i _
+      (isInducedCutMetric_cutMetric _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
       (h₂ j hj hN2 C i hnc) (h₃ j hj hN3 C i hnc)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

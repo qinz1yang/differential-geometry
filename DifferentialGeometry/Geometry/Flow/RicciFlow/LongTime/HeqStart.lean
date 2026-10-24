@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem heq_start_S93 (n : ℕ) (τ : Icc (0 : ℝ) (F.tower.history n).horizon) {X : Type u}
+theorem heq_start (n : ℕ) (τ : Icc (0 : ℝ) (F.tower.history n).horizon) {X : Type u}
     (f : X → (postStage F.observation (τ : ℝ)).Carrier)
     (last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : (F.tower.history n).toHistory.activeStage τ ≤ last)
@@ -25,7 +26,7 @@ theorem heq_start_S93 (n : ℕ) (τ : Icc (0 : ℝ) (F.tower.history n).horizon)
         ((F.tower.history n).toHistory.activeStage τ) last ordered
         ((F.tower.history n).toHistory.activeStage τ) le_rfl ordered (φ p) =
       cast (congrArg OrientedThreeStage.Carrier
-        (postStage_eq_stage_active_CPD2 F.observation n τ)) (f p))
+        (postStage_eq_stage_active F.observation n τ)) (f p))
     (hf : (F.tower.history n).toHistory.activeStage τ ≤
       (F.tower.history n).toHistory.activeStage τ)
     (hl : (F.tower.history n).toHistory.activeStage τ ≤ last) :

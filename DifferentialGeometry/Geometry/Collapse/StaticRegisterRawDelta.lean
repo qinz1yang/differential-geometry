@@ -21,20 +21,20 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def klRawBufferV4C {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
+def klRawBufferC {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     {p : X} {q : Y} {β : ℝ} (f : @KleinerLottApprox X Y iX iY p q β) (δ : ℝ) : Prop :=
   (∀ x ∈ ball p 5000, ∀ x' ∈ ball p 5000, |dist (f.toFun x) (f.toFun x') - dist x x'| < δ) ∧
     ∀ y : Y, dist y q < 5000 → ∃ x, dist x p < dist y q + δ ∧ dist (f.toFun x) y < δ
 
-theorem kl_raw_buffer_V4C {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
+theorem kl_raw_buffer {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     {p : X} {q : Y} {β δ : ℝ} (f : @KleinerLottApprox X Y iX iY p q β) (hβδ : 3 * β < δ)
-    (hβs : β ≤ 1 / 10 ^ 6) : klRawBufferV4C f δ := by
+    (hβs : β ≤ 1 / 10 ^ 6) : klRawBufferC f δ := by
   have hβ := f.error_pos
   have hβ1 := f.error_lt_one
   have hβR : (5003 : ℝ) ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβ]
     exact hβs.trans (by norm_num)
-  have hsub : ball p 5000 ⊆ ball p β⁻¹ := ball_subset_ball (by linarith)
+  have hsub : ball p 5000 ⊆ ball p β⁻¹ := _root_.Metric.ball_subset_ball (by linarith)
   refine ⟨fun x hx x' hx' => (f.distortion x (hsub hx) x' (hsub hx')).trans_lt (by linarith),
     fun y hy => ?_⟩
   obtain ⟨x, hx, hxy⟩ := f.coverage_witness y (by linarith)
@@ -51,27 +51,27 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-def Tcp02RawBufferOutV4C
+def Tcp02RawBufferOutC
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (δraw : ℝ) : Prop :=
-  ∀ i (hi : i ∈ P.circle.centres), klRawBufferV4C (P.circleAdapted i hi).split δraw
+  ∀ i (hi : i ∈ P.circle.centres), klRawBufferC (P.circleAdapted i hi).split δraw
 
-theorem tcp02_raw_buffer_of_β_V4C
+theorem raw_buffer_of_β
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {δraw : ℝ} (h3 : 3 * β 2 < δraw) (hβ : β 2 ≤ 1 / 10 ^ 6) : Tcp02RawBufferOutV4C P δraw := by
+    {δraw : ℝ} (h3 : 3 * β 2 < δraw) (hβ : β 2 ≤ 1 / 10 ^ 6) : Tcp02RawBufferOutC P δraw := by
   intro i hi
-  exact kl_raw_buffer_V4C (P.circleAdapted i hi).split h3 hβ
+  exact kl_raw_buffer (P.circleAdapted i hi).split h3 hβ
 
 end Out
 
-def ClosedThresholdsV4.withRawβ₂_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
-    ClosedThresholdsV4 D :=
+def ClosedStaticThresholds.withRawβ₂ {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
+    ClosedStaticThresholds D :=
   { U with
-    β₂Up := fun st cp β₃ => min (U.β₂Up st cp β₃) (posOr_VAL3 (cp.δ / 3))
-    β₂Up_pos := fun st cp β₃ => lt_min (U.β₂Up_pos st cp β₃) (posOr_pos_VAL3 _) }
+    β₂Up := fun st cp β₃ => min (U.β₂Up st cp β₃) (posOr (cp.δ / 3))
+    β₂Up_pos := fun st cp β₃ => lt_min (U.β₂Up_pos st cp β₃) (posOr_pos _) }
 
-theorem ClosedThresholdsV4.withRawβ₂_below_V4C {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
-    ClosedStrategyBelowV4 U.withRawβ₂_V4C U where
+theorem ClosedStaticThresholds.withRawβ₂_below {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
+    ClosedStrategyBelow U.withRawβ₂ U where
   lc18_le := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => min_le_left _ _
@@ -89,77 +89,55 @@ theorem ClosedThresholdsV4.withRawβ₂_below_V4C {D : ClosedEarlyData} (U : Clo
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedRegisterV4.three_mul_β₂_lt_δ_of_below_V4C {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withRawβ₂_V4C)
-    (R : ClosedRegisterV4 D T) : 3 * R.later.excl.β₂ < R.later.circle.δ := by
+theorem ClosedStaticRegister.three_mul_β₂_lt_δ_of_below {D : ClosedEarlyData}
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withRawβ₂)
+    (R : ClosedStaticRegister D T) : 3 * R.later.excl.β₂ < R.later.circle.δ := by
   have h1 := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (h.β₂Up_le _ _ _)
   have hδ := R.later.δ_pos
-  have h2 : U.withRawβ₂_V4C.β₂Up R.stage R.later.circle.toPrefixV4 R.later.excl.β₃ ≤
+  have h2 : U.withRawβ₂.β₂Up R.stage R.later.circle.toPrefix R.later.excl.β₃ ≤
       R.later.circle.δ / 3 := by
-    change min _ (posOr_VAL3 (R.later.circle.δ / 3)) ≤ _
-    rw [posOr_eq_VAL3 (by positivity)]
+    change min _ (posOr (R.later.circle.δ / 3)) ≤ _
+    rw [posOr_eq (by positivity)]
     exact min_le_right _ _
   have := h1.trans_le h2
   linarith
 
-theorem ClosedFamilyInstanceV4.tcp02_raw_buffer_V4C {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withRawβ₂_V4C)
-    {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+theorem ClosedFamilyInstanceAtRegister.raw_buffer {K : ℕ} {D : ClosedEarlyData}
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withRawβ₂)
+    {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceV4 K R M δ εr Λz) :
-    Tcp02RawBufferOutV4C F.family.toLocalChartPackets R.later.circle.δ := by
-  refine tcp02_raw_buffer_of_β_V4C _ ?_ ?_
-  · rw [R.β_two_VAL6]
-    exact R.three_mul_β₂_lt_δ_of_below_V4C h
-  · rw [R.β_two_VAL6]
-    exact R.later.β₂_lt_audit_VAL6.le
+    (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
+    Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ := by
+  refine raw_buffer_of_β _ ?_ ?_
+  · rw [R.β_two]
+    exact R.three_mul_β₂_lt_δ_of_below h
+  · rw [R.β_two]
+    exact R.later.β₂_lt_audit.le
 
-theorem ClosedFamilyInstanceC14DV4.tcp02_raw_buffer_V4C {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withRawβ₂_V4C)
-    {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+theorem ClosedFamilyInstanceDensity.raw_buffer {K : ℕ} {D : ClosedEarlyData}
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withRawβ₂)
+    {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz) :
-    Tcp02RawBufferOutV4C F.family.toLocalChartPackets R.later.circle.δ :=
-  F.toC14_VAL6.tcp02_raw_buffer_V4C h
+    (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
+    Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ :=
+  F.toUnorientedInstance.raw_buffer h
 
-theorem ClosedFamilyAtC14DV4.three_deltas_V4C {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
+theorem closedFamilyAtDensity.three_deltas {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (hfam : ClosedFamilyAtC14DV4 K Wseq gseq T)
-    (h : ClosedStrategyBelowV4 T U.withRawβ₂_V4C) (R : ClosedRegisterV4 D T) :
+    {T U : ClosedStaticThresholds D} (hfam : closedFamilyAtDensity K Wseq gseq T)
+    (h : ClosedStrategyBelow T U.withRawβ₂) (R : ClosedStaticRegister D T) :
     (0 < R.later.circle.δ ∧ R.later.circle.δ < R.later.circle.θ₂ ^ 2 / 10 ^ 8 ∧
       3 * R.later.excl.β₂ < R.later.circle.δ) ∧
     ∃ εr δ'cone Λz : ℝ, 0 < δ'cone ∧ 0 < εr ∧ εr < R.later.err.co.ε₀ ∧ 0 < Λz ∧
       ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceC14DV4 K R M δcone εr Λz,
-          Tcp02RawBufferOutV4C F.family.toLocalChartPackets R.later.circle.δ := by
+        ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
+          Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ := by
   refine ⟨⟨R.later.δ_pos, R.later.δ_lt.trans_le (min_le_left _ _),
-    R.three_mul_β₂_lt_δ_of_below_V4C h⟩, ?_⟩
+    R.three_mul_β₂_lt_δ_of_below h⟩, ?_⟩
   obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
   obtain ⟨hεr, -, hεr₀, hδ', hΛz, -, δc, hδc, hδcδ', ht⟩ := hF R
   refine ⟨_, _, _, hδ', hεr, hεr₀, hΛz, δc, hδc, hδcδ', fun m hm => ?_⟩
   obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
-  exact ⟨M, F, F.tcp02_raw_buffer_V4C h⟩
-
-theorem exists_closed_realization_rawBuffer_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
-    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
-    ∃ T : ClosedThresholdsV4 D, ClosedStrategyRefinesV4 T U.withRawβ₂_V4C ∧
-      ClosedStrategyBelowV4 T U ∧ ClosedFamilyAtC14DV4 K Wseq gseq T ∧
-      ∀ R : ClosedRegisterV4 D T,
-        (0 < R.later.circle.δ ∧ R.later.circle.δ < R.later.circle.θ₂ ^ 2 / 10 ^ 8 ∧
-          3 * R.later.excl.β₂ < R.later.circle.δ) ∧
-        ∃ εr δ'cone Λz : ℝ, 0 < δ'cone ∧ 0 < εr ∧ εr < R.later.err.co.ε₀ ∧ 0 < Λz ∧
-          ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-            ∃ M : ClosedModel (Wseq m) (gseq m),
-              ∃ F : ClosedFamilyInstanceC14DV4 K R M δcone εr Λz,
-                Tcp02RawBufferOutV4C F.family.toLocalChartPackets R.later.circle.δ := by
-  obtain ⟨T, hTU, -, -, hfam⟩ :=
-    exists_closed_realization_C14D_VAL6 K hK A hA Wseq gseq hf hg U.withRawβ₂_V4C
-  have hb : ClosedStrategyBelowV4 T U.withRawβ₂_V4C := hTU.below_VAL6
-  exact ⟨T, hTU, hb.trans_VAL6 U.withRawβ₂_below_V4C, hfam,
-    fun R => hfam.three_deltas_V4C hb R⟩
+  exact ⟨M, F, F.raw_buffer h⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -466,23 +466,25 @@ theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_b
         (((riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
           ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k)).restrict
             (Phi.partialDiffeomorph (co.φ k)).target) Kᶜ ≤ epsilon := by
-  intro epsilon hepsilon
-  obtain ⟨r, hr, htail⟩ := htails epsilon hepsilon
-  obtain ⟨f, _hf, _hone, hcapture⟩ :=
-    co.exists_inverse_capture_cutoff_at Phi ht hcomplete z ∅ isCompact_empty hr
-      (show (0 : ℝ) < 1 by norm_num)
-  refine ⟨tsupport (f : P.M → ℝ), f.hasCompactSupport, ?_⟩
-  filter_upwards [hcapture, htail] with k hk hktail
-  let mu := (riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-    ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k)
-  have hF : AEMeasurable (Phi.partialDiffeomorph (co.φ k)).symm
-      (mu.restrict (Phi.partialDiffeomorph (co.φ k)).target) :=
-    (Phi.partialDiffeomorph (co.φ k)).contMDiffOn_invFun.continuousOn.aemeasurable
+  apply DifferentialGeometry.Analysis.Measure.exists_isCompact_map_restrict_compl_le_of_tails
+    (X := P.M) (Y := fun k => (X.term (phi (co.φ k))).M)
+    (mu := fun k => (riemannianVolumeMeasure (I := I)
+      (M := (X.term (phi (co.φ k))).M)
+      ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k))
+    (e := fun k => (Phi.partialDiffeomorph (co.φ k)).symm)
+    (T := fun k => (Phi.partialDiffeomorph (co.φ k)).target)
+  · filter_upwards with k
+    exact (Phi.partialDiffeomorph (co.φ k)).contMDiffOn_invFun.continuousOn.aemeasurable
       (Phi.partialDiffeomorph (co.φ k)).open_target.measurableSet
-  have hBK : MapsTo (Phi.partialDiffeomorph (co.φ k)).symm
-      (riemannianClosedBallOf ((X.term (phi (co.φ k))).S.base.metric t)
-        (Phi.map (co.φ k) z) r ∩ (Phi.partialDiffeomorph (co.φ k)).target)
-      (tsupport (f : P.M → ℝ)) := by
+  · intro epsilon hepsilon
+    obtain ⟨r, hr, htail⟩ := htails epsilon hepsilon
+    obtain ⟨f, _hf, _hone, hcapture⟩ :=
+      co.exists_inverse_capture_cutoff_at Phi ht hcomplete z ∅ isCompact_empty hr
+        (show (0 : ℝ) < 1 by norm_num)
+    refine ⟨tsupport (f : P.M → ℝ), f.hasCompactSupport, ?_⟩
+    filter_upwards [hcapture, htail] with k hk hktail
+    refine ⟨riemannianClosedBallOf ((X.term (phi (co.φ k))).S.base.metric t)
+      (Phi.map (co.φ k) z) r, ?_, hktail⟩
     intro y hy
     have hone : f ((Phi.partialDiffeomorph (co.φ k)).symm y) = 1 :=
       (hk.2 y hy.1).2.2.2
@@ -490,8 +492,6 @@ theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_b
       change f ((Phi.partialDiffeomorph (co.φ k)).symm y) ≠ 0
       rw [hone]
       exact one_ne_zero)
-  exact (DifferentialGeometry.Analysis.Measure.map_restrict_compl_le_of_mapsTo mu
-    f.hasCompactSupport.measurableSet hF hBK).trans hktail
 
 end DifferentialGeometry.CheegerGromovCompactness
 
@@ -800,7 +800,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
             intro y hy
             change ENNReal.ofReal (f y) = 1
             rw [hfK hy]
-            exact ENNReal.ofReal_one
+            exact _root_.ENNReal.ofReal_one
           rw [heq, setLIntegral_const, one_mul]
         _ ≤ _ := setLIntegral_le_lintegral K _
     apply hlow.trans

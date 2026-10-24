@@ -346,7 +346,7 @@ theorem exists_weak_gradient_power_bound_on_interior_balls_of_minimizing_sequenc
     intro s hs t ht hst
     exact setIntegral_mono_set
       (hei.mono_set (Metric.ball_subset_closedBall.trans (hball t ht.2)))
-      (Eventually.of_forall hepos) (Eventually.of_forall (Metric.ball_subset_ball hst))
+      (Eventually.of_forall hepos) (Eventually.of_forall (_root_.Metric.ball_subset_ball hst))
   have hEM : E δ ≤ M := setIntegral_mono_set hei (Eventually.of_forall hepos)
     (Eventually.of_forall (Metric.ball_subset_closedBall.trans (hball δ le_rfl)))
   have hrec (s : ℝ) (hs : s ∈ Ioc (0 : ℝ) δ) : E (s / 2) ≤ θ * E s :=

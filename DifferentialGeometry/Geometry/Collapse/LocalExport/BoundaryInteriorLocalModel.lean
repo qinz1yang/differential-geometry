@@ -17,9 +17,9 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
-theorem exists_uniform_metric_model_boundary_BDRY1 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
+theorem exists_uniform_metric_model_boundary {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -51,7 +51,7 @@ theorem exists_uniform_metric_model_boundary_BDRY1 {σ : ℝ} (hσ : 0 < σ) (h�
     exists_uniform_metric_model (I := 𝓡 3) hdim hσ hσ1
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hnσ q hq w r hw hww hr hr2 hvol hsec
-  have hconn := connectedSpace_pieceInterior_top_BDRY1 W
+  have hconn := connectedSpace_pieceInterior_top W
   let mN := inducedMetricSpace ĝ
   have hmN := inducedMetricSpace_hmetric ĝ
   have hcN : @CompleteSpace (W.pieceInterior ⊤) mN.toUniformSpace := by
@@ -61,11 +61,11 @@ theorem exists_uniform_metric_model_boundary_BDRY1 {σ : ℝ} (hσ : 0 < σ) (h�
         (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
       ⟨ĝ.inner, ĝ.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact hcomplete.complete
-  have hdata := completion_cut_local_data_BDRY1 W g ĝ (by norm_num) heq (ρ := 1) one_pos
-  obtain ⟨hsrc, hiso⟩ := completion_isometric_cut_BDRY1 W g ĝ heq (a := 4)
+  have hdata := completion_cut_local_data W g ĝ (by norm_num) heq (ρ := 1) one_pos
+  obtain ⟨hsrc, hiso⟩ := completion_isometric_cut W g ĝ heq (a := 4)
   have hbudget : ∀ {C : ℝ}, 0 ≤ C → 24 * C ≤ n →
       ENNReal.ofReal (3 * C * ρ q + 4) < distanceToBoundary W g q :=
-    fun hC hn => ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp hC hn q hq
+    fun hC hn => ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp hC hn q hq
   have hvolN : ballVolume ĝ q r = ENNReal.ofReal (w * r ^ 3) := by
     have hb := hbudget (C := 2 / 3) (by norm_num) (by linarith)
     have hrq : ENNReal.ofReal (r * 1 + 4) ≤ distanceToBoundary W g q :=
@@ -78,9 +78,9 @@ theorem exists_uniform_metric_model_boundary_BDRY1 {σ : ℝ} (hσ : 0 < σ) (h�
     have hb := hbudget (C := L₀ / 3) (by positivity) (by linarith)
     have hr' : 3 * (L₀ / 3) * ρ q = L₀ * ρ q := by ring
     rw [hr'] at hb
-    have hball := image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq q
+    have hball := image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq q
       (mul_nonneg (by linarith) (hρ q).le) hb.le
-    have hsub := riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g
+    have hsub := riemannianBallOf_subset_lt_distanceToBoundary W g
       (mul_nonneg (by linarith) (hρ q).le) (by norm_num) hb.le
     intro y hy
     have hy' : y.val ∈ riemannianBallOf g q.val (L₀ * ρ q) := hball ▸ ⟨y, hy, rfl⟩
@@ -88,42 +88,42 @@ theorem exists_uniform_metric_model_boundary_BDRY1 {σ : ℝ} (hσ : 0 < σ) (h�
   obtain ⟨Y, mY, y, hYc, hYp, hYd, hYf, hYs, ⟨f⟩⟩ :=
     @hmodel (W.pieceInterior ⊤) mN _ _ _ hcN ĝ hmN q (ρ q) w r (hρ q) hw hww hr hr2 hvolN hsecN
   refine ⟨Y, mY, y, hYc, hYp, hYd, hYf, hYs, ⟨?_⟩⟩
-  set Φ := (interiorInclusion_BDRY1 W).symm with hΦ
+  set Φ := (interiorInclusion W).symm with hΦ
   have hb4 := hbudget (C := 4 * σ⁻¹ / 3) (by positivity) (by linarith)
   have hr4 : 3 * (4 * σ⁻¹ / 3) * ρ q = 4 * (σ⁻¹ * ρ q) := by ring
   rw [hr4] at hb4
   have hsub4 : riemannianBallOf g q.val (4 * (σ⁻¹ * ρ q)) ⊆
-      ((regionCut_BDRY1 W g 4 : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
-    riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g
+      ((regionCut W g 4 : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
+    riemannianBallOf_subset_lt_distanceToBoundary W g
       (by have := inv_pos.mpr hσ; have := hρ q; positivity) (by norm_num) hb4.le
   have hsub1 : riemannianBallOf g q.val (σ⁻¹ * ρ q) ⊆
-      ((regionCut_BDRY1 W g 4 : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
+      ((regionCut W g 4 : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
     (riemannianBallOf_mono g q.val (by nlinarith [hρ q, inv_pos.mpr hσ])).trans hsub4
-  have hΦq : Φ q.val = q := interiorInclusion_symm_val_BDRY1 W q
-  have himage := image_riemannianBallOf_of_isometricOnOpen_BDRY1 g ĝ Φ hsrc hiso hsub1
+  have hΦq : Φ q.val = q := interiorInclusion_symm_val W q
+  have himage := image_riemannianBallOf_of_isometricOnOpen g ĝ Φ hsrc hiso hsub1
   rw [hΦq] at himage
   have hballW : @Metric.ball W.Carrier
       ((inducedMetricSpace g).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))).toPseudoMetricSpace q.val σ⁻¹ =
       riemannianBallOf g q.val (σ⁻¹ * ρ q) := by
-    rw [rescale_inv_ball_BDRY1 _ (hρ q), inducedMetricSpace_ball]
+    rw [rescale_inv_ball _ (hρ q), inducedMetricSpace_ball]
   have hballN : @Metric.ball (W.pieceInterior ⊤)
       (mN.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))).toPseudoMetricSpace q σ⁻¹ =
       riemannianBallOf ĝ q (σ⁻¹ * ρ q) := by
-    rw [rescale_inv_ball_BDRY1 _ (hρ q), inducedMetricSpace_ball]
-  refine @KleinerLottApprox.pullback_BDRY1 (W.pieceInterior ⊤) W.Carrier Y
+    rw [rescale_inv_ball _ (hρ q), inducedMetricSpace_ball]
+  refine @KleinerLottApprox.pullback (W.pieceInterior ⊤) W.Carrier Y
     (mN.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q)))
     ((inducedMetricSpace g).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) mY q y σ f Φ q.val hΦq ?_ ?_
   · intro a ha b hb
     rw [hballW] at ha hb
     have h4 : σ⁻¹ * ρ q = 4 * (σ⁻¹ * ρ q) / 4 := by ring
     rw [h4] at ha hb
-    have h := riemannianEDistOf_of_isometricOnOpen_BDRY1 g ĝ Φ hsrc hiso hsub4 ha hb
+    have h := riemannianEDistOf_of_isometricOnOpen g ĝ Φ hsrc hiso hsub4 ha hb
     change (ρ q)⁻¹ * (riemannianEDistOf ĝ (Φ a) (Φ b)).toReal =
       (ρ q)⁻¹ * (riemannianEDistOf g a b).toReal
     rw [h]
   · rw [hballN, hballW, himage]
 
-theorem exists_uniform_metric_model_firstScale_BDRY2 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
+theorem exists_uniform_metric_model_firstScale {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -150,7 +150,7 @@ theorem exists_uniform_metric_model_firstScale_BDRY2 {σ : ℝ} (hσ : 0 < σ) (
             Nonempty (@KleinerLottApprox W.Carrier Y
               ((inducedMetricSpace g).rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) mY q.val y σ) := by
   obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmain⟩ :=
-    exists_uniform_metric_model_boundary_BDRY1.{u} hσ hσ1
+    exists_uniform_metric_model_boundary.{u} hσ hσ1
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hnσ q hq w hw hww hfirst hsec
   have hd : 0 < distanceToBoundary W g q.val := (zero_le).trans_lt hq

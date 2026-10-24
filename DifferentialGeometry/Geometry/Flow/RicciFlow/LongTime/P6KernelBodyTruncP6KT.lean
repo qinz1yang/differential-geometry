@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HP6bSwitchCoarseP6HPB3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,9 +22,9 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 epsW_CXOU2_pos p6CoarseC_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC)
 
-def NotKBodyT_P6KT (ε C : ℝ) : Prop :=
+def NotKBodyT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
@@ -207,7 +208,7 @@ def NotKBodyT_P6KT (ε C : ℝ) : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-def FinalBodyT_P6KT (ε C : ℝ) : Prop :=
+def BodyT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -437,53 +438,53 @@ def FinalBodyT_P6KT (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-def NotKKernelExpT_P6KT : Prop :=
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
+def NotKKernelExpT : Prop :=
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    NotKBodyT_P6KT.{u} ε (p6CoarseC_C11GT6.{u} ε)
+    NotKBodyT.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-def FinalKernelExpT_P6KT : Prop :=
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
+def KernelExpT : Prop :=
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    FinalBodyT_P6KT.{u} ε (p6CoarseC_C11GT6.{u} ε)
+    BodyT.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem notKBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : NotKBodyT_P6KT.{u} ε C) :
-    NotKBodyNoJ10_P6HPB3.{u} ε C := by
-  unfold NotKBodyT_P6KT at h
-  unfold NotKBodyNoJ10_P6HPB3
+theorem notKBodyNoJ10_of_T {ε C : ℝ} (h : NotKBodyT.{u} ε C) :
+    NotKBodyNo.{u} ε C := by
+  unfold NotKBodyT at h
+  unfold NotKBodyNo
   intro C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc
     hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK
     aP haP hpinL Tn aSeed haT hsT has
   exact h h1 h2 h3 hphi (tK := fun n => (Tn n : ℝ)) recordsF hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 (fun n => (K n).eventSlabsDerivT_of_full_P6KT (hslabK n) (Tn n)) Kh hKh σ y
+    hbirthA hpinchK0 (fun n => (K n).eventSlabsDerivT_of_full (hslabK n) (Tn n)) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl)
 
-theorem finalBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : FinalBodyT_P6KT.{u} ε C) :
-    FinalBodyNoJ10_P6HPB3.{u} ε C := by
-  unfold FinalBodyT_P6KT at h
-  unfold FinalBodyNoJ10_P6HPB3
+theorem finalBodyNoJ10_of_T {ε C : ℝ} (h : BodyT.{u} ε C) :
+    BodyNo.{u} ε C := by
+  unfold BodyT at h
+  unfold BodyNo
   intro C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀
     hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hpinchF hD1 hD2 hqR hnotK Kh hKh σ y R
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has
   exact @h C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K t htl htK G hG Q T₀
     (fun n => (Tn n : ℝ)) p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF
-    (fun n => (K n).eventSlabsDerivT_of_full_P6KT (hD1 n) (Tn n))
+    (fun n => (K n).eventSlabsDerivT_of_full (hD1 n) (Tn n))
     (fun n => (G n).derivativeBoundBefore_mono
       (min_le_left ((K n).horizon) (Tn n : ℝ)) (hD2 n)) hqR hnotK Kh hKh σ y R
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
 
-theorem notKKernelExp_of_T_P6KT (h : NotKKernelExpT_P6KT.{u}) : NotKKernelExpNoJ10_P6HPB3.{u} :=
-  fun ε hε h11 hW hX hN hc => notKBodyNoJ10_of_T_P6KT (h ε hε h11 hW hX hN hc)
+theorem notKKernelExp_of_T (h : NotKKernelExpT.{u}) : NotKKernelExpNo.{u} :=
+  fun ε hε h11 hW hX hN hc => notKBodyNoJ10_of_T (h ε hε h11 hW hX hN hc)
 
-theorem finalKernelExp_of_T_P6KT (h : FinalKernelExpT_P6KT.{u}) : FinalKernelExpNoJ10_P6HPB3.{u} :=
-  fun ε hε h11 hW hX hN hc => finalBodyNoJ10_of_T_P6KT (h ε hε h11 hW hX hN hc)
+theorem finalKernelExp_of_T (h : KernelExpT.{u}) : KernelExpNo.{u} :=
+  fun ε hε h11 hW hX hN hc => finalBodyNoJ10_of_T (h ε hε h11 hW hX hN hc)
 
-theorem notKKernelNoJ10_of_T_P6KT (h : NotKKernelExpT_P6KT.{u}) : NotKKernelNoJ10_P6JB.{u} :=
-  notKKernelNoJ10_of_exp_P6HPB3 (notKKernelExp_of_T_P6KT h)
+theorem notKKernelNoJ10_of_T (h : NotKKernelExpT.{u}) : NotKKernelNo.{u} :=
+  notKKernelNoJ10_of_exp (notKKernelExp_of_T h)
 
-theorem finalKernelNoJ10_of_T_P6KT (h : FinalKernelExpT_P6KT.{u}) : FinalKernelNoJ10_P6JB.{u} :=
-  finalKernelNoJ10_of_exp_P6HPB3 (finalKernelExp_of_T_P6KT h)
+theorem finalKernelNoJ10_of_T (h : KernelExpT.{u}) : KernelNo.{u} :=
+  finalKernelNoJ10_of_exp (finalKernelExp_of_T h)
 
 end ObservedHistory
 

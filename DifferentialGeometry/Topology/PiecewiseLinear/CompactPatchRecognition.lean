@@ -28,7 +28,7 @@ theorem compactDualNeighborhood_eq_derivedNeighborhood
 open Classical in
 theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (x : Section34CompactPatchIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     let S := restrict M (convexHull ℝ (x.1.1.1 : Set E3))
     let G := restrict (restrict K (section34CompactGraphSkeleton K)) S.space
     let I := {e : Finset E3 // e ∈ G.faces ∧ e.card = 2 ∧ x.1.2.1.centroid ℝ id ∈ e}
@@ -147,7 +147,7 @@ theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
 open Classical in
 theorem isPLBall_compactDualCutCell_patch
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (x : Section34CompactPatchIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     IsPLBall 2 (compactDualCutCell M K hKM (.patch x)) := by
   obtain ⟨q, hq, -⟩ := exists_isPLHomeomorphOn_compactDualPatch_with_boundary M K hKM x
   exact ⟨q, hq⟩

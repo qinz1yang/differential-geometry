@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-theorem nonResurgery_pair_of_tube_sep_C11SP
+theorem nonResurgery_pair_of_tube_sep
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ Csep : ℝ, 0 < Csep ∧
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
@@ -67,9 +67,9 @@ theorem nonResurgery_pair_of_tube_sep_C11SP
           StandardCap.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ StandardCap.transitionEnd + 10 →
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
-  obtain ⟨Csep, hCsep, hsep⟩ := GeometricCutoffRecord.sep_of_records_C11SP.{u}
+  obtain ⟨Csep, hCsep, hsep⟩ := GeometricCutoffRecord.sep_of_records.{u}
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hnr⟩ :=
-    nonResurgery_pair_of_tube_C11SP.{u} Θ hΘ hΘ1
+    nonResurgery_pair_of_tube.{u} Θ hΘ hΘ1
   refine ⟨Csep, hCsep, P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro C D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hnr⟩ := hnr C D ε η hD hε hη N

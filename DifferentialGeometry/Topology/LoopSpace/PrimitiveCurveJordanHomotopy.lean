@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem coe_mk_eq_exp_CPP2 (x : ℝ) :
+theorem coe_mk_eq_exp (x : ℝ) :
     AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) (x : loopCircle) =
       Circle.exp (2 * Real.pi * x) := by
   rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
@@ -41,7 +41,7 @@ private theorem lift_eq_add_int {f g : ℝ → ℝ} (hf : Continuous f) (hg : Co
       rw [AddCircle.coe_add, hfg t, intCast_coe_zero, add_zero]) 0 hk
   exact congrFun this t
 
-theorem degree_eq_of_homotopy_CPP2 (G : unitInterval × ℝ → Circle) (hG : Continuous G)
+theorem degree_eq_of_homotopy (G : unitInterval × ℝ → Circle) (hG : Continuous G)
     (hper : ∀ s t, G (s, t + 1) = G (s, t))
     (F₀ F₁ : ℝ → ℝ) (hF₀c : Continuous F₀) (hF₁c : Continuous F₁) (n₀ n₁ : ℤ)
     (hl₀ : ∀ t, G (0, t) = Circle.exp (2 * Real.pi * F₀ t))
@@ -59,14 +59,14 @@ theorem degree_eq_of_homotopy_CPP2 (G : unitInterval × ℝ → Circle) (hG : Co
     change φ.symm (G (Set.projIcc (0 : ℝ) 1 zero_le_one 0, t)) = _
     have : Set.projIcc (0 : ℝ) 1 zero_le_one 0 = (0 : unitInterval) := by
       apply Subtype.ext; simp [Set.projIcc]
-    rw [this, hl₀, ← coe_mk_eq_exp_CPP2]
+    rw [this, hl₀, ← coe_mk_eq_exp]
     exact φ.symm_apply_apply _
   have hĜ1 : ∀ t, Ĝ (1, t) = ((F₁ t : ℝ) : loopCircle) := by
     intro t
     change φ.symm (G (Set.projIcc (0 : ℝ) 1 zero_le_one 1, t)) = _
     have : Set.projIcc (0 : ℝ) 1 zero_le_one 1 = (1 : unitInterval) := by
       apply Subtype.ext; simp [Set.projIcc]
-    rw [this, hl₁, ← coe_mk_eq_exp_CPP2]
+    rw [this, hl₁, ← coe_mk_eq_exp]
     exact φ.symm_apply_apply _
   have hĜper : ∀ s t, Ĝ (s, t + 1) = Ĝ (s, t) := by
     intro s t

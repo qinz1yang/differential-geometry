@@ -10,26 +10,26 @@ open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-abbrev planeEquiv_R13 : ℂ ≃ₗᵢ[ℝ] Schoenflies.Plane := Complex.orthonormalBasisOneI.repr
+abbrev planeEquiv : ℂ ≃ₗᵢ[ℝ] Schoenflies.Plane := Complex.orthonormalBasisOneI.repr
 
-theorem planeEquiv_image_closedBall_R13 :
-    planeEquiv_R13 '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1 := by
+theorem planeEquiv_image_closedBall :
+    planeEquiv '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1 := by
   rw [LinearIsometryEquiv.image_closedBall, LinearIsometryEquiv.map_zero]
 
-theorem planeEquiv_image_sphere_R13 :
-    planeEquiv_R13 '' Metric.sphere (0 : ℂ) 1 = Metric.sphere 0 1 := by
+theorem planeEquiv_image_sphere :
+    planeEquiv '' Metric.sphere (0 : ℂ) 1 = Metric.sphere 0 1 := by
   rw [LinearIsometryEquiv.image_sphere, LinearIsometryEquiv.map_zero]
 
-theorem exists_lipschitzOnWith_of_contDiff_R13 {f : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) {K : Set ℂ}
+theorem exists_lipschitzOnWith_of_contDiff {f : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) {K : Set ℂ}
     (hK : IsCompact K) : ∃ L : ℝ≥0, LipschitzOnWith L f K :=
   (hf.of_le (by simp)).locallyLipschitz.locallyLipschitzOn.exists_lipschitzOnWith_of_compact hK
 
-theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
-    (hΩ : IsCorneredJordanDisk_R13 Ω c ∅) :
-    ∃ Fs : ℂ → ℂ, BilipschitzOn_R13 Fs (Metric.closedBall 0 1) ∧
+theorem cornered_disk_straightening_smooth {Ω : Set ℂ} {c : ℝ → ℂ}
+    (hΩ : IsCorneredJordanDisk Ω c ∅) :
+    ∃ Fs : ℂ → ℂ, BilipschitzOn Fs (Metric.closedBall 0 1) ∧
       BijOn Fs (Metric.closedBall 0 1) Ω ∧ BijOn Fs (Metric.sphere 0 1) (frontier Ω) ∧
       ContDiff ℝ ∞ Fs ∧ ∀ z, Function.Injective (fderiv ℝ Fs z) := by
-  let e := planeEquiv_R13
+  let e := planeEquiv
   obtain ⟨hcpt, ⟨Ψ, hΨ⟩, hfr, hcont, hper, hinj, -, hreg, -⟩ := hΩ
   have hreg' : ∀ t, ContDiffAt ℝ ∞ c t ∧ deriv c t ≠ 0 := fun t => hreg t (by simp)
   have hc : ContDiff ℝ ∞ c := contDiff_iff_contDiffAt.mpr fun t => (hreg' t).1
@@ -71,15 +71,15 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
   have hΨfr : Ψ '' Metric.sphere (0 : ℂ) 1 = frontier Ω := by
     rw [← hΨ, ← Ψ.image_frontier, frontier_closedBall _ one_ne_zero]
   have hGs : G '' Metric.sphere 0 1 = e '' frontier Ω := by
-    rw [← planeEquiv_image_sphere_R13, hGimg, hΨfr]
+    rw [← planeEquiv_image_sphere, hGimg, hΨfr]
   have hΦG : Φ.toHomeomorph '' Metric.closedBall 0 1 = G '' Metric.closedBall 0 1 :=
     PlanarJordan.image_closedBall_eq_of_image_sphere_eq Φ.toHomeomorph G (0 : Schoenflies.Plane)
       (0 : Schoenflies.Plane) one_pos one_pos
       (by rw [Diffeomorph.coe_toHomeomorph, hΦs, hGs, hrange])
   have hΦDe : Φ '' Metric.closedBall 0 1 = e '' Ω := by
     have h := hΦG
-    rw [Diffeomorph.coe_toHomeomorph, ← planeEquiv_image_closedBall_R13, hGimg, hΨ] at h
-    rw [← planeEquiv_image_closedBall_R13]
+    rw [Diffeomorph.coe_toHomeomorph, ← planeEquiv_image_closedBall, hGimg, hΨ] at h
+    rw [← planeEquiv_image_closedBall]
     exact h
   let Fs : ℂ → ℂ := fun z => e.symm (Φ (e z))
   let Gs : ℂ → ℂ := fun z => e.symm (Φ.symm (e z))
@@ -90,13 +90,13 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
   have himg : ∀ S : Set ℂ, Fs '' S = e.symm '' (Φ '' (e '' S)) := fun S => by
     simp only [Fs, image_image]
   have hFD : Fs '' Metric.closedBall 0 1 = Ω := by
-    rw [himg, planeEquiv_image_closedBall_R13, hΦDe, image_image]
+    rw [himg, planeEquiv_image_closedBall, hΦDe, image_image]
     simp
   have hFS : Fs '' Metric.sphere 0 1 = frontier Ω := by
-    rw [himg, planeEquiv_image_sphere_R13, hΦs, hrange, image_image]
+    rw [himg, planeEquiv_image_sphere, hΦs, hrange, image_image]
     simp
-  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_of_contDiff_R13 hFs (isCompact_closedBall (0 : ℂ) 1)
-  obtain ⟨J, hJ⟩ := exists_lipschitzOnWith_of_contDiff_R13 hGs hcpt
+  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_of_contDiff hFs (isCompact_closedBall (0 : ℂ) 1)
+  obtain ⟨J, hJ⟩ := exists_lipschitzOnWith_of_contDiff hGs hcpt
   have hFmaps : MapsTo Fs (Metric.closedBall 0 1) Ω := fun z hz => hFD ▸ mem_image_of_mem Fs hz
   refine ⟨Fs, ⟨max K J, fun x hx y hy => ⟨?_, ?_⟩⟩, ?_, ?_, hFs, ?_⟩
   · exact (hK.dist_le_mul x hx y hy).trans
@@ -116,15 +116,15 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     have h := congrArg (fderiv ℝ Gs (Fs z)) hvw
     simpa [← ContinuousLinearMap.comp_apply, hcomp] using h
 
-theorem cornered_disk_straightening_noCorner_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
-    (hΩ : IsCorneredJordanDisk_R13 Ω c ∅) (t₀ : ℝ) :
-    ∃ Fs : ℂ → ℂ, BilipschitzOn_R13 Fs (Metric.closedBall 0 1) ∧
+theorem cornered_disk_straightening_noCorner {Ω : Set ℂ} {c : ℝ → ℂ}
+    (hΩ : IsCorneredJordanDisk Ω c ∅) (t₀ : ℝ) :
+    ∃ Fs : ℂ → ℂ, BilipschitzOn Fs (Metric.closedBall 0 1) ∧
       BijOn Fs (Metric.closedBall 0 1) Ω ∧ BijOn Fs (Metric.sphere 0 1) (frontier Ω) ∧
       ∃ ξ₀ ∈ Metric.sphere (0 : ℂ) 1, Fs ξ₀ = c t₀ ∧ ∃ δ > 0,
         ContDiffOn ℝ ∞ Fs (Metric.ball ξ₀ δ ∩ Metric.closedBall 0 1) ∧
         ∀ z ∈ Metric.ball ξ₀ δ ∩ Metric.closedBall 0 1,
           Function.Injective (fderivWithin ℝ Fs (Metric.closedBall 0 1) z) := by
-  obtain ⟨Fs, hB, hbij, hs, hsm, hi⟩ := cornered_disk_straightening_smooth_R13 hΩ
+  obtain ⟨Fs, hB, hbij, hs, hsm, hi⟩ := cornered_disk_straightening_smooth hΩ
   have hct : c t₀ ∈ frontier Ω := by rw [hΩ.2.2.1]; exact mem_range_self t₀
   obtain ⟨ξ₀, hξ₀, hFξ⟩ := hs.surjOn hct
   refine ⟨Fs, hB, hbij, hs, ξ₀, hξ₀, hFξ, (1 : ℝ), one_pos, hsm.contDiffOn, fun z hz => ?_⟩
@@ -138,16 +138,16 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem IsMorreyDisk.not_transverse_smooth_R13
+theorem IsMorreyDisk.not_transverse_smooth
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
     (hiU : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z))
     (hdim : Module.finrank ℝ E = 3)
     {Ω₁ Ω₂ : Set ℂ} {c₁ c₂ : ℝ → ℂ}
-    (h₁ : IsCorneredJordanDisk_R13 Ω₁ c₁ ∅) (h₂ : IsCorneredJordanDisk_R13 Ω₂ c₂ ∅)
+    (h₁ : IsCorneredJordanDisk Ω₁ c₁ ∅) (h₂ : IsCorneredJordanDisk Ω₂ c₂ ∅)
     (hsub₁ : Ω₁ ⊆ Metric.ball (0 : ℂ) 1) (hsub₂ : Ω₂ ⊆ Metric.ball (0 : ℂ) 1)
-    {b : ℂ → ℂ} (hb : BilipschitzOn_R13 b (frontier Ω₂))
+    {b : ℂ → ℂ} (hb : BilipschitzOn b (frontier Ω₂))
     (hbij : BijOn b (frontier Ω₂) (frontier Ω₁))
     (hbpw : ∃ Cb : Finset ℝ, ∀ t, (∀ s ∈ Cb, ∀ m : ℤ, t ≠ s + m) → ContDiffAt ℝ ∞ (b ∘ c₂) t)
     (hfb : ∀ w ∈ frontier Ω₂, diskExtension u (b w) = diskExtension u w)
@@ -155,12 +155,12 @@ theorem IsMorreyDisk.not_transverse_smooth_R13
     ¬ Function.Surjective
       ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (b (c₂ t₀))).coprod
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (c₂ t₀)))) := by
-  obtain ⟨F₁, hF₁, hF₁b, hF₁s, hF₁sm, hF₁i⟩ := cornered_disk_straightening_smooth_R13 h₁
-  obtain ⟨F₂, hF₂, hF₂b, hF₂s, hF₂sm, hF₂i⟩ := cornered_disk_straightening_smooth_R13 h₂
+  obtain ⟨F₁, hF₁, hF₁b, hF₁s, hF₁sm, hF₁i⟩ := cornered_disk_straightening_smooth h₁
+  obtain ⟨F₂, hF₂, hF₂b, hF₂s, hF₂sm, hF₂i⟩ := cornered_disk_straightening_smooth h₂
   have hw : c₂ t₀ ∈ frontier Ω₂ := by rw [h₂.2.2.1]; exact mem_range_self t₀
   obtain ⟨ξ₂, hξ₂, hF₂ξ⟩ := hF₂s.surjOn hw
   obtain ⟨ξ₁, hξ₁, hF₁ξ⟩ := hF₁s.surjOn (hbij.mapsTo hw)
-  exact hu.not_transverse_cornered_of_straightening_R13 hUext hiU hdim h₁ h₂ hsub₁ hsub₂ hb hbij
+  exact hu.not_transverse_cornered_of_straightening hUext hiU hdim h₁ h₂ hsub₁ hsub₂ hb hbij
     hbpw hfb (by simp) hbt₀ hF₁ hF₁b hF₁s hξ₁ hF₁ξ isOpen_univ (mem_univ _) hF₁sm.contDiffOn
     (fun z _ => hF₁i z) hF₂ hF₂b hF₂s hξ₂ hF₂ξ isOpen_univ (mem_univ _) hF₂sm.contDiffOn
     (fun z _ => hF₂i z)

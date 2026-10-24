@@ -7,50 +7,50 @@ open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topo
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open FC39P0
+open Decomposition
 
-def loopActualCertificate : DecompositionCertificate
+def loopCertificate : DecompositionCertificate
     (NoCuts.carrier standardThreeSphereLift.{0})
     (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0})) :=
   ofLayers loopVertexLayer loopEdgeLayer loopCircleRegionData loopPortLayer loopSeamLayer
     loopFaceLayer loopHandleEndLayer loopRimChartLayer loopArcLayer loopCoverLayer loopVerticalLayer
     loopRimRegionLayer loopProtectionLayer
 
-theorem loopActualCertificate_rimProduct : loopActualCertificate.RimProduct := by
+theorem loopCertificate_rimProduct : loopCertificate.RimProduct := by
   intro _h b
   exact standardLoopBallHandleCycle_rimProduct ⟨0,standardLoopBallHandleCycle.len_pos⟩ b
 
-def loopActualStrongCertificate : StrongCertificate
+def loopStrongCertificate : StrongCertificate
     (NoCuts.carrier standardThreeSphereLift.{0})
     (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{0})) :=
-  ⟨loopActualCertificate,loopActualCertificate_rimProduct⟩
+  ⟨loopCertificate,loopCertificate_rimProduct⟩
 
-def loopActualStrongClosedCertificate :
+def loopStrongClosedCertificate :
     StrongClosedCertificate (NoCuts.carrier standardThreeSphereLift.{0}) :=
-  loopActualStrongCertificate.toClosed
+  loopStrongCertificate.toClosed
 
-def loopActualClosedCertificate :
+def loopClosedCertificate :
     ClosedDecompositionCertificate (NoCuts.carrier standardThreeSphereLift.{0}) :=
-  loopActualStrongClosedCertificate.toClosedCertificate
+  loopStrongClosedCertificate.toClosedCertificate
 
-theorem loopActualCertificate_counts :
-    loopActualCertificate.vertexCount = 2 ∧ loopActualCertificate.handleCount = 1 ∧
-    loopActualCertificate.faceCount = 2 ∧ loopActualCertificate.arcFaceCount = 1 ∧
-    loopActualCertificate.loopFaceCount = 1 ∧ loopActualCertificate.circ.cornerCount = 2 :=
+theorem loopCertificate_counts :
+    loopCertificate.vertexCount = 2 ∧ loopCertificate.handleCount = 1 ∧
+    loopCertificate.faceCount = 2 ∧ loopCertificate.arcFaceCount = 1 ∧
+    loopCertificate.loopFaceCount = 1 ∧ loopCertificate.circ.cornerCount = 2 :=
   ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
-theorem loopActualCertificate_noSeams :
-    loopActualCertificate.torusSeamCount = 0 ∧ loopActualCertificate.sphereSeamCount = 0 ∧
-    loopActualCertificate.edgeCircleCount = 0 :=
+theorem loopCertificate_noSeams :
+    loopCertificate.torusSeamCount = 0 ∧ loopCertificate.sphereSeamCount = 0 ∧
+    loopCertificate.edgeCircleCount = 0 :=
   ⟨rfl,rfl,rfl⟩
 
-theorem loopActualCertificate_nonemptyHandle : Nonempty (Fin loopActualCertificate.handleCount) :=
+theorem loopCertificate_nonemptyHandle : Nonempty (Fin loopCertificate.handleCount) :=
   ⟨(0 : Fin 1)⟩
 
-theorem loopActualStrongCertificate_same : loopActualStrongCertificate.val =
-    loopActualCertificate := rfl
+theorem loopStrongCertificate_same : loopStrongCertificate.val =
+    loopCertificate := rfl
 
-theorem loopActualClosedCertificate_same :
-    loopActualClosedCertificate.cert = loopActualCertificate := rfl
+theorem loopClosedCertificate_same :
+    loopClosedCertificate.cert = loopCertificate := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

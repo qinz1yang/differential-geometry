@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stage_nonnegative_volume_CX9 (H : ObservedHistory.{u})
+theorem stage_nonnegative_volume (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {a b : ℝ}
     (ha : a ∈ H.stageDomain j) (hb : b ∈ H.stageDomain j) (hab : a ≤ b)
     (hinit : ∀ x, 0 ≤ metricScalarAt (H.stageMetric j a) x) :
@@ -28,7 +30,7 @@ theorem stage_nonnegative_volume_CX9 (H : ObservedHistory.{u})
   | cast i =>
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ha hb
     simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] at hinit ⊢
-    exact smooth_nonnegative_volume_CX9 ha0 hab (H.event i).incoming.flow
+    exact smooth_nonnegative_volume ha0 hab (H.event i).incoming.flow
       (H.event i).incoming.equation
       (fun t ht => ⟨ha.1.trans ht.1, ht.2.trans_lt hb.2⟩)
       (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans hb.2⟩) hinit
@@ -36,18 +38,13 @@ theorem stage_nonnegative_volume_CX9 (H : ObservedHistory.{u})
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at ha hb
     simp only [ObservedHistory.stageMetric, Fin.lastCases_last] at hinit ⊢
     split_ifs at hinit ⊢ with h
-    · exact smooth_nonnegative_volume_CX9 ha0 hab (H.finalSlab h).flow
+    · exact smooth_nonnegative_volume ha0 hab (H.finalSlab h).flow
         (H.finalSlab h).equation
         (fun t ht => ⟨ha.1.trans ht.1, ht.2.trans hb.2⟩)
         (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans_le hb.2⟩) hinit
     · exact ⟨hinit, le_rfl⟩
 
-theorem stage_start_mem_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
-    H.time j ∈ H.stageDomain j := by
-  have h := H.activeStage_mem (H.stageTime j)
-  rwa [H.activeStage_stageTime] at h
-
-theorem stage_start_le_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem stage_start_le (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {t : ℝ} (ht : t ∈ H.stageDomain j) : H.time j ≤ t := by
   cases j using Fin.lastCases with
   | last =>
@@ -57,7 +54,7 @@ theorem stage_start_le_CX9 (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
     exact ht.1
 
-theorem history_nonnegative_volume_CX9 (H : ObservedHistory.{u})
+theorem history_nonnegative_volume (H : ObservedHistory.{u})
     {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (a : Icc (0 : ℝ) H.horizon) (V : ℝ≥0∞)
@@ -75,7 +72,7 @@ theorem history_nonnegative_volume_CX9 (H : ObservedHistory.{u})
         riemannianVolumeMeasure ThreeModel (H.stage j).Carrier
           (H.stageMetric j t) univ ≤ V := by
     subst j
-    obtain ⟨hs, hv⟩ := stage_nonnegative_volume_CX9 H (H.activeStage a)
+    obtain ⟨hs, hv⟩ := stage_nonnegative_volume H (H.activeStage a)
       (H.activeStage_mem a) ht hat hinit
     exact ⟨hs, hv.trans hV⟩
   refine Fin.induction (motive := fun j => H.activeStage a ≤ j →
@@ -109,14 +106,14 @@ theorem history_nonnegative_volume_CX9 (H : ObservedHistory.{u})
         exact ⟨(le_max_right _ _).trans hv.1.le, hv.2⟩
       have h := ih hprev v hvdom ((le_max_left _ _).trans hv.1.le)
       simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using h
-    have hnext := event_nonnegative_of_eventually_CX9 (records i) (htail.mono fun _ h => h.1)
-    have hvnext := event_volume_le_of_eventually_CX9 (records i) V (htail.mono fun _ h => h.2)
+    have hnext := event_nonnegative_of_eventually (records i) (htail.mono fun _ h => h.1)
+    have hvnext := event_volume_le_of_eventually (records i) V (htail.mono fun _ h => h.2)
     rw [← H.stageMetric_initial i.succ] at hnext hvnext
-    obtain ⟨hs, hv⟩ := stage_nonnegative_volume_CX9 H i.succ (stage_start_mem_CX9 H _)
-      ht (stage_start_le_CX9 H _ ht) hnext
+    obtain ⟨hs, hv⟩ := stage_nonnegative_volume H i.succ (ObservedHistory.time_mem_stageDomain H _)
+      ht (stage_start_le H _ ht) hnext
     exact ⟨hs, hv.trans hvnext⟩
 
-theorem nonnegative_volume_transport_CX9 {A B : OrientedThreeStage.{u}}
+theorem nonnegative_volume_transport {A B : OrientedThreeStage.{u}}
     (hAB : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {V : ℝ≥0∞}
     (h : (∀ x, 0 ≤ metricScalarAt gA x) ∧
       riemannianVolumeMeasure ThreeModel A.Carrier gA univ ≤ V) :
@@ -126,7 +123,7 @@ theorem nonnegative_volume_transport_CX9 {A B : OrientedThreeStage.{u}}
   cases eq_of_heq hg
   exact h
 
-theorem regularSlice_tower_identification_CX9 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regularSlice_tower_identification {P : OrientedThreeStage.{u}} {g : P.Metric}
     {O : ObservationTower P g} (s : RegularSlice O) (n : ℕ) (hn : s.time ≤ (n : ℝ)) :
     let H := O.history n
     let t : Icc (0 : ℝ) H.horizon := ⟨s.time, s.positive.le, by rw [O.horizon_eq]; exact hn⟩
@@ -149,11 +146,11 @@ theorem regularSlice_tower_identification_CX9 {P : OrientedThreeStage.{u}} {g : 
   rw [hj] at hr
   exact ⟨hs, hm.trans hr⟩
 
-theorem regularSlice_nonnegative_volume_CX9 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regularSlice_nonnegative_volume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s₀ s : RegularSlice F.observation) (ht : s₀.time ≤ s.time)
     (h₀ : ∀ x, 0 ≤ metricScalarAt s₀.metric x) :
-    (∀ x, 0 ≤ metricScalarAt s.metric x) ∧ sliceTotalVolume_S10 s ≤ sliceTotalVolume_S10 s₀ := by
+    (∀ x, 0 ≤ metricScalarAt s.metric x) ∧ sliceTotalVolume s ≤ sliceTotalVolume s₀ := by
   let n := Nat.ceil s.time
   let H := F.observation.history n
   have hsN : s.time ≤ (n : ℝ) := Nat.le_ceil _
@@ -162,13 +159,13 @@ theorem regularSlice_nonnegative_volume_CX9 {P : OrientedThreeStage.{u}} {g : P.
     ⟨s₀.time, s₀.positive.le, by rw [F.observation.horizon_eq]; exact h₀N⟩
   let b : Icc (0 : ℝ) H.horizon :=
     ⟨s.time, s.positive.le, by rw [F.observation.horizon_eq]; exact hsN⟩
-  obtain ⟨he₀, hm₀⟩ := regularSlice_tower_identification_CX9 s₀ n h₀N
-  obtain ⟨he, hm⟩ := regularSlice_tower_identification_CX9 s n hsN
-  have hstart := nonnegative_volume_transport_CX9 he₀ hm₀ (V := sliceTotalVolume_S10 s₀)
+  obtain ⟨he₀, hm₀⟩ := regularSlice_tower_identification s₀ n h₀N
+  obtain ⟨he, hm⟩ := regularSlice_tower_identification s n hsN
+  have hstart := nonnegative_volume_transport he₀ hm₀ (V := sliceTotalVolume s₀)
     ⟨h₀, le_rfl⟩
-  have hend := history_nonnegative_volume_CX9 H (Hp.records n) a
-    (sliceTotalVolume_S10 s₀) hstart.1 hstart.2 (H.activeStage b)
+  have hend := history_nonnegative_volume H (Hp.records n) a
+    (sliceTotalVolume s₀) hstart.1 hstart.2 (H.activeStage b)
     (H.activeStage_mono ht) s.time (H.activeStage_mem b) ht
-  exact nonnegative_volume_transport_CX9 he.symm hm.symm hend
+  exact nonnegative_volume_transport he.symm hm.symm hend
 
 end DifferentialGeometry.RicciFlow.LongTime

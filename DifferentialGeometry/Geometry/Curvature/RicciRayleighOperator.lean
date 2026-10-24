@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 noncomputable section

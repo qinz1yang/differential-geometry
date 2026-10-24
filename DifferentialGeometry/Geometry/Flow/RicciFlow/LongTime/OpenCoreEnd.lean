@@ -16,27 +16,27 @@ universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
-def realCuspChart_CX1 : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
+def realCuspChart : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   ((Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph.prod
     halfSpaceOneInteriorDiffeomorph).trans (cuspChart_CPA2 T i)
 
-theorem realCuspChart_apply_CX1 (p : Torus × ℝ) :
-    realCuspChart_CX1 T i p = T.cuspMap i (p.1, halfSpaceOneLift p.2) :=
-  cuspChart_apply_CPA2 T i _
+theorem realCuspChart_apply (p : Torus × ℝ) :
+    realCuspChart T i p = T.cuspMap i (p.1, halfSpaceOneLift p.2) :=
+  cuspChart_apply T i _
 
-theorem realCuspChart_mem_source_CX1 {p : Torus × ℝ} (hp : 0 < p.2) :
-    p ∈ (realCuspChart_CX1 T i).source := by
+theorem realCuspChart_mem_source {p : Torus × ℝ} (hp : 0 < p.2) :
+    p ∈ (realCuspChart T i).source := by
   refine ⟨⟨trivial, hp⟩, ?_⟩
   change (p.1, halfSpaceOneLift p.2) ∈ (cuspChart_CPA2 T i).source
-  rw [cuspChart_source_CPA2]
-  exact lift_height_pos_CPA2 hp
+  rw [cuspChart_source]
+  exact lift_height_pos hp
 
 section Extension
 
 variable (d : SmoothTwoSidedCollar torusModel (𝓡 3)
   (fun x => T.cuspMap i (x, halfZero)))
 
-def extendedCuspMap_CX1 (p : Torus × ℝ) : H.Carrier :=
+def extendedCuspMap (p : Torus × ℝ) : H.Carrier :=
   open Classical in
   if p.2 < d.radius / 2 then d.toPartialDiffeomorph p
   else T.cuspMap i (p.1, halfSpaceOneLift p.2)
@@ -46,20 +46,20 @@ variable (hd : ∀ p (_hp : 0 ≤ p.2.val),
 
 include hd
 
-theorem extendedCuspMap_eq_collar_CX1 {p : Torus × ℝ}
+theorem extendedCuspMap_eq_collar {p : Torus × ℝ}
     (hp : p.2 ∈ Ioo (-d.radius) d.radius) :
-    extendedCuspMap_CX1 T i d p = d.toPartialDiffeomorph p := by
+    extendedCuspMap T i d p = d.toPartialDiffeomorph p := by
   classical
-  unfold extendedCuspMap_CX1
+  unfold extendedCuspMap
   split_ifs with h
   · rfl
   · exact (d.toPartialDiffeomorph_apply (p.1, ⟨p.2, hp⟩)).trans
       (hd (p.1, ⟨p.2, hp⟩) (by linarith [d.radius_pos, not_lt.mp h])) |>.symm
 
-theorem extendedCuspMap_eq_cusp_CX1 {p : Torus × ℝ} (hp : 0 ≤ p.2) :
-    extendedCuspMap_CX1 T i d p = T.cuspMap i (p.1, halfSpaceOneLift p.2) := by
+theorem extendedCuspMap_eq_cusp {p : Torus × ℝ} (hp : 0 ≤ p.2) :
+    extendedCuspMap T i d p = T.cuspMap i (p.1, halfSpaceOneLift p.2) := by
   classical
-  unfold extendedCuspMap_CX1
+  unfold extendedCuspMap
   split_ifs with h
   · have hsrc : p.2 ∈ Ioo (-d.radius) d.radius :=
       ⟨(neg_lt_zero.mpr d.radius_pos).trans_le hp,
@@ -68,8 +68,8 @@ theorem extendedCuspMap_eq_cusp_CX1 {p : Torus × ℝ} (hp : 0 ≤ p.2) :
       (hd (p.1, ⟨p.2, hsrc⟩) hp)
   · rfl
 
-theorem extendedCuspMap_local_CX1 :
-    IsLocalDiffeomorphOn signedCollarModel (𝓡 3) ∞ (extendedCuspMap_CX1 T i d)
+theorem extendedCuspMap_local :
+    IsLocalDiffeomorphOn signedCollarModel (𝓡 3) ∞ (extendedCuspMap T i d)
       (univ ×ˢ Ioi (-d.radius)) := by
   intro p
   by_cases h : p.val.2 < d.radius / 2
@@ -80,49 +80,49 @@ theorem extendedCuspMap_local_CX1 :
       (d.toPartialDiffeomorph.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞ hp)
     filter_upwards [d.toPartialDiffeomorph.open_source.mem_nhds hp] with q hq
     rw [d.toPartialDiffeomorph_source] at hq
-    exact extendedCuspMap_eq_collar_CX1 T i d hd hq.2
+    exact extendedCuspMap_eq_collar T i d hd hq.2
   · have hp : 0 < p.val.2 := by linarith [d.radius_pos, not_lt.mp h]
     apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
-      ((realCuspChart_CX1 T i).isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
-        (realCuspChart_mem_source_CX1 T i hp))
+      ((realCuspChart T i).isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
+        (realCuspChart_mem_source T i hp))
     filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hp] with q hq
-    exact (extendedCuspMap_eq_cusp_CX1 T i d hd hq.le).trans
-      (realCuspChart_apply_CX1 T i q).symm
+    exact (extendedCuspMap_eq_cusp T i d hd hq.le).trans
+      (realCuspChart_apply T i q).symm
 
 variable (hneg : ∀ p, p.2.val < 0 →
   d.toFun p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier))
 
 include hneg
 
-theorem extendedCuspMap_negative_CX1 {p : Torus × ℝ}
+theorem extendedCuspMap_negative {p : Torus × ℝ}
     (hp : -d.radius < p.2) (hn : p.2 < 0) :
-    extendedCuspMap_CX1 T i d p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) := by
+    extendedCuspMap T i d p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) := by
   have hsrc : p.2 ∈ Ioo (-d.radius) d.radius := ⟨hp, hn.trans d.radius_pos⟩
-  rw [extendedCuspMap_eq_collar_CX1 T i d hd hsrc,
+  rw [extendedCuspMap_eq_collar T i d hd hsrc,
     d.toPartialDiffeomorph_apply (p.1, ⟨p.2, hsrc⟩)]
   exact hneg _ hn
 
-theorem extendedCuspMap_injective_CX1 :
-    InjOn (extendedCuspMap_CX1 T i d) (univ ×ˢ Ioi (-d.radius)) := by
+theorem extendedCuspMap_injective :
+    InjOn (extendedCuspMap T i d) (univ ×ˢ Ioi (-d.radius)) := by
   intro p hp q hq heq
   by_cases hpn : p.2 < 0 <;> by_cases hqn : q.2 < 0
   · have hps : p.2 ∈ Ioo (-d.radius) d.radius := ⟨hp.2, hpn.trans d.radius_pos⟩
     have hqs : q.2 ∈ Ioo (-d.radius) d.radius := ⟨hq.2, hqn.trans d.radius_pos⟩
-    rw [extendedCuspMap_eq_collar_CX1 T i d hd hps,
-      extendedCuspMap_eq_collar_CX1 T i d hd hqs] at heq
+    rw [extendedCuspMap_eq_collar T i d hd hps,
+      extendedCuspMap_eq_collar T i d hd hqs] at heq
     exact d.toPartialDiffeomorph.toPartialEquiv.injOn
       (by rw [d.toPartialDiffeomorph_source]; exact ⟨trivial, hps⟩)
       (by rw [d.toPartialDiffeomorph_source]; exact ⟨trivial, hqs⟩) heq
   · have hc := (mem_openCoreImage_iff_CX1 T _).mp
-      (extendedCuspMap_negative_CX1 T i d hd hneg hp.2 hpn) i
+      (extendedCuspMap_negative T i d hd hneg hp.2 hpn) i
     exact (hc ⟨(q.1, halfSpaceOneLift q.2),
-      (extendedCuspMap_eq_cusp_CX1 T i d hd (le_of_not_gt hqn)).symm.trans heq.symm⟩).elim
+      (extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hqn)).symm.trans heq.symm⟩).elim
   · have hc := (mem_openCoreImage_iff_CX1 T _).mp
-      (extendedCuspMap_negative_CX1 T i d hd hneg hq.2 hqn) i
+      (extendedCuspMap_negative T i d hd hneg hq.2 hqn) i
     exact (hc ⟨(p.1, halfSpaceOneLift p.2),
-      (extendedCuspMap_eq_cusp_CX1 T i d hd (le_of_not_gt hpn)).symm.trans heq⟩).elim
-  · rw [extendedCuspMap_eq_cusp_CX1 T i d hd (le_of_not_gt hpn),
-      extendedCuspMap_eq_cusp_CX1 T i d hd (le_of_not_gt hqn)] at heq
+      (extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hpn)).symm.trans heq⟩).elim
+  · rw [extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hpn),
+      extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hqn)] at heq
     have he := (T.cuspEmbedding i).isEmbedding.injective heq
     apply Prod.ext
     · exact congrArg (fun z : CuspHalfSpace => z.1) he
@@ -132,7 +132,7 @@ theorem extendedCuspMap_injective_CX1 :
 
 end Extension
 
-structure CuspEndChart_CX1 where
+structure CuspEndChart where
   radius : ℝ
   radius_pos : 0 < radius
   chart : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞
@@ -141,22 +141,22 @@ structure CuspEndChart_CX1 where
     chart q = T.cuspMap i (q.1, halfSpaceOneLift q.2)
   in_core : ∀ q ∈ chart.source,
     chart q ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔ q.2 < 0
-  end_subset : chart.target ⊆ endNeighborhood_CX1 T i
+  end_subset : chart.target ⊆ endNeighborhood T i
   support : Set H.Carrier
   support_closed : IsClosed support
   support_subset : support ⊆ chart.target
   large_heights : chart '' (univ ×ˢ Ici (-(3 * radius / 4))) ⊆ support
 
-theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
+theorem exists_cuspEndChart : Nonempty (CuspEndChart T i) := by
   classical
-  obtain ⟨d, hd, hneg, hend⟩ := exists_core_cusp_bicollar_CX1 T i
+  obtain ⟨d, hd, hneg, hend⟩ := exists_core_cusp_bicollar T i
   obtain ⟨E, hEs, hEt, hE⟩ := exists_partialDiffeomorph_of_injOn
-    (isOpen_univ.prod isOpen_Ioi) (extendedCuspMap_local_CX1 T i d hd)
-    (extendedCuspMap_injective_CX1 T i d hd hneg)
-  have heq (q : Torus × ℝ) : E q = extendedCuspMap_CX1 T i d q := congrFun hE q
+    (isOpen_univ.prod isOpen_Ioi) (extendedCuspMap_local T i d hd)
+    (extendedCuspMap_injective T i d hd hneg)
+  have heq (q : Torus × ℝ) : E q = extendedCuspMap T i d q := congrFun hE q
   have hcusp (q : Torus × ℝ) (hq : 0 ≤ q.2) :
       E q = T.cuspMap i (q.1, halfSpaceOneLift q.2) :=
-    (heq q).trans (extendedCuspMap_eq_cusp_CX1 T i d hd hq)
+    (heq q).trans (extendedCuspMap_eq_cusp T i d hd hq)
   have hcore (q : Torus × ℝ) (hq : q ∈ E.source) :
       E q ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔ q.2 < 0 := by
     rw [hEs] at hq
@@ -167,18 +167,18 @@ theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
       exact hnot ⟨(q.1, halfSpaceOneLift q.2), (hcusp q (le_of_not_gt hn)).symm⟩
     · intro hn
       rw [heq]
-      exact extendedCuspMap_negative_CX1 T i d hd hneg hq.2 hn
-  have htarget : E.target ⊆ endNeighborhood_CX1 T i := by
+      exact extendedCuspMap_negative T i d hd hneg hq.2 hn
+  have htarget : E.target ⊆ endNeighborhood T i := by
     rw [hEt]
     rintro _ ⟨q, hq, rfl⟩
     by_cases hn : q.2 < d.radius / 2
     · have hq' : q.2 ∈ Ioo (-d.radius) d.radius :=
         ⟨hq.2, hn.trans (half_lt_self d.radius_pos)⟩
-      rw [extendedCuspMap_eq_collar_CX1 T i d hd hq',
+      rw [extendedCuspMap_eq_collar T i d hd hq',
         d.toPartialDiffeomorph_apply (q.1, ⟨q.2, hq'⟩)]
       exact hend (d.toDiffeomorph (q.1, ⟨q.2, hq'⟩)).property
-    · rw [extendedCuspMap_eq_cusp_CX1 T i d hd (by linarith [d.radius_pos, not_lt.mp hn])]
-      exact cusp_subset_endNeighborhood_CX1 T i ⟨_, rfl⟩
+    · rw [extendedCuspMap_eq_cusp T i d hd (by linarith [d.radius_pos, not_lt.mp hn])]
+      exact cusp_subset_endNeighborhood T i ⟨_, rfl⟩
   have hrange : range (T.cuspMap i) ⊆ E.target := by
     rintro _ ⟨q, rfl⟩
     have hqs : (q.1, q.2.val 0) ∈ E.source := by
@@ -205,7 +205,7 @@ theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
   have hK : IsClosed K :=
     ((isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       (E.contMDiffOn.continuousOn.mono hstrip)).isClosed.union
-        (isClosed_range_cuspMap_CPA2 T i)
+        (isClosed_range_cuspMap T i)
   refine ⟨{
     radius := d.radius
     radius_pos := d.radius_pos
@@ -224,7 +224,7 @@ theorem exists_cuspEndChart_CX1 : Nonempty (CuspEndChart_CX1 T i) := by
   · exact Or.inl ⟨q, ⟨trivial, hq.2, hn⟩, rfl⟩
   · exact Or.inr ⟨(q.1, halfSpaceOneLift q.2), (hcusp q (le_of_not_ge hn)).symm⟩
 
-def cuspEndChart_CX1 : CuspEndChart_CX1 T i :=
-  Classical.choice (exists_cuspEndChart_CX1 T i)
+def cuspEndChart : CuspEndChart T i :=
+  Classical.choice (exists_cuspEndChart T i)
 
 end DifferentialGeometry.RicciFlow.LongTime

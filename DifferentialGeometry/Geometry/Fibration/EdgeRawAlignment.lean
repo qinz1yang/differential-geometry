@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Kernel
 
-theorem exists_sign_raw_alignment_real_KC {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1) (hν : 0 < ν)
+theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (ha : 20 * τ ≤ H + 1) (ha2 : 2 * (H + 1) ≤ τ⁻¹) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
       ∀ (M : Type) [m : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
@@ -80,14 +80,14 @@ theorem exists_sign_raw_alignment_real_KC {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 :
     nlinarith
   let ψ' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × B)) (WithLp 2 (E1 × B))
     (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
-    (realProdIso_SGP B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
+    (realProdIso B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × A)) (WithLp 2 (E1 × A))
     (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
-    (realProdIso_SGP A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
+    (realProdIso A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
   have hmetq : m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm
-  obtain ⟨φ', hφ'⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq φ₀
+  obtain ⟨φ', hφ'⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcpt :
       @CompactSpace M (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace m _ _
@@ -98,7 +98,7 @@ theorem exists_sign_raw_alignment_real_KC {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 :
     @CompactSpace.sigmaCompact M _ hcpt
   obtain ⟨Λ₁, hΛ₁, hal⟩ := @hprop M (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ hsig hcomp gR hmR i
     (fun y hy => hsecR y hy) hno A B _ _ a b j ε₁ ε₂ c hc hc1 hc2 hdR hε₁ hε₂ φ' ψ'
-  obtain ⟨s, hs, hlin⟩ := coisometry_fin_one_SGP Λ₁ hΛ₁
+  obtain ⟨s, hs, hlin⟩ := coisometry_fin_one Λ₁ hΛ₁
   refine ⟨s, hs, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
@@ -127,11 +127,11 @@ theorem exists_sign_raw_alignment_real_KC {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 :
     linarith [(abs_le.mp hdist).2]
   have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := by linarith
   have hψx : (@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
-      ψ' x).fst = realFinOneIso_SGP (@KleinerLottApprox.toFun M _
+      ψ' x).fst = realFinOneIso (@KleinerLottApprox.toFun M _
         (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ x).fst := rfl
   have hφx : ∀ y, (@KleinerLottApprox.toFun M _
       ((m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc)) _ j _ ε₁ φ' y).fst =
-        realFinOneIso_SGP (@KleinerLottApprox.toFun M _ (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
+        realFinOneIso (@KleinerLottApprox.toFun M _ (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
           _ j _ ε₁ φ y).fst := by
     intro y
     rw [hφ']
@@ -148,14 +148,14 @@ theorem exists_sign_raw_alignment_real_KC {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 :
   rw [h50] at hmain
   exact hmain
 
-theorem exists_kleinerLott_of_base_eq_KC2 {X Y : Type*} {m : MetricSpace X} [MetricSpace Y]
+theorem exists_kleinerLott_of_base_eq {X Y : Type*} {m : MetricSpace X} [MetricSpace Y]
     {p p' : X} (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
     ∃ f' : @KleinerLottApprox X Y m _ p' q δ,
       @KleinerLottApprox.toFun X Y m _ p' q δ f' = @KleinerLottApprox.toFun X Y m _ p q δ f := by
   subst h
   exact ⟨f, rfl⟩
 
-theorem egp03_parameters_KC2 {Δ E H t : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E) (hH : H = 600 * Δ)
+theorem rawAlignment_parameters {Δ E H t : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E) (hH : H = 600 * Δ)
     (ht : t = min (E / 100) (1 / (2 * (H + 1)))) :
     0 < t ∧ t < 1 ∧ 20 * t ≤ H + 1 ∧ 2 * (H + 1) ≤ t⁻¹ ∧ 50 * t < E := by
   have hH' : 600 ≤ H := by rw [hH]; linarith
@@ -226,7 +226,7 @@ theorem exists_edge_split_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b 
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq_KC2 hcen' C.split
+  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, fun x => ?_⟩
   rw [hraw, hf]
   rfl
@@ -241,12 +241,12 @@ theorem egpRaw_center (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' 
   · unfold egpRaw
     rw [dite_eq_right hj]
 
-theorem egp03_self (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (i x : X) :
+theorem rawAlignment_self (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (i x : X) :
     ρ i / ρ i * egpRaw F i x - 1 * egpRaw F i x - ρ i / ρ i * egpRaw F i i = 0 := by
   rw [div_self (hρ i).ne', egpRaw_center]
   ring
 
-theorem egp03_reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
+theorem reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {δ : ℝ} (hΔ : 1 ≤ Δ) (hb : b ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ F.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
@@ -260,7 +260,7 @@ theorem egp03_reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b 
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2 F hi
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests_SGP X Y
+  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
       x ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace i r := by
@@ -276,7 +276,7 @@ end Actual
 
 section Row
 
-theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem exists_sign_raw_alignment_of_edge_chart {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -298,9 +298,9 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   set H : ℝ := 600 * Δ with hH
   set t : ℝ := min (E / 100) (1 / (2 * (H + 1))) with ht
-  obtain ⟨ht0, ht1, ha, ha2, htE⟩ := egp03_parameters_KC2 hΔ hE hH ht
+  obtain ⟨ht0, ht1, ha, ha2, htE⟩ := rawAlignment_parameters hΔ hE hH ht
   obtain ⟨σ, hσ, hσ1, hprop⟩ :=
-    exists_sign_raw_alignment_real_KC ht0 ht1 hβ₂ (by linarith only [hβ₂1]) ha ha2
+    exists_sign_raw_alignment_real ht0 ht1 hβ₂ (by linarith only [hβ₂1]) ha ha2
   obtain ⟨η, hη, hal⟩ := hprop (1000000 * Δ) (by positivity)
   have hH1 : 0 < 1 / (2 * (H + 1)) := by positivity
   refine ⟨σ⁻¹, min η (min (σ / 3) (min (1 / (2 * (H + 1))) (1 / 10000000))), inv_pos.mpr hσ,
@@ -332,11 +332,10 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [mul_pos hΔ0 (hρ j)]
     obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]
@@ -347,9 +346,8 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     have hmain := hlin x hx
     rw [hψx, hφx, hφx] at hmain
     exact lt_of_le_of_lt hmain htE
-  ·
-    obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hjc
+  · obtain ⟨hjc, y, hy1, hy2⟩ := hj
+    have hsl := slim_row L.toLocalChartFamily hΔ0 hjc
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl.1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, -⟩ := support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ)

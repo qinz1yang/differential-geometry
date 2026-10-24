@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 set_option autoImplicit false
 noncomputable section

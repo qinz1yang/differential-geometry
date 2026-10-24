@@ -14,7 +14,7 @@ open Riemannian Riemannian.Exponential
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_minimizing_geodesic_of_complete_GM {E : Type*} [NormedAddCommGroup E]
+theorem exists_minimizing_geodesic_of_complete {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -68,7 +68,7 @@ theorem exists_minimizing_geodesic_of_complete_GM {E : Type*} [NormedAddCommGrou
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem continuous_riemannianEDistOf_GM {E : Type*} [NormedAddCommGroup E]
+theorem continuous_riemannianEDistOf {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -86,19 +86,19 @@ theorem continuous_riemannianEDistOf_GM {E : Type*} [NormedAddCommGroup E]
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   exact continuous_const.edist continuous_id
 
-theorem t2Space_tangentBundle_complex_GM : T2Space (TangentBundle 𝓘(ℝ, ℂ) ℂ) :=
+theorem t2Space_tangentBundle_complex : T2Space (TangentBundle 𝓘(ℝ, ℂ) ℂ) :=
   haveI : T2Space (ModelProd ℂ ℂ) := inferInstanceAs (T2Space (ℂ × ℂ))
   (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).isEmbedding.t2Space
 
-theorem neZero_finrank_complex_GM : NeZero (Module.finrank ℝ ℂ) :=
+theorem neZero_finrank_complex : NeZero (Module.finrank ℝ ℂ) :=
   ⟨(Module.finrank_pos (R := ℝ) (M := ℂ)).ne'⟩
 
-theorem mfderiv_curve_complex_GM (γ : ℝ → ℂ) (t : ℝ) :
+theorem mfderiv_curve_complex (γ : ℝ → ℂ) (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ t (1 : ℝ) = deriv γ t := by
   rw [mfderiv_eq_fderiv]
   rfl
 
-theorem sqrt_conformalEuclideanMetric_inner_GM {ρt : ℂ → ℝ} (hρt : ∀ z, 0 < ρt z)
+theorem sqrt_conformalEuclideanMetric_inner {ρt : ℂ → ℝ} (hρt : ∀ z, 0 < ρt z)
     (hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z))) (z v : ℂ) :
     Real.sqrt ((conformalEuclideanMetric (fun z => Real.log (ρt z)) hf).inner z v v) =
       ρt z * ‖v‖ := by

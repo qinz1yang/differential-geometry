@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem no_bad_unit_sequence_CX7
+theorem no_bad_unit_sequence
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace ThreeSpace (X i)]
     [∀ i, IsManifold ThreeModel ∞ (X i)] [∀ i, CompactSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric ThreeModel (X i))
@@ -51,7 +51,7 @@ theorem no_bad_unit_sequence_CX7
     simpa only [heq, one_pow, inv_one] using hsec i
   have hlower (i : ℕ) : ENNReal.ofReal (Real.exp (-4) * w) ≤
       ballVolume (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i)) (p i) 2 :=
-    noncollapse_rescale_CX7 hdim (g i) (hmetric i) (p i) (hρ i) (hρle i) (hsec i) (hvol i)
+    noncollapse_rescale hdim (g i) (hmetric i) (p i) (hρ i) (hρle i) (hsec i) (hvol i)
   obtain ⟨Y, mY, q, φ, hφ, hcomplete, hproper, hconv, hdimY, hcomp, -, -, -⟩ :=
     exists_rescaled_pointed_limit_of_sectional_buffer g hmetric p hρ hL hbuffer
   let := mY
@@ -71,16 +71,16 @@ theorem no_bad_unit_sequence_CX7
       (p (φ i)) (hρ (φ i)) (hbuffer (φ i)) y hy
     simpa only [g', inv_pow] using h
   have hdlo : 2 < dimH (univ : Set Y) :=
-    dimH_gt_two_of_riemannian_noncollapse_CX7 hdim g' hm' hconv
+    dimH_gt_two_of_riemannian_noncollapse hdim g' hm' hconv
       (by positivity : 0 < Real.exp (-4) * w)
       (Eventually.of_forall (fun i => hlower (φ i)))
-      (eventually_sectional_neg_one_CX7 g' hL' hs' 5)
+      (eventually_sectional_neg_one g' hL' hs' 5)
   have hdhi : dimH (univ : Set Y) ≤ 3 := by simpa only [hdim, Nat.cast_ofNat] using hdimY
   let θ := min (ε / 36) (1 / 20)
   have hθ : 0 < θ := by positivity
   have hθ1 : θ ≤ 1 / 10 := (min_le_right _ _).trans (by norm_num)
   have hθeps : 9 * θ < ε := by have := min_le_left (ε / 36) (1 / 20); dsimp only [θ]; linarith
-  obtain ⟨s, hs, hs1, htail⟩ := eventually_almost_euclidean_ball_CX7 hdim g' hm' hL' hs'
+  obtain ⟨s, hs, hs1, htail⟩ := eventually_almost_euclidean_ball hdim g' hm' hL' hs'
     hconv hcomp hdlo hdhi hθ hθ1
   have hrzero : Tendsto (fun i => ρ (φ i)) atTop (𝓝 0) := tendsto_inv_atTop_zero.comp hL'
   have hrsmall : ∀ᶠ i in atTop, ρ (φ i) ≤ s := (hrzero.eventually (gt_mem_nhds hs)).mono (fun _ h => h.le)
@@ -123,7 +123,7 @@ theorem no_bad_unit_sequence_CX7
   exact (not_lt_of_ge ((ENNReal.ofReal_le_ofReal hmodel).trans hback))
     (hbad (φ i) y (ρ (φ i) * s) hσlow hdist)
 
-theorem unit_core_CX7 (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
+theorem unit_core (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧
       ∀ (X : Type u) [MetricSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [CompactSpace X]
@@ -139,6 +139,6 @@ theorem unit_core_CX7 (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : �
   push Not at hneg
   have hcounter := fun i : ℕ => hneg ((((i : ℝ) + 2)⁻¹) ^ 2) (by positivity)
   choose X mX cX sX kX g hmetric p hsec hvol hbad using hcounter
-  exact no_bad_unit_sequence_CX7 (mX := mX) g hmetric p hw hε hε1 hsec hvol hbad
+  exact no_bad_unit_sequence (mX := mX) g hmetric p hw hε hε1 hsec hvol hbad
 
 end DifferentialGeometry.RicciFlow.LongTime

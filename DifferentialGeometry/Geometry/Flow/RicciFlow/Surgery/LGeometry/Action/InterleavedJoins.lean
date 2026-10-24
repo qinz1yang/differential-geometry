@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJointAction
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -113,7 +115,7 @@ private theorem exists_stage_identity_join
         (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
       2 * r ^ 2 * metricScalarAt (SK.base.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
 
-theorem exists_interleaved_actual_joins
+theorem exists_interleaved_joins
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
     (j : Fin (N + 1) ≃ H.StageInterval first last)
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
@@ -168,7 +170,7 @@ theorem exists_interleaved_actual_joins
       (SS k).scalar (T - d ^ 2) ((alphaS k) d) = (SO k.succ).scalar (T - d ^ 2) ((alphaO k.succ) d) ∧
       lRegularizedLagrangian (SS k) T (alphaS k) d = lRegularizedLagrangian (SO k.succ) T (alphaO k.succ) d) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
+    let M0 : K → Type u := PieceCarrier H first last j e W;
     let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
     let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));

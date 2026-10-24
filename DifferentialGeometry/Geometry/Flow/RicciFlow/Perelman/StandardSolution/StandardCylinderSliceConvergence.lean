@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 import DifferentialGeometry.Geometry.Metric.Convergence.Time
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 set_option autoImplicit false
 noncomputable section
@@ -39,7 +40,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
               (mfderiv IC (𝓡 3) (F n) z v) (mfderiv IC (𝓡 3) (F n) z w) := by
   have hlt : ENNReal.ofReal τ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
-    simpa only [ENNReal.ofReal_one] using (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hτ1
+    simpa only [_root_.ENNReal.ofReal_one] using (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hτ1
   have ht : t ∈ Icc 0 τ := isClosed_Icc.mem_of_tendsto hlim (Eventually.of_forall htime)
   obtain ⟨φ, hφ, Φ, hcharts, bf, co, hinit, hmono, hcharts', hzero, hpull, hcomplete,
     hjets, hgram, hpde, hsolutions, hconverge, htimeBound⟩ :=

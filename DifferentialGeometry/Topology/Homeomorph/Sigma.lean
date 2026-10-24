@@ -1,5 +1,6 @@
 import Mathlib.Topology.Homeomorph.Lemmas
 import DifferentialGeometry.Topology.Attachment.Basic
+import Mathlib.Analysis.Convolution
 
 noncomputable section
 

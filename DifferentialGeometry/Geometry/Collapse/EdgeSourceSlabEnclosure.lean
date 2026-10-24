@@ -1,5 +1,20 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -67,8 +82,7 @@ theorem eventually_edgeSourceSlab_mem_image
   have hxq : dist x q < 13 / 2 * Δ := hx
   have hx100 : x ∈ ball q (100 * Δ) := mem_ball.mpr (by linarith only [hxq, hΔ])
   refine ⟨x, hx, rfl, ?_, ?_⟩
-  ·
-    have hc := hco x (mem_closedBall.mpr (by linarith only [hxq, hΔ]))
+  · have hc := hco x (mem_closedBall.mpr (by linarith only [hxq, hΔ]))
     rw [Real.dist_eq] at hc
     have h1 := abs_le.mp (hf i (j i x) hy)
     have h2 := abs_le.mp hfy
@@ -80,8 +94,7 @@ theorem eventually_edgeSourceSlab_mem_image
     rw [abs_lt]
     constructor <;>
       linarith only [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, hμΔ, hΔ]
-  ·
-    have hht := abs_le.mp (hhi x hx100)
+  · have hht := abs_le.mp (hhi x hx100)
     have hy70 : j i x ∈ ball (j i q) (70 * Δ) :=
       mem_ball.mpr (by linarith only [hy6, hΔ])
     have hdb := abs_le.mp (coarseBorder_abs_infDist_sub_height_le hΔ hτ1' (hQp i) (hQdist i)

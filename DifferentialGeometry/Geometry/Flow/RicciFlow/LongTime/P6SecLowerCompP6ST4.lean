@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonSectionalCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -21,12 +23,12 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-theorem secDelta_pos_P6ST4 {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
+theorem secDelta_pos {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
     0 < C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
   have : 0 < C2 := by linarith
   positivity
 
-theorem secLower_constant_real_P6ST4 {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2)
+theorem secLower_constant_real {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hRlow : 0 < Rlow) (hQ : Rlow ≤ Q) (hQ' : Q' ≤ 2 * Q)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2))) :
     C2'⁻¹ * Q' ≤ C2⁻¹ * Q - 4 * δ * (C2⁻¹ * Q + 360 + C2 * Q) := by
@@ -63,7 +65,7 @@ theorem secLower_constant_real_P6ST4 {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2
   nlinarith
 
 omit [SigmaCompactSpace N] in
-theorem secLower_image_of_comparison_P6ST4 {g : SmoothRiemannianMetric I3 P}
+theorem secLower_image_of_comparison {g : SmoothRiemannianMetric I3 P}
     {g' : SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞} {A : Set P}
     {order : ℕ} {δ C2 C2' Rlow Q Q' : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F A {0} order δ)
@@ -83,7 +85,7 @@ theorem secLower_image_of_comparison_P6ST4 {g : SmoothRiemannianMetric I3 P}
     have h1 := Real.sq_sqrt h0
     nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y))]
   have hs := C.secLower_image U hU hUA (s := 0) rfl hδ1 horder (by positivity) hK hsec hrm'
-  exact hs.mono (secLower_constant_real_P6ST4 hC2 hC2' hRlow hQ hQ' hδ0 hδ)
+  exact hs.mono (secLower_constant_real hC2 hC2' hRlow hQ hQ' hδ0 hδ)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -95,7 +97,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem connectedComponent_subset_interior_old_P6ST4 (E : MetricCutCapEvent P Q a s)
+theorem connectedComponent_subset_interior_old (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i))) :

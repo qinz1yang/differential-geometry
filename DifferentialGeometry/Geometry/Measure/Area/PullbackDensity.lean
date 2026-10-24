@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentMap
+import DifferentialGeometry.Geometry.Bundle.TangentMap
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
 
 noncomputable section

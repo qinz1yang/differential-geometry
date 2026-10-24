@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +12,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.LongTime
 
-structure PrescribedCuspMeridianTop_CPQ {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where
   exterior : PersistentCuspExterior cores
   model : Fin cores.count
@@ -36,8 +37,8 @@ structure PrescribedCuspMeridianTop_CPQ {P : OrientedThreeStage.{u}} {g : P.Metr
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-def prescribedCuspMeridian_toTop_CPQ (M : PrescribedCuspMeridian cores) :
-    PrescribedCuspMeridianTop_CPQ cores where
+def prescribedCuspMeridian_toTop (M : PrescribedCuspMeridian cores) :
+    PrescribedCuspMeridianTop cores where
   exterior := M.exterior
   model := M.model
   port := M.port
@@ -53,7 +54,7 @@ def prescribedCuspMeridian_toTop_CPQ (M : PrescribedCuspMeridian cores) :
     obtain ⟨u, hu⟩ := M.spans t ht
     exact ⟨u, hu.1, hu.2.2.2.1⟩
 
-def PrescribedCuspMeridianTop_CPQ.toPrescribedCuspMeridian (M : PrescribedCuspMeridianTop_CPQ cores)
+def PrescribedCuspMeridianTop.toPrescribedCuspMeridian (M : PrescribedCuspMeridianTop cores)
     (hP2 : ∀ (t : ℝ) (ht : M.exterior.start ≤ t),
       (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         diskTrace u = M.transported t ht ∧ Set.range u ⊆ M.exterior.region t) →
@@ -73,13 +74,13 @@ def PrescribedCuspMeridianTop_CPQ.toPrescribedCuspMeridian (M : PrescribedCuspMe
   prescribed := M.prescribed
   spans := fun t ht => hP2 t ht (M.fills t ht)
 
-theorem nonempty_top_iff_CPQ (hP2 : ∀ (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ)
+theorem nonempty_top_iff_CPQ (hP2 : ∀ (M : PrescribedCuspMeridianTop cores) (t : ℝ)
     (ht : M.exterior.start ≤ t),
       (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         diskTrace u = M.transported t ht ∧ Set.range u ⊆ M.exterior.region t) →
       ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         isExteriorSpanningDisk (M.exterior.region t) (M.transported t ht) u) :
-    Nonempty (PrescribedCuspMeridianTop_CPQ cores) ↔ Nonempty (PrescribedCuspMeridian cores) :=
-  ⟨fun ⟨M⟩ => ⟨M.toPrescribedCuspMeridian (hP2 M)⟩, fun ⟨M⟩ => ⟨prescribedCuspMeridian_toTop_CPQ M⟩⟩
+    Nonempty (PrescribedCuspMeridianTop cores) ↔ Nonempty (PrescribedCuspMeridian cores) :=
+  ⟨fun ⟨M⟩ => ⟨M.toPrescribedCuspMeridian (hP2 M)⟩, fun ⟨M⟩ => ⟨prescribedCuspMeridian_toTop M⟩⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

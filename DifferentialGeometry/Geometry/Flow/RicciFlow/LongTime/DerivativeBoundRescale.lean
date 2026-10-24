@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,39 +13,39 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_min_rescale_P6KT
+theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_min_rescale
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
     {Ctime : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : G.DerivativeBoundBefore Ctime qcan (min t₀ t₁)) :
     (G.rescale c hc).DerivativeBoundBefore Ctime (c * qcan) (min (t₀ / c) (t₁ / c)) := by
   rw [min_div_div_right hc.le]
-  exact G.derivativeBoundBefore_rescale_P6X3 hc h
+  exact G.derivativeBoundBefore_rescale hc h
 
 namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-theorem eventSlabsDerivT_rescale_P6KT {Ctime : ℝ≥0} {Q tK : ℝ}
+theorem eventSlabsDerivT_rescale {Ctime : ℝ≥0} {Q tK : ℝ}
     (h : ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime Q (min (K.time j.succ) tK)) :
-    ∀ j : Fin (K.rescale_P6N c hc).eventCount,
-      ((K.rescale_P6N c hc).toHistory.event j).incoming.DerivativeBoundBefore Ctime (c * Q)
-        (min ((K.rescale_P6N c hc).time j.succ) (tK / c)) :=
-  fun j => (K.toHistory.event j).incoming.derivativeBoundBefore_min_rescale_P6KT hc (h j)
+    ∀ j : Fin (K.rescale c hc).eventCount,
+      ((K.rescale c hc).toHistory.event j).incoming.DerivativeBoundBefore Ctime (c * Q)
+        (min ((K.rescale c hc).time j.succ) (tK / c)) :=
+  fun j => (K.toHistory.event j).incoming.derivativeBoundBefore_min_rescale hc (h j)
 
-theorem derivativeBoundBefore_finalSlab_min_rescale_P6KT {Ctime : ℝ≥0} {qcan tK : ℝ}
+theorem derivativeBoundBefore_finalSlab_min_rescale {Ctime : ℝ≥0} {qcan tK : ℝ}
     (h : ∀ hK : K.time (Fin.last K.eventCount) < K.horizon,
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).DerivativeBoundBefore Ctime qcan
         (min K.horizon tK))
-    (hfin : (K.rescale_P6N c hc).time (Fin.last (K.rescale_P6N c hc).eventCount) <
-      (K.rescale_P6N c hc).horizon) :
+    (hfin : (K.rescale c hc).time (Fin.last (K.rescale c hc).eventCount) <
+      (K.rescale c hc).horizon) :
     OrientedThreeStage.IncomingSlab.DerivativeBoundBefore
-      (((K.rescale_P6N c hc).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
-      Ctime (c * qcan) (min (K.rescale_P6N c hc).horizon (tK / c)) := by
+      (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
+      Ctime (c * qcan) (min (K.rescale c hc).horizon (tK / c)) := by
   have h' : K.time (Fin.last K.eventCount) < K.horizon :=
     (div_lt_div_iff_of_pos_right hc).mp hfin
   have hG := h h'
   intro y t ht hq
-  have hs : ∀ v, (((K.rescale_P6N c hc).finalSlab hfin).restrictIncoming le_rfl hfin
+  have hs : ∀ v, (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin
       le_rfl).flow.scalar v y =
       c * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * v) y := by
     intro v
@@ -64,7 +65,7 @@ theorem derivativeBoundBefore_finalSlab_min_rescale_P6KT {Ctime : ℝ≥0} {qcan
   have hq' : qcan < ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * t) y :=
     (mul_lt_mul_iff_right₀ hc).mp hq
   have hD := hG y (c * t) hct hq'
-  have hfun : (fun v => (((K.rescale_P6N c hc).finalSlab hfin).restrictIncoming le_rfl hfin
+  have hfun : (fun v => (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin
       le_rfl).flow.scalar v y) =
       fun v => c • (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
         (c * v) := by
@@ -83,14 +84,14 @@ theorem derivativeBoundBefore_finalSlab_min_rescale_P6KT {Ctime : ℝ≥0} {qcan
     show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
   exact (mul_le_mul_iff_of_pos_left hc2).mpr hD
 
-theorem eventSlabsDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
+theorem eventSlabsDerivT_of_full {Ctime : ℝ≥0} {Q : ℝ}
     (h : K.EventSlabsDerivative Ctime Q (Fin.last K.eventCount)) (tK : ℝ) :
     ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime Q (min (K.time j.succ) tK) :=
   fun j => (K.toHistory.event j).incoming.derivativeBoundBefore_mono (min_le_left _ _)
     (h j (Fin.castSucc_lt_last j))
 
-theorem finalSlabDerivT_of_full_P6KT {Ctime : ℝ≥0} {Q : ℝ}
+theorem finalSlabDerivT_of_full {Ctime : ℝ≥0} {Q : ℝ}
     (h : ∀ hK : K.time (Fin.last K.eventCount) < K.horizon,
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).DerivativeBoundBefore Ctime Q K.horizon)
     (tK : ℝ) :

@@ -298,7 +298,7 @@ private theorem not_constant_boundaryChart [T2Space M]
     rw [mem_ball_zero_iff]
     simpa only [z₀, norm_smul, Real.norm_eq_abs, abs_of_pos (half_pos hρ),
       Complex.norm_I, mul_one] using half_lt_self hρ
-  have hρsub : ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) R := ball_subset_ball hρR.le
+  have hρsub : ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) R := _root_.Metric.ball_subset_ball hρR.le
   have hz₀source := hsource z₀ (hρsub hz₀)
   have hin : ψ z₀ ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr
     ((Complex.norm_diskBoundaryChart_lt_one_iff _ hp hz₀source).mpr hz₀im)

@@ -43,7 +43,7 @@ private theorem tendsto_one_of_eventual_real_bounds
   have hback : (fun a => ENNReal.ofReal (f a).toReal) =ᶠ[l] f := by
     filter_upwards [hfinite] with a ha
     exact ENNReal.ofReal_toReal ha
-  simpa only [ENNReal.ofReal_one] using (ENNReal.tendsto_ofReal hreal).congr' hback
+  simpa only [_root_.ENNReal.ofReal_one] using (ENNReal.tendsto_ofReal hreal).congr' hback
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

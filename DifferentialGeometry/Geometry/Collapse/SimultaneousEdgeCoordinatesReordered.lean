@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

@@ -10,13 +10,13 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereHandleEndLayer_GHR :
     HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges sphereFaceLayer :=
-  sphereJointAdaptedEdgeRimData.handleEndLayer_GHR sphereVertexModelLinkW sphereSeamFacesLinkW
+  sphereJointAdaptedEdgeRimData.handleEndLayer sphereVertexModelLinkW sphereSeamFacesLinkW
 
-theorem sphere_handleEndLayer_of_labelled_GHR :
+theorem sphere_handleEndLayer_of_labelled :
     ∃ HE : HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
         sphereFaceLayer,
       ∀ h b, sphereVertexModelLinkW.index (HE.handleEnd h b) =
@@ -58,7 +58,7 @@ theorem sphereHandleEndLayer_GHR_handleFace (h : Fin 2) (b : Bool) :
     rw [← sphereHandleEnd_eq]
     exact sphereHandleEnd_index h b
 
-theorem sphere_handleEndLayer_rimRegionLayer_GHR :
+theorem sphere_handleEndLayer_rimRegionLayer :
     ∃ HE : HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
         sphereFaceLayer,
       (∀ h b, sphereVertexModelLinkW.index (HE.handleEnd h b) =
@@ -88,4 +88,4 @@ theorem sphereHandleEndLayer_GHR_handleCount :
     sphereJointAdaptedEdgeRimData.edges.handleCount = 2 :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

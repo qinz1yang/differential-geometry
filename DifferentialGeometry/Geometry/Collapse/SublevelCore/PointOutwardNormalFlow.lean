@@ -103,7 +103,7 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
   set R' : ℝ := max A₁ RT + 1 with hR'def
   have hA₁R' : A₁ < R' := by simp only [hR'def]; linarith [le_max_left A₁ RT]
   have hTR' : T ⊆ closedBall p R' := fun q hq =>
-    closedBall_subset_closedBall (by simp only [hR'def]; linarith [le_max_right A₁ RT]) (hRT hq)
+    _root_.Metric.closedBall_subset_closedBall (by simp only [hR'def]; linarith [le_max_right A₁ RT]) (hRT hq)
   have hdisj : Disjoint (closedBall p R') (ball p (R' + 1))ᶜ :=
     Set.disjoint_compl_right_iff_subset.mpr (closedBall_subset_ball (by linarith))
   obtain ⟨χ, hχzero, hχone, hχrange⟩ :=

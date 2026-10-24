@@ -2,6 +2,29 @@ import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -22,7 +45,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u v
 
-theorem exists_finite_maximal_ball_cover_of_envelope_BDRY3 {X : Type*} [MetricSpace X]
+theorem exists_finite_maximal_ball_cover_of_envelope {X : Type*} [MetricSpace X]
     {S : Set X} (htot : TotallyBounded S) (Z : Set X) (r : X → ℝ)
     (hS : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ S)
     {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p) (hupper : ∀ p, r p ≤ R) :
@@ -51,7 +74,7 @@ theorem exists_finite_maximal_ball_cover_of_envelope_BDRY3 {X : Type*} [MetricSp
     obtain ⟨i, hi, _, _, _, hsub⟩ := hcover v ⟨hvZ, hmax⟩
     exact mem_iUnion₂.mpr ⟨i, hi, hsub hzball⟩
 
-theorem exists_zero_stratum_small_core_cover_envelope_BDRY3 {β : ℕ → ℝ} (hβ : 0 < β 1)
+theorem exists_zero_stratum_small_core_cover_envelope {β : ℕ → ℝ} (hβ : 0 < β 1)
     (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (X : Type u) [m : MetricSpace X] [CompleteSpace X],
@@ -82,7 +105,7 @@ theorem exists_zero_stratum_small_core_cover_envelope_BDRY3 {β : ℕ → ℝ} (
   intro X m _ hsegments hdim r ρ hρpos T rmin R hT hTΛ hlower hrmin hrlow hrup Z S hS hZ hSZ
   have hrpos (p : X) : 0 < r p := (mul_pos hT (hρpos p)).trans_le (hlower p)
   obtain ⟨I, hfin, hmax, hdisj, hloc20, hcover⟩ :=
-    exists_finite_maximal_ball_cover_of_envelope_BDRY3 hS Z r hSZ hrmin hrlow hrup
+    exists_finite_maximal_ball_cover_of_envelope hS Z r hSZ hrmin hrlow hrup
   have hlocal : ∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → T / 20 ≤ r i / ρ q := by
     intro i hi q hq
     refine (le_div_iff₀ (hρpos q)).mpr ?_
@@ -170,7 +193,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-theorem inducedMetricSpace_segments_of_complete_BDRY3 {g : SmoothRiemannianMetric I M}
+theorem inducedMetricSpace_segments_of_complete {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g) :
     letI := inducedMetricSpace g
     ∀ x y : M, ∃ f : Icc (0 : ℝ) 1 → M,
@@ -185,7 +208,7 @@ theorem inducedMetricSpace_segments_of_complete_BDRY3 {g : SmoothRiemannianMetri
         g (inducedMetricSpace_hmetric g) a b hη)) x y
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (g : SmoothRiemannianMetric I M) :
+theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
     dimH (univ : Set M) ≤ Module.finrank ℝ E := by
   let _ := inducedMetricSpace g
@@ -238,7 +261,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_selected_zero_family_envelope_BDRY3 (hE : Module.finrank ℝ E = 3)
+theorem exists_selected_zero_family_envelope (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δ' Λ' : ℝ, 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
@@ -276,7 +299,7 @@ theorem exists_selected_zero_family_envelope_BDRY3 (hE : Module.finrank ℝ E = 
             ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
             connectedComponentIn Kᶜ a = connectedComponentIn Kᶜ b) := by
   obtain ⟨δ₁, Λ₁, hδ₁, hΛ₁, h66⟩ :=
-    exists_zero_stratum_small_core_cover_envelope_BDRY3.{u, v} hβ hβone
+    exists_zero_stratum_small_core_cover_envelope.{u, v} hβ hβone
   obtain ⟨δ₂, Λ₂, hδ₂, hΛ₂, h77⟩ :=
     exists_selected_model_one_end_parameter.{u, v, v} hβ hβone
   refine ⟨min δ₁ δ₂, max Λ₁ Λ₂, lt_min hδ₁ hδ₂, lt_max_of_lt_left hΛ₁, ?_⟩
@@ -285,10 +308,10 @@ theorem exists_selected_zero_family_envelope_BDRY3 (hE : Module.finrank ℝ E = 
   have hcomplete : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   intro N C mN _ mC _ n₀ o H δ r ρ hρpos T rmin R hT hTΛ hlower hrmin hrlow hrup Z S hS hZ hSZ
   have hdim : dimH (univ : Set M) ≤ 3 := by
-    have h := dimH_univ_le_finrank_of_sigmaCompact_BDRY3 (I := I) g
+    have h := dimH_univ_le_finrank_of_sigmaCompact (I := I) g
     rw [hE] at h
     exact_mod_cast h
-  have hseg := inducedMetricSpace_segments_of_complete_BDRY3 hg
+  have hseg := inducedMetricSpace_segments_of_complete hg
   have hr : ∀ p, 0 < r p := fun p => (mul_pos hT (hρpos p)).trans_le (hlower p)
   obtain ⟨J, hfin, hmeet, hdisj, hloc, hcond⟩ :=
     h66 M hseg hdim r ρ hρpos hT ((mul_le_mul_of_nonneg_left (le_max_left _ _)
@@ -303,7 +326,7 @@ theorem exists_selected_zero_family_envelope_BDRY3 (hE : Module.finrank ℝ E = 
     apply (hdata i hi).1 y
     have hsub : riemannianBallOf g i (8 * (21 * r i)) ⊆ riemannianBallOf g i (400 * r i) := by
       rw [← inducedMetricSpace_ball g, ← inducedMetricSpace_ball g]
-      exact ball_subset_ball (by nlinarith [hr i])
+      exact _root_.Metric.ball_subset_ball (by nlinarith [hr i])
     exact hsub hy
   have hcomp : ∀ i ∈ J, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) :=
     fun i hi => inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3 hg i

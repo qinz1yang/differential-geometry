@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82ClaimMain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -35,7 +36,7 @@ private theorem seed_bound_O42 {α σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) (h : 
     rw [Real.sqrt_le_left (by norm_num)]; norm_num
   exact mul_le_mul_of_nonneg_right (by linarith only [h3]) (sq_nonneg _)
 
-theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
+theorem seeds_from_kl82 {w : ℝ} (hw : 0 < w) :
     ∃ τ₀ α c c₁ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < α ∧ 0 < c ∧ c ≤ τ₀ ∧ 0 < c₁ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -66,8 +67,8 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
             ballVolume (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
               (α * r0) := by
-  obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hkl⟩ := kl82_1_O36.{u} w hw
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hkl⟩ := quarter_ball_scalar_and_volume_bound.{u} w hw
+  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
   obtain ⟨σ, hσdef⟩ : ∃ σ : ℝ, σ = K₀ / τ₀ + 2 / τ₀ + 100 := ⟨_, rfl⟩
   have hKσ : K₀ / τ₀ ≤ σ := by have : 0 < 2 / τ₀ := by positivity
                                linarith only [hσdef, this]
@@ -92,8 +93,7 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
     nlinarith only [this, hr0]
   obtain ⟨hscal, -⟩ := hkl H top x0 r0 τ₀ K a hat X hPhi hpin hr0 hτ₀ le_rfl ha hSF hsec hvol
   constructor
-  ·
-    obtain ⟨Q, hQdef⟩ : ∃ Q : ℝ, Q = (σ / r0) ^ 2 := ⟨_, rfl⟩
+  · obtain ⟨Q, hQdef⟩ : ∃ Q : ℝ, Q = (σ / r0) ^ 2 := ⟨_, rfl⟩
     have hσr : 0 < σ / r0 := by positivity
     have hQ : 0 < Q := by rw [hQdef]; positivity
     have hsQ : Real.sqrt Q = σ / r0 := by rw [hQdef]; exact Real.sqrt_sq hσr.le
@@ -160,17 +160,16 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
         rw [hasdef] at this
         linarith only [this, hv, hσ2]
       exact (hscal v' (has.trans hav') (hvt'.trans hvt) hlow z hz).trans hbd
-    obtain ⟨htr, -⟩ := kl82_blowup_traced_O36 H hat X hr0 hSF hsec has hasv hvt hQ hκQ one_pos
+    obtain ⟨htr, -⟩ := blowup_traced H hat X hr0 hSF hsec has hasv hvt hQ hκQ one_pos
       (by positivity : 0 < α * σ) le_rfl
       (by rw [hTQ, hasdef]; ring) hself hmarg (by linarith) hscal'
-    refine hasSmall_of_traced_S23 htr hαr ?_ ?_ (by positivity) ?_
+    refine hasSmall_of_traced htr hαr ?_ ?_ (by positivity) ?_
     · rw [hsQ, div_div_eq_mul_div]
       exact le_of_eq (by field_simp)
     · rw [hTQ]; exact seed_depth_O42 hσ hασ
     · have hK0 := seed_bound_O42 (r := r0) hσ hr0 hασ
       rwa [← hQdef] at hK0
-  ·
-    have hsecr : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+  · have hsecr : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (r0 / 4),
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-((r0 / 4) ^ 2)⁻¹) := by
       intro q hq

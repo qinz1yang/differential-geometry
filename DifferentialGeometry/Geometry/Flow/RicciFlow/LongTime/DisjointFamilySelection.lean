@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Assembly_O41
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -65,18 +66,18 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hneg : EventuallyNegativeScalar_S13 F)
+    (hneg : EventuallyNegativeScalar F)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hone : ∀ wstar : ℝ, 0 < wstar →
     ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
-      IsWThickSequence_S13 S wstar → PointedSmoothConverges_S13 S H → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
-          (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) → (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar → PointedSmoothConverges_S13 S' H' →
+      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F),
+      IsWThickSequence S wstar → PointedSmoothConverges S H → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
+        S.point j ∉ sliceCast (S.slices j) ''
+          (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) → (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar → PointedSmoothConverges S' H' →
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-        S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+        S'.point j ∉ sliceCast (S'.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
         ∀ Tr' : HyperbolicTruncation H', ∃ Tr : HyperbolicTruncation H, Tr.count ≤ Tr'.count) →
     (∃ L : Fin old → ℝ, (∀ i', 0 < L i') ∧ ∃ Tb : ℝ,
@@ -88,7 +89,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
               ENNReal.ofReal r →
             ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
               ENNReal.ofReal (wstar * r ^ 3)) →
-    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id),
+    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
         (∀ s, 15 / 8 ≤ s → θ s = 1) →
@@ -108,7 +109,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -117,7 +118,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -142,27 +143,27 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin old) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : sold i' ≤ r) (hti : sold i' ≤ t), r ≤ t → t ≤ 2 * r →
-              smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E t ht H.basepoint ∈
                 mold i' t hti '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i') →
-              smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 mold i' r hri '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')) →
     ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
       (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier),
       (∀ t, start ≤ t → 0 < α t) ∧ AntitoneOn α (Ici start) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : start ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
       (∀ t, start ≤ t →
-        riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          ckErr_S45 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
-        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-          Nonempty (PersistentModelPatch F H start α (sourceSlice_CX5 Ω') map t x)) ∧
+        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
+          Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
@@ -180,20 +181,20 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →
-        ∀ (Rold : Fin count → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
-          IsWThickSequence_S13 S wstar →
-    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id),
+          (sourceSlice (Ω i)) (map i) t x))) →
+        ∀ (Rold : Fin count → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F),
+          IsWThickSequence S wstar →
+    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin count → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
         (∀ s, 15 / 8 ≤ s → θ s = 1) →
@@ -213,7 +214,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -222,7 +223,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -247,13 +248,13 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin count) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : start i' ≤ r) (hti : start i' ≤ t), r ≤ t → t ≤ 2 * r →
-              smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E t ht H.basepoint ∈
                 map i' t hti '' riemannianBallOf (model i').metric (model i').basepoint (Rold i' - L i') →
-              smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 map i' r hri '' riemannianBallOf (model i').metric (model i').basepoint (Rold i')))
-    (hextract : ∀ w : ℝ, ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
+    (hextract : ∀ w : ℝ, ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
     (hstep : ∀ wstar : ℝ, 0 < wstar →
       ∀ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
         (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -263,48 +264,48 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →
+          (sourceSlice (Ω i)) (map i) t x))) →
         (∀ i, (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (model i).Carrier)),
       (∀ t, start i ≤ t → 0 < β t) ∧ (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧
-      (∀ t (ht : start i ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 Ω' t)) ∧
+      (∀ t (ht : start i ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice Ω' t)) ∧
       (∀ t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 Ω' t => map i t ht x)) ∧
+        (fun x : sourceSlice Ω' t => map i t ht x)) ∧
       (∀ t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹) ⊆
-        sourceSlice_CX5 Ω' t) ∧
+        sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
-      (∀ t, start i ≤ t → (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier) ⊆
+      (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹))) →
               (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) →
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) →
         ∃ R0 : Fin count → ℝ, ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH)
           (αH : ℝ → ℝ) (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
           (mapH : (t : ℝ) → sH ≤ t → H.Carrier → (postStage F.observation t).Carrier),
           (        (∀ t, sH ≤ t → 0 < αH t) ∧ AntitoneOn αH (Ici sH) ∧
         (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αH t < ε) ∧
-        (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 ΩH t)) ∧
+        (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) ∧
         (∀ t (ht : sH ≤ t),
-          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 ΩH t => mapH t ht x)) ∧
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice ΩH t => mapH t ht x)) ∧
         (∀ t, sH ≤ t →
-          riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice_CX5 ΩH t) ∧
+          riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) ∧
         (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
         (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ ΩH →
-          ∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-            Nonempty (PersistentModelPatch F H sH αH (sourceSlice_CX5 Ω') mapH t x)) ∧
+          ∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ω' t,
+            Nonempty (PersistentModelPatch F H sH αH (sourceSlice Ω') mapH t x)) ∧
         (∀ t (ht : sH ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
             (postMetric F.observation t)) (mapH t ht y) = ENNReal.ofReal r ∧
@@ -316,30 +317,30 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
           ∃ (αn : ℝ → ℝ) (Ωn : TopologicalSpace.Opens (ℝ × H.Carrier)),
             (∀ t, sH ≤ t → 0 < αn t) ∧ AntitoneOn αn (Ici sH) ∧
             (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αn t < ε) ∧
-            (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 Ωn t)) ∧
+            (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice Ωn t)) ∧
             (∀ t (ht : sH ≤ t),
-              IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ωn t => mapH t ht x)) ∧
-            (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice_CX5 Ωn t) ∧
+              IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ωn t => mapH t ht x)) ∧
+            (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice Ωn t) ∧
             (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αn t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹),
                 ckErr_O21 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
-            (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice_CX5 Ωn t,
-              Nonempty (PersistentModelPatch F H sH αn (sourceSlice_CX5 Ωn) mapH t x)) ∧
+            (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ωn t,
+              Nonempty (PersistentModelPatch F H sH αn (sourceSlice Ωn) mapH t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (H).Carrier)),
       (∀ t, sH ≤ t → 0 < β t) ∧ (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧
-      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 Ω' t)) ∧
+      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice Ω' t)) ∧
       (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 Ω' t => mapH t ht x)) ∧
+        (fun x : sourceSlice Ω' t => mapH t ht x)) ∧
       (∀ t, sH ≤ t → riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹) ⊆
-        sourceSlice_CX5 Ω' t) ∧
+        sourceSlice Ω' t) ∧
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹),
           ckErr_O21 (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
-      (∀ t, sH ≤ t → (sourceSlice_CX5 Ωn t : Set (H).Carrier) ⊆
+      (∀ t, sH ≤ t → (sourceSlice Ωn t : Set (H).Carrier) ⊆
         riemannianBallOf (H).metric (H).basepoint (2 * β t)⁻¹)) ∧
             ∃ Td : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), Td ≤ t →
-              Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-                (mapH t hn '' (sourceSlice_CX5 Ωn t : Set H.Carrier)))
+              Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+                (mapH t hn '' (sourceSlice Ωn t : Set H.Carrier)))
     (hvolw : ∃ v V : ℝ, 0 < v ∧ 0 ≤ V ∧
       ∀ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
         (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -349,19 +350,19 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) →
+          (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) →
         ∃ (X : Type u) (_ : MeasurableSpace X) (μ : Measure X) (A : Fin count → Set X),
           (∀ i, MeasurableSet (A i)) ∧ Pairwise (Disjoint on A) ∧
           (∀ i, ENNReal.ofReal (v / 2) ≤ μ (A i)) ∧ μ univ ≤ ENNReal.ofReal V) :
@@ -373,23 +374,23 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x)) ∧
+          (sourceSlice (Ω i)) (map i) t x)) ∧
       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) ∧
-      (∀ w : ℝ, 0 < w → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) ∧
+      (∀ w : ℝ, 0 < w → ∀ S : LatePointSequence F, IsWThickSequence S w →
         ¬ ∀ (i : Fin count) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : start i ≤ (S.slices j).time,
-          S.point j ∉ sliceCast_CX4 (S.slices j) ''
+          S.point j ∉ sliceCast (S.slices j) ''
             (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R))
  := by
   classical
@@ -398,36 +399,36 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
     ((t : ℝ) → s ≤ t → H.Carrier → (postStage F.observation t).Carrier)
   let Single : Y → Prop := fun y => 0 < y.2.1 ∧ (∀ t, y.2.1 ≤ t → 0 < y.2.2.1 t) ∧ AntitoneOn y.2.2.1 (Ici y.2.1) ∧
             (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → y.2.2.1 t < ε) ∧
-            (∀ t (ht : y.2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (y.2.2.2.2 t ht) (sourceSlice_CX5 y.2.2.2.1 t)) ∧
+            (∀ t (ht : y.2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (y.2.2.2.2 t ht) (sourceSlice y.2.2.2.1 t)) ∧
             (∀ t (ht : y.2.1 ≤ t),
-              IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 y.2.2.2.1 t => y.2.2.2.2 t ht x)) ∧
-            (∀ t, y.2.1 ≤ t → riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹) ⊆ sourceSlice_CX5 y.2.2.2.1 t) ∧
+              IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice y.2.2.2.1 t => y.2.2.2.2 t ht x)) ∧
+            (∀ t, y.2.1 ≤ t → riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹) ⊆ sourceSlice y.2.2.2.1 t) ∧
             (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(y.2.2.1 t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹),
                 ckErr_O21 y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
-            (∀ t (_ht : y.2.1 ≤ t), ∀ x ∈ sourceSlice_CX5 y.2.2.2.1 t,
-              Nonempty (PersistentModelPatch F y.1 y.2.1 y.2.2.1 (sourceSlice_CX5 y.2.2.2.1) y.2.2.2.2 t x)) ∧
+            (∀ t (_ht : y.2.1 ≤ t), ∀ x ∈ sourceSlice y.2.2.2.1 t,
+              Nonempty (PersistentModelPatch F y.1 y.2.1 y.2.2.1 (sourceSlice y.2.2.2.1) y.2.2.2.2 t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (y.1).Carrier)),
       (∀ t, y.2.1 ≤ t → 0 < β t) ∧ (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧
-      (∀ t (ht : y.2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (y.2.2.2.2 t ht) (sourceSlice_CX5 Ω' t)) ∧
+      (∀ t (ht : y.2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (y.2.2.2.2 t ht) (sourceSlice Ω' t)) ∧
       (∀ t (ht : y.2.1 ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 Ω' t => y.2.2.2.2 t ht x)) ∧
+        (fun x : sourceSlice Ω' t => y.2.2.2.2 t ht x)) ∧
       (∀ t, y.2.1 ≤ t → riemannianBallOf (y.1).metric (y.1).basepoint (2 * (β t)⁻¹) ⊆
-        sourceSlice_CX5 Ω' t) ∧
+        sourceSlice Ω' t) ∧
       (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (y.1).metric (y.1).basepoint (2 * (β t)⁻¹),
           ckErr_O21 (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
-      (∀ t, y.2.1 ≤ t → (sourceSlice_CX5 y.2.2.2.1 t : Set (y.1).Carrier) ⊆
+      (∀ t, y.2.1 ≤ t → (sourceSlice y.2.2.2.1 t : Set (y.1).Carrier) ⊆
         riemannianBallOf (y.1).metric (y.1).basepoint (2 * β t)⁻¹))
   let PD : Y → Y → Prop := fun y y' => ∃ Td : ℝ, ∀ t (h : y.2.1 ≤ t) (h' : y'.2.1 ≤ t), Td ≤ t →
-    Disjoint (y.2.2.2.2 t h '' (sourceSlice_CX5 y.2.2.2.1 t : Set y.1.Carrier))
-      (y'.2.2.2.2 t h' '' (sourceSlice_CX5 y'.2.2.2.1 t : Set y'.1.Carrier))
+    Disjoint (y.2.2.2.2 t h '' (sourceSlice y.2.2.2.1 t : Set y.1.Carrier))
+      (y'.2.2.2.2 t h' '' (sourceSlice y'.2.2.2.1 t : Set y'.1.Carrier))
   let good : ∀ n : ℕ, (Fin n → Y) → Prop := fun n fam =>
     (∀ i, Single (fam i)) ∧ ∀ i j, i ≠ j → PD (fam i) (fam j)
   let Done : ∀ n : ℕ, (Fin n → Y) → Prop := fun n fam => ∀ w : ℝ, 0 < w →
-    ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S w →
+    ∀ S : LatePointSequence F, IsWThickSequence S w →
       ¬ ∀ (i : Fin n) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : (fam i).2.1 ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
+        S.point j ∉ sliceCast (S.slices j) ''
           ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R)
   have family_properties (n : ℕ) (fam : Fin n → Y) (hg : good n fam) :
       (∀ i, 0 < (fam i).2.1) ∧
@@ -435,31 +436,31 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       (∀ i, AntitoneOn (fam i).2.2.1 (Ici (fam i).2.1)) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → (fam i).2.2.1 t < ε) ∧
       (∀ i t (ht : (fam i).2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞
-        ((fam i).2.2.2.2 t ht) (sourceSlice_CX5 (fam i).2.2.2.1 t)) ∧
+        ((fam i).2.2.2.2 t ht) (sourceSlice (fam i).2.2.2.1 t)) ∧
       (∀ i t (ht : (fam i).2.1 ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (fam i).2.2.2.1 t => (fam i).2.2.2.2 t ht x)) ∧
+        (fun x : sourceSlice (fam i).2.2.2.1 t => (fam i).2.2.2.2 t ht x)) ∧
       (∀ i t, (fam i).2.1 ≤ t → riemannianBallOf (fam i).1.metric (fam i).1.basepoint
-        (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice_CX5 (fam i).2.2.2.1 t) ∧
+        (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice (fam i).2.2.2.1 t) ∧
       (∀ i t (ht : (fam i).2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈((fam i).2.2.1 t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (fam i).1.metric (fam i).1.basepoint (2 * ((fam i).2.2.1 t)⁻¹),
           ckErr_O21 (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
             (fam i).2.2.1 t) ∧
-      (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice_CX5 (fam i).2.2.2.1 t,
+      (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice (fam i).2.2.2.1 t,
         Nonempty (PersistentModelPatch F (fam i).1 (fam i).2.1 (fam i).2.2.1
-          (sourceSlice_CX5 (fam i).2.2.2.1) (fam i).2.2.2.2 t x)) :=
+          (sourceSlice (fam i).2.2.2.1) (fam i).2.2.2.2 t x)) :=
     ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1,
       fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1,
       fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1,
       fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
   have disj : ∀ n (fam : Fin n → Y), good n fam → ∃ Td : ℝ, ∀ t (i j : Fin n)
       (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t), Td ≤ t → i ≠ j →
-      Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
-        ((fam j).2.2.2.2 t hj '' (sourceSlice_CX5 (fam j).2.2.2.1 t : Set (fam j).1.Carrier)) := by
+      Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
+        ((fam j).2.2.2.2 t hj '' (sourceSlice (fam j).2.2.2.1 t : Set (fam j).1.Carrier)) := by
     intro n fam hg
     obtain ⟨Td, hTd⟩ := pairwise_uniform_cutoff_S114
       (fun i j t => ∀ (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t),
-        Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
-          ((fam j).2.2.2.2 t hj '' (sourceSlice_CX5 (fam j).2.2.2.1 t : Set (fam j).1.Carrier)))
+        Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
+          ((fam j).2.2.2.2 t hj '' (sourceSlice (fam j).2.2.2.1 t : Set (fam j).1.Carrier)))
       (fun i j hij => by
         obtain ⟨T, hT⟩ := hg.2 i j hij
         exact ⟨T, fun t ht hi hj => hT t hi hj ht⟩)
@@ -481,11 +482,11 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
     obtain ⟨R0, hR0⟩ := hstep w hw n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) h9
       (fun i => (hg.1 i).2.2.2.2.2.2.2.2.2) (disj n fam hg)
-    obtain ⟨Rth, hRth⟩ := old_thin_O41 F K hHG03 w hw n (fun i => (fam i).1) (fun i => (fam i).2.1)
+    obtain ⟨Rth, hRth⟩ := old_thin F K hHG03 w hw n (fun i => (fam i).1) (fun i => (fam i).2.1)
       (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) h9
     have hthin := hRth (fun i => max (R0 i) (Rth i)) (fun i => le_max_right _ _)
     obtain ⟨H, sH, hsH, αH, ΩH, mapH, c1, c2, c3, c4, c5, c6, c7, c8, c9, cesc⟩ :=
-      exists_new_model_inst_O41 F K Hp hdec hneg hHG03 hextract w hw n (fun i => (fam i).1)
+      exists_new_model_inst F K Hp hdec hneg hHG03 hextract w hw n (fun i => (fam i).1)
         (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i))
         (fun H S hW hPSC hESC hMIN => hone w hw n (fun i => (fam i).1) (fun i => (fam i).2.1)
           (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i)) H S hW hPSC hESC hMIN hthin
@@ -497,13 +498,13 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       hR0 H sH hsH αH ΩH mapH ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ (fun i => by
         obtain ⟨T', hT'⟩ := cesc i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
-          (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
+          (Set.image_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
     refine ⟨⟨H, sH, αn, Ωn, mapH⟩, ?_⟩
     exact family_snoc_good_S114 Single PD fam ⟨H, sH, αn, Ωn, mapH⟩ hg.1 hg.2
       ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
       (fun i => ⟨Td, fun t h h' hT => hTd t i h h' hT⟩)
       (fun i => ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩)
-  obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
+  obtain ⟨n, fam, hg, hDn, -⟩ := greedy_select_card_le good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) (family_properties n fam hg) (disj n fam hg))
     ⟨fun i => i.elim0, fun i => i.elim0⟩ hstep'
@@ -513,7 +514,7 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
     h9.2.2.2.2.2.1, h9.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.2,
     disj n fam hg, hDn⟩
 
-theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_persistent_model_family {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -521,13 +522,13 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hone : ∀ wstar : ℝ, 0 < wstar →
     ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
-      IsWThickSequence_S13 S wstar → PointedSmoothConverges_S13 S H → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
-        S.point j ∉ sliceCast_CX4 (S.slices j) ''
-          (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) → (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar → PointedSmoothConverges_S13 S' H' →
+      (Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F),
+      IsWThickSequence S wstar → PointedSmoothConverges S H → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
+        S.point j ∉ sliceCast (S.slices j) ''
+          (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) → (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar → PointedSmoothConverges S' H' →
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-        S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+        S'.point j ∉ sliceCast (S'.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) →
         ∀ Tr' : HyperbolicTruncation H', ∃ Tr : HyperbolicTruncation H, Tr.count ≤ Tr'.count) →
     (∃ L : Fin old → ℝ, (∀ i', 0 < L i') ∧ ∃ Tb : ℝ,
@@ -539,7 +540,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ENNReal.ofReal r →
             ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) (mold i' t hi q) r <
               ENNReal.ofReal (wstar * r ^ 3)) →
-    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id),
+    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
         (∀ s, 15 / 8 ≤ s → θ s = 1) →
@@ -559,7 +560,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -568,7 +569,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -593,27 +594,27 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin old) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : sold i' ≤ r) (hti : sold i' ≤ t), r ≤ t → t ≤ 2 * r →
-              smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E t ht H.basepoint ∈
                 mold i' t hti '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i') →
-              smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 mold i' r hri '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')) →
     ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
       (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier),
       (∀ t, start ≤ t → 0 < α t) ∧ AntitoneOn α (Ici start) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : start ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => map t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
       (∀ t, start ≤ t →
-        riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          ckErr_S45 H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
-        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice_CX5 Ω' t,
-          Nonempty (PersistentModelPatch F H start α (sourceSlice_CX5 Ω') map t x)) ∧
+        ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
+          Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
@@ -631,20 +632,20 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →
-        ∀ (Rold : Fin count → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence_S13 F),
-          IsWThickSequence_S13 S wstar →
-    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id),
+          (sourceSlice (Ω i)) (map i) t x))) →
+        ∀ (Rold : Fin count → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F),
+          IsWThickSequence S wstar →
+    (∀ (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id),
       ∀ (L : Fin count → ℝ), (∀ i', 0 < L i') → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
         (∀ s, 15 / 8 ≤ s → θ s = 1) →
@@ -664,7 +665,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -673,7 +674,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -698,21 +699,21 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) →
           (∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p)) →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p)) →
           ∀ (i' : Fin count) (r t : ℝ) (hr : T ≤ r) (ht : T ≤ t) (hri : start i' ≤ r) (hti : start i' ≤ t), r ≤ t → t ≤ 2 * r →
-              smoothedPhysicalMap_CX5 H T hT θ f E t ht H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E t ht H.basepoint ∈
                 map i' t hti '' riemannianBallOf (model i').metric (model i').basepoint (Rold i' - L i') →
-              smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint ∈
+              smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 map i' r hri '' riemannianBallOf (model i').metric (model i').basepoint (Rold i')))
-    (hextract : ∀ hneg : EventuallyNegativeScalar_S13 F, ∀ w : ℝ,
-      ThickSequenceHasHyperbolicSubsequence_S13 Hp hdec hneg w)
+    (hextract : ∀ hneg : EventuallyNegativeScalar F, ∀ w : ℝ,
+      ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w)
     (HLOW : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH) (αH : ℝ → ℝ)
       (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
       (mapH : (t : ℝ) → sH ≤ t → H.Carrier → (postStage F.observation t).Carrier),
       (∀ t, sH ≤ t → 0 < αH t) → (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αH t < ε) →
-      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 ΩH t)) →
-      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 ΩH t => mapH t ht x)) →
-      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice_CX5 ΩH t) →
+      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) →
+      (∀ t (ht : sH ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice ΩH t => mapH t ht x)) →
+      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
           ckErr_O21 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
@@ -731,23 +732,23 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) →
+          (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) →
         ∃ (X : Type u) (_ : MeasurableSpace X) (μ : Measure X) (A : Fin count → Set X),
           (∀ i, MeasurableSet (A i)) ∧ Pairwise (Disjoint on A) ∧
           (∀ i, ENNReal.ofReal (v / 2) ≤ μ (A i)) ∧ μ univ ≤ ENNReal.ofReal V) :
-    EventuallyNegativeScalar_S13 F → ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
+    EventuallyNegativeScalar F → ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
       (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
       (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
       (map : ∀ i (t : ℝ), start i ≤ t → (model i).Carrier → (postStage F.observation t).Carrier),
@@ -755,20 +756,20 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x)) ∧
+          (sourceSlice (Ω i)) (map i) t x)) ∧
       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) ∧
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) ∧
       (∃ w0 : ℝ, 0 < w0 ∧ ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t, T ≤ t → ∀ (ht0 : 0 < t) (w' : ℝ),
         w ≤ w' → w' ≤ w0 →
           ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
@@ -778,7 +779,7 @@ theorem hfam_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
             ∃ (i : Fin count) (hi : start i ≤ t),
               p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹) :=
-  hfam_O33 F K hHG03 (fun hneg => exists_disjoint_family_of_steps_S114 F K Hp hdec hneg hHG03 hone hDold
-    (hextract hneg) (hstep_O44 F K hHG03 HLOW) hvolw) (cover_event_O33 F K)
+  hfam F K hHG03 (fun hneg => exists_disjoint_family_of_steps_S114 F K Hp hdec hneg hHG03 hone hDold
+    (hextract hneg) (hstep F K hHG03 HLOW) hvolw) (cover_event F K)
 
 end DifferentialGeometry.RicciFlow.LongTime

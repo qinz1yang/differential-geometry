@@ -7,12 +7,12 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Finite ε]
+theorem exists_globalFaceFunctions_kernel {ι ε : Type*} [Finite ι] [Finite ε]
     {K : Set M} (hK : IsCompact K) (B : ι → Set M) (hBc : ∀ f, IsClosed (B f))
     (hBK : ∀ f, B f ⊆ K) (hint : ∀ c ∈ K, (∀ f, c ∉ B f) → c ∈ interior K)
     (p : ε → M) (hp : Injective p) (a b : ε → ι) (hab : ∀ e, a e ≠ b e)
@@ -55,7 +55,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
       (∀ c ∈ B f, c ∉ range p → ∀ᶠ u in 𝓝 c, u ∉ K → 0 < F u) ∧
       (∀ e, a e = f → F =ᶠ[𝓝 (p e)] fun u => -X e u) ∧
       (∀ e, b e = f → F =ᶠ[𝓝 (p e)] fun u => -Y e u) := fun f =>
-    exists_faceFunction_GGFF hK (hBc f) (hBK f) f p hp a b hab V hV hpV X Y hX hY hX0 hY0 hXr hYr
+    exists_faceFunction hK (hBc f) (hBK f) f p hp a b hab V hV hpV X Y hX hY hX0 hY0 hXr hYr
       hXY0 hKV (fun e he => he ▸ hBa e) (fun e he => he ▸ hBb e)
       (fun e hpe => by
         by_contra h
@@ -73,20 +73,20 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
     exact ⟨O, hOo, hpO, fun u hu => (hO u hu).2, fun u hu => (hO u hu).1⟩
   choose O hOo hpO hOV hOF using hOa
   have hderX : ∀ e, ∀ c ∈ O e, HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (F (a e)) c
-      (-mderivR_GTR (𝓡 2) (X e) c) := by
+      (-mderivR (𝓡 2) (X e) c) := by
     intro e c hc
     have hXd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) (X e) c :=
       ((hX e c (hOV e hc)).contMDiffAt ((hV e).mem_nhds (hOV e hc))).mdifferentiableAt (by simp)
-    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(X e)) c (-mderivR_GTR (𝓡 2) (X e) c) :=
+    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(X e)) c (-mderivR (𝓡 2) (X e) c) :=
       hXd.hasMFDerivAt.neg
     refine h.congr_of_eventuallyEq ?_
     filter_upwards [(hOo e).mem_nhds hc] with u hu using (hOF e u hu).1
   have hderY : ∀ e, ∀ c ∈ O e, HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (F (b e)) c
-      (-mderivR_GTR (𝓡 2) (Y e) c) := by
+      (-mderivR (𝓡 2) (Y e) c) := by
     intro e c hc
     have hYd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) (Y e) c :=
       ((hY e c (hOV e hc)).contMDiffAt ((hV e).mem_nhds (hOV e hc))).mdifferentiableAt (by simp)
-    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(Y e)) c (-mderivR_GTR (𝓡 2) (Y e) c) :=
+    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(Y e)) c (-mderivR (𝓡 2) (Y e) c) :=
       hYd.hasMFDerivAt.neg
     refine h.congr_of_eventuallyEq ?_
     filter_upwards [(hOo e).mem_nhds hc] with u hu using (hOF e u hu).2
@@ -102,8 +102,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
   have hgood : ∀ c₀ ∈ K, ∀ᶠ c in 𝓝 c₀, Good c := by
     intro c₀ hc₀
     by_cases hcP : c₀ ∈ range p
-    ·
-      obtain ⟨e, rfl⟩ := hcP
+    · obtain ⟨e, rfl⟩ := hcP
       have hothers : ∀ᶠ c in 𝓝 (p e), ∀ g, g ≠ a e → g ≠ b e → F g c < 0 := by
         rw [Filter.eventually_all]
         intro g
@@ -165,13 +164,13 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
           have h1 := congrArg Prod.fst hw
           have h2 := congrArg Prod.snd hw
           simp only at h1 h2
-          have h1' : mderivR_GTR (𝓡 2) (X e) (p e) w = -r.1 := h1
-          have h2' : mderivR_GTR (𝓡 2) (Y e) (p e) w = -r.2 := h2
+          have h1' : mderivR (𝓡 2) (X e) (p e) w = -r.1 := h1
+          have h2' : mderivR (𝓡 2) (Y e) (p e) w = -r.2 := h2
           refine Prod.ext ?_ ?_
-          · change -(mderivR_GTR (𝓡 2) (X e) (p e) w) = r.1
+          · change -(mderivR (𝓡 2) (X e) (p e) w) = r.1
             rw [h1']
             exact neg_neg _
-          · change -(mderivR_GTR (𝓡 2) (Y e) (p e) w) = r.2
+          · change -(mderivR (𝓡 2) (Y e) (p e) w) = r.2
             rw [h2']
             exact neg_neg _
         · subst h'
@@ -182,13 +181,13 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
           have h1 := congrArg Prod.fst hw
           have h2 := congrArg Prod.snd hw
           simp only at h1 h2
-          have h1' : mderivR_GTR (𝓡 2) (X e) (p e) w = -r.2 := h1
-          have h2' : mderivR_GTR (𝓡 2) (Y e) (p e) w = -r.1 := h2
+          have h1' : mderivR (𝓡 2) (X e) (p e) w = -r.2 := h1
+          have h2' : mderivR (𝓡 2) (Y e) (p e) w = -r.1 := h2
           refine Prod.ext ?_ ?_
-          · change -(mderivR_GTR (𝓡 2) (Y e) (p e) w) = r.1
+          · change -(mderivR (𝓡 2) (Y e) (p e) w) = r.1
             rw [h2']
             exact neg_neg _
-          · change -(mderivR_GTR (𝓡 2) (X e) (p e) w) = r.2
+          · change -(mderivR (𝓡 2) (X e) (p e) w) = r.2
             rw [h1']
             exact neg_neg _
         · exact absurd h'.symm hff'
@@ -221,8 +220,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
             · exact h1 h3.symm
             · exact hff' (h3.trans h4.symm)
     · by_cases hcB : ∃ f, c₀ ∈ B f
-      ·
-        obtain ⟨f, hf⟩ := hcB
+      · obtain ⟨f, hf⟩ := hcB
         have hsing : ∀ g, g ≠ f → c₀ ∉ B g := fun g hg hcg => hcP (htwo c₀ f g (Ne.symm hg) hf hcg)
         have hothers : ∀ᶠ c in 𝓝 c₀, ∀ g, g ≠ f → F g c < 0 := by
           rw [Filter.eventually_all]
@@ -248,8 +246,7 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
           exact (Set.ncard_le_ncard hsub (Set.toFinite _)).trans (by rw [Set.ncard_singleton]; omega)
         · exact absurd ((hzero g hg).trans (hzero g' hg').symm) hgg'
         · exact absurd ((hzero g hg).trans (hzero g' hg').symm) hgg'
-      ·
-        push Not at hcB
+      · push Not at hcB
         have hall : ∀ᶠ c in 𝓝 c₀, ∀ g, F g c < 0 := by
           rw [Filter.eventually_all]
           intro g
@@ -284,4 +281,4 @@ theorem exists_globalFaceFunctions_kernel_GGFF {ι ε : Type*} [Finite ι] [Fini
   · refine ⟨⟨interior {c | Good c} ∩ O e, isOpen_interior.inter (hOo e)⟩, ⟨hKb (hpK e), hpO e⟩,
       fun c hc => ⟨hc.1, hOV e hc.2⟩, fun c hc => hOF e c hc.2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

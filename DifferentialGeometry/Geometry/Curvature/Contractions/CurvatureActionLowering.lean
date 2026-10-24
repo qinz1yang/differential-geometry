@@ -37,7 +37,7 @@ theorem curvatureAction0SAt_eq_rm04 {s : ℕ}
   unfold curvatureAction0SAt
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [rm13_oneForm_apply_eq_sum_inv_flat (I := I) g basis gInv hinv (Rm13 x)
+  rw [oneForm_apply_eq_sum_inv_flat (I := I) g basis gInv hinv (Rm13 x)
     (oneFormAtSlot0S (I := I) S slots q) X Y (slots q)]
   refine Finset.sum_congr rfl fun p _ => ?_
   simp only [oneFormAtSlot0S_apply]

@@ -26,7 +26,7 @@ section Generic
 variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-theorem adjustmentMap_apply_eq_GAF2 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_apply_eq (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (Pst : H → H) (ψ : H → ℝ) (J : H →L[ℝ] V) (hJQ : ∀ y, J (Q.starProjection y) = J y)
     {x : H} {c : V} (hy : J (Pst (Q.starProjection x)) = c) (hψ : ψ x = 1 ∨ J x = c) :
     J (adjustmentMap Q Pst ψ x) = c := by
@@ -45,7 +45,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem cgpMarkerCutoff_mem_Icc_GAF2
+theorem cgpMarkerCutoff_mem_Icc
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΔ : 0 < Δ) (i : CGPMarkerIndex L.toLocalChartFamily) (p : X) :
     cgpMarkerCutoff L.toLocalChartFamily i p ∈ Icc (0 : ℝ) 1 := by
@@ -55,15 +55,15 @@ theorem cgpMarkerCutoff_mem_Icc_GAF2
     change L.circle.cutoff j.1 p ∈ Icc (0 : ℝ) 1
     rw [h]
     split_ifs
-    · exact ⟨circleCutoffBump_LC87.nonneg, circleCutoffBump_LC87.le_one⟩
+    · exact ⟨circleCutoffBump.nonneg, circleCutoffBump.le_one⟩
     · exact ⟨le_rfl, zero_le_one⟩
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     change L.toLocalChartFamily.slim.cutoff j.1 p ∈ Icc (0 : ℝ) 1
-    rw [slimFamily_cutoff_eq_KA2 L.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq L.toLocalChartFamily hj]
     exact (L.slim.centre j.1 hj).cutoff_mem_Icc p
   · exact cgpEdgeCutoff_mem_Icc L.toLocalChartFamily hΔ j.1 p
 
-theorem cgpGlobalMap_markerBlock_GAF2
+theorem cgpGlobalMap_markerBlock
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L) (p : X) :
     blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpMarkerTag L Z i) (cgpGlobalMap L Z p) =
@@ -72,17 +72,17 @@ theorem cgpGlobalMap_markerBlock_GAF2
         ρ (cgpMarkerCentre L i) * cgpMarkerCutoff L i p := by
   rcases i with j | j | j <;> exact ⟨rfl, rfl⟩
 
-theorem cgpMarkerCutoff_scale_GAF2
+theorem cgpMarkerCutoff_scale
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (i : CGPMarkerIndex L) (p : X) (hp : 0 < cgpMarkerCutoff L i p) :
     3 * ρ (cgpMarkerCentre L i) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre L i) / 4 := by
   refine (fc26_row L Z hΔ hσs hσs1 hΛ hsmall).1 i p ?_
-  rw [cgpMarker, ← blockMarkerCLM_apply, (cgpGlobalMap_markerBlock_GAF2 L Z i p).2]
+  rw [cgpMarker, ← blockMarkerCLM_apply, (cgpGlobalMap_markerBlock L Z i p).2]
   exact mul_pos (hρ _) hp
 
-theorem gaf06_segment_localization
+theorem segment_localization
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -114,11 +114,11 @@ theorem gaf06_segment_localization
     (blockMarkerCLM (cgpMarkerTag L.toLocalChartFamily Z i)) (norm_blockVectorCLM_le _)
     (norm_blockMarkerCLM_le _) (cgpMarkerCutoff L.toLocalChartFamily i) ρ
     (cgpCoord L.toLocalChartFamily Z (cgpMarkerTag L.toLocalChartFamily Z i)) (hρ _) hℓ hc₃
-    (cgpGlobalMap_markerBlock_GAF2 L.toLocalChartFamily Z i)
-    (fun p => (cgpMarkerCutoff_mem_Icc_GAF2 L hΔ0 i p).1) hAM0
-    (cgpMarkerCutoff_scale_GAF2 L.toLocalChartFamily Z hΔ hσs hσs1 hΛ hsmall i) hAE
+    (cgpGlobalMap_markerBlock L.toLocalChartFamily Z i)
+    (fun p => (cgpMarkerCutoff_mem_Icc L hΔ0 i p).1) hAM0
+    (cgpMarkerCutoff_scale L.toLocalChartFamily Z hΔ hσs hσs1 hΛ hsmall i) hAE
 
-theorem gaf07_marker_bounds
+theorem marker_bounds
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -148,12 +148,12 @@ theorem gaf07_marker_bounds
     (blockMarkerCLM (cgpMarkerTag L.toLocalChartFamily Z i)) (norm_blockMarkerCLM_le _)
     (cgpMarkerCutoff L.toLocalChartFamily i) ρ
     (cgpCoord L.toLocalChartFamily Z (cgpMarkerTag L.toLocalChartFamily Z i)) (hρ _) hℓ hc₃
-    (cgpGlobalMap_markerBlock_GAF2 L.toLocalChartFamily Z i)
-    (fun p => (cgpMarkerCutoff_mem_Icc_GAF2 L hΔ0 i p).1)
-    (fun p => (cgpMarkerCutoff_mem_Icc_GAF2 L hΔ0 i p).2) hAM0
-    (cgpMarkerCutoff_scale_GAF2 L.toLocalChartFamily Z hΔ hσs hσs1 hΛ hsmall i) hAE
+    (cgpGlobalMap_markerBlock L.toLocalChartFamily Z i)
+    (fun p => (cgpMarkerCutoff_mem_Icc L hΔ0 i p).1)
+    (fun p => (cgpMarkerCutoff_mem_Icc L hΔ0 i p).2) hAM0
+    (cgpMarkerCutoff_scale L.toLocalChartFamily Z hΔ hσs hσs1 hΛ hsmall i) hAE
 
-theorem gaf07_first_inclusion
+theorem first_inclusion
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -165,25 +165,25 @@ theorem gaf07_first_inclusion
         4 * ℓ * ρ (cgpMarkerCentre L i) :=
   norm_lt_four_mul_of_full_marker (cgpGlobalMap L Z) E (blockVectorCLM (cgpMarkerTag L Z i))
     (norm_blockVectorCLM_le _) (cgpMarkerCutoff L i) ρ (cgpCoord L Z (cgpMarkerTag L Z i))
-    (hρ _) hℓ hc₃ (fun p => (cgpGlobalMap_markerBlock_GAF2 L Z i p).1)
-    (cgpMarkerCutoff_scale_GAF2 L Z hΔ hσs hσs1 hΛ hsmall i) hAE
+    (hρ _) hℓ hc₃ (fun p => (cgpGlobalMap_markerBlock L Z i p).1)
+    (cgpMarkerCutoff_scale L Z hΔ hσs hσs1 hΛ hsmall i) hAE
 
-local instance instMetricNSL_GAF2
+local instance instMetricNSL
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNSL_GAF2
+local instance instChartedNSL
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCSL_GAF2
+local instance instMetricCSL
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf05_stageOne_plateau
+theorem stageOne_plateau
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -200,7 +200,7 @@ theorem gaf05_stageOne_plateau
     (hPst : J (Pst (Q.starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p))) = c) :
     J (adjustmentMap Q Pst (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
       (gafCircleVector P) (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)) = c :=
-  adjustmentMap_apply_eq_GAF2 Q Pst _ J hJQ hPst
-    (Or.inl ((gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p hp))
+  adjustmentMap_apply_eq Q Pst _ J hJQ hPst
+    (Or.inl ((stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p hp))
 
 end DifferentialGeometry.Geometry.Collapse

@@ -30,24 +30,24 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace SmoothStageBasesOn74
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
   {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
   {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem circle_contMDiff_of_val_EFE (A : SmoothStageBasesOn74 C) (F : M → C.finalBase_BAS 0)
+theorem circle_contMDiff_of_val (A : SmoothStageBasesOn74 C) (F : M → C.finalBase 0)
     (hF : ContMDiff I
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       (fun z => (F z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))) :
     let _ := A.circleChartedSpace
     ContMDiff I 𝓘(ℝ, ℝ²) ∞ F :=
-  contMDiff_of_val_EFE _ _ _ _ _ _ _ _ _ _ F hF
+  contMDiff_of_val _ _ _ _ _ _ _ _ _ _ F hF
 
-theorem circle_surjective_mfderiv_EFE (A : SmoothStageBasesOn74 C) (F : M → C.finalBase_BAS 0)
+theorem circle_surjective_mfderiv (A : SmoothStageBasesOn74 C) (F : M → C.finalBase 0)
     (x : M) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
     (hx : (F x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈
-      markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+      markedCondition (gafCircleVector P.toLocalChartPackets j)
         (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1)
     (hFs : let _ := A.circleChartedSpace
       ContMDiffAt I 𝓘(ℝ, ℝ²) ∞ F x)
@@ -58,125 +58,125 @@ theorem circle_surjective_mfderiv_EFE (A : SmoothStageBasesOn74 C) (F : M → C.
     Surjective (mfderiv I 𝓘(ℝ, ℝ²) F x) :=
   by
     dsimp only [SmoothStageBasesOn74.circleChartedSpace] at hFs hsur ⊢
-    exact surjective_mfderiv_of_chart_EFE _ _ _ _ _ _ _ _ _ _ F x j hx hFs hsur
+    exact surjective_mfderiv_of_chart _ _ _ _ _ _ _ _ _ _ F x j hx hFs hsur
 
 end SmoothStageBasesOn74
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-def circleDomain_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : TopologicalSpace.Opens X :=
+def circleDomain (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : TopologicalSpace.Opens X :=
   ⟨⋃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-    {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-      ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4},
-    isOpen_iUnion fun i => C.toChain.isOpen_gaf07CircleChartSource_GAFD i⟩
+    {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+      ‖C.toChain.gaf07CircleCoord i p‖ < 4},
+    isOpen_iUnion fun i => C.toChain.isOpen_gaf07CircleChartSource i⟩
 
-def circleBaseOpens_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    TopologicalSpace.Opens (C.toChain.finalBase_BAS 0) :=
-  ⟨Subtype.val ⁻¹' gaf07CircleRatio_G47 P.toLocalChartPackets,
-    (isOpen_gaf07CircleRatio_GAFC P.toLocalChartPackets).preimage continuous_subtype_val⟩
+def circleBaseOpens (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    TopologicalSpace.Opens (C.toChain.finalBase 0) :=
+  ⟨Subtype.val ⁻¹' gaf07CircleRatio P.toLocalChartPackets,
+    (isOpen_gaf07CircleRatio P.toLocalChartPackets).preimage continuous_subtype_val⟩
 
-theorem circleDomain_mem_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
-    (hp : p ∈ C.circleDomain_EFE) :
+theorem circleDomain_mem (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
+    (hp : p ∈ C.circleDomain) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        C.toChain.finalBase_BAS 0 ∧
+        C.toChain.finalBase 0 ∧
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        gaf07CircleRatio_G47 P.toLocalChartPackets := by
+        gaf07CircleRatio P.toLocalChartPackets := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-  have h := (Set.ext_iff.mp (C.toGaf02ChainE.gaf07_circle_piece_preimage_GAFD C.c_two_lt i) p).mpr
+  have h := (Set.ext_iff.mp (C.toGaf02ChainE.circle_piece_preimage C.c_two_lt i) p).mpr
     hi
   exact ⟨h.1, mem_iUnion.mpr ⟨i, h.2⟩⟩
 
 theorem mem_circleDomain_of_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
     (hW : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-      C.toChain.finalBase_BAS 0)
+      C.toChain.finalBase 0)
     (hR : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-      gaf07CircleRatio_G47 P.toLocalChartPackets) : p ∈ C.circleDomain_EFE := by
+      gaf07CircleRatio P.toLocalChartPackets) : p ∈ C.circleDomain := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hR
   exact mem_iUnion.mpr ⟨i, (Set.ext_iff.mp
-    (C.toGaf02ChainE.gaf07_circle_piece_preimage_GAFD C.c_two_lt i) p).mp ⟨hW, hi⟩⟩
+    (C.toGaf02ChainE.circle_piece_preimage C.c_two_lt i) p).mp ⟨hW, hi⟩⟩
 
-def circleProj_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    C.circleDomain_EFE → C.circleBaseOpens_EFE := fun x =>
+def circleProj (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    C.circleDomain → C.circleBaseOpens := fun x =>
   ⟨⟨(gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x.1),
-      (C.circleDomain_mem_EFE x.2).1⟩, (C.circleDomain_mem_EFE x.2).2⟩
+      (C.circleDomain_mem x.2).1⟩, (C.circleDomain_mem x.2).2⟩
 
-theorem circleProj_val_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (x : C.circleDomain_EFE) :
-    (((C.circleProj_EFE x : C.circleBaseOpens_EFE) : C.toChain.finalBase_BAS 0) :
+theorem circleProj_val (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (x : C.circleDomain) :
+    (((C.circleProj x : C.circleBaseOpens) : C.toChain.finalBase 0) :
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) =
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x.1) :=
   rfl
 
-theorem circleDomain_eq_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleDomain_eq (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
-    (C.circleDomain_EFE : Set X) =
+    (C.circleDomain : Set X) =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
-        C.toChain.circleBase_BAS := by
-  obtain ⟨⟨hB1, -⟩, -⟩ := C.gaf07_circle_row_GAFD hβ hd
+        C.toChain.circleBase := by
+  obtain ⟨⟨hB1, -⟩, -⟩ := C.circle_row hβ hd
   rw [hB1]
   exact Set.ext fun p =>
-    ⟨fun h => C.circleDomain_mem_EFE h, fun h => C.mem_circleDomain_of_EFE h.1 h.2⟩
+    ⟨fun h => C.circleDomain_mem h, fun h => C.mem_circleDomain_of_EFE h.1 h.2⟩
 
-theorem circleBaseOpens_eq_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleBaseOpens_eq (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
-    (C.circleBaseOpens_EFE : Set (C.toChain.finalBase_BAS 0)) =
-      (Subtype.val : C.toChain.finalBase_BAS 0 →
+    (C.circleBaseOpens : Set (C.toChain.finalBase 0)) =
+      (Subtype.val : C.toChain.finalBase 0 →
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ⁻¹'
-        C.toChain.circleBase_BAS := by
-  obtain ⟨⟨hB1, -⟩, -⟩ := C.gaf07_circle_row_GAFD hβ hd
+        C.toChain.circleBase := by
+  obtain ⟨⟨hB1, -⟩, -⟩ := C.circle_row hβ hd
   rw [hB1]
   exact Set.ext fun w => ⟨fun h => ⟨w.2, h⟩, fun h => h.2⟩
 
-theorem circleProjW_contMDiff_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleProjW_contMDiff (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) :
     let _ := A.circleChartedSpace
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (fun z : C.circleDomain_EFE =>
-      ((C.circleProj_EFE z : C.circleBaseOpens_EFE) : C.toChain.finalBase_BAS 0)) := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (fun z : C.circleDomain =>
+      ((C.circleProj z : C.circleBaseOpens) : C.toChain.finalBase 0)) := by
   intro _
   have hFval : ContMDiff 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
-      (fun z : C.circleDomain_EFE => (((C.circleProj_EFE z : C.circleBaseOpens_EFE) :
-        C.toChain.finalBase_BAS 0) :
+      (fun z : C.circleDomain => (((C.circleProj z : C.circleBaseOpens) :
+        C.toChain.finalBase 0) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :=
     (A.proj.final_smooth 0).comp (contMDiff_subtype_val (I := 𝓘(ℝ, E3)))
-  exact A.circle_contMDiff_of_val_EFE _ hFval
+  exact A.circle_contMDiff_of_val _ hFval
 
-theorem circleProj_contMDiff_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleProj_contMDiff (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) :
     let _ := A.circleChartedSpace
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ C.circleProj_EFE := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ C.circleProj := by
   intro _
-  exact (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff C.circleBaseOpens_EFE
-    C.circleProj_EFE).mp (C.circleProjW_contMDiff_EFE A)
+  exact (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff C.circleBaseOpens
+    C.circleProj).mp (C.circleProjW_contMDiff A)
 
-theorem circleProj_mfderiv_surjective_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleProj_mfderiv_surjective (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
     let _ := A.circleChartedSpace
-    ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) C.circleProj_EFE x) := by
+    ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) C.circleProj x) := by
   intro _ x
-  have hFs := C.circleProjW_contMDiff_EFE A
+  have hFs := C.circleProjW_contMDiff A
   have hx : x.1 ∈ ⋃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-      {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧
-        ‖C.toChain.gaf07CircleCoord_GAFC i p‖ < 4} := x.2
+      {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
+        ‖C.toChain.gaf07CircleCoord i p‖ < 4} := x.2
   obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-  have hxY : x.1 ∈ gaf07CircleY_GAFC P.toLocalChartPackets i := hi.1
-  have hsubF : Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun z : C.circleDomain_EFE =>
-      ((C.circleProj_EFE z : C.circleBaseOpens_EFE) : C.toChain.finalBase_BAS 0)) x) := by
-    refine A.circle_surjective_mfderiv_EFE _ x i ?_ (hFs.contMDiffAt) ?_
-    · exact (C.toGaf02ChainE.final_mem_circleBase_GAFC i hxY).2
-    · have h1 := C.toChain.gaf07_circle_submersion_of_mem_GAFD C.c_two_lt hβ hd i hxY
+  have hxY : x.1 ∈ gaf07CircleY P.toLocalChartPackets i := hi.1
+  have hsubF : Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun z : C.circleDomain =>
+      ((C.circleProj z : C.circleBaseOpens) : C.toChain.finalBase 0)) x) := by
+    refine A.circle_surjective_mfderiv _ x i ?_ (hFs.contMDiffAt) ?_
+    · exact (C.toGaf02ChainE.mem_circleBase i hxY).2
+    · have h1 := C.toChain.circle_submersion_of_mem C.c_two_lt hβ hd i hxY
       have h2 := DifferentialGeometry.mfderiv_restrict_open (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, ℝ²))
-        (C.toChain.gaf07CircleCoord_GAFC i) C.circleDomain_EFE x
+        (C.toChain.gaf07CircleCoord i) C.circleDomain x
       exact h2.symm ▸ h1
   have h := DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, E3))
-    (J := 𝓘(ℝ, ℝ²)) C.circleBaseOpens_EFE C.circleProj_EFE x
+    (J := 𝓘(ℝ, ℝ²)) C.circleBaseOpens C.circleProj x
   rw [← h]
   exact hsubF
 
-theorem circleProj_continuous_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    Continuous C.circleProj_EFE := by
+theorem circleProj_continuous (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    Continuous C.circleProj := by
   have hπc : Continuous (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
       (C.toChain.E p)) :=
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection.continuous.comp
@@ -184,19 +184,19 @@ theorem circleProj_continuous_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) 
   exact Topology.IsInducing.subtypeVal.continuous_iff.mpr
     (Topology.IsInducing.subtypeVal.continuous_iff.mpr (hπc.comp continuous_subtype_val))
 
-theorem circleProj_isProper_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    IsProperMap C.circleProj_EFE := by
+theorem circleProj_isProper (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    IsProperMap C.circleProj := by
   have hπc : Continuous (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
       (C.toChain.E p)) :=
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection.continuous.comp
       C.toChain.stage_smooth.2.2.continuous
-  rw [isProperMap_iff_isCompact_preimage]
-  refine ⟨C.circleProj_continuous_EFE, fun Kc hKc => ?_⟩
-  have hK' : IsCompact ((fun v : C.circleBaseOpens_EFE => ((v : C.toChain.finalBase_BAS 0) :
+  rw [_root_.isProperMap_iff_isCompact_preimage]
+  refine ⟨C.circleProj_continuous, fun Kc hKc => ?_⟩
+  have hK' : IsCompact ((fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) '' Kc) :=
     hKc.image (continuous_subtype_val.comp continuous_subtype_val)
   have hcl : IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
-      (C.toChain.E p)) ⁻¹' ((fun v : C.circleBaseOpens_EFE => ((v : C.toChain.finalBase_BAS 0) :
+      (C.toChain.E p)) ⁻¹' ((fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) '' Kc)) :=
     (hK'.isClosed.preimage hπc).isCompact
   rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -204,68 +204,68 @@ theorem circleProj_isProper_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨C.circleProj_EFE y, hy, rfl⟩
+    exact ⟨C.circleProj y, hy, rfl⟩
   · rintro ⟨v, hv, hvx⟩
-    have hvx' : ((v : C.toChain.finalBase_BAS 0) :
+    have hvx' : ((v : C.toChain.finalBase 0) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) := hvx
-    have hxD : x ∈ C.circleDomain_EFE :=
+    have hxD : x ∈ C.circleDomain :=
       C.mem_circleDomain_of_EFE (hvx' ▸ v.1.2) (hvx' ▸ v.2)
     refine ⟨⟨x, hxD⟩, ?_, rfl⟩
-    have hpv : C.circleProj_EFE ⟨x, hxD⟩ = v := Subtype.ext (Subtype.ext hvx.symm)
-    change C.circleProj_EFE ⟨x, hxD⟩ ∈ Kc
+    have hpv : C.circleProj ⟨x, hxD⟩ = v := Subtype.ext (Subtype.ext hvx.symm)
+    change C.circleProj ⟨x, hxD⟩ ∈ Kc
     rw [hpv]
     exact hv
 
-theorem circleProj_surjective_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    Surjective C.circleProj_EFE := fun cc => by
-  obtain ⟨p, hp⟩ := C.toGaf02ChainE.gaf07_circle_onto_GAFC (cc : C.toChain.finalBase_BAS 0) cc.1.2
-  have hD : p ∈ C.circleDomain_EFE := C.mem_circleDomain_of_EFE (hp ▸ cc.1.2) (hp ▸ cc.2)
+theorem circleProj_surjective (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    Surjective C.circleProj := fun cc => by
+  obtain ⟨p, hp⟩ := C.toGaf02ChainE.circle_onto (cc : C.toChain.finalBase 0) cc.1.2
+  have hD : p ∈ C.circleDomain := C.mem_circleDomain_of_EFE (hp ▸ cc.1.2) (hp ▸ cc.2)
   exact ⟨⟨p, hD⟩, Subtype.ext (Subtype.ext hp)⟩
 
-theorem circleProj_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
-    (cc : C.circleBaseOpens_EFE) :
-    Subtype.val '' {x : C.circleDomain_EFE | C.circleProj_EFE x = cc} =
+theorem circleProj_fibre (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+    (cc : C.circleBaseOpens) :
+    Subtype.val '' {x : C.circleDomain | C.circleProj x = cc} =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) ⁻¹'
-        {((cc : C.toChain.finalBase_BAS 0) :
+        {((cc : C.toChain.finalBase 0) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} := by
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
-    exact congrArg (fun v : C.circleBaseOpens_EFE => ((v : C.toChain.finalBase_BAS 0) :
+    exact congrArg (fun v : C.circleBaseOpens => ((v : C.toChain.finalBase 0) :
       BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) hx
   · intro hp
     have hp' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) =
-        ((cc : C.toChain.finalBase_BAS 0) :
+        ((cc : C.toChain.finalBase 0) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := hp
-    have hpD : p ∈ C.circleDomain_EFE := C.mem_circleDomain_of_EFE (hp' ▸ cc.1.2) (hp' ▸ cc.2)
+    have hpD : p ∈ C.circleDomain := C.mem_circleDomain_of_EFE (hp' ▸ cc.1.2) (hp' ▸ cc.2)
     exact ⟨⟨p, hpD⟩, Subtype.ext (Subtype.ext hp'), rfl⟩
 
-theorem circleProj_connected_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
-    (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens_EFE) :
-    IsConnected {x : C.circleDomain_EFE | C.circleProj_EFE x = cc} := by
-  have h7 := (C.gaf07_circle_row_GAFD hβ hd).2.2.2.2.2.2.1
+theorem circleProj_connected (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+    (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens) :
+    IsConnected {x : C.circleDomain | C.circleProj x = cc} := by
+  have h7 := (C.circle_row hβ hd).2.2.2.2.2.2.1
   obtain ⟨i, hi⟩ := mem_iUnion.mp cc.2
   have hcon := (h7 cc.1.1 cc.1.2 i hi.1 hi.2).2.2.2.1
-  exact ⟨C.circleProj_surjective_EFE cc,
+  exact ⟨C.circleProj_surjective cc,
     (Topology.IsInducing.subtypeVal.isPreconnected_image).mp
-      ((C.circleProj_fibre_EFE cc) ▸ hcon.isPreconnected)⟩
+      ((C.circleProj_fibre cc) ▸ hcon.isPreconnected)⟩
 
-theorem circleProj_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
-    (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens_EFE) :
+theorem circleProj_circle (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+    (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens) :
     ∃ f : Circle → X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
-      range f = Subtype.val '' {x : C.circleDomain_EFE | C.circleProj_EFE x = cc} := by
-  have h7 := (C.gaf07_circle_row_GAFD hβ hd).2.2.2.2.2.2.1
+      range f = Subtype.val '' {x : C.circleDomain | C.circleProj x = cc} := by
+  have h7 := (C.circle_row hβ hd).2.2.2.2.2.2.1
   obtain ⟨i, hi⟩ := mem_iUnion.mp cc.2
   obtain ⟨f, hf, hrf⟩ := (h7 cc.1.1 cc.1.2 i hi.1 hi.2).2.2.2.2.1
-  exact ⟨f, hf, hrf.trans (C.circleProj_fibre_EFE cc).symm⟩
+  exact ⟨f, hf, hrf.trans (C.circleProj_fibre cc).symm⟩
 
-theorem circleProj_cbase_compact_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {M₃ : Set X}
-    (hM : IsClosed M₃) (hMD : M₃ ⊆ C.circleDomain_EFE) :
-    IsCompact (C.circleProj_EFE '' (Subtype.val ⁻¹' M₃)) := by
-  refine IsCompact.image ?_ C.circleProj_continuous_EFE
+theorem circleProj_cbase_compact (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {M₃ : Set X}
+    (hM : IsClosed M₃) (hMD : M₃ ⊆ C.circleDomain) :
+    IsCompact (C.circleProj '' (Subtype.val ⁻¹' M₃)) := by
+  refine IsCompact.image ?_ C.circleProj_continuous
   rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-  have h : (Subtype.val : C.circleDomain_EFE → X) '' (Subtype.val ⁻¹' M₃) = M₃ := by
+  have h : (Subtype.val : C.circleDomain → X) '' (Subtype.val ⁻¹' M₃) = M₃ := by
     ext p
     constructor
     · rintro ⟨x, hx, rfl⟩
@@ -275,29 +275,29 @@ theorem circleProj_cbase_compact_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cad
   rw [h]
   exact hM.isCompact
 
-def circleProjC_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    C(↥C.circleDomain_EFE, ↥C.circleBaseOpens_EFE) :=
-  ⟨C.circleProj_EFE, C.circleProj_continuous_EFE⟩
+def circleProjC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+    C(↥C.circleDomain, ↥C.circleBaseOpens) :=
+  ⟨C.circleProj, C.circleProj_continuous⟩
 
-theorem circleProj_trivial_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circleProj_trivial (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
     let _ := A.circleChartedSpace
-    ∀ cc : ↥C.circleBaseOpens_EFE, ∃ Q : TopologicalSpace.Opens ↥C.circleBaseOpens_EFE, cc ∈ Q ∧
+    ∀ cc : ↥C.circleBaseOpens, ∃ Q : TopologicalSpace.Opens ↥C.circleBaseOpens, cc ∈ Q ∧
       ∃ Ψ : Diffeomorph 𝓘(ℝ, E3) ((𝓡 2).prod (𝓡 1))
-        ↥(TopologicalSpace.Opens.comap C.circleProjC_EFE Q) (↥Q × Circle) ∞,
-        ∀ x, (Ψ x).1.1 = C.circleProj_EFE x.1 := by
+        ↥(TopologicalSpace.Opens.comap C.circleProjC Q) (↥Q × Circle) ∞,
+        ∀ x, (Ψ x).1.1 = C.circleProj x.1 := by
   intro _ cc
-  let _ : IsManifold 𝓘(ℝ, ℝ²) ∞ (C.toChain.finalBase_BAS 0) := A.circle_isManifold.1
+  let _ : IsManifold 𝓘(ℝ, ℝ²) ∞ (C.toChain.finalBase 0) := A.circle_isManifold.1
   have hdim : Module.finrank ℝ E3 = Module.finrank ℝ ℝ² + 1 := by
     simp only [finrank_euclideanSpace_fin]
-  have : LocallyCompactSpace C.circleDomain_EFE :=
-    ChartedSpace.locallyCompactSpace E3 C.circleDomain_EFE
-  have h1 : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ C.circleProj_EFE := C.circleProj_contMDiff_EFE A
-  have h2 : ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) C.circleProj_EFE x) :=
-    C.circleProj_mfderiv_surjective_EFE A hβ hd
-  have h3 : ∀ y, IsConnected {x | C.circleProj_EFE x = y} := C.circleProj_connected_EFE hβ hd
-  have h4 : IsProperMap C.circleProj_EFE := C.circleProj_isProper_EFE
-  exact exists_circle_trivialization_of_proper_submersion_EFE C.circleProj_EFE
+  have : LocallyCompactSpace C.circleDomain :=
+    ChartedSpace.locallyCompactSpace E3 C.circleDomain
+  have h1 : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ C.circleProj := C.circleProj_contMDiff A
+  have h2 : ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) C.circleProj x) :=
+    C.circleProj_mfderiv_surjective A hβ hd
+  have h3 : ∀ y, IsConnected {x | C.circleProj x = y} := C.circleProj_connected hβ hd
+  have h4 : IsProperMap C.circleProj := C.circleProj_isProper
+  exact exists_circle_trivialization_of_proper_submersion C.circleProj
     h1 h4 h2 hdim h3 cc
 
 end Gaf02ChainEJA

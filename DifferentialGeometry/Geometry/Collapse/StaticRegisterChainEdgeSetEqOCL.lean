@@ -11,7 +11,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,14 +21,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-
-theorem relInt_inter_OCL {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K C : Set Y) :
+theorem relInt_inter {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K C : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
       Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩
         Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) := by
   rw [preimage_inter, interior_inter, image_inter Subtype.val_injective]
 
-theorem relInt_subset_OCL {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set Y) :
+theorem relInt_subset {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ⊆ K := by
   rintro _ ⟨b, hb, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' K) hb
@@ -60,7 +59,7 @@ private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
       ((K \ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) ∩
         Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)) ∪
       (Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩ F) := by
-  rw [relInt_inter_OCL]
+  rw [relInt_inter]
   ext y
   constructor
   · rintro ⟨⟨hyK, hyC⟩, hn⟩
@@ -69,8 +68,8 @@ private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
     · have hyF : y ∈ F := hbd ▸ ⟨hyC, hyiC⟩
       exact Or.inr ⟨hKs hyF, hyF⟩
   · rintro (⟨⟨hyK, hyniK⟩, hyiC⟩ | ⟨hyiK, hyF⟩)
-    · exact ⟨⟨hyK, relInt_subset_OCL _ hyiC⟩, fun h => hyniK h.1⟩
-    · refine ⟨⟨relInt_subset_OCL _ hyiK, hFC hyF⟩, fun h => ?_⟩
+    · exact ⟨⟨hyK, relInt_subset _ hyiC⟩, fun h => hyniK h.1⟩
+    · refine ⟨⟨relInt_subset _ hyiK, hFC hyF⟩, fun h => ?_⟩
       exact (show y ∈ C \ Subtype.val '' interior
         (Subtype.val ⁻¹' C : Set Bs) from hbd.symm ▸ hyF).2 h.2
 
@@ -99,113 +98,113 @@ private theorem range_subset_of_frontier_saturation_OCL {X Y : Type*}
     obtain ⟨z, hz⟩ := hne
     exact hfr ⟨f z, mem_range_self z, hf.frontier_preimage_subset _ hz⟩
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem continuous_slimMap_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
-    Continuous S.chain.slimMap_ZSP35 :=
-  (gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-    S.F.family.toLocalChartPacketsC14.zero 2).starProjection.continuous.comp
+theorem continuous_slimMap (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+    Continuous S.chain.slimMap :=
+  (gafStageQ S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+    S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero 2).starProjection.continuous.comp
     S.chain.toChain.stage_smooth.2.2.continuous
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem goodCut_D₃_reg_OCL :
-    (S.goodCut_OCL B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
-      (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier : Set S.chain.slimBs_ZSP35)) := by
-  have h := (S.chain.zsp0405_row_ZSP35 hεr).choose_spec.choose_spec
-  exact regular_image_from_frontier_OCL S.continuous_slimMap_OCL
+theorem goodCut_D₃_reg :
+    (S.goodCut B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
+      (Subtype.val ⁻¹' (S.goodCut B hT hεr).D₃.carrier : Set S.chain.slimBs)) := by
+  have h := (S.chain.zsp0405_row hεr).choose_spec.choose_spec
+  exact regular_image_from_frontier_OCL S.continuous_slimMap
     h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
 
-theorem goodCut_D₃_bdry_OCL :
-    (S.goodCut_OCL B hT hεr).D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier : Set S.chain.slimBs_ZSP35) =
-      (((S.goodCut_OCL B hT hεr).K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).K₃.carrier : Set S.chain.slimBs_ZSP35)) ∩
+theorem goodCut_D₃_bdry :
+    (S.goodCut B hT hεr).D₃.carrier \ Subtype.val '' interior
+        (Subtype.val ⁻¹' (S.goodCut B hT hεr).D₃.carrier : Set S.chain.slimBs) =
+      (((S.goodCut B hT hεr).K₃.carrier \ Subtype.val '' interior
+            (Subtype.val ⁻¹' (S.goodCut B hT hεr).K₃.carrier : Set S.chain.slimBs)) ∩
           Subtype.val '' interior
-            (Subtype.val ⁻¹' S.chain.slimC3_ZSP35 : Set S.chain.slimBs_ZSP35)) ∪
+            (Subtype.val ⁻¹' S.chain.slimC3 : Set S.chain.slimBs)) ∪
         (Subtype.val '' interior
-            (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).K₃.carrier : Set S.chain.slimBs_ZSP35) ∩
-          S.chain.slimFacePoints_ZSP35) := by
-  have h := S.chain.zsp03_slim_boundary_eq_ZSP35 hεr
+            (Subtype.val ⁻¹' (S.goodCut B hT hεr).K₃.carrier : Set S.chain.slimBs) ∩
+          S.chain.slimFacePoints) := by
+  have h := S.chain.slim_boundary_eq hεr
   exact (congrArg (fun D => D \ Subtype.val '' interior
-      (Subtype.val ⁻¹' D : Set S.chain.slimBs_ZSP35))
-      (S.goodCut_OCL B hT hεr).D₃_eq).trans
+      (Subtype.val ⁻¹' D : Set S.chain.slimBs))
+      (S.goodCut B hT hεr).D₃_eq).trans
     (relInt_inter_boundary_OCL h.1 h.2
-      (fun _ hy => (S.goodCut_OCL B hT hεr).K₃_req (Or.inr hy)))
+      (fun _ hy => (S.goodCut B hT hεr).K₃_req (Or.inr hy)))
 
-theorem goodCut_edge_saturated_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    {x x' : M.X} (hx' : x' ∈ (S.goodCut_OCL B hT hεr).edgeSet)
-    (hq : S.chain.toGaf02ChainE.cutQ_R74 1 x = S.chain.toGaf02ChainE.cutQ_R74 1 x')
-    (hh : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74) :
-    x ∈ (S.goodCut_OCL B hT hεr).M₂ := by
-  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel_R74
+theorem goodCut_edge_saturated (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    {x x' : M.X} (hx' : x' ∈ (S.goodCut B hT hεr).edgeSet)
+    (hq : S.chain.toGaf02ChainE.cutQ 1 x = S.chain.toGaf02ChainE.cutQ 1 x')
+    (hh : S.toE.toRowsSource.height x ≤ R.edgeLevel) :
+    x ∈ (S.goodCut B hT hεr).M₂ := by
+  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel
   have hx'2 := (congrArg (fun A : Set M.X => x' ∈ A) hreg).mp hx'.2
   obtain ⟨⟨hW, hrat⟩, hh'⟩ := hx'2
-  have hw : S.chain.toGaf02ChainE.cutQ_R74 1 x' ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen :=
-    (S.goodCut_OCL B hT hεr).edgeBaseOpen_sub ⟨x', hx', rfl⟩
-  obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk_OCL B hT hNb hcw hεr hw
-  have hh'' : S.toE_RGC.toRowsSource_RGC.height x' ≤ R.edgeLevel_R74 := by
-    rw [S.height_eq_OCL]
+  have hw : S.chain.toGaf02ChainE.cutQ 1 x' ∈ (S.goodCut B hT hεr).edgeBaseOpen :=
+    (S.goodCut B hT hεr).edgeBaseOpen_sub ⟨x', hx', rfl⟩
+  obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk B hT hNb hcw hεr hw
+  have hh'' : S.toE.toRowsSource.height x' ≤ R.edgeLevel := by
+    rw [S.height_eq]
     exact hh'
   have hxs : x ∈ range φ :=
     (congrArg (fun A : Set M.X => x ∈ A) hr).mpr ⟨hq, hh⟩
   have hx's : x' ∈ range φ :=
     (congrArg (fun A : Set M.X => x' ∈ A) hr).mpr ⟨rfl, hh''⟩
-  let cc : S.chain.toGaf02ChainE.edgeBaseOpens_EFE := ⟨⟨_, hW⟩, hrat⟩
-  have hsub : range φ ⊆ Subtype.val '' {y : S.chain.toGaf02ChainE.edgeSource_EFE |
-      S.chain.toGaf02ChainE.edgeProj_EFE y = cc ∧
-        S.chain.toGaf02ChainE.edgeHeight_EFE y ≤ 4 * R.later.excl.Δ} := by
+  let cc : S.chain.toGaf02ChainE.edgeBaseOpens := ⟨⟨_, hW⟩, hrat⟩
+  have hsub : range φ ⊆ Subtype.val '' {y : S.chain.toGaf02ChainE.edgeSource |
+      S.chain.toGaf02ChainE.edgeProj y = cc ∧
+        S.chain.toGaf02ChainE.edgeHeight y ≤ 4 * R.later.excl.Δ} := by
     intro y hy
     have hy' := (congrArg (fun A : Set M.X => y ∈ A) hr).mp hy
     have h2 := hy'.2
-    rw [S.height_eq_OCL] at h2
+    rw [S.height_eq] at h2
     exact (congrArg (fun A : Set M.X => y ∈ A)
-      (S.chain.toGaf02ChainE.edgeDisk_eq_EFE R.two_le_Δ_EDP23 cc)).mpr ⟨hy'.1, h2⟩
-  obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec_OCL hεr
-  have hsat := S.chain.edgeDisk_face_saturated_EFE hεr R.two_le_Δ_EDP23
-    (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr) hD hKs hKF
-    (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr) cc
+      (S.chain.toGaf02ChainE.edgeDisk_eq R.two_le_Δ cc)).mpr ⟨hy'.1, h2⟩
+  obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
+  have hsat := S.chain.edgeDisk_face_saturated hεr R.two_le_Δ
+    (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
+    (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) cc
   letI : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
   exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
     hsub hsat hx's hx'.1 hxs
 
-theorem goodCut_edgeSet_eq_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
-    (S.goodCut_OCL B hT hεr).edgeSet =
-      gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 1 ∩
-        (S.chain.toGaf02ChainE.cutQ_R74 1 ⁻¹' (S.goodCut_OCL B hT hεr).C₂ ∩
-          {p | S.toE_RGC.toRowsSource_RGC.height p ≤ R.edgeLevel_R74}) := by
-  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel_R74
+theorem goodCut_edgeSet_eq (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
+    (S.goodCut B hT hεr).edgeSet =
+      gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 1 ∩
+        (S.chain.toGaf02ChainE.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+          {p | S.toE.toRowsSource.height p ≤ R.edgeLevel}) := by
+  have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel
   ext x
   constructor
   · intro hx
     have hx2 := hx.2
     rw [hreg] at hx2
-    have hC : S.chain.toGaf02ChainE.cutQ_R74 1 x ∈ (S.goodCut_OCL B hT hεr).C₂ := ⟨x, hx, rfl⟩
-    have hh : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74 := by
-      rw [S.height_eq_OCL]
+    have hC : S.chain.toGaf02ChainE.cutQ 1 x ∈ (S.goodCut B hT hεr).C₂ := ⟨x, hx, rfl⟩
+    have hh : S.toE.toRowsSource.height x ≤ R.edgeLevel := by
+      rw [S.height_eq]
       exact hx2.2
-    exact ⟨S.goodCut_edge_local_OCL B hT hεr ((S.goodCut_OCL B hT hεr).edgeBaseOpen_sub hC) hh,
+    exact ⟨S.goodCut_edge_local B hT hεr ((S.goodCut B hT hεr).edgeBaseOpen_sub hC) hh,
       hC, hh⟩
   · rintro ⟨-, ⟨x', hx', hq⟩, hh⟩
-    refine ⟨S.goodCut_edge_saturated_OCL B hT hεr hNb hcw hx' hq.symm hh, ?_⟩
+    refine ⟨S.goodCut_edge_saturated B hT hεr hNb hcw hx' hq.symm hh, ?_⟩
     have hx'2 := hx'.2
     rw [hreg] at hx'2 ⊢
-    have h2 : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74 := hh
-    rw [S.height_eq_OCL] at h2
+    have h2 : S.toE.toRowsSource.height x ≤ R.edgeLevel := hh
+    rw [S.height_eq] at h2
     refine ⟨?_, h2⟩
     rw [mem_preimage, ← hq]
     exact hx'2.1
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

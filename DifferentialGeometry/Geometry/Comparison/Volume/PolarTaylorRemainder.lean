@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Taylor
 import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
 set_option autoImplicit false
 
@@ -26,24 +27,8 @@ theorem iteratedDeriv_radial_eq_iteratedFDeriv_apply
     {n : ℕ} (hF : ContDiffOn ℝ n F U)
     {u : E} {t : ℝ} (ht : t • u ∈ U) :
     iteratedDeriv n (fun s : ℝ ↦ F (s • u)) t =
-      iteratedFDeriv ℝ n F (t • u) (fun _ ↦ u) := by
-  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ u
-  have hLU : IsOpen (L ⁻¹' U) := hU.preimage L.continuous
-  have htLU : t ∈ L ⁻¹' U := by
-    simpa only [Set.mem_preimage, L, ContinuousLinearMap.toSpanSingleton_apply]
-      using ht
-  have hcomp : iteratedFDerivWithin ℝ n (F ∘ L) (L ⁻¹' U) t =
-      (iteratedFDerivWithin ℝ n F U (L t)).compContinuousLinearMap
-        (fun _ ↦ L) :=
-    L.iteratedFDerivWithin_comp_right hF hU.uniqueDiffOn
-      hLU.uniqueDiffOn ht le_rfl
-  rw [iteratedFDerivWithin_of_isOpen n hLU htLU,
-    iteratedFDerivWithin_of_isOpen n hU htLU] at hcomp
-  rw [iteratedDeriv_eq_iteratedFDeriv]
-  change iteratedFDeriv ℝ n (F ∘ L) t (fun _ ↦ (1 : ℝ)) = _
-  rw [hcomp]
-  simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply, L,
-    ContinuousLinearMap.toSpanSingleton_apply, one_smul]
+      iteratedFDeriv ℝ n F (t • u) (fun _ ↦ u) :=
+  DifferentialGeometry.iteratedDeriv_line_eq_iteratedFDeriv hU hF ht
 
 theorem exists_uniform_radial_taylor_remainder
     {F : E → ℝ} {U : Set E} (hU : IsOpen U) (h0U : (0 : E) ∈ U)

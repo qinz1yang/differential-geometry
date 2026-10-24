@@ -9,9 +9,9 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι]
 
-theorem PairedComparisonPacket.distanceCoordinates_lower_of_rank_exclusion
+theorem PairedAngleComparison.distanceCoordinates_lower_of_rank_exclusion
     {δ β : ℝ} {V Ω : Set X} {a b : ι → X}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))
@@ -20,7 +20,7 @@ theorem PairedComparisonPacket.distanceCoordinates_lower_of_rank_exclusion
     (hβ : 0 < β) (hβ1 : β ≤ 1) (hδ : 0 ≤ δ) (hδβ : δ ≤ β / 100)
     (hbounds : ∀ z ∈ V, ∀ c ∈ range a ∪ range b, dist z c ∈ Icc a₀ A)
     (hno : ∀ z ∈ V, ∀ c d : Option ι → X, range c ∪ range d ⊆ Ω →
-      ¬ PairedComparisonPacket β {z} c d)
+      ¬ PairedAngleComparison β {z} c d)
     {q : X} {r : ℝ} (hbuf : ball q (3 * r) ⊆ V)
     (hr1 : 2 * r ≤ 1) (hra : 2 * r ≤ a₀ / 2)
     (hrK : 2 * r ≤ (β / (100 * Real.pi)) ^ 2 / (4 * cosh (A + 1) / sinh a₀))

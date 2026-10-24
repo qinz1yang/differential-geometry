@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
@@ -13,13 +13,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabP
 import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -96,7 +98,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       (alphaO : (x : Jstage) → ℝ → (H.stage x.val).Carrier)
       (alphaS : (i : Eevent) → ℝ → W i) (alphaT : ℝ → (H.stage first).Carrier),
     let Tag := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : Tag → Type u := ActualPieceCarrier H first last j e (fun k => W (e k));
+    let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
     let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
       (Sum.elim (fun k => DS (e k)) (fun _ => DT));
     let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
@@ -318,7 +320,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     exact hs (by change 0 < 2 * N + 2; omega)
   have hab (i : Fin (2 * N + 2)) : a i < b i := hs i.castSucc_lt_succ
   have hjoint0 :=
-    H.interleaved_actual_flow_joint_families (P := P) first last j e (fun k => W (e k))
+    H.interleaved_flow_joint_families (P := P) first last j e (fun k => W (e k))
       (fun k => DO (j k)) (fun k => DS (e k)) DT (fun k => SO (j k))
       (fun k => SS (e k)) ST (fun k => hSO (j k)) (fun k => hSS (e k)) hST
       (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s

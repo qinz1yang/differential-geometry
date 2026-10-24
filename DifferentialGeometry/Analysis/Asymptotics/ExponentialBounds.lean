@@ -1,0 +1,50 @@
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Topology.Algebra.Order.Field
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Filter
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis
+
+theorem eventually_exp_pinching_mul_inv_le_two
+    {α : Type*} {l : Filter α} {Phi : ℝ → ℝ} {R : α → ℝ}
+    (hPhi : Tendsto (fun s : ℝ => Phi s / s) atTop (𝓝 0))
+    (hR : Tendsto R l atTop) {K theta : ℝ} (hK : 0 ≤ K) (htheta : 0 < theta) :
+    ∀ᶠ x in l, Real.exp (3 * Phi (9 * (K * R x)) * (theta / R x)) ≤ 2 := by
+  have hlim : Tendsto (fun x => 3 * Phi (9 * (K * R x)) * (theta / R x)) l (𝓝 0) := by
+    rcases eq_or_lt_of_le hK with hK0 | hKpos
+    · subst K
+      have h0 : Tendsto (fun x => theta / R x) l (𝓝 0) := by
+        simpa only [Pi.inv_apply, div_eq_mul_inv, mul_zero] using hR.inv_tendsto_atTop.const_mul theta
+      simpa only [zero_mul, mul_zero, mul_assoc] using h0.const_mul (3 * Phi 0)
+    · have hKR : Tendsto (fun x => 9 * (K * R x)) l atTop := by
+        simpa only [mul_assoc] using hR.const_mul_atTop (mul_pos (by norm_num) hKpos)
+      have hq : Tendsto (fun x => Phi (9 * (K * R x)) / (9 * (K * R x))) l (𝓝 0) :=
+        hPhi.comp hKR
+      have hEq : (fun x => 3 * Phi (9 * (K * R x)) * (theta / R x)) =ᶠ[l]
+          fun x => (3 * (9 * K * theta)) *
+            (Phi (9 * (K * R x)) / (9 * (K * R x))) := by
+        filter_upwards [hR.eventually_gt_atTop 0] with x hx
+        have hKRx : K * R x ≠ 0 := (mul_pos hKpos hx).ne'
+        field_simp
+      have hmain : Tendsto
+          (fun x => (3 * (9 * K * theta)) *
+            (Phi (9 * (K * R x)) / (9 * (K * R x)))) l (𝓝 0) := by
+        simpa using hq.const_mul (3 * (9 * K * theta))
+      exact Tendsto.congr' hEq.symm hmain
+  have hexp : Tendsto (fun x => Real.exp (3 * Phi (9 * (K * R x)) * (theta / R x)))
+      l (𝓝 1) := by
+    have h := (Real.continuous_exp.tendsto 0).comp hlim
+    change Tendsto (fun x => Real.exp (3 * Phi (9 * (K * R x)) * (theta / R x)))
+      l (𝓝 (Real.exp 0)) at h
+    simpa only [Real.exp_zero] using h
+  filter_upwards [hexp.eventually (Iio_mem_nhds (by norm_num : (1 : ℝ) < 2))] with x hx
+  exact le_of_lt hx
+
+end DifferentialGeometry.Analysis

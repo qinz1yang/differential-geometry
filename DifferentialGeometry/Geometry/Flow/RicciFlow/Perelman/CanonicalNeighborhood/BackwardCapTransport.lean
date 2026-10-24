@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonScalarCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeConsequences
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 section
 set_option autoImplicit false
@@ -565,7 +567,7 @@ theorem CanonicalWitness.exists_eventually_image_cap_witness_of_backward_compari
           Ks.domain.carrier = Phi.map i '' K.domain.carrier ∧
           Ks.radius = Real.sqrt (tau (rho i) + b) * r ∧
           ∃ cap' depth, Ks.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
-  obtain ⟨eta, heta, hb⟩ := exists_universal_scalarDifferentialBounds_unconditional.{u}
+  obtain ⟨eta, heta, hb⟩ := exists_scalarDifferentialBounds.{u}
   have hB := hb kappa F hF
   let C := max eta (16 * C2)
   have hC : 1 ≤ C := heta.trans (le_max_left _ _)

@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphereOuter_frontier74 :
     {x | sphereZeroRatio 1 x = 0} = frontier (range (cycleBallPiece true).map) := by
@@ -58,4 +58,4 @@ theorem sphereOuterZeroDomains74_model :
     (fun _ _ _ => trivial) (0 : Fin 1)).trans ?_
   exact sphereOuterCore74_model
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

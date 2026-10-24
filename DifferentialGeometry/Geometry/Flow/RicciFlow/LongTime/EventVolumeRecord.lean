@@ -13,57 +13,57 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (R : GeometricCutoffRecord H i parameters)
 
-def chartPt_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) (z : ℝ)
+def chartPt (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) (z : ℝ)
     (h : (y, z) ∈ neckBuffer (R.delta α)) : (H.stage i.castSucc).Carrier :=
   ((R.neck α).chart ⟨(y, z), h⟩).1
 
-theorem tube_eq_chartPt_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
+theorem tube_eq_chartPt (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
     (z : ℝ) (hz : z ∈ Icc (-2 : ℝ) 2) :
     (H.event i).transition.trace.tubes.tube α (y, ⟨z, hz⟩) =
-      chartPt_S14 R α y z (R.tube_in_buffer α (y, ⟨z, hz⟩)) :=
+      chartPt R α y z (R.tube_in_buffer α (y, ⟨z, hz⟩)) :=
   R.tube_eq α _ _
 
-theorem chartPt_injective_S14 (α : (H.event i).transition.trace.tubes.Index) {y y' : Sphere 2}
+theorem chartPt_injective (α : (H.event i).transition.trace.tubes.Index) {y y' : Sphere 2}
     {z z' : ℝ} {h : (y, z) ∈ neckBuffer (R.delta α)} {h' : (y', z') ∈ neckBuffer (R.delta α)}
-    (he : chartPt_S14 R α y z h = chartPt_S14 R α y' z' h') : y = y' ∧ z = z' := by
+    (he : chartPt R α y z h = chartPt R α y' z' h') : y = y' ∧ z = z' := by
   have h1 : (R.neck α).chart ⟨(y, z), h⟩ = (R.neck α).chart ⟨(y', z'), h'⟩ := Subtype.ext he
   have h2 := (R.neck α).chart_smooth.isEmbedding.injective h1
   have h3 := congrArg Subtype.val h2
   exact ⟨congrArg Prod.fst h3, congrArg Prod.snd h3⟩
 
-theorem chartPt_ne_of_ne_S14 {α β : (H.event i).transition.trace.tubes.Index} (hαβ : α ≠ β)
+theorem chartPt_ne_of_ne {α β : (H.event i).transition.trace.tubes.Index} (hαβ : α ≠ β)
     {y y' : Sphere 2} {z z' : ℝ} {h : (y, z) ∈ neckBuffer (R.delta α)}
     {h' : (y', z') ∈ neckBuffer (R.delta β)} :
-    chartPt_S14 R α y z h ≠ chartPt_S14 R β y' z' h' := by
+    chartPt R α y z h ≠ chartPt R β y' z' h' := by
   intro he
   have h1 : (R.neck α).chart ⟨(y, z), h⟩ = (R.neck β).chart ⟨(y', z'), h'⟩ := Subtype.ext he
   exact Set.disjoint_left.mp (R.buffer_disjoint hαβ) ⟨_, rfl⟩ ⟨_, h1.symm⟩
 
-theorem chartPt_mem_core_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
+theorem chartPt_mem_core (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2)
     (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α)) (hz : 1 ≤ |z|) :
-    chartPt_S14 R α y z h ∈ (H.event i).transition.trace.tubes.core := by
+    chartPt R α y z h ∈ (H.event i).transition.trace.tubes.core := by
   intro hmem
   have hmem' := mem_iUnion.mp hmem
   obtain ⟨β, x, hx, hxe⟩ := hmem'
-  have hxe' : chartPt_S14 R β x.1 x.2.1 (R.tube_in_buffer β x) =
-      chartPt_S14 R α y z h := by
+  have hxe' : chartPt R β x.1 x.2.1 (R.tube_in_buffer β x) =
+      chartPt R α y z h := by
     rw [← hxe]
     exact (R.tube_eq β x (R.tube_in_buffer β x)).symm
   by_cases hβα : β = α
   · subst hβα
-    obtain ⟨_, hzz⟩ := chartPt_injective_S14 R β hxe'
+    obtain ⟨_, hzz⟩ := chartPt_injective R β hxe'
     have h1 : -1 < z := hzz ▸ hx.1
     have h2 : z < 1 := hzz ▸ hx.2
     rcases le_or_gt 0 z with hz0 | hz0
     · rw [abs_of_nonneg hz0] at hz; linarith
     · rw [abs_of_neg hz0] at hz; linarith
-  · exact chartPt_ne_of_ne_S14 R hβα hxe'
+  · exact chartPt_ne_of_ne R hβα hxe'
 
-theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sphere 2)
+theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sphere 2)
     (z : ℝ) (h : (y, z) ∈ neckBuffer (R.delta α))
     (hσ : σ = true → 1 ≤ z) (hσ' : σ = false → z ≤ -1) :
-    chartPt_S14 R α y z h ∈ (H.event i).transition.trace.tubes.core ∧
-    (chartPt_S14 R α y z h ∈ retainedPts_S14 (H.event i) →
+    chartPt R α y z h ∈ (H.event i).transition.trace.tubes.core ∧
+    (chartPt R α y z h ∈ retainedPts (H.event i) →
       (H.event i).RetainedBoundary (α, σ)) := by
   have hδ := inv_pos.mpr (R.delta_pos α)
   let lvl : ℝ := if σ then 1 else -1
@@ -90,7 +90,7 @@ theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y :
     rw [mem_uIcc] at hw
     constructor <;> rcases hw with hw | hw <;> linarith [hw.1, hw.2]
   let φ : Sphere 2 × uIcc lvl z → (H.stage i.castSucc).Carrier := fun w =>
-    chartPt_S14 R α w.1 w.2.1 (hbuf w.2.1 w.2.2)
+    chartPt R α w.1 w.2.1 (hbuf w.2.1 w.2.2)
   have hφ : Continuous φ := by
     have : Continuous fun w : Sphere 2 × uIcc lvl z =>
         (⟨(w.1, w.2.1), hbuf w.2.1 w.2.2⟩ : neckBuffer (R.delta α)) :=
@@ -103,9 +103,9 @@ theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y :
   have hT : IsPreconnected (range φ) := isPreconnected_range hφ
   have hTc : range φ ⊆ (H.event i).transition.trace.tubes.core := by
     rintro _ ⟨w, rfl⟩
-    exact chartPt_mem_core_S14 R α w.1 w.2.1 _ (hseg w.2.1 w.2.2).1
+    exact chartPt_mem_core R α w.1 w.2.1 _ (hseg w.2.1 w.2.2).1
   have hzmem : z ∈ uIcc lvl z := right_mem_uIcc
-  have hx0 : chartPt_S14 R α y z h = φ (y, ⟨z, hzmem⟩) := rfl
+  have hx0 : chartPt R α y z h = φ (y, ⟨z, hzmem⟩) := rfl
   refine ⟨hTc ⟨(y, ⟨z, hzmem⟩), hx0.symm⟩, fun hret y' => ?_⟩
   have hlmem : lvl ∈ uIcc lvl z := left_mem_uIcc
   have hb : ((H.event i).transition.trace.tubes.coreBoundarySphere (α, σ) y').1 =
@@ -113,9 +113,9 @@ theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y :
     have hlev : ((TubeSystem.boundaryLevel σ : Icc (-2 : ℝ) 2) : ℝ) = lvl := by
       cases σ <;> simp [TubeSystem.boundaryLevel, lvl]
     change (H.event i).transition.trace.tubes.tube α (y', TubeSystem.boundaryLevel σ) = _
-    rw [tube_eq_chartPt_S14 R α y' _ (TubeSystem.boundaryLevel σ).2]
+    rw [tube_eq_chartPt R α y' _ (TubeSystem.boundaryLevel σ).2]
     simp only [φ, hlev]
-  have hrt := conn_retained_S14 (H.event i) hT hTc (x := chartPt_S14 R α y z h)
+  have hrt := conn_retained (H.event i) hT hTc (x := chartPt R α y z h)
     (y := φ (y', ⟨lvl, hlmem⟩)) ⟨(y, ⟨z, hzmem⟩), hx0.symm⟩ ⟨(y', ⟨lvl, hlmem⟩), rfl⟩ hret
   obtain ⟨xx, hxx, hxe⟩ := hrt
   have : xx = (H.event i).transition.trace.tubes.coreBoundarySphere (α, σ) y' :=
@@ -123,15 +123,15 @@ theorem seg_S14 (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y :
   rw [← this]
   exact hxx
 
-def lvl_S14 (b : (H.event i).RetainedBoundaryIndex) : ℝ := if b.1.2 then 1 else -1
+def lvl (b : (H.event i).RetainedBoundaryIndex) : ℝ := if b.1.2 then 1 else -1
 
-theorem lvl_sq_S14 (b : (H.event i).RetainedBoundaryIndex) : lvl_S14 b * lvl_S14 b = 1 := by
-  unfold lvl_S14; split_ifs <;> norm_num
+theorem lvl_sq (b : (H.event i).RetainedBoundaryIndex) : lvl b * lvl b = 1 := by
+  unfold lvl; split_ifs <;> norm_num
 
-theorem abs_lvl_S14 (b : (H.event i).RetainedBoundaryIndex) : |lvl_S14 b| = 1 := by
-  unfold lvl_S14; split_ifs <;> norm_num
+theorem abs_lvl (b : (H.event i).RetainedBoundaryIndex) : |lvl b| = 1 := by
+  unfold lvl; split_ifs <;> norm_num
 
-theorem inv_static_delta_S14 (b : (H.event i).RetainedBoundaryIndex) :
+theorem inv_static_delta (b : (H.event i).RetainedBoundaryIndex) :
     (R.delta b.1.1)⁻¹ ≥ ((R.static b).delta)⁻¹ + 3 := by
   have hc := parameters.recenterConstant_ge_four
   have hd := R.recenter_delta b
@@ -145,69 +145,69 @@ theorem inv_static_delta_S14 (b : (H.event i).RetainedBoundaryIndex) :
   rw [hm]
   nlinarith
 
-theorem recenter_buf_S14 (b : (H.event i).RetainedBoundaryIndex)
+theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
     (q : neckBuffer (R.static b).delta) :
-    (q.1.1, lvl_S14 b * (1 + q.1.2)) ∈ neckBuffer (R.delta b.1.1) := by
-  have h3 := inv_static_delta_S14 R b
+    (q.1.1, lvl b * (1 + q.1.2)) ∈ neckBuffer (R.delta b.1.1) := by
+  have h3 := inv_static_delta R b
   have h1 : -((R.static b).delta)⁻¹ - 1 < q.1.2 := q.2.1
   have h2 : q.1.2 < ((R.static b).delta)⁻¹ + 1 := q.2.2
-  have hl : |lvl_S14 b| = 1 := abs_lvl_S14 b
-  have hab : |lvl_S14 b * (1 + q.1.2)| < ((R.static b).delta)⁻¹ + 2 := by
+  have hl : |lvl b| = 1 := abs_lvl b
+  have hab : |lvl b * (1 + q.1.2)| < ((R.static b).delta)⁻¹ + 2 := by
     rw [abs_mul, hl, one_mul]
     rw [abs_lt]; constructor <;> linarith
   rw [abs_lt] at hab
   constructor <;> linarith [hab.1, hab.2]
 
-theorem static_chart_eq_S14 (b : (H.event i).RetainedBoundaryIndex)
+theorem static_chart_eq (b : (H.event i).RetainedBoundaryIndex)
     (q : neckBuffer (R.static b).delta) :
     (((R.static b).neck.chart q) : (H.event i).incoming.terminalRegularOpen).1 =
-      chartPt_S14 R b.1.1 q.1.1 (lvl_S14 b * (1 + q.1.2)) (recenter_buf_S14 R b q) := by
-  have := R.recenter_chart b q (recenter_buf_S14 R b q)
-  unfold chartPt_S14
+      chartPt R b.1.1 q.1.1 (lvl b * (1 + q.1.2)) (recenter_buf R b q) := by
+  have := R.recenter_chart b q (recenter_buf R b q)
+  unfold chartPt
   rw [this]
   rfl
 
-theorem band_not_offTube_S14 (b : (H.event i).RetainedBoundaryIndex)
-    (q : neckBuffer (R.static b).delta) (hq : q ∈ capBandBuf_S14 (R.static b)) :
+theorem band_not_offTube (b : (H.event i).RetainedBoundaryIndex)
+    (q : neckBuffer (R.static b).delta) (hq : q ∈ capBandBuf (R.static b)) :
     ((R.static b).neck.chart q : (H.event i).incoming.terminalRegularOpen).1 ∉
-      offTubeRetained_S14 (H.event i) := by
+      offTubeRetained (H.event i) := by
   rintro ⟨hnt, hret⟩
-  rw [static_chart_eq_S14 R b q] at hnt hret
-  set za : ℝ := lvl_S14 b * (1 + q.1.2) with hza
+  rw [static_chart_eq R b q] at hnt hret
+  set za : ℝ := lvl b * (1 + q.1.2) with hza
   have hq1 : q.1.2 ≤ 1 := hq.2
   have hbq := b.2
   have hb' : (H.event i).RetainedBoundary (b.1.1, b.1.2) := b.2
   have hos := R.one_retained_side b.1.1
-  have hxbuf := recenter_buf_S14 R b q
+  have hxbuf := recenter_buf R b q
   by_cases h2 : |za| ≤ 2
   · apply hnt
     have hz : za ∈ Icc (-2 : ℝ) 2 := abs_le.mp h2
-    exact mem_iUnion.mpr ⟨b.1.1, ⟨(q.1.1, ⟨za, hz⟩), tube_eq_chartPt_S14 R b.1.1 q.1.1 za hz⟩⟩
+    exact mem_iUnion.mpr ⟨b.1.1, ⟨(q.1.1, ⟨za, hz⟩), tube_eq_chartPt R b.1.1 q.1.1 za hz⟩⟩
   · rw [not_le] at h2
     cases hσ : b.1.2
-    · have hl : lvl_S14 b = -1 := by simp [lvl_S14, hσ]
+    · have hl : lvl b = -1 := by simp [lvl, hσ]
       have hza2 : 2 < za := by
         rcases lt_abs.mp h2 with h | h
         · exact h
         · exfalso; rw [hza, hl] at h; linarith
-      have := (seg_S14 R b.1.1 true q.1.1 za hxbuf (fun _ => by linarith) (by simp)).2 hret
+      have := (seg R b.1.1 true q.1.1 za hxbuf (fun _ => by linarith) (by simp)).2 hret
       rw [hσ] at hb'
       exact (hos.mp this) hb'
-    · have hl : lvl_S14 b = 1 := by simp [lvl_S14, hσ]
+    · have hl : lvl b = 1 := by simp [lvl, hσ]
       have hza2 : za < -2 := by
         rcases lt_abs.mp h2 with h | h
         · exfalso; rw [hza, hl] at h; linarith
         · linarith
-      have := (seg_S14 R b.1.1 false q.1.1 za hxbuf (by simp) (fun _ => by linarith)).2 hret
+      have := (seg R b.1.1 false q.1.1 za hxbuf (by simp) (fun _ => by linarith)).2 hret
       rw [hσ] at hb'
       exact (hos.mp hb') this
 
-def band_S14 (b : (H.event i).RetainedBoundaryIndex) :
+def band (b : (H.event i).RetainedBoundaryIndex) :
     Set (H.event i).incoming.terminalRegularOpen :=
-  (R.static b).neck.chart '' capBandBuf_S14 (R.static b)
+  (R.static b).neck.chart '' capBandBuf (R.static b)
 
 include R in
-theorem retained_boundary_unique_S14 (b b' : (H.event i).RetainedBoundaryIndex)
+theorem retained_boundary_unique (b b' : (H.event i).RetainedBoundaryIndex)
     (h : b.1.1 = b'.1.1) : b = b' := by
   obtain ⟨⟨α, σ⟩, hb⟩ := b
   obtain ⟨⟨α', σ'⟩, hb'⟩ := b'
@@ -223,29 +223,29 @@ theorem retained_boundary_unique_S14 (b b' : (H.event i).RetainedBoundaryIndex)
   subst this
   rfl
 
-theorem band_disjoint_S14 {b b' : (H.event i).RetainedBoundaryIndex} (hne : b ≠ b') :
-    Disjoint (band_S14 R b) (band_S14 R b') := by
+theorem band_disjoint {b b' : (H.event i).RetainedBoundaryIndex} (hne : b ≠ b') :
+    Disjoint (band R b) (band R b') := by
   rw [Set.disjoint_left]
   rintro _ ⟨q, _, rfl⟩ ⟨q', _, he⟩
   have hv := congrArg Subtype.val he
-  rw [static_chart_eq_S14 R b q, static_chart_eq_S14 R b' q'] at hv
+  rw [static_chart_eq R b q, static_chart_eq R b' q'] at hv
   by_cases hα : b.1.1 = b'.1.1
-  · exact hne (retained_boundary_unique_S14 R b b' hα)
-  · exact chartPt_ne_of_ne_S14 R hα hv.symm
+  · exact hne (retained_boundary_unique R b b' hα)
+  · exact chartPt_ne_of_ne R hα hv.symm
 
-theorem isCompact_band_S14 (b : (H.event i).RetainedBoundaryIndex) :
-    IsCompact (band_S14 R b) :=
-  (isCompact_capBandBuf_S14 (R.static b)).image (R.static b).neck.chart.continuous
+theorem isCompact_band (b : (H.event i).RetainedBoundaryIndex) :
+    IsCompact (band R b) :=
+  (isCompact_capBandBuf (R.static b)).image (R.static b).neck.chart.continuous
 
-theorem chartPt_congr_S14 (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) {z z' : ℝ}
+theorem chartPt_congr (α : (H.event i).transition.trace.tubes.Index) (y : Sphere 2) {z z' : ℝ}
     (h : (y, z) ∈ neckBuffer (R.delta α)) (h' : (y, z') ∈ neckBuffer (R.delta α)) (hz : z = z') :
-    chartPt_S14 R α y z h = chartPt_S14 R α y z' h' := by
+    chartPt R α y z h = chartPt R α y z' h' := by
   subst hz; rfl
 
-theorem cover_S14 (q : (H.stage i.succ).Carrier) :
-    (∃ z : (H.event i).old, z.1.1 ∉ tubeClosure_S14 (H.event i) ∧ (H.event i).oldOutput z = q) ∨
+theorem cover (q : (H.stage i.succ).Carrier) :
+    (∃ z : (H.event i).old, z.1.1 ∉ tubeClosure (H.event i) ∧ (H.event i).oldOutput z = q) ∨
     ∃ b : (H.event i).RetainedBoundaryIndex,
-      q ∈ (R.static b).inclusion '' ((R.static b).witness.collapse '' capBandDom_S14 (R.static b)) := by
+      q ∈ (R.static b).inclusion '' ((R.static b).witness.collapse '' capBandDom (R.static b)) := by
   classical
   let tr := (H.event i).transition.trace
   have hex := tr.capping.exhaustive
@@ -257,17 +257,17 @@ theorem cover_S14 (q : (H.stage i.succ).Carrier) :
   rcases hmem with ⟨x, hx⟩ | hmem
   · have hxq : tr.presentation (tr.capping.coreInclusion x) = Sum.inl q := hpres _ hx.symm
     have hxret : x ∈ tr.retainedCore := ⟨q, hxq⟩
-    by_cases ht : x.1 ∈ tubeClosure_S14 (H.event i)
+    by_cases ht : x.1 ∈ tubeClosure (H.event i)
     · right
       obtain ⟨α, ⟨y, ⟨zz, hz⟩⟩, hxe⟩ := mem_iUnion.mp ht
-      have hxe' : x.1 = chartPt_S14 R α y zz (R.tube_in_buffer α (y, ⟨zz, hz⟩)) := by
-        rw [← tube_eq_chartPt_S14 R α y zz hz]; exact hxe.symm
+      have hxe' : x.1 = chartPt R α y zz (R.tube_in_buffer α (y, ⟨zz, hz⟩)) := by
+        rw [← tube_eq_chartPt R α y zz hz]; exact hxe.symm
       have h1 : 1 ≤ |zz| := by
         by_contra hlt
         rw [not_le, abs_lt] at hlt
         apply x.2
         exact mem_iUnion.mpr ⟨α, ⟨(y, ⟨zz, hz⟩), hlt, hxe⟩⟩
-      have hretP : x.1 ∈ retainedPts_S14 (H.event i) := ⟨x, hxret, rfl⟩
+      have hretP : x.1 ∈ retainedPts (H.event i) := ⟨x, hxret, rfl⟩
       let σ : Bool := decide (1 ≤ zz)
       have hσ1 : σ = true → 1 ≤ zz := fun h => by simpa [σ] using h
       have hσ2 : σ = false → zz ≤ -1 := by
@@ -276,35 +276,35 @@ theorem cover_S14 (q : (H.stage i.succ).Carrier) :
         rcases le_or_gt 0 zz with h0 | h0
         · rw [abs_of_nonneg h0] at h1; exact absurd h1 this
         · rw [abs_of_neg h0] at h1; linarith
-      have hseg := seg_S14 R α σ y zz (R.tube_in_buffer α (y, ⟨zz, hz⟩)) hσ1 hσ2
+      have hseg := seg R α σ y zz (R.tube_in_buffer α (y, ⟨zz, hz⟩)) hσ1 hσ2
       have hb : (H.event i).RetainedBoundary (α, σ) := hseg.2 (hxe' ▸ hretP)
       let b : (H.event i).RetainedBoundaryIndex := ⟨(α, σ), hb⟩
-      have hlvl : lvl_S14 b * zz ≥ 1 := by
+      have hlvl : lvl b * zz ≥ 1 := by
         by_cases hs : σ = true
-        · have : lvl_S14 b = 1 := by simp [lvl_S14, b, hs]
+        · have : lvl b = 1 := by simp [lvl, b, hs]
           rw [this]; linarith [hσ1 hs]
         · have hs' : σ = false := by simpa using hs
-          have : lvl_S14 b = -1 := by simp [lvl_S14, b, hs']
+          have : lvl b = -1 := by simp [lvl, b, hs']
           rw [this]; linarith [hσ2 hs']
-      have hlvl2 : lvl_S14 b * zz ≤ 2 := by
-        have habs : |lvl_S14 b * zz| = |zz| := by rw [abs_mul, abs_lvl_S14, one_mul]
+      have hlvl2 : lvl b * zz ≤ 2 := by
+        have habs : |lvl b * zz| = |zz| := by rw [abs_mul, abs_lvl, one_mul]
         have : |zz| ≤ 2 := abs_le.mpr hz
         rw [← habs] at this
         exact (abs_le.mp this).2
-      have hδ1 := one_lt_inv_delta_S14 (R.static b)
+      have hδ1 := one_lt_inv_delta (R.static b)
       let x' : neckRetainedCollar (R.static b).delta :=
-        ⟨(y, lvl_S14 b * zz - 1), by linarith, by linarith⟩
+        ⟨(y, lvl b * zz - 1), by linarith, by linarith⟩
       have hx'buf : x'.1 ∈ neckBuffer (R.static b).delta := by
         have := inv_pos.mpr (R.static b).neck.delta_pos
         exact ⟨by have := x'.2.1; linarith, by have := x'.2.2; linarith⟩
       have hpt : ((R.static b).retainedPoint x').1.1 = x.1 := by
         rw [(R.static b).retained_point_eq x' hx'buf]
-        have := static_chart_eq_S14 R b ⟨x'.1, hx'buf⟩
+        have := static_chart_eq R b ⟨x'.1, hx'buf⟩
         rw [this, hxe']
-        apply chartPt_congr_S14
-        have := lvl_sq_S14 b
-        change lvl_S14 b * (1 + (lvl_S14 b * zz - 1)) = zz
-        calc lvl_S14 b * (1 + (lvl_S14 b * zz - 1)) = (lvl_S14 b * lvl_S14 b) * zz := by ring
+        apply chartPt_congr
+        have := lvl_sq b
+        change lvl b * (1 + (lvl b * zz - 1)) = zz
+        calc lvl b * (1 + (lvl b * zz - 1)) = (lvl b * lvl b) * zz := by ring
           _ = zz := by rw [this, one_mul]
       have hxx : ((R.static b).retainedPoint x').1 = x := Subtype.ext hpt
       have hre := (R.static b).retained_eq x'
@@ -313,8 +313,8 @@ theorem cover_S14 (q : (H.stage i.succ).Carrier) :
         Sum.inl.inj hre
       refine ⟨b, ?_⟩
       rw [hqe]
-      exact ⟨_, retained_mem_collapse_image_S14 (R.static b) x' (by
-        change lvl_S14 b * zz - 1 ≤ 1; linarith), rfl⟩
+      exact ⟨_, retained_mem_collapse_image (R.static b) x' (by
+        change lvl b * zz - 1 ≤ 1; linarith), rfl⟩
     · left
       have hxold : x ∈ (H.event i).old := (H.event i).old_contains_outside x hxret (fun α hα => by
         obtain ⟨w, _, hw⟩ := hα
@@ -357,6 +357,6 @@ theorem cover_S14 (q : (H.stage i.succ).Carrier) :
     have hqe : q = (R.static ⟨b', hb⟩).inclusion ((R.static ⟨b', hb⟩).witness.cap p) :=
       Sum.inl.inj hcap
     rw [hqe]
-    exact ⟨_, range_cap_subset_collapse_image_S14 (R.static ⟨b', hb⟩) (mem_range_self p), rfl⟩
+    exact ⟨_, range_cap_subset_collapse_image (R.static ⟨b', hb⟩) (mem_range_self p), rfl⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

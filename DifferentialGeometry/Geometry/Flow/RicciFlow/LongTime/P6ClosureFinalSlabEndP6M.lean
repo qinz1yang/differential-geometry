@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFinalSlabP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureFinalSlabMainP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingClosure
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -62,7 +64,7 @@ theorem false_of_selection_finalSlab_final_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -148,24 +150,24 @@ theorem false_of_selection_finalSlab_final_P6M :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_finalSlab_slice_P6M.{u}
+    false_of_selection_finalSlab_slice.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
   intro P₀ g₀ Ctime phi hphi K t htl htK G hG D θcap qcan p₀ p δb ρb records yG hinit hrec hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hRt Kh hKh σ y R hσ hyG hRn r₀ hr₀ hRpos d hctrl
     Phi hPhi hpinchK Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 d.volume_ge
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq d.volume_ge
   subst hKh
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     fun n => (htl n).trans (htK n)
   have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
-  have hnc := hnc_window_final_P6M hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
+  have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_final_P6M hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := exists_spatialCanonicalWitness_of_canonical_control_terminal hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_final_P6M hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
+  have hgrad := ObservedHistory.hgrad hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist
   have hq2 : ∀ n, 2 * qcan n ≤ 4 * R n := fun n => by
     have h1 := hqR n
@@ -175,7 +177,7 @@ theorem false_of_selection_finalSlab_final_P6M :
     linarith
   have hqC : ∀ n, 4 * R n ≤ 4 * (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
-  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window_q_P6M
+  have hanchor0 := RetainedCoreHistory.hanchor0_of_closure_data_window_q
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
     (fun n => (K n).prefixAt_time_last _)
@@ -186,7 +188,7 @@ theorem false_of_selection_finalSlab_final_P6M :
     hnot hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ hRpos d hctrl hPhi
     hpinchK Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
 
-theorem false_of_selection_finalSlab_main_P6M :
+theorem false_of_selection_finalSlab_main :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -229,7 +231,7 @@ theorem false_of_selection_finalSlab_main_P6M :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -310,7 +312,7 @@ theorem false_of_selection_finalSlab_main_P6M :
   intro P₀ g₀ Ctime phi hphi K t htl htK G hG D θcap qcan p₀ p δb ρb records yG hinit hrec hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hRt Kh hKh σ y R hσ hyG hRn r₀ hr₀ hRpos d hctrl
     Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841_P6M d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
   exact hB' hC1 hC2 hCt hphi htl htK hG hinit hrec hqcan hpar hscale hθcap hpinch hslab hderG hqR
     hnot hRt Kh hKh σ y R hσ hyG hRn hr₀ hRpos d hctrl hPhi hpinchK Tn aSeed haT hsT has pT
     seedTrace L hL hgood hwin hdist hslice hsel

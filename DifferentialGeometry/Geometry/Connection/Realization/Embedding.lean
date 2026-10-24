@@ -8,8 +8,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

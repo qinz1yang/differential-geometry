@@ -4,7 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Tactic
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 set_option autoImplicit false
@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem hasGeodesicEquationAt_congr_S92 {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M} {t : ℝ}
+theorem hasGeodesicEquationAt_congr {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M} {t : ℝ}
     (h : γ' =ᶠ[𝓝 t] γ) (hg : HasGeodesicEquationAt (I := I) g γ t) :
     HasGeodesicEquationAt (I := I) g γ' t := by
   obtain ⟨v, a, h1, h2, h3, h4⟩ := hg
@@ -43,7 +43,7 @@ theorem hasGeodesicEquationAt_congr_S92 {g : SmoothRiemannianMetric I M} {γ γ'
   · rw [hγt]; exact h4
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem chartRepAt_congr_S92 {γ γ' : ℝ → M} {V : ∀ s, TangentSpace I (γ s)}
+theorem chartRepAt_congr {γ γ' : ℝ → M} {V : ∀ s, TangentSpace I (γ s)}
     {V' : ∀ s, TangentSpace I (γ' s)} {t : ℝ}
     (hγ : γ' =ᶠ[𝓝 t] γ) (hV : ∀ᶠ s in 𝓝 t, (V' s : E) = (V s : E)) :
     chartRepAt (I := I) γ' V' t =ᶠ[𝓝 t] chartRepAt (I := I) γ V t := by
@@ -59,12 +59,12 @@ theorem chartRepAt_congr_S92 {γ γ' : ℝ → M} {V : ∀ s, TangentSpace I (γ
   exact gen _ _ hs _ _ hVs
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem covDerivAlong_congr_S92 {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M}
+theorem covDerivAlong_congr {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M}
     {V : ∀ s, TangentSpace I (γ s)} {V' : ∀ s, TangentSpace I (γ' s)} {t : ℝ}
     (hγ : γ' =ᶠ[𝓝 t] γ) (hV : ∀ᶠ s in 𝓝 t, (V' s : E) = (V s : E)) :
     (covDerivAlong (I := I) g γ' V' t : E) = (covDerivAlong (I := I) g γ V t : E) := by
   have hγt : γ' t = γ t := hγ.self_of_nhds
-  have hrep := chartRepAt_congr_S92 (I := I) hγ hV
+  have hrep := chartRepAt_congr (I := I) hγ hV
   have hcurve : chartCurve (I := I) (γ t) γ' =ᶠ[𝓝 t] chartCurve (I := I) (γ t) γ :=
     hγ.mono fun s hs => by simp [chartCurve, hs]
   have key : ∀ (a b : M) (e : a = b) (X : E),
@@ -80,7 +80,7 @@ theorem covDerivAlong_congr_S92 {g : SmoothRiemannianMetric I M} {γ γ' : ℝ �
   rw [hrep'.deriv_eq, hrep'.eq_of_nhds, hcurve.deriv_eq, hcurve.eq_of_nhds]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tangent_trivialization_open_S92
+theorem tangent_trivialization_open
     (U : TopologicalSpace.Opens M) (a x : U)
     (hx : (x : M) ∈ (chartAt H (a : M)).source) :
     (trivializationAt E (TangentSpace I (M := U)) a).continuousLinearMapAt ℝ x =
@@ -94,7 +94,7 @@ theorem tangent_trivialization_open_S92
     tangentCoordChange_opens x a x (mem_chart_source H (x : M))]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem chartRepAt_open_S92 (U : TopologicalSpace.Opens M) (γ : ℝ → U)
+theorem chartRepAt_open (U : TopologicalSpace.Opens M) (γ : ℝ → U)
     (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) (hγ : ContinuousAt γ t) :
     chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
       chartRepAt (I := I) (Subtype.val ∘ γ) (fun s => V s) t := by
@@ -102,6 +102,6 @@ theorem chartRepAt_open_S92 (U : TopologicalSpace.Opens M) (γ : ℝ → U)
     (continuous_subtype_val.continuousAt.comp hγ).eventually
       ((chartAt H (γ t : M)).open_source.mem_nhds (mem_chart_source H (γ t : M)))
   filter_upwards [hn] with s hs
-  exact congrArg (fun L => L (V s)) (tangent_trivialization_open_S92 U (γ t) (γ s) hs)
+  exact congrArg (fun L => L (V s)) (tangent_trivialization_open U (γ t) (γ s) hs)
 
 end DifferentialGeometry.RicciFlow.LongTime

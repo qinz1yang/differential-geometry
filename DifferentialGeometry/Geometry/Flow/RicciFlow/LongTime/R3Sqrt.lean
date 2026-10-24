@@ -15,12 +15,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem sqrt_normSq0S_defect0_le_S98 {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := M) D)
+theorem sqrt_normSq0S_defect0_le {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := M) D)
     (h : SmoothRiemannianMetric (𝓡 3) M) (r : ℝ) (x : M) {c : ℝ} (hc : 0 ≤ c)
     (hq : ∀ w : TangentSpace (𝓡 3) x,
       |(S.base.metric r).inner x w w + 2 * r * ricciTensor (S.base.metric r) x w w| ≤
         c * h.inner x w w) :
-    Real.sqrt (normSq0S h x 2 (defectJet_S57 S h 0 r x)) ≤ 3 * c := by
+    Real.sqrt (normSq0S h x 2 (defectJet S h 0 r x)) ≤ 3 * c := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) h x
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
@@ -28,35 +28,82 @@ theorem sqrt_normSq0S_defect0_le_S98 {D : RealTimeInterval} (S : SolutionOn (I :
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  let : Bundle.RiemannianBundle (TangentSpace (𝓡 3) : M → Type _) := ⟨h.toRiemannianMetric⟩
+  let : NormedAddCommGroup (TangentSpace (𝓡 3) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := fun y : M => TangentSpace (𝓡 3) y) x
+  let : InnerProductSpace ℝ (TangentSpace (𝓡 3) x) :=
+    Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace (𝓡 3) y) x
+  have hinner : ∀ u v : TangentSpace (𝓡 3) x, (inner ℝ u v : ℝ) = h.inner x u v :=
+    fun _ _ => rfl
+  have hon : Orthonormal ℝ (fun i => basis i) := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [hinner]
+    exact hON i j
+  have hsp : ⊤ ≤ Submodule.span ℝ (Set.range basis) := le_of_eq basis.span_eq.symm
+  let ob : OrthonormalBasis (Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x))) ℝ
+      (TangentSpace (𝓡 3) x) := OrthonormalBasis.mk hon hsp
+  have hob : (⇑ob : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) → TangentSpace (𝓡 3) x) = basis :=
+    OrthonormalBasis.coe_mk hon hsp
+  let B : LinearMap.BilinForm ℝ (TangentSpace (𝓡 3) x) :=
+    LinearMap.mk₂ ℝ
+      (fun v w => (S.base.metric r).inner x v w + 2 * r * ricciTensor (S.base.metric r) x v w)
+      (fun v v' w => by simp only [map_add, add_apply]; ring)
+      (fun a v w => by simp only [map_smul, smul_apply, smul_eq_mul]; ring)
+      (fun v w w' => by simp only [map_add]; ring)
+      (fun a v w => by simp only [map_smul]; ring)
   have hp := fun v w : TangentSpace (𝓡 3) x => (S.base.metric r).symm x v w
   have hR := fun v w : TangentSpace (𝓡 3) x => ricciTensor_symm (S.base.metric r) x v w
-  have hh := fun v w : TangentSpace (𝓡 3) x => h.symm x v w
-  have key := sqrt_normSq0S_le_card_of_component_bound (I := 𝓡 3) h x 2 basis hinv
-    (defectJet_S57 S h 0 r x) c hc (fun slots => by
-      rw [component0S_apply, defectJet0_apply_S91]
-      by_cases hij : slots 0 = slots 1
-      · have e := hq (basis (slots 0))
-        have g1 : h.inner x (basis (slots 0)) (basis (slots 0)) = 1 := by simp [hON]
-        rw [g1, mul_one] at e
-        simpa [hij] using e
-      · refine abs_basis_le_of_quad_S91
-          (fun v w : TangentSpace (𝓡 3) x => (S.base.metric r).inner x v w +
-            2 * r * ricciTensor (S.base.metric r) x v w) (fun v w : TangentSpace (𝓡 3) x => h.inner x v w) ?_ hh ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-          hq _ _ (by simp [hON]) (by simp [hON]) (by simp [hON, hij])
-        · intro v w; rw [hp v w, hR v w]
-        · intro u v w; simp only [map_add, _root_.add_apply]; ring
-        · intro u v w; simp only [map_add]; ring
-        · intro u v w; simp only [map_sub, _root_.sub_apply]; ring
-        · intro u v w; simp only [map_sub]; ring
-        · intro u v w; simp only [map_add, _root_.add_apply]
-        · intro u v w; simp only [map_add]
-        · intro u v w; simp only [map_sub, _root_.sub_apply]
-        · intro u v w; simp only [map_sub])
-  have hcard : (Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x))) : ℝ) = 9 := by
-    rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, hdim]; norm_num
-  rw [hcard] at key
-  have h9 : Real.sqrt 9 = 3 := by
-    rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rwa [h9] at key
+  have hBs : LinearMap.BilinForm.IsSymm B := by
+    refine ⟨fun v w => ?_⟩
+    simp only [B, LinearMap.mk₂_apply]
+    rw [hp v w, hR v w]
+  have hqB : ∀ w : TangentSpace (𝓡 3) x, |B w w| ≤ c * inner ℝ w w := by
+    intro w
+    simpa only [B, LinearMap.mk₂_apply, hinner] using hq w
+  have hsum := LinearMap.BilinForm.sum_sq_le_card_sq_of_quadratic_bound B hBs hc hqB ob
+  have hcomp : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+      component0S basis (defectJet S h 0 r x) slots =
+        B (basis (slots 0)) (basis (slots 1)) := by
+    intro slots
+    rw [component0S_apply, defectJet0_apply]
+    change (S.base.metric r).inner x (basis (slots 0)) (basis (slots 1)) +
+      2 * r * ricciTensor (S.base.metric r) x (basis (slots 0)) (basis (slots 1)) =
+      B (basis (slots 0)) (basis (slots 1))
+    simp only [B, LinearMap.mk₂_apply]
+  have hdouble : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+        (component0S basis (defectJet S h 0 r x) slots) ^ 2) =
+      ∑ i, ∑ j, (B (basis i) (basis j)) ^ 2 := by
+    simp_rw [hcomp]
+    rw [show (∑ i, ∑ j, (B (basis i) (basis j)) ^ 2) =
+        ∑ p : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) ×
+            Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+          (B (basis p.1)) (basis p.2) ^ 2 from
+      (Fintype.sum_prod_type (fun p : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) ×
+          Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) =>
+        (B (basis p.1)) (basis p.2) ^ 2)).symm]
+    refine Fintype.sum_equiv (finTwoArrowEquiv (Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) _ _ ?_
+    intro slots
+    rfl
+  have hcompSum : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+        (component0S basis (defectJet S h 0 r x) slots) ^ 2) ≤
+      ((Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c) ^ 2 := by
+    rw [hdouble]
+    simpa only [hob] using hsum
+  have hcard : (Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) = 3 := by
+    rw [hdim]; norm_num
+  have hbound : Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+        (component0S basis (defectJet S h 0 r x) slots) ^ 2) ≤ 3 * c := by
+    calc
+      Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+          (component0S basis (defectJet S h 0 r x) slots) ^ 2)
+          ≤ Real.sqrt (((Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c) ^ 2) :=
+            Real.sqrt_le_sqrt hcompSum
+      _ = (Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c :=
+            Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hc)
+      _ = 3 * c := by rw [hcard]
+  rw [normSq0S_identity_eq_sum_sq (I := 𝓡 3) h x 2 basis hinv (defectJet S h 0 r x)]
+  exact hbound
 
 end DifferentialGeometry.RicciFlow.LongTime

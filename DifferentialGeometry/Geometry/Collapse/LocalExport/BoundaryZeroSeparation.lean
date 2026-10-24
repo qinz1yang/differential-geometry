@@ -27,7 +27,7 @@ theorem exists_boundary_curvature_scale_buffer :
       ∀ {n w' : ℝ}, 3 ≤ n → w₀ * (16 * n ^ 4) ≤ 1 → n⁻¹ ≤ w' →
       ∀ ρ : W.Carrier → ℝ, (∀ p, ρ p ≤ 2 * firstVolumeScale g p w') →
       ∀ p, ENNReal.ofReal (n * ρ p) < curvatureRadius g p := by
-  obtain ⟨δStar, hδStar, h4⟩ := bsa04_row
+  obtain ⟨δStar, hδStar, h4⟩ := standing_inequality_and_derivative_bounds
   refine ⟨δStar, hδStar, ?_⟩
   intro P hK hw₀ hδ n w' hn hδn hw' ρ hρ p
   have hn0 : 0 < n := by linarith
@@ -219,7 +219,7 @@ theorem BoundaryExportPacket.zeroModelFamily_disjoint_collar_blocks
   rw [F.zero_center z hz] at hsub
   have hsub' : tsupport (fun x => annularCutoff cutoffProfile ((F.zero z hz).radial x)) ⊆
       Metric.ball z (F.zero z hz).radius :=
-    hsub.trans (Metric.ball_subset_ball (by nlinarith [(F.zero z hz).radius_pos]))
+    hsub.trans (_root_.Metric.ball_subset_ball (by nlinarith [(F.zero z hz).radius_pos]))
   exact hballs.mono_left (hsub'.trans fun x hx =>
     mem_iUnion.mpr ⟨z, mem_iUnion.mpr ⟨hz, hx⟩⟩)
 

@@ -25,19 +25,19 @@ theorem egp04_edgeB_value_ofClosedC14_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-      (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V vs ζ Λz),
       σ⁻¹ ≤ Lmax → b ≤ η → 3 * b ≤ σ → b * (2 * (20 * Δ + 1)) ≤ 1 → b < 1 / 1000000 →
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
       μ * Δ < θ / 100 →
       ∀ (i : X) (hi : i ∈ P.edge.centres) (j : X) (hj : j ∈ P.edge.centres),
-      (tsupport ((LocalPacketsOnBF.ofClosedC14 P).edgeB.cutoff_BAUGA j) ∩
+      (tsupport ((LocalPacketsOnBF.ofClosedC14 P).edgeB.cutoff j) ∩
         ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
         |ρ j / ρ i * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 j hj x -
           (a * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 i hi x +
             ρ j / ρ i * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 j hj i)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := egp04_edgeB_value_BEC hθ hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   exact h (LocalPacketsOnBF.ofClosedC14 P).toLocalPacketsOnB

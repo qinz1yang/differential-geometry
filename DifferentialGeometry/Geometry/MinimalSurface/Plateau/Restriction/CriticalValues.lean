@@ -8,7 +8,7 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_pair_critical_values_away_trace
+theorem IMS03Embeddedness.ConsumerAudit.proper_restriction_pair_critical_values_away_trace
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]

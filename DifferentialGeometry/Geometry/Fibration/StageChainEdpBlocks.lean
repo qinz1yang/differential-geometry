@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.FreezeScale
 import DifferentialGeometry.Geometry.Fibration.StageChain
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 
 set_option autoImplicit false
 
@@ -42,28 +43,8 @@ theorem mvfderiv_congr_EDPE {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f') :
 
 end Calculus
 
-theorem proj_planeAxis_EDPE (t : ℝ) : EuclideanSpace.proj (0 : Fin 2) (planeAxis t) = t := by
+theorem proj_planeAxis (t : ℝ) : EuclideanSpace.proj (0 : Fin 2) (planeAxis t) = t := by
   simp [planeAxis_apply]
-
-theorem norm_proj_blockVector_le_EDPE {κ : Type*} [Fintype κ] (t : κ)
-    (y : BlockSpace (fun _ : κ => ℝ²)) :
-    |EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)| ≤ ‖y‖ := by
-  have h1 : ‖EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)‖ ≤
-      ‖blockVectorCLM (V := fun _ : κ => ℝ²) t y‖ := by
-    have := (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).le_opNorm
-      (blockVectorCLM (V := fun _ : κ => ℝ²) t y)
-    refine this.trans ?_
-    have hn : ‖(EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ)‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
-      rw [one_mul]
-      simpa using PiLp.norm_apply_le v (0 : Fin 2)
-    calc _ ≤ 1 * ‖blockVectorCLM (V := fun _ : κ => ℝ²) t y‖ :=
-          mul_le_mul_of_nonneg_right hn (norm_nonneg _)
-      _ = _ := one_mul _
-  have h2 := (blockVectorCLM (V := fun _ : κ => ℝ²) t).le_opNorm y
-  have h3 := norm_blockVectorCLM_le (V := fun _ : κ => ℝ²) t
-  rw [Real.norm_eq_abs] at h1
-  nlinarith [norm_nonneg y, norm_nonneg (blockVectorCLM (V := fun _ : κ => ℝ²) t)]
 
 section
 
@@ -87,7 +68,7 @@ private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : �
     (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf' W
   simp only [ContinuousLinearMap.comp_apply] at h1 h2
   rw [h1, h2, ← map_sub, ← map_sub]
-  exact norm_proj_blockVector_le_EDPE i _
+  exact abs_proj_blockVector_le i _
 
 end
 
@@ -121,7 +102,7 @@ local instance instMetricC_EDPE
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem globalMap_heightAxis_EDPE
+theorem globalMap_heightAxis
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (p : X) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
@@ -129,38 +110,38 @@ theorem globalMap_heightAxis_EDPE
       cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p := by
   change EuclideanSpace.proj (0 : Fin 2) ((ρ p * cgpEdgeMarker P.toLocalChartFamily p) •
     planeAxis (cgpHeight P.toLocalChartFamily p)) = _
-  rw [map_smul, proj_planeAxis_EDPE, smul_eq_mul, cgpHeight]
+  rw [map_smul, proj_planeAxis, smul_eq_mul, cgpHeight]
   have := hρ p
   field_simp
 
-theorem globalMap_edgeAxis_EDPE
+theorem globalMap_edgeAxis
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset) (p : X) :
     EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j
         (cgpGlobalMap P.toLocalChartFamily P.zero p)) =
       ρ j.1 * P.edge.cutoff j.1 p * P.edge.coord j.1 p := by
-  rw [(gafEdge_block_GAF2 P.toLocalChartFamily P.zero j p).1, map_smul, proj_planeAxis_EDPE,
+  rw [(gafEdge_block P.toLocalChartFamily P.zero j p).1, map_smul, proj_planeAxis,
     smul_eq_mul]
 
-theorem edge_cutoff_eq_one_EDPE
+theorem edge_cutoff_eq_one
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
     (hη : |P.edge.coord j p| < 8 * Δ) (ht : P.edge.smoothing p / ρ p ≤ 8 * Δ) :
     P.edge.cutoff j p = 1 := by
-  rw [cgp01_edge_identity P.toLocalChartFamily hj hp hη hΔ]
+  rw [edge_identity P.toLocalChartFamily hj hp hη hΔ]
   have h0 : cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) = 0 := by
     refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
     rw [cgpHeight, div_le_iff₀ hΔ]
     linarith
   rw [h0, sub_zero]
 
-theorem edgeMarker_eq_one_EDPE
+theorem edgeMarker_eq_one
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
     (hη : |P.edge.coord j p| < 8 * Δ) (ht3 : 3 / 10 * Δ ≤ P.edge.smoothing p / ρ p)
     (ht : P.edge.smoothing p / ρ p ≤ 8 * Δ) :
     cgpEdgeMarker P.toLocalChartFamily p = 1 := by
-  have hζ := edge_cutoff_eq_one_EDPE P hΔ hj hp hη ht
+  have hζ := edge_cutoff_eq_one P hΔ hj hp hη ht
   have hsum : 1 ≤ cgpEdgeSum P.toLocalChartFamily p := by
     unfold cgpEdgeSum
     have hjF : j ∈ P.edge.finite_centres.toFinset := (Set.Finite.mem_toFinset _).mpr hj
@@ -183,7 +164,7 @@ theorem edgeMarker_eq_one_EDPE
   rw [cgpEdgeMarker, hH, one_mul]
   exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
 
-theorem isOpen_edgeBand_EDPE
+theorem isOpen_edgeBand
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.edge.centres) (a a' c' : ℝ) :
     IsOpen {p | p ∈ ball j (100 * Δ * ρ j) ∧ |P.edge.coord j p| < a ∧
@@ -197,7 +178,7 @@ theorem isOpen_edgeBand_EDPE
   simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt]
   tauto
 
-theorem scale_ratio_ball_EDPE
+theorem scale_ratio_ball
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) {j p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) :
     |ρ p / ρ j - 1| ≤ 100 * Δ * Λ := by
@@ -237,7 +218,7 @@ local instance instMetricC_EDPE'
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem accuracy_order_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem accuracy_order (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     0 < c 0 ∧ c 0 < c 1 ∧ c 1 < c 2 := by
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
   obtain ⟨hΞ₀, hS₀, -, -⟩ := hnum 0
@@ -277,17 +258,17 @@ theorem final_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   exact (((EuclideanSpace.proj (0 : Fin 2)).comp
     (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE).div_const _
 
-theorem heightAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
+theorem heightAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) -
         cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p| < c 2 * ρ p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) <
         P.edge.smoothing p + c 2 * ρ p := by
-  have hb := norm_proj_blockVector_le_EDPE (cgpEdgeTag P.toLocalChartFamily P.zero)
+  have hb := abs_proj_blockVector_le (cgpEdgeTag P.toLocalChartFamily P.zero)
     (C.E p - cgpGlobalMap P.toLocalChartFamily P.zero p)
   have herr := C.stage_error_lt.2.2 p
   have h1 : |EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) -
       cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p| < c 2 * ρ p := by
-    rw [← globalMap_heightAxis_EDPE P p, ← map_sub, ← map_sub]
+    rw [← globalMap_heightAxis P p, ← map_sub, ← map_sub]
     exact lt_of_le_of_lt hb herr
   refine ⟨h1, ?_⟩
   have hz := cgpEdgeMarker_mem_Icc P.toLocalChartFamily p
@@ -297,7 +278,7 @@ theorem heightAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have := (abs_lt.mp h1).2
   linarith
 
-theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edgeAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) -
         ρ j.1 * P.edge.cutoff j.1 p * P.edge.coord j.1 p| < c 2 * ρ p ∧
@@ -309,16 +290,16 @@ theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
             ρ j.1 - P.edge.coord j.1 p| < 5 / 4 * c 2) := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
-  have hb := norm_proj_blockVector_le_EDPE (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
+  have hb := abs_proj_blockVector_le (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
     (C.E p - cgpGlobalMap P.toLocalChartFamily P.zero p)
   have herr := C.stage_error_lt.2.2 p
   have h1 : |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) -
       ρ j.1 * P.edge.cutoff j.1 p * P.edge.coord j.1 p| < c 2 * ρ p := by
-    rw [← globalMap_edgeAxis_EDPE P j p, ← map_sub, ← map_sub]
+    rw [← globalMap_edgeAxis P j p, ← map_sub, ← map_sub]
     exact lt_of_le_of_lt hb herr
   refine ⟨h1, fun hp hη ht => ?_⟩
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  have hζ := edge_cutoff_eq_one_EDPE P hΔ0 hj hp hη ht
+  have hζ := edge_cutoff_eq_one P hΔ0 hj hp hη ht
   rw [hζ, mul_one] at h1
   have hrj := hρ j.1
   have hrw : EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) /
@@ -332,8 +313,8 @@ theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     calc _ < c 2 * ρ p := h1
       _ = c 2 * (ρ p / ρ j.1) * ρ j.1 := by field_simp
   refine ⟨h2, lt_of_lt_of_le h2 ?_⟩
-  have hq := scale_ratio_ball_EDPE P hΛ hp
-  have hc := (C.accuracy_order_EDPE)
+  have hq := scale_ratio_ball P hΛ hp
+  have hc := (C.accuracy_order)
   have hq1 : ρ p / ρ j.1 ≤ 5 / 4 := by
     have := (abs_le.mp hq).2
     nlinarith
@@ -341,14 +322,14 @@ theorem edgeAxis_value_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have := mul_le_mul_of_nonneg_left hq1 hc2
   linarith
 
-theorem globalMap_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem globalMap_smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       (cgpGlobalMap P.toLocalChartFamily P.zero) := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
-  exact cgp01_rowE P.toLocalChartFamilyE P.zero hΛ (by linarith) hμ hτ hΔΛ (by linarith)
+  exact rowE P.toLocalChartFamilyE P.zero hΛ (by linarith) hμ hτ hΔΛ (by linarith)
 
-theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem derivative (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ Hd : ℝ, Hd < c 2 ∧
       (∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
         |mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
@@ -376,7 +357,7 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one C.std.2.1
   obtain ⟨Hd, hHd, hder⟩ := C.stage_derivative_lt.2.2
   have hE := C.stage_smooth.2.2
-  have hF := C.globalMap_smooth_EDPE
+  have hF := C.globalMap_smooth
   have hA : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
       |mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
           (gafHeightVector P.toLocalChartFamily P.zero (C.E y))) p W -
@@ -402,11 +383,11 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have hAfun : (fun y => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (cgpGlobalMap P.toLocalChartFamily P.zero y))) =
       fun y => cgpEdgeMarker P.toLocalChartFamily y * P.edge.smoothing y :=
-    funext fun y => globalMap_heightAxis_EDPE P y
+    funext fun y => globalMap_heightAxis P y
   have hUfun : ∀ j : P.edge.finite_centres.toFinset, (fun y => EuclideanSpace.proj (0 : Fin 2)
       (gafEdgeVector P.toLocalChartFamily P.zero j (cgpGlobalMap P.toLocalChartFamily P.zero y))) =
       fun y => ρ j.1 * P.edge.cutoff j.1 y * P.edge.coord j.1 y :=
-    fun j => funext fun y => globalMap_edgeAxis_EDPE P j y
+    fun j => funext fun y => globalMap_edgeAxis P j y
   refine ⟨Hd, hHd, fun p W => ?_, fun j p W => ?_, fun j p hp hη ht3 ht8 W => ?_,
     fun j p hp hη ht8 W => ?_⟩
   · rw [← hAfun]
@@ -414,21 +395,21 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   · rw [← hUfun j]
     exact hU j p W
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    have hopen := isOpen_edgeBand_EDPE P hj (8 * Δ) (3 / 10 * Δ) (8 * Δ)
+    have hopen := isOpen_edgeBand P hj (8 * Δ) (3 / 10 * Δ) (8 * Δ)
     have hev : (fun y => cgpEdgeMarker P.toLocalChartFamily y * P.edge.smoothing y) =ᶠ[𝓝 p]
         P.edge.smoothing := by
       filter_upwards [hopen.mem_nhds ⟨hp, hη, ht3, ht8⟩] with y hy
-      rw [edgeMarker_eq_one_EDPE P hΔ0 hj hy.1 hy.2.1 hy.2.2.1.le hy.2.2.2.le, one_mul]
+      rw [edgeMarker_eq_one P hΔ0 hj hy.1 hy.2.1 hy.2.2.1.le hy.2.2.2.le, one_mul]
     rw [← mvfderiv_congr_EDPE hev, ← hAfun]
     exact hA p W
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    have hopen := isOpen_edgeBand_EDPE P hj (8 * Δ) (-1) (8 * Δ)
+    have hopen := isOpen_edgeBand P hj (8 * Δ) (-1) (8 * Δ)
     have ht0 : (-1 : ℝ) < P.edge.smoothing p / ρ p :=
       lt_of_lt_of_le (by norm_num) (div_nonneg (P.edge.smoothing_nonneg p) (hρ p).le)
     have hev : (fun y => ρ j.1 * P.edge.cutoff j.1 y * P.edge.coord j.1 y) =ᶠ[𝓝 p]
         fun y => ρ j.1 * P.edge.coord j.1 y := by
       filter_upwards [hopen.mem_nhds ⟨hp, hη, ht0, ht8⟩] with y hy
-      rw [edge_cutoff_eq_one_EDPE P hΔ0 hj hy.1 hy.2.1 hy.2.2.2.le, mul_one]
+      rw [edge_cutoff_eq_one P hΔ0 hj hy.1 hy.2.1 hy.2.2.2.le, mul_one]
     have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.edge.coord j.1) p :=
       ((P.edge.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hp)).mdifferentiableAt
         (by simp)
@@ -438,12 +419,12 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE)
           p).mdifferentiableAt (by simp)
     have h1 := hU j p W
-    rw [hUfun j, mvfderiv_congr_EDPE hev, mvfderiv_const_mul _ _ hηd] at h1
-    rw [mvfderiv_div_const_FC19 hud, sqrt_inv_sq_mul_FC19 (hρ j.1)]
+    rw [hUfun j, mvfderiv_congr_EDPE hev, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
+    rw [mvfderiv_div_const hud, sqrt_inv_sq_mul (hρ j.1)]
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 
-theorem low_branch_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :
+theorem low_branch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :
     (∀ p, P.edge.smoothing p / ρ p ≤ 7 / 2 * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p < 4 * Δ) ∧
@@ -456,14 +437,14 @@ theorem low_branch_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 10
       {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ} := by
   obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order_EDPE
+  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order
   have key : ∀ p (k k' : ℝ), P.edge.smoothing p / ρ p ≤ k * Δ →
       k * Δ + c 2 ≤ k' * Δ * (1 - c 2) → 0 ≤ k' * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p < k' * Δ := by
     intro p k k' ht hk hk'
     have hrp := hρ p
-    have hA := (C.heightAxis_value_EDPE p).2
+    have hA := (C.heightAxis_value p).2
     have hs := (C.scale_pos p).1
     have hs' : (1 - c 2) * ρ p < C.scale p := by
       have := (abs_lt.mp hs).1

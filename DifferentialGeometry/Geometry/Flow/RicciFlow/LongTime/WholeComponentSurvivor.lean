@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurvivorJP6ST3
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem image_connectedComponent_of_subset_source_P6ST3 {M N : Type u} [TopologicalSpace M]
+theorem image_connectedComponent_of_subset_source {M N : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [CompactSpace M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [T2Space N] (e : PartialDiffeomorph I3 I3 M N ∞) {x : M}
     (h : connectedComponent x ⊆ e.source) :
@@ -34,7 +36,7 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem wholeComponent_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old)) :
     ∃ J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
@@ -48,23 +50,23 @@ theorem wholeComponent_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Car
         Nonempty (MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
           (fun _ => E.outputMetric) J (connectedComponent p) {0} k δ) := by
   have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
-  obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ_P6ST3 hcross
+  obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ hcross
   have hsub : connectedComponent p ⊆ J.source := hJsrc ▸ hcomp
   have hΩ : connectedComponent p ⊆ E.incoming.terminalRegularOpen :=
-    hcomp.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen_P6ST3)
+    hcomp.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen)
   refine ⟨J, hJ, hsub, ?_, hiso, fun k δ hδ => ?_⟩
-  · rw [image_connectedComponent_of_subset_source_P6ST3 J hsub, hJ]
+  · rw [image_connectedComponent_of_subset_source J hsub, hJ]
   · let U : Opens P.Carrier := ⟨connectedComponent p, isOpen_connectedComponent⟩
-    exact E.eventually_comparison_of_terminal_P6ST3 J U
+    exact E.eventually_comparison_of_terminal J U
       isClosed_connectedComponent.isCompact subset_rfl hsub hΩ
       (fun x hx hxK => hiso x hx (hsub hxK)) k hδ
 
-theorem positiveComponent_of_survivor_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
+theorem positiveComponent_of_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old))
     (data : PositiveComponent (M := P.Carrier) (connectedComponent p)) :
     Nonempty (PositiveComponent (M := Q.Carrier) (connectedComponent q)) := by
-  obtain ⟨J, -, hsub, himage, -, -⟩ := E.wholeComponent_survivor_P6ST3 hcross hcomp
+  obtain ⟨J, -, hsub, himage, -, -⟩ := E.wholeComponent_survivor hcross hcomp
   rw [← himage]
   exact positiveComponent_transport_of_partialDiffeomorph data J hsub
 

@@ -11,69 +11,69 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-def cplxEquiv_EG : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
+def cplxEquiv : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
 
-theorem cplxEquiv_symm_single_zero_EG :
-    cplxEquiv_EG.symm (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = 1 := by
-  simp [cplxEquiv_EG]
+theorem cplxEquiv_symm_single_zero :
+    cplxEquiv.symm (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = 1 := by
+  simp [cplxEquiv]
 
-theorem cplxEquiv_symm_single_one_EG :
-    cplxEquiv_EG.symm (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) = Complex.I := by
-  simp [cplxEquiv_EG]
+theorem cplxEquiv_symm_single_one :
+    cplxEquiv.symm (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) = Complex.I := by
+  simp [cplxEquiv]
 
-theorem setIntegral_cplxEquiv_EG (Ω : Set ℂ) (G : ℂ → ℝ) :
-    (∫ x in cplxEquiv_EG '' Ω, G (cplxEquiv_EG.symm x)) = ∫ z in Ω, G z := by
-  have h := cplxEquiv_EG.symm.measurePreserving.setIntegral_preimage_emb
-    cplxEquiv_EG.symm.toHomeomorph.measurableEmbedding G Ω
-  have hset : cplxEquiv_EG '' Ω = cplxEquiv_EG.symm ⁻¹' Ω := by
+theorem setIntegral_cplxEquiv (Ω : Set ℂ) (G : ℂ → ℝ) :
+    (∫ x in cplxEquiv '' Ω, G (cplxEquiv.symm x)) = ∫ z in Ω, G z := by
+  have h := cplxEquiv.symm.measurePreserving.setIntegral_preimage_emb
+    cplxEquiv.symm.toHomeomorph.measurableEmbedding G Ω
+  have hset : cplxEquiv '' Ω = cplxEquiv.symm ⁻¹' Ω := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       simpa using hy
     · intro hx
-      exact ⟨cplxEquiv_EG.symm x, hx, by simp⟩
+      exact ⟨cplxEquiv.symm x, hx, by simp⟩
   rw [hset]
   exact h
 
-theorem laplacian_cplxEquiv_EG (u : ℂ → ℝ) (x : E2) :
-    Laplacian.laplacian (u ∘ cplxEquiv_EG.symm) x = Laplacian.laplacian u (cplxEquiv_EG.symm x) :=
-  LinearIsometryEquiv.laplacian_comp cplxEquiv_EG.symm u x
+theorem laplacian_cplxEquiv (u : ℂ → ℝ) (x : E2) :
+    Laplacian.laplacian (u ∘ cplxEquiv.symm) x = Laplacian.laplacian u (cplxEquiv.symm x) :=
+  LinearIsometryEquiv.laplacian_comp cplxEquiv.symm u x
 
-theorem sumsq_fderiv_cplx_EG (φ : ℂ → ℝ) (x : E2)
-    (hφ : DifferentiableAt ℝ φ (cplxEquiv_EG.symm x)) :
-    (∑ i : Fin 2, (fderiv ℝ (φ ∘ cplxEquiv_EG.symm) x (EuclideanSpace.single i 1)) ^ 2) =
-      (fderiv ℝ φ (cplxEquiv_EG.symm x) 1) ^ 2 +
-        (fderiv ℝ φ (cplxEquiv_EG.symm x) Complex.I) ^ 2 := by
-  let L : E2 →L[ℝ] ℂ := cplxEquiv_EG.symm.toContinuousLinearEquiv.toContinuousLinearMap
-  have hL : HasFDerivAt cplxEquiv_EG.symm L x := L.hasFDerivAt
-  have h : fderiv ℝ (φ ∘ cplxEquiv_EG.symm) x = (fderiv ℝ φ (cplxEquiv_EG.symm x)).comp L :=
+theorem sumsq_fderiv_cplx (φ : ℂ → ℝ) (x : E2)
+    (hφ : DifferentiableAt ℝ φ (cplxEquiv.symm x)) :
+    (∑ i : Fin 2, (fderiv ℝ (φ ∘ cplxEquiv.symm) x (EuclideanSpace.single i 1)) ^ 2) =
+      (fderiv ℝ φ (cplxEquiv.symm x) 1) ^ 2 +
+        (fderiv ℝ φ (cplxEquiv.symm x) Complex.I) ^ 2 := by
+  let L : E2 →L[ℝ] ℂ := cplxEquiv.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hL : HasFDerivAt cplxEquiv.symm L x := L.hasFDerivAt
+  have h : fderiv ℝ (φ ∘ cplxEquiv.symm) x = (fderiv ℝ φ (cplxEquiv.symm x)).comp L :=
     (hφ.hasFDerivAt.comp x hL).fderiv
-  have hL0 : L (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = 1 := cplxEquiv_symm_single_zero_EG
+  have hL0 : L (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = 1 := cplxEquiv_symm_single_zero
   have hL1 : L (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) = Complex.I :=
-    cplxEquiv_symm_single_one_EG
+    cplxEquiv_symm_single_one
   rw [Fin.sum_univ_two, h]
   simp only [ContinuousLinearMap.comp_apply, hL0, hL1]
 
-theorem integral_sumsq_cplx_EG (Ω : Set ℂ) (φ : ℂ → ℝ) (hφ : Differentiable ℝ φ) :
-    (∫ x in cplxEquiv_EG '' Ω, ∑ i : Fin 2,
-        (fderiv ℝ (φ ∘ cplxEquiv_EG.symm) x (EuclideanSpace.single i 1)) ^ 2) =
+theorem integral_sumsq_cplx (Ω : Set ℂ) (φ : ℂ → ℝ) (hφ : Differentiable ℝ φ) :
+    (∫ x in cplxEquiv '' Ω, ∑ i : Fin 2,
+        (fderiv ℝ (φ ∘ cplxEquiv.symm) x (EuclideanSpace.single i 1)) ^ 2) =
       ∫ z in Ω, ((fderiv ℝ φ z 1) ^ 2 + (fderiv ℝ φ z Complex.I) ^ 2) := by
-  rw [← setIntegral_cplxEquiv_EG Ω]
+  rw [← setIntegral_cplxEquiv Ω]
   apply integral_congr_ae
   filter_upwards with x
-  exact sumsq_fderiv_cplx_EG φ x (hφ _)
+  exact sumsq_fderiv_cplx φ x (hφ _)
 
-theorem tsupport_comp_cplx_EG (φ' : E2 → ℝ) :
-    tsupport (φ' ∘ cplxEquiv_EG) = cplxEquiv_EG ⁻¹' tsupport φ' := by
+theorem tsupport_comp_cplx (φ' : E2 → ℝ) :
+    tsupport (φ' ∘ cplxEquiv) = cplxEquiv ⁻¹' tsupport φ' := by
   rw [tsupport, tsupport, Function.support_comp_eq_preimage]
-  exact (cplxEquiv_EG.toHomeomorph.preimage_closure (Function.support φ')).symm
+  exact (cplxEquiv.toHomeomorph.preimage_closure (Function.support φ')).symm
 
-theorem tsupport_comp_symm_cplx_EG (φ : ℂ → ℝ) :
-    tsupport (φ ∘ cplxEquiv_EG.symm) = cplxEquiv_EG.symm ⁻¹' tsupport φ := by
+theorem tsupport_comp_symm_cplx (φ : ℂ → ℝ) :
+    tsupport (φ ∘ cplxEquiv.symm) = cplxEquiv.symm ⁻¹' tsupport φ := by
   rw [tsupport, tsupport, Function.support_comp_eq_preimage]
-  exact (cplxEquiv_EG.symm.toHomeomorph.preimage_closure (Function.support φ)).symm
+  exact (cplxEquiv.symm.toHomeomorph.preimage_closure (Function.support φ)).symm
 
-theorem exists_positive_first_eigenfunction_complex_EG
+theorem exists_positive_first_eigenfunction_complex
     {Ω U : Set ℂ} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : ℂ → ℝ}
     (hρs : ContDiffOn ℝ (⊤ : ℕ∞) ρ U) (hWs : ContDiffOn ℝ (⊤ : ℕ∞) W U)
@@ -89,7 +89,7 @@ theorem exists_positive_first_eigenfunction_complex_EG
           (∫ z in Ω, ((fderiv ℝ φ z 1) ^ 2 + (fderiv ℝ φ z Complex.I) ^ 2)) +
             ∫ z in Ω, W z * φ z ^ 2 := by
   classical
-  let T := cplxEquiv_EG
+  let T := cplxEquiv
   let Ω' : Set E2 := T '' Ω
   let U' : Set E2 := T '' U
   have hΩ' : IsOpen Ω' := T.toHomeomorph.isOpenMap Ω hΩ
@@ -121,7 +121,7 @@ theorem exists_positive_first_eigenfunction_complex_EG
     have hφ1 : ContDiff ℝ (⊤ : ℕ∞) φ := h1.comp T.contDiff
     have hφ2 : HasCompactSupport φ := h2.comp_homeomorph T.toHomeomorph
     have hφ3 : tsupport φ ⊆ Ω := by
-      rw [tsupport_comp_cplx_EG]
+      rw [tsupport_comp_cplx]
       intro z hz
       obtain ⟨y, hy, hyz⟩ := h3 hz
       have : y = z := T.injective hyz
@@ -130,30 +130,30 @@ theorem exists_positive_first_eigenfunction_complex_EG
     have hφ'eq : φ ∘ T.symm = φ' := by
       ext x
       simp [φ]
-    have e1 := integral_sumsq_cplx_EG Ω φ (hφ1.differentiable (by simp))
+    have e1 := integral_sumsq_cplx Ω φ (hφ1.differentiable (by simp))
     rw [hφ'eq] at e1
     have e2 : (∫ x in Ω', W' x * φ' x ^ 2) = ∫ z in Ω, W z * φ z ^ 2 := by
-      rw [← setIntegral_cplxEquiv_EG Ω]
+      rw [← setIntegral_cplxEquiv Ω]
       apply integral_congr_ae
       filter_upwards with x
       simp [W', φ, T]
     rw [e1, e2]
     exact h
   obtain ⟨ũ, μ, hu0, hũ, hpos, hμ, hN, hEq, hmin⟩ :=
-    exists_positive_first_eigenfunction_EG hΩ' hΩb' hΩc' hne' hU' hcl hρ's hW's hρ'pos hstab'
+    exists_positive_first_eigenfunction hΩ' hΩb' hΩc' hne' hU' hcl hρ's hW's hρ'pos hstab'
   have hΩ'mem : ∀ z ∈ Ω, T z ∈ Ω' := fun z hz => ⟨z, hz, rfl⟩
   have hũT : (ũ ∘ T) ∘ T.symm = ũ := by
     ext x
     simp
   refine ⟨ũ ∘ T, μ, hũ.comp T.contDiff.contDiffOn hΩ'mem, fun z hz => hpos (T z) (hΩ'mem z hz),
     hμ, ?_, ?_, ?_⟩
-  · rw [← hN, ← setIntegral_cplxEquiv_EG Ω]
+  · rw [← hN, ← setIntegral_cplxEquiv Ω]
     apply integral_congr_ae
     filter_upwards with x
     simp [ρ', T]
   · intro z hz
     have h := hEq (T z) (hΩ'mem z hz)
-    have hl := laplacian_cplxEquiv_EG (ũ ∘ T) (T z)
+    have hl := laplacian_cplxEquiv (ũ ∘ T) (T z)
     rw [hũT, T.symm_apply_apply] at hl
     rw [hl] at h
     simpa [W', ρ', T] using h
@@ -169,7 +169,7 @@ theorem exists_positive_first_eigenfunction_complex_EG
       · intro hx
         exact ⟨T.symm x, hx, by simp⟩
     have h3 : tsupport φ' ⊆ Ω' := by
-      rw [tsupport_comp_symm_cplx_EG]
+      rw [tsupport_comp_symm_cplx]
       change T.symm ⁻¹' tsupport φ ⊆ T '' Ω
       rw [hset]
       exact Set.preimage_mono hφ3
@@ -180,14 +180,14 @@ theorem exists_positive_first_eigenfunction_complex_EG
       apply integral_congr_ae
       filter_upwards with x
       simp [DeGiorgi.smoothTestWitness, DeGiorgi.smoothGradField, EuclideanSpace.norm_sq_eq]
-    have e1 := integral_sumsq_cplx_EG Ω φ (hφ1.differentiable (by simp))
+    have e1 := integral_sumsq_cplx Ω φ (hφ1.differentiable (by simp))
     have e2 : (∫ x in Ω', W' x * φ' x ^ 2) = ∫ z in Ω, W z * φ z ^ 2 := by
-      rw [← setIntegral_cplxEquiv_EG Ω]
+      rw [← setIntegral_cplxEquiv Ω]
       apply integral_congr_ae
       filter_upwards with x
       simp [W', φ', T]
     have e3 : (∫ x in Ω', ρ' x * φ' x ^ 2) = ∫ z in Ω, ρ z * φ z ^ 2 := by
-      rw [← setIntegral_cplxEquiv_EG Ω]
+      rw [← setIntegral_cplxEquiv Ω]
       apply integral_congr_ae
       filter_upwards with x
       simp [ρ', φ', T]

@@ -297,7 +297,7 @@ theorem exists_dihedralAxis_distortion :
     (dihedralRechartedMetric ε L hε hL) (dihedralMetric ε L hε hL)
     dihedralProjection dihedralProjection_localDiffeomorph zero_lt_one
     (fun z v => by rw [one_mul]; exact (hinner z v).le) xp yp
-  simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hmap
+  simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hmap
   change riemannianEDistOf (dihedralMetric ε L hε hL)
     (dihedralProjection (sphereCylinderRechartDiffeomorph px))
     (dihedralProjection (sphereCylinderRechartDiffeomorph py)) ≤ _ at hmap

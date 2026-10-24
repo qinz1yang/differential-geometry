@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurvivorConfinement
 import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem diskTrace_not_mem_of_weakTrace_IM6 {Y : Type*} [TopologicalSpace Y] {γ : freeLoop Y}
+theorem diskTrace_not_mem_of_weakTrace {Y : Type*} [TopologicalSpace Y] {γ : freeLoop Y}
     {v : C(closedDisk, Y)} (htr : DiskWeakJordanTrace γ v) {B : Set Y} (hγ : ∀ θ, γ θ ∉ B)
     (θ : loopCircle) : diskTrace v θ ∉ B := by
   obtain ⟨σ, -, hσ⟩ := htr
@@ -24,14 +25,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompleteSpace E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
 
-theorem confined_of_neck_bands_HC2_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
+theorem confined_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {γU : freeLoop U} {q : C(closedDisk, U)} (hMor : IsMorreyDisk G γU q)
     (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y)
     (hlam : ∀ (d : ℂ → ℝ≥0∞) (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       0 < (1 / 2 : ℝ) → d z₀ = 0 →
       (∀ x ∈ Metric.ball (0 : ℂ) 1, ∀ y ∈ Metric.ball (0 : ℂ) 1, d y ≤ d x +
-        ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (diskConformalFactor_IM6 g
+        ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (diskConformalFactor g
           ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) (x + t • (y - x))) *
             ‖y - x‖)) →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ d z ≤ ENNReal.ofReal r} →
@@ -53,13 +54,13 @@ theorem confined_of_neck_bands_HC2_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     (hsep : ∀ x, (∀ b, ¬ (x ∈ N b ∧ Z b x = 0)) → x ∈ Us ∪ V) (hUK : Us ⊆ K₀)
     (hγ : ∀ θ, γ θ ∈ Us) :
     range ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) ⊆ K₀ :=
-  confined_of_ims05_HC2_IM6 g G hMor hloc hlam N Z
-    (fun b h => not_mem_middle_sphere_of_stability_bound_NK g
-      (diskSmoothInterior_comp_val_IM6 hMor.smoothInterior) (hN b) (hZ b) (hcl b) (hdz b) (hR b)
-      (diskTrace_not_mem_of_weakTrace_IM6 htr (hγband b)) h)
+  confined_of_ims05 g G hMor hloc hlam N Z
+    (fun b h => not_mem_middle_sphere_of_stability_bound g
+      (diskSmoothInterior_comp_val hMor.smoothInterior) (hN b) (hZ b) (hcl b) (hdz b) (hR b)
+      (diskTrace_not_mem_of_weakTrace htr (hγband b)) h)
     hUs hV hUV hsep hUK hγ htr
 
-theorem hconf_of_neck_bands_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ : freeLoop X)
+theorem hconf_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ : freeLoop X)
     (W : Set X)
     (hlamP : ∀ (U : TopologicalSpace.Opens X) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
       (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -74,7 +75,7 @@ theorem hconf_of_neck_bands_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ 
       ∀ (d : ℂ → ℝ≥0∞) (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
         0 < (1 / 2 : ℝ) → d z₀ = 0 →
         (∀ x ∈ Metric.ball (0 : ℂ) 1, ∀ y ∈ Metric.ball (0 : ℂ) 1, d y ≤ d x +
-          ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (diskConformalFactor_IM6 g
+          ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (diskConformalFactor g
             ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) (x + t • (y - x))) *
               ‖y - x‖)) →
         IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ d z ≤ ENNReal.ofReal r} →
@@ -105,7 +106,7 @@ theorem hconf_of_neck_bands_IM6 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ 
         ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) →
       range ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) ⊆ K₀ :=
   fun U G γU q hsm hMor hloc htr hW hint himm =>
-    confined_of_neck_bands_HC2_IM6 g G hMor hloc (hlamP U G γU q hsm hMor hloc htr hW hint himm)
+    confined_of_neck_bands g G hMor hloc (hlamP U G γU q hsm hMor hloc htr hW hint himm)
       N Z hN hZ hcl hdz hR htr hγband hUs hV hUV hsep hUK hγ
 
 universe u

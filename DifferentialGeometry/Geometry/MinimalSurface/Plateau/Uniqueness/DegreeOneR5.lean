@@ -11,7 +11,7 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem contDiffOn_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ}
+theorem contDiffOn_of_analytic_or_conj {φ : ℂ → ℂ} {D : Set ℂ}
     (han : AnalyticOnNhd ℂ φ D ∨ AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ z)) D) :
     ContDiffOn ℝ ∞ φ D := by
   rcases han with h | h
@@ -22,7 +22,7 @@ theorem contDiffOn_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ}
     refine h2.congr fun z _ => ?_
     simp
 
-theorem isOpen_image_of_analytic_or_conj_R5 {φ : ℂ → ℂ} {D : Set ℂ} (hDc : IsPreconnected D)
+theorem isOpen_image_of_analytic_or_conj {φ : ℂ → ℂ} {D : Set ℂ} (hDc : IsPreconnected D)
     (han : AnalyticOnNhd ℂ φ D ∨ AnalyticOnNhd ℂ (fun z => Complex.conjCLE (φ z)) D)
     {z₁ z₂ : ℂ} (hz₁ : z₁ ∈ D) (hz₂ : z₂ ∈ D) (hne : φ z₁ ≠ φ z₂) :
     ∀ s ⊆ D, IsOpen s → IsOpen (φ '' s) := by
@@ -50,7 +50,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem surjOn_of_proper_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem surjOn_of_proper [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {r : ℝ} (hr1 : r < 1)
     (hfiber : ∀ w ∈ closedBall (0 : ℂ) 1, diskExtension q w ∈ range Γ → ‖w‖ = r)
     {φ : ℂ → ℂ} (hcont : ContinuousOn φ (ball 0 1))
@@ -80,7 +80,7 @@ theorem surjOn_of_proper_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E)
     have hval : diskExtension u z = diskExtension q w :=
       tendsto_nhds_unique (((hUc.tendsto z).comp hxlim).congr fun n => hfac _ (hxB (k n)))
         ((hVc.tendsto w).comp hylim')
-    have hmem := diskExtension_mem_range_of_norm_eq_one_R5 hu hz1
+    have hmem := diskExtension_mem_range_of_norm_eq_one hu hz1
     rw [hval] at hmem
     exact (ne_of_lt (mem_ball_zero_iff.mp hwr)) (hfiber w hwB hmem)
   · have hzB : z ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr hz1
@@ -89,7 +89,7 @@ theorem surjOn_of_proper_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E)
     exact ⟨z, hzB, this⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem riemannianArea_union_add_inter_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
+theorem riemannianArea_union_add_inter (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
     {T₁ T₂ : Set ℂ} (h₁ : MeasurableSet T₁) (h₂ : MeasurableSet T₂)
     (hi₁ : IntegrableOn (riemannianAreaDensity g V) T₁)
     (hi₂ : IntegrableOn (riemannianAreaDensity g V) T₂) :
@@ -102,7 +102,7 @@ theorem riemannianArea_union_add_inter_R5 (g : SmoothRiemannianMetric 𝓘(ℝ, 
   rw [inter_comm] at h
   linarith
 
-theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem injOn_of_area [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ Γ : freeLoop M} {q u : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) W))
@@ -127,19 +127,19 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
   set D : Set ℂ := ball (0 : ℂ) 1 with hD
   set R : Set ℂ := {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)} with hR
-  have hRo : IsOpen R := isOpen_morrey_regular_R5 hu hΓ
-  have hBc : (ball (0 : ℂ) 1 \ R).Countable := countable_morrey_branch_R5 hu hΓ
-  have hφcd : ContDiffOn ℝ ∞ φ D := contDiffOn_of_analytic_or_conj_R5 han
+  have hRo : IsOpen R := isOpen_morrey_regular hu hΓ
+  have hBc : (ball (0 : ℂ) 1 \ R).Countable := countable_morrey_branch hu hΓ
+  have hφcd : ContDiffOn ℝ ∞ φ D := contDiffOn_of_analytic_or_conj han
   have hUint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g U) s :=
-    fun s hs => integrableOn_density_of_bounded_R5 g hULip hs
+    fun s hs => integrableOn_density_of_bounded g hULip hs
   have hVint : ∀ s : Set ℂ, Bornology.IsBounded s → IntegrableOn (riemannianAreaDensity g V) s :=
-    fun s hs => integrableOn_density_of_bounded_R5 g hVLip hs
+    fun s hs => integrableOn_density_of_bounded g hVLip hs
   have hdφ : ∀ z ∈ R, Injective (fderiv ℝ φ z) := by
     intro z hz
     have hVd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) V (φ z) :=
       (hq.smoothInterior.contMDiffAt (isOpen_ball.mem_nhds
-        (ball_subset_ball hr1.le (hmaps hz.1)))).mdifferentiableAt (by simp)
-    exact injective_fderiv_of_local_factor_R5 isOpen_ball hz.1 hφcd hfac hVd hz.2
+        (_root_.Metric.ball_subset_ball hr1.le (hmaps hz.1)))).mdifferentiableAt (by simp)
+    exact injective_fderiv_of_local_factor isOpen_ball hz.1 hφcd hfac hVd hz.2
   have hAreaLB : ∀ A : Set ℂ, IsOpen A → A ⊆ R →
       riemannianArea g V (φ '' A) ≤ riemannianArea g U A := by
     intro A hAo hAR
@@ -154,11 +154,11 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
         hAo.measurableSet
     have hloc : ∀ x ∈ A, ∃ W ∈ 𝓝 x, ∃ K L : ℝ≥0, LipschitzOnWith K φ W ∧
         ∀ y ∈ W, ∀ z ∈ W, edist y z ≤ (L : ℝ≥0∞) * edist (φ y) (φ z) := fun x hx =>
-      exists_localBiLip_of_contDiffAt_R5 ((hφcd x (hAB hx)).contDiffAt
+      exists_localBiLip_of_contDiffAt ((hφcd x (hAB hx)).contDiffAt
         (isOpen_ball.mem_nhds (hAB hx))) (hdφ x (hAR hx))
     have hbd : Bornology.IsBounded (φ '' A) :=
       isBounded_ball.subset ((image_mono hAB).trans (mapsTo_iff_image_subset.mp hmaps))
-    have h2 := riemannianArea_image_le_R5 g hVLip hAo hbd hint
+    have h2 := riemannianArea_image_le g hVLip hAo hbd hint
       (hφcd.continuousOn.mono hAB) hloc
     have h3 : riemannianArea g (V ∘ φ) A = riemannianArea g U A := by
       unfold riemannianArea
@@ -176,7 +176,7 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (half_lt_self hε₁)
   have hε2 : ε < ε₂ := lt_of_le_of_lt ((min_le_left _ _).trans (min_le_right _ _))
     (half_lt_self hε₂)
-  have hB₁ : ball z₁ ε ⊆ D := (ball_subset_ball hε1.le).trans hε₁sub
+  have hB₁ : ball z₁ ε ⊆ D := (_root_.Metric.ball_subset_ball hε1.le).trans hε₁sub
   have hB₂ : closedBall z₂ ε ⊆ D := (closedBall_subset_ball hε2).trans hε₂sub
   set A₁ : Set ℂ := (D \ closedBall z₂ ε) ∩ R with hA₁
   set A₂ : Set ℂ := ball z₂ ε ∩ R with hA₂
@@ -256,7 +256,7 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     · exact Filter.Eventually.of_forall fun z => riemannianAreaDensity_nonneg g _ z
     · filter_upwards [measure_eq_zero_iff_ae_notMem.mp hN₀] with y hy0 hy
       exact hOI y hy hy0
-  have hOB : O ⊆ D := fun y hy => ball_subset_ball hr1.le (hTr _ hB₁ hy.1)
+  have hOB : O ⊆ D := fun y hy => _root_.Metric.ball_subset_ball hr1.le (hTr _ hB₁ hy.1)
   have hOpos : 0 < riemannianArea g V O := by
     obtain ⟨δ, hδ, hδsub⟩ := Metric.isOpen_iff.mp hOo _ hwO
     have hK : closedBall (φ z₁) (δ / 2) ⊆ O :=
@@ -274,17 +274,17 @@ theorem injOn_of_area_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
       · exact Filter.Eventually.of_forall fun z => riemannianAreaDensity_nonneg g _ z
       · exact Filter.Eventually.of_forall hK
     linarith
-  have hIE := riemannianArea_union_add_inter_R5 g hT₁o.measurableSet hT₂o.measurableSet
+  have hIE := riemannianArea_union_add_inter g hT₁o.measurableSet hT₂o.measurableSet
     (hVint _ hT₁b) (hVint _ hT₂b)
   have hLB₁ := hAreaLB A₁ hA₁o hA₁R
   have hLB₂ := hAreaLB A₂ hA₂o hA₂R
   linarith
 
-theorem conj_diskMobius_R5 (a c z : ℂ) :
-    conj (diskMobius_R5 a c z) = diskMobius_R5 (conj a) (conj c) (conj z) := by
-  simp [diskMobius_R5, map_div₀, map_mul, map_sub]
+theorem conj_diskMobius (a c z : ℂ) :
+    conj (diskMobius a c z) = diskMobius (conj a) (conj c) (conj z) := by
+  simp [diskMobius, map_div₀, map_mul, map_sub]
 
-theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem degree_one_factor_rigidity [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ Γ : freeLoop M} {q u : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) W))
@@ -303,15 +303,15 @@ theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric �
     (hmaps : MapsTo φ (ball 0 1) (ball 0 r))
     (hfac : ∀ z ∈ ball (0 : ℂ) 1, diskExtension u z = diskExtension q (φ z)) :
     ∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧
-      ((∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius_R5 a c z) ∨
-        (∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius_R5 a c (conj z))) := by
-  have hφcd : ContDiffOn ℝ ∞ φ (ball 0 1) := contDiffOn_of_analytic_or_conj_R5 han
-  obtain ⟨z, hzD, hzR⟩ := nonempty_inter_morrey_regular_R5 hu hΓ isOpen_ball
+      ((∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius a c z) ∨
+        (∀ z ∈ ball (0 : ℂ) 1, φ z = (r : ℂ) * diskMobius a c (conj z))) := by
+  have hφcd : ContDiffOn ℝ ∞ φ (ball 0 1) := contDiffOn_of_analytic_or_conj han
+  obtain ⟨z, hzD, hzR⟩ := nonempty_inter_morrey_regular hu hΓ isOpen_ball
     ⟨0, mem_ball_self one_pos⟩ subset_rfl
   have hVd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) (φ z) :=
     (hq.smoothInterior.contMDiffAt (isOpen_ball.mem_nhds
-      (ball_subset_ball hr1.le (hmaps hzD)))).mdifferentiableAt (by simp)
-  have hdz := injective_fderiv_of_local_factor_R5 isOpen_ball hzD hφcd hfac hVd hzR.2
+      (_root_.Metric.ball_subset_ball hr1.le (hmaps hzD)))).mdifferentiableAt (by simp)
+  have hdz := injective_fderiv_of_local_factor isOpen_ball hzD hφcd hfac hVd hzR.2
   have hnc : ∃ z' ∈ ball (0 : ℂ) 1, φ z' ≠ φ z := by
     by_contra hcon
     push Not at hcon
@@ -323,10 +323,10 @@ theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric �
     have := hdz (a₁ := 1) (a₂ := 0) (by rw [h0]; simp)
     exact one_ne_zero this
   obtain ⟨z', hz'D, hz'ne⟩ := hnc
-  have hopen := isOpen_image_of_analytic_or_conj_R5 (convex_ball (0 : ℂ) 1).isPreconnected han
+  have hopen := isOpen_image_of_analytic_or_conj (convex_ball (0 : ℂ) 1).isPreconnected han
     hz'D hzD hz'ne
-  have hsurj := surjOn_of_proper_R5 hu hr1 hfiber hφcd.continuousOn hopen hmaps hfac
-  have hinj := injOn_of_area_R5 hq hVrank hVLip hr1 hu hΓ hULip hArea han hmaps hsurj hopen hfac
+  have hsurj := surjOn_of_proper hu hr1 hfiber hφcd.continuousOn hopen hmaps hfac
+  have hinj := injOn_of_area hq hVrank hVLip hr1 hu hΓ hULip hArea han hmaps hsurj hopen hfac
   have hr0' : (r : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
   have hscale : ∀ w : ℂ, w ∈ ball (0 : ℂ) r ↔ (r : ℂ)⁻¹ * w ∈ ball (0 : ℂ) 1 := by
     intro w
@@ -349,7 +349,7 @@ theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric �
         simpa [← mul_assoc, inv_mul_cancel₀ hr0'] using hw
       obtain ⟨x, hx, hxw⟩ := hsurj hw'
       exact ⟨x, hx, by simp [ψ, hxw, ← mul_assoc, inv_mul_cancel₀ hr0']⟩
-    obtain ⟨a, c, ha, hc, heq⟩ := diskMobius_of_bijOn_ball_R5 hψd hψm hψi hψs
+    obtain ⟨a, c, ha, hc, heq⟩ := diskMobius_of_bijOn_ball hψd hψm hψi hψs
     refine ⟨a, c, ha, hc, Or.inl fun z hz => ?_⟩
     have := heq hz
     simp only [ψ] at this
@@ -378,14 +378,14 @@ theorem degree_one_factor_rigidity_R5 [T3Space M] {g : SmoothRiemannianMetric �
       refine ⟨x, hx, ?_⟩
       simp only [ψ, hxw, Complex.conjCLE_apply, Complex.conj_conj, ← mul_assoc,
         inv_mul_cancel₀ hr0', one_mul]
-    obtain ⟨a, c, ha, hc, heq⟩ := diskMobius_of_bijOn_ball_R5 hψd hψm hψi hψs
+    obtain ⟨a, c, ha, hc, heq⟩ := diskMobius_of_bijOn_ball hψd hψm hψi hψs
     refine ⟨conj a, conj c, by simpa using ha, by simpa using hc, Or.inr fun z hz => ?_⟩
     have h1 := heq hz
     simp only [ψ] at h1
-    have h2 : Complex.conjCLE (φ z) = (r : ℂ) * diskMobius_R5 a c z := by
+    have h2 : Complex.conjCLE (φ z) = (r : ℂ) * diskMobius a c z := by
       rw [← h1, ← mul_assoc, mul_inv_cancel₀ hr0', one_mul]
-    have h3 : φ z = conj ((r : ℂ) * diskMobius_R5 a c z) := by
+    have h3 : φ z = conj ((r : ℂ) * diskMobius a c z) := by
       rw [← h2, Complex.conjCLE_apply, Complex.conj_conj]
-    rw [h3, map_mul, Complex.conj_ofReal, conj_diskMobius_R5]
+    rw [h3, map_mul, Complex.conj_ofReal, conj_diskMobius]
 
 end DifferentialGeometry.Geometry

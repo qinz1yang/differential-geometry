@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornParameterRescaling
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 open private scalar_le_on_retainedCore_of_truncated_bound from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel

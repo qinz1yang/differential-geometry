@@ -1,5 +1,27 @@
 import DifferentialGeometry.Geometry.Collapse.LocalVolumePackets
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +49,7 @@ theorem exists_uniform_rescaled_packet_cubes
     (hconv : @PointedGHConverges Z
       (fun n => (mZ n).rescale (ρ n)⁻¹ (inv_pos.mpr (hρ n))) Y _ p x)
     {q : Y} {a b : Fin 3 → Y}
-    (hpacket : PairedComparisonPacket (1 / 320000) {q} a b)
+    (hpacket : PairedAngleComparison (1 / 320000) {q} a b)
     (hq : dist q x < 1 / 4) :
     letI : ∀ n, MetricSpace (Z n) := fun n =>
       (mZ n).rescale (ρ n)⁻¹ (inv_pos.mpr (hρ n))
@@ -46,7 +68,7 @@ theorem exists_uniform_rescaled_packet_cubes
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) y (2 * r) ⊆
           riemannianBallOf (scaleMetric ((ρ n)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) (p n) R ∧
-        PairedComparisonPacket (1 / 600)
+        PairedAngleComparison (1 / 600)
           (riemannianBallOf (scaleMetric ((ρ n)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) y (2 * r)) c d ∧
         IsComplete (closedBall y r) ∧
@@ -74,7 +96,7 @@ theorem exists_uniform_rescaled_packet_cubes
   refine ⟨a₀, A, r, R, ha₀, haA, hr, hrsmall, hR, by norm_num, he, ?_⟩
   filter_upwards [htail] with n hn
   obtain ⟨y, c, d, hy, hcn, hanc, hbuf, hp, hc, hb, hcube, hlip⟩ := hn
-  have hpy : PairedComparisonPacket (1 / 600) {y} c d :=
+  have hpy : PairedAngleComparison (1 / 600) {y} c d :=
     hp.mono (singleton_subset_iff.mpr (mem_ball_self (mul_pos (by norm_num) hr)))
   have hquality : (1 / 600 : ℝ) < Real.pi / 2 := by linarith [Real.pi_gt_three]
   have hinj := hpy.injective_anchors hquality
@@ -106,7 +128,7 @@ theorem exists_uniform_rescaled_packet_cubes_of_dimH_gt_two
     letI : ∀ n, MetricSpace (Z n) := fun n =>
       (mZ n).rescale (ρ n)⁻¹ (inv_pos.mpr (hρ n))
     ∃ q ∈ ball x (1 / 4), ∃ a b : Fin 3 → Y,
-      PairedComparisonPacket (1 / 320000) {q} a b ∧
+      PairedAngleComparison (1 / 320000) {q} a b ∧
       Function.Injective (Sum.elim a b) ∧ q ∉ range a ∪ range b ∧
     ∃ a₀ A r R : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 0 < R ∧
       9 / 10 ≤ (1 - 3 * (1 / 600) ^ 2 - 12 * (1 / 600) : ℝ) ∧
@@ -123,7 +145,7 @@ theorem exists_uniform_rescaled_packet_cubes_of_dimH_gt_two
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) y (2 * r) ⊆
           riemannianBallOf (scaleMetric ((ρ n)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) (p n) R ∧
-        PairedComparisonPacket (1 / 600)
+        PairedAngleComparison (1 / 600)
           (riemannianBallOf (scaleMetric ((ρ n)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) y (2 * r)) c d ∧
         IsComplete (closedBall y r) ∧

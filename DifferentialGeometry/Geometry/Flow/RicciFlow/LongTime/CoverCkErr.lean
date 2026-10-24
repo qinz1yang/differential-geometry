@@ -16,24 +16,24 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem pullback_inner_ge_of_ckErr_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem pullback_inner_ge_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) {δ : ℝ}
-    (h0 : ckErr_S45 H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
+    (h0 : metricPullbackError H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
     (1 - δ) * H.metric.inner p w w ≤
       c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) := by
-  change tensor0SFiberNorm H.metric p 2 (scaledMetricError_S49 H g' c f p) < δ at h0
+  change tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hb := abs_apply_le_sqrt_normSq0S (I := 𝓡 3) H.metric p 2 basis hON
-    (scaledMetricError_S49 H g' c f p) (vec2 w w)
-  rw [scaledMetricError_apply_vec2_S49, Fin.prod_univ_two] at hb
+    (scaledMetricError H g' c f p) (vec2 w w)
+  rw [scaledMetricError_apply_vec2, Fin.prod_univ_two] at hb
   simp only [vec2, Fin.isValue, ↓reduceIte, one_ne_zero] at hb
   rw [Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at hb
   have h1 := (abs_le.mp (hb.trans (mul_le_mul_of_nonneg_right h0.le
     (metric_inner_self_nonneg _ _ _)))).1
   linarith
 
-theorem exists_partialDiffeomorph_of_lower_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem exists_partialDiffeomorph_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] (G : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
@@ -68,7 +68,7 @@ theorem exists_partialDiffeomorph_of_lower_S90 (H : FiniteVolumeHyperbolicModel.
     DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn U.isOpen hloc hinj
   exact ⟨Φ, hs, hΦ⟩
 
-theorem ball_cover_of_lower_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ball_cover_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T3Space N] (G : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
@@ -81,7 +81,7 @@ theorem ball_cover_of_lower_S90 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type 
     {q : H.Carrier} {r A : ℝ} (hq : q ∈ riemannianBallOf H.metric H.basepoint r)
     (hmargin : A / Real.sqrt (1 - δ) + r < R) :
     riemannianBallOf G (f q) A ⊆ f '' riemannianClosedBallOf H.metric H.basepoint R := by
-  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_lower_S90 H G f U hf hinj hδ hlow
+  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_lower H G f U hf hinj hδ hlow
   have : T2Space H.Carrier := inferInstance
   have : LocallyCompactSpace H.Carrier :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) H.Carrier

@@ -14,19 +14,19 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem exists_heq_stageAt_P6JW (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
+theorem exists_heq_stageAt (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) (w : (H.stage k).Carrier) :
     ∃ w' : (H.stageAt τ).Carrier, HEq w' w := by
   subst hk
   exact ⟨w, HEq.rfl⟩
 
-theorem exists_heq_stage_P6JW (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
+theorem exists_heq_stage (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) (w : (H.stageAt τ).Carrier) :
     ∃ w' : (H.stage k).Carrier, HEq w w' := by
   subst hk
   exact ⟨w, HEq.rfl⟩
 
-theorem transport_at_stage_P6JW (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : ℝ) H.horizon}
+theorem transport_at_stage (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -49,7 +49,7 @@ theorem transport_at_stage_P6JW (H : ObservedHistory.{u}) {Tn aSeed : Icc (0 : �
   obtain rfl := eq_of_heq hc
   exact Iff.rfl
 
-theorem hstopE_body_of_firstExit_P6JW :
+theorem hstopE_body_of_firstExit :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ ρb : ℝ} (_ : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
@@ -118,7 +118,7 @@ theorem hstopE_body_of_firstExit_P6JW :
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ ρb hC2 H Tn aSeed σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hsT has y R L hR hgood hQb hstep hT hTL hL hRa haσ hRy hℓ hKℓ hℓr hKr hKC hℓρ hρL
@@ -156,16 +156,16 @@ theorem hstopE_body_of_firstExit_P6JW :
   have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (haσ.le.trans (le_of_eq hσi))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hscI := fun b => hscale i hiT₀ b (haσ.trans_eq hσi)
-  have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
+  have hseedS := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
   have hseedO : metricScalarAt (H.event i).outputMetric (seedTrace.point i.succ h1s h2i) ≤
       3 / r ^ 2 := by
-    rw [← H.stageMetric_succ_time_C11G i, ← hσi]
+    rw [← H.stageMetric_succ_time i, ← hσi]
     exact hseedS
-  obtain ⟨hdσ_eq, hRσ_eq, -⟩ := H.transport_at_stage_P6JW haT seedTrace has hsT hσact hσi y q'
+  obtain ⟨hdσ_eq, hRσ_eq, -⟩ := H.transport_at_stage haT seedTrace has hsT hσact hσi y q'
     hyq h1s h2i
   have hqS : metricScalarAt (H.event i).outputMetric q' = R := by
-    rw [← H.stageMetric_succ_time_C11G i, ← hRσ_eq, hRy]
+    rw [← H.stageMetric_succ_time i, ← hRσ_eq, hRy]
   have hpprot := hprot i hiT₀ (seedTrace.point i.succ h1s h2i) (fun b => by
     exact hseedO.trans_lt ((le_max_left _ _).trans_lt
       ((lt_div_iff₀ two_pos).2 (by simpa only [mul_comm] using hscI b))))
@@ -193,7 +193,7 @@ theorem hstopE_body_of_firstExit_P6JW :
   have hsum : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) +
       ENNReal.ofReal (L / 2 / Real.sqrt R) = X + ENNReal.ofReal (L / Real.sqrt R) := fun X => by
     rw [add_assoc, hhalf]
-  have hshift := H.surgery_no_shortcut_C11D i (records i hiT₀).static (hOld i hiT₀) (hcan i hiT₀)
+  have hshift := H.surgery_no_shortcut i (records i hiT₀).static (hOld i hiT₀) (hcan i hiT₀)
     (hacc.trans (min_le_right _ _)) hDm (seedTrace.crossing i h1i h2i) hcross hpprot hqprot hδ
   have hcs : H.time i.castSucc < H.time i.succ := H.time_strictMono Fin.castSucc_lt_succ
   have hLR : 0 < L ^ 2 / R := div_pos (pow_pos hLpos 2) hR
@@ -206,11 +206,11 @@ theorem hstopE_body_of_firstExit_P6JW :
   have ht1 : H.time i.castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have ht2 : (σ : ℝ) - 3 / 4 * (L ^ 2 / R) < t := lt_of_le_of_lt (le_max_right _ _) hti.1
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab_P6F3 i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
+    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
-  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt_P6JW he p'
-  obtain ⟨hdtt, -, hballT⟩ := H.transport_at_stage_P6JW haT seedTrace haStt httT he htt y' p' hy'
+  obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'
+  obtain ⟨hdtt, -, hballT⟩ := H.transport_at_stage haT seedTrace haStt httT he htt y' p' hy'
     h1i h2c
   have hdy : riemannianEDistOf (H.stageMetric (H.activeStage tt) tt)
         (seedTrace.point (H.activeStage tt) (H.activeStage_mono haStt) (H.activeStage_mono httT))
@@ -252,9 +252,9 @@ theorem hstopE_body_of_firstExit_P6JW :
     exact sub_le_comm.mp hlo
   have haS'' : (aSeed : ℝ) ≤ a := haS'
   have hRa' : 1 ≤ R * a := hRa.trans (mul_le_mul_of_nonneg_left haS'' hR.le)
-  obtain ⟨zc, hzc⟩ := H.exists_heq_stage_P6JW he z'
+  obtain ⟨zc, hzc⟩ := H.exists_heq_stage he z'
   have hzball := hP zc hzc
-  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage_P6JW haT seedTrace haStt httT he htt z' zc
+  obtain ⟨-, hRzeq, hballeq⟩ := H.transport_at_stage haT seedTrace haStt httT he htt z' zc
     hzc h1i h2c
   have hzy : z' ∈ riemannianBallOf (H.stageMetric (H.activeStage tt) tt) y'
       (ρb / Real.sqrt R) := by
@@ -267,10 +267,10 @@ theorem hstopE_body_of_firstExit_P6JW :
       (seedTrace.point (H.activeStage tt) (H.activeStage_mono haStt) (H.activeStage_mono httT))
       y' ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hfin, ENNReal.ofReal_ne_top⟩) hdy
-  have hprotC := hprotC_of_ceiling_CXJD H haT hsmall hclock seedTrace httT haStt y' (L / 2) hR
+  have hprotC := hprotC_of_ceiling H haT hsmall hclock seedTrace httT haStt y' (L / 2) hR
     (div_pos hLpos two_pos).le hgood' hQb hstep haS' hat hσl haL hdepth hz' A records hDm hnc
     (fun e he' b hlt => hscale e he' b (lt_of_le_of_lt haS'' hlt))
-  have hres := hstop_of_firstExit_CXJD hC2 H haT hsmall hclock seedTrace ha₀ hpin httT haStt y'
+  have hres := hstop_of_firstExit hC2 H haT hsmall hclock seedTrace ha₀ hpin httT haStt y'
     (L / 2) hR hgood' hQb hstep haS' hat hσl haL hdepth hRa' hz' A hℓ hKℓ hℓr hKr hKC hℓρ hρL
     (hT₀.trans haS'') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC hzy hdfin hnum
     v hav hvt

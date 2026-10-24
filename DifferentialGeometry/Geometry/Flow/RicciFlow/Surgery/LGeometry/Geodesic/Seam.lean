@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimizerRegularity
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
+import DifferentialGeometry.Geometry.Curve.EndpointDerivative
 
 set_option autoImplicit false
 
@@ -114,24 +117,13 @@ theorem IsLRegularizedGeodesicOn.union_Ioo_of_continuousAt
     (lPhaseField_smoothAt S hS T x0 hreg hint.self_of_nhds).continuousAt.comp
       (f := fun r => (r, z r)) (continuousAt_id.prodMk hzc)
   have hderiv : HasDerivAt z (G s) s := by
-    have hR : HasDerivWithinAt z (G s) (Ici s) s := by
-      refine hasDerivWithinAt_Ici_of_tendsto_deriv
-        (s := {r | r ≠ s → HasDerivAt z (G r) r} ∩ Ioi s)
-        (fun r hr => (hr.1 (ne_of_gt hr.2)).differentiableAt.differentiableWithinAt)
-        hzc.continuousWithinAt (inter_mem (nhdsWithin_le_nhds hside) self_mem_nhdsWithin) ?_
-      refine (hG.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
-      filter_upwards [nhdsWithin_le_nhds hside, self_mem_nhdsWithin] with r hr hr'
-      exact (hr (ne_of_gt hr')).deriv.symm
-    have hL : HasDerivWithinAt z (G s) (Iic s) s := by
-      refine hasDerivWithinAt_Iic_of_tendsto_deriv
-        (s := {r | r ≠ s → HasDerivAt z (G r) r} ∩ Iio s)
-        (fun r hr => (hr.1 (ne_of_lt hr.2)).differentiableAt.differentiableWithinAt)
-        hzc.continuousWithinAt (inter_mem (nhdsWithin_le_nhds hside) self_mem_nhdsWithin) ?_
-      refine (hG.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
-      filter_upwards [nhdsWithin_le_nhds hside, self_mem_nhdsWithin] with r hr hr'
-      exact (hr (ne_of_lt hr')).deriv.symm
-    have h := hL.union hR
-    rwa [Iic_union_Ici, hasDerivWithinAt_univ] at h
+    obtain ⟨l, u, hlu, hsub⟩ := hside.exists_Ioo_subset
+    refine DifferentialGeometry.Analysis.Calculus.SmoothExtension.hasDerivAt_of_hasDerivAt_on_Ioo_left_right_of_continuousAt
+      (max_lt hcw hlu.1) (lt_min hwd hlu.2) ?_ ?_ hzc hG
+    · intro r hr
+      exact hsub ⟨lt_of_le_of_lt (le_max_right c l) hr.1, lt_trans hr.2 hlu.2⟩ (ne_of_lt hr.2)
+    · intro r hr
+      exact hsub ⟨lt_trans hlu.1 hr.1, lt_of_lt_of_le hr.2 (min_le_right d u)⟩ (ne_of_gt hr.1)
   have hz : ∀ᶠ r in 𝓝 s, HasDerivAt z (lPhaseField S T x0 r (z r)) r ∧
       (z r).1 ∈ interior (extChartAt I x0).target := by
     filter_upwards [hside, hint] with r hr hr'
@@ -162,28 +154,20 @@ theorem mfderivWithin_Ici_eq_of_eqOn_comp {f : M → N} {γ : ℝ → M} {α : �
     (heq : EqOn (f ∘ γ) α (Icc s c)) :
     MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Ici s) s ∧
       mfderivWithin 𝓘(ℝ, ℝ) J α (Ici s) s 1 = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
-  have hd := (hf.comp s hγ).hasMFDerivAt.hasMFDerivWithinAt (s := Ici s)
-  have hα : α =ᶠ[𝓝[Ici s] s] f ∘ γ :=
-    eventuallyEq_of_mem (Icc_mem_nhdsGE hsc) fun r hr => (heq hr).symm
-  have h := hd.congr_of_eventuallyEq hα (heq ⟨le_rfl, hsc.le⟩).symm
-  refine ⟨h.mdifferentiableWithinAt, ?_⟩
-  rw [h.mfderivWithin (uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffWithinAt_Ici s)),
-    mfderiv_comp s hf hγ]
-  rfl
+  change MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Ici s) s ∧
+    mfderivWithin 𝓘(ℝ, ℝ) J α (Ici s) s (1 : ℝ) =
+      mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
+  exact DifferentialGeometry.Geometry.mfderivWithin_Ici_eq_of_eqOn_comp hsc hf hγ heq
 
 theorem mfderivWithin_Iic_eq_of_eqOn_comp {f : M → N} {γ : ℝ → M} {α : ℝ → N} {s c : ℝ}
     (hcs : c < s) (hf : MDifferentiableAt I J f (γ s)) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
     (heq : EqOn (f ∘ γ) α (Icc c s)) :
     MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Iic s) s ∧
       mfderivWithin 𝓘(ℝ, ℝ) J α (Iic s) s 1 = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
-  have hd := (hf.comp s hγ).hasMFDerivAt.hasMFDerivWithinAt (s := Iic s)
-  have hα : α =ᶠ[𝓝[Iic s] s] f ∘ γ :=
-    eventuallyEq_of_mem (Icc_mem_nhdsLE hcs) fun r hr => (heq hr).symm
-  have h := hd.congr_of_eventuallyEq hα (heq ⟨hcs.le, le_rfl⟩).symm
-  refine ⟨h.mdifferentiableWithinAt, ?_⟩
-  rw [h.mfderivWithin (uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffWithinAt_Iic s)),
-    mfderiv_comp s hf hγ]
-  rfl
+  change MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Iic s) s ∧
+    mfderivWithin 𝓘(ℝ, ℝ) J α (Iic s) s (1 : ℝ) =
+      mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
+  exact DifferentialGeometry.Geometry.mfderivWithin_Iic_eq_of_eqOn_comp hcs hf hγ heq
 
 end OneSided
 

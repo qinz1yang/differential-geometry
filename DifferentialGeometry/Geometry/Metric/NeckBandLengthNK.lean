@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem deriv_comp_curve_NK {Z : M → ℝ} {γ : ℝ → M} {t : ℝ}
+theorem deriv_comp_curve {Z : M → ℝ} {γ : ℝ → M} {t : ℝ}
     (hZ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) Z (γ t))
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t) :
     deriv (Z ∘ γ) t =
@@ -26,7 +26,7 @@ theorem deriv_comp_curve_NK {Z : M → ℝ} {γ : ℝ → M} {t : ℝ}
   rw [← h1, hD]
   rfl
 
-theorem ofReal_abs_sub_le_two_mul_curveELength_NK
+theorem ofReal_abs_sub_le_two_mul_curveELength
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Z : M → ℝ} {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc a b))
     (hZ : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z (γ t))
@@ -67,7 +67,7 @@ theorem ofReal_abs_sub_le_two_mul_curveELength_NK
     have hD : derivWithin f (Icc a b) y =
         mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) Z (γ y) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ)) := by
       rw [derivWithin_of_mem_nhds (Icc_mem_nhds hy.1 hy.2)]
-      exact deriv_comp_curve_NK hZd hγd
+      exact deriv_comp_curve hZd hγd
     have hsq := hdz y hy (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ))
     have h0 := metric_inner_self_nonneg g (γ y) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ))
     have hle : |derivWithin f (Icc a b) y| ≤ 2 * riemannianCurveSpeed g γ y := by
@@ -86,7 +86,7 @@ theorem ofReal_abs_sub_le_two_mul_curveELength_NK
         rw [lintegral_const_mul' _ _ (by simp)]
         rfl
 
-theorem stay_or_exit_NK
+theorem stay_or_exit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
     (hcl : closure {p : M | p ∈ Nset ∧ |Z p| < 20} ⊆ Nset)
@@ -103,7 +103,7 @@ theorem stay_or_exit_NK
   have hγc : ContinuousOn γ (Icc 0 1) := hγ.continuousOn
   by_cases hall : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ B
   · left
-    refine ⟨hall, ofReal_abs_sub_le_two_mul_curveELength_NK g zero_le_one hγ
+    refine ⟨hall, ofReal_abs_sub_le_two_mul_curveELength g zero_le_one hγ
       (fun t ht => hZ.contMDiffAt (hN.mem_nhds (hall t ht).1))
       (fun t ht w => hdz _ (hall t (Ioo_subset_Icc_self ht)).1
         (hall t (Ioo_subset_Icc_self ht)).2 w)⟩
@@ -151,7 +151,7 @@ theorem stay_or_exit_NK
       by_contra hlt
       exact hτB ⟨hτN, not_le.mp hlt⟩
     have hsub : Icc (0 : ℝ) τ ⊆ Icc 0 1 := Icc_subset_Icc le_rfl hτ1
-    have hFTC := ofReal_abs_sub_le_two_mul_curveELength_NK g hτ0 (hγ.mono hsub)
+    have hFTC := ofReal_abs_sub_le_two_mul_curveELength g hτ0 (hγ.mono hsub)
       (fun t ht => by
         rcases ht.2.eq_or_lt with h | h
         · rw [h]; exact hZ.contMDiffAt (hN.mem_nhds hτN)

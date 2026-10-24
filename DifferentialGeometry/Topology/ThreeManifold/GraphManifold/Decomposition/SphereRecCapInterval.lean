@@ -15,27 +15,27 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsCapInt_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsCapInt : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothCapInt_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothCapInt : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballChartsSuccCapInt_ASMSPH :
+local instance ballChartsSuccCapInt :
     ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothSuccCapInt_ASMSPH : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
+local instance ballSmoothSuccCapInt : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballUliftCharts_ASMSPH :
+local instance ballUliftCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ULift.{u} (ClosedCell 3)) :=
   DifferentialGeometry.Topology.uliftChartedSpace _ _
 
-local instance ballUliftSmooth_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ULift.{u} (ClosedCell 3)) :=
+local instance ballUliftSmooth : IsManifold (𝓡∂ 3) ∞ (ULift.{u} (ClosedCell 3)) :=
   DifferentialGeometry.Topology.isManifold_ulift _ _
 
-local instance sphereDimCapInt_ASMSPH :
+local instance sphereDimCapInt :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 

@@ -2,6 +2,23 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapseRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialScalarUpperBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabEndpoints
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+import DifferentialGeometry.Geometry.Neck.CapProfile
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +38,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -51,16 +68,16 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
       Dstar ≤ p₀.modelRadius ∧ p₀.modelAccuracy ≤ εReserve ∧
       2 ≤ p₀.modelOrder ∧ 32 * Qall * ρb ^ 2 ≤ 1 ∧
-      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1_C11SC.{u} ε C1 ∧
-        C2h ≤ strongC2_C11SC.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
+      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1.{u} ε C1 ∧
+        C2h ≤ strongC2.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
         ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
           (pV : CutoffParameters)
           (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
           V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
-          RecordHypFar_C12X (5 / 4) V records →
-          V.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last V.eventCount) ∧
+          RecordHypFar (5 / 4) V records →
+          V.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last V.eventCount) ∧
           ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
-            V.StronglyCanonicalBeforeFull_C12X (Fin.last V.eventCount)
+            V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
               ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
               V.horizon) ∧
       p₀.fixed = fixed ∧ p₀.recenterConstant = recenter ∧
@@ -92,7 +109,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
   obtain ⟨qcan, qs, Qbirth, δAnal, ρAnal, εAnal, DAnal, mAnal,
     hqcan, hqs, hqsC, hQbirth, hδAnal, hρAnal, hεAnal, _hDAnal, control⟩ :=
     analytic P g B κ hB hκ
-  have hU := native_strongFull_uniform_radial_spec_C11SC.{u} hε hstr.2.2.2.2.2
+  have hU := native_strongFull_uniform_radial_spec.{u} hε hstr.2.2.2.2.2
   obtain ⟨qh, δS, ρS, εS, DS, mS, hqh, hδS, hρS, hεS, hDS, hX⟩ :=
     hU P g B hB C1 C2 C1s C2s qcan qs τmin Ctime Cgrad κ hstr.1 hstr.2.1 hstr.2.2.1
       hstr.2.2.2.1 hqcan hqs hstr.2.2.2.2.1 hκ
@@ -138,8 +155,8 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     nlinarith only [hprodSq]
   refine ⟨p₀, δb, ρb, εClass, κClass, κ, qcan, qs, Qbirth, max Qbirth Qzero,
     hReserveRadius, hReserveAccuracy, hReserveOrder, hReserveScale,
-    ⟨strongC1_C11SC.{u} ε C1, strongC2_C11SC.{u} ε C2 Cgrad, qh,
-      one_le_strongC1_C11SC hstr.1 ε, one_le_strongC2_C11SC hstr.2.1 ε Cgrad, le_rfl, le_rfl,
+    ⟨strongC1.{u} ε C1, strongC2.{u} ε C2 Cgrad, qh,
+      one_le_strongC1 hstr.1 ε, one_le_strongC2 hstr.2.1 ε Cgrad, le_rfl, le_rfl,
       hqh, ?_⟩,
     hfixed, hrc, hδb, hρb, hεClass, hεClass11, hκClass, hκ,
     hqcan, hqs, hqsC, hQbirth, rfl, hQzero.trans_le (le_max_right _ _),
@@ -159,7 +176,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -238,7 +255,7 @@ theorem exists_prepared_closed_birth_class_before_quality
           L.NoncollapsedBefore κ ε L.horizon) ∧
         PreparedGeometricObservationExtension P g B ε κ p₀ δb ρb)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -320,7 +337,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedDistanceClassProvider.{u} fixed recenter Cdist)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -378,7 +395,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedDistanceClassProvider.{u} fixed recenter Cdist)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -408,16 +425,16 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
       Dstar ≤ p₀.modelRadius ∧ p₀.modelAccuracy ≤ εReserve ∧
       2 ≤ p₀.modelOrder ∧ 32 * Qall * ρb ^ 2 ≤ 1 ∧
-      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1_C11SC.{u} ε C1 ∧
-        C2h ≤ strongC2_C11SC.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
+      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1.{u} ε C1 ∧
+        C2h ≤ strongC2.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
         ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
           (pV : CutoffParameters)
           (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
           V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
-          RecordHypFar_C12X (5 / 4) V records →
-          V.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last V.eventCount) ∧
+          RecordHypFar (5 / 4) V records →
+          V.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last V.eventCount) ∧
           ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
-            V.StronglyCanonicalBeforeFull_C12X (Fin.last V.eventCount)
+            V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
               ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
               V.horizon) ∧
       p₀.fixed = fixed ∧ p₀.recenterConstant = recenter ∧

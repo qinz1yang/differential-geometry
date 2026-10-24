@@ -18,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem uniform_comparison_S76 (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD : 0 ≤ D) :
+theorem uniform_comparison (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD : 0 ≤ D) :
     ∃ C : ℝ, 0 < C ∧ ∀ (R₀ R₁ : SmoothRiemannianMetric I M) {U : Set M}, IsOpen U →
     (∀ x ∈ U, ∀ v : TangentSpace I x,
       A⁻¹ * R₀.inner x v v ≤ R₁.inner x v v ∧ R₁.inner x v v ≤ A * R₀.inner x v v) →

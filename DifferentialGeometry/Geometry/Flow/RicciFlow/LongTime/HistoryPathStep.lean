@@ -15,18 +15,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
+theorem pathState_prepend {H : ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y x : (H.stageAt t).Carrier}
     {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
     {B r : ℝ} (hr : 0 < r) (hB : 0 ≤ B)
-    (hroom : pathBudget_CX2 B r t a < 20 * r)
+    (hroom : pathBudget B r t a < 20 * r)
     (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (20 * r),
       Real.sqrt (normSq0S (H.stageMetric (H.activeStage v) v) q 4
         (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ B)
     (i : Fin H.eventCount) (hai : H.activeStage a ≤ i.castSucc)
-    (S : PathState_CX2 H a t hat Y x B r i.succ)
+    (S : PathState H a t hat Y x B r i.succ)
     (hprotect : ∀ γ : ℝ → (H.stage i.succ).Carrier,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z)) →
@@ -44,10 +44,10 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
         ∀ z ∈ Icc (0 : ℝ) 1,
           Real.sqrt (normSq0S (H.event i).terminal.metric (η z) 4
             (metricRm04At (H.event i).terminal.metric (η z))) ≤ B) :
-    Nonempty (PathState_CX2 H a t hat Y x B r i.castSucc) := by
+    Nonempty (PathState H a t hat Y x B r i.castSucc) := by
   have haj : H.activeStage a < i.succ := hai.trans_lt i.castSucc_lt_succ
-  have hatime : a.val < H.time i.succ := time_lt_of_activeStage_lt_CX2 H a i.succ haj
-  have he := history_path_slab_estimate_CX2 H (hat := hat) Y hr hB hroom hbound _ S.lower S.upper
+  have hatime : a.val < H.time i.succ := time_lt_of_activeStage_lt H a i.succ haj
+  have he := history_path_slab_estimate H (hat := hat) Y hr hB hroom hbound _ S.lower S.upper
     S.after_lower S.before_top S.slab S.terminal S.active S.metric S.curve S.smooth
     S.center S.length S.terminal_bound
   have hbirth : H.time i.succ ∈ Ico (max a.val (H.time i.succ)) S.top :=
@@ -79,7 +79,7 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
   let A := S.trace.prepend (η 1).val hcross1
   have htail (j : Fin (H.eventCount + 1)) (hj : i.succ ≤ j) (hl : j ≤ H.activeStage t) :
       A.point j (i.castSucc_lt_succ.le.trans hj) hl = S.trace.point j hj hl :=
-    prepend_point_tail_CX2 H S.trace _ hcross1 j hj hl
+    prepend_point_tail H S.trace _ hcross1 j hj hl
   refine ⟨{
     lower := hai
     upper := i.castSucc_lt_succ.le.trans S.upper
@@ -88,7 +88,7 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
     before_top := (H.time_strictMono.monotone S.upper).trans (H.activeStage_time_le t)
     slab := (H.event i).incoming
     terminal := (H.event i).terminal
-    active := fun v hv hv' => activeStage_on_event_CX2 H i v ⟨hv, hv'⟩
+    active := fun v hv hv' => activeStage_on_event H i v ⟨hv, hv'⟩
     metric := fun v _ => by simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     trace := A
     curve := η
@@ -116,13 +116,13 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
       change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
         (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hc
       rw [← S.metric v ⟨htop, hvtop'⟩, S.endpoint] at hc
-      exact (trace_rmNormSq_at_stage_CX2 H S.trace (S.active v htop hvtop')
+      exact (trace_rmNormSq_at_stage H S.trace (S.active v htop hvtop')
         hjv (H.activeStage_mono hvt) le_rfl S.upper v).trans_le (Real.sqrt_le_iff.mp hc).2
   · intro k hf hl
     by_cases hki : k = i
     · subst k
       have hp := S.trace.prepend_point_first (η 1).val hcross1
-      exact (terminalRmNormSq_congr_CX2 H i _ (η 1).property hp).trans_le
+      exact (terminalRmNormSq_congr H i _ (η 1).property hp).trans_le
         (Real.sqrt_le_iff.mp (hηnorm 1 ⟨zero_le_one, le_rfl⟩)).2
     · have hik : i.succ ≤ k.castSucc := by
         apply Fin.le_iff_val_le_val.mpr
@@ -131,6 +131,6 @@ theorem pathState_prepend_CX2 {H : ObservedHistory.{u}}
         have hne : k.val ≠ i.val := fun h => hki (Fin.ext h)
         omega
       have hp := htail k.castSucc hik (k.castSucc_lt_succ.le.trans hl)
-      exact (terminalRmNormSq_congr_CX2 H k _ _ hp).trans_le (S.seams k hik hl)
+      exact (terminalRmNormSq_congr H k _ _ hp).trans_le (S.seams k hik hl)
 
 end DifferentialGeometry.RicciFlow.LongTime

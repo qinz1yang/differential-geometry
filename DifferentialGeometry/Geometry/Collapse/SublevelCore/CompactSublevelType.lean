@@ -39,7 +39,7 @@ theorem exists_compact_model_diffeomorph (j : N → M) (hj : Manifold.IsSmoothEm
   have hsurj : Function.Surjective j := Set.range_eq_univ.mp hrange
   exact ⟨hloc.diffeomorphOfBijective ⟨hj.isEmbedding.injective, hsurj⟩, fun x => rfl⟩
 
-theorem lc38_compact_sublevel_diffeomorph (j : N → M)
+theorem compact_sublevel_diffeomorph (j : N → M)
     (hj : Manifold.IsSmoothEmbedding I I ∞ j) {η : M → ℝ}
     (hη : ∀ x, η x < 1 / 5) {ρ : ℝ} (hρ : 1 / 5 ≤ ρ) :
     ∃ hA : IsOpen {x : M | η x ≤ ρ},

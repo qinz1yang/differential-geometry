@@ -63,11 +63,11 @@ theorem isPLSphere_one_section34CompactSimplexRim {t : Finset E3} (ht : t ∈ K.
   exact isPLSphere_biUnion_erase (n := 1) t (K.indep ht) hcard
 
 theorem exists_section34CompactEdgeIndex_pair_of_incident (hsub : IsSubdivision K' K)
-    (hK' : K'.faces.Finite) (s : Section34CompactSimplexIndex K 3)
-    (w : Section34CompactVertexIndex K K') (hw : Section34Incident w.1 s.1) :
-    ∃ e₁ e₂ : Section34CompactEdgeIndex K K', e₁ ≠ e₂ ∧ Section34Incident e₁.1 s.1 ∧
-      Section34Incident e₂.1 s.1 ∧ w.1 ⊆ e₁.1 ∧ w.1 ⊆ e₂.1 ∧
-      ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 → w.1 ⊆ e.1 →
+    (hK' : K'.faces.Finite) (s : CompactSimplexIndex K 3)
+    (w : CompactVertexIndex K K') (hw : Incident w.1 s.1) :
+    ∃ e₁ e₂ : CompactEdgeIndex K K', e₁ ≠ e₂ ∧ Incident e₁.1 s.1 ∧
+      Incident e₂.1 s.1 ∧ w.1 ⊆ e₁.1 ∧ w.1 ⊆ e₂.1 ∧
+      ∀ e : CompactEdgeIndex K K', Incident e.1 s.1 → w.1 ⊆ e.1 →
         e = e₁ ∨ e = e₂ := by
   classical
   have hRK : (restrict K (section34CompactSimplexRim s.1)).space =
@@ -119,7 +119,7 @@ theorem exists_section34CompactEdgeIndex_pair_of_incident (hsub : IsSubdivision 
     exact ⟨hx.1, by convert hx.2⟩
   have hedge : ∀ x, x ≠ v →
       ({v, x} : Finset E3) ∈ (restrict K' (section34CompactSimplexRim s.1)).faces →
-      ∃ e : Section34CompactEdgeIndex K K', e.1 = {v, x} ∧ Section34Incident e.1 s.1 := by
+      ∃ e : CompactEdgeIndex K K', e.1 = {v, x} ∧ Incident e.1 s.1 := by
     intro x hxv hx
     refine ⟨⟨{v, x}, hx.1, Finset.card_pair (Ne.symm hxv),
       hx.2.trans (section34CompactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩, rfl, ?_⟩

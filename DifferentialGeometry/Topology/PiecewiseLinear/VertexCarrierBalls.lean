@@ -22,25 +22,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 theorem exists_section34_vertex_carrier_balls
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hH : ∀ t ∈ 𝒦.complex.faces, h '' Section34CarrierSupport 𝒦 t ⊆ interior (H t))
+    (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))
     (hW : IsOpen W)
     (hΓW : graphSkeletonSpace 𝒦 ⊆ W)
-    (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea)
+    (car : VertexIndex 𝒦 𝒦' → Finset Ea)
     (hcar : ∀ w, car w ∈ 𝒦.complex.faces)
     (hbody : ∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w))
-    (V : Section34VertexIndex 𝒦 𝒦' → Set M₂) (hV : ∀ w, IsOpen (V w))
+    (V : VertexIndex 𝒦 𝒦' → Set M₂) (hV : ∀ w, IsOpen (V w))
     (hmarker : ∀ w, h '' simplexBody 𝒦' w.1 ⊆ V w)
     (ψ : M₁ → ℝ) (hψc : ContinuousOn ψ U) (hψpos : ∀ x ∈ U, 0 < ψ x) :
-    ∃ (A : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-      (Q : Section34VertexIndex 𝒦 𝒦' → Set M₂), ∀ w,
+    ∃ (A : VertexIndex 𝒦 𝒦' → Set M₁)
+      (Q : VertexIndex 𝒦 𝒦' → Set M₂), ∀ w,
       IsOpen (A w) ∧ simplexBody 𝒦' w.1 ⊆ A w ∧ A w ⊆ W ∩ U ∧
       IsPLCellOn 3 (Q w) (frontier (Q w)) ∧ h '' A w ⊆ interior (Q w) ∧
       Q w ⊆ V w ∧ Q w ⊆ H (car w) ∧
       (∀ x ∈ A w, ∀ y ∈ Q w, ∀ z ∈ Q w, dist y z < ψ x) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3,
-        (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Section34Incident w.1 s.1) ∧
-      ∀ s : Section34SimplexIndex 𝒦 3,
-        Section34Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
+      (∀ s : SimplexIndex 𝒦 3,
+        (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1) ∧
+      ∀ s : SimplexIndex 𝒦 3,
+        Incident w.1 s.1 → Q w ⊆ interior (H s.1) := by
   classical
   have hhc : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hhi : InjOn h U := by
@@ -56,28 +56,28 @@ theorem exists_section34_vertex_carrier_balls
     obtain ⟨a, ha⟩ := 𝒦.complex.nonempty_of_mem_faces hs
     exact hH s hs (image_mono (fun y hy =>
       mem_iUnion₂.mpr ⟨a, ha, mem_iUnion₂.mpr ⟨s, ⟨hs, ha⟩, hy⟩⟩) hx)
-  have hlf : LocallyFinite fun s : Section34SimplexIndex 𝒦 3 =>
+  have hlf : LocallyFinite fun s : SimplexIndex 𝒦 3 =>
       (Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1 := by
-    let f : Section34SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
+    let f : SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
     have hf : Function.Injective f := by
       intro s t hst
       exact Subtype.ext (congrArg (fun r : 𝒦.complex.faces => r.1) hst)
     exact (locallyFinite_simplexBody_subtype 𝒦).comp_injective (g := f) hf
-  have hclosed : ∀ s : Section34SimplexIndex 𝒦 3,
+  have hclosed : ∀ s : SimplexIndex 𝒦 3,
       IsClosed ((Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1) := by
     intro s
     exact ((s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
       (𝒦.continuousOn.mono (𝒦.complex.convexHull_subset_space s.2.1))).isClosed.preimage
         continuous_subtype_val
-  suffices hlocal : ∀ w : Section34VertexIndex 𝒦 𝒦', ∃ A : Set M₁, ∃ Q : Set M₂,
+  suffices hlocal : ∀ w : VertexIndex 𝒦 𝒦', ∃ A : Set M₁, ∃ Q : Set M₂,
       IsOpen A ∧ simplexBody 𝒦' w.1 ⊆ A ∧ A ⊆ W ∩ U ∧
       IsPLCellOn 3 Q (frontier Q) ∧ h '' A ⊆ interior Q ∧
       Q ⊆ V w ∧ Q ⊆ H (car w) ∧
       (∀ x ∈ A, ∀ y ∈ Q, ∀ z ∈ Q, dist y z < ψ x) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3,
-        (Q ∩ h '' simplexBody 𝒦 s.1).Nonempty → Section34Incident w.1 s.1) ∧
-      ∀ s : Section34SimplexIndex 𝒦 3,
-        Section34Incident w.1 s.1 → Q ⊆ interior (H s.1) by
+      (∀ s : SimplexIndex 𝒦 3,
+        (Q ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1) ∧
+      ∀ s : SimplexIndex 𝒦 3,
+        Incident w.1 s.1 → Q ⊆ interior (H s.1) by
     choose A Q hAQ using hlocal
     exact ⟨A, Q, hAQ⟩
   intro w
@@ -94,8 +94,8 @@ theorem exists_section34_vertex_carrier_balls
     rw [← hsub.space_eq]
     exact 𝒦'.complex.convexHull_subset_space w.2.1
       (by simp only [hp, Finset.coe_singleton, convexHull_singleton, Set.mem_singleton_iff])
-  have hinc : ∀ s : Section34SimplexIndex 𝒦 3,
-      Section34Incident w.1 s.1 ↔ x₀ ∈ simplexBody 𝒦 s.1 := by
+  have hinc : ∀ s : SimplexIndex 𝒦 3,
+      Incident w.1 s.1 ↔ x₀ ∈ simplexBody 𝒦 s.1 := by
     intro s
     change ((w.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)) ↔ _
     rw [hp, Finset.coe_singleton, singleton_subset_iff]
@@ -106,9 +106,9 @@ theorem exists_section34_vertex_carrier_balls
       have heq : q = p := 𝒦.bijOn.injOn
         (𝒦.complex.convexHull_subset_space s.2.1 hq) hpK hqp
       exact heq ▸ hq
-  let I : Set (Section34SimplexIndex 𝒦 3) := {s | Section34Incident w.1 s.1}
+  let I : Set (SimplexIndex 𝒦 3) := {s | Incident w.1 s.1}
   have hIfin : I.Finite := (hlf.point_finite ⟨x₀, hxU⟩).subset fun s hs => (hinc s).mp hs
-  let F := {s : Section34SimplexIndex 𝒦 3 // ¬ Section34Incident w.1 s.1}
+  let F := {s : SimplexIndex 𝒦 3 // ¬ Incident w.1 s.1}
   let B : Set M₁ := U \ ⋃ s : F, simplexBody 𝒦 s.1.1
   have hB : IsOpen B := by
     apply hU.inter_preimage_val_iff.mp

@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Bundle.Orientation.Section
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Section
 import DifferentialGeometry.Topology.Covering.Separation
 import DifferentialGeometry.Topology.Covering.Sheets
 import DifferentialGeometry.Topology.Manifold.CountableAtlas

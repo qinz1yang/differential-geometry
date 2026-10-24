@@ -107,7 +107,7 @@ private theorem prepared_window_restriction_bounds_S54
     rw [hd]
     exact hz
 
-theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform_S54
+theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
       ∀ (N : ℕ), ∃ B : ℝ, 1 ≤ B ∧ ∀ (D r : ℝ), 65 ≤ D → 0 < r → 32 * r < D →
@@ -201,7 +201,7 @@ theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds
   let η := min η₁ (min τ (min 1 (2 * C * C₀ + 1)⁻¹))
   refine ⟨η, ε₀, lt_min hη₁ (lt_min hτ (lt_min (by norm_num) (by positivity))), hε₀, hεhalf, ?_⟩
   intro N
-  obtain ⟨B, hB, hjets⟩ := window_flow_curvature_derivative_bound_local_S54 N 1 K₀
+  obtain ⟨B, hB, hjets⟩ := window_flow_curvature_derivative_bound_local N 1 K₀
   refine ⟨B, hB, ?_⟩
   intro D r hD hrpos hfit
   obtain ⟨δ₀, hδ₀, hsurvive⟩ := hsurvive D hD
@@ -282,7 +282,7 @@ theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds
   intro a v w
   simpa only [h,scaleMetric_inner] using hmet a v w
 
-theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform_S54
+theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform
     (C : ℝ≥0) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ (
       ∀ {E : Type uE} {H : Type uH} {M : Type uM} {N : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -398,7 +398,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivati
     StandardCap.exists_uniform_window_image_scalar_bound_of_scaled_pullback
   refine ⟨C₀,hC₀,hbound,?_⟩
   obtain ⟨η, ε₀, hη, hε₀, hεhalf, hjets⟩ :=
-    exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform_S54 C₀ C hC₀
+    exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform C₀ C hC₀
   refine ⟨η, ε₀, hη, hε₀, hεhalf, ?_⟩
   intro N
   obtain ⟨B, hB, hjets⟩ := hjets N

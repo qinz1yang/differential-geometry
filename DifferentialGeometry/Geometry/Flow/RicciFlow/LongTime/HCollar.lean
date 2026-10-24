@@ -16,16 +16,16 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
+theorem hgeo (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
     (hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U) (k : ℕ) :
-    ∀ j < k, ∀ x ∈ ballLevel_S82 H U R k (j + 1),
+    ∀ j < k, ∀ x ∈ ballLevel H U R k (j + 1),
       ∀ e : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → TangentSpace (𝓡 3) x,
       (∀ i m, (H.metric.restrictOpen U).inner x (e i) (e m) = if i = m then 1 else 0) →
       ∀ a : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))),
         ∃ (γ : ℝ → U) (hγ0 : γ 0 = x)
           (P : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → (r : ℝ) → TangentSpace (𝓡 3) (γ r)),
           (∀ i, P i 0 = hγ0.symm ▸ e i) ∧
-          (∀ s ∈ Icc (0 : ℝ) (R / (k + 1)), γ s ∈ ballLevel_S82 H U R k j ∧
+          (∀ s ∈ Icc (0 : ℝ) (R / (k + 1)), γ s ∈ ballLevel H U R k j ∧
             ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) 2 γ s ∧
             HasGeodesicEquationAt (I := 𝓡 3) (H.metric.restrictOpen U) γ s ∧
             (∀ i, DifferentiableAt ℝ (chartRepAt (I := 𝓡 3) γ (P i) s) s) ∧
@@ -41,7 +41,7 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
   have hjk : ((j : ℝ) + 1) ≤ k := by exact_mod_cast hj
   have hv : H.metric.inner (x : H.Carrier) (e a) (e a) = 1 := by
     exact (he a a).trans (by simp)
-  obtain ⟨Γ, hΓsm, hΓgeo, hΓ0, hΓv, hdist⟩ := exists_complete_unit_geodesic_S92 (I := 𝓡 3)
+  obtain ⟨Γ, hΓsm, hΓgeo, hΓ0, hΓv, hdist⟩ := exists_complete_unit_geodesic (I := 𝓡 3)
     H.metric H.complete (x : H.Carrier) (e a) hv
   have hbd : ∀ s ∈ Icc (0 : ℝ) ρ,
       Γ s ∈ riemannianBallOf H.metric H.basepoint (2 * R - j * ρ) := by
@@ -79,7 +79,7 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
       (hΓsm.continuous.continuousAt.congr (hev s hs).symm)
   have hgeoOn : IsGeodesicOn (I := 𝓡 3) (H.metric.restrictOpen U) γ {s : ℝ | Γ s ∈ U} :=
     (geodesicOn_open_iff (I := 𝓡 3) H.metric U γ _).mpr fun t ht =>
-      hasGeodesicEquationAt_congr_S92 (hev t ht) (hΓgeo t)
+      hasGeodesicEquationAt_congr (hev t ht) (hΓgeo t)
   have hγsm : ∀ s, Γ s ∈ U → ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ γ s := fun s hs =>
     DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt (DifferentialGeometry.Geometry.isGeodesicAt_of_isGeodesicOn (H.metric.restrictOpen U)
       (hW.mem_nhds hs) hgeoOn (fun t ht => (hγcont t ht).continuousWithinAt))
@@ -122,12 +122,12 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
     exact hbd s hs
   · exact hgeoOn.hasGeodesicEquationAt hsU
   · intro i
-    exact ((chartRepAt_open_S92 U γ (fun r => V i r) s (hγcont s hsU)).trans
-      (chartRepAt_congr_S92 (hev s hsU) (Filter.Eventually.of_forall fun _ => rfl))).differentiableAt_iff.mpr
+    exact ((chartRepAt_open U γ (fun r => V i r) s (hγcont s hsU)).trans
+      (chartRepAt_congr (hev s hsU) (Filter.Eventually.of_forall fun _ => rfl))).differentiableAt_iff.mpr
       (hVdiff i s (hIcc i hs))
   · intro i
     have h1 := DifferentialGeometry.Geometry.covDerivAlong_restrictOpen H.metric U γ (fun r => V i r) s (hγcont s hsU)
-    have h2 := covDerivAlong_congr_S92 (g := H.metric) (γ := Γ) (γ' := Subtype.val ∘ γ)
+    have h2 := covDerivAlong_congr (g := H.metric) (γ := Γ) (γ' := Subtype.val ∘ γ)
       (V := V i) (V' := fun r => V i r) (hev s hsU) (Filter.Eventually.of_forall fun _ => rfl)
     exact h1.trans (h2.trans (hVpar i s (hIcc i hs)))
   · intro i m
@@ -146,22 +146,22 @@ theorem hgeo_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R 
       exact mfderiv_subtype_val_apply (I := 𝓡 3) U (γ s) _
     exact h3.symm.trans (hVa s hs).symm
 
-theorem hCollar_S92 (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
+theorem hCollar (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier) {R : ℝ} (hR : 0 < R)
     (hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U) (k : ℕ) :
-    ∀ j < k, 0 < R / ((k : ℝ) + 1) ∧ ∀ x ∈ ballLevel_S82 H U R k (j + 1),
+    ∀ j < k, 0 < R / ((k : ℝ) + 1) ∧ ∀ x ∈ ballLevel H U R k (j + 1),
       ∀ e : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → TangentSpace (𝓡 3) x,
       (∀ i m, (H.metric.restrictOpen U).inner x (e i) (e m) = if i = m then 1 else 0) →
       ∀ a : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))),
         ∃ (γ : ℝ → U) (hγ0 : γ 0 = x)
           (P : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → (r : ℝ) → TangentSpace (𝓡 3) (γ r)),
           (∀ i, P i 0 = hγ0.symm ▸ e i) ∧
-          (∀ s ∈ Icc (0 : ℝ) (R / ((k : ℝ) + 1)), γ s ∈ ballLevel_S82 H U R k j ∧
+          (∀ s ∈ Icc (0 : ℝ) (R / ((k : ℝ) + 1)), γ s ∈ ballLevel H U R k j ∧
             ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) 2 γ s ∧
             HasGeodesicEquationAt (I := 𝓡 3) (H.metric.restrictOpen U) γ s ∧
             (∀ i, DifferentiableAt ℝ (chartRepAt (I := 𝓡 3) γ (P i) s) s) ∧
             (∀ i, covDerivAlong (I := 𝓡 3) (H.metric.restrictOpen U) γ (P i) s = 0) ∧
             (∀ i m, (H.metric.restrictOpen U).inner (γ s) (P i s) (P m s) = if i = m then 1 else 0) ∧
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s) (1 : ℝ) = P a s) :=
-  fun j hj => ⟨by positivity, hgeo_S92 H U hR hU k j hj⟩
+  fun j hj => ⟨by positivity, hgeo H U hR hU k j hj⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

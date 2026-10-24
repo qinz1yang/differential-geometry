@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem static_scale_ge_of_recenter_P6CD {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem static_scale_ge_of_recenter {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (Rec : GeometricCutoffRecord H i p)
     (hδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
@@ -42,7 +42,7 @@ theorem static_scale_ge_of_recenter_P6CD {H : ObservedHistory.{u}} {i : Fin H.ev
   rw [h2]
   exact hS
 
-theorem recenter_delta_tail_of_common_P6CD {p : ℕ → CutoffParameters} {q : CutoffParameters}
+theorem recenter_delta_tail_of_common {p : ℕ → CutoffParameters} {q : CutoffParameters}
     (hpδ : ∀ n, (p n).delta = q.delta) (hprc : ∀ n, (p n).recenterConstant = q.recenterConstant)
     (hδq : Tendsto q.delta atTop (𝓝 0)) :
     ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ → (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
@@ -57,11 +57,11 @@ theorem recenter_delta_tail_of_common_P6CD {p : ℕ → CutoffParameters} {q : C
     field_simp
   linarith
 
-theorem recordsK_smallness_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem recordsK_smallness_of_native {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
-    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData_C11K (fun n => (K n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData (fun n => (K n).toHistory))
     (hnomId : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h) :
     ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ τ : ℝ, T ≤ τ → ∀ n (i : Fin (K n).eventCount),
@@ -71,7 +71,7 @@ theorem recordsK_smallness_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}} 
   obtain ⟨T, hT, h⟩ := N.recent_cutoff_smallness ε hε
   exact ⟨T, hT, fun τ hτ n i hti hi hh => (hnomId n i hi hh).trans_le (h τ hτ n i hti hh)⟩
 
-theorem sepWK_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
+theorem sepWK_of_smallness {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -131,7 +131,7 @@ theorem sepWK_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     have := (le_max_right _ _).trans hTnn
     linarith
   have hnom := hsm (Tn n) hTε n i ⟨hti_lo, hti_hi⟩ hi ⟨b.1.1⟩
-  have hS := static_scale_ge_of_recenter_P6CD (recordsK n i hi) (hδ n _ hTδ) b
+  have hS := static_scale_ge_of_recenter (recordsK n i hi) (hδ n _ hTδ) b
   set rn := (recordsK n i hi).nominalRadius ⟨b.1.1⟩
   have hrn : 0 < rn := (recordsK n i hi).nominal_pos _
   set ρn := ρ (Tn n)
@@ -172,7 +172,7 @@ theorem sepWK_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n
     _ < (2 * rn ^ 2)⁻¹ := hlt
     _ ≤ ((recordsK n i hi).static b).neck.scale := hS
 
-theorem sepK_eventually_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}}
+theorem sepK_eventually_of_smallness {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -222,7 +222,7 @@ theorem sepK_eventually_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     have := ((le_max_right _ _).trans (le_max_left _ _)).trans hTnn
     linarith
   have hnom := hsm (Tn n) hTε n i ⟨hti_lo, hti_hi⟩ hi ⟨b.1.1⟩
-  have hSlow := static_scale_ge_of_recenter_P6CD (recordsK n i hi) (hδ n _ hTδ) b
+  have hSlow := static_scale_ge_of_recenter (recordsK n i hi) (hδ n _ hTδ) b
   set rn := (recordsK n i hi).nominalRadius ⟨b.1.1⟩
   have hrn : 0 < rn := (recordsK n i hi).nominal_pos _
   set ρn := ρ (Tn n)
@@ -248,13 +248,13 @@ theorem sepK_eventually_of_smallness_P6CD {K : ℕ → RetainedCoreHistory.{u}}
     exact (lt_div_iff₀ hpos2).2 hkey
   exact hlt.trans_le (mul_le_mul_of_nonneg_left hSlow hη.le)
 
-theorem hdistC_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}}
+theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -309,9 +309,9 @@ theorem hdistC_of_native_P6CD {K : ℕ → RetainedCoreHistory.{u}}
   have htT : ∀ n, t n ≤ (Tn n : ℝ) := fun n => by
     rw [← hσ n]
     exact hsT n
-  exact hdistC_of_sep_P6CD hjt htj rfl σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
+  exact hdistC_of_sep hjt htj rfl σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
     hroom htime hsmall hclock hRr recordsK hcanK hacc hrad hord hT₀
-    (sepWK_of_smallness_P6CD recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
-      hsel4 hδK (recordsK_smallness_of_native_P6CD recordsK d.native hnomId))
+    (sepWK_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
+      hsel4 hδK (recordsK_smallness_of_native recordsK d.native hnomId))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

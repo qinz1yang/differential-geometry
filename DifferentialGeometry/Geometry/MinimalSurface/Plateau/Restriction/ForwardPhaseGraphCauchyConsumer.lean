@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
-namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 private theorem graph_cauchy_halfdisk_uniqueMDiff :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
@@ -111,7 +111,7 @@ private theorem original_projection_after_regular_source_map
     (LinearEquiv.ofBijective (fderiv ℝ ψ 0).toLinearMap hbijψ).toContinuousLinearEquiv
   exact ⟨L, by ext v; rfl⟩
 
-theorem actual_morrey_forward_phase_graph_cauchy_data
+theorem morrey_forward_phase_graph_cauchy_data
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -228,7 +228,7 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
       inwardConormalWithin G UAlt (closedHalfDisk 0 (1 / 4)) (x : ℂ) +
         tangentSpaceCast 𝓘(ℝ, E) (UOuter (x : ℂ)) (UAlt (x : ℂ))
           (inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (x : ℂ)) = 0 :=
-    actual_morrey_forward_phase_conormal_cancellation G hq aOrig haOrig
+    morrey_forward_phase_conormal_cancellation G hq aOrig haOrig
       QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
       t₀ α χ hseam
   dsimp only at hseam
@@ -381,7 +381,7 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
       r⁻¹ * ‖rOuter y‖ < r⁻¹ * r := mul_lt_mul_of_pos_left hn (inv_pos.mpr hr)
       _ = 1 := inv_mul_cancel₀ hr.ne'
   have hUnit : MapsTo rOuter S (Metric.ball (0 : ℂ) 1) :=
-    fun y hy => Metric.ball_subset_ball (hrb.trans hb).le (hProper hy)
+    fun y hy => _root_.Metric.ball_subset_ball (hrb.trans hb).le (hProper hy)
   refine ⟨N, hNN, hPN, hsplit, eOuter, eAlt, O, h0eOuter, h0eAlt,
     fun z hz => (heOuterV hz).1, fun z hz => (heAltV hz).1,
     heOuter, heAlt, hInvOuter, hInvAlt, hO, h0O, fun y hy => (hOt hy).2,
@@ -401,4 +401,4 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
     rw [← heAlt]
     exact eAlt.right_inv (hOt hy).2.2
 
-end DifferentialGeometry.Geometry.IMS03ConsumerAudit
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

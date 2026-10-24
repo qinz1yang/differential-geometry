@@ -16,7 +16,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold Set TopologicalSpace
-open scoped BigOperators ContDiff Manifold NNReal Topology
+open scoped BigOperators ContDiff Manifold NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -2711,7 +2711,7 @@ theorem hess_pos
     exact hzρ
   have hzQ : z ∈ normalQuarter (I := I) (X.obj k) x := hquarter hzBall
   have hzMetric : z ∈ Metric.ball (0 : E) (hb.radius k x) :=
-    Metric.ball_subset_ball hρmetric hzBall
+    _root_.Metric.ball_subset_ball hρmetric hzBall
   have hdom := (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
     hq he hf hρ hρq hρmetric hρexp hpairs).choose_spec.1
   have hw : (z, xi) ∈ e.target := by

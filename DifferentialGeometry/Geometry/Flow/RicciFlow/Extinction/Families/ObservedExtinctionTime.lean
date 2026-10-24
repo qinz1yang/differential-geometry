@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionTimeBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionBound
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.InnerSections
 import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 
 set_option autoImplicit false
 
@@ -30,17 +31,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem clm_mvfderiv_eq_of_eventuallyEq_GAF5 (A : F →L[ℝ] F) {f : M → F} {x : M}
+theorem clm_mvfderiv_eq_of_eventuallyEq (A : F →L[ℝ] F) {f : M → F} {x : M}
     (h : (fun y => A (f y)) =ᶠ[𝓝 x] f) (v : TangentSpace I x) :
-    A (mvfderiv I f x v) = mvfderiv I f x v := by
-  by_cases hf : MDifferentiableAt I 𝓘(ℝ, F) f x
-  · rw [← mvfderiv_clm_comp hf A v, mvfderiv_apply_LC, mvfderiv_apply_LC,
-      Filter.EventuallyEq.mfderiv_eq h]
-    rfl
-  · rw [mvfderiv_apply_LC, mfderiv_zero_of_not_mdifferentiableAt hf]
-    exact map_zero A
+    A (mvfderiv I f x v) = mvfderiv I f x v :=
+  DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq A h v
 
-theorem clm_comp_bounds_GAF5 {G K : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+theorem clm_comp_bounds {G K : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup K] [NormedSpace ℝ K] (A : G →L[ℝ] K) (hA : ‖A‖ ≤ 1) {h : E → G}
     (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : E) :
@@ -80,14 +76,14 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-def firstKeepTags_GAF5 (r : ℝ) : Finset (CGPTag L Z) :=
+def firstKeepTags (r : ℝ) : Finset (CGPTag L Z) :=
   Finset.univ.filter fun t => ∀ a : CGPMarkerIndex L, cgpMarkerTag L Z a = t →
     r / 2 < ρ (cgpMarkerCentre L a)
 
 open Classical in
-theorem firstKeep_own_GAF5 (j : L.circle.finite_centres.toFinset) :
-    (.inl j : CGPTag L Z) ∈ firstKeepTags_GAF5 L Z (ρ j.1) := by
-  rw [firstKeepTags_GAF5, Finset.mem_filter]
+theorem firstKeep_own (j : L.circle.finite_centres.toFinset) :
+    (.inl j : CGPTag L Z) ∈ firstKeepTags L Z (ρ j.1) := by
+  rw [firstKeepTags, Finset.mem_filter]
   refine ⟨Finset.mem_univ _, fun a ha => ?_⟩
   have hr := hρ j.1
   rcases a with j' | j' | j'
@@ -99,38 +95,38 @@ theorem firstKeep_own_GAF5 (j : L.circle.finite_centres.toFinset) :
   · exact absurd ha (by simp [cgpMarkerTag])
 
 open Classical in
-theorem firstKeep_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
-    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) : cgpMarkerTag L Z a ∉ firstKeepTags_GAF5 L Z r := by
-  rw [firstKeepTags_GAF5, Finset.mem_filter]
+theorem firstKeep_marker {r : ℝ} (a : CGPMarkerIndex L)
+    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) : cgpMarkerTag L Z a ∉ firstKeepTags L Z r := by
+  rw [firstKeepTags, Finset.mem_filter]
   rintro ⟨-, h⟩
   exact absurd (h a rfl) (not_lt.mpr ha)
 
 open Classical in
-theorem firstPrune_marker_GAF5 {r : ℝ} (a : CGPMarkerIndex L)
+theorem firstPrune_marker {r : ℝ} (a : CGPMarkerIndex L)
     (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
-    blockMarkerCLM (cgpMarkerTag L Z a) (blockRestrict (firstKeepTags_GAF5 L Z r) y) = 0 := by
-  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (firstKeep_marker_GAF5 L Z a ha)]
+    blockMarkerCLM (cgpMarkerTag L Z a) (blockRestrict (firstKeepTags L Z r) y) = 0 := by
+  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (firstKeep_marker L Z a ha)]
   rfl
 
 open Classical in
-theorem firstPrune_globalMap_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem firstPrune_globalMap (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) :
-    blockRestrict (firstKeepTags_GAF5 L Z (ρ i)) (cgpGlobalMap L Z x) = cgpGlobalMap L Z x := by
+    blockRestrict (firstKeepTags L Z (ρ i)) (cgpGlobalMap L Z x) = cgpGlobalMap L Z x := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
   split_ifs with ht
   · rfl
-  · rw [firstKeepTags_GAF5, Finset.mem_filter] at ht
+  · rw [firstKeepTags, Finset.mem_filter] at ht
     push Not at ht
     obtain ⟨a, rfl, ha⟩ := ht (Finset.mem_univ _)
     have hcut : cgpMarkerCutoff L a x = 0 := by
       by_contra hne
-      have h1 := cgpMarkerCutoff_scale_lip_GAF4 L hΔ hΛ hsmall a x hne
-      have h2 := scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
+      have h1 := cgpMarkerCutoff_scale_lip L hΔ hΛ hsmall a x hne
+      have h2 := scale_mem_of_dist_lt L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
       have hri := hρ i
       linarith [h1.2, h2.1]
-    have hb := cgpGlobalMap_markerBlock_GAF2 L Z a x
+    have hb := cgpGlobalMap_markerBlock L Z a x
     rw [hcut, mul_zero, zero_smul] at hb
     rw [blockVectorCLM_apply] at hb
     rw [blockMarkerCLM_apply] at hb
@@ -139,14 +135,14 @@ theorem firstPrune_globalMap_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     exact Prod.ext hb.1 hb.2
 
 open Classical in
-theorem firstPrune_mvfderiv_GAF5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem firstPrune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
     (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockRestrict (firstKeepTags_GAF5 L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w) =
+    blockRestrict (firstKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w) =
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) x w :=
-  clm_mvfderiv_eq_of_eventuallyEq_GAF5 _
+  DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq _
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
-      firstPrune_globalMap_GAF5 L Z hΔ hΛ hsmall hΛ200 hy) w
+      firstPrune_globalMap L Z hΔ hΛ hsmall hΛ200 hy) w
 
 end Family
 
@@ -173,7 +169,7 @@ local instance instMetricC_GAF5p
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp05_pruned_GAF5
+theorem pruned
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ}
@@ -215,32 +211,32 @@ theorem tcp05_pruned_GAF5
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
   let Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
+    (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
     fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
   refine ⟨Kp ∘ Φ, Kp.contDiff.comp hsm, fun j hj a => ?_,
-    fun a => clm_comp_bounds_GAF5 Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
+    fun a => clm_comp_bounds Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
       (fun y => (hΦ.2.2.1 y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_⟩
-  · change blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
+  · change blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
     have hk : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈
-        firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i) := by
+        firstKeepTags P.toLocalChartFamily P.zero (ρ i) := by
       rw [← hj]
-      exact firstKeep_own_GAF5 P.toLocalChartFamily P.zero j
+      exact firstKeep_own P.toLocalChartFamily P.zero j
     rw [blockRestrict_apply, ite_eq_left hk]
     exact hΦ.2.1 j hj a
-  · have hfix := firstPrune_globalMap_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
+  · have hfix := firstPrune_globalMap P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
     have h1 : (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
         (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x) =
         Kp ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
           Φ (cgpCircleCoord P.toLocalChartFamily i hi x)) := by
       rw [map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
+      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
         (cgpGlobalMap P.toLocalChartFamily P.zero x) - _
       rw [hfix]
       rfl
     rw [h1]
     exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hΦ.2.2.2 x hx hx8).1
-  · have hfix := firstPrune_mvfderiv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
+  · have hfix := firstPrune_mvfderiv P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
     have h1 : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
         fderiv ℝ (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x)
           (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w) =
@@ -248,14 +244,14 @@ theorem tcp05_pruned_GAF5
           fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)) := by
       rw [hD, map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
+      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
         (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w) - _
       rw [hfix]
       rfl
     rw [h1]
     exact (norm_blockRestrict_apply_le _ _).trans ((hΦ.2.2.2 x hx hx8).2 w)
   · rw [hD]
-    exact firstPrune_marker_GAF5 P.toLocalChartFamily P.zero a ha _
+    exact firstPrune_marker P.toLocalChartFamily P.zero a ha _
 
 end Packets
 

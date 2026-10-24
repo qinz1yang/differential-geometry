@@ -44,7 +44,7 @@ private theorem exists_injOn_dist_ball_at_segment_interior_of_unit_comparison_an
     rw [hab]
     exact comparisonAngleNegCurvature_add (by norm_num)
       (by rw [hpa]; linarith) (by rw [hpb]; linarith)
-  have hp : PairedComparisonPacket (δ/2) {σ p} a b := by
+  have hp : PairedAngleComparison (δ/2) {σ p} a b := by
     constructor
     · intro z hz i
       have hz' : z = σ p := mem_singleton_iff.mp hz

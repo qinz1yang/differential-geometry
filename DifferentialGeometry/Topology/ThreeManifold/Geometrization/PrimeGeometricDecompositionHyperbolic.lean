@@ -80,18 +80,4 @@ theorem exists_prime_geometric_decomposition_of_isPrime_of_geometry
   · exact ⟨D.toGeometricDecomposition incompressible geometry⟩
   · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
 
-theorem exists_prime_geometric_decomposition_of_zeroCut_of_hyperbolic
-    (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
-    (h : D.boundary.count = 0) (i : Fin D.components.count)
-    (hyperbolic : ∃ g : D.carrier.InteriorGeometry (D.components.piece i),
-      letI := Manifold.interiorChartedSpace D.carrier.model ∞
-        (M := D.carrier.pieceInterior (D.components.piece i))
-      letI := Manifold.interiorIsManifold D.carrier.model ∞
-        (M := D.carrier.pieceInterior (D.components.piece i))
-      g.model = .hyperbolic) :
-    ∃ P : PrimeDecomposition M,
-      ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) := by
-  obtain ⟨g, hg⟩ := hyperbolic
-  exact exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
-
 end DifferentialGeometry.Topology.ThreeManifold

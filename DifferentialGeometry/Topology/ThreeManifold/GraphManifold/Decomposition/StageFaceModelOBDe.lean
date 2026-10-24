@@ -11,20 +11,20 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem faceModel_cusp (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
-    (b : Fin n) {x₀ : W.Carrier} (hx₀ : x₀ ∈ cuspFront_OBDe A.cusp b) (hM : x₀ ∈ D.M₂) :
+    (b : Fin n) {x₀ : W.Carrier} (hx₀ : x₀ ∈ cuspFront A.cusp b) (hM : x₀ ∈ D.M₂) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ (A.cusp.near b : Set W.Carrier) ∧
       (∀ x ∈ O, x ∈ D.M₂ ↔ 0 ≤ A.cusp.cuspFn b x) ∧
-      ∀ x ∈ O, A.cusp.cuspFn b x = 0 → x ∈ cuspFront_OBDe A.cusp b := by
+      ∀ x ∈ O, A.cusp.cuspFn b x = 0 → x ∈ cuspFront A.cusp b := by
   classical
-  have hlevel : cuspFront_OBDe A.cusp b =
+  have hlevel : cuspFront A.cusp b =
       {x | x ∈ A.cusp.near b ∧ A.cusp.cuspFn b x = 0} := A.cusp.internal_eq b
   have hxn : x₀ ∈ A.cusp.near b := by
     have h' : x₀ ∈ {x | x ∈ A.cusp.near b ∧ A.cusp.cuspFn b x = 0} := hlevel ▸ hx₀
@@ -34,9 +34,9 @@ theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     exact ⟨_, rfl⟩
   have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
   have hnosl : x₀ ∉ D.slimSet := fun hs =>
-    hM'.2 (hKR (cuspFrontFace_OBDe A.zero A.cusp b)
-      ⟨by rw [neighbourSet_cuspFrontFace_OBDe]; exact hx₀, hs⟩)
-  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion_OBDe A.zero
+    hM'.2 (hKR (cuspFrontFace A.zero A.cusp b)
+      ⟨by rw [neighbourSet_cuspFrontFace]; exact hx₀, hs⟩)
+  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion A.zero
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map := by
     intro h
     obtain ⟨i, hi⟩ := mem_iUnion.1 h
@@ -49,7 +49,7 @@ theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     obtain ⟨b', hb', hxb'⟩ := mem_iUnion₂.1 h
     exact disjoint_left.1 (A.cusp.disjoint (Ne.symm hb')) hx₀r hxb'
   refine ⟨(D.slimSet)ᶜ ∩ (⋃ i, range (A.zero.piece i).map)ᶜ ∩ Coᶜ ∩ (A.cusp.near b : Set W.Carrier),
-    (((isClosed_slimSet_JN74 R).isOpen_compl.inter hZc.isOpen_compl).inter
+    (((isClosed_slimSet R).isOpen_compl.inter hZc.isOpen_compl).inter
       hCo.isOpen_compl).inter (A.cusp.near b).isOpen,
     ⟨⟨⟨hnosl, hnoZ⟩, hnoCo⟩, hxn⟩, fun x hx => hx.2, ?_, ?_⟩
   · intro x hx
@@ -82,7 +82,7 @@ theorem faceModel_cusp_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     have hint2 : x ∈ interior (range (A.cusp.piece b).map) ↔ A.cusp.cuspFn b x < 0 := by
       constructor
       · intro h
-        refine lt_of_mem_interior_sublevel_JN74 hxint
+        refine lt_of_mem_interior_sublevel hxint
           (((A.cusp.fn_smooth b).contMDiffAt
             ((A.cusp.near b).isOpen.mem_nhds hxn')).mdifferentiableAt (by simp))
           (fun h0 => A.cusp.fn_regular b x hxn' h0) ?_
@@ -119,18 +119,18 @@ theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A 
   have hfr : x₀ ∈ frontier D.M₂ := by
     rw [F.frontier_M2]
     exact mem_iUnion.2 ⟨Fl, hx₀⟩
-  have hM : x₀ ∈ D.M₂ := (isClosed_M₂_JN74 D).frontier_subset hfr
+  have hM : x₀ ∈ D.M₂ := (isClosed_M₂ D).frontier_subset hfr
   rcases Fl with ⟨F' | F', hF'⟩ | e
   · exact faceModel_zero_OBDe R cov hKR F'.1 F'.2 hx₀ hM
   · obtain ⟨b, Fm, hFm⟩ := F'
     subst hFm
-    have hx₁ : x₀ ∈ neighbourSet (cuspFrontFace_OBDe A.zero A.cusp b) := hx₀
-    rw [neighbourSet_cuspFrontFace_OBDe] at hx₁
-    obtain ⟨O, ho, hxO, hOn, hOm, hOl⟩ := faceModel_cusp_OBDe R cov hKR b hx₁ hM
+    have hx₁ : x₀ ∈ neighbourSet (cuspFrontFace A.zero A.cusp b) := hx₀
+    rw [neighbourSet_cuspFrontFace] at hx₁
+    obtain ⟨O, ho, hxO, hOn, hOm, hOl⟩ := faceModel_cusp R cov hKR b hx₁ hM
     refine ⟨O, ho, hxO, hOn, hOm, fun x hx h0 => ?_⟩
     have hx2 := hOl x hx h0
-    rw [← neighbourSet_cuspFrontFace_OBDe A.zero A.cusp b] at hx2
+    rw [← neighbourSet_cuspFrontFace A.zero A.cusp b] at hx2
     exact hx2
   · exact faceModel_newEnd_OBDe R hKR e hx₀ hM
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

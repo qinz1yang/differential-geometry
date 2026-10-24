@@ -11,162 +11,161 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 local instance carrierCharts_XPIc :
-    ChartedSpace (EuclideanHalfSpace 3) carrierW_XPI.Carrier := by
+    ChartedSpace (EuclideanHalfSpace 3) carrierW.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) (productSet.{0} 2)
   exact inferInstance
 
-local instance carrierSmooth_XPIc : IsManifold (𝓡∂ 3) ∞ carrierW_XPI.Carrier := by
+local instance carrierSmooth_XPIc : IsManifold (𝓡∂ 3) ∞ carrierW.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-def toE2_XPI : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
+def toE2 : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
 
-theorem norm_toE2_XPI (z : ℂ) : ‖toE2_XPI z‖ = ‖z‖ := toE2_XPI.norm_map z
+theorem norm_toE2 (z : ℂ) : ‖toE2 z‖ = ‖z‖ := toE2.norm_map z
 
-theorem norm_toE2_symm_XPI (w : E2) : ‖toE2_XPI.symm w‖ = ‖w‖ := toE2_XPI.symm.norm_map w
+theorem norm_toE2_symm (w : E2) : ‖toE2.symm w‖ = ‖w‖ := toE2.symm.norm_map w
 
-def circleBaseOpens_XPI : TopologicalSpace.Opens E2 :=
+def circleBaseOpens : TopologicalSpace.Opens E2 :=
   ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
 
-def circleDomain_XPI : TopologicalSpace.Opens carrierW_XPI.Carrier :=
-  ⟨{x | 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4},
-    (isOpen_lt continuous_const continuous_rad_XPI).inter
-      (isOpen_lt continuous_rad_XPI continuous_const)⟩
+def circleDomain : TopologicalSpace.Opens carrierW.Carrier :=
+  ⟨{x | 5 / 4 < rad x ∧ rad x < 9 / 4},
+    (isOpen_lt continuous_const continuous_rad).inter
+      (isOpen_lt continuous_rad continuous_const)⟩
 
-theorem mem_circleDomain_XPI {x : carrierW_XPI.Carrier} :
-    x ∈ circleDomain_XPI ↔ 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4 :=
+theorem mem_circleDomain {x : carrierW.Carrier} :
+    x ∈ circleDomain ↔ 5 / 4 < rad x ∧ rad x < 9 / 4 :=
   Iff.rfl
 
-def circlePoint_XPI (w : circleBaseOpens_XPI) (θ : Circle) : carrierW_XPI.Carrier :=
-  ⟨(ULift.up (toE2_XPI.symm w.val), θ), by
+def circlePoint (w : circleBaseOpens) (θ : Circle) : carrierW.Carrier :=
+  ⟨(ULift.up (toE2.symm w.val), θ), by
     have hw := w.2
     change 5 / 4 < ‖w.val‖ ∧ ‖w.val‖ < 9 / 4 at hw
     apply (mem_planarSet_iff (Or.inl rfl) _).mpr
     apply (mem_planarModel_two _).mpr
-    change ‖toE2_XPI.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖toE2_XPI.symm w.val‖
-    rw [norm_toE2_symm_XPI]
+    change ‖toE2.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖toE2.symm w.val‖
+    rw [norm_toE2_symm]
     constructor <;> linarith [hw.1, hw.2]⟩
 
-theorem rad_circlePoint_XPI (w : circleBaseOpens_XPI) (θ : Circle) :
-    rad_XPI (circlePoint_XPI w θ) = ‖w.val‖ :=
-  norm_toE2_symm_XPI w.val
+theorem rad_circlePoint (w : circleBaseOpens) (θ : Circle) :
+    rad (circlePoint w θ) = ‖w.val‖ :=
+  norm_toE2_symm w.val
 
-theorem circlePoint_mem_XPI (w : circleBaseOpens_XPI) (θ : Circle) :
-    circlePoint_XPI w θ ∈ circleDomain_XPI := by
-  rw [mem_circleDomain_XPI, rad_circlePoint_XPI]
+theorem circlePoint_mem (w : circleBaseOpens) (θ : Circle) :
+    circlePoint w θ ∈ circleDomain := by
+  rw [mem_circleDomain, rad_circlePoint]
   exact w.2
 
-def circleTrivMap_XPI (x : circleDomain_XPI) : circleBaseOpens_XPI × Circle :=
-  (⟨toE2_XPI x.val.val.1.down, by
+def circleTrivMap (x : circleDomain) : circleBaseOpens × Circle :=
+  (⟨toE2 x.val.val.1.down, by
     have hx := x.2
-    change 5 / 4 < ‖toE2_XPI x.val.val.1.down‖ ∧ ‖toE2_XPI x.val.val.1.down‖ < 9 / 4
-    rw [norm_toE2_XPI]
+    change 5 / 4 < ‖toE2 x.val.val.1.down‖ ∧ ‖toE2 x.val.val.1.down‖ < 9 / 4
+    rw [norm_toE2]
     exact hx⟩, x.val.val.2)
 
-def circleTrivInv_XPI (q : circleBaseOpens_XPI × Circle) : circleDomain_XPI :=
-  ⟨circlePoint_XPI q.1 q.2, circlePoint_mem_XPI q.1 q.2⟩
+def circleTrivInv (q : circleBaseOpens × Circle) : circleDomain :=
+  ⟨circlePoint q.1 q.2, circlePoint_mem q.1 q.2⟩
 
-
-theorem circleTrivMap_smooth_XPI :
-    ContMDiff (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) ∞ circleTrivMap_XPI := by
+theorem circleTrivMap_smooth :
+    ContMDiff (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) ∞ circleTrivMap := by
   have hval : ContMDiff (𝓡∂ 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
-      (fun x : circleDomain_XPI => x.val.val) :=
-    contMDiff_carrierVal_XPI.comp contMDiff_subtype_val
+      (fun x : circleDomain => x.val.val) :=
+    contMDiff_carrierVal.comp contMDiff_subtype_val
   have hz : ContMDiff (𝓡∂ 3) (𝓡 2) ∞
-      (fun x : circleDomain_XPI => toE2_XPI x.val.val.1.down) :=
-    (toE2_XPI.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+      (fun x : circleDomain => toE2 x.val.val.1.down) :=
+    (toE2.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
       (contMDiff_planeLift_down.comp (contMDiff_fst.comp hval)))
   refine ContMDiff.prodMk (fun x => ?_) (contMDiff_snd.comp hval)
-  exact codRestr_contMDiffAt (V := circleBaseOpens_XPI)
-    (f := fun x : circleDomain_XPI => toE2_XPI x.val.val.1.down)
-    (fun x => (circleTrivMap_XPI x).1.2) (hz x)
+  exact codRestr_contMDiffAt (V := circleBaseOpens)
+    (f := fun x : circleDomain => toE2 x.val.val.1.down)
+    (fun x => (circleTrivMap x).1.2) (hz x)
 
-theorem circleTrivInv_smooth_XPI :
-    ContMDiff ((𝓡 2).prod (𝓡 1)) (𝓡∂ 3) ∞ circleTrivInv_XPI := by
+theorem circleTrivInv_smooth :
+    ContMDiff ((𝓡 2).prod (𝓡 1)) (𝓡∂ 3) ∞ circleTrivInv := by
   have hp : ContMDiff ((𝓡 2).prod (𝓡 1)) (𝓡∂ 3) ∞
-      (fun q : circleBaseOpens_XPI × Circle => circlePoint_XPI q.1 q.2) := by
+      (fun q : circleBaseOpens × Circle => circlePoint q.1 q.2) := by
     apply ((productAtlas.{0} 2).contMDiff_iff_subtype_val _).mpr
     have hw : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-        (fun q : circleBaseOpens_XPI × Circle => toE2_XPI.symm q.1.val) :=
-      toE2_XPI.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+        (fun q : circleBaseOpens × Circle => toE2.symm q.1.val) :=
+      toE2.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
         (contMDiff_subtype_val.comp contMDiff_fst)
     exact (contMDiff_planeLift_up.comp hw).prodMk contMDiff_snd
   intro q
-  exact codRestr_contMDiffAt (V := circleDomain_XPI)
-    (f := fun q : circleBaseOpens_XPI × Circle => circlePoint_XPI q.1 q.2)
-    (fun q => circlePoint_mem_XPI q.1 q.2) (hp q)
+  exact codRestr_contMDiffAt (V := circleDomain)
+    (f := fun q : circleBaseOpens × Circle => circlePoint q.1 q.2)
+    (fun q => circlePoint_mem q.1 q.2) (hp q)
 
-def circleTriv_XPI :
-    circleDomain_XPI ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡 1)⟯ (circleBaseOpens_XPI × Circle) where
-  toFun := circleTrivMap_XPI
-  invFun := circleTrivInv_XPI
+def circleTriv :
+    circleDomain ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡 1)⟯ (circleBaseOpens × Circle) where
+  toFun := circleTrivMap
+  invFun := circleTrivInv
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
-    change ((ULift.up (toE2_XPI.symm (toE2_XPI x.val.val.1.down)), x.val.val.2) :
+    change ((ULift.up (toE2.symm (toE2 x.val.val.1.down)), x.val.val.2) :
       PlaneLift.{0} × Circle) = x.val.val
     rw [LinearIsometryEquiv.symm_apply_apply]
   right_inv q := by
     apply Prod.ext
     · apply Subtype.ext
-      change toE2_XPI (toE2_XPI.symm q.1.val) = q.1.val
+      change toE2 (toE2.symm q.1.val) = q.1.val
       exact LinearIsometryEquiv.apply_symm_apply _ _
     · rfl
-  contMDiff_toFun := circleTrivMap_smooth_XPI
-  contMDiff_invFun := circleTrivInv_smooth_XPI
+  contMDiff_toFun := circleTrivMap_smooth
+  contMDiff_invFun := circleTrivInv_smooth
 
-def circleProj_XPI (x : circleDomain_XPI) : circleBaseOpens_XPI := (circleTriv_XPI x).1
+def circleProj (x : circleDomain) : circleBaseOpens := (circleTriv x).1
 
-theorem circleProj_val_XPI (x : circleDomain_XPI) :
-    (circleProj_XPI x).val = toE2_XPI x.val.val.1.down :=
+theorem circleProj_val (x : circleDomain) :
+    (circleProj x).val = toE2 x.val.val.1.down :=
   rfl
 
-theorem contMDiff_circleProj_XPI : ContMDiff (𝓡∂ 3) (𝓡 2) ∞ circleProj_XPI :=
-  contMDiff_fst.comp circleTriv_XPI.contMDiff
+theorem contMDiff_circleProj : ContMDiff (𝓡∂ 3) (𝓡 2) ∞ circleProj :=
+  contMDiff_fst.comp circleTriv.contMDiff
 
-theorem circleProj_submersion_XPI (x : circleDomain_XPI) :
-    Surjective (mfderiv (𝓡∂ 3) (𝓡 2) circleProj_XPI x) := by
-  have hΦ : MDifferentiableAt (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) circleTriv_XPI x :=
-    circleTriv_XPI.contMDiff.mdifferentiableAt (by simp)
+theorem circleProj_submersion (x : circleDomain) :
+    Surjective (mfderiv (𝓡∂ 3) (𝓡 2) circleProj x) := by
+  have hΦ : MDifferentiableAt (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) circleTriv x :=
+    circleTriv.contMDiff.mdifferentiableAt (by simp)
   have hfst : MDifferentiableAt ((𝓡 2).prod (𝓡 1)) (𝓡 2)
-      (Prod.fst : circleBaseOpens_XPI × Circle → circleBaseOpens_XPI) (circleTriv_XPI x) :=
+      (Prod.fst : circleBaseOpens × Circle → circleBaseOpens) (circleTriv x) :=
     mdifferentiableAt_fst
   have h := mfderiv_comp x hfst hΦ
-  change Surjective (mfderiv (𝓡∂ 3) (𝓡 2) (Prod.fst ∘ circleTriv_XPI) x)
+  change Surjective (mfderiv (𝓡∂ 3) (𝓡 2) (Prod.fst ∘ circleTriv) x)
   rw [h, mfderiv_fst]
   intro v
-  obtain ⟨w, hw⟩ := (circleTriv_XPI.mfderivToContinuousLinearEquiv (by simp) x).surjective (v, 0)
-  have hw' : mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) circleTriv_XPI x w = (v, 0) := hw
+  obtain ⟨w, hw⟩ := (circleTriv.mfderivToContinuousLinearEquiv (by simp) x).surjective (v, 0)
+  have hw' : mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) circleTriv x w = (v, 0) := hw
   exact ⟨w, congrArg Prod.fst hw'⟩
 
-def circleProjMap_XPI : C(circleDomain_XPI, circleBaseOpens_XPI) :=
-  ⟨circleProj_XPI, contMDiff_circleProj_XPI.continuous⟩
+def circleProjMap : C(circleDomain, circleBaseOpens) :=
+  ⟨circleProj, contMDiff_circleProj.continuous⟩
 
-def circleTrivTop_XPI :
-    (TopologicalSpace.Opens.comap circleProjMap_XPI
-        (⊤ : TopologicalSpace.Opens circleBaseOpens_XPI))
+def circleTrivTop :
+    (TopologicalSpace.Opens.comap circleProjMap
+        (⊤ : TopologicalSpace.Opens circleBaseOpens))
       ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡 1)⟯
-        ((⊤ : TopologicalSpace.Opens circleBaseOpens_XPI) × Circle) :=
-  (opensDiffeoOfForall_CIRCA (TopologicalSpace.Opens.comap circleProjMap_XPI ⊤)
-    (fun _ => trivial)).trans (circleTriv_XPI.trans
-    ((opensDiffeoOfForall_CIRCA ⊤ (fun _ => trivial)).symm.prodCongr
+        ((⊤ : TopologicalSpace.Opens circleBaseOpens) × Circle) :=
+  (opensDiffeoOfForall (TopologicalSpace.Opens.comap circleProjMap ⊤)
+    (fun _ => trivial)).trans (circleTriv.trans
+    ((opensDiffeoOfForall ⊤ (fun _ => trivial)).symm.prodCongr
       (Diffeomorph.refl (𝓡 1) Circle ∞)))
 
-theorem circleTrivTop_fst_XPI (x : TopologicalSpace.Opens.comap circleProjMap_XPI
-    (⊤ : TopologicalSpace.Opens circleBaseOpens_XPI)) :
-    ((circleTrivTop_XPI x).1).val = circleProj_XPI x.val :=
+theorem circleTrivTop_fst (x : TopologicalSpace.Opens.comap circleProjMap
+    (⊤ : TopologicalSpace.Opens circleBaseOpens)) :
+    ((circleTrivTop x).1).val = circleProj x.val :=
   rfl
 
-def circleCbase_XPI : Set circleBaseOpens_XPI := {c | 3 / 2 ≤ ‖c.val‖ ∧ ‖c.val‖ ≤ 2}
+def circleCbase : Set circleBaseOpens := {c | 3 / 2 ≤ ‖c.val‖ ∧ ‖c.val‖ ≤ 2}
 
-theorem isCompact_circleCbase_XPI : IsCompact circleCbase_XPI := by
-  have himg : Subtype.val '' circleCbase_XPI = {w : E2 | 3 / 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 2} := by
+theorem isCompact_circleCbase : IsCompact circleCbase := by
+  have himg : Subtype.val '' circleCbase = {w : E2 | 3 / 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 2} := by
     ext w
     constructor
     · rintro ⟨c, hc, rfl⟩
@@ -184,83 +183,83 @@ theorem isCompact_circleCbase_XPI : IsCompact circleCbase_XPI := by
   rw [hset]
   exact (isCompact_closedBall 0 2).inter_right (isClosed_le continuous_const continuous_norm)
 
-def extportCircle_XPI : CircleBundle carrierW_XPI where
-  Base := circleBaseOpens_XPI
-  domain := circleDomain_XPI
+def extportCircle : CircleBundle carrierW where
+  Base := circleBaseOpens
+  domain := circleDomain
   domain_interior x hx :=
-    mem_carrier_interior_XPI (by linarith [hx.1]) (by linarith [hx.2])
-  proj := circleProjMap_XPI
-  proj_smooth := contMDiff_circleProj_XPI
-  proj_submersion := circleProj_submersion_XPI
+    mem_carrier_interior (by linarith [hx.1]) (by linarith [hx.2])
+  proj := circleProjMap
+  proj_smooth := contMDiff_circleProj
+  proj_submersion := circleProj_submersion
   neighborhood _ := ⊤
   mem_neighborhood _ := trivial
-  trivialization _ := circleTrivTop_XPI
-  projection_trivialization _ x := circleTrivTop_fst_XPI x
-  cbase := circleCbase_XPI
-  cbase_compact := isCompact_circleCbase_XPI
+  trivialization _ := circleTrivTop
+  projection_trivialization _ x := circleTrivTop_fst x
+  cbase := circleCbase
+  cbase_compact := isCompact_circleCbase
 
-theorem extportCircle_proj_XPI (x : circleDomain_XPI) :
-    extportCircle_XPI.proj x = circleProj_XPI x :=
+theorem extportCircle_proj (x : circleDomain) :
+    extportCircle.proj x = circleProj x :=
   rfl
 
-theorem extportCircle_tube_XPI (V : Set circleBaseOpens_XPI) :
-    extportCircle_XPI.tube V =
-      {x : carrierW_XPI.Carrier | toE2_XPI x.val.1.down ∈ Subtype.val '' V} := by
+theorem extportCircle_tube (V : Set circleBaseOpens) :
+    extportCircle.tube V =
+      {x : carrierW.Carrier | toE2 x.val.1.down ∈ Subtype.val '' V} := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨circleProj_XPI y, hy, rfl⟩
+    exact ⟨circleProj y, hy, rfl⟩
   · rintro ⟨c, hc, hcx⟩
-    have hx : x ∈ circleDomain_XPI := by
-      rw [mem_circleDomain_XPI]
+    have hx : x ∈ circleDomain := by
+      rw [mem_circleDomain]
       have h := c.2
       change 5 / 4 < ‖c.val‖ ∧ ‖c.val‖ < 9 / 4 at h
-      rw [hcx, norm_toE2_XPI] at h
+      rw [hcx, norm_toE2] at h
       exact h
     refine ⟨⟨x, hx⟩, ?_, rfl⟩
-    change circleProj_XPI ⟨x, hx⟩ ∈ V
-    have he : circleProj_XPI ⟨x, hx⟩ = c := Subtype.ext hcx.symm
+    change circleProj ⟨x, hx⟩ ∈ V
+    have he : circleProj ⟨x, hx⟩ = c := Subtype.ext hcx.symm
     rw [he]
     exact hc
 
-theorem extportCircle_fibre_XPI (c : circleBaseOpens_XPI) :
-    extportCircle_XPI.fibre c = {x : carrierW_XPI.Carrier | toE2_XPI x.val.1.down = c.val} := by
-  have h := extportCircle_tube_XPI {c}
+theorem extportCircle_fibre (c : circleBaseOpens) :
+    extportCircle.fibre c = {x : carrierW.Carrier | toE2 x.val.1.down = c.val} := by
+  have h := extportCircle_tube {c}
   rw [image_singleton] at h
   exact h
 
-theorem circlePoint_mem_fibre_XPI (c : circleBaseOpens_XPI) (θ : Circle) :
-    circlePoint_XPI c θ ∈ extportCircle_XPI.fibre c := by
-  rw [extportCircle_fibre_XPI]
+theorem circlePoint_mem_fibre (c : circleBaseOpens) (θ : Circle) :
+    circlePoint c θ ∈ extportCircle.fibre c := by
+  rw [extportCircle_fibre]
   exact LinearIsometryEquiv.apply_symm_apply _ _
 
-theorem rad_of_mem_fibre_XPI {c : circleBaseOpens_XPI} {x : carrierW_XPI.Carrier}
-    (hx : x ∈ extportCircle_XPI.fibre c) : rad_XPI x = ‖c.val‖ := by
-  rw [extportCircle_fibre_XPI] at hx
-  change toE2_XPI x.val.1.down = c.val at hx
-  rw [← hx, norm_toE2_XPI]
+theorem rad_of_mem_fibre {c : circleBaseOpens} {x : carrierW.Carrier}
+    (hx : x ∈ extportCircle.fibre c) : rad x = ‖c.val‖ := by
+  rw [extportCircle_fibre] at hx
+  change toE2 x.val.1.down = c.val at hx
+  rw [← hx, norm_toE2]
   rfl
 
-theorem extportCircle_region_XPI :
-    extportCircle_XPI.region = {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} := by
-  have h := extportCircle_tube_XPI circleCbase_XPI
+theorem extportCircle_region :
+    extportCircle.region = {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+  have h := extportCircle_tube circleCbase
   refine h.trans ?_
   ext x
   constructor
   · rintro ⟨c, hc, hcx⟩
-    have hr : rad_XPI x = ‖c.val‖ := by
+    have hr : rad x = ‖c.val‖ := by
       change ‖x.val.1.down‖ = _
-      rw [← norm_toE2_XPI, hcx]
+      rw [← norm_toE2, hcx]
     rw [Set.mem_ofPred_eq, hr]
     exact hc
   · intro hx
-    refine ⟨⟨toE2_XPI x.val.1.down, ?_⟩, ?_, rfl⟩
-    · change 5 / 4 < ‖toE2_XPI x.val.1.down‖ ∧ ‖toE2_XPI x.val.1.down‖ < 9 / 4
-      rw [norm_toE2_XPI]
-      change 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4
+    refine ⟨⟨toE2 x.val.1.down, ?_⟩, ?_, rfl⟩
+    · change 5 / 4 < ‖toE2 x.val.1.down‖ ∧ ‖toE2 x.val.1.down‖ < 9 / 4
+      rw [norm_toE2]
+      change 5 / 4 < rad x ∧ rad x < 9 / 4
       constructor <;> linarith [hx.1, hx.2]
-    · change 3 / 2 ≤ ‖toE2_XPI x.val.1.down‖ ∧ ‖toE2_XPI x.val.1.down‖ ≤ 2
-      rw [norm_toE2_XPI]
+    · change 3 / 2 ≤ ‖toE2 x.val.1.down‖ ∧ ‖toE2 x.val.1.down‖ ≤ 2
+      rw [norm_toE2]
       exact hx
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

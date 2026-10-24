@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedMissingRay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +26,7 @@ private local instance pointedLimitRegular_C11SP
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem coneEnd_of_operatorNonneg_neckedRay_C11SP
+theorem coneEnd_of_operatorNonneg_neckedRay
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (metric : SmoothRiemannianMetric ThreeModel M)
     (hmetric : ∀ a b : M, edist a b = riemannianEDistOf metric a b)
@@ -82,7 +84,7 @@ theorem coneEnd_of_operatorNonneg_neckedRay_C11SP
     exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound metric hmetric hb
       (by norm_num) (by norm_num) hsec ray hray hblow qc hqc hnecks⟩
 
-theorem guard_puncturedConeEnd_C11SP :
+theorem guard_puncturedConeEnd :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ) (hrho : 0 < rho)
       (ray : C(Ico (0 : ℝ) rho, Pl.M)),
       (let _ : EMetricSpace Pl.M := Pl.emetricSpace;
@@ -127,7 +129,7 @@ theorem guard_puncturedConeEnd_C11SP :
     apply ne_top_of_le_ne_top _ (edist_triangle_left a b Pl.basepoint)
     exact ENNReal.add_ne_top.mpr ⟨(hradial a).ne_top, (hradial b).ne_top⟩
   let _ : MetricSpace Pl.M := EMetricSpace.toMetricSpace hfin
-  obtain ⟨_qc, _hqc, W, hWc, hrest⟩ := coneEnd_of_operatorNonneg_neckedRay_C11SP Pl.metric
+  obtain ⟨_qc, _hqc, W, hWc, hrest⟩ := coneEnd_of_operatorNonneg_neckedRay Pl.metric
     (fun _ _ => rfl) hnonneg hrho ray hray hblow hnecks
   let _ : PathConnectedSpace W := hWc
   let mW : MetricSpace W :=
@@ -194,19 +196,19 @@ theorem guard_puncturedConeEnd_v2_C11SP :
                 dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
   intro Pl rho hrho h
   obtain ⟨ray, hten⟩ := h
-  exact guard_puncturedConeEnd_C11SP Pl rho hrho ray hten
+  exact guard_puncturedConeEnd Pl rho hrho ray hten
 
-theorem guard_neckedRay_coneEnd_C11SP
+theorem guard_neckedRay_coneEnd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
       ∀ A : ℝ, 0 < A → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
@@ -261,7 +263,7 @@ theorem guard_neckedRay_coneEnd_C11SP
                     dist (xW n : UniformSpace.Completion W) qW ^ 2) ∧
                   ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
                     dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
-  obtain ⟨ε₀, hε₀, hray⟩ := exists_guard_necked_missing_ray_CXSP P g
+  obtain ⟨ε₀, hε₀, hray⟩ := exists_guard_necked_missing_ray P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA
   obtain ⟨Hbase, hHbase, hseq⟩ := hray S F q hTower hdiag hacc hrad hord hb hε A hA
@@ -269,6 +271,6 @@ theorem guard_neckedRay_coneEnd_C11SP
   intro idx H t p x r htime hsmall hvol hx htlim hbad hguard hratio
   obtain ⟨rho, hrho, hbound, Pl, ray, hten⟩ :=
     hseq idx t p x r htime hsmall hvol hx htlim hbad hguard hratio
-  exact ⟨rho, hrho, hbound, Pl, ray, hten, guard_puncturedConeEnd_C11SP Pl rho hrho ray hten⟩
+  exact ⟨rho, hrho, hbound, Pl, ray, hten, guard_puncturedConeEnd Pl rho hrho ray hten⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

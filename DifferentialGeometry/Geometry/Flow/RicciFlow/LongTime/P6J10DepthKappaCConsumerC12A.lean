@@ -15,7 +15,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hkappaC_of_hkappa_C12A
+theorem hkappaC_of_hkappa
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) {κ : ℝ} (ρnc : ℕ → ℝ)
     (hkappa : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,

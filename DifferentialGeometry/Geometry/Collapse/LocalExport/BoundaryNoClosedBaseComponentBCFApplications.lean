@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -29,19 +29,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-theorem BoundaryActualDecomposition.no_closed_base_component_BCF
-    (dec : BoundaryActualDecomposition C) {st : Fin 3} (hst : st ≠ 1)
-    {Γ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))}
+theorem BoundaryDecomposition.no_closed_base_component_BCF
+    (dec : BoundaryDecomposition C) {st : Fin 3} (hst : st ≠ 1)
+    {Γ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hΓB : Γ ⊆ dec.bases.base st) (hΓc : IsCompact Γ)
     (hΓo : ∃ O, IsOpen O ∧ O ∩ dec.bases.base st = Γ) : Γ = ∅ :=
-  dec.bases.no_closed_base_component_BCF dec.fibres hst hΓB hΓc hΓo
+  dec.bases.no_closed_base_component dec.fibres hst hΓB hΓc hΓo
 
-theorem BoundaryActualDecomposition.no_slim_base_loop_BCF (dec : BoundaryActualDecomposition C)
-    (loop : Circle → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+theorem BoundaryDecomposition.no_slim_base_loop_BCF (dec : BoundaryDecomposition C)
+    (loop : Circle → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (hloop : Continuous loop) (hsub : range loop ⊆ dec.bases.base 2)
     (hopen : ∃ O, IsOpen O ∧ O ∩ dec.bases.base 2 = range loop) : False :=
   (range_nonempty loop).ne_empty

@@ -74,7 +74,7 @@ private theorem coneChart_false_of_norm_lt
     rw [heq] at hgram
     exact (mul_pos_iff_of_pos_left (sq_pos_of_pos hc)).mp hgram
   have hpos : 0 < metricRm04StandardAt (scaleMetric c hc metric) (C.map z) u w w u := by
-    rw [metricRmStandard_scale]
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     exact mul_pos hc (metricRm04_pos (hzx ▸ hL) u w hgram0)
   have hzero := DifferentialGeometry.Geometry.Riemannian.ConeChart.radial_curvature_zero
     C hz u w u

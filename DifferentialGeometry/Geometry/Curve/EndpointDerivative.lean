@@ -1,8 +1,8 @@
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 noncomputable section
-open Set Manifold
-open scoped Manifold ContDiff
+open Set Filter Manifold
+open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
@@ -47,5 +47,39 @@ theorem mfderivWithin_right_curve_eq_mfderiv_comp_apply_one
     mfderivWithin 𝓘(ℝ, ℝ) J α (Icc w d) w (1 : ℝ) = mfderiv I J f (η w) (mfderiv 𝓘(ℝ, ℝ) I η w (1 : ℝ)) := by
   exact mfderivWithin_curve_eq_mfderiv_comp_apply_one f η α hη hf
     ((uniqueDiffOn_Icc hwd).uniqueMDiffOn w ⟨le_rfl, hwd.le⟩) ⟨le_rfl, hwd.le⟩ heq
+
+theorem mfderivWithin_Ici_eq_of_eqOn_comp
+    {f : X → Y} {γ : ℝ → X} {α : ℝ → Y} {s c : ℝ}
+    (hsc : s < c) (hf : MDifferentiableAt I J f (γ s))
+    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
+    (heq : EqOn (f ∘ γ) α (Icc s c)) :
+    MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Ici s) s ∧
+      mfderivWithin 𝓘(ℝ, ℝ) J α (Ici s) s (1 : ℝ) =
+        mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) := by
+  have hd := (hf.comp s hγ).hasMFDerivAt.hasMFDerivWithinAt (s := Ici s)
+  have hα : α =ᶠ[𝓝[Ici s] s] f ∘ γ :=
+    eventuallyEq_of_mem (Icc_mem_nhdsGE hsc) fun r hr => (heq hr).symm
+  have h := hd.congr_of_eventuallyEq hα (heq ⟨le_rfl, hsc.le⟩).symm
+  refine ⟨h.mdifferentiableWithinAt, ?_⟩
+  rw [h.mfderivWithin (uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffWithinAt_Ici s)),
+    mfderiv_comp s hf hγ]
+  rfl
+
+theorem mfderivWithin_Iic_eq_of_eqOn_comp
+    {f : X → Y} {γ : ℝ → X} {α : ℝ → Y} {s c : ℝ}
+    (hcs : c < s) (hf : MDifferentiableAt I J f (γ s))
+    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
+    (heq : EqOn (f ∘ γ) α (Icc c s)) :
+    MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Iic s) s ∧
+      mfderivWithin 𝓘(ℝ, ℝ) J α (Iic s) s (1 : ℝ) =
+        mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) := by
+  have hd := (hf.comp s hγ).hasMFDerivAt.hasMFDerivWithinAt (s := Iic s)
+  have hα : α =ᶠ[𝓝[Iic s] s] f ∘ γ :=
+    eventuallyEq_of_mem (Icc_mem_nhdsLE hcs) fun r hr => (heq hr).symm
+  have h := hd.congr_of_eventuallyEq hα (heq ⟨hcs.le, le_rfl⟩).symm
+  refine ⟨h.mdifferentiableWithinAt, ?_⟩
+  rw [h.mfderivWithin (uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffWithinAt_Iic s)),
+    mfderiv_comp s hf hγ]
+  rfl
 
 end DifferentialGeometry.Geometry

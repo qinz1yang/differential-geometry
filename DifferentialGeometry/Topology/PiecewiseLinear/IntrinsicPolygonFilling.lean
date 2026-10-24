@@ -21,26 +21,26 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (t : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hwt : Section34Incident w.1 t.1) {J : Set M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (t : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hwt : Incident w.1 t.1) {J : Set M₂}
     (hJ : ∃ (J₀ : Set E3) (v : E3 → M₂), IsPLSphere 1 J₀ ∧
       IsPLHomeomorphInto 3 v J₀ ∧ J = v '' J₀)
     (hJV : J ⊆ section34VertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
     (hJF : Disjoint J (fblBd t))
-    (hJγ : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+    (hJγ : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
       Disjoint J (section34SplitDiskImage srcBd f₁ e)) :
     ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
         Disjoint D (section34SplitDiskImage src f₁ e) := by
   classical
   have hf₁ := hgraph.2.2.1
@@ -110,7 +110,7 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
       hF hFΘ hdis (hu.continuousOn.mono hP.isPolyhedron.isClosed.frontier_subset)
       (hu.injOn.mono hP.isPolyhedron.isClosed.frontier_subset) hΘT hcarry hmodelJ
       hmodelΘ hdisF hnull
-  have hJdis : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+  have hJdis : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
       Disjoint (g '' J) (g '' section34SplitDiskImage srcBd f₁ e) := by
     intro e he
     have heT := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset.trans
@@ -138,20 +138,20 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
     exact ⟨u z, hxE, hu.injOn.leftInvOn_invFunOn (hDP hz)⟩
 
 theorem exists_section34_vertex_disk_of_disjoint_face_trace
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (t : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
-    (hwt : Section34Incident w.1 t.1) {J : Set M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (t : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (hwt : Incident w.1 t.1) {J : Set M₂}
     (hJ : IsPolyhedralSphere (n := 3) 1 J)
     (hJV : J ⊆ section34VertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
     (hJF : Disjoint J (fblBd t))
-    (hJγ : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+    (hJγ : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
       Disjoint J (section34SplitDiskImage srcBd f₁ e)) :
     ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
         Disjoint D (section34SplitDiskImage src f₁ e) := by
   obtain ⟨P, u, hP, hu, hUP, -⟩ := exists_section34FaceTorus_intrinsic_model hcut hgraph t
   have hJT : J ⊆ u '' P := by

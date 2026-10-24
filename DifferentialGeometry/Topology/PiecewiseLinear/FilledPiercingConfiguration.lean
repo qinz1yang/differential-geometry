@@ -5,7 +5,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def Section34SolidBandFilling {M : Type*}
+def SolidBandFilling {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (Cc Cp As Bs T D F : Set M) : Prop :=
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
@@ -22,7 +22,7 @@ def Section34SolidBandFilling {M : Type*}
       u '' R.space ∩ frontier T = F ∩ frontier T ∧
       (u '' R.space ⊆ Cp ∨ u '' R.space ∩ Cp = F)
 
-def Section34FilledCancellationConfiguration {M : Type*}
+def FilledCancellationConfiguration {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (A As B Bs T Cc Cp : Set M) (k : ℕ) (J : ℕ → Set M) : Prop :=
     (∃ i < k, ∃ D : Set M, IsPLCellOn 2 D (J i) ∧
@@ -42,7 +42,7 @@ def Section34FilledCancellationConfiguration {M : Type*}
         (u ∘ g) '' (stdSimplexBoundary 2 ×ˢ {0}) = J i ∧
         (u ∘ g) '' (stdSimplexBoundary 2 ×ˢ {1}) = J j ∧
         Disjoint ((u ∘ g) '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1)) As ∧
-        Section34SolidBandFilling Cc Cp As Bs T
+        SolidBandFilling Cc Cp As Bs T
           ((u ∘ g) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)) F
 
 universe u
@@ -51,26 +51,26 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem section34_filled_cancellation_configuration_of_paired
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
-      Bb₁ Sp Tp cnt Pg G) (e : Section34EdgeIndex 𝒦 𝒦')
-    (hconfiguration : Section34PairedCancellationConfiguration
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦')
+    (hconfiguration : PairedCancellationConfiguration
       (G (ends e).1 '' Aa e) (G (ends e).1 '' CpBd (ends e).1)
       (G (ends e).2 '' Bb e) (G (ends e).2 '' CpBd (ends e).2) (Tp e) (cnt e) (Pg e)) :
-    Section34FilledCancellationConfiguration
+    FilledCancellationConfiguration
       (G (ends e).1 '' Aa e) (G (ends e).1 '' CpBd (ends e).1)
       (G (ends e).2 '' Bb e) (G (ends e).2 '' CpBd (ends e).2) (Tp e)
       (G (ends e).1 '' Cc (ends e).1) (G (ends e).1 '' Cp (ends e).1) (cnt e) (Pg e) := by

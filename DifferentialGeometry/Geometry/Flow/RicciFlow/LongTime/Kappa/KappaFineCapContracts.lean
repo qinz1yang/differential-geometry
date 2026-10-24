@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,13 +15,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-local instance fact_finrank_three_C11Q5 : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance fact_finrank_three : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-local instance quotientChartedSpace_C11Q5 {B : ℝ} {hB : 0 < B} :
+local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace StandardCap.transitionEnd_pos hB
 
-local instance quotientIsManifold_C11Q5 {B : ℝ} {hB : 0 < B} :
+local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold StandardCap.transitionEnd_pos hB
 
@@ -29,7 +30,7 @@ section Contracts
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-def FineCapRealization_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ) (m' : ℕ)
+def FineCapRealization (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ) (m' : ℕ)
     (ε' : ℝ) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ k)
@@ -43,7 +44,7 @@ def FineCapRealization_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ
     ∀ z : ThreeBall, ∃ x : standardCapWindow D', ‖x.val‖ ≤ StandardCap.transitionEnd ∧
       J x = S.inclusion (S.witness.cap z)
 
-def ActualCanonicalInsertion_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
+def CanonicalInsertion (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ k) (hAB : 2 * fixed.collarLength < δ⁻¹)
     (J : StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos) → Q.Carrier),
@@ -58,14 +59,14 @@ def ActualCanonicalInsertion_C11Q5 (S : E.PresentedStaticCap fixed D m ε b) : P
       J (adjunctionCell (radialCapBoundary StandardCap.transitionEnd_pos)
         (retainedBoundary (inv_pos.mpr d.precision_pos)) y) = S.inclusion (S.witness.cap z)
 
-theorem fineCapRealization_of_hasCanonicalWindow_C11Q5 (S : E.PresentedStaticCap fixed D m ε b)
-    (hS : S.hasCanonicalWindow) : FineCapRealization_C11Q5 S D m ε := by
+theorem fineCapRealization_of_hasCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b)
+    (hS : S.hasCanonicalWindow) : FineCapRealization S D m ε := by
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcap⟩ := hS
   exact ⟨x₀, δ, k, d, w, S.window, S.window_smooth, hscale, hmetric, hcap⟩
 
 end Contracts
 
-theorem le_order_of_delta_le_C11Q5 {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
+theorem le_order_of_delta_le {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
     (hle : δ ≤ ((m' : ℝ) + 1)⁻¹) (hk : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ k) : m' ≤ k := by
   have hm : ((m' : ℝ) + 1) ≤ δ⁻¹ := by
     have h := (inv_le_inv₀ (inv_pos.mpr (by positivity)) hδ).mpr hle
@@ -78,7 +79,7 @@ theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D
     ∃ δs : ℝ, 0 < δs ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s} {D ε : ℝ}
         {m : ℕ} {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b),
-        ActualCanonicalInsertion_C11Q5 S → S.delta ≤ δs → FineCapRealization_C11Q5 S D' m' ε' := by
+        CanonicalInsertion S → S.delta ≤ δs → FineCapRealization S D' m' ε' := by
   have hD'pos : 0 < D' := StandardCap.transitionEnd_pos.trans_le hD'
   obtain ⟨δw, hδw, -, hwin⟩ := StandardCap.exists_normalizedDatum_modelWindow_error_lt
     fixed.collarLength fixed.collar_pos D' hD'pos m' ε' hε'
@@ -95,7 +96,7 @@ theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D
   have hδt : δ ≤ (2 * fixed.collarLength + 5 * StandardCap.transitionEnd / 2 + 3)⁻¹ :=
     hδ.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hδm : δ ≤ ((m' : ℝ) + 1)⁻¹ := hδ.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hmk : m' ≤ k := le_order_of_delta_le_C11Q5 hδ0 hδm hk
+  have hmk : m' ≤ k := le_order_of_delta_le hδ0 hδm hk
   obtain ⟨hAB', hfit, hclose⟩ := hwin δ hδ0 hδw'
   have htip := StandardCap.collapseTip_mem_buffer fixed.collar_pos hδ0 hδt
   have hc := hclose k hmk E.terminal.metric x₀ d.oriented
@@ -120,25 +121,25 @@ theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D
     rw [StandardCap.modelWindowMap_agrees_cap (inv_pos.mpr d.precision_pos) hfit y hyD]
     exact hy
 
-theorem staticCap_delta_le_C11Q5 {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem staticCap_delta_le {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {params : CutoffParameters} (R : GeometricCutoffRecord H i params)
     (b : (H.event i).RetainedBoundaryIndex) :
     (R.static b).delta ≤ params.recenterConstant * params.delta (H.time i.succ) := by
   rw [R.recenter_delta b]
   exact mul_le_mul_of_nonneg_left (R.delta_le b.1.1) (by linarith [params.recenterConstant_ge_four])
 
-theorem fineCapRealization_of_record_C11Q5 (fixed : StaticCapScaffold) (D' : ℝ)
+theorem fineCapRealization_of_record (fixed : StaticCapScaffold) (D' : ℝ)
     (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
     ∃ δs : ℝ, 0 < δs ∧
       ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {params : CutoffParameters},
         params.fixed = fixed → ∀ (R : GeometricCutoffRecord H i params),
         params.recenterConstant * params.delta (H.time i.succ) ≤ δs →
-        ∀ b, ActualCanonicalInsertion_C11Q5 (R.static b) →
-          FineCapRealization_C11Q5 (R.static b) D' m' ε' := by
+        ∀ b, CanonicalInsertion (R.static b) →
+          FineCapRealization (R.static b) D' m' ε' := by
   obtain ⟨δs, hδs, h⟩ := exists_fineCapRealization_of_actual_C11Q5.{u} fixed D' hD' m' ε' hε'
   refine ⟨δs, hδs, ?_⟩
   intro H i params hfixed R hR b hact
   subst hfixed
-  exact h (R.static b) hact ((staticCap_delta_le_C11Q5 R b).trans hR)
+  exact h (R.static b) hact ((staticCap_delta_le R b).trans hR)
 
 end DifferentialGeometry.RicciFlow.LongTime

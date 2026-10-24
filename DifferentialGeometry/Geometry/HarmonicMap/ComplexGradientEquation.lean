@@ -112,6 +112,19 @@ def chartComplexGradient (p : M) (U : ℂ → M)
     (k : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
   complexGradient (fun q => chartCoordCLM E k (extChartAt 𝓘(ℝ, E) p (U q))) z
 
+theorem contDiffOn_chartComplexGradient
+    {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
+    (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {p : M}
+    (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source) :
+    ContDiffOn ℝ ∞ (fun z (i : Fin (Module.finrank ℝ E)) =>
+      chartComplexGradient p U i z) s := by
+  have hX : ContDiffOn ℝ ∞ (fun z => extChartAt 𝓘(ℝ, E) p (U z)) s := by
+    intro z hz
+    exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞)
+      (hchart z hz)).comp z (hU.contMDiffAt (hs.mem_nhds hz))).contDiffAt).contDiffWithinAt
+  exact contDiffOn_pi.mpr (fun i =>
+    contDiffOn_complexGradient hs ((chartCoordCLM E i).contDiff.comp_contDiffOn hX))
+
 def chartComplexGradientCoefficient (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) (U : ℂ → M) (k j : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
   -(∑ i, (chartChristoffel g p i j k (extChartAt 𝓘(ℝ, E) p (U z)) : ℂ) *

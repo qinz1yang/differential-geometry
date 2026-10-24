@@ -24,8 +24,7 @@ theorem eq_mul_of_pos_on_halfSpace {n : ℕ} {Λ : EuclideanSpace ℝ (Fin (n + 
   have hΛu : Λ u = 0 := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hneg | hpos'
-    ·
-      set ε := -Λ u / (Λ e₀ + 1) with hε
+    · set ε := -Λ u / (Λ e₀ + 1) with hε
       have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
       have h1 := hΛ (u + ε • e₀) (by simp [hu0, he₀0, hε0])
       rw [map_add, map_smul, smul_eq_mul] at h1

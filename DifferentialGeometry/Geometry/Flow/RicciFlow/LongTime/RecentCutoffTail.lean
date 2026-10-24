@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffArith
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
 
 set_option autoImplicit false
 
@@ -12,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nominal_bound_of_samePresentation_C11RC
+theorem nominal_bound_of_samePresentation
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
@@ -32,12 +34,12 @@ theorem nominal_bound_of_samePresentation_C11RC
   cases eq_of_heq hf
   exact hbound
 
-theorem eventCount_le_of_isPrefixOf_C11RC {H J : ObservedHistory.{u}}
+theorem eventCount_le_of_isPrefixOf {H J : ObservedHistory.{u}}
     (hp : H.IsPrefixOf J) : H.eventCount ≤ J.eventCount := by
   rw [← hp.presentation.count_eq]
   exact Nat.le_of_lt_succ (J.activeStage _).isLt
 
-theorem event_samePresentation_of_prefix_C11RC
+theorem event_samePresentation_of_prefix
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
     (J.event (i.castLE hn)).SamePresentation (H.event i) := by
@@ -55,7 +57,7 @@ theorem event_samePresentation_of_prefix_C11RC
     exact h
   exact key _ hi hE
 
-theorem record_bound_of_prefix_C11RC
+theorem record_bound_of_prefix
     {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
     (records : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i pJ)
@@ -83,16 +85,16 @@ theorem record_bound_of_prefix_C11RC
       subst h
       exact hrecords j
     exact key i hj.symm
-  exact nominal_bound_of_samePresentation_C11RC hE _ _ hnom
+  exact nominal_bound_of_samePresentation hE _ _ hnom
     (hbound j (by rw [← hE.eventTime_eq]; exact hafter))
 
-theorem tail_records_bound_C11RC
+theorem tail_records_bound
     {Hs : ℕ → ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf_C11RC (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
@@ -100,44 +102,38 @@ theorem tail_records_bound_C11RC
     (k m : ℕ) (hkm : k + 1 ≤ m) :
     ∀ i : Fin (Hs m).eventCount, (Hs k).horizon < (Hs m).time i.succ →
       ∀ h, (recs m i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := by
-  induction m, hkm using Nat.le_induction with
-  | base => exact hrecent k
-  | succ m hkm ih =>
-    intro i hafter
-    by_cases hpast : (Hs (m + 1)).time i.succ ≤ (Hs m).horizon
-    · exact record_bound_of_prefix_C11RC (recs m) (recs (m + 1)) (hpref m)
-        (eventCount_le_of_isPrefixOf_C11RC (hpref m)) (hpres m) ih i hpast hafter
-    · intro h
-      have hnew := hrecent m i (lt_of_not_ge hpast) h
-      have hkm' : k ≤ m := (Nat.le_succ k).trans hkm
-      exact hnew.trans (mul_le_mul (cutoffFactor_antitone_C11RC hkm')
-        (hr_anti (Nat.succ_le_succ hkm')) (hr_nonneg _) (by positivity))
+  have ha : Antitone (fun k : ℕ => (1 / ((k : ℝ) + 2)) * r (k + 1)) := by
+    intro m n hmn
+    exact mul_le_mul (cutoffFactor_antitone hmn)
+      (hr_anti (Nat.succ_le_succ hmn)) (hr_nonneg _) (by positivity)
+  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefixChain
+    recs ha hpref hpres hrecent hkm
 
-theorem neckRadius_band_C11RC (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ activation_C11RC m →
+theorem neckRadius_band (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
+    (hbefore : ∀ m t, t ≤ activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation_C11RC m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (k m : ℕ) (hkm : k + 1 ≤ m) {t : ℝ}
-    (hleft : activation_C11RC k < t) (hright : t ≤ activation_C11RC (k + 1)) :
+    (hleft : activation k < t) (hright : t ≤ activation (k + 1)) :
     (ps m).neckRadius t = r (k + 1) := by
   induction m, hkm using Nat.le_induction with
   | base => exact hafter k t hleft
   | succ m hkm ih =>
-    exact (hbefore m t (hright.trans (activation_strictMono_C11RC.monotone hkm))).trans ih
+    exact (hbefore m t (hright.trans (activation_strictMono.monotone hkm))).trans ih
 
-theorem neckRadius_band_of_compat_C11RC (q : CutoffParameters) (ps : ℕ → CutoffParameters)
+theorem neckRadius_band_of_compat (q : CutoffParameters) (ps : ℕ → CutoffParameters)
     (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ activation_C11RC m →
+    (hbefore : ∀ m t, t ≤ activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation_C11RC m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
-    (k : ℕ) {t : ℝ} (hleft : activation_C11RC k < t) (hright : t ≤ activation_C11RC (k + 1)) :
+    (k : ℕ) {t : ℝ} (hleft : activation k < t) (hright : t ≤ activation (k + 1)) :
     q.neckRadius t = r (k + 1) := by
-  have hkt : (k : ℝ) < t := (nat_le_activation_C11RC k).trans_lt hleft
+  have hkt : (k : ℝ) < t := (nat_le_activation k).trans_lt hleft
   have hkceil : k ≤ Nat.ceil t := by exact_mod_cast hkt.le.trans (Nat.le_ceil t)
-  have ht0 : 0 ≤ t := (activation_pos_C11RC k).le.trans hleft.le
+  have ht0 : 0 ≤ t := (activation_pos k).le.trans hleft.le
   rw [hq (Nat.ceil t) t ⟨ht0, Nat.le_ceil t⟩]
-  exact neckRadius_band_C11RC ps r hbefore hafter k (Nat.ceil t + 1)
+  exact neckRadius_band ps r hbefore hafter k (Nat.ceil t + 1)
     (Nat.succ_le_succ hkceil) hleft hright
 
 end DifferentialGeometry.RicciFlow.LongTime

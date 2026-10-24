@@ -17,21 +17,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
-private def incidentEdges (w : Section34VertexIndex 𝒦 𝒦') :=
-  {e : Section34EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
+private def incidentEdges (w : VertexIndex 𝒦 𝒦') :=
+  {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
 
 theorem exists_section34_source_vertex_holed_chart
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (w : Section34VertexIndex 𝒦 𝒦') (i₀ : incidentEdges (ends := ends) w) :
+    (w : VertexIndex 𝒦 𝒦') (i₀ : incidentEdges (ends := ends) w) :
     ∃ (P : Set E3) (u : E3 → M₁) (χ : E3 → Plane) (Δ : Set Plane),
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧
       src (.vertexBall w) = u '' P ∧ srcBd (.vertexBall w) = u '' frontier P ∧
@@ -54,13 +54,13 @@ theorem exists_section34_source_vertex_holed_chart
     hD hDB hdis i₀
 
 theorem exists_section34_target_vertex_holed_chart
-    {Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
+    {Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+    {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))
     (hDdBd : ∀ e, Dd e ⊆ DvBd (ends e).1 ∩ DvBd (ends e).2)
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
-    (w : Section34VertexIndex 𝒦 𝒦') (i₀ : incidentEdges (ends := ends) w) :
+    (w : VertexIndex 𝒦 𝒦') (i₀ : incidentEdges (ends := ends) w) :
     ∃ (P : Set E3) (u : E3 → M₂) (χ : E3 → Plane) (Δ : Set Plane),
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧
       Dv w = u '' P ∧ DvBd w = u '' frontier P ∧

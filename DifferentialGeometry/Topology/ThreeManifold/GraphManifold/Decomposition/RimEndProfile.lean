@@ -11,9 +11,9 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
+theorem exists_endProfile {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hq : ContDiffOn ℝ ∞ q (Ioo (-δ) δ)) (hq0 : q 0 = 0) (hd : 0 < deriv q 0) {a : ℝ}
     (ha : 0 < a) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∃ τ : ℝ → ℝ, ContDiff ℝ ∞ τ ∧ τ 0 = 0 ∧
@@ -114,13 +114,13 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
         rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]; change |y| ≤ 3 * a / 2; linarith), one_mul]
       exact hσδ (hsrcσ _ (F.map_target hyt))
 
-theorem exists_endProfile_rim_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+theorem exists_endProfile_rim {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hq : ContDiffOn ℝ ∞ q (Ioo (-δ) δ)) (hq0 : q 0 = 0) (hd : 0 < deriv q 0) {a : ℝ}
     (ha : 0 < a) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∃ τ : ℝ → ℝ, ContDiff ℝ ∞ τ ∧ τ 0 = 0 ∧
       (∀ y ∈ Ico 0 a, 0 < deriv τ y) ∧
       ∀ y ∈ Icc 0 a, q (τ y) = l * y ∧ 0 ≤ τ y ∧ τ y < 1 := by
-  obtain ⟨l₀, hl₀, h⟩ := exists_endProfile_GRIM hδ hq hq0 hd ha
+  obtain ⟨l₀, hl₀, h⟩ := exists_endProfile hδ hq hq0 hd ha
   refine ⟨l₀, hl₀, fun l hl hll => ?_⟩
   obtain ⟨τ, hτ, hτ0, hτy⟩ := h l hl hll
   have hmono : MonotoneOn τ (Icc 0 a) := by
@@ -134,4 +134,4 @@ theorem exists_endProfile_rim_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (
   have := hmono ⟨le_rfl, ha.le⟩ hy hy.1
   rwa [hτ0] at this
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

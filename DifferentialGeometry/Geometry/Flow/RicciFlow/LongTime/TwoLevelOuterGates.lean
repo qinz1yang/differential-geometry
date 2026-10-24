@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CoarseJointCXOU2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,74 +21,74 @@ open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-def p6Ctime_C11G7B (Γ : ClosedBirthConstants) : ℝ≥0 :=
-  max Γ.Ctime (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ).toNNReal
+def p6Ctime (Γ : ClosedBirthConstants) : ℝ≥0 :=
+  max Γ.Ctime (C1P6.{u} p6X1std.{u} Γ).toNNReal
 
-theorem Ctime_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) :
-    Γ.Ctime ≤ p6Ctime_C11G7B.{u} Γ :=
+theorem Ctime_le_p6Ctime (Γ : ClosedBirthConstants) :
+    Γ.Ctime ≤ p6Ctime.{u} Γ :=
   le_max_left _ _
 
-theorem C1P6time_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) :
-    (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
+theorem C1P6time_le_p6Ctime (Γ : ClosedBirthConstants) :
+    (C1P6.{u} p6X1std.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
   le_max_right _ _
 
-theorem toNNReal_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) {x : ℝ}
-    (hx : x ≤ C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) : x.toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  (Real.toNNReal_le_toNNReal hx).trans (C1P6time_le_p6Ctime_C11G7B Γ)
+theorem toNNReal_le_p6Ctime (Γ : ClosedBirthConstants) {x : ℝ}
+    (hx : x ≤ C1P6.{u} p6X1std.{u} Γ) : x.toNNReal ≤ p6Ctime.{u} Γ :=
+  (Real.toNNReal_le_toNNReal hx).trans (C1P6time_le_p6Ctime Γ)
 
-theorem coarseTime_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) :
-    (p6CoarseC_C11GT6.{u} Γ.epsilon).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  toNNReal_le_p6Ctime_C11G7B Γ (coarse_le_C1P6std_C11GT6 Γ)
+theorem coarseTime_le_p6Ctime (Γ : ClosedBirthConstants) :
+    (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
+  toNNReal_le_p6Ctime Γ (coarse_le_C1P6std_C11GT6 Γ)
 
-theorem p6Ctime_bounds_C11G7B (Γ : ClosedBirthConstants) :
-    Γ.Ctime ≤ p6Ctime_C11G7B.{u} Γ ∧
-      (p6CoarseC_C11GT6.{u} Γ.epsilon).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  ⟨Ctime_le_p6Ctime_C11G7B Γ, coarseTime_le_p6Ctime_C11G7B Γ⟩
+theorem p6Ctime_bounds (Γ : ClosedBirthConstants) :
+    Γ.Ctime ≤ p6Ctime.{u} Γ ∧
+      (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
+  ⟨Ctime_le_p6Ctime Γ, coarseTime_le_p6Ctime Γ⟩
 
-theorem p6BadC_le_C1P6std_C11G7B (Γ : ClosedBirthConstants) :
-    p6BadC_C11G2.{u} Γ ≤ C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ := by
-  have h := (two_mul_bad_le_p6X1std_C11G7.{u} Γ).trans (X_le_C1P6_C11GT6 p6X1std_C11GT6.{u} Γ)
-  have hs := Real.sqrt_nonneg (p6BadC_C11G2.{u} Γ)
-  have hm : p6BadC_C11G2.{u} Γ ≤ max (p6BadC_C11G2.{u} Γ) 9 := le_max_left _ _
-  have h9 : (9 : ℝ) ≤ max (p6BadC_C11G2.{u} Γ) 9 := le_max_right _ _
+theorem p6BadC_le (Γ : ClosedBirthConstants) :
+    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ := by
+  have h := (two_mul_bad_le_p6X1std.{u} Γ).trans (X_le p6X1std.{u} Γ)
+  have hs := Real.sqrt_nonneg (p6BadC.{u} Γ)
+  have hm : p6BadC.{u} Γ ≤ max (p6BadC.{u} Γ) 9 := le_max_left _ _
+  have h9 : (9 : ℝ) ≤ max (p6BadC.{u} Γ) 9 := le_max_right _ _
   linarith
 
-theorem one_le_p6BadC_C11G7B (Γ : ClosedBirthConstants) : 1 ≤ p6BadC_C11G2.{u} Γ :=
-  (one_le_C1ceil_C11SC.{u} Γ).trans (C1ceil_le_p6BadC_C11G2 Γ)
+theorem one_le_p6BadC (Γ : ClosedBirthConstants) : 1 ≤ p6BadC.{u} Γ :=
+  (one_le_C1ceil_C11SC.{u} Γ).trans (C1ceil_le_p6BadC Γ)
 
 theorem p6BadC_le_C2P6std_C11G7B (Γ : ClosedBirthConstants) :
-    p6BadC_C11G2.{u} Γ ≤ C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ := by
-  have h := (mul1200k_bad_le_p6X2std_C11G7.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std_C11GT6.{u} Γ)
-  have h1 := one_le_p6BadC_C11G7B.{u} Γ
+    p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ := by
+  have h := (mul1200k_bad_le_p6X2std.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std.{u} Γ)
+  have h1 := one_le_p6BadC.{u} Γ
   linarith
 
-theorem badTime_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) :
-    (p6BadC_C11G2.{u} Γ).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  toNNReal_le_p6Ctime_C11G7B Γ (p6BadC_le_C1P6std_C11G7B Γ)
+theorem badTime_le_p6Ctime (Γ : ClosedBirthConstants) :
+    (p6BadC.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
+  toNNReal_le_p6Ctime Γ (p6BadC_le Γ)
 
-theorem coarseFineTime_le_p6Ctime_C11G7B (Γ : ClosedBirthConstants) :
-    (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 Γ.epsilon)).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  toNNReal_le_p6Ctime_C11G7B Γ ((coarseFine_le_p6BadC_C11G2 Γ).trans (p6BadC_le_C1P6std_C11G7B Γ))
+theorem coarseFineTime_le_p6Ctime (Γ : ClosedBirthConstants) :
+    (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
+  toNNReal_le_p6Ctime Γ ((coarseFine_le_p6BadC Γ).trans (p6BadC_le Γ))
 
-theorem hdomF_twoLevel_C11G7B (Γ : ClosedBirthConstants) :
-    p6BadC_C11G2.{u} Γ ≤ C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ ∧
-      p6BadC_C11G2.{u} Γ ≤ C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ ∧
-      (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 Γ.epsilon)).toNNReal ≤ p6Ctime_C11G7B.{u} Γ :=
-  ⟨p6BadC_le_C1P6std_C11G7B Γ, p6BadC_le_C2P6std_C11G7B Γ, coarseFineTime_le_p6Ctime_C11G7B Γ⟩
+theorem hdomF_twoLevel (Γ : ClosedBirthConstants) :
+    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
+      p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧
+      (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
+  ⟨p6BadC_le Γ, p6BadC_le_C2P6std_C11G7B Γ, coarseFineTime_le_p6Ctime Γ⟩
 
-theorem hdomF_twoLevel_of_le_C11G7B (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
-    (hCt : p6Ctime_C11G7B.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6BadC_C11G2.{u} Γ).toNNReal) :
-    p6BadC_C11G2.{u} Γ ≤ C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ ∧
-      p6BadC_C11G2.{u} Γ ≤ C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ ∧ Ctime₁ ≤ Ctime :=
-  ⟨p6BadC_le_C1P6std_C11G7B Γ, p6BadC_le_C2P6std_C11G7B Γ,
-    hCt₁.trans ((badTime_le_p6Ctime_C11G7B Γ).trans hCt)⟩
+theorem hdomF_twoLevel_of_le (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
+    (hCt : p6Ctime.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6BadC.{u} Γ).toNNReal) :
+    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
+      p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧ Ctime₁ ≤ Ctime :=
+  ⟨p6BadC_le Γ, p6BadC_le_C2P6std_C11G7B Γ,
+    hCt₁.trans ((badTime_le_p6Ctime Γ).trans hCt)⟩
 
-theorem hdomL_bad_C11G7B (Γ : ClosedBirthConstants) :
-    2 * (max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ)) ≤
-        C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ ∧
-      1200000 * p6BadC_C11G2.{u} Γ ≤ C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ :=
-  ⟨(two_mul_bad_le_p6X1std_C11G7.{u} Γ).trans (X_le_C1P6_C11GT6 p6X1std_C11GT6.{u} Γ),
-    (mul1200k_bad_le_p6X2std_C11G7.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std_C11GT6.{u} Γ)⟩
+theorem hdomL_bad (Γ : ClosedBirthConstants) :
+    2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤
+        C1P6.{u} p6X1std.{u} Γ ∧
+      1200000 * p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
+  ⟨(two_mul_bad_le_p6X1std.{u} Γ).trans (X_le p6X1std.{u} Γ),
+    (mul1200k_bad_le_p6X2std.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std.{u} Γ)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
 
@@ -98,7 +100,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem outerTwoLevel_C11G7B :
+theorem outerTwoLevel :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < ζ C n ∧ ζ C n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -107,18 +109,18 @@ theorem outerTwoLevel_C11G7B :
     ∀ (ε : ℝ)
       {P : OrientedThreeStage.{u}} {g : P.Metric} {pB : CutoffParameters}
       {Γ Γf : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-      (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower_C11W pB Γf P g Cdist cMax Dstar εReserve),
-      DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus_C11GT6 Tw →
-      DifferentialGeometry.RicciFlow.LongTime.FineOf_C11G2.{u} Γf Γ → Γ.epsilon = ε →
-      Γ.epsilon ≤ εStrong_C12X.{u} → Γ.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.epsW_CXOU2.{u} →
+      (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower pB Γf P g Cdist cMax Dstar εReserve),
+      DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus Tw →
+      DifferentialGeometry.RicciFlow.LongTime.FineOf.{u} Γf Γ → Γ.epsilon = ε →
+      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.epsW.{u} →
       ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       F.tower = Tw.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).delta t ∧
-        q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal_C11A Tw.toChain).neckRadius t) →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
+        q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6_C11GT6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ →
-      Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC_C11GT6.{u} ε).toNNReal ≤ Ctime →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ →
+      Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
@@ -131,11 +133,11 @@ theorem outerTwoLevel_C11G7B :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -165,7 +167,7 @@ theorem outerTwoLevel_C11G7B :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -202,15 +204,15 @@ theorem outerTwoLevel_C11G7B :
           (∀ n, c n * Qs n < R n) ∧
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -314,11 +316,11 @@ theorem outerTwoLevel_C11G7B :
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -348,7 +350,7 @@ theorem outerTwoLevel_C11G7B :
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -362,18 +364,18 @@ theorem outerTwoLevel_C11G7B :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
-      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore_P6X F ε C1 C2 := by
+      DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
-    canonicalLateCore_of_jointD_coarse_CXOU2.{u}
+    canonicalLateCore_of_jointD_coarse.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ hs hW F q hF hq C1 C2 Ctime hC1e
     hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   subst hΓ hC1e hC2e
-  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth_CXOU2.{u} hs hW
+  obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
-  obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std_C11GT6.{u} Γ) hCt
+  obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
+    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
   exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest

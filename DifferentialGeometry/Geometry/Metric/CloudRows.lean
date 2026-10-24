@@ -14,7 +14,7 @@ section CFS0203
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem cfs02_cfs03_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
+theorem coherent_affine_cover_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
     (r : H → ℝ) (L : S → Submodule ℝ H) (k : ℕ) (hdim : ∀ x : S, Module.finrank ℝ (L x) = k)
     (rmin R C δ : ℝ) (hrmin : 0 < rmin)
     (hlower : ∀ x ∈ S, rmin ≤ r x) (hupper : ∀ x ∈ S, r x ≤ R)
@@ -45,7 +45,7 @@ theorem cfs02_cfs03_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBound
   obtain ⟨hcard, hrest⟩ := hloc x₀ v hv
   exact ⟨by exact_mod_cast hcard.trans (Nat.le_ceil _), hrest⟩
 
-theorem cfs02_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
+theorem row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
     (r : H → ℝ) (L : S → Submodule ℝ H) (k : ℕ) (hdim : ∀ x : S, Module.finrank ℝ (L x) = k)
     (rmin R C δ : ℝ) (hrmin : 0 < rmin)
     (hlower : ∀ x ∈ S, rmin ≤ r x) (hupper : ∀ x ∈ S, r x ≤ R)
@@ -65,7 +65,7 @@ theorem cfs02_row (S St : Set H) (hSSt : S ⊆ St) (hS : Bornology.IsBounded S)
         let J := T ∩ {i | (closedBall i (20 * lam * r i) ∩ ball v (lam * r x₀)).Nonempty}
         J.ncard ≤ ⌈(1 + 2 * A * D) ^ k⌉₊ ∧
         ∀ i ∈ J, r x₀ / A ≤ r i ∧ r i ≤ A * r x₀ ∧ dist i x₀ ≤ D * lam * r x₀ := by
-  obtain ⟨T, hTS, hfin, hdisj, hcover, hloc⟩ := cfs02_cfs03_row S St hSSt hS r L k hdim rmin R C
+  obtain ⟨T, hTS, hfin, hdisj, hcover, hloc⟩ := coherent_affine_cover_row S St hSSt hS r L k hdim rmin R C
     δ hrmin hlower hupper hC hδ hδsmall hscale hCS
   refine ⟨T, hTS, hfin, hdisj, hcover, fun x₀ v hv => ?_⟩
   obtain ⟨hcard, hrest⟩ := hloc x₀ v hv

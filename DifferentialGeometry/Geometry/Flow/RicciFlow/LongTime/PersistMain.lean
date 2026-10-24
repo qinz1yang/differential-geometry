@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
+theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
       0 < ε0 → Q.MetricSmoothUpTo G (Icc a (a + ε0)) → ∀ w : ℝ, 0 < w →
       ∀ (p : Q.Carrier) (r : ℝ), 0 < r →
         curvatureRadius (scaleMetric a⁻¹ (inv_pos.mpr ha) (G a)) p = ENNReal.ofReal r →
@@ -30,13 +31,13 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   let : MeasurableSpace Q.Carrier := borel _
   have : BorelSpace Q.Carrier := ⟨rfl⟩
   set g0 := scaleMetric a⁻¹ (inv_pos.mpr ha) (G a) with hg0
-  have hg0' : normFamily_S50 Q G a = g0 := normFamily_S50_of_pos Q G ha
+  have hg0' : normFamily Q G a = g0 := normFamily_S50_of_pos Q G ha
   have hwr : 0 < w * r ^ 3 := mul_pos hw (pow_pos hr 3)
   have hm : ENNReal.ofReal (9 / 10 * (w * r ^ 3)) <
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier g0
         (riemannianBallOf g0 p r) :=
     lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff hwr).2 (by linarith only [hwr])) hvol
-  obtain ⟨l, hl0, hl1, hlv⟩ := exists_ball_measure_S50 g0 p hr _ hm
+  obtain ⟨l, hl0, hl1, hlv⟩ := exists_ball_measure g0 p hr _ hm
   set mu := (1 + l) / 2 with hmu
   set r1 := (1 + mu) / 2 with hr1
   have hlm : l < mu := by rw [hmu]; linarith only [hl1]
@@ -44,9 +45,9 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   have hr11 : r1 < 1 := by rw [hr1, hmu]; linarith only [hl1]
   have hmu0 : 0 < mu := hl0.trans hlm
   have hr10 : 0 < r1 := hmu0.trans hmr1
-  obtain ⟨K0, hK0, hRm⟩ := exists_riemann_bound_S50 g0 p
-  obtain ⟨q, hqb, hqns⟩ := cr_not_prop_S50 g0 p hr hcr (r2 := 21 / 20 * r) (by linarith only [hr])
-  obtain ⟨epsq, hepsq0, hepsq1, hepsq⟩ := exists_eps_not_sectionalBoundedBelow_S50 g0 q
+  obtain ⟨K0, hK0, hRm⟩ := exists_riemann_bound g0 p
+  obtain ⟨q, hqb, hqns⟩ := cr_not_prop g0 p hr hcr (r2 := 21 / 20 * r) (by linarith only [hr])
+  obtain ⟨epsq, hepsq0, hepsq1, hepsq⟩ := exists_eps_not_sectionalBoundedBelow g0 q
     (s := ((21 / 20 * r) ^ 2)⁻¹) (by positivity) hqns
   have hev : ∀ᶠ e : ℝ in 𝓝 0,
       ((((r1 * r) ^ 2)⁻¹ + e * (360 + K0)) / (1 - e) ^ 2 < ((mu * r) ^ 2)⁻¹) ∧
@@ -74,7 +75,7 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   obtain ⟨C1, C2, C3, C4, C5⟩ := hall (y := e) (by
     rw [Real.dist_eq, sub_zero, abs_of_pos he0]
     exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδ))
-  obtain ⟨ε1, hε1, hε1le, hsm⟩ := exists_small_derivNorm_S50 Q G ha hε0 hG he0
+  obtain ⟨ε1, hε1, hε1le, hsm⟩ := exists_metricDerivNorm_le_of_metricSmoothUpTo Q G ha hε0 hG he0
   refine ⟨ε1, hε1, fun t ht hta => ?_⟩
   set gt := scaleMetric t⁻¹ (inv_pos.mpr (ha.trans ht)) (G t) with hgt
   have hs : ∀ (x : Q.Carrier) (k : ℕ), k ≤ 2 → metricDerivNorm k gt g0 g0 x ≤ e := by
@@ -98,24 +99,24 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
       SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
     intro q' hq'
     have hsub : q' ∈ riemannianBallOf g0 p (r1 * r) :=
-      riemannianBallOf_mono_S50 g0 p C2.le
-        (riemannianBallOf_subset_of_inner_le_S50 gt g0 hc2 hdn p (mu * r) hq')
-    have hsb0 := cr_prop_of_lt_S50 g0 p hcr hR1 (by nlinarith only [mul_pos (sub_pos.2 hr11) hr]) q' hsub
-    have hsb := sectionalBoundedBelow_transfer_S50 gt g0 q' (by linarith) (a := ((r1 * r) ^ 2)⁻¹)
+      riemannianBallOf_mono g0 p C2.le
+        (riemannianBallOf_subset_of_inner_le gt g0 hc2 hdn p (mu * r) hq')
+    have hsb0 := cr_prop_of_lt g0 p hcr hR1 (by nlinarith only [mul_pos (sub_pos.2 hr11) hr]) q' hsub
+    have hsb := sectionalBoundedBelow_transfer gt g0 q' (by linarith) (a := ((r1 * r) ^ 2)⁻¹)
       (K := K0) (by positivity) hK0 (fun k hk => hs q' k hk) hsb0 (hRm q')
-    exact sb_mono_S50 gt q' (neg_le_neg C1.le) hsb
-  have hlow := cr_lower_S50 gt p hR2 hprop2
+    exact sb_mono gt q' (neg_le_neg C1.le) hsb
+  have hlow := cr_lower gt p hR2 hprop2
   have hupper : curvatureRadius gt p ≤ ENNReal.ofReal (Real.sqrt (1 + e) * (21 / 20 * r)) := by
-    refine cr_upper_S50 gt p fun R hR hpR => ?_
+    refine cr_upper gt p fun R hR hpR => ?_
     by_contra hlt
     push Not at hlt
     have h1 : 21 / 20 * r ≤ Real.sqrt (1 + e) * (21 / 20 * r) := by
       have : 1 ≤ Real.sqrt (1 + e) := Real.one_le_sqrt.2 (by linarith only [he0])
       nlinarith only [this, mul_pos (by norm_num : (0 : ℝ) < 21 / 20) hr]
-    have hqR := hpR q (riemannianBallOf_mono_S50 gt p hlt.le
-      (riemannianBallOf_subset_of_inner_le_S50 g0 gt hc1 hup p _ hqb))
+    have hqR := hpR q (riemannianBallOf_mono gt p hlt.le
+      (riemannianBallOf_subset_of_inner_le g0 gt hc1 hup p _ hqb))
     refine hepsq gt (fun k hk => (hs q k hk).trans heq) ?_
-    refine sb_mono_S50 gt q ?_ hqR
+    refine sb_mono gt q ?_ hqR
     exact neg_le_neg (inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) (h1.trans hlt.le) 2))
   have hne : curvatureRadius gt p ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hupper
   set ρ := (curvatureRadius gt p).toReal with hρ
@@ -129,9 +130,9 @@ theorem hpersist_S50 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (
   have hρ0 : 0 < ρ := hR2.trans_le hρlo
   refine ⟨p, ρ, hρ0, hcrt, ?_⟩
   have hSsub : riemannianBallOf g0 p (l * r) ⊆ riemannianBallOf gt p ρ :=
-    fun y hy => riemannianBallOf_mono_S50 gt p hρlo
-      (riemannianBallOf_mono_S50 gt p C3.le
-        (riemannianBallOf_subset_of_inner_le_S50 g0 gt hc1 hup p _ hy))
+    fun y hy => riemannianBallOf_mono gt p hρlo
+      (riemannianBallOf_mono gt p C3.le
+        (riemannianBallOf_subset_of_inner_le g0 gt hc1 hup p _ hy))
   have hSmeas : MeasurableSet (riemannianBallOf g0 p (l * r)) :=
     (isOpen_lt (continuous_riemannianEDist g0 p) continuous_const).measurableSet
   have hv := riemannianVolumeMeasure_le_on gt g0 hSmeas hc2 (fun x _ v => hdn x v)

@@ -55,7 +55,7 @@ theorem IsMorreyDisk.area_eq_morreyLeastArea [T3Space M]
   obtain ⟨U, hU⟩ := hu.exists_smooth_extension g hd hγ
   exact hu.area_eq_morreyLeastArea_of_lipschitz hW (hU.lipschitz g)
 
-theorem exists_attained_morreyLeastArea_of_morrey_AT [T3Space M]
+theorem exists_attained_morreyLeastArea_of_morrey [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {W : Set M} (hd : Module.finrank ℝ E = 3)
     {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (hW : Set.range u ⊆ W) :

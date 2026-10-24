@@ -10,39 +10,39 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-def truncationAtLevel_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
+def truncationAtLevel (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     HyperbolicTruncation H :=
-  deepenTruncationOf_CPA2 T hS
+  deepenTruncationOf T hS
 
-theorem truncationAtLevel_count_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
-    (truncationAtLevel_C1 T hS).count = T.count := rfl
+theorem truncationAtLevel_count (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
+    (truncationAtLevel T hS).count = T.count := rfl
 
-theorem truncationAtLevel_cuspMap_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_cuspMap (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (q : CuspHalfSpace) :
-    (truncationAtLevel_C1 T hS).cuspMap i q = T.cuspMap i (q.1, halfSpaceOneLift (q.2.val 0 + S)) :=
+    (truncationAtLevel T hS).cuspMap i q = T.cuspMap i (q.1, halfSpaceOneLift (q.2.val 0 + S)) :=
   rfl
 
-theorem truncationAtLevel_cusp_torusMetric_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_cuspScaledTorusMetric (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (p : Torus) (v w : TangentSpace torusModel p) :
-    ((truncationAtLevel_C1 T hS).cusp i).torusMetric.inner p v w =
+    ((truncationAtLevel T hS).cusp i).torusMetric.inner p v w =
       Real.exp (-S) * (T.cusp i).torusMetric.inner p v w :=
-  deepCusp_torusMetric_inner_CPA (T.cusp i) S p v w
+  deepCusp_torusMetric_inner (T.cusp i) S p v w
 
-theorem truncationAtLevel_cusp_zero_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
+theorem truncationAtLevel_cusp_zero (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (x : Torus) :
-    (truncationAtLevel_C1 T hS).cuspMap i (x, halfZero) = T.cuspMap i (x, halfSpaceOneLift S) :=
-  deepCuspMap_zero_CPA2 T i x
+    (truncationAtLevel T hS).cuspMap i (x, halfZero) = T.cuspMap i (x, halfSpaceOneLift S) :=
+  deepCuspMap_zero T i x
 
-theorem truncationAtLevel_core_image_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
-    range (truncationAtLevel_C1 T hS).inclusion =
+theorem truncationAtLevel_core_image (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
+    range (truncationAtLevel T hS).inclusion =
       range T.inclusion ∪ ⋃ i, T.cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ S}) := by
-  have h := deepSet_eq_CPA2 T (b := S) (by linarith)
+  have h := deepSet_eq T (b := S) (by linarith)
   ext p
   constructor
   · rintro ⟨x, rfl⟩
     exact (Set.ext_iff.mp h x.val).mp x.2
   · intro hp
-    have hp' : p ∈ deepSet_CPA2 T S := (Set.ext_iff.mp h p).mpr hp
+    have hp' : p ∈ deepSet T S := (Set.ext_iff.mp h p).mpr hp
     exact ⟨⟨p, hp'⟩, rfl⟩
 
 theorem exists_truncation_at_level_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
@@ -55,8 +55,8 @@ theorem exists_truncation_at_level_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS
           Real.exp (-S) * (T.cusp i).torusMetric.inner p v w) ∧
       range T'.inclusion = range T.inclusion ∪
         ⋃ i, T.cuspMap i '' (univ ×ˢ {u : EuclideanHalfSpace 1 | u.val 0 ≤ S}) :=
-  ⟨truncationAtLevel_C1 T hS, rfl, fun i q => truncationAtLevel_cuspMap_C1 T hS i q,
-    fun i p v w => truncationAtLevel_cusp_torusMetric_C1 T hS i p v w,
-    truncationAtLevel_core_image_C1 T hS⟩
+  ⟨truncationAtLevel T hS, rfl, fun i q => truncationAtLevel_cuspMap T hS i q,
+    fun i p v w => truncationAtLevel_cuspScaledTorusMetric T hS i p v w,
+    truncationAtLevel_core_image T hS⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

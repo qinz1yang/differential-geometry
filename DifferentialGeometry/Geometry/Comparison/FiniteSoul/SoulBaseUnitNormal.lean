@@ -148,8 +148,7 @@ theorem exists_local_unitNormal_field
       _ = 1 := by
         rw [← mul_assoc q⁻¹ q q, inv_mul_cancel₀ hs0, one_mul, inv_mul_cancel₀ hs0]
   refine ⟨c.source, c.open_source, hs₀c, ν, ?_, hunit, ?_, ?_⟩
-  ·
-    intro x hx
+  · intro x hx
     have hxt : c x ∈ c.target := c.toPartialEquiv.map_source hx
     have hcs : ContMDiffAt 𝓘(ℝ, E) I (r : ℕ∞ω) c.symm (c x) :=
       c.symm.contMDiffOn.contMDiffAt (c.open_target.mem_nhds hxt)
@@ -161,8 +160,7 @@ theorem exists_local_unitNormal_field
     refine (h.congr_of_eventuallyEq ?_).contMDiffWithinAt
     filter_upwards [c.open_source.mem_nhds hx] with x' hx'
     exact tangentBundle_mk_eq (c.toPartialEquiv.left_inv hx').symm rfl
-  ·
-    rintro x ⟨hx, hxS⟩
+  · rintro x ⟨hx, hxS⟩
     refine ⟨hxS, fun w hw => ?_⟩
     have hxt : c x ∈ c.target := c.toPartialEquiv.map_source hx
     have ht : (mfderiv I 𝓘(ℝ, E) c x w : E) ∈ D :=
@@ -183,8 +181,7 @@ theorem exists_local_unitNormal_field
     change g.inner x (ν x) w = 0
     rw [hw']
     exact h2
-  ·
-    intro v hv hvO
+  · intro v hv hvO
     set x : M := v.proj with hx
     have hxS : x ∈ S := hv.1
     have hxt : c x ∈ c.target := c.toPartialEquiv.map_source hvO

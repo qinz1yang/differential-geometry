@@ -25,7 +25,7 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-def identityForm_EG : SmoothEllipticBilinearForm d (Set.univ : Set E) where
+def identityForm : SmoothEllipticBilinearForm d (Set.univ : Set E) where
   a := fun _ => 1
   c := fun _ => 0
   symm := fun _ i j => by simp [Matrix.one_apply, eq_comm]
@@ -38,7 +38,7 @@ def identityForm_EG : SmoothEllipticBilinearForm d (Set.univ : Set E) where
   coercive := fun x _ ξ => by
     rw [matMulE_one, real_inner_self_eq_norm_sq, one_mul]
 
-theorem weak_restrict_EG {Ω W : Set E} (hΩ : IsOpen Ω) (hW : IsOpen W) (hsub : W ⊆ Ω)
+theorem weak_restrict {Ω W : Set E} (hΩ : IsOpen Ω) (hW : IsOpen W) (hsub : W ⊆ Ω)
     {f u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (hweak : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,
       (∫ x in Ω, ⟪hu.weakGrad x, hv.weakGrad x⟫_ℝ) = ∫ x in Ω, f x * v x) :
@@ -50,7 +50,7 @@ theorem weak_restrict_EG {Ω W : Set E} (hΩ : IsOpen Ω) (hW : IsOpen W) (hsub 
     (fun z hz0 hz => by rw [bilinFormOfCoeff_identity]; exact hweak z hz0 hz) hv0 hv
   exact h
 
-theorem memWkp_step_EG {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩc : IsCompact (closure Ω))
+theorem memWkp_step {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩc : IsCompact (closure Ω))
     (hΩU : closure Ω ⊆ U) {ψ : E → ℝ} (hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ U) {u : E → ℝ}
     (hu : MemW1pWitness 2 u Ω) (k : ℕ) (hk : MemWkp k 2 u Ω)
     (hweak : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,
@@ -60,10 +60,10 @@ theorem memWkp_step_EG {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩc : 
   have hf : MemWkp k 2 (fun x => ψ x * u x) Ω :=
     MemWkp.mul_contDiffOn (by norm_num) hΩ hU hΩc hΩU hψ hk
   exact memWkp_add_two_of_bilinFormOfCoeff_eq_integral k hΩ hV hVc hVΩ
-    (A := EllipticCoeff.identity d Ω) hu hf hweak identityForm_EG (rho := 1) one_ne_zero
-    (fun x _ i j => by simp only [identityForm_EG, one_mul]; rfl)
+    (A := EllipticCoeff.identity d Ω) hu hf hweak identityForm (rho := 1) one_ne_zero
+    (fun x _ i j => by simp only [identityForm, one_mul]; rfl)
 
-theorem memWkp_all_EG {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩU : closure Ω ⊆ U)
+theorem memWkp_all {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩU : closure Ω ⊆ U)
     {ψ : E → ℝ} (hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ U) {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (hweak : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,
       (∫ x in Ω, ⟪hu.weakGrad x, hv.weakGrad x⟫_ℝ) = ∫ x in Ω, (ψ x * u x) * v x) :
@@ -84,13 +84,13 @@ theorem memWkp_all_EG {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hΩU : c
       refine ⟨ih.2, fun V hV hVc hVΩ => ?_⟩
       obtain ⟨V', hV'o, hVV', hV'Ω, hV'c⟩ := exists_open_between_and_isCompact_closure hVc hΩ hVΩ
       have hsub : V' ⊆ Ω := subset_closure.trans hV'Ω
-      exact memWkp_step_EG hV'o hU hV'c (hV'Ω.trans (subset_closure.trans hΩU)) hψ
+      exact memWkp_step hV'o hU hV'c (hV'Ω.trans (subset_closure.trans hΩU)) hψ
         (hu.restrict hV'o hsub) k
-        (ih.1 V' hV'o hV'c hV'Ω) (weak_restrict_EG hΩ hV'o hsub hu hweak) hV hVc hVV'
+        (ih.1 V' hV'o hV'c hV'Ω) (weak_restrict hΩ hV'o hsub hu hweak) hV hVc hVV'
   exact fun k => (hP k).1
 
 omit [NeZero d] in
-theorem exists_contDiffOn_rep_EG {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
+theorem exists_contDiffOn_rep {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hall : ∀ k : ℕ, ∀ V : Set E, IsOpen V → IsCompact (closure V) → closure V ⊆ Ω →
       MemWkp k 2 u V) :
     ∃ v : E → ℝ, ContDiffOn ℝ (⊤ : ℕ∞) v Ω ∧ u =ᵐ[volume.restrict Ω] v := by
@@ -125,7 +125,7 @@ theorem exists_contDiffOn_rep_EG {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hvc.mono hUΩ) hf.continuousOn
   exact ⟨U, hU, hxU, (hf.mono inter_subset_right).congr (fun y hy => heq hy.2)⟩
 
-theorem classical_equation_EG {Ω : Set E} (hΩ : IsOpen Ω) {ψ : E → ℝ} (hψm : Measurable ψ)
+theorem classical_equation {Ω : Set E} (hΩ : IsOpen Ω) {ψ : E → ℝ} (hψm : Measurable ψ)
     (hψc : ContinuousOn ψ Ω) {B : ℝ} (hψB : ∀ x ∈ Ω, |ψ x| ≤ B) {u ũ : E → ℝ}
     (hu : MemW1pWitness 2 u Ω) (hũ : ContDiffOn ℝ (⊤ : ℕ∞) ũ Ω)
     (huũ : ũ =ᵐ[volume.restrict Ω] u)
@@ -135,7 +135,7 @@ theorem classical_equation_EG {Ω : Set E} (hΩ : IsOpen Ω) {ψ : E → ℝ} (h
   have hψae : ∀ᵐ x ∂(volume.restrict Ω), |ψ x| ≤ B :=
     ae_restrict_of_forall_mem hΩ.measurableSet hψB
   have hf : MemLp (fun x => ψ x * u x) 2 (volume.restrict Ω) :=
-    memLp_weight_mul_EG hψm hψae hu.memLp
+    memLp_weight_mul hψm hψae hu.memLp
   have hweak' : ∀ v, MemH01 v Ω → ∀ hv : MemW1pWitness 2 v Ω,
       bilinFormOfCoeff (EllipticCoeff.identity d Ω) hu hv = ∫ x in Ω, (ψ x * u x) * v x := by
     intro v hv0 hv

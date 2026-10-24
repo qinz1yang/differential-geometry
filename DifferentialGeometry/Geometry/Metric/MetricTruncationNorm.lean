@@ -178,27 +178,9 @@ private theorem fixed_interpolation_bound (k : ℕ) :
       ∀ j ≤ k, ∀ q ∈ fixedBand,
         metricDerivNorm j
           (g.convexComb fixedReference fixedCutoff fixedCutoff_smooth fixedCutoff_mem)
-          fixedReference fixedReference q ≤ C * B := by
-  obtain ⟨C, hC, hbound⟩ := exists_metricDerivENormSupOn_conformal_convexComb_bound
-    fixedReference fixedReference (fun _ => 0) contMDiff_const fixedCutoff
-    fixedCutoff_smooth fixedCutoff_mem fixedBand_compact k
-  refine ⟨C, hC, ?_⟩
-  intro g B hB hg j hj q hq
-  have hscale : scaleMetric 1 zero_lt_one fixedReference = fixedReference := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    simp only [scaleMetric_inner, one_mul]
-  have hb := hbound g 1 zero_lt_one
-  rw [hscale, conformalMetricOfContDiff_zero, conformalMetricOfContDiff_zero, sub_self, abs_zero,
-    ENNReal.ofReal_zero, add_zero] at hb
-  have hsup : metricDerivENormSupOn fixedBand k g fixedReference fixedReference ≤ ENNReal.ofReal B :=
-    (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
-      (fun j hj q hq => ENNReal.ofReal_le_ofReal (hg j hj q hq))
-  have hp := (ofReal_metricDerivNorm_le_sup fixedBand k
-    (g.convexComb fixedReference fixedCutoff fixedCutoff_smooth fixedCutoff_mem)
-    fixedReference fixedReference hj hq).trans (hb.trans (mul_le_mul' le_rfl hsup))
-  rw [← ENNReal.ofReal_mul hC.le] at hp
-  exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hC.le hB)).mp hp
+          fixedReference fixedReference q ≤ C * B :=
+  DifferentialGeometry.Geometry.Metric.exists_uniform_metricDerivNorm_convexComb_bound
+    fixedReference k fixedBand_compact fixedCutoff fixedCutoff_smooth fixedCutoff_mem
 
 private theorem norm_eq_on_open (g h ref : SmoothRiemannianMetric (𝓡 3) E3)
     (U : Opens E3)

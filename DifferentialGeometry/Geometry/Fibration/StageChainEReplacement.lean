@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem stageQ_edge_repl_FDC
+theorem stageQ_edge_repl
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -42,16 +42,16 @@ theorem stageQ_edge_repl_FDC
       ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z)‖ /
           ρ j.1 < 3 * Δ := by
-  refine ⟨(gafStageQ_edgeMarker_FDC P j z).trans hv, ?_⟩
-  rw [gafStageQ_edgeVector_FDC P j z, div_lt_iff₀ (hρ j.1)]
+  refine ⟨(gafStageQ_edgeMarker P j z).trans hv, ?_⟩
+  rw [gafStageQ_edgeVector P j z, div_lt_iff₀ (hρ j.1)]
   exact hu
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem edge_exact_marker_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem edge_exact_marker (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.edge.finite_centres.toFinset) {q : X}
     (hζ : P.edge.cutoff j.1 q ≠ 0) (hη : |P.edge.coord j.1 q| < 6 * Δ)
     (ht : P.edge.smoothing q / ρ q < 6 * Δ) :
@@ -60,7 +60,7 @@ theorem edge_exact_marker_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   obtain ⟨-, hΔ, -⟩ := C.toChain.std
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily (by linarith) (.inr (.inr j)) q hζ
-  exact C.gaf05_edge_plateau_G47 j hball hη ht
+  exact C.edge_plateau j hball hη ht
 
 end Gaf02ChainE
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollarHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainerR6A
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem range_affineSubdisk_R6A {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
+theorem range_affineSubdisk {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
     {q : C(closedDisk, M)} (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0)
     {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     IsCompact (range (affineSubdisk q 0 r)) ∧ IsPreconnected (range (affineSubdisk q 0 r)) ∧
@@ -24,7 +25,7 @@ theorem range_affineSubdisk_R6A {M : Type*} [TopologicalSpace M] {ρ : M → ℝ
   refine ⟨isCompact_range (affineSubdisk q 0 r).continuous,
     isPreconnected_range (affineSubdisk q 0 r).continuous, ?_⟩
   rintro _ ⟨z, rfl⟩
-  rw [affineSubdisk_zero_eq_MR1 hr0 hr1.le]
+  rw [affineSubdisk_zero_eq hr0 hr1.le]
   refine hneg _ ?_
   have hz : ‖(z : ℂ)‖ ≤ 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
@@ -32,15 +33,15 @@ theorem range_affineSubdisk_R6A {M : Type*} [TopologicalSpace M] {ρ : M → ℝ
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
   nlinarith
 
-theorem affineSubdisk_comp_R6A {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+theorem affineSubdisk_comp {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     affineSubdisk (f.comp q) 0 r = f.comp (affineSubdisk q 0 r) := by
   ext z
-  rw [ContinuousMap.comp_apply, affineSubdisk_zero_eq_MR1 hr0 hr1,
-    affineSubdisk_zero_eq_MR1 hr0 hr1]
+  rw [ContinuousMap.comp_apply, affineSubdisk_zero_eq hr0 hr1,
+    affineSubdisk_zero_eq hr0 hr1]
   rfl
 
-theorem convex_container_of_HC_clauses_R6A
+theorem convex_container_of_HC_clauses
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -53,10 +54,10 @@ theorem convex_container_of_HC_clauses_R6A
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -80,15 +81,15 @@ theorem convex_container_of_HC_clauses_R6A
             frontier (connectedComponentIn {x | ρ x ≤ -b} x₀) ⊆ {x | ρ x = -b} := by
   intro U δ hδ hU G ι γU q hsm hMor hbd hneg
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, -, htrim, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses_MR1 t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
+    trim_collar_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
   refine ⟨ρ₀, hρ₀, hρ₀1, fun r hr hr1 => ?_⟩
   obtain ⟨hloop, hmor, -⟩ := htrim r hr hr1
   have hr0 : 0 ≤ r := (hρ₀.trans hr).le
   refine ⟨⟨hloop, hmor⟩, ?_⟩
-  obtain ⟨hS, hSconn, hSneg⟩ := range_affineSubdisk_R6A (ρ := ρ) (q := ι.comp q) hneg hr0 hr1
-  rw [affineSubdisk_comp_R6A ι q hr0 hr1.le] at hS hSconn hSneg
+  obtain ⟨hS, hSconn, hSneg⟩ := range_affineSubdisk (ρ := ρ) (q := ι.comp q) hneg hr0 hr1
+  rw [affineSubdisk_comp ι q hr0 hr1.le] at hS hSconn hSneg
   obtain ⟨b, δ', hb, hδ', hSb, hlayer, hcomp⟩ :=
-    strictly_convex_container_R6A (postMetric F.observation t) hρ ha hcpt hcvx hS hSconn hSneg
+    strictly_convex_container (postMetric F.observation t) hρ ha hcpt hcvx hS hSconn hSneg
   exact ⟨b, δ', hb, hδ', fun z => hSb _ ⟨z, rfl⟩, hlayer, hcomp⟩
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}

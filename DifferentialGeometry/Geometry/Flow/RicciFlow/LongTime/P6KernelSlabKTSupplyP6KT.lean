@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,10 +16,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
-theorem eventSlabsDerivT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventSlabsDerivT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q tK : ℝ}
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q tK : ℝ}
     (hQ : ∀ t : ℝ, 0 ≤ t → t < tK → (ρ t ^ 2)⁻¹ ≤ Q) :
     ∀ j : Fin (F.tower.history n).eventCount,
       ((F.tower.history n).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ Q
@@ -33,9 +33,9 @@ theorem eventSlabsDerivT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metr
   refine (hTD.1 n j y t ⟨ht.1, ht2.1⟩ ((hQ t h0 ht2.2).trans_lt hR)).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _)
 
-theorem finalSlabDerivT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem finalSlabDerivT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q tK : ℝ}
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q tK : ℝ}
     (hQ : ∀ t : ℝ, 0 ≤ t → t < tK → (ρ t ^ 2)⁻¹ ≤ Q)
     (hK : (F.tower.history n).time (Fin.last (F.tower.history n).eventCount) <
       (F.tower.history n).horizon) :
@@ -52,24 +52,24 @@ theorem finalSlabDerivT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metri
   refine (hTD.2 n hK y t ⟨ht.1, ht2.1⟩ ((hQ t h0 ht2.2).trans_lt hR)).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _)
 
-theorem hslabKT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hslabKT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀)
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) (ind : ℕ → ℕ) (Qs tKo : ℕ → ℝ)
     (hQs : ∀ n, (ρ (tKo n) ^ 2)⁻¹ ≤ Qs n) :
     ∀ n (j : Fin (F.tower.history (ind n)).eventCount),
       ((F.tower.history (ind n)).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ (Qs n)
         (min ((F.tower.history (ind n)).time j.succ) (tKo n)) := fun n =>
-  eventSlabsDerivT_of_supply_P6KT hTD hC (ind n) fun _ ht0 htK =>
-    DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KS hρ hpos (hQs n) ht0 htK.le
+  eventSlabsDerivT_of_supply hTD hC (ind n) fun _ ht0 htK =>
+    DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hρ hpos (hQs n) ht0 htK.le
 
-theorem hkernelDtT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hkernelDtT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
-    (hTD : TimeDerivativeSupply_C11E F ρ Ctime) (hC : Ctime ≤ Ctime₀)
+    (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) (ind : ℕ → ℕ) (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n) (Qo tKo : ℕ → ℝ) (hQo : ∀ n, (ρ (tKo n) ^ 2)⁻¹ ≤ Qo n) :
     let K : ℕ → RetainedCoreHistory.{u} := fun n =>
-      (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
+      (F.tower.history (ind n)).rescale (c n) (hc n)
     (∀ n (j : Fin (K n).eventCount),
       ((K n).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ (c n * Qo n)
         (min ((K n).time j.succ) (tKo n / c n))) ∧
@@ -78,11 +78,11 @@ theorem hkernelDtT_of_supply_P6KT {P : OrientedThreeStage.{u}} {g : P.Metric}
           Ctime₀ (c n * Qo n) (min (K n).horizon (tKo n / c n))) := by
   intro K
   have hQ : ∀ n, ∀ t : ℝ, 0 ≤ t → t < tKo n → (ρ t ^ 2)⁻¹ ≤ Qo n :=
-    fun n _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone_P6KS hρ hpos (hQo n) ht0 htK.le
+    fun n _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hρ hpos (hQo n) ht0 htK.le
   refine ⟨fun n => ?_, fun n hfin => ?_⟩
-  · exact (F.tower.history (ind n)).eventSlabsDerivT_rescale_P6KT (hc n)
-      (eventSlabsDerivT_of_supply_P6KT hTD hC (ind n) (hQ n))
-  · exact (F.tower.history (ind n)).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
-      (fun hK => finalSlabDerivT_of_supply_P6KT hTD hC (ind n) (hQ n) hK) hfin
+  · exact (F.tower.history (ind n)).eventSlabsDerivT_rescale (hc n)
+      (eventSlabsDerivT_of_supply hTD hC (ind n) (hQ n))
+  · exact (F.tower.history (ind n)).derivativeBoundBefore_finalSlab_min_rescale (hc n)
+      (fun hK => finalSlabDerivT_of_supply hTD hC (ind n) (hQ n) hK) hfin
 
 end DifferentialGeometry.RicciFlow.LongTime

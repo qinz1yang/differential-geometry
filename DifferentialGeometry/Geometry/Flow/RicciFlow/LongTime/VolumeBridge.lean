@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,22 +11,22 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
 
-def sliceTotalVolume_S10 (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice T) : ℝ≥0∞ :=
+def sliceTotalVolume (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice T) : ℝ≥0∞ :=
   riemannianVolumeMeasure ThreeModel s.stage.Carrier s.metric univ
 
 def normalizedTotalVolume (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice T) : ℝ≥0∞ :=
   riemannianVolumeMeasure ThreeModel s.stage.Carrier s.normalizedMetric univ
 
-theorem normalizedTotalVolume_eq_S10 (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice T) :
+theorem normalizedTotalVolume_eq (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice T) :
     normalizedTotalVolume s =
-      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s := by
+      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume s := by
   have h := volume_scale_apply (I := ThreeModel) (M := s.stage.Carrier) s.time⁻¹
     (inv_pos.mpr s.positive) s.metric univ
   have hr : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hr] at h
   exact h
 
-theorem chain_telescope_S10 (v w : ℕ → ℝ≥0∞) (hw0 : ∀ i, w i ≠ 0) (hwt : ∀ i, w i ≠ ⊤)
+theorem chain_telescope (v w : ℕ → ℝ≥0∞) (hw0 : ∀ i, w i ≠ 0) (hwt : ∀ i, w i ≠ ⊤)
     (h : ∀ i, v (i + 1) * w i ≤ v i * w (i + 1)) (n : ℕ) :
     v n * w 0 ≤ v 0 * w n := by
   induction n with

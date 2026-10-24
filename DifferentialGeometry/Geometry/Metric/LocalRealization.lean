@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
+import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false

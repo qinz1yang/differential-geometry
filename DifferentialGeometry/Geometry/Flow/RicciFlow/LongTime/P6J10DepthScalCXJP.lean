@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem scalar_le_of_isRmBounded_CXJP {K₁ Qb : ℝ} (H : ObservedHistory.{u})
+theorem scalar_le_of_isRmBounded {K₁ Qb : ℝ} (H : ObservedHistory.{u})
     {a a₁ σ : Icc (0 : ℝ) H.horizon} (haσ : a ≤ σ) (ha₁σ : a₁ ≤ σ) {R : ℝ} (hR : 0 < R)
     (hK₁ : 9 * K₁ ≤ 2 * Qb) (hK₁0 : 0 ≤ K₁) {z : (H.stageAt σ).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
@@ -49,7 +49,7 @@ theorem scalar_le_of_isRmBounded_CXJP {K₁ Qb : ℝ} (H : ObservedHistory.{u})
   have e3 := mul_le_mul_of_nonneg_left hsq (by norm_num : (0 : ℝ) ≤ 3 ^ 2)
   linarith
 
-theorem hscalC_of_traced_anchor_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K₁ Qb Tx : ℝ}
+theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K₁ Qb Tx : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a a₁ σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -97,13 +97,12 @@ theorem hscalC_of_traced_anchor_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
   intro v hav hvσ hgoodV
   have hQ1 : 1 ≤ max (max M Cg) 1 := le_max_right _ _
   by_cases hva : a₁ ≤ v
-  · exact scalar_le_of_isRmBounded_CXJP H (haa₁.trans ha₁σ) ha₁σ hR hK₁ hK₁0 A A₁ hA₁ v hav hva hvσ
-  ·
-    have hva' : v ≤ a₁ := (lt_of_not_ge hva).le
+  · exact scalar_le_of_isRmBounded H (haa₁.trans ha₁σ) ha₁σ hR hK₁ hK₁0 A A₁ hA₁ v hav hva hvσ
+  · have hva' : v ≤ a₁ := (lt_of_not_ge hva).le
     have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
     let A'' := (A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ)).restrictLast
       (H.activeStage_mono hva') (H.activeStage_mono ha₁σ)
-    have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 (Cball := M) H haT hσT has seedTrace y L
+    have hceil := scalar_le_two_mul_stopped_ceiling (Cball := M) H haT hσT has seedTrace y L
       hR hgood (le_refl _) hstep hva' ha₁σ (haS.trans hav) (haL.trans hav) (by
         have : (a : ℝ) ≤ v := hav
         linarith) hanc A'' ?_ v le_rfl hva'

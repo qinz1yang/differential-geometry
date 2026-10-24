@@ -23,17 +23,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea}
-  {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 open Classical in
 theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {P J Δ : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P J Δ : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
     (hfront : u '' frontier P =
@@ -41,10 +41,10 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
     (hJ : IsPLSphere 1 J) (hJF : J ⊆ u ⁻¹' fblBd s)
     {q : (Fin 3 → ℝ) → E3} (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ)
     (hqJ : q '' stdSimplexBoundary 2 = J) (hΔP : Δ ⊆ frontier P) :
-    (∃ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 ∧
+    (∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
       u '' J ⊆ section34VertexBallImage src f₁ w) ∨
-    ∃ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
-      (B : Set E3) (β : ℝ → E3), Section34Incident w.1 s.1 ∧
+    ∃ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
+      (B : Set E3) (β : ℝ → E3), Incident w.1 s.1 ∧
       IsPLHomeomorphOn β (Icc 0 1) B ∧ B ⊆ J ∧
       B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w ∧
       ({β 0, β 1} : Set E3) ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e ∧
@@ -68,7 +68,7 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
   let g := Function.invFunOn u P
   have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
   have hright : RightInvOn g u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2
-  let I := {e : Section34EdgeIndex 𝒦 𝒦' // Section34Incident e.1 s.1}
+  let I := {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1}
   let G : I → Set E3 := fun e => g '' section34SplitDiskImage srcBd f₁ e.1
   have hmer := fun e : I => hcut.intrinsic_splitDisk_meridian hf₁ s hu hUP e.1 e.2
   have hG : ∀ i, IsPLSphere 1 (G i) := by
@@ -92,14 +92,14 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
           id '' section34SplitDiskImage srcBd f₁ i.1 :=
         image_congr fun y hy => hright (hEUP i hy)
       _ = _ := image_id _
-  have hinc : ∀ x ∈ J, ∀ e : Section34EdgeIndex 𝒦 𝒦',
-      u x ∈ section34SplitDiskImage src f₁ e → Section34Incident e.1 s.1 := by
+  have hinc : ∀ x ∈ J, ∀ e : EdgeIndex 𝒦 𝒦',
+      u x ∈ section34SplitDiskImage src f₁ e → Incident e.1 s.1 := by
     intro x hx e hxe
     by_contra he
     exact disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s e he)
       ((hinv.1 s).boundary_subset (hJF hx)) hxe
-  have hγ : ∀ x ∈ J, ∀ e : Section34EdgeIndex 𝒦 𝒦',
-      (he : Section34Incident e.1 s.1) → u x ∈ section34SplitDiskImage src f₁ e →
+  have hγ : ∀ x ∈ J, ∀ e : EdgeIndex 𝒦 𝒦',
+      (he : Incident e.1 s.1) → u x ∈ section34SplitDiskImage src f₁ e →
       x ∈ G ⟨e, he⟩ := by
     intro x hx e he hxe
     exact ((hmer ⟨e, he⟩).2.2.1).subset
@@ -168,7 +168,7 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
     exact ⟨w, i.1, B, β, hws, hβ, hBJ, hw,
       fun x hx => (hGimage i).subset ⟨x, hends hx, rfl⟩, hBE⟩
   · left
-    have hJE : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+    have hJE : ∀ e : EdgeIndex 𝒦 𝒦',
         Disjoint (u '' J) (section34SplitDiskImage src f₁ e) := by
       intro e
       apply disjoint_left.mpr

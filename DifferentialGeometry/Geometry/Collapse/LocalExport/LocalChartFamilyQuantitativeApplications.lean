@@ -34,14 +34,14 @@ theorem slim_cutoff_apply
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
     (L.slim.centre j hj).cutoff x =
       if dist x j < 10 ^ 6 * Δ * ρ j then
-        slimCutoffProfile_LC87 ((L.slim.centre j hj).coord x / (10 ^ 5 * Δ)) else 0 := by
+        slimCutoffProfile ((L.slim.centre j hj).coord x / (10 ^ 5 * Δ)) else 0 := by
   classical
   have hmem : dist x j < 10 ^ 6 * Δ * ρ j ↔ (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := by
     rw [inv_mul_lt_iff₀ (hρ j)]
     constructor <;> intro h <;> linarith
   have h := L.slim_cutoff_eq j hj
   have h2 : (L.slim.centre j hj).cutoff x = Set.indicator {y | (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ}
-      (fun y => slimCutoffProfile_LC87 ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ))) x :=
+      (fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ))) x :=
     congrFun h x
   rw [h2, indicator_apply]
   by_cases hx : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ
@@ -56,7 +56,7 @@ theorem circle_cutoff_apply
     let c := L.circle.chart j hj
     let ζ := L.circle.cutoff j
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-    ζ x = if @dist X mX.toDist x j < 200 * ρ j then circleCutoffBump_LC87 (c.coord x) else 0 := by
+    ζ x = if @dist X mX.toDist x j < 200 * ρ j then circleCutoffBump (c.coord x) else 0 := by
   classical
   have hcen := L.circle.chart_center j hj
   have h := L.circle_cutoff_eq j hj
@@ -70,7 +70,7 @@ theorem circle_cutoff_apply
     rw [inv_mul_lt_iff₀ (hρ j)]
     constructor <;> intro h <;> linarith
   rw [h']
-  change (ball c.center 200).indicator (fun y => circleCutoffBump_LC87 (c.coord y)) x = _
+  change (ball c.center 200).indicator (fun y => circleCutoffBump (c.coord y)) x = _
   rw [indicator_apply]
   by_cases hx : @dist X mX.toDist x j < 200 * ρ j
   · have hx' := hmem.mpr hx

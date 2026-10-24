@@ -27,7 +27,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem cfs20_row_CFSB
+theorem adjustment_error_budget
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -88,7 +88,7 @@ theorem cfs20_row_CFSB
             ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
               (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p v))‖) →
         ∃ hy : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (f p) ∈
-            cfs15Omega_C15 (gafCloud P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)),
+            cfs15Omega (gafCloud P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)),
           let _ := O.cs
           LinearMap.range (mvfderiv 𝓘(ℝ, E3)
               (fun q => O.ambient ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
@@ -100,7 +100,7 @@ theorem cfs20_row_CFSB
             gafStageDim st) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hL := zero_le_one.trans one_le_gafDerivativeBound
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr
   have hεa := O.eps_pos
   have hEα : E ≤ min (c / (16 * (1 + bc) * (1 + gafDerivativeBound)))
       (μr / (8 * (1 + gafDerivativeBound))) :=
@@ -114,7 +114,7 @@ theorem cfs20_row_CFSB
     (O.eps_le) hεα hsg2 hEα hHα hνc hval hrank
   dsimp only at hbud
   obtain ⟨hb1, hb2, hb3⟩ := hbud
-  have h17 := cfs17_row_CFSA P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg plane O ψ hψI
+  have h17 := perturbed_projection_estimate P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg plane O ψ hψI
     f hE0 hE hbc hL hH₀ hν p hloc hprior hf hψd (fun w => Real.sqrt (g.inner p w w))
     (fun w => Real.sqrt_nonneg _) (fun w => hder.2 p w) hnormal hpriorD
   obtain ⟨h1, h2, h3⟩ := h17
@@ -123,7 +123,7 @@ theorem cfs20_row_CFSB
     (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)), by linarith, by linarith, hb3,
     fun hpl V hV hVpos hVlow => h3 hpl μr V hV hVpos hVlow hb3⟩
 
-theorem cfs20_order_CFSB (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
+theorem three_stage_adjustment_order (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ → 0 < Ξ j Γ)
     (hΞ : ∀ j, Tendsto (Ξ j) (𝓝[>] 0) (𝓝 0)) :
     ∃ c Γ S : Fin 3 → ℝ,
       (c 1 ≤ min (3 * S 2 / 10) (min (min (c 2 / (16 * (1 + gafCutoffConstant) *
@@ -136,7 +136,7 @@ theorem cfs20_order_CFSB (Ξ : Fin 3 → ℝ → ℝ) (hΞpos : ∀ j Γ, 0 < Γ
         Ξ j (Γ j) ≤ min (c j / (16 * (1 + gafCutoffConstant) * (1 + gafDerivativeBound)))
           ((1 / 2) / (8 * (1 + gafDerivativeBound))) ∧
         0 < S j ∧ S j ≤ 1 / 2 ∧ S j ≤ Ξ j (Γ j) / 640 := by
-  obtain ⟨c, Γ, S, e, h⟩ := exists_three_stage_adjustment_choice Ξ hΞpos hΞ (fun _ => 1)
+  obtain ⟨c, Γ, S, e, h⟩ := Analysis.exists_three_stage_adjustment_choice Ξ hΞpos hΞ (fun _ => 1)
     one_pos gafCutoffConstant_nonneg gafKappa_pos (zero_le_one.trans one_le_gafDerivativeBound)
     le_rfl (fun _ => one_pos)
   obtain ⟨-, ⟨-, hc1t, hc1k, -, -⟩, ⟨-, hc0t, hc0k, -, -⟩, hstage⟩ := h

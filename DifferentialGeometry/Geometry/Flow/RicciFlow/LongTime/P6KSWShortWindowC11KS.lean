@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLate
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-def ShortSLT_C11KS (θ : ℝ) : Prop :=
+def ShortSLT (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -86,8 +87,8 @@ def ShortSLT_C11KS (θ : ℝ) : Prop :=
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS
-    {θ : ℝ} (hS : ShortSLT_C11KS.{u} θ)
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
+    {θ : ℝ} (hS : ShortSLT.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -148,7 +149,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS
   intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW
     qd hqd hslabK hderG hgrad hnc hnot
   have hslabP := K.eventSlabsDerivative_prefixAt j.castSucc (fun i hi => hslabK i hi)
-  have hncB := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ)
+  have hncB := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ)
     (a := v - θ / (K.toHistory.event j).incoming.flow.scalar v w) (t := v) U hnc
     (K.prefixAt_time_last _)
   exact hmain (K.prefixAt j.castSucc) (K.prefixAt_time_last _) (K.toHistory.event j).incoming
@@ -169,7 +170,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-def KSW_C11KS (θ₀ : ℝ) : Prop :=
+def KSW (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -258,14 +259,14 @@ def KSW_C11KS (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem ksw_of_shortSLT_C11KS {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    (hS : ShortSLT_C11KS.{u} θ₀) : KSW_C11KS.{u} θ₀ := by
+theorem ksw_of_shortSLT {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
+    (hS : ShortSLT.{u} θ₀) : KSW.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_P6L3.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, -, hζ₀, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_C11KS hS hεle κ C1 C2 hκ
+    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short hS hεle κ C1 C2 hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by
@@ -314,7 +315,7 @@ theorem ksw_of_shortSLT_C11KS {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ�
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-theorem KSW_C11KS.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW_C11KS.{u} θ₀) : KSW_C11KS.{u} θ₁ := by
+theorem KSW.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW.{u} θ₀) : KSW.{u} θ₁ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hP⟩ := h hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
@@ -334,12 +335,12 @@ theorem KSW_C11KS.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW_C11K
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-theorem window_start_le_of_buffer_C11KS {Q s a θ θa : ℝ} (hQ : 0 < Q) (hθ : θ ≤ θa)
+theorem window_start_le_of_buffer {Q s a θ θa : ℝ} (hQ : 0 < Q) (hθ : θ ≤ θa)
     (ha : θa ≤ Q * (s - a)) : a ≤ s - θ / Q := by
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
   linarith
 
-theorem tendsto_coneScale_window_C11KS {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa : 0 < θa)
+theorem tendsto_coneScale_window {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa : 0 < θa)
     (hqk : Tendsto qk atTop atTop) (hQd : ∀ m, θa ≤ Qb m * d m) :
     Tendsto (fun m => qk m * Qb m * d m) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_ (hqk.atTop_mul_const hθa)
@@ -347,18 +348,18 @@ theorem tendsto_coneScale_window_C11KS {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hQd m) hm
 
-theorem buffer_time_mono_C11KS {tf s θ θ' Q : ℝ} (hQ : 0 < Q) (hθ' : θ' ≤ θ)
+theorem buffer_time_mono {tf s θ θ' Q : ℝ} (hQ : 0 < Q) (hθ' : θ' ≤ θ)
     (h : tf ≤ s - θ / Q) : tf ≤ s - θ' / Q := by
   have := div_le_div_of_nonneg_right hθ' hQ.le
   linarith
 
-theorem exists_buffer_le_C11KS {P : ℝ → Prop} (hP : ∀ θ θ', 0 < θ' → θ' ≤ θ → P θ → P θ')
+theorem exists_buffer_le {P : ℝ → Prop} (hP : ∀ θ θ', 0 < θ' → θ' ≤ θ → P θ → P θ')
     (h : ∃ θ, 0 < θ ∧ P θ) {θa : ℝ} (hθa : 0 < θa) : ∃ θ, 0 < θ ∧ θ ≤ θa ∧ P θ := by
   obtain ⟨θ, hθ, hPθ⟩ := h
   exact ⟨min θ θa, lt_min hθ hθa, min_le_right _ _,
     hP θ _ (lt_min hθ hθa) (min_le_left _ _) hPθ⟩
 
-theorem window_depth_eq_C11KS {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
+theorem window_depth_eq {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
   rw [sub_sub_cancel]
   field_simp
 

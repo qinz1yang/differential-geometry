@@ -1,5 +1,21 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryPacketsOutBFRSeqIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Collapse.StaticRegister
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 
@@ -10,7 +26,7 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -20,9 +36,9 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
-        ∃ P : BoundaryProducerOutputs_BQ2 D, ∀ U : BoundaryThresholdsV2 D,
+        ∃ P : BoundaryProducerOutputs D, ∀ U : BoundaryThresholdsV2 D,
           ∃ T : BoundaryThresholdsV2 D,
-            BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 P.VF P.T₀_le_VF) ∧
+            BoundaryStrategyRefinesV3_BQ2 T (U.withV P.VF P.T₀_le_VF) ∧
             PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P := by
   classical
   obtain ⟨δS, hδS, a₂, ha₂, hP⟩ := lc88_boundary_packets_BFR_out_BQ_IDX4 K hK A hA
@@ -270,18 +286,18 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       ΔLow := fun st ci β₃ β₂ => max ((U.interior ϑ sh bc).ΔLow st ci β₃ β₂) (max (D0 ci.γ ci.βc
           ci.γc) (504000 * (4000 / ci.γc) ^ 2))
       errorsUp := fun st ci ex => min ((U.interior ϑ sh bc).errorsUp st ci ex) (min (S0 ci.γ ci.βc
-          ci.γc) (min (1 / 10 ^ 10) (posOr_VAL3 (ci.γc / 8000))))
+          ci.γc) (min (1 / 10 ^ 10) (posOr (ci.γc / 8000))))
       errorsUp_pos := fun st ci ex => lt_min ((U.interior ϑ sh bc).errorsUp_pos st ci ex) (lt_min
-          (S0_pos _ _ _) (lt_min (by norm_num) (posOr_pos_VAL3 _)))
+          (S0_pos _ _ _) (lt_min (by norm_num) (posOr_pos _)))
       sectionUp := fun st ci ex co => min ((U.interior ϑ sh bc).sectionUp st ci ex co) (min (T0 ci.γ
-          ci.βc ci.γc ex.β₂ ex.Δ) (min (posOr_VAL3 ((co.ε ^ 2 / 2800) ^ 2)) (posOr_VAL3 ((ci.γc /
+          ci.βc ci.γc ex.β₂ ex.Δ) (min (posOr ((co.ε ^ 2 / 2800) ^ 2)) (posOr ((ci.γc /
           4000) ^ 2 / 3780))))
       sectionUp_pos := fun st ci ex co => lt_min ((U.interior ϑ sh bc).sectionUp_pos st ci ex co)
-          (lt_min (T0_pos _ _ _ _ _) (lt_min (posOr_pos_VAL3 _) (posOr_pos_VAL3 _)))
+          (lt_min (T0_pos _ _ _ _ _) (lt_min (posOr_pos _) (posOr_pos _)))
       lfr29W := fun st ci ex co bd => min ((U.interior ϑ sh bc).lfr29W st ci ex co bd) (min
-          (posOr_VAL3 (1 / (1000000 * ex.Δ))) (posOr_VAL3 (bd.τ * ex.Δ / 1000000000)))
+          (posOr (1 / (1000000 * ex.Δ))) (posOr (bd.τ * ex.Δ / 1000000000)))
       lfr29W_pos := fun st ci ex co bd => lt_min ((U.interior ϑ sh bc).lfr29W_pos st ci ex co bd)
-          (lt_min (posOr_pos_VAL3 _) (posOr_pos_VAL3 _))
+          (lt_min (posOr_pos _) (posOr_pos _))
       endpointUp := (U.interior ϑ sh bc).endpointUp, endpointUp_pos := (U.interior ϑ sh
           bc).endpointUp_pos
       σcolUp := fun st ci ex co bd wk s => min ((U.interior ϑ sh bc).σcolUp st ci ex co bd wk s)
@@ -290,22 +306,22 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       σcolUp_pos := fun st ci ex co bd wk s => lt_min ((U.interior ϑ sh bc).σcolUp_pos st ci ex co
           bd wk s) (lt_min ha₂ (lt_min hthr (A0_pos _ _ _ _ _ _ _ _ _ _ _ _)))
       I₁ := (U.interior ϑ sh bc).I₁, I₁_pos := (U.interior ϑ sh bc).I₁_pos
-      scaleUp := fun st ci ex er => min ((U.interior ϑ sh bc).scaleUp st ci ex er) (posOr_VAL3
+      scaleUp := fun st ci ex er => min ((U.interior ϑ sh bc).scaleUp st ci ex er) (posOr
           (ci.γc / (1200000 * ex.Δ)))
       scaleUp_pos := fun st ci ex er => lt_min ((U.interior ϑ sh bc).scaleUp_pos st ci ex er)
-          (posOr_pos_VAL3 _)
+          (posOr_pos _)
       wUp := fun st ci ex er Λ => min ((U.interior ϑ sh bc).wUp st ci ex er Λ) (W0 ci.γ ci.βc ci.γc
           ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol Λ)
       wUp_pos := fun st ci ex er Λ => lt_min ((U.interior ϑ sh bc).wUp_pos st ci ex er Λ) (W0_pos _
           _ _ _ _ _ _ _ _ _ _ _ _ _)
       splitUp := fun st ci ex er sc => min ((U.interior ϑ sh bc).splitUp st ci ex er sc) (min
-          (posOr_VAL3 (er.s / 100000)) (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ) (min (B1 ci.γ ci.βc
-          ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s') (min (posOr_VAL3
+          (posOr (er.s / 100000)) (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ) (min (B1 ci.γ ci.βc
+          ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s') (min (posOr
           (1 / (100 * ex.Δ))) (BD ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s
           er.wk.b' er.wk.s' er.σcol sc.Λ sc.w)))))
       splitUp_pos := fun st ci ex er sc => lt_min ((U.interior ϑ sh bc).splitUp_pos st ci ex er sc)
-          (lt_min (posOr_pos_VAL3 _) (lt_min (BC_pos _ _ _ _ _) (lt_min (B1_pos _ _ _ _ _ _ _ _ _ _
-          _ _) (lt_min (posOr_pos_VAL3 _) (BD_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)))))
+          (lt_min (posOr_pos _) (lt_min (BC_pos _ _ _ _ _) (lt_min (B1_pos _ _ _ _ _ _ _ _ _ _
+          _ _) (lt_min (posOr_pos _) (BD_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)))))
       β₁Up := fun st ci ex er sc b => min ((U.interior ϑ sh bc).β₁Up st ci ex er sc b) (BZ ci.γ
           ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol
           sc.Λ sc.w b er.co.qs er.co.ve)
@@ -346,7 +362,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       fixed_subset := Finset.Subset.refl _,
       lpa02V_eq := fun _ _ _ => rfl }
   intro R
-  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL2
+  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hγc0 : 0 < R.later.circle.γc := R.later.γc_pos
   have hε0 : 0 < R.later.err.co.ε := R.later.ε_pos
   have hτ0 : 0 < R.later.err.bd.τ := R.later.τ_pos
@@ -356,20 +372,20 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
     R.later.ζ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hε8000 : R.later.err.co.ε < R.later.circle.γc / 8000 :=
     (R.later.ε_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans
-      (min_le_right _ _)))).trans_eq (posOr_eq_VAL3 (by positivity))
+      (min_le_right _ _)))).trans_eq (posOr_eq (by positivity))
   have hroot : 504000 * (4000 / R.later.circle.γc) ^ 2 < R.later.excl.Δ :=
     (((le_max_right _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans_lt R.later.Δ_gt
   have hτε : R.later.err.bd.τ < (R.later.err.co.ε ^ 2 / 2800) ^ 2 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
-      (min_le_left _ _))))).trans_eq (posOr_eq_VAL3 (by positivity))
+      (min_le_left _ _))))).trans_eq (posOr_eq (by positivity))
   have hτγc : R.later.err.bd.τ < (R.later.circle.γc / 4000) ^ 2 / 3780 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
-      (min_le_right _ _))))).trans_eq (posOr_eq_VAL3 (by positivity))
+      (min_le_right _ _))))).trans_eq (posOr_eq (by positivity))
   have hΛγc : R.later.scale.Λ < R.later.circle.γc / (1200000 * R.later.excl.Δ) :=
-    (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (posOr_eq_VAL3 (by positivity))
+    (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (posOr_eq (by positivity))
   have hβ1 : closedβV3 R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [closedβV3]
   have hβ2 : closedβV3 R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [closedβV3]
   have hβ3 : closedβV3 R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [closedβV3]
@@ -377,16 +393,16 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
     (R.later.b_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))))).trans_eq
-      (posOr_eq_VAL3 (by positivity))
+      (posOr_eq (by positivity))
   have h1 : C1 R.later.circle.γ := ⟨R.later.γ_pos, R.later.γ_lt.trans_le
     (((min_le_right _ _).trans (min_le_right _ _)).trans (by norm_num))⟩
   have h2 : C2 R.later.circle.γ R.later.circle.βc R.later.circle.γc := ⟨h1, R.later.βc_pos,
-      R.later.βc_lt_γc_VAL2, hγc0,
+      R.later.βc_lt_γc, hγc0,
     R.later.γc_lt.trans_le (min_le_right _ _)⟩
   have h3 : C3 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       := ⟨h2, R.later.β₂_pos,
     (R.later.β₂_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _))).le,
-    R.later.β₂_lt_audit_VAL2.trans (by norm_num), R.later.hundred_div_β₂_lt_Δ_VAL2,
+    R.later.β₂_lt_audit.trans (by norm_num), R.later.hundred_div_β₂_lt_Δ,
     (((le_max_left _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans R.later.Δ_gt.le⟩
   have h4 : C4 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
@@ -394,25 +410,25 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       R.later.err.wk.b' R.later.err.wk.s' := ⟨h3, ⟨R.later.qe_pos,
     (R.later.qe_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
-    R.later.qe_lt_one_VAL2, hε0, hε10.trans (by norm_num), R.later.μ_pos,
+    R.later.qe_lt_one, hε0, hε10.trans (by norm_num), R.later.μ_pos,
     (R.later.μ_lt_VAL2.trans (by norm_num)).le, hτ0,
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
-    c14_tau_sqrt_FAM2b hε0 hτ0.le hτε, (hε10.trans (by norm_num)).le, R.later.μ_lt_VAL2.le⟩,
-    R.later.s_pos, R.later.s_lt_audit_VAL2.trans (by norm_num), R.later.s_lt_b'_VAL2,
-    R.later.s_lt_s'_VAL2,
+    sqrt_lt_of_lt_sq_div hε0 hτ0.le hτε, (hε10.trans (by norm_num)).le, R.later.μ_lt_VAL2.le⟩,
+    R.later.s_pos, R.later.s_lt_audit.trans (by norm_num), R.later.s_lt_b',
+    R.later.s_lt_s',
     (R.later.b'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).trans_eq
-      (posOr_eq_VAL3 (by positivity)),
+      (posOr_eq (by positivity)),
     (R.later.s'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).trans_eq
-      (posOr_eq_VAL3 (by positivity)),
+      (posOr_eq (by positivity)),
     (R.later.b'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _
         _)))).trans_eq
-      (posOr_eq_VAL3 (by positivity)),
+      (posOr_eq (by positivity)),
     (R.later.s'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _
         _)))).trans_eq
-      (posOr_eq_VAL3 (by positivity))⟩
+      (posOr_eq (by positivity))⟩
   have hσlt := R.later.σcol_lt
   have h5 : C5 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
@@ -430,7 +446,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       rw [lt_div_iff₀ (by positivity)]
       nlinarith only [h],
     (R.later.regScale_100.trans (by norm_num)).le,
-    c14_staged_budget_FAM2b hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
+    c14_staged_budget hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
     R.later.lfr29_Λ.trans_eq (by norm_num), R.later.regScale_100.le⟩
   have h6 : C6 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
@@ -444,7 +460,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
       R.later.split.b R.later.err.co.qs R.later.err.co.ve := ⟨h6, ⟨R.later.b_pos,
     (hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))).trans_eq
-      (posOr_eq_VAL3 (by have := R.later.s_pos; positivity)),
+      (posOr_eq (by have := R.later.s_pos; positivity)),
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_left _ _)))),
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
@@ -455,22 +471,22 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       exact (lt_inv_comm₀ (by positivity) hb0).mpr hb',
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))))⟩,
-    R.later.qs_pos, R.later.qs_le_hundredth_VAL2, R.later.ve_pos⟩
+    R.later.qs_pos, R.later.qs_le_hundredth, R.later.ve_pos⟩
   have h8 : C8 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
       R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
-    hβ1 ▸ R.later.β₁_lt_β₂_VAL2.trans (R.later.β₂_lt_audit_VAL2.trans (by norm_num)),
+    hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_audit.trans (by norm_num)),
     hβ3 ▸ (R.later.β₃_lt.trans_le (min_le_right _ _)).le⟩,
-    hβ1 ▸ R.later.β₁_lt_ζ_VAL2, hζ10.trans (by norm_num), R.later.ε₀_pos⟩
+    hβ1 ▸ R.later.β₁_lt_ζ, hζ10.trans (by norm_num), R.later.ε₀_pos⟩
   have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
       R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
-      ⟨R.later.T₀_pos_VAL2,
+      ⟨R.later.T₀_pos,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
     R.later.e₀_pos, R.later.e₀_lt_VAL2⟩
   have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
@@ -478,7 +494,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
       R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax
-      R.cuspQuality := ⟨h9, R.later.Lmax_pos_VAL2, R.cuspQuality_pos⟩
+      R.cuspQuality := ⟨h9, R.later.Lmax_pos, R.cuspQuality_pos⟩
   have eER : ER R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
@@ -552,7 +568,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
   rw [eER, eLZ, eDD, eV]
   exact hOut
 
-theorem exists_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -562,20 +578,20 @@ theorem exists_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
-        ∃ P : BoundaryProducerOutputs_BQ2 D, ∀ U : BoundaryThresholdsV2 D,
+        ∃ P : BoundaryProducerOutputs D, ∀ U : BoundaryThresholdsV2 D,
           PartialBoundaryThresholdValidityV3_BQ2 K D U →
           ∃ T : BoundaryThresholdsV2 D,
-            BoundaryStrategyRefinesV3_BQ2 T (U.withV_BQ2 P.VF P.T₀_le_VF) ∧
+            BoundaryStrategyRefinesV3_BQ2 T (U.withV P.VF P.T₀_le_VF) ∧
             PartialBoundaryThresholdValidityV3_BQ2 K D T ∧
             PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P := by
-  obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_realization_core_BQ3 K hK A hA
+  obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_realization_core K hK A hA
   refine ⟨δS, hδS, fun D hD W _ g B hs => ?_⟩
   obtain ⟨P, hP⟩ := h D hD W g B hs
   refine ⟨P, fun U hv => ?_⟩
   obtain ⟨T, hT, hF⟩ := hP U
-  exact ⟨T, hT, hv.of_withV_refines_BQ2 hT, hF⟩
+  exact ⟨T, hT, hv.of_withV_refines hT, hF⟩
 
-theorem exists_sourced_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_sourced_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -583,18 +599,18 @@ theorem exists_sourced_boundary_sequence_supply_BQ3 (K : ℕ) (hK : 10 ≤ K) (A
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
-        ∃ P : BoundaryProducerOutputs_BQ2 (boundaryEarlyDataSrc_BQ2 K δ hδ),
-        ∃ T : BoundaryThresholdsV2 (boundaryEarlyDataSrc_BQ2 K δ hδ),
-          PartialBoundaryThresholdValidityV3_BQ2 K (boundaryEarlyDataSrc_BQ2 K δ hδ) T ∧
+        ∃ P : BoundaryProducerOutputs (boundaryEarlyDataSrc K δ hδ),
+        ∃ T : BoundaryThresholdsV2 (boundaryEarlyDataSrc K δ hδ),
+          PartialBoundaryThresholdValidityV3_BQ2 K (boundaryEarlyDataSrc K δ hδ) T ∧
           PartialBoundaryFamilyAtSeqV3_BQ2 K A W g B T P := by
-  obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_supply_BQ3 K hK A hA
-  obtain ⟨δB, hδB, hsrc⟩ := exists_sourced_boundaryEarlyData_BQ2 K
+  obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_supply K hK A hA
+  obtain ⟨δB, hδB, hsrc⟩ := exists_sourced_boundaryEarlyData K
   refine ⟨min δS δB, lt_min hδS hδB, fun W _ g B hs => ?_⟩
-  obtain ⟨P, hP⟩ := h (boundaryEarlyDataSrc_BQ2 K _ (lt_min hδS hδB)) (min_le_left _ _) W g B hs
+  obtain ⟨P, hP⟩ := h (boundaryEarlyDataSrc K _ (lt_min hδS hδB)) (min_le_left _ _) W g B hs
   obtain ⟨T, -, hv, hF⟩ := hP _ (hsrc _ (lt_min hδS hδB) (min_le_right _ _))
   exact ⟨P, T, hv, hF⟩
 
-theorem exists_realized_boundaryRegister_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_realized_boundaryRegister (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -602,18 +618,18 @@ theorem exists_realized_boundaryRegister_BQ3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
-        ∃ T : BoundaryThresholdsV2 (boundaryEarlyDataSrc_BQ2 K δ hδ),
-          PartialBoundaryThresholdValidityV3_BQ2 K (boundaryEarlyDataSrc_BQ2 K δ hδ) T ∧
-          ∃ R : BoundaryRegisterV2 (boundaryEarlyDataSrc_BQ2 K δ hδ) T, ∃ N : ℕ, R.tail ≤ N ∧
+        ∃ T : BoundaryThresholdsV2 (boundaryEarlyDataSrc K δ hδ),
+          PartialBoundaryThresholdValidityV3_BQ2 K (boundaryEarlyDataSrc K δ hδ) T ∧
+          ∃ R : BoundaryRegisterV2 (boundaryEarlyDataSrc K δ hδ) T, ∃ N : ℕ, R.tail ≤ N ∧
             ∀ n : ℕ, N ≤ n →
               ∃ Pk : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ (n + 1))
-                (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+                (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
                   R.cuspQuality), Pk.cusp = B n := by
-  obtain ⟨δ, hδ, h⟩ := exists_sourced_boundary_sequence_supply_BQ3 K hK A hA
+  obtain ⟨δ, hδ, h⟩ := exists_sourced_boundary_sequence_supply K hK A hA
   refine ⟨δ, hδ, fun W _ g B hs => ?_⟩
   obtain ⟨P, T, hv, hF⟩ := h W g B hs
   obtain ⟨R⟩ := exists_boundaryRegisterV2 _ T
-  obtain ⟨N, hN, -, hn⟩ := hF.exists_tail_BQ2 R
+  obtain ⟨N, hN, -, hn⟩ := hF.exists_tail R
   exact ⟨T, hv, R, N, hN, hn⟩
 
 end DifferentialGeometry.Geometry.Collapse

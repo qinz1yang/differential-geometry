@@ -202,7 +202,7 @@ theorem neckPreservesAt_flipNeck_iff {W : CompactCarrier.{u}}
     rw [map_zero]
   rw [hp', neckPreservesAt_iff hp]
   have hcard : Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := by
-    rw [finrank_neckSpace, Fintype.card_fin]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace, Fintype.card_fin]
   by_cases hdet : 0 < LinearMap.det F.toLinearMap
   · have hmap : Orientation.map (Fin 3) (neckFlipEquiv F).toLinearEquiv neckSpaceOrientation =
         neckSpaceOrientation := by

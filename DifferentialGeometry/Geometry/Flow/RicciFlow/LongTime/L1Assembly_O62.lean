@@ -17,9 +17,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_pos_le_fin_O62 {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i) :
+theorem exists_pos_le_fin {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i) :
     ∃ a : ℝ, 0 < a ∧ ∀ i, a ≤ f i := by
-  obtain ⟨a, ha, hle⟩ := exists_pos_le_forall_le_O58 n
+  obtain ⟨a, ha, hle⟩ := exists_pos_le_forall_le n
     (fun j _ => if h : j < n then f ⟨j, h⟩ else 1)
     (fun j _ => by
       split_ifs
@@ -28,9 +28,9 @@ theorem exists_pos_le_fin_O62 {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i
   refine ⟨a, ha, fun i => ?_⟩
   simpa [i.2] using hle i.1 i.2.le
 
-theorem L1_O62 :
+theorem near_isometry_rigidity :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-      (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
+      (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
       ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
       ∃ R θ δ : ℝ, 0 < R ∧ 0 < θ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
         O ⊆ riemannianBallOf H.metric o R ∧
@@ -38,15 +38,15 @@ theorem L1_O62 :
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ U →
           Set.InjOn Ψ U →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            ckErr_O19 H H.metric 1 Ψ j p < δ) →
+            ckErr H H.metric 1 Ψ j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε Ψ ∧
+          CkCloseInAtlas A D2 k ε Ψ ∧
           O ⊆ Ψ '' (U : Set H.Carrier) ∧
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (Function.invFunOn Ψ U) O ∧
           (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn Ψ U p) < ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε (Function.invFunOn Ψ U) := by
+          CkCloseInAtlas A D2 k ε (Function.invFunOn Ψ U) := by
   intro H o A D2 hD2 hD2A k ρ ε hρ hε
   have : LocallyCompactSpace H.Carrier :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) H.Carrier
@@ -63,13 +63,13 @@ theorem L1_O62 :
   set R : ℝ := max r 1 with hRdef
   have hR : 0 < R := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hD2R : D2 ⊆ riemannianBallOf H.metric o R := by
-    rw [hball]; exact hr.trans (Metric.ball_subset_ball (le_max_left _ _))
+    rw [hball]; exact hr.trans (_root_.Metric.ball_subset_ball (le_max_left _ _))
   have hW : IsOpen (riemannianBallOf H.metric o (2 * R)) := by
     rw [hball]; exact Metric.isOpen_ball
   have hW' : IsOpen (riemannianBallOf H.metric o R) := by
     rw [hball]; exact Metric.isOpen_ball
   have hWW : riemannianBallOf H.metric o R ⊆ riemannianBallOf H.metric o (2 * R) := by
-    rw [hball, hball]; exact Metric.ball_subset_ball (by linarith)
+    rw [hball, hball]; exact _root_.Metric.ball_subset_ball (by linarith)
   have hKc : ∀ i : Fin A.n, IsCompact (Metric.closedBall (extChartAt (𝓡 3) (A.ctr i) (A.ctr i))
       (A.rad i) ∩ (extChartAt (𝓡 3) (A.ctr i)).symm ⁻¹' D2) := fun i =>
     (isCompact_closedBall _ _).of_isClosed_subset
@@ -83,9 +83,9 @@ theorem L1_O62 :
       (extChartAt (𝓡 3) (A.ctr i)).symm ⁻¹' riemannianBallOf H.metric o R :=
     fun i x hx => hD2R hx.2
   choose δi hδi θi hθi Ni hNo hKN hNt hstep using fun i : Fin A.n =>
-    chart_step_O62 H (A.ctr i) hW hW' hWW (hKc i) (hKct i) (hKW i) k hε
-  obtain ⟨δ, hδ, hδle⟩ := exists_pos_le_fin_O62 δi hδi
-  obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_le_fin_O62 θi hθi
+    chart_step H (A.ctr i) hW hW' hWW (hKc i) (hKct i) (hKW i) k hε
+  obtain ⟨δ, hδ, hδle⟩ := exists_pos_le_fin δi hδi
+  obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_le_fin θi hθi
   refine ⟨R, min ρ θ₀, δ, hR, lt_min hρ hθ₀, hδ, k + 2,
     riemannianBallOf H.metric o R ∩ ⋃ i, ((extChartAt (𝓡 3) (A.ctr i)).source ∩
       extChartAt (𝓡 3) (A.ctr i) ⁻¹' Ni i),
@@ -124,9 +124,9 @@ theorem L1_O62 :
     rw [h2, riemannianEDistOf_comm] at h
     exact h.trans_le (ENNReal.ofReal_le_ofReal (min_le_left _ _))
 
-theorem hps01_O62 :
+theorem exists_near_isometry_inverse :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-    (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
+    (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
     ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
     ∃ R θ δ : ℝ, 0 < R ∧ 0 < θ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
       O ⊆ riemannianBallOf H.metric o R ∧
@@ -137,16 +137,16 @@ theorem hps01_O62 :
         riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-          ckErr_O19 H H'.metric 1 f j p < δ) →
+          ckErr H H'.metric 1 f j p < δ) →
         (∀ p ∈ riemannianBallOf H.metric o R,
           riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
         (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
-        CkCloseInAtlas_CX3 A D2 k ε (fun p => e.symm (f p)) ∧
+        CkCloseInAtlas A D2 k ε (fun p => e.symm (f p)) ∧
         e '' O ⊆ f '' (U : Set H.Carrier) ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn f U (e p)) O ∧
         (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn f U (e p)) <
           ENNReal.ofReal ρ) ∧
-        CkCloseInAtlas_CX3 A D2 k ε (fun p => Function.invFunOn f U (e p)) :=
-  hps01_of_single_O26 L1_O62
+        CkCloseInAtlas A D2 k ε (fun p => Function.invFunOn f U (e p)) :=
+  of_single near_isometry_rigidity
 
 end DifferentialGeometry.RicciFlow.LongTime

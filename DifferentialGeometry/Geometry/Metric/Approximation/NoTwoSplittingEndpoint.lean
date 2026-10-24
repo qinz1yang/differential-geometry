@@ -24,7 +24,7 @@ theorem exists_nearby_endpoint_of_no_two_splitting
     (hlarge : ∃ a b : Y, 500 * Δ < dist a b) :
     (∃ C : ℝ, 500 * Δ < C ∧ ∃ f : Y ≃ᵢ Icc (0 : ℝ) C, (f q).val < Δ / 2) ∨
       (∃ f : Y ≃ᵢ Ici (0 : ℝ), (f q).val < Δ / 2) :=
-  exists_nearby_endpoint_of_no_plane_approximation F hβ₂ hβ₂small hΔ he
+  exists_interval_or_ray_of_no_plane_approximation F hβ₂ hβ₂small hΔ he
     (fun ⟨G⟩ => hno (hasEuclideanSplitting_two_of_plane_approximation.{u, v} G))
     (Metric.arbitrarily_short_curves_of_metric_segments hsegments) hcomp hdim hlarge
 

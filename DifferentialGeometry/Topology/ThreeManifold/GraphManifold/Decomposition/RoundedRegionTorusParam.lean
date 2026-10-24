@@ -57,22 +57,6 @@ theorem proj_mem_of_mem_projOpens {G : Set R.Base} {hG : IsOpen G} {x : R.domain
   rw [← this]
   exact hz
 
-theorem exists_isolating_open_levelTorus (c : ConnectedComponents R.BaseLevel) :
-    ∃ V₀ : Set W.Carrier, IsOpen V₀ ∧ R.levelTorus c ⊆ V₀ ∧
-      ∀ x ∈ V₀ ∩ R.domain, R.roundedFunction x = 0 → x ∈ R.levelTorus c := by
-  obtain ⟨G, hG, hGeq⟩ := R.exists_isOpen_inter_level_eq_levelCircle c
-  refine ⟨R.projOpens G hG, (R.projOpens G hG).isOpen, ?_, ?_⟩
-  · rintro _ ⟨y, hy, rfl⟩
-    refine ⟨y, ?_, rfl⟩
-    rw [← hGeq] at hy
-    exact hy.1
-  · rintro x ⟨hxO, hxd⟩ h0
-    have hG' := R.proj_mem_of_mem_projOpens (x := ⟨x, hxd⟩) hxO
-    have hl : R.rounding (R.proj ⟨x, hxd⟩) = 0 := (R.roundedFunction_apply ⟨x, hxd⟩).symm.trans h0
-    refine ⟨⟨x, hxd⟩, ?_, rfl⟩
-    rw [← hGeq]
-    exact ⟨hG', hl⟩
-
 theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.Carrier)
     (hV : IsOpen V) (hTV : R.levelTorus c ⊆ V) :
     ∃ (δ : ℝ) (_ : 0 < δ) (T : TorusSeam W), T.collar.target ⊆ V ∩ R.domain ∧
@@ -265,6 +249,30 @@ theorem exists_levelTorus_seam (c : ConnectedComponents R.BaseLevel) (V : Set W.
   · have hfun : (fun t => T.collar (t, 0)) = Subtype.val ∘ e := funext hzero
     rw [hfun, range_comp, hre, himage]
   · rw [hval p hp, zero_add]
+
+theorem exists_isolating_open_levelTorus (c : ConnectedComponents R.BaseLevel) :
+    ∃ V₀ : Set W.Carrier, IsOpen V₀ ∧ R.levelTorus c ⊆ V₀ ∧
+      ∀ x ∈ V₀ ∩ R.domain, R.roundedFunction x = 0 → x ∈ R.levelTorus c := by
+  obtain ⟨δ, hδ, T, hT, hrange, hval⟩ :=
+    R.exists_levelTorus_seam c univ isOpen_univ (subset_univ _)
+  refine ⟨T.collar.target, T.collar.open_target, ?_, ?_⟩
+  · rw [← hrange]
+    rintro _ ⟨t, rfl⟩
+    exact T.collar.map_source (T.source_eq ▸ by simp [signedCollarSource])
+  · intro x ⟨hxV, _⟩ hzero
+    let p := T.collar.invFun x
+    have hp : p = (p.1, p.2) := rfl
+    have hsrc : p ∈ signedCollarSource :=
+      T.source_eq ▸ T.collar.map_target' hxV
+    have hxeq : T.collar p = x := T.collar.right_inv' hxV
+    have hv := hval p hsrc
+    rw [hxeq] at hv
+    have hs : p.2 = 0 := by nlinarith
+    rw [← hrange]
+    refine ⟨p.1, ?_⟩
+    rw [← hxeq]
+    rw [hp]
+    simp [hs]
 
 end CircleRegion
 

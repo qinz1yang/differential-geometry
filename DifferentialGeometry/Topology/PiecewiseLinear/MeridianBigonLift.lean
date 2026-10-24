@@ -2,6 +2,7 @@ import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+import DifferentialGeometry.Topology.Covering.CircleLift
 
 open Set Topology
 
@@ -10,18 +11,19 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem exists_real_circle_lift_of_nullhomotopic {X : Type*} [TopologicalSpace X]
     {g : C(X, loopCircle)} (hg : g.Nullhomotopic) :
     ∃ l : C(X, ℝ), ∀ x, (l x : loopCircle) = g x := by
-  obtain ⟨y, ⟨H⟩⟩ := hg
-  obtain ⟨a, ha⟩ := QuotientAddGroup.mk_surjective y
-  have hcov : IsCoveringMap (fun t : ℝ => (t : loopCircle)) :=
-    AddCircle.isCoveringMap_coe (1 : ℝ)
-  have hzero : ∀ x, H.symm (0, x) = ((ContinuousMap.const X a) x : loopCircle) := by
-    intro x
-    exact (H.symm.apply_zero x).trans ha.symm
-  let L := hcov.liftHomotopy H.symm.toContinuousMap (ContinuousMap.const X a) hzero
-  refine ⟨⟨fun x => L (1, x), L.continuous.comp (continuous_const.prodMk continuous_id)⟩, ?_⟩
-  intro x
-  exact (congrFun (hcov.liftHomotopy_lifts H.symm.toContinuousMap
-    (ContinuousMap.const X a) hzero) (1, x)).trans (H.symm.apply_one x)
+  let d : C(AddCircle (1 : ℝ), Circle) :=
+    ⟨AddCircle.diffeomorphCircle, AddCircle.diffeomorphCircle.continuous⟩
+  obtain ⟨l, hl⟩ := ContinuousMap.exists_real_lift_of_nullhomotopic (d.comp g) (hg.comp_right d)
+  refine ⟨⟨fun x => l x / (2 * Real.pi), l.continuous.div_const _⟩, fun x => ?_⟩
+  have hx := hl x
+  have hpi : 2 * Real.pi ≠ 0 := by positivity
+  have harg : 2 * Real.pi * (l x / (2 * Real.pi)) = l x := by field_simp
+  change ((l x / (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) = g x
+  apply AddCircle.diffeomorphCircle.injective
+  change AddCircle.diffeomorphCircle ((l x / (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) =
+    AddCircle.diffeomorphCircle (g x)
+  rw [AddCircle.diffeomorphCircle_apply_coe, harg]
+  exact hx
 
 theorem IsCylindricalDiagram.exists_meridian_height_lift_of_nullhomotopic
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

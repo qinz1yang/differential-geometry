@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A12GapTopV7C11G7
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M}
 
-theorem SpatialCanonicalWitness.alternative_monoEps_neck_C11G7B {eps eps' C1 C2 : ℝ} {x : M}
+theorem SpatialCanonicalWitness.alternative_monoEps_neck {eps eps' C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
     {nk' : SpatialLocalNeck g eps' x W.domain.carrier}
     (h : (W.monoEps heps hsmall).alternative = SpatialCanonicalAlternative.neck nk') :
@@ -55,29 +57,29 @@ universe u
 
 theorem strongCanonicalSupplyV2_monoEps_C11G7B {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 C1' C2' : ℝ}
-    (h : StrongCanonicalSupplyV2_C11E F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
+    (h : strongCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    StrongCanonicalSupplyV2_C11E F ρ ε' C1' C2' := by
-  refine strongCanonicalSupplyV2_mono_C12X ?_ h1 h2
+    strongCanonicalSupply F ρ ε' C1' C2' := by
+  refine strongCanonicalSupply_mono ?_ h1 h2
   obtain ⟨T, hT⟩ := h
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hWc, hWn⟩ := hT s hs x hR
   refine ⟨W.monoEps hε hsmall, hWc.mono_eps hε hsmall hε hsmall, fun nk' heq => ?_⟩
-  obtain ⟨nk, hnk, -⟩ := W.alternative_monoEps_neck_C11G7B hε hsmall heq
+  obtain ⟨nk, hnk, -⟩ := W.alternative_monoEps_neck hε hsmall heq
   obtain ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS⟩⟩ := hWn nk hnk
   exact ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS.mono hε hsmall⟩⟩
 
-theorem fineRatio_mem_C11G7B {Γ Γf : ClosedBirthConstants} (hfine : FineOf_C11G2.{u} Γf Γ) :
+theorem fineRatio_mem {Γ Γf : ClosedBirthConstants} (hfine : FineOf.{u} Γf Γ) :
     0 < Γf.epsilon / Γ.epsilon ∧ Γf.epsilon / Γ.epsilon ≤ 1 / 2 := by
   have h0 := Γ.epsilon_pos
   refine ⟨div_pos Γf.epsilon_pos h0, ?_⟩
   rw [div_le_iff₀ h0]
-  have h1 := p6FineEta_le_C11GT6 Γ.epsilon
+  have h1 := p6FineEta_le Γ.epsilon
   linarith [hfine.1]
 
-theorem noncollapsed_coarsen_a3_C11G7B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem noncollapsed_coarsen_a3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Γ Γf : ClosedBirthConstants}
-    (hfine : FineOf_C11G2.{u} Γf Γ) {κ : ℝ → ℝ} (hκ : ∀ t, 0 < κ t) (hκanti : Antitone κ)
+    (hfine : FineOf.{u} Γf Γ) {κ : ℝ → ℝ} (hκ : ∀ t, 0 < κ t) (hκanti : Antitone κ)
     (hnc : ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
       (F.tower.history n).NoncollapsedBefore (κ t) Γf.epsilon t) :
     (∀ t, 0 < κ t * (Γf.epsilon / Γ.epsilon) ^ 3) ∧
@@ -85,10 +87,10 @@ theorem noncollapsed_coarsen_a3_C11G7B {P : OrientedThreeStage.{u}} {g : P.Metri
       ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
         (F.tower.history n).NoncollapsedBefore (κ t * (Γf.epsilon / Γ.epsilon) ^ 3)
           Γ.epsilon t := by
-  have hc3 : 0 < (Γf.epsilon / Γ.epsilon) ^ 3 := pow_pos (fineRatio_mem_C11G7B hfine).1 3
+  have hc3 : 0 < (Γf.epsilon / Γ.epsilon) ^ 3 := pow_pos (fineRatio_mem hfine).1 3
   exact ⟨fun t => mul_pos (hκ t) hc3,
     fun a b hab => mul_le_mul_of_nonneg_right (hκanti hab) hc3.le,
-    fun n t ht => noncollapsedBefore_coarsen_C11G7 _ (hκ t).le Γf.epsilon_pos
+    fun n t ht => noncollapsedBefore_coarsen _ (hκ t).le Γf.epsilon_pos
       hfine.epsilon_le (hnc n t ht)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -15,7 +15,7 @@ open Classical in
 theorem compactDualCutBoundary_splitDisk_eq_inter_frontier
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (e : Section34CompactEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.splitDisk e) =
       compactDualSplitDisk M K hKM e ∩ frontier (compactDualNeighborhood M K) := by
   let L := restrict K (section34CompactGraphSkeleton K)
@@ -44,7 +44,7 @@ open Classical in
 theorem compactDualSplitDisk_inter_residual_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (e : Section34CompactEdgeIndex K K) (s : Finset E3) :
+    (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K) (s : Finset E3) :
     compactDualSplitDisk M K hKM e ∩ compactDualResidualCell M K s ⊆
       compactDualCutBoundary M K hKM (.splitDisk e) := by
   have havoid : compactDualResidualCell M K s ⊆
@@ -62,8 +62,8 @@ theorem compactDualSplitDisk_inter_cell_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (e : Section34CompactEdgeIndex K K)
-    (l : Section34CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
+    (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K)
+    (l : CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
     (hne : .splitDisk e ≠ l) :
     compactDualSplitDisk M K hKM e ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.splitDisk e) ∪ compactDualCutBoundary M K hKM l := by
@@ -73,7 +73,7 @@ theorem compactDualSplitDisk_inter_cell_subset_boundary
   | tetraBall t => simp [section34BoundedDim] at hl
   | splitDisk f =>
     exact (Set.disjoint_left.mp (disjoint_compactDualSplitDisk M K hKM e f
-      (fun h => hne (congrArg Section34BoundedLabel.splitDisk h))) hx.1 hx.2).elim
+      (fun h => hne (congrArg BoundedLabel.splitDisk h))) hx.1 hx.2).elim
   | faceDisk s =>
     exact Or.inl (compactDualSplitDisk_inter_residual_subset_boundary M K hM hKM hint e s.1 hx)
   | patch p =>

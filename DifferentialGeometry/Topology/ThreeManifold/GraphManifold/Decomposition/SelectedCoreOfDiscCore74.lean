@@ -85,7 +85,7 @@ variable {EB F : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type} [TopologicalSpace N] [T2Space N] [ChartedSpace E3 N]
 
 omit [CompactSpace B] [ConnectedSpace B] [T2Space N] in
-theorem discCore_isManifold_R74
+theorem discCore_isManifold
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T) :
     let := discCoreChartedSpace D hd T hT
@@ -104,7 +104,7 @@ def SolidParam74.ofDiscCore74 {A : Set X}
     (Ψ : PartialDiffeomorph I3 I3 X N ∞) (hAs : A ⊆ Ψ.source)
     (hA : Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T}) : SolidParam74.{0, 0} A :=
   letI := discCoreChartedSpace D hd T hT
-  haveI := discCore_isManifold_R74 D hd T hT
+  haveI := discCore_isManifold D hd T hT
   letI := morseHalfSpaceEuclideanChartedSpace 2
     {x : N // ‖(D.symm x).2‖ ≤ T}
   haveI : IsManifold (𝓡∂ 3) ∞ {x : N // ‖(D.symm x).2‖ ≤ T} :=
@@ -117,7 +117,7 @@ def SolidParam74.ofDiscCore74 {A : Set X}
     ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 3)
       {x : N // ‖(D.symm x).2‖ ≤ T}
   haveI : ConnectedSpace {x : N // ‖(D.symm x).2‖ ≤ T} :=
-    connectedSpace_discCore_R74 D hT.le
+    connectedSpace_discCore D hT.le
   { Piece := {x : N // ‖(D.symm x).2‖ ≤ T}
     param := fun y => Ψ.symm y.1
     embedding :=
@@ -126,7 +126,7 @@ def SolidParam74.ofDiscCore74 {A : Set X}
         (morseHalfSpaceHomeomorphism 2)
         (morseEuclideanCoordinates 2)
         (morseHalfSpaceHomeomorphism_model 2) I3).mpr
-        (discCore_comp_isSmoothEmbedding_R74 D hd T hT Ψ (by
+        (discCore_comp_isSmoothEmbedding D hd T hT Ψ (by
           intro y hy
           obtain ⟨a, ha, rfl⟩ : y ∈ Ψ '' A := by rw [hA]; exact hy
           exact Ψ.map_source (hAs ha)))

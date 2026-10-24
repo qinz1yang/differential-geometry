@@ -15,23 +15,23 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
-attribute [local instance] loopMS3_FXC2
+attribute [local instance] loop
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem slim_multiplicity_const_ge_FXC2 :
+theorem slim_multiplicity_const_ge :
     (4000000 : ℝ) ≤ modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
       modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
   have hq : (0 : ℝ) ≤ 1 / 2000000 := by norm_num
   have hω := euclideanUnitBallVolume_pos 3
-  have hlow := euclid_le_modelVolume_neg_sq_three_FXC1 hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
+  have hlow := euclid_le_modelVolume_neg_sq_three hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
   have hup := modelVolume_neg_sq_three_le hq (R := 1 / 3) (by norm_num)
   have hexp : Real.exp (2 * (1 / 2000000) * (1 / 3)) < 2 :=
     lt_of_le_of_lt (Real.exp_le_exp.mpr (by norm_num)) exp_half_lt_two
   have hpos : 0 < modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) :=
-    lt_of_lt_of_le (by positivity) (euclid_le_modelVolume_neg_sq_three_FXC1 hq (R := 1 / 3)
+    lt_of_lt_of_le (by positivity) (euclid_le_modelVolume_neg_sq_three hq (R := 1 / 3)
       (by norm_num))
   rw [le_div_iff₀ hpos]
   have h1 : modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) ≤
@@ -45,37 +45,37 @@ theorem slim_multiplicity_const_ge_FXC2 :
         nlinarith
     _ ≤ _ := hlow
 
-def loopPt_FXC2 (ℓ : ℝ) (z : S2) (t : ℝ) : SphereLoop_FXC2 := loopCoverS_FXC2 ℓ 0 (z, t)
+def loopPt (ℓ : ℝ) (z : S2) (t : ℝ) : SphereLoop := loopCoverS ℓ 0 (z, t)
 
-theorem loopCoverS_base_FXC2 (ℓ a : ℝ) (z : S2) :
-    loopCoverS_FXC2 ℓ a (z, 0) = loopPt_FXC2 ℓ z a := by
+theorem loopCoverS_base (ℓ a : ℝ) (z : S2) :
+    loopCoverS ℓ a (z, 0) = loopPt ℓ z a := by
   refine Prod.ext rfl ?_
   change (((0 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) = (((a + 0) / ℓ : ℝ) : AddCircle (1 : ℝ))
   rw [zero_add, add_zero]
 
-def loopCentre_FXC2 (ℓ : LoopLen_FXC2) (z₀ : S2) (sp : ℝ) (k : ℕ) : LoopC_FXC2 ℓ :=
-  loopDiffeo_FXC2 ℓ (loopPt_FXC2 ℓ.1 z₀ (k * sp))
+def loopCentre (ℓ : LoopLen) (z₀ : S2) (sp : ℝ) (k : ℕ) : LoopC ℓ :=
+  loopDiffeo ℓ (loopPt ℓ.1 z₀ (k * sp))
 
-def loopCentres_FXC2 (ℓ : LoopLen_FXC2) (z₀ : S2) (sp : ℝ) (N : ℕ) : Set (LoopC_FXC2 ℓ) :=
-  range fun k : Fin N => loopCentre_FXC2 ℓ z₀ sp k
+def loopCentres (ℓ : LoopLen) (z₀ : S2) (sp : ℝ) (N : ℕ) : Set (LoopC ℓ) :=
+  range fun k : Fin N => loopCentre ℓ z₀ sp k
 
-theorem loopCentres_finite_FXC2 (ℓ : LoopLen_FXC2) (z₀ : S2) (sp : ℝ) (N : ℕ) :
-    (loopCentres_FXC2 ℓ z₀ sp N).Finite :=
+theorem loopCentres_finite (ℓ : LoopLen) (z₀ : S2) (sp : ℝ) (N : ℕ) :
+    (loopCentres ℓ z₀ sp N).Finite :=
   finite_range _
 
-theorem dist3_loopDist_FXC2 (ℓ : LoopLen_FXC2) (a b : LoopC_FXC2 ℓ) :
-    dist a b = loopDist_FXC2 ℓ.1 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm a) ((loopDiffeo_FXC2 ℓ).symm b) := by
-  change (riemannianEDistOf (loopMetric3_FXC2 ℓ) a b).toReal = _
-  rw [loopMetric3_edist_FXC2]
+theorem dist3_loopDist (ℓ : LoopLen) (a b : LoopC ℓ) :
+    dist a b = loopDist ℓ.1 ℓ.2 ((loopDiffeo ℓ).symm a) ((loopDiffeo ℓ).symm b) := by
+  change (riemannianEDistOf (loopMetric3 ℓ) a b).toReal = _
+  rw [loopMetric3_edist]
   rfl
 
-theorem dist3_pt_pt_FXC2 (ℓ : LoopLen_FXC2) (p q : SphereLoop_FXC2) :
-    dist (loopDiffeo_FXC2 ℓ p) (loopDiffeo_FXC2 ℓ q) = loopDist_FXC2 ℓ.1 ℓ.2 p q := by
-  rw [dist3_loopDist_FXC2, Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply]
+theorem dist3_pt_pt (ℓ : LoopLen) (p q : SphereLoop) :
+    dist (loopDiffeo ℓ p) (loopDiffeo ℓ q) = loopDist ℓ.1 ℓ.2 p q := by
+  rw [dist3_loopDist, Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply]
 
-theorem loopDist_pt_pt_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ) :
+theorem loopDist_pt_pt {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ) :
     |t - s - round ((t - s) / ℓ) * ℓ| ≤ ℓ / 2 ∧
-      loopDist_FXC2 ℓ hℓ (loopPt_FXC2 ℓ z t) (loopPt_FXC2 ℓ z' s) =
+      loopDist ℓ hℓ (loopPt ℓ z t) (loopPt ℓ z' s) =
         dist ((z, t) : sphereCylinder) (z', s + round ((t - s) / ℓ) * ℓ) := by
   have hr := abs_sub_round ((t - s) / ℓ)
   have hclose : |t - s - round ((t - s) / ℓ) * ℓ| ≤ ℓ / 2 := by
@@ -84,12 +84,12 @@ theorem loopDist_pt_pt_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ)
     rw [h1, abs_mul, abs_of_pos hℓ]
     nlinarith
   refine ⟨hclose, ?_⟩
-  have hcov : loopPt_FXC2 ℓ z' s = loopPt_FXC2 ℓ z' (s + round ((t - s) / ℓ) * ℓ) := by
+  have hcov : loopPt ℓ z' s = loopPt ℓ z' (s + round ((t - s) / ℓ) * ℓ) := by
     have := (loopCoverS_eq_iff_FXC2 (ℓ := ℓ) 0 hℓ (x := (z', s))
       (y := (z', s + round ((t - s) / ℓ) * ℓ))).mpr ⟨rfl, round ((t - s) / ℓ), rfl⟩
     exact this
   rw [hcov]
-  exact loopDist_eq_cylS_of_close_FXC2 ℓ 0 hℓ (z, t) (z', s + round ((t - s) / ℓ) * ℓ)
+  exact loopDist_eq_cylS_of_close ℓ 0 hℓ (z, t) (z', s + round ((t - s) / ℓ) * ℓ)
     (by
       change |t - (s + round ((t - s) / ℓ) * ℓ)| ≤ ℓ / 2
       rw [abs_le] at hclose ⊢
@@ -97,11 +97,11 @@ theorem loopDist_pt_pt_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ)
 
 section Net
 
-variable (ℓ : LoopLen_FXC2) (z₀ : S2) {sp : ℝ} (hsp : 0 < sp) {N : ℕ} (hN : ℓ.1 = N * sp)
+variable (ℓ : LoopLen) (z₀ : S2) {sp : ℝ} (hsp : 0 < sp) {N : ℕ} (hN : ℓ.1 = N * sp)
 
 include hsp hN in
-theorem loopCentres_far_FXC2 (k k' : Fin N) (hkk : k ≠ k') :
-    sp ≤ dist (loopCentre_FXC2 ℓ z₀ sp k) (loopCentre_FXC2 ℓ z₀ sp k') := by
+theorem loopCentres_far (k k' : Fin N) (hkk : k ≠ k') :
+    sp ≤ dist (loopCentre ℓ z₀ sp k) (loopCentre ℓ z₀ sp k') := by
   have hN0 : 0 < N := by
     have := ℓ.2
     rcases Nat.eq_zero_or_pos N with h | h
@@ -109,10 +109,10 @@ theorem loopCentres_far_FXC2 (k k' : Fin N) (hkk : k ≠ k') :
       simp at hN
       linarith
     · exact h
-  unfold loopCentre_FXC2
-  rw [dist3_pt_pt_FXC2]
-  obtain ⟨-, hd⟩ := loopDist_pt_pt_FXC2 ℓ.2 z₀ z₀ ((k : ℕ) * sp) ((k' : ℕ) * sp)
-  rw [hd, cyl_dist_line_FXC2]
+  unfold loopCentre
+  rw [dist3_pt_pt]
+  obtain ⟨-, hd⟩ := loopDist_pt_pt ℓ.2 z₀ z₀ ((k : ℕ) * sp) ((k' : ℕ) * sp)
+  rw [hd, cyl_dist_line]
   set n : ℤ := round ((((k : ℕ) : ℝ) * sp - ((k' : ℕ) : ℝ) * sp) / ℓ.1) with hn
   have hm : ((k : ℕ) : ℤ) - ((k' : ℕ) : ℤ) - n * N ≠ 0 := by
     intro h
@@ -137,7 +137,7 @@ theorem loopCentres_far_FXC2 (k k' : Fin N) (hkk : k ≠ k') :
   nlinarith
 
 include hN in
-theorem loopNet_N_pos_FXC2 : 0 < N := by
+theorem loopNet_N_pos : 0 < N := by
   have := ℓ.2
   rcases Nat.eq_zero_or_pos N with h | h
   · rw [h] at hN
@@ -146,15 +146,15 @@ theorem loopNet_N_pos_FXC2 : 0 < N := by
   · exact h
 
 include hsp hN in
-theorem loopCentres_cover_FXC2 {D0 : ℝ} (hD00 : 0 ≤ D0)
-    (hD0 : ∀ s s' : S2, sphereDist_FXC2 s s' ≤ D0) (p : LoopC_FXC2 ℓ) :
-    ∃ k : Fin N, dist p (loopCentre_FXC2 ℓ z₀ sp k) ≤ sp / 2 + D0 := by
-  have hN0 : 0 < N := loopNet_N_pos_FXC2 ℓ hN
-  obtain ⟨p0, rfl⟩ : ∃ p0, p = loopDiffeo_FXC2 ℓ p0 :=
-    ⟨(loopDiffeo_FXC2 ℓ).symm p, by simp⟩
-  obtain ⟨a, hbase⟩ := exists_shift_base_FXC2 ℓ.2 p0
-  have hp0 : loopPt_FXC2 ℓ.1 p0.1 a = p0 := by
-    rw [← loopCoverS_base_FXC2]
+theorem loopCentres_cover {D0 : ℝ} (hD00 : 0 ≤ D0)
+    (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (p : LoopC ℓ) :
+    ∃ k : Fin N, dist p (loopCentre ℓ z₀ sp k) ≤ sp / 2 + D0 := by
+  have hN0 : 0 < N := loopNet_N_pos ℓ hN
+  obtain ⟨p0, rfl⟩ : ∃ p0, p = loopDiffeo ℓ p0 :=
+    ⟨(loopDiffeo ℓ).symm p, by simp⟩
+  obtain ⟨a, hbase⟩ := exists_shift_base ℓ.2 p0
+  have hp0 : loopPt ℓ.1 p0.1 a = p0 := by
+    rw [← loopCoverS_base]
     exact hbase
   set k₀ : ℤ := round (a / sp) with hk₀
   have hk₀r : |a - k₀ * sp| ≤ sp / 2 := by
@@ -169,10 +169,10 @@ theorem loopCentres_cover_FXC2 {D0 : ℝ} (hD00 : 0 ≤ D0)
   have hmodN : k₀ % N < N := Int.emod_lt_of_pos k₀ (by exact_mod_cast hN0)
   have hkk : (k₀ % N).toNat < N := by omega
   refine ⟨⟨(k₀ % N).toNat, hkk⟩, ?_⟩
-  unfold loopCentre_FXC2
-  rw [dist3_pt_pt_FXC2]
+  unfold loopCentre
+  rw [dist3_pt_pt]
   have hcast : (((k₀ % N).toNat : ℕ) : ℤ) = k₀ % N := Int.toNat_of_nonneg hmod0
-  have hfib : loopPt_FXC2 ℓ.1 z₀ (((k₀ % N).toNat : ℕ) * sp) = loopPt_FXC2 ℓ.1 z₀ (k₀ * sp) := by
+  have hfib : loopPt ℓ.1 z₀ (((k₀ % N).toNat : ℕ) * sp) = loopPt ℓ.1 z₀ (k₀ * sp) := by
     have h := (loopCoverS_eq_iff_FXC2 (ℓ := ℓ.1) 0 ℓ.2 (x := (z₀, (((k₀ % N).toNat : ℕ) : ℝ) * sp))
       (y := (z₀, (k₀ : ℝ) * sp))).mpr ⟨rfl, k₀ / N, ?_⟩
     · exact h
@@ -185,27 +185,27 @@ theorem loopCentres_cover_FXC2 {D0 : ℝ} (hD00 : 0 ≤ D0)
       rw [hN, h3, h1]
       ring
   rw [hfib, ← hp0]
-  refine le_trans (loopDist_le_cylS_FXC2 ℓ.1 0 ℓ.2 (p0.1, a) (z₀, k₀ * sp)) ?_
-  have hsq := cyl_sq_dist_FXC2 ((p0.1, a) : sphereCylinder) (z₀, (k₀ : ℝ) * sp)
+  refine le_trans (loopDist_le_cylS ℓ.1 0 ℓ.2 (p0.1, a) (z₀, k₀ * sp)) ?_
+  have hsq := cyl_sq_dist ((p0.1, a) : sphereCylinder) (z₀, (k₀ : ℝ) * sp)
   have hsd := hD0 p0.1 z₀
-  have hsd0 := sphereDist_nonneg_FXC2 p0.1 z₀
+  have hsd0 := sphereDist_nonneg p0.1 z₀
   refine (sq_le_sq₀ dist_nonneg (by positivity)).1 ?_
   rw [hsq]
   have h4 : (a - k₀ * sp) ^ 2 ≤ (sp / 2) ^ 2 := by
     have := sq_abs (a - k₀ * sp)
     nlinarith [abs_nonneg (a - k₀ * sp)]
-  change (a - k₀ * sp) ^ 2 + sphereDist_FXC2 p0.1 z₀ ^ 2 ≤ (sp / 2 + D0) ^ 2
+  change (a - k₀ * sp) ^ 2 + sphereDist p0.1 z₀ ^ 2 ≤ (sp / 2 + D0) ^ 2
   nlinarith [mul_nonneg hsp.le hD00]
 
 include hsp hN in
-theorem loopCentres_ncard_le_FXC2 (x : LoopC_FXC2 ℓ) :
-    ((loopCentres_FXC2 ℓ z₀ sp N ∩ {j | x ∈ ball j (2000000 * sp)}).ncard : ℝ) ≤ 4000000 := by
-  have hN0 : 0 < N := loopNet_N_pos_FXC2 ℓ hN
-  obtain ⟨x0, rfl⟩ : ∃ x0, x = loopDiffeo_FXC2 ℓ x0 :=
-    ⟨(loopDiffeo_FXC2 ℓ).symm x, by simp⟩
-  obtain ⟨a, hbase⟩ := exists_shift_base_FXC2 ℓ.2 x0
-  have hx0 : loopPt_FXC2 ℓ.1 x0.1 a = x0 := by
-    rw [← loopCoverS_base_FXC2]
+theorem loopCentres_ncard_le (x : LoopC ℓ) :
+    ((loopCentres ℓ z₀ sp N ∩ {j | x ∈ ball j (2000000 * sp)}).ncard : ℝ) ≤ 4000000 := by
+  have hN0 : 0 < N := loopNet_N_pos ℓ hN
+  obtain ⟨x0, rfl⟩ : ∃ x0, x = loopDiffeo ℓ x0 :=
+    ⟨(loopDiffeo ℓ).symm x, by simp⟩
+  obtain ⟨a, hbase⟩ := exists_shift_base ℓ.2 x0
+  have hx0 : loopPt ℓ.1 x0.1 a = x0 := by
+    rw [← loopCoverS_base]
     exact hbase
   let F : Fin N → ℤ := fun k => ((k : ℕ) : ℤ) + round ((a - ((k : ℕ) : ℝ) * sp) / ℓ.1) * N
   have hFinj : Function.Injective F := by
@@ -225,25 +225,25 @@ theorem loopCentres_ncard_le_FXC2 (x : LoopC_FXC2 ℓ) :
     exact Fin.ext (by omega)
   let T : Finset ℤ := Finset.Icc (⌊a / sp⌋ - 1999999) (⌊a / sp⌋ + 2000000)
   let S' : Set (Fin N) :=
-    {k | dist (loopDiffeo_FXC2 ℓ x0) (loopCentre_FXC2 ℓ z₀ sp k) < 2000000 * sp}
-  have hsub : loopCentres_FXC2 ℓ z₀ sp N ∩ {j | loopDiffeo_FXC2 ℓ x0 ∈ ball j (2000000 * sp)} ⊆
-      (fun k : Fin N => loopCentre_FXC2 ℓ z₀ sp k) '' S' := by
+    {k | dist (loopDiffeo ℓ x0) (loopCentre ℓ z₀ sp k) < 2000000 * sp}
+  have hsub : loopCentres ℓ z₀ sp N ∩ {j | loopDiffeo ℓ x0 ∈ ball j (2000000 * sp)} ⊆
+      (fun k : Fin N => loopCentre ℓ z₀ sp k) '' S' := by
     rintro j ⟨⟨k, rfl⟩, hj⟩
     refine ⟨k, ?_, rfl⟩
     rw [mem_ofPred_eq, mem_ball] at hj
-    change dist (loopDiffeo_FXC2 ℓ x0) (loopCentre_FXC2 ℓ z₀ sp k) < 2000000 * sp
+    change dist (loopDiffeo ℓ x0) (loopCentre ℓ z₀ sp k) < 2000000 * sp
     exact hj
   have h1 := Set.ncard_le_ncard hsub ((Set.toFinite S').image _)
-  have h2 := Set.ncard_image_le (f := fun k : Fin N => loopCentre_FXC2 ℓ z₀ sp k)
+  have h2 := Set.ncard_image_le (f := fun k : Fin N => loopCentre ℓ z₀ sp k)
     (Set.toFinite S')
   have hmaps : ∀ k ∈ S', F k ∈ (T : Set ℤ) := by
     intro k hk
-    have hk' : dist (loopDiffeo_FXC2 ℓ x0) (loopCentre_FXC2 ℓ z₀ sp k) < 2000000 * sp := hk
-    unfold loopCentre_FXC2 at hk'
-    rw [dist3_pt_pt_FXC2, ← hx0] at hk'
-    obtain ⟨-, hd⟩ := loopDist_pt_pt_FXC2 ℓ.2 x0.1 z₀ a (((k : ℕ) : ℝ) * sp)
+    have hk' : dist (loopDiffeo ℓ x0) (loopCentre ℓ z₀ sp k) < 2000000 * sp := hk
+    unfold loopCentre at hk'
+    rw [dist3_pt_pt, ← hx0] at hk'
+    obtain ⟨-, hd⟩ := loopDist_pt_pt ℓ.2 x0.1 z₀ a (((k : ℕ) : ℝ) * sp)
     rw [hd] at hk'
-    have hl := cyl_snd_le_dist_FXC2 ((x0.1, a) : sphereCylinder)
+    have hl := cyl_snd_le_dist ((x0.1, a) : sphereCylinder)
       (z₀, ((k : ℕ) : ℝ) * sp + round ((a - ((k : ℕ) : ℝ) * sp) / ℓ.1) * ℓ.1)
     have hl' : |a - (((k : ℕ) : ℝ) * sp + round ((a - ((k : ℕ) : ℝ) * sp) / ℓ.1) * ℓ.1)| <
         2000000 * sp := lt_of_le_of_lt hl hk'
@@ -282,8 +282,8 @@ theorem loopCentres_ncard_le_FXC2 (x : LoopC_FXC2 ℓ) :
   have h4 : (T : Set ℤ).ncard = 4000000 := by
     rw [Set.ncard_coe_finset, Int.card_Icc]
     omega
-  have h5 : (loopCentres_FXC2 ℓ z₀ sp N ∩
-      {j | loopDiffeo_FXC2 ℓ x0 ∈ ball j (2000000 * sp)}).ncard ≤ 4000000 := by omega
+  have h5 : (loopCentres ℓ z₀ sp N ∩
+      {j | loopDiffeo ℓ x0 ∈ ball j (2000000 * sp)}).ncard ≤ 4000000 := by omega
   exact_mod_cast h5
 
 end Net

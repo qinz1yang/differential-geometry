@@ -20,14 +20,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-structure LocalChartPacketsC14Z (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
+structure ChartPacketsWithZeroSublevelTypes (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
     extends
-      LocalChartPacketsC14D X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      LocalChartFamilyWithWeakEdgeDensity X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         vs ζ Λz
     where
   zero_sublevel_types : ∀ c (hc : c ∈ zero.centres), ∀ a ∈ Icc (1 / 5 : ℝ) 2,
@@ -77,16 +77,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalChartPacketsC14Z.isClosed_zero_sublevel_FAMZ
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.isClosed_zero_sublevel
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) (a : ℝ) :
     IsClosed {x | (P.zero.zero c hc).radial x ≤ a} := by
   obtain ⟨hlip, -⟩ := (P.zero.zero c hc).radial_spec
   exact isClosed_le (@LipschitzWith.continuous X ℝ (mX.rescale ((P.zero.zero c hc).radius)⁻¹
     (inv_pos.mpr (P.zero.zero c hc).radius_pos)).toPseudoEMetricSpace _ _ _ hlip) continuous_const
 
-theorem LocalChartPacketsC14Z.zero_sublevel_carrier_FAMZ
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.zero_sublevel_carrier
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
     {x | (P.zero.zero c hc).radial x ≤ a} = univ ∨
     ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) X (P.N (P.zero.zero c hc).model) ∞,
@@ -95,6 +95,6 @@ theorem LocalChartPacketsC14Z.zero_sublevel_carrier_FAMZ
       Ψ '' frontier {x | (P.zero.zero c hc).radial x ≤ a} =
         frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
   exact zero_sublevel_carrier_of_types_FAMZ oM _
-    (P.isClosed_zero_sublevel_FAMZ hc a) (P.zero_sublevel_types c hc a ha)
+    (P.isClosed_zero_sublevel hc a) (P.zero_sublevel_types c hc a ha)
 
 end DifferentialGeometry.Geometry.Collapse

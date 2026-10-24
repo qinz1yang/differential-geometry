@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
+import DifferentialGeometry.Analysis.Integration.Measure.WeightedChebyshev
 
 noncomputable section
 
@@ -280,14 +281,27 @@ theorem evolving_superlevel_chebyshev_of_center
         (I := I) (M := M) g cutoff u t level ≤
       evolvingLocalizedL2Deviation
         (I := I) (M := M) g cutoff u center t := by
-  let cutoff_t : SmoothScalar (g t) := ⟨cutoff, hcutoff⟩
-  let u_t : SmoothScalar (g t) :=
-    ⟨u t, hu.comp (contMDiff_const.prodMk contMDiff_id)⟩
-  have h := localized_superlevel_chebyshev_of_center
-    (I := I) (M := M) cutoff_t u_t center hr hlevel
-  simpa only [evolvingLocalizedSuperlevelMass, localizedSuperlevelMass,
-    evolvingLocalizedL2Deviation, localizedL2Deviation,
-    riemannianMeasureFamily_def, cutoff_t, u_t] using h
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have h := MeasureTheory.sq_mul_measure_superlevel_mul_le_integral
+    (mu := μ) (w := fun x : M => cutoff x ^ 2) (u := fun x : M => u t x)
+      (c := center) (r := r) (level := level) hr
+      (hcutoff.continuous.pow 2).measurable
+      (fun x => sq_nonneg (cutoff x)) hlevel
+      (hu.continuous.comp (continuous_const.prodMk continuous_id)).measurable
+      (by
+        have hu_t : Continuous (fun x : M => u t x) :=
+          hu.continuous.comp (continuous_const.prodMk continuous_id)
+        have hcont : Continuous
+            (fun x : M => cutoff x ^ 2 * (u t x - center) ^ 2) :=
+          (hcutoff.continuous.pow 2).mul ((hu_t.sub continuous_const).pow 2)
+        exact hcont.integrable_of_hasCompactSupport
+          (HasCompactSupport.of_compactSpace _))
+  simpa only [evolvingLocalizedSuperlevelMass, evolvingLocalizedL2Deviation,
+    riemannianMeasureFamily_def, μ] using h
 
 omit [I.Boundaryless] in
 theorem evolving_sublevel_chebyshev_of_center
@@ -303,14 +317,40 @@ theorem evolving_sublevel_chebyshev_of_center
         (I := I) (M := M) g cutoff u t level ≤
       evolvingLocalizedL2Deviation
         (I := I) (M := M) g cutoff u center t := by
-  let cutoff_t : SmoothScalar (g t) := ⟨cutoff, hcutoff⟩
-  let u_t : SmoothScalar (g t) :=
-    ⟨u t, hu.comp (contMDiff_const.prodMk contMDiff_id)⟩
-  have h := localized_sublevel_chebyshev_of_center
-    (I := I) (M := M) cutoff_t u_t center hr hlevel
-  simpa only [evolvingLocalizedSublevelMass, localizedSublevelMass,
-    evolvingLocalizedL2Deviation, localizedL2Deviation,
-    riemannianMeasureFamily_def, cutoff_t, u_t] using h
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have h := MeasureTheory.sq_mul_measure_superlevel_mul_le_integral
+    (mu := μ) (w := fun x : M => cutoff x ^ 2)
+      (u := fun x : M => -u t x) (c := -center) (r := r)
+      (level := -level) hr
+      (hcutoff.continuous.pow 2).measurable
+      (fun x => sq_nonneg (cutoff x)) (by linarith)
+      (hu.continuous.comp (continuous_const.prodMk continuous_id)).neg.measurable
+      (by
+        have hu_t : Continuous (fun x : M => u t x) :=
+          hu.continuous.comp (continuous_const.prodMk continuous_id)
+        have hcont : Continuous
+            (fun x : M => cutoff x ^ 2 * (u t x - center) ^ 2) :=
+          (hcutoff.continuous.pow 2).mul ((hu_t.sub continuous_const).pow 2)
+        have hcont_neg : Continuous
+            (fun x : M => cutoff x ^ 2 * (-u t x - -center) ^ 2) := by
+          convert hcont using 1
+          ext x
+          ring
+        exact hcont_neg.integrable_of_hasCompactSupport
+          (HasCompactSupport.of_compactSpace _))
+  have hintegral :
+      (∫ x, cutoff x ^ 2 * (-u t x - -center) ^ 2 ∂μ) =
+        ∫ x, cutoff x ^ 2 * (u t x - center) ^ 2 ∂μ := by
+    apply integral_congr_ae
+    filter_upwards with x
+    ring
+  rw [hintegral] at h
+  simpa only [evolvingLocalizedSublevelMass, evolvingLocalizedL2Deviation,
+    riemannianMeasureFamily_def, μ, neg_lt_neg_iff] using h
 
 omit [I.Boundaryless] in
 theorem evolving_superlevel_tail_of_poincareAtAverage

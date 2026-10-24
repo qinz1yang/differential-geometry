@@ -15,7 +15,7 @@ section FC05
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem fc05_row {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s) (hC : 0 ≤ C)
+theorem row {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s) (hC : 0 ≤ C)
     (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hvalue : ∀ y, φ y ∈ Icc 0 1)
     (hsupport : tsupport φ ⊆ closedBall 0 C) (hfirst : ∀ y, ‖fderiv ℝ φ y‖ ≤ L₁)
     (hsecond : ∀ y, ‖fderiv ℝ (fderiv ℝ φ) y‖ ≤ L₂)
@@ -33,7 +33,7 @@ theorem fc05_row {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ
     fun x hx => scaledCutoffBlock_c1_comp_sub_le hφ hs hC hL₁ hL₂ hvalue hsupport hfirst hsecond
       (hu x hx) (hv x hx) hε hL (hclose x hx) (hDclose x hx) (hDv x hx)⟩
 
-theorem fc05_row_pointwise {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s)
+theorem row_pointwise {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ L₂ : ℝ} (hs : 0 < s)
     (hC : 0 ≤ C) (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hvalue : ∀ y, φ y ∈ Icc 0 1)
     (hsupport : tsupport φ ⊆ closedBall 0 C) (hfirst : ∀ y, ‖fderiv ℝ φ y‖ ≤ L₁)
     (hsecond : ∀ y, ‖fderiv ℝ (fderiv ℝ φ) y‖ ≤ L₂)
@@ -63,7 +63,7 @@ theorem fc05_row_pointwise {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) {s C L₁ 
   rw [hcU, hcV] at h
   simpa using h
 
-theorem fc05_row_blocks {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : Type*}
+theorem row_blocks {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : Type*}
     [Fintype ι] {N : ℕ} (hN : Fintype.card ι ≤ N)
     (φ : ι → E → ℝ) (s : ι → ℝ) {s₀ C L₁ L₂ ε L : ℝ}
     (hs₀ : 0 < s₀) (hs : ∀ j, s₀ ≤ s j) (hC : 0 ≤ C)
@@ -160,7 +160,7 @@ theorem fc31_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     hcomparison hnormal
   simpa only [adjustmentMap_apply, ContinuousLinearMap.id_apply] using h
 
-theorem fc31_row_plateau {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem row_plateau {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {P : H → H} (hPQ : ∀ z, P z ∈ Q)
     {ψ : H → ℝ} {f : E → H} {x : E} {Df : E →L[ℝ] H} {DP : H →L[ℝ] H}
     (hf : HasFDerivAt f Df x) (hPd : HasFDerivAt P DP (Q.starProjection (f x)))

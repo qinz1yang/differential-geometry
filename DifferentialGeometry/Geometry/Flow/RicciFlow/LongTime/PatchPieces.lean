@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hmetric_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last) (a b : ℝ)
     (ha0 : 0 ≤ a)
@@ -29,7 +30,7 @@ theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) (stages t ht).1 (stages t ht).2 (φ p))
         (w t ht p))
     (hck : ∀ (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht : (t : ℝ) ∈ Ioo a b),
-      ∀ p ∈ A, ckErr_S45 H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) 0 p < 1) :
+      ∀ p ∈ A, metricPullbackError H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) 0 p < 1) :
     ∀ (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht : (t : ℝ) ∈ Ioo a b),
       ∀ p ∈ A, ∀ v : TangentSpace (𝓡 3) p,
         let history := (F.tower.history n).toHistory;
@@ -43,16 +44,16 @@ theorem hmetric_window_S55 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hτn : (t : ℝ) ≤ ((n : ℕ) : ℝ) := by
     have := F.tower.horizon_eq n
     exact ht.2.le.trans (this ▸ hb)
-  have hpd := postData_eq_history_O3 F.observation n t t.2.1 hτn
+  have hpd := postData_eq_history F.observation n t t.2.1 hτn
     ((F.tower.history n).toHistory.activeStage t) rfl
   have hf : ∀ q ∈ A, ∀ u : TangentSpace (𝓡 3) q,
       (t : ℝ)⁻¹ * (postMetric F.observation t).inner (w t ht q) (mfderiv (𝓡 3) (𝓡 3) (w t ht) q u)
         (mfderiv (𝓡 3) (𝓡 3) (w t ht) q u) ≤ 2 * H.metric.inner q u u := by
     intro q hq u
-    have := pullback_inner_le_of_ckErr_S49 H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) q
+    have := pullback_inner_le_of_ckErr H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) q
       (hck t ht q hq) u
     simpa [one_add_one_eq_two] using this
-  exact physical_metric_of_heq_S49 H hpd.1.symm _ _ hpd.2.symm _ (w t ht) A hA
+  exact physical_metric_of_heq H hpd.1.symm _ _ hpd.2.symm _ (w t ht) A hA
     (fun q hq => hraw t ht q hq) htpos hf p hp v
 
 end DifferentialGeometry.RicciFlow.LongTime

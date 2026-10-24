@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenImage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,22 +13,22 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
+theorem hRRF {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
       (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
       ((∀ t, s₀ ≤ t → 0 < α t) ∧ AntitoneOn α (Ici s₀) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
-      (∀ t (ht : s₀ ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (m₀ t ht) (sourceSlice_CX5 Ω t)) ∧
+      (∀ t (ht : s₀ ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (m₀ t ht) (sourceSlice Ω t)) ∧
       (∀ t (ht : s₀ ≤ t),
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => m₀ t ht x)) ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => m₀ t ht x)) ∧
       (∀ t, s₀ ≤ t →
-        riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t) ∧
+        riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : s₀ ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹),
-          ckErr_S45 H₀ (postMetric F.observation t) t⁻¹ (m₀ t ht) k p < α t) ∧
-      (∀ t (_ht : s₀ ≤ t), ∀ x ∈ sourceSlice_CX5 Ω t,
-        Nonempty (PersistentModelPatch F H₀ s₀ α (sourceSlice_CX5 Ω) m₀ t x))) →
+          metricPullbackError H₀ (postMetric F.observation t) t⁻¹ (m₀ t ht) k p < α t) ∧
+      (∀ t (_ht : s₀ ≤ t), ∀ x ∈ sourceSlice Ω t,
+        Nonempty (PersistentModelPatch F H₀ s₀ α (sourceSlice Ω) m₀ t x))) →
       ∀ ρ : ℝ, ∃ T : ℝ, ∀ (t : ℝ) (hi : s₀ ≤ t), T ≤ t → ∃ δ : ℝ, 0 < δ ∧
         ∀ (s : ℝ) (hs : s₀ ≤ s), t ≤ s → s < t + δ →
         postStage F.observation t = postStage F.observation s →
@@ -59,7 +60,7 @@ theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGe
     simpa [one_div] using hαt
   have hrad : ρ + 1 ≤ 2 * (α t)⁻¹ := by linarith
   have hck0 : ∀ t' (ht' : s₀ ≤ t'), ∀ q ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t')⁻¹),
-      ckErr_S45 H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
+      metricPullbackError H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
     fun t' ht' q hq => hck t' ht' 0 (Nat.zero_le _) q hq
   have hKc : IsCompact (riemannianClosedBallOf H₀.metric H₀.basepoint ρ) :=
     isCompact_riemannianClosedBallOf H₀.complete _ ρ
@@ -78,11 +79,11 @@ theorem hRRF_O82 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGe
     intro z₀ hz₀
     have hzB : z₀ ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) := hB2 (hKB z₀ hz₀)
     obtain ⟨p⟩ := hpat t hi z₀ (hball t hi hzB)
-    have hinj := patch_inj_S145 p ⟨t, p.a_nonneg.trans p.before.le, p.after.le.trans p.horizon⟩
+    have hinj := patch_inj p ⟨t, p.a_nonneg.trans p.before.le, p.after.le.trans p.horizon⟩
       ⟨p.before, p.after⟩ hi p.mem_neighborhood hα1
-      (fun w => hlow_S145 F H₀ s₀ m₀ α hck0 hi hzB w)
-    exact patch_rr_O82 p hi hinj
-      ((isOpen_riemannianBallOf_S61 H₀ (ρ + 1)).mem_nhds (hKB z₀ hz₀))
+      (fun w => hlow F H₀ s₀ m₀ α hck0 hi hzB w)
+    exact patch_rr p hi hinj
+      ((isOpen_riemannianBallOf H₀ (ρ + 1)).mem_nhds (hKB z₀ hz₀))
   have hall := hKc.eventually_forall_of_forall_eventually
     (P := fun s z => t ≤ s → ∀ (hs : s₀ ≤ s) (x : (postStage F.observation t).Carrier),
       HEq x (m₀ s hs z) → x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1)) hev

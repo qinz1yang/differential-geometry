@@ -38,7 +38,7 @@ end Generic
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-theorem isSmoothEmbedding_comp_carrier_R74 {EQ HQ : Type*} [NormedAddCommGroup EQ]
+theorem isSmoothEmbedding_comp_carrier {EQ HQ : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
     [TopologicalSpace Q] [ChartedSpace HQ Q]
     (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) (hk : W₀.kind = W₁.kind)
@@ -52,9 +52,9 @@ theorem isSmoothEmbedding_comp_carrier_R74 {EQ HQ : Type*} [NormedAddCommGroup E
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0
+attribute [local instance] diskChartsBase
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
@@ -63,7 +63,7 @@ def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
   Base := P.Base
   source := e.imageOpens74 P.source
   source_interior := by
-    rw [← image_interior_carrier_R74 e]
+    rw [← image_interior_carrier e]
     exact image_mono P.source_interior
   proj := P.proj.comp ⟨e.restrictOpens74 P.source, (e.restrictOpens74 P.source).continuous⟩
   proj_smooth := P.proj_smooth.comp (e.restrictOpens74 P.source).contMDiff
@@ -74,7 +74,7 @@ def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
       (e.restrictOpens74 P.source).mdifferentiable (by simp) x
     change Surjective (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens74 P.source) x)
     rw [mfderiv_comp x hp hr]
-    exact (P.proj_submersion _).comp (mfderiv_diffeo_bijective_R74 _ x).2
+    exact (P.proj_submersion _).comp (mfderiv_diffeo_bijective _ x).2
   height := P.height ∘ e.restrictOpens74 P.source
   height_smooth := P.height_smooth.comp (e.restrictOpens74 P.source).contMDiff
   level := P.level
@@ -89,7 +89,7 @@ def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
     have e2 := mfderiv_comp x hh hr
     intro ab
     obtain ⟨w, hw⟩ := P.rank_two (e.restrictOpens74 P.source x) hx ab
-    obtain ⟨v, rfl⟩ := (mfderiv_diffeo_bijective_R74 (e.restrictOpens74 P.source) x).2 w
+    obtain ⟨v, rfl⟩ := (mfderiv_diffeo_bijective (e.restrictOpens74 P.source) x).2 w
     refine ⟨v, ?_⟩
     change (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens74 P.source) x v,
       mfderiv W₁.model 𝓘(ℝ, ℝ) (P.height ∘ e.restrictOpens74 P.source) x v) = ab
@@ -104,7 +104,7 @@ def EdgeBundle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
     exact (P.proper K hK).image e.continuous
   fibre_disk c := by
     obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
-    refine ⟨e ∘ φ, isSmoothEmbedding_comp_carrier_R74 e hk hφ, ?_⟩
+    refine ⟨e ∘ φ, isSmoothEmbedding_comp_carrier e hk hφ, ?_⟩
     have h := e.image_restrictOpens74 P.source (fun y => P.proj y = c ∧ P.height y ≤ P.level)
     change range (e ∘ φ) = Subtype.val '' {x : e.imageOpens74 P.source |
       P.proj (e.restrictOpens74 P.source x) = c ∧
@@ -125,4 +125,4 @@ theorem EdgeBundle.mapCarrier74_height (e : W₀.Carrier ≃ₘ⟮W₀.model, W�
       (P.mapCarrier74 e hk).proj x = P.proj (e.restrictOpens74 P.source x) :=
   ⟨rfl, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

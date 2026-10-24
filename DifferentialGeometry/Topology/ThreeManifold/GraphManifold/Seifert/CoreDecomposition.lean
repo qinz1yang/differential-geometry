@@ -2,6 +2,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMor
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 set_option autoImplicit false
 

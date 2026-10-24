@@ -193,7 +193,7 @@ theorem two_stratum_list_card_le
       (show C * Δ ≤ 1000000 * Δ by nlinarith)) hΛ0).trans
     nlinarith
   have hball : ball p (10 * ρ p) ⊆ ball p (10 * Δ * ρ p) :=
-    ball_subset_ball (by nlinarith [hρpos p])
+    _root_.Metric.ball_subset_ball (by nlinarith [hρpos p])
   have h₂ := ncard_supports_meeting_ball_le_of_ricci_bound g hEnorm J₂ c₂ S₂ hρ hρpos
     (R := 10) (C := 10) (a := 1 / 3) (q := 1) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by simpa only [max_self] using (by nlinarith : (Λ : ℝ) * 10 ≤ 1 / 4))

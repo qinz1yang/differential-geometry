@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscapeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FiniteDepthCompactnessCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FiniteDepthVolumeCXSP
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -58,7 +60,7 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_CXSP {P : OrientedThre
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
+theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
@@ -203,10 +205,10 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
       have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
       positivity
-    exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
+    exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_CXSP (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB
+    exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U a ha hgradient hUt
@@ -295,7 +297,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
     obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
     exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
   have hvol :=
-    RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
+    Topology.RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth
     Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
     (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
@@ -308,7 +310,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_fixed_depth_CXSP
   refine ⟨rho, hrho, by linarith, ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
-    ObservedHistory.exists_terminal_pointed_convergence_of_fixed_depth_CXSP
+    ObservedHistory.exists_terminal_pointed_convergence_of_fixed_depth
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))

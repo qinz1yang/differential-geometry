@@ -186,10 +186,12 @@ theorem intrinsicGeo_rev_velocity
     _ = -tangentSpaceModelContinuousLinearEquiv (I := I) p u :=
       congrArg Neg.neg hzeroE
 
+namespace Exponential
+
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exp_pair_reverse
+theorem inner_mfderiv_expMap_reverse
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -537,6 +539,8 @@ private theorem exp_pair_reverse
         rw [← hK1]
         exact g.symm p _ _
 
+end Exponential
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 def IsConjVec
@@ -640,7 +644,7 @@ theorem conjVec_reverse
             g.inner z.proj (A a) (x - y) := by rw [ha]
         _ = g.inner p a (B (x - y)) := by
           with_unfolding_all
-            exact (exp_pair_reverse (I := I) g hEnorm p u
+            exact (Exponential.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
               (show TangentSpace I p from a) (x - y))
         _ = 0 := by
           rw [hB0]
@@ -663,7 +667,7 @@ theorem conjVec_reverse
         _ = g.inner z.proj (A (x - y)) b := by
           symm
           with_unfolding_all
-            exact (exp_pair_reverse (I := I) g hEnorm p u
+            exact (Exponential.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
               (show TangentSpace I p from x - y) b)
         _ = 0 := by
           rw [hA0]

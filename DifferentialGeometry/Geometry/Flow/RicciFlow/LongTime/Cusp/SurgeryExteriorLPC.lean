@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopCollarStage
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry Differenti
 
 universe u
 
-theorem locallyPathConnectedSpace_of_open_cover_CPD8 {X : Type*} [TopologicalSpace X]
+theorem locallyPathConnectedSpace_of_open_cover {X : Type*} [TopologicalSpace X]
     {κ : Type*} (V : κ → Set X) (hV : ∀ k, IsOpen (V k)) (hcov : ∀ x, ∃ k, x ∈ V k)
     (hlpc : ∀ k, LocallyPathConnectedSpace ↥(V k)) : LocallyPathConnectedSpace X where
   path_connected_basis x := by
@@ -33,16 +34,16 @@ theorem locallyPathConnectedSpace_of_open_cover_CPD8 {X : Type*} [TopologicalSpa
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
-theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
+theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
     (i : Fin cores.count) (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) :
     LocallyPathConnectedSpace ↥(E.region t) := by
   classical
-  have : Nonempty (TorusIdx_LTP1 E.truncation) := ⟨⟨i, q⟩⟩
-  obtain ⟨σ, hsrc, hzero, hside, hclosed, hint⟩ := exists_bicollar_of_exterior_LTP1 E t ht
+  have : Nonempty (TorusIdx E.truncation) := ⟨⟨i, q⟩⟩
+  obtain ⟨σ, hsrc, hzero, hside, hclosed, hint⟩ := exists_bicollar_of_exterior E t ht
   set S := (postStage F.observation t).Carrier
   have hSl : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace ThreeSpace S
   set W : Set S := E.region t with hW
-  set ι := TorusIdx_LTP1 E.truncation
+  set ι := TorusIdx E.truncation
   let σ0 : ι × Torus → S := fun x => σ (x, 0)
   have hsm : ∀ p : (ι × Torus) × ℝ, -1 < p.2 → p.2 < 1 → p ∈ σ.source := fun p h1 h2 => by
     rw [hsrc]; exact ⟨h1, h2⟩
@@ -107,7 +108,7 @@ theorem locallyPathConnectedSpace_region_CPD8 (E : PersistentCuspExterior cores)
     infer_instance
   have hV₂l : LocallyPathConnectedSpace ↥(range e') :=
     he'.toHomeomorph.locallyPathConnectedSpace
-  refine locallyPathConnectedSpace_of_open_cover_CPD8 (κ := Bool)
+  refine locallyPathConnectedSpace_of_open_cover (κ := Bool)
     (fun b => if b then V₁ else range e') ?_ ?_ ?_
   · intro b; cases b
     · exact hV₂o

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem isOpen_traceTube_C11SP (H : ObservedHistory.{u}) (first j : Fin (H.eventCount + 1))
+theorem isOpen_traceTube (H : ObservedHistory.{u}) (first j : Fin (H.eventCount + 1))
     {U : Set (H.stage first).Carrier} (hU : IsOpen U) :
     IsOpen {x : (H.stage j).Carrier |
       ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} := by
@@ -41,7 +41,7 @@ theorem isOpen_traceTube_C11SP (H : ObservedHistory.{u}) (first j : Fin (H.event
     rw [hset]
     exact isOpen_empty
 
-theorem tube_of_tracewise_C11SP (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
+theorem tube_of_tracewise (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     {U : Set (H.stage first).Carrier} (hU : IsOpen U) :
     let W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier := fun j =>
       {x | ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U}
@@ -51,10 +51,10 @@ theorem tube_of_tracewise_C11SP (H : ObservedHistory.{u}) (first last : Fin (H.e
         A.point first le_rfl hf ∈ U → x ∈ W j) ∧
     (∀ (j : Fin (H.eventCount + 1)) (x : (H.stage j).Carrier), x ∈ W j →
       ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U) :=
-  ⟨fun j => isOpen_traceTube_C11SP H first j hU,
+  ⟨fun j => isOpen_traceTube H first j hU,
     fun _ hf _ _ A hA => ⟨hf, A, hA⟩, fun _ _ hx => hx⟩
 
-theorem dt_on_traceTube_of_tracewise_C11SP (H : ObservedHistory.{u})
+theorem dt_on_traceTube_of_tracewise (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) {U : Set (H.stage first).Carrier} {q₀ : ℝ} {C : ℝ≥0}
     (hDt : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, j.succ ≤ last →
       ∀ (x : (H.stage j.castSucc).Carrier) (A : BackwardPointTrace H first j.castSucc hf x),

@@ -124,7 +124,7 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound
     apply self_subset_cthickening
     exact subset_tsupport η (by change η z ≠ 0; rw [hηone z hz]; norm_num)
   apply memWkp_two_of_hasWeakPartialDeriv (by norm_num) hΩ₀
-    ((memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs (v t)).memLp.mono_measure
+    ((memWkp_chartInverse q α hΩ hΩc hΩs (v t)).memLp.mono_measure
       (Measure.restrict_mono hsub le_rfl)) (g := fun i z => g i z)
   · intro i
     exact ⟨(Lp.memLp (g i)).mono_measure (Measure.restrict_mono hsub le_rfl),

@@ -3,6 +3,12 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMor
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import DifferentialGeometry.Topology.VectorField.Pushforward
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 
@@ -17,44 +23,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-theorem CircleFibration.isBoundaryPoint_iff (F : CircleFibration C U) (x : U) :
-    C.model.IsBoundaryPoint x.val ↔
-      (SurfaceModel.model F.base.kind).IsBoundaryPoint (F.projection x) := by
-  let N := F.neighborhood (F.projection x)
-  let x' : TopologicalSpace.Opens.comap F.projection N := ⟨x, F.mem_neighborhood _⟩
-  have h1 : C.model.IsBoundaryPoint x.val ↔ C.model.IsBoundaryPoint x' := by
-    rw [ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (x := x'),
-      ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (x := x)]
-  have h2 : C.model.IsBoundaryPoint x' ↔
-      ((SurfaceModel.model F.base.kind).prod (𝓡 1)).IsBoundaryPoint
-        (F.trivialization (F.projection x) x') := by
-    have h := (F.trivialization (F.projection x)).preimage_boundary (by simp)
-    have h' := congrArg (fun s => x' ∈ s) h
-    exact h'.symm.to_iff
-  have h3 : ((SurfaceModel.model F.base.kind).prod (𝓡 1)).IsBoundaryPoint
-        (F.trivialization (F.projection x) x') ↔
-      (SurfaceModel.model F.base.kind).IsBoundaryPoint
-        (F.trivialization (F.projection x) x').1 := by
-    have h := ModelWithCorners.boundary_of_boundaryless_right (I := SurfaceModel.model F.base.kind)
-      (J := 𝓡 1) (M := N) (N := Circle)
-    have h' := congrArg (fun s => F.trivialization (F.projection x) x' ∈ s) h
-    have h'' : F.trivialization (F.projection x) x' ∈
-        ((SurfaceModel.model F.base.kind).prod (𝓡 1)).boundary (N × Circle) ↔
-        (F.trivialization (F.projection x) x').1 ∈
-          (SurfaceModel.model F.base.kind).boundary N := by
-      rw [h' |>.to_iff]
-      exact ⟨fun hp => hp.1, fun hp => ⟨hp, mem_univ _⟩⟩
-    exact h''
-  have h4 : (SurfaceModel.model F.base.kind).IsBoundaryPoint
-        (F.trivialization (F.projection x) x').1 ↔
-      (SurfaceModel.model F.base.kind).IsBoundaryPoint (F.projection x) := by
-    rw [ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val,
-      F.projection_trivialization]
-  exact h1.trans (h2.trans (h3.trans h4))
-
 theorem BaseMorseData.f_projection_eq_zero_iff (F : CircleFibration C U) (D : BaseMorseData F.base)
     (x : U) : D.f (F.projection x) = 0 ↔ C.model.IsBoundaryPoint x.val := by
-  rw [D.eq_zero_iff, CircleFibration.isBoundaryPoint_iff F x]
+  rw [D.eq_zero_iff, _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.boundaryPoint_iff_projection F x]
 
 theorem LiftedBicollar.lt_one_of_lt_width {F : CircleFibration C U}
     {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
@@ -78,7 +49,6 @@ theorem LiftedBicollar.f_projection_flow {F : CircleFibration C U} (D : BaseMors
   rw [L.projection_flow, hx, L.baseFlow_apply θ s r hs hsr, hf θ _ h2.1 h2.2,
     hf θ _ h1.1 h1.2]
   ring
-
 
 theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
     (D : BaseMorseData F.base) {x : U} (hx : D.f (F.projection x) ≤ D.level 0) :
@@ -1010,10 +980,6 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
   (F : CircleFibration C U) (D : BaseMorseData F.base)
 
-theorem halfSpaceOneLift_zero : Manifold.halfSpaceOneLift 0 = halfZero := by
-  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
-  rfl
-
 theorem portHeight_collar_zero
     (hb : ∀ t, C.model.IsBoundaryPoint (e (t, halfZero)).val) (t : Torus) :
     portHeight F D (e (t, halfZero)) = 0 :=
@@ -1084,7 +1050,7 @@ theorem exists_portSeparation (hsrc : e.source = halfCollarSource)
   have hpos : 0 < portHeight F D (e (t₀, Manifold.halfSpaceOneLift a₁)) := by
     have h := hmono ⟨le_rfl, (ha₁.trans ha₁₀).le⟩ ⟨ha₁.le, ha₁₀.le⟩ ha₁
     simp only at h
-    rw [halfSpaceOneLift_zero, portHeight_collar_zero e F D hb] at h
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, portHeight_collar_zero e F D hb] at h
     exact h
   refine ⟨_, hpos, fun t => ht₀ (mem_univ t), ?_⟩
   have hcont : ContinuousOn (fun q => portHeight F D (e q)) e.source :=
@@ -2822,7 +2788,7 @@ theorem exists_portPiece
       rw [hK, portPieceMap_of_lt e A a₁ (show ((⟨0, le_rfl, hℓpos.le⟩ : Icc (0 : ℝ) (D.level 0)) :
         ℝ) < a₁ by change (0 : ℝ) < a₁; linarith)]
       change (e (1, Manifold.halfSpaceOneLift 0)).val = _
-      rw [halfSpaceOneLift_zero]
+      rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero]
     · rintro y ⟨q, rfl⟩
       exact ⟨(K q).2, hKle q⟩
     · intro q
@@ -2956,7 +2922,7 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
       (fun s' h1 h2 => hrate p s' h1.le h2.le)
     have h := hmono ⟨le_rfl, ha₀.le⟩ ⟨hs.le, hsa⟩ hs
     simp only at h
-    rw [halfSpaceOneLift_zero, portHeight_collar_zero e F D hbe] at h
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, portHeight_collar_zero e F D hbe] at h
     exact h
   obtain ⟨V₀, hV₀s, hV₀⟩ := exists_unitField_of_isCompact (contMDiff_portHeight F D)
     (isCompact_portHeight F D (μ / 2) (D.level 0 + D.κ * w))

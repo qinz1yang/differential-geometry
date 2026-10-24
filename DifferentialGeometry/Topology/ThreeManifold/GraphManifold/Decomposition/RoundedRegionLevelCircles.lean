@@ -69,10 +69,10 @@ theorem isCompact_level : IsCompact {b : R.Base | R.rounding b = 0} :=
   R.rounded_compact.of_isClosed_subset
     (isClosed_eq R.rounding_smooth.continuous continuous_const) fun _ hb => le_of_eq hb
 
-instance baseLevel_compactSpace_ASMTOR : CompactSpace R.BaseLevel :=
+instance baseLevel_compactSpace : CompactSpace R.BaseLevel :=
   isCompact_iff_compactSpace.mp R.isCompact_level
 
-instance baseLevel_locallyConnectedSpace_ASMTOR : LocallyConnectedSpace R.BaseLevel := by
+instance baseLevel_locallyConnectedSpace : LocallyConnectedSpace R.BaseLevel := by
   let _ := R.baseLevelCharts
   exact ChartedSpace.locallyConnectedSpace BaseLevelModel R.BaseLevel
 
@@ -90,11 +90,11 @@ theorem isConnected_baseLevelComponent (c : ConnectedComponents R.BaseLevel) :
   rw [connectedComponents_preimage_singleton]
   exact isConnected_connectedComponent
 
-instance baseLevelComponent_compactSpace_ASMTOR (c : ConnectedComponents R.BaseLevel) :
+instance baseLevelComponent_compactSpace (c : ConnectedComponents R.BaseLevel) :
     CompactSpace (R.baseLevelComponent c) :=
   isCompact_iff_compactSpace.mp (R.isClosed_baseLevelComponent c).isCompact
 
-instance baseLevelComponent_connectedSpace_ASMTOR (c : ConnectedComponents R.BaseLevel) :
+instance baseLevelComponent_connectedSpace (c : ConnectedComponents R.BaseLevel) :
     ConnectedSpace (R.baseLevelComponent c) :=
   Subtype.connectedSpace (R.isConnected_baseLevelComponent c)
 

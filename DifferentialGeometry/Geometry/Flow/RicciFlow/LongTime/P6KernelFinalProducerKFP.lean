@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalBodyTr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorFinalKFP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelFinalRingsGuardedDecKFP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelFinalRingsGuardedKFP
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -24,11 +25,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (epsW_CXOU2 p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (epsW p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
-def FinalProdBodyExp_KFP (ε C : ℝ) : Prop :=
+def ProdBodyExp (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -267,7 +268,7 @@ def FinalProdBodyExp_KFP (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-def FinalProdDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
+def ProdDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} : Prop :=
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -506,15 +507,15 @@ def FinalProdDecBodyT_KFP {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ�
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem finalBody_producer_noJ10_exp_KFP :
+theorem finalBody_producer_noJ10_exp :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ C : ℝ, 1 ≤ C →
-    FinalBody0Exp_P6KFT.{u} ε C →
-    FinalProdBodyExp_KFP.{u} ε C := by
+    AncientSolutionCompactnessAndControl.{u} ε C →
+    ProdBodyExp.{u} ε C := by
   intro epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
-  have hR0 : FinalRingsBodyExp_KFP.{u} ε C :=
-    hcloseF_rings_noJ10_exp_KFP.{u} epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
+  have hR0 : RingsBodyExp.{u} ε C :=
+    hcloseF_rings_noJ10_exp.{u} epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
   intro C1' C2' Ctime' hC1 hC2 hCt
   have hR := @hR0 C1' C2' Ctime' hC1 hC2 hCt
   have hC20 : 0 ≤ C2' := ((zero_le_one : (0 : ℝ) ≤ 1).trans hC).trans hC2
@@ -535,17 +536,17 @@ theorem finalBody_producer_noJ10_exp_KFP :
       (recordsF := recordsF) (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc)
       (hrad := hrad) (hord := hord) (hscaleK := hscaleK) (hbirthA := hbirthA)
       (hpinchK0 := hpinchK0)
-      (hslabK := fun n e => derivativeBoundBefore_const_mono_A6K hCtt (hslabK n e))
-      (hpinchF := hpinchF) (hderF := fun n => derivativeBoundBefore_const_mono_A6K hCtt (hderF n))
+      (hslabK := fun n e => derivativeBoundBefore_const_mono hCtt (hslabK n e))
+      (hpinchF := hpinchF) (hderF := fun n => derivativeBoundBefore_const_mono hCtt (hderF n))
       (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (y := y) (R := R)
       (hRpos := hRpos) (hRn1 := fun n => (hRlt n).le) (hT₀ := hT₀) (Tn := Tn)
       (aSeed := aSeed) (haT := haT) (hsT := hsT) (hTnK := hTnK) (has := has) (pT := pT)
       (seedTrace := seedTrace) (L := L) (hL := hL) (hwin := hwin) (ρV := ρV) (hρV := hρV')
       (hdistQC := hdistC) (hC2 := hC20) (Aκ := Aκ) (r := r) (hgood := hgood) (hroom := hroom')
       (rX := 1) (hrX := one_pos) (hsmall := hsmall) (hclock := hclock)
-      (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel_A6K K recordsF ha₀ hHI)
-      (hRa := hRa_kernel_A6K aSeed R hRlt hRa) (T₀X := fun _ => 0)
-      (hT₀X := hT₀X_zero_A6K aSeed) (hOldX := hOldX_kernel_A6K K _)
+      (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
+      (hRa := hRa_kernel aSeed R hRlt hRa) (T₀X := fun _ => 0)
+      (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
   exact hR hphi htl htK hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hpinchF
     hslabK hderF hqR hnotK _ rfl σ y R hσ hyG hRn hRpos hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has
     hTnK pT seedTrace L hL Cg hCg hgood hwin hdistC hκ r ρV hρV hroom hdistσ hκR hclosG hκRF
@@ -553,30 +554,30 @@ theorem finalBody_producer_noJ10_exp_KFP :
     (fun hκ' hρV' hroom' hdistσ' hκR' _ hκRF' _ => hbcadC hκ' hρV' hroom' hdistσ' hκR' hκRF')
     hclock hsmall hhalf ha₀ hRa hRQ hsel
 
-theorem finalBody_producer_coarse_KFP :
-    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW_CXOU2.{u} →
+theorem finalBody_producer_coarse :
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    FinalProdBodyExp_KFP.{u} ε (p6CoarseC_C11GT6.{u} ε) := by
+    ProdBodyExp.{u} ε (LongTime.p6CoarseC.{u} ε) := by
   intro ε hε h11 hεW hεX hεN hεcone
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
-    ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11)
-  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, h11⟩]
-  exact @finalBody_producer_noJ10_exp_KFP.{u} epsW_CXOU2.{u} ε hε h11 hεW hεX hεN hεcone _ hC
+    ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε h11)
+  rw [LongTime.p6CoarseC_eq.{u} ⟨hε, h11⟩]
+  exact @finalBody_producer_noJ10_exp.{u} LongTime.epsW.{u} ε hε h11 hεW hεX hεN hεcone _ hC
     (hdec ε hε hεW)
 
-theorem finalBody_producer_noJ10_dec_KFP {η₁ : ℝ}
+theorem finalBody_producer_noJ10_dec {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
-    (hεW : ε ≤ Classical.choose ancientWitness_decoupled_P6P.{u})
+    (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy) {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
-    (hC1 : p6CoarseC_C11GT6.{u} η₁ ≤ C1₁) (hC2 : p6CoarseC_C11GT6.{u} η₁ ≤ C2₁)
-    (hCt : (p6CoarseC_C11GT6.{u} η₁).toNNReal ≤ Ctime₁)
+    (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁) (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
+    (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC20 : 0 ≤ C2') :
-    FinalProdDecBodyT_KFP.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
+    ProdDecBodyT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
-  have hR : FinalRingsDecBodyT_KFP.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁)
+  have hR : RingsDecBodyT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁)
       (Ctime₁ := Ctime₁) (C1' := C1') (C2' := C2') (Ctime' := Ctime') :=
-    hcloseF_rings_noJ10_dec_KFP.{u} hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC20
+    hcloseF_rings_noJ10_dec.{u} hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC20
   intro Ctime phi hphi K t htl htK G hG Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hCtt hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
     κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hCg hgood hwin
@@ -594,17 +595,17 @@ theorem finalBody_producer_noJ10_dec_KFP {η₁ : ℝ}
       (recordsF := recordsF) (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc)
       (hrad := hrad) (hord := hord) (hscaleK := hscaleK) (hbirthA := hbirthA)
       (hpinchK0 := hpinchK0)
-      (hslabK := fun n e => derivativeBoundBefore_const_mono_A6K hCtt (hslabK n e))
-      (hpinchF := hpinchF) (hderF := fun n => derivativeBoundBefore_const_mono_A6K hCtt (hderF n))
+      (hslabK := fun n e => derivativeBoundBefore_const_mono hCtt (hslabK n e))
+      (hpinchF := hpinchF) (hderF := fun n => derivativeBoundBefore_const_mono hCtt (hderF n))
       (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (y := y) (R := R)
       (hRpos := hRpos) (hRn1 := fun n => (hRlt n).le) (hT₀ := hT₀) (Tn := Tn)
       (aSeed := aSeed) (haT := haT) (hsT := hsT) (hTnK := hTnK) (has := has) (pT := pT)
       (seedTrace := seedTrace) (L := L) (hL := hL) (hwin := hwin) (ρV := ρV) (hρV := hρV')
       (hdistQC := hdistC) (hC2 := hC20) (Aκ := Aκ) (r := r) (hgood := hgood) (hroom := hroom')
       (rX := 1) (hrX := one_pos) (hsmall := hsmall) (hclock := hclock)
-      (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel_A6K K recordsF ha₀ hHI)
-      (hRa := hRa_kernel_A6K aSeed R hRlt hRa) (T₀X := fun _ => 0)
-      (hT₀X := hT₀X_zero_A6K aSeed) (hOldX := hOldX_kernel_A6K K _)
+      (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
+      (hRa := hRa_kernel aSeed R hRlt hRa) (T₀X := fun _ => 0)
+      (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
   exact hR hphi htl htK hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hpinchF
     hslabK hderF hqR hnotK _ rfl σ y R hσ hyG hRn hRpos hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has
     hTnK pT seedTrace L hL Cg hCg hgood hwin hdistC hκ r ρV hρV hroom hdistσ hκR hclosG hκRF

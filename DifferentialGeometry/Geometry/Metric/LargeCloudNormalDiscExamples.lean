@@ -7,7 +7,7 @@ open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometr
 open scoped BigOperators ContDiff Manifold
 namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
-theorem two_center_cloud_has_actual_normal_disc_coordinates :
+theorem two_center_cloud_has_normal_disc_coordinates :
     dist (center false) (center true) = 1 ∧
       offset ∈ (domain false : Set H) ∩ (domain true : Set H) ∧
     let S : Set H := range center

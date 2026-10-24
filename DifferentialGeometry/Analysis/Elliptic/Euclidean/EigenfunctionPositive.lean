@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem exists_positive_first_eigenfunction_core_EG
+theorem exists_positive_first_eigenfunction_core
     {Ω U : Set E2} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : E2 → ℝ}
     (hρm : Measurable ρ) (hWm : Measurable W)
@@ -55,22 +55,22 @@ theorem exists_positive_first_eigenfunction_core_EG
   have hρabs : ∀ x ∈ Ω, |ρ x| ≤ B := fun x hx => by
     rw [abs_of_nonneg (hc₀.le.trans (hρ0 x hx))]
     exact hρB x hx
-  obtain ⟨u, hu0, hu, hN, hmin⟩ := exists_rayleigh_minimizer_EG hΩ hΩb hne hρm hWm hc₀ hρ0 hρB hWB
+  obtain ⟨u, hu0, hu, hN, hmin⟩ := exists_rayleigh_minimizer hΩ hΩb hne hρm hWm hc₀ hρ0 hρB hWB
   set μ : ℝ := (∫ x in Ω, ‖hu.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * u x ^ 2 with hμ
-  have hμ0 : 0 ≤ μ := nonneg_h01_of_smooth_stab_EG hΩ hWm hB0 hWB hstab hu0 hu
-  obtain ⟨hab0, hab, habE⟩ := DeGiorgi.exists_abs_h01_EG hΩ hΩb hu0 hu
+  have hμ0 : 0 ≤ μ := nonneg_h01_of_smooth_stab hΩ hWm hB0 hWB hstab hu0 hu
+  obtain ⟨hab0, hab, habE⟩ := DeGiorgi.exists_abs_h01 hΩ hΩb hu0 hu
   have hNab : (∫ x in Ω, ρ x * |u x| ^ 2) = 1 := by simpa only [sq_abs] using hN
   have hQab : (∫ x in Ω, ‖hab.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * |u x| ^ 2 = μ := by
     simp only [sq_abs, habE, hμ]
   have hweak : ∀ φ : E2 → ℝ, DeGiorgi.MemW01p 2 φ Ω → ∀ hφ : DeGiorgi.MemW1pWitness 2 φ Ω,
       (∫ x in Ω, ⟪hab.weakGrad x, hφ.weakGrad x⟫_ℝ) =
         ∫ x in Ω, ((μ * ρ x - W x) * |u x|) * φ x := fun φ hφ0 hφ =>
-    weak_euler_lagrange_EG hΩ hρm hWm hρabs hWB hab0 hab hNab hQab hmin hφ0 hφ
+    weak_euler_lagrange hΩ hρm hWm hρabs hWB hab0 hab hNab hQab hmin hφ0 hφ
   set ψ : E2 → ℝ := fun x => μ * ρ x - W x with hψdef
   have hψs : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := (contDiffOn_const.mul hρs).sub hWs
   have hψm : Measurable ψ := (hρm.const_mul μ).sub hWm
-  have hall := DeGiorgi.memWkp_all_EG hΩ hU hΩU hψs hab hweak
-  obtain ⟨ũ, hũ, huũ⟩ := DeGiorgi.exists_contDiffOn_rep_EG hΩ hall
+  have hall := DeGiorgi.memWkp_all hΩ hU hΩU hψs hab hweak
+  obtain ⟨ũ, hũ, huũ⟩ := DeGiorgi.exists_contDiffOn_rep hΩ hall
   have hψB : ∀ x ∈ Ω, |ψ x| ≤ |μ| * B + B := fun x hx => by
     have h1 : |μ * ρ x| ≤ |μ| * B := by
       rw [abs_mul]
@@ -79,7 +79,7 @@ theorem exists_positive_first_eigenfunction_core_EG
     calc |ψ x| = |μ * ρ x - W x| := rfl
       _ ≤ |μ * ρ x| + |W x| := abs_sub _ _
       _ ≤ |μ| * B + B := add_le_add h1 h2
-  have hΔ := DeGiorgi.classical_equation_EG hΩ hψm
+  have hΔ := DeGiorgi.classical_equation hΩ hψm
     (hψs.continuousOn.mono (subset_closure.trans hΩU)) hψB hab hũ huũ.symm hweak
   have hae : ũ =ᵐ[volume.restrict Ω] fun x => |ũ x| := by
     filter_upwards [huũ] with x hx
@@ -100,7 +100,7 @@ theorem exists_positive_first_eigenfunction_core_EG
     push Not at hcon
     obtain ⟨p, hp, hp0⟩ := hcon
     have hz : ũ p = 0 := le_antisymm hp0 (hũnn p hp)
-    have hall0 := eq_zero_of_nonneg_EG hΩ hΩc hũ2 hũnn (c := fun x => W x - μ * ρ x)
+    have hall0 := eq_zero_of_nonneg hΩ hΩc hũ2 hũnn (c := fun x => W x - μ * ρ x)
       (M := B + |μ| * B) (fun x hx => by
         have h1 : -(μ * ρ x) ≤ |μ| * B := by
           have := hψB x hx
@@ -122,7 +122,7 @@ theorem exists_positive_first_eigenfunction_core_EG
   simp only [hψdef]
   ring
 
-theorem exists_positive_first_eigenfunction_EG
+theorem exists_positive_first_eigenfunction
     {Ω U : Set E2} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : E2 → ℝ}
     (hρs : ContDiffOn ℝ (⊤ : ℕ∞) ρ U) (hWs : ContDiffOn ℝ (⊤ : ℕ∞) W U)
@@ -153,7 +153,7 @@ theorem exists_positive_first_eigenfunction_EG
   have hinr : ∀ f : E2 → ℝ, (∫ x in Ω, ρ' x * f x) = ∫ x in Ω, ρ x * f x := fun f =>
     setIntegral_congr_fun hΩ.measurableSet (fun x hx => by rw [hρ'e x (hΩU' hx)])
   obtain ⟨u, μ, hu0, hu, hpos, hμ, hN, hEq, hmin⟩ :=
-    exists_positive_first_eigenfunction_core_EG hΩ hΩb hΩc hne hU hΩU hρ'm hW'm hρ's hW's
+    exists_positive_first_eigenfunction_core hΩ hΩb hΩc hne hU hΩU hρ'm hW'm hρ's hW's
       (fun x hx => by rw [hρ'e x (hΩU hx)]; exact hρpos x hx)
       (fun φ h1 h2 h3 => by
         have := hstab φ h1 h2 h3

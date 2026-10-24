@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem exists_capWindow_scalar_lower_C11G :
+theorem exists_capWindow_scalar_lower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
         {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
@@ -30,7 +31,7 @@ theorem exists_capWindow_scalar_lower_C11G :
   exact hb w hε hm E.outputMetric S.window S.window_smooth S.neck.scale S.neck.scale_pos hinner
     x hx
 
-theorem exists_not_ageZeroCapPoint_of_scalar_lt_C11G :
+theorem exists_not_ageZeroCapPoint_of_scalar_lt :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {e : Fin H.eventCount} {q : CutoffParameters}
         (R : GeometricCutoffRecord H e q), q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
@@ -39,14 +40,14 @@ theorem exists_not_ageZeroCapPoint_of_scalar_lt_C11G :
           (∀ b, metricScalarAt (H.event e).outputMetric z < (R.static b).neck.scale / 2) →
           ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
             z = (R.static b).window x ∧ ‖x.val‖ < Dcap + 1 := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H e q R hacc hm hcan Dcap hD z hz
   rintro ⟨b, x, rfl, hx⟩
   have hlow := h (H.event e) hacc hm (R.static b) (hcan b) x (lt_of_lt_of_le hx hD)
   linarith [hz b]
 
-theorem GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale_C11G {H : ObservedHistory.{u}}
+theorem GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
@@ -81,7 +82,7 @@ theorem GeometricCutoffRecord.inv_two_mul_sq_lt_static_scale_C11G {H : ObservedH
   rw [h2]
   linarith
 
-theorem RetainedCoreHistory.capWindowPoint_of_ageZero_C11G (H : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.capWindowPoint_of_ageZero (H : RetainedCoreHistory.{u})
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (z : (H.stage e.succ).Carrier) {Dcap θcap : ℝ} (hθ : 0 ≤ θcap)
@@ -95,7 +96,7 @@ theorem RetainedCoreHistory.capWindowPoint_of_ageZero_C11G (H : RetainedCoreHist
   rw [sub_self]
   exact mul_nonneg hθ (inv_nonneg.mpr ((records e).static b).neck.scale_pos.le)
 
-theorem not_mem_capWindow_inner_of_not_ageZero_C11G {H : ObservedHistory.{u}}
+theorem not_mem_capWindow_inner_of_not_ageZero {H : ObservedHistory.{u}}
     {e : Fin H.eventCount} {q : CutoffParameters} (R : GeometricCutoffRecord H e q) {Dcap : ℝ}
     (hD : StandardCap.transitionEnd + 9 < Dcap) {z : (H.stage e.succ).Carrier}
     (hnot : ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
@@ -107,7 +108,7 @@ theorem not_mem_capWindow_inner_of_not_ageZero_C11G {H : ObservedHistory.{u}}
   have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
   exact hnot ⟨b, x, hzx.symm, by linarith⟩
 
-theorem RetainedCoreHistory.not_mem_capWindow_inner_of_not_capWindowPoint_C11G
+theorem RetainedCoreHistory.not_mem_capWindow_inner_of_not_capWindowPoint
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (e : Fin H.eventCount) (z : (H.stage e.succ).Carrier) {Dcap θcap : ℝ} (hθ : 0 ≤ θcap)
@@ -116,16 +117,16 @@ theorem RetainedCoreHistory.not_mem_capWindow_inner_of_not_capWindowPoint_C11G
     (b : (H.toHistory.event e).RetainedBoundaryIndex) :
     z ∉ ((records e).static b).window ''
       {x : standardCapWindow p.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} :=
-  not_mem_capWindow_inner_of_not_ageZero_C11G (records e) hD
-    (fun hz => hnot (H.capWindowPoint_of_ageZero_C11G records e z hθ hz)) b
+  not_mem_capWindow_inner_of_not_ageZero (records e) hD
+    (fun hz => hnot (H.capWindowPoint_of_ageZero records e z hθ hz)) b
 
 namespace ObservedHistory
 
-theorem stageMetric_succ_time_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCount) :
+theorem stageMetric_succ_time (H : ObservedHistory.{u}) (e : Fin H.eventCount) :
     H.stageMetric e.succ (H.time e.succ) = (H.event e).outputMetric := by
   rw [H.stageMetric_initial, H.event_output]
 
-theorem scalar_succ_le_of_eventually_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem scalar_succ_le_of_eventually (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {pm : (H.stage e.castSucc).Carrier} {pp : (H.stage e.succ).Carrier}
     (hc : (H.event e).RegularCrossing pm pp) {B : ℝ}
     (hev : ∀ᶠ t in 𝓝[<] H.time e.succ, metricScalarAt (H.stageMetric e.castSucc t) pm ≤ B) :
@@ -142,7 +143,7 @@ theorem scalar_succ_le_of_eventually_C11G (H : ObservedHistory.{u}) (e : Fin H.e
   rw [← hc'.scalar_eq (H.event e)]
   exact hle
 
-theorem scalar_succ_le_of_slab_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem scalar_succ_le_of_slab (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {pm : (H.stage e.castSucc).Carrier} {pp : (H.stage e.succ).Carrier}
     (hc : (H.event e).RegularCrossing pm pp) {v B : ℝ} (hv : v < H.time e.succ)
     (hslab : ∀ t' : ℝ, v < t' → H.time e.castSucc < t' → t' < H.time e.succ →
@@ -150,12 +151,12 @@ theorem scalar_succ_le_of_slab_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCo
     metricScalarAt (H.event e).outputMetric pp ≤ B := by
   have hlt : max v (H.time e.castSucc) < H.time e.succ :=
     max_lt hv (H.time_strictMono e.castSucc_lt_succ)
-  refine H.scalar_succ_le_of_eventually_C11G e hc ?_
+  refine H.scalar_succ_le_of_eventually e hc ?_
   filter_upwards [Ioo_mem_nhdsLT hlt] with t ht
   exact hslab t (lt_of_le_of_lt (le_max_left _ _) ht.1)
     (lt_of_le_of_lt (le_max_right _ _) ht.1) ht.2
 
-theorem seed_scalar_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
+theorem seed_scalar_le_of_smallParabolic (H : ObservedHistory.{u})
     {T aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) {p : (H.stageAt T).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -189,7 +190,7 @@ end ObservedHistory
 
 namespace ObservedHistory
 
-theorem hprot_of_not_ageZeroCapPoint_C11G (H : ObservedHistory.{u})
+theorem hprot_of_not_ageZeroCapPoint (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -225,10 +226,10 @@ theorem hprot_of_not_ageZeroCapPoint_C11G (H : ObservedHistory.{u})
               {z : standardCapWindow q.modelRadius | ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
   intro x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he b
   have hn := hnot x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
-  exact ⟨not_mem_capWindow_inner_of_not_ageZero_C11G (records e he) hD hn.1 b,
-    not_mem_capWindow_inner_of_not_ageZero_C11G (records e he) hD hn.2 b⟩
+  exact ⟨not_mem_capWindow_inner_of_not_ageZero (records e he) hD hn.1 b,
+    not_mem_capWindow_inner_of_not_ageZero (records e he) hD hn.2 b⟩
 
-theorem exists_hprot_of_scalar_lt_C11G :
+theorem exists_hprot_of_scalar_lt :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ (H : ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
         {p : (H.stageAt T).Carrier}
@@ -270,18 +271,18 @@ theorem exists_hprot_of_scalar_lt_C11G :
                 ((records e he).static b).window ''
                   {z : standardCapWindow q.modelRadius |
                     ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H T aSeed s haT p seedTrace y Q θ Rad T₀ q records hcan hacc hm hDm hscal
   have hD : StandardCap.transitionEnd + 9 < q.modelRadius - 1 := by linarith
   have hD1 : q.modelRadius - 1 + 1 ≤ q.modelRadius := by linarith
-  refine H.hprot_of_not_ageZeroCapPoint_C11G haT seedTrace y records hD ?_
+  refine H.hprot_of_not_ageZeroCapPoint haT seedTrace y records hD ?_
   intro x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
   have hs := hscal x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
   exact ⟨h (records e he) hacc hm (hcan e he) hD1 _ fun b => (hs b).1,
     h (records e he) hacc hm (hcan e he) hD1 _ fun b => (hs b).2⟩
 
-theorem exists_hprot_of_seed_slab_scalar_C11G :
+theorem exists_hprot_of_seed_slab_scalar :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ (H : ObservedHistory.{u}) {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
         {p : (H.stageAt T).Carrier} {r : ℝ},
@@ -321,7 +322,7 @@ theorem exists_hprot_of_seed_slab_scalar_C11G :
                 ((records e he).static b).window ''
                   {z : standardCapWindow q.modelRadius |
                     ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_hprot_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_hprot_of_scalar_lt.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H T aSeed s haT p r hsmall hclock seedTrace y Q θ Rad T₀ B q records hcan hacc hm hDm
     hscale hslab
@@ -331,22 +332,20 @@ theorem exists_hprot_of_seed_slab_scalar_C11G :
   have hmax1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) B := le_max_left _ _
   have hmax2 : B ≤ max (3 / r ^ 2) B := le_max_right _ _
   refine ⟨?_, ?_⟩
-  ·
-    have hτ1 : aSeed ≤ H.stageTime e.succ := by
+  · have hτ1 : aSeed ≤ H.stageTime e.succ := by
       have hav' : (aSeed : ℝ) ≤ v := hav
       change (aSeed : ℝ) ≤ H.time e.succ
       exact hav'.trans hvτ.le
     have hτ2 : H.stageTime e.succ ≤ T := by
       change H.time e.succ ≤ (T : ℝ)
       exact (H.time_strictMono.monotone h2).trans (H.activeStage_time_le T)
-    have hseed := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace
+    have hseed := H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace
       (H.stageTime e.succ) hτ1 hτ2 e.succ (H.activeStage_stageTime e.succ)
       (h1.trans e.castSucc_lt_succ.le) h2
     change metricScalarAt (H.stageMetric e.succ (H.time e.succ)) _ ≤ _ at hseed
-    rw [H.stageMetric_succ_time_C11G e] at hseed
+    rw [H.stageMetric_succ_time e] at hseed
     linarith
-  ·
-    have hpt := H.scalar_succ_le_of_slab_C11G e (tr.crossing e h3 h4) hvτ
+  · have hpt := H.scalar_succ_le_of_slab e (tr.crossing e h3 h4) hvτ
       (fun t' h₁ h₂ h₃ => hslab x hx v hav hvs hθv tr e h3 h4 t' h₁ h₂ h₃)
     linarith
 

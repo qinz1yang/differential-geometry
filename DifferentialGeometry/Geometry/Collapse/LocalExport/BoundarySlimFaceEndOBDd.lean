@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,7 +34,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -42,16 +42,16 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem faceValue_isEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem faceValue_isEnd (dec : BoundaryDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) {N : ℕ} (γ' : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2))
-    (hU : ⋃ i, (γ' i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc)
+    (hθ : θ < 1 / 100) {N : ℕ} (γ' : Fin N → SmoothEmbeddedBaseArc (dec.bases.base 2))
+    (hU : ⋃ i, (γ' i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain)
     (hsub : ∀ i : Fin N, ∃ (k : Fin dec.slim.arcCount) (s e : ℝ), 0 ≤ s ∧ s < e ∧ e ≤ 1 ∧
       ∀ u, (γ' i).toFun u = dec.slim.arc k (s + (e - s) * u))
     {p : W.Carrier} (hpf : p ∈ frontier C.toChain.M₁_BIFc)
-    (hpD : C.toChain.stageMap 2 p ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc) :
+    (hpD : C.toChain.stageMap 2 p ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain) :
     ∃ (i : Fin N) (b : Bool), (γ' i).toFun (iccEnd b) = C.toChain.stageMap 2 p := by
   obtain ⟨i, t, ht, hti⟩ := mem_iUnion.1 (hU ▸ hpD)
   by_cases h0 : t = 0
@@ -64,23 +64,23 @@ theorem faceValue_isEnd_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
   obtain ⟨k, s, e, hs, hse, he, hfun⟩ := hsub i
   have ht0 : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm h0)
   have ht1 : t < 1 := lt_of_le_of_ne ht.2 h1
-  obtain ⟨hsat, -⟩ := C.bcg07_row_extras_BGR hεr hrd hrd4 hrdc hprem hθ dec.fibres
+  obtain ⟨hsat, -⟩ := C.row_extras hεr hrd hrd4 hrdc hprem hθ dec.fibres
   have hmem : s + (e - s) * t ∈ Ioo s e := ⟨by nlinarith, by nlinarith⟩
   have hfp : C.toChain.stageMap 2 p ∈ dec.slim.arc k '' Ioo s e :=
     ⟨s + (e - s) * t, hmem, by rw [← hfun, hti]⟩
   have hR : IsOpen {q : W.Carrier | C.toChain.stageMap 2 q ∈ dec.slim.arc k '' Ioo s e} :=
-    C.isOpen_slimArc_preimage_BG4 dec.fibres dec.slim k hs he
+    C.isOpen_slimArc_preimage dec.fibres dec.slim k hs he
   have hnot : ¬ {q : W.Carrier | C.toChain.stageMap 2 q ∈ dec.slim.arc k '' Ioo s e} ⊆
       C.toChain.M₁_BIFc := fun hsub' => hpf.2 (interior_maximal hsub' hR hfp)
   obtain ⟨q, ⟨t'', ht'', hq3⟩, hqM⟩ := not_subset.1 hnot
   have hmemI : t'' ∈ Icc (0 : ℝ) 1 := ⟨hs.trans ht''.1.le, ht''.2.le.trans he⟩
   have hqb : C.toChain.stageMap 2 q ∈ dec.bases.base 2 :=
     hq3 ▸ dec.slim.arc_subset_base k ⟨t'', hmemI, rfl⟩
-  have hqX : q ∈ dec.bases.source 2 := C.mem_source_of_stageMap_mem_base_OBDd dec hqb
+  have hqX : q ∈ dec.bases.source 2 := C.mem_source_of_stageMap_mem_base dec hqb
   have hu : (t'' - s) / (e - s) ∈ Icc (0 : ℝ) 1 :=
     ⟨div_nonneg (by linarith [ht''.1]) (sub_pos.2 hse).le,
       (div_le_one (sub_pos.2 hse)).2 (by linarith [ht''.2])⟩
-  have hqC : C.toChain.stageMap 2 q ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc := by
+  have hqC : C.toChain.stageMap 2 q ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain := by
     rw [← hU]
     refine mem_iUnion.2 ⟨i, (t'' - s) / (e - s), hu, ?_⟩
     rw [hfun, mul_div_cancel₀ _ (sub_pos.2 hse).ne', ← hq3]

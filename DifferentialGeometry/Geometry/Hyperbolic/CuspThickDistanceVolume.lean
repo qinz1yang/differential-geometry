@@ -24,7 +24,7 @@ private local instance instBorelE₃_S26 : BorelSpace E₃ := ⟨rfl⟩
 
 universe u
 
-theorem cusp_measure_le_torusArea_exp_mul_S26 (Hc : HyperbolicCusp) {S : Set (Topology.Torus × ℝ)}
+theorem cusp_measure_le_torusArea_exp_mul (Hc : HyperbolicCusp) {S : Set (Topology.Torus × ℝ)}
     {a b : ℝ} (hS : ∀ q ∈ S, a < q.2 ∧ q.2 < b) :
     (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _
         (riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric) volume).withDensity
@@ -55,7 +55,7 @@ theorem cusp_measure_le_torusArea_exp_mul_S26 (Hc : HyperbolicCusp) {S : Set (To
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i : Fin T.count)
 
-theorem paramDensity_cuspMap_cuspAngle_le_S26 {v : E₃} (hv0 : 0 < v 2) :
+theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
     paramDensity H.metric (T.cuspMap i ∘ cuspAngleParam) v ≤
       cuspAngleConstant * (Real.exp (-v 2) *
         paramDensity (T.cusp i).torusMetric torusAngleParam (cuspCoordEquiv v).1) := by
@@ -93,7 +93,7 @@ theorem paramDensity_cuspMap_cuspAngle_le_S26 {v : E₃} (hv0 : 0 < v 2) :
       exact metric_inner_mfderiv_cuspAngleParam (T.cusp i) hv0 x x)
   rwa [Real.one_rpow, one_mul, hsqrt] at h
 
-theorem volume_cuspMap_image_le_S26 {S : Set (Topology.Torus × ℝ)}
+theorem volume_cuspMap_image_le {S : Set (Topology.Torus × ℝ)}
     (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) (hSd : ∀ p ∈ S, 0 < p.2) :
     riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (T.cuspMap i '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S)) ≤
@@ -119,9 +119,9 @@ theorem volume_cuspMap_image_le_S26 {S : Set (Topology.Torus × ℝ)}
   rw [hT, riemannianVolumeMeasure_image_eq H.metric hUo hKm hKU hΨ hinj,
     ← setLIntegral_cuspAngleSet_eq (T.cusp i).torusMetric hS]
   refine setLIntegral_mono' hKm fun v hv => ?_
-  exact ENNReal.ofReal_le_ofReal (paramDensity_cuspMap_cuspAngle_le_S26 T i (hKU hv))
+  exact ENNReal.ofReal_le_ofReal (paramDensity_cuspMap_cuspAngle_le T i (hKU hv))
 
-theorem cusp_window_volume_le_S26 : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a → a ≤ b →
+theorem cusp_window_volume_le : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a → a ≤ b →
     riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0 ∧ q.2.val 0 < b}) ≤
       ENNReal.ofReal (A * Real.exp (-a) * (b - a)) := by
@@ -144,8 +144,8 @@ theorem cusp_window_volume_le_S26 : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 �
     rintro _ ⟨q, ⟨hq1, hq2⟩, rfl⟩
     refine ⟨q, ⟨(q.1, q.2.val 0), ⟨hq1, hq2⟩, ?_⟩, rfl⟩
     exact Prod.ext rfl (halfSpaceOneLift_val_zero_self q.2)
-  have hvol := volume_cuspMap_image_le_S26 T i hSm fun p hp => lt_of_le_of_lt ha hp.1
-  have hμ := cusp_measure_le_torusArea_exp_mul_S26 (T.cusp i) (S := S) (a := a) (b := b)
+  have hvol := volume_cuspMap_image_le T i hSm fun p hp => lt_of_le_of_lt ha hp.1
+  have hμ := cusp_measure_le_torusArea_exp_mul (T.cusp i) (S := S) (a := a) (b := b)
     fun q hq => hq
   calc _ ≤ _ := measure_mono hsub
     _ ≤ _ := hvol

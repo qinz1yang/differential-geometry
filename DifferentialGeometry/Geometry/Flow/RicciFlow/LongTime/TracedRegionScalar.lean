@@ -39,7 +39,7 @@ private theorem normSq_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventC
   obtain rfl := eq_of_heq hp
   exact h
 
-theorem scalar_le_of_isTracedRegion_trace_P6M (H : ObservedHistory.{u})
+theorem scalar_le_of_isTracedRegion_trace (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ δ C : ℝ}
     (hreg : H.isTracedRegion s y ρ δ C)
     (x : (H.stageAt s).Carrier) (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ)
@@ -79,7 +79,7 @@ theorem scalar_le_of_isTracedRegion_trace_P6M (H : ObservedHistory.{u})
   exact scalar_le_of_normSq_le_P6M _ _
     (normSq_congr_P6M H hact t' C _ _ hpt hb)
 
-theorem scalar_le_of_isTracedRegion_window_P6M (H : ObservedHistory.{u})
+theorem scalar_le_of_isTracedRegion_window (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ δ C : ℝ}
     (hreg : H.isTracedRegion s y ρ δ C)
     (x : (H.stageAt s).Carrier) (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ)

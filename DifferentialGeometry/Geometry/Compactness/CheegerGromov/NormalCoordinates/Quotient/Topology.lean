@@ -48,7 +48,7 @@ def IntrinsicBallChart.bufferedTransitionGlueData
     exact hij
   let U : Set E := Metric.ball (0 : E) (ρ / 8)
   have hU : IsOpen U := Metric.isOpen_ball
-  have hsub : U ⊆ Metric.ball (0 : E) (ρ / 2) := Metric.ball_subset_ball (by linarith)
+  have hsub : U ⊆ Metric.ball (0 : E) (ρ / 2) := _root_.Metric.ball_subset_ball (by linarith)
   have hself : ∀ i z, z ∈ U → J ⟨(i,i),hrefl i⟩ z = z := by
     intro i z hz
     have heq := NormalBallChart.transition_limit_self
@@ -56,7 +56,7 @@ def IntrinsicBallChart.bufferedTransitionGlueData
       (hconv ⟨(i,i),hrefl i⟩) (fun z hz => Filter.Eventually.of_forall (fun k => by
         change z ∈ (c i k).hom.source
         rw [(c i k).source_eq]
-        exact Metric.ball_subset_ball (by linarith) hz))
+        exact _root_.Metric.ball_subset_ball (by linarith) hz))
     exact heq (hsub hz)
   have hinv : ∀ i j (h : near i j = true) z, z ∈ U → J ⟨(i,j),h⟩ z ∈ U →
       J ⟨(j,i),hsymm i j h⟩ (J ⟨(i,j),h⟩ z) = z := by

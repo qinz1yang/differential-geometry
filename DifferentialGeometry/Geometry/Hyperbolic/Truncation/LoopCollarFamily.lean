@@ -16,21 +16,21 @@ section Family
 variable {M : Type u} [TopologicalSpace M] {I : Type v}
   {H : I → FiniteVolumeHyperbolicModel.{u}}
 
-abbrev TorusIdx_LTP1 (T : ∀ i, HyperbolicTruncation (H i)) : Type v := Σ i : I, Fin (T i).count
+abbrev TorusIdx (T : ∀ i, HyperbolicTruncation (H i)) : Type v := Σ i : I, Fin (T i).count
 
-def familyRegion_LTP1 (T : ∀ i, HyperbolicTruncation (H i)) (f : ∀ i, (H i).Carrier → M) : Set M :=
+def familyRegion (T : ∀ i, HyperbolicTruncation (H i)) (f : ∀ i, (H i).Carrier → M) : Set M :=
   (⋃ i, f i '' ((T i).inclusion '' ((T i).core.interior : Set (T i).core.Carrier)))ᶜ
 
 variable (T : ∀ i, HyperbolicTruncation (H i)) (D : ∀ i, Set (H i).Carrier)
 
-theorem exists_uniform_scale_LTP1 [Finite I] (hDo : ∀ i, IsOpen (D i))
+theorem exists_uniform_scale [Finite I] (hDo : ∀ i, IsOpen (D i))
     (hr : ∀ i, range (T i).inclusion ⊆ D i) :
-    ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (j : TorusIdx_LTP1 T) (z : Torus) (s : ℝ), |s| < c →
-      bicollar_LTP1 (T j.1) j.2 (z, s) ∈ D j.1 := by
-  have hj : ∀ j : TorusIdx_LTP1 T, ∀ᶠ s in 𝓝 (0 : ℝ), ∀ z : Torus,
-      (z, s) ∈ (bicollar_LTP1 (T j.1) j.2).source ∧ bicollar_LTP1 (T j.1) j.2 (z, s) ∈ D j.1 := by
+    ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ (j : TorusIdx T) (z : Torus) (s : ℝ), |s| < c →
+      bicollar (T j.1) j.2 (z, s) ∈ D j.1 := by
+  have hj : ∀ j : TorusIdx T, ∀ᶠ s in 𝓝 (0 : ℝ), ∀ z : Torus,
+      (z, s) ∈ (bicollar (T j.1) j.2).source ∧ bicollar (T j.1) j.2 (z, s) ∈ D j.1 := by
     intro j
-    let b := bicollar_LTP1 (T j.1) j.2
+    let b := bicollar (T j.1) j.2
     have hA : IsOpen (b.source ∩ b ⁻¹' D j.1) :=
       b.continuousOn.isOpen_inter_preimage b.open_source (hDo j.1)
     have hsub : (univ : Set Torus) ×ˢ ({0} : Set ℝ) ⊆ b.source ∩ b ⁻¹' D j.1 := by
@@ -39,7 +39,7 @@ theorem exists_uniform_scale_LTP1 [Finite I] (hDo : ∀ i, IsOpen (D i))
       subst hs0
       refine ⟨⟨by norm_num, by norm_num⟩, ?_⟩
       change b (z, 0) ∈ D j.1
-      rw [bicollar_zero_LTP1]
+      rw [bicollar_zero]
       exact hr j.1 ⟨_, rfl⟩
     obtain ⟨u, v, hu, hv, hzu, hsv, huv⟩ :=
       generalized_tube_lemma isCompact_univ isCompact_singleton hA hsub

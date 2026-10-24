@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Cov
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Bounds
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWFixedWindowC11KS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShallowConsumerC11KS
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section Contract
 
-def PickedCenterNeighborhood_C11PT (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
+def PickedCenterNeighborhood (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) : Prop :=
   ∀ (j' : Fin K.eventCount) (v : ℝ), K.time j'.castSucc < v → v < K.time j'.succ →
@@ -53,7 +55,7 @@ def PickedCenterNeighborhood_C11PT (Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (C
 theorem pickedCenterNeighborhood_zero_C11PT (Dw Tc θ Rn qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stageAt σ).Carrier) :
-    PickedCenterNeighborhood_C11PT Dw 0 Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y := by
+    PickedCenterNeighborhood Dw 0 Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ y := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
   have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
@@ -65,10 +67,10 @@ end Contract
 
 section Payment
 
-theorem kswHU_of_pickedCenter_C11PT {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
+theorem kswHU_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ₀ : 0 ≤ θ₀) (hRn : 0 < Rn)
-    (hPC : PickedCenterNeighborhood_C11PT Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Cgrad
+    (hPC : PickedCenterNeighborhood Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Cgrad
       K σ y)
     (j' : Fin K.eventCount) (v : ℝ) (hv1 : K.time j'.castSucc < v) (hv2 : v < K.time j'.succ)
     (hvT : (σ : ℝ) - Tc / Rn ≤ v) (hvσ : v ≤ σ)
@@ -123,22 +125,22 @@ theorem kswHU_of_pickedCenter_C11PT {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : �
       have : Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w) ≤ 0 :=
         div_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le (Real.sqrt_nonneg _)
       linarith
-    have hDd : 0 < Dd / Real.sqrt Rn := ENNReal.ofReal_pos.mp (zero_le.trans_lt hzw)
     have hRq : Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w) ≤
         Rad / Real.sqrt Rn :=
       div_le_div_of_nonneg_left hRad0 (Real.sqrt_pos.2 hRn) (Real.sqrt_le_sqrt hRw)
-    change riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
-      (tr.point j'.castSucc le_rfl hjσ) x < ENNReal.ofReal ((Dd + Rad) / Real.sqrt Rn)
-    calc riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
-          (tr.point j'.castSucc le_rfl hjσ) x
-        ≤ riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
-            (tr.point j'.castSucc le_rfl hjσ) w +
-          riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v) w x :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ < ENNReal.ofReal (Dd / Real.sqrt Rn) + ENNReal.ofReal (Rad / Real.sqrt Rn) :=
-          ENNReal.add_lt_add hzw (hx'.trans_le (ENNReal.ofReal_le_ofReal hRq))
-      _ = ENNReal.ofReal ((Dd + Rad) / Real.sqrt Rn) := by
-          rw [← ENNReal.ofReal_add hDd.le (hRad.le.trans hRq), add_div]
+    have hmono : Dd / Real.sqrt Rn +
+        Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w) ≤
+        (Dd + Rad) / Real.sqrt Rn := by
+      rw [add_div]
+      exact add_le_add (le_refl _) hRq
+    exact (DifferentialGeometry.riemannianBallOf_subset_of_edist_lt
+      (g := (K.toHistory.event j').incoming.flow.base.metric v)
+      (p := tr.point j'.castSucc le_rfl hjσ) (q := w)
+      (r := Rad / Real.sqrt ((K.toHistory.event j').incoming.flow.scalar v w))
+      (R := Dd / Real.sqrt Rn) hzw).trans
+      (DifferentialGeometry.riemannianBallOf_mono
+        ((K.toHistory.event j').incoming.flow.base.metric v)
+        (tr.point j'.castSucc le_rfl hjσ) hmono) hx
   refine ⟨fun x hx hC => (hPC j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x (hsub x hx)).1 hC,
     fun x hx v' hv' hθ' hC => (hPC j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x (hsub x hx)).2.1 v' hv'
       (by linarith) hC,
@@ -150,7 +152,7 @@ end Payment
 
 section T1
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT
+theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -216,7 +218,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) →
-      (∀ᶠ n in l, PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ
+      (∀ᶠ n in l, PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ
         ε C1 C2 Cgrad (K n) (σ n) (y n)) →
       ∀ᶠ n in l,
       ∀ x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
@@ -261,8 +263,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_short_C11KS (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
-      (ksw_pos_C11KS2 hθ₀) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
+    Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+      (ksw_pos hθ₀) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn
       aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hPC => ?_⟩
@@ -273,10 +275,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT
   have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
     rw [neg_div, sub_neg_eq_add]
     exact hvσ1
-  exact kswHU_of_pickedCenter_C11PT hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
+  exact kswHU_of_pickedCenter hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
     hjσ tr w hzw hRw
 
-theorem ObservedHistory.shallowSliceRC_of_pickedCenter_C11PT
+theorem ObservedHistory.shallowSliceRC_of_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -344,12 +346,12 @@ theorem ObservedHistory.shallowSliceRC_of_pickedCenter_C11PT
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
-      PickedCenterNeighborhood_C11PT Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
+      PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
         Cgrad (K n) (σ n) (y n)) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_pickedCenter_C11PT (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.hsliceR_lateHI_core_pickedCenter (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
       hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV
       A Dd hA hDd

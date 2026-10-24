@@ -15,7 +15,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-theorem exists_scale_match_C11SP :
+theorem exists_scale_match :
     ∃ C : ℝ, 0 < C ∧
     ∀ {H : ObservedHistory.{u}} {parameters : CutoffParameters} {e₁ e₂ : Fin H.eventCount}
       (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
@@ -60,15 +60,15 @@ theorem exists_scale_match_C11SP :
   have hslab := B.metric_on_slab nx hnx hn v ⟨by linarith, hv0⟩ hstart hend
   let gs := (H.event nx).incoming.flow.base.metric (H.time e₁.succ)
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) gs
-  have hband := chart_band_estimates_wide_NK2 (B.stageChart_smooth nx hnx hn) gm (B.metric v)
+  have hband := chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
     (a := 3 / 5) (C := 2) (T := Icc (-(G₂.delta α)⁻¹) (G₂.delta α)⁻¹) (by
       intro z V W
       change _ = (scaleMetric _ _ _).inner _ _ _
       rw [scaleMetric_inner, hslab z V W, hsv])
-    (fun z hz => (B.band_cyl_NK (G₂.two_le_order_NK α) hδ v ⟨hvhalf, hv0.le⟩ z hz).1)
-    (fun z hz => (B.band_cyl_NK (G₂.two_le_order_NK α) hδ v ⟨hvhalf, hv0.le⟩ z hz).2)
-  have hheight : chartHeight_NK (B.stageChart nx hnx hn) (B.stageChart nx hnx hn w) =
-      w.1.2 := chartHeight_chart_NK (B.stageChart_smooth nx hnx hn).isEmbedding.injective w
+    (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).1)
+    (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).2)
+  have hheight : chartHeight (B.stageChart nx hnx hn) (B.stageChart nx hnx hn w) =
+      w.1.2 := chartHeight_chart (B.stageChart_smooth nx hnx hn).isEmbedding.injective w
   have hR := hband.1 _ ⟨w, rfl⟩ (by rw [hheight]; exact abs_le.mp hw)
   rw [DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv] at hR
   have hgs : gs = (H.event e₁).outputMetric := by

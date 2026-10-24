@@ -32,7 +32,7 @@ theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
     (hsec : ∀ i, ∀ y ∈ ball (p i) (ρ i), SectionalBoundedBelowAt (g i) y (-((ρ i)⁻¹ ^ 2)))
     (c : Option (ι × Bool) → Y) (hc : Function.Injective c)
     (hq : dist (c none) x < 1 / 4) {δ : ℝ} (hδ : 0 < δ)
-    (hpacket : PairedComparisonPacket (δ / 2) {c none}
+    (hpacket : PairedAngleComparison (δ / 2) {c none}
       (fun j => c (some (j, true))) (fun j => c (some (j, false)))) :
     ∃ a A r R : ℝ, 0 < a ∧ a ≤ A ∧ 0 < r ∧ r < 1 / 4 ∧ 2 < R ∧
       ∀ η : ℝ, 0 < η → ∀ᶠ i in atTop,
@@ -46,7 +46,7 @@ theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
           (∀ j, (z j).val ∈ ball (p i) R) ∧
           ball (z none).val (2 * r) ⊆ ball (p i) R ∧
           fourPointComparison 1 (ball (p i) R) ∧
-          PairedComparisonPacket δ (ball (z none).val (2 * r))
+          PairedAngleComparison δ (ball (z none).val (2 * r))
             (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
           (∀ w ∈ ball (z none).val (2 * r), ∀ j,
             dist w (z (some j)).val ∈ Icc a A) ∧
@@ -58,7 +58,7 @@ theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
     apply fourPointComparison_of_sectional_lower_bound_on_eight_ball
       (g i) (hmetric i) (p i) (by norm_num)
     intro y hy
-    have hcurv := hsec i y (ball_subset_ball (show 8 * R ≤ ρ i by linarith) hy)
+    have hcurv := hsec i y (_root_.Metric.ball_subset_ball (show 8 * R ≤ ρ i by linarith) hy)
     apply hcurv.mono
     have hinv : (ρ i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hione.le
     have hpow : (ρ i)⁻¹ ^ 2 ≤ 1 := pow_le_one₀ (inv_nonneg.mpr (by linarith)) hinv
@@ -98,7 +98,7 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_packet_of_sectional_lower_bou
       SectionalBoundedBelowAt (X.obj i).metric y (-((ρ i)⁻¹ ^ 2)))
     {x : Y} (c : Option (ι × Bool) → Y) (hc : Function.Injective c)
     (hq : dist (c none) x < 1 / 4) {δ : ℝ} (hδ : 0 < δ)
-    (hpacket : PairedComparisonPacket (δ / 2) {c none}
+    (hpacket : PairedAngleComparison (δ / 2) {c none}
       (fun j => c (some (j, true))) (fun j => c (some (j, false)))) :
     let : ∀ i, MetricSpace (X.obj i).M := fun i =>
       (properMetricOn (X.obj i) (hcomplete i) (hconn i)).alignedMetricSpace (X.obj i)
@@ -115,7 +115,7 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_packet_of_sectional_lower_bou
           (∀ j, (z j).val ∈ ball (X.obj i).basepoint R) ∧
           ball (z none).val (2 * r) ⊆ ball (X.obj i).basepoint R ∧
           fourPointComparison 1 (ball (X.obj i).basepoint R) ∧
-          PairedComparisonPacket δ (ball (z none).val (2 * r))
+          PairedAngleComparison δ (ball (z none).val (2 * r))
             (fun j => (z (some (j, true))).val) (fun j => (z (some (j, false))).val) ∧
           (∀ w ∈ ball (z none).val (2 * r), ∀ j,
             dist w (z (some j)).val ∈ Icc a A) ∧

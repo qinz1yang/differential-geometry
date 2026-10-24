@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedCone3C11KX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyP6M2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -17,8 +18,8 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6GW
-    {θ : ℝ} (hS : ShortSLTGuarded_C11KX.{u} θ)
+theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
+    {θ : ℝ} (hS : ShortSLTGuarded.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -50,7 +51,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6G
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - θ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         ∀ ξ : TangentSpace ThreeModel x,
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -59,7 +60,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6G
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - θ / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-        ∀ z ∈ U, GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v τ z →
+        ∀ z ∈ U, GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v τ z →
         ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -99,14 +100,14 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6G
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
   intro T hT hTs hTt hTa _ _ z hz hg
-  have hncT := K.tested_noncollapse_eventPrefix_P6M j (κ := κ) (ρ := ρ) (a := T) (t := v)
-    {x | x ∈ U ∧ GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v T x}
+  have hncT := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ) (a := T) (t := v)
+    {x | x ∈ U ∧ GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v T x}
     (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
       (hz'.2.mono Ctime.coe_nonneg hq.le h1))
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
+def KSWGuarded (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -155,7 +156,7 @@ def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
           Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v' x →
-          GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v v' x →
+          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v v' x →
           ∀ ξ : TangentSpace ThreeModel x,
             |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -166,7 +167,7 @@ def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
           K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
           ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
                 (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
-          GuardKX_C11KX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v τ z →
+          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v τ z →
           ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -197,14 +198,14 @@ def KSWGuarded_P6GW (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem kswGuarded_of_shortSLTGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    (hS : ShortSLTGuarded_C11KX.{u} θ₀) : KSWGuarded_P6GW.{u} θ₀ := by
+theorem kswGuarded_of_shortSLTGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
+    (hS : ShortSLTGuarded.{u} θ₀) : KSWGuarded.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
-  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late_P6L3.{u} Ctime
+  obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, -, hζ₀, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded_P6GW hS hεle κ C1 C2 hκ
+    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded hS hεle κ C1 C2 hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by
@@ -253,11 +254,11 @@ theorem kswGuarded_of_shortSLTGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (h
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-theorem kswGuarded_P6GW {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded_P6GW.{u} θ₀ :=
-  kswGuarded_of_shortSLTGuarded_P6GW hθ₀ hθ₀2 (shortSLT_guarded_C11KX hθ₀)
+theorem kswGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded.{u} θ₀ :=
+  kswGuarded_of_shortSLTGuarded hθ₀ hθ₀2 (shortSLT_guarded hθ₀)
 
-theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
-    {θ₀ : ℝ} (hK : KSWGuarded_P6GW.{u} θ₀)
+theorem ObservedHistory.hsliceR_lateHI_core_short_guarded
+    {θ₀ : ℝ} (hK : KSWGuarded.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -345,7 +346,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - θ₀ / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v' x →
-            GuardKX_C11KX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v v' x →
+            GuardKX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v v' x →
             ∀ ξ : TangentSpace ThreeModel x,
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((Kh n).event j').incoming.flow.scalar v' x *
@@ -356,7 +357,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
             ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
-            GuardKX_C11KX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v τ z →
+            GuardKX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v τ z →
             ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
               ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -497,12 +498,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq_P6M2 (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=

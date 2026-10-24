@@ -32,10 +32,10 @@ namespace SlimCentreOn
 
 variable {β₁ : ℝ} {j : X}
 
-theorem cutoff_eq_one_BAUGP (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
-    (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff_BCNT x = 1 := by
+theorem cutoff_eq_one (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
+    (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
-    inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) (by rwa [← mul_assoc] at hx)
+    inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -50,47 +50,47 @@ theorem cutoff_eq_one_BAUGP (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K 
 
 end SlimCentreOn
 
-theorem sgpSlimList_mem_self_BAUGP
+theorem slim_list_mem_self
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X} (hi : i ∈ L.slim.centres) :
-    i ∈ sgpSlimList_BAUGP L.slim i := by
+    i ∈ slimList L.slim i := by
   refine ⟨hi, i, ?_, mem_ball_self (by have := hρ i; positivity)⟩
   apply subset_tsupport
-  have h1 : L.slim.cutoff_BCNT i i = 1 := by
+  have h1 : L.slim.cutoff i i = 1 := by
     rw [L.slim.cutoff_BCNT_of_mem hi]
-    exact (L.slim.centre i hi).cutoff_eq_one_BAUGP hΔ hσs hσs1
+    exact (L.slim.centre i hi).cutoff_eq_one hΔ hσs hσs1
       (mem_ball_self (by have := hρ i; positivity))
   rw [Function.mem_support, h1]
   exact one_ne_zero
 
-theorem sgpSlimList_bounds_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slim_list_bounds (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
-    (hj : j ∈ sgpSlimList_BAUGP L.slim i) :
+    (hj : j ∈ slimList L.slim i) :
     j ∈ L.slim.centres ∧ 99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
       dist i j < 2 * (1000000 * Δ) * ρ i := by
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨hjc, x, hx1, hx2⟩ := hj
-  have h1 := L.slim.tsupport_cutoff_subset_BCNT j
+  have h1 := L.slim.tsupport_cutoff_subset j
   have hxj : x ∈ closedBall j (95 / 100 * (1000000 * Δ) * ρ j) := by
-    refine closedBall_subset_closedBall ?_ (h1 hx1)
+    refine _root_.Metric.closedBall_subset_closedBall ?_ (h1 hx1)
     have := hρ j
     nlinarith
   obtain ⟨hs1, hs2, hd⟩ := slim_comparison_list_bounds L.lipschitz_scale (hρ i) (hρ j)
     (L := 1000000 * Δ) (by positivity) (by rw [hΛc]; linarith) ⟨x, hxj, hx2⟩
   exact ⟨hjc, hs1, hs2, hd⟩
 
-theorem sgp02_reference_tests_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X} (hi : i ∈ S.centres) :
     letI := (S.centre i hi).instZ
     100 * (1000000 * Δ) ≤ (β 1)⁻¹ ∧
       (∀ x ∈ ball i (100 * (1000000 * Δ) * ρ i), ∀ x' ∈ ball i (100 * (1000000 * Δ) * ρ i),
-        |dist (sgpSplitMap_BAUGP (S.centre i hi) x) (sgpSplitMap_BAUGP (S.centre i hi) x') -
+        |dist (splitMap (S.centre i hi) x) (splitMap (S.centre i hi) x') -
           (ρ i)⁻¹ * dist x x'| ≤ δ) ∧
-      ∀ y, dist y (sgpSplitMap_BAUGP (S.centre i hi) i) < 20 * (1000000 * Δ) →
-        ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (sgpSplitMap_BAUGP (S.centre i hi) x) < δ := by
+      ∀ y, dist y (splitMap (S.centre i hi) i) < 20 * (1000000 * Δ) →
+        ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (splitMap (S.centre i hi) x) < δ := by
   let _ := (S.centre i hi).instZ
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests_SGP X (S.centre i hi).Z
+  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X (S.centre i hi).Z
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i (S.centre i hi).z (β 1) δ (1000000 * Δ)
     (by linarith) (S.centre i hi).split hβ
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
@@ -103,7 +103,7 @@ theorem sgp02_reference_tests_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ �
   obtain ⟨x, hx, hxy⟩ := h3 y hy
   exact ⟨x, (hball _ x).mpr hx, hxy⟩
 
-theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
+theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -113,14 +113,14 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
         (Q : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
-        ∀ i ∈ Q.slim.centres, ∀ j ∈ sgpSlimList_BAUGP Q.slim i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+        ∀ i ∈ Q.slim.centres, ∀ j ∈ slimList Q.slim i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
           ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
-            |ρ j / ρ i * sgpRaw_BAUGP Q.slim j x - a * sgpRaw_BAUGP Q.slim i x -
-              ρ j / ρ i * sgpRaw_BAUGP Q.slim j i| < E := by
+            |ρ j / ρ i * slimRaw Q.slim j x - a * slimRaw Q.slim i x -
+              ρ j / ρ i * slimRaw Q.slim j i| < E := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   set H : ℝ := 30 * (1000000 * Δ) with hH
   set τ : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτ
-  obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := sgp02_parameters_SGP hΔ hE hH hτ
+  obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := kleinerLott_reference_parameters hΔ hE hH hτ
   have hkn : (1 : ℕ) ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; norm_num
   obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ0 hτ1 hβ₂ hβ₂1
@@ -133,7 +133,7 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     Ue₁ Ue₂ Q hβ2 hβ1 hLc hΛ hLΛ i hi j hj
   have hri := hρ i
   have hrj := hρ j
-  obtain ⟨hjc, hs1, hs2, hd⟩ := sgpSlimList_bounds_BAUGP Q hΔ0 hΛ hLΛ hj
+  obtain ⟨hjc, hs1, hs2, hd⟩ := slim_list_bounds Q hΔ0 hΛ hLΛ hj
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hβσ : 3 * β 1 ≤ σ := by
     have := hβ1.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -174,14 +174,14 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   let _ := Sj.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso_SGP Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Sj.Z)) (WithLp 2 (E1 × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), Sj.z)) (β 1) Sj.split
-    (realProdIso_SGP Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
+    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq φ₀
+  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcomp : @CompleteSpace X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace :=
     (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr ‹CompleteSpace X›
   have hsig : @SigmaCompactSpace X
@@ -190,7 +190,7 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   obtain ⟨Λ₁, hΛ₁, hal⟩ := @hprop X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ hsig hcomp gR hmR i
     (fun y hy => hsecR y hy) hrank Sj.Z Si.Z _ _ Sj.z Si.z j (β 1) (β 1) c hc hcmin hcmax hdR hβη
     hβσ φ ψ
-  obtain ⟨a, ha1, hlin⟩ := coisometry_fin_one_SGP Λ₁ hΛ₁
+  obtain ⟨a, ha1, hlin⟩ := coisometry_fin_one Λ₁ hΛ₁
   refine ⟨a, ha1, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
@@ -202,18 +202,18 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have hβinv : 2 * (H + 1) ≤ (β 1)⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hb0]
     simpa only [one_div] using hβH
-  have hui : |sgpRaw_BAUGP Q.slim i x| ≤ H + 1 := by
-    rw [sgpRaw_of_mem_BAUGP Q.slim hi]
+  have hui : |slimRaw Q.slim i x| ≤ H + 1 := by
+    rw [slim_raw_of_mem Q.slim hi]
     have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Si.Z))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1) Si.split x
       (show (ρ i)⁻¹ * dist x i < (β 1)⁻¹ by linarith only [hxR, hβinv, hΔ, hH]) i
       (show (ρ i)⁻¹ * dist i i < (β 1)⁻¹ by rw [dist_self, mul_zero]; positivity)
     have hdii : (ρ i)⁻¹ * dist i i = 0 := by rw [dist_self, mul_zero]
-    change |dist (sgpSplitMap_BAUGP Si x) (sgpSplitMap_BAUGP Si i) - (ρ i)⁻¹ * dist x i| ≤ β 1 at hdist
-    rw [sgpSplitMap_center_BAUGP] at hdist
-    have hfst := WithLp.dist_fst_le (sgpSplitMap_BAUGP Si x) (WithLp.toLp 2 ((0 : ℝ), Si.z))
+    change |dist (splitMap Si x) (splitMap Si i) - (ρ i)⁻¹ * dist x i| ≤ β 1 at hdist
+    rw [split_map_center] at hdist
+    have hfst := WithLp.dist_fst_le (splitMap Si x) (WithLp.toLp 2 ((0 : ℝ), Si.z))
     rw [Real.dist_eq] at hfst
-    change |(sgpSplitMap_BAUGP Si x).fst - 0| ≤ _ at hfst
+    change |(splitMap Si x).fst - 0| ≤ _ at hfst
     rw [sub_zero] at hfst
     have hb1 : β 1 ≤ 1 := by
       have : 1 / (2 * (H + 1)) ≤ 1 := by
@@ -223,14 +223,14 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     linarith only [hfst, hxR, hb1, (abs_le.mp hdist).2]
   have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := hxR.trans hHτ
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
-      ψ x).fst = realFinOneIso_SGP (sgpRaw_BAUGP Q.slim i x) := by
-    rw [sgpRaw_of_mem_BAUGP Q.slim hi]
+      ψ x).fst = realFinOneIso (slimRaw Q.slim i x) := by
+    rw [slim_raw_of_mem Q.slim hi]
     rfl
   have hφx : ∀ y, (@KleinerLottApprox.toFun X _
       ((mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc)) _ j _ (β 1) φ y).fst =
-        realFinOneIso_SGP (sgpRaw_BAUGP Q.slim j y) := by
+        realFinOneIso (slimRaw Q.slim j y) := by
     intro y
-    rw [hφ, sgpRaw_of_mem_BAUGP Q.slim hjc]
+    rw [hφ, slim_raw_of_mem Q.slim hjc]
     rfl
   have hnorm : ‖(@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
       ψ x).fst‖ ≤ H + 1 := by
@@ -238,23 +238,23 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     exact hui
   have hmain := hal x hxτ hnorm
   rw [hψx, hφx, hφx, hlin] at hmain
-  have hrw : c • realFinOneIso_SGP (sgpRaw_BAUGP Q.slim j x) -
-      realFinOneIso_SGP (a * sgpRaw_BAUGP Q.slim i x) - c • realFinOneIso_SGP (sgpRaw_BAUGP Q.slim j i) =
-      realFinOneIso_SGP (c * sgpRaw_BAUGP Q.slim j x - a * sgpRaw_BAUGP Q.slim i x -
-        c * sgpRaw_BAUGP Q.slim j i) := by
+  have hrw : c • realFinOneIso (slimRaw Q.slim j x) -
+      realFinOneIso (a * slimRaw Q.slim i x) - c • realFinOneIso (slimRaw Q.slim j i) =
+      realFinOneIso (c * slimRaw Q.slim j x - a * slimRaw Q.slim i x -
+        c * slimRaw Q.slim j i) := by
     rw [map_sub, map_sub, ← map_smul, ← map_smul, smul_eq_mul, smul_eq_mul]
   rw [hrw, LinearIsometryEquiv.norm_map, Real.norm_eq_abs] at hmain
   exact hmain.trans_lt hτE
 
-theorem LocalPacketsOnB.slim_value_sgpRaw_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem LocalPacketsOnB.slim_value_sgpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
-    |(P.slim.centre j hj).coord_BCG2 x - sgpRaw_BAUGP P.slim j x| < vs := by
-  rw [sgpRaw_of_mem_BAUGP P.slim hj]
+    |(P.slim.centre j hj).coord x - slimRaw P.slim j x| < vs := by
+  rw [slim_raw_of_mem P.slim hj]
   exact P.slim_value j hj x hx
 
 end DifferentialGeometry.Geometry.Collapse

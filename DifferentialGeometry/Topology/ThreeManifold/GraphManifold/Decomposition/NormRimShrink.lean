@@ -308,8 +308,7 @@ theorem disjoint_rimCircle_of_subset_interior {k : Fin D.vertexCount} {K : Set W
   by_cases hk : D.handleEnd h b = k
   · rw [hk] at hxB
     exact Vertex.boundaryImage_inter_interior_subset _ ⟨hxB, hxint⟩ hxW
-  ·
-    obtain ⟨q, hq, hqx⟩ := hxB
+  · obtain ⟨q, hq, hqx⟩ := hxB
     obtain ⟨z, hz1, hz2⟩ := exists_mem_inter_interior_range (by simp)
       (D.vertex (D.handleEnd h b)).piece.smooth (D.vertex (D.handleEnd h b)).piece.mfderiv_bijective
       isOpen_interior (x := q) (by rw [hqx]; exact hxint)

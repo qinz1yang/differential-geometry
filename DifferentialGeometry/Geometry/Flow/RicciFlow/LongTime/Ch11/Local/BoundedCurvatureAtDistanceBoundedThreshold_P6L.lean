@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarRay
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -75,7 +76,7 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence_P6L
   rw [heq] at h
   exact (le_abs_self _).trans h
 
-theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L
+theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ) (U : ∀ i, Set (P i).Carrier)
     (hgradient : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo (a i) (s i), q i < (A i).flow.scalar t y →
@@ -283,7 +284,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_P6L
         (scaleMetric ((A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val)
           hQi ((A (f (κ₁ (φ n)))).endpointTerminalLimitMetric (P (f (κ₁ (φ n))))).metric)
         (γ (φ n) a) (γ (φ n) b) = ENNReal.ofReal |a - b| := hmin (φ n)
-    exact (A (f (κ₁ (φ n)))).nonempty_scaled_spatialNeck_of_minimizing_segment_P6L hQi
+    exact (A (f (κ₁ (φ n)))).nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointwise_witness hQi
       (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha, halpha1])) heps hτpos hn hmin'
       (hW _ _ hUmem hq) hleft hright
 

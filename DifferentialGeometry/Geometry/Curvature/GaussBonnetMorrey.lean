@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem not_exists_const_of_riemannianDiskArea_pos_GB
+theorem not_exists_const_of_riemannianDiskArea_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)}
     (hA : 0 < riemannianDiskArea g u) : ¬ ∃ c : M, ∀ z : closedDisk, u z = c := by
   rintro ⟨c, hc⟩
@@ -23,7 +23,7 @@ theorem not_exists_const_of_riemannianDiskArea_pos_GB
   rw [hu, riemannianDiskArea_const] at hA
   exact lt_irrefl 0 hA
 
-theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_GB
+theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary
     [CompactSpace M] [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ₀ : freeLoop M} {u : C(closedDisk, M)}
     (hM : IsMorreyDisk g γ₀ u) {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
@@ -38,7 +38,7 @@ theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_GB
   hU.curvature_inequality g (hM.conformal_of_extension_closedBall hU)
     (fun q hq => hM.tension_eq_zero_of_extension hU q hq) hnon hγ hi hφ hm htrace
 
-theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_of_area_pos_GB
+theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_of_area_pos
     [CompactSpace M] [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ₀ : freeLoop M} {u : C(closedDisk, M)}
     (hM : IsMorreyDisk g γ₀ u) {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
@@ -50,7 +50,7 @@ theorem IsMorreyDisk.two_pi_le_integral_sectionalDensity_add_boundary_of_area_po
     2 * Real.pi ≤
       (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapSectionalDensity g U z) +
       (∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity g U γ φ θ) :=
-  hM.two_pi_le_integral_sectionalDensity_add_boundary_GB hU
-    (not_exists_const_of_riemannianDiskArea_pos_GB g hA) hγ hi hφ hm htrace
+  hM.two_pi_le_integral_sectionalDensity_add_boundary hU
+    (not_exists_const_of_riemannianDiskArea_pos g hA) hγ hi hφ hm htrace
 
 end DifferentialGeometry.Geometry

@@ -342,7 +342,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
             (closedHalfDisk 0 (1 / 4)) (x : ℂ)) = 0 := by
   let χr := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   have hHunit : closedHalfDisk 0 (1 / 4) ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hbarunit {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       conj z ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hHunit hz

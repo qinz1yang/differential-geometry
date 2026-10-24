@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem norm_sub_le_of_segment_fderiv_le_FCF {F : Type*} [NormedAddCommGroup F]
+theorem norm_sub_le_of_segment_fderiv_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ψ : F → ℝ} {a z : F} {C : ℝ}
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ ψ ((1 - t) • a + t • z))
     (hb : ∀ t ∈ Icc (0 : ℝ) 1, ‖fderiv ℝ ψ ((1 - t) • a + t • z)‖ ≤ C) :
@@ -45,8 +45,8 @@ theorem norm_sub_le_of_segment_fderiv_le_FCF {F : Type*} [NormedAddCommGroup F]
     obtain ⟨t, ht, rfl⟩ := hx
     exact hb t ht
 
-theorem fc30_stage_shift_FCF
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem stage_shift
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -79,7 +79,7 @@ theorem fc30_stage_shift_FCF
       |ψ z - ψ (cgpGlobalMap P.toLocalChartFamily P.zero p)| ≤
         gafCutoffConstant * (4 * gafKappa / 5) := by
     intro ψ z hd hb hz
-    have h := norm_sub_le_of_segment_fderiv_le_FCF hd hb
+    have h := norm_sub_le_of_segment_fderiv_le hd hb
     rw [Real.norm_eq_abs] at h
     calc |ψ z - ψ (cgpGlobalMap P.toLocalChartFamily P.zero p)|
         ≤ gafCutoffConstant / ρ p * ‖z - cgpGlobalMap P.toLocalChartFamily P.zero p‖ := h

@@ -17,7 +17,7 @@ theorem not_pairedComparisonPacket_of_dimH_le_one
     (hcomp : fourPointComparison 0 (univ : Set X))
     (hcomplete : ∀ z : X, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
     (hdim : dimH (univ : Set X) ≤ 1) (hcard : Fintype.card ι = 2)
-    (q : X) (a b : ι → X) : ¬ PairedComparisonPacket (1/1000) {q} a b := by
+    (q : X) (a b : ι → X) : ¬ PairedAngleComparison (1/1000) {q} a b := by
   intro hp
   have h := hp.card_le_dimH hcurves (hcomp.of_zero (by norm_num))
     Filter.univ_mem (subset_univ _) (by norm_num) (by norm_num [hcard]) (fun z _ => hcomplete z)

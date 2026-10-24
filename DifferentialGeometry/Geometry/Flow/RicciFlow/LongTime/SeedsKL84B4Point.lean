@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem b4_point_S87 (H : ObservedHistory.{u}) (params : CutoffParameters)
+theorem b4_point (H : ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i params)
     (hev : ∀ {a t : Icc (0 : ℝ) H.horizon} {τ r K Λ : ℝ},
       0 < τ → 0 < r → 0 < K → 1 ≤ Λ → 2 * (9 * K) < Λ ^ 2 → Real.exp (9 * K * τ) < 2 →
@@ -67,7 +67,7 @@ theorem b4_point_S87 (H : ObservedHistory.{u}) (params : CutoffParameters)
       i.succ ≤ H.activeStage w → H.activeStage a₂ ≤ i.castSucc ∧ i.succ ≤ H.activeStage u :=
     fun i hf hl => ⟨(H.activeStage_mono ha₂).trans hf, hl.trans (H.activeStage_mono hwu)⟩
   have hy : y ∈ riemannianBallOf (H.stageMetric (H.activeStage w) w) y r :=
-    mem_riemannianBallOf_self_S33 _ _ hr
+    mem_riemannianBallOf_self _ _ hr
   have hδ' : ∀ (i : Fin H.eventCount), H.activeStage a_w ≤ i.castSucc → i.succ ≤ H.activeStage w →
       ∀ j, (records i).delta j ≤ 1 / 8646 :=
     fun i hf hl => hδ i (hcross i hf hl).1 (hcross i hf hl).2
@@ -75,7 +75,7 @@ theorem b4_point_S87 (H : ObservedHistory.{u}) (params : CutoffParameters)
       ∀ h, Λ * (records i).nominalRadius h ≤ r :=
     fun i hf hl => hnom i (hcross i hf hl).1 (hcross i hf hl).2
   by_cases hreg : H.time (H.activeStage w) < w.val
-  · exact record_seed_tracedRegion_CX2 H params records hτ hr hK hΛ hKΛ hexp ha haw hreg hy Y hbound hδ' hnom'
+  · exact record_seed_tracedRegion H params records hτ hr hK hΛ hKΛ hexp ha haw hreg hy Y hbound hδ' hnom'
   · have hle := H.activeStage_time_le w
     exact hev hτ hr hK hΛ hKΛ hexp ha haw (le_antisymm hle (not_lt.mp hreg)) hw0 hy Y hbound hδ' hnom'
 

@@ -283,7 +283,7 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
       (fun p hp ↦ hAnorm i j p (hball hp))
   · have hp0Outer : p0 ∈ parabolicCylinder (Set.Icc a b)
         (Metric.closedBall center Rext) :=
-      ⟨hp0Time, Metric.closedBall_subset_closedBall hRRext.le hp0Space⟩
+      ⟨hp0Time, _root_.Metric.closedBall_subset_closedBall hRRext.le hp0Space⟩
     have hfun : (fun i j ↦
         parabolicChartPrincipalCoefficientExtension (I := I)
           center R Rext G.metric chartCenter p0 i j p0) =

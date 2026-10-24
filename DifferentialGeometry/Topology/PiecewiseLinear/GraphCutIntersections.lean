@@ -19,14 +19,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 theorem section34GraphSplitCell_subset_vertex_of_subset
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
     section34GraphSplitCell 𝒦 𝒦' e ⊆ section34GraphVertexCell 𝒦 𝒦' w := by
   classical
   obtain ⟨a, b, -, hab, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
   obtain ⟨p, hp⟩ := 𝒦'.complex.nonempty_of_mem_faces w.2.1
   have hpe : p ∈ (e.1 : Set Ea) := hwe hp
   rw [hab] at hpe
-  have hequal (z : Section34VertexIndex 𝒦 𝒦') (hpz : p ∈ z.1) : w = z := by
+  have hequal (z : VertexIndex 𝒦 𝒦') (hpz : p ∈ z.1) : w = z := by
     apply Subtype.ext
     have hw : ({p} : Finset Ea) = w.1 := Finset.eq_of_subset_of_card_le
       (Finset.singleton_subset_iff.mpr hp) (by simp [w.2.2.1])
@@ -40,14 +40,14 @@ theorem section34GraphSplitCell_subset_vertex_of_subset
     exact inter_subset_right
 
 private noncomputable def graphFactor (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    Option (Section34VertexIndex 𝒦 𝒦' ⊕ Section34EdgeIndex 𝒦 𝒦') → Set M
+    Option (VertexIndex 𝒦 𝒦' ⊕ EdgeIndex 𝒦 𝒦') → Set M
   | none => univ
   | some (.inl w) => section34GraphVertexCell 𝒦 𝒦' w
   | some (.inr e) => section34GraphSplitCell 𝒦 𝒦' e
 
 private theorem graphFactor_inter
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (a b : Option (Section34VertexIndex 𝒦 𝒦' ⊕ Section34EdgeIndex 𝒦 𝒦'))
+    (a b : Option (VertexIndex 𝒦 𝒦' ⊕ EdgeIndex 𝒦 𝒦'))
     (hne : (graphFactor 𝒦 𝒦' a ∩ graphFactor 𝒦 𝒦' b).Nonempty) :
     ∃ c, graphFactor 𝒦 𝒦' a ∩ graphFactor 𝒦 𝒦' b = graphFactor 𝒦 𝒦' c ∧
       (c = none → a = none ∧ b = none) := by
@@ -90,25 +90,25 @@ private theorem graphFactor_inter
               (disjoint_iff_inter_eq_empty.mp (pairwise_disjoint_section34GraphSplitCell
                 𝒦 𝒦' hef))).elim
 
-private def residualSimplex : Section34SimplexIndex 𝒦 3 ⊕ Section34SimplexIndex 𝒦 4 →
+private def residualSimplex : SimplexIndex 𝒦 3 ⊕ SimplexIndex 𝒦 4 →
     Finset Ea
   | .inl s => s.1
   | .inr t => t.1
 
-private theorem residualSimplex_mem (r : Section34SimplexIndex 𝒦 3 ⊕
-    Section34SimplexIndex 𝒦 4) : residualSimplex r ∈ 𝒦.complex.faces := by
+private theorem residualSimplex_mem (r : SimplexIndex 𝒦 3 ⊕
+    SimplexIndex 𝒦 4) : residualSimplex r ∈ 𝒦.complex.faces := by
   cases r with
   | inl s => exact s.2.1
   | inr t => exact t.2.1
 
-private theorem residualSimplex_card_le (r : Section34SimplexIndex 𝒦 3 ⊕
-    Section34SimplexIndex 𝒦 4) : (residualSimplex r).card ≤ 4 := by
+private theorem residualSimplex_card_le (r : SimplexIndex 𝒦 3 ⊕
+    SimplexIndex 𝒦 4) : (residualSimplex r).card ≤ 4 := by
   cases r with
   | inl s => exact s.2.2.le.trans (by decide)
   | inr t => exact t.2.2.le
 
 private noncomputable def residualFactor (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    Option (Section34SimplexIndex 𝒦 3 ⊕ Section34SimplexIndex 𝒦 4) → Set M
+    Option (SimplexIndex 𝒦 3 ⊕ SimplexIndex 𝒦 4) → Set M
   | none => univ
   | some r => section34GraphResidualCell 𝒦 𝒦' (residualSimplex r)
 
@@ -116,7 +116,7 @@ variable [T2Space M]
 
 private theorem residualFactor_inter
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (a b : Option (Section34SimplexIndex 𝒦 3 ⊕ Section34SimplexIndex 𝒦 4))
+    (a b : Option (SimplexIndex 𝒦 3 ⊕ SimplexIndex 𝒦 4))
     (hne : (residualFactor 𝒦 𝒦' a ∩ residualFactor 𝒦 𝒦' b).Nonempty) :
     ∃ c, residualFactor 𝒦 𝒦' a ∩ residualFactor 𝒦 𝒦' b = residualFactor 𝒦 𝒦' c ∧
       (c = none → a = none ∧ b = none) := by
@@ -149,8 +149,8 @@ private theorem residualFactor_inter
       · exact ⟨some (.inl ⟨t, ht, hc⟩), heq, fun h => (Option.some_ne_none _ h).elim⟩
       · exact ⟨some (.inr ⟨t, ht, hc⟩), heq, fun h => (Option.some_ne_none _ h).elim⟩
 
-private def graphTag : Section34CutLabelOf 𝒦 𝒦' →
-    Option (Section34VertexIndex 𝒦 𝒦' ⊕ Section34EdgeIndex 𝒦 𝒦')
+private def graphTag : CutLabelOf 𝒦 𝒦' →
+    Option (VertexIndex 𝒦 𝒦' ⊕ EdgeIndex 𝒦 𝒦')
   | .vertexBall w => some (.inl w)
   | .tetraBall _ => none
   | .splitDisk e => some (.inr e)
@@ -160,8 +160,8 @@ private def graphTag : Section34CutLabelOf 𝒦 𝒦' →
   | .edgeArc i => some (.inr i.1.2)
   | .markedPoint p => some (.inr p.1.2)
 
-private def residualTag : Section34CutLabelOf 𝒦 𝒦' →
-    Option (Section34SimplexIndex 𝒦 3 ⊕ Section34SimplexIndex 𝒦 4)
+private def residualTag : CutLabelOf 𝒦 𝒦' →
+    Option (SimplexIndex 𝒦 3 ⊕ SimplexIndex 𝒦 4)
   | .vertexBall _ => none
   | .tetraBall t => some (.inr t)
   | .splitDisk _ => none
@@ -172,21 +172,21 @@ private def residualTag : Section34CutLabelOf 𝒦 𝒦' →
   | .markedPoint p => some (.inl p.1.1)
 
 omit [T2Space M] in
-private theorem cutFamily_eq_factors (l : Section34CutLabelOf 𝒦 𝒦') :
+private theorem cutFamily_eq_factors (l : CutLabelOf 𝒦 𝒦') :
     section34GraphCutFamily 𝒦 𝒦' l =
       graphFactor 𝒦 𝒦' (graphTag l) ∩ residualFactor 𝒦 𝒦' (residualTag l) := by
   cases l <;> simp [section34GraphCutFamily, graphTag, residualTag, graphFactor,
     residualFactor, residualSimplex, inter_comm]
 
 omit [T2Space M] in
-private theorem cutFamily_tags_ne_none (l : Section34CutLabelOf 𝒦 𝒦') :
+private theorem cutFamily_tags_ne_none (l : CutLabelOf 𝒦 𝒦') :
     ¬ (graphTag l = none ∧ residualTag l = none) := by
   cases l <;> simp [graphTag, residualTag]
 
 private theorem exists_cutFamily_of_factors
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (a : Option (Section34VertexIndex 𝒦 𝒦' ⊕ Section34EdgeIndex 𝒦 𝒦'))
-    (b : Option (Section34SimplexIndex 𝒦 3 ⊕ Section34SimplexIndex 𝒦 4))
+    (a : Option (VertexIndex 𝒦 𝒦' ⊕ EdgeIndex 𝒦 𝒦'))
+    (b : Option (SimplexIndex 𝒦 3 ⊕ SimplexIndex 𝒦 4))
     (hnot : ¬ (a = none ∧ b = none))
     (hne : (graphFactor 𝒦 𝒦' a ∩ residualFactor 𝒦 𝒦' b).Nonempty) :
     ∃ l, graphFactor 𝒦 𝒦' a ∩ residualFactor 𝒦 𝒦' b =
@@ -234,7 +234,7 @@ private theorem exists_cutFamily_of_factors
 
 theorem exists_section34GraphCutFamily_inter_eq_of_nonempty
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (l m : Section34CutLabelOf 𝒦 𝒦')
+    (l m : CutLabelOf 𝒦 𝒦')
     (hne : (section34GraphCutFamily 𝒦 𝒦' l ∩ section34GraphCutFamily 𝒦 𝒦' m).Nonempty) :
     ∃ k, section34GraphCutFamily 𝒦 𝒦' l ∩ section34GraphCutFamily 𝒦 𝒦' m =
       section34GraphCutFamily 𝒦 𝒦' k := by
@@ -258,7 +258,7 @@ theorem exists_section34GraphCutFamily_inter_eq_of_nonempty
 
 theorem section34GraphCutFamily_inter_eq_iUnion_common_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (l m : Section34CutLabelOf 𝒦 𝒦') :
+    (l m : CutLabelOf 𝒦 𝒦') :
     section34GraphCutFamily 𝒦 𝒦' l ∩ section34GraphCutFamily 𝒦 𝒦' m =
       ⋃ k ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') l ∩
         section34Face (section34GraphCutFamily 𝒦 𝒦') m, section34GraphCutFamily 𝒦 𝒦' k := by

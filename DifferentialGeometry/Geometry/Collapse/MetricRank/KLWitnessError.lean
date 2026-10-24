@@ -10,7 +10,7 @@ namespace KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {p : X} {q : Y} {δ : ℝ}
 
-theorem kl_witness_error_SMR (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
+theorem kl_witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
     (hy : ∀ i, dist (y i) q < δ⁻¹ - δ) :
     ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p δ⁻¹) ∧
       (∀ i, dist (y i) (f.toFun (x i)) < 2 * δ) ∧
@@ -37,13 +37,13 @@ theorem kl_witness_error_SMR (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι
     rw [abs_le] at hr
     linarith [hr.1, hr.2]
 
-theorem kl_witness_error_three_twentieths_SMR (f : KleinerLottApprox p q (3 / 20)) {ι : Type*}
+theorem kl_witness_error_three_twentieths (f : KleinerLottApprox p q (3 / 20)) {ι : Type*}
     (y : ι → Y) (hy : ∀ i, dist (y i) q < 391 / 60) :
     ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p (20 / 3)) ∧
       (∀ i j, |dist (x i) (x j) - dist (y i) (y j)| < 3 / 4) ∧
       (∀ i, dist (x i) p < dist (y i) q + 9 / 20) := by
   have hinv : (3 / 20 : ℝ)⁻¹ = 20 / 3 := by norm_num
-  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error_SMR y (fun i => by
+  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error y (fun i => by
     have := hy i
     rw [hinv]
     linarith)
@@ -55,12 +55,12 @@ theorem kl_witness_error_three_twentieths_SMR (f : KleinerLottApprox p q (3 / 20
 
 end KleinerLottApprox
 
-theorem kl_witness_error_consumer_SMR :
+theorem kl_witness_error_consumer :
     ∃ x₀ x₁ : ℝ, |x₀| < 20 / 3 ∧ |x₁| < 20 / 3 ∧ |dist x₀ x₁ - 1| < 3 / 4 ∧
       |x₀| < 1 + 9 / 20 ∧ |x₁| < 2 + 9 / 20 := by
   let f : KleinerLottApprox (0 : ℝ) (0 : ℝ) (3 / 20) :=
     (IsometryEquiv.refl ℝ).toKleinerLottApprox rfl (by norm_num) (by norm_num)
-  obtain ⟨x, hx, hpair, hrad⟩ := f.kl_witness_error_three_twentieths_SMR
+  obtain ⟨x, hx, hpair, hrad⟩ := f.kl_witness_error_three_twentieths
     (fun i : Fin 2 => ((i : ℕ) + 1 : ℝ)) (fun i => by
       fin_cases i <;> simp [Real.dist_eq] <;> norm_num)
   refine ⟨x 0, x 1, ?_, ?_, ?_, ?_, ?_⟩

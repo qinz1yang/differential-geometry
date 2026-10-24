@@ -91,7 +91,7 @@ theorem image_riemannianBallOf_cutPieceMap
         h g Φ p x hRpos (show (0 : ℝ) < 1 by norm_num) hsource hupper hxR
       have hle' : riemannianEDistOf g (cutPieceMap D i p) (cutPieceMap D i x) ≤
           riemannianEDistOf h p x := by
-        simpa only [hΦmap, ENNReal.ofReal_one, one_mul] using hle
+        simpa only [hΦmap, _root_.ENNReal.ofReal_one, one_mul] using hle
       exact hle'.trans_lt hx
     · intro y hy
       have hfin : riemannianEDistOf g (cutPieceMap D i p) y ≠ ⊤ :=

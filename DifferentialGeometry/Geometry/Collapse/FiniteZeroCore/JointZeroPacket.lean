@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LFR49InputsApplications
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
 
 set_option autoImplicit false
 
@@ -58,17 +60,31 @@ theorem exists_curvature_scale_along_of_eventual {X : ℕ → Type u} [∀ i, Me
       have hy' : riemannianEDistOf (g i) (p i) y < ENNReal.ofReal (L' i) := hy
       rw [h, ENNReal.ofReal_zero] at hy'
       exact ENNReal.not_lt_zero hy'
-  obtain ⟨Hs, hHs, -, hHsec⟩ := exists_curvature_scale_of_signed_ball_lower_bounds g p hL' hη hsec'
+  have hηmax : Tendsto (fun i => max (η i) 0) atTop (𝓝 0) := by
+    simpa only [max_self] using hη.max (tendsto_const_nhds (x := (0 : ℝ)))
+  obtain ⟨Hs, hHs, hHL, hHε⟩ :=
+    DifferentialGeometry.Analysis.exists_tendsto_atTop_le_and_inv_sq_le
+      (l := atTop) hL' (fun i => le_max_right (η i) 0) hηmax
   refine ⟨fun k => Hs (φ k), hHs.comp hφ.tendsto_atTop, fun k y hy => ?_⟩
   have hy' : y ∈ riemannianBallOf (g (φ k)) (p (φ k)) (Hs (φ k)) := by
     change riemannianEDistOf (g (φ k)) (p (φ k)) y < ENNReal.ofReal (Hs (φ k))
     rw [hmetric]
     have hd : dist (p (φ k)) y < Hs (φ k) := by rw [dist_comm]; exact mem_ball.mp hy
     exact (ENNReal.ofReal_lt_ofReal_iff (dist_nonneg.trans_lt hd)).mpr hd
-  have h := hHsec (φ k) y hy'
-  rwa [← inv_pow] at h
+  have hyL : y ∈ riemannianBallOf (g (φ k)) (p (φ k)) (L' (φ k)) :=
+    riemannianBallOf_mono (g (φ k)) (p (φ k)) (hHL (φ k)) hy'
+  by_cases hpos : 0 < Hs (φ k)
+  · have hKle : -((Hs (φ k))⁻¹ ^ 2) ≤ -η (φ k) := by
+      rw [inv_pow]
+      have h1 : max (η (φ k)) 0 ≤ (Hs (φ k) ^ 2)⁻¹ := hHε (φ k) hpos
+      exact (neg_le_neg h1).trans (neg_le_neg (le_max_left _ _))
+    exact (hsec' (φ k) y hyL).mono hKle
+  · exfalso
+    have hlt : riemannianEDistOf (g (φ k)) (p (φ k)) y < ENNReal.ofReal (Hs (φ k)) := hy'
+    rw [ENNReal.ofReal_of_nonpos (not_lt.mp hpos)] at hlt
+    exact ENNReal.not_lt_zero hlt
 
-theorem lfr49_finite_joint_zero_packet_compact_tier
+theorem finite_joint_zero_packet_compact_tier
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)]
@@ -154,8 +170,7 @@ theorem lfr49_finite_joint_zero_packet_compact_tier
           ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N ∞,
             Ψ.source = Metric.ball (p (φ i)) (ρ' * R) ∧ Ψ.target = univ := by
     by_cases hc : CompactSpace N
-    ·
-      obtain ⟨R₂, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
+    · obtain ⟨R₂, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
         (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
         (fun i => p (φ i)) G q j hpt hexh hconv hdist
       set R : ℝ := max (max R₁ R₂) T with hRdef

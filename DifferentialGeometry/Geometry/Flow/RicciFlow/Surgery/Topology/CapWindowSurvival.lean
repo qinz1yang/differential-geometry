@@ -240,7 +240,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
         (fun x v => by rw [hLzero]; exact hupper x v) hcurv θ ⟨hθ.le, le_rfl⟩ x y
       have hx : ‖x.val‖ < D+1 := x.property
       have hy : ‖y.val‖ < D+1 := y.property
-      simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hmapdist
+      simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hmapdist
       exact hmapdist.trans (hlocaldist.trans (ENNReal.ofReal_le_ofReal (by linarith only [hx, hy])))
     have hcross := H.exists_regularCrossing_of_backwardSurvivor_initial_eq first last hle J i hf hl
       Ξ hbirth z endpoint Atrace hanchor

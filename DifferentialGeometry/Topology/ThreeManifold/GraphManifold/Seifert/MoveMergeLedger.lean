@@ -28,7 +28,7 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
       ∀ i, Nonempty (FrozenLedger Eq σ i.1 σ' (f i).1) := by
   classical
   let D := σ.selectedProductModels j b hj hsolid hhost hk hkind B theta
-  obtain ⟨A⟩ := D.exists_mixedProductAssembly
+  obtain ⟨A⟩ := D.exists_mixedProduct
   let e := σ.toTorus.contractAlongProtectedEquiv {j} σ.prot
     (Finset.disjoint_singleton_right.mpr hj)
   let f := σ.toTorus.contractAlongFrozenEquiv (σ.toTorus.seamPair j) {j}

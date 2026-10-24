@@ -12,19 +12,19 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactFaceBallInvariants.curve_crossing_trace_circle
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.curve_crossing_trace_circle
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
-    (e : Section34CompactEdgeIndex K K') {x : E3}
+    (e : CompactEdgeIndex K K') {x : E3}
     (hx : x ∈ J ∩ section34CompactSplitDiskImage srcBd f₁ e) :
     HasPLCurveCrossingOnAt (frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
       J (section34CompactSplitDiskImage srcBd f₁ e) x := by
@@ -42,18 +42,18 @@ theorem Section34CompactFaceBallInvariants.curve_crossing_trace_circle
     (Filter.Eventually.of_forall fun _ => Iff.rfl) hloc
     (Filter.Eventually.of_forall fun _ => Iff.rfl)
 
-theorem Section34CompactFaceBallInvariants.eventually_frontier_face_torus_eq
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.eventually_frontier_face_torus_eq
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (s : Section34CompactSimplexIndex K 3) {x : E3} (hx : x ∈ fblBd s) :
+    (s : CompactSimplexIndex K 3) {x : E3} (hx : x ∈ fblBd s) :
     ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) ↔
       y ∈ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
   have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
-  let O := (⋃ w ∈ {w : Section34CompactVertexIndex K K' | ¬ Section34Incident w.1 s.1},
+  let O := (⋃ w ∈ {w : CompactVertexIndex K K' | ¬ Incident w.1 s.1},
     section34CompactVertexBallImage src f₁ w)ᶜ
   have hO : IsOpen O := ((Set.toFinite _).isClosed_biUnion fun w _ =>
     (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed).isOpen_compl
@@ -67,7 +67,7 @@ theorem Section34CompactFaceBallInvariants.eventually_frontier_face_torus_eq
     constructor
     · rintro ⟨hy, hyO⟩
       obtain ⟨w, hyw⟩ := mem_iUnion.mp hy
-      by_cases hw : Section34Incident w.1 s.1
+      by_cases hw : Incident w.1 s.1
       · exact ⟨mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hyw⟩, hyO⟩
       · exact (hyO (mem_iUnion₂.mpr ⟨w, hw, hyw⟩)).elim
     · rintro ⟨hy, hyO⟩
@@ -79,16 +79,16 @@ theorem Section34CompactFaceBallInvariants.eventually_frontier_face_torus_eq
   filter_upwards [hO.mem_nhds hxO] with y hy
   exact ⟨fun h => (hfr.subset ⟨h, hy⟩).1, fun h => (hfr.symm.subset ⟨h, hy⟩).1⟩
 
-theorem Section34CompactFaceBallInvariants.curve_crossing_on_face_torus
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.curve_crossing_on_face_torus
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
-    (e : Section34CompactEdgeIndex K K') {x : E3}
+    (e : CompactEdgeIndex K K') {x : E3}
     (hx : x ∈ J ∩ section34CompactSplitDiskImage srcBd f₁ e) :
     HasPLCurveCrossingOnAt
       (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))

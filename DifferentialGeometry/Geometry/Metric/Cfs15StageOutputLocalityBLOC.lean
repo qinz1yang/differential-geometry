@@ -12,7 +12,7 @@ namespace DifferentialGeometry.MetricGeometry
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem clm_apply_starProjection_kerOrth_BLOC (J : H →L[ℝ] F) (w : H) :
+theorem clm_apply_starProjection_kerOrth (J : H →L[ℝ] F) (w : H) :
     J ((LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ.starProjection w) = J w := by
   have h := Submodule.sub_starProjection_mem_orthogonal
     (K := (LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ) w
@@ -25,7 +25,7 @@ namespace Cfs15StageOutput
 
 variable {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem exists_contributor_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S) :
+theorem exists_contributor (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S) :
     ∃ i ∈ O.I, x ∈ closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x) := by
   have hrx := O.radius_pos x hx
   have hε := O.eps_pos
@@ -38,21 +38,21 @@ theorem exists_contributor_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
   have h2 : 0 < ε⁻¹ * r i := by positivity
   linarith
 
-theorem affine_locality_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
+theorem affine_locality (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (J : H →L[ℝ] F) (c : F)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       J i = c ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section_C15 ε r P O.hI z) = J z - c) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section ε r P O.hI z) = J z - c) ∧
     (∀ w ∈ O.Z ∩ ball x (8 * ε⁻¹ * r x), J w = c) ∧
     (∀ z ∈ ball x (r x), J (O.ambient z) = c) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) → J (O.p ⟨z, hz⟩ : H) = c) ∧
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) → J (O.p ⟨z, hz⟩ : H) = c) ∧
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) := by
-  obtain ⟨i₀, hi₀, hwin⟩ := O.exists_contributor_BLOC hx
+  obtain ⟨i₀, hi₀, hwin⟩ := O.exists_contributor hx
   have hKo : (LinearMap.ker (J : H →ₗ[ℝ] F))ᗮᗮ = LinearMap.ker (J : H →ₗ[ℝ] F) :=
     Submodule.orthogonal_orthogonal _
-  have hJK := clm_apply_starProjection_kerOrth_BLOC J
+  have hJK := clm_apply_starProjection_kerOrth J
   have hc0 : J i₀ = c := (hcontrib i₀ hi₀ ⟨x, hwin⟩).1
-  have hloc := O.locality_C15 hx (LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ
+  have hloc := O.locality hx (LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ
     ((LinearMap.ker (J : H →ₗ[ℝ] F))ᗮ.starProjection i₀) (fun i hi hne => by
       obtain ⟨hJi, hPi⟩ := hcontrib i hi hne
       refine ⟨?_, by rw [hKo]; exact hPi⟩
@@ -78,64 +78,64 @@ theorem affine_locality_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (h
     rw [← hcomp, hev.fderiv_eq]
     exact fderiv_const_apply c
 
-theorem linear_kernel_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
+theorem linear_kernel (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (J : H →L[ℝ] F)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       J i = 0 ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section_C15 ε r P O.hI z) = J z) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section ε r P O.hI z) = J z) ∧
     O.Z ∩ ball x (8 * ε⁻¹ * r x) ⊆ LinearMap.ker (J : H →ₗ[ℝ] F) ∧
     (∀ z ∈ ball x (r x), O.ambient z ∈ LinearMap.ker (J : H →ₗ[ℝ] F)) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) →
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) →
       (O.p ⟨z, hz⟩ : H) ∈ LinearMap.ker (J : H →ₗ[ℝ] F)) ∧
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := O.affine_locality_BLOC hx J 0 hcontrib
+  obtain ⟨h1, h2, h3, h4, h5⟩ := O.affine_locality hx J 0 hcontrib
   exact ⟨fun z hz => by rw [h1 z hz, sub_zero], fun w hw => h2 w hw, fun z hz => h3 z hz,
     fun z hzΩ hz => h4 z hzΩ hz, h5⟩
 
-theorem scalar_marker_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
+theorem scalar_marker (O : Cfs15StageOutput k K ε cw S T r P) {x : H} (hx : x ∈ S)
     (v : H →L[ℝ] ℝ)
     (hcontrib : ∀ i ∈ O.I, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       v i = 1 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), v (cfs15Section_C15 ε r P O.hI z) = v z - 1) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), v (cfs15Section ε r P O.hI z) = v z - 1) ∧
     (∀ w ∈ O.Z ∩ ball x (8 * ε⁻¹ * r x), v w = 1) ∧
     (∀ z ∈ ball x (r x), v (O.ambient z) = 1) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) → v (O.p ⟨z, hz⟩ : H) = 1) ∧
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) → v (O.p ⟨z, hz⟩ : H) = 1) ∧
     (∀ z ∈ ball x (r x), v.comp (fderiv ℝ O.ambient z) = 0) :=
-  O.affine_locality_BLOC hx v 1 hcontrib
+  O.affine_locality hx v 1 hcontrib
 
-theorem affine_locality_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
+theorem affine_locality_of_cloud (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (J : H →L[ℝ] F) (c : F)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       J i = c ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section_C15 ε r P O.hI z) = J z - c) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section ε r P O.hI z) = J z - c) ∧
     (∀ w ∈ O.Z ∩ ball x (8 * ε⁻¹ * r x), J w = c) ∧
     (∀ z ∈ ball x (r x), J (O.ambient z) = c) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) → J (O.p ⟨z, hz⟩ : H) = c) ∧
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) → J (O.p ⟨z, hz⟩ : H) = c) ∧
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) :=
-  O.affine_locality_BLOC hx J c fun i hi => hcontrib i (O.I_subset hi)
+  O.affine_locality hx J c fun i hi => hcontrib i (O.I_subset hi)
 
-theorem linear_kernel_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
+theorem linear_kernel_of_cloud (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (J : H →L[ℝ] F)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       J i = 0 ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section_C15 ε r P O.hI z) = J z) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), J (cfs15Section ε r P O.hI z) = J z) ∧
     O.Z ∩ ball x (8 * ε⁻¹ * r x) ⊆ LinearMap.ker (J : H →ₗ[ℝ] F) ∧
     (∀ z ∈ ball x (r x), O.ambient z ∈ LinearMap.ker (J : H →ₗ[ℝ] F)) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) →
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) →
       (O.p ⟨z, hz⟩ : H) ∈ LinearMap.ker (J : H →ₗ[ℝ] F)) ∧
     (∀ z ∈ ball x (r x), J.comp (fderiv ℝ O.ambient z) = 0) :=
-  O.linear_kernel_BLOC hx J fun i hi => hcontrib i (O.I_subset hi)
+  O.linear_kernel hx J fun i hi => hcontrib i (O.I_subset hi)
 
-theorem scalar_marker_of_cloud_BLOC (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
+theorem scalar_marker_of_cloud (O : Cfs15StageOutput k K ε cw S T r P) {x : H}
     (hx : x ∈ S) (v : H →L[ℝ] ℝ)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       v i = 1 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
-    (∀ z ∈ ball x (8 * ε⁻¹ * r x), v (cfs15Section_C15 ε r P O.hI z) = v z - 1) ∧
+    (∀ z ∈ ball x (8 * ε⁻¹ * r x), v (cfs15Section ε r P O.hI z) = v z - 1) ∧
     (∀ w ∈ O.Z ∩ ball x (8 * ε⁻¹ * r x), v w = 1) ∧
     (∀ z ∈ ball x (r x), v (O.ambient z) = 1) ∧
-    (∀ z (hz : z ∈ cfs15Omega_C15 S r), z ∈ ball x (r x) → v (O.p ⟨z, hz⟩ : H) = 1) ∧
+    (∀ z (hz : z ∈ cfs15Omega S r), z ∈ ball x (r x) → v (O.p ⟨z, hz⟩ : H) = 1) ∧
     (∀ z ∈ ball x (r x), v.comp (fderiv ℝ O.ambient z) = 0) :=
-  O.scalar_marker_BLOC hx v fun i hi => hcontrib i (O.I_subset hi)
+  O.scalar_marker hx v fun i hi => hcontrib i (O.I_subset hi)
 
 end Cfs15StageOutput
 

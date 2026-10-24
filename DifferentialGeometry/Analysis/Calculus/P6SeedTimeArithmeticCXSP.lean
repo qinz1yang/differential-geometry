@@ -7,7 +7,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 open Filter
 open scoped Topology
 
-theorem seed_half_window_time_normalization_CXSP {t r : ℝ}
+theorem seed_half_window_time_normalization {t r : ℝ}
     (hr : 0 < r) (htime : 2 * r ^ 2 < t) (H : ℝ) :
     1 < (t - r ^ 2 / 2) / (t / 2) ∧
       (t - r ^ 2 / 2) / (t / 2) < 2 ∧
@@ -23,7 +23,7 @@ theorem seed_half_window_time_normalization_CXSP {t r : ℝ}
   field_simp
   ring
 
-theorem seed_time_scaled_curvature_lower_CXSP {H t r N : ℝ}
+theorem seed_time_scaled_curvature_lower {H t r N : ℝ}
     (hH : 0 < H) (ht : 0 ≤ t) (hr : 0 < r) (hN : 0 < N)
     (hsmall : r ≤ Real.sqrt t / N) :
     (H / 2) * N ^ 2 ≤ (t / 2) * (H * (r ^ 2)⁻¹) := by
@@ -35,7 +35,7 @@ theorem seed_time_scaled_curvature_lower_CXSP {H t r N : ℝ}
   have h := mul_le_mul_of_nonneg_left hsq (half_pos hH).le
   nlinarith
 
-theorem seed_time_scaled_curvature_family_CXSP {H : ℝ} (hH : 2 ≤ H)
+theorem seed_time_scaled_curvature_family {H : ℝ} (hH : 2 ≤ H)
     (t r : ℕ → ℝ) (ht : ∀ n, 0 ≤ t n) (hr : ∀ n, 0 < r n)
     (hsmall : ∀ n, r n ≤ Real.sqrt (t n) / ((n : ℝ) + 1)) :
     (∀ n, 1 ≤ (t n / 2) * (H * (r n ^ 2)⁻¹)) ∧
@@ -44,7 +44,7 @@ theorem seed_time_scaled_curvature_family_CXSP {H : ℝ} (hH : 2 ≤ H)
   have hH0 : 0 < H := by linarith
   have hbound (n : ℕ) : (H / 2) * ((n : ℝ) + 1) ^ 2 ≤
       (t n / 2) * (H * (r n ^ 2)⁻¹) :=
-    seed_time_scaled_curvature_lower_CXSP hH0 (ht n) (hr n) (by positivity) (hsmall n)
+    seed_time_scaled_curvature_lower hH0 (ht n) (hr n) (by positivity) (hsmall n)
   have hlinear (n : ℕ) : (H / 2) * ((n : ℝ) + 1) ≤
       (t n / 2) * (H * (r n ^ 2)⁻¹) := by
     have hpow : (n : ℝ) + 1 ≤ ((n : ℝ) + 1) ^ 2 := by
@@ -63,11 +63,11 @@ theorem seed_time_scaled_curvature_family_CXSP {H : ℝ} (hH : 2 ≤ H)
   have h := mul_le_mul_of_nonneg_left hN (half_pos hH0).le
   nlinarith [hlinear n]
 
-theorem seed_time_normalized_kappa_scale_CXSP {H t r : ℝ}
+theorem seed_time_normalized_kappa_scale {H t r : ℝ}
     (hH : 0 < H) (ht : 0 < t) (hr : 0 < r) :
     (r / 200 / Real.sqrt (t / 2)) *
       Real.sqrt ((t / 2) * (H * (r ^ 2)⁻¹)) = Real.sqrt H / 200 := by
-  rw [Real.sqrt_mul (half_pos ht).le, sqrt_seed_scale_CXSP hH hr]
+  rw [Real.sqrt_mul (half_pos ht).le, sqrt_seed_scale hH hr]
   field_simp [(Real.sqrt_pos.mpr (half_pos ht)).ne', hr.ne']
 
 end DifferentialGeometry.RicciFlow.LongTime

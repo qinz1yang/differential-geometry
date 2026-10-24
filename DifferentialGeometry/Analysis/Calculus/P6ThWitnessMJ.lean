@@ -6,7 +6,7 @@ open Filter
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem thNumericWitness_MJ :
+theorem thNumericWitness :
     ∃ (c Tn Tno aS R Q σ L : ℕ → ℝ),
       (∀ n, 0 < c n) ∧ (∀ n, Tno n = c n * Tn n) ∧ (∀ n, 0 ≤ Tno n) ∧
       (∀ n, 2 * c n < Tno n) ∧ (∀ n, aS n = Tn n - 1 ^ 2) ∧ (∀ n, 1 ≤ aS n) ∧

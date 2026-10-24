@@ -13,20 +13,20 @@ section Frames
 
 variable {n : ℕ}
 
-theorem exists_orthonormal_two_SMR (hn : 2 ≤ n) :
+theorem exists_orthonormal_two (hn : 2 ≤ n) :
     ∃ u₀ u₁ : EuclideanSpace ℝ (Fin n), ‖u₀‖ = 1 ∧ ‖u₁‖ = 1 ∧ inner ℝ u₀ u₁ = 0 := by
   refine ⟨EuclideanSpace.single ⟨0, by omega⟩ 1, EuclideanSpace.single ⟨1, by omega⟩ 1,
     by simp, by simp, ?_⟩
   simp [EuclideanSpace.inner_single_left]
 
-theorem exists_orthonormal_three_SMR (hn : 3 ≤ n) :
+theorem exists_orthonormal_three (hn : 3 ≤ n) :
     ∃ u₀ u₁ u₂ : EuclideanSpace ℝ (Fin n), ‖u₀‖ = 1 ∧ ‖u₁‖ = 1 ∧ ‖u₂‖ = 1 ∧
       inner ℝ u₀ u₁ = 0 ∧ inner ℝ u₀ u₂ = 0 ∧ inner ℝ u₁ u₂ = 0 := by
   refine ⟨EuclideanSpace.single ⟨0, by omega⟩ 1, EuclideanSpace.single ⟨1, by omega⟩ 1,
     EuclideanSpace.single ⟨2, by omega⟩ 1, by simp, by simp, by simp, ?_, ?_, ?_⟩ <;>
     simp [EuclideanSpace.inner_single_left]
 
-theorem norm_sq_comb2_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u₀ u₁ : V}
+theorem norm_sq_comb2 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u₀ u₁ : V}
     (h₀ : ‖u₀‖ = 1) (h₁ : ‖u₁‖ = 1) (h₀₁ : inner ℝ u₀ u₁ = 0) (a b : ℝ) :
     ‖a • u₀ + b • u₁‖ ^ 2 = a ^ 2 + b ^ 2 := by
   rw [← real_inner_self_eq_norm_sq]
@@ -35,7 +35,7 @@ theorem norm_sq_comb2_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   simp only [RCLike.conj_to_real]
   ring
 
-theorem norm_sq_comb3_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+theorem norm_sq_comb3 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {u₀ u₁ u₂ : V} (h₀ : ‖u₀‖ = 1) (h₁ : ‖u₁‖ = 1) (h₂ : ‖u₂‖ = 1)
     (h₀₁ : inner ℝ u₀ u₁ = 0) (h₀₂ : inner ℝ u₀ u₂ = 0) (h₁₂ : inner ℝ u₁ u₂ = 0) (a b c : ℝ) :
     ‖a • u₀ + b • u₁ + c • u₂‖ ^ 2 = a ^ 2 + b ^ 2 + c ^ 2 := by
@@ -46,12 +46,12 @@ theorem norm_sq_comb3_SMR {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   simp only [RCLike.conj_to_real]
   ring
 
-theorem exists_regular_triangle_named_SMR (hn : 2 ≤ n) (r : ℝ) :
+theorem exists_regular_triangle_named (hn : 2 ≤ n) (r : ℝ) :
     ∃ a b c : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = r ^ 2 ∧ ‖b‖ ^ 2 = r ^ 2 ∧ ‖c‖ ^ 2 = r ^ 2 ∧
       ‖a - b‖ ^ 2 = 3 * r ^ 2 ∧ ‖a - c‖ ^ 2 = 3 * r ^ 2 ∧ ‖b - c‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨u₀, u₁, h₀, h₁, h₀₁⟩ := exists_orthonormal_two_SMR hn
+  obtain ⟨u₀, u₁, h₀, h₁, h₀₁⟩ := exists_orthonormal_two hn
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have key := norm_sq_comb2_SMR h₀ h₁ h₀₁
+  have key := norm_sq_comb2 h₀ h₁ h₀₁
   have hsub : ∀ a b a' b' : ℝ, a • u₀ + b • u₁ - (a' • u₀ + b' • u₁) =
       (a - a') • u₀ + (b - b') • u₁ := fun a b a' b' => by module
   refine ⟨r • u₀ + (0 : ℝ) • u₁, (-r / 2) • u₀ + (Real.sqrt 3 * r / 2) • u₁,
@@ -63,10 +63,10 @@ theorem exists_regular_triangle_named_SMR (hn : 2 ≤ n) (r : ℝ) :
   · rw [hsub, key]; nlinarith [hs]
   · rw [hsub, key]; nlinarith [hs]
 
-theorem exists_regular_triangle_SMR (hn : 2 ≤ n) (r : ℝ) :
+theorem exists_regular_triangle (hn : 2 ≤ n) (r : ℝ) :
     ∃ v : Fin 3 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = r ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := exists_regular_triangle_named_SMR hn r
+  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := exists_regular_triangle_named hn r
   refine ⟨![a, b, c], fun i => ?_, fun i j hij => ?_⟩
   · fin_cases i
     · simpa using ha
@@ -83,13 +83,13 @@ theorem exists_regular_triangle_SMR (hn : 2 ≤ n) (r : ℝ) :
     · rw [norm_sub_rev]; simpa using hbc
     · exact absurd rfl hij
 
-theorem exists_regular_tetrahedron_named_SMR (hn : 3 ≤ n) (t : ℝ) :
+theorem exists_regular_tetrahedron_named (hn : 3 ≤ n) (t : ℝ) :
     ∃ a b c d : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = 3 * t ^ 2 ∧ ‖b‖ ^ 2 = 3 * t ^ 2 ∧
       ‖c‖ ^ 2 = 3 * t ^ 2 ∧ ‖d‖ ^ 2 = 3 * t ^ 2 ∧ ‖a - b‖ ^ 2 = 8 * t ^ 2 ∧
       ‖a - c‖ ^ 2 = 8 * t ^ 2 ∧ ‖a - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖b - c‖ ^ 2 = 8 * t ^ 2 ∧
       ‖b - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖c - d‖ ^ 2 = 8 * t ^ 2 := by
-  obtain ⟨u₀, u₁, u₂, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂⟩ := exists_orthonormal_three_SMR hn
-  have key := norm_sq_comb3_SMR h₀ h₁ h₂ h₀₁ h₀₂ h₁₂
+  obtain ⟨u₀, u₁, u₂, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂⟩ := exists_orthonormal_three hn
+  have key := norm_sq_comb3 h₀ h₁ h₂ h₀₁ h₀₂ h₁₂
   have hsub : ∀ a b c a' b' c' : ℝ,
       a • u₀ + b • u₁ + c • u₂ - (a' • u₀ + b' • u₁ + c' • u₂) =
         (a - a') • u₀ + (b - b') • u₁ + (c - c') • u₂ := fun a b c a' b' c' => by module
@@ -97,11 +97,11 @@ theorem exists_regular_tetrahedron_named_SMR (hn : 3 ≤ n) (t : ℝ) :
     (-t) • u₀ + t • u₁ + (-t) • u₂, (-t) • u₀ + (-t) • u₁ + t • u₂,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (rw [key]; ring) | (rw [hsub, key]; ring)
 
-theorem exists_regular_tetrahedron_SMR (hn : 3 ≤ n) (t : ℝ) :
+theorem exists_regular_tetrahedron (hn : 3 ≤ n) (t : ℝ) :
     ∃ v : Fin 4 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = 3 * t ^ 2) ∧
       ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 8 * t ^ 2 := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, hab, hac, had, hbc, hbd, hcd⟩ :=
-    exists_regular_tetrahedron_named_SMR hn t
+    exists_regular_tetrahedron_named hn t
   refine ⟨![a, b, c, d], fun i => ?_, fun i j hij => ?_⟩
   · fin_cases i
     · simpa using ha
@@ -122,7 +122,7 @@ section Images
 
 variable {X : Type*} [MetricSpace X]
 
-theorem exists_images_of_vertices_SMR {W Y : Type*} [MetricSpace W] [MetricSpace Y] {n : ℕ}
+theorem exists_images_of_vertices {W Y : Type*} [MetricSpace W] [MetricSpace Y] {n : ℕ}
     {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
     (π : X → W)
@@ -140,7 +140,7 @@ theorem exists_images_of_vertices_SMR {W Y : Type*} [MetricSpace W] [MetricSpace
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) = ‖v i‖ := by
     intro i
     exact ((WithLp.isometry_prodMk_right q).dist_eq (v i) 0).trans (dist_zero_right _)
-  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error_SMR
+  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error
     (fun i => (WithLp.toLp 2 (v i, q) : WithLp 2 (EuclideanSpace ℝ (Fin n) × Y))) (fun i => by
       rw [hzero]
       linarith [hv i])

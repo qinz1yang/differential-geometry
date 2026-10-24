@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornCompactCompletion
 import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleShortening
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

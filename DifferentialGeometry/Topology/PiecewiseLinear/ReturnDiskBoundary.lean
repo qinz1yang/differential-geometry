@@ -18,21 +18,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.inter_closure_frontier_sdiff_return_disk
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.inter_closure_frontier_sdiff_return_disk
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦')
+    (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     (hwe : w.1 ⊆ e.1) {D Db : Set M₂} (hD : IsPLCellOn 2 D Db)
     (hDloc : D ⊆ section34VertexBallImage srcBd f₁ w ∩
       frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hother : ∀ d : Section34EdgeIndex 𝒦 𝒦', d ≠ e →
+    (hother : ∀ d : EdgeIndex 𝒦 𝒦', d ≠ e →
       Disjoint D (section34SplitDiskImage src f₁ d)) :
     D ∩ closure (frontier (⋃ v, section34VertexBallImage src f₁ v) \ D) = Db := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
-  obtain ⟨v, hends, hinter⟩ : ∃ v : Section34VertexIndex 𝒦 𝒦',
+  obtain ⟨v, hends, hinter⟩ : ∃ v : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
       src (.vertexBall w) ∩ src (.vertexBall v) = src (.splitDisk e) := by
     obtain ⟨a, b, -, heab, heq⟩ := hends e

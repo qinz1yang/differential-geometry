@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,55 +32,55 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_boundaryActualZeroDomains_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
+theorem exists_boundaryZeroDomains {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    Nonempty (BoundaryActualZeroDomains_BIFc C.toChain Bs) := by
-  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
-  exact ⟨{ toBoundaryZeroDefining_BIFc := Zd
-           domain_subset_ball := C.actualZeroDomain_subset_ball_BGR
-           zero_cover := fun k q hq => C.actualZeroDomain_cover_BGR he k q hq
-           isCompact_domain := C.isCompact_actualZeroDomain_BGR
-           pairwise_disjoint := C.actualZeroDomain_pairwise_disjoint_BGR
-           face_param := C.face_param_OCX hεr
-           face_saturated := C.face_saturated_actual_V2b_BGR WF Zd hrd hrd4 hrdc hprem hθ }⟩
+    Nonempty (BoundaryZeroDomains C.toChain Bs) := by
+  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
+  exact ⟨{ toBoundaryZeroDefining := Zd
+           domain_subset_ball := C.actualZeroDomain_subset_ball
+           zero_cover := fun k q hq => C.actualZeroDomain_cover he k q hq
+           isCompact_domain := C.isCompact_actualZeroDomain
+           pairwise_disjoint := C.actualZeroDomain_pairwise_disjoint
+           face_param := C.face_param hεr
+           face_saturated := C.saturated_frontier_fibre_subset WF Zd hrd hrd4 hrdc hprem hθ }⟩
 
-theorem zeroFace_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
+theorem zeroFace_eq_slimFibre_direct {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) :
-    ∀ k : S.ZeroIdx_BAUGC, (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2).Nonempty →
-      ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace_BIFc k = Bs.fibre 2 y := by
-  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
+    ∀ k : S.ZeroIdx, (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty →
+      ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace k = Bs.fibre 2 y := by
+  obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   rintro k ⟨p, hp, hpX⟩
   have hface := Zd.face_eq k
   have hface_iff (q : W.Carrier) :
-      q ∈ C.toChain.actualZeroFace_BIFc k ↔ Zd.defFn k q = 0 :=
+      q ∈ C.toChain.actualZeroFace k ↔ Zd.defFn k q = 0 :=
     Set.ext_iff.mp hface q
-  have hsat : ∀ {q q' : W.Carrier}, q ∈ C.toChain.actualZeroFace_BIFc k →
+  have hsat : ∀ {q q' : W.Carrier}, q ∈ C.toChain.actualZeroFace k →
       C.toChain.stageMap 2 q' = C.toChain.stageMap 2 q →
-      q' ∈ C.toChain.actualZeroFace_BIFc k :=
+      q' ∈ C.toChain.actualZeroFace k :=
     fun hq hqq' =>
-      C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 2 k) hq hqq'
+      C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S 2 k) hq hqq'
   have hF0 : Zd.defFn k p = 0 := (hface_iff p).mp hp
-  have hSX : C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2 = Bs.source 2 ∩
-      C.toChain.stageMap 2 ⁻¹' (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace_BIFc k ∩
+  have hSX : C.toChain.actualZeroFace k ∩ Bs.source 2 = Bs.source 2 ∩
+      C.toChain.stageMap 2 ⁻¹' (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace k ∩
         Bs.source 2)) :=
     Set.Subset.antisymm
       (fun q hq => ⟨hq.2, q, hq, rfl⟩)
       (fun _ hq => by
         obtain ⟨hqX, p', ⟨hp', _⟩, hpq⟩ := hq
         exact ⟨hsat hp' hpq.symm, hqX⟩)
-  have hfibsub : Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.actualZeroFace_BIFc k :=
+  have hfibsub : Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.actualZeroFace k :=
     fun _ hq => hsat hp hq.2
-  obtain ⟨O, hO, hOD⟩ := C.slim_isolation_V2b_BGR WF (Zd.defFn_smooth k) hpX (cc := 0)
+  obtain ⟨O, hO, hOD⟩ := C.exists_isOpen_inter_image_eq_singleton WF (Zd.defFn_smooth k) hpX (cc := 0)
     (fun q hq hqp => (hface_iff q).mp (hfibsub ⟨hq, hqp⟩))
     (fun q _ q' _ hqq' hq0 =>
       (hface_iff q').mp (hsat ((hface_iff q).mpr hq0) hqq'.symm))
@@ -89,16 +89,16 @@ theorem zeroFace_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChai
     Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
   refine ⟨C.toChain.stageMap 2 p, hbase, ?_⟩
   exact DifferentialGeometry.Topology.eq_fiber_of_isPreconnected_of_isolated
-    (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.actualZeroFace_BIFc k)
-    (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2))
-    (Bs.isOpen_source 2 (by decide)) (Bs.continuousOn_stageMap_BCF 2)
-    (C.actualZeroFace_isConnected_OCX hεr k).isPreconnected hSX
+    (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.actualZeroFace k)
+    (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace k ∩ Bs.source 2))
+    (Bs.isOpen_source 2 (by decide)) (Bs.continuousOn_stageMap 2)
+    (C.actualZeroFace_isConnected hεr k).isPreconnected hSX
     ⟨O, hO, hface.symm ▸ hOD⟩
     (Bs.proper 2 {C.toChain.stageMap 2 p}
       (singleton_subset_iff.mpr hbase) isCompact_singleton)
     ⟨p, hpX, rfl⟩
 
-theorem frontier_M₁_image_finite_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
+theorem frontier_M₁_image_finite_V2b_BGR {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -112,17 +112,17 @@ theorem frontier_M₁_image_finite_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
       rintro _ ⟨q, ⟨hqT, hqX⟩, rfl⟩
       rw [hy] at hqT
       exact hqT.2
-  have hz : ∀ k : S.ZeroIdx_BAUGC,
-      (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2)).Finite :=
+  have hz : ∀ k : S.ZeroIdx,
+      (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace k ∩ Bs.source 2)).Finite :=
     fun k => by
-    by_cases hne : (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2).Nonempty
-    · exact hpiece _ hne (C.zeroFace_eq_slimFibre_direct_V2b_BGR WF hεr k hne)
+    by_cases hne : (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty
+    · exact hpiece _ hne (C.zeroFace_eq_slimFibre_direct WF hεr k hne)
     · rw [Set.not_nonempty_iff_eq_empty.mp hne, image_empty]
       exact Set.finite_empty
   have hc : ∀ i : Fin S.packet.cusp.count,
-      (C.toChain.stageMap 2 '' (C.toChain.cuspFront_BIF i ∩ Bs.source 2)).Finite := fun i => by
-    by_cases hne : (C.toChain.cuspFront_BIF i ∩ Bs.source 2).Nonempty
-    · exact hpiece _ hne (C.cuspFront_eq_slimFibre_direct_V2b_BGR WF hrd hrd4 hrdc hprem hθ i hne)
+      (C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2)).Finite := fun i => by
+    by_cases hne : (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty
+    · exact hpiece _ hne (C.cuspFront_eq_fibre_of_nonempty_inter_source WF hrd hrd4 hrdc hprem hθ i hne)
     · rw [Set.not_nonempty_iff_eq_empty.mp hne, image_empty]
       exact Set.finite_empty
   rw [hF, Set.union_inter_distrib_right, Set.iUnion_inter, Set.iUnion_inter, image_union,

@@ -11,21 +11,21 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
   (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
 
-def deepAtlas_CPA2 : SmoothBoundaryAtlas (𝓡 3) 3 (deepSet_CPA2 T b) :=
+def deepAtlas : SmoothBoundaryAtlas (𝓡 3) 3 (deepSet T b) :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 3) (n := 2) finrank_euclideanSpace_fin
-    (contMDiff_deepHeight_CPA2 T hclosed b) 0 (deepHeight_regular_CPA2 T hclosed hb)
+    (contMDiff_deepHeight T hclosed b) 0 (deepHeight_regular T hclosed hb)
 
 instance : SecondCountableTopology H.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) H.Carrier
 
-def deepCarrier_CPA2 : CompactCarrier.{u} :=
-  letI : ChartedSpace (EuclideanHalfSpace 3) (deepSet_CPA2 T b) :=
-    (deepAtlas_CPA2 T hclosed hb).toChartedSpace
-  haveI : IsManifold (𝓡∂ 3) ∞ (deepSet_CPA2 T b) := (deepAtlas_CPA2 T hclosed hb).isManifold
-  haveI : CompactSpace (deepSet_CPA2 T b) :=
-    isCompact_iff_compactSpace.mp (isCompact_deepSet_CPA2 T (by linarith))
+def deepCarrier : CompactCarrier.{u} :=
+  letI : ChartedSpace (EuclideanHalfSpace 3) (deepSet T b) :=
+    (deepAtlas T hclosed hb).toChartedSpace
+  haveI : IsManifold (𝓡∂ 3) ∞ (deepSet T b) := (deepAtlas T hclosed hb).isManifold
+  haveI : CompactSpace (deepSet T b) :=
+    isCompact_iff_compactSpace.mp (isCompact_deepSet T (by linarith))
   { kind := .withBoundary
-    Carrier := deepSet_CPA2 T b
-    orientation := (deepAtlas_CPA2 T hclosed hb).orientation H.orientation }
+    Carrier := deepSet T b
+    orientation := (deepAtlas T hclosed hb).orientation H.orientation }
 
 end DifferentialGeometry.RicciFlow.LongTime

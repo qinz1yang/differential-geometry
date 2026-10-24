@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q_P6M
+theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t ρ : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -119,7 +120,7 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_window_q_P6M
     rw [sub_nonneg, div_le_iff₀ hRn]
     linarith [mul_comm ((G n).flow.scalar (t n) (y n)) (t n)]
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
+  obtain ⟨Q, hQ, hev⟩ := Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window
     (Ctime := 2 * Ctime) (Cq := Cq) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
     hat hts y q ρ (fun n => by have := hq0 n; have := hq2 n; linarith) hqC hR hRt (fun _ => 0) hT₀
     (fun n i _ => records n i)
@@ -202,7 +203,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hW_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → RetainedCoreHistory.{u}}
+theorem hW_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -254,7 +255,7 @@ theorem hW_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → 
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_P6N
+  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection
     (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
   have hsc := (K n).scalar_of_incoming_P6M (j n) hσact.symm (σ n) x x' hxx
   have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
@@ -262,7 +263,7 @@ theorem hW_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {K : ℕ → 
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem hgrad_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
     (htj : ∀ n, t n < (K n).time (j n).succ) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -325,7 +326,7 @@ theorem hgrad_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 �
             Real.sqrt
               ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w
@@ -357,7 +358,7 @@ theorem hgrad_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 �
     rw [← hRn n] at hBv
     have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
     linarith
-  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces_P6N (haT n)
+  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces (haT n)
     (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hsc.1 hw hd
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx

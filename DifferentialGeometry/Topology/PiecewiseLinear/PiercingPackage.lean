@@ -25,33 +25,33 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (h341 : Moise341) (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQsub : ∀ w, Q w ⊆ h '' U)
     (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w})
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ (Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂) (cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ)
-      (Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)
-      (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂),
-      Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+    ∃ (Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+      (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)
+      (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂),
+      PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
           Sp Tp cnt Pg G' ∧
         ∀ w, ∀ x ∈ Cc w, dist (G' w x) (h x) < ε w := by
   let _ := (inferInstance : SecondCountableTopology M₁)
@@ -65,18 +65,18 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
     exists_section34_vertex_chart_stability_scales hh hprep
   obtain ⟨δr, hδr, -, hright⟩ :=
     exists_section34_second_trace_interior_stability_scales hh hprep
-  let δ (w : Section34VertexIndex 𝒦 𝒦') := min (δs w) (min (δc w) (δr w))
-  have hδ (w : Section34VertexIndex 𝒦 𝒦') : 0 < δ w :=
+  let δ (w : VertexIndex 𝒦 𝒦') := min (δs w) (min (δc w) (δr w))
+  have hδ (w : VertexIndex 𝒦 𝒦') : 0 < δ w :=
     lt_min (hδs w) (lt_min (hδc w) (hδr w))
-  have hδε (w : Section34VertexIndex 𝒦 𝒦') : δ w < ε w :=
+  have hδε (w : VertexIndex 𝒦 𝒦') : δ w < ε w :=
     (min_le_left _ _).trans_lt (hδsε w)
   obtain ⟨-, hcc, hsubs, hchart, -⟩ := id hprep
   obtain ⟨G₀, hG₀, hG₀dist⟩ := h341.exists_chart_local_cell_approximations hh Cc CcBd hcc
     (fun w => (hsubs w).2.2) hchart (fun w => δ w / 3)
     (fun w => div_pos (hδ w) (by norm_num))
-  let A (F : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e : Section34EdgeIndex 𝒦 𝒦') :=
+  let A (F : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e : EdgeIndex 𝒦 𝒦') :=
     F (ends e).1 '' Aa e
-  let B (F : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e : Section34EdgeIndex 𝒦 𝒦') :=
+  let B (F : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e : EdgeIndex 𝒦 𝒦') :=
     F (ends e).2 '' Bb e
   have hG₀δ : ∀ w, ∀ x ∈ Cc w, dist (G₀ w x) (h x) < δ w := by
     intro w x hx
@@ -101,13 +101,13 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
   have htraceCharts := section34_piercing_annular_crossings hprep hG htraceInside htraceRight
     (fun e => c (ends e).1) (fun e y hy _ => hboundaryCross e y hy)
   obtain ⟨-, -, -, -, hcp, -, -, -, -, -, -, -, -, -, haa, hbb, -⟩ := id hprep
-  have hAaCc (e : Section34EdgeIndex 𝒦 𝒦') : Aa e ⊆ Cc (ends e).1 := by
+  have hAaCc (e : EdgeIndex 𝒦 𝒦') : Aa e ⊆ Cc (ends e).1 := by
     rw [(haa e).1]
     exact inter_subset_left.trans ((hcp _).boundary_subset.trans (hsubs _).2.1)
   have hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w) := fun w =>
     (hG w).mono_of_isPLCellOn (hcp w) (hsubs w).2.1
   have hne := section34_piercing_trace_nonempty hprep hGp hGdist hAb₀Inside
-  have hfamily (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hfamily (e : EdgeIndex 𝒦 𝒦') :
       ∃ (cnt : ℕ) (Pg : ℕ → Set M₂), 0 < cnt ∧ A G e ∩ B G e = ⋃ i < cnt, Pg i ∧
         (∀ i < cnt, IsPolyhedralSphere (n := 3) 1 (Pg i) ∧ Pg i ⊆ A G e ∩ B G e) ∧
         (∀ i < cnt, ∀ j < cnt, i ≠ j → Disjoint (Pg i) (Pg j)) ∧
@@ -127,8 +127,8 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
     exact exists_positive_finite_piercing_circle_family (c (ends e).1) (hc _) hsource
       hpoly hcross hline (hne e)
   choose cnt Pg hcnt hcover hcircles hdisj hcross using hfamily
-  let Sp (e : Section34EdgeIndex 𝒦 𝒦') := G (ends e).1 '' Sn e
-  let Tp (e : Section34EdgeIndex 𝒦 𝒦') := G (ends e).1 '' Tn e
+  let Sp (e : EdgeIndex 𝒦 𝒦') := G (ends e).1 '' Sn e
+  let Tp (e : EdgeIndex 𝒦 𝒦') := G (ends e).1 '' Tn e
   refine ⟨Sp, Tp, cnt, Pg, G, ?_, hGdist⟩
   exact piercing_conditions_of_crossings_and_margins hframe hQlfU hprep hG hGdist
     (fun _ => ⟨rfl, rfl⟩) htraceInside hAb₀Inside hBbInside hcomponentInside hcomponentOutside

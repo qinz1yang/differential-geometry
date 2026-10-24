@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateSupplyAntiP6M3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
 
 set_option autoImplicit false
 
@@ -13,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_initialHI_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_initialHI {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ n x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -23,9 +26,9 @@ theorem exists_initialHI_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hzero := (F.tower.initial n).fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hscalar
   exact ⟨hzero.1 x, hzero.2 x⟩
 
-theorem exists_lateThr_free_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_lateThr_free {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (S : ℕ → ℝ) (hS1 : ∀ n, 1 ≤ S n)
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
     ∃ Tmin : ℕ → ℝ, ∀ T₀ : ℕ → ℝ, (∀ n, Tmin n ≤ T₀ n) → ∀ ind : ℕ → ℕ,
       ∃ (p : ℕ → CutoffParameters)
@@ -67,7 +70,7 @@ theorem exists_lateThr_free_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hle3 : ∀ n s, T₀ n ≤ s → Tρ n ≤ s := fun n s h =>
     (((le_max_right _ _).trans (le_max_right _ _)).trans (hT n)).trans h
   refine ⟨p, fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_⟩
   · intro n i hi b
     have hδs := hTδ n _ (hle2 n _ hi)
@@ -99,7 +102,7 @@ theorem exists_lateThr_free_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
         hδs.trans (min_le_right _ _)
       rw [le_div_iff₀ (by positivity)] at h1
       nlinarith
-    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta_P6M3
+    have hlt := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta
       (records n i (hle1 n _ hi))
       (δ₀ := q.delta ((F.tower.history (ind n)).time i.succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * S n)) hΛδ' (by rw [hpδ n]) (by rw [hpρ n]; exact hρle) hδρ b
@@ -112,23 +115,18 @@ theorem exists_lateThr_free_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro n i hi
     exact (hTδ n _ (hle2 n _ hi)).trans (min_le_left _ _)
 
-def lateThrFree_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
+def lateThrFree {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (S : ℕ → ℝ) (hS1 : ∀ n, 1 ≤ S n)
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) : ℕ → ℝ :=
-  Classical.choose (exists_lateThr_free_P6WR S hS1 hP5L hδq hρa)
+  Classical.choose (exists_lateThr_free S hS1 hP5L hδq hρa)
 
-theorem eventually_birth_P6WR {a₀ : ℝ} (ha₀ : 0 < a₀) :
+theorem eventually_birth {a₀ : ℝ} (ha₀ : 0 < a₀) :
     ∀ᶠ n : ℕ in atTop, 1 ≤ a₀ * (((n : ℝ) + 1) * ((n : ℝ) + 1)) := by
-  refine Filter.eventually_atTop.mpr ⟨⌈1 / a₀⌉₊, fun n hn => ?_⟩
-  have h1 : 1 / a₀ ≤ (n : ℝ) := (Nat.le_ceil _).trans (Nat.cast_le.mpr hn)
-  have h2 : 1 ≤ a₀ * (n : ℝ) := by
-    rw [div_le_iff₀ ha₀] at h1
-    linarith
-  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have h3 : (n : ℝ) ≤ ((n : ℝ) + 1) * ((n : ℝ) + 1) := by nlinarith
-  calc (1 : ℝ) ≤ a₀ * (n : ℝ) := h2
-    _ ≤ a₀ * (((n : ℝ) + 1) * ((n : ℝ) + 1)) := mul_le_mul_of_nonneg_left h3 ha₀.le
+  apply Filter.Tendsto.eventually_one_le_const_mul ha₀
+  exact tendsto_atTop_mono (fun n => by
+    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    nlinarith) (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -139,25 +137,25 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def qcanSup_P6WR {pBase : CutoffParameters} {C : ClosedBirthConstants}
+def qcanSup {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (v : ℝ) : ℝ :=
   (Finset.range (⌈v⌉₊ + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos _)⟩
     (fun m => (S.state m).prepared.qcan)
 
-theorem qcanSup_mono_P6WR {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem qcanSup_mono {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    {v w : ℝ} (h : v ≤ w) : qcanSup_P6WR S v ≤ qcanSup_P6WR S w := by
+    {v w : ℝ} (h : v ≤ w) : qcanSup S v ≤ qcanSup S w := by
   refine Finset.sup'_le _ _ fun m hm => Finset.le_sup' (fun m => (S.state m).prepared.qcan) ?_
   exact Finset.mem_range.mpr (lt_of_lt_of_le (Finset.mem_range.mp hm)
     (Nat.succ_le_succ (Nat.ceil_mono h)))
 
-theorem hQ_qcanSup_P6WR {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem hQ_qcanSup {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (v : ℝ) (hv : 0 ≤ v) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
-      (S.state m).prepared.qcan ≤ qcanSup_P6WR S v := by
-  obtain ⟨m, h1, h2⟩ := exists_band_C12X v hv
+      (S.state m).prepared.qcan ≤ qcanSup S v := by
+  obtain ⟨m, h1, h2⟩ := exists_band v hv
   refine ⟨m, h1, h2, ?_⟩
   have hm : m < ⌈v⌉₊ + 1 := by
     cases m with
@@ -170,7 +168,7 @@ theorem hQ_qcanSup_P6WR {pBase : CutoffParameters} {C : ClosedBirthConstants}
       omega
   exact Finset.le_sup' (fun m => (S.state m).prepared.qcan) (Finset.mem_range.mpr hm)
 
-theorem eventSlabsDerivative_qcanSup_P6WR {pBase : CutoffParameters}
+theorem eventSlabsDerivative_qcanSup {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -181,13 +179,13 @@ theorem eventSlabsDerivative_qcanSup_P6WR {pBase : CutoffParameters}
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (n : ℕ) :
     (F.tower.history n).EventSlabsDerivative C.Ctime
-      (qcanSup_P6WR S (F.tower.history n).horizon) (Fin.last (F.tower.history n).eventCount) := by
-  have h := timeDerivativeSupply_of_astra_threshold_C12X S εcut Dcut mcut W hshift hoffset F
-    hTower (qcanSup_P6WR S) (hQ_qcanSup_P6WR S)
+      (qcanSup S (F.tower.history n).horizon) (Fin.last (F.tower.history n).eventCount) := by
+  have h := timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F
+    hTower (qcanSup S) (hQ_qcanSup S)
   intro j _ y t ht hR
   have htH : t ≤ (F.tower.history n).horizon :=
     ht.2.le.trans (((F.tower.history n).time_strictMono.monotone (Fin.le_last _)).trans
       (F.tower.history n).time_le_horizon)
-  exact h.1 n j y t ht ((qcanSup_mono_P6WR S htH).trans_lt hR)
+  exact h.1 n j y t ht ((qcanSup_mono S htH).trans_lt hR)
 
 end DifferentialGeometry.RicciFlow.LongTime

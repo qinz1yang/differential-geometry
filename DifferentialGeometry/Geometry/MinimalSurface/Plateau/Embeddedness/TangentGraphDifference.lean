@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
@@ -11,7 +9,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-set_option maxHeartbeats 800000 in
 theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

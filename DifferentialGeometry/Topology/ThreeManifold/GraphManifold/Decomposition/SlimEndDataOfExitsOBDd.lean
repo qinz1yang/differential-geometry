@@ -9,9 +9,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem slimPieceExit_isInterval_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_isInterval {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit74 Z C)
     (hx : (∃ a : SphereArcExit74 Z C, x = .sphereArc a) ∨ ∃ a : TorusArcExit74 Z C,
       x = .torusArc a) : slimModelIsInterval x.model := by
@@ -19,7 +19,7 @@ theorem slimPieceExit_isInterval_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : Bo
   · exact trivial
   · exact trivial
 
-theorem slimPieceExit_endData_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_endData {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {Cu : CuspCores W E} {Amb : Type*} [NormedAddCommGroup Amb]
     [NormedSpace ℝ Amb] (q : W.Carrier → Amb) (src : Set W.Carrier) (g : ℝ → Amb)
     (Fs : Set Amb) (x : SlimPieceExit74 Z Cu)
@@ -47,10 +47,10 @@ theorem slimPieceExit_endData_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : Bound
   · exact ⟨hsl b, hiff b, hco b⟩
   · exact ⟨hsl b, hiff b, hco b⟩
 
-theorem exit_of_component_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem exit_of_component {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {Bs : Type*} [TopologicalSpace Bs]
     {Dtot : Set Bs}
-    (comp : ActualComponent D.D₃ ≃ ActualComponent Dtot) (Xe : SlimExit74 A D) {N : ℕ}
+    (comp : Component D.D₃ ≃ Component Dtot) (Xe : SlimExit74 A D) {N : ℕ}
     (pc : Fin N → Set Bs) (Q : Fin N → SlimPieceExit74 A.zero A.cusp → Prop)
     (harc : ∀ i, ∃ jx : Fin Xe.count,
       (comp (Xe.componentEquiv jx)).1 = pc i ∧ Q i (Xe.exit jx))
@@ -65,4 +65,4 @@ theorem exit_of_component_OBDd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryT
   subst h3
   exact ⟨i, hi, hQ⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

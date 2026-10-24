@@ -15,7 +15,7 @@ open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def traceNormSq_le reLowerPair reLowerPairSq_le)
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection

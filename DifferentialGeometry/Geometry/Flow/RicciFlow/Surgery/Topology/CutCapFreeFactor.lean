@@ -48,13 +48,13 @@ theorem CutCapSumData.capComponent_freeFactor
     (⟨w, y⟩ : Σ v, V v) (D ⟨w, y⟩) rfl
   exact ⟨D ⟨w, y⟩, hf.congr (MulEquiv.refl _) (a.trans b)⟩
 
-theorem actual_capComponent_freeFactor
+theorem capComponent_freeFactor
     {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
     (K : ConnectedComponents E.capped.Carrier) (x : (E.capped.component K).Carrier) :
     ∃ p : M.Carrier,
       DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (E.capped.component K).Carrier x)
         (FundamentalGroup M.Carrier p) := by
-  obtain ⟨R⟩ := actual_cutCapSumData E
+  obtain ⟨R⟩ := cutCapSumData E
   exact R.capComponent_freeFactor K x
 
 def componentFundamentalGroupEquiv (M : ClosedOrientedManifold.{u} 3)
@@ -64,7 +64,7 @@ def componentFundamentalGroupEquiv (M : ClosedOrientedManifold.{u} 3)
     (fundamentalGroupMulEquivOfHomotopyEquiv M.componentUnionHomeomorph.toHomotopyEquiv
       (⟨K, x⟩ : Σ K, (M.component K).Carrier) x.val rfl)
 
-theorem actual_retained_freeFactor
+theorem retained_freeFactor
     {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
     (q : Q.Carrier) : ∃ p : M.Carrier,
       DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup Q.Carrier q) (FundamentalGroup M.Carrier p) := by
@@ -85,7 +85,7 @@ theorem actual_retained_freeFactor
   obtain ⟨D⟩ := hd
   let y : (Q.component (ConnectedComponents.mk q)).Carrier := ⟨q, rfl⟩
   let x := D.val.symm y
-  obtain ⟨p, hp⟩ := actual_capComponent_freeFactor E (ConnectedComponents.mk z) x
+  obtain ⟨p, hp⟩ := capComponent_freeFactor E (ConnectedComponents.mk z) x
   let a := fundamentalGroupMulEquivOfHomotopyEquiv D.val.toHomeomorph.toHomotopyEquiv
     x y (D.val.apply_symm_apply y)
   exact ⟨p, hp.congr (a.trans (componentFundamentalGroupEquiv Q _ y)) (MulEquiv.refl _)⟩
@@ -98,7 +98,7 @@ theorem finiteCutCapTrace_freeFactor (T : FiniteCutCapTrace.{u})
   induction j using Fin.induction with
   | zero => exact ⟨q, DifferentialGeometry.GroupTheory.IsFreeFactor.refl _⟩
   | succ i ih =>
-      obtain ⟨p, hp⟩ := actual_retained_freeFactor (T.transition i) q
+      obtain ⟨p, hp⟩ := retained_freeFactor (T.transition i) q
       obtain ⟨p₀, h₀⟩ := ih p
       exact ⟨p₀, hp.trans h₀⟩
 

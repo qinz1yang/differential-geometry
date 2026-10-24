@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,7 +33,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_P6L
+theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_on_region
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -157,7 +159,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     exact riemannianClosedBallOf_subset_of_add_radius_le _ hr.le hb.le le_rfl hy
   have hrho : 0 < rho := hr.trans (hrR.trans hRrho)
   have hyU : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)), z.val ∈ U n :=
-    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ hbr hrho (hsub hz))
+    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (L n).metric y)
@@ -186,12 +188,12 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
   have hBσ : B.radius ≤ σ n := by
     rw [hBr, div_le_iff₀ hsqrtQ]
     exact (haa0.trans ha0σ).trans (hσQ n)
-  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L
+  exact (H n).normalized_terminal_volume_ball_ge_of_tested_incoming_footprint_flow_ball
     (G n) (L n) (hinit n) (hs n) first
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (U n) (x n) y
-    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ (hrR.trans hRrho) hrho hy))
+    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf _ _ (hrR.trans hRrho) hrho hy))
     hQp hr.le
     (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (htested n)

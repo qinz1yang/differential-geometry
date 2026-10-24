@@ -25,8 +25,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -38,25 +38,25 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx_BAUGD] [IsEmpty S.EdgeIdx_BAUGD]
-    [IsEmpty S.SlimIdx_BAUGD] :
-    ∃ (σc : S.CircleIdx_BAUGD → ℝ² →
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-      (σe : S.EdgeIdx_BAUGD → ℝ →
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-      (σs : S.SlimIdx_BAUGD → ℝ →
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
+    [IsEmpty S.SlimIdx] :
+    ∃ (σc : S.CircleIdx → ℝ² →
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      (σe : S.EdgeIdx → ℝ →
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      (σs : S.SlimIdx → ℝ →
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
       BoundaryBaseChartsSpec_BBP C σc σe σs := by
-  have hsrc : ∀ st, C.baseSource_BBP st = ∅ := fun st => C.baseSet_eq_empty_of_isEmpty_BBP st
-  have hset : ∀ st, C.baseSet_BBP st = ∅ := fun st => by
-    unfold baseSet_BBP
+  have hsrc : ∀ st, C.baseSource st = ∅ := fun st => C.baseSet_eq_empty_of_isEmpty_BBP st
+  have hset : ∀ st, C.baseSet st = ∅ := fun st => by
+    unfold baseSet
     rw [hsrc st, Set.image_empty]
-  have hO : ∀ st, S.ratioSet_BBP st = ∅ := fun st => by
+  have hO : ∀ st, S.ratioSet st = ∅ := fun st => by
     fin_cases st
     · exact Set.iUnion_of_empty _
     · exact Set.iUnion_of_empty _
@@ -69,16 +69,16 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx_BAUGD] [IsEmpty S.EdgeIdx_
   have hbig : ∀ st, C.bigBase_BBP st = ∅ := fun st => by
     unfold bigBase_BBP
     rw [hnat st, Set.image_empty]
-  have hU : C.edgeParentSet_BBP = ∅ := by
+  have hU : C.edgeParentSet = ∅ := by
     ext p
     simp only [Set.mem_empty_iff_false, iff_false]
     intro hp
-    have h1 : C.toChain.stageMap 1 p ∈ S.ratioSet_BBP 1 := hp.1
+    have h1 : C.toChain.stageMap 1 p ∈ S.ratioSet 1 := hp.1
     rw [hO 1] at h1
     exact h1
-  have hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st =>
-      C.toChain.laterV2_BAUGD st x) := fun st => by
-    have hE : IsEmpty ↥(C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st) := by
+  have hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap st '' C.baseSource st =>
+      C.toChain.later st x) := fun st => by
+    have hE : IsEmpty ↥(C.toChain.nativeStageMap st '' C.baseSource st) := by
       rw [hsrc st, Set.image_empty]
       exact inferInstance
     exact Topology.IsEmbedding.of_subsingleton _
@@ -105,18 +105,18 @@ theorem exists_basesV2_of_chartSpec_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
-    {σc' : S.CircleIdx_BAUGD → ℝ² →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    {σe : S.EdgeIdx_BAUGD → ℝ →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    {σs' : S.SlimIdx_BAUGD → ℝ →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {σc' : S.CircleIdx → ℝ² →
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {σe : S.EdgeIdx → ℝ →
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {σs' : S.SlimIdx → ℝ →
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hspec : BoundaryBaseChartsSpec_BBP C σc' σe σs') :
-    Nonempty (BoundaryGaf02BasesV2 C.toChain) := by
+    Nonempty (Bases C.toChain) := by
   obtain ⟨sp⟩ := C.laterSplit_basesCore_BBP hspec.later_isEmbedding
   obtain ⟨par⟩ := C.edgeParent_of_basesCore_BBP hβ2 hγ hσ hb hc hC hε0 hε hγc hγc1 hβc1
     hspec.edgeParent_sub
-  exact ⟨{ toBoundaryGaf02BasesCore_BIFc := C.basesCore_BBP hβ2 hγ hσ hb
+  exact ⟨{ toBoundaryGaf02BasesCore := C.basesCore hβ2 hγ hσ hb
            split := sp
            parent := par }⟩
 

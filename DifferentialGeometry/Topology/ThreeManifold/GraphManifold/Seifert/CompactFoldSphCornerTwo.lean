@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -172,20 +173,25 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
       ‖sphMoeb σ.vertexTwo z‖ 0 := by
     have h := hasDerivAt_norm_sphMoeb_ray hv2' hne'
     exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => norm_rotTwo_sph hs _)
-  have key := det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
-    (S := sphInnerRadial σ.p₂ a b (σ.sphTau 1)) (ρ := fun u => ‖σ.rotTwo u‖)
-    (Θ := σ.sphAngleCornerTwo a b β β') (N := sphRayDir σ.vertexTwo z) hSd hρ hΘd hγ
-    (sphCirc_zero hv2') hργ hΘγ hρN (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir σ.vertexTwo z ≠ 0 := by
     intro h0
     have := sphRayDir_mul (a := σ.vertexTwo) hv2'
     rw [h0, mul_zero] at this
     exact hne' this.symm
+  have hcross : 0 < (sphRayDir σ.vertexTwo z).re * (sphRayDir σ.vertexTwo z * I).im -
+      (sphRayDir σ.vertexTwo z * I).re * (sphRayDir σ.vertexTwo z).im := by
+    rw [EuclidShape.cross_mul_I]
+    exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) hϖ
-  have hm := norm_pos_iff.2 hne'
-  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  have hsign : 0 < sphInnerRadial σ.p₂ a b (σ.sphTau 1) (‖σ.rotTwo z‖) * S' * D *
+      ‖sphMoeb σ.vertexTwo z‖ := by positivity
+  exact DifferentialGeometry.Analysis.det_fderiv_polar_pos (c := ((-(3 / 2) : ℝ) : ℂ))
+    (S := sphInnerRadial σ.p₂ a b (σ.sphTau 1)) (ρ := fun u => ‖σ.rotTwo u‖)
+    (Θ := σ.sphAngleCornerTwo a b β β') (N := sphRayDir σ.vertexTwo z) hSd hρ hΘd hγ
+    (sphCirc_zero hv2') hργ hΘγ hρN
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
+    hcross hsign
 
 theorem sphCornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
     (hz2 : z ∈ σ.sphDomTwo) (hpos2 : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2))
@@ -232,7 +238,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     σ.sphCornerTwo a b β β' (σ.refl 0 z) = conj (σ.sphCornerTwo a b β β' z) := by
   have hn : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
     rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-      norm_exp_ofReal_mul_I, one_mul, one_mul]
+      _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact σ.θ₂_mul_sph
   have hΘ : σ.sphAngleCornerTwo a b β β' (σ.refl 0 z) =
       2 * Real.pi - σ.sphAngleCornerTwo a b β β' z := by

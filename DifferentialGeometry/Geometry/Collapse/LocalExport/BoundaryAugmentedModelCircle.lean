@@ -24,7 +24,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
 
-theorem norm_mvfderiv_circle_coord_le_BCG8b {β : ℕ → ℝ} {γ : ℝ} {U₁ U₂ : Set X}
+theorem norm_mvfderiv_circle_coord_le {β : ℕ → ℝ} {γ : ℝ} {U₁ U₂ : Set X}
     (C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {j : X} (hj : j ∈ C.centres)
     (ad : CircleAdaptedCentreOn X g hmetric ρ hρ β γ U₁ U₂ C j hj) (hγ : 0 ≤ γ) {x : X}
     (hx : dist x j < 200 * ρ j) (u : TangentSpace 𝓘(ℝ, E3) x) :
@@ -64,12 +64,12 @@ theorem norm_mvfderiv_circle_coord_le_BCG8b {β : ℕ → ℝ} {γ : ℝ} {U₁ 
       c.contMDiffOn_coord
     have hxB : x ∈ ball c.center 200 := by rw [hcc]; exact hxa
     exact (hsm.contMDiffAt (isOpen_ball.mem_nhds hxB)).mdifferentiableAt (by simp)
-  exact norm_mvfderiv_le_of_lipschitz_rescale_BCG7 g hmetric isOpen_ball (mem_ball.mpr hx) hdiff
+  exact norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball (mem_ball.mpr hx) hdiff
     (L := 1 + γ) (by linarith only [hγ]) hρj hlip u
 
 end ChartBound
 
-theorem norm_circleRow_le_one_BCG8b (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1))
+theorem norm_circleRow_le_one (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1))
     (hAb : Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _) :
     ‖(EuclideanSpace.proj (0 : Fin 1)).comp Ab‖ ≤ 1 := by
   have hp : ‖(EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)‖ ≤ 1 := by
@@ -79,14 +79,14 @@ theorem norm_circleRow_le_one_BCG8b (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fi
   calc ‖(EuclideanSpace.proj (0 : Fin 1)).comp Ab‖
       ≤ ‖(EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)‖ * ‖Ab‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ 1 * 1 := mul_le_mul hp (ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 Ab hAb)
+    _ ≤ 1 * 1 := mul_le_mul hp (ContinuousLinearMap.norm_le_one_of_comp_adjoint Ab hAb)
         (norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem bcg03_model_errors_row_BCG8b {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem model_errors_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ}
     {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) (ρ : W.Carrier → ℝ)
@@ -104,11 +104,11 @@ theorem bcg03_model_errors_row_BCG8b {E : Type*} [NormedAddCommGroup E] [NormedS
     (hη : ∀ u : TangentSpace 𝓘(ℝ, E3) x, ‖mvfderiv 𝓘(ℝ, E3) η x u‖ ≤
       2 * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
         x u u)) :
-    ‖(ρ j)⁻¹ • P.block b x - boundaryModel_BCG8b (P.height b j) (ρ j) Ar (η j) (η x)‖ ≤
+    ‖(ρ j)⁻¹ • P.block b x - boundaryModel (P.height b j) (ρ j) Ar (η j) (η x)‖ ≤
       Pst * θ ∧
     ∀ u : TangentSpace 𝓘(ℝ, E3) x,
       ‖mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (ρ j)⁻¹ • P.block b y) x u -
-        fderiv ℝ (boundaryModel_BCG8b (P.height b j) (ρ j) Ar (η j)) (η x)
+        fderiv ℝ (boundaryModel (P.height b j) (ρ j) Ar (η j)) (η x)
           (mvfderiv 𝓘(ℝ, E3) η x u)‖ ≤
         3 * Pst * θ * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
           (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u) := by
@@ -120,13 +120,13 @@ theorem bcg03_model_errors_row_BCG8b {E : Type*} [NormedAddCommGroup E] [NormedS
     exact indicator_of_mem hmem _
   refine ⟨?_, fun u => ?_⟩
   · rw [hblock]
-    exact boundaryModel_value_error_BCG8b hP _ hρj _ _ _ hval
+    exact boundaryModel_value_error hP _ hρj _ _ _ hval
   · obtain ⟨θ', hθ', hθ'u⟩ := hdiff
-    rw [mvfderiv_smul_block_BCG8b W g P b (P.height b j) (ρ j) x hx u]
-    exact boundaryModel_differential_error_BCG8b hP hP2 _ hρj hρ1 hA _ hval (hθ'u u) hθ'.le
+    rw [mvfderiv_smul_block W g P b (P.height b j) (ρ j) x hx u]
+    exact boundaryModel_differential_error hP hP2 _ hρj hρ1 hA _ hval (hθ'u u) hθ'.le
       (hη u)
 
-theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+theorem model_errors_circle (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
@@ -147,7 +147,7 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
       (j : W.pieceInterior ⊤) (hj : j ∈ F.circle.centres),
       (∀ y ∈ Metric.ball j (K₀ * ρ j), ∀ z ∈ Metric.ball j (K₀ * ρ j),
         riemannianEDistOf g y.val z.val = edist y z) →
-      ∀ bb ∈ P.boundarySupportList_BCG8b j.val (10 * ρ j),
+      ∀ bb ∈ P.boundarySupportList j.val (10 * ρ j),
       ∀ (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1)) (θ : ℝ),
         Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ →
       (∀ y : W.pieceInterior ⊤, dist y j < 10 * ρ j →
@@ -167,7 +167,7 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
           θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
             x u u)) →
       ∀ x : W.pieceInterior ⊤, dist x j < 10 * ρ j →
-        ‖(ρ j)⁻¹ • P.block bb x - boundaryModel_BCG8b (P.height bb j) (ρ j)
+        ‖(ρ j)⁻¹ • P.block bb x - boundaryModel (P.height bb j) (ρ j)
             ((EuclideanSpace.proj (0 : Fin 1)).comp Ab)
             (let c := F.circle.chart j hj;
               letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord j)
@@ -176,7 +176,7 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
           Pst * θ ∧
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           ‖mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (ρ j)⁻¹ • P.block bb y) x u -
-            fderiv ℝ (boundaryModel_BCG8b (P.height bb j) (ρ j)
+            fderiv ℝ (boundaryModel (P.height bb j) (ρ j)
               ((EuclideanSpace.proj (0 : Fin 1)).comp Ab)
               (let c := F.circle.chart j hj;
                 letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord j))
@@ -191,7 +191,7 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
   let instM_BCG8b : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
   have hρj := hρ j
-  obtain ⟨hρp, hband, -⟩ := P.bcg03_mem_boundarySupportList_BCG8b hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ
+  obtain ⟨hρp, hband, -⟩ := P.mem_boundarySupportList hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ
     hreq (C := 10) (by linarith only [hΔ]) (Empty.elim : Empty → W.Carrier)
     (Empty.elim : Empty → ℝ) (fun k => k.elim) hbb
   have hρ1 : ρ j ≤ 1 := by
@@ -207,9 +207,9 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
     exact (ENNReal.ofReal_lt_ofReal_iff hCρ).mpr hx
   obtain ⟨q, hq, hqx, hq19, hq91, -, -⟩ := hband x.val hxg
   have hrow : ∀ v : ℝ², ((EuclideanSpace.proj (0 : Fin 1)).comp Ab) v = Ab v 0 := fun v => rfl
-  refine bcg03_model_errors_row_BCG8b W g P bb ĝ ρ hρ hP hP2 j x hρ1
+  refine model_errors_row W g P bb ĝ ρ hρ hP hP2 j x hρ1
     ⟨q, hq, hqx, by linarith only [hq19], by linarith only [hq91]⟩ _
-    (norm_circleRow_le_one_BCG8b Ab hAb) ?_ ?_ ?_
+    (norm_circleRow_le_one Ab hAb) ?_ ?_ ?_
   · rw [hrow]
     have h := hval x hx
     refine lt_of_le_of_lt ?_ h
@@ -222,7 +222,7 @@ theorem bcg03_model_errors_circle_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace
   · obtain ⟨θ', hθ', h⟩ := hdiff x hx
     exact ⟨θ', hθ', fun u => by rw [hrow]; exact h u⟩
   · intro u
-    have h := norm_mvfderiv_circle_coord_le_BCG8b F.circle hj (F.circleAdapted j hj) hγ
+    have h := norm_mvfderiv_circle_coord_le F.circle hj (F.circleAdapted j hj) hγ
       (x := x) (by nlinarith only [hx, hρj]) u
     have hN := Real.sqrt_nonneg
       ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u)

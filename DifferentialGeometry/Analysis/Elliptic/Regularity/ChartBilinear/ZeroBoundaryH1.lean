@@ -350,7 +350,7 @@ private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
   exact h_id_chart
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chart_bilinear_identity_h1_0
+theorem chart_bilinear_identity_of_weak_partial
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)

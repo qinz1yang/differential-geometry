@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance carrierCharts_StageSlimJN74 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -51,7 +51,7 @@ theorem radialSlimProj74_submersion (x : radialCircleDomain) :
       Surjective (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by
     rw [DifferentialGeometry.mfderiv_restrict_open (I := 𝓡∂ 3) (J := 𝓘(ℝ, ℝ)) height
       radialCircleDomain x]
-    exact surjective_of_ne_zero_JN74 hreg
+    exact surjective_of_ne_zero hreg
   have hmf : mfderiv (𝓡∂ 3) (𝓡 1) radialSlimProj74 x =
       (e1Equiv74 : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)).comp
         (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by
@@ -80,13 +80,13 @@ def radialSlimStage74 : SlimStage74 carrier where
   slabImage := ∅
   facePoints := ∅
 
-def radialK3_74 : Set (EuclideanSpace ℝ (Fin 1)) :=
+def radialSlimInterval : Set (EuclideanSpace ℝ (Fin 1)) :=
   e1Equiv74 '' Icc (-(1 / 2 : ℝ)) (-(1 / 4 : ℝ))
 
-theorem radialK3_74_compact : IsCompact radialK3_74 :=
+theorem radialK3_74_compact : IsCompact radialSlimInterval :=
   isCompact_Icc.image e1Equiv74.continuous
 
-theorem radialK3_74_connected : IsPreconnected radialK3_74 :=
+theorem radialK3_74_connected : IsPreconnected radialSlimInterval :=
   (isPreconnected_Icc).image _ e1Equiv74.continuous.continuousOn
 
 def radialStage74 : SmoothStageGeometry74 carrier boundary :=
@@ -95,10 +95,10 @@ def radialStage74 : SmoothStageGeometry74 carrier boundary :=
 
 def radialCut74 : StageCutChoice74 radialStage74 :=
   StageCutChoice74.ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
     radialK3_74_compact (inter_univ _).symm
     (by
-      change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialK3_74
+      change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialSlimInterval
       simp)
     (disjoint_empty _)
 
@@ -113,4 +113,4 @@ theorem radialCut74_slimSet : radialCut74.slimSet = radialSlims.union := by
   · rintro ⟨hlo, hhi⟩
     refine ⟨⟨by linarith, by linarith⟩, height x, ⟨hlo, hhi⟩, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

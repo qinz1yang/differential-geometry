@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardR4A2B
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hfineK_of_tower_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hfineK_of_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {pF : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
@@ -32,34 +34,34 @@ theorem hfineK_of_tower_RU {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ l : ℕ, ∀ᶠ n in atTop, ∃ p : CutoffParameters,
       ((l : ℝ) + 1) + 1 ≤ p.modelRadius ∧ p.modelAccuracy ≤ 1 / ((l : ℝ) + 1) ∧
       l + 2 ≤ p.modelOrder ∧
-      ∃ rec : ∀ i : Fin ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).eventCount,
-          T₀ n ≤ ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ →
-          GeometricCutoffRecord ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).toHistory
+      ∃ rec : ∀ i : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount,
+          T₀ n ≤ ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ →
+          GeometricCutoffRecord ((F.tower.history (ind n)).rescale (c n) (hc n)).toHistory
             i p,
         (∀ i hi b, ((rec i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((rec i hi).static b).neck.scale =
-          (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale := by
+          (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale := by
   intro l
   obtain ⟨T₁, hT₁⟩ := hfine (((l : ℝ) + 1) + 1) (1 / ((l : ℝ) + 1)) (l + 2) (by positivity)
   filter_upwards [hT₀.eventually_ge_atTop T₁] with n hn
   obtain ⟨p, hD, hζ, hm, rec', hcan, hsc⟩ := hT₁ (ind n)
-  have hlate : ∀ i : Fin ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).eventCount,
-      T₀ n ≤ ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ →
+  have hlate : ∀ i : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount,
+      T₀ n ≤ ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ →
       T₁ ≤ (F.tower.history (ind n)).time i.succ := fun i hi => by
-    have htk : ((F.tower.history (ind n)).rescale_P6N (c n) (hc n)).time i.succ =
+    have htk : ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ =
         (F.tower.history (ind n)).time i.succ / c n := rfl
     rw [htk, le_div_iff₀ (hc n), mul_comm] at hi
     linarith
-  refine ⟨p.rescale_P6N (c n) (hc n), hD, hζ, hm,
-    fun i hi => (rec' i (hlate i hi)).rescale_P6M (c n) (hc n), fun i hi b => ?_,
+  refine ⟨p.rescale (c n) (hc n), hD, hζ, hm,
+    fun i hi => (rec' i (hlate i hi)).rescale (c n) (hc n), fun i hi b => ?_,
     fun i hi b => ?_⟩
-  · exact ((rec' i (hlate i hi)).static b).hasCanonicalWindow_rescale_P6M (hcan i _ b) _ _
-  · have e1 := ((rec' i (hlate i hi)).static b).rescale_P6M_scale (c n) (hc n)
-    have e2 := ((records (ind n) i).static b).rescale_P6M_scale (c n) (hc n)
+  · exact ((rec' i (hlate i hi)).static b).hasCanonicalWindow_rescale (hcan i _ b) _ _
+  · have e1 := ((rec' i (hlate i hi)).static b).rescale_scale (c n) (hc n)
+    have e2 := ((records (ind n) i).static b).rescale_scale (c n) (hc n)
     rw [hsc i (hlate i hi) b] at e1
     exact e1.trans e2.symm
 
-theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
+theorem ObservedHistory.sliceBCBD_kernel_R4center_fine
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -124,7 +126,7 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℝ → ℝ} {Aκ κ Tκ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK nr Aκ κ Tκ (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (Kh n))
     (hTκ : ∀ n, Tκ ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -189,7 +191,7 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_fine_RU
         max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹ := fun l s => by
     rw [inv_pow, Real.sq_sqrt (hXpos l s).le, inv_inv]
     exact max_eq_right ((hφ1 l).trans (le_max_left _ _))
-  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_G_A2B
+  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_G
     (K := fun l => K (φ l)) (j := fun l => j (φ l)) (t := fun l => t (φ l))
     (T₀ := fun l => T₀ (φ l)) (p := pf) (recordsK := recf) (yG := fun l => yG (φ l))
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀)

@@ -16,16 +16,16 @@ universe u
 namespace RetainedCoreHistory
 
 theorem hnotK_final_cww_at_CHN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    0 < DifferentialGeometry.RicciFlow.LongTime.ctHN_CHN.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.csHN_CHN.{u} ε ∧
+    0 < DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} ε ∧
     ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csHN_CHN.{u} ε ≤ C1 →
-      DifferentialGeometry.RicciFlow.LongTime.csHN_CHN.{u} ε ≤ C2 →
-      DifferentialGeometry.RicciFlow.LongTime.ctHN_CHN.{u} ε ≤ Ctime →
+    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} ε ≤ C1 →
+      DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} ε ≤ C2 →
+      DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} ε ≤ Ctime →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {Tn : ℕ → ℝ}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier),
@@ -61,9 +61,9 @@ theorem hnotK_final_cww_at_CHN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) := by
-  unfold DifferentialGeometry.RicciFlow.LongTime.ctHN_CHN DifferentialGeometry.RicciFlow.LongTime.csHN_CHN
+  unfold DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling
   rw [dite_eq_left ⟨hε, hε'⟩, dite_eq_left ⟨hε, hε'⟩]
-  exact Classical.choose_spec (Classical.choose_spec (hnotK_final_cww_P6HN.{u} hε hε'))
+  exact Classical.choose_spec (Classical.choose_spec (hnotK_cww.{u} hε hε'))
 
 end RetainedCoreHistory
 
@@ -77,19 +77,19 @@ open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
 theorem hn_dominated_CHN (Γ : ClosedBirthConstants) :
-    csHN_CHN.{u} Γ.epsilon ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ ∧
-      csHN_CHN.{u} Γ.epsilon ≤ C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ ∧
-      ctHN_CHN.{u} Γ.epsilon ≤ p6CtimeHN_CHN.{u} Γ :=
+    spatialWitnessCeiling.{u} Γ.epsilon ≤ C1P6.{u} extendedFirstCeilingTerm.{u} Γ ∧
+      spatialWitnessCeiling.{u} Γ.epsilon ≤ C2P6.{u} extendedSecondCeilingTerm.{u} Γ ∧
+      spatialWitnessTimeCeiling.{u} Γ.epsilon ≤ extendedTimeCeiling.{u} Γ :=
   ⟨csHN_le_C1P6HN_CHN Γ, csHN_le_C2P6HN_CHN Γ, ctHN_le_p6CtimeHN_CHN Γ⟩
 
 theorem hn_dominated_fine_CHN (Γ : ClosedBirthConstants) :
-    csHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon) ≤ p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon) ∧
-      ctHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon) ≤
-        (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon)).toNNReal ∧
-      p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon) ≤ p6BadCHN_CHN.{u} Γ ∧
-      p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 Γ.epsilon) ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ :=
-  ⟨csHN_le_p6CoarseCHN_CHN _, ctHN_le_toNNReal_p6CoarseCHN_CHN _,
-    coarseHNFine_le_p6BadCHN_CHN Γ,
-    (coarseHNFine_le_p6BadCHN_CHN Γ).trans (p6BadCHN_le_C1P6HN_CHN Γ)⟩
+    spatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ≤ p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ∧
+      spatialWitnessTimeCeiling.{u} (p6FineEta Γ.epsilon) ≤
+        (p6CoarseCHN.{u} (p6FineEta Γ.epsilon)).toNNReal ∧
+      p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ≤ p6BadCHN.{u} Γ ∧
+      p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ≤ C1P6.{u} extendedFirstCeilingTerm.{u} Γ :=
+  ⟨csHN_le_p6CoarseCHN _, ctHN_le_toNNReal_p6CoarseCHN _,
+    coarseHNFine_le_p6BadCHN Γ,
+    (coarseHNFine_le_p6BadCHN Γ).trans (p6BadCHN_le Γ)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

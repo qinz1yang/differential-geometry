@@ -1,6 +1,25 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -257,7 +276,7 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
   exact exists_point_distance_discCore_at_every_scale g hEnorm hsec p Hc hcone V hVB hVdir
     e hℓ hdu (normalBundle_totalSpace_finrank (I := I) S)
 
-theorem exists_lc55_normal_disc_core [instMNoncompact : NoncompactSpace M]
+theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x, SectionalBoundedBelowAt g x 0) (p : M)
     {C : Type*} [instC : MetricSpace C] {o : C} (Hc : RadialConeData o)

@@ -17,7 +17,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem isClosed_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+theorem isClosed_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hM : IsClosed M) (hV : IsClosed V) {m w : ι → X → ℝ}
     {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M) (hw : ∀ i ∈ I, ContinuousOn (w i) M)
     (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, m i x = R i ∧ |w i x| < c * R i)
@@ -47,17 +47,17 @@ theorem isClosed_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set
   rw [hset]
   exact (h1.inter h2).inter hV
 
-theorem isCompact_marker_union_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+theorem isCompact_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hMc : IsCompact M) (hM : IsClosed M) (hV : IsClosed V)
     {m w : ι → X → ℝ} {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M)
     (hw : ∀ i ∈ I, ContinuousOn (w i) M)
     (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, m i x = R i ∧ |w i x| < c * R i)
     (hre : ∀ x ∈ M, x ∈ V → ∀ i ∈ I, m i x = R i → |w i x| ≤ c * R i → x ∈ P) :
     IsCompact P :=
-  hMc.of_isClosed_subset (isClosed_marker_union_BCF2K hI hM hV hm hw hbase hre).2
+  hMc.of_isClosed_subset (isClosed_marker_union hI hM hV hm hw hbase hre).2
     fun x hx => (hbase x hx).1
 
-theorem bcf02_marker_division_BCF2K {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < Δ) (hR : 0 < R)
+theorem marker_division {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < Δ) (hR : 0 < R)
     (hm : m = R) (hv : |m - R * ζ| < c₃ * ρq) (hu : |w - R * (η * ζ)| < c₃ * ρq)
     (hw : |w| ≤ 4 * Δ * R) (hlim1 : c₃ * ρq / R < 1)
     (hlim2 : c₃ * ρq / R * (1 + 401 / 100 * Δ) ≤ Δ / 100) :
@@ -89,7 +89,7 @@ theorem bcf02_marker_division_BCF2K {Δ R ρq c₃ η ζ m w : ℝ} (hΔ : 0 < �
   have h6 : 401 / 100 * Δ * ζ ≤ |η| * ζ := mul_le_mul_of_nonneg_right h hζ0.le
   linarith
 
-theorem bcf02_lim_budget_BCF2K {Δ R ρq c₃ : ℝ} (hΔ : 2 ≤ Δ) (hR : 0 < R) (hρq : 0 < ρq)
+theorem lim_budget {Δ R ρq c₃ : ℝ} (hΔ : 2 ≤ Δ) (hR : 0 < R) (hρq : 0 < ρq)
     (hρ : ρq ≤ 101 / 100 * R) (hc₃ : c₃ ≤ 1 / 1000) :
     c₃ * ρq / R < 1 ∧ c₃ * ρq / R * (1 + 401 / 100 * Δ) ≤ Δ / 100 := by
   have hε : c₃ * ρq / R ≤ 101 / 100000 := by
@@ -108,7 +108,7 @@ theorem bcf02_lim_budget_BCF2K {Δ R ρq c₃ : ℝ} (hΔ : 2 ≤ Δ) (hR : 0 < 
     mul_le_mul_of_nonneg_right hε hpos
   linarith
 
-theorem bcf02_height_EZ_BCF2K {Δ ρx s A t κ c₃ β : ℝ} (hΔ : 1 ≤ Δ) (hρ : 0 < ρx) (hs : 0 < s)
+theorem height {Δ ρx s A t κ c₃ β : ℝ} (hΔ : 1 ≤ Δ) (hρ : 0 < ρx) (hs : 0 < s)
     (hsρ : s ≤ (1 + c₃) * ρx) (hA : |A - ρx * t * κ| < c₃ * ρx) (ht : 0 ≤ t) (hκ : 1 - β < κ)
     (hβ : β ≤ 1 / 1000) (hc₃ : c₃ ≤ 1 / 1000) (hT : A / s ≤ 4 * Δ) : t < 401 / 100 * Δ := by
   have hAs : A ≤ 4 * Δ * s := (div_le_iff₀ hs).mp hT
@@ -133,30 +133,30 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
+theorem LocalPacketsOnB.limit_inputs
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {Y : Type} (E : X → Y) (π₂ : Y → Y) (u v : X → Y → ℝ) {c₃ : ℝ}
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hc₃ : c₃ ≤ 1 / 1000) {i : X} (hi : i ∈ F.edgeB.centres) {q : X}
     (hERRu : |u i (π₂ (E q)) -
-      ρ i * (F.edgeB.coord_BAUGA i q * F.edgeB.cutoff_BAUGA i q)| < c₃ * ρ q)
-    (hERRv : |v i (π₂ (E q)) - ρ i * F.edgeB.cutoff_BAUGA i q| < c₃ * ρ q)
-    (hAM0 : F.edgeB.cutoff_BAUGA i q = 0 → |v i (π₂ (E q))| ≤ ρ i / 32)
+      ρ i * (F.edgeB.coord i q * F.edgeB.cutoff i q)| < c₃ * ρ q)
+    (hERRv : |v i (π₂ (E q)) - ρ i * F.edgeB.cutoff i q| < c₃ * ρ q)
+    (hAM0 : F.edgeB.cutoff i q = 0 → |v i (π₂ (E q))| ≤ ρ i / 32)
     (hm : v i (π₂ (E q)) = ρ i) (hw : |u i (π₂ (E q))| ≤ 4 * Δ * ρ i) :
-    0 < F.edgeB.cutoff_BAUGA i q ∧ dist q i ≤ 14 * Δ * ρ i ∧ q ∈ ball i (100 * Δ * ρ i) ∧
-      |F.edgeB.coord_BAUGA i q| < 401 / 100 * Δ := by
+    0 < F.edgeB.cutoff i q ∧ dist q i ≤ 14 * Δ * ρ i ∧ q ∈ ball i (100 * Δ * ρ i) ∧
+      |F.edgeB.coord i q| < 401 / 100 * Δ := by
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   have hrq := hρ q
-  have hζ0 : F.edgeB.cutoff_BAUGA i q ≠ 0 := by
+  have hζ0 : F.edgeB.cutoff i q ≠ 0 := by
     intro h0
     have h := hAM0 h0
     rw [hm, abs_of_pos hri] at h
     linarith
-  have hζ : 0 < F.edgeB.cutoff_BAUGA i q :=
-    lt_of_le_of_ne (F.edgeB.cutoff_mem_Icc_BAUGA hΔ0 i q).1 (Ne.symm hζ0)
+  have hζ : 0 < F.edgeB.cutoff i q :=
+    lt_of_le_of_ne (F.edgeB.cutoff_mem_Icc hΔ0 i q).1 (Ne.symm hζ0)
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith
-  obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hi
+  obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hi
   have hqi : dist q i ≤ 14 * Δ * ρ i :=
     mem_closedBall.mp (hsupp (subset_tsupport _ (Function.mem_support.mpr hζ0)))
   have hball : q ∈ ball i (100 * Δ * ρ i) := by
@@ -171,18 +171,18 @@ theorem LocalPacketsOnB.bcf02_limit_inputs_BCF2K
       mul_le_mul_of_nonneg_right (by linarith) hri.le
     have h4 : Λ * (14 * Δ * ρ i) = 14 * (Δ * Λ * ρ i) := by ring
     linarith [(abs_le.mp h1).2]
-  obtain ⟨hl1, hl2⟩ := bcf02_lim_budget_BCF2K hΔ hri hrq hρq hc₃
-  obtain ⟨-, -, -, hη⟩ := bcf02_marker_division_BCF2K hΔ0 hri hm hERRv hERRu hw hl1 hl2
+  obtain ⟨hl1, hl2⟩ := lim_budget hΔ hri hrq hρq hc₃
+  obtain ⟨-, -, -, hη⟩ := marker_division hΔ0 hri hm hERRv hERRu hw hl1 hl2
   exact ⟨hζ, hqi, hball, hη⟩
 
 end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem LocalPacketsOnBFRZ.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -211,12 +211,12 @@ theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 �
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       {Y : Type} (E : W.pieceInterior ⊤ → Y) (π₂ : Y → Y) (u v : W.pieceInterior ⊤ → Y → ℝ),
       (∀ j ∈ F.edgeB.centres, ∀ x, |u j (π₂ (E x)) -
-        ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x)| < c₃ * ρ x) →
-      (∀ j ∈ F.edgeB.centres, ∀ x, |v j (π₂ (E x)) - ρ j * F.edgeB.cutoff_BAUGA j x| < c₃ * ρ x) →
+        ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x) →
+      (∀ j ∈ F.edgeB.centres, ∀ x, |v j (π₂ (E x)) - ρ j * F.edgeB.cutoff j x| < c₃ * ρ x) →
       (∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 100 * Δ * ρ j →
-        |F.edgeB.coord_BAUGA j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
+        |F.edgeB.coord j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
           v j (π₂ (E x)) = ρ j) →
-      (∀ j ∈ F.edgeB.centres, ∀ x, F.edgeB.cutoff_BAUGA j x = 0 →
+      (∀ j ∈ F.edgeB.centres, ∀ x, F.edgeB.cutoff j x = 0 →
         |v j (π₂ (E x))| ≤ ρ j / 32) →
     ∀ (M₂ Vh P : Set (W.pieceInterior ⊤)), IsClosed M₂ → IsClosed Vh →
       (∀ j ∈ F.edgeB.centres, ContinuousOn (fun x => v j (π₂ (E x))) M₂) →
@@ -225,7 +225,7 @@ theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 �
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) ∧
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|)) →
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|)) →
       (∀ x ∈ Vh, ∀ i ∈ F.edgeB.centres, v i (π₂ (E x)) = ρ i →
         |u i (π₂ (E x))| ≤ 4 * Δ * ρ i → F.edgeB.smoothing x / ρ x < 401 / 100 * Δ) →
       (∀ x ∈ P, x ∈ M₂ ∧ x ∈ Vh ∧ ∃ i ∈ F.edgeB.centres, v i (π₂ (E x)) = ρ i ∧
@@ -235,7 +235,7 @@ theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 �
       P = ⋃ i ∈ F.edgeB.centres, M₂ ∩ Vh ∩ {x | v i (π₂ (E x)) = ρ i} ∩
           {x | |u i (π₂ (E x))| ≤ 4 * Δ * ρ i} ∧
         IsClosed P ∧ (IsCompact M₂ → IsCompact P) := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := Collapse.LocalPacketsOnBFRZ.strict_replacement hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro W _ g ĝ hle ρ hρ n hbcp Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz c₃
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hc₃ hσL hbη h3b hbH hLΛ hμΔ oM
@@ -246,7 +246,7 @@ theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 �
   have hre : ∀ x ∈ M₂, x ∈ Vh → ∀ i ∈ F.edgeB.centres, v i (π₂ (E x)) = ρ i →
       |u i (π₂ (E x))| ≤ 4 * Δ * ρ i → x ∈ P := by
     intro x hx hxV i hi hmi hwi
-    obtain ⟨-, -, hball, hηi⟩ := F.toLocalPacketsOnB.bcf02_limit_inputs_BCF2K E π₂ u v hΔ hΛ hlam
+    obtain ⟨-, -, hball, hηi⟩ := F.toLocalPacketsOnB.limit_inputs E π₂ u v hΔ hΛ hlam
       (by linarith) (by linarith) hc₃ hi (hERRu i hi x) (hERRv i hi x) (hAM0 i hi x) hmi hwi
     have ht := hEZ x hxV i hi hmi hwi
     obtain ⟨h35, hZ, hS⟩ := hM₂ x hx
@@ -256,8 +256,8 @@ theorem LocalPacketsOnBFRZ.bcf02_isClosed_edgePiece_BCF2K {Δ : ℝ} (hΔ : 2 �
     refine hentry x hx hxV ⟨j, hj, hvj, ?_⟩
     rw [div_lt_iff₀ (hρ j)] at huj
     linarith
-  obtain ⟨heq, hcl⟩ := isClosed_marker_union_BCF2K F.edgeB.finite_centres hM hV hmc hwc hbase hre
-  exact ⟨heq, hcl, fun hMc => isCompact_marker_union_BCF2K F.edgeB.finite_centres hMc hM hV hmc
+  obtain ⟨heq, hcl⟩ := isClosed_marker_union F.edgeB.finite_centres hM hV hmc hwc hbase hre
+  exact ⟨heq, hcl, fun hMc => isCompact_marker_union F.edgeB.finite_centres hMc hM hV hmc
     hwc hbase hre⟩
 
 end Carrier

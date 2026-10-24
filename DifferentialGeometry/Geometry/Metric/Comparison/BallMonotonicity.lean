@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
@@ -10,22 +11,6 @@ open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
-
-theorem ball_subset_of_le
-    {X : Type*} [PseudoMetricSpace X] {x : X} {r R : Real}
-    (hr : r ≤ R) :
-    Metric.ball x r ⊆ Metric.ball x R := by
-  intro y hy
-  rw [Metric.mem_ball] at hy ⊢
-  exact lt_of_lt_of_le hy hr
-
-theorem cball_subset_of_le
-    {X : Type*} [PseudoMetricSpace X] {x : X} {r R : Real}
-    (hr : r ≤ R) :
-    Metric.closedBall x r ⊆ Metric.closedBall x R := by
-  intro y hy
-  rw [Metric.mem_closedBall] at hy ⊢
-  exact le_trans hy hr
 
 theorem injOn_of_return
     {X Y ι : Type*} [PseudoMetricSpace X]

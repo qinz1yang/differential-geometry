@@ -479,12 +479,12 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
     simp only [hadd, hsub, hsm]
     ring
   have hRS : h.inner p.2 v.2 (R + S) = h.inner p.2 v.2 R + h.inner p.2 v.2 S := hadd _ _ _
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   rw [show G.inner p v ((riemannOp (LeviCivita G) p) v w w) =
       v.1 * ((riemannOp (LeviCivita G) p) v w w).1 +
         Real.exp (-p.1) * h.inner p.2 v.2 ((riemannOp (LeviCivita G) p) v w w).2
       from hG p v _, hr1, hr2]
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   simp only [hG]
   rw [hRS, hS]
   simp only [hadd, hsm]

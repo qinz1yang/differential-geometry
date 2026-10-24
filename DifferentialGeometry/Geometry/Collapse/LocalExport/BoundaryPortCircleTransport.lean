@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,86 +36,86 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-def circleModelOf_BPC (a : S.CircleIdx_BAUGD) (Ac : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ²)
-    (cc : S.IntTag_BAUGA → ℝ²) (A1 : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag_BAUGA → ℝ)
-    (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) :=
+def circleModelOf (a : S.CircleIdx) (Ac : S.IntTag → ℝ² →L[ℝ] ℝ²)
+    (cc : S.IntTag → ℝ²) (A1 : S.IntTag → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag → ℝ)
+    (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : S.IntTag => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
+  tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
 
-variable (a : S.CircleIdx_BAUGD) (Ac : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ²) (cc : S.IntTag_BAUGA → ℝ²)
-  (A1 : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag_BAUGA → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+variable (a : S.CircleIdx) (Ac : S.IntTag → ℝ² →L[ℝ] ℝ²) (cc : S.IntTag → ℝ²)
+  (A1 : S.IntTag → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
 
-theorem circleModelOf_eq_BPC :
-    S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ =
+theorem circleModelOf_eq :
+    S.circleModelOf a Ac cc A1 c1 Bτ cτ =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ) :=
+       tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ) :=
   rfl
 
-theorem circleModelOf_marker_BPC (m : S.MarkerIdx_BAUGC)
-    (hm : S.rho (S.markerCentre_BAUGC m) ≤ S.rho a.1 / 2) (u : ℝ²) :
-    S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ u (S.markerTag_BAUGC m) = 0 := by
+theorem circleModelOf_marker (m : S.MarkerIdx)
+    (hm : S.rho (S.markerCentre m) ≤ S.rho a.1 / 2) (u : ℝ²) :
+    S.circleModelOf a Ac cc A1 c1 Bτ cτ u (S.markerTag m) = 0 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have h := tcpPrunedModel_marker_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
+  have h := tcpPrunedModel_marker S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
     cτ m (by rcases m with j | j | j <;> exact hm) u
   rcases m with j | j | j <;> exact h
 
-theorem circleModel_props_of_cgp_BPC
+theorem circleModel_props_of_cgp
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ContDiff ℝ ∞ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
+      ContDiff ℝ ∞ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
           cτ) ∧
-        (∀ u, tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ u
+        (∀ u, tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ u
           (.inl a) = WithLp.toLp 2 (u, 1)) ∧
-        ∀ u, ‖fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
+        ∀ u, ‖fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
             Bτ cτ) u‖ ≤ tcpGraphConst ∧
-          ‖fderiv ℝ (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac
+          ‖fderiv ℝ (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac
             cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst) :
-    ContDiff ℝ ∞ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) ∧
-      (∀ u, S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
-      ∀ u, ‖fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) u‖ ≤ tcpGraphConst ∧
-        ‖fderiv ℝ (fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst := by
-  rw [S.circleModelOf_eq_BPC]
+    ContDiff ℝ ∞ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) ∧
+      (∀ u, S.circleModelOf a Ac cc A1 c1 Bτ cτ u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
+      ∀ u, ‖fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) u‖ ≤ tcpGraphConst ∧
+        ‖fderiv ℝ (fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst := by
+  rw [S.circleModelOf_eq]
   exact h
 
-theorem circleValue_of_cgp_BPC {x : W.pieceInterior ⊤} {eg : ℝ}
+theorem circleValue_of_cgp {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ‖(S.rho a.1)⁻¹ • cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero x -
-        tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
-          (cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2)
+      ‖(S.rho a.1)⁻¹ • globalBlockMap S.family.toLocalPacketsOnB S.family.zero x -
+        tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
+          (circleCoord S.family.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2)
             x)‖ < eg) :
-    ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA x -
-      S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ (S.circleEta_BIF a.1 x)‖ < eg := by
+    ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
+      S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg := by
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  have h : ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA x -
-      S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ (S.circleEta_BIF a.1 x)‖ < eg := by
+  have h : ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
+      S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg := by
     convert h using 1
-    rw [S.interiorMapOn_eq_cgpGlobalMap_BAUGP, S.circleEta_eq_cgpCircleCoord_BBP a, S.circleModelOf_eq_BPC]
+    rw [S.interiorMapOn_eq_cgpGlobalMap, S.circleEta_eq_cgpCircleCoord a, S.circleModelOf_eq]
   exact h
 
-theorem circleDeriv_of_cgp_BPC {x : W.pieceInterior ⊤} {eg : ℝ}
+theorem circleDeriv_of_cgp {x : W.pieceInterior ⊤} {eg : ℝ}
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
@@ -123,40 +123,40 @@ theorem circleDeriv_of_cgp_BPC {x : W.pieceInterior ⊤} {eg : ℝ}
       letI := S.family.instMetricC
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero) x w -
-          fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
-            cτ) (cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1
+            (globalBlockMap S.family.toLocalPacketsOnB S.family.zero) x w -
+          fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
+            cτ) (circleCoord S.family.toLocalPacketsOnB a.1
               ((Set.Finite.mem_toFinset _).mp a.2) x)
-            (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1
+            (mvfderiv 𝓘(ℝ, E3) (circleCoord S.family.toLocalPacketsOnB a.1
               ((Set.Finite.mem_toFinset _).mp a.2)) x w)‖ ≤
           eg * Real.sqrt ((S.rho a.1)⁻¹ ^ 2 * S.completion.metric.inner x w w)) :
     ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-      ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn_BAUGA x w -
-          fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) (S.circleEta_BIF a.1 x)
-            (mvfderiv 𝓘(ℝ, E3) (S.circleEta_BIF a.1) x w)‖ ≤
+      ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn x w -
+          fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) (S.circleEta a.1 x)
+            (mvfderiv 𝓘(ℝ, E3) (S.circleEta a.1) x w)‖ ≤
         eg * Real.sqrt ((S.rho a.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
-  rw [S.circleEta_eq_cgpCircleCoord_BBP a, S.interiorMapOn_eq_cgpGlobalMap_BAUGP,
-    S.circleModelOf_eq_BPC]
+  rw [S.circleEta_eq_cgpCircleCoord a, S.interiorMapOn_eq_cgpGlobalMap,
+    S.circleModelOf_eq]
   exact h
 
-theorem circleTG_of_cgp_BPC {eg : ℝ}
+theorem circleTG_of_cgp {eg : ℝ}
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      tcpTG_PLN_BAUGP S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF eg
-        (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
-        (cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2))
+      stageGraphComparison S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF eg
+        (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
+        (circleCoord S.family.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2))
         a.1) :
     ∀ x : W.pieceInterior ⊤, (letI := inducedMetricSpace S.completion.metric
-        dist x a.1 < 200 * S.rho a.1) → ‖S.circleEta_BIF a.1 x‖ ≤ 8 →
-      ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA x -
-          S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ (S.circleEta_BIF a.1 x)‖ < eg ∧
+        dist x a.1 < 200 * S.rho a.1) → ‖S.circleEta a.1 x‖ ≤ 8 →
+      ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
+          S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-        ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn_BAUGA x w -
-            fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) (S.circleEta_BIF a.1 x)
-              (mvfderiv 𝓘(ℝ, E3) (S.circleEta_BIF a.1) x w)‖ ≤
+        ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn x w -
+            fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) (S.circleEta a.1 x)
+              (mvfderiv 𝓘(ℝ, E3) (S.circleEta a.1) x w)‖ ≤
           eg * Real.sqrt ((S.rho a.1)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
   intro x hx h8
   let _ := inducedMetricSpace S.completion.metric
@@ -164,32 +164,32 @@ theorem circleTG_of_cgp_BPC {eg : ℝ}
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have h8' : ‖cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1
+  have h8' : ‖circleCoord S.family.toLocalPacketsOnB a.1
       ((Set.Finite.mem_toFinset _).mp a.2) x‖ ≤ 8 := by
-    rw [← S.circleEta_eq_cgpCircleCoord_BBP a]
+    rw [← S.circleEta_eq_cgpCircleCoord a]
     exact h8
   have h' := h x hx h8'
-  exact ⟨S.circleValue_of_cgp_BPC a Ac cc A1 c1 Bτ cτ h'.1,
-    S.circleDeriv_of_cgp_BPC a Ac cc A1 c1 Bτ cτ h'.2⟩
+  exact ⟨S.circleValue_of_cgp a Ac cc A1 c1 Bτ cτ h'.1,
+    S.circleDeriv_of_cgp a Ac cc A1 c1 Bτ cτ h'.2⟩
 
-theorem circleScale_of_cgp_BPC
+theorem circleScale_of_cgp
     (h : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
-        (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
+        (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
           cτ) u v) = 0) :
-    ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) u v) S.scaleTag_BAUGA).snd =
+    ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) u v) S.scaleTag).snd =
       0 := by
   intro u v
-  rw [S.circleModelOf_eq_BPC]
+  rw [S.circleModelOf_eq]
   exact h u v
 
 end BoundarySupply
 
-theorem circle_row_cgp_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
+theorem circle_row_cgp {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θt : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θt ∧
     θt < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -213,26 +213,26 @@ theorem circle_row_cgp_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ∀ a : S.CircleIdx_BAUGD,
-        ∃ (Ac : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero → ℝ² →L[ℝ] ℝ²)
-          (cc : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero → ℝ²)
-          (A1 : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero → ℝ² →L[ℝ] ℝ)
-          (c1 : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ)
+      ∀ a : S.CircleIdx,
+        ∃ (Ac : BlockTag S.family.toLocalPacketsOnB S.family.zero → ℝ² →L[ℝ] ℝ²)
+          (cc : BlockTag S.family.toLocalPacketsOnB S.family.zero → ℝ²)
+          (A1 : BlockTag S.family.toLocalPacketsOnB S.family.zero → ℝ² →L[ℝ] ℝ)
+          (c1 : BlockTag S.family.toLocalPacketsOnB S.family.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ)
           (cτ : ℝ),
-          (ContDiff ℝ ∞ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
+          (ContDiff ℝ ∞ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
               Bτ cτ) ∧
-            (∀ u, tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
+            (∀ u, tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
               u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
-            ∀ u, ‖fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc
+            ∀ u, ‖fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc
                 A1 c1 Bτ cτ) u‖ ≤ tcpGraphConst ∧
-              ‖fderiv ℝ (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1
+              ‖fderiv ℝ (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1
                 Ac cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst) ∧
-          tcpTG_PLN_BAUGP S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF eg
-            (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
-            (cgpCircleCoord_BAUGP S.family.toLocalPacketsOnB a.1
+          stageGraphComparison S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF eg
+            (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
+            (circleCoord S.family.toLocalPacketsOnB a.1
               ((Set.Finite.mem_toFinset _).mp a.2)) a.1 ∧
           ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
-            (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
+            (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
               Bτ cτ) u v) = 0 := by
   refine (tcp05_row_table_PLN_BAUGP heg heg1 hν hν1).elim fun σ hσ => ?_
   refine ⟨σ, hσ.1, hσ.2.1, ?_⟩
@@ -259,7 +259,7 @@ theorem circle_row_cgp_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
     ((Set.Finite.mem_toFinset _).mp a.2)
   refine h.elim fun Ac h2' => h2'.elim fun cc h3' => h3'.elim fun A1 h4' => h4'.elim fun c1 h5' =>
     h5'.elim fun Bτ h6' => h6'.elim fun cτ h7' => ?_
-  have hp := @tcp05_pruned_point_BPC (W.pieceInterior ⊤) (inducedMetricSpace S.completion.metric)
+  have hp := @pruned_point (W.pieceInterior ⊤) (inducedMetricSpace S.completion.metric)
     _ _ S.completion.complete _ S.completion.metric (inducedMetricSpace_hmetric S.completion.metric)
     (fun x => S.rho x) (fun x => S.rho_pos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     vs ζ Λz _ _ _ _ (letI := inducedMetricSpace S.completion.metric
@@ -267,7 +267,7 @@ theorem circle_row_cgp_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
       S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF) hΔ1 h1 h4 _ a Ac cc A1 c1 Bτ cτ h7'.1 h7'.2
   exact ⟨Ac, cc, A1, c1, Bτ, cτ, ⟨hp.1, hp.2.1, hp.2.2.1⟩, hp.2.2.2.1, hp.2.2.2.2.2⟩
 
-theorem circle_row_supply_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
+theorem circle_row_supply {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θt : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θt ∧
     θt < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -286,24 +286,24 @@ theorem circle_row_supply_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100)
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θt ^ 2 / 1000 → vs ≤ θt / 100 → 0 < ζ →
       ζ ≤ θt ^ 2 / 1000 → εr ≤ θt / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      ∀ a : S.CircleIdx_BAUGD, ∃ (Ac : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ²) (cc : S.IntTag_BAUGA → ℝ²)
-        (A1 : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag_BAUGA → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
-        (ContDiff ℝ ∞ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) ∧
-          (∀ u, S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
-          ∀ u, ‖fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) u‖ ≤ tcpGraphConst ∧
-            ‖fderiv ℝ (fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst) ∧
+      ∀ a : S.CircleIdx, ∃ (Ac : S.IntTag → ℝ² →L[ℝ] ℝ²) (cc : S.IntTag → ℝ²)
+        (A1 : S.IntTag → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
+        (ContDiff ℝ ∞ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) ∧
+          (∀ u, S.circleModelOf a Ac cc A1 c1 Bτ cτ u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
+          ∀ u, ‖fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) u‖ ≤ tcpGraphConst ∧
+            ‖fderiv ℝ (fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ)) u‖ ≤ tcpGraphConst) ∧
         (∀ x : W.pieceInterior ⊤, (letI := inducedMetricSpace S.completion.metric
-            dist x a.1 < 200 * S.rho a.1) → ‖S.circleEta_BIF a.1 x‖ ≤ 8 →
-          ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA x -
-              S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ (S.circleEta_BIF a.1 x)‖ < eg ∧
+            dist x a.1 < 200 * S.rho a.1) → ‖S.circleEta a.1 x‖ ≤ 8 →
+          ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
+              S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-            ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn_BAUGA x w -
-                fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) (S.circleEta_BIF a.1 x)
-                  (mvfderiv 𝓘(ℝ, E3) (S.circleEta_BIF a.1) x w)‖ ≤
+            ‖(S.rho a.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) S.interiorMapOn x w -
+                fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) (S.circleEta a.1 x)
+                  (mvfderiv 𝓘(ℝ, E3) (S.circleEta a.1) x w)‖ ≤
               eg * Real.sqrt ((S.rho a.1)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
-        ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) u v)
-          S.scaleTag_BAUGA).snd = 0 := by
-  refine (circle_row_cgp_BPC heg heg1 hν hν1).elim fun σ hσ => ?_
+        ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) u v)
+          S.scaleTag).snd = 0 := by
+  refine (circle_row_cgp heg heg1 hν hν1).elim fun σ hσ => ?_
   refine ⟨σ, hσ.1, hσ.2.1, ?_⟩
   refine hσ.2.2.elim fun η₂ hη₂ => ?_
   refine hη₂.elim fun γ₀ hγ₀ => ?_
@@ -321,8 +321,8 @@ theorem circle_row_supply_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100)
     h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 a
   exact h.elim fun Ac h7' => h7'.elim fun cc h8' => h8'.elim fun A1 h9' => h9'.elim fun c1 h10' =>
     h10'.elim fun Bτ h11' => h11'.elim fun cτ h12' =>
-      ⟨Ac, cc, A1, c1, Bτ, cτ, S.circleModel_props_of_cgp_BPC a Ac cc A1 c1 Bτ cτ h12'.1,
-        S.circleTG_of_cgp_BPC a Ac cc A1 c1 Bτ cτ h12'.2.1,
-        S.circleScale_of_cgp_BPC a Ac cc A1 c1 Bτ cτ h12'.2.2⟩
+      ⟨Ac, cc, A1, c1, Bτ, cτ, S.circleModel_props_of_cgp a Ac cc A1 c1 Bτ cτ h12'.1,
+        S.circleTG_of_cgp a Ac cc A1 c1 Bτ cτ h12'.2.1,
+        S.circleScale_of_cgp a Ac cc A1 c1 Bτ cτ h12'.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -14,13 +14,13 @@ open DifferentialGeometry.Topology
 
 section Generic
 
-theorem subset_component_of_meets_BCF {Wt : Type*} [TopologicalSpace Wt] {Bd s : Set Wt}
+theorem subset_component_of_meets {Wt : Type*} [TopologicalSpace Wt] {Bd s : Set Wt}
     (hs : IsPreconnected s) (hsB : s ⊆ Bd) {x q : Wt} (hq : q ∈ s)
     (hqY : q ∈ connectedComponentIn Bd x) : s ⊆ connectedComponentIn Bd x := by
   rw [connectedComponentIn_eq hqY]
   exact hs.subset_connectedComponentIn hq hsB
 
-theorem card_filter_eq_two_BCF {I J H : Type*} [Fintype I] [DecidableEq J] (side : I → J)
+theorem card_filter_eq_two {I J H : Type*} [Fintype I] [DecidableEq J] (side : I → J)
     (β : I → H) (hinj : Injective β) (j : J) {e₀ e₁ : H} (hne : e₀ ≠ e₁)
     (hsub : ∀ i, side i = j → β i = e₀ ∨ β i = e₁) (h0 : ∃ i, side i = j ∧ β i = e₀)
     (h1 : ∃ i, side i = j ∧ β i = e₁) :
@@ -42,7 +42,7 @@ theorem card_filter_eq_two_BCF {I J H : Type*} [Fintype I] [DecidableEq J] (side
     · exact hs₀
     · exact hs₁
 
-theorem card_filter_eq_zero_BCF {I J : Type*} [Fintype I] [DecidableEq J] (side : I → J) (j : J)
+theorem card_filter_eq_zero {I J : Type*} [Fintype I] [DecidableEq J] (side : I → J) (j : J)
     (hempty : ∀ i, side i ≠ j) : (Finset.univ.filter (fun i => side i = j)).card = 0 := by
   classical
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
@@ -55,22 +55,22 @@ section RimBase
 variable {Wt H : Type*} [TopologicalSpace Wt] {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H}
   {T : Wt → ℝ} {c : ℝ} {X₁ X₂ Bd Rc : Set Wt} {Z0 : H → Prop}
 
-theorem exists_rimBasePoint_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
+theorem exists_rimBasePoint (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y})
     (hdisk : ∀ p ∈ Bd ∩ X₂, ∃ ed : fib₁ (f₂ p) ≃ₜ ClosedCell 2,
-      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim_BCF fib₁ T c (f₂ p))
-    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim_BCF fib₁ T c (f₂ p) = fib₀ (f₁ p))
+      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim fib₁ T c (f₂ p))
+    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim fib₁ T c (f₂ p) = fib₀ (f₁ p))
     (hrim : ∀ p ∈ Bd ∩ X₂, p ∈ Rc ↔ T p = c)
     (hHe : ∀ p ∈ Bd ∩ X₂, ∀ q ∈ X₂, f₂ q = f₂ p → q ∈ Bd ∩ X₂)
     (hE : ∀ y ∈ f₁ '' (Bd ∩ Rc), Z0 y ↔ ∃ p ∈ Bd ∩ X₂, T p = c ∧ f₁ p = y) :
-    ∃ bpt : H → H, (∀ y ∈ f₂ '' (Bd ∩ X₂), rim_BCF fib₁ T c y = fib₀ (bpt y) ∧
-      (rim_BCF fib₁ T c y).Nonempty ∧ rim_BCF fib₁ T c y ⊆ Bd ∩ Rc ∧
+    ∃ bpt : H → H, (∀ y ∈ f₂ '' (Bd ∩ X₂), rim fib₁ T c y = fib₀ (bpt y) ∧
+      (rim fib₁ T c y).Nonempty ∧ rim fib₁ T c y ⊆ Bd ∩ Rc ∧
       bpt y ∈ f₁ '' (Bd ∩ Rc) ∧ Z0 (bpt y)) ∧ InjOn bpt (f₂ '' (Bd ∩ X₂)) ∧
       ∀ e ∈ f₁ '' (Bd ∩ Rc), Z0 e → ∃ y ∈ f₂ '' (Bd ∩ X₂), bpt y = e := by
-  have hrb : ∀ y ∈ f₂ '' (Bd ∩ X₂), ∃ b : H, rim_BCF fib₁ T c y = fib₀ b ∧
-      (rim_BCF fib₁ T c y).Nonempty ∧ rim_BCF fib₁ T c y ⊆ Bd ∩ Rc ∧
-      ∀ q ∈ rim_BCF fib₁ T c y, f₁ q = b := fun y hy =>
-    exists_rimBase_BCF hfib₀ hdisk hF1 hrim hHe hfib₁ hy
+  have hrb : ∀ y ∈ f₂ '' (Bd ∩ X₂), ∃ b : H, rim fib₁ T c y = fib₀ b ∧
+      (rim fib₁ T c y).Nonempty ∧ rim fib₁ T c y ⊆ Bd ∩ Rc ∧
+      ∀ q ∈ rim fib₁ T c y, f₁ q = b := fun y hy =>
+    exists_rimBase hfib₀ hdisk hF1 hrim hHe hfib₁ hy
   choose! bpt hbrim hbne hbS hbf using hrb
   have hbΓ : ∀ y ∈ f₂ '' (Bd ∩ X₂), bpt y ∈ f₁ '' (Bd ∩ Rc) := by
     intro y hy
@@ -85,7 +85,7 @@ theorem exists_rimBasePoint_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹
     exact ⟨(hbS y hy hq).1, hq1.1⟩
   refine ⟨bpt, fun y hy => ⟨hbrim y hy, hbne y hy, hbS y hy, hbΓ y hy, hbZ y hy⟩, ?_, ?_⟩
   · intro y hy y' hy' hyy'
-    refine rimBase_injOn_BCF (fib₀ := fib₀) (T := T) (c := c) (b := bpt y) hfib₁ (hbrim y hy) ?_
+    refine rimBase_injOn (fib₀ := fib₀) (T := T) (c := c) (b := bpt y) hfib₁ (hbrim y hy) ?_
       (hbne y hy)
     rw [hyy']
     exact hbrim y' hy'
@@ -93,7 +93,7 @@ theorem exists_rimBasePoint_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹
     obtain ⟨p, hpHe, hpT, hpf⟩ := (hE e he).mp hZe
     have hy : f₂ p ∈ f₂ '' (Bd ∩ X₂) := ⟨p, hpHe, rfl⟩
     refine ⟨f₂ p, hy, ?_⟩
-    have hp : p ∈ rim_BCF fib₁ T c (f₂ p) := ⟨by rw [hfib₁]; exact ⟨hpHe.2, rfl⟩, hpT⟩
+    have hp : p ∈ rim fib₁ T c (f₂ p) := ⟨by rw [hfib₁]; exact ⟨hpHe.2, rfl⟩, hpT⟩
     exact (hbf (f₂ p) hy p hp).symm.trans hpf
 
 end RimBase
@@ -106,7 +106,7 @@ variable {Wt H : Type*} [TopologicalSpace Wt] [T2Space Wt] [TopologicalSpace H] 
   {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H} {T : Wt → ℝ} {c : ℝ} {X₁ X₂ Bd Rc : Set Wt}
   {B₀ : Set H} {n m : ℕ} {a : Fin n → ℝ → H} {l : Fin m → Circle → H} {Z0 : H → Prop}
 
-theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
+theorem exists_partition_of_components (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y}) (hS : IsClosed (Bd ∩ Rc))
     (hRcX : Rc ⊆ X₁) (hf₁ : ContinuousOn f₁ X₁)
     (hsat : ∀ p ∈ Bd ∩ Rc, ∀ q ∈ X₁, f₁ q = f₁ p → q ∈ Bd ∩ Rc) (hB : f₁ '' (Bd ∩ Rc) ⊆ B₀)
@@ -115,55 +115,55 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       range φ = X₁ ∩ f₁ ⁻¹' range σ ∧ ∀ x z, f₁ (φ (x, z)) = σ x)
     (hHe : ∀ p ∈ Bd ∩ X₂, ∀ q ∈ X₂, f₂ q = f₂ p → q ∈ Bd ∩ X₂)
     (hdisk : ∀ p ∈ Bd ∩ X₂, ∃ ed : fib₁ (f₂ p) ≃ₜ ClosedCell 2,
-      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim_BCF fib₁ T c (f₂ p))
-    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim_BCF fib₁ T c (f₂ p) = fib₀ (f₁ p))
+      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim fib₁ T c (f₂ p))
+    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim fib₁ T c (f₂ p) = fib₀ (f₁ p))
     (hcover : Bd ⊆ (Bd ∩ X₂) ∪ (Bd ∩ Rc)) (hrim : ∀ p ∈ Bd ∩ X₂, p ∈ Rc ↔ T p = c)
     (ha : ∀ k, ContinuousOn (a k) (Icc 0 1) ∧ InjOn (a k) (Icc 0 1))
-    (hl : ∀ j, Continuous (l j) ∧ Injective (l j)) (hdis : Pairwise (Disjoint on compSet_BCF a l))
-    (hcov : f₁ '' (Bd ∩ Rc) = ⋃ k, compSet_BCF a l k)
+    (hl : ∀ j, Continuous (l j) ∧ Injective (l j)) (hdis : Pairwise (Disjoint on compSet a l))
+    (hcov : f₁ '' (Bd ∩ Rc) = ⋃ k, compSet a l k)
     (hZarc : ∀ k, ∀ y ∈ a k '' Icc 0 1, Z0 y ↔ y = a k 0 ∨ y = a k 1)
     (hZloop : ∀ j, ∀ y ∈ range (l j), ¬ Z0 y)
     (hE : ∀ y ∈ f₁ '' (Bd ∩ Rc), Z0 y ↔ ∃ p ∈ Bd ∩ X₂, T p = c ∧ f₁ p = y) :
-    ∀ x ∈ Bd, ∃ Pt : EmbeddedFacePartition_BCF ↥(connectedComponentIn Bd x),
+    ∀ x ∈ Bd, ∃ Pt : EmbeddedFacePartition ↥(connectedComponentIn Bd x),
       (∀ i, ∃ y ∈ f₂ '' (Bd ∩ X₂),
         Subtype.val '' Pt.disk i = connectedComponentIn Bd x ∩ fib₁ y) ∧
       Subtype.val '' (⋃ j, Pt.piece j) = connectedComponentIn Bd x ∩ Rc := by
   classical
   intro x hx
-  obtain ⟨bpt, hbpt, hbinj, hbsurj⟩ := exists_rimBasePoint_BCF hfib₀ hfib₁ hdisk hF1 hrim hHe hE
+  obtain ⟨bpt, hbpt, hbinj, hbsurj⟩ := exists_rimBasePoint hfib₀ hfib₁ hdisk hF1 hrim hHe hE
   have hSX : Bd ∩ Rc ⊆ X₁ := fun p hp => hRcX hp.2
-  have hPcl := piece_closed_BCF (a := a) (l := l) hS (hf₁.mono hSX) (fun k => (ha k).1)
+  have hPcl := piece_closed (a := a) (l := l) hS (hf₁.mono hSX) (fun k => (ha k).1)
     (fun j => (hl j).1)
-  have hPne := piece_nonempty_BCF (S := Bd ∩ Rc) (f := f₁) (a := a) (l := l) hcov
-  have hPdis := piece_disjoint_BCF (S := Bd ∩ Rc) (f := f₁) hdis
-  have hPun := iUnion_piece_BCF (S := Bd ∩ Rc) (f := f₁) (a := a) (l := l) hcov
-  have hPconn := isPreconnected_piece_BCF hSX hsat hcov hB hch ha hl
-  have hannP := annulus_param_piece_BCF hSX hsat hcov hB hch ha
-  have hcircP := circle_base_piece_BCF hSX hsat hcov hB hf₁ hch hl
-  have hPS : ∀ k, piece_BCF (Bd ∩ Rc) f₁ a l k ⊆ Bd ∩ Rc := fun k => piece_subset_BCF k
+  have hPne := piece_nonempty (S := Bd ∩ Rc) (f := f₁) (a := a) (l := l) hcov
+  have hPdis := piece_disjoint (S := Bd ∩ Rc) (f := f₁) hdis
+  have hPun := iUnion_piece (S := Bd ∩ Rc) (f := f₁) (a := a) (l := l) hcov
+  have hPconn := isPreconnected_piece hSX hsat hcov hB hch ha hl
+  have hannP := annulus_param_piece hSX hsat hcov hB hch ha
+  have hcircP := circle_base_piece hSX hsat hcov hB hf₁ hch hl
+  have hPS : ∀ k, piece (Bd ∩ Rc) f₁ a l k ⊆ Bd ∩ Rc := fun k => piece_subset k
   set Y : Set Wt := connectedComponentIn Bd x with hYdef
-  set P : Fin n ⊕ Fin m → Set Wt := piece_BCF (Bd ∩ Rc) f₁ a l with hPdef
+  set P : Fin n ⊕ Fin m → Set Wt := piece (Bd ∩ Rc) f₁ a l with hPdef
   have hYBd : Y ⊆ Bd := connectedComponentIn_subset Bd x
   have hPY : ∀ k, (P k ∩ Y).Nonempty → P k ⊆ Y := by
     rintro k ⟨q, hqP, hqY⟩
-    exact subset_component_of_meets_BCF (hPconn k) (fun p hp => (hPS k hp).1) hqP hqY
+    exact subset_component_of_meets (hPconn k) (fun p hp => (hPS k hp).1) hqP hqY
   have hmemP : ∀ p ∈ Bd ∩ Rc, ∃ k, p ∈ P k := by
     intro p hp
     have : p ∈ ⋃ k, P k := hPun ▸ hp
     exact mem_iUnion.mp this
   set Dset : Set H := f₂ '' (Bd ∩ X₂) with hDset
   have hDcl : ∀ y ∈ Dset, IsClosed (fib₁ y) := fun y hy =>
-    (isCompact_edgeDisk_BCF hdisk hy).isClosed
+    (isCompact_edgeDisk hdisk hy).isClosed
   have hDpre : ∀ y ∈ Dset, IsPreconnected (fib₁ y) := fun y hy =>
-    isPreconnected_edgeDisk_BCF hdisk hy
+    isPreconnected_edgeDisk hdisk hy
   have hDHe : ∀ y ∈ Dset, fib₁ y ⊆ Bd ∩ X₂ := by
     rintro y ⟨p, hp, rfl⟩ q hq
     rw [hfib₁] at hq
     exact hHe p hp q hq.1 hq.2
   have hDY : ∀ y ∈ Dset, (fib₁ y ∩ Y).Nonempty → fib₁ y ⊆ Y := by
     rintro y hy ⟨q, hqD, hqY⟩
-    exact subset_component_of_meets_BCF (hDpre y hy) (fun p hp => (hDHe y hy hp).1) hqD hqY
-  have hbmem : ∀ y ∈ Dset, ∃ k, bpt y ∈ compSet_BCF a l k := fun y hy =>
+    exact subset_component_of_meets (hDpre y hy) (fun p hp => (hDHe y hy hp).1) hqD hqY
+  have hbmem : ∀ y ∈ Dset, ∃ k, bpt y ∈ compSet a l k := fun y hy =>
     mem_iUnion.mp (hcov ▸ (hbpt y hy).2.2.2.1)
   have hKne : Nonempty (Fin n ⊕ Fin m) := by
     by_contra hne
@@ -177,34 +177,34 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       rw [hcov] at hΓ
       exact hK.false (mem_iUnion.mp hΓ).choose
   choose! ks hks using hbmem
-  have hks_uniq : ∀ y ∈ Dset, ∀ k, bpt y ∈ compSet_BCF a l k → k = ks y := by
+  have hks_uniq : ∀ y ∈ Dset, ∀ k, bpt y ∈ compSet a l k → k = ks y := by
     intro y hy k hk
     by_contra hne
     exact (Set.disjoint_left.mp (hdis hne) hk) (hks y hy)
-  have hrimf : ∀ y ∈ Dset, ∀ q ∈ rim_BCF fib₁ T c y, f₁ q = bpt y := by
+  have hrimf : ∀ y ∈ Dset, ∀ q ∈ rim fib₁ T c y, f₁ q = bpt y := by
     intro y hy q hq
     have : q ∈ fib₀ (bpt y) := (hbpt y hy).1 ▸ hq
     rw [hfib₀] at this
     exact this.2
-  have hrimP : ∀ y ∈ Dset, rim_BCF fib₁ T c y ⊆ P (ks y) := by
+  have hrimP : ∀ y ∈ Dset, rim fib₁ T c y ⊆ P (ks y) := by
     intro y hy q hq
     refine ⟨(hbpt y hy).2.2.1 hq, ?_⟩
-    change f₁ q ∈ compSet_BCF a l (ks y)
+    change f₁ q ∈ compSet a l (ks y)
     rw [hrimf y hy q hq]
     exact hks y hy
-  have hDP : ∀ y ∈ Dset, ∀ k, fib₁ y ∩ P k ⊆ rim_BCF fib₁ T c y := by
+  have hDP : ∀ y ∈ Dset, ∀ k, fib₁ y ∩ P k ⊆ rim fib₁ T c y := by
     rintro y hy k q ⟨hqD, hqP⟩
     exact ⟨hqD, (hrim q (hDHe y hy hqD)).mp (hPS k hqP).2⟩
   have hDPk : ∀ y ∈ Dset, ∀ k, (fib₁ y ∩ P k).Nonempty → k = ks y := by
     rintro y hy k ⟨q, hq⟩
     have hf : f₁ q = bpt y := hrimf y hy q (hDP y hy k hq)
     refine hks_uniq y hy k ?_
-    have hqk : f₁ q ∈ compSet_BCF a l k := hq.2.2
+    have hqk : f₁ q ∈ compSet a l k := hq.2.2
     rwa [hf] at hqk
   have hEfin : {e : H | e ∈ f₁ '' (Bd ∩ Rc) ∧ Z0 e}.Finite := by
     refine (Set.finite_iUnion (fun k : Fin n => (Set.toFinite ({a k 0, a k 1} : Set H)))).subset ?_
     rintro e ⟨he, hZe⟩
-    have : e ∈ ⋃ k, compSet_BCF a l k := hcov ▸ he
+    have : e ∈ ⋃ k, compSet a l k := hcov ▸ he
     obtain ⟨k, hk⟩ := mem_iUnion.mp this
     rcases k with k | j
     · exact mem_iUnion.mpr ⟨k, (hZarc k e hk).mp hZe⟩
@@ -230,7 +230,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
     intro j k hjk
     have hend : ∀ e ∈ ({a k 0, a k 1} : Set H), ∃ i : I, side i = j ∧ bpt i.1 = e := by
       intro e he
-      have heG : e ∈ compSet_BCF a l (.inl k) := by
+      have heG : e ∈ compSet a l (.inl k) := by
         rcases he with rfl | he
         · exact ⟨0, ⟨le_refl _, zero_le_one⟩, rfl⟩
         · rw [mem_singleton_iff] at he
@@ -246,33 +246,32 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       have hqP : q ∈ P j.1 := hksy ▸ hrimP y hy hq
       have hsub : fib₁ y ⊆ Y := hDY y hy ⟨q, hq.1, j.2 hqP⟩
       exact ⟨⟨y, hy, hsub⟩, Subtype.ext hksy, hye⟩
-    refine card_filter_eq_two_BCF side (fun i : I => bpt i.1) hβinj j (e₀ := a k 0) (e₁ := a k 1)
+    refine card_filter_eq_two side (fun i : I => bpt i.1) hβinj j (e₀ := a k 0) (e₁ := a k 1)
       ?_ ?_ (hend _ (Or.inl rfl)) (hend _ (Or.inr rfl))
     · intro h
       have := (ha k).2 ⟨le_refl _, zero_le_one⟩ ⟨zero_le_one, le_refl _⟩ h
       norm_num at this
     · intro i hi
-      have hG : bpt i.1 ∈ compSet_BCF a l (.inl k) := by
+      have hG : bpt i.1 ∈ compSet a l (.inl k) := by
         have := hks i.1 i.2.1
         rwa [hsideks i j hi, hjk] at this
       exact (hZarc k _ hG).mp (hZi i)
   have hcard0 : ∀ (j : J) (j' : Fin m), j.1 = .inr j' →
       (Finset.univ.filter (fun i : I => side i = j)).card = 0 := by
     intro j j' hjk
-    refine card_filter_eq_zero_BCF side j fun i hi => ?_
-    have hG : bpt i.1 ∈ compSet_BCF a l (.inr j') := by
+    refine card_filter_eq_zero side j fun i hi => ?_
+    have hG : bpt i.1 ∈ compSet a l (.inr j') := by
       have := hks i.1 i.2.1
       rwa [hsideks i j hi, hjk] at this
     exact hZloop j' _ hG (hZi i)
-  have key : ∃ (Pt : EmbeddedFacePartition_BCF ↥Y) (eI : I ≃ Fin Pt.diskCount)
+  have key : ∃ (Pt : EmbeddedFacePartition ↥Y) (eI : I ≃ Fin Pt.diskCount)
       (eJ : J ≃ Fin Pt.pieceCount), Pt.diskCount = Fintype.card I ∧
       Pt.pieceCount = Fintype.card J ∧ (∀ i, Pt.disk (eI i) = Subtype.val ⁻¹' fib₁ i.1) ∧
       (∀ j, Pt.piece (eJ j) = Subtype.val ⁻¹' P j.1) ∧ ∀ i, Pt.side (eI i) = eJ (side i) := by
-    refine exists_embeddedFacePartition_of_family_BCF (Y := Y) (I := I) (J := J)
+    refine exists_embeddedFacePartition_of_family (Y := Y) (I := I) (J := J)
       (fun i => fib₁ i.1) (fun j => P j.1) side (fun i => i.2.2) (fun j => j.2)
       (fun i => hDcl i.1 i.2.1) (fun j => hPcl j.1) (fun j => hPne j.1) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    ·
-      intro p hpY
+    · intro p hpY
       rcases hcover (hYBd hpY) with hpHe | hpS
       · left
         have hy : f₂ p ∈ Dset := ⟨p, hpHe, rfl⟩
@@ -283,36 +282,30 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       · right
         obtain ⟨k, hk⟩ := hmemP p hpS
         exact mem_iUnion.mpr ⟨⟨k, hPY k ⟨p, hk, hpY⟩⟩, hk⟩
-    ·
-      intro i i' hii'
+    · intro i i' hii'
       have hne : i.1 ≠ i'.1 := fun h => hii' (Subtype.ext h)
       rw [Function.onFun, Set.disjoint_left]
       intro q hq hq'
       rw [hfib₁] at hq hq'
       exact hne (hq.2.symm.trans hq'.2)
-    ·
-      intro j j' hjj'
+    · intro j j' hjj'
       exact hPdis fun e => hjj' (Subtype.ext e)
-    ·
-      intro i j hij
+    · intro i j hij
       exact Subtype.ext (hDPk i.1 i.2.1 j.1 hij).symm
-    ·
-      rintro ⟨jj, hjP⟩
+    · rintro ⟨jj, hjP⟩
       rcases jj with k | j'
       · exact Or.inr (hcard2 ⟨.inl k, hjP⟩ k rfl)
       · exact Or.inl (hcard0 ⟨.inr j', hjP⟩ j' rfl)
-    ·
-      rintro ⟨y, hyD, hyY⟩
+    · rintro ⟨y, hyD, hyY⟩
       obtain ⟨p, hp, rfl⟩ := hyD
       obtain ⟨ed, hed⟩ := hdisk p hp
-      obtain ⟨h, hc, hi, hr, himg⟩ := exists_diskParam_of_fibre_BCF ed hed
+      obtain ⟨h, hc, hi, hr, himg⟩ := exists_diskParam_of_fibre ed hed
       have hyD' : f₂ p ∈ Dset := ⟨p, hp, rfl⟩
       refine ⟨h, hc, hi, hr, ?_⟩
       rw [himg]
       refine Subset.antisymm (fun q hq => ⟨hq.1, hrimP _ hyD' hq⟩) ?_
       exact hDP _ hyD' (ks (f₂ p))
-    ·
-      rintro ⟨jj, hjP⟩ hj2
+    · rintro ⟨jj, hjP⟩ hj2
       rcases jj with k | j'
       · obtain ⟨e, hec, hei, her, he0, he1⟩ := hannP k
         refine ⟨e, hec, hei, her, ?_⟩
@@ -321,7 +314,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
         have hrim' : fib₁ i.1 ∩ P (.inl k) = fib₀ (bpt i.1) := by
           rw [← (hbpt i.1 i.2.1).1, ← hks']
           exact Subset.antisymm (hDP _ i.2.1 _) fun q hq => ⟨hq.1, hrimP _ i.2.1 hq⟩
-        have hG : bpt i.1 ∈ compSet_BCF a l (.inl k) := by
+        have hG : bpt i.1 ∈ compSet a l (.inl k) := by
           have := hks i.1 i.2.1
           rwa [hks'] at this
         rcases (hZarc k _ hG).mp (hZi i) with h | h
@@ -332,8 +325,7 @@ theorem exists_partition_of_components_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
           change fib₁ i.1 ∩ P (.inl k) = _
           rw [hrim', h, he1, hfib₀]
       · exact absurd (hcard0 ⟨.inr j', hjP⟩ j' rfl) (by omega)
-    ·
-      rintro ⟨jj, hjP⟩ hj0
+    · rintro ⟨jj, hjP⟩ hj0
       rcases jj with k | j'
       · exact absurd (hcard2 ⟨.inl k, hjP⟩ k rfl) (by omega)
       · exact hcircP j'

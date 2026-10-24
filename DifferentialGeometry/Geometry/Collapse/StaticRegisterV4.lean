@@ -9,7 +9,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-structure ClosedCirclePrefixV4 where
+structure ClosedCirclePrefix where
   θs : ℝ
   θe : ℝ
   θ₂ : ℝ
@@ -18,10 +18,10 @@ structure ClosedCirclePrefixV4 where
   δ : ℝ
   γc : ℝ
 
-def ClosedCircleRequestsV2.toPrefixV4 (ci : ClosedCircleRequestsV2) : ClosedCirclePrefixV4 :=
+def ClosedCircleRequestsV2.toPrefix (ci : ClosedCircleRequestsV2) : ClosedCirclePrefix :=
   ⟨ci.θs, ci.θe, ci.θ₂, ci.γ, ci.E, ci.δ, ci.γc⟩
 
-structure ClosedThresholdsV4 (D : ClosedEarlyData) where
+structure ClosedStaticThresholds (D : ClosedEarlyData) where
   Nb : ClosedStage D → ℝ
   Nb_nonneg : ∀ st, 0 ≤ Nb st
   cw : ClosedStage D → ℝ
@@ -30,21 +30,21 @@ structure ClosedThresholdsV4 (D : ClosedEarlyData) where
   lc18_pos : 0 < lc18
   circleUp : ClosedStage D → ℝ → ℝ → ℝ → ℝ → ℝ
   circleUp_pos : ∀ st β₃ θs θe θ₂, 0 < circleUp st β₃ θs θe θ₂
-  β₂Up : ClosedStage D → ClosedCirclePrefixV4 → ℝ → ℝ
+  β₂Up : ClosedStage D → ClosedCirclePrefix → ℝ → ℝ
   β₂Up_pos : ∀ st ci β₃, 0 < β₂Up st ci β₃
   ΔLow : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ → ℝ
   errorsUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ℝ
   errorsUp_pos : ∀ st ci ex, 0 < errorsUp st ci ex
-  sectionUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 → ℝ
+  sectionUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors → ℝ
   sectionUp_pos : ∀ st ci ex co, 0 < sectionUp st ci ex co
-  lfr29W : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ℝ
+  lfr29W : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ℝ
   lfr29W_pos : ∀ st ci ex co bd, 0 < lfr29W st ci ex co bd
-  endpointUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ClosedWeakV2 → ℝ
+  endpointUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ClosedWeak → ℝ
   endpointUp_pos : ∀ st ci ex co bd wk, 0 < endpointUp st ci ex co bd wk
-  σcolUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
-    ClosedBorderV2 → ClosedWeakV2 → ℝ → ℝ
+  σcolUp : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+    ClosedBorder → ClosedWeak → ℝ → ℝ
   σcolUp_pos : ∀ st ci ex co bd wk s, 0 < σcolUp st ci ex co bd wk s
   I₁ : ℝ
   I₁_pos : 0 < I₁
@@ -70,14 +70,14 @@ structure ClosedThresholdsV4 (D : ClosedEarlyData) where
   H : ℕ → ℝ
   H_tendsto : Tendsto H atTop atTop
 
-def closedScaleConstantV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
+def closedScaleConstantV4 (D : ClosedEarlyData) (T : ClosedStaticThresholds D)
     (st : ClosedStage D) : ℝ :=
   100 * (D.L₀ + 1) * (1 + D.bcut + T.Nb st * T.cw st / st.Sig 0)
 
-def closedVStarV4 {D : ClosedEarlyData} (T : ClosedThresholdsV4 D) (sc : ClosedScales) : ℝ :=
+def closedVStarV4 {D : ClosedEarlyData} (T : ClosedStaticThresholds D) (sc : ClosedScales) : ℝ :=
   closedWPrime sc / (24 * T.I₁)
 
-structure ClosedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) (st : ClosedStage D)
+structure ClosedStaticChoices (D : ClosedEarlyData) (T : ClosedStaticThresholds D) (st : ClosedStage D)
     where
   circle : ClosedCircleRequestsV2
   excl : ClosedExclusions
@@ -108,7 +108,7 @@ structure ClosedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) (st : C
   γc_pos : 0 < circle.γc
   γc_lt : circle.γc < T.circleUp st excl.β₃ circle.θs circle.θe circle.θ₂
   β₂_pos : 0 < excl.β₂
-  β₂_lt : excl.β₂ < min (T.β₂Up st circle.toPrefixV4 excl.β₃) (1 / 10 ^ 6)
+  β₂_lt : excl.β₂ < min (T.β₂Up st circle.toPrefix excl.β₃) (1 / 10 ^ 6)
   βc_pos : 0 < circle.βc
   βc_lt : circle.βc < min (min (circle.γc / 1000)
     (T.circleUp st excl.β₃ circle.θs circle.θe circle.θ₂)) (excl.β₂ / 3)
@@ -168,15 +168,15 @@ structure ClosedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) (st : C
   edpH_pos : 0 < edpH
   edpH_lt : edpH < 1 / 1000
 
-structure ClosedRegisterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) where
+structure ClosedStaticRegister (D : ClosedEarlyData) (T : ClosedStaticThresholds D) where
   stage : ClosedStage D
-  later : ClosedLaterV4 D T stage
+  later : ClosedStaticChoices D T stage
 
 private theorem exists_pos_lt_VAL6 {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
   ⟨b / 2, half_pos hb, half_lt_self hb⟩
 
-theorem exists_closedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
-    (st : ClosedStage D) : Nonempty (ClosedLaterV4 D T st) := by
+theorem exists_closedLaterV4 (D : ClosedEarlyData) (T : ClosedStaticThresholds D)
+    (st : ClosedStage D) : Nonempty (ClosedStaticChoices D T st) := by
   have hC := D.C_pos
   have he := st.e_pos
   obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt_VAL6 T.lc18_pos
@@ -193,7 +193,7 @@ theorem exists_closedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
   obtain ⟨E, hE, hEl⟩ := exists_pos_lt_VAL6 (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt_VAL6 (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   obtain ⟨γc, hγc, hγcl⟩ := exists_pos_lt_VAL6 hcu
-  let cp : ClosedCirclePrefixV4 := ⟨θs, θe, θ₂, γ, E, δ, γc⟩
+  let cp : ClosedCirclePrefix := ⟨θs, θe, θ₂, γ, E, δ, γc⟩
   obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt_VAL6
     (lt_min (T.β₂Up_pos st cp β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt_VAL6
@@ -216,20 +216,20 @@ theorem exists_closedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
   obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_VAL6
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
   obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt_VAL6 (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
-  let co : ClosedCoordErrorsV2 := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
+  let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
   obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_VAL6
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_VAL6
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
-  let bd : ClosedBorderV2 := ⟨τ, μ⟩
+  let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.lfr29W_pos st ci ex co bd
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt_VAL6
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt_VAL6
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  let wk : ClosedWeakV2 := ⟨b', s'⟩
+  let wk : ClosedWeak := ⟨b', s'⟩
   obtain ⟨s, hs, hsl⟩ := exists_pos_lt_VAL6
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex co bd wk))
@@ -311,141 +311,141 @@ theorem exists_closedLaterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D)
     have := hα₀ α ((le_max_right _ _).trans hα)
     linarith
 
-theorem exists_closedRegisterV4 (D : ClosedEarlyData) (T : ClosedThresholdsV4 D) :
-    Nonempty (ClosedRegisterV4 D T) := by
+theorem exists_closedRegisterV4 (D : ClosedEarlyData) (T : ClosedStaticThresholds D) :
+    Nonempty (ClosedStaticRegister D T) := by
   obtain ⟨st⟩ := exists_closedStage D
   obtain ⟨la⟩ := exists_closedLaterV4 D T st
   exact ⟨⟨st, la⟩⟩
 
-namespace ClosedRegisterV4
+namespace ClosedStaticRegister
 
-variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} (R : ClosedRegisterV4 D T)
+variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T)
 
 def β (n : ℕ) : ℝ :=
   if n = 1 then R.later.split.β₁ else if n = 2 then R.later.excl.β₂
     else if n = 3 then R.later.excl.β₃ else 0
 
-@[simp] theorem β_one_VAL6 : R.β 1 = R.later.split.β₁ := by simp [β]
+@[simp] theorem β_one : R.β 1 = R.later.split.β₁ := by simp [β]
 
-@[simp] theorem β_two_VAL6 : R.β 2 = R.later.excl.β₂ := by simp [β]
+@[simp] theorem β_two : R.β 2 = R.later.excl.β₂ := by simp [β]
 
-@[simp] theorem β_three_VAL6 : R.β 3 = R.later.excl.β₃ := by simp [β]
+@[simp] theorem β_three : R.β 3 = R.later.excl.β₃ := by simp [β]
 
-end ClosedRegisterV4
+end ClosedStaticRegister
 
-namespace ClosedLaterV4
+namespace ClosedStaticChoices
 
-variable {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
+variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
 
-theorem Δ_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < la.excl.Δ :=
+theorem Δ_pos (la : ClosedStaticChoices D T st) : 0 < la.excl.Δ :=
   lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans la.Δ_gt.le)
 
-theorem hundred_lt_Δ_VAL6 (la : ClosedLaterV4 D T st) : 100 < la.excl.Δ :=
+theorem hundred_lt_Δ (la : ClosedStaticChoices D T st) : 100 < la.excl.Δ :=
   lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans la.Δ_gt.le)
 
-theorem hundred_div_β₂_lt_Δ_VAL6 (la : ClosedLaterV4 D T st) : 100 / la.excl.β₂ < la.excl.Δ :=
+theorem hundred_div_β₂_lt_Δ (la : ClosedStaticChoices D T st) : 100 / la.excl.β₂ < la.excl.Δ :=
   ((le_max_left _ _).trans (le_max_right _ _)).trans_lt la.Δ_gt
 
-theorem longLength_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < closedLongLength la.excl := by
-  have := la.Δ_pos_VAL6
+theorem longLength_pos (la : ClosedStaticChoices D T st) : 0 < closedLongLength la.excl := by
+  have := la.Δ_pos
   unfold closedLongLength
   positivity
 
-theorem θe_lt_hundredth_VAL6 (la : ClosedLaterV4 D T st) : la.circle.θe < 1 / 100 :=
+theorem θe_lt_hundredth (la : ClosedStaticChoices D T st) : la.circle.θe < 1 / 100 :=
   la.θe_lt.trans_le (min_le_right _ _)
 
-theorem β₂_lt_audit_VAL6 (la : ClosedLaterV4 D T st) : la.excl.β₂ < 1 / 10 ^ 6 :=
+theorem β₂_lt_audit (la : ClosedStaticChoices D T st) : la.excl.β₂ < 1 / 10 ^ 6 :=
   la.β₂_lt.trans_le (min_le_right _ _)
 
-theorem b_lt_audit_VAL6 (la : ClosedLaterV4 D T st) : la.split.b < 1 / 10 ^ 6 :=
+theorem b_lt_audit (la : ClosedStaticChoices D T st) : la.split.b < 1 / 10 ^ 6 :=
   la.b_lt.trans_le (min_le_right _ _)
 
-theorem τ_lt_VAL6 (la : ClosedLaterV4 D T st) : la.err.bd.τ < 1 / 10 ^ 8 :=
+theorem τ_lt_VAL6 (la : ClosedStaticChoices D T st) : la.err.bd.τ < 1 / 10 ^ 8 :=
   la.τ_lt.trans_le (min_le_left _ _)
 
-theorem μ_lt_VAL6 (la : ClosedLaterV4 D T st) : la.err.bd.μ < 1 / 10 ^ 8 :=
+theorem μ_lt_VAL6 (la : ClosedStaticChoices D T st) : la.err.bd.μ < 1 / 10 ^ 8 :=
   la.μ_lt.trans_le (min_le_left _ _)
 
-theorem b'_lt_VAL6 (la : ClosedLaterV4 D T st) : la.err.wk.b' < 1 / 10 ^ 8 :=
+theorem b'_lt_VAL6 (la : ClosedStaticChoices D T st) : la.err.wk.b' < 1 / 10 ^ 8 :=
   la.b'_lt.trans_le (min_le_right _ _)
 
-theorem s'_lt_VAL6 (la : ClosedLaterV4 D T st) : la.err.wk.s' < 1 / 10 ^ 8 :=
+theorem s'_lt_VAL6 (la : ClosedStaticChoices D T st) : la.err.wk.s' < 1 / 10 ^ 8 :=
   la.s'_lt.trans_le (min_le_right _ _)
 
-theorem s_lt_b'_VAL6 (la : ClosedLaterV4 D T st) : la.err.s < la.err.wk.b' / 100000 := by
+theorem s_lt_b' (la : ClosedStaticChoices D T st) : la.err.s < la.err.wk.b' / 100000 := by
   have hs : la.err.s < 1 / 10 ^ 5 * min la.err.wk.b' la.err.wk.s' :=
     la.s_lt.trans_le (min_le_left _ _)
   have hm : min la.err.wk.b' la.err.wk.s' ≤ la.err.wk.b' := min_le_left _ _
   linarith
 
-theorem s_lt_s'_VAL6 (la : ClosedLaterV4 D T st) : la.err.s < la.err.wk.s' / 100000 := by
+theorem s_lt_s' (la : ClosedStaticChoices D T st) : la.err.s < la.err.wk.s' / 100000 := by
   have hs : la.err.s < 1 / 10 ^ 5 * min la.err.wk.b' la.err.wk.s' :=
     la.s_lt.trans_le (min_le_left _ _)
   have hm : min la.err.wk.b' la.err.wk.s' ≤ la.err.wk.s' := min_le_right _ _
   linarith
 
-theorem s_lt_audit_VAL6 (la : ClosedLaterV4 D T st) : la.err.s < 1 / 10 ^ 6 := by
-  have := la.s_lt_b'_VAL6
+theorem s_lt_audit (la : ClosedStaticChoices D T st) : la.err.s < 1 / 10 ^ 6 := by
+  have := la.s_lt_b'
   have := la.b'_lt_VAL6
   linarith
 
-theorem edgeError_lt_VAL6 (la : ClosedLaterV4 D T st) :
+theorem edgeError_lt (la : ClosedStaticChoices D T st) :
     5 * la.excl.β₂ + la.split.b + la.err.s < 7 / 10 ^ 6 := by
-  have := la.β₂_lt_audit_VAL6
-  have := la.b_lt_audit_VAL6
-  have := la.s_lt_audit_VAL6
+  have := la.β₂_lt_audit
+  have := la.b_lt_audit
+  have := la.s_lt_audit
   linarith
 
-theorem edgeError_lt_obstruction_VAL6 (la : ClosedLaterV4 D T st) :
+theorem edgeError_lt_obstruction (la : ClosedStaticChoices D T st) :
     5 * la.excl.β₂ + la.split.b + la.err.s < 1 / 1000 :=
-  la.edgeError_lt_VAL6.trans (by norm_num)
+  la.edgeError_lt.trans (by norm_num)
 
-theorem σcol_lt_one_VAL6 (la : ClosedLaterV4 D T st) : la.err.σcol < 1 :=
+theorem σcol_lt_one (la : ClosedStaticChoices D T st) : la.err.σcol < 1 :=
   la.σcol_lt.trans_le (min_le_right _ _)
 
-theorem σcol_lt_up_VAL6 (la : ClosedLaterV4 D T st) :
+theorem σcol_lt_up (la : ClosedStaticChoices D T st) :
     la.err.σcol < T.σcolUp st la.circle la.excl la.err.co la.err.bd la.err.wk la.err.s :=
   la.σcol_lt.trans_le (min_le_left _ _)
 
-theorem β₁_lt_β₂_VAL6 (la : ClosedLaterV4 D T st) : la.split.β₁ < la.excl.β₂ :=
+theorem β₁_lt_β₂ (la : ClosedStaticChoices D T st) : la.split.β₁ < la.excl.β₂ :=
   la.β₁_lt.trans_le ((min_le_right _ _).trans (min_le_left _ _))
 
-theorem β₁_lt_ζ_VAL6 (la : ClosedLaterV4 D T st) : la.split.β₁ < la.err.co.ζ :=
+theorem β₁_lt_ζ (la : ClosedStaticChoices D T st) : la.split.β₁ < la.err.co.ζ :=
   la.β₁_lt.trans_le ((min_le_right _ _).trans (min_le_right _ _))
 
-theorem longLength_le_T₀_VAL6 (la : ClosedLaterV4 D T st) :
+theorem longLength_le_T₀ (la : ClosedStaticChoices D T st) :
     1600 * closedLongLength la.excl ≤ la.split.T₀ :=
   (le_max_left _ _).trans la.T₀_ge
 
-theorem T₀_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < la.split.T₀ := by
-  have := la.longLength_pos_VAL6
-  have := la.longLength_le_T₀_VAL6
+theorem T₀_pos (la : ClosedStaticChoices D T st) : 0 < la.split.T₀ := by
+  have := la.longLength_pos
+  have := la.longLength_le_T₀
   linarith
 
-theorem T₀_le_V_VAL6 (la : ClosedLaterV4 D T st) : la.split.T₀ ≤ la.split.V := by
+theorem T₀_le_V (la : ClosedStaticChoices D T st) : la.split.T₀ ≤ la.split.V := by
   rw [la.V_eq]
   exact T.T₀_le_lpa02V _ _ _ _ _ _ _ _
 
-theorem Lmax_gt_VAL6 (la : ClosedLaterV4 D T st) : 400 * la.split.V < la.Lmax :=
+theorem Lmax_gt_VAL6 (la : ClosedStaticChoices D T st) : 400 * la.split.V < la.Lmax :=
   (le_max_left _ _).trans_lt la.Lmax_gt
 
-theorem Lmax_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < la.Lmax := by
-  have := la.T₀_pos_VAL6
-  have := la.T₀_le_V_VAL6
+theorem Lmax_pos (la : ClosedStaticChoices D T st) : 0 < la.Lmax := by
+  have := la.T₀_pos
+  have := la.T₀_le_V
   have := la.Lmax_gt_VAL6
   linarith
 
-theorem w_lt_volume_VAL6 (la : ClosedLaterV4 D T st) :
+theorem w_lt_volume (la : ClosedStaticChoices D T st) :
     la.scale.w < euclideanThreeUnitBallVolume :=
   la.w_lt.trans_le (min_le_right _ _)
 
-theorem wPrime_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < closedWPrime la.scale := by
+theorem wPrime_pos (la : ClosedStaticChoices D T st) : 0 < closedWPrime la.scale := by
   have := la.w_pos
   have := la.Λ_pos
   unfold closedWPrime
   positivity
 
-theorem wPrime_lt_w_VAL6 (la : ClosedLaterV4 D T st) : closedWPrime la.scale < la.scale.w := by
+theorem wPrime_lt_w (la : ClosedStaticChoices D T st) : closedWPrime la.scale < la.scale.w := by
   have hw := la.w_pos
   have hΛ := la.Λ_pos
   have hd : 1 < 2 * (1 + 2 * la.scale.Λ⁻¹) ^ 3 := by
@@ -455,54 +455,54 @@ theorem wPrime_lt_w_VAL6 (la : ClosedLaterV4 D T st) : closedWPrime la.scale < l
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
-theorem vStar_pos_VAL6 (la : ClosedLaterV4 D T st) : 0 < closedVStarV4 T la.scale := by
-  have := la.wPrime_pos_VAL6
+theorem vStar_pos (la : ClosedStaticChoices D T st) : 0 < closedVStarV4 T la.scale := by
+  have := la.wPrime_pos
   have := T.I₁_pos
   unfold closedVStarV4
   positivity
 
-theorem qs_le_hundredth_VAL6 (la : ClosedLaterV4 D T st) : la.err.co.qs ≤ 1 / 100 := by
+theorem qs_le_hundredth (la : ClosedStaticChoices D T st) : la.err.co.qs ≤ 1 / 100 := by
   have h1 : la.err.co.qs < la.circle.θe ^ 2 / 10 ^ 8 :=
     la.qs_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
-  have h2 := la.θe_lt_hundredth_VAL6
+  have h2 := la.θe_lt_hundredth
   have h3 := la.θe_pos
   have : la.circle.θe ^ 2 / 10 ^ 8 < 1 / 100 := by
     rw [div_lt_div_iff₀ (by norm_num) (by norm_num)]
     nlinarith
   linarith
 
-theorem qe_lt_one_VAL6 (la : ClosedLaterV4 D T st) : la.err.co.qe < 1 := by
+theorem qe_lt_one (la : ClosedStaticChoices D T st) : la.err.co.qe < 1 := by
   have h1 : la.err.co.qe < la.circle.θe ^ 2 / 10 ^ 8 :=
     la.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
-  have h2 := la.θe_lt_hundredth_VAL6
+  have h2 := la.θe_lt_hundredth
   have h3 := la.θe_pos
   have : la.circle.θe ^ 2 / 10 ^ 8 < 1 := by
     rw [div_lt_one (by norm_num)]
     nlinarith
   linarith
 
-theorem e₀_lt_VAL6 (la : ClosedLaterV4 D T st) : la.err.co.e₀ < 1 / 40 :=
+theorem e₀_lt_VAL6 (la : ClosedStaticChoices D T st) : la.err.co.e₀ < 1 / 40 :=
   (la.e₀_lt.trans_le (min_le_left _ _)).trans (by norm_num)
 
-theorem βc_lt_γc_VAL6 (la : ClosedLaterV4 D T st) : la.circle.βc < la.circle.γc / 1000 :=
+theorem βc_lt_γc (la : ClosedStaticChoices D T st) : la.circle.βc < la.circle.γc / 1000 :=
   la.βc_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
 
-theorem βc_lt_circleUp_VAL6 (la : ClosedLaterV4 D T st) :
+theorem βc_lt_circleUp (la : ClosedStaticChoices D T st) :
     la.circle.βc < T.circleUp st la.excl.β₃ la.circle.θs la.circle.θe la.circle.θ₂ :=
   la.βc_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _))
 
-theorem three_mul_βc_lt_β₂_VAL6 (la : ClosedLaterV4 D T st) : 3 * la.circle.βc < la.excl.β₂ := by
+theorem three_mul_βc_lt_β₂ (la : ClosedStaticChoices D T st) : 3 * la.circle.βc < la.excl.β₂ := by
   have h : la.circle.βc < la.excl.β₂ / 3 := la.βc_lt.trans_le (min_le_right _ _)
   linarith
 
-theorem three_mul_βc_le_β₂_VAL6 (la : ClosedLaterV4 D T st) : 3 * la.circle.βc ≤ la.excl.β₂ :=
-  la.three_mul_βc_lt_β₂_VAL6.le
+theorem three_mul_βc_le_β₂ (la : ClosedStaticChoices D T st) : 3 * la.circle.βc ≤ la.excl.β₂ :=
+  la.three_mul_βc_lt_β₂.le
 
-end ClosedLaterV4
+end ClosedStaticChoices
 
-theorem ClosedRegisterV4.three_mul_βc_le_β_two_VAL6 {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (R : ClosedRegisterV4 D T) : 3 * R.later.circle.βc ≤ R.β 2 := by
-  rw [R.β_two_VAL6]
-  exact R.later.three_mul_βc_le_β₂_VAL6
+theorem ClosedStaticRegister.three_mul_βc_le_β_two {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (R : ClosedStaticRegister D T) : 3 * R.later.circle.βc ≤ R.β 2 := by
+  rw [R.β_two]
+  exact R.later.three_mul_βc_le_β₂
 
 end DifferentialGeometry.Geometry.Collapse

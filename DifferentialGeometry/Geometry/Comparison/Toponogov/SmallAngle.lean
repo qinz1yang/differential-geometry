@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 namespace DifferentialGeometry.Toponogov
 
@@ -7,7 +8,7 @@ theorem smallAngle_quadratic_loss {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (_hC :
     (hangle : comparisonAngle A B C ≤ Real.pi / 3) :
     C ^ 2 ≤ A ^ 2 + B ^ 2 - A * B := by
   have hangle_nonneg : 0 ≤ comparisonAngle A B C :=
-    (comparisonAngle_mem_Icc A B C).1
+    (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc A B C).1
   have hpi_third_le_pi : Real.pi / 3 ≤ Real.pi := by
     nlinarith [Real.pi_pos]
   have hcos : Real.cos (Real.pi / 3) ≤ Real.cos (comparisonAngle A B C) :=

@@ -51,29 +51,29 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
   {H : Finset E3 → Set E3}
-  {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_compact_trace_crosscut_in_return_disk
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34CompactSimplexIndex K 3)
-    (w : Section34CompactVertexIndex K K')
-    (e : Section34CompactEdgeIndex K K')
+    (s : CompactSimplexIndex K 3)
+    (w : CompactVertexIndex K K')
+    (e : CompactEdgeIndex K K')
     {B R D : Set E3} {η δ : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B)
     (hBP : B ⊆ fblBd s)
     (hBS : B ⊆ section34CompactVertexBallImage srcBd f₁ w)
     (hends : ({η 0, η 1} : Set E3) ⊆
       section34CompactSplitDiskImage srcBd f₁ e)
-    (hmeet : B ∩ (⋃ e' : Section34CompactEdgeIndex K K',
+    (hmeet : B ∩ (⋃ e' : CompactEdgeIndex K K',
       section34CompactSplitDiskImage src f₁ e') = {η 0, η 1})
     (hδ : IsPLHomeomorphOn δ (Icc 0 1) R)
     (hδ0 : δ 0 = η 0) (hδ1 : δ 1 = η 1)
@@ -81,14 +81,14 @@ theorem exists_compact_trace_crosscut_in_return_disk
     (hBR : B ∩ R = {η 0, η 1})
     (hD : IsPLCellOn 2 D (B ∪ R))
     (hDloc : D ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
-      frontier (⋃ v : Section34CompactVertexIndex K K',
+      frontier (⋃ v : CompactVertexIndex K K',
         section34CompactVertexBallImage src f₁ v))
     (hDE : D ∩ section34CompactSplitDiskImage src f₁ e = R)
-    (hother : ∀ e' : Section34CompactEdgeIndex K K', e' ≠ e →
+    (hother : ∀ e' : CompactEdgeIndex K K', e' ≠ e →
       Disjoint D (section34CompactSplitDiskImage src f₁ e'))
     (hdirty : ((D \ (B ∪ R)) ∩
-      (⋃ t : Section34CompactSimplexIndex K 3, fblBd t)).Nonempty) :
-    ∃ (t : Section34CompactSimplexIndex K 3) (A : Set E3) (α : ℝ → E3),
+      (⋃ t : CompactSimplexIndex K 3, fblBd t)).Nonempty) :
+    ∃ (t : CompactSimplexIndex K 3) (A : Set E3) (α : ℝ → E3),
       IsPLHomeomorphOn α (Icc 0 1) A ∧
       A ⊆ fblBd t ∧ A ⊆ D ∧
       A ∩ (B ∪ R) = {α 0, α 1} ∧

@@ -8,7 +8,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def carrier : CompactCarrier.{0} := solidTorusCarrier
 
@@ -104,4 +104,4 @@ theorem internalPoint_height : height internalPoint = -(1 / 4 : ℝ) := by
 theorem internal_level_nonempty : {p : carrier.Carrier | height p = -(1 / 4 : ℝ)}.Nonempty :=
   ⟨internalPoint, internalPoint_height⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

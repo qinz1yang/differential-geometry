@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingWire
 import DifferentialGeometry.Geometry.Neck.NeckRmBoundCXCC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -96,7 +99,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
       (by linarith only [nk.eps_small]) hjet
   have href : Real.sqrt (normSq0S ((nk.cylinder.metric s).restrictOpen O) z 4
       (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z)) ≤ 1 := by
-    simp only [rmNormSq_restrictOpen_CXCC,
+    simp only [rmNormSq_restrictOpen,
       nk.cylinder.metric_eq_cylinderReferenceMetric hs.2]
     exact (Real.sqrt_le_sqrt (cylinder_rmNormSq_le_one_CXSP hs.2 y)).trans_eq
       Real.sqrt_one
@@ -111,8 +114,8 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
         (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z))
     nlinarith only [hpert, href, heps, hsmall, hprod, hn]
   dsimp only [G] at hbound
-  simp only [rmNormSq_scaleMetric_CXCC, riemannNormSq_cross,
-    rmNormSq_restrictOpen_CXCC] at hbound
+  simp only [rmNormSq_scaleMetric, riemannNormSq_cross,
+    rmNormSq_restrictOpen] at hbound
   change Real.sqrt (Q⁻¹ ^ 2 * normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
     (metricRm04At (S.base.metric (t + s / Q)) (nk.map y))) ≤ 1200 at hbound
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_nonneg.mpr nk.Q_pos.le),
@@ -147,13 +150,13 @@ private theorem trace_normSq_eq_of_stage_eq_CXSP {H : ObservedHistory.{u}}
   subst hjk
   rfl
 
-theorem native_strong_branch_traced_CXSP
+theorem native_strong_branch_traced
     (H : ObservedHistory.{u}) {eps : ℝ}
     {y : (H.stage (Fin.last H.eventCount)).Carrier}
     (hQ : 0 < metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) y)
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) (hyU : y ∈ U)
     (a : Icc (0 : ℝ) H.horizon)
-    (E : RegularOpenBackwardTrace_C11E H (H.activeStage a) U)
+    (E : RegularOpenBackwardTrace H (H.activeStage a) U)
     (S : SolutionOn (I := ThreeModel) (M := U)
       (RealTimeInterval.closed
         (H.horizon - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) y)⁻¹)
@@ -282,12 +285,12 @@ theorem native_strong_branch_traced_CXSP
   refine ⟨by positivity, inv_pos.mpr hQ, a, a.property.2, ha, ?_⟩
   exact htraced _ rfl yt hyt
 
-theorem native_chosen_neck_traced_of_chain_CXSP
+theorem native_chosen_neck_traced_of_chain
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
-    {C1 C2 : ℝ} (hC1 : C1ceil_C11SC.{u} C ≤ C1) (hC2 : C2ceil_C11SC.{u} C ≤ C2) :
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
+    {C1 C2 : ℝ} (hC1 : C1ceil.{u} C ≤ C1) (hC2 : C2ceil.{u} C ≤ C2) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       ∃ W : SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
@@ -298,13 +301,13 @@ theorem native_chosen_neck_traced_of_chain_CXSP
             s.history.isTracedRegion ⟨s.time, s.positive.le, le_rfl⟩ xt
               (1 / (2 * Real.sqrt (metricScalarAt s.metric x)))
               (metricScalarAt s.metric x)⁻¹ (1200 * metricScalarAt s.metric x) := by
-  obtain ⟨T, hT⟩ := strongCanonicalSupplyV2_mono_C12X
-    (strongCanonicalSupplyV2_ceiling_C11SC S F hTower q hdiag) hC1 hC2
+  obtain ⟨T, hT⟩ := strongCanonicalSupply_mono
+    (strongCanonicalSupply_ceiling S F hTower q hdiag) hC1 hC2
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hW, hn⟩ := hT s hs x hR
   refine ⟨W, hW, fun nk hnk => ?_⟩
   obtain ⟨U, hxU, a, E, flow, ha, -, hwindow, htop, ⟨strong⟩⟩ := hn nk hnk
-  exact native_strong_branch_traced_CXSP s.history
+  exact native_strong_branch_traced s.history
     (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR)
     U hxU a E flow ha hwindow htop strong
 

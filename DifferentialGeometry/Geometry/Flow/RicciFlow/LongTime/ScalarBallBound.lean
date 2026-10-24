@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthR4AssembleP6DP4E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDShiftSeqG9S
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_R4center_seq_HCT
+theorem sliceBCBD_kernel_R4center_seq
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -81,7 +82,7 @@ theorem sliceBCBD_kernel_R4center_seq_HCT
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (Kh n))
     (hTκ : ∀ᶠ n in atTop, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -178,7 +179,7 @@ theorem sliceBCBD_kernel_R4center_seq_HCT
         nlinarith
     · have h8 := mul_le_mul_of_nonneg_right hCg (hRpos n).le
       linarith [hcmpL n]
-  exact sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev_G9S
+  exact sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj)
     (hcanK := hcanK) (hacc := hacc) (hrad := hrad) (hord := hord) (hpinchK0 := hpinchK0)
     (Kh := Kh) (hKh := hKh) (σ := σ) (hσ := hσ) (y := y) (hyG := hyG) (R := R)
@@ -191,7 +192,7 @@ theorem sliceBCBD_kernel_R4center_seq_HCT
     (hnrS := hnrS) (hwinF := hwinF') (hgate := hgate) (ρs := ρs) (hceil := hceil)
     (hsepρ := hsepρ) (hpre1 := hpre1) (hpre2 := hpre2)
 
-theorem sliceBCBD_kernel_R4center_fine_seq_HCT
+theorem sliceBCBD_kernel_R4center_fine_seq
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -256,7 +257,7 @@ theorem sliceBCBD_kernel_R4center_fine_seq_HCT
           ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤)
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ : ℝ} (hκ : 0 < κ)
-    (hWK : ∀ n, KappaSeedWindowFwd_C11PK (nr n) Aκ κ (Tκ n) (Kh n))
+    (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (Kh n))
     (hTκ : ∀ᶠ n in atTop, Tκ n ≤ (Tn n : ℝ)) (htimeS : ∀ n, 2 * r ^ 2 < (Tn n : ℝ))
     (hvolS : ∀ n, ENNReal.ofReal (Aκ⁻¹ * r ^ 3) ≤ Geometry.Collapse.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) r)
@@ -316,7 +317,7 @@ theorem sliceBCBD_kernel_R4center_fine_seq_HCT
       ((Real.sqrt (max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹))⁻¹ ^ 2)⁻¹ =
         max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹ := fun l s => by
     rw [inv_pow, Real.sq_sqrt (hXpos l s).le, inv_inv]
-  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_seq_HCT
+  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_seq
     (K := fun l => K (φ l)) (j := fun l => j (φ l)) (t := fun l => t (φ l))
     (T₀ := fun l => T₀ (φ l)) (p := pf) (recordsK := recf) (yG := fun l => yG (φ l))
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀)
@@ -369,7 +370,7 @@ theorem sliceBCBD_kernel_R4center_fine_seq_HCT
 
 end ObservedHistory
 
-theorem exists_R4_center_family_hcomp_HCT :
+theorem exists_R4_center_family_hcomp :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
       (i : ∀ k, Fin (K k).eventCount) {q : ℕ → CutoffParameters}
@@ -449,7 +450,7 @@ theorem exists_R4_center_family_hcomp_HCT :
             4 * R k ≤ metricScalarAt ((K k).toHistory.stageMetric
               ((K k).toHistory.activeStage v) v) z →
             (K k).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
-  obtain ⟨ε₀, hε₀, hR4⟩ := hcomp_R4_eventually_P6DP4E.{u}
+  obtain ⟨ε₀, hε₀, hR4⟩ := hcomp_R4_eventually.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K i q rec Tn aSeed σ haT hsT has p seedTrace y R Λ hR hΛ hasl hσ hf hl
     hOld hcan hacc hm hDm hseed hysc hgood Bad hbad
@@ -477,7 +478,7 @@ theorem exists_R4_center_family_hcomp_HCT :
     have h1 := hR4 (K k) (i k) (rec k) (haT k) (seedTrace k) (hf k) (hl k) (hOld k) (hcan k)
       (hacc k) (hm k) (hDm k) (hcr k) (hseed k) (hysc k (wp k) (hwp k)) hδ (σ k) (hσ k) (hsT k)
       (has k) (y k) (hwp k)
-    have h2 := eventually_close_P6DP4E (s := (σ k : ℝ)) (hR k)
+    have h2 := eventually_close (s := (σ k : ℝ)) (hR k)
     rw [hσ k] at h2
     have h3 : ∀ᶠ t' in 𝓝[<] (K k).time (i k).succ, (aSeed k : ℝ) < t' :=
       Filter.mem_of_superset (Ioo_mem_nhdsLT (show (aSeed k : ℝ) < (K k).time (i k).succ from
@@ -490,21 +491,21 @@ theorem exists_R4_center_family_hcomp_HCT :
     refine ⟨a, ?_, c, d⟩
     rw [hσ k]
     exact b
-  obtain ⟨t', ht'⟩ := exists_pick_frequently_eventually_P6DP4E hfreq hgoodset
+  obtain ⟨t', ht'⟩ := exists_pick_frequently_eventually hfreq hgoodset
   have hmem : ∀ k, t' k ∈ Ioo ((K k).time (i k).castSucc) ((K k).time (i k).succ) := fun k =>
     ⟨(ht' k).2.2.2.2, by rw [← hσ k]; exact (ht' k).2.2.1.2⟩
   let t : ∀ k, Icc (0 : ℝ) (K k).toHistory.horizon := fun k =>
-    ⟨t' k, mem_Icc_of_mem_slab_P6DP4E (K k) (i k) (hmem k)⟩
+    ⟨t' k, mem_Icc_of_mem_slab (K k) (i k) (hmem k)⟩
   have hact : ∀ k, (K k).toHistory.activeStage (t k) = (i k).castSucc := fun k =>
-    RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K k) (i k) (t k) (hmem k)
-  choose y' hy' using fun k => ObservedHistory.exists_heq_stageAt_P6JW (K k).toHistory (hact k)
+    RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K k) (i k) (t k) (hmem k)
+  choose y' hy' using fun k => ObservedHistory.exists_heq_stageAt (K k).toHistory (hact k)
     (pm k)
   have hat : ∀ k, aSeed k ≤ t k := fun k => (ht' k).2.2.2.1.le
   have hts : ∀ k, t k ≤ σ k := fun k => (ht' k).2.2.1.2.le
   have hclose : ∀ k, (σ k : ℝ) - t k ≤ 1 / R k := fun k => (ht' k).2.2.1.1
   have hcomp := fun k => (ht' k).2.1 (t k) rfl (hat k) (hts k) (y' k) (hy' k)
   refine ⟨pm, t, y', hat, hts, fun k => (ht' k).1, hy', hclose, hcomp, ?_⟩
-  exact ObservedHistory.hgood_center_transport_seq_P6DP4D (fun k => (K k).toHistory) Tn aSeed σ t
+  exact ObservedHistory.hgood_center_transport_seq (fun k => (K k).toHistory) Tn aSeed σ t
     haT hsT has hat hts p seedTrace y y' hR hΛ hclose hgood hcomp
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

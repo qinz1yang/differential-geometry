@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ section HamiltonIvey
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
-theorem inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M
+theorem inFixedHamiltonIveyRegion_scaleMetric_inv_iff
     {g : SmoothRiemannianMetric ThreeModel X} {μ : ℝ} (hμ : 0 < μ) {a : ℝ} {x : X} :
     InFixedHamiltonIveyRegion (scaleMetric μ⁻¹ (inv_pos.mpr hμ) g) a x ↔
       InFixedHamiltonIveyRegion g (μ * a) x := by
@@ -70,7 +71,7 @@ theorem rescale_singularEndpoint_P6M (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 
     have hx' := (div_lt_iff₀ hμ).mp hx
     linarith
 
-theorem rescale_mem_terminalRegularOpen_P6M {G : P.IncomingSlab a s} (μ : ℝ) (hμ : 0 < μ)
+theorem rescale_mem_terminalRegularOpen {G : P.IncomingSlab a s} (μ : ℝ) (hμ : 0 < μ)
     {y : P.Carrier} : y ∈ (G.rescale μ hμ).terminalRegularOpen ↔ y ∈ G.terminalRegularOpen := by
   rw [G.rescale_terminalRegularOpen μ hμ]
 
@@ -93,32 +94,32 @@ private theorem inFixedHamiltonIveyRegion_cast_P6M {U V : TopologicalSpace.Opens
 private theorem castNeck_sphereMark_P6M {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
     {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
     (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
-    (castNeck_P6N h hg N).sphereMark = N.sphereMark := by
+    (castNeck h hg N).sphereMark = N.sphereMark := by
   subst h
   obtain rfl := eq_of_heq hg
   rfl
 
 variable {G : P.IncomingSlab a s}
 
-theorem TerminalLimitMetric.rescale_metricScalarAt_P6M (L : G.TerminalLimitMetric) (μ : ℝ)
+theorem TerminalLimitMetric.rescale_metricScalarAt (L : G.TerminalLimitMetric) (μ : ℝ)
     (hμ : 0 < μ) (x : (G.rescale μ hμ).terminalRegularOpen) (hx : x.1 ∈ G.terminalRegularOpen) :
     metricScalarAt (L.rescale μ hμ).metric x = μ * metricScalarAt L.metric ⟨x.1, hx⟩ := by
   rw [metricScalarAt_cast_P6M (G.rescale_terminalRegularOpen μ hμ).symm
-    (L.rescale_metric_heq_P6N μ hμ).symm x hx, metricScalarAt_scaleMetric, inv_inv]
+    (L.rescale_metric_heq μ hμ).symm x hx, metricScalarAt_scaleMetric, inv_inv]
 
-theorem TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff_P6M
+theorem TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff
     {L : G.TerminalLimitMetric} {μ : ℝ} {hμ : 0 < μ} {c : ℝ}
     {x : (G.rescale μ hμ).terminalRegularOpen} (hx : x.1 ∈ G.terminalRegularOpen) :
     InFixedHamiltonIveyRegion (L.rescale μ hμ).metric c x ↔
       InFixedHamiltonIveyRegion L.metric (μ * c) ⟨x.1, hx⟩ :=
   (inFixedHamiltonIveyRegion_cast_P6M (G.rescale_terminalRegularOpen μ hμ).symm
-    (L.rescale_metric_heq_P6N μ hμ).symm hx).trans
-    (inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M hμ)
+    (L.rescale_metric_heq μ hμ).symm hx).trans
+    (inFixedHamiltonIveyRegion_scaleMetric_inv_iff hμ)
 
-theorem TerminalLimitMetric.rescaleNeck_sphereMark_P6M (L : G.TerminalLimitMetric) {δ : ℝ}
+theorem TerminalLimitMetric.rescaleNeck_sphereMark (L : G.TerminalLimitMetric) {δ : ℝ}
     {k : ℕ} (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
-    (L.rescaleNeck_P6N N μ hμ).sphereMark = N.sphereMark :=
-  castNeck_sphereMark_P6M _ _ (N.rescale_P6N μ hμ)
+    (L.rescaleNeck N μ hμ).sphereMark = N.sphereMark :=
+  castNeck_sphereMark_P6M _ _ (N.rescale μ hμ)
 
 end OrientedThreeStage.IncomingSlab
 
@@ -167,89 +168,89 @@ private theorem le_scaleMetric_P6M {X : Type*} [TopologicalSpace X] [ChartedSpac
   rw [metricScalarAt_scaleMetric, inv_inv]
   exact (div_le_iff_mul_P6M hμ).mp h
 
-def rescale_P6M (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
-    GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale_P6N μ hμ) where
+def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
+    GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale μ hμ) where
   singular := (H.event i).incoming.rescale_singularEndpoint_P6M μ hμ R.singular
   nominalRadius h := R.nominalRadius h / Real.sqrt μ
   nominal_pos h := div_pos (R.nominal_pos h) (Real.sqrt_pos.mpr hμ)
   nominal_small h := nominal_small_P6M hμ (R.nominal_small h)
-    (p.rescale_P6N_eval μ hμ (H.time i.succ)).1 (p.rescale_P6N_eval μ hμ (H.time i.succ)).2.1
+    (p.rescale_eval μ hμ (H.time i.succ)).1 (p.rescale_eval μ hμ (H.time i.succ)).2.1
   nominal_time h := nominal_time_P6M hμ (R.nominal_time h)
   delta := R.delta
   delta_pos := R.delta_pos
-  delta_le α := (R.delta_le α).trans_eq (p.rescale_P6N_eval μ hμ (H.time i.succ)).1.symm
+  delta_le α := (R.delta_le α).trans_eq (p.rescale_eval μ hμ (H.time i.succ)).1.symm
   order := R.order
   order_lower := R.order_lower
-  neck α := (H.event i).terminal.rescaleNeck_P6N (R.neck α) μ hμ
+  neck α := (H.event i).terminal.rescaleNeck (R.neck α) μ hμ
   scale_eq α := scale_eq_P6M hμ
-    ((H.event i).terminal.rescaleNeck_scale_P6N (R.neck α) μ hμ) (R.scale_eq α)
+    ((H.event i).terminal.rescaleNeck_scale (R.neck α) μ hμ) (R.scale_eq α)
   buffer_disjoint := fun α β hαβ => Set.disjoint_left.mpr (by
     rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
     refine Set.disjoint_left.mp (R.buffer_disjoint hαβ) ⟨x, rfl⟩ ⟨y, Subtype.ext ?_⟩
-    exact ((H.event i).terminal.rescaleNeck_chart_val_P6N (R.neck β) μ hμ y).symm.trans
+    exact ((H.event i).terminal.rescaleNeck_chart_val (R.neck β) μ hμ y).symm.trans
       ((congrArg Subtype.val hy).trans
-        ((H.event i).terminal.rescaleNeck_chart_val_P6N (R.neck α) μ hμ x)))
+        ((H.event i).terminal.rescaleNeck_chart_val (R.neck α) μ hμ x)))
   tube_eq α x hx := (R.tube_eq α x hx).trans
-    ((H.event i).terminal.rescaleNeck_chart_val_P6N (R.neck α) μ hμ _).symm
+    ((H.event i).terminal.rescaleNeck_chart_val (R.neck α) μ hμ _).symm
   tube_in_buffer := R.tube_in_buffer
-  backward α := ObservedHistory.IncomingBackwardNeck.rescale_P6N (R.backward α) μ hμ
+  backward α := ObservedHistory.IncomingBackwardNeck.rescale (R.backward α) μ hμ
   retained_terminal x hx := by
     have h := R.retained_terminal x hx
     rw [← (H.event i).incoming.rescale_terminalRegularRegion μ hμ] at h
     exact h
   protected_interior x hx := by
     have hx0 : x.1 ∈ (H.event i).incoming.terminalRegularOpen :=
-      (rescale_mem_terminalRegularOpen_P6M (G := (H.event i).incoming) μ hμ).mp x.2
+      (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mp x.2
     exact R.protected_interior ⟨x.1, hx0⟩ (protected_le_P6M hμ
-      ((H.event i).terminal.rescale_metricScalarAt_P6M μ hμ x hx0)
-      (p.rescale_P6N_eval μ hμ (H.time i.succ)).2.2 hx)
+      ((H.event i).terminal.rescale_metricScalarAt μ hμ x hx0)
+      (p.rescale_eval μ hμ (H.time i.succ)).2.2 hx)
   retained_meets_protected c hc := by
     have hR := R.retained_meets_protected c hc
     obtain ⟨x, hx, hcx, hle⟩ := hR
     have hx1 : x.1 ∈ ((H.event i).incoming.rescale μ hμ).terminalRegularOpen :=
-      (rescale_mem_terminalRegularOpen_P6M (G := (H.event i).incoming) μ hμ).mpr x.2
+      (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mpr x.2
     exact ⟨⟨x.1, hx1⟩, hx, hcx, le_protected_P6M hμ
-      ((H.event i).terminal.rescale_metricScalarAt_P6M μ hμ ⟨x.1, hx1⟩ x.2)
-      (p.rescale_P6N_eval μ hμ (H.time i.succ)).2.2 hle⟩
+      ((H.event i).terminal.rescale_metricScalarAt μ hμ ⟨x.1, hx1⟩ x.2)
+      (p.rescale_eval μ hμ (H.time i.succ)).2.2 hle⟩
   one_retained_side := R.one_retained_side
   no_cuts_discard := R.no_cuts_discard
-  static b := (R.static b).rescale_P6M μ hμ
-  recenter_scale b := ((R.static b).rescale_P6M μ hμ).neck.scale_scalar
-  recenter_mark b := ((R.static b).rescale_P6M_sphereMark μ hμ).trans ((R.recenter_mark b).trans
-    ((H.event i).terminal.rescaleNeck_sphereMark_P6M (R.neck b.1.1) μ hμ).symm)
-  recenter_delta b := ((R.static b).rescale_P6M_delta μ hμ).trans (R.recenter_delta b)
-  recenter_scale_comparison b := abs_div_rescale_P6M hμ ((R.static b).rescale_P6M_scale μ hμ)
-    ((H.event i).terminal.rescaleNeck_scale_P6N (R.neck b.1.1) μ hμ)
+  static b := (R.static b).rescale μ hμ
+  recenter_scale b := ((R.static b).rescale μ hμ).neck.scale_scalar
+  recenter_mark b := ((R.static b).rescale_sphereMark μ hμ).trans ((R.recenter_mark b).trans
+    ((H.event i).terminal.rescaleNeck_sphereMark (R.neck b.1.1) μ hμ).symm)
+  recenter_delta b := ((R.static b).rescale_delta μ hμ).trans (R.recenter_delta b)
+  recenter_scale_comparison b := abs_div_rescale_P6M hμ ((R.static b).rescale_scale μ hμ)
+    ((H.event i).terminal.rescaleNeck_scale (R.neck b.1.1) μ hμ)
     (R.recenter_scale_comparison b)
   recenter_chart b x hx := by
     have hx0 : x.1 ∈ neckBuffer (R.static b).delta := by
-      rw [← (R.static b).rescale_P6M_delta μ hμ]
+      rw [← (R.static b).rescale_delta μ hμ]
       exact x.2
     apply Subtype.ext
-    exact ((R.static b).rescale_P6M_chart_val μ hμ x hx0).trans
+    exact ((R.static b).rescale_chart_val μ hμ x hx0).trans
       ((congrArg Subtype.val (R.recenter_chart b ⟨x.1, hx0⟩ hx)).trans
-        ((H.event i).terminal.rescaleNeck_chart_val_P6N (R.neck b.1.1) μ hμ _).symm)
+        ((H.event i).terminal.rescaleNeck_chart_val (R.neck b.1.1) μ hμ _).symm)
   recenter_in_buffer b x := by
     have hx0 : x.1 ∈ neckBuffer (R.static b).delta := by
-      rw [← (R.static b).rescale_P6M_delta μ hμ]
+      rw [← (R.static b).rescale_delta μ hμ]
       exact x.2
     exact R.recenter_in_buffer b ⟨x.1, hx0⟩
   old_eq_retained := R.old_eq_retained
   curvature_preserving a ha hall x := by
-    apply (inFixedHamiltonIveyRegion_scaleMetric_inv_iff_P6M (g := (H.event i).outputMetric)
+    apply (inFixedHamiltonIveyRegion_scaleMetric_inv_iff (g := (H.event i).outputMetric)
       hμ).mpr
     refine R.curvature_preserving (μ * a) (mul_pos hμ ha) (fun y => ?_) x
     have hy1 : y.1 ∈ ((H.event i).incoming.rescale μ hμ).terminalRegularOpen :=
-      (rescale_mem_terminalRegularOpen_P6M (G := (H.event i).incoming) μ hμ).mpr y.2
-    exact (TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff_P6M
+      (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mpr y.2
+    exact (TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff
       (L := (H.event i).terminal) (hμ := hμ) (x := ⟨y.1, hy1⟩) y.2).mp (hall ⟨y.1, hy1⟩)
   scalar_preserving L hL hall x := by
     have hall' : ∀ y : (H.event i).incoming.terminalRegularOpen,
         L / μ ≤ metricScalarAt (H.event i).terminal.metric y := by
       intro y
       have hy1 : y.1 ∈ ((H.event i).incoming.rescale μ hμ).terminalRegularOpen :=
-        (rescale_mem_terminalRegularOpen_P6M (G := (H.event i).incoming) μ hμ).mpr y.2
-      have h1 := (H.event i).terminal.rescale_metricScalarAt_P6M μ hμ ⟨y.1, hy1⟩ y.2
+        (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mpr y.2
+      have h1 := (H.event i).terminal.rescale_metricScalarAt μ hμ ⟨y.1, hy1⟩ y.2
       exact (div_le_iff_mul_P6M hμ).mpr ((hall ⟨y.1, hy1⟩).trans_eq h1)
     have hL' : L / μ ≤ 0 := (div_le_iff_mul_P6M hμ).mpr (by rw [mul_zero]; exact hL)
     have h := R.scalar_preserving (L / μ) hL' hall' x

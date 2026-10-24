@@ -7,8 +7,8 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
-theorem SmoothAssembly.Incompressible.toPiece
-    {C : CompactCarrier.{u}} {G : TorusGluing C} {S : SmoothAssembly G}
+theorem Smooth.Incompressible.toPiece
+    {C : CompactCarrier.{u}} {G : TorusGluing C} {S : Smooth G}
     {P : ConnectedClosedOrientedManifold.{u} 3} {r : S.Reconstruction P}
     (h : S.Incompressible r) (i : Fin G.count)
     {Y : Type*} [TopologicalSpace Y] (port : C(Torus, Y)) (inclusion : C(Y, P.Carrier))

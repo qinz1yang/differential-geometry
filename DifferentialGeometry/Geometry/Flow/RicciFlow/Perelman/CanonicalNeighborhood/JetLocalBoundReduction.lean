@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureDerivativeEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-theorem exists_universal_mixed_jet_bound_unconditional_of_harnackCollapse (a b : ℕ)
+theorem exists_universal_mixed_jet_bound_of_harnackCollapse (a b : ℕ)
     (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) universalKappaConstant)
     (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := I3)) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
@@ -42,7 +44,7 @@ theorem exists_ancientModelMixedBound_of_harnackCollapse (a b : ℕ)
     (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := I3)) :
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C := by
   obtain ⟨C, hC, hU⟩ :=
-    exists_universal_mixed_jet_bound_unconditional_of_harnackCollapse a b hcollapse hgap
+    exists_universal_mixed_jet_bound_of_harnackCollapse a b hcollapse hgap
   exact ⟨C, hC, ancientModelMixedBound_of_universalMixedJetBound a b hU⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

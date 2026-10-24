@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_cutoff_multiplier_CX2 (K Λ₀ : ℝ) :
+theorem exists_cutoff_multiplier (K Λ₀ : ℝ) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ Λ₀ ≤ Λ ∧ 2 * K < Λ ^ 2 := by
   let Λ := max 1 (max Λ₀ (2 * K + 1))
   have h₁ : 1 ≤ Λ := le_max_left _ _
@@ -21,7 +22,7 @@ theorem exists_cutoff_multiplier_CX2 (K Λ₀ : ℝ) :
   refine ⟨Λ, h₁, h₂, ?_⟩
   nlinarith
 
-theorem cutoff_threshold_of_nominal_CX2 {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem cutoff_threshold_of_nominal {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     {r Λ K : ℝ} (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -47,7 +48,7 @@ theorem cutoff_threshold_of_nominal_CX2 {H : ObservedHistory.{u}} {i : Fin H.eve
       apply mul_le_mul_of_nonneg_right _ (inv_nonneg.mpr hn2.le)
       linarith [hδ j]
 
-theorem survivor_chart_of_nominal_threshold_CX2
+theorem survivor_chart_of_nominal_threshold
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
@@ -67,9 +68,9 @@ theorem survivor_chart_of_nominal_threshold_CX2
           (H.event i).terminal.metric.inner z v w := by
   exact R.exists_survivor_partialDiffeomorph_of_scalar_upper_bound R.old_eq_retained
     (fun j => (hδ j).trans (by norm_num))
-    (cutoff_threshold_of_nominal_CX2 R hr hΛ hKΛ hδ hnom) hU hscalar hx hcross
+    (cutoff_threshold_of_nominal R hr hΛ hKΛ hδ hnom) hU hscalar hx hcross
 
-theorem eventually_recent_cutoff_accuracy_CX2
+theorem eventually_recent_cutoff_accuracy
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :

@@ -54,19 +54,19 @@ local instance instMetricC_TCP05_KA6_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem norm_mvfderiv_circleCoord_le_KA6_BAUGP
+theorem norm_mvfderiv_coord_le
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (200 * ρ i))
     (w : TangentSpace 𝓘(ℝ, E3) x) :
-    ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w‖ ≤
+    ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w‖ ≤
       2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
-  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (cgpCircleCoord_BAUGP P i hi) x :=
-    ((cgpCircleCoord_contMDiffOn_BAUGP P hi).contMDiffAt
+  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord P i hi) x :=
+    ((circleCoord_contMDiffOn P hi).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hd (by positivity)
-    (cgpCircleCoord_lipschitz_BAUGP P hi) w
+    (circleCoord_lipschitz P hi) w
   have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) = (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
   rw [hsq]
@@ -77,23 +77,23 @@ theorem cgpGlobalMap_circle_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : P.circle.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) {y : X}
-    (hy : P.circle.cutoff j.1 y = circleCutoffBump_LC87
-      (cgpCircleCoord_BAUGP P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y)) :
-    cgpGlobalMap_BAUGP P P.zero y (.inl j) =
-      R • scaledCutoffBlock (ρ j.1 / R) (circleCutoffBump_LC87 : ℝ² → ℝ)
-        ((ρ j.1 / R) • cgpCircleCoord_BAUGP P j.1
+    (hy : P.circle.cutoff j.1 y = circleCutoffBump
+      (circleCoord P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y)) :
+    globalBlockMap P P.zero y (.inl j) =
+      R • scaledCutoffBlock (ρ j.1 / R) (circleCutoffBump : ℝ² → ℝ)
+        ((ρ j.1 / R) • circleCoord P j.1
           ((Set.Finite.mem_toFinset _).mp j.2) y) := by
   have hrj := hρ j.1
-  set η := cgpCircleCoord_BAUGP P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y
+  set η := circleCoord P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y
     with hη
   have hs : ρ j.1 / R ≠ 0 := (div_pos hrj hR).ne'
   change WithLp.toLp 2 ((ρ j.1 * P.circle.cutoff j.1 y) • η, ρ j.1 * P.circle.cutoff j.1 y) = _
   have hinv : (ρ j.1 / R)⁻¹ • (ρ j.1 / R) • η = η := by
     rw [smul_smul, inv_mul_cancel₀ hs, one_smul]
   have hR0 : R ≠ 0 := hR.ne'
-  have e1 : R * circleCutoffBump_LC87 η * (ρ j.1 / R) = ρ j.1 * circleCutoffBump_LC87 η := by
+  have e1 : R * circleCutoffBump η * (ρ j.1 / R) = ρ j.1 * circleCutoffBump η := by
     field_simp
-  have e2 : R * (ρ j.1 / R * circleCutoffBump_LC87 η) = ρ j.1 * circleCutoffBump_LC87 η := by
+  have e2 : R * (ρ j.1 / R * circleCutoffBump η) = ρ j.1 * circleCutoffBump η := by
     field_simp
   have hsm : ∀ (c : ℝ) (u : ℝ²) (t : ℝ),
       c • (WithLp.toLp 2 (u, t) : WithLp 2 (ℝ² × ℝ)) = WithLp.toLp 2 (c • u, c * t) :=
@@ -106,46 +106,46 @@ theorem tg_circle_tag_KA6_BAUGP
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) {x : X}
     (hxj : x ∈ ball j.1 (200 * ρ j.1)) (hxi : x ∈ ball i (200 * ρ i))
     (hs : ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2) (A : ℝ² →L[ℝ] ℝ²) (hA : ‖A‖ ≤ 1) (c : ℝ²) {ε₀ : ℝ}
-    (hval : ‖(ρ j.1 / ρ i) • cgpCircleCoord_BAUGP P j.1
-        ((Set.Finite.mem_toFinset _).mp j.2) x - A (cgpCircleCoord_BAUGP P i hi x) -
+    (hval : ‖(ρ j.1 / ρ i) • circleCoord P j.1
+        ((Set.Finite.mem_toFinset _).mp j.2) x - A (circleCoord P i hi x) -
         c‖ ≤ ε₀)
     (hder : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-      ‖(ρ j.1 / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P j.1
+      ‖(ρ j.1 / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P j.1
           ((Set.Finite.mem_toFinset _).mp j.2)) x w -
-        A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)‖ ≤
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
         ε₀ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
-    ‖(ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero x (.inl j) -
-        scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
-          (A (cgpCircleCoord_BAUGP P i hi x) + c)‖ ≤
+    ‖(ρ i)⁻¹ • globalBlockMap P P.zero x (.inl j) -
+        scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
+          (A (circleCoord P i hi x) + c)‖ ≤
         50 * (tcpProfileBound + 1) * ε₀ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => cgpGlobalMap_BAUGP P P.zero y (.inl j)) x w -
-          fderiv ℝ (fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
-            (A a + c)) (cgpCircleCoord_BAUGP P i hi x)
-            (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)‖ ≤
+            (fun y => globalBlockMap P P.zero y (.inl j)) x w -
+          fderiv ℝ (fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
+            (A a + c)) (circleCoord P i hi x)
+            (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
           (50 * (tcpProfileBound + 1) + 50 * (tcpProfileBound + 1) * 2) * ε₀ *
             Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   set sj := ρ j.1 / ρ i with hsj
-  set ηj := cgpCircleCoord_BAUGP P j.1 hj with hηj
-  set ηi := cgpCircleCoord_BAUGP P i hi with hηi
-  have hf : (fun y => cgpGlobalMap_BAUGP P P.zero y (.inl j)) =ᶠ[𝓝 x]
-      fun y => ρ i • scaledCutoffBlock sj (circleCutoffBump_LC87 : ℝ² → ℝ) (sj • ηj y) := by
+  set ηj := circleCoord P j.1 hj with hηj
+  set ηi := circleCoord P i hi with hηi
+  have hf : (fun y => globalBlockMap P P.zero y (.inl j)) =ᶠ[𝓝 x]
+      fun y => ρ i • scaledCutoffBlock sj (circleCutoffBump : ℝ² → ℝ) (sj • ηj y) := by
     filter_upwards [circle_cutoff_eventuallyEq_KA2_BAUGP P hj
       hxj] with y hy
     exact cgpGlobalMap_circle_eq_KA6_BAUGP P j hri hy
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ηj x :=
-    ((cgpCircleCoord_contMDiffOn_BAUGP P hj).contMDiffAt
+    ((circleCoord_contMDiffOn P hj).contMDiffAt
       (isOpen_ball.mem_nhds hxj)).mdifferentiableAt (by simp)
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => sj • ηj y) x := hηd.const_smul sj
   have hdV : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       mvfderiv 𝓘(ℝ, E3) (fun y => sj • ηj y) x w = sj • mvfderiv 𝓘(ℝ, E3) ηj x w := fun w =>
     mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
-  have hb := circle_scaledBlock_bounds_KA6 hs
-  refine tg_block_pointwise_KA6 (I := 𝓘(ℝ, E3))
-    (contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff sj) (fun y => (hb y).1)
+  have hb := circle_scaledBlock_bounds hs
+  refine tg_block_pointwise (I := 𝓘(ℝ, E3))
+    (contDiff_scaledCutoffBlock circleCutoffBump.contDiff sj) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV ηi A c (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
     ?_ (fun w => ?_) (fun w => ?_)
   · rw [← sub_sub]
@@ -153,7 +153,7 @@ theorem tg_circle_tag_KA6_BAUGP
   · rw [hdV]
     exact hder w
   · refine (A.le_opNorm _).trans ?_
-    have h2 := norm_mvfderiv_circleCoord_le_KA6_BAUGP P hi hxi w
+    have h2 := norm_mvfderiv_coord_le P hi hxi w
     calc ‖A‖ * ‖mvfderiv 𝓘(ℝ, E3) ηi x w‖ ≤ 1 * (2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :=
           mul_le_mul hA h2 (norm_nonneg _) zero_le_one
       _ = 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := one_mul _
@@ -162,26 +162,26 @@ theorem cgpGlobalMap_slim_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : P.slim.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (hΔ : 0 < Δ) {y : X}
-    (hy : P.slim.cutoff_BCNT j.1 y = slimCutoffProfile_LC87
-      ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 y / (10 ^ 5 * Δ))) :
-    cgpGlobalMap_BAUGP P P.zero y (.inr (.inl j)) =
-      R • blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / R)
-        (ρ j.1 / R * (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 y)) := by
+    (hy : P.slim.cutoff j.1 y = slimCutoffProfile
+      ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y / (10 ^ 5 * Δ))) :
+    globalBlockMap P P.zero y (.inr (.inl j)) =
+      R • blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / R)
+        (ρ j.1 / R * (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y)) := by
   have hrj := hρ j.1
-  set η := (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 y with hη
+  set η := (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y with hη
   have hs : ρ j.1 / R ≠ 0 := (div_pos hrj hR).ne'
-  change WithLp.toLp 2 ((ρ j.1 * P.slim.cutoff_BCNT j.1 y) • planeAxis η,
-    ρ j.1 * P.slim.cutoff_BCNT j.1 y) = _
+  change WithLp.toLp 2 ((ρ j.1 * P.slim.cutoff j.1 y) • planeAxis η,
+    ρ j.1 * P.slim.cutoff j.1 y) = _
   have hq : ρ j.1 / R * η / (ρ j.1 / R * (10 ^ 5 * Δ)) = η / (10 ^ 5 * Δ) := by
     field_simp
-  rw [hy, sgpModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
+  rw [hy, sgpModelBlock_apply, hq, scalar_block_eq R _ _ η hR.ne']
 
 theorem cgpGlobalMap_zero_eq_KA6_BAUGP
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (k : P.zero.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (y : X) :
-    cgpGlobalMap_BAUGP P P.zero y (.inr (.inr (.inr (.inl k)))) =
-      R • blockLift_KC3 (zeroModelBlock
+    globalBlockMap P P.zero y (.inr (.inr (.inr (.inl k)))) =
+      R • blockLift (zeroModelBlock
         ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / R)
         ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / R *
           (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y)) := by
@@ -193,6 +193,6 @@ theorem cgpGlobalMap_zero_eq_KA6_BAUGP
     Zb.radius * annularCutoff cutoffProfile η) = _
   have hq : (Zb.radius / R)⁻¹ * (Zb.radius / R * η) = η := by
     field_simp
-  rw [zeroModelBlock_apply, hq, scalar_block_eq_KA6 R _ _ η hR.ne']
+  rw [zeroModelBlock_apply, hq, scalar_block_eq R _ _ η hR.ne']
 
 end DifferentialGeometry.Geometry.Collapse

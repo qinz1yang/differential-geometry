@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 private theorem rescale_inv_ball_BCG1 {X : Type*} (m : MetricSpace X) {R : ℝ}
     (hR : 0 < R) (x : X) (r : ℝ) :
@@ -33,7 +33,7 @@ private theorem rescale_inv_ball_BCG1 {X : Type*} (m : MetricSpace X) {R : ℝ}
   congr 1
   rw [mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
 
-theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
@@ -67,7 +67,7 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
               (let c := F.circle.chart j hj;
                 letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
                 c.coord j))‖ < θ := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_circle_value_of_split_BCG1 hθ hν hν1
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := circle_value_of_split hθ hν hν1
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n ĝ hK hΛ
     hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ10 hν3 hβ3 hβ2 hσL hγ hcN U₁ U₂ hU₁ F j hj bb hmeet
@@ -92,7 +92,7 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
     linarith only [this, hβ3pos]
-  obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 11) (C := 10)
+  obtain ⟨hρ2, hband⟩ := P.reference_domain hεB4 hρ hΛ hlip hsmall (L := 11) (C := 10)
     (by norm_num) (by norm_num) (by linarith only [hΛ10] : Λ * 10 ≤ 1 / 2)
     (by linarith only [hβ13] : β 1 ^ 3 / 1000 * (1000 * 11) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (10 * ρ j) := by
@@ -116,7 +116,7 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
     rw [hq₀j]
     linarith only [hη91]
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+  have hKL := P.exists_kleinerLott_height hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
     (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Topology.Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
@@ -124,8 +124,8 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.circle.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (div_nonneg hη0 (by norm_num)) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -165,7 +165,7 @@ theorem bcg02_circle_value_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν
         mN.toPseudoMetricSpace j η⁻¹ := by
     rw [hq₀j]
     exact himg
-  let φ := @KleinerLottApprox.transportBall_BCG1 (W.pieceInterior ⊤) W.Carrier
+  let φ := @KleinerLottApprox.transportBall (W.pieceInterior ⊤) W.Carrier
     (WithLp 2 (ℝ × Topology.Torus)) mN mW _ _ _ η f Subtype.val j
     hq₀j.symm hiso himg'
   obtain ⟨Ab, hAb, hval⟩ := @habs (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ hcN _ ĝ

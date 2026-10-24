@@ -15,12 +15,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂} {f₁ : M₁ → M₂}
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem finite_setOf_section34Incident (t : Section34SimplexIndex 𝒦 4) :
-    {s : Section34SimplexIndex 𝒦 3 | Section34Incident s.1 t.1}.Finite := by
-  have hsub : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 → s.1 ⊆ t.1 :=
+theorem finite_setOf_section34Incident (t : SimplexIndex 𝒦 4) :
+    {s : SimplexIndex 𝒦 3 | Incident s.1 t.1}.Finite := by
+  have hsub : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → s.1 ⊆ t.1 :=
     fun s hs v hv => mem_of_mem_convexHull_of_singleton_mem 𝒦.complex
       (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)) t.2.1 (hs (Finset.mem_coe.mpr hv))
@@ -28,24 +28,24 @@ theorem finite_setOf_section34Incident (t : Section34SimplexIndex 𝒦 4) :
     fun s hs => Finset.mem_coe.mpr (Finset.mem_powerset.mpr (hsub s hs))
 
 theorem exists_section34FaceBallInvariants_forall_not_rank_lt
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
-      ∀ (g gBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3),
-        Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd g gBd →
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd) :
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
+      ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
+        FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd g gBd →
         (∀ s', s' ≠ s → g s' = fbl' s' ∧ gBd s' = fblBd' s') →
         ¬ section34FaceBallRank tgtV tgtEBd gBd s <
           section34FaceBallRank tgtV tgtEBd fblBd' s := by
   classical
-  let P := {x : (Section34SimplexIndex 𝒦 3 → Set M₂) × (Section34SimplexIndex 𝒦 3 → Set M₂) //
-    Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd x.1 x.2}
-  let rk : P → Section34SimplexIndex 𝒦 3 → ℕ := fun p s =>
+  let P := {x : (SimplexIndex 𝒦 3 → Set M₂) × (SimplexIndex 𝒦 3 → Set M₂) //
+    FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd x.1 x.2}
+  let rk : P → SimplexIndex 𝒦 3 → ℕ := fun p s =>
     section34FaceBallRank tgtV tgtEBd p.1.2 s
   let r : P → P → Prop := fun p q => ∀ s,
     (q.1.1 s = p.1.1 s ∧ q.1.2 s = p.1.2 s) ∨ rk q s < rk p s
-  have hrk : ∀ (p q : P) (s : Section34SimplexIndex 𝒦 3), p.1.2 s = q.1.2 s → rk p s = rk q s :=
+  have hrk : ∀ (p q : P) (s : SimplexIndex 𝒦 3), p.1.2 s = q.1.2 s → rk p s = rk q s :=
     fun p q s hs => section34FaceBallRank_congr hs
   have htrans : ∀ {a b d : P}, r a b → r b d → r a d := by
     intro a b d hab hbd s
@@ -64,9 +64,9 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
         (wellFounded_lt (α := ℕ)).has_min ((fun p => rk p s) '' c) (hce.image _)
       exact ⟨p, hp, fun q hq => not_lt.mp (hn _ ⟨q, hq, rfl⟩)⟩
     choose pm hpm hpmin using hmin
-    obtain ⟨ub1, hub1⟩ : ∃ f : Section34SimplexIndex 𝒦 3 → Set M₂,
+    obtain ⟨ub1, hub1⟩ : ∃ f : SimplexIndex 𝒦 3 → Set M₂,
         ∀ s, f s = (pm s).1.1 s := ⟨_, fun _ => rfl⟩
-    obtain ⟨ub2, hub2⟩ : ∃ f : Section34SimplexIndex 𝒦 3 → Set M₂,
+    obtain ⟨ub2, hub2⟩ : ∃ f : SimplexIndex 𝒦 3 → Set M₂,
         ∀ s, f s = (pm s).1.2 s := ⟨_, fun _ => rfl⟩
     have hprop : ∀ p ∈ c, ∀ q ∈ c, ∀ s, (p.1.1 s = ub1 s ∧ p.1.2 s = ub2 s) → r p q →
         (q.1.1 s = ub1 s ∧ q.1.2 s = ub2 s) := by
@@ -77,7 +77,7 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
         exact absurd (hpmin s q hq) (not_le.mpr (h3.trans_eq hps))
     have hpmub : ∀ s, (pm s).1.1 s = ub1 s ∧ (pm s).1.2 s = ub2 s :=
       fun s => ⟨(hub1 s).symm, (hub2 s).symm⟩
-    have hloc : ∀ F : Finset (Section34SimplexIndex 𝒦 3),
+    have hloc : ∀ F : Finset (SimplexIndex 𝒦 3),
         ∃ q ∈ c, ∀ s ∈ F, q.1.1 s = ub1 s ∧ q.1.2 s = ub2 s := by
       intro F
       induction F using Finset.induction_on with
@@ -103,11 +103,11 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
           · rw [hsa]
             exact hprop (pm a) (hpm a) q hq a (hpmub a) hr
           · exact hqF s hs
-    have hget : ∀ F : Finset (Section34SimplexIndex 𝒦 3),
+    have hget : ∀ F : Finset (SimplexIndex 𝒦 3),
         ∃ q : P, ∀ s ∈ F, q.1.1 s = ub1 s ∧ q.1.2 s = ub2 s := fun F => by
       obtain ⟨q, -, hq⟩ := hloc F
       exact ⟨q, hq⟩
-    have hinvub : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd ub1 ub2 := by
+    have hinvub : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd ub1 ub2 := by
       obtain ⟨q₀, -⟩ := hget ∅
       obtain ⟨-, -, -, -, -, -, -, -, -, -, hext₀, -⟩ := q₀.2
       refine ⟨fun s => ?_, fun s => ?_, fun s w hsw => ?_, fun s s' hss' => ?_, fun s => ?_,
@@ -194,42 +194,42 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
   · exact lt_asymm hlt h1
 
 theorem exists_section34TerminalFaceBalls
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcomp : ∀ (g gBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3),
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcomp : ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) g gBd →
-      Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+      Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
         (section34SplitDiskImage src f₁) g gBd s →
-      ∃ g' gBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-        Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+      ∃ g' gBd' : SimplexIndex 𝒦 3 → Set M₂,
+        FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
           (section34SplitDiskImage srcBd f₁) g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
         section34FaceBallRank (section34VertexBallImage src f₁)
             (section34SplitDiskImage srcBd f₁) gBd' s <
           section34FaceBallRank (section34VertexBallImage src f₁)
             (section34SplitDiskImage srcBd f₁) gBd s)
-    (hslide : ∀ (g gBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3),
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hslide : ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) g gBd →
-      Section34BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
+      BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
         (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
         (section34SplitDiskImage srcBd f₁) gBd s →
-      ∃ g' gBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-        Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+      ∃ g' gBd' : SimplexIndex 𝒦 3 → Set M₂,
+        FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
           (section34SplitDiskImage srcBd f₁) g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
         section34FaceBallRank (section34VertexBallImage src f₁)
             (section34SplitDiskImage srcBd f₁) gBd' s <
           section34FaceBallRank (section34VertexBallImage src f₁)
             (section34SplitDiskImage srcBd f₁) gBd s) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
-      (∀ s, ¬ Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+      (∀ s, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
         (section34SplitDiskImage src f₁) fbl' fblBd' s) ∧
-      ∀ s, ¬ Section34BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
+      ∀ s, ¬ BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
         (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
         (section34SplitDiskImage srcBd f₁) fblBd' s := by
   obtain ⟨fbl', fblBd', hinv', hmax⟩ := exists_section34FaceBallInvariants_forall_not_rank_lt hinv

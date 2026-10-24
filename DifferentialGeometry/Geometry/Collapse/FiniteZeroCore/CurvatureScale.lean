@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
 
 set_option autoImplicit false
 
@@ -40,30 +41,9 @@ theorem le_inv_sq_curvatureScale {L ε : ℝ} (hε : 0 ≤ ε) (hH : 0 < curvatu
 theorem exists_curvature_scale_of_tendsto {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop)
     (hε0 : ∀ i, 0 ≤ ε i) (hε : Tendsto ε atTop (𝓝 0)) :
     ∃ Hs : ℕ → ℝ, Tendsto Hs atTop atTop ∧ (∀ i, Hs i ≤ L i) ∧
-      ∀ i, 0 < Hs i → ε i ≤ (Hs i ^ 2)⁻¹ := by
-  refine ⟨fun i => curvatureScale (L i) (ε i), ?_, fun i => curvatureScale_le _ _,
-    fun i hi => le_inv_sq_curvatureScale (hε0 i) hi⟩
-  rw [tendsto_atTop]
-  intro b
-  set K : ℝ := max b 1 with hK
-  have hKpos : 0 < K := lt_of_lt_of_le one_pos (le_max_right b 1)
-  have hsmall : ∀ᶠ i in atTop, ε i < (K ^ 2)⁻¹ :=
-    hε (gt_mem_nhds (inv_pos.mpr (pow_pos hKpos 2)))
-  filter_upwards [tendsto_atTop.mp hL K, hsmall] with i hLi hεi
-  refine le_trans (le_max_left b 1) ?_
-  change K ≤ curvatureScale (L i) (ε i)
-  unfold curvatureScale
-  split_ifs with h0
-  · exact hLi
-  · refine le_min hLi ?_
-    have hεpos : 0 < ε i := lt_of_le_of_ne (hε0 i) (Ne.symm h0)
-    have hs : 0 < Real.sqrt (ε i) := Real.sqrt_pos.mpr hεpos
-    have hsK : Real.sqrt (ε i) < K⁻¹ := by
-      rw [show K⁻¹ = Real.sqrt ((K ^ 2)⁻¹) by
-        rw [Real.sqrt_inv, Real.sqrt_sq hKpos.le]]
-      exact Real.sqrt_lt_sqrt (hε0 i) hεi
-    rw [le_inv_comm₀ hKpos hs]
-    exact hsK.le
+      ∀ i, 0 < Hs i → ε i ≤ (Hs i ^ 2)⁻¹ :=
+  DifferentialGeometry.Analysis.exists_tendsto_atTop_le_and_inv_sq_le
+    (l := atTop) hL hε0 hε
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

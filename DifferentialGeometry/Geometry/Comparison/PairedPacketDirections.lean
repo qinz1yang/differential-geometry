@@ -38,13 +38,13 @@ theorem exists_endpoint_representatives_of_complete_local_comparison
       (dist_pos.mpr (ha j))] at h
     exact h
 
-theorem PairedComparisonPacket.exists_directions_of_complete_local_comparison
+theorem PairedAngleComparison.exists_directions_of_complete_local_comparison
     {X ι : Type*} [MetricSpace X] [CompleteSpace X]
     (hsegments : ∀ x y : X, ∃ σ : Icc (0 : ℝ) (dist x y) → X,
       Isometry σ ∧ σ ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = x ∧
         σ ⟨dist x y, ⟨dist_nonneg, le_rfl⟩⟩ = y)
     (hlocal : ∀ z : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison 1 Ω ∧ z ∈ Ω)
-    {q : X} {a b : ι → X} {δ : ℝ} (hpacket : PairedComparisonPacket δ {q} a b)
+    {q : X} {a b : ι → X} {δ : ℝ} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : δ < Real.pi / 2) :
     letI : HasAnglesAt q := by
       obtain ⟨Ω, hΩ, hcomp, hqΩ⟩ := hlocal q

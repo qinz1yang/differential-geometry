@@ -19,7 +19,7 @@ structure TorusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) where
   carrier : CompactCarrier.{u}
   components : carrier.Components
   boundary : TorusGluing carrier
-  reconstructionAtlas : SmoothAssembly boundary
+  reconstructionAtlas : Smooth boundary
   reconstruction : reconstructionAtlas.Reconstruction M
   leftPiece : Fin boundary.count → Fin components.count
   rightPiece : Fin boundary.count → Fin components.count

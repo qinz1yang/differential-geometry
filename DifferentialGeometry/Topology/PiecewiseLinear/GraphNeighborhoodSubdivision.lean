@@ -64,15 +64,15 @@ theorem exists_graph_subdivision_with_finite_carrier_assignment
     (hΓW : graphSkeletonSpace 𝒦 ⊆ W)
     (O : ι → Set M) (hO : ∀ i, IsOpen (O i)) (hcover : U ⊆ ⋃ i, O i) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
-      (∀ s ∈ 𝒦'.complex.faces, ∃ i, Section34CarrierSupport 𝒦' s ⊆ O i) ∧
+      (∀ s ∈ 𝒦'.complex.faces, ∃ i, CarrierSupport 𝒦' s ⊆ O i) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, Section34CarrierSupport 𝒦' w.1 ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, CarrierSupport 𝒦' w.1 ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
-      ∀ w : Section34VertexIndex 𝒦 𝒦', Section34CarrierSupport 𝒦' w.1 ⊆ W := by
+      ∀ w : VertexIndex 𝒦 𝒦', CarrierSupport 𝒦' w.1 ⊆ W := by
   classical
   let V : Bool → Set M := fun b => if b then W else U \ graphSkeletonSpace 𝒦
   have hV : ∀ b, IsOpen (V b) := by
@@ -99,7 +99,7 @@ theorem exists_graph_subdivision_with_finite_carrier_assignment
     · obtain ⟨v, hv⟩ := 𝒦'.complex.nonempty_of_mem_faces w.2.1
       have hbody : 𝒦'.map v ∈ simplexBody 𝒦' w.1 :=
         mem_image_of_mem _ (subset_convexHull ℝ _ hv)
-      have hsup : 𝒦'.map v ∈ Section34CarrierSupport 𝒦' w.1 :=
+      have hsup : 𝒦'.map v ∈ CarrierSupport 𝒦' w.1 :=
         mem_iUnion₂.mpr ⟨v, hv, mem_iUnion₂.mpr ⟨w.1, ⟨w.2.1, hv⟩, hbody⟩⟩
       exact False.elim ((hi hsup).1.2 (w.2.2.2 hbody))
     · exact hi.trans inter_subset_left

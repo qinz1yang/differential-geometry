@@ -54,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
 
-theorem image_interior_mem_nhds_CPA2 (hE : Module.finrank ℝ E = 3) {e : M → N}
+theorem image_interior_mem_nhds (hE : Module.finrank ℝ E = 3) {e : M → N}
     (he : Continuous e) (hinj : Injective e) {x : M} (hx : I.IsInteriorPoint x) :
     e '' (I.interior M) ∈ 𝓝 (e x) := by
   let φ := chartAt H x
@@ -114,15 +114,15 @@ theorem image_interior_mem_nhds_CPA2 (hE : Module.finrank ℝ E = 3) {e : M → 
     rw [I.left_inv, φ.left_inv hxφ]
   exact Filter.mem_of_superset (hopen.mem_nhds hxmem) hrange
 
-theorem isOpen_image_interior_CPA2 (hE : Module.finrank ℝ E = 3) {e : M → N}
+theorem isOpen_image_interior (hE : Module.finrank ℝ E = 3) {e : M → N}
     (he : Continuous e) (hinj : Injective e) : IsOpen (e '' (I.interior M)) := by
   rw [isOpen_iff_mem_nhds]
   rintro _ ⟨x, hx, rfl⟩
-  exact image_interior_mem_nhds_CPA2 I hE he hinj hx
+  exact image_interior_mem_nhds I hE he hinj hx
 
 end Open
 
-theorem hasInvarianceOfDomain_of_equiv_CPA2 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem hasInvarianceOfDomain_of_equiv {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [DifferentialGeometry.Topology.HasInvarianceOfDomain F]
     (L : E ≃L[ℝ] F) : DifferentialGeometry.Topology.HasInvarianceOfDomain E := by
   refine ⟨fun {x s f} hCont hs hsub => ?_⟩

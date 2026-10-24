@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,9 +20,8 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open private quality_prefix_stage quality_common_prefix_open_stage
-  PreparedSpatialChain.quality_state_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
+open private quality_common_prefix_open_stage PreparedSpatialChain.quality_state_prefix from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
 open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 open private derivative_bound_of_translated_germ from
@@ -26,7 +29,7 @@ open private derivative_bound_of_translated_germ from
 open private own_threshold_native_tail_stageMetric from
  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 
-theorem qcan_le_threshold_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem qcan_le_threshold {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
     (L : PreparedSpatialState pBase C P g E B) :
     L.prepared.qcan ≤ L.prepared.Qall ∧ L.prepared.Qall ≤ (L.radius ^ 2)⁻¹ := by
@@ -36,7 +39,7 @@ theorem qcan_le_threshold_C12X {pBase : CutoffParameters} {C : ClosedBirthConsta
   rw [L.prepared.Qall_eq]
   exact le_max_left _ _
 
-theorem exists_band_C12X (s : ℝ) (hs : 0 ≤ s) :
+theorem exists_band (s : ℝ) (hs : 0 ≤ s) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ s ∧ s < (3 : ℝ) ^ m := by
   classical
   have hex : ∃ m : ℕ, s < (3 : ℝ) ^ m :=
@@ -49,7 +52,7 @@ theorem exists_band_C12X (s : ℝ) (hs : 0 ≤ s) :
   | zero => exact hs
   | succ k => exact le_of_not_gt (hmin k (Nat.lt_succ_self k))
 
-theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan_C12X
+theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
@@ -92,7 +95,7 @@ theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan_
   rw [hTime] at hstrict
   linarith
 
-theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X
+theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
@@ -180,7 +183,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X
   have hscalarJ : L.prepared.qcan < fJ v := by
     rw [← hGerm.eq_of_nhds]
     exact hQm.trans_lt hscalar
-  have hbound := (W m).time_derivative_on_old_native_tail_at_qcan_C12X
+  have hbound := (W m).time_derivative_on_old_native_tail_at_qcan
     (S.successor m) (hshift m) (hoffset m) k hk z v ⟨hvk.1.le, hvk.2⟩ hscalarJ hvk.1
   change |derivWithin f (Iic (v : ℝ)) v| ≤ C.Ctime * f v ^ 2
   rw [hGerm.derivWithin_eq_of_nhds, hGerm.eq_of_nhds]
@@ -192,7 +195,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.Surgery
 
-def TimeDerivativeSupplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+def TimeDerivativeSupplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0) : Prop :=
   (∀ n (j : Fin (F.tower.history n).eventCount)
       (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ),
@@ -213,19 +216,19 @@ def TimeDerivativeSupplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem timeDerivativeSupply_of_at_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q ρ : ℝ → ℝ} {Ctime : ℝ≥0}
-    (h : TimeDerivativeSupplyAt_C12X F Q Ctime) (hle : ∀ t, Q t ≤ (ρ t ^ 2)⁻¹) :
-    TimeDerivativeSupply_C11E F ρ Ctime :=
+    (h : TimeDerivativeSupplyAt F Q Ctime) (hle : ∀ t, Q t ≤ (ρ t ^ 2)⁻¹) :
+    TimeDerivativeSupply F ρ Ctime :=
   ⟨fun n j y t ht hR => h.1 n j y t ht ((hle t).trans_lt hR),
     fun n hh y t ht hR => h.2 n hh y t ht ((hle t).trans_lt hR)⟩
 
-theorem eventSlabsDerivative_of_supplyAt_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventSlabsDerivative_of_supplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q : ℝ → ℝ} {Ctime : ℝ≥0}
-    (h : TimeDerivativeSupplyAt_C12X F Q Ctime) (n : ℕ) (c : ℝ) (hc : ∀ t, Q t ≤ c)
+    (h : TimeDerivativeSupplyAt F Q Ctime) (n : ℕ) (c : ℝ) (hc : ∀ t, Q t ≤ c)
     (k : Fin ((F.tower.history n).eventCount + 1)) :
     (F.tower.history n).EventSlabsDerivative Ctime c k :=
   fun j _ y t ht hR => h.1 n j y t ht ((hc t).trans_lt hR)
 
-theorem timeDerivativeSupplyAt_of_diagonal_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupplyAt_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Q : ℝ → ℝ) (Ctime : ℝ≥0)
     (hdiag : ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
@@ -237,7 +240,7 @@ theorem timeDerivativeSupplyAt_of_diagonal_C12X {P : OrientedThreeStage.{u}} {g 
         ((F.tower.history n).toHistory.activeStage v) t) z) (Iic (v : ℝ)) v| ≤
         Ctime * metricScalarAt ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage v) v) z ^ 2) :
-    TimeDerivativeSupplyAt_C12X F Q Ctime := by
+    TimeDerivativeSupplyAt F Q Ctime := by
   constructor
   · intro n j y t ht hR
     let H : ObservedHistory.{u} := (F.tower.history n).toHistory
@@ -278,7 +281,7 @@ theorem timeDerivativeSupplyAt_of_diagonal_C12X {P : OrientedThreeStage.{u}} {g 
     simp only [ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
     exact hmain hR
 
-theorem timeDerivativeSupply_of_astra_threshold_C12X {pBase : CutoffParameters}
+theorem timeDerivativeSupply_of_astra_threshold {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -290,12 +293,12 @@ theorem timeDerivativeSupply_of_astra_threshold_C12X {pBase : CutoffParameters}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (Q : ℝ → ℝ)
     (hQ : ∀ v : ℝ, 0 ≤ v → ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ Q v) :
-    TimeDerivativeSupplyAt_C12X F Q C.Ctime :=
-  timeDerivativeSupplyAt_of_diagonal_C12X F Q C.Ctime
-    (PreparedSpatialChain.scalar_time_derivative_at_native_threshold_C12X S εcut Dcut mcut W
+    TimeDerivativeSupplyAt F Q C.Ctime :=
+  timeDerivativeSupplyAt_of_diagonal F Q C.Ctime
+    (PreparedSpatialChain.scalar_time_derivative_at_native_threshold S εcut Dcut mcut W
       hshift hoffset F hTower Q hQ)
 
-theorem timeDerivativeSupply_of_astra_const_threshold_C12X {pBase : CutoffParameters}
+theorem timeDerivativeSupply_of_astra_const_threshold {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -306,10 +309,10 @@ theorem timeDerivativeSupply_of_astra_const_threshold_C12X {pBase : CutoffParame
     (hoffset : ∀ m, (S.state (m + 1)).offset = (S.state m).history.eventCount)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (c : ℝ)
     (hc : ∀ m, (S.state m).prepared.qcan ≤ c) :
-    TimeDerivativeSupplyAt_C12X F (fun _ => c) C.Ctime :=
-  timeDerivativeSupply_of_astra_threshold_C12X S εcut Dcut mcut W hshift hoffset F hTower
+    TimeDerivativeSupplyAt F (fun _ => c) C.Ctime :=
+  timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F hTower
     (fun _ => c) fun v hv => by
-      obtain ⟨m, h1, h2⟩ := exists_band_C12X v hv
+      obtain ⟨m, h1, h2⟩ := exists_band v hv
       exact ⟨m, h1, h2, hc m⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

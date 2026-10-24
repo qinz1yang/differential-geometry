@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem tangentTwoJacobian_eq_zero_of_dependent_AREA (g : SmoothRiemannianMetric I M) {x : M}
+theorem tangentTwoJacobian_eq_zero_of_dependent (g : SmoothRiemannianMetric I M) {x : M}
     (p q : TangentSpace I x) (a b : ℝ) (h : a • p + b • q = 0) (hab : a ≠ 0 ∨ b ≠ 0) :
     tangentTwoJacobian g p q = 0 := by
   by_cases hb : b = 0
@@ -42,12 +42,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-theorem lipschitzWith_affine_AREA (A : ℂ →L[ℝ] ℂ) (b : ℂ) :
+theorem lipschitzWith_affine (A : ℂ →L[ℝ] ℂ) (b : ℂ) :
     LipschitzWith ‖A‖₊ (fun z => A z + b) := by
   intro x y
   simpa only [edist_add_right] using A.lipschitzWith x y
 
-theorem exists_lower_bound_affine_AREA {A : ℂ →L[ℝ] ℂ} (hA : Function.Injective A) (b : ℂ) :
+theorem exists_lower_bound_affine {A : ℂ →L[ℝ] ℂ} (hA : Function.Injective A) (b : ℂ) :
     ∃ L : ℝ≥0, ∀ x y : ℂ, edist x y ≤ (L : ℝ≥0∞) * edist (A x + b) (A y + b) := by
   obtain ⟨L, -, hL⟩ := (LinearMap.injective_iff_antilipschitz A.toLinearMap).mp hA
   refine ⟨L, fun x y => ?_⟩
@@ -55,18 +55,18 @@ theorem exists_lower_bound_affine_AREA {A : ℂ →L[ℝ] ℂ} (hA : Function.In
   rw [edist_add_right]
   exact h
 
-theorem area_affine_cell_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem area_affine_cell (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
     {Λ : ℂ → ℂ} {s : Set ℂ} (hs : IsOpen s) {A : ℂ →L[ℝ] ℂ} {b : ℂ}
     (hΛ : EqOn Λ (fun z => A z + b) s) (hA : Function.Injective A) :
     riemannianArea g (V ∘ Λ) s = riemannianArea g V (Λ '' s) := by
-  obtain ⟨L, hL⟩ := exists_lower_bound_affine_AREA hA b
+  obtain ⟨L, hL⟩ := exists_lower_bound_affine hA b
   calc
     riemannianArea g (V ∘ Λ) s = riemannianArea g (V ∘ fun z => A z + b) s :=
       riemannianArea_congr_on_open g hs (fun z hz => by simp only [Function.comp_apply, hΛ hz])
     _ = riemannianArea g V ((fun z => A z + b) '' s) :=
-      riemannianArea_precomp_on g hV hs (lipschitzWith_affine_AREA A b).lipschitzOnWith
+      riemannianArea_precomp_on g hV hs (lipschitzWith_affine A b).lipschitzOnWith
         (fun x _ y _ => hL x y)
     _ = riemannianArea g V (Λ '' s) := by rw [hΛ.image_eq]
 
@@ -77,7 +77,7 @@ section Degenerate2
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem riemannianAreaDensity_comp_degenerate_affine_AREA
+theorem riemannianAreaDensity_comp_degenerate_affine
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M} {A : ℂ →L[ℝ] ℂ} (b : ℂ)
     (hA : ¬ Function.Injective A) (z : ℂ) :
     riemannianAreaDensity g (V ∘ fun w => A w + b) z = 0 := by
@@ -123,20 +123,20 @@ theorem riemannianAreaDensity_comp_degenerate_affine_AREA
     congr 1
     simp [Complex.real_smul, Complex.re_add_im]
   unfold riemannianAreaDensity
-  refine tangentTwoJacobian_eq_zero_of_dependent_AREA g (B 1) (B Complex.I) v.re v.im ?_ ?_
+  refine tangentTwoJacobian_eq_zero_of_dependent g (B 1) (B Complex.I) v.re v.im ?_ ?_
   · rw [← hv v]
     exact hB
   · by_contra hcon
     push Not at hcon
     exact hv0 (Complex.ext (by simpa using hcon.1) (by simpa using hcon.2))
 
-theorem area_affine_cell_degenerate_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
+theorem area_affine_cell_degenerate (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {V : ℂ → M}
     {Λ : ℂ → ℂ} {s : Set ℂ} (hs : IsOpen s) {A : ℂ →L[ℝ] ℂ} {b : ℂ}
     (hΛ : EqOn Λ (fun z => A z + b) s) (hA : ¬ Function.Injective A) :
     riemannianArea g (V ∘ Λ) s = 0 := by
   refine setIntegral_eq_zero_of_forall_eq_zero fun z hz => ?_
   rw [riemannianAreaDensity_congr g (u := V ∘ Λ) (v := V ∘ fun w => A w + b) ?_]
-  · exact riemannianAreaDensity_comp_degenerate_affine_AREA g b hA z
+  · exact riemannianAreaDensity_comp_degenerate_affine g b hA z
   · filter_upwards [hs.mem_nhds hz] with w hw
     simp only [Function.comp_apply, hΛ hw]
 
@@ -149,7 +149,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T3Space M]
 
 open scoped Classical in
-theorem area_piecewise_affine_cells_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem area_piecewise_affine_cells (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
     {ι : Type*} [Fintype ι] {P : Set ℂ} (hP : volume P ≠ ⊤) (s : ι → Set ℂ)
@@ -163,9 +163,9 @@ theorem area_piecewise_affine_cells_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E
   have hLip (i : ι) : LipschitzOnWith ‖A i‖₊ Λ (s i) := by
     intro x hx y hy
     rw [hΛ i hx, hΛ i hy]
-    exact lipschitzWith_affine_AREA (A i) (b i) x y
+    exact lipschitzWith_affine (A i) (b i) x y
   have hcellInt (i : ι) : IntegrableOn (riemannianAreaDensity g (V ∘ Λ)) (s i) :=
-    integrableOn_density_comp_lipschitzOn_AREA g hV (hs i) (hLip i)
+    integrableOn_density_comp_lipschitzOn g hV (hs i) (hLip i)
       (ne_top_of_le_ne_top hP (measure_mono (hsP i)))
   have hUnion : IntegrableOn (riemannianAreaDensity g (V ∘ Λ)) (⋃ i, s i) :=
     integrableOn_finite_iUnion.mpr hcellInt
@@ -179,13 +179,13 @@ theorem area_piecewise_affine_cells_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hA : Function.Injective (A i)
       · simp only [hA, ↓reduceIte]
-        exact area_affine_cell_AREA g hV (hs i) (hΛ i) hA
+        exact area_affine_cell g hV (hs i) (hΛ i) hA
       · simp only [hA, ↓reduceIte]
-        exact area_affine_cell_degenerate_AREA g (hs i) (hΛ i) hA
+        exact area_affine_cell_degenerate g (hs i) (hΛ i) hA
     _ = _ := (Finset.sum_filter _ _).symm
 
 open scoped Classical in
-theorem area_piecewise_affine_cells_multiplicity_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem area_piecewise_affine_cells_multiplicity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {V : ℂ → M} {C : ℝ≥0}
     (hV : ∀ x y, riemannianEDistOf g (V x) (V y) ≤ (C : ℝ≥0∞) * edist x y)
     {ι : Type*} [Fintype ι] {P : Set ℂ} (hP : volume P ≠ ⊤) (s : ι → Set ℂ)
@@ -198,7 +198,7 @@ theorem area_piecewise_affine_cells_multiplicity_AREA (g : SmoothRiemannianMetri
     riemannianArea g (V ∘ Λ) P =
       ∑ k, ((Finset.univ.filter fun i => Function.Injective (A i) ∧ σ i = k).card : ℝ) *
         riemannianArea g V (τ k) := by
-  rw [(area_piecewise_affine_cells_AREA g hV hP s hs hsP hsdisj hcover A b hΛ).2]
+  rw [(area_piecewise_affine_cells g hV hP s hs hsP hsdisj hcover A b hΛ).2]
   have hcell : ∀ i ∈ Finset.univ.filter (fun i => Function.Injective (A i)),
       riemannianArea g V (Λ '' s i) = riemannianArea g V (τ (σ i)) := fun i hi =>
     setIntegral_congr_set (hmatch i (Finset.mem_filter.mp hi).2)

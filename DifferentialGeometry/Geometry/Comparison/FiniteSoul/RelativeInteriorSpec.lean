@@ -169,8 +169,7 @@ theorem subset_closure_maxSliceLocusOfOrder
   have hzC : z ∈ C := maxSliceLocusOfOrder_subset hzZ
   intro x hx
   rcases eq_or_ne (Module.finrank ℝ E) 0 with hE | hE
-  ·
-    apply subset_closure
+  · apply subset_closure
     refine subset_maxSliceLocusOfOrder (singleton_subset_iff.2 hx) ?_ rfl
     have h0 : maxSliceDimOfOrder I (r : ℕ∞ω) C = 0 :=
       Nat.eq_zero_of_le_zero ((maxSliceDimOfOrder_le C).trans hE.le)

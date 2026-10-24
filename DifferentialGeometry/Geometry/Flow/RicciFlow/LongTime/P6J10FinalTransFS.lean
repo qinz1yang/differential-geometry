@@ -18,7 +18,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem ballScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem ballScalar (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -32,15 +32,15 @@ theorem ballScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) 
       metricScalarAt (E.stageMetric (E.activeStage τ) τ) z ≤ B := by
   subst hE
   intro z hz
-  have hAτ := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+  have hAτ := K.activeStage hfin hT hTs τ τ' hττ
   let z' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hAτ) z
   have hzz : HEq z z' := (cast_heq _ _).symm
   have hz' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p z p' z' hp hzz ρ hz
-  rw [ObservedHistory.scalar_eq_final_P6JAH K hfin hT hTs τ τ' hττ z z' hzz]
+  rw [ObservedHistory.metricScalarAt_eq_of_finalExtension K hfin hT hTs τ τ' hττ z z' hzz]
   exact h z' hz'
 
-theorem traceScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem traceScalar (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -65,7 +65,7 @@ theorem traceScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon)
           (Bt.point (E.activeStage w) le_rfl (E.activeStage_mono hwt)) ≤ B := by
   subst hE
   intro x hx w hw hwt Bt
-  have hAτ := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+  have hAτ := K.activeStage hfin hT hTs τ τ' hττ
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hAτ) x
   have hxx : HEq x x' := (cast_heq _ _).symm
@@ -75,11 +75,11 @@ theorem traceScalar_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     change (w : ℝ) = τ' - δ
     rw [← hττ]
     exact hw
-  have hres := K.forall_trace_final_P6M hfin hT hTs τ w hwt τ' w' hττ rfl x x' hxx
+  have hres := K.forall_trace hfin hT hTs τ w hwt τ' w' hττ rfl x x' hxx
     (fun m z => metricScalarAt (K.toHistory.stageMetric m w) z ≤ B)
     (fun hvτ' tr' => h x' hx' w' hw' hvτ' tr') Bt
   refine le_of_eq_of_le ?_ hres
-  exact congrArg (fun g => metricScalarAt g _) (K.stageMetric_final_P6M hfin hT hTs _ _)
+  exact congrArg (fun g => metricScalarAt g _) (K.stageMetric hfin hT hTs _ _)
 
 private theorem rm_sq_bound_of_stage_eq_final_FS {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
@@ -120,7 +120,7 @@ private theorem isTracedRegion_of_stage_index_final_FS (H : ObservedHistory.{u})
   obtain ⟨B, hobs, hseam⟩ := htrace x hx
   exact ⟨B.restrictFirst hfirst (H.activeStage_mono hat), hobs, fun i hi hil => hseam i hi hil⟩
 
-theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem isTracedRegion_KtoE (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {ρ δ C : ℝ} :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -139,16 +139,16 @@ theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.
     rw [hττ]
     exact ha'
   have hAτ : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage_final_P6M hfin hT hTs τ τ' hττ
+      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
   have hAa : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage a)
-      (K.toHistory.activeStage a') := K.activeStage_final_P6M hfin hT hTs a a' rfl
+      (K.toHistory.activeStage a') := K.activeStage hfin hT hTs a a' rfl
   refine isTracedRegion_of_stage_index_final_FS E τ (K.toHistory.activeStage τ') hAτ p' p
     hp.symm hρ hδ a hat ha (K.toHistory.activeStage a') hAa.symm.le
     (K.toHistory.activeStage_mono hat') ?_
   intro x hx
   have hm : E.stageMetric (K.toHistory.activeStage τ') τ =
       K.toHistory.stageMetric (K.toHistory.activeStage τ') τ :=
-    K.stageMetric_final_P6M hfin hT hTs _ _
+    K.stageMetric hfin hT hTs _ _
   have hxK : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
       p' ρ := by
     rw [hm, hττ] at hx
@@ -158,12 +158,12 @@ theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.
   · intro v hav hvt
     let vK : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, v.2.1, v.2.2.trans hTs.le⟩
     have hAv : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage v)
-        (K.toHistory.activeStage vK) := K.activeStage_final_P6M hfin hT hTs v vK rfl
+        (K.toHistory.activeStage vK) := K.activeStage hfin hT hTs v vK rfl
     have hav' : a' ≤ vK := show (a' : ℝ) ≤ v from hav
     have hvt' : vK ≤ τ' := show (v : ℝ) ≤ τ' by rw [← hττ]; exact hvt
     have hb := hA1 vK hav' hvt'
     have hmv : E.stageMetric (E.activeStage v) v =
-        K.toHistory.stageMetric (E.activeStage v) v := K.stageMetric_final_P6M hfin hT hTs _ _
+        K.toHistory.stageMetric (E.activeStage v) v := K.stageMetric hfin hT hTs _ _
     rw [hmv]
     exact rm_sq_bound_of_stage_eq_final_FS A' (m' := K.toHistory.activeStage vK)
       (m := E.activeStage v) hAv.symm _ _ (K.toHistory.activeStage_mono hav')
@@ -171,7 +171,7 @@ theorem isTracedRegion_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.
   · intro i hi hil
     exact hA2 i (hAa.symm.le.trans hi) hil
 
-theorem isTracedRegion'_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem isTracedRegion'_KtoE (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E = ((K.prefixAt (Fin.last K.eventCount)).extendAt
       (K.prefixAt_time_last _) ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -180,7 +180,7 @@ theorem isTracedRegion'_KtoE_final_FS (hfin : K.time (Fin.last K.eventCount) < K
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : K.toHistory.isTracedRegion τ' p' ρ δ C) : E.isTracedRegion τ p ρ δ C := by
   subst hE
-  exact K.isTracedRegion_KtoE_final_FS hfin hT hTs τ τ' hττ p p' hp h
+  exact K.isTracedRegion_KtoE hfin hT hTs τ τ' hττ p p' hp h
 
 end RetainedCoreHistory
 
@@ -192,7 +192,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem depthExtendable_KtoE_final_FS
+theorem depthExtendable_KtoE
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -204,11 +204,11 @@ theorem depthExtendable_KtoE_final_FS
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩
   filter_upwards [hev] with i hi
-  exact (K (ψ i)).isTracedRegion'_KtoE_final_FS ((htl (ψ i)).trans (htK (ψ i))) (htl (ψ i))
+  exact (K (ψ i)).isTracedRegion'_KtoE ((htl (ψ i)).trans (htK (ψ i))) (htl (ψ i))
     (htK (ψ i)) (Hs (ψ i)) (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i))
     (hys (ψ i)) hi
 
-theorem hsurvive_K_of_final_FS
+theorem exists_isTracedRegion_of_lastSlab_extension
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -232,12 +232,12 @@ theorem hsurvive_K_of_final_FS
   refine ⟨Kc, hKc, ?_⟩
   filter_upwards [hev] with n hn
   intro hball
-  exact (K n).isTracedRegion'_final_P6M ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
+  exact (K n).isTracedRegion' ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n)
-    (hn ((K n).ballScalar_final_FS ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
+    (hn ((K n).ballScalar ((htl n).trans (htK n)) (htl n) (htK n) (Hs n) (hHs n) (ts n)
       (σ n) (hσ n) (ys n) (y n) (hys n) _ _ hball))
 
-theorem hextend_K_of_final_FS
+theorem depthExtendable_add_of_lastSlab_extension
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
@@ -279,13 +279,13 @@ theorem hextend_K_of_final_FS
       DepthExtendable (fun n => (K n).toHistory) σ y R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) := by
   intro σs hσs Tstar M hT hM hext hanc
-  refine depthExtendable_final_P6M hHs hσ hys
-    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => depthExtendable_KtoE_final_FS hHs hσ hys
+  refine depthExtendable hHs hσ hys
+    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => depthExtendable_KtoE hHs hσ hys
       (hext T hT0 hTl)) ?_)
   intro T' h1 h2 A hA
   filter_upwards [hanc T' h1 h2 A hA] with i hi
   have hσi := hσ (σs i)
-  refine (K (σs i)).traceScalar_final_FS ((htl (σs i)).trans (htK (σs i))) (htl (σs i))
+  refine (K (σs i)).traceScalar ((htl (σs i)).trans (htK (σs i))) (htl (σs i))
     (htK (σs i)) (Hs (σs i)) (hHs (σs i)) (ts (σs i)) (σ (σs i)) hσi (ys (σs i)) (y (σs i))
     (hys (σs i)) _ (T' / R (σs i)) _ ?_
   intro x' hx' w' hw' hwt' Bt'

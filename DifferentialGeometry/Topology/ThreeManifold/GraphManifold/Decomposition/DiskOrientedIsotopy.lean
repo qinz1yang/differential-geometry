@@ -15,10 +15,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsOriented_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsOriented : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothOriented_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothOriented : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 attribute [local instance] finrank_real_complex_fact'
@@ -27,7 +27,7 @@ attribute [local instance] finrank_real_complex_fact'
 
 local notation "𝔸" => Complex.orthonormalBasisOneI.repr
 
-local instance closedCellPreconnectedOriented_D2S1C : PreconnectedSpace (ClosedCell 2) :=
+local instance closedCellPreconnectedOriented : PreconnectedSpace (ClosedCell 2) :=
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
 
 theorem surjective_of_continuous_of_map_add_one {h : ℝ → ℝ} (hc : Continuous h)

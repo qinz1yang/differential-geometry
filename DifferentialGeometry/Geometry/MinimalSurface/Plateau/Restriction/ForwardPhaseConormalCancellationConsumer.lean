@@ -17,9 +17,9 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
-namespace DifferentialGeometry.Geometry.IMS03ConsumerAudit
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-theorem actual_morrey_forward_phase_conormal_cancellation
+theorem morrey_forward_phase_conormal_cancellation
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -142,4 +142,4 @@ theorem actual_morrey_forward_phase_conormal_cancellation
     hsection.2.1 (fun _ hz => hmapsOuter (hopenClosed hz)) hbijSection hbijOuterM
     hUAlt hUOuter hiAlt hiOuter heqAlt heqOuter
 
-end DifferentialGeometry.Geometry.IMS03ConsumerAudit
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

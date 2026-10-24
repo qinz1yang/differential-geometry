@@ -112,7 +112,7 @@ theorem shellChart_image_subset (j : Fin 2) :
     (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2).isPreconnected.image _
       ((X.shellChart j).contMDiffOn.continuousOn.mono (X.closedBall_subset_shellChart_source j))
   refine hconn.subset_isClopen (isClopen_componentsPiece DQ _) ⟨X.shellChart j x, ⟨x, ?_, rfl⟩, ?_⟩
-  · exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by norm_num)) hx
+  · exact Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hx
   · rw [hxe]
     exact X.cap_mem_spherePiece DQ _ y
 
@@ -232,12 +232,12 @@ theorem mem_chart_image_ball_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
   constructor
   · rintro ⟨y, hy, rfl⟩
     refine ⟨A y, mem_isometry_ball_iff.mpr hy, ?_⟩
-    rw [hβ y (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall hr) hy)]
+    rw [hβ y (Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hr) hy)]
   · rintro ⟨y, hy, he⟩
     refine ⟨A.symm y, (mem_isometry_ball_iff (A := A)).mp (by simpa using hy), ?_⟩
     apply Subtype.ext
     rw [hβ _ ((mem_isometry_closedBall_iff (A := A)).mp (by
-      simpa using Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall hr) hy)),
+      simpa using Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hr) hy)),
       LinearIsometryEquiv.apply_symm_apply, he]
 
 theorem mem_chart_image_closedBall_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
@@ -247,18 +247,18 @@ theorem mem_chart_image_closedBall_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
   constructor
   · rintro ⟨y, hy, rfl⟩
     refine ⟨A y, mem_isometry_closedBall_iff.mpr hy, ?_⟩
-    rw [hβ y (Metric.closedBall_subset_closedBall hr hy)]
+    rw [hβ y (_root_.Metric.closedBall_subset_closedBall hr hy)]
   · rintro ⟨y, hy, he⟩
     refine ⟨A.symm y, (mem_isometry_closedBall_iff (A := A)).mp (by simpa using hy), ?_⟩
     apply Subtype.ext
     rw [hβ _ ((mem_isometry_closedBall_iff (A := A)).mp (by
-      simpa using Metric.closedBall_subset_closedBall hr hy)),
+      simpa using _root_.Metric.closedBall_subset_closedBall hr hy)),
       LinearIsometryEquiv.apply_symm_apply, he]
 
 theorem boundaryMap_val_of_isometry (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     (Subtype.val (β.boundaryMap z).val : X.Q.Carrier) =
       X.shellChart j (A (z : EuclideanSpace ℝ (Fin 3))) :=
-  hβ z (Metric.sphere_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by norm_num))
+  hβ z (Metric.sphere_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
     z.property)
 
 theorem radialMap_val_of_isometry (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (r : ℝ)

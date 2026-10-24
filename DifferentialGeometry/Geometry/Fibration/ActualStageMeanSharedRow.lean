@@ -10,11 +10,11 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem gaf01_row_nearest_shared_abstract_GAFS4 (K : ℕ) :
+theorem row_nearest_shared_abstract (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAtV2 (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
             (S T : Set H), S ⊆ T → TotallyBounded S →
@@ -69,7 +69,7 @@ theorem gaf01_row_nearest_shared_abstract_GAFS4 (K : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  choose θ hθ Ξ hΞ using fun st : Fin 3 => cfs15_shared_modulus_GAFS4 (gafStageDim st) K
+  choose θ hθ Ξ hΞ using fun st : Fin 3 => shared_modulus (gafStageDim st) K
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞ st).2 Γ hΓ hθΓ).1
     rw [hm]

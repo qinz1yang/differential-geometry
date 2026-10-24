@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Sca
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorChartFlow
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section
@@ -1212,7 +1213,7 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : 
   {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
-theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_of_final_scalar_bound_at_time
+theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_of_scalar_bound_at_time
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (Ψ : X → H.backwardSurvivorDomain first last hle)
@@ -1444,7 +1445,7 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : 
   {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
-theorem exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_of_final_scalar_bound_at_time
+theorem exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_of_scalar_bound_at_time
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (Ψ : X → H.backwardSurvivorDomain first last hle)
@@ -1517,7 +1518,7 @@ theorem exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv Ψ
       hΨ.contMDiff (fun x => (hΨ.isImmersion.isImmersionAt x).mfderiv_injective (by simp)) rfl
   obtain ⟨Ξ, hΞ, hprojection, hbirth', hrest⟩ :=
-    exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_of_final_scalar_bound_at_time
+    exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_of_scalar_bound_at_time
       G L hinit Ψ hΨloc hC₀ hq hrQ haq hτ hbound hscalar htime J hbirth g₀ hzero
       records hfixed hlower G₀ L₀ hsource₀ hterminal₀ Ξ₀ hΞ₀ hprojection₀
       gflow₀ hslabs₀ hlast₀ S₀ hmetric₀ hcurv₀

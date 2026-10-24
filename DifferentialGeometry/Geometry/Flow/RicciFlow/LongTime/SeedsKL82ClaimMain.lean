@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82BlowupLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82ClaimDatum
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_claim_O36 :
+theorem scalar_le_inv_time_on_ball :
     ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
             (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -45,7 +46,7 @@ theorem kl82_claim_O36 :
               C₀ * (r0 ^ 2)⁻¹ + B₀ * ((v : ℝ) - a)⁻¹ := by
   intro w hw
   by_contra hcon
-  have hD := fun n : ℕ => kl82_blowup_datum_O36.{u} ((n : ℝ) + 1)
+  have hD := fun n : ℕ => blowup_datum.{u} ((n : ℝ) + 1)
     (by have := (Nat.cast_nonneg n : (0 : ℝ) ≤ n); linarith)
   choose τw hτw _hτw1 hdat using hD
   have hneg : ∀ n : ℕ, ∃ (H : ObservedHistory.{u}) (ts : Icc (0 : ℝ) H.horizon)
@@ -103,7 +104,7 @@ theorem kl82_claim_O36 :
     have h2 := (hr0 n).ne'
     simp only [ε]
     field_simp
-  refine blowup_core_local_O25 H ts y Q hQ hRy (K := 8 * Real.sqrt 3) ?_ ε hε hεlim ?_
+  refine blowup_core_local H ts y Q hQ hRy (K := 8 * Real.sqrt 3) ?_ ε hε hεlim ?_
     (v := w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16))
     (div_pos (mul_pos (div_pos hw (by norm_num)) (by norm_num)) (Real.exp_pos _)) ?_
   · intro A T hA hT
@@ -118,7 +119,7 @@ theorem kl82_claim_O36 :
     filter_upwards [hlarge (1024 * D ^ 2)] with n h1
     exact hvl n D (hQ n) hD h1.le
 
-theorem kl82_1_O36 :
+theorem quarter_ball_scalar_and_volume_bound :
     ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
             (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -149,6 +150,6 @@ theorem kl82_1_O36 :
             ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
               ballVolume (H.stageMetric (H.activeStage a) a)
                 (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) :=
-  kl82_1_of_claim_O25.{u} dist_trace_boot_S68.{u} kl82_claim_O36.{u}
+  quarter_ball_scalar_and_volume_of_claim.{u} dist_trace_boot.{u} scalar_le_inv_time_on_ball.{u}
 
 end DifferentialGeometry.RicciFlow.LongTime

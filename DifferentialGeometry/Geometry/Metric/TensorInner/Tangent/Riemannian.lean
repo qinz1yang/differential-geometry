@@ -9,7 +9,7 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 

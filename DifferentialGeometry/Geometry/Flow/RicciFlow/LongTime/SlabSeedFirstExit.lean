@@ -17,7 +17,7 @@ universe u
 
 section StoppedFirstExitFinal
 
-theorem RetainedCoreHistory.firstExit_distance_stopped_final_P6GWF (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t)
     (ha : K.time (Fin.last K.eventCount) < a) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier) {X : ℝ≥0∞}
@@ -40,22 +40,22 @@ theorem RetainedCoreHistory.firstExit_distance_stopped_final_P6GWF (K : Retained
       riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  firstExit_window_CXJD
+  firstExit_window
     (f := fun s => riemannianEDistOf
       (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin
-    (fun s hs hG => K.edist_le_add_of_final_ricci_P6GWF h hℓ hs.2 (ha.trans_le hs.1) ht p q
+    (fun s hs hG => K.edist_le_add_of_ricci h hℓ hs.2 (ha.trans_le hs.1) ht p q
       (fun r hr z ξ hz => hRic r ⟨hs.1.trans_lt hr.1, hr.2⟩
         (fun s' hs' => hG s' ⟨hr.1.trans_le hs'.1, hs'.2⟩) z ξ hz))
     (fun s hs hG => by
-      obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4
+      obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left
         ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow
         ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation hs.1
         (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hs.2) ht⟩) p q
         (hG s ⟨le_rfl, hs.2⟩)
       exact ⟨s₁, ⟨has₁, hs₁⟩, hnear⟩)
 
-theorem RetainedCoreHistory.ricci_seed_or_scal_final_restrict_P6GWF (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.ricci_seed_or_scal_restrict (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -93,20 +93,20 @@ theorem RetainedCoreHistory.ricci_seed_or_scal_final_restrict_P6GWF (K : Retaine
       metricScalarAt (K.toHistory.stageMetric (Fin.last K.toHistory.eventCount) s) z' ≤
         C * Q := by
     intro z' hz'
-    rw [K.stageMetric_last_restrict_P6HF h] at hz' ⊢
+    rw [K.stageMetric_last_restrict h] at hz' ⊢
     exact hscal z' hz'
   have hz' : riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.toHistory.eventCount) s)
         (seedTrace.point (Fin.last K.toHistory.eventCount) h1 h2) z < ENNReal.ofReal ℓ ∨
       riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.toHistory.eventCount) s) x z <
         ENNReal.ofReal ℓ := by
-    rw [K.stageMetric_last_restrict_P6HF h]
+    rw [K.stageMetric_last_restrict h]
     exact hz
   have hres := K.toHistory.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀ hpin
     h1 h2 x hQ hℓ hKℓ hℓr hKr hC hKC hs1 has hsT hQs hscal' z ξ hz'
-  rw [K.stageMetric_last_restrict_P6HF h] at hres
+  rw [K.stageMetric_last_restrict h] at hres
   exact hres
 
-theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
+theorem RetainedCoreHistory.seed_closure_firstExit_stopped
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -159,7 +159,7 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * Kc ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds_C11G hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt Kc := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -177,7 +177,7 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt Kc * max B 0 := by positivity
     linarith
-  have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < Kc) hR hRQ hτB
+  have hdrift := drift_le (by linarith : (0 : ℝ) < Kc) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=
@@ -234,9 +234,9 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped_final_P6GWF
           ENNReal.ofReal (8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  have hfe := K.firstExit_distance_stopped_final_P6GWF h hℓ hτv hτ1 hv2
+  have hfe := K.firstExit_distance_stopped h hℓ hτv hτ1 hv2
     (seedTrace.point (Fin.last K.eventCount) h1 h2) x hmargin
-    (fun s hs hG => K.ricci_seed_or_scal_final_restrict_P6GWF h haT hsmall hclock seedTrace ha₀
+    (fun s hs hG => K.ricci_seed_or_scal_restrict h haT hsmall hclock seedTrace ha₀
       hpin h1 h2 x hQ hℓ hKℓ hℓr hKr hC hKC (hτ1.trans hs.1)
       (haτ.trans hs.1.le) (hs.2.le.trans hvT)
       (hQτ.trans (mul_le_mul_of_nonneg_left hs.1.le hQ.le))

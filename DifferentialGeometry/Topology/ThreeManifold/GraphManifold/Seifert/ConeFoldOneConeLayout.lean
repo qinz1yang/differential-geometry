@@ -175,7 +175,7 @@ theorem window_lt_foldSD_mul : 7 / 50 < σ.foldSD * Real.sin σ.θ₁ := by
 include h₁ h₂ in
 theorem window_lt_foldSD : 7 / 50 < σ.foldSD := by
   have h := σ.window_lt_foldSD_mul h₁ h₂
-  have hs := Real.sin_le_one σ.θ₁
+  have hs := _root_.Real.sin_le_one σ.θ₁
   have hD := σ.foldSD_pos h₁ h₂
   nlinarith
 

@@ -1,6 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -271,7 +272,7 @@ theorem StandardSolution.not_exists_complete_bounded_terminal_limit
   obtain ⟨delta, _hdelta, KR, _hKR, hext⟩ :=
     standard_closed_restart_extension_of_curvature_bound 1 K₁ (by norm_num) hK₁
   obtain ⟨G, H, Q, _hG, _hH, _hQmetric, _hQlifetime, hSQ, hstrict, _hcomp, _hcurv⟩ :=
-    hext S.val (by simpa only [ENNReal.ofReal_one] using S.lifetime_eq_one) hcurv
+    hext S.val (by simpa only [_root_.ENNReal.ofReal_one] using S.lifetime_eq_one) hcurv
   exact (not_lt_of_ge (S.property Q hSQ).1) hstrict
 
 end DifferentialGeometry.RicciFlow

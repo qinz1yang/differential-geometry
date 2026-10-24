@@ -11,26 +11,26 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem EdgeComponentsLink.component_endOfHandle_GHR {P : EdgeBundle W}
+theorem EdgeComponentsLink.component_endOfHandle {P : EdgeBundle W}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (h : Fin H.handleCount) (b : Bool) :
     (L.endOfHandle h b).component = L.componentOfHandle h := by
-  refine ActualComponent.eq_of_mem (z := (L.endOfHandle h b).1)
+  refine Component.eq_of_mem (z := (L.endOfHandle h b).1)
     (mem_connectedComponentIn (P.frontier_cbase_subset (L.endOfHandle h b).2)) ?_
   change (M.endpointEquiv (L.handleEquiv h, b)).1 ∈ (M.componentEquiv (.inl (L.handleEquiv h))).1
   rw [M.endpointEquiv_apply, ← M.intervalBase_range]
   exact ⟨_, rfl⟩
 
-theorem ModelBoundaryFace.image_subset_boundaryImage_GHR {P P' : PieceEmbedding W} (hP : P = P')
+theorem ModelBoundaryFace.image_subset_boundaryImage {P P' : PieceEmbedding W} (hP : P = P')
     (m : ModelBoundaryFace P') : P'.map '' m.1 ⊆ P.map '' (𝓡∂ 3).boundary P.Piece := by
   subst hP
-  exact image_mono (ActualComponent.subset m)
+  exact image_mono (Component.subset m)
 
-theorem RimChartLayer.rimPoint_mem_endDisk_GHR {H : EdgeLayer W} {circ : CircleRegion W}
+theorem RimChartLayer.rimPoint_mem_endDisk {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) :
     K.rimChart h b ((1 : Circle), ((0 : ℝ), (0 : ℝ))) ∈ (H.handle h).endDisk b := by
   have hmem : K.rimChart h b ((1 : Circle), ((0 : ℝ), (0 : ℝ))) ∈
@@ -39,32 +39,32 @@ theorem RimChartLayer.rimPoint_mem_endDisk_GHR {H : EdgeLayer W} {circ : CircleR
   obtain ⟨w, -, hw⟩ := hmem
   exact ⟨w, hw⟩
 
-theorem RimChartLayer.rimPoint_mem_target_GHR {H : EdgeLayer W} {circ : CircleRegion W}
+theorem RimChartLayer.rimPoint_mem_target {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) :
     K.rimChart h b ((1 : Circle), ((0 : ℝ), (0 : ℝ))) ∈ (K.rimChart h b).target :=
   (K.rimChart h b).map_source ((K.rim_source h b).2 (by simp [rimBox]))
 
 section Catalogue
 
-variable {Rw : FC39RowsV2 W E} {V : VertexLayer W} {vlink : VertexModelLink Rw V}
+variable {Rw : Rows W E} {V : VertexLayer W} {vlink : VertexModelLink Rw V}
   {O : PortLayer W E V} {circ : CircleRegion W} {S : SeamLayer W V circ}
   {F : FaceLayer W E V S O}
 
-theorem VertexModelLink.residualSet_subset_boundaryImage_GHR (vlink : VertexModelLink Rw V)
+theorem VertexModelLink.residualSet_subset_boundaryImage (vlink : VertexModelLink Rw V)
     {R : Rw.slim.ResidualFace} {k : Fin V.vertexCount}
     (hk : vlink.index k = Rw.slim.residualOwner R) :
     Rw.slim.residualSet R ⊆ (V.vertex k).boundaryImage := by
   obtain ⟨m, hm⟩ := Rw.exists_residualSet_eq_image R
   rw [hm]
-  exact ModelBoundaryFace.image_subset_boundaryImage_GHR (by rw [vlink.vertex_piece, hk]) m
+  exact ModelBoundaryFace.image_subset_boundaryImage (by rw [vlink.vertex_piece, hk]) m
 
-theorem SeamFacesLink.exists_face_eq_residualSet_GHR
+theorem SeamFacesLink.exists_face_eq_residualSet
     {N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier}
     (sf : SeamFacesLink Rw V vlink O S F N) {R : Rw.slim.ResidualFace} {k : Fin V.vertexCount}
     (hk : vlink.index k = Rw.slim.residualOwner R) (hne : (Rw.slim.residualSet R).Nonempty) :
     ∃ f, F.faceOwner f = k ∧ F.face f = Rw.slim.residualSet R := by
   obtain ⟨x, hx⟩ := hne
-  have hxB := vlink.residualSet_subset_boundaryImage_GHR hk hx
+  have hxB := vlink.residualSet_subset_boundaryImage hk hx
   rw [← F.face_exhausted] at hxB
   obtain ⟨f, hfk, hxf⟩ := mem_iUnion₂.1 hxB
   refine ⟨f, hfk, ?_⟩
@@ -77,7 +77,7 @@ theorem SeamFacesLink.exists_face_eq_residualSet_GHR
   · rw [← hm₂]
     exact hx
 
-theorem SeamFacesLink.faceKind_eq_partitioned_GHR {safe : ProducerSafeNeighbourhoods Rw}
+theorem SeamFacesLink.faceKind_eq_partitioned {safe : ProducerSafeNeighbourhoods Rw}
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) {f : Fin F.faceCount}
     {e : Rw.edge.EdgeEnd} (hmeet : (F.face f ∩ safe.corner e).Nonempty) :
     F.faceKind f = .partitioned := by
@@ -107,72 +107,72 @@ end Catalogue
 
 section HandleEnd
 
-variable {Pr : FC39Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {O : PortLayer W E V} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {F : FaceLayer W E V S O}
 
-theorem AdaptedEdgeRimData.exists_handleFace_GHR (A : AdaptedEdgeRimData Pr safe)
+theorem AdaptedEdgeRimData.exists_handleFace (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     ∃ f : Fin F.faceCount, F.faceOwner f = vlink.index.symm (A.labelled.handleEndOwner h b) ∧
       F.face f = Pr.rows.slim.residualSet
         (Pr.rows.junctions.horizontal (A.labelled.edgeLink.endOfHandle h b)) ∧
       F.faceKind f = .partitioned := by
-  have hy := A.labelled.endDisk_subset_residualSet h b (A.rims.rimPoint_mem_endDisk_GHR h b)
-  obtain ⟨f, hfo, hff⟩ := sf.exists_face_eq_residualSet_GHR
+  have hy := A.labelled.endDisk_subset_residualSet h b (A.rims.rimPoint_mem_endDisk h b)
+  obtain ⟨f, hfo, hff⟩ := sf.exists_face_eq_residualSet
     (vlink.index.apply_symm_apply (A.labelled.handleEndOwner h b)) ⟨_, hy⟩
-  refine ⟨f, hfo, hff, sf.faceKind_eq_partitioned_GHR (e := A.labelled.edgeLink.endOfHandle h b)
-    ⟨_, hff ▸ hy, A.rim_in_safe h b (A.rims.rimPoint_mem_target_GHR h b)⟩⟩
+  refine ⟨f, hfo, hff, sf.faceKind_eq_partitioned (e := A.labelled.edgeLink.endOfHandle h b)
+    ⟨_, hff ▸ hy, A.rim_in_safe h b (A.rims.rimPoint_mem_target h b)⟩⟩
 
-def AdaptedEdgeRimData.handleEndLayer_GHR (A : AdaptedEdgeRimData Pr safe)
+def AdaptedEdgeRimData.handleEndLayer (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
     HandleEndLayer W V A.edges F where
   handleEnd h b := vlink.index.symm (A.labelled.handleEndOwner h b)
-  handleFace h b := (A.exists_handleFace_GHR vlink sf h b).choose
-  handleFace_owner h b := (A.exists_handleFace_GHR vlink sf h b).choose_spec.1
-  handleFace_kind h b := (A.exists_handleFace_GHR vlink sf h b).choose_spec.2.2
+  handleFace h b := (A.exists_handleFace vlink sf h b).choose
+  handleFace_owner h b := (A.exists_handleFace vlink sf h b).choose_spec.1
+  handleFace_kind h b := (A.exists_handleFace vlink sf h b).choose_spec.2.2
   handleEnd_face h b := by
-    rw [(A.exists_handleFace_GHR vlink sf h b).choose_spec.2.1]
+    rw [(A.exists_handleFace vlink sf h b).choose_spec.2.1]
     exact A.labelled.endDisk_subset_residualSet h b
   endDisk_disjoint _ _ _ _ hne := A.labelled.edgeLink.endDisks_disjoint_of_components hne
 
 theorem AdaptedEdgeRimData.handleEndLayer_GHR_handleEnd (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
-    (A.handleEndLayer_GHR vlink sf).handleEnd h b =
+    (A.handleEndLayer vlink sf).handleEnd h b =
       vlink.index.symm (A.labelled.handleEndOwner h b) :=
   rfl
 
 theorem AdaptedEdgeRimData.handleEndLayer_GHR_index (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
-    vlink.index ((A.handleEndLayer_GHR vlink sf).handleEnd h b) = A.labelled.handleEndOwner h b :=
+    vlink.index ((A.handleEndLayer vlink sf).handleEnd h b) = A.labelled.handleEndOwner h b :=
   vlink.index.apply_symm_apply _
 
 theorem AdaptedEdgeRimData.handleEndLayer_GHR_face (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
-    F.face ((A.handleEndLayer_GHR vlink sf).handleFace h b) = Pr.rows.slim.residualSet
+    F.face ((A.handleEndLayer vlink sf).handleFace h b) = Pr.rows.slim.residualSet
       (Pr.rows.junctions.horizontal (A.labelled.edgeLink.endOfHandle h b)) :=
-  (A.exists_handleFace_GHR vlink sf h b).choose_spec.2.1
+  (A.exists_handleFace vlink sf h b).choose_spec.2.1
 
 end HandleEnd
 
-theorem handleEndLayer_of_labelled (Pr : FC39Prepared W E)
+theorem handleEndLayer_of_labelled (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
     ∃ HE : HandleEndLayer W V A.edges F,
       ∀ h b, vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b :=
-  ⟨A.handleEndLayer_GHR vlink sf, A.handleEndLayer_GHR_index vlink sf⟩
+  ⟨A.handleEndLayer vlink sf, A.handleEndLayer_GHR_index vlink sf⟩
 
 section Rim
 
-variable {Pr : FC39Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W}
+variable {Pr : Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W}
   {K : RimChartLayer W H circ}
 
-theorem LabelledCornerCompatibility.exists_tube_point_GHR
+theorem LabelledCornerCompatibility.exists_tube_point
     (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
     {p : Circle × (ℝ × ℝ)} (hp : p ∈ (K.rimChart h b).source) :
     ∃ x : Pr.rows.circle.domain, (x : W.Carrier) = K.rimChart h b p ∧
@@ -193,7 +193,7 @@ theorem LabelledCornerCompatibility.exists_tube_point_GHR
 
 end Rim
 
-theorem rimRegionLayer_of_labelled (Pr : FC39Prepared W E)
+theorem rimRegionLayer_of_labelled (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     {O : PortLayer W E V} {S : SeamLayer W V A.circ} {F : FaceLayer W E V S O}
@@ -201,7 +201,7 @@ theorem rimRegionLayer_of_labelled (Pr : FC39Prepared W E)
     (hHE : ∀ h b, vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b) :
     RimRegionLayer W V A.edges A.circ HE A.rims where
   rim_vertex h b p hp := by
-    obtain ⟨x, hx, hxB, -, hY⟩ := A.labelled.exists_tube_point_GHR h b hp
+    obtain ⟨x, hx, hxB, -, hY⟩ := A.labelled.exists_tube_point h b hp
     have hsc := A.circ.cornerScale_pos (A.rims.handleCorner h b)
     rw [vlink.vertex_eq, Pr.rows.rowVertex_image, hHE, ← hx]
     refine (Pr.rows.labelledTubes.vertex_side hxB).trans ?_
@@ -212,12 +212,12 @@ theorem rimRegionLayer_of_labelled (Pr : FC39Prepared W E)
     · intro h1
       nlinarith
   rim_handle h b p hp := by
-    obtain ⟨x, hx, hxB, hX, hY⟩ := A.labelled.exists_tube_point_GHR h b hp
+    obtain ⟨x, hx, hxB, hX, hY⟩ := A.labelled.exists_tube_point h b hp
     have hsc := A.circ.cornerScale_pos (A.rims.handleCorner h b)
     rw [A.labelled.edgeLink.handle_whole h, ← hx]
     change (x : W.Carrier) ∈
       Pr.rows.edge.wholeComponent (A.labelled.edgeLink.componentOfHandle h) ↔ _
-    rw [← A.labelled.edgeLink.component_endOfHandle_GHR h b]
+    rw [← A.labelled.edgeLink.component_endOfHandle h b]
     refine (Pr.rows.labelledTubes.edge_side hxB).trans ?_
     rw [hX, hY]
     constructor
@@ -226,7 +226,7 @@ theorem rimRegionLayer_of_labelled (Pr : FC39Prepared W E)
     · rintro ⟨h1, h2⟩
       constructor <;> nlinarith
   rim_region h b p hp := by
-    obtain ⟨x, hx, hxB, hX, hY⟩ := A.labelled.exists_tube_point_GHR h b hp
+    obtain ⟨x, hx, hxB, hX, hY⟩ := A.labelled.exists_tube_point h b hp
     have hsc := A.circ.cornerScale_pos (A.rims.handleCorner h b)
     rw [A.labelled.circleLink.region_eq, ← hx]
     refine (Pr.rows.labelledTubes.region_side hxB).trans ?_
@@ -237,7 +237,7 @@ theorem rimRegionLayer_of_labelled (Pr : FC39Prepared W E)
     · rintro ⟨h1, h2⟩
       constructor <;> nlinarith
 
-theorem exists_handleEndLayer_rimRegionLayer_GHR (Pr : FC39Prepared W E)
+theorem exists_handleEndLayer_rimRegionLayer_GHR (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
@@ -248,4 +248,4 @@ theorem exists_handleEndLayer_rimRegionLayer_GHR (Pr : FC39Prepared W E)
   obtain ⟨HE, hHE⟩ := handleEndLayer_of_labelled Pr safe A V vlink O S F sf
   exact ⟨HE, hHE, rimRegionLayer_of_labelled Pr safe A V vlink HE hHE⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

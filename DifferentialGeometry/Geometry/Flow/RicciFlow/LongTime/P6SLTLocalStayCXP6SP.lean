@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.stay_cstar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem ObservedHistory.stay_cstar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -122,7 +122,7 @@ theorem ObservedHistory.stay_cstar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctime'
   have hQb : max (max (Rz / R) Cg) 1 ≤ Qb := le_of_eq hQbdef.symm
   have hz : metricScalarAt (H.stageMetric (H.activeStage σ) σ) z ≤ Rz / R * R := by
     rw [div_mul_cancel₀ _ hR.ne', hRz]
-  exact hstop_of_firstExit_CXJD hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb
+  exact hstop_of_firstExit hC2 H haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb
     hstep haS haσ hσlast haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hacc
     hDm hprotC hzy hdσ hnum
 

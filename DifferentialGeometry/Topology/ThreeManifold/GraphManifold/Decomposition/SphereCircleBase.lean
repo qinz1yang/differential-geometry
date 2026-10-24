@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -35,7 +35,7 @@ def sphereCircleChartDiffeo :
 def sphereCircleTriv :
     sphereCircleDomain ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ (sphereCircleBaseOpens × Circle) :=
   sphereCircleChartDiffeo.symm.trans
-    (opensProdDiffeo_CIRCA sphereCircleBaseOpens sphereCircleSource
+    (opensProdDiffeo sphereCircleBaseOpens sphereCircleSource
       fun _ => mem_sphereCircleSource_iff)
 
 theorem sphereCircleTriv_apply (x : sphereCircleDomain) :
@@ -113,9 +113,9 @@ def sphereCircleTrivTop :
         (⊤ : TopologicalSpace.Opens sphereCircleBaseOpens))
       ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯
         ((⊤ : TopologicalSpace.Opens sphereCircleBaseOpens) × Circle) :=
-  (opensDiffeoOfForall_CIRCA (TopologicalSpace.Opens.comap sphereCircleProjMap ⊤)
+  (opensDiffeoOfForall (TopologicalSpace.Opens.comap sphereCircleProjMap ⊤)
     (fun _ => trivial)).trans (sphereCircleTriv.trans
-    ((opensDiffeoOfForall_CIRCA ⊤ (fun _ => trivial)).symm.prodCongr
+    ((opensDiffeoOfForall ⊤ (fun _ => trivial)).symm.prodCongr
       (Diffeomorph.refl (𝓡 1) Circle ∞)))
 
 theorem sphereCircleTrivTop_fst (x : TopologicalSpace.Opens.comap sphereCircleProjMap
@@ -212,4 +212,4 @@ theorem sphereCircleBundle_fibre (c : sphereCircleBaseOpens) :
   · rintro ⟨s, rfl⟩
     exact ⟨(c.val, s), ⟨rfl, mem_univ _⟩, rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hnotK_of_capCeiling_P6SB :
+theorem hnotK_of_capCeiling :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t T₀ : ℕ → ℝ}
       {p : ℕ → CutoffParameters}
@@ -41,7 +41,7 @@ theorem hnotK_of_capCeiling_P6SB :
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t T₀ p recordsK yG θ M hcan hacc hord hrad hceil hsep n
   rintro ⟨i, hi, hl, A, b, x, h1, h2, h3⟩

@@ -40,7 +40,7 @@ private theorem curvature_identity_HG03 (H : FiniteVolumeHyperbolicModel.{u})
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_truncation_of_peripheral_HG03 (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_truncation_of_peripheral (H : FiniteVolumeHyperbolicModel.{u})
     (hper : ∀ (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
       [HasFundamentalDomain Γ (PO 3 1)], covolume Γ (PO 3 1) ≠ ⊤ →
       ∀ e : Q[Γ] ≃ₜ H.Carrier, IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) →
@@ -124,6 +124,6 @@ theorem exists_truncation_of_peripheral_HG03 (H : FiniteVolumeHyperbolicModel.{u
     intro p v w
     rw [hproj, normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w]
     norm_num
-  exact truncation_of_hypotheses_HG03 H σ.range hcov' e he hmetric (hper σ.range hcov' e he)
+  exact truncation_of_hypotheses H σ.range hcov' e he hmetric (hper σ.range hcov' e he)
 
 end DifferentialGeometry.Geometry.Hyperbolic

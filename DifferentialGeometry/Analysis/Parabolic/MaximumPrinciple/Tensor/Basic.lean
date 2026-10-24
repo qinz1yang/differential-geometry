@@ -228,7 +228,7 @@ theorem tensorBarrierSec_apply
   rw [h0, h1]
 
 omit [IsManifold I ∞ M] [IsManifold I 2 M] in
-theorem eval02_sec_eq
+theorem sec_eq
     (S : TwoTensorSecFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
     eval02 (I := I) (M := M) (S t x) v w =
@@ -245,9 +245,9 @@ theorem quad02_sec_eq
   calc
     quad02 (I := I) (M := M) (S t x) v =
         eval02 (I := I) (M := M) (S t x) v v := by
-          rw [eval02_self]
+          rw [self]
     _ = twoTensorSecToFamily (I := I) (M := M) S t x v v :=
-          eval02_sec_eq (I := I) (M := M) S t x v v
+          sec_eq (I := I) (M := M) S t x v v
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem barrierSymmAt

@@ -19,15 +19,15 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsMonodromy_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsMonodromy : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothMonodromy_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothMonodromy : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 attribute [local instance] finrank_real_complex_fact'
 
-local instance closedCellNonemptyMonodromy_D2S1C : Nonempty (ClosedCell 2) :=
+local instance closedCellNonemptyMonodromy : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
 theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Module ℝ V]

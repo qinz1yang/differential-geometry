@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeBoundLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem scalar_ge_of_age_factor_P6SN {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
+theorem scalar_ge_of_age_factor {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
     (hage0 : 0 ≤ age) (hage1 : q * age < 1) (h : c * q ≤ (1 - q * age) * R) : c * q ≤ R := by
   have h1 : 0 < 1 - q * age := by linarith
   have hcq : 0 < c * q := mul_pos hc hq
@@ -25,12 +26,12 @@ theorem scalar_ge_of_age_factor_P6SN {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
   have hqa : 0 ≤ q * age := mul_nonneg hq.le hage0
   nlinarith [mul_nonneg hqa hR.le]
 
-theorem derivativeBoundBefore_mono_qcan_P6SN {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem derivativeBoundBefore_mono_qcan {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Ctime : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
     (h : G.DerivativeBoundBefore Ctime q t₀) : G.DerivativeBoundBefore Ctime q' t₀ :=
   fun y t ht hR => h y t ht (lt_of_le_of_lt hq hR)
 
-theorem cws_uniform_of_diagonal_P6SN :
+theorem cws_uniform_of_diagonal :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -64,7 +65,7 @@ theorem cws_uniform_of_diagonal_P6SN :
         c * ((recordsK n i hi).static b).neck.scale ≤
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z := by
   obtain ⟨c, hc, hB⟩ :=
-    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
+    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   refine ⟨c, hc, fun C => ?_⟩
   have hθ0 : ∀ n : ℕ, 0 < 1 - 1 / ((n : ℝ) + 2) := fun n => by
     have : (1 : ℝ) / ((n : ℝ) + 2) < 1 := by
@@ -94,12 +95,12 @@ theorem cws_uniform_of_diagonal_P6SN :
       field_simp] at h1
   have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-    fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
+    fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
       (hslabK n j' (hj'.trans_le (Fin.le_last _)))
   have hcur : ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore C (max (Q n) 1)
       (t n) :=
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono (htj n).le
-      (derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
+      (derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
         (hslabK n (j n) (Fin.castSucc_lt_last (j n))))
   have hbirth' : max (Q n) 1 ≤ Cb n * q :=
     (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
@@ -110,10 +111,10 @@ theorem cws_uniform_of_diagonal_P6SN :
     (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
     ((K n).event_initial (j n)) hder (t n) (hjt n) (htj n) hcur i hi hl z A b x hx hage hxn
     hbirth' (hbirthA n i hi b)
-  exact scalar_ge_of_age_factor_P6SN hc hq hage0
+  exact scalar_ge_of_age_factor hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-theorem hscaleK_of_diag_P6SN {Cb Q S : ℝ} {n : ℕ} (hCb : Cb ≤ 1 / ((n : ℝ) + 1) ^ 2)
+theorem hscaleK_of_diag {Cb Q S : ℝ} {n : ℕ} (hCb : Cb ≤ 1 / ((n : ℝ) + 1) ^ 2)
     (hS : 0 < S) (h : max Q 1 ≤ Cb * S) : ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ S := by
   have hn : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have hn2 : 0 < ((n : ℝ) + 1) ^ 2 := by positivity
@@ -133,7 +134,7 @@ theorem hscaleK_of_diag_P6SN {Cb Q S : ℝ} {n : ℕ} (hCb : Cb ≤ 1 / ((n : �
     _ = ((n : ℝ) + 1) ^ 2 * max Q 1 := by ring
     _ ≤ S := h2
 
-theorem hnotK_of_diagonal_cws_P6SN :
+theorem hnotK_of_diagonal_cws :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -171,13 +172,13 @@ theorem hnotK_of_diagonal_cws_P6SN :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (K n).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal_P6SN.{u}
+  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal.{u}
   refine ⟨c, hc, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, ?_⟩
   intro K j t hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hbirth
     hbirthA yG R hRn' hsep
-  exact RetainedCoreHistory.hnotK_of_capWindowScalar_P6R2 recordsK hRn'
+  exact RetainedCoreHistory.hnotK_of_capWindowScalar recordsK hRn'
     (hdiag hjt htj recordsF hHI hcanK hδF hacc hrad hord hslabK hbirth hbirthA) hsep
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

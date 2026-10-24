@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeNRSepC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SpineInterfacesC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,15 +17,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem hNRprime_of_X (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ C : ℝ≥0, ∃ (Rmod : ℝ) (mmod : ℕ) (εX : ℝ), 0 < εX ∧
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ εX → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ εX → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rmod ≤ pBase.modelRadius → mmod ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -85,9 +87,9 @@ theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rmod ≤ pBase.modelRadius → mmod ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -134,7 +136,7 @@ theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
         ((records n e₂).static b).window z ≠
           A.point e₂.succ (hf₂.trans e₂.castSucc_lt_succ.le) hl₂) := by
   obtain ⟨Csep, hCsep, _Pc, _Creset, Cbirth, _hPc, _hCreset, hCbirth, hG⟩ :=
-    RetainedCoreHistory.nonResurgery_pair_of_tube_sep_C11SP.{u} (1 / 4) (by norm_num) (by norm_num)
+    RetainedCoreHistory.nonResurgery_pair_of_tube_sep.{u} (1 / 4) (by norm_num) (by norm_num)
   refine ⟨Cbirth, hCbirth, fun C => ?_⟩
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hnr⟩ :=
     hG C (|StandardCap.transitionEnd| + 10) 1 1 (by positivity) one_pos one_pos 0
@@ -143,8 +145,8 @@ theorem hNRprime_of_X_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   intro pBase Γf S F hT q hdiag hacc hrad hord hRm hmm params records h1 h2 h3 h4 h5 h6 h7 h8 B hB
   obtain ⟨TX, hTX, hXB⟩ :=
     hX S F hT q hdiag hacc hrad hord hRm hmm params records h1 h2 h3 h4 h5 h6 h7 h8 B hB
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  have hanti := neckRadius_antitone_of_chainDiagonal_C11SP S q hdiag
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  have hanti := neckRadius_antitone_of_chainDiagonal S q hdiag
   have hρ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
   have hc4 := params.recenterConstant_ge_four
   obtain ⟨δK, hδK, hscaleLB⟩ := exists_uniform_static_cap_scale_lower_bound

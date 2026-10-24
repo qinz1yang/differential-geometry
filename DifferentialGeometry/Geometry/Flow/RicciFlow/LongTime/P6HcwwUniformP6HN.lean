@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowWitnessUnifor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniverseTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPullScalarGradient
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ namespace RetainedCoreHistory
 
 universe u
 
-theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
+theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ D : ℝ, 0 < D →
     ∃ R : ℝ, D + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧ ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ 0 < δ₀ ∧
@@ -61,8 +62,8 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
       (hup : r * s ≤ a) (hB : B = 4 * a + 1) : 2 * r < B := by
     have hprod := mul_le_mul_of_nonneg_left hs hr
     linarith only [hprod, hup, hB]
-  obtain ⟨cg, Cg, hcg, hCg, hDt⟩ := capWindow_trace_localDt_theta_P6HN.{u} Θ hΘ hΘ1
-  obtain ⟨Cw, hCw, hM4⟩ := exists_window_spatialCanonicalWitness_uniform_P6HN (Θ := Θ) hε hε' hΘ1
+  obtain ⟨cg, Cg, hcg, hCg, hDt⟩ := capWindow_trace_localDt_theta.{u} Θ hΘ hΘ1
+  obtain ⟨Cw, hCw, hM4⟩ := exists_window_spatialCanonicalWitness_uniform (Θ := Θ) hε hε' hΘ1
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_window_ball_placement (Θ := Θ) hΘ1
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   set L := 4 * Cw + 1 with hLdef
@@ -70,7 +71,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   refine ⟨max Cw Cg, hCw.trans (le_max_left _ _), fun C => ?_⟩
   obtain ⟨P, Creset, Cb1, -, -, hCb1, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ hΘ1
   obtain ⟨Cb2, hCb2, hDg⟩ := hDt C
   refine ⟨min Cb1 Cb2, lt_min hCb1 hCb2, fun D hD => ?_⟩
   obtain ⟨DW, NW, eW, hrD, heW, hwin⟩ := hM4 (D + 1) (Λ * (L + 1))
@@ -193,7 +194,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' le_rfl⟩
 
-theorem spatialWitness_stage_of_incoming_P6HN (K : RetainedCoreHistory.{u})
+theorem spatialWitness_stage_of_incoming (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage m).Carrier) (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG)
     {ε C1 C2 : ℝ}
@@ -206,7 +207,7 @@ theorem spatialWitness_stage_of_incoming_P6HN (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-theorem hcww_of_uniformCapWindow_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) {θ₀ : ℝ}
+theorem hcww_of_uniformCapWindow {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) {θ₀ : ℝ}
     (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∃ (Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
@@ -247,7 +248,7 @@ theorem hcww_of_uniformCapWindow_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 /
           t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹) →
       ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric
         ((K n).toHistory.activeStage (σ n)) (σ n)) ε C1' C2' (y n), W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness_theta_P6HN.{u} hε hε' θ₀ hθ₀ hθ₀1
+  obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness_theta.{u} hε hε' θ₀ hθ₀ hθ₀1
   refine ⟨Cs, hCs, fun C => ?_⟩
   obtain ⟨Cb, hCb, hD⟩ := hall C
   choose Rn hRn m₀ _hm₀ ζ δ₀ hζ hδ h4 using fun n : ℕ => hD ((n : ℝ) + 1) (by positivity)
@@ -273,7 +274,7 @@ theorem hcww_of_uniformCapWindow_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 /
       W.capTubeHasNeckChart ε := by
     rw [hσ n]
     exact hW
-  exact (K n).spatialWitness_stage_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hW'
+  exact (K n).spatialWitness_stage_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hW'
 
 end RetainedCoreHistory
 

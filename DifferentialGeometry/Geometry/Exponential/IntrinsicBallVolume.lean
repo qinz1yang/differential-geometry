@@ -44,7 +44,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicBallChart_of_rm04_inj
+theorem exists_intrinsicBallChart_of_curvature_bound_and_injRadius
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -73,7 +73,7 @@ theorem intrinsicBallChart_of_rm04_inj
     intro z hz
     have hzmetric : z ∈ Metric.ball (0 : E)
         (intrinsicNormalMetricRadius (Module.finrank ℝ E) K) :=
-      Metric.ball_subset_ball hrmetric hz
+      _root_.Metric.ball_subset_ball hrmetric hz
     have hlower : ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
         intrinsicFrameMetric (I := I) g hEnorm p z v v :=
       fun v ↦ (intrFrameMetric_bound_of_rm04 K hK g hEnorm hRm p hzmetric v).1
@@ -85,7 +85,7 @@ theorem intrinsicBallChart_of_rm04_inj
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicBall_volume_ge_of_rm04_inj
+theorem intrinsicBall_volume_lower_bound_of_curvature_and_injRadius
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -103,7 +103,7 @@ theorem intrinsicBall_volume_ge_of_rm04_inj
       riemannianVolumeMeasure (I := I) (M := M) g (smallNormalBall (I := I) p r) := by
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (R := ℝ) (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
-  obtain ⟨C⟩ := intrinsicBallChart_of_rm04_inj K hK c hc g hEnorm hRm hInj p hr hradius
+  obtain ⟨C⟩ := exists_intrinsicBallChart_of_curvature_bound_and_injRadius K hK c hc g hEnorm hRm hInj p hr hradius
   let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     { toPartialEquiv := C.hom.toPartialEquiv
       open_source := C.hom.open_source
@@ -140,7 +140,7 @@ theorem intrinsicBall_volume_ge_of_rm04_inj
     rw [hcast]
     have hzmetric : z ∈ Metric.ball (0 : E)
         (intrinsicNormalMetricRadius (Module.finrank ℝ E) K) :=
-      Metric.ball_subset_ball (hradius.trans (min_le_right _ _)) hz
+      _root_.Metric.ball_subset_ball (hradius.trans (min_le_right _ _)) hz
     simpa only [intrinsicFrameMetric_apply, ContinuousLinearMap.id_comp] using
       (intrFrameMetric_bound_of_rm04 K hK g hEnorm hRm p hzmetric v).1
   have himage := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_ge_of_inner_half

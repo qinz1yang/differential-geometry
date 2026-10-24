@@ -545,7 +545,7 @@ theorem exists_weakly_monotone_disks_tendsto_energy_in_embedding_neighborhood
       (closedBall (0 : ℂ) (a (n + k))) := by
     intro z hz
     have hzD : z ∈ closedBall (0 : ℂ) 1 :=
-      closedBall_subset_closedBall (ha (n + k)).2.le hz
+      _root_.Metric.closedBall_subset_closedBall (ha (n + k)).2.le hz
     calc
       diskExtension (qn n) z = qn n ⟨z, hzD⟩ := diskExtension_coe (qn n) ⟨z, hzD⟩
       _ = r (fn (n + k) z) := hqnval n ⟨z, hzD⟩

@@ -64,7 +64,7 @@ theorem H1ComplToLp_memWkpChart_three_two
   exact chartPushed_memWkp_three_two_of_laplacianDomainPow_two
     (I := I) (M := M) g α hu_h
 
-theorem exists_smoothApprox_chartW32
+theorem exists_smoothApprox_chart
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
@@ -90,7 +90,7 @@ noncomputable def smoothApproxSeqWkpThree
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (n : ℕ) : SmoothScalar g :=
-  (exists_smoothApprox_chartW32 (I := I) (M := M) g hu_h
+  (exists_smoothApprox_chart (I := I) (M := M) g hu_h
     (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))).choose
 
 theorem smoothApproxSeqWkpThree_wkpNormChart_le
@@ -103,7 +103,7 @@ theorem smoothApproxSeqWkpThree_wkpNormChart_le
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
         (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n).toFun x) ≤
       ENNReal.ofReal (1 / ((n : ℝ) + 1)) :=
-  (exists_smoothApprox_chartW32 (I := I) (M := M) g hu_h
+  (exists_smoothApprox_chart (I := I) (M := M) g hu_h
     (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))).choose_spec
 
 theorem smoothApproxSeqWkpThree_wkpNormChart_diff_le

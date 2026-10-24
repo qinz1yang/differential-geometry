@@ -17,10 +17,10 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem completion_attained_data_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+theorem completion_attained_data (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
@@ -37,10 +37,10 @@ theorem completion_attained_data_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace 
     ballVolume ĝ q r = ENNReal.ofReal (w * r ^ 3) ∧
       ∀ y ∈ riemannianBallOf ĝ q (L * ρ q),
         SectionalBoundedBelowAt ĝ y (-((L * ρ q) ^ 2)⁻¹) := by
-  have hdata := completion_cut_local_data_BDRY1 W g ĝ (by norm_num) heq (ρ := 1) one_pos
+  have hdata := completion_cut_local_data W g ĝ (by norm_num) heq (ρ := 1) one_pos
   have hbudget : ∀ {C : ℝ}, 0 ≤ C → 24 * C ≤ n →
       ENNReal.ofReal (3 * C * ρ q + 4) < distanceToBoundary W g q :=
-    fun hC hn => ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp hC hn q hq
+    fun hC hn => ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp hC hn q hq
   refine ⟨?_, ?_⟩
   · have hb := hbudget (C := 2 / 3) (by norm_num) (by linarith)
     have hrq : ENNReal.ofReal (r * 1 + 4) ≤ distanceToBoundary W g q :=
@@ -51,15 +51,15 @@ theorem completion_attained_data_BDRY3 (W : CompactCarrier.{u}) [ConnectedSpace 
   · have hb := hbudget (C := L / 3) (by positivity) (by linarith)
     have hr' : 3 * (L / 3) * ρ q = L * ρ q := by ring
     rw [hr'] at hb
-    have hball := image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq q
+    have hball := image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq q
       (mul_nonneg hL (hρ q).le) hb.le
-    have hsub := riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g
+    have hsub := riemannianBallOf_subset_lt_distanceToBoundary W g
       (mul_nonneg hL (hρ q).le) (by norm_num) hb.le
     intro y hy
     have hy' : y.val ∈ riemannianBallOf g q.val (L * ρ q) := hball ▸ ⟨y, hy, rfl⟩
     exact ((hdata.1 y (hsub hy') _).1).mpr (hsec _ hy')
 
-theorem exists_uniform_metric_model_completion_BDRY3 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
+theorem exists_uniform_metric_model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -91,13 +91,13 @@ theorem exists_uniform_metric_model_completion_BDRY3 {σ : ℝ} (hσ : 0 < σ) (
     exists_uniform_metric_model (I := 𝓡 3) hdim hσ hσ1
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hn16 q hq w r hw hww hr hr2 hvol hsec
-  have hcN := completeSpace_completion_BDRY2 W ĝ hcomplete
-  obtain ⟨hvolN, hsecN⟩ := completion_attained_data_BDRY3 W g ĝ heq ρ hρ hbcp q hq hr hr2
+  have hcN := completeSpace_completion W ĝ hcomplete
+  obtain ⟨hvolN, hsecN⟩ := completion_attained_data W g ĝ heq ρ hρ hbcp q hq hr hr2
     (by linarith) hn16 hnL hvol hsec
   exact @hmodel (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ _ hcN ĝ
     (inducedMetricSpace_hmetric ĝ) q (ρ q) w r (hρ q) hw hww hr hr2 hvolN hsecN
 
-theorem completion_rank_le_two_BDRY3 :
+theorem completion_rank_le_two :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -126,13 +126,13 @@ theorem completion_rank_le_two_BDRY3 :
     exists_local_rank_exclusion_of_attained_volume.{u, 0} (I := 𝓡 3) hdim
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hn16 q hq w r hw hww hr hr2 hvol hsec
-  have hcN := completeSpace_completion_BDRY2 W ĝ hcomplete
-  obtain ⟨hvolN, hsecN⟩ := completion_attained_data_BDRY3 W g ĝ heq ρ hρ hbcp q hq hr hr2
+  have hcN := completeSpace_completion W ĝ hcomplete
+  obtain ⟨hvolN, hsecN⟩ := completion_attained_data W g ĝ heq ρ hρ hbcp q hq hr hr2
     (by linarith) hn16 hnL hvol hsec
   exact @hrank (W.pieceInterior ⊤) (inducedMetricSpace ĝ) _ _ _ hcN ĝ
     (inducedMetricSpace_hmetric ĝ) q (ρ q) w r (hρ q) hw hww hr hr2 hvolN hsecN
 
-theorem scaledSplittingRank_completion_le_two_BDRY3 :
+theorem scaledSplittingRank_completion_le_two :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -153,7 +153,7 @@ theorem scaledSplittingRank_completion_le_two_BDRY3 :
           SectionalBoundedBelowAt g y (-((L₀ * ρ q) ^ 2)⁻¹)) →
         @scaledSplittingRank.{u, 0} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
           (fun x => ρ x) (fun x => hρ x) β q ≤ 2 := by
-  obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmain⟩ := completion_rank_le_two_BDRY3.{u}
+  obtain ⟨w₀, hw₀, hw₀c, L₀, hL₀, hmain⟩ := completion_rank_le_two.{u}
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hn16 w hw hww β hβ q hq hfirst hsec
   have hd : 0 < distanceToBoundary W g q.val := (zero_le).trans_lt hq

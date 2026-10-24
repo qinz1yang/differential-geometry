@@ -16,7 +16,7 @@ namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
-theorem exists_retainedSide_CXHB (Rc : GeometricCutoffRecord H i pp)
+theorem exists_retainedSide (Rc : GeometricCutoffRecord H i pp)
     (α : (H.event i).transition.trace.tubes.Index) :
     ∃ b : Bool, (H.event i).RetainedBoundary (α, b) := by
   by_cases h : (H.event i).RetainedBoundary (α, true)
@@ -25,7 +25,7 @@ theorem exists_retainedSide_CXHB (Rc : GeometricCutoffRecord H i pp)
     by_contra h'
     exact h ((Rc.one_retained_side α).mpr h')
 
-theorem protected_component_meets_tube_CXHB (Rc : GeometricCutoffRecord H i pp)
+theorem protected_component_meets_tube (Rc : GeometricCutoffRecord H i pp)
     (α : (H.event i).transition.trace.tubes.Index) :
     ∃ x : (H.event i).incoming.terminalRegularOpen,
       x.1 ∈ (H.event i).transition.trace.tubes.core ∧
@@ -34,7 +34,7 @@ theorem protected_component_meets_tube_CXHB (Rc : GeometricCutoffRecord H i pp)
       x.1 ∈ interior (Subtype.val '' (H.event i).transition.trace.retainedCore) ∧
       ¬ Disjoint (connectedComponent x.1)
         (Set.range ((H.event i).transition.trace.tubes.tube α)) := by
-  obtain ⟨b, hb⟩ := Rc.exists_retainedSide_CXHB α
+  obtain ⟨b, hb⟩ := Rc.exists_retainedSide α
   obtain ⟨y⟩ : Nonempty (Sphere 2) :=
     (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
   let T := (H.event i).transition.trace.tubes
@@ -51,7 +51,7 @@ theorem protected_component_meets_tube_CXHB (Rc : GeometricCutoffRecord H i pp)
   subst hzdef
   exact ⟨(y, TubeSystem.boundaryLevel b), rfl⟩
 
-theorem htube_forces_noCrossing_CXHB (Rc : GeometricCutoffRecord H i pp)
+theorem htube_forces_noCrossing (Rc : GeometricCutoffRecord H i pp)
     (htube : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier),
       (H.event i).RegularCrossing p' q → ∀ j,
       Disjoint (connectedComponent p') (Set.range ((H.event i).transition.trace.tubes.tube j)))
@@ -62,10 +62,10 @@ theorem htube_forces_noCrossing_CXHB (Rc : GeometricCutoffRecord H i pp)
         ((pp.protectedRadius (H.time i.succ)) ^ 2)⁻¹ ∧
       x.1 ∈ interior (Subtype.val '' (H.event i).transition.trace.retainedCore) ∧
       ∀ q, ¬ (H.event i).RegularCrossing x.1 q := by
-  obtain ⟨x, hx, hsc, hint, hmeet⟩ := Rc.protected_component_meets_tube_CXHB α
+  obtain ⟨x, hx, hsc, hint, hmeet⟩ := Rc.protected_component_meets_tube α
   exact ⟨x, hx, hsc, hint, fun q hc => hmeet (htube x.1 q hc α)⟩
 
-theorem cutTubeDisjoint_iff_noCut_CXHB (Rc : GeometricCutoffRecord H i pp)
+theorem cutTubeDisjoint_iff_noCut (Rc : GeometricCutoffRecord H i pp)
     (hPC : ∀ x : (H.event i).incoming.terminalRegularOpen,
       x.1 ∈ (H.event i).transition.trace.tubes.core →
       metricScalarAt (H.event i).terminal.metric x ≤
@@ -79,7 +79,7 @@ theorem cutTubeDisjoint_iff_noCut_CXHB (Rc : GeometricCutoffRecord H i pp)
   constructor
   · intro htube
     refine ⟨fun α => ?_⟩
-    obtain ⟨x, hx, hsc, hint, hno⟩ := Rc.htube_forces_noCrossing_CXHB htube α
+    obtain ⟨x, hx, hsc, hint, hno⟩ := Rc.htube_forces_noCrossing htube α
     obtain ⟨q, hq⟩ := hPC x hx hsc hint
     exact hno q hq
   · intro hE _ _ _ j

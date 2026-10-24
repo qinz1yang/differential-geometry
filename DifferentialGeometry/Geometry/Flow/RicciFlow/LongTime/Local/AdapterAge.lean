@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -9,12 +10,12 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem tendsto_age_mul_of_tendsto_time_mul_P6L {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t Q : ℕ → ℝ}
+theorem tendsto_age_mul_of_tendsto_time_mul {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t Q : ℕ → ℝ}
     (hQ : ∀ n, 0 < Q n) (h : Tendsto (fun n => t n * Q n) atTop atTop) :
     Tendsto (fun n => (a₀ + t n) * Q n) atTop atTop :=
   tendsto_atTop_mono (fun n => by nlinarith [hQ n]) h
 
-theorem tendsto_age_mul_of_selection_P6L {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t s r Q : ℕ → ℝ}
+theorem tendsto_age_mul_of_selection {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t s r Q : ℕ → ℝ}
     (hQ : ∀ n, 0 < Q n) (hs : ∀ n, t n - r n ^ 2 / 2 ≤ s n) (hr : ∀ n, r n ^ 2 ≤ t n)
     (h : Tendsto (fun n => t n * Q n) atTop atTop) :
     Tendsto (fun n => (a₀ + s n) * Q n) atTop atTop := by
@@ -24,7 +25,7 @@ theorem tendsto_age_mul_of_selection_P6L {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t s 
   have h1 : 0 ≤ a₀ + s n - t n / 2 := by linarith [hs n, hr n]
   nlinarith [mul_nonneg h1 (hQ n).le]
 
-theorem tendsto_selection_time_margin_P6L {T s r Q L : ℕ → ℝ} (hQ : ∀ n, 0 < Q n)
+theorem tendsto_selection_time_margin {T s r Q L : ℕ → ℝ} (hQ : ∀ n, 0 < Q n)
     (hsel : ∀ n, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n) (hL : Tendsto L atTop atTop) :
     Tendsto (fun n => Q n * (s n - (T n - r n ^ 2 / 2))) atTop atTop := by
   have hL2 : Tendsto (fun n => L n ^ 2) atTop atTop :=
@@ -35,7 +36,7 @@ theorem tendsto_selection_time_margin_P6L {T s r Q L : ℕ → ℝ} (hQ : ∀ n,
   calc L n ^ 2 = Q n * (L n ^ 2 / Q n) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left h hq.le
 
-theorem exists_selection_margin_scale_P6L {R0 r : ℕ → ℝ} (hR0 : ∀ n, 0 < R0 n)
+theorem exists_selection_margin_scale {R0 r : ℕ → ℝ} (hR0 : ∀ n, 0 < R0 n)
     (hr : ∀ n, 0 < r n) (hX : Tendsto (fun n => R0 n * r n ^ 2) atTop atTop) :
     ∃ L : ℕ → ℝ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop,
       2 * L n ^ 2 / R0 n ≤ r n ^ 2 / 2 ∧ 2 * L n / Real.sqrt (R0 n) ≤ r n / 2 := by
@@ -63,7 +64,7 @@ theorem exists_selection_margin_scale_P6L {R0 r : ℕ → ℝ} (hR0 : ∀ n, 0 <
   · rw [div_le_iff₀ hsR]
     nlinarith
 
-theorem half_le_age_ratio_P6L {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
+theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
     (hB : 2 * B ≤ (a₀ + s) * Q) (ht : s - B / Q ≤ t) :
     1 / 2 ≤ (a₀ + t) / (a₀ + s) := by
   rw [le_div_iff₀ has]
@@ -72,7 +73,7 @@ theorem half_le_age_ratio_P6L {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 
     linarith
   linarith
 
-theorem AdmissiblePinchingFunction.two_mul_add_P6L {Phi : ℝ → ℝ}
+theorem AdmissiblePinchingFunction.two_mul_add {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) :
     AdmissiblePinchingFunction (fun s => 2 * Phi s + 2 * Phi 0) := by
   have h2 : AdmissiblePinchingFunction (fun s => 2 * Phi s) :=
@@ -96,7 +97,7 @@ theorem AdmissiblePinchingFunction.two_mul_add_P6L {Phi : ℝ → ℝ}
         simpa using hPhi.quotientTendsto.const_mul 2 }
   exact h2.add_const (by have := hPhi.pos 0; positivity)
 
-theorem rescalePinchingFunction_le_of_half_le_P6L {Phi : ℝ → ℝ}
+theorem rescalePinchingFunction_le_of_half_le {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {lam : ℝ} (hlam : 1 / 2 ≤ lam) (u : ℝ) :
     rescalePinchingFunction lam Phi u ≤ 2 * Phi u + 2 * Phi 0 := by
   have hp0 := hPhi.pos 0

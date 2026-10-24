@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 

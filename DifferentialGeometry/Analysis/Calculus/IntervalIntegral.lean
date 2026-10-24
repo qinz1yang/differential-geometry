@@ -1,0 +1,24 @@
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+noncomputable section
+
+open MeasureTheory Real Set
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+theorem integral_interval_comp_sub_left_rpow {a t : ℝ} (ha : -1 < a) :
+    ∫ s : ℝ in t / 2..t, (t - s) ^ a = (t / 2) ^ (a + 1) / (a + 1) := by
+  rw [intervalIntegral.integral_comp_sub_left (fun u : ℝ => u ^ a) t]
+  simp only [sub_self]
+  rw [show t - t / 2 = t / 2 by ring]
+  rw [integral_rpow (Or.inl ha)]
+  have hexp : 0 < a + 1 := by linarith
+  rw [Real.zero_rpow hexp.ne']
+  ring
+
+theorem integral_Ioc_comp_sub_left_rpow {a t : ℝ} (ha : -1 < a) (ht : 0 ≤ t) :
+    ∫ s in Set.Ioc (t / 2) t, (t - s) ^ a = (t / 2) ^ (a + 1) / (a + 1) := by
+  rw [← intervalIntegral.integral_of_le (by linarith : t / 2 ≤ t)]
+  exact integral_interval_comp_sub_left_rpow ha
+
+end DifferentialGeometry.Analysis.Calculus

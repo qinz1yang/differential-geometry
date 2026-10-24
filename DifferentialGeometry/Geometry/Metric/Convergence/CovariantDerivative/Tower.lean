@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantSumCross
-import DifferentialGeometry.Tensor.Mixed.Field
+import DifferentialGeometry.Geometry.TensorField.Mixed.Field
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise

@@ -17,7 +17,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem exists_strictMono_eq_of_mem_finite_FDC1 {ι : Type*} {S : Set ι} (hS : S.Finite)
+theorem exists_strictMono_eq_of_mem_finite {ι : Type*} {S : Set ι} (hS : S.Finite)
     {w : ℕ → ι} (hw : ∀ n, w n ∈ S) : ∃ i ∈ S, ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, w (φ n) = i := by
   have hfreq : ∃ i ∈ S, ∃ᶠ n in atTop, w n = i := by
     by_contra hcon
@@ -35,13 +35,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem fdc02_witness_subsequence_FDC1
+theorem witness_subsequence
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {qs : ℕ → X} {q : X} (hq : Tendsto qs atTop (𝓝 q)) {w : ℕ → X}
     (hw : ∀ n, w n ∈ L.edge.centres) :
     ∃ i ∈ L.edge.centres, ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ n, w (φ n) = i) ∧
       Tendsto (qs ∘ φ) atTop (𝓝 q) := by
-  obtain ⟨i, hi, φ, hφ, hφi⟩ := exists_strictMono_eq_of_mem_finite_FDC1 L.edge.finite_centres hw
+  obtain ⟨i, hi, φ, hφ, hφi⟩ := exists_strictMono_eq_of_mem_finite L.edge.finite_centres hw
   exact ⟨i, hi, φ, hφ, hφi, hq.comp hφ.tendsto_atTop⟩
 
 end DifferentialGeometry.Geometry.Collapse

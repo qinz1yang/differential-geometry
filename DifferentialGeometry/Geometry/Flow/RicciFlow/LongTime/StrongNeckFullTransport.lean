@@ -37,7 +37,7 @@ private local instance s16b_sigmaSurvivor (first : Fin (H.eventCount + 1))
 private local instance s16b_sigmaOpens (W : Opens (H.stageAt t).Carrier) : SigmaCompactSpace W :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
 
-theorem historyStrongNeckFull_of_survivor_strongNeck_C12X (y : (H.stageAt t).Carrier) {R : ℝ}
+theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier) {R : ℝ}
     (hR : 0 < R) (hscal : metricScalarAt (H.stageMetric (H.activeStage t) t) y = R) {s : ℝ}
     (G : (H.stage (H.activeStage t)).IncomingSlab (H.time (H.activeStage t)) s) (hts : (t : ℝ) < s)
     (hG : ∀ τ ∈ Icc (H.time (H.activeStage t)) (t : ℝ),
@@ -66,7 +66,7 @@ theorem historyStrongNeckFull_of_survivor_strongNeck_C12X (y : (H.stageAt t).Car
     (nk : StrongNeck ({ base := { metric := hfam } } : SolutionOn (I := ThreeModel) (M := W)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
       ε ⟨y, hy⟩ 0) :
-    H.HistoryStrongNeckFull_C12X (H.activeStage t) G ε y t := by
+    H.HistoryStrongNeckFull (H.activeStage t) G ε y t := by
   have hts' : H.time first < s :=
     (H.time_strictMono.monotone hle).trans_lt ((H.activeStage_time_le t).trans_lt hts)
   let U := H.backwardSurvivorDomain first (H.activeStage t) hle
@@ -147,7 +147,7 @@ private def s16b_fullBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
 private theorem s16b_full_iff_exists_body {K : ObservedHistory.{u}}
     {k : Fin (K.eventCount + 1)} {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s}
     {eps : ℝ} {y : (K.stage k).Carrier} {t : ℝ} :
-    K.HistoryStrongNeckFull_C12X k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1))
+    K.HistoryStrongNeckFull k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1))
       (hle : first ≤ k),
       K.s16b_fullBody k G eps y t first (K.backwardSurvivorDomain first k hle)
         (K.backwardSurvivorTerminalMap first k hle)
@@ -185,8 +185,8 @@ variable {H : RetainedCoreHistory.{u}} (T : ℝ) (hT : H.horizon ≤ T)
 
 theorem historyStrongNeckFull_extendHorizon_iff_C12X {k : Fin (H.eventCount + 1)} {s : ℝ}
     {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} :
-    (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeckFull_C12X k G eps y t ↔
-      H.toHistory.HistoryStrongNeckFull_C12X k G eps y t := by
+    (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeckFull k G eps y t ↔
+      H.toHistory.HistoryStrongNeckFull k G eps y t := by
   refine (ObservedHistory.s16b_full_iff_exists_body
     (K := (H.extendHorizon T hT S hS).toHistory) (k := k) (G := G)).trans (Iff.trans ?_
       (ObservedHistory.s16b_full_iff_exists_body (K := H.toHistory) (k := k) (G := G)).symm)
@@ -241,11 +241,11 @@ private theorem s16b_fullBody_prefix_transfer {s : ℝ}
     rfl
   exact key _ _ hfe
 
-theorem historyStrongNeckFull_of_prefixAt_C12X {s : ℝ}
+theorem historyStrongNeckFull_of_prefixAt {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) {eps t : ℝ} {y : (H.stage k).Carrier}
-    (h : (H.prefixAt k).toHistory.HistoryStrongNeckFull_C12X
+    (h : (H.prefixAt k).toHistory.HistoryStrongNeckFull
       (Fin.last (H.prefixAt k).eventCount) G eps y t) :
-    H.toHistory.HistoryStrongNeckFull_C12X k G eps y t := by
+    H.toHistory.HistoryStrongNeckFull k G eps y t := by
   obtain ⟨first, hle, hb⟩ := h
   have hleH : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ k :=
     Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hle)

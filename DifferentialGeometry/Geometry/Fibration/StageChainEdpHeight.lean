@@ -44,8 +44,8 @@ local instance instMetricC_EDPEh
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem Gaf02Chain.edge_height_EH_EDPE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02Chain.edge_height
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -65,9 +65,9 @@ theorem Gaf02Chain.edge_height_EH_EDPE
   intro κ t A Tq
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order_EDPE
+  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order
   have hc2 : 0 < c 2 := lt_trans hc0 (lt_trans hc01 hc12)
-  obtain ⟨hC100, hsd⟩ := C.edp01_GAF8 hcw hSΞ
+  obtain ⟨hC100, hsd⟩ := C.scale_bounds hcw hSΞ
   have hκ : 0 ≤ κ := by
     have : 0 ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) := by
       linarith only [hC100]
@@ -88,10 +88,10 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     intro p hp hη ht3 ht5
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
-    have hq := scale_ratio_ball_EDPE L.toLocalChartPackets hΛ hp
-    have hz := edgeMarker_eq_one_EDPE L.toLocalChartPackets hΔ0 hj hp
+    have hq := scale_ratio_ball L.toLocalChartPackets hΛ hp
+    have hz := edgeMarker_eq_one L.toLocalChartPackets hΔ0 hj hp
       (by linarith only [hη, hΔ0]) ht3 (by linarith only [ht5, hΔ0])
-    have hAv := (C.heightAxis_value_EDPE p).1
+    have hAv := (C.heightAxis_value p).1
     rw [hz, one_mul] at hAv
     have htp : t p = L.edge.smoothing p / ρ p := rfl
     have hFt : L.edge.smoothing p / ρ j / (ρ p / ρ j) = t p := by
@@ -125,7 +125,7 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
     obtain ⟨hAsm, hssm, -, -, -⟩ := C.final_smooth_EDPE
-    obtain ⟨Hd, hHd, -, -, hband, -⟩ := C.final_derivative_EDPE
+    obtain ⟨Hd, hHd, -, -, hband, -⟩ := C.derivative
     have hgW : g.inner p W W = ρ j ^ 2 := by
       have hr2 : 0 < ρ j ^ 2 := by positivity
       field_simp [hrj.ne'] at hW
@@ -157,7 +157,7 @@ theorem Gaf02Chain.edge_height_EH_EDPE
       rw [hsqrt] at h
       exact h
     have b2 : |mvfderiv 𝓘(ℝ, E3) ρ p W| ≤ Λ * ρ j := by
-      have h := abs_mvfderiv_scale_le_GAFS L.toLocalChartPackets hΛ p W
+      have h := abs_mvfderiv_scale_le L.toLocalChartPackets hΛ p W
       rw [hsqrt] at h
       exact h
     have hjF : j ∈ L.edge.finite_centres.toFinset := (Set.Finite.mem_toFinset _).mpr hj
@@ -201,7 +201,7 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
       exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj)
 
-theorem norm_le_abs_add_abs_EDPE (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ≤ |v 0| + |v 1| := by
+theorem norm_le_abs_add_abs (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ≤ |v 0| + |v 1| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs,
     sq_abs]
   have h : (v 0) ^ 2 + (v 1) ^ 2 ≤ (|v 0| + |v 1|) ^ 2 := by
@@ -215,7 +215,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mvfderiv_homotopyPair_EDPE {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : ℝ)
+theorem mvfderiv_homotopyPair {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : ℝ)
     (hf₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₁ x) (hf₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₂ x)
     (hh₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₁ x) (hh₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₂ x)
     (W : TangentSpace I x) :
@@ -235,8 +235,8 @@ theorem mvfderiv_homotopyPair_EDPE {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ
       (contMDiffAt_const.mul hf).mdifferentiableAt (by simp)
     have hh'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => τ * h z) x :=
       (contMDiffAt_const.mul hh).mdifferentiableAt (by simp)
-    rw [mvfderiv_fun_add hf'' hh'', add_apply, mvfderiv_const_mul _ _ hf',
-      mvfderiv_const_mul _ _ hh']
+    rw [mvfderiv_fun_add hf'' hh'', add_apply, DifferentialGeometry.mvfderiv_const_mul _ _ hf',
+      DifferentialGeometry.mvfderiv_const_mul _ _ hh']
     rfl
   have hA : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![fun z => (1 - τ) * f₁ z + τ * h₁ z,
       fun z => (1 - τ) * f₂ z + τ * h₂ z] k) x := fun k => by
@@ -261,8 +261,8 @@ theorem mvfderiv_homotopyPair_EDPE {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ
 
 end Pair
 
-theorem Gaf02Chain.edge_homotopy_conorm_EDPE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02Chain.edge_homotopy_conorm
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -289,14 +289,14 @@ theorem Gaf02Chain.edge_homotopy_conorm_EDPE
   intro κ jF η t H₀ A Tq gq
   obtain ⟨hΛ, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
-  have hEH := C.edge_height_EH_EDPE hcw hSΞ hc hϑ hε0 hε hj
+  have hEH := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
   obtain ⟨hhs, -, hEHd⟩ := hEH
   refine ⟨by linarith, fun p hp hη ht1 ht2 θ hθ ξ hξ => ?_⟩
   have hrj := hρ j
-  obtain ⟨-, hco⟩ := L.edge.collar_conorm_phys_EDP3 hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
-  obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm_EDP3 hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
+  obtain ⟨-, hco⟩ := L.edge.collar_conorm_phys hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
+  obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
   obtain ⟨-, -, -, hT, hg⟩ := C.final_smooth_EDPE
-  obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.final_derivative_EDPE
+  obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.derivative
   have hηc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ η p :=
     (L.edge.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hp)
   have htc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ t p :=
@@ -309,7 +309,7 @@ theorem Gaf02Chain.edge_homotopy_conorm_EDPE
         fun z => (1 - θ) * H₀ z + θ * Tq z]) p W =
       (1 - θ) • mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W +
         θ • mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W := fun W => by
-    rw [mvfderiv_homotopyPair_EDPE θ hηc hHc hgc hTc W]
+    rw [mvfderiv_homotopyPair θ hηc hHc hgc hTc W]
     change _ = (1 - θ) • mvfderiv 𝓘(ℝ, E3)
       (edgeReferenceCoordinates ![L.edge.coord j, fun z => L.edge.smoothing z / ρ z]) p W + _
     rw [← hD]
@@ -330,7 +330,7 @@ theorem Gaf02Chain.edge_homotopy_conorm_EDPE
     have hunit : (ρ j)⁻¹ ^ 2 * g.inner p W W = 1 := by
       rw [hW']
       field_simp
-    refine (norm_le_abs_add_abs_EDPE _).trans ?_
+    refine (norm_le_abs_add_abs _).trans ?_
     rw [PiLp.sub_apply, PiLp.sub_apply, edgeReferenceCoordinates_derivative hGc W 0,
       edgeReferenceCoordinates_derivative hFc W 0, edgeReferenceCoordinates_derivative hGc W 1,
       edgeReferenceCoordinates_derivative hFc W 1]
@@ -346,11 +346,11 @@ theorem Gaf02Chain.edge_homotopy_conorm_EDPE
     fun ξ' hξ' => by
       obtain ⟨W, hW, -, h9⟩ := hco ξ' hξ'
       exact ⟨W, hW, h9⟩
-  obtain ⟨W, hW, hlt⟩ := conorm_homotopy_EDP3 _ _ _ ha hab hθ.1 hθ.2 ξ hξ
+  obtain ⟨W, hW, hlt⟩ := conorm_homotopy _ _ _ ha hab hθ.1 hθ.2 ξ hξ
   exact ⟨W, hW, by rw [hpair W]; exact hlt⟩
 
-theorem Gaf02Chain.edge_trace_EDPE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02Chain.edge_trace
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -375,9 +375,9 @@ theorem Gaf02Chain.edge_trace_EDPE
   intro κ jF η t H₀ A Tq gq θ hθ p hp hη ht5 a ha hfib hH
   obtain ⟨hΛ, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  obtain ⟨hhs, hEHv, -⟩ := C.edge_height_EH_EDPE hcw hSΞ hc hϑ hε0 hε hj
-  obtain ⟨-, hlow, -⟩ := C.low_branch_EDPE hc
-  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order_EDPE
+  obtain ⟨hhs, hEHv, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
+  obtain ⟨-, hlow, -⟩ := C.low_branch hc
+  obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order
   have hκ0 : 0 ≤ κ * Δ := by
     have hκ : 0 ≤ κ := by
       obtain ⟨hnum, -⟩ := C.numbers
@@ -389,7 +389,7 @@ theorem Gaf02Chain.edge_trace_EDPE
         positivity
       exact mul_nonneg this hΛ
     exact mul_nonneg hκ hΔ0.le
-  have hgη := ((C.edgeAxis_value_EDPE jF p).2 hp (by linarith only [hη, hΔ0])
+  have hgη := ((C.edgeAxis_value jF p).2 hp (by linarith only [hη, hΔ0])
     (by linarith only [ht5, hΔ0])).2
   change |gq p - η p| < 5 / 4 * c 2 at hgη
   have hθ0 := hθ.1
@@ -411,8 +411,8 @@ theorem Gaf02Chain.edge_trace_EDPE
     · have := hEHv p hp hη h3 ht5
       have := (abs_lt.mp this).2
       linarith only [this, h2]
-  have hH₀2 : t p ≤ 2 * Δ → H₀ p ≤ 2 * Δ := fun h2 => edgeRowHeight_le_two_EDP3 hΔ0 h2
-  have hH₀t : 2 * Δ ≤ t p → H₀ p = t p := fun h2 => edgeRowHeight_eq_self_EDP3 hΔ0 h2
+  have hH₀2 : t p ≤ 2 * Δ → H₀ p ≤ 2 * Δ := fun h2 => edgeRowHeight_le_two hΔ0 h2
+  have hH₀t : 2 * Δ ≤ t p → H₀ p = t p := fun h2 => edgeRowHeight_eq_self hΔ0 h2
   have hhigh : 2 * Δ < t p → |Tq p - t p| < 50 * (c 2 + κ * Δ) := fun h2 =>
     hEHv p hp hη (by linarith only [h2, hΔ0]) ht5
   refine ⟨hη401, ?_, fun hrim => ?_⟩
@@ -457,8 +457,8 @@ theorem Gaf02Chain.edge_trace_EDPE
     · have := (abs_lt.mp hfin).2
       linarith only [this, hhs, hΔ]
 
-theorem Gaf02Chain.edge_vertical_rank_EDPE
-    {L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem Gaf02Chain.edge_vertical_rank
+    {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
@@ -483,12 +483,12 @@ theorem Gaf02Chain.edge_vertical_rank_EDPE
           Function.Surjective (fun W : TangentSpace 𝓘(ℝ, E3) p =>
             (mvfderiv 𝓘(ℝ, E3) (fun z => bf (gq z)) p W, mvfderiv 𝓘(ℝ, E3) Tq p W)) := by
   intro κ jF η t A Tq gq p hp hη ht5 hga hT4
-  have htr := C.edge_trace_EDPE hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ p hp hη ht5
+  have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ p hp hη ht5
     (gq p) hga (by ring) (by rw [sub_self, zero_mul, zero_add, one_mul]; exact le_of_eq hT4)
   obtain ⟨hη401, -, hrim⟩ := htr
   obtain ⟨hband, ht1, ht2⟩ := hrim (by rw [sub_self, zero_mul, zero_add, one_mul]; exact hT4)
-  obtain ⟨hhs, -, -⟩ := C.edge_height_EH_EDPE hcw hSΞ hc hϑ hε0 hε hj
-  obtain ⟨hsmall, hco⟩ := C.edge_homotopy_conorm_EDPE hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj
+  obtain ⟨hhs, -, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
+  obtain ⟨hsmall, hco⟩ := C.edge_homotopy_conorm hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj
   have hco1 := hco p hp hη ht1 ht2 1 ⟨zero_le_one, le_rfl⟩
   have hfun : edgeReferenceCoordinates ![fun z => (1 - 1) * η z + 1 * gq z,
       fun z => (1 - 1) * edgeRowHeight Δ L.edge.smoothing ρ z + 1 * Tq z] =
@@ -498,7 +498,7 @@ theorem Gaf02Chain.edge_vertical_rank_EDPE
     fin_cases k <;> funext z <;> simp
   rw [hfun] at hco1
   have hsurj : Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p) := by
-    refine surjective_of_conorm_pos_EDP6
+    refine surjective_of_conorm_pos
       (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p).toLinearMap (fun ξ hξ => ?_)
     obtain ⟨W, -, hW⟩ := hco1 ξ hξ
     refine ⟨W, ?_⟩

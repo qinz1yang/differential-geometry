@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallLate
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,10 +18,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem wideLate_of_wideAt_C11V4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem wideLate_of_wideAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ} {A κ : ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hA : 0 < A)
-    (h : LocalKappaWideAt_C11Q F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ) :
+    (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
+    (h : LocalKappaWideAt F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ) :
     ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -34,12 +35,12 @@ theorem wideLate_of_wideAt_C11V4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hA' : 0 < 51200 * Real.exp 57 * A := by positivity
   refine ⟨51200 * Real.exp 57 * A, hA', ?_⟩
   intro n H t p r hT hr hsm hvol x hx ρ' hlow hup hball
-  exact h n t p r hr (accuracy_on_late_half_P6A hacc hA' hT) hsm hvol x hx ρ' hlow hup hball
+  exact h n t p r hr (accuracy_on_late_half hacc hA' hT) hsm hvol x hx ρ' hlow hup hball
 
-theorem wideWindow_of_wideAt_C11V4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem wideWindow_of_wideAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ} {A κ : ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hA : 0 < A)
-    (h : LocalKappaWideAt_C11Q F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ) :
+    (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
+    (h : LocalKappaWideAt F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ) :
     ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -56,15 +57,15 @@ theorem wideWindow_of_wideAt_C11V4 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ ρ' : ℝ, nr v / 100 ≤ ρ' → ρ' ≤ (A + 1) * r →
           H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ' :=
-  wideWindow_of_wideLate_C11V2 (F := F) (nr := nr) (κ := κ) hA (wideLate_of_wideAt_C11V4 hacc hA h)
+  wideWindow_of_wideLate (F := F) (nr := nr) (κ := κ) hA (wideLate_of_wideAt hacc hA h)
 
-theorem localKappaWindow_zero_of_wideAt_C11V4 (D : ℝ)
+theorem localKappaWindow_zero_of_wideAt (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ} {A κ M : ℝ}, 0 < A → 0 < κ → (∀ s, nr s ≤ M) →
-      LargerBallAccuracySupply_C11S δ α →
-      LocalKappaWideAt_C11Q F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ →
+      LargerBallAccuracySupply δ α →
+      LocalKappaWideAt F δ α nr (51200 * Real.exp 57 * A) (100 * (A + 1)) κ →
       (∀ n, let H := (F.tower.history n).toHistory;
         ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
           ∃ (fixed : StaticCapScaffold) (m : ℕ) (η : ℝ)
@@ -79,10 +80,10 @@ theorem localKappaWindow_zero_of_wideAt_C11V4 (D : ℝ)
           ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
       (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
-      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt_P6B F (fun _ => 0) A κ'' := by
-  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_wide_window_late_C11V3.{u} D hD ε C1 C2 N hN
+      ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt F (fun _ => 0) A κ'' := by
+  obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_wide_window_late.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F δ α nr A κ M hA hκ hnrM hacc h hcapS hcan hdeg
-  exact hE hA hκ hnrM (wideWindow_of_wideAt_C11V4 hacc hA h) hcapS hcan hdeg
+  exact hE hA hκ hnrM (wideWindow_of_wideAt hacc hA h) hcapS hcan hdeg
 
 end DifferentialGeometry.RicciFlow.LongTime

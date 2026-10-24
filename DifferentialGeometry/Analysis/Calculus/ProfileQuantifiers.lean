@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 set_option autoImplicit false
@@ -13,15 +14,11 @@ theorem no_single_profile :
     ¬ ∃ δ : ℝ → ℝ, ∀ B : ℝ, 1 ≤ B → ∀ t : ℝ, 0 ≤ t → t ≤ B →
       0 < δ t ∧ δ t ≤ 1 / B := by
   rintro ⟨δ, hδ⟩
-  have hd := (hδ 1 le_rfl 1 zero_le_one le_rfl).1
-  let B : ℝ := max 1 (2 / δ 1)
-  have hB : 1 ≤ B := le_max_left _ _
-  have hpos : 0 < B := lt_of_lt_of_le zero_lt_one hB
-  have hup := (hδ B hB 1 zero_le_one hB).2
-  have hprod : B * δ 1 ≤ 1 := by
-    have := (le_div_iff₀ hpos).mp hup
-    simpa only [mul_comm] using this
-  have hlo : 2 ≤ B * δ 1 := (div_le_iff₀ hd).mp (le_max_right 1 (2 / δ 1))
+  have hd : 0 < δ 1 := (hδ 1 le_rfl 1 zero_le_one le_rfl).1
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (K := ℝ) hd
+  have hB : 1 ≤ (n + 1 : ℝ) := by
+    exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
+  have hle := (hδ (n + 1) hB 1 zero_le_one hB).2
   linarith
 
 theorem finite_horizon_choice_does_not_supply_one_profile :

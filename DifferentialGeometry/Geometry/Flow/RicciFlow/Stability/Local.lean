@@ -21,7 +21,7 @@ abbrev ModelBall (L : ℝ) : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3))
   ⟨Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) L, Metric.isOpen_ball⟩
 
 theorem modelBall_mono {L L' : ℝ} (h : L' ≤ L) : ModelBall L' ≤ ModelBall L :=
-  Metric.ball_subset_ball h
+  _root_.Metric.ball_subset_ball h
 
 def localStabilityInitialJetHypothesis
     (L : ℕ → ℝ) (v : ℕ → ℝ) (hv : ∀ i, 0 < v i)

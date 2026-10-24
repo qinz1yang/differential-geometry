@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

@@ -27,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_path_lintegral_speed_lt_of_mem_closedBall_P6L
+theorem exists_path_lintegral_speed_lt_and_edist_lt_of_mem_closedBall
     (g : SmoothRiemannianMetric I M) {z y : M} {r eta : Real}
     (hr : 0 ≤ r) (heta : 0 < eta)
     (hy : y ∈ riemannianClosedBallOf (I := I) g z r) :
@@ -93,7 +93,7 @@ theorem scalar_le_on_ball_of_gradient_bound_P6L
     div_pos hcpos (Real.sqrt_pos.2 hQ)
   have hsqP : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed, hgamdist⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall_P6L (I := I) (S.base.metric s)
+    exists_path_lintegral_speed_lt_and_edist_lt_of_mem_closedBall (I := I) (S.base.metric s)
       hradpos.le hradpos hy
   have hgamU : ∀ w ∈ Set.Icc (0 : Real) 1, gam w ∈ U := by
     intro w hw

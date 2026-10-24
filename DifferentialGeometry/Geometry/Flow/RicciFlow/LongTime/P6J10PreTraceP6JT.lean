@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hscal_of_stopped_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T ρ : ℝ}
+theorem hscal_of_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T ρ : ℝ}
     (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace Kh (Kh.activeStage aSeed) (Kh.activeStage Tn)
@@ -66,11 +67,11 @@ theorem hscal_of_stopped_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
   intro x hx w huw hwσ B v hwv hvσ
   have huw' : (uu : ℝ) ≤ w := huw
   have hdepth : (σ : ℝ) - w ≤ T / R := by linarith
-  exact scalar_le_two_mul_stopped_ceiling_CXJT0 Kh haT hsT has seedTrace y L hR hgood hQb hstep
+  exact scalar_le_two_mul_stopped_ceiling Kh haT hsT has seedTrace y L hR hgood hQb hstep
     hwσ le_rfl (huS.trans huw) (huL.trans huw') hdepth (hball x hx) B
     (fun v' hwv' hv'σ => hstopX x hx w huw hwσ B v' hwv' hv'σ) v hwv hvσ
 
-theorem hscal_of_sameSlab_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb : ℝ}
+theorem hscal_of_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -124,7 +125,7 @@ theorem hscal_of_sameSlab_ceiling_P6JT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (Qb * R n) := by
   intro D T hD hT hstep
-  filter_upwards [scalar_le_two_mul_sameSlab_ceiling_CXJT0 Kh Tn aSeed σ haT hsT has p seedTrace
+  filter_upwards [scalar_le_two_mul_sameSlab_ceiling Kh Tn aSeed σ haT hsT has p seedTrace
     y R L hR hL hgood hwin hdistW hQb D T hD hT hstep, hslabW T hT] with n hn hsl
   intro hball uu huu x hx w huw hwσ B v hwv hvσ
   have huw' : (uu : ℝ) ≤ w := huw
@@ -138,7 +139,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_of_extendAt_lateHI_ceiling_P6JT
+theorem hsurvive_of_extendAt_lateHI_ceiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -212,7 +213,7 @@ theorem hsurvive_of_extendAt_lateHI_ceiling_P6JT
   subst hHs
   obtain rfl := eq_of_heq hts'
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI_P6LL hphi recordsF hHI
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀
       (A := A) (T := T) (Q := Qb) hA hT hQ1
   refine ⟨K₀, hK₀, ?_⟩
@@ -231,7 +232,7 @@ theorem hsurvive_of_extendAt_lateHI_ceiling_P6JT
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   exact hn (ys n) (hys n) uu rfl (hcn uu rfl)
 
-theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling_P6JT
+theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -323,10 +324,10 @@ theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling_P6JT
           (A / Real.sqrt (R n)),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Cball * R n) →
       (Hs n).isTracedRegion (ts n) (ys n) (A / Real.sqrt (R n)) (T / R n) (K * R n) :=
-  hsurvive_of_extendAt_lateHI_ceiling_P6JT hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale
+  hsurvive_of_extendAt_lateHI_ceiling hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale
     hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     ((le_max_right _ _).trans hQb)
-    (ObservedHistory.hscal_of_sameSlab_ceiling_P6JT Hs Tn aSeed ts haT hsT has pT seedTrace ys R L
+    (ObservedHistory.hscal_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L
       hR hL hgood hwin hdistW hQb hslabW)
 
 end RetainedCoreHistory

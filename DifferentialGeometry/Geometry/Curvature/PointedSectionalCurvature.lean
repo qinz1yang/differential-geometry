@@ -41,13 +41,13 @@ private theorem riemannOp_restrictOpen_eq
   have hp (z : TangentSpace I (x : M)) : g.inner (x : M) z A = g.inner (x : M) z B := by
     calc
       _ = metricRm04StandardAt (I := I) (g.restrictOpen (I := I) U) x v w u z :=
-        (rm04_eq_inner_riem (g.restrictOpen (I := I) U) x v w u z).symm
+        (eq_inner_riem (g.restrictOpen (I := I) U) x v w u z).symm
       _ = metricRm04StandardAt (I := I) g (x : M) v w u z := by
         have hr := metricRm04StandardAt_restrictOpen g U x v w u z
         erw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
           mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at hr
         exact hr
-      _ = _ := rm04_eq_inner_riem g (x : M) v w u z
+      _ = _ := eq_inner_riem g (x : M) v w u z
   change A = B
   apply sub_eq_zero.mp
   by_contra hne

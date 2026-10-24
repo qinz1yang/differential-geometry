@@ -20,7 +20,7 @@ universe u
 
 variable {X : Type u}
 
-theorem rank_eq_at_positive_time_of_spreading
+private theorem rank_eq_at_positive_time_core
     {rank : Real → X → Nat} {T : Real}
     (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
       ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
@@ -47,7 +47,7 @@ theorem rank_eq_at_positive_time_of_spreading
     exact hs_rank.trans (hspread hs_mem.1.le hs_mem.2 ht.2 y x)
   exact le_antisymm hxy hyx
 
-theorem rank_monotoneOn_of_spreading
+private theorem rank_monotoneOn_core
     {rank : Real → X → Nat} {T : Real}
     (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
       ∀ x y, rank s x ≤ rank t y)
@@ -57,7 +57,7 @@ theorem rank_monotoneOn_of_spreading
   · exact le_rfl
   · exact hspread hs.1.le hlt ht.2 x x
 
-theorem rank_eq_on_left_interval_of_spreading
+private theorem rank_eq_on_left_interval_core
     {rank : Real → X → Nat} {T : Real}
     (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
       ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
@@ -85,7 +85,7 @@ theorem rank_eq_on_left_interval_of_spreading
     · exact hspread hs0.le hlt ht.2 x x
   exact le_antisymm hupperst hlowerst
 
-theorem exists_rank_eq_on_initial_interval_of_spreading
+private theorem exists_rank_eq_on_initial_interval_core
     [Nonempty X] {rank : Real → X → Nat} {T : Real}
     (hT : 0 < T)
     (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
@@ -110,6 +110,94 @@ theorem exists_rank_eq_on_initial_interval_of_spreading
     exact hspread ht.1.le httstar htstar.2 x xstar
   exact le_antisymm hle hqle
 
+theorem exists_positive_time_rank_function_of_spreading
+    [Nonempty X] {rank : ℝ → X → ℕ} {T : ℝ} (hT : 0 < T)
+    (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
+      ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
+    (hspread : ∀ {s t : ℝ}, 0 ≤ s → s < t → t ≤ T →
+      ∀ x y, rank s x ≤ rank t y) :
+    ∃ ρ : ℝ → ℕ,
+      (∀ t ∈ Ioc 0 T, ∀ x, rank t x = ρ t) ∧
+      MonotoneOn ρ (Ioc 0 T) ∧
+      (∀ t ∈ Ioc 0 T, ∃ ε ∈ Ioc 0 t,
+        ∀ s ∈ Ioc (t - ε) t, ρ s = ρ t) ∧
+      (∃ δ ∈ Ioc 0 T, ∀ t ∈ Ioc 0 δ, ρ t = ρ δ) ∧
+      (ρ '' Ioc 0 T).Finite := by
+  classical
+  let x : X := Classical.choice inferInstance
+  let rho : Real → Nat := fun t => rank t x
+  have hspace : ∀ t ∈ Ioc 0 T, ∀ y, rank t y = rho t := by
+    intro t ht y
+    exact rank_eq_at_positive_time_core hlower hspread ht y x
+  have hmono : MonotoneOn rho (Ioc 0 T) :=
+    rank_monotoneOn_core hspread x
+  have hleft : ∀ t ∈ Ioc 0 T, ∃ epsilon ∈ Ioc 0 t,
+      ∀ s ∈ Ioc (t - epsilon) t, rho s = rho t := by
+    intro t ht
+    exact rank_eq_on_left_interval_core hlower hspread ht x
+  obtain ⟨delta, hdelta, q, hq⟩ :=
+    exists_rank_eq_on_initial_interval_core hT hspread
+  have hinit : ∃ delta ∈ Ioc 0 T,
+      ∀ t ∈ Ioc 0 delta, rho t = rho delta := by
+    refine ⟨delta, hdelta, ?_⟩
+    intro t ht
+    have hdd : delta ∈ Ioc 0 delta := ⟨hdelta.1, le_rfl⟩
+    exact (hq t ht x).trans (hq delta hdd x).symm
+  refine ⟨rho, hspace, hmono, hleft, hinit, ?_⟩
+  apply (finite_Iic (rho T)).subset
+  rintro _ ⟨t, ht, rfl⟩
+  exact hmono ht ⟨hT, le_rfl⟩ ht.2
+
+theorem rank_eq_at_positive_time_of_spreading
+    {rank : Real → X → Nat} {T : Real}
+    (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
+      ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
+    (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ x y, rank s x ≤ rank t y)
+    {t : Real} (ht : t ∈ Ioc 0 T) (x y : X) :
+    rank t x = rank t y := by
+  by_cases hX : Nonempty X
+  · have hT : 0 < T := lt_of_lt_of_le ht.1 ht.2
+    obtain ⟨rho, hspace, -, -, -, -⟩ :=
+      @exists_positive_time_rank_function_of_spreading X hX rank T hT hlower hspread
+    exact (hspace t ht x).trans (hspace t ht y).symm
+  · have hEmpty : IsEmpty X := not_nonempty_iff.mp hX
+    exact (hEmpty.false x).elim
+
+theorem rank_monotoneOn_of_spreading
+    {rank : Real → X → Nat} {T : Real}
+    (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ x y, rank s x ≤ rank t y)
+    (x : X) : MonotoneOn (fun t => rank t x) (Ioc 0 T) := by
+  exact rank_monotoneOn_core hspread x
+
+theorem rank_eq_on_left_interval_of_spreading
+    {rank : Real → X → Nat} {T : Real}
+    (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
+      ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
+    (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ x y, rank s x ≤ rank t y)
+    {t : Real} (ht : t ∈ Ioc 0 T) (x : X) :
+    ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t, rank s x = rank t x := by
+  have hT : 0 < T := lt_of_lt_of_le ht.1 ht.2
+  let hX : Nonempty X := ⟨x⟩
+  obtain ⟨rho, hspace, -, hleft, -, -⟩ :=
+    @exists_positive_time_rank_function_of_spreading X hX rank T hT hlower hspread
+  obtain ⟨epsilon, hepsilon, hconst⟩ := hleft t ht
+  refine ⟨epsilon, hepsilon, ?_⟩
+  intro s hs
+  have hsT : s ∈ Ioc 0 T :=
+    ⟨by linarith [hs.1, sub_nonneg.mpr hepsilon.2], hs.2.trans ht.2⟩
+  exact (hspace s hsT x).trans ((hconst s hs).trans (hspace t ht x).symm)
+
+theorem exists_rank_eq_on_initial_interval_of_spreading
+    [Nonempty X] {rank : Real → X → Nat} {T : Real}
+    (hT : 0 < T)
+    (hspread : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ x y, rank s x ≤ rank t y) :
+    ∃ δ ∈ Ioc 0 T, ∃ q : Nat, ∀ t ∈ Ioc 0 δ, ∀ x, rank t x = q := by
+  exact exists_rank_eq_on_initial_interval_core hT hspread
+
 theorem rank_spatially_constant_and_locally_constant_from_left_of_spreading
     [Nonempty X] {rank : Real → X → Nat} {T : Real}
     (hT : 0 < T)
@@ -130,31 +218,6 @@ theorem rank_spatially_constant_and_locally_constant_from_left_of_spreading
     exact rank_monotoneOn_of_spreading hspread x
   · intro t ht x
     exact rank_eq_on_left_interval_of_spreading hlower hspread ht x
-
-theorem exists_positive_time_rank_function_of_spreading
-    [Nonempty X] {rank : ℝ → X → ℕ} {T : ℝ} (hT : 0 < T)
-    (hlower : ∀ t ∈ Ioc 0 T, ∀ x,
-      ∀ᶠ s in 𝓝[Icc 0 T] t, rank t x ≤ rank s x)
-    (hspread : ∀ {s t : ℝ}, 0 ≤ s → s < t → t ≤ T →
-      ∀ x y, rank s x ≤ rank t y) :
-    ∃ ρ : ℝ → ℕ,
-      (∀ t ∈ Ioc 0 T, ∀ x, rank t x = ρ t) ∧
-      MonotoneOn ρ (Ioc 0 T) ∧
-      (∀ t ∈ Ioc 0 T, ∃ ε ∈ Ioc 0 t,
-        ∀ s ∈ Ioc (t - ε) t, ρ s = ρ t) ∧
-      (∃ δ ∈ Ioc 0 T, ∀ t ∈ Ioc 0 δ, ρ t = ρ δ) ∧
-      (ρ '' Ioc 0 T).Finite := by
-  classical
-  let x : X := Classical.choice inferInstance
-  let ρ : ℝ → ℕ := fun t => rank t x
-  obtain ⟨hspace, hmono, hleft, δ, hδ, q, hinit⟩ :=
-    rank_spatially_constant_and_locally_constant_from_left_of_spreading hT hlower hspread
-  refine ⟨ρ, (fun t ht y => hspace t ht y x), hmono x,
-    (fun t ht => hleft t ht x), ?_, ?_⟩
-  · exact ⟨δ, hδ, fun t ht => (hinit t ht x).trans (hinit δ ⟨hδ.1, le_rfl⟩ x).symm⟩
-  · apply (finite_Iic (ρ T)).subset
-    rintro _ ⟨t, ht, rfl⟩
-    exact hmono x ht ⟨hT, le_rfl⟩ ht.2
 
 theorem rank_finite_interval_partition_of_spreading
     [Nonempty X] {rank : ℝ → X → ℕ} {T : ℝ} (hT : 0 < T)

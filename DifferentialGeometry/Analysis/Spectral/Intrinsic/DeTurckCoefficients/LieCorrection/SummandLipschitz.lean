@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+import DifferentialGeometry.Analysis.Calculus.CompactBounds
+import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -37,13 +39,11 @@ private lemma exists_bound_of_contDiffOn_int
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f y| ≤ C := by
   classical
-  have hcont : ContinuousOn f K := (hf.continuousOn).mono hKsub
-  by_cases hKne : K.Nonempty
-  · have hcont_abs : ContinuousOn (fun y => |f y|) K :=
-      continuous_abs.comp_continuousOn hcont
-    obtain ⟨y₀, _hy₀K, hy₀max⟩ := hK.exists_isMaxOn hKne hcont_abs
-    exact ⟨|f y₀|, abs_nonneg _, fun y hy => hy₀max hy⟩
-  · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_nonneg_abs_bound_of_finite_continuousOn
+      (K := K) hK (ι := Unit) (f := fun _ => f)
+      (fun _ => (hf.continuousOn).mono hKsub)
+  exact ⟨C, hC_nn, fun y hy => hC y hy ()⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] in
@@ -53,15 +53,8 @@ private lemma exists_uniform_bound_family
     (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (interior (extChartAt I α).target))
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ i, |f i y| ≤ C := by
-  classical
-  have hbound : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f i y| ≤ C := fun i =>
-    exists_bound_of_contDiffOn_int (I := I) α (hf i) hK hKsub
-  choose C hC_nn hC_bd using hbound
-  refine ⟨Finset.univ.sup' Finset.univ_nonempty C, ?_, ?_⟩
-  · exact le_trans (hC_nn (Classical.arbitrary ι))
-      (Finset.le_sup' C (Finset.mem_univ (Classical.arbitrary ι)))
-  · intro y hy i
-    exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))
+  exact DifferentialGeometry.Analysis.Calculus.exists_nonneg_abs_bound_of_finite_continuousOn
+    (K := K) hK (f := f) (fun i => (hf i).continuousOn.mono hKsub)
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -412,53 +405,30 @@ theorem chartDeTurckVFComp_sub_abs_le
   have hjet1_nn : 0 ≤ jet1 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_nonneg _ _ _ _
   set gd : ℝ := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y) with hgd
   have hgd_le : gd ≤ jet1 := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y
-  have hgd_nn : 0 ≤ gd := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_nonneg _ _ _ _
+  have hA : ∀ a b : Fin (Module.finrank ℝ E),
+      |chartInvGramOnE (I := I) g₁ α a b y - chartInvGramOnE (I := I) g₂ α a b y| ≤ Cinv * jet1 := by
+    intro a b
+    exact (hCinv a b).trans (mul_le_mul_of_nonneg_left hgd_le hCinv_nn)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   have hterm : ∀ a : Fin (Module.finrank ℝ E),
       |(∑ b : Fin (Module.finrank ℝ E), chartInvGramOnE (I := I) g₁ α a b y *
-            (chartChristoffel (I := I) g₁ α a b k y -
-              chartChristoffel (I := I) g_bg α a b k y)) -
+            (chartChristoffel (I := I) g₁ α a b k y - chartChristoffel (I := I) g_bg α a b k y)) -
         (∑ b : Fin (Module.finrank ℝ E), chartInvGramOnE (I := I) g₂ α a b y *
-            (chartChristoffel (I := I) g₂ α a b k y -
-              chartChristoffel (I := I) g_bg α a b k y))| ≤
+            (chartChristoffel (I := I) g₂ α a b k y - chartChristoffel (I := I) g_bg α a b k y))| ≤
         (Module.finrank ℝ E : ℝ) * ((Cinv * P + M_b * CΓ) * jet1) := by
     intro a
-    rw [← Finset.sum_sub_distrib]
-    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-    refine le_trans (Finset.sum_le_sum (g := fun _ : Fin (Module.finrank ℝ E) =>
-      (Cinv * P + M_b * CΓ) * jet1) (fun b _ => ?_)) ?_
-    · set A₁ : ℝ := chartInvGramOnE (I := I) g₁ α a b y with hA1
-      set A₂ : ℝ := chartInvGramOnE (I := I) g₂ α a b y with hA2
-      set B₁ : ℝ := chartChristoffel (I := I) g₁ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y with hB1
-      set B₂ : ℝ := chartChristoffel (I := I) g₂ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y with hB2
-      have hsplit : A₁ * B₁ - A₂ * B₂ = (A₁ - A₂) * B₁ + A₂ * (B₁ - B₂) := by ring
-      rw [hsplit]
-      refine (abs_add_le _ _).trans ?_
-      have h1 : |(A₁ - A₂) * B₁| ≤ Cinv * P * jet1 := by
-        rw [abs_mul]
-        calc |A₁ - A₂| * |B₁|
-            ≤ (Cinv * gd) * P := mul_le_mul (hCinv a b) (hP a b k) (abs_nonneg _)
-                (mul_nonneg hCinv_nn hgd_nn)
-          _ = Cinv * P * gd := by ring
-          _ ≤ Cinv * P * jet1 :=
-              mul_le_mul_of_nonneg_left hgd_le (mul_nonneg hCinv_nn hP_nn)
-      have hbdiff : B₁ - B₂ =
-          chartChristoffel (I := I) g₁ α a b k y - chartChristoffel (I := I) g₂ α a b k y := by
-        rw [hB1, hB2]; ring
-      have h2 : |A₂ * (B₁ - B₂)| ≤ M_b * CΓ * jet1 := by
-        rw [abs_mul, hbdiff]
-        calc |A₂| * |chartChristoffel (I := I) g₁ α a b k y -
-                chartChristoffel (I := I) g₂ α a b k y|
-            ≤ M_b * (CΓ * jet1) := mul_le_mul (hMb a b) (hCΓ a b k) (abs_nonneg _) hMb_nn
-          _ = M_b * CΓ * jet1 := by ring
-      calc |(A₁ - A₂) * B₁| + |A₂ * (B₁ - B₂)|
-          ≤ Cinv * P * jet1 + M_b * CΓ * jet1 := add_le_add h1 h2
-        _ = (Cinv * P + M_b * CΓ) * jet1 := by ring
-    · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin (Module.finrank ℝ E) =>
-    (Module.finrank ℝ E : ℝ) * ((Cinv * P + M_b * CΓ) * jet1)) (fun a _ => hterm a)) ?_
+    have h := DifferentialGeometry.Analysis.Calculus.abs_sum_mul_sub_sum_mul_le
+      (A₁ := fun b : Fin (Module.finrank ℝ E) => chartInvGramOnE (I := I) g₁ α a b y)
+      (A₂ := fun b : Fin (Module.finrank ℝ E) => chartInvGramOnE (I := I) g₂ α a b y)
+      (B₁ := fun b : Fin (Module.finrank ℝ E) => chartChristoffel (I := I) g₁ α a b k y - chartChristoffel (I := I) g_bg α a b k y)
+      (B₂ := fun b : Fin (Module.finrank ℝ E) => chartChristoffel (I := I) g₂ α a b k y - chartChristoffel (I := I) g_bg α a b k y)
+      hjet1_nn hCinv_nn hMb_nn (fun b => hA a b)
+      (fun b => by simpa only [sub_sub_sub_cancel_right] using hCΓ a b k)
+      (fun b => hMb a b) (fun b => by
+        have hP_nonneg : 0 ≤ P := hP_nn
+        exact hP a b k)
+    simpa only [Fintype.card_fin] using h
+  refine le_trans (Finset.sum_le_sum (fun a _ => hterm a)) ?_
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [show (Module.finrank ℝ E : ℝ) ^ 2 * (Cinv * P + M_b * CΓ) * jet1 =
         (Module.finrank ℝ E : ℝ) *
@@ -657,106 +627,102 @@ theorem partialDeriv_chartDeTurckVFComp_sub_abs_le
   have hjet2_nn : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   set jet1 : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y with hjet1_def
   have hjet1_le : jet1 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y
-  have hjet1_nn : 0 ≤ jet1 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_nonneg _ _ _ _
   set gd : ℝ := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y) with hgd
-  have hgd_nn : 0 ≤ gd := DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_nonneg _ _ _ _
   have hgd_le2 : gd ≤ jet2 :=
     le_trans (DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum_le_chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y) hjet1_le
   set C0 : ℝ := Cd * P + D * CΓ + Cinv * R + M_b * CdΓ with hC0_def
+  have hCd2 : ∀ a b : Fin (Module.finrank ℝ E),
+      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y -
+          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y| ≤
+        Cd * jet2 := by
+    intro a b
+    exact (hCd a b).trans (mul_le_mul_of_nonneg_left hjet1_le hCd_nn)
+  have hCinv2 : ∀ a b : Fin (Module.finrank ℝ E),
+      |chartInvGramOnE (I := I) g₁ α a b y - chartInvGramOnE (I := I) g₂ α a b y| ≤ Cinv * jet2 := by
+    intro a b
+    exact (hCinv a b).trans (mul_le_mul_of_nonneg_left hgd_le2 hCinv_nn)
+  have hCΓ2 : ∀ a b kk : Fin (Module.finrank ℝ E),
+      |chartChristoffel (I := I) g₁ α a b kk y - chartChristoffel (I := I) g₂ α a b kk y| ≤
+        CΓ * jet2 := by
+    intro a b kk
+    exact (hCΓ a b kk).trans (mul_le_mul_of_nonneg_left hjet1_le hCΓ_nn)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   have hterm : ∀ a : Fin (Module.finrank ℝ E),
       |(∑ b : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y *
-                (chartChristoffel (I := I) g₁ α a b k y -
-                  chartChristoffel (I := I) g_bg α a b k y)
+                (chartChristoffel (I := I) g₁ α a b k y - chartChristoffel (I := I) g_bg α a b k y)
               + chartInvGramOnE (I := I) g₁ α a b y *
                 (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
                   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y))) -
         (∑ b : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y *
-                (chartChristoffel (I := I) g₂ α a b k y -
-                  chartChristoffel (I := I) g_bg α a b k y)
+                (chartChristoffel (I := I) g₂ α a b k y - chartChristoffel (I := I) g_bg α a b k y)
               + chartInvGramOnE (I := I) g₂ α a b y *
                 (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y -
                   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)))| ≤
         (Module.finrank ℝ E : ℝ) * (C0 * jet2) := by
     intro a
-    rw [← Finset.sum_sub_distrib]
-    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-    refine le_trans (Finset.sum_le_sum (g := fun _ : Fin (Module.finrank ℝ E) =>
-      C0 * jet2) (fun b _ => ?_)) ?_
-    · set dG₁ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y with hdG1
-      set dG₂ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y with hdG2
-      set G₁ : ℝ := chartInvGramOnE (I := I) g₁ α a b y with hG1
-      set G₂ : ℝ := chartInvGramOnE (I := I) g₂ α a b y with hG2
-      set Γd₁ : ℝ := chartChristoffel (I := I) g₁ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y with hΓd1
-      set Γd₂ : ℝ := chartChristoffel (I := I) g₂ α a b k y -
-        chartChristoffel (I := I) g_bg α a b k y with hΓd2
-      set dΓd₁ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y with hdΓd1
-      set dΓd₂ : ℝ := DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y with hdΓd2
-      have hsplit :
-          (dG₁ * Γd₁ + G₁ * dΓd₁) - (dG₂ * Γd₂ + G₂ * dΓd₂) =
-            ((dG₁ - dG₂) * Γd₁ + dG₂ * (Γd₁ - Γd₂)) +
-              ((G₁ - G₂) * dΓd₁ + G₂ * (dΓd₁ - dΓd₂)) := by ring
-      rw [hsplit]
-      refine (abs_add_le _ _).trans ?_
-      have hgroupA : |(dG₁ - dG₂) * Γd₁ + dG₂ * (Γd₁ - Γd₂)| ≤
-          Cd * P * jet2 + D * CΓ * jet2 := by
-        refine (abs_add_le _ _).trans ?_
-        refine add_le_add ?_ ?_
-        · rw [abs_mul]
-          have hΓd1_le : |Γd₁| ≤ P := hP a b k
-          calc |dG₁ - dG₂| * |Γd₁|
-              ≤ (Cd * jet1) * P := mul_le_mul (hCd a b) hΓd1_le (abs_nonneg _)
-                  (mul_nonneg hCd_nn hjet1_nn)
-            _ = Cd * P * jet1 := by ring
-            _ ≤ Cd * P * jet2 := mul_le_mul_of_nonneg_left hjet1_le (mul_nonneg hCd_nn hP_nn)
-        · rw [abs_mul]
-          have hΓdiff : Γd₁ - Γd₂ =
-              chartChristoffel (I := I) g₁ α a b k y -
-                chartChristoffel (I := I) g₂ α a b k y := by rw [hΓd1, hΓd2]; ring
-          calc |dG₂| * |Γd₁ - Γd₂|
-              ≤ D * (CΓ * jet1) := by
-                rw [hΓdiff]
-                exact mul_le_mul (hD a b) (hCΓ a b k) (abs_nonneg _) hD_nn
-            _ = D * CΓ * jet1 := by ring
-            _ ≤ D * CΓ * jet2 := mul_le_mul_of_nonneg_left hjet1_le (mul_nonneg hD_nn hCΓ_nn)
-      have hgroupB : |(G₁ - G₂) * dΓd₁ + G₂ * (dΓd₁ - dΓd₂)| ≤
-          Cinv * R * jet2 + M_b * CdΓ * jet2 := by
-        refine (abs_add_le _ _).trans ?_
-        refine add_le_add ?_ ?_
-        · rw [abs_mul]
-          have hG_le : |G₁ - G₂| ≤ Cinv * gd := hCinv a b
-          have hdΓd1_le : |dΓd₁| ≤ R := hR a b k
-          calc |G₁ - G₂| * |dΓd₁|
-              ≤ (Cinv * gd) * R := mul_le_mul hG_le hdΓd1_le (abs_nonneg _)
-                  (mul_nonneg hCinv_nn hgd_nn)
-            _ = Cinv * R * gd := by ring
-            _ ≤ Cinv * R * jet2 := mul_le_mul_of_nonneg_left hgd_le2 (mul_nonneg hCinv_nn hR_nn)
-        · rw [abs_mul]
-          have hdΓdiff : dΓd₁ - dΓd₂ =
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y := by
-            rw [hdΓd1, hdΓd2]; ring
-          calc |G₂| * |dΓd₁ - dΓd₂|
-              ≤ M_b * (CdΓ * jet2) := by
-                rw [hdΓdiff]
-                exact mul_le_mul (hMb a b) (hCdΓ a b k) (abs_nonneg _) hMb_nn
-            _ = M_b * CdΓ * jet2 := by ring
-      calc |(dG₁ - dG₂) * Γd₁ + dG₂ * (Γd₁ - Γd₂)| +
-              |(G₁ - G₂) * dΓd₁ + G₂ * (dΓd₁ - dΓd₂)|
-          ≤ (Cd * P * jet2 + D * CΓ * jet2) + (Cinv * R * jet2 + M_b * CdΓ * jet2) :=
-            add_le_add hgroupA hgroupB
-        _ = C0 * jet2 := by rw [hC0_def]; ring
-    · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin (Module.finrank ℝ E) =>
-    (Module.finrank ℝ E : ℝ) * (C0 * jet2)) (fun a _ => hterm a)) ?_
+    let dG1 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ α a b) y
+    let dG2 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₂ α a b) y
+    let G1 : Fin (Module.finrank ℝ E) → ℝ := fun b => chartInvGramOnE (I := I) g₁ α a b y
+    let G2 : Fin (Module.finrank ℝ E) → ℝ := fun b => chartInvGramOnE (I := I) g₂ α a b y
+    let Γ1 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      chartChristoffel (I := I) g₁ α a b k y - chartChristoffel (I := I) g_bg α a b k y
+    let Γ2 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      chartChristoffel (I := I) g₂ α a b k y - chartChristoffel (I := I) g_bg α a b k y
+    let dΓ1 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
+        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y
+    let dΓ2 : Fin (Module.finrank ℝ E) → ℝ := fun b =>
+      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y -
+        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y
+    change |(∑ b, (dG1 b * Γ1 b + G1 b * dΓ1 b)) -
+        (∑ b, (dG2 b * Γ2 b + G2 b * dΓ2 b))| ≤
+      (Module.finrank ℝ E : ℝ) * (C0 * jet2)
+    have hsplit :
+        (∑ b, (dG1 b * Γ1 b + G1 b * dΓ1 b)) -
+          (∑ b, (dG2 b * Γ2 b + G2 b * dΓ2 b)) =
+        ((∑ b, dG1 b * Γ1 b) - (∑ b, dG2 b * Γ2 b)) +
+          ((∑ b, G1 b * dΓ1 b) - (∑ b, G2 b * dΓ2 b)) := by
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      ring
+    rw [hsplit]
+    refine (abs_add_le _ _).trans ?_
+    have hgroup1 :
+        |(∑ b, dG1 b * Γ1 b) - (∑ b, dG2 b * Γ2 b)| ≤
+          (Module.finrank ℝ E : ℝ) * ((Cd * P + D * CΓ) * jet2) := by
+      have h := DifferentialGeometry.Analysis.Calculus.abs_sum_mul_sub_sum_mul_le
+        (A₁ := dG1) (A₂ := dG2) (B₁ := Γ1) (B₂ := Γ2)
+        hjet2_nn hCd_nn hD_nn (fun b => hCd2 a b)
+        (fun b => by simpa only [Γ1, Γ2, sub_sub_sub_cancel_right] using hCΓ2 a b k)
+        (fun b => hD a b) (fun b => by
+          have hP_nonneg : 0 ≤ P := hP_nn
+          exact hP a b k)
+      simpa only [Fintype.card_fin] using h
+    have hgroup2 :
+        |(∑ b, G1 b * dΓ1 b) - (∑ b, G2 b * dΓ2 b)| ≤
+          (Module.finrank ℝ E : ℝ) * ((Cinv * R + M_b * CdΓ) * jet2) := by
+      have h := DifferentialGeometry.Analysis.Calculus.abs_sum_mul_sub_sum_mul_le
+        (A₁ := G1) (A₂ := G2) (B₁ := dΓ1) (B₂ := dΓ2)
+        hjet2_nn hCinv_nn hMb_nn (fun b => hCinv2 a b)
+        (fun b => by simpa only [dΓ1, dΓ2, sub_sub_sub_cancel_right] using hCdΓ a b k) (fun b => hMb a b) (fun b => by
+          have hR_nonneg : 0 ≤ R := hR_nn
+          exact hR a b k)
+      simpa only [Fintype.card_fin] using h
+    calc |(∑ b, dG1 b * Γ1 b) - (∑ b, dG2 b * Γ2 b)| +
+          |(∑ b, G1 b * dΓ1 b) - (∑ b, G2 b * dΓ2 b)|
+        ≤ (Module.finrank ℝ E : ℝ) * ((Cd * P + D * CΓ) * jet2) +
+            (Module.finrank ℝ E : ℝ) * ((Cinv * R + M_b * CdΓ) * jet2) := add_le_add hgroup1 hgroup2
+      _ = (Module.finrank ℝ E : ℝ) * (C0 * jet2) := by rw [hC0_def]; ring
+  refine le_trans (Finset.sum_le_sum
+    (g := fun _ : Fin (Module.finrank ℝ E) => (Module.finrank ℝ E : ℝ) * (C0 * jet2))
+    (fun a _ => hterm a)) ?_
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [show (Module.finrank ℝ E : ℝ) ^ 2 * C0 * jet2 =
-        (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * (C0 * jet2)) by ring]
+        (Module.finrank ℝ E : ℝ) *
+          ((Module.finrank ℝ E : ℝ) * (C0 * jet2)) by ring]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem exists_partialDeriv_chartDeTurckVFComp_lipschitz_on_compact
@@ -864,30 +830,10 @@ private lemma sum_prod_sub_abs_le
     (hMa : ∀ k, |A₂ k| ≤ Ma) (hMb : ∀ k, |B₁ k| ≤ Mb) :
     |(∑ k, A₁ k * B₁ k) - (∑ k, A₂ k * B₂ k)| ≤
       (n : ℝ) * ((Ca * Mb + Ma * Cb) * jet) := by
-  classical
-  rw [← Finset.sum_sub_distrib]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin n => (Ca * Mb + Ma * Cb) * jet)
-    (fun k _ => ?_)) ?_
-  · have hsplit : A₁ k * B₁ k - A₂ k * B₂ k =
-        (A₁ k - A₂ k) * B₁ k + A₂ k * (B₁ k - B₂ k) := by ring
-    rw [hsplit]
-    refine (abs_add_le _ _).trans ?_
-    have h1 : |(A₁ k - A₂ k) * B₁ k| ≤ Ca * Mb * jet := by
-      rw [abs_mul]
-      calc |A₁ k - A₂ k| * |B₁ k|
-          ≤ (Ca * jet) * Mb := mul_le_mul (hCa k) (hMb k) (abs_nonneg _)
-              (mul_nonneg hCa_nn hjet_nn)
-        _ = Ca * Mb * jet := by ring
-    have h2 : |A₂ k * (B₁ k - B₂ k)| ≤ Ma * Cb * jet := by
-      rw [abs_mul]
-      calc |A₂ k| * |B₁ k - B₂ k|
-          ≤ Ma * (Cb * jet) := mul_le_mul (hMa k) (hCb k) (abs_nonneg _) hMa_nn
-        _ = Ma * Cb * jet := by ring
-    calc |(A₁ k - A₂ k) * B₁ k| + |A₂ k * (B₁ k - B₂ k)|
-        ≤ Ca * Mb * jet + Ma * Cb * jet := add_le_add h1 h2
-      _ = (Ca * Mb + Ma * Cb) * jet := by ring
-  · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
+  simpa only [Fintype.card_fin] using
+    DifferentialGeometry.Analysis.Calculus.abs_sum_mul_sub_sum_mul_le
+      (A₁ := A₁) (A₂ := A₂) (B₁ := B₁) (B₂ := B₂)
+      hjet_nn hCa_nn hMa_nn hCa hCb hMa hMb
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

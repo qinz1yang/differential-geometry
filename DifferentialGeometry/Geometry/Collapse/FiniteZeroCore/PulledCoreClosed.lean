@@ -107,7 +107,7 @@ theorem eventually_closed_core_of_pulled_core
   have hAD : {x | u x ≤ T₀} ⊆ interior D := by
     intro x hx
     have hxn : x ∈ ball n (1 / 20) := hT₀ hx
-    have hx4 : x ∈ ball n 4 := ball_subset_ball (by norm_num) hxn
+    have hx4 : x ∈ ball n 4 := _root_.Metric.ball_subset_ball (by norm_num) hxn
     refine interior_maximal hOD hOo ⟨⟨hb4 hx4, hx4⟩, ?_⟩
     have h1 := (abs_lt.mp (hdisti n hn4 x hx4)).2
     have h2 := (abs_lt.mp (hclη (j i x))).2

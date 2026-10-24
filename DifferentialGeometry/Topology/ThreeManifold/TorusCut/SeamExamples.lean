@@ -48,13 +48,13 @@ theorem example_pairing_commutes (s : ExampleSide) (x : DifferentialGeometry.Top
 def actualSeamImage := twoLoopSides.seamImage
   (fun s => exampleSideMap s) examplePairing example_pairing_commutes
 
-theorem actual_seam_image (i : Fin 2) :
+theorem seam_image (i : Fin 2) :
     actualSeamImage (twoLoopSides.seam (i, false)) = Set.range (torusAt (i.val : ℝ)) := rfl
 
-theorem actual_seams_disjoint :
+theorem seams_disjoint :
     Disjoint (actualSeamImage (twoLoopSides.seam (0, false)))
       (actualSeamImage (twoLoopSides.seam (1, false))) := by
-  rw [actual_seam_image, actual_seam_image]
+  rw [seam_image, seam_image]
   simpa using torus_two_sides_disjoint 0 1 zero_ne_one
 
 theorem both_side_maps_piOne_injective (s : ExampleSide) (p : DifferentialGeometry.Topology.Torus) :

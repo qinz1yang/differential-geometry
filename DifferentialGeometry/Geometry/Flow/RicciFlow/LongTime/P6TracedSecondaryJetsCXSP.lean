@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TimeTracedRegionCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_secondary_jets_of_traced_region_CXSP
+theorem exists_secondary_jets_of_traced_region
     (θ K0 : ℝ) (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
       ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
@@ -79,17 +81,17 @@ theorem exists_secondary_jets_of_traced_region_CXSP
       rw [pow_add, Real.sq_sqrt hRn.le]
       ring
 
-theorem exists_prepared_time_secondary_jets_CXSP
+theorem exists_prepared_time_secondary_jets
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 L0 : ℝ, 4 ≤ H0 ∧ 3 ≤ L0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ θ K0 : ℝ, ∃ J : ℕ → ℝ, 0 < θ ∧ 0 < K0 ∧ (∀ m, 1 ≤ J m) ∧
@@ -112,7 +114,7 @@ theorem exists_prepared_time_secondary_jets_CXSP
             (1 / (2 * Real.sqrt Rn)),
             curvDerivNorm m
               (scaleMetric Rn hRn (H.stageMetric (H.activeStage t) t)) z ≤ J m := by
-  obtain ⟨ε₀, hε₀, htraced⟩ := exists_prepared_time_traced_region_CXSP P g
+  obtain ⟨ε₀, hε₀, htraced⟩ := exists_prepared_time_traced_region P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨H0, L0, hH0, hL0, htracedA⟩ :=
@@ -120,7 +122,7 @@ theorem exists_prepared_time_secondary_jets_CXSP
   refine ⟨H0, L0, hH0, hL0, ?_⟩
   intro d0 Δ γ hd0 hΔ hγ hbuffer
   obtain ⟨θ, K0, hθ, hK0, htracedL⟩ := htracedA d0 Δ γ hd0 hΔ hγ hbuffer
-  obtain ⟨J, hJpos, hJ⟩ := exists_secondary_jets_of_traced_region_CXSP θ K0 hθ hK0
+  obtain ⟨J, hJpos, hJ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_secondary_jets_of_traced_region θ K0 hθ hK0
   refine ⟨θ, K0, J, hθ, hK0, hJpos, ?_⟩
   intro L hL
   obtain ⟨T₀, hT₀, htracedN⟩ := htracedL L hL

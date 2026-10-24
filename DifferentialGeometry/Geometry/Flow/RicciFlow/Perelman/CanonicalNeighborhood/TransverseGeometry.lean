@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -31,13 +33,5 @@ structure TransversePath (p z : M) (sphere : Set M) where
 def TransversePath.intersection {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : ℤ :=
   ∑ s ∈ c.crossings, if 0 < deriv (fun t => (c.collar.symm (c.curve t)).2) s then 1 else -1
-
-structure MinimizingArm (g : SmoothRiemannianMetric I3 M) (x : M) where
-  length : ℝ
-  length_pos : 0 < length
-  point : ℝ → M
-  start : point 0 = x
-  minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
-    metricDistance g (point s) (point t) = |s - t|
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

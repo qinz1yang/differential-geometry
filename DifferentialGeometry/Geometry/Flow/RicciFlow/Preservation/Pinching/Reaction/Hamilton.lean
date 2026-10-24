@@ -15,7 +15,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Quotie
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
+import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

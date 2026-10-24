@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -80,7 +81,7 @@ theorem lawOfCosines_one : Real.sin σ.θ₂ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.
 theorem inradius_le_radOne : σ.inradius ≤ σ.radOne := by
   have hS := σ.sinSum_pos
   have hL := σ.lawOfCosines_one
-  have h1 := Real.sin_le_one σ.θ₁
+  have h1 := _root_.Real.sin_le_one σ.θ₁
   have hc := σ.cos_θ₁_nonneg
   have h2 := σ.sin_θ₂_pos
   have h3 := σ.sin_θ₃_pos
@@ -108,7 +109,7 @@ theorem lawOfCosines_three : Real.sin σ.θ₁ ^ 2 + Real.sin σ.θ₂ ^ 2 - Rea
 theorem inradius_le_radTwo : σ.inradius ≤ σ.radTwo := by
   have hS := σ.sinSum_pos
   have hL := σ.lawOfCosines_two
-  have h2 := Real.sin_le_one σ.θ₂
+  have h2 := _root_.Real.sin_le_one σ.θ₂
   have hc := σ.cos_θ₂_nonneg
   have h1 := σ.sin_θ₁_pos
   have h3 := σ.sin_θ₃_pos
@@ -122,7 +123,7 @@ theorem inradius_le_radTwo : σ.inradius ≤ σ.radTwo := by
 theorem inradius_le_radThree : σ.inradius ≤ σ.radThree := by
   have hS := σ.sinSum_pos
   have hL := σ.lawOfCosines_three
-  have h3 := Real.sin_le_one σ.θ₃
+  have h3 := _root_.Real.sin_le_one σ.θ₃
   have hc := σ.cos_θ₃_nonneg
   have h1 := σ.sin_θ₁_pos
   have h2 := σ.sin_θ₂_pos
@@ -215,8 +216,8 @@ theorem two_inradius_lt_altitudeThree : 2 * σ.inradius < Real.sin σ.θ₁ * Re
 
 theorem inradius_lt_half : σ.inradius < 1 / 2 := by
   have h := σ.two_inradius_lt_altitudeThree
-  have := Real.sin_le_one σ.θ₁
-  have := Real.sin_le_one σ.θ₂
+  have := _root_.Real.sin_le_one σ.θ₁
+  have := _root_.Real.sin_le_one σ.θ₂
   have := σ.sin_θ₁_pos
   have := σ.sin_θ₂_pos
   nlinarith
@@ -283,7 +284,7 @@ theorem rotTwo_incenter : σ.rotTwo σ.incenter = (σ.radTwo : ℂ) + (σ.inradi
     simp
 
 theorem norm_sub_eq_rotTwo (z w : ℂ) : ‖z - w‖ = ‖σ.rotTwo z - σ.rotTwo w‖ := by
-  rw [rotTwo, rotTwo, neg_sub_neg, ← mul_sub, norm_mul, norm_exp_mul_I, one_mul, norm_sub_rev]
+  rw [rotTwo, rotTwo, neg_sub_neg, ← mul_sub, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_sub_rev]
   congr 1
   ring
 
@@ -314,7 +315,6 @@ theorem norm_sq_sub_vertexOne (z : ℂ) : ‖z - σ.vertexOne‖ ^ 2 =
   rw [σ.norm_sub_vertexOne_eq_rotTwo, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm]
   simp only [sub_re, ofReal_re, sub_im, ofReal_im, zero_sub, neg_sq]
   rfl
-
 
 theorem tangential_bound {z : ℂ} (hz : z ∈ σ.triangle) {y : ℝ} (hy : σ.wallSide 2 z = y)
     (h1 : σ.radOne - σ.cornerShrink ≤ ‖z - σ.vertexOne‖)

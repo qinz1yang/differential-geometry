@@ -20,7 +20,7 @@ private theorem sectionalBoundedBelowAt_scaled
     SectionalBoundedBelowAt (scaleMetric c hc g) x (K / c) := by
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   intro v w
-  simp only [scaleMetric_inner, metricRmStandard_scale c hc g x v w w v]
+  simp only [scaleMetric_inner, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale c hc g x v w w v]
   have hcoefficient :
       K / c * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
         c * (K * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by

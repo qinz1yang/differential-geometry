@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepRhoPlus_future_sharp_P6KT2c {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem sepRhoPlus_future_sharp {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     {σ N c : ℝ} (hσ0 : 0 ≤ σ) (hσi : σ ≤ H.time i.succ) (hN : 0 < N) (hc : 0 < c)
@@ -20,7 +20,7 @@ theorem sepRhoPlus_future_sharp_P6KT2c {H : ObservedHistory.{u}} {i : Fin H.even
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (hδ : 2 * N * p.delta (H.time i.succ) ^ 4 ≤ 1) :
     N * max (N / c) (p.neckRadius σ ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
-  have hS := static_scale_gt_birth_P6HN R b hΛδ
+  have hS := static_scale_gt_birth R b hΛδ
   have ht : 0 ≤ H.time i.succ := hσ0.trans hσi
   have hρi := p.neckRadius_pos _ ht
   have hρσ := p.neckRadius_pos _ hσ0
@@ -70,7 +70,7 @@ theorem sepRhoPlus_future_sharp_P6KT2c {H : ObservedHistory.{u}} {i : Fin H.even
       exact h1
     exact h5.trans hS.le
 
-theorem j6Loc_of_sepRhoPlus_P6KT2c {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem j6Loc_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -89,10 +89,10 @@ theorem j6Loc_of_sepRhoPlus_P6KT2c {H : RetainedCoreHistory.{u}} {p : CutoffPara
   by_cases hiσ : H.time i.succ ≤ σ
   · exact hpast i hi b hiσ
   · have hlt : σ < H.time i.succ := lt_of_not_ge hiσ
-    exact sepRhoPlus_future_sharp_P6KT2c (records i hi) b hanti hσ0 hlt.le hN hc hρc
+    exact sepRhoPlus_future_sharp (records i hi) b hanti hσ0 hlt.le hN hc hρc
       (hΛδ i hi hlt) (hδ i hi hlt)
 
-theorem rhoSq_le_of_sel_P6KT2c {ρ R c N : ℝ} (hρ : 0 < ρ) (hR : 0 < R) (hN : 0 < N)
+theorem rhoSq_le_of_sel {ρ R c N : ℝ} (hρ : 0 < ρ) (hR : 0 < R) (hN : 0 < N)
     (hsel : R ≤ c / ρ ^ 2) (hNR : N ≤ R) : ρ ^ 2 ≤ c / N := by
   have hρ2 : 0 < ρ ^ 2 := by positivity
   have h1 : R * ρ ^ 2 ≤ c := (le_div_iff₀ hρ2).mp hsel
@@ -102,8 +102,8 @@ theorem rhoSq_le_of_sel_P6KT2c {ρ R c N : ℝ} (hρ : 0 < ρ) (hR : 0 < R) (hN 
     linarith
   exact h2.trans (div_le_div_of_nonneg_left hc hN hNR)
 
-theorem sel_orig_of_rescale_P6KT2c (q : CutoffParameters) {c : ℝ} (hc : 0 < c) {R Tno : ℝ}
-    (h : R ≤ ((q.rescale_P6N c hc).neckRadius (Tno / c) ^ 2)⁻¹) :
+theorem sel_orig_of_rescale (q : CutoffParameters) {c : ℝ} (hc : 0 < c) {R Tno : ℝ}
+    (h : R ≤ ((q.rescale c hc).neckRadius (Tno / c) ^ 2)⁻¹) :
     R ≤ c / q.neckRadius Tno ^ 2 := by
   change R ≤ ((q.neckRadius (c * (Tno / c)) / Real.sqrt c) ^ 2)⁻¹ at h
   rw [show c * (Tno / c) = Tno by field_simp, div_pow, Real.sq_sqrt hc.le, inv_div] at h

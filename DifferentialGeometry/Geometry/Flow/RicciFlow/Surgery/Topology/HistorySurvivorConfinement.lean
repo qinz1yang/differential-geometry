@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Es
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.MetricAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 
@@ -109,7 +111,7 @@ theorem riemannianEDistOf_le_backwardSurvivorFootprint_of_action_le
     (H.backwardSurvivorFootprintMap first i hle K)
     (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K)
     (c := 1) zero_lt_one (fun x v => by rw [hterminal, localPullMetric_inner, one_mul]) (α 0) (α s)
-  simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hpull
+  simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hpull
   refine hpull.trans ((hd s hs).trans_eq ?_)
   rw [sub_zero]
   congr 2

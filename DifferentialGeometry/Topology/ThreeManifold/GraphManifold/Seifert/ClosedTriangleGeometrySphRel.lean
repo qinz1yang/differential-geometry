@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDescent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -57,7 +58,6 @@ local notation "𝒦" => sphDatum C hc h3 hχ D
 set_option hygiene false in
 local notation "𝒢" => sphFoldMap L C hc h3
 
-
 theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (planeOf ⁻¹' S) :=
   hS.preimage ScrewGroup.contDiff_planeOf.continuous
 
@@ -112,7 +112,7 @@ theorem screwChart_mem_discOne {y : ModelCoordinates} (hy : planeOf y ∈ L.disc
   refine ⟨hx', ?_⟩
   rw [SphLayout.norm_rotOne, disc_screwChart hy.1 hy' hx', norm_mul,
     show ((-2 * Real.pi / (𝒦).σ.p₁ : ℝ) : ℂ) * I = ((-2 * Real.pi / (𝒦).σ.p₁ : ℝ) : ℂ) * I
-      from rfl, norm_exp_ofReal_mul_I, one_mul, ← SphLayout.norm_rotOne]
+      from rfl, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, ← SphLayout.norm_rotOne]
   exact hy.2
 
 theorem foldRel_screwOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
@@ -145,7 +145,7 @@ theorem screwChart_mem_discTwo {y : ModelCoordinates} (hy : planeOf y ∈ L.disc
     rw [planeOf_screwDiffeomorph, planeOf_centred]
     exact hden
   refine ⟨hx', ?_⟩
-  rw [SphLayout.norm_rotTwo, disc_screwChart hy.1 hy' hx', norm_mul, norm_exp_ofReal_mul_I,
+  rw [SphLayout.norm_rotTwo, disc_screwChart hy.1 hy' hx', norm_mul, _root_.Complex.norm_exp_ofReal_mul_I,
     one_mul, ← SphLayout.norm_rotTwo]
   exact hy.2
 
@@ -334,8 +334,8 @@ theorem den_patchTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
     push_cast
     ring
   have := congrArg conj h0
-  simp only [map_sub, map_one, map_mul, map_zero, conj_vertexTwo_sph, hce] at this
-  rw [conj_vertexTwo_sph] at h ⊢
+  simp only [map_sub, map_one, map_mul, map_zero, CompactShape.conj_vertexTwo_sph, hce] at this
+  rw [CompactShape.conj_vertexTwo_sph] at h ⊢
   push_cast at this ⊢
   linear_combination this
 

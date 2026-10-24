@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ricci_le_of_rm_S111 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem ricci_le_of_rm {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (z : M) {K : ℝ} (hK : 0 ≤ K)
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2) (w : TangentSpace ThreeModel z) :
@@ -45,7 +45,7 @@ theorem ricci_le_of_rm_S111 {M : Type*} [TopologicalSpace M] [ChartedSpace Three
     _ = 3 * K * g.inner z w w := by
       rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg g z w)]
 
-theorem margins_S111 {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ)
+theorem margins {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ)
     (hδs : δ ≤ r0 ^ 2 / (64 * (B + 16))) (hC : C = (3 * B + 48) * δ / r0 ^ 2) :
     16 * Real.sqrt (C / 3) * Real.sqrt δ ≤ r0 / 4 ∧ Real.sqrt (3 * δ / C) ≤ r0 / 4 := by
   have hBp : 0 < B + 16 := by linarith
@@ -71,7 +71,7 @@ theorem margins_S111 {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ
     rw [e, div_le_iff₀ hBp]
     nlinarith [mul_nonneg (sq_nonneg r0) hB.le]
 
-theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
+theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 B K' c δ κr Kb : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ) (hκr : 0 < κr)
@@ -104,7 +104,7 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
   refine ⟨hκr, hδ, a'', haw'', rfl, fun q hq => ?_⟩
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = (3 * B + 48) * δ / r0 ^ 2 := ⟨_, rfl⟩
   have hC : 0 < C := by rw [hCdef]; positivity
-  obtain ⟨hE, hM⟩ := margins_S111 hr0 hB hδ hδs hCdef
+  obtain ⟨hE, hM⟩ := margins hr0 hB hδ hδs hCdef
   have hqr0 : q ∈ riemannianBallOf (H.stageMetric (H.activeStage w) w)
       (X.point (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwt)) r0 :=
     lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal (by linarith))
@@ -116,7 +116,7 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
   obtain ⟨A', -⟩ := hSF w haw hwt q hqr0
   let Xw := (X.restrictLast (H.activeStage_mono haw) (H.activeStage_mono hwt)).restrictFirst
     (H.activeStage_mono haa) (H.activeStage_mono haw'')
-  let A'' := traceRestrict_O30 A' (H.activeStage_mono haa) (H.activeStage_mono haw'')
+  let A'' := traceRestrict A' (H.activeStage_mono haa) (H.activeStage_mono haw'')
   have hSFb : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a'' ≤ v) (hvw : v ≤ w),
       ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (Xw.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvw)) r0,
@@ -124,7 +124,7 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
           (H.activeStage_mono hav) z) := by
     intro v hav hvw z hz
     obtain ⟨A₁, -⟩ := hSF v (haa.trans hav) (hvw.trans hwt) z hz
-    exact ⟨traceRestrict_O30 A₁ (H.activeStage_mono haa) (H.activeStage_mono hav)⟩
+    exact ⟨traceRestrict A₁ (H.activeStage_mono haa) (H.activeStage_mono hav)⟩
   have hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a'' ≤ v) (hvw : v ≤ w), (a'' : ℝ) < v →
       ∀ z : (H.stageAt v).Carrier,
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
@@ -144,7 +144,7 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
       lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith))
     have hb := hrm v (haa.trans hav) (hvw.trans hwt) hv_ge z hz20
     obtain ⟨hB0, hB2⟩ := Real.sqrt_le_iff.mp hb
-    have hR := ricci_le_of_rm_S111 (H.stageMetric (H.activeStage v) v) z hB0 hB2 w'
+    have hR := ricci_le_of_rm (H.stageMetric (H.activeStage v) v) z hB0 hB2 w'
     have hg := metric_inner_self_nonneg (H.stageMetric (H.activeStage v) v) z w'
     have hsub : 0 < (v : ℝ) - a'' := by linarith
     have hvw' : (v : ℝ) ≤ w := hvw
@@ -166,8 +166,8 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
       16 * Real.sqrt (C / 3) * Real.sqrt ((w : ℝ) - a'') +
         Real.sqrt (3 * ((w : ℝ) - a'') / C) < r0 := by
     rw [hwa]; linarith
-  have hboot := dist_trace_boot_S68 H haw'' Xw A'' hC hr0 hqr0 hroom hR0 hSFb hRic
-  refine ⟨A'', isRmBoundedBy_of_stage_O36 H A'' ?_⟩
+  have hboot := dist_trace_boot H haw'' Xw A'' hC hr0 hqr0 hroom hR0 hSFb hRic
+  refine ⟨A'', isRmBoundedBy_of_stage H A'' ?_⟩
   intro v hav hvw
   have hv_ge : (top : ℝ) - c * r0 ^ 2 ≤ v := by
     have : (a'' : ℝ) ≤ v := hav
@@ -189,7 +189,7 @@ theorem traced_region_S111 (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.ho
   have hb := hrm v (haa.trans hav) (hvw.trans hwt) hv_ge _ hmem
   exact (Real.sqrt_le_iff.mp (hb.trans hKb)).2
 
-theorem window_S111 {u v c τ₀ σ r b ρ T T₁ : ℝ} (hu0 : 0 ≤ u) (hr : 0 < r) (hσ : 0 < σ)
+theorem window {u v c τ₀ σ r b ρ T T₁ : ℝ} (hu0 : 0 ≤ u) (hr : 0 < r) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1) (hcτ : c ≤ τ₀) (hτ₀1 : τ₀ ≤ 1) (hb : 0 < b) (hbb : b ≤ 1 / 2)
     (hbc : b ≤ ρ / 2) (hρ : 0 < ρ) (hrb : r ≤ b * Real.sqrt u) (hT₁ : 0 < T₁)
     (hT : 2 * T₁ ≤ T) (hTu : T ≤ u) (hv0 : 0 ≤ v) (hv : u - c * (σ * r) ^ 2 ≤ v) :

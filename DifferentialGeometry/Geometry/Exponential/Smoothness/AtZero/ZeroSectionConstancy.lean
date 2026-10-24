@@ -157,7 +157,7 @@ lemma chartFlow_zero_section_eventually_const
         Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rIn ⊆
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := by
       refine Set.Subset.trans ?_ hb_sub
-      exact Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
+      exact _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
     filter_upwards [hc₁_inner_eventually, hIoo_nhds] with s hsInner hsIoo
     refine ⟨?_, hball_sub_chart hsInner⟩
     have hcutoff_eq :

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
+import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
 
 set_option autoImplicit false
 

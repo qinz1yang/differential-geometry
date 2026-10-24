@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinWeakIdentity
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
+import DifferentialGeometry.Analysis.Integration.Bochner.WeightedBilinear
 
 noncomputable section
 
@@ -105,44 +106,7 @@ private theorem norm_integral_weighted_bilinear_le
     (z : Z) :
     ‖∫ t in Icc (0 : ℝ) T, c t * B t (u t) z‖ ≤
       max 0 K * max 0 C * Real.sqrt T * ‖u‖ * ‖z‖ := by
-  have hint := integrable_weighted_bilinear_of_apply_aestronglyMeasurable
-    u B hB hC c hc hK z
-  have hmajor : Integrable
-      (fun t ↦ max 0 K * max 0 C * ‖u t‖ * ‖z‖) (timeMeasure T) :=
-    (((TimeSobolev.integrable u).norm.const_mul
-      (max 0 K * max 0 C)).mul_const ‖z‖)
-  have hpoint : ∀ᵐ t ∂(timeMeasure T),
-      ‖c t * B t (u t) z‖ ≤
-        max 0 K * max 0 C * ‖u t‖ * ‖z‖ := by
-    filter_upwards [hC, hK] with t hBt hct
-    calc
-      ‖c t * B t (u t) z‖ = ‖c t‖ * ‖B t (u t) z‖ := norm_mul _ _
-      _ ≤ ‖c t‖ * (‖B t‖ * (‖u t‖ * ‖z‖)) := by
-        gcongr
-        calc
-          ‖B t (u t) z‖ ≤ ‖B t (u t)‖ * ‖z‖ := (B t (u t)).le_opNorm z
-          _ ≤ (‖B t‖ * ‖u t‖) * ‖z‖ := by
-            gcongr
-            exact (B t).le_opNorm (u t)
-          _ = ‖B t‖ * (‖u t‖ * ‖z‖) := by ring
-      _ ≤ max 0 K * (max 0 C * (‖u t‖ * ‖z‖)) := by
-        gcongr
-        · exact hct.trans (le_max_right 0 K)
-        · exact hBt.trans (le_max_right 0 C)
-      _ = max 0 K * max 0 C * ‖u t‖ * ‖z‖ := by ring
-  change ‖∫ t, c t * B t (u t) z ∂(timeMeasure T)‖ ≤ _
-  calc
-    ‖∫ t, c t * B t (u t) z ∂(timeMeasure T)‖ ≤
-        ∫ t, ‖c t * B t (u t) z‖ ∂(timeMeasure T) :=
-      norm_integral_le_integral_norm _
-    _ ≤ ∫ t, max 0 K * max 0 C * ‖u t‖ * ‖z‖ ∂(timeMeasure T) :=
-      integral_mono_ae hint.norm hmajor hpoint
-    _ = max 0 K * max 0 C * (∫ t, ‖u t‖ ∂(timeMeasure T)) * ‖z‖ := by
-      rw [integral_mul_const, integral_const_mul]
-    _ ≤ max 0 K * max 0 C * (Real.sqrt T * ‖u‖) * ‖z‖ := by
-      gcongr
-      exact TimeSobolev.integral_norm_le u
-    _ = max 0 K * max 0 C * Real.sqrt T * ‖u‖ * ‖z‖ := by ring
+  exact MeasureTheory.norm_integral_weighted_bilinear_le u B hB hC c hc hK z
 
 private noncomputable def integralWeightedBilinearRight
     {Y Z : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
@@ -595,7 +559,7 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     rw [← Real.sqrt_sq (norm_nonneg (U m))]
     exact Real.sqrt_le_sqrt (hseq m).2.2.2.2
   obtain ⟨φ, u, hφ, hUweak⟩ :=
-    exists_weakly_convergent_subsequence_timeL2_H1ComplDirichlet q U hUnorm
+    exists_weakly_convergent_subsequence_timeL2 q U hUnorm
   have hunorm : ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 := by
     have hs : ‖u‖ ^ 2 ≤ Real.sqrt (C * ‖f₀‖ ^ 2) * ‖u‖ := by
       have hlim : Tendsto (fun m => inner ℝ (U (φ m)) u) atTop (𝓝 (‖u‖ ^ 2)) := by

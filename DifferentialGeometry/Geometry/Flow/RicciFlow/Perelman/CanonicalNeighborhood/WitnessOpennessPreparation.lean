@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessModelRecenter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPullbackTimeTower
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -32,22 +34,9 @@ theorem WindowedModelWitness.exists_common_source_slab
     (hwindow : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular) :
     ∃ a c b : ℝ, a < c ∧ c < t - (eps * S.scalar t x)⁻¹ ∧ t < b ∧
       Icc a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular := by
-  let lo := t - (eps * S.scalar t x)⁻¹
-  have hlot : lo < t := sub_lt_self _ (inv_pos.mpr (mul_pos W.eps_pos W.scalar_pos))
-  obtain ⟨a, ar, hlo, ha⟩ := D.exists_Icc_regular (hwindow ⟨le_rfl, hlot.le⟩)
-  obtain ⟨bl, b, ht, hb⟩ := D.exists_Icc_regular (hwindow ⟨hlot.le, le_rfl⟩)
-  have hreg : Icc a b ⊆ D.regular := by
-    intro r hr
-    by_cases hrl : r < lo
-    · exact ha ⟨hr.1, (hrl.trans hlo.2).le⟩
-    · by_cases hrt : r ≤ t
-      · exact hwindow ⟨le_of_not_gt hrl, hrt⟩
-      · exact hb ⟨(ht.1.trans (lt_of_not_ge hrt)).le, hr.2⟩
-  refine ⟨a, (a + lo) / 2, b, ?_, ?_, ht.2, hreg.trans D.regular_subset, ?_⟩
-  · linarith [hlo.1]
-  · change (a + lo) / 2 < lo
-    linarith [hlo.1]
-  · exact Ioo_subset_Icc_self.trans hreg
+  refine D.exists_Icc_regular_enlargement
+    (lo := t - (eps * S.scalar t x)⁻¹) (t := t) ?_ hwindow
+  exact sub_lt_self _ (inv_pos.mpr (mul_pos W.eps_pos W.scalar_pos))
 
 theorem WindowedModelWitness.exists_common_raw_time_towers
     (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}

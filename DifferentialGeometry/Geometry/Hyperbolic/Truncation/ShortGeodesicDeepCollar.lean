@@ -10,20 +10,20 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Topology.Manifold in
-def reflect_CPA2 (b : ℝ) (q : Torus × EuclideanHalfSpace 1) : CuspHalfSpace :=
+def reflect (b : ℝ) (q : Torus × EuclideanHalfSpace 1) : CuspHalfSpace :=
   (q.1, halfSpaceOneLift (max (b - q.2.val 0) (b - 1)))
 
 open DifferentialGeometry.Topology.Manifold in
-theorem reflect_height_CPA2 (b : ℝ) (hb : 2 ≤ b) (q : Torus × EuclideanHalfSpace 1) :
-    (reflect_CPA2 b q).2.val 0 = max (b - q.2.val 0) (b - 1) := by
+theorem reflect_height (b : ℝ) (hb : 2 ≤ b) (q : Torus × EuclideanHalfSpace 1) :
+    (reflect b q).2.val 0 = max (b - q.2.val 0) (b - 1) := by
   change max (max (b - q.2.val 0) (b - 1)) 0 = _
   exact max_eq_left (le_max_of_le_right (by linarith))
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-theorem mem_deepSet_cuspMap_CPA2 {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count) {q : CuspHalfSpace}
-    (h0 : 0 < q.2.val 0) (h1 : q.2.val 0 ≤ b) : T.cuspMap i q ∈ deepSet_CPA2 T b := by
-  change deepHeight_CPA2 T b _ ≤ 0
+theorem mem_deepSet_cuspMap {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count) {q : CuspHalfSpace}
+    (h0 : 0 < q.2.val 0) (h1 : q.2.val 0 ≤ b) : T.cuspMap i q ∈ deepSet T b := by
+  change deepHeight T b _ ≤ 0
   rw [deepHeight_le_zero_iff_CPA2 T hb]
   intro j q' hq' hqq
   by_cases hij : j = i
@@ -34,16 +34,16 @@ theorem mem_deepSet_cuspMap_CPA2 {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count) {q :
   · exfalso
     exact Set.disjoint_left.mp (T.cusp_disjoint hij) ⟨q', hqq⟩ ⟨q, rfl⟩
 
-theorem cuspHeight_le_of_mem_deepSet_CPA2 {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count)
-    {p : H.Carrier} (hp : p ∈ deepSet_CPA2 T b) (hW : p ∈ cuspW_CPA2 T i) :
-    cuspHeight_CPA2 T i p ≤ b := by
+theorem cuspHeight_le_of_mem_deepSet {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count)
+    {p : H.Carrier} (hp : p ∈ deepSet T b) (hW : p ∈ cuspW T i) :
+    cuspHeight T i p ≤ b := by
   obtain ⟨q, hq, rfl⟩ := hW
-  rw [cuspHeight_apply_CPA2 T i hq]
+  rw [cuspHeight_apply T i hq]
   exact (deepHeight_le_zero_iff_CPA2 T hb _).mp hp i q hq rfl
 
 open DifferentialGeometry.Topology.Manifold in
-theorem contMDiffOn_reflect_CPA2 {b : ℝ} (hb : 2 ≤ b) :
-    ContMDiffOn halfCollarModel halfCollarModel ∞ (reflect_CPA2 b)
+theorem contMDiffOn_reflect {b : ℝ} (hb : 2 ≤ b) :
+    ContMDiffOn halfCollarModel halfCollarModel ∞ (reflect b)
       {q : Torus × EuclideanHalfSpace 1 | q.2.val 0 < 1} := by
   have hF : ContMDiff halfCollarModel 𝓘(ℝ, ℝ) ∞
       (fun q : Torus × EuclideanHalfSpace 1 => b - q.2.val 0) :=
@@ -67,189 +67,188 @@ section Collar
 
 variable (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
 
-def collarPoint_CPA2 (i : Fin T.count) (q : Torus × EuclideanHalfSpace 1) : deepSet_CPA2 T b :=
-  ⟨T.cuspMap i (reflect_CPA2 b q), by
-    apply mem_deepSet_cuspMap_CPA2 T (by linarith) i
-    · rw [reflect_height_CPA2 b hb]
+def collarPoint (i : Fin T.count) (q : Torus × EuclideanHalfSpace 1) : deepSet T b :=
+  ⟨T.cuspMap i (reflect b q), by
+    apply mem_deepSet_cuspMap T (by linarith) i
+    · rw [reflect_height b hb]
       exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-    · rw [reflect_height_CPA2 b hb]
+    · rw [reflect_height b hb]
       refine max_le ?_ (by linarith)
       have : (0 : ℝ) ≤ q.2.val 0 := q.2.2
       linarith⟩
 
-def collarInv_CPA2 (i : Fin T.count) (p : deepSet_CPA2 T b) : Torus × EuclideanHalfSpace 1 :=
+def collarInv (i : Fin T.count) (p : deepSet T b) : Torus × EuclideanHalfSpace 1 :=
   (((cuspChart_CPA2 T i).symm p.val).1,
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (b - cuspHeight_CPA2 T i p.val))
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (b - cuspHeight T i p.val))
 
-def collarTarget_CPA2 (i : Fin T.count) : Set (deepSet_CPA2 T b) :=
-  {p | p.val ∈ cuspW_CPA2 T i ∧ b - 1 < cuspHeight_CPA2 T i p.val}
+def collarTarget (i : Fin T.count) : Set (deepSet T b) :=
+  {p | p.val ∈ cuspW T i ∧ b - 1 < cuspHeight T i p.val}
 
 open DifferentialGeometry.Topology.Manifold in
-theorem halfSpaceOneLift_coord_CPA2 (u : EuclideanHalfSpace 1) : halfSpaceOneLift (u.val 0) = u := by
+theorem halfSpaceOneLift_coord (u : EuclideanHalfSpace 1) : halfSpaceOneLift (u.val 0) = u := by
   apply Subtype.ext
   ext i
   rw [Subsingleton.elim i 0]
   change max (u.val 0) 0 = u.val 0
   exact max_eq_left u.2
 
-
 include hb in
-theorem collarPoint_mem_target_CPA2 (i : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
-    (hq : q.2.val 0 < 1) : collarPoint_CPA2 T hb i q ∈ collarTarget_CPA2 T i := by
+theorem collarPoint_mem_target (i : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
+    (hq : q.2.val 0 < 1) : collarPoint T hb i q ∈ collarTarget T i := by
   have h0 : (0 : ℝ) ≤ q.2.val 0 := q.2.2
-  have hh : 0 < (reflect_CPA2 b q).2.val 0 := by
-    rw [reflect_height_CPA2 b hb]
+  have hh : 0 < (reflect b q).2.val 0 := by
+    rw [reflect_height b hb]
     exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  refine ⟨mem_cuspW_cuspMap_CPA2 T i hh, ?_⟩
-  change b - 1 < cuspHeight_CPA2 T i (T.cuspMap i (reflect_CPA2 b q))
-  rw [cuspHeight_apply_CPA2 T i hh, reflect_height_CPA2 b hb, max_eq_left (by linarith)]
+  refine ⟨mem_cuspW_cuspMap T i hh, ?_⟩
+  change b - 1 < cuspHeight T i (T.cuspMap i (reflect b q))
+  rw [cuspHeight_apply T i hh, reflect_height b hb, max_eq_left (by linarith)]
   linarith
 
 include hb in
-theorem collarInv_apply_CPA2 (i : Fin T.count) {p : deepSet_CPA2 T b}
-    (hp : p ∈ collarTarget_CPA2 T i) :
-    (collarInv_CPA2 T i p).2.val 0 = b - cuspHeight_CPA2 T i p.val := by
-  have hle := cuspHeight_le_of_mem_deepSet_CPA2 T (by linarith) i p.2 hp.1
+theorem collarInv_apply (i : Fin T.count) {p : deepSet T b}
+    (hp : p ∈ collarTarget T i) :
+    (collarInv T i p).2.val 0 = b - cuspHeight T i p.val := by
+  have hle := cuspHeight_le_of_mem_deepSet T (by linarith) i p.2 hp.1
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)
 
 include hb in
-theorem collarInv_mem_source_CPA2 (i : Fin T.count) {p : deepSet_CPA2 T b}
-    (hp : p ∈ collarTarget_CPA2 T i) : (collarInv_CPA2 T i p).2.val 0 < 1 := by
-  rw [collarInv_apply_CPA2 T hb i hp]
+theorem collarInv_mem_source (i : Fin T.count) {p : deepSet T b}
+    (hp : p ∈ collarTarget T i) : (collarInv T i p).2.val 0 < 1 := by
+  rw [collarInv_apply T hb i hp]
   linarith [hp.2]
 
 include hb in
-theorem collarInv_collarPoint_CPA2 (i : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
-    (hq : q.2.val 0 < 1) : collarInv_CPA2 T i (collarPoint_CPA2 T hb i q) = q := by
+theorem collarInv_collarPoint (i : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
+    (hq : q.2.val 0 < 1) : collarInv T i (collarPoint T hb i q) = q := by
   have h0 : (0 : ℝ) ≤ q.2.val 0 := q.2.2
-  have hh : 0 < (reflect_CPA2 b q).2.val 0 := by
-    rw [reflect_height_CPA2 b hb]
+  have hh : 0 < (reflect b q).2.val 0 := by
+    rw [reflect_height b hb]
     exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  have hs : reflect_CPA2 b q ∈ (cuspChart_CPA2 T i).source := by
-    rw [cuspChart_source_CPA2]; exact hh
-  have hinv : (cuspChart_CPA2 T i).symm (T.cuspMap i (reflect_CPA2 b q)) = reflect_CPA2 b q := by
+  have hs : reflect b q ∈ (cuspChart_CPA2 T i).source := by
+    rw [cuspChart_source]; exact hh
+  have hinv : (cuspChart_CPA2 T i).symm (T.cuspMap i (reflect b q)) = reflect b q := by
     have := (cuspChart_CPA2 T i).left_inv hs
-    rwa [cuspChart_apply_CPA2] at this
-  have hheight : cuspHeight_CPA2 T i (T.cuspMap i (reflect_CPA2 b q)) = b - q.2.val 0 := by
-    rw [cuspHeight_apply_CPA2 T i hh, reflect_height_CPA2 b hb, max_eq_left (by linarith)]
+    rwa [cuspChart_apply] at this
+  have hheight : cuspHeight T i (T.cuspMap i (reflect b q)) = b - q.2.val 0 := by
+    rw [cuspHeight_apply T i hh, reflect_height b hb, max_eq_left (by linarith)]
   apply Prod.ext
-  · change ((cuspChart_CPA2 T i).symm (T.cuspMap i (reflect_CPA2 b q))).1 = q.1
+  · change ((cuspChart_CPA2 T i).symm (T.cuspMap i (reflect b q))).1 = q.1
     rw [hinv]; rfl
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
-      (b - cuspHeight_CPA2 T i (T.cuspMap i (reflect_CPA2 b q))) = q.2
+      (b - cuspHeight T i (T.cuspMap i (reflect b q))) = q.2
     rw [hheight, sub_sub_cancel]
-    exact halfSpaceOneLift_coord_CPA2 q.2
+    exact halfSpaceOneLift_coord q.2
 
 include hb in
-theorem collarPoint_collarInv_CPA2 (i : Fin T.count) {p : deepSet_CPA2 T b}
-    (hp : p ∈ collarTarget_CPA2 T i) : collarPoint_CPA2 T hb i (collarInv_CPA2 T i p) = p := by
+theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
+    (hp : p ∈ collarTarget T i) : collarPoint T hb i (collarInv T i p) = p := by
   have hpt : p.val ∈ (cuspChart_CPA2 T i).target := by
-    rw [cuspChart_target_CPA2]; exact hp.1
-  have hle := cuspHeight_le_of_mem_deepSet_CPA2 T (by linarith) i p.2 hp.1
+    rw [cuspChart_target]; exact hp.1
+  have hle := cuspHeight_le_of_mem_deepSet T (by linarith) i p.2 hp.1
   apply Subtype.ext
-  change T.cuspMap i (reflect_CPA2 b (collarInv_CPA2 T i p)) = p.val
+  change T.cuspMap i (reflect b (collarInv T i p)) = p.val
   have hdr := (cuspChart_CPA2 T i).right_inv hpt
-  rw [← cuspChart_apply_CPA2] at *
+  rw [← cuspChart_apply] at *
   conv_rhs => rw [← hdr]
   congr 1
   apply Prod.ext
   · rfl
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
-        (max (b - (collarInv_CPA2 T i p).2.val 0) (b - 1)) = ((cuspChart_CPA2 T i).symm p.val).2
-    rw [collarInv_apply_CPA2 T hb i hp, sub_sub_cancel, max_eq_left (le_of_lt hp.2)]
-    exact halfSpaceOneLift_coord_CPA2 _
+        (max (b - (collarInv T i p).2.val 0) (b - 1)) = ((cuspChart_CPA2 T i).symm p.val).2
+    rw [collarInv_apply T hb i hp, sub_sub_cancel, max_eq_left (le_of_lt hp.2)]
+    exact halfSpaceOneLift_coord _
 
 include hclosed hb in
-theorem contMDiffOn_collarPoint_CPA2 (i : Fin T.count) :
-    let _ := (deepAtlas_CPA2 T hclosed hb).toChartedSpace
-    ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ (collarPoint_CPA2 T hb i)
+theorem contMDiffOn_collarPoint (i : Fin T.count) :
+    let _ := (deepAtlas T hclosed hb).toChartedSpace
+    ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ (collarPoint T hb i)
       {q : Torus × EuclideanHalfSpace 1 | q.2.val 0 < 1} := by
-  let C := deepAtlas_CPA2 T hclosed hb
+  let C := deepAtlas T hclosed hb
   intro _
   refine (C.contMDiffOn_iff_subtype_val _ _).mpr ?_
-  exact (T.cuspEmbedding i).contMDiff.comp_contMDiffOn (contMDiffOn_reflect_CPA2 hb)
+  exact (T.cuspEmbedding i).contMDiff.comp_contMDiffOn (contMDiffOn_reflect hb)
 
 include hclosed hb in
-theorem contMDiffOn_collarInv_CPA2 (i : Fin T.count) :
-    let _ := (deepAtlas_CPA2 T hclosed hb).toChartedSpace
-    ContMDiffOn (𝓡∂ 3) halfCollarModel ∞ (collarInv_CPA2 (b := b) T i)
-      (collarTarget_CPA2 (b := b) T i) := by
-  let C := deepAtlas_CPA2 T hclosed hb
+theorem contMDiffOn_collarInv (i : Fin T.count) :
+    let _ := (deepAtlas T hclosed hb).toChartedSpace
+    ContMDiffOn (𝓡∂ 3) halfCollarModel ∞ (collarInv (b := b) T i)
+      (collarTarget (b := b) T i) := by
+  let C := deepAtlas T hclosed hb
   intro _
-  have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : deepSet_CPA2 T b → H.Carrier) :=
+  have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : deepSet T b → H.Carrier) :=
     C.contMDiff_subtype_val
-  have hmaps : MapsTo (Subtype.val : deepSet_CPA2 T b → H.Carrier) (collarTarget_CPA2 T i)
+  have hmaps : MapsTo (Subtype.val : deepSet T b → H.Carrier) (collarTarget T i)
       (cuspChart_CPA2 T i).target := by
     intro p hp
-    rw [cuspChart_target_CPA2]; exact hp.1
+    rw [cuspChart_target]; exact hp.1
   have h1 : ContMDiffOn (𝓡∂ 3) torusModel ∞
-      (fun p : deepSet_CPA2 T b => ((cuspChart_CPA2 T i).symm p.val).1) (collarTarget_CPA2 T i) := by
+      (fun p : deepSet T b => ((cuspChart_CPA2 T i).symm p.val).1) (collarTarget T i) := by
     have hs : ContMDiffOn (𝓡 3) halfCollarModel ∞ (cuspChart_CPA2 T i).symm
         (cuspChart_CPA2 T i).target := (cuspChart_CPA2 T i).symm.contMDiffOn
     exact contMDiff_fst.comp_contMDiffOn (hs.comp hval.contMDiffOn hmaps)
   have h2 : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞
-      (fun p : deepSet_CPA2 T b => b - cuspHeight_CPA2 T i p.val) (collarTarget_CPA2 T i) := by
-    have hh : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ) ∞ (cuspHeight_CPA2 T i) (cuspW_CPA2 T i) :=
-      contMDiffOn_cuspHeight_CPA2 T i
-    have := hh.comp hval.contMDiffOn (fun (p : deepSet_CPA2 T b)
-      (hp : p ∈ collarTarget_CPA2 (b := b) T i) => (hp.1 : p.val ∈ cuspW_CPA2 T i))
+      (fun p : deepSet T b => b - cuspHeight T i p.val) (collarTarget T i) := by
+    have hh : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ) ∞ (cuspHeight T i) (cuspW T i) :=
+      contMDiffOn_cuspHeight T i
+    have := hh.comp hval.contMDiffOn (fun (p : deepSet T b)
+      (hp : p ∈ collarTarget (b := b) T i) => (hp.1 : p.val ∈ cuspW T i))
     exact contMDiffOn_const.sub this
   refine h1.prodMk ?_
   refine DifferentialGeometry.Topology.Manifold.contMDiffOn_halfSpaceOneLift.comp h2 ?_
   intro p hp
-  have hle := cuspHeight_le_of_mem_deepSet_CPA2 T (by linarith) i p.2 hp.1
-  change (0 : ℝ) ≤ b - cuspHeight_CPA2 T i p.val
+  have hle := cuspHeight_le_of_mem_deepSet T (by linarith) i p.2 hp.1
+  change (0 : ℝ) ≤ b - cuspHeight T i p.val
   linarith
 
 include hclosed hb in
-theorem isOpen_collarTarget_CPA2 (i : Fin T.count) : IsOpen (collarTarget_CPA2 (b := b) T i) := by
-  have h1 : IsOpen (cuspW_CPA2 T i ∩ cuspHeight_CPA2 T i ⁻¹' Ioi (b - 1)) :=
-    (contMDiffOn_cuspHeight_CPA2 T i).continuousOn.isOpen_inter_preimage
-      (isOpen_cuspW_CPA2 T i) isOpen_Ioi
+theorem isOpen_collarTarget (i : Fin T.count) : IsOpen (collarTarget (b := b) T i) := by
+  have h1 : IsOpen (cuspW T i ∩ cuspHeight T i ⁻¹' Ioi (b - 1)) :=
+    (contMDiffOn_cuspHeight T i).continuousOn.isOpen_inter_preimage
+      (isOpen_cuspW T i) isOpen_Ioi
   exact h1.preimage continuous_subtype_val
 
-def deepCollar_CPA2 (i : Fin T.count) :
-    PartialDiffeomorph halfCollarModel (deepCarrier_CPA2 T hclosed hb).model
-      (Torus × EuclideanHalfSpace 1) (deepCarrier_CPA2 T hclosed hb).Carrier ∞ where
-  toFun := collarPoint_CPA2 T hb i
-  invFun := collarInv_CPA2 T i
+def deepCollar (i : Fin T.count) :
+    PartialDiffeomorph halfCollarModel (deepCarrier T hclosed hb).model
+      (Torus × EuclideanHalfSpace 1) (deepCarrier T hclosed hb).Carrier ∞ where
+  toFun := collarPoint T hb i
+  invFun := collarInv T i
   source := halfCollarSource
-  target := collarTarget_CPA2 T i
-  map_source' := fun q hq => collarPoint_mem_target_CPA2 T hb i (hq : q.2.val 0 < 1)
-  map_target' := fun p hp => collarInv_mem_source_CPA2 T hb i hp
-  left_inv' := fun q hq => collarInv_collarPoint_CPA2 T hb i hq
-  right_inv' := fun p hp => collarPoint_collarInv_CPA2 T hb i hp
+  target := collarTarget T i
+  map_source' := fun q hq => collarPoint_mem_target T hb i (hq : q.2.val 0 < 1)
+  map_target' := fun p hp => collarInv_mem_source T hb i hp
+  left_inv' := fun q hq => collarInv_collarPoint T hb i hq
+  right_inv' := fun p hp => collarPoint_collarInv T hb i hp
   open_source := isOpen_lt
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
     continuous_const
-  open_target := isOpen_collarTarget_CPA2 T hclosed hb i
-  contMDiffOn_toFun := contMDiffOn_collarPoint_CPA2 T hclosed hb i
-  contMDiffOn_invFun := contMDiffOn_collarInv_CPA2 T hclosed hb i
+  open_target := isOpen_collarTarget T hclosed hb i
+  contMDiffOn_toFun := contMDiffOn_collarPoint T hclosed hb i
+  contMDiffOn_invFun := contMDiffOn_collarInv T hclosed hb i
 
 include hclosed hb in
-theorem collar_zero_isBoundaryPoint_CPA2 (i : Fin T.count) (t : Torus) :
-    (deepCarrier_CPA2 T hclosed hb).model.IsBoundaryPoint
-      (deepCollar_CPA2 T hclosed hb i (t, halfZero)) := by
+theorem collar_zero_isBoundaryPoint (i : Fin T.count) (t : Torus) :
+    (deepCarrier T hclosed hb).model.IsBoundaryPoint
+      (deepCollar T hclosed hb i (t, halfZero)) := by
   have hb1 : (1 : ℝ) ≤ b := by linarith
   refine (SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2)
-    finrank_euclideanSpace_fin (contMDiff_deepHeight_CPA2 T hclosed b) 0
-    (deepHeight_regular_CPA2 T hclosed hb) (collarPoint_CPA2 T hb i (t, halfZero))).mpr ?_
-  have hq : 0 < (reflect_CPA2 b (t, halfZero)).2.val 0 := by
-    rw [reflect_height_CPA2 b hb]
+    finrank_euclideanSpace_fin (contMDiff_deepHeight T hclosed b) 0
+    (deepHeight_regular T hclosed hb) (collarPoint T hb i (t, halfZero))).mpr ?_
+  have hq : 0 < (reflect b (t, halfZero)).2.val 0 := by
+    rw [reflect_height b hb]
     exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  change deepHeight_CPA2 T b (T.cuspMap i (reflect_CPA2 b (t, halfZero))) = 0
-  rw [deepHeight_cuspMap_CPA2 T b i hq, reflect_height_CPA2 b hb]
+  change deepHeight T b (T.cuspMap i (reflect b (t, halfZero))) = 0
+  rw [deepHeight_cuspMap T b i hq, reflect_height b hb]
   have : max (b - (halfZero.val 0)) (b - 1) = b := by
     have h0 : halfZero.val 0 = 0 := rfl
     rw [h0, sub_zero]
     exact max_eq_left (by linarith)
-  rw [this, lam_eq_CPA2 hb1]
+  rw [this, lam_eq hb1]
   ring
 
-def deepBoundary_CPA2 : BoundaryTori (deepCarrier_CPA2 T hclosed hb) T.count where
-  collar := deepCollar_CPA2 T hclosed hb
+def deepBoundary : BoundaryTori (deepCarrier T hclosed hb) T.count where
+  collar := deepCollar T hclosed hb
   source_eq := fun _ => rfl
-  boundary_zero := collar_zero_isBoundaryPoint_CPA2 T hclosed hb
+  boundary_zero := collar_zero_isBoundaryPoint T hclosed hb
   disjoint := by
     intro i j hij
     refine Set.disjoint_left.mpr fun p hpi hpj => ?_

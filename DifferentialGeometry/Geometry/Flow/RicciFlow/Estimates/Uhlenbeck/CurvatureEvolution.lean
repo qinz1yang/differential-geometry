@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
@@ -32,7 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*}
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -69,7 +69,7 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
       (coordinateFrameAt (I := I) x₀ (m 1) x₀)
       (coordinateFrameAt (I := I) x₀ (m 2) x₀)
       (coordinateFrameAt (I := I) x₀ (m 3) x₀),
-    DifferentialGeometry.Geometry.Curvature.rm13_eval_eq_christoffelCurvCoord
+    DifferentialGeometry.Geometry.Curvature.eval_eq_christoffelCurvCoord
       (I := I) (S.family.connection t) hcov (S.base.rm13 t) x₀
       (dualToCotangent (I := I)
         ((tangentFlatLinear (I := I) (S.base.metric t) x₀)
@@ -199,7 +199,7 @@ theorem solution_rm04_kn_firstTrace_gform_at
           * ((S.base.metric t).inner x X Z * (S.base.metric t).inner x Y W
               - (S.base.metric t).inner x Y Z * (S.base.metric t).inner x X W) := by
   have h :=
-    DifferentialGeometry.Geometry.Curvature.rm04_kn_gform (I := I)
+    DifferentialGeometry.Geometry.Curvature.kn_gform (I := I)
       (riemann_from_ricci_trace (I := I) S horth) X Y Z W
   simp only [Tensor0SSpace.neg_apply] at h
   rw [h]
@@ -521,7 +521,7 @@ theorem ricDot_of_solution
       unfold identityInvMetric diagonalInvMetric
       exact hinv'
   have hreact :
-      ricciActualReactAt (I := I) S (t : Real) x
+      ricciReactAt (I := I) S (t : Real) x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) =
         -2 * Cc (R (t : Real)) i j - 2 * Rsq (R (t : Real)) i j := by
     rw [actualReact_comp (I := I) (M := M) S (t : Real) x basis

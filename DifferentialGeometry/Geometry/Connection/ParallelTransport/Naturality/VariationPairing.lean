@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Regularity
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 
 noncomputable section

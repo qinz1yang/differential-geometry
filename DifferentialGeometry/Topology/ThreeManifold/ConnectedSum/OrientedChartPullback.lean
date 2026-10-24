@@ -5,13 +5,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ConnectedSumQuotient
-open DifferentialGeometry.Topology.OrientationAssembly
+open DifferentialGeometry.Topology.SeamOrientation
 
 universe u
 
 noncomputable section
 
-namespace OrientationAssembly
+namespace SeamOrientation
 
 variable {M : ClosedOrientedManifold.{u} 3}
 
@@ -21,7 +21,7 @@ def ballChartTangentEquiv (c : BallChart 3 (𝓡 3) M.Carrier) {x : csModel}
   IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
     (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ c.chart hx) (by simp)
 
-end OrientationAssembly
+end SeamOrientation
 
 variable {M M' : ClosedOrientedManifold.{u} 3} (c' : OrientedBallChart M')
     (Φ : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M'.Carrier)
@@ -34,7 +34,7 @@ theorem mem_source_pullback {x : csModel}
     OpenPartialHomeomorph.trans_source] at h
   exact h.1
 
-namespace OrientationAssembly
+namespace SeamOrientation
 
 theorem ballChartTangentEquiv_pullback {x : csModel}
     (hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source)
@@ -62,7 +62,7 @@ theorem ballChart_pullback_preserves_orientation
     ∀ x, ∀ hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source,
       Orientation.map (Fin 3)
         (ballChartTangentEquiv (BallChart.pullback c'.toBallChart Φ) hx).toLinearEquiv
-        (_root_.OrientationAssembly.stdOrientation x) =
+        (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x) =
       M.orientation.orientation ((BallChart.pullback c'.toBallChart Φ).chart x) := by
   intro x hx
   have hx' := mem_source_pullback c' Φ hx
@@ -70,38 +70,38 @@ theorem ballChart_pullback_preserves_orientation
   have hsymm := Diffeomorph.preservesOrientation_symm hΦ
   have step1 : Orientation.map (Fin 3)
         (ballChartTangentEquiv (BallChart.pullback c'.toBallChart Φ) hx).toLinearEquiv
-        (_root_.OrientationAssembly.stdOrientation x)
+        (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
       = Orientation.map (Fin 3)
           ((chartTangentEquiv c' hx').toLinearEquiv.trans
             (((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
               (c'.toBallChart.chart x)).toLinearEquiv))
-          (_root_.OrientationAssembly.stdOrientation x) := by
+          (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x) := by
         rw [hchain]
         rfl
   have step2 : Orientation.map (Fin 3)
           ((chartTangentEquiv c' hx').toLinearEquiv.trans
             (((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
               (c'.toBallChart.chart x)).toLinearEquiv))
-          (_root_.OrientationAssembly.stdOrientation x)
+          (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)
       = Orientation.map (Fin 3)
           ((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
             (c'.toBallChart.chart x)).toLinearEquiv
           (Orientation.map (Fin 3) (chartTangentEquiv c' hx').toLinearEquiv
-            (_root_.OrientationAssembly.stdOrientation x)) := by
-        rw [← _root_.OrientationAssembly.orientation_map_map_trans (R := ℝ)
+            (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)) := by
+        rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans (R := ℝ)
           (chartTangentEquiv c' hx').toLinearEquiv
           ((Φ.symm).mfderivToContinuousLinearEquiv (by simp) (c'.toBallChart.chart x)).toLinearEquiv
-          (_root_.OrientationAssembly.stdOrientation x)]
+          (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
   have step3 : Orientation.map (Fin 3)
           ((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
             (c'.toBallChart.chart x)).toLinearEquiv
           (Orientation.map (Fin 3) (chartTangentEquiv c' hx').toLinearEquiv
-            (_root_.OrientationAssembly.stdOrientation x))
+            (_root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x))
       = Orientation.map (Fin 3)
           ((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
             (c'.toBallChart.chart x)).toLinearEquiv
           (M'.orientation.orientation (c'.toBallChart.chart x)) := by
-        rw [← _root_.OrientationAssembly.orientation_eq_map_chartTangentEquiv c' hx']
+        rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' hx']
   have step4 : Orientation.map (Fin 3)
           ((Φ.symm).mfderivToContinuousLinearEquiv (by simp)
             (c'.toBallChart.chart x)).toLinearEquiv
@@ -113,7 +113,7 @@ theorem ballChart_pullback_preserves_orientation
         rw [BallChart.pullback_apply]
   exact step1.trans (step2.trans (step3.trans (step4.trans step5)))
 
-end OrientationAssembly
+end SeamOrientation
 
 theorem exists_orientedBallChart_pullback_of_preservesOrientation
     (hΦ : Φ.preservesOrientation M.orientation M'.orientation) :
@@ -122,7 +122,7 @@ theorem exists_orientedBallChart_pullback_of_preservesOrientation
         Φ (c.toBallChart.chart x) = c'.toBallChart.chart x :=
   ⟨{ toBallChart := BallChart.pullback c'.toBallChart Φ
      preserves_orientation :=
-       OrientationAssembly.ballChart_pullback_preserves_orientation c' Φ hΦ },
+       SeamOrientation.ballChart_pullback_preserves_orientation c' Φ hΦ },
     fun x _ => BallChart.map_pullback c'.toBallChart Φ x⟩
 
 theorem orientedBallChartPullback : OrientedBallChartPullback.{u} :=

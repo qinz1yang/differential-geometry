@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.NumeratorBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Energy.OrderDependentBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -248,7 +249,6 @@ lemma sharpDiff_wkpNorm_indicator_eq
     (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     (chartTargetEuclid_isOpen (I := I) (M := M) α) h_indicator_ae_eq_Q
 
-
 omit [CompleteSpace E] in
 lemma sharpDiff_eigen_inv_nn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -264,7 +264,6 @@ lemma sharpDiff_pow_eigen_inv_mono
     (i.fst.val)⁻¹ ^ a ≤ (i.fst.val)⁻¹ ^ b :=
   pow_le_pow_right₀
     (eigen_inv_one_le (I := I) (M := M) g r s i) hab
-
 
 open DifferentialGeometry.Analysis.Spectral in
 structure EigenvectorChartRightHandSideDifferentiatedSharpWkpBounds
@@ -577,7 +576,7 @@ private lemma sharpDiff_recursion
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖ := by
         intro i a b
-        have h_chosen := wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E)
+        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))) b
@@ -652,7 +651,7 @@ private lemma sharpDiff_recursion
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖ := by
         intro i
-        have h_chosen := wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E)
+        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
           (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
           (eigenvectorChartRHSDiff (I := I) (M := M)
             g r s i α P₀ m (Fin.init l)) (l (Fin.last m))

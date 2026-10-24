@@ -13,7 +13,7 @@ namespace DifferentialGeometry.MetricGeometry
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompleteSpace Y]
 variable {p : X} {q : Y} {ε β Δ : ℝ}
 
-theorem exists_nearby_endpoint_of_no_plane_approximation
+theorem exists_interval_or_ray_of_no_plane_approximation
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) ε)
     (hβ : 0 < β) (hβsmall : β < 1 / 100) (hΔ : 100 / β < Δ)
     (hε : ε < β / 100)

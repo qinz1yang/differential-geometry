@@ -44,10 +44,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
@@ -76,24 +76,24 @@ private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance sourceC1_O43 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 private local instance targetC1_O43 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
-def bilinearTensor02_O43 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2 ℝ E :=
+def bilinearTensor02 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2 ℝ E :=
   ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp B).uncurryLeft
 
-theorem bilinearTensor02_contDiff_O43 :
-    ContDiff ℝ ∞ (bilinearTensor02_O43 (E := E)) := by
+theorem bilinearTensor02_contDiff :
+    ContDiff ℝ ∞ (bilinearTensor02 (E := E)) := by
   let L₁ := (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
   let L₂ := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
   exact L₂.contDiff.comp ((contDiff_const (c := L₁)).clm_comp contDiff_id)
 
-def pullbackErrorExpression_O43 (g : SmoothRiemannianMetric J N)
+def pullbackErrorExpression (g : SmoothRiemannianMetric J N)
     (G : SmoothRiemannianMetric I M) (p : M) (q : N)
     (z : E × F × (E →L[ℝ] F)) : Tensor0SModel 2 ℝ E :=
-  bilinearTensor02_O43 (pullbackForm
+  bilinearTensor02 (pullbackForm
     (pullbackMetricCoefficients g (interiorChart J ∞ q).symm z.2.1, z.2.2) -
       pullbackMetricCoefficients G (interiorChart I ∞ p).symm z.1)
 
 omit [FiniteDimensional ℝ F] in
-theorem pullbackError_model_eq_O43
+theorem pullbackError_model_eq
     (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     (f : M → N) (p : M) (q : N) {y : E}
     (hy : y ∈ (interiorChart I ∞ p).target)
@@ -103,7 +103,7 @@ theorem pullbackError_model_eq_O43
         (fun z : M =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace I z) ℝ).symm.toContinuousLinearMap.comp
           (localPullInner g f z - G.inner z)).uncurryLeft) y =
-      pullbackErrorExpression_O43 g G p q
+      pullbackErrorExpression g G p q
         (y, (extChartAt J q ∘ f ∘ (extChartAt I p).symm) y,
           fderiv ℝ (extChartAt J q ∘ f ∘ (extChartAt I p).symm) y) := by
   let c := interiorChart I ∞ p

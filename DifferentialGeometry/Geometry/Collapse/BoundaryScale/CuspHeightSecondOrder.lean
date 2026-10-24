@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.QuadraticForm.Real
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

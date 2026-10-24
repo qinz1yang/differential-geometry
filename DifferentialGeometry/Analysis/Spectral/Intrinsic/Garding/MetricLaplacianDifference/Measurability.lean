@@ -110,15 +110,15 @@ theorem lapDiffA20_short
     (T : D.RegularTime) {epsilon : Real} (hepsilon : 0 < epsilon) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ContinuousOn
-        (fun s : Real => lapDiffA20 (I := I) (M := M) g_fam T s)
+        (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
         (Set.Icc 0 tau) ∧
       AEStronglyMeasurable
-        (fun s : Real => lapDiffA20 (I := I) (M := M) g_fam T s)
+        (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
         (timeMeasure tau) ∧
       (∀ s ∈ Set.Icc 0 tau,
-        ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ epsilon) ∧
+        ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon) ∧
       ∀ᵐ s ∂timeMeasure tau,
-        ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
+        ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
   let : SeminormedAddCommGroup
       (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
         TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
@@ -192,24 +192,24 @@ theorem lapDiffA20_short
       simpa only [rhoQ, q] using (hgood s hs).2.1
   have hA20cont :
       ContinuousOn
-        (fun s : Real => lapDiffA20 (I := I) (M := M) g_fam T s)
+        (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
         (Set.Icc 0 tau) :=
     lapDiffA20_cont_of (I := I) (M := M) g_fam T hA2cont
   have hA20meas :
       AEStronglyMeasurable
-        (fun s : Real => lapDiffA20 (I := I) (M := M) g_fam T s)
+        (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
         (timeMeasure tau) := by
     unfold timeMeasure
     exact hA20cont.aestronglyMeasurable measurableSet_Icc
   have hboundOn :
       ∀ s ∈ Set.Icc (0 : Real) tau,
-        ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
+        ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
     intro s hs
     rw [lapDiffA20_norm]
     exact (hgood s hs).2.2
   have hboundAE :
       ∀ᵐ s ∂timeMeasure tau,
-        ‖lapDiffA20 (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
+        ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
     unfold timeMeasure
     exact (ae_restrict_iff' measurableSet_Icc).2
       (Eventually.of_forall hboundOn)

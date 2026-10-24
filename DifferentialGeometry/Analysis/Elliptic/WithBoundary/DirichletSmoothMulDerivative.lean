@@ -84,7 +84,7 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
   intro P U D
   obtain ⟨ψ, hψ, hψc, heq⟩ := exists_smooth_chart_multiplier α hΩc hΩs φ
   have hu : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hg : MemLp (D j u : EuStd → ℝ) 2 (volume.restrict Ω) := Lp.memLp _
   have hdψ : Continuous (fun z => fderiv ℝ ψ z (EuclideanSpace.single j 1)) :=
     (hψ.continuous_fderiv (by simp)).clm_apply continuous_const

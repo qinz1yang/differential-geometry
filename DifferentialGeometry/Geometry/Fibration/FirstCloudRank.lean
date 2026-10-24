@@ -21,7 +21,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section PlaneKernel
 
-theorem abs_form_le_of_unit_KA8 {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+theorem abs_form_le_of_unit {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v) {w : V}
     (hw : B w w = 1) (v : V) : |B v w| ≤ Real.sqrt (B v v) := by
   have h := hBp (v - B v w • w)
@@ -33,7 +33,7 @@ theorem abs_form_le_of_unit_KA8 {V : Type*} [AddCommGroup V] [Module ℝ V] [Top
   rw [← Real.sqrt_sq_eq_abs]
   exact Real.sqrt_le_sqrt (by linarith)
 
-theorem exists_coeff_of_near_basis_KA8 {z₁ z₂ : ℝ²} {δ : ℝ} (hδ : δ ≤ 1 / 5)
+theorem exists_coeff_of_near_basis {z₁ z₂ : ℝ²} {δ : ℝ} (hδ : δ ≤ 1 / 5)
     (h₁ : ‖z₁ - EuclideanSpace.single 0 1‖ ≤ δ) (h₂ : ‖z₂ - EuclideanSpace.single 1 1‖ ≤ δ)
     (z : ℝ²) : ∃ a b : ℝ, a • z₁ + b • z₂ = z ∧ |a| + |b| ≤ 2 * ‖z‖ := by
   have hlow : ∀ a b : ℝ, |a| + |b| ≤ 2 * ‖a • z₁ + b • z₂‖ := by
@@ -88,7 +88,7 @@ theorem exists_coeff_of_near_basis_KA8 {z₁ z₂ : ℝ²} {δ : ℝ} (hδ : δ 
   have h := hlow (c 0) (c 1)
   rwa [← hLm, hc] at h
 
-theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+theorem surjective_orthogonal_projection_comp_of_c1_close {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hBs : ∀ v w, B v w = B w v) (hBp : ∀ v, 0 ≤ B v v)
     (T : ℝ² →L[ℝ] H) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C d e : ℝ} (hTC : ‖T‖ ≤ C)
@@ -128,7 +128,7 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
   have hn₂ : ‖z₂ - EuclideanSpace.single 1 1‖ ≤ d + e := by
     have h := norm_sub_le_norm_sub_add_norm_sub z₂ (dη w₂) (EuclideanSpace.single 1 1)
     linarith
-  have hcoef := exists_coeff_of_near_basis_KA8 hde hn₁ hn₂
+  have hcoef := exists_coeff_of_near_basis hde hn₁ hn₂
   have hpre : ∀ z : ℝ², ∃ a b : ℝ, (P (a • w₁ + b • w₂) : H) = T z ∧ |a| + |b| ≤ 2 * ‖z‖ := by
     intro z
     obtain ⟨a, b, hab, hs⟩ := hcoef z
@@ -136,18 +136,15 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
     rw [map_add, map_smul, map_smul, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_smul,
       ← hTz₁, ← hTz₂, ← map_smul, ← map_smul, ← map_add, hab]
   refine ⟨?_, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
-  ·
-    rintro ⟨y, z, rfl⟩
+  · rintro ⟨y, z, rfl⟩
     obtain ⟨a, b, hab, -⟩ := hpre z
     exact ⟨a • w₁ + b • w₂, Subtype.ext hab⟩
-  ·
-    rw [hPv]
+  · rw [hPv]
     have h := Metric.infDist_le_dist_of_mem (show T (dη v) ∈ T.range from ⟨dη v, rfl⟩)
       (x := D v)
     rw [← T.range.dist_starProjection_eq_infDist, dist_eq_norm, dist_eq_norm] at h
     exact h.trans (hD v)
-  ·
-    obtain ⟨z, hz, -⟩ := hS v
+  · obtain ⟨z, hz, -⟩ := hS v
     obtain ⟨a, b, hab, hs⟩ := hpre z
     have hk : P (v - (a • w₁ + b • w₂)) = 0 := by
       apply Subtype.ext
@@ -157,8 +154,8 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
     have hBvv : B v v = a * B v w₁ + b * B v w₂ := by
       rw [map_sub, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at hBk
       linarith
-    have hc₁ := abs_form_le_of_unit_KA8 B hBs hBp hw₁ v
-    have hc₂ := abs_form_le_of_unit_KA8 B hBs hBp hw₂ v
+    have hc₁ := abs_form_le_of_unit B hBs hBp hw₁ v
+    have hc₂ := abs_form_le_of_unit B hBs hBp hw₂ v
     set ν := Real.sqrt (B v v) with hν
     have hν0 : 0 ≤ ν := Real.sqrt_nonneg _
     have hνsq : ν ^ 2 = B v v := Real.sq_sqrt (hBp v)
@@ -186,8 +183,7 @@ theorem tcp06_rank_form_KA8 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topol
         have := mul_lt_mul_of_pos_right hcon hpos
         nlinarith
       linarith
-  ·
-    have h1 : ‖P v‖ ≤ ‖D v‖ := by
+  · have h1 : ‖P v‖ ≤ ‖D v‖ := by
       change ‖(P v : H)‖ ≤ ‖D v‖
       rw [hPv]
       exact T.range.norm_starProjection_apply_le _
@@ -202,7 +198,7 @@ end PlaneKernel
 
 section Metric
 
-theorem tcp06_rank_metric_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem firstCloud_rank_metric {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (f : X → ℝ²) (F : X → H)
     (T : ℝ² →L[ℝ] H) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C d e : ℝ} (hTC : ‖T‖ ≤ C)
@@ -221,7 +217,7 @@ theorem tcp06_rank_metric_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (c ^ 2 * g.inner q v v) := by
   intro P
-  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form_SGP5 g q c
+  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form g q c
   have hlow' : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w, (c ^ 2 • g.inner q) w w = 1 ∧
       ‖mvfderiv 𝓘(ℝ, E3) f q w - ξ‖ ≤ d := by
     intro ξ hξ
@@ -236,7 +232,7 @@ theorem tcp06_rank_metric_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     intro v
     rw [hBapp, smul_apply]
     exact hD v
-  obtain ⟨k1, k2, k3, k4⟩ := tcp06_rank_form_KA8 (c ^ 2 • g.inner q) hBs hBp T hT hTC
+  obtain ⟨k1, k2, k3, k4⟩ := surjective_orthogonal_projection_comp_of_c1_close (c ^ 2 • g.inner q) hBs hBp T hT hTC
     (mvfderiv 𝓘(ℝ, E3) f q) hlow' hup' (c • mvfderiv 𝓘(ℝ, E3) F q) hD' hde heC
   refine ⟨k1, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
   · have h := k2 v

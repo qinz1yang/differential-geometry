@@ -31,7 +31,7 @@ theorem CuspEmbedding.mfderiv_apply_of_eventuallyEq {X : Set W.Carrier}
   rw [mfderiv_comp p hηd hed, heq.mfderiv_eq]
   rfl
 
-theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
+theorem NearlyCuspidalBoundary.product_of_overlapping_collars [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
     {i j : Fin B.count} (hij : i ≠ j)
     (hover : ((B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92} ∩
@@ -178,7 +178,7 @@ theorem NearlyCuspidalBoundary.bcp03 [ConnectedSpace W.Carrier]
       ((B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92} ∩
         (B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}).Nonempty
   · obtain ⟨i, j, hij, hover⟩ := h
-    exact Or.inl ⟨i, j, hij, B.bcp03_product hK hδ0 hδ hij hover⟩
+    exact Or.inl ⟨i, j, hij, B.product_of_overlapping_collars hK hδ0 hδ hij hover⟩
   · refine Or.inr fun i j hij => ?_
     have hdisj : Disjoint ((B.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by

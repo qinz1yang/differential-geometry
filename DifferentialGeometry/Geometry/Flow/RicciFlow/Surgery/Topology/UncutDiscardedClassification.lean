@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentClassification
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

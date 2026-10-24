@@ -43,7 +43,7 @@ local instance instMetricC_C14KA2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem ncard_subtype_le_KA2 {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y → Prop}
+theorem ncard_subtype_le {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y → Prop}
     {q : Y → Prop} (hpq : ∀ y ∈ S, p y → q y) :
     {i : hS.toFinset | p i}.ncard ≤ {y | y ∈ S ∧ q y}.ncard := by
   rw [← Set.ncard_image_of_injective _ Subtype.val_injective]
@@ -95,19 +95,19 @@ theorem cgp_active_tags_ncard_le
       (Nat.add_le_add_right (Set.ncard_union_le (fC '' SC) (fS '' SS)) _)) _)
   have hC : (fC '' SC).ncard ≤ {j | j ∈ P.circle.centres ∧
       (tsupport (P.circle.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le_KA2 L.circle.finite_centres
+    (Set.ncard_image_le).trans (ncard_subtype_le L.circle.finite_centres
       (p := fun y => x ∈ tsupport (P.circle.cutoff y))
       (q := fun y => (tsupport (P.circle.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
   have hS : (fS '' SS).ncard ≤ {j | j ∈ P.slim.centres ∧
       (tsupport (P.slim.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le_KA2 L.slim.finite_centres
+    (Set.ncard_image_le).trans (ncard_subtype_le L.slim.finite_centres
       (p := fun y => x ∈ tsupport (P.slim.cutoff y))
       (q := fun y => (tsupport (P.slim.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
   have hE : (fE '' SE).ncard ≤ {j | j ∈ P.edge.centres ∧
       (tsupport (P.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le_KA2 L.edge.finite_centres
+    (Set.ncard_image_le).trans (ncard_subtype_le L.edge.finite_centres
       (p := fun y => x ∈ tsupport (P.edge.cutoff y))
       (q := fun y => (tsupport (P.edge.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
@@ -128,7 +128,7 @@ theorem cgp_active_tags_ncard_le_fc07
     ({i : CGPTag P.toLocalChartFamily P.zero | i ≠ cgpScaleTag P.toLocalChartFamily P.zero ∧
         i ≠ cgpEdgeTag P.toLocalChartFamily P.zero ∧
         x ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero i)}.ncard : ℝ) ≤ fc07ActiveBound :=
-  (cgp_active_tags_ncard_le P x).trans (fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT x).1
+  (cgp_active_tags_ncard_le P x).trans (input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT x).1
 
 open Classical in
 theorem cgp_active_edge_card_le_fc07
@@ -144,7 +144,7 @@ theorem cgp_active_edge_card_le_fc07
         (tsupport (P.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard := by
     rw [← Set.ncard_coe_finset, Finset.coe_filter]
     simp only [Finset.mem_univ, true_and]
-    exact ncard_subtype_le_KA2 P.edge.finite_centres
+    exact ncard_subtype_le P.edge.finite_centres
       (p := fun y => x ∈ tsupport (P.edge.cutoff y))
       (q := fun y => (tsupport (P.edge.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩
@@ -152,7 +152,7 @@ theorem cgp_active_edge_card_le_fc07
       x ∈ tsupport (P.edge.cutoff i)).card : ℝ) ≤ {j | j ∈ P.edge.centres ∧
         (tsupport (P.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard := by
     exact_mod_cast hcard
-  have hpk := (fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT x).1
+  have hpk := (input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT x).1
   have h0 : (0 : ℝ) ≤ ({j | j ∈ P.circle.centres ∧
       (tsupport (P.circle.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard : ℝ) +
         {j | j ∈ P.slim.centres ∧
@@ -160,7 +160,7 @@ theorem cgp_active_edge_card_le_fc07
   have h1 : (0 : ℝ) ≤ (zeroMeetingList P.zero x 10).ncard := by positivity
   linarith
 
-theorem cgp02_row
+theorem norm_mvfderiv_globalBlockMap_le
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -177,20 +177,20 @@ theorem cgp02_row
   have hmargin := edge_margin_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ
   have hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily
       P.zero => ℝ²)) (cgpGlobalMap P.toLocalChartFamily P.zero) x :=
-    (cgp01_rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith) x).mdifferentiableAt
+    (rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith) x).mdifferentiableAt
       (by simp)
   have hNb0 : (0 : ℝ) ≤ fc07ActiveBound :=
     (Nat.cast_nonneg _).trans (cgp_active_tags_ncard_le_fc07 P hΛ hΔ hμ hτ hLΛ hLmax he hT x)
   have hρE : cgpScaleTag P.toLocalChartFamily P.zero ≠ cgpEdgeTag P.toLocalChartFamily P.zero := by
     simp
-  have hscale := cgp02_scale_tag_budget P.toLocalChartFamily P.zero hΛ x v
+  have hscale := scale_tag_budget P.toLocalChartFamily P.zero hΛ x v
   have hEblock : x ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero
       (cgpEdgeTag P.toLocalChartFamily P.zero)) →
       ‖mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y
         (cgpEdgeTag P.toLocalChartFamily P.zero)) x v‖ ≤
         500 * (fc07ActiveBound + 1) * cgpProfileBound ^ 2 * Real.sqrt (g.inner x v v) := by
     intro hx
-    refine (cgp02_edgeMarker_tag_budget P.toLocalChartFamily P.zero hΔ hΛ hΔΛ hσc hγc hmargin hx
+    refine (edgeMarker_tag_budget P.toLocalChartFamily P.zero hΔ hΛ hΔΛ hσc hγc hmargin hx
       v).trans (mul_le_mul_of_nonneg_right ?_ hν)
     have hn := cgp_active_edge_card_le_fc07 P hΛ hΔ hμ hτ hLΛ hLmax he hT x
     have hP2 : 0 ≤ cgpProfileBound ^ 2 := sq_nonneg _
@@ -200,7 +200,7 @@ theorem cgp02_row
       x ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero i) →
       ‖mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y i) x v‖ ≤
         (2 + 80 * cgpProfileBound) * Real.sqrt (g.inner x v v) := fun i h1 h2 hx =>
-    cgp02_constant_radius_tag_budget P.toLocalChartFamilyQ P.zero hΔ hσs hσc hγc hεr
+    constant_radius_tag_budget P.toLocalChartFamilyQ P.zero hΔ hσs hσc hγc hεr
       (by linarith) hmargin i h1 h2 hx v
   have hcount : {i : CGPTag P.toLocalChartFamily P.zero |
       i ≠ cgpScaleTag P.toLocalChartFamily P.zero ∧ i ≠ cgpEdgeTag P.toLocalChartFamily P.zero ∧

@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 {m k : ℕ}
+theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint {m k : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) : ‖A‖ ≤ 1 := by
   have h := ContinuousLinearMap.norm_adjoint_comp_self (ContinuousLinearMap.adjoint A)
@@ -28,7 +28,7 @@ theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 {m k : ℕ}
     ContinuousLinearMap.norm_id_le
   nlinarith [norm_nonneg A]
 
-theorem tcp02_pair_complete_BCG1 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
+theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
     ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -108,7 +108,7 @@ theorem tcp02_pair_complete_BCG1 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
-  obtain ⟨φ', hφ'⟩ := exists_kla_transport_KA3 hm.symm φ
+  obtain ⟨φ', hφ'⟩ := exists_kla_transport hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
     simpa only [mul_comm] using hd
@@ -147,7 +147,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
-theorem CircleFamilyOn.no_three_BCG1 (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
+theorem CircleFamilyOn.no_three (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U₁ U₂) {i : X}
     (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
     ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
       ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
@@ -158,7 +158,7 @@ theorem CircleFamilyOn.no_three_BCG1 (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
-theorem ChartFamilyQOn.sectional_BCG1
+theorem ChartFamilyQOn.sectional
     (Q : ChartFamilyQOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax U₁ U₂)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) {i : X} (hi : i ∈ U₁) :
     ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by
@@ -174,7 +174,7 @@ theorem ChartFamilyQOn.sectional_BCG1
 
 end Region
 
-theorem bcg02_circle_value_of_split_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_value_of_split {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -198,7 +198,7 @@ theorem bcg02_circle_value_of_split_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 <
                 letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord y) -
               (let c := F.circle.chart j hj;
                 letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j)); c.coord j))‖ < θ := by
-  obtain ⟨σ, hσ, hσ1, hpair⟩ := tcp02_pair_complete_BCG1 (E₀ := θ / 2) (by positivity) hν hν1
+  obtain ⟨σ, hσ, hσ1, hpair⟩ := pair_complete (E₀ := θ / 2) (by positivity) hν hν1
     (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hpair⟩ := hpair 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
@@ -208,15 +208,15 @@ theorem bcg02_circle_value_of_split_BCG1 {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 <
   have hjU : j ∈ U₁ := (F.circle.centres_subset hj).1
   let Ad := F.circleAdapted j hj
   let _ := Ad.instY
-  obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 φ
-  have hsec := F.sectional_BCG1 hσ (by linarith) hσL hjU
-  have hno := F.circle.no_three_BCG1 hj hν3 hβ3
+  obtain ⟨φ', hφ'⟩ := exists_finOne_split φ
+  have hsec := F.sectional hσ (by linarith) hσL hjU
+  have hno := F.circle.no_three hj hν3 hβ3
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'
   obtain ⟨A, hA, hal⟩ := hpair X g hmetric j j (ρ j) (ρ j) hρj hρj (by rw [hr1]; norm_num)
     (by rw [hr1]; norm_num) (by rw [dist_self, zero_mul]) hsec hno Tm Ad.Y t₀ Ad.a hε₁ hβ2 φ'
     Ad.split
   refine ⟨A, hA, fun y hy => ?_⟩
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 A hA
+  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hmain := hal y (by linarith)
   rw [hr1, one_smul, one_smul, hφ' y, hφ' j] at hmain
   have hφj : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _

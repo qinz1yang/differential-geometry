@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seeds_core_S96
+theorem seeds_core
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -77,7 +78,7 @@ theorem seeds_core_S96
                 A.point (H.activeStage v) le_rfl
                   (H.activeStage_mono hvt) = yv := by
   obtain ⟨τ₀, K₀, hτ₀, _, _, hkl⟩ := hKL82 w hw
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
   set κ : ℝ := min (1 / 40) (min τ₂ (1 / (K + 1))) with hκdef
   have hκ : 0 < κ := lt_min (by norm_num) (lt_min hτ₂ (by positivity))
   have hκ40 : κ ≤ 1 / 40 := min_le_left _ _
@@ -160,12 +161,12 @@ theorem seeds_core_S96
     have hveq : v = top := Subtype.ext hvt'
     subst hveq
     exact heq_of_eq X.endpoint_eq
-  · refine hasSmall_of_traced_S23 hTFv (by positivity) ?_ ?_ hK0 ?_
+  · refine hasSmall_of_traced hTFv (by positivity) ?_ ?_ hK0 ?_
     · have := mul_le_mul_of_nonneg_right hσκ hr0.le
       linarith only [this, hr0]
     · calc (σ * κ * r0) ^ 2 = (σ ^ 2 * κ ^ 2) * r0 ^ 2 := by ring
         _ ≤ τ₂ * r0 ^ 2 := mul_le_mul_of_nonneg_right hσκτ hr0sq.le
-    · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
+    · refine le_inv_of_mul_le_one (by positivity) ?_
       have e : K * (r0 ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * r0)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         rw [show (Real.sqrt 3 * (σ * κ * r0)) ^ 2 = 3 * (σ * κ * r0) ^ 2 by
@@ -195,7 +196,7 @@ theorem seeds_core_S96
         have e : κ ^ 2 * m * r0 ^ 2 = m * (κ * r0) ^ 2 := by ring
         linarith only [hv, e, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * (r0 ^ 2)⁻¹ ≤ ((κ * r0) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one_O12 hr1sq ?_
+        refine le_inv_of_mul_le_one hr1sq ?_
         have e : K * (r0 ^ 2)⁻¹ * (κ * r0) ^ 2 = κ ^ 2 * K := by
           field_simp
         rw [e]
@@ -204,7 +205,7 @@ theorem seeds_core_S96
       have hr1ρ : κ * r0 ≤ r0 / 40 := by linarith only [hr1le]
       have hwin : ((top : Icc (0 : ℝ) H.horizon) : ℝ) - τ₂ * r0 ^ 2 ≤ v := by
         linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hr0sq.le]
-      have hinputs := kl82_inputs_of_traced_family_O12 (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
+      have hinputs := inputs_of_traced_family (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
       have htopvol : ENNReal.ofReal (w * (κ * r0) ^ 3) ≤ ballVolume
           (H.stageMetric (H.activeStage top) top) y (κ * r0) :=
         hyvol (κ * r0) hr1 (by linarith only [hr1ρ, hr0])
@@ -221,7 +222,7 @@ theorem seeds_core_S96
           SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q
             (-((κ * r0 / 4) ^ 2)⁻¹) := by
         intro q hq
-        refine (sectional_of_traced_O12 hTFv hK0 q
+        refine (sectional_of_traced hTFv hK0 q
           (riemannianBallOf_mono _ _ (by linarith only [hr1ρ, hr0]) hq)).mono ?_
         have h1 : ((κ * r0) ^ 2)⁻¹ ≤ ((κ * r0 / 4) ^ 2)⁻¹ :=
           inv_anti₀ (by positivity) (by rw [div_pow]; linarith only [hr1sq])

@@ -689,12 +689,6 @@ theorem isCyclic_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCo
 
 end TorusPresentation
 
-theorem isPrime_of_twoSolidTori {P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : TorusPresentation (NoCuts.carrier P)) (hc : G.pairing.count = 1)
-    (S : ∀ i, SolidTorusPiece G i) : IsPrime P :=
-  isPrime_of_commutative_fundamentalGroup P (G.seamTorus ⟨0, by omega⟩ torusBase)
-    (G.mul_comm_of_twoSolidTori _ G.externalCount_eq_zero hc (S _) (S _))
-
 theorem isCyclic_fundamentalGroup_of_twoSolidTori {P : ConnectedClosedOrientedManifold.{u} 3}
     (G : TorusPresentation (NoCuts.carrier P)) (hc : G.pairing.count = 1)
     (S : ∀ i, SolidTorusPiece G i) :

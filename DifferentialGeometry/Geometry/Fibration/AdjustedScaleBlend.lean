@@ -26,29 +26,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNASB_GAFS
+local instance instMetricNASB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNASB_GAFS
+local instance instChartedNASB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCASB_GAFS
+local instance instMetricCASB
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem abs_mvfderiv_scale_le_GAFS
+theorem abs_mvfderiv_scale_le
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (x : X) (v : TangentSpace 𝓘(ℝ, E3) x) :
     |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * Real.sqrt (g.inner x v v) :=
   Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ P.lipschitz_scale
     ((P.contMDiff_scale x).mdifferentiableAt (by simp)) v
 
-theorem edp01_blend_GAFS
+theorem blend_scale_derivative_bound
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -67,14 +67,14 @@ theorem edp01_blend_GAFS
             (1 + K₂ + K₁ * (gafCutoffConstant * gafDerivativeBound)) * Λ *
               Real.sqrt (g.inner p v v) := by
   intro χ hz
-  obtain ⟨hχs, hχ01, -, -, hχd⟩ := edp01_cutoff_GAFS P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc
+  obtain ⟨hχs, hχ01, -, -, hχd⟩ := source_cutoff_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc
     hγc hεr
   have hK₃ : 0 ≤ gafCutoffConstant * gafDerivativeBound :=
     mul_nonneg gafCutoffConstant_nonneg (le_trans zero_le_one one_le_gafDerivativeBound)
-  refine EdgeDisk.adjustedScale_slow_mfd_GAFS (fun x v => Real.sqrt (g.inner x v v)) hΛ hK₁
+  refine EdgeDisk.adjustedScale_slow_mfd (fun x v => Real.sqrt (g.inner x v v)) hΛ hK₁
     (add_nonneg hK₂ (mul_nonneg hK₁ hK₃))
     (fun x => (P.contMDiff_scale x).mdifferentiableAt (by simp)) hρ
-    (abs_mvfderiv_scale_le_GAFS P hΛ) (fun x => hχ01 x) fun x hx => ?_
+    (abs_mvfderiv_scale_le P hΛ) (fun x => hχ01 x) fun x hx => ?_
   obtain ⟨hzd, hzv, hz'⟩ := hz x hx
   exact ⟨hzd, (hχs x).mdifferentiableAt (by simp), hzv, hz', hχd x⟩
 

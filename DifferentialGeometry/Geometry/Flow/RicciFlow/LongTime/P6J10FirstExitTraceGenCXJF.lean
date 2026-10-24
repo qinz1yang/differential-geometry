@@ -34,7 +34,7 @@ private theorem activeStage_eq_of_mem_CXJF (H : ObservedHistory.{u}) (e : Fin H.
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
+theorem edist_trace_le_of_firstExit_gen (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
@@ -129,7 +129,7 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
     lt_time_succ_of_le_castSucc_CXJF H σ e he.le
-  have hmain := firstExit_window_CXJD (f := f) (Λ := 8 / ℓ) (X := X)
+  have hmain := firstExit_window (f := f) (Λ := 8 / ℓ) (X := X)
     (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
     (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
   · intro v hav hvσ
@@ -143,11 +143,11 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
     rw [hfv v hav hvσ, hfv σ haσ le_rfl, hFσ]
     have hgv := hgood_of s hgood
     let tr := A.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvσ)
-    refine H.edist_trace_le_of_stage_bounds_C11D haT hσT (haS.trans hav) hvσ seedTrace tr
+    refine H.edist_trace_le_of_stage_bounds haT hσT (haS.trans hav) hvσ seedTrace tr
       (div_pos (by norm_num) hℓ).le ?smooth ?event
     case smooth =>
       intro t hvt hkt htσ
-      refine H.smooth_distance_distortion_C11D (H.activeStage σ) hℓ htσ hkt hσnext σ.2.2 _ _ ?_
+      refine H.smooth_distance_distortion (H.activeStage σ) hℓ htσ hkt hσnext σ.2.2 _ _ ?_
       intro t' ht' w ξ hw
       have hR := hRicC (H.activeStage σ) (H.activeStage_mono haσ) le_rfl t'
         (hkt.trans_lt ht'.1) (fun e he => ht'.2.trans (hσnext e he))
@@ -161,7 +161,7 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
       have he : T₀ ≤ H.time e.succ := hT₀.trans (hat.trans ht2.le)
       have hpr := hprotC e h1 h2 ((H.activeStage_mono hav).trans h3) h4 he
         (hgv (H.time e.succ) ((show s ≤ t from hvt).trans_lt ht2))
-      exact H.event_crossing_bound_C11D e (records e he).static (hOld e he) (hcan e he) hacc hDm
+      exact H.event_crossing_bound e (records e he).static (hOld e he) (hcan e he) hacc hDm
         (seedTrace.crossing e _ _) (tr.crossing e h3 h4) (fun b => (hpr b).1)
         (fun b => (hpr b).2) hℓ ht1 ht2 (fun t' ht' w ξ hw =>
           hRicC e.castSucc ((H.activeStage_mono hav).trans h3)
@@ -187,8 +187,7 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
     have hev : H.time (H.activeStage v) ≤ s := H.activeStage_time_le v
     rcases hev.lt_or_eq with hlt | heq
     · by_cases hkl : H.activeStage v = Fin.last H.eventCount
-      ·
-        have hlt' : H.time (Fin.last H.eventCount) < s := hkl ▸ hlt
+      · have hlt' : H.time (Fin.last H.eventCount) < s := hkl ▸ hlt
         have hfT : H.time (Fin.last H.eventCount) < H.horizon := hlt'.trans hsH
         have g1 : H.activeStage aSeed ≤ Fin.last H.eventCount := hkl ▸ h1
         have g2 : Fin.last H.eventCount ≤ H.activeStage Tn := hkl ▸ h2
@@ -212,15 +211,14 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
             (A.point (Fin.last H.eventCount) g3 g4) < X := by
           rw [← hfinr s hs.1.le hlt'.le le_rfl, hfv v hav hvσ]
           exact hfs
-        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.finalSlab hfT).flow
+        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left (H.finalSlab hfT).flow
           (H.finalSlab hfT).equation hlo
           (fun r hr => ⟨hlo1.trans_le hr.1, hr.2.trans_lt hsH⟩) _ _ hX
         refine ⟨s₁, ⟨(le_max_left _ _).trans hlo₁, hs₁⟩, fun s' hs' => ?_⟩
         rw [hfinr s' ((le_max_left _ _).trans (hlo₁.trans hs'.1))
           (hlo1.le.trans (hlo₁.trans hs'.1)) hs'.2]
         exact hnear s' hs'
-      ·
-        obtain ⟨e, he⟩ := Fin.exists_castSucc_eq.mpr hkl
+      · obtain ⟨e, he⟩ := Fin.exists_castSucc_eq.mpr hkl
         have hvs : s < H.time e.succ := lt_time_succ_of_le_castSucc_CXJF H v e he.symm.le
         have g1 : H.activeStage aSeed ≤ e.castSucc := he ▸ h1
         have g2 : e.castSucc ≤ H.activeStage Tn := he ▸ h2
@@ -242,15 +240,14 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
             (seedTrace.point e.castSucc g1 g2) (A.point e.castSucc g3 g4) < X := by
           rw [← hfin s hs.1.le hlte.le le_rfl, hfv v hav hvσ]
           exact hfs
-        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.event e).incoming.flow
+        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
           (H.event e).incoming.equation hlo
           (fun r hr => ⟨hlo1.trans_le hr.1, hr.2.trans_lt hvs⟩) _ _ hX
         refine ⟨s₁, ⟨(le_max_left _ _).trans hlo₁, hs₁⟩, fun s' hs' => ?_⟩
         rw [hfin s' ((le_max_left _ _).trans (hlo₁.trans hs'.1))
           (hlo1.le.trans (hlo₁.trans hs'.1)) hs'.2]
         exact hnear s' hs'
-    ·
-      have hne0 : H.activeStage v ≠ H.activeStage a := by
+    · have hne0 : H.activeStage v ≠ H.activeStage a := by
         intro h
         have hta : H.time (H.activeStage a) ≤ a := H.activeStage_time_le a
         rw [← h, heq] at hta
@@ -285,7 +282,7 @@ theorem edist_trace_le_of_firstExit_gen_CXJF (H : ObservedHistory.{u})
         rw [hτ, ← hFk v hav hvσ e'.succ hk _ _ _ _]
         exact hfs
       obtain ⟨δ, hδ, hδX⟩ := ENNReal.lt_iff_exists_add_pos_lt.mp hfs'
-      have hev' := H.surgery_no_shortcut_C11D e' (records e' heT).static (hOld e' heT)
+      have hev' := H.surgery_no_shortcut e' (records e' heT).static (hOld e' heT)
         (hcan e' heT) hacc hDm (seedTrace.crossing e' h1' h2') (A.crossing e' h3' h4')
         (fun b => (hpr b).1) (fun b => (hpr b).2) (δ := δ) (by exact_mod_cast hδ)
       obtain ⟨l, hl0, hlI⟩ := (mem_nhdsLT_iff_exists_Ioo_subset.mp hev')

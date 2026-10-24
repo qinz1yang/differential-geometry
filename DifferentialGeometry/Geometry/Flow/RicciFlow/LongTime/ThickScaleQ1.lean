@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
@@ -47,8 +48,8 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine hρe.trans_le ?_
     rw [Real.exp_le_one_iff]; linarith
   have hnorm := hmain w hw s hs p ρ hρ hρb
-    (exists_negative_plane_of_curvatureRadius_S37 s.stage s.normalizedMetric p hρ hcr)
-    (sec_lower_on_ball_of_curvatureRadius_S37 s.stage s.normalizedMetric p hρ hcr) hvol 0
+    (exists_negative_plane_of_curvatureRadius s.stage s.normalizedMetric p hρ hcr)
+    (sec_lower_on_ball_of_curvatureRadius s.stage s.normalizedMetric p hρ hcr) hvol 0
     (Nat.zero_le K)
   set M0 : ℝ := C w * (ρ ^ (0 + 2))⁻¹ with hM0
   have hcont := continuous_curvatureDerivativeNorm s.normalizedMetric 0
@@ -60,10 +61,10 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsubU : riemannianClosedBallOf s.normalizedMetric p ρ ⊆
       {y | curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1} := fun y hy => by
     have h : curvatureDerivativeNorm s.normalizedMetric 0 y ≤ M0 :=
-      hclosed (closedBall_subset_closure_ball_S37 s.stage s.normalizedMetric p hρ hy)
+      hclosed (closedBall_subset_closure_ball s.stage s.normalizedMetric p hρ hy)
     change curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1
     linarith
-  obtain ⟨r', hρr', hr'sub⟩ := exists_gt_ball_subset_of_closedBall_subset_S37 s.stage
+  obtain ⟨r', hρr', hr'sub⟩ := exists_gt_ball_subset_of_closedBall_subset s.stage
     s.normalizedMetric p hρ hUopen hsubU
   have hρ2 : 0 < ρ ^ 2 := pow_pos hρ 2
   have hρinv : 0 < (ρ ^ 2)⁻¹ := inv_pos.mpr hρ2
@@ -84,7 +85,7 @@ theorem thick_scale_lower_bound_S37 {P : OrientedThreeStage.{u}} {g : P.Metric}
       SectionalBoundedBelowAt s.normalizedMetric y (-((ρ ^ 2)⁻¹ / 2)) := by
     intro y hy
     by_contra hnot
-    have hRge := scalar_ge_of_not_sectionalBoundedBelow_S37 Hp s y hΛ3 hnot
+    have hRge := scalar_ge_of_not_sectionalBoundedBelow Hp s y hΛ3 hnot
     have hcdn : curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1 := hr'sub hy
     have hcdn_eq : curvatureDerivativeNorm s.normalizedMetric 0 y =
         Real.sqrt (normSq0S s.normalizedMetric y 4 (metricRm04At s.normalizedMetric y)) := rfl

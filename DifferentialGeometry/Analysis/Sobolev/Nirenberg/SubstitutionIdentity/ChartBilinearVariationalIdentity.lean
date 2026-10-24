@@ -12,7 +12,7 @@ open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace SubstitutionDischargeAssembly
+namespace SubstitutionDischarge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1848,7 +1848,7 @@ theorem nirenberg_substitution_identity_chartBilinear
   exact chartBilinear_substitution_identity_holds (I := I) (M := M) D
     hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick
 
-end SubstitutionDischargeAssembly
+end SubstitutionDischarge
 end Sobolev
 end Analysis
 end DifferentialGeometry

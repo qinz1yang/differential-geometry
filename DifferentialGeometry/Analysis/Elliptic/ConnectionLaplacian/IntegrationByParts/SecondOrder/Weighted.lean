@@ -171,13 +171,13 @@ theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
   have h_int_a : Integrable
       (fun x : M => ρ x * (f x * divergenceG (I := I) g B x))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (hρ_cont.mul (hf_cont.mul hdivB_cont))
       (HasCompactSupport.of_compactSpace _)
   have h_int_b : Integrable
       (fun x : M => f x * tangentSectionAction (I := I) B ρ x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (hf_cont.mul hBρ_cont)
       (HasCompactSupport.of_compactSpace _)
   rw [integral_add h_int_a h_int_b, neg_add] at hIBP
@@ -200,7 +200,7 @@ theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
     exact mul_add _ _ _
   have h_int_act : Integrable (tangentSectionAction (I := I) Y f)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (tangentSectionAction_contMDiff (I := I) Y hf_smooth).continuous
       (HasCompactSupport.of_compactSpace _)
   calc

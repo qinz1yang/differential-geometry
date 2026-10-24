@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
 import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

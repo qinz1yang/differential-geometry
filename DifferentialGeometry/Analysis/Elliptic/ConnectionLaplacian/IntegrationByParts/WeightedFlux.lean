@@ -50,7 +50,7 @@ theorem integral_sq_weighted_covDiv0SField_le_of_hasCompactSupport
       (unitZeroSec (I := I) (M := M) x)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   have hi {f : M → ℝ} (hf : Continuous f) : Integrable (fun x => χ x ^ 2 * f x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
       ((χ.contMDiff.continuous.pow 2).mul hf)
     apply HasCompactSupport.mono hχ
     intro x hx hzero

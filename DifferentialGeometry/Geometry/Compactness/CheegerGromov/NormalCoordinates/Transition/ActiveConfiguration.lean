@@ -298,7 +298,7 @@ theorem exists_translated_active_configuration_of_near
   have hlam : 0 < lam := div_pos hrho (by norm_num)
   have hlam8 : 8 * lam = rho / 2 := by dsimp only [lam]; ring
   have hlam6 : 6 * lam = 3 * rho / 8 := by dsimp only [lam]; ring
-  have hball : Metric.ball (0 : E) (rho / 8) ⊆ Metric.ball 0 (rho / 2) := Metric.ball_subset_ball (by linarith)
+  have hball : Metric.ball (0 : E) (rho / 8) ⊆ Metric.ball 0 (rho / 2) := _root_.Metric.ball_subset_ball (by linarith)
   let U : Set E := Metric.ball 0 (rho / 8)
   let J : ι → E → E := fun i => if h : near j i = true then Jraw i h else id
   let Jbar : ι → E → E := fun i => if h : near j i = true then JbarRaw i h else id
@@ -326,7 +326,7 @@ theorem exists_translated_active_configuration_of_near
   have hact : ∀ z ∈ U, ∀ i, mu z i ≠ 0 → J i z ∈ Metric.closedBall 0 (6 * lam) := by
     intro z hz i hmi; obtain ⟨hi, hJi⟩ := hactive z hz i hmi
     simp only [J, dite_eq_left hi, hlam6]
-    exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith)) hJi
+    exact Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by linarith)) hJi
   obtain ⟨xi, hxiC, hxiconv, hxiActive⟩ := exists_smooth_active_configuration_sub_const a lam hlam (show IsOpen U from Metric.isOpen_ball) mu hmu J Jbar R hJ hJbar hR hRC hinv hact
   refine ⟨xi, hxiC, hxiconv, ?_⟩
   filter_upwards [hxiActive] with k hk z hz i hi hmi

@@ -46,7 +46,7 @@ theorem exists_compactGraphCarriers
     (hKM : K.faces ⊆ M.faces) {h : E3 → E3} (hh : ContinuousOn h M.space)
     {ε : ℝ} (hε : 0 < ε)
     (hstar : ∀ v ∈ K.vertices, ∀ x ∈ closedStar M v, dist (h x) (h v) < ε / 100) :
-    ∃ H : Finset E3 → Set E3, Section34CompactCarrierControl K h ε H ∧
+    ∃ H : Finset E3 → Set E3, CompactCarrierControl K h ε H ∧
       ∀ t ∈ K.faces, ∀ v ∈ t,
         h '' (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space ⊆
           interior (H t) := by

@@ -21,7 +21,7 @@ variable {E G E' H : Type*}
   [topH : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [boundaryI : I.Boundaryless]
 
-theorem lfr05_bundle_trivial_over_ball
+theorem bundle_trivial_over_ball
     {M : Type*} [topM : TopologicalSpace M] [chartsM : ChartedSpace H M]
     [smoothM : IsManifold I ∞ M]
     [hausdorffM : T2Space M] [sigmaM : SigmaCompactSpace M]
@@ -63,9 +63,9 @@ theorem lfr05_bundle_trivial_over_ball
     let sourceCharts := regularSublevelChartedSpace
       (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
       hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-      (lfr05_source_regular (by omega) j hj hf hφ hF1
+      (source_regular (by omega) j hj hf hφ hF1
         (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-      (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+      (source_regular_boundary (by omega) j hj hf hφ hβ hF1
         (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
     let base : TopologicalSpace.Opens G := ⟨Metric.ball 0 R, Metric.isOpen_ball⟩
     Nonempty (Hf ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯
@@ -85,11 +85,11 @@ theorem lfr05_bundle_trivial_over_ball
   let sourceCharts := regularSublevelChartedSpace
     (Ψ := fun y => φ (f y)) (B := fun y => β (f y))
     hdim (hφ.contMDiff.comp hf) (hβ.contMDiff.comp hf)
-    (lfr05_source_regular (by omega) j hj hf hφ hF1
+    (source_regular (by omega) j hj hf hφ hF1
       (htrans 1 (right_mem_Icc.2 zero_le_one)) henc)
-    (lfr05_source_regular_boundary (by omega) j hj hf hφ hβ hF1
+    (source_regular_boundary (by omega) j hj hf hφ hβ hF1
       (htransb 1 (right_mem_Icc.2 zero_le_one)) henc)
-  obtain ⟨e⟩ := lfr05_nonempty_smooth_diffeomorph hr hdim j hj hf hF hF0 hφ hβ hF1
+  obtain ⟨e⟩ := nonempty_smooth_diffeomorph hr hdim j hj hf hF hF0 hφ hβ hF1
     htrans htransb hQ hencl henc ψ
   obtain ⟨Θ, hΘsmooth, hΘbase, hΘzero, hΘinjective, O, hOopen,
     hOcontains, Rmap, hRmap, hRinverse⟩ :=

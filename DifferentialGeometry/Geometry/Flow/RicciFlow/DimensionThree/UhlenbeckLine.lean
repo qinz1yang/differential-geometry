@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

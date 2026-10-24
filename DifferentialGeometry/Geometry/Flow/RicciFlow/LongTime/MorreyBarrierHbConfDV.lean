@@ -19,7 +19,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MorreyIntegralBoundHC_GB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyIntegralBoundHC
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -39,7 +40,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
+theorem morreyAreaS_barrier_of_confined_morrey_HC_conf
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier)
@@ -67,10 +68,10 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t₀) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
     let ι : C(U, (postStage F.observation t₀).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -80,7 +81,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
       range (ι.comp q) ⊆ W t₀ →
       (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
         G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-          barrier_P2A a (ρ (y : (postStage F.observation t₀).Carrier)) =
+          barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
             ρ (y : (postStage F.observation t₀).Carrier)) →
       (∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
         (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -125,7 +126,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
     fun w X Y => hder _ X Y
   obtain ⟨v, Q, φ, hv, -, hext, hφ, hm, hdeg, htr, hA, hAq, hweak, hvq, hextA, hconfA, hharmA,
       hbound⟩ :=
-    IsMorreyDisk.exists_ambient_window_bound_deg_DV (E := EuclideanSpace ℝ (Fin 3)) hdim U G Gw
+    IsMorreyDisk.exists_ambient_window_bound_deg (E := EuclideanSpace ℝ (Fin 3)) hdim U G Gw
       (t := t₀) (c := H.scalarShift) hsm hMor hloc' hderiv hR
   have hut : DiskWeakJordanTrace (γ t₀ ht₀) (ι.comp v) :=
     DiskWeakJordanTrace.map_K8 (φ := Subtype.val)
@@ -138,7 +139,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
   rw [hG₀] at hA hAq
   have hmin : morreyAreaS F.observation W T γ t₀ =
       riemannianDiskArea (postMetric F.observation t₀) (ι.comp v) := by
-    rw [morreyAreaS_eq_area_HC_AT F.observation W T γ t₀ ht₀ a ha ρ hρ hW γU q hγγ hsm hMor
+    rw [morreyAreaS_eq_area F.observation W T γ t₀ ht₀ a ha ρ hρ hW γU q hγγ hsm hMor
       hrange]
     exact hAq.trans hA.symm
   have hAreaEq : morreyAreaS F.observation W T γ t₀ = riemannianDiskArea G q := by
@@ -149,13 +150,13 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf_DV
     rw [← hG₀]
     exact hconfA
   have hβ := hbdry v Q φ hv hext hφ hm hdeg htr hconfP
-  refine morreyAreaS_barrier_of_window_IF F.observation W T γ ht₀ H.scalarShift _ hI ht₀I hG hD
+  refine morreyAreaS_barrier_of_window F.observation W T γ ht₀ H.scalarShift _ hI ht₀I hG hD
     hG₀ hΦ hΦ₀ hι hextA hut huW hconfA hharmA hmin ?_ hβ
   rw [hG₀] at hbound
   rw [hAreaEq]
   linarith [hbound]
 
-theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
+theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier)
@@ -183,10 +184,10 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t₀) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
     let ι : C(U, (postStage F.observation t₀).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -196,7 +197,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
       range (ι.comp q) ⊆ W t₀ →
       (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
         G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-          barrier_P2A a (ρ (y : (postStage F.observation t₀).Carrier)) =
+          barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
             ρ (y : (postStage F.observation t₀).Carrier)) →
       (∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
         (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -220,7 +221,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_conf_DV
         (∀ s ∈ V ∩ Ici T, morreyAreaS F.observation W T γ s ≤ B s) ∧
         d < 3 * morreyAreaS F.observation W T γ t₀ / (4 * (t₀ + H.scalarShift)) - Real.pi := by
   intro U δ hδ hU G ι γU q hγγ hsm hMor hrange hloc hbdry
-  exact morreyAreaS_barrier_of_confined_morrey_HC_conf_DV H W T γ ht₀ ht0 hI ht₀I hG hD hG₀ hΦ
+  exact morreyAreaS_barrier_of_confined_morrey_HC_conf H W T γ ht₀ ht0 hI ht₀I hG hD hG₀ hΦ
     hΦ₀ hι hder a ha ρ hρ hW γU q hγγ hsm hMor hrange hloc
     (fun v Q φ hv hext hφ hm hdeg htr _ => hbdry v Q φ hv hext hφ hm hdeg htr)
 

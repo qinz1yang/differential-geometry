@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedLate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -87,7 +89,7 @@ private theorem crossingDepthLate_scalar_of_rm
     (hsc.trans (mul_le_mul_of_nonneg_left
       ((Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq hB).le) (by positivity)))
 
-theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
+theorem depthExtendable_add_of_windowAnchorBound_late
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -164,7 +166,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_late_P6LL
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_late
       hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR
       hnot hT₀
       (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0

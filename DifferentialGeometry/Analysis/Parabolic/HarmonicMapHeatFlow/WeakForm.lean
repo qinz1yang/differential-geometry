@@ -6,6 +6,9 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Famil
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 import DifferentialGeometry.Geometry.Connection.Laplacian.Musical
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
+import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtensionBounds
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.DirichletFormComparison
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.H1Coercivity
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
@@ -828,48 +831,28 @@ theorem harmonicMapFlowForm_self_le
       C.toReal * (1 + δ / (1 - δ)) *
         harmonicMapFlowWeakForm (I := I) (M := M) q q S S := by
   let D := covGrad (I := I) (M := M) q 0 1 S
-  have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
-  have hκ0 : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn hden.le
-  have hcoef : 0 ≤ 1 + δ / (1 - δ) := by linarith only [hκ0]
-  have hpt : harmonicMapFlowWeakForm (I := I) (M := M) q h S S ≤
-      (1 + δ / (1 - δ)) *
-        ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          (D.toFun x) (D.toFun x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) h) := by
-    unfold harmonicMapFlowWeakForm
-    rw [← MeasureTheory.integral_const_mul]
-    exact MeasureTheory.integral_mono
-      (hmf_inner_int (I := I) (M := M) q h
-        (harmonicMapFlowFlux (I := I) (M := M) q h S) D)
-      ((hmf_inner_int (I := I) (M := M) q h D D).const_mul
-        (1 + δ / (1 - δ)))
-      (fun x => harmonicMapFlowFlux_diag_le (I := I) (M := M)
-        q h k htie hδ_lt hδ_nn hδ S x)
-  have hmeasure :
-      (∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          (D.toFun x) (D.toFun x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) h)) ≤
-        C.toReal *
-          ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-            (D.toFun x) (D.toFun x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) q) :=
-    hmf_integral_le (M := M) hC0 hCtop hvol
-      (fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x))
-      (hmf_inner_int (I := I) (M := M) q q D D)
-  calc
-    harmonicMapFlowWeakForm (I := I) (M := M) q h S S ≤ _ := hpt
-    _ ≤ (1 + δ / (1 - δ)) *
-        (C.toReal *
-          ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-            (D.toFun x) (D.toFun x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) q)) :=
-      mul_le_mul_of_nonneg_left hmeasure hcoef
-    _ = C.toReal * (1 + δ / (1 - δ)) *
-        harmonicMapFlowWeakForm (I := I) (M := M) q q S S := by
-      rw [harmonicMapFlowWeakForm_self]
-      unfold tensorL2Inner
-      dsimp only [D]
-      ring
+  have hD0 : ∀ x : M, 0 ≤ tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      (D.toFun x) (D.toFun x) :=
+    fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x)
+  have hmain := DifferentialGeometry.Analysis.Sobolev.dirichletForm_comparison_le
+    (X := M)
+    (μ := riemannianVolumeMeasure (I := I) (M := M) h)
+    (ν := riemannianVolumeMeasure (I := I) (M := M) q)
+    hC0 hCtop hvol
+    (F := fun x => tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      ((harmonicMapFlowFlux (I := I) (M := M) q h S).toFun x) (D.toFun x))
+    (D := fun x => tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      (D.toFun x) (D.toFun x))
+    hδ_lt hδ_nn hD0
+    (hmf_inner_int (I := I) (M := M) q h
+      (harmonicMapFlowFlux (I := I) (M := M) q h S) D)
+    (hmf_inner_int (I := I) (M := M) q h D D)
+    (hmf_inner_int (I := I) (M := M) q q D D)
+    (fun x => harmonicMapFlowFlux_diag_le (I := I) (M := M)
+      q h k htie hδ_lt hδ_nn hδ S x)
+  rw [harmonicMapFlowWeakForm_self]
+  unfold tensorL2Inner
+  simpa only [harmonicMapFlowWeakForm] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem harmonicMapFlowForm_self_rev
@@ -887,53 +870,27 @@ theorem harmonicMapFlowForm_self_rev
       C.toReal * harmonicMapFlowWeakForm (I := I) (M := M) q h S S := by
   let D := covGrad (I := I) (M := M) q 0 1 S
   have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
-  have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
-  have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
-  have hcoef : 0 ≤ 1 - δ / (1 - δ) := by linarith only [hfrac]
-  have hpt :
-      (1 - δ / (1 - δ)) *
-          ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-            (D.toFun x) (D.toFun x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) h) ≤
-        harmonicMapFlowWeakForm (I := I) (M := M) q h S S := by
-    unfold harmonicMapFlowWeakForm
-    rw [← MeasureTheory.integral_const_mul]
-    exact MeasureTheory.integral_mono
-      ((hmf_inner_int (I := I) (M := M) q h D D).const_mul
-        (1 - δ / (1 - δ)))
-      (hmf_inner_int (I := I) (M := M) q h
-        (harmonicMapFlowFlux (I := I) (M := M) q h S) D)
-      (fun x => harmonicMapFlowFlux_diag_ge (I := I) (M := M)
-        q h k htie hδ_lt hδ_nn hδ S x)
-  have hmeasure :
-      (∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          (D.toFun x) (D.toFun x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) q)) ≤
-        C.toReal *
-          ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-            (D.toFun x) (D.toFun x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) h) :=
-    hmf_integral_le (M := M) hC0 hCtop hvol
-      (fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x))
-      (hmf_inner_int (I := I) (M := M) q h D D)
+  have hD0 : ∀ x : M, 0 ≤ tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      (D.toFun x) (D.toFun x) :=
+    fun x => tensorInnerPointwise_nonneg (I := I) (M := M) q 0 2 x (D.toFun x)
+  have hmain := DifferentialGeometry.Analysis.Sobolev.dirichletForm_comparison_ge
+    (X := M)
+    (μ := riemannianVolumeMeasure (I := I) (M := M) h)
+    (ν := riemannianVolumeMeasure (I := I) (M := M) q)
+    hC0 hCtop hvol
+    (F := fun x => tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      ((harmonicMapFlowFlux (I := I) (M := M) q h S).toFun x) (D.toFun x))
+    (D := fun x => tensorInnerPointwise (I := I) (M := M) q 0 2 x
+      (D.toFun x) (D.toFun x))
+    hδ_half hδ_nn hD0
+    (hmf_inner_int (I := I) (M := M) q h
+      (harmonicMapFlowFlux (I := I) (M := M) q h S) D)
+    (hmf_inner_int (I := I) (M := M) q h D D)
+    (fun x => harmonicMapFlowFlux_diag_ge (I := I) (M := M)
+      q h k htie hδ_lt hδ_nn hδ S x)
   rw [harmonicMapFlowWeakForm_self]
-  change (1 - δ / (1 - δ)) *
-      (∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-        (D.toFun x) (D.toFun x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) q)) ≤ _
-  calc
-    _ ≤ (1 - δ / (1 - δ)) *
-        (C.toReal *
-          ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-            (D.toFun x) (D.toFun x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) h)) :=
-      mul_le_mul_of_nonneg_left hmeasure hcoef
-    _ = C.toReal * ((1 - δ / (1 - δ)) *
-        ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
-          (D.toFun x) (D.toFun x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) h)) := by ring
-    _ ≤ C.toReal * harmonicMapFlowWeakForm (I := I) (M := M) q h S S :=
-      mul_le_mul_of_nonneg_left hpt ENNReal.toReal_nonneg
+  unfold tensorL2Inner
+  simpa only [harmonicMapFlowWeakForm] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
@@ -1143,36 +1100,23 @@ theorem harmonicMapFlowH1_coercive
     (1 - δ / (1 - δ)) * ‖S‖ ^ 2 ≤
       C.toReal * (harmonicMapFlowMassH1 (I := I) (M := M) q h S S +
         harmonicMapFlowFormH1 (I := I) (M := M) q h S S) := by
-  let α : ℝ := 1 - δ / (1 - δ)
-  have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
-  have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
-  have hfrac0 : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn hden.le
-  have hfrac1 : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
-  have hα0 : 0 ≤ α := by dsimp [α]; linarith only [hfrac1]
-  have hα1 : α ≤ 1 := by dsimp [α]; linarith only [hfrac0]
-  have hmassq0 : 0 ≤ harmonicMapFlowMass (I := I) (M := M) q q
-      S.toCcTensor S.toCcTensor :=
-    harmonicMapFlowMass_nonneg (I := I) (M := M) q q S.toCcTensor
-  have hmasspart :
-      α * harmonicMapFlowMass (I := I) (M := M) q q S.toCcTensor S.toCcTensor ≤
-        C.toReal * harmonicMapFlowMassH1 (I := I) (M := M) q h S S := by
-    exact (mul_le_of_le_one_left hmassq0 hα1).trans
-      (harmonicMapFlowMass_self_rev (I := I) (M := M)
-        q h C hC0 hCtop hvol S.toCcTensor)
-  have hformpart :
-      α * harmonicMapFlowWeakForm (I := I) (M := M) q q S.toCcTensor S.toCcTensor ≤
-        C.toReal * harmonicMapFlowFormH1 (I := I) (M := M) q h S S := by
-    simpa only [α, harmonicMapFlowFormH1] using
-      (harmonicMapFlowForm_self_rev (I := I) (M := M)
-        q h C hC0 hCtop hvol k htie hδ_half hδ_nn hδ S.toCcTensor)
-  have hH1 : ‖S‖ ^ 2 =
-      harmonicMapFlowMass (I := I) (M := M) q q S.toCcTensor S.toCcTensor +
-        harmonicMapFlowWeakForm (I := I) (M := M) q q S.toCcTensor S.toCcTensor :=
-    (SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M) S).trans
-      (harmonicMapFlowH1_self (I := I) (M := M) q S.toCcTensor S.toCcTensor).symm
-  dsimp only [α] at hmasspart hformpart ⊢
-  rw [hH1]
-  nlinarith only [hmasspart, hformpart]
+  exact DifferentialGeometry.Analysis.Sobolev.h1_coercive_of_metric_perturbation
+    (V := SmoothCcTensorH1 q 0 1) C hC0 hCtop
+    (mass := fun S => harmonicMapFlowMass (I := I) (M := M)
+      q q S.toCcTensor S.toCcTensor)
+    (massH := fun S => harmonicMapFlowMassH1 (I := I) (M := M) q h S S)
+    (form := fun S => harmonicMapFlowWeakForm (I := I) (M := M)
+      q q S.toCcTensor S.toCcTensor)
+    (formH := fun S => harmonicMapFlowFormH1 (I := I) (M := M) q h S S)
+    hδ_half hδ_nn
+    (fun S => harmonicMapFlowMass_nonneg (I := I) (M := M) q q S.toCcTensor)
+    (fun S => harmonicMapFlowMass_self_rev (I := I) (M := M)
+      q h C hC0 hCtop hvol S.toCcTensor)
+    (fun S => harmonicMapFlowForm_self_rev (I := I) (M := M)
+      q h C hC0 hCtop hvol k htie hδ_half hδ_nn hδ S.toCcTensor)
+    (fun S => (SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M) S).trans
+      (harmonicMapFlowH1_self (I := I) (M := M) q S.toCcTensor S.toCcTensor).symm)
+    S
 
 private theorem bilin_sq_le
     {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -1473,24 +1417,41 @@ theorem harmonicMapFlowCompl_coercive
   let BM := harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
   let BF := harmonicMapFlowFormCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
     k htie hδ_half hδ_nn hδ
-  have hBM : Continuous (fun v : TensorH1Compl q 0 1 => BM v v) :=
-    BM.continuous.clm_apply continuous_id
-  have hBF : Continuous (fun v : TensorH1Compl q 0 1 => BF v v) :=
-    BF.continuous.clm_apply continuous_id
-  have hclosed : IsClosed {v : TensorH1Compl q 0 1 |
-      (1 - δ / (1 - δ)) * ‖v‖ ^ 2 ≤
-        C.toReal * (BM v v + BF v v)} :=
-    isClosed_le
-      (continuous_const.mul (continuous_norm.pow 2))
-      (continuous_const.mul (hBM.add hBF))
-  refine DenseRange.induction_on (hmf_dense (I := I) (M := M) q) u hclosed ?_
-  intro S
-  have hnorm :
-      ‖smoothToTensorH1Compl (I := I) (M := M) q 0 1 S‖ = ‖S‖ := by
-    rw [smoothToTensorH1Compl_apply, UniformSpace.Completion.norm_coe]
-  rw [harmonicMapFlowMassCompl_coe, harmonicMapFlowFormCompl_coe, hnorm]
-  exact harmonicMapFlowH1_coercive (I := I) (M := M)
-    q h C hC0 hCtop hvol.2 k htie hδ_half hδ_nn hδ S
+  let B : TensorH1Compl q 0 1 →L[ℝ] TensorH1Compl q 0 1 →L[ℝ] ℝ :=
+    C.toReal • (BM + BF)
+  let e : SmoothCcTensorH1 q 0 1 → TensorH1Compl q 0 1 :=
+    fun S => smoothToTensorH1Compl (I := I) (M := M) q 0 1 S
+  have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
+  have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
+  have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
+  have hc : 0 < 1 - δ / (1 - δ) := by linarith only [hfrac]
+  have hnorm : ∀ S : SmoothCcTensorH1 q 0 1, ‖e S‖ = ‖S‖ := by
+    intro S
+    simp only [e, smoothToTensorH1Compl_apply, UniformSpace.Completion.norm_coe]
+  have hcoer : ∀ S : SmoothCcTensorH1 q 0 1,
+      (1 - δ / (1 - δ)) * ‖S‖ ^ 2 ≤ B (e S) (e S) := by
+    intro S
+    dsimp only [B, BM, BF, e]
+    change (1 - δ / (1 - δ)) * ‖S‖ ^ 2 ≤ C.toReal *
+      (harmonicMapFlowMassCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
+          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S) +
+        harmonicMapFlowFormCompl (I := I) (M := M) q h C hC0 hCtop hvol.1
+          k htie hδ_half hδ_nn hδ
+          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
+          (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S))
+    rw [harmonicMapFlowMassCompl_coe, harmonicMapFlowFormCompl_coe]
+    exact harmonicMapFlowH1_coercive (I := I) (M := M)
+      q h C hC0 hCtop hvol.2 k htie hδ_half hδ_nn hδ S
+  have hmain := DifferentialGeometry.Analysis.coercive_of_denseRange
+    (X := SmoothCcTensorH1 q 0 1) (H := TensorH1Compl q 0 1)
+    (e := e) (he := hmf_dense (I := I) (M := M) q)
+    (hnorm := hnorm) (B := B)
+    (c := 1 - δ / (1 - δ)) hc hcoer u
+  have hB : B u u = C.toReal * (BM u u + BF u u) := by
+    simp only [B, smul_apply, add_apply, smul_eq_mul]
+  rw [hB] at hmain
+  simpa only [BM, BF] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in

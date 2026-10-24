@@ -25,7 +25,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-def LocalPacketsOnBFRZ.forgetBFR_BFZD
+def LocalPacketsOnBFRZ.forgetBFR
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
     LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -35,25 +35,25 @@ def LocalPacketsOnBFRZ.forgetBFR_BFZD
 theorem LocalPacketsOnBFRZ.forgetBFR_BFZD_eq
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetBFR_BFZD = P.toLocalPacketsOnBFR :=
+    P.forgetBFR = P.toLocalPacketsOnBFR :=
   rfl
 
 theorem LocalPacketsOnBFRZ.forgetBFR_BFZD_zero
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetBFR_BFZD.zero = P.zero :=
+    P.forgetBFR.zero = P.zero :=
   rfl
 
 theorem LocalPacketsOnBFRZ.forgetBFR_BFZD_edgeB
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetBFR_BFZD.edgeB = P.edgeB :=
+    P.forgetBFR.edgeB = P.edgeB :=
   rfl
 
 theorem LocalPacketsOnBFRZ.forgetBFR_BFZD_edge
     (P : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetBFR_BFZD.edge = P.edge :=
+    P.forgetBFR.edge = P.edge :=
   rfl
 
 end DifferentialGeometry.Geometry.Collapse

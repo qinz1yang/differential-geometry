@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ricci_hyperbolic_S103 (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carrier)
+theorem ricci_hyperbolic (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carrier)
     (v w : TangentSpace (𝓡 3) x) :
     ricciTensor H.metric x v w = -(1 / 2) * H.metric.inner x v w := by
   have h := ricci_of_op (I := 𝓡 3) H.metric x (-(1 / 4 : ℝ))
@@ -29,43 +29,43 @@ theorem ricci_hyperbolic_S103 (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carri
   push_cast
   ring
 
-theorem defect_of_ckErr_S103 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [SigmaCompactSpace N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t) (f : H.Carrier → N)
     (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     {δ η : ℝ} (hδ : δ ≤ 1 / 2) (hδη : 2882 * δ ≤ η) {x : H.Carrier} (hx : x ∈ U)
-    (hck : ∀ j : ℕ, j ≤ 2 → ckErr_S45 H g' t⁻¹ f j x < δ) (V : TangentSpace (𝓡 3) (f x)) :
+    (hck : ∀ j : ℕ, j ≤ 2 → metricPullbackError H g' t⁻¹ f j x < δ) (V : TangentSpace (𝓡 3) (f x)) :
     |2 * t * ricciTensor g' (f x) V V + g'.inner (f x) V V| ≤ η * g'.inner (f x) V V := by
   classical
   have htinv : 0 < t⁻¹ := inv_pos.2 ht
   let xU : U := ⟨x, hx⟩
   let m : SmoothRiemannianMetric (𝓡 3) N := scaleMetric t⁻¹ htinv g'
-  let u : SmoothRiemannianMetric (𝓡 3) U := pullbackRestrict_S57 H m f U hF hinj
+  let u : SmoothRiemannianMetric (𝓡 3) U := pullbackRestrict H m f U hF hinj
   let h : SmoothRiemannianMetric (𝓡 3) U := H.metric.restrictOpen U
   have hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k u h h xU ≤ δ := by
     intro k hk
-    have e : ckErr_S45 H g' t⁻¹ f k x = metricDerivNorm k u h h xU :=
-      ckErr_S45_eq_metricDerivNorm_S57 H g' t⁻¹ htinv f U hF hinj k xU
+    have e : metricPullbackError H g' t⁻¹ f k x = metricDerivNorm k u h h xU :=
+      ckErr_S45_eq_metricDerivNorm H g' t⁻¹ htinv f U hF hinj k xU
     exact (le_of_eq e.symm).trans (hck k hk).le
   have hε0 : 0 ≤ δ := le_trans (Real.sqrt_nonneg _) (hsmall 0 (by norm_num))
   have hloc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun z : U => f z) :=
-    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (contMDiff_restrict_C4 f U hF)
-      (immersion_restrict_inj_S57 H f U hF hinj) rfl
+    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (contMDiff_restrict f U hF)
+      (immersion_restrict_inj H f U hF hinj) rfl
   obtain ⟨W, hW⟩ : ∃ W : TangentSpace (𝓡 3) xU,
       mfderiv (𝓡 3) (𝓡 3) f xU W = V := by
     let e : TangentSpace (𝓡 3) xU ≃L[ℝ] TangentSpace (𝓡 3) (f xU) :=
       (hloc xU).mfderivToContinuousLinearEquiv (by simp)
     obtain ⟨W, hW⟩ := e.surjective V
-    exact ⟨W, (mfderiv_comp_val_C4 f U hF xU W).symm.trans hW⟩
-  obtain ⟨hR0, hI0⟩ := ricci_pullbackRestrict_S98 H m f U hF hinj xU W
+    exact ⟨W, (mfderiv_comp_val f U hF xU W).symm.trans hW⟩
+  obtain ⟨hR0, hI0⟩ := ricci_pullbackRestrict H m f U hF hinj xU W
   have hR : ricciTensor u xU W W = ricciTensor m (f x) V V :=
     hR0.trans (congrArg (fun Z : TangentSpace (𝓡 3) (f x) => ricciTensor m (f x) Z Z) hW)
   have hI : u.inner xU W W = m.inner (f x) V V :=
     hI0.trans (congrArg (fun Z : TangentSpace (𝓡 3) (f x) => m.inner (f x) Z Z) hW)
   have hEh : ricciTensor h xU W W = -(1 / 2) * h.inner xU W W := by
-    rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen H.metric U xU W W, ricci_hyperbolic_S103 H xU _ _,
+    rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen H.metric U xU W W, ricci_hyperbolic H xU _ _,
       SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
   have hnn : 0 ≤ h.inner xU W W := metric_inner_self_nonneg h xU W
   have hric : |ricciTensor u xU W W - ricciTensor h xU W W| ≤
@@ -128,23 +128,23 @@ theorem defect_of_ckErr_S103 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     _ = η * g'.inner (f x) V V := by
       rw [mul_left_comm t η, ← mul_assoc t, mul_inv_cancel₀ ht.ne', one_mul]
 
-theorem h0_defect_S103 (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
-    (j0 : Fin (K.eventCount + 1)) {t : ℝ} (ht : 0 < t) (hact : actS_S70 K t = j0)
+theorem h0_defect (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+    (j0 : Fin (K.eventCount + 1)) {t : ℝ} (ht : 0 < t) (hact : actS K t = j0)
     (J : H.Carrier → (K.stage j0).Carrier) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ J U)
     (hemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => J x))
     (B : Set H.Carrier) (hBU : B ⊆ U) {δ η : ℝ} (hδ : δ ≤ 1 / 2) (hδη : 2882 * δ ≤ η)
-    (hck : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ B, ckErr_S45 H (K.stageMetric j0 t) t⁻¹ J j p < δ) :
-    DefectAllAt_S85 K j0 J B η t := by
-  have hinj := injective_mfderiv_of_embedding_S86 J U hF hemb
-  refine defectAll_of_stage_S103 K j0 J B hact ?_
+    (hck : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J j p < δ) :
+    DefectAllAt K j0 J B η t := by
+  have hinj := injective_mfderiv_of_isSmoothEmbedding J U hF hemb
+  refine defectAll_of_stage K j0 J B hact ?_
   intro hle x hx z hz V
-  have hself : TrackedAt_S70 K (le_refl j0) J x (J x) :=
+  have hself : TrackedAt K (le_refl j0) J x (J x) :=
     ⟨⟨J x, K.mem_backwardSurvivorDomain_self j0 (J x)⟩, rfl,
       K.backwardSurvivorMap_last j0 j0 le_rfl ⟨J x, K.mem_backwardSurvivorDomain_self j0 (J x)⟩⟩
-  have hz' : z = J x := tracked_unique_S70 K hle J x hz hself
+  have hz' : z = J x := tracked_unique K hle J x hz hself
   subst hz'
-  exact defect_of_ckErr_S103 H (K.stageMetric j0 t) ht J U hF hinj hδ hδη (hBU hx)
+  exact defect_of_ckErr H (K.stageMetric j0 t) ht J U hF hinj hδ hδη (hBU hx)
     (fun j hj => hck j hj x hx) V
 
 end DifferentialGeometry.RicciFlow.LongTime

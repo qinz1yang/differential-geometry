@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
 import DifferentialGeometry.Topology.Equicontinuity
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

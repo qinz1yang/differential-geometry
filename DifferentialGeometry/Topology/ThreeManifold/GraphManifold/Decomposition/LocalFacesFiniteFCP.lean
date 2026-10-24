@@ -12,20 +12,20 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-theorem JunctionRimFacts74.circle_cbase_finite_components_FCP (G : JunctionRimFacts74 A D R) :
+theorem JunctionRimFacts74.circle_cbase_finite_components (G : JunctionRimFacts74 A D R) :
     ∃ (m : ℕ) (Bc : Fin m → Set R.circle.Base), (∀ i, IsCompact (Bc i)) ∧
       (∀ i, IsConnected (Bc i)) ∧ (∀ i, Bc i ⊆ R.circle.cbase) ∧
       (∀ i, IsClopen (Subtype.val ⁻¹' Bc i : Set R.circle.cbase)) ∧
       (∀ i, ∀ x ∈ Bc i, connectedComponentIn R.circle.cbase x = Bc i) ∧
       Pairwise (Disjoint on Bc) ∧ R.circle.cbase = ⋃ i, Bc i :=
-  finite_components_of_local_faces_FCP R.circle.cbase_compact
+  finite_components_of_local_faces R.circle.cbase_compact
     fun c hc => by
       obtain ⟨U, hcU, L, φ, -, -, hφ, hsurj, hcb⟩ := G.local_faces c hc
       exact ⟨U, hcU, L, φ, fun f hf => (hφ f hf).1, hsurj, hcb⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

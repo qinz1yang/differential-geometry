@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -30,124 +30,124 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem BoundarySupplyCore.slimSlabs_eq_empty_BIF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
+theorem BoundarySupplyCore.slimSlabs_eq_empty (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM)
-    (h : S.stageCentres_BIF 2 = ∅) : S.slimSlabs_BIF = ∅ := by
+    (h : S.stageCentres 2 = ∅) : S.slimSlabs = ∅ := by
   ext q
-  simp only [BoundarySupplyCore.slimSlabs_BIF, mem_ofPred_eq, mem_empty_iff_false, iff_false]
+  simp only [Collapse.BoundarySupplyCore.slimSlabs, mem_ofPred_eq, mem_empty_iff_false, iff_false]
   rintro ⟨j, hj, -⟩
   rw [h] at hj
   exact notMem_empty j hj
 
-theorem BoundarySupplyCore.continuous_heightCoord_BIF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs
+theorem BoundarySupplyCore.continuous_heightCoord (S : BoundarySupplyCore K A β βd εN Λ w Δ σs
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) :
-    Continuous S.heightCoord_BIF :=
+    Continuous S.heightCoord :=
   (EuclideanSpace.proj (0 : Fin 2)).continuous.comp
-    (blockVectorCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
-      (Sum.inl S.edgeTag_BAUGA)).continuous
+    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+      (Sum.inl S.edgeTag)).continuous
 
 namespace BoundarySupply
 
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-def emptySlots_BIF : BoundaryInteriorSlots_BIF S where
+def emptySlots : BoundaryInteriorSlots S where
   stageTags := fun _ => ∅
   stageCore := fun _ => ∅
   stageEnlargement := fun _ => ∅
   cutoff := fun _ _ => 0
 
-theorem emptySlots_adjust_BIF (st : Fin 3)
-    (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-    S.emptySlots_BIF.adjust st a = id := by
+theorem emptySlots_adjust (st : Fin 3)
+    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    S.emptySlots.adjust st a = id := by
   funext x
-  simp [BoundaryInteriorSlots_BIF.adjust, adjustmentMap, emptySlots_BIF]
+  simp [BoundaryInteriorSlots.adjust, adjustmentMap, emptySlots]
 
-theorem isEmpty_emptySlots_stageCloud_BIF (st : Fin 3) :
-    IsEmpty (S.emptySlots_BIF.stageCloud st) := by
+theorem isEmpty_emptySlots_stageCloud (st : Fin 3) :
+    IsEmpty (S.emptySlots.stageCloud st) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨p, hp, -⟩ := x.2
   exact notMem_empty p hp
 
-theorem isEmpty_emptySlots_stageCloudEnlarged_BIF (st : Fin 3) :
-    IsEmpty (S.emptySlots_BIF.stageCloudEnlarged st) := by
+theorem isEmpty_emptySlots_stageCloudEnlarged (st : Fin 3) :
+    IsEmpty (S.emptySlots.stageCloudEnlarged st) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨p, hp, -⟩ := x.2
   exact notMem_empty p hp
 
 open Classical in
-def emptyStageReferences_BIF (st : Fin 3) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
+def emptyStageReferences (st : Fin 3) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) :
-    BoundaryStageReferences_BIF S.emptySlots_BIF st E eta row where
+    BoundaryStageReferences S.emptySlots st E eta row where
   planes :=
-    { rpre := fun x => (S.isEmpty_emptySlots_stageCloudEnlarged_BIF st).elim x
-      pre := fun x => (S.isEmpty_emptySlots_stageCloud_BIF st).elim x
-      ref := fun x => (S.isEmpty_emptySlots_stageCloud_BIF st).elim x
+    { rpre := fun x => (S.isEmpty_emptySlots_stageCloudEnlarged st).elim x
+      pre := fun x => (S.isEmpty_emptySlots_stageCloud st).elim x
+      ref := fun x => (S.isEmpty_emptySlots_stageCloud st).elim x
       model := fun a z => WithLp.toLp 2 (Sum.elim (fun _ => 0) fun i =>
-        if i ∈ S.boundaryList_BIF st a then
-          planeBlockEmbed_BAUGA (boundaryModel_BCG8b (S.packet.height i a) (S.rho a) (row a i)
+        if i ∈ S.boundaryList st a then
+          planeBlockEmbed (boundaryModel (S.packet.height i a) (S.rho a) (row a i)
             (eta a a) z)
         else 0)
       prune := fun _ => ContinuousLinearMap.id ℝ _
       coord := eta }
-  ref_mem := fun x => (S.isEmpty_emptySlots_stageCloud_BIF st).elim x
+  ref_mem := fun x => (S.isEmpty_emptySlots_stageCloud st).elim x
   coord_eq := fun _ _ => rfl
-  rpre_spec := fun x => (S.isEmpty_emptySlots_stageCloudEnlarged_BIF st).elim x
-  pre_spec := fun x => (S.isEmpty_emptySlots_stageCloud_BIF st).elim x
+  rpre_spec := fun x => (S.isEmpty_emptySlots_stageCloudEnlarged st).elim x
+  pre_spec := fun x => (S.isEmpty_emptySlots_stageCloud st).elim x
   model_listed := fun a _ i hi z => by simp [hi]
   model_unlisted := fun a _ i hi z => by simp [hi]
   prune_boundary := fun _ _ _ => rfl
 
-def emptyAugmentedData_BIF (hsep : S.SeparatedCollarZero_BIF) :
-    BoundaryAugmentedData S S.emptySlots_BIF where
+def emptyAugmentedData (hsep : S.SeparatedCollarZero) :
+    BoundaryAugmentedData S S.emptySlots where
   separated := hsep
-  circle := S.emptyStageReferences_BIF 0 ℝ² S.circleEta_BIF S.circleRow_BIF
-  edge := S.emptyStageReferences_BIF 1 ℝ S.edgeEta_BIF S.edgeRow_BIF
-  slim := S.emptyStageReferences_BIF 2 ℝ S.slimEta_BIF S.slimRow_BIF
+  circle := S.emptyStageReferences 0 ℝ² S.circleEta S.circleRow
+  edge := S.emptyStageReferences 1 ℝ S.edgeEta S.edgeRow
+  slim := S.emptyStageReferences 2 ℝ S.slimEta S.slimRow
 
-theorem product_or_augmentedData_BIF :
-    S.LabelledWholeProduct_BIF ∨ Nonempty (BoundaryAugmentedData S S.emptySlots_BIF) := by
+theorem product_or_augmentedData :
+    S.LabelledWholeProduct ∨ Nonempty (BoundaryAugmentedData S S.emptySlots) := by
   rcases S.geometric_cases_BIF with h | h
   · exact Or.inl h
-  · exact Or.inr ⟨S.emptyAugmentedData_BIF h⟩
+  · exact Or.inr ⟨S.emptyAugmentedData h⟩
 
 end BoundarySupply
 
-def emptyChainXi_BIF : Fin 3 → ℝ :=
+def emptyChainXi : Fin 3 → ℝ :=
   fun _ => 1 / 10
 
-def emptyChainSg_BIF : Fin 3 → ℝ :=
+def emptyChainSg : Fin 3 → ℝ :=
   ![1 / 100000000, 1 / 10000000, 1 / 1000000]
 
-theorem emptyChain_numbers_BIF :
-    (∀ j, 0 < emptyChainXi_BIF j ∧ 0 < emptyChainSg_BIF j ∧
-      128 * (emptyChainXi_BIF j)⁻¹ * emptyChainSg_BIF j ≤ 1 / 5 ∧ 0 ≤ (fun _ : Fin 3 => (0 : ℝ)) j ∧
-      emptyChainSg_BIF j ≤ emptyChainXi_BIF j / 10000 ∧ 0 ≤ (fun _ : Fin 3 => (0 : ℝ)) j) ∧
-    5 / 3 * emptyChainXi_BIF 0 * emptyChainSg_BIF 0 < emptyChainSg_BIF 0 ∧
-    emptyChainSg_BIF 0 ≤ 1 / 512 ∧
-    (5 / 3 * emptyChainXi_BIF 0 * emptyChainSg_BIF 0 * 0 * 0 + emptyChainXi_BIF 0 * 0 +
-        (fun _ : Fin 3 => (0 : ℝ)) 0) < emptyChainSg_BIF 0 ∧
-    emptyChainSg_BIF 0 ≤ 4 * 1 / 5 ∧ emptyChainSg_BIF 0 ≤ 3 * emptyChainSg_BIF 1 / 10 ∧
-    (emptyChainSg_BIF 0 + (5 / 3 * emptyChainXi_BIF 1 * emptyChainSg_BIF 1 +
-        (1 + emptyChainXi_BIF 1) * emptyChainSg_BIF 0)) < emptyChainSg_BIF 1 ∧
-    emptyChainSg_BIF 1 ≤ 1 / 512 ∧
-    ((5 / 3 * emptyChainXi_BIF 1 * emptyChainSg_BIF 1 +
-          (1 + emptyChainXi_BIF 1) * emptyChainSg_BIF 0) * 0 * (0 + emptyChainSg_BIF 0) +
-        emptyChainXi_BIF 1 * (0 + emptyChainSg_BIF 0) + (fun _ : Fin 3 => (0 : ℝ)) 1 +
-        2 * emptyChainSg_BIF 0) < emptyChainSg_BIF 1 ∧
-    emptyChainSg_BIF 1 ≤ 4 * 1 / 5 ∧ emptyChainSg_BIF 1 ≤ 3 * emptyChainSg_BIF 2 / 10 ∧
-    (emptyChainSg_BIF 1 + (5 / 3 * emptyChainXi_BIF 2 * emptyChainSg_BIF 2 +
-        (1 + emptyChainXi_BIF 2) * emptyChainSg_BIF 1)) < emptyChainSg_BIF 2 ∧
-    emptyChainSg_BIF 2 ≤ 1 / 512 ∧
-    ((5 / 3 * emptyChainXi_BIF 2 * emptyChainSg_BIF 2 +
-          (1 + emptyChainXi_BIF 2) * emptyChainSg_BIF 1) * 0 * (0 + emptyChainSg_BIF 1) +
-        emptyChainXi_BIF 2 * (0 + emptyChainSg_BIF 1) + (fun _ : Fin 3 => (0 : ℝ)) 2 +
-        2 * emptyChainSg_BIF 1) < emptyChainSg_BIF 2 := by
-  have h0 : emptyChainSg_BIF 0 = (1 : ℝ) / 100000000 := rfl
-  have h1 : emptyChainSg_BIF 1 = (1 : ℝ) / 10000000 := rfl
-  have h2 : emptyChainSg_BIF 2 = (1 : ℝ) / 1000000 := rfl
+theorem emptyChain_numbers :
+    (∀ j, 0 < emptyChainXi j ∧ 0 < emptyChainSg j ∧
+      128 * (emptyChainXi j)⁻¹ * emptyChainSg j ≤ 1 / 5 ∧ 0 ≤ (fun _ : Fin 3 => (0 : ℝ)) j ∧
+      emptyChainSg j ≤ emptyChainXi j / 10000 ∧ 0 ≤ (fun _ : Fin 3 => (0 : ℝ)) j) ∧
+    5 / 3 * emptyChainXi 0 * emptyChainSg 0 < emptyChainSg 0 ∧
+    emptyChainSg 0 ≤ 1 / 512 ∧
+    (5 / 3 * emptyChainXi 0 * emptyChainSg 0 * 0 * 0 + emptyChainXi 0 * 0 +
+        (fun _ : Fin 3 => (0 : ℝ)) 0) < emptyChainSg 0 ∧
+    emptyChainSg 0 ≤ 4 * 1 / 5 ∧ emptyChainSg 0 ≤ 3 * emptyChainSg 1 / 10 ∧
+    (emptyChainSg 0 + (5 / 3 * emptyChainXi 1 * emptyChainSg 1 +
+        (1 + emptyChainXi 1) * emptyChainSg 0)) < emptyChainSg 1 ∧
+    emptyChainSg 1 ≤ 1 / 512 ∧
+    ((5 / 3 * emptyChainXi 1 * emptyChainSg 1 +
+          (1 + emptyChainXi 1) * emptyChainSg 0) * 0 * (0 + emptyChainSg 0) +
+        emptyChainXi 1 * (0 + emptyChainSg 0) + (fun _ : Fin 3 => (0 : ℝ)) 1 +
+        2 * emptyChainSg 0) < emptyChainSg 1 ∧
+    emptyChainSg 1 ≤ 4 * 1 / 5 ∧ emptyChainSg 1 ≤ 3 * emptyChainSg 2 / 10 ∧
+    (emptyChainSg 1 + (5 / 3 * emptyChainXi 2 * emptyChainSg 2 +
+        (1 + emptyChainXi 2) * emptyChainSg 1)) < emptyChainSg 2 ∧
+    emptyChainSg 2 ≤ 1 / 512 ∧
+    ((5 / 3 * emptyChainXi 2 * emptyChainSg 2 +
+          (1 + emptyChainXi 2) * emptyChainSg 1) * 0 * (0 + emptyChainSg 1) +
+        emptyChainXi 2 * (0 + emptyChainSg 1) + (fun _ : Fin 3 => (0 : ℝ)) 2 +
+        2 * emptyChainSg 1) < emptyChainSg 2 := by
+  have h0 : emptyChainSg 0 = (1 : ℝ) / 100000000 := rfl
+  have h1 : emptyChainSg 1 = (1 : ℝ) / 10000000 := rfl
+  have h2 : emptyChainSg 2 = (1 : ℝ) / 1000000 := rfl
   refine ⟨fun j => ?_, ?_⟩
   · fin_cases j
     · change
@@ -165,50 +165,50 @@ theorem emptyChain_numbers_BIF :
           128 * ((1 : ℝ) / 10)⁻¹ * ((1 : ℝ) / 1000000) ≤ 1 / 5 ∧ 0 ≤ (0 : ℝ) ∧
           (1 : ℝ) / 1000000 ≤ ((1 : ℝ) / 10) / 10000 ∧ 0 ≤ (0 : ℝ)
       norm_num only [and_true, true_and]
-  · norm_num only [emptyChainXi_BIF, h0, h1, h2, and_true, true_and]
+  · norm_num only [emptyChainXi, h0, h1, h2, and_true, true_and]
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM}
 
 namespace BoundaryAugmentedData
 
-def emptyChain_BIF (D : BoundaryAugmentedData S S.emptySlots_BIF)
-    (hc : ∀ st, S.stageCentres_BIF st = ∅) (Kj : ℕ) :
-    BoundaryGaf02Chain D Kj emptyChainXi_BIF emptyChainSg_BIF (fun _ => 0) emptyChainSg_BIF
+def emptyChain (D : BoundaryAugmentedData S S.emptySlots)
+    (hc : ∀ st, S.stageCentres st = ∅) (Kj : ℕ) :
+    BoundaryGaf02Chain D Kj emptyChainXi emptyChainSg (fun _ => 0) emptyChainSg
       (fun _ => 0) 0 0 1 where
-  numbers := emptyChain_numbers_BIF
+  numbers := emptyChain_numbers
   slot := fun _ => .inactive rfl rfl
   cutoff_bindings := by
-    have hnot : ∀ st (j : W.pieceInterior ⊤), j ∉ S.stageCentres_BIF st := fun st j hj => by
+    have hnot : ∀ st (j : W.pieceInterior ⊤), j ∉ S.stageCentres st := fun st j hj => by
       rw [hc st] at hj
       exact notMem_empty j hj
-    have hts : tsupport (fun _ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
+    have hts : tsupport (fun _ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
         (0 : ℝ)) = ∅ := tsupport_zero
-    have hseg : ∀ (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (t : ℝ),
+    have hseg : ∀ (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) (t : ℝ),
         (1 - t) • x + t • x = x := fun x t => by
       rw [← add_smul, sub_add_cancel, one_smul]
-    simp only [BoundarySupply.emptySlots_adjust_BIF, id, hseg]
+    simp only [BoundarySupply.emptySlots_adjust, id, hseg]
     refine ⟨⟨contDiff_const, fun _ => ⟨le_rfl, zero_le_one⟩, fun p ⟨j, hj, _⟩ => (hnot 0 j hj).elim,
       fun p hp => ?_, fun p => ?_⟩, ⟨contDiffOn_const, fun _ => ⟨le_rfl, zero_le_one⟩,
       fun p ⟨j, hj, _⟩ => (hnot 1 j hj).elim, fun p hp => ?_, fun p t _ => ⟨?_, ?_⟩⟩,
       ⟨contDiff_const, fun _ => ⟨le_rfl, zero_le_one⟩, fun p ⟨j, hj, _⟩ => (hnot 2 j hj).elim,
       fun p hp => ?_, fun p t _ => ?_⟩⟩
     · exact absurd (hts ▸ hp : _ ∈ (∅ : Set _)) (notMem_empty _)
-    · simp [BoundarySupply.emptySlots_BIF]
+    · simp [BoundarySupply.emptySlots]
     · exact absurd (hts ▸ hp : _ ∈ (∅ : Set _)) (notMem_empty _)
-    · rw [S.scaleMarker_boundaryOriginalMap_BIF p]
+    · rw [S.scaleMarker_boundaryOriginalMap p]
       exact S.rho_pos p
-    · simp [BoundarySupply.emptySlots_BIF]
+    · simp [BoundarySupply.emptySlots]
     · exact absurd (hts ▸ hp : _ ∈ (∅ : Set _)) (notMem_empty _)
-    · simp [BoundarySupply.emptySlots_BIF]
+    · simp [BoundarySupply.emptySlots]
 
 end BoundaryAugmentedData
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
+variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-  (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
+  (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
   (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
@@ -216,25 +216,25 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c c
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-theorem E_eq_of_emptySlots_BIF : C.E = S.boundaryOriginalMap := by
+theorem E_eq_of_emptySlots : C.E = S.boundaryOriginalMap := by
   rw [C.E_eq]
-  simp [BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust_BIF]
+  simp [BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust]
 
-theorem continuous_heightRatio_of_emptySlots_BIF (hF : Continuous S.boundaryOriginalMap) :
+theorem continuous_heightRatio_of_emptySlots (hF : Continuous S.boundaryOriginalMap) :
     Continuous C.heightRatio := by
-  have hE := C.E_eq_of_emptySlots_BIF
-  have h : C.heightRatio = fun p => S.heightCoord_BIF (S.boundaryOriginalMap p) /
-      S.scaleMarker_BIF (S.boundaryOriginalMap p) := by
+  have hE := C.E_eq_of_emptySlots
+  have h : C.heightRatio = fun p => S.heightCoord (S.boundaryOriginalMap p) /
+      S.scaleMarker (S.boundaryOriginalMap p) := by
     funext p
     simp only [BoundaryGaf02Chain.heightRatio, BoundaryGaf02Chain.height,
       BoundaryGaf02Chain.scale, hE]
   rw [h]
-  exact (S.continuous_heightCoord_BIF.comp hF).div (S.scaleMarker_BIF.continuous.comp hF)
+  exact (S.continuous_heightCoord.comp hF).div (S.scaleMarker.continuous.comp hF)
     fun p => by
-      rw [S.scaleMarker_boundaryOriginalMap_BIF p]
+      rw [S.scaleMarker_boundaryOriginalMap p]
       exact (S.rho_pos p).ne'
 
-def emptyBases_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap) :
+def emptyBases_BIF (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap) :
     BoundaryGaf02Bases C where
   source := fun _ => ∅
   isOpen_source := fun _ _ => isOpen_empty
@@ -255,7 +255,7 @@ def emptyBases_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S
   edge_entry := fun _ j hj => by
     rw [hc 1] at hj
     exact (notMem_empty j hj).elim
-  heightRatio_continuous := C.continuous_heightRatio_of_emptySlots_BIF hF
+  heightRatio_continuous := C.continuous_heightRatio_of_emptySlots hF
   circle_localization := fun p hp => (notMem_empty p hp).elim
   edge_localization := fun p hp => (notMem_empty p hp).elim
   slim_localization := fun p hp => (notMem_empty p hp).elim
@@ -270,7 +270,7 @@ theorem emptyWholeFiberSpec_BIF : BoundaryWholeFiberSpec C (C.emptyBases_BIF hc 
   edge_fibre := fun y hy => (notMem_empty y hy).elim
   source_buffered := fun _ => empty_subset _
 
-def emptyInitialCores_BIF (hz0 : letI := inducedMetricSpace S.completion.metric
+def emptyInitialCores (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
@@ -289,21 +289,21 @@ def emptyInitialCores_BIF (hz0 : letI := inducedMetricSpace S.completion.metric
   face_type := fun k => k.elim0
 
 def emptySlimChoice_BIF :
-    BoundaryCompactSlimChoice (C.emptyBases_BIF hc hF) (C.emptyInitialCores_BIF hz0) where
+    BoundaryCompactSlimChoice (C.emptyBases_BIF hc hF) (C.emptyInitialCores hz0) where
   arcCount := 0
   arc := fun k => k.elim0
   arc_isEmbedding := fun k => k.elim0
   arc_disjoint := fun k => k.elim0
   arc_subset_base := fun k => k.elim0
   slabs_subset := by
-    rw [S.slimSlabs_eq_empty_BIF (hc 2)]
+    rw [S.slimSlabs_eq_empty (hc 2)]
     simp
   faces_subset := by
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
     simp
 
 def emptyEdgeRestriction_BIF :
-    BoundaryRelativeEdgeRestriction (C.emptyBases_BIF hc hF) (C.emptyInitialCores_BIF hz0)
+    BoundaryRelativeEdgeRestriction (C.emptyBases_BIF hc hF) (C.emptyInitialCores hz0)
       (C.emptySlimChoice_BIF hc hF hz0) where
   faceCount := 0
   faceFun := fun k => k.elim0
@@ -318,16 +318,16 @@ def emptyEdgeRestriction_BIF :
   regular := fun k => k.elim0
   transverse := fun k => k.elim0
 
-def emptyDecomposition_BIF : BoundaryActualDecomposition C where
+def emptyDecomposition_BIF : BoundaryDecomposition C where
   bases := C.emptyBases_BIF hc hF
   fibres := C.emptyWholeFiberSpec_BIF hc hF
-  zero := C.emptyInitialCores_BIF hz0
+  zero := C.emptyInitialCores hz0
   slim := C.emptySlimChoice_BIF hc hF hz0
   edge := C.emptyEdgeRestriction_BIF hc hF hz0
 
 end BoundaryGaf02Chain
 
-theorem nonempty_boundaryGeometricOutput_BIF (hc : ∀ st, S.stageCentres_BIF st = ∅)
+theorem nonempty_boundaryGeometricOutput (hc : ∀ st, S.stageCentres st = ∅)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       letI := S.family.instMetricN
@@ -337,14 +337,14 @@ theorem nonempty_boundaryGeometricOutput_BIF (hc : ∀ st, S.stageCentres_BIF st
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10)
     (Kj : ℕ) :
-    Nonempty (BoundaryGeometricOutput S S.emptySlots_BIF Kj emptyChainXi_BIF emptyChainSg_BIF
-      (fun _ => 0) emptyChainSg_BIF (fun _ => 0) 0 0 1) := by
+    Nonempty (BoundaryGeometricOutput S S.emptySlots Kj emptyChainXi emptyChainSg
+      (fun _ => 0) emptyChainSg (fun _ => 0) 0 0 1) := by
   have hF : Continuous S.boundaryOriginalMap :=
     (S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous
   rcases S.geometric_cases_BIF with h | h
   · exact ⟨.product h⟩
-  · exact ⟨.separated (S.emptyAugmentedData_BIF h)
-      ((S.emptyAugmentedData_BIF h).emptyChain_BIF hc Kj)
-      (((S.emptyAugmentedData_BIF h).emptyChain_BIF hc Kj).emptyDecomposition_BIF hc hF hz0)⟩
+  · exact ⟨.separated (S.emptyAugmentedData h)
+      ((S.emptyAugmentedData h).emptyChain hc Kj)
+      (((S.emptyAugmentedData h).emptyChain hc Kj).emptyDecomposition_BIF hc hF hz0)⟩
 
 end DifferentialGeometry.Geometry.Collapse

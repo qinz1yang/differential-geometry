@@ -89,7 +89,7 @@ theorem remainingIncidenceChart_avoids_selected (s : E) (b : Bool)
   apply disjoint_left.mp (hdisj hpne)
     (⟨x, hx, rfl⟩ : flagMap N endpoint chart p.val x ∈
       flagMap N endpoint chart p.val '' closedBall (0 : E3) 2)
-  refine ⟨y, closedBall_subset_closedBall (by norm_num) hy, ?_⟩
+  refine ⟨y, _root_.Metric.closedBall_subset_closedBall (by norm_num) hy, ?_⟩
   rw [← remainingIncidenceChart_sigma_apply N endpoint chart s (endpoint s b) p]
   exact congrArg (Sigma.mk (endpoint s b)) hyx
 
@@ -176,8 +176,8 @@ theorem boundary_not_mem_holes
       rfl
     exact (chart e b).boundaryMap z |>.property ⟨y, hy, hinj hyz⟩
   · exact disjoint_left.mp (hdisj hp)
-      ⟨y, ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) hy, hyz⟩
-      ⟨z, sphere_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) z.property,
+      ⟨y, ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hy, hyz⟩
+      ⟨z, sphere_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.property,
         rfl⟩
 
 def boundaryPoint
@@ -354,7 +354,7 @@ theorem exists_seam_quotient_homeomorph
     refine ⟨y, ?_, ?_⟩
     · exact (congrArg (fun q => K (Quot.mk _ q)) hxSigma).symm.trans hy
     · obtain ⟨hx, hb⟩ := hbL p z
-        (sphere_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) z.property)
+        (sphere_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.property)
       refine hyVal.trans ((congrArg (ConnectedSumQuotient.inl c.toBallChart d.toBallChart
         a.1.toHomeomorph) (Subtype.ext hxVal)).trans hb.symm)
   · intro p z
@@ -371,7 +371,7 @@ theorem exists_seam_quotient_homeomorph
     refine ⟨y, ?_, ?_⟩
     · exact (congrArg (fun q => K (Quot.mk _ q)) hxSigma).symm.trans hy
     · obtain ⟨hx, hb⟩ := hbR p z
-        (sphere_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) z.property)
+        (sphere_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.property)
       refine hyVal.trans ((congrArg (ConnectedSumQuotient.inr c.toBallChart d.toBallChart
         a.1.toHomeomorph) (Subtype.ext hxVal)).trans hb.symm)
 

@@ -112,7 +112,7 @@ theorem metricRm04StdAt_eq_ricci3
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
   have htrace := metricRiemannFromRicci3DTraceDataAt
     (I := I) (M := M) g x basis horth
-  have hformula := rm04_kn_gform (I := I) htrace X Y Z W
+  have hformula := kn_gform (I := I) htrace X Y Z W
   rw [metricRm04StandardAt_apply]
   change metricRm04At (I := I) (M := M) g x (vec4 X Y Z W) = _
   rw [hformula]

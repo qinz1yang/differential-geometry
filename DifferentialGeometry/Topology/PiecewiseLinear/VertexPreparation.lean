@@ -26,34 +26,34 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
-    (hQint : ∀ w, h '' src (Section34Label.vertexBall w) ⊆ interior (Q w))
-    (hCchart : ∀ w : Section34VertexIndex 𝒦 𝒦', ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
-      h '' src (Section34Label.vertexBall w) ⊆ c.source) :
-    ∃ (Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁)
-      (ends : Section34EdgeIndex 𝒦 𝒦' →
-        Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
-      (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁)
-      (ε : Section34VertexIndex 𝒦 𝒦' → ℝ),
-      Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hQint : ∀ w, h '' src (Label.vertexBall w) ⊆ interior (Q w))
+    (hCchart : ∀ w : VertexIndex 𝒦 𝒦', ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
+      h '' src (Label.vertexBall w) ⊆ c.source) :
+    ∃ (Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁)
+      (ends : EdgeIndex 𝒦 𝒦' →
+        VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+      (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+      (ε : VertexIndex 𝒦 𝒦' → ℝ),
+      VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
         Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε := by
   let _ := (inferInstance : SecondCountableTopology M₂)
   let _ := (inferInstance : HasGroupoid M₂ (plGroupoid 3))
@@ -95,7 +95,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
       hU ends Cp CpBd Cc Kcore hcp hCpU hCpCc hcover hCpLF hcoreI hnonadj
       diskO hdiskO.1 hdiskO.2.2.2.1 hdiskO.2.2.2.2 hlensO
   have exists_marked_nested_piercing_annuli :
-      ∃ (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁),
+      ∃ (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁),
       (∀ e, IsLocallyFiniteRegularNeighborhoodOf (n := 3) (Sn e)
             (CpBd (ends e).1 ∩ CpBd (ends e).2) U ∧
           IsLocallyFiniteRegularNeighborhoodOf (n := 3) (Tn e)
@@ -176,7 +176,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
     exact ⟨hzero, hone, ((haa e).2.boundaries_carry_of_core hSgen hJ hJA
       (hAT.trans ((htorus e).1.trans interior_subset))).1⟩
   have exists_vertex_scales_with_sum_margins :
-      ∃ μ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+      ∃ μ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < μ w) ∧
       (∀ w, ∀ x ∈ Cc w, Metric.ball (h x) (μ w) ⊆ interior (Q w)) ∧
       (∀ e, ∀ x ∈ Sn e, Metric.ball (h x) (μ (ends e).1 + μ (ends e).2) ⊆
@@ -252,9 +252,9 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
   obtain ⟨ε, hε, hεδ, hoverlap⟩ :=
     exists_section34_overlap_isolation_scales hU hh (fun e => (hends e).2.1)
       (fun w => (hcp w).isCompact) hCpU hCpLF hlens δ hδ
-  have hεμ (w : Section34VertexIndex 𝒦 𝒦') : ε w ≤ μ w :=
+  have hεμ (w : VertexIndex 𝒦 𝒦') : ε w ≤ μ w :=
     (hεδ w).le.trans (hδμ w).le
-  have hsum (v w : Section34VertexIndex 𝒦 𝒦') : ε v + ε w ≤ μ v + μ w :=
+  have hsum (v w : VertexIndex 𝒦 𝒦') : ε v + ε w ≤ μ v + μ w :=
     add_le_add (hεμ v) (hεμ w)
   refine ⟨Cp, CpBd, Cc, CcBd, Kcore, ends, Sn, Tn, Aa, Ab₀, Ab₁, Bb, Bb₀, Bb₁,
     Bc, Bc₀, Bc₁, ε, hε, hcc, hsub, hchart, hcp, hvertex, hQ, hLF, hends, hcircle,

@@ -12,15 +12,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] diskChartsBase_FC39P0 diskChartsEdges_FC39P0
+attribute [local instance] diskChartsBase diskChartsEdges
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-def FC39RowsV2.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (hk : W₀.kind = W₁.kind) {E : BoundaryTori W₀ n} (Rw : FC39RowsV2 W₀ E) :
-    FC39RowsV2 W₁ (E.transport74 e) where
+def Rows.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    (hk : W₀.kind = W₁.kind) {E : BoundaryTori W₀ n} (Rw : Rows W₀ E) :
+    Rows W₁ (E.transport74 e) where
   zero := Rw.zero.mapCarrier74 e
   cusp := Rw.cusp.mapCarrier74 e
   slim := Rw.slim.mapCarrier74 e
@@ -33,33 +33,33 @@ def FC39RowsV2.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
 section Projections
 
 variable (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) (hk : W₀.kind = W₁.kind)
-  {E : BoundaryTori W₀ n} (Rw : FC39RowsV2 W₀ E)
+  {E : BoundaryTori W₀ n} (Rw : Rows W₀ E)
 
-theorem FC39RowsV2.transport74_zero :
+theorem Rows.transport74_zero :
     (Rw.transport74 e hk).zero = Rw.zero.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transport74_cusp :
+theorem Rows.transport74_cusp :
     (Rw.transport74 e hk).cusp = Rw.cusp.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transport74_slim :
+theorem Rows.transport74_slim :
     (Rw.transport74 e hk).slim = Rw.slim.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transport74_edge :
+theorem Rows.transport74_edge :
     (Rw.transport74 e hk).edge = Rw.edge.mapCarrier74 e hk :=
   rfl
 
-theorem FC39RowsV2.transport74_circle :
+theorem Rows.transport74_circle :
     (Rw.transport74 e hk).circle = Rw.circle.mapCarrier74 e :=
   rfl
 
-theorem FC39RowsV2.transport74_junctions :
+theorem Rows.transport74_junctions :
     (Rw.transport74 e hk).junctions = Rw.junctions.mapCarrier74 e hk :=
   rfl
 
-theorem FC39RowsV2.transport74_sets :
+theorem Rows.transport74_sets :
     (⋃ i, range ((Rw.transport74 e hk).zero.piece i).map) =
         e '' ⋃ i, range (Rw.zero.piece i).map ∧
       (Rw.transport74 e hk).slim.union = e '' Rw.slim.union ∧
@@ -78,4 +78,4 @@ theorem FC39RowsV2.transport74_sets :
 
 end Projections
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -117,7 +117,7 @@ theorem exists_boundaryRegisterV2 (D : BoundaryEarlyData) (T : BoundaryThreshold
   set q := min (T.cuspUp st ϑ sh bc la.values) la.split.β₁ / 2 with hq
   set H := max 1 (T.cuspRadii st ϑ sh bc la.values q) with hH
   have hHpos : 0 < H := zero_lt_one.trans_le (le_max_left _ _)
-  have hLpos : 0 < closedLongLength la.excl := la.longLength_pos_VAL2
+  have hLpos : 0 < closedLongLength la.excl := la.longLength_pos
   have hrb : 0 < min (boundaryPhysicalBound (closedLongLength la.excl) (st.c 2) H ϑ)
       (T.productUp st ϑ sh bc la.values q H) :=
     lt_min (boundaryPhysicalBound_pos hLpos (st.c_pos 2) hHpos hϑ)
@@ -127,7 +127,7 @@ theorem exists_boundaryRegisterV2 (D : BoundaryEarlyData) (T : BoundaryThreshold
   obtain ⟨x, hx⟩ := Finset.exists_gt_bounds T.fixedConstants (fun C => 16 * C / 5)
   set M : ℝ := max ((closedWPrime la.scale)⁻¹) (max (1600 * la.split.V)
     (max x (max (16 * (100 * la.excl.Δ) / 5) (48 * la.excl.Δ)))) with hM
-  have hw' := la.wPrime_pos_VAL2
+  have hw' := la.wPrime_pos
   refine ⟨{
     stage := st, ϑ := ϑ, shortErr := sh, bcgErr := bc, later := la
     cuspQuality := q, cuspRadius := H, physicalScale := r
@@ -168,32 +168,32 @@ namespace BoundaryRegisterV2
 
 variable {D : BoundaryEarlyData} {T : BoundaryThresholdsV2 D}
 
-theorem w_lt_cap_VAL2 (R : BoundaryRegisterV2 D T) : R.later.scale.w < boundaryVolumeCap := by
+theorem w_lt_cap (R : BoundaryRegisterV2 D T) : R.later.scale.w < boundaryVolumeCap := by
   have h := R.later.w_lt
   simp only [BoundaryThresholdsV2.toClosed, lt_min_iff] at h
   exact h.1.2
 
-theorem cuspQuality_lt_β₁_VAL2 (R : BoundaryRegisterV2 D T) :
+theorem cuspQuality_lt_β₁ (R : BoundaryRegisterV2 D T) :
     R.cuspQuality < R.later.split.β₁ :=
   R.cuspQuality_lt.trans_le (min_le_right _ _)
 
-theorem one_le_cuspRadius_VAL2 (R : BoundaryRegisterV2 D T) : 1 ≤ R.cuspRadius :=
+theorem one_le_cuspRadius (R : BoundaryRegisterV2 D T) : 1 ≤ R.cuspRadius :=
   (le_max_left _ _).trans R.cuspRadius_ge
 
-theorem physicalScale_lt_long_VAL2 (R : BoundaryRegisterV2 D T) :
+theorem physicalScale_lt_long (R : BoundaryRegisterV2 D T) :
     R.physicalScale < 1 / (1000 * closedLongLength R.later.excl) :=
   R.physicalScale_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
 
-theorem physicalScale_lt_small_VAL2 (R : BoundaryRegisterV2 D T) :
+theorem physicalScale_lt_small (R : BoundaryRegisterV2 D T) :
     R.physicalScale < 1 / 10 ^ 4 :=
   R.physicalScale_lt.trans_le ((min_le_left _ _).trans
     ((min_le_right _ _).trans (min_le_left _ _)))
 
-theorem edgeError_lt_obstruction_VAL2 (R : BoundaryRegisterV2 D T) :
+theorem edgeError_lt_obstruction (R : BoundaryRegisterV2 D T) :
     5 * R.later.excl.β₂ + R.later.split.b + R.later.err.s < 1 / 1000 :=
-  R.later.edgeError_lt_obstruction_VAL2
+  R.later.edgeError_lt_obstruction
 
-theorem interior_H_VAL2 (R : BoundaryRegisterV2 D T) (n : ℕ) :
+theorem interior_H (R : BoundaryRegisterV2 D T) (n : ℕ) :
     (T.toClosed R.ϑ R.shortErr R.bcgErr).H n = (n : ℝ) / 4 := rfl
 
 end BoundaryRegisterV2

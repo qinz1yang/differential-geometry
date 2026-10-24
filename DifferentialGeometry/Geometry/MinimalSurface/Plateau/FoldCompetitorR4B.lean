@@ -80,7 +80,7 @@ private theorem riemannianDiskArea_replacement_eq_R4B
   rw [houtside, hinside, hsu] at hsw
   linarith
 
-theorem exists_disk_area_lt_of_fold_divergence_neg_local_R4B
+theorem exists_disk_area_lt_of_fold_divergence_neg_local
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
       (L : ℝ≥0∞) * edist z w)
@@ -148,7 +148,7 @@ theorem exists_disk_area_lt_of_fold_divergence_neg_local_R4B
   refine ⟨v, K, hvLip, hvtrace, hvW, houter, ?_⟩
   linarith
 
-theorem exists_better_competitor_of_fold_R4B
+theorem exists_better_competitor_of_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M)) {L : ℝ≥0}
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)
     {W : Set M} (huW : Set.range u ⊆ W) {p R : ℝ} (hR : 0 < R) (hpR : ‖(p : ℂ)‖ + R < 1)
@@ -201,7 +201,7 @@ theorem exists_better_competitor_of_fold_R4B
     have : ‖(p : ℂ)‖ + r ≤ ‖(p : ℂ)‖ + R := by linarith
     linarith
   obtain ⟨v, K, hvLip, hvtrace, hvW, hvouter, hvarea⟩ :=
-    exists_disk_area_lt_of_fold_divergence_neg_local_R4B g u huLip Φ hΦ hΦzero Y hY hvelocity
+    exists_disk_area_lt_of_fold_divergence_neg_local g u huLip Φ hΦ hΦzero Y hY hvelocity
       p r hpr hfix huW hΦW (hUi.mono hopen) (hUri.mono hopen) hi' hir' hneg
   have hball : Metric.closedBall (p : ℂ) r ⊆ Metric.ball (0 : ℂ) 1 := by
     intro z hz

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventually_native_le_of_ceiling_C11SW {nr : ℝ → ℝ} {t r R : ℕ → ℝ}
+theorem eventually_native_le_of_ceiling {nr : ℝ → ℝ} {t r R : ℕ → ℝ}
     (hpos : ∀ n, 0 < nr (t n)) (hRle : ∀ n, R n ≤ (nr (t n) ^ 2)⁻¹)
     (hradii : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop) :
     ∀ᶠ n in atTop, nr (t n) ≤ r n := by
@@ -36,7 +36,7 @@ theorem eventually_native_le_of_ceiling_C11SW {nr : ℝ → ℝ} {t r R : ℕ �
       _ = r n / 200 := by field_simp
   linarith
 
-theorem eventually_native_le_of_scalarSq_C11SW {nr : ℝ → ℝ} {t r R : ℕ → ℝ}
+theorem eventually_native_le_of_scalarSq {nr : ℝ → ℝ} {t r R : ℕ → ℝ}
     (hpos : ∀ n, 0 < nr (t n)) (hr : ∀ n, 0 < r n) (hRle : ∀ n, R n ≤ (nr (t n) ^ 2)⁻¹)
     (hdiv : Tendsto (fun n => R n * r n ^ 2) atTop atTop) :
     ∀ᶠ n in atTop, nr (t n) ≤ r n := by
@@ -48,7 +48,7 @@ theorem eventually_native_le_of_scalarSq_C11SW {nr : ℝ → ℝ} {t r R : ℕ �
   rw [inv_mul_eq_div, one_le_div (by positivity)] at h1
   nlinarith
 
-theorem eventually_seedWin_of_fresh_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
+theorem eventually_seedWin_of_fresh {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
     (hle : ∀ᶠ n in atTop, nr (t n) ≤ r n)
@@ -56,18 +56,18 @@ theorem eventually_seedWin_of_fresh_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
       (5 / 6 : ℝ) * 3 ^ k < t n → nr ((5 / 6 : ℝ) * 3 ^ k) ≤ r n) :
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n := by
   filter_upwards [hlate.eventually_gt_atTop (5 / 2), hle, hfresh] with n h1 h2 h3
-  rcases seedWin_or_fresh_C11SW hconst (htime n) h1 h2 with h | ⟨k, hk1, hk2, hk3⟩
+  rcases seedWin_or_fresh hconst (htime n) h1 h2 with h | ⟨k, hk1, hk2, hk3⟩
   · exact h
   · exact absurd (h3 k hk1 hk2) (not_le.mpr hk3)
 
-theorem eventually_seedWin_of_large_C11SW {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
+theorem eventually_seedWin_of_large {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
     {t r : ℕ → ℝ} (htime : ∀ n, 2 * r n ^ 2 < t n) (hlarge : ∀ᶠ n in atTop, 1 ≤ r n) :
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n := by
   filter_upwards [hlarge] with n hn
   have h0 : 0 ≤ t n - r n ^ 2 / 2 := by nlinarith [htime n, sq_nonneg (r n)]
   exact (hnr1 _ h0).trans hn
 
-theorem eventually_one_le_of_rbar_C11SW {t r : ℕ → ℝ} {rbar : ℝ} (hrbar : 0 < rbar)
+theorem eventually_one_le_of_rbar {t r : ℕ → ℝ} {rbar : ℝ} (hrbar : 0 < rbar)
     (hband : ∀ n, rbar * Real.sqrt (t n) < r n) (hlate : Tendsto t atTop atTop) :
     ∀ᶠ n in atTop, 1 ≤ r n := by
   filter_upwards [hlate.eventually_ge_atTop (rbar⁻¹ ^ 2)] with n hn
@@ -79,13 +79,13 @@ theorem eventually_one_le_of_rbar_C11SW {t r : ℕ → ℝ} {rbar : ℝ} (hrbar 
       _ ≤ rbar * Real.sqrt (t n) := mul_le_mul_of_nonneg_left hs hrbar.le
   linarith [hband n]
 
-theorem eventually_seedWin_of_rbar_C11SW {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
+theorem eventually_seedWin_of_rbar {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s → nr s ≤ 1)
     {t r : ℕ → ℝ} {rbar : ℝ} (hrbar : 0 < rbar) (hband : ∀ n, rbar * Real.sqrt (t n) < r n)
     (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n) :
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n :=
-  eventually_seedWin_of_large_C11SW hnr1 htime (eventually_one_le_of_rbar_C11SW hrbar hband hlate)
+  eventually_seedWin_of_large hnr1 htime (eventually_one_le_of_rbar hrbar hband hlate)
 
-theorem exists_subseq_seedWin_or_eventually_fresh_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
+theorem exists_subseq_seedWin_or_eventually_fresh {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
     (hle : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
@@ -97,11 +97,11 @@ theorem exists_subseq_seedWin_or_eventually_fresh_C11SW {nr : ℝ → ℝ} {c : 
   · right
     rw [not_frequently] at hfreq
     filter_upwards [hfreq, hlate.eventually_gt_atTop (5 / 2), hle] with n hn h1 h2
-    rcases seedWin_or_fresh_C11SW hconst (htime n) h1 h2 with h | ⟨k, hk1, hk2, hk3⟩
+    rcases seedWin_or_fresh hconst (htime n) h1 h2 with h | ⟨k, hk1, hk2, hk3⟩
     · exact absurd h hn
     · exact ⟨k, hk1, hk2, h2, hk3⟩
 
-theorem seedWin_of_badSeed_C11SW {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
+theorem seedWin_of_badSeed {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -128,13 +128,13 @@ theorem seedWin_of_badSeed_C11SW {Kh : ℕ → ObservedHistory.{u}} (q : CutoffP
     ∀ᶠ n in atTop, q.neckRadius ((t n : ℝ) - r n ^ 2 / 2) ≤ r n := by
   have hceil : ∀ n, metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (x n) ≤
       (q.neckRadius (t n) ^ 2)⁻¹ := fun n =>
-    badPoint_scalar_le_native_CXCW (Kh n) q hC1 hC2 hCtime hanti (hcanonical n) (hderivative n)
+    badPoint_scalar_le_native (Kh n) q hC1 hC2 hCtime hanti (hcanonical n) (hderivative n)
       (t n) (t n) le_rfl (x n) (hbad n)
-  have hle := eventually_native_le_of_scalarSq_C11SW (t := fun n => (t n : ℝ))
+  have hle := eventually_native_le_of_scalarSq (t := fun n => (t n : ℝ))
     (fun n => q.neckRadius_pos _ (t n).2.1) hr hceil hdiv
-  exact eventually_seedWin_of_fresh_C11SW hconst hlate htime hle hfresh
+  exact eventually_seedWin_of_fresh hconst hlate htime hle hfresh
 
-theorem leftShift_window_C11SW {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 ≤ T)
+theorem leftShift_window {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 ≤ T)
     (hroom : t - r ^ 2 / 2 ≤ σ - L ^ 2 / R) (hshift : σ - σ' ≤ L ^ 2 / (2 * R))
     (hRR : R / 2 ≤ R') (hL : 4 * T ≤ L ^ 2) :
     t - r ^ 2 / 2 ≤ σ' - T / R' := by
@@ -148,7 +148,7 @@ theorem leftShift_window_C11SW {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 
   have h3 : L ^ 2 / R / 2 = L ^ 2 / (2 * R) := by ring
   linarith
 
-theorem leftShift_radii_C11SW {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hRR : ∀ n, R n / 2 ≤ R' n)
+theorem leftShift_radii {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hRR : ∀ n, R n / 2 ≤ R' n)
     (hradii : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop) :
     Tendsto (fun n => r n / 200 * Real.sqrt (R' n)) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_ (hradii.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -172,7 +172,7 @@ theorem leftShift_radii_C11SW {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hRR 
   calc r n / 200 * Real.sqrt (R n) / 2 = r n / 200 * (Real.sqrt (R n) / 2) := by ring
     _ ≤ r n / 200 * Real.sqrt (R' n) := mul_le_mul_of_nonneg_left hsq (by positivity)
 
-theorem leftShift_selection_data_C11SW {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
+theorem leftShift_selection_data {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -203,15 +203,15 @@ theorem leftShift_selection_data_C11SW {Kh : ℕ → ObservedHistory.{u}} (q : C
       atTop atTop ∧
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (t n : ℝ) - r n ^ 2 / 2 ≤ (σ' n : ℝ) - T /
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ' n)) (σ' n)) (z n) := by
-  refine ⟨fun n => badPoint_scalar_le_native_CXCW (Kh n) q hC1 hC2 hCtime hanti (hcanonical n)
-    (hderivative n) (t n) (σ' n) (hσt n) (z n) (hbad n), leftShift_radii_C11SW hR hRR hradii, ?_⟩
+  refine ⟨fun n => badPoint_scalar_le_native (Kh n) q hC1 hC2 hCtime hanti (hcanonical n)
+    (hderivative n) (t n) (σ' n) (hσt n) (z n) (hbad n), leftShift_radii hR hRR hradii, ?_⟩
   intro T hT
   filter_upwards [hL.eventually_ge_atTop (max 1 (4 * T))] with n hn
   have h1 : 1 ≤ L n := (le_max_left _ _).trans hn
   have h2 : 4 * T ≤ L n := (le_max_right _ _).trans hn
-  exact leftShift_window_C11SW (hR n) hT.le (hroom n) (hshift n) (hRR n) (by nlinarith)
+  exact leftShift_window (hR n) hT.le (hroom n) (hshift n) (hRR n) (by nlinarith)
 
-theorem selection_ratio_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
+theorem selection_ratio_seedWin {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r R : ℕ → ℝ} (hnr : ∀ n, 0 < nr (t n)) (hr : ∀ n, 0 < r n)
     (hRle : ∀ n, R n ≤ (nr (t n) ^ 2)⁻¹)
@@ -221,7 +221,7 @@ theorem selection_ratio_seedWin_C11SW {nr : ℝ → ℝ} {c : ℕ → ℝ}
       (5 / 6 : ℝ) * 3 ^ k < t n → nr ((5 / 6 : ℝ) * 3 ^ k) ≤ r n) :
     Tendsto (fun n => r n / nr (t n)) atTop atTop ∧
       ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n :=
-  ⟨ratio_of_selection_C11Q4b hnr hr hRle hdiv, eventually_seedWin_of_fresh_C11SW hconst hlate
-    htime (eventually_native_le_of_ceiling_C11SW hnr hRle hdiv) hfresh⟩
+  ⟨ratio_of_selection hnr hr hRle hdiv, eventually_seedWin_of_fresh hconst hlate
+    htime (eventually_native_le_of_ceiling hnr hRle hdiv) hfresh⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

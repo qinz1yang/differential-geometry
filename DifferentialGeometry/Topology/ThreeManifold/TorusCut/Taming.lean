@@ -167,22 +167,22 @@ theorem hasPLPieceAtlas_of_openPartialHomeomorph {X : Type u} [TopologicalSpace 
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
-namespace SmoothAssembly
+namespace Smooth
 open DifferentialGeometry.Topology
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-theorem hasPLPieceAtlas_torusInPrime (A : SmoothAssembly G)
+theorem hasPLPieceAtlas_torusInPrime (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     HasPLPieceAtlas (A.torusInPrime r i) :=
   hasPLPieceAtlas_of_openPartialHomeomorph (A.primeSeam r i).toOpenPartialHomeomorph
     (A.primeSeam_source r i) (A.torusInPrime r i) fun t => (A.primeSeam_zero r i t).symm
 
-theorem incompressible_iff_of_isTriangulationOrientable (A : SmoothAssembly G)
+theorem incompressible_iff_of_isTriangulationOrientable (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P)
     (hO : IsTriangulationOrientable P.Carrier) :
     A.Incompressible r ↔ ∀ i d, ¬ IsCompressingDisk (A.torusInPrime r i) d :=
   A.incompressible_iff_of_hasPLPieceAtlas r (A.hasPLPieceAtlas_torusInPrime r) hO
 
-end SmoothAssembly
+end Smooth
 end DifferentialGeometry.Topology.ThreeManifold

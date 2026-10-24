@@ -7,7 +7,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open Bundle Filter Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Topology Manifold ContDiff ENNReal
+open scoped _root_.Topology Manifold ContDiff ENNReal
 
 section Maps
 

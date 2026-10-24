@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFrame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceShift
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -23,25 +24,25 @@ private local instance s16h_sphereDim6 : Fact (Module.finrank ℝ ThreeSpace = 2
 
 universe u
 
-theorem strongNeckNormalizedMetric_eq_affine_C12X {M : Type u} [TopologicalSpace M]
+theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
     {W : TopologicalSpace.Opens (neckBuffer δ)}
-    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨s16hAffine_C12X uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
+    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine uc lam hlam z.val ∈ neckBuffer δ,
+      (⟨s16hAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
     (Ψ : W → M) (hΨ : IsLocalDiffeomorph NeckCylinderModel I3 ∞ Ψ)
     (f : C(spatialNeckBuffer ε, M))
     (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ f)
-    (hfΨ : ∀ z, f z = Ψ (affineInto_C12X ε δ uc lam hlam W hW z))
+    (hfΨ : ∀ z, f z = Ψ (affineInto ε δ uc lam hlam W hW z))
     (x₀ : M) (t : ℝ) (hQ : 0 < S.scalar t x₀) {Q₀ κ T' s : ℝ} (hQ₀ : 0 < Q₀) (hκ : 0 < κ)
     (hR : S.scalar t x₀ = κ * Q₀) (htime : t + s / S.scalar t x₀ = T') :
     strongNeckNormalizedMetric S x₀ t hQ hf s =
       localPullMetric (scaleMetric κ hκ (localPullMetric (scaleMetric Q₀ hQ₀
-        (S.base.metric T')) Ψ hΨ)) (affineInto_C12X ε δ uc lam hlam W hW)
+        (S.base.metric T')) Ψ hΨ)) (affineInto ε δ uc lam hlam W hW)
         affineInto_C12X_isLocalDiffeomorph := by
   apply SmoothRiemannianMetric.ext_inner
   intro z a b
-  let A := affineInto_C12X ε δ uc lam hlam W hW
+  let A := affineInto ε δ uc lam hlam W hW
   have hA : MDifferentiableAt SpatialNeckCylinderModel NeckCylinderModel A z :=
     (affineInto_C12X_isLocalDiffeomorph (hW := hW) z).mdifferentiableAt (by decide)
   have hΨd : MDifferentiableAt NeckCylinderModel I3 Ψ (A z) :=
@@ -60,19 +61,19 @@ theorem strongNeckNormalizedMetric_eq_affine_C12X {M : Type u} [TopologicalSpace
 
 private theorem s16h_frame_close {ε δ uc lam η : ℝ} {hlam : lam ≠ 0}
     {W : TopologicalSpace.Opens (neckBuffer δ)}
-    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨s16hAffine_C12X uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
+    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine uc lam hlam z.val ∈ neckBuffer δ,
+      (⟨s16hAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
     (G C : SmoothRiemannianMetric NeckCylinderModel W) {κ : ℝ} (hκ : 0 < κ)
     (T Cyl : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))
-    (hT : T = localPullMetric (scaleMetric κ hκ G) (affineInto_C12X ε δ uc lam hlam W hW)
+    (hT : T = localPullMetric (scaleMetric κ hκ G) (affineInto ε δ uc lam hlam W hW)
       affineInto_C12X_isLocalDiffeomorph)
-    (hC : Cyl = localPullMetric (scaleMetric κ hκ C) (affineInto_C12X ε δ uc lam hlam W hW)
+    (hC : Cyl = localPullMetric (scaleMetric κ hκ C) (affineInto ε δ uc lam hlam W hW)
       affineInto_C12X_isLocalDiffeomorph)
     (m : ℕ) (x : spatialNeckBuffer ε)
-    (hcl : metricDerivNorm m G C C (affineInto_C12X ε δ uc lam hlam W hW x) ≤ η) :
+    (hcl : metricDerivNorm m G C C (affineInto ε δ uc lam hlam W hW x) ≤ η) :
     metricDerivNorm m T Cyl Cyl x ≤ Real.sqrt (κ⁻¹ ^ m) * η := by
   subst hT hC
-  rw [metricDerivNorm_frame_C12X]
+  rw [metricDerivNorm_frame]
   exact mul_le_mul_of_nonneg_left hcl (Real.sqrt_nonneg _)
 
 private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < η) (hK : 0 < K)
@@ -93,8 +94,7 @@ private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < 
   · linarith
   · linarith
 
-set_option maxHeartbeats 400000 in
-theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
+theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) (hΘ : Θ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
@@ -110,14 +110,14 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
           2 * (ε⁻¹ + 1) →
         metricDerivNorm m (localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos hr 2))
           (S.base.metric (t₀ + r ^ 2 * v))) Ψ hΨ)
-          (((cylFam_C12X v).restrictOpen (neckBuffer δ)).restrictOpen W)
-          (((cylFam_C12X v).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
+          (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W)
+          (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
       (∀ τ ∈ Icc 0 τt, ∀ m ≤ p, ∀ w : W,
         |((w : neckBuffer δ) : NeckCylinder).2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤
           2 * (ε⁻¹ + 1) →
         metricDerivNorm m (localPullMetric (scaleMetric q hq (S.base.metric (t₀ + τ / q))) Ψ hΨ)
-          (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen W)
-          (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
+          (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W)
+          (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
       0 < S.scalar (t₀ + τt / q) (Ψ u) →
       |q⁻¹ * S.scalar (t₀ + τt / q) (Ψ u) - (1 - τt)⁻¹| ≤ η →
       Icc (t₀ + τt / q - (1 + μ) * (S.scalar (t₀ + τt / q) (Ψ u))⁻¹) (t₀ + τt / q) ⊆
@@ -126,7 +126,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
           D.regular →
       t₀ - θ * r ^ 2 ≤ t₀ + τt / q - (S.scalar (t₀ + τt / q) (Ψ u))⁻¹ →
       Nonempty (StrongNeck S ε (Ψ u) (t₀ + τt / q)) := by
-  obtain ⟨δ₂, hδ₂, p₂, hG⟩ := exists_strongNeck_of_cyl2_close_C12X.{u} hε hε11 hμ
+  obtain ⟨δ₂, hδ₂, p₂, hG⟩ := exists_strongNeck_of_cyl2_close.{u} hε hε11 hμ
   have h1Θ : 0 < 1 - Θ := by linarith only [hΘ]
   set K : ℝ := (1 - Θ)⁻¹ with hKdef
   have hK0 : 0 < K := inv_pos.mpr h1Θ
@@ -163,8 +163,8 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num]
     exact Real.sqrt_le_sqrt (by linarith only [hκlo])
   set uc : ℝ := ((u : neckBuffer δ) : NeckCylinder).2 with hucdef
-  have hWA : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨s16hAffine_C12X uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W := by
+  have hWA : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine uc lam hlam z.val ∈ neckBuffer δ,
+      (⟨s16hAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W := by
     intro z
     apply hband
     have hz := z.2
@@ -174,7 +174,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
   have hbandA : ∀ x : spatialNeckBuffer ε,
-      |((affineInto_C12X ε δ uc lam hlam W hWA x : neckBuffer δ) : NeckCylinder).2 - uc| ≤
+      |((affineInto ε δ uc lam hlam W hWA x : neckBuffer δ) : NeckCylinder).2 - uc| ≤
         2 * (ε⁻¹ + 1) := by
     intro z
     have hz := z.2
@@ -183,16 +183,16 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     rw [add_sub_cancel_left, abs_mul, abs_of_pos hlam0]
     have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
-  let A := affineInto_C12X ε δ uc lam hlam W hWA
+  let A := affineInto ε δ uc lam hlam W hWA
   have hAloc : IsLocalDiffeomorph SpatialNeckCylinderModel NeckCylinderModel ∞ A :=
     affineInto_C12X_isLocalDiffeomorph
   have hfloc : IsLocalDiffeomorph SpatialNeckCylinderModel I3 ∞ (Ψ ∘ A) :=
     DifferentialGeometry.isLocalDiffeomorph_comp hΨ hAloc
   have hAinj : Function.Injective A := by
     intro z₁ z₂ h
-    have h' : s16hAffine_C12X uc lam hlam z₁.val = s16hAffine_C12X uc lam hlam z₂.val :=
+    have h' : s16hAffine uc lam hlam z₁.val = s16hAffine uc lam hlam z₂.val :=
       congrArg (fun w : W => ((w : neckBuffer δ) : NeckCylinder)) h
-    exact Subtype.ext ((s16hAffine_C12X uc lam hlam).injective h')
+    exact Subtype.ext ((s16hAffine uc lam hlam).injective h')
   let f : C(spatialNeckBuffer ε, M) := ⟨Ψ ∘ A, hfloc.contMDiff.continuous⟩
   have hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ f :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
@@ -201,7 +201,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
   have hcenter : A (spatialNeckCentralPoint ε hε yStar) = u := by
     apply Subtype.ext
     apply Subtype.ext
-    change s16hAffine_C12X uc lam hlam (yStar, 0) = ((u : neckBuffer δ) : NeckCylinder)
+    change s16hAffine uc lam hlam (yStar, 0) = ((u : neckBuffer δ) : NeckCylinder)
     simp only [s16hAffine_C12X_apply, mul_zero, add_zero]
     rfl
   have hx₀ : f (spatialNeckCentralPoint ε hε yStar) = Ψ u := by
@@ -250,8 +250,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       exact ⟨hsm.2.2, hδ₂⟩
   · intro s hs m hm x
     by_cases hp : t + s / R < t₀
-    ·
-      set v := (t + s / R - t₀) / r ^ 2 with hvdef
+    · set v := (t + s / R - t₀) / r ^ 2 with hvdef
       have hr2 : 0 < r ^ 2 := pow_pos hr 2
       have hsR : -R⁻¹ ≤ s / R := by
         rw [div_eq_mul_inv]
@@ -272,13 +271,13 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hRκ : R = κf * (r ^ 2)⁻¹ := by
         rw [hκfdef]
         field_simp
-      have hid := strongNeckNormalizedMetric_eq_affine_C12X S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
+      have hid := strongNeckNormalizedMetric_eq_affine S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
         hQ (inv_pos.mpr hr2) hκf hRκ hT'
       have hσ' : 1 - κf * (1 - v) < 1 := by
         have h := mul_pos hκf (show (0 : ℝ) < 1 - v by linarith only [hv.2])
         linarith only [h]
       have hc' : 0 < κf * lam ^ 2 := by positivity
-      have hcyl := localPull_affine_cylFam_C12X (hW := hWA) hκf hv1 hσ' hc'
+      have hcyl := localPull_affine_cylFam (hW := hWA) hκf hv1 hσ' hc'
       have hse : s + e s = 1 - κf * (1 - v) := by
         simp only [e, hp, ↓reduceIte]
         rw [hκfdef, hvdef, hRq, htdef]
@@ -300,8 +299,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hcl := s16h_frame_close (hW := hWA) _ _ hκf _ _ hid hcyl.symm m x
         (hpre v hv m (hm.trans le_rfl) (A x) (hbandA x))
       exact hcl.trans_lt (hfac κf hκfge m hm)
-    ·
-      set τ := q * (t + s / R - t₀) with hτdef
+    · set τ := q * (t + s / R - t₀) with hτdef
       have hsR0 : s / R ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.2 hR0.le
       have hτ : τ ∈ Icc 0 τt := by
         constructor
@@ -319,13 +317,13 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
         rw [hτdef]
         field_simp
         ring
-      have hid := strongNeckNormalizedMetric_eq_affine_C12X S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
+      have hid := strongNeckNormalizedMetric_eq_affine S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
         hQ hq hκ hRq hT'
       have hσ' : 1 - κ * (1 - τ) < 1 := by
         have h := mul_pos hκ (show (0 : ℝ) < 1 - τ by linarith only [hτ1])
         linarith only [h]
       have hc' : 0 < κ * lam ^ 2 := by positivity
-      have hcyl := localPull_affine_cylFam_C12X (hW := hWA) hκ hτ1 hσ' hc'
+      have hcyl := localPull_affine_cylFam (hW := hWA) hκ hτ1 hσ' hc'
       have hse : s + e s = 1 - κ * (1 - τ) := by
         simp only [e, hp, ↓reduceIte]
         rw [hτdef, htdef, hκdef]

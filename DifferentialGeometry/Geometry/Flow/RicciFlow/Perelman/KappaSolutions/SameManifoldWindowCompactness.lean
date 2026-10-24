@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -17,7 +18,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-
 
 theorem ExhaustsByOpen.iUnion_eq_univ {M : Type u} [TopologicalSpace M]
     {U : Nat -> Set M} (hU : ExhaustsByOpen U) :

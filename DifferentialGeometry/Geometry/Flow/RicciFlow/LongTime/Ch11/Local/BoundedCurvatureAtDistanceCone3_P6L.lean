@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -162,7 +164,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
     let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
     let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
     have hconv :=
-      RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L
+      Topology.RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_on_region
       Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ U hderiv hfinal hpinch hpinchFinal one_pos
       hU hbuffer σ hκ hσ₀ hσQ htested
     dsimp only at hconv
@@ -228,7 +230,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
       exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htr, hst⟩
     open ObservedHistory in
     obtain ⟨Rr, rr, Amax, θ, hθ, Bd, _, _, _, _, _, hBd, hev⟩ :=
-      exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_P6L
+      exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_on_region
         (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) G x L hinit q Q hq hqQ hQ F
         one_pos hradial hcompact hupper Phi hPhi U hU (fun n j first _ hf _ => hderiv n j first hf)
         hfinal

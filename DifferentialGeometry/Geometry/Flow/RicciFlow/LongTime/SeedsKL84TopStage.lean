@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -148,6 +148,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -162,7 +164,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem barrier_from_top_S74 {f θ : ℝ → ℝ} {a b M β C : ℝ} (hab : a ≤ b) (hC : 0 < C)
+theorem barrier_from_top {f θ : ℝ → ℝ} {a b M β C : ℝ} (hab : a ≤ b) (hC : 0 < C)
     (hβ : 0 < β) (hβM : β * M < 1) (hcont : ContinuousOn f (Icc a b))
     (hdiff : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t)
     (hP2 : ∀ t ∈ Ioo a b, θ t < f t → |derivWithin f (Iic t) t| ≤ C * f t ^ 2)
@@ -182,7 +184,7 @@ theorem barrier_from_top_S74 {f θ : ℝ → ℝ} {a b M β C : ℝ} (hab : a �
     have : 2 * C * (0 + (b' - a)) ≤ 2 * C * (b - a) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     linarith
-  have hbar := backward_barrier_O16 (f := f) (c := a) (b := b') (M := M) (C := C) (β := β) (σ0 := 0)
+  have hbar := backward_barrier (f := f) (c := a) (b := b') (M := M) (C := C) (β := β) (σ0 := 0)
     hC hβ hβM le_rfl hden'
     (hcont.mono (Icc_subset_Icc_right hb'b.le))
     (fun s hs => (hdiff s ⟨hs.1, lt_of_le_of_lt hs.2 hb'b⟩).differentiableWithinAt)
@@ -200,7 +202,7 @@ theorem barrier_from_top_S74 {f θ : ℝ → ℝ} {a b M β C : ℝ} (hab : a �
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   linarith
 
-theorem closed_scalar_continuousWithinAt_S74 {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (y : P.Carrier) {c : ℝ} (hc : c ∈ Icc a b) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Icc a b) c := by
   set φ := extChartAt ThreeModel y with hφ
@@ -225,7 +227,7 @@ theorem closed_scalar_continuousWithinAt_S74 {P : OrientedThreeStage.{u}} {a b :
   exact ContinuousWithinAt.comp (g := F) (f := fun v : ℝ => (v, φ y))
     (hF.continuousOn.continuousWithinAt hya) hpair hmaps
 
-theorem closed_hasDerivAt_scalar_S74 {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem closed_hasDerivAt_scalar {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ioo a b) (y : P.Carrier) :
     HasDerivAt (fun v => G.flow.scalar v y) (scalarEvolutionRate (G.flow.base.metric t) y) t := by
   have h := scalar_curvature_evolution G.flow G.equation ⟨t, ht⟩ y
@@ -237,7 +239,7 @@ theorem closed_hasDerivAt_scalar_S74 {P : OrientedThreeStage.{u}} {a b : ℝ}
     SolutionOn.family_metric]
   rfl
 
-theorem top_stage_barrier_S74 (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ → ℝ}
+theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ → ℝ}
     (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1)
     (hP2e : ∀ (i : Fin H.eventCount) (y : (H.stage i.castSucc).Carrier),
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -275,13 +277,13 @@ theorem top_stage_barrier_S74 (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : 
       have hd : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
         simpa [ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
-      have hbar := barrier_from_top_S74 (f := fun v => (H.finalSlab h).flow.scalar v y) (θ := θ)
+      have hbar := barrier_from_top (f := fun v => (H.finalSlab h).flow.scalar v y) (θ := θ)
         (a := max a0 (H.time (Fin.last H.eventCount))) (b := (u : ℝ)) (M := M) (β := β) (C := C)
         (max_le ha0u hlt.le) hC hβ hβM
-        (fun v hv => (closed_scalar_continuousWithinAt_S74 (H.finalSlab h) y
+        (fun v hv => (closed_scalar_continuousWithinAt (H.finalSlab h) y
           ⟨(le_max_right _ _).trans hv.1, hv.2.trans u.2.2⟩).mono
           (Icc_subset_Icc (le_max_right _ _) u.2.2))
-        (fun v hv => (closed_hasDerivAt_scalar_S74 (H.finalSlab h)
+        (fun v hv => (closed_hasDerivAt_scalar (H.finalSlab h)
           ⟨lt_of_le_of_lt (le_max_right _ _) hv.1, lt_of_lt_of_le hv.2 u.2.2⟩ y).differentiableAt)
         (fun v hv hθv => hP2f h y v
           ⟨lt_of_le_of_lt (le_max_right _ _) hv.1, lt_of_lt_of_le hv.2 u.2.2⟩ hθv)
@@ -301,11 +303,11 @@ theorem top_stage_barrier_S74 (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : 
       have hd : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         simpa [ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
-      have hbar := barrier_from_top_S74
+      have hbar := barrier_from_top
         (f := fun v => (H.event i).incoming.flow.scalar v y) (θ := θ)
         (a := max a0 (H.time i.castSucc)) (b := (u : ℝ)) (M := M) (β := β) (C := C)
         (max_le ha0u hlt.le) hC hβ hβM
-        (fun v hv => (scalar_continuousWithinAt_Ico_S74 (H.event i).incoming y
+        (fun v hv => (scalar_continuousWithinAt_Ico (H.event i).incoming y
           ⟨(le_max_right _ _).trans hv.1, lt_of_le_of_lt hv.2 hnext⟩).mono
           (Icc_subset_Ico_right hnext |>.trans (Ico_subset_Ico_left (le_max_right _ _))))
         (fun v hv => ((H.event i).incoming.hasDerivAt_scalar_scalarEvolutionRate

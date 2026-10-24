@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84AvrNoncoll
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBaseScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -38,7 +40,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem metricScalarAt_le_of_local_flow_limit_O9
+theorem metricScalarAt_le_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     {f : ℕ → ℕ} (hf : StrictMono f)
@@ -102,7 +104,7 @@ theorem metricScalarAt_le_of_local_flow_limit_O9
     exact hBi t htk _
   exact le_of_tendsto hlim hev
 
-theorem blowup_core_O9
+theorem blowup_core
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop)
@@ -329,7 +331,7 @@ theorem blowup_core_O9
       exact Real.sqrt_le_sqrt hc
     exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
       (mul_le_mul_of_nonneg_left hsq (by positivity)))
-  have hbound := metricScalarAt_le_of_local_flow_limit_O9 hf hV hψ hconv hscalW hconn
+  have hbound := metricScalarAt_le_of_local_flow_limit hf hV hψ hconv hscalW hconn
   have hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
       ENNReal.ofReal v * ENNReal.ofReal (s ^ Module.finrank ℝ ThreeSpace) ≤
         Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj (f k)).M
@@ -353,7 +355,7 @@ theorem blowup_core_O9
     rw [hG0]
     exact hlimvol
   have hBs0 : 0 ≤ Bs := by positivity
-  have hall := ballVolume_lower_all_times_of_ancient_O9 (by simp [ThreeSpace]) G hG hcomplete
+  have hall := ballVolume_lower_all_times_of_ancient (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
   have hkappa : ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M) ancientTimeInterval)

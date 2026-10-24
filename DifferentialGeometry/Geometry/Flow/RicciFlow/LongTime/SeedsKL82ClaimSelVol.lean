@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_selected_volume_O30
+theorem selected_volume
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -41,7 +41,7 @@ theorem kl82_selected_volume_O30
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-        traceEDist_CX11 H (hat := hat) X A v hav hvt ≤
+        traceEDist H (hat := hat) X A v hav hvt ≤
           ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
     (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
@@ -74,7 +74,7 @@ theorem kl82_selected_volume_O30
         ∀ ρ : ℝ, 0 < ρ → ρ ≤ 17 * r0 / 32 →
           ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 * ρ ^ 3 / Real.exp (25 / 16)) ≤
             ballVolume (H.stageMetric (H.activeStage s) s) x ρ := by
-  obtain ⟨τw, hτw, hτw1, hW⟩ := kl82_window_volume_O30 hboot C₀ B₀ hC₀ hB₀
+  obtain ⟨τw, hτw, hτw1, hW⟩ := window_volume hboot C₀ B₀ hC₀ hB₀
   refine ⟨τw, hτw, hτw1, ?_⟩
   intro H top x0 r0 τ K w a hat X hw hr0 hτ hτ0 ha hSF hsec hvol s has hst hgood x hx ρ hρ hρr
   have hsecs := hsec s has hst
@@ -95,14 +95,14 @@ theorem kl82_selected_volume_O30
         rw [hτ', div_mul_cancel₀ _ hr2.ne']
         ring
       refine hW H top x0 r0 τ' K w s hst
-        (traceRestrict_O30 X (H.activeStage_mono has) (H.activeStage_mono hst))
+        (traceRestrict X (H.activeStage_mono has) (H.activeStage_mono hst))
         hw hr0 hτ'pos (hτ'le.trans hτ0) hs' ?_
         (fun v hsv hvt q hq => hsec v (has.trans hsv) hvt q hq) hvol
         (fun v hsv hvt hv q hq => hgood v (has.trans hsv) hvt hv q hq)
       intro v hsv hvt q hq
       obtain ⟨A, hA⟩ := hSF v (has.trans hsv) hvt q hq
-      exact ⟨traceRestrict_O30 A (H.activeStage_mono has) (H.activeStage_mono hsv),
-        isRmBoundedBy_restrict_O30 has hsv A hA⟩
+      exact ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hsv),
+        isRmBoundedBy_restrict has hsv A hA⟩
     · subst heq
       have hXtop : X.point (H.activeStage s) (H.activeStage_mono has)
           (H.activeStage_mono hst) = x0 := X.endpoint_eq
@@ -114,7 +114,7 @@ theorem kl82_selected_volume_O30
             (X.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst)) r0 := by
           rw [hXtop]; exact hz
         simpa only [inv_pow] using hsecs z hz'
-      have hc := ballVolume_small_of_sec_component_CX11 (H.stageMetric (H.activeStage s) s)
+      have hc := ballVolume_small_of_sec_component (H.stageMetric (H.activeStage s) s)
         (RiemannianMetricComplete.of_compact _) x0 (q := r0⁻¹) (s := r0 / 4) (R := r0)
         (inv_nonneg.mpr hr0.le) (by positivity) (by linarith) hsec0 hvol
       have he : 2 * r0⁻¹ * r0 = (2 : ℝ) := by field_simp
@@ -130,7 +130,7 @@ theorem kl82_selected_volume_O30
       rw [div_le_div_iff₀ (by norm_num) (Real.exp_pos 2)]
       have h3 : 0 ≤ w * (r0 / 4) ^ 3 := by positivity
       nlinarith
-  exact ballVolume_recentre_far_O30 (H.stageMetric (H.activeStage s) s)
+  exact ballVolume_recentre_far (H.stageMetric (H.activeStage s) s)
     (RiemannianMetricComplete.of_compact _) _ x hr0 hρ hρr hx hsecs hquarter
 
 end DifferentialGeometry.RicciFlow.LongTime

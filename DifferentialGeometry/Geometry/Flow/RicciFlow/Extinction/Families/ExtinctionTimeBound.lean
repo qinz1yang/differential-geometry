@@ -1,6 +1,20 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedWidthDini
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparisonRecord
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedWidthDini
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+import DifferentialGeometry.Topology.LoopSpace.Loops
+import DifferentialGeometry.Topology.Manifold.Background
 
 set_option autoImplicit false
 
@@ -46,7 +60,7 @@ theorem isExtinctAtHorizon_of_historyWidth (H : ObservedHistory.{u})
       historyWidth H h0 terminal (historyStageTime H 0) ≤ A)
     (hthr : extinctionThreshold c A < H.horizon) :
     H.IsExtinctAtHorizon :=
-  H.final_empty_of_uniform_records hthr fun terminal =>
+  H.empty_of_uniform_records hthr fun terminal =>
     exists_observedComparisonRecord_of_historyWidth H h0 parameters cutoff terminal hc hA hscalar
       (hinitial terminal) hthr
 
@@ -106,7 +120,7 @@ theorem observe_le_extinctionThreshold_of_nonempty (T : ObservationTower P g) {c
       (Fin.last (T.observe b hb.le).eventCount)).Carrier) :
     b ≤ extinctionThreshold c A :=
   le_of_not_gt fun hlt =>
-    ((T.records_iff_final_empty_of_threshold_lt b hb.le hlt).mp (hrec b hb hlt)).false
+    ((T.records_iff_empty_of_threshold_lt b hb.le hlt).mp (hrec b hb hlt)).false
       hne.some
 
 theorem uniformRecordsAbove_of_scalarLowerBound

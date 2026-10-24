@@ -109,7 +109,6 @@ private lemma wkpNorm_eta_target_le_split
           (d := Module.finrank ℝ E) p i u Ω) hηcwp_meas)
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_partial_eta_mul_le
         (d := Module.finrank ℝ E) hΩ_open hη1 i u)
-
   simp only [hwkp_one]
   have hGrad_LHS_bnd :
       ∑ i : Fin (Module.finrank ℝ E),

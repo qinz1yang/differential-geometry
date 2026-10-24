@@ -24,23 +24,23 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q Dv DvBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Dd DdBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {G R : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set E3}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {G R : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
+  {Sd : SimplexIndex 𝒦 3 → Set E3}
 
 theorem exists_section34_relative_edge_character
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (htor : Section34OuterTorus 𝒦 𝒦' h Q ct Sd)
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hsep : ∀ w w', w ≠ w' →
       Disjoint (h '' simplexBody 𝒦' w.1) (G w' '' Cp w'))
@@ -56,9 +56,9 @@ theorem exists_section34_relative_edge_character
     (hRim : ∀ w, R w '' src (.vertexBall w) = Dv w)
     (hRD : ∀ w e, (w = (ends e).1 ∨ w = (ends e).2) →
       R w '' src (.splitDisk e) = Dd e) :
-    ∃ (σ : Section34VertexIndex 𝒦 𝒦' → ZMod 2)
-      (s : Section34EdgeIndex 𝒦 𝒦' → Section34SimplexIndex 𝒦 3)
-      (K : Section34EdgeIndex 𝒦 𝒦' → M₂ → M₂), ∀ e,
+    ∃ (σ : VertexIndex 𝒦 𝒦' → ZMod 2)
+      (s : EdgeIndex 𝒦 𝒦' → SimplexIndex 𝒦 3)
+      (K : EdgeIndex 𝒦 𝒦' → M₂ → M₂), ∀ e,
       ct (s e) ∈ (plGroupoid 3).maximalAtlas M₂ ∧
       Q (ends e).1 ∪ Q (ends e).2 ⊆ (ct (s e)).source ∧
       IsPLHomeomorphInto 3 (K e) (Dv (ends e).1 ∪ Dv (ends e).2) ∧
@@ -72,21 +72,21 @@ theorem exists_section34_relative_edge_character
       hDv hDvQ hQlf hDnbhd hR hRim
   obtain ⟨-, -, -, hcell, -, -, -, -, hcover, -⟩ := id hframe
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
-  have hcharts (e : Section34EdgeIndex 𝒦 𝒦') :
-      ∃ s : Section34SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
+  have hcharts (e : EdgeIndex 𝒦 𝒦') :
+      ∃ s : SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
         Q (ends e).1 ∪ Q (ends e).2 ⊆ (ct s).source := by
     obtain ⟨s, -, -, -, hc, hcs⟩ :=
       exists_section34Edge_common_chart hframe htor (fun e => (hends e).2.1) e
     exact ⟨s, hc, hcs⟩
   choose s hct hcs using hcharts
-  have hsrcU (w : Section34VertexIndex 𝒦 𝒦') : src (.vertexBall w) ⊆ U :=
+  have hsrcU (w : VertexIndex 𝒦 𝒦') : src (.vertexBall w) ⊆ U :=
     (subset_iUnion src (.vertexBall w)).trans hcover.subset
   have hhcont : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hhinj : InjOn h U := by
     intro x hx y hy hxy
     exact congrArg Subtype.val (hh.injective (show U.domRestrict h ⟨x, hx⟩ =
       U.domRestrict h ⟨y, hy⟩ from hxy))
-  have hpoint (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hpoint (e : EdgeIndex 𝒦 𝒦') :
       ∃ K : M₂ → M₂,
         IsPLHomeomorphInto 3 K (Dv (ends e).1 ∪ Dv (ends e).2) ∧
         K '' (Dv (ends e).1 ∪ Dv (ends e).2) = Dv (ends e).1 ∪ Dv (ends e).2 ∧

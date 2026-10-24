@@ -16,7 +16,7 @@ private theorem addCircle_coe_eq_coe_iff_CPA2 {a b : ℝ} :
   · rintro ⟨m, hm⟩
     exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
-theorem exists_homeo_of_lattice_cover_rays_CPA3 (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
+theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
     (hF : Continuous F) (hFs : Surjective F) (hli : LinearIndependent ℝ ![v₁, v₂])
     (hfib : ∀ y z, F y = F z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂) :
     ∃ h : Torus ≃ₜ Torus, ∀ (a b : ℤ) (s : ℝ),
@@ -84,7 +84,7 @@ theorem exists_homeo_of_lattice_cover_rays_CPA3 (F : TorusPlane → Torus) (v₁
       have h2 := congrArg Prod.snd h
       simp only [Prod.fst_sub, Prod.snd_sub] at h1 h2
       exact Prod.ext ((hψeq _ _).mpr ⟨m, h1⟩) ((hψeq _ _).mpr ⟨n, h2⟩)
-  obtain ⟨h, hh⟩ := exists_homeo_of_same_fibres_CPA2 Q F hQq hF hFs hQfib
+  obtain ⟨h, hh⟩ := exists_homeo_of_same_fibres Q F hQq hF hFs hQfib
   refine ⟨h, fun a b s => ?_⟩
   rw [← hh (s • (a • v₁ + b • v₂))]
   have hLs : L (s • (a • v₁ + b • v₂)) = (s * a, s * b) := by

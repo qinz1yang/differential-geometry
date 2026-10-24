@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
+theorem hlift_Ioo_core {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (K : ObservedHistory.{u})
     {p : CutoffParameters}
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i p)
@@ -58,8 +58,7 @@ theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (Eucli
   have hT0st := stages T0 ⟨hat, htb⟩
   by_cases hnb : ∃ a' : ℝ, a' < t0 ∧ ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ioo a' t0 →
       first ≤ K.activeStage r
-  ·
-    obtain ⟨a', ha', hfa⟩ := hnb
+  · obtain ⟨a', ha', hfa⟩ := hnb
     have hst : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Ioo a' b →
         first ≤ K.activeStage r ∧ K.activeStage r ≤ last := by
       intro r hr
@@ -92,8 +91,8 @@ theorem hlift_Ioo_core_S89 {X : Type*} [TopologicalSpace X] [ChartedSpace (Eucli
               ((i.castSucc_lt_succ.le).trans hj) hl w =
             K.backwardSurvivorMap i.succ last ordered ρ hj hl (φ q) := by
       intro q hq
-      exact exists_extend_survivor_S89 ordered (φ q)
-        (exists_regularCrossing_of_scalar_nonpos_S89 (records i) (hscale i htime) (hrc i htime) _ (hneg htime q hq))
+      exact exists_extend_survivor ordered (φ q)
+        (exists_regularCrossing_of_scalar_nonpos (records i) (hscale i htime) (hrc i htime) _ (hneg htime q hq))
     obtain ⟨p₀, hp₀⟩ := hB
     let φ' : X → K.backwardSurvivorDomain i.castSucc last hord' := fun q =>
       if hq : q ∈ B then Classical.choose (hex q hq)

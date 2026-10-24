@@ -111,7 +111,7 @@ theorem IsCombinatorialManifoldWithBoundary.mem_connectedComponentIn_sdiff_openE
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.section34CompactLinkCondition
     {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))} (hK : K.faces.Finite)
-    (hKm : IsCombinatorialManifoldWithBoundary 3 K) : Section34CompactLinkCondition K := by
+    (hKm : IsCombinatorialManifoldWithBoundary 3 K) : CompactLinkCondition K := by
   intro v hv e he hcard a b ha hb
   have : Finite (SimplicialComplex.geometricLink K {v}).faces :=
     (hK.subset (geometricLink_faces_subset K {v})).to_subtype

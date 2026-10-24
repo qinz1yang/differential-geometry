@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.ExteriorPower
 import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 noncomputable section
 

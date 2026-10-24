@@ -10,6 +10,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import DifferentialGeometry.Topology.Morse.Defs
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 namespace DifferentialGeometry.Topology
 
@@ -173,12 +174,6 @@ theorem smoothTransition_deriv_pos {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     positivity
   positivity
 
-theorem smoothTransition_strictMonoOn : StrictMonoOn Real.smoothTransition (Icc 0 1) := by
-  refine strictMonoOn_of_deriv_pos (convex_Icc 0 1)
-    Real.smoothTransition.continuous.continuousOn fun x hx => ?_
-  rw [interior_Icc] at hx
-  exact smoothTransition_deriv_pos hx.1 hx.2
-
 theorem smoothTransition_half : Real.smoothTransition (1 / 2) = 1 / 2 := by
   unfold Real.smoothTransition
   have : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
@@ -221,7 +216,7 @@ theorem diskProfile_lt_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t < 1 /
   have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
   have key : diskProfile R t < 1 / 2 ↔ (3 / 2 * R - t) / R < 1 / 2 := by
     conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
+    exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
   rw [key, div_lt_iff₀ hR]
   constructor <;> intro h <;> linarith
 
@@ -241,7 +236,7 @@ theorem half_lt_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 < diskProfile R
   have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
   have key : 1 / 2 < diskProfile R t ↔ 1 / 2 < (3 / 2 * R - t) / R := by
     conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
+    exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
   rw [key, lt_div_iff₀ hR]
   constructor <;> intro h <;> linarith
 

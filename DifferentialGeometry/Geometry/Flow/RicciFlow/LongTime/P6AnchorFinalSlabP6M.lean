@@ -75,7 +75,7 @@ private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
   rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
-theorem tested_kappa_window_final_P6M (K : RetainedCoreHistory.{u})
+theorem tested_kappa_window (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -131,7 +131,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hnc_window_final_P6M
+theorem hnc_window
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -184,7 +184,7 @@ theorem hnc_window_final_P6M
   intro Rad B
   filter_upwards [hkappa (max Rad 1) (max B 1) (by positivity) (by positivity)] with n hn
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hsingle := (K n).tested_kappa_window_final_P6M (hfin n) (G n) (hG n) (htl n) (σ n) (hσ n)
+  have hsingle := (K n).tested_kappa_window (hfin n) (G n) (hG n) (htl n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n) hκ.le hn
   have hU : ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
@@ -192,7 +192,7 @@ theorem hnc_window_final_P6M
     intro z hz
     rw [← hRn n] at hz
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hz
-  have hbridge := (K n).tested_noncollapse_final_P6M (hfin n) (a := t n - max B 1 / R n)
+  have hbridge := (K n).tested_noncollapse (hfin n) (a := t n - max B 1 / R n)
     (t := t n) (ρ := ρnc n)
     (riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))))
@@ -206,7 +206,7 @@ theorem hnc_window_final_P6M
   have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
   linarith
 
-theorem hW_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem exists_spatialCanonicalWitness_of_canonical_control_terminal {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -262,7 +262,7 @@ theorem hW_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (y n) hxx (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_P6N
+  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection
     (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
   have hsc := (K n).scalar_final_fs_P6M (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx
   have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
@@ -270,7 +270,7 @@ theorem hW_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rw [hσ n] at hw
   exact hw
 
-theorem hgrad_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
+theorem hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -336,7 +336,7 @@ theorem hgrad_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w
@@ -366,7 +366,7 @@ theorem hgrad_final_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
     rw [← hRn n] at hBv
     have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
     linarith
-  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces_P6N (haT n)
+  have hL9 := (K n).toHistory.hasSpatialCanonicalTimeControl_on_window_traces (haT n)
     (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hsc.1 hw hd
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx

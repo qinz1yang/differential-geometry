@@ -289,7 +289,7 @@ private lemma summand_wtwokTwoNorm_le_unconditional
         (eigenvectorSmooth (I := I) (M := M) g r s i)
       ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ (2 * k + 1)) := by
     have h := hC_bound i
-    rw [h_vec_norm, ENNReal.ofReal_one, mul_one] at h
+    rw [h_vec_norm, _root_.ENNReal.ofReal_one, mul_one] at h
     exact h
   exact mul_le_mul_of_nonneg_left h_bd (zero_le)
 

@@ -281,7 +281,7 @@ theorem ball_subset_roundNormalDiffeomorph_source
       (roundNormalDiffeomorph p).source := by
   intro x hx
   apply (roundNormalChart p).ball_subset
-  apply Metric.ball_subset_ball (show roundNormalRadius p ≤ (roundNormalChart p).radius from ?_) hx
+  apply _root_.Metric.ball_subset_ball (show roundNormalRadius p ≤ (roundNormalChart p).radius from ?_) hx
   dsimp only [roundNormalRadius]
   linarith [(roundNormalChart p).radius_pos]
 

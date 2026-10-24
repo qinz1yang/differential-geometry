@@ -78,7 +78,7 @@ private theorem normalizedGradientRicciSoliton_potential_eq_one_of_compact_of_fi
         simp only [hlap x, mul_zero]] at hgreen
     simpa using hgreen
   have henergyIntegrable : Integrable (normGradSqFun (I := I) g f) mu :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (normGradSqFun_continuous (I := I) g f.contMDiff)
         (HasCompactSupport.of_compactSpace _)
   have hae : normGradSqFun (I := I) g f =ᵐ[mu] 0 :=

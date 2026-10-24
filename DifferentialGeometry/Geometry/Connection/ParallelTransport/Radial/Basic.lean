@@ -2490,7 +2490,7 @@ private lemma radialTransportODE_contDiffOn (g : SmoothRiemannianMetric I M) (p 
           chartCurve (I := I) p
             (fun t : ℝ => expMap (I := I) g p (show TangentSpace I p from t • q.2)) q.1)
         ((Ioo (-1 : ℝ) 1) ×ˢ (ball (0 : E) ρ)) :=
-      h1.mono (Set.prod_mono (le_refl _) (Metric.ball_subset_ball hρ₁_le))
+      h1.mono (Set.prod_mono (le_refl _) (_root_.Metric.ball_subset_ball hρ₁_le))
     have hmap : MapsTo (fun q : ℝ × E × E => (q.1, q.2.1)) U
         ((Ioo (-1 : ℝ) 1) ×ˢ (ball (0 : E) ρ)) := by
       intro q hq
@@ -2503,7 +2503,7 @@ private lemma radialTransportODE_contDiffOn (g : SmoothRiemannianMetric I M) (p 
           deriv (chartCurve (I := I) p
             (fun t : ℝ => expMap (I := I) g p (show TangentSpace I p from t • q.2))) q.1)
         ((Ioo (-1 : ℝ) 1) ×ˢ (ball (0 : E) ρ)) :=
-      h2.mono (Set.prod_mono (le_refl _) (Metric.ball_subset_ball hρ₂_le))
+      h2.mono (Set.prod_mono (le_refl _) (_root_.Metric.ball_subset_ball hρ₂_le))
     have hmap : MapsTo (fun q : ℝ × E × E => (q.1, q.2.1)) U
         ((Ioo (-1 : ℝ) 1) ×ˢ (ball (0 : E) ρ)) := by
       intro q hq

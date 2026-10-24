@@ -8,20 +8,20 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def rimPolar_GRIM (κ : ℝ) (p : Circle × ℝ) : EuclideanSpace ℝ (Fin 2) :=
+def rimPolar (κ : ℝ) (p : Circle × ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (1 + p.2 / κ) • planeOfCircle p.1
 
-def rimPolarInv_GRIM (κ : ℝ) (z : EuclideanSpace ℝ (Fin 2)) : Circle × ℝ :=
+def rimPolarInv (κ : ℝ) (z : EuclideanSpace ℝ (Fin 2)) : Circle × ℝ :=
   (unitOf (Complex.orthonormalBasisOneI.repr.symm z), κ * (‖z‖ - 1))
 
-theorem norm_rimPolar_GRIM {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} (hp : -κ < p.2) :
-    ‖rimPolar_GRIM κ p‖ = 1 + p.2 / κ := by
+theorem norm_rimPolar {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} (hp : -κ < p.2) :
+    ‖rimPolar κ p‖ = 1 + p.2 / κ := by
   have hpos : 0 < 1 + p.2 / κ := by
     have : -1 < p.2 / κ := by rw [lt_div_iff₀ hκ]; linarith
     linarith
-  unfold rimPolar_GRIM
+  unfold rimPolar
   rw [norm_smul, Real.norm_of_nonneg hpos.le]
   have h1 : ‖planeOfCircle p.1‖ = 1 := by
     unfold planeOfCircle
@@ -29,8 +29,8 @@ theorem norm_rimPolar_GRIM {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} (hp : -
     exact Circle.norm_coe p.1
   rw [h1, mul_one]
 
-theorem rimPolarInv_rimPolar_GRIM {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} (hp : -κ < p.2) :
-    rimPolarInv_GRIM κ (rimPolar_GRIM κ p) = p := by
+theorem rimPolarInv_rimPolar {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} (hp : -κ < p.2) :
+    rimPolarInv κ (rimPolar κ p) = p := by
   have hpos : 0 < 1 + p.2 / κ := by
     have : -1 < p.2 / κ := by rw [lt_div_iff₀ hκ]; linarith
     linarith
@@ -38,13 +38,13 @@ theorem rimPolarInv_rimPolar_GRIM {κ : ℝ} (hκ : 0 < κ) {p : Circle × ℝ} 
   · change unitOf (Complex.orthonormalBasisOneI.repr.symm ((1 + p.2 / κ) • planeOfCircle p.1)) = p.1
     simp only [planeOfCircle, map_smul, LinearIsometryEquiv.symm_apply_apply]
     exact unitOf_smul hpos p.1
-  · change κ * (‖rimPolar_GRIM κ p‖ - 1) = p.2
-    rw [norm_rimPolar_GRIM hκ hp]
+  · change κ * (‖rimPolar κ p‖ - 1) = p.2
+    rw [norm_rimPolar hκ hp]
     field_simp
     ring
 
-theorem contMDiff_rimPolar_GRIM (κ : ℝ) :
-    ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ (rimPolar_GRIM κ) := by
+theorem contMDiff_rimPolar (κ : ℝ) :
+    ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ (rimPolar κ) := by
   have ht : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
       (fun p : Circle × ℝ => planeOfCircle p.1) :=
     Complex.orthonormalBasisOneI.repr.contDiff.contMDiff.comp
@@ -53,8 +53,8 @@ theorem contMDiff_rimPolar_GRIM (κ : ℝ) :
     (contMDiff_const.add (contMDiff_snd.div_const κ))
   exact hr.smul ht
 
-theorem contMDiffOn_rimPolarInv_GRIM (κ : ℝ) :
-    ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ (rimPolarInv_GRIM κ)
+theorem contMDiffOn_rimPolarInv (κ : ℝ) :
+    ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ (rimPolarInv κ)
       {z | z ≠ 0} := by
   have hu : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡 1) ∞
       (fun z : EuclideanSpace ℝ (Fin 2) => unitOf (Complex.orthonormalBasisOneI.repr.symm z))
@@ -76,35 +76,35 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
 
 open Classical in
-def flowExt_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U) (q : ℝ × Y) : Y :=
+def flowExt {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U) (q : ℝ × Y) : Y :=
   if h : q.2 ∈ U then (Fl q.1 ⟨q.2, h⟩ : Y) else q.2
 
-theorem flowExt_of_mem_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U) {s : ℝ}
-    {y : Y} (hy : y ∈ U) : flowExt_GRIM Fl (s, y) = (Fl s ⟨y, hy⟩ : Y) := by
-  simp [flowExt_GRIM, hy]
+theorem flowExt_of_mem {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U) {s : ℝ}
+    {y : Y} (hy : y ∈ U) : flowExt Fl (s, y) = (Fl s ⟨y, hy⟩ : Y) := by
+  simp [flowExt, hy]
 
-theorem contMDiffOn_flowExt_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
+theorem contMDiffOn_flowExt {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (flowExt_GRIM Fl) (univ ×ˢ (U : Set Y)) := by
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (flowExt Fl) (univ ×ˢ (U : Set Y)) := by
   intro q hq
   let V : TopologicalSpace.Opens (ℝ × Y) := ⟨univ ×ˢ (U : Set Y), isOpen_univ.prod U.isOpen⟩
   let φ : V → ℝ × U := fun x => (x.1.1, ⟨x.1.2, x.2.2⟩)
   have hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ φ := by
     refine (contMDiff_fst.comp contMDiff_subtype_val).prodMk ?_
     exact (ContMDiff.subtypeVal_comp_iff U _).mp (contMDiff_snd.comp contMDiff_subtype_val)
-  have hsub : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ (fun x : V => flowExt_GRIM Fl x) ⟨q, hq⟩ := by
+  have hsub : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ (fun x : V => flowExt Fl x) ⟨q, hq⟩ := by
     have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
         (fun x : V => ((fun q : ℝ × U => Fl q.1 q.2) (φ x) : Y)) ⟨q, hq⟩ :=
       (contMDiff_subtype_val.comp (hFl.comp hφ)) _
     refine h1.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_)
-    exact flowExt_of_mem_GRIM Fl x.2.2
+    exact flowExt_of_mem Fl x.2.2
   exact (contMDiffAt_subtype_iff.mp hsub).contMDiffWithinAt
 
-def rimParam_GRIM {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
+def rimParam {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (C : EuclideanSpace ℝ (Fin 2) → Y) (κ : ℝ) (p : Circle × (ℝ × ℝ)) : Y :=
-  flowExt_GRIM Fl (p.2.2, C (rimPolar_GRIM κ (p.1, p.2.1)))
+  flowExt Fl (p.2.2, C (rimPolar κ (p.1, p.2.1)))
 
-theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P)
+theorem rimParam_props {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P)
     {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
     (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) {a₀ b₀ r' : ℝ}
     (hFlP : ∀ z : U, P z = 0 → -r' ≤ B z → ∀ t ∈ Ioo a₀ b₀, P (Fl t z) = t)
@@ -114,42 +114,42 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
     (hCimm : ∀ z, |‖z‖ - 1| < δ → Injective (mfderiv (𝓡 2) I C z))
     (hCP : ∀ z, |‖z‖ - 1| < δ → P (C z) = 0 ∧ B (C z) = κ * (1 - ‖z‖))
     (hCU : ∀ z, |‖z‖ - 1| < δ → C z ∈ U) :
-    ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞ (rimParam_GRIM Fl C κ)
+    ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞ (rimParam Fl C κ)
         {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} ∧
-      InjOn (rimParam_GRIM Fl C κ) {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} ∧
+      InjOn (rimParam Fl C κ) {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} ∧
       (∀ p : Circle × (ℝ × ℝ), |p.2.1| < κ * δ → p.2.2 ∈ Ioo a₀ b₀ →
-        Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam_GRIM Fl C κ) p)) ∧
+        Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam Fl C κ) p)) ∧
       (∀ p : Circle × (ℝ × ℝ), |p.2.1| < κ * δ → p.2.2 ∈ Ioo a₀ b₀ →
-        P (rimParam_GRIM Fl C κ p) = p.2.2 ∧ B (rimParam_GRIM Fl C κ p) = -p.2.1) := by
-  have hann : ∀ p : Circle × ℝ, |p.2| < κ * δ → |‖rimPolar_GRIM κ p‖ - 1| < δ := by
+        P (rimParam Fl C κ p) = p.2.2 ∧ B (rimParam Fl C κ p) = -p.2.1) := by
+  have hann : ∀ p : Circle × ℝ, |p.2| < κ * δ → |‖rimPolar κ p‖ - 1| < δ := by
     intro p hp
     have hX : -κ < p.2 := by
       have := (abs_lt.mp hp).1
       nlinarith
-    rw [norm_rimPolar_GRIM hκ hX, add_sub_cancel_left, abs_div, abs_of_pos hκ,
+    rw [norm_rimPolar hκ hX, add_sub_cancel_left, abs_div, abs_of_pos hκ,
       div_lt_iff₀ hκ]
     linarith
-  have hBC : ∀ p : Circle × ℝ, |p.2| < κ * δ → B (C (rimPolar_GRIM κ p)) = -p.2 := by
+  have hBC : ∀ p : Circle × ℝ, |p.2| < κ * δ → B (C (rimPolar κ p)) = -p.2 := by
     intro p hp
     have hX : -κ < p.2 := by
       have := (abs_lt.mp hp).1
       nlinarith
-    rw [(hCP _ (hann p hp)).2, norm_rimPolar_GRIM hκ hX]
+    rw [(hCP _ (hann p hp)).2, norm_rimPolar hκ hX]
     field_simp
     ring
   have hval : ∀ p : Circle × (ℝ × ℝ), |p.2.1| < κ * δ → p.2.2 ∈ Ioo a₀ b₀ →
-      P (rimParam_GRIM Fl C κ p) = p.2.2 ∧ B (rimParam_GRIM Fl C κ p) = -p.2.1 := by
+      P (rimParam Fl C κ p) = p.2.2 ∧ B (rimParam Fl C κ p) = -p.2.1 := by
     intro p hp hs
     have hU := hCU _ (hann (p.1, p.2.1) hp)
     have hB := hBC (p.1, p.2.1) hp
-    unfold rimParam_GRIM
-    rw [flowExt_of_mem_GRIM Fl hU]
-    have habs : |B (C (rimPolar_GRIM κ (p.1, p.2.1)))| < r' := by
+    unfold rimParam
+    rw [flowExt_of_mem Fl hU]
+    have habs : |B (C (rimPolar κ (p.1, p.2.1)))| < r' := by
       rw [hB, abs_neg]
       exact lt_of_lt_of_le hp hδr
     refine ⟨hFlP ⟨_, hU⟩ (hCP _ (hann (p.1, p.2.1) hp)).1 ?_ p.2.2 hs, ?_⟩
     · have := (abs_lt.mp habs).1
-      change -r' ≤ B (C (rimPolar_GRIM κ (p.1, p.2.1)))
+      change -r' ≤ B (C (rimPolar κ (p.1, p.2.1)))
       linarith
     · rw [hFlB ⟨_, hU⟩ p.2.2 habs]
       exact hB
@@ -157,10 +157,10 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
   have hΩopen : IsOpen {p : Circle × (ℝ × ℝ) | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} :=
     (isOpen_lt (continuous_abs.comp (continuous_fst.comp continuous_snd)) continuous_const).inter
       (isOpen_Ioo.preimage (continuous_snd.comp continuous_snd))
-  have hsmooth : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞ (rimParam_GRIM Fl C κ)
+  have hsmooth : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞ (rimParam Fl C κ)
       {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} := by
     have hK : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun p : Circle × (ℝ × ℝ) => (p.2.2, C (rimPolar_GRIM κ (p.1, p.2.1))))
+        (fun p : Circle × (ℝ × ℝ) => (p.2.2, C (rimPolar κ (p.1, p.2.1))))
         {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} := by
       have h1 : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, ℝ) ∞
           (fun p : Circle × (ℝ × ℝ) => p.2.2) :=
@@ -169,22 +169,21 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
           (fun p : Circle × (ℝ × ℝ) => (p.1, p.2.1)) :=
         contMDiff_fst.prodMk ((contDiff_fst.contMDiff).comp contMDiff_snd)
       have h3 : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞
-          (fun p : Circle × (ℝ × ℝ) => C (rimPolar_GRIM κ (p.1, p.2.1)))
+          (fun p : Circle × (ℝ × ℝ) => C (rimPolar κ (p.1, p.2.1)))
           {p | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} :=
-        hC.comp ((contMDiff_rimPolar_GRIM κ).comp h2).contMDiffOn
+        hC.comp ((contMDiff_rimPolar κ).comp h2).contMDiffOn
           (fun p hp => hann (p.1, p.2.1) hp.1)
       exact h1.contMDiffOn.prodMk h3
-    exact (contMDiffOn_flowExt_GRIM Fl hFl).comp hK
+    exact (contMDiffOn_flowExt Fl hFl).comp hK
       (fun p hp => ⟨mem_univ _, hCU _ (hann (p.1, p.2.1) hp.1)⟩)
   refine ⟨hsmooth, ?_, ?_, hval⟩
-  ·
-    intro p hp p' hp' h
+  · intro p hp p' hp' h
     have hs : p.2.2 = p'.2.2 := by
       rw [← (hval p hp.1 hp.2).1, ← (hval p' hp'.1 hp'.2).1, h]
     have hU := hCU _ (hann (p.1, p.2.1) hp.1)
     have hU' := hCU _ (hann (p'.1, p'.2.1) hp'.1)
-    unfold rimParam_GRIM at h
-    rw [flowExt_of_mem_GRIM Fl hU, flowExt_of_mem_GRIM Fl hU', hs] at h
+    unfold rimParam at h
+    rw [flowExt_of_mem Fl hU, flowExt_of_mem Fl hU', hs] at h
     have h1 := congrArg Subtype.val ((Fl p'.2.2).injective (Subtype.ext h))
     have h2 := hCinj (hann (p.1, p.2.1) hp.1) (hann (p'.1, p'.2.1) hp'.1) h1
     have hX : -κ < p.2.1 := by
@@ -193,26 +192,25 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
     have hX' : -κ < p'.2.1 := by
       have := (abs_lt.mp hp'.1).1
       nlinarith
-    have h3 := congrArg (rimPolarInv_GRIM κ) h2
-    rw [rimPolarInv_rimPolar_GRIM hκ hX, rimPolarInv_rimPolar_GRIM hκ hX'] at h3
+    have h3 := congrArg (rimPolarInv κ) h2
+    rw [rimPolarInv_rimPolar hκ hX, rimPolarInv_rimPolar hκ hX'] at h3
     have e1 : p.1 = p'.1 := (Prod.mk.inj h3).1
     have e2 : p.2.1 = p'.2.1 := (Prod.mk.inj h3).2
     exact Prod.ext e1 (Prod.ext e2 hs)
-  ·
-    intro p hp hs
+  · intro p hp hs
     rw [injective_iff_map_eq_zero]
     intro v hv
     have hpΩ : p ∈ {p : Circle × (ℝ × ℝ) | |p.2.1| < κ * δ ∧ p.2.2 ∈ Ioo a₀ b₀} := ⟨hp, hs⟩
-    have hFd : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam_GRIM Fl C κ) p :=
+    have hFd : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam Fl C κ) p :=
       (hsmooth.contMDiffAt (hΩopen.mem_nhds hpΩ)).mdifferentiableAt hn
-    have hPd : MDifferentiableAt I 𝓘(ℝ, ℝ) P (rimParam_GRIM Fl C κ p) := (hP _).mdifferentiableAt hn
-    have hev : P ∘ rimParam_GRIM Fl C κ =ᶠ[𝓝 p] fun q : Circle × (ℝ × ℝ) => q.2.2 := by
+    have hPd : MDifferentiableAt I 𝓘(ℝ, ℝ) P (rimParam Fl C κ p) := (hP _).mdifferentiableAt hn
+    have hev : P ∘ rimParam Fl C κ =ᶠ[𝓝 p] fun q : Circle × (ℝ × ℝ) => q.2.2 := by
       filter_upwards [hΩopen.mem_nhds hpΩ] with q hq
       exact (hval q hq.1 hq.2).1
     have hs2 : v.2.2 = 0 := by
-      have h1 : mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, ℝ) (P ∘ rimParam_GRIM Fl C κ) p v = 0 := by
+      have h1 : mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, ℝ) (P ∘ rimParam Fl C κ) p v = 0 := by
         rw [mfderiv_comp p hPd hFd]
-        change mfderiv I 𝓘(ℝ, ℝ) P _ (mfderiv _ I (rimParam_GRIM Fl C κ) p v) = 0
+        change mfderiv I 𝓘(ℝ, ℝ) P _ (mfderiv _ I (rimParam Fl C κ) p v) = 0
         rw [hv, map_zero]
       rw [hev.mfderiv_eq] at h1
       have hsnd2 : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (Prod.snd : ℝ × ℝ → ℝ) p.2 :=
@@ -245,63 +243,63 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
     have hU₀ := hCU _ hz₀
     have hannOpen : IsOpen {z : EuclideanSpace ℝ (Fin 2) | |‖z‖ - 1| < δ} :=
       isOpen_lt (continuous_abs.comp (continuous_norm.sub continuous_const)) continuous_const
-    let fs : Y → Y := fun y => flowExt_GRIM Fl (p.2.2, y)
+    let fs : Y → Y := fun y => flowExt Fl (p.2.2, y)
     have hfsOn : ContMDiffOn I I ∞ fs (U : Set Y) :=
-      (contMDiffOn_flowExt_GRIM Fl hFl).comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn
+      (contMDiffOn_flowExt Fl hFl).comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn
         (fun y hy => ⟨mem_univ _, hy⟩)
-    have hfsd : MDifferentiableAt I I fs (C (rimPolar_GRIM κ (p.1, p.2.1))) :=
+    have hfsd : MDifferentiableAt I I fs (C (rimPolar κ (p.1, p.2.1))) :=
       (hfsOn.contMDiffAt (U.isOpen.mem_nhds hU₀)).mdifferentiableAt hn
-    have hfsinj : Injective (mfderiv I I fs (C (rimPolar_GRIM κ (p.1, p.2.1)))) := by
+    have hfsinj : Injective (mfderiv I I fs (C (rimPolar κ (p.1, p.2.1)))) := by
       have hres := DifferentialGeometry.mfderiv_restrict_open (I := I) (J := I) fs U
-        ⟨C (rimPolar_GRIM κ (p.1, p.2.1)), hU₀⟩
+        ⟨C (rimPolar κ (p.1, p.2.1)), hU₀⟩
       rw [← hres]
       have heq : (fun y : U => fs y) = (Subtype.val : U → Y) ∘ (Fl p.2.2) :=
-        funext fun y => flowExt_of_mem_GRIM Fl y.2
+        funext fun y => flowExt_of_mem Fl y.2
       rw [heq, mfderiv_comp _ ((contMDiff_subtype_val _).mdifferentiableAt hn)
         (((Fl p.2.2).contMDiff _).mdifferentiableAt hn), DifferentialGeometry.mfderiv_subtype_val]
       intro a b hab
       apply (((Fl p.2.2).isLocalDiffeomorph _).mfderivToContinuousLinearEquiv hn).injective
       exact hab
-    have hCd : MDifferentiableAt (𝓡 2) I C (rimPolar_GRIM κ (p.1, p.2.1)) :=
+    have hCd : MDifferentiableAt (𝓡 2) I C (rimPolar κ (p.1, p.2.1)) :=
       (hC.contMDiffAt (hannOpen.mem_nhds hz₀)).mdifferentiableAt hn
     have hpold : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
-        (rimPolar_GRIM κ) (p.1, p.2.1) := (contMDiff_rimPolar_GRIM κ _).mdifferentiableAt hn
+        (rimPolar κ) (p.1, p.2.1) := (contMDiff_rimPolar κ _).mdifferentiableAt hn
     have hpolinj : Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
-        (rimPolar_GRIM κ) (p.1, p.2.1)) := by
-      have hne : rimPolar_GRIM κ (p.1, p.2.1) ≠ 0 := by
+        (rimPolar κ) (p.1, p.2.1)) := by
+      have hne : rimPolar κ (p.1, p.2.1) ≠ 0 := by
         intro h0
-        have h1 := norm_rimPolar_GRIM hκ (p := (p.1, p.2.1)) hq₀X
+        have h1 := norm_rimPolar hκ (p := (p.1, p.2.1)) hq₀X
         rw [h0, norm_zero] at h1
         have : -1 < p.2.1 / κ := by rw [lt_div_iff₀ hκ]; linarith
         change (0 : ℝ) = 1 + p.2.1 / κ at h1
         linarith
       have hinvd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
-          (rimPolarInv_GRIM κ) (rimPolar_GRIM κ (p.1, p.2.1)) :=
-        ((contMDiffOn_rimPolarInv_GRIM κ).contMDiffAt (isOpen_ne.mem_nhds hne)).mdifferentiableAt hn
-      have hev : rimPolarInv_GRIM κ ∘ rimPolar_GRIM κ =ᶠ[𝓝 (p.1, p.2.1)] id := by
+          (rimPolarInv κ) (rimPolar κ (p.1, p.2.1)) :=
+        ((contMDiffOn_rimPolarInv κ).contMDiffAt (isOpen_ne.mem_nhds hne)).mdifferentiableAt hn
+      have hev : rimPolarInv κ ∘ rimPolar κ =ᶠ[𝓝 (p.1, p.2.1)] id := by
         have hopen : IsOpen {q : Circle × ℝ | -κ < q.2} := isOpen_lt continuous_const continuous_snd
         filter_upwards [hopen.mem_nhds hq₀X] with q hq
-        exact rimPolarInv_rimPolar_GRIM hκ hq
+        exact rimPolarInv_rimPolar hκ hq
       have hid : mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
-          (rimPolarInv_GRIM κ ∘ rimPolar_GRIM κ) (p.1, p.2.1) = ContinuousLinearMap.id ℝ _ := by
+          (rimPolarInv κ ∘ rimPolar κ) (p.1, p.2.1) = ContinuousLinearMap.id ℝ _ := by
         rw [hev.mfderiv_eq, mfderiv_id]
         ext v
         rfl
       rw [mfderiv_comp (p.1, p.2.1) hinvd hpold] at hid
       intro a b hab
       have h1 := congrArg (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
-        (rimPolarInv_GRIM κ) (rimPolar_GRIM κ (p.1, p.2.1))) hab
+        (rimPolarInv κ) (rimPolar κ (p.1, p.2.1))) hab
       have h2 : ∀ x, mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
-          (rimPolarInv_GRIM κ) (rimPolar_GRIM κ (p.1, p.2.1))
-          (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (rimPolar_GRIM κ)
+          (rimPolarInv κ) (rimPolar κ (p.1, p.2.1))
+          (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (rimPolar κ)
             (p.1, p.2.1) x) = x := fun x => congrArg (fun F => F x) hid
       rw [h2, h2] at h1
       exact h1
-    have hcompF : rimParam_GRIM Fl C κ ∘ ι = fs ∘ C ∘ rimPolar_GRIM κ := rfl
-    have hd : mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) I (rimParam_GRIM Fl C κ ∘ ι) (p.1, p.2.1)
+    have hcompF : rimParam Fl C κ ∘ ι = fs ∘ C ∘ rimPolar κ := rfl
+    have hd : mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) I (rimParam Fl C κ ∘ ι) (p.1, p.2.1)
         (v.1, v.2.1) = 0 := by
       rw [mfderiv_comp (p.1, p.2.1) hFd hιD.mdifferentiableAt]
-      change mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam_GRIM Fl C κ) p
+      change mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam Fl C κ) p
         (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ι (p.1, p.2.1) (v.1, v.2.1)) = 0
       rw [hιv, hv]
     rw [hcompF, mfderiv_comp (p.1, p.2.1) hfsd (hCd.comp (p.1, p.2.1) hpold),
@@ -316,4 +314,4 @@ theorem rimParam_props_GRIM {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) �
 
 end Flow
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

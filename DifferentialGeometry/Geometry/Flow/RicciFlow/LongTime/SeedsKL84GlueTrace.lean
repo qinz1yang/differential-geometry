@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sectional_of_traced_O12 {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
+theorem sectional_of_traced {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt u).Carrier} {ρ τ K : ℝ} (h : H.isTracedRegion u p ρ τ K) (hK : 0 ≤ K) :
     ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) p ρ,
       SectionalBoundedBelowAt (H.stageMetric (H.activeStage u) u) q (-K) := by
@@ -30,7 +30,7 @@ theorem sectional_of_traced_O12 {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.h
   calc Real.sqrt _ ≤ Real.sqrt (K ^ 2) := Real.sqrt_le_sqrt h1
     _ = K := Real.sqrt_sq hK
 
-theorem kl82_inputs_of_traced_family_O12 {H : ObservedHistory.{u}}
+theorem inputs_of_traced_family {H : ObservedHistory.{u}}
     {top a : Icc (0 : ℝ) H.horizon} {hat : a ≤ top} {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {ρ τ K r1 : ℝ} (hK : 0 ≤ K) (hr1 : r1 ≤ ρ) (hKr : K ≤ (r1 ^ 2)⁻¹)
@@ -51,7 +51,7 @@ theorem kl82_inputs_of_traced_family_O12 {H : ObservedHistory.{u}}
       (X.point (H.activeStage u) (H.activeStage_mono (hav.trans hvu))
         (H.activeStage_mono hut)) ρ :=
     riemannianBallOf_mono _ _ hr1 hq
-  refine ⟨?_, (sectional_of_traced_O12 hTFu hK q hq').mono (neg_le_neg hKr)⟩
+  refine ⟨?_, (sectional_of_traced hTFu hK q hq').mono (neg_le_neg hKr)⟩
   obtain ⟨_, _, b, hbu, hbeq, htr⟩ := hTFu
   obtain ⟨A, hA⟩ := htr q hq'
   have hut' : (u : ℝ) ≤ top := hut

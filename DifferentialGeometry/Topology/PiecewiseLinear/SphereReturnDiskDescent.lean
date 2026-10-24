@@ -37,7 +37,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Classical in
-theorem IsPLSphere.exists_clean_return_subdisk
+theorem IsPLSphere.exists_return_subdisk
     {S : Set E} (hS : IsPLSphere 2 S) {ι : Type*} (F : ι → Set E) (i₀ : ι)
     {B₀ R₀ D₀ : Set E} {q₀ : (Fin 3 → ℝ) → E} {β₀ δ₀ : ℝ → E}
     (hβ₀ : IsPLHomeomorphOn β₀ (Icc 0 1) B₀) (hBF₀ : B₀ ⊆ F i₀)

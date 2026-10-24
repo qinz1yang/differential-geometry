@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Orientation.Deck
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Deck
 import DifferentialGeometry.Topology.FiberBundle.Compact
 import DifferentialGeometry.Topology.Manifold.OrientationCover
 

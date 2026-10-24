@@ -542,7 +542,7 @@ private lemma eigenvectorChartComponentFun_eLpNorm_le_uniform_unconditional :
           ≤ ENNReal.ofReal C *
             eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   refine ⟨1, by norm_num, fun i => ?_⟩
-  rw [ENNReal.ofReal_one, one_mul]
+  rw [_root_.ENNReal.ofReal_one, one_mul]
   change eigenvectorChartComponentELpNorm (I := I) (M := M) g r s i α P₀ ≤
     eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
   exact eigenvectorChartComponentELpNorm_le_rhsELpControl (I := I) (M := M)

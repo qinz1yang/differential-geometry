@@ -15,7 +15,7 @@ section InfDist
 
 variable {X : Type u} {X' : Type u'} [PseudoMetricSpace X] [PseudoMetricSpace X']
 
-theorem infDist_le_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
+theorem infDist_le_of_local_match {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
     (hS : infDist x S < r) (hne : S.Nonempty)
     (h : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y) :
     infDist x' S' ≤ infDist x S := by
@@ -26,13 +26,13 @@ theorem infDist_le_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set 
     _ = dist x y := hd
     _ < c := hxy.trans_le (min_le_left _ _)
 
-theorem infDist_eq_of_local_match_BDRY5 {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
+theorem infDist_eq_of_local_match {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
     (hS : infDist x S < r) (hS' : infDist x' S' < r) (hne : S.Nonempty) (hne' : S'.Nonempty)
     (h₁ : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y)
     (h₂ : ∀ y' ∈ S', dist x' y' < r → ∃ y ∈ S, dist x y = dist x' y') :
     infDist x S = infDist x' S' :=
-  le_antisymm (infDist_le_of_local_match_BDRY5 hS' hne' h₂)
-    (infDist_le_of_local_match_BDRY5 hS hne h₁)
+  le_antisymm (infDist_le_of_local_match hS' hne' h₂)
+    (infDist_le_of_local_match hS hne h₁)
 
 end InfDist
 
@@ -40,13 +40,13 @@ section EdgeLocality
 
 variable {X : Type u} {X' : Type u'} [MetricSpace X] [MetricSpace X']
 
-theorem isEdgePoint_of_ballIsometry_BDRY5 (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
+theorem isEdgePoint_of_ballIsometry (φ : X' → X) {p' : X'} {p : X} (hp : φ p' = p) {R : ℝ}
     (hdist : ∀ x ∈ ball p' R, ∀ y ∈ ball p' R, dist (φ x) (φ y) = dist x y)
     (honto : ball p R ⊆ φ '' ball p' R) {Δ β σ : ℝ} (hβR : β⁻¹ ≤ R)
     (h : isEdgePoint.{u, v} p Δ β σ) : isEdgePoint.{u', v} p' Δ β σ := by
   obtain ⟨Y, mY, q, C, hC, hlen, ⟨F⟩, hG⟩ := h
-  obtain ⟨hd, ho⟩ := ballIsometry_mono_BDRY1 φ hp hβR hdist honto
-  exact ⟨Y, mY, q, C, hC, hlen, ⟨F.pullback_BDRY1 φ hp hd ho⟩, hG⟩
+  obtain ⟨hd, ho⟩ := ballIsometry_mono φ hp hβR hdist honto
+  exact ⟨Y, mY, q, C, hC, hlen, ⟨F.pullback φ hp hd ho⟩, hG⟩
 
 end EdgeLocality
 
@@ -54,7 +54,7 @@ section Scaled
 
 variable {M : Type u} {M' : Type u'}
 
-theorem isEdgePoint_rescale_iff_of_ballIsometry_BDRY5 (m : MetricSpace M) (m' : MetricSpace M')
+theorem isEdgePoint_rescale_iff_of_ballIsometry (m : MetricSpace M) (m' : MetricSpace M')
     (φ : M' → M) {p' : M'} {p : M} (hp : φ p' = p) {c c' : ℝ} (hc : 0 < c) (hc' : 0 < c')
     (hcc : c' = c) {R : ℝ} (hR : 0 < R)
     (hdist : ∀ x ∈ @ball M' m'.toPseudoMetricSpace p' (R * c),
@@ -70,10 +70,10 @@ theorem isEdgePoint_rescale_iff_of_ballIsometry_BDRY5 (m : MetricSpace M) (m' : 
   let mR' := m'.rescale c'⁻¹ (inv_pos.mpr hc')
   have hN : Nonempty M' := ⟨p'⟩
   have hballR : @ball M mR.toPseudoMetricSpace p R = @ball M m.toPseudoMetricSpace p (R * c') :=
-    rescale_inv_ball_BDRY1 m hc p R
+    rescale_inv_ball m hc p R
   have hballR' : @ball M' mR'.toPseudoMetricSpace p' R =
       @ball M' m'.toPseudoMetricSpace p' (R * c') :=
-    rescale_inv_ball_BDRY1 m' hc' p' R
+    rescale_inv_ball m' hc' p' R
   have hdR : ∀ x ∈ @ball M' mR'.toPseudoMetricSpace p' R,
       ∀ y ∈ @ball M' mR'.toPseudoMetricSpace p' R,
         @dist M mR.toDist (φ x) (φ y) = @dist M' mR'.toDist x y := by
@@ -83,13 +83,13 @@ theorem isEdgePoint_rescale_iff_of_ballIsometry_BDRY5 (m : MetricSpace M) (m' : 
     rw [hdist x hx y hy]
   have hiR : φ '' @ball M' mR'.toPseudoMetricSpace p' R = @ball M mR.toPseudoMetricSpace p R := by
     rw [hballR, hballR', himage]
-  obtain ⟨hψp, hψd, hψo⟩ := @ballIsometry_symm_BDRY1 M M' mR mR' hN φ p' p hp R hR hdR hiR
+  obtain ⟨hψp, hψd, hψo⟩ := @ballIsometry_symm M M' mR mR' hN φ p' p hp R hR hdR hiR
   constructor
   · intro h
-    exact @isEdgePoint_of_ballIsometry_BDRY5 M' M mR' mR
+    exact @isEdgePoint_of_ballIsometry M' M mR' mR
       (invFunOn φ (@ball M' mR'.toPseudoMetricSpace p' R)) p p' hψp R hψd hψo Δ β σ hβR h
   · intro h
-    exact @isEdgePoint_of_ballIsometry_BDRY5 M M' mR mR' φ p' p hp R hdR hiR.symm.subset Δ β σ hβR h
+    exact @isEdgePoint_of_ballIsometry M M' mR mR' φ p' p hp R hdR hiR.symm.subset Δ β σ hβR h
 
 end Scaled
 
@@ -97,7 +97,7 @@ section WeakEdge
 
 variable {M : Type u} {M' : Type u'} [m : MetricSpace M] [m' : MetricSpace M']
 
-theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → ℝ) (hρ : ∀ y, 0 < ρ y)
+theorem infDist_weakEdge_eq_of_ballIsometry (φ : M' → M) (ρ : M → ℝ) (hρ : ∀ y, 0 < ρ y)
     (ρ' : M' → ℝ) (hρ' : ∀ y, 0 < ρ' y) (hρφ : ∀ y, ρ' y = ρ (φ y))
     {Δ β σ a Rb : ℝ} (ha : 0 < a) (hβ : 0 < β) {j' : M'}
     (hdist : ∀ x ∈ ball j' Rb, ∀ y ∈ ball j' Rb, dist (φ x) (φ y) = dist x y)
@@ -152,7 +152,7 @@ theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → �
         refine ⟨z, ?_, rfl⟩
         rw [mem_ball, ← hdist z hz y' hy'Rb]
         exact hw
-    exact isEdgePoint_rescale_iff_of_ballIsometry_BDRY5 m m' φ rfl (hρ (φ y')) (hρ' y') (hρφ y')
+    exact isEdgePoint_rescale_iff_of_ballIsometry m m' φ rfl (hρ (φ y')) (hρ' y') (hρφ y')
       (inv_pos.mpr hβ) hdist' himage' le_rfl
   obtain ⟨y0, hy0S, hy0⟩ := Metric.mem_closure_iff.mp hj a ha
   have hxj : dist x' j' < a := hx
@@ -165,7 +165,7 @@ theorem infDist_weakEdge_eq_of_ballIsometry_BDRY5 (φ : M' → M) (ρ : M → �
       _ = 2 * a := by ring
   have hφy0 : φ y0 ∈ S := (htrans y0 hy03).mp hy0S
   have hdxy0 : dist (φ x') (φ y0) = dist x' y0 := hdist x' (h3Rb x' hx3) y0 (h3Rb y0 hy03)
-  refine infDist_eq_of_local_match_BDRY5 (r := 2 * a)
+  refine infDist_eq_of_local_match (r := 2 * a)
     ((infDist_le_dist_of_mem hy0S).trans_lt hxy0)
     ((infDist_le_dist_of_mem hφy0).trans_lt (hdxy0 ▸ hxy0)) ⟨y0, hy0S⟩ ⟨φ y0, hφy0⟩ ?_ ?_
   · intro y' hy'S hxy'

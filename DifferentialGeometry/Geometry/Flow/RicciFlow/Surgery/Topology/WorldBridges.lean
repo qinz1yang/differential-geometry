@@ -29,6 +29,8 @@ import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSeparation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 section
 
@@ -42,8 +44,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem finrank_threeSpace_eq_three : Module.finrank ℝ ThreeSpace = 3 := by simp
 
 noncomputable def TangentOrientationSection.ofSmoothOrientation {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -214,16 +214,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem manifoldOrientation_cast_orientation
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {n m : ℕ} (h : n = m)
-    (O : DifferentialGeometry.ManifoldOrientation ThreeModel M n) (x : M) :
-    (cast (congrArg (fun k => DifferentialGeometry.ManifoldOrientation ThreeModel M k) h)
-      O).orientation x =
-      Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr h) (O.orientation x) := by
-  subst m
-  simp
-
 @[simp]
 theorem TangentOrientationSection.ofSmoothOrientation_apply
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -281,6 +271,44 @@ theorem OrientedThreeStage.ofSmoothOrientation_smoothOrientation (P : OrientedTh
     { P with orientation := orientation }) ho
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Topology
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+abbrev ClosedOrientedManifold.ofSmoothOrientation (M : Type u) [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) :
+    ClosedOrientedManifold.{u} 3 :=
+  (OrientedThreeStage.ofSmoothOrientation M o).toClosedOrientedManifold
+
+abbrev ClosedOrientedManifold.smoothOrientation (P : ClosedOrientedManifold.{u} 3) :
+    DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel P.Carrier :=
+  (OrientedThreeStage.ofClosedOrientedManifold P).smoothOrientation
+
+theorem ClosedOrientedManifold.ofSmoothOrientation_smoothOrientation
+    (P : ClosedOrientedManifold.{u} 3) :
+    ClosedOrientedManifold.ofSmoothOrientation P.Carrier P.smoothOrientation = P := by
+  have h := congrArg OrientedThreeStage.toClosedOrientedManifold
+    (OrientedThreeStage.ofSmoothOrientation_smoothOrientation
+      (OrientedThreeStage.ofClosedOrientedManifold P))
+  rwa [OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold] at h
+
+end DifferentialGeometry.Topology
+
 end
 
 end

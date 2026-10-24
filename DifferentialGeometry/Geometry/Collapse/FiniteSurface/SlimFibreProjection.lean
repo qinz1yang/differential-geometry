@@ -1,6 +1,23 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Analysis.LinearAlgebra.Splitting
 
 set_option autoImplicit false
 
@@ -29,34 +46,15 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_fibreProj_LFR20CMP :
+local instance nezero_finrank_euclidean_three_fibreProj :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-theorem mvfderiv_apply_eq_mfderiv_apply_E3 {X : Type*} [TopologicalSpace X]
+theorem mvfderiv_apply_eq_mfderiv_apply_euclidean {X : Type*} [TopologicalSpace X]
     [ChartedSpace E3 X] {f : X → ℝ} {x : X} {w : TangentSpace 𝓘(ℝ, E3) x} :
     mvfderiv 𝓘(ℝ, E3) f x w = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f x w := by
   rw [mvfderiv]
   rfl
-
-theorem eq_zero_of_vertical {Ty Tm Tx TS : Type*} [AddCommGroup Ty] [Module ℝ Ty]
-    [AddCommGroup Tm] [Module ℝ Tm] [AddCommGroup Tx] [Module ℝ Tx] [AddCommGroup TS]
-    [Module ℝ TS] (dι : Ty →ₗ[ℝ] Tm) (dη : Tm →ₗ[ℝ] ℝ) (djs : Tm →ₗ[ℝ] Tx) (dj : Tx →ₗ[ℝ] Tm)
-    (dt : Tx →ₗ[ℝ] ℝ) (dpr : Tx →ₗ[ℝ] TS) (v : Tx) (hι : Injective dι) (u : Ty)
-    (hηι : dη (dι u) = 0) (hjjs : ∀ a, dj (djs a) = a)
-    (hprod : ∀ b, dt b = 0 → dpr b = 0 → b = 0) (hprv : dpr v = 0) (htv : dt v = 1)
-    (hηv : dη (dj v) ≠ 0) (hu : dpr (djs (dι u)) = 0) : u = 0 := by
-  set b := djs (dι u) with hb
-  have hb' : b = dt b • v := by
-    have h0 := hprod (b - dt b • v) (by rw [map_sub, map_smul, htv, smul_eq_mul, mul_one, sub_self])
-      (by rw [map_sub, map_smul, hprv, smul_zero, hu, sub_zero])
-    exact sub_eq_zero.mp h0
-  have hη0 : dη (dj b) = 0 := by rw [hb, hjjs]; exact hηι
-  rw [hb', map_smul, map_smul, smul_eq_mul] at hη0
-  have hdt : dt b = 0 := (mul_eq_zero.mp hη0).resolve_right hηv
-  have hb0 : b = 0 := by rw [hb', hdt, zero_smul]
-  have hιu : dι u = 0 := by rw [← hjjs (dι u), ← hb, hb0, map_zero]
-  exact hι (hιu.trans (map_zero dι).symm)
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
@@ -112,7 +110,7 @@ theorem strictMonoOn_coord_line (hK : 4 ≤ K) (hΔ : 0 < Δ) (w : P.W) :
 
 theorem mfderiv_fst_vertical (x : P.N) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun x => (P.e x).fst) x (P.V x) = (1 : ℝ) := by
-  rw [← mvfderiv_apply_eq_mfderiv_apply_E3]
+  rw [← mvfderiv_apply_eq_mfderiv_apply_euclidean]
   exact P.dt_vertical x
 
 theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
@@ -120,7 +118,7 @@ theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord (P.j x)
       (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j x (P.V x)) ≠ (0 : ℝ) := by
   have hpos : (3 : ℝ) / 4 < mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => c.coord (P.j z)) x (P.V x) := by
-    rw [← mvfderiv_apply_eq_mfderiv_apply_E3]
+    rw [← mvfderiv_apply_eq_mfderiv_apply_euclidean]
     exact (P.cylinder x hx).2.2.1
   have h := mfderiv_comp x (c.mdifferentiableAt_coord_of_mem_ball (P.cylinder x hx).1)
     (P.j.mdifferentiableAt (by exact_mod_cast (show K ≠ 0 by omega)) (P.cylinder_subset hx))
@@ -281,7 +279,7 @@ theorem eq_zero_of_mfderiv_coord_proj (hK : 4 ≤ K) (hΔ : 0 < Δ) {m : M}
     rw [hm'] at h
     exact h
   have hηv := hkey _ (P.j.right_inv hmt) hηv0
-  exact eq_zero_of_vertical LinearMap.id
+  exact DifferentialGeometry.Analysis.eq_zero_of_mfderiv_eq_zero_on_vertical LinearMap.id
     (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord m).toLinearMap
     (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j.symm m).toLinearMap
     (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (P.j.symm m)).toLinearMap

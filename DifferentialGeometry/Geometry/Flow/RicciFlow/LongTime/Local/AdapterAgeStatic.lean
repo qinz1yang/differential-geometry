@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeCaps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -33,7 +34,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-theorem rescale_windowMetric_inner_P6M
+theorem rescale_windowMetric_inner
     (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (c : ℝ) (hc : 0 < c)
     (hD : 0 < D) (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
     (w.rescale c hc hD).windowMetric.inner x v z = w.windowMetric.inner x v z := by
@@ -136,8 +137,8 @@ private def rescale {U : TopologicalSpace.Opens P.Carrier}
       (scaleMetric μ⁻¹ (inv_pos.mpr hμ) g) fixed D m ε b where
   delta := S.delta
   order := S.order
-  neck := S.neck.rescale_P6N μ hμ
-  witness := S.witness.rescale_P6N μ hμ
+  neck := S.neck.rescale μ hμ
+  witness := S.witness.rescale μ hμ
   inclusion := S.inclusion
   inclusion_smooth := S.inclusion_smooth
   inclusion_metric := by
@@ -243,7 +244,7 @@ private theorem rescale_canonical {U : TopologicalSpace.Opens P.Carrier}
   · change metricScalarAt (scaleMetric μ⁻¹ (inv_pos.mpr hμ) h) x₀ = μ * S.neck.scale
     rw [metricScalarAt_scaleMetric, inv_inv, hscal]
   · intro x v z
-    rw [rescale_windowMetric_inner_P6M, hwin x v z]
+    rw [rescale_windowMetric_inner, hwin x v z]
     exact real_rescale_mul_P6M hμ _ _
 
 private theorem toPresented_canonical {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -263,43 +264,43 @@ namespace MetricCutCapEvent.PresentedStaticCap
 variable {a s : ℝ} {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold} {D ε : ℝ}
   {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-def rescale_P6M (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
+def rescale (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (E.rescale μ hμ).PresentedStaticCap fixed D m ε b :=
   TerminalStaticPresentation_P6M.toPresented
     (((TerminalStaticPresentation_P6M.ofPresented S).rescale μ hμ).castOpen
       (E.incoming.rescale_terminalRegularOpen μ hμ).symm
-      (E.terminal.rescale_metric_heq_P6N μ hμ).symm)
+      (E.terminal.rescale_metric_heq μ hμ).symm)
 
-theorem rescale_P6M_delta (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
-    (S.rescale_P6M μ hμ).delta = S.delta :=
+theorem rescale_delta (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
+    (S.rescale μ hμ).delta = S.delta :=
   TerminalStaticPresentation_P6M.castOpen_delta _ _ _
 
-theorem rescale_P6M_scale (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
-    (S.rescale_P6M μ hμ).neck.scale = μ * S.neck.scale :=
+theorem rescale_scale (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
+    (S.rescale μ hμ).neck.scale = μ * S.neck.scale :=
   TerminalStaticPresentation_P6M.castOpen_scale _ _ _
 
-theorem rescale_P6M_sphereMark (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ)
-    (hμ : 0 < μ) : (S.rescale_P6M μ hμ).neck.sphereMark = S.neck.sphereMark :=
+theorem rescale_sphereMark (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ)
+    (hμ : 0 < μ) : (S.rescale μ hμ).neck.sphereMark = S.neck.sphereMark :=
   TerminalStaticPresentation_P6M.castOpen_sphereMark _ _ _
 
-theorem rescale_P6M_chart_val (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ)
-    (x : neckBuffer (S.rescale_P6M μ hμ).delta) (hx : x.1 ∈ neckBuffer S.delta) :
-    ((S.rescale_P6M μ hμ).neck.chart x).1 = (S.neck.chart ⟨x.1, hx⟩).1 :=
+theorem rescale_chart_val (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ)
+    (x : neckBuffer (S.rescale μ hμ).delta) (hx : x.1 ∈ neckBuffer S.delta) :
+    ((S.rescale μ hμ).neck.chart x).1 = (S.neck.chart ⟨x.1, hx⟩).1 :=
   TerminalStaticPresentation_P6M.castOpen_chart_val _ _ _ x hx
 
-theorem rescale_P6M_window (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
-    (S.rescale_P6M μ hμ).window = S.window :=
+theorem rescale_window (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
+    (S.rescale μ hμ).window = S.window :=
   TerminalStaticPresentation_P6M.castOpen_window _ _ _
 
-theorem hasCanonicalWindow_rescale_P6M (S : E.PresentedStaticCap fixed D m ε b)
+theorem hasCanonicalWindow_rescale (S : E.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) (μ : ℝ) (hμ : 0 < μ) :
-    (S.rescale_P6M μ hμ).hasCanonicalWindow := by
-  unfold rescale_P6M
+    (S.rescale μ hμ).hasCanonicalWindow := by
+  unfold rescale
   have h1 := TerminalStaticPresentation_P6M.ofPresented_canonical S hS
   have h2 := (TerminalStaticPresentation_P6M.ofPresented S).rescale_canonical h1 μ hμ
   have h3 := ((TerminalStaticPresentation_P6M.ofPresented S).rescale μ hμ).castOpen_canonical
     (E.incoming.rescale_terminalRegularOpen μ hμ).symm
-    (E.terminal.rescale_metric_heq_P6N μ hμ).symm h2
+    (E.terminal.rescale_metric_heq μ hμ).symm h2
   exact TerminalStaticPresentation_P6M.toPresented_canonical _ h3
 
 end MetricCutCapEvent.PresentedStaticCap

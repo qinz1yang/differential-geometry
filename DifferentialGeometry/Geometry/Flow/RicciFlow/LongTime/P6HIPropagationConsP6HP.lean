@@ -20,7 +20,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
+theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI
     {Ctime : ℝ≥0}
     {D θcap qcan s t T₀ : ℕ → ℝ}
     {p pF : ℕ → CutoffParameters}
@@ -230,9 +230,9 @@ theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
           M * R (σ i)) →
       DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Cext : ℝ) + 1) * (M + 1)))) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} hA
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} hA
   have hpi := hP H pF recordsF a₀ T₀ ha₀ hAT hHI
-  exact ObservedHistory.kRouteHICond_noJ10_firstExit_P6JG.{u} (Ctime := Ctime) (D := D)
+  exact Topology.ObservedHistory.exists_strictMono_forall_depthExtendable_of_scalarCeiling.{u} (Ctime := Ctime) (D := D)
     (θcap := θcap) (qcan := qcan) (s := s) (t := t) (T₀ := T₀) (p := p) (pF := pF) (δb := δb)
     (H := H) (records := records) (recordsF := recordsF) (G := G) (y := y) (a₀ := a₀) (hHI := hHI)
     (hend := hend) (hGi := hGi) (hcan := hcan) (hδF := hδF) (hqcan := hqcan) (hpar := hpar)
@@ -251,9 +251,9 @@ theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI_P6HP
     (hextend := hextend)
     (phi := Phi) (hphi := hPhi) (hpinch := fun n => ⟨hpi.1 n, hpi.2 s G hGi n⟩)
     (a₀X := a₀) (ha₀X := fun n => (ha₀ n).le)
-    (hpinX := hpinX_of_initial_P6HP hend G hGi hat hts recordsF ha₀ hHI Hs hHs)
+    (hpinX := hpinX_of_initial hend G hGi hat hts recordsF ha₀ hHI Hs hHs)
 
-theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
+theorem ObservedHistory.hsliceR_lateHI_core_short_initialHI
     {θ₀ : ℝ}
     (hθ₀ : 0 < θ₀)
     (hθ₀2 : θ₀ ≤ 1 / 2)
@@ -479,9 +479,9 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} hA
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} hA
   obtain ⟨hpinchK0, hpinchF⟩ := hP K pF recordsF a₀ T₀ ha₀ hAT hHI
-  refine ObservedHistory.hsliceR_lateHI_core_final_short_P6TF.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
+  refine Topology.ObservedHistory.hsliceR_lateHI_core_short.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
     (hθ₀2 := hθ₀2) (ε := ε) (hεle := hεle) (κ := κ) (C1 := C1) (C2 := C2) (hκ := hκ)
     (Ctime := Ctime) (Cgrad := Cgrad) (Cg := Cg) (hCg := hCg) (η₃ := η₃) (Lc := Lc) (hη₃ := hη₃)
     (hLc := hLc) (K := K) (hfin := hfin) (G := G) (hG := hG) (Q := Q) (T₀ := T₀) (p := p) (pF := pF)
@@ -494,9 +494,9 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
     (phi := Phi) (hphi := hPhi) (hpinchK0 := ?_) (hpinchF := ?_)
   · exact hpinchK0
   · exact hpinchF (fun n => (K n).horizon) G
-      (fun n => finalSlab_restrictIncoming_initial_P6HP (K n) (hfin n) (G n) (hG n))
+      (fun n => finalSlab_restrictIncoming_initial (K n) (hfin n) (G n) (hG n))
 
-theorem hdistQC_of_C11G3_initialHI_P6HP :
+theorem hdistQC_of_C11G3_initialHI :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -556,11 +556,11 @@ theorem hdistQC_of_C11G3_initialHI_P6HP :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, h⟩ := hdistQC_of_C11G3_eventually_P6HQ.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := hdistQC_of_C11G3_eventually.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL hsmall
     hclock hRr pF recordsF a₀ ha₀ hHI
   exact h K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL hsmall
-    hclock hRr le_rfl (hpin_of_initial_P6HP recordsF ha₀ hHI)
+    hclock hRr le_rfl (hpin_of_initial recordsF ha₀ hHI)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

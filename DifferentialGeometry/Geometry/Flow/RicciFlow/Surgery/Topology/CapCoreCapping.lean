@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
+import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

@@ -89,8 +89,7 @@ theorem exists_distance_crossing_height {η d : X → ℝ} (hη : Continuous η)
         exact le_antisymm ((hmono u hu _ hmem).mpr h.le) ((hmono _ hmem u hu).mpr h.ge)
       · intro h; rw [h]
   refine ⟨hρ, ?_, ?_, ?_⟩
-  ·
-    intro y₀ hy₀
+  · intro y₀ hy₀
     obtain ⟨hmem₀, hcross₀⟩ := hspec y₀ hy₀
     rw [ContinuousWithinAt, Metric.tendsto_nhds]
     intro ε' hε'

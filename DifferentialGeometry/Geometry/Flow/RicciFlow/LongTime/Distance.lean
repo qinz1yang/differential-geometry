@@ -16,7 +16,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hdistC_uncond_of_depthExt_P6DP4B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistC_uncond_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -61,7 +61,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt_P6DP4B (Kh : ℕ → ObservedH
   obtain ⟨Kc, hKc, hev⟩ := hext T hT (2 * D) (by positivity)
   exact hdistC ψ hψ D T Kc hD hT hKc hev
 
-theorem ObservedHistory.hdistW_of_depthExt_P6DP4B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistW_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -105,14 +105,14 @@ theorem ObservedHistory.hdistW_of_depthExt_P6DP4B (Kh : ℕ → ObservedHistory.
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro D T hD hT
-  filter_upwards [ObservedHistory.hdistC_uncond_of_depthExt_P6DP4B Kh Tn aSeed σ haT hsT has pT
+  filter_upwards [Topology.ObservedHistory.hdistC_uncond_of_depthExt Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hdistC ψ hψ hext D T hD hT,
     (hL.eventually_ge_atTop 0).filter_mono hψ.tendsto_atTop] with n hn hL0
   intro x hx v hav hvs hvT _hst tr
   refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-theorem ObservedHistory.hdistC_uncond_of_depthExt_id_P6DP4B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistC_uncond_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -156,7 +156,7 @@ theorem ObservedHistory.hdistC_uncond_of_depthExt_id_P6DP4B (Kh : ℕ → Observ
   obtain ⟨Kc, hKc, hev⟩ := hext T hT (2 * D) (by positivity)
   exact hdistC id strictMono_id D T Kc hD hT hKc hev
 
-theorem ObservedHistory.hdistW_of_depthExt_id_P6DP4B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hdistW_of_depthExt_id (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -199,57 +199,57 @@ theorem ObservedHistory.hdistW_of_depthExt_id_P6DP4B (Kh : ℕ → ObservedHisto
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro D T hD hT
-  filter_upwards [ObservedHistory.hdistC_uncond_of_depthExt_id_P6DP4B Kh Tn aSeed σ haT hsT has pT
+  filter_upwards [Topology.ObservedHistory.hdistC_uncond_of_depthExt_id Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hdistC hext D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
   intro x hx v hav hvs hvT _hst tr
   refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-theorem ObservedHistory.depthExt_reindex_P6DP4B (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.depthExt_reindex (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ)
     (ψ : ℕ → ℕ) {T : ℝ} (h : ObservedHistory.DepthExtendable Kh σ y R ψ T) :
     ObservedHistory.DepthExtendable (fun i => Kh (ψ i)) (fun i => σ (ψ i)) (fun i => y (ψ i))
       (fun i => R (ψ i)) id T :=
   fun A hA => h A hA
 
-theorem succ_le_succ_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) :
+theorem succ_le_succ_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) :
     (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := by
-  have := ObservedHistory.natCast_le_strictMono_P6AN2 hψ i
+  have := ObservedHistory.natCast_le_strictMono hψ i
   linarith
 
-theorem succ_lt_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {R : ℕ → ℝ}
+theorem succ_lt_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {R : ℕ → ℝ}
     (h : ∀ n : ℕ, (n : ℝ) + 1 < R n) : ∀ i : ℕ, (i : ℝ) + 1 < R (ψ i) := fun i =>
-  (succ_le_succ_comp_P6DP4B hψ i).trans_lt (h (ψ i))
+  (succ_le_succ_comp hψ i).trans_lt (h (ψ i))
 
-theorem le_one_div_succ_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
+theorem le_one_div_succ_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
     (h : ∀ n : ℕ, a n ≤ 1 / ((n : ℝ) + 1)) : ∀ i : ℕ, a (ψ i) ≤ 1 / ((i : ℝ) + 1) := fun i =>
   (h (ψ i)).trans (one_div_le_one_div_of_le (by positivity)
-    (succ_le_succ_comp_P6DP4B hψ i))
+    (succ_le_succ_comp hψ i))
 
-theorem succ_le_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
+theorem succ_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
     (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ a n) : ∀ i : ℕ, (i : ℝ) + 1 ≤ a (ψ i) := fun i =>
-  (succ_le_succ_comp_P6DP4B hψ i).trans (h (ψ i))
+  (succ_le_succ_comp hψ i).trans (h (ψ i))
 
-theorem add_two_le_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {m : ℕ → ℕ}
+theorem add_two_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {m : ℕ → ℕ}
     (h : ∀ n : ℕ, n + 2 ≤ m n) : ∀ i : ℕ, i + 2 ≤ m (ψ i) := fun i =>
   (Nat.add_le_add_right (hψ.id_le i) 2).trans (h (ψ i))
 
-theorem succ_mul_max_le_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) (q : ℝ) :
+theorem succ_mul_max_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) (q : ℝ) :
     ((i : ℝ) + 1) * max ((i : ℝ) + 1) q ≤ ((ψ i : ℝ) + 1) * max ((ψ i : ℝ) + 1) q := by
-  have h1 : (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := succ_le_succ_comp_P6DP4B hψ i
+  have h1 : (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := succ_le_succ_comp hψ i
   have h0 : (0 : ℝ) ≤ (i : ℝ) + 1 := by positivity
   exact mul_le_mul h1 (max_le_max h1 le_rfl) (h0.trans (le_max_left _ _)) (h0.trans h1)
 
-theorem scaleK_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {Q s : ℕ → ℝ}
+theorem scaleK_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {Q s : ℕ → ℝ}
     (h : ∀ n : ℕ, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤ s n) :
     ∀ i : ℕ, ((i : ℝ) + 1) * max ((i : ℝ) + 1) (Q (ψ i)) ≤ s (ψ i) := fun i =>
-  (succ_mul_max_le_comp_P6DP4B hψ i (Q (ψ i))).trans (h (ψ i))
+  (succ_mul_max_le_comp hψ i (Q (ψ i))).trans (h (ψ i))
 
 theorem eventually_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
     (h : ∀ᶠ n in atTop, P n) : ∀ᶠ i in atTop, P (ψ i) :=
   hψ.tendsto_atTop.eventually h
 
-theorem tendsto_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {f : ℕ → ℝ}
+theorem tendsto_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {f : ℕ → ℝ}
     (h : Tendsto f atTop atTop) : Tendsto (fun i => f (ψ i)) atTop atTop :=
   h.comp hψ.tendsto_atTop
 

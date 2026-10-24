@@ -4,6 +4,10 @@ import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 import DifferentialGeometry.Topology.Morse.Existence
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.Small
+import DifferentialGeometry.Analysis.Calculus.FiniteLevels
+import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
 set_option autoImplicit false
 
@@ -36,80 +40,8 @@ theorem exists_unitField_of_isCompact {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ
     ∃ V : (x : M) → TangentSpace I x,
       ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) ∧
       ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x (V x) = 1 := by
-  classical
-  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by simp) (M := M)
-  let _ : ChartedSpace E U := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  have _ : IsManifold 𝓘(ℝ, E) ∞ U := DifferentialGeometry.Manifold.interiorIsManifold I ∞
-  have : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace E U
-  let g : U → ℝ := fun y => f y
-  have hval : ContMDiff 𝓘(ℝ, E) I ∞ (Subtype.val : U → M) :=
-    DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val I ∞ (by simp)
-  have hg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ g := hf.comp hval
-  have hgold : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hf.comp contMDiff_subtype_val
-  let K' : Set U := Subtype.val ⁻¹' K
-  have hKU : K ⊆ Subtype.val '' K' := fun x hx => ⟨⟨x, hint x hx⟩, hx, rfl⟩
-  have hK' : IsCompact K' := by
-    refine Subtype.isCompact_iff.mpr ?_
-    rw [subset_antisymm (image_preimage_subset _ _) hKU]
-    exact hK
-  have hgreg : ∀ y ∈ K', ¬ IsCriticalPointAt 𝓘(ℝ, E) g y := by
-    intro y hy hcrit
-    have ho : (show E →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g y) =
-        (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) g y) :=
-      DifferentialGeometry.Manifold.mfderiv_interiorAtlas I hgold y
-    have hu := DifferentialGeometry.Manifold.mfderiv_openRestriction I hf y y.2
-    exact hreg y hy (hu.symm.trans (ho.symm.trans hcrit))
-  obtain ⟨V, hV, hVc, hVK, -⟩ :=
-    exists_unitSpeedVectorField_on_compact 𝓘(ℝ, E) g hg K' hK' hgreg
-  let W : (x : M) → TangentSpace I x := fun x =>
-    if hx : x ∈ U then mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) ⟨x, hx⟩ (-V ⟨x, hx⟩) else 0
-  refine ⟨W, fun x => ?_, fun x hx => ?_⟩
-  · by_cases hxU : x ∈ U
-    · have hT : ContMDiff 𝓘(ℝ, E).tangent I.tangent ∞
-          (tangentMap 𝓘(ℝ, E) I (Subtype.val : U → M)) :=
-        hval.contMDiff_tangentMap (by simp)
-      have hneg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞
-          (fun y : U => (⟨y, -V y⟩ : TangentBundle 𝓘(ℝ, E) U)) := hV.neg_section
-      have hid : ContMDiff I 𝓘(ℝ, E) ∞ (id : U → U) :=
-        DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas I ∞ (M := U)
-      have hcomp : ContMDiff I I.tangent ∞
-          (fun y : U => (⟨(y : M), W y⟩ : TangentBundle I M)) := by
-        have h := (hT.comp hneg).comp hid
-        convert h using 1
-        funext y
-        simp only [W, y.2, ↓reduceDIte]
-        rfl
-      exact (contMDiffAt_subtype_iff (f := fun y => (⟨y, W y⟩ : TangentBundle I M))).mp
-        (hcomp ⟨x, hxU⟩)
-    · let C : Set M := Subtype.val '' tsupport V
-      have hC : IsClosed C := (hVc.image continuous_subtype_val).isClosed
-      have hxC : x ∉ C := fun ⟨y, _, hy⟩ => hxU (hy ▸ y.2)
-      have hzero : (fun y => (⟨y, W y⟩ : TangentBundle I M)) =ᶠ[𝓝 x]
-          zeroSection E (TangentSpace I) := by
-        filter_upwards [hC.isOpen_compl.mem_nhds hxC] with y hy
-        by_cases hyU : y ∈ U
-        · have hV0 : V ⟨y, hyU⟩ = 0 :=
-            image_eq_zero_of_notMem_tsupport fun h => hy ⟨⟨y, hyU⟩, h, rfl⟩
-          simp only [W, hyU, ↓reduceDIte, hV0, neg_zero, map_zero]
-          rfl
-        · simp only [W, hyU, ↓reduceDIte]
-          rfl
-      exact (contMDiff_zeroSection ℝ (TangentSpace I) x).congr_of_eventuallyEq hzero
-  · have hxU : x ∈ U := hint x hx
-    have hchain : mfderiv I 𝓘(ℝ, ℝ) f x
-        (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) ⟨x, hxU⟩ (-V ⟨x, hxU⟩)) =
-        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g ⟨x, hxU⟩ (-V ⟨x, hxU⟩) := by
-      have h := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := I) (I'' := 𝓘(ℝ, ℝ)) (x := ⟨x, hxU⟩)
-        (g := f) (f := (Subtype.val : U → M)) (hf.mdifferentiableAt (by simp))
-        (hval.mdifferentiableAt (by simp))
-      exact (congrArg (fun L => L (-V ⟨x, hxU⟩)) h).symm
-    have h1 := hVK ⟨x, hxU⟩ hx
-    change mfderiv I 𝓘(ℝ, ℝ) f x (W x) = 1
-    simp only [W, hxU, ↓reduceDIte]
-    rw [hchain, map_neg]
-    have h1' : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) g ⟨x, hxU⟩ (V ⟨x, hxU⟩) = (-1 : ℝ) := h1
-    rw [h1']
-    exact neg_neg _
+  exact DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
+    (I := I) hf hK hint hreg
 
 end Field
 
@@ -263,119 +195,7 @@ private theorem exists_levels (C : Finset ℝ) {ε : ℝ} (hε : 0 < ε)
       (∀ c ∈ C, ∃ i : Fin m, level i.castSucc = c - ε ∧ level i.succ = c + ε) ∧
       (∀ c ∈ C, ∀ i : Fin m, c ∈ Ioo (level i.castSucc) (level i.succ) →
         level i.castSucc = c - ε ∧ level i.succ = c + ε) := by
-  classical
-  obtain ⟨a, ha, haC⟩ := exists_pos_lt_of_finset C (fun c => c - ε)
-    (fun c hc => sub_pos.mpr (hεC c hc))
-  set S : Finset ℝ := insert a (C.image (· - ε) ∪ C.image (· + ε))
-  have haS : a ∈ S := Finset.mem_insert_self _ _
-  have hcard : S.card = (S.card - 1) + 1 :=
-    (Nat.sub_add_cancel (Finset.card_pos.mpr ⟨a, haS⟩)).symm
-  set m := S.card - 1
-  let L := S.orderEmbOfFin hcard
-  have hLS (j : Fin (m + 1)) : L j ∈ S := Finset.orderEmbOfFin_mem S hcard j
-  have hSL (s : ℝ) (hs : s ∈ S) : ∃ j, L j = s := by
-    have : s ∈ Set.range L := by rw [Finset.range_orderEmbOfFin]; exact hs
-    exact this
-  have hmono : StrictMono L := L.strictMono
-  have hQ (s : ℝ) (hs : s ∈ S) (c : ℝ) (hc : c ∈ C) : s ≤ c - ε ∨ c + ε ≤ s := by
-    rcases Finset.mem_insert.mp hs with rfl | hs
-    · exact Or.inl (haC c hc).le
-    rcases Finset.mem_union.mp hs with hs | hs
-    · obtain ⟨c', hc', rfl⟩ := Finset.mem_image.mp hs
-      rcases eq_or_ne c c' with rfl | hne
-      · exact Or.inl le_rfl
-      · have h := hgap c hc c' hc' hne
-        rcases le_or_gt c c' with hle | hlt
-        · rw [abs_of_nonpos (by linarith)] at h
-          exact Or.inr (by linarith)
-        · rw [abs_of_pos (by linarith)] at h
-          exact Or.inl (by linarith)
-    · obtain ⟨c', hc', rfl⟩ := Finset.mem_image.mp hs
-      rcases eq_or_ne c c' with rfl | hne
-      · exact Or.inr le_rfl
-      · have h := hgap c hc c' hc' hne
-        rcases le_or_gt c c' with hle | hlt
-        · rw [abs_of_nonpos (by linarith)] at h
-          exact Or.inr (by linarith)
-        · rw [abs_of_pos (by linarith)] at h
-          exact Or.inl (by linarith)
-  have hpos (s : ℝ) (hs : s ∈ S) : 0 < s := by
-    rcases Finset.mem_insert.mp hs with rfl | hs
-    · exact ha
-    rcases Finset.mem_union.mp hs with hs | hs
-    · obtain ⟨c', hc', rfl⟩ := Finset.mem_image.mp hs
-      exact sub_pos.mpr (hεC c' hc')
-    · obtain ⟨c', hc', rfl⟩ := Finset.mem_image.mp hs
-      linarith [hεC c' hc']
-  have hminus (c : ℝ) (hc : c ∈ C) : c - ε ∈ S :=
-    Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hc))
-  have hplus (c : ℝ) (hc : c ∈ C) : c + ε ∈ S :=
-    Finset.mem_insert_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hc))
-  refine ⟨m, L, hmono, hpos _ (hLS 0), fun c hc => ?_, fun j c hc => ?_, fun c hc => ?_,
-    fun c hc i hi => ?_⟩
-  · obtain ⟨j, hj⟩ := hSL _ (hplus c hc)
-    rw [← hj]
-    exact hmono.monotone (Fin.le_last j)
-  · rcases hQ _ (hLS j) c hc with h | h
-    · rw [abs_of_nonpos (by linarith)]
-      linarith
-    · rw [abs_of_nonneg (by linarith)]
-      linarith
-  · obtain ⟨j, hj⟩ := hSL _ (hminus c hc)
-    obtain ⟨j', hj'⟩ := hSL _ (hplus c hc)
-    have hjj : j < j' := hmono.lt_iff_lt.mp (by rw [hj, hj']; linarith)
-    have hjm : (j : ℕ) < m := lt_of_lt_of_le hjj (Fin.le_last j')
-    let i : Fin m := ⟨j, hjm⟩
-    have hi1 : i.castSucc = j := Fin.ext rfl
-    refine ⟨i, by rw [hi1, hj], ?_⟩
-    have hle : i.succ ≤ j' := by
-      rw [Fin.le_def]
-      simp only [Fin.val_succ]
-      exact hjj
-    have hgt : j < i.succ := by
-      rw [Fin.lt_def]
-      simp [i]
-    have hge : c + ε ≤ L i.succ := by
-      rcases hQ _ (hLS i.succ) c hc with h | h
-      · have := hmono hgt
-        rw [hj] at this
-        linarith
-      · exact h
-    rw [← hj'] at hge ⊢
-    exact le_antisymm (hmono.monotone hle) hge
-  · obtain ⟨j, hj⟩ := hSL _ (hminus c hc)
-    obtain ⟨j', hj'⟩ := hSL _ (hplus c hc)
-    have h1 : L i.castSucc ≤ c - ε := by
-      rcases hQ _ (hLS i.castSucc) c hc with h | h
-      · exact h
-      · linarith [hi.1]
-    have h2 : c + ε ≤ L i.succ := by
-      rcases hQ _ (hLS i.succ) c hc with h | h
-      · linarith [hi.2]
-      · exact h
-    constructor
-    · rw [← hj] at h1 ⊢
-      rcases (hmono.le_iff_le.mp h1).lt_or_eq with hlt | heq
-      · have hsucc : i.succ ≤ j := by
-          rw [Fin.le_def]
-          rw [Fin.lt_def] at hlt
-          simp only [Fin.val_succ, Fin.val_castSucc] at hlt ⊢
-          omega
-        have := hmono.monotone hsucc
-        rw [hj] at this
-        linarith [hi.2]
-      · rw [heq]
-    · rw [← hj'] at h2 ⊢
-      rcases (hmono.le_iff_le.mp h2).lt_or_eq with hlt | heq
-      · have hcast : j' ≤ i.castSucc := by
-          rw [Fin.le_def]
-          rw [Fin.lt_def] at hlt
-          simp only [Fin.val_succ, Fin.val_castSucc] at hlt ⊢
-          omega
-        have := hmono.monotone hcast
-        rw [hj'] at this
-        linarith [hi.1]
-      · rw [heq]
+  exact DifferentialGeometry.exists_strictMono_levels_separating_finset C hε hεC hgap
 
 end Levels
 

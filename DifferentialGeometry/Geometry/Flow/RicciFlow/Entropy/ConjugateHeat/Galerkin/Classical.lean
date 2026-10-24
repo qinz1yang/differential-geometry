@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Strong
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+import DifferentialGeometry.Analysis.Parabolic.MassConservation
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
@@ -217,51 +218,41 @@ theorem heatpot_mass_deriv
   have hu_joint : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M => u p.1 p.2) (U ×ˢ Set.univ) :=
     hu.jointSmooth.mono (Set.prod_mono Set.inter_subset_left Set.Subset.rfl)
-  have hvariation :
-      HasDerivAt
-        (fun r : Real => ∫ x, u r x ∂(volumeMeasureFamily (I := I) (M := M) G r))
-        (∫ x, (deriv (fun r : Real => u r x) s +
-              (1 / 2 : Real) * traceTimeDerivMetricAt (I := I) G s x * u s x)
-            ∂(volumeMeasureFamily (I := I) (M := M) G s)) s := by
-    simpa [volumeMeasureFamily, traceTimeDerivMetricAt] using
-      (first_var_joint (I := I) (M := M) hUopen hsU hgram hu_joint)
-  have hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u s) :=
-    hu.sliceSmooth s ⟨hs.1.le, hs.2.le⟩
-  have hgreen :=
-    integral_smul_laplacian_sub_eq_zero_family
-      (I := I) (M := M) (fun r : Real => G.metric r)
-      (f := fun _ : M => (1 : Real)) (h := u s)
-      contMDiff_const hu_smooth s
-  have hlap :
-      ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s) = 0 := by
-    have hconst (x : M) :
-        ΔG (I := I) (G.metric s) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
-      convert Δ_g_const (I := I) (G.metric s) 1 x
-      rfl
-    simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
-    change
-      (∫ (x : M), ΔG (I := I) (G.metric s) ⟨u s, hu_smooth⟩ x
-        ∂(riemannianMeasureFamily (I := I) (M := M) (fun r => G.metric r) s)) = 0
-    exact hgreen
-  have hmass :
-      ∫ x, (deriv (fun r : Real => u r x) s +
-            (1 / 2 : Real) * traceTimeDerivMetricAt (I := I) G s x * u s x)
+  refine DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_deriv
+    (I := I) (M := M) (G := G) (u := u) hUopen hgram hu_joint hsU ?_ ?_
+  · intro x
+    exact (hu.equation s hs x).congr_deriv (by
+      rw [rev_trace_eq (I := I) (M := M) hS (T : Real) s hTs x]
+      simp only [conjCoeff_apply]
+      ring)
+  · have hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u s) :=
+      hu.sliceSmooth s ⟨hs.1.le, hs.2.le⟩
+    have hgreen :=
+      integral_smul_laplacian_sub_eq_zero_family
+        (I := I) (M := M) (fun r : Real => G.metric r)
+        (f := fun _ : M => (1 : Real)) (h := u s)
+        contMDiff_const hu_smooth s
+    have hlap :
+        ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
           ∂(volumeMeasureFamily (I := I) (M := M) G s) = 0 := by
+      have hconst (x : M) :
+          ΔG (I := I) (G.metric s) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
+        convert Δ_g_const (I := I) (G.metric s) 1 x
+        rfl
+      simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
+      change
+        (∫ (x : M), ΔG (I := I) (G.metric s) ⟨u s, hu_smooth⟩ x
+          ∂(riemannianMeasureFamily (I := I) (M := M) (fun r => G.metric r) s)) = 0
+      exact hgreen
     calc
-      _ = ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
+      (∫ x, laplacianAt (I := I) G s (u s) x
+          ∂(volumeMeasureFamily (I := I) (M := M) G s)) =
+          ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
             ∂(volumeMeasureFamily (I := I) (M := M) G s) := by
           apply integral_congr_ae
           filter_upwards with x
-          rw [(hu.equation s hs x).deriv]
-          rw [rev_trace_eq (I := I) (M := M) hS (T : Real) s hTs x]
           rw [laplacianAt_eq_delta (I := I) (M := M) G s hu_smooth (by rfl) x]
-          simp only [conjCoeff_apply]
-          ring
       _ = 0 := hlap
-  change HasDerivAt
-    (fun r : Real => ∫ x, u r x ∂(volumeMeasureFamily (I := I) (M := M) G r)) 0 s
-  exact hvariation.congr_deriv hmass
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_eq
@@ -329,29 +320,11 @@ theorem heatpot_mass_eq
     have hTr : (T : Real) - r ∈ D.regular := hmap ⟨hr.1.le, hr.2.le⟩
     simpa only [mass, G] using
       heatpot_mass_deriv (I := I) (M := M) S hS T htau'.le hu' hr hTr
-  have hdiff : DifferentiableOn Real mass (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact (hderiv r hr).differentiableAt.differentiableWithinAt
-  have hzero : Set.EqOn (deriv mass) 0 (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact (hderiv r hr).deriv
-  let mid : Real := tau' / 2
-  have hmid : mid ∈ Set.Ioo (0 : Real) tau' := by
-    exact ⟨half_pos htau', half_lt_self htau'⟩
-  have hinner : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-      hdiff hzero hr hmid
-  have hclosed : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Icc (0 : Real) tau') := by
-    apply hinner.of_subset_closure hmass_cont continuousOn_const
-      Set.Ioo_subset_Icc_self
-    rw [closure_Ioo htau'.ne]
   refine ⟨tau', htau', htau'_tau, hu', ?_⟩
   intro s hs
   change mass s = mass 0
-  exact (hclosed hs).trans (hclosed ⟨le_rfl, htau'.le⟩).symm
+  exact DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_eq
+    htau' hmass_cont hderiv s hs
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_on
@@ -395,28 +368,10 @@ theorem heatpot_mass_on
       hreg r ⟨hr.1.le, hr.2.le⟩
     simpa only [mass, G] using
       heatpot_mass_deriv (I := I) (M := M) S hS T htau.le hu hr hTr
-  have hdiff : DifferentiableOn Real mass (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact (hderiv r hr).differentiableAt.differentiableWithinAt
-  have hzero : Set.EqOn (deriv mass) 0 (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact (hderiv r hr).deriv
-  let mid : Real := tau / 2
-  have hmid : mid ∈ Set.Ioo (0 : Real) tau := by
-    exact ⟨half_pos htau, half_lt_self htau⟩
-  have hinner : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-      hdiff hzero hr hmid
-  have hclosed : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Icc (0 : Real) tau) := by
-    apply hinner.of_subset_closure hmass_cont continuousOn_const
-      Set.Ioo_subset_Icc_self
-    rw [closure_Ioo htau.ne]
   intro s hs
   change mass s = mass 0
-  exact (hclosed hs).trans (hclosed ⟨le_rfl, htau.le⟩).symm
+  exact DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_eq
+    htau hmass_cont hderiv s hs
 
 theorem galerkinLimExt_coeff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

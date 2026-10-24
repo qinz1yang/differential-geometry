@@ -21,11 +21,11 @@ theorem exists_section34_controlled_graph_core
     (hU : IsOpen U) (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (h𝒦 : IsCombinatorialManifold 3 𝒦.complex) (hW : IsOpen W)
     (hΓW : graphSkeletonSpace 𝒦 ⊆ W) (hh : ContinuousOn h U)
-    (B : Section34SimplexIndex 𝒦 3 → Set M₁) (hB : ∀ s, IsOpen (B s))
+    (B : SimplexIndex 𝒦 3 → Set M₁) (hB : ∀ s, IsOpen (B s))
     (hrim : ∀ s, simplexRim 𝒦 s.1 ⊆ B s)
     (ψ : M₁ → ℝ) (hψc : ContinuousOn ψ U) (hψpos : ∀ x ∈ U, 0 < ψ x) :
     ∃ (𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
-      (car : Section34VertexIndex 𝒦 𝒦' → Finset Ea),
+      (car : VertexIndex 𝒦 𝒦' → Finset Ea),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
       (∀ w, IsPLCellOn 3 (section34GraphVertexCell 𝒦 𝒦' w)
@@ -33,21 +33,21 @@ theorem exists_section34_controlled_graph_core
       IsLocallyFiniteRegularNeighborhoodOf (n := 3)
         (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) (graphSkeletonSpace 𝒦) U ∧
       (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) ⊆ W ∧
-      (∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : Section34VertexIndex 𝒦 𝒦' |
+      (∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : VertexIndex 𝒦 𝒦' |
         (section34GraphVertexCell 𝒦 𝒦' w ∩ V).Nonempty}.Finite) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ section34GraphVertexCell 𝒦 𝒦' w) ∧
-      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦' w.1) ∧
+      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦' w.1) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
       (∀ w, simplexBody 𝒦' w.1 ⊆ simplexBody 𝒦 (car w)) ∧
-      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
       (∀ w t, t ∈ 𝒦.complex.faces →
         ((section34GraphVertexCell 𝒦 𝒦' w ∩ simplexBody 𝒦 t).Nonempty ↔
-          Section34Incident w.1 t)) ∧
-      (∀ w t, t ∈ 𝒦.complex.faces → Section34Incident w.1 t →
-        section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦 t) ∧
-      (∀ (w : Section34VertexIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-        Section34Incident w.1 s.1 → section34GraphVertexCell 𝒦 𝒦' w ⊆ B s) ∧
+          Incident w.1 t)) ∧
+      (∀ w t, t ∈ 𝒦.complex.faces → Incident w.1 t →
+        section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 t) ∧
+      (∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+        Incident w.1 s.1 → section34GraphVertexCell 𝒦 𝒦' w ⊆ B s) ∧
       ∀ w, ∀ x ∈ section34GraphVertexCell 𝒦 𝒦' w,
         ∀ y ∈ section34GraphVertexCell 𝒦 𝒦' w, ∀ z ∈ section34GraphVertexCell 𝒦 𝒦' w,
           dist (h y) (h z) < ψ x := by
@@ -66,7 +66,7 @@ theorem exists_section34_controlled_graph_core
     exists_section34_graph_refinement_control hsub₀ hmap₀ hsub' rfl
   obtain ⟨carF, hcarF, hcontain, hsupp, hfinite⟩ :=
     exists_finite_subdivision_carrier_assignment hsub hmap
-  let f : Section34VertexIndex 𝒦 𝒦' → 𝒦'.complex.faces := fun w => ⟨w.1, w.2.1⟩
+  let f : VertexIndex 𝒦 𝒦' → 𝒦'.complex.faces := fun w => ⟨w.1, w.2.1⟩
   have hf : Function.Injective f := by
     intro w z hwz
     apply Subtype.ext
@@ -74,10 +74,10 @@ theorem exists_section34_controlled_graph_core
   let car := carF ∘ f
   have hcell := isPLCellOn_section34GraphVertexCell hsub hmap
     hman.isCombinatorialManifoldWithBoundary
-  have hCsupp : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ Section34CarrierSupport 𝒦' w.1 :=
+  have hCsupp : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦' w.1 :=
     section34GraphVertexCell_subset_carrierSupport
   have hCcoarse : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆
-      Section34CarrierSupport 𝒦₀ (a w).1 := fun w => (hCsupp w).trans (hasupport w)
+      CarrierSupport 𝒦₀ (a w).1 := fun w => (hCsupp w).trans (hasupport w)
   refine ⟨𝒦', car, hsub, hmap, hman, hcell,
     isLocallyFiniteRegularNeighborhoodOf_section34GraphVertexCells hU
       hman₀.isCombinatorialManifoldWithBoundary hsub hmap rfl rfl,

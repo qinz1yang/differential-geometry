@@ -20,7 +20,7 @@ section Pred
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-def IsCollisionNodalSm_F4A (F : ℂ → M) (z w : ℂ) : Prop :=
+def IsCollisionNodalSm (F : ℂ → M) (z w : ℂ) : Prop :=
   ∃ (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
     Metric.ball z ρ ⊆ Metric.ball 0 1 ∧ Metric.ball w ρ ⊆ Metric.ball 0 1 ∧
@@ -37,8 +37,8 @@ def IsCollisionNodalSm_F4A (F : ℂ → M) (z w : ℂ) : Prop :=
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w')))) ∧
     ∀ m, ContDiffOn ℝ ∞ (Γ m) (Icc 0 ρ)
 
-theorem IsCollisionNodalSm_F4A.toFIX2 {F : ℂ → M} {z w : ℂ}
-    (h : IsCollisionNodalSm_F4A (E := E) F z w) :
+theorem IsCollisionNodalSm.toCollisionNodal {F : ℂ → M} {z w : ℂ}
+    (h : IsCollisionNodalSm (E := E) F z w) :
     IsCollisionNodal_FIX2 (E := E) F z w := by
   obtain ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, -⟩ := h
   exact ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
@@ -48,9 +48,9 @@ end Pred
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem pairwise_nodal_smooth_of_analytic_morrey (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {F : ℂ → M} (hsmI : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (ball (0 : ℂ) 1))
     (hconf : ∀ z ∈ ball (0 : ℂ) 1, DiskMapConformalAt G F z)
     (hharm : ∀ z ∈ ball (0 : ℂ) 1, diskMapTension G F z = 0)
@@ -62,7 +62,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
       V₁ ⊆ ball (0 : ℂ) 1 → V₂ ⊆ ball (0 : ℂ) 1 → InjOn F V₁ → InjOn F V₂ →
       ¬ F '' V₁ ⊆ F '' V₂) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodalSm_F4A (E := E) F z w := by
+      IsCollisionNodalSm (E := E) F z w := by
   intro z hz w hw hzw hFzw
   obtain ⟨e, he, hze⟩ := h𝒜.exists_mem_source (hP z hz)
   have hemax : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M := h𝒜.mem_maximalAtlas e he
@@ -73,7 +73,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   have hws : w ∈ s := ⟨hw, by rw [← hFzw]; exact hze, hP w hw⟩
   have hFs : ∀ z' ∈ s, F z' ∈ e.source := fun z' hz' => hz'.2.1
   have hs_ball : s ⊆ ball (0 : ℂ) 1 := inter_subset_left
-  obtain ⟨g', s', hs'o, hzs', hs'sub, hX', hconf', hharm', hback⟩ := chart_transfer_F4A G hemax hso
+  obtain ⟨g', s', hs'o, hzs', hs'sub, hX', hconf', hharm', hback⟩ := chart_transfer G hemax hso
     hFs (hsmI.mono hs_ball) (fun z' hz' => hconf z' (hs_ball hz'))
     (fun z' hz' => hharm z' (hs_ball hz')) hzs
   have hws' : w ∈ s' := hback w hws (by rw [hFzw])
@@ -86,8 +86,8 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   have hrankX : ∀ z' ∈ s', Function.Injective (fderiv ℝ X z') := by
     intro z' hz' v v' h
     apply hrank z' (hs_ball (hs'sub hz'))
-    have h1 := mfderiv_symm_comp_F4A hemax (hFc z' hz') (hFs z' (hs'sub hz')) v
-    have h2 := mfderiv_symm_comp_F4A hemax (hFc z' hz') (hFs z' (hs'sub hz')) v'
+    have h1 := mfderiv_symm_comp hemax (hFc z' hz') (hFs z' (hs'sub hz')) v
+    have h2 := mfderiv_symm_comp hemax (hFc z' hz') (hFs z' (hs'sub hz')) v'
     rw [← h1, ← h2]
     exact congrArg _ h
   have hncX : ∀ V₁ V₂ : Set ℂ, IsOpen V₁ → IsOpen V₂ → V₁.Nonempty → Disjoint V₁ V₂ → V₁ ⊆ s' →
@@ -108,9 +108,9 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   let Rfun : ℂ → ℂ → Prop := fun z' w' => F z' = F w'
   let Tfun : ℂ → ℂ → Prop := fun z' w' =>
     Function.Surjective ((Tmap z').coprod (-(Tmap w')))
-  obtain ⟨rz, hrz, hinjz⟩ := exists_injOn_ball_of_injective_fderiv_F4A
+  obtain ⟨rz, hrz, hinjz⟩ := exists_injOn_ball_of_injective_fderiv
     (((hX'.contMDiffAt (hs'o.mem_nhds hzs')).contDiffAt).of_le (by norm_num)) (hrankX z hzs')
-  obtain ⟨rw, hrw, hinjw⟩ := exists_injOn_ball_of_injective_fderiv_F4A
+  obtain ⟨rw, hrw, hinjw⟩ := exists_injOn_ball_of_injective_fderiv
     (((hX'.contMDiffAt (hs'o.mem_nhds hws')).contDiffAt).of_le (by norm_num)) (hrankX w hws')
   obtain ⟨εz, hεz, hεzsub⟩ := Metric.isOpen_iff.mp hs'o z hzs'
   obtain ⟨εw, hεw, hεwsub⟩ := Metric.isOpen_iff.mp hs'o w hws'
@@ -118,7 +118,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   let r₁ : ℝ := min (min rz rw) (min (min εz εw) (dist z w / 2))
   have hr₁pos : 0 < r₁ := lt_min (lt_min hrz hrw) (lt_min (lt_min hεz hεw) hdzw)
   obtain ⟨k, r₂, S, c, d, v, v', hk, hr₂pos, hr₂₁, hSpos, hc0, hd0, hcC, hcinj, hcv, hdC, hdv,
-    hpair, hR, hcover, hT, hmem, hsmooth⟩ := collision_arcs_model_F4A hd3 g' hs'o hX' hXa hconf'
+    hpair, hR, hcover, hT, hmem, hsmooth⟩ := collision_arcs_model hd3 g' hs'o hX' hXa hconf'
       hharm' hrankX hncX hzs' hws' hzw hvX hr₁pos
   have hr₁rz : r₁ ≤ rz := (min_le_left _ _).trans (min_le_left _ _)
   have hr₁rw : r₁ ≤ rw := (min_le_left _ _).trans (min_le_right _ _)
@@ -126,9 +126,9 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   have hr₁εw : r₁ ≤ εw := ((min_le_right _ _).trans (min_le_left _ _)).trans (min_le_right _ _)
   have hr₁d : r₁ ≤ dist z w / 2 := (min_le_right _ _).trans (min_le_right _ _)
   have hbz : ∀ ρ, ρ ≤ r₁ → ball z ρ ⊆ s' := fun ρ hρ =>
-    (ball_subset_ball (hρ.trans hr₁εz)).trans hεzsub
+    (_root_.Metric.ball_subset_ball (hρ.trans hr₁εz)).trans hεzsub
   have hbw : ∀ ρ, ρ ≤ r₁ → ball w ρ ⊆ s' := fun ρ hρ =>
-    (ball_subset_ball (hρ.trans hr₁εw)).trans hεwsub
+    (_root_.Metric.ball_subset_ball (hρ.trans hr₁εw)).trans hεwsub
   have hR' : ∀ m, ∀ t ∈ Ico 0 S, Rfun (c m t) (d m t) := by
     intro m t ht
     have hm := hmem m t ⟨ht.1, ht.2.le⟩
@@ -140,9 +140,9 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
     intro z' hz' w' hw' h hne
     have hz'' : z' ∈ s' := hbz r₂ hr₂₁ hz'
     have hw'' : w' ∈ s' := hbw r₂ hr₂₁ hw'
-    exact coprod_surjective_transfer_F4A hemax (hFc z' hz'') (hFc w' hw'') (hFs z' (hs'sub hz''))
+    exact coprod_surjective_transfer hemax (hFc z' hz'') (hFc w' hw'') (hFs z' (hs'sub hz''))
       (hFs w' (hs'sub hw'')) h (hT z' hz' w' hw' (congrArg e h) hne)
-  obtain ⟨ρ, hρ, hρr, Γ, u, harc, hpr, hiff, htr, hσ⟩ := ballify_F4A (R := Rfun) (T := Tfun)
+  obtain ⟨ρ, hρ, hρr, Γ, u, harc, hpr, hiff, htr, hσ⟩ := ballify (R := Rfun) (T := Tfun)
     (z := z) (w := w) hr₂pos hk hSpos c d v v' hc0 hd0 hcC hcinj hcv hdC hdv hpair hR' hcover' hT'
   have hρ₁ : ρ ≤ r₁ := hρr.trans hr₂₁
   refine ⟨ρ, k, Γ, u, hρ, hk, ?_, ?_, ?_, ?_, ?_, harc, hpr, hiff, htr, ?_⟩
@@ -152,10 +152,10 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   · exact (hbz ρ hρ₁).trans (hs'sub.trans hs_ball)
   · exact (hbw ρ hρ₁).trans (hs'sub.trans hs_ball)
   · intro a ha b hb h
-    exact hinjz (ball_subset_ball (hρ₁.trans hr₁rz) ha) (ball_subset_ball (hρ₁.trans hr₁rz) hb)
+    exact hinjz (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rz) ha) (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rz) hb)
       (congrArg e h)
   · intro a ha b hb h
-    exact hinjw (ball_subset_ball (hρ₁.trans hr₁rw) ha) (ball_subset_ball (hρ₁.trans hr₁rw) hb)
+    exact hinjw (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rw) ha) (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rw) hb)
       (congrArg e h)
   · intro m
     obtain ⟨σ, hσpos, hσS, hΓ⟩ := hσ m
@@ -164,9 +164,9 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
     exact ((hsmooth m).comp (contDiff_const.mul contDiff_id).contDiffOn hmaps).congr
       (fun r _ => hΓ r)
 
-theorem pairwise_nodal_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem pairwise_nodal_of_analytic_morrey (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {F : ℂ → M} (hsmI : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (ball (0 : ℂ) 1))
     (hconf : ∀ z ∈ ball (0 : ℂ) 1, DiskMapConformalAt G F z)
     (hharm : ∀ z ∈ ball (0 : ℂ) 1, diskMapTension G F z = 0)
@@ -179,37 +179,37 @@ theorem pairwise_nodal_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E = 3)
       ¬ F '' V₁ ⊆ F '' V₂) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → F z = F w →
       IsCollisionNodal_FIX2 (E := E) F z w := fun z hz w hw hzw h =>
-  (pairwise_nodal_smooth_of_analytic_morrey_F4A hd3 hPo h𝒜 hsmI hconf hharm hrank hP hFa hnc
-    z hz w hw hzw h).toFIX2
+  (pairwise_nodal_smooth_of_analytic_morrey hd3 hPo h𝒜 hsmI hconf hharm hrank hP hFa hnc
+    z hz w hw hzw h).toCollisionNodal
 
 open DifferentialGeometry.Analysis.Elliptic.HarmonicMap DifferentialGeometry.Topology in
-theorem pairwise_nodal_smooth_of_morrey_disk_F4A [T2Space M] (hd3 : Module.finrank ℝ E = 3)
+theorem pairwise_nodal_smooth_of_morrey_disk [T2Space M] (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : IsAnalyticMetricOn_F3A 𝒜 P G) {γ : freeLoop M} {u : C(closedDisk, M)}
+    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : IsAnalyticMetricOn 𝒜 P G) {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk G γ u) (hcgp : coincidentGermPairs (u : closedDisk → M) = ∅)
     (hrank : ∀ z ∈ ball (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z))
     (hP : ∀ z ∈ ball (0 : ℂ) 1, diskExtension u z ∈ P) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → diskExtension u z = diskExtension u w →
-      IsCollisionNodalSm_F4A (E := E) (diskExtension u) z w :=
-  pairwise_nodal_smooth_of_analytic_morrey_F4A hd3 hPo h𝒜 hu.smoothInterior hu.conformal hu.harmonic
-    hrank hP (fun e he => morrey_disk_analytic_F3C hPo h𝒜 hG hu e he)
+      IsCollisionNodalSm (E := E) (diskExtension u) z w :=
+  pairwise_nodal_smooth_of_analytic_morrey hd3 hPo h𝒜 hu.smoothInterior hu.conformal hu.harmonic
+    hrank hP (fun e he => morrey_disk_analytic hPo h𝒜 hG hu e he)
     (fun V₁ V₂ h₁ h₂ hne hdisj hV₁ hV₂ hi₁ hi₂ hsub =>
-      no_open_sheet_inclusion_of_coincidentGermPairs_eq_empty_R3B hcgp
+      no_open_sheet_inclusion_of_coincidentGermPairs_eq_empty hcgp
         ⟨V₁, V₂, h₁, h₂, hne, hdisj, hV₁, hV₂, hi₁, hi₂, hsub⟩)
 
 open DifferentialGeometry.Analysis.Elliptic.HarmonicMap DifferentialGeometry.Topology in
-theorem pairwise_nodal_of_morrey_disk_F4A [T2Space M] (hd3 : Module.finrank ℝ E = 3)
+theorem pairwise_nodal_of_morrey_disk [T2Space M] (hd3 : Module.finrank ℝ E = 3)
     {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas_F3A P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : IsAnalyticMetricOn_F3A 𝒜 P G) {γ : freeLoop M} {u : C(closedDisk, M)}
+    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : IsAnalyticMetricOn 𝒜 P G) {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk G γ u) (hcgp : coincidentGermPairs (u : closedDisk → M) = ∅)
     (hrank : ∀ z ∈ ball (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z))
     (hP : ∀ z ∈ ball (0 : ℂ) 1, diskExtension u z ∈ P) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → diskExtension u z = diskExtension u w →
       IsCollisionNodal_FIX2 (E := E) (diskExtension u) z w := fun z hz w hw hzw h =>
-  (pairwise_nodal_smooth_of_morrey_disk_F4A hd3 hPo h𝒜 hG hu hcgp hrank hP z hz w hw hzw h).toFIX2
+  (pairwise_nodal_smooth_of_morrey_disk hd3 hPo h𝒜 hG hu hcgp hrank hP z hz w hw hzw h).toCollisionNodal
 
 end DifferentialGeometry.Geometry

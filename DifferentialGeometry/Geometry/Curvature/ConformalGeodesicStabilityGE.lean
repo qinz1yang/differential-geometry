@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-theorem log_conformalFactor_eventuallyEq_GE {u lam ρ : ℂ → ℝ} {z : ℂ}
+theorem log_conformalFactor_eventuallyEq {u lam ρ : ℂ → ℝ} {z : ℂ}
     (hu : ContinuousAt u z) (hlam : ContinuousAt lam z) (hu0 : 0 < u z) (hlam0 : 0 < lam z)
     (hρ : ∀ p, ρ p = u p * Real.sqrt (lam p)) :
     (fun p => Real.log (ρ p)) =ᶠ[𝓝 z] fun p => Real.log (u p) + Real.log (lam p) / 2 := by
@@ -19,7 +19,7 @@ theorem log_conformalFactor_eventuallyEq_GE {u lam ρ : ℂ → ℝ} {z : ℂ}
     with p hp hp'
   rw [hρ p, Real.log_mul hp.ne' (Real.sqrt_pos.2 hp').ne', Real.log_sqrt hp'.le]
 
-theorem conformalCurvature_eq_GE {u lam q ρ : ℂ → ℝ} {μ : ℝ} {z : ℂ}
+theorem conformalCurvature_eq {u lam q ρ : ℂ → ℝ} {μ : ℝ} {z : ℂ}
     (hu : ContDiffAt ℝ 2 u z) (hlam : ContDiffAt ℝ 2 lam z)
     (hu0 : 0 < u z) (hlam0 : 0 < lam z) (hρ : ∀ p, ρ p = u p * Real.sqrt (lam p))
     (hpde : Laplacian.laplacian u z = lam z *
@@ -31,7 +31,7 @@ theorem conformalCurvature_eq_GE {u lam q ρ : ℂ → ℝ} {μ : ℝ} {z : ℂ}
     (Real.contDiffAt_log.2 hu0.ne').comp z hu
   have hloglam : ContDiffAt ℝ 2 (fun p => Real.log (lam p)) z :=
     (Real.contDiffAt_log.2 hlam0.ne').comp z hlam
-  rw [(laplacian_congr_nhds (log_conformalFactor_eventuallyEq_GE
+  rw [(laplacian_congr_nhds (log_conformalFactor_eventuallyEq
     (hu.continuousAt) (hlam.continuousAt) hu0 hlam0 hρ)).eq_of_nhds]
   have hhalf : ContDiffAt ℝ 2 (fun p => Real.log (lam p) / 2) z := hloglam.div_const 2
   have hadd : Laplacian.laplacian (fun p => Real.log (u p) + Real.log (lam p) / 2) z =
@@ -79,7 +79,7 @@ theorem conformalCurvature_eq_GE {u lam q ρ : ℂ → ℝ} {μ : ℝ} {z : ℂ}
     ring
   exact hmain
 
-theorem planeGaussianCurvature_eq_GE {u lam q ρ f : ℂ → ℝ} {μ : ℝ} {z : ℂ}
+theorem planeGaussianCurvature_eq {u lam q ρ f : ℂ → ℝ} {μ : ℝ} {z : ℂ}
     (hf : ContDiff ℝ ∞ f) (hfρ : f =ᶠ[𝓝 z] fun p => Real.log (ρ p))
     (hu : ContDiffAt ℝ 2 u z) (hlam : ContDiffAt ℝ 2 lam z)
     (hu0 : 0 < u z) (hlam0 : 0 < lam z) (hρ : ∀ p, ρ p = u p * Real.sqrt (lam p))
@@ -89,7 +89,7 @@ theorem planeGaussianCurvature_eq_GE {u lam q ρ f : ℂ → ℝ} {μ : ℝ} {z 
       (u z)⁻¹ ^ 2 * (q z + μ + (lam z)⁻¹ * (fderiv ℝ (fun p => Real.log (u p)) z 1 ^ 2 +
         fderiv ℝ (fun p => Real.log (u p)) z Complex.I ^ 2)) := by
   rw [planeGaussianCurvature_conformal hf, (laplacian_congr_nhds hfρ).eq_of_nhds,
-    ← conformalCurvature_eq_GE hu hlam hu0 hlam0 hρ hpde]
+    ← conformalCurvature_eq hu hlam hu0 hlam0 hρ hpde]
   have hρz : 0 < ρ z := by
     rw [hρ z]
     exact mul_pos hu0 (Real.sqrt_pos.2 hlam0)
@@ -99,18 +99,18 @@ theorem planeGaussianCurvature_eq_GE {u lam q ρ f : ℂ → ℝ} {μ : ℝ} {z 
       rw [Real.log_pow]; norm_num,
     Real.exp_log (by positivity), inv_pow]
 
-theorem fderiv_apply_eq_GE (f : ℂ → ℝ) (z w : ℂ) :
+theorem fderiv_apply_eq (f : ℂ → ℝ) (z w : ℂ) :
     fderiv ℝ f z w = w.re * fderiv ℝ f z 1 + w.im * fderiv ℝ f z Complex.I := by
   have hw : w = w.re • (1 : ℂ) + w.im • Complex.I := by
     apply Complex.ext <;> simp
   conv_lhs => rw [hw]
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
 
-theorem sigma_half_add_sq_le_GE {g : ℂ → ℝ} {z w : ℂ} {lamz qz μ σ : ℝ} (hlam : 0 < lamz)
+theorem sigma_half_add_sq_le {g : ℂ → ℝ} {z w : ℂ} {lamz qz μ σ : ℝ} (hlam : 0 < lamz)
     (hw : lamz * ‖w‖ ^ 2 = 1) (hq : σ / 2 ≤ qz) (hμ : 0 ≤ μ) :
     σ / 2 + (fderiv ℝ g z w) ^ 2 ≤
       qz + μ + lamz⁻¹ * (fderiv ℝ g z 1 ^ 2 + fderiv ℝ g z Complex.I ^ 2) := by
-  rw [fderiv_apply_eq_GE g z w]
+  rw [fderiv_apply_eq g z w]
   set a := fderiv ℝ g z 1
   set b := fderiv ℝ g z Complex.I
   have hn : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
@@ -125,7 +125,7 @@ theorem sigma_half_add_sq_le_GE {g : ℂ → ℝ} {z w : ℂ} {lamz qz μ σ : �
   rw [hinv]
   linarith
 
-theorem weighted_stability_of_second_variation_GE
+theorem weighted_stability_of_second_variation
     {u lam q ρ : ℂ → ℝ} {μ L : ℝ} {c : ℝ → ℂ} {v Q : ℝ → ℝ} (hL : 0 ≤ L)
     (hρ : ∀ p, ρ p = u p * Real.sqrt (lam p))
     (hu0 : ∀ s ∈ Icc 0 L, 0 < u (c s)) (hlam0 : ∀ s ∈ Icc 0 L, 0 < lam (c s))
@@ -155,7 +155,7 @@ theorem weighted_stability_of_second_variation_GE
       Real.sqrt_one]
   have hê : ρ (c s) * ‖deriv c s‖ = u (c s) := by
     rw [hρ, mul_assoc, hsq, mul_one]
-  have hK := conformalCurvature_eq_GE (q := q) (μ := μ) (hu s hs') (hlam s hs') hu1 hl1 hρ
+  have hK := conformalCurvature_eq (q := q) (μ := μ) (hu s hs') (hlam s hs') hu1 hl1 hρ
     (hpde s hs')
   rw [hê, hK, ← hQ s hs', hv s hs', Real.exp_neg, Real.exp_log hu1]
   field_simp

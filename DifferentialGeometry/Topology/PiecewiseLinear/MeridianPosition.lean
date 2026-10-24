@@ -8,7 +8,7 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 open Classical in
-structure Section34MeridianPosition
+structure MeridianPosition
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     (f : E × ℝ → F) (r : ℝ) (J : Set F) : Prop where
   circle : IsPLSphere 1 J
@@ -41,7 +41,7 @@ theorem IsCylindricalDiagram.exists_meridian_position
       continuous_inclusion _⟩ : C(J, M.space)).Nullhomotopic)
     (hess : ¬ (⟨inclusion hJB, continuous_inclusion hJB⟩ :
       C(J, (boundaryComplex 3 M).space)).Nullhomotopic) :
-    ∃ r ∈ Ioo (1 / 4 : ℝ) (3 / 4), Section34MeridianPosition D M f r J := by
+    ∃ r ∈ Ioo (1 / 4 : ℝ) (3 / 4), MeridianPosition D M f r J := by
   obtain ⟨r, hr, hfinite, hsides, haxes⟩ :=
     hf.exists_regular_meridian_position D M hD hM hends hdim hJ hJB
   exact ⟨r, hr, hJ, hJB, hnull, hess, hfinite, hsides, haxes⟩

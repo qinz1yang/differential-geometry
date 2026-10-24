@@ -141,7 +141,7 @@ theorem exists_isometry_close_of_homotopyEquiv
     apply hεδ.trans
     exact one_div_le_one_div_of_le hnpos (by linarith)
   have happ := hΦ.mono hsub horder hε
-  obtain ⟨f, hf, _⟩ := mostow_prasad_HGI g h K hK hgcurvature hhcurvature
+  obtain ⟨f, hf, _⟩ := mostow_prasad g h K hK hgcurvature hhcurvature
     hgcomplete hhcomplete hgvolume hhvolume u
   have hfmetric : Diffeomorph.pullbackMetric h f = g := by
     apply SmoothRiemannianMetric.ext_inner

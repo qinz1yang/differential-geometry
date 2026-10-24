@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Manifold Metric Filter
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -159,7 +159,7 @@ theorem exists_uniform_intrinsicBallChart_on_buffered_ball_of_curvature_injectiv
   have hlocρ : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
       (intrinsicFramedExp (I := I) (X.obj i).metric hEnorm x)
       (Metric.ball (0 : E) ρ) :=
-    fun z => hlocal ⟨z.1, Metric.ball_subset_ball hρ_le z.2⟩
+    fun z => hlocal ⟨z.1, _root_.Metric.ball_subset_ball hρ_le z.2⟩
   have hinjρ : Set.InjOn (intrinsicFramedExp (I := I) (X.obj i).metric hEnorm x)
       (Metric.ball (0 : E) ρ) :=
     (hN₁ i (le_trans (le_max_right _ _) hi) x
@@ -167,7 +167,7 @@ theorem exists_uniform_intrinsicBallChart_on_buffered_ball_of_curvature_injectiv
       (hcomplete.complete i) hρ_lt
   exact ⟨⟨Classical.choice (exists_intrinsic_ball_chart (I := I) (X.obj i).metric
       hEnorm x hlocρ hinjρ)⟩,
-    fun z hz v => hmetric z (Metric.ball_subset_ball hρ_le hz) v⟩
+    fun z hz v => hmetric z (_root_.Metric.ball_subset_ball hρ_le hz) v⟩
 
 end CheegerGromovCompactness
 end DifferentialGeometry
@@ -186,7 +186,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Manifold Metric Filter
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential

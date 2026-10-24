@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthPreP6DP4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDriverCondP6KA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_P6DP4
+theorem exists_subseq_forall_depthExtendable_of_hPN
     (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
     (hjt : ∀ᶠ n in atTop, (K n).time (j n).castSucc < t n)
     (htj : ∀ᶠ n in atTop, t n < (K n).time (j n).succ)
@@ -158,16 +159,16 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_P6DP4
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_C11G3.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K j t hjt htj ts ys R r L Tn aSeed haT hsT has p seedTrace hσt hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin
-  exact exists_subseq_forall_depthExtendable_kappaC_P6KA _ ts ys R hR hRlim hsurvive hanchor0
+  exact exists_subseq_forall_depthExtendable_kappaC _ ts ys R hR hRlim hsurvive hanchor0
     hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN (Cs := 4)
     (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4
+theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos
     (K : ℕ → RetainedCoreHistory.{u})
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -304,16 +305,16 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos_P6DP4.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K ts ys R r L Tn aSeed haT hsT has p seedTrace hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin
-  exact exists_subseq_forall_depthExtendable_kappaC_P6KA _ ts ys R hR hRlim hsurvive hanchor0
+  exact exists_subseq_forall_depthExtendable_kappaC _ ts ys R hR hRlim hsurvive hanchor0
     hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN (Cs := 4)
     (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-theorem hdist_uncond_of_depthExtendable_P6DP4
+theorem hdist_uncond_of_depthExtendable
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon)

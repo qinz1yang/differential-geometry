@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem mem_pieceInterior_of_dist_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem mem_pieceInterior_of_dist {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (h : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (p : (D.component i).Carrier)
@@ -28,7 +29,7 @@ theorem mem_pieceInterior_of_dist_S59 {M : ConnectedClosedOrientedManifold.{u} 3
       (by rw [riemannianEDistOf_self]; exact lt_trans (by simp) hp)
   exact ⟨p.2, (D.carrier.model.isInteriorPoint_iff_isInteriorPoint_val).mp hint⟩
 
-theorem isOpen_image_cutInterior_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem isOpen_image_cutInterior {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) {O : Set D.carrier.Carrier} (hO : IsOpen O)
     (hOI : O ⊆ D.carrier.interior) :
     IsOpen ((fun x => D.reconstruction.val (D.boundary.quotientMap x)) '' O) := by
@@ -51,7 +52,7 @@ theorem isOpen_image_cutInterior_S59 {M : ConnectedClosedOrientedManifold.{u} 3}
       (D.reconstructionAtlas.interiorDiffeomorph.toHomeomorph.isOpenMap _
         (hO.preimage continuous_subtype_val)))
 
-theorem not_mem_open_of_disjoint_dense_S59 {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z]
+theorem not_mem_open_of_disjoint_dense {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z]
     {S : Set A} (hS : Dense S) {f : A → Z} (hf : Continuous f) {U : Set Z} (hU : IsOpen U)
     (hd : Disjoint U (f '' S)) (a : A) : f a ∉ U := by
   intro ha
@@ -60,8 +61,8 @@ theorem not_mem_open_of_disjoint_dense_S59 {A Z : Type*} [TopologicalSpace A] [T
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem noncore_point_stage_S59 {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
-    (D : TruncatedCutData_IF4 cores t) (ht : cores.start ≤ t)
+theorem noncore_point_stage {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
+    (D : TruncatedCutData cores t) (ht : cores.start ≤ t)
     (hdom : ∀ i, range (D.truncation i).inclusion ⊆
       (cores.domain i t : Set (cores.model i).Carrier))
     {Q : OrientedThreeStage.{u}} (h : postStage F.observation t = Q)
@@ -97,23 +98,23 @@ theorem noncore_point_stage_S59 {K : ℕ} {cores : PersistentHyperbolicCores F K
         _).symm
     rw [himg]
     exact ((postStage F.observation t).toClosedOrientedManifold.componentOpen C).isOpen.isOpenMap_subtype_val _
-      (isOpen_image_cutInterior_S59 dec (dec.carrier.pieceInterior _).isOpen (fun x hx => hx.2))
+      (isOpen_image_cutInterior dec (dec.carrier.pieceInterior _).isOpen (fun x hx => hx.2))
   have hy : ((cutPieceMap dec i p).val : (postStage F.observation t).Carrier) ∈
       (fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val :
         (postStage F.observation t).Carrier)) ''
         (dec.carrier.pieceInterior (dec.components.piece i) : Set _) :=
-    ⟨p.val, mem_pieceInterior_of_dist_S59 dec i g' p hp, rfl⟩
+    ⟨p.val, mem_pieceInterior_of_dist dec i g' p hp, rfl⟩
   have hd : Disjoint ((fun x => ((dec.reconstruction.val (dec.boundary.quotientMap x)).val :
       (postStage F.observation t).Carrier)) ''
         (dec.carrier.pieceInterior (dec.components.piece i) : Set _))
-      (corePhi_S28 D ht c '' ((D.truncation c).core.interior : Set _)) := hnc c
-  have key := not_mem_open_of_disjoint_dense_S59
+      (corePhi D ht c '' ((D.truncation c).core.interior : Set _)) := hnc c
+  have key := not_mem_open_of_disjoint_dense
     (S := ((D.truncation c).core.interior : Set _))
     (ModelWithCorners.dense_interior (I := (D.truncation c).core.model)
       (M := (D.truncation c).core.Carrier))
-    (corePhi_continuous_S28 D ht hdom c) hU hd x
+    (corePhi_continuous D ht hdom c) hU hd x
   apply key
-  have hzy' : corePhi_S28 D ht c x = (cutPieceMap dec i p).val := hzy
+  have hzy' : corePhi D ht c x = (cutPieceMap dec i p).val := hzy
   rw [hzy']
   exact hy
 

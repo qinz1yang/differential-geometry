@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 import DifferentialGeometry.Topology.Order.LiminfSum
+import DifferentialGeometry.Analysis.InnerProductSpace.WeakLowerSemicontinuity
 
 noncomputable section
 
@@ -56,34 +57,9 @@ theorem norm_gradLpOfWitness_sq_le_liminf_of_weak_sub (hΩ : IsOpen Ω)
     simp only [gradLpOfWitness_eq_add_of_sub hΩ (hu _) hb (hdu _),
       gradLpOfWitness_eq_add_of_sub hΩ hv hb hdv, inner_add_left]
     exact (hweak z).add_const _
-  have hdual (F : Y →L[ℝ] ℝ) : Tendsto (fun n => F (DeGiorgi.gradLpOfWitness (hu n)))
-      atTop (𝓝 (F (DeGiorgi.gradLpOfWitness hv))) := by
-    have hF (w : Y) : F w = inner ℝ w ((_root_.InnerProductSpace.toDual ℝ Y).symm F) := by
-      rw [real_inner_comm, _root_.InnerProductSpace.toDual_symm_apply]
-    simpa only [hF] using hfull ((_root_.InnerProductSpace.toDual ℝ Y).symm F)
-  let B : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
-  have h := integral_quadratic_le_liminf_of_weak (μ := volume.restrict Ω)
-    (fun _ _ => B) (fun _ => B)
-    (fun _ _ _ => aestronglyMeasurable_const) (fun _ _ => aestronglyMeasurable_const)
-    (fun _ => ‖B‖) ‖B‖ (fun _ => Eventually.of_forall fun _ => le_rfl)
-    (Eventually.of_forall fun _ => le_rfl)
-    (fun δ hδ => Eventually.of_forall fun _ => Eventually.of_forall fun _ => by
-      change ‖B - B‖ ≤ δ
-      have he : B - B = 0 := by
-        ext x y
-        change B x y - B x y = 0
-        exact sub_self _
-      rw [he]
-      have hz : ‖(0 : E →L[ℝ] E →L[ℝ] ℝ)‖ = 0 := ContinuousLinearMap.opNorm_zero
-      exact hz.le.trans hδ.le)
-    (fun _ => Eventually.of_forall fun _ x => by
-      change 0 ≤ inner ℝ x x
-      exact real_inner_self_nonneg)
-    (fun n => DeGiorgi.gradLpOfWitness (hu n)) (DeGiorgi.gradLpOfWitness hv) hdual
-  have heq (w : Y) : (∫ x, B (w x) (w x) ∂volume.restrict Ω) = ‖w‖ ^ 2 := by
-    change inner ℝ w w = ‖w‖ ^ 2
-    exact real_inner_self_eq_norm_sq w
-  simpa only [heq] using h
+  exact DifferentialGeometry.Analysis.InnerProductSpace.norm_sq_le_liminf_of_tendsto_inner
+    (x := DeGiorgi.gradLpOfWitness hv)
+    (u := fun n => DeGiorgi.gradLpOfWitness (hu n)) hfull
 
 theorem norm_gradLpOfWitness_sq_eq_integral
     {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω) :

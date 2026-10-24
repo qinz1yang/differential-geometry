@@ -8,24 +8,23 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem faces_horizontal_ball_STR (e : rows_STR.edge.EdgeEnd) :
-    faces_STR.horizontal e = ballRes_STR :=
+theorem faces_horizontal_ball (e : rows.edge.EdgeEnd) :
+    faces.horizontal e = ballRes :=
   rfl
 
-theorem faces_end_disk_sphere_STR (e : rows_STR.edge.EdgeEnd) :
-    rows_STR.edge.disk e.1 ⊆ {p | uW_STR p = 4 / 5} := fun y hy =>
-  (Set.ext_iff.1 residualSet_ball_STR y).1 (faces_STR.horizontal_disk e hy)
+theorem faces_end_disk_sphere (e : rows.edge.EdgeEnd) :
+    rows.edge.disk e.1 ⊆ {p | uW_STR p = 4 / 5} := fun y hy =>
+  (Set.ext_iff.1 residualSet_ball y).1 (faces.horizontal_disk e hy)
 
-theorem faces_horizontalDisks_STR : rows_STR.edge.horizontalDisks =
-    {p | uW_STR p = 4 / 5 ∧ X135Radial.height p ≤ -(7 / 8 : ℝ)} :=
-  horizontalDisks_STR
+theorem faces_horizontalDisks : rows.edge.horizontalDisks =
+    {p | uW_STR p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} :=
+  horizontalDisks
 
+theorem faces_edgeEnd_nonempty : Nonempty rows.edge.EdgeEnd :=
+  ⟨endAt 0 (Or.inl rfl)⟩
 
-theorem faces_edgeEnd_nonempty_STR : Nonempty rows_STR.edge.EdgeEnd :=
-  ⟨endAt_STR 0 (Or.inl rfl)⟩
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

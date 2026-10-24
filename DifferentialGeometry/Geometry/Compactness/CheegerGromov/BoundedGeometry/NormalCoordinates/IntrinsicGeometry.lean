@@ -19,7 +19,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set
-open scoped Manifold ContDiff Topology Bundle
+open scoped Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -555,13 +555,13 @@ theorem framed_rm04_bounds
           (I := I) (M := Y.M) Y.metric
           (radialCurve (I := I) Y.metric x xRaw t))) ≤ R := by
     simpa only [FramedRm04Bound, xRaw] using hRm
-  have hupper := rm04_one_le (I := I) Y.metric x
+  have hupper := radialJacobi_one_le_of_curvature_bound (I := I) Y.metric x
     xRaw vRaw
     ha hK hVb (by norm_num) le_rfl le_rfl hzRaw havRaw hlaunchRaw
     hKbound hRmRaw hgamma (hcard _ hzMem) (D.frame _)
     (hpar _ hzMem) (hON _ hzMem) (hFdiff _ hzMem) hinitRaw
     (by simpa only [one_mul] using hmodelLe)
-  have hlower := rm04_one_ge (I := I) Y.metric x
+  have hlower := one_ge (I := I) Y.metric x
     xRaw vRaw
     ha hK hVb (by norm_num) le_rfl le_rfl hzRaw havRaw hlaunchRaw
     hKbound hRmRaw hgamma (hcard _ hzMem) (D.frame _)
@@ -1074,18 +1074,18 @@ theorem exists_intr_control
   have hmetricSub :
       Metric.ball (0 : E) (min rMetric rLocal) ⊆
         Metric.ball (0 : E) rMetric :=
-    Metric.ball_subset_ball (min_le_left _ _)
+    _root_.Metric.ball_subset_ball (min_le_left _ _)
   have hlocalSub :
       Metric.ball (0 : E) (min rMetric rLocal) ⊆
         Metric.ball (0 : E) rLocal :=
-    Metric.ball_subset_ball (min_le_right _ _)
+    _root_.Metric.ball_subset_ball (min_le_right _ _)
   refine ⟨?_, ?_⟩
   · intro z hz v
     exact hmetric k x z (hmetricSub hz) v
   · intro z
     exact hlocal k x ⟨z.1, hlocalSub z.2⟩
 
-theorem exists_rm04_radii
+theorem exists_uniform_framedMetricEquiv_radius
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hcomplete : SeqMetricComplete (I := I) X)
     (hgeom : SeqBoundedGeometry (I := I) X) :

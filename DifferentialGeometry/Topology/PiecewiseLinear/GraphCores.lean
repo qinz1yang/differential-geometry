@@ -64,15 +64,15 @@ theorem isClosed_graphSkeletonSpace_in_domain (𝒦 : LocallyFinitePLPieceIn Ea 
   exact heq ▸ hC.preimage continuous_subtype_val
 
 theorem exists_section34_graph_cores
-    {Cp : Section34VertexIndex 𝒦 𝒦' → Set M₁}
+    {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
     (hcompact : ∀ w, IsCompact (Cp w)) (hCpU : ∀ w, Cp w ⊆ U)
     (hvertex : ∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w))
     (hcover : graphSkeletonSpace 𝒦 ⊆ ⋃ w, interior (Cp w)) :
-    ∃ Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁,
+    ∃ Kcore : VertexIndex 𝒦 𝒦' → Set M₁,
       (∀ w, IsCompact (Kcore w) ∧ simplexBody 𝒦' w.1 ⊆ Kcore w ∧
         Kcore w ⊆ interior (Cp w)) ∧ graphSkeletonSpace 𝒦 ⊆ ⋃ w, Kcore w := by
   let f : 𝒦.complex.space → M₁ := fun x => 𝒦.map x
-  let A : Section34VertexIndex 𝒦 𝒦' → Set 𝒦.complex.space := fun w =>
+  let A : VertexIndex 𝒦 𝒦' → Set 𝒦.complex.space := fun w =>
     f ⁻¹' interior (Cp w)
   let S : Set 𝒦.complex.space := f ⁻¹' graphSkeletonSpace 𝒦
   have hSclosed : IsClosed S := isClosed_preimage_graphSkeletonSpace 𝒦
@@ -95,7 +95,7 @@ theorem exists_section34_graph_cores
   have hOcompact : ∀ w, IsCompact (closure (O w)) := fun w =>
     (𝒦.isEmbedding.isInducing.isCompact_preimage' (hcompact w)
       ((hCpU w).trans hrange)).of_isClosed_subset isClosed_closure (hOr w)
-  let Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁ := fun w =>
+  let Kcore : VertexIndex 𝒦 𝒦' → Set M₁ := fun w =>
     f '' closure (O w) ∪ simplexBody 𝒦' w.1
   refine ⟨Kcore, fun w => ⟨?_, subset_union_right, ?_⟩, ?_⟩
   · refine ((hOcompact w).image 𝒦.isEmbedding.continuous).union ?_
@@ -114,11 +114,11 @@ theorem exists_section34_graph_cores
     exact mem_iUnion.mpr ⟨w, Or.inl ⟨⟨x, hx⟩, subset_closure hw, rfl⟩⟩
 
 theorem exists_section34_graph_cores_of_isPLCellOn
-    {Cp CpBd : Section34VertexIndex 𝒦 𝒦' → Set M₁}
+    {Cp CpBd : VertexIndex 𝒦 𝒦' → Set M₁}
     (hcell : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCpU : ∀ w, Cp w ⊆ U)
     (hvertex : ∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w))
     (hcover : graphSkeletonSpace 𝒦 ⊆ ⋃ w, interior (Cp w)) :
-    ∃ Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁,
+    ∃ Kcore : VertexIndex 𝒦 𝒦' → Set M₁,
       (∀ w, IsCompact (Kcore w) ∧ simplexBody 𝒦' w.1 ⊆ Kcore w ∧
         Kcore w ⊆ Cp w \ CpBd w) ∧ graphSkeletonSpace 𝒦 ⊆ ⋃ w, Kcore w := by
   obtain ⟨Kcore, hKcore, hcover⟩ := exists_section34_graph_cores

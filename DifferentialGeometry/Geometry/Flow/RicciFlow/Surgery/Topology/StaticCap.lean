@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Metric.Cylinder
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -140,7 +141,6 @@ structure StaticCapScaffold where
   positive_lt_deep : positiveRadius < deepRadius
   deep_lt_one : deepRadius < 1
   deep_lt_cap : deepRadius < standardCapL
-
   deep_tip_side : deepRadius < standardCapRadiusOfZ (-2 * collarLength)
 
 def standardCapClosedCore : Set ThreeSpace := Metric.closedBall 0 standardCapL

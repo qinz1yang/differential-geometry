@@ -44,42 +44,42 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-def cgpInQ2_BAUGP : CGPTag_BAUGP L Z → Bool
+def isZeroSlimEdgeTag : BlockTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => true
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def cgpInQ3_BAUGP : CGPTag_BAUGP L Z → Bool
+def isZeroSlimTag : BlockTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => false
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def cgpQ2Tags_BAUGP : Finset (CGPTag_BAUGP L Z) :=
-  Finset.univ.filter fun t => cgpInQ2_BAUGP L Z t = true
+def zeroSlimEdgeTags : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => isZeroSlimEdgeTag L Z t = true
 
-def cgpQ3Tags_BAUGP : Finset (CGPTag_BAUGP L Z) :=
-  Finset.univ.filter fun t => cgpInQ3_BAUGP L Z t = true
+def zeroSlimTags : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => isZeroSlimTag L Z t = true
 
 open Classical in
-def cgpProjMap_BAUGP (t : Finset (CGPTag_BAUGP L Z)) (p : X) : BlockSpace (fun _ : CGPTag_BAUGP L Z
+def projectedGlobalMap (t : Finset (BlockTag L Z)) (p : X) : BlockSpace (fun _ : BlockTag L Z
     => ℝ²) :=
-  blockRestrict t (cgpGlobalMap_BAUGP L Z p)
+  blockRestrict t (globalBlockMap L Z p)
 
-def fc04Set_BAUGP (θ : ℝ) : Set X :=
+def circleCoreSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
-    ‖cgpCoord_BAUGP L Z (.inl j) p‖ ≤ θ}
+    ‖blockCoord L Z (.inl j) p‖ ≤ θ}
 
-def fc27EdgeSet_BAUGP (θ : ℝ) : Set X :=
+def edgeCoreSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.edgeB.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
-    |L.edgeB.coord_BAUGA j.1 p| ≤ θ * Δ ∧ cgpHeight_BAUGP L p ≤ θ * Δ}
+    |L.edgeB.coord j.1 p| ≤ θ * Δ ∧ edgeHeight L p ≤ θ * Δ}
 
-def fc27SlimSet_BAUGP (θ : ℝ) : Set X :=
+def slimCoreSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
-    |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 p| ≤ θ * 10 ^ 5 * Δ}
+    |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤ θ * 10 ^ 5 * Δ}
 
 end Defs
 
@@ -89,24 +89,24 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem cgpProjMap_apply_of_mem_BAUGP {t : Finset (CGPTag_BAUGP L Z)} {a : CGPTag_BAUGP L Z} (ha :
+theorem projectedGlobalMap_apply_of_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z} (ha :
     a ∈ t)
-    (p : X) : cgpProjMap_BAUGP L Z t p a = cgpGlobalMap_BAUGP L Z p a := by
-  simp only [cgpProjMap_BAUGP, blockRestrict_apply, ha, ite_true]
+    (p : X) : projectedGlobalMap L Z t p a = globalBlockMap L Z p a := by
+  simp only [projectedGlobalMap, blockRestrict_apply, ha, ite_true]
 
-theorem cgpMarker_projMap_BAUGP {t : Finset (CGPTag_BAUGP L Z)} {i : CGPMarkerIndex_BAUGP L}
+theorem marker_projectedGlobalMap {t : Finset (BlockTag L Z)} {i : CGPMarkerIndex_BAUGP L}
     (hi : cgpMarkerTag_BAUGP L Z i ∈ t) (p : X) :
-    cgpMarker_BAUGP L Z i (cgpProjMap_BAUGP L Z t p) = cgpMarker_BAUGP L Z i (cgpGlobalMap_BAUGP L
+    cgpMarker_BAUGP L Z i (projectedGlobalMap L Z t p) = cgpMarker_BAUGP L Z i (globalBlockMap L
         Z p) := by
   unfold cgpMarker_BAUGP
-  rw [cgpProjMap_apply_of_mem_BAUGP L Z hi]
+  rw [projectedGlobalMap_apply_of_mem L Z hi]
 
-theorem edge_mem_cgpQ2Tags_BAUGP (j : L.edgeB.finite_centres.toFinset) :
-    cgpMarkerTag_BAUGP L Z (.inr (.inr j)) ∈ cgpQ2Tags_BAUGP L Z :=
+theorem edgeTag_mem_zeroSlimEdgeTags (j : L.edgeB.finite_centres.toFinset) :
+    cgpMarkerTag_BAUGP L Z (.inr (.inr j)) ∈ zeroSlimEdgeTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
-theorem slim_mem_cgpQ3Tags_BAUGP (j : L.slim.finite_centres.toFinset) :
-    cgpMarkerTag_BAUGP L Z (.inr (.inl j)) ∈ cgpQ3Tags_BAUGP L Z :=
+theorem slimTag_mem_zeroSlimTags (j : L.slim.finite_centres.toFinset) :
+    cgpMarkerTag_BAUGP L Z (.inr (.inl j)) ∈ zeroSlimTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end Proj
@@ -117,27 +117,27 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem projected_cloud_scale_KA3_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {I : Type*} (ι : I → CGPMarkerIndex_BAUGP L)
-    (t : Finset (CGPTag_BAUGP L Z)) (ht : ∀ i, cgpMarkerTag_BAUGP L Z (ι i) ∈ t) (core : I → Set X)
+    (t : Finset (BlockTag L Z)) (ht : ∀ i, cgpMarkerTag_BAUGP L Z (ι i) ∈ t) (core : I → Set X)
     (hcore : ∀ i, core i ⊆ ball (cgpMarkerCentre_BAUGP L (ι i))
       (cgpMarkerDomain_BAUGP L (ι i) * ρ (cgpMarkerCentre_BAUGP L (ι i))))
     (hplateau : ∀ i p, p ∈ core i → cgpMarkerCutoff_BAUGP L (ι i) p = 1) (cloud : Set X)
     (hcover : ∀ p ∈ cloud, ∃ i, p ∈ core i) :
-    (∀ i p, 0 < cgpMarker_BAUGP L Z (ι i) (cgpProjMap_BAUGP L Z t p) →
+    (∀ i p, 0 < cgpMarker_BAUGP L Z (ι i) (projectedGlobalMap L Z t p) →
       3 * ρ (cgpMarkerCentre_BAUGP L (ι i)) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre_BAUGP L (ι i))
           / 4) ∧
-    (∀ x ∈ cgpProjMap_BAUGP L Z t '' cloud, ∃ i,
+    (∀ x ∈ projectedGlobalMap L Z t '' cloud, ∃ i,
       cgpMarker_BAUGP L Z (ι i) x = ρ (cgpMarkerCentre_BAUGP L (ι i))) ∧
-    (∀ sg : ℝ, 0 ≤ sg → sg ≤ 1 / 2 → ∀ p q : X, cgpProjMap_BAUGP L Z t p ∈ cgpProjMap_BAUGP L Z t
+    (∀ sg : ℝ, 0 ≤ sg → sg ≤ 1 / 2 → ∀ p q : X, projectedGlobalMap L Z t p ∈ projectedGlobalMap L Z t
         '' cloud →
-      cgpProjMap_BAUGP L Z t q ∈ cgpProjMap_BAUGP L Z t '' cloud →
-      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (cgpProjMap_BAUGP L Z t p) (cgpProjMap_BAUGP L Z t q) + sg
+      projectedGlobalMap L Z t q ∈ projectedGlobalMap L Z t '' cloud →
+      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (projectedGlobalMap L Z t p) (projectedGlobalMap L Z t q) + sg
           * ρ p)) ∧
     ∀ sg L' : ℝ, 0 ≤ sg → 0 ≤ L' → L' * sg ≤ 1 / 5 → ∀ p q : X,
-      cgpProjMap_BAUGP L Z t p ∈ cgpProjMap_BAUGP L Z t '' cloud →
-      cgpProjMap_BAUGP L Z t q ∈ cgpProjMap_BAUGP L Z t '' cloud →
-      dist (cgpProjMap_BAUGP L Z t q) (cgpProjMap_BAUGP L Z t p) ≤ L' * max (sg * ρ q) (sg * ρ p) →
+      projectedGlobalMap L Z t p ∈ projectedGlobalMap L Z t '' cloud →
+      projectedGlobalMap L Z t q ∈ projectedGlobalMap L Z t '' cloud →
+      dist (projectedGlobalMap L Z t q) (projectedGlobalMap L Z t p) ≤ L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
   have hD : ∀ i, cgpMarkerDomain_BAUGP L (ι i) = 200 ∨ cgpMarkerDomain_BAUGP L (ι i) = 100 * Δ ∨
@@ -150,96 +150,96 @@ theorem projected_cloud_scale_KA3_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hsmall' : ((Real.toNNReal Λ : NNReal) : ℝ) * (1000000 * Δ) ≤ 1 / 4 := by
     rw [Real.coe_toNNReal _ hΛ]
     exact hsmall
-  have hmk : ∀ i p, cgpMarker_BAUGP L Z (ι i) (cgpProjMap_BAUGP L Z t p) =
+  have hmk : ∀ i p, cgpMarker_BAUGP L Z (ι i) (projectedGlobalMap L Z t p) =
       ρ (cgpMarkerCentre_BAUGP L (ι i)) *
         (Subtype.val : ball (cgpMarkerCentre_BAUGP L (ι i))
           (cgpMarkerDomain_BAUGP L (ι i) * ρ (cgpMarkerCentre_BAUGP L (ι i))) → X).extend
           (fun z => cgpMarkerCutoff_BAUGP L (ι i) z.1) 0 p := by
     intro i p
-    rw [cgpMarker_projMap_BAUGP L Z (ht i), cgpMarker_globalMap_BAUGP L Z hΔ0]
-  obtain ⟨hs, hf, -⟩ := original_packet_marker_scale_binding (cgpProjMap_BAUGP L Z t) ρ
+    rw [marker_projectedGlobalMap L Z (ht i), cgpMarker_globalMap_BAUGP L Z hΔ0]
+  obtain ⟨hs, hf, -⟩ := original_packet_marker_scale_binding (projectedGlobalMap L Z t) ρ
     L.lipschitz_scale (fun i => cgpMarkerCentre_BAUGP L (ι i)) (fun i => cgpMarkerDomain_BAUGP L (ι
         i)) Δ hΔ
     hD hsmall' (fun i => hρ _) (fun i z => cgpMarkerCutoff_BAUGP L (ι i) z.1)
     (fun i => cgpMarker_BAUGP L Z (ι i)) hmk core hcore (fun i p hp => hplateau i p hp) cloud hcover
-  have hfull : ∀ x ∈ cgpProjMap_BAUGP L Z t '' cloud, ∃ i,
+  have hfull : ∀ x ∈ projectedGlobalMap L Z t '' cloud, ∃ i,
       cgpMarker_BAUGP L Z (ι i) x = ρ (cgpMarkerCentre_BAUGP L (ι i)) := by
     rintro x ⟨p, hp, rfl⟩
     exact hf p hp
   refine ⟨hs, hfull, fun sg hsg hsg1 p q hp hq => ?_, fun sg L' hsg hL' hLsg p q hp hq hd => ?_⟩
   · exact radius_control_of_retained_markers
-      (P := {z : X // cgpProjMap_BAUGP L Z t z ∈ cgpProjMap_BAUGP L Z t '' cloud})
-      (fun z => cgpProjMap_BAUGP L Z t z.1) (fun z => ρ z.1) (fun i => cgpMarker_BAUGP L Z (ι i))
+      (P := {z : X // projectedGlobalMap L Z t z ∈ projectedGlobalMap L Z t '' cloud})
+      (fun z => projectedGlobalMap L Z t z.1) (fun z => ρ z.1) (fun i => cgpMarker_BAUGP L Z (ι i))
       (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun i => hρ _)
       (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) (fun z => hfull _ z.2)
       (fun i z hz => hs i z.1 hz) hsg hsg1 ⟨p, hp⟩ ⟨q, hq⟩
   · obtain ⟨i, hi⟩ := hfull _ hp
     obtain ⟨j, hj⟩ := hfull _ hq
-    exact scale_ratio_of_any_preimages_KA3 (cgpProjMap_BAUGP L Z t) ρ (fun i => cgpMarker_BAUGP L Z
+    exact scale_ratio_of_any_preimages (projectedGlobalMap L Z t) ρ (fun i => cgpMarker_BAUGP L Z
         (ι i))
       (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun i => hρ _)
       (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) hs hsg hL' hLsg hi hj hd
 
-theorem fc27_edge_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
+theorem edge_marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.edgeB.finite_centres.toFinset) p,
-      0 < cgpMarker_BAUGP L Z (.inr (.inr j)) (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) p) →
+      0 < cgpMarker_BAUGP L Z (.inr (.inr j)) (projectedGlobalMap L Z (zeroSlimEdgeTags L Z) p) →
       3 * ρ j.1 / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ j.1 / 4) ∧
-    (∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8,
+    (∀ x ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) '' edgeCoreSet L 8,
       ∃ j : L.edgeB.finite_centres.toFinset, cgpMarker_BAUGP L Z (.inr (.inr j)) x = ρ j.1) ∧
     (∀ sg : ℝ, 0 ≤ sg → sg ≤ 1 / 2 → ∀ p q : X,
-      cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) p ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) ''
-          fc27EdgeSet_BAUGP L 8 →
-      cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) ''
-          fc27EdgeSet_BAUGP L 8 →
-      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) p)
-        (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q) + sg * ρ p)) ∧
+      projectedGlobalMap L Z (zeroSlimEdgeTags L Z) p ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) ''
+          edgeCoreSet L 8 →
+      projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) ''
+          edgeCoreSet L 8 →
+      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (projectedGlobalMap L Z (zeroSlimEdgeTags L Z) p)
+        (projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q) + sg * ρ p)) ∧
     ∀ sg L' : ℝ, 0 ≤ sg → 0 ≤ L' → L' * sg ≤ 1 / 5 → ∀ p q : X,
-      cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) p ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) ''
-          fc27EdgeSet_BAUGP L 8 →
-      cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) ''
-          fc27EdgeSet_BAUGP L 8 →
-      dist (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q) (cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L
+      projectedGlobalMap L Z (zeroSlimEdgeTags L Z) p ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) ''
+          edgeCoreSet L 8 →
+      projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q ∈ projectedGlobalMap L Z (zeroSlimEdgeTags L Z) ''
+          edgeCoreSet L 8 →
+      dist (projectedGlobalMap L Z (zeroSlimEdgeTags L Z) q) (projectedGlobalMap L Z (zeroSlimEdgeTags L
           Z) p) ≤
         L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
-  exact projected_cloud_scale_KA3_BAUGP L Z hΔ hΛ hsmall
+  exact marker_scale_on_projected_cloud L Z hΔ hΛ hsmall
     (fun j : L.edgeB.finite_centres.toFinset => (.inr (.inr j) : CGPMarkerIndex_BAUGP L))
-    (cgpQ2Tags_BAUGP L Z) (fun j => edge_mem_cgpQ2Tags_BAUGP L Z j)
-    (fun j => {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edgeB.coord_BAUGA j.1 p| ≤ 8 * Δ ∧
-      cgpHeight_BAUGP L p ≤ 8 * Δ})
+    (zeroSlimEdgeTags L Z) (fun j => edgeTag_mem_zeroSlimEdgeTags L Z j)
+    (fun j => {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edgeB.coord j.1 p| ≤ 8 * Δ ∧
+      edgeHeight L p ≤ 8 * Δ})
     (fun j p hp => hp.1)
-    (fun j p hp => L.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 ((Set.Finite.mem_toFinset _).mp j.2) hp.1
+    (fun j p hp => L.edgeB.cutoff_eq_one_of_le hΔ0 ((Set.Finite.mem_toFinset _).mp j.2) hp.1
       hp.2.1 hp.2.2)
-    (fc27EdgeSet_BAUGP L 8) (fun p hp => hp)
+    (edgeCoreSet L 8) (fun p hp => hp)
 
-theorem fc27_slim_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
+theorem slim_marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.slim.finite_centres.toFinset) p,
-      0 < cgpMarker_BAUGP L Z (.inr (.inl j)) (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) p) →
+      0 < cgpMarker_BAUGP L Z (.inr (.inl j)) (projectedGlobalMap L Z (zeroSlimTags L Z) p) →
       3 * ρ j.1 / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ j.1 / 4) ∧
-    (∀ x ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8,
+    (∀ x ∈ projectedGlobalMap L Z (zeroSlimTags L Z) '' slimCoreSet L 8,
       ∃ j : L.slim.finite_centres.toFinset, cgpMarker_BAUGP L Z (.inr (.inl j)) x = ρ j.1) ∧
     (∀ sg : ℝ, 0 ≤ sg → sg ≤ 1 / 2 → ∀ p q : X,
-      cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) p ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) ''
-          fc27SlimSet_BAUGP L 8 →
-      cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) ''
-          fc27SlimSet_BAUGP L 8 →
-      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) p)
-        (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q) + sg * ρ p)) ∧
+      projectedGlobalMap L Z (zeroSlimTags L Z) p ∈ projectedGlobalMap L Z (zeroSlimTags L Z) ''
+          slimCoreSet L 8 →
+      projectedGlobalMap L Z (zeroSlimTags L Z) q ∈ projectedGlobalMap L Z (zeroSlimTags L Z) ''
+          slimCoreSet L 8 →
+      |sg * ρ q - sg * ρ p| ≤ 2 * (dist (projectedGlobalMap L Z (zeroSlimTags L Z) p)
+        (projectedGlobalMap L Z (zeroSlimTags L Z) q) + sg * ρ p)) ∧
     ∀ sg L' : ℝ, 0 ≤ sg → 0 ≤ L' → L' * sg ≤ 1 / 5 → ∀ p q : X,
-      cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) p ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) ''
-          fc27SlimSet_BAUGP L 8 →
-      cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) ''
-          fc27SlimSet_BAUGP L 8 →
-      dist (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q) (cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L
+      projectedGlobalMap L Z (zeroSlimTags L Z) p ∈ projectedGlobalMap L Z (zeroSlimTags L Z) ''
+          slimCoreSet L 8 →
+      projectedGlobalMap L Z (zeroSlimTags L Z) q ∈ projectedGlobalMap L Z (zeroSlimTags L Z) ''
+          slimCoreSet L 8 →
+      dist (projectedGlobalMap L Z (zeroSlimTags L Z) q) (projectedGlobalMap L Z (zeroSlimTags L
           Z) p) ≤
         L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
-  exact projected_cloud_scale_KA3_BAUGP L Z hΔ hΛ hsmall
+  exact marker_scale_on_projected_cloud L Z hΔ hΛ hsmall
     (fun j : L.slim.finite_centres.toFinset => (.inr (.inl j) : CGPMarkerIndex_BAUGP L))
-    (cgpQ3Tags_BAUGP L Z) (fun j => slim_mem_cgpQ3Tags_BAUGP L Z j)
+    (zeroSlimTags L Z) (fun j => slimTag_mem_zeroSlimTags L Z j)
     (fun j => {p | p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
-      |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 p| ≤ 8 * 10 ^ 5 * Δ})
+      |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤ 8 * 10 ^ 5 * Δ})
     (fun j p hp => by
       have h := hp.1
       change p ∈ ball j.1 (1000000 * Δ * ρ j.1)
@@ -247,17 +247,17 @@ theorem fc27_slim_cloud_scale_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : 
       norm_num at h ⊢
       exact h)
     (fun j p hp => by
-      change L.slim.cutoff_BCNT j.1 p = 1
+      change L.slim.cutoff j.1 p = 1
       rw [slimFamily_cutoff_eq_KA2_BAUGP L ((Set.Finite.mem_toFinset _).mp j.2)]
-      exact SlimCentreOn.cutoff_eq_one_of_abs_coord_le_BAUGP _ hp.1 hp.2)
-    (fc27SlimSet_BAUGP L 8) (fun p hp => hp)
+      exact SlimCentreOn.cutoff_eq_one_of_abs_coord_le _ hp.1 hp.2)
+    (slimCoreSet L 8) (fun p hp => hp)
 
-theorem fc04_first_cloud_scale_BAUGP {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
-    (∀ p, scaleRadius (cgpScaleTag_BAUGP L Z) sg (cgpGlobalMap_BAUGP L Z p) = sg * ρ p) ∧
-    (∀ x y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²),
+theorem first_cloud_scale_control {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :
+    (∀ p, scaleRadius (cgpScaleTag_BAUGP L Z) sg (globalBlockMap L Z p) = sg * ρ p) ∧
+    (∀ x y : BlockSpace (fun _ : BlockTag L Z => ℝ²),
       |scaleRadius (cgpScaleTag_BAUGP L Z) sg x - scaleRadius (cgpScaleTag_BAUGP L Z) sg y| ≤ sg *
           dist x y) ∧
-    ∀ x ∈ range (cgpGlobalMap_BAUGP L Z), ∀ y ∈ range (cgpGlobalMap_BAUGP L Z),
+    ∀ x ∈ range (globalBlockMap L Z), ∀ y ∈ range (globalBlockMap L Z),
       dist y x ≤
         L' * max (scaleRadius (cgpScaleTag_BAUGP L Z) sg y) (scaleRadius (cgpScaleTag_BAUGP L Z) sg
             x) →
@@ -265,10 +265,10 @@ theorem fc04_first_cloud_scale_BAUGP {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' *
           ∧
         scaleRadius (cgpScaleTag_BAUGP L Z) sg y ≤ (5 / 3) * scaleRadius (cgpScaleTag_BAUGP L Z) sg
             x := by
-  have hr : ∀ p, scaleRadius (cgpScaleTag_BAUGP L Z) sg (cgpGlobalMap_BAUGP L Z p) = sg * ρ p := by
+  have hr : ∀ p, scaleRadius (cgpScaleTag_BAUGP L Z) sg (globalBlockMap L Z p) = sg * ρ p := by
     intro p
     rw [scaleRadius, cgpGlobalMap_scale_BAUGP]
-  have hlip : ∀ x y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²),
+  have hlip : ∀ x y : BlockSpace (fun _ : BlockTag L Z => ℝ²),
       |scaleRadius (cgpScaleTag_BAUGP L Z) sg x - scaleRadius (cgpScaleTag_BAUGP L Z) sg y| ≤
         sg * dist x y := by
     intro x y
@@ -279,7 +279,7 @@ theorem fc04_first_cloud_scale_BAUGP {L' sg : ℝ} (hsg : 0 ≤ sg) (hLsg : L' *
   rw [hr, hr] at hd ⊢
   have hp := mul_nonneg hsg (hρ p).le
   have hq := mul_nonneg hsg (hρ q).le
-  have h1 := hlip (cgpGlobalMap_BAUGP L Z p) (cgpGlobalMap_BAUGP L Z q)
+  have h1 := hlip (globalBlockMap L Z p) (globalBlockMap L Z q)
   rw [hr, hr, dist_comm] at h1
   have h2 : |sg * ρ p - sg * ρ q| ≤ max (sg * ρ q) (sg * ρ p) / 5 := by
     calc |sg * ρ p - sg * ρ q| ≤ sg * (L' * max (sg * ρ q) (sg * ρ p)) :=

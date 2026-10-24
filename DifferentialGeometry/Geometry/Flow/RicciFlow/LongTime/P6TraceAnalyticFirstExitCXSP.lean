@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-theorem exists_pair_firstExit_of_local_analytic_CXSP :
+theorem exists_pair_firstExit_of_local_analytic :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p q : (H.stageAt t).Carrier}
@@ -38,11 +38,11 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
         (_hspace : (Cgrad : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4)
         (_hKℓ : K * ℓ ^ 2 ≤ 1)
         (_hK : 2 * Real.sqrt 3 * (4 * M / Q + max (8 * M / Q) (2 * Real.exp 4)) * Q ≤ K)
-        (_hmargin : A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+        (_hmargin : A.pairEDist (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - a)) < X)
         (_hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → ∀ z : (H.stageAt w).Carrier,
             (z = A.point (H.activeStage w) (H.activeStage_mono haw)
@@ -53,7 +53,7 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
             H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime w z)
         (_hgrad : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → H.time (H.activeStage w) < (w : ℝ) →
             ∀ z : (H.stageAt w).Carrier,
@@ -72,7 +72,7 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
                   Real.sqrt ((H.stageMetric (H.activeStage w) w).inner z ξ ξ))
         (_hpin : ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : a ≤ v) (_hvt : v ≤ t),
           (∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-            v < w → w < t → A.pairEDist_CXSP (hat := hat) B w haw hwt < X) →
+            v < w → w < t → A.pairEDist (hat := hat) B w haw hwt < X) →
           ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
             v < w → w < t → H.time (H.activeStage w) < (w : ℝ) →
             ∀ z : (H.stageAt w).Carrier,
@@ -84,11 +84,11 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
                   (H.activeStage_mono hwt)) ℓ) →
             InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage w) w) (a₀ + w) z),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-          A.pairEDist_CXSP (hat := hat) B v hav hvt < X ∧
-            A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
-              A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+          A.pairEDist (hat := hat) B v hav hvt < X ∧
+            A.pairEDist (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B t hat le_rfl +
                 ENNReal.ofReal ((8 / ℓ) * ((t : ℝ) - v)) := by
-  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_pair_firstExit_of_good_ricci_CXSP.{u}
+  obtain ⟨ε₀, hε₀, hfirst⟩ := exists_pair_firstExit_of_good_ricci.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H a t hat p q A B params records hOld hcan hacc hm hD ε C1 C2 qcan M Q a₀ K Ctime
     Cgrad hM hqM hscalarA hscalarB htime hscale ℓ hℓ X ha₀ hQ hlate hspace hKℓ hK
@@ -100,7 +100,7 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
   have haw : a ≤ w := (show (a : ℝ) ≤ v from hav).trans hvs.le
   have hwt : w ≤ t := hst.le
   have hact : H.activeStage w = j :=
-    H.activeStage_eq_of_regular_stage_CXSP w j hjs.le hnext
+    H.activeStage_eq_of_regular_stage w j hjs.le hnext
   subst j
   have htimeV : Ctime * M * ((t : ℝ) - v) ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_left (show (a : ℝ) ≤ v from hav) (t : ℝ))
@@ -108,14 +108,14 @@ theorem exists_pair_firstExit_of_local_analytic_CXSP :
   have hlateW : 1 ≤ Q * (w : ℝ) :=
     hlate.trans (mul_le_mul_of_nonneg_left (show (a : ℝ) ≤ w from haw) hQ.le)
   rcases hz with hz | hz
-  · exact A.ricci_on_ball_of_good_suffix_CXSP hat hM hqM
+  · exact A.ricci_on_ball_of_good_suffix hat hM hqM
       (fun u hau hut hvu hutlt hR =>
         hgood v hav hvt hstay u hau hut hvu hutlt _ (Or.inl rfl) hR)
       hscalarA htimeV w haw hvs hwt hjs
       (fun y hy hR η => hgrad v hav hvt hstay w haw hwt hvs hst hjs y (Or.inl hy) hR η)
       ha₀ hQ hlateW hℓ hspace hKℓ hK z
       (hpin v hav hvt hstay w haw hwt hvs hst hjs z (Or.inl hz)) hz ξ
-  · exact B.ricci_on_ball_of_good_suffix_CXSP hat hM hqM
+  · exact B.ricci_on_ball_of_good_suffix hat hM hqM
       (fun u hau hut hvu hutlt hR =>
         hgood v hav hvt hstay u hau hut hvu hutlt _ (Or.inr rfl) hR)
       hscalarB htimeV w haw hvs hwt hjs

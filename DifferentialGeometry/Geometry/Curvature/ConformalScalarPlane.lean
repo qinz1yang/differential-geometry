@@ -16,12 +16,12 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-theorem trace_complex_WS2 (L : ℂ →L[ℝ] ℂ) :
+theorem trace_complex (L : ℂ →L[ℝ] ℂ) :
     LinearMap.trace ℝ ℂ L.toLinearMap = (L 1).re + (L Complex.I).im := by
   rw [LinearMap.trace_eq_matrix_trace ℝ Complex.basisOneI]
   simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply]
 
-theorem laplacian_euclidean_complex_WS2 {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
+theorem laplacian_euclidean_complex {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
     laplacian (LeviCivita (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
       Laplacian.laplacian F z := by
   have hmet : euclideanMetric ℂ = conformalEuclideanMetric (fun _ : ℂ => (0 : ℝ))
@@ -72,13 +72,13 @@ theorem laplacian_euclidean_complex_WS2 {F : ℂ → ℝ} {z : ℂ} (hF : ContDi
       (fderiv ℝ (fun x => gradient F x) z).toLinearMap := LinearMap.ext hcov
   change LinearMap.trace ℝ ℂ
     (LeviCivita (euclideanMetric ℂ) (gradientFun (euclideanMetric ℂ) F) z).toLinearMap = _
-  rw [htr, trace_complex_WS2]
+  rw [htr, trace_complex]
   exact hdiv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem metricScalarAt_euclideanMetric_complex_WS2 (z : ℂ) :
+theorem metricScalarAt_euclideanMetric_complex (z : ℂ) :
     metricScalarAt (euclideanMetric ℂ) z = 0 := by
   have h : euclideanMetric ℂ = DifferentialGeometry.euclideanMetric (E := ℂ) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -87,7 +87,7 @@ theorem metricScalarAt_euclideanMetric_complex_WS2 (z : ℂ) :
   rw [h]
   exact euclideanMetric_scalarCurvature z
 
-theorem scalarCurv_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
+theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
     (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
     (hiN : ∀ q : N, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
@@ -96,7 +96,7 @@ theorem scalarCurv_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, 
       -Laplacian.laplacian (fun p => Real.log (diskMapConformalCoefficient g U p)) q /
         diskMapConformalCoefficient g U q := by
   classical
-  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data_WS2 g N hUN hiN hconf
+  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data g N hUN hiN hconf
   let lam : ℂ → ℝ := diskMapConformalCoefficient g U
   let F : ℂ → ℝ := fun p => (1 / 2) * Real.log (lam p)
   have hFC : ContDiffOn ℝ ∞ F (N : Set ℂ) :=
@@ -110,7 +110,7 @@ theorem scalarCurv_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, 
       DifferentialGeometry.conformalMetric g₀ u := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [pullback_inner_conformal_WS2 g N hUN hiN hconf x v w]
+    rw [pullback_inner_conformal g N hUN hiN hconf x v w]
     change diskMapConformalCoefficient g U x * @inner ℝ ℂ _ v w =
       Real.exp (2 * ((1 / 2) * Real.log (lam x))) * @inner ℝ ℂ _ v w
     congr 1
@@ -122,12 +122,12 @@ theorem scalarCurv_pullback_conformal_WS2 (g : SmoothRiemannianMetric 𝓘(ℝ, 
   have hlap : laplacian (LeviCivita g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q := by
     rw [laplacian_restrictOpen_of_contMDiffAt (euclideanMetric ℂ) N (f := F) (x := q)
       (contMDiffAt_iff_contDiffAt.mpr hF2)]
-    exact laplacian_euclidean_complex_WS2 hF2
+    exact laplacian_euclidean_complex hF2
   have hflat : scalarCurv g₀ q = 0 := by
     rw [← metricScalar_eq_scal]
     rw [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
       (euclideanMetric ℂ) N q]
-    exact metricScalarAt_euclideanMetric_complex_WS2 q
+    exact metricScalarAt_euclideanMetric_complex q
   have hlog : ContDiffAt ℝ 2 (fun p => Real.log (lam p)) q :=
     ((hlamC.log (fun z hz => (hlamP z hz).ne')).contDiffAt (N.isOpen.mem_nhds q.2)).of_le
       (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
@@ -149,7 +149,7 @@ section MorreyPlanarK
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-theorem IsMorreyDisk.stability_inequality_conformal_planar_WS2
+theorem IsMorreyDisk.stability_inequality_conformal_planar
     (hdim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U) (W : Set M) (hW : Set.range u ⊆ W)
@@ -170,11 +170,11 @@ theorem IsMorreyDisk.stability_inequality_conformal_planar_WS2
   have hconf : ∀ z ∈ N, DiskMapConformalAt g U z :=
     fun z hz => hu.conformal_of_extension hExt z (hNball hz)
   obtain ⟨VJ, hC, hb, hs⟩ :=
-    IsMorreyDisk.stability_inequality_conformal_nu_free_WS2 hdim hγ hu hExt W hW o N hNball hUN
+    Geometry.IsMorreyDisk.stability_inequality_conformal_nu_free hdim hγ hu hExt W hW o N hNball hUN
       hiN hint
   refine ⟨VJ, hC, fun z hz => ?_, hs⟩
   have h1 := hb ⟨z, hz⟩
-  rw [scalarCurv_pullback_conformal_WS2 g N hUN hiN hconf ⟨z, hz⟩] at h1
+  rw [scalarCurv_pullback_conformal g N hUN hiN hconf ⟨z, hz⟩] at h1
   rw [mul_comm 2, ← div_div]
   exact h1
 

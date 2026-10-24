@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.edist_le_add_of_slab_ricci_P6M4 (H : ObservedHistory.{u})
+theorem ObservedHistory.edist_le_add_of_slab_ricci (H : ObservedHistory.{u})
     (e : Fin H.eventCount) {s t ℓ : ℝ} (hℓ : 0 < ℓ) (hst : s ≤ t) (hs : H.time e.castSucc < s)
     (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier)
     (hRic : ∀ r ∈ Ioo s t, ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
@@ -29,7 +29,7 @@ theorem ObservedHistory.edist_le_add_of_slab_ricci_P6M4 (H : ObservedHistory.{u}
     (fun _ hr => ⟨hs.le.trans hr.1, lt_of_le_of_lt hr.2 ht⟩)
     (fun _ hr => ⟨hs.trans hr.1, hr.2.trans ht⟩) p q hRic
 
-theorem ObservedHistory.firstExit_distance_P6M4 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem ObservedHistory.firstExit_distance (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time e.castSucc < a)
     (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier) {X : ℝ≥0∞}
     (hmargin : riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
@@ -50,7 +50,7 @@ theorem ObservedHistory.firstExit_distance_P6M4 (H : ObservedHistory.{u}) (e : F
         riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
-    exact H.edist_le_add_of_slab_ricci_P6M4 e hℓ hst (ha.trans_le has) ht p q
+    exact H.edist_le_add_of_slab_ricci e hℓ hst (ha.trans_le has) ht p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X}
@@ -82,7 +82,7 @@ theorem ObservedHistory.firstExit_distance_P6M4 (H : ObservedHistory.{u}) (e : F
   have hstar_eq : sInf S = a := by
     by_contra hne'
     have hlt : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
-    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.event e).incoming.flow
+    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
       (H.event e).incoming.equation hlt
       (fun r hr => ⟨ha.trans_le hr.1, lt_of_le_of_lt (hr.2.trans hstart) ht⟩) p q hstar_lt
     have hs₁S : s₁ ∈ S := by

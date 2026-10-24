@@ -20,12 +20,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem lfr29_kernel_forms_V4C {Δ τ b' s' s Λ b : ℝ} (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) :
+theorem kernel_forms {Δ τ b' s' s Λ b : ℝ} (hnum : Lfr29NumericC Δ τ b' s' s Λ b) :
     0 < b' ∧ 0 < s' ∧ b' < 1 / 10000 ∧ s' < 1 / 10000 ∧ Λ < 1 / (1000000 * Δ) ∧
       Λ < s' / (100000000 * Δ ^ 2) ∧ b' < 1 / (1000000 * Δ) ∧ s < b' / 100000 ∧
       s < s' / 100000 ∧ b < s / 100000 ∧ b < b' / 100000 ∧ 0 < s ∧ 0 < b ∧ 0 < Λ := by
   obtain ⟨⟨hb', hb'W, hs', hs'W⟩, ⟨hs, hsl⟩, ⟨hΛ, hΛl⟩, ⟨hb, hbl⟩⟩ := hnum
-  unfold lfr29WV4C at hb'W hs'W
+  unfold coarseBorderBound at hb'W hs'W
   simp only [lt_min_iff] at hb'W hs'W hΛl
   have hmin : min s (min b' s') = s := by
     apply min_eq_left
@@ -49,7 +49,7 @@ section Out
 
 variable {X : Type} [mX : MetricSpace X] {Y : Type} [mY : MetricSpace Y]
 
-def Lfr31OutV4C {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
+def Lfr31OutC {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ) (a : X) (c : ℝ) (hc : 0 < c)
     (Δ β' σ' : ℝ) : Prop :=
@@ -68,15 +68,15 @@ def Lfr31OutV4C {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
             (@KleinerLottApprox.toFun Y (Icc (0 : ℝ) L) (mY.rescale c hc) _ _ _ σ' Ga z).val =
               c * (G.toFun z).val
 
-theorem lfr31Out_of_numeric_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
-    (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
+theorem lfr31Out_of_numeric {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
+    (hnum : Lfr29NumericC Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρp : ρ p = 1) (hρa : 0 < ρ a) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (hlength : 200 * Δ ≤ C) (ha : dist a p ≤ 101 * Δ) (hqa : dist (F.toFun a).snd q < 2 * b) :
-    Lfr31OutV4C hC F G a (ρ a)⁻¹ (inv_pos.mpr hρa) Δ b' s' := by
+    Lfr31OutC hC F G a (ρ a)⁻¹ (inv_pos.mpr hρa) Δ b' s' := by
   obtain ⟨hb', hs', hsb', hss', hscale, hend, hbΔ, hσβ, hσσ, hβσ, hββ, -, -, hΛ⟩ :=
-    lfr29_kernel_forms_V4C hnum
+    kernel_forms hnum
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ.le
   have hclose : |ρ a - 1| ≤ 101 * Δ * Λ := by
     have hh := abs_scale_ratio_sub_one_le hρ (p := p) (a := a) (by rw [hρp]; norm_num)
@@ -92,8 +92,8 @@ theorem lfr31Out_of_numeric_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {
   exact ⟨F.recenterRescaleRealProduct a (inv_pos.mpr hρa) hFerror (by linarith) hFdomain,
     fun x => rfl, L, hL, hstrict, hLeq, Ga, hGa0, hGav⟩
 
-theorem lfr31Out_physical_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
-    (hnum : Lfr29NumericV4C Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
+theorem lfr31Out_physical {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
+    (hnum : Lfr29NumericC Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
     (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) b)
@@ -101,7 +101,7 @@ theorem lfr31Out_physical_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ
     (hlength : 200 * Δ ≤ C) (ha : dist a p ≤ 101 * Δ * ρ p)
     (hqa : dist (@KleinerLottApprox.toFun X (WithLp 2 (ℝ × Y))
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p _ b F a).snd q < 2 * b) :
-    @Lfr31OutV4C X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p q C b s hC F G a
+    @Lfr31OutC X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p q C b s hC F G a
         (ρ a / ρ p)⁻¹ (inv_pos.mpr (div_pos (hρpos a) (hρpos p))) Δ b' s' ∧
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ a / ρ p)⁻¹
           (inv_pos.mpr (div_pos (hρpos a) (hρpos p))) =
@@ -110,18 +110,18 @@ theorem lfr31Out_physical_V4C {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ
   have hra : @dist X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toDist a p ≤ 101 * Δ := by
     rw [MetricSpace.rescale_dist, ← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     exact ha
-  exact ⟨@lfr31Out_of_numeric_V4C X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p a q Δ τ C
+  exact ⟨@lfr31Out_of_numeric X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p a q Δ τ C
     b s b' s' Λ (fun x => ρ x / ρ p) hnum hr (div_self (hρpos p).ne')
     (div_pos (hρpos a) (hρpos p)) hΔ hC F G hlength hra hqa,
     mX.rescale_inv_ratio (hρpos p) (hρpos a)⟩
 
 end Out
 
-theorem ClosedFamilyInstanceV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
-    {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+theorem ClosedFamilyInstanceAtRegister.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withLfr29)
+    {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceV4 K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
+    (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
       200 * R.later.excl.Δ < C ∧
       Nonempty (@KleinerLottApprox M.X (WithLp 2 (ℝ × Y))
@@ -136,7 +136,7 @@ theorem ClosedFamilyInstanceV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
         dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
           (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b Fj a).snd q <
             2 * R.later.split.b →
-        @Lfr31OutV4C M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
+        @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
           R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
           (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ R.later.err.wk.b'
           R.later.err.wk.s' := by
@@ -148,14 +148,14 @@ theorem ClosedFamilyInstanceV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
     norm_num at *
     linarith
   exact ⟨Y, mY, q, C, hC, hCl, hF, hG, fun Fj Gj a ha hqa =>
-    (@lfr31Out_physical_V4C M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.lfr29_numeric_of_below_V4C h)
+    (@lfr31Out_physical M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.numeric_of_below h)
       F.family.lipschitz_scale F.ρ_pos hΔ hC Fj Gj hCl.le ha hqa).1⟩
 
-theorem ClosedFamilyInstanceC14DV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedThresholdsV4 D} (h : ClosedStrategyBelowV4 T U.withLfr29_V4C)
-    {R : ClosedRegisterV4 D T} {W : CompactCarrier.{u}}
+theorem ClosedFamilyInstanceDensity.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withLfr29)
+    {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
+    (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
       200 * R.later.excl.Δ < C ∧
       Nonempty (@KleinerLottApprox M.X (WithLp 2 (ℝ × Y))
@@ -170,51 +170,10 @@ theorem ClosedFamilyInstanceC14DV4.endpoint_V4C {K : ℕ} {D : ClosedEarlyData}
         dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
           (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b Fj a).snd q <
             2 * R.later.split.b →
-        @Lfr31OutV4C M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
+        @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
           R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
           (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ R.later.err.wk.b'
           R.later.err.wk.s' :=
-  F.toC14_VAL6.endpoint_V4C h j hj
-
-theorem exists_closed_realization_endpoint_V4C (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
-    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
-    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedThresholdsV4 D) :
-    ∃ T : ClosedThresholdsV4 D, ClosedStrategyRefinesV4 T U.withLfr29_V4C ∧
-      ClosedStrategyBelowV4 T U ∧ ClosedFamilyAtC14DV4 K Wseq gseq T ∧
-      ∀ R : ClosedRegisterV4 D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz,
-          ∀ j ∈ F.family.edge.centres,
-            ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
-              200 * R.later.excl.Δ < C ∧
-              ∃ (Fj : @KleinerLottApprox M.X (WithLp 2 (ℝ × Y))
-                  (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j
-                  (WithLp.toLp 2 ((0 : ℝ), q)) R.later.split.b)
-                (Gj : @KleinerLottApprox Y (Icc (0 : ℝ) C) mY _ q ⟨0, le_rfl, hC⟩
-                  R.later.err.s),
-                ∀ a : M.X, dist a j ≤ 101 * R.later.excl.Δ * F.ρ j →
-                  dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
-                    (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b
-                    Fj a).snd q < 2 * R.later.split.b →
-                  @Lfr31OutV4C M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q
-                    C R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
-                    (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ
-                    R.later.err.wk.b' R.later.err.wk.s' := by
-  obtain ⟨T, hTU, -, -, hfam⟩ :=
-    exists_closed_realization_C14D_VAL6 K hK A hA Wseq gseq hf hg U.withLfr29_V4C
-  have hb : ClosedStrategyBelowV4 T U.withLfr29_V4C := hTU.below_VAL6
-  refine ⟨T, hTU, hb.trans_VAL6 U.withLfr29_below_V4C, hfam, fun R => ?_⟩
-  obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
-  obtain ⟨-, -, -, -, -, -, δc, -, hδc, ht⟩ := hF R
-  refine ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
-    R.later.split.β₁, δ'F R.stage R.later.circle R.later.excl R.later.err R.later.scale
-    R.later.split.b R.later.split.β₁, ΛzF R.stage R.later.circle R.later.excl R.later.err
-    R.later.scale R.later.split.b R.later.split.β₁, δc, hδc, fun m hm => ?_⟩
-  obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
-  refine ⟨M, F, fun j hj => ?_⟩
-  obtain ⟨Y, mY, q, C, hC, hCl, ⟨Fj⟩, ⟨Gj⟩, hout⟩ := F.endpoint_V4C hb j hj
-  exact ⟨Y, mY, q, C, hC, hCl, Fj, Gj, hout Fj Gj⟩
+  F.toUnorientedInstance.endpoint_V4C h j hj
 
 end DifferentialGeometry.Geometry.Collapse

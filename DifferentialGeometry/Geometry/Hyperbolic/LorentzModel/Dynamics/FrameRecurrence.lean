@@ -53,7 +53,7 @@ theorem exists_compact_return_sequence (hm : 1 ≤ m)
       P g ∧ StrictMono k ∧
         Tendsto (fun j => (γ j : IsometryGroup m) * g * GeodesicFlow.diagonal (-(k j : ℝ)))
           atTop (𝓝 s) := by
-  let : T3Space (IsometryGroup m) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space_PO (by omega)
+  let : T3Space (IsometryGroup m) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space (by omega)
   let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient (by omega) Γ disc
   let := po_quotient_borel (by omega) Γ disc
   obtain ⟨K, hK, hKn⟩ := exists_compact_mem_nhds (1 : IsometryGroup m)

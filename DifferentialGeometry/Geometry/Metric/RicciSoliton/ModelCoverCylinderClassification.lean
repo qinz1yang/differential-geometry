@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderOrientation
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
-import DifferentialGeometry.Tensor.Exterior.Diffeomorph
+import DifferentialGeometry.Geometry.DifferentialForm.Diffeomorph
 import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedScaleWideC11Q4b
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlueSeedScale
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tracedKappa_of_window_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedKappa_of_window_seedScale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ}
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -111,7 +112,7 @@ theorem tracedKappa_of_window_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : 
   exact hK (ind n) (t n) (p n) (r n) hl (htime n) (hsmall n) (hvol n) hns (aSeed n) (haT n)
     (hclock n) (seedTrace n) v hav hvt hvwin _ hxball r'' hr''.le (by linarith) hpc
 
-def pre841Data_of_window_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def pre841Data_of_window_seedScale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 < κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -133,7 +134,7 @@ def pre841Data_of_window_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : P.Met
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history (ind n)).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history (ind n)).toHistory))
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)
@@ -177,20 +178,20 @@ def pre841Data_of_window_seedScale_C11V5 {P : OrientedThreeStage.{u}} {g : P.Met
     (hanti : AntitoneOn nr (Ici 0)) (hpos : ∀ τ : ℝ, 0 ≤ τ → 0 < nr τ)
     (hnrDoubling : ∃ C T₀ : ℝ, ∀ τ : ℝ, T₀ ≤ τ → nr (3 * τ / 4) ≤ C * nr τ)
     (hRle : ∀ n, R n ≤ (nr (t n) ^ 2)⁻¹) :
-    Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR := by
+    Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR := by
   have hr : ∀ n, 0 < r n := fun n => (hsmall n).1
   have hTpos : ∀ n, 0 ≤ (t n : ℝ) := fun n => (t n).2.1
-  have hratio := ratio_of_selection_C11Q4b (nr := nr) (Tn := fun n => (t n : ℝ))
+  have hratio := ratio_of_selection (nr := nr) (Tn := fun n => (t n : ℝ))
     (fun n => hpos _ (hTpos n)) hr hRle hradii
-  have hnrs := seedScale_of_doubling_C11Q4b (Tn := fun n => (t n : ℝ)) (r := r) hanti hpos
+  have hnrs := seedScale_of_doubling (Tn := fun n => (t n : ℝ)) (r := r) hanti hpos
     hnrDoubling htime hlate hratio
-  exact Pre841Data_C11K.ofTracedKappa N hκ hradii
-    (tracedKappa_of_window_seedScale_C11V5 hW ind t p r hlate htime hsmall hvol aSeed haT hclock
+  exact Pre841Data.ofTracedKappa N hκ hradii
+    (tracedKappa_of_window_seedScale hW ind t p r hlate htime hsmall hvol aSeed haT hclock
       seedTrace s hst y R hwin hnrs hdist)
 
-theorem nonempty_pre841Data_of_localKappa_seedScale_C11V5 {P : OrientedThreeStage.{u}}
+theorem nonempty_pre841Data_of_localKappa_seedScale {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (hloc : LocalKappaSupply_P6B F δ α nr)
+    (hacc : LargerBallAccuracySupply δ α) (hloc : LocalKappaSupply F δ α nr)
     {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallSeed : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -212,7 +213,7 @@ theorem nonempty_pre841Data_of_localKappa_seedScale_C11V5 {P : OrientedThreeStag
           H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history (ind n)).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history (ind n)).toHistory))
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop)
@@ -256,11 +257,11 @@ theorem nonempty_pre841Data_of_localKappa_seedScale_C11V5 {P : OrientedThreeStag
     (hanti : AntitoneOn nr (Ici 0)) (hpos : ∀ τ : ℝ, 0 ≤ τ → 0 < nr τ)
     (hnrDoubling : ∃ C T₀ : ℝ, ∀ τ : ℝ, T₀ ≤ τ → nr (3 * τ / 4) ≤ C * nr τ)
     (hRle : ∀ n, R n ≤ (nr (t n) ^ 2)⁻¹) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late_P6B
-    (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
-  exact ⟨pre841Data_of_window_seedScale_C11V5 (lt_min hκ₁ hκ')
-    (localKappaWindow_zero_of_window_and_small_seedScale_C11V5 hW₁ hsmallSeed) ind N t p r hlate
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
+    (localKappaLateSupply_of_envelope hacc hloc) A hA
+  exact ⟨pre841Data_of_window_seedScale (lt_min hκ₁ hκ')
+    (localKappaWindow_zero_of_window_and_small_seedScale hW₁ hsmallSeed) ind N t p r hlate
     htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hpos
     hnrDoubling hRle⟩
 

@@ -29,7 +29,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Relativ
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycleApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionApplications
 
 set_option autoImplicit false
 
@@ -41,7 +41,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance sphereDim_ASMNRM4 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
+local instance sphereDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
 theorem exists_deriv_smoothTransition_bound :
@@ -276,7 +276,7 @@ theorem isOpen_chart_image_ball (hc : Metric.closedBall 0 2 ⊆ c.source) :
 theorem isClosed_chart_image_closedBall [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.source)
     {r : ℝ} (hr : r ≤ 2) : IsClosed (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) r) :=
   ((isCompact_closedBall 0 r).image_of_continuousOn
-    (c.contMDiffOn.continuousOn.mono ((Metric.closedBall_subset_closedBall hr).trans hc))).isClosed
+    (c.contMDiffOn.continuousOn.mono ((_root_.Metric.closedBall_subset_closedBall hr).trans hc))).isClosed
 
 theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
@@ -382,7 +382,7 @@ theorem chartPush_not_mem (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
     rw [← this] at hnorm
     linarith [mem_ball_zero_iff.mp hw]
   · rw [chartPush_of_not_mem η hin]
-    exact fun h => hin (image_mono (Metric.ball_subset_ball (by linarith)) h)
+    exact fun h => hin (image_mono (_root_.Metric.ball_subset_ball (by linarith)) h)
 
 theorem exists_chartPush_eq (hc : Metric.closedBall 0 2 ⊆ c.source) {η : ℝ} (hη : 0 ≤ η)
     {y : Y} (hy : y ∉ c '' Metric.ball 0 (1 + η)) :
@@ -421,7 +421,7 @@ theorem exists_chartPush_eq (hc : Metric.closedBall 0 2 ⊆ c.source) {η : ℝ}
       congr 1
       rw [radialPush, hvn, hgr, hvdef, smul_smul, div_mul_div_cancel₀ hrpos.ne', div_self hwpos.ne',
         one_smul]
-  · refine ⟨y, fun h => hin (image_mono (Metric.ball_subset_ball (by norm_num)) h), ?_⟩
+  · refine ⟨y, fun h => hin (image_mono (_root_.Metric.ball_subset_ball (by norm_num)) h), ?_⟩
     exact chartPush_of_not_mem η hin
 
 end ChartPush

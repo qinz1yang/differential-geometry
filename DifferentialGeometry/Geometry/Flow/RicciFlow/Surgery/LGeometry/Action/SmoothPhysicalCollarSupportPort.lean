@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarTraceEnergyPort
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -70,7 +72,7 @@ theorem exists_smooth_physical_collar_cost_support
       (alphaO : (x : Jstage) → ℝ → (H.stage x.val).Carrier)
       (alphaS : (i : Eevent) → ℝ → W i) (alphaT : ℝ → (H.stage first).Carrier),
     let Tag := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : Tag → Type u := ActualPieceCarrier H first last j e (fun k => W (e k));
+    let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
     let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
       (Sum.elim (fun k => DS (e k)) (fun _ => DT));
     let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
@@ -329,7 +331,7 @@ theorem exists_smooth_physical_collar_cost_support
   refine ⟨Jclock, U, psi, F, hsupport, hAction, ?_⟩
   intro q Loriginal gOriginal Vorig Roriginal
   have hjoint0 :=
-    H.interleaved_actual_flow_joint_families (P := P) first last j e (fun k => W (e k))
+    H.interleaved_flow_joint_families (P := P) first last j e (fun k => W (e k))
       (fun k => DO (j k)) (fun k => DS (e k)) DT (fun k => SO (j k))
       (fun k => SS (e k)) ST (fun k => hSO (j k)) (fun k => hSS (e k)) hST
       (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s

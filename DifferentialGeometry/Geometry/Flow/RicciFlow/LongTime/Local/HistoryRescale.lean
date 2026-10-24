@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescalingRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -37,7 +38,7 @@ private theorem cast_metric_inner_P6N {X : Type*} [TopologicalSpace X]
   cases h
   rfl
 
-def rescale_P6N (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     RetainedCoreEvent P Q (a / r) (b / r) where
   discarded := E.discarded
   capped := E.capped
@@ -69,15 +70,15 @@ def rescale_P6N (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
       congrArg (fun z : ℝ => r⁻¹ * z) (E.old_metric_eq x v w)
   every_child_meets_old := E.every_child_meets_old
 
-theorem toMetricCutCapEvent_rescale_P6N (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
-    (E.rescale_P6N r hr).toMetricCutCapEvent = E.toMetricCutCapEvent.rescale r hr :=
+theorem toMetricCutCapEvent_rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).toMetricCutCapEvent = E.toMetricCutCapEvent.rescale r hr :=
   rfl
 
 end RetainedCoreEvent
 
 namespace RetainedCoreHistory
 
-def rescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) : RetainedCoreHistory.{u} where
+def rescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) : RetainedCoreHistory.{u} where
   horizon := H.horizon / r
   horizon_nonneg := div_nonneg H.horizon_nonneg hr.le
   eventCount := H.eventCount
@@ -87,66 +88,66 @@ def rescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) : RetainedC
   time_le_horizon := (div_le_div_iff_of_pos_right hr).mpr H.time_le_horizon
   stage := H.stage
   initialMetric := fun j => scaleMetric r⁻¹ (inv_pos.mpr hr) (H.initialMetric j)
-  coreEvent := fun i => (H.coreEvent i).rescale_P6N r hr
+  coreEvent := fun i => (H.coreEvent i).rescale r hr
   event_initial := (H.toHistory.rescale r hr).event_initial
   event_output := (H.toHistory.rescale r hr).event_output
   finalSlab := fun h =>
     (H.finalSlab ((div_lt_div_iff_of_pos_right hr).mp h)).rescale r hr
   final_initial := (H.toHistory.rescale r hr).final_initial
 
-theorem toHistory_rescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
-    (H.rescale_P6N r hr).toHistory = H.toHistory.rescale r hr :=
+theorem toHistory_rescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
+    (H.rescale r hr).toHistory = H.toHistory.rescale r hr :=
   rfl
 
-@[simp] theorem rescale_P6N_time (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
-    (j : Fin (H.eventCount + 1)) : (H.rescale_P6N r hr).time j = H.time j / r := rfl
+@[simp] theorem rescale_time (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
+    (j : Fin (H.eventCount + 1)) : (H.rescale r hr).time j = H.time j / r := rfl
 
-@[simp] theorem rescale_P6N_horizon (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
-    (H.rescale_P6N r hr).horizon = H.horizon / r := rfl
+@[simp] theorem rescale_horizon (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
+    (H.rescale r hr).horizon = H.horizon / r := rfl
 
-def traceOfRescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
+def traceOfRescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (A : BackwardPointTrace (H.rescale_P6N r hr).toHistory first last hle x) :
+    (A : BackwardPointTrace (H.rescale r hr).toHistory first last hle x) :
     BackwardPointTrace H.toHistory first last hle x :=
   ⟨A.point, A.endpoint_eq, A.crossing⟩
 
-def traceToRescale_P6N (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
+def traceToRescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H.toHistory first last hle x) :
-    BackwardPointTrace (H.rescale_P6N r hr).toHistory first last hle x :=
+    BackwardPointTrace (H.rescale r hr).toHistory first last hle x :=
   ⟨A.point, A.endpoint_eq, A.crossing⟩
 
-theorem nonempty_trace_rescale_iff_P6N {H : RetainedCoreHistory.{u}} (r : ℝ) (hr : 0 < r)
+theorem nonempty_trace_rescale_iff {H : RetainedCoreHistory.{u}} (r : ℝ) (hr : 0 < r)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier} :
-    Nonempty (BackwardPointTrace (H.rescale_P6N r hr).toHistory first last hle x) ↔
+    Nonempty (BackwardPointTrace (H.rescale r hr).toHistory first last hle x) ↔
       Nonempty (BackwardPointTrace H.toHistory first last hle x) :=
-  ⟨fun ⟨A⟩ => ⟨H.traceOfRescale_P6N r hr A⟩, fun ⟨A⟩ => ⟨H.traceToRescale_P6N r hr A⟩⟩
+  ⟨fun ⟨A⟩ => ⟨H.traceOfRescale r hr A⟩, fun ⟨A⟩ => ⟨H.traceToRescale r hr A⟩⟩
 
-theorem rescale_P6N_stageMetric (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
+theorem rescale_stage_metric (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     (j : Fin (H.eventCount + 1)) (t : ℝ) :
-    (H.rescale_P6N r hr).toHistory.stageMetric j t =
+    (H.rescale r hr).toHistory.stageMetric j t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.toHistory.stageMetric j (r * t)) :=
   H.toHistory.rescale_stageMetric r hr j t
 
-theorem rescale_P6N_incoming_initial (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) {s : ℝ}
+theorem rescale_incoming_initial (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
-    (G.rescale r hr).flow.base.metric ((H.rescale_P6N r hr).time
-        (Fin.last (H.rescale_P6N r hr).eventCount)) =
-      (H.rescale_P6N r hr).initialMetric (Fin.last (H.rescale_P6N r hr).eventCount) := by
+    (G.rescale r hr).flow.base.metric ((H.rescale r hr).time
+        (Fin.last (H.rescale r hr).eventCount)) =
+      (H.rescale r hr).initialMetric (Fin.last (H.rescale r hr).eventCount) := by
   change (G.rescale r hr).flow.base.metric (H.time (Fin.last H.eventCount) / r) =
     scaleMetric r⁻¹ (inv_pos.mpr hr) (H.initialMetric (Fin.last H.eventCount))
   rw [OrientedThreeStage.IncomingSlab.rescale_metric, mul_div_cancel₀ _ hr.ne', hG]
 
-theorem rescale_P6N_hend (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
+theorem rescale_hend (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r)
     (hend : H.time (Fin.last H.eventCount) = H.horizon) :
-    (H.rescale_P6N r hr).time (Fin.last (H.rescale_P6N r hr).eventCount) =
-      (H.rescale_P6N r hr).horizon := by
+    (H.rescale r hr).time (Fin.last (H.rescale r hr).eventCount) =
+      (H.rescale r hr).horizon := by
   change H.time (Fin.last H.eventCount) / r = H.horizon / r
   rw [hend]
 
-theorem rescale_scalar_P6N {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem rescale_scalar {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar t x = r * G.flow.scalar (r * t) x := by
   change DifferentialGeometry.Geometry.Curvature.metricScalarAt
@@ -155,10 +156,10 @@ theorem rescale_scalar_P6N {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incom
     DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv]
   rfl
 
-theorem rescale_scalar_mul_time_P6N {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem rescale_scalar_mul_time {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar (t / r) x * (t / r) = G.flow.scalar t x * t := by
-  rw [rescale_scalar_P6N, mul_div_cancel₀ _ hr.ne']
+  rw [rescale_scalar, mul_div_cancel₀ _ hr.ne']
   field_simp
 
 end RetainedCoreHistory

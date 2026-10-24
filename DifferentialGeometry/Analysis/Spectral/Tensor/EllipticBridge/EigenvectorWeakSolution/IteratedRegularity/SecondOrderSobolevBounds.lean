@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.SecondOrderRegularity
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuotQuant
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 noncomputable section
 
@@ -570,7 +571,7 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
           DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 1 2 P
             (chartTargetEuclid (I := I) (M := M) α) :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ
         0 P l
     exact h_mono.trans (h_eq ▸ h_chosen_le)
   have h_uChart_eLpNorm_le :
@@ -713,7 +714,7 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
             DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
               (d := Module.finrank ℝ E) 1 2 P
               (chartTargetEuclid (I := I) (M := M) α) :=
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ
           0 P i'
       have h_le_wkpNorm1 :
           eLpNorm (D.weakPartial i') 2
@@ -801,7 +802,7 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
       rw [hC'_def]
       rw [ENNReal.ofReal_add (by positivity) (by positivity),
         ENNReal.ofReal_add (by norm_num) (Nat.cast_nonneg _),
-        ENNReal.ofReal_one, ENNReal.ofReal_natCast,
+        _root_.ENNReal.ofReal_one, ENNReal.ofReal_natCast,
         ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by positivity),
         ENNReal.ofReal_natCast]
     rw [h_ofReal_C']

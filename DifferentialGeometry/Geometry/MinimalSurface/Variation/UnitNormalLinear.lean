@@ -12,7 +12,7 @@ section Linear
 
 variable {T : Type*} [AddCommGroup T] [Module ℝ T]
 
-theorem linearIndependent_frame_WS2 (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ) {a b n : T}
+theorem linearIndependent_frame (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ) {a b n : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
     (hnn : B n n = 1) : LinearIndependent ℝ ![a, b, n] := by
   rw [Fintype.linearIndependent_iff] at hab ⊢
@@ -32,26 +32,26 @@ theorem linearIndependent_frame_WS2 (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ) {a b n
   · exact h01 1
   · exact h2
 
-def frameBasis_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
+def frameBasis (hdim : Module.finrank ℝ T = 3) {a b n : T}
     (h : LinearIndependent ℝ ![a, b, n]) : Module.Basis (Fin 3) ℝ T :=
   basisOfLinearIndependentOfCardEqFinrank h (by rw [Fintype.card_fin, hdim])
 
-theorem frameBasis_apply_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
+theorem frameBasis_apply (hdim : Module.finrank ℝ T = 3) {a b n : T}
     (h : LinearIndependent ℝ ![a, b, n]) (i : Fin 3) :
-    frameBasis_WS2 hdim h i = ![a, b, n] i := by
-  simp [frameBasis_WS2]
+    frameBasis hdim h i = ![a, b, n] i := by
+  simp [frameBasis]
 
-theorem unit_normal_eq_pm_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
+theorem unit_normal_eq_pm (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (hs : ∀ u v, B u v = B v u) (hp : ∀ u, u ≠ 0 → 0 < B u u) {a b n n' : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
     (hnn : B n n = 1) (hna' : B n' a = 0) (hnb' : B n' b = 0) (hnn' : B n' n' = 1) :
     n' = n ∨ n' = -n := by
-  have hfr := linearIndependent_frame_WS2 B hab hna hnb hnn
-  let bs := frameBasis_WS2 hdim hfr
+  have hfr := linearIndependent_frame B hab hna hnb hnn
+  let bs := frameBasis hdim hfr
   have hrepr : n' = bs.repr n' 0 • a + bs.repr n' 1 • b + bs.repr n' 2 • n := by
     have h := bs.sum_repr n'
     rw [Fin.sum_univ_three] at h
-    simpa [bs, frameBasis_apply_WS2] using h.symm
+    simpa [bs, frameBasis_apply] using h.symm
   set g0 := bs.repr n' 0
   set g1 := bs.repr n' 1
   set g2 := bs.repr n' 2
@@ -83,48 +83,48 @@ theorem unit_normal_eq_pm_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[�
   · right
     rw [hn'eq, h, neg_one_smul]
 
-theorem frameBasis_neg_orientation_WS2 (hdim : Module.finrank ℝ T = 3) {a b n : T}
+theorem frameBasis_neg_orientation (hdim : Module.finrank ℝ T = 3) {a b n : T}
     (h : LinearIndependent ℝ ![a, b, n]) (h' : LinearIndependent ℝ ![a, b, -n]) :
-    (frameBasis_WS2 hdim h').orientation = -(frameBasis_WS2 hdim h).orientation := by
-  rw [← Module.Basis.orientation_neg_single (frameBasis_WS2 hdim h) 2]
+    (frameBasis hdim h').orientation = -(frameBasis hdim h).orientation := by
+  rw [← Module.Basis.orientation_neg_single (frameBasis hdim h) 2]
   congr 1
   apply Module.Basis.eq_of_apply_eq
   intro i
-  rw [frameBasis_apply_WS2]
+  rw [frameBasis_apply]
   fin_cases i
-  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply_WS2]
-  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply_WS2]
-  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply_WS2]
+  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply]
+  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply]
+  · simp [Module.Basis.unitsSMul_apply, frameBasis_apply]
 
-theorem posNormal_or_neg_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
+theorem posNormal_or_neg (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (o : Orientation ℝ T (Fin 3)) {a b n : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
     (hnn : B n n = 1) :
-    (∃ h : LinearIndependent ℝ ![a, b, n], (frameBasis_WS2 hdim h).orientation = o) ∨
-      ∃ h : LinearIndependent ℝ ![a, b, -n], (frameBasis_WS2 hdim h).orientation = o := by
-  have hfr := linearIndependent_frame_WS2 B hab hna hnb hnn
-  have hfr' := linearIndependent_frame_WS2 B hab (n := -n) (by simp [hna]) (by simp [hnb])
+    (∃ h : LinearIndependent ℝ ![a, b, n], (frameBasis hdim h).orientation = o) ∨
+      ∃ h : LinearIndependent ℝ ![a, b, -n], (frameBasis hdim h).orientation = o := by
+  have hfr := linearIndependent_frame B hab hna hnb hnn
+  have hfr' := linearIndependent_frame B hab (n := -n) (by simp [hna]) (by simp [hnb])
     (by simp [hnn])
-  rcases (frameBasis_WS2 hdim hfr).orientation_eq_or_eq_neg o with h | h
+  rcases (frameBasis hdim hfr).orientation_eq_or_eq_neg o with h | h
   · exact Or.inl ⟨hfr, h.symm⟩
   · refine Or.inr ⟨hfr', ?_⟩
-    rw [frameBasis_neg_orientation_WS2 hdim hfr hfr', h]
+    rw [frameBasis_neg_orientation hdim hfr hfr', h]
 
-theorem posNormal_unique_WS2 (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
+theorem posNormal_unique (hdim : Module.finrank ℝ T = 3) (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ)
     (hs : ∀ u v, B u v = B v u) (hp : ∀ u, u ≠ 0 → 0 < B u u)
     (o : Orientation ℝ T (Fin 3)) {a b n n' : T}
     (hab : LinearIndependent ℝ ![a, b]) (hna : B n a = 0) (hnb : B n b = 0)
     (hnn : B n n = 1) (hna' : B n' a = 0) (hnb' : B n' b = 0) (hnn' : B n' n' = 1)
-    (hpos : ∃ h : LinearIndependent ℝ ![a, b, n], (frameBasis_WS2 hdim h).orientation = o)
-    (hpos' : ∃ h : LinearIndependent ℝ ![a, b, n'], (frameBasis_WS2 hdim h).orientation = o) :
+    (hpos : ∃ h : LinearIndependent ℝ ![a, b, n], (frameBasis hdim h).orientation = o)
+    (hpos' : ∃ h : LinearIndependent ℝ ![a, b, n'], (frameBasis hdim h).orientation = o) :
     n' = n := by
-  rcases unit_normal_eq_pm_WS2 hdim B hs hp hab hna hnb hnn hna' hnb' hnn' with h | h
+  rcases unit_normal_eq_pm hdim B hs hp hab hna hnb hnn hna' hnb' hnn' with h | h
   · exact h
   · exfalso
     obtain ⟨h1, e1⟩ := hpos
     obtain ⟨h2, e2⟩ := hpos'
     subst h
-    have := frameBasis_neg_orientation_WS2 hdim h1 h2
+    have := frameBasis_neg_orientation hdim h1 h2
     rw [e1, e2] at this
     exact Module.Ray.ne_neg_self _ this
 

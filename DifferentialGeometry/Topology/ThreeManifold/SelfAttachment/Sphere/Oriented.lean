@@ -22,12 +22,12 @@ private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
     (F : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (oN : ManifoldOrientation (𝓡 3) N 3) :
     ∃ oM : ManifoldOrientation (𝓡 3) M 3, F.preservesOrientation oM oN := by
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr oN.dimension_eq.symm) oN)
+    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr oN.dimension_eq.symm) oN)
   let hbij : ∀ x, Bijective (mfderiv (𝓡 3) (𝓡 3) F x) :=
     fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective
   let po := pullbackSmoothOrientation (𝓡 3) (𝓡 3) F F.contMDiff hbij so
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3) po
-  let oM := OrientationAssembly.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ E3 = 3)) O
+  let oM := ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ E3 = 3)) O
   refine ⟨oM, ?_⟩
   apply Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff hbij so oM oN
   · intro y

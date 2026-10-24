@@ -224,8 +224,4 @@ theorem isStandardFactor_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ)
     (hpq : IsCoprime (p : ℤ) q) : isStandardFactor (lensSpaceFormGroup p q hpq).manifold :=
   isStandardFactor_spherical _
 
-theorem isPrime_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q) :
-    DifferentialGeometry.Topology.ThreeManifold.IsPrime (lensSpaceFormGroup p q hpq).manifold :=
-  DifferentialGeometry.Topology.ThreeManifold.isPrime_of_isStandardFactor _ (isStandardFactor_lensSpaceFormGroup p q hpq)
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

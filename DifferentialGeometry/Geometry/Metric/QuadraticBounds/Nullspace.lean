@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 
 set_option autoImplicit false
 
@@ -53,7 +53,7 @@ theorem mem_twoTensorLeftKernel_iff
     simpa [eval02] using hv (m 0)
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
-theorem quad02_eq_zero_iff_mem_twoTensorLeftKernel
+theorem eq_zero_iff_mem_twoTensorLeftKernel
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {v : TangentSpace I x}
@@ -68,7 +68,7 @@ theorem quad02_eq_zero_iff_mem_twoTensorLeftKernel
     exact psd_null_left (I := I) (M := M) A hsym hpsd hv
   · intro hv
     have h := (mem_twoTensorLeftKernel_iff (I := I) (M := M) A v).mp hv v
-    simpa [eval02_self] using h
+    simpa [self] using h
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 theorem twoTensorLeftKernel_eq_bot_iff_positive_definite
@@ -85,7 +85,7 @@ theorem twoTensorLeftKernel_eq_bot_iff_positive_definite
     have hnonzero : quad02 (I := I) (M := M) A v ≠ 0 := by
       intro hzero
       have hmem :=
-        (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+        (eq_zero_iff_mem_twoTensorLeftKernel
           (I := I) (M := M) A hsym hpsd).mp hzero
       rw [hker] at hmem
       have : v = 0 := by simpa using hmem
@@ -98,7 +98,7 @@ theorem twoTensorLeftKernel_eq_bot_iff_positive_definite
       by_contra hne
       have hpos := hpositive v hne
       have hzero :=
-        (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+        (eq_zero_iff_mem_twoTensorLeftKernel
           (I := I) (M := M) A hsym hpsd).mpr hv
       exact ne_of_gt hpos hzero
     · exact bot_le

@@ -21,23 +21,23 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 open Classical in
-theorem Section34FaceDiskFamily.exists_faceRuns_of_tetra
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem FaceDiskFamily.exists_faceRuns_of_tetra
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    {ea eb ec ed : Section34EdgeIndex 𝒦 𝒦'}
+    {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
     (hea₁ : a ∈ ea.1) (hea₂ : convexHull ℝ (ea.1 : Set Ea) ⊆ segment ℝ a d)
     (heb₁ : b ∈ eb.1) (heb₂ : convexHull ℝ (eb.1 : Set Ea) ⊆ segment ℝ b c)
     (hec₁ : c ∈ ec.1) (hec₂ : convexHull ℝ (ec.1 : Set Ea) ⊆ segment ℝ c a)
@@ -46,13 +46,13 @@ theorem Section34FaceDiskFamily.exists_faceRuns_of_tetra
     (h12 : section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
         section34ClawBall (section34VertexBallImage src f₁) d c a b =
       ⋃ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k))
-    {sacd sabc sbcd sabd : Section34SimplexIndex 𝒦 3} (hsacd : sacd.1 = {a, c, d})
+    {sacd sabc sbcd sabd : SimplexIndex 𝒦 3} (hsacd : sacd.1 = {a, c, d})
     (hsabc : sabc.1 = {a, b, c}) (hsbcd : sbcd.1 = {b, c, d}) (hsabd : sabd.1 = {a, b, d})
     {chart : OpenPartialHomeomorph M₂ E3}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hVchart : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 t →
+    (hVchart : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
       section34VertexBallImage src f₁ w ⊆ chart.source)
-    (hDchart : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t →
+    (hDchart : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t →
       tgtD s ⊆ chart.source) :
     ∃ (pin pout : Fin 4 → M₂) (γ₁ γ₂ : Fin 4 → ℝ → E3),
       (∀ k, pin k ∈ section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1))) ∧
@@ -106,8 +106,8 @@ theorem Section34FaceDiskFamily.exists_faceRuns_of_tetra
   have hsub : B₁ ∪ B₂ ⊆ ⋃ w, V w := by
     refine union_subset (iUnion₂_subset fun w _ => subset_iUnion V w)
       (iUnion₂_subset fun w _ => subset_iUnion V w)
-  have hst : ∀ {s : Section34SimplexIndex 𝒦 3}, (s.1 : Set Ea) ⊆ t →
-      ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 → V w ⊆ B₁ ∪ B₂ :=
+  have hst : ∀ {s : SimplexIndex 𝒦 3}, (s.1 : Set Ea) ⊆ t →
+      ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 → V w ⊆ B₁ ∪ B₂ :=
     fun hs w hw => section34VertexBallImage_subset_clawBall_union hmap ht htabcd
       (hw.trans (convexHull_min (hs.trans (subset_convexHull ℝ _)) (convex_convexHull ℝ _)))
   have hsubt : ∀ {s : Finset Ea} {x y z : Ea}, s = {x, y, z} → x ∈ t → y ∈ t → z ∈ t →
@@ -135,13 +135,13 @@ theorem Section34FaceDiskFamily.exists_faceRuns_of_tetra
     mem_iUnion₂.mpr ⟨wc, ⟨c, hwc, Or.inl (right_mem_segment ℝ d c)⟩, hz⟩
   have hVd : V wd ⊆ B₂ := fun z hz =>
     mem_iUnion₂.mpr ⟨wd, ⟨d, hwd, Or.inl (left_mem_segment ℝ d c)⟩, hz⟩
-  have hwinc : ∀ {w : Section34VertexIndex 𝒦 𝒦'} {u : Ea} {s : Finset Ea}, w.1 = {u} →
-      u ∈ s → Section34Incident w.1 s := by
+  have hwinc : ∀ {w : VertexIndex 𝒦 𝒦'} {u : Ea} {s : Finset Ea}, w.1 = {u} →
+      u ∈ s → Incident w.1 s := by
     intro w u s hw hu z hz
     rw [hw, Finset.coe_singleton] at hz
     rw [mem_singleton_iff.mp hz]
     exact subset_convexHull ℝ _ (Finset.mem_coe.mpr hu)
-  have hseg : ∀ {e : Section34EdgeIndex 𝒦 𝒦'} {u v x : Ea},
+  have hseg : ∀ {e : EdgeIndex 𝒦 𝒦'} {u v x : Ea},
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v → x ∈ e.1 → x ∈ segment ℝ u v :=
     fun he hx => he (subset_convexHull ℝ _ hx)
   have hmem : ∀ {s : Finset Ea} {x y z u : Ea}, s = {x, y, z} → (u = x ∨ u = y ∨ u = z) →
@@ -159,7 +159,7 @@ theorem Section34FaceDiskFamily.exists_faceRuns_of_tetra
     · exact hx h
     · exact hy h
     · exact hz h
-  have hDc : ∀ {s : Section34SimplexIndex 𝒦 3}, (s.1 : Set Ea) ⊆ t →
+  have hDc : ∀ {s : SimplexIndex 𝒦 3}, (s.1 : Set Ea) ⊆ t →
       tgtD s ⊆ chart.source := fun hs =>
     hDchart _ (hs.trans (subset_convexHull ℝ _))
   have hface : ∀ k : Fin 4, ∃ (p q : M₂) (g₁ g₂ : ℝ → E3),

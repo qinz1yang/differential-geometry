@@ -53,7 +53,7 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
   let U := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   have hu : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hd := hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u
   have hb := integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq hΩ hΩ' hΩ''
     hΩ'c hΩ'Ω hΩ''c hu (Lp.memLp (D k u)) hη hηc hηs hA
@@ -154,7 +154,7 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
   let U := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hnorm (i) : (eLpNorm (D i u) 2 (volume.restrict Ω')).toReal ≤ ‖D i‖ * ‖u‖ :=
     eLpNorm_restrict_apply_le (D i) (subset_closure.trans hΩ'Ω) u
   have hgrad (i) : (∫ z in K, (D i u z)^2) ≤ ‖D i‖^2 * ‖u‖^2 :=

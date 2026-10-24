@@ -9,12 +9,12 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance sphereSecondCountable_EdgeX135 : SecondCountableTopology SphereCarrier.{0} :=
+local instance sphereSecondCountable : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
 local instance carrierCharts_EdgeX135 :
@@ -122,7 +122,7 @@ theorem edgeHalfCarrier_height (q : UnitDisc.{0} × Circle) :
   change ‖((√2 : ℝ)⁻¹) • ((1 / 2 : ℝ) • q.1.down.val)‖ ^ 2 =
     (1 + height (edgeHalfCarrier q)) / 2 at hn
   rw [norm_smul, norm_smul, mul_pow, mul_pow, Real.norm_eq_abs,
-    Real.norm_eq_abs, sq_abs, sq_abs, inv_pow, sqrt_two_sq] at hn
+    Real.norm_eq_abs, sq_abs, sq_abs, inv_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq] at hn
   linarith [hn]
 
 def edgeProductMap (q : UnitDisc.{0} × Circle) : radialEdgeSet :=
@@ -142,7 +142,7 @@ def edgeDiscDouble (p : radialEdgeSet) : UnitDisc.{0} :=
   ULift.up ⟨(2 : ℝ) • (discOfSolidTorus (edgeAsSolidTorus p)).down.val, by
     change ‖(2 : ℝ) • ((√2 : ℝ) • sphereFirst p.val)‖ ^ 2 ≤ 1
     rw [norm_smul, norm_smul, mul_pow, mul_pow,
-      Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, sqrt_two_sq]
+      Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
     have hn := norm_sphereFirst_sq_eq p.val
     have hh : cliffordHeight p.val ≤ -(3 / 4 : ℝ) :=
       sub_nonpos.mp (show cliffordHeight p.val - (-(3 / 4 : ℝ)) ≤ 0 from p.property)
@@ -218,7 +218,7 @@ def edgeProduct :
   contMDiff_toFun := edgeProductMap_smooth
   contMDiff_invFun := edgeProductInverse_smooth
 
-local instance edgeDiscConnected_X135 : ConnectedSpace UnitDisc.{0} :=
+local instance edgeDiscConnected : ConnectedSpace UnitDisc.{0} :=
   unitDiscSurface.connected
 
 instance radialEdgeConnected : ConnectedSpace radialEdgeSet :=
@@ -231,10 +231,10 @@ def radialEdgePiece : GraphManifold.PieceEmbedding carrier where
   mfderiv_bijective := edgeToCarrier_mfderiv
   injective := edgeToCarrier_injective
 
-local instance edgeCellCharts_X135 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance edgeCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
 
-local instance edgeCellSmooth_X135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance edgeCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
 def edgeClosedCellProduct :
@@ -242,4 +242,4 @@ def edgeClosedCellProduct :
   ((DifferentialGeometry.Topology.ThreeManifold.Seifert.unitDiscClosedCell.{0}.symm).prodCongr
     (Diffeomorph.refl (𝓡 1) Circle ∞)).trans edgeProduct
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

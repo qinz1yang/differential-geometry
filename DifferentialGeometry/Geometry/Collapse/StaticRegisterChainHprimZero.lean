@@ -11,7 +11,7 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,30 +21,30 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
-  (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
+variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
 
-theorem zero_label_data_JN74
-    (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut)
+theorem zero_label_data
+    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut)
     (e : Rw.edge.EdgeEnd) (i : Fin zero.rows.count)
     (Fm : ModelBoundaryFace (zero.rows.piece i))
     (hdisk : Rw.edge.disk e.1 ⊆ (zero.rows.piece i).map '' Fm.1) :
     ∃ (k : S.ZeroIdx74) (z : Rw.edge.source), Rw.edge.proj z = e.1 ∧
       M.ψ.symm z.1 ∈ frontier (S.zeroDom74 k) ∧
       ∀ x ∈ (zero.rows.near i : Set W.Carrier),
-        zero.rows.ratio i x = S.zeroUV74 k (M.ψ.symm x) := by
+        zero.rows.ratio i x = S.zero k (M.ψ.symm x) := by
   obtain ⟨σ, hσ⟩ := zero.link
-  obtain ⟨x₀, hx₀⟩ := Rw.disk_nonempty_JN74 e.1
+  obtain ⟨x₀, hx₀⟩ := Rw.disk_nonempty e.1
   have hx₀m := hdisk hx₀
   obtain ⟨z, ⟨hzc, -⟩, rfl⟩ := hx₀
   have hbd : (z : W.Carrier) ∈ pieceBoundary (zero.rows.piece i) := by
@@ -57,80 +57,80 @@ theorem zero_label_data_JN74
     exact M.ψ.toEquiv.symm_apply_apply y
   exact ⟨σ i, z, hzc, hyz' ▸ hy, (hσ i).2.2.2.2.1⟩
 
-theorem zero_smooth_JN74
-    (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut)
-    (k : S.ZeroIdx74) (c₀ : (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut F).Base)
-    (z : (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut F).source)
-    (hzc : (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut F).proj z = c₀)
+theorem zero_smooth
+    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut)
+    (k : S.ZeroIdx74) (c₀ : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).Base)
+    (z : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).source)
+    (hzc : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).proj z = c₀)
     (hy : M.ψ.symm z.1 ∈ frontier (S.zeroDom74 k)) :
     let _ := A.edgeChartedSpace1
-    ∃ U₀ : TopologicalSpace.Opens (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-        (S.closedStagesAt_OCL B hT hεr A zero).cut F).Base, c₀ ∈ U₀ ∧
-      ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun c => zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k
-        (S.edgeVal_JN74 B hT hεr A zero F c)) U₀ := by
+    ∃ U₀ : TopologicalSpace.Opens (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (S.closedStagesAt B hT hεr A zero).cut F).Base, c₀ ∈ U₀ ∧
+      ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun c => zspBaseFun S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
+        (S.edgeVal B hT hεr A zero F c)) U₀ := by
   intro _
-  have hv := (S.chain.toGaf02ChainE.zero_face_ratio_aux_JN74 hεr k hy).1
-  let marker : CGPTag S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-      S.F.family.toLocalChartPacketsC14.zero := Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))
-  let Nset : Set S.blockSpace_R74 := {w | (w marker).snd ≠ 0}
+  have hv := (S.chain.toGaf02ChainE.zero_face_ratio_aux hεr k hy).1
+  let marker : CGPTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+      S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero := Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))
+  let Nset : Set S.blockSpace := {w | (w marker).snd ≠ 0}
   have hNo : IsOpen Nset :=
     (isClosed_singleton.isOpen_compl).preimage
-      (blockMarkerCLM (V := fun _ : CGPTag S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-        S.F.family.toLocalChartPacketsC14.zero => EuclideanSpace ℝ (Fin 2)) marker).continuous
-  have hev := S.contMDiff_edgeVal_JN74 B hT hεr A zero F
-  refine ⟨⟨{c | S.edgeVal_JN74 B hT hεr A zero F c ∈ Nset}, hNo.preimage hev.continuous⟩, ?_, ?_⟩
-  · change (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd ≠ 0
-    have hmarker : (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd =
+      (blockMarkerCLM (V := fun _ : CGPTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+        S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2)) marker).continuous
+  have hev := S.contMDiff_edgeVal B hT hεr A zero F
+  refine ⟨⟨{c | S.edgeVal B hT hεr A zero F c ∈ Nset}, hNo.preimage hev.continuous⟩, ?_, ?_⟩
+  · change (S.edgeVal B hT hεr A zero F c₀ marker).snd ≠ 0
+    have hmarker : (S.edgeVal B hT hεr A zero F c₀ marker).snd =
         (S.chain.toChain.E (M.ψ.symm z.1) marker).snd := by
       calc
-        (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd =
-            (S.edgeVal_JN74 B hT hεr A zero F
-              ((edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-                (S.closedStagesAt_OCL B hT hεr A zero).cut F).proj z) marker).snd :=
-          congrArg (fun c => (S.edgeVal_JN74 B hT hεr A zero F c marker).snd) hzc.symm
-        _ = (S.chain.toGaf02ChainE.edgeBlockProj_EFE (M.ψ.symm z.1) marker).snd :=
-          congrArg (fun w : S.blockSpace_R74 => (w marker).snd)
-            (S.edgeVal_proj_JN74 B hT hεr A zero F z)
+        (S.edgeVal B hT hεr A zero F c₀ marker).snd =
+            (S.edgeVal B hT hεr A zero F
+              ((edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+                (S.closedStagesAt B hT hεr A zero).cut F).proj z) marker).snd :=
+          congrArg (fun c => (S.edgeVal B hT hεr A zero F c marker).snd) hzc.symm
+        _ = (S.chain.toGaf02ChainE.edgeBlockProj (M.ψ.symm z.1) marker).snd :=
+          congrArg (fun w : S.blockSpace => (w marker).snd)
+            (S.edgeVal_proj B hT hεr A zero F z)
         _ = (S.chain.toChain.E (M.ψ.symm z.1) marker).snd :=
           congrArg (fun w : WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ) => w.snd)
-            (gafStageQ_starProjection_zeroTag_GAF8 S.F.family.toLocalChartPacketsC14 1 k
+            (gafStageQ_starProjection_zeroTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections 1 k
               (S.chain.toChain.E (M.ψ.symm z.1)))
     exact hmarker.symm ▸ hv.ne'
-  · have hg : ContDiffOn ℝ ∞ (zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k) Nset :=
-      fun w hw => (zero_base_function_smooth_ZSP35 marker w hw).contDiffWithinAt
+  · have hg : ContDiffOn ℝ ∞ (zspBaseFun S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k) Nset :=
+      fun w hw => (zero_base_function_smooth marker w hw).contDiffWithinAt
     exact hg.contMDiffOn.comp hev.contMDiffOn (fun c hc => hc)
 
-theorem zeroUV_eq_JN74 (k : S.ZeroIdx74) (z : M.X) :
-    S.zeroUV74 k z = ((S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).fst :
+theorem zeroUV_eq (k : S.ZeroIdx74) (z : M.X) :
+    S.zero k z = ((S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).fst :
         EuclideanSpace ℝ (Fin 2)) 0 /
-        (S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).snd - 2 / 5 := S.zeroUV74_eq_R74 k z
+        (S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).snd - 2 / 5 := S.zeroUV74_eq k z
 
-theorem zeroUV_comp_JN74 (k : S.ZeroIdx74) (z : M.X) :
-    zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k
-      (S.chain.toGaf02ChainE.edgeBlockProj_EFE z) = S.zeroUV74 k z := by
-  have h := S.chain.toGaf02ChainE.zeroBaseComp_eq_JN74 k z
-  rw [S.zeroUV_eq_JN74 k z]
+theorem zeroUV_comp (k : S.ZeroIdx74) (z : M.X) :
+    zspBaseFun S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
+      (S.chain.toGaf02ChainE.edgeBlockProj z) = S.zero k z := by
+  have h := S.chain.toGaf02ChainE.zeroBaseComp_eq k z
+  rw [S.zeroUV_eq k z]
   exact h
 
-theorem zero_eq_JN74
-    (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut)
+theorem zero_eq
+    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut)
     (k : S.ZeroIdx74) (x : W.Carrier) (hx : x ∈ (edgeBundle74
-      (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut F).source) :
-    S.zeroUV74 k (M.ψ.symm x) = zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k
-      (S.edgeVal_JN74 B hT hεr A zero F ((edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-        (S.closedStagesAt_OCL B hT hεr A zero).cut F).proj ⟨x, hx⟩)) := by
-  rw [S.edgeVal_proj_JN74 B hT hεr A zero F ⟨x, hx⟩]
-  exact (S.zeroUV_comp_JN74 k (M.ψ.symm x)).symm
+      (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).source) :
+    S.zero k (M.ψ.symm x) = zspBaseFun S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
+      (S.edgeVal B hT hεr A zero F ((edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (S.closedStagesAt B hT hεr A zero).cut F).proj ⟨x, hx⟩)) := by
+  rw [S.edgeVal_proj B hT hεr A zero F ⟨x, hx⟩]
+  exact (S.zeroUV_comp k (M.ψ.symm x)).symm
 
-theorem exists_zeroEq_JN74
-    (Rw : StageCutRows74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut)
+theorem exists_zeroEq
+    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut)
     (e : Rw.edge.EdgeEnd) (i : Fin zero.rows.count)
     (Fm : ModelBoundaryFace (zero.rows.piece i))
     (hdisk : Rw.edge.disk e.1 ⊆ (zero.rows.piece i).map '' Fm.1) :
@@ -140,15 +140,15 @@ theorem exists_zeroEq_JN74
       ∀ x (hx : x ∈ Rw.edge.source), x ∈ (zero.rows.near i : Set W.Carrier) →
         zero.rows.ratio i x = b (Rw.edge.proj ⟨x, hx⟩) := by
   intro _
-  obtain ⟨k, z, hzc, hy, hbuf⟩ := S.zero_label_data_JN74 B hT hεr A zero Rw e i Fm hdisk
-  obtain ⟨U₀, heU, hsm⟩ := S.zero_smooth_JN74 B hT hεr A zero Rw.edgeFacts k e.1 z hzc hy
-  refine ⟨fun c => zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k
-    (S.edgeVal_JN74 B hT hεr A zero Rw.edgeFacts c), U₀, heU, hsm, fun x hx hn => ?_⟩
+  obtain ⟨k, z, hzc, hy, hbuf⟩ := S.zero_label_data B hT hεr A zero Rw e i Fm hdisk
+  obtain ⟨U₀, heU, hsm⟩ := S.zero_smooth B hT hεr A zero Rw.edgeFacts k e.1 z hzc hy
+  refine ⟨fun c => zspBaseFun S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
+    (S.edgeVal B hT hεr A zero Rw.edgeFacts c), U₀, heU, hsm, fun x hx hn => ?_⟩
   rw [hbuf x hn]
-  exact S.zero_eq_JN74 B hT hεr A zero Rw.edgeFacts k x hx
+  exact S.zero_eq B hT hεr A zero Rw.edgeFacts k x hx
 
 end At
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

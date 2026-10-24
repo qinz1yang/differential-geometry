@@ -8,6 +8,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 theorem mixedSplit : MixedSplit.{u} :=
-  mixedSplit_of_sideData existsMixedSideData_proved
+  mixedSplit_of_sideData existsMixedSideData
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

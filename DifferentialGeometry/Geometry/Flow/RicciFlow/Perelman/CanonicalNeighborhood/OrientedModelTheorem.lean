@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OrientedBadPointSelection
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

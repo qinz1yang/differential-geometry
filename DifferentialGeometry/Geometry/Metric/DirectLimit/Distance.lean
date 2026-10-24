@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 

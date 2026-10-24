@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ScalarRescaling
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -24,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem secLower_zero_of_nonnegCone_C11SP {M : Type*} [TopologicalSpace M]
+theorem secLower_zero_of_nonnegCone {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I3 M)
     (h : ∀ z : M, metricAlgebraicCurvatureTensorAt g z ∈
@@ -38,15 +40,15 @@ theorem secLower_zero_of_nonnegCone_C11SP {M : Type*} [TopologicalSpace M]
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hz
 
-theorem secLower_zero_of_nonnegCone_flow_C11SP {M : Type*} [TopologicalSpace M]
+theorem secLower_zero_of_nonnegCone_flow {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
     {tau : ℝ} (g : ℝ → SmoothRiemannianMetric I3 M)
     (h : ∀ t ∈ Icc (-tau) 0, ∀ y : M, metricAlgebraicCurvatureTensorAt (g t) y ∈
       algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
     ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=
-  fun t ht => secLower_zero_of_nonnegCone_C11SP (g t) (h t ht)
+  fun t ht => secLower_zero_of_nonnegCone (g t) (h t ht)
 
-theorem tendsto_time_mul_scale_C11SP {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
+theorem tendsto_time_mul_scale {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
     (hr : ∀ n, 0 < r n) (ht : ∀ n, 0 < t n) (hq : ∀ n, 1 ≤ q n)
     (hratio : Tendsto (fun n => r n / Real.sqrt (t n)) atTop (𝓝 0)) :
     Tendsto (fun n => t n * (H0 * (r n ^ 2)⁻¹ * q n)) atTop atTop := by
@@ -66,7 +68,7 @@ theorem tendsto_time_mul_scale_C11SP {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 <
     mul_nonneg (ht n).le (mul_nonneg hH0.le (inv_nonneg.mpr hr2.le))
   nlinarith [hq n]
 
-theorem exists_slow_reindex_C11SP (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
+theorem exists_slow_reindex (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
     ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧ ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i := by
   classical
   have hN : ∀ m, ∃ N : ℕ, ∀ i, N ≤ i → T m ≤ s i := fun m =>
@@ -81,13 +83,13 @@ theorem exists_slow_reindex_C11SP (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tend
     have hσ : N (σ n) ≤ n := Nat.findGreatest_spec (P := fun m => N m ≤ n) (Nat.zero_le n) hn
     exact hNspec _ _ (hσ.trans hi)
 
-theorem slow_reindex_le_of_strictMono_C11SP {T s : ℕ → ℝ} {σ : ℕ → ℕ}
+theorem slow_reindex_le_of_strictMono {T s : ℕ → ℝ} {σ : ℕ → ℕ}
     (h : ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i) {k : ℕ → ℕ} (hk : StrictMono k) :
     ∀ᶠ n in atTop, T (σ n) ≤ s (k n) := by
   filter_upwards [h] with n hn
   exact hn (k n) (hk.id_le n)
 
-theorem scaleMetric_scaleMetric_eq_C11SP {M : Type*} [TopologicalSpace M]
+theorem scaleMetric_scaleMetric_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     scaleMetric a ha (scaleMetric b hb g) = scaleMetric (a * b) (mul_pos ha hb) g := by
@@ -105,7 +107,7 @@ private theorem inner_self_nonneg_C11SP {M : Type*} [TopologicalSpace M]
     simp
   · exact (g.pos y v hv).le
 
-theorem exists_secondBlowup_comparison_C11SP
+theorem exists_secondBlowup_comparison
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
@@ -158,7 +160,7 @@ theorem exists_secondBlowup_comparison_C11SP
   · exact le_trans (mul_le_mul_of_nonneg_right (by linarith) h0) hb.1
   · exact le_trans hb.2 (mul_le_mul_of_nonneg_right (by linarith) h0)
 
-theorem exists_slow_secondBlowup_comparison_C11SP
+theorem exists_slow_secondBlowup_comparison
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
@@ -190,14 +192,14 @@ theorem exists_slow_secondBlowup_comparison_C11SP
                 (mfderiv ThreeModel ThreeModel (B n) y v)
                 (mfderiv ThreeModel ThreeModel (B n) y v) ≤
               (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
-  obtain ⟨σ, hσ, hT⟩ := exists_slow_reindex_C11SP T hs
+  obtain ⟨σ, hσ, hT⟩ := exists_slow_reindex T hs
   obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
-    exists_secondBlowup_comparison_C11SP X f L maps conv hcanonical W (fun n => x (σ n)) hR
+    exists_secondBlowup_comparison X f L maps conv hcanonical W (fun n => x (σ n)) hR
       (fun n => hQ (σ n)) (fun n => hcompact (σ n))
-  exact ⟨σ, hσ, k, hk, slow_reindex_le_of_strictMono_C11SP hT hk, q, hq, hq1, hratio, B, hsrc,
+  exact ⟨σ, hσ, k, hk, slow_reindex_le_of_strictMono hT hk, q, hq, hq1, hratio, B, hsrc,
     hcap, hconv⟩
 
-theorem exists_local_flow_at_cone_points_C11SP
+theorem exists_local_flow_at_cone_points
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
@@ -265,7 +267,7 @@ theorem exists_local_flow_at_cone_points_C11SP
                     (L.metric.restrictOpen W)) (comparison n y) (comparison n z)).toReal -
                   (riemannianEDistOf (g b) y z).toReal| < eta := by
   obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
-    exists_secondBlowup_comparison_C11SP X f L maps conv hcanonical W x hR hQ hcompact
+    exists_secondBlowup_comparison X f L maps conv hcanonical W x hR hQ hcompact
   refine ⟨k, hk, q, hq, hq1, hratio, B, ?_⟩
   intro X₂ f₂ hf₂ P₂ F₂ C₂ hcan₂ V hp _ hsource D S hS a b hab hslab hreg hterminal hcurv
     Phi hPhi Qs hQpos hQs hpinching

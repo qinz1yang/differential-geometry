@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+import DifferentialGeometry.Analysis.Sobolev.Manifold.H1NormComparison
 
 noncomputable section
 
@@ -31,20 +32,6 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [T2Space M] [CompactSpace M] in
-private theorem integral_le_smul_measure
-    {μ ν : Measure M} {C : ℝ≥0∞}
-    (hC0 : C ≠ 0) (hCtop : C ≠ ⊤) (hμν : μ ≤ C • ν)
-    {f : M → ℝ} (hf0 : ∀ x, 0 ≤ f x) (hfint : Integrable f ν) :
-    ∫ x, f x ∂μ ≤ C.toReal * ∫ x, f x ∂ν := by
-  have hfC : Integrable f (C • ν) :=
-    (integrable_smul_measure hC0 hCtop).2 hfint
-  calc
-    ∫ x, f x ∂μ ≤ ∫ x, f x ∂(C • ν) :=
-      integral_mono_measure hμν (Filter.Eventually.of_forall hf0) hfC
-    _ = C.toReal * ∫ x, f x ∂ν := by
-      rw [integral_smul_measure, smul_eq_mul]
-
 private theorem dirichletMass_self_integrable
     {q : SmoothRiemannianMetric (I_half n) M}
     (h : SmoothRiemannianMetric (I_half n) M)
@@ -66,49 +53,10 @@ theorem dirichletMass_self_le_of_volume
       C • riemannianVolumeMeasure (I := I_half n) (M := M) q)
     (u : SmoothScalarDirichlet q) :
     dirichletMass h u u ≤ C.toReal * dirichletMass q u u := by
-  exact integral_le_smul_measure hC0 hCtop hvol
-    (fun x ↦ mul_self_nonneg (u.toFun x))
-    (dirichletMass_self_integrable q u)
-
-omit [T2Space M] [CompactSpace M] in
-private theorem dirichletEnergyDensity_eq_normSq
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (u : SmoothScalarDirichlet q) (x : M) :
-    h.inner x
-        (gradFun (I := I_half n) h u.toFun x)
-        (gradFun (I := I_half n) h u.toFun x) =
-      DifferentialGeometry.Tensor0SBundle.normSq0S
-        (I := I_half n) h x 1
-        (differential1FormFun (I := I_half n) u.toFun x) := by
-  rw [DifferentialGeometry.Tensor0SBundle.normSq0S_eq_inner]
-  exact (inner0S_differential1FormFun_pair_eq_grad_inner
-      (I := I_half n) h u.toFun u.toFun x).symm
-
-omit [T2Space M] [CompactSpace M] in
-private theorem dirichletEnergyDensity_continuous
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (u : SmoothScalarDirichlet q) :
-    Continuous (fun x : M ↦ h.inner x
-      (gradFun (I := I_half n) h u.toFun x)
-      (gradFun (I := I_half n) h u.toFun x)) :=
-  continuous_g_inner_gradFun_gradFun h u.smooth u.smooth
-
-private theorem dirichletEnergyDensity_integrable
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h k : SmoothRiemannianMetric (I_half n) M)
-    (u : SmoothScalarDirichlet q) :
-    Integrable (fun x : M ↦ h.inner x
-      (gradFun (I := I_half n) h u.toFun x)
-      (gradFun (I := I_half n) h u.toFun x))
-      (riemannianVolumeMeasure (I := I_half n) (M := M) k) := by
-  let _ : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := I_half n) (M := M) k) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I_half n) (M := M) k
-  exact (dirichletEnergyDensity_continuous h u).integrable_of_hasCompactSupport
-    (HasCompactSupport.of_compactSpace _)
+  exact (fun _ : C ≠ 0 =>
+    MeasureTheory.integral_le_toReal_mul_integral_of_measure_le_smul
+      hCtop hvol (Filter.Eventually.of_forall (fun x ↦ mul_self_nonneg (u.toFun x)))
+      (dirichletMass_self_integrable q u)) hC0
 
 theorem dirichletEnergy_self_le_of_metric_and_volume
     {q : SmoothRiemannianMetric (I_half n) M}
@@ -123,51 +71,8 @@ theorem dirichletEnergy_self_le_of_metric_and_volume
     (u : SmoothScalarDirichlet q) :
     dirichletEnergy q u u ≤
       Cv.toReal * Cg * dirichletEnergy h u u := by
-  have hpoint : ∀ x : M,
-      q.inner x
-          (gradFun (I := I_half n) q u.toFun x)
-          (gradFun (I := I_half n) q u.toFun x) ≤
-        Cg * h.inner x
-          (gradFun (I := I_half n) h u.toFun x)
-          (gradFun (I := I_half n) h u.toFun x) := by
-    intro x
-    have hsymm := DifferentialGeometry.Tensor0SBundle.metric_equiv_symm
-      (I := I_half n) q h x hCg (hequiv x)
-    have hnorm := DifferentialGeometry.Tensor0SBundle.normSq0S_upper_le_of_equiv
-      (I := I_half n) h q x 1 hCg hsymm
-      (differential1FormFun (I := I_half n) u.toFun x)
-    rw [pow_one] at hnorm
-    simpa only [dirichletEnergyDensity_eq_normSq] using hnorm
-  have hqint := dirichletEnergyDensity_integrable q q u
-  have hhqint := (dirichletEnergyDensity_integrable h q u).const_mul Cg
-  have hhint := (dirichletEnergyDensity_integrable h h u).const_mul Cg
-  unfold dirichletEnergy
-  calc
-    ∫ x, q.inner x
-          (gradFun (I := I_half n) q u.toFun x)
-          (gradFun (I := I_half n) q u.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q) ≤
-        ∫ x, Cg * h.inner x
-          (gradFun (I := I_half n) h u.toFun x)
-          (gradFun (I := I_half n) h u.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
-      integral_mono hqint hhqint hpoint
-    _ ≤ Cv.toReal * ∫ x, Cg * h.inner x
-          (gradFun (I := I_half n) h u.toFun x)
-          (gradFun (I := I_half n) h u.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) h) :=
-      integral_le_smul_measure hCv0 hCvtop hvol
-        (fun x ↦ mul_nonneg (le_trans zero_le_one hCg) (by
-          by_cases hv : gradFun (I := I_half n) h u.toFun x = 0
-          · rw [hv]
-            simp
-          · exact (h.pos x _ hv).le)) hhint
-    _ = Cv.toReal * Cg * ∫ x, h.inner x
-          (gradFun (I := I_half n) h u.toFun x)
-          (gradFun (I := I_half n) h u.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) h) := by
-      rw [integral_const_mul]
-      ring
+  exact DifferentialGeometry.Analysis.Sobolev.dirichletEnergy_self_le_of_metric_equiv_and_volume_le
+    (q := q) (h := h) hCg hequiv Cv hCv0 hCvtop hvol u
 
 theorem dirichletMass_self_rev
     {q : SmoothRiemannianMetric (I_half n) M}
@@ -177,9 +82,10 @@ theorem dirichletMass_self_rev
       C • riemannianVolumeMeasure (I := I_half n) (M := M) h)
     (u : SmoothScalarDirichlet q) :
     dirichletMass q u u ≤ C.toReal * dirichletMass h u u := by
-  exact integral_le_smul_measure hC0 hCtop hvol
-    (fun x => mul_self_nonneg (u.toFun x))
-    (dirichletMass_integrable h u u)
+  exact (fun _ : C ≠ 0 =>
+    MeasureTheory.integral_le_toReal_mul_integral_of_measure_le_smul
+      hCtop hvol (Filter.Eventually.of_forall (fun x => mul_self_nonneg (u.toFun x)))
+      (dirichletMass_integrable h u u)) hC0
 
 omit [T2Space M] [CompactSpace M] in
 private theorem abs_two_mul_metric_inner_le
@@ -596,59 +502,10 @@ private lemma norm_rebaseSmoothScalarDirichlet_le
     (u : SmoothScalarDirichlet q) :
     ‖rebaseSmoothScalarDirichlet h u‖ ≤
       Real.sqrt (Cv.toReal * Cg) * ‖u‖ := by
-  let uh := rebaseSmoothScalarDirichlet h u
-  have hmass := dirichletMass_self_le_of_volume h Cv hCv0 hCvtop hvol u
-  have hsymm : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
-      Cg⁻¹ * h.inner x v v ≤ q.inner x v v ∧
-        q.inner x v v ≤ Cg * h.inner x v v := by
-    intro x
-    exact DifferentialGeometry.Tensor0SBundle.metric_equiv_symm
-      (I := I_half n) q h x hCg (hequiv x)
-  have henergy := dirichletEnergy_self_le_of_metric_and_volume
-    (q := h) q hCg hsymm Cv hCv0 hCvtop hvol uh
-  have hmass' : dirichletMass h uh uh ≤ Cv.toReal * dirichletMass q u u := by
-    simpa only [uh, rebaseSmoothScalarDirichlet, dirichletMass] using hmass
-  have henergy' : dirichletEnergy h uh uh ≤
-      Cv.toReal * Cg * dirichletEnergy q u u := by
-    simpa only [uh, rebaseSmoothScalarDirichlet, dirichletEnergy] using henergy
-  have hhdecomp : ‖uh‖ ^ 2 = dirichletMass h uh uh + dirichletEnergy h uh uh := by
-    rw [uh.norm_sq_eq_inner_self]
-    rfl
-  have hqdecomp : ‖u‖ ^ 2 = dirichletMass q u u + dirichletEnergy q u u := by
-    rw [u.norm_sq_eq_inner_self]
-    rfl
-  have hA : 0 ≤ Cv.toReal * Cg :=
-    mul_nonneg ENNReal.toReal_nonneg (le_trans zero_le_one hCg)
-  have hsq : ‖uh‖ ^ 2 ≤ Cv.toReal * Cg * ‖u‖ ^ 2 := by
-    calc
-      ‖uh‖ ^ 2 = dirichletMass h uh uh + dirichletEnergy h uh uh := hhdecomp
-      _ ≤ Cv.toReal * dirichletMass q u u +
-          Cv.toReal * Cg * dirichletEnergy q u u := add_le_add hmass' henergy'
-      _ ≤ Cv.toReal * Cg *
-          (dirichletMass q u u + dirichletEnergy q u u) := by
-        have hmass0 := dirichletMass_self_nonneg q u
-        have hmassle : dirichletMass q u u ≤ Cg * dirichletMass q u u := by
-          calc
-            dirichletMass q u u = 1 * dirichletMass q u u := by ring
-            _ ≤ Cg * dirichletMass q u u :=
-              mul_le_mul_of_nonneg_right hCg hmass0
-        calc
-          Cv.toReal * dirichletMass q u u +
-              Cv.toReal * Cg * dirichletEnergy q u u ≤
-            Cv.toReal * (Cg * dirichletMass q u u) +
-              Cv.toReal * Cg * dirichletEnergy q u u :=
-            add_le_add
-              (mul_le_mul_of_nonneg_left hmassle ENNReal.toReal_nonneg) le_rfl
-          _ = Cv.toReal * Cg *
-              (dirichletMass q u u + dirichletEnergy q u u) := by ring
-      _ = Cv.toReal * Cg * ‖u‖ ^ 2 := by rw [hqdecomp]
-  have hrhs : 0 ≤ Real.sqrt (Cv.toReal * Cg) * ‖u‖ :=
-    mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
-  apply (abs_le_of_sq_le_sq' ?_ hrhs).2
-  calc
-    ‖uh‖ ^ 2 ≤ Cv.toReal * Cg * ‖u‖ ^ 2 := hsq
-    _ = (Real.sqrt (Cv.toReal * Cg) * ‖u‖) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt hA]
+  exact (fun _ : Cv ≠ 0 =>
+    DifferentialGeometry.Analysis.Sobolev.norm_h1_le_of_metric_equiv_and_volume_le
+      (q := q) (h := h) hCg hequiv Cv hCvtop hvol u
+      (rebaseSmoothScalarDirichlet h u) rfl) hCv0
 
 theorem norm_smoothScalarDirichlet_le_of_metric_and_volume
     {q : SmoothRiemannianMetric (I_half n) M}
@@ -664,11 +521,9 @@ theorem norm_smoothScalarDirichlet_le_of_metric_and_volume
     (huv : u.toFun = v.toFun) :
     ‖v‖ ≤
       Real.sqrt (Cv.toReal * Cg) * ‖u‖ := by
-  have hv : rebaseSmoothScalarDirichlet h u = v := by
-    ext x
-    exact congrFun huv x
-  simpa only [hv] using norm_rebaseSmoothScalarDirichlet_le h hCg hequiv
-    Cv hCv0 hCvtop hvol u
+  exact (fun _ : Cv ≠ 0 =>
+    DifferentialGeometry.Analysis.Sobolev.norm_h1_le_of_metric_equiv_and_volume_le
+      (q := q) (h := h) hCg hequiv Cv hCvtop hvol u v huv) hCv0
 
 private lemma norm_rebaseSmoothScalarDirichlet_mul_le
     {q : SmoothRiemannianMetric (I_half n) M}

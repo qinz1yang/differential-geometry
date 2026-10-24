@@ -5,6 +5,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

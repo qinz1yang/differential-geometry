@@ -18,7 +18,7 @@ theorem seed_endpoint_ratio_tendsto_CXSP {H : ℝ} (hH : 0 < H) {R r : ℕ → �
   rw [heq]
   exact hhigh.atTop_div_const hH
 
-theorem seed_guard_eventually_late_CXSP {nr : ℝ → ℝ}
+theorem seed_guard_eventually_late {nr : ℝ → ℝ}
     (hpos : ∀ s, 0 ≤ s → 0 < nr s) (hanti : AntitoneOn nr (Ici 0))
     {t r : ℕ → ℝ} (ht : ∀ n, 0 ≤ t n)
     (hsmall : ∀ n, r n ≤ Real.sqrt (t n) / ((n : ℝ) + 1)) (B : ℝ) :
@@ -39,7 +39,7 @@ theorem seed_guard_eventually_late_CXSP {nr : ℝ → ℝ}
   have hbig := (div_lt_iff₀ hnr).mp hn
   nlinarith
 
-theorem seed_guard_late_subsequence_or_native_CXSP {nr : ℝ → ℝ}
+theorem seed_guard_late_subsequence_or_native {nr : ℝ → ℝ}
     (hpos : ∀ s, 0 ≤ s → 0 < nr s) (hanti : AntitoneOn nr (Ici 0))
     {t r : ℕ → ℝ} (ht : ∀ n, 0 ≤ t n)
     (hsmall : ∀ n, r n ≤ Real.sqrt (t n) / ((n : ℝ) + 1)) :
@@ -51,7 +51,7 @@ theorem seed_guard_late_subsequence_or_native_CXSP {nr : ℝ → ℝ}
     refine Or.inl ⟨φ, hφ, hguard, tendsto_atTop.mpr ?_⟩
     intro B
     filter_upwards [hφ.tendsto_atTop.eventually
-      (seed_guard_eventually_late_CXSP hpos hanti ht hsmall B)] with n hn
+      (seed_guard_eventually_late hpos hanti ht hsmall B)] with n hn
     exact hn (hguard n)
   · exact Or.inr (by simpa only [not_frequently, not_le] using hfreq)
 

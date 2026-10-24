@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Stro
 import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HistoryPinchingCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedRecordsCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_traced_window_pinching_CXSP
+theorem exists_prepared_traced_window_pinching
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
@@ -44,12 +47,12 @@ theorem exists_prepared_traced_window_pinching_CXSP
             curvatureOperatorLowerBoundAt (B.base.metric s) x
               (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
               (rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x)) := by
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
-  obtain ⟨Phi, hPhi, hpin⟩ := exists_age_normalized_pinching_P6A.{u}
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
+  obtain ⟨Phi, hPhi, hpin⟩ := exists_age_normalized_pinching.{u}
   refine ⟨a₀, Phi, ha₀, hPhi, ?_⟩
   intro pBase Γ chain F hTower
-  obtain ⟨params, records, _⟩ := exists_records_of_prepared_chain_CXSP
-    chain F hTower (chainDiagonal_C11A chain) (fun _ _ => ⟨rfl, rfl⟩)
+  obtain ⟨params, records, _⟩ := exists_records_of_prepared_chain
+    chain F hTower (chainDiagonal chain) (fun _ _ => ⟨rfl, rfl⟩)
   intro n H t p R ρ θ K hR hθ htraced aMin Lambda
   obtain ⟨a, hat, ha, U, hU, f, hf, _hinj, _hcross, _hlast, S, hS,
     hmetric, hRm, hcurrent, _hcompact⟩ :=
@@ -115,7 +118,7 @@ theorem exists_prepared_traced_window_pinching_CXSP
       exact (curvatureOperatorLowerBoundAt_localPullMetric_iff
         (scaleMetric R hR (H.stageMetric j.val v)) (f j) (hf j) x _).mpr hp
 
-theorem traced_window_pinching_parameter_lower_CXSP
+theorem traced_window_pinching_parameter_lower
     {a₀ t θ H0 r R L : ℝ} (ha₀ : 0 ≤ a₀) (hr : 0 < r) (hR : 0 < R)
     (htime : 2 * r ^ 2 < t)
     (hlower : H0 * (r ^ 2)⁻¹ * (L - 1) < R) :

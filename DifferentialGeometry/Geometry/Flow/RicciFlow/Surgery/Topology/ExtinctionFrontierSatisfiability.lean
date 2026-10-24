@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctObservationNucleus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionLevel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -39,7 +41,7 @@ theorem ObservedHistory.exists_extinctionEvent_of_isExtinctAtHorizon (H : Observ
       Nonempty (H.stage i.castSucc).Carrier ∧ IsEmpty (H.stage i.succ).Carrier ∧
       Nonempty (H.event i).discarded.Carrier := by
   have hlast : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := hempty
-  have hn : 0 < H.eventCount := @ObservedHistory.eventCount_pos_of_final_empty H _ hlast
+  have hn : 0 < H.eventCount := @Topology.ObservedHistory.eventCount_pos_of_empty H _ hlast
   let i : Fin H.eventCount := ⟨H.eventCount - 1, by omega⟩
   have hsucc : i.succ = Fin.last H.eventCount := by
     apply Fin.ext

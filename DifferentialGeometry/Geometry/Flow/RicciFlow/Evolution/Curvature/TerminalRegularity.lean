@@ -1,6 +1,43 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciHessian
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
+import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 noncomputable section
@@ -98,7 +135,7 @@ private theorem chartRmComponent_eq (g : SmoothRiemannianMetric I M) (p : M)
     (mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source (I := I) p _).2
       ((extChartAt I p).map_target hy)
   dsimp only [chartTensorComponent]
-  rw [metricRm04_apply, rm04_coord_eq g p slots hx, (extChartAt I p).right_inv hy]
+  rw [metricRm04_apply, coord_eq g p slots hx, (extChartAt I p).right_inv hy]
   rfl
 
 omit [SigmaCompactSpace M] in

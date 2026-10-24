@@ -7,6 +7,7 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.Rademacher
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 
 noncomputable section
 
@@ -72,151 +73,6 @@ lemma chartCoeffOnE_smoothSmul (α : M)
   unfold chartCoeffOnE scalarOnE
   exact chartCoeff_smoothSmul (I := I) α φ hφ X i hsymm_base
 
-private lemma localDivergence_at_self_smoothSmul [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    localDivergence (I := I) g x (smoothSmul (I := I) φ hφ X) x =
-      φ x * localDivergence (I := I) g x X x +
-        tangentSectionAction (I := I) X φ x := by
-  classical
-  set y₀ : E := extChartAt I x x with hy₀_def
-  have hxsrc : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact mem_chart_source H x
-  have hy₀_target : y₀ ∈ (extChartAt I x).target :=
-    (extChartAt I x).map_source hxsrc
-  have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact mem_chart_source H x
-  have hρ_pos : 0 < chartDensity (I := I) g x x :=
-    chartDensity_pos (I := I) g x hbase
-  have hρ_ne : chartDensity (I := I) g x x ≠ 0 := ne_of_gt hρ_pos
-  rw [localDivergence_def, localDivergence_def]
-  set u : E → ℝ := scalarOnE (I := I) x φ with hu_def
-  set v : Fin (Module.finrank ℝ E) → E → ℝ :=
-    fun i y => chartCoeffOnE (I := I) x X i y * chartDensityOnE (I := I) g x y with hv_def
-  have hintegrand_eq : ∀ y ∈ (extChartAt I x).target,
-      ∀ i : Fin (Module.finrank ℝ E),
-        chartCoeffOnE (I := I) x (smoothSmul (I := I) φ hφ X) i y *
-          chartDensityOnE (I := I) g x y =
-        u y * v i y := by
-    intro y hy i
-    rw [chartCoeffOnE_smoothSmul (I := I) x φ hφ X i hy]
-    change scalarOnE (I := I) x φ y * chartCoeffOnE (I := I) x X i y *
-        chartDensityOnE (I := I) g x y =
-      u y * (chartCoeffOnE (I := I) x X i y * chartDensityOnE (I := I) g x y)
-    ring
-  have htarget_open : IsOpen (extChartAt I x).target := isOpen_extChartAt_target (I := I) x
-  have htarget_nhd : (extChartAt I x).target ∈ 𝓝 y₀ := htarget_open.mem_nhds hy₀_target
-  have hpartial_eq : ∀ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (fun y => chartCoeffOnE (I := I) x (smoothSmul (I := I) φ hφ X) i y *
-          chartDensityOnE (I := I) g x y) y₀ =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => u y * v i y) y₀ := by
-    intro i
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-    have hev : (fun y => chartCoeffOnE (I := I) x
-            (smoothSmul (I := I) φ hφ X) i y * chartDensityOnE (I := I) g x y) =ᶠ[𝓝 y₀]
-        (fun y => u y * v i y) := by
-      filter_upwards [htarget_nhd] with y hy
-      exact hintegrand_eq y hy i
-    rw [hev.fderiv_eq]
-  have hu_diff : DifferentiableAt ℝ u y₀ := by
-    have hu_smooth : ContDiffOn ℝ ∞ u (extChartAt I x).target :=
-      scalarOnE_contDiffOn (I := I) x hφ
-    have hu_at : ContDiffAt ℝ ∞ u y₀ := by
-      have h_within := hu_smooth y₀ hy₀_target
-      exact h_within.contDiffAt htarget_nhd
-    exact hu_at.differentiableAt (by simp)
-  have hv_diff : ∀ i : Fin (Module.finrank ℝ E), DifferentiableAt ℝ (v i) y₀ := by
-    intro i
-    have hv_smooth : ContDiffOn ℝ ∞ (v i) (extChartAt I x).target :=
-      chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g x X i
-    have hv_at : ContDiffAt ℝ ∞ (v i) y₀ := by
-      have h_within := hv_smooth y₀ hy₀_target
-      exact h_within.contDiffAt htarget_nhd
-    exact hv_at.differentiableAt (by simp)
-  have hLeibniz : ∀ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => u y * v i y) y₀ =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * v i y₀ +
-          u y₀ * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (v i) y₀ := by
-    intro i
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-    have hmul : fderiv ℝ (fun y => u y * v i y) y₀ =
-        u y₀ • fderiv ℝ (v i) y₀ + v i y₀ • fderiv ℝ u y₀ :=
-      fderiv_fun_mul hu_diff (hv_diff i)
-    rw [hmul]
-    rw [add_apply,
-        smul_apply, smul_apply]
-    simp only [smul_eq_mul]
-    ring
-  have hLHS_num :
-      ∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (fun y => chartCoeffOnE (I := I) x (smoothSmul (I := I) φ hφ X) i y *
-            chartDensityOnE (I := I) g x y) y₀ =
-      ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * v i y₀ +
-          u y₀ * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (v i) y₀) := by
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [hpartial_eq i, hLeibniz i]
-  rw [hLHS_num]
-  rw [Finset.sum_add_distrib]
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-            u y₀ * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (v i) y₀) =
-          u y₀ *
-            ∑ i : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (v i) y₀ from
-        (Finset.mul_sum _ _ _).symm]
-  rw [add_div]
-  rw [add_comm]
-  have hsymm_inv : (extChartAt I x).symm y₀ = x := (extChartAt I x).left_inv hxsrc
-  have hu_eq_φ : u y₀ = φ x := by
-    change scalarOnE (I := I) x φ y₀ = φ x
-    exact scalarOnE_extChartAt (I := I) x φ hxsrc
-  congr 1
-  · rw [hu_eq_φ]
-    rw [mul_div_assoc]
-  · have hρOnE : chartDensityOnE (I := I) g x y₀ = chartDensity (I := I) g x x := by
-      change chartDensity (I := I) g x ((extChartAt I x).symm y₀) = _
-      rw [hsymm_inv]
-    have heach : ∀ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * v i y₀ =
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * chartCoeffOnE (I := I) x X i y₀) *
-            chartDensity (I := I) g x x := by
-      intro i
-      change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ *
-          (chartCoeffOnE (I := I) x X i y₀ * chartDensityOnE (I := I) g x y₀) =
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * chartCoeffOnE (I := I) x X i y₀) *
-          chartDensity (I := I) g x x
-      rw [hρOnE]
-      ring
-    rw [show (∑ i : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * v i y₀) =
-            ∑ i : Fin (Module.finrank ℝ E),
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y₀ * chartCoeffOnE (I := I) x X i y₀) *
-                chartDensity (I := I) g x x from
-          Finset.sum_congr rfl (fun i _ => heach i)]
-    rw [← Finset.sum_mul]
-    rw [mul_div_assoc, div_self hρ_ne, mul_one]
-    have hchartCoeff : ∀ i : Fin (Module.finrank ℝ E),
-        chartCoeffOnE (I := I) x X i y₀ = chartCoeff (I := I) x X i x := by
-      intro i
-      change chartCoeff (I := I) x X i ((extChartAt I x).symm y₀) = _
-      rw [hsymm_inv]
-    have htsa := tangentSectionAction_chartLocal_of_boundaryless (I := I) x X hφ
-      (mem_chart_source H x)
-    rw [htsa]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [hchartCoeff i]
-    change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) x φ) y₀ * chartCoeff (I := I) x X i x =
-      chartCoeff (I := I) x X i x * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) x φ)
-        (extChartAt I x x)
-    ring
-
 theorem divergence_g_smoothSmul [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
@@ -225,8 +81,23 @@ theorem divergence_g_smoothSmul [I.Boundaryless]
       φ x * divergenceG (I := I) g X x +
         tangentSectionAction (I := I) X φ x := by
   intro x
-  rw [divergence_g_def, divergence_g_def]
-  exact localDivergence_at_self_smoothSmul (I := I) g x φ hφ X
+  have hsm : smoothSmul (I := I) φ hφ X =
+      DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X := rfl
+  have hρ : ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g x) (chartAt H x).source := by
+    simpa [trivializationAt_baseSet_eq_chartAt_source] using
+      chartDensity_contMDiffOn (I := I) g x
+  have hρpos : 0 < chartDensity (I := I) g x x :=
+    chartDensity_pos (I := I) g x (by
+      rw [trivializationAt_baseSet_eq_chartAt_source]
+      exact mem_chart_source H x)
+  rw [show divergenceG (I := I) g (smoothSmul (I := I) φ hφ X) x =
+      DifferentialGeometry.Geometry.Connection.divergenceDensity (I := I)
+        (chartDensity (I := I) g x) (smoothSmul (I := I) φ hφ X) x from rfl]
+  rw [hsm]
+  rw [DifferentialGeometry.Geometry.Connection.divergenceDensity_smul
+    (I := I) (chartDensity (I := I) g x) x hρ hρpos φ hφ X]
+  rw [show DifferentialGeometry.Geometry.Connection.divergenceDensity (I := I)
+      (chartDensity (I := I) g x) X x = divergenceG (I := I) g X x from rfl]
 
 omit [Module.Finite ℝ E] in
 theorem tangentSectionAction_finset_sum

@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "D" => Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1
 
-theorem exists_positive_dirichlet_eigenfunction_ball_EG :
+theorem exists_positive_dirichlet_eigenfunction_ball :
     ∃ (u : EuclideanSpace ℝ (Fin 2) → ℝ) (μ : ℝ), DeGiorgi.MemW01p 2 u D ∧
       ContDiffOn ℝ (⊤ : ℕ∞) u D ∧ (∀ x ∈ D, 0 < u x) ∧ 0 ≤ μ ∧ (∫ x in D, u x ^ 2) = 1 ∧
       ∀ x ∈ D, -Laplacian.laplacian u x = μ * u x :=by
@@ -18,7 +18,7 @@ theorem exists_positive_dirichlet_eigenfunction_ball_EG :
     (show ∃ (u : EuclideanSpace ℝ (Fin 2) → ℝ) (μ : ℝ),
         DeGiorgi.MemW01p 2 u D ∧ ContDiffOn ℝ (⊤ : ℕ∞) u D ∧
           (∀ x ∈ D, 0 < u x) ∧ 0 ≤ μ ∧ _ from
-      exists_positive_first_eigenfunction_EG (Ω := D)
+      exists_positive_first_eigenfunction (Ω := D)
         (U := Set.univ) Metric.isOpen_ball Metric.isBounded_ball
         (convex_ball _ _).isPreconnected ⟨0, Metric.mem_ball_self one_pos⟩ isOpen_univ
         (Set.subset_univ _) (ρ := fun _ => (1 : ℝ)) (W := fun _ => (0 : ℝ)) contDiffOn_const

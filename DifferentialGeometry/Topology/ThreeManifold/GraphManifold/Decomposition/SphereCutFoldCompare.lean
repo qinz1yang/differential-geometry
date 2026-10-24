@@ -44,8 +44,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
     with ⟨cL, hcL⟩ | ⟨cL, hcL⟩ <;>
   rcases X.exists_orientedComponentBallChart DQ hQ 1 (LinearIsometryEquiv.neg ℝ) (Or.inr rfl)
     with ⟨cR, hcR⟩ | ⟨cR, hcR⟩
-  ·
-    have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
+  · have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel cL cR boundaryAttachment
       (X.foldFactor DQ hQ cL.toBallChart a) (X.foldFactor DQ hQ cR.toBallChart a)
@@ -56,8 +55,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
       (fun _ _ => foldFactor_cross (X := X) (hQ := hQ) h2 ha ha0 ha1 hcL hcR) (X.foldFactor_injective (hQ := hQ) h2 ha ha0 hcL)
       (X.foldFactor_injective (hQ := hQ) h2 ha ha1 hcR) (X.foldFactor_cover (hQ := hQ) ha ha0 ha1 hcL hcR)
       hsL hsR hsC).symm⟩
-  ·
-    exfalso
+  · exfalso
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel cL cR boundaryAttachment
@@ -75,8 +73,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
         ((hsR y).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
         ((componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm 1))).orientation.orientation
           y.val)).trans (congrArg Neg.neg (hy (hsR y))))
-  ·
-    exfalso
+  · exfalso
     have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel.opposite cL cR
@@ -97,8 +94,7 @@ theorem nonempty_diffeomorph_connectedSum_spherePieces :
           x.val)).trans (congrArg Neg.neg (hx (hsL x)))) y
       ((hy (hsR y)).trans (neg_neg (X.targetModel.orientation.orientation
         (X.foldFactor DQ hQ cR.toBallChart a (cR.toBallChart.interiorToPunctured y)))).symm)
-  ·
-    have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
+  · have hsL := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha0 hcL
     have hsR := X.isLocalDiffeomorph_foldFactor (hQ := hQ) h2 ha ha1 hcR
     have hsC := connectedSumFoldCollar_isLocalDiffeomorph _ _ X.targetModel cL cR boundaryAttachment
       (X.foldFactor DQ hQ cL.toBallChart a) (X.foldFactor DQ hQ cR.toBallChart a)

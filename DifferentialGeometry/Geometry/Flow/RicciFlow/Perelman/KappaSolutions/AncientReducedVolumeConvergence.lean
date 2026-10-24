@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGaussian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityMeasurability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -71,7 +73,7 @@ theorem ancient_reducedVolume_tendsto_terminal
         ((Real.continuous_exp.comp (continuous_const.mul
           (continuous_const.sub continuous_id))).pow _))
     have hzero : c 0 = 1 := by simp only [c, sub_self, mul_zero, Real.exp_zero,
-      one_pow, Real.sqrt_one, ENNReal.ofReal_one]
+      one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one]
     rw [← hzero]
     exact hcont.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hlower : ∀ᶠ T in 𝓝[<] (0 : ℝ), mu ≤ nu T := by

@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,19 +31,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem fc43_row_of_chain_BGR
+theorem exists_chain_with_boundary_row
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj))
     (hA4 : ∀ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,
-      ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2 C.toChain Bs)
+      ∃ Bs : Bases C.toChain, WholeFiberSpec C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,
-      ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2 C.toChain Bs ∧
+      ∃ Bs : Bases C.toChain, WholeFiberSpec C.toChain Bs ∧
     ((∀ i : Fin S.packet.cusp.count,
       ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.block i) ∧
         (∀ x, (S.packet.block i x).1 = S.packet.height i x * (S.packet.block i x).2 ∧
@@ -57,10 +57,10 @@ theorem fc43_row_of_chain_BGR
           S.packet.height i ((S.packet.cusp.collar i).toFun p) ∈ Icc (30 : ℝ) 80 →
             S.packet.cutoff i ((S.packet.cusp.collar i).toFun p) = 1) ∧
         tsupport (S.packet.block i) ⊆ (S.packet.cusp.collar i).toFun ''
-          {p : CuspHalfSpace | 20 - cuspTolerance_BCUSP1 (β 1) βd εN ≤ p.2.val 0 ∧
-            p.2.val 0 ≤ 90 + cuspTolerance_BCUSP1 (β 1) βd εN}) ∧
+          {p : CuspHalfSpace | 20 - cuspTolerance (β 1) βd εN ≤ p.2.val 0 ∧
+            p.2.val 0 ≤ 90 + cuspTolerance (β 1) βd εN}) ∧
     ((∀ k : Fin 4, ContMDiff W.model
-        𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ (C.toChain.stage k)) ∧
+        𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ (C.toChain.stage k)) ∧
       (∀ (k : Fin 3) (p : W.Carrier),
         ‖C.toChain.stage k.succ p - S.boundaryOriginalMap p‖ < c k * S.rho p) ∧
       (∀ k : Fin 3, ∃ Hd : ℝ, Hd < c k ∧ ∀ (p : W.Carrier) (v : TangentSpace W.model p),
@@ -73,29 +73,29 @@ theorem fc43_row_of_chain_BGR
         Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) =
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
     (((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
-      augmentedBoundaryCoord_BC7C i (C.toChain.stage k p) = (0, 0) ∧
+      augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
         S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      ‖S.boundaryBlockCLM_BAUGC i (C.toChain.stage k p) -
-          S.boundaryBlockCLM_BAUGC i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
+      ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
+          S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
     ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
-      ‖S.boundaryBlockCLM_BAUGC i z - S.boundaryBlockCLM_BAUGC i (S.boundaryOriginalMap p)‖ <
+      ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand_BAUGA i,
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
       38 ≤ S.packet.toBoundaryCollarPacket.height i x →
       S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
-        |mvfderiv W.model (fun y => chainBoundaryU_BCG6K C.toChain.E i y -
+        |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
             S.packet.toBoundaryCollarPacket.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v))) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K
-        (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
-        (chainBoundaryU_BCG6K C.toChain.E) (chainBoundaryV_BCG6K C.toChain.E)
-        S.toBoundarySupplyCore.zeroBall_BCG6K ) := by
+    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+        (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
+      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+        (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
+        S.toBoundarySupplyCore.zeroBall ) := by
   obtain ⟨C⟩ := h
   obtain ⟨Bs, WF⟩ := hA4 C
-  exact ⟨C, Bs, WF, C.fc43_row_BGR WF hrd hrd4 hrdc hprem hθ⟩
+  exact ⟨C, Bs, WF, C.collar_block_and_stage_exports WF hrd hrd4 hrdc hprem hθ⟩
 
 end DifferentialGeometry.Geometry.Collapse

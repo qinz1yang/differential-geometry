@@ -24,7 +24,7 @@ def annulusCircleDiffeomorphOfTorusUnit
     annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier :=
   torusMonodromyPolarDiffeomorph.{u}.trans D
 
-theorem NearlyCuspidalBoundary.bcf04_product_or_disjoint [ConnectedSpace W.Carrier]
+theorem NearlyCuspidalBoundary.product_or_disjoint [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     (B.count = 2 ∧ ∃ G : RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
@@ -37,7 +37,7 @@ theorem NearlyCuspidalBoundary.bcf04_product_or_disjoint [ConnectedSpace W.Carri
         ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fj ∧ (∀ x ∈ B.component i, Fi x ≤ 90) ∧
         (∀ x ∈ B.component j, Fj x ≤ 90) ∧ Disjoint {x | Fi x ≤ 90} {y | Fj y ≤ 90} ∧
         ∀ x y, Fi x ≤ 90 → Fj y ≤ 90 → ENNReal.ofReal 1 ≤ riemannianEDistOf g x y := by
-  rcases B.bcp03_unit hK hδ0 hδ with ⟨-, -, -, D, -, -⟩ | hdisj
+  rcases B.product_unit_or_separated_collars hK hδ0 hδ with ⟨-, -, -, D, -, -⟩ | hdisj
   · left
     exact ⟨B.count_eq_two_of_torusProduct (annulusCircleDiffeomorphOfTorusUnit D),
       exists_boundary_presentation_of_product B (annulusCircleDiffeomorphOfTorusUnit D)⟩
@@ -50,7 +50,7 @@ theorem NearlyCuspidalBoundary.exists_boundary_graph_conclusion_of_overlap
       (B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}).Nonempty) :
     ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ k, Set.range (G.external.torusMap (e k)) = B.component k := by
-  obtain ⟨-, -, -, -, -, -, D, -, -, -⟩ := B.bcp03_product_unit hK hδ0 hδ hij hover
+  obtain ⟨-, -, -, -, -, -, D, -, -, -⟩ := B.product_unit hK hδ0 hδ hij hover
   exact exists_boundary_graph_conclusion_of_product B (annulusCircleDiffeomorphOfTorusUnit D)
 
 end DifferentialGeometry.Geometry.Collapse

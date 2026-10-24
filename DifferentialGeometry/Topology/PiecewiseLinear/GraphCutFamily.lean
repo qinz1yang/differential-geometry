@@ -16,7 +16,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M}
 
 noncomputable def section34GraphCutFamily (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    Section34CutLabelOf 𝒦 𝒦' → Set M
+    CutLabelOf 𝒦 𝒦' → Set M
   | .vertexBall w => section34GraphVertexCell 𝒦 𝒦' w
   | .tetraBall t => section34GraphResidualCell 𝒦 𝒦' t.1
   | .splitDisk e => section34GraphSplitCell 𝒦 𝒦' e
@@ -32,7 +32,7 @@ noncomputable def section34GraphCutFamily (𝒦 𝒦' : LocallyFinitePLPieceIn E
 
 variable [T2Space M] {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
-private theorem section34GraphCutFamily_subset (l : Section34CutLabelOf 𝒦 𝒦') :
+private theorem section34GraphCutFamily_subset (l : CutLabelOf 𝒦 𝒦') :
     section34GraphCutFamily 𝒦 𝒦' l ⊆ U := by
   have hV : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ U := fun w =>
     (section34GraphVertexCell_subset_carrierSupport w).trans
@@ -53,7 +53,7 @@ private theorem section34GraphCutFamily_subset (l : Section34CutLabelOf 𝒦 �
 
 private theorem locallyFinite_section34GraphCutFamily
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {l : Section34CutLabelOf 𝒦 𝒦' |
+    ∀ x ∈ U, ∃ V ∈ 𝓝 x, {l : CutLabelOf 𝒦 𝒦' |
       (section34GraphCutFamily 𝒦 𝒦' l ∩ V).Nonempty}.Finite := by
   classical
   intro x hx
@@ -61,29 +61,29 @@ private theorem locallyFinite_section34GraphCutFamily
   obtain ⟨Ve, hVe, hfe⟩ := locallyFinite_section34GraphSplitCell 𝒦 𝒦' x hx
   obtain ⟨Vf, hVf, hff⟩ := locallyFinite_section34GraphResidualCell 𝒦 𝒦' 3 x hx
   obtain ⟨Vt, hVt, hft⟩ := locallyFinite_section34GraphResidualCell 𝒦 𝒦' 4 x hx
-  let Av := {w : Section34VertexIndex 𝒦 𝒦' |
+  let Av := {w : VertexIndex 𝒦 𝒦' |
     (section34GraphVertexCell 𝒦 𝒦' w ∩ Vv).Nonempty}
-  let Ae := {e : Section34EdgeIndex 𝒦 𝒦' |
+  let Ae := {e : EdgeIndex 𝒦 𝒦' |
     (section34GraphSplitCell 𝒦 𝒦' e ∩ Ve).Nonempty}
-  let Af := {s : Section34SimplexIndex 𝒦 3 |
+  let Af := {s : SimplexIndex 𝒦 3 |
     (section34GraphResidualCell 𝒦 𝒦' s.1 ∩ Vf).Nonempty}
-  let At := {t : Section34SimplexIndex 𝒦 4 |
+  let At := {t : SimplexIndex 𝒦 4 |
     (section34GraphResidualCell 𝒦 𝒦' t.1 ∩ Vt).Nonempty}
-  have hfp : {p : Section34PatchIndex 𝒦 𝒦' | p.1 ∈ At ×ˢ Av}.Finite :=
+  have hfp : {p : PatchIndex 𝒦 𝒦' | p.1 ∈ At ×ˢ Av}.Finite :=
     (hft.prod hfv).preimage Subtype.val_injective.injOn
-  have hfa : {a : Section34ArcIndex 𝒦 𝒦' | a.1 ∈ Af ×ˢ Av}.Finite :=
+  have hfa : {a : ArcIndex 𝒦 𝒦' | a.1 ∈ Af ×ˢ Av}.Finite :=
     (hff.prod hfv).preimage Subtype.val_injective.injOn
-  have hfi : {i : Section34EdgeArcIndex 𝒦 𝒦' | i.1 ∈ At ×ˢ Ae}.Finite :=
+  have hfi : {i : EdgeArcIndex 𝒦 𝒦' | i.1 ∈ At ×ˢ Ae}.Finite :=
     (hft.prod hfe).preimage Subtype.val_injective.injOn
-  have hfm : {p : Section34MarkIndex 𝒦 𝒦' | p.1 ∈ Af ×ˢ Ae}.Finite :=
+  have hfm : {p : MarkIndex 𝒦 𝒦' | p.1 ∈ Af ×ˢ Ae}.Finite :=
     (hff.prod hfe).preimage Subtype.val_injective.injOn
-  let F : Fin 8 → Set (Section34CutLabelOf 𝒦 𝒦') :=
-    ![Section34Label.vertexBall '' Av, Section34Label.tetraBall '' At,
-      Section34Label.splitDisk '' Ae, Section34Label.faceDisk '' Af,
-      Section34Label.patch '' {p : Section34PatchIndex 𝒦 𝒦' | p.1 ∈ At ×ˢ Av},
-      Section34Label.faceArc '' {a : Section34ArcIndex 𝒦 𝒦' | a.1 ∈ Af ×ˢ Av},
-      Section34Label.edgeArc '' {i : Section34EdgeArcIndex 𝒦 𝒦' | i.1 ∈ At ×ˢ Ae},
-      Section34Label.markedPoint '' {p : Section34MarkIndex 𝒦 𝒦' | p.1 ∈ Af ×ˢ Ae}]
+  let F : Fin 8 → Set (CutLabelOf 𝒦 𝒦') :=
+    ![Label.vertexBall '' Av, Label.tetraBall '' At,
+      Label.splitDisk '' Ae, Label.faceDisk '' Af,
+      Label.patch '' {p : PatchIndex 𝒦 𝒦' | p.1 ∈ At ×ˢ Av},
+      Label.faceArc '' {a : ArcIndex 𝒦 𝒦' | a.1 ∈ Af ×ˢ Av},
+      Label.edgeArc '' {i : EdgeArcIndex 𝒦 𝒦' | i.1 ∈ At ×ˢ Ae},
+      Label.markedPoint '' {p : MarkIndex 𝒦 𝒦' | p.1 ∈ Af ×ˢ Ae}]
   have hF : ∀ i, (F i).Finite := by
     intro i
     fin_cases i
@@ -132,46 +132,46 @@ theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
     let src := section34GraphCutFamily 𝒦 𝒦'
     (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
     (⋃ l, src l) = U ∧
-    (∀ a : Section34ArcIndex 𝒦 𝒦',
+    (∀ a : ArcIndex 𝒦 𝒦',
       src (.faceArc a) = src (.vertexBall a.1.2) ∩ src (.faceDisk a.1.1)) ∧
-    (∀ p : Section34MarkIndex 𝒦 𝒦',
+    (∀ p : MarkIndex 𝒦 𝒦',
       src (.markedPoint p) = src (.splitDisk p.1.2) ∩ src (.faceDisk p.1.1)) ∧
-    (∀ x : Section34PatchIndex 𝒦 𝒦',
+    (∀ x : PatchIndex 𝒦 𝒦',
       src (.patch x) = src (.tetraBall x.1.1) ∩ src (.vertexBall x.1.2)) ∧
-    (∀ i : Section34EdgeArcIndex 𝒦 𝒦',
+    (∀ i : EdgeArcIndex 𝒦 𝒦',
       src (.edgeArc i) = src (.tetraBall i.1.1) ∩ src (.splitDisk i.1.2)) ∧
-    (∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 s.1 → src (.faceDisk s) ∩ src (.vertexBall w) = ∅) ∧
-    (∀ (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦'),
-      ¬ Section34Incident e.1 s.1 → src (.faceDisk s) ∩ src (.splitDisk e) = ∅) ∧
-    (∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
-      ¬ Section34Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
-    (∀ (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦'),
-      ¬ Section34Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
+    (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 s.1 → src (.faceDisk s) ∩ src (.vertexBall w) = ∅) ∧
+    (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
+      ¬ Incident e.1 s.1 → src (.faceDisk s) ∩ src (.splitDisk e) = ∅) ∧
+    (∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+      ¬ Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
+    (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
+      ¬ Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
     (∀ l, ∃ m, section34Dim m = 3 ∧ src l ⊆ src m) ∧
-    (∀ s : Section34SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
-    (∀ t : Section34SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ Section34CarrierSupport 𝒦 t.1) ∧
-    (∀ w : Section34VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
-    (∀ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+    (∀ s : SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
+    (∀ t : SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ CarrierSupport 𝒦 t.1) ∧
+    (∀ w : VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
+    (∀ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       (src (.vertexBall w) ∩ src (.splitDisk e)).Nonempty → w.1 ⊆ e.1) ∧
-    (∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦', w ≠ w' ∧
+    (∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
         src (.splitDisk e) = src (.vertexBall w) ∩ src (.vertexBall w')) ∧
-    (∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident s.1 t.1 → src (.faceDisk s) ⊆ src (.tetraBall t)) ∧
-    ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1 := by
-  have htop : ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1 := by
+    (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+      Incident s.1 t.1 → src (.faceDisk s) ⊆ src (.tetraBall t)) ∧
+    ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1 := by
+  have htop : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1 := by
     intro s
     obtain ⟨t, ht, hst, hcard⟩ := 𝒦.exists_face_superset_card_eq hK s.2.1
     exact ⟨⟨t, ht, hcard⟩, fun p hp => subset_convexHull ℝ _ (hst hp)⟩
-  have hsplit : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w : Section34VertexIndex 𝒦 𝒦',
+  have hsplit : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w : VertexIndex 𝒦 𝒦',
       section34GraphSplitCell 𝒦 𝒦' e ⊆ section34GraphVertexCell 𝒦 𝒦' w := by
     intro e
     obtain ⟨w, w', -, -, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
     exact ⟨w, heq.subset.trans inter_subset_left⟩
-  have hdim : ∀ l : Section34CutLabelOf 𝒦 𝒦', ∃ m, section34Dim m = 3 ∧
+  have hdim : ∀ l : CutLabelOf 𝒦 𝒦', ∃ m, section34Dim m = 3 ∧
       section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphCutFamily 𝒦 𝒦' m := by
     intro l
     cases l with

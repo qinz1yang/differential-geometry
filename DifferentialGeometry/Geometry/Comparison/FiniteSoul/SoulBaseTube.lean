@@ -159,8 +159,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
   let cs : ChartedSpace (Fin d → ℝ) (unitNormalCover g S) :=
     sheetChartedSpace (Fin d → ℝ) p hp V hV hpV sec hsec hpsec hself hopen
   refine ⟨cs, ε, hε, ?_, ?_⟩
-  ·
-    rintro ⟨v, t⟩ ⟨-, ht⟩ ⟨v', t'⟩ ⟨-, ht'⟩ heq
+  · rintro ⟨v, t⟩ ⟨-, ht⟩ ⟨v', t'⟩ ⟨-, ht'⟩ heq
     have hta : |t| < ε := abs_lt.mpr ⟨ht.1, ht.2⟩
     have hta' : |t'| < ε := abs_lt.mpr ⟨ht'.1, ht'.2⟩
     have h1 := (hcal v t hta).1

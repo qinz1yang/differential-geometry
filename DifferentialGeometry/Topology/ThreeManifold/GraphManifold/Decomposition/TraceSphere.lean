@@ -10,46 +10,46 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem sphere_finite_circleFace_GTR : Finite (sphereRowsW sphereJunctions).CircleFace :=
-  FC39RowsV2.finite_circleFace_GTR _
+theorem sphere_finite_circleFace : Finite (sphereRowsW sphereJunctions).CircleFace :=
+  Rows.finite_circleFace _
 
-theorem sphere_circleFace_card_GTR : Nat.card (sphereRowsW sphereJunctions).CircleFace = 4 := by
+theorem sphere_circleFace_card : Nat.card (sphereRowsW sphereJunctions).CircleFace = 4 := by
   rw [← Nat.card_congr (sphereGlobalFacesW sphereJunctions).actualFace]
   change Nat.card (Fin 4) = 4
   simp
 
-theorem sphere_isCompact_baseTrace_GTR (f : (sphereRowsW sphereJunctions).CircleFace) :
+theorem sphere_isCompact_baseTrace (f : (sphereRowsW sphereJunctions).CircleFace) :
     IsCompact ((sphereRowsW sphereJunctions).baseTrace f) :=
-  FC39RowsV2.isCompact_baseTrace_GTR _ f
+  Rows.isCompact_baseTrace _ f
 
-theorem sphere_frontier_eq_iUnion_GTR :
+theorem sphere_frontier_eq_iUnion :
     frontier (sphereRowsW sphereJunctions).circle.cbase =
       ⋃ f, (sphereRowsW sphereJunctions).baseTrace f :=
-  FC39RowsV2.frontier_cbase_eq_iUnion_baseTrace_GTR _
+  Rows.frontier_cbase_eq_iUnion_baseTrace _
 
-theorem sphere_corner_labels_GTR (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
+theorem sphere_corner_labels (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
     {f : (sphereRowsW sphereJunctions).CircleFace |
       (sphereRowsW sphereJunctions).junctions.rimBase e.1 ∈
         (sphereRowsW sphereJunctions).baseTrace f}.ncard = 2 :=
-  FC39RowsV2.ncard_labels_rimBase_GTR _ e
+  Rows.ncard_labels_rimBase _ e
 
 theorem sphere_edgeEnd_card_GTR : Nat.card (sphereRowsW sphereJunctions).edge.EdgeEnd = 4 :=
-  sphere_edgeEnd_card_GSAFE
+  sphere_edgeEnd_card
 
-theorem sphere_ncard_labels_le_two_GTR (c : (sphereRowsW sphereJunctions).circle.Base) :
+theorem sphere_ncard_labels_le_two (c : (sphereRowsW sphereJunctions).circle.Base) :
     {f : (sphereRowsW sphereJunctions).CircleFace |
       c ∈ (sphereRowsW sphereJunctions).baseTrace f}.ncard ≤ 2 :=
-  FC39RowsV2.ncard_labels_le_two_GTR _ c
+  Rows.ncard_labels_le_two _ c
 
-theorem sphere_residualSet_inter_region_GTR (G : (sphereRowsW sphereJunctions).slim.ResidualFace) :
+theorem sphere_residualSet_inter_region (G : (sphereRowsW sphereJunctions).slim.ResidualFace) :
     (sphereRowsW sphereJunctions).slim.residualSet G ∩ (sphereRowsW sphereJunctions).circle.region =
       (sphereRowsW sphereJunctions).circle.tube
         ((sphereRowsW sphereJunctions).baseTrace (.horizontal G)) :=
-  FC39RowsV2.residualSet_inter_region_eq_tube_GTR _ G
+  Rows.residualSet_inter_region_eq_tube _ G
 
-theorem sphere_corner_atlas_GTR (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
+theorem sphere_corner_atlas (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
     ∃ V : TopologicalSpace.Opens (sphereRowsW sphereJunctions).circle.Base,
       (sphereRowsW sphereJunctions).junctions.rimBase e.1 ∈ V ∧
       (V : Set (sphereRowsW sphereJunctions).circle.Base) ⊆
@@ -68,14 +68,14 @@ theorem sphere_corner_atlas_GTR (e : (sphereRowsW sphereJunctions).edge.EdgeEnd)
         f ≠ .horizontal ((sphereRowsW sphereJunctions).junctions.horizontal e) →
         Disjoint ((sphereRowsW sphereJunctions).baseTrace f)
           (V : Set (sphereRowsW sphereJunctions).circle.Base) :=
-  FC39RowsV2.exists_corner_atlas_GTR _ e
+  Rows.exists_corner_atlas _ e
 
-theorem sphere_globalFaces_zero_subset_frontier_GTR (f : (sphereGlobalFacesW sphereJunctions).Face) :
+theorem sphere_globalFaces_zero_subset_frontier (f : (sphereGlobalFacesW sphereJunctions).Face) :
     {c | c ∈ (sphereRowsW sphereJunctions).circle.cbase ∧
         (sphereGlobalFacesW sphereJunctions).fn f c = 0} ⊆
       frontier (sphereRowsW sphereJunctions).circle.cbase := by
   rw [(sphereGlobalFacesW sphereJunctions).face_eq f]
-  exact FC39RowsV2.baseTrace_subset_frontier_GTR _ _
+  exact Rows.baseTrace_subset_frontier _ _
 
 theorem sphere_globalFaces_zero_iff_GTR {c : (sphereRowsW sphereJunctions).circle.Base}
     (hc : c ∈ (sphereRowsW sphereJunctions).circle.cbase)
@@ -86,7 +86,7 @@ theorem sphere_globalFaces_zero_iff_GTR {c : (sphereRowsW sphereJunctions).circl
   rw [← (sphereGlobalFacesW sphereJunctions).face_eq f]
   exact ⟨fun h => ⟨hc, h⟩, fun h => h.2⟩
 
-theorem sphere_labelled_atlas_GTR {c : (sphereRowsW sphereJunctions).circle.Base}
+theorem sphere_labelled_atlas {c : (sphereRowsW sphereJunctions).circle.Base}
     (hc : c ∈ frontier (sphereRowsW sphereJunctions).circle.cbase) :
     ∃ U : TopologicalSpace.Opens (sphereRowsW sphereJunctions).circle.Base, c ∈ U ∧
       ∃ (L : Finset (sphereRowsW sphereJunctions).CircleFace)
@@ -103,6 +103,6 @@ theorem sphere_labelled_atlas_GTR {c : (sphereRowsW sphereJunctions).circle.Base
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} ∧
         ∀ f, f ∉ L → Disjoint ((sphereRowsW sphereJunctions).baseTrace f)
           (U : Set (sphereRowsW sphereJunctions).circle.Base) :=
-  FC39RowsV2.labelled_baseTrace_atlas_GTR _ hc
+  Rows.labelled_baseTrace_atlas _ hc
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -29,13 +29,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
+  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
-namespace BoundaryCompactSlimChoiceV2
+namespace CompactSlimChoice
 
-theorem edgePiece_inter_remainder_subset_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
+theorem edgePiece_inter_remainder_subset (Kc : CompactSlimChoice Bs) :
     Kc.edgePiece ∩ Kc.remainder ⊆ Kc.verticalFace := by
   rintro p ⟨hpP, hpM, hpR⟩
   refine ⟨hpP, ?_⟩
@@ -58,11 +58,11 @@ theorem edgePiece_inter_remainder_subset_BC2 (Kc : BoundaryCompactSlimChoiceV2 B
   intro z hz
   exact ⟨z.2, hUsub hz⟩
 
-theorem frontier_sdiff_subset_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs) :
-    frontier Kc.M₂ \ relInterior_BIF (frontier Kc.M₂) Kc.horizontalFace ⊆
+theorem frontier_sdiff_subset_remainder (Kc : CompactSlimChoice Bs) :
+    frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ⊆
       Kc.remainder ∩ frontier Kc.M₂ := by
   rintro p ⟨hpf, hpr⟩
-  have hsub : frontier Kc.M₂ ⊆ Kc.M₂ := Kc.isClosed_M₂_BCF.frontier_subset
+  have hsub : frontier Kc.M₂ ⊆ Kc.M₂ := Kc.isClosed_M₂.frontier_subset
   refine ⟨⟨hsub hpf, fun hrel => hpr ?_⟩, hpf⟩
   obtain ⟨x, hx, rfl⟩ := hrel
   obtain ⟨t, htsub, hto, hxt⟩ := mem_interior.mp hx
@@ -73,13 +73,13 @@ theorem frontier_sdiff_subset_remainder_BC2 (Kc : BoundaryCompactSlimChoiceV2 Bs
   have hz' : (z : W.Carrier) ∈ Kc.M₂ ∩ Bs.source 1 := htsub hz
   exact ⟨z.2, hz'.2⟩
 
-end BoundaryCompactSlimChoiceV2
+end CompactSlimChoice
 
-namespace BoundaryRelativeEdgeRestrictionV2
+namespace RelativeEdgeRestriction
 
-variable {Kc : BoundaryCompactSlimChoiceV2 Bs}
+variable {Kc : CompactSlimChoice Bs}
 
-theorem corner_unique_BC2 (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Carrier}
+theorem corner_unique (er : RelativeEdgeRestriction Kc) {p : W.Carrier}
     (hp : p ∈ Kc.verticalFace ∩ Kc.horizontalFace) :
     ∃! ℓ, er.faceFun ℓ (C.stageMap 1 p) = 0 := by
   obtain ⟨hpV, hpH⟩ := hp
@@ -94,6 +94,6 @@ theorem corner_unique_BC2 (er : BoundaryRelativeEdgeRestrictionV2 Kc) {p : W.Car
   rw [hℓ'] at h
   exact lt_irrefl _ h
 
-end BoundaryRelativeEdgeRestrictionV2
+end RelativeEdgeRestriction
 
 end DifferentialGeometry.Geometry.Collapse

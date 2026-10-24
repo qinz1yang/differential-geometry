@@ -29,7 +29,7 @@ theorem LocalChartPacketsRV.slim_value_sgpRaw {X : Type} [MetricSpace X] [Charte
   rw [sgpRaw_of_mem P.slim hj]
   exact P.slim_value j hj x hx
 
-theorem sgp03_value_arith_SGP2 {sj a ηj ηi uj ui c E vs : ℝ} (hsj : 0 < sj) (ha : a = 1 ∨ a = -1)
+theorem abs_mul_sub_add_lt_of_abs_sub_lt {sj a ηj ηi uj ui c E vs : ℝ} (hsj : 0 < sj) (ha : a = 1 ∨ a = -1)
     (hj : |ηj - uj| < vs) (hi : |ηi - ui| < vs) (hRA : |sj * uj - a * ui - sj * c| < E) :
     |sj * ηj - (a * ηi + sj * c)| < sj * vs + E + vs := by
   have hsplit : sj * ηj - (a * ηi + sj * c) =
@@ -45,7 +45,7 @@ theorem sgp03_value_arith_SGP2 {sj a ηj ηi uj ui c E vs : ℝ} (hsj : 0 < sj) 
         have := mul_lt_mul_of_pos_left hj hsj
         linarith
 
-theorem sgp03_value_RV {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
+theorem slim_value_bound {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -61,7 +61,7 @@ theorem sgp03_value_RV {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
             |ρ j / ρ i * (P.slim.centre j hj.1).coord x -
               (a * (P.slim.centre i hi).coord x + ρ j / ρ i * sgpRaw P.slim j i)| <
               ρ j / ρ i * vs + E + vs := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := sgp02_row hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := slim_raw_alignment hΔ hβ₂ hβ₂1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs P hβ2
     hβ1 hLmax hΛ hLΛ i hi j hj
@@ -71,10 +71,10 @@ theorem sgp03_value_RV {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
   have hρi := hρ i
   have hLi : (0 : ℝ) < 1000000 * Δ * ρ i := by positivity
   have hx30 : x ∈ ball i (30 * (1000000 * Δ) * ρ i) :=
-    ball_subset_ball (by nlinarith) hxi
-  have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := ball_subset_ball (by nlinarith) hxi
+    _root_.Metric.ball_subset_ball (by nlinarith) hxi
+  have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := _root_.Metric.ball_subset_ball (by nlinarith) hxi
   have hxj' : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by norm_num; exact hxj
-  exact sgp03_value_arith_SGP2 (div_pos (hρ j) hρi) ha (P.slim_value_sgpRaw hj.1 hxj')
+  exact abs_mul_sub_add_lt_of_abs_sub_lt (div_pos (hρ j) hρi) ha (P.slim_value_sgpRaw hj.1 hxj')
     (P.slim_value_sgpRaw hi hxL) (hRA x hx30)
 
 end DifferentialGeometry.Geometry.Collapse

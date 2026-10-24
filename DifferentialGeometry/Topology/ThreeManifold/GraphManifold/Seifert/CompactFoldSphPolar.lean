@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -291,14 +292,14 @@ theorem hasDerivAt_sphPsiThree_sphCirc {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
 theorem rotOne_refl_one_sph (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z) := by
   rw [rotOne_eq_mul_sph hs, rotOne_eq_mul_sph hs, sphMoeb_vertexOne_refl_one, map_mul,
     map_neg, conj_exp_neg_sph, exp_two_mul_eq_sph]
-  have := exp_mul_exp_neg_sph σ.θ₃
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-(exp ((σ.θ₃ : ℂ) * I) * conj (sphMoeb σ.vertexOne z))) * this
 
 theorem rotTwo_refl_zero_sph (z : ℂ) :
     σ.rotTwo (σ.refl 0 z) = exp (2 * (σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) := by
   rw [rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, sphMoeb_vertexTwo_refl_zero, map_mul,
-    map_neg, conj_exp_ofReal_mul_I_sph, exp_two_mul_eq_sph]
-  have := exp_mul_exp_neg_sph σ.θ₂
+    map_neg, EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   linear_combination (exp ((σ.θ₂ : ℂ) * I) * conj (sphMoeb σ.vertexTwo z)) * this
 
 theorem sphPsiOne_refl_one (z : ℂ) : σ.sphPsiOne (σ.refl 1 z) = -σ.sphPsiOne z := by

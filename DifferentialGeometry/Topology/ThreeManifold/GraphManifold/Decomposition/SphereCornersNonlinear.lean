@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -25,7 +25,7 @@ theorem cycleRimChart_false_false_apply (p : Circle × (ℝ × ℝ)) :
 theorem cycleRimChart_false_false_eq_handle (θ : Circle) (x : ℝ) :
     cycleRimChart false false (θ, (x, 0)) =
       cycleHandleChart false ((1 + (1 / 16 : ℝ) * x) • planeOfCircle θ, 0) := by
-  rw [cycleRimChart_false_false_apply, cycleHandleChart_eq_FC39P0]
+  rw [cycleRimChart_false_false_apply, cycleHandleChart_eq]
   simp only [mul_zero, add_zero, one_smul, Bool.false_eq_true, ↓reduceIte]
   rw [cycleHandleRadius_inner (by norm_num), add_zero, one_smul]
 
@@ -36,11 +36,11 @@ theorem edgeHeightR_cycleRimChart (θ : Circle) {x : ℝ} (hx : |x| < 2) :
     linarith only [hx']
   have hbox : ((1 + (1 / 16 : ℝ) * x) • planeOfCircle θ, (0 : ℝ)) ∈ edgeBox := by
     refine ⟨?_, by norm_num, by norm_num⟩
-    rw [Metric.mem_ball, dist_zero_right, norm_smul_planeOfCircle_CIRCA hpos]
+    rw [Metric.mem_ball, dist_zero_right, norm_smul_planeOfCircle hpos]
     have hx' := (abs_lt.1 hx).2
     linarith only [hx']
   rw [cycleRimChart_false_false_eq_handle, edgeHeightR_chart hbox,
-    norm_smul_planeOfCircle_CIRCA hpos]
+    norm_smul_planeOfCircle hpos]
 
 theorem not_linear_height_cycleRimChart (lam : ℝ) :
     ¬ ∀ p ∈ (cycleRimChart false false).source,
@@ -63,17 +63,17 @@ theorem not_linear_height_cycleRimChart (lam : ℝ) :
   have hsum := congrArg₂ (fun a b : ℝ => a + b) h1 h2
   norm_num at hsum
 
-def sphereSouthHandle_CIRCB : Fin sphereEdgeLayer.handleCount :=
+def sphereSouthHandle : Fin sphereEdgeLayer.handleCount :=
   (0 : Fin 2)
 
 theorem isEmpty_labelled_cycleRimChart {n : ℕ} {E : BoundaryTori sphereW n}
-    (Pr : FC39Prepared sphereW E) (hP : Pr.rows.edge = sphereEdgeBundle)
+    (Pr : Prepared sphereW E) (hP : Pr.rows.edge = sphereEdgeBundle)
     {circ : CircleRegion sphereW} (K : RimChartLayer sphereW sphereEdgeLayer circ)
-    (hK : K.rimChart sphereSouthHandle_CIRCB false = cycleRimChart false false) :
+    (hK : K.rimChart sphereSouthHandle false = cycleRimChart false false) :
     IsEmpty (LabelledCornerCompatibility Pr sphereEdgeLayer circ K) := by
   refine ⟨fun L => ?_⟩
-  have key := L.height_eq sphereSouthHandle_CIRCB false
+  have key := L.height_eq sphereSouthHandle false
   rw [hK, hP] at key
   exact not_linear_height_cycleRimChart _ key
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

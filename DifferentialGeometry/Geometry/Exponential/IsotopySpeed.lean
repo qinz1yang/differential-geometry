@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-theorem mfderiv_partial_S109 (F : ℝ × M → M) (hF : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F)
+theorem mfderiv_partial (F : ℝ × M → M) (hF : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F)
     (c : ℝ → M) (hc : ContMDiff 𝓘(ℝ, ℝ) I ∞ c) (μ : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun r => F (r, c r)) μ (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I (fun t => F (t, c μ)) μ (1 : ℝ) : E) +
@@ -90,67 +90,67 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-theorem speed_bound_S109 (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
-    (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle_S15 X)) (G : ℝ → M → M)
+theorem speed_bound (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
+    (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle X)) (G : ℝ → M → M)
     (hGs : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun q : ℝ × M => G q.1 q.2))
-    (hG2 : ∀ μ y, scaledExp_S15 g hEnorm X (clamp_S102 μ) (G μ y) = y) {K : ℝ} (hK : 0 ≤ K)
+    (hG2 : ∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) {K : ℝ} (hK : 0 ≤ K)
     (hQI : ∀ μ : ℝ, |μ| ≤ 2 → ∀ (q : M) (w : TangentSpace 𝓘(ℝ, E) q),
-      g.inner q w w ≤ K * g.inner (scaledExp_S15 g hEnorm X μ q)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q w)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q w))
-    {ε : ℝ} (htan : ∀ q, tanLen_S15 g (secBundle_S15 X q) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1)
+      g.inner q w w ≤ K * g.inner (scaledExp g hEnorm X μ q)
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q w)
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q w))
+    {ε : ℝ} (htan : ∀ q, tanLen g (secBundle X q) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1)
     (p : M) :
-    let v := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => psi_S109 g hEnorm X G r 0 p) μ
+    let v := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => exp_flow_of_inverse g hEnorm X G r 0 p) μ
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ))
-    g.inner (psi_S109 g hEnorm X G μ 0 p) v v ≤ K * ε ^ 2 := by
+    g.inner (exp_flow_of_inverse g hEnorm X G μ 0 p) v v ≤ K * ε ^ 2 := by
   intro v
   set q := G μ p with hq
-  set F : ℝ × M → M := fun z => scaledExp_S15 g hEnorm X z.1 z.2 with hF
+  set F : ℝ × M → M := fun z => scaledExp g hEnorm X z.1 z.2 with hF
   have hFs : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ F :=
-    contMDiff_scaledExp_S15 (J := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) g hEnorm
-      (fun z : ℝ × M => secBundle_S15 X z.2) (fun z => z.1) (hX.comp contMDiff_snd) contMDiff_fst
+    contMDiff_scaledExp (J := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) g hEnorm
+      (fun z : ℝ × M => secBundle X z.2) (fun z => z.1) (hX.comp contMDiff_snd) contMDiff_fst
   have hc : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun r => G r p) :=
     hGs.comp (contMDiff_id.prodMk contMDiff_const)
-  have hfun : (fun r => psi_S109 g hEnorm X G r 0 p) = fun r => G r p :=
-    funext fun r => psi_zero_right_S109 g hEnorm X G r p
+  have hfun : (fun r => exp_flow_of_inverse g hEnorm X G r 0 p) = fun r => G r p :=
+    funext fun r => psi_zero_right g hEnorm X G r p
   set dv : TangentSpace 𝓘(ℝ, E) q := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => G r p) μ (1 : ℝ) with hdv
   have hvdv : (v : E) = (dv : E) := by
     have := congrArg (fun f : ℝ → M => (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f μ (1 : ℝ) : E)) hfun
     exact this
   have hev : (fun r => F (r, G r p)) =ᶠ[𝓝 μ] fun _ => p := by
-    filter_upwards [clamp_eventuallyEq_id_S102 hμ] with r hr
+    filter_upwards [clamp_eventuallyEq_id hμ] with r hr
     have h := hG2 r p
-    have hr' : clamp_S102 r = r := hr
+    have hr' : clamp r = r := hr
     rw [hr'] at h
     exact h
   have h0 : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => F (r, G r p)) μ (1 : ℝ) : E) = 0 := by
     rw [hev.mfderiv_eq, mfderiv_const]; rfl
-  have hpart := mfderiv_partial_S109 F hFs (fun r => G r p) hc μ
+  have hpart := mfderiv_partial F hFs (fun r => G r p) hc μ
   rw [h0] at hpart
   have hu : (fun t => F (t, G μ p)) = intrinsicGeodesic g hEnorm q (X q) :=
-    funext fun t => scaledExp_eq_geodesic_S15 g hEnorm X t q
+    funext fun t => scaledExp_eq_geodesic g hEnorm X t q
   set u : TangentSpace 𝓘(ℝ, E) (intrinsicGeodesic g hEnorm q (X q) μ) :=
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (intrinsicGeodesic g hEnorm q (X q)) μ (1 : ℝ) with hu_def
   have hpart' : (id u : E) +
-      (id (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv) : E) = 0 := by
+      (id (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv) : E) = 0 := by
     rw [hu_def, ← hu]
     exact hpart.symm
-  have hdE : (id (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv) : E) = -(id u : E) :=
+  have hdE : (id (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv) : E) = -(id u : E) :=
     eq_neg_of_add_eq_zero_right hpart'
-  have hnorm2 : g.inner (scaledExp_S15 g hEnorm X μ q)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv) = g.inner q (X q) (X q) := by
-    have h1 : g.inner (scaledExp_S15 g hEnorm X μ q)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp_S15 g hEnorm X μ) q dv) =
+  have hnorm2 : g.inner (scaledExp g hEnorm X μ q)
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv)
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv) = g.inner q (X q) (X q) := by
+    have h1 : g.inner (scaledExp g hEnorm X μ q)
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv)
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q dv) =
         g.inner (intrinsicGeodesic g hEnorm q (X q) μ) (-(id u : E)) (-(id u : E)) :=
-      congrArg₂ (fun (x : M) (w : E) => g.inner x w w) (scaledExp_eq_geodesic_S15 g hEnorm X μ q) hdE
+      congrArg₂ (fun (x : M) (w : E) => g.inner x w w) (scaledExp_eq_geodesic g hEnorm X μ q) hdE
     have h2 : g.inner (intrinsicGeodesic g hEnorm q (X q) μ) (-u) (-u) =
         g.inner (intrinsicGeodesic g hEnorm q (X q) μ) u u := by simp
     refine h1.trans (Eq.trans ?_ (h2.trans (intrinsicGeodesic_speedSq_eq g hEnorm q (X q) μ)))
     rfl
-  have hgoal : g.inner (psi_S109 g hEnorm X G μ 0 p) v v = g.inner q dv dv :=
-    congrArg₂ (fun (x : M) (w : E) => g.inner x w w) (psi_zero_right_S109 g hEnorm X G μ p) hvdv
+  have hgoal : g.inner (exp_flow_of_inverse g hEnorm X G μ 0 p) v v = g.inner q dv dv :=
+    congrArg₂ (fun (x : M) (w : E) => g.inner x w w) (psi_zero_right g hEnorm X G μ p) hvdv
   rw [hgoal]
   have hμ2 : |μ| ≤ 2 := abs_le.mpr ⟨by linarith [hμ.1], by linarith [hμ.2]⟩
   refine (hQI μ hμ2 q dv).trans ?_
@@ -159,7 +159,7 @@ theorem speed_bound_S109 (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
     by_cases hz : X q = 0
     · simp [hz]
     · exact (g.pos _ _ hz).le
-  have hsq : g.inner q (X q) (X q) = tanLen_S15 g (secBundle_S15 X q) ^ 2 :=
+  have hsq : g.inner q (X q) (X q) = tanLen g (secBundle X q) ^ 2 :=
     (Real.sq_sqrt h0').symm
   rw [hsq]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Real.sqrt_nonneg _) (htan q).le 2) hK

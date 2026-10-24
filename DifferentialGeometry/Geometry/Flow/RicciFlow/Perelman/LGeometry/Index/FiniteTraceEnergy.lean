@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -31,10 +32,25 @@ private theorem linearCutoff_trace_energy_normalize (m delta v r energy speedSq 
 private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
     (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
     (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
-  rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc f, Fin.sum_univ_succ g]
-  have hmid : (∑ i : Fin n, f i.castSucc) = ∑ i : Fin n, g i.succ :=
-    Finset.sum_congr rfl (fun i _ => hmatch i)
-  rw [hmid]
+  let L : ℕ → ℝ := fun k => if h : k < n + 1 then g ⟨k, h⟩ else 0
+  have hL0 : L 0 = g 0 := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.succ_pos n)]
+    rfl
+  have hLn : L n = g (Fin.last n) := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_self n)]
+    rfl
+  have hmid : (∑ i : Fin n, (f i.castSucc - g i.castSucc)) =
+      ∑ i : Fin n, (L ((i : ℕ) + 1) - L (i : ℕ)) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_of_lt i.isLt), dite_eq_left (Nat.succ_lt_succ i.isLt), hmatch i]
+    rfl
+  rw [Fin.sum_univ_castSucc, hmid,
+    Fin.sum_univ_eq_sum_range (fun k => L (k + 1) - L k) n,
+    Finset.sum_range_sub L n, hLn, hL0]
   ring
 
 private theorem linearCutoff_trace_rescale

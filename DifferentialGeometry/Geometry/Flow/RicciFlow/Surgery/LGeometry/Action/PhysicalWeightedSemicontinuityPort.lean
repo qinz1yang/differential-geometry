@@ -104,7 +104,7 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
   have hshift : Continuous shift :=
     continuous_const.mul (continuous_const.sub ((continuous_const.mul (htime.pow 2)).div_const _))
   have hcost : LowerSemicontinuous cost := by
-    have h := H.lowerSemicontinuousOn_regularizedCost_clock_past_endpoint first last hle
+    have h := H.lowerSemicontinuousOn_regularizedCost first last hle
       T B a b ha hab hupper hclock hscalar x
     intro z c hc
     have hm : Tendsto (fun z : X => (z.1.val, z.2)) (𝓝 z)

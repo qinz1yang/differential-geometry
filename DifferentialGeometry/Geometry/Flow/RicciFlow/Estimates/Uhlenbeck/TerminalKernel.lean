@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalSections
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

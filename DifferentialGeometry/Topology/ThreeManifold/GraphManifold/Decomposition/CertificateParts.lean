@@ -15,16 +15,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASMCERT : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASMCERT : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance diskCharts_ASMCERT : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_ASMCERT : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 def iccEnd (b : Bool) : Icc (0 : ℝ) 1 :=

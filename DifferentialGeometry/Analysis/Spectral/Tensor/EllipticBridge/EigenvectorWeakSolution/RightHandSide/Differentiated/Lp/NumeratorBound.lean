@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -348,7 +349,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le
   rw [h_eq]
   refine le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self)) ?_
   refine le_trans (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 0 2 Ω _) ?_
-  exact le_trans (wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E) 0
+  exact le_trans (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) 0
     _ (l (Fin.last m))) h_atom_le
 
 end LayerBounds

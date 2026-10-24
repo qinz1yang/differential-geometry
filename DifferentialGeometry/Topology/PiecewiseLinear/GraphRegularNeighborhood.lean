@@ -23,7 +23,7 @@ theorem isLocallyFiniteRegularNeighborhoodOf_section34GraphVertexCells
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hderived : 𝒦'.complex = secondDerived 𝒦₀.complex) (hmap₀ : 𝒦'.map = 𝒦₀.map) :
     IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w)
+      (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w)
       (graphSkeletonSpace 𝒦) U := by
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
   have hL : L.faces ⊆ (secondDerived 𝒦₀.complex).faces := by

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
-theorem scalar_nonnegative_on_Ico_CX9 {a b : ℝ} (ha : 0 ≤ a)
+theorem scalar_nonnegative_on_Ico {a b : ℝ} (ha : 0 ≤ a)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x)
@@ -37,7 +38,7 @@ theorem scalar_nonnegative_on_Ico_CX9 {a b : ℝ} (ha : 0 ≤ a)
   rw [neg_div] at hb
   linarith
 
-theorem scalar_nonnegative_on_Icc_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+theorem scalar_nonnegative_on_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x) :
@@ -56,41 +57,41 @@ theorem scalar_nonnegative_on_Icc_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     simpa only [Function.comp_def] using hh
   have hlow : ∀ v ∈ Ioo a b, 0 ≤ S.scalar v x := by
     intro v hv
-    rw [solution_scalar_eq_S10]
-    exact scalar_nonnegative_on_Ico_CX9 ha S hS
+    rw [solution_scalar_eq]
+    exact scalar_nonnegative_on_Ico ha S hS
       (fun z hz => hcar ⟨hz.1, hz.2.le⟩) hreg hinit ⟨hv.1.le, hv.2⟩ x
   have hclosure : closure (Ioo a b) = Icc a b := closure_Ioo hab.ne
-  rw [← solution_scalar_eq_S10]
+  rw [← solution_scalar_eq]
   exact le_on_closure hlow continuousOn_const (by rw [hclosure]; exact hcont)
     (by rw [hclosure]; exact ht)
 
-theorem flowVolume_antitone_of_nonnegative_CX9 {a b : ℝ}
+theorem flowVolume_antitone_of_nonnegative {a b : ℝ}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x, 0 ≤ metricScalarAt (S.base.metric t) x) :
-    AntitoneOn (flowVolume_S10 S) (Icc a b) := by
+    AntitoneOn (flowVolume S) (Icc a b) := by
   refine antitoneOn_of_deriv_nonpos (convex_Icc a b)
     ((S.continuousOn_volume hS).mono hcar) ?_ ?_
   · intro t ht
     rw [interior_Icc] at ht
-    exact (flowVolume_hasDerivAt_S10 S hS (hreg ht)).differentiableAt.differentiableWithinAt
+    exact (flowVolume_hasDerivAt S hS (hreg ht)).differentiableAt.differentiableWithinAt
   · intro t ht
     rw [interior_Icc] at ht
-    rw [(flowVolume_hasDerivAt_S10 S hS (hreg ht)).deriv]
-    have h := integral_neg_scalar_le_S10 S t (k := 0) le_rfl
-      (fun x => by rw [neg_zero, solution_scalar_eq_S10]; exact hR t ht x)
+    rw [(flowVolume_hasDerivAt S hS (hreg ht)).deriv]
+    have h := integral_neg_scalar_le S t (k := 0) le_rfl
+      (fun x => by rw [neg_zero, solution_scalar_eq]; exact hR t ht x)
     simpa only [zero_mul] using h
 
-theorem smooth_nonnegative_volume_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+theorem smooth_nonnegative_volume {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x) :
     (∀ x, 0 ≤ metricScalarAt (S.base.metric b) x) ∧
       riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric b) univ ≤
         riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric a) univ := by
-  have hR := scalar_nonnegative_on_Icc_CX9 ha hab S hS hcar hreg hinit
+  have hR := scalar_nonnegative_on_Icc ha hab S hS hcar hreg hinit
   refine ⟨hR b ⟨hab, le_rfl⟩, ?_⟩
-  have hanti := flowVolume_antitone_of_nonnegative_CX9 S hS hcar hreg
+  have hanti := flowVolume_antitone_of_nonnegative S hS hcar hreg
     (fun t ht => hR t ⟨ht.1.le, ht.2.le⟩)
   have hfin (t : ℝ) :
       riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t) univ ≠ ⊤ :=
@@ -99,7 +100,7 @@ theorem smooth_nonnegative_volume_CX9 {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
   exact (ENNReal.toReal_le_toReal (hfin b) (hfin a)).mp
     (hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab)
 
-theorem event_nonnegative_of_eventually_CX9 {H : ObservedHistory.{u}}
+theorem event_nonnegative_of_eventually {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters)
     (hR : ∀ᶠ t in 𝓝[<] H.time i.succ,
@@ -110,7 +111,7 @@ theorem event_nonnegative_of_eventually_CX9 {H : ObservedHistory.{u}}
   filter_upwards [hR] with t ht
   exact ht x.val
 
-theorem event_volume_le_of_eventually_CX9 {H : ObservedHistory.{u}}
+theorem event_volume_le_of_eventually {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters) (V : ℝ≥0∞)
     (hV : ∀ᶠ t in 𝓝[<] H.time i.succ,
@@ -123,7 +124,7 @@ theorem event_volume_le_of_eventually_CX9 {H : ObservedHistory.{u}}
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         G.terminalRegularOpen.isOpen)
-  obtain ⟨K, hK, hKle⟩ := event_volume_le_compact_S14 R
+  obtain ⟨K, hK, hKle⟩ := event_volume_le_compact R
   have hterm := (H.event i).terminal.volume_compact_le_of_eventually_volume_le hK hV
   rw [H.event_output i] at hKle
   exact hKle.trans hterm

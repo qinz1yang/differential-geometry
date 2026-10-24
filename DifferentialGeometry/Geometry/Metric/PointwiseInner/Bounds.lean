@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 
@@ -92,7 +92,7 @@ lemma abs_metric_inner_le_sqrt_metric_quadratic
     |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have ha_nn : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
   have hb_nn : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g x w
-  have hCS_sq := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x v w
+  have hCS_sq := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x v w
   have h_abs_sq : |g.inner x v w| ^ 2 ≤ g.inner x v v * g.inner x w w := by
     rw [sq_abs]; exact hCS_sq
   have hsqrt_mul : Real.sqrt (g.inner x v v * g.inner x w w) =

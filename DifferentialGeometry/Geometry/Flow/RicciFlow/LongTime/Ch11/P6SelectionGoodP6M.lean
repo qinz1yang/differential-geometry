@@ -15,7 +15,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwit_hderiv_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hwit_hderiv_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -88,9 +88,9 @@ theorem hwit_hderiv_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro D T hD hT
-    filter_upwards [eventually_window_scale_le_P6N hL T D, hwin T hT, hdist D T hD hT]
+    filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
-    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_P6N (haT n) (hsT n) (has n)
+    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd
   refine ⟨fun D T hD hT => ?_, fun D T hD hT => ?_⟩
   · filter_upwards [key D T hD hT] with n hn
@@ -98,7 +98,7 @@ theorem hwit_hderiv_of_selection_P6M {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     exact (hn x hx v hvt hTv tr hq.le).1
   · filter_upwards [key D T hD hT] with n hn
     intro x hx v hvt hTv hvσ hage tr hq
-    exact (Kh n).derivative_footprint_on_window_traces_P6N (y n) hn x hx v hvt hTv tr hage
+    exact (Kh n).derivative_footprint_on_window_traces (y n) hn x hx v hvt hTv tr hage
       (hvσ.trans_le (σ n).2.2) hq
 
 end ObservedHistory

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Analysis.InnerProductSpace.CrossTerm
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 
@@ -21,18 +22,37 @@ theorem cutoff_gradient_cross_le (g : SmoothRiemannianMetric I M) (x : M)
     (hε : 0 ≤ ε) (hφ : 0 ≤ φ) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hV : g.inner x V V ≤ ε * φ) (hW : g.inner x W W ≤ 4 * u * v) :
     -2 * g.inner x V W ≤ φ * v + 4 * ε * u := by
-  have hsq : (g.inner x V W) ^ 2 ≤ (φ * v) * (4 * ε * u) := by
-    calc
-      _ ≤ g.inner x V V * g.inner x W W := metric_inner_cauchy_schwarz_sq g x V W
-      _ ≤ (ε * φ) * (4 * u * v) :=
-        mul_le_mul hV hW (metric_inner_self_nonneg g x W) (mul_nonneg hε hφ)
-      _ = _ := by ring
-  have hp : 0 ≤ φ * v := mul_nonneg hφ hv
-  have hq : 0 ≤ 4 * ε * u := by positivity
-  have hb : |g.inner x V W| ≤ (φ * v + 4 * ε * u) / 2 :=
-    abs_le_of_sq_le_sq (hsq.trans (by nlinarith [sq_nonneg (φ * v - 4 * ε * u)]))
-      (by positivity)
-  linarith [(neg_le_abs (g.inner x V W)).trans hb]
+  let addV : AddCommGroup (TangentSpace I x) := inferInstance
+  let modV : Module ℝ (TangentSpace I x) := inferInstance
+  let : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    { inner := fun A B => g.inner x A B
+      conj_inner_symm := fun A B => by simpa using (g.symm x A B).symm
+      re_inner_nonneg := fun A => by simpa using metric_inner_self_nonneg g x A
+      add_left := fun A B C => by
+        change g.inner x (A + B) C = g.inner x A C + g.inner x B C
+        simp
+      smul_left := fun A B r => by
+        change g.inner x (r • A) B = r * g.inner x A B
+        simp
+      definite := fun A hA => by
+        by_contra hne
+        exact (ne_of_gt (g.pos x A hne)) hA }
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ addV modV inferInstance
+  let : AddCommGroup (TangentSpace I x) := addV
+  let : Module ℝ (TangentSpace I x) := modV
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ inferInstance
+  have hinner (A B : TangentSpace I x) : inner ℝ A B = g.inner x A B := rfl
+  have hV' : ‖V‖ ^ 2 ≤ ε * φ := by
+    rw [← real_inner_self_eq_norm_sq, hinner]
+    exact hV
+  have hW' : ‖W‖ ^ 2 ≤ 4 * u * v := by
+    rw [← real_inner_self_eq_norm_sq, hinner]
+    exact hW
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.neg_two_inner_le_of_norm_sq_le
+    V W hε hφ hu hv hV' hW'
+  simpa only [hinner] using h
 
 private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
     (f h : M → ℝ) (x : M)

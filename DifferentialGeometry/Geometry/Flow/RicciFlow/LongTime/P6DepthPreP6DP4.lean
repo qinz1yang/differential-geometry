@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistCFinalP6DC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HdistQCWireP6HQ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
+import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
+import DifferentialGeometry.Analysis.Calculus.Subsequence
 
 set_option autoImplicit false
 
@@ -16,45 +18,21 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_subseq_of_forall_or_P6DP4 {P Q : ℕ → Prop} (h : ∀ n, P n ∨ Q n) :
+theorem exists_strictMono_forall_or {P Q : ℕ → Prop} (h : ∀ n, P n ∨ Q n) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ((∀ m, P (ψ m)) ∨ (∀ m, Q (ψ m))) := by
-  by_cases hP : ∃ᶠ n in atTop, P n
-  · obtain ⟨ψ, hψ, hψP⟩ := Filter.extraction_of_frequently_atTop hP
-    exact ⟨ψ, hψ, Or.inl hψP⟩
-  · have hQ : ∃ᶠ n in atTop, Q n := by
-      rw [Filter.not_frequently] at hP
-      exact (hP.mono fun n hn => (h n).resolve_left hn).frequently
-    obtain ⟨ψ, hψ, hψQ⟩ := Filter.extraction_of_frequently_atTop hQ
-    exact ⟨ψ, hψ, Or.inr hψQ⟩
+  exact DifferentialGeometry.Analysis.Calculus.exists_strictMono_forall_or h
 
-theorem exists_eventSlab_pos_of_lt_last_P6DP4 (K : RetainedCoreHistory.{u}) {σ : ℝ}
+theorem exists_eventSlab_pos_of_lt_last (K : RetainedCoreHistory.{u}) {σ : ℝ}
     (h0 : 0 ≤ σ) (hσ : σ < K.time (Fin.last K.eventCount)) :
     ∃ (j : Fin K.eventCount) (t : ℝ), K.time j.castSucc < t ∧ t < K.time j.succ ∧ σ ≤ t := by
-  classical
-  let S : Finset (Fin (K.eventCount + 1)) := Finset.univ.filter (fun k => σ < K.time k)
-  have hS : S.Nonempty := ⟨Fin.last K.eventCount, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hσ⟩⟩
-  have hkS : S.min' hS ∈ S := S.min'_mem hS
-  have hk : σ < K.time (S.min' hS) := (Finset.mem_filter.mp hkS).2
-  have hk0 : S.min' hS ≠ 0 := by
-    intro h
-    rw [h, K.time_zero] at hk
-    linarith
-  obtain ⟨j, hj⟩ : ∃ j : Fin K.eventCount, S.min' hS = j.succ :=
-    ⟨(S.min' hS).pred hk0, (Fin.succ_pred _ hk0).symm⟩
-  have hjle : K.time j.castSucc ≤ σ := by
-    by_contra hlt
-    have hmem : j.castSucc ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, not_le.mp hlt⟩
-    have hle := S.min'_le _ hmem
-    rw [hj] at hle
-    exact absurd hle (not_le.mpr (Fin.castSucc_lt_succ (i := j)))
-  rw [hj] at hk
-  refine ⟨j, (σ + K.time j.succ) / 2, ?_, ?_, ?_⟩ <;> linarith
+  exact DifferentialGeometry.Analysis.Calculus.exists_slab_between_of_strictMono
+    K.time_strictMono K.time_zero h0 hσ
 
-theorem eventually_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
+theorem eventually_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
     (h : ∀ᶠ n in atTop, P n) : ∀ᶠ m in atTop, P (ψ m) :=
   hψ.tendsto_atTop.eventually h
 
-theorem condForm_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ → Prop}
+theorem condForm_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ → Prop}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ n in map φ atTop, A n) → ∀ᶠ n in map φ atTop, B n) :
     ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ m in map φ atTop, A (ψ m)) →
       ∀ᶠ m in map φ atTop, B (ψ m) := by
@@ -66,7 +44,7 @@ theorem condForm_comp_P6DP4 {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ 
   rw [← Filter.map_map] at h2
   exact Filter.eventually_map.1 h2
 
-theorem hdistC_anyPos_P6DP4 :
+theorem hdistC_anyPos :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
     let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
@@ -113,13 +91,13 @@ theorem hdistC_anyPos_P6DP4 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_final_P6DC2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := riemannianEDist_le_add_of_isTracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hhalf htime hR hL
     hsmallK hclockK hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth_C11G3 (haT n) (pT n)
+  have hshift := fun n => DifferentialGeometry.RicciFlow.LongTime.earlier_seed_small_on_half_depth (haT n) (pT n)
     (r n) (htime n) (hclockK n) (hsmallK n) (seedTrace n) (σ n) (has n) (hsT n) (hhalf n)
   choose a' haa' hav' tr' hclk' hsm' hR2' hpt' using hshift
   have hRr' : Tendsto (fun n => R n * (r n / 100) ^ 2) atTop atTop := by
@@ -155,7 +133,7 @@ theorem hdistC_anyPos_P6DP4 :
   rw [hpt' n v hav'' hvs, hpt' n (σ n) (hav' n) le_rfl] at h
   exact h
 
-theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
+theorem hwitC_hderivC_of_hPN_anyPos :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}),
@@ -235,18 +213,18 @@ theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos_P6DP4.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1') (C2' := C2')
+  refine ObservedHistory.hwitC_hderivC_of_hdistC (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (hhalf.and (htime.and (hsmall.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hhalf.and (htime.and (hsmall.and
     (hclock.and (hpin.and (hcan.and (hacc.and (hord.and hrad))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
+  refine eventually_map_of_shift hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
     (fun n => haT (n + N)) (fun n => hsT (n + N)) (fun n => has (n + N)) (fun n => pT (n + N))
@@ -258,9 +236,9 @@ theorem hwitC_hderivC_of_hPN_anyPos_P6DP4 :
     (fun n => (hN n).2.2.2.2.2.2.1) (fun n => (hN n).2.2.2.2.2.2.2.1)
     (fun n => (hN n).2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
-    (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+    (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-theorem hgood_of_four_le_P6DP4 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hgood_of_four_le {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

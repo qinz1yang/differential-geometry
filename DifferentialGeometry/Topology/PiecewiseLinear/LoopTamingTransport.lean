@@ -88,7 +88,7 @@ private theorem nonempty_plPieceIn_chartedSpaceOfHomeomorph {n : ℕ} {E : Type*
     simp only [Function.comp_apply]
     rw [h1, hinj.leftInvOn_invFunOn ha, ← haw, S.bijOn.injOn.leftInvOn_invFunOn ha]
 
-theorem plPieceAtlas_of_homeomorph_set_LTP2 {X : Type u} [TopologicalSpace X] (G : X ≃ₜ X)
+theorem plPieceAtlas_of_homeomorph_set {X : Type u} [TopologicalSpace X] (G : X ≃ₜ X)
     {Y Y' : Set X} (hY : G ⁻¹' Y' = Y)
     (h : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
       letI := A
@@ -186,7 +186,7 @@ private theorem isPLHomeomorphInto_mono_of_isPolyhedron {X : Type*} [Topological
   exact isPiecewiseAffineWithinAt_of_subset_of_mem_nhdsWithin
     (hgpa.mono_of_isPolyhedron hR hRW) hRQ hnhds
 
-theorem plPieceAtlas_of_isPLHomeomorphInto_set_LTP2 {X : Type u} [TopologicalSpace X]
+theorem plPieceAtlas_of_isPLHomeomorphInto_set {X : Type u} [TopologicalSpace X]
     (A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X) (hA : letI := A; HasGroupoid X (plGroupoid 3))
     {W : Set (EuclideanSpace ℝ (Fin 3))} {f : EuclideanSpace ℝ (Fin 3) → X}
     (hf : letI := A; IsPLHomeomorphInto 3 f W) {Q : Set (EuclideanSpace ℝ (Fin 3))}
@@ -202,7 +202,7 @@ theorem plPieceAtlas_of_isPLHomeomorphInto_set_LTP2 {X : Type u} [TopologicalSpa
   rw [hτ.symm] at T
   exact ⟨A, hA, 3, ⟨T⟩⟩
 
-theorem plPresentation_of_plPieceAtlas_set_LTP2 {X : Type u} [TopologicalSpace X] [T2Space X]
+theorem plPresentation_of_plPieceAtlas_set {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [Nonempty X] {Y : Set X}
     (hA : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
       letI := A

@@ -14,7 +14,7 @@ def circleCurve (v ω₀ : ℂ) (t : ℝ) : ℂ :=
   (v - conj v * (ω₀ * exp ((t : ℂ) * I))) / (1 - ω₀ * exp ((t : ℂ) * I))
 
 theorem norm_mul_exp_mul_I' (ω₀ : ℂ) (t : ℝ) : ‖ω₀ * exp ((t : ℂ) * I)‖ = ‖ω₀‖ := by
-  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem one_sub_ne_of_norm_lt {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
   intro h0
@@ -192,7 +192,6 @@ theorem hasDerivAt_circle_velocity {z : ℂ} (hz : 0 < z.im) :
   have hv := σ.vertexOne_im_pos
   have h := hasDerivAt_circleCurve (v := σ.vertexOne) (norm_coneDisc_lt_one hv hz)
   rwa [circle_velocity hv hz] at h
-
 
 theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
     0 < coneProfile σ.constK (σ.etaOne z) - ((σ.bridgeOne z).re - -(3 / 2)) := by

@@ -16,8 +16,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Transport
 
@@ -25,7 +25,7 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem scaledSplittingRank_completion_eq_BDRY5
+theorem scaledSplittingRank_eq_of_eqOn_complement
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) {n : ℝ}
@@ -51,13 +51,13 @@ theorem scaledSplittingRank_completion_eq_BDRY5
     · exact (le_abs_self _).trans (by rw [hR]; linarith)
     · exact (le_abs_self _).trans (by rw [hR]; linarith)
     · exact (le_abs_self _).trans (by rw [hR]; linarith)
-  have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp (C := 4 * R / 3)
+  have hb := ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp (C := 4 * R / 3)
     (by positivity) (by linarith) x hx
   have he : 3 * (4 * R / 3) * ρ x + 4 = 4 * (R * ρ x) + 4 := by ring
   rw [he] at hb
-  exact scaledSplittingRank_cut_eq_BDRY1 W g ĝ (by norm_num) heq ρ hρ β hRpos hβR x hb.le
+  exact scaledSplittingRank_cut_eq W g ĝ (by norm_num) heq ρ hρ β hRpos hβR x hb.le
 
-theorem consumer_domain_completion_BDRY5
+theorem consumer_domain_completion
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
@@ -72,21 +72,21 @@ theorem consumer_domain_completion_BDRY5
         riemannianEDistOf g y.val z.val = edist y z := by
   let _ := inducedMetricSpace ĝ
   intro j hj
-  have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp (C := 4 * C / 3)
+  have hb := ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp (C := 4 * C / 3)
     (by positivity) (by linarith) j hj
   have he : 3 * (4 * C / 3) * ρ j + 4 = 4 * C * ρ j + 4 := by ring
   rw [he] at hb
   have hr : 0 ≤ 4 * C * ρ j := by have := hρ j; positivity
   refine ⟨?_, fun y hy z hz => ?_⟩
   · rw [inducedMetricSpace_ball ĝ j _]
-    exact image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq j hr hb.le
+    exact image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq j hr hb.le
   · rw [inducedMetricSpace_ball ĝ j _] at hy hz
     have h4 : C * ρ j = 4 * C * ρ j / 4 := by ring
     rw [h4] at hy hz
     rw [inducedMetricSpace_edist ĝ y z]
-    exact (riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq j hr hb.le hy hz).symm
+    exact (riemannianEDistOf_cut_eq W g ĝ (by norm_num) heq j hr hb.le hy hz).symm
 
-theorem infDist_weakEdge_completion_eq_BDRY5
+theorem infDist_weakEdge_completion_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -117,7 +117,7 @@ theorem infDist_weakEdge_completion_eq_BDRY5
   have hβi : 0 < β⁻¹ := inv_pos.mpr hβ
   set Rb : ℝ := (600 * Δ + 2 * β⁻¹) * ρ j with hRb
   have hRb0 : 0 ≤ Rb := by positivity
-  have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp
+  have hb := ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp
     (C := 4 * (600 * Δ + 2 * β⁻¹) / 3) (by positivity) (by linarith only [hn]) j hj
   have he : 3 * (4 * (600 * Δ + 2 * β⁻¹) / 3) * ρ j + 4 = 4 * Rb + 4 := by rw [hRb]; ring
   rw [he] at hb
@@ -133,13 +133,13 @@ theorem infDist_weakEdge_completion_eq_BDRY5
     have h4 : Rb = 4 * Rb / 4 := by ring
     rw [h4] at hy hz
     rw [inducedMetricSpace_dist g, hdN,
-      riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq j
+      riemannianEDistOf_cut_eq W g ĝ (by norm_num) heq j
         (mul_nonneg (by norm_num) hRb0) hb.le hy hz]
   have himage : Subtype.val '' ball j Rb =
       @ball W.Carrier (inducedMetricSpace g).toPseudoMetricSpace j.val Rb := by
     rw [hballN, inducedMetricSpace_ball g j.val _]
-    exact image_val_riemannianBallOf_cut_BDRY1 W g ĝ (by norm_num) heq j hRb0 hb1
-  have hlipN := lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip
+    exact image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq j hRb0 hb1
+  have hlipN := lipschitzWith_comp_val_completion W g ĝ hle hlip
   have hbud : ∀ y ∈ ball j (3 * (200 * Δ * ρ j)),
       3 * (200 * Δ * ρ j) + β⁻¹ * ρ y ≤ Rb := by
     intro y hy
@@ -161,7 +161,7 @@ theorem infDist_weakEdge_completion_eq_BDRY5
       3 * (200 * Δ * ρ j) + β⁻¹ * ρ y ≤
           3 * (200 * Δ * ρ j) + β⁻¹ * (2 * ρ j) := add_le_add le_rfl h4
       _ = Rb := by rw [hRb]; ring
-  have key := infDist_weakEdge_eq_of_ballIsometry_BDRY5 (m := inducedMetricSpace g) Subtype.val ρ hρ
+  have key := infDist_weakEdge_eq_of_ballIsometry (m := inducedMetricSpace g) Subtype.val ρ hρ
     (fun y => ρ y) (fun y => hρ y) (fun _ => rfl) (by positivity) hβ hdist himage hbud hjA x hx
   exact key
 

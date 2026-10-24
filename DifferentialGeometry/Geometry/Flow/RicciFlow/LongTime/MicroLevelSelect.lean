@@ -18,6 +18,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +32,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_level_point_between_S33 {M : Type*} [TopologicalSpace M]
+theorem exists_level_point_between {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ a b c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
@@ -49,7 +50,7 @@ theorem exists_level_point_between_S33 {M : Type*} [TopologicalSpace M]
     ⟨(h₁.trans hac), (hcb.trans h₂)⟩
   exact ⟨z, hz, hzc, hpre.subset_connectedComponent hpm hz⟩
 
-theorem slice_level_point_S33 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem slice_level_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) (p : s.stage.Carrier) {ρ a b c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : s.stage.Carrier} (hy₁ : y₁ ∈ riemannianBallOf s.metric p ρ)
@@ -58,6 +59,6 @@ theorem slice_level_point_S33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hcb : c ≤ b) :
     ∃ z ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric z = c ∧
       z ∈ connectedComponent p :=
-  exists_level_point_between_S33 s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
+  exists_level_point_between s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
 
 end DifferentialGeometry.RicciFlow.LongTime

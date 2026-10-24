@@ -25,8 +25,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 universe u
 
@@ -37,33 +37,33 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 
 namespace BoundaryCollarPacket
 
-theorem original_boundaryCuspCoreComponent_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem original_boundaryCuspCoreComponent (P : BoundaryCollarPacket W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
-    P.BoundaryCuspCoreComponent_BCG6K P.originalBoundaryU_BCG6K P.originalBoundaryV_BCG6K b :=
-  boundaryCuspCoreComponent_BCG6K hε (P.contMDiff_originalBoundaryU_BCG6K b)
+    P.BoundaryCuspCoreComponent P.originalBoundaryU P.originalBoundaryV b :=
+  boundaryCuspCoreComponent hε (P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
     (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
-    (P.original_BD_BCG6K (by norm_num) b)
+    (P.original (by norm_num) b)
 
 end BoundaryCollarPacket
 
 end Packet
 
-local instance connectedSpace_annulusCircleCarrier_row_BCG6K :
+local instance connectedSpace_annulusCircleCarrier_row :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-theorem doubleCusp_boundaryCuspCoreComponent_BCG6K (K : ℕ) (hK : 2 ≤ K) :
+theorem doubleCusp_boundaryCuspCoreComponent (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
       ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
           (1 / 6408) (1 / 1000),
         P.cusp.count = 2 ∧ ∀ b,
-          P.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K P.originalBoundaryU_BCG6K
-            P.originalBoundaryV_BCG6K b := by
+          P.toBoundaryCollarPacket.BoundaryCuspCoreComponent P.originalBoundaryU
+            P.originalBoundaryV b := by
   obtain ⟨a, ha, A, hA, P, hc⟩ := exists_doubleCuspBoundaryExport.{u} K hK (1 / 6408) (1 / 1000)
     (by norm_num) le_rfl (by norm_num) le_rfl
   exact ⟨a, ha, A, hA, P, hc, fun b =>
-    P.toBoundaryCollarPacket.original_boundaryCuspCoreComponent_BCG6K le_rfl b⟩
+    P.toBoundaryCollarPacket.original_boundaryCuspCoreComponent le_rfl b⟩
 
 section Supply
 
@@ -78,28 +78,28 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem chainBoundary_boundaryOriginalMap_BCG6K :
-    chainBoundaryU_BCG6K S.boundaryOriginalMap =
-        S.packet.toBoundaryCollarPacket.originalBoundaryU_BCG6K ∧
-      chainBoundaryV_BCG6K S.boundaryOriginalMap =
-        S.packet.toBoundaryCollarPacket.originalBoundaryV_BCG6K :=
-  S.packet.toBoundaryCollarPacket.chainBoundary_original_eq_BCG6K S.interiorMapW_BAUGA
+theorem chainBoundary_boundaryOriginalMap :
+    chainBoundaryU S.boundaryOriginalMap =
+        S.packet.toBoundaryCollarPacket.originalBoundaryU ∧
+      chainBoundaryV S.boundaryOriginalMap =
+        S.packet.toBoundaryCollarPacket.originalBoundaryV :=
+  S.packet.toBoundaryCollarPacket.chainBoundary_original_eq S.interiorMapW
 
-theorem supply_original_bcg06_row_BCG6K :
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K
-        (chainBoundaryU_BCG6K S.boundaryOriginalMap) (chainBoundaryV_BCG6K S.boundaryOriginalMap)
+theorem supply_original_cuspCore_row :
+    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+        (chainBoundaryU S.boundaryOriginalMap) (chainBoundaryV S.boundaryOriginalMap)
         i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
-        (chainBoundaryU_BCG6K S.boundaryOriginalMap) (chainBoundaryV_BCG6K S.boundaryOriginalMap)
-        S.zeroBall_BCG6K := by
-  obtain ⟨eU, eV⟩ := S.chainBoundary_boundaryOriginalMap_BCG6K
+      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+        (chainBoundaryU S.boundaryOriginalMap) (chainBoundaryV S.boundaryOriginalMap)
+        S.zeroBall := by
+  obtain ⟨eU, eV⟩ := S.chainBoundary_boundaryOriginalMap
   rw [eU, eV]
-  exact S.bcg06_row_supply_BCG6K
-    (fun i => S.packet.toBoundaryCollarPacket.contMDiff_originalBoundaryU_BCG6K i)
+  exact S.row_supply
+    (fun i => S.packet.toBoundaryCollarPacket.contMDiff_originalBoundaryU i)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
     (fun i => S.packet.toBoundaryCollarPacket.original_BI_BCG6K (by norm_num) i)
     (fun i => S.packet.toBoundaryCollarPacket.original_BFM_BCG6K i)
-    (fun i => S.packet.toBoundaryCollarPacket.original_BD_BCG6K (by norm_num) i)
+    (fun i => S.packet.toBoundaryCollarPacket.original (by norm_num) i)
 
 end BoundarySupplyCore
 
@@ -108,63 +108,63 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
+variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-theorem E_eq_boundaryOriginalMap_of_emptySlots_BCG6K : C.E = S.boundaryOriginalMap := by
+theorem E_eq_boundaryOriginalMap_of_emptySlots : C.E = S.boundaryOriginalMap := by
   rw [E_eq]
-  simp only [Ψ, BoundarySupply.emptySlots_adjust_BIF, Function.id_comp]
+  simp only [Ψ, BoundarySupply.emptySlots_adjust, Function.id_comp]
 
-theorem emptySlots_bcg06_row_chain_BCG6K :
-    ((∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K
-        (chainBoundaryU_BCG6K C.E) (chainBoundaryV_BCG6K C.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
-        (chainBoundaryU_BCG6K C.E) (chainBoundaryV_BCG6K C.E)
-        S.toBoundarySupplyCore.zeroBall_BCG6K) ∧
+theorem emptySlots_cuspCore_row_chain :
+    ((∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+        (chainBoundaryU C.E) (chainBoundaryV C.E) i) ∧
+      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+        (chainBoundaryU C.E) (chainBoundaryV C.E)
+        S.toBoundarySupplyCore.zeroBall) ∧
       ∀ ZC : BoundaryInitialCoresSpec C,
-        BoundaryCollarPacket.BoundaryGeometricOutput_BCG6K S.packet.toBoundaryCollarPacket
-          (chainBoundaryU_BCG6K C.E) (chainBoundaryV_BCG6K C.E) ZC.core := by
-  have hE := C.E_eq_boundaryOriginalMap_of_emptySlots_BCG6K
-  obtain ⟨eU, eV⟩ := S.toBoundarySupplyCore.chainBoundary_boundaryOriginalMap_BCG6K
-  have hU : chainBoundaryU_BCG6K C.E = S.packet.toBoundaryCollarPacket.originalBoundaryU_BCG6K := by
+        BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+          (chainBoundaryU C.E) (chainBoundaryV C.E) ZC.core := by
+  have hE := C.E_eq_boundaryOriginalMap_of_emptySlots
+  obtain ⟨eU, eV⟩ := S.toBoundarySupplyCore.chainBoundary_boundaryOriginalMap
+  have hU : chainBoundaryU C.E = S.packet.toBoundaryCollarPacket.originalBoundaryU := by
     rw [hE]
     exact eU
-  have hV : chainBoundaryV_BCG6K C.E = S.packet.toBoundaryCollarPacket.originalBoundaryV_BCG6K := by
+  have hV : chainBoundaryV C.E = S.packet.toBoundaryCollarPacket.originalBoundaryV := by
     rw [hE]
     exact eV
-  have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU_BCG6K C.E i) := fun i => by
+  have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.E i) := fun i => by
     rw [hU]
-    exact S.packet.toBoundaryCollarPacket.contMDiff_originalBoundaryU_BCG6K i
+    exact S.packet.toBoundaryCollarPacket.contMDiff_originalBoundaryU i
   have hBI : ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      |(augmentedBoundaryCoord_BC7C i (C.E p)).1 -
+      |(augmentedBoundaryCoord i (C.E p)).1 -
           (S.packet.toBoundaryCollarPacket.block i p).1| < 1 / 10000000 ∧
-        |(augmentedBoundaryCoord_BC7C i (C.E p)).2 -
+        |(augmentedBoundaryCoord i (C.E p)).2 -
           (S.packet.toBoundaryCollarPacket.block i p).2| < 1 / 10000000 := fun i p => by
-    have h1 : (augmentedBoundaryCoord_BC7C i (C.E p)).1 =
-        S.packet.toBoundaryCollarPacket.originalBoundaryU_BCG6K i p := congrFun (congrFun hU i) p
-    have h2 : (augmentedBoundaryCoord_BC7C i (C.E p)).2 =
-        S.packet.toBoundaryCollarPacket.originalBoundaryV_BCG6K i p := congrFun (congrFun hV i) p
+    have h1 : (augmentedBoundaryCoord i (C.E p)).1 =
+        S.packet.toBoundaryCollarPacket.originalBoundaryU i p := congrFun (congrFun hU i) p
+    have h2 : (augmentedBoundaryCoord i (C.E p)).2 =
+        S.packet.toBoundaryCollarPacket.originalBoundaryV i p := congrFun (congrFun hV i) p
     rw [h1, h2]
     exact S.packet.toBoundaryCollarPacket.original_BI_BCG6K (by norm_num) i p
   have hBFM : ∀ (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand_BAUGA i,
-        (augmentedBoundaryCoord_BC7C i (C.E p)).2 = 1 := fun i p hp => by
-    have h2 : (augmentedBoundaryCoord_BC7C i (C.E p)).2 =
-        S.packet.toBoundaryCollarPacket.originalBoundaryV_BCG6K i p := congrFun (congrFun hV i) p
+      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+        (augmentedBoundaryCoord i (C.E p)).2 = 1 := fun i p hp => by
+    have h2 : (augmentedBoundaryCoord i (C.E p)).2 =
+        S.packet.toBoundaryCollarPacket.originalBoundaryV i p := congrFun (congrFun hV i) p
     rw [h2]
     exact S.packet.toBoundaryCollarPacket.original_BFM_BCG6K i p hp
   have hBD : ∀ (i : Fin S.packet.cusp.count),
-      ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand_BAUGA i,
+      ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
       38 ≤ S.packet.toBoundaryCollarPacket.height i x →
       S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
-        |mvfderiv W.model (fun y => chainBoundaryU_BCG6K C.E i y -
+        |mvfderiv W.model (fun y => chainBoundaryU C.E i y -
             S.packet.toBoundaryCollarPacket.height i y) x v| ≤
           1 / 1000000 * Real.sqrt (g.inner x v v) := fun i => by
     rw [hU]
-    exact S.packet.toBoundaryCollarPacket.original_BD_BCG6K (by norm_num) i
-  exact ⟨C.bcg06_row_chain_BCG6K hu (by norm_num) (by norm_num) (by norm_num) hBI hBFM hBD,
-    fun ZC => C.bcg06_output_chain_initialCores_BCG6K hu (by norm_num) (by norm_num)
+    exact S.packet.toBoundaryCollarPacket.original (by norm_num) i
+  exact ⟨C.row_chain hu (by norm_num) (by norm_num) (by norm_num) hBI hBFM hBD,
+    fun ZC => C.output_chain_initialCores hu (by norm_num) (by norm_num)
       (by norm_num) hBI hBFM hBD ZC⟩
 
 end BoundaryGaf02Chain

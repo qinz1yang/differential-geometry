@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lapR_le_jet_S52 :
+theorem lapR_le_jet :
     ∃ c : ℝ, 0 < c ∧ ∀ (N : Type) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
       [IsManifold ThreeModel ∞ N] [T2Space N]
       {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := N) D),

@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedGlobal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Einstein
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -164,54 +166,9 @@ theorem limit_einstein_of_tracefree_ricci_zero
       DifferentialGeometry.RicciFlow.ricciNormAt_diag (I := I) (M := L.N) hdiag] at htf_x
     simpa [DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAt,
       DifferentialGeometry.RicciFlow.trace_free_ricci_norm_sq_eigenvalues] using htf_x
-  have heq :=
-    (DifferentialGeometry.Geometry.Curvature.tracefreeRicciEigenNormSq3_eq_zero_iff l1 l2 l3).1
-      htf_eigen
-  rcases heq with ⟨h12, h23⟩
-  have hscalar_l1 : L.S.scalar t0 x / 3 = l1 := by
-    rw [hscalar, h12, h23]
-    unfold DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
-    ring
-  let T := DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) (M := L.N) g Ric
-  rcases DifferentialGeometry.RicciFlow.ricciEnd_diagVec (I := I) (M := L.N) g
-      (Ric := Ric) horth hdiag with
-    ⟨hT0, hT1, hT2⟩
-  have hT_basis : forall i : Fin 3, T (basis i) = l1 • basis i := by
-    intro i
-    fin_cases i
-    · simpa [T] using hT0
-    · simpa [T, h12] using hT1
-    · simpa [T, h12, h23] using hT2
-  have hT_all : T v = l1 • v := by
-    calc
-      T v = T (∑ i : Fin 3, basis.repr v i • basis i) := by
-        rw [basis.sum_repr]
-      _ = ∑ i : Fin 3, T (basis.repr v i • basis i) := by
-        exact map_sum T (fun i : Fin 3 => basis.repr v i • basis i) Finset.univ
-      _ = ∑ i : Fin 3, basis.repr v i • T (basis i) := by
-        apply Finset.sum_congr rfl
-        intro i _hi
-        simp
-      _ = ∑ i : Fin 3, basis.repr v i • (l1 • basis i) := by
-        apply Finset.sum_congr rfl
-        intro i _hi
-        rw [hT_basis i]
-      _ = l1 • (∑ i : Fin 3, basis.repr v i • basis i) := by
-        rw [Finset.smul_sum]
-        apply Finset.sum_congr rfl
-        intro i _hi
-        simp [smul_smul, mul_comm]
-      _ = l1 • v := by
-        rw [basis.sum_repr]
-  calc
-    L.S.ricciAt t0 x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) =
-        g.inner x (T v) w := by
-          exact (DifferentialGeometry.Geometry.Curvature.ricciEnd_inner (I := I) (M := L.N) g Ric v
-            w).symm
-    _ = g.inner x (l1 • v) w := by rw [hT_all]
-    _ = l1 * g.inner x v w := by simp
-    _ = (L.S.scalar t0 x / 3) * (L.S.base.metric t0).inner x v w := by
-          rw [hscalar_l1]
+  have hEin := DifferentialGeometry.Geometry.Curvature.ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
+    (I := I) Ric l1 l2 l3 horth hdiag htf_eigen
+  simpa [Ric, g, ← hscalar] using hEin v w
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -304,49 +261,12 @@ theorem limit_round_base
     have hcoef : (((3 : Nat) : Real) - 1) * (R0 / 6) = R0 / 3 := by
       ring
     rw [hcoef]
-  refine ⟨R0 / 6, by nlinarith, hRic, R0 / 6, by nlinarith, ?_⟩
-  intro x X Y
-  have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
-    rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
-    exact hdim
-  have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I)
-      (L.S.ricciAt t0 x) :=
-    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
-  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g
-      (L.S.ricciAt t0 x) hdimT hsym with
-    ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
-  have htrace :=
-    DifferentialGeometry.RicciFlow.riemann_from_ricci_trace (I := I) (M := L.N) L.S
-      (t := t0) (x := x) (basis := basis) horth
-  have hEinCompNeg : ∀ i j : Fin 3,
-      DifferentialGeometry.Geometry.Curvature.ricciCompAt (I := I) basis (-(L.S.ricciAt t0 x)) i j
-        =
-        ((-L.S.scalar t0 x) / 3) * DifferentialGeometry.Geometry.Curvature.delta3 i j := by
-    intro i j
-    have hij := heinstein x (basis i) (basis j)
-    rw [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply]
-    change -(L.S.ricciAt t0 x
-        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j))) =
-      ((-L.S.scalar t0 x) / 3) * DifferentialGeometry.Geometry.Curvature.delta3 i j
-    rw [hij]
-    rw [horth i j]
-    ring
-  have hRm :=
-    DifferentialGeometry.Geometry.Curvature.rm04_einstein3_at (I := I) (M := L.N) htrace
-      hEinCompNeg X Y
-  have hscalar_x : L.S.scalar t0 x = R0 := hR0_scalar x
-  calc
-    DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt (I := I) (M := L.N) g x X Y Y X =
-        L.S.base.rm04 t0 x (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Y X) := by
-          rfl
-    _ = -((-L.S.scalar t0 x) / 6) *
-          (g.inner x X X * g.inner x Y Y -
-            g.inner x X Y * g.inner x X Y) := hRm
-    _ = (R0 / 6) *
-          (g.inner x X X * g.inner x Y Y -
-            g.inner x X Y * g.inner x X Y) := by
-          rw [hscalar_x]
-          ring
+  refine ⟨R0 / 6, by nlinarith, hRic, ?_⟩
+  have hposg : 0 < DifferentialGeometry.Geometry.Curvature.metricScalarAt (I := I) g L.basepoint := by
+    rw [hR0_metric L.basepoint]
+    exact hR0_pos
+  exact DifferentialGeometry.Geometry.Curvature.constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
+    (I := I) (M := L.N) hdim hEinStatic hposg
 
 omit [SigmaCompactSpace M] in
 theorem limit_to_orig

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusPullback
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationThinness
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

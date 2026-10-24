@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreNeighborhood
 import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

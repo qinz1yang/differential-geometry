@@ -83,7 +83,7 @@ theorem parallelTransportTensor02CLEOnIcc_quad [I.Boundaryless]
         (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
         (parallelTransportSectionOnIcc (I := I) g γ hγ hL v L) =
       quad02 (I := I) (M := M) A v := by
-  rw [← eval02_self, parallelTransportTensor02CLEOnIcc_eval, eval02_self]
+  rw [← self, parallelTransportTensor02CLEOnIcc_eval, self]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportTensor02CLEOnIcc_mem_positiveSemidefiniteCone_iff
@@ -217,7 +217,7 @@ theorem parallelTransportTensor02CLEBetween_quad [I.Boundaryless]
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
         (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v) =
       quad02 (I := I) (M := M) A v := by
-  rw [← eval02_self, parallelTransportTensor02CLEBetween_eval, eval02_self]
+  rw [← self, parallelTransportTensor02CLEBetween_eval, self]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportTensor02CLEBetween_mem_positiveSemidefiniteCone_iff

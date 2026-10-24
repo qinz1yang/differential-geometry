@@ -2,6 +2,9 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.ZMod.Basic
 import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
 import DifferentialGeometry.Analysis.Calculus.SmoothCorner
+import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
 
 open Set Filter
 open scoped ContDiff Topology NNReal
@@ -331,4 +334,24 @@ theorem periodic {h : ℝ} (hh : h ≠ 0) (ε : ℝ) {p : ℤ → E} {n : ℤ}
   ring
 
 end roundedPolygonalCurve
+
+theorem range_roundedPolygonalCurve_eq_iUnion_graphs {n : ℕ} {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (p : ZMod n → E)
+    (e : ZMod n → E ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin 2)) (r d : ZMod n → ℝ)
+    (hnorm : ∀ i, e i (p (i - 1)) = !₂[-1, 0] ∧ e i (p i) = 0 ∧
+      e i (p (i + 1)) = !₂[r i, d i * r i])
+    (hr : ∀ i, 0 < r i) (hd : ∀ i, d i = 0 ∨ d i = 1)
+    (hunit : ∀ i, d i = 1 → r i = 1) {h σ : ℝ}
+    (hh : 0 < h) (hσ : 0 < σ) (hσh : σ < h / 2) :
+    range (roundedPolygonalCurve h σ (fun k : ℤ => p k)) =
+      ⋃ i : ZMod n, e i ⁻¹' {q : EuclideanSpace ℝ (Fin 2) |
+        q 0 ∈ Icc (-(1 / 2 : ℝ)) (r i / 2) ∧
+          q 1 = d i * Real.smoothMax (σ / h) (q 0) 0} := by
+  rw [roundedPolygonalCurve.range_eq_iUnion_image_Icc_zmod hh hσ hσh.le]
+  apply iUnion_congr
+  intro i
+  have he := smoothCorner.affine_image_Icc (e i) (hnorm i).1 (hnorm i).2.1
+    (hnorm i).2.2 (hr i) (hd i) (hunit i) hh hσ hσh
+  rw [← he, preimage_image_eq _ (e i).injective]
+
 end DifferentialGeometry.Analysis

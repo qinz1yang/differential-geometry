@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindowLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicEndV5_O24
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,10 +23,10 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem discrete_from_endS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
-    (S : LatePointSequence_S13 F)
-    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
+    (S : LatePointSequence F)
+    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -34,14 +35,14 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          ckErr_S45 H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          metricPullbackError H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              ckErr_S45 H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              metricPullbackError H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -61,12 +62,12 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∃ I : ℕ, ∀ i : ℕ, I ≤ i →
         ∃ U : TopologicalSpace.Opens H.Carrier,
           riemannianBallOf H.metric H.basepoint (2 * (β (S.slices i).time)⁻¹) ⊆ U ∧
-          ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox_O32 S H Φ i) U ∧
-          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox_O32 S H Φ i x) ∧
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox S H Φ i) U ∧
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
           ∀ k : ℕ, k ≤ ⌈(β (S.slices i).time)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (S.slices i).time)⁻¹),
-            ckErr_S45 H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
-              (sliceApprox_O32 S H Φ i) k p < β (S.slices i).time) ∧
+            metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+              (sliceApprox S H Φ i) k p < β (S.slices i).time) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
         ∀ (t t₂ : ℝ) (ht : 0 < t), Te ≤ t → t₂ = 2 * t →
@@ -76,14 +77,14 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∀ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'), f t h0 p = g₁ p) →
           (∀ s (hs : s ∈ Icc t t₂),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              ckErr_S45 H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -91,7 +92,7 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              ckErr_S45 H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -102,7 +103,7 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            ckErr_S45 H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
@@ -128,7 +129,7 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -137,7 +138,7 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ 2 ^ j * T) (_ : a ≤ s) (_ : s < b)
@@ -162,10 +163,10 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r)) ∧
         ∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p) := by
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p) := by
   obtain ⟨β, hβ, hβ0, ⟨I, hI⟩, hstep⟩ := hEndS
-  obtain ⟨Tth, hTth⟩ := hpi03_discrete_from_beta_O32 F H wstar a β
-    (hstep_of_window_beta_O32 F H wstar a hLTF04 β hβ hβ0 hstep)
+  obtain ⟨Tth, hTth⟩ := discrete_from_beta F H wstar a β
+    (hstep_of_window_beta F H wstar a hLTF04 β hβ hβ0 hstep)
   refine ⟨β, Tth, I, fun i hi T hT hTpos hTth' => ?_⟩
   subst hT
   have hbase : ∃ g₁ : H.Carrier → (postStage F.observation (2 ^ 0 * (S.slices i).time)).Carrier,
@@ -175,9 +176,9 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
         ∀ k : ℕ, k ≤ ⌈(β (2 ^ 0 * (S.slices i).time))⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (2 ^ 0 * (S.slices i).time))⁻¹),
-          ckErr_S45 H (postMetric F.observation (2 ^ 0 * (S.slices i).time))
+          metricPullbackError H (postMetric F.observation (2 ^ 0 * (S.slices i).time))
             (2 ^ 0 * (S.slices i).time)⁻¹ g₁ k p < β (2 ^ 0 * (S.slices i).time)) ∧
-      ∀ p, HEq (g₁ p) (sliceApprox_O32 S H Φ i p) := by
+      ∀ p, HEq (g₁ p) (sliceApprox S H Φ i p) := by
     rw [pow_zero, one_mul]
     exact ⟨_, hI i hi, fun p => HEq.rfl⟩
   obtain ⟨g₁, hg₁, hheq⟩ := hbase
@@ -185,10 +186,10 @@ theorem hpi03_discrete_from_endS_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hTth (S.slices i).time hTpos hTth' g₁ hg₁
   exact ⟨f, E, η, ρ, ν, h, fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)⟩
 
-theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem discrete_approximation {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
-    (S : LatePointSequence_S13 F)
-    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed_S13 H) id)
+    (S : LatePointSequence F)
+    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H'.Carrier)
@@ -197,14 +198,14 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          ckErr_S45 H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          metricPullbackError H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              ckErr_S45 H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              metricPullbackError H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -223,11 +224,11 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hconvS : ∀ (δ r : ℝ) (m : ℕ), 0 < δ → 0 < r → ∃ I : ℕ, ∀ i : ℕ, I ≤ i →
       ∃ U : TopologicalSpace.Opens H.Carrier,
         riemannianBallOf H.metric H.basepoint r ⊆ U ∧
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox_O32 S H Φ i) U ∧
-        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox_O32 S H Φ i x) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox S H Φ i) U ∧
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
         ∀ k : ℕ, k ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint r,
-          ckErr_S45 H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
-            (sliceApprox_O32 S H Φ i) k p < δ)
+          metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+            (sliceApprox S H Φ i) k p < δ)
     (hstepW : ∃ βw : ℝ → ℝ, (∀ t, 0 < βw t) ∧ Filter.Tendsto βw Filter.atTop (nhds 0) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
@@ -237,7 +238,7 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              ckErr_S45 H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -245,7 +246,7 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(βw t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (βw t₂)⁻¹),
-              ckErr_S45 H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
+              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -256,7 +257,7 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            ckErr_S45 H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
@@ -281,7 +282,7 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          ckErr_S45 H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -290,7 +291,7 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            ckErr_S45 H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ 2 ^ j * T) (_ : a ≤ s) (_ : s < b)
@@ -314,20 +315,20 @@ theorem hpi03_discrete_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
             (f j t ht (E j (μ, y))) r) :=
-  hpi03_discrete_of_end_v5_O24 F H wstar a hLTF04
-    (hEnd_v5_of_S_O32 F H wstar a S Φ (hEnd_S_of_parts_O32 F H wstar a S Φ hconvS hstepW))
+  discrete_of_end F H wstar a hLTF04
+    (hEnd_of_S F H wstar a S Φ (hEnd_S_of_parts F H wstar a S Φ hconvS hstepW))
 
-theorem exists_min_count_limit_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_min_count_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (w : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
-    (hex : ∃ H : FiniteVolumeHyperbolicModel.{u}, IsActualWThickLimit_S13 F w H) :
+    (hex : ∃ H : FiniteVolumeHyperbolicModel.{u}, IsWThickLimit F w H) :
     ∃ (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H),
-      IsActualWThickLimit_S13 F w H ∧
-      ∀ H' : FiniteVolumeHyperbolicModel.{u}, IsActualWThickLimit_S13 F w H' →
+      IsWThickLimit F w H ∧
+      ∀ H' : FiniteVolumeHyperbolicModel.{u}, IsWThickLimit F w H' →
         ∀ Tr' : HyperbolicTruncation H', Tr.count ≤ Tr'.count := by
   classical
   have hP : ∃ n : ℕ, ∃ (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H),
-      IsActualWThickLimit_S13 F w H ∧ Tr.count = n := by
+      IsWThickLimit F w H ∧ Tr.count = n := by
     obtain ⟨H, hH⟩ := hex
     obtain ⟨Tr⟩ := hHG03 H
     exact ⟨Tr.count, H, Tr, hH, rfl⟩

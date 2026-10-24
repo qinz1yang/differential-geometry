@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem buffer_ratio_of_support_meet_FPRE {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
+theorem buffer_ratio_of_support_meet {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {i x : Y} (hx : 0 < ρ x)
     {C : ℝ} (hC : 0 ≤ C) (hd : dist i x < 10 * ρ x + C * ρ i)
     (hsmall : Λ * (10 + 2 * C) < 1 / 100) :
@@ -35,7 +35,7 @@ theorem buffer_ratio_of_support_meet_FPRE {Y : Type*} [PseudoMetricSpace Y] {ρ 
   have h10 : Λ * 10 < 1 / 100 := by nlinarith
   have hρi : ρ i ≤ 2 * ρ x := by nlinarith
   have hd2 : dist i x ≤ (10 + 2 * C) * ρ x := by nlinarith
-  have hratio := ratio_mem_Ioo_of_lipschitz_KA2 hΛ hρL hx hd2 hsmall
+  have hratio := ratio_mem_Ioo_of_lipschitz hΛ hρL hx hd2 hsmall
   refine ⟨hratio, ?_⟩
   have hρi' : ρ i < 101 / 100 * ρ x := by
     have := hratio.2
@@ -49,8 +49,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalChartPacketsC14Z.whole_contributors_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.whole_contributors
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
@@ -71,7 +71,7 @@ theorem LocalChartPacketsC14Z.whole_contributors_FPRE
       {k | ∃ hk : k ∈ P.zero.centres, (tsupport (fun y => Calculus.annularCutoff
           Calculus.cutoffProfile ((P.zero.zero k hk).radial y)) ∩ D).Nonempty}.ncard ≤ 1 := by
   obtain ⟨hcount, hzero⟩ :=
-    tcp01_support_count_C14 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 hΛ hΔ hLΛ hLmax he
+    support_count_family P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections hΛ hΔ hLΛ hLmax he
       hT x
   have hc : {i | i ∈ P.circle.centres ∧ (tsupport (P.circle.cutoff i) ∩ D).Nonempty} ⊆
       tcp01CircleList P.toLocalChartFamily x := fun i hi =>
@@ -82,9 +82,9 @@ theorem LocalChartPacketsC14Z.whole_contributors_FPRE
   have hs : {i | i ∈ P.slim.centres ∧ (tsupport (P.slim.cutoff i) ∩ D).Nonempty} ⊆
       tcp01SlimList P.toLocalChartFamily x := fun i hi =>
     ⟨hi.1, hi.2.mono (inter_subset_inter_right _ hD)⟩
-  have hfc := tcp01CircleList_finite_CNT P.toLocalChartFamily x
-  have hfe := tcp01EdgeList_finite_CNT P.toLocalChartFamily x
-  have hfs := tcp01SlimList_finite_CNT P.toLocalChartFamily x
+  have hfc := tcp01CircleList_finite P.toLocalChartFamily x
+  have hfe := tcp01EdgeList_finite P.toLocalChartFamily x
+  have hfs := tcp01SlimList_finite P.toLocalChartFamily x
   have hz : {k | ∃ hk : k ∈ P.zero.centres, (tsupport (fun y => Calculus.annularCutoff
       Calculus.cutoffProfile ((P.zero.zero k hk).radial y)) ∩ D).Nonempty} ⊆
       zeroMeetingList P.zero x 10 := fun k ⟨hk, hne⟩ =>
@@ -97,8 +97,8 @@ theorem LocalChartPacketsC14Z.whole_contributors_FPRE
   refine ⟨hc, hed, hs, hfc.subset hc, hfe.subset hed, hfs.subset hs, by omega,
     (Set.ncard_le_ncard hz hfz).trans hzero⟩
 
-theorem LocalChartPacketsC14Z.whole_contributors_radius_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.whole_contributors_radius
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) {R : ℝ} (hR : 0 ≤ R)
     (hbudget : Λ * max (R * Δ) (910000 * Δ) ≤ 1 / 4)
@@ -110,12 +110,12 @@ theorem LocalChartPacketsC14Z.whole_contributors_radius_FPRE
       ({i | i ∈ P.edge.centres ∧ (tsupport (P.edge.cutoff i) ∩ D).Nonempty}.ncard : ℝ) ≤
         modelVolume (-(1 ^ 2)) 3 (4 * (R + 2 * 100 + 1 / 3)) /
           modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  have hS := P.toLocalChartFamilyQ.whole_count_of_buffer_CNT hΛ P.slim.finite_centres
+  have hS := P.toLocalChartFamilyQ.whole_count_of_buffer hΛ P.slim.finite_centres
     (fun j => tsupport (P.slim.cutoff j)) (R := R) (C := 910000) hΔ hR (by norm_num) hbudget hL
-    (fun j hj => (fc18_slim_row P.toLocalChartFamily hΔ hj).1) P.slim.disjoint_centres x
+    (fun j hj => (slim_row P.toLocalChartFamily hΔ hj).1) P.slim.disjoint_centres x
   have hmax : max (R * Δ) (100 * Δ) ≤ max (R * Δ) (910000 * Δ) :=
     max_le_max le_rfl (by nlinarith)
-  have hE := P.toLocalChartFamilyQ.whole_count_of_buffer_CNT hΛ P.edge.finite_centres
+  have hE := P.toLocalChartFamilyQ.whole_count_of_buffer hΛ P.edge.finite_centres
     (fun j => tsupport (P.edge.cutoff j)) (R := R) (C := 100) hΔ hR (by norm_num)
     ((mul_le_mul_of_nonneg_left hmax hΛ).trans hbudget) (by nlinarith)
     (fun j _ => P.edge.tsupport_cutoff_subset j) P.edge.disjoint_centres x
@@ -129,8 +129,8 @@ theorem LocalChartPacketsC14Z.whole_contributors_radius_FPRE
   have h2 := Set.ncard_le_ncard hed (P.edge.finite_centres.subset fun _ hj => hj.1)
   exact ⟨(Nat.cast_le.mpr h1).trans hS, (Nat.cast_le.mpr h2).trans hE⟩
 
-theorem LocalChartPacketsC14Z.whole_contributor_buffer_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.whole_contributor_buffer
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {x : X} {D : Set X}
     (hD : D ⊆ ball x (10 * ρ x)) :
@@ -156,18 +156,18 @@ theorem LocalChartPacketsC14Z.whole_contributor_buffer_FPRE
       _ < C * ρ i + 10 * ρ x := by linarith
       _ = 10 * ρ x + C * ρ i := by ring
   refine ⟨fun i hi hne => ?_, fun i hi hne => ?_, fun i hi hne => ?_⟩
-  · exact buffer_ratio_of_support_meet_FPRE hΛ P.lipschitz_scale hx (by norm_num)
+  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by norm_num)
       (key i 102 _ (P.circle.tsupport_cutoff_subset_closedBall hi) hne) (by nlinarith)
-  · exact buffer_ratio_of_support_meet_FPRE hΛ P.lipschitz_scale hx (by positivity)
+  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
       (key i (100 * Δ) _ (fun y hy => by
         have := P.edge.tsupport_cutoff_subset i hy
         rw [mem_closedBall] at this ⊢
         linarith) hne) (by nlinarith)
-  · exact buffer_ratio_of_support_meet_FPRE hΛ P.lipschitz_scale hx (by positivity)
-      (key i (910000 * Δ) _ (fc18_slim_row P.toLocalChartFamily hΔ0 hi).1 hne) (by nlinarith)
+  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
+      (key i (910000 * Δ) _ (slim_row P.toLocalChartFamily hΔ0 hi).1 hne) (by nlinarith)
 
-theorem LocalChartPacketsC14Z.circle_slab_subset_tsupport_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.circle_slab_subset_tsupport
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {i : X} (hi : i ∈ P.circle.centres) :
     {y | y ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord P.toLocalChartFamily i hi y‖ ≤ 8} ⊆
       tsupport (P.circle.cutoff i) := by
@@ -180,14 +180,14 @@ theorem LocalChartPacketsC14Z.circle_slab_subset_tsupport_FPRE
   rw [mem_support, hone y ((mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mpr hy.1) hy.2]
   exact one_ne_zero
 
-theorem LocalChartPacketsC14Z.slim_slab_subset_tsupport_FPRE
-    (P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem ChartPacketsWithZeroSublevelTypes.slim_slab_subset_tsupport
+    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {i : X} (hi : i ∈ P.slim.centres) :
     {y | y ∈ ball i (10 ^ 6 * Δ * ρ i) ∧ |(P.slim.centre i hi).coord y| ≤ 8 * 10 ^ 5 * Δ} ⊆
       tsupport (P.slim.cutoff i) := by
   intro y hy
   refine subset_tsupport _ ?_
-  rw [mem_support, slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hi,
+  rw [mem_support, slimFamily_cutoff_eq P.toLocalChartFamily hi,
     SlimCentre.cutoff_eq_one_of_abs_coord_le _ hy.1 hy.2]
   exact one_ne_zero
 
@@ -200,13 +200,13 @@ local instance metricSpacePEmpty_FPRE3 : MetricSpace PEmpty.{1} :=
 local instance chartedSpacePEmpty_FPRE3 : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-theorem whole_contributors_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
+theorem whole_contributors_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) :
-    ∃ P : LocalChartPacketsC14Z PEmpty.{1} metricPEmpty_FAM (fun a => a.elim) (fun a => a.elim)
+    ∃ P : ChartPacketsWithZeroSublevelTypes PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
         (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-        manifoldOrientationPEmpty_FAMZ,
+        manifoldOrientationPEmpty,
       ∀ (x : PEmpty.{1}) (D : Set PEmpty.{1}),
         D ⊆ ball x (10 * (fun a : PEmpty.{1} => a.elim) x) →
         {i | i ∈ P.circle.centres ∧ (tsupport (P.circle.cutoff i) ∩ D).Nonempty}.ncard +
@@ -216,10 +216,10 @@ theorem whole_contributors_pempty_FPRE (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : �
         ∀ i ∈ P.slim.centres, (tsupport (P.slim.cutoff i) ∩ D).Nonempty →
           (fun a : PEmpty.{1} => a.elim) i / (fun a : PEmpty.{1} => a.elim) x ∈
             Ioo (99 / 100 : ℝ) (101 / 100) := by
-  obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty_FAMZ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
-    τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty_FAMZ
-  exact ⟨P, fun x D hD => ⟨(P.whole_contributors_FPRE hΛ hΔ hLΛ hLmax he hT hD).2.2.2.2.2.2.1,
-    fun i hi hne => ((P.whole_contributor_buffer_FPRE hΛ hΔ hLΛ hD).2.2 i hi hne).1⟩⟩
+  obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+    τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty
+  exact ⟨P, fun x D hD => ⟨(P.whole_contributors hΛ hΔ hLΛ hLmax he hT hD).2.2.2.2.2.2.1,
+    fun i hi hne => ((P.whole_contributor_buffer hΛ hΔ hLΛ hD).2.2 i hi hne).1⟩⟩
 
 end Consumer
 

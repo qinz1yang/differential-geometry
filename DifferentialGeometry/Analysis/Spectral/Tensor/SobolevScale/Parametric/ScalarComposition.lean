@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposi
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarMultiplication
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 
 section
 

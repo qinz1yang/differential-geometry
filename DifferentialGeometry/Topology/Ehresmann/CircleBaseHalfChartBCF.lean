@@ -19,7 +19,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} [Finite ι]
 
 omit [Finite ι] in
-theorem circleChart_differentials_surjective_BCF {f : M → H} {σ : E2 → H} {φ : E2 × Circle → M}
+theorem circleChart_differentials_surjective {f : M → H} {σ : E2 → H} {φ : E2 × Circle → M}
     {y : H} {O : Set H} (hO : IsOpen O) (hyO : y ∈ O) (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) I ∞ φ) (hdim : Module.finrank ℝ EM = 3)
     (hf : ∀ x z, f (φ (x, z)) = σ x) (ψ : ι → H → ℝ) (hψ : ∀ i, ContDiffOn ℝ ∞ (ψ i) O)
@@ -31,10 +31,10 @@ theorem circleChart_differentials_surjective_BCF {f : M → H} {σ : E2 → H} {
     intro i
     have h1 : ContDiffAt ℝ ∞ (ψ i) (σ 0) := (hψ i).contDiffAt (hO.mem_nhds (hσ0 ▸ hyO))
     exact (h1.comp (0 : E2) hσ.contDiffAt).differentiableAt (by simp)
-  exact surjective_base_differential_BCF (fun i q => ψ i (f q)) (fun i x => ψ i (σ x)) φ hφ hdim 0
+  exact surjective_base_differential (fun i q => ψ i (f q)) (fun i x => ψ i (σ x)) φ hφ hdim 0
     z₀ hΨ (fun i x z => by simp only [hf]) hsurj
 
-theorem exists_halfChart_of_circleCorner_BCF {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
+theorem exists_halfChart_of_circleCorner {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
     {φ : E2 × Circle → M} {Oσ : Set H} (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hOσ : IsOpen Oσ)
     (hrange : range σ = B₀ ∩ Oσ) (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) I ∞ φ)
@@ -44,10 +44,10 @@ theorem exists_halfChart_of_circleCorner_BCF {f : M → H} {B₀ Γ : Set H} {y 
     (hsurj : Surjective fun w : TangentSpace I (φ (0, z₀)) =>
       fun i : ι => mvfderiv I (fun q => ψ i (f q)) (φ (0, z₀)) w)
     (hZ : ∀ y' ∈ O ∩ B₀, y' ∈ Γ ↔ ψ ℓ y' = 0 ∧ ψ v y' ≤ 0) :
-    ∃ (B : Set H) (d : HalfChart_BCF B Γ), y ∈ d.O ∧ d.L y + d.κ = 0 := by
+    ∃ (B : Set H) (d : HalfChart B Γ), y ∈ d.O ∧ d.L y + d.κ = 0 := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
-  have hS := circleChart_differentials_surjective_BCF hO hyO hσ0 hσ hφ hdim hf ψ hψ z₀ hsurj
+  have hS := circleChart_differentials_surjective hO hyO hσ0 hσ hφ hdim hf ψ hψ z₀ hsurj
   have hcard : Module.finrank ℝ (ι → ℝ) = 2 := by
     have huniv : (Finset.univ : Finset ι) = {ℓ, v} := by
       ext i
@@ -75,7 +75,7 @@ theorem exists_halfChart_of_circleCorner_BCF {f : M → H} {B₀ Γ : Set H} {y 
   have hz : ∀ i, ψ i (σ 0) = 0 := fun i => by rw [hσ0]; exact hψ0 i
   have hZ' : ∀ x ∈ σ ⁻¹' O, σ x ∈ Γ ↔ (ψ ℓ (σ x) = 0 ∧ ψ v (σ x) ≤ 0) := fun x hx =>
     hZ (σ x) ⟨hx, (hrange ▸ mem_range_self x : σ x ∈ B₀ ∩ Oσ).1⟩
-  obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_plane_corner_BCF hσ hσe hσd hOσ hrange hΓB hP h0
+  obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_plane_corner hσ hσe hσd hOσ hrange hΓB hP h0
     (hu ℓ) (hu v) (hz ℓ) (hz v) hind hZ'
   exact ⟨B, d, hσ0 ▸ hd1, hσ0 ▸ hd2⟩
 
@@ -87,7 +87,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*}
 
-theorem injective_pair_rot_BCF (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ = 1) :
+theorem injective_pair_rot (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ = 1) :
     ∃ w : E2 →L[ℝ] ℝ, Injective fun x : E2 => (A x, w x) := by
   let e₀ : E2 := EuclideanSpace.single 0 1
   let e₁ : E2 := EuclideanSpace.single 1 1
@@ -130,7 +130,7 @@ theorem injective_pair_rot_BCF (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ =
   · exact e0
   · exact e1
 
-theorem exists_halfChart_of_circleInterior_BCF {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
+theorem exists_halfChart_of_circleInterior {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
     {φ : E2 × Circle → M} {Oσ : Set H} (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)
     (hσe : IsEmbedding σ) (hσd : ∀ x, Injective (fderiv ℝ σ x)) (hOσ : IsOpen Oσ)
     (hrange : range σ = B₀ ∩ Oσ) (hφ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) I ∞ φ)
@@ -140,11 +140,11 @@ theorem exists_halfChart_of_circleInterior_BCF {f : M → H} {B₀ Γ : Set H} {
     (hsurj : Surjective fun w : TangentSpace I (φ (0, z₀)) =>
       fun i : ι => mvfderiv I (fun q => ψ i (f q)) (φ (0, z₀)) w)
     (hZ : ∀ y' ∈ O ∩ B₀, y' ∈ Γ ↔ ψ ℓ y' = 0) :
-    ∃ (B : Set H) (d : HalfChart_BCF B Γ), y ∈ d.O ∧ 0 < d.L y + d.κ := by
-  have hS := circleChart_differentials_surjective_BCF hO hyO hσ0 hσ hφ hdim hf ψ hψ z₀ hsurj
+    ∃ (B : Set H) (d : HalfChart B Γ), y ∈ d.O ∧ 0 < d.L y + d.κ := by
+  have hS := circleChart_differentials_surjective hO hyO hσ0 hσ hφ hdim hf ψ hψ z₀ hsurj
   obtain ⟨x₁, hx₁⟩ := hS (fun _ => 1)
   have hA1 : fderiv ℝ (fun x => ψ ℓ (σ x)) 0 x₁ = 1 := congrFun hx₁ ℓ
-  obtain ⟨w, hw⟩ := injective_pair_rot_BCF (fderiv ℝ (fun x => ψ ℓ (σ x)) 0) x₁ hA1
+  obtain ⟨w, hw⟩ := injective_pair_rot (fderiv ℝ (fun x => ψ ℓ (σ x)) 0) x₁ hA1
   have hind : Injective fun x : E2 => (fderiv ℝ (fun x => ψ ℓ (σ x)) 0 x, fderiv ℝ w 0 x) := by
     rw [w.fderiv]
     exact hw
@@ -155,7 +155,7 @@ theorem exists_halfChart_of_circleInterior_BCF {f : M → H} {B₀ Γ : Set H} {
   have hz : ψ ℓ (σ 0) = 0 := by rw [hσ0]; exact hψ0 ℓ
   have hZ' : ∀ x ∈ σ ⁻¹' O, σ x ∈ Γ ↔ ψ ℓ (σ x) = 0 := fun x hx =>
     hZ (σ x) ⟨hx, (hrange ▸ mem_range_self x : σ x ∈ B₀ ∩ Oσ).1⟩
-  obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_plane_interior_BCF hσ hσe hσd hOσ hrange hΓB hP h0
+  obtain ⟨B, d, hd1, hd2⟩ := exists_halfChart_of_plane_interior hσ hσe hσd hOσ hrange hΓB hP h0
     hu w.contDiff.contDiffOn hz (map_zero w) hind hZ'
   exact ⟨B, d, hσ0 ▸ hd1, hσ0 ▸ hd2⟩
 

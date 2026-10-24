@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBornShiScaledC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-theorem localPullMetric_congr_C11SP {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem localPullMetric_congr {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N]
     (g : SmoothRiemannianMetric ThreeModel N) {f₁ f₂ : M → N} (h : f₁ = f₂)
@@ -27,7 +29,7 @@ theorem localPullMetric_congr_C11SP {M N : Type*} [TopologicalSpace M] [ChartedS
   subst h
   rfl
 
-theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
+theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (U : TopologicalSpace.Opens (H.stageAt t).Carrier)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U → (H.stage j.val).Carrier)
@@ -45,7 +47,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       (Icc a.val t.val ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
   classical
   by_cases hpos : H.time (H.activeStage t) < t
-  · exact commonFlow_closedGram_C11SP H hat hlt hpos f hf S hS hmetric x₀ i k
+  · exact commonFlow_closedGram H hat hlt hpos f hf S hS hmetric x₀ i k
   have htime : H.time (H.activeStage t) = t :=
     le_antisymm (H.activeStage_time_le t) (not_lt.mp hpos)
   set B := (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet with hB
@@ -112,7 +114,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
         H.backwardSurvivorSlabMetric_before (H.activeStage a) (H.activeStage t) hle e hfirst
           hlast (by rw [hetime]; exact hvt)
       rw [hslab, localPullMetric_comp _ _ _ _ hΨ ((hmap jj) ▸ hf jj)]
-      exact localPullMetric_congr_C11SP _ (hmap jj).symm _ _
+      exact localPullMetric_congr _ (hmap jj).symm _ _
     · let jj : H.StageInterval (H.activeStage a) (H.activeStage t) :=
         ⟨e.succ, hfirst.trans e.castSucc_lt_succ.le, hlast⟩
       have hdom : H.time e.succ ∈ H.stageDomain e.succ := by
@@ -129,7 +131,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
             (hfirst.trans e.castSucc_lt_succ.le) hlast) :=
         H.backwardSurvivorSlabMetric_terminal (H.activeStage a) (H.activeStage t) hle e hfirst hlast
       rw [hslab, localPullMetric_comp _ _ _ _ hΨ ((hmap jj) ▸ hf jj)]
-      exact localPullMetric_congr_C11SP _ (hmap jj).symm _ _
+      exact localPullMetric_congr _ (hmap jj).symm _ _
   have hright : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k)
       (Icc c t.val ×ˢ B) := by
@@ -153,7 +155,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       ((Icc a.val t.val ∩ H.stageDomain ja.val) ×ˢ B) := by
     let S' : SolutionOn (I := ThreeModel) (M := (H.stage ja.val).Carrier)
         (RealTimeInterval.closed a.val t.val hat) := { base := { metric := H.stageMetric ja.val } }
-    have hsm := stageMetric_smoothUpTo_C11SP H ja.val hja
+    have hsm := stageMetric_smoothUpTo H ja.val hja
     have hpb := SolutionOn.localPullback_chartGramMatrix_joint_contMDiffOn S' (f ja) (hf ja)
       (H.stageDomain ja.val)
       (fun y₀ i' k' => chartGramMatrix_joint_contMDiffOn (H.stageMetric ja.val)
@@ -166,8 +168,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
     rw [hmetric ja q.1 hq.1.1 hq.1.2]
   intro q hq
   rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
-  ·
-    obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain_C11SP H (H.activeStage a)
+  · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
     refine (hleft q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
     · rw [← hqa]; exact H.activeStage_mem a
@@ -175,8 +176,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
       exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
   · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    ·
-      refine (hright q ⟨⟨?_, hq.1.2⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+    · refine (hright q ⟨⟨?_, hq.1.2⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       · rw [hqt]; exact hct.le
       · refine mem_nhdsWithin.2 ⟨Ioi c ×ˢ univ, isOpen_Ioi.prod isOpen_univ,
           ⟨by rw [hqt]; exact hct, mem_univ _⟩, ?_⟩
@@ -188,7 +188,7 @@ theorem commonFlow_closedGram_traced_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, -, hrB⟩
       exact ⟨hrO, hrB⟩
 
-theorem exists_reset_shi_commonFlow_scaled_traced_C11SP (N : ℕ) (T R K : ℝ) (hR : 0 < R)
+theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       (Q : ℝ) (hQ : 0 < Q),
@@ -217,7 +217,7 @@ theorem exists_reset_shi_commonFlow_scaled_traced_C11SP (N : ℕ) (T R K : ℝ) 
             (f ⟨H.activeStage a, le_rfl, H.activeStage_mono hat⟩ x) ≤ A k * Q ^ (2 + k)) →
       ∀ k ≤ N, curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) pU.val ≤
         Real.sqrt B := by
-  obtain ⟨B, hB, hb⟩ := exists_initial_shi_scaled_C11SP.{u} N T R K hR A hA
+  obtain ⟨B, hB, hb⟩ := exists_initial_shi_scaled.{u} N T R K hR A hA
   refine ⟨B, hB, ?_⟩
   intro H a t hat Q hQ hlt hT U f hf S hS htr hmetric hRm hterm pU Rbig hball hfit hinit k hk
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -235,7 +235,7 @@ theorem exists_reset_shi_commonFlow_scaled_traced_C11SP (N : ℕ) (T R K : ℝ) 
         (Icc 0 (t.val - a.val) ×ˢ
           (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
     intro x₀ i j
-    have hG := commonFlow_closedGram_traced_C11SP H hat hlt U f hf htr S hS hmetric x₀ i j
+    have hG := commonFlow_closedGram_traced H hat hlt U f hf htr S hS hmetric x₀ i j
     have hφ : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
         (fun q : ℝ × U => (q.1 + a.val, q.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd

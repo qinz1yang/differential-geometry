@@ -11,9 +11,9 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Metric
 
-theorem fc08_ratio_example :
+theorem ratio_example :
     (fun _ : ℝ => (1 : ℝ)) 0 / (fun _ : ℝ => (1 : ℝ)) 5 ∈ Icc (1 / 2 : ℝ) 2 := by
-  refine fc08_ratio_mem_Icc (X := ℝ) (ρ := fun _ : ℝ => (1 : ℝ)) (Λ := 0) (R := 10) (C := 10)
+  refine ratio_mem_Icc (X := ℝ) (ρ := fun _ : ℝ => (1 : ℝ)) (Λ := 0) (R := 10) (C := 10)
     (S := {0}) (c := 0) (p := 5)
     (LipschitzWith.const _) (fun _ => one_pos) (by simp) ?_ ?_
   · intro x hx
@@ -39,7 +39,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-theorem fc08_two_stratum_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+theorem two_stratum_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hΛ : (Λ : ℝ) * 10 ≤ 1 / 4)
     (hS : ∀ j ∈ J, S j ⊆ closedBall (c j) (10 * ρ (c j)))
@@ -51,10 +51,10 @@ theorem fc08_two_stratum_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
         modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 10 + 1 / 3)) /
           modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) ∧
       ∀ j ∈ J, (S j ∩ ball p (10 * ρ p)).Nonempty → ρ (c j) / ρ p ∈ Icc (1 / 2 : ℝ) 2 :=
-  fc08_row g hEnorm J c S hρ hρpos (by norm_num) (by norm_num) (by norm_num) zero_le_one
+  ncard_supports_meeting_ball_le_and_scale_ratio g hEnorm J c S hρ hρpos (by norm_num) (by norm_num) (by norm_num) zero_le_one
     (by simpa using hΛ) hS hdisj p hRic
 
-theorem fc08_edge_count_of_sectional (g : SmoothRiemannianMetric I M)
+theorem edge_count_of_sectional (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ} (hΔ : 1 ≤ Δ)
@@ -69,7 +69,7 @@ theorem fc08_edge_count_of_sectional (g : SmoothRiemannianMetric I M)
       modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * 100 + 1 / 3)) /
         modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
   have hmax : max 10 (100 * Δ) = 100 * Δ := max_eq_right (by linarith)
-  exact fc08_count_of_sectional g hEnorm J c S hρ hρpos hΔ (by norm_num)
+  exact count_of_sectional g hEnorm J c S hρ hρpos hΔ (by norm_num)
     (by rw [hmax]; exact hbudget) le_rfl (by linarith) hS hdisj p hsec
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

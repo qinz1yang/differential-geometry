@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem hgood_mono_C11AL (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem hgood_mono (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (aSeed T σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ T) (hsT : σ ≤ T) (has : aSeed ≤ σ)
     {p : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -55,7 +55,7 @@ theorem hgood_mono_C11AL (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : �
   exact add_le_add le_rfl
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hLL (Real.sqrt_nonneg R)))
 
-theorem secondScale_time_C11AL {R q L T K σ s v : ℝ} (hR : 0 < R) (hRq : R ≤ q)
+theorem secondScale_time {R q L T K σ s v : ℝ} (hR : 0 < R) (hRq : R ≤ q)
     (hTK : T + max K 0 ≤ L ^ 2) (hs : σ - T / R ≤ s) (hv : s - K / q ≤ v) :
     σ - L ^ 2 / R ≤ v := by
   have hq : 0 < q := hR.trans_le hRq
@@ -67,7 +67,7 @@ theorem secondScale_time_C11AL {R q L T K σ s v : ℝ} (hR : 0 < R) (hRq : R �
     exact div_le_div_of_nonneg_right hTK hR.le
   linarith
 
-theorem secondScale_margin_C11AL {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
+theorem secondScale_margin {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
     (hKL : 2 * max K 0 ≤ L) :
     ENNReal.ofReal (L / 2 / Real.sqrt R) + ENNReal.ofReal (K / Real.sqrt q) ≤
       ENNReal.ofReal (L / Real.sqrt R) := by
@@ -89,14 +89,14 @@ theorem secondScale_margin_C11AL {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
         refine div_le_div_of_nonneg_right ?_ hsR.le
         linarith
 
-theorem secondScale_threshold_C11AL {R q η S : ℝ} (hη : 0 < η) (hR : 0 ≤ R)
+theorem secondScale_threshold {R q η S : ℝ} (hη : 0 < η) (hR : 0 ≤ R)
     (hq : max 1 (4 / η) * R ≤ q) (hS : η * q ≤ S) : 4 * R ≤ S := by
   have h1 : 4 / η * R ≤ q := (mul_le_mul_of_nonneg_right (le_max_right _ _) hR).trans hq
   have h2 : η * (4 / η * R) ≤ η * q := mul_le_mul_of_nonneg_left h1 hη.le
   have h3 : η * (4 / η * R) = 4 * R := by field_simp
   linarith
 
-theorem hgood_secondScale_C11AL (Kh : ℕ → ObservedHistory.{u})
+theorem hgood_secondScale (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -152,8 +152,8 @@ theorem hgood_secondScale_C11AL (Kh : ℕ → ObservedHistory.{u})
     nlinarith
   have hKL : 2 * max K 0 ≤ L n := le_trans (le_max_right _ _) hLn
   have htime : (σ n : ℝ) - L n ^ 2 / R n ≤ (v : ℝ) :=
-    secondScale_time_C11AL hRn hRq hTK hsT' hvK
-  refine hgood n v hav (hvs.trans hsσ) htime z ?_ (secondScale_threshold_C11AL hη hRn.le hq hRz)
+    secondScale_time hRn hRq hTK hsT' hvK
+  refine hgood n v hav (hvs.trans hsσ) htime z ?_ (secondScale_threshold hη hRn.le hq hRz)
   calc riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
         ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
           ((Kh n).activeStage_mono ((hvs.trans hsσ).trans (hsT n)))) z
@@ -167,9 +167,9 @@ theorem hgood_secondScale_C11AL (Kh : ℕ → ObservedHistory.{u})
             ((Kh n).activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)) := by
         rw [add_assoc]
-        exact add_le_add le_rfl (secondScale_margin_C11AL hRn hRq hKL)
+        exact add_le_add le_rfl (secondScale_margin hRn hRq hKL)
 
-theorem hgood_secondScale_of_selection_C11AL {Kh : ℕ → ObservedHistory.{u}}
+theorem hgood_secondScale_of_selection {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
@@ -226,10 +226,10 @@ theorem hgood_secondScale_of_selection_C11AL {Kh : ℕ → ObservedHistory.{u}}
           η * qh ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
           (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
   obtain ⟨σ, y, R, hsT, has, L, ⟨-, hRpos, -, -, hL, hsel, hgood, -⟩, -⟩ :=
-    selection_of_bad_sequence_retained_P6R2 q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT
+    selection_of_bad_sequence_retained q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT
       r A hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
   exact ⟨σ, y, R, hsT, has, L, hsel, hL,
-    hgood_secondScale_C11AL Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hgood⟩
+    hgood_secondScale Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hgood⟩
 
 end ObservedHistory
 

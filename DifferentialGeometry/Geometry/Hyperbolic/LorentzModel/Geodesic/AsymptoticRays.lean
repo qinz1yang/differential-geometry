@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Star
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+import Mathlib.Analysis.Complex.Trigonometric
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 
@@ -279,10 +280,6 @@ theorem lorB_dirTo_right (o₁ o₂ : HUpper n) (ξ : BoundaryH n) :
       = - lorB o₂.val ξ.val / lorB o₁.val ξ.val - lorB o₁.val o₂.val := by
   rw [lorB_comm (dirTo o₁ ξ) o₂.val, lorB_left_dirTo o₂ o₁ ξ, lorB_comm o₂.val o₁.val]
 
-theorem cosh_sub_sinh (t : ℝ) : Real.cosh t - Real.sinh t = Real.exp (-t) := by
-  rw [Real.cosh_eq, Real.sinh_eq]
-  ring
-
 theorem cosh_dist_rayTo_rayTo (o₁ o₂ : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
     Real.cosh (dist (rayTo o₁ ξ t) (rayTo o₂ ξ t))
       = (lorB o₁.val ξ.val / lorB o₂.val ξ.val + lorB o₂.val ξ.val / lorB o₁.val ξ.val) / 2
@@ -316,7 +313,7 @@ theorem dist_rayTo_rayTo_le (o₁ o₂ : HUpper n) (ξ : BoundaryH n) {t : ℝ} 
   have hS2 : 2 ≤ S :=
     two_le_div_add_div (lorB_hUpper_boundary_neg o₁ ξ) (lorB_hUpper_boundary_neg o₂ ξ)
   have hE : (Real.cosh t - Real.sinh t) ^ 2 = Real.exp (-(2 * t)) := by
-    rw [cosh_sub_sinh, sq, ← Real.exp_add,
+    rw [Real.cosh_sub_sinh, sq, ← Real.exp_add,
       show (-t + -t : ℝ) = -(2 * t) from by ring]
   have hE0 : (0:ℝ) < Real.exp (-(2 * t)) := Real.exp_pos _
   have hE1 : Real.exp (-(2 * t)) ≤ 1 := by

@@ -10,7 +10,7 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-theorem exists_closedDisk_homeomorph_of_diffeomorph_AT (Φ : ℂ ≃ₘ[ℝ] ℂ)
+theorem exists_closedDisk_homeomorph_of_diffeomorph (Φ : ℂ ≃ₘ[ℝ] ℂ)
     (hΦ : Φ '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1) :
     ∃ φ : closedDisk ≃ₜ closedDisk, (∀ z : closedDisk, Φ z = (φ z : ℂ)) ∧
       (∃ K : ℝ≥0, LipschitzWith K φ) ∧ ∃ L : ℝ≥0, LipschitzWith L φ.symm := by
@@ -39,7 +39,7 @@ theorem exists_closedDisk_homeomorph_of_diffeomorph_AT (Φ : ℂ ≃ₘ[ℝ] ℂ
   · obtain ⟨L, hL⟩ := hlip Φ.symm Φ.symm.contMDiff.contDiff
     exact ⟨L, (hL.to_restrict).subtype_mk _⟩
 
-theorem mfderiv_diskBoundary_lift_ne_zero_AT (t : ℝ) :
+theorem mfderiv_diskBoundary_lift_ne_zero (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun s : ℝ => (diskBoundary (s : loopCircle) : ℂ)) t 1 ≠ 0 := by
   have hfun : (fun s : ℝ => (diskBoundary (s : loopCircle) : ℂ)) =
       fun s : ℝ => Complex.exp (((2 * Real.pi * s : ℝ) : ℂ) * Complex.I) :=
@@ -63,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem deriv_lift_ne_zero_AT {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ)
+theorem deriv_lift_ne_zero {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     {u : C(closedDisk, M)} {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
     (hinj : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
     {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
@@ -100,27 +100,27 @@ theorem deriv_lift_ne_zero_AT {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E :
     rw [ContinuousLinearMap.comp_apply] at h
     exact h.trans ((congrArg (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => γ (s : loopCircle)) (ψ t))
       hψ1).trans (map_zero _))
-  exact mfderiv_diskBoundary_lift_ne_zero_AT t
+  exact mfderiv_diskBoundary_lift_ne_zero t
     (hinj _ hbt (hfin.trans (map_zero _).symm))
 
-theorem diskBoundary_injective_AT :
+theorem diskBoundary_injective :
     Function.Injective (diskBoundary : loopCircle → closedDisk) := by
   intro θ θ' h
   have h1 : ((diskBoundary θ : closedDisk) : ℂ) = ((diskBoundary θ' : closedDisk) : ℂ) :=
     congrArg Subtype.val h
   exact AddCircle.injective_toCircle one_ne_zero (Subtype.ext h1)
 
-theorem surjective_of_lift_sign_AT {ψ : ℝ → ℝ} (hc : Continuous ψ)
+theorem surjective_of_lift_sign {ψ : ℝ → ℝ} (hc : Continuous ψ)
     (hsign : (Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨
       (Antitone ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1)) : Function.Surjective ψ := by
   rcases hsign with ⟨_, hp⟩ | ⟨_, hp⟩
-  · exact surjective_of_periodic_lift_AT hc hp
+  · exact surjective_of_periodic_lift hc hp
   · intro y
-    obtain ⟨t, ht⟩ := surjective_of_periodic_lift_AT (g := fun t => -ψ t) hc.neg
+    obtain ⟨t, ht⟩ := surjective_of_periodic_lift (g := fun t => -ψ t) hc.neg
       (fun t => by simp only [hp]; ring) (-y)
     exact ⟨t, by simpa using ht⟩
 
-theorem exists_exactTrace_reparametrization_AT {γ : freeLoop M}
+theorem exists_exactTrace_reparametrization {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)}
     (hwj : DiskWeakJordanTrace γ u) {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
     (hemb : Topology.IsEmbedding u)
@@ -132,25 +132,25 @@ theorem exists_exactTrace_reparametrization_AT {γ : freeLoop M}
       (∃ K : ℝ≥0, LipschitzWith K φ) ∧ ∃ L : ℝ≥0, LipschitzWith L φ.symm := by
   obtain ⟨σ, ψ, hψs, hlift, htrace, hsign⟩ :=
     hwj.exists_smooth_signed_lift hγ hU.smoothUpToBoundary
-  have hder := deriv_lift_ne_zero_AT hγ hU hinj hψs hlift htrace
-  obtain ⟨Φ₀, hΦ₀b, hΦ₀B⟩ := exists_disk_diffeomorph_of_lift_AT hψs hder hsign
+  have hder := deriv_lift_ne_zero hγ hU hinj hψs hlift htrace
+  obtain ⟨Φ₀, hΦ₀b, hΦ₀B⟩ := exists_disk_diffeomorph_of_lift hψs hder hsign
   have hΦB : Φ₀.symm '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1 := by
     conv_lhs => rw [← hΦ₀B]
     rw [Set.image_image]
     simp
-  obtain ⟨φ, hΦφ, hK, hL⟩ := exists_closedDisk_homeomorph_of_diffeomorph_AT Φ₀.symm hΦB
+  obtain ⟨φ, hΦφ, hK, hL⟩ := exists_closedDisk_homeomorph_of_diffeomorph Φ₀.symm hΦB
   have hσinj : Function.Injective σ := by
     have h1 : Function.Injective (γ ∘ σ) := by
       have : (γ ∘ σ : loopCircle → M) = u ∘ diskBoundary := by
         funext θ
         exact (congrArg (fun f : freeLoop M => f θ) htrace).symm
       rw [this]
-      exact hemb.injective.comp diskBoundary_injective_AT
+      exact hemb.injective.comp diskBoundary_injective
     exact Function.Injective.of_comp h1
   have hσsurj : Function.Surjective σ := by
     intro θ
     obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective θ
-    obtain ⟨t, ht⟩ := surjective_of_lift_sign_AT hψs.continuous hsign s
+    obtain ⟨t, ht⟩ := surjective_of_lift_sign hψs.continuous hsign s
     exact ⟨(t : loopCircle), by rw [← hlift, ht]⟩
   let σh : loopCircle ≃ₜ loopCircle :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective σ ⟨hσinj, hσsurj⟩) σ.continuous
@@ -170,7 +170,7 @@ section G1
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T3Space M]
 
-theorem isExteriorSpanningDisk_of_morrey_AT
+theorem isExteriorSpanningDisk_of_morrey
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ) {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (hrange : Set.range u ⊆ W)
@@ -183,7 +183,7 @@ theorem isExteriorSpanningDisk_of_morrey_AT
       riemannianDiskArea g u' = riemannianDiskArea g u := by
   obtain ⟨U, hU, hemb', hinj⟩ := hemb
   obtain ⟨σ, ψc, φ, Φ, htrace, hσψ, hΦφ, hbd, ⟨K, hK⟩, ⟨L, hL⟩⟩ :=
-    exists_exactTrace_reparametrization_AT hγ hu.trace hU hemb' hinj
+    exists_exactTrace_reparametrization hγ hu.trace hU hemb' hinj
   have hE : isExteriorSpanningDisk W (γ.comp σ) u :=
     ⟨htrace, fun _ ⟨θ, hθ⟩ => hfront ⟨σ θ, hθ⟩, hemb', hrange, hint, U, hU, hinj⟩
   have hE' := hE.comp_smooth_disk_reparametrization φ ψc Φ hΦφ hbd
@@ -193,7 +193,7 @@ theorem isExteriorSpanningDisk_of_morrey_AT
   rw [hγeq] at hE'
   exact ⟨u.comp ⟨φ, φ.continuous⟩, hE', hE.area_comp_reparametrization g φ hK hL⟩
 
-theorem leastExteriorDiskArea_le_of_morrey_AT
+theorem leastExteriorDiskArea_le_of_morrey
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ) {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (hrange : Set.range u ⊆ W)
@@ -203,7 +203,7 @@ theorem leastExteriorDiskArea_le_of_morrey_AT
       Topology.IsEmbedding u ∧ ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
         Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U z)) :
     leastExteriorDiskArea g W γ ≤ riemannianDiskArea g u := by
-  obtain ⟨u', hu', harea⟩ := isExteriorSpanningDisk_of_morrey_AT g hγ hu hrange hint hfront hemb
+  obtain ⟨u', hu', harea⟩ := isExteriorSpanningDisk_of_morrey g hγ hu hrange hint hfront hemb
   rw [← harea]
   exact leastExteriorDiskArea_le g W γ u' hu'
 

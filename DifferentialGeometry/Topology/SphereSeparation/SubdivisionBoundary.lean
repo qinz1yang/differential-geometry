@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
 
 set_option autoImplicit false
 
@@ -217,62 +218,5 @@ theorem sum_finalFaces_barycentricPiece
   simp only [omittedVertexPermutationEquiv_apply,
     delta_barycentricPiece_appendOmittedVertex_finalFace, smul_smul]
   rw [appendOmittedVertexPermutation_boundary_sign]
-
-theorem barycentricSubdivisionBoundaryCompatible (X : TopCat) :
-    BarycentricSubdivisionBoundaryCompatible X := by
-  intro n
-  change barycentricSubdivisionDegreeMap X (n + 1) ≫
-      ((TopCat.toSSet.obj X).chainComplex (ModuleCat.of ℤ ℤ)).d (n + 1) n =
-    ((TopCat.toSSet.obj X).chainComplex (ModuleCat.of ℤ ℤ)).d (n + 1) n ≫
-      barycentricSubdivisionDegreeMap X n
-  apply SSet.chainComplex_hom_ext
-  intro s
-  rw [← Category.assoc, ιChainComplex_barycentricSubdivisionDegreeMap,
-    Preadditive.sum_comp]
-  simp only [Preadditive.zsmul_comp, SSet.ιChainComplex_d]
-  rw [← Category.assoc, SSet.ιChainComplex_d, Preadditive.sum_comp]
-  simp only [Preadditive.zsmul_comp,
-    ιChainComplex_barycentricSubdivisionDegreeMap]
-  have hsplit (σ : Equiv.Perm (Fin (n + 2))) :
-      (∑ j : Fin (n + 2),
-          (-1 : ℤ) ^ (j : ℕ) •
-            (TopCat.toSSet.obj X).ιChainComplex
-              (R := ModuleCat.of ℤ ℤ)
-              ((TopCat.toSSet.obj X).δ j
-                (barycentricPieceOfSingularSimplex X s σ))) =
-        (∑ i : Fin (n + 1),
-          (-1 : ℤ) ^ (i : ℕ) •
-            (TopCat.toSSet.obj X).ιChainComplex
-              (R := ModuleCat.of ℤ ℤ)
-              ((TopCat.toSSet.obj X).δ i.castSucc
-                (barycentricPieceOfSingularSimplex X s σ))) +
-          (-1 : ℤ) ^ (n + 1) •
-            (TopCat.toSSet.obj X).ιChainComplex
-              (R := ModuleCat.of ℤ ℤ)
-              ((TopCat.toSSet.obj X).δ (Fin.last (n + 1))
-                (barycentricPieceOfSingularSimplex X s σ)) := by
-    simpa using Fin.sum_univ_castSucc (fun j : Fin (n + 2) =>
-      (-1 : ℤ) ^ (j : ℕ) •
-        (TopCat.toSSet.obj X).ιChainComplex
-          (R := ModuleCat.of ℤ ℤ)
-          ((TopCat.toSSet.obj X).δ j
-            (barycentricPieceOfSingularSimplex X s σ)))
-  simp_rw [hsplit, smul_add]
-  rw [Finset.sum_add_distrib]
-  have hinternal :
-      (∑ σ : Equiv.Perm (Fin (n + 2)),
-        (Equiv.Perm.sign σ : ℤ) •
-          (∑ i : Fin (n + 1),
-            (-1 : ℤ) ^ (i : ℕ) •
-              (TopCat.toSSet.obj X).ιChainComplex
-                (R := ModuleCat.of ℤ ℤ)
-                ((TopCat.toSSet.obj X).δ i.castSucc
-                  (barycentricPieceOfSingularSimplex X s σ)))) = 0 := by
-    simp_rw [Finset.smul_sum]
-    rw [Finset.sum_comm]
-    apply Finset.sum_eq_zero
-    intro i _
-    exact sum_signed_delta_barycentricPiece_castSucc_eq_zero X s i
-  rw [hinternal, zero_add, sum_finalFaces_barycentricPiece]
 
 end DifferentialGeometry.Topology.SphereSeparation

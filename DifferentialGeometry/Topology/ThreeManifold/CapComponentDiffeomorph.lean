@@ -103,7 +103,7 @@ private theorem allCore_val_mem_uncappingInterior
   intro hx
   obtain ⟨⟨a,t⟩, z, hz, hzx⟩ := mem_iUnion.mp hx
   have hz2 : z ∈ closedBall (0 : E3) 2 :=
-    closedBall_subset_closedBall (by norm_num) hz
+    _root_.Metric.closedBall_subset_closedBall (by norm_num) hz
   have hsig : PairedBallGluing.flagMap (N E) (ep E) (ch E) (a,t) z =
       (⟨x.val.fst,x.val.snd.val⟩ : Σ K, (E.capped.component K).Carrier) := by
     apply E.capped.componentUnionHomeomorph.injective
@@ -165,7 +165,7 @@ private theorem componentInterior_mem
   intro x hx hbad
   obtain ⟨p,z,hz,hzx⟩ := mem_iUnion.mp hbad
   have hz2 : z ∈ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) hz
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hz
   have heq := congrArg E.capped.componentUnionHomeomorph hzx
   have hval : (E.capping.capBallChart p).chart z = x.val :=
     (E.capComponentBallChart_apply_closedBall p hz2).symm.trans heq

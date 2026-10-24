@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem exists_modelMetric_F4A (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ ∞ b)
+theorem exists_modelMetric (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ ∞ b)
     (hsymm : ∀ y v w, b y v w = b y w v) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) :
     ∃ g : SmoothRiemannianMetric 𝓘(ℝ, E) E, ∀ y v w, g.inner y v w = b y v w := by
   refine smoothMetric_of_localCoeff (I := 𝓘(ℝ, E)) (M := E) b hsymm hpos ?_
@@ -29,20 +29,20 @@ theorem exists_modelMetric_F4A (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : Con
   simp only [hframe]
   rfl
 
-def stdForm_F4A (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
+def stdForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     E →L[ℝ] E →L[ℝ] ℝ :=
   ∑ i, (LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i)).smulRight
     (LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i))
 
 theorem stdForm_F4A_apply (v w : E) :
-    stdForm_F4A E v w = ∑ i, (Module.finBasis ℝ E).coord i v * (Module.finBasis ℝ E).coord i w := by
-  simp [stdForm_F4A]
+    stdForm E v w = ∑ i, (Module.finBasis ℝ E).coord i v * (Module.finBasis ℝ E).coord i w := by
+  simp [stdForm]
 
-theorem stdForm_F4A_symm (v w : E) : stdForm_F4A E v w = stdForm_F4A E w v := by
+theorem stdForm_F4A_symm (v w : E) : stdForm E v w = stdForm E w v := by
   rw [stdForm_F4A_apply, stdForm_F4A_apply]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
-theorem stdForm_F4A_pos {v : E} (hv : v ≠ 0) : 0 < stdForm_F4A E v v := by
+theorem stdForm_F4A_pos {v : E} (hv : v ≠ 0) : 0 < stdForm E v v := by
   rw [stdForm_F4A_apply]
   have hnn : ∀ i ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
       0 ≤ (Module.finBasis ℝ E).coord i v * (Module.finBasis ℝ E).coord i v :=
@@ -60,14 +60,14 @@ theorem stdForm_F4A_pos {v : E} (hv : v ≠ 0) : 0 < stdForm_F4A E v v := by
   exact lt_of_lt_of_le (mul_self_pos.mpr hi)
     (Finset.single_le_sum hnn (Finset.mem_univ i))
 
-theorem exists_cutoff_form_F4A {W : Set E} (hW : IsOpen W) {c : E} {r r' : ℝ} (hr : 0 < r)
+theorem exists_cutoff_form {W : Set E} (hW : IsOpen W) {c : E} {r r' : ℝ} (hr : 0 < r)
     (hrr' : r < r') (hsub : closedBall c r' ⊆ W) {b₀ : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb₀ : ContDiffOn ℝ ∞ b₀ W) (hsymm : ∀ y ∈ W, ∀ v w, b₀ y v w = b₀ y w v)
     (hpos : ∀ y ∈ W, ∀ v, v ≠ 0 → 0 < b₀ y v v) :
     ∃ b : E → E →L[ℝ] E →L[ℝ] ℝ, ContDiff ℝ ∞ b ∧ (∀ y v w, b y v w = b y w v) ∧
       (∀ y v, v ≠ 0 → 0 < b y v v) ∧ ∀ y ∈ closedBall c r, b y = b₀ y := by
   let ψ : ContDiffBump c := ⟨r, r', hr, hrr'⟩
-  refine ⟨fun y => ψ y • b₀ y + (1 - ψ y) • stdForm_F4A E, ?_, ?_, ?_, ?_⟩
+  refine ⟨fun y => ψ y • b₀ y + (1 - ψ y) • stdForm E, ?_, ?_, ?_, ?_⟩
   · refine ContDiff.add ?_ ((contDiff_const.sub ψ.contDiff).smul contDiff_const)
     rw [contDiff_iff_contDiffAt]
     intro y

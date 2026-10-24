@@ -458,7 +458,7 @@ theorem not_compactSpace_unitary (hn : 1 ≤ n) : ¬ CompactSpace ↥(unitary M)
     linarith
   linarith
 
-theorem not_compactSpace_PO (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
+theorem not_compactSpace (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
   intro hcomp
   have hK : IsCompact (Set.univ : Set (PO n 1)) := isCompact_univ_iff.mpr hcomp
   set q : ↥(unitary M) → PO n 1 := QuotientGroup.mk with hqdef
@@ -546,7 +546,7 @@ theorem infinite_of_finite_covolume (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     [hfd : HasFundamentalDomain Γ (PO n 1)]
     (covol : covolume Γ (PO n 1) ≠ ⊤) : Infinite ↥Γ := by
   have hnc : NoncompactSpace (PO n 1) :=
-    ⟨fun hc => not_compactSpace_PO hn (isCompact_univ_iff.mp hc)⟩
+    ⟨fun hc => not_compactSpace hn (isCompact_univ_iff.mp hc)⟩
   have huniv : (volume : Measure (PO n 1)) Set.univ = ⊤ :=
     measure_univ_of_isMulLeftInvariant _
   by_contra hinf
@@ -575,31 +575,31 @@ theorem infinite_of_finite_covolume (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hvol
   exact hfin (top_le_iff.mp htop)
 
-theorem t3Space_PO (hn : 1 ≤ n) : T3Space (PO n 1) := by
+theorem t3Space (hn : 1 ≤ n) : T3Space (PO n 1) := by
   have : IsClosed (SetLike.coe (Subgroup.center ↥(unitary M)) : Set ↥(unitary M)) :=
     (center_finite hn).isClosed
   infer_instance
 
-theorem t2Space_PO (hn : 1 ≤ n) : T2Space (PO n 1) := by
-  have := t3Space_PO hn
+theorem t2Space (hn : 1 ≤ n) : T2Space (PO n 1) := by
+  have := t3Space hn
   infer_instance
 
 theorem isClosed_of_discrete (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) : IsClosed (SetLike.coe Γ) := by
   have : DiscreteTopology ↥Γ := SetLike.isDiscrete_iff_discreteTopology.mp disc
-  have := t2Space_PO hn
+  have := t2Space hn
   exact Subgroup.isClosed_of_discreteTopology
 
 theorem properlyDiscontinuousSMul_of_discrete (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) : ProperlyDiscontinuousSMul Γ (PO n 1) := by
-  have := t2Space_PO hn
+  have := t2Space hn
   exact Subgroup.properlyDiscontinuousSMul_of_tendsto_cofinite Γ
     (Subgroup.tendsto_coe_cofinite_of_isDiscrete Γ disc)
 
 theorem t2Space_orbitQuotient (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) :
     T2Space (Quotient (MulAction.orbitRel Γ (PO n 1))) := by
-  have := t2Space_PO hn
+  have := t2Space hn
   have := properlyDiscontinuousSMul_of_discrete hn Γ disc
   infer_instance
 

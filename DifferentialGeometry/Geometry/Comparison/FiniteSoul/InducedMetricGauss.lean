@@ -45,10 +45,10 @@ namespace DifferentialGeometry.Analysis
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-local instance continuousDualEquivV_CMS3CARRIER : DifferentialGeometry.ContinuousDualEquiv V :=
+local instance continuousDualEquivV : DifferentialGeometry.ContinuousDualEquiv V :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance continuousDualEquivP_CMS3CARRIER : DifferentialGeometry.ContinuousDualEquiv P :=
+local instance continuousDualEquivP : DifferentialGeometry.ContinuousDualEquiv P :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 def affineSliceCoeff (c : V → V →L[ℝ] V →L[ℝ] ℝ) (a₀ : V) (J : P →L[ℝ] V) (z : P) :

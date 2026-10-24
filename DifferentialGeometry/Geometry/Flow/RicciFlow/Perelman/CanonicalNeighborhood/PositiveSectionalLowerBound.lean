@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -94,7 +96,7 @@ theorem secLower_scaleMetric_iff {a c : ℝ} (ha : 0 < a)
     have hh : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
         metricRm04StandardAt (I := I3) (M := M) (scaleMetric (I := I3) a ha g)
           x v w w v := h x hx v w
-    rw [metricRmStandard_scale (I := I3) a ha g x v w w v] at hh
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) a ha g x v w w v] at hh
     have hmul : a * (c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2)) ≤
         a * metricRm04StandardAt (I := I3) (M := M) g x v w w v := by
       nlinarith [hh]
@@ -109,7 +111,7 @@ theorem secLower_scaleMetric_iff {a c : ℝ} (ha : 0 < a)
     have hgoal : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
         metricRm04StandardAt (I := I3) (M := M) (scaleMetric (I := I3) a ha g)
           x v w w v := by
-      rw [metricRmStandard_scale (I := I3) a ha g x v w w v]
+      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) a ha g x v w w v]
       nlinarith [hmul]
     exact hgoal
 

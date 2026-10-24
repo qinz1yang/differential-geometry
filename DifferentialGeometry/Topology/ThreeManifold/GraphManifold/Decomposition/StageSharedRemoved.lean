@@ -12,22 +12,22 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem shared_removed_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
+theorem shared_removed [IsEmpty (Fin n)] (R : StageCutRows74 A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet) :
-    ∀ σ : ActualSharedFace R.slimPieces,
+    ∀ σ : SharedFace R.slimPieces,
       R.slimPieces.endSet σ.1 ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet := by
   intro σ x hx0
   obtain ⟨F', hF'⟩ := Option.isSome_iff_exists.1 σ.2
   have hset := R.slim.shared_eq σ.1 F' hF'
   have hsl : x ∈ D.slimSet := by
     rw [← R.slim.union_eq]
-    exact mem_iUnion.2 ⟨σ.1.1.1, R.slimPieces.endSet_subset_GSAFE σ.1 hx0⟩
+    exact mem_iUnion.2 ⟨σ.1.1.1, R.slimPieces.endSet_subset σ.1 hx0⟩
   rw [hset] at hx0
   rcases F' with ⟨i, Fm⟩ | ⟨b, -⟩
   · obtain ⟨p, hp, rfl⟩ := hx0
@@ -37,4 +37,4 @@ theorem shared_removed_JN74 [IsEmpty (Fin n)] (R : StageCutRows74 A D)
     exact connectedComponentIn_subset _ _ hp
   · exact (IsEmpty.false b).elim
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,6 +1,22 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveFoot
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -148,12 +164,10 @@ theorem exists_mem_relBoundaryOfOrder_of_shift_rectangle
     rw [abs_of_nonneg (by linarith)] at hd
     linarith
   rcases eq_or_lt_of_le ht₀l with ht₀eq | ht₀lt
-  ·
-    refine ⟨l, ⟨hl.le, le_rfl⟩, ⟨?_, hend'⟩⟩
+  · refine ⟨l, ⟨hl.le, le_rfl⟩, ⟨?_, hend'⟩⟩
     have h1 := hcolC h ⟨hh, le_rfl⟩
     rwa [ht₀eq] at h1
-  ·
-    refine ⟨t₀, ht₀I, ?_⟩
+  · refine ⟨t₀, ht₀I, ?_⟩
     have hγt₀ : γ t₀ ∈ Z := hsegZ t₀ ⟨ht₀pos.le, ht₀lt⟩
     rcases eq_or_lt_of_le hs₁I.2 with hs₁h | hs₁h
     · rw [← hs₁h]; exact hs₁B

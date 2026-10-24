@@ -44,7 +44,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Subpath
-import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 set_option autoImplicit false
 

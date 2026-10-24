@@ -16,7 +16,7 @@ variable {M₁ M₂ : Type*}
   [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] [IsManifold (𝓡 3) ∞ M₂]
   [T2Space M₂]
 
-theorem exists_isExteriorSpanningDisk_area_le_K8
+theorem exists_isExteriorSpanningDisk_area_le
     (g₁ : SmoothRiemannianMetric (𝓡 3) M₁) (g₂ : SmoothRiemannianMetric (𝓡 3) M₂)
     {W₁ : Set M₁} {W₂ : Set M₂} {γ₁ : freeLoop M₁} {γ₂ : freeLoop M₂}
     {φ : M₁ → M₂} {V : Set M₁} (hV : IsOpen V) (hWV : W₁ ⊆ V)
@@ -32,9 +32,9 @@ theorem exists_isExteriorSpanningDisk_area_le_K8
     {u : C(closedDisk, M₁)} (hu : isExteriorSpanningDisk W₁ γ₁ u) :
     ∃ v : C(closedDisk, M₂), isExteriorSpanningDisk W₂ γ₂ v ∧
       riemannianDiskArea g₂ v ≤ c * riemannianDiskArea g₁ u := by
-  obtain ⟨v, hv, hext⟩ := exists_isExteriorSpanningDisk_map_K8 hu hV hWV hφ hinj himm hW hint hfr hγ
+  obtain ⟨v, hv, hext⟩ := exists_isExteriorSpanningDisk_map hu hV hWV hφ hinj himm hW hint hfr hγ
   obtain ⟨_, _, _, hrange, _, U, hUext, _⟩ := hu
-  exact ⟨v, hext, riemannianDiskArea_map_le_K8 g₁ g₂ hUext hV (hrange.trans hWV) hφ hrange hc
+  exact ⟨v, hext, riemannianDiskArea_map_le g₁ g₂ hUext hV (hrange.trans hWV) hφ hrange hc
     hmetric v hv⟩
 
 end OneStep
@@ -45,7 +45,7 @@ variable (M : ℝ → Type*) [∀ t, TopologicalSpace (M t)]
   [∀ t, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (M t)] [∀ t, IsManifold (𝓡 3) ∞ (M t)]
   [∀ t, T2Space (M t)]
 
-theorem hcomparison_of_transport_K8
+theorem hcomparison_of_transport
     (g : ∀ t, SmoothRiemannianMetric (𝓡 3) (M t))
     (W : ∀ t, Set (M t)) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (M t)) (t₀ : ℝ) (ht₀ : T ≤ t₀) (ε δ : ℝ)
@@ -82,11 +82,11 @@ theorem hcomparison_of_transport_K8
   constructor
   · intro u hu _
     obtain ⟨φ, V, hV, hWV, hφ, hinj, himm, hW, hint, hfr, hγ, hmet⟩ := hforward t ht hd
-    exact exists_isExteriorSpanningDisk_area_le_K8 (g t₀) (g t) hV hWV hφ hinj himm hW hint hfr
+    exact exists_isExteriorSpanningDisk_area_le (g t₀) (g t) hV hWV hφ hinj himm hW hint hfr
       hγ (Real.exp_pos ε) hmet hu
   · intro v hv _
     obtain ⟨ψ, V, hV, hWV, hψ, hinj, himm, hW, hint, hfr, hγ, hmet⟩ := hbackward t ht hd
-    exact exists_isExteriorSpanningDisk_area_le_K8 (g t) (g t₀) hV hWV hψ hinj himm hW hint hfr
+    exact exists_isExteriorSpanningDisk_area_le (g t) (g t₀) hV hWV hψ hinj himm hW hint hfr
       hγ (Real.exp_pos ε) hmet hv
 
 end Family

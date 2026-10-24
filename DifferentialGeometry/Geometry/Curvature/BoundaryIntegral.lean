@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem abs_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem abs_diskMapTraceBoundaryDensity_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {γ : ℝ → M} {φ : ℝ → ℝ} {θ : ℝ}
     (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
     (hconf : DiskMapConformalAt g U (circleMap 0 1 θ))
@@ -34,7 +34,7 @@ theorem abs_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(�
     exact mul_nonneg hK0 hnonneg
   · have hunit := hconf.inwardConormal_unit (by simp) hpos
     have hxy : U (circleMap 0 1 θ) = γ (φ θ) := congrFun htrace θ
-    have hCS := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (U (circleMap 0 1 θ))
+    have hCS := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (U (circleMap 0 1 θ))
       (riemannianCurveCurvature g γ (φ θ) : E) (diskMapInwardConormal g U (circleMap 0 1 θ))
     rw [hunit, mul_one] at hCS
     have hcs : |g.inner (U (circleMap 0 1 θ)) (riemannianCurveCurvature g γ (φ θ) : E)
@@ -50,7 +50,7 @@ theorem abs_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(�
     rw [abs_mul, ← hspeed, abs_of_nonneg (Real.sqrt_nonneg _)]
     exact mul_le_mul_of_nonneg_right hcs (Real.sqrt_nonneg _)
 
-theorem abs_integral_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem abs_integral_diskMapTraceBoundaryDensity_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall (0 : ℂ) 1 ⊆ s)
     (hconf : ∀ q ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt g U q)
@@ -76,7 +76,7 @@ theorem abs_integral_diskMapTraceBoundaryDensity_le_BD (g : SmoothRiemannianMetr
       simp [Metric.mem_closedBall, dist_zero_right]
     have hUm : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ) :=
       ((hU _ (hDs hz)).contMDiffAt (hs.mem_nhds (hDs hz))).mdifferentiableAt (by simp)
-    have := abs_diskMapTraceBoundaryDensity_le_BD g hUm (hconf _ hz)
+    have := abs_diskMapTraceBoundaryDensity_le g hUm (hconf _ hz)
       ((hγ (φ θ)).mdifferentiableAt (by simp)) (((hφ.differentiable (by simp)) θ)) htrace (hK _)
     rwa [abs_of_nonneg (hmono.deriv_nonneg (x := θ))] at this
   have hbound : Continuous (fun θ => K * (deriv φ θ * riemannianCurveSpeed g γ (φ θ))) :=

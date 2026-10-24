@@ -132,8 +132,7 @@ theorem exists_finite_limit_chart_data
     inferInstance, inferInstanceAs (ConnectedSpace Y), hRiemN, ?_,
     hR.comp hτ.tendsto_atTop, hε.comp hτ.tendsto_atTop, fun x => hcover x, ?_, ?_,
     fun i => hΦ0 (τ i), ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    exact pointedGHConverges_comp_of_metricSpace_eq
+  · exact pointedGHConverges_comp_of_metricSpace_eq
       (fun i => riemMetricSpace_aligned_eq (g (φ i)) (hmetric (φ i))) (hν.comp hτ) hGH
   · change (0 : EuclideanSpace ℝ (Fin n)) ∈ (ψ none).source
     rw [hψsrc none]
@@ -144,10 +143,10 @@ theorem exists_finite_limit_chart_data
     refine ⟨isOpen_ball, convex_ball _ _, ?_, fun i => ?_⟩
     · change (ψ a).source ⊆ _
       rw [hψsrc a]
-      exact ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
+      exact _root_.Metric.ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
     · change _ ⊆ (Φ a (τ i)).source
       rw [hΦsrc a (τ i)]
-      exact ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
+      exact _root_.Metric.ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
   · intro a c L hL hLsub
     have hLsub' : L ⊆ ((ψ a).trans (ψ c).symm).source := by
       rw [← (carrierChartParam_trans_symm 𝒜 (ψ a) (ψ c) a c (κ a) (κ c) (hchart a) (hchart c)
@@ -180,7 +179,7 @@ theorem exists_finite_limit_chart_data
       exact hLsrc hu
     have hLcb : ∀ u ∈ L,
         u ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (rad (a.elim 0 Prod.fst) / 8) :=
-      fun u hu => closedBall_subset_closedBall (by linarith [hrad (a.elim 0 Prod.fst)])
+      fun u hu => _root_.Metric.closedBall_subset_closedBall (by linarith [hrad (a.elim 0 Prod.fst)])
         (ball_subset_closedBall (hLball u hu))
     refine ⟨?_, ?_⟩
     · filter_upwards [hcap] with i hi

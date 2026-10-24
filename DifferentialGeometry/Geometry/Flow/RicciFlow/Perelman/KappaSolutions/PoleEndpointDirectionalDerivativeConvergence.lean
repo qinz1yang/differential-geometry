@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.IntrinsicLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointSemiconcavity
+import DifferentialGeometry.Geometry.Metric.Defs
 
 noncomputable section
 

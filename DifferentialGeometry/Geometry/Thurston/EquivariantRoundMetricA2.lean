@@ -1,6 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.EquivariantRoundMetricA3
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
 
 set_option autoImplicit false
 

@@ -10,8 +10,8 @@ import DifferentialGeometry.Analysis.Sobolev.Solutions.SobolevToCinftyRep
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness
@@ -68,6 +68,8 @@ import DifferentialGeometry.Topology.Morse.HalfSpaceModel
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Geometry.Operator.Cylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 
 set_option autoImplicit false
 noncomputable section
@@ -140,9 +142,6 @@ def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric IC Cylinder :
     (fun y : Cylinder => hornHeightProfile delta y.2)
     ((contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd)
 
-theorem finrank_cylinder_model : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by
-  simp
-
 theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Cylinder) :
     metricScalarAt (conformalCylinderMetric delta) x =
       Real.exp (2 * delta * x.2) * (1 - 2 * delta ^ 2) := by
@@ -169,7 +168,7 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Cylinder) :
       (hf := contDiff_hornHeightProfile delta) x, deriv_hornHeightProfile delta]
     ring
   rw [conformalCylinderMetric,
-    metricScalarAt_conformalMetric_three _ _ _ finrank_cylinder_model x,
+    metricScalarAt_conformalMetric_three _ _ _ Topology.ThreeManifold.GraphManifold.finrank_neckSpace x,
     metricScalarAt_roundCylinderModel_eq_one x, hlap, hgrad]
   simp only [hornHeightProfile]
   ring_nf

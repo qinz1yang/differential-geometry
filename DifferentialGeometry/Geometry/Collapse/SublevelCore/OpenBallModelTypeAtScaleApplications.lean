@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

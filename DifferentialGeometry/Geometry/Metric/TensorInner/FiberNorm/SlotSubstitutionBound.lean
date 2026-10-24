@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 open DifferentialGeometry.Geometry.Connection
 

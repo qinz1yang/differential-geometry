@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem hUSCtop_extendAt_CXJF2 (Hb : RetainedCoreHistory.{u})
+theorem hUSCtop_extendAt (Hb : RetainedCoreHistory.{u})
     (hend : Hb.time (Fin.last Hb.eventCount) = Hb.horizon) {sb : ℝ}
     (Gb : (Hb.stage (Fin.last Hb.eventCount)).IncomingSlab (Hb.time (Fin.last Hb.eventCount)) sb)
     (hG : Gb.flow.base.metric (Hb.time (Fin.last Hb.eventCount)) =
@@ -34,12 +34,12 @@ theorem hUSCtop_extendAt_CXJF2 (Hb : RetainedCoreHistory.{u})
   intro hσ _ p q X' hX
   have hσt : (σ : ℝ) = tb := hσ
   have hlo : (Hb.time (Fin.last Hb.eventCount) + tb) / 2 < (σ : ℝ) := by rw [hσt]; linarith
-  obtain ⟨s₁, -, hs₁, hnear⟩ := edist_lt_near_left_P6L4 Gb.flow Gb.equation hlo
+  obtain ⟨s₁, -, hs₁, hnear⟩ := edist_lt_near_left Gb.flow Gb.equation hlo
     (fun r hr => ⟨lt_of_lt_of_le (by linarith) hr.1, lt_of_le_of_lt (hσt ▸ hr.2) hts⟩)
     p q hX
   exact ⟨s₁, hs₁, hnear⟩
 
-theorem exists_extendAt_ceiling_CXJF2 :
+theorem exists_extendAt_ceiling :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
@@ -152,13 +152,13 @@ theorem exists_extendAt_ceiling_CXJF2 :
             Gb hG hat hts).toHistory.activeStage_mono hav)
             ((Hb.extendAt hend Gb hG hat hts).toHistory.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, h⟩ := exists_top_ceiling_CXJF2.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := exists_top_ceiling.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 Hb hend sb Gb hG tb hat hts Tn aSeed a σ haT pT
     r hsmall hclock seedTrace a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ haL hdepth hRa z
     hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
   exact h hC2 (Hb.extendAt hend Gb hG hat hts) haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR
-    hgood hQb hstep haS haσ (hUSCtop_extendAt_CXJF2 Hb hend Gb hG hat hts _) haL hdepth hRa hz A hℓ
+    hgood hQb hstep haS haσ (hUSCtop_extendAt Hb hend Gb hG hat hts _) haL hdepth hRa hz A hℓ
     hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
 import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 
 noncomputable section
 

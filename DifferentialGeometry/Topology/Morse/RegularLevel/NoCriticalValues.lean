@@ -4,8 +4,8 @@ import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Manifold Set
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Manifold Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Analysis.ODE
 
 noncomputable section

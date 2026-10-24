@@ -53,11 +53,11 @@ private theorem image_vertical_radial_level {E M : Type*}
   simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
   cases b <;> simp [Prod.smul_mk, smul_eq_mul, neg_div]
 
-theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
+theorem SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
     ∃ (P V X Y : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (H : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (c : ℝ)
       (C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3)))

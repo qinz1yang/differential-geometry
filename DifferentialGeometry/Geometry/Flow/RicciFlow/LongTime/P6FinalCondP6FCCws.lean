@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cws_uniform_of_diagonal_final_P6FC :
+theorem cap_window_scalar_lower_bound_of_diagonal_choice :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -80,7 +80,7 @@ theorem cws_uniform_of_diagonal_final_P6FC :
           (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ →
         c * ((recordsK n i hi).static b).neck.scale ≤ (G n).flow.scalar (t n) z) := by
   obtain ⟨c, hc, hB⟩ :=
-    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
+    RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   refine ⟨c, hc, fun C => ?_⟩
   have hθ0 : ∀ n : ℕ, 0 < 1 - 1 / ((n : ℝ) + 2) := fun n => by
     have : (1 : ℝ) / ((n : ℝ) + 2) < 1 := by
@@ -105,8 +105,7 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     fun n => ⟨lt_min (hζ n) (by positivity), min_le_right _ _⟩,
     fun n => ⟨lt_min (hδ n) (by positivity), min_le_right _ _⟩,
     fun n => le_max_right _ _, fun n => le_max_right _ _, ?_, ?_⟩
-  ·
-    intro K j t hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hbirth
+  · intro K j t hjt htj Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hbirth
       hbirthA n i hi hl z A b x hx hxn hage
     set q := ((recordsK n i hi).static b).neck.scale with hqdef
     have hq : 0 < q := ((recordsK n i hi).static b).neck.scale_pos
@@ -116,12 +115,12 @@ theorem cws_uniform_of_diagonal_final_P6FC :
       hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-      fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
+      fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
         (hslabK n j' (hj'.trans_le (Fin.le_last _)))
     have hcur : ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore C (max (Q n) 1)
         (t n) :=
       ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono (htj n).le
-        (derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
+        (derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
           (hslabK n (j n) (Fin.castSucc_lt_last (j n))))
     have hbirth' : max (Q n) 1 ≤ Cb n * q :=
       (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
@@ -132,10 +131,9 @@ theorem cws_uniform_of_diagonal_final_P6FC :
       (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
       ((K n).event_initial (j n)) hder (t n) (hjt n) (htj n) hcur i hi hl z A b x hx hage hxn
       hbirth' (hbirthA n i hi b)
-    exact scalar_ge_of_age_factor_P6SN hc hq hage0
+    exact scalar_ge_of_age_factor hc hq hage0
       (lt_of_le_of_lt hqage (hθ1 n)) hmain
-  ·
-    intro K t htl htK G hG Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hderF
+  · intro K t htl htK G hG Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hderF
       hbirth hbirthA n i hi hl z A b x hx hxn hage
     set q := ((recordsK n i hi).static b).neck.scale with hqdef
     have hq : 0 < q := ((recordsK n i hi).static b).neck.scale_pos
@@ -146,10 +144,10 @@ theorem cws_uniform_of_diagonal_final_P6FC :
       hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (Fin.last (K n).eventCount) :=
-      fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _) (hslabK n j' hj')
+      fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hslabK n j' hj')
     have hcur : (G n).DerivativeBoundBefore C (max (Q n) 1) (t n) :=
       (G n).derivativeBoundBefore_mono (htK n).le
-        (derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _) (hderF n))
+        (derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hderF n))
     have hGi : (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
         (K n).initialMetric (Fin.last (K n).eventCount) := by
       rw [hG n]
@@ -162,10 +160,10 @@ theorem cws_uniform_of_diagonal_final_P6FC :
       (1 - 1 / ((n : ℝ) + 2)) hqcan le_rfl (fun x => (hHI n x).1) (fun x => (hHI n x).2)
       (Fin.last (K n).eventCount) (K n).horizon (G n) hGi hder (t n) (htl n) (htK n) hcur i hi hl
       z A b x hx hage hxn hbirth' (hbirthA n i hi b)
-    exact scalar_ge_of_age_factor_P6SN hc hq hage0
+    exact scalar_ge_of_age_factor hc hq hage0
       (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-theorem hnotK_final_of_capWindowScalar_P6FC {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+theorem hnotK_of_capWindowScalar {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
       ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -215,7 +213,7 @@ theorem hnotK_final_of_capWindowScalar_P6FC {K : ℕ → RetainedCoreHistory.{u}
   rw [hRn n] at h2
   exact absurd h1 (not_le.mpr h2)
 
-theorem hnotK_of_diagonal_cws_final_P6FC :
+theorem no_cap_window_bad_point_of_diagonal_scalar_lower_bound :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -259,13 +257,13 @@ theorem hnotK_of_diagonal_cws_final_P6FC :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (K n).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal_final_P6FC.{u}
+  obtain ⟨c, hc, hall⟩ := cap_window_scalar_lower_bound_of_diagonal_choice.{u}
   refine ⟨c, hc, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, -, hdiagF⟩ := hall C
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, ?_⟩
   intro K t htl htK G hG Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hslabK hderF
     hbirth hbirthA yG R hRn' hsepF
-  exact hnotK_final_of_capWindowScalar_P6FC recordsK hRn'
+  exact hnotK_of_capWindowScalar recordsK hRn'
     (hdiagF htl htK hG recordsF hHI hcanK hδF hacc hrad hord hslabK hderF hbirth hbirthA) hsepF
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

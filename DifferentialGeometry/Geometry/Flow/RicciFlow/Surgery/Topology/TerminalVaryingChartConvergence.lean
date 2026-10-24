@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restricti
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
 
 noncomputable section
 
@@ -44,28 +46,19 @@ theorem TerminalLimitMetric.eventually_metricDerivNorm_source_on_compact
     ∀ᶠ t in 𝓝[<] s, ∀ j ≤ p, ∀ x ∈ K,
       metricDerivNorm j ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
         L.metric ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x < ε := by
-  let _ : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
-  obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
-  obtain ⟨δ, hδ, hδ1, hδdim, hδbound⟩ :=
-    exists_metric_reference_change_delta (E := ThreeSpace) p (half_pos hε)
-  have hpoint (j : Fin (p + 1)) : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K',
-      metricDerivNorm j ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+  refine eventually_metricDerivNorm_self_of_tendsto
+    (g := fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+    (gInf := L.metric) (s := s) p ?_ hK ε hε
+  intro K hK δ hδ
+  have hpoint (j : Fin (p + 1)) : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
+      metricDerivNorm j.val ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
         L.metric L.metric x < δ := by
-    obtain ⟨d, hd, hb⟩ := L.converges K' hK' j δ hδ
-    have htime : ∀ᶠ t in 𝓝[<] s, t ∈ Ioo d s := Ioo_mem_nhdsLT hd.2
-    exact htime.mono fun t ht => hb t ht
+    obtain ⟨d, hd, hb⟩ := L.converges K hK j.val δ hδ
+    filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht x hx
+    exact hb t ht x hx
   have hall := eventually_all.mpr hpoint
-  filter_upwards [hall] with t ht
-  intro j hj x hx
-  let gt := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
-  have hbound := metric_deriv_norm_reference_change_le (I := ThreeModel)
-    (u := interior K') isOpen_interior L.metric gt L.metric p hδ.le hδ1.le hδdim hδbound
-    (by intro y _ k _; rw [metricDerivNorm_self]; exact hδ.le)
-    (by intro y hy k hk; exact (ht ⟨k, Nat.lt_succ_of_le hk⟩ y (interior_subset hy)).le)
-    x (hKK' hx) j hj
-  rw [metricDerivNorm_symm] at hbound
-  exact hbound.trans_lt (by linarith)
+  filter_upwards [hall] with t ht j hj x hx
+  exact ht ⟨j, Nat.lt_succ_of_le hj⟩ x hx
 
 theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -96,59 +89,31 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
         (scaleMetric (Q n) (hQ n)
           (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))) gRef < ε := by
   intro gSource hequiv hjets ε hε
-  let _ : SigmaCompactSpace X :=
-    (Φ 0).toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-  have hQmax0 : 0 ≤ Qmax := by
-    obtain ⟨n, hn⟩ := hQmax.exists
-    exact (hQ n).le.trans hn
-  obtain ⟨D, hD, hcompare⟩ :=
-    exists_uniform_metric_deriv_norm_reference_bound (I := I) (M := X) p hC hB
-  let α : ℝ := ε / (2 * ((Qmax + 1) * (D + 1) * ((p : ℝ) + 1)))
-  have hα : 0 < α := by dsimp [α]; positivity
-  have hsmall : Qmax * (D * (((p : ℝ) + 1) * α)) ≤ ε / 2 := by
-    calc
-      Qmax * (D * (((p : ℝ) + 1) * α)) =
-          (Qmax * D) * (((p : ℝ) + 1) * α) := by ring
-      _ ≤ ((Qmax + 1) * (D + 1)) * (((p : ℝ) + 1) * α) :=
-        mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
-      _ = ε / 2 := by dsimp [α]; field_simp
-  have herr := hτ.eventually (L.eventually_metricDerivNorm_source_on_compact hK p hα)
-  filter_upwards [hequiv, hjets, himage, hQmax, herr] with n he hjetn hi hq hn
-  let gt := (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-  let gTerm := Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n)
-  have hnorm : ∀ j ≤ p, ∀ x ∈ T,
-      metricDerivNorm j (gSource n) gTerm (gSource n) x < α := by
-    let _ : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
-    let _ : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
-    let _ : IsManifold ThreeModel 1 (V n) := IsManifold.of_le (n := ∞) (by decide)
-    let _ : IsManifold ThreeModel 2 (V n) := IsManifold.of_le (n := ∞) (by decide)
-    intro j hj x hx
-    change metricDerivNorm j
-      (Diffeomorph.pullbackMetricCross (gt.restrictOpen (V n)) (Φ n))
-      (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))
-      (Diffeomorph.pullbackMetricCross (gt.restrictOpen (V n)) (Φ n)) x < α
-    rw [metricDerivNorm_pullbackCross, metricDerivNorm_restrictOpen]
-    exact hn j hj (Φ n x).1 (hi x hx)
-  apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2) (half_pos hε).le ?_)
-    (by linarith)
-  intro j hj x hx
-  rw [metricDerivNorm_scaleMetric_both_left]
-  have hsum : (∑ k ∈ Finset.range (p + 1),
-      metricDerivNorm k (gSource n) gTerm (gSource n) x) ≤ ((p : ℝ) + 1) * α := by
-    calc
-      _ ≤ ∑ _k ∈ Finset.range (p + 1), α := Finset.sum_le_sum fun k hk =>
-        (hnorm k (Nat.le_of_lt_succ (Finset.mem_range.mp hk)) x hx).le
-      _ = _ := by simp
-  have hbound := hcompare (U n) (hU n) (gSource n) gRef he
-    (fun y hy k hk1 hkp => hjetn y hy k hk1 hkp) (gSource n) gTerm j hj x (hTU n hx)
-  calc
-    Q n * metricDerivNorm j (gSource n) gTerm gRef x ≤
-        Q n * (D * (((p : ℝ) + 1) * α)) :=
-      mul_le_mul_of_nonneg_left
-        (hbound.trans (mul_le_mul_of_nonneg_left hsum hD)) (hQ n).le
-    _ ≤ Qmax * (D * (((p : ℝ) + 1) * α)) :=
-      mul_le_mul_of_nonneg_right hq (by positivity)
-    _ ≤ ε / 2 := hsmall
+  let : SigmaCompactSpace X := (Φ 0).toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+  let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
+  let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+    fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+  let : LocallyCompactSpace G.terminalRegularOpen :=
+    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+  obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
+  have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
+      metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by
+    intro δ hδ
+    have hpoint (j : Fin (p + 1)) : ∀ᶠ n in atTop, ∀ y ∈ K',
+        metricDerivNorm j.val (gSeq n) L.metric L.metric y < δ := by
+      obtain ⟨d, hd, hb⟩ := L.converges K' hK' j.val δ hδ
+      filter_upwards [hτ.eventually (Ioo_mem_nhdsLT hd.2)] with n hn
+      intro y hy
+      exact hb (τ n) hn y hy
+    filter_upwards [eventually_all.mpr hpoint] with n hn
+    intro j hj y hy
+    exact hn ⟨j, Nat.lt_succ_of_le hj⟩ y hy
+  have himage' : ∀ᶠ n in atTop, ∀ x ∈ T, (Φ n x).1 ∈ interior K' := by
+    filter_upwards [himage] with n hn x hx
+    exact hKK' (hn x hx)
+  exact eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
+    (I := I) hK' p gSeq L.metric hconv V Φ T U hU hTU himage'
+    gSource (fun n => rfl) gRef hC hB hQ hQmax hequiv hjets ε hε
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

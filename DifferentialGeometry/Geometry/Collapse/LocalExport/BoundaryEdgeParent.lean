@@ -22,10 +22,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem finrank_range_prod_eq_two_BAUGD {V H : Type*} [AddCommGroup V] [Module ℝ V]
+theorem finrank_range_prod_eq_two {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup H] [Module ℝ H] (L : V →ₗ[ℝ] H) (ℓ : V →ₗ[ℝ] ℝ) (μ' : H →ₗ[ℝ] ℝ)
     (h1 : Module.finrank ℝ (LinearMap.range L) = 1)
     (hs : Function.Surjective (fun v => (μ' (L v), ℓ v))) :
@@ -61,7 +61,7 @@ theorem finrank_range_prod_eq_two_BAUGD {V H : Type*} [AddCommGroup V] [Module �
     omega
   omega
 
-theorem mvfderiv_pair_BAUGD {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {T : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T x)
@@ -82,51 +82,51 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem stageMap_contMDiff_BAUGD (st : Fin 3) :
+theorem stageMap_contMDiff (st : Fin 3) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       (C.toChain.stageMap st) :=
-  ((actualSlotsV2_BAUGD S).stageProj st).contDiff.comp_contMDiff (C.stage_smooth_BAUGD 3)
+  ((actualSlots S).stageProj st).contDiff.comp_contMDiff (C.stage_smooth 3)
 
-theorem heightRatio_contMDiff_BAUGD :
+theorem heightRatio_contMDiff :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.heightRatio := by
-  have hE := C.stage_smooth_BAUGD 3
+  have hE := C.stage_smooth 3
   have hh : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.height :=
     ((EuclideanSpace.proj (0 : Fin 2)).contDiff.comp
-      (blockVectorCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
-        (Sum.inl S.edgeTag_BAUGA)).contDiff).comp_contMDiff hE
+      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+        (Sum.inl S.edgeTag)).contDiff).comp_contMDiff hE
   have hs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.scale :=
-    S.scaleMarker_BIF.contDiff.comp_contMDiff hE
-  exact hh.div₀ hs fun p => (C.scale_pos_BAUGD p).2.2.ne'
+    S.scaleMarker.contDiff.comp_contMDiff hE
+  exact hh.div₀ hs fun p => (C.scale_pos p).2.2.ne'
 
-theorem edgePairRank_eq_two_of_surjective_BAUGD (p : W.Carrier)
-    (hrk : C.toChain.stageRank_BIFc 1 p = 1)
-    (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+theorem edgePairRank_eq_two_of_surjective (p : W.Carrier)
+    (hrk : C.toChain.stageRank 1 p = 1)
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
     (hsurj : Function.Surjective (fun v : TangentSpace W.model p =>
       (mvfderiv W.model (fun z => ℓ (C.toChain.stageMap 1 z)) p v,
         mvfderiv W.model C.toChain.heightRatio p v))) :
-    C.toChain.edgePairRank_BIFc p = 2 := by
+    C.toChain.edgePairRank p = 2 := by
   have hf : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
       (C.toChain.stageMap 1) p :=
-    (C.stageMap_contMDiff_BAUGD 1 p).mdifferentiableAt (by simp)
+    (C.stageMap_contMDiff 1 p).mdifferentiableAt (by simp)
   have hT : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
-    (C.heightRatio_contMDiff_BAUGD p).mdifferentiableAt (by simp)
+    (C.heightRatio_contMDiff p).mdifferentiableAt (by simp)
   have hpair : (mvfderiv W.model
       (fun q => (C.toChain.stageMap 1 q, C.toChain.heightRatio q)) p :
         TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ) =
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) × ℝ) =
       (mvfderiv W.model (C.toChain.stageMap 1) p).prod
         (mvfderiv W.model C.toChain.heightRatio p) :=
-    ContinuousLinearMap.ext fun v => mvfderiv_pair_BAUGD hf hT v
+    ContinuousLinearMap.ext fun v => mvfderiv_pair hf hT v
   have hsurj' : Function.Surjective (fun v : TangentSpace W.model p =>
-      ((ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)
+      ((ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)
         ((mvfderiv W.model (C.toChain.stageMap 1) p : TangentSpace W.model p →ₗ[ℝ]
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) v),
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) v),
         (mvfderiv W.model C.toChain.heightRatio p : TangentSpace W.model p →ₗ[ℝ] ℝ) v)) := by
     intro y
     obtain ⟨v, hv⟩ := hsurj y
@@ -138,44 +138,44 @@ theorem edgePairRank_eq_two_of_surjective_BAUGD (p : W.Carrier)
   have hrk' : Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap 1) p :
           TangentSpace W.model p →L[ℝ]
-            BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
         TangentSpace W.model p →ₗ[ℝ]
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) = 1 := hrk
-  have key := finrank_range_prod_eq_two_BAUGD _ _ _ hrk' hsurj'
+          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) = 1 := hrk
+  have key := finrank_range_prod_eq_two _ _ _ hrk' hsurj'
   have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ =>
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) × ℝ =>
     Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ))) hpair
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) × ℝ))) hpair
   rw [ContinuousLinearMap.coe_prod] at hc
   exact hc.trans key
 
-def edgeParentOfRim_BAUGD
+def edgeParentOfRim
     (source : Fin 3 → Set W.Carrier)
-    (base : Fin 3 → Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
+    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
     (U : Set W.Carrier) (hU : IsOpen U)
     (hcut : source 1 = U ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ})
     (hsub : U ⊆ C.toChain.stageMap 1 ⁻¹' base 1)
-    (hrk : ∀ p ∈ U, C.toChain.stageRank_BIFc 1 p = 1)
+    (hrk : ∀ p ∈ U, C.toChain.stageRank 1 p = 1)
     (hrim : ∀ p ∈ U, C.toChain.heightRatio p = 4 * Δ →
-      ∃ ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ,
+      ∃ ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
         Function.Surjective (fun v : TangentSpace W.model p =>
           (mvfderiv W.model (fun z => ℓ (C.toChain.stageMap 1 z)) p v,
             mvfderiv W.model C.toChain.heightRatio p v))) :
-    BoundaryEdgeParent_BIFc C.toChain source base where
+    BoundaryEdgeParent C.toChain source base where
   edgeParent := U
   isOpen_edgeParent := hU
   edgeParent_cut := hcut
   edgeParent_subset := hsub
   edgeParent_smooth := fun p _ =>
-    ⟨C.stageMap_contMDiff_BAUGD 1 p, C.heightRatio_contMDiff_BAUGD p⟩
+    ⟨C.stageMap_contMDiff 1 p, C.heightRatio_contMDiff p⟩
   edgeParent_rank := hrk
   edgeParent_rank_two := fun p hp hT => by
     obtain ⟨ℓ, hℓ⟩ := hrim p hp hT
-    exact C.edgePairRank_eq_two_of_surjective_BAUGD p (hrk p hp) ℓ hℓ
+    exact C.edgePairRank_eq_two_of_surjective p (hrk p hp) ℓ hℓ
 
-theorem nonempty_edgeParent_empty_BAUGD :
-    Nonempty (BoundaryEdgeParent_BIFc C.toChain (fun _ => ∅) (fun _ => ∅)) :=
-  ⟨C.edgeParentOfRim_BAUGD _ _ ∅ isOpen_empty (Set.empty_inter _).symm
+theorem nonempty_edgeParent_empty :
+    Nonempty (BoundaryEdgeParent C.toChain (fun _ => ∅) (fun _ => ∅)) :=
+  ⟨C.edgeParentOfRim _ _ ∅ isOpen_empty (Set.empty_inter _).symm
     (Set.empty_subset _) (fun _ hp => hp.elim) (fun _ hp _ => hp.elim)⟩
 
 end BoundaryGaf02ChainE

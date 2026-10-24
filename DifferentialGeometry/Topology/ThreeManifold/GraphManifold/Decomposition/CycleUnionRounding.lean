@@ -16,10 +16,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsR_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsR : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothR_ASMCYC3 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothR : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 def rimClosedBox : Set (ℝ × ℝ) := {v | |v.1| ≤ 1 ∧ |v.2| ≤ 1}
@@ -162,8 +162,7 @@ theorem mem_interior_region_of_roundedFunction_neg {y : W.Carrier} (hyd : y ∈ 
       by_contra hy
       exact (not_le.mpr hψ) (standardRimRounding_nonpos_of _ (Or.inl (not_lt.mp hy)))
     exact D.rimQuadrant_subset_interior_region h b ⟨p, ⟨hp, hx, hy⟩, rfl⟩
-  ·
-    let O : Set W.Carrier := {z | ∃ hz : z ∈ D.circ.domain, D.circ.rounding (D.circ.proj ⟨z, hz⟩) < 0}
+  · let O : Set W.Carrier := {z | ∃ hz : z ∈ D.circ.domain, D.circ.rounding (D.circ.proj ⟨z, hz⟩) < 0}
     have hO : IsOpen O := by
       have hcont : Continuous fun z : D.circ.domain => D.circ.rounding (D.circ.proj z) :=
         D.circ.rounding_smooth.continuous.comp D.circ.proj.continuous

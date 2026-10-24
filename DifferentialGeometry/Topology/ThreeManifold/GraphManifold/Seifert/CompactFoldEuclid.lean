@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -190,8 +191,6 @@ theorem radTwo_add_radThree : σ.radTwo + σ.radThree = Real.sin σ.θ₁ := by
   unfold radTwo radThree
   ring
 
-theorem norm_exp_mul_I (θ : ℝ) : ‖exp (θ * I)‖ = 1 := norm_exp_ofReal_mul_I θ
-
 theorem conj_exp_mul_I (θ : ℝ) : conj (exp (θ * I)) = exp (-(θ * I)) := by
   rw [← Complex.exp_conj]
   congr 1
@@ -216,7 +215,7 @@ theorem vertexTwo_sub_vertexOne :
     ring
 
 theorem norm_vertexOne : ‖σ.vertexOne‖ = Real.sin σ.θ₂ := by
-  rw [vertexOne, norm_mul, norm_exp_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+  rw [vertexOne, norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos σ.sin_θ₂_pos]
 
 theorem norm_vertexTwo : ‖σ.vertexTwo‖ = Real.sin σ.θ₁ := by
@@ -224,7 +223,7 @@ theorem norm_vertexTwo : ‖σ.vertexTwo‖ = Real.sin σ.θ₁ := by
 
 theorem norm_vertexOne_sub_vertexTwo : ‖σ.vertexOne - σ.vertexTwo‖ = Real.sin σ.θ₃ := by
   rw [← norm_neg, neg_sub, vertexTwo_sub_vertexOne, norm_mul,
-    show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_mul_I,
+    show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I,
     mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos σ.sin_θ₃_pos]
 
 def rotOne (z : ℂ) : ℂ := -(exp (-((σ.θ₃ : ℂ) * I)) * (z - σ.vertexOne))
@@ -437,14 +436,14 @@ theorem norm_refl_sub (i : Fin 3) (z w : ℂ) (hw : σ.wallSide i w = 0) :
   · change exp (2 * (σ.θ₃ : ℂ) * I) * conj w = w at hfix
     change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z - w‖ = _
     conv_lhs => rw [← hfix, ← mul_sub, ← map_sub, norm_mul, Complex.norm_conj]
-    rw [show 2 * (σ.θ₃ : ℂ) * I = ((2 * σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_mul_I,
+    rw [show 2 * (σ.θ₃ : ℂ) * I = ((2 * σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I,
       one_mul]
   · change σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (w - σ.vertexTwo) = w at hfix
     change ‖σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo) - w‖ = _
     conv_lhs => rw [← hfix]
     rw [add_sub_add_left_eq_sub, ← mul_sub, ← map_sub, norm_mul, Complex.norm_conj,
       show -(2 * (σ.θ₂ : ℂ) * I) = ((-(2 * σ.θ₂) : ℝ) : ℂ) * I by push_cast; ring,
-      norm_exp_mul_I, one_mul]
+      norm_exp_ofReal_mul_I, one_mul]
     congr 1
     ring
 
@@ -570,7 +569,7 @@ theorem canon_add_canon_one_three {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ�
   have hs := σ.radOne_add_radThree
   set ζ := exp (-((σ.θ₃ : ℂ) * I)) * z with hζ
   have hu : ‖exp (-((σ.θ₃ : ℂ) * I))‖ = 1 := by
-    rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_mul_I]
+    rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I]
   have hnz : ‖ζ‖ = ‖z‖ := by rw [hζ, norm_mul, hu, one_mul]
   have hv : exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
     rw [vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
@@ -590,7 +589,7 @@ theorem canon_add_canon_one_two {z : ℂ} (h1 : 0 < ‖z - σ.vertexTwo‖ + (σ
     (h2 : 0 < ‖z - σ.vertexOne‖ + (Real.sin σ.θ₃ - (σ.rotTwo z).re)) :
     σ.canon 0 z + σ.canon 1 z = σ.wallSide 2 z ^ 2 * σ.cofOneTwo z := by
   have hs := σ.radOne_add_radTwo
-  have hu : ‖exp ((σ.θ₂ : ℂ) * I)‖ = 1 := norm_exp_mul_I _
+  have hu : ‖exp ((σ.θ₂ : ℂ) * I)‖ = 1 := norm_exp_ofReal_mul_I _
   have hn2 : ‖σ.rotTwo z‖ = ‖z - σ.vertexTwo‖ := by rw [rotTwo, norm_neg, norm_mul, hu, one_mul]
   have hn1 : ‖σ.rotTwo z - (Real.sin σ.θ₃ : ℂ)‖ = ‖z - σ.vertexOne‖ := by
     have : σ.rotTwo z - (Real.sin σ.θ₃ : ℂ) = -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexOne)) := by
@@ -665,8 +664,6 @@ theorem bary_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
   refine ⟨div_nonneg (hz 0) (by positivity), div_nonneg (hz 1) (by positivity),
     div_nonneg (hz 2) (by positivity)⟩
 
-theorem sin_le_one_aux (θ : ℝ) : Real.sin θ ≤ 1 := Real.sin_le_one θ
-
 theorem norm_le_one_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ ≤ 1 := by
   obtain ⟨b1, b2, b3⟩ := σ.bary_nonneg hz
   have hs := σ.bary_sum z
@@ -678,7 +675,7 @@ theorem norm_le_one_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ ≤ 1 :=
           Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg b1,
           abs_of_nonneg b2]
     _ ≤ 1 := by
-        nlinarith [sin_le_one_aux σ.θ₁, sin_le_one_aux σ.θ₂]
+        nlinarith [Real.sin_le_one σ.θ₁, Real.sin_le_one σ.θ₂]
 
 theorem sub_vertexOne_eq_bary (z : ℂ) : z - σ.vertexOne =
     (σ.baryTwo z : ℂ) * (σ.vertexTwo - σ.vertexOne) + (σ.baryThree z : ℂ) * (0 - σ.vertexOne) := by
@@ -713,7 +710,7 @@ theorem norm_sub_vertexOne_le {z : ℂ} (hz : z ∈ σ.triangle) : ‖z - σ.ver
           norm_vertexOne_sub_vertexTwo, zero_sub, norm_neg, norm_vertexOne, Complex.norm_real,
           Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg b2,
           abs_of_nonneg b3]
-    _ ≤ 1 := by nlinarith [sin_le_one_aux σ.θ₃, sin_le_one_aux σ.θ₂]
+    _ ≤ 1 := by nlinarith [Real.sin_le_one σ.θ₃, Real.sin_le_one σ.θ₂]
 
 theorem norm_sub_vertexTwo_le {z : ℂ} (hz : z ∈ σ.triangle) : ‖z - σ.vertexTwo‖ ≤ 1 := by
   obtain ⟨b1, b2, b3⟩ := σ.bary_nonneg hz
@@ -725,7 +722,7 @@ theorem norm_sub_vertexTwo_le {z : ℂ} (hz : z ∈ σ.triangle) : ‖z - σ.ver
         rw [norm_mul, norm_mul, norm_vertexOne_sub_vertexTwo, zero_sub, norm_neg, norm_vertexTwo,
           Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
           abs_of_nonneg b1, abs_of_nonneg b3]
-    _ ≤ 1 := by nlinarith [sin_le_one_aux σ.θ₃, sin_le_one_aux σ.θ₁]
+    _ ≤ 1 := by nlinarith [Real.sin_le_one σ.θ₃, Real.sin_le_one σ.θ₁]
 
 theorem re_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re ∧ z.re ≤ Real.sin σ.θ₁ := by
   obtain ⟨b1, b2, b3⟩ := σ.bary_nonneg hz

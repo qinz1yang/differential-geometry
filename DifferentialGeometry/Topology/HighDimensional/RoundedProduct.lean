@@ -4,11 +4,12 @@ import DifferentialGeometry.Topology.Double.Rounded.RoundedDisk
 import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnected
 import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
 import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 namespace DifferentialGeometry.Topology
 
 open Set Metric _root_.Topology
-open scoped Manifold ContDiff ContinuousMap
+open scoped _root_.Manifold ContDiff ContinuousMap
 
 theorem poincare_smooth_of_five_le {m : ℕ} (h5 : 5 ≤ m + 1) {M : Type*}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -17,7 +18,7 @@ theorem poincare_smooth_of_five_le {m : ℕ} (h5 : 5 ≤ m + 1) {M : Type*}
     Nonempty (M ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (m + 2))) 1) := by
   obtain ⟨p⟩ := exists_smoothSpherePuncture (by omega : 3 ≤ m + 1) e
   have : SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) :=
-    simplyConnectedSpace_sphere (by omega : 2 ≤ m)
+    simplyConnectedSpace_sphere_of_two_le (by omega : 2 ≤ m)
   have hzero : IsPathConnected (p.g ⁻¹' {0}) :=
     isPathConnected_iff_pathConnectedSpace.mpr p.levelHomeomorph.symm.pathConnectedSpace
   obtain ⟨η₀, hη₀, Ψ₀, hΨ₀, -⟩ :=

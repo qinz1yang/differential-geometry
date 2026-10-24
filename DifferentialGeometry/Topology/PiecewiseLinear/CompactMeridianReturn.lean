@@ -13,27 +13,27 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_admissible_bigon_of_returning_meridian_arc
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34CompactSimplexIndex K 3)
-    (e : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1})
+    (s : CompactSimplexIndex K 3)
+    (e : {e : CompactEdgeIndex K K' // Incident e.1 s.1})
     {B : Set E3} {η : ℝ → E3} (hη : IsPLHomeomorphOn η (Icc 0 1) B)
     (hB : B ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
     (hends : ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e.1)
-    (hmeet : B ∩ (⋃ i : {i : Section34CompactEdgeIndex K K' // Section34Incident i.1 s.1},
+    (hmeet : B ∩ (⋃ i : {i : CompactEdgeIndex K K' // Incident i.1 s.1},
       section34CompactSplitDiskImage srcBd f₁ i.1) = {η 0, η 1}) :
-    ∃ t : Section34CompactSimplexIndex K 3,
-      Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    ∃ t : CompactSimplexIndex K 3,
+      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
         (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
         (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
   have hf₁ := hgraph.2.1
@@ -41,7 +41,7 @@ theorem exists_admissible_bigon_of_returning_meridian_arc
     apply Subset.antisymm
     · rintro x ⟨hxB, hxE⟩
       obtain ⟨d, hxd⟩ := mem_iUnion.mp hxE
-      have hinc : Section34Incident d.1 s.1 := by
+      have hinc : Incident d.1 s.1 := by
         by_contra hd
         exact Set.disjoint_left.mp
           (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s d hd)

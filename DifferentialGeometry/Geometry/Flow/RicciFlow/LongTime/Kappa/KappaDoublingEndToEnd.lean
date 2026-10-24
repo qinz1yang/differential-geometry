@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockDataBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNrDoubling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2ESeedScale
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,25 +20,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nrDoubling_of_lookahead_C11ND {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem nrDoubling_of_lookahead {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
+    (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (T.toChain.observation n).parameters.neckRadius t)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < q.neckRadius t)
     (hlook : ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j →
       (T.block j).radius ≤ C' * (T.lookahead j).rNext) :
     ∃ C' T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → q.neckRadius (3 * t / 4) ≤ C' * q.neckRadius t :=
-  nrDoubling_of_blockRatio_three_C11ND hanti hpos (nrBlockRatio_of_lookahead_C11ND T q hobs hlook)
+  nrDoubling_of_blockRatio_three hanti hpos (nrBlockRatio_of_lookahead T q hobs hlook)
 
-theorem exists_pre841Data_of_retention_blockRadius_C11ND (P : OrientedThreeStage.{u})
+theorem exists_pre841Data_of_retention_blockRadius (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       ((∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j → rad j ≤ C' * rad (j + 1)) →
-      ∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
+      ∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
       N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
@@ -80,9 +82,9 @@ theorem exists_pre841Data_of_retention_blockRadius_C11ND (P : OrientedThreeStage
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU, hbridge⟩ :=
-    exists_blockData_nrBridge_C11ND P g
+    exists_blockData_nrBridge P g
   refine ⟨F, N, rad, hbridge, fun hrat => ?_⟩
   intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hRle
@@ -92,10 +94,10 @@ theorem exists_pre841Data_of_retention_blockRadius_C11ND (P : OrientedThreeStage
     refine ⟨C', k₀, fun k hk => ?_⟩
     rw [hbridge k, hbridge (k + 1)]
     exact h (k + 1) (by omega)
-  exact nonempty_pre841Data_of_retention_seedScale_C11V5 N rad Df εf cap mf hrad hnr1 hev hdomK3
+  exact nonempty_pre841Data_of_retention_seedScale N rad Df εf cap mf hrad hnr1 hev hdomK3
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
-    (nrDoubling_of_blockRatio_three_C11ND N.radius_antitone
+    (nrDoubling_of_blockRatio_three N.radius_antitone
       (fun τ hτ => N.params.neckRadius_pos τ hτ) hratio) hRle
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceCurvatureDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.IndexCoefficients
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -26,16 +27,16 @@ theorem canonicalPositiveDomainMetric_P2A_eq_KP
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a) (ρ : M → ℝ)
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    canonicalPositiveDomainMetric_P2A g
-        ((cutoff_smooth_P2A a).contMDiff.comp hρ) U
+    canonicalPositiveDomainMetric g
+        ((cutoff_smooth a).contMDiff.comp hρ) U
         (fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm) =
-      canonicalPositiveDomainMetric g
+      Metric.canonicalPositiveDomainMetric g
         ((DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff_smooth a).contMDiff.comp hρ)
         U (fun x => (DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff_pos_iff ha
           (ρ x)).symm) :=
   rfl
 
-theorem hessian_clauses_of_hcvx_KP
+theorem hessian_clauses_of_hcvx
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t).Carrier → ℝ)
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a →
@@ -53,7 +54,7 @@ theorem hessian_clauses_of_hcvx_KP
     simp
   · exact ((hcvx x h0.le h1).2 v hv).le
 
-theorem boundary_zero_of_weak_trace_KP {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
+theorem boundary_zero_of_weak_trace {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
     {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
     (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0) (θ : loopCircle) : ρ (γ θ) = 0 := by
   obtain ⟨σ, hσ, hσtr⟩ := htr
@@ -61,7 +62,7 @@ theorem boundary_zero_of_weak_trace_KP {M : Type*} [TopologicalSpace M] (ρ : M 
   have h := congrArg (fun γ' : freeLoop M => ρ (γ' θ₀)) hσtr
   exact h ▸ hbd θ₀
 
-theorem interior_immersion_of_HC_clauses_KP
+theorem interior_immersion_of_HC_clauses
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -73,10 +74,10 @@ theorem interior_immersion_of_HC_clauses_KP
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -89,9 +90,9 @@ theorem interior_immersion_of_HC_clauses_KP
             Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hbd
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
-  obtain ⟨hbase, hcontact⟩ := hessian_clauses_of_hcvx_KP t a ha ρ hcvx
+  obtain ⟨hbase, hcontact⟩ := hessian_clauses_of_hcvx t a ha ρ hcvx
   have hγzero : ∀ θ : loopCircle, ρ (γU θ : (postStage F.observation t).Carrier) = 0 :=
-    fun θ => boundary_zero_of_weak_trace_KP
+    fun θ => boundary_zero_of_weak_trace
       (fun x : U => ρ (x : (postStage F.observation t).Carrier)) hMor.trace hbd θ
   have key := interior_immersion_of_completed_profile hd3 (postMetric F.observation t) a ha ρ hρ
     hbase hcontact
@@ -103,8 +104,8 @@ theorem interior_immersion_of_HC_clauses_KP
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem PrescribedCuspMeridianTop.exists_eventual_confined_morrey_disk_interior_immersion
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀,
       tmin ≤ T₀ ∧ 1 ≤ T₀ ∧ ∀ (T : ℝ) (h : T₀ ≤ T) (t : ℝ) (ht : T ≤ t),
         ∃ ρ : (postStage F.observation t).Carrier → ℝ,
@@ -119,10 +120,10 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_inter
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
           let ι : C(U, (postStage F.observation t).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∃ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -137,19 +138,19 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_eventual_confined_morrey_disk_inter
             DiskWeakJordanTrace (M.transported t ((h₀.trans h).trans ht)) (ι.comp q) ∧
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t).Carrier)) =
                   ρ (y : (postStage F.observation t).Carrier)) ∧
             (∃ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q) ∧
               ∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
                 ∀ z ∈ Metric.ball (0 : ℂ) 1,
                   Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
-  obtain ⟨a, ha, T₀, h₀, h1, h2, hHC⟩ := M.exists_eventual_confined_morrey_disk_HC2 tmin
+  obtain ⟨a, ha, T₀, h₀, h1, h2, hHC⟩ := M.exists_eventual_confined_morrey_disk tmin
   refine ⟨a, ha, T₀, h₀, h1, h2, fun T h t ht => ?_⟩
   obtain ⟨ρ, hρ, hreg, hcpt, hcvx, hrest⟩ := hHC T h t ht
   refine ⟨ρ, hρ, hreg, hcpt, hcvx, ?_⟩
   intro U δ hδ hU G ι
   obtain ⟨γU, q, hγι, hsm, hMor, hrange, hint, hneg, hbd, hweak, hloc⟩ := hrest
   exact ⟨γU, q, hγι, hsm, hMor, hrange, hint, hneg, hbd, hweak, hloc,
-    interior_immersion_of_HC_clauses_KP t a ha ρ hρ hcvx γU q hsm hMor hbd⟩
+    interior_immersion_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

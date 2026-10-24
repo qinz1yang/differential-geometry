@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimage
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hPRrev_O76
+theorem hPRrev
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -26,7 +27,7 @@ theorem hPRrev_O76
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr_O19 H H'.metric 1 f k p < ξ / 3) →
+            ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -40,7 +41,7 @@ theorem hPRrev_O76
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-            ckErr_O19 H H'.metric 1 f j p < ε) →
+            ckErr H H'.metric 1 f j p < ε) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             ∀ p, localPullInner H'.metric e p = H.metric.inner p := by
@@ -48,14 +49,14 @@ theorem hPRrev_O76
   classical
   obtain ⟨Tr⟩ := hHG03 H
   obtain ⟨Tr'⟩ := hHG03 H'
-  obtain ⟨D, hD0, hpre⟩ := basepoint_preimage_O76 H H' Tr'
+  obtain ⟨D, hD0, hpre⟩ := basepoint_preimage H H' Tr'
   obtain ⟨ξ, hξ, n, -, -, hHG⟩ := hHG06 H' H'.basepoint 1 one_pos
   set R₀ : ℝ := ξ⁻¹ + 1 with hR₀
   have hξi : 0 < ξ⁻¹ := inv_pos.mpr hξ
   have hR₀pos : 0 < R₀ := by linarith
   have hξR₀ : ξ⁻¹ < R₀ := by linarith
   obtain ⟨δ, hδ, m, hS⟩ :=
-    hpi02_inverse_comparison_S86 H' R₀ (ξ / 3) (n + 1) hR₀pos (by positivity)
+    inverse_comparison H' R₀ (ξ / 3) (n + 1) hR₀pos (by positivity)
   refine ⟨min (1 / 8) δ, 16 * (D + 1) + (8 * R₀ + 8), m, lt_min (by norm_num) hδ,
     by positivity, ?_⟩
   intro U f hRU hf hemb hck
@@ -77,24 +78,24 @@ theorem hPRrev_O76
           (ENNReal.ofReal_add (by positivity) (by positivity)).symm
   have hidemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
       (fun x : (⊤ : Opens H'.Carrier) => (id x : H'.Carrier)) :=
-    isSmoothEmbedding_phi_S110 H' id ⊤ contMDiffOn_id
+    isSmoothEmbedding_phi H' id ⊤ contMDiffOn_id
       (fun y _ => by rw [mfderiv_id]; exact fun a b h => h) (injOn_id _)
   obtain ⟨hmem, hsm', hck'⟩ := hS Hp H'.metric ⊤ U id f (fun x _ => by simp)
     (hp₀ball.trans hRU) contMDiffOn_id hidemb hf hemb hfp₀.symm
     (fun j _ p _ => by
-      rw [show ckErr_O19 H' H'.metric 1 id j p = 0 from
-        ckErr_eq_zero_of_eq_id_O40 H' id ⊤ (fun _ _ => rfl) j p (by simp)]
+      rw [show ckErr H' H'.metric 1 id j p = 0 from
+        ckErr_eq_zero_of_eq_id H' id ⊤ (fun _ _ => rfl) j p (by simp)]
       exact hδ)
     (fun j hj p hp => (hck j hj p (hp₀ball hp)).trans_le (min_le_right _ _))
   let V : Opens H'.Carrier :=
-    ⟨riemannianBallOf H'.metric H'.basepoint R₀, isOpen_riemannianBallOf _ _ _⟩
-  have hemb₁ := isSmoothEmbedding_invFunOn_comp_O46 id f ⊤ V U le_top hidemb hemb hmem hsm'
+    ⟨riemannianBallOf H'.metric H'.basepoint R₀, DifferentialGeometry.isOpen_riemannianBallOf _ _ _⟩
+  have hemb₁ := isSmoothEmbedding_invFunOn_comp id f ⊤ V U le_top hidemb hemb hmem hsm'
   obtain ⟨e, he, he', hiso, -⟩ := hHG H Tr' Tr (hcnt Tr Tr').le V _
-    (closedBall_subset_ball_O19 H' H'.basepoint hξR₀ hR₀pos) hsm' hemb₁
-    (fun j hj p hp => hck' j hj p (closedBall_subset_ball_O19 H' H'.basepoint hξR₀ hR₀pos hp))
+    (closedBall_subset_ball H' H'.basepoint hξR₀ hR₀pos) hsm' hemb₁
+    (fun j hj p hp => hck' j hj p (closedBall_subset_ball H' H'.basepoint hξR₀ hR₀pos hp))
   refine ⟨e.symm, he', he, fun y => ?_⟩
   ext a b
   rw [localPullInner_apply]
-  exact inner_mfderiv_symm_O19 H' H e he he' hiso y a b
+  exact inner_mfderiv_symm H' H e he he' hiso y a b
 
 end DifferentialGeometry.RicciFlow.LongTime

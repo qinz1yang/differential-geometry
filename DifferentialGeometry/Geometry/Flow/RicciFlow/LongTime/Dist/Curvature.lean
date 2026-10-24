@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G {r X : ℝ} (hr : 0 < r) (hX : 0 ≤ X)
+theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one {r X : ℝ} (hr : 0 < r) (hX : 0 ≤ X)
     (h : r ^ 4 * X ≤ 1) : Real.sqrt X ≤ 1 / r ^ 2 := by
   rw [le_div_iff₀ (by positivity)]
   have hs := Real.sqrt_nonneg X
@@ -25,12 +25,12 @@ theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G {r X : ℝ} (hr : 0 < r) 
   have h1 : (Real.sqrt X * r ^ 2) ^ 2 ≤ 1 := heq ▸ h
   nlinarith [mul_nonneg hs (sq_nonneg r)]
 
-theorem activeStage_eq_of_time_le_C11G (H : ObservedHistory.{u}) (τ s : Icc (0 : ℝ) H.horizon)
+theorem activeStage_eq_of_time_le (H : ObservedHistory.{u}) (τ s : Icc (0 : ℝ) H.horizon)
     (h1 : H.time (H.activeStage s) ≤ τ) (h2 : (τ : ℝ) ≤ s) :
     H.activeStage τ = H.activeStage s :=
   H.activeStage_eq_of_maximal τ _ h1 fun k hk => H.le_activeStage s k (hk.trans h2)
 
-theorem activeStage_eq_castSucc_C11G (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem activeStage_eq_castSucc (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time e.succ) :
     H.activeStage τ = e.castSucc := by
   refine H.activeStage_eq_of_maximal τ e.castSucc h1 fun k hk => ?_
@@ -39,7 +39,7 @@ theorem activeStage_eq_castSucc_C11G (H : ObservedHistory.{u}) (e : Fin H.eventC
   have := H.time_strictMono.monotone hs
   linarith
 
-theorem inFixedHI_stage_C11G (H : ObservedHistory.{u}) {a₀ : ℝ}
+theorem inFixedHI_stage (H : ObservedHistory.{u}) {a₀ : ℝ}
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
       InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (τ : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1)) (hk : H.activeStage τ = k)
@@ -48,7 +48,7 @@ theorem inFixedHI_stage_C11G (H : ObservedHistory.{u}) {a₀ : ℝ}
   subst hk
   exact hpin τ x
 
-theorem sqrt_rmNormSq_le_of_HI_scalar_C11G {X : Type*} [TopologicalSpace X]
+theorem sqrt_rmNormSq_le_of_HI_scalar {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (x : X) {a₀ τ Q C : ℝ} (ha₀ : 0 ≤ a₀)
     (hτ : 0 < τ) (hQ : 0 < Q) (hQτ : 1 ≤ Q * τ) (hC : 0 ≤ C)
@@ -72,7 +72,7 @@ theorem sqrt_rmNormSq_le_of_HI_scalar_C11G {X : Type*} [TopologicalSpace X]
   rw [hs2, one_pow, mul_one, div_inv_eq_mul] at h
   exact h
 
-theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
+theorem seed_rmNorm_le_of_smallParabolic (H : ObservedHistory.{u})
     {T aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) {p : (H.stageAt T).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -87,7 +87,7 @@ theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
       1 / r ^ 2 := by
   have hr : 0 < r := hsmall.1
   subst hk
-  have hball := DifferentialGeometry.RicciFlow.LongTime.isParabolicallyRmControlledBall_of_seed_C11Q hsmall
+  have hball := DifferentialGeometry.RicciFlow.LongTime.isParabolicallyRmControlledBall_of_seed hsmall
   have hτT : (τ : ℝ) ≤ T := h2
   have haτ : (aSeed : ℝ) ≤ τ := h1
   have hTτ : (T : ℝ) - τ ≤ r ^ 2 := by linarith
@@ -121,7 +121,7 @@ theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
   have hmargin : r / 50 < (r / 2) / Real.exp 3 := by
     rw [lt_div_iff₀ (Real.exp_pos 3)]
     nlinarith
-  have hcov := H.exists_terminal_preimage_of_past_seed_ball_C11Q T τ h2 p r
+  have hcov := H.exists_terminal_preimage_of_past_seed_ball T τ h2 p r
     (Real.sqrt ((T : ℝ) - τ)) hball hv0 hvr hclockτ
     (seedTrace.restrictFirst (H.activeStage_mono h1) (H.activeStage_mono h2)) (r / 50)
     (r / 2) (Real.exp 3) (by positivity) (by linarith) (Real.exp_pos 3) hdist hmargin
@@ -135,9 +135,9 @@ theorem seed_rmNorm_le_of_smallParabolic_C11G (H : ObservedHistory.{u})
   obtain ⟨x', -, A, hA, hApt⟩ := hcov z hz'
   have hb := hA.1 τ hb'τ h2
   rw [hApt] at hb
-  exact sqrt_le_one_div_sq_of_pow_four_mul_le_one_C11G hr (normSq0S_nonneg _ _ _ _) hb
+  exact sqrt_le_one_div_sq_of_pow_four_mul_le_one hr (normSq0S_nonneg _ _ _ _) hb
 
-theorem hRm_of_seed_pinching_C11G (H : ObservedHistory.{u})
+theorem hRm_of_seed_pinching (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
@@ -172,7 +172,7 @@ theorem hRm_of_seed_pinching_C11G (H : ObservedHistory.{u})
     have hle := not_lt.mp hneg
     nlinarith
   let τ : Icc (0 : ℝ) H.horizon := ⟨t, ht0, h3.le.trans s.2.2⟩
-  have hk : H.activeStage τ = H.activeStage s := H.activeStage_eq_of_time_le_C11G τ s h2.le h3.le
+  have hk : H.activeStage τ = H.activeStage s := H.activeStage_eq_of_time_le τ s h2.le h3.le
   rcases hz with hz | hz
   · have hzr : riemannianEDistOf (H.stageMetric (H.activeStage s) τ)
         (seedTrace.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hsT)) z <
@@ -180,17 +180,17 @@ theorem hRm_of_seed_pinching_C11G (H : ObservedHistory.{u})
       hz.trans_le (ENNReal.ofReal_le_ofReal hℓr)
     have h : Real.sqrt (normSq0S (H.stageMetric (H.activeStage s) t) z 4
         (metricRm04At (H.stageMetric (H.activeStage s) t) z)) ≤ 1 / r ^ 2 :=
-      H.seed_rmNorm_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τ
+      H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τ
         (by change (aSeed : ℝ) ≤ t; linarith) (by change t ≤ (T : ℝ); linarith)
         (H.activeStage s) hk _ _ z hzr
     exact h.trans hKr
   · have hfix : InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) t) (a₀ + t) z :=
-      H.inFixedHI_stage_C11G hpin τ (H.activeStage s) hk z
+      H.inFixedHI_stage hpin τ (H.activeStage s) hk z
     have hQt : 1 ≤ Q * t := by nlinarith
-    exact (sqrt_rmNormSq_le_of_HI_scalar_C11G _ z ha₀ (by linarith) hQ hQt hC hfix
+    exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
       (hscal x hx t h1 h2 h3 z hz)).trans hKC
 
-theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
+theorem hRic_of_seed_pinching (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H T p r)
@@ -238,7 +238,7 @@ theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
   have hτT : t' ≤ (T : ℝ) :=
     ht3.le.trans ((H.time_strictMono.monotone h2).trans (H.activeStage_time_le T))
   let τ : Icc (0 : ℝ) H.horizon := ⟨t', ht0, hτT.trans T.2.2⟩
-  have hk : H.activeStage τ = e.castSucc := H.activeStage_eq_castSucc_C11G e τ ht2.le ht3
+  have hk : H.activeStage τ = e.castSucc := H.activeStage_eq_castSucc e τ ht2.le ht3
   have hK : Real.sqrt (normSq0S (H.stageMetric e.castSucc t') z 4
       (metricRm04At (H.stageMetric e.castSucc t') z)) ≤ K := by
     rcases hz with hz | hz
@@ -248,15 +248,15 @@ theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
         hz.trans_le (ENNReal.ofReal_le_ofReal hℓr)
       have h : Real.sqrt (normSq0S (H.stageMetric e.castSucc t') z 4
           (metricRm04At (H.stageMetric e.castSucc t') z)) ≤ 1 / r ^ 2 :=
-        H.seed_rmNorm_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τ
+        H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τ
           (by change (aSeed : ℝ) ≤ t'; linarith) (by change t' ≤ (T : ℝ); exact hτT)
           e.castSucc hk _ _ z hzr
       exact h.trans hKr
     · have hfix : InFixedHamiltonIveyRegion (H.stageMetric e.castSucc t') (a₀ + t') z :=
-        H.inFixedHI_stage_C11G hpin τ e.castSucc hk z
+        H.inFixedHI_stage hpin τ e.castSucc hk z
       have hvt : (s : ℝ) - θ / Q < t' := lt_of_le_of_lt hθv ht1
       have hQt : 1 ≤ Q * t' := by nlinarith
-      exact (sqrt_rmNormSq_le_of_HI_scalar_C11G _ z ha₀ (by linarith) hQ hQt hC hfix
+      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
         (hscal x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz)).trans hKC
   have hg : 0 ≤ (H.stageMetric e.castSucc t').inner z ξ ξ := metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
@@ -264,7 +264,7 @@ theorem hRic_of_seed_pinching_C11G (H : ObservedHistory.{u})
     exact hKℓ
   calc ricciTensor (H.stageMetric e.castSucc t') z ξ ξ ≤
         3 * K * (H.stageMetric e.castSucc t').inner z ξ ξ :=
-        ricciTensor_le_of_sqrt_rmNormSq_le_C11D _ z hK ξ
+        ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
     _ ≤ (3 / ℓ ^ 2) * (H.stageMetric e.castSucc t').inner z ξ ξ := by
       apply mul_le_mul_of_nonneg_right _ hg
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
@@ -276,7 +276,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem seq_scale_bounds_C11G {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0 < r)
+theorem seq_scale_bounds {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0 < r)
     (hX : 2500 * K ≤ R * r ^ 2) :
     1 / Real.sqrt K / Real.sqrt R ≤ r / 50 ∧ 1 / r ^ 2 ≤ K * R ∧
       K * R * (1 / Real.sqrt K / Real.sqrt R) ^ 2 ≤ 1 ∧ 1 / Real.sqrt K / Real.sqrt R ≤
@@ -307,7 +307,7 @@ theorem seq_scale_bounds_C11G {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0
       field_simp
     exact heq.le
 
-theorem hgeom_smooth_ric_of_K0_pinching_C11G (Hs : ℕ → ObservedHistory.{u})
+theorem hgeom_smooth_ric_of_K0_pinching (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
@@ -391,19 +391,19 @@ theorem hgeom_smooth_ric_of_K0_pinching_C11G (Hs : ℕ → ObservedHistory.{u})
   filter_upwards [hev, hR, hwin T hT, hlate T hT, hX.eventually_ge_atTop (2500 * K)] with n hn
     hRn hwn hln hXn
   obtain ⟨hsc1, hsc2⟩ := hn
-  obtain ⟨hℓr, hKr, hKℓ, hℓ1⟩ := seq_scale_bounds_C11G hK1 hRn (hsmall n).1 hXn
+  obtain ⟨hℓr, hKr, hKℓ, hℓ1⟩ := seq_scale_bounds hK1 hRn (hsmall n).1 hXn
   have hKC : 2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)) * R n ≤ K * R n :=
     mul_le_mul_of_nonneg_right hKp hRn.le
   have hball : ENNReal.ofReal (1 / Real.sqrt K / Real.sqrt (R n)) ≤
       ENNReal.ofReal (1 / Real.sqrt (R n)) := ENNReal.ofReal_le_ofReal hℓ1
   refine ⟨?_, ?_⟩
-  · exact (Hs n).hRm_of_seed_pinching_C11G (haT n) (hst n) (has n) (hsmall n) (hclock n)
+  · exact (Hs n).hRm_of_seed_pinching (haT n) (hst n) (has n) (hsmall n) (hclock n)
       (seedTrace n) (y n) hwn hℓr hKr hRn hln ha₀ hC hKC (hpin n)
       (fun x hx τ h1 h2 h3 z hz => hsc1 x hx τ h1 h2 h3 z (hz.trans_le hball))
   · have hℓn : 0 < 1 / Real.sqrt K / Real.sqrt (R n) := by
       have := Real.sqrt_pos.2 hRn
       positivity
-    exact (Hs n).hRic_of_seed_pinching_C11G (haT n) (hsmall n) (hclock n) (seedTrace n) (y n)
+    exact (Hs n).hRic_of_seed_pinching (haT n) (hsmall n) (hclock n) (seedTrace n) (y n)
       hℓn hKℓ hℓr hKr hRn hln ha₀ hC hKC (hpin n)
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))

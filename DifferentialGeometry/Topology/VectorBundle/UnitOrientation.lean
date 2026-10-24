@@ -1,5 +1,5 @@
 import Mathlib.Topology.Homeomorph.Defs
-import DifferentialGeometry.Bundle.Orientation.Transport
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false

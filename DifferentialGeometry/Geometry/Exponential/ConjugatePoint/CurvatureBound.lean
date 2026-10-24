@@ -164,7 +164,7 @@ theorem radialJacobiField_ne_zero_of_curvature_bound
       (I := I) g (radialCurve (I := I) g p x t)
   choose basis hBasisON using hbasis
   have hcurv := by
-    refine curv_sq_of_rm04_velocity_Ioo (I := I) g p x w hK hVb basis
+    refine curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound (I := I) g p x w hK hVb basis
       (fun t ht i j => hBasisON t ht i j) hV ?_
     intro t ht
     set C : ℝ :=

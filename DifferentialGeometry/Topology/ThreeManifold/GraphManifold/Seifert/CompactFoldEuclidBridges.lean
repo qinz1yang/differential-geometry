@@ -119,13 +119,13 @@ theorem rad_le_one_aux {a b c : ℝ} (ha : a ≤ 1) (hb : b ≤ 1) (hc : 0 < c) 
     (a + b - c) / 2 < 1 := by linarith
 
 theorem radOne_lt_one : σ.radOne < 1 :=
-  rad_le_one_aux (Real.sin_le_one _) (Real.sin_le_one _) σ.sin_θ₁_pos
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₁_pos
 
 theorem radTwo_lt_one : σ.radTwo < 1 :=
-  rad_le_one_aux (Real.sin_le_one _) (Real.sin_le_one _) σ.sin_θ₂_pos
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₂_pos
 
 theorem radThree_lt_one : σ.radThree < 1 :=
-  rad_le_one_aux (Real.sin_le_one _) (Real.sin_le_one _) σ.sin_θ₃_pos
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₃_pos
 
 theorem canon_ge (j : Fin 3) (z : ℂ) : -1 < σ.canon j z := by
   fin_cases j
@@ -146,8 +146,8 @@ theorem canon_lt_of_mem (j : Fin 3) {z : ℂ} (hz : z ∈ σ.triangle) : σ.cano
     linarith [σ.norm_le_one_of_mem hz, σ.radThree_pos]
 
 theorem canon_le_of_norm (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 2) : σ.canon j z < 3 := by
-  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [norm_vertexOne]; exact Real.sin_le_one _
-  have h2 : ‖σ.vertexTwo‖ ≤ 1 := by rw [norm_vertexTwo]; exact Real.sin_le_one _
+  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [norm_vertexOne]; exact _root_.Real.sin_le_one _
+  have h2 : ‖σ.vertexTwo‖ ≤ 1 := by rw [norm_vertexTwo]; exact _root_.Real.sin_le_one _
   fin_cases j
   · change ‖z - σ.vertexOne‖ - σ.radOne < 3
     linarith [norm_sub_le z σ.vertexOne, σ.radOne_pos]
@@ -159,7 +159,7 @@ theorem canon_le_of_norm (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 2) : σ.canon j z
 theorem canon_two_sub_canon_zero_le (z : ℂ) : σ.canon 2 z - σ.canon 0 z ≤ 2 := by
   change ‖z‖ - σ.radThree - (‖z - σ.vertexOne‖ - σ.radOne) ≤ 2
   have h := norm_le_norm_add_norm_sub' z σ.vertexOne
-  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [norm_vertexOne]; exact Real.sin_le_one _
+  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [norm_vertexOne]; exact _root_.Real.sin_le_one _
   have := σ.radOne_lt_one
   have := σ.radThree_pos
   have h3 : ‖z‖ ≤ ‖σ.vertexOne‖ + ‖z - σ.vertexOne‖ := by
@@ -169,7 +169,7 @@ theorem canon_two_sub_canon_zero_le (z : ℂ) : σ.canon 2 z - σ.canon 0 z ≤ 
 
 theorem canon_two_sub_canon_one_le (z : ℂ) : σ.canon 2 z - σ.canon 1 z ≤ 2 := by
   change ‖z‖ - σ.radThree - (‖z - σ.vertexTwo‖ - σ.radTwo) ≤ 2
-  have h1 : ‖σ.vertexTwo‖ ≤ 1 := by rw [norm_vertexTwo]; exact Real.sin_le_one _
+  have h1 : ‖σ.vertexTwo‖ ≤ 1 := by rw [norm_vertexTwo]; exact _root_.Real.sin_le_one _
   have := σ.radTwo_lt_one
   have := σ.radThree_pos
   have h3 : ‖z‖ ≤ ‖σ.vertexTwo‖ + ‖z - σ.vertexTwo‖ := by
@@ -184,7 +184,7 @@ theorem abs_canon_zero_sub_canon_one_le (z : ℂ) : |σ.canon 0 z - σ.canon 1 z
   have hn : ‖σ.vertexTwo - σ.vertexOne‖ = Real.sin σ.θ₃ := by
     rw [← norm_neg, neg_sub, norm_vertexOne_sub_vertexTwo]
   rw [e, hn] at h
-  have := Real.sin_le_one σ.θ₃
+  have := _root_.Real.sin_le_one σ.θ₃
   have := σ.radOne_lt_one
   have := σ.radTwo_lt_one
   have := σ.radOne_pos

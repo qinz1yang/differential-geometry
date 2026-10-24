@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,13 +17,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem exists_prepared_class_reserve_order_v8_P6HV8
+theorem exists_prepared_class_reserve_order
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) (mmod : ℕ)
     (certificate : RetainedCoreHistory.{u} → Prop)
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedClassProviderWithNative certificate fixed recenter)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -50,16 +53,16 @@ theorem exists_prepared_class_reserve_order_v8_P6HV8
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
       Dstar ≤ p₀.modelRadius ∧ p₀.modelAccuracy ≤ εReserve ∧
       2 ≤ p₀.modelOrder ∧ mmod ≤ p₀.modelOrder ∧ 32 * Qall * ρb ^ 2 ≤ 1 ∧
-      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1_C11SC.{u} ε C1 ∧
-        C2h ≤ strongC2_C11SC.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
+      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1.{u} ε C1 ∧
+        C2h ≤ strongC2.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
         ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
           (pV : CutoffParameters)
           (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
           V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
-          RecordHypFar_C12X (5 / 4) V records →
-          V.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last V.eventCount) ∧
+          RecordHypFar (5 / 4) V records →
+          V.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last V.eventCount) ∧
           ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
-            V.StronglyCanonicalBeforeFull_C12X (Fin.last V.eventCount)
+            V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
               ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
               V.horizon) ∧
       p₀.fixed = fixed ∧ p₀.recenterConstant = recenter ∧
@@ -91,7 +94,7 @@ theorem exists_prepared_class_reserve_order_v8_P6HV8
   obtain ⟨qcan, qs, Qbirth, δAnal, ρAnal, εAnal, DAnal, mAnal,
     hqcan, hqs, hqsC, hQbirth, hδAnal, hρAnal, hεAnal, _hDAnal, control⟩ :=
     analytic P g B κ hB hκ
-  have hU := native_strongFull_uniform_radial_spec_C11SC.{u} hε hstr.2.2.2.2.2
+  have hU := native_strongFull_uniform_radial_spec.{u} hε hstr.2.2.2.2.2
   obtain ⟨qh, δS, ρS, εS, DS, mS, hqh, hδS, hρS, hεS, hDS, hX⟩ :=
     hU P g B hB C1 C2 C1s C2s qcan qs τmin Ctime Cgrad κ hstr.1 hstr.2.1 hstr.2.2.1
       hstr.2.2.2.1 hqcan hqs hstr.2.2.2.2.1 hκ
@@ -140,8 +143,8 @@ theorem exists_prepared_class_reserve_order_v8_P6HV8
     nlinarith only [hprodSq]
   refine ⟨p₀, δb, ρb, εClass, κClass, κ, qcan, qs, Qbirth, max Qbirth Qzero,
     hReserveRadius, hReserveAccuracy, hReserveOrder, hRequestOrder, hReserveScale,
-    ⟨strongC1_C11SC.{u} ε C1, strongC2_C11SC.{u} ε C2 Cgrad, qh,
-      one_le_strongC1_C11SC hstr.1 ε, one_le_strongC2_C11SC hstr.2.1 ε Cgrad, le_rfl, le_rfl,
+    ⟨strongC1.{u} ε C1, strongC2.{u} ε C2 Cgrad, qh,
+      one_le_strongC1 hstr.1 ε, one_le_strongC2 hstr.2.1 ε Cgrad, le_rfl, le_rfl,
       hqh, ?_⟩,
     hfixed, hrc, hδb, hρb, hεClass, hεClass11, hκClass, hκ,
     hqcan, hqs, hqsC, hQbirth, rfl, hQzero.trans_le (le_max_right _ _),
@@ -156,13 +159,13 @@ theorem exists_prepared_class_reserve_order_v8_P6HV8
     exact ⟨hnc, control p₀ δb ρb hacc hrad hord hδAnalB hρAnalBound hrec
       V IV pV records hVB hclass hnc⟩
 
-theorem exists_prepared_class_distance_reserve_order_v8_P6HV8
+theorem exists_prepared_class_distance_reserve_order
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) (mmod : ℕ)
     (Cdist : ℝ≥0)
     (fixed : StaticCapScaffold) (recenter : ℝ)
     (prepareClass : PreparedDistanceClassProvider.{u} fixed recenter Cdist)
     (ε C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0) (hε : 0 < ε)
-    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong_C12X.{u})
+    (hstr : 1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < τmin ∧ ε ≤ εStrong.{u})
     (analytic :
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -192,16 +195,16 @@ theorem exists_prepared_class_distance_reserve_order_v8_P6HV8
     ∃ (p₀ : CutoffParameters) (δb ρb εClass κClass κ qcan qs Qbirth Qall : ℝ),
       Dstar ≤ p₀.modelRadius ∧ p₀.modelAccuracy ≤ εReserve ∧
       2 ≤ p₀.modelOrder ∧ mmod ≤ p₀.modelOrder ∧ 32 * Qall * ρb ^ 2 ≤ 1 ∧
-      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1_C11SC.{u} ε C1 ∧
-        C2h ≤ strongC2_C11SC.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
+      (∃ C1h C2h qh : ℝ, 1 ≤ C1h ∧ 1 ≤ C2h ∧ C1h ≤ strongC1.{u} ε C1 ∧
+        C2h ≤ strongC2.{u} ε C2 Cgrad ∧ qs ≤ qh ∧
         ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
           (pV : CutoffParameters)
           (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
           V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily p₀ δb ρb records →
-          RecordHypFar_C12X (5 / 4) V records →
-          V.EventSlabsStronglyCanonicalFull_C12X ε ε C1h C2h qh (Fin.last V.eventCount) ∧
+          RecordHypFar (5 / 4) V records →
+          V.EventSlabsStronglyCanonicalFull ε ε C1h C2h qh (Fin.last V.eventCount) ∧
           ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
-            V.StronglyCanonicalBeforeFull_C12X (Fin.last V.eventCount)
+            V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
               ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε C1h C2h qh
               V.horizon) ∧
       p₀.fixed = fixed ∧ p₀.recenterConstant = recenter ∧
@@ -224,7 +227,7 @@ theorem exists_prepared_class_distance_reserve_order_v8_P6HV8
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
             ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
-  exact @exists_prepared_class_reserve_order_v8_P6HV8.{u}
+  exact @exists_prepared_class_reserve_order.{u}
     Dstar εReserve hDstar hεReserve mmod (fun K => ∀ i : Fin K.eventCount,
       (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
     prepareClass.toNative ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic P g
@@ -237,25 +240,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_blockSteps_v8_P6HV8 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
+theorem exists_blockSteps (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
     (hcMax : 0 < cMax) (εcap : ℝ) (hεcap : 0 < εcap) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ εStrong_C12X.{u} ∧ C.epsilon ≤ εcap ∧
+    C.epsilon ≤ εStrong.{u} ∧ C.epsilon ≤ εcap ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (Rmod : ℝ) (mmod : ℕ) (εReserve : ℝ),
       0 < εReserve →
     ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
       (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) ∧
-      collarAdmitsAllOrders_C11E.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
-      ∀ j : ℕ, BlockStep_C11W pBase C P g Cdist cMax Dstar εReserve j := by
+      collarAdmitsAllOrders.{u} pBase.fixed.collarLength pBase.fixed.collar_pos ∧
+      ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεcap', hεs, ⟨-, A, hA, hfix, hcol⟩, prepareClass,
-      analytic, -⟩ := exists_closedBirthConstants_strong_accuracy_CXCA.{u} Dstar 1 εcap hDstar
+      analytic, -⟩ := exists_closedBirthConstants_strong_accuracy.{u} Dstar 1 εcap hDstar
       one_pos hεcap
   refine ⟨Cdist, hCdist, C, hεs, hεcap', fun P g Rmod mmod εReserve hεReserve => ?_⟩
   have hD' : 0 < max Dstar Rmod := hDstar.trans_le (le_max_left _ _)
   obtain ⟨Qzero, hQzero, zeroBound, prepareInitial⟩ :=
-    exists_prepared_class_distance_reserve_order_v8_P6HV8
+    exists_prepared_class_distance_reserve_order
       (max Dstar Rmod) εReserve hD' hεReserve mmod Cdist fixed recenter prepareClass
       C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth C.Ctime C.Cgrad C.epsilon_pos
       ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos, hεs⟩ analytic P g
@@ -310,80 +313,73 @@ theorem exists_blockSteps_v8_P6HV8 (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : �
   have hprep : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist := by
     rw [hfixed, hrc]
     exact prepareClass
-  have hcollar : collarAdmitsAllOrders_C11E.{u} pBase.fixed.collarLength
+  have hcollar : collarAdmitsAllOrders.{u} pBase.fixed.collarLength
       pBase.fixed.collar_pos := by
     subst hfixed
-    exact collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB
-      ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits_C11PB hcol⟩
+    exact collarAdmitsAllOrders_of_fixed_ofCollarLength
+      ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits hcol⟩
   exact ⟨pBase, prepared, rfl, extension,
     ⟨(le_max_left _ _).trans hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩,
     ⟨(le_max_right _ _).trans hDReserve, hmRequest⟩, hcollar,
-    blockSteps_of_astra_C11W5 Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
-theorem hpbase_accuracy_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
+theorem exists_baseParameters_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :
-    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ εcap ∧
+    ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ εcap ∧
       ∀ (Rmod : ℝ) (mmod : ℕ) (εReserve : ℝ), 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γ P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j := by
-  have hD : 0 < capWindowRadius_C11E + 1 := by
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j := by
+  have hD : 0 < capWindowRadius + 1 := by
     have hte := StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold capWindowRadius
     positivity
   obtain ⟨Cdist, -, C, hεs, hεc, hmake⟩ :=
-    exists_blockSteps_v8_P6HV8.{u} (capWindowRadius_C11E + 1) hD 1 one_pos εcap hεcap
+    exists_blockSteps.{u} (capWindowRadius + 1) hD 1 one_pos εcap hεcap
   exact ⟨Cdist, C, hεs, hεc, fun Rmod mmod ε hε => hmake P g Rmod mmod ε hε⟩
 
-theorem hpbaseTwoLevel_v8_eps_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) (εW : ℝ)
+theorem hpbaseTwoLevel_eps (P : OrientedThreeStage.{u}) (g : P.Metric) (εW : ℝ)
     (hεW : 0 < εW) :
-    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
-      Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ εW ∧
-      Γf.epsilon ≤ εStrong_C12X.{u} ∧ Γf.epsilon ≤ εW ∧
+    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
+      Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ εW ∧
+      Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ εW ∧
       ∀ (Rmod : ℝ) (mmod : ℕ) (εReserve : ℝ), 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j := by
-  have hc0 : 0 < epsCoarse_C11G2.{u} εW := epsCoarse_pos_C11G2 hεW
-  have hc1 : epsCoarse_C11G2.{u} εW < 1 / 100 :=
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve j := by
+  have hc0 : 0 < epsCoarse.{u} εW := epsCoarse_pos hεW
+  have hc1 : epsCoarse.{u} εW < 1 / 100 :=
     (min_le_left _ _).trans_lt (by norm_num)
-  have hccone : epsCoarse_C11G2.{u} εW ≤ coneAccuracy :=
+  have hccone : epsCoarse.{u} εW ≤ coneAccuracy :=
     (min_le_right _ _).trans (min_le_left _ _)
-  have hcs : epsCoarse_C11G2.{u} εW ≤ εStrong_C12X.{u} :=
+  have hcs : epsCoarse.{u} εW ≤ εStrong.{u} :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hcW : epsCoarse_C11G2.{u} εW ≤ εW :=
+  have hcW : epsCoarse.{u} εW ≤ εW :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hcap : 0 < min εW (p6FineEta_C11GT6 (epsCoarse_C11G2.{u} εW)) :=
-    lt_min hεW (p6FineEta_pos_C11GT6 hc0)
-  obtain ⟨Cdist, Γf, hfs, hfcap, hmake⟩ := hpbase_accuracy_v8_P6HV8.{u} P g _ hcap
-  refine ⟨Cdist, coarsenTo_C11G2.{u} Γf (epsCoarse_C11G2.{u} εW) hc0 hc1 hccone, Γf,
-    fineOf_coarsenTo_C11G2 Γf _ hc0 hc1 hccone (hfcap.trans (min_le_right _ _)), hcs, hcW, hfs,
+  have hcap : 0 < min εW (p6FineEta (epsCoarse.{u} εW)) :=
+    lt_min hεW (p6FineEta_pos hc0)
+  obtain ⟨Cdist, Γf, hfs, hfcap, hmake⟩ := exists_baseParameters_of_accuracy.{u} P g _ hcap
+  refine ⟨Cdist, coarsenTo.{u} Γf (epsCoarse.{u} εW) hc0 hc1 hccone, Γf,
+    fineOf_coarsenTo Γf _ hc0 hc1 hccone (hfcap.trans (min_le_right _ _)), hcs, hcW, hfs,
     hfcap.trans (min_le_left _ _), hmake⟩
 
 theorem hpbaseTwoLevel_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf_C11G2.{u} Γf Γ ∧
-      Γ.epsilon ≤ εStrong_C12X.{u} ∧ Γ.epsilon ≤ epsW_CXOU2.{u} ∧
-      Γf.epsilon ≤ εStrong_C12X.{u} ∧ Γf.epsilon ≤ epsW_CXOU2.{u} ∧
+    ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
+      Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ epsW.{u} ∧
+      Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ epsW.{u} ∧
       ∀ (Rmod : ℝ) (mmod : ℕ) (εReserve : ℝ), 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
         prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
-        prepared.HasReserveQuality (capWindowRadius_C11E + 1) εReserve ∧
+        prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) ∧
-        collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
-        ∀ j : ℕ, BlockStep_C11W pB Γf P g Cdist 1 (capWindowRadius_C11E + 1) εReserve j :=
-  hpbaseTwoLevel_v8_eps_P6HV8 P g epsW_CXOU2.{u} epsW_CXOU2_pos.{u}
-
-theorem hpbaseTwoLevel_of_v8_P6HV8 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    HpbaseTwoLevel_C11G2.{u} epsW_CXOU2.{u} P g := by
-  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_v8_P6HV8.{u} P g
-  refine ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, fun εReserve hε => ?_⟩
-  obtain ⟨pB, prepared, hbase, hdist, hres, -, hcollar, hstep⟩ := hmake 0 0 εReserve hε
-  exact ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩
+        collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
+        ∀ j : ℕ, BlockStep pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve j :=
+  hpbaseTwoLevel_eps P g epsW.{u} epsW_CXOU2_pos.{u}
 
 end DifferentialGeometry.RicciFlow.LongTime

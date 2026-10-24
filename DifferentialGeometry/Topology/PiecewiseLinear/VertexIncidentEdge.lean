@@ -16,15 +16,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [FiniteDimensional ℝ Ea] {M₁ : Type u} [TopologicalSpace M₁]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 open Classical in
 theorem exists_section34Vertex_triangle
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (w : Section34VertexIndex 𝒦 𝒦') :
-    ∃ s : Section34SimplexIndex 𝒦 3, Section34Incident w.1 s.1 := by
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (w : VertexIndex 𝒦 𝒦') :
+    ∃ s : SimplexIndex 𝒦 3, Incident w.1 s.1 := by
   classical
   have hman := hframe.1
   have hsub := hframe.2.1
@@ -58,11 +58,11 @@ theorem exists_section34Vertex_triangle
 
 open Classical in
 theorem exists_section34Vertex_incident_edge
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (w : Section34VertexIndex 𝒦 𝒦') :
-    ∃ e : Section34EdgeIndex 𝒦 𝒦',
+    (w : VertexIndex 𝒦 𝒦') :
+    ∃ e : EdgeIndex 𝒦 𝒦',
       w = (ends e).1 ∨ w = (ends e).2 := by
   obtain ⟨s, hs⟩ := exists_section34Vertex_triangle hframe w
   obtain ⟨e, -, -, -, -, hwe, -, -⟩ :=

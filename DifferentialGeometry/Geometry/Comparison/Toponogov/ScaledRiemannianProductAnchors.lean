@@ -108,7 +108,7 @@ theorem exists_scaled_product_anchor_directions {L R τ : ℝ} (hL : 0 < L) (hR 
       simp only [hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, div_zero] at hop
       linarith
   have h2R (x : M) (hx : x ∈ Metric.ball q (2 * L)) : x ∈ Metric.ball q (R * L) :=
-    Metric.ball_subset_ball (by nlinarith) hx
+    _root_.Metric.ball_subset_ball (by nlinarith) hx
   have haway : aPlus ∉ Metric.ball q (2 * L) := by
     intro ha
     have ha' : dist aPlus q < 2 * L := ha

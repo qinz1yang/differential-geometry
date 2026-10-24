@@ -94,17 +94,17 @@ theorem exists_contDiffOn_one_chart_of_minimizing_sequence
   let η := min (σ / 2) ρc
   have hη : 0 < η := lt_min (half_pos hσ) hρc
   have hησ : Metric.ball x₀ η ⊆ Metric.ball x₀ (σ / 2) :=
-    Metric.ball_subset_ball (min_le_left _ _)
+    _root_.Metric.ball_subset_ball (min_le_left _ _)
   have hηρ : Metric.ball x₀ η ⊆ Metric.ball x₀ ρ := hησ.trans
-    ((Metric.ball_subset_ball (by linarith)).trans hσρ)
+    ((_root_.Metric.ball_subset_ball (by linarith)).trans hσρ)
   have hηρc : Metric.ball x₀ η ⊆ Metric.closedBall x₀ ρc :=
-    Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (min_le_right _ _))
+    Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (min_le_right _ _))
   let hza (k : Fin (Module.finrank ℝ E)) :=
     DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hηρ (hz k)
   have hGη (k : Fin (Module.finrank ℝ E)) :
       G k =ᵐ[volume.restrict (Metric.ball x₀ η)] (hza k).weakGrad :=
     ae_restrict_of_ae_restrict_of_subset
-      (hησ.trans (Metric.ball_subset_ball (by linarith))) (hG k)
+      (hησ.trans (_root_.Metric.ball_subset_ball (by linarith))) (hG k)
   have hzkc (k : Fin (Module.finrank ℝ E)) :=
     (PiLp.continuous_apply 2 _ k).comp_continuousOn (hzc.mono hηρc)
   have hzk (k : Fin (Module.finrank ℝ E)) :
@@ -326,7 +326,7 @@ theorem exists_contDiffOn_two_chart_of_minimizing_sequence
     simpa only [show ρ / 2 / 2 = ρ / 4 by ring] using hh
   choose K hK2 hKH using hresult
   refine ⟨ρ / 4, by positivity, ?_, contDiffOn_piLp' 2 hK2, K, hKH⟩
-  exact (Metric.closedBall_subset_closedBall (by linarith : ρ / 4 ≤ ρ)).trans
+  exact (_root_.Metric.closedBall_subset_closedBall (by linarith : ρ / 4 ≤ ρ)).trans
     (hρp'.trans (Metric.ball_subset_closedBall.trans hρpB))
 
 end DifferentialGeometry.Geometry

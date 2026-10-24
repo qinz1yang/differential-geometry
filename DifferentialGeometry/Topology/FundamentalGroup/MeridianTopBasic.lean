@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 section
 variable {Q : Type*} [TopologicalSpace Q]
 
-theorem nullhomotopic_of_loopDegreeClass_eq_one_CPQ (γ : freeLoop Q)
+theorem nullhomotopic_of_loopDegreeClass_eq_one (γ : freeLoop Q)
     (h : loopDegreeClass γ 1 = 1) : γ.Nullhomotopic := by
   let q := γ 0
   let p := circleToPath (⟨γ, rfl⟩ : basedCircleLoop q)
@@ -39,14 +39,14 @@ theorem nullhomotopic_of_loopDegreeClass_eq_one_CPQ (γ : freeLoop Q)
 
 end
 
-theorem exists_disk_of_ker_CPQ {X A : Type*} [TopologicalSpace X] [TopologicalSpace A] {R : Set A}
+theorem exists_disk_of_ker {X A : Type*} [TopologicalSpace X] [TopologicalSpace A] {R : Set A}
     (φ : C(X, ↥R)) (loop : freeLoop X)
     (hk : loopDegreeClass loop 1 ∈ (FundamentalGroup.map φ (loop 0)).ker) :
     ∃ u : C(closedDisk, A), diskTrace u = (ContinuousMap.comp ⟨Subtype.val, continuous_subtype_val⟩ φ).comp loop ∧
       Set.range u ⊆ R := by
   have hk' : FundamentalGroup.map φ (loop 0) (loopDegreeClass loop 1) = 1 := hk
   have hn : (φ.comp loop).Nullhomotopic := by
-    apply nullhomotopic_of_loopDegreeClass_eq_one_CPQ
+    apply nullhomotopic_of_loopDegreeClass_eq_one
     have h : loopDegreeClass (φ.comp loop) 1 =
         FundamentalGroup.map φ (loop 0) (loopDegreeClass loop 1) := by
       unfold loopDegreeClass

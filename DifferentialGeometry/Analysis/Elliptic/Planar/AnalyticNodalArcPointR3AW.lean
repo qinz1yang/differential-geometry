@@ -15,7 +15,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem iteratedFDeriv_affine_comp_R3AW (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃L[ℝ] ℂ) (j : ℕ)
+theorem iteratedFDeriv_affine_comp (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃L[ℝ] ℂ) (j : ℕ)
     (m : Fin j → ℂ) :
     iteratedFDeriv ℝ j (fun y => w (p + T y)) 0 m = iteratedFDeriv ℝ j w p (fun i => T (m i)) := by
   have h1 : (fun y => w (p + T y)) = (fun z => w (p + z)) ∘ T := rfl
@@ -29,16 +29,16 @@ theorem iteratedFDeriv_affine_comp_R3AW (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃
 def arcPointR3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) : ℂ :=
   p + T ((r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I))
 
-theorem norm_symm_arcPoint_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) :
+theorem norm_symm_arcPoint (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) :
     ‖T.symm (arcPointR3AW T p r θ - p)‖ = |r| := by
   simp only [arcPointR3AW, add_sub_cancel_left, ContinuousLinearEquiv.symm_apply_apply,
     norm_mul, Complex.norm_real, Real.norm_eq_abs]
   rw [Complex.norm_exp_ofReal_mul_I, mul_one]
 
-theorem arcPoint_zero_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (θ : ℝ) : arcPointR3AW T p 0 θ = p := by
+theorem arcPoint_zero (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (θ : ℝ) : arcPointR3AW T p 0 θ = p := by
   simp [arcPointR3AW]
 
-theorem hasDerivAt_arcPoint_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) {ϑ : ℝ → ℝ} {ϑ' r : ℝ}
+theorem hasDerivAt_arcPoint (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) {ϑ : ℝ → ℝ} {ϑ' r : ℝ}
     (h : HasDerivAt ϑ ϑ' r) :
     HasDerivAt (fun s => arcPointR3AW T p s (ϑ s))
       (T (Complex.exp ((ϑ r : ℝ) * Complex.I) *
@@ -59,7 +59,7 @@ theorem hasDerivAt_arcPoint_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) {ϑ : ℝ →
     push_cast
     ring
 
-theorem hasDerivAt_arcPoint_angle_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r t : ℝ) :
+theorem hasDerivAt_arcPoint_angle (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r t : ℝ) :
     HasDerivAt (fun s : ℝ => arcPointR3AW T p r s)
       (T ((r : ℂ) * (Complex.exp ((t : ℂ) * Complex.I) * Complex.I))) t := by
   have h1 : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I t := by
@@ -73,7 +73,7 @@ theorem hasDerivAt_arcPoint_angle_R3AW (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r t : 
   · change T _ = T _
     congr 1
 
-theorem arcDeriv_ne_zero_R3AW (T : ℂ ≃L[ℝ] ℂ) (ϑ x : ℝ) :
+theorem arcDeriv_ne_zero (T : ℂ ≃L[ℝ] ℂ) (ϑ x : ℝ) :
     T (Complex.exp ((ϑ : ℝ) * Complex.I) * (1 + ((x : ℝ) : ℂ) * Complex.I)) ≠ 0 := by
   intro h
   have h0 : Complex.exp ((ϑ : ℝ) * Complex.I) * (1 + ((x : ℝ) : ℂ) * Complex.I) = 0 := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTube
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,26 +19,26 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-def SmallDeltaLateRecords_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+def SmallDeltaLateRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (eps : ℝ) : Prop :=
   ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
     let Kh : ℕ → ObservedHistory.{u} := fun k =>
-      ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+      ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
     ∀ i : ∀ k, Fin (Kh k).eventCount,
       Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
       ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (_ : GeometricCutoffRecord (Kh k) (i k) pp),
         pp.delta ((Kh k).time (i k).succ) ≤ eps
 
-theorem smallDeltaLateRecords_one_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smallDeltaLateRecords_one {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hrec : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters),
           Nonempty (GeometricCutoffRecord (Kh k) (i k) pp)) :
-    SmallDeltaLateRecords_CXHB2 F 1 := by
+    SmallDeltaLateRecords F 1 := by
   intro ind c hc Kh i hlate
   filter_upwards [hrec ind c hc i hlate] with k ⟨pp, ⟨Rc⟩⟩
   refine ⟨pp, Rc, (pp.delta_lt_one _ ?_).le⟩
@@ -46,10 +47,10 @@ theorem smallDeltaLateRecords_one_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
 
 namespace ObservedHistory
 
-theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem htransE_of_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
-    {eps : ℝ} (hSD : SmallDeltaLateRecords_CXHB2 F eps) (heps : eps < 1 / 11)
+    {eps : ℝ} (hSD : SmallDeltaLateRecords F eps) (heps : eps < 1 / 11)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -57,7 +58,7 @@ theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -92,7 +93,7 @@ theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
@@ -113,15 +114,15 @@ theorem htransE_of_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
   filter_upwards [hSD ind c hc i hlate] with k ⟨pp, Rc, hpp⟩
   intro p' q _ hcross D hnot
-  exact htrans_event_record_CXHB2 Rc heps (fun j => (Rc.delta_le j).trans hpp) hcross D hε hη₁
+  exact htrans_event_record Rc heps (fun j => (Rc.delta_le j).trans hpp) hcross D hε hη₁
     hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2 hδ hnot
 
-theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbd_stage_late_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -131,7 +132,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -166,7 +167,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) (Kh k).horizon) (z : ((Kh k).stageAt t).Carrier),
             (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed k ≤ t) (hvt : t ≤ Tn k),
             riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -179,7 +180,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
     (hfootE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -214,8 +215,8 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
-    {eps : ℝ} (hSD : SmallDeltaLateRecords_CXHB2 F eps) (heps : eps < 1 / 11)
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk))
+    {eps : ℝ} (hSD : SmallDeltaLateRecords F eps) (heps : eps < 1 / 11)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -224,7 +225,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
     (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -259,7 +260,7 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           (σ k : ℝ) < (Kh k).time j.succ) → (∀ k : ℕ, (k : ℝ) + 1 < R k) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -291,8 +292,8 @@ theorem hbd_stage_late_smallDelta_CXHB2 {P : OrientedThreeStage.{u}} {g : P.Metr
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         (∀ k, ∃ i : Fin (Kh k).eventCount, (σ k : ℝ) = (Kh k).time i.succ) → False :=
-  hbd_stage_late_P6HB4 hcapWL hcenE hfootE
-    (htransE_of_smallDelta_CXHB2 hSD heps hδ hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2)
+  false_of_stage_time_bad_sequence hcapWL hcenE hfootE
+    (htransE_of_smallDelta hSD heps hδ hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2)
     hrerunE8
 
 end ObservedHistory

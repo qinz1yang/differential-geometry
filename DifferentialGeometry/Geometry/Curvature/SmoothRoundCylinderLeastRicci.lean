@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.LeastRicciGap
 import DifferentialGeometry.Geometry.Curvature.RoundCylinderLeastRicci
 import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
-import DifferentialGeometry.Tensor.LinearAlgebra.OrientedUnitLine
+import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 
 noncomputable section
 open Set Bundle

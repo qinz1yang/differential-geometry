@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDBodyShiftA6K
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,12 +20,12 @@ universe u
 
 namespace ObservedHistory
 
-theorem derivativeBoundBefore_const_mono_A6K {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem derivativeBoundBefore_const_mono {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} {C C' : ℝ≥0} {q t₀ : ℝ} (hC : C ≤ C')
     (h : G.DerivativeBoundBefore C q t₀) : G.DerivativeBoundBefore C' q t₀ := fun y t ht hR =>
   (h y t ht hR).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _))
 
-theorem hanchor0_body_A6K {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
+theorem hanchor0_body {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
     (hC20 : 0 ≤ C2') (hCt : Ctime ≤ Ctime')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -111,13 +113,13 @@ theorem hanchor0_body_A6K {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone :
   have htK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ Tn n := hsT n
     linarith [hσ n, hTnK n]
-  refine sliceBCBD_kernel_body_sep_alignedG_ev_A6K (θ₀ := 1) hεcone hC20 hphi one_pos hjt htj
+  refine sliceBCBD_kernel_body_sep_alignedG_ev (θ₀ := 1) hεcone hC20 hphi one_pos hjt htj
     hcanK (Eventually.of_forall hacc) (Eventually.of_forall hrad) (Eventually.of_forall hord)
     hpinchK0 (fun n => (K n).toHistory) rfl σ hσ y hyG R hRpos hRn (fun n => (hRlt n).le) hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin one_pos hsmall hclock a₀
-    (fun n => (ha₀ n).le) (hpin_kernel_A6K K recordsF ha₀ hHI)
-    (hRa_kernel_A6K aSeed R hRlt hRa1) (fun _ => 0) (hT₀X_zero_A6K aSeed) (hOldX_kernel_A6K K _)
-    (hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn))
+    (fun n => (ha₀ n).le) (hpin_kernel K recordsF ha₀ hHI)
+    (hRa_kernel aSeed R hRlt hRa1) (fun _ => 0) (hT₀X_zero aSeed) (hOldX_kernel K _)
+    (hfin_ev_of_le_ofReal hdistσ)
     hκd hvolK (fun n _ => (Real.sqrt (Q n))⁻¹) (fun n => by rw [hρQ n]; exact hRQ n)
     (fun B _ => Eventually.of_forall fun n i hi b _ _ => by rw [hρQ n]; exact hscaleK n i hi b)
     (fun n e he => by
@@ -131,12 +133,12 @@ theorem hanchor0_body_A6K {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone :
         min_eq_left (hle.trans ((hjt n).le.trans (htK n)))
       have h := hslabK n e
       rw [hmin] at h
-      exact derivativeBoundBefore_const_mono_A6K hCt
+      exact derivativeBoundBefore_const_mono hCt
         (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _
           (le_max_right _ _) h))
     (fun n => by
       rw [hρQ n]
-      exact derivativeBoundBefore_const_mono_A6K hCt
+      exact derivativeBoundBefore_const_mono hCt
         (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_right _ _)
           (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_mono _ (le_min (htj n).le (htK n))
             (hslabK n (j n)))))

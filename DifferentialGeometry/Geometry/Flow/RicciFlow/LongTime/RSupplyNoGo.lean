@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RSupplyLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_output_scalar_ge_of_record_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem exists_output_scalar_ge_of_record {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hδ : R.delta b.1.1 ≤ 1 / 8646) :
     ∃ q : (H.stage i.succ).Carrier,
@@ -67,8 +68,8 @@ theorem exists_output_scalar_ge_of_record_C12X {H : ObservedHistory.{u}} {i : Fi
     have hord : 2 ≤ R.order b.1.1 := by
       have h := (le_max_left _ _).trans (R.order_lower b.1.1)
       omega
-    have hlow := (R.neck b.1.1).scalar_lower_NK hord hδ hcl
-    have hchartNK := (R.neck b.1.1).metricScalarAt_chart_NK ⟨_, hin⟩
+    have hlow := (R.neck b.1.1).scalar_lower hord hδ hcl
+    have hchartNK := (R.neck b.1.1).metricScalarAt_chart ⟨_, hin⟩
     have hscale := DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric
       (R.neck b.1.1).scale (R.neck b.1.1).scale_pos (H.event i).terminal.metric
       ((R.neck b.1.1).chart ⟨_, hin⟩)
@@ -128,7 +129,7 @@ universe u
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem ratio_of_scalar_bounds_C12X {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ) (hJ : 0 < J)
+theorem ratio_of_scalar_bounds {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ) (hJ : 0 < J)
     (hnr : n ≤ 1 / J * r) (hsc : (n ^ 2)⁻¹ / 2 < (ρ ^ 2)⁻¹) : J ^ 2 * ρ ^ 2 < 2 * r ^ 2 := by
   have hn2 : 0 < 2 * n ^ 2 := by positivity
   have hρ2 : 0 < ρ ^ 2 := by positivity
@@ -145,7 +146,7 @@ theorem ratio_of_scalar_bounds_C12X {n r ρ J : ℝ} (hn : 0 < n) (hρ : 0 < ρ)
     _ = 2 * (n * J) ^ 2 := by ring
     _ ≤ 2 * r ^ 2 := by linarith
 
-theorem false_of_ratio_and_look_C12X {J ρ r C' : ℝ} (hρ : 0 < ρ) (hr : 0 < r) (hJ1 : 1 ≤ J)
+theorem false_of_ratio_and_look {J ρ r C' : ℝ} (hρ : 0 < ρ) (hr : 0 < r) (hJ1 : 1 ≤ J)
     (hJC : 2 * C' ^ 2 < J) (hratio : J ^ 2 * ρ ^ 2 < 2 * r ^ 2) (hlook : r ≤ C' * ρ) :
     False := by
   have h1 : r ^ 2 ≤ (C' * ρ) ^ 2 := pow_le_pow_left₀ hr.le hlook 2
@@ -157,7 +158,7 @@ theorem false_of_ratio_and_look_C12X {J ρ r C' : ℝ} (hρ : 0 < ρ) (hr : 0 < 
   have h3 : J ^ 2 < 2 * C' ^ 2 := lt_of_mul_lt_mul_right h2 hρ2.le
   nlinarith
 
-theorem affine_last_stage_C12X {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
+theorem affine_last_stage {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) :
     J.stage (Fin.last J.eventCount) = K.stage (Fin.last K.eventCount) ∧
       HEq (J.initialMetric (Fin.last J.eventCount)) (K.initialMetric (Fin.last K.eventCount)) := by
@@ -172,22 +173,22 @@ theorem affine_last_stage_C12X {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset
   exact ⟨h1.symm.trans (A.stage_eq (Fin.last K.eventCount)),
     h2.symm.trans (A.initialMetric_heq (Fin.last K.eventCount))⟩
 
-theorem exists_scalar_ge_transport_C12X {A B : OrientedThreeStage.{u}} (hAB : A = B)
+theorem exists_scalar_ge_transport {A B : OrientedThreeStage.{u}} (hAB : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {c : ℝ}
     (h : ∃ y : A.Carrier, c ≤ metricScalarAt gA y) : ∃ y : B.Carrier, c ≤ metricScalarAt gB y := by
   subst hAB
   obtain rfl := eq_of_heq hg
   exact h
 
-theorem exists_scalar_ge_index_C12X {H : ObservedHistory.{u}} {a b : Fin (H.eventCount + 1)}
+theorem exists_scalar_ge_index {H : ObservedHistory.{u}} {a b : Fin (H.eventCount + 1)}
     (hab : a = b) {c : ℝ}
     (h : ∃ y : (H.stage a).Carrier, c ≤ metricScalarAt (H.initialMetric a) y) :
     ∃ y : (H.stage b).Carrier, c ≤ metricScalarAt (H.initialMetric b) y := by
   subst hab
   exact h
 
-theorem recent_surgery_ratio_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve) {j : ℕ}
+theorem recent_surgery_ratio {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) {j : ℕ}
     (hj : (8646 : ℝ) ≤ (j : ℝ) + 2) (i : Fin (T.block (j + 1)).history.eventCount)
     (hlast : i.succ = Fin.last (T.block (j + 1)).history.eventCount)
     (hrecent : preparedSpatialHorizon j < (T.block (j + 1)).history.time i.succ)
@@ -210,16 +211,16 @@ theorem recent_surgery_ratio_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     hsucc.recent_records i hrecent ⟨b.1.1⟩
   have hnpos : 0 < ((T.block (j + 1)).records i).nominalRadius ⟨b.1.1⟩ :=
     ((T.block (j + 1)).records i).nominal_pos _
-  have hB := exists_output_scalar_ge_of_record_C12X ((T.block (j + 1)).records i) b hδ
-  have hB' := exists_scalar_ge_index_C12X hlast hB
-  obtain ⟨hst, hmet⟩ := affine_last_stage_C12X (T.block (j + 1)).affine
-  obtain ⟨y, hy⟩ := exists_scalar_ge_transport_C12X hst hmet hB'
-  have hA := restart_scalar_lt_rNext_C12X (T.ready (j + 1)).lookahead y
-  exact ratio_of_scalar_bounds_C12X hnpos (T.ready (j + 1)).lookahead.rNext_pos hJ hnom
+  have hB := exists_output_scalar_ge_of_record ((T.block (j + 1)).records i) b hδ
+  have hB' := exists_scalar_ge_index hlast hB
+  obtain ⟨hst, hmet⟩ := affine_last_stage (T.block (j + 1)).affine
+  obtain ⟨y, hy⟩ := exists_scalar_ge_transport hst hmet hB'
+  have hA := restart_scalar_lt_rNext (T.ready (j + 1)).lookahead y
+  exact ratio_of_scalar_bounds hnpos (T.ready (j + 1)).lookahead.rNext_pos hJ hnom
     (hy.trans_lt hA)
 
-theorem eventually_no_recent_surgery_of_hlook_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve)
+theorem eventually_no_recent_surgery_of_hlook {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    (T : BlockTower pBase C P g Cdist cMax Dstar εReserve)
     (hlook : ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j →
       (T.block j).radius ≤ C' * (T.lookahead j).rNext) :
     ∃ N : ℕ, ∀ j : ℕ, N ≤ j → ∀ i : Fin (T.block (j + 1)).history.eventCount,
@@ -233,12 +234,12 @@ theorem eventually_no_recent_surgery_of_hlook_C12X {Cdist : ℝ≥0} {cMax Dstar
   have hceil : 2 * C' ^ 2 ≤ (⌈2 * C' ^ 2⌉₊ : ℝ) := Nat.le_ceil _
   have hk : (0 : ℝ) ≤ (k₀ : ℝ) := Nat.cast_nonneg k₀
   have hj : (8646 : ℝ) ≤ (j : ℝ) + 2 := by linarith
-  have hratio := recent_surgery_ratio_C12X T hj i hlast hrec b
-  exact false_of_ratio_and_look_C12X (T.ready (j + 1)).lookahead.rNext_pos
+  have hratio := recent_surgery_ratio T hj i hlast hrec b
+  exact false_of_ratio_and_look (T.ready (j + 1)).lookahead.rNext_pos
     (T.block (j + 1)).radius_pos (by linarith) (by linarith) hratio (hC (j + 1) (by omega))
 
-theorem not_hlook_of_frequently_recent_surgery_C12X {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    (T : BlockTower_C11W pBase C P g Cdist cMax Dstar εReserve)
+theorem not_hlook_of_frequently_recent_surgery {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    (T : BlockTower pBase C P g Cdist cMax Dstar εReserve)
     (hfreq : ∀ N : ℕ, ∃ j : ℕ, N ≤ j ∧ ∃ i : Fin (T.block (j + 1)).history.eventCount,
       i.succ = Fin.last (T.block (j + 1)).history.eventCount ∧
       preparedSpatialHorizon j < (T.block (j + 1)).history.time i.succ ∧
@@ -246,7 +247,7 @@ theorem not_hlook_of_frequently_recent_surgery_C12X {Cdist : ℝ≥0} {cMax Dsta
     ¬ ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j →
       (T.block j).radius ≤ C' * (T.lookahead j).rNext := by
   intro hlook
-  obtain ⟨N, hN⟩ := eventually_no_recent_surgery_of_hlook_C12X T hlook
+  obtain ⟨N, hN⟩ := eventually_no_recent_surgery_of_hlook T hlook
   obtain ⟨j, hNj, i, hlast, hrec, ⟨b⟩⟩ := hfreq N
   exact (hN j hNj i hlast hrec).false b
 

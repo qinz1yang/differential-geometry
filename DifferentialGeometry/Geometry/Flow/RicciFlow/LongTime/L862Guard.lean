@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem guardWin_of_guardHalf_O28 (Hp : AnalyticSurgeryProfile F δ) {C Λ t r : ℝ}
+theorem guardWin_of_guardHalf (Hp : AnalyticSurgeryProfile F δ) {C Λ t r : ℝ}
     (hwin : Λ * r ^ 2 ≤ t / 2)
     (hguard : ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
@@ -25,7 +26,7 @@ theorem guardWin_of_guardHalf_O28 (Hp : AnalyticSurgeryProfile F δ) {C Λ t r :
   intro n i hi h
   exact hguard n i ⟨by linarith [hi.1], hi.2⟩ h
 
-theorem guard_rescale_O28 {C C' r r' ν : ℝ} (hr : 0 < r) (hr' : 0 ≤ r') (hC' : 0 ≤ C')
+theorem guard_rescale {C C' r r' ν : ℝ} (hr : 0 < r) (hr' : 0 ≤ r') (hC' : 0 ≤ C')
     (hCC : C' * r ≤ C * r') (hν : C * ν ≤ r) : C' * ν ≤ r' := by
   rcases le_or_gt 0 ν with h0 | h0
   · have h1 : C' * r * ν ≤ C * r' * ν := mul_le_mul_of_nonneg_right hCC h0
@@ -34,7 +35,7 @@ theorem guard_rescale_O28 {C C' r r' ν : ℝ} (hr : 0 < r) (hr' : 0 ≤ r') (hC
     exact le_of_mul_le_mul_right h3 hr
   · exact (mul_nonpos_of_nonneg_of_nonpos hC' h0.le).trans hr'
 
-theorem guardWin_restart_O28 (Hp : AnalyticSurgeryProfile F δ) {C C' Λ t u r r' : ℝ}
+theorem guardWin_restart (Hp : AnalyticSurgeryProfile F δ) {C C' Λ t u r r' : ℝ}
     (hr : 0 < r) (hr' : 0 ≤ r') (hC' : 0 ≤ C') (hCC : C' * r ≤ C * r') (hut : u ≤ t)
     (hwin : t - Λ * r ^ 2 ≤ u - Λ * r' ^ 2)
     (hguard : ∀ n (i : Fin (F.tower.history n).eventCount),
@@ -44,10 +45,10 @@ theorem guardWin_restart_O28 (Hp : AnalyticSurgeryProfile F δ) {C C' Λ t u r r
       (F.tower.history n).time i.succ ∈ Icc (u - Λ * r' ^ 2) u →
         ∀ h, C' * (Hp.records n i).nominalRadius h ≤ r' := by
   intro n i hi h
-  exact guard_rescale_O28 hr hr' hC' hCC
+  exact guard_rescale hr hr' hC' hCC
     (hguard n i ⟨hwin.trans hi.1, hi.2.trans hut⟩ h)
 
-theorem restart_guardWin_O28 (Hp : AnalyticSurgeryProfile F δ) {C₁ C' Λ b t u r0 r' : ℝ}
+theorem restart_guardWin (Hp : AnalyticSurgeryProfile F δ) {C₁ C' Λ b t u r0 r' : ℝ}
     (hΛ : 0 ≤ Λ) (ht : 0 ≤ t) (hΛb : Λ * b ^ 2 ≤ 1 / 2) (hr0 : 0 < r0)
     (hr0b : r0 ≤ b * Real.sqrt t) (hr' : 0 ≤ r') (hC' : 0 ≤ C') (hCC : C' * r0 ≤ C₁ * r')
     (hut : u ≤ t) (hwin : t - Λ * r0 ^ 2 ≤ u - Λ * r' ^ 2)
@@ -64,10 +65,10 @@ theorem restart_guardWin_O28 (Hp : AnalyticSurgeryProfile F δ) {C₁ C' Λ b t 
     have h2 : Λ * r0 ^ 2 ≤ Λ * (b ^ 2 * t) := mul_le_mul_of_nonneg_left hsq hΛ
     have h3 : Λ * b ^ 2 * t ≤ 1 / 2 * t := mul_le_mul_of_nonneg_right hΛb ht
     nlinarith
-  exact guardWin_restart_O28 Hp hr0 hr' hC' hCC hut hwin
-    (guardWin_of_guardHalf_O28 Hp hfit hguard)
+  exact guardWin_restart Hp hr0 hr' hC' hCC hut hwin
+    (guardWin_of_guardHalf Hp hfit hguard)
 
-theorem guardHalf_of_neck_fraction_O28 (Hp : AnalyticSurgeryProfile F δ) {C θ : ℝ}
+theorem guardHalf_of_neck_fraction (Hp : AnalyticSurgeryProfile F δ) {C θ : ℝ}
     (hC : 0 < C) (hθ : 0 < θ) :
     ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ t → ∀ r : ℝ, θ * Hp.parameters.neckRadius t ≤ r →
       ∀ n (i : Fin (F.tower.history n).eventCount),
@@ -80,7 +81,7 @@ theorem guardHalf_of_neck_fraction_O28 (Hp : AnalyticSurgeryProfile F δ) {C θ 
     field_simp
   linarith
 
-theorem hnom_of_guardWin_O28 (Hp : AnalyticSurgeryProfile F δ) (n : ℕ)
+theorem hnom_of_guardWin (Hp : AnalyticSurgeryProfile F δ) (n : ℕ)
     {a v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon} {C Λ t r : ℝ}
     (ha : t - Λ * r ^ 2 ≤ a.val) (hv : v.val ≤ t)
     (hguard : ∀ n (i : Fin (F.tower.history n).eventCount),

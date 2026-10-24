@@ -56,7 +56,7 @@ open Bundle Manifold Set Topology
 noncomputable section
 universe u v
 
-namespace OrientationAssembly
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 
 abbrev csModel : Type := EuclideanSpace ℝ (Fin 3)
 abbrev csSphere : Type := Metric.sphere (0 : csModel) 1
@@ -114,10 +114,10 @@ theorem collarMap_isLocalDiffeomorph' (c : BallChart 3 (𝓡 3) M) (d : BallChar
   let _ := csIsManifold c d aD.toHomeomorph (contDiffOn_reflectMap aD) (contDiffOn_reflectMapInv aD)
   exact collarMap_isLocalDiffeomorph c d aD (mem_atlas_seamChartX c d aD.toHomeomorph)
 
-end OrientationAssembly
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 
 namespace AssemblyReduction
-open OrientationAssembly
+open DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 abbrev csModel : Type := EuclideanSpace ℝ (Fin 3)
 abbrev csSphere : Type := Metric.sphere (0 : csModel) 1
 open DifferentialGeometry.Topology ConnectedSumQuotient

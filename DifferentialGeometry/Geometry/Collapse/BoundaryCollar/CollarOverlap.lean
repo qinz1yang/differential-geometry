@@ -69,7 +69,7 @@ theorem NearlyCuspidalBoundary.bcp03b (B : NearlyCuspidalBoundary W g K δ) (hδ
   have h1 : (0 : ℝ≥0∞) < ENNReal.ofReal 1 := by norm_num
   exact absurd (h1.trans_le h) (lt_irrefl 0)
 
-theorem CuspEmbedding.bcp01_sublevel_subset {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.sublevel_subset {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ) (har : a < 90), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧

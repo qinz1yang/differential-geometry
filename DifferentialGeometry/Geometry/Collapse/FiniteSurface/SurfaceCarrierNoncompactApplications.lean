@@ -45,53 +45,8 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit_noncompact {N W : Type u} [M
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
       0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, φ, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, hR, -⟩ :=
-    surfaceFactor_smoothCarrier_noncompact (finiteMetricReindex K hK G) (two_le_reindex K hK)
+    surfaceFactor_smoothCarrier_noncompact (finiteMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
       (finiteMetricReindex_enorm K hK G) hsec' e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨ψ⟩, κ, hsecS, hR⟩
-
-theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u} [MetricSpace N]
-    [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N] [ConnectedSpace N]
-    [MetricSpace W] (K : ℕ) (hK : 5 ≤ K)
-    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3
-      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
-    (hRiem : letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) :=
-        ⟨G.toRiemannianMetric⟩
-      IsRiemannianManifold 𝓘(ℝ, E3) N)
-    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
-    (oN : ManifoldOrientation (𝓡 3) N 3) (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
-    ∃ (S : Type u) (_ : MetricSpace S) (_ : ChartedSpace E2 S) (_ : IsManifold (𝓡 2) ∞ S),
-      CompleteSpace S ∧ ConnectedSpace S ∧ Nonempty (S ≃ᵢ W) ∧
-      ∃ δ₀ > 0, ∀ (z₀ : S) (q : S → ℝ) (δ : ℝ), 0 < δ → δ ≤ δ₀ → q z₀ = 0 →
-        (∀ y ∈ closedBall z₀ 10, 0 ≤ q y) →
-        (∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10, |dist (q y) (q y') - dist y y'| ≤ δ) →
-        (∀ t ∈ Icc (0 : ℝ) 10, ∃ y ∈ closedBall z₀ 10, |q y - t| ≤ δ) →
-        ∀ μ : ℝ, 0 < μ → μ < 1 / 100 →
-        ∃ h : S → ℝ, ∀ s ∈ Icc (3 : ℝ) 6,
-          IsCompact {x | dist x z₀ < 9 ∧ h x ≤ s} ∧
-          closedBall z₀ (s - μ) ⊆ {x | dist x z₀ < 9 ∧ h x ≤ s} ∧
-          {x | dist x z₀ < 9 ∧ h x ≤ s} ⊆ ball z₀ (s + μ) ∧
-          ∃ b : ClosedCell 2 → S, Manifold.IsSmoothEmbedding (𝓡∂ 2) (𝓡 2) ∞ b ∧
-            range b = {x | dist x z₀ < 9 ∧ h x ≤ s} ∧
-            range (b ∘ cellBoundaryInclusion 2) = {x | dist x z₀ < 9 ∧ h x = s} := by
-  let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
-  let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
-  have hK4 : 4 ≤ K := by omega
-  have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
-      0 ≤ (finiteMetricReindex K hK4 G).sectionalCurvature x v w := fun x v w => hsec x v w
-  obtain ⟨S, mS, cS, iS, hc, hconn, ⟨o⟩, φ, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, hR, hnormS⟩ :=
-    surfaceFactor_smoothCarrier_oriented_noncompact (finiteMetricReindex K hK4 G)
-      (two_le_reindex K hK4) (finiteMetricReindex_enorm K hK4 G) hsec' oN e
-  let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ.toRiemannianMetric⟩
-  have _ : IsRiemannianManifold (𝓡 2) S := hR
-  let κ' : ContMDiffRiemannianMetric (𝓡 2) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E2
-      (TangentSpace (𝓡 2) : S → Type _) :=
-    { κ with contMDiff := by rw [withTop_natCast_add_one]; exact κ.contMDiff }
-  have hr : (3 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by exact_mod_cast (show 3 ≤ K - 2 by omega)
-  obtain ⟨δ₀, hδ₀, hcore⟩ := finiteSurface_edge_model_core o κ' hr (fun x w => hnormS x w)
-    (fun x v w => hsecS x v w) (ε := 1 / 200) (by norm_num) (by norm_num)
-  refine ⟨S, mS, cS, iS, hc, hconn, ⟨ψ⟩, δ₀, hδ₀,
-    fun z₀ q δ hδ hδδ hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
-  obtain ⟨h, -, -, -, -, hdisk, -⟩ := hcore z₀ q δ hδ hδδ hq0 hqnn hdist hdense μ hμ hμ1
-  exact ⟨h, hdisk⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -111,7 +112,6 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative
   · intro t ht
     have hnonneg := hRic t (interior_subset ht) x v
     nlinarith
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [IsManifold I 1 M]
   [SigmaCompactSpace M] in

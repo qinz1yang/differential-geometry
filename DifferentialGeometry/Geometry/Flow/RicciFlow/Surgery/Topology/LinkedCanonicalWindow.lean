@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +21,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {δ : ℝ}
 
-theorem eq_lowerOrder_of_map_eq_C12X {x₀ : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
+theorem eq_lowerOrder_of_map_eq {x₀ : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (dH : normalizedDatum g x₀ δ k) (hjk : j ≤ k) (hmap : d.map = dH.map)
     (hside : d.retainedSide = dH.retainedSide) : d = dH.lowerOrder hjk := by
   cases d
@@ -28,20 +30,20 @@ theorem eq_lowerOrder_of_map_eq_C12X {x₀ : M} {j k : ℕ} (d : normalizedDatum
   cases hside
   rfl
 
-theorem offsetPoint_congr_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
+theorem offsetPoint_congr {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hmap : d.map = d'.map) {σ : ℝ} (hσ : σ ^ 2 = 1) :
     d.offsetPoint hσ = d'.offsetPoint hσ := by
   unfold offsetPoint
   rw [hmap]
 
-theorem recenteringMap_congr_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
+theorem recenteringMap_congr {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hmap : d.map = d'.map) {ε σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
     d.recenteringMap hσ hfit = d'.recenteringMap hσ hfit := by
   unfold recenteringMap
   rw [hmap]
 
-theorem exists_highOrder_of_heq_lowerOrder_C12X {x x' : M} {j K : ℕ} (hx : x = x')
+theorem exists_highOrder_of_heq_lowerOrder {x x' : M} {j K : ℕ} (hx : x = x')
     (Dh : normalizedDatum g x δ K) (hjK : j ≤ K) (d : normalizedDatum g x' δ j)
     (hd : HEq d (Dh.lowerOrder hjK)) :
     ∃ dH : normalizedDatum g x' δ K, dH.map = d.map ∧ dH.retainedSide = d.retainedSide := by
@@ -59,7 +61,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {δ : ℝ}
 
-theorem exists_raiseOrder_C12X {x₀ : M} {j k : ℕ} (dH : normalizedDatum g x₀ δ k) (hjk : j ≤ k)
+theorem exists_raiseOrder {x₀ : M} {j k : ℕ} (dH : normalizedDatum g x₀ δ k) (hjk : j ≤ k)
     {A : ℝ} {hA : 0 < A} {D : ℝ} (hD : 0 < D) {m : ℕ} {ε : ℝ}
     (w : CanonicalStaticInsertionWitness (dH.lowerOrder hjk) A hA D m ε) :
     ∃ w' : CanonicalStaticInsertionWitness dH A hA D m ε, w'.windowMetric = w.windowMetric := by
@@ -80,15 +82,15 @@ theorem exists_raiseOrder_C12X {x₀ : M} {j k : ℕ} (dH : normalizedDatum g x�
     rfl
   · rw [w'.properties.windowMap_eq, w.properties.windowMap_eq]
 
-theorem exists_transfer_C12X {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
+theorem exists_transfer {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀ δ j)
     (d' : normalizedDatum g x₀' δ k) (hx : x₀ = x₀') (hjk : j ≤ k) (hmap : d.map = d'.map)
     (hside : d.retainedSide = d'.retainedSide) {A : ℝ} {hA : 0 < A} {D : ℝ} (hD : 0 < D)
     {m : ℕ} {ε : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ε) :
     ∃ w' : CanonicalStaticInsertionWitness d' A hA D m ε, w'.windowMetric = w.windowMetric := by
   subst hx
-  have he := normalizedDatum.eq_lowerOrder_of_map_eq_C12X d d' hjk hmap hside
+  have he := normalizedDatum.eq_lowerOrder_of_map_eq d d' hjk hmap hside
   subst he
-  exact exists_raiseOrder_C12X d' hjk hD w
+  exact exists_raiseOrder d' hjk hD w
 
 end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
 
@@ -100,7 +102,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M}
 
-theorem exists_linked_upgrade_C12X {x : M} {δ c : ℝ} {j₀ k K : ℕ}
+theorem exists_linked_upgrade {x : M} {δ c : ℝ} {j₀ k K : ℕ}
     (d₀ : normalizedDatum g x δ j₀) (dH : normalizedDatum g x δ K) (hH : dH.map = d₀.map)
     {σ : ℝ} (hσ : σ ^ 2 = 1) (hfit : (c * δ)⁻¹ + 1 ≤ δ⁻¹)
     (dCap : normalizedDatum g (d₀.offsetPoint hσ) (c * δ) k)
@@ -112,10 +114,10 @@ theorem exists_linked_upgrade_C12X {x : M} {δ c : ℝ} {j₀ k K : ℕ}
     ∃ (dU : normalizedDatum g (d₀.offsetPoint hσ) (c * δ) K)
       (wU : CanonicalStaticInsertionWitness dU A hA D m ε), wU.windowMetric = w.windowMetric := by
   have hx : dH.offsetPoint hσ = d₀.offsetPoint hσ :=
-    normalizedDatum.offsetPoint_congr_C12X dH d₀ hH hσ
+    normalizedDatum.offsetPoint_congr dH d₀ hH hσ
   have hmap : dCap.map = dR.map := by
-    rw [hcap, hR, normalizedDatum.recenteringMap_congr_C12X dH d₀ hH hσ hfit]
-  obtain ⟨wU, hwU⟩ := CanonicalStaticInsertionWitness.exists_transfer_C12X dCap dR hx.symm hkK
+    rw [hcap, hR, normalizedDatum.recenteringMap_congr dH d₀ hH hσ hfit]
+  obtain ⟨wU, hwU⟩ := CanonicalStaticInsertionWitness.exists_transfer dCap dR hx.symm hkK
     hmap (hside.trans hRside.symm) hD w
   clear hmap hR hRside
   revert dR
@@ -127,7 +129,7 @@ end DifferentialGeometry.RicciFlow.StandardCap
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem two_floor_inv_mul_le_C12X {c δ : ℝ} {K : ℕ} (hc : 1 ≤ c) (hδ : 0 < δ)
+theorem two_floor_inv_mul_le {c δ : ℝ} {K : ℕ} (hc : 1 ≤ c) (hδ : 0 < δ)
     (hK : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ K) : 2 * ⌊(c * δ)⁻¹⌋₊ ≤ K := by
   have hle : (c * δ)⁻¹ ≤ δ⁻¹ :=
     inv_anti₀ hδ (le_mul_of_one_le_left hδ.le hc)
@@ -143,7 +145,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-def hasLinkedCanonicalWindow_C12X (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
+def hasLinkedCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ' : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ' k)
     (w : StandardCap.CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε),
@@ -157,12 +159,12 @@ def hasLinkedCanonicalWindow_C12X (S : E.PresentedStaticCap fixed D m ε b) : Pr
       S.window x = S.inclusion (S.witness.cap z)) ∧
     δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k
 
-theorem hasLinkedCanonicalWindow_C12X.hasCanonicalWindow {S : E.PresentedStaticCap fixed D m ε b}
-    (h : S.hasLinkedCanonicalWindow_C12X) : S.hasCanonicalWindow := by
+theorem hasLinkedCanonicalWindow.hasCanonicalWindow {S : E.PresentedStaticCap fixed D m ε b}
+    (h : S.hasLinkedCanonicalWindow) : S.hasCanonicalWindow := by
   obtain ⟨x₀, δ', k, d, w, h1, h2, h3, -, -⟩ := h
   exact ⟨x₀, δ', k, d, w, h1, h2, h3⟩
 
-theorem hasLinkedCanonicalWindow_of_terminal_window_C12X (S : E.PresentedStaticCap fixed D m ε b)
+theorem hasLinkedCanonicalWindow_of_terminal_window (S : E.PresentedStaticCap fixed D m ε b)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (hG : E.incoming = G) (hL : HEq E.terminal L)
     {x₀ : G.terminalRegularOpen} {δ : ℝ} {k : ℕ}
@@ -174,7 +176,7 @@ theorem hasLinkedCanonicalWindow_of_terminal_window_C12X (S : E.PresentedStaticC
         (mfderiv ThreeModel ThreeModel S.window x z))
     (hmark : ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z))
-    (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow_C12X := by
+    (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow := by
   cases hG
   cases eq_of_heq hL
   exact ⟨x₀, δ, k, d, w, hscale.symm, hmetric, hmark, hδS, hk⟩
@@ -225,10 +227,10 @@ private theorem hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
         (mfderiv ThreeModel ThreeModel J x z))
     (hMark : ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z))
-    (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow_C12X := by
+    (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow := by
   have hmetric := s10_window_inner_of_map_metric_eq E.outputMetric gRet hOutput hScale
     w.windowMetric gWindow hWindow S.window J hMap hInner
-  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window_C12X
+  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window
     S G L hG hL d w hScale hmetric hMark hδS hk
 
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian in
@@ -259,7 +261,7 @@ private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
       (∀ x, S.window x = F (w.window x)) →
       (∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
         S.window x = S.inclusion (S.witness.cap z)) →
-      δ ≤ S.delta → 2 * ⌊δ⁻¹⌋₊ ≤ k → S.hasLinkedCanonicalWindow_C12X := by
+      δ ≤ S.delta → 2 * ⌊δ⁻¹⌋₊ ≤ k → S.hasLinkedCanonicalWindow := by
   let : ChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
     DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
       transitionEnd_pos (inv_pos.mpr d.precision_pos)
@@ -279,7 +281,7 @@ private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
     S G L hG hL dU wU gRet w.windowMetric (F ∘ w.window) hOutput hWindow hScale
     (funext hMap) hInner hMark hδS hk
 
-theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
+theorem hasLinkedCanonicalWindow_of_finite_metric
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (orientation : SmoothOrientation ThreeModel M)
@@ -345,7 +347,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
           (∀ b (z : ThreeBall), ∃ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
             (S b).window u = (S b).inclusion ((S b).witness.cap z)) →
-          ∀ b, (S b).hasLinkedCanonicalWindow_C12X := by
+          ∀ b, (S b).hasLinkedCanonicalWindow := by
   intros Q Ret Bidx oRet G L E hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w K dU wU hwU hK
     hOutput e S hSδ hscale hwindow hcap b
   exact hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
@@ -360,7 +362,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
       G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w (e b))
     hOutput (hwU (e b)) (hscale b) (hwindow b) (hcap b) (hSδ b) (hK (e b))
 
-theorem hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
+theorem hasLinkedCanonicalWindow_of_finite_metric_stage
     (P : OrientedThreeStage.{u})
     {ι : Type} [Finite ι] {precision : ι → ℝ}
     (hδ : ∀ j, 0 < precision j)
@@ -424,11 +426,11 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
           (∀ b (z : ThreeBall), ∃ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
             (S b).window u = (S b).inclusion ((S b).witness.cap z)) →
-          ∀ b, (S b).hasLinkedCanonicalWindow_C12X := by
+          ∀ b, (S b).hasLinkedCanonicalWindow := by
   revert f
   rw [← P.ofSmoothOrientation_smoothOrientation]
   intro f hf hdisj hs R
-  exact hasLinkedCanonicalWindow_of_finite_metric_C12X P.smoothOrientation hδ f hf hdisj hs R
+  exact hasLinkedCanonicalWindow_of_finite_metric P.smoothOrientation hδ f hf hdisj hs R
 
 end
 

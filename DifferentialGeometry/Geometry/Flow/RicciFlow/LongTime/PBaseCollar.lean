@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,29 +15,29 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem collarAdmitsAllOrders_of_staticCollarAdmits_C11PB {A : ℝ} {hA : 0 < A}
+theorem collarAdmitsAllOrders_of_staticCollarAdmits {A : ℝ} {hA : 0 < A}
     (h : DifferentialGeometry.RicciFlow.StandardCap.StaticCollarAdmits.{0, 0, u} A hA) :
-    collarAdmitsAllOrders_C11E.{u} A hA := by
+    collarAdmitsAllOrders.{u} A hA := by
   intro D hD m ε hε
   obtain ⟨δ₀, hδ₀, -, hb⟩ := h D hD m ε hε
   exact ⟨δ₀, hδ₀, fun δ' hδ' hle M _ _ _ _ g x₀ d => hb δ' hδ' hle g x₀ d⟩
 
-theorem collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB {fixed : StaticCapScaffold}
+theorem collarAdmitsAllOrders_of_fixed_ofCollarLength {fixed : StaticCapScaffold}
     (h : ∃ (A : ℝ) (hA : 0 < A), fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      collarAdmitsAllOrders_C11E.{u} A hA) :
-    collarAdmitsAllOrders_C11E.{u} fixed.collarLength fixed.collar_pos := by
+      collarAdmitsAllOrders.{u} A hA) :
+    collarAdmitsAllOrders.{u} fixed.collarLength fixed.collar_pos := by
   obtain ⟨A, hA, rfl, hcol⟩ := h
   exact hcol
 
-theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
+theorem exists_prepared_spatial_chains_from_initial_pBaseCollar :
     ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
-    C.epsilon ≤ εStrong_C12X.{u} ∧
+    C.epsilon ≤ εStrong.{u} ∧
     (∃ (A : ℝ) (hA : 0 < A), fixed = StaticCapScaffold.ofCollarLength A hA ∧
-      collarAdmitsAllOrders_C11E.{u} A hA) ∧
+      collarAdmitsAllOrders.{u} A hA) ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
-      pBase.fixed = fixed ∧ ModelConstraintsSupply_C11E pBase εProf_C11E.{u} ∧
-      capWindowRadius_C11E + 1 ≤ pBase.modelRadius ∧
+      pBase.fixed = fixed ∧ ModelConstraintsSupply pBase εProf.{u} ∧
+      capWindowRadius + 1 ≤ pBase.modelRadius ∧
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
       ∀ (budget : ∀ (n : ℕ)
       (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
@@ -52,21 +55,21 @@ theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
             (S.state n).history.time (Fin.last (S.state n).history.eventCount))) (r : ℝ),
         0 < r ∧ (S.state (n + 1)).radius = r ∧
         HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r := by
-  have hD : 0 < capWindowRadius_C11E + 1 := by
+  have hD : 0 < capWindowRadius + 1 := by
     have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold capWindowRadius
     positivity
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, ⟨-, A, hA, hfix, hcol⟩, prepareClass, analytic,
       makeBase⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u}
-      (capWindowRadius_C11E + 1) εProf_C11E.{u} hD εProf_pos_C11E.{u}
-  refine ⟨fixed, C, hεs, ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits_C11PB hcol⟩,
+    exists_closedBirthConstants_strong.{u}
+      (capWindowRadius + 1) εProf.{u} hD εProf_pos.{u}
+  refine ⟨fixed, C, hεs, ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits hcol⟩,
     ?_⟩
   intro P g
   obtain ⟨pBase, prepared, base, hquality, _, hfixed, hrc, hpar, hprepared, hDistance, hS⟩ :=
     makeBase P g
   rcases hS with ⟨hbase, _, _, _, _, _, _, _, _, _, hrbase, _, _⟩
-  obtain ⟨hprof, hrad⟩ := modelConstraints_capRadius_of_reserve_C12X prepared hpar hquality
+  obtain ⟨hprof, hrad⟩ := modelConstraints_capRadius_of_reserve prepared hpar hquality
   refine ⟨pBase, base, hfixed, hprof, hrad, hbase, hrbase, ?_⟩
   intro budget hbudget
   obtain ⟨S, hS0, -, hfut⟩ := exists_prepared_spatial_chain_with_distance_scalars Cdist pBase C
@@ -74,19 +77,19 @@ theorem exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB :
     analytic base hbase hDistance hrbase budget hbudget
   exact ⟨S, hS0, hfut⟩
 
-theorem exists_prepared_spatial_chains_from_initial_pBaseSupplies_C11PB :
-    ∃ C : ClosedBirthConstants, C.epsilon ≤ εStrong_C12X.{u} ∧
+theorem exists_prepared_spatial_chains_from_initial_pBaseSupplies :
+    ∃ C : ClosedBirthConstants, C.epsilon ≤ εStrong.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
-      CollarWindowSupply_C11E.{u} pBase ∧ ModelConstraintsSupply_C11E pBase εProf_C11E.{u} ∧
+      CollarWindowSupply.{u} pBase ∧ ModelConstraintsSupply pBase εProf.{u} ∧
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 := by
   obtain ⟨fixed, C, hεs, hpkg, hchain⟩ :=
-    exists_prepared_spatial_chains_from_initial_pBaseCollar_C11PB.{u}
+    exists_prepared_spatial_chains_from_initial_pBaseCollar.{u}
   refine ⟨C, hεs, fun P g => ?_⟩
   obtain ⟨pBase, base, hfixed, hprof, hrad, hhist, hrbase, -⟩ := hchain P g
   exact ⟨pBase, base,
-    collarWindowSupply_of_provider_fixed_C12X hfixed
-      (collarAdmitsAllOrders_of_fixed_ofCollarLength_C11PB hpkg) hrad,
+    collarWindowSupply_of_provider_fixed hfixed
+      (collarAdmitsAllOrders_of_fixed_ofCollarLength hpkg) hrad,
     hprof, hhist, hrbase⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

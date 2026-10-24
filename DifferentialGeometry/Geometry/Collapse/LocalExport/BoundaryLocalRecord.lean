@@ -10,7 +10,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_localRecord_OWF {N M H F : Type*} [TopologicalSpace N] [TopologicalSpace M]
+theorem exists_localRecord {N M H F : Type*} [TopologicalSpace N] [TopologicalSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ι : N → M} (hι : Continuous ι) {X : Set M} (hXo : IsOpen (ι ⁻¹' X))
     {f₀ : M → H} (hf₀ : Continuous f₀) {Zs : Set H} (hZ : ∀ p ∈ X, f₀ p ∈ Zs)

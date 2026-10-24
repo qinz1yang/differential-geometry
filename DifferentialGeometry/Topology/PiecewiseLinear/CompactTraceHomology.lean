@@ -30,15 +30,15 @@ section Leaves
 variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {env : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem compactTraceHomology
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (henv : Section34CompactFaceEnvelopes K K' h H (section34CompactVertexBallImage src f₁)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (henv : CompactFaceEnvelopes K K' h H (section34CompactVertexBallImage src f₁)
       env)
-    (s : Section34CompactSimplexIndex K 3)
+    (s : CompactSimplexIndex K 3)
     (hgen : CarriesFundamentalGroupOnto (h '' section34CompactSimplexRim s.1)
       (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
     {B BBd : Set (EuclideanSpace ℝ (Fin 3))}

@@ -236,7 +236,7 @@ theorem exists_ball_finiteSeminormAt_chart_sub_le [CompleteSpace M]
   have hκ2 : 1 < κ ^ 2 := by nlinarith
   obtain ⟨ε, hε, hball⟩ :=
     Metric.mem_nhds_iff.mp (eventually_finite_chart_metric_comparison g b hκ2)
-  refine ⟨ε / 3, by positivity, fun z hz => (hball (Metric.ball_subset_ball (by linarith) hz)).1,
+  refine ⟨ε / 3, by positivity, fun z hz => (hball (_root_.Metric.ball_subset_ball (by linarith) hz)).1,
     fun x hx x' hx' => ?_⟩
   have hκpos : 0 < κ := lt_trans zero_lt_one hκ
   set D := dist x x' with hD
@@ -404,7 +404,7 @@ theorem exists_local_distance_approximation_finite [CompleteSpace M]
     ?_, ?_, ?_⟩
   · intro x hx
     have hxs : x ∈ φ.source := by rw [hφ, extChartAt_source]; exact hx.1.1
-    have hmem : φ x ∈ B := Metric.ball_subset_ball (by linarith) hx.1.2
+    have hmem : φ x ∈ B := _root_.Metric.ball_subset_ball (by linarith) hx.1.2
     have := (hball hmem).2
     rw [Set.mem_preimage, φ.left_inv hxs] at this
     exact this.1

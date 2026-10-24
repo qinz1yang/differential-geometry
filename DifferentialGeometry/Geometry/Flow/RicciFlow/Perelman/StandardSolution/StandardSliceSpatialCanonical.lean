@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardYoungSpatialCanonical
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -251,7 +252,7 @@ private theorem edist_radial_segment_le (g : SmoothRiemannianMetric (𝓡 3) Thr
         rw [hB2]
         exact hb2
     _ = ENNReal.ofReal (Real.sqrt B * (s' - s)) := by
-        rw [setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
+        rw [setLIntegral_const, Real.volume_Icc, sub_zero, _root_.ENNReal.ofReal_one, mul_one]
 
 private theorem distance_upper_of_radial (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     {D θ Λ : ℝ} (hD : 0 < D) (hθ0 : 0 ≤ θ) (hΛ : 1 ≤ Λ)
@@ -673,7 +674,7 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨hlife, K, hK, hcurv⟩ := uniformStandardLifetime_slab Θp hΘp0 hlt
   obtain ⟨Cd, hCd, hder⟩ := uniformStandardLifetime_curvature_derivative_bounds_closed Θp hΘp0

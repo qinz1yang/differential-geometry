@@ -368,30 +368,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {w : Section34VertexIndex 𝒦 𝒦'} {Dj Jd : Set M₂}
+    (s : SimplexIndex 𝒦 3) {w : VertexIndex 𝒦 𝒦'} {Dj Jd : Set M₂}
     (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ section34VertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd)
-    (hDE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint Dj (section34SplitDiskImage src f₁ e))
-    (hDo : ∀ s' : Section34SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s'))
-    (hout : Disjoint (Dj \ Jd) (fbl s)) (t₀ : Section34SimplexIndex 𝒦 4)
-    (hst₀ : Section34Incident s.1 t₀.1) {c : OpenPartialHomeomorph M₂ E3}
+    (hDE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint Dj (section34SplitDiskImage src f₁ e))
+    (hDo : ∀ s' : SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s'))
+    (hout : Disjoint (Dj \ Jd) (fbl s)) (t₀ : SimplexIndex 𝒦 4)
+    (hst₀ : Incident s.1 t₀.1) {c : OpenPartialHomeomorph M₂ E3}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂) (hHc : H t₀.1 ⊆ c.source)
     (hfsc : fbl s ⊆ c.source)
     (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source)
     (hTcomp : IsCompact (section34FaceTorus (section34VertexBallImage src f₁) s)) {O₀ : Set M₂}
-    (hO₀def : O₀ = interior (H t₀.1) \ ⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-      (section34VertexBallImage src f₁ w' ∩ H t₀.1).Nonempty ∧ ¬ Section34Incident w'.1 s.1},
+    (hO₀def : O₀ = interior (H t₀.1) \ ⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+      (section34VertexBallImage src f₁ w' ∩ H t₀.1).Nonempty ∧ ¬ Incident w'.1 s.1},
       section34VertexBallImage src f₁ w') (hO₀ : IsOpen O₀) (hfO₀ : fbl s ⊆ O₀)
     (hSgO₀ : frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ O₀ =
       frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ O₀)
@@ -399,10 +399,10 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     (hQP : Disjoint (interior (fbl s)) Q) (hQH : Q ⊆ interior (H t₀.1))
     (hunclean : ¬ (Disjoint (interior Q)
       (frontier (section34FaceTorus (section34VertexBallImage src f₁) s)) ∧
-      ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 s.1 →
+      ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 s.1 →
         Disjoint Q (section34VertexBallImage src f₁ u))) :
-    ∃ fbl' fblBd' : Section34SimplexIndex 𝒦 3 → Set M₂,
-      Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
+      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
         (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       section34TraceCount (section34VertexBallImage src f₁) fblBd' s + 1 ≤
@@ -419,27 +419,27 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
   obtain ⟨hext1, -, hext3⟩ := id hext
   set T := section34FaceTorus (section34VertexBallImage src f₁) s with hTdef
   set Sg := frontier (⋃ w', section34VertexBallImage src f₁ w') with hSgdef
-  have hNV : ∀ v : Section34VertexIndex 𝒦 𝒦',
+  have hNV : ∀ v : VertexIndex 𝒦 𝒦',
       src (.vertexBall v) ⊆ section34CutNeighborhood src :=
-    fun v => subset_iUnion (fun v => src (Section34Label.vertexBall v)) v
-  have hVT : ∀ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 →
+    fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
+  have hVT : ∀ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 →
       section34VertexBallImage src f₁ w' ⊆ T := fun w' hw z hz =>
     mem_iUnion₂.mpr ⟨⟨(s, w'), hw⟩, rfl, hz⟩
-  have hTinc : ∀ z ∈ T, ∃ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 ∧
+  have hTinc : ∀ z ∈ T, ∃ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 ∧
       z ∈ section34VertexBallImage src f₁ w' := by
     intro z hz
     obtain ⟨a, ha, hza⟩ := mem_iUnion₂.mp hz
     refine ⟨a.1.2, ?_, hza⟩
     rw [← ha]
     exact a.2
-  have hVc : ∀ w' : Section34VertexIndex 𝒦 𝒦', Section34Incident w'.1 s.1 →
+  have hVc : ∀ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 →
       section34VertexBallImage src f₁ w' ⊆ c.source := fun w' hw => (hVT w' hw).trans hTc
   have hfbs : fblBd s ⊆ fbl s := (hfcell s).boundary_subset
-  have hVcell : ∀ w' : Section34VertexIndex 𝒦 𝒦',
+  have hVcell : ∀ w' : VertexIndex 𝒦 𝒦',
       IsPLCellOn 3 (section34VertexBallImage src f₁ w') (section34VertexBallImage srcBd f₁ w') :=
     fun w' => (hcell (.vertexBall w')).image
       (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w')) (hNV w'))
-  have hDN : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hDN : ∀ e : EdgeIndex 𝒦 𝒦',
       src (.splitDisk e) ⊆ section34CutNeighborhood src := by
     intro e
     obtain ⟨w', _, -, -, he⟩ := hends e
@@ -459,13 +459,13 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
         Pi.single_eq_of_ne (show (1 : Fin 3) ≠ 0 by decide) (1 : ℝ)⟩, rfl⟩, rfl⟩
   have hDwV : Dj ⊆ section34VertexBallImage src f₁ w := fun z hz =>
     image_mono (hcell (.vertexBall w)).boundary_subset (hDw hz)
-  have hwinc : Section34Incident w.1 s.1 := by
+  have hwinc : Incident w.1 s.1 := by
     by_contra hn
     have hmem : yJ ∈ fbl s ∩ section34VertexBallImage src f₁ w :=
       ⟨hfbs (hJdb hyJ), hDwV (hJdD hyJ)⟩
     rw [hfV s w hn] at hmem
     exact hmem
-  have hDjV : ∀ w' : Section34VertexIndex 𝒦 𝒦', w' ≠ w →
+  have hDjV : ∀ w' : VertexIndex 𝒦 𝒦', w' ≠ w →
       Disjoint Dj (section34VertexBallImage src f₁ w') := by
     intro w' hw'
     refine Set.disjoint_left.mpr fun z hz hz' => ?_
@@ -548,15 +548,15 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     exact image_mono hDw
   obtain ⟨Oo, hOo, hDO, hΘO⟩ : ∃ Oo : Set (EuclideanSpace ℝ (Fin 3)), IsOpen Oo ∧
       c '' Dj ⊆ Oo ∧ Oo ∩ Θ = Oo ∩ frontier (c '' section34VertexBallImage src f₁ w) := by
-    have hcl : IsClosed (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-        Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w') :=
+    have hcl : IsClosed (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+        Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w') :=
       (hIfin.subset fun w' hw' => hw'.1).isClosed_biUnion fun w' hw' =>
         ((hVcell w').isCompact.image_of_continuousOn
           (c.continuousOn.mono (hVc w' hw'.1))).isClosed
-    have hcTO : c '' T ∩ (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-        Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ =
-        c '' section34VertexBallImage src f₁ w ∩ (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
-          Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ := by
+    have hcTO : c '' T ∩ (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+        Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ =
+        c '' section34VertexBallImage src f₁ w ∩ (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
+          Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w')ᶜ := by
       apply Subset.antisymm
       · rintro _ ⟨⟨z, hz, rfl⟩, hzO⟩
         obtain ⟨w', hw', hzw'⟩ := hTinc z hz
@@ -609,7 +609,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
       have h2 : z ∈ Oo ∩ frontier (c '' section34VertexBallImage src f₁ w) := ⟨hz, h1⟩
       rw [← hΘO] at h2
       exact h2.2
-  have hEsc : ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 s.1 →
+  have hEsc : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       section34SplitDiskImage src f₁ e ⊆ c.source := by
     intro e he
     obtain ⟨u, u', -, hew, hDu⟩ := hends e
@@ -619,43 +619,43 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     change f₁ '' src (.splitDisk e) ⊆ c.source
     rw [hDu]
     exact (image_mono inter_subset_left).trans (hVc u (hue.trans he))
-  have hEcc : IsClosed (⋃ e ∈ {e : Section34EdgeIndex 𝒦 𝒦' | Section34Incident e.1 s.1},
+  have hEcc : IsClosed (⋃ e ∈ {e : EdgeIndex 𝒦 𝒦' | Incident e.1 s.1},
       c '' section34SplitDiskImage src f₁ e) := hEfin.isClosed_biUnion fun e he =>
     (((hcell (.splitDisk e)).image (hf₁.mono_of_isPLCellOn (hcell (.splitDisk e))
       (hDN e))).isCompact.image_of_continuousOn (c.continuousOn.mono (hEsc e he))).isClosed
-  have hDEc : Disjoint (⋃ e ∈ {e : Section34EdgeIndex 𝒦 𝒦' |
-      Section34Incident e.1 s.1}, c '' section34SplitDiskImage src f₁ e) (c '' Dj) := by
+  have hDEc : Disjoint (⋃ e ∈ {e : EdgeIndex 𝒦 𝒦' |
+      Incident e.1 s.1}, c '' section34SplitDiskImage src f₁ e) (c '' Dj) := by
     refine Set.disjoint_right.mpr fun x hx hxE => ?_
     obtain ⟨e, he, z, hz, hzx⟩ := mem_iUnion₂.mp hxE
     obtain ⟨y, hy, rfl⟩ := hx
     have hzy := c.injOn (hEsc e he hz) (hDjc hy) hzx
     rw [hzy] at hz
     exact Set.disjoint_left.mp (hDE e) hy hz
-  have hsTs : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hsTs : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       fbl s ⊆ interior (H t.1) := by
     intro t hst
     refine Subset.trans ?_ (hext1 t)
     unfold section34TetraObstacle
     exact subset_union_of_subset_right
-      (subset_iUnion₂ (s := fun s' (_ : Section34Incident s'.1 t.1) => fbl s') s hst) _
-  have hTsfin : {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1}.Finite := by
+      (subset_iUnion₂ (s := fun s' (_ : Incident s'.1 t.1) => fbl s') s hst) _
+  have hTsfin : {t : SimplexIndex 𝒦 4 | Incident s.1 t.1}.Finite := by
     obtain ⟨z, hz⟩ := (hfcell s).nonempty
-    have himg : (Subtype.val '' {t : Section34SimplexIndex 𝒦 4 |
-        Section34Incident s.1 t.1}).Finite := by
+    have himg : (Subtype.val '' {t : SimplexIndex 𝒦 4 |
+        Incident s.1 t.1}).Finite := by
       refine (finite_setOf_carrier_inter_nonempty hctrl t₀.2.1).subset ?_
       rintro _ ⟨t, ht, rfl⟩
       exact ⟨t.2.1, z, interior_subset (hsTs t ht hz), interior_subset (hsTs t₀ hst₀ hz)⟩
     exact himg.of_finite_image Subtype.val_injective.injOn
-  have hwt : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
-      Section34Incident w.1 t.1 :=
+  have hwt : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
+      Incident w.1 t.1 :=
     fun t hst => hwinc.trans (convexHull_min hst (convex_convexHull ℝ _))
-  have hVwt : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hVwt : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       section34VertexBallImage src f₁ w ⊆ interior (H t.1) := fun t hst =>
     image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w t.2.1 (hwt t hst)
-  set Qv := ⋃ u ∈ {u : Section34VertexIndex 𝒦 𝒦' | u ≠ w ∧
+  set Qv := ⋃ u ∈ {u : VertexIndex 𝒦 𝒦' | u ≠ w ∧
     (section34VertexBallImage src f₁ u ∩ H t₀.1).Nonempty}, section34VertexBallImage src f₁ u
     with hQvdef
-  set Qf := ⋃ s' ∈ {s' : Section34SimplexIndex 𝒦 3 | s' ≠ s ∧ (fbl s' ∩ H t₀.1).Nonempty},
+  set Qf := ⋃ s' ∈ {s' : SimplexIndex 𝒦 3 | s' ≠ s ∧ (fbl s' ∩ H t₀.1).Nonempty},
     fbl s' with hQfdef
   have hQvc : IsClosed Qv :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph t₀.2.1).subset
@@ -663,7 +663,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
   have hQfc : IsClosed Qf :=
     ((finite_setOf_faceBall_inter_nonempty hcut hctrl hext t₀.2.1).subset
       fun s' hs' => hs'.2).isClosed_biUnion fun s' _ => (hfcell s').isCompact.isClosed
-  set OM := (⋂ t ∈ {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1},
+  set OM := (⋂ t ∈ {t : SimplexIndex 𝒦 4 | Incident s.1 t.1},
     interior (H t.1)) ∩ O₀ ∩ (Qv ∪ Qf)ᶜ with hOMdef
   have hOMo : IsOpen OM :=
     ((hTsfin.isOpen_biInter fun t _ => isOpen_interior).inter hO₀).inter
@@ -729,19 +729,19 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     exact hAVF ⟨hx, Or.inl ((hOΘ x hxO).mp hxΘ)⟩
   have hPfrE : frontier (c '' fbl s) = Bin ∪ Ain ∪ (Bout ∪ Aout) := by
     rw [← hEu, hEinB, hEoutB]
-  have hOMH : ∀ y ∈ OM, ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hOMH : ∀ y ∈ OM, ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       y ∈ interior (H t.1) := fun y hy t ht => mem_iInter₂.mp hy.1.1 t ht
-  have hOMV : ∀ y ∈ OM, ∀ u : Section34VertexIndex 𝒦 𝒦', u ≠ w →
+  have hOMV : ∀ y ∈ OM, ∀ u : VertexIndex 𝒦 𝒦', u ≠ w →
       y ∉ section34VertexBallImage src f₁ u := by
     intro y hy u hu hyu
     have hyH := hOMH y hy t₀ hst₀
     exact hy.2 (Or.inl (mem_iUnion₂.mpr ⟨u, ⟨hu, y, hyu, interior_subset hyH⟩, hyu⟩))
-  have hOMf : ∀ y ∈ OM, ∀ s' : Section34SimplexIndex 𝒦 3, s' ≠ s → y ∉ fbl s' := by
+  have hOMf : ∀ y ∈ OM, ∀ s' : SimplexIndex 𝒦 3, s' ≠ s → y ∉ fbl s' := by
     intro y hy s' hs' hys'
     have hyH := hOMH y hy t₀ hst₀
     exact hy.2 (Or.inr (mem_iUnion₂.mpr ⟨s', ⟨hs', y, hys', interior_subset hyH⟩, hys'⟩))
-  have hsplitV : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∀ y ∈ section34SplitDiskImage srcBd f₁ e,
-      ∃ u : Section34VertexIndex 𝒦 𝒦', u ≠ w ∧ y ∈ section34VertexBallImage src f₁ u := by
+  have hsplitV : ∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ section34SplitDiskImage srcBd f₁ e,
+      ∃ u : VertexIndex 𝒦 𝒦', u ≠ w ∧ y ∈ section34VertexBallImage src f₁ u := by
     intro e y hy
     obtain ⟨u, u', huu', -, hDu⟩ := hends e
     obtain ⟨a, ha, rfl⟩ := image_mono (hcell (.splitDisk e)).boundary_subset hy
@@ -749,7 +749,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     by_cases huw : u = w
     · exact ⟨u', fun h => huu' (huw.trans h.symm), a, ha.2, rfl⟩
     · exact ⟨u, huw, a, ha.1, rfl⟩
-  have hOsplit : ∀ x ∈ O, ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hOsplit : ∀ x ∈ O, ∀ e : EdgeIndex 𝒦 𝒦',
       x ∉ c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source) := by
     rintro x hxO e ⟨y, ⟨hye, hyc⟩, rfl⟩
     obtain ⟨u, hu, hyu⟩ := hsplitV e y hye
@@ -875,7 +875,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
   have hrimP : c '' (h '' simplexRim 𝒦 s.1) ⊆ interior (c '' fbl s) := by
     rw [← c.image_interior_of_subset_source hfsc]
     exact image_mono (hfrim s)
-  have hfrH : ∀ t : Section34SimplexIndex 𝒦 4, IsConnected (frontier (H t.1)) := by
+  have hfrH : ∀ t : SimplexIndex 𝒦 4, IsConnected (frontier (H t.1)) := by
     intro t
     obtain ⟨P0, r0, u0, hr0, hu0, hS0, hB0⟩ := hHcell t.1 t.2.1
     rw [hB0]
@@ -884,11 +884,11 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
       (hu0.continuousOn.mono (by
         rintro _ ⟨x, hx, rfl⟩
         exact hr0.bijOn.mapsTo hx.1))
-  have hVobs : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hVobs : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       section34VertexBallImage src f₁ w ⊆
         section34TetraObstacle (section34VertexBallImage src f₁) fbl t := fun t hst z hz =>
     Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt t hst⟩, rfl, hz⟩)
-  have hfobs : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hfobs : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       fbl s ⊆ section34TetraObstacle (section34VertexBallImage src f₁) fbl t := fun t hst z hz =>
     Or.inr (mem_iUnion₂.mpr ⟨s, hst, hz⟩)
   have hPfrf : ∀ x ∈ frontier (c '' fbl s), c.symm x ∈ fbl s := by
@@ -940,7 +940,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
       rw [hYsf]
       exact Or.inl hx
     exact hYs.isPolyhedron.isClosed.frontier_subset hxf
-  have hwne : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 s.1 → u ≠ w :=
+  have hwne : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 s.1 → u ≠ w :=
     fun u hu h' => hu (by rw [h']; exact hwinc)
   have hTinM : ∀ x ∈ Tin, c.symm x ∈ OM := fun x hx => (hOsymm x (hTinO hx)).2
   have hToutM : ∀ x ∈ Tout, c.symm x ∈ OM := fun x hx => (hOsymm x (hToutO hx)).2
@@ -1098,7 +1098,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     compressionTubeFrontier hGdef hOcdef hW.isPolyhedron.isClosed hX.isPolyhedron.isClosed
       (hX.closure_interior_of_finrank hdim) hXW hWf hXf hNtc' (hNtT.mono_right hΘT)
       hLΘ hPfrE hBinJ hBoutJ hAΘ
-  have hk4 : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hk4 : ∀ e : EdgeIndex 𝒦 𝒦',
       frontier G ∩ c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source) ⊆ Oc := by
     rintro e x ⟨hxf, hxE⟩ ((hxN | hxL | hxL) | hxA | hxA)
     · rcases hGsub (hGcl.frontier_subset hxf) with hxP | hxT | hxT
@@ -1111,7 +1111,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
         obtain ⟨a, ha, hay⟩ := image_mono (hcell (.splitDisk e)).boundary_subset hye
         rw [hDu] at ha
         have hyu : y ∈ section34VertexBallImage src f₁ u := ⟨a, ha.1, hay⟩
-        have hinc : Section34Incident u.1 s.1 := by
+        have hinc : Incident u.1 s.1 := by
           by_contra hn
           have hmem : y ∈ fbl s ∩ section34VertexBallImage src f₁ u := ⟨hyf, hyu⟩
           rw [hfV s u hn] at hmem
@@ -1159,7 +1159,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     rcases hGsub hx with hxP | hxT
     · exact Or.inl (hPsymm x hxP)
     · exact Or.inr ⟨x, hxT, rfl⟩
-  have hZV : ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 s.1 →
+  have hZV : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 s.1 →
       Disjoint (c.symm '' (Tin ∪ Tout)) (section34VertexBallImage src f₁ u) := by
     intro u hu
     refine Set.disjoint_left.mpr ?_
@@ -1171,7 +1171,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     rintro s' hs' _ ⟨⟨x, hx | hx, rfl⟩, hy⟩
     · exact absurd hy (hOMf _ (hTinM x hx) s' hs')
     · exact absurd hy (hOMf _ (hToutM x hx) s' hs')
-  have hZH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 →
+  have hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       c.symm '' (Tin ∪ Tout) ⊆ interior (H t.1) := by
     intro t hst
     rintro _ ⟨x, hx | hx, rfl⟩
@@ -1191,23 +1191,23 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     intro S hSO x hx
     obtain ⟨z, hz, rfl⟩ := hbdd S hSO hx
     exact c.map_source (hHc hz)
-  have hr : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → ∃ r : M₂ → M₂,
+  have hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
       ContinuousOn r (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁) fbl t) ∧
       MapsTo r (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁) fbl t)
         (H t.1 \ (section34TetraObstacle (section34VertexBallImage src f₁) fbl t ∪
           c.symm '' (Tin ∪ Tout))) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
-      ∀ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 t.1 →
+      ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' u.1, r y = y := by
     intro t hst
     set Obs := section34TetraObstacle (section34VertexBallImage src f₁) fbl t with hObsdef
-    set Mk := ⋃ (u : Section34VertexIndex 𝒦 𝒦') (_ : ¬ Section34Incident u.1 t.1),
+    set Mk := ⋃ (u : VertexIndex 𝒦 𝒦') (_ : ¬ Incident u.1 t.1),
       h '' simplexBody 𝒦' u.1 with hMkdef
-    have hMkV : ∀ y ∈ Mk, ∃ u : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident u.1 s.1 ∧
+    have hMkV : ∀ y ∈ Mk, ∃ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 s.1 ∧
         u ≠ w ∧ y ∈ section34VertexBallImage src f₁ u := by
       intro y hy
       obtain ⟨u, hu, hyu⟩ := mem_iUnion₂.mp hy
-      have hus : ¬ Section34Incident u.1 s.1 := fun h' =>
+      have hus : ¬ Incident u.1 s.1 := fun h' =>
         hu (h'.trans (convexHull_min hst (convex_convexHull ℝ _)))
       exact ⟨u, hus, hwne u hus, interior_subset (hmark u hyu)⟩
     have hMkR : ∀ S : Set E3, S ⊆ O → Disjoint Mk (c.symm '' S) := fun S hSO =>

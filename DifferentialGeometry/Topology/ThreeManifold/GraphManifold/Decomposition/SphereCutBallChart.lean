@@ -120,10 +120,10 @@ end InteriorAtlas
 
 section BallChart
 
-local instance cellCharts_ASML2b : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 
-local instance cellSmooth_ASML2b : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
 variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}

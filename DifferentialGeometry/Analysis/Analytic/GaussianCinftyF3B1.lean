@@ -50,11 +50,11 @@ variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
 omit [CompleteSpace G] in
-theorem integrable_gaussProfile_smul_F3B1 {k : E → G} (hk : Continuous k) {C : ℝ}
+theorem integrable_gaussProfile_smul {k : E → G} (hk : Continuous k) {C : ℝ}
     (hC : ∀ w, ‖k w‖ ≤ C) : Integrable (fun w => gaussProfileF3B1 w • k w) :=
   integrable_gaussProfileF3B1.smul_bdd C hk.aestronglyMeasurable (Eventually.of_forall hC)
 
-theorem tendstoUniformly_gaussMollify_F3B1 {h : E → G} (hc : Continuous h)
+theorem tendstoUniformly_gaussMollify {h : E → G} (hc : Continuous h)
     (hs : HasCompactSupport h) :
     TendstoUniformly (fun δ : ℝ => gaussMollifyF3B1 δ h) h (𝓝[>] (0 : ℝ)) := by
   rw [Metric.tendstoUniformly_iff]
@@ -75,7 +75,7 @@ theorem tendstoUniformly_gaussMollify_F3B1 {h : E → G} (hc : Continuous h)
   have hshift : Continuous fun w : E => h (x - δ • w) :=
     hc.comp (continuous_const.sub (continuous_const.smul continuous_id))
   have hint1 : Integrable (fun w : E => gaussProfileF3B1 w • h (x - δ • w)) :=
-    integrable_gaussProfile_smul_F3B1 hshift fun w => hB _
+    integrable_gaussProfile_smul hshift fun w => hB _
   have hint2 : Integrable (fun w : E => gaussProfileF3B1 w • h x) :=
     integrable_gaussProfileF3B1.smul_const _
   have h2 : ∫ w : E, gaussProfileF3B1 w • h x = h x := by
@@ -136,7 +136,7 @@ variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
 omit [CompleteSpace G] in
-theorem hasFDerivAt_gaussMollify_F3B1 (δ : ℝ) {h : E → G} (hd : ContDiff ℝ 1 h)
+theorem hasFDerivAt_gaussMollify (δ : ℝ) {h : E → G} (hd : ContDiff ℝ 1 h)
     (hs : HasCompactSupport h) (x : E) :
     HasFDerivAt (gaussMollifyF3B1 δ h) (gaussMollifyF3B1 δ (fun y => fderiv ℝ h y) x) x := by
   obtain ⟨B, hB⟩ := hs.exists_bound_of_continuous hd.continuous
@@ -152,7 +152,7 @@ theorem hasFDerivAt_gaussMollify_F3B1 (δ : ℝ) {h : E → G} (hd : ContDiff �
     (bound := fun w => gaussProfileF3B1 w * C) Filter.univ_mem
     (Eventually.of_forall fun z =>
       (continuous_gaussProfileF3B1.smul (hshift z)).aestronglyMeasurable)
-    (integrable_gaussProfile_smul_F3B1 (hshift x) fun w => hB _)
+    (integrable_gaussProfile_smul (hshift x) fun w => hB _)
     ((continuous_gaussProfileF3B1.smul (hshift' x)).aestronglyMeasurable)
     (Eventually.of_forall fun w z _ => by
       rw [norm_smul, Real.norm_of_nonneg (gaussProfileF3B1_nonneg w)]
@@ -175,7 +175,7 @@ section Iterated
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem gaussMollify_comp_linearIsometryEquiv_F3B1 {G G' : Type*} [NormedAddCommGroup G]
+theorem gaussMollify_comp_linearIsometryEquiv {G G' : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup G'] [NormedSpace ℝ G']
     [CompleteSpace G'] (e : G ≃ₗᵢ[ℝ] G') (δ : ℝ)
     (f : E → G) (x : E) :
@@ -188,14 +188,14 @@ theorem gaussMollify_comp_linearIsometryEquiv_F3B1 {G G' : Type*} [NormedAddComm
   refine integral_congr_ae (Eventually.of_forall fun w => ?_)
   simp [map_smul]
 
-theorem iteratedFDeriv_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hd : ContDiff ℝ ∞ f)
+theorem iteratedFDeriv_gaussMollify (δ : ℝ) {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     iteratedFDeriv ℝ k (gaussMollifyF3B1 δ f) = gaussMollifyF3B1 δ (iteratedFDeriv ℝ k f) := by
   induction k with
   | zero =>
     funext x
     rw [iteratedFDeriv_zero_eq_comp, iteratedFDeriv_zero_eq_comp]
-    exact (gaussMollify_comp_linearIsometryEquiv_F3B1
+    exact (gaussMollify_comp_linearIsometryEquiv
       (continuousMultilinearCurryFin0 ℝ E F).symm δ f x).symm
   | succ k ih =>
     funext x
@@ -203,31 +203,31 @@ theorem iteratedFDeriv_gaussMollify_F3B1 (δ : ℝ) {f : E → F} (hd : ContDiff
       hd.iteratedFDeriv_right (m := 1) (i := k) (by exact_mod_cast le_top)
     have hks : HasCompactSupport (iteratedFDeriv ℝ k f) := hs.iteratedFDeriv k
     simp only [iteratedFDeriv_succ_eq_comp_left, Function.comp_apply]
-    rw [ih, (hasFDerivAt_gaussMollify_F3B1 δ hk1 hks x).fderiv]
-    exact (gaussMollify_comp_linearIsometryEquiv_F3B1
+    rw [ih, (hasFDerivAt_gaussMollify δ hk1 hks x).fderiv]
+    exact (gaussMollify_comp_linearIsometryEquiv
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F).symm δ
       (fun y => fderiv ℝ (iteratedFDeriv ℝ k f) y) x).symm
 
-theorem tendstoUniformly_iteratedFDeriv_gaussMollify_F3B1 {f : E → F} (hd : ContDiff ℝ ∞ f)
+theorem tendstoUniformly_iteratedFDeriv_gaussMollify {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     TendstoUniformly (fun δ : ℝ => iteratedFDeriv ℝ k (gaussMollifyF3B1 δ f))
       (iteratedFDeriv ℝ k f) (𝓝[>] (0 : ℝ)) := by
-  have h := tendstoUniformly_gaussMollify_F3B1
+  have h := tendstoUniformly_gaussMollify
     (hd.continuous_iteratedFDeriv (m := k) (by exact_mod_cast le_top)) (hs.iteratedFDeriv k)
   have e : (fun δ : ℝ => iteratedFDeriv ℝ k (gaussMollifyF3B1 δ f)) =
       fun δ => gaussMollifyF3B1 δ (iteratedFDeriv ℝ k f) :=
-    funext fun δ => iteratedFDeriv_gaussMollify_F3B1 δ hd hs k
+    funext fun δ => iteratedFDeriv_gaussMollify δ hd hs k
   rw [e]
   exact h
 
-theorem tendstoUniformly_iteratedFDeriv_gaussMollify_seq_F3B1 {f : E → F} (hd : ContDiff ℝ ∞ f)
+theorem tendstoUniformly_iteratedFDeriv_gaussMollify_seq {f : E → F} (hd : ContDiff ℝ ∞ f)
     (hs : HasCompactSupport f) (k : ℕ) :
     TendstoUniformly (fun n : ℕ => iteratedFDeriv ℝ k (gaussMollifyF3B1 (1 / ((n : ℝ) + 1)) f))
       (iteratedFDeriv ℝ k f) atTop := by
   have hδ : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] (0 : ℝ)) :=
     tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
       Eventually.of_forall fun n => Set.mem_Ioi.2 (by positivity)⟩
-  have h := tendstoUniformly_iteratedFDeriv_gaussMollify_F3B1 hd hs k
+  have h := tendstoUniformly_iteratedFDeriv_gaussMollify hd hs k
   rw [Metric.tendstoUniformly_iff] at h ⊢
   exact fun ε hε => hδ.eventually (h ε hε)
 

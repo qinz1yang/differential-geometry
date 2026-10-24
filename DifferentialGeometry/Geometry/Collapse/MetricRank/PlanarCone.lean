@@ -10,7 +10,7 @@ section Cone
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-theorem cone_vectors_SMR {u v w : V} {lam mu : ℝ} (hlam : 0 ≤ lam) (hmu : 0 ≤ mu)
+theorem cone_vectors {u v w : V} {lam mu : ℝ} (hlam : 0 ≤ lam) (hmu : 0 ≤ mu)
     (hw : w = lam • u + mu • v)
     (h1 : 0 < inner ℝ u v) (h2 : 0 < inner ℝ u w)
     (h3 : 0 < inner ℝ (-w) (u - w)) (h4 : 0 < inner ℝ (-w) (v - w))
@@ -42,7 +42,7 @@ theorem cone_vectors_SMR {u v w : V} {lam mu : ℝ} (hlam : 0 ≤ lam) (hmu : 0 
     · nlinarith [mul_pos hp h4, mul_nonneg hlam h3.le]
   · nlinarith [mul_nonneg hlam h5.le, mul_nonneg hmu h6.le, mul_pos (sub_pos.2 hs) h1]
 
-theorem cone_of_relation_SMR (P : Fin 4 → V)
+theorem cone_of_relation (P : Fin 4 → V)
     (hP : ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k → 0 < inner ℝ (P j - P i) (P k - P i))
     {i j k l : Fin 4} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
     (hkl : k ≠ l) {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hγ : γ < 0)
@@ -53,7 +53,7 @@ theorem cone_of_relation_SMR (P : Fin 4 → V)
   have hw : P k - P l = (-α / γ) • (P i - P l) + (-β / γ) • (P j - P l) := by
     calc P k - P l = γ⁻¹ • (γ • (P k - P l)) := by rw [smul_smul, inv_mul_cancel₀ hγ0, one_smul]
       _ = (-α / γ) • (P i - P l) + (-β / γ) • (P j - P l) := by rw [hg]; module
-  refine cone_vectors_SMR (u := P i - P l) (v := P j - P l) (w := P k - P l)
+  refine cone_vectors (u := P i - P l) (v := P j - P l) (w := P k - P l)
     (div_nonneg_of_nonpos (by linarith) hγ.le) (div_nonneg_of_nonpos (by linarith) hγ.le) hw
     (hP l i j hil.symm hjl.symm hij) (hP l i k hil.symm hkl.symm hik) ?_ ?_ ?_ ?_ ?_
   · simpa only [neg_sub, sub_sub_sub_cancel_right] using hP k l i hkl hik.symm hil.symm
@@ -62,7 +62,7 @@ theorem cone_of_relation_SMR (P : Fin 4 → V)
   · simpa only [neg_sub, sub_sub_sub_cancel_right] using hP j l k hjl hjk hkl.symm
   · simpa only [neg_sub, sub_sub_sub_cancel_right] using hP k i j hik.symm hjk.symm hij
 
-theorem all_same_sign_SMR (P : Fin 4 → V)
+theorem all_same_sign (P : Fin 4 → V)
     (hP : ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k → 0 < inner ℝ (P j - P i) (P k - P i))
     {i j k l : Fin 4} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
     (hkl : k ≠ l) {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hγ : 0 ≤ γ)

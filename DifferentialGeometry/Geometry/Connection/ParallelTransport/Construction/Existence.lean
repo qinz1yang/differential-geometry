@@ -31,10 +31,11 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.Covari
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniformChartRadius
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -449,30 +450,59 @@ theorem trivialization_coordinateChange_eq_chartTransitionAt [I.Boundaryless]
   rw [← hcc]
   exact hcomp
 
+theorem exists_uniform_chart_radius
+    (γ : ℝ → M) (hγ : Continuous γ) (L : ℝ) :
+    ∃ r : ℝ, 0 < r ∧ ∀ t ∈ Set.Icc (0 : ℝ) L, ∃ α : M,
+      ∀ s ∈ Set.Icc (t - r) (t + r), γ s ∈ (chartAt H α).source := by
+  classical
+  have : CompactSpace (Set.Icc (-1 : ℝ) (L + 1)) :=
+    isCompact_iff_compactSpace.mp isCompact_Icc
+  obtain ⟨ρ, hρ_pos, hρ⟩ :=
+    DifferentialGeometry.Topology.exists_uniform_chart_radius
+      (X := Set.Icc (-1 : ℝ) (L + 1)) (M := M) (H := H)
+      (fun x => γ x) (hγ.comp continuous_subtype_val)
+  refine ⟨min (ρ / 2) 1, lt_min (by positivity) one_pos, ?_⟩
+  intro t ht
+  have htX : t ∈ Set.Icc (-1 : ℝ) (L + 1) := by
+    constructor <;> linarith [ht.1, ht.2]
+  obtain ⟨α, hα⟩ := hρ ⟨t, htX⟩
+  refine ⟨α, ?_⟩
+  intro s hs
+  have hsX : s ∈ Set.Icc (-1 : ℝ) (L + 1) := by
+    constructor
+    · have hr : min (ρ / 2) 1 ≤ 1 := min_le_right _ _
+      linarith [hs.1, ht.1, hr]
+    · have hr : min (ρ / 2) 1 ≤ 1 := min_le_right _ _
+      linarith [hs.2, ht.2, hr]
+  have hdist : dist (⟨s, hsX⟩ : Set.Icc (-1 : ℝ) (L + 1)) ⟨t, htX⟩ < ρ := by
+    change dist (s : ℝ) t < ρ
+    rw [Real.dist_eq]
+    have hr : min (ρ / 2) 1 ≤ ρ / 2 := min_le_left _ _
+    have habs : |s - t| ≤ min (ρ / 2) 1 := by
+      rw [abs_le]
+      constructor <;> linarith [hs.1, hs.2]
+    linarith
+  simpa using hα (Metric.mem_ball.mpr hdist)
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_uniform_chart_partition
     (γ : ℝ → M) (hγ : Continuous γ) {L : ℝ} (hL : 0 < L) :
     ∃ (N : ℕ) (bp : ℕ → M), 0 < N ∧
       ∀ k : ℕ, k < N → ∀ t ∈ Set.Icc (k * L / N) ((k + 1) * L / N),
         γ t ∈ (chartAt H (bp k)).source := by
   classical
-  set c : ℝ → Set ℝ := fun τ => γ ⁻¹' (chartAt H (γ τ)).source with hc_def
-  have hc_open : ∀ τ, IsOpen (c τ) := fun τ =>
-    (chartAt H (γ τ)).open_source.preimage hγ
-  have hcover : Set.Icc (0 : ℝ) L ⊆ ⋃ τ, c τ := by
-    intro x _hx
-    exact Set.mem_iUnion.2 ⟨x, by simp only [hc_def, Set.mem_preimage]; exact mem_chart_source H
-                                    (γ x)⟩
-  obtain ⟨δ, hδ_pos, hδ⟩ :=
-    lebesgue_number_lemma_of_metric (isCompact_Icc (a := (0 : ℝ)) (b := L)) hc_open hcover
-  obtain ⟨N₀, hN₀⟩ := exists_nat_gt (L / δ)
+  obtain ⟨r, hr_pos, hr⟩ := exists_uniform_chart_radius (H := H) γ hγ L
+  obtain ⟨N₀, hN₀⟩ := exists_nat_gt (2 * L / r)
   set N : ℕ := N₀ + 1 with hN_def
   have hN_pos : 0 < N := Nat.succ_pos _
   have hN_pos_real : (0 : ℝ) < N := by exact_mod_cast hN_pos
-  have hmesh : L / N < δ := by
-    have hN_gt : L / δ < N := lt_of_lt_of_le hN₀ (by exact_mod_cast Nat.le_succ N₀)
+  have hmesh : L / N < r / 2 := by
+    have hN_gt : 2 * L / r < N := lt_of_lt_of_le hN₀ (by exact_mod_cast Nat.le_succ N₀)
+    have hNr : 2 * L < (N : ℝ) * r := by
+      have := (div_lt_iff₀ hr_pos).mp hN_gt
+      linarith
     rw [div_lt_iff₀ hN_pos_real]
-    rw [div_lt_iff₀ hδ_pos] at hN_gt
-    linarith
+    nlinarith
   have hmid_mem : ∀ k : ℕ, k < N →
       ((k * L / N + (k + 1) * L / N) / 2) ∈ Set.Icc (0 : ℝ) L := by
     intro k hk
@@ -488,31 +518,39 @@ theorem exists_uniform_chart_partition
         apply div_le_div_of_nonneg_right ?_ hN_pos_real.le
         nlinarith [hL.le]
       linarith
-  have hchoose : ∀ k : ℕ, k < N → ∃ τ : ℝ,
+  have hchoose : ∀ k : ℕ, k < N → ∃ α : M,
       ∀ t ∈ Set.Icc ((k : ℝ) * L / N) (((k : ℝ) + 1) * L / N),
-        γ t ∈ (chartAt H (γ τ)).source := by
+        γ t ∈ (chartAt H α).source := by
     intro k hk
-    obtain ⟨τ, hτ⟩ := hδ _ (hmid_mem k hk)
-    refine ⟨τ, fun t ht => ?_⟩
-    have htball : t ∈ Metric.ball ((k * L / N + (k + 1) * L / N) / 2) δ := by
-      rw [Metric.mem_ball, Real.dist_eq]
-      obtain ⟨htl, htr⟩ := ht
-      have hwidth : ((k : ℝ) + 1) * L / N - (k : ℝ) * L / N = L / N := by
-        field_simp; ring
-      have hmid_lo : (k * L / N + (k + 1) * L / N) / 2 - t ≤ L / N := by
-        have : (k * L / N + (k + 1) * L / N) / 2 ≤ ((k : ℝ) + 1) * L / N := by linarith
-        nlinarith [htl, this, hwidth]
-      have hmid_hi : t - (k * L / N + (k + 1) * L / N) / 2 ≤ L / N := by
-        have : (k : ℝ) * L / N ≤ (k * L / N + (k + 1) * L / N) / 2 := by linarith
-        nlinarith [htr, this, hwidth]
-      have habs : |t - (k * L / N + (k + 1) * L / N) / 2| ≤ L / N := by
-        rw [abs_le]; constructor <;> linarith
-      exact lt_of_le_of_lt habs hmesh
-    have := hτ htball
-    simp only [hc_def, Set.mem_preimage] at this
-    exact this
-  choose! tp htp using hchoose
-  exact ⟨N, fun k => γ (tp k), hN_pos, fun k hk t ht => htp k hk t ht⟩
+    set mid : ℝ := ((k * L / N + (k + 1) * L / N) / 2) with hmid_def
+    obtain ⟨α, hα⟩ := hr mid (hmid_mem k hk)
+    refine ⟨α, fun t ht => ?_⟩
+    have hstep : (k : ℝ) * L / N ≤ ((k : ℝ) + 1) * L / N := by
+      apply div_le_div_of_nonneg_right ?_ hN_pos_real.le
+      nlinarith [hL.le]
+    have hmid_lo : (k : ℝ) * L / N ≤ mid := by
+      rw [hmid_def]; linarith
+    have hmid_hi : mid ≤ ((k : ℝ) + 1) * L / N := by
+      rw [hmid_def]; linarith
+    have hwidth : ((k : ℝ) + 1) * L / N - (k : ℝ) * L / N = L / N := by
+      field_simp
+      ring
+    have habs : |t - mid| ≤ L / N := by
+      rw [abs_le]
+      constructor <;> linarith [ht.1, ht.2]
+    have hlt : |t - mid| < r := by
+      have hLN_lt_r : L / N < r := by linarith
+      exact lt_of_le_of_lt habs hLN_lt_r
+    exact hα t ⟨by linarith [(abs_lt.mp hlt).1], by linarith [(abs_lt.mp hlt).2]⟩
+  obtain ⟨α₀, _⟩ := hchoose 0 hN_pos
+  let bp : ℕ → M := fun k => if hk : k < N then Classical.choose (hchoose k hk) else α₀
+  refine ⟨N, bp, hN_pos, ?_⟩
+  intro k hk t ht
+  have hbp : bp k = Classical.choose (hchoose k hk) := by
+    dsimp only [bp]
+    rw [dite_eq_left hk]
+  rw [hbp]
+  exact (Classical.choose_spec (hchoose k hk)) t ht
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem chartCurve_continuousOn_of_mapsTo
@@ -851,36 +889,6 @@ theorem covDerivAlong_congr_of_eventuallyEq (g : SmoothRiemannianMetric I M) (γ
   have hrep := chartRepAt_eventuallyEq_of_eventuallyEq (I := I) γ h
   rw [covDerivAlong_def, covDerivAlong_def, chartCovDerivAlong_def, chartCovDerivAlong_def]
   rw [hrep.deriv_eq, hrep.eq_of_nhds]
-
-theorem exists_uniform_chart_radius
-    (γ : ℝ → M) (hγ : Continuous γ) (L : ℝ) :
-    ∃ r : ℝ, 0 < r ∧ ∀ t ∈ Set.Icc (0 : ℝ) L, ∃ α : M,
-      ∀ s ∈ Set.Icc (t - r) (t + r), γ s ∈ (chartAt H α).source := by
-  classical
-  set c : ℝ → Set ℝ := fun τ => γ ⁻¹' (chartAt H (γ τ)).source with hc_def
-  have hc_open : ∀ τ, IsOpen (c τ) := fun τ => (chartAt H (γ τ)).open_source.preimage hγ
-  have hcover : Set.Icc (-1 : ℝ) (L + 1) ⊆ ⋃ τ, c τ := by
-    intro x _hx
-    exact Set.mem_iUnion.2 ⟨x, by simp only [hc_def, Set.mem_preimage]; exact mem_chart_source H
-                                    (γ x)⟩
-  obtain ⟨δ, hδ_pos, hδ⟩ :=
-    lebesgue_number_lemma_of_metric (isCompact_Icc (a := (-1 : ℝ)) (b := L + 1)) hc_open hcover
-  refine ⟨min (δ / 2) 1, lt_min (by positivity) one_pos, ?_⟩
-  intro t ht
-  have ht_in : t ∈ Set.Icc (-1 : ℝ) (L + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨τ, hτ⟩ := hδ t ht_in
-  refine ⟨γ τ, fun s hs => ?_⟩
-  have hsball : s ∈ Metric.ball t δ := by
-    rw [Metric.mem_ball, Real.dist_eq]
-    obtain ⟨hsl, hsr⟩ := hs
-    have hr_le : min (δ / 2) 1 ≤ δ / 2 := min_le_left _ _
-    have habs : |s - t| ≤ min (δ / 2) 1 := by
-      rw [abs_le]; constructor <;> linarith
-    have : |s - t| ≤ δ / 2 := le_trans habs hr_le
-    linarith [this]
-  have := hτ hsball
-  simp only [hc_def, Set.mem_preimage] at this
-  exact this
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_global_parallel_transport_on_Ioo [I.Boundaryless]

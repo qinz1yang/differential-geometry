@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.TimeTruncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionHeatEquation
+import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -55,7 +57,7 @@ theorem canonical_curvature_norm_sq_bounded_of_realization
     rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
     exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
-  have heq := rm04_eq_of_realizes (I := I) (S.base.metric t)
+  have heq := eq_of_realizes (I := I) (S.base.metric t)
     (metricCov (I := I) (M := M) (S.base.metric t)) hcan
     (hRm t ⟨htAlpha, htOmega⟩) x
   rw [heq]

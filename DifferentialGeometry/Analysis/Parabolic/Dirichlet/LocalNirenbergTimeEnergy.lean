@@ -237,7 +237,7 @@ private theorem exists_cutoff_diffQuot_integral_le
   intro k h hh u x
   let U := fun z => H1ComplDirichletToLp q u (x z)
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hD := Sobolev.memLp_diffQuot_restrict hΩ.measurableSet (isClosed_tsupport η).measurableSet
     hU k h ((Metric.cthickening_mono hh _).trans hroom)
   have hb := hbound k h hh u

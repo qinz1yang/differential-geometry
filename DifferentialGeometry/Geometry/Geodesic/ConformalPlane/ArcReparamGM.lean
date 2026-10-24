@@ -14,7 +14,7 @@ open scoped Topology ContDiff Interval
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_reparam_GM {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c₀ : ℝ} (hc₀ : 0 < c₀)
+theorem exists_reparam {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c₀ : ℝ} (hc₀ : 0 < c₀)
     (hwc : ∀ t, c₀ ≤ w t) :
     ∃ σ τ : ℝ → ℝ, ContDiff ℝ ∞ σ ∧ ContDiff ℝ ∞ τ ∧ (∀ t, σ (τ t) = t) ∧
       (∀ t, τ (σ t) = t) ∧ (∀ t, HasDerivAt σ (w t) t) ∧
@@ -55,7 +55,7 @@ theorem exists_reparam_GM {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c₀ : �
   refine HasDerivAt.of_local_left_inverse e.symm.toHomeomorph.continuous.continuousAt
     (hder _) (hc₀.trans_le (hwc _)).ne' (Eventually.of_forall hστ)
 
-theorem weightedLength_comp_GM {Ω : Set ℂ} {ρ : ℂ → ℝ} (hρ : ContinuousOn ρ Ω)
+theorem weightedLength_comp {Ω : Set ℂ} {ρ : ℂ → ℝ} (hρ : ContinuousOn ρ Ω)
     {σ w : ℝ → ℝ} (hσ : ∀ t, HasDerivAt σ (w t) t) (hw : Continuous w) (hwpos : ∀ t, 0 < w t)
     {η : ℝ → ℂ} (hη : ContDiff ℝ 1 η) {a b : ℝ} (hab : a ≤ b)
     (hηΩ : ∀ t ∈ Icc a b, η (σ t) ∈ Ω) :

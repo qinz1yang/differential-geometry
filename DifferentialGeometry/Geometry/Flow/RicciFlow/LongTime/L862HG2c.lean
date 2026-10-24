@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HbsPack_O57
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,8 +20,8 @@ universe u
 theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
-    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose ∧
+    {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius)
     (hSTEP : ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →
       ∃ θ τ₆ : ℝ, 0 < θ ∧ θ ≤ 1 / 2 ∧ 0 < τ₆ ∧
@@ -31,85 +32,85 @@ theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∃ b₆ : ℝ, 0 < b₆ ∧ ∀ b : ℝ, 0 < b → b ≤ b₆ →
       ∃ T₆ : ℝ, ∀ T : ℝ, T₆ ≤ T →
      (∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (u : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon), T ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
+      ∀ (u : Icc (0 : ℝ) (sliceTowerHistory s).horizon), T ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
         (0 < (u : ℝ) ∧ (u : ℝ) ∉ F.observation.eventTimes) →
-      ∀ (x : ((sliceTowerHistory_CX2 s).stageAt u).Carrier) (r : ℝ), 0 < r → Hp.parameters.neckRadius (u : ℝ) < r →
+      ∀ (x : ((sliceTowerHistory s).stageAt u).Carrier) (r : ℝ), 0 < r → Hp.parameters.neckRadius (u : ℝ) < r →
         r ≤ b * Real.sqrt u →
         (∀ m (i : Fin (F.tower.history m).eventCount),
           (F.tower.history m).time i.succ ∈ Icc ((u : ℝ) - Λ * r ^ 2) u →
           ∀ h, C * (Hp.records m i).nominalRadius h ≤ r) →
-        (∀ q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage u) u) x r,
-          SectionalBoundedBelowAt ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage u) u) q (-(r ^ 2)⁻¹)) →
-        (∀ z ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage u) u) x r,
+        (∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage u) u) x r,
+          SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage u) u) q (-(r ^ 2)⁻¹)) →
+        (∀ z ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage u) u) x r,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage u) u) z ρ) →
-        (∀ (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
-          (y : ((sliceTowerHistory_CX2 s).stageAt v).Carrier) (r' : ℝ), v ≤ u →
+              ballVolume ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage u) u) z ρ) →
+        (∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
+          (y : ((sliceTowerHistory s).stageAt v).Carrier) (r' : ℝ), v ≤ u →
           (u : ℝ) - Λ * r ^ 2 ≤ v - Λ * r' ^ 2 → θ * Hp.parameters.neckRadius (u : ℝ) ≤ r' →
           r' ≤ θ * r → (0 < (v : ℝ) ∧ (v : ℝ) ∉ F.observation.eventTimes) → r' ≤ b * Real.sqrt v →
-          (∀ q ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage v) v) y r',
-            SectionalBoundedBelowAt ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage v) v) q (-(r' ^ 2)⁻¹)) →
-          (∀ z ∈ riemannianBallOf ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage v) v) y r',
+          (∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage v) v) y r',
+            SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage v) v) q (-(r' ^ 2)⁻¹)) →
+          (∀ z ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage v) v) y r',
             ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
               ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-                ballVolume ((sliceTowerHistory_CX2 s).stageMetric
-            ((sliceTowerHistory_CX2 s).activeStage v) v) z ρ) →
-          (∃ (a : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hau : a ≤ v)
-            (X : BackwardPointTrace (sliceTowerHistory_CX2 s)
-              ((sliceTowerHistory_CX2 s).activeStage a) ((sliceTowerHistory_CX2 s).activeStage v)
-              ((sliceTowerHistory_CX2 s).activeStage_mono hau) y),
+                ballVolume ((sliceTowerHistory s).stageMetric
+            ((sliceTowerHistory s).activeStage v) v) z ρ) →
+          (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ v)
+            (X : BackwardPointTrace (sliceTowerHistory s)
+              ((sliceTowerHistory s).activeStage a) ((sliceTowerHistory s).activeStage v)
+              ((sliceTowerHistory s).activeStage_mono hau) y),
             (a : ℝ) = v - τ₁ * r' ^ 2 ∧
-            ∀ (w : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (haw : a ≤ w) (hwu : w ≤ v),
-              (sliceTowerHistory_CX2 s).isTracedRegion w
-                (X.point ((sliceTowerHistory_CX2 s).activeStage w) ((sliceTowerHistory_CX2 s).activeStage_mono haw)
-                  ((sliceTowerHistory_CX2 s).activeStage_mono hwu))
+            ∀ (w : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (haw : a ≤ w) (hwu : w ≤ v),
+              (sliceTowerHistory s).isTracedRegion w
+                (X.point ((sliceTowerHistory s).activeStage w) ((sliceTowerHistory s).activeStage_mono haw)
+                  ((sliceTowerHistory s).activeStage_mono hwu))
                 (κ * r') (τ₂ * r' ^ 2) (K * (r' ^ 2)⁻¹))) →
-        (∃ (a : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (hau : a ≤ u)
-          (X : BackwardPointTrace (sliceTowerHistory_CX2 s)
-            ((sliceTowerHistory_CX2 s).activeStage a) ((sliceTowerHistory_CX2 s).activeStage u)
-            ((sliceTowerHistory_CX2 s).activeStage_mono hau) x),
+        (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ u)
+          (X : BackwardPointTrace (sliceTowerHistory s)
+            ((sliceTowerHistory s).activeStage a) ((sliceTowerHistory s).activeStage u)
+            ((sliceTowerHistory s).activeStage_mono hau) x),
           (a : ℝ) = u - τ₁ * r ^ 2 ∧
-          ∀ (w : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) (haw : a ≤ w) (hwu : w ≤ u),
-            (sliceTowerHistory_CX2 s).isTracedRegion w
-              (X.point ((sliceTowerHistory_CX2 s).activeStage w) ((sliceTowerHistory_CX2 s).activeStage_mono haw)
-                ((sliceTowerHistory_CX2 s).activeStage_mono hwu))
+          ∀ (w : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (haw : a ≤ w) (hwu : w ≤ u),
+            (sliceTowerHistory s).isTracedRegion w
+              (X.point ((sliceTowerHistory s).activeStage w) ((sliceTowerHistory s).activeStage_mono haw)
+                ((sliceTowerHistory s).activeStage_mono hwu))
               (κ * r) (τ₂ * r ^ 2) (K * (r ^ 2)⁻¹)))) :
     ∃ ε C₁ K τ₁ τ₂ κ₀ b T : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧
       0 < κ₀ ∧ 0 < b ∧ (τ₁ + τ₂) * b ^ 2 ≤ 1 / 2 ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
+      ∀ (x0 : (s.history.stageAt (sliceTop s)).Carrier) (r0 : ℝ), 0 < r0 →
         r0 ≤ b * Real.sqrt s.time →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, C₁ * (Hp.records n i).nominalRadius h ≤ r0) →
         (∀ q ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           SectionalBoundedBelowAt
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r0 ^ 2)⁻¹)) →
         (∀ z ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
-        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop_S8 s)
+        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
-            (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) x0),
+            (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) x0),
           (a : ℝ) = s.time - τ₁ * r0 ^ 2 ∧
-          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop_S8 s),
+          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop s),
             s.history.isTracedRegion u
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
-  hG2c_O57 Hp hdec hP2 ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose_spec.2 Hp hprof) hSTEP
+  hG2c_O57 Hp hdec hP2 ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof) hSTEP
 
 end DifferentialGeometry.RicciFlow.LongTime

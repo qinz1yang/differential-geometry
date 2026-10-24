@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +15,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CPQ cores) :
+theorem PrescribedCuspMeridianTop.hbarW (M : PrescribedCuspMeridianTop cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
       ∃ (I : Set ℝ) (D : RealTimeInterval)
@@ -41,10 +42,10 @@ theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CP
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth_P2A a).contMDiff.comp hρ
+            (cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t₀) hδ U hU
+          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -55,7 +56,7 @@ theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CP
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier_P2A a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -78,8 +79,8 @@ theorem PrescribedCuspMeridianTop_CPQ.hbarW_CV (M : PrescribedCuspMeridianTop_CP
                     (diskMapInwardConormal (Gw t₀) (Subtype.val ∘ Q) (circleMap 0 1 θ)) *
                       Real.sqrt (diskMapConformalCoefficient (Gw t₀) (Subtype.val ∘ Q)
                         (circleMap 0 1 θ))) < Real.pi :=
-  M.hbarW_of_window_flux_CV fun ht₀ hreg =>
-    window_data_flux_of_no_event_ST2 cores M.exterior M.model M.port M.loop M.transported
+  M.hbarW_of_window_flux fun ht₀ hreg =>
+    window_data_flux_of_no_event cores M.exterior M.model M.port M.loop M.transported
       M.prescribed ht₀ hreg
 
 end DifferentialGeometry.RicciFlow.LongTime

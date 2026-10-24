@@ -7,7 +7,7 @@ open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometr
 open scoped BigOperators ContDiff Manifold
 namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
 
-theorem two_center_cloud_has_smooth_actual_normal_projector :
+theorem two_center_cloud_has_smooth_normal_projector :
     dist (center false) (center true) = 1 ∧
       offset ∈ (domain false : Set H) ∩ (domain true : Set H) ∧
     let S : Set H := range center
@@ -73,7 +73,7 @@ theorem two_center_cloud_has_smooth_actual_normal_projector :
     ⟨⋃ x, (V x : Set H), isOpen_iUnion (fun x => (V x).isOpen)⟩
   obtain ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hinverse, e, he, hV, hPN, hP, honto⟩ :=
-    two_center_cloud_has_proper_actual_normal_disc_projection
+    two_center_cloud_has_proper_normal_disc_projection
   let w : H → H → ℝ := fun i y =>
     ballCutoff i (40 * (1 / 20 : ℝ)⁻¹ * 2) (2 * (40 * (1 / 20 : ℝ)⁻¹ * 2)) y /
       (∑ a ∈ hI.toFinset,

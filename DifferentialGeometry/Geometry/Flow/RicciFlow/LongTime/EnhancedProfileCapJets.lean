@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessCoherence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp�
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem windowMetric_inner_eq_of_lowerOrder_O2 {M : Type u} [TopologicalSpace M]
+theorem windowMetric_inner_eq_of_lowerOrder {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {h : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ' : ℝ} {k j : ℕ}
     (d : normalizedDatum h x₀ δ' k) (hj : j ≤ k) {A : ℝ} {hA : 0 < A} {D : ℝ}
@@ -43,9 +44,9 @@ theorem windowMetric_inner_eq_of_lowerOrder_O2 {M : Type u} [TopologicalSpace M]
     rw [hmap₀ x, hmap₁ x]
   rw [w₀.window_inner, w₁.window_inner, hwin, hout]
 
-theorem late_cap_window_witness_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_cap_window_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP1 : P1_O2 Hp) (hP3 : P3_O2 Hp) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
+    (hP1 : hasLinkedCanonicalWindows Hp) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (m : ℕ) (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
       T < (F.tower.history n).time i.succ →
@@ -68,18 +69,18 @@ theorem late_cap_window_witness_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) := by
   obtain ⟨δ₀, hδ₀, hwit⟩ := hP3.1 Hp.parameters.modelRadius Hp.parameters.modelRadius_pos m ζ hζ
-  obtain ⟨T, hT⟩ := late_window_datum_O2 Hp hdec hP1 (m + 4) δ₀ hδ₀
+  obtain ⟨T, hT⟩ := late_window_datum Hp hdec hP1 (m + 4) δ₀ hδ₀
   refine ⟨T, fun n i b ht => ?_⟩
   obtain ⟨x₀, δ', k, d, w, h1, h2, h3, hδ', hk⟩ := hT n i b ht
   obtain ⟨w'⟩ := hwit δ' d.precision_pos hδ' _ x₀ (d.lowerOrder hk)
   refine ⟨x₀, δ', d.lowerOrder hk, w', h1, fun x v z => ?_, h3⟩
-  rw [windowMetric_inner_eq_of_lowerOrder_O2 d hk w' w x v z, h2 x v z,
+  rw [windowMetric_inner_eq_of_lowerOrder d hk w' w x v z, h2 x v z,
     ← (F.tower.history n).event_output i]
 
-def capCoreRadius_O2 : ℝ := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002
+def capCoreRadius : ℝ := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002
 
-def capWindowJets_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : Prop :=
-    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ B : ℝ, 1 ≤ B ∧ ∀ Ctime : ℝ≥0, P2_O2 Hp Ctime →
+def capWindowJets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : Prop :=
+    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ B : ℝ, 1 ≤ B ∧ ∀ Ctime : ℝ≥0, hasUniformScalarTimeDerivativeBound Hp Ctime →
     ∃ η : ℝ, 0 < η ∧ ∃ T : ℝ,
       ∀ n (i : Fin (F.tower.history n).eventCount)
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
@@ -112,26 +113,26 @@ def capWindowJets_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
           (F.tower.history n).toHistory.backwardSurvivorMap i.succ last hle i.succ le_rfl hle
             (Ξ y).val = ((Hp.records n i).static b).window y') ∧
         (F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ z) = x ∧
-        ∀ j ≤ N, ∀ y : standardCapWindow capWindowRadius_O2, ‖y.val‖ ≤ capCoreRadius_O2 →
+        ∀ j ≤ N, ∀ y : standardCapWindow capWindowRadius_O2, ‖y.val‖ ≤ capCoreRadius →
           curvDerivNormSq j L.metric
               ((F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ y)) ≤
             ((Hp.records n i).static b).neck.scale ^ (j + 2) * B
 
-theorem late_cap_window_jets_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hP1 : P1_O2 Hp) (hP3 : P3_O2 Hp) (N : ℕ) :
-    capWindowJets_O2 Hp N := by
-  unfold capWindowJets_O2
+    (hP1 : hasLinkedCanonicalWindows Hp) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (N : ℕ) :
+    capWindowJets Hp N := by
+  unfold capWindowJets
   have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   obtain ⟨C₀, hC₀, -, B, hB, hker⟩ :=
     ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds.{u, 0, 0, u}
-      N capWindowRadius_O2 capCoreRadius_O2 (1 / 1000) (by norm_num) (by norm_num)
-      (by unfold capCoreRadius_O2; rw [show ((1 : ℝ) / 1000)⁻¹ = 1000 by norm_num]; linarith)
-      (by unfold capWindowRadius_O2 capCoreRadius_O2; norm_num)
+      N capWindowRadius_O2 capCoreRadius (1 / 1000) (by norm_num) (by norm_num)
+      (by unfold capCoreRadius; rw [show ((1 : ℝ) / 1000)⁻¹ = 1000 by norm_num]; linarith)
+      (by unfold capWindowRadius_O2 capCoreRadius; norm_num)
   refine ⟨C₀, hC₀, B, hB, fun Ctime hP2 => ?_⟩
   obtain ⟨η, ε₀, δ₀, hη, hε₀, -, hδ₀, hjet⟩ := hker Ctime
   set mN : ℕ := max ⌈(1 / 1000 : ℝ)⁻¹⌉₊ N + 2 with hmN
-  obtain ⟨T₁, hT₁⟩ := late_cap_window_witness_O2 Hp hdec hP1 hP3 mN ε₀ hε₀
+  obtain ⟨T₁, hT₁⟩ := late_cap_window_witness Hp hdec hP1 hP3 mN ε₀ hε₀
   obtain ⟨T₂, hT₂⟩ := hdec δ₀ hδ₀
   refine ⟨η, hη, max T₁ T₂, ?_⟩
   intro n i b hT last hle s G L hG q₀ a₀ hq₀ hq₀C ha₀ hHI hscal hrq hfinal hη' z x A hA

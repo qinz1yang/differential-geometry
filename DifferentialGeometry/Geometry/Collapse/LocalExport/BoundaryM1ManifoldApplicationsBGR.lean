@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,14 +31,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem M₁_manifold_boundary_eq_frontier_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
+theorem M₁_manifold_boundary_eq_frontier (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
@@ -46,7 +46,7 @@ theorem M₁_manifold_boundary_eq_frontier_BGR (hεr : εr < 1 / 2) {rd : ℝ} (
       letI := cs
       IsManifold (𝓡∂ 3) ∞ ↥C.toChain.M₁_BIFc ∧ CompactSpace ↥C.toChain.M₁_BIFc ∧
       (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔ x.1 ∈ frontier C.toChain.M₁_BIFc) := by
-  obtain ⟨cs, h1, -, -, h4, h5⟩ := C.M₁_isManifold_BGR hεr hrd hrd4 hrdc hprem hθ
+  obtain ⟨cs, h1, -, -, h4, h5⟩ := C.M₁_isManifold hεr hrd hrd4 hrdc hprem hθ
   refine ⟨cs, h1, h5, fun x => ?_⟩
   rw [h4 x, ← C.frontier_M₁_unconditional_BGR hεr hrd hrd4 hrdc hprem hθ]
 

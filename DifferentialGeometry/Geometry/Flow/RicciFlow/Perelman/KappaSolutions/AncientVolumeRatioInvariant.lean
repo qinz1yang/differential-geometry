@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Asym
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarBoundAdditiveDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 
@@ -106,7 +107,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
         ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E)))
         (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ≥0∞)) := by
       simpa only [mul_zero, zero_mul, neg_zero, Real.exp_zero, one_pow,
-        Real.sqrt_one, ENNReal.ofReal_one] using
+        Real.sqrt_one, _root_.ENNReal.ofReal_one] using
           (hc.tendsto (0 : ℝ)).mono_left
             (nhdsWithin_le_nhds : (𝓝[>] (0 : ℝ)) ≤ 𝓝 (0 : ℝ))
     have hlim : Tendsto (fun eps : ℝ =>

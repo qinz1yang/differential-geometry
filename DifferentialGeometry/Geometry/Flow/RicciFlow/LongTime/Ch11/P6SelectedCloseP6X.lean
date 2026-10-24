@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KDataSuppliedP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selected_eventInterior_P6X :
+theorem false_of_selected_eventInterior :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
@@ -53,7 +54,7 @@ theorem false_of_selected_eventInterior_P6X :
           (K n).CapWindowPoint records j'.castSucc yG' (σ n) ((n : ℝ) + 1)
             (1 - 1 / ((n : ℝ) + 2)) →
           (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
@@ -124,7 +125,7 @@ theorem false_of_selected_eventInterior_P6X :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_Kdata_supplied_P6D.{u}
+    false_of_selection_eventSlab_Kdata_supplied.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
@@ -133,7 +134,7 @@ theorem false_of_selected_eventInterior_P6X :
     hRdef hRpos hRlt hQR hcwp d Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice
     hsel
   subst hKh
-  have hev := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
+  have hev := RetainedCoreHistory.eventInterior_data σ y hpos
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
@@ -151,7 +152,7 @@ theorem false_of_selected_eventInterior_P6X :
     hslabK hqR hnotK _ rfl σ y R (fun _ => rfl) hyG hRn hRpos d Tn aSeed haT hsT has pT seedTrace
     L hL hgood hwin hdist hslice hsel
 
-theorem selected_split_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
+theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : ∀ n, AntitoneOn (q n).neckRadius (Ici 0))
@@ -183,11 +184,11 @@ theorem selected_split_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → Cutof
       ((∃ ψ : ℕ → ℕ, StrictMono ψ ∧ (∀ n : ℕ, (n : ℝ) + 1 < R (ψ n)) ∧
           ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed (ψ n) : ℝ) ≤ σ (ψ n) - T / R (ψ n)) ∨
         ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M) := by
-  have hsel := selection_of_bad_sequence_P6X q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT
+  have hsel := selection_of_bad_sequence q hC1 hC2 hCtime hanti hcanonical hderivative Tn pT
     r A hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
   obtain ⟨σ, y, R, hsT, has, L, -, hRpos, -, -, -, -, -, hwin, -, -, -⟩ := hsel
   refine ⟨σ, R, hRpos, ?_⟩
-  rcases exists_strictMono_succ_lt_or_bdd_P6X R with ⟨ψ, hψ, hlt⟩ | hbdd
+  rcases exists_strictMono_succ_lt_or_bdd R with ⟨ψ, hψ, hlt⟩ | hbdd
   · exact Or.inl ⟨ψ, hψ, hlt, fun T hT => hψ.tendsto_atTop.eventually (hwin T hT)⟩
   · exact Or.inr hbdd
 

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionP
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKyFan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 import DifferentialGeometry.Geometry.Metric.HomModelNorm
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 
@@ -51,7 +52,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
-open scoped Manifold ContDiff Topology RealInnerProductSpace
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

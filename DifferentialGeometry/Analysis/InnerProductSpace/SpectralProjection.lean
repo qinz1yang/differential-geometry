@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import DifferentialGeometry.Tensor.LinearAlgebra.Eigenspace.FixedSubspace
+import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 
 set_option autoImplicit false
 

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure Pre841NativeData_C11K (H : ℕ → ObservedHistory.{u}) where
+structure Pre841NativeData (H : ℕ → ObservedHistory.{u}) where
   params : CutoffParameters
   records : ∀ n (i : Fin (H n).eventCount), GeometricCutoffRecord (H n) i params
   canonical_windows : ∀ n i b, ((records n i).static b).hasCanonicalWindow
@@ -63,9 +63,9 @@ structure Pre841NativeData_C11K (H : ℕ → ObservedHistory.{u}) where
       (H n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * params.neckRadius t
 
-structure Pre841Data_C11K (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
+structure Pre841Data (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n) where
-  native : Pre841NativeData_C11K H
+  native : Pre841NativeData H
   kappa : ℝ
   kappa_pos : 0 < kappa
   volume_ge : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
@@ -82,12 +82,12 @@ structure Pre841Data_C11K (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 :
         ballVolume (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ
 
-namespace Pre841NativeData_C11K
+namespace Pre841NativeData
 
 variable {H : ℕ → ObservedHistory.{u}}
 
-def comp (N : Pre841NativeData_C11K H) (ψ : ℕ → ℕ) :
-    Pre841NativeData_C11K (fun n => H (ψ n)) where
+def comp (N : Pre841NativeData H) (ψ : ℕ → ℕ) :
+    Pre841NativeData (fun n => H (ψ n)) where
   params := N.params
   records := fun n i => N.records (ψ n) i
   canonical_windows := fun n i b => N.canonical_windows (ψ n) i b
@@ -115,15 +115,15 @@ def comp (N : Pre841NativeData_C11K H) (ψ : ℕ → ℕ) :
     obtain ⟨T, hT, h⟩ := N.recent_cutoff_smallness ε hε
     exact ⟨T, hT, fun t ht n i hi => h t ht (ψ n) i hi⟩
 
-end Pre841NativeData_C11K
+end Pre841NativeData
 
-namespace Pre841Data_C11K
+namespace Pre841Data
 
 variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
 
-def weaken (d : Pre841Data_C11K H t y R hR) {κ' : ℝ} (hκ' : 0 < κ') (hle : κ' ≤ d.kappa) :
-    Pre841Data_C11K H t y R hR where
+def weaken (d : Pre841Data H t y R hR) {κ' : ℝ} (hκ' : 0 < κ') (hle : κ' ≤ d.kappa) :
+    Pre841Data H t y R hR where
   native := d.native
   kappa := κ'
   kappa_pos := hκ'
@@ -133,7 +133,7 @@ def weaken (d : Pre841Data_C11K H t y R hR) {κ' : ℝ} (hκ' : 0 < κ') (hle : 
         (mul_le_mul_of_nonneg_right hle (by positivity))).trans
         (hn x hx v hvt hv tr ϱ hϱ0 hϱL hball)
 
-theorem volume_ge_anti (d : Pre841Data_C11K H t y R hR) {D D₀ L L₀ B B₀ : ℝ}
+theorem volume_ge_anti (d : Pre841Data H t y R hR) {D D₀ L L₀ B B₀ : ℝ}
     (hD₀ : 0 < D₀) (hL₀ : 0 < L₀) (hB₀ : 0 < B₀) (hD : D₀ ≤ D) (hL : L₀ ≤ L) (hB : B₀ ≤ B) :
     ∀ᶠ n in atTop,
     ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -154,18 +154,18 @@ theorem volume_ge_anti (d : Pre841Data_C11K H t y R hR) {D D₀ L L₀ B B₀ : 
         v hvt (by linarith [div_le_div_of_nonneg_right hB (hR n).le]) tr ϱ hϱ0 (hϱL.trans hL)
         hball
 
-def comp (d : Pre841Data_C11K H t y R hR) (ψ : ℕ → ℕ) (hψ : Tendsto ψ atTop atTop) :
-    Pre841Data_C11K (fun n => H (ψ n)) (fun n => t (ψ n)) (fun n => y (ψ n))
+def comp (d : Pre841Data H t y R hR) (ψ : ℕ → ℕ) (hψ : Tendsto ψ atTop atTop) :
+    Pre841Data (fun n => H (ψ n)) (fun n => t (ψ n)) (fun n => y (ψ n))
       (fun n => R (ψ n)) (fun n => hR (ψ n)) where
   native := d.native.comp ψ
   kappa := d.kappa
   kappa_pos := d.kappa_pos
   volume_ge := fun D L B hD hL hB => hψ.eventually (d.volume_ge D L B hD hL hB)
 
-theorem comp_kappa (d : Pre841Data_C11K H t y R hR) (ψ : ℕ → ℕ) (hψ : Tendsto ψ atTop atTop) :
+theorem comp_kappa (d : Pre841Data H t y R hR) (ψ : ℕ → ℕ) (hψ : Tendsto ψ atTop atTop) :
     (d.comp ψ hψ).kappa = d.kappa := rfl
 
-def ofTracedKappa (N : Pre841NativeData_C11K H) {κ : ℝ} (hκ : 0 < κ) {ρnc : ℕ → ℝ}
+def ofTracedKappa (N : Pre841NativeData H) {κ : ℝ} (hκ : 0 < κ) {ρnc : ℕ → ℝ}
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop)
     (hkappa : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -179,7 +179,7 @@ def ofTracedKappa (N : Pre841NativeData_C11K H) {κ : ℝ} (hκ : 0 < κ) {ρnc 
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') :
-    Pre841Data_C11K H t y R hR where
+    Pre841Data H t y R hR where
   native := N
   kappa := κ
   kappa_pos := hκ
@@ -195,6 +195,6 @@ def ofTracedKappa (N : Pre841NativeData_C11K H) {κ : ℝ} (hκ : 0 < κ) {ρnc 
     have hconv := (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).2 h
     rwa [mul_div_cancel₀ _ hsR.ne'] at hconv
 
-end Pre841Data_C11K
+end Pre841Data
 
 end DifferentialGeometry.RicciFlow.LongTime

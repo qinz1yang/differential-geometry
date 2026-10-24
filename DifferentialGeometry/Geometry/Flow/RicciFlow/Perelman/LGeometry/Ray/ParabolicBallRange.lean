@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Te
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.Range
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -33,7 +34,7 @@ private theorem unitShiGradientConst_nonneg (d : ℕ) : 0 ≤ unitShiGradientCon
 private theorem ofReal_inv_mul_le_iff {r ρ : ℝ} (hr : 0 < r) (e : ℝ≥0∞) :
     ENNReal.ofReal r⁻¹ * e ≤ ENNReal.ofReal ρ ↔ e ≤ ENNReal.ofReal (r * ρ) := by
   have hone : ENNReal.ofReal r * ENNReal.ofReal r⁻¹ = 1 := by
-    rw [← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne', ENNReal.ofReal_one]
+    rw [← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne', _root_.ENNReal.ofReal_one]
   have hone' : ENNReal.ofReal r⁻¹ * ENNReal.ofReal (r * ρ) = ENNReal.ofReal ρ := by
     rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hr.le), ← mul_assoc, inv_mul_cancel₀ hr.ne',
       one_mul]

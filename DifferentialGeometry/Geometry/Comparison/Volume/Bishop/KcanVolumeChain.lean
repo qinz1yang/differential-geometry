@@ -54,7 +54,7 @@ private theorem bishop_gromov_of_isCompact_O14
     (fun y v hy => hRic y hy v)
   simpa only [riemannianBallOf, riemannianEDistOf] using hrel
 
-theorem ballVolume_ratio_of_isCompact_O14
+theorem ballVolume_ratio_of_isCompact
     (g : SmoothRiemannianMetric I M) (p : M) {q r R : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hrR : r ≤ R) (hcpt : IsCompact (riemannianClosedBallOf g p R))
     (hRic : ∀ y ∈ riemannianBallOf g p R, ∀ v : TangentSpace I y,
@@ -111,7 +111,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I 
   [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_intermediate_point_O14 (g : SmoothRiemannianMetric I M) {x y : M} {c D : ℝ}
+theorem exists_intermediate_point (g : SmoothRiemannianMetric I M) {x y : M} {c D : ℝ}
     (hc : 0 ≤ c) (hcD : c < D) (hxy : riemannianEDistOf g x y < ENNReal.ofReal D) :
     ∃ z : M, riemannianEDistOf g x z ≤ ENNReal.ofReal c ∧
       riemannianEDistOf g z y < ENNReal.ofReal (D - c) := by
@@ -146,29 +146,29 @@ theorem exists_intermediate_point_O14 (g : SmoothRiemannianMetric I M) {x y : M}
   rw [ENNReal.ofReal_sub _ hc]
   exact (AddLECancellable.lt_tsub_iff_left (ENNReal.cancel_of_ne ENNReal.ofReal_ne_top)).mpr hsum
 
-def chainConst_O14 (n : ℕ) (q h : ℝ) : ℝ :=
+def chainConst (n : ℕ) (q h : ℝ) : ℝ :=
   Real.exp (-(q * ((n - 1 : ℕ) : ℝ) * (3 * h))) * (1 / 6) ^ n
 
-theorem chainConst_pos_O14 (n : ℕ) (q h : ℝ) : 0 < chainConst_O14 n q h := by
-  unfold chainConst_O14; positivity
+theorem chainConst_pos (n : ℕ) (q h : ℝ) : 0 < chainConst n q h := by
+  unfold chainConst; positivity
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
-theorem isClosed_riemannianClosedBallOf_O14 (g : SmoothRiemannianMetric I M) (y : M) (R : ℝ) :
+theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (y : M) (R : ℝ) :
     IsClosed (riemannianClosedBallOf g y R) :=
   isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g y)
     continuous_const
 
-theorem ballVolume_step_O14 (g : SmoothRiemannianMetric I M) {u y : M} {q h : ℝ}
+theorem ballVolume_step (g : SmoothRiemannianMetric I M) {u y : M} {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (huy : riemannianEDistOf g u y < ENNReal.ofReal (2 * h))
     (hcpt : IsCompact (riemannianClosedBallOf g y (3 * h)))
     (hRic : ∀ z ∈ riemannianBallOf g y (3 * h), ∀ v : TangentSpace I z,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * g.inner z v v ≤
         ricciTensor (I := I) g z v v) :
-    ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h) *
+    ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
         riemannianVolumeMeasure I M g (riemannianBallOf g u h) ≤
       riemannianVolumeMeasure I M g (riemannianBallOf g y h) := by
-  have hrat := ballVolume_ratio_of_isCompact_O14 g y hq hh (by linarith) hcpt hRic
+  have hrat := ballVolume_ratio_of_isCompact g y hq hh (by linarith) hcpt hRic
   have h6 : h / (2 * (3 * h)) = 1 / 6 := by field_simp; ring
   rw [h6] at hrat
   refine le_trans (mul_le_mul' le_rfl (measure_mono ?_)) hrat
@@ -182,20 +182,20 @@ theorem ballVolume_step_O14 (g : SmoothRiemannianMetric I M) {u y : M} {q h : �
     _ = ENNReal.ofReal (3 * h) := by
         rw [← ENNReal.ofReal_add (by linarith) hh.le]; ring_nf
 
-theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
+theorem ballVolume_chain (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
     (hRic : ∀ z ∈ riemannianBallOf g x ((N + 4) * h), ∀ v : TangentSpace I z,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * g.inner z v v ≤
         ricciTensor (I := I) g z v v) :
     ∀ k : ℕ, k ≤ N → ∀ y : M, riemannianEDistOf g x y < ENNReal.ofReal ((k + 1) * h) →
-      ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h ^ (k + 1)) *
+      ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1)) *
           riemannianVolumeMeasure I M g (riemannianBallOf g x h) ≤
         riemannianVolumeMeasure I M g (riemannianBallOf g y h) := by
-  have hc0 := (chainConst_pos_O14 (Module.finrank ℝ E) q h).le
+  have hc0 := (chainConst_pos (Module.finrank ℝ E) q h).le
   have hstep : ∀ u y : M, riemannianEDistOf g x y < ENNReal.ofReal ((N + 1) * h) →
       riemannianEDistOf g u y < ENNReal.ofReal (2 * h) →
-      ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h) *
+      ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
           riemannianVolumeMeasure I M g (riemannianBallOf g u h) ≤
         riemannianVolumeMeasure I M g (riemannianBallOf g y h) := by
     intro u y hxy huy
@@ -208,8 +208,8 @@ theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
             ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hz) hxy hz
         _ = ENNReal.ofReal ((N + 4) * h) := by
             rw [← ENNReal.ofReal_add (by positivity) (by linarith)]; ring_nf
-    refine ballVolume_step_O14 g hq hh huy ?_ ?_
-    · refine hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 g y _) ?_
+    refine ballVolume_step g hq hh huy ?_ ?_
+    · refine hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g y _) ?_
       intro z hz
       exact (hin z hz).le
     · intro z hz v
@@ -229,7 +229,7 @@ theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
     intro hk y hy
     have hkN : k ≤ N := Nat.le_of_succ_le hk
     have hkR : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    obtain ⟨z, hxz, hzy⟩ := exists_intermediate_point_O14 g (c := (k + 1 / 2) * h)
+    obtain ⟨z, hxz, hzy⟩ := exists_intermediate_point g (c := (k + 1 / 2) * h)
       (D := ((k + 1 : ℕ) + 1) * h) (by positivity) (by push_cast; nlinarith) hy
     have hxz' : riemannianEDistOf g x z < ENNReal.ofReal ((k + 1) * h) :=
       lt_of_le_of_lt hxz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
@@ -240,13 +240,13 @@ theorem ballVolume_chain_O14 (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
       lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by nlinarith))
     have h1 := ih hkN z hxz'
     have h2 := hstep z y hy' hzy'
-    calc ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h ^ (k + 1 + 1)) *
+    calc ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1 + 1)) *
           riemannianVolumeMeasure I M g (riemannianBallOf g x h)
-        = ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h) *
-          (ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h ^ (k + 1)) *
+        = ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
+          (ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1)) *
             riemannianVolumeMeasure I M g (riemannianBallOf g x h)) := by
           rw [← mul_assoc, ← ENNReal.ofReal_mul hc0, pow_succ' _ (k + 1)]
-      _ ≤ ENNReal.ofReal (chainConst_O14 (Module.finrank ℝ E) q h) *
+      _ ≤ ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
           riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h1
       _ ≤ _ := h2
 

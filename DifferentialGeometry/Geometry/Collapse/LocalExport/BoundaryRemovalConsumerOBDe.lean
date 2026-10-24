@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -35,28 +35,28 @@ section RemovalConsumer
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-theorem shared_removed_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec) :
-    ∀ σ : ActualSharedFace R.slimPieces, R.slimPieces.endSet σ.1 ⊆
+theorem shared_removed_rows (geom : BoundaryGeometricExports74b C.toChain dec) :
+    ∀ σ : SharedFace R.slimPieces, R.slimPieces.endSet σ.1 ⊆
       relInt (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet :=
-  shared_removed_OBDe R (C.hKR_OBDe geom P)
+  shared_removed_OBDe R (C.hKR geom P)
 
 include C in
-theorem residualSet_disjoint_rows_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem residualSet_disjoint_rows (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ P.cut.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') :=
-  residualSet_disjoint_OBDe R cov (C.hKR_OBDe geom P) hNew hne
+  residualSet_disjoint_OBDe R cov (C.hKR geom P) hNew hne
 
 end BoundaryGaf02ChainE
 

@@ -10,6 +10,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionNeckAlternativesCompact
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -320,7 +322,7 @@ theorem survivor_blocks_scalar_le_at_distance
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos
       (fun x' u => by rw [localPullMetric_inner, one_mul]) z x
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h2
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h2
     exact h2.trans_lt (h1.trans_le (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
   have hx' := hCm v rfl (fs j z) (fs j x) hz' hd

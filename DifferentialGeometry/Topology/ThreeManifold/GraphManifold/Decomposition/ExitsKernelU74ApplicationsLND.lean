@@ -12,15 +12,15 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
-theorem isEmpty_actualComponent_empty_LND {Y : Type*} [TopologicalSpace Y] :
-    IsEmpty (ActualComponent (∅ : Set Y)) :=
+theorem isEmpty_actualComponent_empty {Y : Type*} [TopologicalSpace Y] :
+    IsEmpty (Component (∅ : Set Y)) :=
   ⟨fun K => by
     obtain ⟨x, hx, -⟩ := K.2
     exact hx⟩
 
-def sphereExitsData_LND : StageIdentData_LND zeroW.Carrier PUnit.{1} where
+def sphereExitsData : StageIdentData zeroW.Carrier PUnit.{1} where
   qs := fun _ => PUnit.unit
   q1 := fun _ => PUnit.unit
   q0 := fun _ => PUnit.unit
@@ -37,31 +37,31 @@ def sphereExitsData_LND : StageIdentData_LND zeroW.Carrier PUnit.{1} where
   eO := ∅
   cO := ∅
 
-local instance isEmpty_slimEmptyBase_LND :
+local instance isEmpty_slimEmptyBase :
     IsEmpty (SlimStage74.empty zeroW).toStageProj74.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_edgeEmptyBase_LND :
+local instance isEmpty_edgeEmptyBase :
     IsEmpty (EdgeStage74.empty zeroW).toStageProj74.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBase_LND : IsEmpty (StageProj74.empty zeroW 2).Base :=
+local instance isEmpty_circleEmptyBase : IsEmpty (StageProj74.empty zeroW 2).Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-def sphereStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl zeroW.Carrier) zeroDomains
-    zeroCusps sphereExitsData_LND where
+def sphereStageKernel : StageGeometryKernelU (Equiv.refl zeroW.Carrier) zeroDomains
+    zeroCusps sphereExitsData where
   slim := SlimStage74.empty zeroW
   edge := EdgeStage74.empty zeroW
   circle := StageProj74.empty zeroW 2
   ιslim := fun b => PEmpty.elim b
   ιedge := fun b => PEmpty.elim b
   ιcircle := fun b => PEmpty.elim b
-  slim_ident := stageIdent_of_isEmpty_LND74 _ _ _ _
+  slim_ident := stageIdent_of_isEmpty _ _ _ _
   edge_ident := ⟨Topology.IsEmbedding.of_subsingleton _,
     fun x => (CircleRegion.false_of_bot zeroW x).elim, by
       change ((⊥ : TopologicalSpace.Opens zeroW.Carrier) : Set zeroW.Carrier) = _
-      simp [sphereExitsData_LND]⟩
-  circle_ident := stageIdent_of_isEmpty_LND74 _ _ _ _
+      simp [sphereExitsData]⟩
+  circle_ident := stageIdent_of_isEmpty _ _ _ _
   slim_C₃ := image_empty _
   slim_slab := image_empty _
   slim_faces := image_empty _
@@ -74,41 +74,41 @@ def sphereStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl zeroW.Carrier) 
   cut_C₁ := image_empty _
   cut_edgeOpen := image_empty _
   cut_circleOpen := image_empty _
-  comp := @Equiv.equivOfIsEmpty _ _ isEmpty_actualComponent_empty_LND
-    isEmpty_actualComponent_empty_LND
-  comp_eq := fun c => (isEmpty_actualComponent_empty_LND.false c).elim
+  comp := @Equiv.equivOfIsEmpty _ _ isEmpty_actualComponent_empty
+    isEmpty_actualComponent_empty
+  comp_eq := fun c => (isEmpty_actualComponent_empty.false c).elim
 
-theorem sphere_exitsKernel_LND :
+theorem sphere_exitsKernel :
     ∃ (ι : Type) (dom inner outer : ι → Set zeroW.Carrier) (uv : ι → zeroW.Carrier → ℝ),
-      Nonempty (ExitsKernelU_LND (Equiv.refl zeroW.Carrier) zeroDomains zeroCusps
-        sphereExitsData_LND dom inner outer uv ∅) := by
-  obtain ⟨ι, dom, inner, outer, uv, hz⟩ := zeroLink_configuration_LND74 false
+      Nonempty (ExitsKernelU (Equiv.refl zeroW.Carrier) zeroDomains zeroCusps
+        sphereExitsData dom inner outer uv ∅) := by
+  obtain ⟨ι, dom, inner, outer, uv, hz⟩ := zeroLink_configuration false
   exact ⟨ι, dom, inner, outer, uv, ⟨{
     zero := hz
-    stages := sphereStageKernel_LND
+    stages := sphereStageKernel
     geometry := sphereCutGeometry74
-    edgeSet_eq := by simp [sphereExitsData_LND] }⟩⟩
+    edgeSet_eq := by simp [sphereExitsData] }⟩⟩
 
-theorem sphere_exitsKernel_tables_LND :
+theorem sphere_exitsKernel_tables :
     ∃ (ι : Type) (dom inner outer : ι → Set zeroW.Carrier) (uv : ι → zeroW.Carrier → ℝ)
-      (Rw : FC39RowsV2 zeroW (BoundaryTori.empty zeroW)),
-      ZeroLink_LND74 (Equiv.refl zeroW.Carrier) Rw.zero dom inner outer uv ∧
-      SlimLink_LND74 (Equiv.refl zeroW.Carrier) Rw.slim
-        (fun c : ActualComponent sphereExitsData_LND.D₃ => sphereExitsData_LND.qs ⁻¹' c.1)
-        (sphereExitsData_LND.qs ⁻¹' sphereExitsData_LND.D₃) ∧
-      EdgeLinkU_LND74 (Equiv.refl zeroW.Carrier) Rw.edge sphereExitsData_LND.q1
-        sphereExitsData_LND.hS sphereExitsData_LND.lvl sphereExitsData_LND.eO
-        sphereExitsData_LND.C₂ sphereExitsData_LND.U₂ ∅ ∧
-      CircleLink_LND74 (Equiv.refl zeroW.Carrier) Rw.circle sphereExitsData_LND.q0
-        sphereExitsData_LND.cO sphereExitsData_LND.C₁
-        (sphereExitsData_LND.q0 ⁻¹' sphereExitsData_LND.cO) ∅ := by
-  obtain ⟨ι, dom, inner, outer, uv, ⟨E⟩⟩ := sphere_exitsKernel_LND
+      (Rw : Rows zeroW (BoundaryTori.empty zeroW)),
+      ZeroLink (Equiv.refl zeroW.Carrier) Rw.zero dom inner outer uv ∧
+      SlimLink (Equiv.refl zeroW.Carrier) Rw.slim
+        (fun c : Component sphereExitsData.D₃ => sphereExitsData.qs ⁻¹' c.1)
+        (sphereExitsData.qs ⁻¹' sphereExitsData.D₃) ∧
+      EdgeLinkU (Equiv.refl zeroW.Carrier) Rw.edge sphereExitsData.q1
+        sphereExitsData.hS sphereExitsData.lvl sphereExitsData.eO
+        sphereExitsData.C₂ sphereExitsData.U₂ ∅ ∧
+      CircleLink (Equiv.refl zeroW.Carrier) Rw.circle sphereExitsData.q0
+        sphereExitsData.cO sphereExitsData.C₁
+        (sphereExitsData.q0 ⁻¹' sphereExitsData.cO) ∅ := by
+  obtain ⟨ι, dom, inner, outer, uv, ⟨E⟩⟩ := sphere_exitsKernel
   obtain ⟨Rw, h⟩ := E.rows_tables (subset_refl _) (M₃ := ∅)
-    (by simp [sphereExitsData_LND])
+    (by simp [sphereExitsData])
   exact ⟨ι, dom, inner, outer, uv, Rw, h⟩
 
-def slimLoopExitsData_LND : StageIdentData_LND slimWc.Carrier Circle where
-  qs := slimLoopQ_LND74
+def slimLoopExitsData : StageIdentData slimWc.Carrier Circle where
+  qs := slimLoopQ
   q1 := fun _ => 1
   q0 := fun _ => 1
   U₂ := ∅
@@ -124,15 +124,15 @@ def slimLoopExitsData_LND : StageIdentData_LND slimWc.Carrier Circle where
   eO := ∅
   cO := ∅
 
-local instance isEmpty_edgeEmptyBaseLoop_LND :
+local instance isEmpty_edgeEmptyBaseLoop :
     IsEmpty (EdgeStage74.empty slimWc).toStageProj74.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBaseLoop_LND : IsEmpty (StageProj74.empty slimWc 2).Base :=
+local instance isEmpty_circleEmptyBaseLoop : IsEmpty (StageProj74.empty slimWc 2).Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-def slimLoopStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl slimWc.Carrier) slimZero
-    slimCusps slimLoopExitsData_LND where
+def slimLoopStageKernel : StageGeometryKernelU (Equiv.refl slimWc.Carrier) slimZero
+    slimCusps slimLoopExitsData where
   slim := slimLoopStage74
   edge := EdgeStage74.empty slimWc
   circle := StageProj74.empty slimWc 2
@@ -143,7 +143,7 @@ def slimLoopStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl slimWc.Carrie
   edge_ident := ⟨Topology.IsEmbedding.of_subsingleton _,
     fun x => (CircleRegion.false_of_bot slimWc x).elim,
     TopologicalSpace.Opens.coe_bot.trans (image_empty _).symm⟩
-  circle_ident := stageIdent_of_isEmpty_LND74 _ _ _ _
+  circle_ident := stageIdent_of_isEmpty _ _ _ _
   slim_C₃ := image_id _
   slim_slab := image_empty _
   slim_faces := image_empty _
@@ -159,32 +159,32 @@ def slimLoopStageKernel_LND : StageGeometryKernelU_LND (Equiv.refl slimWc.Carrie
   comp := Equiv.refl _
   comp_eq := fun _ => image_id _
 
-theorem slimLoop_exitsKernel_LND :
+theorem slimLoop_exitsKernel :
     ∃ (ι : Type) (dom inner outer : ι → Set slimWc.Carrier) (uv : ι → slimWc.Carrier → ℝ),
-      Nonempty (ExitsKernelU_LND (Equiv.refl slimWc.Carrier) slimZero slimCusps
-        slimLoopExitsData_LND dom inner outer uv ∅) := by
-  obtain ⟨ι, dom, inner, outer, uv, hz⟩ := zeroLink_configuration_LND74 true
+      Nonempty (ExitsKernelU (Equiv.refl slimWc.Carrier) slimZero slimCusps
+        slimLoopExitsData dom inner outer uv ∅) := by
+  obtain ⟨ι, dom, inner, outer, uv, hz⟩ := zeroLink_configuration true
   exact ⟨ι, dom, inner, outer, uv, ⟨{
     zero := hz
-    stages := slimLoopStageKernel_LND
+    stages := slimLoopStageKernel
     geometry := slimLoopCutGeometry74
     edgeSet_eq := (empty_inter _).symm }⟩⟩
 
-theorem slimLoop_exitsKernel_tables_LND :
+theorem slimLoop_exitsKernel_tables :
     ∃ (ι : Type) (dom inner outer : ι → Set slimWc.Carrier) (uv : ι → slimWc.Carrier → ℝ)
-      (Rw : FC39RowsV2 slimWc (BoundaryTori.empty slimWc)),
-      ZeroLink_LND74 (Equiv.refl slimWc.Carrier) Rw.zero dom inner outer uv ∧
-      SlimLink_LND74 (Equiv.refl slimWc.Carrier) Rw.slim
-        (fun c : ActualComponent slimLoopExitsData_LND.D₃ => slimLoopExitsData_LND.qs ⁻¹' c.1)
-        (slimLoopExitsData_LND.qs ⁻¹' slimLoopExitsData_LND.D₃) ∧
-      EdgeLinkU_LND74 (Equiv.refl slimWc.Carrier) Rw.edge slimLoopExitsData_LND.q1
-        slimLoopExitsData_LND.hS slimLoopExitsData_LND.lvl slimLoopExitsData_LND.eO
-        slimLoopExitsData_LND.C₂ slimLoopExitsData_LND.U₂ ∅ ∧
-      CircleLink_LND74 (Equiv.refl slimWc.Carrier) Rw.circle slimLoopExitsData_LND.q0
-        slimLoopExitsData_LND.cO slimLoopExitsData_LND.C₁
-        (slimLoopExitsData_LND.q0 ⁻¹' slimLoopExitsData_LND.cO) ∅ := by
-  obtain ⟨ι, dom, inner, outer, uv, ⟨E⟩⟩ := slimLoop_exitsKernel_LND
+      (Rw : Rows slimWc (BoundaryTori.empty slimWc)),
+      ZeroLink (Equiv.refl slimWc.Carrier) Rw.zero dom inner outer uv ∧
+      SlimLink (Equiv.refl slimWc.Carrier) Rw.slim
+        (fun c : Component slimLoopExitsData.D₃ => slimLoopExitsData.qs ⁻¹' c.1)
+        (slimLoopExitsData.qs ⁻¹' slimLoopExitsData.D₃) ∧
+      EdgeLinkU (Equiv.refl slimWc.Carrier) Rw.edge slimLoopExitsData.q1
+        slimLoopExitsData.hS slimLoopExitsData.lvl slimLoopExitsData.eO
+        slimLoopExitsData.C₂ slimLoopExitsData.U₂ ∅ ∧
+      CircleLink (Equiv.refl slimWc.Carrier) Rw.circle slimLoopExitsData.q0
+        slimLoopExitsData.cO slimLoopExitsData.C₁
+        (slimLoopExitsData.q0 ⁻¹' slimLoopExitsData.cO) ∅ := by
+  obtain ⟨ι, dom, inner, outer, uv, ⟨E⟩⟩ := slimLoop_exitsKernel
   obtain ⟨Rw, h⟩ := E.rows_tables (subset_refl _) (M₃ := ∅) preimage_empty.symm
   exact ⟨ι, dom, inner, outer, uv, Rw, h⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

@@ -44,24 +44,6 @@ private theorem slope_integral_eq_average_left {f : ℝ → E}
     ← integral_of_le hyx, ← integral_interval_sub_left (hg c x) (hg c y),
     ← neg_sub x y, inv_neg, neg_smul, ← smul_neg, neg_sub]
 
-theorem locallyIntegrable_ae_hasDerivAt_integral
-    {f : ℝ → E} (hf : LocallyIntegrable f volume) :
-    ∀ᵐ x, ∀ c, HasDerivAt (fun x => ∫ t in c..x, f t) (f x) x := by
-  have hg : ∀ a b : ℝ, IntervalIntegrable f volume a b := fun a b =>
-    intervalIntegrable_iff.mpr <|
-      (hf.integrableOn_isCompact isCompact_uIcc).mono_set uIoc_subset_uIcc
-  have LDT := (vitaliFamily (volume : Measure ℝ) 1).ae_tendsto_average hf
-  filter_upwards [LDT] with x hx
-  intro c
-  rw [hasDerivAt_iff_tendsto_slope_left_right]
-  refine ⟨?_, ?_⟩
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp (Real.tendsto_Icc_vitaliFamily_left x))
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    exact slope_integral_eq_average_left hg c x y (le_of_lt hy)
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp (Real.tendsto_Icc_vitaliFamily_right x))
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    exact slope_integral_eq_average_right hg c x y (le_of_lt hy)
-
 end VectorLebesgueDifferentiation
 
 variable {X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
@@ -356,7 +338,7 @@ theorem ae_hasDerivWithinAt_toFun (u : timeH1 X T) :
       by_contra hmem
       apply hs
       simp only [hv_def, ite_eq_right hmem]
-    have hLDT := locallyIntegrable_ae_hasDerivAt_integral hvloc
+    have hLDT := LocallyIntegrable.ae_hasDerivAt_integral hvloc
     have hLDT' : ∀ᵐ t ∂(timeMeasure T), ∀ c, HasDerivAt
         (fun x => ∫ r in c..x, v r) (v t) t := hac hLDT
     have hne0 : ∀ᵐ t ∂(timeMeasure T), t ≠ 0 :=

@@ -144,7 +144,7 @@ private theorem norm02_event
             fin_cases q <;>
               simp [basis, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
 
-theorem norm02_smooth
+theorem smooth
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceSupply
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6B
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,9 +16,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_spatial_window_of_regular_supply_CXSP
+theorem seed_spatial_window_of_regular_supply
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply_C11E F ε C1 C2)
+    {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply F ε C1 C2)
     {A : ℝ} (hA : 0 < A) :
     ∃ Kwin Twin : ℝ, 0 < Kwin ∧ 0 < Twin ∧
       ∀ n, let H := (F.tower.history n).toHistory
@@ -39,7 +40,7 @@ theorem seed_spatial_window_of_regular_supply_CXSP
   let A' : ℝ := 51200 * Real.exp 57 * A
   have hA' : A' = 51200 * Real.exp 57 * A := rfl
   have hA'pos : 0 < A' := by dsimp only [A']; positivity
-  obtain ⟨KG, TG, hKG, hTG, hbody⟩ := regular_history_canonical_of_supply_CXSP hb hA'pos
+  obtain ⟨KG, TG, hKG, hTG, hbody⟩ := regular_history_canonical_of_supply hb hA'pos
   refine ⟨10000 * KG, 2 * TG, by positivity, by positivity, ?_⟩
   intro n H t p r hTt htime hsmall hvol aSeed haT hclock seedTrace v hav hvt hv hage y hy hR
   have hr : 0 < r := hsmall.1

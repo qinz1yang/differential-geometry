@@ -1,5 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import DifferentialGeometry.Tensor.LinearAlgebra.Dimension.FiniteSup
+import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
 
 set_option autoImplicit false
 

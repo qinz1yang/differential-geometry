@@ -94,7 +94,7 @@ theorem exists_curvatureOperatorLowerBoundAt_metricRm04
       curvatureOperatorLowerBoundAt (I := I) g x
         ⟨metricRm04 (I := I) g x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ K := by
-  obtain ⟨K, _, hK⟩ := exists_rm04_bound (I := I) g
+  obtain ⟨K, _, hK⟩ := exists_normSq_metricRm04_bound (I := I) g
   refine ⟨3 * Real.sqrt K + 1, by positivity, fun x => ?_⟩
   have hdimx : Module.finrank Real (TangentSpace I x) = 3 := hdim
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdimx

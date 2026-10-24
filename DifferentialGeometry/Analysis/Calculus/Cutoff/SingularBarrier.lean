@@ -225,6 +225,13 @@ theorem tendsto_at_pole : Tendsto value (𝓝[<] (1 / 10)) atTop := by
 theorem bound_nonneg {D : ℝ} (hD : 0 ≤ D) : 0 ≤ bound D := by
   exact add_nonneg (add_nonneg (by norm_num) (mul_nonneg (by norm_num) hD)) (sq_nonneg D)
 
+theorem monotoneOn_bound : MonotoneOn bound (Ici 0) := by
+  intro D hD D' hD' hDD
+  have hD0 : 0 ≤ D := hD
+  have hD'0 : 0 ≤ D' := hD'
+  dsimp only [bound]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hDD) (by linarith : (0 : ℝ) ≤ 640 + D' + D)]
+
 private theorem polynomial_nonneg (D x : ℝ) (hD : 0 ≤ D)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     0 ≤ 19200 * x ^ 2 * (5 * x ^ 4 - 1)

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCrossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRicciBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +23,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem lipschitzOnWith_inv_max_scalar_pt_C11SP
+theorem lipschitzOnWith_inv_max_scalar_pt
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) (x : P.Carrier)
     (hbound : ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) :
@@ -35,7 +38,7 @@ theorem lipschitzOnWith_inv_max_scalar_pt_C11SP
       (mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds ht.1 ht.2))
   · exact hbound
 
-theorem mem_terminalRegularRegion_of_inv_max_scalar_gt_tube_C11SP
+theorem mem_terminalRegularRegion_of_inv_max_scalar_gt_tube
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
@@ -63,7 +66,7 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt_tube_C11SP
   have hscalar : ∀ y ∈ U, ∀ v ∈ Ico t s, G.flow.scalar v y ≤ 4 * B := by
     intro y hy v hv
     have hvl : v ∈ Ioo a s := ⟨ht.1.trans_le hv.1, hv.2⟩
-    have h := (G.lipschitzOnWith_inv_max_scalar_pt_C11SP hq y (hbound y hy.1)).dist_le_mul
+    have h := (G.lipschitzOnWith_inv_max_scalar_pt hq y (hbound y hy.1)).dist_le_mul
       v hvl t ht
     rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hv.1)] at h
     have htime : C * (v - t) ≤ C * (s - t) :=
@@ -90,7 +93,7 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt_tube_C11SP
   exact sqrt_rmNormSq_le_of_scalar_le hC3 hnorm hPhi hpinch (by simp [ThreeSpace])
     ⟨ht.1.le.trans hv.1, hv.2⟩ y hB (hscalar y hy v hv)
 
-theorem inv_max_scalar_le_of_not_mem_terminalRegularRegion_tube_C11SP
+theorem inv_max_scalar_le_of_not_mem_terminalRegularRegion_tube
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
@@ -99,10 +102,10 @@ theorem inv_max_scalar_le_of_not_mem_terminalRegularRegion_tube_C11SP
     {x : P.Carrier} (hxV : x ∈ V) (hx : x ∉ G.terminalRegularRegion) {t : ℝ} (ht : t ∈ Ioo a s) :
     (max q (G.flow.scalar t x))⁻¹ ≤ 4 * C * (s - t) := by
   apply le_of_not_gt
-  exact fun h => hx (G.mem_terminalRegularRegion_of_inv_max_scalar_gt_tube_C11SP hq hV hbound
+  exact fun h => hx (G.mem_terminalRegularRegion_of_inv_max_scalar_gt_tube hq hV hbound
     hPhi hpinch hxV ht h)
 
-theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube_C11SP
+theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
@@ -121,7 +124,7 @@ theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube_C11SP
   have hsmall : ∀ᶠ t in 𝓝[<] s, 4 * C * (s - t) < B⁻¹ :=
     hlim.eventually (Iio_mem_nhds (inv_pos.mpr hB))
   filter_upwards [hsmall, Ioo_mem_nhdsLT G.lt] with t hts ht
-  have hrec := G.inv_max_scalar_le_of_not_mem_terminalRegularRegion_tube_C11SP hq hV hbound
+  have hrec := G.inv_max_scalar_le_of_not_mem_terminalRegularRegion_tube hq hV hbound
     hPhi hpinch hxV hx ht
   have hmax : B < max q (G.flow.scalar t x) :=
     (inv_lt_inv₀ (hq.trans_le (le_max_left _ _)) hB).mp (hrec.trans_lt hts)
@@ -129,7 +132,7 @@ theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube_C11SP
   · exact (not_lt_of_ge (le_max_left q A) h).elim
   · exact ((le_max_right q A).trans_lt h).le
 
-theorem mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP
+theorem mem_terminalRegularRegion_of_frequently_scalar_le_tube
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) {V : Set P.Carrier} (hV : IsOpen V)
     (hbound : ∀ x : P.Carrier, x ∈ V → ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
@@ -137,7 +140,7 @@ theorem mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP
     (hscalar : ∃ᶠ t in 𝓝[<] s, G.flow.scalar t x ≤ B) :
     x ∈ G.terminalRegularRegion := by
   by_contra hx
-  have hh := (G.tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube_C11SP hq hV hbound
+  have hh := (G.tendsto_scalar_atTop_of_not_mem_terminalRegularRegion_tube hq hV hbound
     hxV hx).eventually_gt_atTop B
   exact hscalar (hh.mono fun _ h => not_le.mpr h)
 
@@ -151,7 +154,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem tube_trace_point_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_trace_point {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
     (htube : ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
@@ -163,7 +166,7 @@ theorem tube_trace_point_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.ev
     A.point j hf hjk ∈ W j :=
   htube j hf (hjk.trans hkl) _ (A.restrictLast hf hjk) hA
 
-theorem tube_survivor_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_survivor {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
     (htube : ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
@@ -174,9 +177,9 @@ theorem tube_survivor_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.event
     (hz : H.backwardSurvivorMap first k hk first le_rfl hk z ∈ Z)
     (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hjk : j ≤ k) :
     H.backwardSurvivorMap first k hk j hf hjk z ∈ W j :=
-  tube_trace_point_C11SP htube hkl (Classical.choice z.property) hz j hf hjk
+  tube_trace_point htube hkl (Classical.choice z.property) hz j hf hjk
 
-theorem tube_survivor_last_C11SP {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem tube_survivor_last {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {Z : Set (H.stage first).Carrier}
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}
     (htube : ∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
@@ -204,7 +207,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {Y : Type*} [TopologicalSpace Y] {I : ModelWithCorners ℝ E Y} [I.Boundaryless]
   {X : Type v} [TopologicalSpace X] [ChartedSpace Y X] [IsManifold I ∞ X]
 
-theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube_C11SP
+theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
     (next : Fin (H.eventCount + 1)) (hnext : first ≤ next)
     (hsurvived : range J ⊆ range (H.backwardSurvivorMap first next hnext first le_rfl hnext))
@@ -259,7 +262,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
         hbirth]
       exact mem_range_self z
     obtain ⟨B, hB⟩ := hscalar i hf hnexti hl (Φ z).val A hA
-    exact (H.event i).incoming.mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP
+    exact (H.event i).incoming.mem_terminalRegularRegion_of_frequently_scalar_le_tube
       hq (hW _) (hderiv i hnexti hl) (htube _ hf (i.castSucc_lt_succ.le.trans hl) _ A hA) hB
   let Ξ : X → H.backwardSurvivorTerminalFace first i hf := fun z => ⟨Φ z, hterminal z⟩
   have hΞ : IsSmoothEmbedding I ThreeModel ∞ Ξ :=
@@ -267,7 +270,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
       (H.backwardSurvivorTerminalFace first i hf) Ξ hΦ
   exact ⟨i, hf, hnexti, hl, hpast, Ξ, hΞ, hbirth, x, hx⟩
 
-theorem exists_first_event_incoming_chart_of_frequently_scalar_le_tube_C11SP
+theorem exists_first_event_incoming_chart_of_frequently_scalar_le_tube
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier) (hW : ∀ j, IsOpen (W j))
@@ -300,12 +303,12 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_tube_C11SP
       ⟨J x, ⟨BackwardPointTrace.singleton H first (J x)⟩⟩
     exact ⟨z, H.backwardSurvivorMap_last first first le_rfl z⟩
   obtain ⟨i, hf, _, hl, hrest⟩ :=
-    H.exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube_C11SP
+    H.exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube
       first last hle J hJ first le_rfl hself hq W hW htube hderiv (fun j hf _ hl => hscalar j hf
           hl) hnot
   exact ⟨i, hf, hl, hrest⟩
 
-theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11SP
+theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
     (next : Fin H.eventCount) (hnext : first ≤ next.castSucc)
     (hsurvived : range J ⊆ range
@@ -336,7 +339,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
             (H.backwardSurvivorTerminalFaceMap first i hf (Ξ x)).val y := by
-  apply H.exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube_C11SP
+  apply H.exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival_tube
     first last hle J hJ next.castSucc hnext hsurvived hq W hW htube hderiv ?_ hnot
   intro j hf hnj hl x A hx
   have hj : next ≤ j := Fin.castSucc_le_castSucc_iff.mp hnj
@@ -349,7 +352,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11
   have hb := A.scalar_le_two_mul_of_earlier_scalar_le_at_time hq next j hnext hj le_rfl
     (fun k hk hkj => hderiv k hk
       ((Fin.succ_le_succ_iff.mpr (Fin.castSucc_le_castSucc_iff.mp hkj)).trans hl) _
-      (tube_trace_point_C11SP htube (j.castSucc_lt_succ.le.trans hl) A hx _ _ _))
+      (tube_trace_point htube (j.castSucc_lt_succ.le.trans hl) A hx _ _ _))
     hτ ⟨ht.1.le, ht.2⟩ htτ.1.le hqQ hAτ ?_
   · simpa only [A.endpoint_eq] using hb
   have hQ : 0 < Q := hq.trans_le hqQ
@@ -358,7 +361,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11
       (sub_le_sub_right (ht.2.le.trans (H.time_strictMono.monotone hl)) τ)
       (by positivity : 0 ≤ 2 * (C : ℝ))) hQ.le).trans htime
 
-theorem exists_first_event_incoming_chart_of_initial_scalar_bound_tube_C11SP
+theorem exists_first_event_incoming_chart_of_initial_scalar_bound_tube
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hscalar : ∀ x, metricScalarAt (H.initialMetric first) (J x) ≤ Q)
@@ -383,12 +386,12 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound_tube_C11SP
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
             (H.backwardSurvivorTerminalFaceMap first i hf (Ξ x)).val y := by
-  apply H.exists_first_event_incoming_chart_of_frequently_scalar_le_tube_C11SP
+  apply H.exists_first_event_incoming_chart_of_frequently_scalar_le_tube
     first last hle J hJ hq W hW htube hderiv ?_ hnot
   intro j hf hl x A hx
   have hxl : j.castSucc ≤ last := j.castSucc_lt_succ.le.trans hl
   have hxW : x ∈ W j.castSucc := htube _ hf hxl x A hx
-  have hAW := tube_trace_point_C11SP htube hxl A hx
+  have hAW := tube_trace_point htube hxl A hx
   obtain ⟨z, hz⟩ := hx
   refine ⟨2 * Q, ?_⟩
   apply Filter.Eventually.frequently
@@ -420,7 +423,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_time_tube_C11SP
+theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_time_tube
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (next : Fin H.eventCount) (hnext : first ≤ next.castSucc)
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -526,7 +529,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
   have htime' : 2 * C * (H.time last - τ) * (C₀ * q) ≤ 1 := by
     nlinarith only [htime]
   obtain ⟨i, hf, hni, hil, hsurvives, Ξ, hΞs, hbirth, hfailed⟩ :=
-    H.exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11SP
+    H.exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube
       first last hle J hJ next hnext hsurvived (mul_pos hC₀ hq) le_rfl hτ hscalarTrace W hW htube
       (fun j hj hl x hx t ht hs => hderiv j hj hl x hx t ht (hrQ.trans_lt hs)) htime' hnot
   have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
@@ -563,7 +566,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     gflow hslabs hlast Ξ hΞ next hnext hni (mul_pos hC₀ hq) hq le_rfl haq
     (fun x j hj hji t ht hs => hderiv j hj
       ((Fin.succ_le_succ_iff.mpr (Fin.castSucc_le_castSucc_iff.mp hji)).trans hil) _
-      (tube_survivor_C11SP htube (i.castSucc_lt_succ.le.trans hil) (Ξ x).val
+      (tube_survivor htube (i.castSucc_lt_succ.le.trans hil) (Ξ x).val
         ⟨x, (hbirth x).symm⟩ _ _ _) t ht
       (hrQ.trans_lt hs))
     hτ (fun x => by
@@ -609,7 +612,7 @@ private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
+theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
       ∀ D : ℝ, 65 ≤ D → ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -681,7 +684,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
   have hsurvive : range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle) := by
     by_contra hnot
     obtain ⟨i, hf, hl, _, Ξ, hΞs, hbirth, xbad, hbad⟩ :=
-      H.exists_first_event_incoming_chart_of_initial_scalar_bound_tube_C11SP
+      H.exists_first_event_incoming_chart_of_initial_scalar_bound_tube
         first last hle J hJ hq₀ hq₀Q hscalar W hW htube hderiv htime8 hnot
     have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
       Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
@@ -706,7 +709,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
         hq₀ hq hq₀Q w.windowMetric hzero haq
         (fun x j hj hji => hderiv j hj (by
           exact (Fin.succ_le_succ_iff.mpr (show j ≤ i from hji)).trans hl) _
-          (tube_survivor_C11SP htube (i.castSucc_lt_succ.le.trans hl) (Ξ x).val
+          (tube_survivor htube (i.castSucc_lt_succ.le.trans hl) (Ξ x).val
             ⟨x, (hbirth x).symm⟩ _ _ _))
         hscalar records hfixed hlower htime2
     have hcurv : ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D,
@@ -772,7 +775,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
         (fun x v => by rw [hLzero]; exact hupper x v) hcurv θ ⟨hθ.le, le_rfl⟩ x y
       have hx : ‖x.val‖ < D+1 := x.property
       have hy : ‖y.val‖ < D+1 := y.property
-      simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hmapdist
+      simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hmapdist
       exact hmapdist.trans (hlocaldist.trans (ENNReal.ofReal_le_ofReal (by linarith)))
     have hcross := H.exists_regularCrossing_of_backwardSurvivor_initial_eq first last hle J i hf hl
       Ξ hbirth z endpoint Atrace hanchor
@@ -791,7 +794,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
   exact ⟨hF.lift J hsurvive, hF.isSmoothEmbedding_lift hJ (by simp) hsurvive,
     hF.comp_lift hsurvive⟩
 
-theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
+theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_tube
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
       ∀ D : ℝ, 65 ≤ D → ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -840,7 +843,7 @@ theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_t
         IsSmoothEmbedding ThreeModel ThreeModel ∞ Ψ ∧
         ∀ x, H.backwardSurvivorMap first last hle first le_rfl hle (Ψ x).val = J x := by
   obtain ⟨η₀, ε₀, hη₀, hε₀, hεhalf, hsurvive⟩ :=
-    exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP C₀ C hC₀
+    exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube C₀ C hC₀
   let η := min η₀ (8 * C * C₀ + 1)⁻¹
   have hη : 0 < η := lt_min hη₀ (by positivity)
   refine ⟨η, ε₀, hη, hε₀, hεhalf, ?_⟩
@@ -871,7 +874,7 @@ theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_t
       rw [← H.backwardSurvivorMap_eq_point first last hle first le_rfl hle (Ψ x) B, hbirth]
       exact mem_range_self x
     apply B.mem_incoming_terminalRegularRegion_of_initial_scalar_bound G hinit (Ψ x).val hq₀ hq₀Q
-      (fun j hf hl => hderiv j hf hl _ (tube_trace_point_C11SP htube le_rfl B hB _ _ _))
+      (fun j hf hl => hderiv j hf hl _ (tube_trace_point htube le_rfl B hB _ _ _))
       (hW last) (htube last hle le_rfl _ B hB)
       (fun y hy => hfinal y hy) ?_ htime8
     rw [← H.backwardSurvivorMap_eq_point first last hle first le_rfl hle (Ψ x) B, hbirth]
@@ -899,7 +902,7 @@ private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tube_C11SP
+theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tube
     (Θ Kpast C₀ : ℝ) (C : ℝ≥0) (hΘ : 0 ≤ Θ) (hΘ1 : Θ < 1) (hC₀ : 0 < C₀) :
     ∃ ε δstep : ℝ, 0 < ε ∧ 0 < δstep ∧ ∀ D : ℝ, 32 < D →
       ∃ η : ℝ, 0 < η ∧
@@ -1006,7 +1009,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tub
     by_contra hnot
     obtain ⟨i, hf, hni, hil, hpastStages, Ξ, hΞs, hbirth, hfailed, hΞ, gflow,
       hslabs, hlast, S, hS, hSzero, hmetric, hgram, hoverlap, hRm⟩ :=
-      H.exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_time_tube_C11SP
+      H.exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_time_tube
         first last hle next hnext J hJ G L hsource hterminal hτ Ψ hΨ hΨbirth
         gflow₀ hslabs₀ hlast₀ hC₀ hq hrQ haq w.windowMetric hzero S₀ hmetric₀ hpast
         hscalar W hW htube hderiv hpinch hbudget hnot
@@ -1075,7 +1078,7 @@ local macro "earlierScalarChart%" : term =>
     ("exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_" ++
       "of_earlier_scalar_bound_at_time"))))
 
-theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tube_C11SP
+theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tube
     (Θ Kpast C₀ : ℝ) (C : ℝ≥0) (hΘ : 0 ≤ Θ) (hΘ1 : Θ < 1) (hC₀ : 0 < C₀) :
     ∃ ε δstep : ℝ, 0 < ε ∧ 0 < δstep ∧ ∀ D : ℝ, 32 < D →
       ∃ η : ℝ, 0 < η ∧
@@ -1182,7 +1185,7 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
               normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤
                 max Kpast ((2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2) := by
   obtain ⟨ε, δsurvive, hε, hδsurvive, hsurvive⟩ :=
-    exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tube_C11SP
+    exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tube
     Θ Kpast C₀ C hΘ hΘ1 hC₀
   let δstep := min δsurvive (2 * ((C : ℝ) + 1) * C₀)⁻¹
   have hδstep : 0 < δstep := lt_min hδsurvive (by positivity)
@@ -1252,8 +1255,8 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
     (earlierScalarChart%)
       Gfinal Lfinal hinit Υ hΥ next hnext hnextlast hC₀ hq hrQ haq hτ
       (fun x j hj hl => hderiv j hj hl _
-        (tube_survivor_C11SP htube le_rfl (Υ x) ⟨x, (hΥbirth x).symm⟩ _ _ _))
-      (fun x => hfinal (Υ x).val (tube_survivor_last_C11SP htube le_rfl (Υ x) ⟨x, (hΥbirth
+        (tube_survivor htube le_rfl (Υ x) ⟨x, (hΥbirth x).symm⟩ _ _ _))
+      (fun x => hfinal (Υ x).val (tube_survivor_last htube le_rfl (Υ x) ⟨x, (hΥbirth
           x).symm⟩))
       hscalarΥ hbudget
       J hΥbirth w.windowMetric hzero records hfixed hlower G L hsource hterminal

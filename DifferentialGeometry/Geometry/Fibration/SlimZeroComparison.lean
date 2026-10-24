@@ -27,7 +27,7 @@ section Geodesic
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-theorem intrinsicGeodesic_zero_chain_SGP3 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem intrinsicGeodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} {v : TangentSpace 𝓘(ℝ, E3) x}
     (hv : let hMc : CompleteSpace X := complete_of_compact
@@ -75,18 +75,18 @@ end Geodesic
 
 section Arithmetic
 
-theorem sgp03_lower_zero_SGP3 {F W A d ρi r ζ δ E D : ℝ} (hρi : 0 < ρi) (hD : 0 < D)
+theorem lower_zero {F W A d ρi r ζ δ E D : ℝ} (hρi : 0 < ρi) (hD : 0 < D)
     (hr1 : D < r) (hr2 : r < D + 4 * δ) (hdr : d = ρi * r) (hT : |F - W / d| < ζ)
     (hRA : |ρi⁻¹ * W - A| < 2 * E) (hV : D + δ < A) : 1 - (ζ + (3 * δ + 2 * E) / D) ≤ F := by
   have hr : 0 < r := hD.trans hr1
   have hE : 0 ≤ E := by linarith [abs_nonneg (ρi⁻¹ * W - A)]
   have hW : D + δ - 2 * E < ρi⁻¹ * W := by linarith [(abs_lt.mp hRA).1]
-  have hq := sgp03_ratio_SGP2 (c := 2 * E) hD hr1 hr2 (by linarith) le_rfl
+  have hq := ratio (c := 2 * E) hD hr1 hr2 (by linarith) le_rfl
   have hdiv : (D + δ - 2 * E) / r ≤ ρi⁻¹ * W / r := div_le_div_of_nonneg_right hW.le hr.le
   have he : ρi⁻¹ * W / r = W / d := by rw [hdr]; field_simp
   linarith [(abs_lt.mp hT).1]
 
-theorem sgp03_zero_range_SGP3 {L δ ζ ρi ρx r d : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1)
+theorem zero_range {L δ ζ ρi ρx r d : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1)
     (hζ : 0 < ζ) (hζL : ζ < 1 / (100 * L)) (hρi : 0 < ρi)
     (hx1 : 99 / 100 * ρi < ρx) (hx2 : ρx < 101 / 100 * ρi) (hr1 : 10 * L - 2 * δ < r)
     (hr2 : r < 10 * L - 2 * δ + 4 * δ) (hdr : d = ρi * r) : ρx < d ∧ d < ζ⁻¹ * ρx := by
@@ -102,7 +102,7 @@ theorem sgp03_zero_range_SGP3 {L δ ζ ρi ρx r d : ℝ} (hL : 1000000 ≤ L) (
     have h2 : ρi * (11 * L) < ζ⁻¹ * ρx := by nlinarith
     linarith
 
-theorem sgp03_rho_ratio_SGP3 {ρx ρi Λ dxi L : ℝ} (hρi : 0 < ρi) (hΛ : 0 ≤ Λ)
+theorem rho_ratio {ρx ρi Λ dxi L : ℝ} (hρi : 0 < ρi) (hΛ : 0 ≤ Λ)
     (hlip : |ρx - ρi| ≤ Λ * dxi) (hd : dxi < 95 / 100 * L * ρi)
     (hLΛ : L * Λ < 1 / 100000) : 99 / 100 * ρi < ρx ∧ ρx < 101 / 100 * ρi := by
   have h1 : Λ * dxi ≤ Λ * (95 / 100 * L * ρi) := mul_le_mul_of_nonneg_left hd.le hΛ
@@ -112,7 +112,7 @@ theorem sgp03_rho_ratio_SGP3 {ρx ρi Λ dxi L : ℝ} (hρi : 0 < ρi) (hΛ : 0 
   have h4 := abs_le.mp hlip
   constructor <;> nlinarith
 
-theorem sgp03_zero_budget_SGP3 {εr t L θ E vs : ℝ} (hθ : 0 < θ) (hL : 0 < L) (ht0 : 0 ≤ t)
+theorem zero_budget {εr t L θ E vs : ℝ} (hθ : 0 < θ) (hL : 0 < L) (ht0 : 0 ≤ t)
     (ht : t < L) (hεr : εr < θ / (100 * L)) (hE : E < θ / 100) (hvs : vs < θ / 100) :
     εr * t + E + vs < θ := by
   have hk : εr * t ≤ θ / 100 := by
@@ -150,7 +150,7 @@ local instance instMetricCZ_SGP3
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem LocalChartPacketsZ.zero_adapted_phys_SGP3
+theorem LocalChartPacketsZ.zero_adapted_phys
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {k : X} (hk : k ∈ P.zero.centres) {x : X} (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -219,7 +219,7 @@ theorem LocalChartPacketsZ.zero_adapted_phys_SGP3
     have hct : ((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ *
         ((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y)) = 1 :=
       inv_mul_cancel₀ hlamd.ne'
-    have hg2 := intrinsicGeodesic_zero_chain_SGP3 g hmetric hR hlam0 (hgeo _ hR) hEnorm _ _ hct
+    have hg2 := intrinsicGeodesic_zero_chain g hmetric hR hlam0 (hgeo _ hR) hEnorm _ _ hct
     have hu : ((P.zero.zero k hk).radius / ρ x) ^ 2 *
         ((P.zero.zero k hk).radius⁻¹ ^ 2 * g.inner x
           (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v)
@@ -280,7 +280,7 @@ theorem LocalChartPacketsZ.zero_adapted_phys_SGP3
     rw [he] at ht'
     exact ht'
 
-theorem sgp03_zero_derivative_SGP3
+theorem zero_derivative_comparison
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E)
@@ -308,9 +308,9 @@ theorem sgp03_zero_derivative_SGP3
   have h106 : (10 : ℝ) ^ 6 * Δ = 1000000 * Δ := by norm_num
   have hLpos : 0 < 1000000 * Δ := by positivity
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith only [hΔ]
-  obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys_SGP3 hk h1 h2 hΛz hdiff
-  obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2 P.slim hΔ hδ1 hβ hi hxi ha₀
-  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric x y
+  obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
+  obtain ⟨y, hy21, hdxy, hay⟩ := reference_lift P.slim hΔ hδ1 hβ hi hxi ha₀
+  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing g hmetric x y
   obtain ⟨d, hd⟩ : ∃ d, d = dist x y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
   have hr1 : 10 * (1000000 * Δ) - 2 * δr < r := by
@@ -322,29 +322,29 @@ theorem sgp03_zero_derivative_SGP3
   have hdeq : d = ρ i * r := by rw [hr]; field_simp
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hxi
-    have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    refine _root_.Metric.ball_subset_ball ?_ hxi
+    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith only [this]
   have hσ24 : σs * 24 ≤ 1 := by linarith only [hσθ, hθ2]
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
-    refine ball_subset_ball ?_ hy21
+    refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (sgp03_num_outer_SGP2 hLpos.le hσs (by linarith only [hσ24])) hri.le
+      (num_outer hLpos.le hσs (by linarith only [hσ24])) hri.le
   have hxyi : 10 ^ 6 * Δ * ρ i < dist x y := by
     rw [h106, ← hd, hdeq]
-    exact sgp03_num_far_SGP2 hL6 hδ1 hri (by linarith only [hri]) hr1
-  have Ti := (P.slim.centre i hi).test_phys_SGP2 hxLi hyLi hxyi hvv (hgeo (ρ i) hri)
+    exact num_far hL6 hδ1 hri (by linarith only [hri]) hr1
+  have Ti := (P.slim.centre i hi).test_phys hxLi hyLi hxyi hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
-  obtain ⟨hy1, hy2⟩ := sgp03_zero_range_SGP3 hL6 hδ1 hζ hζL hri hρx1 hρx2 hr1 hr2 hdeq
+  obtain ⟨hy1, hy2⟩ := zero_range hL6 hδ1 hζ hζL hri hρx1 hρx2 hr1 hr2 hdeq
   rw [hd] at hy1 hy2
   have Tz := hZtest y hy1 hy2 v hvv hgeo
   rw [← hd] at Tz
   clear hZtest hgeo
-  have hRx := hal x (ball_subset_ball
-    (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hxi)
-  have hRy := hal y (ball_subset_ball
-    (mul_mul_le_mul_mul_SGP2 (by norm_num) hLpos.le hri.le) hy21)
+  have hRx := hal x (_root_.Metric.ball_subset_ball
+    (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi)
+  have hRy := hal y (_root_.Metric.ball_subset_ball
+    (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21)
   simp only [sgpRaw_of_mem P.slim hi] at hRx hRy hay
   obtain ⟨uix, huix⟩ : ∃ u, u = (sgpSplitMap (P.slim.centre i hi) x).fst := ⟨_, rfl⟩
   obtain ⟨uiy, huiy⟩ : ∃ u, u = (sgpSplitMap (P.slim.centre i hi) y).fst := ⟨_, rfl⟩
@@ -363,7 +363,7 @@ theorem sgp03_zero_derivative_SGP3
   obtain ⟨ε, hεdef, hε0, hσε, hε1, hεθ⟩ : ∃ ε : ℝ,
       ε = max σs ζ + (3 * δr + 2 * E) / (10 * (1000000 * Δ) - 2 * δr) ∧ 0 ≤ ε ∧
         max σs ζ ≤ ε ∧ ε ≤ 1 / 2 ∧ 2 * ε + 12 * Real.sqrt ε ≤ θ :=
-    ⟨_, rfl, sgp03_budget_SGP2 hθ hθ1 (le_max_of_le_left hσs.le) (max_lt hσθ hζθ) hδ.le hδθ hE
+    ⟨_, rfl, budget hθ hθ1 (le_max_of_le_left hσs.le) (max_lt hσθ hζθ) hδ.le hδθ hE
       hEθ hL6⟩
   have hσε' : σs ≤ ε := (le_max_left _ _).trans hσε
   have hζε : ζ ≤ ε := (le_max_right _ _).trans hσε
@@ -409,7 +409,7 @@ theorem sgp03_zero_derivative_SGP3
       _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by gcongr
   have hh : ∀ z, |h z| ≤ (1 + ε) * Real.sqrt (B z z) := by
     intro z
-    have hb := (P.slim.centre i hi).abs_mvfderiv_le_SGP2 hσs.le hxLi z
+    have hb := (P.slim.centre i hi).abs_mvfderiv_le hσs.le hxLi z
     rw [happ, abs_mul, haabs, one_mul, hsqrt]
     calc |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x z|
         ≤ (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := hb
@@ -431,7 +431,7 @@ theorem sgp03_zero_derivative_SGP3
         (P.zero.zero k hk).radius / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
       field_simp
     rw [he]
-    have hl := sgp03_lower_zero_SGP3 hri hD hr1 hr2 hdeq Tz hinc hV
+    have hl := lower_zero hri hD hr1 hr2 hdeq Tz hinc hV
     have hq0 : 0 ≤ (3 * δr + 2 * E) / (10 * (1000000 * Δ) - 2 * δr) :=
       div_nonneg (by linarith only [hδ, hE]) hD.le
     rw [hεdef]
@@ -440,18 +440,18 @@ theorem sgp03_zero_derivative_SGP3
   have hhw : 1 - ε ≤ h ((ρ i / d) • v) := by
     change 1 - ε ≤ a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x ((ρ i / d) • v)
     rw [map_smul, smul_eq_mul, hcr]
-    have hl := sgp03_lower_i_SGP2 ha₀ hD hr1 hr2 hE Ti hV
+    have hl := lower_i ha₀ hD hr1 hr2 hE Ti hV
     rw [hεdef]
     have := le_max_left σs ζ
     linarith only [hl, this]
-  have key := abs_sub_le_of_form_saturation_SGP2 B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key := abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
   have key' : |(P.zero.zero k hk).radius / ρ i *
       mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
       a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| ≤
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-theorem sgp03_zero_value_SGP3
+theorem zero_value_comparison
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {i : X} (hi : i ∈ P.slim.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E vs : ℝ}
@@ -480,8 +480,8 @@ theorem sgp03_zero_value_SGP3
       εr * ((P.zero.zero k hk).radius⁻¹ * dist x i) := hd1
   rw [P.zero.zero_center k hk, dist_comm x k, dist_comm i k] at hd2
   have hx30 : x ∈ ball i (30 * (1000000 * Δ) * ρ i) := by
-    refine ball_subset_ball ?_ hx
-    have h := mul_mul_le_mul_mul_SGP2 (k := 1) (k' := 30) (L := 1000000 * Δ) (by norm_num)
+    refine _root_.Metric.ball_subset_ball ?_ hx
+    have h := mul_mul_le_mul_mul (k := 1) (k' := 30) (L := 1000000 * Δ) (by norm_num)
       (by positivity) hri.le
     norm_num at h ⊢
     linarith only [h]
@@ -546,7 +546,7 @@ local instance instMetricCRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgp03_zero_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
+theorem zero_derivative_value_comparison_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hθ : 0 < θ)
     (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -576,7 +576,7 @@ theorem sgp03_zero_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
               |(P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial x -
                 (a₀ * (P.slim.centre i hi).coord x +
                   (P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := sgp02_zero_supplier_ZERO hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := zero_alignment_supplier hΔ hβ₂ hβ₂1 hE
   have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hδr0 : (0 : ℝ) < θ ^ 2 / (2 * 10 ^ 6) := by positivity
@@ -592,32 +592,32 @@ theorem sgp03_zero_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
     hβ1.trans (min_le_right _ _)
   obtain ⟨a₀, ha₀, hal⟩ := hR0 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V ζ Λz P.toLocalChartPacketsZ hβ2 hβη hLmax hΛ hLΛ he hT i hi k hk hmeet
-  obtain ⟨hT0, hℓ, hsmall⟩ := sgp01_zero_smallness_ZERO hΔ hLΛ hT
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨-, O, hOo, hOsub, hOc⟩ :=
-    (zero_meeting_clauses_ZERO P.toLocalChartPacketsR hΛ he hT0 i hℓ hsmall).2 k hk hmeet
+    (zero_meeting_clauses P.toLocalChartPacketsR hΛ he hT0 i hℓ hsmall).2 k hk hmeet
   have hri := hρ i
   refine ⟨a₀, ha₀, hal, fun x hx w => ?_, fun x hx => ?_⟩
   · obtain ⟨h1, h2, -, h4⟩ :=
-      zero_adapted_ratio_ZERO P.toLocalChartPacketsZ hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
+      zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       (hOc.contMDiffAt (hOo.mem_nhds (hOsub hx))).mdifferentiableAt (by simp)
     have hlipρ : |ρ x - ρ i| ≤ Λ * dist x i := by
       have h := P.lipschitz_scale.dist_le_mul x i
       rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
-    obtain ⟨hρ1, hρ2⟩ := sgp03_rho_ratio_SGP3 hri hΛ hlipρ hx hLΛ
-    exact sgp03_zero_derivative_SGP3 P.toLocalChartPacketsZ hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
+    obtain ⟨hρ1, hρ2⟩ := rho_ratio hri hΛ hlipρ hx hLΛ
+    exact zero_derivative_comparison P.toLocalChartPacketsZ hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
       hσθ hζ hζθ hζL hβref hi hk ha₀ hal hx h1 h2 h4 hdiff hρ1 hρ2 w
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
-      refine ball_subset_ball ?_ hx
-      have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
+      refine _root_.Metric.ball_subset_ball ?_ hx
+      have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
         (by positivity) hri.le
       norm_num at this ⊢
       linarith only [this]
-    have hv := sgp03_zero_value_SGP3 P.toLocalChartPacketsZ hi hk ha₀ hal
+    have hv := zero_value_comparison P.toLocalChartPacketsZ hi hk ha₀ hal
       (fun x hx => P.toLocalChartPacketsRV.slim_value_sgpRaw hi hx) hΔ0.le hxL
     have ht : (ρ i)⁻¹ * dist x i < 95 / 100 * (1000000 * Δ) :=
-      inv_mul_dist_lt_of_mem_ball_LC87 hri hx
-    have hb := sgp03_zero_budget_SGP3 (L := 1000000 * Δ) hθ (by positivity)
+      inv_mul_dist_lt_of_mem_ball hri hx
+    have hb := zero_budget (L := 1000000 * Δ) hθ (by positivity)
       (by positivity) (ht.trans_le (by linarith only [hΔ0])) hεr hEθ' hvθ
     exact hv.trans hb
 

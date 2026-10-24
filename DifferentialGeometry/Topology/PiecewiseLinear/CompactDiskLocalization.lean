@@ -14,25 +14,25 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactCutFrame.disk_subset_vertexBall_of_boundary_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
-    (hw : Section34Incident w.1 s.1) {D : Set E3} {q : (Fin 3 → ℝ) → E3}
+theorem CompactCutFrame.disk_subset_vertexBall_of_boundary_subset
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
+    (hw : Incident w.1 s.1) {D : Set E3} {q : (Fin 3 → ℝ) → E3}
     (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D)
     (hDT : D ⊆ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
     (hJV : q '' stdSimplexBoundary 2 ⊆ section34CompactVertexBallImage src f₁ w)
-    (hJdisj : ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 →
+    (hJdisj : ∀ e : CompactEdgeIndex K K', Incident e.1 s.1 →
       Disjoint (q '' stdSimplexBoundary 2) (section34CompactSplitDiskImage srcBd f₁ e)) :
     D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
-      ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 →
+      ∀ e : CompactEdgeIndex K K', Incident e.1 s.1 →
         Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
   obtain ⟨-, hf₁, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨-, -, -, -, hT, -⟩ := hnest s
-  have hDE : ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 s.1 →
+  have hDE : ∀ e : CompactEdgeIndex K K', Incident e.1 s.1 →
       Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
     intro e he
     have hcell := hcut.isPLCellOn_splitDiskImage hf₁ e
@@ -88,22 +88,22 @@ theorem Section34CompactCutFrame.disk_subset_vertexBall_of_boundary_subset
   exact fun x hx => ⟨subset_closure (hDV hx), fun hi => (hDT hx).2 (interior_mono hVT hi)⟩
 
 theorem exists_vertex_disk_avoiding_other_face_seams
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {s t : Section34CompactSimplexIndex K 3} (hst : s ≠ t)
-    (w : Section34CompactVertexIndex K K') (hwt : Section34Incident w.1 t.1)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {s t : CompactSimplexIndex K 3} (hst : s ≠ t)
+    (w : CompactVertexIndex K K') (hwt : Incident w.1 t.1)
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-    (hJdisj : ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 t.1 →
+    (hJdisj : ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
       Disjoint J (section34CompactSplitDiskImage srcBd f₁ e)) :
     ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
         D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
-        ∀ e : Section34CompactEdgeIndex K K', Section34Incident e.1 t.1 →
+        ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
           Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
   have hsep := hinv.trace_circle_separates_other_face_torus hcut hgraph hst w hwt hJ hJP hJV hJN
   have hVT : section34CompactVertexBallImage src f₁ w ⊆

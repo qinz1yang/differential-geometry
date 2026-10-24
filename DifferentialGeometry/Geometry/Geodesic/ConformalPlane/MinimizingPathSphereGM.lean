@@ -13,7 +13,7 @@ open scoped Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem exists_mem_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} (hd : ContinuousOn d Ω)
+theorem exists_mem_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} (hd : ContinuousOn d Ω)
     {p : ℂ} (hp : p ∈ Ω) {r : ℝ} (hpr : d p < r) (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) :
     ∃ y, y ∈ Ω ∧ d y = r := by
   by_contra hne'
@@ -35,7 +35,7 @@ theorem exists_mem_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} 
     rw [h] at hK
     exact noncompact_univ ℂ hK
 
-theorem mem_ball_of_avoid_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ}
+theorem mem_ball_of_avoid_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ}
     (hd : ContinuousOn d Ω) {r : ℝ} (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) {γ : ℝ → ℂ}
     (hγ : Continuous γ) {a b : ℝ} (hab : a < b) (hγa : γ a ∈ Ω ∧ d (γ a) < r)
     (havoid : ∀ t ∈ Ico a b, ¬ (γ t ∈ Ω ∧ d (γ t) = r)) :
@@ -56,7 +56,7 @@ theorem mem_ball_of_avoid_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ �
   intro t ht
   exact key ⟨t, ht, rfl⟩
 
-theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u d : ℂ → ℝ}
+theorem exists_minimizing_path_to_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u d : ℂ → ℝ}
     (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)
     (hseg : ∀ x y : ℂ, segment ℝ x y ⊆ Ω →
@@ -73,22 +73,22 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
       (∀ η : ℝ → ℂ, ContDiff ℝ 1 η → η 0 = c 0 → η L = c L →
         ∫ s in (0 : ℝ)..L, ρt (c s) * ‖deriv c s‖ ≤ ∫ s in (0 : ℝ)..L, ρt (η s) * ‖deriv η s‖) := by
   have hKΩ : {z | z ∈ Ω ∧ d z ≤ r} ⊆ Ω := fun z hz => hz.1
-  obtain ⟨χ, V, hχ, hV, hKV, hVΩ, hχ1, hχ01, hχc, hχΩ⟩ := exists_cutoff_GM hΩ hK hKΩ
+  obtain ⟨χ, V, hχ, hV, hKV, hVΩ, hχ1, hχ01, hχc, hχΩ⟩ := exists_cutoff hΩ hK hKΩ
   set ρ : ℂ → ℝ := fun z => u z * Real.sqrt (lam z) with hρdef
   have hρ : ContDiffOn ℝ ∞ ρ Ω := hu.mul (hlam.sqrt fun z hz => (hlam0 z hz).ne')
   have hρ0 : ∀ z ∈ Ω, 0 < ρ z := fun z hz =>
     mul_pos (hu0 z hz) (Real.sqrt_pos.mpr (hlam0 z hz))
-  set ρt : ℂ → ℝ := posExt_GM χ ρ with hρtdef
-  have hρt : ContDiff ℝ ∞ ρt := contDiff_posExt_GM hΩ hχ hχΩ hρ
-  have hρtpos : ∀ z, 0 < ρt z := posExt_pos_GM hχΩ hχ01 hρ0
-  have hρtV : ∀ z ∈ V, ρt z = ρ z := fun z hz => posExt_eq_GM (hχ1 z hz)
-  obtain ⟨δ, hδ, hδρ⟩ := exists_le_posExt_GM hχΩ hχc hχ01 hρ.continuousOn hρ0
+  set ρt : ℂ → ℝ := posExt χ ρ with hρtdef
+  have hρt : ContDiff ℝ ∞ ρt := contDiff_posExt hΩ hχ hχΩ hρ
+  have hρtpos : ∀ z, 0 < ρt z := posExt_pos hχΩ hχ01 hρ0
+  have hρtV : ∀ z ∈ V, ρt z = ρ z := fun z hz => posExt_eq (hχ1 z hz)
+  obtain ⟨δ, hδ, hδρ⟩ := exists_le_posExt hχΩ hχc hχ01 hρ.continuousOn hρ0
   have hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z)) := hρt.log fun z => (hρtpos z).ne'
   set g := conformalEuclideanMetric (fun z => Real.log (ρt z)) hf with hgdef
   have hg : RiemannianMetricComplete (I := 𝓘(ℝ, ℂ)) g :=
-    riemannianMetricComplete_conformal_GM hρtpos hf hδ hδρ
+    riemannianMetricComplete_conformal hρtpos hf hδ hδρ
   have hspeed : ∀ z v : ℂ, Real.sqrt (g.inner z v v) = ρt z * ‖v‖ :=
-    sqrt_conformalEuclideanMetric_inner_GM hρtpos hf
+    sqrt_conformalEuclideanMetric_inner hρtpos hf
   have harcLen : ∀ (η : ℝ → ℂ) (a b : ℝ),
       Riemannian.Variation.arcLength (I := 𝓘(ℝ, ℂ)) g η a b =
         ∫ t in a..b, ρt (η t) * ‖deriv η t‖ := by
@@ -97,23 +97,23 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     refine intervalIntegral.integral_congr fun t _ => ?_
     change Real.sqrt (g.inner (η t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) η t (1 : ℝ))) = ρt (η t) * ‖deriv η t‖
-    rw [mfderiv_curve_complex_GM, hspeed]
-  obtain ⟨y₀, hy₀⟩ := exists_mem_sphere_GM hΩ hd hp (by rw [hdp]; exact hr) hK
+    rw [mfderiv_curve_complex, hspeed]
+  obtain ⟨y₀, hy₀⟩ := exists_mem_sphere hΩ hd hp (by rw [hdp]; exact hr) hK
   have hSclosed : IsClosed ({z | z ∈ Ω ∧ d z ≤ r} ∩ d ⁻¹' {r}) :=
     ContinuousOn.preimage_isClosed_of_isClosed (hd.mono hKΩ) hK.isClosed isClosed_singleton
   have hScpt : IsCompact ({z | z ∈ Ω ∧ d z ≤ r} ∩ d ⁻¹' {r}) :=
     hK.of_isClosed_subset hSclosed inter_subset_left
   obtain ⟨y, hyS, hymin⟩ := hScpt.exists_isMinOn ⟨y₀, ⟨hy₀.1, hy₀.2.le⟩, hy₀.2⟩
-    (continuous_riemannianEDistOf_GM g p).continuousOn
+    (continuous_riemannianEDistOf g p).continuousOn
   have hyd : d y = r := hyS.2
   have hpy : p ≠ y := by
     intro h
     rw [← h, hdp] at hyd
     exact hr.ne hyd
-  have := t2Space_tangentBundle_complex_GM
-  have := neZero_finrank_complex_GM
+  have := t2Space_tangentBundle_complex
+  have := neZero_finrank_complex
   obtain ⟨γ, Lh, hLh, hγ0, hγL, hγsm, hunit, hmin, hdist, hdle⟩ :=
-    exists_minimizing_geodesic_of_complete_GM g hg p y hpy
+    exists_minimizing_geodesic_of_complete g hg p y hpy
   have hγ : ContDiff ℝ ∞ γ := contMDiff_iff_contDiff.mp hγsm
   have hγ1 : ContDiff ℝ 1 γ := hγ.of_le (by simp)
   have havoid : ∀ t ∈ Ico 0 Lh, ¬ (γ t ∈ Ω ∧ d (γ t) = r) := by
@@ -125,7 +125,7 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     rw [hdist] at h3
     have h5 := (ENNReal.ofReal_le_ofReal_iff ht.1).mp (h3.trans h4)
     exact absurd ht.2 (not_lt.mpr h5)
-  have hball := mem_ball_of_avoid_sphere_GM hΩ hd hK hγ.continuous hLh
+  have hball := mem_ball_of_avoid_sphere hΩ hd hK hγ.continuous hLh
     ⟨by rw [hγ0]; exact hp, by rw [hγ0, hdp]; exact hr⟩ havoid
   have hγK : ∀ t ∈ Icc 0 Lh, γ t ∈ Ω ∧ d (γ t) ≤ r := by
     intro t ht
@@ -136,23 +136,23 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
   have hγspeed : ∀ t, ρt (γ t) * ‖deriv γ t‖ = 1 := by
     intro t
     have h := hunit t
-    rw [mfderiv_curve_complex_GM] at h
+    rw [mfderiv_curve_complex] at h
     rw [← hspeed, h, Real.sqrt_one]
   have hγreg : ∀ t, deriv γ t ≠ 0 := by
     intro t h0
     have h := hγspeed t
     rw [h0, norm_zero, mul_zero] at h
     exact zero_ne_one h
-  have hut : ContDiff ℝ ∞ (posExt_GM χ u) := contDiff_posExt_GM hΩ hχ hχΩ hu
-  have hutpos : ∀ z, 0 < posExt_GM χ u z := posExt_pos_GM hχΩ hχ01 hu0
-  obtain ⟨C, hC⟩ := exists_posExt_le_GM hχΩ hχc hχ01 hu.continuousOn
+  have hut : ContDiff ℝ ∞ (posExt χ u) := contDiff_posExt hΩ hχ hχΩ hu
+  have hutpos : ∀ z, 0 < posExt χ u z := posExt_pos hχΩ hχ01 hu0
+  obtain ⟨C, hC⟩ := exists_posExt_le hχΩ hχc hχ01 hu.continuousOn
   have hCpos : 0 < C := (hutpos 0).trans_le (hC 0)
-  set w : ℝ → ℝ := fun t => (posExt_GM χ u (γ t))⁻¹ with hwdef
+  set w : ℝ → ℝ := fun t => (posExt χ u (γ t))⁻¹ with hwdef
   have hw : ContDiff ℝ ∞ w := (hut.comp hγ).inv fun t => (hutpos _).ne'
   have hwc : ∀ t, C⁻¹ ≤ w t := fun t => inv_anti₀ (hutpos _) (hC _)
   have hwpos : ∀ t, 0 < w t := fun t => inv_pos.mpr (hutpos _)
   obtain ⟨σ, τ, hσsm, hτsm, hστ, hτσ, hσd, hτd, hσmono, hτmono, hσ0⟩ :=
-    exists_reparam_GM hw (inv_pos.mpr hCpos) hwc
+    exists_reparam hw (inv_pos.mpr hCpos) hwc
   have hτ0 : τ 0 = 0 := by
     have h := hτσ 0
     rwa [hσ0] at h
@@ -180,7 +180,7 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     have hΩt := (hγK _ ht).1
     have hVt : γ (τ s) ∈ V := hKV (hγK _ ht)
     have hwt : (w (τ s))⁻¹ = u (γ (τ s)) := by
-      rw [hwdef, inv_inv, posExt_eq_GM (hχ1 _ hVt)]
+      rw [hwdef, inv_inv, posExt_eq (hχ1 _ hVt)]
     have h1 := hγspeed (τ s)
     rw [hρtV _ hVt] at h1
     have hsq : Real.sqrt (lam (γ (τ s))) ^ 2 = lam (γ (τ s)) := Real.sq_sqrt (hlam0 _ hΩt).le
@@ -197,7 +197,7 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     rw [hLdef, ← hσ0]
     exact hσmono.monotone hLh.le
   have hrL : r ≤ L := by
-    have h := le_add_integral_of_segment_GM hΩ hlam.continuousOn hd hseg hc1 hL0
+    have h := le_add_integral_of_segment hΩ hlam.continuousOn hd hseg hc1 hL0
       fun s hs => (hcIcc s hs).1
     have hint : ∫ s in (0 : ℝ)..L, Real.sqrt (lam (c s)) * ‖deriv c s‖ = L := by
       have hcongr : ∫ s in (0 : ℝ)..L, Real.sqrt (lam (c s)) * ‖deriv c s‖ =
@@ -225,9 +225,9 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
     rw [hηL, hcL, hγL]
   have h1 := hmin (η ∘ σ) hηh.contMDiff.contMDiffOn hηh0 hηhL
   rw [harcLen γ 0 Lh, harcLen (η ∘ σ) 0 Lh] at h1
-  have e1 := weightedLength_comp_GM (Ω := univ) hρt.continuous.continuousOn hσd hw.continuous
+  have e1 := weightedLength_comp (Ω := univ) hρt.continuous.continuousOn hσd hw.continuous
     hwpos hη hLh.le (fun _ _ => mem_univ _)
-  have e2 := weightedLength_comp_GM (Ω := univ) hρt.continuous.continuousOn hσd hw.continuous
+  have e2 := weightedLength_comp (Ω := univ) hρt.continuous.continuousOn hσd hw.continuous
     hwpos hc1 hLh.le (fun _ _ => mem_univ _)
   rw [hcσ] at e2
   rw [hσ0] at e1 e2
@@ -238,7 +238,7 @@ theorem exists_minimizing_path_to_sphere_GM {Ω : Set ℂ} (hΩ : IsOpen Ω) {la
   rw [← e1, ← e2]
   exact h1
 
-theorem weightedLength_le_local_GM {u lam ρt : ℂ → ℝ} {V : Set ℂ}
+theorem weightedLength_le_local {u lam ρt : ℂ → ℝ} {V : Set ℂ}
     (hρtV : ∀ z ∈ V, ρt z = u z * Real.sqrt (lam z)) {c : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hcV : ∀ s ∈ Icc 0 L, c s ∈ V)
     (hmin : ∀ η : ℝ → ℂ, ContDiff ℝ 1 η → η 0 = c 0 → η L = c L →
@@ -257,7 +257,7 @@ theorem weightedLength_le_local_GM {u lam ρt : ℂ → ℝ} {V : Set ℂ}
   rw [← e c hcV, ← e η hηV]
   exact hmin η hη h0 h1
 
-theorem exists_minimizing_path_to_sphere_local_GM {Ω : Set ℂ} (hΩ : IsOpen Ω)
+theorem exists_minimizing_path_to_sphere_local {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {lam u d : ℂ → ℝ} (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)
     (hlam0 : ∀ z ∈ Ω, 0 < lam z) (hu0 : ∀ z ∈ Ω, 0 < u z) (hd : ContinuousOn d Ω)
     (hseg : ∀ x y : ℂ, segment ℝ x y ⊆ Ω →
@@ -273,9 +273,9 @@ theorem exists_minimizing_path_to_sphere_local_GM {Ω : Set ℂ} (hΩ : IsOpen �
         ∫ s in (0 : ℝ)..L, u (c s) * Real.sqrt (lam (c s)) * ‖deriv c s‖ ≤
           ∫ s in (0 : ℝ)..L, u (η s) * Real.sqrt (lam (η s)) * ‖deriv η s‖) := by
   obtain ⟨c, L, ρt, V, hV, hKV, hVΩ, -, -, hρtV, -, hc, -, hc0, hcL, hrL, hcK, hfirst, harc,
-    hmin⟩ := exists_minimizing_path_to_sphere_GM hΩ hlam hu hlam0 hu0 hd hseg hp hdp hr hK
+    hmin⟩ := exists_minimizing_path_to_sphere hΩ hlam hu hlam0 hu0 hd hseg hp hdp hr hK
   refine ⟨c, L, V, hV, hKV, hVΩ, hc, hc0, hcL, hrL, hcK, hfirst, harc, fun η hη hηV h0 h1 =>
-    weightedLength_le_local_GM hρtV (hr.le.trans hrL) (fun s hs => hKV (hcK s hs)) hmin η hη hηV
+    weightedLength_le_local hρtV (hr.le.trans hrL) (fun s hs => hKV (hcK s hs)) hmin η hη hηV
       h0 h1⟩
 
 end DifferentialGeometry.Geometry

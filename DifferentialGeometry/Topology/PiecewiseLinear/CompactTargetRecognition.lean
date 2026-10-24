@@ -39,24 +39,24 @@ end Cells
 section Recognition
 
 variable {K K' : Geometry.SimplicialComplex ℝ E3} {H : Finset E3 → Set E3}
-  {cV cVBd : Section34CompactVertexIndex K K' → Set E3}
-  {cE cEBd : Section34CompactEdgeIndex K K' → Set E3}
-  {fblBd tgtD tgtDBd : Section34CompactSimplexIndex K 3 → Set E3}
-  {tgtA tgtABd : Section34CompactArcIndex K K' → Set E3}
-  {tgtP : Section34CompactMarkIndex K K' → Set E3}
-  {tgtR tgtRBd : Section34CompactSimplexIndex K 4 → Set E3}
-  {tgtX tgtXBd : Section34CompactPatchIndex K K' → Set E3}
-  {tgtI tgtIBd : Section34CompactEdgeArcIndex K K' → Set E3}
-  {tgtO tgtOBd : Section34CompactOuterVertexIndex K K' → Set E3}
-  {tgtQ tgtQBd : Section34CompactOuterEdgeIndex K K' → Set E3}
+  {cV cVBd : CompactVertexIndex K K' → Set E3}
+  {cE cEBd : CompactEdgeIndex K K' → Set E3}
+  {fblBd tgtD tgtDBd : CompactSimplexIndex K 3 → Set E3}
+  {tgtA tgtABd : CompactArcIndex K K' → Set E3}
+  {tgtP : CompactMarkIndex K K' → Set E3}
+  {tgtR tgtRBd : CompactSimplexIndex K 4 → Set E3}
+  {tgtX tgtXBd : CompactPatchIndex K K' → Set E3}
+  {tgtI tgtIBd : CompactEdgeArcIndex K K' → Set E3}
+  {tgtO tgtOBd : CompactOuterVertexIndex K K' → Set E3}
+  {tgtQ tgtQBd : CompactOuterEdgeIndex K K' → Set E3}
 
-theorem Section34CompactFaceDiskFamily.exists_faceArc_of_mem
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {s : Section34CompactSimplexIndex K 3} {w : Section34CompactVertexIndex K K'} {y : E3}
+theorem CompactFaceDiskFamily.exists_faceArc_of_mem
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {s : CompactSimplexIndex K 3} {w : CompactVertexIndex K K'} {y : E3}
     (hys : y ∈ tgtD s) (hyw : y ∈ cV w) :
-    ∃ a : Section34CompactArcIndex K K', a.1.1 = s ∧ a.1.2 = w ∧ y ∈ tgtA a := by
+    ∃ a : CompactArcIndex K K', a.1.1 = s ∧ a.1.2 = w ∧ y ∈ tgtA a := by
   obtain ⟨-, -, hDU, -, -, -, hAeq, hDVout, -⟩ := hdisk
-  have hinc : Section34Incident w.1 s.1 := by
+  have hinc : Incident w.1 s.1 := by
     by_contra hn
     have h : y ∈ tgtD s ∩ cV w := ⟨hys, hyw⟩
     rw [hDVout s w hn] at h
@@ -68,12 +68,12 @@ theorem Section34CompactFaceDiskFamily.exists_faceArc_of_mem
   rw [← hAeq]
   exact ⟨hyB, hyw⟩
 
-theorem Section34CompactFaceDiskFamily.exists_markedPoint_of_mem
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+theorem CompactFaceDiskFamily.exists_markedPoint_of_mem
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hEint : ∀ e, cE e \ cEBd e ⊆ interior (⋃ w, cV w)) (hEU : ∀ e, ∃ w, cE e ⊆ cV w)
-    {s : Section34CompactSimplexIndex K 3} {e : Section34CompactEdgeIndex K K'} {y : E3}
+    {s : CompactSimplexIndex K 3} {e : CompactEdgeIndex K K'} {y : E3}
     (hys : y ∈ tgtD s) (hye : y ∈ cE e) :
-    ∃ p : Section34CompactMarkIndex K K', p.1.1 = s ∧ p.1.2 = e ∧ y ∈ tgtP p := by
+    ∃ p : CompactMarkIndex K K', p.1.1 = s ∧ p.1.2 = e ∧ y ∈ tgtP p := by
   obtain ⟨-, -, hDU, hDBdF, -, -, -, -, -, hPeq, hDEout, -⟩ := hdisk
   obtain ⟨w, hw⟩ := hEU e
   have hyDB : y ∈ tgtDBd s := by
@@ -82,7 +82,7 @@ theorem Section34CompactFaceDiskFamily.exists_markedPoint_of_mem
   have hyEB : y ∈ cEBd e := by
     by_contra hyB
     exact Set.disjoint_left.mp disjoint_interior_frontier (hEint e ⟨hye, hyB⟩) (hDBdF s hyDB)
-  have hinc : Section34Incident e.1 s.1 := by
+  have hinc : Incident e.1 s.1 := by
     by_contra hn
     have h : y ∈ tgtDBd s ∩ cEBd e := ⟨hyDB, hyEB⟩
     rw [hDEout s e hn] at h
@@ -91,14 +91,14 @@ theorem Section34CompactFaceDiskFamily.exists_markedPoint_of_mem
   rw [← hPeq]
   exact ⟨hyDB, hyEB⟩
 
-theorem Section34CompactResidualPlus.exists_patch_of_mem
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.exists_patch_of_mem
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    {t : Section34CompactSimplexIndex K 4} {w : Section34CompactVertexIndex K K'} {y : E3}
+    {t : CompactSimplexIndex K 4} {w : CompactVertexIndex K K'} {y : E3}
     (hyt : y ∈ tgtR t) (hyw : y ∈ cV w) :
-    ∃ x : Section34CompactPatchIndex K K', x.1.1 = t ∧ x.1.2 = w ∧ y ∈ tgtX x := by
+    ∃ x : CompactPatchIndex K K', x.1.1 = t ∧ x.1.2 = w ∧ y ∈ tgtX x := by
   obtain ⟨-, -, -, -, -, hXeq, hRVout, -⟩ := hres
-  have hinc : Section34Incident w.1 t.1 := by
+  have hinc : Incident w.1 t.1 := by
     by_contra hn
     have h : y ∈ tgtR t ∩ cV w := ⟨hyt, hyw⟩
     rw [hRVout t w hn] at h
@@ -107,14 +107,14 @@ theorem Section34CompactResidualPlus.exists_patch_of_mem
   rw [← hXeq]
   exact ⟨hyt, hyw⟩
 
-theorem Section34CompactResidualPlus.exists_edgeArc_of_mem
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.exists_edgeArc_of_mem
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    {t : Section34CompactSimplexIndex K 4} {e : Section34CompactEdgeIndex K K'} {y : E3}
+    {t : CompactSimplexIndex K 4} {e : CompactEdgeIndex K K'} {y : E3}
     (hyt : y ∈ tgtR t) (hye : y ∈ cE e) :
-    ∃ i : Section34CompactEdgeArcIndex K K', i.1.1 = t ∧ i.1.2 = e ∧ y ∈ tgtI i := by
+    ∃ i : CompactEdgeArcIndex K K', i.1.1 = t ∧ i.1.2 = e ∧ y ∈ tgtI i := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hIeq, hREout, -⟩ := hres
-  have hinc : Section34Incident e.1 t.1 := by
+  have hinc : Incident e.1 t.1 := by
     by_contra hn
     have h : y ∈ tgtR t ∩ cE e := ⟨hyt, hye⟩
     rw [hREout t e hn] at h
@@ -123,24 +123,24 @@ theorem Section34CompactResidualPlus.exists_edgeArc_of_mem
   rw [← hIeq]
   exact ⟨hyt, hye⟩
 
-theorem Section34CompactResidualPlus.incident_of_mem_tetraBall_faceDisk
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.incident_of_mem_tetraBall_faceDisk
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    {t : Section34CompactSimplexIndex K 4} {s : Section34CompactSimplexIndex K 3} {y : E3}
-    (hyt : y ∈ tgtR t) (hys : y ∈ tgtD s) : Section34Incident s.1 t.1 := by
+    {t : CompactSimplexIndex K 4} {s : CompactSimplexIndex K 3} {y : E3}
+    (hyt : y ∈ tgtR t) (hys : y ∈ tgtD s) : Incident s.1 t.1 := by
   obtain ⟨-, -, -, -, -, -, -, -, hRDout, -⟩ := hres
   by_contra hn
   have h : y ∈ tgtR t ∩ tgtD s := ⟨hyt, hys⟩
   rw [hRDout t s hn] at h
   exact h
 
-theorem Section34CompactResidualPlus.exists_patch_faceArc_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.exists_patch_faceArc_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hst : ∀ s : Section34CompactSimplexIndex K 3, ∃ t : Section34CompactSimplexIndex K 4,
-      Section34Incident s.1 t.1)
-    (a : Section34CompactArcIndex K K') :
-    ∃ x : Section34CompactPatchIndex K K', x.1.2 = a.1.2 ∧ tgtA a ⊆ tgtXBd x := by
+    (hst : ∀ s : CompactSimplexIndex K 3, ∃ t : CompactSimplexIndex K 4,
+      Incident s.1 t.1)
+    (a : CompactArcIndex K K') :
+    ∃ x : CompactPatchIndex K K', x.1.2 = a.1.2 ∧ tgtA a ⊆ tgtXBd x := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hXBd, -⟩ := hres
   obtain ⟨t, ht⟩ := hst a.1.1
   refine ⟨⟨(t, a.1.2), Subset.trans a.2 (convexHull_min ht (convex_convexHull ℝ _))⟩, rfl, ?_⟩
@@ -148,11 +148,11 @@ theorem Section34CompactResidualPlus.exists_patch_faceArc_subset
   rw [hXBd]
   exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨rfl, ht⟩, hy⟩)
 
-theorem Section34CompactResidualPlus.patch_inter_outerFace_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.patch_inter_outerFace_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) {x : Section34CompactPatchIndex K K'}
-    {o : Section34CompactOuterVertexIndex K K'} (hxo : x.1.2 = o.1) :
+    (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) {x : CompactPatchIndex K K'}
+    {o : CompactOuterVertexIndex K K'} (hxo : x.1.2 = o.1) :
     tgtX x ∩ tgtO o ⊆ tgtXBd x ∩ tgtOBd o := by
   obtain ⟨-, hXcell, -, hOcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hOeq, -, hVtile, -⟩ :=
     hres
@@ -176,12 +176,12 @@ theorem Section34CompactResidualPlus.patch_inter_outerFace_subset
     (hXcell x).subset_closure_sdiff_boundary
     ((hOcell o).inter_closure_sdiff_of_isPLSphere_two hsph hOS).subset hX)
 
-theorem Section34CompactResidualPlus.splitDisk_inter_outerFace_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.splitDisk_inter_outerFace_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
     (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e))
     (hEV : ∀ e w, ∀ y ∈ cE e, y ∈ cV w → w.1 ⊆ e.1)
-    (o : Section34CompactOuterVertexIndex K K') (e : Section34CompactEdgeIndex K K') :
+    (o : CompactOuterVertexIndex K K') (e : CompactEdgeIndex K K') :
     tgtO o ∩ cE e ⊆ cEBd e := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hOeq, -, hVtile, -⟩ := hres
   rintro y ⟨hyo, hye⟩
@@ -202,11 +202,11 @@ theorem Section34CompactResidualPlus.splitDisk_inter_outerFace_subset
   rw [← (hEcell e).inter_closure_sdiff_of_isPLSphere_two hsph hES]
   exact ⟨hye, hOcl hyo⟩
 
-theorem Section34CompactResidualPlus.edgeArc_inter_outerArc_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.edgeArc_inter_outerArc_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e)) {i : Section34CompactEdgeArcIndex K K'}
-    {q : Section34CompactOuterEdgeIndex K K'} (hiq : i.1.2 = q.1) :
+    (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e)) {i : CompactEdgeArcIndex K K'}
+    {q : CompactOuterEdgeIndex K K'} (hiq : i.1.2 = q.1) :
     tgtI i ∩ tgtQ q ⊆ tgtIBd i ∩ tgtQBd q := by
   obtain ⟨-, -, hIcell, -, hQcell, -, -, -, -, -, -, -, hIsub, -, -, -, -, -, -, hQeq, -, hEtile,
     -⟩ := hres
@@ -227,81 +227,81 @@ theorem Section34CompactResidualPlus.edgeArc_inter_outerArc_subset
     (hIcell i).subset_closure_sdiff_boundary
     ((hQcell q).inter_closure_sdiff_of_isPLSphere_one hsph hQS).subset hI)
 
-theorem Section34CompactResidualPlus.boundedCell_step_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.boundedCell_step_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e))
-    (m l : Section34CompactLabelOf K K') (h : Section34CompactCutStep m l) :
+    (m l : CompactLabelOf K K') (h : CompactCutStep m l) :
     section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ m ⊆
       section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) tgtOBd
         tgtQBd l := by
   obtain ⟨-, -, -, -, -, -, hAeq, -, -, hPeq, -, hABd⟩ := hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hIsub, hRBd, hIBd, hXBd, -, -, -, -, hVtile, hEtile,
     hOBd, hQBd⟩ := hres
-  have hEVB : ∀ (e : Section34CompactEdgeIndex K K') (w : Section34CompactVertexIndex K K'),
+  have hEVB : ∀ (e : CompactEdgeIndex K K') (w : CompactVertexIndex K K'),
       w.1 ⊆ e.1 → cE e ⊆ cVBd w := fun e w hwe y hy => by
     rw [hVtile w]
     exact Or.inl (Or.inl (mem_iUnion₂.mpr ⟨e, hwe, hy⟩))
-  have hXVB : ∀ (x : Section34CompactPatchIndex K K') (w : Section34CompactVertexIndex K K'),
+  have hXVB : ∀ (x : CompactPatchIndex K K') (w : CompactVertexIndex K K'),
       x.1.2 = w → tgtX x ⊆ cVBd w := fun x w hxw y hy => by
     rw [hVtile w]
     exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨x, hxw, hy⟩))
-  have hOVB : ∀ (o : Section34CompactOuterVertexIndex K K')
-      (w : Section34CompactVertexIndex K K'), o.1 = w → tgtO o ⊆ cVBd w := fun o w how y hy => by
+  have hOVB : ∀ (o : CompactOuterVertexIndex K K')
+      (w : CompactVertexIndex K K'), o.1 = w → tgtO o ⊆ cVBd w := fun o w how y hy => by
     rw [hVtile w]
     exact Or.inr (mem_iUnion₂.mpr ⟨o, how, hy⟩)
-  have hDRB : ∀ (s : Section34CompactSimplexIndex K 3) (t : Section34CompactSimplexIndex K 4),
-      Section34Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t hst y hy => by
+  have hDRB : ∀ (s : CompactSimplexIndex K 3) (t : CompactSimplexIndex K 4),
+      Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t hst y hy => by
     rw [hRBd t]
     exact Or.inl (mem_iUnion₂.mpr ⟨s, hst, hy⟩)
-  have hXRB : ∀ (x : Section34CompactPatchIndex K K') (t : Section34CompactSimplexIndex K 4),
+  have hXRB : ∀ (x : CompactPatchIndex K K') (t : CompactSimplexIndex K 4),
       x.1.1 = t → tgtX x ⊆ tgtRBd t := fun x t hxt y hy => by
     rw [hRBd t]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, hxt, hy⟩)
-  have hIEB : ∀ (i : Section34CompactEdgeArcIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hIEB : ∀ (i : CompactEdgeArcIndex K K') (e : CompactEdgeIndex K K'),
       i.1.2 = e → tgtI i ⊆ cEBd e := fun i e hie => by
     rw [← hie]
     exact hIsub i
-  have hQEB : ∀ (q : Section34CompactOuterEdgeIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hQEB : ∀ (q : CompactOuterEdgeIndex K K') (e : CompactEdgeIndex K K'),
       q.1 = e → tgtQ q ⊆ cEBd e := fun q e hqe y hy => by
     rw [hEtile e]
     exact Or.inr (mem_iUnion₂.mpr ⟨q, hqe, hy⟩)
-  have hADB : ∀ (a : Section34CompactArcIndex K K') (s : Section34CompactSimplexIndex K 3),
+  have hADB : ∀ (a : CompactArcIndex K K') (s : CompactSimplexIndex K 3),
       a.1.1 = s → tgtA a ⊆ tgtDBd s := fun a s has => by
     rw [← has, ← hAeq a]
     exact inter_subset_left
-  have hAXB : ∀ (a : Section34CompactArcIndex K K') (x : Section34CompactPatchIndex K K'),
-      a.1.2 = x.1.2 → Section34Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
+  have hAXB : ∀ (a : CompactArcIndex K K') (x : CompactPatchIndex K K'),
+      a.1.2 = x.1.2 → Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
     fun a x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨h₁, h₂⟩, hy⟩)
-  have hIXB : ∀ (i : Section34CompactEdgeArcIndex K K') (x : Section34CompactPatchIndex K K'),
+  have hIXB : ∀ (i : CompactEdgeArcIndex K K') (x : CompactPatchIndex K K'),
       i.1.1 = x.1.1 → x.1.2.1 ⊆ i.1.2.1 → tgtI i ⊆ tgtXBd x :=
     fun i x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨h₁, h₂⟩, hy⟩)
-  have hAOB : ∀ (a : Section34CompactArcIndex K K') (o : Section34CompactOuterVertexIndex K K'),
+  have hAOB : ∀ (a : CompactArcIndex K K') (o : CompactOuterVertexIndex K K'),
       a.1.2 = o.1 → convexHull ℝ (a.1.1.1 : Set E3) ⊆ frontier K.space → tgtA a ⊆ tgtOBd o :=
     fun a o h₁ h₂ y hy => by
       rw [hOBd o]
       exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨h₁, h₂⟩, hy⟩)
-  have hQOB : ∀ (q : Section34CompactOuterEdgeIndex K K')
-      (o : Section34CompactOuterVertexIndex K K'), o.1.1 ⊆ q.1.1 → tgtQ q ⊆ tgtOBd o :=
+  have hQOB : ∀ (q : CompactOuterEdgeIndex K K')
+      (o : CompactOuterVertexIndex K K'), o.1.1 ⊆ q.1.1 → tgtQ q ⊆ tgtOBd o :=
     fun q o hoq y hy => by
       rw [hOBd o]
       exact Or.inr (mem_iUnion₂.mpr ⟨q, hoq, hy⟩)
-  have hPIB : ∀ (p : Section34CompactMarkIndex K K') (i : Section34CompactEdgeArcIndex K K'),
-      p.1.2 = i.1.2 → Section34Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
+  have hPIB : ∀ (p : CompactMarkIndex K K') (i : CompactEdgeArcIndex K K'),
+      p.1.2 = i.1.2 → Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
     fun p i h₁ h₂ y hy => by
       rw [hIBd i]
       exact mem_iUnion₂.mpr ⟨p, ⟨h₁, h₂⟩, hy⟩
-  have hPQB : ∀ (p : Section34CompactMarkIndex K K') (q : Section34CompactOuterEdgeIndex K K'),
+  have hPQB : ∀ (p : CompactMarkIndex K K') (q : CompactOuterEdgeIndex K K'),
       p.1.2 = q.1 → convexHull ℝ (p.1.1.1 : Set E3) ⊆ frontier K.space → tgtP p ⊆ tgtQBd q :=
     fun p q h₁ h₂ y hy => by
       rw [hQBd q]
       exact mem_iUnion₂.mpr ⟨p, ⟨h₁, h₂⟩, hy⟩
-  have hPAB : ∀ (p : Section34CompactMarkIndex K K') (a : Section34CompactArcIndex K K'),
+  have hPAB : ∀ (p : CompactMarkIndex K K') (a : CompactArcIndex K K'),
       p.1.1 = a.1.1 → a.1.2.1 ⊆ p.1.2.1 → tgtP p ⊆ tgtABd a := by
     intro p a h₁ h₂ y hy
     have hyP : y ∈ tgtDBd p.1.1 ∩ cEBd p.1.2 := by
@@ -328,16 +328,16 @@ theorem Section34CompactResidualPlus.boundedCell_step_subset
   · exact hQEB _ _ h
   · exact hQOB _ _ h
 
-theorem Section34CompactResidualPlus.boundedCell_boundary_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.boundedCell_boundary_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hEV : ∀ e w, ∀ y ∈ cE e, y ∈ cV w → w.1 ⊆ e.1)
     (hEint : ∀ e, cE e \ cEBd e ⊆ interior (⋃ w, cV w)) (hEU : ∀ e, ∃ w, cE e ⊆ cV w)
-    (l : Section34CompactLabelOf K K') :
+    (l : CompactLabelOf K K') :
     section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) tgtOBd
         tgtQBd l ⊆
-      ⋃ m, ⋃ (_ : Section34CompactCutStep m l),
+      ⋃ m, ⋃ (_ : CompactCutStep m l),
         section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ m := by
   obtain ⟨hDcell, -, hDU, -, -, -, hAeq, -, -, -, -, hABd⟩ := id hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, hRBd, hIBd, hXBd, -, -, -, -, hVtile, hEtile,
@@ -421,33 +421,33 @@ theorem Section34CompactResidualPlus.boundedCell_boundary_subset
     obtain ⟨p, hp, hyp⟩ := mem_iUnion₂.mp hy
     exact mem_iUnion₂.mpr ⟨.markedPoint p, hp, hyp⟩
 
-theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ cV w, y ∈ cV w' → ∃ e, y ∈ cE e)
     (hEV : ∀ e w, ∀ y ∈ cE e, y ∈ cV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (cE e) (cE e')) (hEU : ∀ e, ∃ w, cE e ⊆ cV w)
-    (hst : ∀ s : Section34CompactSimplexIndex K 3, ∃ t : Section34CompactSimplexIndex K 4,
-      Section34Incident s.1 t.1) :
-    (∀ (w : Section34CompactVertexIndex K K') (k : Section34CompactLabelOf K K'),
+    (hst : ∀ s : CompactSimplexIndex K 3, ∃ t : CompactSimplexIndex K 4,
+      Incident s.1 t.1) :
+    (∀ (w : CompactVertexIndex K K') (k : CompactLabelOf K K'),
       k ≠ .vertexBall w → cV w ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ cVBd w ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k) ∧
-    (∀ (t : Section34CompactSimplexIndex K 4) (k : Section34CompactLabelOf K K'),
+    (∀ (t : CompactSimplexIndex K 4) (k : CompactLabelOf K K'),
       k ≠ .tetraBall t → tgtR t ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtRBd t ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k) ∧
-    (∀ (s : Section34CompactSimplexIndex K 3) (k : Section34CompactLabelOf K K'),
+    (∀ (s : CompactSimplexIndex K 3) (k : CompactLabelOf K K'),
       k ≠ .faceDisk s → tgtD s ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtDBd s ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k) ∧
-    (∀ (e : Section34CompactEdgeIndex K K') (k : Section34CompactLabelOf K K'),
+    (∀ (e : CompactEdgeIndex K K') (k : CompactLabelOf K K'),
       k ≠ .splitDisk e → cE e ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ cEBd e ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k) ∧
-    ∀ (x : Section34CompactPatchIndex K K') (k : Section34CompactLabelOf K K'),
+    ∀ (x : CompactPatchIndex K K') (k : CompactLabelOf K K'),
       k ≠ .patch x → tgtX x ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtXBd x ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -458,110 +458,110 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
   have hEB : ∀ e, cEBd e ⊆ cE e := fun e => (hEcell e).boundary_subset
   have hDB : ∀ s, tgtDBd s ⊆ tgtD s := fun s => (hDcell s).boundary_subset
   have hXB : ∀ x, tgtXBd x ⊆ tgtX x := fun x => (hXcell x).boundary_subset
-  have hEVB : ∀ (e : Section34CompactEdgeIndex K K') (w : Section34CompactVertexIndex K K'),
+  have hEVB : ∀ (e : CompactEdgeIndex K K') (w : CompactVertexIndex K K'),
       w.1 ⊆ e.1 → cE e ⊆ cVBd w := fun e w hwe y hy => by
     rw [hVtile w]
     exact Or.inl (Or.inl (mem_iUnion₂.mpr ⟨e, hwe, hy⟩))
-  have hXVB : ∀ x : Section34CompactPatchIndex K K', tgtX x ⊆ cVBd x.1.2 := fun x y hy => by
+  have hXVB : ∀ x : CompactPatchIndex K K', tgtX x ⊆ cVBd x.1.2 := fun x y hy => by
     rw [hVtile x.1.2]
     exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨x, rfl, hy⟩))
-  have hOVB : ∀ o : Section34CompactOuterVertexIndex K K', tgtO o ⊆ cVBd o.1 :=
+  have hOVB : ∀ o : CompactOuterVertexIndex K K', tgtO o ⊆ cVBd o.1 :=
     fun o y hy => by
       rw [hVtile o.1]
       exact Or.inr (mem_iUnion₂.mpr ⟨o, rfl, hy⟩)
-  have hQEB : ∀ q : Section34CompactOuterEdgeIndex K K', tgtQ q ⊆ cEBd q.1 := fun q y hy => by
+  have hQEB : ∀ q : CompactOuterEdgeIndex K K', tgtQ q ⊆ cEBd q.1 := fun q y hy => by
     rw [hEtile q.1]
     exact Or.inr (mem_iUnion₂.mpr ⟨q, rfl, hy⟩)
-  have hXV : ∀ x : Section34CompactPatchIndex K K', tgtX x ⊆ cV x.1.2 := fun x => by
+  have hXV : ∀ x : CompactPatchIndex K K', tgtX x ⊆ cV x.1.2 := fun x => by
     rw [← hXeq x]
     exact inter_subset_right
-  have hXR : ∀ x : Section34CompactPatchIndex K K', tgtX x ⊆ tgtR x.1.1 := fun x => by
+  have hXR : ∀ x : CompactPatchIndex K K', tgtX x ⊆ tgtR x.1.1 := fun x => by
     rw [← hXeq x]
     exact inter_subset_left
-  have hAV : ∀ a : Section34CompactArcIndex K K', tgtA a ⊆ cV a.1.2 := fun a => by
+  have hAV : ∀ a : CompactArcIndex K K', tgtA a ⊆ cV a.1.2 := fun a => by
     rw [← hAeq a]
     exact inter_subset_right
-  have hAD : ∀ a : Section34CompactArcIndex K K', tgtA a ⊆ tgtD a.1.1 := fun a => by
+  have hAD : ∀ a : CompactArcIndex K K', tgtA a ⊆ tgtD a.1.1 := fun a => by
     refine Subset.trans ?_ (hDB a.1.1)
     rw [← hAeq a]
     exact inter_subset_left
-  have hIE : ∀ i : Section34CompactEdgeArcIndex K K', tgtI i ⊆ cE i.1.2 := fun i => by
+  have hIE : ∀ i : CompactEdgeArcIndex K K', tgtI i ⊆ cE i.1.2 := fun i => by
     rw [← hIeq i]
     exact inter_subset_right
-  have hPEB : ∀ p : Section34CompactMarkIndex K K', tgtP p ⊆ cEBd p.1.2 := fun p => by
+  have hPEB : ∀ p : CompactMarkIndex K K', tgtP p ⊆ cEBd p.1.2 := fun p => by
     rw [← hPeq p]
     exact inter_subset_right
-  have hPE : ∀ p : Section34CompactMarkIndex K K', tgtP p ⊆ cE p.1.2 :=
+  have hPE : ∀ p : CompactMarkIndex K K', tgtP p ⊆ cE p.1.2 :=
     fun p => (hPEB p).trans (hEB _)
-  have hOV : ∀ o : Section34CompactOuterVertexIndex K K', tgtO o ⊆ cV o.1 :=
+  have hOV : ∀ o : CompactOuterVertexIndex K K', tgtO o ⊆ cV o.1 :=
     fun o => (hOVB o).trans (hVB _)
-  have hQE : ∀ q : Section34CompactOuterEdgeIndex K K', tgtQ q ⊆ cE q.1 :=
+  have hQE : ∀ q : CompactOuterEdgeIndex K K', tgtQ q ⊆ cE q.1 :=
     fun q => (hQEB q).trans (hEB _)
-  have hAXB : ∀ (a : Section34CompactArcIndex K K') (x : Section34CompactPatchIndex K K'),
-      a.1.2 = x.1.2 → Section34Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
+  have hAXB : ∀ (a : CompactArcIndex K K') (x : CompactPatchIndex K K'),
+      a.1.2 = x.1.2 → Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
     fun a x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨h₁, h₂⟩, hy⟩)
-  have hIXB : ∀ (i : Section34CompactEdgeArcIndex K K') (x : Section34CompactPatchIndex K K'),
+  have hIXB : ∀ (i : CompactEdgeArcIndex K K') (x : CompactPatchIndex K K'),
       i.1.1 = x.1.1 → x.1.2.1 ⊆ i.1.2.1 → tgtI i ⊆ tgtXBd x :=
     fun i x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨h₁, h₂⟩, hy⟩)
-  have hDRB : ∀ (s : Section34CompactSimplexIndex K 3) (t : Section34CompactSimplexIndex K 4),
-      Section34Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t h y hy => by
+  have hDRB : ∀ (s : CompactSimplexIndex K 3) (t : CompactSimplexIndex K 4),
+      Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t h y hy => by
     rw [hRBd t]
     exact Or.inl (mem_iUnion₂.mpr ⟨s, h, hy⟩)
-  have hXRB : ∀ x : Section34CompactPatchIndex K K', tgtX x ⊆ tgtRBd x.1.1 := fun x y hy => by
+  have hXRB : ∀ x : CompactPatchIndex K K', tgtX x ⊆ tgtRBd x.1.1 := fun x y hy => by
     rw [hRBd x.1.1]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, rfl, hy⟩)
-  have hAVB : ∀ a : Section34CompactArcIndex K K', tgtA a ⊆ cVBd a.1.2 := fun a => by
+  have hAVB : ∀ a : CompactArcIndex K K', tgtA a ⊆ cVBd a.1.2 := fun a => by
     obtain ⟨x, hx₂, hax⟩ := hres.exists_patch_faceArc_subset hst a
     rw [← hx₂]
     exact (hax.trans (hXB x)).trans (hXVB x)
-  have hDVB : ∀ (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K'),
+  have hDVB : ∀ (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K'),
       ∀ y ∈ tgtD s, y ∈ cV w → y ∈ tgtDBd s := by
     intro s w y hys hyw
     rw [← hDU s]
     exact ⟨hys, mem_iUnion.mpr ⟨w, hyw⟩⟩
-  have hDEV : ∀ (s : Section34CompactSimplexIndex K 3) (e : Section34CompactEdgeIndex K K'),
+  have hDEV : ∀ (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K'),
       ∀ y ∈ tgtD s, y ∈ cE e → y ∈ tgtDBd s := by
     intro s e y hys hye
     obtain ⟨w, hw⟩ := hEU e
     exact hDVB s w y hys (hw hye)
-  have hRRD : ∀ t t' : Section34CompactSimplexIndex K 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
+  have hRRD : ∀ t t' : CompactSimplexIndex K 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
       ∃ s, y ∈ tgtD s := fun t t' htt y hy hy' => mem_iUnion.mp (hRR t t' htt ⟨hy, hy'⟩)
-  have hVVB : ∀ w w' : Section34CompactVertexIndex K K', w ≠ w' → ∀ y ∈ cV w, y ∈ cV w' →
+  have hVVB : ∀ w w' : CompactVertexIndex K K', w ≠ w' → ∀ y ∈ cV w, y ∈ cV w' →
       y ∈ cVBd w := by
     intro w w' hww y hy hy'
     obtain ⟨e, he⟩ := hVV w w' hww y hy hy'
     exact hEVB e w (hEV e w y he hy) he
-  have hVEB : ∀ (w : Section34CompactVertexIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hVEB : ∀ (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K'),
       ∀ y ∈ cV w, y ∈ cE e → y ∈ cVBd w :=
     fun w e y hy he => hEVB e w (hEV e w y he hy) he
-  have hRVB : ∀ (t : Section34CompactSimplexIndex K 4) (w : Section34CompactVertexIndex K K'),
+  have hRVB : ∀ (t : CompactSimplexIndex K 4) (w : CompactVertexIndex K K'),
       ∀ y ∈ tgtR t, y ∈ cV w → y ∈ tgtRBd t := by
     intro t w y hyt hyw
     obtain ⟨x, hx₁, -, hyx⟩ := hres.exists_patch_of_mem hyt hyw
     rw [← hx₁]
     exact hXRB x hyx
-  have hRDB : ∀ (t : Section34CompactSimplexIndex K 4) (s : Section34CompactSimplexIndex K 3),
+  have hRDB : ∀ (t : CompactSimplexIndex K 4) (s : CompactSimplexIndex K 3),
       ∀ y ∈ tgtR t, y ∈ tgtD s → y ∈ tgtRBd t :=
     fun t s y hyt hys => hDRB s t (hres.incident_of_mem_tetraBall_faceDisk hyt hys) hys
-  have hREB : ∀ (t : Section34CompactSimplexIndex K 4) (e : Section34CompactEdgeIndex K K'),
+  have hREB : ∀ (t : CompactSimplexIndex K 4) (e : CompactEdgeIndex K K'),
       ∀ y ∈ tgtR t, y ∈ cE e → y ∈ tgtRBd t := by
     intro t e y hyt hye
     obtain ⟨w, hw⟩ := hEU e
     exact hRVB t w y hyt (hw hye)
-  have hXD : ∀ (x : Section34CompactPatchIndex K K') (s : Section34CompactSimplexIndex K 3),
+  have hXD : ∀ (x : CompactPatchIndex K K') (s : CompactSimplexIndex K 3),
       ∀ y ∈ tgtX x, y ∈ tgtD s → y ∈ tgtXBd x := by
     intro x s y hyx hys
     have hsx := hres.incident_of_mem_tetraBall_faceDisk (hXR x hyx) hys
     obtain ⟨a, ha₁, ha₂, hya⟩ := hdisk.exists_faceArc_of_mem hys (hXV x hyx)
-    have hax : Section34Incident a.1.1.1 x.1.1.1 := by
+    have hax : Incident a.1.1.1 x.1.1.1 := by
       rw [ha₁]
       exact hsx
     exact hAXB a x ha₂ hax hya
-  have hXE : ∀ (x : Section34CompactPatchIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hXE : ∀ (x : CompactPatchIndex K K') (e : CompactEdgeIndex K K'),
       ∀ y ∈ tgtX x, y ∈ cE e → y ∈ tgtXBd x := by
     intro x e y hyx hye
     obtain ⟨i, hi₁, hi₂, hyi⟩ := hres.exists_edgeArc_of_mem (hXR x hyx) hye
@@ -569,12 +569,12 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
       rw [hi₂]
       exact hEV e x.1.2 y hye (hXV x hyx)
     exact hIXB i x hi₁ hxi hyi
-  have hAE : ∀ (a : Section34CompactArcIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hAE : ∀ (a : CompactArcIndex K K') (e : CompactEdgeIndex K K'),
       ∀ y ∈ tgtA a, y ∈ cE e → y ∈ tgtABd a := by
     intro a e y hya hye
     rw [hABd a]
     exact ⟨hya, mem_iUnion.mpr ⟨e, hye⟩⟩
-  have hEsame : ∀ (e e' : Section34CompactEdgeIndex K K') (Z : Set E3), Z ⊆ cEBd e' →
+  have hEsame : ∀ (e e' : CompactEdgeIndex K K') (Z : Set E3), Z ⊆ cEBd e' →
       ∀ y ∈ cE e, y ∈ Z → y ∈ cEBd e := by
     intro e e' Z hZ y hye hyZ
     by_cases hee : e = e'
@@ -583,7 +583,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
     · exact absurd (hEB e' (hZ hyZ)) (Set.disjoint_left.mp (hEE e e' hee) hye)
   have hswap : ∀ {A B Ab Bb : Set E3}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
-  have rowV : ∀ (w : Section34CompactVertexIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowV : ∀ (w : CompactVertexIndex K K') (k : CompactLabelOf K K'),
       k ≠ .vertexBall w → cV w ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ cVBd w ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -619,7 +619,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
         exact hOVB o hyk
       · exact hVVB w o.1 (Ne.symm how) y hyw (hOV o hyk)
     | outerArc q => exact hVEB w q.1 y hyw (hQE q hyk)
-  have rowR : ∀ (t : Section34CompactSimplexIndex K 4) (k : Section34CompactLabelOf K K'),
+  have rowR : ∀ (t : CompactSimplexIndex K 4) (k : CompactLabelOf K K'),
       k ≠ .tetraBall t → tgtR t ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtRBd t ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -639,7 +639,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
     | markedPoint p => exact hREB t p.1.2 y hyt (hPE p hyk)
     | outerFace o => exact hRVB t o.1 y hyt (hOV o hyk)
     | outerArc q => exact hREB t q.1 y hyt (hQE q hyk)
-  have rowD : ∀ (s : Section34CompactSimplexIndex K 3) (k : Section34CompactLabelOf K K'),
+  have rowD : ∀ (s : CompactSimplexIndex K 3) (k : CompactLabelOf K K'),
       k ≠ .faceDisk s → tgtD s ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtDBd s ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -657,7 +657,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
     | markedPoint p => exact fun y hy => Or.inl (hDEV s p.1.2 y hy.1 (hPE p hy.2))
     | outerFace o => exact fun y hy => Or.inl (hDVB s o.1 y hy.1 (hOV o hy.2))
     | outerArc q => exact fun y hy => Or.inl (hDEV s q.1 y hy.1 (hQE q hy.2))
-  have rowE : ∀ (e : Section34CompactEdgeIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowE : ∀ (e : CompactEdgeIndex K K') (k : CompactLabelOf K K'),
       k ≠ .splitDisk e → cE e ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ cEBd e ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -682,7 +682,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
       exact fun y hy =>
         Or.inl (hres.splitDisk_inter_outerFace_subset hVcell hEcell hEV o e ⟨hy.2, hy.1⟩)
     | outerArc q => exact fun y hy => Or.inl (hEsame e q.1 _ (hQEB q) y hy.1 hy.2)
-  have rowX : ∀ (x : Section34CompactPatchIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowX : ∀ (x : CompactPatchIndex K K') (k : CompactLabelOf K K'),
       k ≠ .patch x → tgtX x ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtXBd x ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -717,18 +717,18 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset_ball_disk_patch
     | outerArc q => exact fun y hy => Or.inl (hXE x q.1 y hy.1 (hQE q hy.2))
   exact ⟨rowV, rowR, rowD, rowE, rowX⟩
 
-theorem Section34CompactResidualPlus.boundedCell_inter_subset
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.boundedCell_inter_subset
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ cV w, y ∈ cV w' → ∃ e, y ∈ cE e)
     (hEV : ∀ e w, ∀ y ∈ cE e, y ∈ cV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (cE e) (cE e'))
     (hEint : ∀ e, cE e \ cEBd e ⊆ interior (⋃ w, cV w)) (hEU : ∀ e, ∃ w, cE e ⊆ cV w)
-    (hst : ∀ s : Section34CompactSimplexIndex K 3, ∃ t : Section34CompactSimplexIndex K 4,
-      Section34Incident s.1 t.1)
-    (k k' : Section34CompactLabelOf K K') (hkk : k ≠ k') :
+    (hst : ∀ s : CompactSimplexIndex K 3, ∃ t : CompactSimplexIndex K 4,
+      Incident s.1 t.1)
+    (k k' : CompactLabelOf K K') (hkk : k ≠ k') :
     section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ k ∩
         section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ k' ⊆
       section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) tgtOBd
@@ -745,78 +745,78 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
   have hDB : ∀ s, tgtDBd s ⊆ tgtD s := fun s => (hDcell s).boundary_subset
   have hXB : ∀ x, tgtXBd x ⊆ tgtX x := fun x => (hXcell x).boundary_subset
   have hIB : ∀ i, tgtIBd i ⊆ tgtI i := fun i => (hIcell i).boundary_subset
-  have hOV : ∀ o : Section34CompactOuterVertexIndex K K', tgtO o ⊆ cV o.1 := fun o y hy => by
+  have hOV : ∀ o : CompactOuterVertexIndex K K', tgtO o ⊆ cV o.1 := fun o y hy => by
     refine hVB o.1 ?_
     rw [hVtile o.1]
     exact Or.inr (mem_iUnion₂.mpr ⟨o, rfl, hy⟩)
-  have hQE : ∀ q : Section34CompactOuterEdgeIndex K K', tgtQ q ⊆ cE q.1 := fun q y hy => by
+  have hQE : ∀ q : CompactOuterEdgeIndex K K', tgtQ q ⊆ cE q.1 := fun q y hy => by
     refine hEB q.1 ?_
     rw [hEtile q.1]
     exact Or.inr (mem_iUnion₂.mpr ⟨q, rfl, hy⟩)
-  have hAV : ∀ a : Section34CompactArcIndex K K', tgtA a ⊆ cV a.1.2 := fun a => by
+  have hAV : ∀ a : CompactArcIndex K K', tgtA a ⊆ cV a.1.2 := fun a => by
     rw [← hAeq a]
     exact inter_subset_right
-  have hAD : ∀ a : Section34CompactArcIndex K K', tgtA a ⊆ tgtD a.1.1 := fun a => by
+  have hAD : ∀ a : CompactArcIndex K K', tgtA a ⊆ tgtD a.1.1 := fun a => by
     refine Subset.trans ?_ (hDB a.1.1)
     rw [← hAeq a]
     exact inter_subset_left
-  have hIE : ∀ i : Section34CompactEdgeArcIndex K K', tgtI i ⊆ cE i.1.2 := fun i => by
+  have hIE : ∀ i : CompactEdgeArcIndex K K', tgtI i ⊆ cE i.1.2 := fun i => by
     rw [← hIeq i]
     exact inter_subset_right
-  have hIR : ∀ i : Section34CompactEdgeArcIndex K K', tgtI i ⊆ tgtR i.1.1 := fun i => by
+  have hIR : ∀ i : CompactEdgeArcIndex K K', tgtI i ⊆ tgtR i.1.1 := fun i => by
     rw [← hIeq i]
     exact inter_subset_left
-  have hPE : ∀ p : Section34CompactMarkIndex K K', tgtP p ⊆ cE p.1.2 := fun p => by
+  have hPE : ∀ p : CompactMarkIndex K K', tgtP p ⊆ cE p.1.2 := fun p => by
     refine Subset.trans ?_ (hEB p.1.2)
     rw [← hPeq p]
     exact inter_subset_right
-  have hPD : ∀ p : Section34CompactMarkIndex K K', tgtP p ⊆ tgtD p.1.1 := fun p => by
+  have hPD : ∀ p : CompactMarkIndex K K', tgtP p ⊆ tgtD p.1.1 := fun p => by
     refine Subset.trans ?_ (hDB p.1.1)
     rw [← hPeq p]
     exact inter_subset_left
-  have hIXB : ∀ (i : Section34CompactEdgeArcIndex K K') (x : Section34CompactPatchIndex K K'),
+  have hIXB : ∀ (i : CompactEdgeArcIndex K K') (x : CompactPatchIndex K K'),
       i.1.1 = x.1.1 → x.1.2.1 ⊆ i.1.2.1 → tgtI i ⊆ tgtXBd x :=
     fun i x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨h₁, h₂⟩, hy⟩)
-  have hPIB : ∀ (p : Section34CompactMarkIndex K K') (i : Section34CompactEdgeArcIndex K K'),
-      p.1.2 = i.1.2 → Section34Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
+  have hPIB : ∀ (p : CompactMarkIndex K K') (i : CompactEdgeArcIndex K K'),
+      p.1.2 = i.1.2 → Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
     fun p i h₁ h₂ y hy => by
       rw [hIBd i]
       exact mem_iUnion₂.mpr ⟨p, ⟨h₁, h₂⟩, hy⟩
-  have hQOB : ∀ (q : Section34CompactOuterEdgeIndex K K')
-      (o : Section34CompactOuterVertexIndex K K'), o.1.1 ⊆ q.1.1 → tgtQ q ⊆ tgtOBd o :=
+  have hQOB : ∀ (q : CompactOuterEdgeIndex K K')
+      (o : CompactOuterVertexIndex K K'), o.1.1 ⊆ q.1.1 → tgtQ q ⊆ tgtOBd o :=
     fun q o hoq y hy => by
       rw [hOBd o]
       exact Or.inr (mem_iUnion₂.mpr ⟨q, hoq, hy⟩)
-  have hRRD : ∀ t t' : Section34CompactSimplexIndex K 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
+  have hRRD : ∀ t t' : CompactSimplexIndex K 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
       ∃ s, y ∈ tgtD s := fun t t' htt y hy hy' => mem_iUnion.mp (hRR t t' htt ⟨hy, hy'⟩)
-  have hAE : ∀ (a : Section34CompactArcIndex K K') (e : Section34CompactEdgeIndex K K'),
+  have hAE : ∀ (a : CompactArcIndex K K') (e : CompactEdgeIndex K K'),
       ∀ y ∈ tgtA a, y ∈ cE e → y ∈ tgtABd a := by
     intro a e y hya hye
     rw [hABd a]
     exact ⟨hya, mem_iUnion.mpr ⟨e, hye⟩⟩
-  have hID : ∀ (i : Section34CompactEdgeArcIndex K K') (s : Section34CompactSimplexIndex K 3),
+  have hID : ∀ (i : CompactEdgeArcIndex K K') (s : CompactSimplexIndex K 3),
       ∀ y ∈ tgtI i, y ∈ tgtD s → y ∈ tgtIBd i := by
     intro i s y hyi hys
     have hsi := hres.incident_of_mem_tetraBall_faceDisk (hIR i hyi) hys
     obtain ⟨p, hp₁, hp₂, hyp⟩ := hdisk.exists_markedPoint_of_mem hEint hEU hys (hIE i hyi)
-    have hpi : Section34Incident p.1.1.1 i.1.1.1 := by
+    have hpi : Incident p.1.1.1 i.1.1.1 := by
       rw [hp₁]
       exact hsi
     exact hPIB p i hp₂ hpi hyp
-  have hIO : ∀ (i : Section34CompactEdgeArcIndex K K') (o : Section34CompactOuterVertexIndex K K'),
+  have hIO : ∀ (i : CompactEdgeArcIndex K K') (o : CompactOuterVertexIndex K K'),
       tgtI i ∩ tgtO o ⊆ tgtOBd o := by
     rintro i o y ⟨hyi, hyo⟩
     have hoi : o.1.1 ⊆ i.1.2.1 := hEV i.1.2 o.1 y (hIE i hyi) (hOV o hyo)
-    obtain ⟨x, hx₁, hx₂⟩ : ∃ x : Section34CompactPatchIndex K K', x.1.1 = i.1.1 ∧ x.1.2 = o.1 :=
+    obtain ⟨x, hx₁, hx₂⟩ : ∃ x : CompactPatchIndex K K', x.1.1 = i.1.1 ∧ x.1.2 = o.1 :=
       ⟨⟨(i.1.1, o.1), Subset.trans (Finset.coe_subset.mpr hoi) i.2⟩, rfl, rfl⟩
     have hxi : x.1.2.1 ⊆ i.1.2.1 := by
       rw [hx₂]
       exact hoi
     exact (hres.patch_inter_outerFace_subset hVcell hx₂
       ⟨((hIXB i x hx₁.symm hxi).trans (hXB x)) hyi, hyo⟩).2
-  have hAO : ∀ (a : Section34CompactArcIndex K K') (o : Section34CompactOuterVertexIndex K K'),
+  have hAO : ∀ (a : CompactArcIndex K K') (o : CompactOuterVertexIndex K K'),
       a.1.2 = o.1 → tgtA a ∩ tgtO o ⊆ tgtOBd o := by
     rintro a o hao y ⟨hya, hyo⟩
     obtain ⟨x, hx₂, hax⟩ := hres.exists_patch_faceArc_subset hst a
@@ -824,7 +824,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
       ⟨(hax.trans (hXB x)) hya, hyo⟩).2
   have hswap : ∀ {A B Ab Bb : Set E3}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
-  have rowA : ∀ (a : Section34CompactArcIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowA : ∀ (a : CompactArcIndex K K') (k : CompactLabelOf K K'),
       k ≠ .faceArc a → tgtA a ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtABd a ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -855,7 +855,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
       · obtain ⟨e, hye⟩ := hVV a.1.2 o.1 hao y (hAV a hy.1) (hOV o hy.2)
         exact Or.inl (hAE a e y hy.1 hye)
     | outerArc q => exact fun y hy => Or.inl (hAE a q.1 y hy.1 (hQE q hy.2))
-  have rowI : ∀ (i : Section34CompactEdgeArcIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowI : ∀ (i : CompactEdgeArcIndex K K') (k : CompactLabelOf K K'),
       k ≠ .edgeArc i → tgtI i ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtIBd i ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -885,7 +885,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
       by_cases hiq : i.1.2 = q.1
       · exact Or.inl (hres.edgeArc_inter_outerArc_subset hEcell hiq hy).1
       · exact absurd (hQE q hy.2) (Set.disjoint_left.mp (hEE i.1.2 q.1 hiq) (hIE i hy.1))
-  have rowP : ∀ (p : Section34CompactMarkIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowP : ∀ (p : CompactMarkIndex K K') (k : CompactLabelOf K K'),
       k ≠ .markedPoint p → tgtP p ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ ∅ ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -917,16 +917,16 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
       refine Or.inr ?_
       by_cases hpq : p.1.2 = q.1
       · obtain ⟨t, ht⟩ := hst p.1.1
-        obtain ⟨i, hi₁, hi₂⟩ : ∃ i : Section34CompactEdgeArcIndex K K',
+        obtain ⟨i, hi₁, hi₂⟩ : ∃ i : CompactEdgeArcIndex K K',
             i.1.1 = t ∧ i.1.2 = p.1.2 :=
           ⟨⟨(t, p.1.2), Subset.trans p.2 (convexHull_min ht (convex_convexHull ℝ _))⟩, rfl, rfl⟩
-        have hpi : Section34Incident p.1.1.1 i.1.1.1 := by
+        have hpi : Incident p.1.1.1 i.1.1.1 := by
           rw [hi₁]
           exact ht
         have hyi : y ∈ tgtI i := hIB i (hPIB p i hi₂.symm hpi hy.1)
         exact (hres.edgeArc_inter_outerArc_subset hEcell (hi₂.trans hpq) ⟨hyi, hy.2⟩).2
       · exact absurd (hQE q hy.2) (Set.disjoint_left.mp (hEE p.1.2 q.1 hpq) (hPE p hy.1))
-  have rowO : ∀ (o : Section34CompactOuterVertexIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowO : ∀ (o : CompactOuterVertexIndex K K') (k : CompactLabelOf K K'),
       k ≠ .outerFace o → tgtO o ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtOBd o ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -961,7 +961,7 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
     | outerArc q =>
       intro y hy
       exact Or.inl (hQOB q o (hEV q.1 o.1 y (hQE q hy.2) (hOV o hy.1)) hy.2)
-  have rowQ : ∀ (q : Section34CompactOuterEdgeIndex K K') (k : Section34CompactLabelOf K K'),
+  have rowQ : ∀ (q : CompactOuterEdgeIndex K K') (k : CompactLabelOf K K'),
       k ≠ .outerArc q → tgtQ q ∩ section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP
         tgtO tgtQ k ⊆ tgtQBd q ∪ section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd
           tgtIBd (fun _ => ∅) tgtOBd tgtQBd k := by
@@ -995,30 +995,30 @@ theorem Section34CompactResidualPlus.boundedCell_inter_subset
   | outerFace o => exact rowO o k' (Ne.symm hkk)
   | outerArc q => exact rowQ q k' (Ne.symm hkk)
 
-theorem Section34CompactResidualPlus.boundedCell_recognition
-    (hres : Section34CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
+theorem CompactResidualPlus.boundedCell_recognition
+    (hres : CompactResidualPlus K K' H cV cVBd cE cEBd tgtD tgtA tgtP tgtR tgtRBd
       tgtX tgtXBd tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hdisk : Section34CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hdisk : CompactFaceDiskFamily K K' cV cE cEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (hVcell : ∀ w, IsPLCellOn 3 (cV w) (cVBd w)) (hEcell : ∀ e, IsPLCellOn 2 (cE e) (cEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ cV w, y ∈ cV w' → ∃ e, y ∈ cE e)
     (hEV : ∀ e w, ∀ y ∈ cE e, y ∈ cV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (cE e) (cE e'))
     (hEint : ∀ e, cE e \ cEBd e ⊆ interior (⋃ w, cV w)) (hEU : ∀ e, ∃ w, cE e ⊆ cV w)
-    (hst : ∀ s : Section34CompactSimplexIndex K 3, ∃ t : Section34CompactSimplexIndex K 4,
-      Section34Incident s.1 t.1)
-    {F : Section34CompactLabelOf K K' → Set (Section34CompactLabelOf K K')}
-    (hF : ∀ l m, m ∈ F l ↔ Section34CompactCutLe m l) :
+    (hst : ∀ s : CompactSimplexIndex K 3, ∃ t : CompactSimplexIndex K 4,
+      Incident s.1 t.1)
+    {F : CompactLabelOf K K' → Set (CompactLabelOf K K')}
+    (hF : ∀ l m, m ∈ F l ↔ CompactCutLe m l) :
     (∀ l, section34BoundedCell cVBd tgtRBd cEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅)
         tgtOBd tgtQBd l =
       ⋃ m ∈ F l \ {l}, section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ m) ∧
     ∀ l m, section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ l ∩
         section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ m =
       ⋃ k ∈ F l ∩ F m, section34BoundedCell cV tgtR cE tgtD tgtX tgtA tgtI tgtP tgtO tgtQ k := by
-  have hdim : ∀ m l : Section34CompactLabelOf K K', Section34CompactCutStep m l →
+  have hdim : ∀ m l : CompactLabelOf K K', CompactCutStep m l →
       section34BoundedDim m < section34BoundedDim l := fun m l h => by
-    have := Section34CompactCutStep.dim_succ h
+    have := CompactCutStep.dim_succ h
     omega
-  refine boundary_eq_and_inter_eq_of_step (step := Section34CompactCutStep) hF hdim
+  refine boundary_eq_and_inter_eq_of_step (step := CompactCutStep) hF hdim
     (hres.boundedCell_step_subset hdisk hVcell hEcell)
     (hres.boundedCell_boundary_subset hdisk hEV hEint hEU) (fun l => ?_)
     (hres.boundedCell_inter_subset hdisk hVcell hEcell hVV hEV hEE hEint hEU hst)
@@ -1043,30 +1043,30 @@ section Leaves
 variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {env : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
-theorem compactTargetRecognition (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fblBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtD tgtDBd : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtA tgtABd : Section34CompactArcIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtP : Section34CompactMarkIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+theorem compactTargetRecognition (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtD tgtDBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtA tgtABd : CompactArcIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtP : CompactMarkIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {tgtR tgtRBd : Section34CompactSimplexIndex K 4 → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtX tgtXBd : Section34CompactPatchIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtI tgtIBd : Section34CompactEdgeArcIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtO tgtOBd : Section34CompactOuterVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtQ tgtQBd : Section34CompactOuterEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    (hres : Section34CompactResidualPlus K K' H (section34CompactVertexBallImage src f₁)
+    {tgtR tgtRBd : CompactSimplexIndex K 4 → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtX tgtXBd : CompactPatchIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtI tgtIBd : CompactEdgeArcIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtO tgtOBd : CompactOuterVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    {tgtQ tgtQBd : CompactOuterEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+    (hres : CompactResidualPlus K K' H (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) tgtD tgtA tgtP tgtR tgtRBd tgtX tgtXBd
       tgtI tgtIBd tgtO tgtOBd tgtQ tgtQBd)
-    (hface : ∀ l m : Section34CompactLabelOf K K', src m ⊆ src l ↔ Section34CompactCutLe m l)
-    (tc tcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
+    (hface : ∀ l m : CompactLabelOf K K', src m ⊆ src l ↔ CompactCutLe m l)
+    (tc tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
     (htc : tc = section34BoundedCell (section34CompactVertexBallImage src f₁) tgtR
       (section34CompactSplitDiskImage src f₁) tgtD tgtX tgtA tgtI tgtP tgtO tgtQ)
     (htcBd : tcBd = section34BoundedCell (section34CompactVertexBallImage srcBd f₁) tgtRBd

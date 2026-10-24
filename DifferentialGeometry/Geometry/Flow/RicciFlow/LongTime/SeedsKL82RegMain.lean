@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kl82_claim_R_O78 :
+theorem claim_R :
     ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
             (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -45,7 +45,7 @@ theorem kl82_claim_R_O78 :
               C₀ * (r0 ^ 2)⁻¹ + B₀ * ((v : ℝ) - a)⁻¹ := by
   intro w hw
   by_contra hcon
-  have hD := fun n : ℕ => kl82_blowup_datum_R_O78.{u} ((n : ℝ) + 1)
+  have hD := fun n : ℕ => blowup_datum_R.{u} ((n : ℝ) + 1)
     (by have := (Nat.cast_nonneg n : (0 : ℝ) ≤ n); linarith)
   choose τw hτw _hτw1 hdat using hD
   have hneg : ∀ n : ℕ, ∃ (H : ObservedHistory.{u}) (ts : Icc (0 : ℝ) H.horizon)
@@ -102,7 +102,7 @@ theorem kl82_claim_R_O78 :
     have h2 := (hr0 n).ne'
     simp only [ε]
     field_simp
-  refine blowup_core_local_O25 H ts y Q hQ hRy (K := 8 * Real.sqrt 3) ?_ ε hε hεlim ?_
+  refine blowup_core_local H ts y Q hQ hRy (K := 8 * Real.sqrt 3) ?_ ε hε hεlim ?_
     (v := w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16))
     (div_pos (mul_pos (div_pos hw (by norm_num)) (by norm_num)) (Real.exp_pos _)) ?_
   · intro A T hA hT
@@ -117,7 +117,7 @@ theorem kl82_claim_R_O78 :
     filter_upwards [hlarge (1024 * D ^ 2)] with n h1
     exact hvl n D (hQ n) hD h1.le
 
-theorem kl82_1_R_O78 :
+theorem quarter_ball_scalar_and_volume_bound_of_regional_input :
   ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
     ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
       (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -148,8 +148,8 @@ theorem kl82_1_R_O78 :
         ballVolume (H.stageMetric (H.activeStage a) a)
           (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) := by
   intro w hw
-  obtain ⟨τc, C₀, B₀, hτc, hC₀, hB₀, hcl⟩ := kl82_claim_R_O78.{u} w hw
-  obtain ⟨τw, hτw, -, hW⟩ := kl82_window_volume_R_O78.{u} C₀ B₀ hC₀ hB₀
+  obtain ⟨τc, C₀, B₀, hτc, hC₀, hB₀, hcl⟩ := claim_R.{u} w hw
+  obtain ⟨τw, hτw, -, hW⟩ := window_volume_R.{u} C₀ B₀ hC₀ hB₀
   refine ⟨min (min τc τw) 1, C₀ + 4 * B₀ + 1, lt_min (lt_min hτc hτw) one_pos,
     min_le_right _ _, by positivity, ?_⟩
   intro H top x0 r0 τ K a hat X hr0 hτ hτ0 ha hEvt hRfin hsec hvol
@@ -159,13 +159,13 @@ theorem kl82_1_R_O78 :
   have hclv := hcl H top x0 r0 τ K a hat X hr0 hτ hτc' ha hEvt hRfin hsec hvol
   refine ⟨?_, hW H top x0 r0 τ K w a hat X hw hr0 hτ hτw' ha hEvt hRfin hsec hvol hclv⟩
   intro v hav hvt hv q hq
-  have h1 := kl82_1_part1_of_claim_O11 H hat X hr0 hτ hτ1 hC₀ hB₀ ha hclv v hav hvt hv q hq
+  have h1 := quarter_ball_scalar_le_of_scalar_claim H hat X hr0 hτ hτ1 hC₀ hB₀ ha hclv v hav hvt hv q hq
   have h2 : 0 ≤ τ⁻¹ * (r0 ^ 2)⁻¹ := by positivity
   calc metricScalarAt (H.stageMetric (H.activeStage v) v) q
       ≤ (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := h1
     _ ≤ (C₀ + 4 * B₀ + 1) * τ⁻¹ * (r0 ^ 2)⁻¹ := by nlinarith
 
-theorem kl82_improved_rm_R_O78 :
+theorem improved_rm_R :
   ∀ w : ℝ, 0 < w → ∃ τ₈₂ K₈₂ M : ℝ, 0 < τ₈₂ ∧ τ₈₂ ≤ 1 ∧ 0 < K₈₂ ∧
     M = 2 * Real.sqrt 3 * (K₈₂ / τ₈₂ + 2) ∧
     ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
@@ -198,7 +198,7 @@ theorem kl82_improved_rm_R_O78 :
         ballVolume (H.stageMetric (H.activeStage a) a)
           (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) := by
   intro w hw
-  obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hmain⟩ := kl82_1_R_O78.{u} w hw
+  obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hmain⟩ := quarter_ball_scalar_and_volume_bound_of_regional_input.{u} w hw
   refine ⟨τ₀, K₀, 2 * Real.sqrt 3 * (K₀ / τ₀ + 2), hτ₀, hτ₀1, hK₀, rfl, ?_⟩
   intro H top x0 r0 K a hat X hr0 ha hEvt hRfin hsec hvol
   have hD : 0 < τ₀ / 2 := by positivity
@@ -212,7 +212,7 @@ theorem kl82_improved_rm_R_O78 :
   have hqr0 : q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
       (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
     riemannianBallOf_mono _ _ (by linarith) hq
-  have hRm := rm_normSq_le_of_sec_O30 _ q (κ := (r0 ^ 2)⁻¹)
+  have hRm := rm_normSq_le_of_sec _ q (κ := (r0 ^ 2)⁻¹)
     (Λ := K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹) (by positivity) (by positivity) (hsec v hav hvt q hqr0) hR
   have hc : 0 ≤ 2 * Real.sqrt 3 * (K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹ / 2 + 2 * (r0 ^ 2)⁻¹) := by
     positivity

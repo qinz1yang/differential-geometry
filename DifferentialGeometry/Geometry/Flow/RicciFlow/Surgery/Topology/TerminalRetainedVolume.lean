@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
 import DifferentialGeometry.Geometry.Neck.RetainedVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Filter Manifold MeasureTheory TopologicalSpace

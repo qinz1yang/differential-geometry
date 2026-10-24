@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreWitnessVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
+theorem div_sqrt_le_inv_sqrt {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
     (h : c ^ 2 * Rp ≤ Ry) : c / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
   have hsy : 0 < Real.sqrt Ry := Real.sqrt_pos.mpr hRy
   have hsp : 0 < Real.sqrt Rp := Real.sqrt_pos.mpr hRp
@@ -37,13 +38,13 @@ theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hR
 private theorem short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
     (hRp : 0 < Rp) (hp : Rp < 2 * Ry) :
     (2 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
-  exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
+  exact div_sqrt_le_inv_sqrt (by norm_num) hRy hRp
     (by nlinarith only [hRy, hp])
 
 private theorem doubled_short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
     (hRp : 0 < Rp) (hp : Rp = 3 / 2 * Ry) :
     (4 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
-  exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
+  exact div_sqrt_le_inv_sqrt (by norm_num) hRy hRp
     (by rw [hp]; nlinarith only [hRy])
 
 private theorem intermediate_scalar_le_escape_O31 {Ry Rz C2 : ℝ} (hRy : 0 < Ry)
@@ -61,7 +62,7 @@ private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 
   have hbmul := mul_le_mul_of_nonneg_right hb (inv_nonneg.mpr hs2p.le)
   linarith only [hbmul, hinv]
 
-theorem exists_buffered_rcw_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
@@ -100,7 +101,7 @@ theorem exists_buffered_rcw_O31 (Hp : DifferentialGeometry.RicciFlow.LongTime.An
                   (s n).metric) w b)) ∧
           NK (s n) w hR W := by
   obtain ⟨T0, hT0⟩ := hStrong
-  obtain ⟨κ, hκ, T, hT⟩ := strong_witness_nonround_volume_O31 Hp NK ⟨T0, hT0⟩
+  obtain ⟨κ, hκ, T, hT⟩ := strong_witness_nonround_volume Hp NK ⟨T0, hT0⟩
   refine ⟨κ, hκ, ?_⟩
   intro s y z ρ htime hneck hRy hratio hesc
   have hC2 : (1 : ℝ) ≤ Hp.C2 := Hp.C2_ge_one

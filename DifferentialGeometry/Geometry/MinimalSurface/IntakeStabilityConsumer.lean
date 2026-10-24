@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.MinimalSurface
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
-theorem area_derivative_tests_along_diffeo_flow_IM
+theorem area_derivative_tests_along_diffeo_flow
     (g : SmoothRiemannianMetric (𝓡 3) M) {W : Set M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : isExteriorSpanningDisk W γ u)
     (harea : riemannianDiskArea g u = leastExteriorDiskArea g W γ)

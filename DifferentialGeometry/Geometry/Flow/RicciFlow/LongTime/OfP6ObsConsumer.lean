@@ -9,8 +9,8 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem sampleChain_obs_params_C11A :
-    let p : ℕ → CutoffParameters := fun _ => sampleParameters_C11S
+theorem sampleChain_obs_params :
+    let p : ℕ → CutoffParameters := fun _ => sampleParameters
     (∀ n, (p n).fixed = (p 0).fixed ∧ (p n).modelRadius = (p 0).modelRadius ∧
       (p n).modelOrder = (p 0).modelOrder ∧ (p n).modelAccuracy = (p 0).modelAccuracy ∧
       (p n).recenterConstant = (p 0).recenterConstant) ∧
@@ -24,8 +24,8 @@ theorem sampleChain_obs_params_C11A :
       (p n).delta u ^ 2 * (p n).neckRadius u < (p n).neckRadius (2 * u) / (u + 1)) := by
   intro p
   refine ⟨fun _ => ⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ _ _ _ => ⟨rfl, rfl, rfl⟩,
-    fun n => sampleParameters_delta_antitone_C11S.mono fun t ht => ht.1,
-    fun n => sampleParameters_radiusAntitone_C11S.mono fun t ht => ht.1,
+    fun n => sampleParameters_delta_antitone.mono fun t ht => ht.1,
+    fun n => sampleParameters_radiusAntitone.mono fun t ht => ht.1,
     fun η hη => ?_, fun n u hu _ => ?_⟩
   · obtain ⟨n, hn⟩ := exists_nat_gt (1 / η)
     refine ⟨n, ?_⟩

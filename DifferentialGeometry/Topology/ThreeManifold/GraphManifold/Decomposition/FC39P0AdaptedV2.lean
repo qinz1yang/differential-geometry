@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-structure AdaptedEdgeRimDataV2 (Pr : FC39PreparedV2 W E)
+structure AdaptedEdgeRimDataV2 (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) where
   edges : EdgeLayer W
   circ : CircleRegion W
@@ -33,13 +33,13 @@ structure AdaptedEdgeRimDataV2 (Pr : FC39PreparedV2 W E)
     Subtype.val '' (circ.proj ⁻¹' symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase) ⊆
       ⋃ e, safe.corner e
 
-theorem AdaptedEdgeRimDataV2.rim_in_safe {Pr : FC39PreparedV2 W E}
+theorem AdaptedEdgeRimDataV2.rim_in_safe {Pr : PreparedGraphManifoldRows W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimDataV2 Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆ safe.corner (A.labelled.edgeLink.endOfHandle h b) :=
   subset_closure.trans (A.rim_closure_in_safe h b)
 
-def AdaptedEdgeRimData.toV2 {Pr : FC39Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+def AdaptedEdgeRimData.toV2 {Pr : Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
     (A : AdaptedEdgeRimData Pr safe) : AdaptedEdgeRimDataV2 Pr.toV2 safe where
   edges := A.edges
   circ := A.circ
@@ -53,24 +53,24 @@ def AdaptedEdgeRimData.toV2 {Pr : FC39Prepared W E} {safe : ProducerSafeNeighbou
   rim_closure_in_safe := A.rim_closure_in_safe
   rounding_in_safe := A.rounding_in_safe
 
-@[simp] theorem AdaptedEdgeRimData.toV2_edges {Pr : FC39Prepared W E}
+@[simp] theorem AdaptedEdgeRimData.to_edges {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe) :
     A.toV2.edges = A.edges :=
   rfl
 
-@[simp] theorem AdaptedEdgeRimData.toV2_circ {Pr : FC39Prepared W E}
+@[simp] theorem AdaptedEdgeRimData.to_circ {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe) :
     A.toV2.circ = A.circ :=
   rfl
 
-theorem AdaptedEdgeRimData.toV2_rims {Pr : FC39Prepared W E}
+theorem AdaptedEdgeRimData.to_rims {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe) :
     A.toV2.rims = A.rims :=
   rfl
 
-theorem AdaptedEdgeRimData.toV2_labelled {Pr : FC39Prepared W E}
+theorem AdaptedEdgeRimData.to_labelled {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe) :
     A.toV2.labelled = A.labelled.toV2 :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

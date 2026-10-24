@@ -16,6 +16,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Geometry.Operator.Scaling
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -29,7 +31,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -106,6 +108,52 @@ def parabolicInterval
       {s : Real | parabolicTime τ R s ∈ D.regular} := by
   rfl
 
+theorem parabolicInterval_carrier_eq_mapAffine
+    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real)
+    (hR : 0 < R) (hτ : τ ∈ D.carrier) :
+    (parabolicInterval D τ R hτ).carrier =
+      (D.mapAffine (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).carrier := by
+  rw [parabolicInterval_carrier]
+  ext s
+  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_carrier]
+  constructor
+  · intro hs
+    refine ⟨τ + s / R, hs, ?_⟩
+    field_simp [ne_of_gt hR]
+    ring
+  · rintro ⟨u, hu, rfl⟩
+    change τ + (-(R * τ) + u / R⁻¹) / R ∈ D.carrier
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    rw [harg]
+    convert hu using 1
+    field_simp [ne_of_gt hR]
+    ring
+
+theorem parabolicInterval_regular_eq_mapAffine
+    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real)
+    (hR : 0 < R) (hτ : τ ∈ D.carrier) :
+    (parabolicInterval D τ R hτ).regular =
+      (D.mapAffine (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).regular := by
+  rw [parabolicInterval_regular]
+  ext s
+  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_regular]
+  constructor
+  · intro hs
+    refine ⟨τ + s / R, hs, ?_⟩
+    field_simp [ne_of_gt hR]
+    ring
+  · rintro ⟨u, hu, rfl⟩
+    change τ + (-(R * τ) + u / R⁻¹) / R ∈ D.regular
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    rw [harg]
+    convert hu using 1
+    field_simp [ne_of_gt hR]
+    ring
+
 theorem parabolicInterval_closedOpen_carrier
     {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
     (hτ : τ ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T
@@ -113,35 +161,35 @@ theorem parabolicInterval_closedOpen_carrier
     (parabolicInterval (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
         τ R hτ).carrier =
       Set.Ico (-(R * τ)) (R * (T - τ)) := by
+  rw [parabolicInterval_carrier_eq_mapAffine (hR := hR)]
   ext s
+  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_carrier]
   constructor
+  · rintro ⟨u, hu, rfl⟩
+    change u ∈ Set.Ico 0 T at hu
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    change -(R * τ) + u / R⁻¹ ∈ Set.Ico (-(R * τ)) (R * (T - τ))
+    rw [harg]
+    constructor <;> nlinarith [hu.1, hu.2, hR]
   · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    dsimp [parabolicTime] at hlo hhi
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 <= R * parabolicTime τ R s := by
-      exact mul_nonneg (le_of_lt hR) hlo
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      exact mul_lt_mul_of_pos_left hhi hR
-    constructor <;> nlinarith
-  · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 <= R * parabolicTime τ R s := by
-      rw [heq]
-      nlinarith
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      rw [heq]
-      nlinarith
-    constructor
-    · have hdiv : 0 <= (R * parabolicTime τ R s) / R := div_nonneg hlo' (le_of_lt hR)
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR)] at hdiv
-    · have hdiv : (R * parabolicTime τ R s) / R < (R * T) / R :=
-        div_lt_div_of_pos_right hhi' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR),
-        mul_div_cancel_left₀ T (ne_of_gt hR)] at hdiv
+    refine ⟨τ + s / R, ?_, ?_⟩
+    · change τ + s / R ∈ Set.Ico 0 T
+      rw [Set.mem_Ico] at hs ⊢
+      constructor
+      · have h := div_le_div_of_nonneg_right hs.1 hR.le
+        have hcalc : (-(R * τ)) / R = -τ := by
+          field_simp [ne_of_gt hR]
+        rw [hcalc] at h
+        linarith
+      · have h := div_lt_div_of_pos_right hs.2 hR
+        have hcalc : (R * (T - τ)) / R = T - τ := by
+          field_simp [ne_of_gt hR]
+        rw [hcalc] at h
+        linarith
+    · field_simp [ne_of_gt hR]
+      ring
 
 theorem parabolicInterval_closedOpen_regular
     {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
@@ -150,35 +198,35 @@ theorem parabolicInterval_closedOpen_regular
     (parabolicInterval (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
         τ R hτ).regular =
       Set.Ioo (-(R * τ)) (R * (T - τ)) := by
+  rw [parabolicInterval_regular_eq_mapAffine (hR := hR)]
   ext s
+  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_regular]
   constructor
+  · rintro ⟨u, hu, rfl⟩
+    change u ∈ Set.Ioo 0 T at hu
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    change -(R * τ) + u / R⁻¹ ∈ Set.Ioo (-(R * τ)) (R * (T - τ))
+    rw [harg]
+    constructor <;> nlinarith [hu.1, hu.2, hR]
   · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    dsimp [parabolicTime] at hlo hhi
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 < R * parabolicTime τ R s := by
-      exact mul_pos hR hlo
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      exact mul_lt_mul_of_pos_left hhi hR
-    constructor <;> nlinarith
-  · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 < R * parabolicTime τ R s := by
-      rw [heq]
-      nlinarith
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      rw [heq]
-      nlinarith
-    constructor
-    · have hdiv : 0 < (R * parabolicTime τ R s) / R := div_pos hlo' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR)] at hdiv
-    · have hdiv : (R * parabolicTime τ R s) / R < (R * T) / R :=
-        div_lt_div_of_pos_right hhi' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR),
-        mul_div_cancel_left₀ T (ne_of_gt hR)] at hdiv
+    refine ⟨τ + s / R, ?_, ?_⟩
+    · change τ + s / R ∈ Set.Ioo 0 T
+      rw [Set.mem_Ioo] at hs ⊢
+      constructor
+      · have h := div_lt_div_of_pos_right hs.1 hR
+        have hcalc : (-(R * τ)) / R = -τ := by
+          field_simp [ne_of_gt hR]
+        rw [hcalc] at h
+        linarith
+      · have h := div_lt_div_of_pos_right hs.2 hR
+        have hcalc : (R * (T - τ)) / R = T - τ := by
+          field_simp [ne_of_gt hR]
+        rw [hcalc] at h
+        linarith
+    · field_simp [ne_of_gt hR]
+      ring
 
 def parabolicFamily
     (G : SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
@@ -863,5 +911,25 @@ theorem parabolic_tracefree_ratio_invariant
       q (parabolicTime τ R s) x / (scalar (parabolicTime τ R s) x) ^ 2 := by
   rw [hq s x, hscalar s x]
   field_simp [ne_of_gt hR]
+
+section ParabolicLocalPullback
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+variable {G : Type*} [TopologicalSpace G]
+variable {J : ModelWithCorners ℝ F G}
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+variable [T2Space N] [SigmaCompactSpace N] [I.Boundaryless] [J.Boundaryless]
+
+omit [SigmaCompactSpace N] in
+theorem IsSolutionOn.parabolic_localPullback
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {S : SolutionOn (I := I) (M := M) D}
+    (hS : IsSolutionOn (I := I) S) (τ R : ℝ) (hR : 0 < R) (hτ : τ ∈ D.carrier)
+    (Φ : N → M) (hΦ : IsLocalDiffeomorph J I ∞ Φ) :
+    IsSolutionOn (I := J)
+      ((parabolicSolution (I := I) S τ R hR hτ).localPullback Φ hΦ) :=
+  (parabolicSolution_isSolutionOn (I := I) S hS τ R hR hτ).localPullback Φ hΦ
+
+end ParabolicLocalPullback
 
 end DifferentialGeometry.RicciFlow

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterOwnLoop
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,11 +22,11 @@ theorem spanningDiskCompetitors_nonempty_of_filling_P2A {P : OrientedThreeStage.
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.spanningDiskCompetitors_nonempty_P2A
-    (M : PrescribedCuspMeridianTop_CPQ cores) (t : ℝ) (ht : M.exterior.start ≤ t) :
+theorem PrescribedCuspMeridianTop.spanningDiskCompetitors_nonempty
+    (M : PrescribedCuspMeridianTop cores) (t : ℝ) (ht : M.exterior.start ≤ t) :
     (spanningDiskCompetitors (postMetric F.observation t) (M.transported t ht)).Nonempty := by
   obtain ⟨u, hu, -⟩ := M.fills t ht
   exact spanningDiskCompetitors_nonempty_of_filling_P2A _
-    (M.transported_isSmoothEmbeddedLoop_P2A t ht).smooth ⟨u, hu⟩
+    (M.transported_isSmoothEmbeddedLoop t ht).smooth ⟨u, hu⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

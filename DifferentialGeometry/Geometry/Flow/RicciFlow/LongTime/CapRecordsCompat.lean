@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,32 +16,32 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-def CompatibleUpgradedCapRecords_S58 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def compatibleUpgradedCapRecords (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∃ Ccmp : ℝ, 0 < Ccmp ∧ ∀ (s : RegularSlice F.observation) (p : CutoffParameters)
-    (j : Fin (sliceHistoryR_O3 F s).eventCount)
-    (R : GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory j p)
-    (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex),
+    (j : Fin (sliceHistory F s).eventCount)
+    (R : GeometricCutoffRecord (sliceHistory F s).toHistory j p)
+    (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex),
     p.delta = Hp.parameters.delta → p.neckRadius = Hp.parameters.neckRadius →
     p.fixed = Hp.parameters.fixed → p.recenterConstant = Hp.parameters.recenterConstant →
     linkedCanonicalWindow_O2 (R.static b) →
     ∃ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
       (b' : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
-      (F.tower.history n).time i.succ = (sliceHistoryR_O3 F s).time j.succ ∧
+      (F.tower.history n).time i.succ = (sliceHistory F s).time j.succ ∧
       ((Hp.records n i).nominalRadius ⟨b'.1.1⟩ ^ 2)⁻¹ ≤ Ccmp * (R.static b).neck.scale
 
-theorem capScale_facts_S58 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hcompat : CompatibleUpgradedCapRecords_S58 Hp) :
+theorem capScale_facts (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+    (hcompat : compatibleUpgradedCapRecords Hp) :
     ∃ Ccmp : ℝ, 0 < Ccmp ∧ ∀ ε : ℝ, 0 < ε → ∃ T : ℝ,
       ∀ (s : RegularSlice F.observation) (p : CutoffParameters)
-        (j : Fin (sliceHistoryR_O3 F s).eventCount)
-        (R : GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory j p)
-        (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex),
+        (j : Fin (sliceHistory F s).eventCount)
+        (R : GeometricCutoffRecord (sliceHistory F s).toHistory j p)
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex),
         p.delta = Hp.parameters.delta → p.neckRadius = Hp.parameters.neckRadius →
         p.fixed = Hp.parameters.fixed → p.recenterConstant = Hp.parameters.recenterConstant →
         linkedCanonicalWindow_O2 (R.static b) → T ≤ s.time →
         ∀ θ : ℝ, 0 < θ → θ * Ccmp ≤ 1 →
-        s.time - (sliceHistoryR_O3 F s).time j.succ ≤ θ * ((R.static b).neck.scale)⁻¹ →
-        (sliceHistoryR_O3 F s).time j.succ ≤ s.time →
+        s.time - (sliceHistory F s).time j.succ ≤ θ * ((R.static b).neck.scale)⁻¹ →
+        (sliceHistory F s).time j.succ ≤ s.time →
         (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ ε ^ 2 * Ccmp * (R.static b).neck.scale ∧
         (Ccmp * (ε ^ 2 * Hp.parameters.neckRadius 0 ^ 2))⁻¹ ≤ (R.static b).neck.scale := by
   obtain ⟨Ccmp, hC, hc⟩ := hcompat
@@ -54,7 +55,7 @@ theorem capScale_facts_S58 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   have hN : 0 < N := (Hp.records n i).nominal_pos _
   have hNt : N ^ 2 ≤ (F.tower.history n).time i.succ := (Hp.records n i).nominal_time _
   have hN2 : 0 < N ^ 2 := by positivity
-  set tj := (sliceHistoryR_O3 F s).time j.succ with htj
+  set tj := (sliceHistory F s).time j.succ with htj
   have htj' : N ^ 2 ≤ tj := htime ▸ hNt
   have htj0 : 0 < tj := lt_of_lt_of_le hN2 htj'
   have hq1 : (N ^ 2)⁻¹ ≤ Ccmp * q := hnom

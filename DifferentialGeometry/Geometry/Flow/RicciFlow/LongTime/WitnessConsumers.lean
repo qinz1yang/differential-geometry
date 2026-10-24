@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC11PK
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section Footprint
 
-theorem ObservedHistory.footprint_lt_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.footprint_lt_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -71,7 +72,7 @@ theorem ObservedHistory.footprint_lt_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime'
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_self_add.trans hdσ)
-  have hfp := H.footprint_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood
+  have hfp := H.footprint_of_witness haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood
     j h1 h2 x hτ1 hτv hv2 haτ hvσ hLτ hM hCgM hC2 hxv hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc hLc0
     hLv0 hdv hdrift hfin
   have hlt : Lc / Real.sqrt R < (L + 1) / Real.sqrt R := by
@@ -94,7 +95,7 @@ end Footprint
 
 section PBKAPPA
 
-theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedBallFootprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon}
     (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature K.toHistory Tn pT r)
@@ -121,7 +122,7 @@ theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn) (v : ℝ) (hv2 : v < K.time j.succ)
     (hvσ : v ≤ σ) (w : (K.stage j.castSucc).Carrier) {β Rad Λ ℓ Kc Lw : ℝ}
     (hRq : R ≤ (K.toHistory.event j).incoming.flow.scalar v w) (hΛ : 0 < Λ) (hC2 : 1 ≤ C2')
-    (hpick : PickedBallTop_C11PB Λ Rad K j v w) (hRad0 : 0 ≤ Rad) (hLw0 : 0 ≤ Lw)
+    (hpick : PickedBallTop Λ Rad K j v w) (hRad0 : 0 ≤ Rad) (hLw0 : 0 ≤ Lw)
     (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
         (seedTrace.point j.castSucc h1 h2) w ≤
       riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
@@ -146,7 +147,7 @@ theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal ((L + 1) / Real.sqrt R) ≤ ENNReal.ofReal (A * r)) :
-    PickedBallFootprint_C11PK β Rad K j v w (seedTrace.point j.castSucc h1 h2)
+    PickedBallFootprint β Rad K j v w (seedTrace.point j.castSucc h1 h2)
       (ENNReal.ofReal (A * r)) := by
   set q := (K.toHistory.event j).incoming.flow.scalar v w with hqdef
   intro z hz τ hτ1 hτ2 hτ3
@@ -184,7 +185,7 @@ theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥
   have hdrift' : (Lw + Rad) / Real.sqrt R + (8 / ℓ) * (v - τ) < Lc / Real.sqrt R := by
     have := mul_le_mul_of_nonneg_left hvτ (div_nonneg (by norm_num : (0 : ℝ) ≤ 8) hℓ.le)
     exact (add_le_add le_rfl this).trans_lt hdrift
-  exact K.toHistory.footprint_lt_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y
+  exact K.toHistory.footprint_lt_of_witness haT hsT has hsmall hclock seedTrace ha₀ hpin y
     hR hgood j h1 h2 z hτ3 hτ2 hv2 (haβ.trans hτ1) hvσ (hLβ.trans hτ1) (by positivity) hCgM hC2
     (hpick z hz) hbud' hℓ hℓM hℓr hKℓ hKr hKC hMτ' hLc hLc0 (add_nonneg hLw0 hRad0) hdv hdrift'
     hdσ τ ⟨le_rfl, hτ2⟩
@@ -193,7 +194,7 @@ end PBKAPPA
 
 section PICKSEL
 
-theorem hLR_of_witness_scale_P6DL {Dc θ ℓ₀ R L : ℝ} (hR : 0 < R)
+theorem hLR_of_witness_scale {Dc θ ℓ₀ R L : ℝ} (hR : 0 < R)
     (h : 4 * (Dc + 8 * θ / ℓ₀) ≤ 3 * L) :
     4 * (Dc + 8 * θ / (ℓ₀ / Real.sqrt R * Real.sqrt R)) ≤ 3 * L := by
   have hsR : Real.sqrt R ≠ 0 := (Real.sqrt_pos.mpr hR).ne'
@@ -203,7 +204,7 @@ end PICKSEL
 
 section FOOT4
 
-theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hdistL_small {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -266,7 +267,7 @@ theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R) :=
     (le_self_add.trans hp'.le).trans (add_le_add le_rfl hLcL)
   have hzt : (H.event j).incoming.flow.scalar t z ≤ 2 * C2' * Mb :=
-    H.scalar_ball_of_hgood_P6DL haT hsT has seedTrace y hgood j ht1 ht2
+    H.scalar_ball_of_hgood haT hsT has seedTrace y hgood j ht1 ht2
       (haT'.trans (by linarith only [hTR])) htσ (hLT.trans (by linarith only [hTR])) h1 h2 p' hMb hCgM hC2 hp hρ hρM
       hGp z hz
   have hz' : riemannianEDistOf ((H.event j).incoming.flow.base.metric t) p' z <
@@ -288,7 +289,7 @@ theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   have hMτ' : 1 ≤ 2 * (2 * C2' * Mb) * τ :=
     hMτ.trans (mul_le_mul_of_nonneg_left hτ1
       (by positivity : (0 : ℝ) ≤ 2 * (2 * C2' * Mb)))
-  have hdist := H.hdistL_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood
+  have hdist := H.hdistL_of_witness haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood
     j h1 h2 z hτ3 hτ2 ht2 (haT'.trans hτ1) htσ (hLT.trans hτ1) (by positivity) (hCgM.trans hM2)
     hC2 hzt hbud' hℓ hℓM hℓr hKℓ hKr hKC hMτ' hLc hLc0 hmargin τ ⟨le_rfl, hτ2⟩
   exact hdist.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (hd8.trans hdrift)))

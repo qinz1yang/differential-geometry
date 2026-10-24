@@ -12,16 +12,16 @@ universe u v
 
 variable {Y : Type u} {ι : Type*} [MetricSpace Y] [Finite ι]
 
-theorem PairedComparisonPacket.exists_metric_perturbation_bounds
+theorem PairedAngleComparison.exists_metric_perturbation_bounds
     {δ : ℝ} {q : Y} (c : ι × Bool → Y)
-    (hpacket : PairedComparisonPacket (δ / 2) {q}
+    (hpacket : PairedAngleComparison (δ / 2) {q}
       (fun j => c (j, true)) (fun j => c (j, false)))
     (hδ : 0 < δ) (hne : ∀ j, q ≠ c j) :
     ∃ a A ξ : ℝ, 0 < a ∧ a ≤ A ∧ 0 < ξ ∧
       ∀ {Z : Type v} [MetricSpace Z] (z : Z) (d : ι × Bool → Z),
         (∀ j, |dist z (d j) - dist q (c j)| < ξ) →
         (∀ j k, |dist (d j) (d k) - dist (c j) (c k)| < ξ) →
-        PairedComparisonPacket δ {z} (fun j => d (j, true)) (fun j => d (j, false)) ∧
+        PairedAngleComparison δ {z} (fun j => d (j, true)) (fun j => d (j, false)) ∧
         ∀ j, dist z (d j) ∈ Icc a A := by
   have hfinite : (range c).Finite := finite_range c
   have hq : q ∈ (range c)ᶜ := by

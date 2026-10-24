@@ -19,10 +19,10 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem edist_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
+theorem edist_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ)
     {mE : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
-    {m' : Fin (K.eventCount + 1)} (hm : m' = K.eIdx_C11G2 j hjT hTj mE) (v : ℝ)
+    {m' : Fin (K.eventCount + 1)} (hm : m' = K.eIdx j hjT hTj mE) (v : ℝ)
     {a b : ((K.eventPrefix j T hjT hTj).toHistory.stage mE).Carrier}
     {a' b' : (K.toHistory.stage m').Carrier} (ha : HEq a a') (hb : HEq b b') :
     riemannianEDistOf ((K.eventPrefix j T hjT hTj).toHistory.stageMetric mE v) a b =
@@ -31,10 +31,10 @@ theorem edist_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j
   rw [eq_of_heq ha, eq_of_heq hb, K.eventPrefix_stageMetric j hjT hTj]
   rfl
 
-theorem mem_ball_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
+theorem mem_ball_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ)
     {mE : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
-    {m' : Fin (K.eventCount + 1)} (hm : m' = K.eIdx_C11G2 j hjT hTj mE) (v : ℝ)
+    {m' : Fin (K.eventCount + 1)} (hm : m' = K.eIdx j hjT hTj mE) (v : ℝ)
     {y x : ((K.eventPrefix j T hjT hTj).toHistory.stage mE).Carrier}
     {y' x' : (K.toHistory.stage m').Carrier} (hy : HEq y y') (hx : HEq x x') {b : ℝ}
     (h : x' ∈ riemannianBallOf (K.toHistory.stageMetric m' v) y' b) :
@@ -42,7 +42,7 @@ theorem mem_ball_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
   have h' : riemannianEDistOf (K.toHistory.stageMetric m' v) y' x' < ENNReal.ofReal b := h
   change riemannianEDistOf ((K.eventPrefix j T hjT hTj).toHistory.stageMetric mE v) y x <
     ENNReal.ofReal b
-  rwa [K.edist_eventPrefix_C11G2 j hjT hTj hm v hy hx]
+  rwa [K.edist_eventPrefix j hjT hTj hm v hy hx]
 
 private theorem point_heq_idx_C11G2 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
@@ -51,7 +51,7 @@ private theorem point_heq_idx_C11G2 {H : ObservedHistory.{u}} {first last : Fin 
   subst hm
   exact HEq.rfl
 
-theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
+theorem hdist_of_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ) :
     let E : ObservedHistory.{u} := (K.eventPrefix j T hjT hTj).toHistory
     ∀ {σ aSeed Tn : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
@@ -66,9 +66,9 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
       {yE : (E.stageAt sE).Carrier},
       (sE : ℝ) = σ → (aE : ℝ) = aSeed → HEq yE y →
       (∀ (m : Fin (E.eventCount + 1)) (h1 : E.activeStage aE ≤ m) (h2 : m ≤ E.activeStage Te)
-        (h1' : K.toHistory.activeStage aSeed ≤ K.eIdx_C11G2 j hjT hTj m)
-        (h2' : K.eIdx_C11G2 j hjT hTj m ≤ K.toHistory.activeStage Tn),
-        seedE.point m h1 h2 = seedTrace.point (K.eIdx_C11G2 j hjT hTj m) h1' h2') →
+        (h1' : K.toHistory.activeStage aSeed ≤ K.eIdx j hjT hTj m)
+        (h2' : K.eIdx j hjT hTj m ≤ K.toHistory.activeStage Tn),
+        seedE.point m h1 h2 = seedTrace.point (K.eIdx j hjT hTj m) h1' h2') →
       ∀ {Dd Rr Tw Lq : ℝ},
       (∀ x ∈ riemannianBallOf (E.stageMetric (E.activeStage sE) sE) yE (Dd / Real.sqrt Rr),
         ∀ (v : Icc (0 : ℝ) E.horizon) (hav : aE ≤ v) (hvs : v ≤ sE), (sE : ℝ) - Tw / Rr ≤ v →
@@ -108,15 +108,15 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
   have hAv := K.eventPrefix_activeStage_val j hjT hTj vE v rfl
   have hAs := K.eventPrefix_activeStage_val j hjT hTj sE σ hs
   have hvK : K.toHistory.activeStage v =
-      K.eIdx_C11G2 j hjT hTj (E.activeStage vE) := Fin.ext hAv.symm
+      K.eIdx j hjT hTj (E.activeStage vE) := Fin.ext hAv.symm
   have hsK : K.toHistory.activeStage σ =
-      K.eIdx_C11G2 j hjT hTj (E.activeStage sE) := Fin.ext hAs.symm
+      K.eIdx j hjT hTj (E.activeStage sE) := Fin.ext hAs.symm
   let xE : (E.stageAt sE).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hsK) x
   have hxx : HEq xE x := cast_heq _ _
   have hxE : xE ∈ riemannianBallOf (E.stageMetric (E.activeStage sE) sE) yE
       (Dd / Real.sqrt Rr) := by
-    refine K.mem_ball_eventPrefix_C11G2 j hjT hTj hsK (sE : ℝ) hy hxx ?_
+    refine K.mem_ball_eventPrefix j hjT hTj hsK (sE : ℝ) hy hxx ?_
     rw [hs]
     exact hx
   have havE : aE ≤ vE := show (aE : ℝ) ≤ v by rw [ha]; exact hav
@@ -124,12 +124,12 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
   have hwinE : (sE : ℝ) - Tw / Rr ≤ vE := by
     rw [hs]
     exact hwin
-  obtain ⟨trE, htrE⟩ := K.exists_eventPrefixTrace_C11G2 j hjT hTj hvK hsK
+  obtain ⟨trE, htrE⟩ := K.exists_eventPrefixTrace j hjT hTj hvK hsK
     (hle := E.activeStage_mono hvsE) (hle' := K.toHistory.activeStage_mono hvs) hxx tr
   have hEin := hE xE hxE vE havE hvsE hwinE trE
-  have hM1 : K.toHistory.activeStage aSeed ≤ K.eIdx_C11G2 j hjT hTj (E.activeStage vE) :=
+  have hM1 : K.toHistory.activeStage aSeed ≤ K.eIdx j hjT hTj (E.activeStage vE) :=
     (K.toHistory.activeStage_mono hav).trans hvK.le
-  have hM2 : K.eIdx_C11G2 j hjT hTj (E.activeStage vE) ≤ K.toHistory.activeStage Tn :=
+  have hM2 : K.eIdx j hjT hTj (E.activeStage vE) ≤ K.toHistory.activeStage Tn :=
     hvK.symm.le.trans (K.toHistory.activeStage_mono (hvs.trans hsT))
   have hseed1 := hseed (E.activeStage vE) (E.activeStage_mono havE)
     (E.activeStage_mono (hvsE.trans hsTe)) hM1 hM2
@@ -143,10 +143,10 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
   have htrP : HEq (trE.point (E.activeStage vE) le_rfl (E.activeStage_mono hvsE))
       (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvs)) :=
     (heq_of_eq htr1).trans (point_heq_idx_C11G2 tr hvK.symm _ _ _ _)
-  have hL1 := K.edist_eventPrefix_C11G2 j hjT hTj hvK (v : ℝ) hseedP htrP
-  have hN1 : K.toHistory.activeStage aSeed ≤ K.eIdx_C11G2 j hjT hTj (E.activeStage sE) :=
+  have hL1 := K.edist_eventPrefix j hjT hTj hvK (v : ℝ) hseedP htrP
+  have hN1 : K.toHistory.activeStage aSeed ≤ K.eIdx j hjT hTj (E.activeStage sE) :=
     (K.toHistory.activeStage_mono has).trans hsK.le
-  have hN2 : K.eIdx_C11G2 j hjT hTj (E.activeStage sE) ≤ K.toHistory.activeStage Tn :=
+  have hN2 : K.eIdx j hjT hTj (E.activeStage sE) ≤ K.toHistory.activeStage Tn :=
     hsK.symm.le.trans (K.toHistory.activeStage_mono hsT)
   have hseed2 := hseed (E.activeStage sE) (E.activeStage_mono hasE) (E.activeStage_mono hsTe)
     hN1 hN2
@@ -155,7 +155,7 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
       (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
         (K.toHistory.activeStage_mono hsT)) :=
     (heq_of_eq hseed2).trans (point_heq_idx_C11G2 seedTrace hsK.symm _ _ _ _)
-  have hR1 := K.edist_eventPrefix_C11G2 j hjT hTj hsK (sE : ℝ) hseedS hy
+  have hR1 := K.edist_eventPrefix j hjT hTj hsK (sE : ℝ) hseedS hy
   rw [hs] at hR1 hEin
   calc _ = _ := hL1.symm
     _ ≤ _ := hEin
@@ -163,7 +163,7 @@ theorem hdist_of_eventPrefix_C11G2 (j : Fin K.eventCount) {T : ℝ} (hjT : K.tim
 
 end RetainedCoreHistory
 
-theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem hdist_Kdata_pointwise_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ),
@@ -185,10 +185,10 @@ theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
       (∀ n, HEq (yE n) (y n)) → (∀ n, HEq (pe n) (pT n)) →
       (∀ n (m : Fin ((Hs n).eventCount + 1)) (h1 : (Hs n).activeStage (aE n) ≤ m)
         (h2 : m ≤ (Hs n).activeStage (Te n))
-        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m)
-        (h2' : (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
+        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx (j n) (hjt n) (htj n) m)
+        (h2' : (K n).eIdx (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
         (seedE n).point m h1 h2 =
-          (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
+          (seedTrace n).point ((K n).eIdx (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
@@ -249,18 +249,18 @@ theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
                 ((seedTrace n).point ((Kh n).activeStage (σ n))
                   ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius_C11G2.{u} ℓ₀ hℓ₀
+  obtain ⟨ε₀, hε₀, hC⟩ := hdist_rel_pointwise_radius.{u} ℓ₀ hℓ₀
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Hs Kh σ y R r L Tn aSeed haT hsT has pT seedTrace Te aE sE haTe hsTe hasE
     pe yE seedE hsE haE hTe hyE hpE hseed hR hL hsmallK hclockK hX a₀ ha₀ hpinK q T₀ recordsK hcanK
     hacc0 hm hDm D T hD hT hwin hlate hscal hsepWK hT₀
   have hdistE := hC Hs Te pe aE haTe seedE sE hsTe hasE yE R r L hR hL
-    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix_C11G2 (j n) (hjt n) (htj n) (Te n)
+    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n)
       (Tn n) (hTe n) (pe n) (pT n) (hpE n) (hsmallK n))
     (fun n => by rw [haE n, hTe n]; exact hclockK n) hX ha₀
-    (fun n => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n) (hpinK n)) q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm D T hD hT
     (hwin.mono fun n h => by rw [haE n, hsE n]; exact h)
     (hlate.mono fun n h => by rw [hsE n]; exact h) hscal
@@ -269,10 +269,10 @@ theorem hdist_Kdata_pointwise_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
         (by rw [← hsE n]; exact hwe))
     (hT₀.mono fun n h => by rw [hsE n]; exact h)
   filter_upwards [hdistE] with n hn
-  exact (K n).hdist_of_eventPrefix_C11G2 (j n) (hjt n) (htj n) (haT n) (hsT n) (has n)
+  exact (K n).hdist_of_eventPrefix (j n) (hjt n) (htj n) (haT n) (hsT n) (has n)
     (seedTrace n) (haTe n) (hsTe n) (hasE n) (seedE n) (hsE n) (haE n) (hyE n) (hseed n) hn
 
-theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem hdist_Kdata_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ),
@@ -294,10 +294,10 @@ theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ �
       (∀ n, HEq (yE n) (y n)) → (∀ n, HEq (pe n) (pT n)) →
       (∀ n (m : Fin ((Hs n).eventCount + 1)) (h1 : (Hs n).activeStage (aE n) ≤ m)
         (h2 : m ≤ (Hs n).activeStage (Te n))
-        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m)
-        (h2' : (K n).eIdx_C11G2 (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
+        (h1' : (Kh n).activeStage (aSeed n) ≤ (K n).eIdx (j n) (hjt n) (htj n) m)
+        (h2' : (K n).eIdx (j n) (hjt n) (htj n) m ≤ (Kh n).activeStage (Tn n)),
         (seedE n).point m h1 h2 =
-          (seedTrace n).point ((K n).eIdx_C11G2 (j n) (hjt n) (htj n) m) h1' h2') →
+          (seedTrace n).point ((K n).eIdx (j n) (hjt n) (htj n) m) h1' h2') →
       (∀ᶠ n in atTop, 0 < R n) → Tendsto L atTop atTop →
       (∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) (r n)) →
       (∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2) →
@@ -358,7 +358,7 @@ theorem hdist_Kdata_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ �
                 ((seedTrace n).point ((Kh n).activeStage (σ n))
                   ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hB⟩ := hdist_Kdata_pointwise_eventPrefix_C11G2.{u} ℓ₀ hℓ₀
+  obtain ⟨ε₀, hε₀, hB⟩ := hdist_Kdata_pointwise_eventPrefix.{u} ℓ₀ hℓ₀
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Hs Kh σ y R r L Tn aSeed haT hsT has pT seedTrace Te aE sE haTe hsTe hasE
     pe yE seedE hsE haE hTe hyE hpE hseed hR hL hsmallK hclockK hX a₀ ha₀ hpinK q T₀ recordsK hcanK

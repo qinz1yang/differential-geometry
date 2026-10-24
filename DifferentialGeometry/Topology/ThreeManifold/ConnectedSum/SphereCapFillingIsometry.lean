@@ -637,7 +637,7 @@ end DifferentialGeometry.Topology
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology.Manifold
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 open DifferentialGeometry.Topology.SphereUnitFilling (E3)
 
 theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
@@ -774,7 +774,7 @@ end DifferentialGeometry.Topology.SphereUnitFilling
 
 namespace DifferentialGeometry.Topology
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 
 noncomputable def orientedBallChartOfPullbackSmoothOrientation
     (A : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3) (P : SphereUnitFilling.S3)
@@ -796,7 +796,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 open DifferentialGeometry.Topology.SphereUnitFilling (E3)
 
 noncomputable def compPartialDiffeomorph
@@ -902,7 +902,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 
 universe u
 
@@ -910,7 +910,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open _root_.OrientationAssembly
+open ThreeManifold.ConnectedSum.SeamOrientation
 
 universe u
 

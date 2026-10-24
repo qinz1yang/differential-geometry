@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.VectorField.Basic
+import DifferentialGeometry.Geometry.Bundle.VectorField.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
 import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 
@@ -252,7 +252,7 @@ theorem scaled_harmonic_map_flow_target_gauge
       -((transportScalar (I := I) r Φ •
           (deTurckVF (I := I) (Diffeomorph.pullbackMetric g Φ.symm) h :
             VectorField (I := I) (M := M))) (Φ x)) := by
-  rw [tension_eq_DT]
+  rw [tension_eq]
   change r x •
       (-(deTurckVF (I := I) (Diffeomorph.pullbackMetric g Φ.symm) h :
         VectorField (I := I) (M := M)) (Φ x)) =

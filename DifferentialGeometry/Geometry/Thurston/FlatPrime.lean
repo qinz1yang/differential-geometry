@@ -173,11 +173,6 @@ theorem isIrreducible_of_isCoveringMap_of_diffeomorph (P : ConnectedClosedOrient
   intro z
   exact (ψ.symm.isLocalDiffeomorph z).comp (𝓡 3) P.Carrier (hlocal (ψ.symm z))
 
-theorem isPrime_of_isCoveringMap (P : ConnectedClosedOrientedManifold.{u} 3)
-    {p : E3 → P.Carrier} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
-    (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) : IsPrime P :=
-  isPrime_of_isIrreducible P (isIrreducible_of_isCoveringMap P hp hsurj hlocal)
-
 open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
@@ -218,10 +213,5 @@ theorem isIrreducible_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
     IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_euclidean P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
-
-theorem flatStructurePrime :
-    ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-      ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .euclidean → IsPrime P :=
-  fun P g hg => isPrime_of_isIrreducible P (isIrreducible_of_euclidean P g hg)
 
 end DifferentialGeometry.Topology.ThreeManifold

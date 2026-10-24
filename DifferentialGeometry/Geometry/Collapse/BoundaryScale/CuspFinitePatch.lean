@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

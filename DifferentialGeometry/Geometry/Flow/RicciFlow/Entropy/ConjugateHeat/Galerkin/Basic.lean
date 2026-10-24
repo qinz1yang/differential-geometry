@@ -259,7 +259,7 @@ noncomputable def scalarGalerkinPert
     (T : D.RegularTime) (t : Real) :
     TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
-  lapDiffA20 (I := I) (M := M) S.family.metric T t +
+  lapDiff (I := I) (M := M) S.family.metric T t +
     (conjA1 (I := I) (M := M) S T t).comp
       (tensorHsInclusion (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
@@ -273,7 +273,7 @@ theorem galerkinPert_fin_of
       tensorHsZeroEquivL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-          (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+          (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
         lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
           (S.family.metric ((T : Real) - s)) v) :
     let q := S.family.metric (T : Real)
@@ -312,7 +312,7 @@ theorem galerkinPert_fin_of
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
       (I := I) (M := M) v0 hv0
   have hA2 :
-      (lapDiffA20 (I := I) (M := M) S.family.metric T s v2).coeff i =
+      (lapDiff (I := I) (M := M) S.family.metric T s v2).coeff i =
         tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2
             (scalarLapDiffCc (I := I) q
@@ -343,7 +343,7 @@ theorem galerkinPert_fin_of
     rw [scalarPotCore_apply]
     rw [scalarGalerkinRepr_eq (I := I) (M := M) q F c 1 0]
   change
-    (lapDiffA20 (I := I) (M := M) S.family.metric T s v2).coeff i +
+    (lapDiff (I := I) (M := M) S.family.metric T s v2).coeff i +
       ((conjA1 (I := I) (M := M) S T s).comp
         (tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0)
@@ -505,7 +505,7 @@ theorem scalarGalerkinField_norm_le
     (T : D.RegularTime)
     (F : Finset (TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0)) (t : Real) (C : NNReal)
-    (hLap : ‖lapDiffA20 (I := I) (M := M) S.family.metric T t‖ ≤ 1)
+    (hLap : ‖lapDiff (I := I) (M := M) S.family.metric T t‖ ≤ 1)
     (hPot : ‖conjA1 (I := I) (M := M) S T t‖ ≤ (C : Real))
     (w : EuclideanSpace Real {i // i ∈ F}) :
     ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ ≤
@@ -532,7 +532,7 @@ theorem scalarGalerkinField_norm_le
   let Lap :
       TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
-    lapDiffA20 (I := I) (M := M) S.family.metric T t
+    lapDiff (I := I) (M := M) S.family.metric T t
   let Pot :
       TensorHs (I := I) (M := M) q 0 0 1 →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
@@ -859,7 +859,7 @@ theorem exists_scalar_galerkin_solution
       (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t)
       (Set.Icc (0 : Real) tau) := by
     change ContinuousOn
-      ((fun t : Real => lapDiffA20 (I := I) (M := M) S.family.metric T t) +
+      ((fun t : Real => lapDiff (I := I) (M := M) S.family.metric T t) +
         fun t => conjA1 (I := I) (M := M) S T t |>.comp Inc)
       (Set.Icc (0 : Real) tau)
     exact (hcont2.mono hIcc2).add hPot

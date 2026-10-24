@@ -10,6 +10,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeConsequences
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 noncomputable section
@@ -82,7 +86,6 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
       exact ⟨hq, hW⟩
   rw [heq]
   exact hU.inter hbase
-
 
 theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1)
@@ -565,7 +568,6 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
   exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
     hkappa X hX hbase
-
 
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧

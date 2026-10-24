@@ -210,4 +210,14 @@ theorem isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn {f : E → F} {P : Set 
     (hK.symm ▸ hbij.injOn)
   rwa [hL, hK, hbij.image_eq] at h
 
+theorem isPLBall_image_of_isPiecewiseAffineOn_injOn {n : ℕ} {J : Set E} {q : E → F}
+    (hJ : IsPLBall n J) (hq : IsPiecewiseAffineOn q J) (hinj : InjOn q J) :
+    IsPLBall n (q '' J) := by
+  classical
+  obtain ⟨K, hKfin, rfl⟩ := hJ.isPolyhedron.exists_simplicialComplex
+  let _ : Finite K.faces := hKfin.to_subtype
+  obtain ⟨L, -, hL, hqL⟩ := exists_isPLHomeomorphOn_image K hq hinj
+  rw [← hL]
+  exact hJ.of_isPLHomeomorphOn hqL
+
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -55,7 +55,7 @@ theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀
       ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
       ← Real.sqrt_mul (inv_nonneg.mpr d.scalar_pos.le), inv_mul_cancel₀ d.scalar_pos.ne',
-      Real.sqrt_one, ENNReal.ofReal_one]
+      Real.sqrt_one, _root_.ENNReal.ofReal_one]
   calc riemannianEDistOf (d.positiveSideCollapseMetric hA hAB)
         (d.positiveSideCollapseMap hA hAB p) (d.positiveSideCollapseMap hA hAB q)
       = ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) *

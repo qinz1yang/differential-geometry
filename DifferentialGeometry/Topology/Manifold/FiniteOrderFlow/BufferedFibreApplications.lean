@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [BoundarylessManifold I M] [SigmaCompactSpace M]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
-theorem lfr03_exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
+theorem exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
     {F : ℝ × M → E'} (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
     (c : E')
     (htrans : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, F (t, x) = c →
@@ -53,7 +53,7 @@ theorem lfr03_exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
     rw [he]
     exact htrans t ht x ((hmem _).1 hx)
   obtain ⟨K, Φ, hK, hKN, hΦ, h0, hoff, himg, -, h1, -⟩ :=
-    lfr03_exists_isotopy_fibre (G := E') (φ := fun y => y - c) (β := fun _ => (1 : ℝ))
+    exists_isotopy_fibre (G := E') (φ := fun y => y - c) (β := fun _ => (1 : ℝ))
       (X := {y : E' | y - c = 0 ∧ (0 : ℝ) ≤ 1}) (Xb := {y : E' | y - c = 0 ∧ (1 : ℝ) = 0})
       hr hF (contDiff_id.sub contDiff_const) contDiff_const rfl rfl htrans'
       (fun _ _ _ hx => absurd hx.2 one_ne_zero) hQ
@@ -112,7 +112,7 @@ theorem exists_smooth_isotopy_sublevel_interval :
     rw [smul_eq_mul, div_mul_cancel₀]
     simpa using hx0
   obtain ⟨Φ, hΦ, h0, hK, -, -, h1, h1b⟩ :=
-    lc82_exists_smooth_isotopy_fibre (I := 𝓘(ℝ, ℝ)) (M := ℝ) (G := Fin 0 → ℝ)
+    exists_smooth_isotopy_fibre (I := 𝓘(ℝ, ℝ)) (M := ℝ) (G := Fin 0 → ℝ)
       (F := fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2)
       (φ := fun _ : ℝ => (0 : Fin 0 → ℝ)) (β := id)
       contMDiff_one_add_fst_sub_snd_sq.contMDiffOn contDiff_const contDiff_id rfl rfl htrans htransb

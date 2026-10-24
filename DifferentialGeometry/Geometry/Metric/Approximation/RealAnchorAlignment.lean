@@ -46,15 +46,13 @@ theorem exists_sign_of_real_anchor_alignment {f : ℝ → ℝ} {a δ : ℝ} (ha 
     rcases le_or_gt 0 (F v) with hF | hF <;> rcases le_or_gt 0 v with hv0 | hv0
     · rw [abs_of_nonneg hF, abs_of_nonneg hv0] at hFv
       rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2]
-    ·
-      rw [abs_of_nonneg hF, abs_of_neg hv0] at hFv
+    · rw [abs_of_nonneg hF, abs_of_neg hv0] at hFv
       have hva' : -a ≤ v := (abs_le.mp hv).1
       have hd : |F v - F a| ≤ a + v + 2 * δ := by
         rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2, hFa'.1, hFa'.2]
       have hsmall : -v ≤ 3 / 2 * δ := by linarith [hFva.1]
       rw [abs_le]; constructor <;> linarith [hFv.1, hFv.2]
-    ·
-      rw [abs_of_neg hF, abs_of_nonneg hv0] at hFv
+    · rw [abs_of_neg hF, abs_of_nonneg hv0] at hFv
       have hd : |F v - F a| = F a - F v := by rw [abs_of_neg (by linarith)]; ring
       rw [hd] at hFva
       have hsmall : v ≤ 3 / 2 * δ := by linarith [hFva.2, hFa'.1]

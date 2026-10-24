@@ -36,7 +36,7 @@ theorem contDiffOn_orbit_composition
   exact hcomp.congr (by intro q hq; rfl)
 
 omit [CompleteSpace E] in
-theorem contDiffOn_timePiece_CLM
+theorem contDiffOn_timePiece
     {k : ℕ∞} {U : Set (E × ℝ)}
     (hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ U) :
@@ -130,7 +130,7 @@ theorem contDiffOn_timePieceFn
     (hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ U) :
     ContDiffOn ℝ k (timePieceFn f Φ) U :=
-  contDiffOn_timePiece_CLM hf_Ck hΦ_Ck
+  contDiffOn_timePiece hf_Ck hΦ_Ck
 
 omit [CompleteSpace E] in
 theorem contDiffOn_succ_of_contDiffOn_fderiv

@@ -44,7 +44,7 @@ noncomputable def conjA2MR
     TensorHs (I := I) (M := M) (S.family.metric (T : Real))
         0 0 ((0 : Real) + 2) →L[Real]
       TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
-  (lapDiffA20 (I := I) (M := M) S.family.metric T t).comp
+  (lapDiff (I := I) (M := M) S.family.metric T t).comp
     (tensorHsInclusion (I := I) (M := M)
       (g := S.family.metric (T : Real)) (r := 0) (s := 0)
       (show (2 : Real) ≤ 0 + 2 by norm_num))
@@ -110,7 +110,7 @@ theorem exists_conjugate_heat_coefficient_control
               tensorHsZeroEquivL2 (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
                   (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-                (lapDiffA20 (I := I) (M := M) S.family.metric T s u)) ∈
+                (lapDiff (I := I) (M := M) S.family.metric T s u)) ∈
             closure
               (Set.range fun
                 v : ScalarH2Core (I := I) (M := M)
@@ -244,7 +244,7 @@ theorem exists_strong_conjugate_heat_solution
                 tensorHsZeroEquivL2 (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) q 0 0)
-                  (lapDiffA20 (I := I) (M := M) S.family.metric T s w)) ∈
+                  (lapDiff (I := I) (M := M) S.family.metric T s w)) ∈
               closure
                 (Set.range fun v : ScalarH2Core (I := I) (M := M) q =>
                   ((v.1 : TensorHs (I := I) (M := M) q 0 0 2),
@@ -474,9 +474,9 @@ theorem conj_weak_ae
     · have hres :
           u.deriv t - tensorScaleLaplacian (I := I) (M := M) 0 (U2 t) -
               conjA1MR (I := I) (M := M) S T t (U1 t) =
-            lapDiffA20 (I := I) (M := M) S.family.metric T t V2 := by
+            lapDiff (I := I) (M := M) S.family.metric T t V2 := by
         rw [htdu]
-        change _ + (lapDiffA20 (I := I) (M := M) S.family.metric T t V2 + _) -
+        change _ + (lapDiff (I := I) (M := M) S.family.metric T t V2 + _) -
             _ - _ = _
         abel
       rw [hres]

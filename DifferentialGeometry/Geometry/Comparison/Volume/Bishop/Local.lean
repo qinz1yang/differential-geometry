@@ -178,7 +178,7 @@ theorem exists_ball_ratio
     simpa only [e] using
       hrρ.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have hrsource : ball (0 : E) r ⊆ Ψ.source := by
-    simpa only [Ψ] using (Metric.ball_subset_ball hrs.le).trans hsource
+    simpa only [Ψ] using (_root_.Metric.ball_subset_ball hrs.le).trans hsource
   have hdens (z : E) (hz : z ∈ ball (0 : E) r) :
       (1 - ε) * f 0 ≤ f z ∧ f z ≤ (1 + ε) * f 0 := by
     have hzδ : dist z (0 : E) < δ :=

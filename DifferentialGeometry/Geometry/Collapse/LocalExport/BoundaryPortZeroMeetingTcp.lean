@@ -60,6 +60,6 @@ theorem tcp01_zero_lc73_inputs_ZERO_BAUGP
       linarith only [hΔ, hT]
     have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hΔ, hLΛ]
     linarith only [hq, hΛ1]
-  exact zero_lc73_inputs_ZERO_BAUGP P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
+  exact zero_meeting_shell_inputs P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
 
 end DifferentialGeometry.Geometry.Collapse

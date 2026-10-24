@@ -13,7 +13,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_triangle_subcomplex_with_rim
     (K : Geometry.SimplicialComplex ℝ E3)
-    (s : Section34CompactSimplexIndex K 3) :
+    (s : CompactSimplexIndex K 3) :
     ∃ F : Geometry.SimplicialComplex ℝ E3,
       F.faces.Finite ∧ F.faces ⊆ K.faces ∧
       IsPLBall 2 F.space ∧

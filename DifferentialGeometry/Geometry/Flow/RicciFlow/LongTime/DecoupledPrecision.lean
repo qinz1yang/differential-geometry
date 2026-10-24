@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessDecoupledP6P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace ObservedHistory
 
 universe u
 
-theorem false_of_rerun_decoupled_P6P :
+theorem false_of_rerun_decoupled :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ηout : ℝ, 0 < ηout → ηout < 1 / 11 →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {εsel C1' C2' : ℝ} {Ctime' : ℝ≥0}, ηout ≤ εsel → εsel < 1 / 11 →
       C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' → ∀ εin : ℝ, 0 < εin → εin ≤ epsW →
@@ -92,7 +93,7 @@ theorem false_of_rerun_decoupled_P6P :
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ^ 2) →
       (∀ n, ¬ (H n).HasSpatialCanonicalTimeControl εsel C1' C2' Ctime' (t n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := ancientWitness_decoupled_P6P.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := ancientWitness_decoupled.{u}
   refine ⟨epsW, hepsW, fun ηout hηout hsmall => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ηout hηout hsmall
   refine ⟨C, hC, fun {εsel C1' C2' Ctime'} hηs hss hC1 hC2 hCt εin hεin hεW => ?_⟩
@@ -100,7 +101,7 @@ theorem false_of_rerun_decoupled_P6P :
     C1s C2s Cs Cq Ctime qs qcan hqs hqcan hwit hderiv hsel
   obtain ⟨-, ψ, hψ, hev⟩ := hB' εin hεin hεW H t y R hR hscal hRlim htraced hr₀ hw hseed hκ ρnc
     hradii hkappa hPhi hpinch hqs hqcan hwit hderiv
-  exact false_of_not_good_of_eventually_good_decoupled_P6P hηs hss hC1 hC2 hCt H t y hsel
+  exact false_of_not_good_of_eventually_good_decoupled hηs hss hC1 hC2 hCt H t y hsel
     ⟨ψ, hψ, hev⟩
 
 end ObservedHistory

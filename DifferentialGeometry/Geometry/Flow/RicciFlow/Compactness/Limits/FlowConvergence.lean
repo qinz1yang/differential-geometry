@@ -45,7 +45,7 @@ def pointedCGHMapsOfManifold
   base_mem := rmaps.base_mem
   basepoint_map := rmaps.basepoint_map
 
-def cghMapsOfHL0
+def cghMapsOf
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (mc : MetricCompactLimit (I := I) (X.atZero (I := I)))
     (L : PointedFlowData.{u, uE, uH} (I := I) X.D)
@@ -63,7 +63,6 @@ structure SmoothFlowLimitAlongMetricSubsequence
   scalar : ScalarPullbackTendsto (I := I) maps
   ricci : RicciPullbackTendsto (I := I) maps
   ricciNorm : RicNormPullback (I := I) maps
-
   source_sigmaCompact : forall k : Nat,
     letI : TopologicalSpace (L.atTime 0).M := L.topology
     IsSigmaCompact (maps.source k)
@@ -76,7 +75,6 @@ structure SmoothFlowLimitAlongMetricSubsequence
     letI : ChartedSpace H (SourceDomain (I := I) maps k) := sourceDomCharted (I := I) maps k
     letI : IsManifold I ∞ (SourceDomain (I := I) maps k) := sourceDomSmooth (I := I) maps k
     Real -> SmoothRiemannianMetric I (SourceDomain (I := I) maps k)
-
   convergence : forall K : Set (L.atTime 0).M,
     forall _hK : letI : TopologicalSpace (L.atTime 0).M := L.topology; IsCompact K,
     forall p : Nat,

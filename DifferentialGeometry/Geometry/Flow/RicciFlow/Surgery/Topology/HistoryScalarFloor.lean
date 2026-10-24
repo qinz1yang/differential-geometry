@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
 
 set_option autoImplicit false
 
@@ -20,20 +22,33 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
     (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.base.metric a) x)
     {t : ℝ} (ht : t ∈ Ico a s) (x : P.Carrier) :
     -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
-  have hb := scalarLowerBarrier_le_on_slab (D := D.timeShift a) (a := 0) (s := s - a) le_rfl hc
-    (S.timeShift a) (isSolutionOn_timeShift hS a)
-    (fun u hu => hcarrier ⟨by linarith [hu.1], by linarith [hu.2]⟩)
-    (fun u hu => hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
+  have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
+    simp [ThreeSpace]
+  have hb := DifferentialGeometry.PDE.RicciFlow.scalar_ge_of_initial_scalar_ge_on_Ico
+    (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
+    (S := S.timeShift a) (isSolutionOn_timeShift hS a) (T := s - a) (c := c) hc
+    (by
+      intro u hu
+      exact hcarrier ⟨by linarith [hu.1], by linarith [hu.2]⟩)
+    (by
+      intro u hu
+      exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun y => by
-      change -3 / (2 * (0 + c)) ≤ metricScalarAt (S.base.metric (0 + a)) y
-      rw [zero_add, zero_add]
-      exact hinit y)
-    (t := t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
-  change -3 / (2 * (t - a + c)) ≤ metricScalarAt (S.base.metric (t - a + a)) x at hb
+      change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
+        metricScalarAt (S.base.metric (0 + a)) y
+      rw [zero_add]
+      have h := hinit y
+      rw [neg_div] at h
+      simpa only [hfr] using h)
+    (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
+  change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
+    metricScalarAt (S.base.metric (t - a + a)) x at hb
   rw [sub_add_cancel] at hb
-  have hd : 3 / (2 * (t - a + c)) ≤ 3 / (2 * c) :=
-    div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith [ht.1])
-  rw [neg_div] at hb ⊢
+  have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
+    rw [neg_le_neg_iff]
+    exact div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith [ht.1])
+  rw [hfr] at hb
+  rw [neg_div]
   linarith
 
 theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
@@ -44,24 +59,35 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
     (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.base.metric a) x)
     {t : ℝ} (ht : t ∈ Icc a s) (x : P.Carrier) :
     -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
-  have hIco : ∀ u ∈ Ico a s, -3 / (2 * c) ≤ metricScalarAt (S.base.metric u) x := fun u hu =>
-    scalar_ge_of_initial_scalar_ge_on_slab hc S hS (Ico_subset_Icc_self.trans hcarrier) hregD
-      hinit hu x
-  rcases eq_or_lt_of_le ht.2 with hts | hts
-  · have hcont : ContinuousOn (fun u : ℝ => S.scalar u x) (Icc a s) := by
-      have h := hS.scalarCont.comp (continuous_id.prodMk continuous_const).continuousOn
-        (fun u hu => ⟨hcarrier hu, mem_univ x⟩)
-      exact h
-    have hclosure : closure (Ioo a s) = Icc a s := closure_Ioo has.ne
-    have hmem : s ∈ closure (Ioo a s) := by
-      rw [hclosure]
-      exact ⟨has.le, le_rfl⟩
-    have hs := le_on_closure (f := fun _ : ℝ => -3 / (2 * c)) (g := fun u => S.scalar u x)
-      (fun u hu => hIco u ⟨hu.1.le, hu.2⟩)
-      (by rw [hclosure]; exact continuousOn_const) (by rw [hclosure]; exact hcont) hmem
-    rw [hts]
-    exact hs
-  · exact hIco t ⟨ht.1, hts⟩
+  have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
+    simp [ThreeSpace]
+  have hb := DifferentialGeometry.PDE.RicciFlow.scalar_ge_of_initial_scalar_ge
+    (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
+    (S := S.timeShift a) (isSolutionOn_timeShift hS a)
+    (T := s - a) (c := c) (by linarith) hc
+    (by
+      intro u hu
+      exact hcarrier ⟨by linarith [hu.1], by linarith [hu.2]⟩)
+    (by
+      intro u hu
+      exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
+    (fun y => by
+      change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
+        metricScalarAt (S.base.metric (0 + a)) y
+      rw [zero_add]
+      have h := hinit y
+      rw [neg_div] at h
+      simpa only [hfr] using h)
+    (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
+  change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
+    metricScalarAt (S.base.metric (t - a + a)) x at hb
+  rw [sub_add_cancel] at hb
+  have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
+    rw [neg_le_neg_iff]
+    exact div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith [ht.1])
+  rw [hfr] at hb
+  rw [neg_div]
+  linarith
 
 namespace ObservedHistory
 

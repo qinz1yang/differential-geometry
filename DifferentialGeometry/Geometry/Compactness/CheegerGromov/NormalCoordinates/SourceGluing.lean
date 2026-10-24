@@ -61,7 +61,7 @@ private theorem core_subset_source (i : ι) :
     Metric.ball (0 : E) (ρ / 10) ⊆ (c i).hom.toOpenPartialHomeomorph.source := by
   change Metric.ball (0 : E) (ρ / 10) ⊆ (c i).hom.source
   rw [(c i).source_eq]
-  exact Metric.ball_subset_ball (by linarith)
+  exact _root_.Metric.ball_subset_ball (by linarith)
 
 include hρ hnear in
 private theorem core_images_disjoint (i j : ι) (hij : near i j = false) :

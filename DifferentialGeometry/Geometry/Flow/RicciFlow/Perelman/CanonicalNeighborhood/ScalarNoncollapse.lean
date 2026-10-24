@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
 import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 noncomputable section
 
 open Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry.Integral.Measure

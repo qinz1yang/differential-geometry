@@ -12,31 +12,31 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsSEDA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsSEDA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothSEDA_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothSEDA : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}}
 
-theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
+theorem EdgeComponentModels.exists_slabPolarEndDisk {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (hV : IsOpen V) (φ : P.Base → ℝ),
       (∀ t, φ (M.intervalBase i t) = t) ∧
       let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
-        (M := W.pieceInterior (edgeSlab_GRIM P V hV))
-      ∃ δ : ℝ, 0 < δ ∧ ∃ D : ClosedCell 2 → W.pieceInterior (edgeSlab_GRIM P V hV),
+        (M := W.pieceInterior (edgeSlab P V hV))
+      ∃ δ : ℝ, 0 < δ ∧ ∃ D : ClosedCell 2 → W.pieceInterior (edgeSlab P V hV),
         ContMDiff (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ D ∧ Injective D ∧
         (∀ w, Injective (mfderiv (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) D w)) ∧
         (∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ →
-          P.height (edgeSlabIncl_GRIM P V hV (D w)) =
+          P.height (edgeSlabIncl P V hV (D w)) =
             P.level + (‖(w : EuclideanSpace ℝ (Fin 2))‖ - 1)) ∧
-        ∀ w : ClosedCell 2, P.height (edgeSlabIncl_GRIM P V hV (D w)) = P.level →
+        ∀ w : ClosedCell 2, P.height (edgeSlabIncl P V hV (D w)) = P.level →
           ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-  obtain ⟨V, φ, ε, h⟩ := M.exists_intervalBase_twoSidedCoordinate_GRIM i
+  obtain ⟨V, φ, ε, h⟩ := M.exists_intervalBase_twoSidedCoordinate i
   have hV := h.1
   have hrange := h.2.2.1
   have hφ := h.2.2.2.1
@@ -46,7 +46,7 @@ theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
   refine ⟨V, hV, φ, hφβ, ?_⟩
   intro _
   obtain ⟨δ, hδ0, -, D, h₂⟩ :=
-    edgeSlab_polarEndDisk_GRIM M i hV hφ hφs hφinj hφβ hrange one_pos (by norm_num : (0 : ℝ) < 1 / 2)
+    edgeSlab_polarEndDisk M i hV hφ hφs hφinj hφβ hrange one_pos (by norm_num : (0 : ℝ) < 1 / 2)
       (by norm_num)
   have hD := h₂.1
   have hDinj := h₂.2.1
@@ -56,4 +56,4 @@ theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
   refine ⟨δ, hδ0, D, hD, hDinj, hDimm, fun w hw => ?_, hrim⟩
   rw [hpol w hw, one_mul]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

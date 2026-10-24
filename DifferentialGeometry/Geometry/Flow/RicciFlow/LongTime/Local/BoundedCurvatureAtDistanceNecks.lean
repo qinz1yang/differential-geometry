@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,7 @@ private local instance (A : P.ClosedSlab a b) :
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen.isOpen)
 
-theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_P6L (A : P.ClosedSlab a b)
+theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointwise_witness (A : P.ClosedSlab a b)
     {eps C1 C2 alpha Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤ alpha)
     {γ : ℝ → (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen} {l t r : ℝ}

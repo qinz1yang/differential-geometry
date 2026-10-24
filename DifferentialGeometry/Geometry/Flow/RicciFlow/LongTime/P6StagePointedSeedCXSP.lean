@@ -63,9 +63,10 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -98,7 +99,7 @@ variable (P : ℕ → OrientedThreeStage.{u}) (g : ∀ i, (P i).Metric)
   (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
 
 include M hcanonical in
-theorem eventually_stage_pointed_seed_distance_CXSP
+theorem eventually_stage_pointed_seed_distance
     (p : ∀ i, (P i).Carrier) (r : ℕ → ℝ) (hr : ∀ i, 0 < r i)
     {Hbase dAnchor rho : ℝ} (hHbase : 0 < Hbase) (hdAnchor : 0 ≤ dAnchor)
     (hscale : ∀ i, Qbase i = Hbase * ((r i) ^ 2)⁻¹)
@@ -119,12 +120,12 @@ theorem eventually_stage_pointed_seed_distance_CXSP
   rw [hx0] at hn
   have hball : F.map n z ∈ riemannianClosedBallOf
       (scaleMetric (Qbase (f n)) (hQbase (f n)) (g (f n))) (anchor (f n)) rho := hn.le
-  rw [scaled_seed_closedBall_eq_CXSP (g (f n)) (anchor (f n)) (hQbase (f n)) rho,
+  rw [scaled_seed_closedBall_eq (g (f n)) (anchor (f n)) (hQbase (f n)) rho,
     hscale (f n)] at hball
-  exact seed_closedBall_distance_CXSP (g (f n)) hHbase (hr (f n)) hrho.le hdAnchor
+  exact seed_closedBall_distance (g (f n)) hHbase (hr (f n)) hrho.le hdAnchor
     le_rfl (hanchor (f n)) _ hball
 
-theorem stage_primary_ball_subset_seed_CXSP
+theorem stage_primary_ball_subset_seed
     (p : ∀ i, (P i).Carrier) (r : ℕ → ℝ) (hr : ∀ i, 0 < r i)
     {Hbase dAnchor Rad Afac : ℝ} (hHbase : 0 < Hbase)
     (hdAnchor : 0 ≤ dAnchor) (hRad : 0 ≤ Rad)
@@ -138,8 +139,8 @@ theorem stage_primary_ball_subset_seed_CXSP
   change riemannianEDistOf _ _ _ < ENNReal.ofReal Rad at hz
   have hball : z ∈ riemannianClosedBallOf
       (scaleMetric (Qbase i) (hQbase i) (g i)) (anchor i) Rad := hz.le
-  rw [scaled_seed_closedBall_eq_CXSP (g i) (anchor i) (hQbase i) Rad, hscale i] at hball
-  have hb := seed_closedBall_distance_CXSP (g i) hHbase (hr i) hRad hdAnchor
+  rw [scaled_seed_closedBall_eq (g i) (anchor i) (hQbase i) Rad, hscale i] at hball
+  have hb := seed_closedBall_distance (g i) hHbase (hr i) hRad hdAnchor
     le_rfl (hanchor i) z hball
   have hA : 0 < Afac :=
     (add_nonneg hdAnchor (div_nonneg hRad (Real.sqrt_nonneg _))).trans_lt hroom
@@ -147,7 +148,7 @@ theorem stage_primary_ball_subset_seed_CXSP
     (mul_lt_mul_of_pos_right hroom (hr i)))
 
 include M hcanonical in
-theorem eventually_stage_pointed_auxiliary_scalar_band_CXSP
+theorem eventually_stage_pointed_auxiliary_scalar_band
     (χ : ℝ) (hχ : 0 < χ) (z : Pl.M) :
     ∀ᶠ n in atTop,
       let Qaux := Qbase (f n) / χ
@@ -161,7 +162,7 @@ theorem eventually_stage_pointed_auxiliary_scalar_band_CXSP
   change |metricScalarAt (scaleMetric (Qbase (f n)) (hQbase (f n)) (g (f n)))
     (F.map n z) - metricScalarAt Pl.metric z| < 1 / χ at herr
   rw [Geometry.Curvature.metricScalarAt_scaleMetric] at herr
-  apply auxiliary_scalar_band_CXSP hχ (div_pos (hQbase (f n)) hχ)
+  apply auxiliary_scalar_band hχ (div_pos (hQbase (f n)) hχ)
   rw [mul_div_cancel₀ _ hχ.ne']
   simpa only [div_eq_mul_inv, mul_comm] using herr
 

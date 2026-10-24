@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HIPropagationResidueP6HP2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 
 set_option autoImplicit false
 
@@ -18,7 +21,7 @@ universe u
 
 open ObservedHistory
 
-theorem hpinch_core_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hpinch_core_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -27,26 +30,26 @@ theorem hpinch_core_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       Nonempty (∀ i, GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
     ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ)
-        (i' : Fin ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory.eventCount),
+        (i' : Fin ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.eventCount),
         Perelman.PhiAlmostNonnegative
-          (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory.event i').incoming.flow
-          (Ico (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory.time i'.castSucc)
-            (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory.time i'.succ) ∩
+          (((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.event i').incoming.flow
+          (Ico (((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.time i'.castSucc)
+            (((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.time i'.succ) ∩
             Ici (1 / 2)) phi) ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
-        (s : ℕ → ℝ) (G : ∀ k, (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).stage
-          (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)).IncomingSlab
-          (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) (s k)),
-        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) =
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).initialMetric
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) →
+        (s : ℕ → ℝ) (G : ∀ k, (((F.tower.history (ind k)).rescale (c k) (hc k)).stage
+          (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)).IncomingSlab
+          (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k)),
+        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) =
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).initialMetric
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) →
         ∀ k, Perelman.PhiAlmostNonnegative (G k).flow
-          (Ico (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) (s k) ∩
+          (Ico (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k) ∩
             Ici (1 / 2)) phi) := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_rescaled_late_P6HP2.{u} (T₁ := 1 / 2) (by norm_num)
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_rescaled_late.{u} (T₁ := 1 / 2) (by norm_num)
   choose a₀ ha₀ hHI using hinit
   choose pF hpF using hrecT
   have recordsF : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i (pF n) :=
@@ -58,7 +61,7 @@ theorem hpinch_core_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨Phi, hPhi, fun ind c hc k i' => (hK ind c hc).1 k i',
     fun ind c hc s G hG k => (hK ind c hc).2 s G hG k⟩
 
-theorem hpinch_slot_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hpinch_slot_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -68,7 +71,7 @@ theorem hpinch_slot_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -104,29 +107,30 @@ theorem hpinch_slot_of_HIProp_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
           Perelman.PhiAlmostNonnegative ((Kh k).event i').incoming.flow
             (Ico ((Kh k).time i'.castSucc) ((Kh k).time i'.succ) ∩ Ici (1 / 2)) phi) ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
-        (s : ℕ → ℝ) (G : ∀ k, (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).stage
-          (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)).IncomingSlab
-          (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) (s k)),
-        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) =
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).initialMetric
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) →
+        (s : ℕ → ℝ) (G : ∀ k, (((F.tower.history (ind k)).rescale (c k) (hc k)).stage
+          (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)).IncomingSlab
+          (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k)),
+        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) =
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).initialMetric
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) →
         ∀ k, Perelman.PhiAlmostNonnegative (G k).flow
-          (Ico (((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).time
-            (Fin.last ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).eventCount)) (s k) ∩
+          (Ico (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+            (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k) ∩
             Ici (1 / 2)) phi) := by
-  obtain ⟨Phi, hPhi, hev, hfin⟩ := hpinch_core_of_HIProp_P6HP2 F hinit hrecT
+  obtain ⟨Phi, hPhi, hev, hfin⟩ := hpinch_core_of_HIProp F hinit hrecT
   refine ⟨Phi, hPhi, ?_, hfin⟩
   intro ind c hc
   intros
   exact Eventually.of_forall fun k i' => hev ind c hc k i'
 
-theorem hpinch_slot_threshold_P6HP2 {Kh : ObservedHistory.{u}} {phi : ℝ → ℝ}
+theorem hpinch_slot_threshold {Kh : ObservedHistory.{u}} {phi : ℝ → ℝ}
     (h : ∀ i' : Fin Kh.eventCount, Perelman.PhiAlmostNonnegative (Kh.event i').incoming.flow
       (Ico (Kh.time i'.castSucc) (Kh.time i'.succ) ∩ Ici (1 / 2)) phi) (T₀ : ℝ) :
     ∀ i' : Fin Kh.eventCount, Perelman.PhiAlmostNonnegative (Kh.event i').incoming.flow
       (Ico (Kh.time i'.castSucc) (Kh.time i'.succ) ∩ Ici (max T₀ (1 / 2))) phi :=
-  fun i' t ht => h i' t ⟨ht.1, (le_max_right T₀ (1 / 2)).trans ht.2⟩
+  fun i' => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (h i')
+    (inter_subset_inter_right _ (Ici_subset_Ici.mpr (le_max_right T₀ (1 / 2))))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

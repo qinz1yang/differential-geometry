@@ -154,7 +154,7 @@ theorem exists_arcPatternStraightening_with_ends {ι : Type*} (P : ι → Set (�
     linarith
   rw [hmin] at hcoreimg htip
   obtain ⟨Φ', N', Ω', τ', hN', hΩ', hΦ', hτ', hcore', hcoreimg', hB', hD', hZ', hBd',
-    hstart', htip'⟩ := exists_arcPatternStraightening_final P hP H hH hγc hγi hγD hγ1 hN hΩ hΦ hτ
+    hstart', htip'⟩ := exists_arcPatternStraightening_at_end P hP H hH hγc hγi hγD hγ1 hN hΩ hΦ hτ
     (hs₀.le.trans hs₀sb) hsb1
     hcore hcoreimg htip hB hD hZ hBd hV₁ hΩ₁ hψ₁ hψ₁B hψ₁D hψ₁Z hψ₁Bd hcov₁
   exact ⟨Φ', N', Ω', τ', hN', hΩ', hΦ', hτ', hcore', hcoreimg', hB', hD', hZ', hBd',

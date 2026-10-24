@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphereRows_wide :
     sphereRows (sphereLabelledTubesW sphereJunctions) = (spherePreparedW sphereJunctions).rows :=
@@ -132,7 +132,7 @@ theorem EdgeComponentsLink.component_endOfHandle_JOINT2 {W : CompactCarrier.{0}}
     {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
     (h : Fin H.handleCount) (b : Bool) :
     (L.endOfHandle h b).component = L.componentOfHandle h := by
-  refine ActualComponent.eq_of_mem (z := (L.endOfHandle h b).1)
+  refine Component.eq_of_mem (z := (L.endOfHandle h b).1)
     (mem_connectedComponentIn (P.frontier_cbase_subset (L.endOfHandle h b).2)) ?_
   change (M.endpointEquiv (L.handleEquiv h, b)).1 ∈ (M.componentEquiv (.inl (L.handleEquiv h))).1
   rw [M.endpointEquiv_apply, ← M.intervalBase_range]
@@ -264,4 +264,4 @@ theorem sphereProtectionLayer :
     (sphereSharedNear_off_edge.mono sphereSharedSeam_target_subset_closure_near
       (range_sphereHandle_subset_edgePiece h))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

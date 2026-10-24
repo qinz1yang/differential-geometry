@@ -13,7 +13,7 @@ section Pure
 
 variable {M : Type*}
 
-theorem landau_small_all_S67 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
+theorem landau_small_all (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
       (∀ x ∈ K j, d j r x ≤ α) → (∀ x ∈ K j, d (j + 2) r x ≤ β) →
@@ -27,7 +27,7 @@ theorem landau_small_all_S67 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR :
   have each : ∀ j ≤ N, ∃ e : ℝ, 0 < e ∧ ((∀ r ∈ R, ∀ x ∈ K 0, d 0 r x ≤ e * r) →
       ∀ x ∈ K j, ∀ r ∈ R, d j r x ≤ η * r) := by
     intro j hj
-    exact landau_small_S67 d R hR K hKm j hC hB (fun i hi => hstep i (by omega))
+    exact landau_small d R hR K hKm j hC hB (fun i hi => hstep i (by omega))
       (fun i hi => hcrude i (by omega)) η hη
   have comb : ∀ m ≤ N, ∃ e : ℝ, 0 < e ∧ ∀ j ≤ m, ((∀ r ∈ R, ∀ x ∈ K 0, d 0 r x ≤ e * r) →
       ∀ x ∈ K j, ∀ r ∈ R, d j r x ≤ η * r) := by
@@ -66,24 +66,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-theorem defectJet_small_all_orders_S67 {D : RealTimeInterval}
+theorem defectJet_small_all_orders {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (h : SmoothRiemannianMetric I M)
     (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r) (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ)
     {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
-      (∀ x ∈ K j, Real.sqrt (normSq0S h x (j + 2) (defectJet_S57 S h j r x)) ≤ α) →
-      (∀ x ∈ K j, Real.sqrt (normSq0S h x (j + 2 + 2) (defectJet_S57 S h (j + 2) r x)) ≤ β) →
+      (∀ x ∈ K j, Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)) ≤ α) →
+      (∀ x ∈ K j, Real.sqrt (normSq0S h x (j + 2 + 2) (defectJet S h (j + 2) r x)) ≤ β) →
       ∀ x ∈ K (j + 1),
-        Real.sqrt (normSq0S h x (j + 1 + 2) (defectJet_S57 S h (j + 1) r x)) ≤
+        Real.sqrt (normSq0S h x (j + 1 + 2) (defectJet S h (j + 1) r x)) ≤
           C * (Real.sqrt (α * β) + α))
     (hcrude : ∀ j ≤ N + 1, ∀ r ∈ R, ∀ x ∈ K 0,
-      Real.sqrt (normSq0S h x (j + 2) (defectJet_S57 S h j r x)) ≤ B * r)
+      Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)) ≤ B * r)
     (η : ℝ) (hη : 0 < η) :
     ∃ η₀ : ℝ, 0 < η₀ ∧
-      ((∀ r ∈ R, ∀ x ∈ K 0, Real.sqrt (normSq0S h x (0 + 2) (defectJet_S57 S h 0 r x)) ≤ η₀ * r) →
+      ((∀ r ∈ R, ∀ x ∈ K 0, Real.sqrt (normSq0S h x (0 + 2) (defectJet S h 0 r x)) ≤ η₀ * r) →
       ∀ j ≤ N, ∀ x ∈ K N, ∀ r ∈ R,
-        Real.sqrt (normSq0S h x (j + 2) (defectJet_S57 S h j r x)) ≤ η * r) :=
-  landau_small_all_S67 (fun j r x => Real.sqrt (normSq0S h x (j + 2) (defectJet_S57 S h j r x)))
+        Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)) ≤ η * r) :=
+  landau_small_all (fun j r x => Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)))
     R hR K hKm N hC hB hstep hcrude η hη
 
 end Concrete

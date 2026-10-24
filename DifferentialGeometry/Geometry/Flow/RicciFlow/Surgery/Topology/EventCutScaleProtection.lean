@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
 import DifferentialGeometry.Geometry.Neck.CapSeparation
 import DifferentialGeometry.Topology.RelativeOpenInterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Manifold Filter

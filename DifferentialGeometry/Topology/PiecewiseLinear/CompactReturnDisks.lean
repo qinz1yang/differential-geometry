@@ -14,17 +14,17 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_vertex_return_disk_avoiding_split_disks
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (s : Section34CompactSimplexIndex K 3) (w : Section34CompactVertexIndex K K')
-    (e₀ : Section34CompactEdgeIndex K K') {B : Set E3} {η : ℝ → E3}
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
+    (e₀ : CompactEdgeIndex K K') {B : Set E3} {η : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B) (hBP : B ⊆ fblBd s)
     (hBS : B ⊆ section34CompactVertexBallImage srcBd f₁ w)
     (hends : ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e₀)
@@ -36,7 +36,7 @@ theorem exists_vertex_return_disk_avoiding_split_disks
       D ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
         frontier (⋃ v, section34CompactVertexBallImage src f₁ v) ∧
       D ∩ section34CompactSplitDiskImage src f₁ e₀ = R ∧
-      ∀ e : Section34CompactEdgeIndex K K', e ≠ e₀ →
+      ∀ e : CompactEdgeIndex K K', e ≠ e₀ →
         Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
   classical
   have hf₁ := hgraph.2.1
@@ -47,7 +47,7 @@ theorem exists_vertex_return_disk_avoiding_split_disks
   have hηE : η 0 ∈ section34CompactSplitDiskImage src f₁ e₀ :=
     hE.boundary_subset (hends (by simp))
   have hwe₀ := hcut.subset_of_mem_splitDiskImage hf₁ hηE (hV.boundary_subset (hBS hη0))
-  have he₀s : Section34Incident e₀.1 s.1 := by
+  have he₀s : Incident e₀.1 s.1 := by
     by_contra he
     exact Set.disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s e₀ he)
       ((hinv.1 s).boundary_subset (hBP hη0)) hηE
@@ -101,7 +101,7 @@ theorem exists_vertex_return_disk_avoiding_split_disks
   have hJ₁ : B ∪ R₁ ⊆ D₁ := by
     rw [← hq₁B, ← hq₁.image_eq]
     exact image_mono fun x hx => hx.1
-  have hJE : ∀ e : Section34CompactEdgeIndex K K', e ≠ e₀ →
+  have hJE : ∀ e : CompactEdgeIndex K K', e ≠ e₀ →
       Disjoint (B ∪ R₁) (section34CompactSplitDiskImage src f₁ e) := by
     intro e he
     apply Set.disjoint_left.mpr
@@ -127,7 +127,7 @@ theorem exists_vertex_return_disk_avoiding_split_disks
         D ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
           frontier (⋃ v, section34CompactVertexBallImage src f₁ v) ∧
         D ∩ section34CompactSplitDiskImage src f₁ e₀ = R ∧
-        ∀ e : Section34CompactEdgeIndex K K', e ≠ e₀ →
+        ∀ e : CompactEdgeIndex K K', e ≠ e₀ →
           Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
     intro D R q δ hq hδ hδ0 hδ1 hDQ hqB hDR hDY
     have hDS := hDQ.trans hQS
@@ -138,7 +138,7 @@ theorem exists_vertex_return_disk_avoiding_split_disks
     have hBR : B ∩ R = {η 0, η 1} := Subset.antisymm
       (fun x hx => hBγ.subset ⟨hx.1, hRγ hx.2⟩)
       (fun x hx => ⟨(pair_subset hη0 hη1) hx, hRends hx⟩)
-    have hforeign : ∀ e : Section34CompactEdgeIndex K K', e ≠ e₀ →
+    have hforeign : ∀ e : CompactEdgeIndex K K', e ≠ e₀ →
         Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
       intro e he
       by_cases hwe : w.1 ⊆ e.1

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWFixedWindowC11KS2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShallowConsumerC11KS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallC11PB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C11PB
+theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed
     {θ β : ℝ} (hθ : 0 < θ) (hθβ : θ ≤ β)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
@@ -41,8 +42,8 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C
       Λ ≤ (K.toHistory.event j).incoming.flow.scalar v w * v →
       Λ ≤ ρ * Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w) →
     ∀ Rad' : ℝ, Rad ≤ Rad' →
-      PickedBallWitnessGrad_C11PB β Rad' q ε C1 C2 Cgrad K j v w →
-      PickedBallKappa_C11PB β Rad' ρ κ K j v w →
+      PickedBallWitnessGrad β Rad' q ε C1 C2 Cgrad K j v w →
+      PickedBallKappa β Rad' ρ κ K j v w →
       ∀ qd : ℝ, qd ≤ q → K.EventSlabsDerivative Ctime qd j.castSucc →
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime qd v →
       (∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ j.castSucc)
@@ -54,10 +55,10 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed_C
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w :=
-  RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_C11PB (shortSLT_C11KS2 hθ) hθβ
+  Topology.RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall (shortSLT hθ) hθβ
     hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
 
-theorem ksw_pickedBall_fixed_C11PB {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) (hθβ : θ₀ ≤ β) :
+theorem ksw_pickedBall_fixed {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) (hθβ : θ₀ ≤ β) :
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -97,8 +98,8 @@ theorem ksw_pickedBall_fixed_C11PB {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀
       riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) zj w <
         ENNReal.ofReal (Dd / Real.sqrt Rn) →
       Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w →
-        PickedBallWitnessGrad_C11PB β Rad' (Cg * Rn) ε C1 C2 Cgrad K j v w ∧
-          PickedBallKappa_C11PB β Rad' ρ κ K j v w) →
+        PickedBallWitnessGrad β Rad' (Cg * Rn) ε C1 C2 Cgrad K j v w ∧
+          PickedBallKappa β Rad' ρ κ K j v w) →
     ∃ CWP : (K.toHistory.stage k).Carrier → Prop,
       (∀ w, riemannianEDistOf (K.toHistory.stageMetric k v)
           z w <
@@ -122,9 +123,9 @@ theorem ksw_pickedBall_fixed_C11PB {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) :=
-  ksw_of_pickedBall_C11PB hθβ (ksw_C11KS2 hθ₀ hθ₀2)
+  ksw_of_pickedBall hθβ (ksw hθ₀ hθ₀2)
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
+theorem ObservedHistory.shallowSliceRC_of_pickedBall
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -189,7 +190,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hgradPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
@@ -216,7 +217,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallGrad_C11PB θ₀ Rad (Cg * R n) Cgrad (K n) j' v w)
+          PickedBallGrad θ₀ Rad (Cg * R n) Cgrad (K n) j' v w)
     (hκPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
@@ -242,10 +243,10 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallKappa_C11PB θ₀ Rad (ρV n) κ (K n) j' v w) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  refine ObservedHistory.shallowSliceRC_of_ksw_short_C11KS (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
-    (ksw_C11KS2 hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK
+          PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallowSliceRC_of_ksw_short (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    (ksw hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK
     hbirthA hpinchK0 hslabK
     (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL
     hwin ρV hρV hdistQC ?_
@@ -270,7 +271,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_C11PB
     have hσ2R : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
     have hLsq : -σ₁ / R n ≤ L n ^ 2 / R n :=
       div_le_div_of_nonneg_right (by nlinarith) hRn.le
-    exact pickedBallWitness_of_hgood_C11PB K hgood n j' ⟨v, hv0, hvh⟩ hv1 hv2
+    exact pickedBallWitness_of_hgood K hgood n j' ⟨v, hv0, hvh⟩ hv1 hv2
       (show (aSeed n : ℝ) ≤ v by linarith) (show v ≤ (σ n : ℝ) by linarith)
       (show (σ n : ℝ) - L n ^ 2 / R n ≤ v by linarith) h1 h2 w hRn hRw hRad0 (by linarith) hw
   · intro x hx _

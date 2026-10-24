@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

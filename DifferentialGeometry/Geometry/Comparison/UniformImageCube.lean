@@ -7,13 +7,13 @@ open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-theorem PairedComparisonPacket.cube_subset_distanceCoordinates_image_three
+theorem PairedAngleComparison.cube_subset_distanceCoordinates_image_three
     {X : Type*} [MetricSpace X]
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
     {Ω V : Set X} {a b : Fin 3 → X} {q : X} {a₀ A δ r : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b)
+    (hpacket : PairedAngleComparison δ V a b)
     (hcomp : fourPointComparison 1 Ω) (hV : V ⊆ Ω)
     (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / 300)

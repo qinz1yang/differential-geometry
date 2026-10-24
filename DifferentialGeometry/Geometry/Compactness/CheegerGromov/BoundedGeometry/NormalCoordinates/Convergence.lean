@@ -68,7 +68,7 @@ theorem limit_accel_bounds
       (X.obj n).t2TangentBundle
     have hrad : U ⊆ Metric.ball (0 : E) (d.chart n (c n)).radius := by
       exact (d.phaseRadius_chart (hc n)).trans <|
-        Metric.ball_subset_ball (by
+        _root_.Metric.ball_subset_ball (by
           nlinarith [(d.chart n (c n)).radius_pos])
     simpa only [U, g, BoundedGeometryNormalChartData.chartMetric] using
       (d.chart n (c n)).metric_cont_diff_on (X.obj n).metric
@@ -626,7 +626,7 @@ private theorem exists_stage_flow
   have hrChart : Metric.ball (0 : E) (d.phaseRadius R) ⊆
       Metric.ball (0 : E) c.radius := by
     intro z hz
-    exact Metric.ball_subset_ball (by nlinarith [c.radius_pos])
+    exact _root_.Metric.ball_subset_ball (by nlinarith [c.radius_pos])
       (hrQuarter hz)
   have hfence : NormalDiagFence (I := I) (X.obj n) x q e
       (c := c) := by
@@ -757,7 +757,7 @@ theorem exists_diagInv_convergence
       (X.obj n).t2TangentBundle
     have hrad : U ⊆ Metric.ball (0 : E) (d.chart n (c n)).radius := by
       exact (d.phaseRadius_chart (hc n)).trans <|
-        Metric.ball_subset_ball (by
+        _root_.Metric.ball_subset_ball (by
           nlinarith [(d.chart n (c n)).radius_pos])
     simpa only [U, BoundedGeometryNormalChartData.chartMetric] using
       (d.chart n (c n)).metric_cont_diff_on (X.obj n).metric
@@ -822,11 +822,11 @@ theorem exists_diagInv_convergence
       Metric.closedBall (0 : E × E) (min delta deltaInf) ⊆
         (e n).target := by
     intro n
-    exact (Metric.closedBall_subset_closedBall
+    exact (_root_.Metric.closedBall_subset_closedBall
       (min_le_left delta deltaInf)).trans (hdiag n).2.2.2.1
   have htargetInf : Metric.closedBall (0 : E × E)
       (min delta deltaInf) ⊆ eInf.target :=
-    (Metric.closedBall_subset_closedBall
+    (_root_.Metric.closedBall_subset_closedBall
       (min_le_right delta deltaInf)).trans hInf_target
   have hInf_cd' : ContDiffOn Real ∞
       (eInf : E × E → E × E) (interior eInf.source) :=
@@ -835,7 +835,7 @@ theorem exists_diagInv_convergence
       (Metric.ball (0 : E × E) (min delta deltaInf)) :=
     hInf_symm_cd.mono <|
       Metric.ball_subset_closedBall.trans <|
-        (Metric.closedBall_subset_closedBall
+        (_root_.Metric.closedBall_subset_closedBall
           (min_le_right delta deltaInf)).trans hInf_target
   have hzero_source : (0 : E × E) ∈ eInf.source := by
     rw [hInf_source]

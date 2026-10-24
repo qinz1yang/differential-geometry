@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open Set
 open scoped Manifold ContDiff

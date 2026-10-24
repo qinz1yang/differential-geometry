@@ -52,7 +52,7 @@ theorem solution_leviCivita_continuousWithinAt
   exact (trivFromE (I := I) x x).continuous.continuousAt.comp_continuousWithinAt
     (continuousWithinAt_const.add hcorr)
 
-theorem solution_leviCivita_mem_at_left_endpoint
+theorem solution_leviCivita_mem_at_terminal
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (hab : a < b) (K : (x : M) → Submodule ℝ (TangentSpace I x))

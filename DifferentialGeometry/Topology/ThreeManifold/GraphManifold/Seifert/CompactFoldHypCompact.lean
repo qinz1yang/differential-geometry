@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -128,11 +130,11 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have hv := wallSide_two_vertexOne h
   rw [wallSide_two_klein h] at hv
   have hv1re : σ.vertexOne.re = sideOneThree σ * Real.cos σ.θ₃ := by
-    rw [vertexOne_eq, exp_ofReal_mul_I_eq]
+    rw [vertexOne_eq, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
   have hv1im : σ.vertexOne.im = sideOneThree σ * Real.sin σ.θ₃ := by
-    rw [vertexOne_eq, exp_ofReal_mul_I_eq]
+    rw [vertexOne_eq, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
   have hnv1 : normSq σ.vertexOne = sideOneThree σ ^ 2 := by
@@ -150,7 +152,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
-    rw [wallSide_one_apply] at this
+    rw [CompactShape.wallSide_one_apply_sph] at this
     rw [klein_re, klein_im]
     convert mul_nonneg hk this using 1
     ring

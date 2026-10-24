@@ -24,7 +24,7 @@ local instance instMetricNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -33,7 +33,7 @@ local instance instChartedNC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -42,16 +42,16 @@ local instance instMetricCC14_GAF8z {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafStage_zeroTag_mem_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem gafStage_zeroTag_mem {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset) : (.inr (.inr (.inr (.inl i))) : CGPTag
         P.toLocalChartFamily P.zero) ∈ gafStageTags P.toLocalChartFamily P.zero st := by
@@ -70,12 +70,12 @@ theorem gafStage_zeroTag_mem_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · exact h1
   · exact h2
 
-theorem gafStageQ_starProjection_zeroTag_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem gafStageQ_starProjection_zeroTag {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset) (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily
         P.zero => ℝ²)) :
@@ -84,14 +84,14 @@ theorem gafStageQ_starProjection_zeroTag_GAF8 {X : Type} [MetricSpace X] [Charte
             P.toLocalChartFamily P.zero) := by
   classical
   rw [gafStageQ_starProjection, blockRestrict_apply]
-  simp only [gafStage_zeroTag_mem_GAF8 P st i, ↓reduceIte]
+  simp only [gafStage_zeroTag_mem P st i, ↓reduceIte]
 
-theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02Chain.contributor_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset) {p : X} (hp : 200 * (P.zero.zero i.1
@@ -112,7 +112,7 @@ theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [Chart
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith only [h', hLΛ]
-  have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ (by linarith only [he]) hLΛ
+  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ (by linarith only [he]) hLΛ
       st
     (C.sel st) (C.hsel st) hΞ hS hmo
   have hyE := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0 st hy
@@ -147,7 +147,7 @@ theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [Chart
     have htri := dist_triangle_left y x z
     linarith only [htri, hd1, hd2, e1, e2, e3]
   have hrat := (hin.2.2.2 x hxE y hyE hdyx).1
-  have hpre := (gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall st (C.sel
+  have hpre := (gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall st (C.sel
       st)
     (C.hsel st) x hx p hxp).1
   have hρxy : ρ (C.sel st x) * 3 / 5 ≤ ρ (C.sel st y) := by
@@ -168,16 +168,16 @@ theorem Gaf02Chain.zsp01_contributor_zero_GAF8 {X : Type} [MetricSpace X] [Chart
   rw [← C.hsel st y hyE]
   classical
   rw [cgpProjMap, blockRestrict_apply]
-  simp only [gafStage_zeroTag_mem_GAF8 P st i, ↓reduceIte]
-  exact zsp01_original_zero_block P.toLocalChartPacketsR hT0 (by linarith only [he])
+  simp only [gafStage_zeroTag_mem P st i, ↓reduceIte]
+  exact original_zero_block P.toLocalChartPacketsR hT0 (by linarith only [he])
     (by linarith only [hεr.1]) i key
 
-theorem Gaf02Chain.zsp01_slot_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02Chain.slot_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset)
@@ -189,7 +189,7 @@ theorem Gaf02Chain.zsp01_slot_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace
             P.toLocalChartFamily P.zero p)) (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st ((gafStageQ
                 P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap P.toLocalChartFamily
                     P.zero p)))))).Nonempty →
-      C.plane st y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily
+      C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
@@ -207,27 +207,27 @@ theorem Gaf02Chain.zsp01_slot_zero_GAF8 {X : Type} [MetricSpace X] [ChartedSpace
             P.toLocalChartFamily P.zero p)) (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st ((gafStageQ
                 P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap P.toLocalChartFamily
                     P.zero p)))))).Nonempty →
-      (LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² ×
             ℝ)))ᗮ.starProjection y = 0 ∧
-      C.plane st y ≤ (LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily
+      C.plane st y ≤ (LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))ᗮᗮ
             := fun y hy hwy =>
-    zeroBlock_input_PLN _ _ (C.zsp01_contributor_zero_GAF8 st i hp rfl hx hy hwy) (hZB st p hp y hy
+    zeroBlock_input _ _ (C.contributor_zero st i hp rfl hx hy hwy) (hZB st p hp y hy
         hwy)
   have hloc' := ((C.slot st).bounds _ hx _ hz).2.2.2 _ 0 hcontrib
   rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,
-    LinearMap.mem_ker, ContinuousLinearMap.coe_coe, blockProjCLM_apply_PLN] at hloc'
+    LinearMap.mem_ker, ContinuousLinearMap.coe_coe, blockProjCLM_apply] at hloc'
   exact hloc'
 
-theorem Gaf02Chain.zsp01_stage_step_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02Chain.stage_step {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
     (i : P.zero.finite_centres.toFinset)
@@ -239,7 +239,7 @@ theorem Gaf02Chain.zsp01_stage_step_GAF8 {X : Type} [MetricSpace X] [ChartedSpac
             P.toLocalChartFamily P.zero p)) (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st ((gafStageQ
                 P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap P.toLocalChartFamily
                     P.zero p)))))).Nonempty →
-      C.plane st y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily
+      C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
@@ -261,16 +261,16 @@ theorem Gaf02Chain.zsp01_stage_step_GAF8 {X : Type} [MetricSpace X] [ChartedSpac
   · rw [hψ, zero_smul, add_zero]
     exact hw
   obtain ⟨hx, hz⟩ := hloc hψ
-  have ha := C.zsp01_slot_zero_GAF8 st i hZB hp hx hz
-  rw [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, gafStageQ_starProjection_zeroTag_GAF8 P st i,
-    gafStageQ_starProjection_zeroTag_GAF8 P st i, ha, hw, sub_zero, smul_zero, add_zero]
+  have ha := C.slot_zero st i hZB hp hx hz
+  rw [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, gafStageQ_starProjection_zeroTag P st i,
+    gafStageQ_starProjection_zeroTag P st i, ha, hw, sub_zero, smul_zero, add_zero]
 
 theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (i : P.zero.finite_centres.toFinset)
     (hZB : ∀ st : Fin 3, ∀ p : X, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
@@ -281,7 +281,7 @@ theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             P.toLocalChartFamily P.zero p)) (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st ((gafStageQ
                 P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap P.toLocalChartFamily
                     P.zero p)))))).Nonempty →
-      C.plane st y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily
+      C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) {p
             : X} (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
@@ -298,13 +298,13 @@ theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   have tube := C.stage_input_mem_tube p
   have h1 : C.g₁ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
     rw [(C.stage_formula 0 p).2.2.2.1, C.Ψ_eq.1]
-    exact C.zsp01_stage_step_GAF8 0 i hZB hp _ _ h0 fun hψ => tube.1 (subset_tsupport _ hψ)
+    exact C.stage_step 0 i hZB hp _ _ h0 fun hψ => tube.1 (subset_tsupport _ hψ)
   have h2 : C.g₂ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
     rw [(C.stage_formula 0 p).2.2.2.2.1, C.Ψ_eq.2.1]
-    exact C.zsp01_stage_step_GAF8 1 i hZB hp _ _ h1 fun hψ => tube.2.1 (subset_tsupport _ hψ)
+    exact C.stage_step 1 i hZB hp _ _ h1 fun hψ => tube.2.1 (subset_tsupport _ hψ)
   have h3 : C.E p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
     rw [(C.stage_formula 0 p).2.2.2.2.2, C.Ψ_eq.2.2]
-    exact C.zsp01_stage_step_GAF8 2 i hZB hp _ _ h2 fun hψ => tube.2.2 (subset_tsupport _ hψ)
+    exact C.stage_step 2 i hZB hp _ _ h2 fun hψ => tube.2.2 (subset_tsupport _ hψ)
   exact ⟨h1, h2, h3⟩
 
 private theorem zsp01_stage_constants_GAF8z
@@ -358,7 +358,7 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (i : P.zero.finite_centres.toFinset)
     (hZB : ∀ st : Fin 3, ∀ p : X, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
@@ -369,7 +369,7 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             P.toLocalChartFamily P.zero p)) (8 * (Ξ st)⁻¹ * (S st * ρ (C.sel st ((gafStageQ
                 P.toLocalChartFamily P.zero st).starProjection (cgpGlobalMap P.toLocalChartFamily
                     P.zero p)))))).Nonempty →
-      C.plane st y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily
+      C.plane st y ≤ LinearMap.ker ((blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))) (p
             : X) :

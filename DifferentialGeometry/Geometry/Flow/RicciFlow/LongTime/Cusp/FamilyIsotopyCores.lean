@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorIsotopy
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P₀ : OrientedThreeStage.{u}} {g : P₀.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem exists_ambient_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
+theorem exists_ambient_of_smooth_cores {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (s t : ℝ) (hs : E.start ≤ s) (ht : E.start ≤ t)
     {P : Type*} [TopologicalSpace P] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) P]
     [IsManifold (𝓡 3) ∞ P] [T2Space P] [SigmaCompactSpace P]
@@ -45,7 +46,7 @@ theorem exists_ambient_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
   classical
   have hK : ∀ i, IsCompact (range (E.truncation i).inclusion) := fun i =>
     isCompact_range (E.truncation i).inclusion.continuous
-  obtain ⟨Φ, hΦ⟩ := exists_ambient_homeo_of_smooth_families_CPD5 (I := 𝓡 3) hJ hU hK hKU hab hJab
+  obtain ⟨Φ, hΦ⟩ := exists_ambient_homeo_of_smooth_families (I := 𝓡 3) hJ hU hK hKU hab hJab
     hF himm hinj hdisj hιs e he
     (fs := fun i x => ιs (Fam i (s, x)))
     (ft := fun i x => ιt (Fam i (t, x))) hs' ht' (fun i x _ => rfl) (fun i x _ => rfl)
@@ -53,7 +54,7 @@ theorem exists_ambient_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
   rw [hfs i c, hft i c]
   exact hΦ i _ ⟨c, rfl⟩
 
-theorem exists_regionHomeo_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
+theorem exists_regionHomeo_of_smooth_cores {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (s t : ℝ) (hs : E.start ≤ s) (ht : E.start ≤ t)
     {P : Type*} [TopologicalSpace P] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) P]
     [IsManifold (𝓡 3) ∞ P] [T2Space P] [SigmaCompactSpace P]
@@ -79,9 +80,9 @@ theorem exists_regionHomeo_of_smooth_cores_CPD5 {L : LateCutFamily F K slices}
       L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).inclusion c) =
         ιt (Fam i (t, (E.truncation i).inclusion c))) :
     ∃ e : E.region s ≃ₜ E.region t, ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count)
-      (z : Torus), e (portLoopRegionMap_CPD3 E i q s hs z) = portLoopRegionMap_CPD3 E i q t ht z := by
-  obtain ⟨Φ, hΦ⟩ := exists_ambient_of_smooth_cores_CPD5 E s t hs ht Fam hJ hU hKU hab hJab hF himm
+      (z : Torus), e (portLoopRegionMap E i q s hs z) = portLoopRegionMap E i q t ht z := by
+  obtain ⟨Φ, hΦ⟩ := exists_ambient_of_smooth_cores E s t hs ht Fam hJ hU hKU hab hJab hF himm
     hinj hdisj ιs hιs ιt e he hs' ht' hfs hft
-  exact exists_regionHomeo_of_ambient_CPD4 E s t hs ht Φ hΦ
+  exact exists_regionHomeo_of_ambient E s t hs ht Φ hΦ
 
 end DifferentialGeometry.RicciFlow.LongTime

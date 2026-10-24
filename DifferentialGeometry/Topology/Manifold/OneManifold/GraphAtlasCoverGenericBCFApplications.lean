@@ -6,13 +6,13 @@ open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem lineGraphAtlas_cover_generic_BCF :
+theorem lineGraphAtlas_cover_generic :
     ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧
-      lineGraphAtlas_BCF.GenericEndpoints_BCF c a b ∧
+      lineGraphAtlas.GenericEndpoints c a b ∧
       (∀ r, a r ∉ ({0, 1} : Set ℝ) ∧ b r ∉ ({0, 1} : Set ℝ)) ∧
       Icc (0 : ℝ) 1 ⊆ Subtype.val '' interior (Subtype.val ⁻¹'
-        (⋃ r, lineGraphAtlas_BCF.param (c r) '' Icc (a r) (b r)) : Set (univ : Set ℝ)) := by
-  obtain ⟨n, c, a, b, hab, hgen, -, -, hK, -⟩ := lineGraphAtlas_BCF.exists_cover_union_generic_BCF
+        (⋃ r, lineGraphAtlas.param (c r) '' Icc (a r) (b r)) : Set (univ : Set ℝ)) := by
+  obtain ⟨n, c, a, b, hab, hgen, -, -, hK, -⟩ := lineGraphAtlas.exists_cover_union_generic
     (Kset := Icc 0 1) (Fset := {0, 1}) (Dset := univ) isCompact_Icc (subset_univ _)
     ((finite_singleton 1).insert 0)
     (fun x _ => subset_closure (mem_image_interior_preimage_val_iff.mpr

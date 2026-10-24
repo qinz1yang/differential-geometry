@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem hasFDerivAt_adjustmentMap_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem hasFDerivAt_adjustmentMap (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : DifferentiableAt ℝ P (Q.starProjection y))
     (hψ : DifferentiableAt ℝ ψ y) :
     HasFDerivAt (adjustmentMap Q P ψ)
@@ -23,7 +23,7 @@ theorem hasFDerivAt_adjustmentMap_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalPro
     (hP.hasFDerivAt.comp y Q.starProjection.hasFDerivAt).sub Q.starProjection.hasFDerivAt
   exact (hasFDerivAt_id y).add (hψ.hasFDerivAt.smul hv)
 
-theorem adjustmentMap_step_value_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_step_value (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y z₀ : H} {a E₀ ρ : ℝ}
     (hψI : ψ y ∈ Icc (0 : ℝ) 1)
     (hvalue : ‖P (Q.starProjection y) - Q.starProjection y‖ ≤ a * ρ)
@@ -42,7 +42,7 @@ theorem adjustmentMap_step_value_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
     _ ≤ E₀ * ρ + a * ρ := add_le_add hprior h1
     _ = (E₀ + a) * ρ := by ring
 
-theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_step_deriv (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : DifferentiableAt ℝ P (Q.starProjection y))
     (hψ : DifferentiableAt ℝ ψ y) (A : H →L[ℝ] H) (Df DF₀ : T →L[ℝ] H) (w : T)
@@ -57,7 +57,7 @@ theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
     (hprior : ‖Df w - DF₀ w‖ ≤ H₀ * N) :
     ‖fderiv ℝ (adjustmentMap Q P ψ) y (Df w) - DF₀ w‖ ≤
       (a * b * (L + H₀) + d * (L + H₀) + ν + 2 * H₀) * N := by
-  rw [(hasFDerivAt_adjustmentMap_GAF3 Q hP hψ).fderiv]
+  rw [(hasFDerivAt_adjustmentMap Q hP hψ).fderiv]
   set u := Df w with hu
   set D := fderiv ℝ P (Q.starProjection y) with hD
   set v := P (Q.starProjection y) - Q.starProjection y with hv
@@ -125,7 +125,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {G : Type*} [Top
   {I : ModelWithCorners ℝ E G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
   {H' : Type*} [NormedAddCommGroup H'] [NormedSpace ℝ H']
 
-theorem mvfderiv_comp_apply_of_differentiableAt_GAF3 {f : M → H} {Ψ : H → H'} {q : M}
+theorem mvfderiv_comp_apply_of_differentiableAt {f : M → H} {Ψ : H → H'} {q : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, H) f q) (hΨ : DifferentiableAt ℝ Ψ (f q))
     (w : TangentSpace I q) :
     mvfderiv I (Ψ ∘ f) q w = fderiv ℝ Ψ (f q) (mvfderiv I f q w) := by

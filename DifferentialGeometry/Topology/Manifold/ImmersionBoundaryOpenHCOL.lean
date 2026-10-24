@@ -13,7 +13,7 @@ namespace Manifold
 
 universe u
 
-theorem half_space_reflect_HCOL {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
+theorem half_space_reflect {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
     [Module ℝ F] (ℓ₁ : E →ₗ[ℝ] ℝ) (ℓ₂ : F →ₗ[ℝ] ℝ) (L : E ≃ₗ[ℝ] F) (hℓ₁ : ℓ₁ ≠ 0)
     (hℓ₂ : ℓ₂ ≠ 0) (p : E) (hp : ℓ₂ (L p) = 0)
     (hcone : ∀ v, 0 ≤ ℓ₁ v → ∃ ε : ℝ, 0 < ε ∧ 0 ≤ ℓ₂ (L (p + ε • v))) (z : E)
@@ -68,7 +68,7 @@ variable {E : Type*} {E'' : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {f : M → N} {x : M}
 
-theorem IsImmersionAtOfComplement.nhds_le_map_HCOL {F : Type*} [NormedAddCommGroup F]
+theorem IsImmersionAtOfComplement.nhds_le_map {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (h : IsImmersionAtOfComplement F I J ∞ f x) (Lc : E ≃L[ℝ] E'')
     (hLc : ∀ z, Lc z = h.equiv (z, 0))
     (hR : Lc '' range I ∈ 𝓝[range J] (Lc (h.domChart.extend I x))) :
@@ -107,7 +107,7 @@ theorem IsImmersionAtOfComplement.nhds_le_map_HCOL {F : Type*} [NormedAddCommGro
   rw [h1, h2]
   exact nhdsWithin_le_of_mem hR
 
-theorem IsImmersionAtOfComplement.exists_linearEquiv_HCOL {F : Type*} [NormedAddCommGroup F]
+theorem IsImmersionAtOfComplement.exists_linearEquiv {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'']
     (h : IsImmersionAtOfComplement F I J ∞ f x) (hdim : Module.finrank ℝ E = Module.finrank ℝ E'') :
     ∃ Lc : E ≃L[ℝ] E'', ∀ z, Lc z = h.equiv (z, 0) := by
@@ -119,7 +119,7 @@ theorem IsImmersionAtOfComplement.exists_linearEquiv_HCOL {F : Type*} [NormedAdd
     rw [LinearMap.linearEquivOfInjective_apply]
     rfl⟩
 
-theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
+theorem IsImmersionAt.nhds_le_map_of_halfSpace [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E''] [IsManifold I ∞ M] [IsManifold J ∞ N]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E'')
     (hI : ∃ ℓ₁ : E →L[ℝ] ℝ, ℓ₁ ≠ 0 ∧ range I = {v | 0 ≤ ℓ₁ v})
@@ -127,8 +127,8 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
     (hf : IsImmersionAt I J ∞ f x) (hbd : I.IsBoundaryPoint x → J.IsBoundaryPoint (f x)) :
     𝓝 (f x) ≤ Filter.map f (𝓝 x) := by
   obtain ⟨F, _, _, h⟩ := hf
-  obtain ⟨Lc, hLc⟩ := h.exists_linearEquiv_HCOL hdim
-  refine h.nhds_le_map_HCOL Lc hLc ?_
+  obtain ⟨Lc, hLc⟩ := h.exists_linearEquiv hdim
+  refine h.nhds_le_map Lc hLc ?_
   have hxφ : x ∈ h.domChart.source := h.mem_domChart_source
   have hfxψ : f x ∈ h.codChart.source := h.mem_codChart_source
   set A := h.domChart.extend I with hA
@@ -146,8 +146,7 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
     ModelWithCorners.isInteriorPoint_iff_of_mem_maximalAtlas (I := J) (by simp)
       h.codChart_mem_maximalAtlas hfxψ
   by_cases hxI : I.IsInteriorPoint x
-  ·
-    have hzint := hintI.mp hxI
+  · have hzint := hintI.mp hxI
     have h1 : Lc '' interior A.target ∈ 𝓝 (Lc (A x)) :=
       Lc.toHomeomorph.isOpenMap.image_mem_nhds (isOpen_interior.mem_nhds hzint)
     have h2 : Lc '' range I ∈ 𝓝 (Lc (A x)) :=
@@ -243,7 +242,7 @@ theorem IsImmersionAt.nhds_le_map_of_halfSpace_HCOL [FiniteDimensional ℝ E]
       have := h.codChart.extend_target_subset_range hmem'
       rw [hJr] at this
       exact this
-    have hrefl := half_space_reflect_HCOL (ℓ₁ : E →ₗ[ℝ] ℝ) (ℓ₂ : E'' →ₗ[ℝ] ℝ)
+    have hrefl := half_space_reflect (ℓ₁ : E →ₗ[ℝ] ℝ) (ℓ₂ : E'' →ₗ[ℝ] ℝ)
       Lc.toLinearEquiv (fun h0 => hℓ₁ (ContinuousLinearMap.coe_injective h0))
       (fun h0 => hℓ₂ (ContinuousLinearMap.coe_injective h0)) (A x) hℓ₂w hcone
     have hsub : range J ⊆ Lc '' range I := by

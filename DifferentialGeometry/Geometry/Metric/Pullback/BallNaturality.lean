@@ -18,7 +18,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ N] [T2Space N]
 
 omit [T2Space N] in
-theorem riemannianCurveSpeed_comp_localPull_BD (G : SmoothRiemannianMetric (𝓡 3) N) {f : M → N}
+theorem riemannianCurveSpeed_comp_localPull (G : SmoothRiemannianMetric (𝓡 3) N) {f : M → N}
     (hld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) {β : ℝ → M} (s : ℝ)
     (hβ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) β s) :
     riemannianCurveSpeed G (f ∘ β) s =
@@ -31,7 +31,7 @@ theorem riemannianCurveSpeed_comp_localPull_BD (G : SmoothRiemannianMetric (𝓡
 
 variable [BoundarylessManifold (𝓡 3) M] [BoundarylessManifold (𝓡 3) N]
 
-theorem riemannianCurveCurvature_comp_localPull_BD (G : SmoothRiemannianMetric (𝓡 3) N)
+theorem riemannianCurveCurvature_comp_localPull (G : SmoothRiemannianMetric (𝓡 3) N)
     {f : M → N} (hld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) {β : ℝ → M}
     (hβ : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ β) (hi : ∀ s, mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β s 1 ≠ 0) (s : ℝ) :
     mfderiv (𝓡 3) (𝓡 3) f (β s)
@@ -47,7 +47,7 @@ theorem riemannianCurveCurvature_comp_localPull_BD (G : SmoothRiemannianMetric (
     rw [mfderiv_comp u (hdf u) (hβd u)]
     rfl
   have hsp : ∀ u, riemannianCurveSpeed G (f ∘ β) u = riemannianCurveSpeed g' β u := fun u =>
-    riemannianCurveSpeed_comp_localPull_BD G hld u (hβd u)
+    riemannianCurveSpeed_comp_localPull G hld u (hβd u)
   have hT : riemannianCurveUnitTangent G (f ∘ β) =
       fun u => mfderiv (𝓡 3) (𝓡 3) f (β u) (riemannianCurveUnitTangent g' β u) := by
     funext u
@@ -64,7 +64,7 @@ theorem riemannianCurveCurvature_comp_localPull_BD (G : SmoothRiemannianMetric (
   rfl
 
 omit [T2Space N] [BoundarylessManifold (𝓡 3) N] [BoundarylessManifold (𝓡 3) M] in
-theorem sqrt_curvature_comp_localPull_BD (G : SmoothRiemannianMetric (𝓡 3) N)
+theorem sqrt_curvature_comp_localPull (G : SmoothRiemannianMetric (𝓡 3) N)
     {f : M → N} (hld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) {β : ℝ → M} (s : ℝ)
     (hκ : mfderiv (𝓡 3) (𝓡 3) f (β s)
         (riemannianCurveCurvature (localPullMetric (I := 𝓡 3) (J := 𝓡 3) G f hld) β s) =

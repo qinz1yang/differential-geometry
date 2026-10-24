@@ -17,7 +17,7 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
-theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3
+theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
@@ -61,7 +61,7 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3
     sub_le_sub_left (div_le_div_of_nonneg_right hθ hQ.le) _
   exact hgood v hav hvs (hLθ.trans hθv) _ (hdist x hx v hav hvs hθv tr) hR
 
-theorem derivative_footprint_on_window_traces_Cg_P6L3
+theorem derivative_footprint_on_window_traces_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} {s : Icc (0 : ℝ) H.horizon}
     (y : (H.stageAt s).Carrier) {Q θ Rad : ℝ}
     (hgoodW : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
@@ -83,7 +83,7 @@ theorem derivative_footprint_on_window_traces_Cg_P6L3
             (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) ^ 2 :=
   fun x hx v hvs hθv tr hage htop hR => (hgoodW x hx v hvs hθv tr hR.le).2 hage htop
 
-theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg_P6L3
+theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}

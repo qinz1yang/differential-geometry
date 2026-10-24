@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
+import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private output_curvature_of_metric_eq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapCurvature
@@ -27,7 +29,7 @@ private local instance terminalRegularOpen_sigmaCompactSpace
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem exists_uniform_metricCutCapEvent_volume_bound_C12X (c δrec : ℝ) (hc : 4 ≤ c)
+theorem exists_uniform_metricCutCapEvent_volume_bound_of_recentering (c δrec : ℝ) (hc : 4 ≤ c)
     (hδrec : 0 < δrec)
     (hrec : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -123,7 +125,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound_C12X (c δrec : ℝ) (hc :
             riemannianVolumeMeasure (𝓡 3) ThreeSpace metric {x | ‖x‖ ≤ transitionEnd} := by
   classical
   obtain ⟨C, hC, A, hA, hsmall, hmod⟩ :=
-    exists_uniform_recentered_static_family_volume_bound_C12X.{0, 0, u, 0} c δrec hc hδrec hrec
+    exists_uniform_recentered_static_family_volume_bound_of_recentering.{0, 0, u, 0} c δrec hc hδrec hrec
   refine ⟨C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε δcap hδcap
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc
@@ -287,7 +289,7 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
           metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) := by
   classical
   choose C hC A hA hsmall hfactory using
-    exists_uniform_metricCutCapEvent_volume_bound_C12X.{u} c δrec hc hδrec hrec
+    exists_uniform_metricCutCapEvent_volume_bound_of_recentering.{u} c δrec hc hδrec hrec
   let debitFactory := exists_finiteFullPreparedMetric_volume_debit A hA
   let δV := debitFactory.choose
   have hδV := debitFactory.choose_spec.1

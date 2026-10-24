@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HstayGuardedKernelP6HS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -99,7 +101,7 @@ private theorem div_le_two_mul_div_P6HS {a b r : ℝ}
   calc r * b ≤ r * (2 * a) := mul_le_mul_of_nonneg_left hba hr
     _ = 2 * r * a := by ring
 
-theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : ℝ}
+theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
@@ -177,7 +179,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
       ∀ z ∈ riemannianBallOf (K.toHistory.event j).terminal.metric x (A / Real.sqrt Rk),
         metricScalarAt (K.toHistory.event j).terminal.metric z ≤ 2 * Q * Rk := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, -, -, hζ₀, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded_P6HS hεle κ C1 C2 hκ (max Cder 1)
+    Topology.RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded hεle κ C1 C2 hκ (max Cder 1)
       Cgrad hphi (2 * A) (mul_pos (by norm_num) hA) (2 * Cq)
   obtain ⟨Bw, hBwdef⟩ : ∃ Bw : ℝ, Bw ∈ ({1 / 2} : Set ℝ) := ⟨_, rfl⟩
   have hBw : (0 : ℝ) < Bw := by rw [Set.mem_singleton_iff.mp hBwdef]; norm_num
@@ -237,21 +239,21 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
     (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
       (2 * Rad / Real.sqrt Rk)) hU
     (fun w hw hqw => hWt w hw hqw)
-    (fun first hfl z' hz' B i hf hij v' hv' hwin hqv hg => abs_le_maxOne_mul_sq_P6WA2
+    (fun first hfl z' hz' B i hf hij v' hv' hwin hqv hg => abs_le_maxOne_mul_sq
       (hslt first hfl z' hz' B i hf hij v' hv' (hwinT.trans hwin) hqv
-        (by rw [← coe_max_one_P6WA2]; exact mul_max_le_cstar_of_guard_P6WA2 hC0 hg)))
-    (fun z' hz' v' hv' hwin hqv hg => abs_le_maxOne_mul_sq_P6WA2
+        (by rw [← coe_max_one]; exact mul_max_le_cstar_of_guard hC0 hg)))
+    (fun z' hz' v' hv' hwin hqv hg => abs_le_maxOne_mul_sq
       (hdert z' hz' v' hv' (hwinT.trans hwin) hqv
-        (by rw [← coe_max_one_P6WA2]; exact mul_max_le_cstar_of_guard_P6WA2 hC0 hg)))
+        (by rw [← coe_max_one]; exact mul_max_le_cstar_of_guard hC0 hg)))
     (fun z' hz' v' hv' hwin hqv hg ξ => hgradt z' hz' v' hv' (hwinT.trans hwin) hqv
-        (by rw [← coe_max_one_P6WA2]; exact mul_max_le_cstar_of_guard_P6WA2 hC0 hg) ξ)
+        (by rw [← coe_max_one]; exact mul_max_le_cstar_of_guard hC0 hg) ξ)
     (fun τ hτ1 hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl =>
       hnct τ (hwinT.trans hτ1) hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl)
     hnott z.1 hzt
   have hQ0 : 0 ≤ Q := zero_le_one.trans hQ
   exact hb.trans ((mul_le_mul_of_nonneg_left hRt'.2.le hQ0).trans (le_of_eq (by ring)))
 
-theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {q : CutoffParameters}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -259,7 +261,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
     (hmargin :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -307,7 +309,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -359,7 +361,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
     (hpinch :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -398,7 +400,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -462,7 +464,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -514,7 +516,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -578,7 +580,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -631,7 +633,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS hεle κ C1 C2 hκ Cder Cgrad
+    RetainedCoreHistory.terminal_scalar_bound_local_late_guarded hεle κ C1 C2 hκ Cder Cgrad
       hphi A hA
       (max 4 Cg)
   refine ⟨2 * Q, mul_pos (by norm_num) (zero_lt_one.trans_le hQ), ?_⟩
@@ -677,14 +679,14 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
     (Kh k).time_strictMono Fin.castSucc_lt_succ
   have hσT : (σ k : ℝ) ≤ Tn k := Subtype.coe_le_coe.mpr (hsT k)
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
-    (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
+    (Kh k).activeStage_le_castSucc (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc (by
       rw [← hσs] at hcs
       exact hcs.le.trans hσT)
   have hRx := (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
       (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
-    (((Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq).symm.trans (hRdef k).symm)
+    (((Kh k).scalar_eq_of_heq (i k) (hi k) hq).symm.trans (hRdef k).symm)
   have hq4 : 4 * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
   have hCgq : Cg * R k ≤ max 4 Cg * R k :=
@@ -698,8 +700,8 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
         div_le_div_of_nonneg_right h4 (mul_nonneg (by norm_num) hsR.le)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos (by norm_num) hsR)
-  have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
+  have hCN := RetainedCoreHistory.eventually_witness_of_hwin
+    ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
@@ -715,11 +717,11 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
   have hdk' := hdk p' q hq hcross
   have hgk' := hgk p' q hq hcross
   have hkk' := hkk p' q hq hcross
-  let records' := records_raise_P6HP2 (H := Kh k) (p := pp) (T₀ := T₀) (1 / 2) records
-  exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (max T₀ (1 / 2))
+  let records' := records_raise (H := Kh k) (p := pp) (T₀ := T₀) (1 / 2) records
+  exact hmain ((F.tower.history (ind k)).rescale (c k) (hc k)) (i k) (max T₀ (1 / 2))
     records'
     (fun i' hT b => hcan i' ((le_max_left T₀ (1 / 2)).trans hT) b) hRr' hord hacc
-    (hpinch_slot_threshold_P6HP2 (Kh := Kh k) hpk T₀)
+    (hpinch_slot_threshold (Kh := Kh k) hpk T₀)
     ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
     (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl
     ((mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4)

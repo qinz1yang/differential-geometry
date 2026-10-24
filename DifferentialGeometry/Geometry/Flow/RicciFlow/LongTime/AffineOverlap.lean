@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanonicalReceiver
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -118,7 +119,7 @@ private theorem aff_stageMetric_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} 
       rwa [add_sub_cancel_right] at h2
     exact key
 
-theorem affine_overlap_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
+theorem affine_overlap {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (count : J.eventCount = offset + K.eventCount)
     (time : ∀ j : Fin (K.eventCount + 1),
       J.time ⟨offset + j.val, by omega⟩ = K.time j + c)
@@ -141,7 +142,7 @@ theorem affine_overlap_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset :
   · rw [aff_activeStage_C11RD count time t tJ htJ, htJ]
     exact aff_stageMetric_C11RD count time stage event final _ _
 
-theorem hshift_of_affine_C11RD {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ} {oK oJ : ℕ}
+theorem hshift_of_affine {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ} {oK oJ : ℕ}
     (countK : Kplus.eventCount = oK + L.eventCount)
     (timeK : ∀ j : Fin (L.eventCount + 1),
       Kplus.time ⟨oK + j.val, by omega⟩ = L.time j + a)
@@ -184,9 +185,9 @@ theorem hshift_of_affine_C11RD {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
       have := s.2.2
       change (t : ℝ) - b ≤ L.horizon at this
       linarith⟩
-  have hJ := affine_overlap_C11RD countJ timeJ stageJ eventJ finalJ s tJ
+  have hJ := affine_overlap countJ timeJ stageJ eventJ finalJ s tJ
     (by change (t : ℝ) = (t : ℝ) - b + b; ring)
-  have hK := affine_overlap_C11RD countK timeK stageK eventK finalK s tK rfl
+  have hK := affine_overlap countK timeK stageK eventK finalK s tK rfl
   refine ⟨tK, ?_, ?_, ?_⟩
   · have hlt : (t : ℝ) < J.horizon := htT.trans_lt hT
     have hlt' : (t : ℝ) < L.horizon + b := hJhor ▸ hlt
@@ -196,7 +197,7 @@ theorem hshift_of_affine_C11RD {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
   · exact (J.toHistory.restrict_stageAt T t).trans (hJ.1.trans hK.1.symm)
   · exact (J.toHistory.restrict_sliceMetric T t).trans (hJ.2.trans hK.2.symm)
 
-theorem closed_of_affine_slabs_C11RD {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
+theorem closed_of_affine_slabs {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
     {oK oJ : ℕ}
     (countK : Kplus.eventCount = oK + L.eventCount)
     (timeK : ∀ j : Fin (L.eventCount + 1),
@@ -246,8 +247,8 @@ theorem closed_of_affine_slabs_C11RD {L Kplus J : RetainedCoreHistory.{u}} {a b 
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε :=
-  closed_of_native_slabs_C11RD J Kplus b hqs hQall hzero hBirth hev hfin
-    (hshift_of_affine_C11RD countK timeK stageK eventK finalK countJ timeJ stageJ eventJ finalJ
+  closed_of_native_slabs J Kplus b hqs hQall hzero hBirth hev hfin
+    (hshift_of_affine countK timeK stageK eventK finalK countJ timeJ stageJ eventJ finalJ
       hKhor hJhor)
 
 end DifferentialGeometry.RicciFlow.LongTime

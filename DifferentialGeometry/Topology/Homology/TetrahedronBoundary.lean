@@ -350,7 +350,7 @@ private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
         (integralSingularChains puncturedNegativeRayComplement).d 2 1 := by
   rw [integralChainHom_comp_map, tetrahedronFaceBoundaryChain_inclusion, ← integralChainHom_d]
   have he : integralChainHom 2 (tetrahedronNegativeFaceChain.{u} (ULift.up 1)) =
-      tetrahedronNegativeFaceChain := (integralChainHom_ext rfl).symm
+      tetrahedronNegativeFaceChain := (DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext rfl).symm
   rw [he]
 
 def tetrahedronBoundaryConnectingEquiv :

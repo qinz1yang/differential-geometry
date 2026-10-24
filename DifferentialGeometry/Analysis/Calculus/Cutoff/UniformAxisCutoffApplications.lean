@@ -22,7 +22,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-theorem cfs22_cutoff_eq_zero_off_seven {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
+theorem cutoff_eq_zero_off_seven {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
     (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
@@ -38,13 +38,13 @@ theorem cfs22_cutoff_eq_zero_off_seven {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32) (p : X)
     (hp : ∀ i, p ∈ U i → 7 * ℓ ≤ ‖η i p‖) :
     cfsUniformAxisCutoff χ ℓ R u v (f p) = 0 := by
-  have h := (cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F f hζU hblock
+  have h := (uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F f hζU hblock
     hcount hcomp hplateau hpert hZM).2.2.2.1 p
   by_contra hne
   obtain ⟨i, hiU, hη⟩ := h (subset_tsupport _ hne)
   exact absurd (hp i hiU) (not_le.mpr hη)
 
-theorem cfs22_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
+theorem norm_fderiv_uniformAxisCutoff_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ)
     (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
@@ -60,7 +60,7 @@ theorem cfs22_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32) (p : X) :
     ‖fderiv ℝ (cfsUniformAxisCutoff χ ℓ R u v) (f p)‖ ≤
       10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p := by
-  have h := (cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F f hζU hblock
+  have h := (uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R hR ρ hρ U η ζ hζI F f hζU hblock
     hcount hcomp hplateau hpert hZM).2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
   simpa using h
 

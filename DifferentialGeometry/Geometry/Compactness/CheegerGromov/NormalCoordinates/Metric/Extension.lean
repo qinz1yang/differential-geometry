@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set TopologicalSpace
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -402,7 +402,7 @@ theorem normalInner_sub
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   change Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric x / 4) ⊆
     Metric.ball 0 (expMapC2Radius (I := I) Y.metric x)
-  exact Metric.ball_subset_ball (by
+  exact _root_.Metric.ball_subset_ball (by
     have hR := expMapC2Radius_pos (I := I) Y.metric x
     linarith)
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
+import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
 
 set_option autoImplicit false
 
@@ -20,12 +21,26 @@ variable (hs : σ.curv = .spherical)
 include hs
 
 theorem sphCanon_neg_of_lt_sph {j : Fin 3} {z : ℂ} (h : σ.sphDist j z < σ.sphTau j) :
-    σ.sphCanon j z < 0 :=
-  div_neg_of_neg_of_pos (by linarith) (one_add_sphDist_mul_pos hs j z)
+    σ.sphCanon j z < 0 := by
+  have hmono := (Real.tan_arctan_sub_strictMono (sphTau_pos hs j).le).1
+  have hF := hmono (sphDist_nonneg j z) (sphTau_pos hs j).le h
+  change (σ.sphDist j z - σ.sphTau j) / (1 + σ.sphTau j * σ.sphDist j z) <
+    (σ.sphTau j - σ.sphTau j) / (1 + σ.sphTau j * σ.sphTau j) at hF
+  have hzero : (σ.sphTau j - σ.sphTau j) / (1 + σ.sphTau j * σ.sphTau j) = 0 := by simp
+  rw [hzero] at hF
+  rw [sphCanon]
+  simpa only [mul_comm (σ.sphTau j) (σ.sphDist j z)] using hF
 
 theorem sphCanon_nonpos_of_le_sph {j : Fin 3} {z : ℂ} (h : σ.sphDist j z ≤ σ.sphTau j) :
-    σ.sphCanon j z ≤ 0 :=
-  div_nonpos_of_nonpos_of_nonneg (by linarith) (one_add_sphDist_mul_pos hs j z).le
+    σ.sphCanon j z ≤ 0 := by
+  have hmono := (Real.tan_arctan_sub_strictMono (sphTau_pos hs j).le).1.monotoneOn
+  have hF := hmono (sphDist_nonneg j z) (sphTau_pos hs j).le h
+  change (σ.sphDist j z - σ.sphTau j) / (1 + σ.sphTau j * σ.sphDist j z) ≤
+    (σ.sphTau j - σ.sphTau j) / (1 + σ.sphTau j * σ.sphTau j) at hF
+  have hzero : (σ.sphTau j - σ.sphTau j) / (1 + σ.sphTau j * σ.sphTau j) = 0 := by simp
+  rw [hzero] at hF
+  rw [sphCanon]
+  simpa only [mul_comm (σ.sphTau j) (σ.sphDist j z)] using hF
 
 theorem lt_sphDist_of_pos_sph {j : Fin 3} {z : ℂ} (h : 0 < σ.sphCanon j z) :
     σ.sphTau j < σ.sphDist j z := by

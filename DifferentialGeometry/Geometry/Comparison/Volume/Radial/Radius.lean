@@ -141,7 +141,7 @@ theorem rm04Data_jacobi
           K ^ 2 * g.inner (radialCurve (I := I) g p x t)
             (radialJacobiField (I := I) g p x w t)
             (radialJacobiField (I := I) g p x w t) := by
-      refine curv_sq_of_rm04_velocity_Ioo (I := I) g p x w hK hVb basis
+      refine curvature_term_sq_le_on_Ioo_of_tensor_velocity_bound (I := I) g p x w hK hVb basis
         (fun t ht i j => hON t ht i j)
         (radial_speed_le (I := I) g p x hxrad hb hlaunch) ?_
       intro t ht
@@ -162,7 +162,7 @@ theorem rm04Data_jacobi
       (d2_zero_of_jacobian0 (I := I) g p x w hJacobian0)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem rm04_one_le
+theorem radialJacobi_one_le_of_curvature_bound
     (g : SmoothRiemannianMetric I M)
     (p : M) (x w : E)
     {a K R Vb b A B : ℝ}
@@ -218,7 +218,7 @@ theorem rm04_one_le
     hderiv hx hw hinit hmodel (jacobiRadius_lt_exp (I := I) g p hx)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem rm04_one_ge
+theorem one_ge
     (g : SmoothRiemannianMetric I M)
     (p : M) (x w : E)
     {a K R Vb b B : ℝ}

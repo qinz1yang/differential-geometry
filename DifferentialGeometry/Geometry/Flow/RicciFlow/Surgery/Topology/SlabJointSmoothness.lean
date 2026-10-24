@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Bundle Set Filter Manifold

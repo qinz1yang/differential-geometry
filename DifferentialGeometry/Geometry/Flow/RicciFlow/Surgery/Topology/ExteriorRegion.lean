@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRe
 import DifferentialGeometry.Topology.Connected.CoverBySides
 import DifferentialGeometry.Topology.Manifold.InteriorImage
 import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

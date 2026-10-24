@@ -20,7 +20,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem conformal_disk_map_strict_radius_C11 {f : ℂ → ℂ} {D Ω : Set ℂ} {x : ℂ} {r : ℝ}
+theorem conformal_disk_map_strict_radius {f : ℂ → ℂ} {D Ω : Set ℂ} {x : ℂ} {r : ℝ}
     (hD : IsOpen D) (hconn : IsPreconnected D) (hΩ : IsOpen Ω) (hΩD : Ω ⊆ D)
     (hDense : D ⊆ closure Ω) (hf : ContDiffOn ℝ 2 f D)
     (hconf : ∀ z ∈ Ω, ConformalAt f z) (hx : x ∈ Ω)

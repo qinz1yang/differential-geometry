@@ -11,15 +11,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
-variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
 
-theorem residualSet_subset_residualNear_JN74 (F : S.ResidualFace) :
+theorem residualSet_subset_residualNear (F : S.ResidualFace) :
     S.residualSet F ⊆ (S.residualNear F : Set W.Carrier) := by
   rcases F with ⟨F | F, hF⟩ | e
   · rintro _ ⟨p, hp, rfl⟩
@@ -44,13 +44,13 @@ theorem residualSet_subset_residualNear_JN74 (F : S.ResidualFace) :
     rw [h] at hx'
     exact hx'.1
 
-end SlimPiecesV2
+end SlimPieces
 
 section Patch
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-theorem exists_cornerPatch_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+theorem exists_cornerPatch (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
     (e : R.edge.EdgeEnd) :
     ∃ N : TopologicalSpace.Opens R.circle.Base, G.rimBase e.1 ∈ N ∧
       ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
@@ -66,13 +66,13 @@ theorem exists_cornerPatch_JN74 (F : JunctionFaceFacts74 A D R) (G : JunctionRim
     obtain ⟨z, ⟨hzp, hzh⟩, hzx⟩ := hxf
     refine ⟨hzx ▸ z.2, ?_⟩
     have hd : (x : W.Carrier) ∈ R.edge.disk e.1 := ⟨z, ⟨hzp, le_of_eq hzh⟩, hzx⟩
-    exact R.slimPieces.residualSet_subset_residualNear_JN74 (F.horizontal e)
+    exact R.slimPieces.residualSet_subset_residualNear (F.horizontal e)
       (F.horizontal_disk e hd)
-  obtain ⟨V, hV, hbV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset_EFC hcl
+  obtain ⟨V, hV, hbV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' U : Set R.circle.domain)) (hU.preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial
   exact ⟨⟨V, hV⟩, hbV, fun x hx => hVsub hx⟩
 
 end Patch
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 noncomputable section
 

@@ -6,7 +6,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def radialBaseNorm (b : radialCircleBase) : ℝ := ‖b.val.val‖ ^ 2
 
@@ -168,4 +168,4 @@ theorem radialCircleCornerBase_compact : IsCompact radialCircleCornerBase := by
   rw [radialCircleCornerBase_image]
   exact radialCircleCornerAmbient_compact
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +10,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem diagonal_accuracy_S11 (T : ℝ → ℝ) :
+theorem diagonal_accuracy (T : ℝ → ℝ) :
     ∃ (start : ℝ) (acc : ℝ → ℝ), 0 < start ∧ (∀ t, start ≤ t → 0 < acc t) ∧
       AntitoneOn acc (Ici start) ∧ (∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t, T' ≤ t → acc t < ε) ∧
       ∀ t, start ≤ t → T (acc t) ≤ t := by
@@ -65,7 +66,7 @@ theorem diagonal_accuracy_S11 (T : ℝ → ℝ) :
   · intro t ht
     exact (hST (N t)).trans (hN_le t ht)
 
-def BufferedPersistentCores.ofEmpty_S11
+def BufferedPersistentCores.ofEmpty
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
@@ -76,7 +77,7 @@ def BufferedPersistentCores.ofEmpty_S11
         False) :
     BufferedPersistentCores F K :=
   let T : ℝ → ℝ := fun w => if h : 0 < w then Classical.choose (hempty w h) else 0
-  let hD := diagonal_accuracy_S11 T
+  let hD := diagonal_accuracy T
   { count := 0
     model := fun i => i.elim0
     start := Classical.choose hD
@@ -106,7 +107,7 @@ def BufferedPersistentCores.ofEmpty_S11
     buffer_domain := fun i => i.elim0
     buffer_error := fun i => i.elim0 }
 
-theorem BufferedPersistentCores.ofEmpty_count_S11
+theorem BufferedPersistentCores.ofEmpty_count
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
       ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
@@ -115,6 +116,6 @@ theorem BufferedPersistentCores.ofEmpty_count_S11
         ENNReal.ofReal (w * r ^ 3) ≤
           ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht) (postMetric F.observation t)) p r →
         False) :
-    (BufferedPersistentCores.ofEmpty_S11 F K hempty).count = 0 := rfl
+    (LongTime.BufferedPersistentCores.ofEmpty F K hempty).count = 0 := rfl
 
 end DifferentialGeometry.RicciFlow.LongTime

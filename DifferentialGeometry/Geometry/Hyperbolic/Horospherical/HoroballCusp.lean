@@ -74,7 +74,7 @@ theorem hasMFDerivAt_cuspChart {cov : E2 → Topology.Torus}
       (hasMFDerivAt_planeProj x)
   exact h1.prodMk (hasMFDerivAt_depthPt hx)
 
-theorem cuspChart_metric_CPF3 (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicModel.{u})
+theorem cuspChart_metric (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicModel.{u})
     (ψ : CuspHalfSpace → Hm.Carrier) (hψ : ContMDiff halfCollarModel (𝓡 3) ∞ ψ)
     (hiso : ∀ p (v w : TangentSpace halfCollarModel p),
       Hm.metric.inner (ψ p) (mfderiv halfCollarModel (𝓡 3) ψ p v)

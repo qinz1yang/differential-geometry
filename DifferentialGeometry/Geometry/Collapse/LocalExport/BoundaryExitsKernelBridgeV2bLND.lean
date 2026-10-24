@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,13 +34,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 section Bridge
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-def BoundaryActualDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
-    bder κ) (dec : BoundaryActualDecompositionV2b C) :
-    BoundaryExitsData_LND W (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-      S.packet.cusp.count S.ZeroIdx_BAUGC where
+def BoundaryDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
+    bder κ) (dec : BoundaryDecompositionV2b C) :
+    BoundaryExitsData W (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      S.packet.cusp.count S.ZeroIdx where
   q0 := C.stageMap 0
   q1 := C.stageMap 1
   q2 := C.stageMap 2
@@ -52,22 +52,22 @@ def BoundaryActualDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ
   base1 := dec.bases.base 1
   height := C.heightRatio
   lvl := 4 * Δ
-  Dset := dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc
+  Dset := dec.slim.K₃ ∩ dec.bases.slimBaseDomain
   slimPiece := dec.slim.piece
   edgePiece := dec.slim.edgePiece
   remainder := dec.slim.remainder
   M₁ := C.M₁_BIFc
   M₂ := dec.slim.M₂
-  zdom := C.actualZeroDomain_BIFc
+  zdom := C.actualZeroDomain
   zdef := dec.zero.defFn
-  cuspCore := C.cuspCore_BIF
-  cuspFront := C.cuspFront_BIF
-  cuspFn := fun i x => chainBoundaryU_BCG6K C.E i x - 40 * chainBoundaryV_BCG6K C.E i x
+  cuspCore := C.cuspCore
+  cuspFront := C.cuspFront
+  cuspFn := fun i x => chainBoundaryU C.E i x - 40 * chainBoundaryV C.E i x
 
 def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    {dec : BoundaryActualDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
+    {dec : BoundaryDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :
-    BoundaryExitsKernel_LND (dec.exitsData_LND C) S.packet.cusp.component where
+    BoundaryExitsKernel (dec.exitsData_LND C) S.packet.cusp.component where
   Et := X.zc.Et
   labels_eq := X.zc.labels
   zero := X.zc.zero
@@ -103,19 +103,19 @@ def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c
   remainder_sat := geom.pieces.2.2.2.2.2.2.1
 
 theorem BoundaryLandingExits74b.rows_link_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-    {dec : BoundaryActualDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
+    {dec : BoundaryDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :
-    ∃ Rw : FC39RowsV2 W X.zc.Et,
-      (∃ σ : Fin Rw.zero.count ≃ S.ZeroIdx_BAUGC, ∀ k,
-        range (Rw.zero.piece k).map = C.actualZeroDomain_BIFc (σ k) ∧
+    ∃ Rw : Rows W X.zc.Et,
+      (∃ σ : Fin Rw.zero.count ≃ S.ZeroIdx, ∀ k,
+        range (Rw.zero.piece k).map = C.actualZeroDomain (σ k) ∧
           Rw.zero.ratio k = dec.zero.defFn (σ k)) ∧
-      (∀ i, range (Rw.cusp.piece i).map = C.cuspCore_BIF i ∧
+      (∀ i, range (Rw.cusp.piece i).map = C.cuspCore i ∧
         (range fun t => (Rw.cusp.piece i).map (Rw.cusp.product i (t, iccEnd true))) =
-          C.cuspFront_BIF i ∧ ∀ x ∈ Rw.cusp.near i,
+          C.cuspFront i ∧ ∀ x ∈ Rw.cusp.near i,
           Rw.cusp.cuspFn i x =
-            chainBoundaryU_BCG6K C.E i x - 40 * chainBoundaryV_BCG6K C.E i x) ∧
+            chainBoundaryU C.E i x - 40 * chainBoundaryV C.E i x) ∧
       (Rw.slim.union = dec.slim.piece ∧
-        ∃ σ : Fin Rw.slim.count ≃ ActualComponent (dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc),
+        ∃ σ : Fin Rw.slim.count ≃ Component (dec.slim.K₃ ∩ dec.bases.slimBaseDomain),
           ∀ j, range (Rw.slim.piece j).map = dec.bases.source 2 ∩ C.stageMap 2 ⁻¹' (σ j).1) ∧
       regionM1 Rw.zero Rw.cusp = C.M₁_BIFc ∧ regionM2 Rw.slim = dec.slim.M₂ ∧
         regionM3 Rw.slim Rw.edge = dec.slim.remainder := by

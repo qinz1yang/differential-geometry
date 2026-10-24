@@ -44,7 +44,7 @@ theorem starProjection_orthogonal_comp_of_le {V Q : Submodule ℝ H} (hVQ : Vᗮ
     hVQ)
   simpa using h
 
-theorem cfs04_orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i ∈ I, 0 < r i)
+theorem orthogonal_span_clause (I : Finset H) (r : H → ℝ) (hr : ∀ i ∈ I, 0 < r i)
     (P : H → Submodule ℝ H) {ℓ : ℝ} (hℓ : 0 < ℓ) {x₀ : H} (hx₀ : x₀ ∈ I) {v : H}
     (hv : v ∈ ball x₀ (5 * ℓ * r x₀)) :
     let V : Submodule ℝ H := ⨆ (i ∈ I) (_ : (closedBall i (20 * ℓ * r i) ∩

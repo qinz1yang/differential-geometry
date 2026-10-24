@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedBadTimesCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,10 +16,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_scalar_bad_sequence_of_not_larger_ball_CXSP
+theorem exists_scalar_bad_sequence_of_not_larger_ball
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ} {A : ℝ}
-    (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
+    (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
       (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
       (p x : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -91,12 +93,12 @@ theorem exists_scalar_bad_sequence_of_not_larger_ball_CXSP
   exact ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
     hx, hbad, hratio, hescape⟩
 
-theorem exists_prepared_scalar_bad_sequence_CXSP
+theorem exists_prepared_scalar_bad_sequence
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) {delta : ℝ → ℝ} {alpha : ℝ → ℝ → ℝ}
-    {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt_C11S F delta alpha A) :
+    {A : ℝ} (hA : 0 < A) (hnot : ¬ LargerBallScalarAt F delta alpha A) :
     ∃ (idx : ℕ → ℕ)
       (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
       (p x : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -121,10 +123,10 @@ theorem exists_prepared_scalar_bad_sequence_CXSP
       Tendsto (fun i => R i * r i ^ 2) atTop atTop ∧
       Tendsto (fun i => (t i : ℝ)) atTop atTop := by
   obtain ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
-    hx, hbad, hratio, hescape⟩ := exists_scalar_bad_sequence_of_not_larger_ball_CXSP hnot
+    hx, hbad, hratio, hescape⟩ := exists_scalar_bad_sequence_of_not_larger_ball hnot
   refine ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
     hx, hbad, hratio, hescape, ?_⟩
-  exact seed_bad_times_tendsto_atTop_CXSP S F hTower A hA
+  exact seed_bad_times_tendsto_atTop S F hTower A hA
     idx t p x r hsmall hx hscale hescape
 
 end DifferentialGeometry.RicciFlow.LongTime

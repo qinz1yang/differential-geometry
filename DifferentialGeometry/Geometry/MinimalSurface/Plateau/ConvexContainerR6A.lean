@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry
 
 section Topological
 
-theorem exists_neg_bound_of_isCompact_R6A {X : Type*} [TopologicalSpace X] {f : X → ℝ}
+theorem exists_neg_bound_of_isCompact {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) {S : Set X} (hS : IsCompact S) (hneg : ∀ x ∈ S, f x < 0) :
     ∃ c : ℝ, c < 0 ∧ ∀ x ∈ S, f x ≤ c := by
   rcases S.eq_empty_or_nonempty with rfl | hne
@@ -22,7 +22,7 @@ theorem exists_neg_bound_of_isCompact_R6A {X : Type*} [TopologicalSpace X] {f : 
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem isClosed_connectedComponentIn_R6A {F : Set X} (hF : IsClosed F) (x₀ : X) :
+theorem isClosed_connectedComponentIn {F : Set X} (hF : IsClosed F) (x₀ : X) :
     IsClosed (connectedComponentIn F x₀) := by
   by_cases hx : x₀ ∈ F
   · refine closure_subset_iff_isClosed.mp ?_
@@ -34,7 +34,7 @@ theorem isClosed_connectedComponentIn_R6A {F : Set X} (hF : IsClosed F) (x₀ : 
   · rw [connectedComponentIn_eq_empty hx]
     exact isClosed_empty
 
-theorem inter_subset_interior_connectedComponentIn_R6A [LocallyConnectedSpace X] {F W : Set X}
+theorem inter_subset_interior_connectedComponentIn [LocallyConnectedSpace X] {F W : Set X}
     (hW : IsOpen W) (hWF : W ⊆ F) (x₀ : X) :
     connectedComponentIn F x₀ ∩ W ⊆ interior (connectedComponentIn F x₀) := by
   rintro y ⟨hyD, hyW⟩
@@ -44,7 +44,7 @@ theorem inter_subset_interior_connectedComponentIn_R6A [LocallyConnectedSpace X]
     exact connectedComponentIn_mono y hWF
   exact interior_maximal hsub hopen (mem_connectedComponentIn hyW)
 
-theorem surjective_iff_ne_zero_clm_R6A {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem surjective_iff_ne_zero_clm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {L : V →L[ℝ] ℝ} : Function.Surjective L ↔ L ≠ 0 := by
   constructor
   · intro hs h0
@@ -68,7 +68,7 @@ section Convex
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem isOpen_convexGood_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+theorem isOpen_convexGood (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     IsOpen {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
       ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v} := by
@@ -79,12 +79,12 @@ theorem isOpen_convexGood_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : 
   have hsurj : ∀ x : M, Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x) ↔
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 := by
     intro x
-    exact surjective_iff_ne_zero_clm_R6A
+    exact surjective_iff_ne_zero_clm
   convert h1.inter h2 using 1
   ext x
   simp only [Set.mem_ofPred_eq, mem_inter_iff, zero_mul, hsurj x]
 
-theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+theorem exists_convex_collar (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -92,7 +92,7 @@ theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ x, -ε₀ < ρ x → ρ x < a →
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
         ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v := by
-  have hG := isOpen_convexGood_R6A g hρ
+  have hG := isOpen_convexGood g hρ
   let N : Set M := {x | ρ x ≤ 0} ∩
     {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
       ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v}ᶜ
@@ -106,7 +106,7 @@ theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ
     rcases lt_or_eq_of_le hx1 with h | h
     · exact h
     · exact absurd (hcvx x h.ge (h ▸ ha)) hx.2
-  obtain ⟨c, hc, hcN⟩ := exists_neg_bound_of_isCompact_R6A hρ.continuous hNcpt hNneg
+  obtain ⟨c, hc, hcN⟩ := exists_neg_bound_of_isCompact hρ.continuous hNcpt hNneg
   refine ⟨-c, neg_pos.mpr hc, fun x hx1 hxa => ?_⟩
   by_cases h0 : 0 ≤ ρ x
   · exact hcvx x h0 hxa
@@ -115,7 +115,7 @@ theorem exists_convex_collar_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ
     have := hcN x hxN
     linarith
 
-theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+theorem exists_convex_container (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -126,8 +126,8 @@ theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
         ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v) ∧
       IsCompact {x | ρ x ≤ -b} ∧ {x | ρ x ≤ -b} ⊆ {x | ρ x < a} ∧
       frontier {x | ρ x ≤ -b} ⊆ {x | ρ x = -b} := by
-  obtain ⟨ε₀, hε₀, hcol⟩ := exists_convex_collar_R6A g hρ ha hcpt hcvx
-  obtain ⟨c, hc, hcS⟩ := exists_neg_bound_of_isCompact_R6A hρ.continuous hS hneg
+  obtain ⟨ε₀, hε₀, hcol⟩ := exists_convex_collar g hρ ha hcpt hcvx
+  obtain ⟨c, hc, hcS⟩ := exists_neg_bound_of_isCompact hρ.continuous hS hneg
   set η : ℝ := min ε₀ (-c) with hη
   have hηpos : 0 < η := lt_min hε₀ (neg_pos.mpr hc)
   have hη1 : η ≤ ε₀ := min_le_left _ _
@@ -148,7 +148,7 @@ theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
     exact interior_maximal (fun y hy => le_of_lt hy)
       (isOpen_lt hρ.continuous continuous_const) hlt
 
-theorem strictly_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+theorem strictly_convex_container (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -162,20 +162,20 @@ theorem strictly_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
         frontier (connectedComponentIn {x | ρ x ≤ -b} x₀) ⊆ {x | ρ x = -b} := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace E M
   obtain ⟨b, δ, hb, hδ, hSb, hgood, hKcpt, hKa, -⟩ :=
-    exists_convex_container_R6A g hρ ha hcpt hcvx hS hneg
+    exists_convex_container g hρ ha hcpt hcvx hS hneg
   have hba : ∀ x, ρ x ≤ -b → ρ x < a := fun x h => by linarith
   refine ⟨b, δ, hb, hδ, hSb, fun x h1 h2 => hgood x h1 (hba x h2), ?_⟩
   intro x₀ hx₀
   have hF : IsClosed {x | ρ x ≤ -b} := isClosed_le hρ.continuous continuous_const
   have hW : IsOpen {x | ρ x < -b} := isOpen_lt hρ.continuous continuous_const
   have hWF : {x | ρ x < -b} ⊆ {x | ρ x ≤ -b} := fun x (hx : ρ x < -b) => hx.le
-  have hDclosed := isClosed_connectedComponentIn_R6A hF x₀
+  have hDclosed := isClosed_connectedComponentIn hF x₀
   have hDsub := connectedComponentIn_subset {x | ρ x ≤ -b} x₀
   have hSlt : ∀ x ∈ S, ρ x < -b := fun x hx => by have := hSb x hx; linarith
   have hSF : S ⊆ {x | ρ x ≤ -b} := fun x hx => (hSlt x hx).le
   have hSD : S ⊆ connectedComponentIn {x | ρ x ≤ -b} x₀ :=
     hSconn.subset_connectedComponentIn hx₀ hSF
-  have hint := inter_subset_interior_connectedComponentIn_R6A hW hWF x₀
+  have hint := inter_subset_interior_connectedComponentIn hW hWF x₀
   refine ⟨hKcpt.of_isClosed_subset hDclosed hDsub, fun x hx => hint ⟨hSD hx, hSlt x hx⟩, ?_⟩
   intro x hx
   have hxD : x ∈ connectedComponentIn {x | ρ x ≤ -b} x₀ := by

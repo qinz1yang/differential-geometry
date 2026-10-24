@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Basic
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
@@ -33,12 +35,25 @@ private theorem lRegularizedLagrangian_eq_of_localPullMetric_of_eventuallyEq
 private theorem sum_boundary_of_matching {n : ℕ} (left right : Fin (n + 1) → ℝ)
     (hmatch : ∀ i : Fin n, right i.castSucc = left i.succ) :
     (∑ i, (right i - left i)) = right (Fin.last n) - left 0 := by
-  rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc right, Fin.sum_univ_succ left]
-  have hs : (∑ i : Fin n, right i.castSucc) = ∑ i : Fin n, left i.succ := by
+  let L : ℕ → ℝ := fun k => if h : k < n + 1 then left ⟨k, h⟩ else 0
+  have hL0 : L 0 = left 0 := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.succ_pos n)]
+    rfl
+  have hLn : L n = left (Fin.last n) := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_self n)]
+    rfl
+  have hmid : (∑ i : Fin n, (right i.castSucc - left i.castSucc)) =
+      ∑ i : Fin n, (L ((i : ℕ) + 1) - L (i : ℕ)) := by
     apply Finset.sum_congr rfl
     intro i _
-    exact hmatch i
-  rw [hs]
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_of_lt i.isLt), dite_eq_left (Nat.succ_lt_succ i.isLt), hmatch i]
+    rfl
+  rw [Fin.sum_univ_castSucc, hmid,
+    Fin.sum_univ_eq_sum_range (fun k => L (k + 1) - L k) n,
+    Finset.sum_range_sub L n, hLn, hL0]
   ring
 
 theorem sum_integral_lHamSq_eq_boundary_of_local_isometries

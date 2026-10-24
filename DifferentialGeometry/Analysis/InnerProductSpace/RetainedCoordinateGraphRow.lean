@@ -45,7 +45,7 @@ theorem hasFDerivAt_retained_coordinate_graph_equiv
   exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hAi)
     (LinearMap.range_eq_top.mpr hAs), hA⟩
 
-theorem cgp06_retained_coordinate_graph
+theorem retained_coordinate_graph
     (L : Submodule ℝ H) (π : H →L[ℝ] F) (hπ : ‖π‖ ≤ 1)
     {m a R : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)
     (hdim : Module.finrank ℝ L = Module.finrank ℝ F)
@@ -73,7 +73,7 @@ variable {X E H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem cgp06_row_of_reference_graph (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1)
+theorem row_of_reference_graph (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1)
     (T : E →L[ℝ] H) (hπT : π.comp T = ContinuousLinearMap.id ℝ E) {Ω e ν : ℝ} (hT : ‖T‖ ≤ Ω)
     (D : X →L[ℝ] H) (Dη : X →L[ℝ] E) (B : E →L[ℝ] X)
     (hB : Dη.comp B = ContinuousLinearMap.id ℝ E) (hBn : ‖B‖ ≤ 2) (hD : ‖D - T.comp Dη‖ ≤ e)
@@ -97,7 +97,7 @@ theorem cgp06_row_of_reference_graph (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1)
     intro v hv
     rw [one_div, ← div_eq_inv_mul, div_le_iff₀ (by positivity)]
     linarith [hcrit v hv]
-  exact cgp06_retained_coordinate_graph L π hπ hm ha hdim g hg hDg x
+  exact retained_coordinate_graph L π hπ hm ha hdim g hg hDg x
 
 end Criterion
 

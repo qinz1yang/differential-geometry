@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
+import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -24,9 +26,9 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {Hm : FiniteVolumeHyperbolicModel.{u}} {s δ : ℝ} {U : TopologicalSpace.Opens Hm.Carrier}
   {φ : Hm.Carrier → (postStage F.observation s).Carrier}
 
-theorem localDiffeo_single_O81 {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
+theorem localDiffeo_single {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hinj : Set.InjOn φ U)
-    (h0 : ∀ p ∈ (U : Set Hm.Carrier), ckErr_S45 Hm (postMetric F.observation s) c φ 0 p < 1) :
+    (h0 : ∀ p ∈ (U : Set Hm.Carrier), metricPullbackError Hm (postMetric F.observation s) c φ 0 p < 1) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x) := by
   have hcm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) :=
@@ -41,74 +43,74 @@ theorem localDiffeo_single_O81 {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) �
       (mfderiv (𝓡 3) (𝓡 3) φ x.val).comp
         (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : U → Hm.Carrier) x) :=
     mfderiv_comp x hmdf hval
-  have hI := (ckErr0_immersion_S60 Hm (postMetric F.observation s) c φ x.val (h0 _ x.2)).2
+  have hI := (ckErr0_immersion Hm (postMetric F.observation s) c φ x.val (h0 _ x.2)).2
   change Function.Injective (mfderiv (𝓡 3) (𝓡 3) (φ ∘ (Subtype.val : U → Hm.Carrier)) x)
   rw [h1]
   intro a b hab
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply] at hab
   exact hI hab
 
-theorem metric_abs_le_single_O81 (hs : 0 < s)
+theorem metric_abs_le_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     |(scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
         Hm.metric.inner p v v| ≤ δ * Hm.metric.inner p v v := by
   have herr := hck 0 (Nat.zero_le _) p hp
-  have hscale : ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+  have hscale : metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
       tensor0SFiberNorm Hm.metric p 2
-        (rawPullbackError_C4 (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+        (rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
           Hm.metric φ p) := by
-    rw [show ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ 0 p =
-        ckErr_O19 Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
-      ckErr_eq_scale_O19 Hm (postMetric F.observation s) s⁻¹ (inv_pos.mpr hs) φ 0 p,
-      ckErr_one_eq_raw_O19 Hm
+    rw [show metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+        ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
+      ckErr_eq_scale Hm (postMetric F.observation s) s⁻¹ (inv_pos.mpr hs) φ 0 p,
+      ckErr_one_eq_raw Hm
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) φ 0 p]
     rfl
   rw [hscale] at herr
   have hbound := abs_tensor02_apply_le_norm_mul Hm.metric
-    (rawPullbackError_C4 (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+    (rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
       Hm.metric φ p) v
   have h0 : ∀ (L : TangentSpace (𝓡 3) p →L[ℝ] TangentSpace (𝓡 3) p →L[ℝ] ℝ),
       (((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
         Tensor0SSpace 2 (𝓡 3) p) ![v, v] = L v v := fun L => by rfl
-  have heval : rawPullbackError_C4
+  have heval : rawPullbackError
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) Hm.metric φ p
         ![v, v] =
       (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
         Hm.metric.inner p v v := by
-    rw [rawPullbackError_C4]
+    rw [rawPullbackError]
     exact (h0 _).trans (by
       simp only [sub_apply, localPullInner_apply, scaleMetric_inner])
   rw [heval] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
-theorem metric_lower_single_O81 (hs : 0 < s)
+theorem metric_lower_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     (1 - δ) * Hm.metric.inner p v v ≤
       (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) := by
-  have h := (abs_le.mp (metric_abs_le_single_O81 hs hck p hp v)).1
+  have h := (abs_le.mp (metric_abs_le_single hs hck p hp v)).1
   linarith
 
-theorem metric_upper_single_O81 (hs : 0 < s)
+theorem metric_upper_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) ≤
       (1 + δ) * Hm.metric.inner p v v := by
-  have h := (abs_le.mp (metric_abs_le_single_O81 hs hck p hp v)).2
+  have h := (abs_le.mp (metric_abs_le_single hs hck p hp v)).2
   linarith
 
-theorem closedBall_subset_buffer_single_O81 (hδ : 0 < δ) (y : Hm.Carrier)
+theorem closedBall_subset_buffer_single (hδ : 0 < δ) (y : Hm.Carrier)
     (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) {R : ℝ} (hRn : R ≤ δ⁻¹) :
     riemannianClosedBallOf Hm.metric y R ⊆
       riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) := by
@@ -123,7 +125,7 @@ theorem closedBall_subset_buffer_single_O81 (hδ : 0 < δ) (y : Hm.Carrier)
   have : δ⁻¹ + δ⁻¹ = 2 * δ⁻¹ := by ring
   rwa [this] at h3
 
-theorem ambient_ball_subset_image_single_O81 (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
+theorem ambient_ball_subset_image_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation s).Carrier)
@@ -149,7 +151,7 @@ theorem ambient_ball_subset_image_single_O81 (hsm : ContMDiffOn (𝓡 3) (𝓡 3
   obtain ⟨x, hx, rfl⟩ := hcap hz
   exact ⟨x.val, hx, rfl⟩
 
-theorem partialDiffeo_single_O81
+theorem partialDiffeo_single
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
     (z : Hm.Carrier) (hz : z ∈ U) :
@@ -176,7 +178,7 @@ theorem partialDiffeo_single_O81
     DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply (𝓡 3) U ⟨p⟩ hx]
   rfl
 
-theorem pullbackGerm_single_O81
+theorem pullbackGerm_single
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation s).Carrier)
@@ -184,7 +186,7 @@ theorem pullbackGerm_single_O81
     ∃ q : SmoothRiemannianMetric (𝓡 3) Hm.Carrier,
       (∀ᶠ w in 𝓝 z, q.inner w = localPullInner gb φ w) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔ SectionalBoundedBelowAt gb (φ z) κ := by
-  obtain ⟨Φ, hsrc, hΦ⟩ := partialDiffeo_single_O81 hf z hz
+  obtain ⟨Φ, hsrc, hΦ⟩ := partialDiffeo_single hf z hz
   have hzΦ : z ∈ Φ.source := by rw [hsrc]; exact hz
   have hK : ({Φ z} : Set (postStage F.observation s).Carrier) ⊆ Φ.symm.source := by
     intro y hy
@@ -226,16 +228,16 @@ theorem pullbackGerm_single_O81
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 q gb Φ O.isOpen
+  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
-theorem curvature_bridge_single_O81 (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
+theorem curvature_bridge_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation s).Carrier)
     (hgb : ∀ w, localPullInner (I := 𝓡 3) (J := 𝓡 3) gb φ w =
       (s⁻¹ : ℝ) • localPullInner (I := 𝓡 3) (J := 𝓡 3) (postMetric F.observation s) φ w)
@@ -244,7 +246,7 @@ theorem curvature_bridge_single_O81 (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ 
       (∀ j : ℕ, j ≤ 2 → metricDerivNorm j q Hm.metric Hm.metric z < δ) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔ SectionalBoundedBelowAt gb (φ z) κ := by
   have hzd : z ∈ U := hU hz
-  obtain ⟨q, hgerm, hiff⟩ := pullbackGerm_single_O81 hf gb z hzd
+  obtain ⟨q, hgerm, hiff⟩ := pullbackGerm_single hf gb z hzd
   refine ⟨q, fun j hj => ?_, hiff⟩
   have hzint : (𝓡 3).IsInteriorPoint z := BoundarylessManifold.isInteriorPoint
   have hφ : ContMDiffAt (𝓡 3) (𝓡 3) (2 + 1 : ℕ) φ z :=
@@ -253,17 +255,17 @@ theorem curvature_bridge_single_O81 (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ 
     gb Hm.metric q (f := φ) (h := φ) (p := z) (n := 2)
     hzint BoundarylessManifold.isInteriorPoint rfl hφ hφ (fun _ _ => rfl) hgerm j hj
   have herr := hck j hj z hz
-  unfold ckErr_S45 at herr
+  unfold metricPullbackError at herr
   simp only [← hgb] at herr
   rw [key]
   exact herr
 
-theorem hUp_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
+theorem hUp_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ : 0 < δ) (hacc : δ ≤ 1 / 10000)
     (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) :
     ¬ SectionalBoundedBelowAt (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
@@ -271,18 +273,18 @@ theorem hUp_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ 
   have hnpos : 0 < δ⁻¹ := inv_pos.mpr hδ
   have hy2 : y ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) :=
     riemannianBallOf_mono _ _ (by linarith) hy
-  obtain ⟨q, hq, hiff⟩ := curvature_bridge_single_O81 hsm hf hU hck
+  obtain ⟨q, hq, hiff⟩ := curvature_bridge_single hsm hf hU hck
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     (fun w => by
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     y hy2
-  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model_S41 Hm y
+  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model Hm y
   have href : ∀ a b : TangentSpace (𝓡 3) y,
       metricRm04StandardAt Hm.metric y a b b a =
         -(1 / 4 : ℝ) * (Hm.metric.inner y a a * Hm.metric.inner y b b -
           Hm.metric.inner y a b ^ 2) := fun a b => by
-    rw [metricRm_eq_neg_quarter_S26 Hm y a b]; ring
+    rw [metricRm_eq_neg_quarter Hm y a b]; ring
   have hcurv : metricRm04StandardAt Hm.metric y u v v u ≤ -(1 / 4 : ℝ) := by
     rw [href u v, hu, hv, huv]; norm_num
   have hmodel : Real.sqrt (Hm.metric.inner y
@@ -317,7 +319,7 @@ private theorem singleTime_radius_bounds_O81 {C : ℝ} (hC : 1 ≤ C) :
   rw [le_inv_comm₀ hCp (pow_pos hc0 2)]
   simpa only [one_div] using hsq
 
-theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
+theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : ℝ) (hs : 0 < s) (δ : ℝ)
       (U : TopologicalSpace.Opens Hm.Carrier) (φ : Hm.Carrier → (postStage F.observation s).Carrier),
@@ -326,7 +328,7 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
         Function.Injective (fun x : U => φ x)) →
       riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U →
       (∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-        ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ k p < δ) →
+        metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ) →
       0 < δ → δ ≤ 1 / 10000 →
       ∀ y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹,
       ∀ q ∈ riemannianBallOf (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
@@ -350,24 +352,24 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
   have hacc : δ ≤ 1 / 2 := by linarith only [hacc1]
   have hyd : y ∈ U := hU (riemannianBallOf_mono _ _ (by linarith only [hnpos]) hy)
   have hsource : riemannianClosedBallOf Hm.metric y 4 ⊆ (U : Set _) :=
-    fun z hz => hU (closedBall_subset_buffer_single_O81 hδ y hy hfour hz)
+    fun z hz => hU (closedBall_subset_buffer_single hδ y hy hfour hz)
   have hlow4 : ∀ x ∈ riemannianClosedBallOf Hm.metric y 4, ∀ v : TangentSpace (𝓡 3) x,
       Hm.metric.inner x v v ≤ (2 : ℝ) ^ 2 *
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner (φ x)
           (mfderiv (𝓡 3) (𝓡 3) φ x v) (mfderiv (𝓡 3) (𝓡 3) φ x v) := by
     intro x hx v
-    have hlo := metric_lower_single_O81 hs hck x
-      (closedBall_subset_buffer_single_O81 hδ y hy hfour hx) v
+    have hlo := metric_lower_single hs hck x
+      (closedBall_subset_buffer_single hδ y hy hfour hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x v
     exact singleTime_metric_factor_four_O81 hnn hacc hlo
-  have hcap := ambient_ball_subset_image_single_O81 hsm hf
+  have hcap := ambient_ball_subset_image_single hsm hf
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource hlow4
   have hc1 : min 1 (1 / Cs) ≤ 4 / 2 := (min_le_left _ _).trans (by norm_num)
   obtain ⟨z, hz4, rfl⟩ := hcap (riemannianBallOf_mono _ _ hc1 hq)
   have hz2 : z ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) :=
-    closedBall_subset_buffer_single_O81 hδ y hy hfour hz4
-  obtain ⟨q', hq', hiff⟩ := curvature_bridge_single_O81 hsm hf hU hck
+    closedBall_subset_buffer_single hδ y hy hfour hz4
+  obtain ⟨q', hq', hiff⟩ := curvature_bridge_single hsm hf hU hck
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     (fun w => by
       ext a b
@@ -377,7 +379,7 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
       metricRm04StandardAt Hm.metric z a b b a =
         -(1 / 4 : ℝ) * (Hm.metric.inner z a a * Hm.metric.inner z b b -
           Hm.metric.inner z a b ^ 2) := fun a b => by
-    rw [metricRm_eq_neg_quarter_S26 Hm z a b]; ring
+    rw [metricRm_eq_neg_quarter Hm z a b]; ring
   have hnorm := normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     Hm.metric z (-(1 / 4 : ℝ)) hsec
   have hrank : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3 := by simp

@@ -5,41 +5,41 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.QuaternionPrismX127R3
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
 
 local notation "UQ" => unitary (Quaternion ℝ)
 
-def prismQuotientGroupMap_X127 (n : ℕ) [NeZero n] :
-    QuaternionGroup n →* (spaceForm_X127 n).group := by
-  let H : Subgroup UQ := (hom_X127 n).range
+def prismQuotientGroupMap (n : ℕ) [NeZero n] :
+    QuaternionGroup n →* (spaceForm n).group := by
+  let H : Subgroup UQ := (hom n).range
   letI : Finite H := inferInstance
   exact (quaternionLeftSpaceFormEquiv H).toMonoidHom.comp
-    (hom_X127 n).rangeRestrict
+    (hom n).rangeRestrict
 
-theorem prismQuotientGroupMap_surjective_X127 (n : ℕ) [NeZero n] :
-    Function.Surjective (prismQuotientGroupMap_X127 n) := by
-  let H : Subgroup UQ := (hom_X127 n).range
+theorem prismQuotientGroupMap_surjective (n : ℕ) [NeZero n] :
+    Function.Surjective (prismQuotientGroupMap n) := by
+  let H : Subgroup UQ := (hom n).range
   have : Finite H := inferInstance
   intro γ
   obtain ⟨h, hh⟩ := (quaternionLeftSpaceFormEquiv H).surjective γ
-  obtain ⟨q, hq⟩ := (hom_X127 n).rangeRestrict_surjective h
+  obtain ⟨q, hq⟩ := (hom n).rangeRestrict_surjective h
   refine ⟨q, ?_⟩
-  change (quaternionLeftSpaceFormEquiv H) ((hom_X127 n).rangeRestrict q) = γ
+  change (quaternionLeftSpaceFormEquiv H) ((hom n).rangeRestrict q) = γ
   rw [hq, hh]
 
-theorem prismQuotientGroupMap_action_X127 (n : ℕ) [NeZero n]
+theorem prismQuotientGroupMap_action (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) :
-    (prismQuotientGroupMap_X127 n q).val = quaternionLeftHom (value_X127 n q) := rfl
+    (prismQuotientGroupMap n q).val = quaternionLeftHom (value n q) := rfl
 
-theorem prismQuotientGroupMap_axis_normalizer_X127 (n : ℕ) [NeZero n]
+theorem prismQuotientGroupMap_axis_normalizer (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) :
-    star (value_X127 n q : Quaternion ℝ) * axisI_X127 *
-        (value_X127 n q : Quaternion ℝ) = axisI_X127 ∨
-      star (value_X127 n q : Quaternion ℝ) * axisI_X127 *
-        (value_X127 n q : Quaternion ℝ) = -axisI_X127 :=
-  value_normalizes_axisI_X127 n q
+    star (value n q : Quaternion ℝ) * axisI *
+        (value n q : Quaternion ℝ) = axisI ∨
+      star (value n q : Quaternion ℝ) * axisI *
+        (value n q : Quaternion ℝ) = -axisI :=
+  value_normalizes_axisI n q
 
-end DifferentialGeometry.Geometry.QuaternionPrismQuotientActionX127
+end DifferentialGeometry.Geometry.QuaternionPrismQuotientAction

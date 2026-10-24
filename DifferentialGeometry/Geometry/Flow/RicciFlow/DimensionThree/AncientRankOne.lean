@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Univer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CylinderPreservation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

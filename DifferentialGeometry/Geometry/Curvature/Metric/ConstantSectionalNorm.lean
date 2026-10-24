@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+import DifferentialGeometry.Geometry.Curvature.Metric.ConstantCurvatureNorm
 
 set_option autoImplicit false
 
@@ -8,36 +9,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff BigOperators
+open scoped Manifold ContDiff BigOperators InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
-
-private theorem sum_sq_constant_curvature_coefficients
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (κ : ℝ) :
-    (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-      (κ * ((if i = l then (1 : ℝ) else 0) * (if j = k then 1 else 0) -
-        (if i = k then 1 else 0) * (if j = l then 1 else 0))) ^ 2) =
-      2 * (Fintype.card Idx : ℝ) * ((Fintype.card Idx : ℝ) - 1) * κ ^ 2 := by
-  have hterm (i j k l : Idx) :
-      (κ * ((if i = l then (1 : ℝ) else 0) * (if j = k then 1 else 0) -
-        (if i = k then 1 else 0) * (if j = l then 1 else 0))) ^ 2 =
-      (if j = k then if i = l then κ ^ 2 else 0 else 0) +
-        (if i = k then if j = l then κ ^ 2 else 0 else 0) -
-        (if i = j then if j = k then if k = l then 2 * κ ^ 2 else 0 else 0 else 0) := by
-    by_cases hij : i = j
-    · subst j
-      by_cases hik : i = k <;> by_cases hil : i = l <;> simp_all
-      ring
-    · by_cases hik : i = k
-      · subst k
-        by_cases hjl : j = l <;> simp_all [eq_comm]
-      · by_cases hjk : j = k
-        · subst k
-          by_cases hil : i = l <;> simp_all
-        · simp [hij, hik, hjk]
-  simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  simp [Finset.sum_ite_irrel]
-  ring
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,26 +29,46 @@ theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
-  have hRm (v : Fin 4 → TangentSpace I x) :
-      metricRm04At g x v = κ *
-        (g.inner x (v 0) (v 3) * g.inner x (v 1) (v 2) -
-          g.inner x (v 0) (v 2) * g.inner x (v 1) (v 3)) := by
-    have hv : vec4 (v 0) (v 1) (v 2) (v 3) = v := by
-      funext i
-      fin_cases i <;> rfl
-    simpa only [metricRm04StandardAt_apply, hv] using
-      metricRm04StandardAt_eq_of_constant_sectional_numerator
-        g x κ hsec (v 0) (v 1) (v 2) (v 3)
+  let tuple (X Y Z W : TangentSpace I x) : Fin 4 → TangentSpace I x :=
+    show Fin 4 → TangentSpace I x from
+      Fin.cons X (Fin.cons Y (Fin.cons Z (fun _ : Fin 1 => W)))
+  have htuple (X Y Z W : TangentSpace I x) : tuple X Y Z W = vec4 X Y Z W := by
+    funext a
+    fin_cases a <;> rfl
+  let R : TangentSpace I x → TangentSpace I x → TangentSpace I x → TangentSpace I x → ℝ :=
+    fun X Y Z W => metricRm04At g x (tuple X Y Z W)
+  have hR (X Y Z W : TangentSpace I x) :
+      R X Y Z W =
+        κ * (g.inner x X W * g.inner x Y Z - g.inner x X Z * g.inner x Y W) := by
+    rw [show R X Y Z W = metricRm04StandardAt g x X Y Z W by
+      unfold R
+      rw [htuple]
+      rfl]
+    exact metricRm04StandardAt_eq_of_constant_sectional_numerator
+      g x κ hsec X Y Z W
   rw [normSq0S_identity_eq_sum_sq g x 4 basis hinv]
-  simp_rw [component0S_apply, hRm, hON]
+  simp_rw [component0S_apply]
   rw [sum_fin_succ_fun 3]
   simp_rw [sum_fin_succ_fun 2, sum_fin_succ_fun 1, sum_fin_one_fun]
-  change (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-      (κ * ((if i = l then (1 : ℝ) else 0) * (if j = k then 1 else 0) -
-        (if i = k then 1 else 0) * (if j = l then 1 else 0))) ^ 2) = _
-  simpa only [Fintype.card_fin] using
-    sum_sq_constant_curvature_coefficients (Idx := Fin (Module.finrank ℝ E)) κ
+  have hgen := normSq_eq_of_constant_curvature
+    (V := TangentSpace I x) (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))
+    κ (fun X Y => g.inner x X Y) R hR basis hON
+  let pat (i j k l : Fin (Module.finrank ℝ (TangentSpace I x))) :
+      Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x)) :=
+    show Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x)) from
+      Fin.cons i (Fin.cons j (Fin.cons k (fun _ : Fin 1 => l)))
+  have htuple_basis (i j k l : Fin (Module.finrank ℝ (TangentSpace I x))) :
+      tuple (basis i) (basis j) (basis k) (basis l) =
+        (fun a : Fin 4 => basis (pat i j k l a)) := by
+    funext a
+    fin_cases a <;> rfl
+  change (∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
+      ∑ j : Fin (Module.finrank ℝ (TangentSpace I x)),
+        ∑ k : Fin (Module.finrank ℝ (TangentSpace I x)),
+          ∑ l : Fin (Module.finrank ℝ (TangentSpace I x)),
+            (metricRm04At g x (tuple (basis i) (basis j) (basis k) (basis l))) ^ 2) = _
+  have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
+  simpa only [Fintype.card_fin, hdim, R] using hgen
 
 theorem curvDerivNormSq_zero_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (κ : ℝ)

@@ -7,9 +7,9 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-def radialJunctions : JunctionsV2 carrier boundary radialZeros radialCuspCores radialSlims
+def radialJunctions : Junctions carrier boundary radialZeros radialCuspCores radialSlims
     radialEdgeBundle radialCircleBundle where
   cover := radial_pieces_cover
   interiors_disjoint := radial_pieces_interiors_disjoint
@@ -31,7 +31,7 @@ def radialJunctions : JunctionsV2 carrier boundary radialZeros radialCuspCores r
   region_eq := radial_M3_circle
   frontier_M2 := radial_frontier_boundary
   region_boundary := radial_region_boundary
-  slim_M2 := radial_slim_M2
+  slim_M2 := radial_slim
   shared_removed := radial_shared_removed
 
 def radialLabelledTubes : LabelledCornerTubes radialJunctions where
@@ -52,7 +52,7 @@ def radialLabelledTubes : LabelledCornerTubes radialJunctions where
   edge_side {e} := isEmptyElim e
   region_side {e} := isEmptyElim e
 
-def radialRows : FC39RowsV2 carrier boundary where
+def radialRows : Rows carrier boundary where
   zero := radialZeros
   cusp := radialCuspCores
   slim := radialSlims
@@ -98,8 +98,8 @@ def radialGlobalFaces : GlobalFaceFunctionsV2 radialRows where
     change radialEdgeBundle.EdgeEnd at e
     exact isEmptyElim e
 
-def radialPrepared : FC39PreparedV2 carrier boundary where
+def radialPrepared : PreparedGraphManifoldRows carrier boundary where
   rows := radialRows
   globalFaces := radialGlobalFaces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

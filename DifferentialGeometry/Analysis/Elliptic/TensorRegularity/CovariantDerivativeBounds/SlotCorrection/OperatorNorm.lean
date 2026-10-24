@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
+import DifferentialGeometry.Geometry.TensorField.Norm.Operator
 
 open DifferentialGeometry.Geometry.Connection
 

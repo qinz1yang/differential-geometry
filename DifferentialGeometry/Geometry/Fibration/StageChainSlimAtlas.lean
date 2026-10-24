@@ -33,59 +33,59 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02ChainE
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def slimBs_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+def slimBs (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-  C.toChain.finalBase_BAS 2 ∩ gaf07SlimRatio_G47 P.toLocalChartPackets
+  C.toChain.finalBase 2 ∩ gaf07SlimRatio P.toLocalChartPackets
 
-def slimParam_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
+def slimParam (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
     ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
-  Classical.choose (C.toChain.finalBase_slim_chart_BAS C.rough j)
+  Classical.choose (C.toChain.finalBase_slim_chart C.rough j)
 
-theorem slimParam_spec_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slimParam_spec (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
-    ContDiffOn ℝ ∞ (C.slimParam_ZSP35 j) (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
+    ContDiffOn ℝ ∞ (C.slimParam j) (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       (∀ b ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)),
-        C.slimParam_ZSP35 j b ∈ C.toChain.finalBase_BAS 2 ∩ markedCondition_BPRE
-          (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        C.slimParam j b ∈ C.toChain.finalBase 2 ∩ markedCondition
+          (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) ∧
-        ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-          (C.slimParam_ZSP35 j b) = b) ∧
-      ∀ y ∈ C.toChain.finalBase_BAS 2 ∩ markedCondition_BPRE
-          (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+          (C.slimParam j b) = b) ∧
+      ∀ y ∈ C.toChain.finalBase 2 ∩ markedCondition
+          (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ),
-        ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y ∈
+        ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y ∈
             ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-          C.slimParam_ZSP35 j
-            (((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y) =
+          C.slimParam j
+            (((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) y) =
             y :=
-  Classical.choose_spec (C.toChain.finalBase_slim_chart_BAS C.rough j)
+  Classical.choose_spec (C.toChain.finalBase_slim_chart C.rough j)
 
-def slimAtlas_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
-    DifferentialGeometry.Topology.GraphAtlas1_BCF (P.slim.finite_centres.toFinset)
-      C.slimBs_ZSP35 where
-  coord j := (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)
-  param j := C.slimParam_ZSP35 j
+def slimAtlas (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+    DifferentialGeometry.Topology.GraphAtlas1 (P.slim.finite_centres.toFinset)
+      C.slimBs where
+  coord j := (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)
+  param j := C.slimParam j
   dom j := ball 0 (11 / 2 * (10 ^ 5 * Δ)) ∩
-    C.slimParam_ZSP35 j ⁻¹' gaf07SlimRatio_G47 P.toLocalChartPackets
-  isOpen_dom j := (C.slimParam_spec_ZSP35 j).1.continuousOn.isOpen_inter_preimage isOpen_ball
-    (isOpen_gaf07SlimRatio_ZSP35 P.toLocalChartPackets)
-  param_smooth j := (C.slimParam_spec_ZSP35 j).1.mono inter_subset_left
-  coord_param j b hb := ((C.slimParam_spec_ZSP35 j).2.1 b hb.1).2
+    C.slimParam j ⁻¹' gaf07SlimRatio P.toLocalChartPackets
+  isOpen_dom j := (C.slimParam_spec j).1.continuousOn.isOpen_inter_preimage isOpen_ball
+    (isOpen_gaf07SlimRatio P.toLocalChartPackets)
+  param_smooth j := (C.slimParam_spec j).1.mono inter_subset_left
+  coord_param j b hb := ((C.slimParam_spec j).2.1 b hb.1).2
   piece_relOpen j := by
-    obtain ⟨hψ, hin, hout⟩ := C.slimParam_spec_ZSP35 j
-    obtain ⟨-, h2⟩ := open_piece_of_chart_BAS _ _ (ρ j.1) (10 ^ 5 * Δ) (C.slimParam_ZSP35 j)
-      (C.toChain.finalBase_BAS 2) _ (isOpen_gaf07SlimRatio_ZSP35 P.toLocalChartPackets)
+    obtain ⟨hψ, hin, hout⟩ := C.slimParam_spec j
+    obtain ⟨-, h2⟩ := open_piece_of_chart _ _ (ρ j.1) (10 ^ 5 * Δ) (C.slimParam j)
+      (C.toChain.finalBase 2) _ (isOpen_gaf07SlimRatio P.toLocalChartPackets)
       hψ.continuousOn (fun b hb => (hin b hb).1) hout
-    refine ⟨markedCondition_BPRE
-        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    refine ⟨markedCondition
+        (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) ∩
-        gaf07SlimRatio_G47 P.toLocalChartPackets,
-      (isOpen_markedCondition_BPRE _ _ _ _).inter
-        (isOpen_gaf07SlimRatio_ZSP35 P.toLocalChartPackets), ?_⟩
-    rw [← h2, slimBs_ZSP35]
+        gaf07SlimRatio P.toLocalChartPackets,
+      (isOpen_markedCondition _ _ _ _).inter
+        (isOpen_gaf07SlimRatio P.toLocalChartPackets), ?_⟩
+    rw [← h2, slimBs]
     ext y
     simp only [mem_inter_iff]
     tauto
@@ -93,72 +93,72 @@ def slimAtlas_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
     ext y
     constructor
     · rintro ⟨hyW, hyR⟩
-      obtain ⟨j, hj⟩ := mem_iUnion.mp (C.toChain.finalBase_slim_cover_BAS hyW)
-      obtain ⟨hb, hψy⟩ := (C.slimParam_spec_ZSP35 j).2.2 y ⟨hyW, hj⟩
+      obtain ⟨j, hj⟩ := mem_iUnion.mp (C.toChain.finalBase_slim_cover hyW)
+      obtain ⟨hb, hψy⟩ := (C.slimParam_spec j).2.2 y ⟨hyW, hj⟩
       exact mem_iUnion.mpr ⟨j, _, ⟨hb, by rw [mem_preimage, hψy]; exact hyR⟩, hψy⟩
     · intro hy
       obtain ⟨j, b, hb, rfl⟩ := mem_iUnion.mp hy
-      exact ⟨((C.slimParam_spec_ZSP35 j).2.1 b hb.1).1.1, hb.2⟩
+      exact ⟨((C.slimParam_spec j).2.1 b hb.1).1.1, hb.2⟩
 
-theorem mem_finalBase_of_slimPatch_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem mem_finalBase_of_slimPatch (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ C.toChain.slimPatch_BAS j) : w ∈ C.toChain.finalBase_BAS 2 :=
+    (hw : w ∈ C.toChain.slimPatch j) : w ∈ C.toChain.finalBase 2 :=
   ⟨w, mem_iUnion.mpr ⟨j, hw⟩, rfl⟩
 
-theorem slim_param_coord_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem slim_param_coord (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) {q : X}
-    (hq : q ∈ gaf07SlimY_GAFC P.toLocalChartPackets j) :
+    (hq : q ∈ gaf07SlimY P.toLocalChartPackets j) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q) ∈
-        C.toChain.finalBase_BAS 2 ∩ markedCondition_BPRE
-          (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        C.toChain.finalBase 2 ∩ markedCondition
+          (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
           (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) ∧
-      C.toChain.gaf07SlimCoord_GAFC j q ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-      C.slimParam_ZSP35 j (C.toChain.gaf07SlimCoord_GAFC j q) =
+      C.toChain.gaf07SlimCoord j q ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
+      C.slimParam j (C.toChain.gaf07SlimCoord j q) =
         (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q) := by
-  have hV := C.toChain.slim_mem_patch_of_domain5_BAS j hq.1 hq.2
-  rw [C.stageMap_two_eq_GAFC] at hV
+  have hV := C.toChain.slim_mem_patch_of_domain5 j hq.1 hq.2
+  rw [C.stageMap_two_eq] at hV
   have hWm : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q) ∈
-      C.toChain.finalBase_BAS 2 ∩ markedCondition_BPRE
-        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      C.toChain.finalBase 2 ∩ markedCondition
+        (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ) :=
-    ⟨C.mem_finalBase_of_slimPatch_ZSP35 j hV, hV.2.1, hV.2.2⟩
-  obtain ⟨hb, hψ⟩ := (C.slimParam_spec_ZSP35 j).2.2 _ hWm
-  have hco : ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    ⟨C.mem_finalBase_of_slimPatch j hV, hV.2.1, hV.2.2⟩
+  obtain ⟨hb, hψ⟩ := (C.slimParam_spec j).2.2 _ hWm
+  have hco : ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q)) =
-      C.toChain.gaf07SlimCoord_GAFC j q :=
-    slim_retained_coord_eq_GAFC (P := P) j _
+      C.toChain.gaf07SlimCoord j q :=
+    slim_retained_coord_eq (P := P) j _
   rw [hco] at hb hψ
   exact ⟨hWm, hb, hψ⟩
 
-theorem slimSlabImage_subset_slimBs_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
-    C.toChain.slimSlabImage_ZSP35 ⊆ C.slimBs_ZSP35 := by
-  obtain ⟨-, -, hR, -⟩ := C.toChain.zsp04_slab_image_ZSP35
+theorem slimSlabImage_subset_slimBs (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+    C.toChain.slimSlabImage ⊆ C.slimBs := by
+  obtain ⟨-, -, hR, -⟩ := C.toChain.slab_image
   obtain ⟨-, hΔ1, -⟩ := C.toChain.std
   intro w hw
   refine ⟨?_, hR hw⟩
   obtain ⟨p, hp, rfl⟩ := hw
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-  have hY : p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i := by
+  have hY : p ∈ gaf07SlimY P.toLocalChartPackets i := by
     refine ⟨?_, by linarith [hi.2]⟩
     have hb : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
     rw [hb]
     exact hi.1
-  exact (C.slim_param_coord_ZSP35 i hY).1.1
+  exact (C.slim_param_coord i hY).1.1
 
-theorem zsp04_SK_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem exists_compact_base_cover (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {F : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
     ∃ (n : ℕ) (c' : Fin n → P.slim.finite_centres.toFinset) (a b' : Fin n → ℝ),
-      (∀ r, a r < b' r ∧ Icc (a r) (b' r) ⊆ C.slimAtlas_ZSP35.dom (c' r) ∧
-        C.slimParam_ZSP35 (c' r) (a r) ∉ F ∧ C.slimParam_ZSP35 (c' r) (b' r) ∉ F) ∧
-      IsCompact (⋃ r, C.slimParam_ZSP35 (c' r) '' Icc (a r) (b' r)) ∧
-      (⋃ r, C.slimParam_ZSP35 (c' r) '' Icc (a r) (b' r)) ⊆ C.slimBs_ZSP35 ∧
-      C.toChain.slimSlabImage_ZSP35 ⊆ Subtype.val '' interior
-        (Subtype.val ⁻¹' (⋃ r, C.slimParam_ZSP35 (c' r) '' Icc (a r) (b' r)) :
-          Set C.slimBs_ZSP35) := by
-  obtain ⟨-, hI, -⟩ := C.toChain.zsp04_slab_image_ZSP35
+      (∀ r, a r < b' r ∧ Icc (a r) (b' r) ⊆ C.slimAtlas.dom (c' r) ∧
+        C.slimParam (c' r) (a r) ∉ F ∧ C.slimParam (c' r) (b' r) ∉ F) ∧
+      IsCompact (⋃ r, C.slimParam (c' r) '' Icc (a r) (b' r)) ∧
+      (⋃ r, C.slimParam (c' r) '' Icc (a r) (b' r)) ⊆ C.slimBs ∧
+      C.toChain.slimSlabImage ⊆ Subtype.val '' interior
+        (Subtype.val ⁻¹' (⋃ r, C.slimParam (c' r) '' Icc (a r) (b' r)) :
+          Set C.slimBs) := by
+  obtain ⟨-, hI, -⟩ := C.toChain.slab_image
   obtain ⟨n, c', a, b', hab, hK, hKB, hKi, -⟩ :=
-    C.slimAtlas_ZSP35.exists_cover_union_BCF hI C.slimSlabImage_subset_slimBs_ZSP35 hF
+    C.slimAtlas.exists_cover_union hI C.slimSlabImage_subset_slimBs hF
       (Dset := ∅) (by simp) (by simp)
   exact ⟨n, c', a, b', hab, hK, hKB, hKi⟩
 
@@ -166,82 +166,82 @@ end Gaf02ChainE
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem contMDiff_slimCoord_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem contMDiff_slimCoord (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (j : P.slim.finite_centres.toFinset) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (C.toChain.gaf07SlimCoord_GAFC j) :=
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (C.toChain.gaf07SlimCoord j) :=
   (((EuclideanSpace.proj (0 : Fin 2)).comp ((ρ j.1)⁻¹ •
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl j))))).comp (gafStageQ P.toLocalChartFamily P.zero 2).starProjection).contDiff
     |>.comp_contMDiff C.toChain.stage_smooth.2.2
 
-theorem slim_chart_local_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
+theorem slim_chart_local (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {p : X}
     (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-      C.slimBs_ZSP35) :
-    ∃ i : P.slim.finite_centres.toFinset, p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.toChain.gaf07SlimCoord_GAFC i) p) ∧
-      ∀ q ∈ gaf07SlimY_GAFC P.toLocalChartPackets i,
-        C.toChain.gaf07SlimCoord_GAFC i q ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-        C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i q) =
+      C.slimBs) :
+    ∃ i : P.slim.finite_centres.toFinset, p ∈ gaf07SlimY P.toLocalChartPackets i ∧
+      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.toChain.gaf07SlimCoord i) p) ∧
+      ∀ q ∈ gaf07SlimY P.toLocalChartPackets i,
+        C.toChain.gaf07SlimCoord i q ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
+        C.slimParam i (C.toChain.gaf07SlimCoord i q) =
           (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q) := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp.2
-  obtain ⟨hY, hsurj⟩ := C.toChain.gaf07_slim_submersion_GAFC C.c_two_lt i p hi.1 hi.2
-  exact ⟨i, hY, hsurj, fun q hq => (C.slim_param_coord_ZSP35 i hq).2⟩
+  obtain ⟨hY, hsurj⟩ := C.toChain.slim_submersion C.c_two_lt i p hi.1 hi.2
+  exact ⟨i, hY, hsurj, fun q hq => (C.slim_param_coord i hq).2⟩
 
-theorem isOpen_slimSource_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem isOpen_slimSource (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     IsOpen ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-      (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35) := by
+      (C.toChain.E p)) ⁻¹' C.slimBs) := by
   have hcont : Continuous
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) :=
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.continuous.comp
       C.toChain.stage_smooth.2.2.continuous
   refine isOpen_iff_forall_mem_open.mpr fun p hp => ?_
-  obtain ⟨i, hY, -, -⟩ := C.slim_chart_local_ZSP35 hp
-  refine ⟨gaf07SlimY_GAFC P.toLocalChartPackets i ∩
+  obtain ⟨i, hY, -, -⟩ := C.slim_chart_local hp
+  refine ⟨gaf07SlimY P.toLocalChartPackets i ∩
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ⁻¹'
-        gaf07SlimRatio_G47 P.toLocalChartPackets, fun q hq => ⟨?_, hq.2⟩,
-    (isOpen_gaf07SlimY_GAFC P.toLocalChartPackets i).inter
-      ((isOpen_gaf07SlimRatio_ZSP35 P.toLocalChartPackets).preimage hcont), hY, hp.2⟩
-  exact (C.slim_param_coord_ZSP35 i hq.1).1.1
+        gaf07SlimRatio P.toLocalChartPackets, fun q hq => ⟨?_, hq.2⟩,
+    (isOpen_gaf07SlimY P.toLocalChartPackets i).inter
+      ((isOpen_gaf07SlimRatio P.toLocalChartPackets).preimage hcont), hY, hp.2⟩
+  exact (C.slim_param_coord i hq.1).1.1
 
-theorem slim_relOpen_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {W : Set X}
+theorem slim_relOpen (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {W : Set X}
     (hWU : W ⊆ (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-      (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35) (hW : IsOpen W) :
+      (C.toChain.E p)) ⁻¹' C.slimBs) (hW : IsOpen W) :
     ∃ O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
-      O ∩ C.slimBs_ZSP35 =
+      O ∩ C.slimBs =
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
           W := by
   have hloc : ∀ p ∈ W, ∃ O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
       IsOpen O ∧ (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ O ∧
-      O ∩ C.slimBs_ZSP35 ⊆
+      O ∩ C.slimBs ⊆
         (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
           W := by
     intro p hpW
-    obtain ⟨i, hY, hsurj, hloc⟩ := C.slim_chart_local_ZSP35 (hWU hpW)
+    obtain ⟨i, hY, hsurj, hloc⟩ := C.slim_chart_local (hWU hpW)
     have hmap := DifferentialGeometry.Topology.map_nhds_eq_of_mfderiv_surjective_at
-      (((C.contMDiff_slimCoord_ZSP35 i) p).of_le (by simp)) hsurj
-    have hN : W ∩ gaf07SlimY_GAFC P.toLocalChartPackets i ∈ 𝓝 p :=
-      (hW.inter (isOpen_gaf07SlimY_GAFC P.toLocalChartPackets i)).mem_nhds ⟨hpW, hY⟩
-    have himg : C.toChain.gaf07SlimCoord_GAFC i '' (W ∩ gaf07SlimY_GAFC P.toLocalChartPackets i) ∈
-        𝓝 (C.toChain.gaf07SlimCoord_GAFC i p) := by
+      (((C.contMDiff_slimCoord i) p).of_le (by simp)) hsurj
+    have hN : W ∩ gaf07SlimY P.toLocalChartPackets i ∈ 𝓝 p :=
+      (hW.inter (isOpen_gaf07SlimY P.toLocalChartPackets i)).mem_nhds ⟨hpW, hY⟩
+    have himg : C.toChain.gaf07SlimCoord i '' (W ∩ gaf07SlimY P.toLocalChartPackets i) ∈
+        𝓝 (C.toChain.gaf07SlimCoord i p) := by
       rw [← hmap]
       exact image_mem_map hN
     obtain ⟨O', hO'sub, hO', hpO'⟩ := _root_.mem_nhds_iff.mp himg
-    have hO'dom : O' ⊆ C.slimAtlas_ZSP35.dom i := by
+    have hO'dom : O' ⊆ C.slimAtlas.dom i := by
       intro t ht
       obtain ⟨q, ⟨hqW, hqY⟩, rfl⟩ := hO'sub ht
       obtain ⟨hb, hψ⟩ := hloc q hqY
       refine ⟨hb, ?_⟩
-      change C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i q) ∈
-        gaf07SlimRatio_G47 P.toLocalChartPackets
+      change C.slimParam i (C.toChain.gaf07SlimCoord i q) ∈
+        gaf07SlimRatio P.toLocalChartPackets
       rw [hψ]
       exact (hWU hqW).2
-    obtain ⟨O, hO, hOB⟩ := C.slimAtlas_ZSP35.image_relOpen_BCF hO' hO'dom
+    obtain ⟨O, hO, hOB⟩ := C.slimAtlas.image_relOpen hO' hO'dom
     refine ⟨O, hO, ?_, ?_⟩
     · have hmem : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-          O ∩ C.slimBs_ZSP35 := by
+          O ∩ C.slimBs := by
         rw [hOB]
         exact ⟨_, hpO', (hloc p hY).2⟩
       exact hmem.1
@@ -265,25 +265,25 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem zsp04_SK_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem exists_compact_base_cover_and_open_map
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     {F : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))} (hF : F.Finite) :
     IsOpen ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-      (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35) ∧
+      (C.toChain.E p)) ⁻¹' C.slimBs) ∧
     (∀ W : Set X, W ⊆ (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-        (C.toChain.E p)) ⁻¹' C.slimBs_ZSP35 → IsOpen W →
+        (C.toChain.E p)) ⁻¹' C.slimBs → IsOpen W →
       ∃ O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
-        O ∩ C.slimBs_ZSP35 =
+        O ∩ C.slimBs =
           (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)) ''
             W) ∧
     ∃ K' : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-      IsCompact K' ∧ K' ⊆ C.slimBs_ZSP35 ∧
-      C.toChain.slimSlabImage_ZSP35 ⊆
-        Subtype.val '' interior (Subtype.val ⁻¹' K' : Set C.slimBs_ZSP35) := by
-  obtain ⟨n, c', a, b', -, hK, hKB, hKi⟩ := C.toGaf02ChainE.zsp04_SK_ZSP35 hF
-  exact ⟨C.isOpen_slimSource_ZSP35, fun W hWU hW => C.slim_relOpen_ZSP35 hWU hW, _, hK, hKB, hKi⟩
+      IsCompact K' ∧ K' ⊆ C.slimBs ∧
+      C.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K' : Set C.slimBs) := by
+  obtain ⟨n, c', a, b', -, hK, hKB, hKi⟩ := C.toGaf02ChainE.exists_compact_base_cover hF
+  exact ⟨C.isOpen_slimSource, fun W hWU hW => C.slim_relOpen hWU hW, _, hK, hKB, hKi⟩
 
 end Final
 

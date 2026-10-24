@@ -36,27 +36,27 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def zspIsoFamily_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def levelIsotopyFamily (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : ℝ × X → ℝ :=
-  fun q => zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
+    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ × X → ℝ :=
+  fun q => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
     Real.smoothTransition q.1 *
-      (zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
-        (zspQCLM_ZSP35_BGR L Z k (f q.2) + 2 / 5 -
+      (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
+        (zeroAdjustedFunctional L Z k (f q.2) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) - 2 / 5
 
-theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
+theorem exists_supported_isotopy_zeroDomain
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞ (cgpGlobalMap_BAUGP L Z))
+    (f : X → BlockSpace (fun _ : BlockTag L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
-        cgpGlobalMap_BAUGP L Z p (.inr (.inr (.inr (.inl k))))‖ <
+        globalBlockMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
     {Hd : ℝ} (hHd : Hd < 1 / 100) (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
-      ‖mvfderiv 𝓘(ℝ, E3) f p W - mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP L Z) p W‖ ≤
+      ‖mvfderiv 𝓘(ℝ, E3) f p W - mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W))
     (hεr : εr < 1 / 2) (he : e < 1 / 40)
     (hS : IsCompact ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial ⁻¹'
@@ -68,14 +68,14 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E3)) 𝓘(ℝ, E3) ∞ (fun q : ℝ × X => Φ q.1 q.2) ∧
       (∀ x, Φ 0 x = x) ∧ (∀ t x, x ∉ K' → Φ t x = x) ∧
       Φ 1 '' {z | (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        zspDomain_ZSP35_BGR L Z k f ∧
+        zeroDomain L Z k f ∧
       Φ 1 '' {z | (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-        zspFace_ZSP35_BGR L Z k f := by
-  obtain ⟨hηc, -, -, -, -⟩ := zsp_radial_facts_ZSP35_BGR Z k
-  obtain ⟨hsub, hlev1⟩ := zsp_sublevel_eq_ZSP35_BGR L Z k f hδ₀ hZE he
-  have hh0 := contMDiff_zspH0_ZSP35_BGR Z k
-  have hk := contMDiff_zspK_ZSP35_BGR L Z k f hf
-  have hΨ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E3)) 𝓘(ℝ, ℝ) ∞ (zspIsoFamily_ZSP35_BGR L Z k f) :=
+        zeroFace L Z k f := by
+  obtain ⟨hηc, -, -, -, -⟩ := radial_facts Z k
+  obtain ⟨hsub, hlev1⟩ := zeroDomain_eq_sublevel_and_face L Z k f hδ₀ hZE he
+  have hh0 := contMDiff_referenceLevel Z k
+  have hk := contMDiff_correction L Z k f hf
+  have hΨ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E3)) 𝓘(ℝ, ℝ) ∞ (levelIsotopyFamily L Z k f) :=
     ((hh0.comp contMDiff_snd).add
       ((Real.smoothTransition.contDiff.contMDiff.comp contMDiff_fst).mul
         (hk.comp contMDiff_snd))).sub contMDiff_const
@@ -83,41 +83,41 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
     contMDiff_const
   have hτ : ∀ t : ℝ, Real.smoothTransition t ∈ Icc (0 : ℝ) 1 :=
     fun t => ⟨Real.smoothTransition.nonneg t, Real.smoothTransition.le_one t⟩
-  have hlevq : ∀ q : ℝ × X, zspIsoFamily_ZSP35_BGR L Z k f q = 0 →
-      zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
+  have hlevq : ∀ q : ℝ × X, levelIsotopyFamily L Z k f q = 0 →
+      zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
         Real.smoothTransition q.1 *
-          (zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
-            (zspQCLM_ZSP35_BGR L Z k (f q.2) + 2 / 5 -
+          (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
+            (zeroAdjustedFunctional L Z k (f q.2) + 2 / 5 -
               (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) = 2 / 5 := by
     intro q hq
-    unfold zspIsoFamily_ZSP35_BGR at hq
+    unfold levelIsotopyFamily at hq
     linarith
-  have hloc : ∀ q : ℝ × X, zspIsoFamily_ZSP35_BGR L Z k f q = 0 →
+  have hloc : ∀ q : ℝ × X, levelIsotopyFamily L Z k f q = 0 →
       |(Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2 - 2 / 5| < 1 / 500 := by
     intro q hq
-    refine zsp_level_location_ZSP35 (hτ q.1) (fun h1 h2 => ?_) (hlevq q hq)
-    have hqc := zsp_q_close_ZSP35_BGR L Z k f hZE (p := q.2) ⟨by linarith, by linarith⟩
+    refine zsp_level_location (hτ q.1) (fun h1 h2 => ?_) (hlevq q hq)
+    have hqc := zeroAdjustedFunctional_close_radial L Z k f hZE (p := q.2) ⟨by linarith, by linarith⟩
     linarith
-  have htrans : ∀ q : ℝ × X, zspIsoFamily_ZSP35_BGR L Z k f q = 0 →
+  have htrans : ∀ q : ℝ × X, levelIsotopyFamily L Z k f q = 0 →
       0 ≤ (fun _ : ℝ × X => (1 : ℝ)) q →
-      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => zspIsoFamily_ZSP35_BGR L Z k f (q.1, y)) q.2) := by
+      Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => levelIsotopyFamily L Z k f (q.1, y)) q.2) := by
     rintro q hq -
-    have hsurj := zsp_level_transversal_ZSP35_BGR L Z k f hf hF hδ₀ hZE hHd hder hεr (hτ q.1)
+    have hsurj := level_differential_surjective L Z k f hf hF hδ₀ hZE hHd hder hεr (hτ q.1)
       (hlevq q hq)
     have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
-        zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+        zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           Real.smoothTransition q.1 *
-            (zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
+            (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+              (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) q.2 :=
       ((hh0.add (contMDiff_const.mul hk)) q.2).mdifferentiableAt (by simp)
     have hm := (hd.hasMFDerivAt.sub (hasMFDerivAt_const (I := 𝓘(ℝ, E3)) (I' := 𝓘(ℝ, ℝ))
       (2 / 5 : ℝ) q.2)).mfderiv
-    have heq : (fun y => zspIsoFamily_ZSP35_BGR L Z k f (q.1, y)) = (fun z =>
-        zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+    have heq : (fun y => levelIsotopyFamily L Z k f (q.1, y)) = (fun z =>
+        zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           Real.smoothTransition q.1 *
-            (zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
+            (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+              (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) -
         fun _ => (2 / 5 : ℝ) := rfl
     rw [heq, hm]
@@ -132,7 +132,7 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial ⁻¹'
         Ioo (39 / 100 : ℝ) (41 / 100) :=
     fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  have hWS : ∀ q : ℝ × X, zspIsoFamily_ZSP35_BGR L Z k f q = 0 →
+  have hWS : ∀ q : ℝ × X, levelIsotopyFamily L Z k f q = 0 →
       0 ≤ (fun _ : ℝ × X => (1 : ℝ)) q →
       q.2 ∈ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial ⁻¹'
         Icc (398 / 1000 : ℝ) (402 / 1000) := by
@@ -145,55 +145,55 @@ theorem zsp02_supported_isotopy_kernel_ZSP35_BGR
   have hΦc : Continuous fun q : ℝ × X => Φ₂ 0 q.1 q.2 :=
     (hΦs.comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)).continuous
   have hΦ0' : ∀ x, Φ₂ 0 0 x = x := fun x => by rw [hΦ0]; rfl
-  have hlevt : ∀ t, Φ₂ 0 t '' {x | zspIsoFamily_ZSP35_BGR L Z k f (0, x) = 0} =
-      {x | zspIsoFamily_ZSP35_BGR L Z k f (t, x) = 0} := by
+  have hlevt : ∀ t, Φ₂ 0 t '' {x | levelIsotopyFamily L Z k f (0, x) = 0} =
+      {x | levelIsotopyFamily L Z k f (t, x) = 0} := by
     intro t
     have h := hΦW 0 t
     simp only [zero_le_one, and_true] at h
     exact h
-  have hsubt := image_sublevel_of_level_isotopy_ZSP35 (zspIsoFamily_ZSP35_BGR L Z k f) hΨ.continuous
+  have hsubt := image_sublevel_of_level_isotopy (levelIsotopyFamily L Z k f) hΨ.continuous
     (fun t => Φ₂ 0 t) hΦc hΦ0' (fun t => (Φ₂ 0 t).injective) (fun t => (Φ₂ 0 t).surjective)
     hlevt 1
-  have hs0 : ∀ x, zspIsoFamily_ZSP35_BGR L Z k f (0, x) =
-      zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
+  have hs0 : ∀ x, levelIsotopyFamily L Z k f (0, x) =
+      zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
     intro x
-    simp only [zspIsoFamily_ZSP35_BGR, Real.smoothTransition.zero, zero_mul, add_zero]
-  have hs1 : ∀ x, zspIsoFamily_ZSP35_BGR L Z k f (1, x) =
-      zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
-        zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
-          (zspQCLM_ZSP35_BGR L Z k (f x) + 2 / 5 -
+    simp only [levelIsotopyFamily, Real.smoothTransition.zero, zero_mul, add_zero]
+  have hs1 : ∀ x, levelIsotopyFamily L Z k f (1, x) =
+      zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
+        zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
+          (zeroAdjustedFunctional L Z k (f x) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
     intro x
-    simp only [zspIsoFamily_ZSP35_BGR, Real.smoothTransition.one, one_mul]
+    simp only [levelIsotopyFamily, Real.smoothTransition.one, one_mul]
   refine ⟨K', fun t => Φ₂ 0 t, hK', fun x hx => hK'N hx,
     hΦs.comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd),
     hΦ0', fun t x hx => hΦid 0 t x hx, ?_, ?_⟩
   · rw [← hsub]
     have h1 : {z | (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        {x | zspIsoFamily_ZSP35_BGR L Z k f (0, x) ≤ 0} := by
+        {x | levelIsotopyFamily L Z k f (0, x) ≤ 0} := by
       ext x
       simp only [mem_ofPred_eq, hs0, sub_nonpos]
-      exact zspPsi_le_iff_ZSP35.symm
-    have h2 : {z | zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
+      exact standardSmoothRamp_le_iff.symm
+    have h2 : {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+        zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+          (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) ≤ 2 / 5} =
-        {x | zspIsoFamily_ZSP35_BGR L Z k f (1, x) ≤ 0} := by
+        {x | levelIsotopyFamily L Z k f (1, x) ≤ 0} := by
       ext x
       simp only [mem_ofPred_eq, hs1, sub_nonpos]
     rw [h1, h2]
     exact hsubt
   · rw [← hlev1]
     have h1 : {z | (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
-        {x | zspIsoFamily_ZSP35_BGR L Z k f (0, x) = 0} := by
+        {x | levelIsotopyFamily L Z k f (0, x) = 0} := by
       ext x
       simp only [mem_ofPred_eq, hs0, sub_eq_zero]
-      exact zspPsi_eq_iff_ZSP35.symm
-    have h2 : {z | zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 -
+      exact standardSmoothRamp_eq_iff.symm
+    have h2 : {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+        zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+          (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) = 2 / 5} =
-        {x | zspIsoFamily_ZSP35_BGR L Z k f (1, x) = 0} := by
+        {x | levelIsotopyFamily L Z k f (1, x) = 0} := by
       ext x
       simp only [mem_ofPred_eq, hs1, sub_eq_zero]
     rw [h1, h2]

@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.SmoothReconstruction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
 
 set_option autoImplicit false
 noncomputable section
@@ -37,7 +40,7 @@ theorem geometrizes_of_smooth_history (M : ConnectedClosedOrientedManifold.{u} 3
     Geometrizes M := by
   have h0 := componentsGeometrize_history H completion discarded cycles final 0
   have hM := componentsGeometrize_of_orientedDiffeomorph
-    (HistoryEndpointInputs.initialOrientedDiffeomorph A) h0
+    (HistoryReconstruction.initialOrientedDiffeomorph A) h0
   apply (componentsGeometrize_iff M).mp
   simpa only [OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold] using hM
 

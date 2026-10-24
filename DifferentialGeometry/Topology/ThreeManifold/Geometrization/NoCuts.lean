@@ -96,7 +96,7 @@ theorem quotientMap_eq_reconstruction_symm :
   apply (quotientHomeomorph P).injective
   exact ((quotientHomeomorph P).apply_symm_apply x).symm
 
-def assembly : SmoothAssembly (boundary P) := by
+def assembly : Smooth (boundary P) := by
   let Q := quotientManifold P
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (boundary P).Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ (boundary P).Assembled := Q.smooth

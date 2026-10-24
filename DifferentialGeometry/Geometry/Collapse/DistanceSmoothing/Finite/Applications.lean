@@ -37,7 +37,7 @@ theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-theorem exists_localized_distance_smoothing_lfr02_of_arccos [CompleteSpace M] {r : ℕ∞}
+theorem exists_localized_distance_smoothing_finite_of_arccos [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

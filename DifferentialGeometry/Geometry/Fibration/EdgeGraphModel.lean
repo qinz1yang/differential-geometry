@@ -26,54 +26,54 @@ section Generic
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
   [∀ t, InnerProductSpace ℝ (V t)]
 
-def blockGraph_KC3 (φ : ∀ t, ℝ → V t) (a : ℝ) : PiLp 2 V :=
+def blockGraph (φ : ∀ t, ℝ → V t) (a : ℝ) : PiLp 2 V :=
   WithLp.toLp 2 fun t => φ t a
 
 omit [Fintype κ] [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)] in
-theorem blockGraph_apply_KC3 (φ : ∀ t, ℝ → V t) (a : ℝ) (t : κ) :
-    blockGraph_KC3 φ a t = φ t a :=
+theorem blockGraph_apply (φ : ∀ t, ℝ → V t) (a : ℝ) (t : κ) :
+    blockGraph φ a t = φ t a :=
   rfl
 
-theorem contDiff_blockGraph_KC3 {φ : ∀ t, ℝ → V t} {n : WithTop ℕ∞}
-    (hφ : ∀ t, ContDiff ℝ n (φ t)) : ContDiff ℝ n (blockGraph_KC3 φ) := by
+theorem contDiff_blockGraph {φ : ∀ t, ℝ → V t} {n : WithTop ℕ∞}
+    (hφ : ∀ t, ContDiff ℝ n (φ t)) : ContDiff ℝ n (blockGraph φ) := by
   have h : ContDiff ℝ n (fun a => fun t => φ t a) := contDiff_pi.2 hφ
   exact (PiLp.continuousLinearEquiv 2 ℝ V).symm.contDiff.comp h
 
 omit [Fintype κ] in
-theorem fderiv_blockGraph_apply_KC3 [Finite κ] {φ : ∀ t, ℝ → V t} (hφ : ∀ t, Differentiable ℝ (φ t))
+theorem fderiv_blockGraph_apply [Finite κ] {φ : ∀ t, ℝ → V t} (hφ : ∀ t, Differentiable ℝ (φ t))
     (a x : ℝ) (t : κ) :
-    fderiv ℝ (blockGraph_KC3 φ) a x t = fderiv ℝ (φ t) a x := by
+    fderiv ℝ (blockGraph φ) a x t = fderiv ℝ (φ t) a x := by
   have := Fintype.ofFinite κ
-  have hΦ : Differentiable ℝ (blockGraph_KC3 φ) := by
+  have hΦ : Differentiable ℝ (blockGraph φ) := by
     have h : Differentiable ℝ (fun a => fun t => φ t a) := differentiable_pi.2 hφ
     exact (PiLp.continuousLinearEquiv 2 ℝ V).symm.differentiable.comp h
   let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t
   have h := π.hasFDerivAt.comp a (hΦ a).hasFDerivAt
-  have hfun : (π ∘ blockGraph_KC3 φ) = φ t := rfl
+  have hfun : (π ∘ blockGraph φ) = φ t := rfl
   rw [hfun] at h
   rw [h.fderiv]
   rfl
 
-theorem blockGraph_bounds_KC3 {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t)) (s : Finset κ)
+theorem blockGraph_bounds {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t)) (s : Finset κ)
     {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
     (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
     (h2 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (fderiv ℝ (φ t)) a‖ ≤ B) (a : ℝ) :
-    ‖fderiv ℝ (blockGraph_KC3 φ) a‖ ≤ Real.sqrt (s.card : ℝ) * B ∧
-      ‖fderiv ℝ (fderiv ℝ (blockGraph_KC3 φ)) a‖ ≤ Real.sqrt (s.card : ℝ) * B := by
+    ‖fderiv ℝ (blockGraph φ) a‖ ≤ Real.sqrt (s.card : ℝ) * B ∧
+      ‖fderiv ℝ (fderiv ℝ (blockGraph φ)) a‖ ≤ Real.sqrt (s.card : ℝ) * B := by
   have hφd : ∀ t, Differentiable ℝ (φ t) := fun t => (hφ t).differentiable (by norm_num)
   have hcomp2 : ∀ (x y : ℝ) (t : κ),
-      fderiv ℝ (fderiv ℝ (blockGraph_KC3 φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
+      fderiv ℝ (fderiv ℝ (blockGraph φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
     intro x y t
-    have hΦ : ContDiff ℝ 2 (blockGraph_KC3 φ) := contDiff_blockGraph_KC3 hφ
-    have hDΦ : Differentiable ℝ (fderiv ℝ (blockGraph_KC3 φ)) :=
+    have hΦ : ContDiff ℝ 2 (blockGraph φ) := contDiff_blockGraph hφ
+    have hDΦ : Differentiable ℝ (fderiv ℝ (blockGraph φ)) :=
       ((contDiff_succ_iff_fderiv (n := 1)).mp hΦ).2.2.differentiable (by norm_num)
     let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t
     let Cπ : (ℝ →L[ℝ] PiLp 2 V) →L[ℝ] (ℝ →L[ℝ] V t) :=
       ContinuousLinearMap.compL ℝ ℝ (PiLp 2 V) (V t) π
-    have hfun : (Cπ ∘ fderiv ℝ (blockGraph_KC3 φ)) = fderiv ℝ (φ t) := by
+    have hfun : (Cπ ∘ fderiv ℝ (blockGraph φ)) = fderiv ℝ (φ t) := by
       funext b
       refine ContinuousLinearMap.ext fun z => ?_
-      exact fderiv_blockGraph_apply_KC3 hφd b z t
+      exact fderiv_blockGraph_apply hφd b z t
     have h := Cπ.hasFDerivAt.comp a (hDΦ a).hasFDerivAt
     rw [hfun] at h
     rw [h.fderiv]
@@ -90,15 +90,15 @@ theorem blockGraph_bounds_KC3 {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff �
   constructor
   · refine ContinuousLinearMap.norm_le_sqrt_active_blocks _ s hB (fun x t ht => ?_)
       (fun x t ht => ?_)
-    · rw [fderiv_blockGraph_apply_KC3 hφd]
+    · rw [fderiv_blockGraph_apply hφd]
       exact ((fderiv ℝ (φ t) a).le_opNorm x).trans
         (mul_le_mul_of_nonneg_right (h1 t ht a) (norm_nonneg x))
-    · rw [fderiv_blockGraph_apply_KC3 hφd, hzero1 t ht a]
+    · rw [fderiv_blockGraph_apply hφd, hzero1 t ht a]
       rfl
   · refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
     have hBx : 0 ≤ B * ‖x‖ := mul_nonneg hB (norm_nonneg x)
     have h := ContinuousLinearMap.norm_le_sqrt_active_blocks
-      (fderiv ℝ (fderiv ℝ (blockGraph_KC3 φ)) a x) s hBx (fun y t ht => ?_) (fun y t ht => ?_)
+      (fderiv ℝ (fderiv ℝ (blockGraph φ)) a x) s hBx (fun y t ht => ?_) (fun y t ht => ?_)
     · calc _ ≤ Real.sqrt (s.card : ℝ) * (B * ‖x‖) := h
         _ = Real.sqrt (s.card : ℝ) * B * ‖x‖ := by ring
     · rw [hcomp2]
@@ -113,24 +113,24 @@ end Generic
 
 section Lift
 
-def blockLift_KC3 : WithLp 2 (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
+def blockLift : WithLp 2 (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
   ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).comp
     ((planeAxis.prodMap (ContinuousLinearMap.id ℝ ℝ)).comp
       (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ : WithLp 2 (ℝ × ℝ) →L[ℝ] ℝ × ℝ))
 
-theorem blockLift_apply_KC3 (m : WithLp 2 (ℝ × ℝ)) :
-    blockLift_KC3 m = WithLp.toLp 2 (planeAxis m.fst, m.snd) :=
+theorem blockLift_apply (m : WithLp 2 (ℝ × ℝ)) :
+    blockLift m = WithLp.toLp 2 (planeAxis m.fst, m.snd) :=
   rfl
 
-theorem norm_blockLift_apply_KC3 (m : WithLp 2 (ℝ × ℝ)) : ‖blockLift_KC3 m‖ = ‖m‖ := by
-  rw [blockLift_apply_KC3, WithLp.prod_norm_eq_of_L2, WithLp.prod_norm_eq_of_L2]
+theorem norm_blockLift_apply (m : WithLp 2 (ℝ × ℝ)) : ‖blockLift m‖ = ‖m‖ := by
+  rw [blockLift_apply, WithLp.prod_norm_eq_of_L2, WithLp.prod_norm_eq_of_L2]
   change Real.sqrt (‖planeAxis m.fst‖ ^ 2 + ‖m.snd‖ ^ 2) = _
   rw [norm_planeAxis]
   simp only [Real.norm_eq_abs]
 
-theorem norm_blockLift_le_KC3 : ‖blockLift_KC3‖ ≤ 1 :=
+theorem norm_blockLift_le : ‖blockLift‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun m => by
-    rw [norm_blockLift_apply_KC3, one_mul]
+    rw [norm_blockLift_apply, one_mul]
 
 theorem affine_comp_bounds_KC3 {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {W : ℝ → G} (hW : ContDiff ℝ 2 W) {B σ c : ℝ} (hσ : |σ| ≤ 1) (hB : 0 ≤ B)
@@ -194,15 +194,15 @@ theorem clm_comp_bounds_KC3 {G H : Type*} [NormedAddCommGroup G] [NormedSpace �
     rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
     exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
-theorem lifted_affine_bounds_KC3 {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B σ c : ℝ}
+theorem lifted_affine_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B σ c : ℝ}
     (hσ : |σ| ≤ 1) (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
-    ‖fderiv ℝ (fun a => blockLift_KC3 (W (σ * a + c))) a‖ ≤ B ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (W (σ * a + c)))) a‖ ≤ B := by
+    ‖fderiv ℝ (fun a => blockLift (W (σ * a + c))) a‖ ≤ B ∧
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (W (σ * a + c)))) a‖ ≤ B := by
   have haff := affine_comp_bounds_KC3 hW (c := c) hσ hB h1 h2
   have hWc : ContDiff ℝ 2 (fun a => W (σ * a + c)) :=
     hW.comp ((contDiff_const.mul contDiff_id).add contDiff_const)
-  exact clm_comp_bounds_KC3 blockLift_KC3 norm_blockLift_le_KC3 hWc (fun y => (haff y).1)
+  exact clm_comp_bounds_KC3 blockLift norm_blockLift_le hWc (fun y => (haff y).1)
     (fun y => (haff y).2) a
 
 end Lift
@@ -224,18 +224,18 @@ def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
   | .inl _ => 0
   | .inr (.inl j) =>
       if j.1 ∈ egpSlimList L i then
-        fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
+        fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
           (sgn (.inr (.inl j)) * a + c (.inr (.inl j))))
       else 0
   | .inr (.inr (.inl j)) =>
-      if j.1 = i then fun a => blockLift_KC3 (WithLp.toLp 2 (a, 1))
+      if j.1 = i then fun a => blockLift (WithLp.toLp 2 (a, 1))
       else if j.1 ∈ egpEdgeList L i then
-        fun a => blockLift_KC3 (graphPacketModelBlock Δ (ρ j.1 / ρ i)
+        fun a => blockLift (scaledModelBlock Δ (ρ j.1 / ρ i)
           (sgn (.inr (.inr (.inl j))) * a + c (.inr (.inr (.inl j)))))
       else 0
   | .inr (.inr (.inr (.inl k))) =>
       if k.1 ∈ zeroMeetingList Z i (20 * Δ) then
-        fun a => blockLift_KC3 (zeroModelBlock
+        fun a => blockLift (zeroModelBlock
           ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
           (sgn (.inr (.inr (.inr (.inl k)))) * a + c (.inr (.inr (.inr (.inl k))))))
       else 0
@@ -244,7 +244,7 @@ def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
 def egpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : CGPTag L Z → ℝ) : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
-  blockGraph_KC3 (egpModelComponent L Z i sgn c)
+  blockGraph (egpModelComponent L Z i sgn c)
 
 def egpModelListed (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → Prop
@@ -261,7 +261,7 @@ def egpGraphConst : ℝ := 1000 * (egp02ListBound + 2) * (egpProfileConst + 1)
 theorem one_le_egpProfileConst : 1 ≤ egpProfileConst :=
   edgeProfileDerivativeBound_ge_one.trans (le_max_left _ _)
 
-theorem own_block_bounds_KC3 :
+theorem own_block_bounds :
     ContDiff ℝ ∞ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) ∧
       ∀ a : ℝ, ‖fderiv ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a‖ ≤ 1 ∧
         ‖fderiv ℝ (fderiv ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))) a‖ ≤
@@ -319,16 +319,16 @@ theorem contDiff_egpModelComponent
   · exact contDiff_const
   · simp only [egpModelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_sgpModelBlock _ _).comp (haff _ _))
+    · exact blockLift.contDiff.comp ((contDiff_sgpModelBlock _ _).comp (haff _ _))
     · exact contDiff_const
   · simp only [egpModelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp own_block_bounds_KC3.1
-    · exact blockLift_KC3.contDiff.comp ((contDiff_graphPacketModelBlock _ _).comp (haff _ _))
+    · exact blockLift.contDiff.comp own_block_bounds.1
+    · exact blockLift.contDiff.comp ((contDiff_graphPacketModelBlock _ _).comp (haff _ _))
     · exact contDiff_const
   · simp only [egpModelComponent]
     split_ifs
-    · exact blockLift_KC3.contDiff.comp ((contDiff_zeroModelBlock _).comp (haff _ _))
+    · exact blockLift.contDiff.comp ((contDiff_zeroModelBlock _).comp (haff _ _))
     · exact contDiff_const
   · exact contDiff_const
 
@@ -336,7 +336,7 @@ theorem contDiff_egpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : CGPTag L Z → ℝ) : ContDiff ℝ ∞ (egpModelGraph L Z i sgn c) :=
-  contDiff_blockGraph_KC3 (contDiff_egpModelComponent L Z i sgn c)
+  contDiff_blockGraph (contDiff_egpModelComponent L Z i sgn c)
 
 theorem egpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
@@ -370,7 +370,7 @@ theorem blockRestrict_egpModelGraph
     rfl
 
 open Classical in
-theorem egp06_model_kernel
+theorem model_kernel
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X} (hi : i ∈ L.edge.centres)
     (sgn c : CGPTag L Z → ℝ) (hΔ : 1 ≤ Δ) (hsgn : ∀ t, |sgn t| ≤ 1)
@@ -400,33 +400,33 @@ theorem egp06_model_kernel
       have hℓ : 1 ≤ 10 ^ 5 * Δ := by linarith only [hΔ]
       have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ (hS j.1 hl') y
       simp only [egpModelComponent, hl', ite_true]
-      exact lifted_affine_bounds_KC3 ((contDiff_sgpModelBlock _ _).of_le (by simp)) (hsgn _) hB
+      exact lifted_affine_bounds ((contDiff_sgpModelBlock _ _).of_le (by simp)) (hsgn _) hB
         (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPs]))
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [egpModelComponent, hji, ite_true]
-        have h := clm_comp_bounds_KC3 blockLift_KC3 norm_blockLift_le_KC3
-          (own_block_bounds_KC3.1.of_le (by simp)) (fun y => (own_block_bounds_KC3.2 y).1)
-          (fun y => (own_block_bounds_KC3.2 y).2) a
+        have h := clm_comp_bounds_KC3 blockLift norm_blockLift_le
+          (own_block_bounds.1.of_le (by simp)) (fun y => (own_block_bounds.2 y).1)
+          (fun y => (own_block_bounds.2 y).2) a
         exact ⟨h.1.trans hB1, h.2.trans hB1⟩
       · have hl' : j.1 ∈ egpEdgeList L i := hl.resolve_left hji
         have hW (y : ℝ) := graphPacketModelBlock_derivative_bounds hΔ (hE j.1 hl') y
         simp only [egpModelComponent, hji, hl', ite_true, ite_false]
-        exact lifted_affine_bounds_KC3 ((contDiff_graphPacketModelBlock _ _).of_le (by simp))
+        exact lifted_affine_bounds ((contDiff_graphPacketModelBlock _ _).of_le (by simp))
           (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPe]))
           (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPe])) a
     · have hl' : k.1 ∈ zeroMeetingList Z i (20 * Δ) := hl
       have hW (y : ℝ) := zeroModelBlock_derivative_bounds
         (hZ k.1 ((Set.Finite.mem_toFinset _).mp k.2) hl') y
       simp only [egpModelComponent, hl', ite_true]
-      exact lifted_affine_bounds_KC3 ((contDiff_zeroModelBlock _).of_le (by simp)) (hsgn _) hB
+      exact lifted_affine_bounds ((contDiff_zeroModelBlock _).of_le (by simp)) (hsgn _) hB
         (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPz]))
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPz])) a
     · exact hl.elim
   have hz : ∀ t, t ∉ S → egpModelComponent L Z i sgn c t = 0 := fun t ht =>
     egpModelComponent_eq_zero L Z i sgn c t fun hl =>
       ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩)
-  have hmain := blockGraph_bounds_KC3
+  have hmain := blockGraph_bounds
     (fun t => (contDiff_egpModelComponent L Z i sgn c t).of_le (by simp)) S hB hz
     (fun t ht a => (hblock t ht a).1) (fun t ht a => (hblock t ht a).2) a
   have hown : (.inr (.inr (.inl ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩)) : CGPTag L Z) ∈ S :=
@@ -513,7 +513,7 @@ theorem egpModelListed_card_le
     have h : SS.card ≤ {y | y ∈ L.slim.centres ∧ y ∈ egpSlimList L i}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 L.slim.finite_centres
+      exact ncard_subtype_le L.slim.finite_centres
         (p := fun y => y ∈ egpSlimList L i) (q := fun y => y ∈ egpSlimList L i) fun _ _ hy => hy
     refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
     exact L.slim.finite_centres.subset fun y hy => hy.1
@@ -522,7 +522,7 @@ theorem egpModelListed_card_le
     have h : SE.card ≤ {y | y ∈ L.edge.centres ∧ (y = i ∨ y ∈ egpEdgeList L i)}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 L.edge.finite_centres
+      exact ncard_subtype_le L.edge.finite_centres
         (p := fun y => y = i ∨ y ∈ egpEdgeList L i) (q := fun y => y = i ∨ y ∈ egpEdgeList L i)
         fun _ _ hy => hy
     refine h.trans ((Set.ncard_le_ncard (t := insert i (egpEdgeList L i))
@@ -546,12 +546,12 @@ theorem egpModelListed_card_le
     have h : SZ.card ≤ {y | y ∈ P.zero.centres ∧ y ∈ zeroMeetingList P.zero i (20 * Δ)}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 P.zero.finite_centres
+      exact ncard_subtype_le P.zero.finite_centres
         (p := fun y => y ∈ zeroMeetingList P.zero i (20 * Δ))
         (q := fun y => y ∈ zeroMeetingList P.zero i (20 * Δ)) fun _ _ hy => hy
     refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
     exact P.zero.finite_centres.subset fun y hy => hy.1
-  have hlist := egp02_list_count L hΛ hΔ0 hLΛ i
+  have hlist := list_count L hΛ hΔ0 hLΛ i
   have hcardR : ((Finset.univ.filter (egpModelListed L P.zero i)).card : ℝ) ≤
       SS.card + SE.card + SZ.card := by exact_mod_cast hcard
   have hSSR : (SS.card : ℝ) ≤ (egpSlimList L i).ncard := by exact_mod_cast hSS
@@ -560,7 +560,7 @@ theorem egpModelListed_card_le
   linarith only [hcardR, hSSR, hSER, hSZR, hlist]
 
 open Classical in
-theorem egp06_model
+theorem edgeGraph_model
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {i : X}
@@ -586,7 +586,7 @@ theorem egp06_model
   have hS : ∀ j ∈ egpSlimList P.toLocalChartFamily i, 99 / 100 ≤ ρ j / ρ i := by
     intro j hj
     obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
-    have hsl := fc18_slim_row P.toLocalChartFamily hΔ0 hjc
+    have hsl := slim_row P.toLocalChartFamily hΔ0 hjc
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y₀, hsl.1 hy1, hy2⟩
     have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -602,7 +602,7 @@ theorem egp06_model
     obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
     have h14 := (fc18_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j, hΔ]
     exact (edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm).1.le
   have hZ : ∀ k (hk : k ∈ P.zero.centres), k ∈ zeroMeetingList P.zero i (20 * Δ) →
@@ -617,7 +617,7 @@ theorem egp06_model
         linarith only [hT, hΔ0]
       have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
       linarith only [h1, h2]
-    obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO P hΛ he hT0 i (by positivity) hsmall
+    obtain ⟨-, hcl⟩ := zero_meeting_clauses P hΛ he hT0 i (by positivity) hsmall
     have h := ((hcl k hk' hm).1 i (mem_ball_self (by positivity))).2.2.2.2
     have hT20 : 1 ≤ T / 20 := by
       rw [le_div_iff₀ (by norm_num)]
@@ -626,7 +626,7 @@ theorem egp06_model
     exact hT20.trans h
   refine ⟨contDiff_egpModelGraph _ _ i sgn c, fun j hj a => egpModelGraph_own _ _ i sgn c j hj a,
     fun a => blockRestrict_egpModelGraph _ _ i sgn c a, fun a => ?_⟩
-  exact egp06_model_kernel P.toLocalChartFamily P.zero hi sgn c hΔ hsgn hS hE hZ
+  exact model_kernel P.toLocalChartFamily P.zero hi sgn c hΔ hsgn hS hE hZ
     (egpModelListed_card_le P hΛ hΔ hLΛ he hT i) a
 
 end Family

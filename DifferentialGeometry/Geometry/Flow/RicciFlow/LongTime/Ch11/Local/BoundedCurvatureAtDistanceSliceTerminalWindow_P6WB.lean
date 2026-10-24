@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow_P6WB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -289,7 +291,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
   have hUreb (n : ℕ) := rebase_ball_subset_P6WB ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
-    (Asl n).exists_rebase_chain_window_P6WB Cgrad (hq n) (U n) (a n) (hat n)
+    (Asl n).exists_rebase_chain_window Cgrad (hq n) (U n) (a n) (hat n)
       (fun y' hy' t' ht' hat' hq' v => hgrad n y' hy' t' ht' hat' hq' v)
       (y n) (z n) (hz n) (hzmax n) (hUreb n)
   have hQy (n : ℕ) : (G n).flow.scalar (t n) (y n) ≤ max (q n) ((G n).flow.scalar (t n) (y n)) :=
@@ -327,7 +329,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) :=
-    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N
+    RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late
     (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
     (a n) (hT0 n) (hpinch n) (hpinchG n) (U n) (hslabs n) (hder n) le_rfl (hradius n) (y n)
     (hnot n) (pc n)
@@ -374,7 +376,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
       _ ≤ Bw n * max (q n) ((G n).flow.scalar (t n) (y n)) :=
           mul_le_mul_of_nonneg_left (hQy n) (hBwpos n).le
       _ = max (q n) ((G n).flow.scalar (t n) (y n)) * Bw n := mul_comm _ _
-  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_window_P6WB
+  obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_window
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq U a hat
     hslabs
     (fun n y' hy' t' ht' hat' hq' => hder n y' hy' t' ht' hat' hq')
@@ -475,7 +477,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
       mul_nonneg hn1 hRyn.le]
 
 theorem
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window_P6WB
+    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :

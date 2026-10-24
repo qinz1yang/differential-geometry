@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
-import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Geometry.TensorField.Field
 import DifferentialGeometry.Topology.Manifold.Boundary.MorseProjectiveObstruction
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalTriviality
 import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary

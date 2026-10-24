@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -15,11 +16,11 @@ section Window
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) (N : ℕ)
   (i : Fin (T.history N).eventCount)
 
-def sliceHomeo_SG2 (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
+def sliceHomeo (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc) :
     ((T.history N).stage i.castSucc).Carrier ≃ₜ (postStage T s).Carrier :=
-  carrierHomeo_CPD2 ((congrArg (T.history N).stage hact).symm.trans
-    (postStage_eq_stage_active_CPD2 T N ⟨s, hs0, hsh⟩).symm)
+  carrierHomeo ((congrArg (T.history N).stage hact).symm.trans
+    (postStage_eq_stage_active T N ⟨s, hs0, hsh⟩).symm)
 
 variable (hFL : i.castSucc ≤ i.succ) (J : Set ℝ)
   (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon)
@@ -27,28 +28,28 @@ variable (hFL : i.castSucc ≤ i.succ) (J : Set ℝ)
     i.castSucc ≤ (T.history N).activeStage ⟨t, h0, h1⟩ ∧
       (T.history N).activeStage ⟨t, h0, h1⟩ ≤ i.succ)
 
-theorem windowEmbed_eq_SG2 (s : ℝ) (hs : s ∈ J)
+theorem windowEmbed_eq (s : ℝ) (hs : s ∈ J)
     (hact : (T.history N).activeStage ⟨s, (hJh s hs).1, (hJh s hs).2⟩ = i.castSucc)
     (w : (T.history N).backwardSurvivorDomain i.castSucc i.succ hFL) :
-    windowEmbed_SG T N i.castSucc i.succ hFL J hJh hst s hs w =
-      sliceHomeo_SG2 T N i s (hJh s hs).1 (hJh s hs).2 hact
+    windowEmbed T N i.castSucc i.succ hFL J hJh hst s hs w =
+      sliceHomeo T N i s (hJh s hs).1 (hJh s hs).2 hact
         ((T.history N).backwardSurvivorMap i.castSucc i.succ hFL i.castSucc le_rfl hFL w) := by
   have key : ∀ (j : Fin ((T.history N).eventCount + 1)) (hj : j = i.castSucc)
       (h1 : i.castSucc ≤ j) (h2 : j ≤ i.succ) (e1 : postStage T s = (T.history N).stage j)
       (e2 : (T.history N).stage i.castSucc = postStage T s),
-      carrierHomeo_CPD2 e1.symm
+      carrierHomeo e1.symm
         ((T.history N).backwardSurvivorMap i.castSucc i.succ hFL j h1 h2 w) =
-        carrierHomeo_CPD2 e2
+        carrierHomeo e2
           ((T.history N).backwardSurvivorMap i.castSucc i.succ hFL i.castSucc le_rfl hFL w) := by
     intro j hj
     subst hj
     intros
     rfl
-  exact key _ hact _ _ (postStage_eq_stage_active_CPD2 T N ⟨s, (hJh s hs).1, (hJh s hs).2⟩)
+  exact key _ hact _ _ (postStage_eq_stage_active T N ⟨s, (hJh s hs).1, (hJh s hs).2⟩)
     ((congrArg (T.history N).stage hact).symm.trans
-      (postStage_eq_stage_active_CPD2 T N ⟨s, (hJh s hs).1, (hJh s hs).2⟩).symm)
+      (postStage_eq_stage_active T N ⟨s, (hJh s hs).1, (hJh s hs).2⟩).symm)
 
-theorem range_backwardSurvivorMap_SG2 :
+theorem range_backwardSurvivorMap :
     range ((T.history N).backwardSurvivorMap i.castSucc i.succ hFL i.castSucc le_rfl hFL) =
       {x | ∃ q, ((T.history N).event i).RegularCrossing x q} := by
   ext x
@@ -66,32 +67,32 @@ theorem range_backwardSurvivorMap_SG2 :
 
 variable {p : CutoffParameters}
 
-theorem exists_window_separation_SG2 (R : GeometricCutoffRecord (T.history N) i p)
+theorem exists_window_separation (R : GeometricCutoffRecord (T.history N) i p)
     (hcol : ∀ b : ((T.history N).event i).RetainedBoundaryIndex,
       100 < ((R.static b).delta)⁻¹) :
     ∃ KD : Set ((T.history N).backwardSurvivorDomain i.castSucc i.succ hFL), IsCompact KD ∧
       ∀ (s : ℝ) (hs : s ∈ J)
         (hact : (T.history N).activeStage ⟨s, (hJh s hs).1, (hJh s hs).2⟩ = i.castSucc),
         ∃ U V : Set (postStage T s).Carrier, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧
-          U ⊆ windowEmbed_SG T N i.castSucc i.succ hFL J hJh hst s hs '' interior KD ∧
-          (∀ x, (∀ b, x ∉ sliceHomeo_SG2 T N i s (hJh s hs).1 (hJh s hs).2 hact ''
-              neckSlab_SG2 R b {50}) → x ∈ U ∪ V) ∧
-          ∀ x ∈ range (windowEmbed_SG T N i.castSucc i.succ hFL J hJh hst s hs),
-            (∀ b, x ∉ sliceHomeo_SG2 T N i s (hJh s hs).1 (hJh s hs).2 hact ''
-              neckSlab_SG2 R b (Icc 0 50)) → x ∈ U := by
+          U ⊆ windowEmbed T N i.castSucc i.succ hFL J hJh hst s hs '' interior KD ∧
+          (∀ x, (∀ b, x ∉ sliceHomeo T N i s (hJh s hs).1 (hJh s hs).2 hact ''
+              neckSlab R b {50}) → x ∈ U ∪ V) ∧
+          ∀ x ∈ range (windowEmbed T N i.castSucc i.succ hFL J hJh hst s hs),
+            (∀ b, x ∉ sliceHomeo T N i s (hJh s hs).1 (hJh s hs).2 hact ''
+              neckSlab R b (Icc 0 50)) → x ∈ U := by
   obtain ⟨K, U, V, hKc, hKreg, hUo, hVo, hUV, hUK, hsep, hcrit⟩ :=
-    exists_event_separation_SG2 R hcol
+    exists_event_separation R hcol
   set Φ := (T.history N).backwardSurvivorMap i.castSucc i.succ hFL i.castSucc le_rfl hFL with hΦ
   have hemb : Topology.IsOpenEmbedding Φ :=
-    isOpenEmbedding_survivorMap_CPD7 (T.history N) i.castSucc i.succ hFL i.castSucc le_rfl hFL
+    isOpenEmbedding_survivorMap (T.history N) i.castSucc i.succ hFL i.castSucc le_rfl hFL
   have hrange : range Φ = {x | ∃ q, ((T.history N).event i).RegularCrossing x q} :=
-    range_backwardSurvivorMap_SG2 T N i hFL
+    range_backwardSurvivorMap T N i hFL
   have hKr : K ⊆ range Φ := fun x hx => by rw [hrange]; exact hKreg x hx
   refine ⟨Φ ⁻¹' K, hemb.isEmbedding.isInducing.isCompact_preimage' hKc hKr, ?_⟩
   intro s hs hact
-  set e := sliceHomeo_SG2 T N i s (hJh s hs).1 (hJh s hs).2 hact with he
-  have hι : ∀ w, windowEmbed_SG T N i.castSucc i.succ hFL J hJh hst s hs w = e (Φ w) :=
-    fun w => windowEmbed_eq_SG2 T N i hFL J hJh hst s hs hact w
+  set e := sliceHomeo T N i s (hJh s hs).1 (hJh s hs).2 hact with he
+  have hι : ∀ w, windowEmbed T N i.castSucc i.succ hFL J hJh hst s hs w = e (Φ w) :=
+    fun w => windowEmbed_eq T N i hFL J hJh hst s hs hact w
   have hUint : U ⊆ Φ '' interior (Φ ⁻¹' K) := by
     intro u hu
     have huK : u ∈ K := interior_subset (hUK hu)
@@ -102,7 +103,7 @@ theorem exists_window_separation_SG2 (R : GeometricCutoffRecord (T.history N) i 
     exact h1 (hUK hu)
   refine ⟨e '' U, e '' V, e.isOpenMap _ hUo, e.isOpenMap _ hVo,
     (Set.disjoint_image_iff e.injective).2 hUV, ?_, ?_, ?_⟩
-  · have : windowEmbed_SG T N i.castSucc i.succ hFL J hJh hst s hs '' interior (Φ ⁻¹' K) =
+  · have : windowEmbed T N i.castSucc i.succ hFL J hJh hst s hs '' interior (Φ ⁻¹' K) =
         e '' (Φ '' interior (Φ ⁻¹' K)) := by
       rw [image_image]
       exact image_congr fun w _ => hι w
@@ -123,7 +124,7 @@ end Window
 
 section Stages
 
-theorem window_stages_eq_of_event_SG2 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem window_stages_eq_of_event (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {Fs Ls : Fin (H.eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ H.horizon) (hτJ : H.time i.succ ∈ J)
     (hleft : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ H.horizon), t ∈ J → t < H.time i.succ →
@@ -148,7 +149,7 @@ theorem window_stages_eq_of_event_SG2 (H : ObservedHistory.{u}) (i : Fin H.event
       (lt_of_le_of_lt (H.activeStage_time_le ⟨t, h0, h1⟩) htτ)
   · exact H.le_activeStage ⟨t, h0, h1⟩ _ (le_max_left _ _)
 
-theorem exists_event_index_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_event_index {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes) (N : ℕ) (hN : τ₀ ≤ N) :
     ∃ i : Fin (T.history N).eventCount, (T.history N).time i.succ = τ₀ := by
   obtain ⟨n, hn⟩ := mem_iUnion.1 hτ
@@ -164,7 +165,7 @@ theorem exists_event_index_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change _ = (T.history N).time (Fin.cast R.count_eq i).succ at he
     exact ⟨Fin.cast R.count_eq i, he.symm.trans hi⟩
 
-theorem window_event_stages_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem window_event_stages {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (N : ℕ) {τ₀ : ℝ} (hτ : τ₀ ∈ T.eventTimes)
     {Fs Ls : Fin ((T.history N).eventCount + 1)} {J : Set ℝ} (hJo : IsOpen J)
     (hJh : ∀ t ∈ J, 0 ≤ t ∧ t ≤ (T.history N).horizon) (hτJ : τ₀ ∈ J)
@@ -177,9 +178,9 @@ theorem window_event_stages_SG2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hN : τ₀ ≤ N := by
     have := (hJh τ₀ hτJ).2
     rwa [T.horizon_eq] at this
-  obtain ⟨i, hi⟩ := exists_event_index_SG2 T hτ N hN
+  obtain ⟨i, hi⟩ := exists_event_index T hτ N hN
   subst hi
-  exact ⟨i, rfl, window_stages_eq_of_event_SG2 (T.history N) i hJo hJh hτJ hleft hright⟩
+  exact ⟨i, rfl, window_stages_eq_of_event (T.history N) i hJo hJh hτJ hleft hright⟩
 
 end Stages
 
@@ -187,12 +188,12 @@ section Middle
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem mem_cutSphere_of_middle_SG2 (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer δ → X)
+theorem mem_cutSphere_of_middle (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer δ → X)
     (hc : Function.Injective c) {y : Y} (hN : y ∈ e '' range c)
-    (hZ : chartHeight_NK c (e.symm y) - 50 = 0) :
+    (hZ : chartHeight c (e.symm y) - 50 = 0) :
     y ∈ e '' (c '' {y' | y'.1.2 ∈ ({50} : Set ℝ)}) := by
   obtain ⟨_, ⟨y', rfl⟩, rfl⟩ := hN
-  rw [e.symm_apply_apply, chartHeight_chart_NK hc] at hZ
+  rw [e.symm_apply_apply, chartHeight_chart hc] at hZ
   exact ⟨c y', ⟨y', by simpa [sub_eq_zero] using hZ, rfl⟩, rfl⟩
 
 end Middle

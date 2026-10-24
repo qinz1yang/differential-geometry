@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open scoped ENNReal Manifold ContDiff Topology Bundle
+open scoped ENNReal Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

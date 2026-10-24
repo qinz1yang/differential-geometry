@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundSpaceFormWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarProfile
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
@@ -34,7 +37,7 @@ private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
     funext i
     fin_cases i <;> rfl
   rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
-    metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
+    DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
   apply mul_nonneg ha.le
   have hcs := metric_inner_sq_le Dq.gQuot (e y)
     (mfderiv I3 (𝓡 3) e y v) (mfderiv I3 (𝓡 3) e y w)

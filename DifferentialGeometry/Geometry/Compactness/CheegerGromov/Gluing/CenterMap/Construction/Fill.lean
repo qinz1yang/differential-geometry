@@ -9,7 +9,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Set Topology
+open Filter Set _root_.Topology
 open scoped ContDiff
 
 universe u uE uH
@@ -259,7 +259,7 @@ theorem stageFill_eq_of_image_mem_closedBall (lam : Real) (hlam : 0 < lam)
     (hx : F x ∈ Metric.closedBall 0 (6 * lam)) :
     stageFill lam hlam F R x = R (F x) := by
   have hx7 : F x ∈ Metric.closedBall 0 (7 * lam) :=
-    Metric.closedBall_subset_closedBall (by linarith) hx
+    _root_.Metric.closedBall_subset_closedBall (by linarith) hx
   rw [stageFill, safeFill, activity_one lam hlam hx,
     stageClamp_eq lam hlam hx7, one_smul]
   exact add_sub_cancel x (R (F x))
@@ -302,7 +302,7 @@ theorem stageFill_convergence [ProperSpace E]
       have hsafe : stageClamp (E := E) lam hlam (Finf z) = Finf z :=
         stageClamp_eq lam hlam (Metric.ball_subset_closedBall hz7)
       have hz8 : Finf z ∈ Metric.ball 0 (8 * lam) :=
-        Metric.ball_subset_ball (by linarith) hz7
+        _root_.Metric.ball_subset_ball (by linarith) hz7
       rw [hsafe, hinv z hz hz8, sub_self, smul_zero, add_zero]
   simpa only [stageFill] using
     (safeFill_diag hU Metric.isOpen_ball hF hR hFc hFinfc hRc hRinfc

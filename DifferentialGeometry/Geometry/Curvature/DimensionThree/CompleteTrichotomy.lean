@@ -74,7 +74,7 @@ private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
   intro X Y Z
   let R := riemannOp (LeviCivita (I := I) g) x X Y Z
   have hinner : g.inner x R R = 0 := by
-    rw [← DifferentialGeometry.rm04_eq_inner_riem (I := I) g x X Y Z R]
+    rw [← DifferentialGeometry.eq_inner_riem (I := I) g x X Y Z R]
     have happly := congrArg
       (fun A : Tensor04At (I := I) (M := M) x => A (vec4 X Y Z R)) hRmzero
     simpa using happly

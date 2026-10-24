@@ -12,17 +12,17 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem Section34CompactFaceBallInvariants.trace_circle_mem_components
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_mem_components
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
     J ∈ section34CompactTraceComponents (section34CompactVertexBallImage src f₁) fblBd s := by
   obtain ⟨ι, hι, F, hF, hdis, htrace, -⟩ :=
@@ -54,38 +54,38 @@ theorem Section34CompactFaceBallInvariants.trace_circle_mem_components
   · rwa [hAJ] at hsub
   · exact hJ.isConnected.isPreconnected.subset_connectedComponentIn hx hJT
 
-theorem Section34CompactFaceBallInvariants.trace_circle_nonseparating_of_subset_of_no_operation
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_subset_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
     IsPreconnected
       (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J) := by
   exact hinv.trace_circle_nonseparating_of_no_operation hcut hgraph hnc hnb s hJ
     (hinv.trace_circle_mem_components hcut hgraph.2.1 s hJ hJT)
 
-theorem Section34CompactFaceBallInvariants.trace_circle_homologyMap_ne_zero_of_no_operation
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_homologyMap_ne_zero_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
     (hsub : J ⊆ section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) :
     integralSingularHomologyMap 1

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Cylinder
 import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

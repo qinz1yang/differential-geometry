@@ -42,7 +42,7 @@ local instance instMetricCZ_KC3
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
+theorem EdgeFamily.test_phys (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) {x y : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hy : y ∈ ball j (1000 * Δ * ρ j)) (hxy : 100 * Δ * ρ j < dist x y)
     {v : TangentSpace 𝓘(ℝ, E3) x} (hvv : g.inner x v v = dist x y ^ 2)
@@ -64,8 +64,8 @@ theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ
   have hc := F.chart_center j hj
   have hr := hρ j
   have hL : 0 < 100 * Δ * ρ j := pos_of_mem_ball hx
-  have hx' : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hx
-  have hy' : (ρ j)⁻¹ * dist y j < 1000 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hy
+  have hx' : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hr hx
+  have hy' : (ρ j)⁻¹ * dist y j < 1000 * Δ := inv_mul_dist_lt_of_mem_ball hr hy
   have hxy' : 100 * Δ < (ρ j)⁻¹ * dist x y := by
     rw [lt_inv_mul_iff₀ hr]
     linarith
@@ -84,7 +84,7 @@ theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ
   suffices hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / d) • v) -
       (egpRaw F j y - egpRaw F j x) / r| < σc by
     rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized_SGP2 hrpos hT'
+    exact abs_sub_lt_of_normalized hrpos hT'
   have hrawx : egpRaw F j x = egpChartRaw F hj x := egpRaw_of_mem F hj x
   have hrawy : egpRaw F j y = egpChartRaw F hj y := egpRaw_of_mem F hj y
   have hcoord : F.coord j = (let C := F.chart j hj
@@ -127,7 +127,7 @@ theorem EdgeFamily.test_phys_KC3 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ
   have hg : intrinsicGeodesic gR hnR x ((ρ j / d) • v) (dist x y) = y := hgeo _ _ hct
   exact C.test x hxC y hyC hxy' _ hw hg
 
-theorem egp04_zero_lift_arith_KC3 {Δ b r A : ℝ} (hb : 0 < b) (h5b : 5 * b ≤ Δ)
+theorem zero_lift_arith {Δ b r A : ℝ} (hb : 0 < b) (h5b : 5 * b ≤ Δ)
     (hr1 : 400 * Δ - 3 * b < r) (hr2 : r < 400 * Δ + 3 * b) (hA : 400 * Δ - 2 * b < A) :
     0 < 400 * Δ - 4 * b ∧ 400 * Δ - 4 * b < r ∧ r < 400 * Δ - 4 * b + 4 * (7 * b / 4) ∧
       400 * Δ - 4 * b + 7 * b / 4 < A := by
@@ -139,7 +139,7 @@ private theorem zero_saturation_scale_mul_KC3 (R t d A : ℝ) (ht : t ≠ 0) :
   calc R * t⁻¹ * (t * d⁻¹ * A) = R * (t⁻¹ * t) * d⁻¹ * A := by ring
     _ = R * d⁻¹ * A := by rw [inv_mul_cancel₀ ht, mul_one]
 
-theorem egp04_zero_saturation_KC3
+theorem zero_saturation
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hζ0 : 0 < ζ) (hζL : ζ ≤ 1 / (1000 * (1000000 * Δ)))
@@ -162,7 +162,7 @@ theorem egp04_zero_saturation_KC3
   have hri := hρ i
   have hrx := hρ x
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
-  obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys_SGP3 hk h1 h2 hΛz hdiff
+  obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
   clear hZlip
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 P.edge hi
   have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
@@ -175,11 +175,11 @@ theorem egp04_zero_saturation_KC3
     exact hbL
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
   have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
-  have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+  have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball hri hx
   have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
   have h400 : |400 * Δ * a₀| = 400 * Δ := by
     rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Bi
+  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a₀) (by
       change |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]
@@ -199,7 +199,7 @@ theorem egp04_zero_saturation_KC3
     rcases ha₀ with rfl | rfl
     · linarith only [h.1]
     · linarith only [h.2]
-  obtain ⟨hD, hD1, hD2, hV⟩ := egp04_zero_lift_arith_KC3 hb0 hb1 hr1 hr2 hA
+  obtain ⟨hD, hD1, hD2, hV⟩ := zero_lift_arith hb0 hb1 hr1 hr2 hA
   have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by
     linarith only [hyR, hxiR, hb1]
   have hyi : dist y i < 441 * Δ * ρ i := by
@@ -224,8 +224,8 @@ theorem egp04_zero_saturation_KC3
   have hsep : 100 * Δ * ρ i < dist x y := by
     rw [← hd]
     linarith only [hd399, hΔρi]
-  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric x y
-  have Ti := P.edge.test_phys_KC3 hi hx100 hy1000 hsep hvv (hgeo (ρ i) hri)
+  obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing g hmetric x y
+  have Ti := P.edge.test_phys hi hx100 hy1000 hsep hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
   have hσc0 : 0 < σc := by
     have h0 := (abs_nonneg _).trans_lt Ti
@@ -256,8 +256,8 @@ theorem egp04_zero_saturation_KC3
           |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw P.edge i x| := abs_sub _ _
       _ < E + E := add_lt_add (hal y hy600) (hal x hx600)
       _ = 2 * E := by ring
-  have hl0 := sgp03_lower_zero_SGP3 hri hD hD1 hD2 hdeq Tz hinc hV
-  have hli := sgp03_lower_i_SGP2 ha₀ hD hD1 hD2 hE0 Ti hV
+  have hl0 := lower_zero hri hD hD1 hD2 hdeq Tz hinc hV
+  have hli := lower_i ha₀ hD hD1 hD2 hE0 Ti hV
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
   refine ⟨hb0, hE0, hσc0, (ρ i / d) • v, ?_, ?_, ?_⟩
   · rw [gInner_smul_self, hvv, ← hd]
@@ -276,7 +276,7 @@ theorem egp04_zero_saturation_KC3
     rw [hcr]
     exact hli
 
-theorem zero_frac_budget_KC3 {b E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hb5 : 5 * b ≤ Δ)
+theorem zero_frac_budget {b E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hb5 : 5 * b ≤ Δ)
     (hb0 : 0 ≤ b) (hbθ : b ≤ θ ^ 2 / 10 ^ 8) (hE : E ≤ θ ^ 2 / 10 ^ 8) :
     (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b) ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
   have hD : 1 ≤ 400 * Δ - 4 * b := by linarith
@@ -286,7 +286,7 @@ theorem zero_frac_budget_KC3 {b E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hb5 : 5 * b ≤
       0 ≤ 9 * (θ ^ 2 / 10 ^ 8))
   linarith
 
-theorem egp04_zero_derivative_KC3
+theorem zero_derivative
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {θ E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : E ≤ θ ^ 2 / 10 ^ 8)
@@ -307,7 +307,7 @@ theorem egp04_zero_derivative_KC3
         a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ := by
   intro w hw
   obtain ⟨hb0, hE0, hσc0, v, hv, hf, hh⟩ :=
-    egp04_zero_saturation_KC3 P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
+    zero_saturation P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
   have hri := hρ i
   have hrx := hρ x
   have hΔ0 : 0 < Δ := by linarith
@@ -324,16 +324,16 @@ theorem egp04_zero_derivative_KC3
     exact div_nonneg (by linarith) (by linarith)
   have hFθ : F ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
     rw [hFdef]
-    exact zero_frac_budget_KC3 hΔ hb5 hb0.le hbθ hE
+    exact zero_frac_budget hΔ hb5 hb0.le hbθ hE
   obtain ⟨εs, hεs⟩ : ∃ e : ℝ, e = σc + ζ + F := ⟨_, rfl⟩
   have hεs0 : 0 ≤ εs := by rw [hεs]; linarith only [hσc0, hζ0, hF0]
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
     rw [hεs]
-    exact slim_eps_budget_KC3 hθ hσc hζθ hFθ
+    exact slim_eps_budget hθ hσc hζθ hFθ
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
-  obtain ⟨hZlip, -⟩ := P.zero_adapted_phys_SGP3 hk h1 h2 hΛz hdiff
+  obtain ⟨hZlip, -⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
   have hR0 : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   have hs0 : 0 < (P.zero.zero k hk).radius / ρ i := div_pos hR0 hri
   have hD0 : ∀ z : TangentSpace 𝓘(ℝ, E3) x,
@@ -365,21 +365,21 @@ theorem egp04_zero_derivative_KC3
     intro z
     have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
     rw [smul_apply, smul_eq_mul, abs_mul, habs, one_mul]
-    have h := P.edge.abs_deriv_le_KC2 (i := i) (by linarith only [hσc0]) hi hx100 z
+    have h := P.edge.abs_deriv_le (i := i) (by linarith only [hσc0]) hi hx100 z
     rw [div_self hri.ne', one_mul] at h
     refine h.trans ?_
     gcongr
     linarith only [hεs, hζ0, hF0]
-  have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2)
+  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hri) 2)
     (((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
     (a₀ • mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x) hεs0 hD0 hDi v hv
     (by rw [smul_apply, smul_eq_mul]; linarith only [hf, hεs, hσc0])
     (by rw [smul_apply, smul_eq_mul]; linarith only [hh, hεs, hζ0]) w hw
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
-  exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
+  exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
-theorem egp04_zero_value_KC3
+theorem zero_value
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {i : X} (hi : i ∈ P.edge.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E : ℝ}
@@ -410,7 +410,7 @@ theorem egp04_zero_value_KC3
   have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   have h2 := hal x hx600
-  have h3 := P.edge.value_KC2 hi hx100
+  have h3 := P.edge.value hi hx100
   have haabs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> norm_num
   obtain ⟨R, hRe⟩ : ∃ R, (P.zero.zero k hk).radius = R := ⟨_, rfl⟩
   obtain ⟨η, hηe⟩ : ∃ η, (P.zero.zero k hk).radial = η := ⟨_, rfl⟩
@@ -442,7 +442,7 @@ theorem egp04_zero_value_KC3
 
 section Row
 
-theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -468,7 +468,7 @@ theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
                     mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
                   a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_zero_supplier_egpRaw_ZERO hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := zero_supplier_egpRaw hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := by linarith
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -490,25 +490,23 @@ theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
       linarith
     have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith
     linarith
-  obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO P.toLocalChartPacketsR hΛ he hT0 i
+  obtain ⟨-, hcl⟩ := zero_meeting_clauses P.toLocalChartPacketsR hΛ he hT0 i
     (by positivity : (0 : ℝ) < 20 * Δ) hsmall
   obtain ⟨hball, O, hO, hDO, hsmooth⟩ := hcl k hk hmeet
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   refine ⟨a₀, ha₀, fun x hx => ⟨?_, ?_⟩⟩
-  ·
-    have hv := egp04_zero_value_KC3 P hi hk ha₀ hal hΔ0 hx
+  · have hv := zero_value P hi hk ha₀ hal hΔ0 hx
     have hxi : dist x i < 20 * Δ * ρ i := hx
     have ht0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
     have ht : (ρ i)⁻¹ * dist x i < 1000000 * Δ := by
-      have h := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
+      have h := inv_mul_dist_lt_of_mem_ball hri hx
       linarith
     have hEθ : θ ^ 2 / 10 ^ 8 < θ / 100 := by
       have : θ ^ 2 < θ := by nlinarith
       linarith
-    exact hv.trans (sgp03_zero_budget_SGP3 hθ (by positivity) ht0 ht hεr hEθ hμΔ)
-  ·
-    obtain ⟨h31, h32, h33, h34, h35⟩ := hball x hx
+    exact hv.trans (zero_budget hθ (by positivity) ht0 ht hεr hEθ hμΔ)
+  · obtain ⟨h31, h32, h33, h34, h35⟩ := hball x hx
     have hΛz : Λz ≤ (P.zero.zero k hk).radius / ρ x := by linarith
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       ((hsmooth.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp))
@@ -520,8 +518,8 @@ theorem egp04_zero_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
       have : dist x i < 20 * Δ * ρ i := hx
       have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
       linarith
-    obtain ⟨hρx1, hρx2⟩ := sgp03_rho_ratio_SGP3 hri hΛ hlip hxi hLΛ
-    exact egp04_zero_derivative_KC3 P hΔ hθ hθ1 le_rfl hσc hζ0 hζθ hζL hbθ hbL hi hk ha₀ hal hx
+    obtain ⟨hρx1, hρx2⟩ := rho_ratio hri hΛ hlip hxi hLΛ
+    exact zero_derivative P hΔ hθ hθ1 le_rfl hσc hζ0 hζθ hζL hbθ hbL hi hk ha₀ hal hx
       h33 h34 hΛz hdiff hρx1 hρx2
 
 end Row

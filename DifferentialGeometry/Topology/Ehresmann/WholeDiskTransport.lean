@@ -22,7 +22,7 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
-theorem exists_compact_faceTrace_rankNeighborhoods_exact_EFC
+theorem exists_compact_faceTrace_rankNeighborhoods_exact
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a : F) (c : ℝ)
@@ -68,7 +68,7 @@ variable [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [IsManifold I ∞ Y] [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y] in
-theorem hasFDerivAt_time_comp_of_total_zero_EFC
+theorem hasFDerivAt_time_comp_of_total_zero
     (g : Y × ℝ → F) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ g)
     (γ : ℝ → Y) (t : ℝ) (v : TangentSpace I (γ t))
     (hγ : HasMFDerivAt 𝓘(ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight v))
@@ -100,7 +100,7 @@ theorem hasFDerivAt_time_comp_of_total_zero_EFC
   rw [heq] at hc'
   exact hc'
 
-theorem exists_diffeomorph_face_of_compact_trace_EFC
+theorem exists_diffeomorph_face_of_compact_trace
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a : F) (c : ℝ)
@@ -115,7 +115,7 @@ theorem exists_diffeomorph_face_of_compact_trace_EFC
       Ψ '' {y | h (y, 0) = a ∧ T (y, 0) ≤ c} = {y | h (y, 1) = a ∧ T (y, 1) ≤ c} ∧
       Ψ '' {y | h (y, 0) = a ∧ T (y, 0) = c} = {y | h (y, 1) = a ∧ T (y, 1) = c} := by
   obtain ⟨SA, SB, K, hSA, hSB, hK, hASA, hBSB, hRA, hRB, hSK⟩ :=
-    exists_compact_faceTrace_rankNeighborhoods_exact_EFC h T hh hT a c hreg hface hQ hloc
+    exists_compact_faceTrace_rankNeighborhoods_exact h T hh hT a c hreg hface hQ hloc
   obtain ⟨X, hX, hzero, hXA, hXB⟩ :=
     exists_compactSupport_faceTransportField h T hh hT hSA hSB hK hSK hRA hRB
   have hsp : IsCompact (Prod.fst '' K) := hK.image continuous_fst
@@ -137,10 +137,10 @@ theorem exists_diffeomorph_face_of_compact_trace_EFC
       a c (isOpen_interior.preimage hqc) (isOpen_interior.preimage hqc)
       (fun t ht hta htc => hASA ⟨ht, hta, htc⟩)
       (fun t ht hta htc => hBSB ⟨ht, hta, htc⟩)
-      (fun t _ht htu => hasFDerivAt_time_comp_of_total_zero_EFC h hh γ t
+      (fun t _ht htu => hasFDerivAt_time_comp_of_total_zero h hh γ t
         (X t (γ t)) (hflow s t y) (hXA (q t) (interior_subset htu)))
       (fun t _ht htv => by
-        have hd := hasFDerivAt_time_comp_of_total_zero_EFC T hT γ t
+        have hd := hasFDerivAt_time_comp_of_total_zero T hT γ t
           (X t (γ t)) (hflow s t y) (hXB (q t) (interior_subset htv)).2
         simpa only [zero_apply] using hd.hasDerivAt) hs
     simpa only [q, γ, hself] using hInv
@@ -162,7 +162,7 @@ theorem exists_diffeomorph_face_of_compact_trace_EFC
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-theorem mfderiv_restrict_opens_EFC (O : TopologicalSpace.Opens Y) (f : Y → F) (y : O)
+theorem mfderiv_restrict_opens (O : TopologicalSpace.Opens Y) (f : Y → F) (y : O)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f y) :
     mfderiv I 𝓘(ℝ, F) (fun z : O => f z) y = mfderiv I 𝓘(ℝ, F) f y := by
   have hd : HasMFDerivAt I 𝓘(ℝ, F) (fun z : O => f z) y
@@ -173,7 +173,7 @@ theorem mfderiv_restrict_opens_EFC (O : TopologicalSpace.Opens Y) (f : Y → F) 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-theorem mdifferentiableAt_slice_opens_EFC (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
+theorem mdifferentiableAt_slice_opens (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) (τ : ℝ) {y : Y}
     (hy : y ∈ O) : MDifferentiableAt I 𝓘(ℝ, F) (fun z => f (z, τ)) y := by
   have hι : ContMDiff I (I.prod 𝓘(ℝ)) ∞ (fun z : Y => (z, τ)) :=
@@ -184,7 +184,7 @@ theorem mdifferentiableAt_slice_opens_EFC (O : TopologicalSpace.Opens Y) {f : Y 
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-theorem contMDiff_restrict_opens_family_EFC (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
+theorem contMDiff_restrict_opens_family (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) :
     ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ (fun x : O × ℝ => f (x.1, x.2)) := by
   have hι : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) ∞ (fun x : O × ℝ => ((x.1 : Y), x.2)) :=
@@ -211,12 +211,12 @@ theorem wholeDisk_of_compact_transverse_trace74
       range (Ψ ∘ φ₀) = {y | h (y, 1) = a ∧ T (y, 1) ≤ c} ∧
       range ((Ψ ∘ φ₀) ∘ cellBoundaryInclusion 2) = {y | h (y, 1) = a ∧ T (y, 1) = c} := by
   obtain ⟨Ψ, hK, himage, hface'⟩ :=
-    exists_diffeomorph_face_of_compact_trace_EFC h T hh hT a c hreg hface hQ hloc
+    exists_diffeomorph_face_of_compact_trace h T hh hT a c hreg hface hQ hloc
   refine ⟨Ψ, hK, hφ₀.diffeomorph_comp Ψ, ?_, ?_⟩
   · rw [range_comp, hφ₀r, himage]
   · rw [comp_assoc, range_comp, hφ₀b, hface']
 
-theorem wholeDisk_range_of_compact_transverse_trace_EFC
+theorem wholeDisk_range_of_compact_transverse_trace
     (h T : Y × ℝ → ℝ) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a c : ℝ)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → T (y, τ) ≤ c →
@@ -231,11 +231,11 @@ theorem wholeDisk_range_of_compact_transverse_trace_EFC
       IsSmoothEmbedding (𝓡∂ 2) I ∞ (Ψ ∘ φ₀) ∧
       range (Ψ ∘ φ₀) = {y | h (y, 1) = a ∧ T (y, 1) ≤ c} := by
   obtain ⟨Ψ, hK, himage, -⟩ :=
-    exists_diffeomorph_face_of_compact_trace_EFC h T hh hT a c hreg hface hQ hloc
+    exists_diffeomorph_face_of_compact_trace h T hh hT a c hreg hface hQ hloc
   refine ⟨Ψ, hK, hφ₀.diffeomorph_comp Ψ, ?_⟩
   rw [range_comp, hφ₀r, himage]
 
-theorem wholeDisk_of_compact_transverse_trace_opens_EFC {M : Type*} [TopologicalSpace M]
+theorem wholeDisk_of_compact_transverse_trace_opens {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SecondCountableTopology M]
     (O : TopologicalSpace.Opens M) (h T : M × ℝ → ℝ)
     (hh : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h ((O : Set M) ×ˢ univ))
@@ -260,13 +260,13 @@ theorem wholeDisk_of_compact_transverse_trace_opens_EFC {M : Type*} [Topological
   have : LocallyCompactSpace O := O.isOpen.locallyCompactSpace
   let h' : O × ℝ → ℝ := fun x => h (x.1, x.2)
   let T' : O × ℝ → ℝ := fun x => T (x.1, x.2)
-  have hh' : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h' := contMDiff_restrict_opens_family_EFC O hh
-  have hT' : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T' := contMDiff_restrict_opens_family_EFC O hT
+  have hh' : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h' := contMDiff_restrict_opens_family O hh
+  have hT' : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T' := contMDiff_restrict_opens_family O hT
   have hreg' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y : O, h' (y, τ) = a → T' (y, τ) ≤ c →
       Surjective (mfderiv I 𝓘(ℝ) (fun z => h' (z, τ)) y) := by
     intro τ hτ y hy hyc
-    have e := mfderiv_restrict_opens_EFC O (fun z => h (z, τ)) y
-      (mdifferentiableAt_slice_opens_EFC O hh τ y.2)
+    have e := mfderiv_restrict_opens O (fun z => h (z, τ)) y
+      (mdifferentiableAt_slice_opens O hh τ y.2)
     change Surjective (mfderiv I 𝓘(ℝ) (fun z : O => h ((z : M), τ)) y)
     rw [e]
     exact hreg τ hτ y y.2 hy hyc
@@ -275,8 +275,8 @@ theorem wholeDisk_of_compact_transverse_trace_opens_EFC {M : Type*} [Topological
     intro τ hτ y hy hyc
     have hpair : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ (fun x => (h x, T x))
         ((O : Set M) ×ˢ univ) := hh.prodMk_space hT
-    have e := mfderiv_restrict_opens_EFC O (fun z => (h (z, τ), T (z, τ))) y
-      (mdifferentiableAt_slice_opens_EFC O hpair τ y.2)
+    have e := mfderiv_restrict_opens O (fun z => (h (z, τ), T (z, τ))) y
+      (mdifferentiableAt_slice_opens O hpair τ y.2)
     change Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z : O => (h ((z : M), τ), T ((z : M), τ))) y)
     rw [e]
     exact hface τ hτ y y.2 hy hyc

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_diagonal_accuracy_O21 {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ → Prop)
+theorem exists_diagonal_accuracy {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ → Prop)
     (hC : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t, T ≤ t → C w t) :
     ∃ (β : ℝ → ℝ) (Tc : ℝ), (∀ t, Tc ≤ t → 0 < β t) ∧ AntitoneOn β (Ici Tc) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧ (∀ t, β t ≤ w0) ∧
@@ -49,7 +50,7 @@ theorem exists_diagonal_accuracy_O21 {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ 
     have hspec : ∀ m ≤ N t, T m ≤ t := by rw [hN]; exact Nat.findGreatest_spec (P := fun n => ∀ m ≤ n, T m ≤ t) (Nat.zero_le _) hP0
     exact hT (N t) t (hspec _ le_rfl)
 
-theorem exists_bufferedCores_of_cover_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_bufferedCores_of_cover {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hfam : ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
@@ -60,20 +61,20 @@ theorem exists_bufferedCores_of_cover_O21 {P : OrientedThreeStage.{u}} {g : P.Me
       (∀ i t, start i ≤ t → 0 < α i t) ∧ (∀ i, AntitoneOn (α i) (Ici (start i))) ∧
       (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ i t (ht : start i ≤ t),
-        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 (Ω i) t)) ∧
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice (Ω i) t)) ∧
       (∀ i t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 (Ω i) t => map i t ht x)) ∧
+        (fun x : sourceSlice (Ω i) t => map i t ht x)) ∧
       (∀ i t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint
-        (2 * (α i t)⁻¹) ⊆ sourceSlice_CX5 (Ω i) t) ∧
+        (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
-      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice_CX5 (Ω i) t,
+      (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
-          (sourceSlice_CX5 (Ω i)) (map i) t x)) ∧
+          (sourceSlice (Ω i)) (map i) t x)) ∧
       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
-          (map j t hj '' (sourceSlice_CX5 (Ω j) t : Set (model j).Carrier))) ∧
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (map j t hj '' (sourceSlice (Ω j) t : Set (model j).Carrier))) ∧
       (∃ w0 : ℝ, 0 < w0 ∧ ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t, T ≤ t → ∀ (ht0 : 0 < t) (w' : ℝ),
         w ≤ w' → w' ≤ w0 →
           ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
@@ -87,8 +88,8 @@ theorem exists_bufferedCores_of_cover_O21 {P : OrientedThreeStage.{u}} {g : P.Me
       Nonempty (∀ i : Fin B.count, HyperbolicTruncation (B.model i)) := by
   obtain ⟨count, model, start, α, Ω, map, hs0, hα0, hαanti, hαdec, hsmooth, hemb, hball, herr,
     hpatch, hdisj, ⟨w0, hw0, hcov⟩⟩ := hfam
-  obtain ⟨β, Tc, hβ0, hβanti, hβdec, -, hβC⟩ := exists_diagonal_accuracy_O21 hw0 _ hcov
-  exact exists_bufferedCores_of_family_O21 F K hHG03 ⟨count, model, start, α, Ω, map, hs0, hα0,
+  obtain ⟨β, Tc, hβ0, hβanti, hβdec, -, hβC⟩ := exists_diagonal_accuracy hw0 _ hcov
+  exact exists_bufferedCores_of_family F K hHG03 ⟨count, model, start, α, Ω, map, hs0, hα0,
     hαanti, hαdec, hsmooth, hemb, hball, herr, hpatch, hdisj, w0, hw0, β, Tc, hβ0, hβanti, hβdec,
     fun t ht0 htc w' hw' hw'0 => hβC t htc ht0 w' hw' hw'0⟩
 

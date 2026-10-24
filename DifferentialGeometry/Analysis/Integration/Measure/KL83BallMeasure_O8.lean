@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem volume_euclidean_ball_three_O8 (v : EuclideanSpace ℝ (Fin 3)) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+theorem volume_euclidean_ball_three (v : EuclideanSpace ℝ (Fin 3)) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     volume (ball v ρ) = ENNReal.ofReal (euclideanUnitBallVolume 3 * ρ ^ 3) := by
   rw [EuclideanSpace.volume_ball, Fintype.card_fin]
   have hω : 0 ≤ euclideanUnitBallVolume 3 := by
@@ -21,7 +21,7 @@ theorem volume_euclidean_ball_three_O8 (v : EuclideanSpace ℝ (Fin 3)) {ρ : �
   rw [ENNReal.ofReal_mul hω, ← ENNReal.ofReal_pow hρ, mul_comm]
   congr 2
 
-theorem ball_le_normalizedHausdorffMeasure_three_O8
+theorem ball_le_normalizedHausdorffMeasure_three
     {X : Type*} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
     {f : X → EuclideanSpace ℝ (Fin 3)} {s : Set X} {K : ℝ≥0}
     (hf : LipschitzOnWith K f s) (hK : 0 < K)
@@ -30,7 +30,7 @@ theorem ball_le_normalizedHausdorffMeasure_three_O8
       normalizedHausdorffMeasure 3 s := by
   have h := (measure_mono (μ := normalizedHausdorffMeasure 3) himage).trans
     (normalizedHausdorffMeasure_image_le hf 3)
-  rw [normalizedHausdorffMeasure_euclidean, volume_euclidean_ball_three_O8 v hρ] at h
+  rw [normalizedHausdorffMeasure_euclidean, volume_euclidean_ball_three v hρ] at h
   apply (ENNReal.div_le_iff_le_mul (Or.inl (pow_ne_zero _ (by exact_mod_cast hK.ne')))
     (Or.inl (ENNReal.pow_ne_top ENNReal.coe_ne_top))).mpr
   simpa only [mul_comm] using h

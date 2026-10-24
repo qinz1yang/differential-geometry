@@ -10,7 +10,7 @@ import Mathlib.Tactic
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
+import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 
 set_option autoImplicit false
 

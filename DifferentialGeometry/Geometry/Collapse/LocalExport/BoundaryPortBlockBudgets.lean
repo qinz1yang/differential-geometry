@@ -44,22 +44,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def cgpCircleCoord_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def circleCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ L.circle.centres) : X → ℝ² :=
   let c := L.circle.chart j hj
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   c.coord
 
-theorem cgpCircleCoord_lipschitz_BAUGP
+theorem circleCoord_lipschitz
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
     ∀ y ∈ ball j (200 * ρ j), ∀ z ∈ ball j (200 * ρ j),
-      ‖cgpCircleCoord_BAUGP L j hj y - cgpCircleCoord_BAUGP L j hj z‖ ≤ 2 / ρ j * dist y z := by
+      ‖circleCoord L j hj y - circleCoord L j hj z‖ ≤ 2 / ρ j * dist y z := by
   intro y hy z hz
   have hc := L.circle.chart_center j hj
   have hrj := hρ j
-  have hy1 : (ρ j)⁻¹ * dist y j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hy
-  have hz1 : (ρ j)⁻¹ * dist z j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hz
+  have hy1 : (ρ j)⁻¹ * dist y j < 200 := inv_mul_dist_lt_of_mem_ball hrj hy
+  have hz1 : (ρ j)⁻¹ * dist z j < 200 := inv_mul_dist_lt_of_mem_ball hrj hz
   have he : ((2 : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) = 2 / ρ j * dist y z := by
     push_cast
     ring
@@ -81,17 +81,17 @@ theorem cgpCircleCoord_lipschitz_BAUGP
   rw [← dist_eq_norm]
   linarith
 
-theorem cgpCircleCoord_contMDiffOn_BAUGP
+theorem circleCoord_contMDiffOn
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCircleCoord_BAUGP L j hj) (ball j (200 * ρ j)) := by
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord L j hj) (ball j (200 * ρ j)) := by
   have hc := L.circle.chart_center j hj
   have hrj := hρ j
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   have hc' : c.center = j := hc
   refine c.contMDiffOn_coord.mono fun x hx => ?_
-  have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j x 200 hrj hx
+  have hd := @inv_mul_dist_lt_of_mem_ball X mX ρ j x 200 hrj hx
   change (ρ j)⁻¹ * @dist X mX.toDist x c.center < 200
   rw [hc']
   exact hd
@@ -100,16 +100,16 @@ theorem circle_cutoff_eventuallyEq_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     L.circle.cutoff j =ᶠ[𝓝 x]
-      fun y => circleCutoffBump_LC87 (cgpCircleCoord_BAUGP L j hj y) := by
+      fun y => circleCutoffBump (circleCoord L j hj y) := by
   filter_upwards [isOpen_ball.mem_nhds hx] with y hy
   have h : L.circle.cutoff j y = if dist y j < 200 * ρ j then
-      circleCutoffBump_LC87 (cgpCircleCoord_BAUGP L j hj y) else 0 :=
-    L.circle_cutoff_apply_BAUGP hj y
+      circleCutoffBump (circleCoord L j hj y) else 0 :=
+    L.circle_cutoff_apply hj y
   simp only [h, mem_ball.mp hy, ↓reduceIte]
 
 theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ 1 + σs) (y z : X) :
-    |c.coord_BCG2 y - c.coord_BCG2 z| ≤ (1 + σs) / ρ j * dist y z := by
+    |c.coord y - c.coord z| ≤ (1 + σs) / ρ j * dist y z := by
   have hrj := hρ j
   have he : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + σs) / ρ j * dist y z := by
@@ -132,8 +132,8 @@ theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
   linarith
 
 theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X}
-    (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff_BCNT y ≠ 0) :
-    |c.coord_BCG2 y| < 89 * 10 ^ 4 * Δ := by
+    (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
+    |c.coord y| < 89 * 10 ^ 4 * Δ := by
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -148,23 +148,23 @@ theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X
 
 theorem slimFamily_cutoff_eq_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
-    (hj : j ∈ L.slim.centres) : L.slim.cutoff_BCNT j = (L.slim.centre j hj).cutoff_BCNT := by
-  unfold SlimFamilyOn.cutoff_BCNT
+    (hj : j ∈ L.slim.centres) : L.slim.cutoff j = (L.slim.centre j hj).cutoff := by
+  unfold SlimFamilyOn.cutoff
   rw [dite_eq_left hj]
 
 theorem slim_cutoff_eventuallyEq_KA2_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
-    L.slim.cutoff_BCNT j =ᶠ[𝓝 x]
-      fun y => slimCutoffProfile_LC87 ((L.slim.centre j hj).coord_BCG2 y / (10 ^ 5 * Δ)) := by
+    L.slim.cutoff j =ᶠ[𝓝 x]
+      fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ)) := by
   filter_upwards [isOpen_ball.mem_nhds hx] with y hy
-  rw [slimFamily_cutoff_eq_KA2_BAUGP L hj, L.slim_cutoff_apply_BAUGP hj y]
+  rw [slimFamily_cutoff_eq_KA2_BAUGP L hj, L.slim_cutoff_apply hj y]
   simp only [mem_ball.mp hy, ↓reduceIte]
 
 theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hσc : 0 ≤ 1 + σc) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
-    |F.coord_BAUGA j y - F.coord_BAUGA j z| ≤ (1 + σc) / ρ j * dist y z := by
+    |F.coord j y - F.coord j z| ≤ (1 + σc) / ρ j * dist y z := by
   have hrj := hρ j
   have he : ((Real.toNNReal (1 + σc) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + σc) / ρ j * dist y z := by
@@ -187,13 +187,13 @@ theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
   change |C.coord y - C.coord z| ≤ (1 + σc) / ρ j * @dist X mX.toDist y z
   linarith
 
-theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
+theorem EdgeFamilyOn.height_lipschitz_of_collar {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X} (hj : j ∈ F.centres)
-    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord_BAUGA j x| ≤ 10 * Δ)
+    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j x| ≤ 10 * Δ)
     (h1 : Δ / 10 ≤ F.smoothing x / ρ x) (h2 : F.smoothing x / ρ x ≤ 10 * Δ) :
     99 / 100 ≤ ρ x / ρ j ∧ ∀ y ∈ ball x (100 * ρ x), ∀ z ∈ ball x (100 * ρ x),
       |F.smoothing y / ρ y - F.smoothing z / ρ z| ≤ (1 + γc) / ρ x * dist y z := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x
@@ -232,7 +232,7 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
   refine ⟨hqq.1, fun y hy z hz => ?_⟩
   have hy' : y ∈ ball x (100 * (ρ x / ρ j)) := hball y hy
   have hz' : z ∈ ball x (100 * (ρ x / ρ j)) := hball z hz
-  have h := (abs_euclid_one_sub_le_KA2 _ _).trans (hJlip y hy' z hz')
+  have h := (abs_euclid_one_sub_le _ _).trans (hJlip y hy' z hz')
   change |Fs y / ρ j / (ρ y / ρ j) - Fs z / ρ j / (ρ z / ρ j)| ≤
     (1 + γc) * ((ρ j)⁻¹ * @dist X mX.toDist y z / (ρ x / ρ j)) at h
   rw [hq y, hq z, hlipeq y z] at h

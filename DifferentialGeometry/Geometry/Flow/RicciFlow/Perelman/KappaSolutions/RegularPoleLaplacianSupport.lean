@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleHessianSupportExistence
 import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalOrthonormalTrace
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

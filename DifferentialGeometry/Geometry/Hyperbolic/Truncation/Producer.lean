@@ -32,7 +32,7 @@ private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-theorem exists_truncation_of_thick_thin_HG03 (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_truncation_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
     {Γ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)] {r : ℝ}
     (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
     (e : Q[Γ] ≃ₜ H.Carrier)
@@ -59,7 +59,7 @@ theorem exists_truncation_of_thick_thin_HG03 (H : FiniteVolumeHyperbolicModel.{u
       (fun _ => 1) (fun _ => one_pos)
   exact ⟨Tr⟩
 
-theorem truncation_of_hypotheses_HG03 (H : FiniteVolumeHyperbolicModel.{u})
+theorem truncation_of_hypotheses (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
     [HasFundamentalDomain Γ (PO 3 1)] (hcov : covolume Γ (PO 3 1) ≠ ⊤)
     (e : Q[Γ] ≃ₜ H.Carrier)
@@ -89,7 +89,7 @@ theorem truncation_of_hypotheses_HG03 (H : FiniteVolumeHyperbolicModel.{u})
   have hrε : ε / 2 < ε := half_lt_self hε
   obtain ⟨D⟩ := CuspTruncation.exists_finite_cusp_truncation (Nat.le_add_left 1 2)
     (by norm_num) Γ hΓ hcov hr hrε (hgeom Γ hΓ)
-  exact exists_truncation_of_thick_thin_HG03 H D e he hmetric fun ξ =>
+  exact exists_truncation_of_thick_thin H D e he hmetric fun ξ =>
     hper ξ.val (CuspCorrespondence.isCuspCenter_of_thinRegion (Nat.le_add_left 1 2)
       (by norm_num) Γ hΓ hcov hr hrε (hgeom Γ hΓ) (D.region_nonempty ξ))
 

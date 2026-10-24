@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereCircleRegion : CircleRegion sphereW where
   Base := sphereCircleBaseOpens
@@ -66,7 +66,7 @@ theorem sphereCircleRegion_cornerScale (k : Fin 4) : sphereCircleRegion.cornerSc
 theorem sphereCircleRegion_region : sphereCircleRegion.region = sphereCircleBundle.region :=
   rfl
 
-theorem bijective_mfderiv_id_CIRCB (c : sphereCircleBaseOpens) :
+theorem bijective_mfderiv_id (c : sphereCircleBaseOpens) :
     Bijective (mfderiv (𝓡 2) (𝓡 2) (id : sphereCircleBaseOpens → sphereCircleBaseOpens) c) := by
   rw [mfderiv_id]
   exact ⟨fun _ _ h => h, fun v => ⟨v, rfl⟩⟩
@@ -76,7 +76,7 @@ def sphereCircleRestriction : CircleRestrictionLink sphereCircleBundle sphereCir
   ι := id
   ι_isOpenEmbedding := Topology.IsOpenEmbedding.id
   ι_smooth := contMDiff_id
-  ι_mfderiv := bijective_mfderiv_id_CIRCB
+  ι_mfderiv := bijective_mfderiv_id
   domain_eq := by
     change (sphereCircleDomain : Set sphereW.Carrier) = Subtype.val ''
       {x : sphereCircleDomain | sphereCircleProj x ∈
@@ -93,4 +93,4 @@ def sphereCircleRestriction : CircleRestrictionLink sphereCircleBundle sphereCir
 theorem sphereCircleRestriction_ι (c : sphereCircleBaseOpens) : sphereCircleRestriction.ι c = c :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

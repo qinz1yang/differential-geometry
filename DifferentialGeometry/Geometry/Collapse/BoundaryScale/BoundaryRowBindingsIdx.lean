@@ -27,7 +27,7 @@ theorem H_envelope_eventually_IDX :
   obtain ⟨δStar, hδStar, hH⟩ := H_envelope.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
-  filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw] with n hn
+  filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw] with n hn
   obtain ⟨h3, h2S, hnw, hδ0, hδn, hδa⟩ := hn
   exact hH (W n) (g n) K _ hK hδ0 ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n)
     (hcoll n) hΛ hw hwc h3 h2S hnw hδn hδa
@@ -76,12 +76,12 @@ theorem H_bsa05_eventually_IDX :
     · exact ⟨fun _ => 0, fun h => absurd h htail⟩
   choose ρ hρ using hex
   refine ⟨ρ, ?_, fun ε hε => ?_⟩
-  · filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw] with n hn
+  · filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw] with n hn
     exact hρ n hn
   · have hc : 0 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 :=
       mul_pos hw' (pow_pos (lt_min (by norm_num) (by positivity)) 2)
-    filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw,
-      eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX hδ₀ hc] with n hn hsmall
+    filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw,
+      eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt hδ₀ hc] with n hn hsmall
     intro i p hp
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2) i hp
@@ -98,12 +98,12 @@ theorem bsa04_row_counterexample_IDX :
           ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
             curvatureDerivativeNorm (g n) k q ≤
               boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row.{u}
+  obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder n hn p
   exact h4 (W n) (g n) K _ hK (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n) (hcoll n) (hder n)
-    (by exact_mod_cast hn) (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n) p
+    (by exact_mod_cast hn) (boundaryCounterexampleRatio_succ_mul_le δ₀ n) p
 
 theorem bsa06_row_eventually_IDX :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
@@ -145,7 +145,7 @@ theorem bsa06_row_eventually_IDX :
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
   obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually_IDX.{u}
-  obtain ⟨δC, hδC, hC⟩ := bsa06_clauses_of_scale.{u}
+  obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
@@ -157,7 +157,7 @@ theorem bsa06_row_eventually_IDX :
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
     (div_lt_self hw hS).trans (hwc.trans_le
       (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
-  filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw]
+  filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail_succ hδ₀ hΛ hw]
     with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
   obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail

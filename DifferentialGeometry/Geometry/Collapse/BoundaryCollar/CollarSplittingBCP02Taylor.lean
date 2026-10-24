@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.abs_deriv_sub_chord_le (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model (e.toFun p),
@@ -58,7 +58,7 @@ theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ 
   calc |deriv (η ∘ c) x₀ - ((η ∘ c) (x₀ + ℓ) - (η ∘ c) x₀) / ℓ| ≤ 3 / 2 * R ^ 2 / 2 * ℓ := h
     _ = 3 / 4 * R * ℓ * R := by ring
 
-theorem CuspEmbedding.exists_height_of_geodesic_BCUSP1 (e : CuspEmbedding W g K δ X) {R : ℝ}
+theorem CuspEmbedding.exists_height_of_geodesic (e : CuspEmbedding W g K δ X) {R : ℝ}
     (hR : 0 ≤ R) (c : ℝ → W.Carrier) (x₀ ℓ : ℝ)
     (hc : ∀ t ∈ Icc x₀ (x₀ + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 c t)
     (hspeed : ∀ t ∈ Icc x₀ (x₀ + ℓ), g.inner (c t)
@@ -87,7 +87,7 @@ namespace BoundaryCollarPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_norm_hessian (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) :
     (∀ u : TangentSpace W.model ((P.cusp.collar i).toFun p),
@@ -106,7 +106,7 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
   have hw : w₀ ≤ 1 / 6408 := P.threshold
   have hδ0 : 0 ≤ w₀ := e.delta_nonneg
   have hεpos : 0 < ε := P.tolerance_pos
-  obtain ⟨-, hdiff, -, -, -, hH, -⟩ := e.bcp01_band_of_contract hK hδ0 (by linarith only [hw]) hεpos hε
+  obtain ⟨-, hdiff, -, -, -, hH, -⟩ := e.band_of_contract hK hδ0 (by linarith only [hw]) hεpos hε
     (P.contMDiff_height i) (P.height_contract i) hp h2 h98
   have hs : (1 : ℝ) - w₀ ≤ Real.sqrt (1 - w₀) := by
     have h0 : 0 ≤ 1 - w₀ := by linarith only [hw]
@@ -177,7 +177,7 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (by norm_num : (3 / 2 : ℝ) ≤ 2) hu) hw'
 
-theorem cusp_taylor_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_taylor (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {R a : ℝ} (hR : 0 < R) (c : ℝ → W.Carrier)
     (x₀ ℓ : ℝ) (hℓ : 0 < ℓ)
     (hc : ∀ t ∈ Icc x₀ (x₀ + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 c t)
@@ -199,7 +199,7 @@ theorem cusp_taylor_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 �
     rw [show (1 / 2 : ℝ) = Real.sqrt (1 / 4) by
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_lt_sqrt (by norm_num) (by linarith only [hw])
-  have hseg := e.exists_height_of_geodesic_BCUSP1 hR.le c x₀ ℓ hc hspeed hp (s := 2 * R * ℓ)
+  have hseg := e.exists_height_of_geodesic hR.le c x₀ ℓ hc hspeed hp (s := 2 * R * ℓ)
     (by positivity) (by simp only [cuspDepth]; linarith only [h98]) (by nlinarith only [hhalf, hRℓ])
   have hband : ∀ t ∈ Icc x₀ (x₀ + ℓ), ∃ q ∈ cuspDomain, 2 ≤ q.2.val 0 ∧ q.2.val 0 ≤ 98 ∧
       e.toFun q = c t := by
@@ -210,8 +210,8 @@ theorem cusp_taylor_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 �
   refine ⟨fun t ht => ?_, ?_⟩
   · obtain ⟨q, hq, h2q, h98q, hqt⟩ := hband t ht
     exact ⟨q, hq, hqt, h2q, h98q⟩
-  · have h := e.abs_deriv_sub_chord_le_BCUSP1 (P.contMDiff_height i)
-      (fun q hq h2q h98q => (e.bcp01_band_of_contract hK hδ0 (by linarith only [hw])
+  · have h := e.abs_deriv_sub_chord_le (P.contMDiff_height i)
+      (fun q hq h2q h98q => (e.band_of_contract hK hδ0 (by linarith only [hw])
         P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i) hq h2q h98q).2.2.2.2.2.1)
       (a := a) hR c x₀ ℓ hℓ hc hgeo hband hspeed
     linarith only [h, hRℓ]

@@ -74,7 +74,7 @@ theorem continuous_diskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → ℝ²
 theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
     (hencl : ∀ x ∈ W, ‖η x‖ < r → x ∈ K) : IsProperMap (diskPreimageMap W hW η hη r) := by
-  rw [isProperMap_iff_isCompact_preimage]
+  rw [_root_.isProperMap_iff_isCompact_preimage]
   refine ⟨continuous_diskPreimageMap hW hη r, fun C hC => ?_⟩
   set f := diskPreimageMap W hW η hη r
   have hC' : IsCompact (Subtype.val '' C : Set ℝ²) := hC.image continuous_subtype_val

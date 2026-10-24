@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -145,7 +146,7 @@ private theorem exists_smoothLocalPartial_memLp_bound
     intro z hz
     rw [smoothLocalPartial, Real.norm_eq_abs,
       fderiv_chartInverse_eq_inner_grad g α s.smooth (hΩs (subset_closure hz)) i]
-    apply (DifferentialGeometry.Analysis.Sobolev.EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt
+    apply (_root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
       g _ _ _).trans
     rw [mul_comm C]
     exact mul_le_mul_of_nonneg_left (hbound z hz) (Real.sqrt_nonneg _)
@@ -330,7 +331,7 @@ theorem hasWeakPartialDeriv_dirichletLocalWeakPartialLp
   · exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'
       (fun k => T (smoothToH1ComplDirichlet g (s k))) (T u)).mp htlim
 
-theorem memWkp_chartInverse_H1ComplDirichletToLp
+theorem memWkp_chartInverse
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)

@@ -6,7 +6,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian
 
 open Set Filter Bundle
-open scoped ContDiff Topology ENNReal
+open scoped ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

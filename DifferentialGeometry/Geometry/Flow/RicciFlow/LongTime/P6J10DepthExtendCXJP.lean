@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthHstopCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthScalCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem two_max_le_CXJP {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 ≤ R) :
+theorem two_max_le {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 ≤ R) :
     2 * max a (2 * (Qb * R)) ≤ (2 * a + 4 * Qb) * R := by
   rcases le_total a (2 * (Qb * R)) with hle | hle
   · rw [max_eq_right hle]
@@ -25,7 +26,7 @@ theorem two_max_le_CXJP {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 �
     nlinarith
 
 open ObservedHistory in
-theorem crossingDepthHI_extend_noJ10_CXJP
+theorem depthExtendable_add_of_crossingTracedHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -197,12 +198,12 @@ theorem crossingDepthHI_extend_noJ10_CXJP
     linarith only [hright, hQb1]
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
-  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_noJ10_P6JC hphi recordsF hHI
+  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
-    (eventually_one_le_of_tendsto_P6JC hRlim (fun _ => rfl)) hnot hT₀
+    (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
-  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics_P6JW (C2' := C2') hC2 hQb1 hr
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQb1 hr
   have hεm : 0 < min ε₀ (1 / 2) := lt_min hε₀ (by norm_num)
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ min ε₀ (1 / 2) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hεm)
@@ -243,7 +244,7 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   obtain ⟨A₁, hA₁⟩ := htr x hx
   have huw' : t n - Tg / Rn ≤ (w : ℝ) := huw
   by_cases hwa : a₁ ≤ w
-  · exact scalar_le_of_isRmBounded_CXJP KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
+  · exact scalar_le_of_isRmBounded KH.toHistory hwt ha₁t hR' hK₁9 hK₁ B A₁ hA₁ v hwv
       (hwa.trans hwv) hvt
   have hwa' : w ≤ a₁ := (lt_of_not_ge hwa).le
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
@@ -268,7 +269,7 @@ theorem crossingDepthHI_extend_noJ10_CXJP
     linarith only [huw']
   have hancB := h2 x hx a₁ ha₁ ha₁t (B.restrictFirst (KH.toHistory.activeStage_mono hwa')
     (KH.toHistory.activeStage_mono ha₁t))
-  have hscalC := hscalC_of_traced_anchor_CXJP (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
+  have hscalC := hscalC_of_traced_anchor (Qb := Qb) KH.toHistory (haT n) (seedTrace n)
     (hsT n) (has n) (ys n) (L n) hR' hL0 (hgood n) hstep hQaQb hK₁9 hK₁ haS hwa' ha₁t haL
     hdepthx B A₁ hA₁ hancB
   have hnc : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀X n ≤ KH.toHistory.time e.succ)
@@ -288,12 +289,12 @@ theorem crossingDepthHI_extend_noJ10_CXJP
     intro e he b hlt
     have h := hsc e he b (lt_of_le_of_lt haS hlt)
     have hr2 : 0 ≤ 3 / r ^ 2 := by positivity
-    exact lt_of_le_of_lt (two_max_le_CXJP hr2 (zero_le_one.trans hQb1) hRn1) h
-  have hprotC := hprotC_scalC_CXJP KH (haT n) (hsmall n) (hclock n) (seedTrace n) (hsT n)
+    exact lt_of_le_of_lt (two_max_le hr2 (zero_le_one.trans hQb1) hRn1) h
+  have hprotC := hprotC_scalC KH (haT n) (hsmall n) (hclock n) (seedTrace n) (hsT n)
     (has n) (ys n) (L n) haS hwt B hscalC (recordsX n) (hDmX n) hnc hscale'
-  have hgV := hgoodV_scalC_CXJP hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
+  have hgV := hgoodV_scalC hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
     (hpinX n) (hsT n) (has n) (ys n) (L n) hR' (hgood n) hCgQb haS hwt
-    (hUSCtop_extendAt_CXJF2 (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
+    (hUSCtop_extendAt (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
     haL hdepth hRa' B hscalC hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans haS) (recordsX n)
     (hOldX n) (hcanX n) ((haccX n).trans (hεn.trans (min_le_right _ _))) (hDmX n) hprotC hx
     (hfinX n) hmarg

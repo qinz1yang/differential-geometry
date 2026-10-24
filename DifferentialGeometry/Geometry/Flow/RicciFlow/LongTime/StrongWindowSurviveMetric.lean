@@ -85,9 +85,9 @@ namespace ObservedHistory
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s}
 
-theorem SurvivorNeckPackage_C12X.gflow_eq_restrict_C12X {first first' : Fin (H.eventCount + 1)}
-    {hle : first ≤ k} {hle' : first' ≤ k} (P : H.SurvivorNeckPackage_C12X k G first hle)
-    (P' : H.SurvivorNeckPackage_C12X k G first' hle') (hff : first ≤ first') {τ : ℝ}
+theorem SurvivorNeckPackage.gflow_eq_restrict {first first' : Fin (H.eventCount + 1)}
+    {hle : first ≤ k} {hle' : first' ≤ k} (P : H.SurvivorNeckPackage k G first hle)
+    (P' : H.SurvivorNeckPackage k G first' hle') (hff : first ≤ first') {τ : ℝ}
     (hτ : τ ∈ Ico (H.time first') s) :
     P.gflow τ = localPullMetric (P'.gflow τ)
       (Opens.inclusion (H.backwardSurvivorDomain_mono_first (hfirst := hle) (hnext := hle') hff))
@@ -104,15 +104,15 @@ theorem SurvivorNeckPackage_C12X.gflow_eq_restrict_C12X {first first' : Fin (H.e
     rw [localPullMetric_inner, mfderiv_opens_incl]
     rfl
 
-namespace SpliceSurvivor_C12X
+namespace SpliceSurvivor
 
 variable {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
-  {D : IncomingBackwardNeckDeep_C12X H i neck r θ} {hik : i.succ ≤ k}
-  (Sv : H.SpliceSurvivor_C12X D k hik)
+  {D : IncomingBackwardNeckDeep H i neck r θ} {hik : i.succ ≤ k}
+  (Sv : H.SpliceSurvivor D k hik)
 
 theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
-    (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) {v : ℝ} (hv : v ∈ Icc (-θ) 0) :
+    (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) {v : ℝ} (hv : v ∈ Icc (-θ) 0) :
     localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos D.radius_pos 2))
         (P.gflow (H.time i.succ + r ^ 2 * v))) Sv.Ψ Sv.Ψ_diffeo =
       (D.metric v).restrictOpen Sv.U := by
@@ -154,7 +154,7 @@ theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
       SmoothRiemannianMetric.restrictOpen_inner, D.terminal_metric]
     erw [localPullMetric_inner, neck.normalized_inner, hscale]
 
-theorem metric_surgery (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) :
+theorem metric_surgery (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) :
     localPullMetric (P.gflow (H.time i.succ)) Sv.Ψ Sv.Ψ_diffeo =
       localPullMetric (H.initialMetric i.succ)
         (H.backwardSurvivorMap Sv.first k Sv.hle i.succ (Sv.first_le.trans i.castSucc_lt_succ.le)
@@ -165,8 +165,8 @@ theorem metric_surgery (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle) :
     H.backwardSurvivorSlabMetric_terminal]
   exact localPullMetric_comp _ _ _ _ _ _
 
-theorem metric_post (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle)
-    (P' : H.SurvivorNeckPackage_C12X k G i.succ hik) {τ : ℝ} (hτ : τ ∈ Ico (H.time i.succ) s) :
+theorem metric_post (P : H.SurvivorNeckPackage k G Sv.first Sv.hle)
+    (P' : H.SurvivorNeckPackage k G i.succ hik) {τ : ℝ} (hτ : τ ∈ Ico (H.time i.succ) s) :
     localPullMetric (P.gflow τ) Sv.Ψ Sv.Ψ_diffeo =
       localPullMetric (P'.gflow τ)
         (Opens.inclusion (H.backwardSurvivorDomain_mono_first (hfirst := Sv.hle) (hnext := hik)
@@ -174,10 +174,10 @@ theorem metric_post (P : H.SurvivorNeckPackage_C12X k G Sv.first Sv.hle)
         (isLocalDiffeomorph_comp (H.backwardSurvivorDomain_inclusion_isLocalDiffeomorph
           (hfirst := Sv.hle) (hnext := hik) (Sv.first_le.trans i.castSucc_lt_succ.le))
           Sv.Ψ_diffeo) := by
-  rw [P.gflow_eq_restrict_C12X P' (Sv.first_le.trans i.castSucc_lt_succ.le) hτ]
+  rw [P.gflow_eq_restrict P' (Sv.first_le.trans i.castSucc_lt_succ.le) hτ]
   exact localPullMetric_comp _ _ _ _ _ _
 
-end SpliceSurvivor_C12X
+end SpliceSurvivor
 
 end ObservedHistory
 

@@ -30,7 +30,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Cont
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 open DifferentialGeometry.TensorMetric
   (tensor0SToTensorRS

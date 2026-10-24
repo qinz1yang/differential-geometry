@@ -8,7 +8,7 @@ open Set Filter
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem nrDoubling_of_blockRatio_C11ND {nr : ℝ → ℝ} {b : ℝ} (hb : 4 / 3 ≤ b)
+theorem nrDoubling_of_blockRatio {nr : ℝ → ℝ} {b : ℝ} (hb : 4 / 3 ≤ b)
     (hanti : AntitoneOn nr (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → nr (b ^ k) ≤ C * nr (b ^ (k + 1))) :
     ∃ C T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t := by
@@ -49,28 +49,28 @@ theorem nrDoubling_of_blockRatio_C11ND {nr : ℝ → ℝ} {b : ℝ} (hb : 4 / 3 
     _ = C * C * nr (b ^ (m + 1 + 1)) := by ring
     _ ≤ C * C * nr t := mul_le_mul_of_nonneg_left hnr2 (mul_nonneg hCpos.le hCpos.le)
 
-theorem nrDoubling_of_blockRatio_three_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
+theorem nrDoubling_of_blockRatio_three {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
       nr ((3 : ℝ) ^ k) ≤ C * nr ((3 : ℝ) ^ (k + 1))) :
     ∃ C T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t :=
-  nrDoubling_of_blockRatio_C11ND (b := 3) (by norm_num) hanti hpos hratio
+  nrDoubling_of_blockRatio (b := 3) (by norm_num) hanti hpos hratio
 
-theorem nrDoubling_of_blockRatio_two_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
+theorem nrDoubling_of_blockRatio_two {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
       nr ((2 : ℝ) ^ k) ≤ C * nr ((2 : ℝ) ^ (k + 1))) :
     ∃ C T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t :=
-  nrDoubling_of_blockRatio_C11ND (b := 2) (by norm_num) hanti hpos hratio
+  nrDoubling_of_blockRatio (b := 2) (by norm_num) hanti hpos hratio
 
-theorem seedScale_of_blockRatio_C11ND {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
+theorem seedScale_of_blockRatio {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hratio : ∃ C : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
       nr ((3 : ℝ) ^ k) ≤ C * nr ((3 : ℝ) ^ (k + 1)))
     {Tn r : ℕ → ℝ} (hT : ∀ n, 2 * r n ^ 2 < Tn n) (hlate : Tendsto Tn atTop atTop)
     (hrat : Tendsto (fun n => r n / nr (Tn n)) atTop atTop) :
     ∀ᶠ n in atTop, ∀ v : ℝ, Tn n - r n ^ 2 / 2 ≤ v → v ≤ Tn n → nr v ≤ r n :=
-  seedScale_of_doubling_C11Q4b hanti hpos
-    (nrDoubling_of_blockRatio_three_C11ND hanti hpos hratio) hT hlate hrat
+  seedScale_of_doubling hanti hpos
+    (nrDoubling_of_blockRatio_three hanti hpos hratio) hT hlate hrat
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -114,7 +114,7 @@ theorem preimage_inl_chart_image_ball
         (e'.chart '' ball (0 : E3) 1) =
       {x : c.Punctured | x.val ∈ e.chart '' ball (0 : E3) 1} :=
   image_chart_subset_transport_left c d a e e' he _
-    (ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)))
+    (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
 
 theorem preimage_inr_chart_image_ball_of_eq_inl
     (e : OrientedBallChart M.toClosedOrientedManifold)
@@ -128,7 +128,7 @@ theorem preimage_inr_chart_image_ball_of_eq_inl
     (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
         (e'.chart '' ball (0 : E3) 1) = ∅ :=
   inr_preimage_left_chart_subset_empty c d a e e' hdisj he _
-    (ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)))
+    (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
 
 theorem exists_orientedBallChart_inl_preimage
     (e : OrientedBallChart M.toClosedOrientedManifold)

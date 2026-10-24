@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.Target
+import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -91,21 +92,17 @@ theorem inverse_partialFDeriv₂_targetCoordinates_contDiffAt
       (fun z : E × E =>
         (partialFDeriv₂ (targetCoordinates (I := I) g p) z.1 z.2).inverse)
       (zeroCoordinates (I := I) p) := by
-  have hinv :
-      (partialFDeriv₂ (targetCoordinates (I := I) g p)
-        (zeroCoordinates (I := I) p).1
-        (zeroCoordinates (I := I) p).2).IsInvertible := by
+  have hJ : (partialFDeriv₂ (targetCoordinates (I := I) g p)
+      (zeroCoordinates (I := I) p).1
+      (zeroCoordinates (I := I) p).2).IsInvertible := by
     refine ⟨ContinuousLinearEquiv.refl ℝ E, ?_⟩
     simpa only [ContinuousLinearEquiv.coe_refl] using
       (partialFDeriv₂_targetCoordinates_zero (I := I) g p).symm
-  have hmap : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse
-      (partialFDeriv₂ (targetCoordinates (I := I) g p)
-        (zeroCoordinates (I := I) p).1
-        (zeroCoordinates (I := I) p).2) :=
-    hinv.contDiffAt_map_inverse
-  exact (hmap.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)).comp
-    (zeroCoordinates (I := I) p)
-    (partialFDeriv₂_targetCoordinates_contDiffAt (I := I) g p)
+  exact DifferentialGeometry.Analysis.contDiffAt_inverse_partialFDeriv₂
+    (F := targetCoordinates (I := I) g p)
+    (p0 := (zeroCoordinates (I := I) p).1)
+    (x0 := (zeroCoordinates (I := I) p).2)
+    (targetCoordinates_contDiffAt (I := I) g p) hJ
 
 theorem exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -117,36 +114,19 @@ theorem exists_partialFDeriv₂_targetCoordinates_inverse_on_closedBall
         (fun z : E × E =>
           (partialFDeriv₂ (targetCoordinates (I := I) g p) z.1 z.2).inverse)
         (Metric.closedBall (zeroCoordinates (I := I) p) r) := by
-  let A : E × E → E →L[ℝ] E := fun z =>
-    partialFDeriv₂ (targetCoordinates (I := I) g p) z.1 z.2
-  let invSet : Set (E →L[ℝ] E) :=
-    Set.range ((↑) : (E ≃L[ℝ] E) → E →L[ℝ] E)
-  have hinvOpen : IsOpen invSet := ContinuousLinearEquiv.isOpen
-  have hA0 : A (zeroCoordinates (I := I) p) ∈ invSet := by
+  have hJ : (partialFDeriv₂ (targetCoordinates (I := I) g p)
+      (zeroCoordinates (I := I) p).1
+      (zeroCoordinates (I := I) p).2).IsInvertible := by
     refine ⟨ContinuousLinearEquiv.refl ℝ E, ?_⟩
-    simpa only [A, ContinuousLinearEquiv.coe_refl] using
+    simpa only [ContinuousLinearEquiv.coe_refl] using
       (partialFDeriv₂_targetCoordinates_zero (I := I) g p).symm
-  have hinvNhd : A ⁻¹' invSet ∈ 𝓝 (zeroCoordinates (I := I) p) :=
-    (partialFDeriv₂_targetCoordinates_contDiffAt (I := I) g p).continuousAt.preimage_mem_nhds
-      (hinvOpen.mem_nhds hA0)
-  obtain ⟨U, hU, hInvU⟩ :=
-    (inverse_partialFDeriv₂_targetCoordinates_contDiffAt (I := I) g p).contDiffOn le_rfl (by simp)
-  have hgood : U ∩ A ⁻¹' invSet ∈ 𝓝 (zeroCoordinates (I := I) p) :=
-    Filter.inter_mem hU hinvNhd
-  obtain ⟨q, hq, hqsub⟩ := Metric.mem_nhds_iff.mp hgood
-  let r : ℝ := q / 2
-  have hr : 0 < r := div_pos hq (by norm_num)
-  have hrq : r < q := by
-    dsimp only [r]
-    linarith
-  have hball : Metric.closedBall (zeroCoordinates (I := I) p) r ⊆
-      U ∩ A ⁻¹' invSet :=
-    (Metric.closedBall_subset_ball hrq).trans hqsub
-  refine ⟨r, hr, isCompact_closedBall _ _, ?_, ?_⟩
-  · intro z hz
-    rcases (hball hz).2 with ⟨e, he⟩
-    exact ⟨e, he⟩
-  · exact hInvU.continuousOn.mono (fun z hz => (hball hz).1)
+  obtain ⟨r, hr, hinv, hcont⟩ :=
+    DifferentialGeometry.Analysis.exists_isInvertible_partialFDeriv₂_on_closedBall
+      (F := targetCoordinates (I := I) g p)
+      (p0 := (zeroCoordinates (I := I) p).1)
+      (x0 := (zeroCoordinates (I := I) p).2)
+      (targetCoordinates_contDiffAt (I := I) g p) hJ
+  exact ⟨r, hr, isCompact_closedBall _ _, hinv, hcont⟩
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
 

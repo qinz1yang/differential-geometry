@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,17 +14,17 @@ open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hglue : ∀ {pB : CutoffParameters} {Γf : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
       ∀ A : ℝ, 0 < A →
-      ¬ LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A →
+      ¬ LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A →
       ∃ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∃ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
@@ -44,10 +46,10 @@ theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Me
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
@@ -72,14 +74,14 @@ theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Me
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+          pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-          CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -99,13 +101,13 @@ theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Me
         False) :
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → (Rn Γf ≤ pB.modelRadius ∧ mn Γf ≤ pB.modelOrder) →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
@@ -126,9 +128,9 @@ theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Me
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ) (p6CtimeHN_CHN.{u} Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A := by
+        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
+          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A := by
   obtain ⟨ε₀g, hε₀g, hg⟩ := hguard
   obtain ⟨ε₀n, hε₀n, hn⟩ := hnative
   refine ⟨fun _ Γf => min ε₀g (ε₀n Γf), fun _ Γf => lt_min hε₀g (hε₀n Γf), ?_⟩
@@ -136,9 +138,9 @@ theorem hspineTwoLevelTime_SupFn_P6XS_CHN (P : OrientedThreeStage.{u}) (g : P.Me
   have hA0 : 0 < A := zero_lt_one.trans hA
   have haccg : pB.modelAccuracy ≤ ε₀g := hacc.trans (min_le_left _ _)
   have haccn : pB.modelAccuracy ≤ ε₀n Γf := hacc.trans (min_le_right _ _)
-  have hC1 : C1ceil_C11SC.{u} Γf ≤ C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ :=
+  have hC1 : C1ceil.{u} Γf ≤ C1P6.{u} extendedFirstCeilingTerm.{u} Γ :=
     hFine.2.1.trans (C1ceil_le_C1P6_C11GT6 _ Γ)
-  have hC2 : C2ceil_C11SC.{u} Γf ≤ C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ :=
+  have hC2 : C2ceil.{u} Γf ≤ C2P6.{u} extendedSecondCeilingTerm.{u} Γ :=
     hFine.2.2.1.trans (C2ceil_le_C2P6_C11GT6 _ Γ)
   by_contra hnot
   obtain ⟨idx, t, p, x, r, h2r, hsmall, hvol, hx, htime, hesc, hreg, hratio⟩ :=

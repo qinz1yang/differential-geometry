@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 

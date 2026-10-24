@@ -11,16 +11,16 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance diskChartsEdgeBase_FC39P0b : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsEdgeBase : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-theorem cycleHandleRadius_strictMonoOn_FC39P0 :
+theorem cycleHandleRadius_strictMonoOn :
     StrictMonoOn cycleHandleRadius (Ioo (-1 / 2 : ℝ) (3 / 2)) := by
   apply strictMonoOn_of_deriv_pos (convex_Ioo (-1 / 2) (3 / 2))
   · exact cycleHandleRadius_smooth.continuousOn.mono (by
@@ -31,17 +31,17 @@ theorem cycleHandleRadius_strictMonoOn_FC39P0 :
     have ht' := interior_subset ht
     exact cycleHandleRadius_deriv_pos (by linarith [ht'.2])
 
-theorem cycleHandleRadius_pos_FC39P0 {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
+theorem cycleHandleRadius_pos {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     0 < cycleHandleRadius t := by
   by_cases hsmall : t ≤ 1 / 4
   · rw [cycleHandleRadius_inner hsmall]
     linarith [ht.1]
   · have hquarter : (1 / 4 : ℝ) ∈ Ioo (-1 / 2 : ℝ) (3 / 2) := by constructor <;> norm_num
-    have h := cycleHandleRadius_strictMonoOn_FC39P0 hquarter ht (not_le.mp hsmall)
+    have h := cycleHandleRadius_strictMonoOn hquarter ht (not_le.mp hsmall)
     rw [cycleHandleRadius_inner le_rfl] at h
     linarith
 
-theorem cycleHandleChart_eq_FC39P0 (b : Bool) (p : E2 × ℝ) :
+theorem cycleHandleChart_eq (b : Bool) (p : E2 × ℝ) :
     cycleHandleChart b p = cycleBallAmbient false
       (cycleHandleRadius (if b then 1 - p.2 else p.2) •
         (if b then -((Handle.stereoChart northPole).symm p.1 : E3) else
@@ -66,7 +66,7 @@ theorem isOpen_edgeSide (b : Bool) : IsOpen (edgeSide b) :=
   (cycleHandleChart b).toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_edgeBox
     (edgeBox_subset_source b)
 
-theorem inner_stereoChart_symm_neg_FC39P0 {w : E2} (hw : w ∈ ball (0 : E2) 2) :
+theorem inner_stereoChart_symm_neg {w : E2} (hw : w ∈ ball (0 : E2) 2) :
     ⟪((Handle.stereoChart northPole).symm w : E3), (northPole : E3)⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
   apply div_neg_of_neg_of_pos
@@ -78,18 +78,18 @@ theorem inner_stereoChart_symm_neg_FC39P0 {w : E2} (hw : w ∈ ball (0 : E2) 2) 
 theorem edgeSide_disjoint : Disjoint (edgeSide false) (edgeSide true) := by
   rw [Set.disjoint_left]
   rintro z ⟨p, hp, rfl⟩ ⟨q, hq, hpq⟩
-  rw [cycleHandleChart_eq_FC39P0, cycleHandleChart_eq_FC39P0] at hpq
+  rw [cycleHandleChart_eq, cycleHandleChart_eq] at hpq
   have he := (cycleBallAmbient false).injOn
     (by rw [cycleBallAmbient_source]; exact mem_univ _)
     (by rw [cycleBallAmbient_source]; exact mem_univ _) hpq
   simp only [Bool.false_eq_true, ↓reduceIte] at he
   have hq0 : 0 < cycleHandleRadius (1 - q.2) :=
-    cycleHandleRadius_pos_FC39P0 (by constructor <;> linarith [hq.2.1, hq.2.2])
-  have hp0 : 0 < cycleHandleRadius p.2 := cycleHandleRadius_pos_FC39P0 hp.2
+    cycleHandleRadius_pos (by constructor <;> linarith [hq.2.1, hq.2.2])
+  have hp0 : 0 < cycleHandleRadius p.2 := cycleHandleRadius_pos hp.2
   have hinner := congrArg (fun v : E3 => ⟪v, (northPole : E3)⟫_ℝ) he
-  simp only [inner_smul_left, inner_neg_left, RCLike.conj_to_real] at hinner
-  have h1 := inner_stereoChart_symm_neg_FC39P0 hq.1
-  have h2 := inner_stereoChart_symm_neg_FC39P0 hp.1
+  simp only [inner_smul_left, inner_neg_left, _root_.RCLike.conj_to_real] at hinner
+  have h1 := inner_stereoChart_symm_neg hq.1
+  have h2 := inner_stereoChart_symm_neg hp.1
   nlinarith [mul_pos hq0 (neg_pos.2 h1), mul_pos hp0 (neg_pos.2 h2)]
 
 def edgeShift (b : Bool) : ℝ :=
@@ -662,4 +662,4 @@ theorem sphereEdgeBundle_level : sphereEdgeBundle.level = 1 :=
 theorem sphereEdgeBundle_cbase : sphereEdgeBundle.cbase = edgeCbase :=
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -8,9 +8,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts_RimsFinalSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -20,93 +20,90 @@ local instance carrierSmooth_RimsFinalSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrie
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-theorem norm_sq_coords_STR (c : rows_STR.circle.Base) :
-    ‖vOf_STR c‖ ^ 2 = vOf_STR c 0 * vOf_STR c 0 + vOf_STR c 1 * vOf_STR c 1 := by
-  rw [← real_inner_self_eq_norm_sq, inner_two_STR]
+theorem norm_sq_coords (c : rows.circle.Base) :
+    ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
+  rw [← real_inner_self_eq_norm_sq, inner_two]
 
-theorem cusp_ball_STR (c : rows_STR.circle.Base) (hA : phiCusp_STR c = 0)
-    (hB : phiBall_STR c ≤ 0) : phiBall_STR c < 0 := by
+theorem cusp_ball (c : rows.circle.Base) (hA : phiCusp c = 0)
+    (hB : phiBall c ≤ 0) : phiBall c < 0 := by
   refine lt_of_le_of_ne hB fun h => ?_
-  have hn := norm_sq_coords_STR c
-  have h0 : reL_STR (vOf_STR c) = 4 / 5 := by
-    simp only [phiBall_STR, gBall_STR] at h
+  have hn := norm_sq_coords c
+  have h0 : reL (vOf c) = 4 / 5 := by
+    simp only [phiBall, gBall] at h
     linarith
-  rw [reL_apply_STR] at h0
-  simp only [phiCusp_STR, gCusp_STR] at hA
-  nlinarith [sq_nonneg (vOf_STR c 1)]
+  rw [reL_apply] at h0
+  simp only [phiCusp, gCusp] at hA
+  nlinarith [sq_nonneg (vOf c 1)]
 
-theorem local_faces_STR : ∀ c ∈ frontier rows_STR.circle.cbase,
-    ∃ U : TopologicalSpace.Opens rows_STR.circle.Base, c ∈ U ∧
-      ∃ (L : Finset Lab_STR) (φ : Lab_STR → rows_STR.circle.Base → ℝ),
+theorem local_faces : ∀ c ∈ frontier rows.circle.cbase,
+    ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧
-              rows_STR.circle.fibre c' ⊆ circleFaceSet rows_STR.slimPieces rows_STR.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
+              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        rows_STR.circle.cbase ∩ (U : Set rows_STR.circle.Base) =
+        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} := by
   intro c hc
-  obtain ⟨hcm, hact⟩ := frontier_active_STR c hc
-  obtain ⟨h1, h2, h3⟩ := mem_cbase_L_STR.1 hcm
-  have h1' : phiCusp_STR c ≤ 0 := h1
-  have h2' : phiVert_STR c ≤ 0 := h2
-  have h3' : phiBall_STR c ≤ 0 := h3
-  have hn := norm_q_sq_STR c
-  by_cases hA : phiCusp_STR c = 0
-  ·
-    have hV : phiVert_STR c < 0 := by
-      simp only [phiVert_STR, gVert_STR]
-      simp only [phiCusp_STR, gCusp_STR] at hA
+  obtain ⟨hcm, hact⟩ := frontier_active c hc
+  obtain ⟨h1, h2, h3⟩ := mem_cbase_L.1 hcm
+  have h1' : phiCusp c ≤ 0 := h1
+  have h2' : phiVert c ≤ 0 := h2
+  have h3' : phiBall c ≤ 0 := h3
+  have hn := norm_q_sq c
+  by_cases hA : phiCusp c = 0
+  · have hV : phiVert c < 0 := by
+      simp only [phiVert, gVert]
+      simp only [phiCusp, gCusp] at hA
       linarith
-    have hB : phiBall_STR c < 0 := cusp_ball_STR c hA h3'
-    refine localFaces_single_STR c labCusp_STR (negOpen_STR labVert_STR labBall_STR) ⟨hV, hB⟩
-      hA (mfderiv_phiCusp_ne_STR c) ?_
+    have hB : phiBall c < 0 := cusp_ball c hA h3'
+    refine localFaces_single c labCusp (negOpen labVert labBall) ⟨hV, hB⟩
+      hA (mfderiv_phiCusp_ne c) ?_
     intro c' hU
-    rw [mem_cbase_L_STR]
+    rw [mem_cbase_L]
     constructor
     · rintro ⟨x, -, -⟩
       exact x
     · intro hx
       exact ⟨hx, hU.1.le, hU.2.le⟩
-  · by_cases hV : phiVert_STR c = 0
-    · by_cases hB : phiBall_STR c = 0
+  · by_cases hV : phiVert c = 0
+    · by_cases hB : phiBall c = 0
       · obtain ⟨U, hcU, L, φ, -, rest⟩ :=
-          localFaces_corner_STR c hV hB (lt_of_le_of_ne h1' hA)
+          localFaces_corner c hV hB (lt_of_le_of_ne h1' hA)
         exact ⟨U, hcU, L, φ, rest⟩
-      ·
-        refine localFaces_single_STR c labVert_STR (negOpen_STR labCusp_STR labBall_STR)
-          ⟨lt_of_le_of_ne h1' hA, lt_of_le_of_ne h3' hB⟩ hV (mfderiv_phiVert_ne_STR c) ?_
+      · refine localFaces_single c labVert (negOpen labCusp labBall)
+          ⟨lt_of_le_of_ne h1' hA, lt_of_le_of_ne h3' hB⟩ hV (mfderiv_phiVert_ne c) ?_
         intro c' hU
-        rw [mem_cbase_L_STR]
+        rw [mem_cbase_L]
         constructor
         · rintro ⟨-, x, -⟩
           exact x
         · intro hx
           exact ⟨hU.1.le, hx, hU.2.le⟩
-    ·
-      have hB : phiBall_STR c = 0 := by
+    · have hB : phiBall c = 0 := by
         rcases hact with h | h | h
         · exact absurd h hA
         · exact absurd h hV
         · exact h
-      refine localFaces_single_STR c labBall_STR (negOpen_STR labCusp_STR labVert_STR)
-        ⟨lt_of_le_of_ne h1' hA, lt_of_le_of_ne h2' hV⟩ hB (mfderiv_phiBall_ne_STR c) ?_
+      refine localFaces_single c labBall (negOpen labCusp labVert)
+        ⟨lt_of_le_of_ne h1' hA, lt_of_le_of_ne h2' hV⟩ hB (mfderiv_phiBall_ne c) ?_
       intro c' hU
-      rw [mem_cbase_L_STR]
+      rw [mem_cbase_L]
       constructor
       · rintro ⟨-, -, x⟩
         exact x
       · intro hx
         exact ⟨hU.1.le, hU.2.le, hx⟩
 
-def rims_STR : JunctionRimFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) rows_STR where
-  rimBase := rimBase_STR
-  rimBase_smooth := rimBase_smooth_STR
-  rim_fibre c _ := rim_fibre_STR c
-  edge_region := edge_region_STR
-  local_faces := local_faces_STR
+def rims : JunctionRimFacts74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) rows where
+  rimBase := rimBase
+  rimBase_smooth := rimBase_smooth
+  rim_fibre c _ := rim_fibre c
+  edge_region := edge_region
+  local_faces := local_faces
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

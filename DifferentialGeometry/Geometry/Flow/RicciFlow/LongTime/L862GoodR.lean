@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem good_of_improved_R_O79 (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.horizon}
+theorem good_of_improved_R (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.horizon}
     (hau : a ≤ u) {x : (H.stageAt u).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x)
     {r M τ₁ τ₂ κ K : ℝ} (hr : 0 < r) (hM : 0 < M) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂)
@@ -64,7 +64,7 @@ theorem good_of_improved_R_O79 (H : ObservedHistory.{u}) {a u : Icc (0 : ℝ) H.
     rw [e3]
     have : (u : ℝ) - τ₁ * r ^ 2 ≤ w := haw
     linarith
-  have hS := traced_family_of_trace_S130 H hau hτ' hρ hK' hexp X
+  have hS := traced_family_of_trace H hau hτ' hρ hK' hexp X
     (fun v hav hvt q hq => by
       rw [e2]
       exact hbound v hav hvt q (by rw [e1] at hq; exact hq))

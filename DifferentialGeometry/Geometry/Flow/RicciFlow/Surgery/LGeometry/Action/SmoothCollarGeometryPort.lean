@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Phy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothStageRepresentatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorRepresentatives
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -215,7 +216,7 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     let DS : E → RealTimeInterval := fun i =>
       RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le;
     let Tag := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : Tag → Type u := ActualPieceCarrier H first last j e (fun k => W (e k));
+    let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
     let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
       (Sum.elim (fun k => DS (e k)) (fun _ => DT));
     let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
@@ -450,7 +451,7 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
   let oldProjection (k : Fin N) (z : W (e k)) : (H.stage (j k.succ).val).Carrier :=
     cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val
   have hjfirst : (j (Fin.last N)).val = first := congrArg Subtype.val hjLast
-  have hinterleavedJoins := H.exists_interleaved_actual_joins first last
+  have hinterleavedJoins := H.exists_interleaved_joins first last
     j e hjfirst (fun k => W (e k)) (fun k => DO (j k)) (fun k => DS (e k)) DT
     (fun k => SO (j k)) (fun k => SS (e k)) ST (hmetricO (j (Fin.last N))) hmetricT
     (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s Fn Fo

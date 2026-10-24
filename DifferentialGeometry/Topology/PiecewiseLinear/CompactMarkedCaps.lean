@@ -16,7 +16,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem exists_centered_graphDualCell_caps_triangle
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
-    (hKint : K.space ⊆ interior M.space) (s : Section34CompactSimplexIndex K 3)
+    (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3)
     (v : Fin 3 → E3) (hv : ∀ i, v i ∈ s.1) (hinj : Function.Injective v) :
     let L := restrict K (section34CompactGraphSkeleton K)
     let C := fun i => (graphDualCell M L (v i)).space
@@ -94,7 +94,7 @@ theorem exists_centered_graphDualCell_caps_triangle
 
 theorem section34CompactSimplexRim_subset_iUnion_graphDualCells
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (s : Section34CompactSimplexIndex K 3) :
+    (s : CompactSimplexIndex K 3) :
     section34CompactSimplexRim s.1 ⊆ ⋃ v ∈ (s.1 : Set E3),
       (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space := by
   classical

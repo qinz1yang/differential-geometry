@@ -19,7 +19,7 @@ theorem nine_lt_distanceToBoundary_of_mem_ball (W : CompactCarrier.{u})
     lt_of_lt_of_le hx (ENNReal.ofReal_le_one.mpr hr)
   have hle := distanceToBoundary_le_add W g i x
   have h10 : ENNReal.ofReal boundaryBufferDistance = ENNReal.ofReal 9 + 1 := by
-    rw [boundaryBufferDistance, ← ENNReal.ofReal_one,
+    rw [boundaryBufferDistance, ← _root_.ENNReal.ofReal_one,
       ← ENNReal.ofReal_add (by norm_num) zero_le_one]
     norm_num
   by_contra hnot

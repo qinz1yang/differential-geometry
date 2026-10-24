@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,7 @@ private local instance sigmaCompactTRO_LM {Q : OrientedThreeStage.{u}} {a s : �
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem vol_transport_S10 {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Metric}
+theorem vol_transport {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Metric}
     {m2 : B.Metric} (hm : HEq m1 m2) :
     riemannianVolumeMeasure ThreeModel A.Carrier m1 univ =
       riemannianVolumeMeasure ThreeModel B.Carrier m2 univ := by
@@ -27,7 +28,7 @@ theorem vol_transport_S10 {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Met
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem slice_vol_eq_S10 (O : ObservationTower P g) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b) :
+theorem slice_vol_eq (O : ObservationTower P g) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b) :
     (riemannianVolumeMeasure ThreeModel ((O.observe a ha).stage (Fin.last (O.observe a ha).eventCount)).Carrier
       ((O.observe a ha).stageMetric (Fin.last (O.observe a ha).eventCount) a) univ).toReal =
     (riemannianVolumeMeasure ThreeModel
@@ -46,9 +47,9 @@ theorem slice_vol_eq_S10 (O : ObservationTower P g) (a b : ℝ) (ha : 0 ≤ a) (
       ((O.observe b hb).stageMetric ((O.observe b hb).activeStage ⟨a, ha, hab⟩) a) := by
     rw [← hact]
     exact hme
-  rw [vol_transport_S10 hst' hme']
+  rw [vol_transport hst' hme']
 
-theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem normalized_volume_bounded_of_lateEventBound {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ)
     (hBLate : ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),
       T ≤ (F.tower.history n).toHistory.time i.succ →
@@ -67,7 +68,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometr
   have hB1T : T < B1 := lt_of_le_of_lt (le_max_left _ _) hB1gt
   let HS := F.observation.observe B1 hB1pos.le
   have hltS : HS.time (Fin.last HS.eventCount) < HS.horizon := hpre
-  obtain ⟨hRevS, hRfinS⟩ := observed_history_scalar_lower_S10 Hp B1 hB1pos.le
+  obtain ⟨hRevS, hRfinS⟩ := observed_history_scalar_lower Hp B1 hB1pos.le
   let S : ℝ := ∑ k : Fin (HS.eventCount + 1),
         (riemannianVolumeMeasure ThreeModel (HS.stage k).Carrier (HS.initialMetric k) univ).toReal
   let K : ℝ := (HS.horizon + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)
@@ -97,35 +98,34 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometr
     intro x hx
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hx]
     norm_num
-  have hfin : sliceTotalVolume_S10 s ≠ ⊤ := by
-    unfold sliceTotalVolume_S10
+  have hfin : sliceTotalVolume s ≠ ⊤ := by
+    unfold sliceTotalVolume
     exact (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel)
       (M := s.stage.Carrier) _).measure_univ_lt_top.ne
   have hsq : (Real.sqrt s.time⁻¹) ^ 3 ≤ 1 := by
     apply pow_le_one₀ (Real.sqrt_nonneg _)
     rw [Real.sqrt_le_one]
     exact inv_le_one_of_one_le₀ hs
-  rw [normalizedTotalVolume_eq_S10]
-  have hle_of : ∀ {B : ℝ}, (sliceTotalVolume_S10 s).toReal ≤ B →
-      sliceTotalVolume_S10 s ≤ ENNReal.ofReal B := by
+  rw [normalizedTotalVolume_eq]
+  have hle_of : ∀ {B : ℝ}, (sliceTotalVolume s).toReal ≤ B →
+      sliceTotalVolume s ≤ ENNReal.ofReal B := by
     intro B hB
     rw [← ENNReal.ofReal_toReal hfin]
     exact ENNReal.ofReal_le_ofReal hB
-  have finish : ∀ {B : ℝ}, sliceTotalVolume_S10 s ≤ ENNReal.ofReal B →
+  have finish : ∀ {B : ℝ}, sliceTotalVolume s ≤ ENNReal.ofReal B →
       (Real.sqrt s.time⁻¹) ^ 3 * B ≤ M1 + D + 1 →
-      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s ≤ ENNReal.ofReal (M1 + D + 1) := by
+      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume s ≤ ENNReal.ofReal (M1 + D + 1) := by
     intro B hB hreal
     calc
-      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
+      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume s
           ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * ENNReal.ofReal B := mul_le_mul' le_rfl hB
       _ = ENNReal.ofReal ((Real.sqrt s.time⁻¹) ^ 3 * B) := by
           rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
       _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal hreal
   by_cases hcase : s.time ≤ B1
-  ·
-    have hbound : (sliceTotalVolume_S10 s).toReal ≤ M1 := by
-      have h1 := slice_vol_eq_S10 F.observation s.time B1 ht.le hB1pos.le hcase
-      have h2 := history_slice_bound_S10 HS hc hltS hRevS (hRfinS hltS) s.time
+  · have hbound : (sliceTotalVolume s).toReal ≤ M1 := by
+      have h1 := slice_vol_eq F.observation s.time B1 ht.le hB1pos.le hcase
+      have h2 := history_slice_bound HS hc hltS hRevS (hRfinS hltS) s.time
         (HS.activeStage ⟨s.time, ht.le, hcase⟩) (HS.activeStage_time_le _) hcase
         (fun i hi => by
           have := HS.activeStage_before_next ⟨s.time, ht.le, hcase⟩
@@ -139,13 +139,12 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometr
           exact h3)
       rw [← h1] at h2
       exact h2
-    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal M1 := hle_of hbound
+    have hle : sliceTotalVolume s ≤ ENNReal.ofReal M1 := hle_of hbound
     have hreal : (Real.sqrt s.time⁻¹) ^ 3 * M1 ≤ M1 + D + 1 := by
       have h1 : (Real.sqrt s.time⁻¹) ^ 3 * M1 ≤ 1 * M1 := mul_le_mul_of_nonneg_right hsq hM1nn
       linarith only [h1, hDnn]
     exact finish hle hreal
-  ·
-    let n := Nat.ceil s.time
+  · let n := Nat.ceil s.time
     let H := (F.tower.history n).toHistory
     have hHhorizon : H.horizon = (n : ℝ) := F.observation.horizon_eq n
     let Ht : Icc (0 : ℝ) H.horizon :=
@@ -157,25 +156,25 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometr
     let cast : Fin s.history.eventCount → Fin H.eventCount := Fin.castLE hk_le
     have hTn := hT n
     have hlt : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
-    obtain ⟨hRev, hRfin⟩ := observed_history_scalar_lower_S10 Hp s.time ht.le
+    obtain ⟨hRev, hRfin⟩ := observed_history_scalar_lower Hp s.time ht.le
     have hBs : B1 < s.time := not_le.mp hcase
-    have hchain := history_late_chain_S10 s.history hc hlt hRev (hRfin hlt) B1 hBs
+    have hchain := history_late_chain s.history hc hlt hRev (hRfin hlt) B1 hBs
       (s.history.activeStage ⟨B1, hB1pos.le, hBs.le⟩)
       (s.history.activeStage_time_le _)
       (fun k hk => s.history.le_activeStage _ k hk)
       (fun i hi => hTn (cast i) (le_of_lt (hB1T.trans hi)))
-    have h1 := slice_vol_eq_S10 F.observation B1 s.time hB1pos.le ht.le hBs.le
+    have h1 := slice_vol_eq F.observation B1 s.time hB1pos.le ht.le hBs.le
     have hmet : s.metric = (s.history.finalSlab hlt).flow.base.metric s.time :=
       ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
-    have hvolS : (sliceTotalVolume_S10 s).toReal =
+    have hvolS : (sliceTotalVolume s).toReal =
         (riemannianVolumeMeasure ThreeModel (s.history.stage (Fin.last s.history.eventCount)).Carrier
           ((s.history.finalSlab hlt).flow.base.metric s.history.horizon) univ).toReal := by
-      unfold sliceTotalVolume_S10
+      unfold sliceTotalVolume
       rw [hmet]
       rfl
     rw [← hvolS, ← h1] at hchain
     have hpt : 0 < (s.time + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (add_pos ht hc) _
-    have hb1 : (sliceTotalVolume_S10 s).toReal ≤ W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ) := by
+    have hb1 : (sliceTotalVolume s).toReal ≤ W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ) := by
       have := (div_le_iff₀ hpt).mp hchain
       exact this
     have hreal : (Real.sqrt s.time⁻¹) ^ 3 * (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) ≤ D := by
@@ -192,7 +191,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : DifferentialGeometr
         (Real.rpow_nonneg (add_nonneg hB1pos.le hc.le) _)
       calc _ = W0 / (B1 + c) ^ (3 / 2 : ℝ) * ((Real.sqrt s.time⁻¹) ^ 3 * (Real.sqrt (s.time + c)) ^ 3) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left h1 h0
-    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := hle_of hb1
+    have hle : sliceTotalVolume s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := hle_of hb1
     exact finish hle (by linarith only [hreal, hM1nn])
 
 end DifferentialGeometry.RicciFlow.LongTime

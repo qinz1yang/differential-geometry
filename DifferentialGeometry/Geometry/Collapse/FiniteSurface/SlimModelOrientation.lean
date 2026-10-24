@@ -29,15 +29,15 @@ local notation "𝓘P2" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank
 local notation "𝓘P" =>
   ModelWithCorners.prod 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-local instance nezero_finrank_euclideanThree_modelOrientation_SSTD :
+local instance nezero_finrank_euclideanThree_modelOrientation :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-theorem hasDerivAt_mul_arctan_SSTD (c t : ℝ) :
+theorem hasDerivAt_mul_arctan (c t : ℝ) :
     HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=
   (Real.hasDerivAt_arctan t).const_mul c
 
-theorem abs_mul_arctan_lt_SSTD {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arctan t| < 2 * c := by
+theorem abs_mul_arctan_lt {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arctan t| < 2 * c := by
   have h1 := Real.arctan_lt_pi_div_two t
   have h2 := Real.neg_pi_div_two_lt_arctan t
   have h4 := Real.pi_le_four
@@ -45,12 +45,12 @@ theorem abs_mul_arctan_lt_SSTD {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arct
   have : |Real.arctan t| < 2 := abs_lt.mpr ⟨by linarith, by linarith⟩
   nlinarith
 
-theorem bijective_mfderiv_mul_arctan_SSTD {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
+theorem bijective_mfderiv_mul_arctan {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
     Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => c * Real.arctan s) t) := by
   have hd : c * (1 / (1 + t ^ 2)) ≠ 0 := mul_ne_zero hc (by positivity)
   have hF : (fderiv ℝ (fun s : ℝ => c * Real.arctan s) t : ℝ → ℝ) =
       fun v => v * (c * (1 / (1 + t ^ 2))) := by
-    rw [(hasDerivAt_mul_arctan_SSTD c t).hasFDerivAt.fderiv]
+    rw [(hasDerivAt_mul_arctan c t).hasFDerivAt.fderiv]
     funext v
     simp
   rw [mfderiv_eq_fderiv]
@@ -63,7 +63,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
 
-theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
+theorem SlimProductModel.exists_localDiffeomorph_to_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
@@ -92,7 +92,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hcyl : ∀ x, |(P.e (C x)).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by
     intro x
     rw [hfst]
-    have := abs_mul_arctan_lt_SSTD hL (Ψ.symm x).1
+    have := abs_mul_arctan_lt hL (Ψ.symm x).1
     have h0 : 0 < 10 ^ 6 * Δ := by positivity
     change |10 ^ 6 * Δ / 5 * Real.arctan (Ψ.symm x).1| ≤ _
     linarith
@@ -140,12 +140,12 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hb3 : Bijective ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) s (Ψ.symm x).1).prodMap
       (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)) := by
     rw [ContinuousLinearMap.coe_prodMap']
-    exact (bijective_mfderiv_mul_arctan_SSTD hL.ne' _).prodMap hid
+    exact (bijective_mfderiv_mul_arctan hL.ne' _).prodMap hid
   change Bijective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (P.j ∘ C) x)
   rw [hD.mfderiv]
   exact hb1.comp (hb2.comp (hb3.comp hb4))
 
-theorem SlimProductModel.nonempty_orientation_of_oriented_source_SSTD
+theorem SlimProductModel.nonempty_orientation_of_oriented_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
@@ -153,12 +153,12 @@ theorem SlimProductModel.nonempty_orientation_of_oriented_source_SSTD
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
     (P : SlimProductModel c K) (oM : DifferentialGeometry.ManifoldOrientation (𝓡 3) M 3) :
     Nonempty (DifferentialGeometry.ManifoldOrientation (𝓡 3) P.N 3) := by
-  obtain ⟨φ, hφ, hbij, -⟩ := P.exists_localDiffeomorph_to_source_SSTD (by omega)
+  obtain ⟨φ, hφ, hbij, -⟩ := P.exists_localDiffeomorph_to_source (by omega)
     (lt_of_lt_of_le zero_lt_one hΔ)
-  exact nonempty_manifoldOrientation_pullback_one_SSTD 𝓘(ℝ, E3) 𝓘(ℝ, E3) φ hφ hbij oM
+  exact nonempty_manifoldOrientation_pullback_one 𝓘(ℝ, E3) 𝓘(ℝ, E3) φ hφ hbij oM
     (finrank_euclideanSpace_fin)
 
-theorem SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source_SSTD
+theorem SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
@@ -166,7 +166,7 @@ theorem SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source_SSTD
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
     (P : SlimProductModel c K) (oM : DifferentialGeometry.ManifoldOrientation (𝓡 3) M 3) :
     Nonempty (SlimSurfaceFactor P) := by
-  obtain ⟨oN⟩ := P.nonempty_orientation_of_oriented_source_SSTD hK hΔ oM
+  obtain ⟨oN⟩ := P.nonempty_orientation_of_oriented_source hK hΔ oM
   exact nonempty_slimSurfaceFactor (by omega) P oN
 
 end DifferentialGeometry.Geometry.Collapse

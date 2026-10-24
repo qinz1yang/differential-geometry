@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem compact_backward_first_exit_CX2 {X : Type*} [TopologicalSpace X] [CompactSpace X]
+theorem compact_backward_first_exit {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {a b : ℝ} {f : ℝ × X → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b ×ˢ (univ : Set X))) (hLR : L < R)
     (hfinal : ∀ x, f (b, x) < R)
@@ -56,7 +58,7 @@ theorem compact_backward_first_exit_CX2 {X : Type*} [TopologicalSpace X] [Compac
     exact ⟨le_rfl, hqb.le⟩)
   exact (not_le_of_gt hLR) (hq.2.trans hqL)
 
-theorem path_length_le_of_quad_CX2 (P : OrientedThreeStage.{u}) (g h : P.Metric)
+theorem path_length_le_of_quad (P : OrientedThreeStage.{u}) (g h : P.Metric)
     (γ : ℝ → P.Carrier) {L : ℝ} (hL : 0 ≤ L)
     (hquad : ∀ s ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ s),
       g.inner (γ s) v v ≤ L ^ 2 * h.inner (γ s) v v) :
@@ -70,7 +72,7 @@ theorem path_length_le_of_quad_CX2 (P : OrientedThreeStage.{u}) (g h : P.Metric)
   rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
   simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
 
-theorem smooth_path_first_exit_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
+theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -109,7 +111,7 @@ theorem smooth_path_first_exit_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInt
   suffices h : ∀ t ∈ Icc a b, ∀ s : J, f (t, s) < ENNReal.ofReal R by
     intro t ht s hs
     exact h t ht ⟨s, hs⟩
-  apply compact_backward_first_exit_CX2 hfc
+  apply compact_backward_first_exit hfc
     ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom) hfinal
   intro v hv hstay s
   have hquad : ∀ z ∈ Ioo (0 : ℝ) 1, ∀ V : TangentSpace ThreeModel (γ z),
@@ -134,7 +136,7 @@ theorem smooth_path_first_exit_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInt
       norm_num [ThreeSpace]
       nlinarith [mul_nonneg hK (sub_nonneg.mpr hv.1)]
     exact hm.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
-  have hlength := path_length_le_of_quad_CX2 P (S.base.metric v) (S.base.metric b) γ hB.le hquad
+  have hlength := path_length_le_of_quad P (S.base.metric v) (S.base.metric b) γ hB.le hquad
   have hp := edistOf_le_metricPathELength (S.base.metric v) s.property.1
     (hγ.mono (Icc_subset_Icc le_rfl s.property.2))
   have hb := hp.trans ((metricPathELength_mono _ γ le_rfl s.property.2).trans

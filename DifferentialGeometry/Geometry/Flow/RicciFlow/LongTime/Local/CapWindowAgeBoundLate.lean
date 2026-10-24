@@ -25,7 +25,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
+theorem exists_scalar_lower_bound_of_cap_window_trace_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
     ∃ R : ℝ, D + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
@@ -61,7 +61,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
   refine ⟨c₀ / 2, by positivity, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   obtain ⟨_, _, Cbirth, hPC⟩ :=
-    exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ hΘ1
+    exists_standard_comparison_of_cap_window_trace_late.{u} Θ C hΘ hΘ1
   have hCbirth := hPC.2.2.1
   have hbridge := hPC.2.2.2
   refine ⟨Cbirth, hCbirth, fun D hD => ?_⟩
@@ -129,7 +129,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
         mul_le_mul_of_nonneg_right h3 hq.le
     _ = (1 - T) * (q * metricScalarAt (S.base.metric T) z) := by ring
 
-theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
+theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →
     ∃ R : ℝ, D + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
@@ -168,7 +168,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
           (A.point (H.toHistory.activeStage v) hjv (H.toHistory.activeStage_mono hvt)) ≤ M) →
       M * ((t : ℝ) - u) * (1 - θcap) ≤ c * θcap →
       (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hB⟩ := exists_scalar_lower_bound_of_cap_window_trace_late_P6LL.{u}
+  obtain ⟨c, hc, hB⟩ := exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   refine ⟨c, hc, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨Cbirth, hCb, hB⟩ := hB Θ hΘ hΘ1 C
   refine ⟨Cbirth, hCb, fun D hD => ?_⟩

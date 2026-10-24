@@ -94,7 +94,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-def Tcp01GramOutV2
+def Tcp01GramOut
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
     Prop :=
   ∀ j (hj : j ∈ P.circle.centres) x, x ∈ ball j (200 * ρ j) →
@@ -105,12 +105,12 @@ def Tcp01GramOutV2
       1 - (γ + β 2) <
         inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ
 
-theorem tcp01_gram_out_VAL3
+theorem gram_out
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (hγ : 0 ≤ γ) (hβ : β 2 ≤ 1 / 10000000) : Tcp01GramOutV2 P :=
-  fun _ hj _ hx => tcp01_gram P hγ hβ hj hx
+    (hγ : 0 ≤ γ) (hβ : β 2 ≤ 1 / 10000000) : Tcp01GramOut P :=
+  fun _ hj _ hx => gram P hγ hβ hj hx
 
-def Sgp01OutV2
+def Sgp01Out
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V) : Prop :=
   ∀ i (hi : i ∈ P.slim.centres),
@@ -138,36 +138,36 @@ theorem sgp01_row_out_VAL3
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
-    (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) : Sgp01OutV2 P :=
-  fun _ hi => sgp01_row P hΛ hΔ hLΛ he hT hσs hσs1 hi
+    (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) : Sgp01Out P :=
+  fun _ hi => slim_comparison_list P hΛ hΔ hLΛ he hT hσs hσs1 hi
 
-def Tcp02OutV2
+def Tcp02Out
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (E₀ : ℝ) : Prop :=
   ∀ i ∈ P.circle.centres,
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ x, dist x i < 1000 * ρ i →
-          ‖(ρ j / ρ i) • circleRaw_KA3 P j x - A (circleRaw_KA3 P i x) -
-            (ρ j / ρ i) • circleRaw_KA3 P j i‖ < E₀) ∧
+          ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+            (ρ j / ρ i) • circleRaw P j i‖ < E₀) ∧
     (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
         A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ x, dist x i < 1000 * ρ i →
           ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
-            A (circleRaw_KA3 P i x) -
+            A (circleRaw P i x) -
             (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
             E₀) ∧
     ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
         A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ x, dist x i < 1000 * ρ i →
-          ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j x) -
-            A (circleRaw_KA3 P i x) -
-            (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ <
+          ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+            A (circleRaw P i x) -
+            (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
             E₀
 
-def Tcp03ZeroOutV2
+def Tcp03ZeroOut
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (θ : ℝ) : Prop :=
@@ -178,7 +178,7 @@ def Tcp03ZeroOutV2
       A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
       (∀ x, dist x i < 1000 * ρ i →
         ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-          A₀ (circleRaw_KA3 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+          A₀ (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
             i x)‖ < θ ^ 2 / 2000) ∧
       ∀ x ∈ ball i (10 * ρ i),
         ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
@@ -190,7 +190,7 @@ def Tcp03ZeroOutV2
               A₀ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
             θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)
 
-def Tcp04OutV2
+def Tcp04Out
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (θ : ℝ) : Prop :=
   ∀ i (hi : i ∈ P.circle.centres),
@@ -215,7 +215,7 @@ def Tcp04OutV2
             |mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w| ≤
               2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
 
-def Egp03OutV2
+def Egp03Out
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (E : ℝ) : Prop :=
   ∀ i ∈ L.edge.centres,
@@ -228,7 +228,7 @@ def Egp03OutV2
         |ρ j / ρ i * sgpRaw L.slim j x - a * egpRaw L.edge i x -
           ρ j / ρ i * sgpRaw L.slim j i| < E)
 
-def Egp04OutV2
+def Egp04Out
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
     (θ : ℝ) : Prop :=
@@ -260,7 +260,7 @@ def Egp04OutV2
                 mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
               a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ
 
-def Sgp02OutV2
+def Sgp02Out
     (Q : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (E : ℝ) : Prop :=
   ∀ i ∈ Q.slim.centres, ∀ j ∈ sgpSlimList Q.slim i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
@@ -268,7 +268,7 @@ def Sgp02OutV2
       |ρ j / ρ i * sgpRaw Q.slim j x - a * sgpRaw Q.slim i x -
         ρ j / ρ i * sgpRaw Q.slim j i| < E
 
-def Sgp03ZeroOutV2
+def Sgp03ZeroOut
     (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz)
     (θ E : ℝ) : Prop :=
@@ -302,7 +302,7 @@ theorem tcp02_row_out_VAL3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → β 1 ≤ η₁ → b ≤ η₁ → σ⁻¹ ≤ Lmax →
-      Tcp02OutV2 P E₀ :=
+      Tcp02Out P E₀ :=
   tcp02_row hE hν hν1
 
 theorem tcp03_zero_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -317,7 +317,7 @@ theorem tcp03_zero_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
-      Tcp03ZeroOutV2 P θ :=
+      Tcp03ZeroOut P θ :=
   tcp03_zero_row hθ hθ1 hν hν1
 
 theorem tcp04_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -333,10 +333,10 @@ theorem tcp04_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       0 ≤ ε → ε ≤ 1 → 0 ≤ σc → σc ≤ 1 → 3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ →
       γ ≤ γ₀ → 0 < γc → γc ≤ γ₀ → βc ≤ ηc → σ⁻¹ ≤ Lmax →
-      Tcp04OutV2 P θ :=
-  tcp04_row hθ hθ1 hν hν1
+      Tcp04Out P θ :=
+  height_comparison hθ hθ1 hν hν1
 
-theorem egp03_row_out_VAL3 {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem row_out {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -346,10 +346,10 @@ theorem egp03_row_out_VAL3 {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         (σc μ b s b' s' ε γc βc Lmax τ : ℝ)
         (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
-        1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → Egp03OutV2 L E :=
-  egp03_row hΔ hβ₂ hβ₂1 hE
+        1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → Egp03Out L E :=
+  exists_sign_raw_alignment_of_edge_chart hΔ hβ₂ hβ₂1 hE
 
-theorem egp04_row_RVZ_out_VAL3 {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem row_RVZ_out {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -364,8 +364,8 @@ theorem egp04_row_RVZ_out_VAL3 {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → e < 1 / 40 →
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ → ζ ≤ θ ^ 2 / 10 ^ 8 →
         ζ ≤ 1 / (1000 * (1000000 * Δ)) → εr < θ / (100 * (1000000 * Δ)) →
-        Egp04OutV2 P θ :=
-  egp04_row_RVZ hΔ hβ₂ hβ₂1 hθ hθ1
+        Egp04Out P θ :=
+  edgeComparison_row hΔ hβ₂ hβ₂1 hθ hθ1
 
 theorem sgp02_row_out_VAL3 {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -376,10 +376,10 @@ theorem sgp02_row_out_VAL3 {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         (σc μ b s b' s' ε γc βc Lmax : ℝ)
         (Q : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
-        Sgp02OutV2 Q E :=
-  sgp02_row hΔ hβ₂ hβ₂1 hE
+        Sgp02Out Q E :=
+  slim_raw_alignment hΔ hβ₂ hβ₂1 hE
 
-theorem sgp03_zero_row_out_VAL3 {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem zero_row_out {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -394,7 +394,7 @@ theorem sgp03_zero_row_out_VAL3 {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        Sgp03ZeroOutV2 P θ E :=
-  sgp03_zero_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+        Sgp03ZeroOut P θ E :=
+  zero_derivative_value_comparison_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
 
 end DifferentialGeometry.Geometry.Collapse

@@ -338,7 +338,7 @@ private lemma flat_ball_volume_of_infinite_inj
     _ = ∫⁻ _z in Metric.ball (0 : E) r, (1 : ℝ≥0∞) ∂volume := by
       apply setLIntegral_congr_fun measurableSet_ball
       intro z _hz
-      simpa only [ENNReal.ofReal_one] using
+      simpa only [_root_.ENNReal.ofReal_one] using
         congrArg ENNReal.ofReal (flat_normalJacobi_density_one g hEnorm hflat p z)
     _ = (volume : Measure E) (Metric.ball (0 : E) r) := by simp
     _ = _ := flat_model_ball_volume hr

@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+import DifferentialGeometry.Topology.GroupAction.Involution
 
 set_option autoImplicit false
 
@@ -36,8 +37,6 @@ theorem discAngle_eq_of_ray {θ : ℝ} (hθ0 : -Real.pi < θ) (hθ1 : θ < Real.
     zero_add]
 
 variable {σ : CompactShape}
-
-
 
 theorem hypOuterGerm_refl_zero (z : ℂ) :
     compactOuterGerm σ.p₃ (σ.refl 0 z) = conj (compactOuterGerm σ.p₃ z) :=
@@ -100,7 +99,7 @@ theorem wallSide_zero_vertexOne_pos : 0 < σ.wallSide 0 σ.vertexOne := by
   exact mul_pos (sideOneThree_pos h) σ.sin_θ₃_pos
 
 theorem wallSide_one_vertexTwo_pos : 0 < σ.wallSide 1 σ.vertexTwo := by
-  rw [wallSide_one_apply, vertexTwo_eq, ofReal_re, ofReal_im, mul_zero, sub_zero]
+  rw [CompactShape.wallSide_one_apply_sph, vertexTwo_eq, ofReal_re, ofReal_im, mul_zero, sub_zero]
   exact mul_pos σ.sin_θ₃_pos (sideTwoThree_pos h)
 
 theorem ne_vertexOne_of_wallZero {z : ℂ} (hw : σ.wallSide 0 z = 0) : z ≠ σ.vertexOne := by
@@ -116,7 +115,7 @@ theorem wallSide_one_ne_zero_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 
     (hw : σ.wallSide 0 z = 0) : σ.wallSide 1 z ≠ 0 := by
   intro h1
   obtain ⟨x, -, -, rfl⟩ := σ.eq_real_of_wallZero hz hw
-  rw [wallSide_one_apply, ofReal_re, ofReal_im, mul_zero, sub_zero] at h1
+  rw [CompactShape.wallSide_one_apply_sph, ofReal_re, ofReal_im, mul_zero, sub_zero] at h1
   have hx : x = 0 := (mul_eq_zero.1 h1).resolve_left σ.sin_θ₃_pos.ne'
   exact h0 (by rw [hx, ofReal_zero])
 
@@ -275,7 +274,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
     rw [hu, ← mul_assoc, exp_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
-    rw [hW, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_of_im him,
+    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_of_im him,
       Complex.norm_real, Real.norm_eq_abs, ofReal_re, abs_of_nonneg hre]
   have hd1 : hd σ 1 z = u.re := by
     change ‖mob σ.vertexTwo z‖ = u.re
@@ -376,24 +375,24 @@ omit h in
 theorem reflNbhd_subset (i : Fin 3) (W : Set ℂ) : reflNbhd σ i W ⊆ W := inter_subset_left
 
 theorem isOpen_reflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWd : ∀ z ∈ W, ‖z‖ < 1) :
-    IsOpen (reflNbhd σ i W) :=
-  ContinuousOn.isOpen_inter_preimage
-    (fun z hz => (continuousAt_refl h i (hWd z hz)).continuousWithinAt) hW hW
+    IsOpen (reflNbhd σ i W) := by
+  have hU : IsOpen {z : ℂ | ‖z‖ < 1} := isOpen_lt continuous_norm continuous_const
+  have hr : ContinuousOn (σ.refl i) {z : ℂ | ‖z‖ < 1} :=
+    fun z hz => (continuousAt_refl h i hz).continuousWithinAt
+  simpa [reflNbhd] using
+    (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive hU hr
+      (fun z hz => refl_refl h i hz) hW hWd).1
 
 theorem refl_mapsTo_reflNbhd (i : Fin 3) {W : Set ℂ} (hWd : ∀ z ∈ W, ‖z‖ < 1) :
     MapsTo (σ.refl i) (reflNbhd σ i W) (reflNbhd σ i W) := by
-  intro z hz
-  refine ⟨hz.2, ?_⟩
-  change σ.refl i (σ.refl i z) ∈ W
-  rw [refl_refl h i (hWd z hz.1)]
-  exact hz.1
+  simpa [reflNbhd] using
+    (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
+      (fun z hz => refl_refl h i hz) hWd)
 
 theorem mem_reflNbhd_of_wall (i : Fin 3) {W : Set ℂ} {z : ℂ} (hzW : z ∈ W) (hz : ‖z‖ < 1)
     (hw : σ.wallSide i z = 0) : z ∈ reflNbhd σ i W := by
-  refine ⟨hzW, ?_⟩
-  change σ.refl i z ∈ W
-  rw [refl_eq_self h i hz hw]
-  exact hzW
+  simpa [reflNbhd] using
+    (DifferentialGeometry.Topology.mem_inter_preimage_of_fixed hzW (refl_eq_self h i hz hw))
 
 theorem reflNbhd_subset_reflChart (i : Fin 3) {W : Set ℂ} (hWd : ∀ z ∈ W, ‖z‖ < 1) :
     reflNbhd σ i W ⊆ σ.reflChart i := fun z hz => mem_reflChart h i (hWd z hz.1)

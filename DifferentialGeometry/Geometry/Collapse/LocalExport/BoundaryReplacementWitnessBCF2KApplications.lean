@@ -18,10 +18,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
+theorem LocalPacketsOnBFRZ.steps_one_three (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -47,13 +47,13 @@ theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       (i : W.pieceInterior ⊤), i ∈ F.edgeB.centres →
       ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →
-        |F.edgeB.coord_BAUGA i q| ≤ 401 / 100 * Δ →
+        |F.edgeB.coord i q| ≤ 401 / 100 * Δ →
         F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ →
         ENNReal.ofReal 35 ≤ distanceToBoundary W g q →
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) →
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|) →
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
         i ∈ scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 1 ∧
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
@@ -63,7 +63,7 @@ theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
         ∃ q' a : W.pieceInterior ⊤, @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
             ((inducedMetricSpace ĝ).rescale (ρ q')⁻¹ (inv_pos.mpr (hρ q'))) q' Δ b' s' ∧
           dist q' i < 41 / 10 * Δ * ρ i ∧ dist q q' < 42 / 10 * Δ * ρ i ∧
-          |F.edgeB.coord_BAUGA i q' - F.edgeB.coord_BAUGA i q| < Δ / 100 ∧
+          |F.edgeB.coord i q' - F.edgeB.coord i q| < Δ / 100 ∧
           F.edgeB.smoothing q' / ρ q' < Δ / 100 ∧
           @isEdgePoint.{0, 0} (W.pieceInterior ⊤)
             ((inducedMetricSpace ĝ).rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ b s ∧
@@ -74,11 +74,11 @@ theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hlam' : 100 * Δ * Λ ≤ 1 / 100 := hlam.trans (by norm_num)
   have hqi : dist q i < 6 * Δ * ρ i :=
-    (F.toLocalPacketsOnB.edgeB_enclosure_BCF2K hΔ0 hμ hτ hlam hi (by norm_num) (by norm_num)
+    (F.toLocalPacketsOnB.edgeB_enclosure hΔ0 hμ hτ hlam hi (by norm_num) (by norm_num)
       (mem_ball.mpr hq) hηq htq).2 (by norm_num)
-  obtain ⟨h1, hns⟩ := F.toLocalPacketsOnBFR.bcf02_centre_decision_BCF2K hΔ0 hΛ hlam' hT hσs
+  obtain ⟨h1, hns⟩ := F.toLocalPacketsOnBFR.centre_decision hΔ0 hΛ hlam' hT hσs
     hσs1 hb hs hβ2 hi hqi hZ hS
-  exact ⟨h1, hns, F.bcf02_strong_witness_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hn oM i hi
+  exact ⟨h1, hns, F.strong_witness W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hn oM i hi
     h1 hns q hq hηq htq hq35⟩
 
 end DifferentialGeometry.Geometry.Collapse

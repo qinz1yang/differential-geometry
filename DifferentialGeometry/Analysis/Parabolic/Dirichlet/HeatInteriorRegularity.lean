@@ -212,17 +212,23 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t) :=
     dirichletLocalWeakPartialLp_restrict_ae q α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s hsub k (u t)
-  have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => W i (t,z)) (P t) Ω₀ := by
+  let H := Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P
+  have hH : ∀ᵐ t ∂μ, (fun z => H (t, z)) =ᵐ[volume.restrict Ω₀] (P t : EuStd → ℝ) :=
+    Lp.uncurry_coeFn (𝕜 := ℝ) (by norm_num) P
+  have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+      (fun z => W i (t, z)) (fun z => H (t, z)) Ω₀ := by
     intro i
-    filter_upwards [hdv k i, hPae] with t ht hp
-    exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ₀ i ((hgrad t).trans hp.symm) ht
-  obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
-    q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ P W hweak
+    filter_upwards [hdv k i, hPae, hH] with t ht hp hHt
+    exact DeGiorgi.HasWeakPartialDeriv.congr_ae
+      (DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
+        hΩ₀ i ((hgrad t).trans hp.symm) ht) hHt.symm Filter.EventuallyEq.rfl
+  obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
+    q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ H W hweak
   refine ⟨v, ?_⟩
-  filter_upwards [hv, hPae] with t ht hp
-  have hfg : (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
-      dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) := hp.trans (hgrad t).symm
+  filter_upwards [hv, hPae, hH] with t ht hp hHt
+  have hfg : (fun z => H (t, z)) =ᵐ[volume.restrict Ω₀]
+      dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) :=
+    hHt.trans (hp.trans (hgrad t).symm)
   have hall := (ae_restrict_iff' hΩ₀.measurableSet).mp hfg
   apply ht.trans
   apply DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback_ae_eq_of_ae_eq q α

@@ -14,7 +14,7 @@ section Gap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem norm_starProjection_sub_le_two_mul_CFSA (L R : Submodule ℝ H) [L.HasOrthogonalProjection]
+theorem norm_starProjection_sub_le_two_mul (L R : Submodule ℝ H) [L.HasOrthogonalProjection]
     [R.HasOrthogonalProjection] {a : ℝ} (ha : 0 ≤ a)
     (hR : ∀ v ∈ R, ‖v - L.starProjection v‖ ≤ a * ‖v‖)
     (hL : ∀ u ∈ L, ‖u - R.starProjection u‖ ≤ a * ‖u‖) :
@@ -57,7 +57,7 @@ theorem norm_starProjection_sub_le_two_mul_CFSA (L R : Submodule ℝ H) [L.HasOr
     _ ≤ a * ‖z‖ + a * ‖z‖ := add_le_add h1 h2
     _ = 2 * a * ‖z‖ := by ring
 
-theorem norm_le_norm_add_orthogonal_CFSA (L : Submodule ℝ H) {t n : H} (ht : t ∈ L)
+theorem norm_le_norm_add_orthogonal (L : Submodule ℝ H) {t n : H} (ht : t ∈ L)
     (hn : n ∈ Lᗮ) : ‖t‖ ≤ ‖t + n‖ := by
   have h := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal ht hn)
   have h0 : ‖t‖ * ‖t‖ ≤ ‖t + n‖ * ‖t + n‖ := by nlinarith [mul_self_nonneg ‖n‖]
@@ -72,9 +72,9 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
 
 namespace Cfs15StageOutput
 
-theorem graph_tangent_CFSA (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P x}
+theorem graph_tangent (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P x}
     (ht₀ : t₀ ∈ ball (0 : P x) (4 * ε⁻¹ * r x))
-    (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cfs15Omega_C15 S r)
+    (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cfs15Omega S r)
     (u : P x) :
     (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈ LinearMap.range
       (fderiv ℝ O.ambient ((x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀))).toLinearMap := by
@@ -87,8 +87,8 @@ theorem graph_tangent_CFSA (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t�
     (((orthogonalCoordinateSum (P x)).hasFDerivAt.comp t₀
       ((hasFDerivAt_id t₀).prodMk hgd.hasFDerivAt)).const_add (x : H))
   have hev : (fun t => O.ambient (γ t)) =ᶠ[𝓝 t₀] γ := by
-    have h1 : ∀ᶠ t in 𝓝 t₀, γ t ∈ cfs15Omega_C15 S r :=
-      hγd.continuousAt.preimage_mem_nhds ((cfs15Omega_C15 S r).isOpen.mem_nhds hw)
+    have h1 : ∀ᶠ t in 𝓝 t₀, γ t ∈ cfs15Omega S r :=
+      hγd.continuousAt.preimage_mem_nhds ((cfs15Omega S r).isOpen.mem_nhds hw)
     have h2 : ∀ᶠ t in 𝓝 t₀, t ∈ ball (0 : P x) (4 * ε⁻¹ * r x) := isOpen_ball.mem_nhds ht₀
     filter_upwards [h1, h2] with t hΩt hbt
     have hZ : γ t ∈ O.Z := (O.graph_mem x t hbt).2
@@ -102,7 +102,7 @@ theorem graph_tangent_CFSA (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t�
   rw [h]
   rfl
 
-theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
+theorem normal_projector_bound (O : Cfs15StageOutput k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.Z)
     (hz : (z : H) ∈ ball (x : H) (r x)) :
     let _ := O.cs
@@ -113,12 +113,12 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   have hε1 : ε ≤ 1 := O.eps_le.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr hε1
   have hz3 : (z : H) ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) :=
-    ⟨z.2, ball_subset_ball (by nlinarith) hz⟩
+    ⟨z.2, _root_.Metric.ball_subset_ball (by nlinarith) hz⟩
   rw [O.graph_eq x] at hz3
   obtain ⟨⟨t₀, ht₀, hzt⟩, -⟩ := hz3
-  have hzΩ : (z : H) ∈ cfs15Omega_C15 S r := mem_cfs15Omega_of_mem_C15 x.2 hz
+  have hzΩ : (z : H) ∈ cfs15Omega S r := mem_cfs15Omega_of_mem x.2 hz
   have hpz : O.p ⟨z, hzΩ⟩ = z := O.retraction z hzΩ
-  obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient_CFSA hzΩ
+  obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient hzΩ
   rw [hpz] at hTS hfin
   have hDg : ‖fderiv ℝ (O.g x) t₀‖ ≤ ε / 3 := by
     have h := O.graph_jets x t₀ ht₀ 1 (by omega)
@@ -128,7 +128,7 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   have hmem : ∀ u : P x, (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈
       actualZeroSetTangentSpace k O.Z z := by
     intro u
-    have h := O.graph_tangent_CFSA x ht₀ (hzt ▸ hzΩ) u
+    have h := O.graph_tangent x ht₀ (hzt ▸ hzΩ) u
     rw [← hzt, hTS] at h
     exact h
   have ha : 0 ≤ ε / 3 := by positivity
@@ -175,9 +175,9 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
       _ ≤ ‖fderiv ℝ (O.g x) t₀‖ * ‖u‖ := (fderiv ℝ (O.g x) t₀).le_opNorm _
       _ ≤ ε / 3 * ‖(u : H)‖ := mul_le_mul_of_nonneg_right hDg (norm_nonneg _)
       _ ≤ ε / 3 * ‖(u : H) + (fderiv ℝ (O.g x) t₀ u : H)‖ :=
-          mul_le_mul_of_nonneg_left (norm_le_norm_add_orthogonal_CFSA (P x) u.2
+          mul_le_mul_of_nonneg_left (norm_le_norm_add_orthogonal (P x) u.2
             (fderiv ℝ (O.g x) t₀ u).2) ha
-  have hgap := norm_starProjection_sub_le_two_mul_CFSA (P x) (actualZeroSetTangentSpace k O.Z z)
+  have hgap := norm_starProjection_sub_le_two_mul (P x) (actualZeroSetTangentSpace k O.Z z)
     ha hR hL
   change ‖(actualZeroSetTangentSpace k O.Z z)ᗮ.starProjection - (P x)ᗮ.starProjection‖ ≤ _
   rw [Submodule.starProjection_orthogonal, Submodule.starProjection_orthogonal]
@@ -187,7 +187,7 @@ theorem cfs10_normal_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   rw [heq, norm_neg]
   exact hgap
 
-theorem cfs10_row_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
+theorem graph_certificate (O : Cfs15StageOutput k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) :
     (∀ x : S,
       ContDiffOn ℝ ∞ (O.g x) (ball 0 (4 * r x)) ∧
@@ -201,7 +201,7 @@ theorem cfs10_row_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
       {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.Z} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
     (let _ := O.cs
      _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) ∞ O.p ∧
-      (∀ z : cfs15Omega_C15 S r,
+      (∀ z : cfs15Omega S r,
         IsMinOn (fun y => dist (z : H) y) O.Z (O.p z : H) ∧
           (∀ y ∈ O.Z, IsMinOn (fun w => dist (z : H) w) O.Z y → y = (O.p z : H))) ∧
       ∀ x ∈ S, ∀ z ∈ ball x (r x),
@@ -217,13 +217,13 @@ theorem cfs10_row_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
   have hε1 : ε ≤ 1 := O.eps_le.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr hε1
   have hsub4 : ∀ x : S, ball (0 : P x) (4 * r x) ⊆ ball (0 : P x) (4 * ε⁻¹ * r x) := fun x =>
-    ball_subset_ball (by have := O.radius_pos x x.2; nlinarith)
+    _root_.Metric.ball_subset_ball (by have := O.radius_pos x x.2; nlinarith)
   refine ⟨fun x => ⟨(O.graph_smooth x).mono (hsub4 x),
     fun q hq t ht => O.graph_jets x t (hsub4 x ht) q hq,
     fun t ht => (O.graph_mem x t (hsub4 x ht)).2, ?_⟩, O.proper_over,
-    ⟨O.submersion, O.nearest, fun x hx z hz => ?_⟩, fun x z hz => O.cfs10_normal_CFSA hdim x z hz⟩
+    ⟨O.submersion, O.nearest, fun x hx z hz => ?_⟩, fun x z hz => O.normal_projector_bound hdim x z hz⟩
   · have hrx := O.radius_pos x x.2
-    have h3 : ball (x : H) (3 * r x) ⊆ ball (x : H) (3 * ε⁻¹ * r x) := ball_subset_ball (by nlinarith)
+    have h3 : ball (x : H) (3 * r x) ⊆ ball (x : H) (3 * ε⁻¹ * r x) := _root_.Metric.ball_subset_ball (by nlinarith)
     ext z
     constructor
     · rintro ⟨hzZ, hzb⟩
@@ -232,7 +232,7 @@ theorem cfs10_row_CFSA (O : Cfs15StageOutput k K ε cw S T r P)
       obtain ⟨⟨t, -, rfl⟩, -⟩ := hz3
       refine ⟨⟨t, ?_, rfl⟩, hzb⟩
       rw [mem_ball, dist_zero_right]
-      have hle := norm_le_norm_add_orthogonal_CFSA (P x) t.2 (O.g x t).2
+      have hle := norm_le_norm_add_orthogonal (P x) t.2 (O.g x t).2
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left] at hzb
       have heq : orthogonalCoordinateSum (P x) (t, O.g x t) = (t : H) + (O.g x t : H) := rfl
       rw [heq] at hzb
@@ -271,7 +271,7 @@ local instance instMetricNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -282,7 +282,7 @@ local instance instChartedNC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3
       ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -293,19 +293,19 @@ local instance instMetricCC14G_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs10_firstStagePlanes_normal_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem firstStagePlanes_normal {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b =
       ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN P Γ sg eg) (x₀ : X) {Kj : ℕ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) (x₀ : X) {Kj : ℕ}
     {εa cw : ℝ}
     (O : Cfs15StageOutput (gafStageDim 0) Kj εa cw (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => sg * ρ (A.rsel x₀ x)) A.plane) :
@@ -316,6 +316,6 @@ theorem cfs10_firstStagePlanes_normal_CFSA {X : Type} [MetricSpace X] [ChartedSp
           (sg * ρ (A.rsel x₀ x)) →
       ‖actualZeroSetNormalProjector (gafStageDim 0) O.Z z - (A.plane x)ᗮ.starProjection‖ ≤
         2 * (εa / 3) :=
-  (O.cfs10_row_CFSA fun x hx => (A.dimension x hx).1).2.2.2
+  (O.graph_certificate fun x hx => (A.dimension x hx).1).2.2.2
 
 end DifferentialGeometry.Geometry.Collapse

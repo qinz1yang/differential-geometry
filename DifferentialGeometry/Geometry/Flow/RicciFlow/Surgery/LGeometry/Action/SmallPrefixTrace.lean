@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Algebra.BigOperators.WithTop
 import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

@@ -24,10 +24,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 theorem exists_section34GraphCutFamily_cell_boundaries
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) :
-    ∃ B : Section34CutLabelOf 𝒦 𝒦' → Set M,
+    ∃ B : CutLabelOf 𝒦 𝒦' → Set M,
       ∀ l, IsPLCellOn (section34Dim l) (section34GraphCutFamily 𝒦 𝒦' l) (B l) := by
   classical
-  have hall : ∀ l : Section34CutLabelOf 𝒦 𝒦',
+  have hall : ∀ l : CutLabelOf 𝒦 𝒦',
       ∃ B, IsPLCellOn (section34Dim l) (section34GraphCutFamily 𝒦 𝒦' l) B := by
     intro l
     cases l with
@@ -64,7 +64,7 @@ theorem exists_section34GraphCutFamily_cell_boundaries
 
 theorem section34GraphCutFamily_subset_eq_or_dim_lt
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (l m : Section34CutLabelOf 𝒦 𝒦')
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (l m : CutLabelOf 𝒦 𝒦')
     (h : section34GraphCutFamily 𝒦 𝒦' m ⊆ section34GraphCutFamily 𝒦 𝒦' l) :
     m = l ∨ section34Dim m < section34Dim l := by
   obtain ⟨hV, hE, hF, hP⟩ :=
@@ -83,7 +83,7 @@ theorem section34GraphCutFamily_subset_eq_or_dim_lt
 
 theorem isPLCellOn_section34GraphMarkedPoint_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : Section34MarkIndex 𝒦 𝒦') :
+    (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : MarkIndex 𝒦 𝒦') :
     IsPLCellOn 0 (section34GraphCutFamily 𝒦 𝒦' (.markedPoint p))
       (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.markedPoint p) \ {.markedPoint p},
         section34GraphCutFamily 𝒦 𝒦' m) := by
@@ -98,7 +98,7 @@ theorem isPLCellOn_section34GraphMarkedPoint_proper_faces
     have hm0 : ∃ q, m = .markedPoint q := by
       cases m <;> simp_all [section34Dim]
     obtain ⟨q, rfl⟩ := hm0
-    exact (hm.2 (congrArg Section34Label.markedPoint
+    exact (hm.2 (congrArg Label.markedPoint
       ((section34GraphMarkedPoint_subset_iff hsub hmap q p).mp hm.1))).elim
   rw [hem]
   exact (hB (.markedPoint p)).boundary_eq_empty ▸ hB (.markedPoint p)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLifts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -201,7 +202,7 @@ theorem conj_refl_two_sph (z : ℂ) :
     unfold CompactShape.eps
     rw [K.hσ]
     rfl
-  have hv := conj_vertexTwo_sph K.σ
+  have hv := CompactShape.conj_vertexTwo_sph K.σ
   change conj (K.σ.discInv K.σ.vertexTwo (K.σ.reflTwoAux z)) = _
   unfold CompactShape.discInv CompactShape.reflTwoAux
   rw [disc_of_sph K.hσ, he]
@@ -245,7 +246,7 @@ theorem liftM_screwTwoInv {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 2)
   rw [← hy'] at hm
   have hψ' : psiS K.σ.vertexTwo (planeOf y') = -psiS K.σ.vertexTwo (K.σ.refl 2 z) := by
     rw [hz']
-    exact psiS_conj_of_real (conj_vertexTwo_sph K.σ) hslit
+    exact psiS_conj_of_real (CompactShape.conj_vertexTwo_sph K.σ) hslit
   have ht : y' 2 = y 2 + K.ℓ * K.q₂ / K.σ.p₂ - psiS K.σ.vertexTwo (K.σ.refl 2 z) -
       psiS K.σ.vertexTwo z + 2 * Real.pi * m := by
     have h1 : centred K.σ.vertexTwo y' 2 = y' 2 - psiS K.σ.vertexTwo (planeOf y') := by

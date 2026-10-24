@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,8 +24,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,23 +37,23 @@ section NewEnd
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 theorem stageMap_two_eq_proj_OBDe (x : W.Carrier) :
     C.toChain.stageMap 2 x =
-      (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 x) :=
-  ((stageProj_one_two_V2_BAUGD S (C.toChain.E x)).1).symm
+      (actualSlots S).stageProj 2 (C.toChain.stageMap 1 x) :=
+  ((stageProj_one_two S (C.toChain.E x)).1).symm
 
 include C in
-theorem residual_localConst_newEnd_OBDe (en : R.slimPieces.NewEnd)
-    (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
+theorem residual_localConst_newEnd (en : R.slimPieces.NewEnd)
+    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
     (ha : ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x)) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ R.slimPieces.residualSet (.inr en) ⊆ Ω ∧
       ∀ x y : R.circle.domain,
@@ -62,20 +62,20 @@ theorem residual_localConst_newEnd_OBDe (en : R.slimPieces.NewEnd)
         R.circle.proj y = R.circle.proj x →
         R.slimPieces.residualFn (.inr en) x = R.slimPieces.residualFn (.inr en) y := by
   refine ⟨univ, isOpen_univ, subset_univ _, fun x y _ _ hxy => ?_⟩
-  have hE := C.circle_fibre_E_eq_OBDe P R x y hxy
+  have hE := C.circle_fibre_E_eq P R x y hxy
   change R.slimPieces.endFn en x = R.slimPieces.endFn en y
   rw [ha, ha]
   unfold BoundaryGaf02Chain.stageMap
   rw [hE]
 
 include C in
-theorem hprim_newEnd_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem hprim_newEnd (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
-    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge)
     (F : JunctionFaceFacts74 P.stageGeometry P.cut R) (e : R.edge.EdgeEnd)
     (en : R.slimPieces.NewEnd)
-    (a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ) (ha : ContDiff ℝ ∞ a)
+    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ) (ha : ContDiff ℝ ∞ a)
     (haf : ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x))
     (hfn : R.slimPieces.residualFn (F.horizontal e) = R.slimPieces.endFn en) :
     ∃ (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base), e.1 ∈ U ∧
@@ -85,14 +85,14 @@ theorem hprim_newEnd_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
         ∃ hx : x ∈ R.edge.source,
           R.slimPieces.residualFn (F.horizontal e) x = b (R.edge.proj ⟨x, hx⟩) := by
   classical
-  let ι' : R.edge.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
+  let ι' : R.edge.Base → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
     fun c => P.ιedge c.1
-  have hι' : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hι' : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ ι' :=
     hι.comp (contMDiff_subtype_val (I := 𝓡 1) (U := P.cut.edgeBaseOpen))
   have hf3 : ∀ (x : W.Carrier) (hx : x ∈ R.edge.source),
       C.toChain.stageMap 2 x =
-        (actualSlotsV2_BAUGD S).stageProj 2 (ι' (R.edge.proj ⟨x, hx⟩)) := by
+        (actualSlots S).stageProj 2 (ι' (R.edge.proj ⟨x, hx⟩)) := by
     intro x hx
     have hxe : x ∈ P.edge.parent := P.edge.restrictParent_le _ hx
     have h1 : ι' (R.edge.proj ⟨x, hx⟩) = C.toChain.stageMap 1 x :=
@@ -100,26 +100,26 @@ theorem hprim_newEnd_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     rw [h1]
     exact C.stageMap_two_eq_proj_OBDe x
   have hb : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞
-      (fun c => a ((actualSlotsV2_BAUGD S).stageProj 2 (ι' c))) :=
-    (ha.comp ((actualSlotsV2_BAUGD S).stageProj 2).contDiff).contMDiff.comp hι'
+      (fun c => a ((actualSlots S).stageProj 2 (ι' c))) :=
+    (ha.comp ((actualSlots S).stageProj 2).contDiff).contMDiff.comp hι'
   have hdisk : R.edge.disk e.1 ⊆ (R.edge.source : Set W.Carrier) := by
     rintro _ ⟨z, -, rfl⟩
     exact z.2
   have hNeq : ∀ x ∈ (R.edge.source : Set W.Carrier), ∃ hx : x ∈ R.edge.source,
       R.slimPieces.residualFn (F.horizontal e) x =
-        a ((actualSlotsV2_BAUGD S).stageProj 2 (ι' (R.edge.proj ⟨x, hx⟩))) := by
+        a ((actualSlots S).stageProj 2 (ι' (R.edge.proj ⟨x, hx⟩))) := by
     intro x hx
     refine ⟨hx, ?_⟩
     rw [hfn, haf x, hf3 x hx]
-  exact ⟨fun c => a ((actualSlotsV2_BAUGD S).stageProj 2 (ι' c)),
-    StageCutRows74.exists_hprim_of_descended_OBDe F cov (C.hKR_OBDe geom P)
-      (C.edge_M₂_subset_edgeSet_OBDe P R) e _ ⊤ trivial hb.contMDiffOn _ R.edge.source.isOpen
+  exact ⟨fun c => a ((actualSlots S).stageProj 2 (ι' c)),
+    StageCutRows74.exists_hprim_of_descended F cov (C.hKR geom P)
+      (C.edge_M₂_subset_edgeSet P R) e _ ⊤ trivial hb.contMDiffOn _ R.edge.source.isOpen
       hdisk hNeq⟩
 
 include C in
-theorem residual_localConst_all_OBDe
+theorem residual_localConst_all
     (hnew : ∀ en : R.slimPieces.NewEnd,
-      ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
+      ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
         ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x))
     (Fl : R.slimPieces.ResidualFace) :
     ∃ Ω : Set W.Carrier, IsOpen Ω ∧ R.slimPieces.residualSet Fl ⊆ Ω ∧
@@ -129,17 +129,17 @@ theorem residual_localConst_all_OBDe
         R.circle.proj y = R.circle.proj x →
         R.slimPieces.residualFn Fl x = R.slimPieces.residualFn Fl y := by
   rcases Fl with ⟨F, hF⟩ | en
-  · exact C.residual_localConst_nonNew_OBDe P R (.inl ⟨F, hF⟩) (fun en h => nomatch h)
+  · exact C.residual_localConst_nonNew P R (.inl ⟨F, hF⟩) (fun en h => nomatch h)
   · obtain ⟨a, -, ha⟩ := hnew en
-    exact C.residual_localConst_newEnd_OBDe P R en a ha
+    exact C.residual_localConst_newEnd P R en a ha
 
 include C in
-theorem hprim_all_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem hprim_all (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
-    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge)
     (hnew : ∀ en : R.slimPieces.NewEnd,
-      ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
+      ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
         ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x))
     (F : JunctionFaceFacts74 P.stageGeometry P.cut R) (e : R.edge.EdgeEnd) :
     ∃ (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base), e.1 ∈ U ∧
@@ -161,52 +161,52 @@ theorem hprim_all_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
       · exact Or.inr (Or.inl ⟨bc, rfl, rfl⟩)
     · exact Or.inr (Or.inr ⟨en, rfl⟩)
   rcases hcases with ⟨i, hfn⟩ | ⟨bc, hfn, hnear⟩ | ⟨en, hfn⟩
-  · exact C.hprim_zero_OBDe P R geom cov hι F e i hfn
-  · exact C.hprim_cusp_OBDe P R geom cov hι F e bc hfn hnear
+  · exact C.hprim_zero P R geom cov hι F e i hfn
+  · exact C.hprim_cusp P R geom cov hι F e bc hfn hnear
   · obtain ⟨a, ha, haf⟩ := hnew en
-    exact C.hprim_newEnd_OBDe P R geom cov hι F e en a ha haf hfn
+    exact C.hprim_newEnd P R geom cov hι F e en a ha haf hfn
 
 include C in
-theorem exists_rims_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem exists_rims (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
-    (hι : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+    (hι : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ P.ιedge)
-    (hιc : IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+    (hιc : IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ P.ιcircle)
     (hnew : ∀ en : R.slimPieces.NewEnd,
-      ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
+      ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
         ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x))
     (F : JunctionFaceFacts74 P.stageGeometry P.cut R) :
     Nonempty (JunctionRimFacts74 P.stageGeometry P.cut R) := by
   obtain ⟨rimBase, hsm, hrim, hreg⟩ :=
-    C.exists_rimCore_OBD P geom R.edgeFacts R.circleFacts hι.contMDiff hιc
-  choose Ω hΩ hΩF hconst using fun Fl => C.residual_localConst_all_OBDe P R hnew Fl
-  exact exists_rims_of_primitives_loc_OBDe F cov (C.hKR_OBDe geom P) rimBase hsm hrim hreg
-    (fun x y hx hy hxy => C.cornerT_fibreConst_OBDe P R x y hx hy hxy) Ω hΩ hΩF hconst
-    (C.hprim_all_OBDe P R geom cov hι.contMDiff hnew F)
+    C.exists_rimCore P geom R.edgeFacts R.circleFacts hι.contMDiff hιc
+  choose Ω hΩ hΩF hconst using fun Fl => C.residual_localConst_all P R hnew Fl
+  exact exists_rims_of_primitives_loc F cov (C.hKR geom P) rimBase hsm hrim hreg
+    (fun x y hx hy hxy => C.cornerT_fibreConst P R x y hx hy hxy) Ω hΩ hΩF hconst
+    (C.hprim_all P R geom cov hι.contMDiff hnew F)
 
 include C in
-theorem exists_cornerCutFacts_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem exists_cornerCutFacts (geom : BoundaryGeometricExports74b C.toChain dec)
     (cov : CutCoverFacts74 P.stageGeometry P.cut)
-    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+    (hι : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge)
     (hnew : ∀ en : R.slimPieces.NewEnd,
-      ∃ a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
+      ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
         ∀ x, R.slimPieces.endFn en x = a (C.toChain.stageMap 2 x))
     (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
     (G : JunctionRimFacts74 P.stageGeometry P.cut R) :
     Nonempty (CornerCutFacts74 F G) := by
   have hdesc : ∀ e : R.edge.EdgeEnd, Nonempty (CornerDescent74 F G e) := by
     intro e
-    obtain ⟨Ω, hΩ, hΩF, hconst⟩ := C.residual_localConst_all_OBDe P R hnew (F.horizontal e)
-    refine exists_cornerDescent_loc_OBDe F G e Ω hΩ (fun x hx => hΩF ?_)
-      (fun x y hx hy hxy => C.cornerT_fibreConst_OBDe P R x y hx hy hxy) hconst
+    obtain ⟨Ω, hΩ, hΩF, hconst⟩ := C.residual_localConst_all P R hnew (F.horizontal e)
+    refine exists_cornerDescent_loc F G e Ω hΩ (fun x hx => hΩF ?_)
+      (fun x y hx hy hxy => C.cornerT_fibreConst P R x y hx hy hxy) hconst
     obtain ⟨z, ⟨hz1, hz2⟩, hzx⟩ := hx
     exact F.horizontal_disk e ⟨z, ⟨hz1, hz2.le⟩, hzx⟩
   have hrank : ∀ e : R.edge.EdgeEnd, ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K) := by
     intro e
-    obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := C.hprim_all_OBDe P R geom cov hι hnew F e
-    exact exists_cornerRankDescended_of_primitives_OBDe R F G cov (C.hKR_OBDe geom P) e
+    obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := C.hprim_all P R geom cov hι hnew F e
+    exact exists_cornerRankDescended_of_primitives R F G cov (C.hKR geom P) e
       (hdesc e).some b U heU hb hbreg hCU hNeq
   exact ⟨{ descent := fun e => (hdesc e).some
            rank := fun e => (hrank e).choose

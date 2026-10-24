@@ -19,18 +19,18 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-  {src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
-  {env : Section34CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem exists_compactCutAndGraph (h331 : Moise331OnTube) (hC : IsPLBall 3 C) (hV : IsOpen V)
     (hCV : C ⊆ V) (hh : Topology.IsEmbedding (V.domRestrict h)) (hε : 0 < ε) :
     ∃ (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
-      (src srcBd : Section34CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
+      (src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
       (H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3)))
       (f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)),
-      Section34CompactCutFrame C K K' src srcBd ∧ Section34CompactCarrierControl K h ε H ∧
-        Section34CompactGraphFrame V h ε K K' src H f₁ := by
+      CompactCutFrame C K K' src srcBd ∧ CompactCarrierControl K h ε H ∧
+        CompactGraphFrame V h ε K K' src H f₁ := by
   classical
   let : DecidableEq E3 := Classical.decEq E3
   have hcont : ContinuousOn h V := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
@@ -49,7 +49,7 @@ theorem exists_compactCutAndGraph (h331 : Moise331OnTube) (hC : IsPLBall 3 C) (h
   let L := restrict K (section34CompactGraphSkeleton K)
   have hKM : K.faces ⊆ M.faces := restrict_faces_subset M C
   let _ : Finite K.faces := (hMfin.subset hKM).to_subtype
-  let _ : Finite (Section34CompactSimplexIndex K 3) :=
+  let _ : Finite (CompactSimplexIndex K 3) :=
     finite_section34CompactSimplexIndex (hMfin.subset hKM) 3
   have hKspace : K.space = C := hKC
   have hK : IsCombinatorialManifoldWithBoundary 3 K :=

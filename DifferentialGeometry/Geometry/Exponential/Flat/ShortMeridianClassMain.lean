@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem cb_cast_CPA3 {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀ : Path p m)
+theorem cb_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀ : Path p m)
     (g : FundamentalGroup X m) (y : FundamentalGroup X z)
     (hy : FundamentalGroup.mapOfEq (ContinuousMap.id X) hz.symm
       (fundamentalGroupChangeBasepoint β₀ g) = y) :
@@ -24,7 +24,7 @@ theorem cb_cast_CPA3 {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusModel Torus)
+theorem exists_closed_geodesic_of_class (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g x v w w v = 0)
     (γ : freeLoop Torus)
@@ -41,8 +41,8 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
         fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1) = loopDegreeClass loop 1 := by
   obtain ⟨e, he⟩ := hprim
   obtain ⟨F, v₁, v₂, hFc, hFs, hli, hfib, hF0, hray⟩ :=
-    exists_exp_lattice_torus_rays_CPA3 g hflat ((1 : Circle), (1 : Circle))
-  obtain ⟨h, hh⟩ := exists_homeo_of_lattice_cover_rays_CPA3 F v₁ v₂ hFc hFs hli hfib
+    exists_exp_lattice_torus_rays g hflat ((1 : Circle), (1 : Circle))
+  obtain ⟨h, hh⟩ := exists_homeo_of_lattice_cover_rays F v₁ v₂ hFc hFs hli hfib
   have hh1 : h ((1 : Circle), (1 : Circle)) = ((1 : Circle), (1 : Circle)) := by
     have := hh 0 0 0
     simpa [hF0, phiC_zero] using this
@@ -65,7 +65,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
       (fundamentalGroupChangeBasepoint β₀ (loopDegreeClass γ 1))) = _
     rw [MulEquiv.symm_apply_apply]
     exact he
-  have hcop : IsCoprime w.1.toAdd w.2.toAdd := isCoprime_of_map_eq_CPA3 _ w hσ
+  have hcop : IsCoprime w.1.toAdd w.2.toAdd := isCoprime_of_map_eq _ w hσ
   let φC : C(loopCircle, Circle) := (phiC : C(loopCircle, Circle))
   let sl : C(Circle, Torus) := Circle.slopeContinuousMap ![w.1.toAdd, w.2.toAdd]
   let hC : C(Torus, Torus) := (h : C(Torus, Torus))
@@ -88,7 +88,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
   have hh' : hC ((1 : Circle), (1 : Circle)) = loop 0 := hh1.trans hl0.symm
   have hemb : _root_.Topology.IsEmbedding loop := by
     have hin : Function.Injective (sl.comp φC) := fun x y hxy =>
-      phiC.injective (slope_injective_CPA3 hcop hxy)
+      phiC.injective (slope_injective hcop hxy)
     have hemb' : _root_.Topology.IsEmbedding (sl.comp φC) :=
       ((sl.comp φC).continuous.isClosedEmbedding hin).isEmbedding
     exact h.isEmbedding.comp hemb'
@@ -119,7 +119,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
     ((congrArg sl hφ0).trans hs1) hh'
   have hcl : loopDegreeClass loop 1 =
       FundamentalGroup.mapOfEq loop rfl (loopDegreeClass (ContinuousMap.id loopCircle) 1) :=
-    loopDegreeClass_comp_CPA2 loop (ContinuousMap.id loopCircle)
+    loopDegreeClass_comp loop (ContinuousMap.id loopCircle)
   have key : loopDegreeClass loop 1 = e₁l (FundamentalGroup.mapOfEq sl hs1 b) := by
     refine hcl.trans ?_
     change _ = FundamentalGroup.mapOfEq hC hh' (FundamentalGroup.mapOfEq sl hs1 b)
@@ -151,7 +151,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
       loopDegreeClass loop 1 := by
     rw [key, hb', hc'w]
     exact hcomp _
-  have hβ := cb_cast_CPA3 hl0 β₀ (loopDegreeClass γ 1) _ hcls
+  have hβ := cb_cast hl0 β₀ (loopDegreeClass γ 1) _ hcls
   refine ⟨loop, hemb, ?_, ?_, ?_, β₀.cast hl0 rfl, hβ⟩
   · rw [hlift]; exact (hray _).1
   · rw [hlift]; exact (hray _).2

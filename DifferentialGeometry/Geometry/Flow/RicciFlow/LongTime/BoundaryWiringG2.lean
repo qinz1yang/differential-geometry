@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem not_sectionalBoundedBelowAt_collar_S16 {W : CompactCarrier.{u}}
+theorem not_sectionalBoundedBelowAt_collar {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) (hδ : δ ≤ 1 / 10000)
     (z : CuspHalfSpace) (hz : z ∈ cuspDomain) (hzpos : 0 < z.2.val 0) :
@@ -105,7 +105,7 @@ private theorem metricPathELength_add_S16 {W : CompactCarrier.{u}}
   change Manifold.pathELength W.model γ a b + Manifold.pathELength W.model γ b c = _
   exact Manifold.pathELength_add (I := W.model) (γ := γ) hab hbc
 
-theorem exists_point_dist_one_S16 {W : CompactCarrier.{u}}
+theorem exists_point_dist_one {W : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W.model W.Carrier) (p b : W.Carrier) {r : ℝ}
     (h1 : ENNReal.ofReal 1 ≤ riemannianEDistOf g b p)
     (hr : riemannianEDistOf g p b < ENNReal.ofReal r) :
@@ -134,7 +134,7 @@ theorem exists_point_dist_one_S16 {W : CompactCarrier.{u}}
     _ = metricPathELength g γ 0 1 := metricPathELength_add_S16 g γ ht.1 ht.2
     _ < _ := hlen
 
-theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
+theorem collarNegativePlane (K : ℕ) : CollarNegativePlane.{u} K := by
   intro W g B p h10 hDtop η hη
   have hDne : distanceToBoundary W g p ≠ ⊤ := hDtop.ne
   have hD10 : 10 < (distanceToBoundary W g p).toReal :=
@@ -154,7 +154,7 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
   have h1 : ENNReal.ofReal 1 ≤ riemannianEDistOf g b.val p := by
     rw [riemannianEDistOf_comm]
     exact ((ENNReal.ofReal_le_ofReal (by norm_num : (1 : ℝ) ≤ 10)).trans h10.le).trans hDle
-  obtain ⟨q, hq1, hq2⟩ := exists_point_dist_one_S16 g p b.val h1 hb
+  obtain ⟨q, hq1, hq2⟩ := exists_point_dist_one g p b.val h1 hb
   have hsplit : ENNReal.ofReal (D + η') =
       ENNReal.ofReal (D - 1 + η') + ENNReal.ofReal 1 := by
     rw [← ENNReal.ofReal_add (by linarith) (by norm_num)]
@@ -170,8 +170,7 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
     mem_interior_of_edist_lt_distanceToBoundary g p q hpqD
   refine ⟨q, hqint, ?_, ?_⟩
   · exact hpq.le.trans (ENNReal.ofReal_le_ofReal (by linarith))
-  ·
-    have hbcover : b.val ∈ ⋃ i, B.component i := by
+  · have hbcover : b.val ∈ ⋃ i, B.component i := by
       rw [B.covers]
       exact b.property
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hbcover
@@ -180,7 +179,7 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
       rw [e.boundary_image]
       exact hi
     obtain ⟨y, hy⟩ := hrange
-    obtain ⟨hδ2, -, -, h32, -⟩ := collarNumerics_S16
+    obtain ⟨hδ2, -, -, h32, -⟩ := collarNumerics
       (δ := (1 / 10000 : ℝ)) (by norm_num) le_rfl
     have hδ1 : (1 / 10000 : ℝ) < 1 := by norm_num
     have hqball : q ∈ riemannianBallOf g (e.toFun (y, halfZero)) (3 / 2) := by
@@ -208,7 +207,7 @@ theorem collarNegativePlane_S16 (K : ℕ) : CollarNegativePlane.{u} K := by
         rw [← W.model.compl_boundary] at hqint
         exact hqint hbd
       · exact h
-    have := not_sectionalBoundedBelowAt_collar_S16 e (by omega) le_rfl z hzdom hzpos
+    have := not_sectionalBoundedBelowAt_collar e (by omega) le_rfl z hzdom hzpos
     rwa [hzq] at this
 
 end DifferentialGeometry.RicciFlow.LongTime

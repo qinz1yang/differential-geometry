@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -41,14 +41,14 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_slimD3SubArcs (dec : BoundaryDecompositionV2b C.toChain)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ (N : ℕ) (γ : Fin N → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2)),
+    ∃ (N : ℕ) (γ : Fin N → SmoothEmbeddedBaseArc (dec.bases.base 2)),
       (Pairwise fun i j => Disjoint ((γ i).toFun '' Icc 0 1) ((γ j).toFun '' Icc 0 1)) ∧
-      (⋃ i, (γ i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIFc) ∧
+      (⋃ i, (γ i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain) ∧
       (∀ (i : Fin N) (b : Bool),
         (γ i).toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
             (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∨
@@ -60,18 +60,18 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
       (∀ i : Fin N, ∃ (k : Fin dec.slim.arcCount) (s e : ℝ), 0 ≤ s ∧ s < e ∧ e ≤ 1 ∧
         ∀ u, (γ i).toFun u = dec.slim.arc k (s + (e - s) * u)) := by
   classical
-  obtain ⟨At⟩ := dec.fibres.slimBase_graphAtlas_OBD
+  obtain ⟨At⟩ := dec.fibres.slimBase_graphAtlas
   obtain ⟨-, hfrontier, -, -, hfinite, -, hclosed⟩ :=
-    C.bcg07_row_extras_BGR hεr hrd hrd4 hrdc hprem hθ dec.fibres
+    C.row_extras hεr hrd hrd4 hrdc hprem hθ dec.fibres
   have hnotface : ∀ (k : Fin dec.slim.arcCount) (b : Bool),
       dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
         (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) :=
-    fun k b hface => C.arc_end_not_relInterior_OBDd dec k b (dec.slim.faces_subset hface)
-  have hCsub : dec.bases.slimBaseDomain_BIFc ⊆ dec.bases.base 2 := by
+    fun k b hface => C.arc_end_not_relInterior dec k b (dec.slim.faces_subset hface)
+  have hCsub : dec.bases.slimBaseDomain ⊆ dec.bases.base 2 := by
     rintro _ ⟨p, ⟨-, hp⟩, rfl⟩
     exact dec.bases.image_eq 2 ▸ mem_image_of_mem _ hp
-  have hCcl : ∃ F : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
-      IsClosed F ∧ dec.bases.slimBaseDomain_BIFc = F ∩ dec.bases.base 2 := by
+  have hCcl : ∃ F : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+      IsClosed F ∧ dec.bases.slimBaseDomain = F ∩ dec.bases.base 2 := by
     obtain ⟨F, hF, hFC⟩ := isClosed_induced_iff.1 (hclosed 2 (by decide))
     refine ⟨F, hF, Set.ext fun y => ⟨fun hy => ⟨?_, hCsub hy⟩, fun hy => ?_⟩⟩
     · have : (⟨y, hCsub hy⟩ : dec.bases.base 2) ∈ Subtype.val ⁻¹' F := by
@@ -83,14 +83,14 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
   have hreg := C.slimBaseDomain_regular_OBD dec.fibres hrd hrd4 hrdc hprem hθ
   have hpieces : ∀ k : Fin dec.slim.arcCount, ∃ (N : ℕ) (s e : Fin N → ℝ),
       (∀ i, 0 ≤ s i ∧ s i < e i ∧ e i ≤ 1) ∧
-      (Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain_BIFc = ⋃ i, Icc (s i) (e i)) ∧
+      (Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain = ⋃ i, Icc (s i) (e i)) ∧
       (Pairwise fun i j => Disjoint (Icc (s i) (e i)) (Icc (s j) (e j))) ∧
-      (∀ i, (s i = 0 ∨ dec.slim.arc k (s i) ∈ dec.bases.slimBaseDomain_BIFc \
-          relInterior_BIF (dec.bases.base 2) dec.bases.slimBaseDomain_BIFc) ∧
-        (e i = 1 ∨ dec.slim.arc k (e i) ∈ dec.bases.slimBaseDomain_BIFc \
-          relInterior_BIF (dec.bases.base 2) dec.bases.slimBaseDomain_BIFc)) := by
+      (∀ i, (s i = 0 ∨ dec.slim.arc k (s i) ∈ dec.bases.slimBaseDomain \
+          relInterior (dec.bases.base 2) dec.bases.slimBaseDomain) ∧
+        (e i = 1 ∨ dec.slim.arc k (e i) ∈ dec.bases.slimBaseDomain \
+          relInterior (dec.bases.base 2) dec.bases.slimBaseDomain)) := by
     intro k
-    refine exists_arc_pieces_OBDd At (dec.slim.arc_smooth k).continuousOn (dec.slim.arc_injOn k)
+    refine exists_arc_pieces At (dec.slim.arc_smooth k).continuousOn (dec.slim.arc_injOn k)
       (fun t ht => dec.slim.arc_subset_base k ⟨t, ht, rfl⟩) hCcl hreg ?_ ?_
     · exact hfinite.subset (inter_subset_left.trans hfrontier)
     · intro t ht hmem
@@ -102,7 +102,7 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
       obtain ⟨b, rfl⟩ := hb
       exact hnotface k b (hfrontier ⟨hmem, hnot⟩)
   choose N s e hle hdec hdisj hend using hpieces
-  let arcE : Fin dec.slim.arcCount → SmoothEmbeddedBaseArc_EFE (dec.bases.base 2) := fun k =>
+  let arcE : Fin dec.slim.arcCount → SmoothEmbeddedBaseArc (dec.bases.base 2) := fun k =>
     { toFun := dec.slim.arc k
       smooth := dec.slim.arc_smooth k
       injOn := dec.slim.arc_injOn k
@@ -111,12 +111,12 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
   let eqv : Fin (Fintype.card (Σ k : Fin dec.slim.arcCount, Fin (N k))) ≃
       (Σ k : Fin dec.slim.arcCount, Fin (N k)) := (Fintype.equivFin _).symm
   let γ : Fin (Fintype.card (Σ k : Fin dec.slim.arcCount, Fin (N k))) →
-      SmoothEmbeddedBaseArc_EFE (dec.bases.base 2) := fun i =>
-    subArc_OBDd (arcE (eqv i).1) (s (eqv i).1 (eqv i).2) (e (eqv i).1 (eqv i).2)
+      SmoothEmbeddedBaseArc (dec.bases.base 2) := fun i =>
+    subArc (arcE (eqv i).1) (s (eqv i).1 (eqv i).2) (e (eqv i).1 (eqv i).2)
       (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
   have himg : ∀ i, (γ i).toFun '' Icc 0 1 =
       dec.slim.arc (eqv i).1 '' Icc (s (eqv i).1 (eqv i).2) (e (eqv i).1 (eqv i).2) := fun i =>
-    image_subArc_OBDd (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
+    image_subArc (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
   have hdisjp : ∀ p q : Σ k : Fin dec.slim.arcCount, Fin (N k), p ≠ q →
       Disjoint (dec.slim.arc p.1 '' Icc (s p.1 p.2) (e p.1 p.2))
         (dec.slim.arc q.1 '' Icc (s q.1 q.2) (e q.1 q.2)) := by
@@ -147,13 +147,13 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
       rw [himg] at hi
       obtain ⟨t, ht, rfl⟩ := hi
       have hmem : t ∈ Icc (0 : ℝ) 1 ∩ dec.slim.arc (eqv i).1 ⁻¹'
-          dec.bases.slimBaseDomain_BIFc := by
+          dec.bases.slimBaseDomain := by
         rw [hdec]
         exact mem_iUnion.2 ⟨(eqv i).2, ht⟩
       exact ⟨mem_iUnion.2 ⟨(eqv i).1, t, hmem.1, rfl⟩, hmem.2⟩
     · rintro ⟨hyK, hyD⟩
       obtain ⟨k, t, ht, rfl⟩ := mem_iUnion.1 hyK
-      have hmem : t ∈ Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain_BIFc :=
+      have hmem : t ∈ Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain :=
         ⟨ht, hyD⟩
       rw [hdec] at hmem
       obtain ⟨a, ha⟩ := mem_iUnion.1 hmem
@@ -164,14 +164,14 @@ theorem exists_slimD3SubArcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChai
     cases b
     · have h0 : (γ i).toFun ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) =
           dec.slim.arc (eqv i).1 (s (eqv i).1 (eqv i).2) :=
-        subArc_zero_OBDd (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
+        subArc_zero (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
       rw [h0]
       rcases hends.1 with h | h
       · exact Or.inr ⟨(eqv i).1, false, by rw [h]; rfl⟩
       · exact Or.inl (hfrontier h)
     · have h1 : (γ i).toFun ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) =
           dec.slim.arc (eqv i).1 (e (eqv i).1 (eqv i).2) :=
-        subArc_one_OBDd (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
+        subArc_one (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
       rw [h1]
       rcases hends.2 with h | h
       · exact Or.inr ⟨(eqv i).1, true, by rw [h]; rfl⟩

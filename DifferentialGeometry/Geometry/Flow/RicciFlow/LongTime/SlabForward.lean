@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +20,7 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_clipped_path_S147 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_clipped_path (P : OrientedThreeStage.{u}) (g : P.Metric)
     {x y : P.Carrier} {r : ℝ≥0∞} (h : riemannianEDistOf g x y < r) :
     ∃ γ : ℝ → P.Carrier, γ 0 = x ∧ γ 1 = y ∧
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧
@@ -45,7 +48,7 @@ theorem exists_clipped_path_S147 (P : OrientedThreeStage.{u}) (g : P.Metric)
           hβ.mdifferentiableOn (by norm_num)
     exact heq.trans_lt hlen
 
-theorem compact_forward_first_exit_S147 {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
+theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
     (hboost : ∀ v ∈ Icc a b, (∀ w ∈ Ico a v, f w < R) → f v ≤ L) :
     ∀ v ∈ Icc a b, f v < R := by
@@ -65,7 +68,7 @@ theorem compact_forward_first_exit_S147 {a b : ℝ} {f : ℝ → ℝ≥0∞} {L 
     exact (not_le_of_gt hw.2) (hmin ⟨⟨hw.1, hw.2.le.trans ht.1.2⟩, le_of_not_gt hbad⟩)
   exact (not_le_of_gt hLR) (ht.2.trans (hboost t ht.1 hbefore))
 
-theorem path_mem_ball_S147 {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ → P.Carrier}
+theorem path_mem_ball {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ → P.Carrier}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) {R : ℝ}
     (hshort : metricPathELength g γ 0 1 < ENNReal.ofReal R) {z : ℝ} (hz : z ∈ Icc (0 : ℝ) 1) :
     γ z ∈ riemannianBallOf g (γ 0) R := by
@@ -73,7 +76,7 @@ theorem path_mem_ball_S147 {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ
     (hγ.contMDiffOn.mono (Icc_subset_Icc le_rfl hz.2))
   exact (hd.trans (metricPathELength_mono _ γ le_rfl hz.2)).trans_lt hshort
 
-theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
     {γ : ℝ → P.Carrier} (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
@@ -89,14 +92,14 @@ theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.In
   let f : ℝ → ℝ≥0∞ := fun t => metricPathELength (G.flow.base.metric t) γ 0 1
   have hmem : ∀ t, f t < ENNReal.ofReal R → ∀ z ∈ Icc (0 : ℝ) 1,
       γ z ∈ riemannianBallOf (G.flow.base.metric t) (γ 0) R :=
-    fun t hshort z hz => path_mem_ball_S147 (G.flow.base.metric t) hγ hshort hz
+    fun t hshort z hz => path_mem_ball (G.flow.base.metric t) hγ hshort hz
   intro t ht
   have hcarr : ∀ b ∈ Ico a s, Icc a b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_lt hb.2⟩
   have hreg : ∀ b ∈ Ico a s, Ioo a b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_le hb.2.le⟩
   have hc : ContinuousOn f (Icc a t) :=
-    continuousOn_pathLength_CX2 G.flow G.equation (hcarr t ht) hγ
+    continuousOn_pathLength G.flow G.equation (hcarr t ht) hγ
   have hboost : ∀ v ∈ Icc a t, (∀ w ∈ Ico a v, f w < ENNReal.ofReal R) →
       f v ≤ ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     intro v hv hstay
@@ -104,7 +107,7 @@ theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.In
     have hle : ∀ w ∈ Ico a v, f w ≤ ENNReal.ofReal (Real.exp (9 * Kb * (v - a)) * ℓ) := by
       intro w hw
       have hws : w ∈ Ico a s := ⟨hw.1, hw.2.trans hvs⟩
-      have hb := pathLength_exp_CX2 G.flow G.equation hK (hcarr w hws) (hreg w hws) γ
+      have hb := pathLength_exp G.flow G.equation hK (hcarr w hws) (hreg w hws) γ
         (fun t' ht' z hz => hRm t' ⟨ht'.1, ht'.2.trans_lt hws.2⟩ (γ z)
           (hmem t' (hstay t' ⟨ht'.1, ht'.2.trans_lt hw.2⟩) z hz))
         ⟨hw.1, le_rfl⟩ ⟨le_rfl, hw.1⟩
@@ -130,9 +133,9 @@ theorem slab_path_length_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.In
   have hLR : ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) < ENNReal.ofReal R :=
     (ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom
   exact hboost t ⟨ht.1, le_rfl⟩ (fun w hw =>
-    compact_forward_first_exit_S147 hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
+    compact_forward_first_exit hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
 
-theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
     (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.base.metric t) u R,
@@ -154,21 +157,21 @@ theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.I
   have key : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, ∀ t ∈ Ico a s,
       Real.sqrt (normSq0S (G.flow.base.metric t) y 4 (G.flow.base.rm04 t y)) ≤ Kb := by
     intro y hy t ht
-    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path_S147 P (G.flow.base.metric a) hy
-    have hbound := slab_path_length_S147 G hK hρ0 hρroom hγ (by rw [h0]; exact hRm) hlen.le t ht
-    have hmem := path_mem_ball_S147 (G.flow.base.metric t) hγ (z := 1) (R := R)
+    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path P (G.flow.base.metric a) hy
+    have hbound := slab_path_length G hK hρ0 hρroom hγ (by rw [h0]; exact hRm) hlen.le t ht
+    have hmem := path_mem_ball (G.flow.base.metric t) hγ (z := 1) (R := R)
       (hbound.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hρroom))
       ⟨zero_le_one, le_rfl⟩
     rw [h0, h1] at hmem
     exact hRm t ht y hmem
   have hUreg : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, y ∈ G.terminalRegularRegion :=
-    fun y hy => mem_terminalRegularRegion_of_bound_S56 G
+    fun y hy => mem_terminalRegularRegion_of_bound G
       (isOpen_riemannianBallOf (G.flow.base.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
       (fun y' hy' t ht => key y' hy' t ht)
-  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path_S147 P (G.flow.base.metric a) hw
+  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path P (G.flow.base.metric a) hw
   have hγU : ∀ z, γ z ∈ riemannianBallOf (G.flow.base.metric a) u ρ := by
     intro z
-    have hmem := path_mem_ball_S147 (G.flow.base.metric a) hγ
+    have hmem := path_mem_ball (G.flow.base.metric a) hγ
       (hlen.trans_le (ENNReal.ofReal_le_ofReal hℓρ.le))
       (projIcc (0 : ℝ) 1 zero_le_one z).2
     rw [hclip z, ← h0]
@@ -176,16 +179,16 @@ theorem slab_forward_ball_S147 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.I
   let η : ℝ → G.terminalRegularOpen := fun z => ⟨γ z, hUreg _ (hγU z)⟩
   have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η :=
     (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff G.terminalRegularOpen η).mp hγ
-  let S := terminalPathSolution_CX2 L
-  have hS := terminalPathSolution_isSolution_CX2 L
+  let S := terminalPathSolution L
+  have hS := terminalPathSolution_isSolution L
   have hcont : ContinuousOn (fun t => metricPathELength (S.base.metric t) η 0 1) (Icc a s) :=
-    continuousOn_pathLength_CX2 S hS (fun t ht => ht) hη
+    continuousOn_pathLength S hS (fun t ht => ht) hη
   have hbefore : ∀ t ∈ Ico a s, metricPathELength (S.base.metric t) η 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     intro t ht
     change metricPathELength (L.extendedMetric t) η 0 1 ≤ _
-    rw [L.extendedMetric_before ht.2, pathLength_restrictOpen_CX2 _ _ _ hη]
-    exact slab_path_length_S147 G hK hℓ hroom hγ (by rw [h0]; exact hRm) hlen.le t ht
+    rw [L.extendedMetric_before ht.2, pathLength_restrictOpen _ _ _ hη]
+    exact slab_path_length G hK hℓ hroom hγ (by rw [h0]; exact hRm) hlen.le t ht
   have hterm : metricPathELength (S.base.metric s) η 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     have hcl : closure (Ico a s) = Icc a s := closure_Ico G.lt.ne

@@ -42,7 +42,7 @@ private theorem diffeomorph_surjective_HGD
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-theorem exists_depth_tower_of_thick_thin_HGD (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
     {Γ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)] {r : ℝ}
     (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
     (e : Q[Γ] ≃ₜ H.Carrier)

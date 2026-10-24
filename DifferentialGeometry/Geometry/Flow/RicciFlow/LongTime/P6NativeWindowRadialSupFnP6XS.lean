@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,16 +17,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem native_trace_window_of_CC_radial_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hCC : ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         Rn Γf ≤ pBase.modelRadius → mn Γf ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
@@ -71,12 +73,12 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+        pBase.modelAccuracy ≤ ε₀ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -122,11 +124,11 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
             (H.activeStage_mono hat) x,
           let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hat) B v hav hvt <
+            A.pairEDist (hat := hat) B v hav hvt <
                 ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
-              A.pairEDist_CXSP (hat := hat) B v hav hvt ≤
+              A.pairEDist (hat := hat) B v hav hvt ≤
                 ENNReal.ofReal Cbuf ^ (2 * n₀) *
-                  (A.pairEDist_CXSP (hat := hat) B t hat le_rfl +
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
           (t : ℝ) - β / Q < u ∧
@@ -135,7 +137,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
             (H.activeStage_mono hut) x,
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-            A.pairEDist_CXSP (hat := hut) B v huv hvt <
+            A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
           ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
@@ -143,9 +145,9 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q) := by
   obtain ⟨εC, hεC, θbar, n₀, hθbar, hCCm⟩ := hCC
-  obtain ⟨εF, hεF, hfirst⟩ := exists_pair_firstExit_native_C11SP.{u}
-  obtain ⟨εL, hεL, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records_CXSP P g
+  obtain ⟨εF, hεF, hfirst⟩ := exists_pair_firstExit_native.{u}
+  obtain ⟨εL, hεL, hlow⟩ := exists_capWindow_scalar_lower.{u}
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨fun Γf => min (εC Γf) (min εF εL), fun Γf => lt_min (hεC Γf) (lt_min hεF hεL), n₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hSUP hacc hrad hord hPB hb params records hmR hmO
     hmA
@@ -160,14 +162,14 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
   have hord' : 2 ≤ params.modelOrder := by rwa [hmO]
   have hrad' : StandardCap.transitionEnd + 10 < params.modelRadius := by
     rw [hmR]
-    unfold capWindowRadius_C11E at hrad
+    unfold capWindowRadius at hrad
     linarith only [hrad, StandardCap.transitionEnd_pos]
-  have hCb1 : (1 : ℝ) ≤ Cbuf := one_le_cbuf_C11SP params.modelRadius
+  have hCb1 : (1 : ℝ) ≤ Cbuf := one_le_cbuf params.modelRadius
   have hCb0 : (0 : ℝ) < Cbuf := zero_lt_one.trans_le hCb1
   have hCN1 : (1 : ℝ) ≤ Cbuf ^ (2 * n₀ + 1) := one_le_pow₀ hCb1
   have hA0 : 0 < Afac := zero_lt_one.trans hA
   have hA' : 0 < Cbuf ^ (2 * n₀ + 1) * Afac := mul_pos (by positivity) hA0
-  obtain ⟨KG, TG, _hKG, hTG, hGood⟩ := seedGoodWindow_of_timeCore_P6TC hb hA'
+  obtain ⟨KG, TG, _hKG, hTG, hGood⟩ := seedGoodWindow_of_timeCore hb hA'
   let Kwin := max 4 (10000 * KG)
   let H0 := max 4 (2 * Kwin)
   have hH0 : 4 ≤ H0 := le_max_left _ _
@@ -175,7 +177,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
   refine ⟨H0, hH0, ?_⟩
   intro d0 Δ γ hd0 hΔ hγ hbuffer
   obtain ⟨k0, lam0, β0, _hk0, hlam0, hβ0, hscale⟩ :=
-    exists_uniform_seed_window_scale_CXSP hH0 Ctime C2.toNNReal hΔ hγ
+    exists_uniform_seed_window_scale hH0 Ctime C2.toNNReal hΔ hγ
   refine ⟨lam0, min β0 θbar, hlam0, lt_min hβ0 hθbar, ?_⟩
   intro m hm
   have hmpos : 0 < m := lt_of_lt_of_le (by norm_num) hm
@@ -188,7 +190,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
     hscalar hdist
   have hr : 0 < r := hsmall.1
   have hi : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (sq_pos_of_pos hr)
-  obtain ⟨hQ, _hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds_CXSP hH0 hKw hm hr
+  obtain ⟨hQ, _hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds hH0 hKw hm hr
   obtain ⟨hell, htau0, htauR0, hage0, _hellR, hellγ, hgrad, hKell, _hKr, hHI0, hbudget0,
     hdrift0⟩ := hscale m hm r t hr htime
   have hm1 : 0 < m + 1 := by linarith only [hmpos]
@@ -225,7 +227,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
   have hdepth : Q * ((t : ℝ) - a) = β := by
     rw [hta]
     exact mul_div_cancel₀ _ hQ.ne'
-  obtain ⟨hregion, hmargin⟩ := seed_survival_margin_CXSP hd0 hΔ hr hell htau.le
+  obtain ⟨hregion, hmargin⟩ := seed_survival_margin hd0 hΔ hr hell htau.le
     hbuffer hellγ hdrift hdist
   have hregion' : Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r) + 2 * ell ≤
       Cbuf ^ (2 * n₀ + 1) * Afac * r := by
@@ -258,27 +260,27 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
       let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
         (H.activeStage_mono hut)
       ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
-        A.pairEDist_CXSP (hat := hut) B v huv hvt <
+        A.pairEDist (hat := hut) B v huv hvt <
             ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r)) ∧
-          A.pairEDist_CXSP (hat := hut) B v huv hvt ≤
-            ENNReal.ofReal Cbuf ^ (2 * n₀) * (A.pairEDist_CXSP (hat := hut) B t hut le_rfl +
+          A.pairEDist (hat := hut) B v huv hvt ≤
+            ENNReal.ofReal Cbuf ^ (2 * n₀) * (A.pairEDist (hat := hut) B t hut le_rfl +
               ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v))) := by
     intro A
     have hseed (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t) :
         metricScalarAt (H.stageMetric (H.activeStage w) w)
           (A.point (H.activeStage w) (H.activeStage_mono huw) (H.activeStage_mono hwt)) ≤
             3 / r ^ 2 :=
-      H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace w
+      H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace w
         (haa.trans (hau.trans huw)) hwt _ rfl _ _
     have hscalarA : metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ m * Q := by
       have hs := hseed t hut le_rfl
       rw [A.endpoint_eq] at hs
       exact hs.trans (hseedQ.le.trans hqM)
-    have hdt : A.pairEDist_CXSP (hat := hut) B t hut le_rfl =
+    have hdt : A.pairEDist (hat := hut) B t hut le_rfl =
         riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x := by
-      unfold BackwardPointTrace.pairEDist_CXSP
+      unfold BackwardPointTrace.pairEDist
       rw [A.endpoint_eq, B.endpoint_eq]
-    have hmarginU : A.pairEDist_CXSP (hat := hut) B t hut le_rfl +
+    have hmarginU : A.pairEDist (hat := hut) B t hut le_rfl +
         ENNReal.ofReal ((8 / ell) * ((t : ℝ) - u)) < ENNReal.ofReal ((d0 + Δ) * r) := by
       rw [hdt]
       refine lt_of_le_of_lt (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_)) hmargin
@@ -298,7 +300,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
         ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * Afac * r) :=
       ENNReal.ofReal_le_ofReal (by linarith only [hregion', hell])
     have hres := hfirst hut A B (records n) (hcan n) haccF hord' hrad'
-      (fun e _ _ hcross b z hz => window_ne_of_regularCrossing_of_radial_C11SP _
+      (fun e _ _ hcross b z hz => window_ne_of_regularCrossing_of_radial _
         ((records n e).static b) (hradial n e b) z hz hcross) n₀ (Cb := Cbuf) rfl
       (qcan := Q / 2) (M := m * Q) (Q := Q) (a₀ := a₀) (K := (k0 * (m + 1)) * Q)
       (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (Cgrad := C2.toNNReal)
@@ -316,7 +318,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
       (hage.trans (mul_le_mul_of_nonneg_left hau hQ.le)) hgrad hKell
       (hHIeq.trans_le hHI0)
       (by
-        have h := pow_mul_lt_ofReal_C11SP hCb1 (2 * n₀ + 1) hmarginU
+        have h := pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
         refine lt_of_eq_of_lt ?_ h
         rw [pow_succ' (ENNReal.ofReal Cbuf) (2 * n₀), mul_assoc])
       (fun v _ _ hstay w haw hwt hvw hwtlt z hz hR => by
@@ -324,7 +326,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
         · exact False.elim ((not_le_of_gt ((hseed w haw hwt).trans_lt hseedQ)) hR)
         · exact hgoodAt w haw hwt _ ((hstay w haw hwt hvw hwtlt).trans_le hXle) hR)
       (fun v _ _ hstay w haw hwt hvw hwtlt _hage z hz hR ξ =>
-        pair_ball_gradient_of_spatial_CXSP (H.stageMetric (H.activeStage w) w) _ _ hell
+        pair_ball_gradient_of_spatial (H.stageMetric (H.activeStage w) w) _ _ hell
           (hstay w haw hwt hvw hwtlt) hregion'
           (fun y hy hyR => by
             obtain ⟨W, _hchart⟩ := (hgoodAt w haw hwt y hy hyR).1
@@ -335,15 +337,15 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
       (B : BackwardPointTrace H (H.activeStage u) (H.activeStage t) (H.activeStage_mono hut) x)
       (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t) :
       (seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
-        (H.activeStage_mono hut)).pairEDist_CXSP (hat := hut) B v huv hvt <
+        (H.activeStage_mono hut)).pairEDist (hat := hut) B v huv hvt <
         ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) := by
     let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau)) (H.activeStage_mono hut)
     have h2 := (hwin u hau hut B v huv hvt).2
-    have hdt : A.pairEDist_CXSP (hat := hut) B t hut le_rfl =
+    have hdt : A.pairEDist (hat := hut) B t hut le_rfl =
         riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x := by
-      unfold BackwardPointTrace.pairEDist_CXSP
+      unfold BackwardPointTrace.pairEDist
       rw [A.endpoint_eq, B.endpoint_eq]
-    have hy : A.pairEDist_CXSP (hat := hut) B t hut le_rfl +
+    have hy : A.pairEDist (hat := hut) B t hut le_rfl +
         ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) < ENNReal.ofReal ((d0 + Δ) * r) := by
       rw [hdt]
       refine lt_of_le_of_lt (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_)) hmargin
@@ -351,7 +353,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
       exact mul_le_mul_of_nonneg_left
         (sub_le_sub_left ((show (a : ℝ) ≤ u from hau).trans huv) _)
         (div_nonneg (by norm_num) hell.le)
-    exact h2.trans_lt (pow_mul_lt_ofReal_C11SP hCb1 (2 * n₀) hy)
+    exact h2.trans_lt (pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
   by_cases hex : Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x)
   · obtain ⟨B⟩ := hex
@@ -377,9 +379,8 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
     · intro _A v huv hvt
       exact hline1 u hau hut B' v huv hvt
     · exact (heq_of_eq hpoint.symm).trans
-        (point_heq_of_eq_C11SP Bj hact.symm le_rfl hl _ _)
-    ·
-      have hRb := B'.scalar_at_stage_time_le_two_mul_CXSP (s := (u : ℝ)) hut hMpos hqM
+        (point_heq_of_eq Bj hact.symm le_rfl hl _ _)
+    · have hRb := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hMpos hqM
         (fun w huw hwt _huwl _hwtl hR =>
           hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w
             (haa.trans (hau.trans huw)) hwt (hhalf.trans (hau.trans huw))
@@ -392,7 +393,7 @@ theorem native_trace_window_of_CC_radial_SupFn_P6XS (P : OrientedThreeStage.{u})
         j.succ hact.le hl le_rfl le_rfl
       have hR2 : metricScalarAt (H.stageMetric j.succ (H.time j.succ))
           (Bj.point j.succ le_rfl hl) ≤ 2 * (m * Q) := hRb
-      rw [H.stageMetric_succ_time_C11G, hpoint] at hR2
+      rw [H.stageMetric_succ_time, hpoint] at hR2
       have hRlow := hlow (H.event j) haccL hord' ((records n j).static b) (hcan n j b) z
         (hnorm.trans_lt (by linarith only [hrad']))
       linarith only [hR2, hRlow]

@@ -150,7 +150,7 @@ theorem exists_point_normalTube
     rw [infDist_singleton, dist_comm]
     exact hdist v hv
 
-theorem exists_closedGeodesic_normalTube_C2_of_C3 [CompleteSpace M]
+theorem exists_normal_tube_partialDiffeomorph_of_three_le [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I (((2 : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hdim : Module.finrank ℝ E = 2) (p : TangentBundle I M) {ℓ : ℝ} (hℓ : 0 < ℓ)

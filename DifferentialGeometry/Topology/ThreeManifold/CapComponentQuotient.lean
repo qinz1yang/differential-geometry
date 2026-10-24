@@ -44,7 +44,7 @@ private theorem capFlagMap_holes (x : Σ K, (E.capped.component K).Carrier) :
       E.capped.componentUnionHomeomorph x ∈
         ⋃ p, (E.capping.capBallChart p).chart '' ball (0 : E3) 1 := by
   have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   constructor
   · intro hx
     obtain ⟨p, y, hy, rfl⟩ := mem_iUnion.mp hx
@@ -130,7 +130,7 @@ private theorem puncturedCapComponentHomeomorph_boundary (a : E.tubes.Index) (t 
       E.capping.puncturedCapBoundary (a, t) z := by
   apply Subtype.ext
   exact (E.capComponentBallChart_apply_closedBall (a, t)
-    (sphere_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) z.property)).trans
+    (sphere_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) z.property)).trans
     (E.capping.puncturedCapBoundary_val (a, t) z).symm
 
 private theorem puncturedCapping_symm_boundary (a : E.tubes.Index) (t : Bool) (z : S2) :

@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connec
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Elliptic DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -121,7 +121,7 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
   have hRcont : Continuous R := hdotCont.add
     ((continuous_const.mul htraceCont).mul (dens_continuous (I := I) g₁ g₂ t))
   have hi {f : M → ℝ} (hf : Continuous f) : Integrable (fun x => χ x ^ 2 * f x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
+    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
       ((χ.contMDiff.continuous.pow 2).mul hf)
     apply HasCompactSupport.mono hχ
     intro x hx hzero

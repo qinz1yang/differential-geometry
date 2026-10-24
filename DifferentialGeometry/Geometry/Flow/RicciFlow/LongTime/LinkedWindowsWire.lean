@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecayPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hlink_of_narrowTuple_C11SL {pBase : CutoffParameters}
+theorem hlink_of_narrowTuple {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
@@ -32,19 +34,19 @@ theorem hlink_of_narrowTuple_C11SL {pBase : CutoffParameters}
         HEq (records n i).static ((S.observation n).records j).static) :
     ∀ n (i : Fin (F.tower.history n).eventCount)
       (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
-      ((records n i).static b).hasLinkedCanonicalWindow_C12X := by
+      ((records n i).static b).hasLinkedCanonicalWindow := by
   rcases F with ⟨K, hcontrol⟩
   change K = S.tower at hTower
   subst hTower
   intro n i
   have hs := (S.observation n).static_eq
-  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
+  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl (hstatic.1.trans hs.1.symm) (hstatic.2.1.trans hs.2.1.symm)
     (hstatic.2.2.1.trans hs.2.2.1.symm) (hstatic.2.2.2.1.trans hs.2.2.2.1.symm)
     ((S.observation n).records i).static (records n i).static (hbridge n i i rfl).2.2.2.2
     ((S.observation n).linked i)
 
-theorem linkedWindowsSupply_of_chain_C11SL {pBase : CutoffParameters}
+theorem linkedWindowsSupply_of_chain {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
@@ -61,30 +63,30 @@ theorem linkedWindowsSupply_of_chain_C11SL {pBase : CutoffParameters}
         HEq (records n i).order ((S.observation n).records j).order ∧
         HEq (records n i).neck ((S.observation n).records j).neck ∧
         HEq (records n i).static ((S.observation n).records j).static) :
-    LinkedWindowsSupply_C11E records :=
-  linkedWindowsSupply_of_hlink_C12X records
-    (hlink_of_narrowTuple_C11SL S F q records hTower hstatic hbridge)
+    LinkedWindowsSupply records :=
+  linkedWindowsSupply_of_hlink records
+    (hlink_of_narrowTuple S F q records hTower hstatic hbridge)
 
-theorem lateLinkedHlink_of_chain_C11SL {pBase : CutoffParameters}
+theorem lateLinkedHlink_of_chain {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
       (S.accuracy n) (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n)) :
     ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b) :=
-  lateLinkedHlink_of_fineLinked_C12X S W fun k i b => (W k).fineLinked i b
+      linkedCanonicalWindow (((W k).fineRecords i).static b) :=
+  lateLinkedHlink_of_fineLinked S W fun k i b => (W k).fineLinked i b
 
-theorem narrowTuple_with_linkedWindows_C11SL {pBase : CutoffParameters}
+theorem narrowTuple_with_linkedWindows {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
       (records : ∀ n (i : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
       F.tower = S.tower ∧ (∀ n i b, ((records n i).static b).hasCanonicalWindow) ∧
-      LinkedWindowsSupply_C11E records := by
+      LinkedWindowsSupply records := by
   obtain ⟨F, q, κ, records, hTower, hstatic, hκ, hκanti, hδanti, hρanti, hpref, hbridge, hcan,
     hwin, hnc, -, hδlim, hrecent⟩ := S.exists_surgery_with_spatial_control_and_decay
   exact ⟨F, q, records, hTower, hwin,
-    linkedWindowsSupply_of_chain_C11SL S F q records hTower hstatic hbridge⟩
+    linkedWindowsSupply_of_chain S F q records hTower hstatic hbridge⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
-import DifferentialGeometry.Tensor.Alternating.Block
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Block
 
 set_option autoImplicit false
 

@@ -37,19 +37,7 @@ import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartT
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
 import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IntegralBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
 import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
@@ -74,8 +62,16 @@ import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 noncomputable section
@@ -90,7 +86,7 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.CornerRayFrameConsumerOX124
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.CornerRayFrameConsumer
 
 private instance halfT2_OX124 : T2Space (EuclideanHalfSpace 3) := by
   unfold EuclideanHalfSpace
@@ -116,7 +112,7 @@ private abbrev halfY_OX124 : EuclideanSpace ℝ (Fin 3) :=
 private abbrev halfV_OX124 : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
-theorem halfSpace_corner_ray_pole_frame_OX124 :
+theorem halfSpace_corner_ray_pole_frame :
     let _interiorCharts := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
     let _interiorSmooth := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
     let k := boundaryInteriorAtlasMetric halfMetric_OX124
@@ -146,7 +142,7 @@ theorem halfSpace_corner_ray_pole_frame_OX124 :
     exact hp
   obtain ⟨b, hb⟩ := hparam
   obtain ⟨G, _hcomplete, O, _hpO, _hG, V, ρ, _hρ, _hall, hlaunch⟩ :=
-    exists_boundary_corner_ray_pole_frame_OX124 halfMetric_OX124 0 b hb.symm
+    exists_boundary_corner_ray_pole_frame halfMetric_OX124 0 b hb.symm
   have hVne : halfV_OX124 ≠ 0 := by
     intro hz
     have hh := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x 0) hz
@@ -188,6 +184,6 @@ theorem halfSpace_corner_ray_pole_frame_OX124 :
       (boundaryPoleFlowFamily G halfY_OX124 v (r + a)) (Z i (r + a)),
     fun r hr => (hdom r hr).1, hFpar, hFON, hFperp⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.CornerRayFrameConsumerOX124
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.CornerRayFrameConsumer
 
 end

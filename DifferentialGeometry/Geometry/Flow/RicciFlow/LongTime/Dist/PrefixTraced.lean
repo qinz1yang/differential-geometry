@@ -27,7 +27,7 @@ private theorem rm_sq_bound_congr_C11G3 {H : ObservedHistory.{u}}
   subst hm
   exact h
 
-theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
+theorem isTracedRegion_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
     (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -48,16 +48,16 @@ theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
   intro x hx
   have hAτ := K.eventPrefix_activeStage_val j hjT hTj τ τ' hττ
   have hAa := K.eventPrefix_activeStage_val j hjT hTj a a' rfl
-  have hl : K.toHistory.activeStage τ' = K.eIdx_C11G2 j hjT hTj
+  have hl : K.toHistory.activeStage τ' = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) := Fin.ext hAτ.symm
-  have hf : K.toHistory.activeStage a' = K.eIdx_C11G2 j hjT hTj
+  have hf : K.toHistory.activeStage a' = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage a) := Fin.ext hAa.symm
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hl.symm) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_of_eventPrefix_P6M j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
+  have hx' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p x p' x' hp hxx ρ hx
   obtain ⟨A', hA'⟩ := htr x' hx'
-  obtain ⟨A, hApt⟩ := K.exists_eventPrefixTrace_C11G2 j hjT hTj hf hl
+  obtain ⟨A, hApt⟩ := K.exists_eventPrefixTrace j hjT hTj hf hl
     (hle := (K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hat)
     (hle' := K.toHistory.activeStage_mono hat') hxx A'
   refine ⟨A, ?_, ?_⟩
@@ -66,18 +66,18 @@ theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
     have hTH : T ≤ K.horizon := hTj.le.trans (K.toHistory.time_le_horizon_at j.succ)
     let s' : Icc (0 : ℝ) K.toHistory.horizon := ⟨s, s.2.1, hsT.trans hTH⟩
     have hAs := K.eventPrefix_activeStage_val j hjT hTj s s' rfl
-    have hs : K.toHistory.activeStage s' = K.eIdx_C11G2 j hjT hTj
+    have hs : K.toHistory.activeStage s' = K.eIdx j hjT hTj
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) := Fin.ext hAs.symm
     have h1' : a' ≤ s' := show (a' : ℝ) ≤ s from has
     have h2' : s' ≤ τ' := show (s : ℝ) ≤ τ' by rw [← hττ]; exact hst
     have hb := hA'.1 s' h1' h2'
-    have hM1 : K.toHistory.activeStage a' ≤ K.eIdx_C11G2 j hjT hTj
+    have hM1 : K.toHistory.activeStage a' ≤ K.eIdx j hjT hTj
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) :=
-      hf.le.trans (K.eIdx_mono_C11G2 j hjT hTj
+      hf.le.trans (K.eIdx_mono j hjT hTj
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono has))
-    have hM2 : K.eIdx_C11G2 j hjT hTj ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) ≤
+    have hM2 : K.eIdx j hjT hTj ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) ≤
         K.toHistory.activeStage τ' :=
-      (K.eIdx_mono_C11G2 j hjT hTj
+      (K.eIdx_mono j hjT hTj
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hst)).trans hl.symm.le
     have hb' := rm_sq_bound_congr_C11G3 A' hs hM1 hM2
       (K.toHistory.activeStage_mono h1') (K.toHistory.activeStage_mono h2') s C hb
@@ -88,9 +88,9 @@ theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
   · intro i hfi hli
     let i' : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
     have hfK : K.toHistory.activeStage a' ≤ i'.castSucc :=
-      hf.le.trans (K.eIdx_mono_C11G2 j hjT hTj hfi)
+      hf.le.trans (K.eIdx_mono j hjT hTj hfi)
     have hlK : i'.succ ≤ K.toHistory.activeStage τ' :=
-      (K.eIdx_mono_C11G2 j hjT hTj hli).trans hl.symm.le
+      (K.eIdx_mono j hjT hTj hli).trans hl.symm.le
     have hb := hA'.2 i' hfK hlK
     have hpt : A.point i.castSucc hfi (i.castSucc_lt_succ.le.trans hli) =
         A'.point i'.castSucc hfK (i'.castSucc_lt_succ.le.trans hlK) :=
@@ -102,7 +102,7 @@ theorem isTracedRegion_eventPrefix_C11G3 (j : Fin K.eventCount) {T : ℝ}
     rw [hx]
     exact hb
 
-theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
+theorem exists_eventPrefixData (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     {σ aSeed Tn : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) (hTt : (Tn : ℝ) ≤ T) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -121,9 +121,9 @@ theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
       (∀ (m : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1))
         (h1 : (K.eventPrefix j T hjT hTj).toHistory.activeStage aE ≤ m)
         (h2 : m ≤ (K.eventPrefix j T hjT hTj).toHistory.activeStage Te)
-        (h1' : K.toHistory.activeStage aSeed ≤ K.eIdx_C11G2 j hjT hTj m)
-        (h2' : K.eIdx_C11G2 j hjT hTj m ≤ K.toHistory.activeStage Tn),
-        seedE.point m h1 h2 = seedTrace.point (K.eIdx_C11G2 j hjT hTj m) h1' h2') := by
+        (h1' : K.toHistory.activeStage aSeed ≤ K.eIdx j hjT hTj m)
+        (h2' : K.eIdx j hjT hTj m ≤ K.toHistory.activeStage Tn),
+        seedE.point m h1 h2 = seedTrace.point (K.eIdx j hjT hTj m) h1' h2') := by
   have hσT : (σ : ℝ) ≤ T := (show (σ : ℝ) ≤ Tn from hsT).trans hTt
   have haTT : (aSeed : ℝ) ≤ T := (show (aSeed : ℝ) ≤ Tn from haT).trans hTt
   let Te : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon :=
@@ -138,11 +138,11 @@ theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
   have hlT := K.eventPrefix_activeStage_val j hjT hTj Te Tn rfl
   have hlS := K.eventPrefix_activeStage_val j hjT hTj sE σ rfl
   have hfA := K.eventPrefix_activeStage_val j hjT hTj aE aSeed rfl
-  have hl : K.toHistory.activeStage Tn = K.eIdx_C11G2 j hjT hTj
+  have hl : K.toHistory.activeStage Tn = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage Te) := Fin.ext hlT.symm
-  have hs : K.toHistory.activeStage σ = K.eIdx_C11G2 j hjT hTj
+  have hs : K.toHistory.activeStage σ = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage sE) := Fin.ext hlS.symm
-  have hf : K.toHistory.activeStage aSeed = K.eIdx_C11G2 j hjT hTj
+  have hf : K.toHistory.activeStage aSeed = K.eIdx j hjT hTj
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage aE) := Fin.ext hfA.symm
   let pe : ((K.eventPrefix j T hjT hTj).toHistory.stageAt Te).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hl) pT
@@ -150,7 +150,7 @@ theorem exists_eventPrefixData_C11G3 (j : Fin K.eventCount) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hs) y
   have hpe : HEq pe pT := cast_heq _ _
   have hyE : HEq yE y := cast_heq _ _
-  obtain ⟨seedE, hseedE⟩ := K.exists_eventPrefixTrace_C11G2 j hjT hTj hf hl
+  obtain ⟨seedE, hseedE⟩ := K.exists_eventPrefixTrace j hjT hTj hf hl
     (hle := (K.eventPrefix j T hjT hTj).toHistory.activeStage_mono haTe)
     (hle' := K.toHistory.activeStage_mono haT) (x := pe) (x' := pT) hpe seedTrace
   exact ⟨Te, aE, sE, haTe, hsTe, hasE, pe, yE, seedE, rfl, rfl, rfl, hyE, hpe,

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.PositiveSection
+import DifferentialGeometry.Geometry.Bundle.PositiveSection
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalBundle
 

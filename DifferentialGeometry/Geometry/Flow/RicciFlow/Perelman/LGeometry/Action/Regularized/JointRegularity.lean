@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff BigOperators Topology
+open scoped Manifold ContDiff BigOperators _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

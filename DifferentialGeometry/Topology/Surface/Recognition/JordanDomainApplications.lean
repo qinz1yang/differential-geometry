@@ -137,7 +137,6 @@ theorem interval_base_components :
     Finite (ConnectedComponents (Icc (0 : ℝ) 1)) ∧ ∀ x : Icc (0 : ℝ) 1,
       Nonempty (Manifold.OneManifold.componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
         Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ Manifold.OneManifold.componentOpens x) :=
-  Manifold.OneManifold.fdc02_base_components
-
+  Manifold.OneManifold.base_components
 
 end DifferentialGeometry.Topology.Surface

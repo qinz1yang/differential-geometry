@@ -174,8 +174,7 @@ theorem exists_pos_parameterDerivativeH0Pi_contraction_radius
   have hr : 0 ≤ r := hT.le.trans hTr
   let C2 : ℝ≥0 := A * ⟨r, hr⟩
   refine ⟨C2, ?_, ?_⟩
-  ·
-    filter_upwards [hclose] with t ht
+  · filter_upwards [hclose] with t ht
     exact (norm_parameterPrincipalOperatorH0Pi_le (ι := ι) g (J (a₂ t))).trans
       (principal_coefficient_mul_le ‖M‖ ‖c‖ ‖Z.comp (parameterSecondDerivativeHs g 0)‖
         Cα r ‖J (a₂ t) - q‖ (norm_nonneg M) (norm_nonneg c) (norm_nonneg _) ht)

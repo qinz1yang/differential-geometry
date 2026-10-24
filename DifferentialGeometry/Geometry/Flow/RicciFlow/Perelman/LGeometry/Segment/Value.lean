@@ -1,6 +1,9 @@
 import Mathlib.Order.Bounds.Lattice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Regularity
+import DifferentialGeometry.Analysis.Calculus.Variation.Gap
+import DifferentialGeometry.Analysis.Calculus.Variation.DynamicProgramming
+import Mathlib.Order.WithBot
 
 noncomputable section
 
@@ -167,61 +170,15 @@ private theorem lSegmentValue_add
   classical
   let A := lSegmentCosts S T Ω a b x y
   let B := lSegmentCosts S T Ω b c y z
+  have hb : 0 ≤ b := ha.trans hab
   change
-    sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) '' A) +
-        sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) '' B) =
-      sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) ''
-        Set.image2 (fun u v : ℝ ↦ u + v) A B)
-  by_cases hA : A.Nonempty
-  · by_cases hB : B.Nonempty
-    · have hb : 0 ≤ b := ha.trans hab
-      have hAbdd : BddBelow A :=
-        bddBelow_lSegmentCosts S T K Ω ha hab hR x y
-      have hBbdd : BddBelow B :=
-        bddBelow_lSegmentCosts S T K Ω hb hbc hR y z
-      have hAB :
-          (Set.image2 (fun u v : ℝ ↦ u + v) A B).Nonempty :=
-        hA.image2 hB
-      have hABbdd :
-          BddBelow (Set.image2 (fun u v : ℝ ↦ u + v) A B) := by
-        rcases hAbdd with ⟨p, hp⟩
-        rcases hBbdd with ⟨q, hq⟩
-        refine ⟨p + q, ?_⟩
-        rintro w ⟨u, hu, v, hv, rfl⟩
-        exact add_le_add (hp hu) (hq hv)
-      have hInf :
-          sInf (Set.image2 (fun u v : ℝ ↦ u + v) A B) =
-            sInf A + sInf B :=
-        csInf_image2_eq_csInf_csInf
-          (u := fun p q : ℝ ↦ p + q)
-          (l₁ := fun q p : ℝ ↦ p - q)
-          (l₂ := fun p q : ℝ ↦ q - p)
-          (fun _ _ _ ↦ sub_le_iff_le_add)
-          (fun _ _ _ ↦ sub_le_iff_le_add')
-          hA hAbdd hB hBbdd
-      calc
-        sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) '' A) +
-            sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) '' B) =
-            ((sInf A + sInf B : ℝ) : WithTop ℝ) := by
-          simpa only [WithTop.coe_add] using
-            congrArg₂ (· + ·)
-              (WithTop.coe_sInf' hA hAbdd).symm
-              (WithTop.coe_sInf' hB hBbdd).symm
-        _ = ((sInf
-            (Set.image2 (fun u v : ℝ ↦ u + v) A B) : ℝ) :
-              WithTop ℝ) :=
-          congrArg (fun q : ℝ ↦ (q : WithTop ℝ)) hInf.symm
-        _ = sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) ''
-            Set.image2 (fun u v : ℝ ↦ u + v) A B) :=
-          WithTop.coe_sInf' hAB hABbdd
-    · have hBe : B = ∅ := Set.not_nonempty_iff_eq_empty.mp hB
-      rw [hBe, Set.image_empty, WithTop.sInf_empty,
-        Set.image2_empty_right, Set.image_empty,
-        WithTop.sInf_empty, WithTop.add_top]
-  · have hAe : A = ∅ := Set.not_nonempty_iff_eq_empty.mp hA
-    rw [hAe, Set.image_empty, WithTop.sInf_empty,
-      Set.image2_empty_left, Set.image_empty,
-      WithTop.sInf_empty, WithTop.top_add]
+    sInf ((fun r : ℝ => (r : WithTop ℝ)) '' A) +
+        sInf ((fun r : ℝ => (r : WithTop ℝ)) '' B) =
+      sInf ((fun r : ℝ => (r : WithTop ℝ)) ''
+        Set.image2 (fun u v : ℝ => u + v) A B)
+  exact (DifferentialGeometry.Analysis.sInf_image2_add_eq_add_sInf_withTop A B
+    (bddBelow_lSegmentCosts S T K Ω ha hab hR x y)
+    (bddBelow_lSegmentCosts S T K Ω hb hbc hR y z)).symm
 
 private theorem lSegmentValue_eq_coe_sInf
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
@@ -357,53 +314,30 @@ theorem lSegmentValue_dynamic_programming
           lSegmentValue S T Ω b c y z) := by
   classical
   have hac : a ≤ c := hab.trans hbc
-  let F : M → Set (WithTop ℝ) := fun y ↦
-    (fun r : ℝ ↦ (r : WithTop ℝ)) ''
-      Set.image2 (fun u v : ℝ ↦ u + v)
-        (lSegmentCosts S T Ω a b x y)
-        (lSegmentCosts S T Ω b c y z)
-  let U : Set (WithTop ℝ) := ⋃ y : M, F y
-  let V : M → WithTop ℝ := fun y ↦
-    lSegmentValue S T Ω a b x y + lSegmentValue S T Ω b c y z
-  have hUeq : U = (fun r : ℝ ↦ (r : WithTop ℝ)) ''
-      lSegmentCosts S T Ω a c x z := by
-    dsimp only [U, F]
-    rw [← Set.image_iUnion, ← lSegmentCosts_split S T Ω hab hbc x z]
-  have hUbdd : BddBelow U := by
+  have hb : 0 ≤ b := ha.trans hab
+  let A : M → Set ℝ := fun y => lSegmentCosts S T Ω a b x y
+  let B : M → Set ℝ := fun y => lSegmentCosts S T Ω b c y z
+  have hbA : ∀ y, BddBelow (A y) := fun y =>
+    bddBelow_lSegmentCosts S T K Ω ha hab hR x y
+  have hbB : ∀ y, BddBelow (B y) := fun y =>
+    bddBelow_lSegmentCosts S T K Ω hb hbc hR y z
+  have hUeq : (⋃ y, (fun r : ℝ => (r : WithTop ℝ)) ''
+      Set.image2 (fun u v : ℝ => u + v) (A y) (B y)) =
+      (fun r : ℝ => (r : WithTop ℝ)) '' lSegmentCosts S T Ω a c x z := by
+    rw [lSegmentCosts_split S T Ω hab hbc x z, Set.image_iUnion]
+  have hUbdd : BddBelow (⋃ y, (fun r : ℝ => (r : WithTop ℝ)) ''
+      Set.image2 (fun u v : ℝ => u + v) (A y) (B y)) := by
     rw [hUeq]
-    exact Monotone.map_bddBelow
-      (fun _ _ h ↦ WithTop.coe_mono h)
+    exact Monotone.map_bddBelow (fun _ _ h => WithTop.coe_mono h)
       (bddBelow_lSegmentCosts S T K Ω ha hac hR x z)
-  have hFbdd (y : M) : BddBelow (F y) :=
-    hUbdd.mono (by
-      intro q hq
-      change q ∈ ⋃ y : M, F y
-      exact Set.mem_iUnion_of_mem y hq)
-  have hFglb (y : M) : IsGLB (F y) (sInf (F y)) :=
-    WithTop.isGLB_sInf' (hFbdd y)
-  have hRangeBdd : BddBelow (Set.range fun y : M ↦ sInf (F y)) := by
-    rcases hUbdd with ⟨p, hp⟩
-    refine ⟨p, ?_⟩
-    rintro q ⟨y, rfl⟩
-    apply (hFglb y).2
-    intro w hw
-    exact hp (Set.mem_iUnion_of_mem y hw)
-  have hOuter : sInf U = sInf (Set.range fun y : M ↦ sInf (F y)) :=
-    (WithTop.isGLB_sInf' hUbdd).unique
-      ((isGLB_iUnion_iff_of_isGLB hFglb _).mp (WithTop.isGLB_sInf' hRangeBdd))
-  have hadd (y : M) : V y = sInf (F y) := by
-    dsimp only [V, F]
-    exact lSegmentValue_add S T K Ω ha hab hbc hR x y z
-  have hfun : V = fun y : M ↦ sInf (F y) := funext hadd
-  have hRange : Set.range V = Set.range (fun y : M ↦ sInf (F y)) :=
-    congrArg Set.range hfun
-  change sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) ''
-      lSegmentCosts S T Ω a c x z) = sInf (Set.range V)
-  calc
-    sInf ((fun r : ℝ ↦ (r : WithTop ℝ)) ''
-        lSegmentCosts S T Ω a c x z) = sInf U := congrArg sInf hUeq.symm
-    _ = sInf (Set.range fun y : M ↦ sInf (F y)) := hOuter
-    _ = sInf (Set.range V) := congrArg sInf hRange.symm
+  have h := DifferentialGeometry.Analysis.sInf_iUnion_image2_add_eq_sInf_range_withTop
+    A B hbA hbB hUbdd
+  change sInf ((fun r : ℝ => (r : WithTop ℝ)) ''
+      lSegmentCosts S T Ω a c x z) =
+    sInf (Set.range fun y : M =>
+      lSegmentValue S T Ω a b x y + lSegmentValue S T Ω b c y z)
+  rw [← hUeq]
+  simpa only [A, B, lSegmentValue] using h
 
 theorem lSegmentValue_eq_and_confinement_of_action_gap
     (S : SolutionOn (I := I) (M := M) D)
@@ -427,52 +361,96 @@ theorem lSegmentValue_eq_and_confinement_of_action_gap
             lSegmentValue S T Ω₂ a b x y + (ε : WithTop ℝ) →
           isFiniteActionLCurve S T Ω₁ a b gamma := by
   classical
+  let A : Set (ℝ → M) := {gamma |
+    isFiniteActionLCurve S T Ω₁ a b gamma ∧ gamma a = x ∧ gamma b = y}
+  let B : Set (ℝ → M) := {gamma |
+    isFiniteActionLCurve S T Ω₂ a b gamma ∧ gamma a = x ∧ gamma b = y}
+  let L : (ℝ → M) → WithTop ℝ := fun gamma => (lLength S T gamma a b : WithTop ℝ)
   have hR₁ : ∀ q ∈ Ω₁, -K ≤ S.scalar q.2 q.1 :=
-    fun q hq ↦ hR q (hΩ hq)
-  have hRestricted_le :
-      lSegmentValue S T Ω₁ a b x y ≤ lSegmentValue S T Ω₂ a b x y := by
-    apply le_lSegmentValue
-    intro gamma hgamma hga hgb
-    by_cases hin : isFiniteActionLCurve S T Ω₁ a b gamma
-    · exact lSegmentValue_le_lLength S T K Ω₁ ha hab hR₁ x y gamma hin hga hgb
-    · have hη0 : (0 : WithTop ℝ) ≤ (η : WithTop ℝ) := by
-        exact_mod_cast hη
-      calc
-        lSegmentValue S T Ω₁ a b x y =
-            lSegmentValue S T Ω₁ a b x y + 0 := (add_zero _).symm
-        _ ≤ lSegmentValue S T Ω₁ a b x y + (η : WithTop ℝ) :=
-          add_le_add_right hη0 _
-        _ ≤ (lLength S T gamma a b : WithTop ℝ) :=
-          hgap gamma hgamma hga hgb hin
-  have hAmbient_le :
-      lSegmentValue S T Ω₂ a b x y ≤ lSegmentValue S T Ω₁ a b x y :=
-    lSegmentValue_le_of_subset S T K ha hab hΩ hR x y
-  have hEq :
-      lSegmentValue S T Ω₂ a b x y = lSegmentValue S T Ω₁ a b x y :=
-    le_antisymm hAmbient_le hRestricted_le
-  refine ⟨hEq, ?_⟩
-  intro ε hε gamma hgamma hga hgb hmin
-  by_contra hout
-  have hfin : lSegmentValue S T Ω₁ a b x y ≠ ⊤ := by
-    rw [← hEq]
-    exact lSegmentValue_ne_top S T K Ω₂ ha hab hR x y gamma hgamma hga hgb
-  obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hfin
-  have houtGap := hgap gamma hgamma hga hgb hout
-  rw [← hL] at houtGap
-  have houtGap' :
-      ((L + η : ℝ) : WithTop ℝ) ≤
-        (lLength S T gamma a b : WithTop ℝ) := by
-    simpa only [WithTop.coe_add] using houtGap
-  have houtGapReal : L + η ≤ lLength S T gamma a b :=
-    WithTop.coe_le_coe.mp houtGap'
-  rw [hEq, ← hL] at hmin
-  have hmin' :
-      (lLength S T gamma a b : WithTop ℝ) <
-        ((L + ε : ℝ) : WithTop ℝ) := by
-    simpa only [WithTop.coe_add] using hmin
-  have hminReal : lLength S T gamma a b < L + ε :=
-    WithTop.coe_lt_coe.mp hmin'
-  exact (not_lt_of_ge houtGapReal)
-    (hminReal.trans (add_lt_add_right hε L))
+    fun q hq => hR q (hΩ hq)
+  have hAB : A ⊆ B := by
+    intro gamma hgamma
+    exact ⟨⟨hgamma.1.1, hgamma.1.2.1, hgamma.1.2.2.1,
+      fun s hs => hΩ (hgamma.1.2.2.2 s hs)⟩, hgamma.2.1, hgamma.2.2⟩
+  have hLA : L '' A = (fun r : ℝ => (r : WithTop ℝ)) ''
+      lSegmentCosts S T Ω₁ a b x y := by
+    ext q
+    constructor
+    · rintro ⟨gamma, hgamma, rfl⟩
+      exact ⟨lLength S T gamma a b, ⟨gamma, hgamma.1, hgamma.2.1, hgamma.2.2, rfl⟩, rfl⟩
+    · rintro ⟨r, ⟨gamma, hgamma, hga, hgb, rfl⟩, rfl⟩
+      exact ⟨gamma, ⟨hgamma, hga, hgb⟩, rfl⟩
+  have hLB : L '' B = (fun r : ℝ => (r : WithTop ℝ)) ''
+      lSegmentCosts S T Ω₂ a b x y := by
+    ext q
+    constructor
+    · rintro ⟨gamma, hgamma, rfl⟩
+      exact ⟨lLength S T gamma a b, ⟨gamma, hgamma.1, hgamma.2.1, hgamma.2.2, rfl⟩, rfl⟩
+    · rintro ⟨r, ⟨gamma, hgamma, hga, hgb, rfl⟩, rfl⟩
+      exact ⟨gamma, ⟨hgamma, hga, hgb⟩, rfl⟩
+  by_cases hBne : B.Nonempty
+  · have hAne : A.Nonempty := by
+      rcases hBne with ⟨gamma, hgammaB⟩
+      by_cases hgammaA : gamma ∈ A
+      · exact ⟨gamma, hgammaA⟩
+      · by_contra hAe
+        have hcostA : lSegmentCosts S T Ω₁ a b x y = ∅ := by
+          apply Set.eq_empty_iff_forall_notMem.mpr
+          rintro r ⟨eta, heta, hetaA, hetaB, -⟩
+          exact hAe ⟨eta, heta, hetaA, hetaB⟩
+        have hAtop : lSegmentValue S T Ω₁ a b x y = ⊤ := by
+          simp [lSegmentValue, hcostA]
+        have hgapg := hgap gamma hgammaB.1 hgammaB.2.1 hgammaB.2.2
+          (fun hfin => hgammaA ⟨hfin, hgammaB.2.1, hgammaB.2.2⟩)
+        rw [hAtop, WithTop.top_add] at hgapg
+        exact (not_lt_of_ge hgapg) (WithTop.coe_lt_top _)
+    have hb : BddBelow (L '' A) := by
+      rw [hLA]
+      exact Monotone.map_bddBelow (fun _ _ h => WithTop.coe_mono h)
+        (bddBelow_lSegmentCosts S T K Ω₁ ha hab hR₁ x y)
+    have hη' : (0 : WithTop ℝ) ≤ (η : WithTop ℝ) := by exact_mod_cast hη
+    have hgap' : ∀ gamma ∈ B, gamma ∉ A →
+        sInf (L '' A) + (η : WithTop ℝ) ≤ L gamma := by
+      intro gamma hgammaB hgammaA
+      rw [hLA]
+      change lSegmentValue S T Ω₁ a b x y + (η : WithTop ℝ) ≤
+        (lLength S T gamma a b : WithTop ℝ)
+      exact hgap gamma hgammaB.1 hgammaB.2.1 hgammaB.2.2
+        (fun hfin => hgammaA ⟨hfin, hgammaB.2.1, hgammaB.2.2⟩)
+    have hmain := DifferentialGeometry.Analysis.sInf_image_eq_and_mem_of_gap_withTop
+      (L := L) hAB hAne hb hη' hgap'
+    constructor
+    · rw [hLB, hLA] at hmain
+      simpa [lSegmentValue] using hmain.1
+    · intro ε hε gamma hgamma hga hgb hmin
+      have hε' : (ε : WithTop ℝ) < (η : WithTop ℝ) := by exact_mod_cast hε
+      have hmin' : L gamma < sInf (L '' B) + (ε : WithTop ℝ) := by
+        rw [hLB]
+        simpa [lSegmentValue] using hmin
+      exact (hmain.2 (ε : WithTop ℝ) hε' gamma
+        ⟨hgamma, hga, hgb⟩ hmin').1
+  · have hBe : B = ∅ := Set.not_nonempty_iff_eq_empty.mp hBne
+    have hBnot : ∀ gamma, gamma ∉ B := by
+      intro gamma
+      rw [hBe]
+      simp
+    have hAe : A = ∅ :=
+      Set.eq_empty_iff_forall_notMem.mpr fun gamma hgamma => hBnot gamma (hAB hgamma)
+    have hAnot : ∀ gamma, gamma ∉ A := by
+      intro gamma
+      rw [hAe]
+      simp
+    have hcostA : lSegmentCosts S T Ω₁ a b x y = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro r ⟨gamma, hgamma, hga, hgb, -⟩
+      exact hAnot gamma ⟨hgamma, hga, hgb⟩
+    have hcostB : lSegmentCosts S T Ω₂ a b x y = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro r ⟨gamma, hgamma, hga, hgb, -⟩
+      exact hBnot gamma ⟨hgamma, hga, hgb⟩
+    constructor
+    · simp [lSegmentValue, hcostA, hcostB]
+    · intro ε hε gamma hgamma hga hgb hmin
+      exact False.elim (hBnot gamma ⟨hgamma, hga, hgb⟩)
 
 end DifferentialGeometry.RicciFlow.Perelman

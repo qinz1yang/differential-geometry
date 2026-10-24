@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdNodes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841SeedWindowCXCW
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem antitoneOn_dilate_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
+theorem antitoneOn_dilate {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
     AntitoneOn (fun w => nr (4 * w / 3)) (Ici 0) := by
   intro a ha b hb hab
   have ha0 : (0 : ℝ) ≤ a := ha
@@ -28,7 +29,7 @@ theorem antitoneOn_dilate_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0
   exact hanti (show 4 * a / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * a / 3; linarith)
     (show 4 * b / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * b / 3; linarith) (by linarith)
 
-theorem seedWin_dilate_of_ratio_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
+theorem seedWin_dilate_of_ratio {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     {t r : ℕ → ℝ} (htime : ∀ n, 2 * r n ^ 2 < t n) (hratio : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
     ∀ᶠ n in atTop, (fun w => nr (4 * w / 3)) (t n - r n ^ 2 / 2) ≤ r n := by
   filter_upwards [hratio] with n hn
@@ -39,7 +40,7 @@ theorem seedWin_dilate_of_ratio_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr 
     (show 4 * (t n - r n ^ 2 / 2) / 3 ∈ Ici (0 : ℝ) from by
       change (0 : ℝ) ≤ 4 * (t n - r n ^ 2 / 2) / 3; linarith) (by linarith)).trans hn
 
-theorem ratio_of_seedWin_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t r : ℕ → ℝ}
+theorem ratio_of_seedWin {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t r : ℕ → ℝ}
     (htime : ∀ n, 2 * r n ^ 2 < t n) (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) :
     ∀ᶠ n in atTop, nr (t n) ≤ r n := by
   filter_upwards [hseed] with n hn
@@ -49,9 +50,9 @@ theorem ratio_of_seedWin_C11FR {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)
       change (0 : ℝ) ≤ t n - r n ^ 2 / 2; linarith)
     (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith) (by linarith)).trans hn
 
-theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_retention_fwd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -62,7 +63,7 @@ theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} 
           (2 * (F.tower.history n).toHistory.time j.succ),
         rad (m + 1) ≤ N.params.neckRadius T) ∧
       (∀ A : ℝ, 0 < A → N.params.delta ((F.tower.history n).toHistory.time j.succ) <
-        diagonalAccuracy_C11S N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
+        diagonalAccuracy N.params.delta A ((F.tower.history n).toHistory.time j.succ) →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ b', ∃ raw : ((F.tower.history n).toHistory.event j).PresentedStaticCap N.params.fixed
           (Df m) (mf m) (εf m) b',
@@ -70,33 +71,33 @@ theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} 
         ∀ z, raw.inclusion (raw.witness.cap z) =
           ((N.records n j).static b').inclusion (((N.records n j).static b').witness.cap z))
     (hdomK3 : ∀ m : ℕ,
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
-      εf m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
-      cap m ≤ (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ Df m ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤ mf m ∧
+      εf m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+      cap m ≤ (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤
         Df (m + 1) ∧
-      (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
+      (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2 ≤
         mf (m + 1) ∧
       εf (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ∧
       cap (m + 1) ≤
-        (k3BlockConsts_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
+        (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1)
     (hdomE : ∀ m : ℕ,
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (eventBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
+        (eventBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
     (hdomU : ∀ m : ℕ,
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
-      (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
-      εf m ≤ (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.1 ≤ Df m ∧
+      (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.1 ≤ mf m ∧
+      εf m ≤ (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1 ∧
       cap m ≤
-        (ureBlockRequest_C11Q6 P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
-    {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply_C11E.{u} N.params)
-    (hprof : ModelConstraintsSupply_C11E N.params εProf_C11E.{u})
-    (hacc₀ : N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P)
+        (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
+    {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply.{u} N.params)
+    (hprof : ModelConstraintsSupply N.params εProf.{u})
+    (hacc₀ : N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P)
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -139,34 +140,34 @@ theorem nonempty_pre841Data_of_retention_fwd_C11FR {P : OrientedThreeStage.{u}} 
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n))
     (hratio : ∀ᶠ n in atTop, N.params.neckRadius (t n) ≤ r n) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨v, hK5⟩ :=
-    seedReducedVolumeFwd_of_retention_C11FR N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
-  have hloc : LocalKappaSupply_P6B F N.params.delta (diagonalAccuracy_C11S N.params.delta)
+    seedReducedVolumeFwd_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
+  have hloc : LocalKappaSupply F N.params.delta (diagonalAccuracy N.params.delta)
       N.params.neckRadius :=
-    localKappaP6B_of_reducedVolumeScaled_C11Q4 (seedReducedVolumeScaled_of_fwd_C11FR hK5)
+    localKappaP6B_of_reducedVolumeScaled (seedReducedVolumeScaled_of_fwd hK5)
   obtain ⟨κ', hκ', hsmallSeed⟩ :=
-    (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} N.epsilon N.C1 N.C2 P).choose_spec.2 hA hP3 hprof
+    (hsmallSeedFwd_of_wideFwdSupply.{u} N.epsilon N.C1 N.C2 P).choose_spec.2 hA hP3 hprof
       hacc₀ N.records N.canonical_windows N.delta_antitone N.radius_antitone N.canonical
-      (localKappaWideFwd_of_reducedVolumeFwd_C11FR hK5)
-  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late_P6B
-    (localKappaLateSupply_of_envelope_P6B
-      (largerBallAccuracySupply_diagonal_C11S N.params N.delta_antitone) hloc) A hA
-  exact ⟨pre841Data_of_window_seedWindow_CXCW (nr := fun w => N.params.neckRadius (4 * w / 3))
-    (lt_min hκ₁ hκ') (localKappaWindow_zero_of_window_and_smallFwd_C11FR hW₁ hsmallSeed) ind
+      (localKappaWideFwd_of_reducedVolumeFwd hK5)
+  obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
+    (localKappaLateSupply_of_envelope
+      (largerBallAccuracySupply_diagonal N.params N.delta_antitone) hloc) A hA
+  exact ⟨pre841Data_of_window_seedWindow (nr := fun w => N.params.neckRadius (4 * w / 3))
+    (lt_min hκ₁ hκ') (localKappaWindow_zero_of_window_and_smallFwd hW₁ hsmallSeed) ind
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
-    hdist (antitoneOn_dilate_C11FR N.radius_antitone)
-    (seedWin_dilate_of_ratio_C11FR N.radius_antitone htime hratio)⟩
+    hdist (antitoneOn_dilate N.radius_antitone)
+    (seedWin_dilate_of_ratio N.radius_antitone htime hratio)⟩
 
-theorem exists_pre841Data_of_retention_fwd_C11FR (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_pre841Data_of_retention_fwd (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
         N.params.neckRadius w = rad (k + 1)) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
-      N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P →
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
+      N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -209,25 +210,25 @@ theorem exists_pre841Data_of_retention_fwd_C11FR (P : OrientedThreeStage.{u}) (g
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ᶠ n in atTop, N.params.neckRadius (t n) ≤ r n) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU, hbridge, hband⟩ :=
-    exists_blockData_nrBand_C11SW P g
+    exists_blockData_nrBand P g
   refine ⟨F, N, rad, hbridge, hband, ?_⟩
   intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
-  exact nonempty_pre841Data_of_retention_fwd_C11FR N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
+  exact nonempty_pre841Data_of_retention_fwd N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
     hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
 
-theorem exists_pre841Data_of_retention_ceiling_C11FR (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_pre841Data_of_retention_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
         N.params.neckRadius w = rad (k + 1)) ∧
-      (∀ {A : ℝ}, 0 < A → CollarWindowSupply_C11E.{u} N.params →
-      ModelConstraintsSupply_C11E N.params εProf_C11E.{u} →
-      N.params.modelAccuracy ≤ epsilon0_C11FR N.epsilon N.C1 N.C2 P →
+      (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
+      ModelConstraintsSupply N.params εProf.{u} →
+      N.params.modelAccuracy ≤ epsilon0 N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -270,13 +271,13 @@ theorem exists_pre841Data_of_retention_ceiling_C11FR (P : OrientedThreeStage.{u}
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
-      Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
-  obtain ⟨F, N, rad, hbridge, hband, h⟩ := exists_pre841Data_of_retention_fwd_C11FR P g
+      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+  obtain ⟨F, N, rad, hbridge, hband, h⟩ := exists_pre841Data_of_retention_fwd P g
   refine ⟨F, N, rad, hbridge, hband, ?_⟩
   intro A hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hRle
   exact h hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
-    hR hradii hwin hdist (eventually_native_le_of_ceiling_C11SW (t := fun n => (t n : ℝ))
+    hR hradii hwin hdist (eventually_native_le_of_ceiling (t := fun n => (t n : ℝ))
       (fun n => N.params.neckRadius_pos _ (t n).2.1) hRle hradii)
 
 end DifferentialGeometry.RicciFlow.LongTime

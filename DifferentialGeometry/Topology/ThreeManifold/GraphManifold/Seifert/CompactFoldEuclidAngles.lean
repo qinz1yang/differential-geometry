@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
+import Mathlib.Analysis.Complex.Trigonometric
+import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 
 set_option autoImplicit false
 
@@ -29,22 +31,17 @@ theorem continuous_circ (c z : ℂ) : Continuous (circ c z) := by
   fun_prop
 
 theorem norm_circ_sub (c z : ℂ) (t : ℝ) : ‖circ c z t - c‖ = ‖z - c‖ := by
-  rw [circ, add_sub_cancel_left, norm_mul, norm_exp_ofReal_mul_I, mul_one]
+  rw [circ, add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem hasDerivAt_norm_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (q : ℂ)
     (h : γ 0 ≠ q) :
     HasDerivAt (fun t => ‖γ t - q‖)
       (((γ 0 - q).re * V.re + (γ 0 - q).im * V.im) / ‖γ 0 - q‖) 0 := by
-  have hn := hasDerivAt_normSq_curve hγ q
-  have h0 : normSq (γ 0 - q) ≠ 0 := normSq_eq_zero.not.2 (sub_ne_zero.2 h)
-  have hs := hn.sqrt h0
-  have e : (fun t => ‖γ t - q‖) = fun t => Real.sqrt (normSq (γ t - q)) := by
-    funext t
-    rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  rw [e]
-  refine hs.congr_deriv ?_
-  rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  field_simp
+  have hmain := HasDerivAt.norm_sub hγ h
+  refine hmain.congr_deriv ?_
+  simp only [Complex.inner, mul_re, conj_re, conj_im, sub_re, sub_im]
+  ring
+
 
 theorem eventually_circ_mem {c z : ℂ} {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) :
     ∀ᶠ t in 𝓝 (0 : ℝ), circ c z t ∈ s := by
@@ -344,9 +341,6 @@ theorem contDiffAt_cofBridgeTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
   exact (((hA.add hB).add contDiffAt_const).mul (contDiffAt_const.sub ((hA.sub hB).pow 2))).mul
     (contDiffAt_const.mul (σ.contDiffAt_cofOneTwo hz))
 
-
-
-
 theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2))
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
@@ -405,7 +399,7 @@ theorem norm_sub_vertexOne_eq_rotTwo (z : ℂ) :
     rw [rotTwo, show z - σ.vertexTwo = (z - σ.vertexOne) - (σ.vertexTwo - σ.vertexOne) by ring,
       hm, mul_sub, mul_left_comm, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
     ring
-  rw [e, norm_mul, norm_exp_mul_I, one_mul]
+  rw [e, norm_mul, norm_exp_ofReal_mul_I, one_mul]
 
 theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
@@ -643,7 +637,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
   · have hr : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
       apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-          norm_exp_mul_I, one_mul, ← show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by
+          norm_exp_ofReal_mul_I, one_mul, ← show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by
             push_cast; ring]
         exact hz.1
       · have := σ.wallSide_one_eq_rotThree z

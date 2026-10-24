@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 noncomputable section
@@ -74,7 +75,7 @@ private theorem min_mul_div_le_of_comparisonAngle_le
     (hangle : comparisonAngle L L d ≤ comparisonAngle a b D) :
     min a b * (d / L) ≤ D := by
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi
-    (comparisonAngle_mem_Icc L L d).1 (comparisonAngle_mem_Icc a b D).2 hangle
+    (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc L L d).1 (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc a b D).2 hangle
   rw [cos_comparisonAngle hL hL (by simpa using hd) hdL,
     cos_comparisonAngle ha hb hD hDab, comparisonCosine, comparisonCosine,
     div_le_div_iff₀ (by positivity : 0 < 2 * a * b) (by positivity : 0 < 2 * L * L)] at hcos

@@ -62,5 +62,20 @@ theorem exists_strictMono_ge (T : ℕ → ℕ) :
     change T j ≤ j + Finset.sup (Finset.range (j + 1)) T
     exact le_trans (Finset.le_sup (Finset.self_mem_range_succ j)) (Nat.le_add_left _ j)
 
+theorem exists_strictMono_forall_le_of_eventually {P : ℕ → ℕ → Prop}
+    (h : ∀ m, ∀ᶠ n in atTop, P m n) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n m : ℕ, m ≤ n → P m (ψ n) := by
+  classical
+  choose N hN using fun m => eventually_atTop.mp (h m)
+  obtain ⟨ψ, hψ, hψN⟩ := exists_strictMono_ge N
+  refine ⟨ψ, hψ, ?_⟩
+  intro n m hmn
+  exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
+
+theorem exists_strictMono_forall_of_eventually {P : ℕ → ℕ → Prop}
+    (hP : ∀ n, ∀ᶠ i in atTop, P n i) :
+    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ i n : ℕ, n ≤ i → P n (f i) :=
+  exists_strictMono_forall_le_of_eventually hP
+
 end CheegerGromovCompactness
 end DifferentialGeometry

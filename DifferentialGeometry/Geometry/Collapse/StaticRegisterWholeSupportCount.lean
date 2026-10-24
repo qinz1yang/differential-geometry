@@ -22,23 +22,23 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem early_N_dominates_tcp01_CNT {N : ℕ} (hN : gafMultiplicity ≤ N) :
+theorem early_N_dominates_tcp01 {N : ℕ} (hN : gafMultiplicity ≤ N) :
     tcp01SupportBound + 1 ≤ N := by
-  rw [tcp01SupportBound_add_one_CNT]
+  rw [tcp01SupportBound_add_one]
   exact hN
 
-theorem PartialClosedThresholdValidityV4.tcp01SupportBound_lt_N_CNT {K : ℕ} {A : ℝ → ℝ}
+theorem PartialClosedThresholdValidityV4.tcp01SupportBound_lt_N {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedThresholdsV4 D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T) :
+    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T) :
     tcp01SupportBound + 1 ≤ D.N :=
-  early_N_dominates_tcp01_CNT hv.N_ge
+  early_N_dominates_tcp01 hv.N_ge
 
-theorem earlyDataSharedV4_N_eq_CNT (K : ℕ) : (earlyDataSharedV4 K).N = tcp01SupportBound + 1 :=
-  tcp01SupportBound_add_one_CNT.symm
+theorem earlyDataShared_N_eq (K : ℕ) : (earlyDataShared K).N = tcp01SupportBound + 1 :=
+  tcp01SupportBound_add_one.symm
 
-theorem lmax_of_below_CNT {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
-    (hTU : ClosedStrategyBelowV4 T (partialRowsStrategyV4 D)) (R : ClosedRegisterV4 D T) :
+theorem lmax_of_below {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+    (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D)) (R : ClosedStaticRegister D T) :
     4 * (10 + 2 * (2000000 * R.later.excl.Δ) + R.later.excl.Δ / 3) < R.later.Lmax := by
   have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
   simp only [partialRowsStrategyV4, max_lt_iff] at hLU
@@ -49,7 +49,7 @@ local instance instMetricNC14R_CNT {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -58,7 +58,7 @@ local instance instChartedNC14R_CNT {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -67,17 +67,17 @@ local instance instMetricCC14R_CNT {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem wholeSupportCounts_of_below_CNT {D : ClosedEarlyData} (hN : gafMultiplicity ≤ D.N)
-    {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (partialRowsStrategyV4 D))
-    (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem wholeSupportCounts_of_below {D : ClosedEarlyData} (hN : gafMultiplicity ≤ D.N)
+    {T : ClosedStaticThresholds D} (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D))
+    (R : ClosedStaticRegister D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
@@ -99,7 +99,7 @@ theorem wholeSupportCounts_of_below_CNT {D : ClosedEarlyData} (hN : gafMultiplic
         (P.slim.centres ∩ {j | x ∈ tsupport (P.slim.cutoff j)}).ncard +
         (P.edge.centres ∩ {j | x ∈ tsupport (P.edge.cutoff j)}).ncard ≤ tcp01SupportBound) := by
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
-    ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ_VAL6).le
+    ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ).le
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -110,13 +110,13 @@ theorem wholeSupportCounts_of_below_CNT {D : ClosedEarlyData} (hN : gafMultiplic
     unfold closedLongLength at h
     linarith
   have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
-  have hL := (lmax_of_below_CNT hTU R).le
-  have hNT := early_N_dominates_tcp01_CNT hN
+  have hL := (lmax_of_below hTU R).le
+  have hNT := early_N_dominates_tcp01 hN
   refine ⟨hNT, fun i => ?_, fun i => ?_, fun i => ?_, fun x => ?_⟩
-  · obtain ⟨h3, hz⟩ := tcp01_support_count_C14 P hΛ0 hΔ1 hLΛ hL he40 hT1600 i
+  · obtain ⟨h3, hz⟩ := support_count_family P hΛ0 hΔ1 hLΛ hL he40 hT1600 i
     exact ⟨h3, hz, by omega⟩
-  · exact P.toLocalChartFamilyQ.egp02_whole_count_CNT hΛ0 hΔ1 hLΛ hL i
-  · exact P.toLocalChartFamilyQ.sgp01_whole_count_CNT hΛ0 hΔ1 hLΛ hL i
-  · exact P.toLocalChartFamilyQ.lpa06_pointwise_le_CNT hΛ0 hΔ1 hLΛ hL x
+  · exact P.toLocalChartFamilyQ.whole_count hΛ0 hΔ1 hLΛ hL i
+  · exact P.toLocalChartFamilyQ.slim_support_count hΛ0 hΔ1 hLΛ hL i
+  · exact P.toLocalChartFamilyQ.pointwise_le hΛ0 hΔ1 hLΛ hL x
 
 end DifferentialGeometry.Geometry.Collapse

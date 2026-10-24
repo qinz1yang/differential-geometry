@@ -14,7 +14,7 @@ open scoped Real
 
 namespace DifferentialGeometry.Topology
 
-theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem arc_point_classification_core {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {s : ℝ → H} {B O : Set H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O)
     {γ : ℝ → H} (hγi : InjOn γ (Icc 0 1)) (hγc : ContinuousOn γ (Icc 0 1))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) (hs0 : s 0 = γ t₀)
@@ -119,8 +119,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
     linarith
   refine ⟨N' ∩ O ∩ Metric.ball (γ t₀) ρ, θ, (hN'.inter hO).inter Metric.isOpen_ball,
     ⟨⟨by rw [← hs0]; exact h0r, hy₀.2⟩, Metric.mem_ball_self hρ⟩, hθ, le_rfl, hiso, ?_, ?_⟩
-  ·
-    rintro z ⟨hzB, hzV⟩
+  · rintro z ⟨hzB, hzV⟩
     obtain ⟨⟨hzN', hzO⟩, hzball⟩ := hzV
     have hzr : z ∈ range s := by
       rw [hsr]
@@ -168,8 +167,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
           Or.inr ⟨hlt, hℓ⟩⟩)
       · have ht1 : t₀ = 1 := hb1 (le_antisymm hab.2 (not_lt.mp hbt)).symm
         exact Or.inr (Or.inr ⟨hoffR x hx0 hbt hsV, Or.inr ⟨ht1, hℓ⟩⟩)
-  ·
-    intro hend N hN hyN
+  · intro hend N hN hyN
     have hG : IsOpen (s ⁻¹' (N ∩ (N' ∩ O ∩ Metric.ball (γ t₀) ρ))) :=
       (hN.inter (((hN'.inter hO).inter Metric.isOpen_ball))).preimage hs.continuous
     have hγN' : γ t₀ ∈ N' := by
@@ -187,8 +185,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
       rw [hsr] at this
       exact this.1
     rcases hend with h0 | h1
-    ·
-      have hat : ¬ a < t₀ := by
+    · have hat : ¬ a < t₀ := by
         rintro hlt
         have := (hJ haJ).1
         linarith
@@ -199,8 +196,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
         rw [hxdef, abs_div, abs_neg, abs_of_pos hmin, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
         linarith [min_le_left ε r]
       exact ⟨s x, ⟨hsB x, (hxε x hxabs).1⟩, hoffL x hxneg hat (hxε x hxabs).2⟩
-    ·
-      have hbt : ¬ t₀ < b := by
+    · have hbt : ¬ t₀ < b := by
         rintro hlt
         have := (hJ hbJ).2
         linarith
@@ -212,7 +208,7 @@ theorem arc_point_classification_core_BG4 {H : Type*} [NormedAddCommGroup H] [No
         linarith [min_le_left ε r]
       exact ⟨s x, ⟨hsB x, (hxε x hxabs).1⟩, hoffR x hxpos hbt (hxε x hxabs).2⟩
 
-theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem arc_point_classification {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {s : ℝ → H} {B O : Set H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O)
     {γ : ℝ → H} (hγi : InjOn γ (Icc 0 1)) (hγc : ContinuousOn γ (Icc 0 1))
     (hγB : γ '' Icc 0 1 ⊆ B) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) (hs0 : s 0 = γ t₀) {w : H}
@@ -309,7 +305,7 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
     · rw [hb, min_eq_right h1] at h
       linarith
   rcases hcc.strictMonoOn_of_injOn_Icc' (hab.1.trans hab.2) hci with hmono | hanti
-  · obtain ⟨V, δ, hV, hy, hδ, hδθ, hiso, hcls, hend⟩ := arc_point_classification_core_BG4 hs hO hsr
+  · obtain ⟨V, δ, hV, hy, hδ, hδθ, hiso, hcls, hend⟩ := arc_point_classification_core hs hO hsr
       hγi
       hγc ht₀ hs0 hab hJ (by linarith : 0 < δ₁ / 2) hcov hcc hmono
       (fun t ht => hsc₁ t (hJ ht) (hJδ t ht)) hc0 ha0 hb1 hη hpos hneg
@@ -318,7 +314,7 @@ theorem arc_point_classification_BG4 {H : Type*} [NormedAddCommGroup H] [NormedS
     have hsr' : range (fun x : ℝ => s (-x)) = B ∩ O := by
       rw [← hsr]
       exact Function.Surjective.range_comp (g := s) neg_surjective
-    obtain ⟨V, δ, hV, hy, hδ, hδθ, hiso, hcls, hend⟩ := arc_point_classification_core_BG4
+    obtain ⟨V, δ, hV, hy, hδ, hδθ, hiso, hcls, hend⟩ := arc_point_classification_core
       (s := fun x : ℝ => s (-x)) (c := fun t => -c t) (ℓ := -ℓ) hs' hO hsr' hγi hγc ht₀
       (by simpa using hs0) hab hJ (by linarith : 0 < δ₁ / 2) hcov hcc.neg
       (fun x hx y hy hxy => neg_lt_neg (hanti hx hy hxy))

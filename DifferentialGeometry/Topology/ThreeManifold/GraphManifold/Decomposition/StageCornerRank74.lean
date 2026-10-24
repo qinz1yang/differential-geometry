@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem rimPoint_data_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
+theorem rimPoint_data {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {G : JunctionRimFacts74 A D R}
     (e : R.edge.EdgeEnd) (p : R.circle.domain) (hp : R.circle.proj p = G.rimBase e.1) :
     ∃ x : R.edge.source, (x : W.Carrier) = p ∧ R.edge.proj x = e.1 ∧
@@ -26,7 +26,7 @@ theorem rimPoint_data_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74
   obtain ⟨x, ⟨hx1, hx2⟩, hxp⟩ := hfib
   exact ⟨x, hxp, hx1, hx2⟩
 
-theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
+theorem cornerRank_surjective {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R} {G : JunctionRimFacts74 A D R}
     (e : R.edge.EdgeEnd) (p : R.circle.domain) (hp : R.circle.proj p = G.rimBase e.1)
     (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base) (heU : e.1 ∈ U)
@@ -38,7 +38,7 @@ theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCut
       (fun z : R.circle.domain =>
         (R.cornerT z, R.slimPieces.residualFn (F.horizontal e) z)) p) := by
   classical
-  obtain ⟨x₀, hx₀p, hx₀e, hx₀h⟩ := rimPoint_data_JN74 (G := G) e p hp
+  obtain ⟨x₀, hx₀p, hx₀e, hx₀h⟩ := rimPoint_data (G := G) e p hp
   let T : W.Carrier → ℝ := fun z =>
     if hz : z ∈ R.edge.source then R.edge.height ⟨z, hz⟩ - R.edge.level else 0
   let q : W.Carrier → R.edge.Base := fun z =>
@@ -84,7 +84,7 @@ theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCut
   have e2 : mfderiv W.model 𝓘(ℝ, ℝ) T (x₀ : W.Carrier) =
       mfderiv W.model 𝓘(ℝ, ℝ) R.edge.height x₀ := by
     have := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.edge.source x₀
-    rw [hTfun, mfderiv_sub_const_JN74] at this
+    rw [hTfun, mfderiv_sub_const] at this
     exact this.symm
   have hrank : Surjective fun v : TangentSpace W.model (x₀ : W.Carrier) =>
       (mfderiv W.model (𝓡 1) q (x₀ : W.Carrier) v,
@@ -94,7 +94,7 @@ theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCut
     refine ⟨v, ?_⟩
     rw [← hv]
     exact Prod.ext (congrArg (fun L => L v) e1) (congrArg (fun L => L v) e2)
-  have hsurj := surjective_mfderiv_pair_JN74 (I := W.model) (IB := 𝓡 1) hqd hTd hbd hbne hr hrank
+  have hsurj := surjective_mfderiv_pair (I := W.model) (IB := 𝓡 1) hqd hTd hbd hbne hr hrank
   have hrest := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ × ℝ))
     (fun z : W.Carrier => (T z, R.slimPieces.residualFn (F.horizontal e) z))
     R.circle.domain p
@@ -105,7 +105,7 @@ theorem cornerRank_surjective_JN74 {A : SmoothStageGeometry74 W E} {D : StageCut
   rw [hpx] at hsurj
   exact hsurj
 
-theorem exists_cornerRank_descended_JN74 {A : SmoothStageGeometry74 W E}
+theorem exists_cornerRank_descended {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (e : R.edge.EdgeEnd)
     (hfib : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1)
@@ -134,7 +134,7 @@ theorem exists_cornerRank_descended_JN74 {A : SmoothStageGeometry74 W E}
       x ∈ N p hp := fun x => by simp only [nb, mem_iUnion]
   have hnb_open : IsOpen nb :=
     isOpen_iUnion fun p => isOpen_iUnion fun hp => hNo p hp
-  have hrank := cornerRank_surjective_JN74 (F := F) (G := G) e p₀ hp₀ b U heU hb hbreg
+  have hrank := cornerRank_surjective (F := F) (G := G) e p₀ hp₀ b U heU hb hbreg
     (N p₀ hp₀) (hNo p₀ hp₀) (hpN p₀ hp₀) (hNeq p₀ hp₀)
   let K : CornerRank74 F G e :=
     { point := p₀
@@ -158,7 +158,7 @@ theorem exists_cornerRank_descended_JN74 {A : SmoothStageGeometry74 W E}
         obtain ⟨p, hp, hxp⟩ := (hmem x).1 hx
         exact hNeq p hp x hxp }
 
-theorem exists_cornerCutFacts_JN74 {A : SmoothStageGeometry74 W E}
+theorem exists_cornerCutFacts {A : SmoothStageGeometry74 W E}
     {D : StageCutChoice74 A} {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R}
     {G : JunctionRimFacts74 A D R} (hdesc : ∀ e, CornerDescent74 F G e)
     (hrank : ∀ e, ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K)) :
@@ -166,4 +166,4 @@ theorem exists_cornerCutFacts_JN74 {A : SmoothStageGeometry74 W E}
   choose K hK using hrank
   exact ⟨⟨hdesc, K, fun e => (hK e).some⟩⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

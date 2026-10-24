@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessPerturbation
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private local instance endpointPerturbationFlowC1 : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
+theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     {S₀ : SolutionOn (I := I3) (M := M) D} (hS₀ : IsSolutionOn S₀)
     {S : ℕ → SolutionOn (I := I3) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ x t)

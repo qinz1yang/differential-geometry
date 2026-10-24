@@ -235,8 +235,66 @@ theorem hasDerivAt_densityOnEuclid
       ((1 / 2) * traceTimeDerivMetric (I := I) G.metric t
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
           densityOnEuclid (G.metric t) α z) t := by
-  exact hasDerivAt_chartDensity_of_chartGram_contMDiffOn D.regular_isOpen
-    (hG.chartGramMatrix_contDiffOn Subset.rfl) ht α (chartInverse_mem_baseSet α hz)
+  let x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm z)
+  have hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartInverse_mem_baseSet α hz
+  obtain ⟨g', hg', hgeq⟩ := exists_metricFamilyRegularAt_eventuallyEq
+    D.regular_isOpen ht (hG.chartGramMatrix_contDiffOn (J := D.regular) Subset.rfl)
+  have hEntry (i j : Fin (Module.finrank ℝ E)) :
+      HasDerivAt (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j)
+        (deriv (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) t) t := by
+    have h' := hg'.hasDerivAt_chartGramMatrix α i j hx t
+    have heqfun : (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) =ᶠ[𝓝 t]
+        (fun s => chartGramMatrixFamily (I := I) g' α x s i j) := by
+      filter_upwards [hgeq] with s hs
+      simp only [chartGramMatrixFamily, hs]
+    exact (h'.congr_of_eventuallyEq heqfun).congr_deriv heqfun.deriv_eq.symm
+  have hderiv_eq (i j : Fin (Module.finrank ℝ E)) :
+      deriv (fun s => chartGramMatrixFamily (I := I) g' α x s i j) t =
+        deriv (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) t := by
+    have heqfun : (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) =ᶠ[𝓝 t]
+        (fun s => chartGramMatrixFamily (I := I) g' α x s i j) := by
+      filter_upwards [hgeq] with s hs
+      simp only [chartGramMatrixFamily, hs]
+    exact heqfun.deriv_eq.symm
+  have htrace : traceTimeDerivMetric (I := I) G.metric t x =
+      Matrix.trace ((chartGramMatrixFamily (I := I) G.metric α x t)⁻¹ *
+        (Matrix.of fun i j =>
+          deriv (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) t)) := by
+    rw [traceTimeDerivMetric_eq_of_eventuallyEq hgeq.symm x,
+      traceTimeDerivMetric_eq_trace_chartGramMatrix hg' α hx]
+    change Matrix.trace
+        ((chartGramMatrix (I := I) (g' t) α x)⁻¹ *
+          (Matrix.of fun i j =>
+            deriv (fun s => chartGramMatrix (I := I) (g' s) α x i j) t)) =
+      Matrix.trace
+        ((chartGramMatrix (I := I) (G.metric t) α x)⁻¹ *
+          (Matrix.of fun i j =>
+            deriv (fun s => chartGramMatrix (I := I) (G.metric s) α x i j) t))
+    have hA : chartGramMatrix (I := I) (g' t) α x =
+        chartGramMatrix (I := I) (G.metric t) α x := by
+      rw [hgeq.eq_of_nhds]
+    have hB : (Matrix.of fun i j =>
+        deriv (fun s => chartGramMatrix (I := I) (g' s) α x i j) t) =
+        Matrix.of fun i j =>
+          deriv (fun s => chartGramMatrix (I := I) (G.metric s) α x i j) t := by
+      ext i j
+      simpa only [chartGramMatrixFamily, Matrix.of_apply] using hderiv_eq i j
+    rw [hA, hB]
+  have hpos : 0 < (chartGramMatrixFamily (I := I) G.metric α x t).det := by
+    simpa only [chartGramMatrixFamily_apply] using
+      chartGramMatrix_det_pos (I := I) (G.metric t) α hx
+  have h := hasDerivAt_chartDensityFamily_eq_half_trace_inv_mul
+    (g_fam := G.metric) (x₀ := α) (t := t) (x := x) hx
+    (Matrix.of fun i j =>
+      deriv (fun s => chartGramMatrixFamily (I := I) G.metric α x s i j) t)
+    hEntry
+  change HasDerivAt (fun s => chartDensityFamily (I := I) G.metric α x s)
+    ((1 / 2) * traceTimeDerivMetric (I := I) G.metric t x *
+      chartDensityFamily (I := I) G.metric α x t) t
+  exact h.congr_deriv (by
+    rw [htrace]
+    simp only [chartGramMatrixFamily_apply, chartDensityFamily_apply, chartDensity])
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem densityOnEuclid_family_fderiv_time_eq

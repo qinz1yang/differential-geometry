@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
+import DifferentialGeometry.Analysis.ODE.Riccati
 
 set_option autoImplicit false
 noncomputable section
@@ -15,26 +16,16 @@ universe u
 private theorem scalar_le_of_inv_max_bound
     {q Qend Qcap R Rlast L : ℝ} (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend ≤ Qcap)
     (hlast : Rlast ≤ Qend) (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ L)
-    (hbudget : L ≤ Qend⁻¹ - Qcap⁻¹) : R ≤ Qcap := by
-  have hend : 0 < Qend := hq.trans_le hqend
-  have hcap : 0 < Qcap := hend.trans_le hendcap
-  have hinv : Qend⁻¹ ≤ (max q Rlast)⁻¹ :=
-    inv_anti₀ (hq.trans_le (le_max_left _ _)) (max_le hqend hlast)
-  have hlo : Qcap⁻¹ ≤ (max q R)⁻¹ := by linarith [(abs_le.mp hrec).1]
-  exact (le_max_right _ _).trans
-    ((inv_le_inv₀ hcap (hq.trans_le (le_max_left _ _))).mp hlo)
+    (hbudget : L ≤ Qend⁻¹ - Qcap⁻¹) : R ≤ Qcap :=
+  DifferentialGeometry.Analysis.le_of_abs_inv_max_sub_inv_max_le
+    hq hqend hendcap hlast hrec hbudget
 
 private theorem scalar_lt_of_inv_max_bound
     {q Qend Qcap R Rlast L : ℝ} (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend ≤ Qcap)
     (hlast : Rlast ≤ Qend) (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ L)
-    (hbudget : L < Qend⁻¹ - Qcap⁻¹) : R < Qcap := by
-  have hend : 0 < Qend := hq.trans_le hqend
-  have hcap : 0 < Qcap := hend.trans_le hendcap
-  have hinv : Qend⁻¹ ≤ (max q Rlast)⁻¹ :=
-    inv_anti₀ (hq.trans_le (le_max_left _ _)) (max_le hqend hlast)
-  have hlo : Qcap⁻¹ < (max q R)⁻¹ := by linarith [(abs_le.mp hrec).1]
-  exact (le_max_right _ _).trans_lt
-    ((inv_lt_inv₀ hcap (hq.trans_le (le_max_left _ _))).mp hlo)
+    (hbudget : L < Qend⁻¹ - Qcap⁻¹) : R < Qcap :=
+  DifferentialGeometry.Analysis.lt_of_abs_inv_max_sub_inv_max_lt
+    hq hqend hendcap hlast hrec hbudget
 
 private theorem inv_max_initial_sub_terminal_le
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -326,8 +317,8 @@ private theorem scalar_lt_two_of_inv_max_time_window_bound
         _ < (6 * (C : ℝ)) * θ :=
           mul_lt_mul_of_pos_left hdtQ (mul_pos (by norm_num) hCpos)
         _ ≤ 1 := hbudget
-  exact scalar_lt_of_inv_max_bound hq (by linarith only [hqQ, hQ])
-    (by linarith only [hQ]) hscalar hrec hsmall
+  exact DifferentialGeometry.Analysis.lt_of_abs_inv_max_sub_inv_max_lt hq
+    (by linarith only [hqQ, hQ]) (by linarith only [hQ]) hscalar hrec hsmall
 
 private theorem cap_scale_age_bounds_of_scalar_lt_two
     {Q θ dt scale R : ℝ} (hQ : 0 < Q) (hθsmall : θ ≤ 1 / 4)

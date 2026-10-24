@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvatureWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -91,7 +92,7 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-theorem exists_parabolically_controlled_incoming_terminal_ball_window_P6WA
+theorem exists_parabolically_controlled_incoming_terminal_ball_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x r))
@@ -153,7 +154,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_P6WA
   intro K
   have hcs' : c < s := by nlinarith [pow_pos hρ 2]
   obtain ⟨hrange, gflow, hslabs, hlast, hterminal, hsol, hRm⟩ :=
-    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA first last hle G L
+    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window first last hle G L
       hinit K U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs' htime
   obtain ⟨p, hp, hcompact'⟩ := H.exists_incomingFootprint_point_isCompact_terminal_closedBall
     first last hle G L x hr hcompact hrange (gflow s) hterminal
@@ -201,7 +202,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_P6WA
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
-theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA
+theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
@@ -276,7 +277,7 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_wi
     rwa [heq]
   have hwindow : (α / Real.sqrt Q) ^ 2 ≤ s - (s - θ / Q) := by
     simpa only [sub_sub_cancel] using (hchoice Q hQ).1
-  exact H.exists_parabolically_controlled_incoming_terminal_ball_window_P6WA first last hle G L
+  exact H.exists_parabolically_controlled_incoming_terminal_ball_window first last hle G L
     hinit x hr hcompact U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs
     htime' hrho hradius hwindow (hchoice Q hQ).2
 

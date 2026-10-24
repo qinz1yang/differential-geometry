@@ -1,5 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Interior
+import DifferentialGeometry.Geometry.Bundle.Section
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
 set_option autoImplicit false
 

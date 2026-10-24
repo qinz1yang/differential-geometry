@@ -12,13 +12,13 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem capScale_le_of_scalar_S44 {q ρ C₀ R : ℝ} (hlow : q / 4 ≤ R)
+theorem capScale_le_of_scalar {q ρ C₀ R : ℝ} (hlow : q / 4 ≤ R)
     (hZ0 : R ≤ C₀ / ρ ^ 2) : q ≤ 4 * C₀ / ρ ^ 2 := by
   have h : q / 4 ≤ C₀ / ρ ^ 2 := hlow.trans hZ0
   have : q ≤ 4 * (C₀ / ρ ^ 2) := by linarith
   simpa [mul_div_assoc] using this
 
-theorem curvatureDerivativeNorm_le_of_capJets_S44 {M : Type*} [TopologicalSpace M]
+theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (y : M) (k : ℕ) (q ρ C₀ Bk : ℝ)
     (hq : 0 < q) (hρ : 0 < ρ) (hC₀ : 0 < C₀) (hB : 0 ≤ Bk)
@@ -55,7 +55,7 @@ theorem curvatureDerivativeNorm_le_of_capJets_S44 {M : Type*} [TopologicalSpace 
     rw [mul_pow, Real.sq_sqrt hB]
   linarith
 
-theorem hptRight_of_capJets_S44 {M : Type*} [TopologicalSpace M]
+theorem hptRight_of_capJets {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (y : M) (q ρ C₀ : ℝ) (Bj : ℕ → ℝ)
     (hq : 0 < q) (hρ : 0 < ρ) (hC₀ : 0 < C₀) (hB : ∀ k, 0 ≤ Bj k)
@@ -63,7 +63,7 @@ theorem hptRight_of_capJets_S44 {M : Type*} [TopologicalSpace M]
     (hlow : q / 4 ≤ metricScalarAt g y) (hZ0 : metricScalarAt g y ≤ C₀ / ρ ^ 2) :
     ∀ k : ℕ, curvatureDerivativeNorm g k y ≤
       (Real.sqrt (Bj k) * (2 * Real.sqrt C₀) ^ (k + 2)) * (ρ ^ (k + 2))⁻¹ := fun k =>
-  curvatureDerivativeNorm_le_of_capJets_S44 g y k q ρ C₀ (Bj k) hq hρ hC₀ (hB k) (hjets k)
-    (capScale_le_of_scalar_S44 hlow hZ0)
+  curvatureDerivativeNorm_le_of_capJets g y k q ρ C₀ (Bj k) hq hρ hC₀ (hB k) (hjets k)
+    (capScale_le_of_scalar hlow hZ0)
 
 end DifferentialGeometry.RicciFlow.LongTime

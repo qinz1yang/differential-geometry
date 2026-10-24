@@ -24,8 +24,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,122 +37,122 @@ namespace BoundaryGaf02ChainE
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
-    (hp : C.toChain.stageMap 1 p ∈ ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j)
+theorem edge_loc (j : S.EdgeIdx) {p : W.Carrier}
+    (hp : C.toChain.stageMap 1 p ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
       (S.rho j.1) Δ) (hT : C.toChain.heightRatio p ≤ 4 * Δ) :
     ∃ q : W.pieceInterior ⊤, q.val = p ∧
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1) ∧
-      |S.edgeEta_BIF j.1 q| < 401 / 100 * Δ ∧ S.edgeHeightRaw q < 401 / 100 * Δ := by
+      |S.edgeEta j.1 q| < 401 / 100 * Δ ∧ S.edgeHeightRaw q < 401 / 100 * Δ := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
-  have hm : S.edgeMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p)) =
-      S.edgeMarker_BAUGD j (C.toChain.E p) :=
-    marker_stageProj_own_BBP (Sum.inr (Sum.inr j)) (C.toChain.E p)
-  have hk : S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p)) =
-      S.edgeKappa_BBP j (C.toChain.E p) := edgeKappa_stageProj_BBP j _
-  have hy : C.toChain.E p ∈ ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j)
+  have hm : S.edgeMarker j ((actualSlots S).stageProj 1 (C.toChain.E p)) =
+      S.edgeMarker j (C.toChain.E p) :=
+    marker_stageProj_own (Sum.inr (Sum.inr j)) (C.toChain.E p)
+  have hk : S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E p)) =
+      S.edgeKappa j (C.toChain.E p) := edgeKappa_stageProj j _
+  have hy : C.toChain.E p ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
       (S.rho j.1) Δ := by
     obtain ⟨h1, h2⟩ := hp
-    change 9 / 10 * S.rho j.1 < S.edgeMarker_BAUGD j
-      ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p)) at h1
-    change S.rho j.1 * ‖S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p))‖ <
-      39 / 10 * Δ * S.edgeMarker_BAUGD j
-        ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p)) at h2
+    change 9 / 10 * S.rho j.1 < S.edgeMarker j
+      ((actualSlots S).stageProj 1 (C.toChain.E p)) at h1
+    change S.rho j.1 * ‖S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E p))‖ <
+      39 / 10 * Δ * S.edgeMarker j
+        ((actualSlots S).stageProj 1 (C.toChain.E p)) at h2
     constructor
     · simpa only [hm] using h1
     · simpa only [hm, hk] using h2
-  have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inr j)) p :=
-    C.final_marker_pos_BBP (Sum.inr (Sum.inr j)) hy.1
-  have herr := C.final_err_le_BBP (Sum.inr (Sum.inr j)) hζ
-  obtain ⟨q, rfl⟩ := S.interior_of_markerCutoffW_pos_BAUGD (Sum.inr (Sum.inr j)) hζ
-  have hζ' : 0 < S.edgeCutoffW_BAUGP2 j q.val := hζ
+  have hζ : 0 < S.markerCutoffW (Sum.inr (Sum.inr j)) p :=
+    C.marker_pos (Sum.inr (Sum.inr j)) hy.1
+  have herr := C.err_le (Sum.inr (Sum.inr j)) hζ
+  obtain ⟨q, rfl⟩ := S.interior_of_markerCutoffW_pos (Sum.inr (Sum.inr j)) hζ
+  have hζ' : 0 < S.edgeCutoffW j q.val := hζ
   have hR := S.rho_pos j.1
-  have hzk : ‖S.edgeKappa_BBP j (S.boundaryOriginalMap q.val)‖ =
-      S.edgeCutoffW_BAUGP2 j q.val * |S.edgeEta_BIF j.1 q| := by
-    rw [S.edgeKappa_boundaryOriginalMap_BBP j q, Real.norm_eq_abs, abs_mul, abs_of_pos hζ']
-  have hzv : S.edgeMarker_BAUGD j (S.boundaryOriginalMap q.val) =
-      S.rho j.1 * S.edgeCutoffW_BAUGP2 j q.val :=
-    (S.edgeBlock_boundaryOriginalMap_BAUGP2 j q.val).2
-  have hv1 : ‖(S.edgeMarker_BAUGD j :
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+  have hzk : ‖S.edgeKappa j (S.boundaryOriginalMap q.val)‖ =
+      S.edgeCutoffW j q.val * |S.edgeEta j.1 q| := by
+    rw [S.edgeKappa_boundaryOriginalMap j q, Real.norm_eq_abs, abs_mul, abs_of_pos hζ']
+  have hzv : S.edgeMarker j (S.boundaryOriginalMap q.val) =
+      S.rho j.1 * S.edgeCutoffW j q.val :=
+    (S.edgeBlock_boundaryOriginalMap j q.val).2
+  have hv1 : ‖(S.edgeMarker j :
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
-  obtain ⟨hζ97, ha⟩ := loc_of_piece_BBP hR hΔ1 (S.norm_edgeKappa_le_BBP j) hv1 herr hzv hzk hy
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ :=
+  obtain ⟨hζ97, ha⟩ := loc_of_piece hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hy
+  have hη8 : |S.edgeEta j.1 q| < 8 * Δ :=
     ha.trans_le (mul_le_mul_of_nonneg_right (by norm_num : (401 / 100 : ℝ) ≤ 8) hΔ.le)
   have hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1 := by
     let _ := inducedMetricSpace S.completion.metric
     let _ := S.completion.complete
-    have hpos : 0 < S.family.edgeB.cutoff_BAUGA j.1 q := by
-      rw [← S.edgeCutoffW_val_BAUGP2]; exact hζ'
-    obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hpos.ne'
+    have hpos : 0 < S.family.edgeB.cutoff j.1 q := by
+      rw [← S.edgeCutoffW_val]; exact hζ'
+    obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero hΔ hpos.ne'
     have hh := (inv_mul_lt_iff₀ hR).mp hball
     simpa only [mul_comm] using hh
-  exact ⟨q, rfl, hd, ha, C.edge_height_loc_BBP j hd hη8 hζ97 hT⟩
+  exact ⟨q, rfl, hd, ha, C.edge_height_loc j hd hη8 hζ97 hT⟩
 
 include C in
-theorem edge_orig_piece_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
+theorem edge_orig_piece (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
-    (hη : |S.edgeEta_BIF j.1 q| ≤ 7 / 2 * Δ) (hh : S.edgeHeightRaw q ≤ 7 * Δ) :
-    C.toChain.stageMap 1 q.val ∈ ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j)
+    (hη : |S.edgeEta j.1 q| ≤ 7 / 2 * Δ) (hh : S.edgeHeightRaw q ≤ 7 * Δ) :
+    C.toChain.stageMap 1 q.val ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
       (S.rho j.1) Δ := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
-  have hone : S.edgeCutoffW_BAUGP2 j q.val = 1 :=
-    S.markerCutoffW_eq_one_of_core7_BAUGD hΔ (Sum.inr (Sum.inr j))
+  have hone : S.edgeCutoffW j q.val = 1 :=
+    S.markerCutoffW_eq_one_of_core7 hΔ (Sum.inr (Sum.inr j))
       ⟨hq, by nlinarith only [hη, hΔ], hh⟩
-  have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inr j)) q.val := by
-    change 0 < S.edgeCutoffW_BAUGP2 j q.val
+  have hζ : 0 < S.markerCutoffW (Sum.inr (Sum.inr j)) q.val := by
+    change 0 < S.edgeCutoffW j q.val
     rw [hone]; exact one_pos
-  have herr := C.final_err_le_BBP (Sum.inr (Sum.inr j)) hζ
+  have herr := C.err_le (Sum.inr (Sum.inr j)) hζ
   have hR := S.rho_pos j.1
-  have hzk : ‖S.edgeKappa_BBP j (S.boundaryOriginalMap q.val)‖ =
-      1 * |S.edgeEta_BIF j.1 q| := by
-    rw [S.edgeKappa_boundaryOriginalMap_BBP j q, hone, one_mul, Real.norm_eq_abs, one_mul]
-  have hzv : S.edgeMarker_BAUGD j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
-    rw [(S.edgeBlock_boundaryOriginalMap_BAUGP2 j q.val).2, hone]
-  have hv1 : ‖(S.edgeMarker_BAUGD j :
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+  have hzk : ‖S.edgeKappa j (S.boundaryOriginalMap q.val)‖ =
+      1 * |S.edgeEta j.1 q| := by
+    rw [S.edgeKappa_boundaryOriginalMap j q, hone, one_mul, Real.norm_eq_abs, one_mul]
+  have hzv : S.edgeMarker j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
+    rw [(S.edgeBlock_boundaryOriginalMap j q.val).2, hone]
+  have hv1 : ‖(S.edgeMarker j :
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
-  have hy := piece_of_orig_BBP hR hΔ1 (S.norm_edgeKappa_le_BBP j) hv1 herr hzv hzk hη
+  have hy := piece_of_orig hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hη
   obtain ⟨h1, h2⟩ := hy
-  have hm : S.edgeMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E q.val)) =
-      S.edgeMarker_BAUGD j (C.toChain.E q.val) :=
-    marker_stageProj_own_BBP (Sum.inr (Sum.inr j)) (C.toChain.E q.val)
-  have hk : S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E q.val)) =
-      S.edgeKappa_BBP j (C.toChain.E q.val) := edgeKappa_stageProj_BBP j _
-  change 9 / 10 * S.rho j.1 < S.edgeMarker_BAUGD j
-      ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E q.val)) ∧
-    S.rho j.1 * ‖S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E q.val))‖ <
-      39 / 10 * Δ * S.edgeMarker_BAUGD j
-        ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E q.val))
+  have hm : S.edgeMarker j ((actualSlots S).stageProj 1 (C.toChain.E q.val)) =
+      S.edgeMarker j (C.toChain.E q.val) :=
+    marker_stageProj_own (Sum.inr (Sum.inr j)) (C.toChain.E q.val)
+  have hk : S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E q.val)) =
+      S.edgeKappa j (C.toChain.E q.val) := edgeKappa_stageProj j _
+  change 9 / 10 * S.rho j.1 < S.edgeMarker j
+      ((actualSlots S).stageProj 1 (C.toChain.E q.val)) ∧
+    S.rho j.1 * ‖S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E q.val))‖ <
+      39 / 10 * Δ * S.edgeMarker j
+        ((actualSlots S).stageProj 1 (C.toChain.E q.val))
   rw [hm, hk]
   exact ⟨h1, h2⟩
 
 include C in
-theorem edge_orig_height_BBP {q : W.pieceInterior ⊤}
+theorem edge_orig_height {q : W.pieceInterior ⊤}
     (hh : S.edgeHeightRaw q ≤ 7 / 2 * Δ) : C.toChain.heightRatio q.val < 4 * Δ := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
   have hρq := S.rho_pos q.val
   have hc0 : c 0 ≤ 1 / 512 := C.toChain.numbers.2.2.1
-  have hc2 := C.c_two_le_BBP
-  obtain ⟨-, hsd, hspos⟩ := C.scale_pos_BAUGD q.val
+  have hc2 := C.c_two_le
+  obtain ⟨-, hsd, hspos⟩ := C.scale_pos q.val
   have hsρ : (1 - c 0) * S.rho q.val < C.toChain.scale q.val := by
     have := (abs_lt.mp hsd).1
     linarith only [this]
-  have hAF := C.stage_error_lt_BAUGD 2 q.val
-  have hAerr : |C.toChain.height q.val - S.heightCoord_BIF (S.boundaryOriginalMap q.val)| <
+  have hAF := C.stage_error_lt 2 q.val
+  have hAerr : |C.toChain.height q.val - S.heightCoord (S.boundaryOriginalMap q.val)| <
       c 2 * S.rho q.val := by
-    have h1 := S.abs_heightFun_le_BAUGD (C.toChain.E q.val - S.boundaryOriginalMap q.val)
+    have h1 := S.abs_heightFun_le (C.toChain.E q.val - S.boundaryOriginalMap q.val)
     rw [map_sub] at h1
     exact h1.trans_lt hAF
   have hA := (abs_lt.mp hAerr).2
-  have hAP := S.heightCoord_boundaryOriginalMap_le_BAUGD q
-  have hF : S.edgeSmoothing_BAUGD q ≤ 7 / 2 * Δ * S.rho q.val := by
+  have hAP := S.heightCoord_boundaryOriginalMap_le q
+  have hF : S.edgeSmoothing q ≤ 7 / 2 * Δ * S.rho q.val := by
     have h := hh
-    rw [S.edgeHeightRaw_eq_BAUGD, div_le_iff₀ hρq] at h
+    rw [S.edgeHeightRaw_eq, div_le_iff₀ hρq] at h
     exact h
   have h1 : c 2 * S.rho q.val ≤ 1 / 512 * S.rho q.val :=
     mul_le_mul_of_nonneg_right hc2 hρq.le

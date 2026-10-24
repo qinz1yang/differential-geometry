@@ -12,12 +12,12 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducerThresholds_BSTD1)
-    (χ : BoundaryChainThresholds_BSTD2) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
+theorem exists_boundaryEarlyOverX_staged_layer_three (Θ : BoundaryProducerThresholds)
+    (χ : BoundaryChainThresholds) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
     (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverX_BSTD2 Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : C14PreFinal,
-      Rq.toC14.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
-        E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
+    ∃ E : BoundaryEarlyOverX Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : C14Pre,
+      Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+        E.toBoundaryEarlyParams = P.toBdryParams := by
   let t : C14Tol :=
     { γT := 1
       θs := 1 / 2
@@ -38,31 +38,31 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
       e₁_pos := one_pos
       C₁_pos := one_pos }
   obtain ⟨E, hEϑ, -, -, -, P, -, hM', h3, hEP⟩ :=
-    exists_boundaryEarlyOver_staged_BSTD2 Θ t (fun _ => θ₀)
+    exists_boundaryEarlyOver_staged Θ t (fun _ => θ₀)
       (fun _ => hθ₀) 0 le_rfl 1 le_rfl (tcp01SupportBound + 1) le_rfl
-      ((chiRequests_BSTD2 χ).inf Rq)
+      ((chiRequests χ).inf Rq)
   rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (chiRequests_BSTD2 χ).toC14.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toC14.Meets P := C14StagedRequests.Meets.inf_right hM'
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γ) hEP
-  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.βc) hEP
-  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γc) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.μ) hEP
-  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Λ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β) hEP
-  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.ζ) hEP
-  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.cap) hEP
-  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.T) hEP
+  have hM : (chiRequests χ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
+  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams => q.βc) hEP
+  have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams => q.γc) hEP
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
+  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
+  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams => q.μ) hEP
+  have eΛ : E.Λ = P.Λ := congrArg (fun q : BoundaryEarlyParams => q.Λ) hEP
+  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams => q.b) hEP
+  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams => q.σs) hEP
+  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
+  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
+  have eζ : E.ζ = P.ζ := congrArg (fun q : BoundaryEarlyParams => q.ζ) hEP
+  have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams => q.cap) hEP
+  have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams => q.T) hEP
   have hΔ := P.Δ_gt6
   have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
-  have hC1 := egpGraphConst_pos_KC4
-  have hC2 := sgpGraphBound_pos_GAF8
+  have hC1 := edgeGraphBound_pos
+  have hC2 := slim_graph_bound_pos
   have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have he0 := χ.eg_pos 0
   have he1 := χ.eg_pos 1
@@ -80,8 +80,8 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
   have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
       (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
     hM.Λ_le
-  have hb : P.b ≤ min (bcf02Eta_BCF2K P.Δ)
-      (min (bcf02Sigma_BCF2K P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
+  have hb : P.b ≤ min (bcf02Eta P.Δ)
+      (min (bcf02Sigma P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
   have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
       (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
     hM.σs_le
@@ -127,7 +127,7 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
   have hϑ0 : E.ϑ 0 = θ₀ := congrFun hEϑ 0
   have hϑ1 : E.ϑ 1 = θ₀ := congrFun hEϑ 1
   have hϑ2 : E.ϑ 2 = θ₀ := congrFun hEϑ 2
-  refine ⟨{ toBoundaryEarlyOver_BSTD1 := E
+  refine ⟨{ toBoundaryEarlyOver := E
             γ_le_γ₀ := le_of_eq_of_le eγ hγ
             γc_le_γ₀ := le_of_eq_of_le eγc hγc
             βc_le_ηc := le_of_eq_of_le eβc hβc
@@ -143,7 +143,7 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
             μΔ_lt_eg := by
               rw [eμ, eΔ]
               have : 0 < χ.eg 1 / (20 * egpGraphConst) :=
-                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) egpGraphConst_pos_KC4)
+                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) edgeGraphBound_pos)
               linarith only [hμΔ3, this]
             Λ_lt_eg₀ := by
               rw [eΔ, eΛ]; exact hgraph _ _ _ hC0 he0 (hΛ.trans (min_le_left _ _))
@@ -178,7 +178,7 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
               rw [evs]
               have h := hvs.trans ((min_le_right _ _).trans (min_le_left _ _))
               have : 0 < χ.eg 1 / (20 * egpGraphConst) :=
-                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) egpGraphConst_pos_KC4)
+                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) edgeGraphBound_pos)
               linarith only [h, this]
             vs_lt_θs := by
               rw [evs, eβ₂, eΔ]
@@ -214,43 +214,43 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact hθ₀ϑ }, hEϑ, P, hMR, h3, hEP⟩
 
-theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThresholdsBA_BSTD2)
+theorem exists_boundaryEarlyOverXBA_staged_three (Θ : BoundaryProducerThresholdsBA)
     {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100)
-    (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds_BSTD2)
+    (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds)
     (hθχ : θ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverXBA_BSTD2 Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : C14PreFinal,
-      Rq.toC14.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
-        E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
-  obtain ⟨E, hEϑ, P, hM', h3, hEP⟩ := exists_boundaryEarlyOverX_staged_layer_three_RNUM
-    Θ.toBoundaryProducerThresholds_BSTD1 χ hθ hθ1 hθχ ((baRequests_BSTD2 Θ θ hθ).inf Rq)
+    ∃ E : BoundaryEarlyOverXBA Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : C14Pre,
+      Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+        E.toBoundaryEarlyParams = P.toBdryParams := by
+  obtain ⟨E, hEϑ, P, hM', h3, hEP⟩ := exists_boundaryEarlyOverX_staged_layer_three
+    Θ.toBoundaryProducerThresholds χ hθ hθ1 hθχ ((baRequests Θ θ hθ).inf Rq)
   rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (baRequests_BSTD2 Θ θ hθ).toC14.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toC14.Meets P := C14StagedRequests.Meets.inf_right hM'
-  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.γ) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.Δ) hEP
-  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σc) hEP
-  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.μ) hEP
-  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.b) hEP
-  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.σs) hEP
-  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.vs) hEP
-  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β) hEP
-  have esc : E.toBdryParamsScale_BSTD1 =
-      C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
-    congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
+  have hM : (baRequests Θ θ hθ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
+  have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
+  have eμ : E.μ = P.μ := congrArg (fun q : BoundaryEarlyParams => q.μ) hEP
+  have eb : E.b = P.b := congrArg (fun q : BoundaryEarlyParams => q.b) hEP
+  have eσs : E.σs = P.σs := congrArg (fun q : BoundaryEarlyParams => q.σs) hEP
+  have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
+  have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
+  have esc : E.toBdryParamsScale =
+      C14PreScale.toBdryParamsScale P.toC14PreScale :=
+    congrArg (fun q : BoundaryEarlyParams => q.toBdryParamsScale) hEP
   have hΔ : 0 < P.Δ := by linarith only [P.Δ_gt6]
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
   have hσc : P.σc ≤ θ ^ 2 / 10000000 := hM.σc_le
   have hμ : P.μ ≤ θ / (4 * P.Δ) := hM.μ_le
-  have hb : P.b ≤ min (Θ.SE (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 3)
+  have hb : P.b ≤ min (Θ.SE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
       (min (1 / (2 * (421 * P.Δ + 1))) (θ ^ 2 / 10000000)) := hM.b_le
   have hσs : P.σs ≤ θ ^ 2 / 10000000 := hM.σs_le
   have hvs : P.vs ≤ θ / 4 := hM.vs_le
   have hβ₁ : P.β 1 ≤ min (Θ.ηC / 2)
-      (min (Θ.HE (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 2)
-        (min (Θ.HS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 2)
-          (min (Θ.SS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 3)
+      (min (Θ.HE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
+        (min (Θ.HS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
+          (min (Θ.SS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
             (min (1 / (2 * (1950002 * P.Δ + 1))) (θ ^ 2 / 10000000))))) := hM.β₁_le
   have hβ₁pos : 0 < P.β 1 := lt_of_lt_of_eq E.β₁_pos (congrFun eβ 1)
   have hβ₁lt : P.β 1 < 1 := lt_of_eq_of_lt (congrFun eβ 1).symm E.β₁_lt
@@ -310,37 +310,5 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
   change min (E.ϑ 0) (min (E.ϑ 1) (E.ϑ 2)) = θ
   rw [hEϑ]
   simp only [min_self]
-
-theorem exists_boundaryEarlyWithChoice_of_three_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
-    (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c)
-    {θ νBA : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100) (hθχ : θ ≤ χ.ϑ₀) (hν : 0 < νBA)
-    (hν1 : νBA < 1 / 1000000) (hν3 : 3 * νBA ≤ threeSplittingExclusionThreshold.{0, 0})
-    (Rq : C14StagedRequestsSTG) :
-    ∃ EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf, EW.choice = c ∧ EW.χ = χ ∧ EW.θ = θ ∧
-      EW.νBA = νBA ∧ 3 * EW.early.βc ≤ EW.early.β₂ ∧ ∃ P : C14PreFinal, Rq.toC14.Meets P ∧
-        EW.early.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
-  obtain ⟨E, hEϑ, P, hM, h3, hEP⟩ := exists_boundaryEarlyOverXBA_staged_three_RNUM
-    (bdryThresholdsBA_BSTD2 K hK A hA θ νBA) hθ hθ1 hν3 χ hθχ Rq
-  have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.βc) hEP
-  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.β₂) hEP
-  refine ⟨⟨c, χ, heg, θ, hθ, hθ1, hθχ, νBA, hν, hν1, E, hEϑ⟩, rfl, rfl, rfl, rfl, ?_, P, hM, hEP⟩
-  change 3 * E.βc ≤ E.β₂
-  rw [eβc, eβ₂, ← P.β_two]
-  exact h3
-
-theorem exists_boundaryEarlyWithChoice_three_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
-    (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds_BSTD2) (heg : χ.eg = egOf c) :
-    ∃ EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf, EW.choice = c ∧ EW.χ = χ ∧
-      3 * EW.early.βc ≤ EW.early.β₂ := by
-  have hν3 : 3 * min χ.ν (1 / 2000000) ≤ threeSplittingExclusionThreshold.{0, 0} := by
-    linarith only [χ.three_ν_le, min_le_left χ.ν (1 / 2000000)]
-  obtain ⟨EW, hc, hχ, -, -, h3, -⟩ := exists_boundaryEarlyWithChoice_of_three_RNUM K hK A hA egOf c
-    χ heg (θ := min (1 / 200) χ.ϑ₀) (νBA := min χ.ν (1 / 2000000))
-    (lt_min (by norm_num) χ.ϑ₀_pos) ((min_le_left _ _).trans_lt (by norm_num)) (min_le_right _ _)
-    (lt_min χ.ν_pos (by norm_num)) ((min_le_right _ _).trans_lt (by norm_num)) hν3
-    C14StagedRequestsSTG.trivial
-  exact ⟨EW, hc, hχ, h3⟩
 
 end DifferentialGeometry.Geometry.Collapse

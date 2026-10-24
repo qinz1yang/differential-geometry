@@ -10,7 +10,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem two_sheet_nodal_structure_analytic_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
+theorem two_sheet_nodal_structure_analytic {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     {a : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (ha : ∀ i j, ContDiffOn ℝ ∞ (a i j) O) (hβ : ∀ i, ContDiffOn ℝ ∞ (β i) O)
     (hc : ContDiffOn ℝ ∞ c O) (hsymm : ∀ i j y, a i j y = a j i y)
@@ -21,7 +21,7 @@ theorem two_sheet_nodal_structure_analytic_R3AW {O : Set ℂ} (hO : IsOpen O) {w
       ∑ i, β i y * fderiv ℝ w y (planeBasisR3AW i) + c y * w y = 0)
     {p : ℂ} (hp : p ∈ O) (hz : w p = 0) (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
     IsNodalHalfArcsAt_R3AW O a w p := by
-  obtain ⟨k, hk, hjet, hjk⟩ := analytic_finite_order_R3AW (hwa p hp) hz hnz
+  obtain ⟨k, hk, hjet, hjk⟩ := analytic_finite_order (hwa p hp) hz hnz
   have hA : ∀ i j, ContDiffAt ℝ ∞ (a i j) p := fun i j => (ha i j).contDiffAt (hO.mem_nhds hp)
   have hβ' : ∀ i, ContDiffAt ℝ ∞ (β i) p := fun i => (hβ i).contDiffAt (hO.mem_nhds hp)
   have hc' : ContDiffAt ℝ ∞ c p := hc.contDiffAt (hO.mem_nhds hp)
@@ -41,10 +41,10 @@ theorem two_sheet_nodal_structure_analytic_R3AW {O : Set ℂ} (hO : IsOpen O) {w
     rw [hsymm 1 0 p] at h1
     have h2 : a 0 0 p * (a 0 0 p * a 1 1 p - a 0 1 p ^ 2) > 0 := by nlinarith [h1]
     exact (mul_pos_iff_of_pos_left h00).mp h2
-  obtain ⟨T, hT1, hT2⟩ := exists_normalizing_equiv_R3AW (fun i j => a i j p) (hsymm 1 0 p) h00 hdet
-  obtain ⟨θ₀, A₀, hA₀, hsin⟩ := principal_part_harmonic_R3AW hk (hwa p hp) hA hβ' hc' heq' hjet
+  obtain ⟨T, hT1, hT2⟩ := exists_normalizing_equiv (fun i j => a i j p) (hsymm 1 0 p) h00 hdet
+  obtain ⟨θ₀, A₀, hA₀, hsin⟩ := principal_part_harmonic hk (hwa p hp) hA hβ' hc' heq' hjet
     hjk T hT1
-  exact nodal_half_arcs_R3AW hO hwa hp hk hjet hjk T hT2 hA₀ hsin
+  exact nodal_half_arcs hO hwa hp hk hjet hjk T hT2 hA₀ hsin
 
 end DifferentialGeometry.Analysis
 

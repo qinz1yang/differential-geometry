@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   {g : SmoothRiemannianMetric I3 M}
 
-theorem slab_subset_component_CXHB2 {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {p w : M}
+theorem slab_subset_component {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {p w : M}
     (hw : w ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) (hwp : w ∈ connectedComponent p) :
     nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ connectedComponent p := by
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -33,7 +34,7 @@ theorem slab_subset_component_CXHB2 {eps : ℝ} {x : M} (nk : SpatialNeck g eps 
 
 variable [T2Space M]
 
-theorem edist_far_lower_CXHB2 {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) :
+theorem edist_far_lower {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) :
     ENNReal.ofReal (eps⁻¹ / 2 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) ≤
       riemannianEDistOf g x (nk.map (nk.center, 3 / 4 * eps⁻¹)) := by
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
@@ -53,7 +54,7 @@ theorem edist_far_lower_CXHB2 {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) :
 
 variable [SigmaCompactSpace M]
 
-theorem domain_eq_component_of_posOrRound_CXHB2 {η C1 C2 : ℝ} {p : M}
+theorem domain_eq_component_of_posOrRound {η C1 C2 : ℝ} {p : M}
     (W : SpatialCanonicalWitness g η C1 C2 p)
     (h : (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R) :
     W.domain.carrier = connectedComponent p := by
@@ -80,13 +81,13 @@ private theorem real_contra_CXHB2 {eps C1 s t a b : ℝ} (heps : 0 < eps) (heps'
     exact lt_of_mul_lt_mul_right this hb.le
   nlinarith
 
-theorem disjoint_slab_of_wholeComponent_CXHB2 {η C1 C2 eps : ℝ} {p x : M}
+theorem disjoint_slab_of_wholeComponent {η C1 C2 eps : ℝ} {p x : M}
     (W : SpatialCanonicalWitness g η C1 C2 p) (hwhole : W.domain.carrier = connectedComponent p)
     (nk : SpatialNeck g eps x) (hsmall : eps * (10 * C1 * Real.sqrt C2) ≤ 1) :
     Disjoint (connectedComponent p) (nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) := by
   rw [Set.disjoint_left]
   intro w hwp hw
-  have hsub := slab_subset_component_CXHB2 nk hw hwp
+  have hsub := slab_subset_component nk hw hwp
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
   have hx : x ∈ W.domain.carrier := by
     rw [hwhole]
@@ -121,7 +122,7 @@ theorem disjoint_slab_of_wholeComponent_CXHB2 {η C1 C2 eps : ℝ} {p x : M}
       _ = ENNReal.ofReal (4 * W.radius) := by
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
           ring_nf
-  have hlow := (edist_far_lower_CXHB2 nk).trans_lt hxy
+  have hlow := (edist_far_lower nk).trans_lt hxy
   rw [ENNReal.ofReal_lt_ofReal_iff (by positivity)] at hlow
   have hrad : 4 * W.radius ≤ 4 * (C1 / Real.sqrt (metricScalarAt g p)) := by
     linarith [W.radius_upper]

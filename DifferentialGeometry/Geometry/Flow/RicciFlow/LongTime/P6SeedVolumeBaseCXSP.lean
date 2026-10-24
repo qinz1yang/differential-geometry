@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_seed_volume_base_CXSP
+theorem exists_seed_volume_base
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {r A Kb ε C1 C2 : ℝ}
     (hsmall : hasSmallParabolicCurvature H t p r)
@@ -46,7 +46,7 @@ theorem exists_seed_volume_base_CXSP
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hpR := (le_abs_self _).trans
-    (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hpball)
+    (hasSmallParabolicCurvature_scalar_abs_le hsmall hpball)
   have hmax : 0 < max C2 1 := zero_lt_one.trans_le (le_max_right _ _)
   calc
     _ ≤ C2 * (3 * (r ^ 2)⁻¹) := mul_le_mul_of_nonneg_left hpR hC2.le

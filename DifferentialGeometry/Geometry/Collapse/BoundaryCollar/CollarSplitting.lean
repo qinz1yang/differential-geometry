@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 import DifferentialGeometry.Geometry.Metric.L2Product
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -219,8 +220,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
   refine @hasEuclideanSplitting_one_of_bilipschitz_product W.Carrier mX Y _ (e.toFun q₀)
     (φT q₀.1) β a hβ hβ1 ha ha1 herr F ?_ ?_ ?_
   · rw [hFq q₀ hq₀, ← hz₀, sub_self, zero_div]
-  ·
-    intro x x' hx hx'
+  · intro x x' hx hx'
     rw [hdX] at hx hx' ⊢
     clear hdX
     have hfrozen :=
@@ -286,8 +286,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
         _ ≤ r⁻¹ * Q := mul_le_mul_of_nonneg_left hDQ hrinv.le
     · calc r⁻¹ * Q ≤ r⁻¹ * ((1 + a) * D) := mul_le_mul_of_nonneg_left hQD hrinv.le
         _ = (1 + a) * (r⁻¹ * D) := by ring
-  ·
-    intro y hy
+  · intro y hy
     clear hdF hball
     set s : ℝ := y.fst with hs
     obtain ⟨t, ht⟩ := hφT y.snd
@@ -454,8 +453,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
   have hE1p : 0 < Real.exp ρ₁ := Real.exp_pos _
   refine e.hasEuclideanSplitting_frozen (a := b / 40) hβ hβ1 (by positivity) (by linarith) ?_ hr
     ?_ ?_ (by nlinarith) ?_ ?_ ?_
-  ·
-    have hinv : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
+  · have hinv : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
     have h3 : β ^ 3 < 4 * β := by nlinarith
     calc 2 * (b / 40) * (β⁻¹ + β) = β / 20 * (β * β⁻¹) + β ^ 3 / 20 := by rw [hb]; ring
       _ = β / 20 + β ^ 3 / 20 := by rw [hinv, mul_one]
@@ -463,8 +461,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
   · linarith
   · have : q₀.2.val 0 + 8 * ρ₁ < 100 := by linarith
     simpa [cuspDepth] using this
-  ·
-    have hprod : 1 ≤ (1 + b / 40) * (1 - δ) * (1 - 4 * ρ₁) := by
+  · have hprod : 1 ≤ (1 + b / 40) * (1 - δ) * (1 - 4 * ρ₁) := by
       have h1 : 1 - δ - 4 * ρ₁ ≤ (1 - δ) * (1 - 4 * ρ₁) := by nlinarith
       have h2 : 1 - b / 200 ≤ 1 - δ - 4 * ρ₁ := by linarith
       nlinarith
@@ -475,13 +472,11 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
       exact le_of_mul_le_mul_right this hpos
     calc Real.exp (4 * ρ₁) ≤ (1 + b / 40) * (1 - δ) := h1
       _ ≤ (1 + b / 40) * Real.sqrt (1 - δ) := by gcongr
-  ·
-    have hsq : (1 - b / 40) ^ 2 ≤ 1 - b / 40 := by nlinarith
+  · have hsq : (1 - b / 40) ^ 2 ≤ 1 - b / 40 := by nlinarith
     have h2 : (1 - b / 40) * (1 + δ) ≤ 1 - 4 * ρ₁ := by nlinarith
     have h3 : (1 - b / 40) ^ 2 * (1 + δ) ≤ 1 - 4 * ρ₁ := by nlinarith
     nlinarith
-  ·
-    set R : ℝ := β⁻¹ + β with hR
+  · set R : ℝ := β⁻¹ + β with hR
     have hRβ : R * β = 1 + b := by
       rw [hR, hb, add_mul, inv_mul_cancel₀ hβ.ne']
       ring

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -250,38 +252,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
   {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
-def partialDiffeomorphTransMixed
-    (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
-    PartialDiffeomorph I₁ I₃ A C ∞ where
-  toPartialEquiv := Φ.toPartialEquiv.trans Ψ.toPartialEquiv
-  open_source := by
-    have hsrc : (Φ.toPartialEquiv.trans Ψ.toPartialEquiv).source
-        = Φ.source ∩ (Φ : A → B) ⁻¹' Ψ.source := rfl
-    rw [hsrc]
-    exact Φ.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage Φ.open_source Ψ.open_source
-  open_target := by
-    have htgt : (Φ.toPartialEquiv.trans Ψ.toPartialEquiv).target
-        = Ψ.target ∩ (Ψ.symm : C → B) ⁻¹' Φ.target := by
-      rw [PartialEquiv.trans_target]
-      rfl
-    rw [htgt]
-    exact Ψ.symm.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage Ψ.open_target
-      Φ.open_target
-  contMDiffOn_toFun := by
-    have hsrc : (Φ.toPartialEquiv.trans Ψ.toPartialEquiv).source
-        = Φ.source ∩ (Φ : A → B) ⁻¹' Ψ.source := rfl
-    rw [hsrc]
-    exact Ψ.contMDiffOn_toFun.comp (Φ.contMDiffOn_toFun.mono Set.inter_subset_left)
-      (fun y hy => hy.2)
-  contMDiffOn_invFun := by
-    have htgt : (Φ.toPartialEquiv.trans Ψ.toPartialEquiv).target
-        = Ψ.target ∩ (Ψ.symm : C → B) ⁻¹' Φ.target := by
-      rw [PartialEquiv.trans_target]
-      rfl
-    rw [htgt]
-    exact Φ.symm.contMDiffOn_toFun.comp (Ψ.symm.contMDiffOn_toFun.mono Set.inter_subset_left)
-      (fun y hy => hy.2)
 
 @[simp]
 theorem coe_partialDiffeomorphTransMixed

@@ -261,7 +261,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
       change 0 ≤ metricRm04StandardAt (I := I)
         (scaleMetric (Real.sqrt (metricScalarAt (I := I) g (x i)) ^ 2)
           (sq_pos_of_pos (Real.sqrt_pos.mpr (hQ i))) g) y a b b a
-      rw [metricRmStandard_scale]
+      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
       exact mul_nonneg (sq_nonneg _)
         (((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I) g y).mp
           (hsec y)) a b)

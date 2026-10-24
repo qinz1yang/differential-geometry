@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+import Mathlib.Analysis.Complex.Trigonometric
 
 noncomputable section
 
@@ -333,7 +334,7 @@ theorem cosh_displacement_rayTo_sub_one (hn : 1 ≤ n) (g : PO n 1) (ξ : Bounda
   rw [he, cosh_dist_rayTo_rayTo, hpair,
     div_self (lorB_hUpper_boundary_neg p ξ).ne]
   have hE : (Real.cosh t - Real.sinh t) ^ 2 = Real.exp (-(2 * t)) := by
-    rw [cosh_sub_sinh, pow_two, ← Real.exp_add]
+    rw [Real.cosh_sub_sinh, pow_two, ← Real.exp_add]
     congr 1
     ring
   rw [hE, HyperbolicConvexity.cosh_dist]

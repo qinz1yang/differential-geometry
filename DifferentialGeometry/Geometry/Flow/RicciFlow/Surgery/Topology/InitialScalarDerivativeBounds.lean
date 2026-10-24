@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
 import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

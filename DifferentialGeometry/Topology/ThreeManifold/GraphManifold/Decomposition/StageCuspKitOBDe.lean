@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem range_diff_pieceBoundary_subset_interior_OBDe (P : PieceEmbedding W) :
+theorem range_diff_pieceBoundary_subset_interior (P : PieceEmbedding W) :
     range P.map \ pieceBoundary P ⊆ interior (range P.map) := by
   rintro _ ⟨⟨q, rfl⟩, hb⟩
   have hq : (𝓡∂ 3).IsInteriorPoint q := by
@@ -30,7 +30,7 @@ theorem range_diff_pieceBoundary_subset_interior_OBDe (P : PieceEmbedding W) :
   rw [image_univ] at hn
   exact mem_interior_iff_mem_nhds.2 hn
 
-theorem mem_regionM1_iff_of_disjoint_OBDe {Z : ZeroDomains W} {C : CuspCores W E}
+theorem mem_regionM1_iff_of_disjoint {Z : ZeroDomains W} {C : CuspCores W E}
     {O : Set W.Carrier} (hO : IsOpen O) (hOC : Disjoint O (⋃ b, range (C.piece b).map))
     {x : W.Carrier} (hx : x ∈ O) :
     x ∈ regionM1 Z C ↔ x ∉ interior (⋃ i, range (Z.piece i).map) := by
@@ -47,22 +47,22 @@ theorem mem_regionM1_iff_of_disjoint_OBDe {Z : ZeroDomains W} {C : CuspCores W E
     · exact absurd hc (disjoint_left.1 hOC hyO)
   · exact fun h => interior_mono subset_union_left h
 
-def cuspFrontFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n) :
+def cuspFrontFace (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n) :
     NeighbourFace Z C :=
   .inr ⟨b, ⟨C.internalModelFace b, rfl⟩⟩
 
-def cuspFront_OBDe (C : CuspCores W E) (b : Fin n) : Set W.Carrier :=
+def cuspFront (C : CuspCores W E) (b : Fin n) : Set W.Carrier :=
   range fun t => (C.piece b).map (C.product b (t, iccEnd true))
 
-theorem neighbourSet_cuspFrontFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n) :
-    neighbourSet (cuspFrontFace_OBDe Z C b) = cuspFront_OBDe C b := by
+theorem neighbourSet_cuspFrontFace (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n) :
+    neighbourSet (cuspFrontFace Z C b) = cuspFront C b := by
   change (C.piece b).map '' (C.internalModelFace b).1 = _
   rw [C.internalModelFace_eq b, ← range_comp]
   rfl
 
-theorem cusp_range_inter_regionM1_subset_front_OBDe (Z : ZeroDomains W) (C : CuspCores W E)
+theorem cusp_range_inter_regionM1_subset_front (Z : ZeroDomains W) (C : CuspCores W E)
     (b : Fin n) {x : W.Carrier} (hxr : x ∈ range (C.piece b).map) (hM : x ∈ regionM1 Z C) :
-    x ∈ cuspFront_OBDe C b := by
+    x ∈ cuspFront C b := by
   by_contra hfront
   apply hM
   have hsub : range (C.piece b).map ⊆ (⋃ i, range (Z.piece i).map) ∪ ⋃ b', range (C.piece b').map :=
@@ -71,7 +71,7 @@ theorem cusp_range_inter_regionM1_subset_front_OBDe (Z : ZeroDomains W) (C : Cus
   by_cases hbd : x ∈ pieceBoundary (C.piece b)
   · obtain ⟨q, hq, rfl⟩ := hbd
     let Fm : ModelBoundaryFace (C.piece b) :=
-      ActualComponent.of (S := (𝓡∂ 3).boundary (C.piece b).Piece) hq
+      Component.of (S := (𝓡∂ 3).boundary (C.piece b).Piece) hq
     have hmem : q ∈ Fm.1 := mem_connectedComponentIn hq
     rcases C.modelFace_cases b Fm with h | h
     · rw [h, C.internalModelFace_eq b] at hmem
@@ -85,29 +85,29 @@ theorem cusp_range_inter_regionM1_subset_front_OBDe (Z : ZeroDomains W) (C : Cus
         exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
       exact interior_maximal (C.collar_owned b) (E.collar b).open_target
         ((E.collar b).map_source hsrc)
-  · exact range_diff_pieceBoundary_subset_interior_OBDe (C.piece b) ⟨hxr, hbd⟩
+  · exact range_diff_pieceBoundary_subset_interior (C.piece b) ⟨hxr, hbd⟩
 
-theorem neighbourSet_zeroFace_OBDe (Z : ZeroDomains W) (C : CuspCores W E) (i : Fin Z.count)
+theorem neighbourSet_zeroFace (Z : ZeroDomains W) (C : CuspCores W E) (i : Fin Z.count)
     (Fm : ModelBoundaryFace (Z.piece i)) :
     neighbourSet (.inl ⟨i, Fm⟩ : NeighbourFace Z C) = (Z.piece i).map '' Fm.1 :=
   rfl
 
-theorem exists_zeroFace_of_pieceBoundary_OBDe (Z : ZeroDomains W) (i : Fin Z.count)
+theorem exists_zeroFace_of_pieceBoundary (Z : ZeroDomains W) (i : Fin Z.count)
     {x : W.Carrier} (hx : x ∈ pieceBoundary (Z.piece i)) :
     ∃ Fm : ModelBoundaryFace (Z.piece i), x ∈ (Z.piece i).map '' Fm.1 := by
   obtain ⟨q, hq, rfl⟩ := hx
-  exact ⟨ActualComponent.of (S := (𝓡∂ 3).boundary (Z.piece i).Piece) hq, q,
+  exact ⟨Component.of (S := (𝓡∂ 3).boundary (Z.piece i).Piece) hq, q,
     mem_connectedComponentIn hq, rfl⟩
 
 section FaceModels
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-theorem isClosed_cuspUnion_OBDe (C : CuspCores W E) :
+theorem isClosed_cuspUnion (C : CuspCores W E) :
     IsClosed (⋃ b, range (C.piece b).map) :=
   isClosed_iUnion_of_finite fun b => (C.piece b).isClosed_range
 
-theorem isClosed_zeroUnion_OBDe (Z : ZeroDomains W) :
+theorem isClosed_zeroUnion (Z : ZeroDomains W) :
     IsClosed (⋃ i, range (Z.piece i).map) :=
   isClosed_iUnion_of_finite fun i => (Z.piece i).isClosed_range
 
@@ -141,18 +141,18 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 h
     obtain ⟨p, -, rfl⟩ := hx₀
     exact disjoint_left.1 (A.zero.disjoint (Ne.symm hj)) ⟨p, rfl⟩ hxj
-  have hCc : IsClosed (⋃ b, range (A.cusp.piece b).map) := isClosed_cuspUnion_OBDe A.cusp
+  have hCc : IsClosed (⋃ b, range (A.cusp.piece b).map) := isClosed_cuspUnion A.cusp
   have hnoC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map := by
     intro h
     obtain ⟨b, hb⟩ := mem_iUnion.1 h
     obtain ⟨p, -, rfl⟩ := hx₀
     exact disjoint_left.1 (cov.zero_cusp_disjoint i b) ⟨p, rfl⟩ hb
-  obtain ⟨Of, hOf, hOfeq⟩ := exists_open_inter_pieceBoundary_eq_JN74 (A.zero.piece i) Fm
+  obtain ⟨Of, hOf, hOfeq⟩ := exists_open_inter_pieceBoundary_eq (A.zero.piece i) Fm
   have hx₀Of : x₀ ∈ Of := (Set.ext_iff.1 hOfeq x₀).2 hx₀ |>.1
   have hnear : x₀ ∈ A.zero.near i := A.zero.zero_subset_near i hr0
   refine ⟨(D.slimSet)ᶜ ∩ Zoᶜ ∩ (⋃ b, range (A.cusp.piece b).map)ᶜ ∩
       (A.zero.near i : Set W.Carrier) ∩ Of,
-    ((((isClosed_slimSet_JN74 R).isOpen_compl.inter hZo.isOpen_compl).inter
+    ((((isClosed_slimSet R).isOpen_compl.inter hZo.isOpen_compl).inter
       hCc.isOpen_compl).inter (A.zero.near i).isOpen).inter hOf,
     ⟨⟨⟨⟨hnosl, hnoZo⟩, hnoC⟩, hnear⟩, hx₀Of⟩, fun x hx => hx.1.2, ?_, ?_⟩
   · intro x hx
@@ -168,7 +168,7 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     have hint : x ∈ interior (⋃ j, range (A.zero.piece j).map) ↔ A.zero.ratio i x < 0 := by
       constructor
       · intro h
-        refine lt_of_mem_interior_sublevel_JN74 hxint hrd
+        refine lt_of_mem_interior_sublevel hxint hrd
           (fun h0 => A.zero.ratio_regular i x h0) ?_
         refine mem_interior.2 ⟨interior (⋃ j, range (A.zero.piece j).map) ∩ Zoᶜ,
           ?_, isOpen_interior.inter hZo.isOpen_compl, ⟨h, hxZo⟩⟩
@@ -186,7 +186,7 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
         refine mem_iUnion.2 ⟨i, ?_⟩
         rw [A.zero.range_eq i]
         exact (show A.zero.ratio i y < 0 from hy).le
-    rw [hM2, mem_regionM1_iff_of_disjoint_OBDe (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
+    rw [hM2, mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
       disjoint_compl_left hxC, hint, not_lt]
   · intro x hx hr
     obtain ⟨-, hxOf⟩ := hx
@@ -195,18 +195,18 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-theorem not_mem_cusp_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A.cusp,
+theorem not_mem_cusp_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂) :
     x₀ ∉ ⋃ b, range (A.cusp.piece b).map := by
   intro h
   obtain ⟨b, hb⟩ := mem_iUnion.1 h
   have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
-  have hf := cusp_range_inter_regionM1_subset_front_OBDe A.zero A.cusp b hb hM'.1
-  rw [← neighbourSet_cuspFrontFace_OBDe A.zero A.cusp b] at hf
+  have hf := cusp_range_inter_regionM1_subset_front A.zero A.cusp b hb hM'.1
+  rw [← neighbourSet_cuspFrontFace A.zero A.cusp b] at hf
   exact hM'.2 (hKR _ ⟨hf, hsl⟩)
 
-theorem not_mem_zero_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A.cusp,
+theorem not_mem_zero_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂)
     (hC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map) :
@@ -216,8 +216,8 @@ theorem not_mem_zero_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A
   have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
   have hle : A.zero.ratio i x₀ ≤ 0 := (Set.ext_iff.1 (A.zero.range_eq i) x₀).1 hi
   rcases hle.lt_or_eq with hlt | h0
-  · have hM1' := (mem_regionM1_iff_of_disjoint_OBDe (Z := A.zero) (C := A.cusp)
-      (isClosed_cuspUnion_OBDe A.cusp).isOpen_compl disjoint_compl_left hC).1 hM'.1
+  · have hM1' := (mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp)
+      (isClosed_cuspUnion A.cusp).isOpen_compl disjoint_compl_left hC).1 hM'.1
     apply hM1'
     refine mem_interior.2 ⟨{y | A.zero.ratio i y < 0}, ?_,
       isOpen_lt (A.zero.ratio_smooth i).continuous continuous_const, hlt⟩
@@ -228,7 +228,7 @@ theorem not_mem_zero_of_slim_regionM2_OBDe (hKR : ∀ F : NeighbourFace A.zero A
   · have hbd : x₀ ∈ pieceBoundary (A.zero.piece i) := by
       rw [A.zero.boundary_eq i]
       exact h0
-    obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary_OBDe A.zero i hbd
+    obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary A.zero i hbd
     exact hM'.2 (hKR (.inl ⟨i, Fm⟩) ⟨hFm, hsl⟩)
 
 theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
@@ -253,14 +253,14 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
   have hx₀sl : x₀ ∈ D.slimSet := by
     rw [← hunion]
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
-  have hCc := isClosed_cuspUnion_OBDe A.cusp
+  have hCc := isClosed_cuspUnion A.cusp
   have hnoC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map :=
-    not_mem_cusp_of_slim_regionM2_OBDe hKR hx₀sl hM
+    not_mem_cusp_of_slim_regionM2 hKR hx₀sl hM
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map :=
-    not_mem_zero_of_slim_regionM2_OBDe hKR hx₀sl hM hnoC
+    not_mem_zero_of_slim_regionM2 hKR hx₀sl hM hnoC
   have hM1 : ∀ x ∈ (⋃ b, range (A.cusp.piece b).map)ᶜ,
       x ∈ regionM1 A.zero A.cusp ↔ x ∉ interior (⋃ i, range (A.zero.piece i).map) :=
-    fun x hx => mem_regionM1_iff_of_disjoint_OBDe (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
+    fun x hx => mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
       disjoint_compl_left hx
   let Sj : Set W.Carrier :=
     ⋃ j ∈ {j : Fin R.slimPieces.count | j ≠ e.1.1.1}, range (R.slimPieces.piece j).map
@@ -270,7 +270,7 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
     intro h
     obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 h
     exact disjoint_left.1 (R.slimPieces.disjoint (Ne.symm hj)) hx₀r hxj
-  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion_OBDe A.zero
+  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion A.zero
   refine ⟨(⋃ i, range (A.zero.piece i).map)ᶜ ∩ Sjᶜ ∩ (⋃ b, range (A.cusp.piece b).map)ᶜ ∩
       (R.slimPieces.endNear e : Set W.Carrier),
     ((hZc.isOpen_compl.inter hSj.isOpen_compl).inter hCc.isOpen_compl).inter
@@ -286,8 +286,8 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
     have hrel : x ∈ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
       constructor
       · intro h
-        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open_JN74.1 h
-        refine lt_of_mem_interior_sublevel_JN74 hxint
+        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open.1 h
+        refine lt_of_mem_interior_sublevel hxint
           (((R.slimPieces.endFn_smooth e).contMDiffAt
             ((R.slimPieces.endNear e).isOpen.mem_nhds hxn')).mdifferentiableAt (by simp))
           (fun h0 => R.slimPieces.endFn_regular e x hxn' h0) ?_
@@ -310,7 +310,7 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
         have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
         exact this.2
       · intro hlt
-        refine mem_relInt_iff_exists_open_JN74.2 ⟨hxM1, ?_⟩
+        refine mem_relInt_iff_exists_open.2 ⟨hxM1, ?_⟩
         refine ⟨(R.slimPieces.endNear e : Set W.Carrier) ∩ R.slimPieces.endFn e ⁻¹' Iio 0,
           (R.slimPieces.endFn_smooth e).continuousOn.isOpen_inter_preimage
             (R.slimPieces.endNear e).isOpen isOpen_Iio, ⟨hxn', hlt⟩, ?_⟩
@@ -329,4 +329,4 @@ theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
 
 end FaceModels
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

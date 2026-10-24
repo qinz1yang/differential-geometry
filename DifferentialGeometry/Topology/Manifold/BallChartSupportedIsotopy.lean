@@ -41,9 +41,9 @@ private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
   have hρ2 : ρ ≤ 2 := hρ1.trans (by norm_num)
   have hρr : ρ ≤ r := min_le_left _ _
   have hsub : closedBall (0 : E3) ρ ⊆ closedBall (0 : E3) 2 :=
-    closedBall_subset_closedBall hρ2
+    _root_.Metric.closedBall_subset_closedBall hρ2
   have hover (x : E3) (hx : x ∈ closedBall (0 : E3) ρ) : c.chart x ∈ d.chart.target :=
-    hrsub (closedBall_subset_closedBall hρr hx)
+    hrsub (_root_.Metric.closedBall_subset_closedBall hρr hx)
   let ψ := c.chart.trans d.chart.symm
   let W : Set E3 := d.chart.source ∩ d.chart ⁻¹' V
   have hW : IsOpen W := d.chart.toOpenPartialHomeomorph.isOpen_inter_preimage hV

@@ -57,7 +57,7 @@ theorem SlimChart.cutoff_eq_one_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (h�
 
 end Abstract
 
-theorem inv_mul_dist_lt_of_mem_ball_LC87 {X : Type*} [MetricSpace X] {ρ : X → ℝ} {j x : X}
+theorem inv_mul_dist_lt_of_mem_ball {X : Type*} [MetricSpace X] {ρ : X → ℝ} {j x : X}
     {k : ℝ} (hj : 0 < ρ j) (hx : x ∈ ball j (k * ρ j)) : (ρ j)⁻¹ * dist x j < k := by
   rw [inv_mul_lt_iff₀ hj]
   have := mem_ball.mp hx
@@ -105,7 +105,7 @@ def cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
 theorem abs_coord_lt (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : |c.coord x| < 3 * Δ := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
-    inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) (by rwa [← mul_assoc] at hx)
+    inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -121,7 +121,7 @@ theorem abs_coord_lt (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ :
 theorem cutoff_eq_one (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ : 0 < Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
-    inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) (by rwa [← mul_assoc] at hx)
+    inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -159,7 +159,7 @@ theorem contMDiffOn_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
   have hr := hρ j
   have hsub : ball j (10 ^ 6 * Δ * ρ j) ⊆
       {x | (ρ j)⁻¹ * dist x j ≤ 10 ^ 6 * Δ} := fun x hx =>
-    (inv_mul_dist_lt_of_mem_ball_LC87 hr hx).le
+    (inv_mul_dist_lt_of_mem_ball hr hx).le
   let P := c.packet
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -232,7 +232,7 @@ def cutoff (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
 
 theorem cutoff_eq_one (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ F.centres) {x : X} (hx : dist x j < 3 * Δ * ρ j) : F.cutoff j x = 1 := by
-  have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 3 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   unfold cutoff
   rw [dite_eq_left hj]
@@ -366,85 +366,6 @@ end Family
 section Tail
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
-
-theorem eventually_localChartFamily_plateaus_and_multiplicity
-    {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
-    ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
-      ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
-      ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
-      ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → Δ₀ ≤ Δ →
-      ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧
-      ∀ σc ε μ τ : ℝ, 0 < σc → σc ≤ σ₀ → σc < 1 → 0 < ε → ε < 1 / 100 → 0 < μ → μ ≤ 1 / 1000000 →
-        0 < τ → τ ≤ τ₀ → 140 * Real.sqrt τ < ε ^ 2 / 20 →
-      ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
-        b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
-        b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{u, 0} → σ ≤ a₀ →
-      ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
-        100 * Δ * Λ ≤ 1 / 1000000 →
-        2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
-        Λ < s' / (100000000 * Δ ^ 2) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
-      ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → ∃ b₀ : ℝ, 0 < b₀ ∧
-      ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →
-      ∀ ζ : ℝ, β 1 < ζ → ζ < 1 →
-      ∃ εz δ' Λ' : ℝ, 0 < εz ∧ 0 < δ' ∧ 0 < Λ' ∧
-      ∀ T V : ℝ, 0 < T → 20 * Λ' ≤ T → T ≤ V →
-      ∀ (X : ℕ → Type u) [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
-        [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
-        (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
-        (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-        (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
-        (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
-          ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
-            curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
-        (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
-      ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        ∃ L : LocalChartFamily (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc,
-        ∀ x : X i, (x ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 0 ∨
-          (∃ j ∈ L.circle.centres, L.circle.cutoff j x = 1) ∨
-          (∃ j ∈ L.slim.centres, L.slim.cutoff j x = 1) ∨
-          ∃ j ∈ L.edge.centres, L.edge.cutoff j x = 1) ∧
-        ((L.circle.centres ∩ {j | x ∈ tsupport (L.circle.cutoff j)}).ncard : ℝ) +
-          ((L.slim.centres ∩ {j | x ∈ tsupport (L.slim.cutoff j)}).ncard : ℝ) +
-          ((L.edge.centres ∩ {j | x ∈ tsupport (L.edge.cutoff j)}).ncard : ℝ) ≤
-        2 * (modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
-            modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)) +
-          modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3
-              (4 * (1 + 2 * 2000000 + 1 / 3)) /
-            modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3 (1 / 3) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamily.{u, 0} hσs hσs1 K hK A hA
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  have hΔpos : 0 < Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h w hw hww hwc b hb hbs hbc hbb₁ hsource
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
-  refine ⟨εz, δ', Λ', hεz, hδ', hΛ',
-    fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand hder o => ?_⟩
-  filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand hder o] with i hi
-  obtain ⟨ρ, hρpos, -, ⟨L⟩, -⟩ := hi
-  exact ⟨ρ, hρpos, L, fun x => ⟨L.exists_cutoff_eq_one hΔpos hσs.le hσs1 x,
-    L.support_multiplicity hΔpos x⟩⟩
 
 end Tail
 

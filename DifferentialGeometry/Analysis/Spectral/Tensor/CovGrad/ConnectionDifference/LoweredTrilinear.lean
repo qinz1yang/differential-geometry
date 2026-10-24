@@ -6,8 +6,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmo
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.Permutation
+import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

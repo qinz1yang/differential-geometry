@@ -9,7 +9,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_radial_curvature_selection_CX11
+theorem exists_radial_curvature_selection
     {X : Type*} (S : Set X) (Q d : X → ℝ) {r Λ : ℝ}
     (hΛ : 0 < Λ) (hQ : BddAbove (Q '' S))
     (hgeom : ∀ x ∈ S, 0 < Q x ∧ 0 ≤ d x ∧ d x < r)
@@ -59,7 +59,7 @@ theorem exists_radial_curvature_selection_CX11
     have hh := Real.sqrt_lt_sqrt (by positivity : 0 ≤ Λ / 2) hscore
     rwa [Real.sqrt_mul hxg.1.le, Real.sqrt_sq hmargin.le] at hh
 
-theorem scalar_le_two_of_age_cutoff_CX11 {a t s α Q R : ℝ}
+theorem scalar_le_two_of_age_cutoff {a t s α Q R : ℝ}
     (hα : 0 < α) (hQ : 0 < Q) (hage : α ≤ Q * (t - a))
     (hwindow : t - α / (2 * Q) ≤ s) (hcutoff : R * (s - a) ≤ α) :
     R ≤ 2 * Q := by

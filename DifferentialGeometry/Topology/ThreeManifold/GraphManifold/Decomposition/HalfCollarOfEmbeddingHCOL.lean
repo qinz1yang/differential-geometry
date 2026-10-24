@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.HalfCollarHCOL
 
 universe u
 
-def iccLeftPartialDiffeomorph_HCOL (a b : ℝ) [Fact (a < b)] :
+def iccLeftPartialDiffeomorph (a b : ℝ) [Fact (a < b)] :
     PartialDiffeomorph (𝓡∂ 1) (𝓡∂ 1) (Icc a b) (EuclideanHalfSpace 1) ∞ where
   toPartialEquiv := (IccLeftChart a b).toPartialEquiv
   open_source := (IccLeftChart a b).open_source
@@ -27,7 +27,7 @@ def iccLeftPartialDiffeomorph_HCOL (a b : ℝ) [Fact (a < b)] :
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (Set.mem_insert _ _))
 
-theorem range_carrierModel_HCOL (k : CarrierModel) :
+theorem range_carrierModel (k : CarrierModel) :
     range k.model = univ ∨ ∃ ℓ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, ℓ ≠ 0 ∧
       range k.model = {w | 0 ≤ ℓ w} := by
   cases k with
@@ -41,7 +41,7 @@ theorem range_carrierModel_HCOL (k : CarrierModel) :
       rw [range_modelWithCornersEuclideanHalfSpace]
       rfl
 
-theorem range_halfCollarModel_HCOL :
+theorem range_halfCollarModel :
     range (torusModel.prod (𝓡∂ 1)) =
       {v | 0 ≤ ((EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
         (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))) v} := by
@@ -49,7 +49,7 @@ theorem range_halfCollarModel_HCOL :
   ext v
   simp [torusModel]
 
-theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddCommGroup E'']
+theorem halfCollar_of_boundary_embedding_general {E'' : Type u} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] {G : Type*} [TopologicalSpace G]
     {J : ModelWithCorners ℝ E'' G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N]
@@ -82,7 +82,7 @@ theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddC
       range (torusModel.prod (𝓡∂ 1)) = {v | 0 ≤ ℓ₁ v} := by
     refine ⟨(EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))),
-      fun h => ?_, range_halfCollarModel_HCOL⟩
+      fun h => ?_, range_halfCollarModel⟩
     have := congrArg (fun L : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
       EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ => L ((0, 0), EuclideanSpace.single 0 1)) h
     simp at this
@@ -105,12 +105,12 @@ theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddC
       change (2 : ℝ) < 1 at h1
       linarith
   have hopen : ∀ y ∈ S₀, 𝓝 (Ψ y) ≤ Filter.map Ψ (𝓝 y) := fun y hy =>
-    (hΨ.isImmersion.isImmersionAt y).nhds_le_map_of_halfSpace_HCOL hdim hI
+    (hΨ.isImmersion.isImmersionAt y).nhds_le_map_of_halfSpace hdim hI
       hJ (hbd y hy)
-  obtain ⟨d₀, hd₀s, hd₀t, hd₀f⟩ := exists_partialDiffeomorph_of_open_injOn_immersion_HCOL
+  obtain ⟨d₀, hd₀s, hd₀t, hd₀f⟩ := exists_partialDiffeomorph_of_open_injOn_immersion
     (I := torusModel.prod (𝓡∂ 1)) (J := J) hS₀o
     (fun y _ => hΨ.isImmersion.isImmersionAt y) hopen hΨ.isEmbedding.injective.injOn
-  let Lp := iccLeftPartialDiffeomorph_HCOL 0 2
+  let Lp := iccLeftPartialDiffeomorph 0 2
   let e₂ : PartialDiffeomorph halfCollarModel halfCollarModel (Torus × EuclideanHalfSpace 1)
       (Torus × Icc (0 : ℝ) 2) ∞ :=
     PartialDiffeomorph.prod (Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph Lp.symm
@@ -180,7 +180,7 @@ theorem halfCollar_of_boundary_embedding_general_HCOL {E'' : Type u} [NormedAddC
     change Φ (R (e₂ (t, s))) = _
     rw [hR2 t s z hs hz]
 
-theorem halfCollar_of_boundary_embedding_HCOL (W : CompactCarrier.{u})
+theorem halfCollar_of_boundary_embedding (W : CompactCarrier.{u})
     (Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier)
     (hΦ : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ)
     (h0 : ∀ t, W.model.IsBoundaryPoint (Φ (t, iccEnd false))) :
@@ -188,7 +188,7 @@ theorem halfCollar_of_boundary_embedding_HCOL (W : CompactCarrier.{u})
       d.source = halfCollarSource ∧ d.target = Φ '' {p | (p.2 : ℝ) < 1 / 2} ∧
       ∀ (t : Torus) (s : EuclideanHalfSpace 1) (z : Icc (0 : ℝ) 1),
         s.val 0 < 1 → (z : ℝ) = s.val 0 / 2 → d (t, s) = Φ (t, z) :=
-  halfCollar_of_boundary_embedding_general_HCOL (J := W.model) (by simp [Module.finrank_prod])
-    (range_carrierModel_HCOL W.kind) Φ hΦ h0
+  halfCollar_of_boundary_embedding_general (J := W.model) (by simp [Module.finrank_prod])
+    (range_carrierModel W.kind) Φ hΦ h0
 
 end DifferentialGeometry.Topology.HalfCollarHCOL

@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereJointCertificate : DecompositionCertificate sphereW (BoundaryTori.empty sphereW) :=
   ofLayers sphereVertexLayer sphereEdgeLayer sphereCircleRegion spherePortLayer sphereSeamLayer
@@ -72,8 +72,6 @@ theorem sphereStrongCertificate_handleEnd (h : Fin 2) (b : Bool) :
       sphereJointAdaptedEdgeRimData.labelled.handleEndOwner h b :=
   sphereHandleEnd_index h b
 
-
-
 theorem sphere_exists_arcLayer :
     Nonempty (ArcLayer sphereW sphereJointAdaptedEdgeRimData.edges sphereJointAdaptedEdgeRimData.circ
       sphereFaceLayer sphereHandleEndLayer sphereJointAdaptedEdgeRimData.rims) :=
@@ -87,7 +85,6 @@ theorem sphere_cover_vertical_protection :
         sphereJointAdaptedEdgeRimData.circ sphereSeamLayer sphereJointAdaptedEdgeRimData.rims :=
   ⟨sphereCoverLayer, sphereVerticalLayer, sphereProtectionLayer⟩
 
-
 def sphereStrongClosedCertificate : StrongClosedCertificate sphereW :=
   sphereStrongCertificate.toClosed
 
@@ -100,4 +97,4 @@ theorem sphereStrongCertificate_hint :
       (sphereStrongCertificate.1.vertex k).image ⊆ (sphereW.interior : Set sphereW.Carrier) :=
   sphereStrongCertificate.hint
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

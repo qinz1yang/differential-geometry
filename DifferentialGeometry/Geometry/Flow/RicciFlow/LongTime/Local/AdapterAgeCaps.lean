@@ -17,10 +17,10 @@ section Witness
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck h δ k} {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}
     (W : StaticCapWitness neck fixed D m ε) (μ : ℝ) (hμ : 0 < μ) :
-    StaticCapWitness (neck.rescale_P6N μ hμ) fixed D m ε :=
+    StaticCapWitness (neck.rescale μ hμ) fixed D m ε :=
   { W with
     metric := scaleMetric μ⁻¹ (inv_pos.mpr hμ) W.metric
     retainedMetric := by

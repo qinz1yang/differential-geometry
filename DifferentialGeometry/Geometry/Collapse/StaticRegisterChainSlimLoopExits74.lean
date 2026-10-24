@@ -1,6 +1,22 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimLoopCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopExitsOfDiffeo74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimLoopCircle
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
+import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 
@@ -12,7 +28,7 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometr
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -43,19 +59,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_loop_exit74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
     (hW : W.model.boundary W.Carrier = ∅) {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-    {Cu : CuspCores W E} (D : SmoothCompactOneDomain_BCF C.slimBs_ZSP35) (j : Fin D.l) :
+    {Cu : CuspCores W E} (D : SmoothCompactOneDomain C.slimBs) (j : Fin D.l) :
     ∃ x : SlimPieceExit74 Z Cu, range x.piece.map =
-      φ '' (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) := by
-  obtain ⟨hOo, hOc, p, hp, hsub, -, hF⟩ := C.slim_loop_circle_ZSP35 hK D j
+      φ '' (C.slimMap ⁻¹' range (D.loop j)) := by
+  obtain ⟨hOo, hOc, p, hp, hsub, -, hF⟩ := C.slim_loop_circle hK D j
   rcases hF with ⟨F₀, hr⟩ | ⟨F₀, hr⟩
-  · have hconn : IsPreconnected (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) :=
+  · have hconn : IsPreconnected (C.slimMap ⁻¹' range (D.loop j)) :=
       isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
@@ -63,7 +79,7 @@ theorem slim_loop_exit74
       F₀.isSmoothEmbedding hr
     refine ⟨.sphereLoop F, ?_⟩
     exact range_sphereLoopPiece74 F
-  · have hconn : IsPreconnected (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) :=
+  · have hconn : IsPreconnected (C.slimMap ⁻¹' range (D.loop j)) :=
       isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)

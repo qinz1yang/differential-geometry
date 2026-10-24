@@ -9,11 +9,11 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def slimPieces_STR : SlimPiecesV2 Wc ballZeroDomainsL_STR X135Radial.radialCuspCores where
+def slimPieces : SlimPieces Wc ballZeroDomainsL RadialBand.radialCuspCores where
   count := 0
   piece j := j.elim0
   model j := j.elim0
@@ -30,9 +30,9 @@ def slimPieces_STR : SlimPiecesV2 Wc ballZeroDomainsL_STR X135Radial.radialCuspC
   endFn_level e := e.1.1.1.elim0
   endFn_eq e := e.1.1.1.elim0
 
-def slimCut_STR : SlimCutPieces74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) where
-  pieces := slimPieces_STR
+def slimCut : SlimCutPieces74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) where
+  pieces := slimPieces
   componentEquiv :=
     { toFun := fun j => j.elim0
       invFun := fun K => False.elim (by
@@ -45,37 +45,37 @@ def slimCut_STR : SlimCutPieces74 (stageGeometry_STR ballZeroDomainsL_STR)
   piece_range := fun j => j.elim0
   shared_eq := fun e => e.1.1.elim0
 
-def rows_STR : StageCutRows74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) :=
-  ⟨slimCut_STR, edgeFacts_STR _, circleFacts_STR, edgeComponentModels_STR _⟩
+def rows : StageCutRows74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) :=
+  ⟨slimCut, edgeFacts _, circleFacts, edgeComponentModels _⟩
 
-theorem cover_STR : CutCoverFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
-    (cutChoice_STR ballZeroDomainsL_STR) where
+theorem cover : CutCoverFacts74 (stageGeometry ballZeroDomainsL)
+    (cutChoice ballZeroDomainsL) where
   cover := by
     refine eq_univ_of_forall fun x => ?_
-    by_cases hx : x ∈ ((⋃ i, range (ballZeroDomainsL_STR.piece i).map) ∪
-        ⋃ b, range (X135Radial.radialCuspCores.piece b).map)
+    by_cases hx : x ∈ ((⋃ i, range (ballZeroDomainsL.piece i).map) ∪
+        ⋃ b, range (RadialBand.radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl hx)
     · refine Or.inr ?_
       have hx' : ¬ x ∈ ({p | 4 / 5 ≤ uW_STR p} ∪
-          {p | -(1 / 4 : ℝ) ≤ X135Radial.height p}) := by
-        rw [← unionZC_STR]
+          {p | -(1 / 4 : ℝ) ≤ RadialBand.height p}) := by
+        rw [← unionZC]
         exact hx
-      rw [M2_eq_STR]
+      rw [M2_eq]
       refine ⟨not_lt.mp fun h => hx' (Or.inl h.le), ?_⟩
       exact not_lt.mp fun h => hx' (Or.inr h.le)
   slimSet_subset_M₁ := by
     intro x hx
-    rw [slimSet_eq_STR] at hx
+    rw [slimSet_eq] at hx
     exact hx.elim
   edgeSet_subset_M₂ := by
     intro x hx
-    rw [edgeSet_eq_STR] at hx
-    rw [M2_eq_STR]
+    rw [edgeSet_eq] at hx
+    rw [M2_eq]
     exact ⟨hx.1, le_trans hx.2 (by norm_num)⟩
   zero_cusp_disjoint i b := by
     have hb : b = 0 := Subsingleton.elim b 0
     subst hb
-    exact ball_cusp_disjoint_STI
+    exact ball_cusp_disjoint
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

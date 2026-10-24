@@ -11,21 +11,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U W : Set M₁} {h : M₁ → M₂}
   {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ct : Section34SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
-  {Sd : Section34SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
-  {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
-  {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
-  {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Core_of_eqOn_off_support (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂)
+theorem section34Core_of_eqOn_off_support (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂)
     (hcp : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCpCc : ∀ w, Cp w ⊆ Cc w)
     (hG : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
     (hG' : ∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w))
@@ -47,11 +47,11 @@ theorem section34Core_of_eqOn_off_support (G' : Section34VertexIndex 𝒦 𝒦' 
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_eqOn_marker_and_boundary
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) :
     (∀ w, EqOn (G' w) (G w) (simplexBody 𝒦' w.1)) ∧
       ∀ w, w ≠ (ends e₀).1 → w ≠ (ends e₀).2 → EqOn (G' w) (G w) (CpBd w) := by
@@ -70,13 +70,13 @@ theorem section34Step_eqOn_marker_and_boundary
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_eqOn_other_tubes
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     EqOn (G' (ends e).1) (G (ends e).1) (Sn e) ∧
       EqOn (G' (ends e).1) (G (ends e).1) (Tn e) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hTnSn, hSnCc, -⟩ := hprep
@@ -89,13 +89,13 @@ theorem section34Step_eqOn_other_tubes
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_eqOn_other_annuli
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     EqOn (G' (ends e).1) (G (ends e).1) (Aa e) ∧
       EqOn (G' (ends e).2) (G (ends e).2) (Bb e) := by
   have hTn := (section34Step_eqOn_other_tubes hprep hpack G' e₀ hoff e he).2
@@ -111,13 +111,13 @@ theorem section34Step_eqOn_other_annuli
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_tube_images
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
-    (e : Section34EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
+    (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     Sp e = G' (ends e).1 '' Sn e ∧ Tp e = G' (ends e).1 '' Tn e := by
   obtain ⟨hSn, hTn⟩ := section34Step_eqOn_other_tubes hprep hpack G' e₀ hoff e he
   obtain ⟨-, -, -, hSp, -⟩ := hpack
@@ -125,11 +125,11 @@ theorem section34Step_other_tube_images
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_other_annulus_images
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hpack : Section34PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)}) :
     ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
       G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
@@ -139,12 +139,12 @@ theorem section34Step_other_annulus_images
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_cell_image_diff_support
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (w : Section34VertexIndex 𝒦 𝒦') :
+    (w : VertexIndex 𝒦 𝒦') :
     G' w '' Cp w \ interior (Sp e₀) = G w '' Cp w \ interior (Sp e₀) := by
   obtain ⟨-, -, hsub, -⟩ := hprep
   apply Subset.antisymm
@@ -156,12 +156,12 @@ theorem section34Step_cell_image_diff_support
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Step_lens_diff_support
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (G' : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : Section34EdgeIndex 𝒦 𝒦')
+    (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀))
-    (e : Section34EdgeIndex 𝒦 𝒦') :
+    (e : EdgeIndex 𝒦 𝒦') :
     (G' (ends e).1 '' Cp (ends e).1 ∩ G' (ends e).2 '' Cp (ends e).2) \ interior (Sp e₀) =
       (G (ends e).1 '' Cp (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2) \ interior (Sp e₀) := by
   have ha := section34Step_cell_image_diff_support hprep G' e₀ hoff hin (ends e).1

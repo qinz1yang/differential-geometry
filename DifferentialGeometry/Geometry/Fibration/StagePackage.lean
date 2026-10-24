@@ -39,7 +39,7 @@ local instance instMetricC_GAF6p
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafStage_package_GAF6
+theorem gafStage_package
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -96,7 +96,7 @@ theorem gafStage_package_GAF6
           blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
             ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (pn z)) = 0 := by
   obtain ⟨hmem, hsmooth, hbounds⟩ :=
-    projected_stage_map_GAF6 (gafStageQ P.toLocalChartFamily P.zero st)
+    projected_stage_map (gafStageQ P.toLocalChartFamily P.zero st)
     (gafCloud P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane hplaneQ
     (gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero st) pn
     (fun x hx z hz => by
@@ -109,7 +109,7 @@ theorem gafStage_package_GAF6
     exact hsmooth z (hsm.contDiffAt (hopen.mem_nhds (mem_biUnion hx hz)))
   · exact fun x hx z hz => (hbounds x hx z hz).1
   · exact fun x hx z hz => (hbounds x hx z hz).2
-  · exact gafStage_hnear_GAF4 P hΔ hΛ hLΛ st sel hsel hsg hΞ hmo plane hpp pn
+  · exact gafStage_hnear P hΔ hΛ hLΛ st sel hsel hsg hΞ hmo plane hpp pn
       (fun x hx z hz => (hab x hx z hz).2.2.2)
 
 end DifferentialGeometry.Geometry.Collapse

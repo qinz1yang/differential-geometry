@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -56,7 +58,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture_FR_C11SP {W : Type*} [M
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hKr).mpr hKc
 
-theorem cone_flow_exclusion_adm_C11SP
+theorem cone_flow_exclusion_adm
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W)
     (Adm : (ℕ → W) → Prop) (hAdm : ∀ (xW : ℕ → W) (N : ℕ), Adm xW → Adm (fun n => xW (n + N)))
@@ -283,7 +285,7 @@ theorem cone_flow_exclusion_adm_C11SP
     rw [hdistH, hdistP] at h
     exact h
 
-theorem puncturedConeEnd_ray_C11SP :
+theorem puncturedConeEnd_ray :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ) (hrho : 0 < rho)
       (ray : C(Ico (0 : ℝ) rho, Pl.M)),
       (let _ : EMetricSpace Pl.M := Pl.emetricSpace;
@@ -330,7 +332,7 @@ theorem puncturedConeEnd_ray_C11SP :
     apply ne_top_of_le_ne_top _ (edist_triangle_left a b Pl.basepoint)
     exact ENNReal.add_ne_top.mpr ⟨(hradial a).ne_top, (hradial b).ne_top⟩
   let _ : MetricSpace Pl.M := EMetricSpace.toMetricSpace hfin
-  obtain ⟨_qc, _hqc, W, hWc, hrest⟩ := coneEnd_of_operatorNonneg_neckedRay_C11SP Pl.metric
+  obtain ⟨_qc, _hqc, W, hWc, hrest⟩ := coneEnd_of_operatorNonneg_neckedRay Pl.metric
     (fun _ _ => rfl) hnonneg hrho ray hray hblow hnecks
   let _ : PathConnectedSpace W := hWc
   let mW : MetricSpace W :=
@@ -359,7 +361,7 @@ theorem puncturedConeEnd_ray_C11SP :
   exact ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, ⟨times, hxt, htimes⟩, hxW, hQW',
     ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8, by norm_num, hlower', hupper'⟩
 
-theorem native_hnzero_of_flowRay_C11SP
+theorem native_hnzero_of_flowRay
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hflowN' :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -367,12 +369,12 @@ theorem native_hnzero_of_flowRay_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -452,12 +454,12 @@ theorem native_hnzero_of_flowRay_C11SP
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -485,8 +487,8 @@ theorem native_hnzero_of_flowRay_C11SP
     hflow S F q hTower hdiag hacc hrad hord hb hε hC1 hC2 A hA idx t s hs p x r htime hsmall hvol
       hx htlim hbad hnat hzero hratio
   obtain ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxt, hxW, hQW, c, hc, hlower, B,
-    hB⟩ := puncturedConeEnd_ray_C11SP Pl rho hrho ray hray
-  exact cone_flow_exclusion_adm_C11SP Pl W hWc
+    hB⟩ := puncturedConeEnd_ray Pl rho hrho ray hray
+  exact cone_flow_exclusion_adm Pl W hWc
     (fun xW => ∃ times : ℕ → Ico (0 : ℝ) rho, (∀ n, (xW n : Pl.M) = ray (times n)) ∧
       Tendsto (fun n => (times n : ℝ)) atTop (𝓝 rho))
     (fun xW N h => by

@@ -335,7 +335,7 @@ def stepAssemblyRel (S : Finset G.Edge) (e : G.Edge) :
       x = Sum.inl ⟨G.endpoint e true,
         G.flagBoundaryPoint (insert e S) e true z⟩)
 
-theorem stepAssemblyRel_quot_mk_pointSet (S : Finset G.Edge) (e : G.Edge) :
+theorem stepRel_quot_mk_pointSet (S : Finset G.Edge) (e : G.Edge) :
     Continuous (Quot.mk (G.stepAssemblyRel S e)) ∧
       Function.Surjective (Quot.mk (G.stepAssemblyRel S e)) ∧
       (∀ z : S², Quot.mk (G.stepAssemblyRel S e)
@@ -419,7 +419,7 @@ theorem seamEquation_iff_boundaryGluing_rel (P : PartialRealization G (insert e 
     exact (P.seamEquation_iff_stepRel_related).mpr fun x y hxy =>
       h x y (MarkedManifoldGraph.stepBoundaryGluing_rel_of_stepRel G S e hxy)
 
-structure StepAssemblyData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e : G.Edge) where
+structure StepData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e : G.Edge) where
   realization : ClosedOrientedManifold.{u} 3
   quotient : Quot (G.stepAssemblyRel S e) ≃ₜ realization.Carrier
   survivingFlag : (f : G.Edge) → (b : Bool) → f ∉ insert e S → MarkedBall realization
@@ -431,10 +431,10 @@ structure StepAssemblyData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e 
     (hf' : f' ∉ insert e S), (f, b) ≠ (f', b') →
     Disjoint (survivingFlag f b hf).neighborhood (survivingFlag f' b' hf').neighborhood
 
-namespace StepAssemblyData
+namespace StepData
 
 variable {G : MarkedManifoldGraph.{u}} {S : Finset G.Edge} {e : G.Edge}
-variable (D : StepAssemblyData G S e)
+variable (D : PartialRealization.StepData G S e)
 
 def partialRealization : PartialRealization G (insert e S) where
   realization := D.realization
@@ -486,13 +486,13 @@ def partialRealizationFlagMarking : (D.partialRealization).FlagMarking where
   neighborhood_disjoint := fun f f' b b' hf hf' hne =>
     D.survivingFlag_neighborhood_disjoint f f' b b' hf hf' hne
 
-theorem exists_partialRealization_and_flagMarking (D : StepAssemblyData G S e) :
+theorem exists_partialRealization_and_flagMarking (D : StepData G S e) :
     ∃ P' : PartialRealization G (insert e S),
       P'.SeamEquation e (Finset.mem_insert_self e S) ∧ Nonempty P'.FlagMarking :=
   ⟨D.partialRealization, D.partialRealization_seamEquation,
     ⟨D.partialRealizationFlagMarking⟩⟩
 
-end StepAssemblyData
+end StepData
 
 end PartialRealization
 

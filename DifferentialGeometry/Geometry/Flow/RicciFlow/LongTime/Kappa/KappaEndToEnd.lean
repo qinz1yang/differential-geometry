@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlock
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Consumer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,8 +18,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stageScalarDeriv_of_native_C11Q2 {H : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData_C11K H) (n : ℕ) (j : Fin ((H n).eventCount + 1))
+theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
+    (N : Pre841NativeData H) (n : ℕ) (j : Fin ((H n).eventCount + 1))
     (y : ((H n).stage j).Carrier) (s : ℝ) (hs : s ∈ Ioo ((H n).time j) ((H n).stageEndTime j))
     (hq : (N.params.neckRadius s ^ 2)⁻¹ < metricScalarAt ((H n).stageMetric j s) y) :
     |derivWithin (fun z => metricScalarAt ((H n).stageMetric j z) y) (Iic s) s| ≤
@@ -42,14 +43,14 @@ theorem stageScalarDeriv_of_native_C11Q2 {H : ℕ → ObservedHistory.{u}}
     rw [(H n).stageEndTime_last] at hs
     exact N.time_derivative_final n hlt y s hs hq
 
-theorem surgeryActionBarrier_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s) (hΛ : ∀ A, 0 < A → 0 < Λ A)
-    (hscale : KappaWindowScale_C11Q2 P g N.params α N.params.neckRadius Λ
+    (hscale : KappaWindowScale P g N.params α N.params.neckRadius Λ
       (fun t => (N.params.neckRadius t ^ 2)⁻¹) (fun t => N.params.neckRadius (t / 2)) N.Ctime) :
-    SurgeryActionBarrier_C11Q F δ α N.params.neckRadius Λ := by
-  refine surgeryActionBarrier_of_window_C11Q2 N.params N.records N.canonical_windows hδ hΛ
+    SurgeryActionBarrier F δ α N.params.neckRadius Λ := by
+  refine surgeryActionBarrier_of_window N.params N.records N.canonical_windows hδ hΛ
     (fun t ht => N.params.neckRadius_pos t ht.le) _ _
     (fun t ht => inv_pos.mpr (pow_pos (N.params.neckRadius_pos t ht.le) 2))
     (fun t ht => N.params.neckRadius_pos (t / 2) (by positivity)) ?_ N.Ctime ?_ hscale
@@ -58,7 +59,7 @@ theorem surgeryActionBarrier_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P
     exact N.radius_antitone (show t / 2 ∈ Ici (0 : ℝ) from ht2)
       (show s ∈ Ici (0 : ℝ) from ht2.trans hs1) hs1
   · intro n t j y _ s hs hst hq
-    refine stageScalarDeriv_of_native_C11Q2 N n j y s hs (lt_of_le_of_lt ?_ hq)
+    refine stageScalarDeriv_of_native N n j y s hs (lt_of_le_of_lt ?_ hq)
     have hs0 : 0 ≤ s := ((F.tower.history n).toHistory.time_nonneg j).trans hs.1.le
     have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.2.1
     have hρt := N.params.neckRadius_pos t ht0
@@ -67,33 +68,33 @@ theorem surgeryActionBarrier_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P
         hst.le
     exact inv_anti₀ (pow_pos hρt 2) (pow_le_pow_left₀ hρt.le hanti 2)
 
-theorem localKappaWideSupply_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWideSupply_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
-    (hW : WeightedMinBound_C11Q2 F δ α N.params.neckRadius C)
-    (hB : SeedRegularBlock_C11Q2 F δ α N.params.neckRadius (weightedMinLengthConst_C11Q2 C) D κ)
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (hW : WeightedMinBound F δ α N.params.neckRadius C)
+    (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
-    (hscale : KappaWindowScale_C11Q2 P g N.params α N.params.neckRadius
-      (weightedMinLevel_C11Q2 C) (fun t => (N.params.neckRadius t ^ 2)⁻¹)
+    (hscale : KappaWindowScale P g N.params α N.params.neckRadius
+      (weightedMinLevel C) (fun t => (N.params.neckRadius t ^ 2)⁻¹)
       (fun t => N.params.neckRadius (t / 2)) N.Ctime) :
-    LocalKappaWideSupply_C11Q F δ α N.params.neckRadius :=
-  localKappa_of_weightedMinBound_block_C11Q2 hW
-    (surgeryActionBarrier_of_native_C11Q2 N hδ (fun A _ => weightedMinLevel_pos_C11Q2 C A)
+    LocalKappaWideSupply F δ α N.params.neckRadius :=
+  localKappa_of_weightedMinBound_block hW
+    (surgeryActionBarrier_of_native N hδ (fun A _ => weightedMinLevel_pos C A)
       hscale)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_pre841Data_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_pre841Data_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData_C11K (fun n => (F.tower.history n).toHistory))
-    (hW : WeightedMinBound_C11Q2 F δ α N.params.neckRadius C)
-    (hB : SeedRegularBlock_C11Q2 F δ α N.params.neckRadius (weightedMinLengthConst_C11Q2 C) D κ)
+    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (hW : WeightedMinBound F δ α N.params.neckRadius C)
+    (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
-    (hscale : KappaWindowScale_C11Q2 P g N.params α N.params.neckRadius
-      (weightedMinLevel_C11Q2 C) (fun t => (N.params.neckRadius t ^ 2)⁻¹)
+    (hscale : KappaWindowScale P g N.params α N.params.neckRadius
+      (weightedMinLevel C) (fun t => (N.params.neckRadius t ^ 2)⁻¹)
       (fun t => N.params.neckRadius (t / 2)) N.Ctime)
-    (hacc : LargerBallAccuracySupply_C11S δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
+    (hacc : LargerBallAccuracySupply δ α) {A κ' : ℝ} (hA : 0 < A) (hκ' : 0 < κ')
     (hsmallScale : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -154,13 +155,13 @@ theorem nonempty_pre841Data_of_native_C11Q2 {P : OrientedThreeStage.{u}} {g : P.
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data_C11K (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  have hloc : LocalKappaSupply_P6B F δ α N.params.neckRadius :=
-    (localKappaWideSupply_of_native_C11Q2 N hW hB hκ hδ hscale).toP6B
+    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
+    (localKappaWideSupply_of_native N hW hB hκ hδ hscale).toLocalKappaSupply
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
-    localKappaWindow_of_late_P6B (localKappaLateSupply_of_envelope_P6B hacc hloc) A hA
-  have hW0 := localKappaWindow_zero_of_window_and_small_C11V hW₁ hsmallScale
-  exact ⟨pre841Data_of_window_C11K (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+    localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
+  have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
+  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

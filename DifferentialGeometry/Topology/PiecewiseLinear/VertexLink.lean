@@ -16,9 +16,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem coarse_edge_subset_of_incident_section34_edge (e : Section34EdgeIndex 𝒦 𝒦')
+theorem coarse_edge_subset_of_incident_section34_edge (e : EdgeIndex 𝒦 𝒦')
     {E F : Finset Ea} (hE : E ∈ 𝒦.complex.faces) (hF : F ∈ 𝒦.complex.faces) (hEcard : E.card = 2)
-    (heE : Section34Incident e.1 E) (heF : Section34Incident e.1 F) : E ⊆ F := by
+    (heE : Incident e.1 E) (heF : Incident e.1 F) : E ⊆ F := by
   classical
   have hsub : (e.1 : Set Ea) ⊆ affineSpan ℝ ((E ∩ F : Finset Ea) : Set Ea) := by
     intro x hx
@@ -33,10 +33,10 @@ theorem coarse_edge_subset_of_incident_section34_edge (e : Section34EdgeIndex �
   exact Finset.inter_eq_left.mp hleft
 
 omit [FiniteDimensional ℝ Ea] in
-theorem coarse_edges_eq_of_section34_edge (e : Section34EdgeIndex 𝒦 𝒦')
+theorem coarse_edges_eq_of_section34_edge (e : EdgeIndex 𝒦 𝒦')
     {E F : Finset Ea} (hE : E ∈ 𝒦.complex.faces) (hF : F ∈ 𝒦.complex.faces)
     (hEcard : E.card = 2) (hFcard : F.card = 2)
-    (heE : Section34Incident e.1 E) (heF : Section34Incident e.1 F) : E = F :=
+    (heE : Incident e.1 E) (heF : Incident e.1 F) : E = F :=
   Finset.eq_of_subset_of_card_le
     (coarse_edge_subset_of_incident_section34_edge e hE hF hEcard heE heF)
     (by rw [hEcard, hFcard])
@@ -44,11 +44,11 @@ theorem coarse_edges_eq_of_section34_edge (e : Section34EdgeIndex 𝒦 𝒦')
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_coarse_edge_at_section34_subdivision_vertex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
-    (hmap : 𝒦'.map = 𝒦.map) (w : Section34VertexIndex 𝒦 𝒦') {v : Ea}
+    (hmap : 𝒦'.map = 𝒦.map) (w : VertexIndex 𝒦 𝒦') {v : Ea}
     (hwv : w.1 = {v}) (hv : {v} ∉ 𝒦.complex.faces)
-    (e : Section34EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
+    (e : EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
     ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ v ∈ openSimplex E ∧
-      ∀ d : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Section34Incident d.1 E := by
+      ∀ d : EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Incident d.1 E := by
   classical
   obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
   have hvw : v ∈ w.1 := hwv.symm ▸ Finset.mem_singleton_self v
@@ -74,12 +74,12 @@ theorem exists_coarse_edge_at_section34_subdivision_vertex
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_section34_edge_parametrization_of_vertex_link [DecidableEq Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (w : Section34VertexIndex 𝒦 𝒦') {v : Ea} (hwv : w.1 = {v})
+    (w : VertexIndex 𝒦 𝒦') {v : Ea} (hwv : w.1 = {v})
     (hv : ({v} : Finset Ea) ∈ 𝒦.complex.faces) :
-    ∃ f : (SimplicialComplex.geometricLink 𝒦.complex {v}).vertices → Section34EdgeIndex 𝒦 𝒦',
+    ∃ f : (SimplicialComplex.geometricLink 𝒦.complex {v}).vertices → EdgeIndex 𝒦 𝒦',
       (∀ x, w.1 ⊆ (f x).1) ∧
-      (∀ x, Section34Incident (f x).1 {v, (x : Ea)}) ∧ Function.Injective f ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → ∃ x, f x = e := by
+      (∀ x, Incident (f x).1 {v, (x : Ea)}) ∧ Function.Injective f ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → ∃ x, f x = e := by
   classical
   let L := SimplicialComplex.geometricLink 𝒦.complex {v}
   have hneighbor : ∀ x : L.vertices, (x : Ea) ≠ v ∧

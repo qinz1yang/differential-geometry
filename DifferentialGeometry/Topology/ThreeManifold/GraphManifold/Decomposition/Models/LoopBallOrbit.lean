@@ -9,14 +9,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem ballOrbit_chart (x : EuclideanSpace ℝ (Fin 3)) :
-    loopActualBallChart x = modelSphere.{0} 1 (ballMap (1 / 16) 0 x) := by
-  rw [loopActualBallChart, modelBallChart_apply]
+    loopBallChart x = modelSphere.{0} 1 (ballMap (1 / 16) 0 x) := by
+  rw [loopBallChart, modelBallChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, ballSphere]
 
 private theorem ballOrbit_model_bound {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) : ‖(ballMap (1 / 16) 0 x).1‖ ^ 2 ≤ 2 := by
-  rw [loopActualBallChart_source, mem_ball_zero_iff] at hx
+    (hx : x ∈ loopBallChart.source) : ‖(ballMap (1 / 16) 0 x).1‖ ^ 2 ≤ 2 := by
+  rw [loopBallChart_source, mem_ball_zero_iff] at hx
   have hm := ballMap_mem_modelSlab (by norm_num : 0 < (1 / 16 : ℝ))
     (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) (by norm_num : 0 < (1 : ℕ)) 0 hx
   have hn := norm_nonneg (ballMap (1 / 16) 0 x).1
@@ -44,9 +44,9 @@ theorem loopBallRotation_norm (x : EuclideanSpace ℝ (Fin 3)) (θ : Circle) :
   nlinarith [norm_nonneg (loopBallRotation x θ), norm_nonneg x]
 
 theorem loopBallRotation_source {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (θ : Circle) :
-    loopBallRotation x θ ∈ loopActualBallChart.source := by
-  rw [loopActualBallChart_source, mem_ball_zero_iff] at hx ⊢
+    (hx : x ∈ loopBallChart.source) (θ : Circle) :
+    loopBallRotation x θ ∈ loopBallChart.source := by
+  rw [loopBallChart_source, mem_ball_zero_iff] at hx ⊢
   rwa [loopBallRotation_norm]
 
 private def ballOrbitAmplitude (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
@@ -54,7 +54,7 @@ private def ballOrbitAmplitude (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
     ‖(ballCoord x).1‖
 
 private theorem ballOrbit_coord_nonzero {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (hd : loopActualBallChart x ∈ loopCircleDomain) :
+    (hx : x ∈ loopBallChart.source) (hd : loopBallChart x ∈ loopCircleDomain) :
     (ballCoord x).1 ≠ 0 := by
   intro he
   apply hd
@@ -62,15 +62,15 @@ private theorem ballOrbit_coord_nonzero {x : EuclideanSpace ℝ (Fin 3)}
   simp [he, modelFirst, modelPlaneComplex]
 
 private theorem ballOrbit_amplitude_pos {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (hd : loopActualBallChart x ∈ loopCircleDomain) :
+    (hx : x ∈ loopBallChart.source) (hd : loopBallChart x ∈ loopCircleDomain) :
     0 < ballOrbitAmplitude x := by
   exact mul_pos (mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr (by norm_num)))
     (ballRatioSq_pos (by norm_num) (by norm_num) _ _))
     (norm_pos_iff.mpr (ballOrbit_coord_nonzero hx hd))
 
 theorem loopBallRotation_first {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (θ : Circle) :
-    sphereFirst (loopActualBallChart (loopBallRotation x θ)) =
+    (hx : x ∈ loopBallChart.source) (θ : Circle) :
+    sphereFirst (loopBallChart (loopBallRotation x θ)) =
       ballOrbitAmplitude x • (θ : ℂ) := by
   rw [ballOrbit_chart, sphereFirst_modelSphere 1
     (ballOrbit_model_bound (loopBallRotation_source hx θ)), ballMap_apply,
@@ -82,9 +82,9 @@ theorem loopBallRotation_first {x : EuclideanSpace ℝ (Fin 3)}
   rfl
 
 theorem loopBallRotation_second {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (θ : Circle) :
-    sphereSecond (loopActualBallChart (loopBallRotation x θ)) =
-      sphereSecond (loopActualBallChart x) := by
+    (hx : x ∈ loopBallChart.source) (θ : Circle) :
+    sphereSecond (loopBallChart (loopBallRotation x θ)) =
+      sphereSecond (loopBallChart x) := by
   rw [ballOrbit_chart, ballOrbit_chart,
     sphereSecond_modelSphere 1 (ballOrbit_model_bound (loopBallRotation_source hx θ)),
     sphereSecond_modelSphere 1 (ballOrbit_model_bound hx)]
@@ -100,23 +100,23 @@ theorem loopBallRotation_second {x : EuclideanSpace ℝ (Fin 3)}
   simp only [modelSecond, hn, hh]
 
 theorem loopBallRotation_domain {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (hd : loopActualBallChart x ∈ loopCircleDomain)
-    (θ : Circle) : loopActualBallChart (loopBallRotation x θ) ∈ loopCircleDomain := by
+    (hx : x ∈ loopBallChart.source) (hd : loopBallChart x ∈ loopCircleDomain)
+    (θ : Circle) : loopBallChart (loopBallRotation x θ) ∈ loopCircleDomain := by
   change sphereFirst _ ≠ 0
   rw [loopBallRotation_first hx θ]
   exact smul_ne_zero (ballOrbit_amplitude_pos hx hd).ne' (Circle.coe_ne_zero θ)
 
 theorem loopBallRotation_section {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (hd : loopActualBallChart x ∈ loopCircleDomain) :
-    loopCircleSection (loopCircleProjection ⟨loopActualBallChart x, hd⟩) =
-      loopActualBallChart (loopBallRotation x 1) := by
-  let z := loopCircleProjection ⟨loopActualBallChart x, hd⟩
-  have he : loopCircleCoordinates.symm (loopActualBallChart (loopBallRotation x 1)) =
+    (hx : x ∈ loopBallChart.source) (hd : loopBallChart x ∈ loopCircleDomain) :
+    loopCircleSection (loopCircleProjection ⟨loopBallChart x, hd⟩) =
+      loopBallChart (loopBallRotation x 1) := by
+  let z := loopCircleProjection ⟨loopBallChart x, hd⟩
+  have he : loopCircleCoordinates.symm (loopBallChart (loopBallRotation x 1)) =
       (z.val, (1 : Circle)) := by
     rw [loopCircleCoordinates_inverse]
     apply Prod.ext
     · rw [loopBallRotation_second hx 1]
-      exact (loopCircleProjection_val ⟨loopActualBallChart x, hd⟩).symm
+      exact (loopCircleProjection_val ⟨loopBallChart x, hd⟩).symm
     · rw [loopBallRotation_first hx 1, unitOf_smul (ballOrbit_amplitude_pos hx hd)]
   have hs := loopCircleSection_inverse z
   have hh := congrArg loopCircleCoordinates (hs.trans he.symm)
@@ -124,12 +124,12 @@ theorem loopBallRotation_section {x : EuclideanSpace ℝ (Fin 3)}
     (hh.trans (loopCircleCoordinates.right_inv (loopBallRotation_domain hx hd 1)))
 
 theorem loopBallRotation_inverse_norm {x : EuclideanSpace ℝ (Fin 3)}
-    (hx : x ∈ loopActualBallChart.source) (hd : loopActualBallChart x ∈ loopCircleDomain) :
-    ‖loopActualBallChart.symm (loopCircleSection
-      (loopCircleProjection ⟨loopActualBallChart x, hd⟩))‖ = ‖x‖ := by
+    (hx : x ∈ loopBallChart.source) (hd : loopBallChart x ∈ loopCircleDomain) :
+    ‖loopBallChart.symm (loopCircleSection
+      (loopCircleProjection ⟨loopBallChart x, hd⟩))‖ = ‖x‖ := by
   rw [loopBallRotation_section hx hd]
-  have hh := loopActualBallChart.left_inv (loopBallRotation_source hx 1)
-  change loopActualBallChart.symm (loopActualBallChart (loopBallRotation x 1)) = _ at hh
+  have hh := loopBallChart.left_inv (loopBallRotation_source hx 1)
+  change loopBallChart.symm (loopBallChart (loopBallRotation x 1)) = _ at hh
   rw [hh, loopBallRotation_norm]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

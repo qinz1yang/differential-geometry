@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84SlabBarrier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scalar_continuousWithinAt_initial_S74 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem scalar_continuousWithinAt_initial {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Ico a s) a := by
   set φ := extChartAt ThreeModel y with hφ
@@ -38,15 +39,15 @@ theorem scalar_continuousWithinAt_initial_S74 {P : OrientedThreeStage.{u}} {a s 
   exact ContinuousWithinAt.comp (g := F) (f := fun v : ℝ => (v, φ y))
     (hF.continuousOn.continuousWithinAt hya) hpair hmaps
 
-theorem scalar_continuousWithinAt_Ico_S74 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem scalar_continuousWithinAt_Ico {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {c : ℝ} (hc : c ∈ Ico a s) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Ico a s) c := by
   rcases hc.1.eq_or_lt with rfl | hlt
-  · exact scalar_continuousWithinAt_initial_S74 G y
+  · exact scalar_continuousWithinAt_initial G y
   · have hd := G.hasDerivAt_scalar_scalarEvolutionRate ⟨hlt, hc.2⟩ y
     exact hd.continuousAt.continuousWithinAt
 
-theorem incoming_scalar_backward_barrier_Ico_S74 {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_barrier_Ico {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ} (hC : 0 < C)
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -60,7 +61,7 @@ theorem incoming_scalar_backward_barrier_Ico_S74 {P : OrientedThreeStage.{u}} {a
   · have hmem : Ico c s ∈ 𝓝[>] c :=
       mem_of_superset (Ioo_mem_nhdsGT hcs) Ioo_subset_Ico_self
     have hT : Tendsto (fun v => G.flow.scalar v y) (𝓝[>] c) (𝓝 (G.flow.scalar c y)) :=
-      ((scalar_continuousWithinAt_Ico_S74 G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
+      ((scalar_continuousWithinAt_Ico G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
         (nhdsWithin_le_of_mem hmem)
     have hψ : Tendsto (fun v => (β - 2 * C * (σ0 + (s - v)))⁻¹) (𝓝[>] c)
         (𝓝 ((β - 2 * C * (σ0 + (s - c)))⁻¹)) := by
@@ -69,7 +70,7 @@ theorem incoming_scalar_backward_barrier_Ico_S74 {P : OrientedThreeStage.{u}} {a
       exact this.tendsto.mono_left nhdsWithin_le_nhds
     refine le_of_tendsto_of_tendsto hT hψ ?_
     filter_upwards [Ioo_mem_nhdsGT hcs] with v hv
-    exact incoming_scalar_backward_barrier_S74 G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB v hv
-  · exact incoming_scalar_backward_barrier_S74 G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB t ⟨hlt, ht.2⟩
+    exact incoming_scalar_backward_barrier G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB v hv
+  · exact incoming_scalar_backward_barrier G y hC hP2 hac hβ hβM hσ0 hθ hden hL hLB t ⟨hlt, ht.2⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

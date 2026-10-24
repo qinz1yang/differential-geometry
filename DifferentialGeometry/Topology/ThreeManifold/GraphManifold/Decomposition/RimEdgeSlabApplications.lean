@@ -14,36 +14,36 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
-theorem EdgeComponentModels.exists_edgeSlabFlow_GRIM {P : EdgeBundle W}
+theorem EdgeComponentModels.exists_edgeSlabFlow {P : EdgeBundle W}
     (M : EdgeComponentModels P) (i : Fin M.intervalCount) :
     ∃ (V : Set P.Base) (hV : IsOpen V) (φ : P.Base → ℝ) (ε : ℝ), 0 < ε ∧
       range (M.intervalBase i) ⊆ V ∧ (∀ t, φ (M.intervalBase i t) = t) ∧
       let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
-        (M := W.pieceInterior (edgeSlab_GRIM P V hV))
-      ∃ (r' : ℝ) (U : TopologicalSpace.Opens (W.pieceInterior (edgeSlab_GRIM P V hV)))
+        (M := W.pieceInterior (edgeSlab P V hV))
+      ∃ (r' : ℝ) (U : TopologicalSpace.Opens (W.pieceInterior (edgeSlab P V hV)))
         (Fl : ℝ → U ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin 3)), 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ U),
         0 < r' ∧
         ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
           (fun q : ℝ × U => Fl q.1 q.2) ∧
         Fl 0 = Diffeomorph.refl _ U ∞ ∧ (∀ s t, (Fl s).trans (Fl t) = Fl (s + t)) ∧
-        (∀ z : U, φ (P.proj (edgeSlabIncl_GRIM P V hV z)) = 0 →
-          -r' ≤ P.level - P.height (edgeSlabIncl_GRIM P V hV z) →
+        (∀ z : U, φ (P.proj (edgeSlabIncl P V hV z)) = 0 →
+          -r' ≤ P.level - P.height (edgeSlabIncl P V hV z) →
           ∀ t ∈ Ioo (-(ε / 2)) (1 + ε / 2),
-            φ (P.proj (edgeSlabIncl_GRIM P V hV (Fl t z))) = t) ∧
-        ∀ (z : U) (t : ℝ), |P.level - P.height (edgeSlabIncl_GRIM P V hV z)| < r' →
-          P.level - P.height (edgeSlabIncl_GRIM P V hV (Fl t z)) =
-            P.level - P.height (edgeSlabIncl_GRIM P V hV z) := by
+            φ (P.proj (edgeSlabIncl P V hV (Fl t z))) = t) ∧
+        ∀ (z : U) (t : ℝ), |P.level - P.height (edgeSlabIncl P V hV z)| < r' →
+          P.level - P.height (edgeSlabIncl P V hV (Fl t z)) =
+            P.level - P.height (edgeSlabIncl P V hV z) := by
   obtain ⟨V, φ, ε, hcoord⟩ :=
-    M.exists_intervalBase_twoSidedCoordinate_GRIM i
+    M.exists_intervalBase_twoSidedCoordinate i
   refine ⟨V, hcoord.1, φ, ε, hcoord.2.1, hcoord.2.2.1, hcoord.2.2.2.2.1, ?_⟩
   intro _
-  haveI : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab_GRIM P V hcoord.1)) :=
+  haveI : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab P V hcoord.1)) :=
     DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
-  have hbody := edgeSlab_transportHypotheses_GRIM P hcoord.1 hcoord.2.2.2.1
+  have hbody := edgeSlab_transportHypotheses P hcoord.1 hcoord.2.2.2.1
     hcoord.2.2.2.2.2.2.1 hcoord.2.2.2.2.2.2.2.2
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 1 + 1 + Module.finrank ℝ ℝ := by
     simp
@@ -57,4 +57,4 @@ theorem EdgeComponentModels.exists_edgeSlabFlow_GRIM {P : EdgeBundle W}
   obtain ⟨U, hU, D, hD⟩ := hEr.2.2
   exact ⟨r', ⟨U, hU⟩, D, hEr.1, hD.1, hD.2.1, hD.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

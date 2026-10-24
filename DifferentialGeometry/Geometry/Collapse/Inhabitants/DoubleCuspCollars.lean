@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 
 set_option autoImplicit false
 

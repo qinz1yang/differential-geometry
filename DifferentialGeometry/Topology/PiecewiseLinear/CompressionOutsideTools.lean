@@ -29,9 +29,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 omit [MetricSpace M₂] in
 open Classical in
-theorem section34TetraObstacle_update_subset {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} {s : Section34SimplexIndex 𝒦 3} {F Z : Set M₂}
-    (hFZ : F ⊆ fbl s ∪ Z) (t : Section34SimplexIndex 𝒦 4) :
+theorem section34TetraObstacle_update_subset {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3} {F Z : Set M₂}
+    (hFZ : F ⊆ fbl s ∪ Z) (t : SimplexIndex 𝒦 4) :
     section34TetraObstacle tgtV (Function.update fbl s F) t ⊆
       section34TetraObstacle tgtV fbl t ∪ Z := by
   classical
@@ -49,9 +49,9 @@ theorem section34TetraObstacle_update_subset {tgtV : Section34VertexIndex 𝒦 �
 omit [MetricSpace M₂] in
 open Classical in
 theorem section34TetraObstacle_update_of_not_incident
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂} {fbl : Section34SimplexIndex 𝒦 3 → Set M₂}
-    {s : Section34SimplexIndex 𝒦 3} (F : Set M₂) {t : Section34SimplexIndex 𝒦 4}
-    (hst : ¬ Section34Incident s.1 t.1) :
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {fbl : SimplexIndex 𝒦 3 → Set M₂}
+    {s : SimplexIndex 𝒦 3} (F : Set M₂) {t : SimplexIndex 𝒦 4}
+    (hst : ¬ Incident s.1 t.1) :
     section34TetraObstacle tgtV (Function.update fbl s F) t =
       section34TetraObstacle tgtV fbl t := by
   classical
@@ -64,26 +64,26 @@ theorem section34TetraObstacle_update_of_not_incident
   rw [Function.update_of_ne hne]
 
 open Classical in
-theorem Section34Exterior.update_of_subset_union {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} (hext : Section34Exterior 𝒦 𝒦' h H tgtV fbl)
-    {s : Section34SimplexIndex 𝒦 3} {F Z : Set M₂} (hFZ : F ⊆ fbl s ∪ Z)
-    (hZH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → Z ⊆ interior (H t.1))
-    (hr : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → ∃ r : M₂ → M₂,
+theorem Exterior.update_of_subset_union {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
+    {s : SimplexIndex 𝒦 3} {F Z : Set M₂} (hFZ : F ⊆ fbl s ∪ Z)
+    (hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → Z ⊆ interior (H t.1))
+    (hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
       ContinuousOn r (H t.1 \ section34TetraObstacle tgtV fbl t) ∧
       MapsTo r (H t.1 \ section34TetraObstacle tgtV fbl t)
         (H t.1 \ (section34TetraObstacle tgtV fbl t ∪ Z)) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
-      ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 t.1 →
+      ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' w.1, r y = y) :
-    Section34Exterior 𝒦 𝒦' h H tgtV (Function.update fbl s F) := by
+    Exterior 𝒦 𝒦' h H tgtV (Function.update fbl s F) := by
   classical
   obtain ⟨h1, h2, h3⟩ := hext
   refine ⟨fun t => ?_, h2, fun t w hw y hy hyH => ?_⟩
-  · by_cases hst : Section34Incident s.1 t.1
+  · by_cases hst : Incident s.1 t.1
     · exact (section34TetraObstacle_update_subset hFZ t).trans (union_subset (h1 t) (hZH t hst))
     · rw [section34TetraObstacle_update_of_not_incident F hst]
       exact h1 t
-  · by_cases hst : Section34Incident s.1 t.1
+  · by_cases hst : Incident s.1 t.1
     · obtain ⟨r, hrc, hrm, hrfr, hrw⟩ := hr t hst
       obtain ⟨hyo, z, hzC, hzfr⟩ := h3 t w hw y hy hyH
       have hyC : y ∈ H t.1 \ section34TetraObstacle tgtV fbl t := ⟨hyH, hyo⟩
@@ -120,34 +120,34 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 open Classical in
 theorem section34FaceBallInvariants_update_of_subset_union
-    {tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
-    {s : Section34SimplexIndex 𝒦 3} {F Fb Z : Set M₂} (hF : IsPLCellOn 3 F Fb)
+    {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
+    {s : SimplexIndex 𝒦 3} {F Fb Z : Set M₂} (hF : IsPLCellOn 3 F Fb)
     (hrim : h '' simplexRim 𝒦 s.1 ⊆ interior F) (hFZ : F ⊆ fbl s ∪ Z)
-    (hZV : ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 s.1 → Disjoint Z (tgtV w))
+    (hZV : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 s.1 → Disjoint Z (tgtV w))
     (hZs : ∀ s', s' ≠ s → Disjoint Z (fbl s'))
-    (hZH : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → Z ⊆ interior (H t.1))
-    (hr : ∀ t : Section34SimplexIndex 𝒦 4, Section34Incident s.1 t.1 → ∃ r : M₂ → M₂,
+    (hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → Z ⊆ interior (H t.1))
+    (hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
       ContinuousOn r (H t.1 \ section34TetraObstacle tgtV fbl t) ∧
       MapsTo r (H t.1 \ section34TetraObstacle tgtV fbl t)
         (H t.1 \ (section34TetraObstacle tgtV fbl t ∪ Z)) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
-      ∀ w : Section34VertexIndex 𝒦 𝒦', ¬ Section34Incident w.1 t.1 →
+      ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' w.1, r y = y)
     (h5 : ∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
       y ∈ c.source ∧ HasPLCrossingAt (c '' (Fb ∩ c.source))
         (c '' (frontier (⋃ w, tgtV w) ∩ c.source)) (c y))
-    (h6 : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ tgtEBd e,
+    (h6 : ∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ tgtEBd e,
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
           (c '' (Fb ∩ frontier (⋃ w, tgtV w) ∩ c.source)) (c '' (tgtEBd e ∩ c.source)) (c y))
     (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (section34FaceTorus tgtV s))
       (section34FaceTorus tgtV s))
-    (h8 : (Fb ∩ ⋃ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
+    (h8 : (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
-    Section34FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd (Function.update fbl s F)
+    FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd (Function.update fbl s F)
       (Function.update fblBd s Fb) := by
   classical
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10⟩ := hinv
@@ -166,7 +166,7 @@ theorem section34FaceBallInvariants_update_of_subset_union
     · simpa only [Function.update_self] using hrim
     · simpa only [Function.update_of_ne hs] using hc2 s'
   · by_cases hs : s' = s
-    · have hw' : ¬ Section34Incident w.1 s.1 := by rwa [hs] at hw
+    · have hw' : ¬ Incident w.1 s.1 := by rwa [hs] at hw
       rw [hs, Function.update_self]
       refine eq_empty_iff_forall_notMem.mpr fun x ⟨hxF, hxw⟩ => ?_
       rcases hFZ hxF with hx | hx

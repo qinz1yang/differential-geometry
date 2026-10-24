@@ -32,7 +32,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 section Coordinate
 
-theorem EdgeFamily.coord_lipschitz_max_KC4
+theorem EdgeFamily.coord_lipschitz_max
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X} (hj : j ∈ F.centres)
     (y z : X) : |F.coord j y - F.coord j z| ≤ max (1 + σc) 0 / ρ j * dist y z := by
   have hrj := hρ j
@@ -57,7 +57,7 @@ theorem EdgeFamily.coord_lipschitz_max_KC4
   change |C.coord y - C.coord z| ≤ max (1 + σc) 0 / ρ j * @dist X mX.toDist y z
   linarith
 
-theorem EdgeFamily.abs_deriv_le_max_KC4
+theorem EdgeFamily.abs_deriv_le_max
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {i : X} (hi : i ∈ F.centres)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x)
     (hw : (ρ i)⁻¹ ^ 2 * g.inner x w w = 1) :
@@ -66,7 +66,7 @@ theorem EdgeFamily.abs_deriv_le_max_KC4
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord i) x :=
     ((F.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-    (fun y _ z _ => F.coord_lipschitz_max_KC4 hi y z) w
+    (fun y _ z _ => F.coord_lipschitz_max hi y z) w
   have hg : g.inner x w w = ρ i ^ 2 := by
     have h2 : (ρ i)⁻¹ ^ 2 * ρ i ^ 2 = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
@@ -80,7 +80,7 @@ end Coordinate
 
 section Tags
 
-theorem egp06_block_bounds_KC4 :
+theorem block_bounds :
     0 ≤ 50 * (egpProfileConst + 1) ∧ 50 * (edgeProfileDerivativeBound + 1) ≤
       50 * (egpProfileConst + 1) ∧ 50 * (sgpProfileBound + 1) ≤ 50 * (egpProfileConst + 1) ∧
       50 * (zeroProfileBound + 1) ≤ 50 * (egpProfileConst + 1) := by
@@ -90,7 +90,7 @@ theorem egp06_block_bounds_KC4 :
   have hPz : zeroProfileBound ≤ egpProfileConst := (le_max_right _ _).trans (le_max_right _ _)
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-theorem egp06_own_tag_KC4
+theorem own_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j))
@@ -124,27 +124,27 @@ theorem egp06_own_tag_KC4
     ((L.edge.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt
       (by simp)
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
-    own_block_bounds_KC3.1.differentiable (by simp)
+    own_block_bounds.1.differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, cgpGlobalMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))) =
-      ρ j • blockLift_KC3 ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
-        (1 * L.edge.coord j y)) + (L.edge.cutoff j y - 1) • (ρ j • blockLift_KC3
+      ρ j • blockLift ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
+        (1 * L.edge.coord j y)) + (L.edge.cutoff j y - 1) • (ρ j • blockLift
           ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) (L.edge.coord j y))) :=
-    Eventually.of_forall fun y => own_block_split_KC4 (ρ j) (L.edge.cutoff j y) (L.edge.coord j y)
-  obtain ⟨hv, hd⟩ := mvfderiv_split_KC4 (I := 𝓘(ℝ, E3)) blockLift_KC3
+    Eventually.of_forall fun y => own_block_split (ρ j) (L.edge.cutoff j y) (L.edge.coord j y)
+  obtain ⟨hv, hd⟩ := mvfderiv_split (I := 𝓘(ℝ, E3)) blockLift
     (B := fun y => cgpGlobalMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))))
     (W := fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
     (W₀ := fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
     (c := L.edge.coord j) (ψ := fun y => L.edge.cutoff j y - 1)
     (r := ρ j) (s := 1) (R := ρ j) hB hcd (hW₀ _) (hW₀ _) hψd (by rw [hζ1, sub_self]) hdψ w
   have hown : egpModelComponent L Z j sgn c (.inr (.inr (.inl ⟨j, hjm⟩))) =
-      blockLift_KC3 ∘ fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)) := by
+      blockLift ∘ fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)) := by
     simp only [egpModelComponent, ite_true]
     rfl
-  rw [hown, fderiv_clm_comp_apply_KC3 blockLift_KC3 (hW₀ _), hv, hd, inv_smul_smul₀ hri.ne',
+  rw [hown, fderiv_clm_comp_apply blockLift (hW₀ _), hv, hd, inv_smul_smul₀ hri.ne',
     inv_smul_smul₀ hri.ne', one_mul, one_mul]
   exact ⟨rfl, rfl⟩
 
-theorem egp06_edge_tag_KC4
+theorem edge_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j))
@@ -204,36 +204,36 @@ theorem egp06_edge_tag_KC4
     nlinarith [h1.1, h1.2, h2.1, h2.2]
   have hdψ := hmax.mvfderiv_eq_zero (I := 𝓘(ℝ, E3)) BoundarylessManifold.isInteriorPoint
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
-    own_block_bounds_KC3.1.differentiable (by simp)
-  have hWd : Differentiable ℝ (graphPacketModelBlock Δ sj) :=
+    own_block_bounds.1.differentiable (by simp)
+  have hWd : Differentiable ℝ (scaledModelBlock Δ sj) :=
     (contDiff_graphPacketModelBlock Δ sj).differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, cgpGlobalMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))) =
-      ρ i • blockLift_KC3 (graphPacketModelBlock Δ sj (sj * L.edge.coord j y)) +
+      ρ i • blockLift (scaledModelBlock Δ sj (sj * L.edge.coord j y)) +
         (L.edge.cutoff j y - scaledEdgeCoordinateProfile Δ (L.edge.coord j y)) •
-          (ρ j • blockLift_KC3 ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
+          (ρ j • blockLift ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
             WithLp 2 (ℝ × ℝ))) (L.edge.coord j y))) :=
     Eventually.of_forall fun y =>
-      block_split_KC4 (scaledEdgeCoordinateProfile Δ) hsj0 hrs (L.edge.cutoff j y)
+      block_split (scaledEdgeCoordinateProfile Δ) hsj0 hrs (L.edge.cutoff j y)
         (L.edge.coord j y)
-  obtain ⟨hv, hd⟩ := mvfderiv_split_KC4 (I := 𝓘(ℝ, E3)) blockLift_KC3
+  obtain ⟨hv, hd⟩ := mvfderiv_split (I := 𝓘(ℝ, E3)) blockLift
     (B := fun y => cgpGlobalMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))))
-    (W := graphPacketModelBlock Δ sj)
+    (W := scaledModelBlock Δ sj)
     (W₀ := fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
     (c := L.edge.coord j)
     (ψ := fun y => L.edge.cutoff j y - scaledEdgeCoordinateProfile Δ (L.edge.coord j y))
     (r := ρ i) (s := sj) (R := ρ j) hB hcd (hWd _) (hW₀ _) hψd hψ0 hdψ w
   have hcomp : egpModelComponent L Z i sgn c (.inr (.inr (.inl ⟨j, hjm⟩))) =
-      fun a => blockLift_KC3 (graphPacketModelBlock Δ sj
+      fun a => blockLift (scaledModelBlock Δ sj
         (sgn (.inr (.inr (.inl ⟨j, hjm⟩))) * a + c (.inr (.inr (.inl ⟨j, hjm⟩))))) := by
     simp only [egpModelComponent, hji, hjl, ite_true, ite_false, hsjdef]
-  obtain ⟨hB0, hBe, -, -⟩ := egp06_block_bounds_KC4
+  obtain ⟨hB0, hBe, -, -⟩ := block_bounds
   have hb := graphPacketModelBlock_derivative_bounds hΔ hs
-  exact tag_compare_KC4 blockLift_KC3 norm_blockLift_apply_KC3
+  exact tag_compare blockLift norm_blockLift_apply
     ((contDiff_graphPacketModelBlock Δ sj).of_le (by simp)) hB0
     (fun y => (hb y).1.trans hBe) (fun y => (hb y).2.trans hBe) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-theorem egp06_slim_tag_KC4 {Lmax : ℝ}
+theorem slim_tag {Lmax : ℝ}
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) {i : X}
     (sgn c : CGPTag L.toLocalChartFamily Z → ℝ) (j : L.slim.finite_centres.toFinset)
@@ -267,7 +267,7 @@ theorem egp06_slim_tag_KC4 {Lmax : ℝ}
   obtain ⟨cj, hcjdef⟩ : ∃ cj : X → ℝ, cj = (L.slim.centre j hjc).coord := ⟨_, rfl⟩
   have hcc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ cj x := by
     rw [hcjdef]
-    exact (fc18_slim_row L.toLocalChartFamily hΔ0 hjc).2.2.2.contMDiffAt
+    exact (slim_row L.toLocalChartFamily hΔ0 hjc).2.2.2.contMDiffAt
       (isOpen_ball.mem_nhds hxj)
   have hcd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cj x := hcc.mdifferentiableAt (by simp)
   have hcut : ∀ y ∈ ball j (10 ^ 6 * Δ * ρ j),
@@ -294,38 +294,38 @@ theorem egp06_slim_tag_KC4 {Lmax : ℝ}
     rw [hy, hψ0]
   have hdψ := hmax.mvfderiv_eq_zero (I := 𝓘(ℝ, E3)) BoundarylessManifold.isInteriorPoint
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
-    own_block_bounds_KC3.1.differentiable (by simp)
+    own_block_bounds.1.differentiable (by simp)
   have hWd : Differentiable ℝ (sgpModelBlock (10 ^ 5 * Δ) sj) :=
     (contDiff_sgpModelBlock (10 ^ 5 * Δ) sj).differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, cgpGlobalMap L.toLocalChartFamily Z y (.inr (.inl ⟨j, hjm⟩)) =
-      ρ i • blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) sj (sj * cj y)) +
+      ρ i • blockLift (sgpModelBlock (10 ^ 5 * Δ) sj (sj * cj y)) +
         (L.slim.cutoff j y - sgpProfile (10 ^ 5 * Δ) (cj y)) •
-          (ρ j • blockLift_KC3 ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
+          (ρ j • blockLift ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
             WithLp 2 (ℝ × ℝ))) (cj y))) := by
     refine Eventually.of_forall fun y => ?_
     rw [hcjdef]
-    exact block_split_KC4 (sgpProfile (10 ^ 5 * Δ)) hsj0 hrs (L.slim.cutoff j y)
+    exact block_split (sgpProfile (10 ^ 5 * Δ)) hsj0 hrs (L.slim.cutoff j y)
       ((L.slim.centre j hjc).coord y)
-  obtain ⟨hv, hd⟩ := mvfderiv_split_KC4 (I := 𝓘(ℝ, E3)) blockLift_KC3
+  obtain ⟨hv, hd⟩ := mvfderiv_split (I := 𝓘(ℝ, E3)) blockLift
     (B := fun y => cgpGlobalMap L.toLocalChartFamily Z y (.inr (.inl ⟨j, hjm⟩)))
     (W := sgpModelBlock (10 ^ 5 * Δ) sj)
     (W₀ := fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
     (c := cj) (ψ := fun y => L.slim.cutoff j y - sgpProfile (10 ^ 5 * Δ) (cj y))
     (r := ρ i) (s := sj) (R := ρ j) hB hcd (hWd _) (hW₀ _) hψd hψ0 hdψ w
   have hcomp : egpModelComponent L.toLocalChartFamily Z i sgn c (.inr (.inl ⟨j, hjm⟩)) =
-      fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) sj
+      fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) sj
         (sgn (.inr (.inl ⟨j, hjm⟩)) * a + c (.inr (.inl ⟨j, hjm⟩)))) := by
     simp only [egpModelComponent, hjl, ite_true, hsjdef]
-  obtain ⟨hB0, -, hBs, -⟩ := egp06_block_bounds_KC4
+  obtain ⟨hB0, -, hBs, -⟩ := block_bounds
   have hℓ : 1 ≤ 10 ^ 5 * Δ := by linarith
   have hb := sgpModelBlock_derivative_bounds hℓ hs
   rw [← hcjdef] at hu hdu
-  exact tag_compare_KC4 blockLift_KC3 norm_blockLift_apply_KC3
+  exact tag_compare blockLift norm_blockLift_apply
     ((contDiff_sgpModelBlock (10 ^ 5 * Δ) sj).of_le (by simp)) hB0
     (fun y => (hb y).1.trans hBs) (fun y => (hb y).2.trans hBs) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-theorem egp06_zero_tag_KC4
+theorem zero_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}
     (sgn c : CGPTag L Z → ℝ) (k : Z.finite_centres.toFinset)
@@ -374,20 +374,20 @@ theorem egp06_zero_tag_KC4
     rw [hψ]
     exact mvfderiv_const 0
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
-    own_block_bounds_KC3.1.differentiable (by simp)
+    own_block_bounds.1.differentiable (by simp)
   have hWd : Differentiable ℝ (zeroModelBlock s₀) :=
     (contDiff_zeroModelBlock s₀).differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, cgpGlobalMap L Z y (.inr (.inr (.inr (.inl ⟨k, hkm⟩)))) =
-      ρ i • blockLift_KC3 (zeroModelBlock s₀ (s₀ * u₀ y)) +
+      ρ i • blockLift (zeroModelBlock s₀ (s₀ * u₀ y)) +
         (annularCutoff cutoffProfile (u₀ y) - annularCutoff cutoffProfile (u₀ y)) •
-          (R₀ • blockLift_KC3 ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
+          (R₀ • blockLift ((fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) :
             WithLp 2 (ℝ × ℝ))) (u₀ y))) := by
     refine Eventually.of_forall fun y => ?_
     have hrs' : ρ i * s₀ = (Z.zero k hkc).radius := by rw [hrs, hR₀]
     rw [hR₀, hu₀]
-    exact block_split_KC4 (R := (Z.zero k hkc).radius) (annularCutoff cutoffProfile) hs₀0 hrs'
+    exact block_split (R := (Z.zero k hkc).radius) (annularCutoff cutoffProfile) hs₀0 hrs'
       (annularCutoff cutoffProfile ((Z.zero k hkc).radial y)) ((Z.zero k hkc).radial y)
-  obtain ⟨hv, hd⟩ := mvfderiv_split_KC4 (I := 𝓘(ℝ, E3)) blockLift_KC3
+  obtain ⟨hv, hd⟩ := mvfderiv_split (I := 𝓘(ℝ, E3)) blockLift
     (B := fun y => cgpGlobalMap L Z y (.inr (.inr (.inr (.inl ⟨k, hkm⟩)))))
     (W := zeroModelBlock s₀)
     (W₀ := fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)))
@@ -395,18 +395,18 @@ theorem egp06_zero_tag_KC4
     (ψ := fun y => annularCutoff cutoffProfile (u₀ y) - annularCutoff cutoffProfile (u₀ y))
     (r := ρ i) (s := s₀) (R := R₀) hB hrad (hWd _) (hW₀ _) hψd (sub_self _) hdψ w
   have hcomp : egpModelComponent L Z i sgn c (.inr (.inr (.inr (.inl ⟨k, hkm⟩)))) =
-      fun a => blockLift_KC3 (zeroModelBlock s₀
+      fun a => blockLift (zeroModelBlock s₀
         (sgn (.inr (.inr (.inr (.inl ⟨k, hkm⟩)))) * a +
           c (.inr (.inr (.inr (.inl ⟨k, hkm⟩)))))) := by
     simp only [egpModelComponent, hkl, ite_true, hs₀def, hR₀]
-  obtain ⟨hB0, -, -, hBz⟩ := egp06_block_bounds_KC4
+  obtain ⟨hB0, -, -, hBz⟩ := block_bounds
   have hb := zeroModelBlock_derivative_bounds hs
-  exact tag_compare_KC4 blockLift_KC3 norm_blockLift_apply_KC3
+  exact tag_compare blockLift norm_blockLift_apply
     ((contDiff_zeroModelBlock s₀).of_le (by simp)) hB0
     (fun y => (hb y).1.trans hBz) (fun y => (hb y).2.trans hBz) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
-theorem egp06_unlisted_tag_KC4
+theorem unlisted_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : CGPTag L Z → ℝ) (t : CGPTag L Z) (hl : ¬ egpModelListed L Z i t) {x : X}

@@ -11,7 +11,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

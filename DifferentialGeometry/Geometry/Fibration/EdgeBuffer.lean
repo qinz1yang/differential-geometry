@@ -24,7 +24,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem coarseBorder_slab_dist_le_KC {Y : Type*} [MetricSpace Y] {Q : Y → WithLp 2 (ℝ × ℝ)}
+theorem coarseBorder_slab_dist_le {Y : Type*} [MetricSpace Y] {Q : Y → WithLp 2 (ℝ × ℝ)}
     {p : Y} {A : Set Y} {f F ρ : Y → ℝ} {Δ τ μ lam a : ℝ} (hΔ : 0 < Δ) (ha0 : 0 ≤ a)
     (ha : a ≤ 5) (hμ : μ ≤ 1 / 10 ^ 8) (hlam : lam ≤ 1 / 10 ^ 8) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -122,7 +122,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-theorem LocalChartFamilyE.edge_enclosure_KC
+theorem LocalChartFamilyE.edge_enclosure
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     {j : X} (hj : j ∈ L.edge.centres) {x : X} {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 5)
@@ -135,7 +135,7 @@ theorem LocalChartFamilyE.edge_enclosure_KC
   have hlip := L.lipschitz_scale
   have hrj := hρ j
   have hrx := hρ x
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
   set A : Set X := closure
     {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'} with hA
   set lam : ℝ := 100 * Δ * (Real.toNNReal Λ : ℝ) with hlamdef
@@ -194,7 +194,7 @@ theorem LocalChartFamilyE.edge_enclosure_KC
     have h := C.center_mem
     rw [hcen'] at h
     exact h
-  have henc := coarseBorder_slab_dist_le_KC (Y := X) (Q := C.Qn) (p := j) (A := A)
+  have henc := coarseBorder_slab_dist_le (Y := X) (Q := C.Qn) (p := j) (A := A)
     (f := C.coord) (F := fun y => Fs y / ρ j) (ρ := fun y => ρ y / ρ j) hΔ ha0 ha
     hμ hlam1 hQp hdist hheight hpA hborder hxR hf hFn (div_pos hrx hrj) hρx hcoord htn
   have hdn : (ρ j)⁻¹ * @dist X mX.toDist x j ≤
@@ -221,7 +221,7 @@ theorem LocalChartFamilyE.edge_enclosure_KC
     change @dist X mX.toDist x j < 6 * Δ * ρ j
     nlinarith
 
-theorem edp03_buffer
+theorem edge_buffer
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) {j : X} (hj : j ∈ L.edge.centres) :
@@ -258,12 +258,11 @@ theorem edp03_buffer
   have hencl := fun {x : X} {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 5)
       (hx : x ∈ ball j (100 * Δ * ρ j)) (hfx : |L.edge.coord j x| ≤ a * Δ)
       (htx : L.edge.smoothing x / ρ x ≤ a * Δ) =>
-    L.edge_enclosure_KC hΔ0 hμ hτ hlam hj ha0 ha hx hfx htx
+    L.edge_enclosure hΔ0 hμ hτ hlam hj ha0 ha hx hfx htx
   have hY8 : Y ⊆ ball j (8 * Δ * ρ j) := fun p hp =>
     (hencl (by norm_num) le_rfl hp.1 hp.2.1.le hp.2.2.le).1
   refine ⟨hY8, (L.edge.contMDiffOn_coord hj).mono fun p hp => hp.1, ?_, ?_, ?_⟩
-  ·
-    intro p hp
+  · intro p hp
     refine ContMDiffAt.contMDiffWithinAt ?_
     rcases lt_or_ge (L.edge.smoothing p / ρ p) Δ with hlow | hhigh
     · have hev : ∀ᶠ y in 𝓝 p, L.edge.smoothing y / ρ y < Δ :=
@@ -280,9 +279,8 @@ theorem edp03_buffer
       rw [hH]
       exact contMDiffAt_const.mul
         (contDiff_edgeSublevelProfile.comp_contMDiffAt (ht.div_const Δ))
-  ·
-    intro p hp
-    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hrj hp.1
+  · intro p hp
+    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hp.1
     have hcen := L.edge.chart_center j hj
     unfold EdgeFamily.coord
     rw [dite_eq_left hj]
@@ -326,8 +324,7 @@ theorem edp03_buffer
     · refine lt_of_le_of_lt ?_ hlt
       rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
       nlinarith
-  ·
-    let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |L.edge.coord j p| ≤ 21 / 5 * Δ ∧
+  · let Qb : Set X := {p | dist p j ≤ 7 * Δ * ρ j ∧ |L.edge.coord j p| ≤ 21 / 5 * Δ ∧
       L.edge.smoothing p / ρ p ≤ 21 / 5 * Δ}
     have hQc : IsClosed Qb :=
       (isClosed_le (continuous_id.dist continuous_const) continuous_const).inter

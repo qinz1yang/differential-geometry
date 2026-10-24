@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
 
-theorem riemannianVolumeMeasure_image_le_of_local_edist_le_S14
+theorem riemannianVolumeMeasure_image_le_of_local_edist_le
     (hE : Module.finrank ℝ E = 3) (hF : Module.finrank ℝ F = 3)
     {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T3Space X]
     [SigmaCompactSpace X] [SecondCountableTopology X]

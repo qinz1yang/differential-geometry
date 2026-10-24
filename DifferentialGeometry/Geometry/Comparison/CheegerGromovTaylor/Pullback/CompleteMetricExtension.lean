@@ -91,7 +91,7 @@ omit [InnerProductSpace Real E] [FiniteDimensional Real E]
 theorem intrinsicInner_subset (R : Real) (hR : 0 < R) :
     Metric.ball (0 : E) (3 * R / 4) ⊆
       (intrinsicPullBall (E := E) R : Set E) :=
-  Metric.ball_subset_ball (by linarith)
+  _root_.Metric.ball_subset_ball (by linarith)
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
@@ -1855,8 +1855,8 @@ theorem intrinsicExtMetric_riemannOp_inner_le
         (Geometry.Curvature.riemannOp
           (Geometry.Connection.LeviCivita gPull) zU J V V) J := by
     exact (gExt.symm z _ _).trans
-      ((Geometry.Curvature.rm04_eq_inner gExt z J V J).symm.trans
-        (hcurvEq.trans ((Geometry.Curvature.rm04_eq_inner gPull zU J V J).trans
+      ((Geometry.Curvature.eq_inner gExt z J V J).symm.trans
+        (hcurvEq.trans ((Geometry.Curvature.eq_inner gPull zU J V J).trans
           (gPull.symm zU _ _))))
   change gExt.inner z _ J ≤ _
   rw [hinner]

@@ -139,23 +139,15 @@ open DifferentialGeometry.Algebra.Group
 open DifferentialGeometry.Topology.VanKampen
 
 structure ProjectiveConnectedSumPresentation where
-
   left : BasedConnectedClosedSmoothThreeManifold
-
   right : BasedConnectedClosedSmoothThreeManifold
-
   result : BasedConnectedClosedSmoothThreeManifold
-
   leftHomeomorph : left ≃ₜ DifferentialGeometry.Topology.RealProjectiveThree
-
   leftHomeomorph_basepoint :
     leftHomeomorph left.basepoint = DifferentialGeometry.Topology.realProjectiveThreeBasepoint
-
   rightHomeomorph : right ≃ₜ DifferentialGeometry.Topology.RealProjectiveThree
-
   rightHomeomorph_basepoint :
     rightHomeomorph right.basepoint = DifferentialGeometry.Topology.realProjectiveThreeBasepoint
-
   step : ConnectedSumStep left right result
 
 noncomputable def ProjectiveConnectedSumPresentation.leftFundamentalGroupEquiv

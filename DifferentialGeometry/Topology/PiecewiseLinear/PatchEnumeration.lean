@@ -16,13 +16,13 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
 private theorem incident_iff_mem_of_segment {e s : Finset Ea} (hs : s ∈ 𝒦.complex.faces)
     {u v : Ea} (huv : ({u, v} : Finset Ea) ∈ 𝒦.complex.faces) (he2 : 1 < e.card)
     (he : convexHull ℝ (e : Set Ea) ⊆ segment ℝ u v) (hus : u ∈ s) :
-    Section34Incident e s ↔ v ∈ s := by
+    Incident e s ↔ v ∈ s := by
   refine ⟨fun h => ?_, fun hvs => SimplicialComplex.section34Incident_of_subset_segment he hus hvs⟩
   by_contra hvs
   obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_ne he2 u
@@ -30,19 +30,19 @@ private theorem incident_iff_mem_of_segment {e s : Finset Ea} (hs : s ∈ 𝒦.c
       hs huv hx (he (subset_convexHull ℝ _ hx)) hxu hvs h
 
 open Classical in
-theorem Section34CutFrame.exists_patchEnum_of_vertex
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {t : Section34SimplexIndex 𝒦 4}
+theorem CutFrame.exists_patchEnum_of_vertex
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) {t : SimplexIndex 𝒦 4}
     {a b c d : Ea} (htabcd : t.1 = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {w : Section34VertexIndex 𝒦 𝒦'}
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {w : VertexIndex 𝒦 𝒦'}
     (hwa : w.1 = {a}) :
-    ∃ (sK : Fin 3 → Section34SimplexIndex 𝒦 3)
-      (eK : Fin 3 → Section34EdgeIndex 𝒦 𝒦'),
-      (∀ k, Section34Incident (sK k).1 t.1) ∧ (∀ k, Section34Incident w.1 (sK k).1) ∧
+    ∃ (sK : Fin 3 → SimplexIndex 𝒦 3)
+      (eK : Fin 3 → EdgeIndex 𝒦 𝒦'),
+      (∀ k, Incident (sK k).1 t.1) ∧ (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 → w.1 ⊆ e.1 →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 → w.1 ⊆ e.1 →
         ∃ k, e = eK k := by
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
@@ -67,20 +67,20 @@ theorem Section34CutFrame.exists_patchEnum_of_vertex
         (Finset.singleton_subset_iff.mpr hz))) (Finset.insert_nonempty _ _),
         Finset.card_eq_three.mpr ⟨_, _, _, hxy, hxz, hyz, rfl⟩⟩
   have hsub3 : ∀ {x y z : Ea}, x ∈ t.1 → y ∈ t.1 → z ∈ t.1 →
-      Section34Incident ({x, y, z} : Finset Ea) t.1 := fun hx hy hz q hq =>
+      Incident ({x, y, z} : Finset Ea) t.1 := fun hx hy hz q hq =>
     subset_convexHull ℝ _ ((Finset.insert_subset hx (Finset.insert_subset hy
       (Finset.singleton_subset_iff.mpr hz))) hq)
-  have hwinc : ∀ s : Finset Ea, a ∈ s → Section34Incident w.1 s := fun s has q hq => by
+  have hwinc : ∀ s : Finset Ea, a ∈ s → Incident w.1 s := fun s has q hq => by
     rw [hwa, Finset.coe_singleton, mem_singleton_iff] at hq
     rw [hq]
     exact subset_convexHull ℝ _ has
   obtain ⟨eb, haeb, hebseg, hebu⟩ := hcut.exists_edgeIndex_mem_subset_segment hab (hpair ha hb)
   obtain ⟨ec, haec, hecseg, hecu⟩ := hcut.exists_edgeIndex_mem_subset_segment hac (hpair ha hc)
   obtain ⟨ed, haed, hedseg, hedu⟩ := hcut.exists_edgeIndex_mem_subset_segment had (hpair ha hd)
-  have hcard2 : ∀ e : Section34EdgeIndex 𝒦 𝒦', 1 < e.1.card := fun e => by
+  have hcard2 : ∀ e : EdgeIndex 𝒦 𝒦', 1 < e.1.card := fun e => by
     rw [e.2.2.1]
     norm_num
-  have hedge_ne : ∀ {e e' : Section34EdgeIndex 𝒦 𝒦'} {x y : Ea}, x ∈ t.1 → y ∈ t.1 →
+  have hedge_ne : ∀ {e e' : EdgeIndex 𝒦 𝒦'} {x y : Ea}, x ∈ t.1 → y ∈ t.1 →
       x ≠ y → convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ a x →
       convexHull ℝ (e'.1 : Set Ea) ⊆ segment ℝ a y → e ≠ e' := by
     intro e e' x y hx hy hxy he he' hee
@@ -88,10 +88,10 @@ theorem Section34CutFrame.exists_patchEnum_of_vertex
     have hz1 := he (subset_convexHull ℝ _ hz)
     have hz2 : z ∈ segment ℝ a y := he' (by rw [← hee]; exact subset_convexHull ℝ _ hz)
     exact hza (SimplicialComplex.segment_inter_segment_subset_singleton ht ha hx hy hxy ⟨hz1, hz2⟩)
-  let sabd : Section34SimplexIndex 𝒦 3 := ⟨{a, b, d}, hface ha hb hd hab had hbd⟩
-  let sabc : Section34SimplexIndex 𝒦 3 := ⟨{a, b, c}, hface ha hb hc hab hac hbc⟩
-  let sacd : Section34SimplexIndex 𝒦 3 := ⟨{a, c, d}, hface ha hc hd hac had hcd⟩
-  have hsne : ∀ {s s' : Section34SimplexIndex 𝒦 3} {x : Ea}, x ∈ s'.1 → x ∉ s.1 →
+  let sabd : SimplexIndex 𝒦 3 := ⟨{a, b, d}, hface ha hb hd hab had hbd⟩
+  let sabc : SimplexIndex 𝒦 3 := ⟨{a, b, c}, hface ha hb hc hab hac hbc⟩
+  let sacd : SimplexIndex 𝒦 3 := ⟨{a, c, d}, hface ha hc hd hac had hcd⟩
+  have hsne : ∀ {s s' : SimplexIndex 𝒦 3} {x : Ea}, x ∈ s'.1 → x ∉ s.1 →
       s ≠ s' := fun hx hxs h => hxs (by rw [h]; exact hx)
   have h01 : sabd ≠ sabc := hsne (x := c) (by simp [sabc]) (by
     simp only [sabd, Finset.mem_insert, Finset.mem_singleton, not_or]
@@ -105,42 +105,42 @@ theorem Section34CutFrame.exists_patchEnum_of_vertex
   have hbc' := hedge_ne hb hc hbc hebseg hecseg
   have hbd' := hedge_ne hb hd hbd hebseg hedseg
   have hcd' := hedge_ne hc hd hcd hecseg hedseg
-  have hib : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Section34Incident eb.1 s ↔ b ∈ s) :=
+  have hib : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Incident eb.1 s ↔ b ∈ s) :=
     fun s hs has => incident_iff_mem_of_segment hs (hpair ha hb) (hcard2 eb)
       hebseg has
-  have hic : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Section34Incident ec.1 s ↔ c ∈ s) :=
+  have hic : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Incident ec.1 s ↔ c ∈ s) :=
     fun s hs has => incident_iff_mem_of_segment hs (hpair ha hc) (hcard2 ec)
       hecseg has
-  have hid : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Section34Incident ed.1 s ↔ d ∈ s) :=
+  have hid : ∀ s : Finset Ea, s ∈ 𝒦.complex.faces → a ∈ s → (Incident ed.1 s ↔ d ∈ s) :=
     fun s hs has => incident_iff_mem_of_segment hs (hpair ha hd) (hcard2 ed)
       hedseg has
-  have i00 : Section34Incident eb.1 sabd.1 := (hib _ sabd.2.1 (by simp [sabd])).mpr (by simp [sabd])
-  have i01 : ¬ Section34Incident ec.1 sabd.1 := fun h => by
+  have i00 : Incident eb.1 sabd.1 := (hib _ sabd.2.1 (by simp [sabd])).mpr (by simp [sabd])
+  have i01 : ¬ Incident ec.1 sabd.1 := fun h => by
     have h' := (hic _ sabd.2.1 (by simp [sabd])).mp h
     simp only [sabd, Finset.mem_insert, Finset.mem_singleton] at h'
     rcases h' with h' | h' | h'
     · exact hac h'.symm
     · exact hbc h'.symm
     · exact hcd h'
-  have i02 : Section34Incident ed.1 sabd.1 := (hid _ sabd.2.1 (by simp [sabd])).mpr (by simp [sabd])
-  have i10 : Section34Incident eb.1 sabc.1 := (hib _ sabc.2.1 (by simp [sabc])).mpr (by simp [sabc])
-  have i11 : Section34Incident ec.1 sabc.1 := (hic _ sabc.2.1 (by simp [sabc])).mpr (by simp [sabc])
-  have i12 : ¬ Section34Incident ed.1 sabc.1 := fun h => by
+  have i02 : Incident ed.1 sabd.1 := (hid _ sabd.2.1 (by simp [sabd])).mpr (by simp [sabd])
+  have i10 : Incident eb.1 sabc.1 := (hib _ sabc.2.1 (by simp [sabc])).mpr (by simp [sabc])
+  have i11 : Incident ec.1 sabc.1 := (hic _ sabc.2.1 (by simp [sabc])).mpr (by simp [sabc])
+  have i12 : ¬ Incident ed.1 sabc.1 := fun h => by
     have h' := (hid _ sabc.2.1 (by simp [sabc])).mp h
     simp only [sabc, Finset.mem_insert, Finset.mem_singleton] at h'
     rcases h' with h' | h' | h'
     · exact had h'.symm
     · exact hbd h'.symm
     · exact hcd h'.symm
-  have i20 : ¬ Section34Incident eb.1 sacd.1 := fun h => by
+  have i20 : ¬ Incident eb.1 sacd.1 := fun h => by
     have h' := (hib _ sacd.2.1 (by simp [sacd])).mp h
     simp only [sacd, Finset.mem_insert, Finset.mem_singleton] at h'
     rcases h' with h' | h' | h'
     · exact hab h'.symm
     · exact hbc h'
     · exact hbd h'
-  have i21 : Section34Incident ec.1 sacd.1 := (hic _ sacd.2.1 (by simp [sacd])).mpr (by simp [sacd])
-  have i22 : Section34Incident ed.1 sacd.1 := (hid _ sacd.2.1 (by simp [sacd])).mpr (by simp [sacd])
+  have i21 : Incident ec.1 sacd.1 := (hic _ sacd.2.1 (by simp [sacd])).mpr (by simp [sacd])
+  have i22 : Incident ed.1 sacd.1 := (hid _ sacd.2.1 (by simp [sacd])).mpr (by simp [sacd])
   refine ⟨![sabd, sabc, sacd], ![eb, ec, ed], fun k => ?_, fun k => ?_, fun k => ?_,
     fun i j hij => ?_, fun i j hij => ?_, fun k l => ?_, fun s hs hws => ?_,
     fun e he hwe => ?_⟩
@@ -246,19 +246,19 @@ private theorem eq_or_eq_of_mem_pair_inter_convexHull {x y a b p : Ea}
   exact hpb h
 
 open Classical in
-theorem Section34CutFrame.exists_patchEnum_of_edge
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {t : Section34SimplexIndex 𝒦 4}
+theorem CutFrame.exists_patchEnum_of_edge
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) {t : SimplexIndex 𝒦 4}
     {a b c d : Ea} (htabcd : t.1 = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {w : Section34VertexIndex 𝒦 𝒦'} {p : Ea}
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) {w : VertexIndex 𝒦 𝒦'} {p : Ea}
     (hwp : w.1 = {p}) (hp : p ∈ segment ℝ a b) (hpa : p ≠ a) (hpb : p ≠ b) :
-    ∃ (sK : Fin 2 → Section34SimplexIndex 𝒦 3)
-      (eK : Fin 2 → Section34EdgeIndex 𝒦 𝒦'),
-      (∀ k, Section34Incident (sK k).1 t.1) ∧ (∀ k, Section34Incident w.1 (sK k).1) ∧
+    ∃ (sK : Fin 2 → SimplexIndex 𝒦 3)
+      (eK : Fin 2 → EdgeIndex 𝒦 𝒦'),
+      (∀ k, Incident (sK k).1 t.1) ∧ (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 → w.1 ⊆ e.1 →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 → w.1 ⊆ e.1 →
         ∃ k, e = eK k := by
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
@@ -281,21 +281,21 @@ theorem Section34CutFrame.exists_patchEnum_of_edge
         (Finset.singleton_subset_iff.mpr hz))) (Finset.insert_nonempty _ _),
         Finset.card_eq_three.mpr ⟨_, _, _, hxy, hxz, hyz, rfl⟩⟩
   have hsub3 : ∀ {x y z : Ea}, x ∈ t.1 → y ∈ t.1 → z ∈ t.1 →
-      Section34Incident ({x, y, z} : Finset Ea) t.1 := fun hx hy hz q hq =>
+      Incident ({x, y, z} : Finset Ea) t.1 := fun hx hy hz q hq =>
     subset_convexHull ℝ _ ((Finset.insert_subset hx (Finset.insert_subset hy
       (Finset.singleton_subset_iff.mpr hz))) hq)
   have hpw : p ∈ w.1 := by
     rw [hwp]
     exact Finset.mem_singleton_self p
-  have hwinc : ∀ s : Finset Ea, a ∈ s → b ∈ s → Section34Incident w.1 s := fun s has hbs q hq => by
+  have hwinc : ∀ s : Finset Ea, a ∈ s → b ∈ s → Incident w.1 s := fun s has hbs q hq => by
     rw [hwp, Finset.coe_singleton, mem_singleton_iff] at hq
     rw [hq]
     exact (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ has)
       (subset_convexHull ℝ _ hbs) hp
-  have hcard2 : ∀ e : Section34EdgeIndex 𝒦 𝒦', 1 < e.1.card := fun e => by
+  have hcard2 : ∀ e : EdgeIndex 𝒦 𝒦', 1 < e.1.card := fun e => by
     rw [e.2.2.1]
     norm_num
-  have hedge_eq : ∀ e e' : Section34EdgeIndex 𝒦 𝒦', e.1 ⊆ e'.1 → e = e' := fun e e' h =>
+  have hedge_eq : ∀ e e' : EdgeIndex 𝒦 𝒦', e.1 ⊆ e'.1 → e = e' := fun e e' h =>
     Subtype.ext (Finset.eq_of_subset_of_card_le h (by rw [e.2.2.1, e'.2.2.1]))
   obtain ⟨n, wv, ev, -, hw0, hwn, hwpt, hev, -, hsurj, hfar⟩ :=
     hcut.exists_vertexIndex_path hab (hpair ha hb)
@@ -339,8 +339,8 @@ theorem Section34CutFrame.exists_patchEnum_of_edge
       rw [hev (j + 1) (by omega)]
       exact Finset.subset_union_right
     exact hfar j (by omega) (j + 2) hj2 (by omega) (ev (j + 1)) h1 h2
-  let sabc : Section34SimplexIndex 𝒦 3 := ⟨{a, b, c}, hface ha hb hc hab hac hbc⟩
-  let sabd : Section34SimplexIndex 𝒦 3 := ⟨{a, b, d}, hface ha hb hd hab had hbd⟩
+  let sabc : SimplexIndex 𝒦 3 := ⟨{a, b, c}, hface ha hb hc hab hac hbc⟩
+  let sabd : SimplexIndex 𝒦 3 := ⟨{a, b, d}, hface ha hb hd hab had hbd⟩
   have hne_s : sabc ≠ sabd := fun h => by
     have hc' : c ∈ ({a, b, d} : Finset Ea) := by
       have h' : ({a, b, c} : Finset Ea) = {a, b, d} := congrArg Subtype.val h
@@ -351,7 +351,7 @@ theorem Section34CutFrame.exists_patchEnum_of_edge
     · exact hac h'.symm
     · exact hbc h'.symm
     · exact hcd h'
-  have hinc_all : ∀ i < n, ∀ s : Finset Ea, a ∈ s → b ∈ s → Section34Incident (ev i).1 s :=
+  have hinc_all : ∀ i < n, ∀ s : Finset Ea, a ∈ s → b ∈ s → Incident (ev i).1 s :=
     fun i hi s has hbs =>
       SimplicialComplex.section34Incident_of_subset_segment (hevseg i hi) has hbs
   refine ⟨![sabc, sabd], ![ev j, ev (j + 1)], fun k => ?_, fun k => ?_, fun k => ?_,
@@ -451,17 +451,17 @@ theorem Section34CutFrame.exists_patchEnum_of_edge
       exact Finset.union_subset hpe' hqe
 
 open Classical in
-theorem Section34CutFrame.exists_patchEnum
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (t : Section34SimplexIndex 𝒦 4)
-    {w : Section34VertexIndex 𝒦 𝒦'} (hw : Section34Incident w.1 t.1) :
-    ∃ (m : ℕ) (sK : Fin (m + 2) → Section34SimplexIndex 𝒦 3)
-      (eK : Fin (m + 2) → Section34EdgeIndex 𝒦 𝒦'),
-      (∀ k, Section34Incident (sK k).1 t.1) ∧ (∀ k, Section34Incident w.1 (sK k).1) ∧
+theorem CutFrame.exists_patchEnum
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (t : SimplexIndex 𝒦 4)
+    {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t.1) :
+    ∃ (m : ℕ) (sK : Fin (m + 2) → SimplexIndex 𝒦 3)
+      (eK : Fin (m + 2) → EdgeIndex 𝒦 𝒦'),
+      (∀ k, Incident (sK k).1 t.1) ∧ (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 → w.1 ⊆ e.1 →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 → w.1 ⊆ e.1 →
         ∃ k, e = eK k := by
   classical
   obtain ⟨p, hwp⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -473,14 +473,14 @@ theorem Section34CutFrame.exists_patchEnum
     exact w.2.2.2 ⟨p, subset_convexHull ℝ _ hpw, rfl⟩
   obtain ⟨x, hx, y, hy, hpxy⟩ :=
     exists_mem_segment_of_mem_convexHull_of_map_mem_graphSkeleton t.2.1 (hw hpw) hpg
-  have hvertex : ∀ v ∈ t.1, p = v → ∃ (sK : Fin 3 → Section34SimplexIndex 𝒦 3)
-      (eK : Fin 3 → Section34EdgeIndex 𝒦 𝒦'),
-      (∀ k, Section34Incident (sK k).1 t.1) ∧ (∀ k, Section34Incident w.1 (sK k).1) ∧
+  have hvertex : ∀ v ∈ t.1, p = v → ∃ (sK : Fin 3 → SimplexIndex 𝒦 3)
+      (eK : Fin 3 → EdgeIndex 𝒦 𝒦'),
+      (∀ k, Incident (sK k).1 t.1) ∧ (∀ k, Incident w.1 (sK k).1) ∧
       (∀ k, w.1 ⊆ (eK k).1) ∧ Function.Injective sK ∧ Function.Injective eK ∧
-      (∀ k l, Section34Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
-      (∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
-        Section34Incident w.1 s.1 → ∃ k, s = sK k) ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 → w.1 ⊆ e.1 →
+      (∀ k l, Incident (eK l).1 (sK k).1 ↔ l = k ∨ l + 1 = k) ∧
+      (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+        Incident w.1 s.1 → ∃ k, s = sK k) ∧
+      ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 → w.1 ⊆ e.1 →
         ∃ k, e = eK k := by
     intro v hv hpv
     have hcard : (t.1.erase v).card = 3 := by

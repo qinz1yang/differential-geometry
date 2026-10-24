@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
 import DifferentialGeometry.Analysis.Estimates.ProductBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.SecondOrderAction
 
 noncomputable section
 
@@ -195,78 +196,26 @@ theorem secondOrderAction_perIndex_jet_bound (hDim : Module.finrank ℝ E = 3)
                 ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
   obtain ⟨Ks, hKs_nn, hsup⟩ := c2SupJet (I := I) (M := M) hDim g g_bg
-  choose Cq hCq_nn hCq using fun q : ℕ => operatorFieldApplicationPerIdxL2 (I := I) (M := M) g (2 + 2) 2 q
-  refine ⟨Cq, Ks, hCq_nn, hKs_nn, ?_⟩
+  refine ⟨fun q => diagonalGridGrowthFactor (E := E) q, Ks,
+    fun q => by unfold diagonalGridGrowthFactor; positivity, hKs_nn, ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ Cδ hfib q
-  set A := lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
-    (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ with hA
-  set J : ℕ → ℝ := fun n => ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 with hJ
-  have hJ_nn : ∀ n, 0 ≤ J n := fun n =>
-    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  set Λ : ℕ → ℝ := fun i =>
-    if i = 0 then |Cδ| else Real.sqrt (Ks i * (1 + J (i + 2))) with hΛ
-  have hΛsup : ∀ (i : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g (2 + 2) (2 + i) x
-        ((iteratedCovGrad (I := I) g (2 + 2) 2 i A.secondOrderCoefficient).toSection x) ≤ Λ i ^ 2 := by
+  have hjet : ∀ (i : ℕ) (x : M),
+      riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
+        ((iteratedCovGrad (I := I) g 4 2 i
+          (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+            (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient).toSection x) ≤
+        Ks i * (1 + ∑ j ∈ Finset.range (i + 3),
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
     intro i x
-    rcases Nat.eq_zero_or_pos i with hi | hi
-    · subst hi
-      have hΛ0 : Λ 0 ^ 2 = Cδ ^ 2 := by simp only [hΛ]; norm_num [sq_abs]
-      rw [hΛ0]
-      simpa only [iteratedCovGrad_zero] using hfib x
-    · have hne : i ≠ 0 := by omega
-      rw [hΛ]
-      simp only [ite_eq_right hne]
-      rw [Real.sq_sqrt (mul_nonneg (hKs_nn i) (by linarith only [hJ_nn (i + 2)]))]
-      exact hsup T hT hδ0 hδ_le hδg hδZ i x
-  have hshape : A.secondOrderAction (I := I) (M := M) T =
-      operatorFieldApply (I := I) (M := M) g (2 + 2) 2 A.secondOrderCoefficient
-        (iteratedCovGrad (I := I) g 0 2 2 T) := rfl
-  rw [hshape]
-  refine (hCq q A.secondOrderCoefficient (iteratedCovGrad (I := I) g 0 2 2 T) Λ hΛsup).trans ?_
-  refine mul_le_mul_of_nonneg_left ?_ (hCq_nn q)
-  have hdata : ∀ i ∈ Finset.range (q + 1),
-      (∑ l ∈ Finset.range (q + 1 - i),
-        ‖iteratedCovGrad (I := I) g 0 (2 + 2) l
-          (iteratedCovGrad (I := I) g 0 2 2 T)‖ ^ 2) ≤ J (q - i + 2) := by
-    intro i hi
-    rw [Finset.mem_range] at hi
-    have hq : q + 1 - i = (q - i) + 1 := by omega
-    rw [hq]
-    simp only [hJ]
-    exact iteratedCovGradWinShift (I := I) g 0 2 2 (q - i) T
-  have hsplit : Finset.range (q + 1) = insert 0 (Finset.Icc 1 q) := by
-    ext i
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
-    omega
-  have hnotmem : (0 : ℕ) ∉ Finset.Icc 1 q := by simp
-  rw [hsplit, Finset.sum_insert hnotmem]
-  refine add_le_add ?_ ?_
-  · have h0 : Λ 0 ^ 2 = Cδ ^ 2 := by simp only [hΛ]; norm_num [sq_abs]
-    rw [h0]
-    refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
-    have hd := hdata 0 (Finset.mem_range.mpr (by omega))
-    simp only [hJ] at hd
-    rw [show q - 0 + 2 + 1 = q + 3 from by omega] at hd
-    exact hd
-  · refine Finset.sum_le_sum (fun i hi => ?_)
-    rw [Finset.mem_Icc] at hi
-    have hne : i ≠ 0 := by omega
-    have hΛi : Λ i ^ 2 = Ks i * (1 + J (i + 2)) := by
-      simp only [hΛ, ite_eq_right hne]
-      exact Real.sq_sqrt (mul_nonneg (hKs_nn i) (by linarith only [hJ_nn (i + 2)]))
-    have hd := hdata i (Finset.mem_range.mpr (by omega))
-    simp only [hJ] at hΛi hd
-    rw [show i + 2 + 1 = i + 3 from by omega] at hΛi
-    rw [show q - i + 2 + 1 = q - i + 3 from by omega] at hd
-    rw [hΛi]
-    refine mul_le_mul_of_nonneg_left hd ?_
-    refine mul_nonneg (hKs_nn i) ?_
-    have : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 3),
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
-      Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-    linarith only [this]
+    simpa only [show (2 + 2 : ℕ) = 4 from rfl] using
+      hsup T hT hδ0 hδ_le hδg hδZ i x
+  have h :=
+    DifferentialGeometry.Analysis.Spectral.LowerScaleActionCoefficients.iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
+      (I := I) (M := M) hDim
+      (C := (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+        (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient)
+      hfib Ks hKs_nn q T hjet
+  simpa only [LowerScaleActionCoefficients.secondOrderAction] using h
 
 theorem secondOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
@@ -300,57 +249,29 @@ theorem secondOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3
               Real.sqrt (∑ j ∈ Finset.range (q - i + 3),
                 ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) := by
   classical
-  obtain ⟨Cq, K, hCq_nn, hK_nn, hsq⟩ := secondOrderAction_perIndex_jet_bound (I := I) (M := M) hDim g g_bg
-  refine ⟨fun q => Real.sqrt (Cq q), fun i => Real.sqrt (K i),
+  obtain ⟨Ks, hKs_nn, hsup⟩ := c2SupJet (I := I) (M := M) hDim g g_bg
+  refine ⟨fun q => Real.sqrt (diagonalGridGrowthFactor (E := E) q),
+    fun i => Real.sqrt (Ks i),
     fun q => Real.sqrt_nonneg _, fun i => Real.sqrt_nonneg _, ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ Cδ hCδ hfib q
-  set J : ℕ → ℝ := fun n => ∑ j ∈ Finset.range (n + 3),
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 with hJ
-  have hJ_nn : ∀ n, 0 ≤ J n := fun n =>
-    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have hterm_nn : ∀ i, 0 ≤ K i * (1 + J i) * J (q - i) := fun i =>
-    mul_nonneg (mul_nonneg (hK_nn i) (by linarith only [hJ_nn i])) (hJ_nn (q - i))
-  have hsum_nn : (0 : ℝ) ≤ ∑ i ∈ Finset.Icc 1 q, K i * (1 + J i) * J (q - i) :=
-    Finset.sum_nonneg (fun i _ => hterm_nn i)
-  have hbase_nn : (0 : ℝ) ≤ Cδ ^ 2 * J q := mul_nonneg (sq_nonneg _) (hJ_nn q)
-  have h : ‖iteratedCovGrad (I := I) g 0 2 q
-      ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
-        (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction
-          (I := I) (M := M) T)‖ ^ 2 ≤
-      Cq q * (Cδ ^ 2 * J q +
-        ∑ i ∈ Finset.Icc 1 q, K i * (1 + J i) * J (q - i)) :=
-    hsq T hT hδ0 hδ_le hδg hδZ hfib q
-  have hroot : ‖iteratedCovGrad (I := I) g 0 2 q
-      ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
-        (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction (I := I) (M := M) T)‖ ≤
-      Real.sqrt (Cq q) * Real.sqrt (Cδ ^ 2 * J q +
-        ∑ i ∈ Finset.Icc 1 q, K i * (1 + J i) * J (q - i)) := by
-    have hs := Real.sqrt_le_sqrt h
-    rw [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul (hCq_nn q)] at hs
-    exact hs
-  refine hroot.trans ?_
-  refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hbase_nn hsum_nn) ?_
-  have hbase : Real.sqrt (Cδ ^ 2 * J q) = Cδ * Real.sqrt (J q) := by
-    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCδ]
-  rw [hbase]
-  refine add_le_add le_rfl ?_
-  refine le_trans (sqrtFinSum (Finset.Icc 1 q)
-    (fun i => K i * (1 + J i) * J (q - i)) hterm_nn) ?_
-  refine Finset.sum_le_sum (fun i _ => ?_)
-  have h1 : Real.sqrt (K i * (1 + J i) * J (q - i)) =
-      Real.sqrt (K i) * Real.sqrt (1 + J i) * Real.sqrt (J (q - i)) := by
-    rw [Real.sqrt_mul (mul_nonneg (hK_nn i) (by linarith only [hJ_nn i])),
-      Real.sqrt_mul (hK_nn i)]
-  rw [h1]
-  refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-  refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  have hle : (1 : ℝ) + J i ≤ (1 + Real.sqrt (J i)) ^ 2 := by
-    have := Real.sq_sqrt (hJ_nn i)
-    nlinarith [Real.sqrt_nonneg (J i)]
-  calc Real.sqrt (1 + J i)
-      ≤ Real.sqrt ((1 + Real.sqrt (J i)) ^ 2) := Real.sqrt_le_sqrt hle
-    _ = 1 + Real.sqrt (J i) := Real.sqrt_sq (by positivity)
+  have hjet : ∀ (i : ℕ) (x : M),
+      riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
+        ((iteratedCovGrad (I := I) g 4 2 i
+          (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+            (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient).toSection x) ≤
+        (Real.sqrt (Ks i)) ^ 2 * (1 + ∑ j ∈ Finset.range (i + 3),
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+    intro i x
+    rw [Real.sq_sqrt (hKs_nn i)]
+    simpa only [show (2 + 2 : ℕ) = 4 from rfl] using
+      hsup T hT hδ0 hδ_le hδg hδZ i x
+  have h :=
+    DifferentialGeometry.Analysis.Spectral.LowerScaleActionCoefficients.iteratedCovGrad_secondOrderAction_bound_of_jet_bound
+      (I := I) (M := M) hDim
+      (C := (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+        (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient)
+      hCδ hfib (fun i => Real.sqrt (Ks i)) (fun i => Real.sqrt_nonneg _) q T hjet
+  simpa only [LowerScaleActionCoefficients.secondOrderAction] using h
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 

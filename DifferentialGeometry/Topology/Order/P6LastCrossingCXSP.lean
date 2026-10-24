@@ -8,7 +8,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_last_threshold_CXSP {f : ℝ → ℝ} {a b Q : ℝ}
+theorem exists_last_threshold {f : ℝ → ℝ} {a b Q : ℝ}
     (hf : ContinuousOn f (Icc a b)) (hab : a ≤ b) (ha : f a < Q) (hb : Q < f b) :
     ∃ s ∈ Ioo a b, f s = Q ∧
       (∀ u ∈ Icc a b, f u = Q → u ≤ s) ∧
@@ -29,14 +29,14 @@ theorem exists_last_threshold_CXSP {f : ℝ → ℝ} {a b Q : ℝ}
     · simpa only [← hsu, hQ] using (le_refl Q)
     · exact (htail u ⟨hsu, hu.2⟩).le
 
-theorem exists_last_threshold_tail_CXSP {f : ℝ → ℝ} {a b Q : ℝ}
+theorem exists_last_threshold_tail {f : ℝ → ℝ} {a b Q : ℝ}
     (hf : ContinuousOn f (Icc a b)) (hab : a ≤ b) (ha : f a < Q) (hb : Q < f b) :
     ∃ s ∈ Ioo a b, f s = Q ∧
       (∀ u ∈ Icc a b, f u = Q → u ≤ s) ∧
       0 < b - s ∧
       (∀ v ∈ Icc (0 : ℝ) (b - s), Q ≤ f (s + v)) ∧
       ∀ v ∈ Ioc (0 : ℝ) (b - s), Q < f (s + v) := by
-  obtain ⟨s, hs, hQ, hlast, hclosed, hopen⟩ := exists_last_threshold_CXSP hf hab ha hb
+  obtain ⟨s, hs, hQ, hlast, hclosed, hopen⟩ := exists_last_threshold hf hab ha hb
   refine ⟨s, hs, hQ, hlast, sub_pos.mpr hs.2, ?_, ?_⟩
   · intro v hv
     exact hclosed (s + v) ⟨by linarith [hv.1], by linarith [hv.2]⟩

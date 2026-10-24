@@ -17,14 +17,14 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem surjective_of_rank_le_id_BASP :
+theorem surjective_of_rank_le_id :
     Surjective ((LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ
       (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²)) := by
-  refine surjective_of_rank_le_BAS LinearMap.id LinearMap.id ⊤ le_top LinearMap.id
+  refine surjective_of_rank_le LinearMap.id LinearMap.id ⊤ le_top LinearMap.id
     (fun a _ b _ h => h) (finrank_top ℝ ℝ²) ?_
   rw [LinearMap.id_comp, LinearMap.range_id, finrank_top]
 
-theorem Cfs15StageOutput.ambient_injOn_tangent_BASP {H E : Type*} [NormedAddCommGroup H]
+theorem Cfs15StageOutput.ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw Sc T r P) (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x))
@@ -32,7 +32,7 @@ theorem Cfs15StageOutput.ambient_injOn_tangent_BASP {H E : Type*} [NormedAddComm
     ∃ Tm : Submodule ℝ H, LinearMap.range (fderiv ℝ O.ambient z : H →ₗ[ℝ] H) ≤ Tm ∧
       Module.finrank ℝ Tm = Module.finrank ℝ (P x) ∧ Set.InjOn u Tm := by
   obtain ⟨Tm, hle, hdim, hcf⟩ :=
-    Cfs15StageOutput.ambient_tangent_coframe_BAS O x hz u hu hm hεm
+    Collapse.Cfs15StageOutput.ambient_tangent_coframe O x hz u hu hm hεm
   refine ⟨Tm, hle, hdim, fun a ha b hb hab => ?_⟩
   have hε := O.eps_pos
   have h := hcf (a - b) (Tm.sub_mem ha hb)
@@ -55,22 +55,22 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stageMap_mfderiv_eq_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stageMap_mfderiv_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     {st : Fin 3}
     {O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
       (C.plane st)}
-    (hO : C.slot st = .active O) {p : X} (hp : p ∈ gafStagePlateau_BAS P.toLocalChartPackets st) :
+    (hO : C.slot st = .active O) {p : X} (hp : p ∈ gafStagePlateau P.toLocalChartPackets st) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (C.stageMap_BAS st) p =
+        (C.stageMap st) p =
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
           (O.ambient ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
-            (C.stageIn_BAS st q)))) p :=
-  (C.stageMap_eventuallyEq_BAS hO hp).mfderiv_eq
+            (C.stageIn st q)))) p :=
+  (C.stageMap_eventuallyEq hO hp).mfderiv_eq
 
 end Gaf02Chain
 

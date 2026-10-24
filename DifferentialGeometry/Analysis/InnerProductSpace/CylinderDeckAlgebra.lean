@@ -4,6 +4,7 @@ import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexStructure
 
 set_option autoImplicit false
 
@@ -45,18 +46,14 @@ theorem cylinderDeck_not_square_neg
     (A : CylinderAmbient ≃ₗᵢ[ℝ] CylinderAmbient) :
     ¬ ∀ v : CylinderAmbient, A (A v) = -v := by
   intro hsquare
-  let L : CylinderAmbient →ₗ[ℝ] CylinderAmbient := A.toLinearEquiv.toLinearMap
-  have hlinear : L.comp L = (-1 : ℝ) • (LinearMap.id :
-      CylinderAmbient →ₗ[ℝ] CylinderAmbient) := by
-    apply LinearMap.ext
+  refine not_exists_comp_self_eq_neg_id_of_odd_finrank (V := CylinderAmbient) ?_
+    ⟨A.toLinearEquiv.toLinearMap, ?_⟩
+  · rw [finrank_euclideanSpace_fin]
+    exact ⟨1, by norm_num⟩
+  · apply LinearMap.ext
     intro v
-    change A (A v) = (-1 : ℝ) • v
-    simpa only [neg_one_smul] using hsquare v
-  have hdet := congrArg
-    (fun B : CylinderAmbient →ₗ[ℝ] CylinderAmbient => LinearMap.det B) hlinear
-  rw [LinearMap.det_comp, LinearMap.det_smul, LinearMap.det_id] at hdet
-  norm_num [finrank_euclideanSpace_fin] at hdet
-  nlinarith [sq_nonneg (LinearMap.det L)]
+    change A (A v) = -v
+    simpa using hsquare v
 
 theorem cylinderDeck_reflection_eq_neg_of_free
     (A : CylinderAmbient ≃ₗᵢ[ℝ] CylinderAmbient)

@@ -13,109 +13,109 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def sharedRange_VAL6 (k K : ℕ) : ℝ := Classical.choose (cfs15_shared_modulus_GAFS4 k K)
+def sharedRange (k K : ℕ) : ℝ := Classical.choose (shared_modulus k K)
 
-def sharedModulus_VAL6 (k K : ℕ) : ℝ → ℝ :=
-  Classical.choose (Classical.choose_spec (cfs15_shared_modulus_GAFS4 k K)).2
+def sharedModulus (k K : ℕ) : ℝ → ℝ :=
+  Classical.choose (Classical.choose_spec (shared_modulus k K)).2
 
-theorem sharedRange_pos_VAL6 (k K : ℕ) : 0 < sharedRange_VAL6 k K :=
-  (Classical.choose_spec (cfs15_shared_modulus_GAFS4 k K)).1
+theorem sharedRange_pos (k K : ℕ) : 0 < sharedRange k K :=
+  (Classical.choose_spec (shared_modulus k K)).1
 
-theorem sharedModulus_tendsto_VAL6 (k K : ℕ) :
-    Tendsto (sharedModulus_VAL6 k K) (𝓝[>] 0) (𝓝 0) :=
-  (Classical.choose_spec (Classical.choose_spec (cfs15_shared_modulus_GAFS4 k K)).2).1
+theorem sharedModulus_tendsto (k K : ℕ) :
+    Tendsto (sharedModulus k K) (𝓝[>] 0) (𝓝 0) :=
+  (Classical.choose_spec (Classical.choose_spec (shared_modulus k K)).2).1
 
-theorem sharedModulus_on_range_VAL6 (k K : ℕ) {Γ : ℝ} (hΓ : 0 < Γ)
-    (hΓ1 : Γ < sharedRange_VAL6 k K) :
-    (∃ m : ℕ, sharedModulus_VAL6 k K Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
-      Cfs15ModulusAtV2 k K (5 / 3) (sharedModulus_VAL6 k K) Γ ∧
-      Γ * ((80 * (5 / 3) + 31) * (sharedModulus_VAL6 k K Γ)⁻¹ + 2) < 1 :=
+theorem sharedModulus_on_range (k K : ℕ) {Γ : ℝ} (hΓ : 0 < Γ)
+    (hΓ1 : Γ < sharedRange k K) :
+    (∃ m : ℕ, sharedModulus k K Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
+      Cfs15ModulusAt k K (5 / 3) (sharedModulus k K) Γ ∧
+      Γ * ((80 * (5 / 3) + 31) * (sharedModulus k K Γ)⁻¹ + 2) < 1 :=
   let h := (Classical.choose_spec (Classical.choose_spec
-    (cfs15_shared_modulus_GAFS4 k K)).2).2 Γ hΓ hΓ1
+    (shared_modulus k K)).2).2 Γ hΓ hΓ1
   ⟨h.1, h.2.1, h.2.2.1⟩
 
-def modulusSharedV4 (K : ℕ) (j : Fin 3) (Γ : ℝ) : ℝ :=
-  if Γ < sharedRange_VAL6 (gafStageDim j) K then sharedModulus_VAL6 (gafStageDim j) K Γ else 1
+def modulusShared (K : ℕ) (j : Fin 3) (Γ : ℝ) : ℝ :=
+  if Γ < sharedRange (gafStageDim j) K then sharedModulus (gafStageDim j) K Γ else 1
 
 theorem modulusSharedV4_atV2_VAL6 (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
-    (hΓ1 : Γ < sharedRange_VAL6 (gafStageDim j) K) :
-    Cfs15ModulusAtV2 (gafStageDim j) K (5 / 3) (modulusSharedV4 K j) Γ :=
-  cfs15ModulusAtV2_congr_VAL3 (by simp only [modulusSharedV4, hΓ1, ↓reduceIte])
-    (sharedModulus_on_range_VAL6 _ K hΓ hΓ1).2.1
+    (hΓ1 : Γ < sharedRange (gafStageDim j) K) :
+    Cfs15ModulusAt (gafStageDim j) K (5 / 3) (modulusShared K j) Γ :=
+  cfs15ModulusAt_congr (by simp only [modulusShared, hΓ1, ↓reduceIte])
+    (sharedModulus_on_range _ K hΓ hΓ1).2.1
 
-theorem modulusSharedV4_pos_VAL6 (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
-    0 < modulusSharedV4 K j Γ := by
-  by_cases h : Γ < sharedRange_VAL6 (gafStageDim j) K
-  · obtain ⟨m, hm⟩ := (sharedModulus_on_range_VAL6 _ K hΓ h).1
-    simp only [modulusSharedV4, h, ↓reduceIte, hm]
+theorem modulusShared_pos (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
+    0 < modulusShared K j Γ := by
+  by_cases h : Γ < sharedRange (gafStageDim j) K
+  · obtain ⟨m, hm⟩ := (sharedModulus_on_range _ K hΓ h).1
+    simp only [modulusShared, h, ↓reduceIte, hm]
     positivity
-  · simp only [modulusSharedV4, h, ↓reduceIte]
+  · simp only [modulusShared, h, ↓reduceIte]
     exact one_pos
 
-theorem modulusSharedV4_tendsto_VAL6 (K : ℕ) (j : Fin 3) :
-    Tendsto (modulusSharedV4 K j) (𝓝[>] 0) (𝓝 0) := by
-  refine (sharedModulus_tendsto_VAL6 (gafStageDim j) K).congr' ?_
-  filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds (sharedRange_pos_VAL6 (gafStageDim j) K))]
+theorem modulusShared_tendsto (K : ℕ) (j : Fin 3) :
+    Tendsto (modulusShared K j) (𝓝[>] 0) (𝓝 0) := by
+  refine (sharedModulus_tendsto (gafStageDim j) K).congr' ?_
+  filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds (sharedRange_pos (gafStageDim j) K))]
     with Γ hΓ
-  have hΓ' : Γ < sharedRange_VAL6 (gafStageDim j) K := hΓ
-  simp only [modulusSharedV4, hΓ', ↓reduceIte]
+  have hΓ' : Γ < sharedRange (gafStageDim j) K := hΓ
+  simp only [modulusShared, hΓ', ↓reduceIte]
 
-def earlyDataSharedV4 (K : ℕ) : ClosedEarlyData where
+def earlyDataShared (K : ℕ) : ClosedEarlyData where
   N := gafMultiplicity
   P := max 1 (max cgpProfileBound (max sgpProfileBound zeroProfileBound))
   one_le_P := le_max_left _ _
   C := gafGraphConst
-  C_pos := gafGraphConst_pos_VAL3
+  C_pos := gafGraphConst_pos
   L₀ := max 1 gafDerivativeBound
   one_le_L₀ := le_max_left _ _
-  Ξ := modulusSharedV4 K
-  Ξ_pos := fun j _ hΓ => modulusSharedV4_pos_VAL6 K j hΓ
-  Ξ_tendsto := modulusSharedV4_tendsto_VAL6 K
+  Ξ := modulusShared K
+  Ξ_pos := fun j _ hΓ => modulusShared_pos K j hΓ
+  Ξ_tendsto := modulusShared_tendsto K
 
-theorem ClosedStage.Γ_lt_sharedRange_VAL6 {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
-    (j : Fin 3) : st.Γ j < sharedRange_VAL6 (gafStageDim j) K := by
+theorem ClosedStage.Γ_lt_sharedRange {K : ℕ} (st : ClosedStage (earlyDataShared K))
+    (j : Fin 3) : st.Γ j < sharedRange (gafStageDim j) K := by
   by_contra h
   have hlt := st.Ξ_lt j
-  have hb : closedAccuracyBound (earlyDataSharedV4 K) (st.c j) ≤ 1 / 10 := min_le_left _ _
-  have h1 : (earlyDataSharedV4 K).Ξ j (st.Γ j) = 1 := by
-    change modulusSharedV4 K j (st.Γ j) = 1
-    simp only [modulusSharedV4, h, ↓reduceIte]
+  have hb : closedAccuracyBound (earlyDataShared K) (st.c j) ≤ 1 / 10 := min_le_left _ _
+  have h1 : (earlyDataShared K).Ξ j (st.Γ j) = 1 := by
+    change modulusShared K j (st.Γ j) = 1
+    simp only [modulusShared, h, ↓reduceIte]
   rw [h1] at hlt
   linarith
 
-theorem earlyDataSharedV4_Ξ_eq_VAL6 {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
+theorem earlyDataShared_Ξ_eq {K : ℕ} (st : ClosedStage (earlyDataShared K))
     (j : Fin 3) :
-    (earlyDataSharedV4 K).Ξ j (st.Γ j) = sharedModulus_VAL6 (gafStageDim j) K (st.Γ j) := by
-  change modulusSharedV4 K j (st.Γ j) = _
-  simp only [modulusSharedV4, st.Γ_lt_sharedRange_VAL6 j, ↓reduceIte]
+    (earlyDataShared K).Ξ j (st.Γ j) = sharedModulus (gafStageDim j) K (st.Γ j) := by
+  change modulusShared K j (st.Γ j) = _
+  simp only [modulusShared, st.Γ_lt_sharedRange j, ↓reduceIte]
 
-theorem earlyDataSharedV4_fields_VAL6 (K : ℕ) :
-    gafMultiplicity ≤ (earlyDataSharedV4 K).N ∧ cgpProfileBound ≤ (earlyDataSharedV4 K).P ∧
-      sgpProfileBound ≤ (earlyDataSharedV4 K).P ∧
-      zeroProfileBound ≤ (earlyDataSharedV4 K).P ∧
-      gafDerivativeBound ≤ (earlyDataSharedV4 K).L₀ ∧
-      (∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) ((earlyDataSharedV4 K).Ξ j)) ∧
-      (∀ (st : ClosedStage (earlyDataSharedV4 K)) j,
-        Cfs15ModulusAtV2 (gafStageDim j) K (5 / 3) ((earlyDataSharedV4 K).Ξ j) (st.Γ j)) ∧
-      ∀ j, gafGraphConst j ≤ (earlyDataSharedV4 K).C j := by
+theorem earlyDataShared_fields (K : ℕ) :
+    gafMultiplicity ≤ (earlyDataShared K).N ∧ cgpProfileBound ≤ (earlyDataShared K).P ∧
+      sgpProfileBound ≤ (earlyDataShared K).P ∧
+      zeroProfileBound ≤ (earlyDataShared K).P ∧
+      gafDerivativeBound ≤ (earlyDataShared K).L₀ ∧
+      (∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j)) ∧
+      (∀ (st : ClosedStage (earlyDataShared K)) j,
+        Cfs15ModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j)) ∧
+      ∀ j, gafGraphConst j ≤ (earlyDataShared K).C j := by
   refine ⟨le_rfl, (le_max_left _ _).trans (le_max_right _ _),
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _),
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _), le_max_right _ _,
     fun j => ?_, fun st j => modulusSharedV4_atV2_VAL6 K j (st.Γ_pos j)
-      (st.Γ_lt_sharedRange_VAL6 j), fun j => le_rfl⟩
-  exact ⟨_, sharedRange_pos_VAL6 (gafStageDim j) K, modulusSharedV4_tendsto_VAL6 K j,
+      (st.Γ_lt_sharedRange j), fun j => le_rfl⟩
+  exact ⟨_, sharedRange_pos (gafStageDim j) K, modulusShared_tendsto K j,
     fun Γ hΓ hΓ1 => modulusSharedV4_atV2_VAL6 K j hΓ hΓ1⟩
 
-theorem earlyDataSharedV4_stage_mean_VAL6 {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
+theorem earlyDataShared_stage_mean {K : ℕ} (st : ClosedStage (earlyDataShared K))
     (j : Fin 3) :
-    st.Γ j * ((80 * (5 / 3) + 31) * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ + 2) < 1 ∧
+    st.Γ j * ((80 * (5 / 3) + 31) * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ + 2) < 1 ∧
     ∃ cw : ℝ, 0 ≤ cw ∧
     ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
       (S T : Set H), S ⊆ T → TotallyBounded S →
       ∀ (r : H → ℝ) (P : H → Submodule ℝ H),
       (∀ x ∈ S, Module.finrank ℝ (P x) = gafStageDim j) →
       ∀ rmin R : ℝ, 0 < rmin → (∀ x ∈ S, rmin ≤ r x) → (∀ x ∈ S, r x ≤ R) →
-      (∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * max (r y)
+      (∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * max (r y)
           (r x) →
         r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x) →
       (∀ x ∈ S, hausdorffEDist (T ∩ ball x (r x / st.Γ j))
@@ -123,58 +123,58 @@ theorem earlyDataSharedV4_stage_mean_VAL6 {K : ℕ} (st : ClosedStage (earlyData
           ENNReal.ofReal (st.Γ j * r x)) →
       ∃ a : H → H, ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)) ∧
         ∀ x ∈ S, ∀ z ∈ ball x (r x),
-          ‖a z - (x + (P x).starProjection (z - x))‖ ≤ ((earlyDataSharedV4 K).Ξ j (st.Γ j)) *
+          ‖a z - (x + (P x).starProjection (z - x))‖ ≤ ((earlyDataShared K).Ξ j (st.Γ j)) *
               r x ∧
           DifferentiableAt ℝ a z ∧
-          ‖fderiv ℝ a z - (P x).starProjection‖ ≤ ((earlyDataSharedV4 K).Ξ j (st.Γ j)) ∧
+          ‖fderiv ℝ a z - (P x).starProjection‖ ≤ ((earlyDataShared K).Ξ j (st.Γ j)) ∧
           (∀ (Kk : Submodule ℝ H) (c : H),
-            (∀ i ∈ S, (closedBall i (80 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r i) ∩
-                ball x (8 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty →
+            (∀ i ∈ S, (closedBall i (80 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r i) ∩
+                ball x (8 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty →
               Kk.starProjection i = c ∧ P i ≤ Kkᗮ) →
             Kk.starProjection (a z) = c) ∧
           ∀ ℓ : H →L[ℝ] ℝ,
-            (∀ i ∈ S, (closedBall i (80 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r i) ∩
-                ball x (8 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty →
+            (∀ i ∈ S, (closedBall i (80 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r i) ∩
+                ball x (8 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty →
               P i ≤ LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ)) →
             ∀ R₀ β : ℝ,
-            (∀ i ∈ S, (closedBall i (80 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r i) ∩
-                ball x (8 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty → |ℓ i -
+            (∀ i ∈ S, (closedBall i (80 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r i) ∩
+                ball x (8 * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ * r x)).Nonempty → |ℓ i -
                     R₀| ≤ β) →
             |ℓ (a z) - R₀| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / r x := by
   have h := (Classical.choose_spec (Classical.choose_spec
-    (cfs15_shared_modulus_GAFS4 (gafStageDim j) K)).2).2 (st.Γ j) (st.Γ_pos j)
-    (st.Γ_lt_sharedRange_VAL6 j)
-  rw [earlyDataSharedV4_Ξ_eq_VAL6 st j]
+    (shared_modulus (gafStageDim j) K)).2).2 (st.Γ j) (st.Γ_pos j)
+    (st.Γ_lt_sharedRange j)
+  rw [earlyDataShared_Ξ_eq st j]
   exact h.2.2
 
-def stageBuffer_VAL6 {D : ClosedEarlyData} (st : ClosedStage D) : ℝ := (D.Ξ 0 (st.Γ 0))⁻¹
+def stageBuffer {D : ClosedEarlyData} (st : ClosedStage D) : ℝ := (D.Ξ 0 (st.Γ 0))⁻¹
 
-theorem ClosedStage.one_le_stageBuffer_VAL6 {D : ClosedEarlyData} (st : ClosedStage D) :
-    1 ≤ stageBuffer_VAL6 st := by
+theorem ClosedStage.one_le_stageBuffer {D : ClosedEarlyData} (st : ClosedStage D) :
+    1 ≤ stageBuffer st := by
   have hpos := D.Ξ_pos 0 (st.Γ 0) (st.Γ_pos 0)
   have hlt : D.Ξ 0 (st.Γ 0) < 1 / 10 := (st.Ξ_lt 0).trans_le (min_le_left _ _)
   exact one_le_inv₀ hpos |>.mpr (by linarith)
 
-def sharedNb_VAL6 {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
-  (⌈(1 + 2 * (5 / 3) * 165 * stageBuffer_VAL6 st) ^ gafStageDim 0⌉₊ : ℝ)
+def sharedNb {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
+  (⌈(1 + 2 * (5 / 3) * 165 * stageBuffer st) ^ gafStageDim 0⌉₊ : ℝ)
 
-def sharedCw_VAL6 {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
-  Classical.choose nb_cw_stage_selection_GAFS3 0 (stageBuffer_VAL6 st)
+def sharedCw {D : ClosedEarlyData} (st : ClosedStage D) : ℝ :=
+  Classical.choose nb_cw_stage_selection 0 (stageBuffer st)
 
-theorem sharedCw_nonneg_VAL6 {D : ClosedEarlyData} (st : ClosedStage D) :
-    0 ≤ sharedCw_VAL6 st :=
-  (Classical.choose_spec nb_cw_stage_selection_GAFS3 0 (stageBuffer_VAL6 st)
-    st.one_le_stageBuffer_VAL6).1
+theorem sharedCw_nonneg {D : ClosedEarlyData} (st : ClosedStage D) :
+    0 ≤ sharedCw st :=
+  (Classical.choose_spec nb_cw_stage_selection 0 (stageBuffer st)
+    st.one_le_stageBuffer).1
 
-theorem ClosedStage.interior_stageBuffer_VAL6 {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)) :
-    st.Γ 0 * ((80 * (5 / 3) + 31) * stageBuffer_VAL6 st + 2) < 1 :=
-  (earlyDataSharedV4_stage_mean_VAL6 st 0).1
+theorem ClosedStage.interior_stageBuffer {K : ℕ} (st : ClosedStage (earlyDataShared K)) :
+    st.Γ 0 * ((80 * (5 / 3) + 31) * stageBuffer st + 2) < 1 :=
+  (earlyDataShared_stage_mean st 0).1
 
-def sharedClosedThresholdsV4 (K : ℕ) : ClosedThresholdsV4 (earlyDataSharedV4 K) where
-  Nb := sharedNb_VAL6
+def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K) where
+  Nb := sharedNb
   Nb_nonneg := fun _ => Nat.cast_nonneg _
-  cw := sharedCw_VAL6
-  cw_nonneg := sharedCw_nonneg_VAL6
+  cw := sharedCw
+  cw_nonneg := sharedCw_nonneg
   lc18 := 1
   lc18_pos := one_pos
   circleUp := fun _ _ _ _ _ => 1
@@ -210,17 +210,17 @@ def sharedClosedThresholdsV4 (K : ℕ) : ClosedThresholdsV4 (earlyDataSharedV4 K
   H := fun α => (α : ℝ)
   H_tendsto := tendsto_natCast_atTop_atTop
 
-theorem shared_closedRegisterV4_facts_VAL6 (K : ℕ) :
-    ∃ R : ClosedRegisterV4 (earlyDataSharedV4 K) (sharedClosedThresholdsV4 K),
-      Cfs15ModulusAtV2 (gafStageDim 0) K (5 / 3) ((earlyDataSharedV4 K).Ξ 0) (R.stage.Γ 0) ∧
-      1 ≤ stageBuffer_VAL6 R.stage ∧
-      R.stage.Γ 0 * ((80 * (5 / 3) + 31) * stageBuffer_VAL6 R.stage + 2) < 1 ∧
-      (sharedClosedThresholdsV4 K).Nb R.stage =
-        (⌈(1 + 2 * (5 / 3) * 165 * stageBuffer_VAL6 R.stage) ^ gafStageDim 0⌉₊ : ℝ) ∧
-      0 ≤ (sharedClosedThresholdsV4 K).cw R.stage := by
-  obtain ⟨R⟩ := exists_closedRegisterV4 (earlyDataSharedV4 K) (sharedClosedThresholdsV4 K)
-  exact ⟨R, (earlyDataSharedV4_fields_VAL6 K).2.2.2.2.2.2.1 R.stage 0,
-    R.stage.one_le_stageBuffer_VAL6, R.stage.interior_stageBuffer_VAL6, rfl,
-    sharedCw_nonneg_VAL6 R.stage⟩
+theorem shared_closedRegister_facts (K : ℕ) :
+    ∃ R : ClosedStaticRegister (earlyDataShared K) (sharedClosedThresholds K),
+      Cfs15ModulusAt (gafStageDim 0) K (5 / 3) ((earlyDataShared K).Ξ 0) (R.stage.Γ 0) ∧
+      1 ≤ stageBuffer R.stage ∧
+      R.stage.Γ 0 * ((80 * (5 / 3) + 31) * stageBuffer R.stage + 2) < 1 ∧
+      (sharedClosedThresholds K).Nb R.stage =
+        (⌈(1 + 2 * (5 / 3) * 165 * stageBuffer R.stage) ^ gafStageDim 0⌉₊ : ℝ) ∧
+      0 ≤ (sharedClosedThresholds K).cw R.stage := by
+  obtain ⟨R⟩ := exists_closedRegisterV4 (earlyDataShared K) (sharedClosedThresholds K)
+  exact ⟨R, (earlyDataShared_fields K).2.2.2.2.2.2.1 R.stage 0,
+    R.stage.one_le_stageBuffer, R.stage.interior_stageBuffer, rfl,
+    sharedCw_nonneg R.stage⟩
 
 end DifferentialGeometry.Geometry.Collapse

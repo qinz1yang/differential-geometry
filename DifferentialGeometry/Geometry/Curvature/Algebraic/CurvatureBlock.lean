@@ -7,9 +7,11 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Tensor.Alternating.Defs
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Tensor.Alternating.TwoForm
+import DifferentialGeometry.Analysis.Spectral.SelfAdjointBilinear
 
 set_option autoImplicit false
 
@@ -107,12 +109,21 @@ omit [FiniteDimensional Real E] in
   rfl
 
 omit [FiniteDimensional Real E] in
+private theorem toSkewBilinear_toTensor0S {x : M}
+    (U : HamiltonHarnackTwoForm (TangentSpace I x)) (u v : TangentSpace I x) :
+    _root_.DifferentialGeometry.AlternatingTwoForm.toSkewBilinear (V := TangentSpace I x) U u v =
+      U.toTensor0S ![u, v] := by
+  rw [_root_.DifferentialGeometry.AlternatingTwoForm.toSkewBilinear_apply, toTensor0S_apply]
+
+omit [FiniteDimensional Real E] in
 theorem toTensor0S_injective {x : M} :
     Function.Injective
       (toTensor0S (I := I) (M := M) (x := x)) := by
   intro U V h
-  apply ContinuousAlternatingMap.toContinuousMultilinearMap_injective
-  exact (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm.injective h
+  apply _root_.DifferentialGeometry.AlternatingTwoForm.toSkewBilinear_injective (V := TangentSpace I x)
+  ext u v
+  rw [toSkewBilinear_toTensor0S, toSkewBilinear_toTensor0S]
+  exact congrArg (fun T : Tensor0SSpace 2 I x => T ![u, v]) h
 
 def component {Idx : Type*} {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -128,22 +139,18 @@ theorem component_skew {Idx : Type*} {x : M}
     component (I := I) basis U a b = -component (I := I) basis U b a := by
   unfold component
   simp only [component0S_apply, toTensor0S_apply]
-  have hswap := U.map_swap (v := ![basis b, basis a]) (i := (0 : Fin 2))
-    (j := (1 : Fin 2)) (by decide)
-  have hslots :
-      ![basis b, basis a] ∘ (Equiv.swap (0 : Fin 2) 1) =
-        ![basis a, basis b] := by
+  have h := _root_.DifferentialGeometry.AlternatingTwoForm.toSkewBilinear_skew
+    (V := TangentSpace I x) U (basis a) (basis b)
+  rw [toSkewBilinear_toTensor0S, toSkewBilinear_toTensor0S, toTensor0S_apply,
+    toTensor0S_apply] at h
+  have hsl : (fun i => basis (![a, b] i)) = ![basis a, basis b] := by
     funext i
     fin_cases i <;> rfl
-  rw [hslots] at hswap
-  have hab : (fun i => basis (![a, b] i)) = ![basis a, basis b] := by
+  have hsr : (fun i => basis (![b, a] i)) = ![basis b, basis a] := by
     funext i
     fin_cases i <;> rfl
-  have hba : (fun i => basis (![b, a] i)) = ![basis b, basis a] := by
-    funext i
-    fin_cases i <;> rfl
-  rw [hab, hba]
-  exact hswap
+  rw [hsl, hsr]
+  exact h
 
 def rawInner (g : SmoothRiemannianMetric I M) {x : M}
     (U V : HamiltonHarnackTwoForm (TangentSpace I x)) : Real :=
@@ -531,22 +538,91 @@ theorem curvatureOperator_inner {x : M}
   rw [(HamiltonHarnackTwoForm.metricData g x).flat.apply_symm_apply]
   rfl
 
+private noncomputable def curvatureBlockBilin {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
+    HamiltonHarnackTwoForm (TangentSpace I x) →L[ℝ]
+      HamiltonHarnackTwoForm (TangentSpace I x) →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun U =>
+        LinearMap.toContinuousLinearMap
+          { toFun := fun V => (2 : ℝ)⁻¹ * curvatureBlock g A U V
+            map_add' := by
+              intro V W
+              rw [curvatureBlock_add_right]
+              ring
+            map_smul' := by
+              intro c V
+              rw [curvatureBlock_smul_right]
+              simp only [smul_eq_mul, RingHom.id_apply]
+              ring }
+      map_add' := by
+        intro U W
+        ext V
+        change (2 : ℝ)⁻¹ * curvatureBlock g A (U + W) V =
+          (2 : ℝ)⁻¹ * curvatureBlock g A U V +
+            (2 : ℝ)⁻¹ * curvatureBlock g A W V
+        rw [curvatureBlock_add_left]
+        ring
+      map_smul' := by
+        intro c U
+        ext V
+        change (2 : ℝ)⁻¹ * curvatureBlock g A (c • U) V =
+          c • ((2 : ℝ)⁻¹ * curvatureBlock g A U V)
+        rw [curvatureBlock_smul_left]
+        simp only [smul_eq_mul]
+        ring }
+
+private theorem curvatureBlockBilin_apply {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
+    (U V : HamiltonHarnackTwoForm (TangentSpace I x)) :
+    curvatureBlockBilin g A U V = (2 : ℝ)⁻¹ * curvatureBlock g A U V :=
+  rfl
+
+private theorem curvatureOperator_inner_comm_metricData {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
+    ∀ U V : HamiltonHarnackTwoForm (TangentSpace I x),
+      HamiltonHarnackTwoForm.inner g (curvatureOperator g A U) V =
+        HamiltonHarnackTwoForm.inner g U (curvatureOperator g A V) := by
+  let D := HamiltonHarnackTwoForm.metricData g x
+  obtain ⟨T, hT, _⟩ :=
+    DifferentialGeometry.Analysis.Spectral.exists_unique_isSelfAdjoint_of_symmetric_bilin_metricData
+      (V := HamiltonHarnackTwoForm (TangentSpace I x)) D (curvatureBlockBilin g A) (by
+        intro U V
+        rw [curvatureBlockBilin_apply, curvatureBlockBilin_apply, curvatureBlock_comm])
+  have hEq : (T : HamiltonHarnackTwoForm (TangentSpace I x) →ₗ[ℝ]
+      HamiltonHarnackTwoForm (TangentSpace I x)) = curvatureOperator g A := by
+    apply LinearMap.ext
+    intro U
+    apply D.flat.injective
+    ext V
+    change D.inner (T U) V = D.inner (curvatureOperator g A U) V
+    rw [hT.1 U V, curvatureBlockBilin_apply]
+    change (2 : ℝ)⁻¹ * curvatureBlock g A U V =
+      HamiltonHarnackTwoForm.inner g (curvatureOperator g A U) V
+    rw [curvatureOperator_inner]
+  intro U V
+  have h := hT.2 U V
+  have hU := congrArg (fun L : HamiltonHarnackTwoForm (TangentSpace I x) →ₗ[ℝ]
+    HamiltonHarnackTwoForm (TangentSpace I x) => L U) hEq
+  have hV := congrArg (fun L : HamiltonHarnackTwoForm (TangentSpace I x) →ₗ[ℝ]
+    HamiltonHarnackTwoForm (TangentSpace I x) => L V) hEq
+  change D.inner ((↑T : HamiltonHarnackTwoForm (TangentSpace I x) →ₗ[ℝ]
+    HamiltonHarnackTwoForm (TangentSpace I x)) U) V =
+      D.inner U ((↑T : HamiltonHarnackTwoForm (TangentSpace I x) →ₗ[ℝ]
+        HamiltonHarnackTwoForm (TangentSpace I x)) V) at h
+  rw [hU, hV] at h
+  simpa only [D, HamiltonHarnackTwoForm.metricData_inner] using h
+
 theorem curvatureOperator_inner_comm {x : M}
     (g : SmoothRiemannianMetric I M)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (U V : HamiltonHarnackTwoForm (TangentSpace I x)) :
     HamiltonHarnackTwoForm.inner g (curvatureOperator g A U) V =
-      HamiltonHarnackTwoForm.inner g U (curvatureOperator g A V) := by
-  calc
-    HamiltonHarnackTwoForm.inner g (curvatureOperator g A U) V =
-        (2 : Real)⁻¹ * curvatureBlock g A U V :=
-      curvatureOperator_inner g A U V
-    _ = (2 : Real)⁻¹ * curvatureBlock g A V U := by
-      rw [curvatureBlock_comm]
-    _ = HamiltonHarnackTwoForm.inner g (curvatureOperator g A V) U :=
-      (curvatureOperator_inner g A V U).symm
-    _ = HamiltonHarnackTwoForm.inner g U (curvatureOperator g A V) :=
-      HamiltonHarnackTwoForm.inner_comm g _ _
+      HamiltonHarnackTwoForm.inner g U (curvatureOperator g A V) :=
+  curvatureOperator_inner_comm_metricData g A U V
 
 theorem curvatureBlock_eq_two_inner_curvatureOperator {x : M}
     (g : SmoothRiemannianMetric I M)

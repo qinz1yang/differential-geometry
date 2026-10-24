@@ -16,17 +16,17 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem lin_apply_S136 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (L : ℝ →L[ℝ] V) (a : ℝ) :
+theorem lin_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (L : ℝ →L[ℝ] V) (a : ℝ) :
     L a = a • L 1 := by
   have := L.map_smul a (1 : ℝ)
   rwa [smul_eq_mul, mul_one] at this
 
-theorem bil_smul_S136 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
+theorem bil_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
     (a : ℝ) (v : V) : B (a • v) (a • v) = a ^ 2 * B v v := by
   simp [map_smul]
   ring
 
-theorem edist_curve_log_S136 {M : Type u} [TopologicalSpace M]
+theorem edist_curve_log {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     (g : SmoothRiemannianMetric (𝓡 3) M) (c : ℝ → M) {s1 s2 K : ℝ} (hK0 : 0 ≤ K) (hs1 : 0 < s1) (h12 : s1 ≤ s2)
     (hc : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 c (Icc s1 s2))
@@ -74,7 +74,7 @@ theorem edist_curve_log_S136 {M : Type u} [TopologicalSpace M]
       rw [mfderiv_comp u hcd hed]
       change mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) Real.exp u 1) = _
       rw [hder]
-      exact lin_apply_S136 (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u)) (Real.exp u)
+      exact lin_apply (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u)) (Real.exp u)
     rw [hcomp]
     have hσ := hK _ hexpu
     have hnn : 0 ≤ g.inner (c (Real.exp u)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1)
@@ -83,7 +83,7 @@ theorem edist_curve_log_S136 {M : Type u} [TopologicalSpace M]
         (Real.exp u • mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1) =
         Real.exp u ^ 2 * g.inner (c (Real.exp u)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1)
           (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1) := by
-      exact bil_smul_S136 (g.inner (c (Real.exp u))) (Real.exp u) _
+      exact bil_smul (g.inner (c (Real.exp u))) (Real.exp u) _
     change Real.sqrt (g.inner (c (Real.exp u)) _ _) ≤ K
     rw [hq, Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_pos u).le]
     calc Real.exp u * _ ≤ Real.exp u * (K / Real.exp u) :=

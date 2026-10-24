@@ -21,15 +21,15 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem egp02ListBound_pos_KC4 : 0 < egp02ListBound := by
+theorem egp02ListBound_pos : 0 < egp02ListBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < modelVolume K 3 r := fun K r hK hr =>
     modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
   unfold egp02ListBound egp02EdgeCount egp02SlimCount
   exact add_pos (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
     (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
 
-theorem egpGraphConst_pos_KC4 : 0 < egpGraphConst := by
-  have h1 := egp02ListBound_pos_KC4
+theorem edgeGraphBound_pos : 0 < egpGraphConst := by
+  have h1 := egp02ListBound_pos
   have h2 := one_le_egpProfileConst
   unfold egpGraphConst
   have h3 : 0 < egp02ListBound + 2 := by linarith
@@ -63,7 +63,7 @@ local instance instMetricCRVZ_KC4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem exists_edge_graph_comparison {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -94,10 +94,10 @@ theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
                     (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
                   fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                     (P.edge.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ < eg := by
-  have hC := egpGraphConst_pos_KC4
+  have hC := edgeGraphBound_pos
   have hθ0 : 0 < eg / (20 * egpGraphConst) := by positivity
   have hC1 : 1 ≤ egpGraphConst := by
-    have h1 := egp02ListBound_pos_KC4
+    have h1 := egp02ListBound_pos
     have h2 := one_le_egpProfileConst
     unfold egpGraphConst
     have h3 : 2 ≤ egp02ListBound + 2 := by linarith
@@ -106,7 +106,7 @@ theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
   have hθ1 : eg / (20 * egpGraphConst) < 1 := by
     rw [div_lt_one (by positivity)]
     linarith
-  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := egp04_row_RVZ hΔ hβ₂ hβ₂1 hθ0 hθ1
+  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := edgeComparison_row hΔ hβ₂ hβ₂1 hθ0 hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi
@@ -115,9 +115,9 @@ theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
   choose! aE haE using hE4
   choose! aS haS using hS4
   choose! aZ haZ using hZ4
-  refine ⟨egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ,
-    egpTagShift_KC4 P.toLocalChartFamily P.zero i,
-    abs_egpTagSign_le_KC4 P.toLocalChartFamily P.zero aS aE aZ, ?_⟩
+  refine ⟨egpTagSign P.toLocalChartFamily P.zero aS aE aZ,
+    egpTagShift P.toLocalChartFamily P.zero i,
+    abs_egpTagSign_le P.toLocalChartFamily P.zero aS aE aZ, ?_⟩
   intro x hx hη ht
   have hσc1 : σc ≤ 1 := by
     have h2 : (eg / (20 * egpGraphConst)) ^ 2 < 1 := by
@@ -125,11 +125,11 @@ theorem egp06_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
       rw [one_mul] at this
       rwa [sq]
     linarith
-  obtain ⟨hv, hd⟩ := egp06_point_KC4 P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hσc1 hθ0
+  obtain ⟨hv, hd⟩ := edgeGraph_point P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hσc1 hθ0
     hθ1.le hi aS aE aZ haE haS haZ hx hη ht
   have hfin : (egp02ListBound + 2) *
       (4 * (50 * (egpProfileConst + 1)) * (eg / (20 * egpGraphConst))) < eg := by
-    have hN := egp02ListBound_pos_KC4
+    have hN := egp02ListBound_pos
     have hP := one_le_egpProfileConst
     have hN2 : egp02ListBound + 2 ≠ 0 := by linarith
     have hP1 : egpProfileConst + 1 ≠ 0 := by linarith

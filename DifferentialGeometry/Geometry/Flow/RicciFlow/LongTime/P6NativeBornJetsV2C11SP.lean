@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBornGramEventC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBornJetsC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,17 +25,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_uniform_curvatureDerivativeBound_of_bornPatch (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
-        CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
           GeometricCutoffRecord (F.tower.history n).toHistory e params),
@@ -40,7 +43,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
         params.modelAccuracy = pBase.modelAccuracy →
         (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
           params.neckRadius t = q.neckRadius t) →
-        (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow_C12X) →
+        (∀ n e b, ((records n e).static b).hasLinkedCanonicalWindow) →
         (∀ n e, ((F.tower.history n).toHistory.event e).old =
           ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
         Tendsto params.delta atTop (𝓝 0) →
@@ -81,14 +84,14 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hTE := StandardCap.transitionEnd_pos
   have hZD : 2 * (StandardCap.transitionEnd + 10) < params.modelRadius := by
     rw [hmR]
-    unfold capWindowRadius_C11E at hrad
+    unfold capWindowRadius at hrad
     linarith only [hrad, hTE]
   have hDpos : 0 < params.modelRadius := by linarith only [hZD, hTE]
   have hacc' : params.modelAccuracy ≤ 1 / 2 := by rw [hmA]; exact hacc
   have hcan : ∀ n e b, ((records n e).static b).hasCanonicalWindow := fun n e b =>
     (hlink n e b).hasCanonicalWindow
   choose Cj δj _hCj hδj hjets using fun j : ℕ =>
-    exists_linked_window_birth_jets_CXSP.{u} params.fixed params.modelRadius hDpos j
+    exists_linked_window_birth_jets.{u} params.fixed params.modelRadius hDpos j
   have hne : (Finset.range (k + 1)).Nonempty := ⟨0, Finset.mem_range.mpr (Nat.succ_pos k)⟩
   let δmin : ℝ := (Finset.range (k + 1)).inf' hne δj
   have hδmin : 0 < δmin := (Finset.lt_inf'_iff hne).mpr fun j _ => hδj j
@@ -101,16 +104,16 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hθ1 : 0 < θ1 := half_pos hθ
   let L0 : ℝ := Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1)
   have hL0 : 1 ≤ L0 := Real.one_le_exp (mul_nonneg (mul_nonneg (sq_nonneg _) hK.le) hθ1.le)
-  obtain ⟨ρ0, hρ0, hρ0R, hfitρ⟩ := smallPatch_radius_fit_C11SP hRR hL0 hc hZD
+  obtain ⟨ρ0, hρ0, hρ0R, hfitρ⟩ := smallPatch_radius_fit hRR hL0 hc hZD
   let R0 : ℝ := ρ0 / (2 * L0)
   have hR0 : 0 < R0 := div_pos hρ0 (mul_pos (by norm_num) (zero_lt_one.trans_le hL0))
   let A : ℕ → ℝ := fun j => Cj j ^ 2 * c ^ (j + 2)
   have hA : ∀ j, 1 ≤ j → j ≤ k → 0 ≤ A j := fun j _ _ =>
     mul_nonneg (sq_nonneg _) (pow_nonneg hc.le _)
   obtain ⟨Bsh, _hBsh, hShi⟩ :=
-    exists_reset_shi_commonFlow_scaled_traced_C11SP.{u} k θ1 R0 (K ^ 2) hR0 A hA
+    exists_reset_shi_commonFlow_scaled_traced.{u} k θ1 R0 (K ^ 2) hR0 A hA
   obtain ⟨Jt, hJt1, hJt⟩ :=
-    exists_inner_jets_of_traced_region_CXSP.{u} 0 ρ0 θ1 K le_rfl hρ0 hθ1 hK
+    exists_inner_jets_of_traced_region.{u} 0 ρ0 θ1 K le_rfl hρ0 hθ1 hK
   let Jcap : ℝ := Real.sqrt (A k)
   refine ⟨max (Jt k) (max (Real.sqrt Bsh) Jcap), 2 * max T₀ 1,
     (zero_le_one.trans (hJt1 k)).trans (le_max_left _ _), ?_⟩
@@ -178,7 +181,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
           B.isRmBoundedBy (hat := hvt) (K * Q)) →
       curvDerivNorm k (scaleMetric Q hQ gt) w ≤ max (Jt k) (max (Real.sqrt Bsh) Jcap) := by
     intro hall''
-    have htr := bornPatch_isTracedRegion_C11SP H t w hρ a a' hat haa' ha't hlt' hall''
+    have htr := bornPatch_isTracedRegion H t w hρ a a' hat haa' ha't hlt' hall''
     rw [hdepth'] at htr
     exact (hJt H t w Q hQ htr k w hw0).trans (le_max_left _ _)
   by_cases hB : ∃ x ∈ riemannianBallOf gt w ρ, Born x
@@ -187,7 +190,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     intro x hx
     exact Or.inl ((hall x (hsub hx)).resolve_right fun hbx => hB ⟨x, hx, hbx⟩)
   obtain ⟨xs, hxs, es, ⟨us, hust, haus, hes1, hes2, Bs, _hBs, bs, zs, hzs, hheqs, hscs⟩, hmax⟩ :=
-    exists_max_bornTime_C11SP H (riemannianBallOf gt w ρ)
+    exists_max_bornTime H (riemannianBallOf gt w ρ)
       (fun x e => ∃ (u : Icc (0 : ℝ) H.horizon) (hut : u ≤ t), a < u ∧
         H.time e.succ = (u : ℝ) ∧ e.succ = H.activeStage u ∧
         ∃ B : BackwardPointTrace H (H.activeStage u) (H.activeStage t)
@@ -259,9 +262,8 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       (div_nonneg (mul_nonneg (by norm_num) hρ0.le) hsQ.le)
   have hsM : ((records n es).static bs).neck.scale ≤ 4 * (c * Q / 4) := by linarith only [hscs]
   rcases lt_or_eq_of_le (show (us : ℝ) ≤ t from hust) with hlt | heq
-  ·
-    obtain ⟨U, hU, f, hf, hpt, Sf, hSf, hmetric, hRm, hterm⟩ :=
-      bornPatch_commonFlow_C11SP H t w hρ a us hat haus.le hust hlt hall'
+  · obtain ⟨U, hU, f, hf, hpt, Sf, hSf, hmetric, hRm, hterm⟩ :=
+      bornPatch_commonFlow H t w hρ a us hat haus.le hust hlt hall'
     have hUmem : ∀ x, x ∈ riemannianBallOf gt w ρ → x ∈ (U : Set (H.stageAt t).Carrier) := by
       intro x hx
       rw [hU]
@@ -350,7 +352,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
         have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph (Sf.base.metric us)
           (H.stageMetric (H.activeStage us) us) (f ja) (hf ja) one_pos
           (fun z v => by rw [hSu, localPullMetric_inner, one_mul]) xU x
-        simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+        simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
       have hnear : riemannianEDistOf ((F.tower.history n).toHistory.stageMetric
           (H.activeStage us) ((F.tower.history n).toHistory.time (H.activeStage us)))
           (Bs.point (H.activeStage us) le_rfl (H.activeStage_mono hust)) (f ja x) ≤
@@ -359,10 +361,10 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
           _ _ ≤ _
         rw [htus, ← hfxs]
         exact (hpull.trans hdS).trans (ENNReal.ofReal_le_ofReal hdd)
-      obtain ⟨x', hx'D, hx'eq⟩ := bornPoint_window_capture_C11SP (F.tower.history n) (records n)
+      obtain ⟨x', hx'D, hx'eq⟩ := bornPoint_window_capture (F.tower.history n) (records n)
         (hcan n) hacc' es (H.activeStage us) hes2 bs hsM le_rfl zs hzs _ (f ja x) hheqs hnear
         hddnn (hfitρ Q hQ)
-      have hj := stage_jets_of_output_window_C11SP (F.tower.history n) (records n) es
+      have hj := stage_jets_of_output_window (F.tower.history n) (records n) es
         (H.activeStage us) hes2 bs j x'
         (hjets j ((records n es).static bs) (hlink n es bs) (hcapδ j hjk) x' hx'D) (f ja x) hx'eq
       change curvDerivNormSq j (H.stageMetric (H.activeStage us) (H.time (H.activeStage us)))
@@ -407,8 +409,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have hfinal := hShi H hust Q hQ hlt hQt U f hf Sf hSf htrU hmetric hRm' hterm pU Rbig
       hballR hfit hinit k le_rfl
     exact hfinal.trans ((le_max_left _ _).trans (le_max_right _ _))
-  ·
-    have hEq : us = t := Subtype.ext heq
+  · have hEq : us = t := Subtype.ext heq
     subst us
     have htt : H.time (H.activeStage t) = t := hes2 ▸ hes1
     have hPx : Bs.point (H.activeStage t) le_rfl (H.activeStage_mono hust) = xs := Bs.endpoint_eq
@@ -425,10 +426,10 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
             div_le_div_of_nonneg_right (by linarith only [hρ0]) hsQ.le
         _ ≤ L0 * (2 * ρ0 / Real.sqrt Q) :=
             le_mul_of_one_le_left (div_nonneg (mul_nonneg (by norm_num) hρ0.le) hsQ.le) hL0
-    obtain ⟨x', hx'D, hx'eq⟩ := bornPoint_window_capture_C11SP (F.tower.history n) (records n)
+    obtain ⟨x', hx'D, hx'eq⟩ := bornPoint_window_capture (F.tower.history n) (records n)
       (hcan n) hacc' es (H.activeStage t) hes2 bs hsM le_rfl zs hzs _ w hheqs hnear
       hddnn (hfitρ Q hQ)
-    have hj := stage_jets_of_output_window_C11SP (F.tower.history n) (records n) es
+    have hj := stage_jets_of_output_window (F.tower.history n) (records n) es
       (H.activeStage t) hes2 bs k x'
       (hjets k ((records n es).static bs) (hlink n es bs) (hcapδ k le_rfl) x' hx'D) w hx'eq
     change curvDerivNormSq k (H.stageMetric (H.activeStage t) (H.time (H.activeStage t))) w ≤ _

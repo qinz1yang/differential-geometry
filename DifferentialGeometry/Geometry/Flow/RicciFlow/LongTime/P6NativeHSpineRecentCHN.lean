@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeNJSlotV3Rad
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeOnlyNzeroSupFnP6XS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckChainSupFnP6XS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowRadialSupFnP6XS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,19 +27,19 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN_CHN one_le_p6CoarseCHN_CHN p6CoarseC_le_p6CoarseCHN_CHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
 theorem hspineTwoLevelTime_of_recent_PB_CXW_CHN (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf_C11G2.{u} Γf Γ → ∀
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
       F.tower = S.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-      TimeDerivativeSupply_C11E F q.neckRadius Γf.Ctime →
-      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius_C11E + 1 ≤ pB.modelRadius →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      TimeDerivativeSupply F q.neckRadius Γf.Ctime →
+      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → (Rn Γf ≤ pB.modelRadius ∧ mn Γf ≤ pB.modelOrder) →
       ∀ A : ℝ, 1 < A →
       (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
@@ -58,19 +60,19 @@ theorem hspineTwoLevelTime_of_recent_PB_CXW_CHN (P : OrientedThreeStage.{u}) (g 
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ)
-          (C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ) (p6CtimeHN_CHN.{u} Γ) →
-        LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A := by
-  obtain ⟨Rn, mn, hN⟩ := hNRprime_of_recent_supply_CXW.{u} P g
+        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
+          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A := by
+  obtain ⟨Rn, mn, hN⟩ := hNRprime_of_recent_supply.{u} P g
   refine ⟨Rn, mn, ?_⟩
   exact hspineTwoLevelTime_SupFn_P6XS_CHN P g Rn mn
-    (fun S F q hTower hdiag A hA hnot => regime_glue_C11SP S F q hTower hdiag A hA hnot)
-    (guard_regime_false_final_C11SP P g)
-    (native_regime_false_SupFn_P6XS P g Rn mn (guard_regime_false_final_C11SP P g)
-      (native_hnreg_of_hnzero_SupFn_P6XS P g Rn mn
-        (native_hnzero_of_flowRay_SupFn_P6XS P g Rn mn
-          (hflowNRay_of_NJseg_SupFn_P6XS P g Rn mn
-            (native_NJslot_of_SL1_v3_radial_SupFn_P6XS P g Rn mn
-              (native_trace_window_of_CC_radial_SupFn_P6XS P g Rn mn
-                (largeCap_crossing_count_of_nonResurgery_SupFn_P6XS P g Rn mn hN)))))))
+    (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
+    (no_bad_sequence_of_neck_radius_le_radius P g)
+    (native_regime_false_SupFn P g Rn mn (no_bad_sequence_of_neck_radius_le_radius P g)
+      (native_hnreg_of_hnzero_SupFn P g Rn mn
+        (native_hnzero_of_flowRay_SupFn P g Rn mn
+          (hflowNRay_of_NJseg_SupFn P g Rn mn
+            (native_NJslot_of_SL1_radial_SupFn P g Rn mn
+              (native_trace_window_of_CC_radial_SupFn P g Rn mn
+                (largeCap_crossing_count_of_nonResurgery_SupFn P g Rn mn hN)))))))
 end DifferentialGeometry.RicciFlow.LongTime

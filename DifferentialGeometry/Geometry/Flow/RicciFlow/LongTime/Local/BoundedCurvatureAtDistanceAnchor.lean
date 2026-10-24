@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 
 universe u
 
-theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpace M]
+theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (CWP : M → Prop) (z : M)
     {Rn A D QB AB D₁ D₂ r η₃ Cup Lc : ℝ} (hRn : 0 < Rn) (hA : 1 ≤ A) (hD : 0 < D)
@@ -161,7 +161,7 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
       _ ≤ A * (QB + 2 * Cup + 1) * Rn := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hcoeff hA0.le) hRn.le
 
-theorem ObservedHistory.hbcad_of_slice_dichotomy_P6L :
+theorem ObservedHistory.hbcad_of_slice_dichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
@@ -234,7 +234,7 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_P6L :
   obtain ⟨CWP, hB3e, hP1⟩ := hcwp
   have hsA : 0 ≤ 2 * Dd * Real.sqrt (max A 1) := by positivity
   have hsL : 0 ≤ 2 * Dd * Lc * Real.sqrt (2 * max A 1) := by positivity
-  exact scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB hCup hLc
+  exact scalar_le_of_rebase_capWindow_dichotomy _ CWP _ (hR n) hA' hDd hQB hCup hLc
     (by linarith) (by linarith) hD₂ hB3e hP1 hP3 _ hA1' hD
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

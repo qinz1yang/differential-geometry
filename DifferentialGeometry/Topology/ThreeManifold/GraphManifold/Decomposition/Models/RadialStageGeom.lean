@@ -11,7 +11,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 local instance carrierCharts_StageGeomJN74 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
@@ -83,7 +83,7 @@ def radialFaces74 : JunctionFaceFacts74 radialStage74 radialCut74 radialRows74 w
     exact h
   slim_M2 := by
     rw [radialCut74_slimSet, radialCut74_M₂]
-    exact radial_slim_M2
+    exact radial_slim
   shared_removed σ := by
     rw [radialCut74_slimSet]
     exact radial_shared_removed σ
@@ -106,27 +106,27 @@ def radialFaceEquiv74 : Fin 2 ≃ CircleFaceLabel radialSlims.ResidualFace
 theorem radialRim74 (c : radialRows74.edge.Base) :
     radialRows74.edge.rim c = radialEdgeBundle.rim c.1 :=
   rim_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
     radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _) c
 
 theorem radialFibre74 (c : radialRows74.circle.Base) :
     radialRows74.circle.fibre c = radialCircleBundle.fibre c.1 :=
   fibre_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
     radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
     (radialCut74_M₃.trans radialCut74_circleRegion.symm) c
 
 theorem radialVertical74 :
     radialRows74.edge.vertical = radialEdgeBundle.vertical :=
   vertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
     radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
 
-theorem radialWholeVertical74 (C' : ActualComponent radialEdgeBundle.cbase) :
+theorem radialWholeVertical74 (C' : Component radialEdgeBundle.cbase) :
     radialRows74.edge.wholeVertical (baseComponentEquiv74 radialEdgeBundle.cbase C') =
       radialEdgeBundle.wholeVertical C' :=
   wholeVertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
     radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _) C'
 
 theorem radialFaceSet74 (l : Fin 2) :
@@ -248,4 +248,4 @@ def radialGeometry74 : StageCutGeometry74 radialStage74 radialCut74 where
   rims := radialRims74
   corners := radialCorners74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

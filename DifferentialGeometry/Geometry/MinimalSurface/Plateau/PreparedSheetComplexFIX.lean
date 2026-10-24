@@ -18,7 +18,7 @@ section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-def IsCollisionNodal_FIX (F : ℂ → M) (z w : ℂ) : Prop :=
+def IsCollisionNodal (F : ℂ → M) (z w : ℂ) : Prop :=
   ∃ (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
     Metric.ball z ρ ⊆ Metric.ball 0 1 ∧ Metric.ball w ρ ⊆ Metric.ball 0 1 ∧
@@ -34,7 +34,7 @@ def IsCollisionNodal_FIX (F : ℂ → M) (z w : ℂ) : Prop :=
         ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (Γ m r)).coprod
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w')))
 
-structure IsPreparedSheetComplex_FIX (f : C(closedDisk, M)) (F : ℂ → M)
+structure IsPreparedSheetComplex (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) (N : ℕ)
     (A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
     (φ : ℂ → EuclideanSpace ℝ (Fin N)) (h : EuclideanSpace ℝ (Fin N) → M) : Prop where
@@ -67,14 +67,14 @@ structure IsPreparedSheetComplex_FIX (f : C(closedDisk, M)) (F : ℂ → M)
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w))) →
     ∃ v ∈ T.vertices, α v = z
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-    IsCollisionNodal_FIX (E := E) F z w
+    IsCollisionNodal (E := E) F z w
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsPreparedSheetComplex_FIX.nbhd_data {f : C(closedDisk, M)} {F : ℂ → M}
+theorem IsPreparedSheetComplex.nbhd_data {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX (E := E) f F T α N A φ h) :
+    (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) :
     (∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
       (hb : EuclideanSpace ℝ (Fin N') → M), Ab.faces.Finite ∧
       IsCombinatorialManifoldWithBoundary 3 Ab ∧ ContinuousOn hb Ab.space ∧ InjOn hb Ab.space ∧

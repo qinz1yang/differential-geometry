@@ -2,6 +2,129 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
 import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.AddConstMap.Basic
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.FiveLemma
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Algebra.Homology.ConcreteCategory
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.SingleHomology
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.Deriv.Pi
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.Complex.BorelCaratheodory
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.Harmonic.MeanValue
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.Analysis.Complex.OperatorNorm
+import Mathlib.Analysis.Complex.RiemannMapping
+import Mathlib.Analysis.Complex.SqrtDeriv
+import Mathlib.Analysis.Complex.TaylorSeries
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Measure
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.LocallyConvex.WeakSpace
+import Mathlib.Analysis.Normed.Group.Tannery
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Analysis.Normed.Module.DoubleDual
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Data.Finset.Interval
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+import Mathlib.MeasureTheory.Function.UniformIntegrable
+import Mathlib.MeasureTheory.Integral.CompactlySupported
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+import Mathlib.MeasureTheory.Integral.PeakFunction
+import Mathlib.MeasureTheory.Measure.FiniteMeasure
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Order.Bounds.Lattice
+import Mathlib.RingTheory.Complex
+import Mathlib.Topology.Algebra.Module.LinearPMap
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Gluing
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.CoveringNumbers
+import Mathlib.Topology.MetricSpace.HolderNorm
+import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Topology.MetricSpace.Snowflaking
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.Sheaves.EtaleSpace
+import Mathlib.Topology.UniformSpace.Ascoli
+import Mathlib.Topology.UniformSpace.Dini
+import Mathlib.Topology.UniformSpace.OfCompactT2
 
 set_option autoImplicit false
 
@@ -51,53 +174,19 @@ def CapSideBallRecognition : Prop :=
         standardThreeSphereLift.{u}.Carrier) →
       SphereBoundsBall (tubeMiddleSphere E.tubes a)
 
-private theorem simplyConnectedSpace_standardThreeSphereLift :
+theorem simplyConnectedSpace_standardThreeSphereLift :
     SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier := by
   have : SimplyConnectedSpace standardThreeSphere.Carrier :=
     inferInstanceAs (SimplyConnectedSpace SphereThree)
   exact Homeomorph.ulift.toHomotopyEquiv.simplyConnectedSpace
 
-private theorem diffeomorph_sphere_of_simplyConnected
-    (A : ConnectedClosedOrientedManifold.{u} 3) [SimplyConnectedSpace A.Carrier] :
-    Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  obtain ⟨f⟩ := smooth_poincare_conjecture A.Carrier
-  exact ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
-
-private theorem diffeomorph_sphere_of_mem_of_diffeomorph
-    {R : List (ConnectedClosedOrientedManifold.{u} 3)}
-    (f : (finiteConnectedSum R).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      standardThreeSphereLift.{u}.Carrier)
-    {B : ConnectedClosedOrientedManifold.{u} 3} (hB : B ∈ R) :
-    Nonempty (B.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  have := simplyConnectedSpace_standardThreeSphereLift.{u}
-  have hR : SimplyConnectedSpace (finiteConnectedSum R).Carrier :=
-    f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
-  have := (simplyConnectedSpace_finiteConnectedSum_iff R).mp hR B hB
-  exact diffeomorph_sphere_of_simplyConnected B
-
-private theorem not_diffeomorph_sphereTwoTimesCircle_sphere :
+theorem not_diffeomorph_sphereTwoTimesCircle_sphere :
     ¬ Nonempty ((sphereTwoTimesCircleLift.ulift.{0, u}).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
       standardThreeSphereLift.{u}.Carrier) := by
   rintro ⟨f⟩
   have := simplyConnectedSpace_standardThreeSphereLift.{u}
   exact not_simplyConnectedSpace_sphereTwoTimesCircleLift_ulift
     (f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance)
-
-theorem diffeomorph_sphere_or_of_subperm_of_isPrime {M : ConnectedClosedOrientedManifold.{u} 3}
-    (hM : IsPrime M) {F : List (ConnectedClosedOrientedManifold.{u} 3)}
-    (d : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (finiteConnectedSum F).Carrier)
-    {A B : ConnectedClosedOrientedManifold.{u} 3} (h : [A, B].Subperm F) :
-    Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) ∨
-      Nonempty (B.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  obtain ⟨l, hl, hs⟩ := h
-  obtain ⟨R, hR⟩ := hs.exists_perm_append
-  obtain ⟨g⟩ := finiteConnectedSum_perm (hR.trans (hl.append_right R))
-  have d' : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (connectedSum A (finiteConnectedSum (B :: R))).Carrier :=
-    d.trans g.1
-  rcases hM A (finiteConnectedSum (B :: R)) ⟨d'⟩ with hA | ⟨⟨f⟩⟩
-  · exact Or.inl hA
-  · exact Or.inr (diffeomorph_sphere_of_mem_of_diffeomorph f List.mem_cons_self)
 
 theorem diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime
     {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
@@ -123,7 +212,7 @@ theorem diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime
     · rw [hi] at f
       exact Or.inr ⟨f.1⟩
 
-private theorem nonempty_diffeomorph_sigma_fiber {M : ConnectedClosedOrientedManifold.{u} 3}
+theorem nonempty_diffeomorph_sigma_fiber {M : ConnectedClosedOrientedManifold.{u} 3}
     {W : Type u} (X : W → ConnectedClosedOrientedManifold.{u} 3)
     (D : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (Σ w, (X w).Carrier)) :
     ∃ w₀ : W, (∀ w, w = w₀) ∧
@@ -143,78 +232,6 @@ private theorem nonempty_diffeomorph_sigma_fiber {M : ConnectedClosedOrientedMan
     obtain rfl := hall w
     exact ⟨x, rfl⟩
   exact ⟨p.1, hall, ⟨D.trans (hf.diffeomorphOfBijective hbij).symm⟩⟩
-
-theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
-    {Q : ClosedOrientedManifold.{u} 3}
-    (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) :
-    Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (sphereTwoTimesCircleLift.ulift.{0, u}).Carrier) ∨
-      ∃ K₀ : ConnectedComponents E.capped.Carrier,
-        Nonempty ((E.capped.component K₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier) ∧
-        ∀ K, K ≠ K₀ → Nonempty ((E.capped.component K).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-          standardThreeSphereLift.{u}.Carrier) := by
-  classical
-  have := simplyConnectedSpace_standardThreeSphereLift.{u}
-  obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨D⟩⟩ :=
-    E.exists_diffeomorph_finiteConnectedSum_capComponents
-  obtain ⟨w₀, hall, ⟨D₀⟩⟩ := nonempty_diffeomorph_sigma_fiber
-    (fun w => finiteConnectedSum ((L w).map E.capped.component ++
-      List.replicate (k w) sphereTwoTimesCircleLift.ulift.{0, u})) D
-  have hmem : ∀ K, K ∈ L w₀ := fun K => (hm w₀ K).mpr (hall (assign K))
-  by_cases hk : k w₀ = 0
-  · rw [hk, List.replicate_zero, List.append_nil] at D₀
-    right
-    by_cases hS : ∀ K, Nonempty ((E.capped.component K).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-        standardThreeSphereLift.{u}.Carrier)
-    · obtain ⟨K₀, -⟩ := List.exists_mem_of_ne_nil _ (hne w₀)
-      have hsc : SimplyConnectedSpace
-          (finiteConnectedSum ((L w₀).map E.capped.component)).Carrier := by
-        refine (simplyConnectedSpace_finiteConnectedSum_iff _).mpr fun F hF => ?_
-        obtain ⟨K, -, rfl⟩ := List.mem_map.mp hF
-        obtain ⟨f⟩ := hS K
-        exact f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
-      have : SimplyConnectedSpace M.Carrier :=
-        D₀.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr hsc
-      obtain ⟨g⟩ := diffeomorph_sphere_of_simplyConnected M
-      obtain ⟨f⟩ := hS K₀
-      exact ⟨K₀, ⟨f.trans g.symm⟩, fun K _ => hS K⟩
-    · obtain ⟨K₀, hK₀⟩ := not_forall.mp hS
-      refine ⟨K₀, ?_, fun K hK => ?_⟩
-      · rcases diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀
-          (List.mem_map_of_mem (hmem K₀)) with h | h
-        · exact absurd h hK₀
-        · exact h
-      · have hsub : [K₀, K].Subperm (L w₀) :=
-          List.subperm_of_subset (by simp [Ne.symm hK]) (by simp [hmem])
-        obtain ⟨l, hl, hs⟩ := hsub
-        rcases diffeomorph_sphere_or_of_subperm_of_isPrime hM D₀
-          ⟨l.map E.capped.component, hl.map _, hs.map _⟩ with h | h
-        · exact absurd h hK₀
-        · exact h
-  · left
-    have hZ : sphereTwoTimesCircleLift.ulift.{0, u} ∈ (L w₀).map E.capped.component ++
-        List.replicate (k w₀) sphereTwoTimesCircleLift.ulift.{0, u} :=
-      List.mem_append_right _ (List.mem_replicate.mpr ⟨hk, rfl⟩)
-    rcases diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀ hZ with h | ⟨⟨f⟩⟩
-    · exact absurd h not_diffeomorph_sphereTwoTimesCircle_sphere
-    · exact ⟨f.symm⟩
-
-theorem diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
-    {Q : ClosedOrientedManifold.{u} 3}
-    (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
-    (hsep : E.cutCapVertex a false ≠ E.cutCapVertex a true) :
-    Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (sphereTwoTimesCircleLift.ulift.{0, u}).Carrier) ∨
-      ∃ side : Bool, Nonempty ((E.capped.component (E.cutCapVertex a side)).Carrier
-        ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  rcases diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime hM E with h |
-    ⟨K₀, -, hK⟩
-  · exact Or.inl h
-  · by_cases h : E.cutCapVertex a false = K₀
-    · exact Or.inr ⟨true, hK _ fun ht => hsep (h.trans ht.symm)⟩
-    · exact Or.inr ⟨false, hK _ h⟩
 
 theorem nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_of_cutCapVertex_eq
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
@@ -300,48 +317,5 @@ theorem diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime
     with h | ⟨⟨f⟩⟩
   · exact absurd h not_diffeomorph_sphereTwoTimesCircle_sphere
   · exact ⟨f.symm⟩
-
-theorem orientedDiffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
-    {Q : ClosedOrientedManifold.{u} 3}
-    (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
-    [Subsingleton E.tubes.Index] :
-    (Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-        sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
-      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-        sphereTwoTimesCircleLift.ulift.{0, u}.opposite.toClosedOrientedManifold)) ∨
-      E.cutCapVertex a false ≠ E.cutCapVertex a true ∧
-        ∃ side : Bool, Nonempty ((E.capped.component (E.cutCapVertex a side)).Carrier
-          ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  by_cases hsep : E.cutCapVertex a false = E.cutCapVertex a true
-  · obtain ⟨f⟩ := diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep
-    exact Or.inl (orientedDiffeomorph_or_opposite_of_diffeomorph M _ f)
-  · rcases diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime hM E a hsep with
-      ⟨⟨f⟩⟩ | h
-    · exact Or.inl (orientedDiffeomorph_or_opposite_of_diffeomorph M _ f)
-    · exact Or.inr ⟨hsep, h⟩
-
-theorem isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime
-    (h₁ : SphereTubeExtension.{u}) (h₂ : SphereSystemCapping.{u})
-    (h₃ : CapSideBallRecognition.{u})
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M) :
-    IsIrreducible M ∨
-      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-        sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
-      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-        sphereTwoTimesCircleLift.ulift.{0, u}.opposite.toClosedOrientedManifold) := by
-  by_cases hS : Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (sphereTwoTimesCircleLift.ulift.{0, u}).Carrier)
-  · obtain ⟨f⟩ := hS
-    exact Or.inr (orientedDiffeomorph_or_opposite_of_diffeomorph M _ f)
-  refine Or.inl fun e he => ?_
-  obtain ⟨T, hT, a, rfl⟩ := h₁ M e he
-  obtain ⟨Q, E, rfl⟩ := h₂ M T ⟨a⟩
-  by_cases hsep : E.cutCapVertex a false = E.cutCapVertex a true
-  · exact absurd (diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep) hS
-  · rcases diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime hM E a hsep with h |
-      ⟨side, hside⟩
-    · exact absurd h hS
-    · exact h₃ M Q E a side hT hsep hside
 
 end DifferentialGeometry.Topology.ThreeManifold

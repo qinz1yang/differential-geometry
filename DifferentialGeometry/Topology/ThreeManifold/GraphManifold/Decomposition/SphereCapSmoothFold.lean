@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapHalfFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
 
 set_option autoImplicit false
 
@@ -31,45 +32,15 @@ variable {E F G H K L M P N : Type*}
 private theorem sphereCapLocalParameter_smooth
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source) {x : P} (hx : x ∈ e.target) :
-    ContMDiffAt J Z ∞ f x := by
-  have hp := e.toOpenPartialHomeomorph.map_target hx
-  have hs := (hf.contMDiffAt (e.open_source.mem_nhds hp)).comp x
-    (e.symm.contMDiffOn.contMDiffAt (e.open_target.mem_nhds hx))
-  apply hs.congr_of_eventuallyEq
-  filter_upwards [e.open_target.mem_nhds hx] with y hy
-  exact congrArg f (e.toOpenPartialHomeomorph.right_inv hy).symm
+    ContMDiffAt J Z ∞ f x :=
+  DifferentialGeometry.PartialDiffeomorph.contMDiffAt_of_comp_of_contMDiffOn e f hf hx
 
 private theorem sphereCapLocalParameter_bijective
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source)
     (hb : ∀ p ∈ e.source, Bijective (mfderiv I Z (f ∘ e) p))
-    {x : P} (hx : x ∈ e.target) : Bijective (mfderiv J Z f x) := by
-  let p := e.symm x
-  have hp : p ∈ e.source := e.toOpenPartialHomeomorph.map_target hx
-  have he : e p = x := e.toOpenPartialHomeomorph.right_inv hx
-  have hs := sphereCapLocalParameter_smooth e f hf hx
-  have hf' : MDifferentiableAt J Z f (e p) := by
-    rw [he]
-    exact hs.mdifferentiableAt (by simp)
-  have hc := mfderiv_comp p hf' (e.mdifferentiableAt (by simp) hp)
-  have hd : Bijective ((mfderiv J Z f x).comp (mfderiv I J e p)) := by
-    rw [← he, ← hc]
-    exact hb p hp
-  have heB : Bijective (mfderiv I J e p) :=
-    (carrierSurgeryPatchTangentEquiv e hp).bijective
-  constructor
-  · intro v w hvw
-    obtain ⟨a, ha⟩ := heB.surjective v
-    obtain ⟨b, hb⟩ := heB.surjective w
-    have hab : a = b := hd.injective (by
-      change mfderiv J Z f x (mfderiv I J e p a) =
-        mfderiv J Z f x (mfderiv I J e p b)
-      rw [ha, hb]
-      exact hvw)
-    exact ha.symm.trans ((congrArg (mfderiv I J e p) hab).trans hb)
-  · intro v
-    obtain ⟨a, ha⟩ := hd.surjective v
-    exact ⟨mfderiv I J e p a, ha⟩
+    {x : P} (hx : x ∈ e.target) : Bijective (mfderiv J Z f x) :=
+  (DifferentialGeometry.PartialDiffeomorph.contMDiffAt_of_comp e f hf hb hx).2
 
 end LocalParameter
 

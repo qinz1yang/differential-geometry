@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
+theorem hgeom_smooth_ric_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
     (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -106,7 +106,7 @@ theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0
   filter_upwards [hev, hR, hwin T hT, hlate T hT, hX.eventually_ge_atTop (2500 * K)] with n hn
     hRn hwn hln hXn
   obtain ⟨hsc1, hsc2⟩ := hn
-  obtain ⟨hℓr1, hKr, -, -⟩ := seq_scale_bounds_C11G hK1 hRn (hsmall n).1 hXn
+  obtain ⟨hℓr1, hKr, -, -⟩ := seq_scale_bounds hK1 hRn (hsmall n).1 hXn
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have hℓr : ℓ₀ / Real.sqrt K / Real.sqrt (R n) ≤ r n / 50 :=
     le_trans (div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hℓ₀1 hsKpos.le) hsq.le) hℓr1
@@ -122,16 +122,16 @@ theorem hgeom_smooth_ric_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0
       ENNReal.ofReal (ℓ₀ / Real.sqrt (R n)) :=
     ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hℓK hsq.le)
   refine ⟨?_, ?_⟩
-  · exact (Hs n).hRm_of_seed_pinching_C11G (haT n) (hst n) (has n) (hsmall n) (hclock n)
+  · exact (Hs n).hRm_of_seed_pinching (haT n) (hst n) (has n) (hsmall n) (hclock n)
       (seedTrace n) (y n) hwn hℓr hKr hRn hln ha₀ hC hKC (hpin n)
       (fun x hx τ h1 h2 h3 z hz => hsc1 x hx τ h1 h2 h3 z (hz.trans_le hball))
   · have hℓn : 0 < ℓ₀ / Real.sqrt K / Real.sqrt (R n) := by positivity
-    exact (Hs n).hRic_of_seed_pinching_C11G (haT n) (hsmall n) (hclock n) (seedTrace n) (y n)
+    exact (Hs n).hRic_of_seed_pinching (haT n) (hsmall n) (hclock n) (seedTrace n) (y n)
       hℓn hKℓ hℓr hKr hRn hln ha₀ hC hKC (hpin n)
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))
 
-theorem exists_hgeom_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem exists_hgeom_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -234,11 +234,11 @@ theorem exists_hgeom_of_K0_pinching_radius_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < �
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window_C11G.{u}
+  obtain ⟨ε₀, hε₀, hP⟩ := ObservedHistory.exists_hprot_window.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius_C11G2 ℓ₀ hℓ₀ Hs t p
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius ℓ₀ hℓ₀ Hs t p
     aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩

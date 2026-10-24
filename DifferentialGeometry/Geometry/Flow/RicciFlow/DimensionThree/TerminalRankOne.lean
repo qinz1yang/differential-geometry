@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Set

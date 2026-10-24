@@ -86,14 +86,12 @@ theorem mapCPConvergenceOn_pullback_of_extChart_convergence
       (fun i => (j i : N → Y i) ∘ c.symm) τ (hUo y) hVo hτ hτUV hf (chartCoeff G y) hB
       (fun S hS hSV => hconv y S hS (hSV.trans inter_subset_left)) hQ hQU
     refine hmain.congr (hUo y) hQU (fun i u hu => ?_) ?_
-    ·
-      have hgerm : ((j i : N → Y i) ∘ ψ) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ c.symm) ∘ τ) := by
+    · have hgerm : ((j i : N → Y i) ∘ ψ) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ c.symm) ∘ τ) := by
         filter_upwards [(hUo y).mem_nhds hu] with v hv
         change j i (ψ v) = j i (c.symm (c (ψ v)))
         rw [c.left_inv hv.2.1]
       exact pullbackMetricCoefficients_eq_of_eventuallyEq (g i) hgerm
-    ·
-      intro u hu
+    · intro u hu
       have hψu : ψ u ∈ c.source := hu.2.1
       have hτu : τ u ∈ c.target := c.map_source hψu
       have hcτ : c.symm (τ u) = ψ u := c.left_inv hψu

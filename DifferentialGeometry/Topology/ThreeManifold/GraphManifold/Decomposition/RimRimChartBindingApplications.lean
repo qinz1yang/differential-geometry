@@ -11,14 +11,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsRCBA_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsRCBA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem FC39PreparedV2.exists_handleRimChartFamily_GRIM (Pr : FC39PreparedV2 W E)
+theorem PreparedGraphManifoldRows.exists_handleRimChartFamily (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) :
     ∃ (H : Fin Pr.rows.edgeModels.intervalCount → EdgeHandle W)
       (lam : Fin Pr.rows.edgeModels.intervalCount → Bool → ℝ)
@@ -68,12 +68,12 @@ theorem FC39PreparedV2.exists_handleRimChartFamily_GRIM (Pr : FC39PreparedV2 W E
           (Pr.rows.junctions.horizontal (Pr.rows.edgeModels.endpointEquiv (i, b))) ((χ i b) p) =
             (lam i b) * p.2.2) ∧
         (χ i b).target ⊆ Pr.rows.labelledTubes.tube (Pr.rows.edgeModels.endpointEquiv (i, b)) := by
-  choose H hH using Pr.exists_handleRimCharts_GRIM safe
+  choose H hH using Pr.exists_handleRimCharts safe
   have h2 := fun i b => (hH i).2.2.2.2 b
   choose lam κ χ hlkc using h2
   exact ⟨H, lam, κ, χ, fun i => ⟨(hH i).1, (hH i).2.1, (hH i).2.2.1, (hH i).2.2.2.1⟩, hlkc⟩
 
-theorem FC39PreparedV2.rimTargets_disjoint_GRIM (Pr : FC39PreparedV2 W E)
+theorem PreparedGraphManifoldRows.rimTargets_disjoint (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) {e e' : Pr.rows.edge.EdgeEnd} (hne : e ≠ e')
     {χ χ' : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞}
     (h : closure χ.target ⊆ safe.corner e) (h' : closure χ'.target ⊆ safe.corner e') :
@@ -81,4 +81,4 @@ theorem FC39PreparedV2.rimTargets_disjoint_GRIM (Pr : FC39PreparedV2 W E)
   (safe.corner_closure_disjoint hne).mono (subset_closure.trans (h.trans subset_closure))
     (subset_closure.trans (h'.trans subset_closure))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem exists_level_point_O13 {M : Type*} [TopologicalSpace M]
+theorem exists_level_point {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ c : ℝ} (hρ : 0 < ρ)
     {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
@@ -27,7 +28,7 @@ theorem exists_level_point_O13 {M : Type*} [TopologicalSpace M]
   have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
   exact hpc.isConnected.isPreconnected.intermediate_value hy₁ hy₂ hcont.continuousOn ⟨h₁, h₂⟩
 
-theorem micro_zero_order_of_kernel_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         ρ ≤ Hp.parameters.neckRadius s.time →
@@ -53,8 +54,8 @@ theorem micro_zero_order_of_kernel_O13 (Hp : DifferentialGeometry.RicciFlow.Long
         ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
         ∀ q ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric q ≤ C₀ / ρ ^ 2 := by
   intro w hw Λ hΛ
-  obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point_O13 Hp hZ1 w hw Λ hΛ
-  obtain ⟨T₂, -, hsc⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith) one_pos
+  obtain ⟨D, T₁, hD, -, hlow⟩ := micro_low_point Hp hZ1 w hw Λ hΛ
+  obtain ⟨T₂, -, hsc⟩ := micro_scale_le_neckRadius Hp Λ 1 (by linarith) one_pos
   have hD0 : 0 < D := by linarith
   have hsD : 0 < Real.sqrt D := Real.sqrt_pos.mpr hD0
   obtain ⟨Q, T₃, hQ, hker⟩ := hKcan (2 * Real.sqrt D) (by positivity)
@@ -74,7 +75,7 @@ theorem micro_zero_order_of_kernel_O13 (Hp : DifferentialGeometry.RicciFlow.Long
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p ρ := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal ρ
       exact lt_of_lt_of_le hy₀ (ENNReal.ofReal_le_ofReal (by linarith))
-    obtain ⟨z, hz, hRz⟩ := exists_level_point_O13 s.metric p hρ hy₀' hq hRy₀ hq'.le
+    obtain ⟨z, hz, hRz⟩ := exists_level_point s.metric p hρ hy₀' hq hRy₀ hq'.le
     have hrad : ρ ≤ Hp.parameters.neckRadius s.time := by simpa using hsc s hs2 ρ hmic
     have hthr : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric z := by
       rw [hRz]

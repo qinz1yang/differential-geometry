@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +9,7 @@ open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lower_transport_S10 {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
+theorem lower_transport {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) {r : ℝ}
     (h : ∀ x : A.Carrier, r ≤ metricScalarAt mA x) : ∀ x : B.Carrier, r ≤ metricScalarAt mB x := by
   subst hAB
@@ -17,7 +18,7 @@ theorem lower_transport_S10 {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → ℝ)
+theorem postMetric_lower_on_observe (O : ObservationTower P g) (B : ℝ → ℝ)
     (hlow : ∀ t, 0 ≤ t → ∀ x : (postStage O t).Carrier, B t ≤ metricScalarAt (postMetric O t) x)
     (b : ℝ) (hb : 0 ≤ b) (t : Icc (0 : ℝ) b) :
     ∀ x : ((O.observe b hb).stage ((O.observe b hb).activeStage ⟨t.1, t.2.1, t.2.2⟩)).Carrier,
@@ -43,7 +44,7 @@ theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → 
       (fun τ => (O.observe (max t.1 0) (le_max_right t.1 0)).stageMetric
         (Fin.last (O.observe (max t.1 0) (le_max_right t.1 0)).eventCount) τ) hmax)).trans
       (hm hobs t.1)
-  have h1 := lower_transport_S10 hstage hmetric (hlow t.1 ht0)
+  have h1 := lower_transport hstage hmetric (hlow t.1 ht0)
   let t' : Icc (0 : ℝ) t.1 := ⟨t.1, ht0, le_rfl⟩
   have hst := O.observe_slice_stage t.1 b ht0 hb t.2.2 t'
   have hme := O.observe_slice_metric t.1 b ht0 hb t.2.2 t'
@@ -57,6 +58,6 @@ theorem postMetric_lower_on_observe_S10 (O : ObservationTower P g) (B : ℝ → 
       ((O.observe b hb).stageMetric ((O.observe b hb).activeStage ⟨t.1, t.2.1, t.2.2⟩) t.1) := by
     rw [← hact]
     exact hme
-  exact lower_transport_S10 hst' hme' h1
+  exact lower_transport hst' hme' h1
 
 end DifferentialGeometry.RicciFlow.LongTime

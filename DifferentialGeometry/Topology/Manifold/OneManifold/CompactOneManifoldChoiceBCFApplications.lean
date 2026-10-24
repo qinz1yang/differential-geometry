@@ -6,24 +6,24 @@ open Set Function Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-namespace SmoothCompactOneDomain_BCF
+namespace SmoothCompactOneDomain
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
-  (D : SmoothCompactOneDomain_BCF Bs)
+  (D : SmoothCompactOneDomain Bs)
 
-theorem loop_range_isCompact_BCF (j : Fin D.l) : IsCompact (range (D.loop j)) := by
+theorem loop_range_isCompact (j : Fin D.l) : IsCompact (range (D.loop j)) := by
   rw [← (D.loop_periodic j).image_Icc one_pos 0]
   exact isCompact_Icc.image (D.loop_smooth j).continuous
 
-theorem loop_range_nonempty_BCF (j : Fin D.l) : (range (D.loop j)).Nonempty :=
+theorem loop_range_nonempty (j : Fin D.l) : (range (D.loop j)).Nonempty :=
   range_nonempty _
 
-end SmoothCompactOneDomain_BCF
+end SmoothCompactOneDomain
 
-theorem exists_compactOneDomain_line_BCF :
-    ∃ D : SmoothCompactOneDomain_BCF (univ : Set ℝ), Icc (0 : ℝ) 1 ⊆ D.carrier ∧ D.l = 0 ∧
+theorem exists_compactOneDomain_line :
+    ∃ D : SmoothCompactOneDomain (univ : Set ℝ), Icc (0 : ℝ) 1 ⊆ D.carrier ∧ D.l = 0 ∧
       0 < D.m := by
-  obtain ⟨D, hD, -⟩ := lineGraphAtlas_BCF.exists_compact_oneManifold_choice74_BCF
+  obtain ⟨D, hD, -⟩ := lineGraphAtlas.exists_compact_oneManifold_choice74
     (Q := Icc (0 : ℝ) 1) (F := {0, 1}) isCompact_Icc (subset_univ _)
     ((finite_singleton 1).insert 0)
   have hsub : Icc (0 : ℝ) 1 ⊆ D.carrier := fun x hx => by
@@ -35,9 +35,9 @@ theorem exists_compactOneDomain_line_BCF :
     obtain ⟨G, hG, hGB⟩ := D.loop_relOpen j
     rw [inter_univ] at hGB
     have hclopen : IsClopen (range (D.loop j)) :=
-      ⟨(D.loop_range_isCompact_BCF j).isClosed, hGB ▸ hG⟩
-    have huniv := hclopen.eq_univ (D.loop_range_nonempty_BCF j)
-    have hcpt : IsCompact (univ : Set ℝ) := huniv ▸ D.loop_range_isCompact_BCF j
+      ⟨(D.loop_range_isCompact j).isClosed, hGB ▸ hG⟩
+    have huniv := hclopen.eq_univ (D.loop_range_nonempty j)
+    have hcpt : IsCompact (univ : Set ℝ) := huniv ▸ D.loop_range_isCompact j
     exact noncompact_univ ℝ hcpt
   refine ⟨D, hsub, hl, Nat.pos_of_ne_zero fun hm => ?_⟩
   have h0 : (0 : ℝ) ∈ D.carrier := hsub (left_mem_Icc.mpr zero_le_one)

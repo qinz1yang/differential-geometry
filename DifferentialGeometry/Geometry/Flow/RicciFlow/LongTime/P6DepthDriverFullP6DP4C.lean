@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthDriverP6DP4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,11 +19,11 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_full_P6DP4C
+theorem exists_subseq_forall_depthExtendable_of_hPN_full
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
     (K : ℕ → RetainedCoreHistory.{u})
-    (hKF : K = fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n))
+    (hKF : K = fun n => (F.tower.history (ind n)).rescale (c n) (hc n))
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -155,10 +157,10 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_full_P6DP4C
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKF
-  exact exists_subseq_forall_depthExtendable_of_hPN_anyPos_P6DP4 _ Hs ts ys R hR hRlim hsurvive
+  exact exists_subseq_forall_depthExtendable_of_hPN_anyPos _ Hs ts ys R hR hRlim hsurvive
     hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN hbcadC Tn aSeed haT
     hsT has p seedTrace L hL hgood hwin hKh r hhalf htime hsmall hclock hRr le_rfl
-    (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records_P6HI F records ind c hc n) q T₀
+    (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀
     recordsK hcan hord hrad hsep hT₀
 
 end ObservedHistory

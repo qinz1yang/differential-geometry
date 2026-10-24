@@ -11,7 +11,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem exists_nhds_mfderiv_ne_zero_JN74 {Y : Type*} [TopologicalSpace Y]
+theorem exists_nhds_mfderiv_ne_zero {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] [IsManifold (𝓡 1) ∞ Y] {e : Y}
     {U : TopologicalSpace.Opens Y} (heU : e ∈ U) {b : Y → ℝ}
     (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U) (hreg : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e ≠ 0) :
@@ -58,7 +58,7 @@ end DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -70,7 +70,7 @@ theorem EdgeBundle.exists_endpoint_regular_JN74 {W : CompactCarrier.{u}} (P : Ed
       P.cbase ∩ U = {c | c ∈ U ∧ 0 ≤ b c} ∧
       ∀ c ∈ U, (c ∈ e.component.1 ↔ 0 ≤ b c) := by
   obtain ⟨b, U, heU, hb, hb0, hreg, hcU, hcomp⟩ := P.exists_endpoint_chart_JN74 e
-  obtain ⟨U', heU', hU'U, hreg'⟩ := exists_nhds_mfderiv_ne_zero_JN74 heU hb hreg
+  obtain ⟨U', heU', hU'U, hreg'⟩ := exists_nhds_mfderiv_ne_zero heU hb hreg
   refine ⟨b, U', heU', hb.mono hU'U, hb0, hreg', ?_, fun c hc => hcomp c (hU'U hc)⟩
   ext c
   constructor
@@ -79,4 +79,4 @@ theorem EdgeBundle.exists_endpoint_regular_JN74 {W : CompactCarrier.{u}} (P : Ed
   · rintro ⟨hcU', hc0⟩
     exact ⟨((Set.ext_iff.1 hcU c).2 ⟨hU'U hcU', hc0⟩).1, hcU'⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

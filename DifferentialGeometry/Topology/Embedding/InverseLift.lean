@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem invFunOn_lift_S76 (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem invFunOn_lift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (U' : TopologicalSpace.Opens H'.Carrier) (f : H.Carrier → N) (φ : H'.Carrier → N)
     (V : TopologicalSpace.Opens H.Carrier)

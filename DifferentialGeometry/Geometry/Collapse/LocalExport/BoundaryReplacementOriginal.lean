@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem isClosed_of_finite_cover_BCF2K {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+theorem isClosed_of_finite_cover {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} {A : ι → Set X} (hM : IsClosed M) (hV : IsClosed V)
     (hA : ∀ i ∈ I, IsClosed (A i)) (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, x ∈ A i)
     (hre : ∀ x ∈ M, x ∈ V → ∀ i ∈ I, x ∈ A i → x ∈ P) :
@@ -44,17 +44,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K
+theorem LocalPacketsOnB.isClosed_edgeOriginalDomain
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {i : X} (hi : i ∈ F.edgeB.centres) (a c : ℝ) :
-    IsClosed {p : X | dist p i ≤ c * ρ i ∧ |F.edgeB.coord_BAUGA i p| ≤ a ∧
+    IsClosed {p : X | dist p i ≤ c * ρ i ∧ |F.edgeB.coord i p| ≤ a ∧
       F.edgeB.smoothing p / ρ p ≤ a} := by
   have hc0 : 0 ≤ max (1 + σc) 0 / ρ i := div_nonneg (le_max_right _ _) (hρ i).le
-  have hL : LipschitzWith (Real.toNNReal (max (1 + σc) 0 / ρ i)) (F.edgeB.coord_BAUGA i) :=
+  have hL : LipschitzWith (Real.toNNReal (max (1 + σc) 0 / ρ i)) (F.edgeB.coord i) :=
     LipschitzWith.of_dist_le_mul fun y z => by
       rw [Real.coe_toNNReal _ hc0, Real.dist_eq]
-      exact F.edgeB.coord_lipschitz_BCF2K hi y z
-  have hη : Continuous (F.edgeB.coord_BAUGA i) := hL.continuous
+      exact F.edgeB.coord_lipschitz hi y z
+  have hη : Continuous (F.edgeB.coord i) := hL.continuous
   have ht : Continuous fun p => F.edgeB.smoothing p / ρ p :=
     F.edgeB.lipschitz_smoothing.continuous.div F.lipschitz_scale.continuous fun p => (hρ p).ne'
   refine (isClosed_le (continuous_id.dist continuous_const) continuous_const).inter
@@ -65,10 +65,10 @@ end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem LocalPacketsOnBFRZ.original_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -97,40 +97,40 @@ theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM),
       ∀ i : W.pieceInterior ⊤, i ∈ F.edgeB.centres →
       ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →
-        |F.edgeB.coord_BAUGA i q| ≤ 401 / 100 * Δ →
+        |F.edgeB.coord i q| ≤ 401 / 100 * Δ →
         F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ →
         ENNReal.ofReal 35 ≤ distanceToBoundary W g q →
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) →
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|) →
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
         ∃ j ∈ F.edgeB.centres, q ∈ ball j (100 * Δ * ρ j) ∧
-          |F.edgeB.coord_BAUGA j q| < 2 * Δ ∧ F.edgeB.cutoff_BAUGA j q = 1 := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := LocalPacketsOnBFRZ.bcf02_strict_replacement_BCF2K hΔ
+          |F.edgeB.coord j q| < 2 * Δ ∧ F.edgeB.cutoff j q = 1 := by
+  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := Collapse.LocalPacketsOnBFRZ.strict_replacement hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro W _ g ĝ hle ρ hρ n hbcp Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ oM
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm_BCF2K hΔ0
+  obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm hΔ0
     (by norm_num : (0 : ℝ) < 1)
   obtain ⟨j, hj, hηj, hζj, -, -⟩ := hR W g ĝ hle ρ hρ hbcp (c₃ := 1) hΛ hμ hτ hσc hn hT hσs
     hσs1 hb hs hβ2 (by linarith only [hΔ]) hσL hbη h3b hbH hLΛ hμΔ oM F
-    (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x),
-      ρ j * F.edgeB.cutoff_BAUGA j x)) id
+    (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x),
+      ρ j * F.edgeB.cutoff j x)) id
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).1)
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).2) hERR hFM i hi q hq
     hηq htq hq35 hZ hS
-  have hne : F.edgeB.cutoff_BAUGA j q ≠ 0 := by rw [hζj]; norm_num
-  obtain ⟨-, hball, -, -⟩ := F.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ0 hne
+  have hne : F.edgeB.cutoff j q ≠ 0 := by rw [hζj]; norm_num
+  obtain ⟨-, hball, -, -⟩ := F.edgeB.mem_of_cutoff_ne_zero hΔ0 hne
   have hrj := hρ j
   refine ⟨j, hj, ?_, hηj, hζj⟩
   have h := (inv_mul_lt_iff₀ hrj).mp hball
   rw [mem_ball]
   linarith only [h, mul_pos hΔ0 hrj]
 
-theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem LocalPacketsOnBFRZ.isCompact_edgePiece_localized {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -162,16 +162,16 @@ theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} 
         (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
           ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) ∧
         (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
-          10 * Δ ≤ |(F.slim.centre k hk).coord_BCG2 q|)) →
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|)) →
       (∀ x ∈ P, x ∈ M₂ ∧ x ∈ Vt ∧ ∃ i ∈ F.edgeB.centres, dist x i < 100 * Δ * ρ i ∧
-        |F.edgeB.coord_BAUGA i x| < 401 / 100 * Δ ∧ F.edgeB.smoothing x / ρ x < 401 / 100 * Δ) →
+        |F.edgeB.coord i x| < 401 / 100 * Δ ∧ F.edgeB.smoothing x / ρ x < 401 / 100 * Δ) →
       (∀ x ∈ M₂, x ∈ Vt → ∀ j ∈ F.edgeB.centres, dist x j < 100 * Δ * ρ j →
-        |F.edgeB.coord_BAUGA j x| ≤ 7 / 2 * Δ → F.edgeB.smoothing x / ρ x < 5 * Δ → x ∈ P) →
+        |F.edgeB.coord j x| ≤ 7 / 2 * Δ → F.edgeB.smoothing x / ρ x < 5 * Δ → x ∈ P) →
       P = ⋃ i ∈ F.edgeB.centres, M₂ ∩ Vt ∩ {p | dist p i ≤ 6 * Δ * ρ i ∧
-          |F.edgeB.coord_BAUGA i p| ≤ 401 / 100 * Δ ∧
+          |F.edgeB.coord i p| ≤ 401 / 100 * Δ ∧
             F.edgeB.smoothing p / ρ p ≤ 401 / 100 * Δ} ∧
         IsClosed P ∧ IsCompact P := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := Collapse.LocalPacketsOnBFRZ.original_replacement hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro W _ g ĝ hle ρ hρ n hbcp Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ oM
@@ -180,15 +180,15 @@ theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} 
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by linarith only [hLΛ]
   have hbase : ∀ x ∈ P, x ∈ M₂ ∧ x ∈ Vt ∧ ∃ i ∈ F.edgeB.centres,
-      x ∈ {p | dist p i ≤ 6 * Δ * ρ i ∧ |F.edgeB.coord_BAUGA i p| ≤ 401 / 100 * Δ ∧
+      x ∈ {p | dist p i ≤ 6 * Δ * ρ i ∧ |F.edgeB.coord i p| ≤ 401 / 100 * Δ ∧
         F.edgeB.smoothing p / ρ p ≤ 401 / 100 * Δ} := by
     intro x hx
     obtain ⟨hxM, hxV, i, hi, hxi, hηi, hti⟩ := hloc x hx
-    have henc := (F.toLocalPacketsOnB.edgeB_enclosure_BCF2K hΔ0 hμ hτ hlam hi (a := 401 / 100)
+    have henc := (F.toLocalPacketsOnB.edgeB_enclosure hΔ0 hμ hτ hlam hi (a := 401 / 100)
       (by norm_num) (by norm_num) (mem_ball.mpr hxi) hηi.le hti.le).2 (by norm_num)
     exact ⟨hxM, hxV, i, hi, henc.le, hηi.le, hti.le⟩
   have hre : ∀ x ∈ M₂, x ∈ Vt → ∀ i ∈ F.edgeB.centres,
-      x ∈ {p | dist p i ≤ 6 * Δ * ρ i ∧ |F.edgeB.coord_BAUGA i p| ≤ 401 / 100 * Δ ∧
+      x ∈ {p | dist p i ≤ 6 * Δ * ρ i ∧ |F.edgeB.coord i p| ≤ 401 / 100 * Δ ∧
         F.edgeB.smoothing p / ρ p ≤ 401 / 100 * Δ} → x ∈ P := by
     rintro x hxM hxV i hi ⟨hxi, hηi, hti⟩
     have hri := hρ i
@@ -197,10 +197,10 @@ theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} 
     obtain ⟨j, hj, hxj, hηj, -⟩ := hR W g ĝ hle ρ hρ hbcp hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2
       hσL hbη h3b hbH hLΛ hμΔ oM F i hi x hxi' hηi hti h35 hZ hS
     exact hentry x hxM hxV j hj hxj (by linarith only [hηj, hΔ0]) (by linarith only [hti, hΔ0])
-  obtain ⟨heq, hcl⟩ := isClosed_of_finite_cover_BCF2K F.edgeB.finite_centres hM hV
-    (fun i hi => F.toLocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K hi _ _) hbase hre
+  obtain ⟨heq, hcl⟩ := isClosed_of_finite_cover F.edgeB.finite_centres hM hV
+    (fun i hi => F.toLocalPacketsOnB.isClosed_edgeOriginalDomain hi _ _) hbase hre
   refine ⟨heq, hcl, ?_⟩
-  have hK := isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num : (0 : ℝ) < 35)
+  have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
   exact hK.of_isClosed_subset hcl fun x hx => (hM₂ x (hloc x hx).1).1
 
 end Carrier

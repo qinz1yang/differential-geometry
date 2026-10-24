@@ -1,5 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +20,7 @@ universe u
 
 theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong_C12X.{u} ∧
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
@@ -34,7 +42,7 @@ theorem exists_prepared_spatial_chains_from_initial_with_distance_scalars :
         0 < r ∧ (S.state (n + 1)).radius = r ∧
         HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r := by
   obtain ⟨Cdist, hCdist, fixed, recenter, C, hεs, _, prepareClass, analytic, makeBase⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u} 1 1 one_pos one_pos
+    exists_closedBirthConstants_strong.{u} 1 1 one_pos one_pos
   refine ⟨Cdist, hCdist, C, hεs, ?_⟩
   intro P g
   obtain ⟨pBase, prepared, base, _, _, hfixed, hrc, _, _, hDistance, hS⟩ := makeBase P g

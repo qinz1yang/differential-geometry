@@ -28,8 +28,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Λ : ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem edp06_collar_circle_C14
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem collar_circle
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (hΔ : 1 ≤ Δ) {h : ℝ}
     (hh : h ≤ 1 / 1000) {j : X} (hj : j ∈ L.edge.centres) {x : X}
     (hx : dist x j < 100 * Δ * ρ j)
@@ -51,9 +51,9 @@ theorem edp06_collar_circle_C14
         (let c := L.circle.chart a ha
          letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
          ‖c.coord x‖ < 2 * (1 + γ)) := by
-  obtain ⟨hη', hF1, hF2⟩ := edp06_band_mem_band_EDP6 hΔ hh hη ht
-  have h2 := L.edge.collar_two_stratum_EDP6 h3βc hβ2 hj hx hη' hF1 hF2 h3
-  exact ⟨h2, L.circle_chart_of_two_EDP6 hγ h2⟩
+  obtain ⟨hη', hF1, hF2⟩ := band_mem_band hΔ hh hη ht
+  have h2 := L.edge.collar_two_stratum h3βc hβ2 hj hx hη' hF1 hF2 h3
+  exact ⟨h2, L.circle_chart_of_two hγ h2⟩
 
 end Kernel
 
@@ -73,7 +73,7 @@ theorem eventually_edp06_collar_circle_EDP6 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
           (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ),
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → 3 * βc ≤ βY 2 → βY 2 < 1 → 0 ≤ γ →
         1 ≤ Δ →
-        ∀ L : LocalChartPacketsC14 (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ L : LocalChartFamilyWithZeroCurvatureAndEdgeSections (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz,
         ∀ h : ℝ, h ≤ 1 / 1000 → ∀ j (hj : j ∈ L.edge.centres) (x : Y i),
         dist x j < 100 * Δ * ρY j →
@@ -102,10 +102,10 @@ theorem eventually_edp06_collar_circle_EDP6 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with i hi
   intro ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz hβ3 h3βc
     hβ2 hγ hΔ L h hh j hj x hx hη ht
-  obtain ⟨hη', hF1, hF2⟩ := edp06_band_mem_band_EDP6 hΔ hh hη ht
+  obtain ⟨hη', hF1, hF2⟩ := band_mem_band hΔ hh hη ht
   have h2 : x ∈ scaledSplittingStratum.{0, 0} ρY hρY βY 2 :=
     hi ρY hρY βY hβ3 x (hwin x).1 (hwin x).2
-      (L.edge.collar_plane_EDP6 h3βc hβ2 hj hx hη' hF1 hF2)
-  exact ⟨h2, L.circle_chart_of_two_EDP6 hγ h2⟩
+      (L.edge.collar_plane h3βc hβ2 hj hx hη' hF1 hF2)
+  exact ⟨h2, L.circle_chart_of_two hγ h2⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -390,7 +390,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
         simp only [one_mul]
         rfl) v w
     have hh := hdist D J θ hθ hcarrier hregular S hS hinit hcurv τ hτ v w
-    simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hp
+    simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hp
     have hv : ‖v.val‖ < D + 1 := v.property
     have hw : ‖w.val‖ < D + 1 := w.property
     exact hp.trans (hh.trans (ENNReal.ofReal_le_ofReal (by nlinarith)))

@@ -17,7 +17,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem forwardPhase_pastedDisk_trace_area_B2
+theorem forwardPhase_pastedDisk_trace_area
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q a : C(closedDisk, M))
     {Lq La : ℝ≥0}
     (hqLip : ∀ z w : closedDisk, riemannianEDistOf G (q z) (q w) ≤
@@ -39,7 +39,7 @@ theorem forwardPhase_pastedDisk_trace_area_B2
     exists_forwardPhase_pastedDisk G q a hqLip haLip hqSmooth hr hrb hb φ hφ hm hp htrace
   exact ⟨F, htr, harea⟩
 
-theorem relative_phase_correction_trace_area_B2
+theorem relative_phase_correction_trace_area
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}
     (hu : ∀ z w : closedDisk, riemannianEDistOf g (v z) (v w) ≤ (Ku : ℝ≥0∞) * edist z w)
@@ -56,7 +56,7 @@ theorem relative_phase_correction_trace_area_B2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem morrey_oriented_splice_competitor_B2
+theorem morrey_oriented_splice_competitor
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)
     (aOrig : C(closedDisk, M)) {Lq La : ℝ≥0}
@@ -73,7 +73,7 @@ theorem morrey_oriented_splice_competitor_B2
       riemannianDiskArea G F = riemannianDiskArea G q ∧
       Set.range F ⊆ W ∧ DiskWeakJordanTrace γ F := by
   obtain ⟨-, -, -, -, -, -, aForward, φ, hφ, hp, -, -, -, -, -, -, F, KF, hF⟩ :=
-    IMS03Embeddedness.ConsumerAudit.actual_morrey_oriented_forward_phase_splice
+    IMS03Embeddedness.ConsumerAudit.morrey_oriented_forward_phase_splice
       G hq aOrig hqLip haOrigLip hr2 hr2b hb haOrig hΓ hA hqW haOrigW
   obtain ⟨-, -, -, -, -, htr, -, -, -, hW, hJ, -, -, -, harea⟩ := hF
   exact ⟨F, htr, harea, hW, hJ⟩

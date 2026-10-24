@@ -11,7 +11,7 @@ noncomputable section
 open Set Function
 open scoped ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def circHeight (t : ℝ) : ℝ :=
   (t ^ 2 - 4) / (t ^ 2 + 4)
@@ -306,4 +306,4 @@ theorem contDiffAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
   · exact (contDiffAt_circQ ⟨by linarith, by linarith⟩).comp s
       (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

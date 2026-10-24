@@ -25,20 +25,20 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem lc87EdgeTransition_half_FDC : lc87EdgeTransition (1 / 2) = 3 / 4 := by
+theorem lc87EdgeTransition_half : lc87EdgeTransition (1 / 2) = 3 / 4 := by
   rw [lc87EdgeTransition, CutoffProfile.value, CutoffProfile.stem,
     show (1 : ℝ) + 1 / 2 - 1 = 1 / 2 by norm_num,
     DifferentialGeometry.Topology.smoothTransition_half]
   norm_num
 
-theorem edgeSumRamp_ge_FDC {x : ℝ} (hx : 3 / 4 ≤ x) :
+theorem edgeSumRamp_ge {x : ℝ} (hx : 3 / 4 ≤ x) :
     3 / 4 ≤ cfsRamp lc87EdgeTransition (1 / 2) 1 x := by
-  rw [cfsRamp, ← lc87EdgeTransition_half_FDC]
+  rw [cfsRamp, ← lc87EdgeTransition_half]
   apply lc87EdgeTransition_monotone
   rw [le_div_iff₀ (by norm_num)]
   linarith
 
-theorem fdc02_tangential_numbers_FDC {Δ k ζ η : ℝ} (hΔ : 1 ≤ Δ) (hk : k ≤ 10001 / 5120000)
+theorem tangential_numbers {Δ k ζ η : ℝ} (hΔ : 1 ≤ Δ) (hk : k ≤ 10001 / 5120000)
     (hζ : 1 - k < ζ) (hζη : ζ * |η| < 4 * Δ + k) : |η| < 401 / 100 * Δ := by
   by_contra hcon
   push Not at hcon
@@ -46,7 +46,7 @@ theorem fdc02_tangential_numbers_FDC {Δ k ζ η : ℝ} (hΔ : 1 ≤ Δ) (hk : k
     mul_le_mul hζ.le hcon (by positivity) (by linarith)
   nlinarith
 
-theorem fdc02_height_low_numbers_FDC {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
+theorem height_low_numbers {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hA : F - c₂ * r < A) (hAs : A ≤ 4 * Δ * s)
     (hs : s < (1 + c₀) * r) : F < 401 / 100 * Δ * r := by
   have h1 : 4 * Δ * s ≤ 4 * Δ * ((1 + c₀) * r) :=
@@ -57,7 +57,7 @@ theorem fdc02_height_low_numbers_FDC {Δ r F A s c₀ c₂ : ℝ} (hΔ : 1 ≤ �
   have h5 : Δ * (c₀ * r) ≤ Δ * (1 / 512 * r) := mul_le_mul_of_nonneg_left h2 (by linarith)
   nlinarith
 
-theorem fdc02_height_high_numbers_FDC {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
+theorem height_high_numbers {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
     (hc₀ : c₀ ≤ 1 / 512) (hc₂ : c₂ ≤ 1 / 512) (hz : (1 - 10001 / 5120000) * (3 / 4) ≤ z)
     (hF : 8 * Δ * r < F) (hA : z * F - c₂ * r < A) (hAs : A ≤ 4 * Δ * s)
     (hs : s < (1 + c₀) * r) : False := by
@@ -83,7 +83,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem isClosed_vertical_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem isClosed_vertical (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     IsClosed ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) := by
@@ -100,7 +100,7 @@ theorem isClosed_vertical_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [heq]
   exact isClosed_le hT continuous_const
 
-theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q) = ρ j.1)
@@ -112,7 +112,7 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
   have hc2pos : 0 < c 2 := by
-    obtain ⟨h0, h1, h2⟩ := C.accuracy_order_EDPE
+    obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith
   have hrj := hρ j.1
   have hζI := cgpEdgeCutoff_mem_Icc P.toLocalChartFamily hΔ0 j.1 q
@@ -126,7 +126,7 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) q hζ0
   have hρq : ρ q ≤ (1 + 1 / 10000) * ρ j.1 := by
-    have h1 := (abs_le.mp (scale_ratio_ball_EDPE P hΛ hball)).2
+    have h1 := (abs_le.mp (scale_ratio_ball P hΛ hball)).2
     have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by nlinarith
     have h4 : ρ q / ρ j.1 ≤ 1 + 1 / 10000 := by linarith
     rwa [div_le_iff₀ hrj] at h4
@@ -180,7 +180,7 @@ theorem exact_marker_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         ρ j.1 * (4 * Δ + 10001 / 5120000) := by linarith
     exact lt_of_mul_lt_mul_left h2 hrj.le
 
-theorem vertical_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem vertical_height (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη8 : |P.edge.coord j.1 q| < 8 * Δ) (hζk : 1 - 10001 / 5120000 < P.edge.cutoff j.1 q)
     (hV : q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
@@ -198,7 +198,7 @@ theorem vertical_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   by_cases ht35 : P.edge.smoothing q / ρ q ≤ 7 / 20 * Δ
   · linarith
   push Not at ht35
-  have hA := (abs_lt.mp (C.heightAxis_value_EDPE q).1).1
+  have hA := (abs_lt.mp (C.heightAxis_value q).1).1
   have hsρ : C.scale q < (1 + c 0) * ρ q := by
     have := (abs_lt.mp (C.scale_pos q).1).2
     linarith
@@ -206,31 +206,31 @@ theorem vertical_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       (C.E q)) ≤ 4 * Δ * C.scale q := by
     rwa [div_le_iff₀ hs] at hT
   by_cases ht8 : P.edge.smoothing q / ρ q ≤ 8 * Δ
-  · have hz := edgeMarker_eq_one_EDPE P hΔ0 hj hball hη8 (by linarith) ht8
+  · have hz := edgeMarker_eq_one P hΔ0 hj hball hη8 (by linarith) ht8
     rw [hz, one_mul] at hA
     rw [div_lt_iff₀ hrq]
-    exact fdc02_height_low_numbers_FDC hΔ hrq hc0 hc2 (by linarith) hAs hsρ
+    exact height_low_numbers hΔ hrq hc0 hc2 (by linarith) hAs hsρ
   · exfalso
     push Not at ht8
     have hu3 : 3 / 10 ≤ cgpHeight P.toLocalChartFamily q / Δ := by
       rw [le_div_iff₀ hΔ0]
       change 3 / 10 * Δ ≤ P.edge.smoothing q / ρ q
       linarith
-    have hid := cgp01_edge_identity P.toLocalChartFamily hj hball hη8 hΔ0
+    have hid := edge_identity P.toLocalChartFamily hj hball hη8 hΔ0
     have hsum : 3 / 4 ≤ cgpEdgeSum P.toLocalChartFamily q := by
-      have h := le_cgpEdgeSum_GAFS P.toLocalChartFamily hΔ0 j q
+      have h := le_cgpEdgeSum P.toLocalChartFamily hΔ0 j q
       linarith
     have hz : cgpEdgeMarker P.toLocalChartFamily q = P.edge.cutoff j.1 q *
         cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily q) := by
       rw [cgpEdgeMarker, cgpEdgeH_eq_of_le hu3, hid]
     have hzlo : (1 - 10001 / 5120000) * (3 / 4) ≤ cgpEdgeMarker P.toLocalChartFamily q := by
       rw [hz]
-      exact mul_le_mul hζk.le (edgeSumRamp_ge_FDC hsum) (by norm_num) (by linarith)
+      exact mul_le_mul hζk.le (edgeSumRamp_ge hsum) (by norm_num) (by linarith)
     have hP8 : 8 * Δ * ρ q < P.edge.smoothing q := by
       rwa [lt_div_iff₀ hrq] at ht8
-    exact fdc02_height_high_numbers_FDC hΔ hrq hc0 hc2 hzlo hP8 (by linarith) hAs hsρ
+    exact height_high_numbers hΔ hrq hc0 hc2 hzlo hP8 (by linarith) hAs hsρ
 
-theorem fdc02_limit_point_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem limit_point (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
     (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q) = ρ j.1)
@@ -244,27 +244,27 @@ theorem fdc02_limit_point_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   obtain ⟨-, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  obtain ⟨hball, hζk, hζη⟩ := C.exact_marker_original_FDC j hv hu
-  have hη := fdc02_tangential_numbers_FDC hΔ le_rfl hζk hζη
+  obtain ⟨hball, hζk, hζη⟩ := C.exact_marker_original j hv hu
+  have hη := tangential_numbers hΔ le_rfl hζk hζη
   have hη8 : |P.edge.coord j.1 q| < 8 * Δ := by linarith
-  have ht := C.vertical_height_FDC j hball hη8 hζk hV
-  exact ⟨hball, hη, ht, edge_cutoff_eq_one_EDPE P hΔ0 hj hball hη8 (by linarith)⟩
+  have ht := C.vertical_height j hball hη8 hζk hV
+  exact ⟨hball, hη, ht, edge_cutoff_eq_one P hΔ0 hj hball hη8 (by linarith)⟩
 
-theorem continuous_edgeMarker_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem continuous_edgeMarker (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     Continuous fun p => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E p) :=
   (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous
 
-theorem continuous_edgeVector_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem continuous_edgeVector (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     Continuous fun p => ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E p)‖ :=
   ((blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous).norm
 
-theorem fdc02_limit_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem tendsto_marker_eq_radius (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {qs : ℕ → X} {q : X} (hq : Tendsto qs atTop (𝓝 q))
     (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E (qs n)) = ρ j.1)
@@ -289,14 +289,14 @@ theorem fdc02_limit_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
           C.scale p ≤ 4 * Δ})) :=
-    ((isClosed_eq (C.continuous_edgeMarker_FDC j) continuous_const).inter
-      (isClosed_le (C.continuous_edgeVector_FDC j) continuous_const)).inter
-      C.isClosed_vertical_FDC
+    ((isClosed_eq (C.continuous_edgeMarker j) continuous_const).inter
+      (isClosed_le (C.continuous_edgeVector j) continuous_const)).inter
+      C.isClosed_vertical
   obtain ⟨⟨h1, h2⟩, h3⟩ := hcl.mem_of_tendsto hq
     (Eventually.of_forall fun n => ⟨⟨hv n, (hu n).le⟩, hV n⟩)
-  exact ⟨h1, h2, h3, C.fdc02_limit_point_FDC j h1 h2 h3⟩
+  exact ⟨h1, h2, h3, C.limit_point j h1 h2 h3⟩
 
-theorem fdc02_limit_witness_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q : X}
+theorem limit_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q : X}
     (hq : Tendsto qs atTop (𝓝 q)) (w : ℕ → P.edge.finite_centres.toFinset)
     (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl (w n)))) (C.E (qs n)) = ρ (w n).1)
@@ -315,9 +315,9 @@ theorem fdc02_limit_witness_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ 
           C.scale p ≤ 4 * Δ} ∧
       q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| < 401 / 100 * Δ ∧
       P.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ P.edge.cutoff j.1 q = 1 := by
-  obtain ⟨j, -, φ, hφ, hφj⟩ := exists_strictMono_eq_of_mem_finite_FDC1 Set.finite_univ
+  obtain ⟨j, -, φ, hφ, hφj⟩ := exists_strictMono_eq_of_mem_finite Set.finite_univ
     (w := w) (fun n => Set.mem_univ (w n))
-  refine ⟨j, C.fdc02_limit_FDC j (hq.comp hφ.tendsto_atTop) (fun n => ?_) (fun n => ?_)
+  refine ⟨j, C.tendsto_marker_eq_radius j (hq.comp hφ.tendsto_atTop) (fun n => ?_) (fun n => ?_)
     (fun n => hV (φ n))⟩
   · have h := hv (φ n)
     rw [hφj n] at h
@@ -326,7 +326,7 @@ theorem fdc02_limit_witness_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ 
     rw [hφj n] at h
     exact h
 
-theorem fdc02_isCompact_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
+theorem isCompact (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
     (hM₂ : IsClosed M₂)
     (hSK : Sx ⊆ M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -342,17 +342,17 @@ theorem fdc02_isCompact_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set
       |P.edge.coord j x| ≤ 401 / 100 * Δ → P.edge.smoothing x / ρ x ≤ 401 / 100 * Δ → x ∈ Sx) :
     IsCompact Sx := by
   refine EdgeDisk.isCompact_of_weak_limit_replacement (ι := P.edge.finite_centres.toFinset)
-    (hM₂.inter C.isClosed_vertical_FDC) hSK
+    (hM₂.inter C.isClosed_vertical) hSK
     (fun j x => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E x))
     (fun j x => ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E x)‖)
-    C.continuous_edgeMarker_FDC C.continuous_edgeVector_FDC (fun j => ρ j.1)
+    C.continuous_edgeMarker C.continuous_edgeVector (fun j => ρ j.1)
     (fun j => 4 * Δ * ρ j.1) (fun x hx => ?_) (fun x hx j h1 h2 => ?_)
   · obtain ⟨j, h1, h2⟩ := hwit x hx
     exact ⟨j, h1, by rwa [abs_norm]⟩
   · rw [abs_norm] at h2
-    obtain ⟨hb, hη, ht, -⟩ := C.fdc02_limit_point_FDC j h1 h2 hx.2
+    obtain ⟨hb, hη, ht, -⟩ := C.limit_point j h1 h2 hx.2
     exact hrepl x hx j.1 ((Set.Finite.mem_toFinset _).mp j.2) hb hη.le ht.le
 
 end Gaf02Chain

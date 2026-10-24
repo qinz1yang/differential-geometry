@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +28,7 @@ structure ScaffoldState (p₀ : CutoffParameters)
     parameters.recenterConstant = p₀.recenterConstant
   control : HistoryEventControl history
   windows : ∀ i b, ((records i).static b).hasCanonicalWindow
-  linked : ∀ i b, ((records i).static b).hasLinkedCanonicalWindow_C12X
+  linked : ∀ i b, ((records i).static b).hasLinkedCanonicalWindow
   kappa : ℝ
   kappa_pos : 0 < kappa
   noncollapsed : history.NoncollapsedBefore kappa ε history.horizon

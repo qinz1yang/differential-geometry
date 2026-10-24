@@ -50,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
   [CompactSpace N] [T2Space N]
 
-theorem IsMorreyDisk.exists_ambient_integral_bound_GB
+theorem IsMorreyDisk.exists_ambient_integral_bound
     (hdim : Module.finrank ℝ E = 3) (Ω : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) Ω) (Gfam : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {t c : ℝ} {γU : freeLoop Ω} {q : C(closedDisk, Ω)}
@@ -113,14 +113,14 @@ theorem IsMorreyDisk.exists_ambient_integral_bound_GB
       DiskMapConformalAt (Gfam t) (Subtype.val ∘ Q) z := by
     intro z hz
     refine (diskMapConformalAt_restrictOpen (Gfam t) Ω Q z).mp ?_
-    exact (diskMapConformalAt_congr_of_metric_GB G _ (hpt z hz)).mp (hCMD.conformal z hz)
+    exact (diskMapConformalAt_congr_of_metric G _ (hpt z hz)).mp (hCMD.conformal z hz)
   have hharmA : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskMapTension (Gfam t) (Subtype.val ∘ Q) z = 0 := by
     intro z hz'
     have hz := Metric.ball_subset_closedBall hz'
     have hcont : ContinuousAt Q z := hQsm.continuousOn.continuousAt (hN₀.mem_nhds (hDN₀ hz))
     rw [← diskMapTension_restrictOpen (Gfam t) Ω Q z hcont,
-      ← diskMapTension_congr_of_metric_eventuallyEq_GB (U := Q) (z := z) G _ (hev z hz)]
+      ← diskMapTension_congr_of_metric_eventuallyEq (U := Q) (z := z) G _ (hev z hz)]
     exact hCMD.harmonic z hz
   have hnonA : ¬ ∃ c : N, ∀ z : closedDisk, (ι.comp v) z = c := by
     rintro ⟨c, hc⟩
@@ -166,13 +166,13 @@ theorem IsMorreyDisk.exists_ambient_integral_bound_GB
     unfold riemannianDiskArea riemannianArea
     refine setIntegral_congr_fun measurableSet_closedBall (fun z hz => ?_)
     have hz' : diskExtension v z = v ⟨z, hz⟩ := diskExtension_coe v ⟨z, hz⟩
-    exact riemannianAreaDensity_congr_of_metric_GB (U := diskExtension v) (z := z) _ _
+    exact riemannianAreaDensity_congr_of_metric (U := diskExtension v) (z := z) _ _
       (fun a b => by rw [hz']; exact (hptv ⟨z, hz⟩ a b).symm)
   have hareaA : riemannianDiskArea (Gfam t) (fun w => ((v w : Ω) : N)) =
       riemannianDiskArea G q := by
     have h := riemannianDiskArea_restrictOpen (Gfam t) Ω v
     exact h.symm.trans (hareaG.trans harea)
-  have key := DifferentialGeometry.Geometry.integral_metricVariationDensity_le_scalarShift_GB
+  have key := DifferentialGeometry.Geometry.integral_metricVariationDensity_le_scalarShift
     Gfam hdim hextA hderivA hconfA hharmA hnonA hγA hiA hφ hm htrA hRA
   refine ⟨v, Q, φ, hv, harea, hext, hφ, hm, htrA, hareaA, ?_⟩
   have hk : riemannianDiskArea (Gfam t) ⇑(ι.comp v) = riemannianDiskArea G q := hareaA

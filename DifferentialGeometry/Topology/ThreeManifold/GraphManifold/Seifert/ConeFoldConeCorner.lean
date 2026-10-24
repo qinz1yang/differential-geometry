@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
+import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
 set_option autoImplicit false
 
@@ -408,15 +409,9 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
       rw [ofReal_zero, zero_mul, add_zero]
       exact hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := -(3 / 2 : ℂ))
-    (S := coneRadial p a b σ.vertexOne.im σ.constK) (ρ := σ.etaOne)
-    (Θ := σ.angleCone p a b φa φb) hSd hρd hΘd hγ h0 hργ hDd hρN hΘN
   have hfun : (fun u => -(3 / 2 : ℂ) + ((coneRadial p a b σ.vertexOne.im σ.constK
       (σ.etaOne u) : ℝ) : ℂ) * exp ((σ.angleCone p a b φa φb u : ℂ) * I)) =
       σ.cornerCone p a b φa φb := rfl
-  rw [hfun] at hdet
-  intro h0'
-  rw [h0', zero_mul] at hdet
   have hS0 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) := by
     have hτ0 := coneStep_nonneg a b (σ.etaOne z)
     have hτ1 := coneStep_le_one a b (σ.etaOne z)
@@ -429,10 +424,13 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
     have := convex_comb_pos hτ0 hτ1 (by positivity : 0 <
       ((σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im)) ^ p / 2) hG
     simpa only [coneRadial, mul_div_assoc] using this
-  have : coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' * D * bN < 0 := by
+  have hprod_neg : coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' * D * bN < 0 := by
     have h1 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' := by positivity
     exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg h1 hD) hbpos
-  linarith only [hdet, this]
+  have hdet := DifferentialGeometry.Analysis.det_fderiv_polar_ne_zero (c := -(3 / 2 : ℂ))
+    (S := coneRadial p a b σ.vertexOne.im σ.constK) (ρ := σ.etaOne)
+    (Θ := σ.angleCone p a b φa φb) hSd hρd hΘd hγ h0 hργ hDd hρN hΘN (ne_of_lt hprod_neg)
+  rwa [hfun] at hdet
 
 theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈ σ.domOne)
     (hz2 : z ∈ σ.domTwo) (hw1 : 0 ≤ σ.wallOne z) (hw2 : 0 ≤ σ.wallTwo z) :

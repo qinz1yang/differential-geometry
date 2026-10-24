@@ -19,7 +19,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem prefix_slabs_footprint_P6N (k : Fin (K.eventCount + 1)) {a b q : ℝ} {C : ℝ≥0}
+theorem prefix_slabs_footprint (k : Fin (K.eventCount + 1)) {a b q : ℝ} {C : ℝ≥0}
     (hkb : K.time k ≤ b) (U : Set (K.stage k).Carrier)
     (hK : ∀ x ∈ U, ∀ (v : Icc (0 : ℝ) K.toHistory.horizon)
       (hvk : K.toHistory.activeStage v ≤ k), a ≤ (v : ℝ) → (v : ℝ) ≤ b →
@@ -74,7 +74,7 @@ theorem prefix_slabs_footprint_P6N (k : Fin (K.eventCount + 1)) {a b q : ℝ} {C
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h hR
 
-theorem incoming_derivative_of_window_P6N (i : Fin K.eventCount) {a b q t : ℝ} {C : ℝ≥0}
+theorem incoming_derivative_of_window (i : Fin K.eventCount) {a b q t : ℝ} {C : ℝ≥0}
     (htb : t ≤ b) (hts : t ≤ K.time i.succ) (U : Set (K.stage i.castSucc).Carrier)
     (hK : ∀ x ∈ U, ∀ (v : Icc (0 : ℝ) K.toHistory.horizon)
       (hvk : K.toHistory.activeStage v ≤ i.castSucc), a ≤ (v : ℝ) → (v : ℝ) ≤ b →

@@ -101,7 +101,7 @@ def reconstructionDiffeomorph : ClosedOrientedManifold.OrientedDiffeomorph
     T.quotientManifold.toClosedOrientedManifold P.toClosedOrientedManifold :=
   P.pullbackOrientedDiffeomorph T.assembledHomeomorph
 
-def assembly : SmoothAssembly T.gluing := by
+def assembly : Smooth T.gluing := by
   let Q := T.quotientManifold
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) T.gluing.Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ T.gluing.Assembled := Q.smooth

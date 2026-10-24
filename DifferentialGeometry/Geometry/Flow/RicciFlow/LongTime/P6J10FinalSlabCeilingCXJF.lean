@@ -35,7 +35,7 @@ private theorem activeStage_eq_of_mem_CXJF5 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem hprotC_gen_of_ceiling_CXJF
+theorem hprotC_gen_of_ceiling
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
@@ -124,7 +124,7 @@ theorem hprotC_gen_of_ceiling_CXJF
       (div_le_div_of_nonneg_right (by linarith) hsR.le))
   let A' := A.restrictFirst (KH.toHistory.activeStage_mono haτI) (KH.toHistory.activeStage_mono
     hτIσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 KH.toHistory haT hσT has seedTrace y L hR
+  have hceil := scalar_le_two_mul_stopped_ceiling KH.toHistory haT hσT has seedTrace y L hR
     hgood hQb
     hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le) (by
       change (σ : ℝ) - KH.toHistory.time e.succ ≤ T / R
@@ -137,11 +137,11 @@ theorem hprotC_gen_of_ceiling_CXJF
     subst hm
     exact hceil τI le_rfl hτIσ
   have hA := key e.succ hact (h3.trans e.castSucc_lt_succ.le) h4
-  rw [stageMetric_succ_time_C11G] at hA
-  have hS := KH.toHistory.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace τI
+  rw [stageMetric_succ_time] at hA
+  have hS := KH.toHistory.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace τI
     (haS.trans haτI) (hτIσ.trans hσT) e.succ hact (h1.trans e.castSucc_lt_succ.le) h2
   change metricScalarAt (KH.toHistory.stageMetric e.succ (KH.toHistory.time e.succ)) _ ≤ _ at hS
-  rw [stageMetric_succ_time_C11G] at hS
+  rw [stageMetric_succ_time] at hS
   have hsc := fun b' => hscale e he b' haτ
   have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
   have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
@@ -156,7 +156,7 @@ theorem hprotC_gen_of_ceiling_CXJF
   · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
     linarith
 
-theorem hstop_final_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hstop {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier}
@@ -272,9 +272,9 @@ theorem hstop_final_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have : L / 2 / Real.sqrt R ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hsR.le
       linarith
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  have hfe := KH.toHistory.edist_trace_le_of_firstExit_gen_CXJF haT seedTrace haS haσ hσT hσH A hℓ
+  have hfe := KH.toHistory.edist_trace_le_of_firstExit_gen haT seedTrace haS haσ hσT hσH A hℓ
     hT₀ records
-    hOld hcan hacc hDm hprotC (hRicC_gen_of_hgood_ceiling_CXJF hC2 KH haT hsmall hclock seedTrace
+    hOld hcan hacc hDm hprotC (hRicC_gen_of_hgood_ceiling hC2 KH haT hsmall hclock seedTrace
       ha₀
       hpin hσT has y L hR hgood hQb hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ
       hρL) hmargin
@@ -285,7 +285,7 @@ theorem hstop_final_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   exact hv.trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdv)).trans
     (hmargin.le.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hL))))
 
-theorem scalar_le_two_mul_finalSlab_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem scalar_le_two_mul_finalSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
       (KH.toHistory.stageAt Tn).Carrier}
@@ -363,14 +363,14 @@ theorem scalar_le_two_mul_finalSlab_ceiling_CXJF {eps C1' C2' : ℝ} {Ctime' : �
         (A.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
           (KH.toHistory.activeStage_mono hvt)) ≤
         2 * (Qb * R) :=
-  scalar_le_two_mul_stopped_ceiling_CXJT0 KH.toHistory haT hσT has seedTrace y L hR hgood hQb
+  scalar_le_two_mul_stopped_ceiling KH.toHistory haT hσT has seedTrace y L hR hgood hQb
     hstep haσ le_rfl
-    haS haL hdepth hz A (hstop_final_CXJF hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT
+    haS haL hdepth hz A (hstop hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT
       has y L hR hgood hQb hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀
       records hOld hcan hacc hDm
       hprotC hzy hdσ hnum)
 
-theorem exists_finalSlab_ceiling_CXJF :
+theorem exists_finalSlab_ceiling :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T K ℓ D : ℝ} (_ : 0 ≤ C2')
     (KH : RetainedCoreHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed
@@ -433,7 +433,7 @@ theorem exists_finalSlab_ceiling_CXJF :
           (A.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
             (KH.toHistory.activeStage_mono hvt)) ≤
           2 * (Qb * R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg Cball Qb T K ℓ D hC2 KH Tn aSeed a σ haT pT r hsmall
     hclock seedTrace
@@ -459,10 +459,10 @@ theorem exists_finalSlab_ceiling_CXJF :
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
       (Dcap := q.modelRadius - 1) (by linarith) w hw
     simpa only [sub_add_cancel] using h
-  exact scalar_le_two_mul_finalSlab_ceiling_CXJF hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has
+  exact scalar_le_two_mul_finalSlab_ceiling hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has
     y L hR hgood hQb hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records
     hOld hcan (hacc.trans (min_le_right _ _)) hDm
-    (hprotC_gen_of_ceiling_CXJF KH haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
+    (hprotC_gen_of_ceiling KH haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
       haS haσ haL hdepth hz A records hDm hnc hscale)
     hzy hdσ hnum
 

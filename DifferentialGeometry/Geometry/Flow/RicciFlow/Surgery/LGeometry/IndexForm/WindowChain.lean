@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
+import DifferentialGeometry.Analysis.Calculus.IntervalPartition
+import DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
+import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
 
 set_option autoImplicit false
 
@@ -22,179 +25,22 @@ private theorem exists_segment_partition {a b δ : ℝ} (hab : a < b) (hδ : 0 <
     (hF : F.Finite) :
     ∃ (N : ℕ) (q : ℕ → ℝ), 0 < N ∧ q 0 = a ∧ q N = b ∧
       (∀ i < N, q i < q (i + 1) ∧ q (i + 1) - q i < δ) ∧ (∀ i, 0 < i → i < N → q i ∉ F) ∧
-      (∀ i ≤ N, q i ∈ Icc a b) := by
-  classical
-  obtain ⟨N, hN⟩ := exists_nat_gt (2 * (b - a) / δ)
-  have hNpos : (0 : ℝ) < N := lt_of_le_of_lt (by positivity) hN
-  have hN0 : 0 < N := by exact_mod_cast hNpos
-  set L := (b - a) / N with hL
-  have hLpos : 0 < L := div_pos (by linarith) hNpos
-  have hNL : (N : ℝ) * L = b - a := by rw [hL]; field_simp
-  have hLδ : L < δ / 2 := by
-    rw [hL, div_lt_iff₀ hNpos]
-    rw [div_lt_iff₀ hδ] at hN
-    nlinarith
-  have hpick : ∀ i : ℕ, ∃ x ∈ Ioo (a + i * L - L / 4) (a + i * L + L / 4), x ∉ F := fun i =>
-    ((Set.Ioo_infinite (by linarith)).sdiff hF).nonempty
-  let q : ℕ → ℝ := fun i => if i = 0 then a else if i < N then Classical.choose (hpick i) else b
-  have hq0 : q 0 = a := by simp [q]
-  have hqN : q N = b := by simp [q, hN0.ne']
-  have hqi : ∀ i, 0 < i → i < N → q i ∈ Ioo (a + i * L - L / 4) (a + i * L + L / 4) ∧ q i ∉ F :=
-    fun i hi hiN => by
-      simp only [q, ite_eq_right hi.ne', ite_eq_left hiN]
-      exact Classical.choose_spec (hpick i)
-  have hlow : ∀ i ≤ N, a + i * L - L / 4 ≤ q i ∨ i = 0 := by
-    intro i hi
-    rcases Nat.eq_zero_or_pos i with rfl | hpos
-    · exact Or.inr rfl
-    rcases lt_or_eq_of_le hi with hlt | rfl
-    · exact Or.inl (hqi i hpos hlt).1.1.le
-    · left
-      rw [hqN, hNL]
-      linarith
-  have hup : ∀ i ≤ N, q i ≤ a + i * L + L / 4 := by
-    intro i hi
-    rcases Nat.eq_zero_or_pos i with rfl | hpos
-    · rw [hq0]; simp; linarith
-    rcases lt_or_eq_of_le hi with hlt | rfl
-    · exact (hqi i hpos hlt).1.2.le
-    · rw [hqN, hNL]
-      linarith
-  have hlow' : ∀ i ≤ N, a + i * L - L / 4 ≤ q i ∧ (0 < i → a + i * L - L / 4 < q i ∨ i = N) := by
-    intro i hi
-    constructor
-    · rcases hlow i hi with h | rfl
-      · exact h
-      · rw [hq0]; simp; linarith
-    · intro hpos
-      rcases lt_or_eq_of_le hi with hlt | rfl
-      · exact Or.inl (hqi i hpos hlt).1.1
-      · exact Or.inr rfl
-  refine ⟨N, q, hN0, hq0, hqN, fun i hi => ?_, fun i hi hiN => (hqi i hi hiN).2, fun i hi => ?_⟩
-  · have h1 := hup i hi.le
-    have h2 := (hlow' (i + 1) hi).1
-    have hcast : ((i + 1 : ℕ) : ℝ) = (i : ℝ) + 1 := by push_cast; ring
-    rw [hcast] at h2
-    constructor
-    · rcases Nat.eq_zero_or_pos i with rfl | hpos
-      · rcases (hlow' 1 hi).2 one_pos with h | h
-        · rw [hq0]; push_cast at h; linarith
-        · have h' : q (0 + 1) = b := by rw [zero_add, h]; exact hqN
-          rw [hq0, h']
-          exact hab
-      · rcases lt_or_eq_of_le (Nat.succ_le_of_lt hi) with hlt | heq
-        · have h3 := (hqi (i + 1) (Nat.succ_pos _) hlt).1.1
-          rw [hcast] at h3
-          have h4 := (hqi i hpos hi).1.2
-          linarith
-        · have h' : q (i + 1) = b := by rw [show i + 1 = N from heq]; exact hqN
-          rw [h']
-          have h4 := (hqi i hpos hi).1.2
-          have : (i : ℝ) + 1 = N := by exact_mod_cast heq
-          nlinarith
-    · have h3 := hup (i + 1) hi
-      rw [hcast] at h3
-      rcases Nat.eq_zero_or_pos i with rfl | hpos
-      · rw [hq0]; push_cast at h3; linarith
-      · have h4 := (hqi i hpos hi).1.1
-        linarith
-  · constructor
-    · rcases Nat.eq_zero_or_pos i with rfl | hpos
-      · rw [hq0]
-      · have := (hlow' i hi).1
-        have hi1 : (1 : ℝ) ≤ i := by exact_mod_cast hpos
-        nlinarith
-    · have := hup i hi
-      rcases lt_or_eq_of_le hi with hlt | rfl
-      · have hi1 : (i : ℝ) + 1 ≤ N := by exact_mod_cast hlt
-        nlinarith
-      · rw [hqN]
+      (∀ i ≤ N, q i ∈ Icc a b) :=
+  DifferentialGeometry.Analysis.exists_strictMono_partition_avoiding_finite hab hδ hF
 
 private theorem exists_partition_of_cover {v w : ℝ} (hw : 0 < w) (hwv : w < v) {F : Set ℝ}
     (hF : F.Finite) (hwF : w ∉ F) (O : ℝ → Set ℝ) (hO : ∀ s ∈ Icc 0 v, IsOpen (O s) ∧ s ∈ O s) :
     ∃ (n : ℕ) (c : ℕ → ℝ), c 0 = 0 ∧ c n = v ∧ (∀ k < n, c k < c (k + 1)) ∧
       (∀ m, 0 < m → m < n → c m ∉ F) ∧ (∃ m, 0 < m ∧ m < n ∧ c m = w) ∧
-      (∀ m ≤ n, c m ∈ Icc 0 v) ∧ (∀ k < n, ∃ s ∈ Icc 0 v, Icc (c k) (c (k + 1)) ⊆ O s) := by
-  classical
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_Icc (a := (0 : ℝ)) (b := v))
-    (c := fun i : Icc (0 : ℝ) v => O i) (fun i => (hO i i.2).1)
-    (fun x hx => mem_iUnion.2 ⟨⟨x, hx⟩, (hO x hx).2⟩)
-  obtain ⟨N₁, q₁, hN₁, hq₁0, hq₁N, hq₁s, hq₁F, hq₁I⟩ := exists_segment_partition hw hδ hF
-  obtain ⟨N₂, q₂, hN₂, hq₂0, hq₂N, hq₂s, hq₂F, hq₂I⟩ := exists_segment_partition hwv hδ hF
-  let c : ℕ → ℝ := fun m => if m ≤ N₁ then q₁ m else q₂ (m - N₁)
-  have hc₁ : ∀ m ≤ N₁, c m = q₁ m := fun m hm => ite_eq_left hm
-  have hc₂ : ∀ m, N₁ ≤ m → c m = q₂ (m - N₁) := by
-    intro m hm
-    rcases eq_or_lt_of_le hm with rfl | hlt
-    · rw [hc₁ _ le_rfl, hq₁N, Nat.sub_self, hq₂0]
-    · exact ite_eq_right (by omega)
-  have hstep : ∀ k < N₁ + N₂, c k < c (k + 1) ∧ c (k + 1) - c k < δ := by
-    intro k hk
-    by_cases h : k < N₁
-    · rw [hc₁ k h.le, hc₁ (k + 1) h]
-      exact hq₁s k h
-    · rw [hc₂ k (by omega), hc₂ (k + 1) (by omega), show k + 1 - N₁ = k - N₁ + 1 by omega]
-      exact hq₂s _ (by omega)
-  refine ⟨N₁ + N₂, c, ?_, ?_, fun k hk => (hstep k hk).1, ?_, ⟨N₁, hN₁, by omega, ?_⟩, ?_, ?_⟩
-  · rw [hc₁ 0 (Nat.zero_le _), hq₁0]
-  · rw [hc₂ _ (by omega), show N₁ + N₂ - N₁ = N₂ by omega, hq₂N]
-  · intro m hm hmn
-    by_cases h : m < N₁
-    · rw [hc₁ m h.le]
-      exact hq₁F m hm h
-    by_cases h' : m = N₁
-    · subst h'
-      rw [hc₁ _ le_rfl, hq₁N]
-      exact hwF
-    · rw [hc₂ m (by omega)]
-      exact hq₂F _ (by omega) (by omega)
-  · rw [hc₁ _ le_rfl, hq₁N]
-  · intro m hm
-    by_cases h : m ≤ N₁
-    · rw [hc₁ m h]
-      exact Icc_subset_Icc le_rfl hwv.le (hq₁I m h)
-    · rw [hc₂ m (by omega)]
-      exact Icc_subset_Icc hw.le le_rfl (hq₂I _ (by omega))
-  · intro k hk
-    have hmem : c k ∈ Icc 0 v := by
-      by_cases h : k ≤ N₁
-      · rw [hc₁ k h]
-        exact Icc_subset_Icc le_rfl hwv.le (hq₁I k h)
-      · rw [hc₂ k (by omega)]
-        exact Icc_subset_Icc hw.le le_rfl (hq₂I _ (by omega))
-    obtain ⟨i, hi⟩ := hball (c k) hmem
-    refine ⟨i, i.2, fun y hy => hi ?_⟩
-    rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (by linarith [hy.1])]
-    linarith [hy.2, (hstep k hk).2]
+      (∀ m ≤ n, c m ∈ Icc 0 v) ∧ (∀ k < n, ∃ s ∈ Icc 0 v, Icc (c k) (c (k + 1)) ⊆ O s) :=
+  DifferentialGeometry.Topology.exists_partition_subordinate_of_isCompact_Icc hw hwv hF hwF O hO
 
 private theorem exists_contMDiff_eqOn {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {γ : ℝ → X} {a b r : ℝ} (hab : a ≤ b) (hr : 0 < r)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ γ (Ioo (a - r) (b + r))) :
-    ∃ η : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η ∧ EqOn η γ (Ioo (a - r / 2) (b + r / 2)) := by
-  set m := (a + b) / 2 with hm
-  let χ : ContDiffBump m := ⟨(b - a) / 2 + r / 2, (b - a) / 2 + r, by linarith, by linarith⟩
-  let f : ℝ → ℝ := fun s => m + χ s * (s - m)
-  have hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f :=
-    contMDiff_const.add (χ.contDiff.contMDiff.mul (contMDiff_id.sub contMDiff_const))
-  have hfU (s : ℝ) : f s ∈ Ioo (a - r) (b + r) := by
-    have hball : dist (f s) m < (b - a) / 2 + r := by
-      by_cases hs : dist s m < (b - a) / 2 + r
-      · change dist (m + χ s * (s - m)) m < _
-        rw [Real.dist_eq, add_sub_cancel_left, abs_mul, abs_of_nonneg χ.nonneg]
-        have hbound : χ s * |s - m| ≤ |s - m| :=
-          (mul_le_mul_of_nonneg_right χ.le_one (abs_nonneg _)).trans_eq (one_mul _)
-        exact hbound.trans_lt (by simpa only [Real.dist_eq] using hs)
-      · have hχ : χ s = 0 := χ.zero_of_le_dist (not_lt.mp hs)
-        simp only [f, hχ, zero_mul, add_zero, dist_self]
-        linarith
-    rw [Real.dist_eq, abs_lt] at hball
-    constructor <;> linarith [hball.1, hball.2, hm]
-  refine ⟨γ ∘ f, hγ.comp_contMDiff hf hfU, fun s hs => ?_⟩
-  have hin : s ∈ Metric.closedBall m ((b - a) / 2 + r / 2) := by
-    rw [Metric.mem_closedBall, Real.dist_eq, abs_le]
-    constructor <;> linarith [hs.1, hs.2, hm]
-  change γ (m + χ s * (s - m)) = γ s
-  rw [χ.one_of_mem_closedBall hin, one_mul, add_sub_cancel]
+    ∃ η : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η ∧ EqOn η γ (Ioo (a - r / 2) (b + r / 2)) :=
+  DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiff_eqOn_of_contMDiffOn
+    hab hr hγ
 
 private theorem le_of_mem_stageDomain' {H : ObservedHistory.{u}} {j k : Fin (H.eventCount + 1)}
     {t t' : ℝ} (ht : t ∈ H.stageDomain j) (ht' : t' ∈ H.stageDomain k) (htt' : t ≤ t') :

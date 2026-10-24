@@ -12,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
 
-theorem exists_disk_point_mem_closure_OBDe (R : StageCutRows74 A D)
+theorem exists_disk_point_mem_closure (R : StageCutRows74 A D)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
       (x : W.Carrier) ∈ D.M₂ → (x : W.Carrier) ∈ D.edgeSet)
     (e : R.edge.EdgeEnd) :
@@ -26,7 +26,7 @@ theorem exists_disk_point_mem_closure_OBDe (R : StageCutRows74 A D)
   by_contra hno
   push Not at hno
   have hΩ : IsOpen (closure (D.M₂)ᶜ)ᶜ := isClosed_closure.isOpen_compl
-  obtain ⟨V, hV, heV, hVsub⟩ := edge_tube_OBDe R.edge hΩ
+  obtain ⟨V, hV, heV, hVsub⟩ := edge_tube R.edge hΩ
     (fun x hx1 hx2 => hno x ⟨x, ⟨hx1, hx2⟩, rfl⟩)
   have hVC : V ⊆ R.edge.cbase := by
     intro c hc
@@ -52,29 +52,29 @@ theorem exists_disk_point_mem_closure_OBDe (R : StageCutRows74 A D)
     exact hz1
   exact e.2.2 (mem_interior.2 ⟨V, hVC, hV, heV⟩)
 
-theorem finite_residualFace_OBDe (S : SlimPiecesV2 W A.zero A.cusp) : Finite S.ResidualFace := by
+theorem finite_residualFace (S : SlimPieces W A.zero A.cusp) : Finite S.ResidualFace := by
   have : ∀ i, Finite (ModelBoundaryFace (A.zero.piece i)) := fun i =>
     finite_modelBoundaryFace_GTR _
   have : Finite A.cusp.InternalModelFace := by
     unfold CuspCores.InternalModelFace
     infer_instance
   have : Finite S.NewEnd := by
-    unfold SlimPiecesV2.NewEnd SlimPiecesV2.End SlimEnd
+    unfold SlimPieces.NewEnd SlimPieces.End SlimEnd
     infer_instance
-  unfold SlimPiecesV2.ResidualFace
+  unfold SlimPieces.ResidualFace
   infer_instance
 
-theorem exists_face_of_preconnected_OBDe (S : SlimPiecesV2 W A.zero A.cusp) {T : Set W.Carrier}
+theorem exists_face_of_preconnected (S : SlimPieces W A.zero A.cusp) {T : Set W.Carrier}
     (hT : IsPreconnected T) (hne : T.Nonempty) (hsub : T ⊆ S.boundaryM2)
     (hdisj : ∀ {Fl Fl' : S.ResidualFace}, Fl ≠ Fl' →
       Disjoint (S.residualSet Fl) (S.residualSet Fl')) :
     ∃ Fl : S.ResidualFace, T ⊆ S.residualSet Fl := by
   classical
-  have := finite_residualFace_OBDe S
+  have := finite_residualFace S
   obtain ⟨x, hx⟩ := hne
   obtain ⟨Fl, hFl⟩ := mem_iUnion.1 (hsub hx)
   have hcl : IsClosed (⋃ Fl' ∈ {Fl' : S.ResidualFace | Fl' ≠ Fl}, S.residualSet Fl') :=
-    (Set.toFinite _).isClosed_biUnion fun Fl' _ => S.isClosed_residualSet_JN74 Fl'
+    (Set.toFinite _).isClosed_biUnion fun Fl' _ => S.isClosed_residualSet Fl'
   have hdG : Disjoint (S.residualSet Fl)
       (⋃ Fl' ∈ {Fl' : S.ResidualFace | Fl' ≠ Fl}, S.residualSet Fl') :=
     disjoint_iUnion₂_right.2 fun Fl' hFl' => hdisj (Ne.symm hFl')
@@ -91,8 +91,8 @@ theorem exists_face_of_preconnected_OBDe (S : SlimPiecesV2 W A.zero A.cusp) {T :
     rw [disjoint_iff_inter_eq_empty.1 hdG]
     simp
   rcases isPreconnected_iff_subset_of_disjoint_closed.1 hT _ _
-    (S.isClosed_residualSet_JN74 Fl) hcl hcover hempty with h | h
+    (S.isClosed_residualSet Fl) hcl hcover hempty with h | h
   · exact ⟨Fl, h⟩
   · exact absurd (h hx) (fun hxG => disjoint_left.1 hdG hFl hxG)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Geodesic.Seam
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86RmBoundSlice
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,15 +20,15 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem hBall_S150 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem hBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
           ∃ (K' τ₀ : ℝ), 0 < K' ∧ 0 < τ₀ ∧ ∀ τ₁ τ₂ : ℝ, 0 < τ₁ → τ₁ ≤ τ₀ → 0 < τ₂ → τ₂ ≤ τ₀ →
           ∃ (bF TF θ₁ εF : ℝ), 0 < bF ∧ 0 < TF ∧ 0 < θ₁ ∧ 0 < εF ∧
           ∀ s : RegularSlice F.observation, TF ≤ s.time → ∀ T₀ : ℝ, TF ≤ T₀ → T₀ ≤ s.time →
           ∀ (pp : CutoffParameters)
-            (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
-              T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ →
-              GeometricCutoffRecord (sliceHistoryR_O3 F s).toHistory i pp),
+            (records : ∀ i : Fin (sliceHistory F s).eventCount,
+              T₀ - θ ≤ (sliceHistory F s).time i.succ →
+              GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
             pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
             pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
             32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
@@ -43,27 +44,27 @@ theorem hBall_S150 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgery
             ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
             (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
             ∀ q ∈ riemannianBallOf s.metric p ρ,
-              ¬ (∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-                (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-                (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-                (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-                  (Fin.last (sliceHistoryR_O3 F s).eventCount) hl q)
-                (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
+              ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
+                (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+                (hl : j.succ ≤ Fin.last (sliceHistory F s).eventCount)
+                (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
+                  (Fin.last (sliceHistory F s).eventCount) hl q)
+                (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
                 (x : standardCapWindow pp.modelRadius),
                 B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
                   ‖x.val‖ < Dcap + 1 ∧
-                  s.time - (sliceHistoryR_O3 F s).time j.succ ≤
+                  s.time - (sliceHistory F s).time j.succ ≤
                     θ * (((records j hj).static b).neck.scale)⁻¹) →
-            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop_S8 s)).Carrier, HEq q' q →
-              ∀ (a₀ : Icc (0 : ℝ) s.history.horizon) (hat : a₀ ≤ sliceTop_S8 s)
+            ∀ θ' : ℝ, 0 < θ' → θ' ≤ θ₁ → ∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
+              ∀ (a₀ : Icc (0 : ℝ) s.history.horizon) (hat : a₀ ≤ sliceTop s)
                 (X : BackwardPointTrace s.history (s.history.activeStage a₀)
-                  (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) q'),
+                  (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) q'),
                 (a₀ : ℝ) = s.time - (τ₁ + τ₂) * (θ' * ρ) ^ 2 →
-                (∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop_S8 s),
+                (∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop s),
                   metricScalarAt (s.history.stageMetric (s.history.activeStage v) v)
                     (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
                       (s.history.activeStage_mono hvt)) ≤ 4 * max C0 1 / ρ ^ 2) →
-                ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop_S8 s),
+                ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a₀ ≤ v) (hvt : v ≤ sliceTop s),
                   ∀ z ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
                     (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
                       (s.history.activeStage_mono hvt)) (60 * (θ' * ρ / 40)),
@@ -71,8 +72,8 @@ theorem hBall_S150 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgery
                       (metricRm04At (s.history.stageMetric (s.history.activeStage v) v) z)) ≤
                       K' / (θ' * ρ / 40) ^ 2 := by
   intro w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
-  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith) one_pos
-  obtain ⟨C, hC, hCrm⟩ := slice_rm_bound_of_scalar_O22 Hp
+  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius Hp Λ 1 (by linarith) one_pos
+  obtain ⟨C, hC, hCrm⟩ := slice_rm_bound_of_scalar Hp
   obtain ⟨c0, hc0def⟩ : ∃ c0 : ℝ, c0 = max C0 1 := ⟨_, rfl⟩
   have hc0 : 1 ≤ c0 := hc0def ▸ le_max_right _ _
   obtain ⟨R, hRdef⟩ : ∃ R : ℝ, R = max (Hp.parameters.neckRadius 0) 1 := ⟨_, rfl⟩
@@ -132,7 +133,7 @@ theorem hBall_S150 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgery
       ring
     rw [e]
     nlinarith only [hθ'1, hθ', hC2, hsc0]
-  have hball := ball_scalar_le_four_S141 Hp s v hN hq1 hr
+  have hball := ball_scalar_le_four Hp s v hN hq1 hr
     (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
       (s.history.activeStage_mono hvt)) (by rw [hc0def]; exact hX v hav hvt) z hz
   have hMb : 1 ≤ 16 * c0 * m / ρ ^ 2 := by

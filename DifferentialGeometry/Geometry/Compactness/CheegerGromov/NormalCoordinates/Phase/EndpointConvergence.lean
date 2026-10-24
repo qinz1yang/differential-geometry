@@ -72,7 +72,7 @@ theorem diag_end_convergence
     let : T2Space (TangentBundle I (X.obj n).M) :=
       (X.obj n).t2TangentBundle
     apply (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj n) (c n)).mono
-    exact (h.phaseRadius_exp (hc n)).trans (Metric.ball_subset_ball (by
+    exact (h.phaseRadius_exp (hc n)).trans (_root_.Metric.ball_subset_ball (by
       nlinarith [Geometry.Riemannian.expMapC2Radius_pos
         (I := I) (X.obj n).metric (c n)]))
   have hg_co : ∀ n z, z ∈ Metric.ball (0 : E) (h.phaseRadius R) →

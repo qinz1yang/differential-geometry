@@ -2,7 +2,8 @@ import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
-import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator
@@ -278,7 +279,7 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
         (fun y : M =>
           ∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,
             θfun upper y * βfun upper y) x₀ (X x₀) := by
-    exact mvfderiv_congr_eventually (I := I) (X x₀) (by
+    exact DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually (I := I) (X x₀) (by
       simpa [θfun, βfun, tensorRSField_applyInput_apply] using hev)
   rw [hderiv_congr]
   have hsum_fun :
@@ -290,7 +291,7 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
     funext y
     simp
   rw [hsum_fun]
-  rw [mvfderiv_finset_sum (I := I) (t := Finset.univ)
+  rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
     (f := fun upper y => θfun upper y * βfun upper y) (x := x₀) (v := X x₀)]
   · calc
       (∑ upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E,

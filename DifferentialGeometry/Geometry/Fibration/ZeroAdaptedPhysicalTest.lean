@@ -41,14 +41,8 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
@@ -58,7 +52,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 import DifferentialGeometry.Geometry.Metric.Subbundle
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
@@ -79,6 +73,18 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 
@@ -105,7 +111,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem intrinsicGeodesic_radialScaled_eq_c_KA5 (g : SmoothRiemannianMetric I M)
+theorem intrinsicGeodesic_radialScaled_eq_c (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) (p : M)
     (v : TangentSpace I p) :
     (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
@@ -147,7 +153,7 @@ theorem intrinsicGeodesic_radialScaled_eq_c_KA5 (g : SmoothRiemannianMetric I M)
   exact key _ (inv_pos.mpr (inv_pos.mpr hc)) (inv_inv c)
     (intrinsicGeodesic_radialScaled_eq g hEnorm (inv_pos.mpr hc) p v)
 
-theorem intrinsicGeodesic_radialScaled_hit_c_KA5 (g : SmoothRiemannianMetric I M)
+theorem intrinsicGeodesic_radialScaled_hit_c (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) {p q : M}
     (v : TangentSpace I p) (hpq : intrinsicGeodesic (I := I) g hEnorm p v (dist p q) = q) :
     (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
@@ -160,7 +166,7 @@ theorem intrinsicGeodesic_radialScaled_hit_c_KA5 (g : SmoothRiemannianMetric I M
     let gc : SmoothRiemannianMetric I M := scaleMetric (c ^ 2) (pow_pos hc 2) g
     have hnc : IsMetricNorm (I := I) (M := M) gc := isMetricNorm_of_riemannianBundle gc
     intrinsicGeodesic (I := I) gc hnc p (c⁻¹ • v) (dist p q)) = q := by
-  have h := intrinsicGeodesic_radialScaled_eq_c_KA5 g hEnorm hc p (c⁻¹ • v)
+  have h := intrinsicGeodesic_radialScaled_eq_c g hEnorm hc p (c⁻¹ • v)
   simp only at h ⊢
   rw [h, intrinsicGeo_smul_apply (I := I) g hEnorm p v c⁻¹, MetricSpace.rescale_dist,
     ← mul_assoc, inv_mul_cancel₀ hc.ne', one_mul]
@@ -195,7 +201,7 @@ local instance instMetricCZ_ZAP_KA5
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_radial_mdifferentiableAt_KA5
+theorem zero_radial_mdifferentiableAt
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -214,7 +220,7 @@ theorem zero_radial_mdifferentiableAt_KA5
     · rw [inv_mul_le_iff₀ hR]; linarith
   exact (hsm.contMDiffAt (hO.mem_nhds hxO)).mdifferentiableAt (by simp)
 
-theorem zero_double_geodesic_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem zero_double_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x)
     (h0 : let hMc : CompleteSpace X := complete_of_compact
@@ -242,7 +248,7 @@ theorem zero_double_geodesic_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     letI := radialScaledManifold (m := mr) gr hmr lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
     ∀ hEnorm : IsMetricNorm h, intrinsicGeodesic h hEnorm x (lam⁻¹ • v) (dist x y) = y := by
-  have h1 := @intrinsicGeodesic_radialScaled_hit_c_KA5 E3 _ _ _ _ _ _ 𝓘(ℝ, E3) _ X
+  have h1 := @intrinsicGeodesic_radialScaled_hit_c E3 _ _ _ _ _ _ 𝓘(ℝ, E3) _ X
     (mX.rescale R⁻¹ (inv_pos.mpr hR)) _ _ _
     (radialScaledBundle (m := mX.rescale R⁻¹ (inv_pos.mpr hR)) g R⁻¹ (inv_pos.mpr hR))
     (radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR))
@@ -254,7 +260,7 @@ theorem zero_double_geodesic_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   intro mr gr hmr _ h hEnorm
   exact h1
 
-theorem zero_adapted_test_phys_KA5
+theorem zero_adapted_test_phys
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -279,7 +285,7 @@ theorem zero_adapted_test_phys_KA5
       (dist k y - dist k x) / dist x y| < ζ := by
   have hR : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   have hlam : 0 < (P.zero.zero k hk).radius / r := div_pos hR hr
-  have hdiff := zero_radial_mdifferentiableAt_KA5 P hk h1 h2
+  have hdiff := zero_radial_mdifferentiableAt P hk h1 h2
   have hd : 0 < dist x y := hr.trans hy1
   obtain ⟨hEnorm, Zf, mZ, z, κ, hκ, -, -, -, -, -, htest⟩ :=
     P.zero_adapted k hk x h1 h2 _ hlam hΛz
@@ -303,7 +309,7 @@ theorem zero_adapted_test_phys_KA5
     rw [scaleMetric_inner, scaleMetric_inner, gInner_smul_self, gInner_smul_self, hw₀]
     field_simp
   have hT := htest x hx1 y hy hsep _ hu
-    (zero_double_geodesic_KA5 g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)
+    (zero_double_geodesic g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)
       (hgeo _ hR) hEnorm)
   rw [hκ y, hκ x] at hT
   have hψ : mvfderiv 𝓘(ℝ, E3) (fun x' => (P.zero.zero k hk).radius / r *
@@ -336,7 +342,7 @@ theorem zero_adapted_test_phys_KA5
   rw [he] at hT'
   exact hT'
 
-theorem zero_adapted_deriv_bound_KA5
+theorem zero_adapted_deriv_bound
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -346,7 +352,7 @@ theorem zero_adapted_deriv_bound_KA5
       (1 + ζ) * Real.sqrt (g.inner x v v) := by
   have hR : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   have hlam : 0 < (P.zero.zero k hk).radius / r := div_pos hR hr
-  have hdiff := zero_radial_mdifferentiableAt_KA5 P hk h1 h2
+  have hdiff := zero_radial_mdifferentiableAt P hk h1 h2
   obtain ⟨-, Zf, mZ, z, κ, -, -, -, hlip, -⟩ := P.zero_adapted k hk x h1 h2 _ hlam hΛz
   have hmem : ∀ a ∈ ball x r,
       (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist a x) < 1 := by

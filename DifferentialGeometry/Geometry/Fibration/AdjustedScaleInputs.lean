@@ -41,14 +41,8 @@ import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
 import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
@@ -59,7 +53,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 import DifferentialGeometry.Geometry.Metric.Subbundle
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
@@ -79,6 +73,18 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
+import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 
@@ -105,37 +111,37 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNAS_GAFS
+local instance instMetricNAS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNAS_GAFS
+local instance instChartedNAS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCAS_GAFS
+local instance instMetricCAS
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-local instance instMetricNRAS_GAFS
+local instance instMetricNRAS
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNRAS_GAFS
+local instance instChartedNRAS
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCRAS_GAFS
+local instance instMetricCRAS
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp01_cutoff_GAFS
+theorem source_cutoff_derivative_bound
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -153,8 +159,8 @@ theorem edp01_cutoff_GAFS
           gafCutoffConstant * gafDerivativeBound / ρ p * Real.sqrt (g.inner p v v) := by
   intro χ
   obtain ⟨hψs, hψ01, hψ1, hψsupp, hψd⟩ :=
-    gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  obtain ⟨hF, hFd⟩ := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
+    stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  obtain ⟨hF, hFd⟩ := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
     ⟨hσs, by linarith⟩ hσc hγc hεr
   set F := cgpGlobalMap P.toLocalChartFamily P.zero with hFdef
   set ψ := markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
@@ -179,13 +185,13 @@ theorem edp01_cutoff_GAFS
           mul_le_mul (hψd p) (hFd p v) (norm_nonneg _) hb
       _ = gafCutoffConstant * gafDerivativeBound / ρ p * Real.sqrt (g.inner p v v) := by ring
 
-theorem abs_scale_sub_le_GAFS
+theorem abs_scale_sub_le
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (q i : X) : |ρ q - ρ i| ≤ Λ * dist q i := by
   have h := P.lipschitz_scale.dist_le_mul q i
   rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
 
-theorem abs_scale_sub_le_of_coord_GAFS
+theorem abs_scale_sub_le_of_coord
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (i : P.circle.finite_centres.toFinset) {q : X}
     (hq : q ∈ ball i.1 (200 * ρ i.1))
@@ -194,11 +200,11 @@ theorem abs_scale_sub_le_of_coord_GAFS
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hd : dist q i.1 < 10 * ρ i.1 :=
     LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) hη
-  calc |ρ q - ρ i.1| ≤ Λ * dist q i.1 := abs_scale_sub_le_GAFS P hΛ q i.1
+  calc |ρ q - ρ i.1| ≤ Λ * dist q i.1 := abs_scale_sub_le P hΛ q i.1
     _ ≤ Λ * (10 * ρ i.1) := mul_le_mul_of_nonneg_left hd.le hΛ
     _ = 10 * Λ * ρ i.1 := by ring
 
-theorem edp01_contributor_scale_GAFS
+theorem contributor_scale
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px pu : X}
@@ -209,7 +215,7 @@ theorem edp01_contributor_scale_GAFS
       ball (cgpGlobalMap P.toLocalChartFamily P.zero px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
     |ρ pu - ρ i.1| ≤ 10 * Λ * ρ i.1 ∧ |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 := by
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨-, hηu, hmu⟩ := gaf04_circle P.toLocalChartFamilyQ P.zero hΔ hΛ hsmall hε hσ hσε i hpxi
+  obtain ⟨-, hηu, hmu⟩ := fullMarker_circle P.toLocalChartFamilyQ P.zero hΔ hΛ hsmall hε hσ hσε i hpxi
     hηx hpu hmeet
   have hcut : P.circle.cutoff i.1 pu ≠ 0 := by
     intro h0
@@ -218,10 +224,10 @@ theorem edp01_contributor_scale_GAFS
     rw [h0, mul_zero] at h
     exact (hρ i.1).ne h
   have hdom := cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inl i) pu hcut
-  exact ⟨abs_scale_sub_le_of_coord_GAFS P hΛ i hdom (by linarith),
-    abs_scale_sub_le_of_coord_GAFS P hΛ i hpxi (by linarith)⟩
+  exact ⟨abs_scale_sub_le_of_coord P hΛ i hdom (by linarith),
+    abs_scale_sub_le_of_coord P hΛ i hpxi (by linarith)⟩
 
-theorem edp01_mean_value_GAFS
+theorem mean_value
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px : X}
@@ -235,11 +241,11 @@ theorem edp01_mean_value_GAFS
     |∑ y ∈ J, w y * ρ (q y) - ρ px| ≤ 80 / 3 * Λ * ρ px := by
   have hri := hρ i.1
   have hSC : ∀ y ∈ J, |ρ (q y) - ρ i.1| ≤ 10 * Λ * ρ i.1 := fun y hy =>
-    (edp01_contributor_scale_GAFS P hΔ hΛ hsmall hε hσ hσε i hpxi hηx (hq y hy).1
+    (contributor_scale P hΔ hΛ hsmall hε hσ hσε i hpxi hηx (hq y hy).1
       (hq y hy).2).1
   have hmean := EdgeDisk.abs_weightedMean_sub_le J w (fun y => ρ (q y)) hw0 hw1 hSC
   have hpx : |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 :=
-    abs_scale_sub_le_of_coord_GAFS P hΛ i hpxi (by linarith)
+    abs_scale_sub_le_of_coord P hΛ i hpxi (by linarith)
   have hΛ10 : 10 * Λ ≤ 1 / 4 := by nlinarith
   have hlow : 3 / 4 * ρ i.1 ≤ ρ px := by
     have := (abs_le.mp hpx).1
@@ -256,7 +262,7 @@ theorem edp01_mean_value_GAFS
         linarith
     _ = 80 / 3 * Λ * ρ px := by ring
 
-theorem edp01_mean_deriv_GAFS
+theorem mean_deriv
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 < σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px : X}
@@ -276,13 +282,13 @@ theorem edp01_mean_deriv_GAFS
   have hri := hρ i.1
   have hrp := hρ px
   have hSC : ∀ y ∈ J, |ρ (q y) - ρ i.1| ≤ 10 * Λ * ρ i.1 := fun y hy =>
-    (edp01_contributor_scale_GAFS P hΔ hΛ hsmall hε hσ.le hσε i hpxi hηx (hq y hy).1
+    (contributor_scale P hΔ hΛ hsmall hε hσ.le hσε i hpxi hηx (hq y hy).1
       (hq y hy).2).1
   obtain ⟨hd, hn⟩ := EdgeDisk.weightedMean_hasFDerivAt_norm_le J w w' (fun y => ρ (q y)) hw hpart
     hSC hw'
   refine ⟨hd, hn.trans ?_⟩
   have hpx : |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 :=
-    abs_scale_sub_le_of_coord_GAFS P hΛ i hpxi (by linarith)
+    abs_scale_sub_le_of_coord P hΛ i hpxi (by linarith)
   have hΛ10 : 10 * Λ ≤ 1 / 4 := by nlinarith
   have hlow : 3 / 4 * ρ i.1 ≤ ρ px := by
     have := (abs_le.mp hpx).1

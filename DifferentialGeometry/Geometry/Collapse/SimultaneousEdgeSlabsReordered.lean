@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -805,7 +805,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_frame
               (delta3 i l * delta3 j k - delta3 j l * delta3 i k) :=
   rm04Comp_displayedRiemannFromRicci3D_at (I := I) h
 
-theorem rm04_kn_gform
+theorem kn_gform
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}

@@ -15,7 +15,7 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-theorem mem_closure_neg_of_mfderiv_ne_zero_ZSP35 {h : M → ℝ} {x : M}
+theorem mem_closure_neg_of_mfderiv_ne_zero {h : M → ℝ} {x : M}
     (hh : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0) : x ∈ closure {y | h y < h x} := by
   by_contra hx
   have hmin : IsLocalMin h x := by
@@ -31,18 +31,18 @@ theorem mem_closure_neg_of_mfderiv_ne_zero_ZSP35 {h : M → ℝ} {x : M}
 
 variable {ι : Type*} [Finite ι] {Zs : ι → Set M} {F : ι → M → ℝ}
 
-theorem isOpen_others_ZSP35 (hcl : ∀ i, IsClosed (Zs i)) (i : ι) :
+theorem isOpen_others (hcl : ∀ i, IsClosed (Zs i)) (i : ι) :
     IsOpen (⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ) :=
   (Set.toFinite _).isOpen_biInter fun j _ => (hcl j).isOpen_compl
 
 omit [TopologicalSpace M] [Finite ι] in
-theorem mem_others_ZSP35 (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) {i : ι} {x : M}
+theorem mem_others (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) {i : ι} {x : M}
     (hx : x ∈ Zs i) : x ∈ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ := by
   simp only [mem_iInter, mem_compl_iff]
   intro j hj hxj
   exact disjoint_left.mp (hdisj i j (fun h => hj h.symm)) hx hxj
 
-theorem zero_not_mem_interior_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
+theorem zero_not_mem_interior (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hle : ∀ i, {z | F i z ≤ 0} = Zs i)
     (hreg : ∀ i x, F i x = 0 → mfderiv I 𝓘(ℝ, ℝ) (F i) x ≠ 0) {i : ι} {x : M}
     (hx : F i x = 0) : x ∉ interior (⋃ j, Zs j) := by
@@ -50,11 +50,11 @@ theorem zero_not_mem_interior_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
   have hxZ : x ∈ Zs i := by
     rw [← hle i]
     exact hx.le
-  have hxU := mem_others_ZSP35 hdisj hxZ
-  have hcl' := mem_closure_pos_of_mfderiv_ne_zero_ZSP35 (I := I) (hreg i x hx)
+  have hxU := mem_others hdisj hxZ
+  have hcl' := mem_closure_pos_of_mfderiv_ne_zero (I := I) (hreg i x hx)
   rw [mem_closure_iff_nhds] at hcl'
   obtain ⟨y, hyt, hyp⟩ := hcl' (interior (⋃ j, Zs j) ∩ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ)
-    (inter_mem (isOpen_interior.mem_nhds hint) ((isOpen_others_ZSP35 hcl i).mem_nhds hxU))
+    (inter_mem (isOpen_interior.mem_nhds hint) ((isOpen_others hcl i).mem_nhds hxU))
   obtain ⟨j, hj⟩ := mem_iUnion.mp (interior_subset hyt.1)
   have hji : j = i := by
     by_contra hne
@@ -66,7 +66,7 @@ theorem zero_not_mem_interior_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
   have hyp' : F j x < F j y := hyp
   linarith
 
-theorem zero_domain_local_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
+theorem zero_domain_local (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hF : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i))
     (hle : ∀ i, {z | F i z ≤ 0} = Zs i)
     (hreg : ∀ i x, F i x = 0 → mfderiv I 𝓘(ℝ, ℝ) (F i) x ≠ 0) {x : M}
@@ -93,7 +93,7 @@ theorem zero_domain_local_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
     rcases hle0.lt_or_eq with hlt | heq
     · exact absurd (hneg x hlt) hxint
     · exact heq
-  refine ⟨k, ⋂ j ∈ ({k}ᶜ : Set ι), (Zs j)ᶜ, isOpen_others_ZSP35 hcl k, mem_others_ZSP35 hdisj hk,
+  refine ⟨k, ⋂ j ∈ ({k}ᶜ : Set ι), (Zs j)ᶜ, isOpen_others hcl k, mem_others hdisj hk,
     hFk, ?_⟩
   ext z
   constructor
@@ -113,16 +113,16 @@ theorem zero_domain_local_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
           exact hj
         linarith
       · exact (mem_iInter₂.mp hzU j (fun h => hjk h)) hj
-    · exact zero_not_mem_interior_ZSP35 hcl hdisj hle hreg hzero.symm
+    · exact zero_not_mem_interior hcl hdisj hle hreg hzero.symm
 
-theorem zero_mem_frontier_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
+theorem zero_mem_frontier (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) (hF : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i))
     (hle : ∀ i, {z | F i z ≤ 0} = Zs i)
     (hreg : ∀ i x, F i x = 0 → mfderiv I 𝓘(ℝ, ℝ) (F i) x ≠ 0) {i : ι} {x : M}
     (hx : F i x = 0) : x ∈ frontier (interior (⋃ j, Zs j))ᶜ := by
   rw [frontier_compl]
   refine ⟨?_, ?_⟩
-  · have hcl' := mem_closure_neg_of_mfderiv_ne_zero_ZSP35 (I := I) (hreg i x hx)
+  · have hcl' := mem_closure_neg_of_mfderiv_ne_zero (I := I) (hreg i x hx)
     refine closure_mono ?_ hcl'
     intro z hz
     have hz' : F i z < 0 := by
@@ -132,7 +132,7 @@ theorem zero_mem_frontier_ZSP35 (hcl : ∀ i, IsClosed (Zs i))
       mem_iUnion.mpr ⟨i, by rw [← hle i]; exact le_of_lt (show F i y < 0 from hy)⟩
     exact interior_maximal hsub (isOpen_lt (hF i).continuous continuous_const) hz'
   · rw [interior_interior]
-    exact zero_not_mem_interior_ZSP35 hcl hdisj hle hreg hx
+    exact zero_not_mem_interior hcl hdisj hle hreg hx
 
 end Zero
 

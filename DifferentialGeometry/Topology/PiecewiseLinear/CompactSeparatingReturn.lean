@@ -17,33 +17,33 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
   {H : Finset E3 → Set E3}
-  {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_compact_vertex_return_arc_of_torus_disk
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J Δ : Set E3}
+    (s : CompactSimplexIndex K 3) {J Δ : Set E3}
     (hJ : IsPLSphere 1 J)
     (hJcomp : J ∈ section34CompactTraceComponents
       (section34CompactVertexBallImage src f₁) fblBd s)
     (hΔ : IsPLCellOn 2 Δ J)
     (hΔT : Δ ⊆ frontier (section34CompactFaceTorus
       (section34CompactVertexBallImage src f₁) s)) :
-    ∃ (w : Section34CompactVertexIndex K K')
-      (e : Section34CompactEdgeIndex K K') (B : Set E3) (η : ℝ → E3),
+    ∃ (w : CompactVertexIndex K K')
+      (e : CompactEdgeIndex K K') (B : Set E3) (η : ℝ → E3),
       IsPLHomeomorphOn η (Icc 0 1) B ∧
       B ⊆ J ∧
       B ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
       ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧
-      B ∩ (⋃ e' : Section34CompactEdgeIndex K K',
+      B ∩ (⋃ e' : CompactEdgeIndex K K',
         section34CompactSplitDiskImage src f₁ e') = {η 0, η 1} := by
   classical
   have hf₁ := hgraph.2.1
@@ -52,26 +52,26 @@ theorem exists_compact_vertex_return_arc_of_torus_disk
     obtain ⟨x, _, hxJ⟩ := hJcomp
     rw [← hxJ]
     exact connectedComponentIn_subset _ _
-  let I := {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1}
+  let I := {e : CompactEdgeIndex K K' // Incident e.1 s.1}
   let G : I → Set E3 := fun e => section34CompactSplitDiskImage srcBd f₁ e.1
   have hG : ∀ i, IsPLSphere 1 (G i) :=
     fun i => (hcut.isPLCellOn_splitDiskImage hf₁ i.1).isPLSphere_one_of_two
   obtain ⟨q, hq, hqJ⟩ := hΔ.exists_isPLHomeomorphOn_stdSimplex
-  have hγ : ∀ x ∈ J, ∀ e : Section34CompactEdgeIndex K K',
+  have hγ : ∀ x ∈ J, ∀ e : CompactEdgeIndex K K',
       x ∈ section34CompactSplitDiskImage src f₁ e →
         x ∈ section34CompactSplitDiskImage srcBd f₁ e := by
     intro x hx e hxe
     by_contra hxγ
     exact (hJT hx).2.2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ e ⟨hxe, hxγ⟩)
-  have hinc : ∀ x ∈ J, ∀ e : Section34CompactEdgeIndex K K',
-      x ∈ section34CompactSplitDiskImage src f₁ e → Section34Incident e.1 s.1 := by
+  have hinc : ∀ x ∈ J, ∀ e : CompactEdgeIndex K K',
+      x ∈ section34CompactSplitDiskImage src f₁ e → Incident e.1 s.1 := by
     intro x hx e hxe
     by_contra he
     exact Set.disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s e he)
       ((hinv.1 s).boundary_subset (hJT hx).1) hxe
   have hmeet : (J ∩ ⋃ i, G i).Nonempty := by
     by_contra hempty
-    have hJE : ∀ e : Section34CompactEdgeIndex K K',
+    have hJE : ∀ e : CompactEdgeIndex K K',
         Disjoint J (section34CompactSplitDiskImage src f₁ e) := by
       intro e
       apply Set.disjoint_left.mpr

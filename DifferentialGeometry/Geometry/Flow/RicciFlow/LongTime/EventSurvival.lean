@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -50,7 +51,7 @@ private theorem inner_symm_S140
 
 end helper
 
-theorem terminal_ball_survives_S140 {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) {p : E.incoming.terminalRegularOpen} {q : Q.Carrier} {R r : ℝ}
     (hcross : E.RegularCrossing p.val q) (hr : 0 ≤ r) (hrR : r < R)
     (hprot : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput)) :

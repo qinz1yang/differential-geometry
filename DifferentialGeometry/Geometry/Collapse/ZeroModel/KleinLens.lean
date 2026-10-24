@@ -23,7 +23,7 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-local instance finrankFourFact_LFR54QUOT : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+local instance finrankFourFact : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
 theorem sq_sub_sq_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
     (lensUnitAction ε p).1 ^ 2 - (lensUnitAction ε p).2 ^ 2 =
@@ -69,7 +69,7 @@ theorem norm_modelFibrePoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
 theorem modelFibrePoint_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     modelFibrePoint p ≠ 0 := by
   intro h
-  have := norm_modelFibrePoint hab
+  have := DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein.norm_modelFibrePoint hab
   rw [h, norm_zero] at this
   exact zero_ne_one this
 

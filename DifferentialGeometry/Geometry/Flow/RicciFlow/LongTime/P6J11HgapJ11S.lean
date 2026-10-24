@@ -20,8 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-
-theorem hfpL_hPN_of_depthExt_J11S {Kh : ℕ → ObservedHistory.{u}}
+theorem hfpL_hPN_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier}
     (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -65,7 +64,7 @@ theorem hfpL_hPN_of_depthExt_J11S {Kh : ℕ → ObservedHistory.{u}}
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) <
           ENNReal.ofReal ((A + 3) * 1) := by
   intro D B hD hB
-  refine DifferentialGeometry.Geometry.eventually_of_subseq_R7A fun φ hφ => ?_
+  refine DifferentialGeometry.Geometry.eventually_of_subseq fun φ hφ => ?_
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK0, htr⟩ := hdx B hB D hD
   have hφψ : StrictMono (φ ∘ ψ) := hφ.comp hψ
@@ -90,63 +89,63 @@ theorem hfpL_hPN_of_depthExt_J11S {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+theorem hJ11_of_fresh_fpL {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     (hc : ∀ k, 0 < c k)
-    {Tn aSeed : ∀ k, Icc (0 : ℝ) ((Ho k).rescale_P6N (c k) (hc k)).toHistory.horizon}
+    {Tn aSeed : ∀ k, Icc (0 : ℝ) ((Ho k).rescale (c k) (hc k)).toHistory.horizon}
     {haT : ∀ k, aSeed k ≤ Tn k}
-    {pT : ∀ k, (((Ho k).rescale_P6N (c k) (hc k)).toHistory.stageAt (Tn k)).Carrier}
-    (seedTrace : ∀ k, BackwardPointTrace ((Ho k).rescale_P6N (c k) (hc k)).toHistory
-      (((Ho k).rescale_P6N (c k) (hc k)).toHistory.activeStage (aSeed k))
-      (((Ho k).rescale_P6N (c k) (hc k)).toHistory.activeStage (Tn k))
-      (((Ho k).rescale_P6N (c k) (hc k)).toHistory.activeStage_mono (haT k)) (pT k))
-    (σ : ∀ k, Icc (0 : ℝ) ((Ho k).rescale_P6N (c k) (hc k)).toHistory.horizon)
-    (y : ∀ k, (((Ho k).rescale_P6N (c k) (hc k)).toHistory.stageAt (σ k)).Carrier)
+    {pT : ∀ k, (((Ho k).rescale (c k) (hc k)).toHistory.stageAt (Tn k)).Carrier}
+    (seedTrace : ∀ k, BackwardPointTrace ((Ho k).rescale (c k) (hc k)).toHistory
+      (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (aSeed k))
+      (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (Tn k))
+      (((Ho k).rescale (c k) (hc k)).toHistory.activeStage_mono (haT k)) (pT k))
+    (σ : ∀ k, Icc (0 : ℝ) ((Ho k).rescale (c k) (hc k)).toHistory.horizon)
+    (y : ∀ k, (((Ho k).rescale (c k) (hc k)).toHistory.stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) {A κ : ℝ} (hκ : 0 < κ)
     (hRpos : ∀ k, 0 < R k)
     (nrK : ℕ → ℝ → ℝ) (TfK : ℕ → ℝ)
-    (hsupK : ∀ k, KappaSeedWindowFwd_C11PK (nrK k) (A + 3) κ (TfK k)
-      ((Ho k).rescale_P6N (c k) (hc k)).toHistory)
+    (hsupK : ∀ k, KappaSeedWindowFwd (nrK k) (A + 3) κ (TfK k)
+      ((Ho k).rescale (c k) (hc k)).toHistory)
     (hTf : ∀ᶠ k in atTop, TfK k ≤ (Tn k : ℝ)) (h2 : ∀ k, 2 * (1 : ℝ) ^ 2 < (Tn k : ℝ))
-    (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ho k).rescale_P6N (c k) (hc k)).toHistory
+    (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature ((Ho k).rescale (c k) (hc k)).toHistory
       (Tn k) (pT k) 1)
     (hvol : ∀ k, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
-      ballVolume (((Ho k).rescale_P6N (c k) (hc k)).toHistory.stageMetric
-        (((Ho k).rescale_P6N (c k) (hc k)).toHistory.activeStage (Tn k)) (Tn k)) (pT k) 1)
+      ballVolume (((Ho k).rescale (c k) (hc k)).toHistory.stageMetric
+        (((Ho k).rescale (c k) (hc k)).toHistory.activeStage (Tn k)) (Tn k)) (pT k) 1)
     (hnr : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) → nrK k w ≤ 1)
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k)
     (hwin' : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k)
     (hradii : Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop)
     (hfpL : ∀ D B : ℝ, 0 < D → 0 < B → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf (((Ho n).rescale_P6N (c n) (hc n)).toHistory.stageMetric
-          (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage (σ n)) (σ n)) (y n)
+      ∀ x ∈ riemannianBallOf (((Ho n).rescale (c n) (hc n)).toHistory.stageMetric
+          (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n)) (σ n)) (y n)
           (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) ((Ho n).rescale_P6N (c n) (hc n)).toHistory.horizon) (hvt : v ≤ σ n),
+      ∀ (v : Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon) (hvt : v ≤ σ n),
         (σ n : ℝ) - B / R n ≤ v →
       ∀ (hav : aSeed n ≤ v)
-        (tr : BackwardPointTrace ((Ho n).rescale_P6N (c n) (hc n)).toHistory
-          (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage v)
-          (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage (σ n))
-          (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono hvt) x),
-        riemannianEDistOf (((Ho n).rescale_P6N (c n) (hc n)).toHistory.stageMetric
-            (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage v) v)
-            ((seedTrace n).point (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage v)
-              (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono hav)
-              (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono (hvt.trans (hsT n))))
-            (tr.point (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage v) le_rfl
-              (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono hvt)) <
+        (tr : BackwardPointTrace ((Ho n).rescale (c n) (hc n)).toHistory
+          (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v)
+          (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n))
+          (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt) x),
+        riemannianEDistOf (((Ho n).rescale (c n) (hc n)).toHistory.stageMetric
+            (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) v)
+            ((seedTrace n).point (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v)
+              (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hav)
+              (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono (hvt.trans (hsT n))))
+            (tr.point (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) le_rfl
+              (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt)) <
           ENNReal.ofReal ((A + 3) * 1)) :
     ∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
-            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).unscaleTime_P6X (hc n) (σ n)))
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).unscaleTime (hc n) (σ n)))
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
-          (hvt : v ≤ (Ho n).unscaleTime_P6X (hc n) (σ n)),
-          (((Ho n).unscaleTime_P6X (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
+          (hvt : v ≤ (Ho n).unscaleTime (hc n) (σ n)),
+          (((Ho n).unscaleTime (hc n) (σ n) : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
         ∀ tr : BackwardPointTrace (Ho n).toHistory ((Ho n).toHistory.activeStage v)
-          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime_P6X (hc n) (σ n)))
+          ((Ho n).toHistory.activeStage ((Ho n).unscaleTime (hc n) (σ n)))
           ((Ho n).toHistory.activeStage_mono hvt) x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
           (Ho n).toHistory.isParabolicallyRmControlledBall v
@@ -166,11 +165,11 @@ theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
   have hLρ : Lv / Real.sqrt (R n) ≤ 1 / 200 := by
     rw [div_le_iff₀ hsR]
     linarith
-  refine (Ho n).volume_orig_of_rescale_J11S (hc n) ((Ho n).unscaleTime_P6X (hc n) (σ n))
-    ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (div_pos hRn (hc n)) (σ n) (y n) hRn
-    ((Ho n).rescale_unscaleTime_P6X (hc n) (σ n))
-    (((Ho n).heq_castRescale_P6X (hc n) _ _).trans
-      ((Ho n).heq_uncastRescale_P6CK (hc n) (σ n) (y n)))
+  refine (Ho n).volume_orig_of_rescale (hc n) ((Ho n).unscaleTime (hc n) (σ n))
+    ((Ho n).uncastRescale (hc n) (σ n) (y n)) (div_pos hRn (hc n)) (σ n) (y n) hRn
+    ((Ho n).rescale_unscaleTime (hc n) (σ n))
+    (((Ho n).heq_castRescale (hc n) _ _).trans
+      ((Ho n).heq_uncastRescale (hc n) (σ n) (y n)))
     (mul_div_cancel₀ (R n) (hc n).ne') hLρ ?_
   intro x hx v hvt hvT tr b hb hbρ hctrl
   have hvT' : (σ n : ℝ) - B / R n ≤ (v : ℝ) := hvT
@@ -182,8 +181,8 @@ theorem hJ11_of_fresh_fpL_J11S {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ �
   have hmem := hfp x hx v hvt hvT hav tr
   exact hsupK n (Tn n) (pT n) 1 hTfn (h2 n) (hsm n) (hvol n) (hnr n) (aSeed n) (haT n)
     (hclock n) (seedTrace n) v hav hvTn hτw
-    (tr.point (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage v) le_rfl
-      (((Ho n).rescale_P6N (c n) (hc n)).toHistory.activeStage_mono hvt)) hmem b hb.le
+    (tr.point (((Ho n).rescale (c n) (hc n)).toHistory.activeStage v) le_rfl
+      (((Ho n).rescale (c n) (hc n)).toHistory.activeStage_mono hvt)) hmem b hb.le
     (by linarith) hctrl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

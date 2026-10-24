@@ -22,23 +22,15 @@ open DifferentialGeometry.Algebra.Group
 open DifferentialGeometry.Topology.VanKampen
 
 structure BasedConnectedClosedSmoothThreeManifold where
-
   Carrier : Type u
-
   topology : TopologicalSpace Carrier
-
   charted : @ChartedSpace (EuclideanSpace ℝ (Fin 3)) inferInstance Carrier topology
-
   t2 : @T2Space Carrier topology
-
   connected : @ConnectedSpace Carrier topology
-
   compact : @CompactSpace Carrier topology
-
   smooth : @IsManifold ℝ inferInstance (EuclideanSpace ℝ (Fin 3)) inferInstance inferInstance
     (EuclideanSpace ℝ (Fin 3)) inferInstance 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ Carrier
       topology charted
-
   basepoint : Carrier
 
 instance : CoeSort BasedConnectedClosedSmoothThreeManifold (Type u) :=
@@ -84,23 +76,15 @@ theorem fundamentalGroupSourceFreeProductEquivCoprod_of_true
 
 structure ConnectedSumStep
     (A B C : BasedConnectedClosedSmoothThreeManifold) where
-
   leftCell : SmoothEmbeddedClosedThreeCellWithCollar A
-
   rightCell : SmoothEmbeddedClosedThreeCellWithCollar B
-
   glue : CellBoundary 3 ≃ₜ CellBoundary 3
-
   boundaryPoint : CellBoundary 3
-
   leftConnector : Path
     (connectedSumLeftGluingPoint leftCell boundaryPoint : A) A.basepoint
-
   rightConnector : Path
     (connectedSumRightGluingPoint rightCell glue boundaryPoint : B) B.basepoint
-
   realization : EmbeddedCellConnectedSum leftCell rightCell glue ≃ₜ C
-
   realization_basepoint : realization
     (connectedSumNeckMidpoint leftCell.boundaryMap rightCell.boundaryMap glue boundaryPoint) =
       C.basepoint

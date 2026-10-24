@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -59,8 +60,7 @@ private theorem solution_metric_smooth_on_neckBuffer_deep_C12X {δ θ θS : ℝ}
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun s hs x hx v w => hEq s hs.2 x hx v w⟩
 
-set_option maxHeartbeats 400000 in
-theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
+theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (hle : first ≤ Fin.last H.eventCount) {Q : OrientedThreeStage.{u}} {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -121,7 +121,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
         Real.sqrt (normSq0S g x (a + 2) (cylinderTensorCovDeriv g (Zd b v) a x)) ≤ η) :
     ∃ N' : NormalizedNeck
       ((H.appendEvent E.incoming.lt E hinit).event (Fin.last H.eventCount)).terminal.metric δ k,
-      HEq N' N ∧ ∃ D : IncomingBackwardNeckDeep_C12X (H.appendEvent E.incoming.lt E hinit)
+      HEq N' N ∧ ∃ D : IncomingBackwardNeckDeep (H.appendEvent E.incoming.lt E hinit)
         (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹) θ,
         D.metric = S.base.metric := by
   let J := H.appendEvent E.incoming.lt E hinit
@@ -220,7 +220,9 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
             (castStageMap (hstage j).symm (baseChart j hfj)) x V)
           (mfderiv NeckCylinderModel ThreeModel
             (castStageMap (hstage j).symm (baseChart j hfj)) x W) := by
-    erw [htime, hnormalized v] at htlo hthi ⊢
+    have harg : J.time (Fin.last H.eventCount).succ + r ^ 2 * v = s + v / N.scale := by
+      rw [htime, hnormalized v]
+    rw [harg] at htlo hthi ⊢
     rw [hscale]
     refine (congrArg (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) =>
       g.inner x V W) (hmetric v hv)).trans ?_
@@ -250,7 +252,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
         (baseChart (Fin.last H.eventCount) hfj)
         (s + v / N.scale) x V W
       exact hm.trans (congrArg (N.scale * ·) hc.symm)
-  change ∃ D : IncomingBackwardNeckDeep_C12X J (Fin.last H.eventCount) N' r θ,
+  change ∃ D : IncomingBackwardNeckDeep J (Fin.last H.eventCount) N' r θ,
     D.metric = S.base.metric
   refine ⟨{
     radius_pos := Real.sqrt_pos.mpr hinvpos

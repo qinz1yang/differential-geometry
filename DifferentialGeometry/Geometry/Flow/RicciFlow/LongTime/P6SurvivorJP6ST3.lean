@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 
 set_option autoImplicit false
 
@@ -17,12 +20,12 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem image_old_subset_terminalRegularOpen_P6ST3 (E : MetricCutCapEvent P Q a s) :
+theorem image_old_subset_terminalRegularOpen (E : MetricCutCapEvent P Q a s) :
     Subtype.val '' E.old ⊆ (E.incoming.terminalRegularOpen : Set P.Carrier) := by
   rintro _ ⟨z, hz, rfl⟩
   exact E.oldTerminal_eq ⟨z, hz⟩ ▸ (E.oldTerminal ⟨z, hz⟩).property
 
-theorem exists_survivorJ_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier}
+theorem exists_survivorJ (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier}
     (hcross : E.RegularCrossing p q) :
     ∃ J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
       J.source = interior (Subtype.val '' E.old) ∧ J p = q ∧
@@ -62,7 +65,7 @@ theorem exists_survivorJ_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {
       rw [hsrc] at hxF
       exact hxF
     · intro hx
-      refine ⟨E.image_old_subset_terminalRegularOpen_P6ST3 (interior_subset hx), ?_⟩
+      refine ⟨E.image_old_subset_terminalRegularOpen (interior_subset hx), ?_⟩
       rw [hsrc]
       exact hx
   refine ⟨J, hJsrc, (happ p hp).trans hFp, ?_, ?_⟩
@@ -84,7 +87,7 @@ theorem exists_survivorJ_P6ST3 (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {
     rw [hd, happ x hx]
     exact hmetric ⟨x, hx'⟩ hxF v w
 
-theorem nonempty_footprintData_of_crossing_P6ST3 {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
+theorem nonempty_footprintData_of_crossing {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1)
     (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (hk : max 2 ⌈ηout⁻¹⌉₊ ≤ k)
     (hcross : E.RegularCrossing p q) (U : Opens P.Carrier) {K : Set P.Carrier}
@@ -96,12 +99,12 @@ theorem nonempty_footprintData_of_crossing_P6ST3 {E : MetricCutCapEvent P Q a s}
       riemannianClosedBallOf (I := I3) (E.incoming.flow.base.metric (v n)) p
         ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
           Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p)) ⊆ U) :
-    Nonempty (E.BufferedFootprintData_P6ST2 p q ηout C1 C2 m k) := by
-  obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ_P6ST3 hcross
+    Nonempty (E.BufferedFootprintData p q ηout C1 C2 m k) := by
+  obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ hcross
   have hKJ : K ⊆ J.source := hJsrc ▸ hKold
   have hKΩ : K ⊆ E.incoming.terminalRegularOpen :=
-    hKold.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen_P6ST3)
-  exact ⟨BufferedFootprintData_P6ST2.ofTerminal_P6ST3 hη hC1 hC2 hm0 hm1 hk hcross J hJ U hK
+    hKold.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen)
+  exact ⟨BufferedFootprintData.ofTerminal hη hC1 hC2 hm0 hm1 hk hcross J hJ U hK
     hUK hKJ hKΩ (fun x hx hxK => hiso x hx (hKJ hxK)) v hv hvt hQ hfoot⟩
 
 end MetricCutCapEvent

@@ -82,7 +82,7 @@ theorem curvatureAction0SAt_coordFrame_of_christoffelCurv
             coordComponent0SAt (I := I) alpha (Function.update ks q m)
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [rm13_eval_eq_christoffelCurvCoord
+  rw [eval_eq_christoffelCurvCoord
     (I := I) cov hcov Rm13 x0 (oneFormAtSlot0S (I := I) alpha slots q)
     hRm hcurv i j (ks q)]
   refine Finset.sum_congr rfl fun m _ => ?_
@@ -215,7 +215,7 @@ theorem one_form_third_comm_coord_of_christoffelCurv
   refine one_form_third_comm_of_coord_ijk (I := I) Rm13 alpha
     (coordinateFrameAtToBasis (I := I) x₀) nabla2Alpha ?_
   intro i k j
-  have hRmCoord := rm13_eval_eq_christoffelCurvCoord
+  have hRmCoord := eval_eq_christoffelCurvCoord
     (I := I) cov hcov Rm13 x₀ alpha hRm hcurv i k j
   have hcoord' := hcoord i k j
   simp only [coordinateFrameAt_toBasis_apply]

@@ -3,6 +3,7 @@ import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import Mathlib.Order.Interval.Set.IsoIoo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
 import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFibrationApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusParam
+import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+import DifferentialGeometry.Topology.Connected.FiniteCover
 
 set_option autoImplicit false
 
@@ -36,49 +38,58 @@ theorem exists_superlevel_halfCollar_owner {U : Set W.Carrier} {f : W.Carrier �
     rw [hval p hp.1]
     have h2 : 0 ≤ p.2 := hp.2
     nlinarith
-  have hNconn : IsPreconnected (S.collar '' N) := by
-    have hN : N = univ ×ˢ Ico (0 : ℝ) 1 := by
-      ext p
-      simp only [N, signedCollarSource, mem_ofPred_eq, Bool.false_eq_true, ite_false, mem_prod,
-        mem_univ, mem_Ico, true_and]
-      constructor
-      · rintro ⟨⟨-, h1⟩, h2⟩
-        exact ⟨h2, h1⟩
-      · rintro ⟨h1, h2⟩
-        exact ⟨⟨by linarith, h2⟩, h1⟩
-    have hpc : IsPreconnected N := by
-      rw [hN]
-      exact isPreconnected_univ.prod isPreconnected_Ico
-    exact hpc.image _ (S.collar.contMDiffOn_toFun.continuousOn.mono hNsrc)
-  let t₀ : Torus := (1, 1)
-  have h0N : ((t₀, 0) : Torus × ℝ) ∈ N := by
-    refine ⟨⟨by norm_num, by norm_num⟩, ?_⟩
-    change (0 : ℝ) ≤ 0
-    exact le_rfl
-  obtain ⟨k, hk⟩ := mem_iUnion.mp (hcov _ (hNU _ h0N) (hNf _ h0N))
+  have hN : N = univ ×ˢ Ico (0 : ℝ) 1 := by
+    ext p
+    simp only [N, signedCollarSource, mem_ofPred_eq, Bool.false_eq_true, ite_false, mem_prod,
+      mem_univ, mem_Ico, true_and]
+    constructor
+    · rintro ⟨⟨-, h1⟩, h2⟩
+      exact ⟨h2, h1⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨⟨by linarith, h2⟩, h1⟩
+  have hNconn : IsPreconnected N := by
+    rw [hN]
+    exact isPreconnected_univ.prod isPreconnected_Ico
+  let p₀ : N := ⟨((1, 1), 0), by
+    rw [hN]
+    exact ⟨mem_univ _, by norm_num⟩⟩
+  let _ : Nonempty N := ⟨p₀⟩
+  let _ : PreconnectedSpace N := Subtype.preconnectedSpace hNconn
+  obtain ⟨k₀, hk₀⟩ := mem_iUnion.mp (hcov _ (hNU p₀ p₀.2) (hNf p₀ p₀.2))
+  let _ : Nonempty (Fin m) := ⟨k₀⟩
+  let G : N → U := fun p => ⟨S.collar p, hNU p p.2⟩
+  have hG : Continuous G := by
+    apply Continuous.subtype_mk
+    have hcont : ContinuousOn S.collar N :=
+      S.collar.contMDiffOn_toFun.continuousOn.mono hNsrc
+    exact continuousOn_iff_continuous_domRestrict.mp hcont
+  let F : Fin m → Set U := fun k => Subtype.val ⁻¹' (range (Q k).map)
+  have hFclosed : ∀ k, IsClosed (F k) := by
+    intro k
+    exact (Q k).isClosed_range.preimage continuous_subtype_val
+  have hFdisj : Pairwise fun k k' => Disjoint (F k) (F k') := by
+    intro k k' hkk'
+    rw [Set.disjoint_left]
+    intro x hx hx'
+    exact (hdisj hkk').le_bot ⟨⟨hx, x.2⟩, ⟨hx', x.2⟩⟩
+  let C : Set U := (⋃ k, F k)ᶜ
+  have hcover : (⋃ k, F k) = Cᶜ := by ext x; simp [C]
+  have hSC : G '' (univ : Set N) ⊆ Cᶜ := by
+    rintro _ ⟨p, -, rfl⟩
+    rw [← hcover]
+    obtain ⟨k, hk⟩ := mem_iUnion.mp (hcov _ (hNU p p.2) (hNf p p.2))
+    exact mem_iUnion.mpr ⟨k, hk⟩
+  obtain ⟨k, hk⟩ := IsPreconnected.subset_of_finite_disjoint_closed_cover hFclosed hFdisj
+    hcover (isPreconnected_univ.image G hG.continuousOn) ⟨G p₀, ⟨p₀, mem_univ _, rfl⟩⟩ hSC
   refine ⟨k, ?_⟩
   have hsubk : S.collar '' N ⊆ range (Q k).map := by
-    let t' : Set W.Carrier := ⋃ k' ∈ ({k}ᶜ : Set (Fin m)), range (Q k').map
-    have hclosed : ∀ k', IsClosed (range (Q k').map) := fun k' => (Q k').isClosed_range
-    have ht' : IsClosed t' := (Set.toFinite _).isClosed_biUnion fun k' _ => hclosed k'
-    have hsub' : S.collar '' N ⊆ range (Q k).map ∪ t' := by
-      rintro _ ⟨p', hp', rfl⟩
-      obtain ⟨k', hk'⟩ := mem_iUnion.mp (hcov _ (hNU p' hp') (hNf p' hp'))
-      by_cases hkk : k' = k
-      · exact Or.inl (hkk ▸ hk')
-      · exact Or.inr (mem_biUnion (show k' ∈ ({k}ᶜ : Set (Fin m)) from hkk) hk')
-    intro y hy
-    by_contra hnot
-    obtain ⟨z, hzN, hzk, hzt⟩ := isPreconnected_closed_iff.mp hNconn _ _ (hclosed k) ht' hsub'
-      ⟨_, ⟨_, h0N, rfl⟩, hk⟩ ⟨y, hy, (hsub' hy).resolve_left hnot⟩
-    obtain ⟨k', hk', hzk'⟩ := mem_iUnion₂.mp hzt
-    obtain ⟨p, hp, rfl⟩ := hzN
-    exact (hdisj (show k ≠ k' from fun h => hk' (h ▸ rfl))).le_bot
-      ⟨⟨hzk, hNU p hp⟩, ⟨hzk', hNU p hp⟩⟩
+    rintro _ ⟨p, hp, rfl⟩
+    exact hk ⟨⟨p, hp⟩, mem_univ _, rfl⟩
   ext y
   constructor
   · rintro ⟨hyQ, hyT⟩
-    have hsrc : S.collar.invFun y ∈ signedCollarSource := S.source_eq ▸ S.collar.map_target' hyT
+    have hsrc : S.collar.invFun y ∈ signedCollarSource :=
+      S.source_eq ▸ S.collar.map_target' hyT
     refine ⟨S.collar.invFun y, ⟨hsrc, ?_⟩, S.collar.right_inv' hyT⟩
     have hf := hsub k y hyQ (hSU hyT)
     have hv := hval _ hsrc
@@ -116,19 +127,14 @@ theorem exists_disjoint_nhds_levelTorus :
     ∃ N : ConnectedComponents R.BaseLevel → Set W.Carrier, (∀ c, IsOpen (N c)) ∧
       (∀ c, R.levelTorus c ⊆ N c) ∧ Pairwise fun c c' => Disjoint (N c) (N c') := by
   classical
-  have hsep : ∀ c c' : ConnectedComponents R.BaseLevel, c ≠ c' →
-      SeparatedNhds (R.levelTorus c) (R.levelTorus c') := fun c c' h =>
-    SeparatedNhds.of_isCompact_isCompact (R.isCompact_levelTorus c) (R.isCompact_levelTorus c')
-      (R.pairwise_disjoint_levelTorus h)
-  choose A B hA hB hcA hcB hAB using hsep
-  refine ⟨fun c => (⋂ (d : ConnectedComponents R.BaseLevel) (h : c ≠ d), A c d h) ∩
-      ⋂ (d : ConnectedComponents R.BaseLevel) (h : d ≠ c), B d c h, fun c => ?_, fun c => ?_,
-      fun c c' hcc' => ?_⟩
-  · exact (isOpen_iInter_of_finite fun d => isOpen_iInter_of_finite fun h => hA c d h).inter
-      (isOpen_iInter_of_finite fun d => isOpen_iInter_of_finite fun h => hB d c h)
-  · exact subset_inter (subset_iInter₂ fun d h => hcA c d h) (subset_iInter₂ fun d h => hcB d c h)
-  · exact (hAB c c' hcc').mono (inter_subset_left.trans (iInter₂_subset c' hcc'))
-      (inter_subset_right.trans (iInter₂_subset c hcc'))
+  let K : ConnectedComponents R.BaseLevel → Set W.Carrier := fun c => R.levelTorus c
+  have hK : ∀ c, IsCompact (K c) := fun c => R.isCompact_levelTorus c
+  have hd : Pairwise fun c c' => Disjoint (K c) (K c') :=
+    fun c c' h => R.pairwise_disjoint_levelTorus h
+  obtain ⟨N, hNo, hKN, hNd⟩ :=
+    DifferentialGeometry.Topology.Compactness.exists_open_supersets_preserving_disjointness
+      K hK (fun c c' => c ≠ c') (fun c c' h => hd h)
+  exact ⟨N, hNo, hKN, hNd⟩
 
 theorem exists_levelTorus_seams (V : Set W.Carrier) (hV : IsOpen V) (hZV : R.roundedLevel ⊆ V) :
     ∃ (δ : ConnectedComponents R.BaseLevel → ℝ) (S : ConnectedComponents R.BaseLevel → TorusSeam W),
@@ -150,30 +156,21 @@ theorem exists_levelTorus_subset_range_roundedRegionPiece (c : ConnectedComponen
   have hxr : x ∈ ⋃ j, range (R.roundedRegionPiece j).map := by
     rw [R.iUnion_range_roundedRegionPiece]
     exact R.roundedLevel_subset_rounded (R.levelTorus_subset_roundedLevel c hx)
-  obtain ⟨j, hj⟩ := mem_iUnion.mp hxr
-  refine ⟨j, ?_⟩
-  let t' : Set W.Carrier := ⋃ j' ∈ ({j}ᶜ : Set (ConnectedComponents R.roundedBase)),
-    range (R.roundedRegionPiece j').map
-  have hclosed : ∀ j', IsClosed (range (R.roundedRegionPiece j').map) := fun j' =>
-    (R.roundedRegionPiece j').isClosed_range
-  have ht' : IsClosed t' := (Set.toFinite _).isClosed_biUnion fun j' _ => hclosed j'
-  have hsub : R.levelTorus c ⊆ range (R.roundedRegionPiece j).map ∪ t' := by
+  obtain ⟨j₀, hj₀⟩ := mem_iUnion.mp hxr
+  let _ : Nonempty (ConnectedComponents R.roundedBase) := ⟨j₀⟩
+  let F : ConnectedComponents R.roundedBase → Set W.Carrier :=
+    fun j => range (R.roundedRegionPiece j).map
+  let C : Set W.Carrier := (⋃ j, F j)ᶜ
+  have hclosed : ∀ j, IsClosed (F j) := fun j => (R.roundedRegionPiece j).isClosed_range
+  have hdisj : Pairwise fun j j' => Disjoint (F j) (F j') :=
+    fun j j' h => R.pairwise_disjoint_range_roundedRegionPiece h
+  have hcover : (⋃ j, F j) = Cᶜ := by ext x; simp [C]
+  have hSC : R.levelTorus c ⊆ Cᶜ := by
     intro y hy
-    have hyr : y ∈ ⋃ j, range (R.roundedRegionPiece j).map := by
-      rw [R.iUnion_range_roundedRegionPiece]
-      exact R.roundedLevel_subset_rounded (R.levelTorus_subset_roundedLevel c hy)
-    obtain ⟨j', hj'⟩ := mem_iUnion.mp hyr
-    by_cases hjj : j' = j
-    · exact Or.inl (hjj ▸ hj')
-    · exact Or.inr (mem_biUnion (show j' ∈ ({j}ᶜ : Set (ConnectedComponents R.roundedBase)) from hjj)
-        hj')
-  intro y hy
-  by_contra hnot
-  obtain ⟨z, -, hzj, hzt⟩ := isPreconnected_closed_iff.mp (R.isConnected_levelTorus c).isPreconnected
-    _ _ (hclosed j) ht' hsub ⟨x, hx, hj⟩ ⟨y, hy, (hsub hy).resolve_left hnot⟩
-  obtain ⟨j', hj', hzj'⟩ := mem_iUnion₂.mp hzt
-  exact (R.pairwise_disjoint_range_roundedRegionPiece (show j ≠ j' from fun h => hj' (h ▸ rfl))).le_bot
-    ⟨hzj, hzj'⟩
+    rw [← hcover, R.iUnion_range_roundedRegionPiece]
+    exact R.roundedLevel_subset_rounded (R.levelTorus_subset_roundedLevel c hy)
+  exact IsPreconnected.subset_of_finite_disjoint_closed_cover hclosed hdisj hcover
+    (R.isConnected_levelTorus c).isPreconnected (R.isConnected_levelTorus c).nonempty hSC
 
 theorem exists_negative_halfCollar (S : TorusSeam W) {δ : ℝ} (hδ : 0 < δ)
     (hSd : S.collar.target ⊆ R.domain)

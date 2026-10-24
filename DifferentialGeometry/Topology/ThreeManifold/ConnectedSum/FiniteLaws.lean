@@ -45,9 +45,9 @@ theorem orientedBallChartTransport_of_ballChartTransport
       = mfderiv (𝓡 3) (𝓡 3) (fun x : E3 => c'.toBallChart.chart x) 0 := by
     rw [← hchain, Filter.EventuallyEq.mfderiv_eq hEq]
     rfl
-  have h3 : (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv.trans
+  have h3 : (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv.trans
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      = (OrientationAssembly.chartTangentEquiv c' h0c').toLinearEquiv := by
+      = (SeamOrientation.chartTangentEquiv c' h0c').toLinearEquiv := by
     refine LinearEquiv.ext fun v => ?_
     simp only [LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
     exact DFunLike.congr_fun hkey v
@@ -55,13 +55,13 @@ theorem orientedBallChartTransport_of_ballChartTransport
   refine Diffeomorph.preservesOrientation_of_eq_at Φ M.orientation M'.orientation
     (c.toBallChart.chart 0) ?_
   rw [hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
-  erw [OrientationAssembly.orientation_eq_map_chartTangentEquiv c h0c,
-    OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv
+  erw [ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c h0c,
+    ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+      (SeamOrientation.chartTangentEquiv c h0c).toLinearEquiv
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      (OrientationAssembly.stdOrientation 0),
+      (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation 0),
     h3]
-  exact (OrientationAssembly.orientation_eq_map_chartTangentEquiv c' h0c').symm
+  exact (ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' h0c').symm
 
 theorem selfTransport_of_connectedBallChartTransport (h : connectedBallChartTransport.{u}) :
     SelfTransport.{u} :=
@@ -210,7 +210,6 @@ theorem finiteConnectedSum_opposite_of_binaryConnectedSumLaws (h : binaryConnect
   finiteConnectedSum_opposite_of_connectedSumLaws
     (connectedSumLaws_of_binaryConnectedSumLaws h) hopp
     standardThreeSphereLift_orientationReversing_diffeomorph L
-
 
 theorem finiteConnectedSum_laws_of_unit_assoc_comm_transport (hunit : sphereUnitLaws.{u})
     (hcomm : connectedSumCommutative.{u}) (hassoc : connectedSumAssociative.{u})

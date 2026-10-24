@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
 import DifferentialGeometry.Geometry.Collapse.LocalVolumePackets
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -69,7 +70,7 @@ theorem packet_distance_coordinates_volume_lower
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (hdim : Module.finrank ℝ E = 3)
     {Ω V : Set M} {a b : Fin 3 → M} {q : M} {a₀ A δ r : ℝ}
-    (hpacket : PairedComparisonPacket δ V a b) (hcomp : fourPointComparison 1 Ω)
+    (hpacket : PairedAngleComparison δ V a b) (hcomp : fourPointComparison 1 Ω)
     (hV : V ⊆ Ω) (hanchors : range a ∪ range b ⊆ Ω)
     (ha₀ : 0 < a₀) (hδ : 0 < δ) (hδm : δ ≤ 1 / 300) (hr : 0 < r)
     (hbuffer : ball q (2 * r) ⊆ V)

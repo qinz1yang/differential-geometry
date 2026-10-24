@@ -5,7 +5,7 @@ section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped Manifold ContDiff
 open CheegerGromovCompactness
 
@@ -100,11 +100,11 @@ theorem IntrinsicBallChart.metric_limit_eq_pullbackForm_of_near_centers
     have hcr : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
         (Metric.ball 0 (ρ / 2))
         (fun k => intrinsicFrameMetric (I := I) (g k) (hEnorm k) (p k)) gc :=
-      fun A hA hsub => hc A hA (hsub.trans (Metric.ball_subset_ball hhalf))
+      fun A hA hsub => hc A hA (hsub.trans (_root_.Metric.ball_subset_ball hhalf))
     apply hcr.congr Metric.isOpen_ball _ (fun _ _ => rfl)
     intro k x hx
     exact ((c k).metric_eq_intrinsicFrameMetric (g k) (hEnorm k) (p k) hρ
-      (Metric.ball_subset_ball hhalf hx))
+      (_root_.Metric.ball_subset_ball hhalf hx))
   have hd' : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
       (Metric.ball 0 ρ) (fun k => (dn k).metric (g k)) gd := by
     apply hd.congr Metric.isOpen_ball _ (fun _ _ => rfl)
@@ -139,7 +139,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

@@ -5,6 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointNeckArmFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -132,7 +136,6 @@ theorem terminal_compactnessInput_of_terminalLimitFrontier {kappa sigma : ℝ} {
   obtain ⟨C, hC⟩ := hscalar' eps heps (hle.trans (min_le_right e₁ e₂)) X hb hd P hcanon hconn
     hcap hpre hcd hnested hor hnc
   exact ⟨P, hcanon, hconn, hcap, hpre, hcd, hnested, hor, ⟨C, hC⟩, hnc⟩
-
 
 def TerminalLimitSourceData (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

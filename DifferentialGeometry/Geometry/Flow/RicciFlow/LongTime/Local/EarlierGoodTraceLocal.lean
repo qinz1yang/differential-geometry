@@ -17,7 +17,7 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
-theorem hasSpatialCanonicalTimeControl_on_window_traces_P6N
+theorem hasSpatialCanonicalTimeControl_on_window_traces
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
@@ -61,7 +61,7 @@ theorem hasSpatialCanonicalTimeControl_on_window_traces_P6N
     sub_le_sub_left (div_le_div_of_nonneg_right hθ hQ.le) _
   exact hgood v hav hvs (hLθ.trans hθv) _ (hdist x hx v hav hvs hθv tr) hR
 
-theorem derivative_footprint_on_window_traces_P6N
+theorem derivative_footprint_on_window_traces
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {s : Icc (0 : ℝ) H.horizon}
     (y : (H.stageAt s).Carrier) {Q θ Rad : ℝ}
     (hgoodW : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
@@ -83,7 +83,7 @@ theorem derivative_footprint_on_window_traces_P6N
             (tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvs)) ^ 2 :=
   fun x hx v hvs hθv tr hage htop hR => (hgoodW x hx v hvs hθv tr hR.le).2 hage htop
 
-theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_P6N
+theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
@@ -116,7 +116,7 @@ theorem hasSpatialCanonicalTimeControl_at_terminal_of_selection_P6N
       (div_le_div_of_nonneg_right hRad (Real.sqrt_nonneg Q)))
   exact (riemannianEDistOf_triangle _ _ y x).trans (add_le_add le_rfl hyx)
 
-theorem scalar_gradient_at_terminal_of_good_P6N
+theorem scalar_gradient_at_terminal_of_good
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {s : Icc (0 : ℝ) H.horizon} {x : (H.stageAt s).Carrier}
     (hx : H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' s x)
     (w : TangentSpace ThreeModel x) :
@@ -128,7 +128,7 @@ theorem scalar_gradient_at_terminal_of_good_P6N
   obtain ⟨⟨W, -⟩, -⟩ := hx
   exact W.gradient w
 
-theorem eventually_window_scale_le_P6N {L : ℕ → ℝ} (hL : Tendsto L atTop atTop) (θ Rad : ℝ) :
+theorem eventually_window_scale_le {L : ℕ → ℝ} (hL : Tendsto L atTop atTop) (θ Rad : ℝ) :
     ∀ᶠ n in atTop, θ ≤ L n ^ 2 ∧ Rad ≤ L n := by
   filter_upwards [hL.eventually_ge_atTop (max (max θ Rad) 1)] with n hn
   have h1 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hn

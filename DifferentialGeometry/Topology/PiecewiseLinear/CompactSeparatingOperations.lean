@@ -14,33 +14,33 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
   {H : Finset E3 → Set E3}
-  {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
 theorem exists_admissible_operation_of_separating_trace
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJcomp : J ∈ section34CompactTraceComponents
       (section34CompactVertexBallImage src f₁) fblBd s)
     (hsep : ¬ IsPreconnected
       (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J)) :
-    ∃ t : Section34CompactSimplexIndex K 3,
-      Section34CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
+    ∃ t : CompactSimplexIndex K 3,
+      CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
         (section34CompactSplitDiskImage src f₁) fbl fblBd t ∨
-      Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
         (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
         (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
   classical
-  by_cases hcomp : ∃ t, Section34CompactCompression K K'
+  by_cases hcomp : ∃ t, CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁) fbl fblBd t
   · obtain ⟨t, ht⟩ := hcomp
     exact ⟨t, Or.inl ht⟩
-  have hnc : ∀ t, ¬ Section34CompactCompression K K'
+  have hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t :=
     fun t ht => hcomp ⟨t, ht⟩
@@ -64,19 +64,19 @@ theorem exists_admissible_operation_of_separating_trace
     (fun x hx => (hJT (hBJ hx)).1) hBS hends hmeet
   exact ⟨t, Or.inr ht⟩
 
-theorem Section34CompactFaceBallInvariants.trace_circle_nonseparating_of_no_operation
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJcomp : J ∈ section34CompactTraceComponents
       (section34CompactVertexBallImage src f₁) fblBd s) :
     IsPreconnected

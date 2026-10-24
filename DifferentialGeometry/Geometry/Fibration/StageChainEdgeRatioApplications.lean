@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
+theorem eventually_edge_piece_compact_and_witnessed {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -43,10 +43,10 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
-        ∀ P : LocalChartPacketsC14Z (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+          (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
           (M₂ : Set (Y i)), IsClosed M₂ →
           (∀ q ∈ M₂, ∀ z (hz : z ∈ P.zero.centres), 38 / 100 * (P.zero.zero z hz).radius ≤
             dist q z) →
@@ -54,7 +54,7 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
           M₂ ∩ ({x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
-                Ĉ.toChain.finalBase_BAS 1 ∧
+                Ĉ.toChain.finalBase 1 ∧
               ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
                 9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : CGPTag
                     P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
@@ -110,8 +110,8 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
                   P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
   have hΔ2 : 2 ≤ Δ := (by norm_num : (2 : ℝ) ≤ 100).trans hΔ
-  obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, ht1⟩ := eventually_fdc01_exact_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
-  obtain ⟨Lc', η₀', hLc', hη₀', w₂, hw₂, ht2⟩ := eventually_fdc02_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, ht1⟩ := eventually_replacementEdgeMarker hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc', η₀', hLc', hη₀', w₂, hw₂, ht2⟩ := eventually_fdc02 hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨max Lc Lc', min η₀ η₀', lt_max_of_lt_left hLc, lt_min hη₀ hη₀', min w₁ w₂,
     lt_min hw₁ hw₂, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
@@ -128,7 +128,7 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
   have hL2 : Lc' ≤ Lmax := le_trans (le_max_right _ _) hLmax
   have h2 := hn2 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη2 hs hβ12 hL2 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
-  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed_FDC hΔ2 M₂
+  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed hΔ2 M₂
     (fun x hxM hxV i hxi hηx htx => ?_), h2.1, h2.2.2⟩
   have hrep := hn1 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM
     hβ3 hβ2 hb hbη1 hs hβ11 hL1 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ i.1

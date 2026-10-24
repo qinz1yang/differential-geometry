@@ -18,12 +18,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem riemannianEDistOf_isometry_O26 (H H' : FiniteVolumeHyperbolicModel.{u})
+theorem riemannianEDistOf_isometry (H H' : FiniteVolumeHyperbolicModel.{u})
     (e : H.Carrier ≃ H'.Carrier) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e)
     (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm)
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p) (p q : H.Carrier) :
     riemannianEDistOf H'.metric (e p) (e q) = riemannianEDistOf H.metric p q := by
-  set Φ := isoDiffeo_O19 e he he'
+  set Φ := isoDiffeo e he he'
   have hinner : ∀ (x : H.Carrier) (v w : TangentSpace (𝓡 3) x),
       (Diffeomorph.pullbackMetricCross H'.metric Φ).inner x v w = H.metric.inner x v w := by
     intro x v w
@@ -38,7 +38,7 @@ theorem riemannianEDistOf_isometry_O26 (H H' : FiniteVolumeHyperbolicModel.{u})
     simp only [hinner]
   exact h1.symm.trans h2
 
-theorem hps02_Ck_isometry_O26
+theorem exists_isometric_equivalence_close_on_compact
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -48,14 +48,14 @@ theorem hps02_Ck_isometry_O26
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr_O19 H H'.metric 1 f k p < ξ / 3) →
+            ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η)
     (hHPS01 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-      (A : CkAtlas_S15 (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
+      (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
       ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
       ∃ R θ δ : ℝ, 0 < R ∧ 0 < θ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
         O ⊆ riemannianBallOf H.metric o R ∧
@@ -66,17 +66,17 @@ theorem hps02_Ck_isometry_O26
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            ckErr_O19 H H'.metric 1 f j p < δ) →
+            ckErr H H'.metric 1 f j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε (fun p => e.symm (f p)) ∧
+          CkCloseInAtlas A D2 k ε (fun p => e.symm (f p)) ∧
           e '' O ⊆ f '' (U : Set H.Carrier) ∧
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn f U (e p)) O ∧
           (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn f U (e p)) <
             ENNReal.ofReal ρ) ∧
-          CkCloseInAtlas_CX3 A D2 k ε (fun p => Function.invFunOn f U (e p))) :
-    ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (A : CkAtlas_S15 (𝓡 3) H.Carrier)
+          CkCloseInAtlas A D2 k ε (fun p => Function.invFunOn f U (e p))) :
+    ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (A : CkAtlas (𝓡 3) H.Carrier)
       (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover → ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
       ∃ δ₀ R : ℝ, 0 < δ₀ ∧ 0 < R ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
         O ⊆ riemannianBallOf H.metric o R ∧
@@ -87,18 +87,18 @@ theorem hps02_Ck_isometry_O26
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            ckErr_O19 H H'.metric 1 f j p < δ₀) →
+            ckErr H H'.metric 1 f j p < δ₀) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => e.symm (f p)) O ∧
             (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
-            CkCloseInAtlas_CX3 A D2 k ε (fun p => e.symm (f p)) ∧
+            CkCloseInAtlas A D2 k ε (fun p => e.symm (f p)) ∧
             e '' O ⊆ f '' (U : Set H.Carrier) ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn f U (e p)) O ∧
             (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn f U (e p)) <
               ENNReal.ofReal ρ) ∧
-            CkCloseInAtlas_CX3 A D2 k ε (fun p => Function.invFunOn f U (e p)) := by
+            CkCloseInAtlas A D2 k ε (fun p => Function.invFunOn f U (e p)) := by
   intro H o A D2 hD2 hD2A k ρ ε hρ hε
   obtain ⟨R, θ, δ, hR, hθ, hδ, m, O, hO, hD2O, hOR, hP⟩ :=
     hHPS01 H o A D2 hD2 hD2A k ρ ε hρ hε
@@ -112,7 +112,7 @@ theorem hps02_Ck_isometry_O26
   intro H' Tr Tr' hcount U f hU hf hemb herr
   have hcb : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆
       riemannianBallOf H.metric o (2 * max R ξ⁻¹) :=
-    closedBall_subset_ball_O19 H o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
+    closedBall_subset_ball H o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
   obtain ⟨e, he, he', hiso, hclose⟩ := hG H' Tr Tr' hcount U f (hcb.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_right _ _)) p (hcb hp)).trans_le
       (min_le_right _ _))
@@ -123,7 +123,7 @@ theorem hps02_Ck_isometry_O26
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP H' e he he' hiso U f (hball2.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_left _ _)) p (hball2 hp)).trans_le
       (min_le_left _ _))
-    (fun p hp => (hclose p (ball_subset_closedBall_O19 H o hRη hp)).trans_le
+    (fun p hp => (hclose p (ball_subset_closedBall H o hRη hp)).trans_le
       (ENNReal.ofReal_le_ofReal (min_le_left _ _)))
   have hOU : O ⊆ (U : Set H.Carrier) :=
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))

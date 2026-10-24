@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNCB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresV4_S59
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_late_cut_family_of_cores_v5_S69 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_lateCutFamily_of_bufferedCores {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -28,6 +29,6 @@ theorem exists_late_cut_family_of_cores_v5_S69 {P : OrientedThreeStage.{u}} {g :
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) :
     Nonempty (LateCutFamily F K slices) :=
   exists_late_cut_family_of_cores_v4_S59 F K hK δ hadm hdec slices htimes hnonempty B base
-    (hNCB_S69 slices htimes B base)
+    (hNCB slices htimes B base)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -132,7 +132,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     simpa only [norm_tangent_eq_sqrt_gInner hEnorm] using hgrad j x (hball x hx) v hv
   have hdir (j : Fin 2) (x : M) (hx : x ∈ Metric.ball o b) :
       ∃ v, v ∈ minimizingDirectionsTo g hEnorm {A j} x := by
-    have hx4 := Metric.ball_subset_ball hbρ.le hx
+    have hx4 := _root_.Metric.ball_subset_ball hbρ.le hx
     have hpos : 0 < dist x (A j) := dist_pos.mpr (by
       intro heq
       exact haway j (heq ▸ hx4))
@@ -161,7 +161,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
   · intro j x hx z hz hxz W hW hWz
     have hx301 := hx
     obtain ⟨v, hv⟩ := hdir j x hx
-    have ht := (hper j).2.2 x (Metric.ball_subset_ball hbρ.le hx) z hz
+    have ht := (hper j).2.2 x (_root_.Metric.ball_subset_ball hbρ.le hx) z hz
       hxz v W hv.1 hW
       (by simpa only [Metric.infDist_singleton, mem_singleton_iff] using hv.2) hWz
     have hg := inner_gradFun g (f j) x W
@@ -183,7 +183,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
       rw [hvnorm] at hh
       linarith [hnear j]
     have hmixed : |g.inner x (v 0) (v 1)| ≤ τ :=
-      (hgram x (Metric.ball_subset_ball hbρ.le hx) (v 0) (v 1)
+      (hgram x (_root_.Metric.ball_subset_ball hbρ.le hx) (v 0) (v 1)
         (hv 0).1 (hv 1).1
         (by simpa only [Metric.infDist_singleton, mem_singleton_iff] using (hv 0).2)
         (by simpa only [Metric.infDist_singleton, mem_singleton_iff] using (hv 1).2)).le

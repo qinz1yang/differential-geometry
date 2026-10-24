@@ -2,7 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalAlternatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
 import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
-import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialMinimizer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

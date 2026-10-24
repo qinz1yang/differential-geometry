@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarTimeComparison
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ private local instance instIsManifoldOneCXSP (P : OrientedThreeStage.{u}) :
     IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem scalar_le_eight_mul_on_window_ball_CXSP
+theorem scalar_le_eight_mul_on_window_ball
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Ctime Cgrad : ℝ≥0} {q M v t ℓ : ℝ} (x : P.Carrier)
     (hav : a ≤ v) (hvt : v ≤ t) (hts : t < s)
@@ -35,12 +36,12 @@ theorem scalar_le_eight_mul_on_window_ball_CXSP
     (hspace : (Cgrad : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4) :
     ∀ w ∈ Ioo v t, ∀ z ∈ riemannianClosedBallOf (G.flow.base.metric w) x ℓ,
       G.flow.scalar w z ≤ 8 * M := by
-  have hcenter := G.scalar_le_two_mul_on_window_CXSP x hav hvt hts hderiv
+  have hcenter := G.scalar_le_two_mul_on_window x hav hvt hts hderiv
     hM hqM hscalar htime
   intro w hw z hz
   have hmax : max (G.flow.scalar w x) (2 * M) = 2 * M :=
     max_eq_right (hcenter w ⟨hw.1.le, hw.2.le⟩)
-  have hbound := scalar_le_four_mul_max_of_ball_gradient_CXSP G.flow
+  have hbound := scalar_le_four_mul_max_of_ball_gradient G.flow
     (qcan := 2 * M) (t := w) (x := x) (y := z)
     (fun y hy hR ξ => hgrad w hw y hy (by linarith only [hqM, hM, hR]) ξ)
     hℓ (by rw [hmax]; exact mul_pos two_pos hM) (by simpa only [hmax] using hspace) hz

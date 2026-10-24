@@ -1,5 +1,18 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformLifetime
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Distance
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 
 set_option autoImplicit false
 noncomputable section
@@ -52,7 +65,7 @@ theorem StandardSolution.exists_ball_placement {Θ : ℝ} (hΘ : Θ < 1) :
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨Λ, hΛ, hcmp⟩ := uniformStandardLifetime_metricComparison Θp hΘp0 hlt
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
@@ -92,7 +105,7 @@ theorem StandardSolution.exists_window_ball_placement {Θ : ℝ} (hΘ : Θ < 1) 
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨Λ, hΛ, hcmp⟩ := uniformStandardLifetime_metricComparison Θp hΘp0 hlt
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ

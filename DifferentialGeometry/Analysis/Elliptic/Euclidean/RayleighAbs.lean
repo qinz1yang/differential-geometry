@@ -15,15 +15,15 @@ open DifferentialGeometry.Analysis.Sobolev.Euclidean
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
-theorem posPart_h01_EG {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) {u : V → ℝ}
+theorem posPart_h01 {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) {u : V → ℝ}
     (hu0 : MemW01p 2 u Ω) :
     MemW01p 2 (fun x => max (u x) 0) Ω ∧
       ∃ hp : MemW1pWitness 2 (fun x => max (u x) 0) Ω,
-        ∀ x, hp.weakGrad x = if 0 < u x then (h01Wit_EG hu0).weakGrad x else 0 := by
+        ∀ x, hp.weakGrad x = if 0 < u x then (h01Wit hu0).weakGrad x else 0 := by
   have : IsFiniteMeasure (volume.restrict Ω) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hΩb.measure_lt_top⟩
   obtain ⟨φ, hφs, hφc, hφΩ, hφf, hφg⟩ := Classical.choose_spec hu0.2
-  let hw : MemW1pWitness 2 u Ω := h01Wit_EG hu0
+  let hw : MemW1pWitness 2 u Ω := h01Wit hu0
   let htw (n : ℕ) := smoothTestWitness hΩ (⟨hφs n, hφc n, hφΩ n⟩ : IsSmoothTestOn Ω (φ n))
   let hpw (n : ℕ) := (htw n).posPart hΩ ⟨fun _ => φ n,
     fun _ => (hφs n).of_le (by norm_cast), fun _ => hφc n,
@@ -80,13 +80,13 @@ theorem posPart_h01_EG {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounde
   intro x
   rfl
 
-theorem exists_abs_h01_EG {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) {u : V → ℝ}
+theorem exists_abs_h01 {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) {u : V → ℝ}
     (hu0 : MemW01p 2 u Ω) (hu : MemW1pWitness 2 u Ω) :
     MemW01p 2 (fun x => |u x|) Ω ∧ ∃ ha : MemW1pWitness 2 (fun x => |u x|) Ω,
       (∫ x in Ω, ‖ha.weakGrad x‖ ^ 2) = ∫ x in Ω, ‖hu.weakGrad x‖ ^ 2 := by
-  obtain ⟨hp0₁, hp₁, hg₁⟩ := posPart_h01_EG hΩ hΩb hu0
+  obtain ⟨hp0₁, hp₁, hg₁⟩ := posPart_h01 hΩ hΩb hu0
   have hu0' : MemW01p 2 (fun x => (-1 : ℝ) * u x) Ω := hu0.smul (-1)
-  obtain ⟨hp0₂, hp₂, hg₂⟩ := posPart_h01_EG hΩ hΩb hu0'
+  obtain ⟨hp0₂, hp₂, hg₂⟩ := posPart_h01 hΩ hΩb hu0'
   have e : (fun x => |u x|) = fun x => max (u x) 0 + max ((-1 : ℝ) * u x) 0 := by
     ext x
     rcases le_total 0 (u x) with h | h
@@ -94,24 +94,24 @@ theorem exists_abs_h01_EG {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBou
     · simp [abs_of_nonpos h, h]
   rw [e]
   refine ⟨hp0₁.add hp0₂, hp₁.add hp₂, ?_⟩
-  rw [dir_congr_EG hΩ hu (h01Wit_EG hu0)]
+  rw [dir_congr hΩ hu (h01Wit hu0)]
   apply integral_congr_ae
-  have hneg := MemW1pWitness.ae_eq hΩ (h01Wit_EG hu0') ((h01Wit_EG hu0).smul (-1))
-  have hz := (h01Wit_EG hu0).weakGrad_ae_eq_zero_on_zeroSet hΩ
+  have hneg := MemW1pWitness.ae_eq hΩ (h01Wit hu0') ((h01Wit hu0).smul (-1))
+  have hz := (h01Wit hu0).weakGrad_ae_eq_zero_on_zeroSet hΩ
   filter_upwards [hneg, ae_all_iff.mpr hz] with x hx hz'
-  change ‖hp₁.weakGrad x + hp₂.weakGrad x‖ ^ 2 = ‖(h01Wit_EG hu0).weakGrad x‖ ^ 2
+  change ‖hp₁.weakGrad x + hp₂.weakGrad x‖ ^ 2 = ‖(h01Wit hu0).weakGrad x‖ ^ 2
   rw [hg₁ x, hg₂ x]
   rcases lt_trichotomy (u x) 0 with h | h | h
   · have h1 : ¬ 0 < u x := not_lt.mpr h.le
     have h2 : 0 < (-1 : ℝ) * u x := by linarith
     simp only [h1, h2, ↓reduceIte, zero_add]
     rw [hx]
-    change ‖(-1 : ℝ) • (h01Wit_EG hu0).weakGrad x‖ ^ 2 = _
+    change ‖(-1 : ℝ) • (h01Wit hu0).weakGrad x‖ ^ 2 = _
     rw [norm_smul]
     simp
   · have h1 : ¬ 0 < u x := by rw [h]; exact lt_irrefl _
     have h2 : ¬ 0 < (-1 : ℝ) * u x := by rw [h]; simp
-    have hg0 : (h01Wit_EG hu0).weakGrad x = 0 := by
+    have hg0 : (h01Wit hu0).weakGrad x = 0 := by
       ext i
       simpa using hz' i h
     simp only [h1, h2, ↓reduceIte, hg0]

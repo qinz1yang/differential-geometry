@@ -7,7 +7,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem seed_window_scale_of_constants_CXSP
+theorem seed_window_scale_of_constants
     {H M Δ γ k lam delta : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hlam : 0 < lam) (hdelta : 0 < delta)
     (hJ : 2 * Real.sqrt 3 * (4 * M + max (8 * M) (2 * Real.exp 4)) ≤ k)
@@ -36,7 +36,7 @@ theorem seed_window_scale_of_constants_CXSP
   have hell : 0 < ell := div_pos hlam hsQ
   have htau : 0 < tau := div_pos hdelta hQ
   have hrootSq : (Real.sqrt Q) ^ 2 = Q := Real.sq_sqrt hQ.le
-  have hroot : Real.sqrt Q = Real.sqrt H / r := sqrt_seed_scale_CXSP hH0 hr
+  have hroot : Real.sqrt Q = Real.sqrt H / r := sqrt_seed_scale hH0 hr
   have hrRoot : r * Real.sqrt Q = Real.sqrt H := by
     rw [hroot, mul_comm]
     exact div_mul_cancel₀ _ hr.ne'
@@ -112,7 +112,7 @@ theorem seed_window_scale_of_constants_CXSP
           _ = (Δ * r * ell) * (Real.sqrt Q) ^ 2 := by ring
           _ = (Δ * r * ell) * Q := by rw [hrootSq]
 
-theorem exists_seed_window_scale_CXSP
+theorem exists_seed_window_scale
     {H M Δ γ : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
     (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
     ∃ k lam delta : ℝ, 0 < k ∧ 0 < lam ∧ 0 < delta ∧
@@ -129,9 +129,9 @@ theorem exists_seed_window_scale_CXSP
           (2 * Real.sqrt 3 * (4 * M + max (8 * M) (2 * Real.exp 4))) * Q ≤ K ∧
           (Ctime : ℝ) * (M * Q) * tau ≤ 1 / 2 ∧ 8 * tau / ell < Δ * r := by
   obtain ⟨k, lam, delta, hk, hlam, hdelta, hJ, hHi, hlamH, hlamγ, hgrad, hkLam,
-    hdeltaH, htimeDim, hdrift⟩ := exists_seed_window_constants_CXSP hH hM Ctime Cgrad hΔ hγ
+    hdeltaH, htimeDim, hdrift⟩ := exists_seed_window_constants hH hM Ctime Cgrad hΔ hγ
   refine ⟨k, lam, delta, hk, hlam, hdelta, ?_⟩
-  exact seed_window_scale_of_constants_CXSP hH hM Ctime Cgrad hlam hdelta hJ hHi
+  exact seed_window_scale_of_constants hH hM Ctime Cgrad hlam hdelta hJ hHi
     hlamH hlamγ hgrad hkLam hdeltaH htimeDim hdrift
 
 end DifferentialGeometry.RicciFlow.LongTime

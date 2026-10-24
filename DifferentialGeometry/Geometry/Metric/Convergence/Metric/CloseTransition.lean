@@ -161,7 +161,7 @@ private theorem fderiv_sub_id_bound_of_hessian
     (hzero : ∀ y ∈ closedBall x rho, ‖f y - y‖ ≤ delta)
     (hsecond : ∀ y ∈ closedBall x rho, ‖fderiv ℝ (fderiv ℝ f) y‖ ≤ M) :
     ‖fderiv ℝ f x - ContinuousLinearMap.id ℝ E‖ ≤ 2 * delta / t + M * t := by
-  have hsub : closedBall x t ⊆ closedBall x rho := closedBall_subset_closedBall htrho
+  have hsub : closedBall x t ⊆ closedBall x rho := _root_.Metric.closedBall_subset_closedBall htrho
   have hx : x ∈ closedBall x t := mem_closedBall_self ht.le
   have hdiff (y : E) (hy : y ∈ closedBall x t) : DifferentiableAt ℝ f y :=
     (hf.contDiffAt (hU.mem_nhds (hfit (hsub hy)))).differentiableAt (by norm_num)

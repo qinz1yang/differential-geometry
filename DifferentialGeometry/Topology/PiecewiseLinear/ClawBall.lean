@@ -18,17 +18,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem Section34CutFrame.isPLCellOn_section34ClawBall
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.isPLCellOn_section34ClawBall
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {x y x' y' : Ea} (hx : x ∈ t) (hy : y ∈ t)
     (hx' : x' ∈ t) (hy' : y' ∈ t) (hxy : x ≠ y) (hxx' : x ≠ x') (hyy' : y ≠ y')
     (hxy' : x ≠ y') (hyx' : y ≠ x') (hx'y' : x' ≠ y')
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hVc : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 t →
+    (hVc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
       section34VertexBallImage src f₁ w ⊆ c.source) :
     IsPLCellOn 3 (section34ClawBall (section34VertexBallImage src f₁) x y x' y')
       (frontier (section34ClawBall (section34VertexBallImage src f₁) x y x' y')) := by
@@ -43,12 +43,12 @@ theorem Section34CutFrame.isPLCellOn_section34ClawBall
   have hsegt : ∀ {a b : Ea}, a ∈ t → b ∈ t → segment ℝ a b ⊆ convexHull ℝ (t : Set Ea) :=
     fun ha hb => (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ ha)
       (subset_convexHull ℝ _ hb)
-  have hsing : ∀ {w : Section34VertexIndex 𝒦 𝒦'} {p : Ea}
-      (e' : Section34EdgeIndex 𝒦 𝒦'), w.1 = {p} → w.1 ⊆ e'.1 → p ∈ e'.1 :=
+  have hsing : ∀ {w : VertexIndex 𝒦 𝒦'} {p : Ea}
+      (e' : EdgeIndex 𝒦 𝒦'), w.1 = {p} → w.1 ⊆ e'.1 → p ∈ e'.1 :=
     fun _ hw hwe => hwe (by rw [hw]; exact Finset.mem_singleton_self _)
-  have hinc : ∀ (e' : Section34EdgeIndex 𝒦 𝒦') (p q : Ea), p ≠ q → p ∈ e'.1 →
+  have hinc : ∀ (e' : EdgeIndex 𝒦 𝒦') (p q : Ea), p ≠ q → p ∈ e'.1 →
       q ∈ e'.1 → p ∈ convexHull ℝ (t : Set Ea) → q ∈ convexHull ℝ (t : Set Ea) →
-      Section34Incident e'.1 t := by
+      Incident e'.1 t := by
     intro e' p q hpq hp hq hpt hqt z hz
     have hpair : ({p, q} : Finset Ea) = e'.1 := Finset.eq_of_subset_of_card_le
       (Finset.insert_subset hp (Finset.singleton_subset_iff.mpr hq))
@@ -109,11 +109,11 @@ theorem Section34CutFrame.isPLCellOn_section34ClawBall
     hcut.exists_vertexIndex_path hyy' (hface hy hy')
   set V := section34VertexBallImage src f₁
   have hVseg : ∀ {a b : Ea}, a ∈ t → b ∈ t →
-      ∀ {w : Section34VertexIndex 𝒦 𝒦'} {p : Ea}, w.1 = {p} →
+      ∀ {w : VertexIndex 𝒦 𝒦'} {p : Ea}, w.1 = {p} →
         p ∈ segment ℝ a b → V w ⊆ c.source := by
     intro a b ha hb w p hwp hp
     apply hVc w
-    rw [Section34Incident, hwp, Finset.coe_singleton, singleton_subset_iff]
+    rw [Incident, hwp, Finset.coe_singleton, singleton_subset_iff]
     exact hsegt ha hb hp
   have hW₀c : ∀ i ≤ n₀, V (w₀ i) ⊆ c.source := by
     intro i hi
@@ -127,27 +127,27 @@ theorem Section34CutFrame.isPLCellOn_section34ClawBall
     intro i hi
     obtain ⟨p, hp, hwp, -⟩ := hw₂pt i hi
     exact hVseg hy hy' hwp hp
-  have hfront : ∀ {e : Section34EdgeIndex 𝒦 𝒦'} {w w' : Section34VertexIndex 𝒦 𝒦'},
+  have hfront : ∀ {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'},
       e.1 = w.1 ∪ w'.1 → section34SplitDiskImage src f₁ e ⊆ frontier (V w') :=
     fun h => hcut.splitDiskImage_subset_frontier hf₁ (by rw [h]; exact Finset.subset_union_right)
   have hw₁₀ : w₁ 0 = w₀ 0 := Subtype.ext (hw₁0.trans hw₀0.symm)
   have hw₂₀ : w₂ 0 = w₀ n₀ := Subtype.ext (hw₂0.trans hw₀n.symm)
-  have hedge : ∀ {w w' : Section34VertexIndex 𝒦 𝒦'}, w ≠ w' → ∀ z ∈ V w, z ∈ V w' →
-      ∃ e' : Section34EdgeIndex 𝒦 𝒦', w.1 ⊆ e'.1 ∧ w'.1 ⊆ e'.1 := by
+  have hedge : ∀ {w w' : VertexIndex 𝒦 𝒦'}, w ≠ w' → ∀ z ∈ V w, z ∈ V w' →
+      ∃ e' : EdgeIndex 𝒦 𝒦', w.1 ⊆ e'.1 ∧ w'.1 ⊆ e'.1 := by
     intro w w' hww z hz hz'
     obtain ⟨e', he'⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn hww hz hz'
     exact ⟨e', hcut.subset_of_mem_splitDiskImage hf₁.injOn he' hz,
       hcut.subset_of_mem_splitDiskImage hf₁.injOn he' hz'⟩
-  have hrigid : ∀ {u v : Ea}, u ∈ t → v ∈ t → ∀ {w w' : Section34VertexIndex 𝒦 𝒦'}
+  have hrigid : ∀ {u v : Ea}, u ∈ t → v ∈ t → ∀ {w w' : VertexIndex 𝒦 𝒦'}
       {p q : Ea}, w.1 = {p} → w'.1 = {q} → p ∈ segment ℝ u v → p ≠ u → p ≠ v →
-      q ∈ convexHull ℝ (t : Set Ea) → p ≠ q → ∀ e' : Section34EdgeIndex 𝒦 𝒦',
+      q ∈ convexHull ℝ (t : Set Ea) → p ≠ q → ∀ e' : EdgeIndex 𝒦 𝒦',
       w.1 ⊆ e'.1 → w'.1 ⊆ e'.1 → q ∈ segment ℝ u v := by
     intro u v hu hv w w' p q hwp hwq hp hpu hpv hqt hpq e' hwe hwe'
     exact hcut.mem_segment_of_mem_segment_of_ne_of_incident ht hu hv hp hpu hpv e'
       (hsing e' hwp hwe) (hsing e' hwq hwe')
       (hinc e' p q hpq (hsing e' hwp hwe) (hsing e' hwq hwe')
         (hsegt hu hv hp) hqt)
-  have hne : ∀ {w w' : Section34VertexIndex 𝒦 𝒦'} {p q : Ea}, w.1 = {p} →
+  have hne : ∀ {w w' : VertexIndex 𝒦 𝒦'} {p q : Ea}, w.1 = {p} →
       w'.1 = {q} → p ≠ q → w ≠ w' := by
     intro w w' p q hwp hwq hpq h
     have h' := congrArg Subtype.val h
@@ -344,7 +344,7 @@ theorem Section34CutFrame.isPLCellOn_section34ClawBall
             rw [hw₂n] at hwp
             exact hpy' (Finset.singleton_injective hwp).symm
           exact hB₂sub i hi0 (by omega) hzw
-    · have hsubclaw : ∀ (w : Section34VertexIndex 𝒦 𝒦') (p : Ea), w.1 = {p} →
+    · have hsubclaw : ∀ (w : VertexIndex 𝒦 𝒦') (p : Ea), w.1 = {p} →
           (p ∈ segment ℝ x y ∨ (p ∈ segment ℝ x x' ∧ p ≠ x') ∨
             (p ∈ segment ℝ y y' ∧ p ≠ y')) → V w ⊆ section34ClawBall V x y x' y' :=
         fun w p hwp hp z hz => mem_iUnion₂.mpr ⟨w, ⟨p, hwp, hp⟩, hz⟩

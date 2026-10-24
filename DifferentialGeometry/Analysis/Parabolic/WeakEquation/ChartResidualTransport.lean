@@ -3,6 +3,7 @@ import Mathlib.Topology.Algebra.Support
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
 import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
+import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
 
 noncomputable section
 
@@ -52,10 +53,25 @@ private theorem tsupport_time_spatial_residual_subset
     (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x) :
     tsupport (fun z : ℝ × M => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
       mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2))) ⊆ tsupport ψ := by
-  apply closure_minimal _ (isClosed_tsupport ψ)
-  intro z hz
-  by_contra hnot
-  exact hz (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hnot)
+  exact DifferentialGeometry.Analysis.Calculus.tsupport_differentialOperator_subset u ψ V
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+private theorem tsupport_time_spatial_residual_slice_subset
+    (u ψ : ℝ × M → ℝ)
+    (V : (t : ℝ) → (x : M) → TangentSpace I x) (t : ℝ) :
+    tsupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
+      mvfderiv I (fun y => ψ (t, y)) x (V t x))) ⊆ Prod.snd '' tsupport ψ := by
+  have hslice : tsupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
+      mvfderiv I (fun y => ψ (t, y)) x (V t x))) ⊆
+      Prod.snd '' tsupport (fun z : ℝ × M => u z * (deriv (fun s => ψ (s, z.2)) z.1 +
+        mvfderiv I (fun y => ψ (z.1, y)) z.2 (V z.1 z.2))) := by
+    intro x hx
+    refine ⟨(t, x), ?_, rfl⟩
+    exact tsupport_comp_subset_preimage (f := fun x : M => (t, x))
+      (fun z : ℝ × M => u z * (deriv (fun s => ψ (s, z.2)) z.1 +
+        mvfderiv I (fun y => ψ (z.1, y)) z.2 (V z.1 z.2)))
+      (continuous_const.prodMk continuous_id) hx
+  exact hslice.trans (Set.image_mono (tsupport_time_spatial_residual_subset u ψ V))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem hasCompactSupport_time_spatial_residual_slice
@@ -64,22 +80,7 @@ private theorem hasCompactSupport_time_spatial_residual_slice
     HasCompactSupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
       mvfderiv I (fun y => ψ (t, y)) x (V t x))) := by
   apply HasCompactSupport.of_support_subset_isCompact (hψ.image continuous_snd)
-  intro x hx
-  exact ⟨(t, x), by
-    by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_time_spatial_residual_slice_subset
-    [T2Space M] (u ψ : ℝ × M → ℝ)
-    (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
-    tsupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
-      mvfderiv I (fun y => ψ (t, y)) x (V t x))) ⊆ Prod.snd '' tsupport ψ := by
-  apply closure_minimal _ (hψ.image continuous_snd).isClosed
-  intro x hx
-  exact ⟨(t, x), by
-    by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
+  exact (subset_tsupport _).trans (tsupport_time_spatial_residual_slice_subset u ψ V t)
 
 private theorem inner_gradientFun_eq_mvfderiv
     (g : SmoothRiemannianMetric I M) (f ψ : M → ℝ) (x : M) :
@@ -156,7 +157,7 @@ private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensit
     exact hasCompactSupport_time_spatial_residual_slice u ψ V hψc t
   have hRs (t : ℝ) : tsupport (fun x => R (t, x)) ⊆ (chartAt H α).source := by
     rw [hR t]
-    exact (tsupport_time_spatial_residual_slice_subset u ψ V hψc t).trans hψs
+    exact (tsupport_time_spatial_residual_slice_subset u ψ V t).trans hψs
   have hgrad := ae_chartGradientBilin_fderiv_eq_inner_gradientFun_family
     (μ := μ) (ν := modelHaar (E := E))
     (f := fun t x => f (t, x)) (h := fun t x => ψ (t, x)) g α hS hW hWt hf hψ

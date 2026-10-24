@@ -66,6 +66,7 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Analysis.InnerProductSpace.Basic
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
@@ -110,9 +111,9 @@ theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
   have hsqrt : Real.sqrt (g.inner p (W - a • T) (W - a • T)) = ‖W - a • T‖ := by
     rw [hg (W - a • T) (W - a • T), real_inner_self_eq_norm_sq,
       Real.sqrt_sq (norm_nonneg (W - a • T))]
-  rw [hsqrt, ← inner_sub_smul_eq_inner_of_inner_eq_zero g p W T ν a hνT, hg _ ν]
-  calc Inner.inner ℝ (W - a • T) ν ≤ ‖W - a • T‖ * ‖ν‖ := real_inner_le_norm _ _
-    _ = ‖W - a • T‖ := by rw [hνnorm, mul_one]
+  rw [hsqrt, hg W ν]
+  exact DifferentialGeometry.Analysis.inner_le_norm_sub_smul_of_inner_eq_zero_and_norm_eq_one
+    W T ν a (by rw [← hg ν T]; exact hνT) hνnorm
 
 theorem inner_le_sqrt_inner_sub_smul_self_attained :
     (euclideanMetric ℂ).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤

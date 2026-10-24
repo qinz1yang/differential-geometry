@@ -18,17 +18,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34Bigon_inter_faceBall_boundary
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    {s : Section34SimplexIndex 𝒦 3} {e : Section34EdgeIndex 𝒦 𝒦'}
+    {s : SimplexIndex 𝒦 3} {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂} (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34SplitDiskImage srcBd f₁ e)
     (hBB' : B ∩ B' = Bb) (hD : IsPLCellOn 2 Dj Jd)
@@ -91,10 +91,10 @@ theorem section34Bigon_inter_faceBall_boundary
   · exact fun x hx => ⟨hBD hx, hBf hx⟩
 
 theorem section34Bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {w : Section34VertexIndex 𝒦 𝒦'} {e : Section34EdgeIndex 𝒦 𝒦'}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {w : VertexIndex 𝒦 𝒦'} {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂}
     (hBsplit : B ∩ (⋃ e', section34SplitDiskImage src f₁ e') = Bb)
     (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34SplitDiskImage srcBd f₁ e)
@@ -171,13 +171,13 @@ theorem section34Bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict
   · exact fun x hx => ⟨hD.boundary_subset (hJ.symm ▸ Or.inr hx), hB'e hx⟩
 
 theorem exists_section34BigonTraceArc (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (s : Section34SimplexIndex 𝒦 3) {B Bb Dj : Set M₂}
+    (s : SimplexIndex 𝒦 3) {B Bb Dj : Set M₂}
     (hB : IsPLCellOn 1 B Bb) (hDB : Dj ∩ fblBd s = B)
     (hDS : Dj ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w))
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
@@ -199,11 +199,11 @@ theorem exists_section34BigonTraceArc (hh : IsEmbedding (U.domRestrict h))
   let Sg := frontier (⋃ w, section34VertexBallImage src f₁ w)
   let X := c '' T
   let P := c '' fbl s
-  have hVX (w : Section34VertexIndex 𝒦 𝒦') (hw : Section34Incident w.1 s.1) :
+  have hVX (w : VertexIndex 𝒦 𝒦') (hw : Incident w.1 s.1) :
       section34VertexBallImage src f₁ w ⊆ T := by
     intro y hy
     exact mem_section34FaceTorus_iff.mpr ⟨w, hw, hy⟩
-  have hVc (w : Section34VertexIndex 𝒦 𝒦') (hw : Section34Incident w.1 s.1) :
+  have hVc (w : VertexIndex 𝒦 𝒦') (hw : Incident w.1 s.1) :
       section34VertexBallImage src f₁ w ⊆ c.source := (hVX w hw).trans hTc
   have hfbc : fblBd s ⊆ c.source := (hfcell s).boundary_subset.trans hfc
   have hfrTc : frontier T ⊆ c.source := hTcomp.isClosed.frontier_subset.trans hTc
@@ -262,9 +262,9 @@ theorem exists_section34BigonTraceArc (hh : IsEmbedding (U.domRestrict h))
 
 omit [FiniteDimensional ℝ Ea] in
 theorem exists_section34BigonSplittingArc
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (hgraph : Section34GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    {e : Section34EdgeIndex 𝒦 𝒦'} {B' Bb Dj : Set M₂}
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {e : EdgeIndex 𝒦 𝒦'} {B' Bb Dj : Set M₂}
     (hB' : IsPLCellOn 1 B' Bb)
     (hDB' : Dj ∩ section34SplitDiskImage srcBd f₁ e = B')
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)

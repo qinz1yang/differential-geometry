@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BallPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.ConnectionErrorBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HorocycleBall
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +12,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem curvature_constant_le_one_CV {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1 / 12) :
+theorem curvature_constant_le_one {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1 / 12) :
     Real.sqrt (1 + a) * (1 / 2 + 3 / 2 * (1 + 2 * a) ^ 3 * a) / (1 - a) ≤ 1 := by
   have h1a : 0 < 1 - a := by linarith
   rw [div_le_one h1a]
@@ -32,26 +33,26 @@ theorem curvature_constant_le_one_CV {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1 / 12)
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridian.curvature_bound_of_metric_error_CV
+theorem PrescribedCuspMeridian.curvature_bound_of_metric_error
     (M : PrescribedCuspMeridian cores) (t : ℝ) (ht : M.exterior.start ≤ t)
     (hacc : cores.accuracy t < 1) (h12 : cores.accuracy t ≤ 1 / 12) (s : ℝ) :
-    Real.sqrt ((cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc).inner
-        (M.sliceBall_BD t ht s)
+    Real.sqrt ((cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc).inner
+        (M.sliceBall t ht s)
         (riemannianCurveCurvature
-          (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-          (M.sliceBall_BD t ht) s)
+          (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+          (M.sliceBall t ht) s)
         (riemannianCurveCurvature
-          (cores.pulledMetric_BD M.model t (M.exterior.after_cores.trans ht) hacc)
-          (M.sliceBall_BD t ht) s)) ≤ 1 := by
+          (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+          (M.sliceBall t ht) s)) ≤ 1 := by
   have ht' : cores.start ≤ t := M.exterior.after_cores.trans ht
   have hpos : 0 < cores.accuracy t := cores.accuracy_pos t ht'
   have hA : 0 ≤ 3 / 2 * (1 + 2 * cores.accuracy t) ^ 3 * cores.accuracy t := by positivity
-  refine (M.sqrt_curvature_pulled_le_BD t ht hacc hA
-    (fun x u w => cores.connection_difference_ball_CV M.model t ht' hacc (by linarith) x u w)
-    (fun r => (M.sliceBall_acceleration_CV t ht r).le) s).trans ?_
-  exact curvature_constant_le_one_CV hpos h12
+  refine (M.sqrt_curvature_pulled_le t ht hacc hA
+    (fun x u w => cores.connection_difference_ball M.model t ht' hacc (by linarith) x u w)
+    (fun r => (M.sliceBall_acceleration t ht r).le) s).trans ?_
+  exact curvature_constant_le_one hpos h12
 
-theorem PrescribedCuspMeridian.curvature_transported_le_CV
+theorem PrescribedCuspMeridian.curvature_transported_le
     (M : PrescribedCuspMeridian cores) (t : ℝ) (ht : M.exterior.start ≤ t)
     (h12 : cores.accuracy t ≤ 1 / 12) (s : ℝ) :
     Real.sqrt ((postMetric F.observation t).inner (loopLift (M.transported t ht) s)
@@ -59,9 +60,9 @@ theorem PrescribedCuspMeridian.curvature_transported_le_CV
         (riemannianCurveCurvature (postMetric F.observation t) (loopLift (M.transported t ht))
           s)) ≤ (Real.sqrt t)⁻¹ := by
   have hacc : cores.accuracy t < 1 := h12.trans_lt (by norm_num)
-  rw [M.sqrt_curvature_transported_eq_BD t ht hacc s]
+  rw [M.sqrt_curvature_transported_eq t ht hacc s]
   calc _ ≤ (Real.sqrt t)⁻¹ * 1 :=
-        mul_le_mul_of_nonneg_left (M.curvature_bound_of_metric_error_CV t ht hacc h12 s)
+        mul_le_mul_of_nonneg_left (M.curvature_bound_of_metric_error t ht hacc h12 s)
           (inv_nonneg.mpr (Real.sqrt_nonneg _))
     _ = (Real.sqrt t)⁻¹ := mul_one _
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
+import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ noncomputable def singularBarycentricSubdivision (X : TopCat) :
       ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
         (ModuleCat.of ℤ ℤ)).obj X :=
   barycentricSubdivisionChainEndomorphism X
-    (barycentricSubdivisionBoundaryCompatible X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
 
 @[simp]
 theorem singularBarycentricSubdivision_f
@@ -34,8 +35,8 @@ theorem singularBarycentricSubdivision_naturality
           (ModuleCat.of ℤ ℤ)).map f ≫
         singularBarycentricSubdivision Y :=
   barycentricSubdivisionChainEndomorphism_naturality f
-    (barycentricSubdivisionBoundaryCompatible X)
-    (barycentricSubdivisionBoundaryCompatible Y)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all Y)
 
 noncomputable def singularBarycentricSubdivisionIterate
     (X : TopCat) : (k : ℕ) →

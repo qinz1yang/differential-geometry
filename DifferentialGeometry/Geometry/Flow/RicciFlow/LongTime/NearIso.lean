@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,20 +14,20 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hαpos : ∀ t, start ≤ t → 0 < α t)
     (hαlim : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
-    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice_CX5 Ω t))
+    (hsm : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold t ht) (sourceSlice Ω t))
     (hemb : ∀ t (ht : start ≤ t),
-      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice_CX5 Ω t => mold t ht x))
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => mold t ht x))
     (hball : ∀ t, start ≤ t →
-      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice_CX5 Ω t)
+      riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (R L : ℝ) (hL : 0 < L) :
     ∃ T1 : ℝ, ∀ s (hs : start ≤ s), T1 ≤ s →
       α s < 1 / 2 ∧
@@ -60,8 +61,8 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differenti
   have hspos : 0 < s := hstart.trans_le hs
   refine ⟨hαhalf, ?_⟩
   let U : TopologicalSpace.Opens Hold.Carrier :=
-    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹), isOpen_riemannianBallOf_S61 Hold _⟩
-  have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice_CX5 Ω s := hball s hs
+    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹), isOpen_riemannianBallOf Hold _⟩
+  have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice Ω s := hball s hs
   have hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold s hs) (U : Set Hold.Carrier) := (hsm s hs).mono hUs
   have hinj : Set.InjOn (mold s hs) (U : Set Hold.Carrier) := by
     intro a ha b hb hab
@@ -73,7 +74,7 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differenti
           (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) := by
     intro p hp w
     have h0 := hck s hs 0 (Nat.zero_le _) p hp
-    have := pullback_inner_ge_of_ckErr_S90 Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
+    have := pullback_inner_ge_of_ckErr Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
     simpa using this
   have hup : ∀ p ∈ (U : Set Hold.Carrier), ∀ w : TangentSpace (𝓡 3) p,
       (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)).inner (mold s hs p)
@@ -81,14 +82,14 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differenti
         (1 + α s) * Hold.metric.inner p w w := by
     intro p hp w
     have h0 := hck s hs 0 (Nat.zero_le _) p hp
-    have := pullback_inner_le_of_ckErr_S49 Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
+    have := pullback_inner_le_of_ckErr Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
     simpa using this
   have hpos1 : 0 < 1 - α s := by linarith
   have hsq : 1 / 2 < Real.sqrt (1 - α s) := by
     rw [Real.lt_sqrt (by norm_num)]
     nlinarith
   have hsqpos : 0 < Real.sqrt (1 - α s) := by linarith
-  obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_of_lower_S90 Hold _ (mold s hs) U hf hinj
+  obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_of_lower Hold _ (mold s hs) U hf hinj
     (δ := α s) (by linarith) hlow
   have hcpt : ∀ (x : Hold.Carrier) (ρ : ℝ), IsCompact (riemannianClosedBallOf Hold.metric x ρ) :=
     fun x ρ => isCompact_riemannianClosedBallOf Hold.complete x ρ
@@ -111,7 +112,7 @@ theorem nearIso_S128 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differenti
   refine ⟨?_, ?_⟩
   · intro q hq A hA y hy
     have hAL : A < L * Real.sqrt (1 - α s) := by nlinarith
-    obtain ⟨q', hq', hq'y⟩ := member_of_drift_S90 Hold _ (mold s hs) U hf hinj (δ := α s)
+    obtain ⟨q', hq', hq'y⟩ := member_of_drift Hold _ (mold s hs) U hf hinj (δ := α s)
       (by linarith) hlow hL hRU hAL ⟨q, hq, hy⟩
     refine ⟨q', hq', hq'y, ?_⟩
     have hA0 : 0 < A := by

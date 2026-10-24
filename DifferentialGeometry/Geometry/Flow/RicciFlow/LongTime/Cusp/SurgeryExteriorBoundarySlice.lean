@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorBoundaryDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +15,11 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
+theorem sliceFacts {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (N : ℕ)
     (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (c : ℝ)
     (U : ∀ i, Set (L.cores.model i).Carrier)
-    (D : ∀ i, SmoothDatumC_CPD8 F.observation L.cores.start (L.cores.map i) N
+    (D : ∀ i, SmoothDatumC F.observation L.cores.start (L.cores.map i) N
       (Ico L.cores.start c) (U i) Fs Ls hFL)
     (hUo : ∀ i, IsOpen (U i)) (hSU : ∀ i, range (E.truncation i).inclusion ⊆ U i)
     (hUd : ∀ i, ∀ t ∈ Ico L.cores.start c, ∀ (_ : L.cores.start ≤ t),
@@ -46,13 +47,13 @@ theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
     fun u hu =>
     (T.history N).backwardSurvivorMap Fs Ls hFL (jj u hu) (hjj u hu).1 (hjj u hu).2
   have hueq : ∀ u (hu : u ∈ Ico cores.start c), postStage T u = (T.history N).stage (jj u hu) :=
-    fun u hu => postStage_eq_stage_active_CPD2 T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
+    fun u hu => postStage_eq_stage_active T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
   have hcast : ∀ i u (hu : u ∈ Ico cores.start c) (y : (cores.model i).Carrier),
-      y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo_CPD2 (hueq u hu) (cores.map i u hu.1 y) := by
+      y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo (hueq u hu) (cores.map i u hu.1 y) := by
     intro i u hu y hy
-    exact (carrierHomeo_eq_of_heq_CPD2 (hueq u hu) _ _ ((D i).agrees u hu y hy).symm).symm
+    exact (carrierHomeo_eq_of_heq (hueq u hu) _ _ ((D i).agrees u hu y hy).symm).symm
   have hΦsm : ∀ u (hu : u ∈ Ico cores.start c), ContMDiff (𝓡 3) (𝓡 3) ∞ (Φ u hu) := fun u hu =>
-    contMDiff_survivorMap_CPD7 _ _ _ _ _ _ _
+    contMDiff_survivorMap _ _ _ _ _ _ _
   refine ⟨?_, ?_, ?_⟩
   · intro i τ hτ x hx
     have hτ' : cores.start ≤ τ := hτ.1
@@ -62,12 +63,12 @@ theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
     have hmap : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (cores.map i τ hτ') x :=
       (cores.smooth i τ hτ').contMDiffAt ((cores.domain i τ).isOpen.mem_nhds hdx)
     have hinjmap : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (cores.map i τ hτ') x) :=
-      mfderiv_injective_of_subtype_CPD7 (cores.domain i τ) _ ⟨x, hdx⟩
+      mfderiv_injective_of_subtype (cores.domain i τ) _ ⟨x, hdx⟩
         (hmap.mdifferentiableAt (by simp))
         ((cores.embedding i τ hτ').isImmersion.mfderiv_injective (by decide) ⟨x, hdx⟩)
-    have h2 := (mfderiv_injective_carrierHomeo_CPD7 (hueq τ hτ) (cores.map i τ hτ') x).mpr hinjmap
+    have h2 := (mfderiv_injective_carrierHomeo (hueq τ hτ) (cores.map i τ hτ') x).mpr hinjmap
     have hev : (fun y => Φ τ hτ ((D i).z (τ, y))) =ᶠ[𝓝 x]
-        fun y => carrierHomeo_CPD2 (hueq τ hτ) (cores.map i τ hτ' y) := by
+        fun y => carrierHomeo (hueq τ hτ) (cores.map i τ hτ' y) := by
       filter_upwards [(hUo i).mem_nhds hx] with y hy
       exact hcast i τ hτ y hy
     have h3 : mfderiv (𝓡 3) (𝓡 3) (fun y => Φ τ hτ ((D i).z (τ, y))) x =
@@ -86,7 +87,7 @@ theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
     have h1 := hcast i τ hτ x (hSU i hx)
     have h2 := hcast i τ hτ x' (hSU i hx')
     have h12 : cores.map i τ hτ' x = cores.map i τ hτ' x' := by
-      apply (carrierHomeo_CPD2 (hueq τ hτ)).injective
+      apply (carrierHomeo (hueq τ hτ)).injective
       rw [← h1, ← h2]
       exact congrArg (Φ τ hτ) h
     have hdx : x ∈ cores.domain i τ := hUd i τ hτ hτ' (hSU i hx)
@@ -98,7 +99,7 @@ theorem sliceFacts_CPD8 {L : LateCutFamily F K slices}
     have h1 := hcast i τ hτ x (hSU i hx)
     have h2 := hcast j τ hτ x' (hSU j hx')
     have h12 : cores.map i τ hτ' x = cores.map j τ hτ' x' := by
-      apply (carrierHomeo_CPD2 (hueq τ hτ)).injective
+      apply (carrierHomeo (hueq τ hτ)).injective
       rw [← h1, ← h2]
       exact congrArg (Φ τ hτ) h
     exact Set.disjoint_left.mp (cores.disjoint τ hτ' hij) ⟨x, hUd i τ hτ hτ' (hSU i hx), rfl⟩

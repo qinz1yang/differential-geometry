@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -39,17 +39,17 @@ section RimBase
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem rim_whole_fibre (geom : BoundaryGeometricExports74b C.toChain dec)
     (c : P.cut.edgeBaseOpen) (hc : c.1 ∈ P.cut.C₂) :
     ∃ b : P.cut.circleBaseOpen, {y | C.toChain.stageMap 1 y = P.ιedge c.1 ∧
         C.toChain.heightRatio y = P.stageGeometry.edge.level} =
@@ -116,14 +116,14 @@ theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     exact ⟨hyR.1.2, hyR.2.trans hlev.symm⟩
 
 include C in
-theorem exists_rimBase_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem exists_rimBase (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) (G : CircleCutFacts74 P.stageGeometry P.cut) :
     ∃ rimBase : (edgeBundle74 P.stageGeometry P.cut F).Base →
         (circleBundle74 P.stageGeometry P.cut G).Base,
       ∀ c ∈ (edgeBundle74 P.stageGeometry P.cut F).cbase,
         (edgeBundle74 P.stageGeometry P.cut F).rim c =
           (circleBundle74 P.stageGeometry P.cut G).fibre (rimBase c) := by
-  refine exists_rimBase_JN74 P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 1)
+  refine Decomposition.exists_rimBase P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 1)
     (C.toChain.stageMap 0) P.ιedge P.ιcircle C.toChain.heightRatio F G
     (fun x => P.edge_ident.proj_eq x) P.edge_ident.emb.injective ?_ (fun x => P.edge_height x)
     (fun x => P.circle_ident.proj_eq x) P.circle_ident.emb.injective ?_ ?_
@@ -151,7 +151,7 @@ theorem exists_rimBase_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
     rw [← SetLike.mem_coe, P.circle_ident.parent_eq]
     exact hS
   · intro c hc
-    exact C.rim_whole_fibre_OBD P geom c hc
+    exact C.rim_whole_fibre P geom c hc
 
 end BoundaryGaf02ChainE
 

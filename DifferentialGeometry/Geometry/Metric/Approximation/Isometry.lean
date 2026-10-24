@@ -166,8 +166,8 @@ theorem exists_isometry_close_of_metric_approximation
       have hLs : L n ^ 2 ≤ 4 := by nlinarith [hLone n, hLtwo n]
       have hbuf : 3 * L n ^ 2 * r < (n : ℝ) + 2 := by
         nlinarith [mul_le_mul_of_nonneg_right hLs hr]
-      have hx' : x ∈ Metric.closedBall o r := Metric.closedBall_subset_closedBall (le_max_left _ _) hx
-      have hy' : y ∈ Metric.closedBall o r := Metric.closedBall_subset_closedBall (le_max_left _ _) hy
+      have hx' : x ∈ Metric.closedBall o r := _root_.Metric.closedBall_subset_closedBall (le_max_left _ _) hx
+      have hy' : y ∈ Metric.closedBall o r := _root_.Metric.closedBall_subset_closedBall (le_max_left _ _) hy
       obtain ⟨hu, hl⟩ := hdist_bounds n hr hbuf hx' hy'
       have hxy : dist x y ≤ 2 * r := by
         have htri := dist_triangle x o y

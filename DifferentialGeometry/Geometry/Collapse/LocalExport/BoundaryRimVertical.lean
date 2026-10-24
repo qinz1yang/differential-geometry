@@ -21,10 +21,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem eventually_section_mem_RM1 {X : Type*} [TopologicalSpace X] {V : Set (ℝ × ℝ)}
+theorem eventually_section_mem {X : Type*} [TopologicalSpace X] {V : Set (ℝ × ℝ)}
     (hV : IsOpen V) {s : ℝ × ℝ → X} (hsc : ContinuousOn s V) {a b : ℝ} (hab : (a, b) ∈ V)
     {G : Set X} (hG : G ∈ 𝓝 (s (a, b))) :
     ∀ᶠ ε in 𝓝 (0 : ℝ), (a, b + ε) ∈ V ∧ s (a, b + ε) ∈ G := by
@@ -66,21 +66,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) : Kc.verticalFace ⊆ Kc.remainder := by
+theorem verticalFace_subset_remainder {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) : Kc.verticalFace ⊆ Kc.remainder := by
   rintro p ⟨⟨hpM, hpX⟩, hpT⟩
   have hpT : C.toChain.heightRatio p = 4 * Δ := hpT
   refine ⟨hpM, fun hrel => ?_⟩
-  obtain ⟨-, O, hOo, hpO, hOsub⟩ := mem_relInterior_iff_BCF.mp hrel
-  have hpU : p ∈ Bs.edgeParent := Bs.source_one_subset_edgeParent_BIFc hpX
+  obtain ⟨-, O, hOo, hpO, hOsub⟩ := mem_relInterior_iff.mp hrel
+  have hpU : p ∈ Bs.edgeParent := Bs.source_one_subset_edgeParent hpX
   have key : ∀ q, q ∈ O → q ∈ Kc.M₂ → 4 * Δ < C.toChain.heightRatio q → False := by
     intro q hqO hqM hqT
     have hqX : q ∈ Bs.source 1 := (hOsub ⟨hqO, hqM⟩).2
@@ -88,11 +88,10 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact absurd hqX.2 (not_le.mpr hqT)
   have hint : W.model.IsInteriorPoint p :=
     (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-      (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
+      (not_isBoundaryPoint_of_mem_source WF hpX)
   by_cases hpF : p ∈ frontier Kc.M₂
-  ·
-    obtain ⟨V, hV, hV0, s, hsc, hs1, hs2, -⟩ :=
-      C.exists_corner_section_RM1 WF er ⟨hpF, hpX⟩ hpT (hOo.mem_nhds hpO)
+  · obtain ⟨V, hV, hV0, s, hsc, hs1, hs2, -⟩ :=
+      C.exists_corner_section WF er ⟨hpF, hpX⟩ hpT (hOo.mem_nhds hpO)
     have hσ : ∀ᶠ σ in 𝓝[>] (0 : ℝ), (σ, 4 * Δ) ∈ V := by
       have hc : Tendsto (fun σ : ℝ => (σ, 4 * Δ)) (𝓝 0) (𝓝 ((0 : ℝ), 4 * Δ)) := by
         simpa using (continuous_id.prodMk continuous_const :
@@ -103,7 +102,7 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hqpos : s (σ, 4 * Δ) ∈ interior Kc.M₂ := hs2 _ hσV le_rfl hσ0
     have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
         ((σ, 4 * Δ + ε) ∈ V ∧ s (σ, 4 * Δ + ε) ∈ interior Kc.M₂) ∧ ε ∈ Ioi (0 : ℝ) :=
-      ((eventually_section_mem_RM1 hV hsc hσV (isOpen_interior.mem_nhds hqpos)).filter_mono
+      ((eventually_section_mem hV hsc hσV (isOpen_interior.mem_nhds hqpos)).filter_mono
         nhdsWithin_le_nhds).and
         (eventually_mem_nhdsWithin : ∀ᶠ x in 𝓝[>] (0 : ℝ), x ∈ Ioi (0 : ℝ))
     obtain ⟨ε, ⟨hεV, hεint⟩, hε0⟩ := hev.exists
@@ -112,16 +111,15 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hqT]
     change 4 * Δ < 4 * Δ + ε
     exact lt_add_of_pos_right _ hε0
-  ·
-    have hpint : p ∈ interior Kc.M₂ := by
+  · have hpint : p ∈ interior Kc.M₂ := by
       by_contra h
       exact hpF ⟨subset_closure hpM, h⟩
     have hTs : ContMDiffAt W.model 𝓘(ℝ, ℝ) 1 C.toChain.heightRatio p :=
-      (C.heightRatio_contMDiff_BAUGD p).of_le (by simp)
+      (C.heightRatio_contMDiff p).of_le (by simp)
     have hN : O ∩ interior Kc.M₂ ∈ 𝓝 p :=
       inter_mem (hOo.mem_nhds hpO) (isOpen_interior.mem_nhds hpint)
-    obtain ⟨V, hV, hVp, s, hsc, hs⟩ := exists_section_of_ne_zero_mvfderiv_RM1 hint hTs
-      (C.mvfderiv_heightRatio_ne_zero_G6C hpU hpT) hN
+    obtain ⟨V, hV, hVp, s, hsc, hs⟩ := exists_section_of_ne_zero_mvfderiv hint hTs
+      (C.mvfderiv_heightRatio_ne_zero hpU hpT) hN
     rw [hpT] at hVp
     have hVev : ∀ᶠ y in 𝓝 (4 * Δ), y ∈ V := hV.mem_nhds hVp
     have hev : ∀ᶠ y in 𝓝[>] (4 * Δ), y ∈ V ∧ y ∈ Ioi (4 * Δ) :=
@@ -133,21 +131,21 @@ theorem verticalFace_subset_remainder_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hqt]
     exact hy
 
-theorem remainder_inter_frontier_subset_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) :
+theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) :
     Kc.remainder ∩ frontier Kc.M₂ ⊆
-      frontier Kc.M₂ \ relInterior_BIF (frontier Kc.M₂) Kc.horizontalFace := by
+      frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace := by
   rintro p ⟨hpR, hpF⟩
   refine ⟨hpF, fun hrel => ?_⟩
-  obtain ⟨-, O, hOo, hpO, hOsub⟩ := mem_relInterior_iff_BCF.mp hrel
+  obtain ⟨-, O, hOo, hpO, hOsub⟩ := mem_relInterior_iff.mp hrel
   have hpH : p ∈ Kc.horizontalFace := hOsub ⟨hpO, hpF⟩
-  have hpM : p ∈ Kc.M₂ := Kc.isClosed_M₂_BCF.frontier_subset hpF
+  have hpM : p ∈ Kc.M₂ := Kc.isClosed_M₂.frontier_subset hpF
   have hpV : p ∈ Kc.verticalFace :=
-    Kc.edgePiece_inter_remainder_subset_BC2 ⟨⟨hpM, hpH.2⟩, hpR⟩
+    Kc.edgePiece_inter_remainder_subset ⟨⟨hpM, hpH.2⟩, hpR⟩
   have hpT : C.toChain.heightRatio p = 4 * Δ := hpV.2
   obtain ⟨V, hV, hV0, s, hsc, hs1, hs2, hs3⟩ :=
-    C.exists_corner_section_RM1 WF er hpH hpT (hOo.mem_nhds hpO)
+    C.exists_corner_section WF er hpH hpT (hOo.mem_nhds hpO)
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hV _ hV0
   have hσ : 0 < r / 2 := half_pos hr
   have hmem : ∀ τ ε : ℝ, |τ| ≤ r / 2 → |ε| < r / 2 → (τ, 4 * Δ + ε) ∈ V := by
@@ -163,9 +161,9 @@ theorem remainder_inter_frontier_subset_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain
   have hin : s (r / 2, 4 * Δ) ∈ interior Kc.M₂ := hs2 _ hVσ le_rfl hσ
   have hneg : (-(r / 2), 4 * Δ).1 < 0 := neg_neg_of_pos hσ
   have hout : s (-(r / 2), 4 * Δ) ∉ Kc.M₂ := hs3 _ hVσ' le_rfl hneg
-  have hev₁ := eventually_section_mem_RM1 hV hsc hVσ (isOpen_interior.mem_nhds hin)
-  have hev₂ := eventually_section_mem_RM1 hV hsc hVσ'
-    (Kc.isClosed_M₂_BCF.isOpen_compl.mem_nhds hout)
+  have hev₁ := eventually_section_mem hV hsc hVσ (isOpen_interior.mem_nhds hin)
+  have hev₂ := eventually_section_mem hV hsc hVσ'
+    (Kc.isClosed_M₂.isOpen_compl.mem_nhds hout)
   have hev₃ : ∀ᶠ ε in 𝓝 (0 : ℝ), |ε| < r / 2 := by
     have := Metric.ball_mem_nhds (0 : ℝ) hσ
     filter_upwards [this] with ε hε

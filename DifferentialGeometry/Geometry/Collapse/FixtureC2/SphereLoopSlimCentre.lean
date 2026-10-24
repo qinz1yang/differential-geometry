@@ -15,7 +15,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
-attribute [local instance] loopMS3_FXC2
+attribute [local instance] loop
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,35 +27,23 @@ section Data
 
 variable {R : ℝ} (hR : 0 < R) (z₀ : S2)
 
-def slimVol_FXC2 : ℝ := Classical.choose (exists_loopMetric3_volume_FXC2 hR z₀) / R ^ 3
+def slimVol : ℝ := Classical.choose (exists_loopMetric3_volume hR z₀) / R ^ 3
 
-theorem slimVol_pos_FXC2 : 0 < slimVol_FXC2 hR z₀ :=
-  div_pos (Classical.choose_spec (exists_loopMetric3_volume_FXC2 hR z₀)).1 (by positivity)
+theorem slimVol_pos : 0 < slimVol hR z₀ :=
+  div_pos (Classical.choose_spec (exists_loopMetric3_volume hR z₀)).1 (by positivity)
 
-def slimCurvA_FXC2 (K : ℕ) : ℝ :=
-  max 0 (Classical.choose (exists_loopMetric3_curvature_bounds_FXC2 K))
+def slimCurvA (K : ℕ) : ℝ :=
+  max 0 (Classical.choose (exists_loopMetric3_curvature_bounds K))
 
-def slimA_FXC2 (K : ℕ) (R : ℝ) : ℝ → ℝ := fun _ => R ^ (K + 2) * slimCurvA_FXC2 K
-
-variable {Δ σs vs : ℝ} {K : ℕ}
-
-def slimBeta0_FXC2 (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
-    (hK : 5 ≤ K) : ℝ :=
-  Classical.choose (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
-    (slimVol_pos_FXC2 hR z₀) (slimA_FXC2 K R))
-
-theorem slimBeta0_pos_FXC2 (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
-    (hK : 5 ≤ K) : 0 < slimBeta0_FXC2 hR z₀ hΔ hσs hσs1 hvs hK :=
-  (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1 hvs K hK
-    (slimVol_pos_FXC2 hR z₀) (slimA_FXC2 K R))).1
+def slimA (K : ℕ) (R : ℝ) : ℝ → ℝ := fun _ => R ^ (K + 2) * slimCurvA K
 
 end Data
 
-theorem ballVolume_nCM_FXC2 (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) (j : LoopC_FXC2 ℓ) :
-    ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR) j 1 =
+theorem ballVolume_nCM (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (j : LoopC ℓ) :
+    ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR) j 1 =
       ENNReal.ofReal R⁻¹ ^ 3 *
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ)
-          (riemannianBallOf (loopMetric3_FXC2 ℓ) j R) := by
+        Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
+          (riemannianBallOf (loopMetric3 ℓ) j R) := by
   unfold ballVolume
   rw [normalizedCenterMetric_ball, one_mul]
   unfold normalizedCenterMetric
@@ -66,97 +54,12 @@ theorem ballVolume_nCM_FXC2 (ℓ : LoopLen_FXC2) {R : ℝ} (hR : 0 < R) (j : Loo
   have hfin : Module.finrank ℝ E3 = 3 := by simp
   rw [hfin]
 
-theorem loopVolume_lt_top_FXC2 (ℓ : LoopLen_FXC2) (S : Set (LoopC_FXC2 ℓ)) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) S < ⊤ := by
-  let _ : MeasurableSpace (LoopC_FXC2 ℓ) := borel _
-  have _ : BorelSpace (LoopC_FXC2 ℓ) := ⟨rfl⟩
+theorem loopVolume_lt_top (ℓ : LoopLen) (S : Set (LoopC ℓ)) :
+    Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ) S < ⊤ := by
+  let _ : MeasurableSpace (LoopC ℓ) := borel _
+  have _ : BorelSpace (LoopC ℓ) := ⟨rfl⟩
   have := Integral.Measure.riemannianVolumeMeasure_isLocallyFiniteMeasure (I := 𝓡 3)
-    (loopMetric3_FXC2 ℓ)
+    (loopMetric3 ℓ)
   exact (measure_mono (subset_univ S)).trans_lt isCompact_univ.measure_lt_top
-
-theorem exists_slimCentre_loop_FXC2 {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs)
-    (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs) (hK : 5 ≤ K) {R : ℝ} (hR : 0 < R) (hR1 : 1 ≤ R)
-    (z₀ : S2) (ℓ : LoopLen_FXC2) (hℓ2 : 2 * R ≤ ℓ.1) (j : LoopC_FXC2 ℓ) (a : ℝ)
-    (hja : j = loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a (z₀, 0))) {β : ℕ → ℝ} (hβ1 : 0 < β 1)
-    (hβ0 : β 1 < slimBeta0_FXC2 hR z₀ hΔ hσs hσs1 hvs hK)
-    (hJ : ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
-      Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox (LoopC_FXC2 ℓ) (WithLp 2 (ℝ × Z))
-        ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _
-        j (WithLp.toLp 2 ((0 : ℝ), z))
-        (β 1))) :
-    ∃ S : SlimCentre (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
-        (fun _ => R) (fun _ => hR) (β 1) Δ σs K
-        j,
-      (let P := S.packet
-      letI := S.instZ
-      let hMc : CompleteSpace (LoopC_FXC2 ℓ) := complete_of_compact
-      letI := (loopMS3_FXC2 ℓ).rescale ((fun _ : LoopC_FXC2 ℓ => R)
-        j)⁻¹
-        (inv_pos.mpr hR)
-      letI := radialScaledBundle (loopMetric3_FXC2 ℓ) ((fun _ : LoopC_FXC2 ℓ => R)
-        j)⁻¹ (inv_pos.mpr hR)
-      letI : IsContinuousRiemannianBundle E3 (fun x : LoopC_FXC2 ℓ => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous (loopMetric3_FXC2 ℓ) ((fun _ : LoopC_FXC2 ℓ => R)
-          j)⁻¹ (inv_pos.mpr hR)
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) (LoopC_FXC2 ℓ) :=
-        radialScaledManifold (m := loopMS3_FXC2 ℓ) (loopMetric3_FXC2 ℓ)
-          (loopMS3_hmetric_FXC2 ℓ) ((fun _ : LoopC_FXC2 ℓ => R)
-            j)⁻¹ (inv_pos.mpr hR)
-      letI : CompleteSpace (LoopC_FXC2 ℓ) :=
-        ((loopMS3_FXC2 ℓ).rescale_completeSpace_iff ((fun _ : LoopC_FXC2 ℓ => R)
-          j)⁻¹ (inv_pos.mpr hR)).mpr hMc
-      P.cutoff = P.toSlimChart.formulaCutoff) ∧
-      ∀ x ∈ ball j (10 ^ 6 * Δ * R),
-        |S.coord x - (letI := S.instZ
-          @KleinerLottApprox.toFun (LoopC_FXC2 ℓ) (WithLp 2 (ℝ × S.Z))
-            ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _
-            j _ (β 1) S.split x).fst| < vs := by
-  have hspec := (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1
-    hvs K hK (slimVol_pos_FXC2 hR z₀) (slimA_FXC2 K R))).2
-  obtain ⟨o⟩ := loopOrientation_FXC2 ℓ
-  refine hspec (β 1) hβ1 hβ0 (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ) o
-    (fun _ => R) (fun _ => hR) j
-    (4 * (β 1)⁻¹ + 5) (by linarith only) hJ ?_ ?_
-  · intro x _
-    refine (loopMetric3_sectional_FXC2 ℓ x).mono ?_
-    exact neg_nonpos.mpr (sq_nonneg _)
-  · refine ⟨slimVol_pos_FXC2 hR z₀, ?_, ?_, ?_⟩
-    · change slimVol_FXC2 hR z₀ ≤ (ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR)
-        j 1).toReal
-      have hfin : ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR)
-          j 1 ≠ ⊤ := by
-        rw [ballVolume_nCM_FXC2]
-        exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-          (loopVolume_lt_top_FXC2 ℓ _).ne
-      rw [← ENNReal.ofReal_le_iff_le_toReal hfin, ballVolume_nCM_FXC2]
-      have hw := (Classical.choose_spec (exists_loopMetric3_volume_FXC2 hR z₀)).2 ℓ a hℓ2
-      have h1 : ENNReal.ofReal (slimVol_FXC2 hR z₀) = ENNReal.ofReal R⁻¹ ^ 3 *
-          ENNReal.ofReal (Classical.choose (exists_loopMetric3_volume_FXC2 hR z₀)) := by
-        rw [← ENNReal.ofReal_pow (inv_nonneg.mpr hR.le), ← ENNReal.ofReal_mul (pow_nonneg (inv_nonneg.mpr hR.le) 3)]
-        congr 1
-        unfold slimVol_FXC2
-        rw [div_eq_mul_inv, ← inv_pow, mul_comm]
-      rw [h1, hja]
-      exact mul_le_mul_of_nonneg_left hw zero_le
-    · intro y _
-      change SectionalBoundedBelowAt (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR) y _
-      unfold normalizedCenterMetric
-      refine (sectionalBoundedBelowAt_scaleMetric_iff _).mpr
-        ((loopMetric3_sectional_FXC2 ℓ y).mono ?_)
-      exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (inv_nonneg.mpr (sq_nonneg _)))
-        (inv_nonneg.mpr (sq_nonneg _))
-    · intro R' _ _ k hk y _
-      change curvatureDerivativeNorm (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR) k y ≤
-        slimA_FXC2 K R R'
-      rw [normalizedCenterMetric_derivative, curvatureDerivativeNorm_eq_curvDerivNorm]
-      have hA := Classical.choose_spec (exists_loopMetric3_curvature_bounds_FXC2 K) ℓ k hk y
-      have hA' : curvDerivNorm k (loopMetric3_FXC2 ℓ) y ≤ slimCurvA_FXC2 K :=
-        hA.trans (le_max_right _ _)
-      have hA0 : 0 ≤ slimCurvA_FXC2 K := le_max_left _ _
-      calc R ^ (k + 2) * curvDerivNorm k (loopMetric3_FXC2 ℓ) y ≤ R ^ (k + 2) * slimCurvA_FXC2 K :=
-            mul_le_mul_of_nonneg_left hA' (pow_nonneg hR.le _)
-        _ ≤ R ^ (K + 2) * slimCurvA_FXC2 K :=
-            mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 (Nat.add_le_add_right hk 2)) hA0
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -54,7 +55,7 @@ def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Pro
             Nonempty (GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q) ∧ E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
-            DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry E.toMetricCutCapEvent ∧
+            DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry E.toMetricCutCapEvent ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
               riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
@@ -106,7 +107,7 @@ theorem geometric_horizon_production_of_strong
       (G.spatiallyCanonicalBefore_of_threshold_le (le_max_right _ _) hspatG) hncG
   exact ⟨Q, E, hinitE, q, hEG, hInvK, hqf.trans hpf.symm, hqD.trans hpD.symm,
     hqm.trans hpm.symm, hqε.trans hpε.symm, hqc.trans hpc.symm, hrec, hbfr, hctrl,
-    DifferentialGeometry.RicciFlow.Surgery.actual_metric_event_geometry E.toMetricCutCapEvent hbfr hctrl, hdebit⟩
+    DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry E.toMetricCutCapEvent hbfr hctrl, hdebit⟩
 
 theorem geometric_horizon_production
     (P : OrientedThreeStage.{u}) (g : P.Metric)

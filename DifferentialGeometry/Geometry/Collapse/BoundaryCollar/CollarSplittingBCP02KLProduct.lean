@@ -18,7 +18,7 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSpace W.Carrier]
+theorem CuspEmbedding.exists_kleinerLott_product_of_contract [ConnectedSpace W.Carrier]
     (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
@@ -46,13 +46,13 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
       ∀ x, r⁻¹ * (riemannianEDistOf g x (e.toFun q₀)).toReal ≤ β⁻¹ + β →
         (f.toFun x).snd = (invFunOn e.toFun cuspDomain x).1 := by
   have hb := fun p (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) =>
-    e.bcp01_band_of_contract hK hδ0 hδ hε hε1 hη hZ hp h2 h98
+    e.band_of_contract hK hδ0 hδ hε hε1 hη hZ hp h2 h98
   clear hZ
   have hβγ : β < (β + 1) / 2 := by linarith only [hβ1]
   have hγ1 : (β + 1) / 2 < 1 := by linarith only [hβ1]
   have hrβ' : r ≤ β ^ 3 / (2000 * (1 + 0)) := by rw [add_zero, mul_one]; exact hrβ
   obtain ⟨hρ, hε'0, hε'b, -, -, -, -, hδ34, hinvβ⟩ :=
-    bcp02_parameters hβ hβγ hγ1 le_rfl hδβ hε hεβ hr hrβ'
+    parameters_of_small_scale hβ hβγ hγ1 le_rfl hδβ hε hεβ hr hrβ'
   have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
   have hηz₀ := (hb q₀ hq₀ hz2 hz98).1
   set z₀ : ℝ := q₀.2.val 0 with hz₀
@@ -68,7 +68,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
   have hρ1 : ρ₁ ≤ 1 / 1000 := le_trans hρ (by linarith only [hb1])
   set ε' : ℝ := ε * (1 - δ)⁻¹ with hε'
   have hε'40 : ε' ≤ β ^ 2 / 40 := le_trans hε'b (by linarith only [sq_nonneg β])
-  have hΔ := e.bcp02_slab_derivative hη (fun p hp h2 h98 => (hb p hp h2 h98).2.1) hz4 hz96 hρ1
+  have hΔ := e.slab_derivative hη (fun p hp h2 h98 => (hb p hp h2 h98).2.1) hz4 hz96 hρ1
   clear hη hb
   have hinv : ∀ p ∈ cuspDomain, invFunOn e.toFun cuspDomain (e.toFun p) = p :=
     fun p hp => e.injOn_cuspDomain.leftInvOn_invFunOn hp
@@ -98,7 +98,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
       hup16 hδ34 hε'0 hΔ (hball x hx) (hball x' hx')
   have hbuf := fun x x' (hx : r⁻¹ * (riemannianEDistOf g x p₀).toReal ≤ R₁)
       (hx' : r⁻¹ * (riemannianEDistOf g x' p₀).toReal ≤ R₁) =>
-    e.bcp02_distortion (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
+    e.bilipschitz_product_comparison (η := η) hβ hβ1 hδβ hr hR₁0 hρ hz4 hz96 hε'0 hε'40 hΔ hx hx'
   clear hball hΔ
   have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
   have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
@@ -114,7 +114,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
       _ = β / 10 + β ^ 3 / 10 := by rw [hinvβ', mul_one]
       _ < β / 4 := by linarith only [h3, hβ]
   refine ⟨(invFunOn e.toFun cuspDomain p₀).1, by rw [hinv₀], ?_⟩
-  exact @PointedBallApprox.exists_kleinerLott_with_product_coordinates_BCUSP1 W.Carrier
+  exact @PointedBallApprox.exists_kleinerLott_with_product_coordinates W.Carrier
     ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
     (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (div_nonneg (sq_nonneg β) (by norm_num))
     (by linarith only [hb1]) herr Topology.Torus
@@ -128,7 +128,7 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
       change Real.sqrt (s ^ 2 + (r⁻¹ * Real.exp (-z₀ / 2) * (riemannianEDistOf e.cusp.torusMetric
         t (invFunOn e.toFun cuspDomain p₀).1).toReal) ^ 2) ≤ β⁻¹ + β - β / 4 at hst
       rw [hinv₀] at hst
-      exact e.bcp02_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
+      exact e.coordinate_coverage hq₀ hβ hβ1 hr hδ0 hδβ hρ0 hρ
         (mul_le_mul_of_nonneg_left hRle hr.le) hRle hz4 hz96 hε'0.le hε'b hΔlip s t hst)
     Topology.Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
     (fun _ _ => rfl)
@@ -137,7 +137,7 @@ namespace BoundaryCollarPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem exists_kleinerLott_product_BCUSP1 [ConnectedSpace W.Carrier]
+theorem exists_kleinerLott_product [ConnectedSpace W.Carrier]
     (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) {β r : ℝ} (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
     (hβ1 : β < 1) (hwβ : w₀ ≤ β ^ 2 / 1000) (hεβ : ε ≤ β ^ 2 / 1000) (hrβ : r ≤ β ^ 3 / 2000)
@@ -152,7 +152,7 @@ theorem exists_kleinerLott_product_BCUSP1 [ConnectedSpace W.Carrier]
       (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r) ∧
       ∀ x, r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal ≤ β⁻¹ + β →
         (f.toFun x).snd = (invFunOn (P.cusp.collar i).toFun cuspDomain x).1 :=
-  (P.cusp.collar i).exists_kleinerLott_product_of_contract_BCUSP1 hK (P.cusp.collar i).delta_nonneg
+  (P.cusp.collar i).exists_kleinerLott_product_of_contract hK (P.cusp.collar i).delta_nonneg
     (by linarith only [P.threshold]) P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i)
     q₀ hr hβ hβ1 hwβ hεβ hrβ hz2 hz98 hη5 hη95
 
@@ -162,7 +162,7 @@ namespace BoundaryExportPacket
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem cusp_splitting_BCUSP1 [ConnectedSpace W.Carrier]
+theorem cusp_splitting [ConnectedSpace W.Carrier]
     (P : BoundaryExportPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) (β γ L r : ℝ) (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
     (hβγ : β < γ) (hγ1 : γ < 1) (hL : 0 ≤ L) (hwβ : w₀ ≤ β ^ 2 / 1000)
@@ -227,7 +227,7 @@ theorem cusp_splitting_BCUSP1 [ConnectedSpace W.Carrier]
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
     have h3 : 0 ≤ β ^ 3 := by positivity
     exact mul_le_mul_of_nonneg_left (by linarith only [hL1]) h3
-  exact ⟨P.toBoundaryCollarPacket.exists_kleinerLott_product_BCUSP1 hK hε i q₀ hr hβ
+  exact ⟨P.toBoundaryCollarPacket.exists_kleinerLott_product hK hε i q₀ hr hβ
       (hβγ.trans hγ1) hwβ hεβ hrβ' hz2 hz98 hη5 hη95,
     P.adapted i β γ L r q₀ hr hβ hβγ hγ1 hL hwβ hεβ hrβ hz2 hz98 hη5 hη95⟩
 

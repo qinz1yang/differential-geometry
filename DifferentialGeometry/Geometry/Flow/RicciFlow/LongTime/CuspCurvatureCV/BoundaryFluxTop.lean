@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.VelocityPostTopWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.CurvatureBoundTop
 import DifferentialGeometry.Geometry.Curvature.FluxIntegral
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.VelocityPost
 
 set_option autoImplicit false
 noncomputable section
@@ -13,8 +15,8 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
-    (M : PrescribedCuspMeridianTop_CPQ cores) :
+theorem PrescribedCuspMeridianTop.boundary_sub_flux_lt_pi
+    (M : PrescribedCuspMeridianTop cores) :
     ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ →
       ∀ (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
@@ -48,8 +50,8 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
                 (diskMapInwardConormal (Gw t₀) (Subtype.val ∘ Q) (circleMap 0 1 θ)) *
                   Real.sqrt (diskMapConformalCoefficient (Gw t₀) (Subtype.val ∘ Q)
                     (circleMap 0 1 θ))) < Real.pi := by
-  obtain ⟨L₁, hL₁0, hL₁1, hfin⟩ := M.boundary_integral_le_of_ball_curvature_TBD
-  obtain ⟨L₂, hL₂0, hL₂1, hsp⟩ := M.speed_transported_le_TBD
+  obtain ⟨L₁, hL₁0, hL₁1, hfin⟩ := M.boundary_integral_le_of_ball_curvature
+  obtain ⟨L₂, hL₂0, hL₂1, hsp⟩ := M.speed_transported_le
   obtain ⟨T, hT⟩ := cores.accuracy_decay (1 / 12) (by norm_num)
   refine ⟨max M.exterior.start T, le_max_left _ _, ?_⟩
   intro t₀ ht₀ hT₁ Gw Φ hG₀ hvel Uo γU Q φ N hN hDN hQ hγγ hφ hmono hper htrace hconf
@@ -67,7 +69,7 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     have h := hper (-π)
     rwa [show -π + 2 * π = π by ring] at h
   have hk := hfin t₀ ht₀ hacc (Subtype.val ∘ Q) hN hQ hDN hconf hφ hmono hdeg htrace (κ₁ := 1)
-    (fun x => M.curvature_bound_of_metric_error_CV t₀ ht₀ hacc h12.le x)
+    (fun x => M.curvature_bound_of_metric_error t₀ ht₀ hacc h12.le x)
   rw [hG₀]
   have hcirc : ∀ θ : ℝ, circleMap 0 1 θ ∈ Metric.closedBall (0 : ℂ) 1 := fun θ => by
     simp [Metric.mem_closedBall, dist_zero_right]
@@ -75,7 +77,7 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     fun θ => ((hQ _ (hDN (hcirc θ))).contMDiffAt (hN.mem_nhds (hDN (hcirc θ)))).mdifferentiableAt
       (by simp)
   have hγd : ∀ x, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) (loopLift (M.transported t₀ ht₀)) x :=
-    fun x => ((M.transported_contMDiff_TBD t₀ ht₀) x).mdifferentiableAt (by simp)
+    fun x => ((M.transported_contMDiff t₀ ht₀) x).mdifferentiableAt (by simp)
   have hB : ∀ θ : ℝ, Real.sqrt ((postMetric F.observation t₀).inner
         ((Subtype.val ∘ Q) (circleMap 0 1 θ))
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => Φ r ((Subtype.val ∘ Q) (circleMap 0 1 θ))) t₀ 1)
@@ -89,9 +91,9 @@ theorem PrescribedCuspMeridianTop_CPQ.boundary_sub_flux_lt_pi_CV
     have hs := hsp t₀ ht₀ (φ θ)
     have htpos : 0 < t₀ := cores.start_pos.trans_le (M.exterior.after_cores.trans ht₀)
     rw [Real.sqrt_mul htpos.le, mul_assoc] at hs
-    exact mul_le_of_scaled_TBD (Real.sqrt_nonneg _)
+    exact mul_le_of_scaled (Real.sqrt_nonneg _)
       (mul_nonneg (Real.sqrt_nonneg _) hL₂0.le) (hvel (φ θ)) hs
-  have hf := abs_integral_flux_le_CV (postMetric F.observation t₀) hUd
+  have hf := abs_integral_flux_le (postMetric F.observation t₀) hUd
     (fun θ => hconf _ (hcirc θ)) hγd (hφ.of_le (by simp)) hmono hdeg htrace
     (fun θ => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => Φ r ((Subtype.val ∘ Q) (circleMap 0 1 θ))) t₀ 1)
     hB

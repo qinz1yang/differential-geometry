@@ -7,7 +7,7 @@ noncomputable section
 universe u uE uH
 namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

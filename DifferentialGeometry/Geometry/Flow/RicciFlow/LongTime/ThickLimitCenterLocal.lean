@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -153,6 +153,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -172,7 +173,7 @@ variable {W : Type*} [TopologicalSpace W] [ChartedSpace ThreeSpace W]
 private local instance measW_O7 : MeasurableSpace W := borel W
 private local instance borelW_O7 : BorelSpace W := ⟨rfl⟩
 
-theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c T t : ℝ}
+theorem deficit_ge_of_pullback {X : OrientedThreeStage.{u}} (m : X.Metric) {c T t : ℝ}
     (hTc : 0 < T + c) (ht : 0 < t)
     (hRlow : ∀ x, -(3 / (2 * (T + c))) ≤ metricScalarAt m x)
     (f : W → X.Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
@@ -180,7 +181,7 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
     (hκB : ∀ y ∈ B, κ ≤ metricScalarAt (scaleMetric t⁻¹ (inv_pos.mpr ht)
       (localPullMetric m f hf)) y + 3 * t / (2 * (T + c))) :
     Real.sqrt t * κ * (riemannianVolumeMeasure ThreeModel W (scaleMetric t⁻¹ (inv_pos.mpr ht)
-      (localPullMetric m f hf)) B).toReal ≤ metricDeficit_O7 m c T := by
+      (localPullMetric m f hf)) B).toReal ≤ metricDeficit m c T := by
   let μ := riemannianVolumeMeasure ThreeModel X.Carrier m
   have : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel) (M := X.Carrier) _
@@ -188,8 +189,8 @@ theorem deficit_ge_of_pullback_O7 {X : OrientedThreeStage.{u}} (m : X.Metric) {c
   have hcont : Continuous (metricScalarAt m) := (metricScalar_smooth m).continuous
   have hint : Integrable (metricScalarAt m) μ :=
     hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hdef : metricDeficit_O7 m c T = ∫ x, (metricScalarAt m x + k) ∂μ := by
-    unfold metricDeficit_O7
+  have hdef : metricDeficit m c T = ∫ x, (metricScalarAt m x + k) ∂μ := by
+    unfold metricDeficit
     rw [integral_add hint (integrable_const _), integral_const, smul_eq_mul, Measure.real_def,
       mul_comm]
   have hopen : Topology.IsOpenEmbedding f :=

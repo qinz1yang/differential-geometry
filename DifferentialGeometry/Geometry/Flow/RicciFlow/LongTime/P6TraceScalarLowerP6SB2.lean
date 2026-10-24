@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem lipschitzOnWith_inv_max_scalar_Icc_P6SB2 {P : OrientedThreeStage.{u}}
+theorem lipschitzOnWith_inv_max_scalar_Icc {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
@@ -76,7 +78,7 @@ theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-theorem inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2
+theorem inv_max_scalar_sub_le_of_time_local_derivative_control
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -129,7 +131,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2
         funext w
         change metricScalarAt (G.flow.base.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc_P6SB2 G.equation hM
+      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le
@@ -221,7 +223,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2
         abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
   exact hrec
 
-theorem scalar_gt_of_time_local_derivative_control_P6SB2
+theorem scalar_gt_of_time_local_derivative_control
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -244,32 +246,18 @@ theorem scalar_gt_of_time_local_derivative_control_P6SB2
       M < metricScalarAt (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) := by
   intro v hav hvt
-  have hrec := inv_max_scalar_sub_le_of_time_local_derivative_control_P6SB2 hat A hM hbound v hav
+  have hrec := inv_max_scalar_sub_le_of_time_local_derivative_control hat A hM hbound v hav
     hvt
-  generalize hRt : metricScalarAt (H.stageMetric (H.activeStage t) t) y = Rt at hrec hend htime
-  generalize hRv : metricScalarAt (H.stageMetric (H.activeStage v) v)
-    (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) = Rv at hrec ⊢
-  have hRt0 : 0 < Rt := by linarith
-  have hmaxt : max M Rt = Rt := max_eq_right (by linarith)
+  have hmaxt : max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y) =
+      metricScalarAt (H.stageMetric (H.activeStage t) t) y := max_eq_right (by linarith)
   rw [hmaxt] at hrec
-  have hav' : (a : ℝ) ≤ v := hav
-  have hvt' : (v : ℝ) ≤ t := hvt
-  have hC : (Ctime : ℝ) * ((t : ℝ) - v) ≤ (2 * Rt)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : (0 : ℝ) < 2 * Rt)]
-    have h1 : (Ctime : ℝ) * ((t : ℝ) - v) * Rt ≤ Ctime * Rt * ((t : ℝ) - a) := by
-      have hCt : 0 ≤ (Ctime : ℝ) * Rt := mul_nonneg Ctime.coe_nonneg hRt0.le
-      nlinarith [Ctime.coe_nonneg]
-    linarith
-  by_contra hle
-  push Not at hle
-  have hmaxv : max M Rv = M := max_eq_left hle
-  rw [hmaxv] at hrec
-  have hup := (abs_le.mp hrec).2
-  have h2 : M⁻¹ ≤ Rt⁻¹ + (2 * Rt)⁻¹ := by linarith
-  have h3 : Rt⁻¹ + (2 * Rt)⁻¹ = 3 / (2 * Rt) := by field_simp; ring
-  rw [h3] at h2
-  have h4 : 2 * Rt ≤ 3 * M := by
-    rw [inv_eq_one_div, div_le_div_iff₀ hM (by positivity)] at h2
+  refine DifferentialGeometry.lt_of_two_mul_lt_of_abs_inv_max_sub_le hM (by linarith) hrec ?_
+  have hle : (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (v : ℝ)) ≤
+      (Ctime : ℝ) * metricScalarAt (H.stageMetric (H.activeStage t) t) y *
+        ((t : ℝ) - (a : ℝ)) := by
+    apply mul_le_mul_of_nonneg_left _ (mul_nonneg Ctime.coe_nonneg (by linarith))
+    have hav' : (a : ℝ) ≤ (v : ℝ) := hav
     linarith
   linarith
 

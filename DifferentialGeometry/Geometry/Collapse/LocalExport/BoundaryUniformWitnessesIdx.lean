@@ -22,10 +22,10 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem lpa02_witnesses_at_scale_boundary_BDRY3_IDX :
+theorem exists_model_witness_at_scale_on_completion_succ :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
@@ -52,7 +52,7 @@ theorem lpa02_witnesses_at_scale_boundary_BDRY3_IDX :
             Nonempty (@KleinerLottApprox ((W n).pieceInterior ⊤) C
               ((inducedMetricSpace (ĝ n)).rescale (s * ρ p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ p))))
               mC p o δ) := by
-  obtain ⟨δS, hδS, hmain⟩ := lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX
+  obtain ⟨δS, hδS, hmain⟩ := uniform_joint_zero_witnesses_boundary_succ
   refine ⟨δS, hδS, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc δ' T hδ' δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ hcomp heq
   obtain ⟨V, hTV, δ, hδ0, hδδ', hev⟩ := hmain K hK A hA hΛ hw hwc (ε := 1 / 2) (e := 1 / 80)

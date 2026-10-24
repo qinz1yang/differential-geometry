@@ -3,6 +3,10 @@ import DifferentialGeometry.Geometry.Neck.NeckRmBoundCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalizedTransferP6ST2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckRmBoundCXCC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -49,7 +53,7 @@ private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) 
     linarith
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.depth_add_of_level_CXCC {eps eta D : ℝ} {U : Set M} {v : M}
+theorem SpatialLocalCap.depth_add_of_level {eps eta D : ℝ} {U : Set M} {v : M}
     (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hD : 0 < D)
     (deep : ∀ y ∈ L.tube, D ≤ metricDistance g x y) (θ : Sphere 2) {t : ℝ}
@@ -65,14 +69,14 @@ theorem SpatialLocalCap.depth_add_of_level_CXCC {eps eta D : ℝ} {U : Set M} {v
     constructor <;> linarith [hs.1, hs.2]
   have hxcore : x ∈ L.core.carrier := interior_subset L.center_inside
   have hcoreU : L.core.carrier ⊆ U := fun y hy => interior_subset (L.core_inside hy)
-  have hz0 : nk.map (θ, 0) ∈ L.tube := L.neck_mem_tube_CXCC nk hnk ⟨le_rfl, zero_le_one⟩
+  have hz0 : nk.map (θ, 0) ∈ L.tube := L.neck_mem_tube nk hnk ⟨le_rfl, zero_le_one⟩
   have hx0 : riemannianEDistOf g x (nk.map (θ, 0)) ≠ ⊤ := by
     intro htop
     have hd := deep _ hz0
     unfold metricDistance at hd
     rw [htop, ENNReal.toReal_top] at hd
     linarith
-  have hax := nk.edist_axial_le_CXCC (by linarith) θ (a := 0) (b := t)
+  have hax := nk.edist_axial_le (by linarith) θ (a := 0) (b := t)
     (hsrcw ⟨le_rfl, by norm_num⟩) (hsrcw ⟨by linarith [ht.1], by linarith [ht.2]⟩)
   have hfin : riemannianEDistOf g x (nk.map (θ, t)) ≠ ⊤ :=
     ne_top_of_le_ne_top
@@ -81,27 +85,27 @@ theorem SpatialLocalCap.depth_add_of_level_CXCC {eps eta D : ℝ} {U : Set M} {v
   have hnotcore : nk.map (θ, t) ∉ L.core.carrier := by
     intro hc
     rcases le_or_gt t 1 with h1 | h1
-    · have h := (L.neck_mem_core_iff_CXCC nk hnk hwin ⟨by linarith [ht.1], h1⟩).mp hc
+    · have h := (L.neck_mem_core_iff nk hnk hwin ⟨by linarith [ht.1], h1⟩).mp hc
       linarith [ht.1]
-    · exact L.neck_not_mem_of_one_lt_CXCC nk hnk hwin ⟨h1, by linarith [ht.2]⟩ (hcoreU hc)
-  have hsplit := riemannianEDistOf_add_le_of_frontier_CXCC g L.core.compact.isClosed hxcore
+    · exact L.neck_not_mem_of_one_lt nk hnk hwin ⟨h1, by linarith [ht.2]⟩ (hcoreU hc)
+  have hsplit := riemannianEDistOf_add_le_of_frontier g L.core.compact.isClosed hxcore
     hnotcore (r := ENNReal.ofReal D)
     (c := ENNReal.ofReal ((4 / 5) / Real.sqrt (metricScalarAt g v))) (by
       intro q hq
-      rw [L.frontier_core_eq_neck_CXCC nk hnk] at hq
+      rw [L.frontier_core_eq_neck nk hnk] at hq
       obtain ⟨⟨θ1, s⟩, hs, rfl⟩ := hq
       have hs0 : s = 0 := hs.2
       subst hs0
       exact ⟨ENNReal.ofReal_le_of_le_toReal
-          (deep _ (L.neck_mem_tube_CXCC nk hnk ⟨le_rfl, zero_le_one⟩)),
-        nk.ofReal_le_edist_of_level_gap_CXCC heta θ1 θ (by simp)
+          (deep _ (L.neck_mem_tube nk hnk ⟨le_rfl, zero_le_one⟩)),
+        nk.ofReal_le_edist_of_level_gap heta θ1 θ (by simp)
           (by linarith [ht.1]) (by linarith [ht.2])⟩)
   have hγ0 : (0 : ℝ) ≤ (4 / 5) / Real.sqrt (metricScalarAt g v) :=
     div_nonneg (by norm_num) (Real.sqrt_nonneg _)
   rw [← ENNReal.ofReal_add hD.le hγ0] at hsplit
   exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp hsplit
 
-theorem SpatialLocalCap.ball_subset_of_level_two_CXCC {eps eta r : ℝ} {U U' : Set M} {v : M}
+theorem SpatialLocalCap.ball_subset_of_level_two {eps eta r : ℝ} {U U' : Set M} {v : M}
     (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hUc : IsClosed U)
     (hr : 0 ≤ r) (hball : riemannianBallOf g x r ⊆ U) (hxint : x ∈ interior U')
@@ -120,25 +124,25 @@ theorem SpatialLocalCap.ball_subset_of_level_two_CXCC {eps eta r : ℝ} {U U' : 
   have hs2 : s = 2 := hs.2
   subst hs2
   have hqU : nk.map (θ, 2) ∉ U :=
-    L.neck_not_mem_of_one_lt_CXCC nk hnk hwin ⟨by norm_num, by norm_num⟩
-  have hsplit := riemannianEDistOf_add_le_of_frontier_CXCC g hUc hxU hqU
+    L.neck_not_mem_of_one_lt nk hnk hwin ⟨by norm_num, by norm_num⟩
+  have hsplit := riemannianEDistOf_add_le_of_frontier g hUc hxU hqU
     (r := ENNReal.ofReal r)
     (c := ENNReal.ofReal ((4 / 5) / Real.sqrt (metricScalarAt g v))) (by
       intro z hz
       have hzf := hz
-      rw [L.frontier_eq_neck_CXCC nk hnk] at hz
+      rw [L.frontier_eq_neck nk hnk] at hz
       obtain ⟨⟨θ1, s⟩, hs, rfl⟩ := hz
       have hs1 : s = 1 := hs.2
       subst hs1
       refine ⟨le_of_not_gt fun hlt => hzf.2 ?_,
-        nk.ofReal_le_edist_of_level_gap_CXCC heta θ1 θ (by simp) (by norm_num) (by norm_num)⟩
+        nk.ofReal_le_edist_of_level_gap heta θ1 θ (by simp) (by norm_num) (by norm_num)⟩
       exact interior_maximal hball (DifferentialGeometry.isOpen_riemannianBallOf g x r) hlt)
   have hγ0 : (0 : ℝ) ≤ (4 / 5) / Real.sqrt (metricScalarAt g v) :=
     div_nonneg (by norm_num) (Real.sqrt_nonneg _)
   rwa [← ENNReal.ofReal_add hr hγ0] at hsplit
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SpatialNeck.subset_ball_of_levels_CXCC {eta r : ℝ} {U U' : Set M} {v : M}
+theorem SpatialNeck.subset_ball_of_levels {eta r : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hr : 0 ≤ r)
     (hU : U ⊆ riemannianBallOf g x (2 * r)) (hlevel1 : ∀ θ : Sphere 2, nk.map (θ, 1) ∈ U)
     (hU' : ∀ y ∈ U', y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) :
@@ -160,7 +164,7 @@ theorem SpatialNeck.subset_ball_of_levels_CXCC {eta r : ℝ} {U U' : Set M} {v :
     have htw : |t| < eta⁻¹ := by
       rw [abs_lt]
       constructor <;> linarith [ht.1, ht.2]
-    have hzy := nk.edist_axial_le_CXCC (by linarith) θ h1w htw
+    have hzy := nk.edist_axial_le (by linarith) θ h1w htw
     have hzy' : riemannianEDistOf g (nk.map (θ, 1)) (nk.map (θ, t)) ≤
         ENNReal.ofReal ((101 / 100) / Real.sqrt (metricScalarAt g v)) := by
       refine hzy.trans (ENNReal.ofReal_le_ofReal ?_)
@@ -184,7 +188,7 @@ theorem SpatialNeck.subset_ball_of_levels_CXCC {eta r : ℝ} {U U' : Set M} {v :
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hxz
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.extension_bounds_CXCC {eta C2 : ℝ} {U U' : Set M} {v : M}
+theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hC2 : 1 ≤ C2)
     (hQ : 0 < metricScalarAt g x)
     (hvb : C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g v ∧
@@ -231,10 +235,10 @@ theorem SpatialNeck.extension_bounds_CXCC {eta C2 : ℝ} {U U' : Set M} {v : M}
     · have h := hrm y hyU
       linarith
     · rw [metricRm04_apply]
-      have h := nk.sqrt_rmNormSq_map_le_CXCC (hw θ ht)
+      have h := nk.sqrt_rmNormSq_map_le (hw θ ht)
       linarith [hvb.2]
 
-theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η')
+theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η')
     (hη' : η' < 1 / 11) (W : SpatialCanonicalWitness g η C1 C2 x)
     (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = .cap c d)
     (hm : m ≤ 1 / (10 * C1 * Real.sqrt C2)) :
@@ -246,16 +250,16 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   have hη'pos : 0 < η' := by linarith only [hηpos, hη]
   have heta : 13000 * η < 1 / 11 := by linarith only [hη, hη']
   obtain ⟨Ψ, hΨx, hUsub, hΨU, L', hL'tube, hfront', v', nk', hnk'⟩ :=
-    L.exists_collar_extension_CXCC W.domain.compact nk hnk hη hη'
+    L.exists_collar_extension W.domain.compact nk hnk hη hη'
   have hQ : 0 < metricScalarAt g x := W.Q_pos
   have hQv : 0 < metricScalarAt g v := nk.Q_pos
   have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr hQ
   have hsV : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr hQv
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
   have hlev1 : ∀ θ : Sphere 2, nk.map (θ, 1) ∈ W.domain.carrier := fun θ =>
-    L.tube_subset_CXCC (L.neck_mem_tube_CXCC nk hnk ⟨zero_le_one, le_rfl⟩)
+    L.tube_subset (L.neck_mem_tube nk hnk ⟨zero_le_one, le_rfl⟩)
   have hvU : v ∈ W.domain.carrier := by
-    have h := L.tube_subset_CXCC (L.neck_mem_tube_CXCC nk hnk (θ := nk.center)
+    have h := L.tube_subset (L.neck_mem_tube nk hnk (θ := nk.center)
       ⟨le_rfl, zero_le_one⟩)
     rwa [nk.center_eq] at h
   have hQvb := W.scalar_bounds v hvU
@@ -318,13 +322,13 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     L'.core_inside (interior_subset L'.center_inside)
   have hinner : riemannianBallOf g x (r + 4 / 5 * b) ⊆ Ψ '' W.domain.carrier := by
     rw [hγ_eq]
-    refine L.ball_subset_of_level_two_CXCC nk hnk heta W.domain.compact.isClosed
+    refine L.ball_subset_of_level_two nk hnk heta W.domain.compact.isClosed
       (by linarith only [ha, har]) ?_ hxint hfront'
     rw [hr_def]
     exact W.ball_inside
   have houter : Ψ '' W.domain.carrier ⊆ riemannianBallOf g x (2 * r + 101 / 100 * b) := by
     rw [hδ_eq]
-    refine nk.subset_ball_of_levels_CXCC heta (by linarith only [ha, har]) ?_ hlev1 hΨU
+    refine nk.subset_ball_of_levels heta (by linarith only [ha, har]) ?_ hlev1 hΨU
     rw [hr_def]
     exact W.inside_ball
   have hdepth : ∀ y ∈ L'.tube,
@@ -332,7 +336,7 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     intro y hy
     rw [hL'tube] at hy
     obtain ⟨⟨θ, t⟩, ht, rfl⟩ := hy
-    have h := L.depth_add_of_level_CXCC nk hnk heta (by positivity) deep θ ht.2
+    have h := L.depth_add_of_level nk hnk heta (by positivity) deep θ ht.2
     have h2 : (10000 + m0) / Real.sqrt (metricScalarAt g x) =
         10000 / Real.sqrt (metricScalarAt g x) + m0 * a := by
       rw [ha_def]
@@ -344,7 +348,7 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
       10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y := fun y hy =>
     (div_le_div_of_nonneg_right (by linarith only [hm0]) hsQ.le).trans (hdepth y hy)
   have hvol : W.alternative.requiresVolume := by rw [hA]; trivial
-  obtain ⟨hsc, hrm⟩ := nk.extension_bounds_CXCC heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
+  obtain ⟨hsc, hrm⟩ := nk.extension_bounds heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
   let D' : CompactDomain M := W.domain.map Ψ.toPartialDiffeomorph (fun y _ => mem_univ y)
   have hD'c : D'.carrier = Ψ '' W.domain.carrier := rfl
   have hR0 : 0 ≤ R := le_trans (mul_pos (by linarith only [hm0]) ha).le hN1
@@ -413,7 +417,7 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
       rw [halt] at heq
       cases heq
       exact hdepth
-  refine ⟨W', ?_, hasMargins_mono_P6ST2 hM0 (by rw [hm0_def]; exact hm), hUsub⟩
+  refine ⟨W', ?_, hasMargins_mono hM0 (by rw [hm0_def]; exact hm), hUsub⟩
   intro c d heq
   rw [halt] at heq
   cases heq

@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.X81Sol
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -245,4 +245,4 @@ theorem complete_blueprint_comparison_list_card_le
     (by norm_num) (hbudget 1000000 (by norm_num) (by norm_num)) hSs hdisjs p hRics
   exact add_le_add he hs
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.X81Sol
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

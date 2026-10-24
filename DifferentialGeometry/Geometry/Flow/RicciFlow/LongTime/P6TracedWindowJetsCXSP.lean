@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedWindowPinchingCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_stage_unit_window_jets_CXSP (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
+theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
       ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier)
         (U : TopologicalSpace.Opens P.Carrier),
@@ -85,7 +89,7 @@ theorem exists_stage_unit_window_jets_CXSP (θ K : ℝ) (hθ : 0 < θ) (hK : 0 <
   rw [hzero]
   exact hxU.le
 
-theorem exists_prepared_traced_window_pinching_and_jets_CXSP
+theorem exists_prepared_traced_window_pinching_and_jets
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
       ∀ θ K : ℝ, ∀ hθ : 0 < θ, 0 < K →
@@ -120,10 +124,10 @@ theorem exists_prepared_traced_window_pinching_and_jets_CXSP
               ∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : U,
                 x.val ∈ riemannianClosedBallOf gN p (1 / 16) →
                   curvDerivNorm m (B.base.metric s) x ≤ J m := by
-  obtain ⟨a₀, Phi, ha₀, hPhi, hpin⟩ := exists_prepared_traced_window_pinching_CXSP P g
+  obtain ⟨a₀, Phi, ha₀, hPhi, hpin⟩ := exists_prepared_traced_window_pinching P g
   refine ⟨a₀, Phi, ha₀, hPhi, ?_⟩
   intro θ K hθ hK
-  obtain ⟨J, hJ, hjets⟩ := exists_stage_unit_window_jets_CXSP θ K hθ hK
+  obtain ⟨J, hJ, hjets⟩ := exists_stage_unit_window_jets θ K hθ hK
   refine ⟨J, hJ, ?_⟩
   intro pBase Γ chain F hTower n H t p R hR htraced gN aMin Lambda
   obtain ⟨hMin, hLambda, U, hU, B, hB, hzero, hcontrol⟩ :=

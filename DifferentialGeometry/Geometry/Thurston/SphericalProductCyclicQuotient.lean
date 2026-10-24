@@ -336,13 +336,4 @@ theorem sphericalProductStandardConnectedSum_of_universalCover_of_dihedral
   sphericalProductStandardConnectedSum_of_universalCover hU
     cyclicCylinderQuotientIsSphereTwoTimesCircle hD
 
-theorem geometrizes_of_sphericalProductStructure_of_universalCover_of_dihedral
-    (hU : SphericalProductUniversalCover.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
-    (sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU hD) P g hg
-
 end DifferentialGeometry.Geometry.SphericalProduct

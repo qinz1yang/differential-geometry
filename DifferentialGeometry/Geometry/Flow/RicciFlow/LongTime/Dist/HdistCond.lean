@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_radius_C11G3 {D T Kc : ℝ} (hD : 0 < D) :
+theorem exists_radius {D T Kc : ℝ} (hD : 0 < D) :
     ∃ ℓ₀ : ℝ, 0 < ℓ₀ ∧ ℓ₀ ≤ 1 ∧ ℓ₀ * Real.exp (9 * Kc * T) ≤ D := by
   have he := Real.exp_pos (9 * Kc * T)
   refine ⟨min 1 (D / Real.exp (9 * Kc * T)), lt_min one_pos (div_pos hD he), min_le_left _ _, ?_⟩
@@ -25,7 +25,7 @@ theorem exists_radius_C11G3 {D T Kc : ℝ} (hD : 0 < D) :
         mul_le_mul_of_nonneg_right (min_le_right _ _) he.le
     _ = D := div_mul_cancel₀ _ he.ne'
 
-theorem hdistC_of_traced_C11G3 :
+theorem hdistC_of_traced :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (_hjt : ∀ n, (K n).time (j n).castSucc < t n) (_htj : ∀ n, t n < (K n).time (j n).succ),
@@ -75,24 +75,24 @@ theorem hdistC_of_traced_C11G3 :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdist_Kdata_pointwise_eventPrefix_uniform_C11G2.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdist_Kdata_pointwise_eventPrefix_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hTt hR hL hsmallK hclockK
     hRr a₀ ha₀ hpinK q T₀ recordsK hcanK hacc0 hm hDm hwin hlate hsepWK hT₀ φ hφ D T Kc hD hT
     hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hE := fun n => (K n).exists_eventPrefixData_C11G3 (j n) (hjt n) (htj n) (haT n) (hsT n)
+  have hE := fun n => (K n).exists_eventPrefixData (j n) (hjt n) (htj n) (haT n) (hsT n)
     (has n) (hTt n) (y n) (seedTrace n)
   choose Te aE sE haTe hsTe hasE pe yE seedE hsE haE hTe hyE hpE hseed using hE
-  obtain ⟨ℓ₀, hℓ₀, hℓ₀1, hℓD⟩ := exists_radius_C11G3 (T := T) (Kc := Kc) hD
+  obtain ⟨ℓ₀, hℓ₀, hℓ₀1, hℓD⟩ := exists_radius (T := T) (Kc := Kc) hD
   have hRφ : ∀ᶠ m in atTop, 0 < R (φ m) := hφt.eventually hR
   have htrE : ∀ᶠ m in atTop,
       ((K (φ m)).eventPrefix (j (φ m)) (t (φ m)) (hjt (φ m)) (htj (φ m))).toHistory.isTracedRegion
         (sE (φ m)) (yE (φ m)) (2 * D / Real.sqrt (R (φ m))) (T / R (φ m)) (Kc * R (φ m)) := by
     filter_upwards [Filter.eventually_map.mp htr] with m hm'
-    exact (K (φ m)).isTracedRegion_eventPrefix_C11G3 (j (φ m)) (hjt (φ m)) (htj (φ m))
+    exact (K (φ m)).isTracedRegion_eventPrefix (j (φ m)) (hjt (φ m)) (htj (φ m))
       (sE (φ m)) (σ (φ m)) (hsE (φ m)) (yE (φ m)) (y (φ m)) (hyE (φ m)) hm'
-  have hscal := ObservedHistory.exists_hscal_of_isTracedRegion_P6E
+  have hscal := ObservedHistory.exists_hscal_of_isTracedRegion
     (Hs := fun m => ((K (φ m)).eventPrefix (j (φ m)) (t (φ m)) (hjt (φ m))
       (htj (φ m))).toHistory)
     (s := fun m => sE (φ m)) (y := fun m => yE (φ m)) (aSeed := fun m => aE (φ m))

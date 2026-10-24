@@ -1,6 +1,9 @@
 import DifferentialGeometry.Analysis.Integration.Periodic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+import Mathlib.MeasureTheory.Integral.MeanInequalities
+import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
@@ -55,74 +58,63 @@ end ProductCurve
 
 variable [SigmaCompactSpace M] [t2M : T2Space M]
 
-private theorem two_mul_mul_le (t f g : ℝ) (ht : 0 < t) : 2 * (f * g) ≤ t * f ^ 2 + g ^ 2 / t := by
-  have h : t * f ^ 2 + g ^ 2 / t = (t ^ 2 * f ^ 2 + g ^ 2) / t := by
-    field_simp
-  rw [h, le_div_iff₀ ht]
-  nlinarith [sq_nonneg (t * f - g)]
-
 private theorem intervalIntegral_mul_le_sqrt_mul_sqrt {f g : ℝ → ℝ} {p q : ℝ} (hpq : p ≤ q)
     (hf2 : IntervalIntegrable (fun x => f x ^ 2) volume p q)
     (hg2 : IntervalIntegrable (fun x => g x ^ 2) volume p q)
     (hfg : IntervalIntegrable (fun x => f x * g x) volume p q) :
     (∫ x in p..q, f x * g x) ≤ Real.sqrt ((∫ x in p..q, f x ^ 2) * (∫ x in p..q, g x ^ 2)) := by
-  set A := ∫ x in p..q, f x ^ 2
-  set B := ∫ x in p..q, g x ^ 2
-  set X := ∫ x in p..q, f x * g x
-  have hA : 0 ≤ A := intervalIntegral.integral_nonneg hpq fun x _ => sq_nonneg (f x)
-  have hB : 0 ≤ B := intervalIntegral.integral_nonneg hpq fun x _ => sq_nonneg (g x)
-  have hkey : ∀ t : ℝ, 0 < t → 2 * X ≤ t * A + B / t := by
-    intro t ht
-    have hpt : ∀ x ∈ Icc p q, 2 * (f x * g x) ≤ t * f x ^ 2 + g x ^ 2 / t :=
-      fun x _ => two_mul_mul_le t (f x) (g x) ht
-    have h1 : IntervalIntegrable (fun x => 2 * (f x * g x)) volume p q := hfg.const_mul 2
-    have h2 : IntervalIntegrable (fun x => t * f x ^ 2 + g x ^ 2 / t) volume p q :=
-      (hf2.const_mul t).add (hg2.div_const t)
-    have hmono := intervalIntegral.integral_mono_on hpq h1 h2 hpt
-    rw [intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_add (hf2.const_mul t) (hg2.div_const t),
-      intervalIntegral.integral_const_mul, intervalIntegral.integral_div] at hmono
-    exact hmono
-  have h2 : 2 * X ≤ 2 * Real.sqrt (A * B) := by
-    refine le_of_forall_pos_le_add fun ε hε => ?_
-    rcases eq_or_lt_of_le hA with hA0 | hApos
-    · have hA0' : A = 0 := hA0.symm
-      have hzero : 2 * Real.sqrt (A * B) = 0 := by rw [hA0', zero_mul, Real.sqrt_zero, mul_zero]
-      rw [hzero, zero_add]
-      rcases eq_or_lt_of_le hB with hB0 | hBpos
-      · have hB0' : B = 0 := hB0.symm
-        have hb := hkey 1 one_pos
-        rw [hA0', hB0', mul_zero, zero_div, add_zero] at hb
-        exact hb.trans hε.le
-      · have ht : 0 < B / ε := div_pos hBpos hε
-        have hb := hkey (B / ε) ht
-        have hdiv : B / (B / ε) = ε := by
-          rw [div_eq_iff (ne_of_gt (div_pos hBpos hε))]
-          field_simp
-        rw [hA0', mul_zero, zero_add, hdiv] at hb
-        exact hb
-    · rcases eq_or_lt_of_le hB with hB0 | hBpos
-      · have hB0' : B = 0 := hB0.symm
-        have hzero : 2 * Real.sqrt (A * B) = 0 := by rw [hB0', mul_zero, Real.sqrt_zero, mul_zero]
-        rw [hzero, zero_add]
-        have ht : 0 < ε / A := div_pos hε hApos
-        have hb := hkey (ε / A) ht
-        have hmul : ε / A * A = ε := div_mul_cancel₀ ε (ne_of_gt hApos)
-        rw [hB0', zero_div, add_zero, hmul] at hb
-        exact hb
-      · have hspA : 0 < Real.sqrt A := Real.sqrt_pos.2 hApos
-        have hspB : 0 < Real.sqrt B := Real.sqrt_pos.2 hBpos
-        have ht : 0 < Real.sqrt B / Real.sqrt A := div_pos hspB hspA
-        have hb := hkey (Real.sqrt B / Real.sqrt A) ht
-        have hleft : Real.sqrt B / Real.sqrt A * A = Real.sqrt (A * B) := by
-          rw [div_mul_eq_mul_div, Real.sqrt_mul hA, div_eq_iff (ne_of_gt hspA)]
-          nlinarith [Real.sq_sqrt hA]
-        have hright : B / (Real.sqrt B / Real.sqrt A) = Real.sqrt (A * B) := by
-          rw [div_div_eq_mul_div, Real.sqrt_mul hA, div_eq_iff (ne_of_gt hspB)]
-          nlinarith [Real.sq_sqrt hB]
-        rw [hleft, hright] at hb
-        linarith
-  linarith
+  let μ : Measure ℝ := volume.restrict (Ioc p q)
+  let F : ℝ → ℝ := fun x => Real.sqrt (f x ^ 2)
+  let G : ℝ → ℝ := fun x => Real.sqrt (g x ^ 2)
+  have hf2' : Integrable (fun x => f x ^ 2) μ := hf2.1
+  have hg2' : Integrable (fun x => g x ^ 2) μ := hg2.1
+  have hfg' : Integrable (fun x => f x * g x) μ := hfg.1
+  have hF_meas : AEStronglyMeasurable F μ :=
+    hf2'.aestronglyMeasurable.aemeasurable.sqrt.aestronglyMeasurable
+  have hG_meas : AEStronglyMeasurable G μ :=
+    hg2'.aestronglyMeasurable.aemeasurable.sqrt.aestronglyMeasurable
+  have hF_sq : Integrable (fun x => F x ^ 2) μ :=
+    hf2'.congr (Filter.Eventually.of_forall fun x => by
+      simp only [F, Real.sq_sqrt (sq_nonneg (f x))])
+  have hG_sq : Integrable (fun x => G x ^ 2) μ :=
+    hg2'.congr (Filter.Eventually.of_forall fun x => by
+      simp only [G, Real.sq_sqrt (sq_nonneg (g x))])
+  have hF_mem : MemLp F 2 μ := (memLp_two_iff_integrable_sq hF_meas).2 hF_sq
+  have hG_mem : MemLp G 2 μ := (memLp_two_iff_integrable_sq hG_meas).2 hG_sq
+  have hholder := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) Real.HolderConjugate.two_two
+    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (f x ^ 2))
+    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (g x ^ 2))
+    (by simpa using hF_mem) (by simpa using hG_mem)
+  have hF2eq : (∫ x, F x ^ (2 : ℝ) ∂μ) = ∫ x, f x ^ 2 ∂μ := by
+    congr 1
+    funext x
+    rw [Real.rpow_two]
+    simp only [F, Real.sq_sqrt (sq_nonneg (f x))]
+  have hG2eq : (∫ x, G x ^ (2 : ℝ) ∂μ) = ∫ x, g x ^ 2 ∂μ := by
+    congr 1
+    funext x
+    rw [Real.rpow_two]
+    simp only [G, Real.sq_sqrt (sq_nonneg (g x))]
+  rw [hF2eq, hG2eq, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow] at hholder
+  have hA : 0 ≤ ∫ x, f x ^ 2 ∂μ := integral_nonneg fun x => sq_nonneg (f x)
+  have hFG_int : Integrable (fun x => F x * G x) μ := by
+    refine hfg'.norm.congr (Filter.Eventually.of_forall fun x => ?_)
+    change ‖f x * g x‖ = F x * G x
+    rw [Real.norm_eq_abs, abs_mul, ← Real.sqrt_sq_eq_abs, ← Real.sqrt_sq_eq_abs]
+  have hmono : ∫ x, f x * g x ∂μ ≤ ∫ x, F x * G x ∂μ := by
+    refine integral_mono hfg' hFG_int fun x => ?_
+    change f x * g x ≤ Real.sqrt (f x ^ 2) * Real.sqrt (g x ^ 2)
+    rw [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, ← abs_mul]
+    exact le_abs_self _
+  calc
+    (∫ x in p..q, f x * g x) = ∫ x, f x * g x ∂μ :=
+      intervalIntegral.integral_of_le hpq
+    _ ≤ ∫ x, F x * G x ∂μ := hmono
+    _ ≤ Real.sqrt (∫ x, f x ^ 2 ∂μ) * Real.sqrt (∫ x, g x ^ 2 ∂μ) := hholder
+    _ = Real.sqrt ((∫ x, f x ^ 2 ∂μ) * (∫ x, g x ^ 2 ∂μ)) :=
+      (Real.sqrt_mul hA _).symm
+    _ = Real.sqrt ((∫ x in p..q, f x ^ 2) * (∫ x in p..q, g x ^ 2)) := by
+      rw [intervalIntegral.integral_of_le hpq, intervalIntegral.integral_of_le hpq]
 
 private theorem intervalIntegral_le_integral_zero_one {f : ℝ → ℝ} {p q : ℝ}
     (hper : Function.Periodic f 1) (hint : IntervalIntegrable f volume 0 1)
@@ -138,42 +130,13 @@ theorem arc_totalCurvature_le_sqrt [I.Boundaryless] (g : ℝ → SmoothRiemannia
     (ht : t ∈ J) :
     c.arcTotalCurvature g p q t ≤ Real.sqrt (c.arcLength g p q t * c.arcEnergy g p q t) ∧
     c.arcEnergy g p q t ≤ c.energy g t := by
-  have hslice' := c.sliceRegularity g J hc hi t ht
-  have hspd : Continuous fun x => c.speed g x t := hslice'.speed_continuous
-  have hcur : Continuous fun x => c.curvatureSq g x t := hslice'.curvatureSq_continuous
-  have hcurv : Continuous fun x => c.curvature g x t := Real.continuous_sqrt.comp hcur
-  have hroot : Continuous fun x => Real.sqrt (c.speed g x t) := hspd.sqrt
-  let F : ℝ → ℝ := fun x => c.curvature g x t * Real.sqrt (c.speed g x t)
-  let G : ℝ → ℝ := fun x => Real.sqrt (c.speed g x t)
-  have hFc : Continuous F := hcurv.mul hroot
-  have hGc : Continuous G := hroot
+  have hslice := c.sliceRegularity g J hc hi t ht
   constructor
-  · have hcs := intervalIntegral_mul_le_sqrt_mul_sqrt (f := G) (g := F) hpq
-      ((hGc.pow 2).intervalIntegrable p q) ((hFc.pow 2).intervalIntegrable p q)
-      ((hGc.mul hFc).intervalIntegrable p q)
-    have hGF : (fun x => G x * F x) = fun x => c.curvature g x t * c.speed g x t := by
-      funext x
-      change Real.sqrt (c.speed g x t) * (c.curvature g x t * Real.sqrt (c.speed g x t)) =
-        c.curvature g x t * c.speed g x t
-      rw [← mul_assoc, mul_comm (Real.sqrt (c.speed g x t)) (c.curvature g x t), mul_assoc,
-        Real.mul_self_sqrt (c.speed_nonneg g x t)]
-    have hG2 : (fun x => G x ^ 2) = fun x => c.speed g x t := by
-      funext x
-      exact Real.sq_sqrt (c.speed_nonneg g x t)
-    have hF2 : (fun x => F x ^ 2) = fun x => c.curvatureSq g x t * c.speed g x t := by
-      funext x
-      change (c.curvature g x t * Real.sqrt (c.speed g x t)) ^ 2 =
-        c.curvatureSq g x t * c.speed g x t
-      rw [mul_pow, CurveMap.curvature_sq, Real.sq_sqrt (c.speed_nonneg g x t)]
-    rw [hGF, hG2, hF2] at hcs
-    simpa only [CurveMap.arcTotalCurvature, CurveMap.arcLength, CurveMap.arcEnergy] using hcs
-  · have hper : Function.Periodic (fun x => c.curvatureSq g x t * c.speed g x t) 1 :=
-      hslice'.curvatureSq_speed_periodic
-    have hint : IntervalIntegrable (fun x => c.curvatureSq g x t * c.speed g x t) volume 0 1 :=
-      (hcur.mul hspd).intervalIntegrable 0 1
-    have hle := intervalIntegral_le_integral_zero_one hper hint
-      (fun x => mul_nonneg (c.normSq_nonneg g (c.curvatureVector g) x t) (c.speed_nonneg g x t)) hqp
-    simpa only [CurveMap.arcEnergy, CurveMap.energy, CurveMap.integral] using hle
+  · exact DifferentialGeometry.Geometry.arcTotalCurvature_le_sqrt_arcLength_mul_arcEnergy
+      (g t) (fun x => c.lift x t) hslice.speed_continuous hslice.curvatureSq_continuous hpq
+  · exact DifferentialGeometry.Geometry.arcEnergy_le_energy_of_periodic
+      (g t) (fun x => c.lift x t) hslice.speed_continuous hslice.curvatureSq_continuous
+      hslice.curvatureSq_speed_periodic hqp
 
 private theorem volume_lt_le_of_integral_le {f : ℝ → ℝ} {s t B C : ℝ}
     (hst : s ≤ t) (hB : 0 < B)
@@ -251,42 +214,20 @@ theorem productCurve_arcTotalCurvature_le_sqrt (g : ℝ → SmoothRiemannianMetr
       Real.sqrt (c.arcLength g lambda p q t * c.arcEnergy g lambda p q t) ∧
     c.arcEnergy g lambda p q t ≤ c.energy g lambda t := by
   have hslice' := hslice hc hi ht
-  have hspd : Continuous fun x => c.speed g lambda x t := hslice'.speed_continuous
-  have hcur : Continuous fun x => c.curvatureSq g lambda x t := hslice'.curvatureSq_continuous
-  have hcurv : Continuous fun x => c.curvature g lambda x t := Real.continuous_sqrt.comp hcur
-  have hroot : Continuous fun x => Real.sqrt (c.speed g lambda x t) := hspd.sqrt
-  let F : ℝ → ℝ := fun x => c.curvature g lambda x t * Real.sqrt (c.speed g lambda x t)
-  let G : ℝ → ℝ := fun x => Real.sqrt (c.speed g lambda x t)
-  have hFc : Continuous F := hcurv.mul hroot
-  have hGc : Continuous G := hroot
   constructor
-  · have hcs := intervalIntegral_mul_le_sqrt_mul_sqrt (f := G) (g := F) hpq
-      ((hGc.pow 2).intervalIntegrable p q) ((hFc.pow 2).intervalIntegrable p q)
-      ((hGc.mul hFc).intervalIntegrable p q)
-    have hGF : (fun x => G x * F x) = fun x => c.curvature g lambda x t * c.speed g lambda x t := by
-      funext x
-      change Real.sqrt (c.speed g lambda x t) * (c.curvature g lambda x t * Real.sqrt (c.speed g lambda x t)) =
-        c.curvature g lambda x t * c.speed g lambda x t
-      rw [← mul_assoc, mul_comm (Real.sqrt (c.speed g lambda x t)) (c.curvature g lambda x t), mul_assoc,
-        Real.mul_self_sqrt (c.speed_nonneg g lambda x t)]
-    have hG2 : (fun x => G x ^ 2) = fun x => c.speed g lambda x t := by
-      funext x
-      exact Real.sq_sqrt (c.speed_nonneg g lambda x t)
-    have hF2 : (fun x => F x ^ 2) = fun x => c.curvatureSq g lambda x t * c.speed g lambda x t := by
-      funext x
-      change (c.curvature g lambda x t * Real.sqrt (c.speed g lambda x t)) ^ 2 =
-        c.curvatureSq g lambda x t * c.speed g lambda x t
-      rw [mul_pow, productCurve_curvature_sq, Real.sq_sqrt (c.speed_nonneg g lambda x t)]
-    rw [hGF, hG2, hF2] at hcs
-    simpa only [ProductCurve.arcTotalCurvature, ProductCurve.arcLength, ProductCurve.arcEnergy] using hcs
-  · have hper : Function.Periodic (fun x => c.curvatureSq g lambda x t * c.speed g lambda x t) 1 :=
+  · have h := DifferentialGeometry.Geometry.intervalIntegral_sqrt_mul_le_sqrt_mul
+      hslice'.speed_continuous hslice'.curvatureSq_continuous
+      (fun x => c.speed_nonneg g lambda x t)
+      (fun x => productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t) hpq
+    simpa only [ProductCurve.arcTotalCurvature, ProductCurve.arcLength, ProductCurve.arcEnergy,
+      ProductCurve.curvature, mul_comm] using h
+  · have h := DifferentialGeometry.Geometry.intervalIntegral_le_integral_zero_one_of_periodic
       hslice'.curvatureSq_speed_periodic
-    have hint : IntervalIntegrable (fun x => c.curvatureSq g lambda x t * c.speed g lambda x t) volume 0 1 :=
-      (hcur.mul hspd).intervalIntegrable 0 1
-    have hle := intervalIntegral_le_integral_zero_one hper hint
-      (fun x => mul_nonneg (productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
+      (hslice'.curvatureSq_continuous.mul hslice'.speed_continuous |>.intervalIntegrable 0 1)
+      (fun x => mul_nonneg
+        (productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
         (c.speed_nonneg g lambda x t)) hqp
-    simpa only [ProductCurve.arcEnergy, ProductCurve.energy, ProductCurve.integral] using hle
+    simpa only [ProductCurve.arcEnergy, ProductCurve.energy, ProductCurve.integral] using h
 
 private theorem zpow_neg_one_half_eq (d : ℝ) (hd : d ≠ 0) : (d / 2) ^ (-(1 : ℤ)) = 2 / d := by
   rw [zpow_neg_one]

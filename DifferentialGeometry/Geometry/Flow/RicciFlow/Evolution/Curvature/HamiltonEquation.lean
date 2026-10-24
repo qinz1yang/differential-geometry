@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -349,7 +350,7 @@ private theorem rawCoord_eq
     (S.base.ricciAt t x₀) Dv
   have hcov := connSmoothOfSolution (I := I) S t
   have hcoord :=
-    DifferentialGeometry.Geometry.Curvature.rm13_eval_eq_christoffelCurvCoord
+    DifferentialGeometry.Geometry.Curvature.eval_eq_christoffelCurvCoord
       (I := I) (S.family.connection t) hcov (S.base.rm13 t) x₀ β
       (rm13OfSolution (I := I) S t) (connCurvOfSolution (I := I) S x₀ t)
       (m 0) (m 1) (m 2)

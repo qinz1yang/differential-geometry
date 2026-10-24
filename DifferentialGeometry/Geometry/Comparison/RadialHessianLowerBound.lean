@@ -304,7 +304,7 @@ theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E
         ring
       _ ≤ metricRm04StandardAt (I := I) (M := M) g x (e i) v v (e i) := hsec (e i) v
       _ = g.inner x (e i) (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
-        rm04_eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
+        eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
       _ = g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
         g.symm x (e i) _
   have hsum :
@@ -612,7 +612,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le_of_sectional_lower_bound
         (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e z t)]
-    rw [← rm04_eq_inner_riem (I := I) g (γ t)
+    rw [← eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
       (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)]
     exact hsec t ht (perpFrameLift (I := I) e z t)

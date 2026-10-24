@@ -11,7 +11,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_volume_transfer_margin_CX11 (C : ℝ) :
+theorem exists_volume_transfer_margin (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧ ∀ τ : ℝ, 0 ≤ τ → τ ≤ τ₁ →
       0 < 1 / 4 - 16 * Real.sqrt (C / 3) * Real.sqrt τ ∧
       (1 / 4 : ℝ) ^ 3 / 10 ≤ Real.exp (-(2 + 6 * τ)) *

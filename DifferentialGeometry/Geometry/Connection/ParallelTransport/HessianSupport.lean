@@ -77,7 +77,7 @@ theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
     (hmax : IsLocalMax (fun y => fiberInfDist K (⟨y, σ y⟩ : TotalSpace F V)) x)
     (v : TangentSpace I x) :
     inner ℝ ν (cov.hessian base σ x v v) ≤ 0 := by
-  haveI : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hnear := ((contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by norm_num)).mp hσ).and hmax
   obtain ⟨ε, hε, γ, hγ, hbound, hlaunch⟩ :=
     exists_contMDiff_curve_with_velocity (n := ∞) (by simp) hx v hnear

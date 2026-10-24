@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862PrefixSectional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem strip_time_ge_O69 {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 0 < b₁)
+theorem strip_time_ge {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 0 < b₁)
     (hb₁ℓ : b₁ ≤ 1 / (2 * (1 + ℓ))) (hu : 0 ≤ u) (hr : 0 < r) (hrb : r ≤ b₁ * Real.sqrt u)
     (hua : u - r ^ 2 ≤ a) (ha' : a' = a - ℓ * r ^ 2) (hw : a' ≤ w) : u ≤ 4 * w := by
   have hsq : r ^ 2 ≤ b₁ ^ 2 * u := by
@@ -32,7 +33,7 @@ theorem strip_time_ge_O69 {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 
   have h3 : (1 + ℓ) * r ^ 2 ≤ u / 4 := by nlinarith [hsq, hb2, hℓ]
   nlinarith [h3]
 
-theorem sqrt_le_two_sqrt_O69 {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 * Real.sqrt w := by
+theorem sqrt_le_two_sqrt {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 * Real.sqrt w := by
   have h4 : Real.sqrt (4 * w) = 2 * Real.sqrt w := by
     rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
     congr 1
@@ -41,11 +42,11 @@ theorem sqrt_le_two_sqrt_O69 {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 *
   rw [← h4]
   exact Real.sqrt_le_sqrt h
 
-theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedStrip_big {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ σ ℓ wst A : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst → 0 < A →
       ∃ B T₁ b₁ : ℝ, 0 < B ∧ 0 < T₁ ∧ 0 < b₁ ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₁ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
       ∀ (r : ℝ), 0 < r → r ≤ b₁ * Real.sqrt u →
       ∀ (a : Icc (0 : ℝ) N.horizon), a ≤ u → (u : ℝ) - r ^ 2 ≤ a →
@@ -69,12 +70,12 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
             SectionalBoundedBelowAt (N.stageMetric (N.activeStage w) w) q (-(r ^ 2)⁻¹) := by
   intro σ ℓ wst A hσ _hσ1 hℓ hwst hA
   have hratio : 0 < 20 * σ / A := by positivity
-  obtain ⟨T₀, ρ₀, K₀, hT₀, hρ₀, hK₀, hbound⟩ := enlarged_rm_bound_of_seed_O4 Hp hratio hwst
+  obtain ⟨T₀, ρ₀, K₀, hT₀, hρ₀, hK₀, hbound⟩ := enlarged_rm_bound_of_seed Hp hratio hwst
   set Bm : ℝ := 400 * K₀ / A ^ 2 with hBm
   have hBm0 : 0 < Bm := by positivity
   set B : ℝ := 9 * Bm with hB
   have hB0 : 0 < B := by positivity
-  obtain ⟨b, hb, hsec⟩ := sectional_of_scalar_prefix_O37 Hp hB0.le
+  obtain ⟨b, hb, hsec⟩ := sectional_of_scalar_prefix Hp hB0.le
   set b₁ : ℝ := min (b / 2) (min (10 * ρ₀ / A) (1 / (2 * (1 + ℓ)))) with hb₁
   have hb₁0 : 0 < b₁ := by positivity
   have hb₁b : b₁ ≤ b / 2 := min_le_left _ _
@@ -83,9 +84,9 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨B, 4 * T₀, b₁, hB0, by positivity, hb₁0, ?_⟩
   intro s N u hTu hus r hr hrb a hau hua y a' ha' Y ha'eq hstrip w haw hwa q hq
   have hw4 : (u : ℝ) ≤ 4 * w :=
-    strip_time_ge_O69 hℓ hb₁0 hb₁ℓ u.2.1 hr hrb hua ha'eq haw
+    strip_time_ge hℓ hb₁0 hb₁ℓ u.2.1 hr hrb hua ha'eq haw
   have hwT : T₀ ≤ (w : ℝ) := by linarith
-  have hsq : Real.sqrt u ≤ 2 * Real.sqrt w := sqrt_le_two_sqrt_O69 hw4
+  have hsq : Real.sqrt u ≤ 2 * Real.sqrt w := sqrt_le_two_sqrt hw4
   have hrw : r ≤ 2 * b₁ * Real.sqrt w := by
     calc r ≤ b₁ * Real.sqrt u := hrb
       _ ≤ b₁ * (2 * Real.sqrt w) := mul_le_mul_of_nonneg_left hsq hb₁0.le
@@ -104,7 +105,7 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hseedr : 20 * σ / A * (A * r / 20) = σ * r := by field_simp
   have hseedR : (20 : ℝ) * (A * r / 20) = A * r := by ring
   obtain ⟨hpar, hvol⟩ := hstrip w haw hwa
-  have hRm := hbound (sliceTowerIndex_CX2 s) w
+  have hRm := hbound (sliceTowerIndex s) w
     (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
     (A * r / 20) hr' hwT hr'ρ (by rw [hseedr]; exact hpar) (by rw [hseedr]; exact hvol) q
     (by rw [hseedR]; exact hq)
@@ -113,7 +114,7 @@ theorem seedStrip_big_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine hRm.trans (le_of_eq ?_)
     rw [hBm]; field_simp; ring
   have hR : metricScalarAt (N.stageMetric (N.activeStage w) w) q ≤ B / r ^ 2 := by
-    rw [hB]; exact scalar_le_nine_rm_bound_CX2 _ _ q hRmB
+    rw [hB]; exact scalar_le_nine_rm_bound _ _ q hRmB
   refine ⟨hRmB.trans ?_, hR, ?_⟩
   · exact div_le_div_of_nonneg_right (by rw [hB]; linarith) (by positivity)
   · refine hsec s w (hwa.trans hau |>.trans' le_rfl |> fun h => le_trans h hus) q r hr ?_ hR

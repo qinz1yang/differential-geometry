@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_seed_to_ball_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_seed_to_ball_path (P : OrientedThreeStage.{u}) (g : P.Metric)
     {p y x : P.Carrier} {r : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hx : x ∈ riemannianBallOf g p (2 * r)) :
     ∃ γ : ℝ → P.Carrier, γ 0 = y ∧ γ 1 = x ∧
@@ -34,7 +36,7 @@ theorem exists_seed_to_ball_path_CX2 (P : OrientedThreeStage.{u}) (g : P.Metric)
     exact hsum.trans_eq heq
   exact exists_lt_of_edistOf_lt g hd
 
-theorem seed_trace_point_unique_CX2 (H : ObservedHistory.{u})
+theorem seed_trace_point_unique (H : ObservedHistory.{u})
     {a v t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} (hav : a ≤ v) (hvt : v ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
@@ -45,13 +47,13 @@ theorem seed_trace_point_unique_CX2 (H : ObservedHistory.{u})
     Subsingleton.elim _ _
   exact congrArg (fun C => C.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) heq
 
-theorem enlarged_rm_bound_along_seed_trace_CX2
+theorem enlarged_rm_bound_along_seed_trace
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
-        (hlt : l ≤ sliceTop_S8 s) (y : (s.history.stageAt (sliceTop_S8 s)).Carrier)
+        (hlt : l ≤ sliceTop s) (y : (s.history.stageAt (sliceTop s)).Carrier)
         (r : ℝ), 0 < r →
       (∀ v : Icc (0 : ℝ) s.history.horizon, l ≤ v →
         T₀ ≤ (v : ℝ) ∧ r ≤ ρ₀ * Real.sqrt v) →
@@ -61,32 +63,32 @@ theorem enlarged_rm_bound_along_seed_trace_CX2
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
             ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
-              (s.history.activeStage (sliceTop_S8 s))
-              (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2)) y,
+              (s.history.activeStage (sliceTop s))
+              (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
             A.point (s.history.activeStage v) le_rfl
-              (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2)) = yv) →
+              (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) = yv) →
       ∃ A : BackwardPointTrace s.history (s.history.activeStage l)
-          (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hlt) y,
+          (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hlt) y,
         ∀ (v : Icc (0 : ℝ) s.history.horizon) (hlv : l ≤ v),
           ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
             (A.point (s.history.activeStage v) (s.history.activeStage_mono hlv)
-              (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2))) (20 * r),
+              (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2))) (20 * r),
             Real.sqrt (normSq0S (s.history.stageMetric (s.history.activeStage v) v) q 4
               (metricRm04At (s.history.stageMetric (s.history.activeStage v) v) q)) ≤ K₀ / r ^ 2 := by
-  obtain ⟨T₀, ρ₀, K₀, hT, hρ, hK, henlarge⟩ := enlarged_rm_bound_of_slice_seed_CX2 Hp ha hc₁
+  obtain ⟨T₀, ρ₀, K₀, hT, hρ, hK, henlarge⟩ := enlarged_rm_bound_of_slice_seed Hp ha hc₁
   refine ⟨T₀, ρ₀, K₀, hT, hρ, hK, ?_⟩
   intro s l hlt y r hr hsize hseed
   obtain ⟨_, _, _, A, _⟩ := hseed l le_rfl
   refine ⟨A, ?_⟩
   intro v hlv q hq
   obtain ⟨yv, hseedv, hvolv, B, hB⟩ := hseed v hlv
-  have hpoint := (seed_trace_point_unique_CX2 s.history (hat := hlt) hlv
-    (show v ≤ sliceTop_S8 s from v.property.2) A B).trans hB
+  have hpoint := (seed_trace_point_unique s.history (hat := hlt) hlv
+    (show v ≤ sliceTop s from v.property.2) A B).trans hB
   have hq' : q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v) yv (20 * r) := by
     rwa [hpoint] at hq
   exact henlarge s v yv r hr (hsize v hlv).1 (hsize v hlv).2 hseedv hvolv q hq'
 
-theorem smooth_path_first_exit_scaled_CX2 (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
+theorem smooth_path_first_exit_scaled (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b K τ r : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hr : 0 < r)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -106,7 +108,7 @@ theorem smooth_path_first_exit_scaled_CX2 (P : OrientedThreeStage.{u}) {D : Real
     have hlt := (Real.exp_le_exp.mpr he).trans_lt hτ
     have hprod := mul_lt_mul_of_pos_right hlt (by positivity : 0 < 3 * r)
     nlinarith
-  have hstay := smooth_path_first_exit_CX2 P S hS hab (by positivity : 0 ≤ K / r ^ 2)
+  have hstay := smooth_path_first_exit P S hS hab (by positivity : 0 ≤ K / r ^ 2)
     (by positivity : 0 ≤ 3 * r) hcarrier hregular γ hγ hlen hroom hRm
   intro t ht s hs
   exact ⟨hstay t ht s hs, hRm t ht (γ s) (hstay t ht s hs)⟩

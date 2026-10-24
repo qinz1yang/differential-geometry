@@ -8,10 +8,10 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-theorem torusFamilyPartition_BCF :
-    ∃ Pt : EmbeddedFacePartition_BCF (univ : Set (Circle × Circle)),
+theorem torusFamilyPartition :
+    ∃ Pt : EmbeddedFacePartition (univ : Set (Circle × Circle)),
       Pt.diskCount = 0 ∧ Pt.pieceCount = 1 := by
-  obtain ⟨Pt, -, -, hd, hp, -⟩ := exists_embeddedFacePartition_of_family_BCF
+  obtain ⟨Pt, -, -, hd, hp, -⟩ := exists_embeddedFacePartition_of_family
     (Y := (univ : Set (Circle × Circle))) (I := Empty) (J := Unit)
     (fun i => i.elim) (fun _ => univ) (fun i => i.elim) (fun i => i.elim) (fun _ => subset_univ _)
     (fun i => i.elim) (fun _ => isClosed_univ) (fun _ => univ_nonempty)
@@ -23,8 +23,8 @@ theorem torusFamilyPartition_BCF :
       isOpenMap_fst.comp (Homeomorph.Set.univ (Circle × Circle)).isOpenMap⟩)
   exact ⟨Pt, by simpa using hd, by simpa using hp⟩
 
-theorem torusFamilyPartition_diskCount_BCF
-    (Pt : EmbeddedFacePartition_BCF (univ : Set (Circle × Circle)))
+theorem torusFamilyPartition_diskCount
+    (Pt : EmbeddedFacePartition (univ : Set (Circle × Circle)))
     (φ : (univ : Set (Circle × Circle)) ≃ₜ Circle × Circle) : Pt.diskCount = 0 :=
   Pt.diskCount_eq_zero_of_torus φ
 

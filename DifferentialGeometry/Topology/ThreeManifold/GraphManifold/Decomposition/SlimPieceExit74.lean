@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -210,4 +210,4 @@ theorem endFn_eq : ∀ (x : SlimPieceExit74 Z C) (b : Bool)
 
 end SlimPieceExit74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

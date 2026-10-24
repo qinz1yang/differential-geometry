@@ -198,8 +198,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         (∀ x ∈ U, Z (Ft x) = 0 → Xloc x = 0) := by
     intro x₀
     by_cases hx₀ : |G x₀ - c| < ε
-    ·
-      have hsurj : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) F x₀) := by
+    · have hsurj : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) F x₀) := by
         have hslice := hreg (σ x₀.2) (hσI x₀.2) x₀.1 hx₀
         have hι : MDifferentiableAt I (I.prod 𝓘(ℝ)) (fun z : M => (z, x₀.2)) x₀.1 :=
           ((contMDiff_id.prodMk contMDiff_const : ContMDiff I (I.prod 𝓘(ℝ)) ∞
@@ -265,8 +264,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         change ((0 : ℝ), β x.2) = 0 at hz
         change ((0 : ℝ), β (F x).2) = 0
         exact hz
-    ·
-      have hsurjS : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) (Prod.snd : M × ℝ → ℝ) x₀) := by
+    · have hsurjS : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) (Prod.snd : M × ℝ → ℝ) x₀) := by
         intro r
         refine ⟨(((0 : E), r) : E × ℝ), ?_⟩
         rw [mfderiv_snd]
@@ -281,8 +279,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         linarith [not_lt.mp hx₀]
       refine ⟨U ∩ {x | ε / 2 < |G x - c|}, inter_mem hU (hopen.mem_nhds hmem), Xl,
         hXs.mono inter_subset_left, fun x hx => ?_, fun x hx hz => ?_⟩
-      ·
-        have hlc : (fun z => φ (G z)) =ᶠ[𝓝 x] fun _ => φ (G x) := by
+      · have hlc : (fun z => φ (G z)) =ᶠ[𝓝 x] fun _ => φ (G x) := by
           have hxb : ε / 2 < |G x - c| := hx.2
           rcases lt_abs.mp hxb with hpos | hneg
           · filter_upwards [hopen.mem_nhds hx.2,
@@ -323,7 +320,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         have := congrArg Prod.snd hz
         exact this
   have hproper : IsProperMap Ft := by
-    rw [isProperMap_iff_isCompact_preimage]
+    rw [_root_.isProperMap_iff_isCompact_preimage]
     refine ⟨hFt.continuous, fun K hK => ?_⟩
     apply (isCompact_univ.prod (hK.image continuous_snd)).of_isClosed_subset
       (hK.isClosed.preimage hFt.continuous)

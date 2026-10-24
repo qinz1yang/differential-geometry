@@ -1,5 +1,13 @@
 import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Neck.Chart
+import DifferentialGeometry.Geometry.Neck.InwardCurve
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 set_option autoImplicit false
 

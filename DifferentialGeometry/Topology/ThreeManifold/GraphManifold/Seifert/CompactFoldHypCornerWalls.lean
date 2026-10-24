@@ -16,13 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-
-
-
-
-
-
-
 theorem halfArg_le_negHalfArg' {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
     (hSR' : 0 < S - R') (hh : R ^ 2 + J ^ 2 = S ^ 2) (hh' : R' ^ 2 + J' ^ 2 = S ^ 2)
     (hJ : 0 ≤ J) (hJ' : 0 ≤ J') (hRR : R' ≤ R) : halfArg S R J ≤ negHalfArg S R' J' := by
@@ -70,7 +63,7 @@ theorem rotTwo_refl_zero (z : ℂ) :
 theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z) := by
   change σ.rotOne (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
   set u := exp ((σ.θ₃ : ℂ) * I) with hu
-  have hu1 : ‖u‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+  have hu1 : ‖u‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have hv : σ.vertexOne = u * (sideOneThree σ : ℂ) := by rw [vertexOne_eq, mul_comm]
   have hcu : conj u = exp (-((σ.θ₃ : ℂ) * I)) := by
     rw [hu, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
@@ -118,7 +111,6 @@ theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).
     psiTwo σ (σ.refl 0 z) = 2 * σ.θ₂ - psiTwo σ z := by
   rw [psiTwo, rotTwo_refl_zero h, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
   exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
-
 
 omit h in
 theorem psiThree_refl_one {z : ℂ} (hψ : 0 < ‖z‖ + z.re)

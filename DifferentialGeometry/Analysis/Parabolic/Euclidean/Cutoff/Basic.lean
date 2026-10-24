@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
+import DifferentialGeometry.Analysis.Calculus.SecondOrderOperator
 
 noncomputable section
 
@@ -200,17 +201,33 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_cutoff
           (parabolicPoint t x)) =
       parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u
         (parabolicPoint t x) := by
-  exact hessianCurryEquiv_iteratedFDeriv_two
-    (parabolicCutoffValue chi u t)
-    (fun y ↦ parabolicCutoffSpatialJet1 chi dchi u du
-      (parabolicPoint t y))
-    (fun y ↦ parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u
-      (parabolicPoint t y))
-    (fun y ↦ parabolicCutoffValue_hasFDerivAt
-      chi dchi u du t y (hchi y) (hu y))
-    (fun y ↦ parabolicCutoffSpatialJet1_hasFDerivAt
-      chi dchi d2chi u du d2u t y
-      (hchi y) (hdchi y) (hu y) (hdu y)) x
+  apply ContinuousLinearMap.ext
+  intro v
+  apply ContinuousLinearMap.ext
+  intro w
+  unfold parabolicSpatialJet parabolicCutoffValue
+  simp only [parabolicPoint_time, parabolicPoint_space]
+  rw [hessianCurryEquiv_iteratedFDeriv_two_eq_fderiv]
+  rw [show fderiv Real (fderiv Real (fun y ↦ chi (parabolicPoint t y) • u t y)) x v w =
+      iteratedFDeriv Real 2 (fun y ↦ chi (parabolicPoint t y) • u t y) x ![v, w] by
+    rw [iteratedFDeriv_two_apply]
+    simp]
+  rw [DifferentialGeometry.Analysis.Calculus.iteratedFDeriv_two_smul_apply_of_hasFDerivAt
+    (χ := fun y ↦ chi (parabolicPoint t y)) (u := u t)
+    (dχ := fun y ↦ dchi (parabolicPoint t y))
+    (d2χ := fun y ↦ d2chi (parabolicPoint t y))
+    (du := fun y ↦ du (parabolicPoint t y))
+    (d2u := fun y ↦ d2u (parabolicPoint t y))
+    (Filter.Eventually.of_forall fun y ↦ hchi y)
+    (Filter.Eventually.of_forall fun y ↦ hdchi y)
+    (Filter.Eventually.of_forall fun y ↦ hu y)
+    (Filter.Eventually.of_forall fun y ↦ hdu y) v w]
+  simp only [parabolicCutoffSpatialJet2, parabolicPoint_time, parabolicPoint_space,
+    _root_.add_apply, _root_.smul_apply,
+    ContinuousLinearMap.smulRightL_apply_apply,
+    ContinuousLinearMap.precompR_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.precompL_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply]
 
 omit [DecidableEq n] [Nonempty n] in
 theorem hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt

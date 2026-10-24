@@ -11,13 +11,13 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u v w
 
-theorem PairedComparisonPacket.eventually_uniform_lift
+theorem PairedAngleComparison.eventually_uniform_lift
     {X : Type v} [MetricSpace X] {Z : ℕ → Type u}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
     {ι : Type w} [Finite ι] {p : ∀ n, Z n} {x q : X} {a b : ι → X}
     (hconv : DifferentialGeometry.MetricGeometry.PointedGHConverges p x)
     (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R))
-    {τ δ a₀ A : ℝ} (hpacket : PairedComparisonPacket τ {q} a b)
+    {τ δ a₀ A : ℝ} (hpacket : PairedAngleComparison τ {q} a b)
     (hquality : τ < δ) (ha₀ : 0 < a₀)
     (hbounds : ∀ j : ι ⊕ ι, dist q (Sum.elim a b j) ∈ Icc a₀ A)
     (hq : dist q x < 1 / 4) :
@@ -25,7 +25,7 @@ theorem PairedComparisonPacket.eventually_uniform_lift
       ∀ᶠ n in atTop, ∃ y : Z n, ∃ c d : ι → Z n,
         dist y (p n) < 1 / 2 ∧ fourPointComparison 1 (ball (p n) R) ∧
         range c ∪ range d ⊆ ball (p n) R ∧ ball y (2 * r) ⊆ ball (p n) R ∧
-        PairedComparisonPacket δ (ball y (2 * r)) c d ∧
+        PairedAngleComparison δ (ball y (2 * r)) c d ∧
         IsComplete (closedBall y r) ∧
         ∀ z ∈ ball y (2 * r), ∀ e ∈ range c ∪ range d,
           dist z e ∈ Icc (a₀ / 2) (A + 1) := by

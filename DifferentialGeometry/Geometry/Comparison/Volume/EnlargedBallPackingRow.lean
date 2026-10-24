@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Metric
 
-theorem fc08_ratio_mem_Icc {X : Type*} [PseudoMetricSpace X] {ρ : X → ℝ} {Λ : NNReal}
+theorem ratio_mem_Icc {X : Type*} [PseudoMetricSpace X] {ρ : X → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C : ℝ}
     (hbudget : (Λ : ℝ) * max R C ≤ 1 / 4) {c p : X} {S : Set X}
     (hS : S ⊆ closedBall c (C * ρ c)) (hmeet : (S ∩ ball p (R * ρ p)).Nonempty) :
@@ -60,7 +60,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-theorem fc08_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+theorem ncard_supports_meeting_ball_le_and_scale_ratio (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a κ : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
     (ha : 0 < a) (hκ : 0 ≤ κ) (hbudget : (Λ : ℝ) * max R C ≤ 1 / 4)
@@ -73,11 +73,11 @@ theorem fc08_row (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I
         modelVolume (-(κ ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
           modelVolume (-(κ ^ 2)) (Module.finrank ℝ E) a ∧
       ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → ρ (c j) / ρ p ∈ Icc (1 / 2 : ℝ) 2 :=
-  ⟨X81Sol.ncard_supports_meeting_ball_le_of_complete_ricci_bound g hEnorm J c S hρ hρpos hR hC
+  ⟨VolumeComparison.ncard_supports_meeting_ball_le_of_complete_ricci_bound g hEnorm J c S hρ hρpos hR hC
       ha hκ hbudget hS hdisj p hRic,
-    fun j hj hmeet => fc08_ratio_mem_Icc hρ hρpos hbudget (hS j hj) hmeet⟩
+    fun j hj hmeet => ratio_mem_Icc hρ hρpos hbudget (hS j hj) hmeet⟩
 
-theorem fc08_row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+theorem row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a κ : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
@@ -89,7 +89,7 @@ theorem fc08_row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (
     ({j | j ∈ J ∧ (S j ∩ ball p (R * ρ p)).Nonempty}.ncard : ℝ) ≤
         modelVolume (-(κ ^ 2)) 3 (4 * (R + 2 * C + a)) / modelVolume (-(κ ^ 2)) 3 a ∧
       ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → ρ (c j) / ρ p ∈ Icc (1 / 2 : ℝ) 2 := by
-  have h := fc08_row g hEnorm J c S hρ hρpos hR hC ha hκ hbudget hS hdisj p (by
+  have h := ncard_supports_meeting_ball_le_and_scale_ratio g hEnorm J c S hρ hρpos hR hC ha hκ hbudget hS hdisj p (by
     intro j hj hmeet
     have hK : ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((κ / ρ (c j)) ^ 2)) =
         -2 * κ ^ 2 * (ρ (c j))⁻¹ ^ 2 := by
@@ -100,7 +100,7 @@ theorem fc08_row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (
     exact hRic j hj hmeet)
   rwa [hdim] at h
 
-theorem fc08_count_of_sectional (g : SmoothRiemannianMetric I M)
+theorem count_of_sectional (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g)
     {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ C₀ Q : ℝ} (hΔ : 1 ≤ Δ) (hC₀ : 0 ≤ C₀)
@@ -113,13 +113,13 @@ theorem fc08_count_of_sectional (g : SmoothRiemannianMetric I M)
     ({j | j ∈ J ∧ (S j ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) ≤
       modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (4 * (10 + 2 * C₀ + 1 / 3)) /
         modelVolume (-(1 ^ 2)) (Module.finrank ℝ E) (1 / 3) := by
-  refine X81Sol.complete_fixed_test_ball_scaled_card_le g hEnorm J c S hρ hρpos hΔ hC₀ hbudget hS
+  refine VolumeComparison.complete_fixed_test_ball_scaled_card_le g hEnorm J c S hρ hρpos hΔ hC₀ hbudget hS
     hdisj p ?_
   intro j hj hmeet x hx v
   have hrj := hρpos (c j)
   have hΔpos : 0 < Δ := by linarith
   have hsub : ball (c j) (4 * (10 + 2 * (C₀ * Δ) + Δ / 3) * ρ (c j)) ⊆ ball (c j) (Q * ρ (c j)) :=
-    ball_subset_ball (mul_le_mul_of_nonneg_right hQH hrj.le)
+    _root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_right hQH hrj.le)
   have hlow := ricci_lower_of_sectionalBoundedBelowAt g x (hsec j hj hmeet x (hsub hx)) v
   have hgv : 0 ≤ (g.inner x v v : ℝ) := by
     by_cases hv : v = 0

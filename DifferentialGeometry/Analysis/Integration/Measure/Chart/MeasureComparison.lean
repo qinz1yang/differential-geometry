@@ -1774,7 +1774,272 @@ theorem chartPushed_aeEq_of_ae_eq_riemannianMeasure
   rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α v hy_in] at huv
   rw [huv]
 
+
+
+
 end Chart
 end Sobolev
 end Analysis
+end DifferentialGeometry
+
+
+namespace DifferentialGeometry
+namespace Integral
+namespace Measure
+
+open MeasureTheory Set Filter Topology Bundle Manifold Function
+open scoped Manifold ContDiff ENNReal NNReal
+open DifferentialGeometry.Analysis.Sobolev.Chart
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
+    {F : M → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ x, F x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α) ≤
+      ∫⁻ x, F x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        (I := I) (M := M) g) := by
+  classical
+  set Ftilde : M → ℝ≥0∞ := (chartAt H α).source.indicator F with hFtilde_def
+  have hFtilde_meas : Measurable Ftilde :=
+    hF.indicator (chartAt H α).open_source.measurableSet
+  have hFtilde_zero_off : ∀ x, x ∉ (chartAt H α).source → Ftilde x = 0 := fun x hx =>
+    Set.indicator_of_notMem hx _
+  have h_chart_eq_mu :
+      ∫⁻ x, Ftilde x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        (I := I) (M := M) g) =
+        ∫⁻ x, Ftilde x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure
+          (I := I) g α) := by
+    change ∫⁻ x, Ftilde x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure
+        (I := I) g (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) =
+      ∫⁻ x, Ftilde x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure
+        (I := I) g α)
+    exact riemannianMeasure_lintegral_eq_chartLocalMeasure_of_supportIn
+      (I := I) (M := M) g α hFtilde_meas hFtilde_zero_off
+  have h_off_zero :
+      (DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α)
+        ((chartAt H α).source)ᶜ = 0 :=
+    DifferentialGeometry.Integral.Measure.chartLocalMeasure_apply_of_disjoint_source
+      (I := I) g α ((chartAt H α).open_source.measurableSet.compl) disjoint_compl_left
+  have h_ae_F_eq_Ftilde : F =ᵐ[DifferentialGeometry.Integral.Measure.chartLocalMeasure
+      (I := I) g α] Ftilde := by
+    rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
+    refine MeasureTheory.measure_mono_null ?_ h_off_zero
+    intro x hx
+    simp only [Set.mem_ofPred_eq] at hx
+    by_cases hxsrc : x ∈ (chartAt H α).source
+    · exfalso
+      apply hx
+      rw [hFtilde_def, Set.indicator_of_mem hxsrc]
+    · exact hxsrc
+  have h_chartLocal_F_eq_Ftilde :
+      ∫⁻ x, F x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure (I := I) g α) =
+        ∫⁻ x, Ftilde x ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure
+          (I := I) g α) :=
+    MeasureTheory.lintegral_congr_ae h_ae_F_eq_Ftilde
+  rw [h_chartLocal_F_eq_Ftilde, ← h_chart_eq_mu]
+  refine MeasureTheory.lintegral_mono fun x => ?_
+  by_cases hx : x ∈ (chartAt H α).source
+  · rw [hFtilde_def, Set.indicator_of_mem hx]
+  · rw [hFtilde_def, Set.indicator_of_notMem hx]
+    exact zero_le
+
+private lemma lintegral_density_chartPushedRaw_pow_le
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
+    {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} (_hp_pos : 0 < p) :
+    (euclideanHaarFactor E : ℝ≥0∞) *
+      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+        ENNReal.ofReal
+            (DifferentialGeometry.Integral.Measure.chartDensity g α
+              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+          ‖chartPushedRaw I α F y‖ₑ ^ p
+        ∂(volume : Measure (EuclN E)) ≤
+      ∫⁻ x, ‖F x‖ₑ ^ p
+        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (I := I) (M := M) g) := by
+  classical
+  have h_target_meas :
+      MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_measurableSet (I := I) (M := M) α
+  have h_rewrite :
+      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ENNReal.ofReal
+              (DifferentialGeometry.Integral.Measure.chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            ‖chartPushedRaw I α F y‖ₑ ^ p
+          ∂(volume : Measure (EuclN E)) =
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ENNReal.ofReal
+              (DifferentialGeometry.Integral.Measure.chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            ‖F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ^ p
+          ∂(volume : Measure (EuclN E)) := by
+    refine MeasureTheory.setLIntegral_congr_fun h_target_meas (fun y hy => ?_)
+    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α F hy]
+  rw [h_rewrite]
+  have h_G_meas : Measurable (fun x : M => ‖F x‖ₑ ^ p) :=
+    (hF_meas.enorm).pow_const p
+  have h_bridge :
+      ∫⁻ x, ‖F x‖ₑ ^ p ∂(DifferentialGeometry.Integral.Measure.chartLocalMeasure
+        (I := I) g α) =
+      (euclideanHaarFactor E : ℝ≥0∞) *
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ENNReal.ofReal
+              (DifferentialGeometry.Integral.Measure.chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            ‖F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ ^ p
+          ∂(volume : Measure (EuclN E)) :=
+    chartLocalMeasure_lintegral_eq_chartTargetEuclid (I := I) (M := M) g α h_G_meas
+  rw [← h_bridge]
+  exact lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
+    (I := I) (M := M) g α h_G_meas
+
+theorem eLpNorm_chartPushedRaw_le
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {F : M → ℝ}, Measurable F →
+      eLpNorm (chartPushedRaw I α F) 2
+        (((volume : Measure (EuclN E)).withDensity
+          (fun y => ENNReal.ofReal
+            (DifferentialGeometry.Integral.Measure.chartDensity g α
+              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))).restrict
+          (chartTargetEuclid (I := I) (M := M) α)) ≤
+      ENNReal.ofReal C * eLpNorm F 2
+        (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (I := I) (M := M) g) := by
+  classical
+  set c_E : ℝ := (euclideanHaarFactor E : ℝ) with hcE_def
+  have hcE_pos : 0 < c_E := by
+    rw [hcE_def]
+    exact_mod_cast euclideanHaarFactor_pos (E := E)
+  have hcE_enn : ENNReal.ofReal c_E = (euclideanHaarFactor E : ℝ≥0∞) := by
+    rw [hcE_def, ENNReal.ofReal_coe_nnreal]
+  refine ⟨(c_E)⁻¹ ^ (1 / (2 : ℝ)),
+    Real.rpow_nonneg (inv_nonneg.mpr hcE_pos.le) _, ?_⟩
+  intro F hF_meas
+  have h_two_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
+  have h_two_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
+  have h_two_toReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+  have hCT_meas :
+      MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_measurableSet (I := I) (M := M) α
+  set d : EuclN E → ℝ≥0∞ := fun y => ENNReal.ofReal
+    (DifferentialGeometry.Integral.Measure.chartDensity g α
+      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) with hd_def
+  have h_raw_meas : AEStronglyMeasurable (chartPushedRaw I α F)
+      ((((volume : Measure (EuclN E)).withDensity d).restrict
+        (chartTargetEuclid (I := I) (M := M) α))) :=
+    (chartPushedRaw_measurable α hF_meas).aestronglyMeasurable
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top h_raw_meas]
+  rw [h_two_toReal]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h_two_ne_zero h_two_ne_top
+    hF_meas.aestronglyMeasurable]
+  rw [h_two_toReal]
+  have h_lint_eq :
+      ∫⁻ y, ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+        ∂((((volume : Measure (EuclN E)).withDensity d).restrict
+          (chartTargetEuclid (I := I) (M := M) α))) =
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+          ∂(volume : Measure (EuclN E)) := by
+    rw [MeasureTheory.restrict_withDensity hCT_meas]
+    rw [MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable₀
+        ((volume : Measure (EuclN E)).restrict
+          (chartTargetEuclid (I := I) (M := M) α))
+        (f := d) ?_ ?_]
+    · simp only [Pi.mul_apply]
+    · have hdens_contOn : ContinuousOn (fun y : EuclN E =>
+          DifferentialGeometry.Integral.Measure.chartDensity g α
+            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+          (chartTargetEuclid (I := I) (M := M) α) := by
+        refine (DifferentialGeometry.Integral.Measure.chartDensity_continuousOn
+          (I := I) (M := M) g α).comp
+            (continuousOn_symm_toEuclideanSymm (I := I) (M := M) α) ?_
+        intro y hy
+        exact symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+      have hdens_aem : AEMeasurable (fun y : EuclN E =>
+          DifferentialGeometry.Integral.Measure.chartDensity g α
+            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+          ((volume : Measure (EuclN E)).restrict
+            (chartTargetEuclid (I := I) (M := M) α)) :=
+        hdens_contOn.aemeasurable hCT_meas
+      have h_rfl : (fun y => ENNReal.ofReal
+          (DifferentialGeometry.Integral.Measure.chartDensity g α
+            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) = d := rfl
+      rw [← h_rfl]
+      exact ENNReal.measurable_ofReal.comp_aemeasurable hdens_aem
+    · refine Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
+  rw [h_lint_eq]
+  have h_bound :=
+    lintegral_density_chartPushedRaw_pow_le (I := I) (M := M) g α (p := 2) hF_meas
+      (by norm_num : (0 : ℝ) < 2)
+  rw [← hcE_enn] at h_bound
+  have h_div :
+      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+          ∂(volume : Measure (EuclN E)) ≤
+        ENNReal.ofReal c_E⁻¹ *
+          ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
+            ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+              (I := I) (M := M) g) := by
+    have h_inv_mul : ENNReal.ofReal c_E⁻¹ * (ENNReal.ofReal c_E *
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+            ∂(volume : Measure (EuclN E))) =
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+            ∂(volume : Measure (EuclN E)) := by
+      rw [show ENNReal.ofReal c_E⁻¹ = (ENNReal.ofReal c_E)⁻¹ from
+        ENNReal.ofReal_inv_of_pos hcE_pos]
+      rw [← mul_assoc, ENNReal.inv_mul_cancel]
+      · simp
+      · exact (ENNReal.ofReal_pos.mpr hcE_pos).ne'
+      · exact ENNReal.ofReal_ne_top
+    calc
+      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+          ∂(volume : Measure (EuclN E))
+          = ENNReal.ofReal c_E⁻¹ * (ENNReal.ofReal c_E *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+                ∂(volume : Measure (EuclN E))) := h_inv_mul.symm
+      _ ≤ ENNReal.ofReal c_E⁻¹ * ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
+            ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+              (I := I) (M := M) g) := by
+          gcongr
+  have h_pow_le :
+      (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          d y * ‖chartPushedRaw I α F y‖ₑ ^ (2 : ℝ)
+          ∂(volume : Measure (EuclN E))) ^ ((1 : ℝ) / 2) ≤
+        (ENNReal.ofReal c_E⁻¹ * ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
+          ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+            (I := I) (M := M) g)) ^ ((1 : ℝ) / 2) :=
+    ENNReal.rpow_le_rpow h_div (by positivity)
+  refine h_pow_le.trans ?_
+  rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / 2)]
+  rw [show ENNReal.ofReal c_E⁻¹ = (ENNReal.ofReal c_E)⁻¹ from
+    ENNReal.ofReal_inv_of_pos hcE_pos]
+  rw [hcE_enn]
+  have h_ofReal : ENNReal.ofReal ((c_E)⁻¹ ^ (1 / (2 : ℝ))) =
+      ((euclideanHaarFactor E : ℝ≥0∞)⁻¹) ^ ((1 : ℝ) / 2) := by
+    rw [← ENNReal.ofReal_rpow_of_pos (inv_pos.mpr hcE_pos)]
+    rw [ENNReal.ofReal_inv_of_pos hcE_pos]
+    rw [hcE_def, ENNReal.ofReal_coe_nnreal]
+  rw [h_ofReal]
+
+
+end Measure
+end Integral
 end DifferentialGeometry

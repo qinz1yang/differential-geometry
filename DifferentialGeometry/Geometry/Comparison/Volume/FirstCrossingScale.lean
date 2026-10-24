@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

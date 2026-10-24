@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -366,7 +367,7 @@ theorem conj_den_neg {v : ℂ} (hv : conj v = v) (θ : ℝ) (z : ℂ) :
 theorem planeOf_screwChart_neg_two (y : ModelCoordinates) :
     planeOf (screwChart (𝒦).σ.vertexTwo (-(2 * Real.pi / (𝒦).σ.p₂))
       (-((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂)) y) = (𝒦).σ.refl 2 (conj (planeOf y)) := by
-  have hv := conj_vertexTwo_sph (𝒦).σ
+  have hv := CompactShape.conj_vertexTwo_sph (𝒦).σ
   have hE : conj (exp (((2 * Real.pi / (𝒦).σ.p₂ : ℝ) : ℂ) * I)) =
       exp (((-(2 * Real.pi / (𝒦).σ.p₂) : ℝ) : ℂ) * I) := by
     rw [← exp_conj]
@@ -403,7 +404,7 @@ theorem exists_reduced_conjMain {y : ModelCoordinates} (hm : conj (planeOf y) �
     refine ⟨_, hr.symm, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
     rw [hp]
     exact hO (L.patchOne_out _ h hT)
-  · have hv := conj_vertexTwo_sph (𝒦).σ
+  · have hv := CompactShape.conj_vertexTwo_sph (𝒦).σ
     have hp := planeOf_screwChart_neg_two C hc h3 hχ D y
     have hrp := (L.patchTwo_spec _ h).2.2.2.2
     have hp2 : planeOf (screwChart (𝒦).σ.vertexTwo (-(2 * Real.pi / (𝒦).σ.p₂))

@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
-theorem torus_rm04_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
+theorem torus_metricRm04_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     (X Y Z W : TangentSpace torusModel p) :
     metricRm04StandardAt C.torusMetric p X Y Z W = 0 := by
   let B := fun X Y Z W : TangentSpace torusModel p =>
@@ -38,7 +38,7 @@ theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     (X Y Z : TangentSpace torusModel p) :
     riemannOp (LeviCivita C.torusMetric) p X Y Z = 0 := by
   let W := riemannOp (LeviCivita C.torusMetric) p X Y Z
-  have hz := C.torus_rm04_eq_zero p X Y Z W
+  have hz := C.torus_metricRm04_eq_zero p X Y Z W
   rw [CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp] at hz
   change C.torusMetric.inner p W W = 0 at hz
   by_contra hW

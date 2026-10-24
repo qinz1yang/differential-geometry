@@ -5,7 +5,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 attribute [local instance] Classical.propDecidable
 
 theorem radial_cusp_faces_ne : cuspModelFace false ≠ cuspModelFace true := by
@@ -131,4 +131,4 @@ theorem radialFaceIndex_image (f : Fin 4) : radialFaceSet f =
   · exact (radialSlim_model_image false).symm
   · exact (radialSlim_model_image true).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

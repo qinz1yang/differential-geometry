@@ -1,5 +1,23 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Components
+import DifferentialGeometry.Topology.Manifold.DisjointUnion
+import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
+import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.Manifold.ULift
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 noncomputable section
@@ -59,11 +77,8 @@ theorem componentsGeometrize_of_cutCap
     (retained : ComponentsGeometrize Q) (discarded : ComponentsGeometrize E.discarded)
     (cycle : Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u})) :
     ComponentsGeometrize M := by
-  obtain ⟨R⟩ := DifferentialGeometry.RicciFlow.Surgery.actual_cutCapSumData E
+  obtain ⟨R⟩ := DifferentialGeometry.RicciFlow.Surgery.cutCapSumData E
   exact componentsGeometrize_of_cutCapSumData R retained discarded (fun _ _ => cycle)
-
-def StandardFactorEndpoints : Prop :=
-  ∀ P : ConnectedClosedOrientedManifold.{u} 3, isStandardFactor P → Geometrizes P
 
 theorem geometrizes_of_poincareStandard (standard : StandardFactorEndpoints.{u})
     (M : ConnectedClosedOrientedManifold.{u} 3) (h : isPoincareStandard M.Carrier) :

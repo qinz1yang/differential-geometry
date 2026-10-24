@@ -28,7 +28,7 @@ def IsNodalHalfArcsAt_R3AW (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (
       (∀ z ∈ V, w z = 0 ↔ ∃ m, ∃ r ∈ Ico 0 ρ, z = Γ m r) ∧
       ∀ z ∈ V, w z = 0 → z ≠ p → fderiv ℝ w z ≠ 0
 
-theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
+theorem nodal_half_arcs {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     (hwa : AnalyticOnNhd ℝ w O) {a : Fin 2 → Fin 2 → ℂ → ℝ} {p : ℂ} (hp : p ∈ O) {k : ℕ}
     (hk : 1 ≤ k) (hjet : ∀ j < k, iteratedFDeriv ℝ j w p = 0)
     (hjk : iteratedFDeriv ℝ k w p ≠ 0) (T : ℂ ≃L[ℝ] ℂ)
@@ -52,7 +52,7 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
   have hjetu : ∀ j < k, iteratedFDeriv ℝ j u 0 = 0 := by
     intro j hj
     ext m
-    rw [iteratedFDeriv_affine_comp_R3AW, hjet j hj]
+    rw [iteratedFDeriv_affine_comp, hjet j hj]
     simp
   obtain ⟨ε, W, hε, hcb, hWd, hpolar, hWzero, hper⟩ :=
     exists_smooth_polar_blowup_of_vanishing_jets hΩ h0Ω hk hu hjetu
@@ -60,13 +60,13 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
   have hc : (k.factorial : ℝ)⁻¹ * A₀ ≠ 0 := mul_ne_zero (inv_ne_zero hkfac) hA₀.ne'
   have hW0 : ∀ θ : ℝ, W (0, θ) = (k.factorial : ℝ)⁻¹ * A₀ * Real.sin (k * (θ - θ₀)) := by
     intro θ
-    rw [hWzero θ, smul_eq_mul, iteratedFDeriv_affine_comp_R3AW]
+    rw [hWzero θ, smul_eq_mul, iteratedFDeriv_affine_comp]
     have := hsin (θ - θ₀)
     simp only [add_sub_cancel] at this
     rw [this]
     ring
   obtain ⟨ρ₁, hρ₁, hρ₁ε, ϑ, hϑ0, hϑC, hϑW, hsep, hcov⟩ :=
-    polar_root_arcs_R3AW hε hWd hper hk hc hW0
+    polar_root_arcs hε hWd hper hk hc hW0
   have hbl : ∀ r θ : ℝ, |r| < ε → w (arcPointR3AW T p r θ) = r ^ k * W (r, θ) := by
     intro r θ hr
     have := hpolar r θ hr
@@ -100,9 +100,9 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     exact (hca.differentiableAt (by simp)).hasDerivAt
   have hΓd : ∀ m r, |r| < ρ₁ → HasDerivAt (Γ m) (T (Complex.exp (((ϑ m r : ℝ) : ℂ) *
       Complex.I) * (1 + ((r * deriv (ϑ m) r : ℝ) : ℂ) * Complex.I))) r :=
-    fun m r hr => hasDerivAt_arcPoint_R3AW T p (hϑat m r hr)
-  have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint_R3AW T p r _
-  have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero_R3AW T p _
+    fun m r hr => hasDerivAt_arcPoint T p (hϑat m r hr)
+  have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint T p r _
+  have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero T p _
   have hdecomp : ∀ z ∈ V, w z = 0 → z ≠ p → ∃ m, ∃ r ∈ Ioo 0 ρ, z = Γ m r := by
     intro z hz hwz hzp
     set y : ℂ := T.symm (z - p) with hy
@@ -169,7 +169,7 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     · intro r hr
       have hd := (hΓd m r (hIccρ r hr)).hasDerivWithinAt (s := Icc 0 ρ)
       rw [hd.derivWithin (uniqueDiffOn_Icc hρpos r hr)]
-      exact arcDeriv_ne_zero_R3AW T _ _
+      exact arcDeriv_ne_zero T _ _
     · have hd := (hΓd m 0 (by simpa using hρ₁)).hasDerivWithinAt (s := Icc 0 ρ)
       convert hd using 2
       rw [hϑ0 m]
@@ -220,7 +220,7 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     have hrρ₁ : |r| < ρ₁ := hIccρ r ⟨hr.1.le, hr.2.le⟩
     have hrε : |r| < ε := hrρ₁.trans_le hρ₁ε
     have hwdiff : DifferentiableAt ℝ w (Γ m r) := (hwa _ (hVO hz)).differentiableAt
-    have hcurve := hasDerivAt_arcPoint_angle_R3AW T p r (ϑ m r)
+    have hcurve := hasDerivAt_arcPoint_angle T p r (ϑ m r)
     have hwc := hwdiff.hasFDerivAt.comp_hasDerivAt (ϑ m r) hcurve
     have hfun : (w ∘ fun s : ℝ => arcPointR3AW T p r s) = fun s => r ^ k * W (r, s) :=
       funext fun s => hbl r s hrε
@@ -237,7 +237,7 @@ theorem nodal_half_arcs_R3AW {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     simp only [zero_apply] at huniq
     exact mul_ne_zero (pow_ne_zero _ hr.1.ne') hndeg huniq.symm
 
-theorem exists_regular_zero_near_of_nodal_R3AW {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ}
+theorem exists_regular_zero_near_of_nodal {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ}
     {w : ℂ → ℝ} {p : ℂ} (h : IsNodalHalfArcsAt_R3AW O a w p) {ε : ℝ} (hε : 0 < ε) :
     ∃ z ∈ O, z ≠ p ∧ dist z p < ε ∧ w z = 0 ∧ fderiv ℝ w z ≠ 0 := by
   obtain ⟨k, hk, -, -, V, T, lam, θ₀, ρ, Γ, hV, hpV, hVO, -, hρ, -, harc, -, hiff, hreg⟩ := h

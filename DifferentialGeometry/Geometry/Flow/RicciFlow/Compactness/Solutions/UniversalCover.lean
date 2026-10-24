@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Pullback
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle
@@ -85,7 +86,6 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
       D.carrier (t : ℝ)
     rw [hf]
     exact h.congr_deriv (congrArg (fun z : ℝ => -2 * z) hd)
-
   scalarCont := by
     have heq : (fun q : ℝ × UniversalCover M => S.universalCover.scalar q.1 q.2) =
         (fun q : ℝ × M => S.scalar q.1 q.2) ∘

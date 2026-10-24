@@ -6,7 +6,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 open Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open scoped ContDiff ENNReal Manifold Topology
+open scoped ContDiff ENNReal Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

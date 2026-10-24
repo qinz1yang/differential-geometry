@@ -64,8 +64,7 @@ theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB �
     intro w' hw'
     by_contra hne
     rcases lt_or_gt_of_ne hne with hneg | hpos
-    ·
-      set t : ℝ := (|κB w₀| + 1) / (-κB w')
+    · set t : ℝ := (|κB w₀| + 1) / (-κB w')
       have ht : 0 < t := div_pos (by positivity) (by linarith)
       have h1 : 0 < κA (w₀ - t • w') := by simp [hw₀1, hw']
       have h2 := h _ h1
@@ -264,8 +263,7 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
   filter_upwards [hev01, hpV, hlo] with s hs hsV hsl
   have hs0 : 0 < s := hs.1
   refine ⟨?_, ?_⟩
-  ·
-    have hpx : p s - x₀ = s • v := by simp [p]
+  · have hpx : p s - x₀ = s • v := by simp [p]
     rw [hpx, hgx₀] at hsl
     set r' := g (p s) - y₀ - (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (s • v) with hr'
     have hr'n : ‖r'‖ ≤ η * (s * ‖v‖) := by
@@ -453,10 +451,10 @@ end CircleRegion
 
 namespace DecompositionCertificate
 
-local instance diskChartsG2_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsG2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothG2_ASMCYC2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothG2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)

@@ -16,7 +16,7 @@ section RealAnalysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-theorem abs_fderivWithin_le_of_lipschitz_convex_BDFB {s : Set E} (hs : Convex ℝ s)
+theorem abs_fderivWithin_le_of_lipschitz_convex {s : Set E} (hs : Convex ℝ s)
     (hs' : (interior s).Nonempty) {ψ : E → ℝ} {z₀ : E} (hz₀ : z₀ ∈ s)
     (hψ : ContDiffWithinAt ℝ 1 ψ s z₀) {V : Set E} (hV : V ∈ 𝓝[s] z₀) (A : E →L[ℝ] F)
     {C : ℝ} (hC : 0 ≤ C) (hlip : ∀ z ∈ V, ∀ z' ∈ V, |ψ z - ψ z'| ≤ C * ‖A (z - z')‖) (w : E) :
@@ -81,12 +81,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] in
-theorem trivializationAt_symmL_self_BDFB (p : M) (w : E) :
+theorem trivializationAt_symmL_self_of_topologicalSpace (p : M) (w : E) :
     (trivializationAt E (TangentSpace I) p).symmL ℝ p w = w := by
   rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H p)]
   exact (tangentBundleCore I M).coordChange_self (achart H p) p (mem_chart_source H p) w
 
-theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB [RegularSpace M]
+theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf [RegularSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {p : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 1 f p)
     {L : ℝ} (hL : 0 ≤ L) {U : Set M} (hU : U ∈ 𝓝 p)
     (hlip : ∀ x ∈ U, ∀ y ∈ U,
@@ -96,12 +96,12 @@ theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB [RegularSpace M]
   set φ := extChartAt I p with hφ
   set A := metricChartEuclideanEquiv g p with hA
   have hAv : ∀ w : E, ‖A w‖ = Real.sqrt (g.inner p w w) := fun w => by
-    rw [hA, metricChartEuclideanEquiv_norm, trivializationAt_symmL_self_BDFB]
+    rw [hA, metricChartEuclideanEquiv_norm, trivializationAt_symmL_self_of_topologicalSpace]
   have hψ : ContDiffWithinAt ℝ 1 (f ∘ φ.symm) (range I) (φ p) := by
     have h := (contMDiffAt_iff.mp hf).2
     simpa only [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp] using h
   have hD : mvfderiv I f p v = fderivWithin ℝ (f ∘ φ.symm) (range I) (φ p) v := by
-    rw [mvfderiv_apply_LC, (hf.mdifferentiableAt one_ne_zero).mfderiv]
+    rw [mvfderiv_apply, (hf.mdifferentiableAt one_ne_zero).mfderiv]
     simp only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_coe,
       Function.id_comp, hφ]
     rfl
@@ -135,7 +135,7 @@ theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf_BDFB [RegularSpace M]
       calc |(f ∘ φ.symm) z - (f ∘ φ.symm) z'| ≤ L * κ * ‖A z' - A z‖ := h
         _ = L * κ * ‖(A : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (z - z')‖ := by
           rw [ContinuousLinearEquiv.coe_coe, map_sub, norm_sub_rev]
-    have h := abs_fderivWithin_le_of_lipschitz_convex_BDFB I.convex_range I.nonempty_interior hz₀
+    have h := abs_fderivWithin_le_of_lipschitz_convex I.convex_range I.nonempty_interior hz₀
       hψ hV (A : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (by positivity) hlipψ v
     rw [hD]
     calc |fderivWithin ℝ (f ∘ φ.symm) (range I) (φ p) v|

@@ -132,7 +132,7 @@ theorem IntrinsicBallChart.image_ball_eq_eball
   ext y
   constructor
   · rintro ⟨z, hz, rfl⟩
-    rw [c.hom_eq (Metric.ball_subset_ball hsr hz)]
+    rw [c.hom_eq (_root_.Metric.ball_subset_ball hsr hz)]
     exact intrinsicFrame_mem_eball (I := I) g hEnorm p
       (by simpa only [Metric.mem_ball, dist_zero_right] using hz)
   · intro hy
@@ -177,7 +177,7 @@ theorem IntrinsicBallChart.transition_maps_to_ball_of_edist_add_le
   obtain ⟨w, hw, hmap⟩ := hdz
   change d.hom.symm (c.hom z) ∈ Metric.ball (0 : E) t
   rw [show c.hom z = d.hom w by exact hmap.symm]
-  exact (d.hom.left_inv (by rw [d.source_eq]; exact Metric.ball_subset_ball htr hw)).symm ▸ hw
+  exact (d.hom.left_inv (by rw [d.source_eq]; exact _root_.Metric.ball_subset_ball htr hw)).symm ▸ hw
 
 theorem IntrinsicBallChart.overlap_on_ball_of_edist_add_le
     (p q : M) {r r' s : Real}
@@ -188,7 +188,7 @@ theorem IntrinsicBallChart.overlap_on_ball_of_edist_add_le
     (c.toNormalBallChart g hEnorm p hr).OverlapOn
       (d.toNormalBallChart g hEnorm q hr') (Metric.ball (0 : E) s) := by
   intro z hz
-  refine ⟨Metric.ball_subset_ball hsr hz, ?_⟩
+  refine ⟨_root_.Metric.ball_subset_ball hsr hz, ?_⟩
   change c.hom z ∈ d.hom '' Metric.ball (0 : E) r'
   have hfin : edist p q ≠ (⊤ : ENNReal) :=
     ne_of_lt ((le_add_right (le_refl (edist p q))).trans_lt
@@ -217,7 +217,7 @@ section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Filter Topology
+open Bundle Filter _root_.Topology
 open scoped Manifold ContDiff ENNReal
 
 universe u uE uH

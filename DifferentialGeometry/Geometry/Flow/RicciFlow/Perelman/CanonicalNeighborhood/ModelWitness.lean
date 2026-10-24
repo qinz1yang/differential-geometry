@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Hamilton
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -101,15 +103,6 @@ theorem frozenBackwardCylinder_paraSolution
     exact ⟨h1.1 ha, h2.1 hb⟩
   · rintro ⟨ha, hb⟩
     exact ⟨h1.2 ha, h2.2 hb⟩
-
-def ancientTimeInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
-  DifferentialGeometry.Geometry.Curvature.RealTimeInterval.infiniteClosed 0 0 le_rfl
-
-@[simp] theorem ancientTimeInterval_carrier :
-    ancientTimeInterval.carrier = Set.Iic 0 := rfl
-
-@[simp] theorem ancientTimeInterval_regular :
-    ancientTimeInterval.regular = Set.Iio 0 := rfl
 
 def PointedFlowNonnegativeCurvatureOperator
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) : Prop :=
@@ -295,7 +288,6 @@ structure ModelComparison (eps : Real)
   base_map : F p = x
   pullback : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2
-
   pullback_apply : ∀ (s : Real) (y : N), y ∈ F.source → ∀ (v : Fin 2 → TangentSpace I y),
     pullback s y v =
       (ghat s).inner (F y)

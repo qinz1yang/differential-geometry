@@ -9,7 +9,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem surjective_of_right_inverse_perturbation_nu_GAFC {E F : Type*} [NormedAddCommGroup E]
+theorem surjective_of_right_inverse_perturbation_nu {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (T T' : E →L[ℝ] F) (R : F →L[ℝ] E) (hTR : T.comp R = ContinuousLinearMap.id ℝ F)
     (ν : E → ℝ) {c K : ℝ} (hR : ∀ w, ν (R w) ≤ K * ‖w‖) (hd : ∀ v, ‖T' v - T v‖ ≤ c * ν v)
@@ -42,7 +42,7 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y]
 
-theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y → F}
+theorem straightLine_slice_regular_nu [FiniteDimensional ℝ F] {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) (ν : Y → E → ℝ) {c K : ℝ}
     (hc : 0 ≤ c) (hcK : c * K < 1)
     (hright : ∀ y, ∃ R : F →L[ℝ] E,
@@ -62,7 +62,7 @@ theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y �
   obtain ⟨R, hR, hRn⟩ := hright y
   set Dη : E →L[ℝ] F := mfderiv I 𝓘(ℝ, F) η y
   set Dg : E →L[ℝ] F := mfderiv I 𝓘(ℝ, F) g y
-  refine surjective_of_right_inverse_perturbation_nu_GAFC Dη ((1 - τ) • Dη + τ • Dg) R hR (ν y)
+  refine surjective_of_right_inverse_perturbation_nu Dη ((1 - τ) • Dη + τ • Dg) R hR (ν y)
     hRn (fun v => ?_) hc hcK
   have hdiff : ((1 - τ) • Dη + τ • Dg) v - Dη v = τ • (Dg v - Dη v) := by
     have hap : ((1 - τ) • Dη + τ • Dg) v = (1 - τ) • Dη v + τ • Dg v := rfl
@@ -77,7 +77,7 @@ theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y �
 variable [IsManifold I ∞ Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y]
 
-theorem nonempty_homeomorph_level_of_straightLine_nu_GAFC {η g : Y → F}
+theorem nonempty_homeomorph_level_of_straightLine_nu {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y, ‖g y - η y‖ < 1 / 800) (ν : Y → E → ℝ)
     {c K : ℝ} (hc : 0 ≤ c) (hcK : c * K < 1)
@@ -92,7 +92,7 @@ theorem nonempty_homeomorph_level_of_straightLine_nu_GAFC {η g : Y → F}
   have hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h := contMDiff_straightLine hη hg
   have hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →
       Surjective (mfderiv I 𝓘(ℝ, F) (fun z => h (z, τ)) y) :=
-    fun τ hτ y _ => straightLine_slice_regular_nu_GAFC hη hg ν hc hcK hright hDg τ hτ y
+    fun τ hτ y _ => straightLine_slice_regular_nu hη hg ν hc hcK hright hDg τ hτ y
   have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → y ∈ {y | ‖η y‖ ≤ 401 / 100 * ℓ} :=
     fun τ hτ y hy => (norm_lt_of_level_of_straight_line hτ hℓ ha (hgη y) hy).le
   let _ := regularFiberChartedSpace (fun y => h (y, 0)) a (contMDiff_familySlice hh 0)
@@ -117,7 +117,7 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F) :
+def levelOpenHomeomorph (U : TopologicalSpace.Opens M) (f : M → F) (a : F) :
     {y | y ∈ U ∧ f y = a} ≃ₜ {y : U | f y = a} where
   toFun x := ⟨⟨x.1, x.2.1⟩, x.2.2⟩
   invFun y := ⟨y.1.1, y.1.2, y.2⟩
@@ -129,7 +129,7 @@ def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F
 variable [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g : M → F}
+theorem nonempty_homeomorph_level_on_open {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y ∈ U, ‖g y - η y‖ < 1 / 800) (ν : M → E → ℝ)
     {c K : ℝ} (hc : 0 ≤ c) (hcK : c * K < 1)
@@ -158,7 +158,7 @@ theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g
       exact ⟨y.2, hy⟩
     · rintro ⟨hx, hxη⟩
       exact ⟨⟨x, hx⟩, hxη, rfl⟩
-  obtain ⟨φ⟩ := nonempty_homeomorph_level_of_straightLine_nu_GAFC hηV hgV hℓ ha
+  obtain ⟨φ⟩ := nonempty_homeomorph_level_of_straightLine_nu hηV hgV hℓ ha
     (fun y => hgη y y.2) (fun y => ν y) hc hcK
     (fun y => by
       obtain ⟨R, hR, hRw⟩ := hright y y.2
@@ -168,8 +168,8 @@ theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g
     (fun y v => by
       rw [hder, hder]
       exact hDg y y.2 v) hQV
-  exact ⟨((levelOpenHomeomorph_GAFC V η a).trans φ).trans
-    (levelOpenHomeomorph_GAFC V g a).symm⟩
+  exact ⟨((levelOpenHomeomorph V η a).trans φ).trans
+    (levelOpenHomeomorph V g a).symm⟩
 
 end Open
 

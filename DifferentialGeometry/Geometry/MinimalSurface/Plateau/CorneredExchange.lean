@@ -11,10 +11,10 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem BilipschitzOn_R13.invFunOn_R13 {B : ℂ → ℂ} {K₁ K₂ : Set ℂ} (hB : BilipschitzOn_R13 B K₂)
+theorem BilipschitzOn.invFunOn {B : ℂ → ℂ} {K₁ K₂ : Set ℂ} (hB : BilipschitzOn B K₂)
     (hBK : BijOn B K₂ K₁) (hBfr : BijOn B (frontier K₂) (frontier K₁))
     (hfr₂ : frontier K₂ ⊆ K₂) :
-    BilipschitzOn_R13 (Function.invFunOn B K₂) K₁ ∧ BijOn (Function.invFunOn B K₂) K₁ K₂ ∧
+    BilipschitzOn (Function.invFunOn B K₂) K₁ ∧ BijOn (Function.invFunOn B K₂) K₁ K₂ ∧
       BijOn (Function.invFunOn B K₂) (frontier K₁) (frontier K₂) := by
   obtain ⟨K, hK⟩ := hB
   have hmaps : MapsTo (Function.invFunOn B K₂) K₁ K₂ := hBK.surjOn.mapsTo_invFunOn
@@ -42,13 +42,13 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem exists_minimal_exchange_R13
+theorem exists_minimal_exchange
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
     {K₁ K₂ : Set ℂ} (hK₂ : IsCompact K₂)
     (hinside₁ : K₁ ⊆ Metric.ball (0 : ℂ) 1) (hinside₂ : K₂ ⊆ Metric.ball (0 : ℂ) 1)
     (hnull₁ : volume (frontier K₁) = 0) (hnull₂ : volume (frontier K₂) = 0)
-    {B : ℂ → ℂ} (hB : BilipschitzOn_R13 B K₂) (hBK : BijOn B K₂ K₁)
+    {B : ℂ → ℂ} (hB : BilipschitzOn B K₂) (hBK : BijOn B K₂ K₁)
     (hBfr : BijOn B (frontier K₂) (frontier K₁))
     (hboundary : ∀ z ∈ frontier K₂, diskExtension u (B z) = diskExtension u z)
     {W : Set M} (huW : Set.range u ⊆ W) :
@@ -65,9 +65,9 @@ theorem exists_minimal_exchange_R13
         riemannianDiskArea g v ≤ riemannianDiskArea g w := by
   have hfr₂ : frontier K₂ ⊆ K₂ := hK₂.isClosed.frontier_subset
   obtain ⟨v, L, hvLip, hvtr, hvW, hvin, hvout, hvA⟩ :=
-    exists_bilipschitz_paired_replacement_R13 g u hUext hK₂ hinside₁ hinside₂ hnull₁ hnull₂
+    exists_bilipschitz_paired_replacement g u hUext hK₂ hinside₁ hinside₂ hnull₁ hnull₂
       hB hBK hBfr hboundary huW
-  obtain ⟨hB', hBK', hBfr'⟩ := hB.invFunOn_R13 hBK hBfr hfr₂
+  obtain ⟨hB', hBK', hBfr'⟩ := hB.invFunOn hBK hBfr hfr₂
   have hK₁ : IsCompact K₁ := by
     obtain ⟨A, hA, -⟩ := hB.lipschitzOnWith
     rw [← hBK.image_eq]
@@ -79,7 +79,7 @@ theorem exists_minimal_exchange_R13
     rw [hBK.injOn.leftInvOn_invFunOn (hfr₂ hx)]
     exact (hboundary x hx).symm
   obtain ⟨v', L', hv'Lip, hv'tr, -, -, -, hv'A⟩ :=
-    exists_bilipschitz_paired_replacement_R13 g u hUext hK₁ hinside₂ hinside₁ hnull₂ hnull₁
+    exists_bilipschitz_paired_replacement g u hUext hK₁ hinside₂ hinside₁ hnull₂ hnull₁
       hB' hBK' hBfr' hboundary' huW
   obtain ⟨σ, hσ, hσeq⟩ := hu.trace
   have hmin : ∀ w : C(closedDisk, M), diskTrace w = diskTrace u →
@@ -96,15 +96,15 @@ theorem exists_minimal_exchange_R13
   have := hmin w (hw.trans hvtr) hwLip
   linarith
 
-theorem exists_minimal_exchange_cornered_R13
+theorem exists_minimal_exchange_cornered
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) {Uext : ℂ → M} (hUext : SmoothDiskExtension (E := E) u Uext)
     {Ω₁ Ω₂ : Set ℂ} {c₁ c₂ : ℝ → ℂ} {C₁ C₂ : Finset ℝ}
-    (h₁ : IsCorneredJordanDisk_R13 Ω₁ c₁ C₁) (h₂ : IsCorneredJordanDisk_R13 Ω₂ c₂ C₂)
+    (h₁ : IsCorneredJordanDisk Ω₁ c₁ C₁) (h₂ : IsCorneredJordanDisk Ω₂ c₂ C₂)
     (hsub₁ : Ω₁ ⊆ Metric.ball (0 : ℂ) 1) (hsub₂ : Ω₂ ⊆ Metric.ball (0 : ℂ) 1)
     {b : ℂ → ℂ} (hbij : BijOn b (frontier Ω₂) (frontier Ω₁))
     (hfb : ∀ w ∈ frontier Ω₂, diskExtension u (b w) = diskExtension u w)
-    {B : ℂ → ℂ} (hB : BilipschitzOn_R13 B Ω₂) (hBK : BijOn B Ω₂ Ω₁) (hBb : EqOn B b (frontier Ω₂))
+    {B : ℂ → ℂ} (hB : BilipschitzOn B Ω₂) (hBK : BijOn B Ω₂ Ω₁) (hBb : EqOn B b (frontier Ω₂))
     {W : Set M} (huW : Set.range u ⊆ W) :
     riemannianArea g (diskExtension u) Ω₁ = riemannianArea g (diskExtension u) Ω₂ ∧
     ∃ (v : C(closedDisk, M)) (L : ℝ≥0),
@@ -117,7 +117,7 @@ theorem exists_minimal_exchange_cornered_R13
         (∃ K : ℝ≥0, ∀ z z' : closedDisk,
           riemannianEDistOf g (w z) (w z') ≤ (K : ℝ≥0∞) * edist z z') →
         riemannianDiskArea g v ≤ riemannianDiskArea g w :=
-  exists_minimal_exchange_R13 hu hUext h₂.1 hsub₁ hsub₂ h₁.volume_frontier h₂.volume_frontier hB
+  exists_minimal_exchange hu hUext h₂.1 hsub₁ hsub₂ h₁.volume_frontier h₂.volume_frontier hB
     hBK (hbij.congr hBb.symm) (fun z hz => (congrArg (diskExtension u) (hBb hz)).trans (hfb z hz))
     huW
 

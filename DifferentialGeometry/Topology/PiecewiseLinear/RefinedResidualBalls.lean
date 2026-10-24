@@ -93,7 +93,7 @@ open Classical in
 theorem isPLBall_closure_tetrahedron_sdiff_graph_derivedNeighborhood_of_subdivision
     {T T' : LocallyFinitePLPieceIn E 3 M U}
     (hsub : IsSubdivision T'.complex T.complex) (hmap : T'.map = T.map)
-    (t : Section34SimplexIndex T 4) :
+    (t : SimplexIndex T 4) :
     IsPLBall 3 (closure (convexHull ℝ (t.1 : Set E) \
       (derivedNeighborhood T'.complex
         (restrict T'.complex (T'.map ⁻¹' graphSkeletonSpace T))).space)) := by
@@ -172,7 +172,7 @@ theorem exists_isPLCellOn_section34GraphResidualTetrahedron
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
     [T2Space M] {T T' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision T'.complex T.complex) (hmap : T'.map = T.map)
-    (t : Section34SimplexIndex T 4) :
+    (t : SimplexIndex T 4) :
     ∃ B, IsPLCellOn 3 (section34GraphResidualCell T T' t.1) B := by
   classical
   let N := (derivedNeighborhood T'.complex

@@ -9,7 +9,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem odeCeiling_le_P6TB {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) (hM₀ : 0 < M₀)
+theorem odeCeiling_le {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) (hM₀ : 0 < M₀)
     (hS : C * M₀ * S < 1) (hpos : ∀ s ∈ Icc 0 S, 0 < g s)
     (hder : ∀ s ∈ Icc 0 S, HasDerivAt g (g' s) s)
     (hg' : ∀ s ∈ Icc 0 S, g' s ≤ C * g s ^ 2) (h0 : g 0 ≤ M₀) :
@@ -56,7 +56,7 @@ theorem odeCeiling_le_P6TB {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) 
         mul_le_mul_of_nonneg_left key2 hgs.le
     _ = M₀ := by field_simp
 
-theorem odeCeiling_double_P6TB {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) (hM₀ : 0 < M₀)
+theorem odeCeiling_double {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) (hM₀ : 0 < M₀)
     (hpos : ∀ s ∈ Icc 0 (1 / (2 * C * M₀)), 0 < g s)
     (hder : ∀ s ∈ Icc 0 (1 / (2 * C * M₀)), HasDerivAt g (g' s) s)
     (hg' : ∀ s ∈ Icc 0 (1 / (2 * C * M₀)), g' s ≤ C * g s ^ 2) (h0 : g 0 ≤ M₀) :
@@ -67,7 +67,7 @@ theorem odeCeiling_double_P6TB {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) 
     rw [hS]
     norm_num
   intro s hs
-  have hb := odeCeiling_le_P6TB hC.le hM₀ hS1 hpos hder hg' h0 s hs
+  have hb := odeCeiling_le hC.le hM₀ hS1 hpos hder hg' h0 s hs
   have hCs : C * M₀ * s ≤ 1 / 2 := by
     rw [← hS]
     exact mul_le_mul_of_nonneg_left hs.2 (by positivity)
@@ -77,7 +77,7 @@ theorem odeCeiling_double_P6TB {C M₀ : ℝ} {g g' : ℝ → ℝ} (hC : 0 < C) 
   have e : M₀ / (1 / 2) = 2 * M₀ := by ring
   linarith
 
-theorem odeCeiling_sharp_P6TB {C M₀ : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) :
+theorem odeCeiling_sharp {C M₀ : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) :
     M₀ / (1 - C * M₀ * 0) = M₀ ∧
     (∀ s : ℝ, C * M₀ * s < 1 → 0 < M₀ / (1 - C * M₀ * s) ∧
       HasDerivAt (fun x => M₀ / (1 - C * M₀ * x)) (C * (M₀ / (1 - C * M₀ * s)) ^ 2) s) ∧

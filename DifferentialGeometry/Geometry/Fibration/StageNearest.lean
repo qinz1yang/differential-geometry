@@ -25,11 +25,11 @@ section Projected
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem starProjection_comp_mem_GAF3 (Q : Submodule ℝ H) (a : H → H) (z : H) :
+theorem starProjection_comp_mem (Q : Submodule ℝ H) (a : H → H) (z : H) :
     Q.starProjection (a z) ∈ Q :=
   Q.starProjection_apply_mem _
 
-theorem norm_starProjection_comp_sub_affine_le_GAF3 (Q W : Submodule ℝ H) (a : H → H)
+theorem norm_starProjection_comp_sub_affine_le (Q W : Submodule ℝ H) (a : H → H)
     {x z : H} (hx : x ∈ Q) (hW : W ≤ Q) {B : ℝ}
     (h : ‖a z - (x + W.starProjection (z - x))‖ ≤ B) :
     ‖Q.starProjection (a z) - (x + W.starProjection (z - x))‖ ≤ B := by
@@ -40,7 +40,7 @@ theorem norm_starProjection_comp_sub_affine_le_GAF3 (Q W : Submodule ℝ H) (a :
   rw [← hfix, ← map_sub]
   exact (Q.norm_starProjection_apply_le _).trans h
 
-theorem norm_fderiv_starProjection_comp_sub_le_GAF3 (Q W : Submodule ℝ H) {a : H → H} {z : H}
+theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) {a : H → H} {z : H}
     (ha : DifferentiableAt ℝ a z) (hW : W ≤ Q) {B : ℝ}
     (h : ‖fderiv ℝ a z - W.starProjection‖ ≤ B) :
     DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
@@ -64,7 +64,7 @@ theorem norm_fderiv_starProjection_comp_sub_le_GAF3 (Q W : Submodule ℝ H) {a :
     _ = B := one_mul B
 
 omit [FiniteDimensional ℝ H] in
-theorem exists_nearestAmbientExtension_GAF3 {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
+theorem exists_nearestAmbientExtension {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
     (Ω : TopologicalSpace.Opens H) (p : C^∞⟮𝓘(ℝ, H), Ω; 𝓘(ℝ, Fin k → ℝ), Z⟯)
     (hemb : _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞
       (Subtype.val : Z → H)) :
@@ -96,7 +96,7 @@ local instance instMetricNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -105,7 +105,7 @@ local instance instChartedNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -114,11 +114,11 @@ local instance instMetricCC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf01_row_nearest_abstract_GAF3 (Kj : ℕ) :
+theorem row_nearest_abstract (Kj : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
@@ -167,7 +167,7 @@ theorem gaf01_row_nearest_abstract_GAF3 (Kj : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  obtain ⟨θ, Ξ, hcfs, hchoice⟩ := gaf01_row Kj
+  obtain ⟨θ, Ξ, hcfs, hchoice⟩ := exists_three_stage_adjustment_choice Kj
   refine ⟨θ, Ξ, fun st => ⟨(hcfs st).1, (hcfs st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
   have hst := (hcfs st).2.2 Γ hΓ hθΓ
   obtain ⟨⟨m, hm⟩, hmain⟩ := hst
@@ -184,7 +184,7 @@ theorem gaf01_row_nearest_abstract_GAF3 (Kj : ℕ) :
   obtain ⟨I, hI, hIS, -, -, htube, hrest⟩ := happ
   obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest
   obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
-  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension_GAF3 _ p hemb
+  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension _ p hemb
   have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
     fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
   refine ⟨a, ?_, ?_⟩
@@ -215,7 +215,7 @@ private theorem stage_nearest_buffer_le_GAF3 {ξ sg : ℝ} (hξ : 0 < ξ)
       rw [inv_mul_cancel₀ (ne_of_gt hξ)]
       norm_num
 
-theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
+theorem row_nearest (Kj : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
@@ -224,7 +224,7 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
             (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
             (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
             (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-            (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+            (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
@@ -283,7 +283,7 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  obtain ⟨θ, Ξ, hrow⟩ := gaf01_row_nearest_abstract_GAF3 Kj
+  obtain ⟨θ, Ξ, hrow⟩ := row_nearest_abstract Kj
   have hnear := hrow.1
   have hchoice := hrow.2
   clear hrow
@@ -295,7 +295,7 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ
   have hmo := stage_nearest_buffer_le_GAF3 hst.1 hsgΞ
   have hinputs :=
-    cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
+    stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
   intro plane hdim hcloud
   have hmain := hst.2.2 _
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)

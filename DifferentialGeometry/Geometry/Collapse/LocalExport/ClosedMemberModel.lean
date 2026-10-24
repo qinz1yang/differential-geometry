@@ -39,7 +39,7 @@ structure ClosedModel (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.mod
 
 attribute [instance] ClosedModel.mX ClosedModel.cX ClosedModel.sX ClosedModel.kX
 
-theorem nonempty_closedModel_VAL (W : CompactCarrier.{u})
+theorem nonempty_closedModel (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (h : ClosedMemberFacts W) :
     Nonempty (ClosedModel W g) := by
   have : BoundarylessManifold W.model W.Carrier :=

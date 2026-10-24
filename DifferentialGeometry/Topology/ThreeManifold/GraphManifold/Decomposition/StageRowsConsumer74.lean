@@ -12,9 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
-def sphereRows74 : FC39RowsV2 zeroW (BoundaryTori.empty zeroW) :=
+def sphereRows74 : Rows zeroW (BoundaryTori.empty zeroW) :=
   rowsOfStageGeometry74 sphereStageGeometry74 sphereCutChoice74 sphereCutGeometry74
 
 theorem sphereRows74_link :
@@ -29,9 +29,9 @@ theorem sphereRows74_link :
 
 theorem sphereStage_strongCertificate_74 :
     Nonempty (StrongCertificate zeroW (BoundaryTori.empty zeroW)) :=
-  exists_strongCertificate_of_rows_GFIN sphereRows74
+  exists_strongCertificate_of_rows sphereRows74
 
-def slimLoopRows74 : FC39RowsV2 slimWc (BoundaryTori.empty slimWc) :=
+def slimLoopRows74 : Rows slimWc (BoundaryTori.empty slimWc) :=
   rowsOfStageGeometry74 slimLoopStageGeometry74 slimLoopCutChoice74 slimLoopCutGeometry74
 
 theorem slimLoopRows74_link : slimLoopRows74.slim.count = 1 ∧ slimLoopRows74.slim.union = univ ∧
@@ -46,6 +46,6 @@ theorem slimLoopRows74_link : slimLoopRows74.slim.count = 1 ∧ slimLoopRows74.s
 
 theorem slimLoopStage_strongCertificate_74 :
     Nonempty (StrongCertificate slimWc (BoundaryTori.empty slimWc)) :=
-  exists_strongCertificate_of_rows_GFIN slimLoopRows74
+  exists_strongCertificate_of_rows slimLoopRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

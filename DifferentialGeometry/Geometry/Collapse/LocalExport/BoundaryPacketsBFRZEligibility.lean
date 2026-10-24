@@ -15,10 +15,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem ofReal_twenty_lt_of_near_BFZD (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+theorem ofReal_twenty_lt_of_near (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -53,7 +53,7 @@ theorem ofReal_twenty_lt_of_near_BFZD (W : CompactCarrier.{0}) [ConnectedSpace W
     have hn : 0 < n := by nlinarith
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
-  have hdist := (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle v z).trans_lt hvz
+  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   have htri := distanceToBoundary_le_add W g z.val v.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g z < ENNReal.ofReal (20 + m) := by
@@ -66,7 +66,7 @@ theorem ofReal_twenty_lt_of_near_BFZD (W : CompactCarrier.{0}) [ConnectedSpace W
           rw [← ENNReal.ofReal_add (by norm_num) hm.le]
   exact (lt_irrefl _) (hz.trans_lt hlt)
 
-theorem LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W : CompactCarrier.{0})
+theorem LocalPacketsOnBFRZ.weak_edge_eligible (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -104,7 +104,7 @@ theorem LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W : CompactCarrier.{0})
   intro _ F p hp10 hp hns q hq hq35 hqp
   obtain ⟨a, ha, hqa⟩ := F.weak_edge_density p hp10 hp hns q hq hqp
   have hint : a.val ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top_BDRY1 W]
+    rw [← coe_pieceInterior_top W]
     exact a.property
   have hD0 := distanceToBoundary_pos_of_mem_interior W g hint
   have hvz : riemannianEDistOf ĝ a q < ENNReal.ofReal (1 * ρ a) := by
@@ -113,7 +113,7 @@ theorem LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W : CompactCarrier.{0})
   have hq35' : ENNReal.ofReal (20 + 15) ≤ distanceToBoundary W g q := by
     rw [show (20 : ℝ) + 15 = 35 by norm_num]
     exact hq35
-  have h20 := ofReal_twenty_lt_of_near_BFZD W g ĝ hle a q (hρ a) zero_le_one
+  have h20 := ofReal_twenty_lt_of_near W g ĝ hle a q (hρ a) zero_le_one
     (by norm_num : (0 : ℝ) < 15) (by linarith) (hbcp a.val hD0) hq35' hvz
   obtain ⟨j, hj, haj⟩ := F.edgeB.covers_strong a h20 ha
   exact ⟨a, ha, hqa, h20, j, hj, haj⟩

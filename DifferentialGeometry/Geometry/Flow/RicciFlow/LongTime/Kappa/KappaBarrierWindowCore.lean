@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem abs_derivWithin_stageScalar_le_of_window_C11Q2 (H : ObservedHistory.{u})
+theorem abs_derivWithin_stageScalar_le_of_window (H : ObservedHistory.{u})
     {C : ℝ≥0} {q t w : ℝ}
     (hderiv : ∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier), w ≤ H.time j →
       ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s < t →
@@ -31,7 +32,7 @@ theorem abs_derivWithin_stageScalar_le_of_window_C11Q2 (H : ObservedHistory.{u})
   · exact H.abs_derivWithin_stageScalar_le_of_forall_Ioo j hs y
       (fun r hr hqr => hderiv j y hw r ⟨hr.1, hr.2.trans hs.2⟩ (hr.2.trans_eq heq) hqr) hq
 
-theorem time_succ_mem_window_C11Q2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem time_succ_mem_window (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     {w : ℝ} (i j : Fin H.eventCount) (hw : w ≤ H.time i.succ) (hij : i.succ ≤ j.castSucc)
     (hj : j.succ ≤ H.activeStage t) :
     w ≤ H.time j.succ ∧ H.time j.succ ≤ t.val :=
@@ -39,7 +40,7 @@ theorem time_succ_mem_window_C11Q2 (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) 
       (H.time_strictMono.monotone j.castSucc_lt_succ.le)),
     (H.time_strictMono.monotone hj).trans (H.activeStage_time_le t)⟩
 
-theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q2
+theorem exists_window_sum_action_gt_of_inserted_cap_birth
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -120,14 +121,14 @@ theorem exists_window_sum_action_gt_of_inserted_cap_birth_C11Q2
   exact haction H i t (H.le_activeStage t i.succ hbirth.le) parameters records b hcanonical
     hmodelRadius hm herror qDeriv a₀ hqDeriv hqDerivQ haq hfixed hscalarInitial
     (fun j hij hj z => ((records j).delta_le z).trans
-      ((hδ j (H.time_succ_mem_window_C11Q2 t i j hwin hij hj).1
-        (H.time_succ_mem_window_C11Q2 t i j hwin hij hj).2).trans (min_le_left _ _)))
-    (fun j hij _ x s hs hst hq => H.abs_derivWithin_stageScalar_le_of_window_C11Q2 hderiv j
+      ((hδ j (H.time_succ_mem_window t i j hwin hij hj).1
+        (H.time_succ_mem_window t i j hwin hij hj).2).trans (min_le_left _ _)))
+    (fun j hij _ x s hs hst hq => H.abs_derivWithin_stageScalar_le_of_window hderiv j
       (hwin.trans (H.time_strictMono.monotone hij)) x s hs hst hq)
     hqminq p hball first hfirst v hv hvE hlower hstart
     alpha halpha hint hscalar hrecent hnode z hpast
 
-theorem exists_window_sum_action_gt_of_nonregular_node_C11Q2
+theorem exists_window_sum_action_gt_of_nonregular_node
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -177,7 +178,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q2
         H.stageRegularizedAction j.val t (alpha j)
           (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val) := by
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, haction⟩ :=
-    exists_window_sum_action_gt_of_inserted_cap_birth_C11Q2.{u}
+    exists_window_sum_action_gt_of_inserted_cap_birth.{u}
       A B E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hm hmodelRadius herror hpc records hfixed hscalarInitial
@@ -233,7 +234,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node_C11Q2
 open private exists_contMDiff_family_action_lt from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 
-theorem exists_window_regularCrossing_of_sum_action_lt_C11Q2
+theorem exists_window_regularCrossing_of_sum_action_lt
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -285,7 +286,7 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q2
         (alpha ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
           (Real.sqrt (t.val - H.time i.succ))) := by
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    exists_window_sum_action_gt_of_nonregular_node_C11Q2.{u}
+    exists_window_sum_action_gt_of_nonregular_node.{u}
       A B E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hm hmodelRadius herror hpc records hfixed hscalarInitial
@@ -337,7 +338,7 @@ theorem exists_window_regularCrossing_of_sum_action_lt_C11Q2
     (by simpa only [ho, hn] using hbad)
   exact (not_lt_of_ge hbetaSmall.le) hlarge
 
-theorem exists_window_regularCrossing_minimizer_C11Q2
+theorem exists_window_regularCrossing_minimizer
     (A E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :
@@ -369,7 +370,7 @@ theorem exists_window_regularCrossing_minimizer_C11Q2
       q ∈ H.regularMinimizerEndpoints first (H.activeStage t) hle t (3 / a₀) v p := by
   have hB : 0 ≤ 3 / a₀ := (div_pos (by norm_num : (0 : ℝ) < 3) ha₀).le
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hregular⟩ :=
-    exists_window_regularCrossing_of_sum_action_lt_C11Q2.{u}
+    exists_window_regularCrossing_of_sum_action_lt.{u}
       A (3 / a₀) E rTerm qDeriv a₀ c ρ Cderiv hB hE hrTerm hqDeriv ha₀ hc hρ
   refine ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, ?_⟩
   intro H parameters hm hmodelRadius herror hpc records hfixed hscalarInitial
@@ -453,7 +454,7 @@ theorem exists_window_regularMinimizerEndpoint_C11Q2
   refine ⟨a₀, ha₀, ?_⟩
   intro E A r₀ qcan Λ ρ Ctime hE hr₀ hqcan hΛ hρ
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    exists_window_regularCrossing_minimizer_C11Q2.{u}
+    exists_window_regularCrossing_minimizer.{u}
       A E r₀ qcan a₀ Λ ρ Ctime hE hr₀ hqcan ha₀ hΛ hρ
   refine ⟨δ₀, ε₀, R₀, m₀, hδ₀, hε₀, hR₀, ?_⟩
   intro H hid parameters hm hradius haccuracy hrecenter records hcanonical t hδ hρp hderiv

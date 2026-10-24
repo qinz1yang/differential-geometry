@@ -40,7 +40,7 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
   have hj : Continuous j := (tangentSectionAction_contMDiff X K.contMDiff).continuous.mul he.continuous
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have heX (x : M) : tangentSectionAction X e x = 2 * e x * a x := by
     have hu := (u.contMDiff.mdifferentiableAt (by simp) :
@@ -152,7 +152,7 @@ theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
   have hcont : Continuous f := (tangentSectionAction_contMDiff X K.contMDiff).continuous.mul
     (Real.continuous_exp.comp (continuous_const.mul u.contMDiff.continuous))
   have hint : Integrable f μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hcont
       (HasCompactSupport.of_compactSpace f)
   have hz : f =ᵐ[μ] 0 := (integral_eq_zero_iff_of_nonneg
     (fun x => mul_nonneg (hXK x) (Real.exp_pos _).le) hint).mp

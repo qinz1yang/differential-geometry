@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_frontier_preimage_O44 {M X : Type*} [TopologicalSpace M] [TopologicalSpace X]
+theorem exists_frontier_preimage {M X : Type*} [TopologicalSpace M] [TopologicalSpace X]
     [T2Space X] (f : M → X) {B C : Set M} (hBC : B ⊆ C) (hC : IsCompact C)
     (hfC : ContinuousOn f C) (hA : IsOpen (f '' B)) {N : Set X} (hN : IsPreconnected N)
     {x0 : X} (hx0 : x0 ∈ N) (hx0A : x0 ∉ f '' B) (hNA : (N ∩ f '' B).Nonempty) :
@@ -33,7 +34,7 @@ theorem exists_frontier_preimage_O44 {M X : Type*} [TopologicalSpace M] [Topolog
   obtain ⟨q, hq, rfl⟩ := hpA
   exact hpv ⟨q, hBC hq, rfl⟩
 
-theorem isOpen_image_slice_O44 {M : Type u} [TopologicalSpace M]
+theorem isOpen_image_slice {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     [IsManifold (𝓡 3) ∞ X] (U : TopologicalSpace.Opens M) (f : M → X)
@@ -49,12 +50,12 @@ theorem isOpen_image_slice_O44 {M : Type u} [TopologicalSpace M]
   rw [himg]
   exact hOE.isOpenMap _ (hB.preimage continuous_subtype_val)
 
-theorem riemannianClosedBallOf_subset_ballOf_O44 (H : FiniteVolumeHyperbolicModel.{u})
+theorem riemannianClosedBallOf_subset_ballOf (H : FiniteVolumeHyperbolicModel.{u})
     {r r' : ℝ} (hr : 0 ≤ r) (h : r < r') :
     riemannianClosedBallOf H.metric H.basepoint r ⊆ riemannianBallOf H.metric H.basepoint r' :=
   fun _ hx => lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (hr.trans_lt h)).mpr h)
 
-theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem disjoint_fixed_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (wstar : ℝ) (hw : 0 < wstar) {count : ℕ} (model : Fin count → FiniteVolumeHyperbolicModel.{u})
@@ -63,22 +64,22 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hstart : ∀ i, 0 < start i)
     (hinv2 : ∀ i, ∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (model i).Carrier)),
       (∀ t, start i ≤ t → 0 < β t) ∧ (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → β t < ε) ∧
-      (∀ t (ht : start i ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice_CX5 Ω' t)) ∧
+      (∀ t (ht : start i ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map i t ht) (sourceSlice Ω' t)) ∧
       (∀ t (ht : start i ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
-        (fun x : sourceSlice_CX5 Ω' t => map i t ht x)) ∧
+        (fun x : sourceSlice Ω' t => map i t ht x)) ∧
       (∀ t, start i ≤ t → riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹) ⊆
-        sourceSlice_CX5 Ω' t) ∧
+        sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
           ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
-      (∀ t, start i ≤ t → (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier) ⊆
+      (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹)) :
     ∃ R0 : Fin count → ℝ, ∀ (H : FiniteVolumeHyperbolicModel.{u}) (sH : ℝ) (hsH : 0 < sH)
       (αH : ℝ → ℝ) (ΩH : TopologicalSpace.Opens (ℝ × H.Carrier))
       (mapH : (t : ℝ) → sH ≤ t → H.Carrier → (postStage F.observation t).Carrier),
       (∀ t, sH ≤ t → 0 < αH t) → (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → αH t < ε) →
-      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice_CX5 ΩH t)) →
-      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice_CX5 ΩH t) →
+      (∀ t (ht : sH ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mapH t ht) (sourceSlice ΩH t)) →
+      (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
           (postMetric F.observation t)) (mapH t ht y) = ENNReal.ofReal r ∧
@@ -94,10 +95,10 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hsH.trans_le ht)) (postMetric F.observation t)) (mapH t ht y) r) →
       ∃ T : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), T ≤ t →
-        Disjoint (map i t hi '' (sourceSlice_CX5 (Ω i) t : Set (model i).Carrier))
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
           (mapH t hn '' riemannianBallOf H.metric H.basepoint R) := by
   choose β Ω' hβpos hβdec hsm hem hba hck hinv using hinv2
-  have key := fun i => hpi07_thick_transfer_O27 F K (model i) (Classical.choice (hHG03 (model i)))
+  have key := fun i => thick_transfer F K (model i) (Classical.choice (hHG03 (model i)))
     (start i) (hstart i) (β i) (Ω' i) (map i) (hβpos i) (hβdec i) (hem i) (hsm i) (hba i) (hck i)
   choose w0 hw0 T7 hT7 using key
   refine ⟨fun i => (min wstar (w0 i))⁻¹ + 1, ?_⟩
@@ -131,14 +132,14 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hρ2 : ρ < 2 * (β i t)⁻¹ := by nlinarith [inv_pos.mpr hb]
   have hCB : riemannianClosedBallOf (model i).metric (model i).basepoint ρ ⊆
       riemannianBallOf (model i).metric (model i).basepoint (β i t)⁻¹ :=
-    riemannianClosedBallOf_subset_ballOf_O44 _ hρpos.le hρ1
+    riemannianClosedBallOf_subset_ballOf _ hρpos.le hρ1
   have hBC : riemannianBallOf (model i).metric (model i).basepoint ρ ⊆
       riemannianClosedBallOf (model i).metric (model i).basepoint ρ := fun x hx => by
     simp only [riemannianBallOf, riemannianClosedBallOf, Set.mem_ofPred_eq] at hx ⊢; exact hx.le
-  have hCU : riemannianClosedBallOf (model i).metric (model i).basepoint ρ ⊆ sourceSlice_CX5 (Ω' i) t :=
-    (riemannianClosedBallOf_subset_ballOf_O44 _ hρpos.le hρ2).trans (hba i t hi)
+  have hCU : riemannianClosedBallOf (model i).metric (model i).basepoint ρ ⊆ sourceSlice (Ω' i) t :=
+    (riemannianClosedBallOf_subset_ballOf _ hρpos.le hρ2).trans (hba i t hi)
   have hAopen : IsOpen (map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ) :=
-    isOpen_image_slice_O44 _ (map i t hi) (hem i t hi) (isOpen_riemannianBallOf_S61 _ _)
+    isOpen_image_slice _ (map i t hi) (hem i t hi) (isOpen_riemannianBallOf _ _)
       (hBC.trans hCU)
   have htr : ∀ (v : ℝ), 0 < v → v ≤ w0 i → ∀ q ∈ riemannianClosedBallOf (model i).metric
       (model i).basepoint ρ, ∀ r : ℝ, 0 < r →
@@ -153,7 +154,7 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hαpos := hαpos t hn
     rw [lt_div_iff₀ hR] at h1
     rw [← div_eq_mul_inv, lt_div_iff₀ hαpos]; linarith
-  have hBH : riemannianBallOf H.metric H.basepoint R ⊆ sourceSlice_CX5 ΩH t :=
+  have hBH : riemannianBallOf H.metric H.basepoint R ⊆ sourceSlice ΩH t :=
     (riemannianBallOf_mono _ _ hRα.le).trans (hHba t hn)
   have hNconn : IsPreconnected (mapH t hn '' riemannianBallOf H.metric H.basepoint R) :=
     ((isPathConnected_riemannianBallOf H.metric H.basepoint hR).image'
@@ -182,7 +183,7 @@ theorem disjoint_fixed_radius_O44 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨x, hx, rfl⟩ := hz
   have hzA : map i t hi x ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ :=
     ⟨x, hinv i t hi hx, rfl⟩
-  obtain ⟨q, hqC, hqB, hqN⟩ := exists_frontier_preimage_O44 (map i t hi) hBC
+  obtain ⟨q, hqC, hqB, hqN⟩ := exists_frontier_preimage (map i t hi) hBC
     (isCompact_riemannianClosedBallOf (model i).complete _ _)
     ((hsm i t hi).continuousOn.mono hCU) hAopen hNconn ⟨H.basepoint, hbase, rfl⟩ hx0
     ⟨_, hzN, hzA⟩

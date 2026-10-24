@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slab_ricci_inner_jointCont_S103 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem slab_ricci_inner_jointCont {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     {S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeModel) (M := P.Carrier) D}
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {J : Set ℝ} (hJ : J ⊆ D.carrier) :
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
@@ -44,7 +45,7 @@ theorem slab_ricci_inner_jointCont_S103 {P : OrientedThreeStage.{u}} {D : RealTi
   · exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := ThreeModel) (M := P.Carrier)
       (D := D) (K := J) _ hS.smoothMetric hJ
 
-theorem ricci_jointly_continuous_S103 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem ricci_jointly_continuous (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {J : Set ℝ} (hJ : J ⊆ K.stageDomain j) (hlt : ∀ r ∈ J, r < K.horizon) :
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel (K.stage j).Carrier =>
       ricciTensor (K.stageMetric j q.1.1) q.2.proj q.2.2 q.2.2) ∧
@@ -60,7 +61,7 @@ theorem ricci_jointly_continuous_S103 (K : ObservedHistory.{u}) (j : Fin (K.even
     · have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab h).flow.base.metric τ :=
         fun τ => ObservedHistory.stageMetric_last_of_lt (H := K) (h := h) τ
       simp only [hm]
-      exact slab_ricci_inner_jointCont_S103 (K.finalSlab h).equation (J := J)
+      exact slab_ricci_inner_jointCont (K.finalSlab h).equation (J := J)
         (fun r hr => by rw [hdom] at hJ; exact hJ hr)
     · have hempty : ∀ r : ℝ, r ∉ J := by
         intro r hr
@@ -75,7 +76,7 @@ theorem ricci_jointly_continuous_S103 (K : ObservedHistory.{u}) (j : Fin (K.even
     have hdom : K.stageDomain i.castSucc = Ico (K.time i.castSucc) (K.time i.succ) := by
       rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
     simp only [ObservedHistory.stageMetric_castSucc_apply]
-    exact slab_ricci_inner_jointCont_S103 (K.event i).incoming.equation (J := J)
+    exact slab_ricci_inner_jointCont (K.event i).incoming.equation (J := J)
       (fun r hr => by rw [hdom] at hJ; exact hJ hr)
 
 end DifferentialGeometry.RicciFlow.LongTime

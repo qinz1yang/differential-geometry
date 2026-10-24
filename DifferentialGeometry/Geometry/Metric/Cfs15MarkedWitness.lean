@@ -12,13 +12,13 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem exists_selected_mem_ball_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
+theorem exists_selected_mem_ball {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) {w : H} (hw : w ∈ O.Z) :
     ∃ y ∈ O.I, w ∈ ball y (20 * ε⁻¹ * r y) := by
   obtain ⟨y, hy, hwy⟩ := mem_iUnion₂.mp hw.1
   exact ⟨y, hy, hwy⟩
 
-theorem marker_eq_zero_of_contributors_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
+theorem marker_eq_zero_of_contributors {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (v : H →L[ℝ] ℝ) {w : H}
     (hw : w ∈ O.Z)
     (h : ∀ i ∈ O.I, w ∈ ball i (80 * ε⁻¹ * r i) →
@@ -27,39 +27,39 @@ theorem marker_eq_zero_of_contributors_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set 
   set Kv : Submodule ℝ H := (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ with hKv
   have hKperp : Kvᗮ = LinearMap.ker (v : H →ₗ[ℝ] ℝ) := by
     rw [hKv, Submodule.orthogonal_orthogonal]
-  have hcontrib : ∀ i ∈ O.hI.toFinset, (∃ z ∈ ({w} : Set H), cfs15Weight_C15 ε r O.hI i z ≠ 0) →
+  have hcontrib : ∀ i ∈ O.hI.toFinset, (∃ z ∈ ({w} : Set H), cfs15Weight ε r O.hI i z ≠ 0) →
       v i = 0 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ) := by
     rintro i hi ⟨z, hz, hne⟩
     rw [mem_singleton_iff] at hz
     subst hz
     have hiI := O.hI.mem_toFinset.mp hi
-    exact h i hiI (cfs15Weight_mem_ball_C15 O.eps_pos O.hI (O.radius_pos_I i hiI) hne)
+    exact h i hiI (cfs15Weight_mem_ball O.eps_pos O.hI (O.radius_pos_I i hiI) hne)
   have hloc := Submodule.affine_marker_weighted_normal_spectral_section O.hI.toFinset {w}
-    (cfs15Weight_C15 ε r O.hI)
+    (cfs15Weight ε r O.hI)
     (fun y hy => by
       rw [mem_singleton_iff] at hy
       rw [hy]
-      exact cfs15Weight_sum_C15 O.eps_pos O.hI O.radius_pos_I hw.1) P (fun i => i) Kv 0
+      exact cfs15Weight_sum O.eps_pos O.hI O.radius_pos_I hw.1) P (fun i => i) Kv 0
     (fun i hi hex => by
       rw [Submodule.starProjection_apply_eq_zero_iff, hKperp]
       exact (hcontrib i hi hex).1)
     (fun i hi hex => by
       rw [hKperp]
       exact (hcontrib i hi hex).2) w (mem_singleton w)
-  have h0 : Kv.starProjection (cfs15Section_C15 ε r P O.hI w) = Kv.starProjection w - 0 := hloc
+  have h0 : Kv.starProjection (cfs15Section ε r P O.hI w) = Kv.starProjection w - 0 := hloc
   rw [hw.2, map_zero, sub_zero] at h0
   have hmem : w ∈ Kvᗮ := (Submodule.starProjection_apply_eq_zero_iff Kv).mp h0.symm
   rw [hKperp] at hmem
   exact hmem
 
-theorem cgp04_kernel_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
+theorem marker_eq_zero_on_zeroSet {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
     {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (v : H →L[ℝ] ℝ)
     (hST : S ⊆ T)
     (hmcb : ∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * ε⁻¹ * max (r y) (r x) → r y ≤ 5 / 3 * r x)
     {τ : ℝ} (hvanish : ∀ i ∈ S, τ < r i → v i = 0 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ))
     {y : H} (hy : y ∈ O.I) (hry : 5 / 3 * τ < r y) {w : H} (hw : w ∈ O.Z)
     (hwy : w ∈ ball y (20 * ε⁻¹ * r y)) : v w = 0 := by
-  refine marker_eq_zero_of_contributors_BAS O v hw fun i hi hwi => hvanish i (O.I_subset hi) ?_
+  refine marker_eq_zero_of_contributors O v hw fun i hi hwi => hvanish i (O.I_subset hi) ?_
   have hε := O.eps_pos
   have hri := O.radius_pos_I i hi
   have hryp := O.radius_pos_I y hy
@@ -80,7 +80,7 @@ theorem cgp04_kernel_BAS {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
   have hcmp := hmcb i (hST (O.I_subset hi)) y (hST (O.I_subset hy)) hdist
   linarith
 
-theorem marker_vector_of_close_block_norm_BAS {E : Type*} [NormedAddCommGroup E]
+theorem marker_vector_of_close_block_norm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {R ℓ ζ d vw : ℝ} {η uw : E} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
     (hu : ‖(R * ζ) • η - uw‖ ≤ d) (hv : |R * ζ - vw| ≤ d) (hd : d < R / 1000)
     (hvw : 9 / 10 * R < vw) (huw : ‖uw‖ < 11 / 2 * ℓ * R) :
@@ -103,7 +103,7 @@ theorem marker_vector_of_close_block_norm_BAS {E : Type*} [NormedAddCommGroup E]
     mul_le_mul hge hRζ.le (by positivity) (norm_nonneg η)
   nlinarith
 
-theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k K : ℕ}
+theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k K : ℕ}
     {ε cw Sg : ℝ} {S T : Set H} {sel : H → M} {ρM : M → ℝ} {P : H → Submodule ℝ H}
     (O : Cfs15StageOutput k K ε cw S T (fun x => Sg * ρM (sel x)) P)
     (F' : M → H) (At : Set M) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (v : H →L[ℝ] ℝ) (hv : ‖v‖ ≤ 1)
@@ -118,20 +118,20 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     (hST : S ⊆ T)
     (hvanish : ∀ i ∈ S, 25 / 3 * R < ρM (sel i) →
       v i = 0 ∧ P i ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
-    ∀ w ∈ markedPatch_BPRE O.Z u v R ℓ, ∃ q ∈ At, 899 / 1000 < ζ q ∧ ‖η q‖ < 31 / 5 * ℓ ∧
+    ∀ w ∈ markedPatch O.Z u v R ℓ, ∃ q ∈ At, 899 / 1000 < ζ q ∧ ‖η q‖ < 31 / 5 * ℓ ∧
       ‖w - F' q‖ < 25 / 12 * ε * Sg * R := by
   intro w hw
   obtain ⟨hwZ, hvw, huw⟩ := hw
   have hε := O.eps_pos
   have hε1 := O.eps_le
   have hεi : 0 < ε⁻¹ := inv_pos.mpr hε
-  obtain ⟨y, hyI, hwy⟩ := exists_selected_mem_ball_BAS O hwZ
+  obtain ⟨y, hyI, hwy⟩ := exists_selected_mem_ball O hwZ
   have hy : ρM (sel y) ≤ 125 / 9 * R := by
     by_contra hcon
     have hlt : 5 / 3 * (Sg * (25 / 3 * R)) < Sg * ρM (sel y) := by
       have : 125 / 9 * R < ρM (sel y) := lt_of_not_ge hcon
       nlinarith
-    have h0 := cgp04_kernel_BAS O v hST hmcb (τ := Sg * (25 / 3 * R))
+    have h0 := marker_eq_zero_on_zeroSet O v hST hmcb (τ := Sg * (25 / 3 * R))
       (fun i hi hri => hvanish i hi (by
         have : Sg * (25 / 3 * R) < Sg * ρM (sel i) := hri
         exact lt_of_mul_lt_mul_left this hSg.le)) hyI hlt hwZ hwy
@@ -189,7 +189,7 @@ theorem cgp05_kernel_BAS {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     calc ‖u (z - w)‖ ≤ ‖u‖ * ‖z - w‖ := u.le_opNorm _
       _ ≤ 1 * ‖z - w‖ := mul_le_mul_of_nonneg_right hu (norm_nonneg _)
       _ = ‖w - z‖ := by rw [one_mul, norm_sub_rev]
-  obtain ⟨hζ, hη⟩ := marker_vector_of_close_block_norm_BAS hR hℓ huclose hvclose hd1 hvw huw
+  obtain ⟨hζ, hη⟩ := marker_vector_of_close_block_norm hR hℓ huclose hvclose hd1 hvw huw
   refine ⟨q, hqA, hζ, hη, ?_⟩
   have hq := hscale q (by linarith)
   have hsz := hratioT z hzT q hqA hqz

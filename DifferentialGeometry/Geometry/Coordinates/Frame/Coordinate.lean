@@ -5,7 +5,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
+import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
 
 set_option autoImplicit false
 

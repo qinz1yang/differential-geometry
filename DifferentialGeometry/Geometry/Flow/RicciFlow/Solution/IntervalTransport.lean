@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -10,20 +11,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 namespace RealTimeInterval
 
-theorem ext {D D' : RealTimeInterval}
-    (hcarrier : D.carrier = D'.carrier)
-    (hregular : D.regular = D'.regular)
-    (hinitial : D.initial = D'.initial) :
-    D = D' := by
-  cases D with
-  | mk c r i hi hs ho hn =>
-      cases D' with
-      | mk c' r' i' hi' hs' ho' hn' =>
-          subst hcarrier
-          subst hregular
-          subst hinitial
-          rfl
-
 end RealTimeInterval
 
 end DifferentialGeometry.Geometry.Curvature
@@ -31,7 +18,7 @@ end DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -43,75 +30,41 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 section Interval
 
-private theorem parabolicTime_mem_Ico_iff {a b τ R s : Real} (hR : 0 < R) :
-    parabolicTime τ R s ∈ Set.Ico a b ↔
-      s ∈ Set.Ico (R * (a - τ)) (R * (b - τ)) := by
-  have hRne : R ≠ 0 := ne_of_gt hR
-  have hs : R * (s / R) = s := by
-    field_simp
-  simp only [Set.mem_Ico, parabolicTime]
-  constructor
-  · rintro ⟨h1, h2⟩
-    constructor
-    · have h := mul_le_mul_of_nonneg_left (by linarith : a - τ ≤ s / R) hR.le
-      rwa [hs] at h
-    · have h := mul_lt_mul_of_pos_left (by linarith : s / R < b - τ) hR
-      rwa [hs] at h
-  · rintro ⟨h1, h2⟩
-    constructor
-    · have h : a - τ ≤ s / R := by
-        refine le_of_mul_le_mul_left ?_ hR
-        rw [hs]
-        exact h1
-      linarith
-    · have h : s / R < b - τ := by
-        refine lt_of_mul_lt_mul_left ?_ hR.le
-        rw [hs]
-        exact h2
-      linarith
-
-private theorem parabolicTime_mem_Ioo_iff {a b τ R s : Real} (hR : 0 < R) :
-    parabolicTime τ R s ∈ Set.Ioo a b ↔
-      s ∈ Set.Ioo (R * (a - τ)) (R * (b - τ)) := by
-  have hRne : R ≠ 0 := ne_of_gt hR
-  have hs : R * (s / R) = s := by
-    field_simp
-  simp only [Set.mem_Ioo, parabolicTime]
-  constructor
-  · rintro ⟨h1, h2⟩
-    constructor
-    · have h := mul_lt_mul_of_pos_left (by linarith : a - τ < s / R) hR
-      rwa [hs] at h
-    · have h := mul_lt_mul_of_pos_left (by linarith : s / R < b - τ) hR
-      rwa [hs] at h
-  · rintro ⟨h1, h2⟩
-    constructor
-    · have h : a - τ < s / R := by
-        refine lt_of_mul_lt_mul_left ?_ hR.le
-        rw [hs]
-        exact h1
-      linarith
-    · have h : s / R < b - τ := by
-        refine lt_of_mul_lt_mul_left ?_ hR.le
-        rw [hs]
-        exact h2
-      linarith
-
 theorem parabolicInterval_closedOpen_carrier_eq
     {a b : Real} (hab : a < b) {τ R : Real} (hR : 0 < R)
     (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier) :
     (parabolicInterval (RealTimeInterval.closedOpen a b hab) τ R hτ).carrier =
       Set.Ico (R * (a - τ)) (R * (b - τ)) := by
-  ext s
-  exact parabolicTime_mem_Ico_iff hR
+  rw [parabolicInterval_carrier_eq_mapAffine (hR := hR)]
+  have h := RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := a) (d := b) hab (inv_pos.mpr hR)
+  change ((RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
+    (inv_pos.mpr hR)).carrier = _
+  rw [h]
+  simp only [RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 theorem parabolicInterval_closedOpen_regular_eq
     {a b : Real} (hab : a < b) {τ R : Real} (hR : 0 < R)
     (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier) :
     (parabolicInterval (RealTimeInterval.closedOpen a b hab) τ R hτ).regular =
       Set.Ioo (R * (a - τ)) (R * (b - τ)) := by
-  ext s
-  exact parabolicTime_mem_Ioo_iff hR
+  rw [parabolicInterval_regular_eq_mapAffine (hR := hR)]
+  have h := RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := a) (d := b) hab (inv_pos.mpr hR)
+  change ((RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
+    (inv_pos.mpr hR)).regular = _
+  rw [h]
+  simp only [RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 theorem parabolicInterval_eq_closedOpen
     {a b : Real} (hab : a < b) {R : Real} (hR : 0 < R)

@@ -68,3 +68,25 @@ theorem IsCompact.exists_open_eventually_forall
     exact ha x hxt y hyW
 
 end
+
+open Set Filter
+open scoped _root_.Topology
+
+namespace DifferentialGeometry.Topology
+
+theorem IsCompact.eventually_forall_of_local
+    {X ι : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
+    {l : Filter ι} {P : ι → X → Prop}
+    (h : ∀ x ∈ K, ∃ V ∈ 𝓝 x, ∀ᶠ j in l, ∀ y ∈ V, P j y) :
+    ∀ᶠ j in l, ∀ y ∈ K, P j y := by
+  refine hK.induction_on (p := fun S => ∀ᶠ j in l, ∀ y ∈ S, P j y) ?_ ?_ ?_ ?_
+  · exact Eventually.of_forall fun j y hy => absurd hy (notMem_empty y)
+  · intro s t hst ht
+    exact ht.mono fun j hj y hy => hj y (hst hy)
+  · intro s t hs ht
+    exact (hs.and ht).mono fun j hj y hy => hy.elim (hj.1 y) (hj.2 y)
+  · intro x hx
+    obtain ⟨V, hV, hP⟩ := h x hx
+    exact ⟨V, mem_nhdsWithin_of_mem_nhds hV, hP⟩
+
+end DifferentialGeometry.Topology

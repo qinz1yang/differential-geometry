@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventStepGood
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
 
 set_option autoImplicit false
 
@@ -18,64 +20,128 @@ theorem abs_ricci_basis_le_of_quad_S70 {P : OrientedThreeStage.{u}} (g : P.Metri
     {ι : Type} [DecidableEq ι] (e : Module.Basis ι ℝ (TangentSpace ThreeModel x))
     (hON : ∀ i j : ι, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) (i j : ι) :
     |ricciTensor g x (e i) (e j)| ≤ c := by
-  by_cases hij : i = j
-  · subst hij
-    have h := hq (e i)
-    simpa [hON] using h
-  · have hsym := fun v w : TangentSpace ThreeModel x => ricciTensor_symm g x v w
-    have hgs := fun v w : TangentSpace ThreeModel x => g.symm x v w
-    have h1 := hq (e i + e j)
-    have h2 := hq (e i - e j)
-    have gij : g.inner x (e i) (e j) = 0 := by simp [hON, hij]
-    have gji : g.inner x (e j) (e i) = 0 := by rw [← hgs, gij]
-    have gii : g.inner x (e i) (e i) = 1 := by simp [hON]
-    have gjj : g.inner x (e j) (e j) = 1 := by simp [hON]
-    have gp : g.inner x (e i + e j) (e i + e j) = 2 := by
-      simp [gij, gji, gii, gjj]; norm_num
-    have gm : g.inner x (e i - e j) (e i - e j) = 2 := by
-      simp [gij, gji, gii, gjj]; norm_num
-    have rp : ricciTensor g x (e i + e j) (e i + e j) =
-        ricciTensor g x (e i) (e i) + 2 * ricciTensor g x (e i) (e j) + ricciTensor g x (e j) (e j) := by
-      simp only [map_add, add_apply]
-      rw [hsym (e j) (e i)]; ring
-    have rm : ricciTensor g x (e i - e j) (e i - e j) =
-        ricciTensor g x (e i) (e i) - 2 * ricciTensor g x (e i) (e j) + ricciTensor g x (e j) (e j) := by
-      simp only [map_sub, sub_apply]
-      rw [hsym (e j) (e i)]; ring
-    rw [gp] at h1
-    rw [gm] at h2
-    rw [rp] at h1
-    rw [rm] at h2
-    rw [abs_le] at h1 h2 ⊢
-    constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
+  let B : LinearMap.BilinForm ℝ (TangentSpace ThreeModel x) := (ricciTensor g x).toBilinForm
+  let H : LinearMap.BilinForm ℝ (TangentSpace ThreeModel x) := (g.inner x).toBilinForm
+  have hBs : LinearMap.BilinForm.IsSymm B := by
+    refine ⟨fun v w => ?_⟩
+    simp only [B, ContinuousLinearMap.toBilinForm_apply]
+    exact ricciTensor_symm g x v w
+  have hHs : LinearMap.BilinForm.IsSymm H := by
+    refine ⟨fun v w => ?_⟩
+    simp only [H, ContinuousLinearMap.toBilinForm_apply]
+    exact g.symm x v w
+  have hquad : ∀ w : TangentSpace ThreeModel x, |B w w| ≤ c * H w w := by
+    intro w
+    simpa only [B, H, ContinuousLinearMap.toBilinForm_apply] using hq w
+  by_cases hdiag : i = j
+  · subst hdiag
+    have hi := hquad (e i)
+    have hii : H (e i) (e i) = 1 := by
+      have := hON i i
+      rw [ite_eq_left rfl] at this
+      simpa only [H, ContinuousLinearMap.toBilinForm_apply] using this
+    rw [hii, mul_one] at hi
+    simpa only [B, ContinuousLinearMap.toBilinForm_apply] using hi
+  · have hii : H (e i) (e i) = 1 := by
+      have := hON i i
+      rw [ite_eq_left rfl] at this
+      simpa only [H, ContinuousLinearMap.toBilinForm_apply] using this
+    have hjj : H (e j) (e j) = 1 := by
+      have := hON j j
+      rw [ite_eq_left rfl] at this
+      simpa only [H, ContinuousLinearMap.toBilinForm_apply] using this
+    have hij : H (e i) (e j) = 0 := by
+      have := hON i j
+      rw [ite_eq_right hdiag] at this
+      simpa only [H, ContinuousLinearMap.toBilinForm_apply] using this
+    have h := LinearMap.BilinForm.abs_apply_le_of_quadratic_bound B H hBs hHs hquad hii hjj hij
+    simpa only [B, ContinuousLinearMap.toBilinForm_apply] using h
 
-theorem sqrt_normSq0S_ricci_le_of_quad_S70 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem sqrt_normSq_ricci_le_of_quadratic_bound {P : OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {c : ℝ} (hc : 0 ≤ c)
     (hq : ∀ V : TangentSpace ThreeModel x, |ricciTensor g x V V| ≤ c * g.inner x V V) :
     Real.sqrt (normSq0S g x 2 (metricRicci g x)) ≤ 3 * c := by
+  classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := ThreeModel) g x
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := finrank_euclideanSpace_fin
   have hinv : MetricInverseInBasis (I := ThreeModel) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace ThreeModel x)))) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  have h := sqrt_normSq0S_le_card_of_component_bound (I := ThreeModel) g x 2 basis hinv
-    (metricRicci g x) c hc (fun slots => by
-      rw [component0S_apply]
-      have e1 : (fun a : Fin 2 => basis (slots a)) = vec2 (basis (slots 0)) (basis (slots 1)) := by
-        funext a; fin_cases a <;> rfl
-      rw [e1]
-      change |metricRicciAt (I := ThreeModel) g x (vec2 (basis (slots 0)) (basis (slots 1)))| ≤ c
-      rw [metricRicciAt_apply_eq_ricciTensor]
-      exact abs_ricci_basis_le_of_quad_S70 g x hq basis hON _ _)
-  have hcard : (Fintype.card (Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x))) : ℝ) = 9 := by
-    rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, hdim]; norm_num
-  rw [hcard] at h
-  have h9 : Real.sqrt 9 = 3 := by
-    rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rwa [h9] at h
+  let : Bundle.RiemannianBundle (TangentSpace ThreeModel : P.Carrier → Type _) :=
+    ⟨g.toRiemannianMetric⟩
+  let : NormedAddCommGroup (TangentSpace ThreeModel x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := fun y : P.Carrier => TangentSpace ThreeModel y) x
+  let : InnerProductSpace ℝ (TangentSpace ThreeModel x) :=
+    Bundle.instInnerProductSpaceReal (E := fun y : P.Carrier => TangentSpace ThreeModel y) x
+  have hinner : ∀ u v : TangentSpace ThreeModel x, (inner ℝ u v : ℝ) = g.inner x u v :=
+    fun _ _ => rfl
+  have hon : Orthonormal ℝ (fun i => basis i) := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [hinner]
+    exact hON i j
+  have hsp : ⊤ ≤ Submodule.span ℝ (Set.range basis) := le_of_eq basis.span_eq.symm
+  let ob : OrthonormalBasis (Fin (Module.finrank ℝ (TangentSpace ThreeModel x))) ℝ
+      (TangentSpace ThreeModel x) := OrthonormalBasis.mk hon hsp
+  have hob : (⇑ob : Fin (Module.finrank ℝ (TangentSpace ThreeModel x)) → TangentSpace ThreeModel x) = basis :=
+    OrthonormalBasis.coe_mk hon hsp
+  let B : LinearMap.BilinForm ℝ (TangentSpace ThreeModel x) := (ricciTensor g x).toBilinForm
+  have hBs : LinearMap.BilinForm.IsSymm B := by
+    refine ⟨fun v w => ?_⟩
+    simp only [B, ContinuousLinearMap.toBilinForm_apply]
+    exact ricciTensor_symm g x v w
+  have hqB : ∀ v : TangentSpace ThreeModel x, |B v v| ≤ c * inner ℝ v v := by
+    intro v
+    simpa only [B, hinner, ContinuousLinearMap.toBilinForm_apply] using hq v
+  have hsum := LinearMap.BilinForm.sum_sq_le_card_sq_of_quadratic_bound B hBs hc hqB ob
+  have hcomp : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+      component0S basis (metricRicci g x) slots =
+        ricciTensor g x (basis (slots 0)) (basis (slots 1)) := by
+    intro slots
+    rw [component0S_apply]
+    have e1 : (fun a : Fin 2 => basis (slots a)) = vec2 (basis (slots 0)) (basis (slots 1)) := by
+      funext a; fin_cases a <;> rfl
+    rw [e1]
+    change metricRicciAt (I := ThreeModel) g x (vec2 (basis (slots 0)) (basis (slots 1))) = _
+    rw [metricRicciAt_apply_eq_ricciTensor]
+  have hdouble : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+        (component0S basis (metricRicci g x) slots) ^ 2) =
+      ∑ i, ∑ j, (B (basis i) (basis j)) ^ 2 := by
+    simp_rw [hcomp]
+    rw [show (∑ i, ∑ j, (B (basis i) (basis j)) ^ 2) =
+        ∑ p : Fin (Module.finrank ℝ (TangentSpace ThreeModel x)) ×
+            Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+          (B (basis p.1)) (basis p.2) ^ 2 from
+      (Fintype.sum_prod_type (fun p : Fin (Module.finrank ℝ (TangentSpace ThreeModel x)) ×
+          Fin (Module.finrank ℝ (TangentSpace ThreeModel x)) =>
+        (B (basis p.1)) (basis p.2) ^ 2)).symm]
+    refine Fintype.sum_equiv (finTwoArrowEquiv (Fin (Module.finrank ℝ (TangentSpace ThreeModel x)))) _ _ ?_
+    intro slots
+    simp only [B, ContinuousLinearMap.toBilinForm_apply]
+    rfl
+  have hcompSum : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+        (component0S basis (metricRicci g x) slots) ^ 2) ≤
+      ((Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) * c) ^ 2 := by
+    rw [hdouble]
+    simpa only [hob, B, ContinuousLinearMap.toBilinForm_apply] using hsum
+  have hcard : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := by
+    rw [hdim]; norm_num
+  have hbound : Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+        (component0S basis (metricRicci g x) slots) ^ 2) ≤ 3 * c := by
+    calc
+      Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace ThreeModel x)),
+          (component0S basis (metricRicci g x) slots) ^ 2)
+          ≤ Real.sqrt (((Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) * c) ^ 2) :=
+            Real.sqrt_le_sqrt hcompSum
+      _ = (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) * c :=
+            Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hc)
+      _ = 3 * c := by rw [hcard]
+  rw [normSq0S_identity_eq_sum_sq (I := ThreeModel) g x 2 basis hinv (metricRicci g x)]
+  exact hbound
 
-theorem sqrt_normSq0S_rm_le_of_defect_S70 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem sqrt_normSq_riemann_le_of_ricci_defect {P : OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel x,
       |2 * t * ricciTensor g x V V + g.inner x V V| ≤ η * g.inner x V V) :
@@ -93,48 +159,48 @@ theorem sqrt_normSq0S_rm_le_of_defect_S70 {P : OrientedThreeStage.{u}} (g : P.Me
     rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * t)] at h2
     rw [show 1 / t * g.inner x V V = g.inner x V V / t by ring, le_div_iff₀ ht]
     nlinarith [h2]
-  have hRic := sqrt_normSq0S_ricci_le_of_quad_S70 g x (by positivity) hq
+  have hRic := sqrt_normSq_ricci_le_of_quadratic_bound g x (by positivity) hq
   have hthree := sqrt_normSq_metricRm04_le_ricci_three g x finrank_euclideanSpace_fin
   calc Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 63 * (3 * (1 / t)) := hthree.trans (by linarith)
     _ = 189 / t := by ring
 
-theorem riemannNorm_le_of_defect_S70 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem riemannNorm_le_of_defect {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {t η : ℝ} (z : P.Carrier) (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel z,
       |2 * t * ricciTensor (G.flow.base.metric t) z V V + (G.flow.base.metric t).inner z V V| ≤
         η * (G.flow.base.metric t).inner z V V) :
     G.riemannNorm t z ≤ 189 / t :=
-  sqrt_normSq0S_rm_le_of_defect_S70 (G.flow.base.metric t) z ht hη hdef
+  sqrt_normSq_riemann_le_of_ricci_defect (G.flow.base.metric t) z ht hη hdef
 
-theorem tracked_survives_event_of_defect_S70 (K : ObservedHistory.{u}) {i : Fin K.eventCount}
+theorem tracked_survives_event_of_defect (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η : ℝ}
     (hΛ : 1 ≤ Λ) {a' : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ)) (ha0 : 0 < a')
     (hKΛ : 2 * (9 * 189) < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hnom : ∀ h, Λ * R.nominalRadius h ≤ Real.sqrt a')
     {j0 : Fin (K.eventCount + 1)} (hle : j0 ≤ i.castSucc) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X)
-    (hY : IsPreconnected {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z})
-    (hV : IsOpen {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z})
+    (hY : IsPreconnected {z | ∃ x ∈ B, TrackedAt K hle J x z})
+    (hV : IsOpen {z | ∃ x ∈ B, TrackedAt K hle J x z})
     (hη : η ≤ 1)
-    (hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt_S70 K hle J x z}, ∀ t ∈ Ico a' (K.time i.succ),
+    (hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt K hle J x z}, ∀ t ∈ Ico a' (K.time i.succ),
       ∀ V : TangentSpace ThreeModel z,
         |2 * t * ricciTensor ((K.event i).incoming.flow.base.metric t) z V V +
             ((K.event i).incoming.flow.base.metric t).inner z V V| ≤
           η * ((K.event i).incoming.flow.base.metric t).inner z V V)
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
-    (hz₀ : TrackedAt_S70 K hle J x₀ z₀) :
+    (hz₀ : TrackedAt K hle J x₀ z₀) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
-      (∀ x ∈ B, ∀ z, TrackedAt_S70 K hle J x z →
+      (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →
         ∃ h : z ∈ (K.event i).incoming.terminalRegularRegion,
           (⟨z, h⟩ : (K.event i).incoming.terminalRegularOpen) ∈ E.source ∧
-          TrackedAt_S70 K (hle.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
+          TrackedAt K (hle.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
       ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
         (K.event i).outputMetric.inner (E z)
           (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
           (K.event i).terminal.metric.inner z v w :=
-  tracked_survives_event_of_good_S70 K R hΛ ha' ha0 (by norm_num) hKΛ hδ hnom hle J B hY hV
-    (fun z hz t ht => riemannNorm_le_of_defect_S70 _ z (ha0.trans_le ht.1) hη (hdef z hz t ht))
+  tracked_survives_event_of_good K R hΛ ha' ha0 (by norm_num) hKΛ hδ hnom hle J B hY hV
+    (fun z hz t ht => riemannNorm_le_of_defect _ z (ha0.trans_le ht.1) hη (hdef z hz t ht))
     hx₀ hz₀ hη (hdef z₀ ⟨x₀, hx₀, hz₀⟩ · ·)
 
 end DifferentialGeometry.RicciFlow.LongTime

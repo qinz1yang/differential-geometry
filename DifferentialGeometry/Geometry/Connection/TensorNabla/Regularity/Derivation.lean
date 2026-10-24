@@ -17,6 +17,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
 import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
+import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
@@ -46,66 +47,6 @@ theorem vector_field_model_pullback_within_eq_mpullback_within (x₀ : M)
         X (Set.range I) z := by
   unfold vectorFieldModelPullbackWithin
   rw [tangentSpaceModelContinuousLinearEquiv_apply]
-
-private theorem fderivWithin_eq_sum_basis_coord
-    {F : E -> E} {u : Set E} {y Xy : E}
-    (hF : DifferentiableWithinAt 𝕜 F u y)
-    (hu : UniqueDiffWithinAt 𝕜 u y) :
-    fderivWithin 𝕜 F u y Xy =
-      ∑ i : Fin (Module.finrank 𝕜 E),
-        fderivWithin 𝕜
-          (fun z : E => (Module.finBasis 𝕜 E).coord i (F z)) u y Xy •
-          (Module.finBasis 𝕜 E) i := by
-  classical
-  let b : Module.Basis (Fin (Module.finrank 𝕜 E)) 𝕜 E := Module.finBasis 𝕜 E
-  apply b.ext_elem
-  intro i
-  let L : E →L[𝕜] 𝕜 := LinearMap.toContinuousLinearMap (b.coord i)
-  have hcomp :
-      fderivWithin 𝕜 (fun z : E => L (F z)) u y =
-        L.comp (fderivWithin 𝕜 F u y) := by
-    have hlin :
-        DifferentiableAt 𝕜 (fun w : E => L w) (F y) :=
-      L.differentiableAt
-    have hcomp0 :=
-      (fderivWithin_comp (x := y) (f := F)
-        (g := fun w : E => L w) (s := u) (t := Set.univ)
-        (by simpa using hlin.differentiableWithinAt)
-        hF (by intro z hz; simp) hu)
-    rw [L.fderivWithin (s := Set.univ) (x := F y) uniqueDiffWithinAt_univ] at hcomp0
-    simpa [L, b, Function.comp_def] using hcomp0
-  have hcoord' :
-      b.coord i ((fderivWithin 𝕜 F u y) Xy) =
-        fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y Xy := by
-    change L ((fderivWithin 𝕜 F u y) Xy) =
-      fderivWithin 𝕜 (fun z : E => L (F z)) u y Xy
-    rw [hcomp]
-    simp [L, LinearMap.coe_toContinuousLinearMap']
-  have hcoord :
-      b.repr ((fderivWithin 𝕜 F u y) Xy) i =
-        fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y Xy := by
-    simpa [Module.Basis.coord_apply] using hcoord'
-  rw [hcoord]
-  change (fderivWithin 𝕜 (fun z : E => b.coord i (F z)) u y) Xy =
-    b.coord i
-      (∑ j : Fin (Module.finrank 𝕜 E),
-        (fderivWithin 𝕜
-          (fun z : E => (Module.finBasis 𝕜 E).coord j (F z)) u y) Xy •
-          (Module.finBasis 𝕜 E) j)
-  rw [map_sum]
-  simp only [b, Module.Basis.coord_apply, map_smul, smul_eq_mul]
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hj
-    have hrepr :
-        ((Module.finBasis 𝕜 E).repr ((Module.finBasis 𝕜 E) j)) i = 0 := by
-      have hji : i ≠ j := fun h => hj h.symm
-      rw [(Module.finBasis 𝕜 E).repr_self j]
-      exact Finsupp.single_eq_of_ne hji
-    rw [hrepr]
-    simp
-  · intro hi
-    simp at hi
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 private theorem fderivWithin_chart_scalar_eq_mvfderiv
@@ -170,7 +111,7 @@ private theorem tangentFieldModelInChart_fderivWithin_eq_sum_mvfderiv_coord
   classical
   let F : E -> E := tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
   let b : Module.Basis (Fin (Module.finrank 𝕜 E)) 𝕜 E := Module.finBasis 𝕜 E
-  have hbasis := fderivWithin_eq_sum_basis_coord
+  have hbasis := DifferentialGeometry.Analysis.fderivWithin_eq_sum_basis_coord
     (F := F) (u := Set.range I) (y := extChartAt I x₀ x₀)
     (Xy := vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x)
       (extChartAt I x₀ x₀))
@@ -1173,6 +1114,23 @@ theorem nablaRSFun_connection_difference_apply {r s : ℕ}
   rw [← hsum]
   abel
 
+private theorem localCovariantDerivTensor0SAt_eq_nabla0SFun {r : ℕ}
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
+    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) r)
+    (x₀ : M) :
+    localCovariantDerivTensor0SAt
+      (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X
+      (fun x => α x) x₀ =
+      nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X α x₀ := by
+  simp only [localCovariantDerivTensor0SAt, nabla0SFun,
+    TensorLieDeriv.mcovariantDerivTensor0SFromConnection,
+    TensorLieDeriv.mcovariantDerivTensor0SWithinFromConnection,
+    TensorLieDeriv.mcovariantDerivTensor0SWithin,
+    Set.preimage_univ, Set.univ_inter]
+  rfl
+
 theorem nabla0SFun_eval_coordFrame_moving {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -1201,106 +1159,21 @@ theorem nabla0SFun_eval_coordFrame_moving {s : ℕ}
           α x₀
             (Function.update (fun b : Fin s => V b x₀) a
               ((cov (V a) x₀) (X x₀))) := by
-  classical
-  let y₀ : E := extChartAt I x₀ x₀
-  let Xmodel : E :=
-    vectorFieldModelPullbackWithin (I := I) x₀ (fun x => X x) y₀
-  let αm : E -> Tensor0SModel (𝕜 := 𝕜) (E := E) s :=
-    tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
-      (M := M) s x₀ (fun x => α x)
-  let Vm : Fin s -> E -> E :=
-    fun a => tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ (V a)
-  let Γ : E →L[𝕜] E :=
-    connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀ y₀
-  let slots : Fin s -> E := fun a => Vm a y₀
-  have hαdiff : DifferentiableWithinAt 𝕜 αm (Set.range I) y₀ := by
+  have hβmodel : DifferentiableWithinAt 𝕜
+      (tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H) (I := I)
+        (M := M) s x₀ (fun x => α x))
+      (Set.range I) (extChartAt I x₀ x₀) := by
     have hcd := tensor0SModelInChart_contMDiffWithinAt
       (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s x₀ α
-    have hdiff := hcd.contDiffWithinAt.differentiableWithinAt (by simp)
-    simpa [αm, y₀] using hdiff
-  have hprod :=
-    fderivWithin_tensor0SModel_eval_slots
-      (𝕜 := 𝕜) (E := E) (s := s) αm Vm (Set.range I) y₀ Xmodel
-      hαdiff hVmodel
-      (I.uniqueDiffOn y₀
-        (extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀)))
-  have hpair_deriv :
-      fderivWithin 𝕜 (fun y : E => αm y (fun a : Fin s => Vm a y))
-          (Set.range I) y₀ Xmodel =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin s => V a p))
-          x₀ (X x₀) := by
-    simpa [αm, Vm, Xmodel, y₀] using
-      fderivWithin_tensor0S_eval_modelSlots_center_eq_mvfderiv
-        (I := I) X α V x₀ hpair
-  have hcov_model : ∀ a : Fin s,
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀
-          (fun p : M => (cov (V a) p) (X p)) y₀ =
-        fderivWithin 𝕜 (Vm a) (Set.range I) y₀ Xmodel + Γ (slots a) := by
-    intro a
-    simpa [Vm, Xmodel, Γ, slots, y₀] using
-      covariantDerivative_modelInChart_center_eq_fderiv_plus_connection
-        (I := I) cov X (V a) x₀ (hV a) (hVmodel a) (hcoord a)
-  have hfixed := fixedChartNabla0SModel_apply_slots
+    simpa only [Set.preimage_univ, Set.univ_inter] using
+      hcd.contDiffWithinAt.differentiableWithinAt (by simp)
+  rw [← localCovariantDerivTensor0SAt_eq_nabla0SFun
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) s cov X α x₀ y₀ slots
-  have hself := nabla0SFun_apply_selfChart_slots
+    (r := s) cov X α x₀]
+  exact localCovariantDerivTensor0SAt_eval_moving
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-    s cov X α x₀ slots
-  have hslot :
-      (fun a : Fin s =>
-        tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (slots a) x₀) =
-        fun a : Fin s => V a x₀ := by
-    funext a
-    simpa [slots, Vm, y₀, tangentConstInChart] using
-      tangentFieldModelInChart_center_symmL (I := I) (V a) x₀
-  have hcorr_sum :
-      ∑ a : Fin s,
-        αm y₀
-          (Function.update slots a
-            (fderivWithin 𝕜 (Vm a) (Set.range I) y₀ Xmodel + Γ (slots a))) =
-      ∑ a : Fin s,
-        α x₀
-          (Function.update (fun b : Fin s => V b x₀) a
-            ((cov (V a) x₀) (X x₀))) := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [← hcov_model a]
-    exact tensor0SModelInChart_apply_update_modelSlot_center
-      (I := I) (fun x => α x) V (fun p : M => (cov (V a) p) (X p)) x₀ a
-  calc
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-      s cov X α x₀) (fun a : Fin s => V a x₀)
-        =
-      (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-        s cov X α x₀)
-        (fun a : Fin s =>
-          tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (slots a) x₀) := by
-          rw [hslot]
-    _ = fixedChartNabla0SModel (𝕜 := 𝕜) (E := E) (H := H)
-          (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s cov X α x₀ y₀ slots := hself
-    _ =
-      fderivWithin 𝕜 αm (Set.range I) y₀ Xmodel slots -
-        ∑ a : Fin s, αm y₀ (Function.update slots a (Γ (slots a))) := by
-          simpa [αm, Xmodel, Γ, y₀, vectorFieldModelPullbackWithin] using hfixed
-    _ =
-      mvfderiv (I := I) (fun p : M => α p (fun a : Fin s => V a p))
-          x₀ (X x₀) -
-        ∑ a : Fin s,
-          αm y₀
-            (Function.update slots a
-              (fderivWithin 𝕜 (Vm a) (Set.range I) y₀ Xmodel + Γ (slots a))) := by
-          rw [← hpair_deriv]
-          rw [hprod]
-          simp_rw [(αm y₀).map_update_add]
-          rw [Finset.sum_add_distrib]
-          abel
-    _ =
-      mvfderiv (I := I) (fun p : M => α p (fun a : Fin s => V a p))
-          x₀ (X x₀) -
-        ∑ a : Fin s,
-          α x₀
-            (Function.update (fun b : Fin s => V b x₀) a
-              ((cov (V a) x₀) (X x₀))) := by
-          rw [hcorr_sum]
+    (r := s) cov X (fun x => α x) V x₀ hpair hβmodel hV hVmodel hcoord
+
 end Tensor0SBundle
 end DifferentialGeometry

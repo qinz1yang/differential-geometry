@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem not_globalStepConclusion_of_empty_final
+theorem not_globalStepConclusion_of_empty
     (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
     (DiscardedCutOpen : Type u → Prop)
     (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
@@ -53,7 +53,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem nonempty_final_stage_of_globalStepConclusion
+theorem nonempty_stage_of_globalStepConclusion
     (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
     (DiscardedCutOpen : Type u → Prop)
     (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
@@ -64,7 +64,7 @@ theorem nonempty_final_stage_of_globalStepConclusion
     Nonempty (H.stage (Fin.last H.eventCount)).Carrier := by
   apply not_isEmpty_iff.mp
   intro hempty
-  exact @not_globalStepConclusion_of_empty_final p τ ε d k a₀ DiscardedCutOpen inputs H i
+  exact @not_globalStepConclusion_of_empty p τ ε d k a₀ DiscardedCutOpen inputs H i
     htime hempty hrecord h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

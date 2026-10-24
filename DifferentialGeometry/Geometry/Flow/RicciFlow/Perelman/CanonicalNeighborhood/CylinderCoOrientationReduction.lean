@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainCoOrientation
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +24,6 @@ theorem cylinderIdentity_fiberPreserving : CylinderFiberPreserving cylinderIdent
 theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
     CylinderFiberPreserving (cylinderAxialShift c) :=
   (cylinderAxialShift_cooriented c).1
-
 
 theorem CylinderFiberPreserving.trans (hΦ : CylinderFiberPreserving Φ)
     (hΨ : CylinderFiberPreserving Ψ) : CylinderFiberPreserving (Φ.trans Ψ) := by

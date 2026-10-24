@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedSecondLevel
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -91,31 +94,26 @@ private theorem terminal_ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeSta
     (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
       Rad, y.val ∈ U) :
     riemannianBallOf (A.flow.base.metric s) c.val r ⊆ U := by
+  let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
+    {y | y.val ∈ U}
+  have hU' : riemannianBallOf (scaleMetric Q hQ
+      (A.endpointTerminalLimitMetric P).metric) x Rad ⊆ U' := by
+    intro y hy
+    exact hU y hy
+  have hsub : riemannianBallOf (A.endpointTerminalLimitMetric P).metric c r ⊆ U' :=
+    DifferentialGeometry.riemannianBallOf_subset_of_scaled_edist_lt
+      (g := (A.endpointTerminalLimitMetric P).metric) (Q := Q) (rho := rho)
+      (Rad := Rad) (r := r) (x := x) (c := c) (U := U') hQ hc hrho hr0 hr hU'
   intro w hw
   have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
     change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ _]
+    rw [A.terminalRegularRegion_eq_univ P]
     trivial
-  apply hU ⟨w, hmem⟩
-  change riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-    ⟨w, hmem⟩ < ENNReal.ofReal Rad
-  have hw' : riemannianEDistOf (A.flow.base.metric s) c.val w < ENNReal.ofReal r := hw
-  have hsq : ENNReal.ofReal (Real.sqrt Q) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hQ)).ne'
-  have hcw : riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) c
-      ⟨w, hmem⟩ < ENNReal.ofReal (Real.sqrt Q * r) := by
-    rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric,
-      ENNReal.ofReal_mul (Real.sqrt_nonneg Q)]
-    have h := ENNReal.mul_lt_mul_left hsq ENNReal.ofReal_ne_top hw'
-    rwa [mul_comm, mul_comm (ENNReal.ofReal r)] at h
-  calc riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x ⟨w, hmem⟩
-      ≤ riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x c +
-          riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) c
-            ⟨w, hmem⟩ := riemannianEDistOf_triangle _ _ _ _
-    _ < ENNReal.ofReal rho + ENNReal.ofReal (Real.sqrt Q * r) := ENNReal.add_lt_add hc hcw
-    _ = ENNReal.ofReal (rho + Real.sqrt Q * r) :=
-        (ENNReal.ofReal_add hrho (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
-    _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
+  have hw' : riemannianEDistOf (A.endpointTerminalLimitMetric P).metric c ⟨w, hmem⟩ <
+      ENNReal.ofReal r := by
+    rw [A.riemannianEDistOf_endpointTerminalLimitMetric]
+    exact hw
+  exact hsub hw'
 
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)

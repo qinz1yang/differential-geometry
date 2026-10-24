@@ -392,7 +392,7 @@ private theorem actual_barrier_data_pullback
       ρ (ρ.contMDiff.mdifferentiableAt (by simp))
     exact hn.symm.trans hnorm
 
-theorem actual_cusp_barrier_data
+theorem cusp_barrier_data
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
       d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (q : d.neighborhood) (hq : 0 ≤ collarHeight H T i d q) :
@@ -423,7 +423,7 @@ theorem actual_cusp_barrier_data
 
 end ActualCollar
 
-theorem exists_actual_cusp_signed_collar
+theorem exists_cusp_signed_collar
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
@@ -485,7 +485,7 @@ theorem exists_actual_cusp_signed_collar
   obtain ⟨d, hdwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval hw c hc hcinj hcderiv
   exact ⟨d, hdwidth, hd⟩
 
-theorem exists_actual_cusp_barrier
+theorem exists_cusp_barrier
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
@@ -501,8 +501,8 @@ theorem exists_actual_cusp_barrier
                   mvfderiv (𝓡 3) (collarHeight H T i d) q w)) ∧
         normGradSqFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q =
           Real.exp (-2 * collarHeight H T i d q) := by
-  obtain ⟨d, hdwidth, heq⟩ := exists_actual_cusp_signed_collar H T i w hw
-  exact ⟨d, hdwidth, heq, actual_cusp_barrier_data H T i d heq⟩
+  obtain ⟨d, hdwidth, heq⟩ := exists_cusp_signed_collar H T i w hw
+  exact ⟨d, hdwidth, heq, cusp_barrier_data H T i d heq⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
 
@@ -565,7 +565,7 @@ theorem exists_compact_cusp_hessian_margin
     have hq : collarHeight H T i d q = 0 := by
       unfold collarHeight q
       rw [Diffeomorph.symm_apply_apply]
-    have hh := (actual_cusp_barrier_data H T i d heq q hq.ge).1 v v
+    have hh := (cusp_barrier_data H T i d heq q hq.ge).1 v v
     rw [hq, neg_zero, Real.exp_zero] at hh
     have hg : 0 < g.inner q v v := g.pos q v hv
     have hsq := mul_self_nonneg (mvfderiv (𝓡 3) (collarHeight H T i d) q v)

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 set_option autoImplicit false
 noncomputable section

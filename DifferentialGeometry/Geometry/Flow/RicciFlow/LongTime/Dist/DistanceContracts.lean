@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaBridgeMarginP6B2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
-theorem edist_le_of_stage_bounds_C11D {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
+theorem edist_le_of_stage_bounds {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
     (P Q : ∀ k : Fin (H.eventCount + 1), i ≤ k → k ≤ j → (H.stage k).Carrier)
     {v s Λ : ℝ} (hΛ : 0 ≤ Λ) (hiv : H.time i ≤ v)
     (hvi : ∀ e : Fin H.eventCount, i = e.castSucc → v < H.time e.succ)
@@ -80,7 +81,7 @@ theorem edist_le_of_stage_bounds_C11D {i j : Fin (H.eventCount + 1)} (hij : i �
           ring
   exact key _ i le_rfl hij rfl v le_rfl hiv hvs hvi
 
-theorem le_add_of_smooth_of_terminal_approx_C11D {f : ℝ → ℝ≥0∞} {X : ℝ≥0∞} {t τ Λ : ℝ}
+theorem le_add_of_smooth_of_terminal_approx {f : ℝ → ℝ≥0∞} {X : ℝ≥0∞} {t τ Λ : ℝ}
     (hΛ : 0 ≤ Λ)
     (hsm : ∀ t' ∈ Ico t τ, f t ≤ f t' + ENNReal.ofReal (Λ * (t' - t)))
     (hterm : ∀ δ : ℝ, 0 < δ → ∃ t' ∈ Ico t τ, f t' ≤ X + ENNReal.ofReal δ) :
@@ -95,7 +96,7 @@ theorem le_add_of_smooth_of_terminal_approx_C11D {f : ℝ → ℝ≥0∞} {X : �
       rw [ENNReal.ofReal_coe_nnreal]
       ring
 
-theorem edist_trace_le_of_stage_bounds_C11D
+theorem edist_trace_le_of_stage_bounds
     {T aSeed s v : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (hav : aSeed ≤ v)
     (hvs : v ≤ s) {p : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -141,7 +142,7 @@ theorem edist_trace_le_of_stage_bounds_C11D
       apply Fin.ext
       simp only [he, Fin.val_castSucc, Fin.val_succ]
     rwa [heq] at h
-  have hchain := H.edist_le_of_stage_bounds_C11D (H.activeStage_mono hvs)
+  have hchain := H.edist_le_of_stage_bounds (H.activeStage_mono hvs)
     (fun k hk1 hk2 => seedTrace.point k ((H.activeStage_mono hav).trans hk1)
       (hk2.trans (H.activeStage_mono hsT)))
     (fun k hk1 hk2 => tr.point k hk1 hk2) hΛ (H.activeStage_time_le v) hvi
@@ -152,7 +153,7 @@ theorem edist_trace_le_of_stage_bounds_C11D
     (fun e he1 he2 t h1 h2 h3 => hevent e _ _ he1 he2 t h1 h2 h3)
   rwa [tr.endpoint_eq] at hchain
 
-theorem hdist_rel_of_stage_bounds_C11D
+theorem hdist_rel_of_stage_bounds
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -194,7 +195,7 @@ theorem hdist_rel_of_stage_bounds_C11D
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (L / Real.sqrt Q) := by
   intro x hx v hav hvs hθv tr
-  have hchain := H.edist_trace_le_of_stage_bounds_C11D haT hsT hav hvs seedTrace tr hΛ
+  have hchain := H.edist_trace_le_of_stage_bounds haT hsT hav hvs seedTrace tr hΛ
     (fun t h1 h2 h3 => hsmooth x hx t (hθv.trans h1) h2 h3)
     (fun e h1 h2 h3 h4 t ht1 ht2 ht3 => hevent x hx v hav hvs hθv tr e h1 h2 h3 h4 t ht1 ht2 ht3)
   have hyx : riemannianEDistOf (H.stageMetric (H.activeStage s) s) y x <
@@ -220,7 +221,7 @@ theorem hdist_rel_of_stage_bounds_C11D
 
 end ObservedHistory
 
-theorem hD1_of_stage_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
+theorem hD1_of_stage_bounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
@@ -280,7 +281,7 @@ theorem hD1_of_stage_bounds_C11D (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
   intro x hx v hvs hθv tr hav
   have hsqrt : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have hΛ : 0 ≤ c * Real.sqrt (R n) := mul_nonneg hc hsqrt.le
-  have hchain := (Hs n).edist_trace_le_of_stage_bounds_C11D (haT n) (hst n) hav hvs
+  have hchain := (Hs n).edist_trace_le_of_stage_bounds (haT n) (hst n) hav hvs
     (seedTrace n) tr hΛ (fun τ h1 h2 h3 => hsm x hx τ (hθv.trans h1) h2 h3)
     (fun e h1 h2 h3 h4 τ hτ1 hτ2 hτ3 => hevt x hx v hav hvs hθv tr e h1 h2 h3 h4 τ hτ1 hτ2 hτ3)
   have hyx : riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n) x <
@@ -328,7 +329,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdist_fixed_of_stage_bounds_C11D {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hdist_fixed_of_stage_bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -412,8 +413,8 @@ theorem hdist_fixed_of_stage_bounds_C11D {P : OrientedThreeStage.{u}} {g : P.Met
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage v) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hvs)) <
           ENNReal.ofReal ((A₀ + 1) * r n) :=
-  hdist_fixed_of_D1_P6B2 ind t p r hr aSeed haT seedTrace s hst y R hR hX
-    (hD1_of_stage_bounds_C11D (fun n => (F.tower.history (ind n)).toHistory) t p r aSeed haT
+  distance_bound_of_sublinear_error ind t p r hr aSeed haT seedTrace s hst y R hR hX
+    (hD1_of_stage_bounds (fun n => (F.tower.history (ind n)).toHistory) t p r aSeed haT
       seedTrace s hst has y R hR hcenter hrate)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -23,7 +23,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem stage_buffer_radius_GAFS3 {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
+theorem stage_buffer_radius {bb Γ sg : ℝ} (hbb : 1 ≤ bb) (hΓ : 0 < Γ)
     (hsgΓ : sg < Γ / 200)
     (hds : Γ ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :
@@ -40,7 +40,7 @@ local instance instMetricNC14SBA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -49,7 +49,7 @@ local instance instChartedNC14SBA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -58,11 +58,11 @@ local instance instMetricCC14SBA_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc27_row_nb_cw_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem row_nb_cw {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hν : 0 < ν) (hν1 : ν < 1) (Γ sg eg : Fin 3 → ℝ)
     (hΓ : ∀ st, 0 < Γ st ∧ Γ st < 1)
     (hsg : ∀ st, 0 < sg st ∧ sg st < min (Γ st / 200) (Γ st ^ 3 / (100 * gafGraphConst st)))
@@ -80,7 +80,7 @@ theorem fc27_row_nb_cw_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
         4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -149,7 +149,7 @@ theorem fc27_row_nb_cw_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0
                       ballCutoff a (40 * bb st * (sg st * ρ (sel st a)))
                         (2 * (40 * bb st * (sg st * ρ (sel st a)))) y')) y‖) ≤
                   cw st / (sg st * ρ (sel st x))) := by
-  obtain ⟨cwf, hcwf⟩ := nb_cw_stage_cloud_GAFS3
+  obtain ⟨cwf, hcwf⟩ := nb_cw_stage_cloud
   obtain ⟨σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, hrow⟩ :=
     fc27_row_GAF2 hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
   refine ⟨fun st => cwf st (bb st), fun st => (hcwf st (bb st) (hbb st)).1,
@@ -163,7 +163,7 @@ theorem fc27_row_nb_cw_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0
     sel hsel
   refine ⟨plane, fun st => ⟨hplane st, ?_⟩⟩
   have hsgb : 128 * bb st * sg st ≤ 1 / 5 :=
-    stage_buffer_radius_GAFS3 (hbb st) (hΓ st).1 (lt_of_lt_of_le (hsg st).2 (min_le_left _ _))
+    stage_buffer_radius (hbb st) (hΓ st).1 (lt_of_lt_of_le (hsg st).2 (min_le_left _ _))
       (hΓb st)
   exact (hcwf st (bb st) (hbb st)).2 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs ζ Λz P t1 (by linarith) t2 t3 (by linarith) t4 (sel st) (hsel st) (sg st)

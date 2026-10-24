@@ -11,7 +11,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem seed_scale_down_S21 :
+theorem seed_scale_down :
     ∃ c : ℝ, 0 < c ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
@@ -23,7 +23,7 @@ theorem seed_scale_down_S21 :
           ENNReal.ofReal (c * w * a ^ 3) ≤
             Integral.Measure.riemannianVolumeMeasure ThreeModel X g (riemannianBallOf g p a) := by
   set V1 : ℝ := modelVolume (-((1 : ℝ) ^ 2)) 3 1 with hV1
-  have hV1pos : 0 < V1 := modelVolume_neg_one_pos_O3 one_pos
+  have hV1pos : 0 < V1 := modelVolume_neg_one_pos one_pos
   have hω := euclideanUnitBallVolume_pos 3
   refine ⟨euclideanUnitBallVolume 3 / V1, by positivity, ?_⟩
   intro X _ _ _ _ _ g p w r a hw ha har hsec hvol
@@ -42,7 +42,7 @@ theorem seed_scale_down_S21 :
       rw [mul_one] at h
       exact h
     have hVa : euclideanUnitBallVolume 3 * a ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 a := by
-      have h := euclid_le_modelVolume_neg_sq_three_FXC1 (q := 1 / r) (by positivity) ha.le
+      have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) ha.le
       have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
       rwa [hq] at h
     rw [hVr] at hcross

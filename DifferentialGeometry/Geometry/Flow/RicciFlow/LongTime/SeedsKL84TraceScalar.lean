@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84EventStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TopStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TraceBuild
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 
 set_option autoImplicit false
 
@@ -14,8 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
-theorem exists_trace_scalar_bound_S74 (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem exists_trace_scalar_bound (H : ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {C₁ r0 M β C : ℝ} {θ : ℝ → ℝ} (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1) (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
@@ -52,7 +52,7 @@ theorem exists_trace_scalar_bound_S74 (H : ObservedHistory.{u}) {p : CutoffParam
     ∀ t ∈ H.stageDomain j, (a : ℝ) ≤ t → t ≤ (u : ℝ) →
       metricScalarAt (H.stageMetric j t) q ≤ (β - 2 * C * ((u : ℝ) - t))⁻¹
   have hy : Good (H.activeStage u) x0 :=
-    top_stage_barrier_S74 H hC hβ hβM hP2e hP2f u (fun t _ ht => hθ t ht) hreg hau hden x0 hx0
+    top_stage_barrier H hC hβ hβM hP2e hP2f u (fun t _ ht => hθ t ht) hreg hau hden x0 hx0
   have hstep : ∀ i : Fin H.eventCount, H.activeStage a ≤ i.castSucc → i.succ ≤ H.activeStage u →
       ∀ q : (H.stage i.succ).Carrier, Good i.succ q →
         ∃ p' : (H.stage i.castSucc).Carrier, (H.event i).RegularCrossing p' q ∧
@@ -67,16 +67,16 @@ theorem exists_trace_scalar_bound_S74 (H : ObservedHistory.{u}) {p : CutoffParam
       exact absurd (hf.trans_lt (Fin.castSucc_lt_succ (i := i))) (not_lt.mpr h1)
     have hq0 : metricScalarAt (H.initialMetric i.succ) q ≤
         (β - 2 * C * ((u : ℝ) - H.time i.succ))⁻¹ := by
-      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.LongTime.stage_start_mem_CX9 H i.succ) hlt.le hlast
+      have := hq (H.time i.succ) (DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.time_mem_stageDomain H i.succ) hlt.le hlast
       rwa [H.stageMetric_initial] at this
-    obtain ⟨p', hp', hbd⟩ := event_step_S74 i (records i) (M := M) (β := β) (C := C) (u := u)
+    obtain ⟨p', hp', hbd⟩ := event_step_backward_trace i (records i) (M := M) (β := β) (C := C) (u := u)
       (a0 := (a : ℝ)) (θ := θ) hC hβ hβM hC₁ hr0 (hscale i) (hrc i hf hl) (hnom i hf hl)
       (fun t ht => hθ t (ht.2.le.trans hlast)) (hP2e i) hlast hlt hden hcapB q hq0
     refine ⟨p', hp', fun t ht hat _ => ?_⟩
     have ht' : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
       simpa [ObservedHistory.stageDomain] using ht
     exact hbd t ht' hat
-  obtain ⟨X, hX⟩ := exists_backwardTrace_of_step_S74 H Good (H.activeStage_mono hau) hy hstep
+  obtain ⟨X, hX⟩ := exists_backwardTrace_of_step H Good (H.activeStage_mono hau) hy hstep
   refine ⟨X, fun w haw hwu => ?_⟩
   have := hX (H.activeStage w) (H.activeStage_mono haw) (H.activeStage_mono hwu) w
     (H.activeStage_mem w) haw hwu

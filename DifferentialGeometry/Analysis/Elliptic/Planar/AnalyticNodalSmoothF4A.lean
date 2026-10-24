@@ -12,7 +12,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-def IsNodalHalfArcsAt_F4A (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
+def IsNodalHalfArcsAt (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
   ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 ∧
     ∃ (V : Set ℂ) (T : ℂ ≃L[ℝ] ℂ) (lam θ₀ ρ : ℝ) (Γ : Fin (2 * k) → ℝ → ℂ),
       IsOpen V ∧ p ∈ V ∧ V ⊆ O ∧ 0 < lam ∧ 0 < ρ ∧
@@ -30,7 +30,7 @@ def IsNodalHalfArcsAt_F4A (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w
       (∀ z ∈ V, w z = 0 → z ≠ p → fderiv ℝ w z ≠ 0) ∧
       (∀ m, ContDiffOn ℝ ∞ (Γ m) (Icc 0 ρ))
 
-theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
+theorem nodal_half_arcs_smooth {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     (hwa : AnalyticOnNhd ℝ w O) {a : Fin 2 → Fin 2 → ℂ → ℝ} {p : ℂ} (hp : p ∈ O) {k : ℕ}
     (hk : 1 ≤ k) (hjet : ∀ j < k, iteratedFDeriv ℝ j w p = 0)
     (hjk : iteratedFDeriv ℝ k w p ≠ 0) (T : ℂ ≃L[ℝ] ℂ)
@@ -40,7 +40,7 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     {θ₀ A₀ : ℝ} (hA₀ : 0 < A₀)
     (hsin : ∀ t : ℝ, iteratedFDeriv ℝ k w p
       (fun _ => T (Complex.exp (((θ₀ + t : ℝ) : ℂ) * Complex.I))) = A₀ * Real.sin (k * t)) :
-    IsNodalHalfArcsAt_F4A O a w p := by
+    IsNodalHalfArcsAt O a w p := by
   classical
   let u : ℂ → ℝ := fun y => w (p + T y)
   let Ω : Set ℂ := {y | p + T y ∈ O}
@@ -54,7 +54,7 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
   have hjetu : ∀ j < k, iteratedFDeriv ℝ j u 0 = 0 := by
     intro j hj
     ext m
-    rw [iteratedFDeriv_affine_comp_R3AW, hjet j hj]
+    rw [iteratedFDeriv_affine_comp, hjet j hj]
     simp
   obtain ⟨ε, W, hε, hcb, hWd, hpolar, hWzero, hper⟩ :=
     exists_smooth_polar_blowup_of_vanishing_jets hΩ h0Ω hk hu hjetu
@@ -62,13 +62,13 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
   have hc : (k.factorial : ℝ)⁻¹ * A₀ ≠ 0 := mul_ne_zero (inv_ne_zero hkfac) hA₀.ne'
   have hW0 : ∀ θ : ℝ, W (0, θ) = (k.factorial : ℝ)⁻¹ * A₀ * Real.sin (k * (θ - θ₀)) := by
     intro θ
-    rw [hWzero θ, smul_eq_mul, iteratedFDeriv_affine_comp_R3AW]
+    rw [hWzero θ, smul_eq_mul, iteratedFDeriv_affine_comp]
     have := hsin (θ - θ₀)
     simp only [add_sub_cancel] at this
     rw [this]
     ring
   obtain ⟨ρ₁, hρ₁, hρ₁ε, ϑ, hϑ0, hϑC, hϑW, hsep, hcov⟩ :=
-    polar_root_arcs_R3AW hε hWd hper hk hc hW0
+    polar_root_arcs hε hWd hper hk hc hW0
   have hbl : ∀ r θ : ℝ, |r| < ε → w (arcPointR3AW T p r θ) = r ^ k * W (r, θ) := by
     intro r θ hr
     have := hpolar r θ hr
@@ -102,9 +102,9 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     exact (hca.differentiableAt (by simp)).hasDerivAt
   have hΓd : ∀ m r, |r| < ρ₁ → HasDerivAt (Γ m) (T (Complex.exp (((ϑ m r : ℝ) : ℂ) *
       Complex.I) * (1 + ((r * deriv (ϑ m) r : ℝ) : ℂ) * Complex.I))) r :=
-    fun m r hr => hasDerivAt_arcPoint_R3AW T p (hϑat m r hr)
-  have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint_R3AW T p r _
-  have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero_R3AW T p _
+    fun m r hr => hasDerivAt_arcPoint T p (hϑat m r hr)
+  have hΓnorm : ∀ m r, ‖T.symm (Γ m r - p)‖ = |r| := fun m r => norm_symm_arcPoint T p r _
+  have hΓ0 : ∀ m, Γ m 0 = p := fun m => arcPoint_zero T p _
   have hdecomp : ∀ z ∈ V, w z = 0 → z ≠ p → ∃ m, ∃ r ∈ Ioo 0 ρ, z = Γ m r := by
     intro z hz hwz hzp
     set y : ℂ := T.symm (z - p) with hy
@@ -183,7 +183,7 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     · intro r hr
       have hd := (hΓd m r (hIccρ r hr)).hasDerivWithinAt (s := Icc 0 ρ)
       rw [hd.derivWithin (uniqueDiffOn_Icc hρpos r hr)]
-      exact arcDeriv_ne_zero_R3AW T _ _
+      exact arcDeriv_ne_zero T _ _
     · have hd := (hΓd m 0 (by simpa using hρ₁)).hasDerivWithinAt (s := Icc 0 ρ)
       convert hd using 2
       rw [hϑ0 m]
@@ -234,7 +234,7 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     have hrρ₁ : |r| < ρ₁ := hIccρ r ⟨hr.1.le, hr.2.le⟩
     have hrε : |r| < ε := hrρ₁.trans_le hρ₁ε
     have hwdiff : DifferentiableAt ℝ w (Γ m r) := (hwa _ (hVO hz)).differentiableAt
-    have hcurve := hasDerivAt_arcPoint_angle_R3AW T p r (ϑ m r)
+    have hcurve := hasDerivAt_arcPoint_angle T p r (ϑ m r)
     have hwc := hwdiff.hasFDerivAt.comp_hasDerivAt (ϑ m r) hcurve
     have hfun : (w ∘ fun s : ℝ => arcPointR3AW T p r s) = fun s => r ^ k * W (r, s) :=
       funext fun s => hbl r s hrε
@@ -251,7 +251,7 @@ theorem nodal_half_arcs_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → �
     simp only [zero_apply] at huniq
     exact mul_ne_zero (pow_ne_zero _ hr.1.ne') hndeg huniq.symm
 
-theorem two_sheet_nodal_structure_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
+theorem two_sheet_nodal_structure_smooth {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     {a : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}
     (ha : ∀ i j, ContDiffOn ℝ ∞ (a i j) O) (hβ : ∀ i, ContDiffOn ℝ ∞ (β i) O)
     (hc : ContDiffOn ℝ ∞ c O) (hsymm : ∀ i j y, a i j y = a j i y)
@@ -261,8 +261,8 @@ theorem two_sheet_nodal_structure_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : 
         iteratedFDeriv ℝ 2 w y ![planeBasisR3AW i, planeBasisR3AW j] +
       ∑ i, β i y * fderiv ℝ w y (planeBasisR3AW i) + c y * w y = 0)
     {p : ℂ} (hp : p ∈ O) (hz : w p = 0) (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
-    IsNodalHalfArcsAt_F4A O a w p := by
-  obtain ⟨k, hk, hjet, hjk⟩ := analytic_finite_order_R3AW (hwa p hp) hz hnz
+    IsNodalHalfArcsAt O a w p := by
+  obtain ⟨k, hk, hjet, hjk⟩ := analytic_finite_order (hwa p hp) hz hnz
   have hA : ∀ i j, ContDiffAt ℝ ∞ (a i j) p := fun i j => (ha i j).contDiffAt (hO.mem_nhds hp)
   have hβ' : ∀ i, ContDiffAt ℝ ∞ (β i) p := fun i => (hβ i).contDiffAt (hO.mem_nhds hp)
   have hc' : ContDiffAt ℝ ∞ c p := hc.contDiffAt (hO.mem_nhds hp)
@@ -282,10 +282,10 @@ theorem two_sheet_nodal_structure_smooth_F4A {O : Set ℂ} (hO : IsOpen O) {w : 
     rw [hsymm 1 0 p] at h1
     have h2 : a 0 0 p * (a 0 0 p * a 1 1 p - a 0 1 p ^ 2) > 0 := by nlinarith [h1]
     exact (mul_pos_iff_of_pos_left h00).mp h2
-  obtain ⟨T, hT1, hT2⟩ := exists_normalizing_equiv_R3AW (fun i j => a i j p) (hsymm 1 0 p) h00 hdet
-  obtain ⟨θ₀, A₀, hA₀, hsin⟩ := principal_part_harmonic_R3AW hk (hwa p hp) hA hβ' hc' heq' hjet
+  obtain ⟨T, hT1, hT2⟩ := exists_normalizing_equiv (fun i j => a i j p) (hsymm 1 0 p) h00 hdet
+  obtain ⟨θ₀, A₀, hA₀, hsin⟩ := principal_part_harmonic hk (hwa p hp) hA hβ' hc' heq' hjet
     hjk T hT1
-  exact nodal_half_arcs_smooth_F4A hO hwa hp hk hjet hjk T hT2 hA₀ hsin
+  exact nodal_half_arcs_smooth hO hwa hp hk hjet hjk T hT2 hA₀ hsin
 
 end DifferentialGeometry.Analysis
 

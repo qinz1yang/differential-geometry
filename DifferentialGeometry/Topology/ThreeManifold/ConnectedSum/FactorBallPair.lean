@@ -53,10 +53,10 @@ theorem chart_image_ball_eq_inr_image :
   ext q
   constructor
   · rintro ⟨x, hx, rfl⟩
-    obtain ⟨hx', hmap⟩ := hc' x (Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))
+    obtain ⟨hx', hmap⟩ := hc' x (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))
     exact ⟨⟨c.chart x, hx'⟩, ⟨x, hx, rfl⟩, hmap.symm⟩
   · rintro ⟨x, ⟨z, hz, hzx⟩, rfl⟩
-    obtain ⟨hz', hmap⟩ := hc' z (Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hz))
+    obtain ⟨hz', hmap⟩ := hc' z (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hz))
     exact ⟨z, hz, hmap.trans (congrArg (inr m.toBallChart e.toBallChart a.val.toHomeomorph) (Subtype.ext hzx))⟩
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient

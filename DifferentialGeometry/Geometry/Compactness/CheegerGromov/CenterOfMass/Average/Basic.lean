@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
+open scoped _root_.Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

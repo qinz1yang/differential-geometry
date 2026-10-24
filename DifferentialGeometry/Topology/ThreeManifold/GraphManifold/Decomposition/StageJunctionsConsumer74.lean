@@ -11,21 +11,21 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def sphereJunctions74 :=
-  junctions_of_actual_decomposition74 sphereStageGeometry74 sphereCutChoice74 sphereCutGeometry74
+  junctions_of_decomposition74 sphereStageGeometry74 sphereCutChoice74 sphereCutGeometry74
 
 def sphereTubes74 : LabelledCornerTubes sphereJunctions74 :=
-  labelledCornerTubes_of_actual_decomposition74 sphereStageGeometry74 sphereCutChoice74
+  labelledCornerTubes_of_decomposition74 sphereStageGeometry74 sphereCutChoice74
     sphereCutGeometry74
 
 def slimLoopJunctions74 :=
-  junctions_of_actual_decomposition74 slimLoopStageGeometry74 slimLoopCutChoice74
+  junctions_of_decomposition74 slimLoopStageGeometry74 slimLoopCutChoice74
     slimLoopCutGeometry74
 
 def slimLoopTubes74 : LabelledCornerTubes slimLoopJunctions74 :=
-  labelledCornerTubes_of_actual_decomposition74 slimLoopStageGeometry74 slimLoopCutChoice74
+  labelledCornerTubes_of_decomposition74 slimLoopStageGeometry74 slimLoopCutChoice74
     slimLoopCutGeometry74
 
 theorem sphereJunctions74_cover : (⋃ a, allPieces sphereCutGeometry74.rows.slimPieces
@@ -36,4 +36,4 @@ theorem slimLoopJunctions74_cover : (⋃ a, allPieces slimLoopCutGeometry74.rows
     slimLoopCutGeometry74.rows.edge slimLoopCutGeometry74.rows.circle a) = univ :=
   slimLoopJunctions74.cover
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

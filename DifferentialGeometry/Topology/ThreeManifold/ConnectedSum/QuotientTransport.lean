@@ -348,11 +348,11 @@ theorem chart_image_ball_of_closedBall_two
   ext y
   constructor
   · rintro ⟨z, ⟨x, hx, rfl⟩, rfl⟩
-    exact ⟨x, hx, (hΦ x (Metric.closedBall_subset_closedBall (by norm_num)
+    exact ⟨x, hx, (hΦ x (_root_.Metric.closedBall_subset_closedBall (by norm_num)
       (Metric.ball_subset_closedBall hx))).symm⟩
   · rintro ⟨x, hx, rfl⟩
     exact ⟨c.chart x, ⟨x, hx, rfl⟩,
-      hΦ x (Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))⟩
+      hΦ x (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))⟩
 
 theorem chart_sphere_agreement_of_closedBall_two
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -361,7 +361,7 @@ theorem chart_sphere_agreement_of_closedBall_two
       Φ (c.chart x) = c'.chart x)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Φ (c.chart (z : EuclideanSpace ℝ (Fin 3))) = c'.chart (z : EuclideanSpace ℝ (Fin 3)) :=
-  hΦ (z : EuclideanSpace ℝ (Fin 3)) (Metric.closedBall_subset_closedBall (by norm_num)
+  hΦ (z : EuclideanSpace ℝ (Fin 3)) (_root_.Metric.closedBall_subset_closedBall (by norm_num)
     (Metric.sphere_subset_closedBall z.2))
 
 end DifferentialGeometry.Topology

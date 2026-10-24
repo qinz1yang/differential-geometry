@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Curve.Reparametrization
 import DifferentialGeometry.Geometry.Geodesic.EquationGerm
 import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
 import DifferentialGeometry.Geometry.Metric.Distance.Completion
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 noncomputable section
@@ -445,6 +446,6 @@ theorem radialComparisonAngle_nonincreasing_of_completion_segments
   · intro s t₁ t₂ hs ht₁ ht₂ ht
     have h := comparisonAngle_shorten_first_of_completion_segment g hmetric hsec hz hcompact hcover havoid
       hs.1 (hs.2.trans_lt (hLr i)) (hrad i s hs) (hL j) (hLr j) (hzero j) (hdist j) ht₁.1 ht ht₂.2
-    simpa only [radialComparisonAngle, comparisonAngle_comm, dist_comm] using h
+    simpa only [radialComparisonAngle, Comparison.Toponogov.comparisonAngle_comm, dist_comm] using h
 
 end DifferentialGeometry.Toponogov

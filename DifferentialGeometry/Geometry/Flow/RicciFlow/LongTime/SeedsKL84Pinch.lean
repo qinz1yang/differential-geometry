@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Pinching
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem curvatureOperatorLowerBoundAt_of_fixedHI_O16 {X : Type u} [TopologicalSpace X]
+theorem curvatureOperatorLowerBoundAt_of_fixedHI {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, a₀ ≤ a → ∀ R ν : ℝ,
@@ -41,11 +43,10 @@ section Slice
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-
-theorem hpinchS_O16 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+theorem hpinchS {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
-      ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop_S8 s →
+      ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop s →
         ∀ x, curvatureOperatorLowerBoundAt (s.history.stageMetric (s.history.activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt (s.history.stageMetric (s.history.activeStage v) v) x)
           (Phi (metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x)) := by
@@ -54,8 +55,8 @@ theorem hpinchS_O16 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} 
       Hp.pinchingShift_pos
   refine ⟨Phi, hPhi, fun s v _ x => ?_⟩
   have ha : Hp.pinchingShift ≤ Hp.pinchingShift + v := le_add_of_nonneg_right v.2.1
-  exact curvatureOperatorLowerBoundAt_of_fixedHI_O16 hPhi hbound _ ha x
-    (DifferentialGeometry.RicciFlow.LongTime.slice_history_fixedHI_CX12 Hp s v x)
+  exact curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound _ ha x
+    (DifferentialGeometry.RicciFlow.LongTime.slice_history_fixedHI Hp s v x)
 
 end Slice
 

@@ -12,43 +12,43 @@ section Extend
 
 variable {X D : Type*}
 
-def isotopyExtend_ST (ι : D → X) (Φ : ℝ → ℝ → D → D) (s t : ℝ) : X → X :=
+def isotopyExtend (ι : D → X) (Φ : ℝ → ℝ → D → D) (s t : ℝ) : X → X :=
   Function.extend ι (fun w => ι (Φ s t w)) id
 
 variable {ι : D → X} {Φ : ℝ → ℝ → D → D}
 
-theorem isotopyExtend_apply_ST (hι : Injective ι) (s t : ℝ) (w : D) :
-    isotopyExtend_ST ι Φ s t (ι w) = ι (Φ s t w) :=
+theorem isotopyExtend_apply (hι : Injective ι) (s t : ℝ) (w : D) :
+    isotopyExtend ι Φ s t (ι w) = ι (Φ s t w) :=
   hι.extend_apply _ _ w
 
-theorem isotopyExtend_of_not_range_ST (s t : ℝ) {x : X} (hx : x ∉ range ι) :
-    isotopyExtend_ST ι Φ s t x = x := by
+theorem isotopyExtend_of_not_range (s t : ℝ) {x : X} (hx : x ∉ range ι) :
+    isotopyExtend ι Φ s t x = x := by
   have h : ¬ ∃ w, ι w = x := fun ⟨w, hw⟩ => hx ⟨w, hw⟩
-  simp only [isotopyExtend_ST, Function.extend_apply' _ _ _ h, id]
+  simp only [isotopyExtend, Function.extend_apply' _ _ _ h, id]
 
-theorem isotopyExtend_of_not_mem_image_ST (hι : Injective ι) {C : Set D}
+theorem isotopyExtend_of_not_mem_image (hι : Injective ι) {C : Set D}
     (hsupp : ∀ s t y, y ∉ C → Φ s t y = y) (s t : ℝ) {x : X} (hx : x ∉ ι '' C) :
-    isotopyExtend_ST ι Φ s t x = x := by
+    isotopyExtend ι Φ s t x = x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply_ST hι, hsupp s t w (fun hw => hx ⟨w, hw, rfl⟩)]
-  · exact isotopyExtend_of_not_range_ST s t hr
+    rw [isotopyExtend_apply hι, hsupp s t w (fun hw => hx ⟨w, hw, rfl⟩)]
+  · exact isotopyExtend_of_not_range s t hr
 
-theorem isotopyExtend_self_ST (hι : Injective ι) (hself : ∀ s y, Φ s s y = y) (s : ℝ)
-    (x : X) : isotopyExtend_ST ι Φ s s x = x := by
+theorem isotopyExtend_self (hι : Injective ι) (hself : ∀ s y, Φ s s y = y) (s : ℝ)
+    (x : X) : isotopyExtend ι Φ s s x = x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply_ST hι, hself]
-  · exact isotopyExtend_of_not_range_ST s s hr
+    rw [isotopyExtend_apply hι, hself]
+  · exact isotopyExtend_of_not_range s s hr
 
-theorem isotopyExtend_comp_ST (hι : Injective ι)
+theorem isotopyExtend_comp (hι : Injective ι)
     (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) (s t u : ℝ) (x : X) :
-    isotopyExtend_ST ι Φ t u (isotopyExtend_ST ι Φ s t x) = isotopyExtend_ST ι Φ s u x := by
+    isotopyExtend ι Φ t u (isotopyExtend ι Φ s t x) = isotopyExtend ι Φ s u x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply_ST hι, isotopyExtend_apply_ST hι, isotopyExtend_apply_ST hι, hcoc]
-  · rw [isotopyExtend_of_not_range_ST s t hr, isotopyExtend_of_not_range_ST t u hr,
-      isotopyExtend_of_not_range_ST s u hr]
+    rw [isotopyExtend_apply hι, isotopyExtend_apply hι, isotopyExtend_apply hι, hcoc]
+  · rw [isotopyExtend_of_not_range s t hr, isotopyExtend_of_not_range t u hr,
+      isotopyExtend_of_not_range s u hr]
 
 end Extend
 
@@ -58,14 +58,14 @@ variable {X D : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (F
   [T2Space X] [TopologicalSpace D] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) D]
   {ι : D → X} {Φ : ℝ → ℝ → D → D}
 
-theorem contMDiff_isotopyExtend_ST [Nonempty D] (hι : Topology.IsOpenEmbedding ι)
+theorem contMDiff_isotopyExtend [Nonempty D] (hι : Topology.IsOpenEmbedding ι)
     (hιld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ι)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : (ℝ × ℝ) × D => Φ q.1.1 q.1.2 q.2))
     {C : Set D} (hC : IsCompact C) (hsupp : ∀ s t y, y ∉ C → Φ s t y = y) :
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
-      (fun q : (ℝ × ℝ) × X => isotopyExtend_ST ι Φ q.1.1 q.1.2 q.2) := by
-  obtain ⟨ψ, hψs, -, hψ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_partialDiffeomorph_of_open_embeddings_SG
+      (fun q : (ℝ × ℝ) × X => isotopyExtend ι Φ q.1.1 q.1.2 q.2) := by
+  obtain ⟨ψ, hψs, -, hψ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_partialDiffeomorph_of_open_embeddings
     ι (id : D → D) hιld (Diffeomorph.refl (𝓡 3) D ∞).isLocalDiffeomorph hι.injective
     Function.injective_id
   refine contMDiff_of_locally_contMDiffOn fun q => ?_
@@ -86,24 +86,24 @@ theorem contMDiff_isotopyExtend_ST [Nonempty D] (hι : Topology.IsOpenEmbedding 
       exact h1.prodMk h2
     refine hg.congr ?_
     rintro q ⟨-, w, hw⟩
-    rw [← hw, hψ w, isotopyExtend_apply_ST hι.injective]
+    rw [← hw, hψ w, isotopyExtend_apply hι.injective]
     rfl
   · have hcl : IsClosed (ι '' C) := (hC.image hιld.contMDiff.continuous).isClosed
     refine ⟨univ ×ˢ (ι '' C)ᶜ, isOpen_univ.prod hcl.isOpen_compl,
       ⟨mem_univ _, fun h => hq (image_subset_range _ _ h)⟩, ?_⟩
     refine contMDiff_snd.contMDiffOn.congr ?_
     rintro q ⟨-, hx⟩
-    exact isotopyExtend_of_not_mem_image_ST hι.injective hsupp _ _ hx
+    exact isotopyExtend_of_not_mem_image hι.injective hsupp _ _ hx
 
-def isotopyDiffeo_ST (hι : Function.Injective ι) (hself : ∀ s y, Φ s s y = y)
+def isotopyDiffeo (hι : Function.Injective ι) (hself : ∀ s y, Φ s s y = y)
     (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
-      (fun q : (ℝ × ℝ) × X => isotopyExtend_ST ι Φ q.1.1 q.1.2 q.2)) (s t : ℝ) :
+      (fun q : (ℝ × ℝ) × X => isotopyExtend ι Φ q.1.1 q.1.2 q.2)) (s t : ℝ) :
     X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X where
-  toFun := isotopyExtend_ST ι Φ s t
-  invFun := isotopyExtend_ST ι Φ t s
-  left_inv x := by rw [isotopyExtend_comp_ST hι hcoc, isotopyExtend_self_ST hι hself]
-  right_inv x := by rw [isotopyExtend_comp_ST hι hcoc, isotopyExtend_self_ST hι hself]
+  toFun := isotopyExtend ι Φ s t
+  invFun := isotopyExtend ι Φ t s
+  left_inv x := by rw [isotopyExtend_comp hι hcoc, isotopyExtend_self hι hself]
+  right_inv x := by rw [isotopyExtend_comp hι hcoc, isotopyExtend_self hι hself]
   contMDiff_toFun :=
     hsm.comp (f := fun y => ((s, t), y)) (contMDiff_const.prodMk contMDiff_id)
   contMDiff_invFun :=

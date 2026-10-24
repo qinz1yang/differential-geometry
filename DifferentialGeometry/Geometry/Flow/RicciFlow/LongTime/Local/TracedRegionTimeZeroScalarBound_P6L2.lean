@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -132,7 +133,7 @@ private theorem neck_slice_accuracy_bounds_P6L2 {η : ℝ} (hη : 0 < η) :
   · have hle : min (η / 2) (1 / 44) ≤ (1 / 44 : ℝ) := min_le_right _ _
     linarith only [hle]
 
-theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
+theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ k, 0 < τ k) (hτ1 : ∀ k, τ k ≤ 1)
@@ -193,7 +194,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
           C₀ * R (ψ i) := by
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, -, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       -, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, -, -, ψ₁, hψ₁, hconv⟩ :=
-    exists_local_pointed_flow_limits_of_depth_schedule_P6L
+    exists_local_pointed_flow_limits_of_depth_schedule
       H t y R hR hRlim τ hτ htraced hr₀ hw hseed hκ ρnc hkappa hPhi hpinch
   let _ : ConnectedSpace P.M := hconn
   obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
@@ -316,7 +317,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
                 (H m).activeStage_mono hvt⟩ z'),
             Wt.capTubeHasNeckChart eps := by
       intro v hvlt hreg hav hvt z' hq'
-      obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (H m) (t m) a hat fs
+      obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps (H m) (t m) a hat fs
         hcross hlast v hav hvt z'
       have hz'B : (z' : ((H m).stageAt (t m)).Carrier) ∈
           riemannianBallOf ((H m).stageMetric ((H m).activeStage (t m)) (t m)) (y m)

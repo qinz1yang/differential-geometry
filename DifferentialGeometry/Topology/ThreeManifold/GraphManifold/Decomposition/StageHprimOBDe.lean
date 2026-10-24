@@ -11,11 +11,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem edge_tube_OBDe (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω) {c₀ : P.Base}
+theorem edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω) {c₀ : P.Base}
     (hfib : ∀ x : P.source, P.proj x = c₀ → P.height x ≤ P.level → (x : W.Carrier) ∈ Ω) :
     ∃ V : Set P.Base, IsOpen V ∧ c₀ ∈ V ∧ ∀ x : P.source, P.proj x ∈ V → P.height x ≤ P.level →
       (x : W.Carrier) ∈ Ω := by
@@ -28,7 +28,7 @@ theorem edge_tube_OBDe (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω)
     Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
   have hfc : Continuous f := P.proj.continuous.comp continuous_subtype_val
   have hproper : IsProperMap f := by
-    rw [isProperMap_iff_isCompact_preimage]
+    rw [_root_.isProperMap_iff_isCompact_preimage]
     refine ⟨hfc, fun K hK => ?_⟩
     rw [hg.isCompact_iff]
     have h := P.proper K hK
@@ -39,7 +39,7 @@ theorem edge_tube_OBDe (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω)
       exact ⟨y.1, ⟨hy, y.2⟩, rfl⟩
     · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
       exact ⟨⟨x, hx2⟩, hx1, rfl⟩
-  obtain ⟨U, hU, hc₀U, -, hUsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset_EFC
+  obtain ⟨U, hU, hc₀U, -, hUsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset
     hproper.isClosedMap (N := g ⁻¹' Ω) (hΩ.preimage hg.continuous)
     (c₀ := c₀) (fun y hy => hfib y.1 hy y.2) (V := Set.univ) isOpen_univ trivial
   exact ⟨U, hU, hc₀U, fun x hx hT => hUsub (show (⟨x, hT⟩ : Y) ∈ f ⁻¹' U from hx)⟩
@@ -48,7 +48,7 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
 
-theorem exists_cbase_sign_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
+theorem exists_cbase_sign (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
@@ -76,7 +76,7 @@ theorem exists_cbase_sign_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFa
     intro x hx1 hx2
     have hd : (x : W.Carrier) ∈ R.edge.disk e.1 := ⟨x, ⟨hx1, hx2⟩, rfl⟩
     exact ⟨hdisk hd, mem_iUnion₂.2 ⟨x, hd, hxO x (F.horizontal_disk e hd)⟩⟩
-  obtain ⟨V, hV, heV, hVsub⟩ := edge_tube_OBDe R.edge hΩ hfib
+  obtain ⟨V, hV, heV, hVsub⟩ := edge_tube R.edge hΩ hfib
   refine ⟨V, hV, heV, fun c hc => ?_⟩
   obtain ⟨φ, -, hφ⟩ := R.edge.fibre_disk c
   obtain ⟨x, hx⟩ : ∃ x : R.edge.source, R.edge.proj x = c ∧ R.edge.height x ≤ R.edge.level := by
@@ -111,7 +111,7 @@ theorem exists_cbase_sign_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFa
   · intro h0
     exact hE x hx2 (hM.2 (by rw [hxeq]; exact h0))
 
-theorem mfderiv_descended_ne_zero_OBDe (F : JunctionFaceFacts74 A D R) (e : R.edge.EdgeEnd)
+theorem mfderiv_descended_ne_zero (F : JunctionFaceFacts74 A D R) (e : R.edge.EdgeEnd)
     (b : R.edge.Base → ℝ) (hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b e.1) (N' : Set W.Carrier)
     (hN' : IsOpen N') (hdisk : R.edge.disk e.1 ⊆ N')
     (hNeq : ∀ x ∈ N', ∃ hx : x ∈ R.edge.source,
@@ -128,7 +128,7 @@ theorem mfderiv_descended_ne_zero_OBDe (F : JunctionFaceFacts74 A D R) (e : R.ed
   have hzd : (z : W.Carrier) ∈ R.edge.disk e.1 := ⟨z, ⟨hz1, hz2⟩, rfl⟩
   have hzF := F.horizontal_disk e hzd
   intro h0
-  apply R.slimPieces.residualFn_mfderiv_ne_zero_JN74 (F.horizontal e) hzF
+  apply R.slimPieces.residualFn_mfderiv_ne_zero (F.horizontal e) hzF
   have hbd' : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj z) := by
     rw [hz1]
     exact hbd
@@ -148,7 +148,7 @@ theorem mfderiv_descended_ne_zero_OBDe (F : JunctionFaceFacts74 A D R) (e : R.ed
   ext v
   rfl
 
-theorem exists_hprim_of_descended_OBDe (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
+theorem exists_hprim_of_descended (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
@@ -164,9 +164,9 @@ theorem exists_hprim_of_descended_OBDe (F : JunctionFaceFacts74 A D R) (cov : Cu
       ∃ N'' : Set W.Carrier, IsOpen N'' ∧ R.edge.rim e.1 ⊆ N'' ∧ ∀ x ∈ N'',
         ∃ hx : x ∈ R.edge.source,
           R.slimPieces.residualFn (F.horizontal e) x = b (R.edge.proj ⟨x, hx⟩) := by
-  obtain ⟨V, hV, heV, hVsign⟩ := exists_cbase_sign_OBDe F cov hKR hE e b N' hN' hdisk hNeq
+  obtain ⟨V, hV, heV, hVsign⟩ := exists_cbase_sign F cov hKR hE e b N' hN' hdisk hNeq
   refine ⟨⟨V ∩ U₀, hV.inter U₀.isOpen⟩, ⟨heV, heU₀⟩, hb.mono inter_subset_right,
-    mfderiv_descended_ne_zero_OBDe F e b
+    mfderiv_descended_ne_zero F e b
       ((hb.contMDiffAt (U₀.isOpen.mem_nhds heU₀)).mdifferentiableAt (by simp)) N' hN' hdisk hNeq,
     ?_, N', hN', ?_, hNeq⟩
   · ext c
@@ -180,4 +180,4 @@ theorem exists_hprim_of_descended_OBDe (F : JunctionFaceFacts74 A D R) (cov : Cu
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

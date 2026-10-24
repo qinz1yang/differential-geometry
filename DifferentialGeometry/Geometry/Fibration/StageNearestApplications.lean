@@ -26,7 +26,7 @@ local instance instMetricNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -35,7 +35,7 @@ local instance instChartedNC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -44,7 +44,7 @@ local instance instMetricCC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -52,7 +52,7 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem norm_sub_self_le_of_affine_GAF3 (W : Submodule ℝ H) {Pz x z : H} {B : ℝ}
+theorem norm_sub_self_le_of_affine (W : Submodule ℝ H) {Pz x z : H} {B : ℝ}
     (h : ‖Pz - (x + W.starProjection (z - x))‖ ≤ B) : ‖Pz - z‖ ≤ B + ‖z - x‖ := by
   have hperp : ‖(x + W.starProjection (z - x)) - z‖ ≤ ‖z - x‖ := by
     have heq : (x + W.starProjection (z - x)) - z = -(Wᗮ.starProjection (z - x)) := by
@@ -71,7 +71,7 @@ theorem norm_id_sub_starProjection_le_GAF3 (W : Submodule ℝ H) :
   rw [← Submodule.starProjection_orthogonal]
   exact Wᗮ.starProjection_norm_le
 
-theorem stage_projection_of_nearest_GAF3 (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
+theorem stage_projection_of_nearest (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
     (plane : H → Submodule ℝ H) (a : H → H) {Ξ : ℝ} (hSQ : ∀ x ∈ S, x ∈ Q)
     (hplane : ∀ x ∈ S, plane x ≤ Q) (hsm : ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)))
     (hpt : ∀ x ∈ S, ∀ z ∈ ball x (r x),
@@ -85,21 +85,21 @@ theorem stage_projection_of_nearest_GAF3 (Q : Submodule ℝ H) (S : Set H) (r : 
         ‖fderiv ℝ (fun z => Q.starProjection (a z)) z - (plane x).starProjection‖ ≤ Ξ ∧
         ∀ (ψ : H → ℝ) (y : H), ψ y ∈ Icc (0 : ℝ) 1 → Q.starProjection y = z →
           ‖adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y - y‖ ≤ Ξ * r x + ‖z - x‖ := by
-  refine ⟨fun z => starProjection_comp_mem_GAF3 Q a z,
+  refine ⟨fun z => starProjection_comp_mem Q a z,
     Q.starProjection.contDiff.comp_contDiffOn hsm, fun x hx z hz => ?_⟩
   obtain ⟨hv, hd, hD⟩ := hpt x hx z hz
   have hval :=
-    norm_starProjection_comp_sub_affine_le_GAF3 Q (plane x) a (hSQ x hx) (hplane x hx) hv
+    norm_starProjection_comp_sub_affine_le Q (plane x) a (hSQ x hx) (hplane x hx) hv
   obtain ⟨hdiff, hder⟩ :=
-    norm_fderiv_starProjection_comp_sub_le_GAF3 Q (plane x) hd (hplane x hx) hD
+    norm_fderiv_starProjection_comp_sub_le Q (plane x) hd (hplane x hx) hD
   refine ⟨hval, hdiff, hder, fun ψ y hψ hy => ?_⟩
-  have h1 := norm_sub_self_le_of_affine_GAF3 (plane x) hval
+  have h1 := norm_sub_self_le_of_affine (plane x) hval
   have h1' : ‖Q.starProjection (a (Q.starProjection y)) - Q.starProjection y‖ ≤
       (Ξ * r x + ‖z - x‖) * 1 := by
     rw [hy, mul_one]
     exact h1
   have h0 : ‖y - y‖ ≤ 0 * 1 := by simp
-  have h2 := adjustmentMap_step_value_GAF3 Q (P := fun z => Q.starProjection (a z)) hψ h1' h0
+  have h2 := adjustmentMap_step_value Q (P := fun z => Q.starProjection (a z)) hψ h1' h0
   rw [zero_add, mul_one] at h2
   exact h2
 
@@ -109,7 +109,7 @@ private theorem le_one_eighth_of_lt_one_fortieth_GAF3 {e : ℝ} (he : e < 1 / 40
     e ≤ 1 / 8 :=
   he.le.trans (by norm_num)
 
-theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem slim_stage_projection (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 2 ∧
       ∀ Γ sg eg : ℝ, 0 < Γ → Γ < 1 → Γ < θ 2 → 0 < sg → sg < Γ / 200 →
@@ -121,7 +121,7 @@ theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 �
             (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
             (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
             (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-            (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+            (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
               δ εr e T V vs ζ Λz),
             β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
             e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -152,11 +152,11 @@ theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 �
                   (gafStageQ P.toLocalChartFamily P.zero 2).starProjection y = z →
                   ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2) Pst ψ y - y‖ ≤
                     Ξ 2 Γ * (sg * ρ (sel x)) + ‖z - x‖ := by
-  obtain ⟨θ, Ξ, hnear, -⟩ := gaf01_row_nearest_GAF3 Kj
+  obtain ⟨θ, Ξ, hnear, -⟩ := row_nearest Kj
   refine ⟨θ, Ξ, (hnear 2).1, fun Γ sg eg hΓ hΓ1 hθΓ hsg hsgΓ hsgC hsgΞ heg heg1 hegΓ => ?_⟩
   have hst := (hnear 2).2.2 Γ hΓ hθΓ
   obtain ⟨-, -, hmain⟩ := hst
-  have hslim := fc27_slim_test_C14_GAF3 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+  have hslim := slim_test hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, hrow⟩ := hslim
   refine ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
@@ -168,7 +168,7 @@ theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 �
     P hΛ hΔ hμ hτ (le_one_eighth_of_lt_one_fortieth_GAF3 he) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
-  have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 2)
+  have hproj := stage_projection_of_nearest (gafStageQ P.toLocalChartFamily P.zero 2)
     (gafCloud P.toLocalChartFamily P.zero 2) (fun x => sg * ρ (sel x)) plane a
     (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 2 hx)
     (fun x hx => (hdimQ x hx).2) hsm

@@ -312,14 +312,14 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   have hρ' : 0 < ρ' := lt_min hρ hρ₁
   have hCball : C ∩ ball x ρ' ⊆ Z := by
     rintro y ⟨hyC, hyb⟩
-    have hyU : y ∈ U := hρ₁U (ball_subset_ball (min_le_right _ _) hyb)
+    have hyU : y ∈ U := hρ₁U (_root_.Metric.ball_subset_ball (min_le_right _ _) hyb)
     have h : y ∈ U ∩ C := ⟨hyU, hyC⟩
     rw [← hUeq] at h
     exact h.2
   have hZtgt : Z ∩ ball x ρ' ⊆ e.target := by
     rintro y ⟨-, hyb⟩
     rw [htgt]
-    exact ball_subset_ball (min_le_left _ _) hyb
+    exact _root_.Metric.ball_subset_ball (min_le_left _ _) hyb
   set V : Set E := e.symm '' (Z ∩ ball x ρ') with hVdef
   have hVslice : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (r : ℕ∞ω) d V :=
     (hZ.inter_open isOpen_ball).image e.symm hZtgt

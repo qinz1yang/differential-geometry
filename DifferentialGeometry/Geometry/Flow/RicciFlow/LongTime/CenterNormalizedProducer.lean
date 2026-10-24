@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalBodyTr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,13 +24,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem div_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
+theorem div_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     x / Rc ≤ 2 * x / R := by
   have hRc : 0 < Rc := by linarith
   rw [div_le_div_iff₀ hRc hR]
   nlinarith
 
-theorem ofReal_div_sqrt_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
+theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     ENNReal.ofReal (x / Real.sqrt Rc) ≤ ENNReal.ofReal (2 * x / Real.sqrt R) := by
   have hRc : 0 < Rc := by linarith
   refine ENNReal.ofReal_le_ofReal ?_
@@ -39,14 +40,14 @@ theorem ofReal_div_sqrt_Rc_le_R4B {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hRc) (Real.sqrt_pos.2 hR)]
   nlinarith [Real.sqrt_nonneg R]
 
-theorem ne_top_of_comp_gate_R4B {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
+theorem ne_top_of_comp_gate {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
     (hgate : ds + ENNReal.ofReal v ≤ ENNReal.ofReal w) : dt ≠ ⊤ := by
   have hds : ds ≠ ⊤ := fun h => by
     rw [h, top_add] at hgate
     exact ENNReal.ofReal_ne_top (top_le_iff.mp hgate)
   exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hds, ENNReal.ofReal_ne_top⟩) hcomp
 
-theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbcadC_R4center_Rc {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -64,16 +65,16 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
-    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd_C11PK
+        KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
-          (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory) :
+          (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) :
     ∃ Θ : ℕ → ℝ, ∀ Aseed : ℝ, 1 < Aseed →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -101,7 +102,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                 ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-        (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+        (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       ∀ (t : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y' : ∀ k, ((Kh k).stageAt (t k)).Carrier)
         (hat : ∀ k, aSeed k ≤ t k) (hts : ∀ k, t k ≤ σ k) (Rc : ℕ → ℝ) (Cc B : ℝ),
         0 ≤ Cc → 0 ≤ B → (∀ k, R k / 2 < Rc k) → (∀ k, Rc k < 2 * R k) →
@@ -151,19 +152,19 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
             C * Rc n := by
   classical
-  obtain ⟨a₀, ha₀, hHI0⟩ := exists_initialHI_P6WR F
-  obtain ⟨ΘH, hΘH⟩ := drvResE_records_of_engine_HNS recQ hrecent hanti hδq hfine ha₀ hHI0
+  obtain ⟨a₀, ha₀, hHI0⟩ := exists_initialHI F
+  obtain ⟨ΘH, hΘH⟩ := drvResE_records_of_engine recQ hrecent hanti hδq hfine ha₀ hHI0
     (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1)) (fun n => (n : ℝ) + 1)
     (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => by positivity)
     (fun n => by positivity)
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
-  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_anyPos_eventually_P6DP4C2.{u}
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} (A := (1 : ℝ)) one_pos
+  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_anyPos_eventually.{u}
   refine ⟨fun k => 2 * max 0 (ΘH k), ?_⟩
   intro Aseed hA ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS hΘ seedTrace σ y
     R hsT has L hRpos hRr hL haS hroomT hgate hceil t y' hat hts Rc Cc B hCc hB hRc1 hRc2 hRcr
     hradiiC hclose hcompR hgood'
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
-    (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
+    (F.tower.history (ind n)).rescale (c n) (hc n)
   have hRcpos : ∀ n, 0 < Rc n := fun n => by linarith only [hRc1 n, hRpos n]
   have hR1 : ∀ n, (1 : ℝ) ≤ Rc n := fun n => by
     have hbound := hRcr n
@@ -172,7 +173,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hRlim : Tendsto Rc atTop atTop :=
     tendsto_atTop_mono hRcr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hdivRc : ∀ n (x : ℝ), 0 ≤ x → x / Rc n ≤ 2 * x / R n := fun n x hx =>
-    div_Rc_le_R4B (hRpos n) (hRc1 n) hx
+    div_Rc_le (hRpos n) (hRc1 n) hx
   have hsT' : ∀ n, t n ≤ Tn n := fun n => (hts n).trans (hsT n)
   have hwinR : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
@@ -254,7 +255,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have e : 2 * L' n ^ 2 / R n = 2 * (L' n ^ 2 / R n) := by ring
     exact max_eq_left (by norm_num; linarith only [hn, hdiv, e])
   have hρK : ∀ n, R n ≤ c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ := fun n => by
-    rw [← RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)]
+    rw [← RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)]
     exact hceil n
   have hTΘ : ∀ n, max 0 (ΘH n) ≤ c n * (Tn n : ℝ) / 2 := fun n => by
     have := hΘ n
@@ -291,12 +292,12 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
   let T₀K : ℕ → ℝ := fun n =>
     max 1 (max (max 0 (ΘH n)) (c n * (sh n - L' n / R n)) / c n)
   let recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i ((pp n).rescale_P6N (c n) (hc n)) :=
-    fun n => (F.tower.history (ind n)).recordsKRescale_P6X3 (hc n) (recKHo n)
+      GeometricCutoffRecord (K n).toHistory i ((pp n).rescale (c n) (hc n)) :=
+    fun n => (F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n)
   have hcanK : ∀ n i hi b, ((recK n i hi).static b).hasCanonicalWindow := fun n =>
-    (F.tower.history (ind n)).hcanK_rescale_P6X3 (hc n) (recKHo n) (hcanHo n)
+    (F.tower.history (ind n)).hcanK_rescale (hc n) (recKHo n) (hcanHo n)
   have hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1)
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
+      ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
       ((recK n i hi).static b).neck.scale := fun n i hi b => by
     have h := hscK n i hi b
     simp only [max_self] at h
@@ -308,7 +309,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         have := le_max_left (t n : ℝ) ((Tn n : ℝ) - 1 ^ 2 / 2 + L' n ^ 2 / R n)
         rw [← hshdef] at this
         linarith only [hn, this]
-    filter_upwards [t0K_tail_HNS (T₀ := fun n => max 0 (ΘH n)) (a := fun n => (aSeed n : ℝ))
+    filter_upwards [t0K_tail (T₀ := fun n => max 0 (ΘH n)) (a := fun n => (aSeed n : ℝ))
       hc hRpos hT₀a hone hw hL'lim (2 * T) (mul_pos two_pos hT), hshEv] with n h1 h2
     have h3 := hdivRc n T hT.le
     calc T₀K n ≤ sh n - 2 * T / R n := h1
@@ -332,7 +333,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hQ := hceil n
     have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
     have hRn := hRr n
-    have hm : R n ≤ max ((n : ℝ) + 1) ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ :=
+    have hm : R n ≤ max ((n : ℝ) + 1) ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ :=
       hQ.trans (le_max_right _ _)
     have hn1 : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
     have h3 : ((n : ℝ) + 1) * R n ≤ ((recK n i hi).static b).neck.scale :=
@@ -360,8 +361,8 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrr1.mono fun n hn => by rw [hn]; exact hsm n)
     (hrr1.mono fun n hn => by rw [hn]; exact hclock n) hRrr le_rfl
     (Filter.Eventually.of_forall fun n =>
-      ObservedHistory.hpin_rescaled_of_records_P6HI F recQ ind c hc n)
-    (fun n => (pp n).rescale_P6N (c n) (hc n)) T₀K recK
+      ObservedHistory.hpin_rescaled_of_records F recQ ind c hc n)
+    (fun n => (pp n).rescale (c n) (hc n)) T₀K recK
     (Filter.Eventually.of_forall hcanK)
     (by
       obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε₁
@@ -392,12 +393,12 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
       (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hvol k)
-  have hκR1 := ObservedHistory.hκR_K_DH Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
+  have hκR1 := ObservedHistory.hκR_K Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k))
     (Tf := fun k => Tf / c k) (fun k => hsupK ind c hc k) Tn aSeed haT pT seedTrace
     (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith only [hTn2 k]) hsm hvolW
     hclock (fun _ => by norm_num) (fun k w h1 h2 => hnrS k w h1 h2)
-  have hκRF1 := ObservedHistory.hκRF_K_DH Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
+  have hκRF1 := ObservedHistory.hκRF_K Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k))
     (Tf := fun k => Tf / c k) (fun k => hsupK ind c hc k) Tn aSeed haT pT seedTrace
     (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith only [hTn2 k]) hsm hvolW
@@ -407,23 +408,23 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((K n).time (Fin.last (K n).eventCount)) (K n).horizon,
       ∀ n h, G n h = ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl :=
     ⟨fun n h => ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl, fun _ _ => rfl⟩
-  obtain ⟨hslab0, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply_P6KT hTD le_rfl hanti
+  obtain ⟨hslab0, hderF0⟩ := DifferentialGeometry.RicciFlow.LongTime.hkernelDtT_of_supply hTD le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
   have hTc' : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
     mul_div_cancel_left₀ _ (hc n).ne'
   have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).symm
+      ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
+    (RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q (Tn n : ℝ)).symm
   have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
-        ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
+        ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
         (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ => by
     have h := hslab0 n j₀
     beta_reduce at h
     rwa [hQe n, hTc' n] at h
   have hderF : ∀ n h, (G n h).DerivativeBoundBefore Ctime
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
+      ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
       (min (K n).horizon (Tn n : ℝ)) := fun n hf => by
     have h := hderF0 n hf
     beta_reduce at h
@@ -435,9 +436,9 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 : (1 : ℝ) ≤ T₀K n := le_max_left _ _
     have h2 := (ha₀K n).le
     linarith only [h1, h2]
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
-    fun n i => (recQ (ind n) i).rescale_P6M (c n) (hc n)
-  have hpinchK0 := (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
+  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
+    fun n i => (recQ (ind n) i).rescale (c n) (hc n)
+  have hpinchK0 := (hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
     ha₀K hT₀K1 hHIK).1
   have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
@@ -445,7 +446,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact (K n).toHistory.final_initial h
   have hpinchF : ∀ n h, Perelman.PhiAlmostNonnegative (G n h).flow
       (Ico ((K n).time (Fin.last (K n).eventCount)) (K n).horizon ∩ Ici (T₀K n)) Phi :=
-    fun n h => (hP (fun _ => K n) (fun _ => q.rescale_P6N (c n) (hc n)) (fun _ => hrecF n)
+    fun n h => (hP (fun _ => K n) (fun _ => q.rescale (c n) (hc n)) (fun _ => hrecF n)
       (fun _ => a₀ / c n) (fun _ => T₀K n) (fun _ => ha₀K n) (fun _ => hT₀K1 n)
       (fun _ => hHIK n)).2 (fun _ => (K n).horizon) (fun _ => G n h) (fun _ => hGinit n h) 0
   have h2L : ∀ n, 2 * L' n ≤ max 0 (L n - 2) := fun n => by
@@ -463,7 +464,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     nlinarith only [h4, sq_nonneg (L' n)]
   have hLd : ∀ n, ENNReal.ofReal (L' n / Real.sqrt (Rc n)) ≤
       ENNReal.ofReal ((L n - 2) / Real.sqrt (R n)) := fun n => by
-    refine (ofReal_div_sqrt_Rc_le_R4B (hRpos n) (hRc1 n) (hL'0 n)).trans ?_
+    refine (ofReal_div_sqrt_Rc_le (hRpos n) (hRc1 n) (hL'0 n)).trans ?_
     rcases le_or_gt 0 (L n - 2) with h | h
     · refine ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg _))
       have := h2L n
@@ -513,7 +514,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((seedTrace n).point ((Kh n).activeStage (t n)) ((Kh n).activeStage_mono (hat n))
                 ((Kh n).activeStage_mono (hsT' n))) (y' n) +
           ENNReal.ofReal (2 * (L' n + 1) / Real.sqrt (R n)) :=
-          add_le_add le_rfl (ofReal_div_sqrt_Rc_le_R4B (hRpos n) (hRc1 n)
+          add_le_add le_rfl (ofReal_div_sqrt_Rc_le (hRpos n) (hRc1 n)
             (by linarith only [hL'0 n]))
       _ ≤ (riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -535,9 +536,9 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       _ ≤ _ := hgate n
   have hRa : ∀ n, 1 ≤ Rc n * aSeed n := fun n =>
     one_le_mul_of_one_le_of_one_le (hR1 n) (hone n)
-  exact ObservedHistory.hbcadC_final_of_guarded2T_HFT (Cg := 8)
-    (pF := fun n => q.rescale_P6N (c n) (hc n)) (p := fun n => (pp n).rescale_P6N (c n) (hc n))
-    (Q := fun n => ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
+  exact ObservedHistory.hbcadC_of_guarded2T (Cg := 8)
+    (pF := fun n => q.rescale (c n) (hc n)) (p := fun n => (pp n).rescale (c n) (hc n))
+    (Q := fun n => ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
     (tK := fun n => (Tn n : ℝ)) (Aκ := Aseed + 3) (rX := 1) (G := G)
     hεle hκ hPhi (by norm_num) hG hrecF hHIK hcanK hδK hpacc hpD hpord hscaleK
     (Filter.Eventually.of_forall hbK) hpinchK0 hslabK hpinchF hderF Kh rfl t y' Rc hRcpos hRcr
@@ -545,11 +546,11 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     hradiiC hdistQC hC2 rr hgood hroomAll hdistσ
     ((hκR1.and hrr1).mono fun n hn => by rw [hn.2]; exact hn.1)
     ((hκRF1.and hrr1).mono fun n hn => by rw [hn.2]; exact hn.1) one_pos hsm hclock (fun _ => 0)
-    (fun _ => le_rfl) (fun n => ObservedHistory.hpin_rescaled_of_records_P6HI F recQ ind c hc n)
+    (fun _ => le_rfl) (fun n => ObservedHistory.hpin_rescaled_of_records F recQ ind c hc n)
     hRa (fun _ => 0)
-    (ObservedHistory.hT₀X_zero_A6K aSeed) (ObservedHistory.hOldX_kernel_A6K K _)
+    (ObservedHistory.hT₀X_zero aSeed) (ObservedHistory.hOldX_kernel K _)
 
-theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hbcadC {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (q : CutoffParameters) (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -567,16 +568,16 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
-    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd_C11PK
+        KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
-          (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory) :
+          (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory) :
     ∃ Θ : ℕ → ℝ, ∀ Aseed : ℝ, 1 < Aseed →
     ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
         (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
       ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -605,7 +606,7 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
                 ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
-        (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+        (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
       ∀ (t : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y' : ∀ k, ((Kh k).stageAt (t k)).Carrier)
         (hat : ∀ k, aSeed k ≤ t k) (hts : ∀ k, t k ≤ σ k),
         (∀ k, (σ k : ℝ) - t k ≤ 1 / R k) →
@@ -652,7 +653,7 @@ theorem hbcadC_R4center_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
             C * R n := by
-  obtain ⟨Θ, hΘg⟩ := hbcadC_R4center_Rc_R4B F hεle hC2 q hanti hδq recQ hrecent hfine hTD hsupA
+  obtain ⟨Θ, hΘg⟩ := hbcadC_R4center_Rc F hεle hC2 q hanti hδq recQ hrecent hfine hTD hsupA
   refine ⟨Θ, ?_⟩
   intro Aseed hA ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS hΘ seedTrace σ y
     R hsT has L hRpos hRr hL haS hroomT hradii hgate hceil t y' hat hts hclose hcompR hgood'

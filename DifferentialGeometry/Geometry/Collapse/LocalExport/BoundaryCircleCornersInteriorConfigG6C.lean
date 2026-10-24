@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,20 +32,20 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem mem_slimEnd_of_frontier_piece {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} (hpS : p ∈ frontier Kc.piece) (hpM₁ : p ∉ frontier C.toChain.M₁_BIFc)
     (hpM₂ : p ∈ Kc.M₂) :
-    ∃ (j : Fin Kc.arcCount) (e : Bool), p ∈ Kc.edgeFaceSet_BIFc (Sum.inr (Sum.inr (j, e))) := by
+    ∃ (j : Fin Kc.arcCount) (e : Bool), p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))) := by
   have hSc : IsClosed Kc.piece := by
-    rw [← Kc.closure_interior_piece_BIFc]
+    rw [← Kc.closure_interior_piece]
     exact isClosed_closure
   have hpP : p ∈ Kc.piece := hSc.frontier_subset hpS
   obtain ⟨hpX, ⟨hpK, -⟩⟩ := hpP
@@ -53,21 +53,21 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   obtain ⟨t, ht01, htp⟩ := hj
   by_cases ht0 : t = 0
   · refine ⟨j, false, hpX, ?_⟩
-    change C.toChain.stageMap 2 p = Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc false)
-    simp only [BoundaryCompactSlimChoiceV2.arcEnd_BIFc, Bool.false_eq_true, ↓reduceIte]
+    change C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd false)
+    simp only [CompactSlimChoice.arcEnd, Bool.false_eq_true, ↓reduceIte]
     rw [← htp, ht0]
   by_cases ht1 : t = 1
   · refine ⟨j, true, hpX, ?_⟩
-    change C.toChain.stageMap 2 p = Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc true)
-    simp only [BoundaryCompactSlimChoiceV2.arcEnd_BIFc, ↓reduceIte]
+    change C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd true)
+    simp only [CompactSlimChoice.arcEnd, ↓reduceIte]
     rw [← htp, ht1]
   exfalso
   have htI : t ∈ Ioo (0 : ℝ) 1 :=
     ⟨lt_of_le_of_ne ht01.1 (Ne.symm ht0), lt_of_le_of_ne ht01.2 ht1⟩
   have hyB : C.toChain.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
   obtain ⟨σ, O, h0, hσ, hO, hrσ⟩ : ∃ (σ : EuclideanSpace ℝ (Fin 1) →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-      (O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))),
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      (O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))),
       σ 0 = C.toChain.stageMap 2 p ∧ IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs.base 2 ∩ O := by
     rcases WF.slim_chart _ hyB with h | h
     · obtain ⟨σ, -, O, h0, -, hσ, -, hO, hrσ, -⟩ := h
@@ -84,12 +84,12 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     have : σ 0 ∈ range σ := mem_range_self 0
     rw [hrσ, h0, ← htp] at this
     exact this.2
-  obtain ⟨N, hN, hyN, hNB⟩ := exists_open_nbhd_arc_subset_G6C hs hO hsr
+  obtain ⟨N, hN, hyN, hNB⟩ := exists_open_nbhd_arc_subset hs hO hsr
     (Kc.arc_smooth j).continuousOn (Kc.arc_injOn j) (Kc.arc_subset_base j) htI hyO
   have hpM1 : p ∈ interior C.toChain.M₁_BIFc := by
     rw [← self_sdiff_frontier]
     exact ⟨hpM₂.1, hpM₁⟩
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   have hG : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.M₁_BIFc) :=
     ((Bs.isOpen_source 2 (by decide)).inter (hN.preimage hf₃)).inter isOpen_interior
   have hpG : p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.M₁_BIFc :=
@@ -101,16 +101,16 @@ theorem mem_slimEnd_of_frontier_piece_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     exact ⟨hqX, mem_iUnion.mpr ⟨j, t', ht', hq'⟩, q, ⟨interior_subset hqM, hqX⟩, rfl⟩
   exact hpS.2 (interior_maximal hGS hG hpG)
 
-theorem exists_label_of_mem_frontier_M₂_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem exists_label_of_mem_frontier_M₂ {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs) {p : W.Carrier}
-    (hp : p ∈ frontier Kc.M₂) (hpM : p ∈ Kc.M₂) : ∃ ℓ, p ∈ Kc.edgeFaceSet_BIFc ℓ := by
-  obtain ⟨-, hG2', -⟩ := bcf01_faces_BCF01 Z Kc.slimCut_BIFc
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p : W.Carrier}
+    (hp : p ∈ frontier Kc.M₂) (hpM : p ∈ Kc.M₂) : ∃ ℓ, p ∈ Kc.edgeFaceSet ℓ := by
+  obtain ⟨-, hG2', -⟩ := slimCut_faces Z Kc.slimCut
   have hG2 : frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
       (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := hG2'
-  have hF4c := C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ
+  have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   rw [hG2] at hp
   rcases hp with ⟨hp1, -⟩ | ⟨hp1, hp2⟩
   · rw [hF4c] at hp1
@@ -119,44 +119,44 @@ theorem exists_label_of_mem_frontier_M₂_G6C {Bs : BoundaryGaf02BasesV2 C.toCha
       exact ⟨Sum.inl k, hk⟩
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hp1
       exact ⟨Sum.inr (Sum.inl i), hi⟩
-  · obtain ⟨j, e, h⟩ := C.mem_slimEnd_of_frontier_piece_G6C WF Kc hp1 hp2 hpM
+  · obtain ⟨j, e, h⟩ := C.mem_slimEnd_of_frontier_piece WF Kc hp1 hp2 hpM
     exact ⟨_, h⟩
 
-theorem interiorConfig_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem interiorConfig_localData {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
     (hRP : Kc.edgePiece ∩ Kc.remainder ⊆ Kc.verticalFace) (hPe : IsClosed Kc.edgePiece)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) (hL : circleLabelsAt_G6C Kc y = ∅) :
-    ∃ (U : Set W.Carrier) (O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) (hL : circleLabelsAt Kc y = ∅) :
+    ∃ (U : Set W.Carrier) (O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
       (φ : CircleFaceLabel74 Kc →
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ),
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),
       IsOpen U ∧ Bs.fibre 0 y ⊆ U ∧ IsOpen O ∧ y ∈ O ∧
-      (∀ f ∈ circleLabelsAt_G6C Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
+      (∀ f ∈ circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
       (∀ p ∈ Bs.source 0 ∩ U, p ∈ Kc.remainder ↔
-        ∀ f ∈ circleLabelsAt_G6C Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
-      (∀ f ∈ circleLabelsAt_G6C Kc y, ∀ p ∈ Kc.remainder ∩ U,
+        ∀ f ∈ circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
+      (∀ f ∈ circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
         p ∈ circleFaceSet74 Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
       (∀ p ∈ Bs.fibre 0 y, Surjective fun v : TangentSpace W.model p =>
-        fun f : circleLabelsAt_G6C Kc y =>
+        fun f : circleLabelsAt Kc y =>
           mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p v) := by
-  have hFM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂_G6C hsat hy
-  have hFR : Bs.fibre 0 y ⊆ Kc.remainder := circleFibre_subset_remainder_G6C hsat hy
-  have hdisj := C.fibre_disjoint_faces_of_labels_empty_G6C hFM hL
+  have hFM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂ hsat hy
+  have hFR : Bs.fibre 0 y ⊆ Kc.remainder := circleFibre_subset_remainder hsat hy
+  have hdisj := C.fibre_disjoint_faces_of_labels_empty hFM hL
   have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior Kc.M₂ := by
     intro q hq
     rw [← self_sdiff_frontier]
     refine ⟨hFM hq, fun hqf => ?_⟩
-    obtain ⟨ℓ, hℓ⟩ := C.exists_label_of_mem_frontier_M₂_G6C WF Z hrd hrd4 hrdc hprem hθ Kc hqf
+    obtain ⟨ℓ, hℓ⟩ := C.exists_label_of_mem_frontier_M₂ WF Z hrd hrd4 hrdc hprem hθ Kc hqf
       (hFM hq)
     exact Set.disjoint_left.mp (hdisj (Sum.inl ℓ)) hq hℓ
   have hFP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := fun q hq hqP =>
     Set.disjoint_left.mp (hdisj (Sum.inr ())) hq (hRP ⟨hqP, hFR hq⟩)
-  have hnone : ∀ f, f ∉ circleLabelsAt_G6C Kc y := fun f hf => by
+  have hnone : ∀ f, f ∉ circleLabelsAt Kc y := fun f hf => by
     rw [hL] at hf
     exact Finset.notMem_empty f hf
   refine ⟨interior Kc.M₂ ∩ Kc.edgePieceᶜ, univ, fun _ _ => 0,
@@ -164,7 +164,7 @@ theorem interiorConfig_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     mem_univ y, fun f hf => absurd hf (hnone f), ?_, fun f hf => absurd hf (hnone f), ?_⟩
   · rintro p ⟨-, hpint, hpP⟩
     refine ⟨fun _ f hf => absurd hf (hnone f), fun _ => ?_⟩
-    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_BIF_subset_G6C _ _ hrel)⟩
+    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_BIF_subset _ _ hrel)⟩
   · intro p _ wv
     exact ⟨0, funext fun f => absurd f.2 (hnone f.1)⟩
 

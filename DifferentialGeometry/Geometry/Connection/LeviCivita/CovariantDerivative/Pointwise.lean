@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.VectorField.LieBracket
+import DifferentialGeometry.Geometry.Bundle.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 

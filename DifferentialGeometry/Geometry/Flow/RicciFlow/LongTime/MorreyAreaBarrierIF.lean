@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuityIF
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +23,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (A : ℝ → ℝ)
 
-theorem exists_C1_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀)
+theorem exists_C1_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     (hA_le : ∀ (t : ℝ) (ht : T ≤ t) (v : C(closedDisk, (postStage O t).Carrier)),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v →
       DiskWeakJordanTrace (γ t ht) v → range v ⊆ W t →
@@ -54,7 +55,7 @@ theorem exists_C1_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀)
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt B d t₀ ∧
       B t₀ = A t₀ ∧ (∀ s ∈ V ∩ Ici T, A s ≤ B s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter_DV hG hD hI ht₀I hΦ hΦ₀ hconf hharm
+  refine hu.exists_C1_barrier_of_area_two_parameter hG hD hI ht₀I hΦ hΦ₀ hconf hharm
     (A := A) (S := Ici T) ?_ (by rw [hG₀]; exact hmin) hb
   filter_upwards [hI.mem_nhds ht₀I] with s hs hsT
   obtain ⟨ι, hGι, hγι, hWι⟩ := hι s hs hsT
@@ -79,9 +80,9 @@ theorem exists_C1_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀)
         hA_le s hsT _ hv.smoothUpToBoundary htr hrg
     _ = riemannianDiskArea (G s) _ := by
         rw [hGι]
-        exact SmoothDiskExtension.area_comp_pullbackMetricCross_DV ι (postMetric O s) hw
+        exact SmoothDiskExtension.area_comp_pullbackMetricCross ι (postMetric O s) hw
 
-theorem false_of_morreyAreaS_transport_IF (c : ℝ) (hT : 0 < T + c) (E : Set ℝ)
+theorem false_of_morreyAreaS_transport (c : ℝ) (hT : 0 < T + c) (E : Set ℝ)
     (hE : E.Countable)
     (hL : ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ (s : ℝ) (hs : T ≤ s), t₀ - δ < s → s < t₀ →
@@ -118,7 +119,7 @@ theorem false_of_morreyAreaS_transport_IF (c : ℝ) (hT : 0 < T + c) (E : Set �
       DiskWeakJordanTrace (γ t ht) v → range v ⊆ W t →
       morreyAreaS O W T γ t ≤ riemannianDiskArea (postMetric O t) v :=
     fun t ht _ hv hw hW => morreyAreaS_le O W T γ t ht hv hw hW
-  have hleft := left_comparison_of_transport_IF O W T γ (morreyAreaS O W T γ) hA_le hL
+  have hleft := left_comparison_of_transport O W T γ (morreyAreaS O W T γ) hA_le hL
   have hright : ∀ t ∈ Ici T ∩ E, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ s, t < s → s < t + δ → morreyAreaS O W T γ s ≤
         Real.exp ε * morreyAreaS O W T γ t := by
@@ -127,9 +128,9 @@ theorem false_of_morreyAreaS_transport_IF (c : ℝ) (hT : 0 < T + c) (E : Set �
     refine ⟨δ, hδ, fun s hlo hhi => ?_⟩
     have hs : T ≤ s := le_trans ht₀ hlo.le
     obtain ⟨v, K, φ, hvs, hv, hvW, hvA, hvK, hK, hφ, hW, hγ, hmetric⟩ := hd s hs hlo hhi
-    exact le_mul_of_smoothTransport_IF O W T γ (morreyAreaS O W T γ) ht₀ hs (hA_le s hs)
+    exact le_mul_of_smoothTransport O W T γ (morreyAreaS O W T γ) ht₀ hs (hA_le s hs)
       (Real.exp_pos ε) v hvs hv hvW hvA φ hK hvK hφ hW hγ hmetric
-  exact DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_off_countable_pi_shift_DV
+  exact DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_off_countable_pi_shift
     (morreyAreaS O W T γ) T c E hE hT (fun t _ => morreyAreaS_nonneg O W T γ t)
     hleft hright hbar
 
@@ -141,7 +142,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
   (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
   (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
 
-theorem morreyAreaS_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β : ℝ)
+theorem morreyAreaS_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β : ℝ)
     {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier}
     {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (hD : D.regular ∈ 𝓝 t₀)
@@ -172,9 +173,9 @@ theorem morreyAreaS_barrier_of_window_IF {t₀ : ℝ} (ht₀ : T ≤ t₀) (c β
     ∃ (V : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt B d t₀ ∧
       B t₀ = morreyAreaS O W T γ t₀ ∧ (∀ s ∈ V ∩ Ici T, morreyAreaS O W T γ s ≤ B s) ∧
       d < 3 * morreyAreaS O W T γ t₀ / (4 * (t₀ + c)) - Real.pi :=
-  exists_C1_barrier_of_window_IF O W T γ (morreyAreaS O W T γ) ht₀
+  exists_C1_barrier_of_window O W T γ (morreyAreaS O W T γ) ht₀
     (fun t ht _ hv hw hW => morreyAreaS_le O W T γ t ht hv hw hW) hI ht₀I hG hD hG₀ hΦ hΦ₀
-    hι hu hut huW hconf hharm hmin (lt_pi_shift_bound_of_estimate_DV hest hβ)
+    hι hu hut huW hconf hharm hmin (lt_pi_shift_bound_of_estimate hest hβ)
 
 end Consumer
 

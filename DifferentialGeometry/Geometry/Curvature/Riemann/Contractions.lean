@@ -53,7 +53,7 @@ theorem oneForm_eq_sum_inv_flat
   simpa [tangentFlatLinear_apply, cotangentToDual_apply, map_sum, Finset.sum_mul,
     smul_eq_mul] using hpair
 
-theorem rm13_oneForm_apply_eq_sum_inv_flat
+theorem oneForm_apply_eq_sum_inv_flat
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -274,7 +274,7 @@ private theorem rm04_slot1_trace_eq_neg_ricci
           rw [hTrace p a]
 
 omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
-theorem rm04_trace_first_third_eq_neg_ricci
+theorem trace_first_third_eq_neg_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (gInv : Idx -> Idx -> Real)
@@ -383,7 +383,7 @@ private theorem contracted_slot1_eq_quadratic
           (-A (vec2 (basis a) (basis p))) := by
           refine congrArg Neg.neg ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [rm04_trace_first_third_eq_neg_ricci
+          rw [trace_first_third_eq_neg_ricci
             (I := I) basis Rm04 gInv A hTrace hOutput a p]
     _ =
       ∑ p : Idx,
@@ -620,7 +620,7 @@ theorem metricTrace_rm04RicciContractionAt_eq_neg_inner
           (-A (vec2 (basis k) (basis l))) := by
         refine Finset.sum_congr rfl fun k _ => ?_
         refine Finset.sum_congr rfl fun l _ => ?_
-        rw [rm04_trace_first_third_eq_neg_ricci
+        rw [trace_first_third_eq_neg_ricci
           (I := I) basis Rm04 gInv A hTrace hOutput k l]
     _ =
       -(∑ k : Idx, ∑ l : Idx,
@@ -675,7 +675,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
             Rm13 x
               (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis b)) := by
-            exact rm13_oneForm_apply_eq_sum_inv_flat
+            exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)
               (oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 0)
               (basis k) (basis a) (basis b)
@@ -717,7 +717,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
             Rm13 x
               (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis l)) := by
-            exact rm13_oneForm_apply_eq_sum_inv_flat
+            exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)
               (oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 1)
               (basis k) (basis a) (basis l)

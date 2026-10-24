@@ -10,12 +10,10 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
+theorem extport_exists_adaptedEdgeRimData :
+    Nonempty (AdaptedEdgeRimDataV2 extportPrepared extportSafe) :=
+  exists_adaptedEdgeRimData extportPrepared extportSafe
 
-
-theorem extport_exists_adaptedEdgeRimDataV2_GRIM :
-    Nonempty (AdaptedEdgeRimDataV2 extportPrepared_XPI extportSafe_XPI) :=
-  exists_adaptedEdgeRimDataV2_GRIM extportPrepared_XPI extportSafe_XPI
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

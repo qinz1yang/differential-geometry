@@ -31,7 +31,7 @@ private local instance uniformInjMeasurableE : MeasurableSpace E := borel E
 private local instance uniformInjBorelE : BorelSpace E := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
-theorem ricciBoundedBelow_of_sqrt_normSq_rm04_le (g : SmoothRiemannianMetric I M) {B : ℝ}
+theorem ricciBoundedBelow_of_riemann_norm_le (g : SmoothRiemannianMetric I M) {B : ℝ}
     (hB : 0 ≤ B)
     (hRm : ∀ x : M, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
       (metricRm04At (I := I) (M := M) g x)) ≤ B) :
@@ -112,7 +112,7 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
     intro y
     rw [← metricRm04_apply]
     exact hRm n y
-  have hRic := ricciBoundedBelow_of_sqrt_normSq_rm04_le (I := I) g hB.le hRmAt
+  have hRic := ricciBoundedBelow_of_riemann_norm_le (I := I) g hB.le hRmAt
   have hRicOn : ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I p y < ENNReal.ofReal (D + 1)}
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) := by

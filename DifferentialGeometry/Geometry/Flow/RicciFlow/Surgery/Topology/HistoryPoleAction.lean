@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Abs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Integration.Integral.Comparison
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
@@ -91,22 +94,14 @@ private theorem trace_constant_action_integral_bound_core
     (hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18 / r ^ 2) * s ^ 2) :
     IntervalIntegrable f volume l b ∧
       (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3) := by
-  have hpoly : IntervalIntegrable (fun s : ℝ => (18 / r ^ 2) * s ^ 2) volume l b :=
-    (continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _
-  have hfint : IntervalIntegrable f volume l b := by
-    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hlb]
-    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le hlb).mp hpoly).mono'
-      (hcont.aestronglyMeasurable measurableSet_Ioo)
-      (by filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs; exact hbound s hs)
-  refine ⟨hfint, ?_⟩
-  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hlb hfint hpoly
-    (fun s hs => (le_abs_self (f s)).trans (by simpa only [Real.norm_eq_abs] using hbound s hs))
-  have hpolyval : (∫ s in l..b, (18 / r ^ 2) * s ^ 2) =
-      (6 / r ^ 2) * (b ^ 3 - l ^ 3) := by
-    rw [intervalIntegral.integral_const_mul, integral_pow]
-    norm_num
-    ring
-  rwa [hpolyval] at hle
+  have hbound' : ∀ s ∈ Ioo l b, |f s| ≤ (18 / r ^ 2) * s ^ 2 := by
+    intro s hs
+    simpa only [Real.norm_eq_abs] using hbound s hs
+  have h := _root_.DifferentialGeometry.Analysis.intervalIntegrable_and_integral_le_of_abs_le_mul_sq
+    (f := f) (l := l) (b := b) (C := 18 / r ^ 2) hlb hcont hbound'
+  refine ⟨h.1, h.2.trans_eq ?_⟩
+  congr 1
+  ring
 
 private theorem trace_constant_action_integrable_bound
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}

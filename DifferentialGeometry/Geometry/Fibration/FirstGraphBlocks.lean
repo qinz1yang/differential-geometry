@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
-theorem fderiv_affine_comp_apply_KA6 {G : F' → W} (hG : Differentiable ℝ G) (U : Ep →L[ℝ] F')
+theorem fderiv_affine_comp_apply {G : F' → W} (hG : Differentiable ℝ G) (U : Ep →L[ℝ] F')
     (u₀ : F') (a v : Ep) :
     fderiv ℝ (fun a => G (U a + u₀)) a v = fderiv ℝ G (U a + u₀) (U v) := by
   have hk : HasFDerivAt (fun a => U a + u₀) U a := U.hasFDerivAt.add_const u₀
@@ -34,7 +34,7 @@ theorem fderiv_affine_comp_apply_KA6 {G : F' → W} (hG : Differentiable ℝ G) 
   rw [show (fun a => G (U a + u₀)) = G ∘ fun a => U a + u₀ from rfl, h.fderiv]
   rfl
 
-theorem tg_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
+theorem tg_block_pointwise {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ G y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ G) y‖ ≤ A₂)
     {f : M → W} {Vf : M → F'} {x : M} {R : ℝ} (hR : R ≠ 0)
     (hf : f =ᶠ[𝓝 x] fun y => R • G (Vf y)) (hV : MDifferentiableAt I 𝓘(ℝ, F') Vf x)
@@ -51,17 +51,17 @@ theorem tg_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂
     (hGd (Vf x)).hasFDerivAt.const_smul R
   have hdf : ∀ w, mvfderiv I f x w = R • fderiv ℝ G (Vf x) (mvfderiv I Vf x w) := by
     intro w
-    rw [mvfderiv_apply_congr_KA2 hf w, mvfderiv_comp_hasFDerivAt hV hφ w]
+    rw [mvfderiv_apply_congr hf w, mvfderiv_comp_hasFDerivAt hV hφ w]
     rfl
-  have hc := fun w => comp_c1_pointwise_KA6 hG h1 h2 (Vf x) (U (η x) + u₀) (mvfderiv I Vf x w)
+  have hc := fun w => comp_c1_pointwise hG h1 h2 (Vf x) (U (η x) + u₀) (mvfderiv I Vf x w)
     (U (mvfderiv I η x w)) hval (hder w) (hbd w)
   refine ⟨?_, fun w => ?_⟩
   · rw [hfx, smul_smul, inv_mul_cancel₀ hR, one_smul]
     exact (hc 0).1
-  · rw [hdf w, smul_smul, inv_mul_cancel₀ hR, one_smul, fderiv_affine_comp_apply_KA6 hGd]
+  · rw [hdf w, smul_smul, inv_mul_cancel₀ hR, one_smul, fderiv_affine_comp_apply hGd]
     exact (hc w).2
 
-theorem tg_scaled_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
+theorem tg_scaled_block_pointwise {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ G y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ G) y‖ ≤ A₂)
     {f : M → W} {Vf : M → F'} {σ : M → ℝ} {x : M} {R : ℝ} (hR : R ≠ 0)
     (hf : f =ᶠ[𝓝 x] fun y => (R * σ y) • G (Vf y)) (hV : MDifferentiableAt I 𝓘(ℝ, F') Vf x)
@@ -88,15 +88,15 @@ theorem tg_scaled_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A�
     fun w => mvfderiv_comp_hasFDerivAt hV (hGd (Vf x)).hasFDerivAt w
   have hdRσ : ∀ w, mvfderiv I (fun y => R * σ y) x w = R * mvfderiv I σ x w := by
     intro w
-    rw [mvfderiv_mul_apply_KA2 mdifferentiableAt_const hσ, mvfderiv_const]
+    rw [mvfderiv_mul_apply mdifferentiableAt_const hσ, mvfderiv_const]
     simp
   have hdf : ∀ w, mvfderiv I f x w =
       (R * σ x) • fderiv ℝ G (Vf x) (mvfderiv I Vf x w) +
         (R * mvfderiv I σ x w) • G (Vf x) := by
     intro w
-    rw [mvfderiv_apply_congr_KA2 hf w, mvfderiv_fun_smul hRσ hGV]
+    rw [mvfderiv_apply_congr hf w, mvfderiv_fun_smul hRσ hGV]
     rw [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, hdGV, hdRσ]
-  have hc := fun w => comp_c1_pointwise_KA6 hG h1 h2 (Vf x) (U (η x) + u₀) (mvfderiv I Vf x w)
+  have hc := fun w => comp_c1_pointwise hG h1 h2 (Vf x) (U (η x) + u₀) (mvfderiv I Vf x w)
     (U (mvfderiv I η x w)) hval (hder w) (hbd w)
   refine ⟨?_, fun w => ?_⟩
   · rw [hfx, smul_smul, ← mul_assoc, inv_mul_cancel₀ hR, one_mul]
@@ -108,7 +108,7 @@ theorem tg_scaled_block_pointwise_KA6 {G : F' → W} (hG : ContDiff ℝ 2 G) {A�
     refine (norm_add_le _ _).trans (add_le_add ?_ (hc 0).1)
     rw [norm_smul, Real.norm_eq_abs]
     exact mul_le_mul hσ0 hGm (norm_nonneg _) hs₀
-  · rw [hdf w, fderiv_affine_comp_apply_KA6 hGd, smul_add, smul_smul, smul_smul, ← mul_assoc,
+  · rw [hdf w, fderiv_affine_comp_apply hGd, smul_add, smul_smul, smul_smul, ← mul_assoc,
       ← mul_assoc, inv_mul_cancel₀ hR, one_mul, one_mul]
     set D₁ := fderiv ℝ G (Vf x) (mvfderiv I Vf x w) with hD₁
     set D₂ := fderiv ℝ G (U (η x) + u₀) (U (mvfderiv I η x w)) with hD₂
@@ -146,21 +146,21 @@ end Generic
 
 section Bump
 
-theorem fderiv_circleBump_eq_zero_KA6 {v : ℝ²} (hv : ‖v‖ ≤ 8) :
-    fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v = 0 := by
-  have hcont : Continuous (fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ)) :=
-    (circleCutoffBump_LC87.contDiff (n := 1)).continuous_fderiv (by simp)
-  have hclosed : IsClosed {v : ℝ² | fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v = 0} :=
+theorem fderiv_circleBump_eq_zero {v : ℝ²} (hv : ‖v‖ ≤ 8) :
+    fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v = 0 := by
+  have hcont : Continuous (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
+    (circleCutoffBump.contDiff (n := 1)).continuous_fderiv (by simp)
+  have hclosed : IsClosed {v : ℝ² | fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v = 0} :=
     isClosed_eq hcont continuous_const
-  have hball : ball (0 : ℝ²) 8 ⊆ {v : ℝ² | fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v = 0} := by
+  have hball : ball (0 : ℝ²) 8 ⊆ {v : ℝ² | fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v = 0} := by
     intro y hy
-    have hev : (circleCutoffBump_LC87 : ℝ² → ℝ) =ᶠ[𝓝 y] fun _ => 1 := by
+    have hev : (circleCutoffBump : ℝ² → ℝ) =ᶠ[𝓝 y] fun _ => 1 := by
       filter_upwards [isOpen_ball.mem_nhds hy] with z hz
-      exact circleCutoffBump_LC87.one_of_mem_closedBall (ball_subset_closedBall hz)
-    change fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) y = 0
+      exact circleCutoffBump.one_of_mem_closedBall (ball_subset_closedBall hz)
+    change fderiv ℝ (circleCutoffBump : ℝ² → ℝ) y = 0
     rw [hev.fderiv_eq, fderiv_const_apply]
   have hcl : closedBall (0 : ℝ²) 8 ⊆
-      {v : ℝ² | fderiv ℝ (circleCutoffBump_LC87 : ℝ² → ℝ) v = 0} := by
+      {v : ℝ² | fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v = 0} := by
     rw [← closure_ball (0 : ℝ²) (by norm_num : (8 : ℝ) ≠ 0)]
     exact closure_minimal hball hclosed
   exact hcl (mem_closedBall_zero_iff.mpr hv)
@@ -171,7 +171,7 @@ section Sum
 
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
 
-theorem norm_le_of_active_blocks_KA6 (v : PiLp 2 V) (s : Finset κ) {b : ℝ} (hb : 0 ≤ b)
+theorem norm_le_of_active_blocks (v : PiLp 2 V) (s : Finset κ) {b : ℝ} (hb : 0 ≤ b)
     (hs : ∀ t ∈ s, ‖v t‖ ≤ b) (hz : ∀ t, t ∉ s → v t = 0) :
     ‖v‖ ≤ Real.sqrt (s.card : ℝ) * b := by
   classical

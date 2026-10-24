@@ -118,7 +118,7 @@ theorem plugComponentCapChart_openUnit_image (i : Fin 2) :
         {x : ClosedCell 3 | ‖x.val‖ < 1} := by
   rw [E.plugComponentCapChart_image h hlin d hs hI heq hc hn hρ hρ1 havρ i]
   · exact boundedPlugCapBallChart_openUnit_image _ _ _ _ _ _ _ _ _ _ _
-  · exact Metric.ball_subset_ball (by norm_num)
+  · exact _root_.Metric.ball_subset_ball (by norm_num)
 
 theorem plugComponentCapChart_boundary (i : Fin 2) (z : ClosureSphere.{u}) :
     (E.plugComponentCapChart h hlin d hs hI heq hc hn hρ hρ1 havρ i z.down.val).val =

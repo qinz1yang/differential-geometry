@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-theorem vol_ball_ge_of_nonround_witness_wide_C11V {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P.Metric}
     {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
@@ -93,7 +94,7 @@ theorem vol_ball_ge_of_nonround_witness_wide_C11V {P : OrientedThreeStage.{u}} {
         mul_le_mul' le_rfl hvolR
     _ ≤ riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := hmain
 
-theorem vol_ball_ge_of_nonround_witness_C11V {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem vol_ball_ge_of_nonround_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
     {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
@@ -107,18 +108,18 @@ theorem vol_ball_ge_of_nonround_witness_C11V {P : OrientedThreeStage.{u}} {g : P
     have h := W.radius_lower.trans W.radius_upper
     rw [← one_div, div_le_div_iff_of_pos_right hsQ] at h
     exact h
-  refine vol_ball_ge_of_nonround_witness_wide_C11V W hnr hK hRic hρ (hρQ.trans ?_)
+  refine vol_ball_ge_of_nonround_witness_wide W hnr hK hRic hρ (hρQ.trans ?_)
   rw [inv_eq_one_div]
   exact div_le_div_of_nonneg_right (by linarith) hsQ.le
 
-theorem not_requiresVolume_of_round_C11V {M : Type u} [TopologicalSpace M]
+theorem not_requiresVolume_of_round {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {g : SmoothRiemannianMetric ThreeModel M} {eps C : ℝ} {x : M} {U : Set M}
     (whole : U = connectedComponent x) (data : SpatialRoundComponent g eps x U) :
     ¬ (SpatialCanonicalAlternative.round (C := C) whole data).requiresVolume :=
   id
 
-theorem exists_kappa_ballVolume_of_nonround_witness_C11V {P : OrientedThreeStage.{u}}
+theorem exists_kappa_ballVolume_of_nonround_witness {P : OrientedThreeStage.{u}}
     {g : P.Metric} {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
@@ -134,6 +135,6 @@ theorem exists_kappa_ballVolume_of_nonround_witness_C11V {P : OrientedThreeStage
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
   refine ⟨Real.exp (-(4 * C1 * Real.sqrt K)) / (64 * C1 ^ 3 * C2), by positivity, ?_⟩
   intro ρ hρ hρQ
-  exact vol_ball_ge_of_nonround_witness_C11V W hnr hK hRic hρ hρQ
+  exact vol_ball_ge_of_nonround_witness W hnr hK hRic hρ hρQ
 
 end DifferentialGeometry.RicciFlow.LongTime

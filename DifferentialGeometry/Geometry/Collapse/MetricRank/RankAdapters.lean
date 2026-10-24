@@ -8,7 +8,7 @@ universe u v
 
 variable {M : Type u} [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
 
-theorem scaledSplittingRank_eq_one_SMR
+theorem scaledSplittingRank_eq_one
     (h1 : @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 1 (β 1))
     (not_two : ¬ @HasEuclideanSplitting.{u, v} M
       (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2))
@@ -20,7 +20,7 @@ theorem scaledSplittingRank_eq_one_SMR
   · exact not_two
   · exact not_three
 
-theorem scaledSplittingRank_le_one_SMR
+theorem scaledSplittingRank_le_one
     (not_two : ¬ @HasEuclideanSplitting.{u, v} M
       (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2))
     (not_three : ¬ @HasEuclideanSplitting.{u, v} M
@@ -39,7 +39,7 @@ theorem scaledSplittingRank_le_one_SMR
     rw [h3] at hs
     exact not_three hs
 
-theorem scaledSplittingRank_eq_two_SMR
+theorem scaledSplittingRank_eq_two
     (h2 : @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2))
     (not_three : ¬ @HasEuclideanSplitting.{u, v} M
       (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 3 (β 3)) :
@@ -48,7 +48,7 @@ theorem scaledSplittingRank_eq_two_SMR
   obtain rfl : j = 3 := by omega
   exact not_three
 
-theorem scaledSplittingRank_le_two_SMR
+theorem scaledSplittingRank_le_two
     (not_three : ¬ @HasEuclideanSplitting.{u, v} M
       (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 3 (β 3)) :
     scaledSplittingRank.{u, v} ρ hρ β p ≤ 2 := by

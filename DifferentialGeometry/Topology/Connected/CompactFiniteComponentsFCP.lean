@@ -14,13 +14,13 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem finite_connectedComponents_of_isOpen_connectedComponent_FCP [CompactSpace X]
+theorem finite_connectedComponents_of_isOpen_connectedComponent [CompactSpace X]
     (h : ∀ x : X, IsOpen (connectedComponent x)) : Finite (ConnectedComponents X) := by
   have : DiscreteTopology (ConnectedComponents X) :=
     ConnectedComponents.discreteTopology_iff.mpr h
   exact finite_of_compact_of_discrete
 
-theorem isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP {s : Set X}
+theorem isOpen_connectedComponent_subtype_of_mem_nhdsWithin {s : Set X}
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) (x : s) :
     IsOpen (connectedComponent x) := by
   rw [isOpen_iff_mem_nhds]
@@ -30,24 +30,24 @@ theorem isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP {s : Set X}
   have hy' : connectedComponent y ∈ 𝓝 y := mem_nhds_subtype_iff_nhdsWithin.mpr hmem
   rwa [connectedComponent_eq hy]
 
-theorem finite_connectedComponents_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
+theorem finite_connectedComponents_of_isCompact {s : Set X} (hs : IsCompact s)
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) : Finite (ConnectedComponents s) := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
-  exact finite_connectedComponents_of_isOpen_connectedComponent_FCP
-    (isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP h)
+  exact finite_connectedComponents_of_isOpen_connectedComponent
+    (isOpen_connectedComponent_subtype_of_mem_nhdsWithin h)
 
-theorem finite_connectedComponents_of_isCompact_locallyConnected_FCP {s : Set X}
+theorem finite_connectedComponents_of_isCompact_locallyConnected {s : Set X}
     (hs : IsCompact s) [LocallyConnectedSpace s] : Finite (ConnectedComponents s) := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
   infer_instance
 
-theorem exists_finite_components_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
+theorem exists_finite_components_of_isCompact {s : Set X} (hs : IsCompact s)
     (h : ∀ x ∈ s, connectedComponentIn s x ∈ 𝓝[s] x) :
     ∃ (m : ℕ) (B : Fin m → Set X), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
       (∀ i, B i ⊆ s) ∧ (∀ i, IsClopen (Subtype.val ⁻¹' B i : Set s)) ∧
       (∀ i, ∀ x ∈ B i, connectedComponentIn s x = B i) ∧
       Pairwise (Disjoint on B) ∧ s = ⋃ i, B i := by
-  have hfin := finite_connectedComponents_of_isCompact_FCP hs h
+  have hfin := finite_connectedComponents_of_isCompact hs h
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
   obtain ⟨m, ⟨e⟩⟩ := Finite.exists_equiv_fin (ConnectedComponents s)
   let rep : ConnectedComponents s → s := fun c =>
@@ -66,7 +66,7 @@ theorem exists_finite_components_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
   have hcl : ∀ i, IsClopen (Subtype.val ⁻¹' B i : Set s) := fun i => by
     rw [hpre i]
     exact ⟨isClosed_connectedComponent,
-      isOpen_connectedComponent_subtype_of_mem_nhdsWithin_FCP h _⟩
+      isOpen_connectedComponent_subtype_of_mem_nhdsWithin h _⟩
   have hmax : ∀ i, ∀ x ∈ B i, connectedComponentIn s x = B i := fun i x hx =>
     (connectedComponentIn_eq hx).symm
   refine ⟨m, B, fun i => ?_, fun i => ?_, hBs, hcl, hmax, ?_, ?_⟩
@@ -96,18 +96,18 @@ theorem exists_finite_components_of_isCompact_FCP {s : Set X} (hs : IsCompact s)
       exact ⟨⟨x, hx⟩, mem_connectedComponent, rfl⟩
     · exact iUnion_subset hBs
 
-theorem exists_finite_components_of_isCompact_locallyConnected_FCP {s : Set X}
+theorem exists_finite_components_of_isCompact_locallyConnected {s : Set X}
     (hs : IsCompact s) [LocallyConnectedSpace s] :
     ∃ (m : ℕ) (B : Fin m → Set X), (∀ i, IsCompact (B i)) ∧ (∀ i, IsConnected (B i)) ∧
       (∀ i, B i ⊆ s) ∧ (∀ i, IsClopen (Subtype.val ⁻¹' B i : Set s)) ∧
       (∀ i, ∀ x ∈ B i, connectedComponentIn s x = B i) ∧
       Pairwise (Disjoint on B) ∧ s = ⋃ i, B i :=
-  exists_finite_components_of_isCompact_FCP hs fun x hx => by
+  exists_finite_components_of_isCompact hs fun x hx => by
     rw [connectedComponentIn_eq_image hx]
     exact mem_nhds_subtype_iff_nhdsWithin.mp
       ((isOpen_connectedComponent (x := (⟨x, hx⟩ : s))).mem_nhds mem_connectedComponent)
 
-theorem locallyConnectedSpace_of_forall_exists_preconnected_FCP {s : Set X}
+theorem locallyConnectedSpace_of_forall_exists_preconnected {s : Set X}
     (h : ∀ x ∈ s, ∀ U ∈ 𝓝 x, ∃ V : Set X, V ∈ 𝓝[s] x ∧ IsPreconnected V ∧ V ⊆ s ∩ U) :
     LocallyConnectedSpace s := by
   rw [locallyConnectedSpace_iff_connected_subsets]
@@ -122,7 +122,7 @@ theorem locallyConnectedSpace_of_forall_exists_preconnected_FCP {s : Set X}
   rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, himg]
   exact hVc
 
-theorem finite_connectedComponents_of_image_FCP [T2Space Y] {s : Set X} (hs : IsCompact s)
+theorem finite_connectedComponents_of_image [T2Space Y] {s : Set X} (hs : IsCompact s)
     {f : X → Y} (hf : ContinuousOn f s) (hfib : ∀ y ∈ f '' s, IsConnected (s ∩ f ⁻¹' {y}))
     (himg : Finite (ConnectedComponents (f '' s))) : Finite (ConnectedComponents s) := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
@@ -148,7 +148,7 @@ theorem finite_connectedComponents_of_image_FCP [T2Space Y] {s : Set X} (hs : Is
       Topology.IsInducing.subtypeVal.isPreconnected_image.mp h1.isPreconnected⟩
   exact Finite.of_injective _ (hco.connectedComponentsMap_bijective hfibg).1
 
-theorem finite_connectedComponents_image_of_finite_FCP {s : Set X} {f : X → Y}
+theorem finite_connectedComponents_image_of_finite {s : Set X} {f : X → Y}
     (hf : ContinuousOn f s) (hs : Finite (ConnectedComponents s)) :
     Finite (ConnectedComponents (f '' s)) := by
   let g : s → f '' s := fun x => ⟨f x, x.1, x.2, rfl⟩
@@ -159,12 +159,12 @@ theorem finite_connectedComponents_image_of_finite_FCP {s : Set X} {f : X → Y}
     exact ⟨⟨x, hx⟩, rfl⟩
   exact Finite.of_surjective _ (Continuous.connectedComponentsMap_surjective hg hgs)
 
-theorem locallyConnectedSpace_of_convex_charts_FCP {E : Type*} [NormedAddCommGroup E]
+theorem locallyConnectedSpace_of_convex_charts {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X}
     (h : ∀ p ∈ s, ∃ e : OpenPartialHomeomorph X E, p ∈ e.source ∧
       ∃ K : Set E, Convex ℝ K ∧ e '' (s ∩ e.source) = K ∩ e.target) :
     LocallyConnectedSpace s := by
-  refine locallyConnectedSpace_of_forall_exists_preconnected_FCP fun x hx U hU => ?_
+  refine locallyConnectedSpace_of_forall_exists_preconnected fun x hx U hU => ?_
   obtain ⟨e, hxe, K, hK, hKe⟩ := h x hx
   have hex : e x ∈ K ∩ e.target := hKe ▸ ⟨x, ⟨hx, hxe⟩, rfl⟩
   have hU' : U ∩ e.source ∈ 𝓝 x := inter_mem hU (e.open_source.mem_nhds hxe)
@@ -203,7 +203,7 @@ theorem locallyConnectedSpace_of_convex_charts_FCP {E : Type*} [NormedAddCommGro
   · rintro _ ⟨z, hz, rfl⟩
     exact ⟨hVs z hz, (hbU z hz.2).1⟩
 
-theorem exists_finite_components_of_convex_charts_FCP {E : Type*} [NormedAddCommGroup E]
+theorem exists_finite_components_of_convex_charts {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set X} (hs : IsCompact s)
     (h : ∀ p ∈ s, ∃ e : OpenPartialHomeomorph X E, p ∈ e.source ∧
       ∃ K : Set E, Convex ℝ K ∧ e '' (s ∩ e.source) = K ∩ e.target) :
@@ -211,7 +211,7 @@ theorem exists_finite_components_of_convex_charts_FCP {E : Type*} [NormedAddComm
       (∀ i, B i ⊆ s) ∧ (∀ i, IsClopen (Subtype.val ⁻¹' B i : Set s)) ∧
       (∀ i, ∀ x ∈ B i, connectedComponentIn s x = B i) ∧
       Pairwise (Disjoint on B) ∧ s = ⋃ i, B i :=
-  haveI := locallyConnectedSpace_of_convex_charts_FCP h
-  exists_finite_components_of_isCompact_locallyConnected_FCP hs
+  haveI := locallyConnectedSpace_of_convex_charts h
+  exists_finite_components_of_isCompact_locallyConnected hs
 
 end DifferentialGeometry.Topology

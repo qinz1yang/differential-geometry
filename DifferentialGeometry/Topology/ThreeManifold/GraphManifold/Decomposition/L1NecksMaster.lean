@@ -135,7 +135,6 @@ theorem exists_hasDerivAt_endCoord_comp_master {σ : ℝ → ℝ} (hσ : ContDif
   · exact ⟨deriv σ s, hs, hd⟩
   · exact ⟨-deriv σ s, neg_ne_zero.mpr hs, hd.const_sub 1⟩
 
-
 theorem isLocalDiffeomorphAt_handleProfile_master
     (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) {P σ : ℝ → ℝ}
     (hP : ContDiff ℝ ∞ P) (hPpos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P s)
@@ -367,8 +366,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞
       (masterMap (C.rimChart k b) (C.handle k) b Bh G A P σ f) q := by
   by_cases hz : 59 / 64 < ‖q.1‖
-  ·
-    have hq0 : q.1 ≠ 0 := by
+  · have hq0 : q.1 ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
       norm_num at hz
@@ -383,8 +381,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
     exact masterMap_of_lt _ _ _ _ _ _ _ _ _ hq'
   · have hz' : ‖q.1‖ ≤ 59 / 64 := not_lt.mp hz
     by_cases hs : 0 < q.2
-    ·
-      have hσs : σ q.2 ∈ Ioo (0 : ℝ) 1 := by
+    · have hσs : σ q.2 ∈ Ioo (0 : ℝ) 1 := by
         refine ⟨?_, hσ1 q.2 ⟨hs.le, hqa⟩⟩
         have := strictMonoOn_Ico_master hσ hσd (⟨le_rfl, by linarith⟩ : (0 : ℝ) ∈ Ico 0 a)
           ⟨hs.le, hqa⟩ hs
@@ -408,8 +405,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
       · exact diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono hq'.1.le)
       · exact congrArg Subtype.val (projIcc_of_mem zero_le_one
           (endCoord_mem_Icc_master b hσs'.1 hσs'.2.le))
-    ·
-      have hq : q ∈ collarDomain η :=
+    · have hq : q ∈ collarDomain η :=
         ⟨by linarith, abs_lt.mpr ⟨hqη, by linarith [not_lt.mp hs]⟩⟩
       refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (isLocalDiffeomorphAt_ballForm_master Bh hG hGsrc hGd hq)

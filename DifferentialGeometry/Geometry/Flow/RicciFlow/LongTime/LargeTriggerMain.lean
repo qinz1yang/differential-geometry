@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ballVolume_mono_S21 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -29,7 +30,7 @@ theorem ballVolume_mono_S21 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   intro q hq
   exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)
 
-theorem LateCutFamily.thin_collapse_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.thin_collapse {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
@@ -48,7 +49,7 @@ theorem LateCutFamily.thin_collapse_S21 {P : OrientedThreeStage.{u}} {g : P.Metr
     · exact hall p
     · exact hbv p (by simpa [boundaryBufferDistance] using hD)
 
-theorem trigger_numeric_S21 {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw'pos : 0 < w')
+theorem trigger_numeric {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw'pos : 0 < w')
     (hw₁ : w₁ = v * a ^ 3 / 125) (hw'₁ : w' ≤ w₁ / 2) (hρ : 0 < ρ) (hρ5 : ρ ≤ 5)
     (hchain : v * a ^ 3 ≤ w' * ρ ^ 3) : False := by
   have hρ3 : ρ ^ 3 ≤ 5 ^ 3 := pow_le_pow_left₀ hρ.le hρ5 3
@@ -63,7 +64,7 @@ theorem trigger_numeric_S21 {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw
   have : 0 < v * a ^ 3 := by positivity
   linarith
 
-theorem LateCutFamily.trigger_false_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
@@ -80,7 +81,7 @@ theorem LateCutFamily.trigger_false_S21 {P : OrientedThreeStage.{u}} {g : P.Metr
     (hR5 : curvatureRadius (slices j).normalizedMetric
       (cutPieceMap (L.decomposition j c) i p).val ≤ ENNReal.ofReal 5) : False := by
   have hRp : curvatureRadius (L.metric j c i) p ≤ ENNReal.ofReal 5 := by
-    rw [← LateCutFamily.cutPiece_normalized_radius_S21 L j c i p hRD]
+    rw [← LongTime.LateCutFamily.cutPiece_normalized_radius L j c i p hRD]
     exact hR5
   have hfin : curvatureRadius (L.metric j c i) p ≠ ⊤ := L.finite_scales j c i hthin p
   obtain ⟨ρ, hρeq⟩ : ∃ ρ : ℝ, curvatureRadius (L.metric j c i) p = ENNReal.ofReal ρ :=
@@ -101,23 +102,23 @@ theorem LateCutFamily.trigger_false_S21 {P : OrientedThreeStage.{u}} {g : P.Metr
   have hraD : ENNReal.ofReal a <
       distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p :=
     lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (hab.trans hbr)) (hrR.trans hRD)
-  obtain ⟨-, hva, -⟩ := LateCutFamily.cutPiece_normalized_transfer_hd_S21 L j c i p a ha hraD
+  obtain ⟨-, hva, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L j c i p a ha hraD
   have hlow : ENNReal.ofReal (v * a ^ 3) ≤ ballVolume (L.metric j c i) p a := by
     rw [hva]; exact hseedvol
-  have hmono := ballVolume_mono_S21 (L.metric j c i) p harρ
+  have hmono := ballVolume_mono (L.metric j c i) p harρ
   have hchain := hlow.trans (hmono.trans hupper)
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at hchain
-  exact trigger_numeric_S21 hv ha hw'pos hw₁ hw'₁ hρpos hρ5 hchain
+  exact trigger_numeric hv ha hw'pos hw₁ hw'₁ hρpos hρ5 hchain
 
-theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (H : AnalyticSurgeryProfile F δ) (hneg : EventuallyNegativeScalar_S13 F)
+    (H : AnalyticSurgeryProfile F δ) (hneg : EventuallyNegativeScalar F)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
-    (hLTF03 : ∀ (S : LatePointSequence_S13 F) (a v Lr : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 H hdec hneg S a v Lr) :
+    (hLTF03 : ∀ (S : LatePointSequence F) (a v Lr : ℝ),
+      SeedHyperbolicOnFixedBallsSeq H hdec hneg S a v Lr) :
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
         ∀ p : ((L.decomposition j c).component i).Carrier,
@@ -126,7 +127,7 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
           ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
             ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b := by
   intro w hw hwω b hb
-  obtain ⟨c0, hc0, hseed⟩ := seed_scale_down_S21.{u}
+  obtain ⟨c0, hc0, hseed⟩ := seed_scale_down.{u}
   set a : ℝ := min b 1 with ha
   have hapos : 0 < a := lt_min hb one_pos
   have hab : a ≤ b := min_le_left _ _
@@ -141,7 +142,7 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
     lt_of_le_of_lt (min_le_right _ _) (by linarith)
   have hw'₁ : w' ≤ w₁ / 2 := min_le_left _ _
   obtain ⟨N1, hN1⟩ := L.alternatives w' hw'pos hw'ω
-  obtain ⟨N2, hN2⟩ := LateCutFamily.eventually_interior_scale_core_T2 L (collarNegativePlane_S16 K)
+  obtain ⟨N2, hN2⟩ := LongTime.LateCutFamily.interior_scale_core L (collarNegativePlane K)
   by_contra hno
   push Not at hno
   have hno' : ∀ ℓ : ℕ, ∃ j, max (max N1 N2) ℓ ≤ j ∧ ∃ c i, L.thin j c i ∧
@@ -164,17 +165,17 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
       distanceToBoundary ((L.decomposition (J ℓ) (c ℓ)).component (i ℓ))
         (L.metric (J ℓ) (c ℓ) (i ℓ)) (p ℓ) :=
     fun ℓ => (hrR ℓ).trans (hcore ℓ).2.1
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := fun ℓ => slices (J ℓ)
       times_tendsto := by
         refine tendsto_atTop_mono (fun ℓ => ?_) tendsto_natCast_atTop_atTop
         exact ((Nat.cast_le.mpr (hℓJ ℓ)).trans (htimes (J ℓ)).le)
       point := x }
-  have hS : ∀ ℓ, HasNormalizedSeed_S13 (S.slices ℓ) (S.point ℓ) a v := by
+  have hS : ∀ ℓ, HasNormalizedSeed (S.slices ℓ) (S.point ℓ) a v := by
     intro ℓ
-    obtain ⟨h1, -, -⟩ := LateCutFamily.cutPiece_normalized_transfer_hd_S21 L (J ℓ) (c ℓ) (i ℓ)
+    obtain ⟨h1, -, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L (J ℓ) (c ℓ) (i ℓ)
       (p ℓ) (r ℓ) (hr ℓ) (hrD ℓ)
-    obtain ⟨h2, h3, -⟩ := LateCutFamily.cutPiece_normalized_transfer_hd_S21 L (J ℓ) (c ℓ) (i ℓ)
+    obtain ⟨h2, h3, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L (J ℓ) (c ℓ) (i ℓ)
       (p ℓ) (r ℓ) (hr ℓ) (hrD ℓ)
     have hsec := h1 (hrR ℓ)
     have hvolr : ENNReal.ofReal (w * r ℓ ^ 3) ≤
@@ -187,12 +188,12 @@ theorem LateCutFamily.hT3_of_LTF03_S21 {P : OrientedThreeStage.{u}} {g : P.Metri
   have hxin : x ℓ ∈ riemannianBallOf (S.slices ℓ).normalizedMetric (S.point ℓ) 1 := by
     change riemannianEDistOf _ (x ℓ) (x ℓ) < ENNReal.ofReal 1
     rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr one_pos
-  have hdefect : NormalizedRicciDefect_S13 (S.slices ℓ) (S.point ℓ) < 1 / 4 := hℓ _ hxin
+  have hdefect : NormalizedRicciDefect (S.slices ℓ) (S.point ℓ) < 1 / 4 := hℓ _ hxin
   have hR5 : curvatureRadius (slices (J ℓ)).normalizedMetric (x ℓ) ≤ ENNReal.ofReal 5 :=
-    curvatureRadius_le_five_of_defect_S21 _ _ hdefect
+    curvatureRadius_le_five_of_defect _ _ hdefect
   obtain ⟨A⟩ := hN1 (J ℓ) (hN1' ℓ) (c ℓ)
-  have hcol := LateCutFamily.thin_collapse_S21 L (J ℓ) (c ℓ) (i ℓ) w' A (hthin ℓ) (p ℓ) (hD ℓ)
-  exact LateCutFamily.trigger_false_S21 L (J ℓ) (c ℓ) (i ℓ) (hthin ℓ) (p ℓ) hvpos hapos hab
+  have hcol := LongTime.LateCutFamily.thin_collapse L (J ℓ) (c ℓ) (i ℓ) w' A (hthin ℓ) (p ℓ) (hD ℓ)
+  exact LongTime.LateCutFamily.trigger_false L (J ℓ) (c ℓ) (i ℓ) (hthin ℓ) (p ℓ) hvpos hapos hab
     (hbr ℓ) hw'pos hw₁ hw'₁ (hrR ℓ) (hcore ℓ).2.1 hcol (hS ℓ).2 hR5
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -39,29 +39,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-def zspDefiner_ZSP35 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def zspDefiner (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : X → ℝ :=
-  fun z => zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-    zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-      (zspQCLM_ZSP35 L Z k (f z) + 2 / 5 -
+  fun z => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
+    zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+      (zspQCLM L Z k (f z) + 2 / 5 -
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
 
-theorem zspDefiner_sub_eq_ZSP35
+theorem zspDefiner_sub_eq
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {z : X}
     (h1 : 39 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
     (h2 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100)
     (hv : (f z (.inr (.inr (.inr (.inl k))))).snd ≠ 0) :
-    zspDefiner_ZSP35 L Z k f z - 2 / 5 =
+    zspDefiner L Z k f z - 2 / 5 =
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
           (f z (.inr (.inr (.inr (.inl k))))).snd *
         (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (f z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  rw [zspDefiner_ZSP35, zspPsi_eq_self_ZSP35 (by linarith only [h1]) (by linarith only [h2]),
-    zspChi_eq_one_ZSP35 (by linarith only [h1]) (by linarith only [h2]), zspQCLM_apply_ZSP35]
+  rw [zspDefiner, zspPsi_eq_self (by linarith only [h1]) (by linarith only [h2]),
+    zspChi_eq_one (by linarith only [h1]) (by linarith only [h2]), zspQCLM_apply]
   exact zspRatio_value_ZSP35 _ _ _ _ (ne_of_gt hR) hv
 
 end Kernel
@@ -127,7 +127,7 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
     obtain ⟨h1, h2⟩ := abs_lt.mp (hface z ((hGeq z).mp hz))
     exact ⟨by linarith only [h1], by linarith only [h2]⟩
   obtain ⟨F, N, hNo, hZN, hNO, hFs, hFr, hFle, hF0, hFreg⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_ratioCompatible_global_definer_ZSP35
+    DifferentialGeometry.Topology.Manifold.exists_ratioCompatible_global_definer
       hG (zspRatio_shift_regular_ZSP35 H (2 / 5) hH hreg) hO hzero (r := r)
       (a := fun z => R⁻¹ * v z)
       (contMDiff_const.mul hv).contMDiffOn
@@ -143,12 +143,12 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
     ext z
     exact hGeq z
 
-theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem Gaf02ChainE.global_ratio
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
     ∃ (F : X → ℝ) (N : Set X), IsOpen N ∧
-      zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ⊆ N ∧
+      zspFace P.toLocalChartFamily P.zero k Ĉ.E ⊆ N ∧
       (∀ z ∈ closure N,
         39 / 100 < (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
         (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100 ∧
@@ -157,13 +157,13 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F ∧
       (∀ z ∈ N, F z = ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) ∧
-      {z | F z ≤ 0} = zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
-      {z | F z = 0} = zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
+      {z | F z ≤ 0} = zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
+      {z | F z = 0} = zspFace P.toLocalChartFamily P.zero k Ĉ.E ∧
       ∀ x, F x = 0 → mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F x ≠ 0 := by
-  obtain ⟨hH, hreg, hsub, hlev, -, -⟩ := Ĉ.zsp02_defining_global_ZSP35 hεr k
-  obtain ⟨-, -, -, -, -, hface, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
-  obtain ⟨hf, -, hδ₀, hZE, -, -⟩ := Ĉ.zsp02_inputs_ZSP35
-  have hηc := (zsp_radial_facts_ZSP35 P.zero k).1
+  obtain ⟨hH, hreg, hsub, hlev, -, -⟩ := Ĉ.defining_global hεr k
+  obtain ⟨-, -, -, -, -, hface, -⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
+  obtain ⟨hf, -, hδ₀, hZE, -, -⟩ := Ĉ.inputs
+  have hηc := (zsp_radial_facts P.zero k).1
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   let w := fun y => Ĉ.E y (.inr (.inr (.inr (.inl k))))
   let v : X → ℝ := fun y => (w y).snd
@@ -171,40 +171,40 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
   refine zspRatio_of_definer_ZSP35
-    (zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
+    (zspDefiner P.toLocalChartFamily P.zero k Ĉ.E)
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial
     v
     (fun z => ((w z).fst : ℝ²) 0 / (w z).snd - 2 / 5)
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
-    (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-    (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
+    (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
+    (zspFace P.toLocalChartFamily P.zero k Ĉ.E)
     hH hreg hsub hlev hηc hv hR hface ?_ ?_
   · intro z h1 h2
     exact zspRatio_marker_lower_ZSP35 hR hδ₀
-      (zsp_band_marker_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E (hZE k)
+      (zsp_band_marker P.toLocalChartFamily P.zero k Ĉ.E (hZE k)
         ⟨by linarith only [h1], by linarith only [h2]⟩)
   · intro z h1 h2 hvz
-    exact zspDefiner_sub_eq_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E h1 h2 hvz
+    exact zspDefiner_sub_eq P.toLocalChartFamily P.zero k Ĉ.E h1 h2 hvz
 
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem zsp02_global_ratio_C14Z_ZSP35
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem global_ratio
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     ∃ (F : X → ℝ) (N : Set X), IsOpen N ∧
-      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ⊆ N ∧
+      frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ⊆ N ∧
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F ∧
       (∀ z ∈ N, F z = ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) ∧
-      {z | F z ≤ 0} = zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E ∧
-      {z | F z = 0} = frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧
+      {z | F z ≤ 0} = zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
+      {z | F z = 0} = frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
       ∀ x, F x = 0 → mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F x ≠ 0 := by
-  obtain ⟨F, N, hNo, hZN, -, hFs, hFr, hFle, hF0, hFreg⟩ := Ĉ.zsp02_global_ratio_ZSP35 hεr k
-  have hfr := (Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1
+  obtain ⟨F, N, hNo, hZN, -, hFs, hFr, hFle, hF0, hFreg⟩ := Ĉ.global_ratio hεr k
+  have hfr := (Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1
   exact ⟨F, N, hNo, hfr ▸ hZN, hFs, hFr, hFle, hfr ▸ hF0, hFreg⟩
 
 end Final

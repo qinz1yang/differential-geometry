@@ -25,7 +25,7 @@ private theorem scalar_eq_stage_CXSP
   subst j
   rfl
 
-theorem scalar_at_stage_time_le_two_mul_CXSP
+theorem scalar_at_stage_time_le_two_mul
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -53,7 +53,7 @@ theorem scalar_at_stage_time_le_two_mul_CXSP
   have htimeU : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_left hsj t)
       (mul_nonneg Ctime.coe_nonneg hM.le)).trans htime
-  have hbound := B.scalar_le_two_mul_at_birth_of_good_suffix_CXSP hut hM hqM hbirth
+  have hbound := B.scalar_le_two_mul_at_birth_of_good_suffix hut hM hqM hbirth
     (fun v huv hvt huvlt hvtlt hR =>
       hgood v (hau.trans huv) hvt (hsj.trans_lt huvlt) hvtlt hR) hscalar htimeU
   dsimp only [B, restrictFirst] at hbound
@@ -61,7 +61,7 @@ theorem scalar_at_stage_time_le_two_mul_CXSP
     (H.activeStage_stageTime j)] at hbound
   exact hbound
 
-theorem exists_trace_protection_of_good_suffix_CXSP :
+theorem exists_trace_protection_of_good_suffix :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p : (H.stageAt t).Carrier}
@@ -88,7 +88,7 @@ theorem exists_trace_protection_of_good_suffix_CXSP :
             ((records e).static b).window ''
               {z : standardCapWindow params.modelRadius |
                 ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H a t hat p A params records hacc hm hcan hD ε C1 C2 q M s Ctime
     hM hqM hgood hscalar htime e hf hl hse b hscale
@@ -96,9 +96,9 @@ theorem exists_trace_protection_of_good_suffix_CXSP :
     by_contra h
     have he := H.le_activeStage a e.succ (le_of_not_gt h)
     exact (not_le_of_gt e.castSucc_lt_succ) (he.trans hf)
-  have hR := A.scalar_at_stage_time_le_two_mul_CXSP hat hM hqM hgood hscalar htime
+  have hR := A.scalar_at_stage_time_le_two_mul hat hM hqM hgood hscalar htime
     e.succ (hf.trans e.castSucc_lt_succ.le) hl hae.le hse
-  rw [H.stageMetric_succ_time_C11G] at hR
+  rw [H.stageMetric_succ_time] at hR
   rintro ⟨z, hz, hzEq⟩
   have hRlow := hlow (H.event e) hacc hm ((records e).static b) (hcan e b) z
     (hz.trans_lt hD)

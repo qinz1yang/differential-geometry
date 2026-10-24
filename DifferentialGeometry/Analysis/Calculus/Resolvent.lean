@@ -12,7 +12,7 @@ variable {𝕜 R E A : Type*} [NontriviallyNormedField 𝕜] [CommSemiring R]
 theorem ContDiffWithinAt.resolvent
     {f : E → A} {s : Set E} {x : E} {n : WithTop ℕ∞}
     (hf : ContDiffWithinAt 𝕜 n f s x) {μ : R} (hμ : μ ∈ resolventSet R (f x)) :
-    ContDiffWithinAt 𝕜 n (fun y => resolvent (f y) μ) s x := by
+    ContDiffWithinAt 𝕜 n (fun y => _root_.resolvent (f y) μ) s x := by
   have hi := contDiffAt_ringInverse 𝕜 (n := n) hμ.unit
   rw [hμ.unit_spec] at hi
   exact hi.comp_contDiffWithinAt x (contDiffWithinAt_const.sub hf)
@@ -20,26 +20,26 @@ theorem ContDiffWithinAt.resolvent
 theorem ContDiffAt.resolvent
     {f : E → A} {x : E} {n : WithTop ℕ∞}
     (hf : ContDiffAt 𝕜 n f x) {μ : R} (hμ : μ ∈ resolventSet R (f x)) :
-    ContDiffAt 𝕜 n (fun y => resolvent (f y) μ) x :=
+    ContDiffAt 𝕜 n (fun y => _root_.resolvent (f y) μ) x :=
   ContDiffWithinAt.resolvent hf hμ
 
 theorem ContDiffOn.resolvent
     {f : E → A} {s : Set E} {n : WithTop ℕ∞} (hf : ContDiffOn 𝕜 n f s)
     {μ : R} (hμ : ∀ x ∈ s, μ ∈ resolventSet R (f x)) :
-    ContDiffOn 𝕜 n (fun x => resolvent (f x) μ) s :=
+    ContDiffOn 𝕜 n (fun x => _root_.resolvent (f x) μ) s :=
   fun x hx => (hf x hx).resolvent (hμ x hx)
 
 theorem ContDiff.resolvent
     {f : E → A} {n : WithTop ℕ∞} (hf : ContDiff 𝕜 n f)
     {μ : R} (hμ : ∀ x, μ ∈ resolventSet R (f x)) :
-    ContDiff 𝕜 n (fun x => resolvent (f x) μ) :=
+    ContDiff 𝕜 n (fun x => _root_.resolvent (f x) μ) :=
   contDiff_iff_contDiffAt.mpr (fun x => hf.contDiffAt.resolvent (hμ x))
 
 theorem HasFDerivAt.resolvent
     {f : E → A} {f' : E →L[𝕜] A} {x : E} (hf : HasFDerivAt f f' x)
     {μ : R} (hμ : μ ∈ resolventSet R (f x)) :
-    HasFDerivAt (fun y => resolvent (f y) μ)
-      ((ContinuousLinearMap.mulLeftRight 𝕜 A (resolvent (f x) μ) (resolvent (f x) μ)).comp f') x := by
+    HasFDerivAt (fun y => _root_.resolvent (f y) μ)
+      ((ContinuousLinearMap.mulLeftRight 𝕜 A (_root_.resolvent (f x) μ) (_root_.resolvent (f x) μ)).comp f') x := by
   have hi : HasFDerivAt Ring.inverse _ (algebraMap R A μ - f x) :=
     hasFDerivAt_ringInverse (𝕜 := 𝕜) hμ.unit
   have hb : HasFDerivAt (fun y => algebraMap R A μ - f y) (-f') x := by

@@ -10,7 +10,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_contDiff_diskTrace_approx_of_continuous_HC
+theorem exists_contDiff_diskTrace_approx_of_continuous
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : ℂ → F} (hv : Continuous v)
     (γ : freeLoop F) (hγ : ContDiff ℝ ∞ (fun t : ℝ => γ (t : loopCircle)))
     (htr : ∀ θ, v (diskBoundary θ : ℂ) = γ θ) :
@@ -56,7 +56,7 @@ theorem exists_contDiff_diskTrace_approx_of_continuous_HC
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
+theorem exists_smoothDiskExtension_diskTrace_of_continuous {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
     (q : C(closedDisk, M)) (hq : diskTrace q = γ) {W : Set M} (hW : IsOpen W)
     (hqW : range q ⊆ W) :
@@ -78,7 +78,7 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
     change e (diskExtension q (diskBoundary θ : ℂ)) = e (γ θ)
     rw [diskExtension_coe, hγq]
   obtain ⟨u, hus, hutr, happrox⟩ :=
-    exists_contDiff_diskTrace_approx_of_continuous_HC hve γe hγe htre
+    exists_contDiff_diskTrace_approx_of_continuous hve γe hγe htre
   have hO : IsOpen (U ∩ r ⁻¹' W) := hr.continuousOn.isOpen_inter_preimage hU hW
   have hS : IsCompact (e '' range q) := (isCompact_range q.continuous).image he.continuous
   have hSO : e '' range q ⊆ U ∩ r ⁻¹' W := by
@@ -108,13 +108,13 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous_HC {γ : freeLoop M}
   · rintro _ ⟨z, rfl⟩
     exact (hmem' z).2
 
-theorem spanningDiskCompetitors_nonempty_of_filling_HC
+theorem spanningDiskCompetitors_nonempty_of_filling
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
     (hfill : ∃ q : C(closedDisk, M), diskTrace q = γ) :
     (spanningDiskCompetitors g γ).Nonempty := by
   obtain ⟨q, hq⟩ := hfill
-  obtain ⟨v, V, hV, hvtr, -⟩ := exists_smoothDiskExtension_diskTrace_of_continuous_HC hγ q hq
+  obtain ⟨v, V, hV, hvtr, -⟩ := exists_smoothDiskExtension_diskTrace_of_continuous hγ q hq
     isOpen_univ (subset_univ _)
   exact ⟨v, hvtr, hV.lipschitz g⟩
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthPreP6DP4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDriverCondP6KA
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwitC_hderivC_of_hdistC_Cg_DC {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hwitC_hderivC_of_hdistC_Cg {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -103,7 +104,7 @@ theorem hwitC_hderivC_of_hdistC_Cg_DC {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro φ hφ D T K hD hT hK htr
     filter_upwards [Filter.Eventually.filter_mono hφ.tendsto_atTop
-        (eventually_window_scale_le_P6N hL T D),
+        (eventually_window_scale_le hL T D),
       Filter.Eventually.filter_mono hφ.tendsto_atTop (hwin T hT), hdistC φ hφ D T K hD hT hK htr]
       with n hn hw hd
     intro x hx v hvs hθv tr hq
@@ -119,7 +120,7 @@ theorem hwitC_hderivC_of_hdistC_Cg_DC {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     intro x hx v hvt hTv hvσ hage tr hq
     exact (hn x hx v hvt hTv tr hq.le).2 hage (hvσ.trans_le (σ n).2.2)
 
-theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
+theorem hwitC_hderivC_of_hPN_anyPos_Cg :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}),
@@ -199,18 +200,18 @@ theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos_P6DP4.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_anyPos.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro Cg eps C1' C2' Ctime' K Kh σ y R r L Tn aSeed haT hsT has pT seedTrace
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
-  refine ObservedHistory.hwitC_hderivC_of_hdistC_Cg_DC (eps := eps) (C1' := C1') (C2' := C2')
+  refine ObservedHistory.hwitC_hderivC_of_hdistC_Cg (eps := eps) (C1' := C1') (C2' := C2')
     (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin ?_
   intro φ hφ D T Kc hD hT hKc htr
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (hhalf.and (htime.and (hsmall.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hhalf.and (htime.and (hsmall.and
     (hclock.and (hpin.and (hcan.and (hacc.and (hord.and hrad))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
+  refine eventually_map_of_shift hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
     (fun n => haT (n + N)) (fun n => hsT (n + N)) (fun n => has (n + N)) (fun n => pT (n + N))
@@ -222,9 +223,9 @@ theorem hwitC_hderivC_of_hPN_anyPos_Cg_DC :
     (fun n => (hN n).2.2.2.2.2.2.1) (fun n => (hN n).2.2.2.2.2.2.2.1)
     (fun n => (hN n).2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
-    (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+    (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC
+theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg
     {Cg : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -362,11 +363,11 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg_DC
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos_Cg_DC.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos_Cg.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K ts ys R r L Tn aSeed haT hsT has p seedTrace hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin
-  exact exists_subseq_forall_depthExtendable_kappaC_P6KA _ ts ys R hR hRlim hsurvive hanchor0
+  exact exists_subseq_forall_depthExtendable_kappaC _ ts ys R hR hRlim hsurvive hanchor0
     hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN (Cs := Cg)
     (qs := fun n => Cg * R n) (fun _ => le_rfl) hwC (Cq := Cg) (qcan := fun n => Cg * R n)
     (fun _ => le_rfl) hdC hbcadC

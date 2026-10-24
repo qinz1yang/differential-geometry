@@ -16,7 +16,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hgood_center_transport_P6DP4D {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hgood_center_transport {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ObservedHistory.{u}) (Tn aSeed s t : Icc (0 : ℝ) H.horizon)
     (haT : aSeed ≤ Tn) (hsT : s ≤ Tn) (has : aSeed ≤ s) (hat : aSeed ≤ t) (hts : t ≤ s)
     (p : (H.stageAt Tn).Carrier)
@@ -75,7 +75,7 @@ theorem hgood_center_transport_P6DP4D {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (ENNReal.ofReal (δ / Real.sqrt R) + ENNReal.ofReal (L / Real.sqrt R)) := add_assoc _ _ _
     _ ≤ _ := add_le_add le_rfl hsum
 
-theorem window_center_transport_P6DP4D {f s t R : ℕ → ℝ}
+theorem window_center_transport {f s t R : ℕ → ℝ}
     (hclose : ∀ n, s n - t n ≤ 1 / R n)
     (h : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ s n - T / R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ t n - T / R n := by
@@ -86,7 +86,7 @@ theorem window_center_transport_P6DP4D {f s t R : ℕ → ℝ}
   have h2 := hclose n
   linarith
 
-theorem hgood_center_transport_seq_P6DP4D {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hgood_center_transport_seq {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ℕ → ObservedHistory.{u}) (Tn aSeed s t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, s n ≤ Tn n) (has : ∀ n, aSeed n ≤ s n)
     (hat : ∀ n, aSeed n ≤ t n) (hts : ∀ n, t n ≤ s n)
@@ -136,11 +136,11 @@ theorem hgood_center_transport_seq_P6DP4D {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       apply div_le_div_of_nonneg_right _ hRn.le
       nlinarith
     linarith [hclose n]
-  exact hgood_center_transport_P6DP4D (H n) (Tn n) (aSeed n) (s n) (t n) (haT n) (hsT n) (has n)
+  exact hgood_center_transport (H n) (Tn n) (aSeed n) (s n) (t n) (haT n) (hsT n) (has n)
     (hat n) (hts n) (p n) (seedTrace n) (w n) (y n) zero_le_one (by linarith) (hgood n)
     (hcomp n) hwinL (by linarith)
 
-theorem hcomp_event_of_noShortcut_P6DP4D (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem hcomp_event_of_noShortcut (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
     (A : BackwardPointTrace H first last hle endpoint)
     (hf : first ≤ e.castSucc) (hl : e.succ ≤ last)
@@ -163,7 +163,7 @@ theorem hcomp_event_of_noShortcut_P6DP4D (H : ObservedHistory.{u}) (e : Fin H.ev
         riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
             (A.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) yp +
           ENNReal.ofReal δ :=
-  H.surgery_no_shortcut_C11D e S hOld hcanonical hε hD (A.crossing e hf hl) hy hseedprot hyprot hδ
+  H.surgery_no_shortcut e S hOld hcanonical hε hD (A.crossing e hf hl) hy hseedprot hyprot hδ
 
 end ObservedHistory
 

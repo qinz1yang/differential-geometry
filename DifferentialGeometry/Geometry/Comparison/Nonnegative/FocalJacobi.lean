@@ -771,7 +771,7 @@ theorem hasFocalJacobiBound_of_sec_nonneg (g : SmoothRiemannianMetric I M)
           (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm z w) s)
           (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm z w) s) v := by
     intro s v
-    rw [rm04_eq_inner_riem (I := I) (M := M) g
+    rw [eq_inner_riem (I := I) (M := M) g
       (intrinsicGeodesic (I := I) g hEnorm z w s) v
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm z w) s)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm z w) s) v]

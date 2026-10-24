@@ -25,26 +25,26 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02Chain
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem finalBase_circle_point_chart_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem finalBase_circle_point_chart (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) {y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hy : y ∈ C.finalBase_BAS 0) :
+    (hy : y ∈ C.finalBase 0) :
     ∃ (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
       (ψ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧ ∃ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
         ψ b = y ∧ ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) y = b := by
-  obtain ⟨j, hj⟩ := mem_iUnion.mp (C.finalBase_circle_cover_BAS hy)
-  obtain ⟨ψ, hψ, -, hout⟩ := C.finalBase_circle_chart_BAS R j
+  obtain ⟨j, hj⟩ := mem_iUnion.mp (C.finalBase_circle_cover hy)
+  obtain ⟨ψ, hψ, -, hout⟩ := C.finalBase_circle_chart R j
   exact ⟨j, ψ, hψ, _, (hout y ⟨hy, hj⟩).1, (hout y ⟨hy, hj⟩).2, rfl⟩
 
-theorem rf_circle_stage_point_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) {p : X} (hp : p ∈ C.carrier_BAS 0) :
-    {q | q ∈ C.carrier_BAS 0 ∧ (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q) =
-        C.Θ_BAS 0 (C.stageMap_BAS 0 p)} =
-      {q | q ∈ C.carrier_BAS 0 ∧ C.stageMap_BAS 0 q = C.stageMap_BAS 0 p} :=
-  C.rf_BAS R 0 hp.2
+theorem rf_circle_stage_point (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+    (R : Gaf02RoughData C) {p : X} (hp : p ∈ C.carrier 0) :
+    {q | q ∈ C.carrier 0 ∧ (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q) =
+        C.laterTransport 0 (C.stageMap 0 p)} =
+      {q | q ∈ C.carrier 0 ∧ C.stageMap 0 q = C.stageMap 0 p} :=
+  C.restricted_fiber_eq_stage_fiber R 0 hp.2
 
 end Gaf02Chain
 

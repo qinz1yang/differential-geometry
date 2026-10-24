@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem earlier_seed_on_half_depth_C11G3
+theorem earlier_seed_on_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
     (htime : 2 * r ^ 2 < (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -63,7 +63,7 @@ theorem earlier_seed_on_half_depth_C11G3
       (H.activeStage_mono (hav'.trans hvT))).restrictLast (H.activeStage_mono hav')
       (H.activeStage_mono hvT), rfl, hsmall, hvol, hR2, fun u hau huv => rfl⟩
 
-theorem earlier_seed_small_on_half_depth_C11G3
+theorem earlier_seed_small_on_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r : ℝ)
     (htime : 2 * r ^ 2 < (T : ℝ)) (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
@@ -86,7 +86,7 @@ theorem earlier_seed_small_on_half_depth_C11G3
             (H.activeStage_mono (huv.trans hvT)) := by
   intro O R
   obtain ⟨a', haa', hav', tr, hclk, hsmall, -, hR2, hpt⟩ :=
-    earlier_seed_on_half_depth_C11G3 haT p r 0 htime hclock hseed (by simp) seedTrace v hav hvT hv
+    earlier_seed_on_half_depth haT p r 0 htime hclock hseed (by simp) seedTrace v hav hvT hv
   exact ⟨a', haa', hav', tr, hclk, hsmall, hR2, hpt⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

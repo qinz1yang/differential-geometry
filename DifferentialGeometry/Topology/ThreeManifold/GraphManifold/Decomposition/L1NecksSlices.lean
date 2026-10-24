@@ -21,7 +21,6 @@ def BallHandleCycle.rimSlice {W : CompactCarrier.{u}} (C : BallHandleCycle W) (k
     (b : Bool) : Set W.Carrier :=
   (C.handle k).endDisk b ∪ C.rimChart k b '' (univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}))
 
-
 theorem BallHandleCycle.rimAnnulus_subset_source {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) :
     univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}) ⊆ (C.rimChart k b).source := by
@@ -64,7 +63,7 @@ theorem BallHandleCycle.endDisk_disjoint_rimAnnulus {W : CompactCarrier.{u}}
     obtain ⟨x₁, -, hx₁⟩ := hlab
     rw [hpz] at hx₁
     have := congrArg Prod.snd ((C.handle k).injective hx₁)
-    exact hbb (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_injective_EIM this).symm
+    exact hbb (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_injective this).symm
   · exact Set.disjoint_left.mp (C.disjoint_handle_target k' b' k hk) ⟨_, rfl⟩
       (hpz ▸ C.mem_target_of_mem_source hps)
 
@@ -78,7 +77,7 @@ theorem BallHandleCycle.disjoint_rimSlice {W : CompactCarrier.{u}} (C : BallHand
     by_cases hk : k = k'
     · subst hk
       have := congrArg Prod.snd ((C.handle k).injective hx₁)
-      exact h (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.iccEnd_injective_EIM this])
+      exact h (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_injective this])
     · exact Set.disjoint_left.mp (C.handle_disjoint hk) ⟨_, rfl⟩ ⟨_, hx₁⟩
   · rw [Set.disjoint_left]
     rintro z ⟨p, hp, rfl⟩ ⟨p', hp', hpp'⟩

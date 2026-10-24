@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
 import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
+import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 
@@ -42,7 +44,7 @@ private theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] 
   | ball F hF hK => exact ⟨F, hF, hK⟩
   | projective Z pr b hb F hF hK =>
     have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
-      (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
     exact (pr.not_simplyConnectedSpace_ball_complement b hb
       (DifferentialGeometry.Topology.Manifold.simplyConnectedSpace_ball_complement_of_closed_image
         b F hb1 hF

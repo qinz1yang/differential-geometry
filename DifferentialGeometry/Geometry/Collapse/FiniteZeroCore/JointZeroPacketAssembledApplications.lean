@@ -46,7 +46,7 @@ theorem lfr49_eventually_balls_diffeomorphic
           Φ.source = Metric.ball (p (k j)) (ρ₁ * R) ∧
             Φ.target = Metric.ball (p (k j)) (ρ₂ * R) := by
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, h1, h2, h3, h4, h5, C, mC, o, h6, h7, Ns, tNs, cNs, hNs, h8,
-      R₃, hball⟩ := lfr49_finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL
+      R₃, hball⟩ := finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL
       hsec
   refine ⟨φ, hφ, R₃, fun R hR => ?_⟩
   filter_upwards [hball R hR] with j hj ρ₁ hρ₁ ρ₂ hρ₂

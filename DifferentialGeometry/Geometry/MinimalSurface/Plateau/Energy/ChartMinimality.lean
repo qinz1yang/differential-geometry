@@ -100,7 +100,7 @@ theorem local_chart_energy_le_of_memW01p_sub
     exact interior_subset (hzK x hx)
   obtain ⟨f, hf, hfq, hfz, hfK, hgradfq⟩ :=
     exists_weak_extension_mem_set_of_memW01p_sub isOpen_ball isOpen_ball
-      (ball_subset_ball hsR.le) hz hq hqz hzKae hqK
+      (_root_.Metric.ball_subset_ball hsR.le) hz hq hqz hzKae hqK
   obtain ⟨r, hsr, hrR⟩ := exists_between hsR
   obtain ⟨R₁, hrR₁, hR₁R⟩ := exists_between hrR
   have hr : 0 < r := hs.trans hsr
@@ -215,7 +215,7 @@ theorem local_chart_energy_le_of_memW01p_sub
     exact (hfz (notMem_subset ball_subset_closedBall hx.2)).symm
   have hle := quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_annulus hz hf hK hzKae hfK
     (pullbackMetricCoefficients g ψ) hAcont (hsr.le.trans hρ₀.1)
-    (ball_subset_ball hρR) hfg hleball
+    (_root_.Metric.ball_subset_ball hρR) hfg hleball
   have hqeq : (∑ j : Fin 2, ∫ x in ball (0 : EuclideanSpace ℝ (Fin 2)) s,
       pullbackMetricCoefficients g ψ (f x)
         (WithLp.toLp 2 (fun i => (hf i).weakGrad x j))

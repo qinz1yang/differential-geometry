@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 open private slab_boundary_chart slab_lower_boundary_chart from DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 

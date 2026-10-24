@@ -38,8 +38,8 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
-import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 set_option autoImplicit false
 
@@ -57,7 +57,7 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem surjective_mfderiv_graphCoord_OBDd (f : M → H) (hf : ContMDiff I 𝓘(ℝ, H) ∞ f)
+theorem surjective_mfderiv_graphCoord (f : M → H) (hf : ContMDiff I 𝓘(ℝ, H) ∞ f)
     (κ : H →L[ℝ] ℝ) (p : ℝ → H) (dom : Set ℝ) (hdom : IsOpen dom)
     (hp : ContDiffOn ℝ ∞ p dom) (hκp : ∀ b ∈ dom, κ (p b) = b) {x : M}
     (hx : f x ∈ p '' dom) (hloc : ∀ᶠ y in 𝓝 x, f y ∈ p '' dom)
@@ -101,7 +101,7 @@ theorem surjective_mfderiv_graphCoord_OBDd (f : M → H) (hf : ContMDiff I 𝓘(
   rw [ContinuousLinearMap.comp_apply, hzero v, map_zero]
   rfl
 
-theorem clm_eq_zero_of_comp_surjective_OBDd {E₁ F₁ G₁ : Type*} [TopologicalSpace E₁]
+theorem clm_eq_zero_of_comp_surjective {E₁ F₁ G₁ : Type*} [TopologicalSpace E₁]
     [AddCommGroup E₁] [Module ℝ E₁] [TopologicalSpace F₁] [AddCommGroup F₁] [Module ℝ F₁]
     [TopologicalSpace G₁] [AddCommGroup G₁] [Module ℝ G₁] (L₁ : F₁ →L[ℝ] G₁) (L₂ : E₁ →L[ℝ] F₁)
     (hs : Surjective L₂) (h : L₁.comp L₂ = 0) : L₁ = 0 := by
@@ -112,7 +112,7 @@ theorem clm_eq_zero_of_comp_surjective_OBDd {E₁ F₁ G₁ : Type*} [Topologica
 variable {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
   {J : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-theorem mfderiv_comp_ne_zero_of_surjective_OBDd (φ : M → N) (g : N → H) (x : M)
+theorem mfderiv_comp_ne_zero_of_surjective (φ : M → N) (g : N → H) (x : M)
     (hg : MDifferentiableAt J 𝓘(ℝ, H) g (φ x)) (hφ : MDifferentiableAt I J φ x)
     (hs : Surjective (mfderiv I J φ x)) (hne : mvfderiv J g (φ x) ≠ 0) :
     mfderiv I 𝓘(ℝ, H) (g ∘ φ) x ≠ 0 := by
@@ -123,21 +123,21 @@ theorem mfderiv_comp_ne_zero_of_surjective_OBDd (φ : M → N) (g : N → H) (x 
     rw [h0]
     simp
   rw [hg.mvfderiv_comp hφ] at h1
-  exact clm_eq_zero_of_comp_surjective_OBDd _ _ hs h1
+  exact clm_eq_zero_of_comp_surjective _ _ hs h1
 
-theorem surjective_mfderiv_of_isLocalDiffeomorphAt_OBDd {f : M → N} {x : M}
+theorem surjective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}
     (hf : IsLocalDiffeomorphAt I J ∞ f x) : Surjective (mfderiv I J f x) := by
   obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by simp)
   rw [← he]
   exact e.surjective
 
-theorem finrank_range_clm_zero_OBDd {E₁ F₁ : Type*} [TopologicalSpace E₁] [AddCommGroup E₁]
+theorem finrank_range_clm_zero {E₁ F₁ : Type*} [TopologicalSpace E₁] [AddCommGroup E₁]
     [Module ℝ E₁] [TopologicalSpace F₁] [AddCommGroup F₁] [Module ℝ F₁] (L : E₁ →L[ℝ] F₁)
     (h : L = 0) : Module.finrank ℝ (LinearMap.range (L : E₁ →ₗ[ℝ] F₁)) = 0 := by
   subst h
   rw [ContinuousLinearMap.toLinearMap_zero, LinearMap.range_zero, finrank_bot]
 
-theorem injective_mfderiv_of_isLocalDiffeomorphAt_OBDd {f : M → N} {x : M}
+theorem injective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}
     (hf : IsLocalDiffeomorphAt I J ∞ f x) : Injective (mfderiv I J f x) := by
   obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by simp)
   rw [← he]
@@ -146,7 +146,7 @@ theorem injective_mfderiv_of_isLocalDiffeomorphAt_OBDd {f : M → N} {x : M}
 variable {EP HP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {K' : ModelWithCorners ℝ EP HP} {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
 
-theorem injective_mfderiv_comp_OBDd {f : M → N} {g : N → P} {x : M}
+theorem injective_mfderiv_comp {f : M → N} {g : N → P} {x : M}
     (hg : MDifferentiableAt J K' g (f x)) (hf : MDifferentiableAt I J f x)
     (hgi : Injective (mfderiv J K' g (f x))) (hfi : Injective (mfderiv I J f x)) :
     Injective (mfderiv I K' (g ∘ f) x) := by

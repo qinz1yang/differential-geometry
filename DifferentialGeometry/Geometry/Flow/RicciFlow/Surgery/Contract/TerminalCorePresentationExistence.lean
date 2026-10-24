@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCom
 import DifferentialGeometry.Geometry.Neck.NormalizedOpen
 import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 
 set_option autoImplicit false
 noncomputable section

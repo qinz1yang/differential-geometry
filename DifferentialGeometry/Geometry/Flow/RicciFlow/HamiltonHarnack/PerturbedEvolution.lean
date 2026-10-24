@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 set_option autoImplicit false
 

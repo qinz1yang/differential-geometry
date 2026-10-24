@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -207,25 +207,25 @@ theorem sphereSharedNear_off_edge :
   change sphereHeight x ≤ -4 / 5 at h1
   linarith
 
-def sphereSharedSafeFamily (_ : ActualSharedFace sphereSlimPieces) :
+def sphereSharedSafeFamily (_ : SharedFace sphereSlimPieces) :
     TopologicalSpace.Opens sphereW.Carrier :=
   sphereSharedNear
 
-theorem sphereSharedSafe_face_subset (σ : ActualSharedFace sphereSlimPieces) :
+theorem sphereSharedSafe_face_subset (σ : SharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆ sphereSharedSafeFamily σ := by
   rw [eq_sphereSharedFace σ]
   exact sphereSharedFace_subset_near
 
 theorem sphereSharedSafe_closure_disjoint :
-    Pairwise fun σ τ : ActualSharedFace sphereSlimPieces =>
+    Pairwise fun σ τ : SharedFace sphereSlimPieces =>
       Disjoint (closure (sphereSharedSafeFamily σ : Set sphereW.Carrier))
         (closure (sphereSharedSafeFamily τ : Set sphereW.Carrier)) := by
   intro σ τ h
   exact absurd ((eq_sphereSharedFace σ).trans (eq_sphereSharedFace τ).symm) h
 
-theorem sphereSharedSafe_off_edge (σ : ActualSharedFace sphereSlimPieces) :
+theorem sphereSharedSafe_off_edge (σ : SharedFace sphereSlimPieces) :
     Disjoint (closure (sphereSharedSafeFamily σ : Set sphereW.Carrier))
       sphereEdgeBundle.edgePiece :=
   sphereSharedNear_off_edge
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

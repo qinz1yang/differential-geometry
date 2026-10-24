@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Length
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -12,12 +13,12 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem sqrt_mul_sqrt_lt_of_lt_div_BD {Q a t : ℝ} (hQ : 0 ≤ Q) (ha : 0 < a) (ht : 0 < t)
+theorem sqrt_mul_sqrt_lt_of_lt_div {Q a t : ℝ} (hQ : 0 ≤ Q) (ha : 0 < a) (ht : 0 < t)
     (h : Q < a ^ 2 / t) : Real.sqrt Q * Real.sqrt t < a := by
   rw [← Real.sqrt_mul hQ, Real.sqrt_lt' ha]
   exact (lt_div_iff₀ ht).mp h
 
-theorem PrescribedCuspMeridian.velocity_transported_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.velocity_transported (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
     ∃ P : PersistentModelPatch F (cores.model M.model) cores.start cores.accuracy
         (cores.domain M.model) (cores.map M.model) t
@@ -38,7 +39,7 @@ theorem PrescribedCuspMeridian.velocity_transported_BD (M : PrescribedCuspMeridi
           v v) * Real.sqrt t < cores.accuracy t := by
   have ht' : cores.start ≤ t := M.exterior.after_cores.trans ht
   have htpos : 0 < t := cores.start_pos.trans_le ht'
-  have hball := M.slice_mem_ball_BD t ht s
+  have hball := M.slice_mem_ball t ht s
   have hdomain := cores.advertised_ball M.model t ht' hball
   obtain ⟨P⟩ := cores.static_patches M.model t ht' _ hdomain
   have hm : t ∈ Ioo P.a P.b := ⟨P.before, P.after⟩
@@ -49,12 +50,12 @@ theorem PrescribedCuspMeridian.velocity_transported_BD (M : PrescribedCuspMeridi
   have hsp := P.speed ⟨t, hI⟩ hm ht' _ P.mem_neighborhood
   have heq : (loopLift (M.transported t ht) s) =
       cores.map M.model t ht' ((M.exterior.truncation M.model).cuspMap M.port
-        (loopLift M.loop s, halfZero)) := congrFun (M.transported_eq_comp_BD t ht) s
+        (loopLift M.loop s, halfZero)) := congrFun (M.transported_eq_comp t ht) s
   refine ⟨hagree.trans (heq_of_eq heq.symm), hsp, ?_⟩
-  exact sqrt_mul_sqrt_lt_of_lt_div_BD (metric_inner_self_nonneg _ _ _)
+  exact sqrt_mul_sqrt_lt_of_lt_div (metric_inner_self_nonneg _ _ _)
     (cores.accuracy_pos t ht') htpos hsp
 
-theorem PrescribedCuspMeridian.eventually_velocity_small_BD (M : PrescribedCuspMeridian cores)
+theorem PrescribedCuspMeridian.eventually_velocity_small (M : PrescribedCuspMeridian cores)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ T : ℝ, ∀ t : ℝ, M.exterior.start ≤ t → T ≤ t → ∀ s : ℝ,
       ∃ P : PersistentModelPatch F (cores.model M.model) cores.start cores.accuracy
@@ -71,7 +72,7 @@ theorem PrescribedCuspMeridian.eventually_velocity_small_BD (M : PrescribedCuspM
               (loopLift M.loop s, halfZero))) v v) * Real.sqrt t < ε := by
   obtain ⟨T, hT⟩ := cores.accuracy_decay ε hε
   refine ⟨T, fun t ht hTt s => ?_⟩
-  obtain ⟨P, hI, hm, h⟩ := M.velocity_transported_BD t ht s
+  obtain ⟨P, hI, hm, h⟩ := M.velocity_transported t ht s
   exact ⟨P, hI, hm, h.2.2.trans (hT t hTt)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

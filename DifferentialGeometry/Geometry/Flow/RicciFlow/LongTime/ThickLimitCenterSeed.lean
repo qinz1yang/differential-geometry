@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,31 +14,31 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem traced_window_of_seed_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
       ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
+      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s))
+          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
-          (s.history.activeStage (sliceTop_S8 s)) s.time) p r →
+          (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
+        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
     {a v : ℝ} (ha : 0 < a) (hv : 0 < v) :
     ∃ b θ K T : ℝ, 0 < b ∧ b ≤ a ∧ 0 < θ ∧ θ < 1 / 2 ∧ 0 < K ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ p : s.stage.Carrier,
-        HasNormalizedSeed_S13 s p a v →
-        ∀ p' : (s.history.stageAt (sliceTop_S8 s)).Carrier, HEq p' p →
-          s.history.isTracedRegion (sliceTop_S8 s) p' (2 * (b * Real.sqrt s.time))
+        HasNormalizedSeed s p a v →
+        ∀ p' : (s.history.stageAt (sliceTop s)).Carrier, HEq p' p →
+          s.history.isTracedRegion (sliceTop s) p' (2 * (b * Real.sqrt s.time))
             (θ * s.time) (K / s.time) := by
-  obtain ⟨c, hc, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨c, hc, hsd⟩ := seed_scale_down.{u}
   obtain ⟨T1, Λ, b, τ, C, hT1, hΛ, hb, hτ, hC, hτb, hW⟩ := hW2 (c * v) (mul_pos hc hv)
   let b1 := min a b
   have hb1 : 0 < b1 := lt_min ha hb
@@ -61,16 +62,16 @@ theorem traced_window_of_seed_CX8 {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt h1s
   have hsqrt : 0 < Real.sqrt s.time := Real.sqrt_pos.mpr ht
   have hsq : Real.sqrt s.time ^ 2 = s.time := Real.sq_sqrt ht.le
-  obtain ⟨hsec, hvol⟩ := physSeed_S23 s p ha hseed
+  obtain ⟨hsec, hvol⟩ := physSeed s p ha hseed
   have hgen : ∀ (j : Fin (s.history.eventCount + 1))
-      (hj : s.history.activeStage (sliceTop_S8 s) = j) (p : (s.history.stage j).Carrier),
+      (hj : s.history.activeStage (sliceTop s) = j) (p : (s.history.stage j).Carrier),
       (∀ q ∈ riemannianBallOf (s.history.stageMetric j s.time) p (a * Real.sqrt s.time),
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q
           (-((a * Real.sqrt s.time) ^ 2)⁻¹)) →
       ENNReal.ofReal (v * (a * Real.sqrt s.time) ^ 3) ≤
         ballVolume (s.history.stageMetric j s.time) p (a * Real.sqrt s.time) →
-      ∀ p' : (s.history.stageAt (sliceTop_S8 s)).Carrier, HEq p' p →
-        s.history.isTracedRegion (sliceTop_S8 s) p' (2 * (b1 * Real.sqrt s.time))
+      ∀ p' : (s.history.stageAt (sliceTop s)).Carrier, HEq p' p →
+        s.history.isTracedRegion (sliceTop s) p' (2 * (b1 * Real.sqrt s.time))
           ((τ * b1 ^ 2) * s.time) ((C / b1 ^ 2) / s.time) := by
     intro j hj p hsec hvol
     obtain ⟨hs1, hv1⟩ := hsd _ (s.history.stageMetric j s.time) p v

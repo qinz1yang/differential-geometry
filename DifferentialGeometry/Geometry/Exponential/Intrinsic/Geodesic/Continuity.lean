@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Compactness.Compact
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Analysis.Calculus.MeanValue
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -348,92 +349,8 @@ private theorem dist_le_of_speed_bound_on_Icc
     (hderiv : ∀ s ∈ Set.Icc (0 : ℝ) T'', HasDerivWithinAt c (c' s) (Set.Icc 0 T'') s)
     (hbound : ∀ s ∈ Set.Icc (0 : ℝ) T'', dist (c s) z₀ ≤ R → ‖c' s‖ ≤ M) :
     ∀ s ∈ Set.Icc (0:ℝ) T'', dist (c s) z₀ ≤ M * s := by
-  classical
-  have hR_pos : 0 < R := lt_of_lt_of_le (by positivity) hMT''
-  set G : Set ℝ := {t ∈ Set.Icc (0:ℝ) T'' | ∀ s ∈ Set.Icc (0:ℝ) t, dist (c s) z₀ ≤ R}
-    with hG_def
-  have hc_cont : ContinuousOn c (Set.Icc 0 T'') :=
-    fun s hs => (hderiv s hs).continuousWithinAt
-  have hbd_on_G : ∀ t ∈ G, ∀ s ∈ Set.Icc (0:ℝ) t, dist (c s) z₀ ≤ M * s := by
-    intro t ht s hs
-    obtain ⟨ht_Icc, ht_R⟩ := ht
-    have hsT : s ∈ Set.Icc (0:ℝ) T'' := ⟨hs.1, le_trans hs.2 ht_Icc.2⟩
-    have hsub : Set.Icc (0:ℝ) s ⊆ Set.Icc (0:ℝ) T'' := Set.Icc_subset_Icc le_rfl hsT.2
-    have hderiv' : ∀ r ∈ Set.Icc (0:ℝ) s, HasDerivWithinAt c (c' r) (Set.Icc 0 s) r :=
-      fun r hr => (hderiv r (hsub hr)).mono hsub
-    have hbnd' : ∀ r ∈ Set.Icc (0:ℝ) s, ‖c' r‖ ≤ M := fun r hr =>
-      hbound r (hsub hr) (ht_R r ⟨hr.1, le_trans hr.2 hs.2⟩)
-    have hseg := norm_image_sub_le_of_norm_deriv_le_segment' (f := c) (f' := c')
-      (C := M) (a := (0:ℝ)) (b := s) hderiv'
-      (fun r hr => hbnd' r ⟨hr.1, le_of_lt hr.2⟩) s (Set.right_mem_Icc.mpr hs.1)
-    rw [dist_eq_norm]
-    calc ‖c s - z₀‖ = ‖c s - c 0‖ := by rw [hc0]
-      _ ≤ M * (s - 0) := hseg
-      _ = M * s := by rw [sub_zero]
-  have h0_G : (0:ℝ) ∈ G := by
-    refine ⟨⟨le_refl _, le_of_lt hT''_pos⟩, fun s hs => ?_⟩
-    have hs0 : s = 0 := le_antisymm hs.2 hs.1
-    rw [hs0, hc0, dist_self]; exact le_of_lt hR_pos
-  have hG_bdd : BddAbove G := ⟨T'', fun t ht => ht.1.2⟩
-  have hG_ne : G.Nonempty := ⟨0, h0_G⟩
-  set t0 : ℝ := sSup G with ht0_def
-  have ht0_nonneg : 0 ≤ t0 := le_csSup hG_bdd h0_G
-  have ht0_le : t0 ≤ T'' := csSup_le hG_ne (fun t ht => ht.1.2)
-  have ht0_G : t0 ∈ G := by
-    refine ⟨⟨ht0_nonneg, ht0_le⟩, fun s hs => ?_⟩
-    rcases lt_or_eq_of_le hs.2 with hst | hst
-    · obtain ⟨t, ht_G, hst'⟩ := exists_lt_of_lt_csSup hG_ne hst
-      exact ht_G.2 s ⟨hs.1, le_of_lt hst'⟩
-    · rw [hst]
-      rcases eq_or_lt_of_le ht0_nonneg with h0 | h0
-      · rw [← h0, hc0, dist_self]; exact le_of_lt hR_pos
-      · have hsub_cwa : ContinuousWithinAt (fun r => c r - z₀) (Set.Ico 0 t0) t0 :=
-          (((hderiv t0 ⟨ht0_nonneg, ht0_le⟩).continuousWithinAt).mono
-            (Set.Ico_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl ht0_le))).sub
-            continuousWithinAt_const
-        have hφ_within : ContinuousWithinAt (fun r => dist (c r) z₀) (Set.Ico 0 t0) t0 := by
-          simpa only [dist_eq_norm] using hsub_cwa.norm
-        have : (nhdsWithin t0 (Set.Ico (0:ℝ) t0)).NeBot := by
-          rw [← mem_closure_iff_nhdsWithin_neBot, closure_Ico (ne_of_lt h0)]
-          exact ⟨ht0_nonneg, le_refl _⟩
-        refine le_of_tendsto hφ_within.tendsto ?_
-        filter_upwards [self_mem_nhdsWithin] with r hr
-        obtain ⟨t, ht_G, hrt⟩ := exists_lt_of_lt_csSup hG_ne hr.2
-        exact ht_G.2 r ⟨hr.1, le_of_lt hrt⟩
-  have ht0_eq : t0 = T'' := by
-    by_contra hne
-    have ht0_lt : t0 < T'' := lt_of_le_of_ne ht0_le hne
-    have hstrict : dist (c t0) z₀ ≤ M * t0 := hbd_on_G t0 ht0_G t0 ⟨ht0_nonneg, le_refl _⟩
-    have hstrict' : dist (c t0) z₀ < R :=
-      lt_of_le_of_lt hstrict (lt_of_lt_of_le (mul_lt_mul_of_pos_left ht0_lt hMpos) hMT'')
-    have hball_nhds : {x : F | dist x z₀ < R} ∈ nhds (c t0) :=
-      (isOpen_lt (continuous_id.dist continuous_const) continuous_const).mem_nhds hstrict'
-    have hpreim : c ⁻¹' {x : F | dist x z₀ < R} ∈ nhdsWithin t0 (Set.Icc 0 T'') :=
-      (hderiv t0 ⟨ht0_nonneg, ht0_le⟩).continuousWithinAt.preimage_mem_nhdsWithin hball_nhds
-    rw [Metric.mem_nhdsWithin_iff] at hpreim
-    obtain ⟨δ, hδ_pos, hδ_sub⟩ := hpreim
-    set t1 : ℝ := min (t0 + δ / 2) T'' with ht1_def
-    have ht1_gt : t0 < t1 := by
-      rw [ht1_def]; exact lt_min (by linarith) ht0_lt
-    have ht1_le : t1 ≤ T'' := min_le_right _ _
-    have ht1_G : t1 ∈ G := by
-      refine ⟨⟨le_trans ht0_nonneg (le_of_lt ht1_gt), ht1_le⟩, fun s hs => ?_⟩
-      by_cases hsl : s ≤ t0
-      · exact ht0_G.2 s ⟨hs.1, hsl⟩
-      · push Not at hsl
-        have hs_time : s ∈ Metric.ball t0 δ ∩ Set.Icc (0:ℝ) T'' := by
-          refine ⟨?_, ⟨hs.1, le_trans hs.2 ht1_le⟩⟩
-          rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-          refine ⟨by linarith, ?_⟩
-          have h1 : t1 ≤ t0 + δ / 2 := min_le_left _ _
-          linarith [hs.2]
-        have hres := hδ_sub hs_time
-        rw [Set.mem_preimage, Set.mem_ofPred_eq] at hres
-        exact le_of_lt hres
-    exact absurd (le_csSup hG_bdd ht1_G) (not_le.mpr ht1_gt)
-  intro s hs
-  rw [← ht0_eq] at hs
-  exact hbd_on_G t0 ht0_G s hs
+  exact DifferentialGeometry.Analysis.dist_le_of_norm_deriv_le_of_mem_closedBall
+    hMpos hT''_pos hMT'' hc0 hderiv hbound
 
 omit [T2Space M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] in
@@ -1051,7 +968,7 @@ private theorem intrinsicGeodesic_window_of_junction_data
   have hTcap_le_εPL : Tcap ≤ εPL := min_le_right _ _
   have hΦ_cont' : ContinuousOn Φ
       ((Metric.ball ((x₀, w₀) : E × E) ρf) ×ˢ Set.Ioo (-Tcap) Tcap) :=
-    hΦ_cont.mono (Set.prod_mono (Metric.ball_subset_ball hρf_le_ρΦ)
+    hΦ_cont.mono (Set.prod_mono (_root_.Metric.ball_subset_ball hρf_le_ρΦ)
       (Set.Ioo_subset_Ioo (by linarith [hTcap_le_TΦ]) hTcap_le_TΦ))
   have hz_contAt : ContinuousAt z v₀ :=
     hz_cont.continuousAt (Metric.ball_mem_nhds _ hrz)
@@ -1067,15 +984,15 @@ private theorem intrinsicGeodesic_window_of_junction_data
   have hr_le_r₀ : r ≤ r₀ := min_le_left _ _
   have hr_le_rz : r ≤ rz := min_le_right _ _
   have hr_sub : Metric.ball v₀ r ⊆ S :=
-    subset_trans (Metric.ball_subset_ball hr_le_r₀) hr₀_sub
+    subset_trans (_root_.Metric.ball_subset_ball hr_le_r₀) hr₀_sub
   have hrIn_le_rOut : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
   have hballIn_sub_target : Metric.closedBall ((x₀, w₀) : E × E) b.rIn ⊆
       (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) :=
-    subset_trans (Metric.closedBall_subset_closedBall hrIn_le_rOut) hb_sub
+    subset_trans (_root_.Metric.closedBall_subset_closedBall hrIn_le_rOut) hb_sub
   have hz_ball_ρf : ∀ v ∈ Metric.ball v₀ r, z v ∈ Metric.ball ((x₀, w₀) : E × E) ρf :=
     fun v hv => hz_ball_S v (hr_sub hv)
   have hz_ball_r : ∀ v ∈ Metric.ball v₀ r, z v ∈ Metric.ball ((x₀, w₀) : E × E) ρΦ :=
-    fun v hv => Metric.ball_subset_ball hρf_le_ρΦ (hz_ball_ρf v hv)
+    fun v hv => _root_.Metric.ball_subset_ball hρf_le_ρΦ (hz_ball_ρf v hv)
   have hz_PL : ∀ v ∈ Metric.ball v₀ r,
       z v ∈ Metric.closedBall ((x₀, w₀) : E × E) rPL := by
     intro v hv
@@ -1133,9 +1050,9 @@ private theorem intrinsicGeodesic_window_of_junction_data
   have hTfin_le_T' : Tfin ≤ T' := min_le_left _ _
   have hTfin_le_εgeo : Tfin ≤ εgeo := min_le_right _ _
   have hball_sub : Metric.ball v₀ rfin ⊆ Metric.ball v₀ r :=
-    Metric.ball_subset_ball hrfin_le_r
+    _root_.Metric.ball_subset_ball hrfin_le_r
   have hball_sub_geo : Metric.ball v₀ rfin ⊆ Metric.ball v₀ rgeo :=
-    Metric.ball_subset_ball hrfin_le_rgeo
+    _root_.Metric.ball_subset_ball hrfin_le_rgeo
   have hIoo_sub : Set.Ioo (-Tfin) Tfin ⊆ Set.Ioo (-T') T' :=
     Set.Ioo_subset_Ioo (by linarith) hTfin_le_T'
   have hIoo_sub_geo : ∀ s, s ∈ Set.Ioo (tₖ - Tfin) (tₖ + Tfin) →
@@ -1179,7 +1096,7 @@ private theorem intrinsicGeodesic_window_of_junction_data
     have := hballIn_sub_target hin
     exact interior_subset this.1
   have hz_cont_r : ContinuousOn z (Metric.ball v₀ rfin) :=
-    hz_cont.mono (Metric.ball_subset_ball (le_trans hrfin_le_r hr_le_rz))
+    hz_cont.mono (_root_.Metric.ball_subset_ball (le_trans hrfin_le_r hr_le_rz))
   have hz_ball_rfin : ∀ v ∈ Metric.ball v₀ rfin,
       z v ∈ Metric.ball ((x₀, w₀) : E × E) ρΦ :=
     fun v hv => hz_ball_r v (hball_sub hv)
@@ -1347,7 +1264,7 @@ private theorem intrinsicVelocityLift_window_of_junction_data
   have hTcap_le_εPL : Tcap ≤ εPL := min_le_right _ _
   have hΦ_cont' : ContinuousOn Φ
       ((Metric.ball ((x₀, w₀) : E × E) ρf) ×ˢ Set.Ioo (-Tcap) Tcap) :=
-    hΦ_cont.mono (Set.prod_mono (Metric.ball_subset_ball hρf_le_ρΦ)
+    hΦ_cont.mono (Set.prod_mono (_root_.Metric.ball_subset_ball hρf_le_ρΦ)
       (Set.Ioo_subset_Ioo (by linarith [hTcap_le_TΦ]) hTcap_le_TΦ))
   have hz_contAt : ContinuousAt z v₀ :=
     hz_cont.continuousAt (Metric.ball_mem_nhds _ hrz)
@@ -1363,15 +1280,15 @@ private theorem intrinsicVelocityLift_window_of_junction_data
   have hr_le_r₀ : r ≤ r₀ := min_le_left _ _
   have hr_le_rz : r ≤ rz := min_le_right _ _
   have hr_sub : Metric.ball v₀ r ⊆ S :=
-    subset_trans (Metric.ball_subset_ball hr_le_r₀) hr₀_sub
+    subset_trans (_root_.Metric.ball_subset_ball hr_le_r₀) hr₀_sub
   have hrIn_le_rOut : b.rIn ≤ b.rOut := le_of_lt b.rIn_lt_rOut
   have hballIn_sub_target : Metric.closedBall ((x₀, w₀) : E × E) b.rIn ⊆
       (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) :=
-    subset_trans (Metric.closedBall_subset_closedBall hrIn_le_rOut) hb_sub
+    subset_trans (_root_.Metric.closedBall_subset_closedBall hrIn_le_rOut) hb_sub
   have hz_ball_ρf : ∀ v ∈ Metric.ball v₀ r, z v ∈ Metric.ball ((x₀, w₀) : E × E) ρf :=
     fun v hv => hz_ball_S v (hr_sub hv)
   have hz_ball_r : ∀ v ∈ Metric.ball v₀ r, z v ∈ Metric.ball ((x₀, w₀) : E × E) ρΦ :=
-    fun v hv => Metric.ball_subset_ball hρf_le_ρΦ (hz_ball_ρf v hv)
+    fun v hv => _root_.Metric.ball_subset_ball hρf_le_ρΦ (hz_ball_ρf v hv)
   have hz_PL : ∀ v ∈ Metric.ball v₀ r,
       z v ∈ Metric.closedBall ((x₀, w₀) : E × E) rPL := by
     intro v hv
@@ -1429,9 +1346,9 @@ private theorem intrinsicVelocityLift_window_of_junction_data
   have hTfin_le_T' : Tfin ≤ T' := min_le_left _ _
   have hTfin_le_εgeo : Tfin ≤ εgeo := min_le_right _ _
   have hball_sub : Metric.ball v₀ rfin ⊆ Metric.ball v₀ r :=
-    Metric.ball_subset_ball hrfin_le_r
+    _root_.Metric.ball_subset_ball hrfin_le_r
   have hball_sub_geo : Metric.ball v₀ rfin ⊆ Metric.ball v₀ rgeo :=
-    Metric.ball_subset_ball hrfin_le_rgeo
+    _root_.Metric.ball_subset_ball hrfin_le_rgeo
   have hIoo_sub : Set.Ioo (-Tfin) Tfin ⊆ Set.Ioo (-T') T' :=
     Set.Ioo_subset_Ioo (by linarith) hTfin_le_T'
   have hIoo_sub_geo : ∀ s, s ∈ Set.Ioo (tₖ - Tfin) (tₖ + Tfin) →
@@ -1473,7 +1390,7 @@ private theorem intrinsicVelocityLift_window_of_junction_data
     intro v hv τ hτ
     exact hballIn_sub_target (hΦ_in' v hv τ hτ)
   have hz_cont_r : ContinuousOn z (Metric.ball v₀ rfin) :=
-    hz_cont.mono (Metric.ball_subset_ball (le_trans hrfin_le_r hr_le_rz))
+    hz_cont.mono (_root_.Metric.ball_subset_ball (le_trans hrfin_le_r hr_le_rz))
   have hshift_cont : ContinuousOn (fun vt : TangentSpace I p × ℝ => (vt.1, vt.2 - tₖ))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - Tfin) (tₖ + Tfin)) :=
     (continuousOn_fst).prodMk ((continuousOn_snd).sub continuousOn_const)
@@ -1602,7 +1519,7 @@ private theorem continuousOn_ball_prod_Icc_of_local_windows
     rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hW_eq
     exact ⟨by linarith [hW_eq.1], by linarith [hW_eq.2]⟩
   have hv_Wt : v ∈ Metric.ball v₀ (r (t : ℝ)) :=
-    Metric.ball_subset_ball (hρ_le t ht_S) hv
+    _root_.Metric.ball_subset_ball (hρ_le t ht_S) hv
   have hcwa : ContinuousWithinAt f Wt (v, x) := hcontWt _ ⟨hv_Wt, hx_Ioo⟩
   set N : Set (V × ℝ) := (Metric.ball v₀ ρ) ×ˢ (Metric.ball (t : ℝ) (ε (t : ℝ))) with hN
   have hN_open : IsOpen N := Metric.isOpen_ball.prod Metric.isOpen_ball
@@ -1610,7 +1527,7 @@ private theorem continuousOn_ball_prod_Icc_of_local_windows
     rw [Metric.mem_ball, Real.dist_eq] at hW_eq ⊢; exact hW_eq⟩
   have hN_sub_Wt : N ⊆ Wt := by
     rintro ⟨w, y⟩ ⟨hw, hy⟩
-    refine ⟨Metric.ball_subset_ball (hρ_le t ht_S) hw, ?_⟩
+    refine ⟨_root_.Metric.ball_subset_ball (hρ_le t ht_S) hw, ?_⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hy
     exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
   have hcwa_N : ContinuousWithinAt f N (v, x) := hcwa.mono hN_sub_Wt
@@ -1795,16 +1712,16 @@ private theorem intrinsicGeodesic_junctionData_of_lift_continuousOn
   have hwindow_source : ∀ v ∈ Metric.ball v₀ rgeo, ∀ s ∈ Set.Ioo (t - εgeo) (t + εgeo),
       intrinsicGeodesic (I := I) g hEnorm p v s ∈ (chartAt H α).source := by
     intro v hv s hs
-    exact hsrc_mem v (Metric.ball_subset_ball hrgeo_le_rsrc hv) s
+    exact hsrc_mem v (_root_.Metric.ball_subset_ball hrgeo_le_rsrc hv) s
       (Set.Ioo_subset_Ioo (by linarith [hεgeo_le_εsource]) (by linarith [hεgeo_le_εsource]) hs)
   refine ⟨rgeo, εgeo, hrgeo_pos, hεgeo_pos, hrgeo_le_rsrc, ?_, hwindow_source, ?_, ?_⟩
   · intro v hv
     have ht_geo : t ∈ Set.Ioo (t - εgeo) (t + εgeo) := ⟨by linarith, by linarith⟩
     have hread := hwindow_inner v hv t ht_geo
-    rwa [← hz_slice v (Metric.ball_subset_ball hrgeo_le_rsrc hv)] at hread
+    rwa [← hz_slice v (_root_.Metric.ball_subset_ball hrgeo_le_rsrc hv)] at hread
   · intro v hv s hs
     have hread := hwindow_inner v hv s hs
-    rw [← hphase_eq v (Metric.ball_subset_ball hrgeo_le_rsrc hv) s
+    rw [← hphase_eq v (_root_.Metric.ball_subset_ball hrgeo_le_rsrc hv) s
       (Set.Ioo_subset_Ioo (by linarith [hεgeo_le_εsource]) (by linarith [hεgeo_le_εsource]) hs)] at hread
     exact Metric.ball_subset_closedBall hread
   · intro v hv
@@ -1990,7 +1907,7 @@ private theorem exists_chartFlowData_of_zContinuousAt
   have hTf_pos : 0 < T_f := lt_min hT_pos hεN
   have hρf_le_rN : ρ_f ≤ (rN : ℝ) := min_le_right _ _
   have hΦ_cont_f : ContinuousOn Φ ((Metric.ball z₀ ρ_f) ×ˢ Set.Ioo (-T_f) T_f) :=
-    hΦ_C1.continuousOn.mono (Set.prod_mono (Metric.ball_subset_ball (min_le_left _ _))
+    hΦ_C1.continuousOn.mono (Set.prod_mono (_root_.Metric.ball_subset_ball (min_le_left _ _))
       (Set.Ioo_subset_Ioo (by linarith [min_le_left T εN]) (min_le_left _ _)))
   have hΦ0 : Φ (z₀, 0) = z₀ := hΦ_initial
   have hW_nhds : Metric.ball z₀ b.rIn ∈ nhds z₀ :=
@@ -2000,7 +1917,7 @@ private theorem exists_chartFlowData_of_zContinuousAt
       (ρ_f := ρ_f) (T_f := T_f) (z := z) (v₀ := v₀) (W := Metric.ball z₀ b.rIn)
       hρf_pos hTf_pos hΦ_cont_f hΦ0 hz_cont hz0 hW_nhds
   have hzv_rN : ∀ v ∈ S, z v ∈ Metric.closedBall z₀ (rN : ℝ) := fun v hv =>
-    Metric.ball_subset_closedBall (Metric.ball_subset_ball hρf_le_rN (hzS_ball v hv))
+    Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball hρf_le_rN (hzS_ball v hv))
   have hT'c_le_εN : T'c ≤ εN := le_trans (le_of_lt hT'c_lt) (min_le_right _ _)
   refine ⟨Φ, S, T'c, b.rOut, ρ_f, hS_open, hv₀_S, hT'c_pos, b.rOut_pos, hρf_pos,
     ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -2026,7 +1943,7 @@ private theorem exists_chartFlowData_of_zContinuousAt
     exact hda
   · intro v hv s hs
     have h_in := horbit_in v hv s hs
-    exact Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
+    exact _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
       (Metric.ball_subset_closedBall h_in)
   · intro v hv
     exact hflow.apply_initial (z v) (hzv_rN v hv)
@@ -2062,7 +1979,7 @@ private theorem exists_chartFlow_confined
   have hρf_le_rN : ρ_f ≤ (rN : ℝ) := min_le_right _ _
   have hballIn_sub : Metric.closedBall z₀ b.rIn ⊆
       (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) :=
-    subset_trans (Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)) hb_sub
+    subset_trans (_root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)) hb_sub
   obtain ⟨Mb, hMb_pos, hMb⟩ :=
     chartPhaseVF_bddOn_closedBall (I := I) g α z₀ hballIn_sub
   set ρ_z : ℝ := b.rIn - min b.rIn (Mb * εN) / 2 with hρz_def
@@ -2082,7 +1999,7 @@ private theorem exists_chartFlow_confined
   have hρw_le_ρf : ρ_w ≤ ρ_f := min_le_left _ _
   have hρw_le_ρz : ρ_w ≤ ρ_z := min_le_right _ _
   have hw_ball_rN : ∀ w ∈ Metric.ball z₀ ρ_w, w ∈ Metric.closedBall z₀ (rN : ℝ) := fun w hw =>
-    Metric.ball_subset_closedBall (Metric.ball_subset_ball
+    Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball
       (le_trans hρw_le_ρf hρf_le_rN) hw)
   have hρf_le_ρ : ρ_f ≤ ρ := min_le_left _ _
   set Tconf : ℝ := (b.rIn - ρ_z) / Mb with hTconf_def
@@ -2109,7 +2026,7 @@ private theorem exists_chartFlow_confined
     exact hconf s ⟨by linarith [hs.1, hT'_le_Tconf], by linarith [hs.2, hT'_le_Tconf]⟩
   refine ⟨Φ, b, T', ρ_w, hT'_pos, hρw_pos, hb_sub, ?_, ?_, hΦ_in, ?_⟩
   · exact hΦ_C1.continuousOn.mono (Set.prod_mono
-      (Metric.ball_subset_ball (le_trans hρw_le_ρf hρf_le_ρ))
+      (_root_.Metric.ball_subset_ball (le_trans hρw_le_ρf hρf_le_ρ))
       (Set.Ioo_subset_Ioo (by linarith [hT'_le_T]) hT'_le_T))
   · intro w hw s hs
     have hsεN : s ∈ Set.Ioo (-(εN : ℝ)) εN :=
@@ -2420,10 +2337,10 @@ private theorem intrinsicVelocityLift_window_of_flow
   have hrfin_le_r₀ : rfin ≤ r₀ := min_le_left _ _
   have hrfin_le_rz : rfin ≤ rz := min_le_right _ _
   have hz_ballρ : ∀ v ∈ Metric.ball v₀ rfin, z v ∈ Metric.ball z₀ ρ :=
-    fun v hv => hr₀_sub (Metric.ball_subset_ball hrfin_le_r₀ hv)
+    fun v hv => hr₀_sub (_root_.Metric.ball_subset_ball hrfin_le_r₀ hv)
   have hballIn_sub : Metric.closedBall z₀ b.rIn ⊆
       (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) :=
-    subset_trans (Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)) hballOut
+    subset_trans (_root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)) hballOut
   have hB2 : ∀ v ∈ Metric.ball v₀ rfin, ∀ s ∈ Set.Ioo (-T') T',
       intrinsicGeodesic (I := I) g hEnorm p v (tₖ + s) ∈ (chartAt H α).source ∧
       ((DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α
@@ -2431,7 +2348,7 @@ private theorem intrinsicVelocityLift_window_of_flow
         deriv (DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α
           (intrinsicGeodesic (I := I) g hEnorm p v)) (tₖ + s)) : E × E) = Φ (z v, s) := by
     intro v hv s hs
-    have hvz : v ∈ Metric.ball v₀ rz := Metric.ball_subset_ball hrfin_le_rz hv
+    have hvz : v ∈ Metric.ball v₀ rz := _root_.Metric.ball_subset_ball hrfin_le_rz hv
     exact intrinsicGeodesic_chart_confined_of_orbit (I := I) g hEnorm p v (α := α)
       (φ := fun s => Φ (z v, s)) (tₖ := tₖ) (T' := T')
       (fun s' hs' => (hballIn_sub (hΦ_in (z v) (hz_ballρ v hv) s' hs')).1)
@@ -2444,7 +2361,7 @@ private theorem intrinsicVelocityLift_window_of_flow
     intro v hv τ hτ
     exact hballIn_sub (hΦ_in (z v) (hz_ballρ v hv) τ hτ)
   have hz_cont_r : ContinuousOn z (Metric.ball v₀ rfin) :=
-    hz_cont.mono (Metric.ball_subset_ball hrfin_le_rz)
+    hz_cont.mono (_root_.Metric.ball_subset_ball hrfin_le_rz)
   have hshift_cont : ContinuousOn (fun vt : TangentSpace I p × ℝ => (vt.1, vt.2 - tₖ))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - T') (tₖ + T')) :=
     (continuousOn_fst).prodMk ((continuousOn_snd).sub continuousOn_const)
@@ -2578,7 +2495,7 @@ private theorem intrinsicGeodesic_window_of_zContinuousOn
   set r : ℝ := min rS r₀ with hr_def
   have hr_pos : 0 < r := lt_min hrS_pos hr₀
   have hr_S : Metric.ball v₀ r ⊆ S := fun x hx =>
-    hrS_sub (Metric.ball_subset_ball (min_le_left _ _) hx)
+    hrS_sub (_root_.Metric.ball_subset_ball (min_le_left _ _) hx)
   have hB2 : ∀ v ∈ Metric.ball v₀ r, ∀ s ∈ Set.Ioo (-T') T',
       intrinsicGeodesic (I := I) g hEnorm p v (tₖ + s) ∈ (chartAt H α).source ∧
       ((DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α
@@ -2591,7 +2508,7 @@ private theorem intrinsicGeodesic_window_of_zContinuousOn
       (fun s' hs' => (hball (hΦ_in v (hr_S hv) s' hs')).1)
       (fun s' hs' => hΦ_phase v (hr_S hv) s' hs')
       (hΦinitial v (hr_S hv)).symm
-      (hfootsrc v (Metric.ball_subset_ball (min_le_right _ _) hv)) s hs
+      (hfootsrc v (_root_.Metric.ball_subset_ball (min_le_right _ _) hv)) s hs
   refine ⟨r, T', hr_pos, hT'_pos, ?_⟩
   exact intrinsicGeodesic_window_of_flowData (I := I) g hEnorm p v₀
     (α := α) (Φ := Φ) (z₀ := z v₀) (z := z) (tₖ := tₖ) (r := r) (R := R) (T' := T') (ρ := ρ)
@@ -2611,7 +2528,7 @@ private theorem intrinsicGeodesic_window_of_zContinuousOn
       rw [h]; exact hΦ_in v (hr_S hv) (t - tₖ) hs')
     (fun v _ => rfl)
     (fun v hv => hΦinitial v (hr_S hv))
-    (hz_cont.mono (Metric.ball_subset_ball (min_le_right _ _)))
+    (hz_cont.mono (_root_.Metric.ball_subset_ball (min_le_right _ _)))
     (fun v hv => hz_ball v (hr_S hv))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -2715,10 +2632,10 @@ private theorem intrinsicVelocityLift_window_base
       (lt_min hδz_pos one_pos), lt_min hδ_pos hT'_pos, le_trans (min_le_right _ _)
       (min_le_right _ _), ?_, ?_, ?_, ?_⟩
     · intro v hv
-      exact hδz_sub (Metric.ball_subset_ball
+      exact hδz_sub (_root_.Metric.ball_subset_ball
         (le_trans (min_le_right _ _) (min_le_left _ _)) hv)
     · intro v hv t ht
-      have hvS : v ∈ Metric.ball v₀ rS := Metric.ball_subset_ball
+      have hvS : v ∈ Metric.ball v₀ rS := _root_.Metric.ball_subset_ball
         (le_trans (min_le_left _ _) (min_le_right _ _)) hv
       have htT' : t ∈ Set.Ioo (-T') T' := by
         rw [Set.mem_Ioo] at ht ⊢
@@ -2726,7 +2643,7 @@ private theorem intrinsicVelocityLift_window_base
       have h := (hB2 v hvS t htT').1
       rwa [zero_add] at h
     · intro v hv t ht
-      have hvS : v ∈ Metric.ball v₀ rS := Metric.ball_subset_ball
+      have hvS : v ∈ Metric.ball v₀ rS := _root_.Metric.ball_subset_ball
         (le_trans (min_le_left _ _) (min_le_right _ _)) hv
       have htT' : t ∈ Set.Ioo (-T') T' := by
         rw [Set.mem_Ioo] at ht ⊢
@@ -2738,7 +2655,7 @@ private theorem intrinsicVelocityLift_window_base
         rw [Metric.mem_ball, Prod.dist_eq]
         refine max_lt ?_ ?_
         · have : dist v v₀ < δ := by
-            have := Metric.ball_subset_ball
+            have := _root_.Metric.ball_subset_ball
               (le_trans (min_le_left _ _) (min_le_left _ _)) hv
             rwa [Metric.mem_ball] at this
           exact this
@@ -2843,13 +2760,13 @@ private theorem intrinsicVelocityLift_step_uniformWidth
     (z₀ := z₀) (Φ := Φ) (b := b) (T' := T') (ρ := ρ) hballOut
     hΦ_cont hΦ_phase hΦ_in hΦinitial
     (z := z) (tₖ := τ) (rz := min rz δ) (lt_min hrz hδ_pos)
-    (hz_cont.mono (Metric.ball_subset_ball (min_le_left _ _)))
+    (hz_cont.mono (_root_.Metric.ball_subset_ball (min_le_left _ _)))
     ?_ ?_ ?_
   · show z v₀ ∈ Metric.ball z₀ ρ
     rw [hz_def]; exact hphase_near
   · intro v _; rw [hz_def]
   · intro v hv
-    exact hsrc v (Metric.ball_subset_ball (min_le_right _ _) hv)
+    exact hsrc v (_root_.Metric.ball_subset_ball (min_le_right _ _) hv)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -2991,14 +2908,14 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
         by_cases hsc : s < c'
         · have hmem1 : ((v, s) : TangentSpace I p × ℝ) ∈
               (Metric.ball v₀ r') ×ˢ Set.Ioo a' c' :=
-            ⟨Metric.ball_subset_ball (min_le_left _ _) hv, ⟨hs.1, hsc⟩⟩
+            ⟨_root_.Metric.ball_subset_ball (min_le_left _ _) hv, ⟨hs.1, hsc⟩⟩
           exact ((hcont' _ hmem1).continuousAt
             ((Metric.isOpen_ball.prod isOpen_Ioo).mem_nhds hmem1)).continuousWithinAt
         · push Not at hsc
           have hs_lt : s < τ + T' := (lt_max_iff.mp hs.2).resolve_left (not_lt.mpr hsc)
           have hmem2 : ((v, s) : TangentSpace I p × ℝ) ∈
               (Metric.ball v₀ r'') ×ˢ Set.Ioo (τ - T') (τ + T') :=
-            ⟨Metric.ball_subset_ball (min_le_right _ _) hv,
+            ⟨_root_.Metric.ball_subset_ball (min_le_right _ _) hv,
               ⟨by rw [hτ_def]; linarith only [hsc, hm_pos, hT'_pos], hs_lt⟩⟩
           exact ((hstep _ hmem2).continuousAt
             ((Metric.isOpen_ball.prod isOpen_Ioo).mem_nhds hmem2)).continuousWithinAt

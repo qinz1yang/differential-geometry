@@ -13,9 +13,9 @@ namespace ObservedHistory
 
 universe u
 
-theorem exists_tracedKappa_le_of_pre841_P6D2 {H : ℕ → ObservedHistory.{u}}
+theorem exists_tracedKappa_le_of_pre841 {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
-    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K H t y R hR) (σ : ℕ → ℝ)
+    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data H t y R hR) (σ : ℕ → ℝ)
     (hσ : Tendsto (fun n => σ n * Real.sqrt (R n)) atTop atTop) :
     ∃ ρnc : ℕ → ℝ, (∀ n, ρnc n ≤ σ n) ∧
       Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧
@@ -31,7 +31,7 @@ theorem exists_tracedKappa_le_of_pre841_P6D2 {H : ℕ → ObservedHistory.{u}}
           ENNReal.ofReal (d.kappa * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' :=
-  exists_tracedKappa_le_P6D2 d.volume_ge σ hσ
+  exists_tracedKappa_le d.volume_ge σ hσ
 
 end ObservedHistory
 

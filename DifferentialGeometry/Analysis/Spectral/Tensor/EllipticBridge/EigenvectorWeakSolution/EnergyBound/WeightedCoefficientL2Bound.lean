@@ -65,7 +65,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le
   · refine ⟨1, zero_le_one, ?_⟩
     have htop : eLpNorm w 2 μw = (⊤ : ℝ≥0∞) := top_unique (not_lt.mp hw)
     change eLpNorm (fun y => c y * w y) 2 μw ≤ ENNReal.ofReal 1 * eLpNorm w 2 μw
-    rw [htop, ENNReal.ofReal_one, one_mul]
+    rw [htop, _root_.ENNReal.ofReal_one, one_mul]
     exact le_top
   have hcontOn_K : ContinuousOn c K := hc.continuousOn.mono hK_in
   have hbdd : ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖c y‖ ≤ C := by

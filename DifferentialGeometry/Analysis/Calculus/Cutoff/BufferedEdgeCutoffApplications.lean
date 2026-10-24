@@ -22,7 +22,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
 
-theorem cfs23_row_scalar {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem row_scalar {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ x1 x2 : H →L[ℝ] ℝ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
@@ -51,7 +51,7 @@ theorem cfs23_row_scalar {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : 
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • f p) ∧
         ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ((1 - s) • F p + s • f p)‖ ≤
           10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) := by
-  refine cfs23_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U
+  refine bufferedEdgeCutoff_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U
     η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h hhI hhg hxρF ?_ hedge
   intro p hD
   refine ⟨?_, (hedgeblock p hD).2⟩
@@ -62,7 +62,7 @@ theorem cfs23_row_scalar {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : 
 
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
 
-theorem cfs23_relative_support {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem relative_support {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -85,7 +85,7 @@ theorem cfs23_relative_support {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (h
         {z | 0 < xρ z}) → ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) ∧
       ((¬∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) →
         cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 (f p) = 0) := by
-  have hloc := cfs23_support R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2
+  have hloc := support R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2
     hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h hhg hxρF hedgeblock hedge p
   refine ⟨fun hcl => ?_, fun hnot => (hloc hnot).self_of_nhds⟩
   by_contra hnot

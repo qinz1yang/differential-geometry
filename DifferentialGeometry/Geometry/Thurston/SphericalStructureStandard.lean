@@ -1,5 +1,6 @@
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 
@@ -53,21 +54,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-theorem geometrizes_of_sphericalStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .spherical) :
-    Geometrizes P :=
-  geometrizes_of_isStandardFactor P (DifferentialGeometry.Geometry.isStandardFactor_of_sphericalStructure P g hg)
-
 def SphericalProductStandardConnectedSum : Prop :=
   ∀ (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier),
     g.model = .sphericalProduct → isStandardConnectedSum P.Carrier
-
-theorem geometrizes_of_sphericalProductStructure
-    (hS : SphericalProductStandardConnectedSum.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    Geometrizes P :=
-  geometrizes_of_isPoincareStandard P (hS P g hg)
 
 end DifferentialGeometry.Topology.ThreeManifold

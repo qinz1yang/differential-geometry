@@ -8,7 +8,7 @@ open Set Filter Function
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
 
 namespace IndexOnePartner
@@ -914,7 +914,6 @@ where
         calc 8 * δ < |f x - f q| := h8
           _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
       linarith only [h8', hδ]
-
   exists_raise_between_sep : ∀ r hr, f r ∉ Ioo (f p + 4 * δ) (f q + 4 * δ) →
       f r + (D.chart r hr).R ^ 2 / 2 + ε < f p + 4 * δ ∨
         f q + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 := by
@@ -938,7 +937,6 @@ where
       have hge : f q + 4 * δ ≤ f r := by
         by_contra hcon; exact hrb ⟨hlt, lt_of_not_ge hcon⟩
       rw [abs_of_pos (by linarith only [hge, hδ])] at h8q; linarith only [h8q, h1, hε, hεδ, hδ]
-
   exists_raise_between_in : ∀ r hr, f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
       f p + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 ∧
         f r + (D.chart r hr).R ^ 2 / 2 + ε < f q + 4 * δ := by
@@ -957,7 +955,6 @@ where
     rcases le_or_gt (f r) (f q) with hle | hlt
     · rw [abs_of_nonpos (by linarith only [hle])] at h8q; constructor <;> linarith only [h8p, h8q, hrb1, hrb2, h1, hε, hεδ, hδ]
     · rw [abs_of_pos (by linarith only [hlt])] at h8q; linarith only [h8q, hrb2, hδ]
-
   exists_raise_between_nocommon : ∀ r hr s hs, r ∉ {x | f p < f x ∧ f x < f q} → s ∈ {x | f p < f x ∧ f x < f q} →
       f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) → f s ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
       ∀ x ∈ (D.chart r hr).χ '' {y | morseNorm n y < r'}, ∀ t,

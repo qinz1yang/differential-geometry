@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-local instance instMetricNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricNZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -28,7 +28,7 @@ local instance instMetricNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedNZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -37,7 +37,7 @@ local instance instChartedNZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricCZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -46,7 +46,7 @@ local instance instMetricCZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-local instance instMetricNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricNRVZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -55,7 +55,7 @@ local instance instMetricNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedNRVZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -64,7 +64,7 @@ local instance instChartedNRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricCRVZa {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -73,7 +73,7 @@ local instance instMetricCRVZa_KC3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem egp03_full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -99,8 +99,8 @@ theorem egp03_full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
               ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty →
             ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (600 * Δ * ρ i),
               |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw P.edge i x| < E := by
-  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := egp03_row hΔ hβ₂ hβ₂1 hE
-  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := egp03_zero_supplier_egpRaw_ZERO hΔ hβ₂ hβ₂1 hE
+  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := exists_sign_raw_alignment_of_edge_chart hΔ hβ₂ hβ₂1 hE
+  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := zero_supplier_egpRaw hΔ hβ₂ hβ₂1 hE
   refine ⟨max L₁ L₂, min η₁ η₂, lt_max_of_lt_left hL₁, lt_min hη₁ hη₂, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz P hb hs
     hβ1 hLmax hΛ hLΛ hμ hτ he hT i hi
@@ -111,7 +111,7 @@ theorem egp03_full_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
     (hb.trans (min_le_right _ _)) hs (hβ1.trans (min_le_right _ _))
     ((le_max_right _ _).trans hLmax) hΛ hLΛ he hT i hi⟩
 
-theorem egp04_row_RVZ {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem edgeComparison_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -154,7 +154,7 @@ theorem egp04_row_RVZ {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) 
                       mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
                     a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ := by
   obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := egp04_row hΔ hβ₂ hβ₂1 hθ hθ1
-  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := egp04_zero_row hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := zero_row hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨max L₁ L₂, min η₁ η₂, lt_max_of_lt_left hL₁, lt_min hη₁ hη₂, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi

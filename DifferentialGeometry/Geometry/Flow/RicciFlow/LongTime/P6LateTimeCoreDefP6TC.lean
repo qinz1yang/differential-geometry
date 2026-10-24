@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def CanonicalLateTimeCore_P6X
+def CanonicalLateTimeCore
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) : Prop :=
@@ -34,17 +35,17 @@ def CanonicalLateTimeCore_P6X
             metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y
 
-theorem canonicalLateCore_of_timeCore_P6TC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_timeCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) : CanonicalLateCore_P6X F ε C1 C2 := by
+    (h : CanonicalLateTimeCore F ε C1 C2 Ctime) : CanonicalLateCore F ε C1 C2 := by
   intro A hA
   obtain ⟨K1, T, hK1, hT, hB⟩ := h A hA
   exact ⟨K1, T, hK1, hT, fun n t p r hTt ht hs hv y hy hK => (hB n t p r hTt ht hs hv y hy hK).1⟩
 
-theorem largerBallCanonicalLateSupply_of_timeCore_P6TC {P : OrientedThreeStage.{u}}
+theorem largerBallCanonicalLateSupply_of_timeCore {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime) :
-    LargerBallCanonicalLateSupply_P6A F ε C1 C2 :=
-  canonicalLateCore_iff_P6X.mp (canonicalLateCore_of_timeCore_P6TC h)
+    (h : CanonicalLateTimeCore F ε C1 C2 Ctime) :
+    largerBallCanonicalLateSupply F ε C1 C2 :=
+  canonicalLateCore_iff_P6X.mp (canonicalLateCore_of_timeCore h)
 
 end DifferentialGeometry.RicciFlow.LongTime

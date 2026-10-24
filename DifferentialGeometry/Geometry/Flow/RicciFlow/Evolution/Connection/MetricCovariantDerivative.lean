@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.RegularityHypotheses
+import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -23,32 +24,6 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 variable {Idx : Type} [Fintype Idx] [DecidableEq Idx]
 variable {u : Set M}
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricInner_mdiffAt
-    (g : SmoothRiemannianMetric I M)
-    {Y Z : Π b : M, TangentSpace I b}
-    (hY : ContMDiff I (I.prod 𝓘(Real, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (Y b)))
-    (hZ : ContMDiff I (I.prod 𝓘(Real, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (Z b)))
-    (x : M) :
-    MDifferentiableAt I 𝓘(Real, Real) (fun b : M => g.inner b (Y b) (Z b)) x := by
-  have hg : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[Real] E →L[Real] Real)
-        (E := fun x : M => TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real) b
-        (g.inner b)) := g.contMDiff
-  have hgY : ContMDiff I (I.prod 𝓘(Real, E →L[Real] Real)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[Real] Real)
-        (E := fun x : M => TangentSpace I x →L[Real] Real) b (g.inner b (Y b))) :=
-    ContMDiff.clm_bundle_apply
-      (E₁ := fun x : M => TangentSpace I x)
-      (E₂ := fun x : M => TangentSpace I x →L[Real] Real)
-      (b := fun b : M => b)
-      (ϕ := fun b => g.inner b) (v := fun b => Y b) hg hY
-  exact ((DifferentialGeometry.Geometry.Connection.cotangentCov_pairing_contMDiff hgY hZ)
-    x).mdifferentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in

@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Real.Pi.Bounds
 import DifferentialGeometry.Topology.Manifold.Sard
 import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
+import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
 
 set_option autoImplicit false
 
@@ -26,25 +27,20 @@ theorem circle_contMDiff_im_mul (c : Circle) :
 theorem circle_mfderiv_bijective {f : Circle → Circle} {z : Circle}
     (h : mfderiv (𝓡 1) (𝓡 1) f z ≠ 0) :
     Function.Bijective (mfderiv (𝓡 1) (𝓡 1) f z) := by
-  set L := mfderiv (𝓡 1) (𝓡 1) f z
   have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1 := by simp
-  let L' : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) := L.toLinearMap
-  obtain ⟨v, hv⟩ : ∃ v, L' v ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    exact h (ContinuousLinearMap.ext hcon)
-  have hv0 : v ≠ 0 := fun h0 => hv (by rw [h0, map_zero])
-  have hinj : Function.Injective L' := by
-    rw [injective_iff_map_eq_zero]
-    intro u hu
-    obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hrank u
-    have hu' : c • L' v = 0 := by
-      rw [← map_smul]
-      exact hu
-    rcases smul_eq_zero.mp hu' with hc | hc
-    · rw [hc, zero_smul]
-    · exact absurd hc hv
-  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+  let L' : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
+    (mfderiv (𝓡 1) (𝓡 1) f z).toLinearMap
+  have hL' : L' ≠ 0 := by
+    intro hzero
+    apply h
+    apply ContinuousLinearMap.ext
+    intro v
+    exact congrArg
+      (fun L : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) => L v) hzero
+  have hbij : Function.Bijective L' :=
+    DifferentialGeometry.Analysis.LinearMap.bijective_of_ne_zero_of_finrank_eq_one hrank hL'
+  change Function.Bijective L'
+  exact hbij
 
 theorem circle_eventually_ne_of_mfderiv_ne_zero {f : Circle → Circle}
     (hf : ContMDiff (𝓡 1) (𝓡 1) ∞ f) {z : Circle} (h : mfderiv (𝓡 1) (𝓡 1) f z ≠ 0) :
@@ -99,12 +95,23 @@ theorem circle_exists_regular_mem {f : Circle → Circle} (hf : ContMDiff (𝓡 
   have hδπ : δ < Real.pi / 2 := lt_of_le_of_lt hδ1 (by linarith [Real.pi_gt_three])
   let g : Circle → ℝ := fun w => ((Circle.exp (-θp) * f w : Circle) : ℂ).im
   have hg : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ g := (circle_contMDiff_im_mul _).comp hf
-  have hgc : HasCompactSupport g := isClosed_tsupport g |>.isCompact
+  have hnull : MeasureTheory.volume (g '' {x | ¬ Function.Surjective
+      (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) g x)}) = 0 := by
+    simpa only [Set.mem_univ, true_and] using
+      hg.sard_of_isCompact isCompact_univ MeasureTheory.volume
+  have hgood : ∀ᵐ r ∂MeasureTheory.volume, r ∉ g '' {x | ¬ Function.Surjective
+      (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) g x)} := by
+    rw [MeasureTheory.ae_iff]
+    simpa only [not_not, Set.ofPred_mem_eq] using hnull
   have hsin : Real.sin (-δ) < Real.sin δ := by
     rw [Real.sin_neg]
     have := Real.sin_pos_of_pos_of_lt_pi hδ (by linarith [Real.pi_gt_three])
     linarith
-  obtain ⟨r, hr, hreg⟩ := hg.exists_regular_value_of_hasCompactSupport hgc hsin
+  obtain ⟨r, hr, hreg⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae
+    (show MeasureTheory.volume (Ioo (Real.sin (-δ)) (Real.sin δ)) ≠ 0 by
+      rw [Real.volume_Ioo]
+      exact (ENNReal.ofReal_pos.mpr (sub_pos.mpr hsin)).ne')
+    (MeasureTheory.ae_restrict_of_ae hgood)
   have hr1 : r ∈ Icc (-1 : ℝ) 1 := by
     constructor
     · have := Real.neg_one_le_sin (-δ)
@@ -123,10 +130,20 @@ theorem circle_exists_regular_mem {f : Circle → Circle} (hf : ContMDiff (𝓡 
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
     constructor <;> linarith [hθ.1, hθ.2, min_le_left δ₀ 1]
   · intro z hz
+    have hgne : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) g z ≠ 0 := by
+      intro hzero
+      apply hreg
+      refine ⟨z, ?_, ?_⟩
+      · simp only [Set.mem_ofPred_eq]
+        rw [hzero]
+        intro hsurj
+        obtain ⟨v, hv⟩ := hsurj (1 : ℝ)
+        have hv' : (0 : ℝ) = 1 := hv
+        norm_num at hv'
+      · change ((Circle.exp (-θp) * f z : Circle) : ℂ).im = r
+        rw [hz, ← Circle.exp_add, show -θp + (θp + θ) = θ by ring, Circle.coe_exp]
+        rw [Complex.exp_ofReal_mul_I_im, hθdef, Real.sin_arcsin hr1.1 hr1.2]
     apply circle_mfderiv_ne_zero_of_im hf (Circle.exp (-θp))
-    apply hreg
-    change ((Circle.exp (-θp) * f z : Circle) : ℂ).im = r
-    rw [hz, ← Circle.exp_add, show -θp + (θp + θ) = θ by ring, Circle.coe_exp]
-    rw [Complex.exp_ofReal_mul_I_im, hθdef, Real.sin_arcsin hr1.1 hr1.2]
+    exact hgne
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

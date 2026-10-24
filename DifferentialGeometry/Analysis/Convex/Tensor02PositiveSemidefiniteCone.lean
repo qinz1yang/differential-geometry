@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Convex.ProperConeFace
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
+import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 
 set_option autoImplicit false
 
@@ -86,13 +86,13 @@ theorem mem_tensor02PositiveSemidefinite_dualZeroFace {x : M}
   constructor
   · rintro ⟨hA, hv⟩
     refine ⟨hA, ?_⟩
-    exact (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+    exact (eq_zero_iff_mem_twoTensorLeftKernel
       (I := I) (M := M) A
       (mem_tensor02PositiveSemidefiniteCone.mp hA).1
       (mem_tensor02PositiveSemidefiniteCone.mp hA).2).mp hv
   · rintro ⟨hA, hv⟩
     refine ⟨hA, ?_⟩
-    exact (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+    exact (eq_zero_iff_mem_twoTensorLeftKernel
       (I := I) (M := M) A
       (mem_tensor02PositiveSemidefiniteCone.mp hA).1
       (mem_tensor02PositiveSemidefiniteCone.mp hA).2).mpr hv

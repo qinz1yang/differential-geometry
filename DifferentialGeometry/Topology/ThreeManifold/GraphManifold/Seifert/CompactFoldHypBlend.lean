@@ -130,7 +130,7 @@ theorem canon_zero_vertexTwo : canon σ 0 σ.vertexTwo = tauTwo σ := by
   change canonForm (tauOne σ) ‖mob σ.vertexOne σ.vertexTwo‖ = _
   have hn : ‖mob σ.vertexOne σ.vertexTwo‖ = sideOneTwo σ := by
     rw [← norm_rotOne h, rotOne_vertexTwo h, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (sideOneTwo_pos h), Complex.norm_exp_ofReal_mul_I, mul_one]
+      abs_of_pos (sideOneTwo_pos h), _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   rw [hn, ← oplus_tauOne_tauTwo h]
   exact canonForm_oplus tauOne_lt_one (by linarith [tauOne_pos h])
     (by nlinarith [tauOne_pos h, tauTwo_pos h])

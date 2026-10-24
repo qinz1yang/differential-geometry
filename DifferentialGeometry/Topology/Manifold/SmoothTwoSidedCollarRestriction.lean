@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SmoothTwoSidedCollar
 
@@ -90,5 +90,51 @@ theorem restrictRadius_neighborhood_le (ε : ℝ) (hε : 0 < ε) (hle : ε ≤ c
   rintro y ⟨q, rfl⟩
   exact (c.toDiffeomorph
     (q.1, ⟨q.2.val, (Ioo_subset_Ioo (neg_le_neg hle) hle) q.2.property⟩)).property
+
+
+theorem exists_radius_restrictRadius_neighborhood_subset [CompactSpace S] [Nonempty S]
+    (d : SmoothTwoSidedCollar I J e) {V : Set M} (hV : IsOpen V)
+    (heV : ∀ x, e x ∈ V) :
+    ∃ (r : ℝ) (hr : 0 < r) (hrd : r ≤ d.radius),
+      ((d.restrictRadius r hr hrd).neighborhood : Set M) ⊆ V := by
+  let N : Set (S × ℝ) := d.toPartialDiffeomorph ⁻¹' V
+  have hN : ∀ x : S, N ∈ 𝓝 (x, (0 : ℝ)) := by
+    intro x
+    have hx : (x, (0 : ℝ)) ∈ d.toPartialDiffeomorph.source := by
+      rw [d.toPartialDiffeomorph_source]
+      exact ⟨trivial, neg_lt_zero.mpr d.radius_pos, d.radius_pos⟩
+    have hval : d.toPartialDiffeomorph (x, (0 : ℝ)) = e x := by
+      exact (d.toPartialDiffeomorph_apply
+        (x, ⟨0, neg_lt_zero.mpr d.radius_pos, d.radius_pos⟩)).trans (d.toFun_zero x)
+    exact (d.toPartialDiffeomorph.toOpenPartialHomeomorph.continuousAt hx).preimage_mem_nhds
+      (hV.mem_nhds (by
+        change d.toPartialDiffeomorph (x, (0 : ℝ)) ∈ V
+        rw [hval]
+        exact heV x))
+  have hprod : N ∈ nhdsSet (univ : Set S) ×ˢ 𝓝 (0 : ℝ) :=
+    isCompact_univ.mem_nhdsSet_prod_of_forall (fun x _ => by
+      simpa [nhds_prod_eq] using hN x)
+  obtain ⟨A, hA, B, hB, hAB⟩ := Filter.mem_prod_iff.mp hprod
+  have hAall : ∀ x : S, x ∈ A := by
+    have hAu : A = univ := by simpa using hA
+    simp [hAu]
+  obtain ⟨δ, hδ, hδB⟩ := Metric.mem_nhds_iff.mp hB
+  let r := min δ d.radius
+  have hr : 0 < r := lt_min hδ d.radius_pos
+  refine ⟨r, hr, min_le_right _ _, ?_⟩
+  rw [d.restrictRadius_neighborhood]
+  rintro _ ⟨q, rfl⟩
+  have hqB : q.2.val ∈ B := by
+    apply hδB
+    rw [Real.ball_eq_Ioo]
+    simp only [zero_sub, zero_add, mem_Ioo]
+    constructor
+    · linarith [q.2.property.1, min_le_left δ d.radius]
+    · exact q.2.property.2.trans_le (min_le_left _ _)
+  have hq := hAB (show (q.1, q.2.val) ∈ A ×ˢ B from ⟨hAall q.1, hqB⟩)
+  change d.toPartialDiffeomorph (q.1, q.2.val) ∈ V at hq
+  rwa [d.toPartialDiffeomorph_apply
+    (q.1, ⟨q.2.val, (Ioo_subset_Ioo (neg_le_neg (min_le_right δ d.radius))
+      (min_le_right δ d.radius)) q.2.property⟩)] at hq
 
 end DifferentialGeometry.Topology.SmoothTwoSidedCollar

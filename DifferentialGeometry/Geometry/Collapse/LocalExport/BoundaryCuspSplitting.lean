@@ -1,5 +1,24 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 
@@ -18,10 +37,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem lc88_cusp_splitting_req_BCUSP1
+theorem cusp_splitting_req
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -57,7 +76,7 @@ theorem lc88_cusp_splitting_req_BCUSP1
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∀ᶠ n in atTop,
         ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
-          (cuspTolerance_BCUSP1 (β 1) βd εN),
+          (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
           ∀ L γd : ℝ, 0 ≤ L → βd < γd → γd < 1 →
             1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
@@ -77,7 +96,7 @@ theorem lc88_cusp_splitting_req_BCUSP1
               ∀ x, (ρ ((P.cusp.collar i).toFun q₀))⁻¹ *
                   (riemannianEDistOf (g n) x ((P.cusp.collar i).toFun q₀)).toReal ≤ βd⁻¹ + βd →
                 (f.toFun x).snd = (invFunOn (P.cusp.collar i).toFun cuspDomain x).1 := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := lc88_boundary_collapse_packet_req_BCUSP1 hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -105,14 +124,14 @@ theorem lc88_cusp_splitting_req_BCUSP1
   obtain ⟨P, hP, hratio, ρ, hρpos, -, -, -, -, hcert, -⟩ := hn
   refine ⟨P, hP, ρ, hρpos, fun L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95 => ?_⟩
   have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
-  have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
+  have h1000 := cuspTolerance_le_thousandth (β 1) βd εN
   have hz96 : q₀.2.val 0 ≤ 96 := by
     have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
     linarith
   have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
     (hcert _ (hrL L hL) hcond i q₀ hz96).le
-  exact (P.cusp_splitting_BCUSP1 (le_trans (by norm_num) hK) h1000 i βd γd L
+  exact (P.cusp_splitting (le_trans (by norm_num) hK) h1000 i βd γd L
     (ρ ((P.cusp.collar i).toFun q₀)) q₀ (hρpos _) hβd hβγ hγ1 hL hratio
-    (cuspTolerance_le_request_BCUSP1 _ _ _) hρL hz2 hz98 h5 h95).1
+    (cuspTolerance_le_request _ _ _) hρL hz2 hz98 h5 h95).1
 
 end DifferentialGeometry.Geometry.Collapse

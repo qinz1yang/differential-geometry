@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallFixedC11PB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-def PickedBallWindowSeed_C11PB (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
+def PickedBallWindowSeed (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier)
     (O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
@@ -26,13 +27,13 @@ def PickedBallWindowSeed_C11PB (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
     riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v') O x ≤ D
 
-theorem pickedBallWindowSeed_zero_C11PB (β qthr : ℝ) (K : RetainedCoreHistory.{u})
+theorem pickedBallWindowSeed_zero (β qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
-    PickedBallWindowSeed_C11PB β 0 qthr K j v w O D := by
+    PickedBallWindowSeed β 0 qthr K j v w O D := by
   intro x hx
   simp [riemannianBallOf] at hx
 
-theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
+theorem pickedBallGrad_of_hgood {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
@@ -40,7 +41,7 @@ theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ �
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ)) (n : ℕ) (j : Fin (K n).eventCount) (v : ℝ)
     (hv2 : v < (K n).time j.succ)
@@ -50,14 +51,14 @@ theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ �
     (hav : (aSeed n : ℝ) ≤ v - β / ((K n).toHistory.event j).incoming.flow.scalar v w)
     (hvs : v ≤ (σ n : ℝ))
     (hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ v - β / ((K n).toHistory.event j).incoming.flow.scalar v w)
-    (hseed : PickedBallWindowSeed_C11PB β Rad (Cg * R n) (K n) j v w
+    (hseed : PickedBallWindowSeed β Rad (Cg * R n) (K n) j v w
       ((seedTrace n).point j.castSucc h1 h2)
       (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
             ((K n).toHistory.activeStage_mono (has n))
             ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    PickedBallGrad_C11PB β Rad (Cg * R n) Cgrad (K n) j v w := by
+    PickedBallGrad β Rad (Cg * R n) Cgrad (K n) j v w := by
   intro x hx v' hv' hwin hRx ξ
   have hd := hseed x hx v' hv' hwin hRx
   have hv'h : v' ≤ (K n).toHistory.horizon :=
@@ -65,7 +66,7 @@ theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ �
   let τ : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨v', ((K n).toHistory.time_nonneg _).trans hv'.1.le, hv'h⟩
   have hact : (K n).toHistory.activeStage τ = j.castSucc :=
-    (K n).activeStage_eq_castSucc_C11PB j τ hv'.1 (hv'.2.trans hv2)
+    (K n).activeStage_eq_castSucc j τ hv'.1 (hv'.2.trans hv2)
   have hav' : aSeed n ≤ τ := by
     change (aSeed n : ℝ) ≤ v'
     linarith
@@ -109,7 +110,7 @@ theorem pickedBallGrad_of_hgood_C11PB {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ �
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
+theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -174,7 +175,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ))
     (hseedPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -202,7 +203,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallWindowSeed_C11PB θ₀ Rad (Cg * R n) (K n) j' v w
+          PickedBallWindowSeed θ₀ Rad (Cg * R n) (K n) j' v w
             ((seedTrace n).point j'.castSucc h1 h2)
             (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
                 (σ n)) ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -234,9 +235,9 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallKappa_C11PB θ₀ Rad (ρV n) κ (K n) j' v w) :
-    ObservedHistory.ShallowSliceRC_C11SH η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  refine ObservedHistory.shallowSliceRC_of_pickedBall_C11PB (Cgrad := Cgrad) hθ₀ hθ₀2 hεle hκ hphi
+          PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :
+    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallowSliceRC_of_pickedBall (Cgrad := Cgrad) hθ₀ hθ₀2 hεle hκ hphi
     hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ
     hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hgood ?_ hκPB
   intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
@@ -254,7 +255,7 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_seed_C11PB
   have hσ2R : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
   have hLsq : (θ₀ - σ₁) / R n ≤ L n ^ 2 / R n :=
     div_le_div_of_nonneg_right (by nlinarith) hRn.le
-  exact pickedBallGrad_of_hgood_C11PB K hgood hC2 n j' v hv2 h1 h2 w (by linarith) (by linarith)
+  exact pickedBallGrad_of_hgood K hgood hC2 n j' v hv2 h1 h2 w (by linarith) (by linarith)
     (by linarith) (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

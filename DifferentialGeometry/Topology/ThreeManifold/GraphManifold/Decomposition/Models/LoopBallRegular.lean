@@ -11,23 +11,23 @@ theorem loopBallDefining_regular (z : loopCircleBase) (hz : loopBallDefining z =
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopBallDefining z ≠ 0 := by
   classical
   have hz0 := loopBallDefining_zero.mp hz
-  have ht : loopCircleSection z ∈ loopActualBallChart.target := hz0.1
-  let x := loopActualBallChart.symm (loopCircleSection z)
-  have hxs : x ∈ loopActualBallChart.source := loopActualBallChart.symm.map_source ht
+  have ht : loopCircleSection z ∈ loopBallChart.target := hz0.1
+  let x := loopBallChart.symm (loopCircleSection z)
+  have hxs : x ∈ loopBallChart.source := loopBallChart.symm.map_source ht
   have hxn : ‖x‖ = 1 := hz0.2
-  have hxv : loopActualBallChart x = loopCircleSection z :=
-    loopActualBallChart.right_inv ht
-  have hxd : loopActualBallChart x ∈ loopCircleDomain := by
+  have hxv : loopBallChart x = loopCircleSection z :=
+    loopBallChart.right_inv ht
+  have hxd : loopBallChart x ∈ loopCircleDomain := by
     rw [hxv]
     exact loopCircleSection_domain z
-  let f : ℝ → SphereCarrier.{0} := fun r => loopActualBallChart (r • x)
+  let f : ℝ → SphereCarrier.{0} := fun r => loopBallChart (r • x)
   have hr : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun r : ℝ => r • x) :=
     (show ContDiff ℝ ∞ (fun r : ℝ => r • x) from
       contDiff_id.smul contDiff_const).contMDiff
   have hf : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 3) ∞ f 1 := by
     have h1 : (1 : ℝ) • x = x := one_smul ℝ x
-    exact (loopActualBallChart.contMDiffOn_toFun.contMDiffAt
-      (loopActualBallChart.open_source.mem_nhds (h1.symm ▸ hxs))).comp 1 hr.contMDiffAt
+    exact (loopBallChart.contMDiffOn_toFun.contMDiffAt
+      (loopBallChart.open_source.mem_nhds (h1.symm ▸ hxs))).comp 1 hr.contMDiffAt
   have hf1 : f 1 = loopCircleSection z := by simp only [f, one_smul, hxv]
   have hd1 : f 1 ∈ loopCircleDomain := by simpa only [f, one_smul] using hxd
   have hn : ∀ᶠ r in 𝓝 (1 : ℝ), f r ∈ loopCircleDomain :=
@@ -62,20 +62,20 @@ theorem loopBallDefining_regular (z : loopCircleBase) (hz : loopBallDefining z =
     filter_upwards [hn, Ioo_mem_nhds (by norm_num : (9 / 10 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 11 / 10)] with r hd hb
     have hp : 0 < r := (by norm_num : (0 : ℝ) < 9 / 10).trans hb.1
-    have hrs : r • x ∈ loopActualBallChart.source := by
-      rw [loopActualBallChart_source, mem_ball_zero_iff, norm_smul, hxn, mul_one,
+    have hrs : r • x ∈ loopBallChart.source := by
+      rw [loopBallChart_source, mem_ball_zero_iff, norm_smul, hxn, mul_one,
         Real.norm_of_nonneg hp.le]
       exact hb.2.trans (by norm_num : (11 / 10 : ℝ) < 6 / 5)
     have hqr : q r = ⟨f r,hd⟩ := by
       apply Subtype.ext
       exact ite_eq_left hd
-    have hct : loopCircleSection (c r) ∈ loopActualBallChart.target := by
+    have hct : loopCircleSection (c r) ∈ loopBallChart.target := by
       change loopCircleSection (loopCircleProjection (q r)) ∈ _
       rw [hqr]
       rw [loopBallRotation_section hrs hd]
-      exact loopActualBallChart.map_source (loopBallRotation_source hrs 1)
+      exact loopBallChart.map_source (loopBallRotation_source hrs 1)
     rw [loopBallDefining_target hct]
-    change loopBallProfile ‖loopActualBallChart.symm
+    change loopBallProfile ‖loopBallChart.symm
       (loopCircleSection (loopCircleProjection (q r)))‖ = _
     rw [hqr, loopBallRotation_inverse_norm hrs hd, norm_smul, hxn, mul_one,
       Real.norm_of_nonneg hp.le,

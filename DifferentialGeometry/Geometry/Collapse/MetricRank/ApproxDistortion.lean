@@ -11,7 +11,7 @@ section Projection
 variable {X : Type*} [MetricSpace X] {A Z : Type*} [MetricSpace A] [MetricSpace Z]
   {p : X} {a : A} {z : Z} {δ D : ℝ}
 
-theorem kl_projection_distortion_SMR (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)
+theorem kl_projection_distortion (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)
     (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D) :
     ∃ π : X → A, π p = a ∧ ∀ x ∈ Metric.ball p δ⁻¹, ∀ y ∈ Metric.ball p δ⁻¹,
       -δ ≤ dist x y - dist (π x) (π y) ∧ dist x y - dist (π x) (π y) ≤ δ + D := by
@@ -37,18 +37,18 @@ theorem kl_projection_distortion_SMR (f : KleinerLottApprox p (WithLp.toLp 2 (a,
     · change dist x y - dist (f.toFun x).fst (f.toFun y).fst ≤ δ + D
       linarith [hdist.1, hdist.2]
 
-theorem kl_projection_abs_SMR (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)
+theorem kl_projection_abs (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)
     (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D) :
     ∃ π : X → A, π p = a ∧ ∀ x ∈ Metric.ball p δ⁻¹, ∀ y ∈ Metric.ball p δ⁻¹,
       |dist x y - dist (π x) (π y)| ≤ δ + D := by
-  obtain ⟨π, hp, h⟩ := kl_projection_distortion_SMR f hZ
+  obtain ⟨π, hp, h⟩ := kl_projection_distortion f hZ
   have hD : 0 ≤ D := le_trans dist_nonneg (hZ z z)
   refine ⟨π, hp, fun x hx y hy => ?_⟩
   obtain ⟨h1, h2⟩ := h x hx y hy
   rw [abs_le]
   constructor <;> linarith
 
-theorem kl_distortion_SMR {Y : Type*} [MetricSpace Y] {q : Y} (f : KleinerLottApprox p q δ) :
+theorem kl_distortion {Y : Type*} [MetricSpace Y] {q : Y} (f : KleinerLottApprox p q δ) :
     ∃ π : X → Y, π p = q ∧ ∀ x ∈ Metric.ball p δ⁻¹, ∀ y ∈ Metric.ball p δ⁻¹,
       |dist x y - dist (π x) (π y)| ≤ δ :=
   ⟨f.toFun, f.basepoint, fun x hx y hy => by
@@ -59,11 +59,11 @@ end Projection
 
 section Numbers
 
-theorem add_le_hundredth_SMR {δ D : ℝ} (hδ : δ ≤ 1 / 200) (hD : D ≤ 1 / 200) :
+theorem add_le_hundredth {δ D : ℝ} (hδ : δ ≤ 1 / 200) (hD : D ≤ 1 / 200) :
     δ + D ≤ 1 / 100 := by
   linarith
 
-theorem six_le_inv_of_add_le_SMR {δ D : ℝ} (hδ : 0 < δ) (hD : 0 ≤ D) (h : δ + D ≤ 1 / 100) :
+theorem six_le_inv_of_add_le {δ D : ℝ} (hδ : 0 < δ) (hD : 0 ≤ D) (h : δ + D ≤ 1 / 100) :
     (6 : ℝ) ≤ δ⁻¹ := by
   rw [← one_div, le_div_iff₀ hδ]
   linarith
@@ -74,44 +74,44 @@ section Shapes
 
 variable {X : Type*} [MetricSpace X] {Z : Type*} [MetricSpace Z] {p : X} {z : Z} {δ D : ℝ}
 
-theorem ball_six_subset_SMR {Y : Type*} [MetricSpace Y] {q : Y} (f : KleinerLottApprox p q δ)
+theorem ball_six_subset {Y : Type*} [MetricSpace Y] {q : Y} (f : KleinerLottApprox p q δ)
     (hD : 0 ≤ D) (hε : δ + D ≤ 1 / 100) : Metric.ball p 6 ⊆ Metric.ball p δ⁻¹ :=
-  Metric.ball_subset_ball (six_le_inv_of_add_le_SMR f.error_pos hD hε)
+  Metric.ball_subset_ball (six_le_inv_of_add_le f.error_pos hD hε)
 
-theorem exists_line_projection_SMR {a : ℝ}
+theorem exists_line_projection {a : ℝ}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D)
     (hε : δ + D ≤ 1 / 100) :
     ∃ π : X → ℝ, π p = a ∧ ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6,
       |(dist x y - |π x - π y|)| ≤ δ + D := by
-  obtain ⟨π, hp, h⟩ := kl_projection_abs_SMR f hZ
-  have hs := ball_six_subset_SMR f (le_trans dist_nonneg (hZ z z)) hε
+  obtain ⟨π, hp, h⟩ := kl_projection_abs f hZ
+  have hs := ball_six_subset f (le_trans dist_nonneg (hZ z z)) hε
   exact ⟨π, hp, fun x hx y hy => by
     have := h x (hs hx) y (hs hy)
     rwa [Real.dist_eq] at this⟩
 
-theorem exists_plane_projection_SMR {a : EuclideanSpace ℝ (Fin 2)}
+theorem exists_plane_projection {a : EuclideanSpace ℝ (Fin 2)}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D)
     (hε : δ + D ≤ 1 / 100) :
     ∃ π : X → EuclideanSpace ℝ (Fin 2), π p = a ∧ ∀ x ∈ Metric.ball p 6,
       ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ δ + D := by
-  obtain ⟨π, hp, h⟩ := kl_projection_abs_SMR f hZ
-  have hs := ball_six_subset_SMR f (le_trans dist_nonneg (hZ z z)) hε
+  obtain ⟨π, hp, h⟩ := kl_projection_abs f hZ
+  have hs := ball_six_subset f (le_trans dist_nonneg (hZ z z)) hε
   exact ⟨π, hp, fun x hx y hy => by
     have := h x (hs hx) y (hs hy)
     rwa [dist_eq_norm] at this⟩
 
-theorem exists_halfplane_projection_SMR {a : {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}}
+theorem exists_halfplane_projection {a : {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D)
     (hε : δ + D ≤ 1 / 100) :
     ∃ π : X → EuclideanSpace ℝ (Fin 2), (∀ x, 0 ≤ π x 1) ∧ π p = a.1 ∧
       ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ δ + D := by
-  obtain ⟨π, hp, h⟩ := kl_projection_abs_SMR f hZ
-  have hs := ball_six_subset_SMR f (le_trans dist_nonneg (hZ z z)) hε
+  obtain ⟨π, hp, h⟩ := kl_projection_abs f hZ
+  have hs := ball_six_subset f (le_trans dist_nonneg (hZ z z)) hε
   exact ⟨fun x => (π x).1, fun x => (π x).2, congrArg Subtype.val hp, fun x hx y hy => by
     have := h x (hs hx) y (hs hy)
     rwa [Subtype.dist_eq, dist_eq_norm] at this⟩
 
-theorem dist_le_of_diam_le_SMR (hb : Bornology.IsBounded (Set.univ : Set Z))
+theorem dist_le_of_diam_le (hb : Bornology.IsBounded (Set.univ : Set Z))
     (hdiam : Metric.diam (Set.univ : Set Z) ≤ D) (z₁ z₂ : Z) : dist z₁ z₂ ≤ D :=
   le_trans (Metric.dist_le_diam_of_mem hb (Set.mem_univ _) (Set.mem_univ _)) hdiam
 

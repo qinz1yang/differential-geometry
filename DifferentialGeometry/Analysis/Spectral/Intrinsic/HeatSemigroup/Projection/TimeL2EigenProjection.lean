@@ -1,6 +1,8 @@
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
+import DifferentialGeometry.Analysis.InnerProductSpace.FiniteRankProjection
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -78,11 +80,103 @@ omit [BoundarylessManifold I M] in
       finiteEigenComboHs (I := I) (M := M) g (eigenIdxFinset (I := I) (M := M) g N) W.coeff σ :=
   rfl
 
+open scoped Classical in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
+private lemma tensorHsHilbertBasis_coeff (σ : ℝ)
+    (i j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j).coeff i =
+      if i = j then (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ else 0 := by
+  have h := tensorHsHilbertBasis_repr_apply_apply (I := I) (M := M)
+    (g := g) (r := 0) (s := 2) σ
+    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j) i
+  rw [HilbertBasis.repr_self, lp.single_apply, Pi.single_apply] at h
+  have hw (k : TensorEigenIdx (I := I) (M := M) g 0 2) :
+      Real.sqrt (tensorSobolevWeight (I := I) (M := M) k σ) ≠ 0 :=
+    (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) k σ)).ne'
+  by_cases hij : i = j
+  · subst j
+    rw [ite_eq_left rfl] at h
+    rw [ite_eq_left rfl]
+    exact eq_inv_of_mul_eq_one_right h.symm
+  · rw [ite_eq_right hij] at h
+    rw [ite_eq_right hij]
+    exact (mul_eq_zero.mp h.symm).resolve_left (hw i)
+
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
+private lemma tensorHs_sum_coeff (σ : ℝ)
+    (S : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (v : TensorEigenIdx (I := I) (M := M) g 0 2 → TensorHs (I := I) (M := M) g 0 2 σ)
+    (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (∑ i ∈ S, c i • v i).coeff j = ∑ i ∈ S, c i * (v i).coeff j := by
+  classical
+  induction S using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+      change (c a • v a).coeff j + (∑ i ∈ s, c i • v i).coeff j =
+        c a * (v a).coeff j + ∑ i ∈ s, c i * (v i).coeff j
+      rw [TensorHs.smul_coeff, ih]
+
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
+private lemma tensorHsHilbertBasis_inner (σ : ℝ)
+    (i : TensorEigenIdx (I := I) (M := M) g 0 2)
+    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
+    inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W =
+      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * W.coeff i := by
+  classical
+  rw [TensorHs.inner_def]
+  rw [tsum_eq_single i]
+  · rw [tensorHsHilbertBasis_coeff, ite_eq_left rfl]
+    have hw : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
+      (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
+    field_simp [hw]
+    rw [Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
+  · intro k hk
+    rw [tensorHsHilbertBasis_coeff, ite_eq_right hk]
+    simp
+
+open scoped Classical in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
+private lemma finsetProjection_tensorHs_coeff (σ : ℝ)
+    (S : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
+    (W : TensorHs (I := I) (M := M) g 0 2 σ)
+    (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection S W).coeff j =
+      if j ∈ S then W.coeff j else 0 := by
+  classical
+  rw [HilbertBasis.finsetProjection_apply, tensorHs_sum_coeff]
+  have hterm (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+      inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W *
+          (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i).coeff j =
+        if j = i then W.coeff j else 0 := by
+    rw [tensorHsHilbertBasis_inner, tensorHsHilbertBasis_coeff]
+    by_cases hji : j = i
+    · subst i
+      rw [ite_eq_left rfl]
+      have hw : Real.sqrt (tensorSobolevWeight (I := I) (M := M) j σ) ≠ 0 :=
+        (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) j σ)).ne'
+      field_simp [hw]
+      simp
+    · rw [ite_eq_right hji, ite_eq_right hji]
+      ring
+  simp_rw [hterm]
+  rw [Finset.sum_ite_eq]
+
+omit [BoundarylessManifold I M] in
+theorem spatialEigenProj_eq_finsetProjection (σ : ℝ) (N : ℕ) :
+    spatialEigenProj (I := I) (M := M) g σ N =
+      (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection
+        (eigenIdxFinset (I := I) (M := M) g N) := by
+  ext W i
+  rw [spatialEigenProj_apply, finiteEigenComboHs_coeff,
+    finsetProjection_tensorHs_coeff]
+
 omit [BoundarylessManifold I M] in
 lemma norm_spatialEigenProj_le_one (σ : ℝ) (N : ℕ) :
     ‖spatialEigenProj (I := I) (M := M) g σ N‖ ≤ 1 := by
-  unfold spatialEigenProj
-  exact LinearMap.mkContinuous_norm_le _ (by norm_num) _
+  rw [spatialEigenProj_eq_finsetProjection]
+  exact HilbertBasis.norm_finsetProjection_le_one _ _
 
 omit [BoundarylessManifold I M] in
 lemma norm_spatialEigenProj_apply_le (σ : ℝ) (N : ℕ)
@@ -93,105 +187,12 @@ lemma norm_spatialEigenProj_apply_le (σ : ℝ) (N : ℕ)
     (eigenIdxFinset (I := I) (M := M) g N) W
 
 omit [BoundarylessManifold I M] in
-private lemma normSq_spatialEigenProj_sub_add (σ : ℝ) (N : ℕ)
-    (W : TensorHs (I := I) (M := M) g 0 2 σ) :
-    (∑ i ∈ eigenIdxFinset (I := I) (M := M) g N,
-        tensorSobolevWeight (I := I) (M := M) i σ * (W.coeff i) ^ 2)
-      + ‖spatialEigenProj (I := I) (M := M) g σ N W - W‖ ^ 2 = ‖W‖ ^ 2 := by
-  classical
-  set w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => tensorSobolevWeight (I := I) (M := M) i σ * (W.coeff i) ^ 2 with hwdef
-  have hwsum : Summable w := W.weighted_summable
-  have hw_nonneg : ∀ i, 0 ≤ w i := by
-    intro i
-    rw [hwdef]
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  have hdiff :
-      ‖spatialEigenProj (I := I) (M := M) g σ N W - W‖ ^ 2 =
-        ∑' i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) := by
-    rw [TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
-    refine tsum_congr (fun i => ?_)
-    have hco : (spatialEigenProj (I := I) (M := M) g σ N W - W).coeff i =
-        (if i ∈ eigenIdxFinset (I := I) (M := M) g N then W.coeff i else 0) - W.coeff i := by
-      rw [sub_eq_add_neg]
-      simp only [TensorHs.add_coeff, TensorHs.neg_coeff, spatialEigenProj_apply,
-        finiteEigenComboHs_coeff]
-      ring
-    rw [hco]
-    by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N
-    · rw [ite_eq_left hi, ite_eq_left hi, sub_self]; ring
-    · rw [ite_eq_right hi, ite_eq_right hi]
-      simp only [hwdef]
-      ring
-  have hon_sum :
-      Summable (fun i => if i ∈ eigenIdxFinset (I := I) (M := M) g N then w i else 0) :=
-    summable_of_ne_finset_zero (s := eigenIdxFinset (I := I) (M := M) g N)
-      (fun i hi => ite_eq_right hi)
-  have hoff_nonneg :
-      ∀ i, 0 ≤ (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) := fun i => by
-    by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N
-    · simp [hi]
-    · simpa [hi] using hw_nonneg i
-  have hoff_le :
-      ∀ i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) ≤ w i := fun i => by
-    by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N
-    · simpa [hi] using hw_nonneg i
-    · simp [hi]
-  have hoff_sum :
-      Summable (fun i => if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) :=
-    Summable.of_nonneg_of_le hoff_nonneg hoff_le hwsum
-  have hon_tsum :
-      ∑' i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then w i else 0) =
-        ∑ i ∈ eigenIdxFinset (I := I) (M := M) g N, w i := by
-    rw [tsum_eq_sum (s := eigenIdxFinset (I := I) (M := M) g N) (fun i hi => ite_eq_right hi)]
-    exact Finset.sum_congr rfl (fun i hi => ite_eq_left hi)
-  calc (∑ i ∈ eigenIdxFinset (I := I) (M := M) g N, w i)
-        + ‖spatialEigenProj (I := I) (M := M) g σ N W - W‖ ^ 2
-      = (∑ i ∈ eigenIdxFinset (I := I) (M := M) g N, w i)
-          + ∑' i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) := by rw [hdiff]
-    _ = (∑' i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then w i else 0))
-          + ∑' i, (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i) := by rw [hon_tsum]
-    _ = ∑' i, ((if i ∈ eigenIdxFinset (I := I) (M := M) g N then w i else 0)
-          + (if i ∈ eigenIdxFinset (I := I) (M := M) g N then 0 else w i)) :=
-        (Summable.tsum_add hon_sum hoff_sum).symm
-    _ = ∑' i, w i := by
-        refine tsum_congr (fun i => ?_)
-        by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N <;> simp [hi]
-    _ = ‖W‖ ^ 2 := (TensorHs.norm_sq_eq_tsum (I := I) (M := M) W).symm
-
-omit [BoundarylessManifold I M] in
 lemma spatialEigenProj_tendsto (σ : ℝ) (W : TensorHs (I := I) (M := M) g 0 2 σ) :
     Tendsto (fun N => spatialEigenProj (I := I) (M := M) g σ N W) atTop (𝓝 W) := by
-  classical
-  set w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => tensorSobolevWeight (I := I) (M := M) i σ * (W.coeff i) ^ 2 with hwdef
-  have hwsum : Summable w := W.weighted_summable
-  have htotW : ∑' i, w i = ‖W‖ ^ 2 := (TensorHs.norm_sq_eq_tsum (I := I) (M := M) W).symm
-  have hHS :
-      Tendsto (fun s : Finset (TensorEigenIdx (I := I) (M := M) g 0 2) => ∑ i ∈ s, w i)
-        atTop (𝓝 (∑' i, w i)) := hwsum.hasSum
-  have hpartial :
-      Tendsto (fun N => ∑ i ∈ eigenIdxFinset (I := I) (M := M) g N, w i)
-        atTop (𝓝 (∑' i, w i)) :=
-    hHS.comp (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g)
-  have hsq0 :
-      Tendsto (fun N => ‖spatialEigenProj (I := I) (M := M) g σ N W - W‖ ^ 2)
-        atTop (𝓝 0) := by
-    have hconv :
-        Tendsto (fun N => ‖W‖ ^ 2 - ∑ i ∈ eigenIdxFinset (I := I) (M := M) g N, w i)
-          atTop (𝓝 (‖W‖ ^ 2 - ∑' i, w i)) := tendsto_const_nhds.sub hpartial
-    rw [htotW, sub_self] at hconv
-    refine hconv.congr (fun N => ?_)
-    have hd := normSq_spatialEigenProj_sub_add (I := I) (M := M) g σ N W
-    simp only [hwdef]
-    linarith [hd]
-  have hnorm0 :
-      Tendsto (fun N => ‖spatialEigenProj (I := I) (M := M) g σ N W - W‖) atTop (𝓝 0) := by
-    have hc := (Real.continuous_sqrt.tendsto 0).comp hsq0
-    rw [Real.sqrt_zero] at hc
-    refine hc.congr (fun N => ?_)
-    exact Real.sqrt_sq (norm_nonneg _)
-  exact tendsto_sub_nhds_zero_iff.mp (tendsto_zero_iff_norm_tendsto_zero.mpr hnorm0)
+  simp only [spatialEigenProj_eq_finsetProjection]
+  exact HilbertBasis.tendsto_finsetProjection
+    (eigenIdxFinset_mono (I := I) (M := M) g)
+    (exists_mem_eigenIdxFinset (I := I) (M := M) g) W
 
 def timeL2EigenProj (σ T : ℝ) (N : ℕ) :
     timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T →L[ℝ]

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthP6D2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (H : RetainedCoreHistory.{u})
+theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -64,7 +65,7 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (H : Retai
 
 end RetainedCoreHistory
 
-theorem RetainedCoreHistory.hanchor0_lateW_P6LT
+theorem RetainedCoreHistory.hanchor0_lateW
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t ρ T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -160,7 +161,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_P6LT
   have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (by omega) (hpar n).2.2.2.1
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
+  obtain ⟨Q, hQ, hev⟩ := Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window
     (Ctime := 2 * Ctime) (Cq := Cq) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
     hat hts y q ρ (fun n => by have := hq0 n; have := hq2 n; linarith) hqC hR hRt T₀ hT₀
     records hcan hradius hord hacc hW
@@ -189,7 +190,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_P6LT
 
 namespace ObservedHistory
 
-theorem hpinch_of_extendAt_win_P6LT
+theorem hpinch_of_extendAt_win
     {phi : ℝ → ℝ}
     {s t T₀ : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -227,10 +228,10 @@ theorem hpinch_of_extendAt_win_P6LT
   intro D T _ _
   filter_upwards [hT₀ T] with n hn x _ v _ hv tr
   rw [hRn n] at hv
-  exact (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched_window_P6LT (hend n) (G n) (hGi n)
+  exact (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched_window (hend n) (G n) (hGi n)
     (hat n) (hts n) (hpinch n).1 (hpinch n).2 v (hn.trans hv) _
 
-theorem hsurvive_of_extendAt_lateHI_P6LT
+theorem hsurvive_of_extendAt_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -288,7 +289,7 @@ theorem hsurvive_of_extendAt_lateHI_P6LT
   obtain rfl := eq_of_heq hts'
   intro A T Q hA hT hQ2 hstep
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI_P6LL hphi recordsF hHI
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀
       (A := A) (T := T) (Q := Q) hA hT (by linarith)
   refine ⟨K₀, hK₀, ?_⟩
@@ -317,7 +318,7 @@ theorem hsurvive_of_extendAt_lateHI_P6LT
     linarith
   · nlinarith [hqR n]
 
-theorem hextend_of_extendAt_lateHI_P6LT
+theorem hextend_of_extendAt_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -387,11 +388,11 @@ theorem hextend_of_extendAt_lateHI_P6LT
   have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
   subst hRfun
   intro σ hσ Tstar M hT hM hext hanc
-  exact depthExtendable_add_of_windowAnchorBound_lateHI_P6LL hphi recordsF hHI hend hGi hcan hδF
+  exact depthExtendable_add_of_windowAnchorBound_lateHI hphi recordsF hHI hend hGi hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt hσ hT hM ys hys hext
     hanc
 
-theorem exists_subseq_htraced_extendAt_lateHI_P6LT
+theorem exists_subseq_htraced_extendAt_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -510,16 +511,16 @@ theorem exists_subseq_htraced_extendAt_lateHI_P6LT
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
     exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
-  exact exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_lateHI_P6LT hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+  exact exists_subseq_forall_depthExtendable Hs ts ys R hR hRlim
+    (hsurvive_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_lateHI_P6LT hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+    (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
+    (hextend_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
-    (hpinch_of_extendAt_win_P6LT hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
+    (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
     hε hεX hεN hqs hwit (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
-    (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
+    (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
 
 end ObservedHistory
 

@@ -15,10 +15,10 @@ theorem exists_modulus_le_self :
         fun _ _ hΓ => hΓ⟩)
   exact ⟨θ₁, hθ, Ξ, hlim, fun Γ hΓ hΓθ => (hΞ Γ hΓ hΓθ).2⟩
 
-theorem cfs15_modulus_le_sixteenth (k K : ℕ) :
+theorem modulus_le_sixteenth (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → 0 < Ξ Γ ∧ Ξ Γ ≤ 1 / 16 := by
-  obtain ⟨θ₁, hθ, Ξ, hlim, hΞ⟩ := cfs15_modulus_row.{0} k K 1 le_rfl
+  obtain ⟨θ₁, hθ, Ξ, hlim, hΞ⟩ := modulus_row.{0} k K 1 le_rfl
   refine ⟨θ₁, hθ, Ξ, hlim, fun Γ hΓ hΓθ => ?_⟩
   obtain ⟨m, hm⟩ := (hΞ Γ hΓ hΓθ).1
   rw [hm]

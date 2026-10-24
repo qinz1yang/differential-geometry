@@ -10,7 +10,7 @@ namespace DifferentialGeometry.PartialDiffeomorph
 
 open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E']

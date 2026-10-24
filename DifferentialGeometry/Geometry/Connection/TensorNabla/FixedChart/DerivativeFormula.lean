@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-def corrBilin_O35 (σ : ℕ) :
+def corrBilin (σ : ℕ) :
     (E →L[ℝ] E →L[ℝ] E) →L[ℝ] Tensor0SModel σ ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel σ ℝ E) :=
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   (ContinuousLinearMap.flipₗᵢ ℝ E (Tensor0SModel σ ℝ E)
@@ -22,14 +22,14 @@ def corrBilin_O35 (σ : ℕ) :
 
 theorem corrBilin_O35_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) (X : E) :
     haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    corrBilin_O35 (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
-  simp [corrBilin_O35]
+    corrBilin (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
+  simp [corrBilin]
 
-theorem eq_curry_totalCov_add_O35 (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ E)
+theorem eq_curry_totalCov_add (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ E)
     (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) :
     haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
     Dα = continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (σ + 1) => E) ℝ
-        (totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin_O35 (E := E) σ Γ α := by
+        (totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin (E := E) σ Γ α := by
   ext X slots
   simp only [add_apply, continuousMultilinearCurryLeftEquiv_apply,
     totalCovDeriv_tensor0SModelAt_apply_cons, corrBilin_O35_apply,
@@ -39,7 +39,7 @@ theorem eq_curry_totalCov_add_O35 (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem contDiffAt_tensor0SModelInChart_O35 (n s : ℕ)
+theorem contDiffAt_tensor0SModelInChart (n s : ℕ)
     (A : (p : M) → Tensor0SSpace s I p) (c : M) {y : E} (hy : y ∈ (extChartAt I c).target)
     (hA : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) n
       (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
@@ -64,7 +64,7 @@ theorem contDiffAt_tensor0SModelInChart_O35 (n s : ℕ)
   rwa [I.range_eq_univ, contDiffWithinAt_univ] at hw
 
 omit [FiniteDimensional ℝ E] in
-theorem natCast_add_sub_O35 (n j : ℕ) :
+theorem natCast_add_sub (n j : ℕ) :
     ((n + j : ℕ) : WithTop ℕ∞) - (j : WithTop ℕ∞) = (n : WithTop ℕ∞) := by
   change (((n + j : ℕ) : ℕ∞) : WithTop ℕ∞) - (((j : ℕ) : ℕ∞) : WithTop ℕ∞) =
     (((n : ℕ) : ℕ∞) : WithTop ℕ∞)
@@ -72,7 +72,7 @@ theorem natCast_add_sub_O35 (n j : ℕ) :
 
 variable [T2Space M]
 
-theorem contDiffAt_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
+theorem contDiffAt_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
@@ -84,10 +84,10 @@ theorem contDiffAt_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le
     (show ((n + j : ℕ) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
   have h := contMDiffAt_iteratedMetricCovariantDerivative g (n + j) s T _ hA j (by omega)
-  rw [natCast_add_sub_O35] at h
-  exact contDiffAt_tensor0SModelInChart_O35 n (s + j) _ c hy h
+  rw [natCast_add_sub] at h
+  exact contDiffAt_tensor0SModelInChart n (s + j) _ c hy h
 
-theorem fderiv_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
+theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (p : M) → Tensor0SSpace s I p) (c : M) {W : Set M} (hW : IsOpen W)
     (hT : ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
@@ -97,13 +97,13 @@ theorem fderiv_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
     fderiv ℝ (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)) y =
       continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + j + 1) => E) ℝ
           (tensor0SModelInChart (s + (j + 1)) c (iteratedMetricCovariantDerivative g s T (j + 1)) y) +
-        corrBilin_O35 (E := E) (s + j) (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c y)
+        corrBilin (E := E) (s + j) (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c y)
           (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j) y) := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le
     (show ((1 + j : ℕ) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
   have h1 := contMDiffAt_iteratedMetricCovariantDerivative g (1 + j) s T _ hA j (by omega)
-  rw [natCast_add_sub_O35] at h1
+  rw [natCast_add_sub] at h1
   have hf := tensor0SModelInChart_metricCovariantDerivative g (s + j)
     (iteratedMetricCovariantDerivative g s T j) c hy (by exact_mod_cast h1)
   rw [I.range_eq_univ, fderivWithin_univ] at hf
@@ -111,6 +111,6 @@ theorem fderiv_iter_model_O35 (g : SmoothRiemannianMetric I M) (s : ℕ)
       (tensor0SModelInChart (s + j + 1) c
         (metricCovariantDerivative g (s + j) (iteratedMetricCovariantDerivative g s T j)) y) + _
   rw [hf]
-  exact eq_curry_totalCov_add_O35 _ _ _ _
+  exact eq_curry_totalCov_add _ _ _ _
 
 end DifferentialGeometry.RicciFlow.LongTime

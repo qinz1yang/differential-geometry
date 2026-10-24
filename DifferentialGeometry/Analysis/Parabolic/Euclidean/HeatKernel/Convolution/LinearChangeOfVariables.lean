@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Operator.NNNorm
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
+import DifferentialGeometry.Analysis.Calculus.Convolution.SingularKernel
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -27,8 +28,8 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem PrescribedCuspMeridianTop_CPQ.exists_scalar_stability_inequality_HC_WS
-    (M : PrescribedCuspMeridianTop_CPQ cores) (tmin : ℝ) :
+theorem PrescribedCuspMeridianTop.exists_scalar_stability_inequality
+    (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
     ∃ T₀ : ℝ, M.exterior.start ≤ T₀ ∧ ∀ (T : ℝ) (_ : T₀ ≤ T) (t : ℝ) (_ : T ≤ t),
       ∃ (U : Opens (postStage F.observation t).Carrier) (G : SmoothRiemannianMetric (𝓡 3) U)
         (γU : freeLoop U) (q : C(closedDisk, U)) (Q : ℂ → U)
@@ -53,13 +54,13 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_scalar_stability_inequality_HC_WS
               (gN.inner p (gradFun gN φ p) (gradFun gN φ p) +
                 (scalarCurv gN p / 2) * φ p ^ 2) ∂μ := by
   obtain ⟨a, ha, T₀, h₀, -, -, hH⟩ :=
-    M.exists_eventual_confined_morrey_disk_interior_immersion_HC_KP tmin
+    M.exists_eventual_confined_morrey_disk_interior_immersion tmin
   refine ⟨T₀, h₀, fun T h t ht => ?_⟩
   obtain ⟨ρ, hρ, hreg, -, -, γU, q, -, hsm, hMor, hrange, -, hneg, -, -, -, ⟨Q, hQ⟩, hinj⟩ :=
     hH T h t ht
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
-  have hQs := hQ.contMDiff_unitBall_WS
-  have hQi := injective_mfderiv_unitBall_WS (hinj Q hQ)
+  have hQs := hQ.contMDiff_unitBall
+  have hQi := injective_mfderiv_unitBall (hinj Q hQ)
   refine ⟨_, _, γU, q, Q, hQs, hQi, hMor, hQ, ?_⟩
   intro ν hν hunit hnormal σ
   have hW : Set.range q ⊆ Subtype.val ⁻¹' {x | ρ x ≤ 0} := by
@@ -77,7 +78,7 @@ theorem PrescribedCuspMeridianTop_CPQ.exists_scalar_stability_inequality_HC_WS
       isOpen_lt (hρ.continuous.comp continuous_subtype_val) continuous_const, ?_⟩
     rw [hQp]
     exact hn
-  exact hMor.stability_inequality_scalar_lower_WS hd3 hsm hQ _ hW D subset_rfl hQs hQi hint
+  exact hMor.stability_inequality_scalar_lower hd3 hsm hQ _ hW D subset_rfl hQs hQi hint
     ν hν hunit hnormal σ
 
 end DifferentialGeometry.RicciFlow.LongTime

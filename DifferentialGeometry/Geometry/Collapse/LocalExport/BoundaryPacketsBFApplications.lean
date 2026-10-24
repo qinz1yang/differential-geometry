@@ -27,13 +27,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnBF.edgeB_centres_subset_BCG3
+theorem LocalPacketsOnBF.edgeB_centres_subset
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) :
     F.edgeB.centres ⊆ U₁ := fun j hj =>
   F.edgeB_domain j hj (mem_ball_self (by have := hρ j; positivity))
 
-theorem LocalPacketsOnBF.bcg01_cover_BCG3
+theorem LocalPacketsOnBF.fourFamilyCover
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hU : Ue₂ ⊆ U₁) :
     letI := F.instMetricN
@@ -55,17 +55,17 @@ theorem LocalPacketsOnBF.bcg01_cover_BCG3
     exact ⟨c, hc, hxc⟩
   · exact Or.inr hrest
 
-theorem LocalPacketsOnBF.edgeB_collar_eligible_BCG3
+theorem LocalPacketsOnBF.edgeB_collar_eligible
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) :
     ∀ j ∈ F.edgeB.centres, j ∈ Ue₁ ∧ ∀ x ∈ ball j (1000 * Δ * ρ j), x ∈ U₁ := fun j hj =>
   ⟨F.edgeB.centres_subset hj, fun _ hx => F.edgeB_domain j hj hx⟩
 
-theorem LocalPacketsOnBF.slim_value_readoff_BCG3
+theorem LocalPacketsOnBF.slim_value_readoff
     (F : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) {ϑ : ℝ} (hvs : vs ≤ ϑ / 4) :
     ∀ j (hj : j ∈ F.slim.centres), ∀ x ∈ ball j (10 ^ 6 * Δ * ρ j),
-      |(F.slim.centre j hj).coord_BCG2 x -
+      |(F.slim.centre j hj).coord x -
         (letI := (F.slim.centre j hj).instZ
          @KleinerLottApprox.toFun X (WithLp 2 (ℝ × (F.slim.centre j hj).Z))
           (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _ (β 1) (F.slim.centre j hj).split x).fst|
@@ -74,14 +74,14 @@ theorem LocalPacketsOnBF.slim_value_readoff_BCG3
 
 end Abstract
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem boundary_cover_regions_BCG3 {Y : Type} (D : Y → ℝ≥0∞) :
+theorem boundary_cover_regions {Y : Type} (D : Y → ℝ≥0∞) :
     {x | ENNReal.ofReal 35 ≤ D x} ⊆ {x | ENNReal.ofReal 10 < D x} := fun _ hx =>
   lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
 
-theorem bcg02_edge_value_edgeB_BCG3 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edge_value_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -115,7 +115,7 @@ theorem bcg02_edge_value_edgeB_BCG3 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < �
         ∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
             a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := bcg02_edge_value_on_BCG2 hθ hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := exists_sign_raw_alignment hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs ζ Λz ĝ hK
     hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hcN U₁ U₂ Ue₁ Ue₂ hU₁
@@ -123,6 +123,6 @@ theorem bcg02_edge_value_edgeB_BCG3 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < �
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   exact h W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ
     hcN U₁ U₂ Ue₁ Ue₂ hU₁ F.toLocalPacketsOn F.edgeB
-    (F.edgeB_centres_subset_BCG3 (by linarith)) j hj bb hmeet
+    (F.edgeB_centres_subset (by linarith)) j hj bb hmeet
 
 end DifferentialGeometry.Geometry.Collapse

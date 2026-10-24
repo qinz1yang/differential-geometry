@@ -12,37 +12,36 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def sphereStrongCertificateOfAdapted_GFIN :
+def sphereStrongCertificateOfAdapted :
     StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
-  strongCertificateOfAdapted_GFIN (spherePreparedV2_GGFF sphereJunctions)
+  strongCertificateOfAdapted (spherePreparedV2_GGFF sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF
 
 theorem sphereStrongCertificateOfAdapted_GFIN_handleCount :
-    sphereStrongCertificateOfAdapted_GFIN.1.handleCount = 2 :=
+    sphereStrongCertificateOfAdapted.1.handleCount = 2 :=
   rfl
 
 theorem sphereStrongCertificateOfAdapted_GFIN_circ :
-    sphereStrongCertificateOfAdapted_GFIN.1.circ = sphereStrongCertificate.1.circ :=
+    sphereStrongCertificateOfAdapted.1.circ = sphereStrongCertificate.1.circ :=
   rfl
 
 theorem sphereStrongCertificateOfAdapted_GFIN_handle (h : Fin 2) :
-    sphereStrongCertificateOfAdapted_GFIN.1.handle h = sphereStrongCertificate.1.handle h :=
+    sphereStrongCertificateOfAdapted.1.handle h = sphereStrongCertificate.1.handle h :=
   rfl
 
 theorem sphereStrongCertificateOfAdapted_GFIN_rimChart (h : Fin 2) (b : Bool) :
-    sphereStrongCertificateOfAdapted_GFIN.1.rimChart h b =
+    sphereStrongCertificateOfAdapted.1.rimChart h b =
       sphereStrongCertificate.1.rimChart h b :=
   rfl
 
 theorem sphereStrongCertificateOfAdapted_GFIN_handle_whole (h : Fin 2) :
-    range (sphereStrongCertificateOfAdapted_GFIN.1.handle h).map =
+    range (sphereStrongCertificateOfAdapted.1.handle h).map =
       (spherePreparedV2_GGFF sphereJunctions).rows.edge.wholeComponent
         ((spherePreparedV2_GGFF sphereJunctions).rows.edgeModels.componentEquiv
           (.inl (sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.edgeLink.handleEquiv h))) :=
   strongCertificateOfAdapted_GFIN_handle_whole (spherePreparedV2_GGFF sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF h
 
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

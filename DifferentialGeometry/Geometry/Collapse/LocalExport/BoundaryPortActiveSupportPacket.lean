@@ -39,7 +39,7 @@ theorem ncard_zeroMeetingList_le_one_BAUGP
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
     (zeroMeetingList_BAUGP Z p ℓ).ncard ≤ 1 := by
-  have huniq := (zero_supports_meeting_ball_shell_BAUGP Z hρL he hT p hℓ hsmall).1
+  have huniq := (subsingleton_annular_supports_meeting_ball Z hρL he hT p hℓ hsmall).1
   have hfin : (zeroMeetingList_BAUGP Z p ℓ).Finite :=
     Z.finite_centres.subset fun k hk => hk.choose
   refine (Set.ncard_le_one hfin).mpr ?_
@@ -75,7 +75,7 @@ local instance instMetricCA_C14KA_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc07_input_packet_BAUGP
+theorem active_support_packet
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -84,9 +84,9 @@ theorem fc07_input_packet_BAUGP
     ({j | j ∈ P.circle.centres ∧
         (tsupport (P.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard : ℝ) +
       {j | j ∈ P.slim.centres ∧
-        (tsupport (P.slim.cutoff_BCNT j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
+        (tsupport (P.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
       {j | j ∈ P.edgeB.centres ∧
-        (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
+        (tsupport (P.edgeB.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
       (zeroMeetingList_BAUGP P.zero p 10).ncard ≤ fc07ActiveBound ∧
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
       ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * 102) * ρ p ∧
@@ -95,15 +95,15 @@ theorem fc07_input_packet_BAUGP
         ∀ x ∈ ball p (10 * ρ p), (ball j (200 * ρ j))ᶜ.Nonempty →
           (200 - 102 - 4 * 10) * ρ j ≤ infDist x (ball j (200 * ρ j))ᶜ) ∧
     (∀ j (hj : j ∈ P.slim.centres),
-      (tsupport (P.slim.cutoff_BCNT j) ∩ ball p (10 * ρ p)).Nonempty →
-      ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.slim.centre j hj).coord_BCG2 (ball j (10 ^ 6 * Δ * ρ j)) ∧
+      (tsupport (P.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
+      ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.slim.centre j hj).coord (ball j (10 ^ 6 * Δ * ρ j)) ∧
         ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * (91 / 100 * (10 ^ 6 * Δ))) * ρ p ∧
         ball p (10 * ρ p) ⊆ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) ∧
         ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) ⊆ ball j (10 ^ 6 * Δ * ρ j) ∧
         ∀ x ∈ ball p (10 * ρ p), (ball j (10 ^ 6 * Δ * ρ j))ᶜ.Nonempty →
           (10 ^ 6 * Δ - 91 / 100 * (10 ^ 6 * Δ) - 4 * 10) * ρ j ≤
             infDist x (ball j (10 ^ 6 * Δ * ρ j))ᶜ) ∧
-    (∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff_BAUGA j) ∩ ball p (10 * ρ p)).Nonempty →
+    (∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
       ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * (14 * Δ)) * ρ p ∧
         ball p (10 * ρ p) ⊆ ball j ((14 * Δ + 4 * 10) * ρ j) ∧
         ball j ((14 * Δ + 4 * 10) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
@@ -130,24 +130,24 @@ theorem fc07_input_packet_BAUGP
       rw [div_le_iff₀ hT0]
       linarith only [hT, hΔ]
     linarith only [hq, hΛΔ, hLΛ]
-  have hzero := zero_supports_meeting_ball_shell_BAUGP P.zero hρL he hT0 p (ℓ := 10) (by norm_num)
+  have hzero := subsingleton_annular_supports_meeting_ball P.zero hρL he hT0 p (ℓ := 10) (by norm_num)
     hsmall
-  have hcirc := P.circle_count_BCNT hΛ
+  have hcirc := P.circle_count hΛ
     (by nlinarith only [hLΛ, hΛΔ, hΔΛ0]) (by linarith only [hΔ, hLmax]) p
-  have hslim := P.slim_count_BCNT hΔ hΛ (by linarith only [hLΛ]) hLmax p
-  have hedge := P.edgeB_count_BCNT hΔ hΛ
+  have hslim := P.slim_count hΔ hΛ (by linarith only [hLΛ]) hLmax p
+  have hedge := P.edgeB_count hΔ hΛ
     (by nlinarith only [hLΛ, hΛΔ, hΔΛ0]) (by linarith only [hΔ, hLmax]) p
   have hz := ncard_zeroMeetingList_le_one_BAUGP P.zero hρL he hT0 p (ℓ := 10) (by norm_num) hsmall
   have hz' : ((zeroMeetingList_BAUGP P.zero p 10).ncard : ℝ) ≤ 1 := by exact_mod_cast hz
-  unfold bdCircleList_BCNT at hcirc
-  unfold bdSlimList_BCNT at hslim
-  unfold bdEdgeBList_BCNT at hedge
+  unfold bdCircleList at hcirc
+  unfold bdSlimList at hslim
+  unfold bdEdgeBList at hedge
   refine ⟨?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, ?_, hzero.2⟩
   · unfold fc07ActiveBound
     linarith only [hcirc, hslim, hedge, hz']
-  · exact P.circle_support_scale_buffer_BAUGP hΛ hj (R := 10) (by norm_num)
+  · exact P.circle_support_scale_buffer hΛ hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by norm_num)]; linarith only [hLΛ, hΛΔ]) (by norm_num) hmeet
-  · exact P.slim_support_scale_buffer_BAUGP hΛ hΔ0 hj (R := 10) (by norm_num)
+  · exact P.slim_support_scale_buffer hΛ hΔ0 hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by nlinarith only [hΔ])]; linarith only [hLΛ])
       (by nlinarith only [hΔ]) hmeet
   · exact fc12_edge_rowE_BAUGP P hΛ hΔ0 hμ hτ hΔΛ hj (R := 10) (by norm_num)

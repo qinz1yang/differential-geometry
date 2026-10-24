@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}}
 
@@ -19,31 +19,31 @@ namespace CircleBundle
 
 variable (R : CircleBundle W) (V : TopologicalSpace.Opens R.Base) (b : V)
 
-def stageNeighborhood_JN74 : TopologicalSpace.Opens V :=
+def stageNeighborhood : TopologicalSpace.Opens V :=
   TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (R.neighborhood b.val)
 
-theorem mem_stageNeighborhood_JN74 : b ∈ R.stageNeighborhood_JN74 V b :=
+theorem mem_stageNeighborhood : b ∈ R.stageNeighborhood V b :=
   R.mem_neighborhood b.val
 
-def stageTrivIn_JN74
+def stageTrivIn
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b)) :
+      (R.stageNeighborhood V b)) :
     TopologicalSpace.Opens.comap R.proj (R.neighborhood b.val) :=
   ⟨TopologicalSpace.Opens.inclusion ((StageProj74.ofCircleBundle74 R).restrictParent_le V) x.val,
     x.2⟩
 
-def stageTrivFun_JN74
+def stageTrivFun
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b)) : R.stageNeighborhood_JN74 V b × Circle :=
-  (⟨⟨((R.trivialization b.val (R.stageTrivIn_JN74 V b x)).1).val, by
-      rw [R.projection_trivialization b.val (R.stageTrivIn_JN74 V b x)]
+      (R.stageNeighborhood V b)) : R.stageNeighborhood V b × Circle :=
+  (⟨⟨((R.trivialization b.val (R.stageTrivIn V b x)).1).val, by
+      rw [R.projection_trivialization b.val (R.stageTrivIn V b x)]
       exact ((StageProj74.ofCircleBundle74 R).exists_of_mem_restrictParent x.val.2).2⟩,
-    ((R.trivialization b.val (R.stageTrivIn_JN74 V b x)).1).2⟩,
-    (R.trivialization b.val (R.stageTrivIn_JN74 V b x)).2)
+    ((R.trivialization b.val (R.stageTrivIn V b x)).1).2⟩,
+    (R.trivialization b.val (R.stageTrivIn V b x)).2)
 
-def stageTrivInv_JN74 (y : R.stageNeighborhood_JN74 V b × Circle) :
+def stageTrivInv (y : R.stageNeighborhood V b × Circle) :
     TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b) :=
+      (R.stageNeighborhood V b) :=
   let a := (R.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2)
   have ha : R.proj a.val = y.1.val.val := by
     rw [← R.projection_trivialization b.val, Diffeomorph.apply_symm_apply]
@@ -55,80 +55,80 @@ def stageTrivInv_JN74 (y : R.stageNeighborhood_JN74 V b × Circle) :
     rw [ha]
     exact y.1.2⟩
 
-theorem stageTrivInv_in_JN74 (y : R.stageNeighborhood_JN74 V b × Circle) :
-    R.stageTrivIn_JN74 V b (R.stageTrivInv_JN74 V b y) =
+theorem stageTrivInv_in (y : R.stageNeighborhood V b × Circle) :
+    R.stageTrivIn V b (R.stageTrivInv V b y) =
       (R.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2) :=
   rfl
 
-theorem stageTrivFun_in_JN74
+theorem stageTrivFun_in
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b)) :
+      (R.stageNeighborhood V b)) :
     (R.trivialization b.val).symm
-        (⟨(R.stageTrivFun_JN74 V b x).1.val.val, (R.stageTrivFun_JN74 V b x).1.2⟩,
-          (R.stageTrivFun_JN74 V b x).2) = R.stageTrivIn_JN74 V b x := by
-  rw [show (⟨(R.stageTrivFun_JN74 V b x).1.val.val, (R.stageTrivFun_JN74 V b x).1.2⟩,
-      (R.stageTrivFun_JN74 V b x).2) = R.trivialization b.val (R.stageTrivIn_JN74 V b x)
+        (⟨(R.stageTrivFun V b x).1.val.val, (R.stageTrivFun V b x).1.2⟩,
+          (R.stageTrivFun V b x).2) = R.stageTrivIn V b x := by
+  rw [show (⟨(R.stageTrivFun V b x).1.val.val, (R.stageTrivFun V b x).1.2⟩,
+      (R.stageTrivFun V b x).2) = R.trivialization b.val (R.stageTrivIn V b x)
       from rfl,
     Diffeomorph.symm_apply_apply]
 
-theorem contMDiff_stageTrivIn_JN74 :
-    ContMDiff W.model W.model ∞ (R.stageTrivIn_JN74 V b) := by
+theorem contMDiff_stageTrivIn :
+    ContMDiff W.model W.model ∞ (R.stageTrivIn V b) := by
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   have h : ContMDiff W.model W.model ∞
       (fun x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-          (R.stageNeighborhood_JN74 V b) => (x.val.val : W.Carrier)) :=
+          (R.stageNeighborhood V b) => (x.val.val : W.Carrier)) :=
     contMDiff_subtype_val.comp contMDiff_subtype_val
   exact h
 
-theorem contMDiff_stageTrivFun_JN74 :
-    ContMDiff W.model ((𝓡 2).prod (𝓡 1)) ∞ (R.stageTrivFun_JN74 V b) := by
+theorem contMDiff_stageTrivFun :
+    ContMDiff W.model ((𝓡 2).prod (𝓡 1)) ∞ (R.stageTrivFun V b) := by
   have hT : ContMDiff W.model ((𝓡 2).prod (𝓡 1)) ∞
-      (fun x => R.trivialization b.val (R.stageTrivIn_JN74 V b x)) :=
-    (R.trivialization b.val).contMDiff.comp (R.contMDiff_stageTrivIn_JN74 V b)
+      (fun x => R.trivialization b.val (R.stageTrivIn V b x)) :=
+    (R.trivialization b.val).contMDiff.comp (R.contMDiff_stageTrivIn V b)
   refine ContMDiff.prodMk ?_ (contMDiff_snd.comp hT)
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   have h : ContMDiff W.model (𝓡 2) ∞
-      (fun x => ((R.trivialization b.val (R.stageTrivIn_JN74 V b x)).1 : R.Base)) :=
+      (fun x => ((R.trivialization b.val (R.stageTrivIn V b x)).1 : R.Base)) :=
     contMDiff_subtype_val.comp (contMDiff_fst.comp hT)
   exact h
 
-theorem contMDiff_stageTrivInv_JN74 :
-    ContMDiff ((𝓡 2).prod (𝓡 1)) W.model ∞ (R.stageTrivInv_JN74 V b) := by
+theorem contMDiff_stageTrivInv :
+    ContMDiff ((𝓡 2).prod (𝓡 1)) W.model ∞ (R.stageTrivInv V b) := by
   have hin : ContMDiff ((𝓡 2).prod (𝓡 1)) ((𝓡 2).prod (𝓡 1)) ∞
-      (fun y : R.stageNeighborhood_JN74 V b × Circle =>
+      (fun y : R.stageNeighborhood V b × Circle =>
         ((⟨y.1.val.val, y.1.2⟩ : R.neighborhood b.val), y.2)) := by
     refine ContMDiff.prodMk ?_ contMDiff_snd
     refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
     exact (contMDiff_subtype_val.comp contMDiff_subtype_val).comp contMDiff_fst
   have hT : ContMDiff ((𝓡 2).prod (𝓡 1)) W.model ∞
-      (fun y : R.stageNeighborhood_JN74 V b × Circle =>
+      (fun y : R.stageNeighborhood V b × Circle =>
         (R.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2)) :=
     (R.trivialization b.val).symm.contMDiff.comp hin
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
   have h : ContMDiff ((𝓡 2).prod (𝓡 1)) W.model ∞
-      (fun y : R.stageNeighborhood_JN74 V b × Circle =>
+      (fun y : R.stageNeighborhood V b × Circle =>
         (((R.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2)).val.val : W.Carrier)) :=
     (contMDiff_subtype_val.comp contMDiff_subtype_val).comp hT
   exact h
 
-def stageTrivialization_JN74 :
+def stageTrivialization :
     TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b)
-      ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (R.stageNeighborhood_JN74 V b × Circle) where
-  toFun := R.stageTrivFun_JN74 V b
-  invFun := R.stageTrivInv_JN74 V b
+      (R.stageNeighborhood V b)
+      ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (R.stageNeighborhood V b × Circle) where
+  toFun := R.stageTrivFun V b
+  invFun := R.stageTrivInv V b
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
     have h := congrArg (fun a : TopologicalSpace.Opens.comap R.proj (R.neighborhood b.val) =>
-      a.val.val) (R.stageTrivFun_in_JN74 V b x)
+      a.val.val) (R.stageTrivFun_in V b x)
     exact h
   right_inv y := by
     have h := Diffeomorph.apply_symm_apply (R.trivialization b.val) (⟨y.1.val.val, y.1.2⟩, y.2)
-    rw [← R.stageTrivInv_in_JN74 V b y] at h
+    rw [← R.stageTrivInv_in V b y] at h
     rcases y with ⟨⟨⟨c, hcO⟩, hc⟩, θ⟩
     simp only [Prod.ext_iff] at h
     refine Prod.ext ?_ h.2
@@ -136,19 +136,19 @@ def stageTrivialization_JN74 :
     apply Subtype.ext
     have h3 := congrArg Subtype.val h.1
     exact h3
-  contMDiff_toFun := R.contMDiff_stageTrivFun_JN74 V b
-  contMDiff_invFun := R.contMDiff_stageTrivInv_JN74 V b
+  contMDiff_toFun := R.contMDiff_stageTrivFun V b
+  contMDiff_invFun := R.contMDiff_stageTrivInv V b
 
-theorem stageProjection_trivialization_JN74
+theorem stageProjection_trivialization
     (x : TopologicalSpace.Opens.comap ((StageProj74.ofCircleBundle74 R).restrictProj V)
-      (R.stageNeighborhood_JN74 V b)) :
-    ((R.stageTrivialization_JN74 V b x).1).val =
+      (R.stageNeighborhood V b)) :
+    ((R.stageTrivialization V b x).1).val =
       (StageProj74.ofCircleBundle74 R).restrictProj V x.val := by
   apply Subtype.ext
-  change ((R.trivialization b.val (R.stageTrivIn_JN74 V b x)).1).val = _
+  change ((R.trivialization b.val (R.stageTrivIn V b x)).1).val = _
   rw [R.projection_trivialization b.val]
   rfl
 
 end CircleBundle
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

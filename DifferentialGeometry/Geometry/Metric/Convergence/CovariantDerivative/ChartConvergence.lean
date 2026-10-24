@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Tensor.Coordinates.Field
+import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
 
 set_option autoImplicit false
 noncomputable section

@@ -220,8 +220,7 @@ theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC�
   have hδj := hδpos j
   have hC0 : 0 ≤ C := le_trans (norm_nonneg (B' j y)) (hjBC y hyC)
   constructor
-  ·
-    have h1 := norm_comp_fst_add_comp_snd_sub_le (G' (y₀, 0)) (a' j y + (B' j y).flip v) (B j y)
+  · have h1 := norm_comp_fst_add_comp_snd_sub_le (G' (y₀, 0)) (a' j y + (B' j y).flip v) (B j y)
     have h2 : ‖a' j y + (B' j y).flip v - (G' (y₀, 0)).comp (ContinuousLinearMap.inl ℝ E₁ E₂)‖ ≤
         ε₁ + C * (κ * δ j) := by
       rw [show a' j y + (B' j y).flip v - (G' (y₀, 0)).comp (ContinuousLinearMap.inl ℝ E₁ E₂) =
@@ -241,8 +240,7 @@ theorem collarBlend_hyp_of_jet (τ : E₂ →L[ℝ] ℝ) {C₂ : Set E₂} (hC�
           rw [mul_div_assoc', div_le_iff₀ hKpos]
           nlinarith
         linarith
-  ·
-    have hT : Convex ℝ ((ball y₀ r₁ ×ˢ C₂) ∩ ball (y₀, 0) (min (min ra rb) (min rG rC))) :=
+  · have hT : Convex ℝ ((ball y₀ r₁ ×ˢ C₂) ∩ ball (y₀, 0) (min (min ra rb) (min rG rC))) :=
       ((convex_ball y₀ r₁).prod hC₂).inter (convex_ball _ _)
     have hy0mem : (y, (0 : E₂)) ∈ (ball y₀ r₁ ×ˢ C₂) ∩ ball (y₀, 0) (min (min ra rb) (min rG rC)) := by
       refine ⟨⟨hy, h0⟩, ?_⟩

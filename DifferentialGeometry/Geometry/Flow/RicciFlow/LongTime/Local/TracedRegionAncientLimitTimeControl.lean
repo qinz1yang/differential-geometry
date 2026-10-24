@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.A13bSeedVolume
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -89,7 +91,7 @@ private theorem metric_inner_le_exp_two_of_pinching_le_P6L {M : Type*} [Topologi
   have : -s / T ≤ 1 := (div_le_one hT).mpr hs1
   linarith only [this]
 
-theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_traced_seed_P6L
+theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_traced_seed
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop)
@@ -475,7 +477,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     intro σ hσ z r hr hrρ hsub hcpt hcurv
     have hlow := (hsub ⟨le_rfl, sub_le_self σ (sq_nonneg r)⟩).1
     obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.2.2
-    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
+    refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa (H n) (t n) (hR n)
       a hat ha f hf hinj hc hlast hp hκ.le ?_ hr hrρ ?_ hσ.2 z hcpt hcurv
     · intro x v hvt hav tr r'' hr'' hρ hpc
       have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈
@@ -493,8 +495,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
   refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, f, hf, P, F, hCd, hPc, hconn, hballF, V, N,
     hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ, hconv, fun ρ' hρ' => ?_⟩
   swap
-  ·
-    have hmono : Monotone V := by
+  · have hmono : Monotone V := by
       intro k l hkl z hz
       change z ∈ (V l : Set P.M)
       have hz' : z ∈ (V k : Set P.M) := hz

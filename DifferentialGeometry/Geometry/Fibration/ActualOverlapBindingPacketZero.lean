@@ -56,16 +56,16 @@ theorem fc23_items12_zero_RFC
       (P.zero.zero k hk).radius / 10 ≤ dist k x ∧ dist k x ≤ 10 * (P.zero.zero k hk).radius ∧
       ∀ ξ : ℝ², ‖ξ‖ = 1 →
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
-        ScaledGeodesicReaches_RFC g hmetric x w₀ y ∧
+        ScaledGeodesicReaches g hmetric x w₀ y ∧
         397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
-        ‖circleRaw_KA3 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i y -
-          circleRaw_KA3 P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x -
+        ‖circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i y -
+          circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x -
           (400 : ℝ) • ξ‖ < 2 * β 2 ∧
         x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧ 201 * ρ i < dist x y ∧
         y ∈ ball i (1000 * ρ i) ∧ ρ i < dist x y ∧ ζ * dist x y < ρ i := by
   let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
   have hri := hρ i
-  have hin := tcp01_zero_lc73_inputs_ZERO P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
+  have hin := circle_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
   obtain ⟨-, -, hΛi⟩ := hin i (mem_ball_self (by positivity))
   refine ⟨hΛi, fun x hx => ?_⟩
   obtain ⟨h1, h2, -⟩ := hin x hx
@@ -74,7 +74,7 @@ theorem fc23_items12_zero_RFC
     rw [div_self hri.ne']
     norm_num
   obtain ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, hxi, hyi, -, hsep, -, hTR⟩ :=
-    fc23_circle_tests_RFC P' hi hs (by rw [dist_self]; positivity) hx hβ2 ξ hξ
+    circle_tests P' hi hs (by rw [dist_self]; positivity) hx hβ2 ξ hξ
   have hβ0 : 0 ≤ β 2 := by
     let Ai := P'.circleAdapted i hi
     let _ := Ai.instY
@@ -102,6 +102,6 @@ theorem fc23_zero_far_ball_RFC
   obtain ⟨hΛi, hrow⟩ := fc23_items12_zero_RFC P hΛ hΔ hLΛ he hT hΛz hζ hζ1 hβ2 hi hk hmeet
   obtain ⟨h1, h2, hξrow⟩ := hrow x hx
   obtain ⟨y, w₀, hw₀, hgy, -, -, -, -, -, -, -, hsep, hfar⟩ := hξrow ξ hξ
-  exact ⟨y, w₀, hw₀, zero_adapted_test_phys_KA5 P hk h1 h2 (hρ i) hΛi hζ hsep hfar w₀ hw₀ hgy⟩
+  exact ⟨y, w₀, hw₀, zero_adapted_test_phys P hk h1 h2 (hρ i) hΛi hζ hsep hfar w₀ hw₀ hgy⟩
 
 end DifferentialGeometry.Geometry.Collapse

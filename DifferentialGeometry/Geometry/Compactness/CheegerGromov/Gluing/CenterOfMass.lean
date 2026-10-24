@@ -10,7 +10,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal Topology ENNReal
+open scoped ContDiff Manifold NNReal _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

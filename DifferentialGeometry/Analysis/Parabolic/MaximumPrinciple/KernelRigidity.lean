@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.EndomorphismKernel
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Spacetime
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Bundle.SmoothSubbundle.KernelMotion
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
+import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
 
 set_option autoImplicit false
 

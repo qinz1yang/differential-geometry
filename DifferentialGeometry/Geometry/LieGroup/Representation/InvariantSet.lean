@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
 import Mathlib.RepresentationTheory.Continuous.Basic
 import DifferentialGeometry.Analysis.ODE.InvariantSet.Nagumo
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 
 noncomputable section
 

@@ -101,10 +101,10 @@ theorem hwitC_hderivC_of_hdistC_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro φ hφ D T K hD hT hK htr
     filter_upwards [Filter.Eventually.filter_mono hφ.tendsto_atTop
-        (eventually_window_scale_le_P6N hL T D),
+        (eventually_window_scale_le hL T D),
       Filter.Eventually.filter_mono hφ.tendsto_atTop (hwin T hT), hdistC φ hφ D T K hD hT hK htr]
       with n hn hw hd
-    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_Cg_P6L3 (haT n) (hsT n) (has n)
+    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_Cg (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd
   refine ⟨fun φ hφ D T K hD hT hK htr => ?_, fun φ hφ D T K hD hT hK htr => ?_⟩
   · filter_upwards [key φ hφ D T K hD hT hK htr] with n hn
@@ -112,7 +112,7 @@ theorem hwitC_hderivC_of_hdistC_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
     exact (hn x hx v hvt hTv tr hq.le).1
   · filter_upwards [key φ hφ D T K hD hT hK htr] with n hn
     intro x hx v hvt hTv hvσ hage tr hq
-    exact (Kh n).derivative_footprint_on_window_traces_Cg_P6L3 (y n) hn x hx v hvt hTv tr hage
+    exact (Kh n).derivative_footprint_on_window_traces_Cg (y n) hn x hx v hvt hTv tr hage
       (hvσ.trans_le (σ n).2.2) hq
 
 end ObservedHistory
@@ -171,7 +171,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hgrad_of_selection_sameSlab_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -236,7 +236,7 @@ theorem hgrad_of_selection_sameSlab_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥
             Real.sqrt
               ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
+  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistW (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w
@@ -281,7 +281,7 @@ theorem hgrad_of_selection_sameSlab_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem hcondC_of_global_P6CD (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hcondC_of_global (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) {P : ℝ → ℝ → ℕ → Prop}
     (h : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop, P D T n) :
     ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -297,15 +297,15 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem tracedC_of_eventPrefix_P6CD
+theorem tracedC_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {F : Filter ℕ} {ρ δ C : ℕ → ℝ}
     (h : ∀ᶠ n in F, (Hs n).isTracedRegion (ts n) (ys n) (ρ n) (δ n) (C n)) :
     ∀ᶠ n in F, (K n).toHistory.isTracedRegion (σ n) (y n) (ρ n) (δ n) (C n) :=
-  h.mono fun n hn => (K n).isTracedRegion_of_eventPrefix'_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n)
+  h.mono fun n hn => (K n).isTracedRegion_of_eventPrefix' (j n) (hjt n) (htj n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hwitC_seq_of_eventPrefix_P6CD
+theorem hwitC_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
     (hK : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
@@ -340,11 +340,11 @@ theorem hwitC_seq_of_eventPrefix_P6CD
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart ε := by
   intro φ hφ D T Kc hD hT hKc htr
-  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC_of_eventPrefix_P6CD hHs hσ hys htr)] with n hn
-  exact (K n).hwit_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
+  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
+  exact (K n).hwit_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hbcadC_seq_of_eventPrefix_P6CD
+theorem hbcadC_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (hK : ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -401,8 +401,8 @@ theorem hbcadC_seq_of_eventPrefix_P6CD
   obtain ⟨C, hC⟩ := hK A Dd hA hDd
   refine ⟨C, fun φ hφ σ' hσ' Dw hDw T Kc hT hKc htr => ?_⟩
   filter_upwards [hC φ hφ σ' hσ' Dw hDw T Kc hT hKc
-    (tracedC_of_eventPrefix_P6CD hHs hσ hys htr)] with n hn
-  exact (K n).hbcad_of_eventPrefix_P6M (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
+    (tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
+  exact (K n).hbcad_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
 end Seq

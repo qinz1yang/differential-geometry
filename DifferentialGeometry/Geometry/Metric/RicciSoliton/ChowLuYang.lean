@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Topology.ProperMap.Minimum
 
 set_option autoImplicit false
 
@@ -125,11 +127,6 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       rw [hL_eq]
       exact hproper.isCompact_preimage isCompact_Icc
     have hyL : y ∈ L := hfyT.le
-    obtain ⟨x₀, hx₀L, hx₀min⟩ :=
-      hLcompact.exists_isMinOn ⟨y, hyL⟩ Φ.contMDiff.continuous.continuousOn
-    have hx₀le := hx₀min hyL
-    change Φ x₀ ≤ Φ y at hx₀le
-    have hx₀neg : Φ x₀ < 0 := hx₀le.trans_lt hyΦ
     have hout (x : M) (hx : T < f x) : Φ y < Φ x := by
       have hp1 : f x ^ (-1 : Real) ≤ T ^ (-1 : Real) :=
         Real.rpow_le_rpow_of_nonpos hTpos hx.le (neg_nonpos.mpr zero_le_one)
@@ -142,14 +139,16 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       have hscaledBx := mul_le_mul_of_nonneg_left hBx hcpos.le
       have hscaledSmall : c * B x < -Φ y / 2 := hscaledBx.trans_lt hTsmall
       linarith only [hyΦ, hscaledSmall, hRnonneg x]
-    have hx₀global : IsMinOn (Φ : M → Real) Set.univ x₀ := by
-      intro x hx
-      by_cases hxL : x ∈ L
-      · exact hx₀min hxL
-      · have hfx : T < f x := by
-          change ¬ f x ≤ T at hxL
-          exact lt_of_not_ge hxL
-        exact hx₀le.trans (hout x hfx).le
+    obtain ⟨x₀, hx₀minAll⟩ :=
+      DifferentialGeometry.exists_isMinOn_of_compact_complement Φ.contMDiff.continuous
+        hLcompact ⟨y, hyL⟩ hyL (by
+          intro z hz
+          have hfz : T < f z := by
+            change ¬ f z ≤ T at hz
+            exact lt_of_not_ge hz
+          exact (hout z hfz).le)
+    have hx₀global : IsMinOn (Φ : M → Real) Set.univ x₀ := fun z _ => hx₀minAll z
+    have hx₀neg : Φ x₀ < 0 := (hx₀global (mem_univ y)).trans_lt hyΦ
     have hx₀local : IsLocalMin (Φ : M → Real) x₀ :=
       hx₀global.isLocalMin univ_mem
     have hx₀notK : x₀ ∉ K := by
@@ -168,7 +167,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       change 2 * n ≤ f x₀
       exact (hFlarge.trans hx₀F).le
     have hgradΦ : gradFun (I := I) g Φ x₀ = 0 :=
-      Operator.gradientFun_eq_zero_at_spatial_min (I := I) g hx₀local
+      Operator.gradientFun_eq_zero_of_isLocalMin (I := I) g hx₀local
         ((Φ.contMDiff x₀).mdifferentiableAt (by simp))
     have hlapΦ : 0 ≤ ΔG (I := I) g Φ x₀ := by
       have hmetric : IsMetricCompatible (I := I)

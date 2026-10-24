@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
 
-theorem curvatureDerivativeNorm_localPullMetric_INST
+theorem curvatureDerivativeNorm_localPullMetric
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (k : ℕ) (x : M) :
     curvatureDerivativeNorm (localPullMetric g f hf) k x = curvatureDerivativeNorm g k (f x) := by

@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology
 
 variable {Wt : Type*} [TopologicalSpace Wt]
 
-theorem exists_embeddedFacePartition_of_family_BCF {Y : Set Wt} {I J : Type*} [Fintype I]
+theorem exists_embeddedFacePartition_of_family {Y : Set Wt} {I J : Type*} [Fintype I]
     [Fintype J] [DecidableEq J] (D : I → Set Wt) (P : J → Set Wt) (side : I → J)
     (hDY : ∀ i, D i ⊆ Y)
     (hPY : ∀ j, P j ⊆ Y) (hD : ∀ i, IsClosed (D i)) (hP : ∀ j, IsClosed (P j))
@@ -27,7 +27,7 @@ theorem exists_embeddedFacePartition_of_family_BCF {Y : Set Wt} {I J : Type*} [F
           D i ∩ P j = e '' {q | (q.2 : ℝ) = 0} ∨ D i ∩ P j = e '' {q | (q.2 : ℝ) = 1})
     (hcirc : ∀ j, (Finset.univ.filter (fun i => side i = j)).card = 0 →
       ∃ p : P j → Circle, Continuous p ∧ IsOpenMap p) :
-    ∃ (Pt : EmbeddedFacePartition_BCF Y) (eI : I ≃ Fin Pt.diskCount) (eJ : J ≃ Fin Pt.pieceCount),
+    ∃ (Pt : EmbeddedFacePartition Y) (eI : I ≃ Fin Pt.diskCount) (eJ : J ≃ Fin Pt.pieceCount),
       Pt.diskCount = Fintype.card I ∧ Pt.pieceCount = Fintype.card J ∧
       (∀ i, Pt.disk (eI i) = Subtype.val ⁻¹' D i) ∧
       (∀ j, Pt.piece (eJ j) = Subtype.val ⁻¹' P j) ∧ ∀ i, Pt.side (eI i) = eJ (side i) := by

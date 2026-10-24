@@ -22,7 +22,7 @@ private theorem activeStage_eq_of_mem_CXJD3 (H : ObservedHistory.{u}) (e : Fin H
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
-theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
@@ -110,7 +110,7 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     add_le_add le_rfl (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (by linarith) hsR.le))
   let A' := A.restrictFirst (H.activeStage_mono hatI) (H.activeStage_mono htIσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling_CXJT0 H haT hσT has seedTrace y L hR hgood hQb
+  have hceil := scalar_le_two_mul_stopped_ceiling H haT hσT has seedTrace y L hR hgood hQb
     hstep htIσ le_rfl (haS.trans hatI) (haL.trans hat.le) (by
       change (σ : ℝ) - t ≤ T / R
       linarith) hz A' (fun v hav hvt => (hgoodF v (hatI.trans hav) hvt hav).le.trans hXle)
@@ -165,7 +165,7 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     scalar_le_on_ball_of_gradient_bound_P6L (H.event e).incoming.flow hC2 hQ0 U hU
     (fun w hwU hw v => by
       have hRw : Cg * R ≤ (H.event e).incoming.flow.scalar t w := by linarith
-      have hg := gradient_of_hgood_slab_Cg_P6LS3 (Ctime' := Ctime') hC2 H haT hσT has seedTrace y R
+      have hg := gradient_of_hgood_slab_Cg (Ctime' := Ctime') hC2 H haT hσT has seedTrace y R
         L hgood e t hkt hte (show (aSeed : ℝ) ≤ t from (haS.trans hatI)) htσ.le hσL h1 h2 w hwU
         hRw v
       rw [Real.coe_toNNReal _ hC2] at hg
@@ -188,7 +188,7 @@ theorem hRicC_of_hgood_ceiling_CXJD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
     linarith
   have hRt : 1 ≤ R * t := hRa.trans (mul_le_mul_of_nonneg_left hat.le hR.le)
-  have hric := H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin e h1 h2
+  have hric := H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin e h1 h2
     (A.point e.castSucc hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr (by linarith) hKC hkt hte
     (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt hscal
   rw [stageMetric_castSucc_apply] at hw ⊢

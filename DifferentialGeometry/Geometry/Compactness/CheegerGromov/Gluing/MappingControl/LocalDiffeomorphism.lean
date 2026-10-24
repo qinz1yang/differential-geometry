@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -92,7 +93,7 @@ theorem HasStageJetConvergenceOn.hloc_tail
   rintro ⟨x, hx⟩
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P r k := by
     let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
-    exact cball_subset_of_le hRr.le
+    exact Metric.closedBall_subset_closedBall hRr.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   have hcover := hsource k
   obtain ⟨alpha, z, hzInt, hzx⟩ :=

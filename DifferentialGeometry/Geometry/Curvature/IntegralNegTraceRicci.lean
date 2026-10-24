@@ -37,6 +37,7 @@ import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 
 set_option autoImplicit false
 
@@ -53,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-theorem integral_neg_trace_ricci_le_GB
+theorem integral_neg_trace_ricci_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     (hconf : ∀ q ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt g U q)
@@ -98,7 +99,7 @@ theorem integral_neg_trace_ricci_le_GB
         (∫ z in Metric.closedBall (0 : ℂ) 1, metricScalarAt (I := 𝓘(ℝ, E)) g (U z) *
           diskMapConformalCoefficient g U z) / 2) := by
     rw [setIntegral_congr_fun measurableSet_closedBall
-      (fun z hz => diskMap_neg_ricci_trace_eq_GB g hdim (hconf z hz)) (g := fun z =>
+      (fun z hz => diskMap_neg_ricci_trace_eq g hdim (hconf z hz)) (g := fun z =>
         -(diskMapSectionalDensity g U z + metricScalarAt (I := 𝓘(ℝ, E)) g (U z) *
           diskMapConformalCoefficient g U z / 2))]
     rw [integral_neg, integral_add hsd (hRa.div_const 2), integral_div]
@@ -111,7 +112,7 @@ theorem integral_neg_trace_ricci_le_GB
   rw [hT]
   linarith
 
-theorem integral_neg_trace_ricci_le_scalarShift_GB
+theorem integral_neg_trace_ricci_le_scalarShift
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     (hconf : ∀ q ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt g U q)
@@ -129,7 +130,7 @@ theorem integral_neg_trace_ricci_le_scalarShift_GB
             (diskMapPartial U z Complex.I))) ≤
       3 * riemannianDiskArea g u / (4 * (t + c)) - 2 * Real.pi +
         ∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity g U γ φ θ := by
-  have h := integral_neg_trace_ricci_le_GB g hdim hu hconf hharm hnon hγ hi hφ hm htrace hR
+  have h := integral_neg_trace_ricci_le g hdim hu hconf hharm hnon hγ hi hφ hm htrace hR
   have hcalc : -(-3 / (2 * (t + c)) / 2) * riemannianDiskArea g u =
       3 * riemannianDiskArea g u / (4 * (t + c)) := by
     by_cases hs : t + c = 0
@@ -139,7 +140,7 @@ theorem integral_neg_trace_ricci_le_scalarShift_GB
   rw [hcalc] at h
   exact h
 
-theorem integral_metricVariationDensity_le_GB
+theorem integral_metricVariationDensity_le
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     (hderiv : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ X Y : E,
@@ -157,13 +158,13 @@ theorem integral_metricVariationDensity_le_GB
     (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t U z) ≤
       -(ρ / 2) * riemannianDiskArea (G t) u - 2 * Real.pi +
         ∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity (G t) U γ φ θ := by
-  have h := integral_neg_trace_ricci_le_GB (G t) hdim hu hconf hharm hnon hγ hi hφ hm htrace hρ
+  have h := integral_neg_trace_ricci_le (G t) hdim hu hconf hharm hnon hγ hi hφ hm htrace hρ
   rw [setIntegral_congr_fun measurableSet_closedBall (fun z hz =>
     diskMapMetricVariationDensity_eq_neg_ricciTrace_of_hasDerivAt
       (Ric := fun y X Y => ricciTensor (I := 𝓘(ℝ, E)) (G t) y X Y) (hderiv z hz))]
   exact h
 
-theorem integral_metricVariationDensity_le_scalarShift_GB
+theorem integral_metricVariationDensity_le_scalarShift
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     (hderiv : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ X Y : E,
@@ -181,7 +182,7 @@ theorem integral_metricVariationDensity_le_scalarShift_GB
     (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t U z) ≤
       3 * riemannianDiskArea (G t) u / (4 * (t + c)) - 2 * Real.pi +
         ∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity (G t) U γ φ θ := by
-  have h := integral_metricVariationDensity_le_GB G hdim hu hderiv hconf hharm hnon hγ hi hφ hm
+  have h := integral_metricVariationDensity_le G hdim hu hderiv hconf hharm hnon hγ hi hφ hm
     htrace hR
   have hcalc : -(-3 / (2 * (t + c)) / 2) * riemannianDiskArea (G t) u =
       3 * riemannianDiskArea (G t) u / (4 * (t + c)) := by
@@ -192,7 +193,7 @@ theorem integral_metricVariationDensity_le_scalarShift_GB
   rw [hcalc] at h
   exact h
 
-theorem IsMorreyDisk.integral_metricVariationDensity_le_scalarShift_GB
+theorem IsMorreyDisk.integral_metricVariationDensity_le_scalarShift
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M) {t c : ℝ} (hdim : Module.finrank ℝ E = 3)
     {γ₀ : freeLoop M} {u : C(closedDisk, M)} (hM : IsMorreyDisk (G t) γ₀ u)
     {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U)
@@ -209,8 +210,8 @@ theorem IsMorreyDisk.integral_metricVariationDensity_le_scalarShift_GB
     (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t U z) ≤
       3 * riemannianDiskArea (G t) u / (4 * (t + c)) - 2 * Real.pi +
         ∫ θ in -Real.pi..Real.pi, diskMapTraceBoundaryDensity (G t) U γ φ θ :=
-  DifferentialGeometry.Geometry.integral_metricVariationDensity_le_scalarShift_GB G hdim hU
+  DifferentialGeometry.Geometry.integral_metricVariationDensity_le_scalarShift G hdim hU
     hderiv (hM.conformal_of_extension_closedBall hU) (hM.tension_eq_zero_of_extension hU)
-    (not_exists_const_of_riemannianDiskArea_pos_GB (G t) hA) hγ hi hφ hm htrace hR
+    (not_exists_const_of_riemannianDiskArea_pos (G t) hA) hγ hi hφ hm htrace hR
 
 end DifferentialGeometry.Geometry

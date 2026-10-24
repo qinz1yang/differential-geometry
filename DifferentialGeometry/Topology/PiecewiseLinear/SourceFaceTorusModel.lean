@@ -16,13 +16,13 @@ universe u
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
 theorem exists_section34SourceFaceTorus_cycle
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (s : Section34SimplexIndex 𝒦 3) :
-    ∃ (n : ℕ) (v : Fin (n + 3) → Section34VertexIndex 𝒦 𝒦'),
-      Function.Injective v ∧ (∀ w, Section34Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3) :
+    ∃ (n : ℕ) (v : Fin (n + 3) → VertexIndex 𝒦 𝒦'),
+      Function.Injective v ∧ (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
       let C : Fin (n + 3) → Set Ea := fun i =>
         𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall (v i))
       (∀ i, IsPLBall 3 (C i)) ∧
@@ -43,7 +43,7 @@ theorem exists_section34SourceFaceTorus_cycle
     exists_section34Face_vertex_cycle hsubdiv hmap ends hends' s
   let C : Fin (n + 3) → Set Ea := fun i =>
     𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall (v i))
-  have hsrcU (l : Section34CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
+  have hsrcU (l : CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
     rw [← hcover]
     exact subset_iUnion src l
   have hinter (i j : Fin (n + 3)) : C i ∩ C j =
@@ -100,14 +100,14 @@ theorem exists_section34SourceFaceTorus_cycle
         ⟨⟨(s, v i), (hvinc _).mpr ⟨i, rfl⟩⟩, rfl, hi.2⟩⟩
     · rintro ⟨hxK, hx⟩
       obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
-      have hia : Section34Incident a.1.2.1 s.1 := by
+      have hia : Incident a.1.2.1 s.1 := by
         rw [← ha]
         exact a.2
       obtain ⟨i, hi⟩ := (hvinc _).mp hia
       exact mem_iUnion.mpr ⟨i, hxK, hi.symm ▸ hxa⟩
 
 theorem isPolyhedron_section34SourceFaceTorus_model
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (s : Section34SimplexIndex 𝒦 3) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3) :
     IsPolyhedron (𝒦.complex.space ∩
       𝒦.map ⁻¹' section34FaceTorus (fun w => src (.vertexBall w)) s) := by
   obtain ⟨n, v, -, -, hC, -, -, -, hcover⟩ := exists_section34SourceFaceTorus_cycle hcut s

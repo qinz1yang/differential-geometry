@@ -15,16 +15,16 @@ local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {H : Finset E3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {H : Finset E3 → Set E3}
 
 theorem exists_compactBigonCrosscutNeighborhood
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (s : Section34CompactSimplexIndex K 3) {e : Section34CompactEdgeIndex K K'}
+    (s : CompactSimplexIndex K 3) {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3} (hB : IsPLCellOn 1 B Bb) (hB' : IsPLCellOn 1 B' Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDB : Dj ∩ fblBd s = B)
     (hDB' : Dj ∩ section34CompactSplitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)

@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,13 +32,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
 namespace BoundarySupplyCore
 
-def zeroRadial_BIFc (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ
-    εr e T V vs ζ Λz W g δn n B oM) (k : S.ZeroIdx_BAUGC) : W.pieceInterior ⊤ → ℝ :=
+def zeroRadial (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ
+    εr e T V vs ζ Λz W g δn n B oM) (k : S.ZeroIdx) : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
@@ -50,71 +50,71 @@ end BoundarySupplyCore
 
 namespace BoundaryGaf02Chain
 
-def zeroMarker_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx_BAUGC)
+def zeroMarker (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
     (p : W.Carrier) : ℝ :=
-  (C.E p (Sum.inl (S.zeroTag_BAUGC k))).snd
+  (C.E p (Sum.inl (S.zeroTag k))).snd
 
-def zeroCoord_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx_BAUGC)
+def zeroCoord (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
     (p : W.Carrier) : ℝ :=
-  ((C.E p (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0
+  ((C.E p (Sum.inl (S.zeroTag k))).fst : ℝ²) 0
 
-def actualZeroDomain_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : S.ZeroIdx_BAUGC) : Set W.Carrier :=
+def actualZeroDomain (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+    (k : S.ZeroIdx) : Set W.Carrier :=
   (letI := inducedMetricSpace S.completion.metric
-   Subtype.val '' ball k.1 (35 / 100 * S.zeroRadius_BAUGC k)) ∪
-  {p | 9 / 10 * S.zeroRadius_BAUGC k ≤ C.zeroMarker_BIFc k p ∧
-    C.zeroCoord_BIFc k p ≤ 2 / 5 * C.zeroMarker_BIFc k p}
+   Subtype.val '' ball k.1 (35 / 100 * S.zeroRadius k)) ∪
+  {p | 9 / 10 * S.zeroRadius k ≤ C.zeroMarker k p ∧
+    C.zeroCoord k p ≤ 2 / 5 * C.zeroMarker k p}
 
-def actualZeroFace_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (k : S.ZeroIdx_BAUGC) : Set W.Carrier :=
-  {p | 9 / 10 * S.zeroRadius_BAUGC k ≤ C.zeroMarker_BIFc k p ∧
-    C.zeroCoord_BIFc k p = 2 / 5 * C.zeroMarker_BIFc k p}
+def actualZeroFace (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+    (k : S.ZeroIdx) : Set W.Carrier :=
+  {p | 9 / 10 * S.zeroRadius k ≤ C.zeroMarker k p ∧
+    C.zeroCoord k p = 2 / 5 * C.zeroMarker k p}
 
 end BoundaryGaf02Chain
 
-structure BoundaryZeroDefining_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+structure BoundaryZeroDefining (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
     Type where
-  defFn : S.ZeroIdx_BAUGC → W.Carrier → ℝ
+  defFn : S.ZeroIdx → W.Carrier → ℝ
   defFn_smooth : ∀ k, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (defFn k)
   defFn_regular : ∀ k p, defFn k p = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (defFn k) p ≠ 0
-  domain_eq : ∀ k, C.actualZeroDomain_BIFc k = {p | defFn k p ≤ 0}
-  face_eq : ∀ k, C.actualZeroFace_BIFc k = {p | defFn k p = 0}
-  frontier_eq : ∀ k, frontier (C.actualZeroDomain_BIFc k) = C.actualZeroFace_BIFc k
-  ratio_near : ∀ k, ∃ O : Set W.Carrier, IsOpen O ∧ C.actualZeroFace_BIFc k ⊆ O ∧
-    ∀ p ∈ O, 99 / 100 * S.zeroRadius_BAUGC k < C.zeroMarker_BIFc k p ∧
-      defFn k p = C.zeroCoord_BIFc k p / C.zeroMarker_BIFc k p - 2 / 5
+  domain_eq : ∀ k, C.actualZeroDomain k = {p | defFn k p ≤ 0}
+  face_eq : ∀ k, C.actualZeroFace k = {p | defFn k p = 0}
+  frontier_eq : ∀ k, frontier (C.actualZeroDomain k) = C.actualZeroFace k
+  ratio_near : ∀ k, ∃ O : Set W.Carrier, IsOpen O ∧ C.actualZeroFace k ⊆ O ∧
+    ∀ p ∈ O, 99 / 100 * S.zeroRadius k < C.zeroMarker k p ∧
+      defFn k p = C.zeroCoord k p / C.zeroMarker k p - 2 / 5
   transport : ∀ k, ∃ Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier,
-    Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q ≤ 2 / 5}) = C.actualZeroDomain_BIFc k ∧
-      Ψ '' (Subtype.val '' {q | S.zeroRadial_BIFc k q = 2 / 5}) = C.actualZeroFace_BIFc k
+    Ψ '' (Subtype.val '' {q | S.zeroRadial k q ≤ 2 / 5}) = C.actualZeroDomain k ∧
+      Ψ '' (Subtype.val '' {q | S.zeroRadial k q = 2 / 5}) = C.actualZeroFace k
 
-structure BoundaryActualZeroDomains_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (Bs : BoundaryGaf02BasesV2 C) : Type extends BoundaryZeroDefining_BIFc C where
-  domain_subset_ball : ∀ k, C.actualZeroDomain_BIFc k ⊆
-    riemannianBallOf g k.1.val (S.zeroRadius_BAUGC k)
+structure BoundaryZeroDomains (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+    (Bs : Bases C) : Type extends BoundaryZeroDefining C where
+  domain_subset_ball : ∀ k, C.actualZeroDomain k ⊆
+    riemannianBallOf g k.1.val (S.zeroRadius k)
   zero_cover : ∀ k (q : W.pieceInterior ⊤),
-    (letI := inducedMetricSpace S.completion.metric; dist q k.1) < 38 / 100 * S.zeroRadius_BAUGC k →
-      q.val ∈ interior (C.actualZeroDomain_BIFc k)
-  isCompact_domain : ∀ k, IsCompact (C.actualZeroDomain_BIFc k)
-  pairwise_disjoint : Pairwise (Disjoint on C.actualZeroDomain_BIFc)
+    (letI := inducedMetricSpace S.completion.metric; dist q k.1) < 38 / 100 * S.zeroRadius k →
+      q.val ∈ interior (C.actualZeroDomain k)
+  isCompact_domain : ∀ k, IsCompact (C.actualZeroDomain k)
+  pairwise_disjoint : Pairwise (Disjoint on C.actualZeroDomain)
   face_param : ∀ k,
     (∃ e : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → W.Carrier, IsSmoothEmbedding (𝓡 2) W.model ∞ e ∧
-        range e = C.actualZeroFace_BIFc k) ∨
+        range e = C.actualZeroFace k) ∨
       ∃ e : Circle × Circle → W.Carrier, IsSmoothEmbedding ((𝓡 1).prod (𝓡 1)) W.model ∞ e ∧
-        range e = C.actualZeroFace_BIFc k
+        range e = C.actualZeroFace k
   face_saturated : ∀ st : Fin 3, st ≠ 1 → ∀ p ∈ Bs.source st, ∀ q ∈ Bs.source st,
     C.stageMap st q = C.stageMap st p →
-    p ∉ interior ((⋃ k, C.actualZeroDomain_BIFc k) ∪ C.cuspCores_BIF) →
-    q ∉ interior ((⋃ k, C.actualZeroDomain_BIFc k) ∪ C.cuspCores_BIF)
+    p ∉ interior ((⋃ k, C.actualZeroDomain k) ∪ C.cuspCores) →
+    q ∉ interior ((⋃ k, C.actualZeroDomain k) ∪ C.cuspCores)
 
-namespace BoundaryActualZeroDomains_BIFc
+namespace BoundaryZeroDomains
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02BasesV2 C}
-  (Z : BoundaryActualZeroDomains_BIFc C Bs)
+variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  (Z : Collapse.BoundaryZeroDomains C Bs)
 
 include Z in
-theorem nonempty_frontier_homeomorph_BIFc (k : S.ZeroIdx_BAUGC) :
-    Nonempty (frontier (C.actualZeroDomain_BIFc k) ≃ₜ Metric.sphere (0 : E3) 1) ∨
-      Nonempty (frontier (C.actualZeroDomain_BIFc k) ≃ₜ Circle × Circle) := by
+theorem nonempty_frontier_homeomorph (k : S.ZeroIdx) :
+    Nonempty (frontier (C.actualZeroDomain k) ≃ₜ Metric.sphere (0 : E3) 1) ∨
+      Nonempty (frontier (C.actualZeroDomain k) ≃ₜ Circle × Circle) := by
   rcases Z.face_param k with ⟨e, he, hr⟩ | ⟨e, he, hr⟩
   · exact Or.inl ⟨(Homeomorph.setCongr (Z.frontier_eq k)).trans
       (((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm.trans
@@ -122,51 +122,51 @@ theorem nonempty_frontier_homeomorph_BIFc (k : S.ZeroIdx_BAUGC) :
   · exact Or.inr ⟨(Homeomorph.setCongr (Z.frontier_eq k)).trans
       ((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm⟩
 
-def toInitialCoresSpec_BIFc : BoundaryInitialCoresSpec C where
-  count := Fintype.card S.ZeroIdx_BAUGC
-  core i := C.actualZeroDomain_BIFc ((Fintype.equivFin S.ZeroIdx_BAUGC).symm i)
-  centre i := ((Fintype.equivFin S.ZeroIdx_BAUGC).symm i).1
-  centre_mem i := (Set.Finite.mem_toFinset _).mp ((Fintype.equivFin S.ZeroIdx_BAUGC).symm i).2
+def toInitialCoresSpec : BoundaryInitialCoresSpec C where
+  count := Fintype.card S.ZeroIdx
+  core i := C.actualZeroDomain ((Fintype.equivFin S.ZeroIdx).symm i)
+  centre i := ((Fintype.equivFin S.ZeroIdx).symm i).1
+  centre_mem i := (Set.Finite.mem_toFinset _).mp ((Fintype.equivFin S.ZeroIdx).symm i).2
   core_subset_ball i :=
-    ⟨(Set.Finite.mem_toFinset _).mp ((Fintype.equivFin S.ZeroIdx_BAUGC).symm i).2,
+    ⟨(Set.Finite.mem_toFinset _).mp ((Fintype.equivFin S.ZeroIdx).symm i).2,
       Z.domain_subset_ball _⟩
-  zero_cover z hz := ⟨Fintype.equivFin S.ZeroIdx_BAUGC ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩,
+  zero_cover z hz := ⟨Fintype.equivFin S.ZeroIdx ⟨z, (Set.Finite.mem_toFinset _).mpr hz⟩,
     by rw [Equiv.symm_apply_apply], fun q hq => by
       rw [Equiv.symm_apply_apply]
       exact Z.zero_cover _ q hq⟩
   isCompact_core i := Z.isCompact_domain _
   pairwise_disjoint i j hij :=
-    Z.pairwise_disjoint ((Fintype.equivFin S.ZeroIdx_BAUGC).symm.injective.ne hij)
-  face_type i := Z.nonempty_frontier_homeomorph_BIFc _
+    Z.pairwise_disjoint ((Fintype.equivFin S.ZeroIdx).symm.injective.ne hij)
+  face_type i := Z.nonempty_frontier_homeomorph _
 
-theorem toInitialCoresSpec_union_BIFc :
-    (⋃ i, Z.toInitialCoresSpec_BIFc.core i) = ⋃ k, C.actualZeroDomain_BIFc k :=
-  (Fintype.equivFin S.ZeroIdx_BAUGC).symm.surjective.iUnion_comp C.actualZeroDomain_BIFc
+theorem toInitialCoresSpec_union :
+    (⋃ i, Z.toInitialCoresSpec.core i) = ⋃ k, C.actualZeroDomain k :=
+  (Fintype.equivFin S.ZeroIdx).symm.surjective.iUnion_comp C.actualZeroDomain
 
-def toSat_BIFc (Bs₁ : BoundaryGaf02Bases C) (hs : ∀ st, st ≠ 1 → Bs₁.source st = Bs.source st) :
+def toSat (Bs₁ : BoundaryGaf02Bases C) (hs : ∀ st, st ≠ 1 → Bs₁.source st = Bs.source st) :
     BoundaryInitialCoresSpecSat C Bs₁ where
-  toBoundaryInitialCoresSpec := Z.toInitialCoresSpec_BIFc
+  toBoundaryInitialCoresSpec := Z.toInitialCoresSpec
   face_saturated := fun st hst p hp q hq hpq hpM => by
-    rw [Z.toInitialCoresSpec_union_BIFc] at hpM ⊢
+    rw [Z.toInitialCoresSpec_union] at hpM ⊢
     exact Z.face_saturated st hst p (hs st hst ▸ hp) q (hs st hst ▸ hq) hpq hpM
 
-end BoundaryActualZeroDomains_BIFc
+end BoundaryZeroDomains
 
 namespace BoundaryGaf02Chain
 
-variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
+variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
-theorem isEmpty_zeroIdx_BIFc (hz0 : letI := inducedMetricSpace S.completion.metric
+theorem isEmpty_zeroIdx (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.family.zero.centres = ∅) : IsEmpty S.ZeroIdx_BAUGC :=
+    S.family.zero.centres = ∅) : IsEmpty S.ZeroIdx :=
   ⟨fun k => by
     exact Set.eq_empty_iff_forall_notMem.mp hz0 k.1 ((Set.Finite.mem_toFinset _).mp k.2)⟩
 
-def emptyActualZeroDomains_BIFc (hc : ∀ st, S.stageCentres_BIF st = ∅)
+def emptyZeroDomains (hc : ∀ st, S.stageCentres st = ∅)
     (hF : Continuous S.boundaryOriginalMap)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -174,8 +174,8 @@ def emptyActualZeroDomains_BIFc (hc : ∀ st, S.stageCentres_BIF st = ∅)
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
-    BoundaryActualZeroDomains_BIFc C (C.emptyBasesV2_BIFc hc hF) :=
-  haveI := isEmpty_zeroIdx_BIFc (S := S) hz0
+    BoundaryZeroDomains C (C.emptyBases hc hF) :=
+  haveI := isEmpty_zeroIdx (S := S) hz0
   { defFn := fun _ _ => 0
     defFn_smooth := fun k => isEmptyElim k
     defFn_regular := fun k => isEmptyElim k

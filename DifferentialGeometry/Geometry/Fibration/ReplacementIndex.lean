@@ -26,7 +26,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-theorem fdc01_replacement_of_comparison_FDC1
+theorem replacement_of_comparison
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσc : σc ≤ 1 / 1000)
     {i : X} {q q' : X} (hq'i : dist q' i < 41 / 10 * Δ * ρ i)
@@ -60,8 +60,8 @@ theorem fdc01_replacement_of_comparison_FDC1
   have hκj : (Δ * Λ) * ρ j ≤ 1 / 10 ^ 11 * ρ j := mul_le_mul_of_nonneg_right hκ hrj.le
   have hr1 : 99 / 100 * ρ i ≤ ρ j := by linarith [(abs_le.mp hρij).1]
   have hr2 : 99 / 100 * ρ j ≤ ρ i := by linarith [(abs_le.mp hρij).2]
-  have hlip' := L.edge.coord_lipschitz_max_KC4 hj q' j
-  rw [L.edge.coord_self_FDC1 hj, sub_zero] at hlip'
+  have hlip' := L.edge.coord_lipschitz_max hj q' j
+  rw [L.edge.coord_self hj, sub_zero] at hlip'
   have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith) (by norm_num)
   have hcq' : |L.edge.coord j q'| < 1001 / 1000 * R := by
     have h1 : max (1 + σc) 0 / ρ j * dist q' j ≤ 1001 / 1000 / ρ j * dist q' j :=
@@ -135,7 +135,7 @@ theorem fdc01_replacement_of_comparison_FDC1
 
 end Kernel
 
-theorem fdc01_replacement_row_FDC1 {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem replacement_row {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -153,12 +153,12 @@ theorem fdc01_replacement_row_FDC1 {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0
           ∀ R : ℝ, R ≤ 2 * Δ → ∀ j ∈ L.edge.centres, dist q' j < R * ρ j →
             j ∈ egpEdgeList L.toLocalChartFamily i ∧ dist q j < 7 * Δ * ρ j ∧
               |L.edge.coord j q| < 1001 / 1000 * R + 31 / 1000 * Δ ∧ L.edge.cutoff j q = 1 := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := egp04_edge hΔ hβ₂ hβ₂1 (by norm_num : (0 : ℝ) < 1 / 100)
+  obtain ⟨Lc, η₀, hLc, hη₀, h4⟩ := edge_affine_comparison hΔ hβ₂ hβ₂1 (by norm_num : (0 : ℝ) < 1 / 100)
     (by norm_num)
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ L hb hs hβ1 hLmax hΛ
     hLΛ hμ hτ hσc hμΔ i hi q q' hq'i hqq' hη' ht' htq R hR j hj hq'j
-  obtain ⟨hlist, hrep⟩ := fdc01_replacement_of_comparison_FDC1 L.toLocalChartFamily hΔ hΛ hLΛ
+  obtain ⟨hlist, hrep⟩ := replacement_of_comparison L.toLocalChartFamily hΔ hΛ hLΛ
     (hσc.trans (by norm_num)) hq'i hqq' hη' ht' htq hR hj hq'j
   have hσc' : σc ≤ (1 / 100 : ℝ) ^ 2 / 10 ^ 8 := hσc.trans (by norm_num)
   have hμΔ' : μ * Δ < (1 / 100 : ℝ) / 100 := hμΔ.trans_le (by norm_num)

@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -178,7 +178,7 @@ def StageCutGeometry74.slimOnly74 (S : SlimCutPieces74 (SmoothStageGeometry74.of
       univ)
     (hsub : D.slimSet ⊆ regionM1 Z C)
     (hZC : ∀ i b, Disjoint (range (Z.piece i).map) (range (C.piece b).map))
-    (hRes : IsEmpty S.pieces.ResidualFace) (hSh : IsEmpty (ActualSharedFace S.pieces)) :
+    (hRes : IsEmpty S.pieces.ResidualFace) (hSh : IsEmpty (SharedFace S.pieces)) :
     StageCutGeometry74 (SmoothStageGeometry74.ofSlim74 Z C Sl) D where
   rows := StageCutRows74.slimOnly74 Z C Sl D S (slimOnly74_M₃ Z C Sl D hM2)
   cover :=
@@ -219,4 +219,4 @@ def StageCutGeometry74.slimOnly74 (S : SlimCutPieces74 (SmoothStageGeometry74.of
 
 end SlimOnly
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

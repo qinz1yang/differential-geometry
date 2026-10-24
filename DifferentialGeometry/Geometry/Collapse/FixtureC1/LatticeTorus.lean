@@ -27,95 +27,95 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-structure TorusPeriods_FXC1 where
+structure TorusPeriods where
   L : Fin 3 → ℝ
   pos : ∀ i, 0 < L i
 
-def TorusGroup_FXC1 (_Λ : TorusPeriods_FXC1) : Type := Multiplicative (Fin 3 → ℤ)
+def TorusGroup (_Λ : TorusPeriods) : Type := Multiplicative (Fin 3 → ℤ)
 
-instance (Λ : TorusPeriods_FXC1) : Group (TorusGroup_FXC1 Λ) :=
+instance (Λ : TorusPeriods) : Group (TorusGroup Λ) :=
   inferInstanceAs (Group (Multiplicative (Fin 3 → ℤ)))
 
-def TorusGroup_FXC1.toInts {Λ : TorusPeriods_FXC1} (n : TorusGroup_FXC1 Λ) : Fin 3 → ℤ :=
+def TorusGroup.toInts {Λ : TorusPeriods} (n : TorusGroup Λ) : Fin 3 → ℤ :=
   Multiplicative.toAdd (α := Fin 3 → ℤ) n
 
-def TorusGroup_FXC1.ofInts (Λ : TorusPeriods_FXC1) (m : Fin 3 → ℤ) : TorusGroup_FXC1 Λ :=
+def TorusGroup.ofInts (Λ : TorusPeriods) (m : Fin 3 → ℤ) : TorusGroup Λ :=
   Multiplicative.ofAdd (α := Fin 3 → ℤ) m
 
-theorem toInts_one_FXC1 (Λ : TorusPeriods_FXC1) : (1 : TorusGroup_FXC1 Λ).toInts = 0 := rfl
+theorem toInts_one (Λ : TorusPeriods) : (1 : TorusGroup Λ).toInts = 0 := rfl
 
-theorem toInts_mul_FXC1 {Λ : TorusPeriods_FXC1} (a b : TorusGroup_FXC1 Λ) :
+theorem toInts_mul {Λ : TorusPeriods} (a b : TorusGroup Λ) :
     (a * b).toInts = a.toInts + b.toInts := rfl
 
-theorem toInts_ofInts_FXC1 (Λ : TorusPeriods_FXC1) (m : Fin 3 → ℤ) :
-    (TorusGroup_FXC1.ofInts Λ m).toInts = m := rfl
+theorem toInts_ofInts (Λ : TorusPeriods) (m : Fin 3 → ℤ) :
+    (TorusGroup.ofInts Λ m).toInts = m := rfl
 
-def latticeVec_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) : E3 :=
+def latticeVec (Λ : TorusPeriods) (n : TorusGroup Λ) : E3 :=
   WithLp.toLp 2 fun i => ((n.toInts i : ℤ) : ℝ) * Λ.L i
 
-theorem latticeVec_apply_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) (i : Fin 3) :
-    latticeVec_FXC1 Λ n i = ((n.toInts i : ℤ) : ℝ) * Λ.L i := rfl
+theorem latticeVec_apply (Λ : TorusPeriods) (n : TorusGroup Λ) (i : Fin 3) :
+    latticeVec Λ n i = ((n.toInts i : ℤ) : ℝ) * Λ.L i := rfl
 
-theorem latticeVec_one_FXC1 (Λ : TorusPeriods_FXC1) : latticeVec_FXC1 Λ 1 = 0 := by
+theorem latticeVec_one (Λ : TorusPeriods) : latticeVec Λ 1 = 0 := by
   ext i
-  simp [latticeVec_apply_FXC1, toInts_one_FXC1]
+  simp [latticeVec_apply, toInts_one]
 
-theorem latticeVec_mul_FXC1 (Λ : TorusPeriods_FXC1) (a b : TorusGroup_FXC1 Λ) :
-    latticeVec_FXC1 Λ (a * b) = latticeVec_FXC1 Λ a + latticeVec_FXC1 Λ b := by
+theorem latticeVec_mul (Λ : TorusPeriods) (a b : TorusGroup Λ) :
+    latticeVec Λ (a * b) = latticeVec Λ a + latticeVec Λ b := by
   ext i
-  simp [latticeVec_apply_FXC1, toInts_mul_FXC1, add_mul]
+  simp [latticeVec_apply, toInts_mul, add_mul]
 
-instance (Λ : TorusPeriods_FXC1) : MulAction (TorusGroup_FXC1 Λ) E3 where
-  smul n x := x + latticeVec_FXC1 Λ n
+instance (Λ : TorusPeriods) : MulAction (TorusGroup Λ) E3 where
+  smul n x := x + latticeVec Λ n
   one_smul x := by
-    change x + latticeVec_FXC1 Λ 1 = x
-    rw [latticeVec_one_FXC1, add_zero]
+    change x + latticeVec Λ 1 = x
+    rw [latticeVec_one, add_zero]
   mul_smul a b x := by
-    change x + latticeVec_FXC1 Λ (a * b) = (x + latticeVec_FXC1 Λ b) + latticeVec_FXC1 Λ a
-    rw [latticeVec_mul_FXC1]
+    change x + latticeVec Λ (a * b) = (x + latticeVec Λ b) + latticeVec Λ a
+    rw [latticeVec_mul]
     abel
 
-theorem smul_def_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) (x : E3) :
-    n • x = x + latticeVec_FXC1 Λ n := rfl
+theorem smul_def (Λ : TorusPeriods) (n : TorusGroup Λ) (x : E3) :
+    n • x = x + latticeVec Λ n := rfl
 
-theorem abs_toInts_mul_le_norm_FXC1 (Λ : TorusPeriods_FXC1) (n : TorusGroup_FXC1 Λ) (i : Fin 3) :
-    |((n.toInts i : ℤ) : ℝ)| * Λ.L i ≤ ‖latticeVec_FXC1 Λ n‖ := by
-  have h := PiLp.norm_apply_le (latticeVec_FXC1 Λ n) i
-  rw [latticeVec_apply_FXC1, Real.norm_eq_abs, abs_mul, abs_of_pos (Λ.pos i)] at h
+theorem abs_toInts_mul_le_norm (Λ : TorusPeriods) (n : TorusGroup Λ) (i : Fin 3) :
+    |((n.toInts i : ℤ) : ℝ)| * Λ.L i ≤ ‖latticeVec Λ n‖ := by
+  have h := PiLp.norm_apply_le (latticeVec Λ n) i
+  rw [latticeVec_apply, Real.norm_eq_abs, abs_mul, abs_of_pos (Λ.pos i)] at h
   exact h
 
-theorem latticeVec_injective_FXC1 (Λ : TorusPeriods_FXC1) :
-    Injective (latticeVec_FXC1 Λ) := by
+theorem latticeVec_injective (Λ : TorusPeriods) :
+    Injective (latticeVec Λ) := by
   intro a b h
   have h' : a.toInts = b.toInts := by
     funext i
     have hi := congrArg (fun v : E3 => v i) h
-    simp only [latticeVec_apply_FXC1] at hi
+    simp only [latticeVec_apply] at hi
     exact_mod_cast mul_right_cancel₀ (Λ.pos i).ne' hi
   exact h'
 
-instance (Λ : TorusPeriods_FXC1) : ContinuousConstSMul (TorusGroup_FXC1 Λ) E3 :=
+instance (Λ : TorusPeriods) : ContinuousConstSMul (TorusGroup Λ) E3 :=
   ⟨fun _ => continuous_id.add continuous_const⟩
 
-instance (Λ : TorusPeriods_FXC1) : IsCancelSMul (TorusGroup_FXC1 Λ) E3 where
+instance (Λ : TorusPeriods) : IsCancelSMul (TorusGroup Λ) E3 where
   left_cancel' a x y h := by
-    rw [smul_def_FXC1, smul_def_FXC1] at h
+    rw [smul_def, smul_def] at h
     exact add_right_cancel h
   right_cancel' a b x h := by
-    rw [smul_def_FXC1, smul_def_FXC1] at h
-    exact latticeVec_injective_FXC1 Λ (add_left_cancel h)
+    rw [smul_def, smul_def] at h
+    exact latticeVec_injective Λ (add_left_cancel h)
 
-instance (Λ : TorusPeriods_FXC1) : ContMDiffConstSMul 𝓘(ℝ, E3) ∞ (TorusGroup_FXC1 Λ) E3 :=
+instance (Λ : TorusPeriods) : ContMDiffConstSMul 𝓘(ℝ, E3) ∞ (TorusGroup Λ) E3 :=
   ⟨fun _ => (contDiff_id.add contDiff_const).contMDiff⟩
 
-theorem finite_norm_latticeVec_le_FXC1 (Λ : TorusPeriods_FXC1) (B : ℝ) :
-    {n : TorusGroup_FXC1 Λ | ‖latticeVec_FXC1 Λ n‖ ≤ B}.Finite := by
+theorem finite_norm_latticeVec_le (Λ : TorusPeriods) (B : ℝ) :
+    {n : TorusGroup Λ | ‖latticeVec Λ n‖ ≤ B}.Finite := by
   have hfin : (Set.pi (Set.univ : Set (Fin 3)) fun i =>
       Set.Icc (-⌈B / Λ.L i⌉) ⌈B / Λ.L i⌉).Finite :=
     Set.Finite.pi fun i => Set.finite_Icc _ _
-  refine (hfin.image (TorusGroup_FXC1.ofInts Λ)).subset fun n hn => ?_
+  refine (hfin.image (TorusGroup.ofInts Λ)).subset fun n hn => ?_
   refine ⟨n.toInts, fun i _ => ?_, rfl⟩
-  have h1 := abs_toInts_mul_le_norm_FXC1 Λ n i
+  have h1 := abs_toInts_mul_le_norm Λ n i
   have h2 : |((n.toInts i : ℤ) : ℝ)| ≤ B / Λ.L i := by
     rw [le_div_iff₀ (Λ.pos i)]
     exact h1.trans hn
@@ -126,63 +126,63 @@ theorem finite_norm_latticeVec_le_FXC1 (Λ : TorusPeriods_FXC1) (B : ℝ) :
   exact ⟨by exact_mod_cast (by linarith : -((⌈B / Λ.L i⌉ : ℤ) : ℝ) ≤ ((n.toInts i : ℤ) : ℝ)),
     by exact_mod_cast h3⟩
 
-instance (Λ : TorusPeriods_FXC1) : ProperlyDiscontinuousSMul (TorusGroup_FXC1 Λ) E3 where
+instance (Λ : TorusPeriods) : ProperlyDiscontinuousSMul (TorusGroup Λ) E3 where
   finite_disjoint_inter_image {K L} hK hL := by
     obtain ⟨r, hr⟩ := (hK.isBounded.union hL.isBounded).subset_closedBall (0 : E3)
-    refine (finite_norm_latticeVec_le_FXC1 Λ (2 * r)).subset fun n hn => ?_
+    refine (finite_norm_latticeVec_le Λ (2 * r)).subset fun n hn => ?_
     obtain ⟨y, ⟨x, hx, rfl⟩, hyL⟩ := hn
     have hx' := hr (Or.inl hx)
     have hy' := hr (Or.inr hyL)
     rw [mem_closedBall, dist_zero_right] at hx' hy'
-    change ‖latticeVec_FXC1 Λ n‖ ≤ 2 * r
-    have : latticeVec_FXC1 Λ n = (n • x) - x := by rw [smul_def_FXC1]; abel
+    change ‖latticeVec Λ n‖ ≤ 2 * r
+    have : latticeVec Λ n = (n • x) - x := by rw [smul_def]; abel
     rw [this]
     calc ‖n • x - x‖ ≤ ‖n • x‖ + ‖x‖ := norm_sub_le _ _
       _ ≤ 2 * r := by linarith
 
-abbrev Tor_FXC1 (Λ : TorusPeriods_FXC1) : Type :=
-  MulAction.orbitRel.Quotient (TorusGroup_FXC1 Λ) E3
+abbrev Tor (Λ : TorusPeriods) : Type :=
+  MulAction.orbitRel.Quotient (TorusGroup Λ) E3
 
-def torPi_FXC1 (Λ : TorusPeriods_FXC1) : E3 → Tor_FXC1 Λ := Quotient.mk''
+def torPi (Λ : TorusPeriods) : E3 → Tor Λ := Quotient.mk''
 
-theorem torPi_surjective_FXC1 (Λ : TorusPeriods_FXC1) : Surjective (torPi_FXC1 Λ) :=
+theorem torPi_surjective (Λ : TorusPeriods) : Surjective (torPi Λ) :=
   Quotient.mk''_surjective
 
-theorem torPi_eq_iff_FXC1 {Λ : TorusPeriods_FXC1} {x y : E3} :
-    torPi_FXC1 Λ x = torPi_FXC1 Λ y ↔ ∃ n : TorusGroup_FXC1 Λ, y = x + latticeVec_FXC1 Λ n := by
-  change (Quotient.mk'' x : Tor_FXC1 Λ) = Quotient.mk'' y ↔ _
+theorem torPi_eq_iff_FXC1 {Λ : TorusPeriods} {x y : E3} :
+    torPi Λ x = torPi Λ y ↔ ∃ n : TorusGroup Λ, y = x + latticeVec Λ n := by
+  change (Quotient.mk'' x : Tor Λ) = Quotient.mk'' y ↔ _
   rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_symm,
     MulAction.mem_orbit_iff]
   constructor
   · rintro ⟨n, hn⟩
-    exact ⟨n, by rw [← hn, smul_def_FXC1]⟩
+    exact ⟨n, by rw [← hn, smul_def]⟩
   · rintro ⟨n, hn⟩
-    exact ⟨n, by rw [smul_def_FXC1, hn]⟩
+    exact ⟨n, by rw [smul_def, hn]⟩
 
-theorem torPi_isLocalDiffeomorph_FXC1 (Λ : TorusPeriods_FXC1) :
-    IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi_FXC1 Λ) :=
+theorem torPi_isLocalDiffeomorph (Λ : TorusPeriods) :
+    IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi Λ) :=
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul 𝓘(ℝ, E3)
 
-theorem torPi_isCoveringMap_FXC1 (Λ : TorusPeriods_FXC1) : IsCoveringMap (torPi_FXC1 Λ) :=
+theorem torPi_isCoveringMap (Λ : TorusPeriods) : IsCoveringMap (torPi Λ) :=
   isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap
 
-theorem contMDiff_torPi_FXC1 (Λ : TorusPeriods_FXC1) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi_FXC1 Λ) :=
-  (torPi_isLocalDiffeomorph_FXC1 Λ).contMDiff
+theorem contMDiff_torPi (Λ : TorusPeriods) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi Λ) :=
+  (torPi_isLocalDiffeomorph Λ).contMDiff
 
-theorem exists_mem_closedBall_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) :
-    ∃ y ∈ closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2), torPi_FXC1 Λ y = torPi_FXC1 Λ x := by
+theorem exists_mem_closedBall_torPi_eq (Λ : TorusPeriods) (x : E3) :
+    ∃ y ∈ closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2), torPi Λ y = torPi Λ x := by
   let m : Fin 3 → ℤ := fun i => -⌊x i / Λ.L i⌋
-  let n : TorusGroup_FXC1 Λ := TorusGroup_FXC1.ofInts Λ m
-  refine ⟨x + latticeVec_FXC1 Λ n, ?_, ?_⟩
-  · have hcoord : ∀ i, |(x + latticeVec_FXC1 Λ n) i| ≤ Λ.L i := fun i => by
+  let n : TorusGroup Λ := TorusGroup.ofInts Λ m
+  refine ⟨x + latticeVec Λ n, ?_, ?_⟩
+  · have hcoord : ∀ i, |(x + latticeVec Λ n) i| ≤ Λ.L i := fun i => by
       have hL := Λ.pos i
       have h1 := Int.floor_le (x i / Λ.L i)
       have h2 := Int.lt_floor_add_one (x i / Λ.L i)
       rw [le_div_iff₀ hL] at h1
       rw [div_lt_iff₀ hL] at h2
-      have hv : (x + latticeVec_FXC1 Λ n) i = x i - (⌊x i / Λ.L i⌋ : ℤ) * Λ.L i := by
-        simp [latticeVec_apply_FXC1, n, m, toInts_ofInts_FXC1]
+      have hv : (x + latticeVec Λ n) i = x i - (⌊x i / Λ.L i⌋ : ℤ) * Λ.L i := by
+        simp [latticeVec_apply, n, m, toInts_ofInts]
         ring
       rw [hv, abs_le]
       constructor <;> nlinarith
@@ -205,15 +205,15 @@ theorem exists_mem_closedBall_torPi_eq_FXC1 (Λ : TorusPeriods_FXC1) (x : E3) :
     nlinarith [mul_pos l0 l1, mul_pos l0 l2, mul_pos l1 l2]
   · exact (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm
 
-instance (Λ : TorusPeriods_FXC1) : CompactSpace (Tor_FXC1 Λ) := by
+instance (Λ : TorusPeriods) : CompactSpace (Tor Λ) := by
   refine ⟨?_⟩
-  have h : (univ : Set (Tor_FXC1 Λ)) =
-      torPi_FXC1 Λ '' closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
+  have h : (univ : Set (Tor Λ)) =
+      torPi Λ '' closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
     ext z
-    obtain ⟨x, rfl⟩ := torPi_surjective_FXC1 Λ z
-    obtain ⟨y, hy, hyx⟩ := exists_mem_closedBall_torPi_eq_FXC1 Λ x
+    obtain ⟨x, rfl⟩ := torPi_surjective Λ z
+    obtain ⟨y, hy, hyx⟩ := exists_mem_closedBall_torPi_eq Λ x
     exact ⟨fun _ => ⟨y, hy, hyx⟩, fun _ => mem_univ _⟩
   rw [h]
-  exact (isCompact_closedBall _ _).image (contMDiff_torPi_FXC1 Λ).continuous
+  exact (isCompact_closedBall _ _).image (contMDiff_torPi Λ).continuous
 
 end DifferentialGeometry.Geometry.Collapse

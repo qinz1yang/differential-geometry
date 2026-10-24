@@ -22,16 +22,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def signClamp_KC4 (a : ℝ) : ℝ := max (-1) (min 1 a)
+def signClamp (a : ℝ) : ℝ := max (-1) (min 1 a)
 
-theorem abs_signClamp_le_KC4 (a : ℝ) : |signClamp_KC4 a| ≤ 1 := by
-  rw [signClamp_KC4, abs_le]
+theorem abs_signClamp_le (a : ℝ) : |signClamp a| ≤ 1 := by
+  rw [signClamp, abs_le]
   constructor
   · exact le_max_left _ _
   · exact max_le (by norm_num) (min_le_left _ _)
 
-theorem signClamp_of_sign_KC4 {a : ℝ} (ha : a = 1 ∨ a = -1) : signClamp_KC4 a = a := by
-  rcases ha with rfl | rfl <;> norm_num [signClamp_KC4]
+theorem signClamp_of_sign {a : ℝ} (ha : a = 1 ∨ a = -1) : signClamp a = a := by
+  rcases ha with rfl | rfl <;> norm_num [signClamp]
 
 section Defs
 
@@ -43,16 +43,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-def egpTagSign_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def egpTagSign (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (aS aE aZ : X → ℝ) :
     CGPTag L Z → ℝ
   | .inl _ => 1
-  | .inr (.inl j) => signClamp_KC4 (aS j.1)
-  | .inr (.inr (.inl j)) => signClamp_KC4 (aE j.1)
-  | .inr (.inr (.inr (.inl k))) => signClamp_KC4 (aZ k.1)
+  | .inr (.inl j) => signClamp (aS j.1)
+  | .inr (.inr (.inl j)) => signClamp (aE j.1)
+  | .inr (.inr (.inr (.inl k))) => signClamp (aZ k.1)
   | .inr (.inr (.inr (.inr _))) => 1
 
-def egpTagShift_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def egpTagShift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * sgpRaw L.slim j.1 i
@@ -62,16 +62,16 @@ def egpTagShift_KC4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc 
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
   | .inr (.inr (.inr (.inr _))) => 0
 
-theorem abs_egpTagSign_le_KC4
+theorem abs_egpTagSign_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (aS aE aZ : X → ℝ)
-    (t : CGPTag L Z) : |egpTagSign_KC4 L Z aS aE aZ t| ≤ 1 := by
+    (t : CGPTag L Z) : |egpTagSign L Z aS aE aZ t| ≤ 1 := by
   rcases t with j | j | j | k | q
-  · simp [egpTagSign_KC4]
-  · exact abs_signClamp_le_KC4 _
-  · exact abs_signClamp_le_KC4 _
-  · exact abs_signClamp_le_KC4 _
-  · simp [egpTagSign_KC4]
+  · simp [egpTagSign]
+  · exact abs_signClamp_le _
+  · exact abs_signClamp_le _
+  · exact abs_signClamp_le _
+  · simp [egpTagSign]
 
 end Defs
 
@@ -98,7 +98,7 @@ local instance instMetricC_KC4
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem egp06_tags_KC4
+theorem edgeGraph_tags
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσc : σc ≤ 1)
@@ -134,15 +134,15 @@ theorem egp06_tags_KC4
     (egpModelListed P.toLocalChartFamily P.zero i t →
       ‖(ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x t -
           egpModelComponent P.toLocalChartFamily P.zero i
-            (egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ)
-            (egpTagShift_KC4 P.toLocalChartFamily P.zero i) t (P.edge.coord i x)‖ ≤
+            (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
+            (egpTagShift P.toLocalChartFamily P.zero i) t (P.edge.coord i x)‖ ≤
           4 * (50 * (egpProfileConst + 1)) * θ ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y t) x w -
             fderiv ℝ (egpModelComponent P.toLocalChartFamily P.zero i
-              (egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ)
-              (egpTagShift_KC4 P.toLocalChartFamily P.zero i) t) (P.edge.coord i x)
+              (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
+              (egpTagShift P.toLocalChartFamily P.zero i) t) (P.edge.coord i x)
               (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ ≤
             4 * (50 * (egpProfileConst + 1)) * θ) ∧
       (¬ egpModelListed P.toLocalChartFamily P.zero i t →
@@ -165,16 +165,16 @@ theorem egp06_tags_KC4
   have hda : ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
       |mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| ≤ 2 := by
     intro w hw
-    refine (P.edge.abs_deriv_le_max_KC4 hi hx w hw).trans ?_
+    refine (P.edge.abs_deriv_le_max hi hx w hw).trans ?_
     exact max_le (by linarith only [hσc]) (by norm_num)
   obtain ⟨sgn, hsgn⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
+      f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
   obtain ⟨c, hcdef⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagShift_KC4 P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
+      f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
   have hsignBound : ∀ tag, |sgn tag| ≤ 1 := by
     intro tag
     rw [hsgn]
-    exact abs_egpTagSign_le_KC4 P.toLocalChartFamily P.zero aS aE aZ tag
+    exact abs_egpTagSign_le P.toLocalChartFamily P.zero aS aE aZ tag
   have hzero : ∀ (D E : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ) (r a : ℝ),
       |r * D 0 - a * E 0| < θ := by
     intro D E r a
@@ -187,14 +187,13 @@ theorem egp06_tags_KC4
   rcases t with j | j | j | k | q
   · exact ⟨fun hl => hl.elim, fun _ => Or.inr fun h =>
       Bool.false_ne_true (Finset.mem_filter.mp h).2⟩
-  ·
-    have hjc : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
+  · have hjc : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl ⟨hjc, x, hxs, hxD⟩⟩
     have hjl : j.1 ∈ egpSlimList P.toLocalChartFamily i := hl
-    have hball := (slim_meeting_ball_KC3 P.toLocalChartFamilyE hΔ hΛ hLΛ hjc hjl.2).2
+    have hball := (slim_meeting_ball P.toLocalChartFamilyE hΔ hΛ hLΛ hjc hjl.2).2
     have hs : 99 / 100 ≤ ρ j.1 / ρ i := by
       obtain ⟨y₀, hy1, hy2⟩ := hjl.2
-      have hsl := fc18_slim_row P.toLocalChartFamily hΔ0 hjc
+      have hsl := slim_row P.toLocalChartFamily hΔ0 hjc
       have hm : (closedBall j.1 ((910000 * Δ) * ρ j.1) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
         ⟨y₀, hsl.1 hy1, hy2⟩
       have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -209,21 +208,20 @@ theorem egp06_tags_KC4
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inl j)) = aS j.1 := by
-      rw [hsgn]; exact signClamp_of_sign_KC4 ha
+      rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inl j))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
-      egp06_slim_tag_KC4 P.toLocalChartFamilyQ P.zero hΔ sgn c j hjl hs hθ1 hσ
+      slim_tag P.toLocalChartFamilyQ P.zero hΔ sgn c j hjl hs hθ1 hσ
         (hball hxD) w (by rw [hsg, hcdef]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
-  ·
-    have hjc : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
+  · have hjc : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl (Or.inr ⟨hjc, x, hxs, hxD⟩)⟩
     by_cases hji : j.1 = i
-    · have hB0 := egp06_block_bounds_KC4.1
+    · have hB0 := block_bounds.1
       have hδ : 0 ≤ 4 * (50 * (egpProfileConst + 1)) * θ := by positivity
-      have hown := egp06_own_tag_KC4 P.toLocalChartFamily P.zero hΔ0 hmargin hi sgn c j hji hx hη ht
+      have hown := own_tag P.toLocalChartFamily P.zero hΔ0 hmargin hi sgn c j hji hx hη ht
       refine ⟨?_, fun w _ => ?_⟩
       · rw [(hown 0).1, sub_self, norm_zero]
         exact hδ
@@ -233,7 +231,7 @@ theorem egp06_tags_KC4
     obtain ⟨-, y₀, hy1, hy2⟩ := hjl
     have h14 := (fc18_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j.1 (15 * Δ * ρ j.1) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
-      refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
+      refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j.1, hΔ0]
     have hbounds := edge_comparison_list_edge_bounds hρL hri (hρ j.1) hΔ hLΛ' hm
     have hs1 := hbounds.1
@@ -247,16 +245,15 @@ theorem egp06_tags_KC4
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inr (.inl j))) = aE j.1 := by
-      rw [hsgn]; exact signClamp_of_sign_KC4 ha
+      rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inl j)))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
-      egp06_edge_tag_KC4 P.toLocalChartFamily P.zero hΔ hmargin sgn c j hji hjl'
+      edge_tag P.toLocalChartFamily P.zero hΔ hmargin sgn c j hji hjl'
         hs1.le hθ1 hσ hxj ht w (by rw [hsg, hcdef]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
-  ·
-    have hT0 : 0 < T := by
+  · have hT0 : 0 < T := by
       have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
       exact lt_of_lt_of_le this hT
     have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
@@ -265,7 +262,7 @@ theorem egp06_tags_KC4
         linarith only [hT, hΔ0]
       have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
       linarith only [h1, h2]
-    have hcl := (zero_meeting_clauses_ZERO P hΛ he hT0 i (by positivity) hsmall).2
+    have hcl := (zero_meeting_clauses P hΛ he hT0 i (by positivity) hsmall).2
     have hT20 : 1 ≤ T / 20 := by
       rw [le_div_iff₀ (by norm_num)]
       have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by nlinarith only [hΔ]
@@ -284,10 +281,10 @@ theorem egp06_tags_KC4
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inr (.inr (.inl k)))) = aZ k.1 := by
-      rw [hsgn]; exact signClamp_of_sign_KC4 ha
+      rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inr (.inl k))))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
-      egp06_zero_tag_KC4 P.toLocalChartFamily P.zero sgn c k hl hs hθ1 hσ hrad w
+      zero_tag P.toLocalChartFamily P.zero sgn c k hl hs hθ1 hσ hrad w
         (by rw [hsg, hcdef]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
@@ -296,7 +293,7 @@ theorem egp06_tags_KC4
       Bool.false_ne_true (Finset.mem_filter.mp h).2⟩
 
 open Classical in
-theorem egp06_point_KC4
+theorem edgeGraph_point
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσc : σc ≤ 1)
@@ -331,15 +328,15 @@ theorem egp06_point_KC4
     (ht : cgpHeight P.toLocalChartFamily x ≤ 8 * Δ) :
     ‖(ρ i)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) x -
         egpModelGraph P.toLocalChartFamily P.zero i
-          (egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ)
-          (egpTagShift_KC4 P.toLocalChartFamily P.zero i) (P.edge.coord i x)‖ ≤
+          (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
+          (egpTagShift P.toLocalChartFamily P.zero i) (P.edge.coord i x)‖ ≤
         (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
             (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
           fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i
-            (egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ)
-            (egpTagShift_KC4 P.toLocalChartFamily P.zero i)) (P.edge.coord i x)
+            (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
+            (egpTagShift P.toLocalChartFamily P.zero i)) (P.edge.coord i x)
             (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ ≤
           (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) := by
   have hΔ0 : 0 < Δ := by linarith
@@ -348,16 +345,16 @@ theorem egp06_point_KC4
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) x :=
-    (cgp01_rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith)
+    (rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith)
       x).mdifferentiableAt (by simp)
-  have htag := fun t => egp06_tags_KC4 P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs
+  have htag := fun t => edgeGraph_tags P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs
     hEz hx hη ht t
   obtain ⟨sgn, hsgn⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagSign_KC4 P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
+      f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
   obtain ⟨c, hcdef⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagShift_KC4 P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
+      f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
   rw [← hsgn, ← hcdef] at htag ⊢
-  obtain ⟨hB0, -, -, -⟩ := egp06_block_bounds_KC4
+  obtain ⟨hB0, -, -, -⟩ := block_bounds
   have hδ : 0 ≤ 4 * (50 * (egpProfileConst + 1)) * θ := by positivity
   have hcard := egpModelListed_card_le P hΛ hΔ hLΛ he hT i
   have hcomp0 := egpModelComponent_eq_zero P.toLocalChartFamily P.zero i sgn c
@@ -379,7 +376,7 @@ theorem egp06_point_KC4
       (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) :=
     mul_le_mul_of_nonneg_right hcard hδ
   constructor
-  · refine (norm_le_card_mul_of_blocks_KC4 _
+  · refine (norm_le_card_mul_of_blocks _
       (Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)) hδ ?_ ?_).trans hfin
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
@@ -401,7 +398,7 @@ theorem egp06_point_KC4
       by_cases hQt : t ∈ cgpQ2Tags P.toLocalChartFamily P.zero
       · simp only [hQt, ↓reduceIte]
         rcases (htag t).2 hl with hxs | hQ'
-        · exact (egp06_unlisted_tag_KC4 P.toLocalChartFamily P.zero i sgn c t hl hxs 0).1
+        · exact (unlisted_tag P.toLocalChartFamily P.zero i sgn c t hl hxs 0).1
         · exact absurd hQt hQ'
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
         simp
@@ -422,9 +419,9 @@ theorem egp06_point_KC4
         (P.edge.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w) t =
         fderiv ℝ (egpModelComponent P.toLocalChartFamily P.zero i sgn c t) (P.edge.coord i x)
           (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w) :=
-      fun t => fderiv_blockGraph_apply_KC3 hdiff _ _ t
+      fun t => fderiv_blockGraph_apply hdiff _ _ t
     rw [hD]
-    refine (norm_le_card_mul_of_blocks_KC4 _
+    refine (norm_le_card_mul_of_blocks _
       (Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)) hδ ?_ ?_).trans hfin
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
@@ -440,7 +437,7 @@ theorem egp06_point_KC4
       · simp only [hQt, ↓reduceIte]
         rw [hcompD t]
         rcases (htag t).2 hl with hxs | hQ'
-        · exact (egp06_unlisted_tag_KC4 P.toLocalChartFamily P.zero i sgn c t hl hxs w).2
+        · exact (unlisted_tag P.toLocalChartFamily P.zero i sgn c t hl hxs w).2
         · exact absurd hQt hQ'
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl, fderiv_zero]
         simp

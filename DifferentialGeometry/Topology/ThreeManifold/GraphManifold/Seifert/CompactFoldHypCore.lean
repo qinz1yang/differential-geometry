@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 
 set_option autoImplicit false
 
@@ -61,7 +63,7 @@ theorem wallSide_eq_hpForm (i : Fin 3) : ∃ α : ℝ, ∃ u : ℂ, ∀ z, σ.wa
     simp [hpForm]
   · refine ⟨0, (Real.sin σ.θ₃ : ℂ) + (Real.cos σ.θ₃ : ℂ) * I, fun z => ?_⟩
     change σ.wallSide 1 z = _
-    rw [wallSide_one_apply, hpForm]
+    rw [CompactShape.wallSide_one_apply_sph, hpForm]
     simp only [mul_re, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im, mul_im]
     ring
   · refine ⟨sideTwoThree σ * Real.sin σ.θ₂, (-((1 + sideTwoThree σ ^ 2) * Real.sin σ.θ₂) : ℝ) +
@@ -247,8 +249,7 @@ theorem norm_real_add_polar_le (c S Θ : ℝ) (hS : 0 ≤ S) :
     ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)‖ ≤ |c| + S := by
   refine (norm_add_le _ _).trans (le_of_eq ?_)
   rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg hS, Complex.norm_exp_ofReal_mul_I, mul_one]
-
+    abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem combo_Icc' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) :
@@ -661,13 +662,6 @@ theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ
 
 end Image
 
-theorem hypDet_fderiv_comp {f g : ℂ → ℂ} {x : ℂ} (hf : DifferentiableAt ℝ f (g x))
-    (hg : DifferentiableAt ℝ g x) :
-    (fderiv ℝ (f ∘ g) x).det = (fderiv ℝ f (g x)).det * (fderiv ℝ g x).det := by
-  rw [fderiv_comp x hf hg]
-  change LinearMap.det ((fderiv ℝ f (g x) : ℂ →ₗ[ℝ] ℂ) ∘ₗ (fderiv ℝ g x : ℂ →ₗ[ℝ] ℂ)) = _
-  rw [LinearMap.det_comp]
-
 theorem contDiffAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     ContDiffAt ℝ ∞ (mobInv p) Z := by
   have e : mobInv p = mob (-p) := funext (mobInv_eq_mob_neg p)
@@ -723,7 +717,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     exact ⟨hZ1, hT, hpos, h0, a1, a2, hGT _ hT h0 (by rw [hm']; exact h1), hm'⟩
   have hdE : ∀ Z : ℂ, ‖Z‖ < 1 → mobInv p Z ∈ G →
       (fderiv ℝ E' Z).det = (fderiv ℝ E (mobInv p Z)).det * (fderiv ℝ (mobInv p) Z).det :=
-    fun Z hZ hG => hypDet_fderiv_comp ((hEs _ hG).differentiableAt (by simp))
+    fun Z hZ hG => det_fderiv_comp ((hEs _ hG).differentiableAt (by simp))
       ((contDiffAt_mobInv hp hZ).differentiableAt (by simp))
   have hE'c : ContDiffOn ℝ ∞ E' {Z | t - m < ‖Z - 0‖ ∧ ‖Z - 0‖ < t + m} := by
     intro Z hZ
@@ -903,7 +897,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     · exact ((hEs z hg.1).congr_of_eventuallyEq (hevG z hg)).contDiffWithinAt
   · intro z hz h1 h2
     rcases hz.1 with hw | hg
-    · rw [(hevW z hw).fderiv_eq, hypDet_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
+    · rw [(hevW z hw).fderiv_eq, det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
         ((hφc z (hWmem z hw).1).differentiableAt (by simp))]
       exact mul_pos (hQpos _) (det_fderiv_mob_pos (normSq_lt_one_of_norm_lt hp).ne
         (one_sub_conj_mul_ne_zero hp (hWmem z hw).1))

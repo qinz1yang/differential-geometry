@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeAlgebra
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,14 +17,14 @@ section Static
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def defectSet_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M) : Set ℝ :=
+def defectSet (g : SmoothRiemannianMetric ThreeModel M) (p : M) : Set ℝ :=
   {r : ℝ | ∃ v w : TangentSpace ThreeModel p,
     g.inner p v v ≤ 1 ∧ g.inner p w w ≤ 1 ∧
       r = |2 * ricciTensor g p v w + g.inner p v w|}
 
 omit [SigmaCompactSpace M] in
-theorem defectSet_bddAbove_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M) :
-    BddAbove (defectSet_O5 g p) := by
+theorem defectSet_bddAbove (g : SmoothRiemannianMetric ThreeModel M) (p : M) :
+    BddAbove (defectSet g p) := by
   set C : ℝ := (Module.finrank ℝ (TangentSpace ThreeModel p) : ℝ) *
     Real.sqrt (Tensor0SBundle.normSq0S g p 2 (metricRicciAt g p)) with hC
   have hC0 : 0 ≤ C := by positivity
@@ -69,9 +70,9 @@ theorem defectSet_bddAbove_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M) 
     _ ≤ 2 * C + 1 := by linarith
 
 omit [SigmaCompactSpace M] in
-theorem defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
+theorem defect_quad_le (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     (V : TangentSpace ThreeModel p) :
-    |2 * ricciTensor g p V V + g.inner p V V| ≤ sSup (defectSet_O5 g p) * g.inner p V V := by
+    |2 * ricciTensor g p V V + g.inner p V V| ≤ sSup (defectSet g p) * g.inner p V V := by
   by_cases hV : V = 0
   · subst hV; simp
   have hpos : 0 < g.inner p V V := g.pos p V hV
@@ -84,8 +85,8 @@ theorem defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     simp only [map_smul, smul_apply, smul_eq_mul]
     linarith [hcc]
   have hmem : |2 * ricciTensor g p (c • V) (c • V) + g.inner p (c • V) (c • V)| ∈
-      defectSet_O5 g p := ⟨c • V, c • V, hU.le, hU.le, rfl⟩
-  have hle := le_csSup (defectSet_bddAbove_O5 g p) hmem
+      defectSet g p := ⟨c • V, c • V, hU.le, hU.le, rfl⟩
+  have hle := le_csSup (defectSet_bddAbove g p) hmem
   have hexp : 2 * ricciTensor g p (c • V) (c • V) + g.inner p (c • V) (c • V) =
       (c * c) * (2 * ricciTensor g p V V + g.inner p V V) := by
     simp only [map_smul, smul_apply, smul_eq_mul]; ring
@@ -96,15 +97,15 @@ theorem defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
   calc |2 * ricciTensor g p V V + g.inner p V V|
       = (c * c)⁻¹ * ((c * c) * |2 * ricciTensor g p V V + g.inner p V V|) := by
         rw [← mul_assoc, inv_mul_cancel₀ hcpos.ne', one_mul]
-    _ ≤ (c * c)⁻¹ * sSup (defectSet_O5 g p) :=
+    _ ≤ (c * c)⁻¹ * sSup (defectSet g p) :=
         mul_le_mul_of_nonneg_left hle (by positivity)
-    _ = sSup (defectSet_O5 g p) * g.inner p V V := by rw [hinv]; ring
+    _ = sSup (defectSet g p) * g.inner p V V := by rw [hinv]; ring
 
 omit [SigmaCompactSpace M] in
 private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     (V : TangentSpace ThreeModel p) (τ t s : ℝ) (hτ : τ = t * s)
     (hτpos : 0 < τ) (ht : 0 < t) (hs : 0 < s) (ε : ℝ)
-    (hD : sSup (defectSet_O5
+    (hD : sSup (defectSet
       (scaleMetric τ⁻¹ (inv_pos.mpr hτpos) g) p) ≤ ε) :
     |2 * ricciTensor (scaleMetric t⁻¹ (inv_pos.mpr ht) g) p V V +
       s⁻¹ * (scaleMetric t⁻¹ (inv_pos.mpr ht) g).inner p V V| ≤
@@ -112,7 +113,7 @@ private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel 
   subst τ
   let g₁ := scaleMetric t⁻¹ (inv_pos.mpr ht) g
   let g₂ := scaleMetric (t * s)⁻¹ (inv_pos.mpr (mul_pos ht hs)) g
-  have hq := defect_quad_le_O5 g₂ p V
+  have hq := defect_quad_le g₂ p V
   have hnorm : g₂.inner p V V = s⁻¹ * g₁.inner p V V := by
     dsimp only [g₁, g₂]
     rw [scaleMetric_inner, scaleMetric_inner, mul_inv]
@@ -126,7 +127,7 @@ private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel 
 
 end Static
 
-theorem bilin_eq_of_quad_eq_O5 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem bilin_eq_of_quad_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (A B : V →L[ℝ] V →L[ℝ] ℝ) (c : ℝ) (hA : ∀ v w, A v w = A w v) (hB : ∀ v w, B v w = B w v)
     (h : ∀ v, A v v = c * B v v) (v w : V) : A v w = c * B v w := by
   have h1 := h (v + w)
@@ -166,13 +167,13 @@ private theorem ricci_scalar_of_defect_limit_O5 (a b : ℕ → ℝ) (A B s : ℝ
   rw [mul_inv]
   linarith only [hzero]
 
-attribute [local instance] ActualUnscathedParabolicLimit_S13.topology
-  ActualUnscathedParabolicLimit_S13.charts ActualUnscathedParabolicLimit_S13.smooth
-  ActualUnscathedParabolicLimit_S13.hausdorff ActualUnscathedParabolicLimit_S13.sigmaCompact
+attribute [local instance] UnscathedParabolicLimit.topology
+  UnscathedParabolicLimit.charts UnscathedParabolicLimit.smooth
+  UnscathedParabolicLimit.hausdorff UnscathedParabolicLimit.sigmaCompact
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-abbrev ActualUnscathedParabolicLimit_S13.seqAt_O5 (Q : ActualUnscathedParabolicLimit_S13 F)
+abbrev UnscathedParabolicLimit.seqAt (Q : UnscathedParabolicLimit F)
     (s : ℝ) (hs : s ∈ Q.timeInterval) : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel) :=
   ⟨fun j =>
     { M := (Q.slice j s hs).stage.Carrier
@@ -185,7 +186,7 @@ abbrev ActualUnscathedParabolicLimit_S13.seqAt_O5 (Q : ActualUnscathedParabolicL
       basepoint := Q.point j s hs
       metric := scaleMetric (Q.times j)⁻¹ (inv_pos.mpr (Q.times_pos j)) (Q.slice j s hs).metric }⟩
 
-abbrev ActualUnscathedParabolicLimit_S13.limitAt_O5 (Q : ActualUnscathedParabolicLimit_S13 F)
+abbrev UnscathedParabolicLimit.limitAt (Q : UnscathedParabolicLimit F)
     (s : ℝ) : PointedRiemannianManifold.{u, 0, 0} (I := ThreeModel) :=
   { M := Q.Carrier
     topology := Q.topology
@@ -197,23 +198,23 @@ abbrev ActualUnscathedParabolicLimit_S13.limitAt_O5 (Q : ActualUnscathedParaboli
     basepoint := Q.basepoint
     metric := Q.metric s }
 
-theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : ℝ)
+theorem ricci_point_of_defect (Q : UnscathedParabolicLimit F) (s : ℝ)
     (hs : s ∈ Q.timeInterval)
-    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt_O5 s hs) (Q.limitAt_O5 s) id)
+    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
     (C : MetricConvergenceData Φ)
     (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
     (x : Q.Carrier)
     (hdef : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
-      NormalizedRicciDefect_S13 (Q.slice j s hs) (Φ.map j x) < ε) :
+      NormalizedRicciDefect (Q.slice j s hs) (Φ.map j x) < ε) :
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor (Q.metric s) x v w = -(2 * s)⁻¹ * (Q.metric s).inner x v w := by
   have hs0 : 0 < s := Q.interval_pos hs
-  apply bilin_eq_of_quad_eq_O5 (ricciTensor (Q.metric s) x) ((Q.metric s).inner x)
+  apply bilin_eq_of_quad_eq (ricciTensor (Q.metric s) x) ((Q.metric s).inner x)
     (-(2 * s)⁻¹) (ricciTensor_symm (Q.metric s) x) ((Q.metric s).symm x)
   intro v
-  let a : ℕ → ℝ := fun k => ricciTensor ((Q.seqAt_O5 s hs).obj (id k)).metric (Φ.map k x)
+  let a : ℕ → ℝ := fun k => ricciTensor ((Q.seqAt s hs).obj (id k)).metric (Φ.map k x)
       (mfderiv ThreeModel ThreeModel (Φ.map k) x v) (mfderiv ThreeModel ThreeModel (Φ.map k) x v)
-  let b : ℕ → ℝ := fun k => ((Q.seqAt_O5 s hs).obj (id k)).metric.inner (Φ.map k x)
+  let b : ℕ → ℝ := fun k => ((Q.seqAt s hs).obj (id k)).metric.inner (Φ.map k x)
       (mfderiv ThreeModel ThreeModel (Φ.map k) x v) (mfderiv ThreeModel ThreeModel (Φ.map k) x v)
   set A := ricciTensor (Q.metric s) x v v with hAdef
   set B := (Q.metric s).inner x v v with hBdef
@@ -240,32 +241,32 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     filter_upwards [hdef ε hε] with k hk
     set sl := Q.slice k s hs
     set V := mfderiv ThreeModel ThreeModel (Φ.map k) x v
-    have hD : sSup (defectSet_O5 sl.normalizedMetric (Φ.map k x)) < ε := hk
+    have hD : sSup (defectSet sl.normalizedMetric (Φ.map k x)) < ε := hk
     exact scaled_defect_quad_le_O5 sl.metric (Φ.map k x) V sl.time (Q.times k) s
       (Q.slice_time k s hs) sl.positive (Q.times_pos k) hs0 ε hD.le
   exact ricci_scalar_of_defect_limit_O5 a b A B s
     (mul_nonneg (inv_pos.mpr hs0).le hB0) ha hb hineq
 
-theorem ricci_of_center_O5
-    (hcenter : ∀ (S : LatePointSequence_S13 F) (a v : ℝ), 0 < a → 0 < v →
-      (∀ j, HasNormalizedSeed_S13 (S.slices j) (S.point j) a v) →
-      ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, NormalizedRicciDefect_S13 (S.slices j) (S.point j) < ε)
-    (Q : ActualUnscathedParabolicLimit_S13 F) (s : ℝ) (hs : s ∈ Q.timeInterval)
-    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt_O5 s hs) (Q.limitAt_O5 s) id)
+theorem ricci_of_center
+    (hcenter : ∀ (S : LatePointSequence F) (a v : ℝ), 0 < a → 0 < v →
+      (∀ j, HasNormalizedSeed (S.slices j) (S.point j) a v) →
+      ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, NormalizedRicciDefect (S.slices j) (S.point j) < ε)
+    (Q : UnscathedParabolicLimit F) (s : ℝ) (hs : s ∈ Q.timeInterval)
+    (Φ : PointedRiemannianConvergenceMaps (Q.seqAt s hs) (Q.limitAt s) id)
     (C : MetricConvergenceData Φ)
     (hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
     (hseed : ∀ x : Q.Carrier, ∃ a v : ℝ, 0 < a ∧ 0 < v ∧
-      ∀ᶠ j in atTop, HasNormalizedSeed_S13 (Q.slice j s hs) (Φ.map j x) a v) :
-    RicciEqualsMetricMultiple_S13 (Q.metric s) (-(2 * s)⁻¹) ∧
+      ∀ᶠ j in atTop, HasNormalizedSeed (Q.slice j s hs) (Φ.map j x) a v) :
+    RicciEqualsMetricMultiple (Q.metric s) (-(2 * s)⁻¹) ∧
       hasConstantSectionalCurvature (Q.metric s) (-(4 * s)⁻¹) := by
   have hs0 : 0 < s := Q.interval_pos hs
-  have hric : RicciEqualsMetricMultiple_S13 (Q.metric s) (-(2 * s)⁻¹) := by
+  have hric : RicciEqualsMetricMultiple (Q.metric s) (-(2 * s)⁻¹) := by
     intro x
-    apply ricci_point_of_defect_O5 Q s hs Φ C hcan x
+    apply ricci_point_of_defect Q s hs Φ C hcan x
     intro ε hε
     obtain ⟨a, v, ha, hv, hx⟩ := hseed x
     obtain ⟨N, hN⟩ := eventually_atTop.mp hx
-    let S' : LatePointSequence_S13 F :=
+    let S' : LatePointSequence F :=
       { slices := fun j => Q.slice (j + N) s hs
         times_tendsto := by
           have h1 : Tendsto (fun j => Q.times (j + N)) atTop atTop :=
@@ -273,7 +274,7 @@ theorem ricci_of_center_O5
           refine (h1.atTop_mul_const hs0).congr fun j => ?_
           exact (Q.slice_time (j + N) s hs).symm
         point := fun j => Φ.map (j + N) x }
-    have hseed' : ∀ j, HasNormalizedSeed_S13 (S'.slices j) (S'.point j) a v :=
+    have hseed' : ∀ j, HasNormalizedSeed (S'.slices j) (S'.point j) a v :=
       fun j => hN (j + N) (Nat.le_add_left N j)
     have h := hcenter S' a v ha hv hseed' ε hε
     obtain ⟨M, hM⟩ := eventually_atTop.mp h
@@ -284,7 +285,7 @@ theorem ricci_of_center_O5
     rw [hjN] at this
     exact this
   refine ⟨hric, ?_⟩
-  have hc := ricciEq_constSec_O5 (Q.metric s) _ hric
+  have hc := ricciEq_constSec (Q.metric s) _ hric
   have he : -(2 * s)⁻¹ / 2 = -(4 * s)⁻¹ := by
     rw [neg_div, div_eq_mul_inv, ← mul_inv, show 2 * s * 2 = 4 * s by ring]
   rwa [he] at hc

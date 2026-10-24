@@ -22,20 +22,20 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
 omit [IsManifold ThreeModel ∞ M] in
-theorem closure_height_set_chart_NK2 {δ : ℝ} {c : neckBuffer δ → M}
+theorem closure_height_set_chart {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) {T : Set ℝ}
     (hT : ∀ z ∈ T, |z| ≤ δ⁻¹) :
-    closure {p : M | p ∈ Set.range c ∧ chartHeight_NK c p ∈ T} ⊆ Set.range c := by
+    closure {p : M | p ∈ Set.range c ∧ chartHeight c p ∈ T} ⊆ Set.range c := by
   have hK : IsCompact (c '' {y : neckBuffer δ | |y.1.2| ≤ δ⁻¹}) :=
-    (isCompact_neckHeightLe_NK δ δ⁻¹ le_rfl).image hc.contMDiff.continuous
-  have hsub : {p : M | p ∈ Set.range c ∧ chartHeight_NK c p ∈ T} ⊆
+    (isCompact_neckHeightLe δ δ⁻¹ le_rfl).image hc.contMDiff.continuous
+  have hsub : {p : M | p ∈ Set.range c ∧ chartHeight c p ∈ T} ⊆
       c '' {y : neckBuffer δ | |y.1.2| ≤ δ⁻¹} := by
     rintro _ ⟨⟨y, rfl⟩, hy⟩
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hy
+    rw [chartHeight_chart hc.isEmbedding.injective] at hy
     exact ⟨y, hT _ hy, rfl⟩
   exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
 
-theorem chart_band_estimates_wide_NK2 {δ : ℝ} {c : neckBuffer δ → M}
+theorem chart_band_estimates_wide {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
     (gm : SmoothRiemannianMetric ThreeModel M)
     (ĝ : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ))
@@ -46,40 +46,40 @@ theorem chart_band_estimates_wide_NK2 {δ : ℝ} {c : neckBuffer δ → M}
     (hdz : ∀ x : neckBuffer δ, x.1.2 ∈ T → ∀ w : TangentSpace NeckCylinderModel x,
       (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
         C * ĝ.inner x w w) :
-    (∀ p ∈ Set.range c, chartHeight_NK c p ∈ T → a ≤ metricScalarAt gm p) ∧
-    (∀ p ∈ Set.range c, chartHeight_NK c p ∈ T → ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) p w) ^ 2 ≤
+    (∀ p ∈ Set.range c, chartHeight c p ∈ T → a ≤ metricScalarAt gm p) ∧
+    (∀ p ∈ Set.range c, chartHeight c p ∈ T → ∀ w : TangentSpace ThreeModel p,
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) p w) ^ 2 ≤
         C * gm.inner p w w) := by
-  have hlocal := isLocalDiffeomorph_of_embedding_NK hc
+  have hlocal := isLocalDiffeomorph_of_embedding hc
   have hEq : ĝ = localPullMetric gm c hlocal := by
     apply SmoothRiemannianMetric.ext_inner
     intro y V W
     rw [localPullMetric_inner, hĝ]
   refine ⟨?_, ?_⟩
   · rintro _ ⟨x, rfl⟩ hz
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hz
+    rw [chartHeight_chart hc.isEmbedding.injective] at hz
     have := hR x hz
     rwa [hEq, metricScalarAt_localPull] at this
   · rintro _ ⟨x, rfl⟩ hz w
-    rw [chartHeight_chart_NK hc.isEmbedding.injective] at hz
+    rw [chartHeight_chart hc.isEmbedding.injective] at hz
     obtain ⟨v, hv⟩ := (hlocal.mfderivToContinuousLinearEquiv infty_ne_zero_NK2 x).surjective w
     have hv' : mfderiv NeckCylinderModel ThreeModel c x v = w := by
       rw [← hv]
       exact (hlocal.mfderivToContinuousLinearEquiv_coe infty_ne_zero_NK2 x ▸ rfl)
-    have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x) :=
-      (((contMDiffOn_chartHeight_NK hc) _ ⟨x, rfl⟩).contMDiffAt
-        ((isOpen_range_chart_of_embedding_NK hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt
+    have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x) :=
+      (((contMDiffOn_chartHeight hc) _ ⟨x, rfl⟩).contMDiffAt
+        ((isOpen_range_chart_of_embedding hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt
         (by simp)
     have hC : MDifferentiableAt NeckCylinderModel ThreeModel c x :=
       hc.contMDiff.mdifferentiableAt (by simp)
-    have hcomp : chartHeight_NK c ∘ c = fun y : neckBuffer δ => y.1.2 :=
-      funext (chartHeight_chart_NK hc.isEmbedding.injective)
+    have hcomp : chartHeight c ∘ c = fun y : neckBuffer δ => y.1.2 :=
+      funext (chartHeight_chart hc.isEmbedding.injective)
     have hchain := mfderiv_comp x hZ hC
     rw [hcomp] at hchain
-    have hdz' : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x) w) =
+    have hdz' : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x) w) =
         (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) := by
       rw [hchain]
-      change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight_NK c) (c x))
+      change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x))
         (mfderiv NeckCylinderModel ThreeModel c x v)
       rw [hv']
     rw [hdz', ← hv', ← hĝ]
@@ -92,21 +92,21 @@ section Slice
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-theorem IncomingBackwardNeck.slice_band_estimates_wide_NK2
+theorem IncomingBackwardNeck.slice_band_estimates_wide
     (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
-      IsOpen (Set.range B.sliceChart_NK) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight_NK (Set.range B.sliceChart_NK) ∧
+      IsOpen (Set.range B.sliceChart) ∧
+      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       ∀ T : Set ℝ, (∀ z ∈ T, |z| ≤ δ⁻¹) →
         closure {p : (H.stage i.castSucc).Carrier |
-            p ∈ Set.range B.sliceChart_NK ∧ B.sliceHeight_NK p ∈ T} ⊆
-          Set.range B.sliceChart_NK ∧
-        (∀ p ∈ Set.range B.sliceChart_NK, B.sliceHeight_NK p ∈ T →
-          3 / 5 ≤ metricScalarAt (B.sliceMetric_NK s) p) ∧
-        (∀ p ∈ Set.range B.sliceChart_NK, B.sliceHeight_NK p ∈ T →
+            p ∈ Set.range B.sliceChart ∧ B.sliceHeight p ∈ T} ⊆
+          Set.range B.sliceChart ∧
+        (∀ p ∈ Set.range B.sliceChart, B.sliceHeight p ∈ T →
+          3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
+        (∀ p ∈ Set.range B.sliceChart, B.sliceHeight p ∈ T →
           ∀ w : TangentSpace ThreeModel p,
-            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight_NK p w) ^ 2 ≤
-              2 * (B.sliceMetric_NK s).inner p w w) := by
+            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+              2 * (B.sliceMetric s).inner p w w) := by
   have hr2 : 0 < r ^ 2 := pow_pos B.radius_pos 2
   have hlt : H.time i.castSucc < H.time i.succ := (H.event i).incoming.lt
   refine ⟨min (r ^ 2 / 2) (H.time i.succ - H.time i.castSucc), lt_min (by positivity)
@@ -129,32 +129,32 @@ theorem IncomingBackwardNeck.slice_band_estimates_wide_NK2
   have hslab := B.metric_on_slab i le_rfl ha v ⟨by linarith, hv0⟩ (by rw [hsv]; exact hs1'')
     (by rw [hsv]; exact hs2)
   have hemb := B.stageChart_smooth i le_rfl ha
-  refine ⟨isOpen_range_chart_of_embedding_NK hemb, contMDiffOn_chartHeight_NK hemb,
-    fun T hT => ⟨closure_height_set_chart_NK2 hemb hT, ?_⟩⟩
+  refine ⟨isOpen_range_chart_of_embedding hemb, contMDiffOn_chartHeight hemb,
+    fun T hT => ⟨closure_height_set_chart hemb hT, ?_⟩⟩
   have hclosed : ∀ x : neckBuffer δ, x.1.2 ∈ T → x ∈ neckClosedTest δ := fun x hx =>
     abs_le.mp (hT _ hx)
-  exact chart_band_estimates_wide_NK2 hemb (B.sliceMetric_NK s) (B.metric v)
+  exact chart_band_estimates_wide hemb (B.sliceMetric s) (B.metric v)
     (fun x V W => by
       change _ = (scaleMetric _ _ _).inner _ _ _
       rw [scaleMetric_inner, hslab x V W, hsv])
     (a := 3 / 5) (C := 2) (T := T)
-    (fun x hx => (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).1)
-    (fun x hx w => (B.band_cyl_NK hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).2 w)
+    (fun x hx => (B.band_cyl hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).1)
+    (fun x hx w => (B.band_cyl hk hδ v ⟨hvhalf, hv0.le⟩ x (hclosed x hx)).2 w)
 
-theorem IncomingBackwardNeck.slice_band_estimates_center_NK2
+theorem IncomingBackwardNeck.slice_band_estimates_center
     (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       ∀ c₀ w : ℝ, |c₀| + w ≤ δ⁻¹ →
         closure {p : (H.stage i.castSucc).Carrier |
-            p ∈ Set.range B.sliceChart_NK ∧ |B.sliceHeight_NK p - c₀| < w} ⊆
-          Set.range B.sliceChart_NK ∧
-        (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p - c₀| < w →
-          3 / 5 ≤ metricScalarAt (B.sliceMetric_NK s) p) ∧
-        (∀ p ∈ Set.range B.sliceChart_NK, |B.sliceHeight_NK p - c₀| < w →
+            p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p - c₀| < w} ⊆
+          Set.range B.sliceChart ∧
+        (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p - c₀| < w →
+          3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
+        (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p - c₀| < w →
           ∀ v : TangentSpace ThreeModel p,
-            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight_NK p v) ^ 2 ≤
-              2 * (B.sliceMetric_NK s).inner p v v) := by
-  obtain ⟨d, hd, h⟩ := B.slice_band_estimates_wide_NK2 hk hδ
+            (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p v) ^ 2 ≤
+              2 * (B.sliceMetric s).inner p v v) := by
+  obtain ⟨d, hd, h⟩ := B.slice_band_estimates_wide hk hδ
   refine ⟨d, hd, fun s hs1 hs2 c₀ w hcw => ?_⟩
   have hT : ∀ z ∈ {z : ℝ | |z - c₀| < w}, |z| ≤ δ⁻¹ := fun z hz => by
     have h1 : |z| ≤ |c₀| + |z - c₀| := by

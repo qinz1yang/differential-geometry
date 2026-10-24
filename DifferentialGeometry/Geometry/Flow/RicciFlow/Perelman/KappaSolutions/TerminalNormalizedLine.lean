@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Harn
 import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
 import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -164,7 +165,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I) g y).mpr
     intro v w
     dsimp only [g]
-    rw [parabolicTime_zero, metricRmStandard_scale]
+    rw [parabolicTime_zero, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     apply mul_nonneg (hQ i).le
     have hzero : (0 : ℝ) ∈ D.carrier := by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)

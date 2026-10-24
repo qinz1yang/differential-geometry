@@ -32,7 +32,7 @@ private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-theorem exists_depth_tower_of_hypotheses_HGD (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_depth_tower_of_hypotheses (H : FiniteVolumeHyperbolicModel.{u})
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
     [HasFundamentalDomain Γ (PO 3 1)] (hcov : covolume Γ (PO 3 1) ≠ ⊤)
     (e : Q[Γ] ≃ₜ H.Carrier)
@@ -64,7 +64,7 @@ theorem exists_depth_tower_of_hypotheses_HGD (H : FiniteVolumeHyperbolicModel.{u
   have hrε : ε / 2 < ε := half_lt_self hε
   obtain ⟨D⟩ := CuspTruncation.exists_finite_cusp_truncation (Nat.le_add_left 1 2)
     (by norm_num) Γ hΓ hcov hr hrε (hgeom Γ hΓ)
-  exact exists_depth_tower_of_thick_thin_HGD H D e he hmetric fun ξ =>
+  exact exists_depth_tower_of_thick_thin H D e he hmetric fun ξ =>
     hper ξ.val (CuspCorrespondence.isCuspCenter_of_thinRegion (Nat.le_add_left 1 2)
       (by norm_num) Γ hΓ hcov hr hrε (hgeom Γ hΓ) (D.region_nonempty ξ))
 
@@ -79,7 +79,7 @@ private theorem curvature_identity_HGD (H : FiniteVolumeHyperbolicModel.{u})
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_depth_tower_of_peripheral_HGD (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_depth_tower_of_peripheral (H : FiniteVolumeHyperbolicModel.{u})
     (hper : ∀ (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]
       [HasFundamentalDomain Γ (PO 3 1)], covolume Γ (PO 3 1) ≠ ⊤ →
       ∀ e : Q[Γ] ≃ₜ H.Carrier, IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) →
@@ -165,16 +165,16 @@ theorem exists_depth_tower_of_peripheral_HGD (H : FiniteVolumeHyperbolicModel.{u
     intro p v w
     rw [hproj, normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w]
     norm_num
-  exact exists_depth_tower_of_hypotheses_HGD H σ.range hcov' e he hmetric
+  exact exists_depth_tower_of_hypotheses H σ.range hcov' e he hmetric
     (hper σ.range hcov' e he)
 
-theorem exists_depth_tower_HGD (H : FiniteVolumeHyperbolicModel.{u}) :
+theorem exists_depth_tower (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ Tr₀ : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       (range Tr.inclusion)ᶜ =
         ⋃ i, Tr₀.cuspMap i '' {p : CuspHalfSpace | S < p.2.val 0} := by
-  refine exists_depth_tower_of_peripheral_HGD H ?_
+  refine exists_depth_tower_of_peripheral H ?_
   intro Γ _ _ _ hcov e he ξ hξ
-  exact peripheral_lattice_of_det_pos_HG03 Γ hcov
-    (fun a δ hδ f hf => det_pos_of_orientation_HG03 H Γ e he a δ hδ f hf) ξ hξ
+  exact peripheral_lattice_of_det_pos Γ hcov
+    (fun a δ hδ f hf => det_pos_of_orientation H Γ e he a δ hδ f hf) ξ hξ
 
 end DifferentialGeometry.Geometry.Hyperbolic

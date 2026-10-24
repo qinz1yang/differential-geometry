@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem continuousOn_tangentMap_family_WA [IsManifold I ∞ M] (f : ℝ × M → M) {J : Set ℝ}
+theorem continuousOn_tangentMap_family [IsManifold I ∞ M] (f : ℝ × M → M) {J : Set ℝ}
     (hJ : UniqueDiffOn ℝ J) (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ f (J ×ˢ univ)) :
     ContinuousOn (fun p : ℝ × TangentBundle I M =>
       (TotalSpace.mk' E (f (p.1, p.2.proj))
@@ -51,7 +51,7 @@ theorem continuousOn_tangentMap_family_WA [IsManifold I ∞ M] (f : ℝ × M →
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
-theorem eventually_comparison_of_window_WA [CompactSpace M]
+theorem eventually_comparison_of_window [CompactSpace M]
     (G : ℝ → SmoothRiemannianMetric I M) (D : RealTimeInterval) (hG : MetricFamilySmoothOn D G)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJD : J ⊆ D.carrier) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (f : ℝ × M → M) (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ f (J ×ˢ univ))
@@ -66,7 +66,7 @@ theorem eventually_comparison_of_window_WA [CompactSpace M]
       (G q.1.1).inner q.2.proj q.2.2 q.2.2) := by
     have hq := tensor0SFamily_quadCont (I := I) (M := M) hG.metricTensor_cont
     simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using hq
-  have hTF := continuousOn_tangentMap_family_WA f hJ hf
+  have hTF := continuousOn_tangentMap_family f hJ hf
   let U := MetricUnitTangent (I := I) (M := M) (G t₀)
   have hS : IsCompact {p : U | MetricUnitTangent.base (I := I) (M := M) p ∈ (univ : Set M)} :=
     metricUnitOn_compact (G t₀) isCompact_univ

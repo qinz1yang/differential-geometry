@@ -16,9 +16,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-structure BoundaryRowsAtBFR_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
+structure BoundaryRowsAtBFR (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
     {T : BoundaryThresholdsV2 D} (R : BoundaryRegisterV2 D T) (n : ℕ) (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (n + 1)))
@@ -26,7 +26,7 @@ structure BoundaryRowsAtBFR_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyDa
   model : BoundaryModel W g B
   packet : letI := model.connected₀
     BoundaryExportPacket model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
-      (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+      (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
         R.cuspQuality)
   packet_cusp : packet.cusp = model.B₀
   rest : letI := model.connected₀
@@ -37,7 +37,7 @@ structure BoundaryRowsAtBFR_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyDa
       R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀
       R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz R.cuspQuality
       R.cuspQuality packet
-  rows : FC39RowsV2 W E
+  rows : Rows W E
   ports : ∀ i, range (E.torusMap i) = B.component i
   cusp_piece : ∀ b : Fin B.count, range (rows.cusp.piece b).map =
     model.ψ '' {y | packet.level (Fin.cast (by rw [packet_cusp]; exact model.count_eq.symm) b) y ≤
@@ -46,7 +46,7 @@ structure BoundaryRowsAtBFR_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyDa
     packet.level (Fin.cast (by rw [packet_cusp]; exact model.count_eq.symm) b) (model.ψ.symm x) -
       90
 
-namespace BoundaryRowsAtBFR_BQ2
+namespace BoundaryRowsAtBFR
 
 variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresholdsV2 D}
   {R : BoundaryRegisterV2 D T} {n : ℕ} {W : CompactCarrier.{u}}
@@ -54,10 +54,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresh
   {B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (n + 1))}
   {E : BoundaryTori W B.count} {εr Λz δ : ℝ}
 
-def toRows (P : BoundaryRowsAtBFR_BQ2 K A R n W g B E εr Λz δ) : FC39RowsV2 W E :=
+def toRows (P : BoundaryRowsAtBFR K A R n W g B E εr Λz δ) : Rows W E :=
   P.rows
 
-theorem internal_eq_level_BQ2 (P : BoundaryRowsAtBFR_BQ2 K A R n W g B E εr Λz δ)
+theorem internal_eq_level (P : BoundaryRowsAtBFR K A R n W g B E εr Λz δ)
     (b : Fin B.count) :
     (range fun t => (P.rows.cusp.piece b).map (P.rows.cusp.product b (t, iccEnd true))) =
       {x | x ∈ P.rows.cusp.near b ∧
@@ -72,7 +72,7 @@ theorem internal_eq_level_BQ2 (P : BoundaryRowsAtBFR_BQ2 K A R n W g B E εr Λz
   · rintro ⟨hx, h90⟩
     exact ⟨hx, by rw [P.cusp_fn b x hx]; linarith⟩
 
-theorem packet_alternative_BQ2 (P : BoundaryRowsAtBFR_BQ2 K A R n W g B E εr Λz δ) :
+theorem packet_alternative (P : BoundaryRowsAtBFR K A R n W g B E εr Λz δ) :
     letI := P.model.connected₀
     (∃ (i j : Fin P.packet.cusp.count), i ≠ j ∧
       ∃ Df : Diffeomorph (torusModel.prod (𝓡∂ 1)) P.model.W₀.model (Torus × Icc (0 : ℝ) 1)
@@ -86,16 +86,16 @@ theorem packet_alternative_BQ2 (P : BoundaryRowsAtBFR_BQ2 K A R n W g B E εr Λ
       ∀ x y, P.packet.level i x ≤ 90 → P.packet.level j y ≤ 90 →
         ENNReal.ofReal 1 ≤ riemannianEDistOf P.model.g₀ x y) :=
   letI := P.model.connected₀
-  P.rest.alternative_BQ2
+  P.rest.alternative
 
-end BoundaryRowsAtBFR_BQ2
+end BoundaryRowsAtBFR
 
-theorem exists_packet_rest_of_out_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
+theorem exists_packet_rest_of_out (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
     {T : BoundaryThresholdsV2 D} (R : BoundaryRegisterV2 D T) (n : ℕ) (W₀ : CompactCarrier.{0})
     [ConnectedSpace W₀.Carrier] (g₀ : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (B₀ : NearlyCuspidalBoundary W₀ g₀ K (boundaryCounterexampleRatio D.δStar (n + 1)))
     (εr Λz δ : ℝ)
-    (h : BoundaryPacketsOutBFR_BQ W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1)) B₀
+    (h : BoundaryPacketsOutBFR W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1)) B₀
       ((n + 1 : ℕ) : ℝ) R.later.scale.Λ R.later.scale.w (closedβV3 R.later.split.β₁ R.later.excl)
       R.later.excl.Δ R.later.err.co.qs R.later.err.co.qe R.later.err.bd.μ R.later.split.b
       R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -103,7 +103,7 @@ theorem exists_packet_rest_of_out_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryE
       R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz R.cuspQuality
       R.cuspQuality) :
     ∃ P : BoundaryExportPacket W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
-        (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+        (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
           R.cuspQuality),
       P.cusp = B₀ ∧
       BoundaryPacketRestBFR_BQ2 W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
@@ -113,6 +113,6 @@ theorem exists_packet_rest_of_out_BQ2 (K : ℕ) (A : ℝ → ℝ) {D : BoundaryE
         R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀
         R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz R.cuspQuality
         R.cuspQuality P :=
-  boundaryPacketsOutBFR_iff_rest_BQ2.mp h
+  boundaryPacketsOutBFR_iff_rest.mp h
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -17,7 +17,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem scalar_le_two_mul_of_localDeriv_final_P6GWF (K : RetainedCoreHistory.{u})
+theorem scalar_le_two_mul_of_localDeriv (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {Ctime : ℝ≥0} {s v M : ℝ} (hM : 0 < M)
     (hs0 : K.time (Fin.last K.eventCount) ≤ s) (hsv : s ≤ v) (hv2 : v < K.horizon)
     (y : (K.stage (Fin.last K.eventCount)).Carrier)
@@ -28,7 +28,7 @@ theorem scalar_le_two_mul_of_localDeriv_final_P6GWF (K : RetainedCoreHistory.{u}
     (hy : ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ≤ M)
     (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2) :
     ∀ r ∈ Icc s v, ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar r y ≤ 2 * M := by
-  have hL := DifferentialGeometry.RicciFlow.Surgery.Topology.lipschitzOnWith_inv_max_scalar_Icc_P6SB2
+  have hL := DifferentialGeometry.RicciFlow.Surgery.Topology.lipschitzOnWith_inv_max_scalar_Icc
     ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation hM
     (fun r hr => ⟨hs0.trans hr.1, hr.2.trans_lt hv2⟩) y hloc
   intro r hr
@@ -37,13 +37,13 @@ theorem scalar_le_two_mul_of_localDeriv_final_P6GWF (K : RetainedCoreHistory.{u}
     rw [abs_sub_comm]
     exact abs_of_nonneg (by linarith [hr.2])
   rw [Real.dist_eq, Real.dist_eq, hrv] at hd
-  refine le_two_mul_of_abs_inv_max_sub_le_C11SC hM hy hd ?_
+  refine le_two_mul_of_abs_inv_max_sub_le hM hy hd ?_
   have hCM : (0 : ℝ) ≤ Ctime * M := mul_nonneg Ctime.coe_nonneg hM.le
   calc (Ctime : ℝ) * M * (v - r) ≤ Ctime * M * (v - s) :=
         mul_le_mul_of_nonneg_left (by linarith [hr.1]) hCM
     _ ≤ 1 / 2 := hbud
 
-theorem deriv_of_stage_last_P6GWF (K : RetainedCoreHistory.{u})
+theorem deriv_of_stage_last (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : m = Fin.last K.eventCount) (v : ℝ) (Ctime : ℝ≥0)
     (x : (K.stage (Fin.last K.eventCount)).Carrier) (z : (K.stage m).Carrier) (hz : HEq z x)
@@ -54,10 +54,10 @@ theorem deriv_of_stage_last_P6GWF (K : RetainedCoreHistory.{u})
       Ctime * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v x ^ 2 := by
   subst hm
   obtain rfl := eq_of_heq hz
-  simp only [K.stageMetric_last_restrict_P6HF h] at hd
+  simp only [K.stageMetric_last_restrict h] at hd
   exact hd
 
-theorem deriv_of_hgood_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem deriv_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
@@ -100,7 +100,7 @@ theorem deriv_of_hgood_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : 
   let xm : (K.stage (K.toHistory.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (K.toHistory.activeStage_mono hav)
+  have hs := point_heq_of_eq seedTrace hact (K.toHistory.activeStage_mono hav)
     (K.toHistory.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI)
       (seedTrace.point (K.toHistory.activeStage τI) (K.toHistory.activeStage_mono hav)
@@ -109,18 +109,18 @@ theorem deriv_of_hgood_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : 
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (K.edist_stage_eq_last_P6HF h hact τ _ xm _ x hs hxm).trans_le hd
+    (K.edist_stage_eq_last h hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : Cg * R ≤
       metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI) xm :=
-    hR.trans_eq (K.scalar_stage_eq_last_P6HF h hact τ xm x hxm).symm
+    hR.trans_eq (K.scalar_stage_eq_last h hact τ xm x hxm).symm
   have hctl := (hgood τI hav hvs hLτ xm hdm hRm).2 (by rw [hact]; exact hτ1) hτ2
-  exact K.deriv_of_stage_last_P6GWF h hact τ Ctime' x xm hxm hctl
+  exact K.deriv_of_stage_last h hact τ Ctime' x xm hxm hctl
 
 end RetainedCoreHistory
 
 section WindowScalLocalFinal
 
-theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem scalar_le_on_ball_of_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     (h : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon}
@@ -194,8 +194,8 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
     rwa [mul_div_cancel₀ _ hq.ne'] at h'
   have hwl : ∀ r ∈ Icc s v,
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar r x ≤ 2 * (Λ * q) :=
-    K.scalar_le_two_mul_of_localDeriv_final_P6GWF h hΛq hs0.le hsv hv2 x (fun r hr hMr =>
-      K.deriv_of_hgood_final_P6GWF h haT hsT has seedTrace y R L hgood r
+    K.scalar_le_two_mul_of_localDeriv h hΛq hs0.le hsv hv2 x (fun r hr hMr =>
+      K.deriv_of_hgood h haT hsT has seedTrace y R L hgood r
         (hs0.trans hr.1) (hr.2.trans hv2) (haS.trans hr.1.le) (hr.2.le.trans hvσ)
         (hσL.trans hr.1.le) h1 h2 x
         ((hGx r ⟨hr.1.le, hr.2.le⟩).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL)))
@@ -237,7 +237,7 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
     (fun w hwU hw ξ => by
       have hRw : Cg * R ≤ ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w := by
         linarith only [hCgΛ, hw, hΛq]
-      have hg := RetainedCoreHistory.gradient_of_hgood_final_P6HF (Ctime' := Ctime') hC2 K h haT
+      have hg := RetainedCoreHistory.gradient_of_hgood (Ctime' := Ctime') hC2 K h haT
         hsT has seedTrace y R L hgood s hs0 haS (hsv.trans hvσ) hσL h1 h2 w hwU hRw ξ
       rw [Real.coe_toNNReal _ hC2] at hg
       have hpos : 0 ≤ ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w := by

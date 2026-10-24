@@ -26,7 +26,7 @@ theorem metricScalarAt_eq_sum_metricRm04StandardAt
   rw [ricciTensor_eq_orthonormal_trace g x (B i) (B i) B hB]
   apply Finset.sum_congr rfl
   intro j _
-  exact (g.symm x _ _).trans (rm04_eq_inner_riem g x (B j) (B i) (B i) (B j)).symm
+  exact (g.symm x _ _).trans (eq_inner_riem g x (B j) (B i) (B i) (B j)).symm
 
 theorem metricScalarAt_of_constant_sectional
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)

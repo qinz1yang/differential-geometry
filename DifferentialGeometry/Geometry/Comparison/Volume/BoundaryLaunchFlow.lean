@@ -81,7 +81,7 @@ theorem boundary_original_launch_flow (g : SmoothRiemannianMetric I M) :
   obtain ⟨hdomain, hmap, hequation⟩ := boundaryInteriorAtlas_geodesicFlow g
   refine ⟨seed, ε, hε, her, hbase, ?_, ?_⟩
   · intro s hs
-    have hsr : s ∈ Metric.ball 0 r := Metric.ball_subset_ball her hs
+    have hsr : s ∈ Metric.ball 0 r := _root_.Metric.ball_subset_ball her hs
     exact ⟨(hmatch s hs).1, (hmatch s hs).2.trans (hρ s hsr)⟩
   · intro s hs
     have hsmooth : ContMDiffAt 𝓘(ℝ) I ∞

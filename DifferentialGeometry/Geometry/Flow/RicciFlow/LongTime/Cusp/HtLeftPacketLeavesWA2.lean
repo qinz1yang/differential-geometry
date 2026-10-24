@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedBandData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedConfinement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopRange
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -19,9 +20,9 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+theorem hpkt_of_leaves {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (M : PrescribedCuspMeridianTop_CPQ cores)
+    (M : PrescribedCuspMeridianTop cores)
     (h6E : ∃ T₁ : ℝ, ∀ (s : ℝ) (hs : M.exterior.start ≤ s), T₁ ≤ s →
       ∀ (U : TopologicalSpace.Opens (postStage F.observation s).Carrier)
           (G : SmoothRiemannianMetric (𝓡 3) U) (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -41,13 +42,13 @@ theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
           (∀ Q : ℂ → U, SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) q Q →
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
-            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist_NK (postMetric F.observation s)
+            IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r} →
-            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z = ENNReal.ofReal r) →
-            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist_NK (postMetric F.observation s)
+            (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist (postMetric F.observation s)
               ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) z₀ z ≤ ENNReal.ofReal r →
               ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (postMetric F.observation s) (diskExtension
@@ -86,9 +87,9 @@ theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
             ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
           range ((⟨Subtype.val, continuous_subtype_val⟩ :
             C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀ := by
-  obtain ⟨Bc, hBc⟩ := exists_late_collar_SG H hdec
+  obtain ⟨Bc, hBc⟩ := exists_late_collar H hdec
   obtain ⟨Bδ, hBδ⟩ := hdec (1 / 40000) (by norm_num)
-  obtain ⟨Tn, hTn⟩ := M.eventually_scalar_neg_on_collar_HN
+  obtain ⟨Tn, hTn⟩ := M.eventually_scalar_neg_on_collar
   obtain ⟨T6, hT6⟩ := h6E
   have hA := le_max_left (M.exterior.start + 1) (max (max (Bc + 1) (Bδ + 1)) (max Tn T6))
   have hB := le_max_right (M.exterior.start + 1) (max (max (Bc + 1) (Bδ + 1)) (max Tn T6))
@@ -103,8 +104,8 @@ theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
   intro t₀ ht₀ hT hE ε hε
   have hτ₀' : M.exterior.start < t₀ := by linarith
   obtain ⟨N, Fs, Ls, hFL, J, hJh, hst, hτJ, a, b, hJab, hτab, hEab, Φ, C, ha, -, hJo, ⟨w₀⟩, -, -,
-    -, -, -, hleft, hright, hγι, hKD⟩ := exists_tpw_Top_range_WA2 cores M hτ₀'
-  obtain ⟨i, hi, rfl, rfl⟩ := window_event_stages_SG2 F.observation N hE hJo hJh hτJ hleft hright
+    -, -, -, hleft, hright, hγι, hKD⟩ := exists_tpw_Top_range cores M hτ₀'
+  obtain ⟨i, hi, rfl, rfl⟩ := window_event_stages F.observation N hE hJo hJh hτJ hleft hright
   have hcol : ∀ b : ((F.observation.history N).event i).RetainedBoundaryIndex,
       100 < (((H.records N i).static b).delta)⁻¹ := fun b =>
     hBc N i b (by
@@ -120,10 +121,10 @@ theorem hpkt_of_leaves_WA2 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
       linarith
     exact h1.trans (hBδ _ h2).le
   obtain ⟨KD, hKDc, hconf⟩ :=
-    exists_retained_confinement_WA2 M N i (H.records N i) hcol hFL J hJh hst
+    exists_retained_confinement M N i (H.records N i) hcol hFL J hJh hst
   obtain ⟨d₁, hd₁, hslab⟩ :=
-    scalar_nonneg_on_retained_slab_NK2 F.observation N i (H.records N i) hδb
-  obtain ⟨d₂, hd₂, hband⟩ := retained_band_data_WA2 N i (H.records N i) hδb
+    scalar_nonneg_on_retained_slab F.observation N i (H.records N i) hδb
+  obtain ⟨d₂, hd₂, hband⟩ := retained_band_data N i (H.records N i) hδb
   obtain ⟨η, hη, hmet⟩ := hKD KD hKDc ε hε
   have hm1 := min_le_left (min η (min d₁ d₂)) (t₀ - a)
   have hm2 := min_le_right (min η (min d₁ d₂)) (t₀ - a)

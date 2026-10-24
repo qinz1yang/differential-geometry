@@ -103,7 +103,7 @@ omit [ChartedSpace csModel M] [ChartedSpace csModel M'] [ChartedSpace csModel N]
   [ChartedSpace csModel N'] in
 theorem closedBall_two_subset_iff' {x : csModel} (hx : x ∈ Metric.closedBall (0 : csModel) 1) :
     x ∈ Metric.closedBall (0 : csModel) 2 :=
-  Metric.closedBall_subset_closedBall (by norm_num) hx
+  _root_.Metric.closedBall_subset_closedBall (by norm_num) hx
 
 theorem chart_image_ball_of_closedBall_two'
     (hΦ : ∀ x : csModel, x ∈ Metric.closedBall (0 : csModel) 2 → Φ (c.chart x) = c'.chart x) :

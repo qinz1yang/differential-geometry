@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,34 +32,34 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
-theorem edgeFaceSet_iff_of_E_eq_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
-    {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs} {ℓ : Kc.EdgeFaceLabel_BIFc} {p q : W.Carrier}
+theorem edgeFaceSet_iff_of_E_eq {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
+    {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs} {ℓ : Kc.EdgeFaceLabel} {p q : W.Carrier}
     (hE : C.toChain.E q = C.toChain.E p) :
-    q ∈ Kc.edgeFaceSet_BIFc ℓ ↔ p ∈ Kc.edgeFaceSet_BIFc ℓ := by
+    q ∈ Kc.edgeFaceSet ℓ ↔ p ∈ Kc.edgeFaceSet ℓ := by
   have hst : ∀ st, C.toChain.stageMap st q = C.toChain.stageMap st p := fun st => by
-    change (actualSlotsV2_BAUGD S).stageProj st (C.toChain.E q) =
-      (actualSlotsV2_BAUGD S).stageProj st (C.toChain.E p)
+    change (actualSlots S).stageProj st (C.toChain.E q) =
+      (actualSlots S).stageProj st (C.toChain.E p)
     rw [hE]
   rcases ℓ with k | i | ⟨j, e⟩
-  · change (9 / 10 * S.zeroRadius_BAUGC k ≤ (C.toChain.E q (Sum.inl (S.zeroTag_BAUGC k))).snd ∧
-        ((C.toChain.E q (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 =
-          2 / 5 * (C.toChain.E q (Sum.inl (S.zeroTag_BAUGC k))).snd) ↔
-      (9 / 10 * S.zeroRadius_BAUGC k ≤ (C.toChain.E p (Sum.inl (S.zeroTag_BAUGC k))).snd ∧
-        ((C.toChain.E p (Sum.inl (S.zeroTag_BAUGC k))).fst : ℝ²) 0 =
-          2 / 5 * (C.toChain.E p (Sum.inl (S.zeroTag_BAUGC k))).snd)
+  · change (9 / 10 * S.zeroRadius k ≤ (C.toChain.E q (Sum.inl (S.zeroTag k))).snd ∧
+        ((C.toChain.E q (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 =
+          2 / 5 * (C.toChain.E q (Sum.inl (S.zeroTag k))).snd) ↔
+      (9 / 10 * S.zeroRadius k ≤ (C.toChain.E p (Sum.inl (S.zeroTag k))).snd ∧
+        ((C.toChain.E p (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 =
+          2 / 5 * (C.toChain.E p (Sum.inl (S.zeroTag k))).snd)
     rw [hE]
-  · change (9 / 10 ≤ (augmentedBoundaryCoord_BC7C i (C.toChain.E q)).2 ∧
-        (augmentedBoundaryCoord_BC7C i (C.toChain.E q)).1 =
-          40 * (augmentedBoundaryCoord_BC7C i (C.toChain.E q)).2) ↔
-      (9 / 10 ≤ (augmentedBoundaryCoord_BC7C i (C.toChain.E p)).2 ∧
-        (augmentedBoundaryCoord_BC7C i (C.toChain.E p)).1 =
-          40 * (augmentedBoundaryCoord_BC7C i (C.toChain.E p)).2)
+  · change (9 / 10 ≤ (augmentedBoundaryCoord i (C.toChain.E q)).2 ∧
+        (augmentedBoundaryCoord i (C.toChain.E q)).1 =
+          40 * (augmentedBoundaryCoord i (C.toChain.E q)).2) ↔
+      (9 / 10 ≤ (augmentedBoundaryCoord i (C.toChain.E p)).2 ∧
+        (augmentedBoundaryCoord i (C.toChain.E p)).1 =
+          40 * (augmentedBoundaryCoord i (C.toChain.E p)).2)
     rw [hE]
   · change q ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {_} ↔
       p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {_}
@@ -68,28 +68,28 @@ theorem edgeFaceSet_iff_of_E_eq_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut 
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem fibre_subset_circleFace_of_mem_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+theorem fibre_subset_circleFace_of_mem {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hM : Bs.fibre 0 y ⊆ Kc.M₂) (f : CircleFaceLabel74 Kc) {p : W.Carrier}
     (hp : p ∈ Bs.fibre 0 y) (hpf : p ∈ circleFaceSet74 Kc f) :
     Bs.fibre 0 y ⊆ circleFaceSet74 Kc f := by
   rcases f with ℓ | u
   · intro q hq
     have hE : C.toChain.E q = C.toChain.E p := by
-      rw [← C.toChain.stageMap_zero_eq_E_OF1, ← C.toChain.stageMap_zero_eq_E_OF1]
+      rw [← C.toChain.stageMap_zero_eq_E, ← C.toChain.stageMap_zero_eq_E]
       exact (hq.2 : C.toChain.stageMap 0 q = y).trans (hp.2 : C.toChain.stageMap 0 p = y).symm
-    exact (edgeFaceSet_iff_of_E_eq_G6C hE).mpr hpf
-  · exact C.fibre_subset_verticalFace_G6C hM hp hpf
+    exact (edgeFaceSet_iff_of_E_eq hE).mpr hpf
+  · exact C.fibre_subset_verticalFace hM hp hpf
 
-theorem fibre_disjoint_faces_of_labels_empty_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    {Kc : BoundaryCompactSlimChoiceV2 Bs}
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hM : Bs.fibre 0 y ⊆ Kc.M₂) (hL : circleLabelsAt_G6C Kc y = ∅) (f : CircleFaceLabel74 Kc) :
+theorem fibre_disjoint_faces_of_labels_empty {Bs : Bases C.toChain}
+    {Kc : CompactSlimChoice Bs}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hM : Bs.fibre 0 y ⊆ Kc.M₂) (hL : circleLabelsAt Kc y = ∅) (f : CircleFaceLabel74 Kc) :
     Disjoint (Bs.fibre 0 y) (circleFaceSet74 Kc f) := by
   refine Set.disjoint_left.mpr fun p hp hpf => ?_
-  have hf : f ∈ circleLabelsAt_G6C Kc y :=
-    mem_circleLabelsAt_G6C.mpr (C.fibre_subset_circleFace_of_mem_G6C hM f hp hpf)
+  have hf : f ∈ circleLabelsAt Kc y :=
+    mem_circleLabelsAt.mpr (C.fibre_subset_circleFace_of_mem hM f hp hpf)
   rw [hL] at hf
   exact Finset.notMem_empty f hf
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthR4AssembleP6
 import DifferentialGeometry.Analysis.Calculus.P6DepthR4DiagP6DP4E2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageStabP6ST
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem eventually_centerScalar_gt_of_regularCrossing_P6DP4E2 (H : ObservedHistory.{u})
+theorem eventually_centerScalar_gt_of_regularCrossing (H : ObservedHistory.{u})
     (i : Fin H.eventCount) {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p' q) {C : ℝ}
     (hC : C < metricScalarAt (H.event i).outputMetric q) :
@@ -41,10 +42,10 @@ theorem eventually_centerScalar_gt_of_regularCrossing_P6DP4E2 (H : ObservedHisto
       simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
         (show (tt : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) from
           ⟨htt ▸ hts.1.le, htt ▸ hts.2⟩))
-  rw [H.scalar_stage_castSucc_of_heq_P6SB2 i hact.symm tt p' y' hy', htt]
+  rw [H.scalar_stage_castSucc_of_heq i hact.symm tt p' y' hy', htt]
   exact ht
 
-theorem false_of_depthExtendable_of_bad_P6DP4E2 {Hs : ℕ → ObservedHistory.{u}}
+theorem false_of_depthExtendable_of_bad {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
     {R : ℕ → ℝ} {σ : ℕ → ℕ} {T r : ℝ} (hσ : StrictMono σ) (hr : 0 < r) (hR : ∀ n, 0 < R n)
     (hDE : ObservedHistory.DepthExtendable Hs ts ys R σ T)
@@ -57,7 +58,7 @@ theorem false_of_depthExtendable_of_bad_P6DP4E2 {Hs : ℕ → ObservedHistory.{u
   exact hbad (σ i) (hTR.mono_bound (mul_nonneg hK₀ (hR _).le)
     (mul_le_mul_of_nonneg_right (hN.trans hσi) (hR _).le))
 
-theorem exists_R4_center_family_of_notTR_P6DP4E2 :
+theorem exists_R4_center_family_of_notTR :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
@@ -69,7 +70,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -104,12 +105,12 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
         ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop,
           ∀ (e : Fin (Kh k).eventCount) b, (σ k : ℝ) - T / R k < (Kh k).time e.succ →
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
-              (((records (ind k) e).rescale_P6M (c k) (hc k)).static b).neck.scale) →
+              (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale) →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       (∀ m : ℕ, ¬ (
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let Kh : ℕ → ObservedHistory.{u} := fun k =>
-            ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+            ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
           ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
             (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
           ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -151,7 +152,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -212,7 +213,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
             ((k : ℝ) * R k)) →
           False) →
       False := by
-  obtain ⟨ε₀, hε₀, hE1⟩ := exists_R4_center_family_P6DP4E.{u}
+  obtain ⟨ε₀, hε₀, hE1⟩ := exists_R4_center_family.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hsepWK T r hT hr hneg hcont
   have h0 := hneg
@@ -220,7 +221,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
   choose ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood haS hTnS hroom hradii i hi hbad using h0
   have hsep1 : ∀ m, ∀ᶠ k in atTop, ∀ b, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (1 * R m k) <
-      (((records (ind m k) (i m k)).rescale_P6M (c m k) (hc m k)).static b).neck.scale := by
+      (((records (ind m k) (i m k)).rescale (c m k) (hc m k)).static b).neck.scale := by
     intro m
     filter_upwards [hsepWK (ind m) (c m) (hc m) (Tn m) (pT m) (hTc m) (aSeed m) (haT m)
       (hclock m) (hone m) (hsm m) (seedTrace m) (σ m) (y m) (R m) (hsT m) (has m) (L m)
@@ -229,14 +230,14 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     refine hk (i m k) b ?_
     rw [← hi m k]
     exact sub_lt_self _ (one_div_pos.mpr (hRpos m k))
-  obtain ⟨κ, hκ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diag_pick_P6DP4E2 hbad
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diag_pick hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
       (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
     (Fd := fun m T k => T + 1 ≤ L m k ∧
       T ≤ R m k * ((σ m k : ℝ) - ((Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2)) ∧
       T ≤ 1 / 200 * Real.sqrt (R m k) ∧
       ∀ b, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (1 * R m k) <
-        (((records (ind m k) (i m k)).rescale_P6M (c m k) (hc m k)).static b).neck.scale)
+        (((records (ind m k) (i m k)).rescale (c m k) (hc m k)).static b).neck.scale)
     (fun m T hT => (haS m T hT).and (hTnS m T hT))
     (fun m T => ((hL m).eventually_ge_atTop (T + 1)).and (((hroom m).eventually_ge_atTop T).and
       (((hradii m).eventually_ge_atTop T).and (hsep1 m))))
@@ -247,47 +248,47 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
     le_trans (add_le_add (hmk m) (le_refl (1 : ℝ))) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 fun m =>
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag fun m =>
       (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1)).trans (hκ m).2.2.1.1
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag
       (L := fun m k => R m k * ((σ m k : ℝ) - ((Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2)))
       fun m => (hκ m).2.2.1.2.1
   have hradii' : Tendsto (fun m => 1 / 200 * Real.sqrt (R m (κ m))) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag_P6DP4E2 (L := fun m k => 1 / 200 * Real.sqrt (R m k))
+    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag (L := fun m k => 1 / 200 * Real.sqrt (R m k))
       fun m => (hκ m).2.2.1.2.2.1
   have haS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (aSeed m (κ m) : ℝ) ≤ σ m (κ m) - T / R m (κ m) :=
-    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
       (fun m T T' k hTT' h =>
         le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
       fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
-    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag_P6DP4E2
+    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
       (fun m T T' k hTT' h =>
         le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
       fun m => (hκ m).2.1.2
   let K : ℕ → RetainedCoreHistory.{u} := fun m =>
-    (F.tower.history (ind m (κ m))).rescale_P6N (c m (κ m)) (hc m (κ m))
+    (F.tower.history (ind m (κ m))).rescale (c m (κ m)) (hc m (κ m))
   have hasl : ∀ m, (aSeed m (κ m) : ℝ) < σ m (κ m) := fun m => by
     have h1 := (hκ m).2.1.1
     have h2 : 0 < ((m : ℝ) + 1) / R m (κ m) :=
       div_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one) (hRpos m (κ m))
     exact h1.trans_lt (sub_lt_self _ h2)
   have hf : ∀ m, (K m).toHistory.activeStage (aSeed m (κ m)) ≤ (i m (κ m)).castSucc := fun m =>
-    ObservedHistory.activeStage_le_castSucc_of_lt_P6ST (K m).toHistory (i m (κ m))
+    ObservedHistory.activeStage_le_castSucc_of_lt (K m).toHistory (i m (κ m))
       ((hasl m).trans_eq (hi m (κ m)))
   have hl : ∀ m, (i m (κ m)).succ ≤ (K m).toHistory.activeStage (Tn m (κ m)) := fun m =>
-    (activeStage_time_succ_P6DP4E (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m))).symm.le.trans
+    (activeStage_time_succ (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m))).symm.le.trans
       ((K m).toHistory.activeStage_mono (hsT m (κ m)))
   obtain ⟨pm, t, y', hat, hts, hB, hy', hclose, hgood'⟩ := hE1 (eps := ε) (C1' := C1)
     (C2' := C2) (Ctime' := Ctime) K (fun m => i m (κ m))
-    (q := fun m => pF.rescale_P6N (c m (κ m)) (hc m (κ m)))
-    (fun m => (records (ind m (κ m)) (i m (κ m))).rescale_P6M (c m (κ m)) (hc m (κ m)))
+    (q := fun m => pF.rescale (c m (κ m)) (hc m (κ m)))
+    (fun m => (records (ind m (κ m)) (i m (κ m))).rescale (c m (κ m)) (hc m (κ m)))
     (fun m => Tn m (κ m)) (fun m => aSeed m (κ m)) (fun m => σ m (κ m))
     (fun m => haT m (κ m)) (fun m => hsT m (κ m)) (fun m => has m (κ m))
     (fun m => pT m (κ m)) (fun m => seedTrace m (κ m)) (fun m => y m (κ m))
@@ -298,23 +299,23 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
           (le_refl (1 : ℝ))) (le_refl (1 : ℝ))).trans
           (hκ m).2.2.1.1)
     hasl (fun m => hi m (κ m)) hf hl
-    (fun m => ((records (ind m (κ m)) (i m (κ m))).rescale_P6M (c m (κ m))
+    (fun m => ((records (ind m (κ m)) (i m (κ m))).rescale (c m (κ m))
       (hc m (κ m))).old_eq_retained)
-    (fun m b => ((records (ind m (κ m)) (i m (κ m))).static b).hasCanonicalWindow_rescale_P6M
+    (fun m b => ((records (ind m (κ m)) (i m (κ m))).static b).hasCanonicalWindow_rescale
       (hcanF _ _ b) _ _)
     (fun _ => hacc) (fun _ => hord) (fun _ => hrad)
     (fun m b => by
-      refine scalar_lt_half_scale_of_sep_seed_P6DP4E ((hκ m).2.2.1.2.2.2 b) ?_
-      have h1 := ObservedHistory.seed_scalar_le_of_smallParabolic_C11G (K m).toHistory (haT m (κ m))
+      refine scalar_lt_half_scale_of_sep_seed ((hκ m).2.2.1.2.2.2 b) ?_
+      have h1 := ObservedHistory.seed_scalar_le_of_smallParabolic (K m).toHistory (haT m (κ m))
         (hsm m (κ m)) (hclock m (κ m)) (seedTrace m (κ m)) (σ m (κ m)) (has m (κ m))
         (hsT m (κ m)) (i m (κ m)).succ
-        (activeStage_time_succ_P6DP4E (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m)))
+        (activeStage_time_succ (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m)))
         ((hf m).trans (Fin.castSucc_lt_succ (i := i m (κ m))).le) (hl m)
-      rw [hi m (κ m), ObservedHistory.stageMetric_succ_time_C11G] at h1
+      rw [hi m (κ m), ObservedHistory.stageMetric_succ_time] at h1
       exact h1.trans (by norm_num))
     (fun m wp hwp b => by
-      refine scalar_lt_half_scale_of_sep_P6DP4E ((hκ m).2.2.1.2.2.2 b) ?_
-      have h := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
+      refine scalar_lt_half_scale_of_sep ((hκ m).2.2.1.2.2.2 b) ?_
+      have h := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
         (σ m (κ m)) (hi m (κ m)) (y m (κ m)) wp hwp
       rw [← hRdef m (κ m)] at h
       exact h.symm.le.trans_eq (one_mul _).symm)
@@ -338,20 +339,20 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m => by
       obtain ⟨p', q, hq, hcr, hfr⟩ := (hκ m).1
       refine ⟨p', q, hq, hcr, ?_⟩
-      have hRoutput := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
+      have hRoutput := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
         (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
       rw [← hRdef m (κ m)] at hRoutput
       have hR2 : metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q <
           2 * R m (κ m) := by
         rw [← hRoutput]
         exact (lt_add_of_pos_right _ (hRpos m (κ m))).trans_eq (two_mul _).symm
-      have hcmp := ObservedHistory.eventually_centerScalar_lt_of_regularCrossing_P6SB2
+      have hcmp := ObservedHistory.eventually_centerScalar_lt_of_regularCrossing
         (K m).toHistory (i m (κ m)) hcr hR2
       have hR3 : R m (κ m) / 2 <
           metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q := by
         rw [← hRoutput]
         exact half_lt_self (hRpos m (κ m))
-      have hcmpL := eventually_centerScalar_gt_of_regularCrossing_P6DP4E2
+      have hcmpL := eventually_centerScalar_gt_of_regularCrossing
         (K m).toHistory (i m (κ m)) hcr hR3
       have hslab : ∀ᶠ t' in 𝓝[<] (K m).time (i m (κ m)).succ,
           t' ∈ Ioo ((K m).time (i m (κ m)).castSucc) ((K m).time (i m (κ m)).succ) :=

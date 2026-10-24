@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

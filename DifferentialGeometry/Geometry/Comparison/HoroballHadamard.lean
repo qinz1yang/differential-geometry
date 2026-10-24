@@ -24,7 +24,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-theorem geodesic_loop_const_of_nullhomotopic_CPF3 [ConnectedSpace M]
+theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
       g.inner x (riemannOp (LeviCivita (I := I) g) x v Y Y) v ≤ 0)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorThirdP6AN3
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -19,14 +20,14 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section KappaTop
 
-theorem exists_trace_of_eq_P6AN3 (H : ObservedHistory.{u}) {a s : Fin (H.eventCount + 1)}
+theorem exists_trace_of_eq (H : ObservedHistory.{u}) {a s : Fin (H.eventCount + 1)}
     (h : a ≤ s) (has : a = s) (x : (H.stage s).Carrier) :
     ∃ tr : BackwardPointTrace H a s h x, HEq (tr.point a le_rfl h) x := by
   subst has
   exact ⟨BackwardPointTrace.singleton H a x,
     heq_of_eq (BackwardPointTrace.singleton H a x).endpoint_eq⟩
 
-theorem kappa_sameStage_of_trace_P6AN3 (H : ObservedHistory.{u}) {σ τ : Icc (0 : ℝ) H.horizon}
+theorem kappa_sameStage_of_trace (H : ObservedHistory.{u}) {σ τ : Icc (0 : ℝ) H.horizon}
     (hτσ : τ ≤ σ) (hidx : H.activeStage τ = H.activeStage σ) (x : (H.stageAt σ).Carrier)
     (zz : (H.stageAt τ).Carrier) (hzz : HEq zz x) {κ ρnc b : ℝ} (hκ : 0 ≤ κ) (hb : 0 < b)
     (hbρ : b ≤ ρnc)
@@ -42,7 +43,7 @@ theorem kappa_sameStage_of_trace_P6AN3 (H : ObservedHistory.{u}) {σ τ : Icc (0
     ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
       riemannianVolumeMeasure ThreeModel (H.stageAt τ).Carrier (H.stageMetric (H.activeStage τ) τ)
         (riemannianBallOf (H.stageMetric (H.activeStage τ) τ) zz b) := by
-  obtain ⟨tr, htr⟩ := exists_trace_of_eq_P6AN3 H (H.activeStage_mono hτσ) hidx x
+  obtain ⟨tr, htr⟩ := exists_trace_of_eq H (H.activeStage_mono hτσ) hidx x
   have he : zz = tr.point (H.activeStage τ) le_rfl (H.activeStage_mono hτσ) :=
     eq_of_heq (hzz.trans htr.symm)
   subst he
@@ -50,7 +51,7 @@ theorem kappa_sameStage_of_trace_P6AN3 (H : ObservedHistory.{u}) {σ τ : Icc (0
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem pickedBallKappa_top_of_hkappa_P6AN3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem pickedBallKappa_top_of_hkappa (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ1 : K.time j.castSucc < σ)
     (hσ2 : (σ : ℝ) < K.time j.succ) (y : (K.toHistory.stageAt σ).Carrier)
     (yG : (K.stage j.castSucc).Carrier) (hyG : HEq y yG) {R κ ρnc D T β Rad : ℝ}
@@ -67,11 +68,11 @@ theorem pickedBallKappa_top_of_hkappa_P6AN3 (K : RetainedCoreHistory.{u}) (j : F
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
-    PickedBallKappa_C11PB β Rad ρnc κ K j σ yG := by
+    PickedBallKappa β Rad ρnc κ K j σ yG := by
   subst hR
   intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball
-  have hactσ := K.activeStage_eq_castSucc_C11PB j σ hσ1 hσ2
-  have hactτ := K.activeStage_eq_castSucc_C11PB j τ hτ3 hτ4
+  have hactσ := K.activeStage_eq_castSucc j σ hσ1 hσ2
+  have hactτ := K.activeStage_eq_castSucc j τ hτ3 hτ4
   have hτσ : τ ≤ σ := hτ2
   have key : ∀ (k : Fin (K.eventCount + 1)) (hk : K.toHistory.activeStage σ = k)
       (y' z' : (K.toHistory.stage k).Carrier), HEq y y' →
@@ -93,10 +94,10 @@ theorem pickedBallKappa_top_of_hkappa_P6AN3 (K : RetainedCoreHistory.{u}) (j : F
   have hwin : (σ : ℝ) - T / (K.toHistory.event j).incoming.flow.scalar σ yG ≤ τ := by
     have := div_le_div_of_nonneg_right hβT hRpos.le
     linarith
-  exact kappa_sameStage_of_trace_P6AN3 K.toHistory hτσ (hactτ.trans hactσ.symm) x zz
+  exact kappa_sameStage_of_trace K.toHistory hτσ (hactτ.trans hactσ.symm) x zz
     (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin) hball
 
-theorem pickedBallKappa_top_seq_of_hkappa_P6AN3 {K : ℕ → RetainedCoreHistory.{u}}
+theorem pickedBallKappa_top_seq_of_hkappa {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -122,7 +123,7 @@ theorem pickedBallKappa_top_seq_of_hkappa_P6AN3 {K : ℕ → RetainedCoreHistory
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
     ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      PickedBallKappa_C11PB β Rad (ρnc n) κ (K n) (j n) (t n) (yG n) := by
+      PickedBallKappa β Rad (ρnc n) κ (K n) (j n) (t n) (yG n) := by
   intro Rad
   filter_upwards [hkappa (max Rad 1) (max β 1) (lt_max_of_lt_right one_pos)
     (lt_max_of_lt_right one_pos)] with n hn
@@ -135,18 +136,18 @@ theorem pickedBallKappa_top_seq_of_hkappa_P6AN3 {K : ℕ → RetainedCoreHistory
   have hR' : R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) := by
     rw [hσ n]
     exact hRn n
-  have h := pickedBallKappa_top_of_hkappa_P6AN3 (K n) (j n) (σ n) h1 h2 (y n) (yG n) (hyG n) hR'
+  have h := pickedBallKappa_top_of_hkappa (K n) (j n) (σ n) h1 h2 (y n) (yG n) (hyG n) hR'
     (hRpos n) hκ (le_max_left β 1) (le_max_left Rad 1) hn
   rw [hσ n] at h
   exact h
 
-theorem pickedBallGrad_of_gradientBound_P6AN3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem pickedBallGrad_of_gradientBound (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (v : ℝ) (w : (K.stage j.castSucc).Carrier) {β Rad qthr qg : ℝ} {Cgrad : ℝ≥0}
     (hqg : qg ≤ qthr) (hG : (K.toHistory.event j).incoming.GradientBoundBefore Cgrad qg v) :
-    PickedBallGrad_C11PB β Rad qthr Cgrad K j v w :=
+    PickedBallGrad β Rad qthr Cgrad K j v w :=
   fun x _ v' hv' _ hq ξ => hG x v' hv' (lt_of_le_of_lt hqg hq) ξ
 
-theorem topAnchorInputs_of_hgood_hkappa_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
+theorem topAnchorInputs_of_hgood_hkappa {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -192,7 +193,7 @@ theorem topAnchorInputs_of_hgood_hkappa_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {ε C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hσ : ∀ n, (σ n : ℝ) = t n) (hyG : ∀ n, HEq (y n) (yG n))
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
@@ -217,20 +218,20 @@ theorem topAnchorInputs_of_hgood_hkappa_P6AN3 {β : ℝ} (hβ : β ≤ 1 / 2)
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
-    TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (j n).castSucc)
+    TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
       (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
       yG := by
   have hRpos : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  exact topAnchorInputs_of_hgood_P6AN3 hβ hjt htj hcan hqcan hpar hscale hθcap hphi hpinch hslab
+  exact topAnchorInputs_of_pickedBallData hβ hjt htj hcan hqcan hpar hscale hθcap hphi hpinch hslab
     hderG hqR hnot hT₀ hRt hCg hgood hσ hyG hRn hL hε hκ hradii
     (fun _ => Eventually.of_forall fun n =>
-      pickedBallGrad_of_gradientBound_P6AN3 (K n) (j n) (t n) (yG n) (hqg n) (hgradG n))
-    (pickedBallKappa_top_seq_of_hkappa_P6AN3 hjt htj hσ hyG hRn hRpos hκ.le hkappa)
+      pickedBallGrad_of_gradientBound (K n) (j n) (t n) (yG n) (hqg n) (hgradG n))
+    (pickedBallKappa_top_seq_of_hkappa hjt htj hσ hyG hRn hRpos hκ.le hkappa)
 
-theorem hdistW_eventSlab_of_hgood_P6AN3 :
+theorem hdistW_eventSlab_of_hgood :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -350,7 +351,7 @@ theorem hdistW_eventSlab_of_hgood_P6AN3 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {qg : ℕ → ℝ} {Cgrad : ℝ≥0}, (∀ n, qg n ≤ Cg * R n) →
       (∀ n, ((K n).toHistory.event (j n)).incoming.GradientBoundBefore Cgrad (qg n) (t n)) →
@@ -384,9 +385,9 @@ theorem hdistW_eventSlab_of_hgood_P6AN3 :
     hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood qg Cgrad hqg hgradG hL hsmall hclock
     hRr hwin a₁ ha₁ hpin
   subst hKh
-  have hin := topAnchorInputs_of_hgood_hkappa_P6AN3 hβ2 hjt htj hcan hqcan hpar hscale hθcap hphi
+  have hin := topAnchorInputs_of_hgood_hkappa hβ2 hjt htj hcan hqcan hpar hscale hθcap hphi
     hpinch hslab hderG hqR hnot hT₀ hRt hCg hgood hσ hyG hRn hL hεg hκ hradii hqg hgradG hkappa
-  exact hscalW_eventSlab_to_hdistW_P6AN3 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
+  exact hscalW_eventSlab_to_hdistW hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin (fun n => (K n).toHistory) rfl σ y
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
     seedTrace L r hL hsmall hclock hRr hwin ha₁ hpin

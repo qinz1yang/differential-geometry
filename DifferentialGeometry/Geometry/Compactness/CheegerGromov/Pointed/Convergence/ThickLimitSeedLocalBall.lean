@@ -28,7 +28,7 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
 omit [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_local_S18
+theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_local
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -56,7 +56,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_local_S18
     (by linarith : 0 < L) (hN i hi).1 hupper hx hy
 
 omit [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_local_S18
+theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_local
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)

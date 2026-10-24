@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.LowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactChartAction
 import DifferentialGeometry.Topology.Manifold.CurveCoordinates
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section
@@ -168,7 +169,7 @@ theorem lCost_lt_event_of_bdd
     ⟨by dsimp only [c]; linarith only [hdd0], hcb.le⟩
   obtain ⟨hcsrc, hcball, hcdisp⟩ := hcoord c hcnear
   have hcK : e (alpha c) ∈ Metric.closedBall w R :=
-    Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hR]) hcball)
+    Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball (by linarith only [hR]) hcball)
   have hcdisp' : ‖e (alpha c) - w‖ ≤ V * d := by
     have habs : |c - b| = d := by rw [abs_of_nonpos (sub_nonpos.mpr hcb.le)]; linarith only [hlen]
     simpa only [habs] using hcdisp

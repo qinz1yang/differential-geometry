@@ -802,7 +802,7 @@ private theorem inl_notMem_fChart_closedBall (X Y : ConnectedClosedOrientedManif
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   rw [hfw] at hweq
   obtain ⟨ζ, -, hζ⟩ := (inl_eq_inr_iff (orientedBallChart X).toBallChart δ.toBallChart
     boundaryAttachment.1.toHomeomorph p ⟨dY'.chart w, hw'⟩).mp hweq.symm
@@ -819,7 +819,7 @@ private theorem inr_interiorToPunctured_notMem_fChart_closedBall
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   rw [hfw] at hweq
   have hinj : (⟨dY'.chart w, hw'⟩ : δ.Punctured) = δ.interiorToPunctured y :=
     inr_injective (orientedBallChart X).toBallChart δ.toBallChart
@@ -836,7 +836,7 @@ private theorem inr_interiorToPunctured_notMem_gChart_closedBall
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   rw [hgw] at hweq
   obtain ⟨ζ, hζ, -⟩ := (inl_eq_inr_iff dY'.toBallChart (orientedBallChart Z).toBallChart
     boundaryAttachment.1.toHomeomorph ⟨δ.chart w, hw'⟩ z).mp hweq
@@ -851,7 +851,7 @@ private theorem inr_notMem_fChart_closedBall_of_notMem_chart
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   rw [hfw] at hweq
   have hinj : (⟨dY'.chart w, hw'⟩ : δ.Punctured) = y :=
     inr_injective (orientedBallChart X).toBallChart δ.toBallChart
@@ -867,7 +867,7 @@ private theorem inl_notMem_gChart_closedBall_of_notMem_chart
   intro hmem
   obtain ⟨w, hw, hweq⟩ := hmem
   obtain ⟨hw', hgw⟩ := factorChartInl_spec Y Z dY' δ h2
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   rw [hgw] at hweq
   have hinj : (⟨δ.chart w, hw'⟩ : dY'.Punctured) = q :=
     inl_injective dY'.toBallChart (orientedBallChart Z).toBallChart
@@ -1178,7 +1178,7 @@ private theorem interiorRight_notMem_dY'_closedBall_of_mem_fInterior
   intro hmem
   obtain ⟨w, hw, hwe⟩ := hmem
   obtain ⟨hw', hfw⟩ := factorChartInr_spec X Y δ dY' h1
-    (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hw)
   refine hy ⟨w, hw, ?_⟩
   rw [hfw]
   exact congrArg (inr (orientedBallChart X).toBallChart δ.toBallChart

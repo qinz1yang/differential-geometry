@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwitC_hderivC_of_hdistC_P6M2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem hwitC_hderivC_of_hdistC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -98,10 +99,10 @@ theorem hwitC_hderivC_of_hdistC_P6M2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro φ hφ D T K hD hT hK htr
     filter_upwards [Filter.Eventually.filter_mono hφ.tendsto_atTop
-        (eventually_window_scale_le_P6N hL T D),
+        (eventually_window_scale_le hL T D),
       Filter.Eventually.filter_mono hφ.tendsto_atTop (hwin T hT), hdistC φ hφ D T K hD hT hK htr]
       with n hn hw hd
-    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_P6N (haT n) (hsT n) (has n)
+    exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd
   refine ⟨fun φ hφ D T K hD hT hK htr => ?_, fun φ hφ D T K hD hT hK htr => ?_⟩
   · filter_upwards [key φ hφ D T K hD hT hK htr] with n hn
@@ -109,10 +110,10 @@ theorem hwitC_hderivC_of_hdistC_P6M2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     exact (hn x hx v hvt hTv tr hq.le).1
   · filter_upwards [key φ hφ D T K hD hT hK htr] with n hn
     intro x hx v hvt hTv hvσ hage tr hq
-    exact (Kh n).derivative_footprint_on_window_traces_P6N (y n) hn x hx v hvt hTv tr hage
+    exact (Kh n).derivative_footprint_on_window_traces (y n) hn x hx v hvt hTv tr hage
       (hvσ.trans_le (σ n).2.2) hq
 
-theorem exists_subseq_forall_depthExtendable_of_hdistC_P6M2
+theorem exists_subseq_forall_depthExtendable_of_hdistC
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -235,7 +236,7 @@ theorem exists_subseq_forall_depthExtendable_of_hdistC_P6M2
           metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr₂.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤ C * R n) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
-  obtain ⟨hwC, hdC⟩ := hwitC_hderivC_of_hdistC_P6M2 Hs Tn aSeed ts haT hsT has p seedTrace ys R L
+  obtain ⟨hwC, hdC⟩ := hwitC_hderivC_of_hdistC Hs Tn aSeed ts haT hsT has p seedTrace ys R L
     hR hL hgood hwin hdistC
   exact exists_subseq_forall_depthExtendable_P6L2 Hs ts ys R hR hRlim hsurvive hanchor0 hextend
     hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch hε hεX hεN (Cs := 4) (qs := fun n => 4 * R n)

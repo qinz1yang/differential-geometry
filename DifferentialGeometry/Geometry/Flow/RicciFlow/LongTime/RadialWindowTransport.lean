@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.RadialWindowTransport
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented
   TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen
@@ -26,7 +28,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
-theorem hasRadialCoordinates_restrictCanonicalWindow_C12X
+theorem hasRadialCoordinates_restrictCanonicalWindow
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε')
     (h : S.witness.HasRadialCoordinates) :
@@ -42,34 +44,25 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
-theorem radial_restrictModelWindow_C12X (R : GeometricCutoffRecord H i p)
+theorem radial_restrictModelWindow (R : GeometricCutoffRecord H i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
     (hε : p.modelAccuracy ≤ ε) (h : ∀ b, (R.static b).witness.HasRadialCoordinates)
     (b : (H.event i).RetainedBoundaryIndex) :
     ((R.restrictModelWindow hR hD hDp hm hε).static b).witness.HasRadialCoordinates :=
-  MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_restrictCanonicalWindow_C12X
+  MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_restrictCanonicalWindow
     (R.static b) (hR b) hD hDp hm hε (h b)
 
 end GeometricCutoffRecord
 
-theorem radialWindows_restrictModelWindow_C12X {H : RetainedCoreHistory.{u}}
+theorem radialWindows_restrictModelWindow {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters} {D ε : ℝ} {m : ℕ}
     (R : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hR : ∀ i b, ((R i).static b).hasCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
-    (hε : p.modelAccuracy ≤ ε) (h : RadialWindows_C12X H R) :
-    RadialWindows_C12X H (fun i => (R i).restrictModelWindow (hR i) hD hDp hm hε) :=
-  fun i b => (R i).radial_restrictModelWindow_C12X (hR i) hD hDp hm hε (h i) b
-
-theorem radial_of_record_static_heq_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p p' : CutoffParameters} (R : GeometricCutoffRecord H i p) (R' : GeometricCutoffRecord H i p')
-    (hf : p'.fixed = p.fixed) (hD : p'.modelRadius = p.modelRadius)
-    (hm : p'.modelOrder = p.modelOrder) (hε : p'.modelAccuracy = p.modelAccuracy)
-    (hS : HEq R'.static R.static) (h : ∀ b, (R.static b).witness.HasRadialCoordinates) :
-    ∀ b, (R'.static b).witness.HasRadialCoordinates :=
-  MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
-    rfl rfl rfl rfl HEq.rfl hf hD hm hε R.static R'.static hS h
+    (hε : p.modelAccuracy ≤ ε) (h : RadialWindows H R) :
+    RadialWindows H (fun i => (R i).restrictModelWindow (hR i) hD hDp hm hε) :=
+  fun i b => (R i).radial_restrictModelWindow (hR i) hD hDp hm hε (h i) b
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -93,7 +86,7 @@ private theorem TerminalStaticPresentation.castOpen_radial_C12X
   cases hUV
   exact hS
 
-theorem translate_presented_static_cap_radial_C12X
+theorem translate_presented_static_cap_radial
     {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
@@ -124,7 +117,7 @@ theorem cover_events_C12X {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
     rw [← hji]
     exact htail i
 
-theorem joined_static_radial_C12X
+theorem joined_static_radial
     {H K J : RetainedCoreHistory.{v}} {c : ℝ} (I : RawInitialPrefix H J)
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
     {pH pC q : CutoffParameters}
@@ -139,8 +132,8 @@ theorem joined_static_radial_C12X
       HEq (records (i.castLE I.count_le)).static (old i).static)
     (hTail : ∀ i : Fin K.eventCount, HEq (records (A.eventIndex i)).static
       (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)))
-    (hradOld : RadialWindows_C12X H old) (hradCoarse : RadialWindows_C12X K coarse) :
-    RadialWindows_C12X J records := by
+    (hradOld : RadialWindows H old) (hradCoarse : RadialWindows K coarse) :
+    RadialWindows J records := by
   refine cover_events_C12X A I.count_le
     (Pr := fun j => ∀ b, ((records j).static b).witness.HasRadialCoordinates) ?_ ?_
   · intro i
@@ -162,7 +155,7 @@ theorem joined_static_radial_C12X
       hqC.1 hqC.2.1 hqC.2.2.1 hqC.2.2.2
       (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
       (records (A.eventIndex i)).static (hTail i)
-      (fun b => translate_presented_static_cap_radial_C12X (K.coreEvent i) c
+      (fun b => translate_presented_static_cap_radial (K.coreEvent i) c
         ((coarse i).static b) (hradCoarse i b))
 
 end DifferentialGeometry.RicciFlow.Surgery

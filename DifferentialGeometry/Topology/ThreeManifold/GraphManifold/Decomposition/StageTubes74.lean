@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -26,7 +26,7 @@ theorem isClosedMap_circleBundle74 {A : SmoothStageGeometry74 W E} {D : StageCut
     ⟨(A.circle.restrictProj D.circleBaseOpen).continuous, fun {K} hK => ?_⟩).isClosedMap
   exact (Topology.IsEmbedding.subtypeVal.isCompact_iff).2 (F.proper K hK)
 
-theorem exists_cornerTubeFields_JN74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
+theorem exists_cornerTubeFields {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R} {G : JunctionRimFacts74 A D R}
     (hcl : IsClosedMap R.circle.proj) (e : R.edge.EdgeEnd) (d : CornerDescent74 F G e)
     (k : CornerRank74 F G e) (kd : CornerDescended74 k) :
@@ -80,12 +80,12 @@ theorem exists_cornerTubeFields_JN74 {A : SmoothStageGeometry74 W E} {D : StageC
   · intro x hx
     exact (hside x hx).2.2
 
-def labelledCornerTubes_of_actual_decomposition74 (A : SmoothStageGeometry74 W E)
+def labelledCornerTubes_of_decomposition74 (A : SmoothStageGeometry74 W E)
     (D : StageCutChoice74 A) (H : StageCutGeometry74 A D) :
-    LabelledCornerTubes (junctions_of_actual_decomposition74 A D H) := by
+    LabelledCornerTubes (junctions_of_decomposition74 A D H) := by
   have hcl := isClosedMap_circleBundle74 H.rows.circleFacts
   have ex := fun e : H.rows.edge.EdgeEnd =>
-    exists_cornerTubeFields_JN74 (F := H.faces) (G := H.rims) hcl e (H.corners.descent e)
+    exists_cornerTubeFields (F := H.faces) (G := H.rims) hcl e (H.corners.descent e)
       (H.corners.rank e) (H.corners.descended e)
   choose base chart hmem hsrc hcen htsrc htnear hheight hface hdesc hvert hedge hreg using ex
   exact
@@ -106,4 +106,4 @@ def labelledCornerTubes_of_actual_decomposition74 (A : SmoothStageGeometry74 W E
       edge_side := fun {e} {x} hx => hedge e x hx
       region_side := fun {e} {x} hx => hreg e x hx }
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -22,8 +22,8 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Alternating.Wedge
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 
 set_option autoImplicit false
 

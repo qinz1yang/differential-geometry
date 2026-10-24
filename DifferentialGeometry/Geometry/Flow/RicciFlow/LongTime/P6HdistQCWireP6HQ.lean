@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 
 set_option autoImplicit false
 
@@ -19,13 +20,12 @@ universe u
 
 section Reindex
 
-theorem exists_shift_forall_of_eventually_P6HQ {P : ℕ → Prop} (h : ∀ᶠ n in atTop, P n) :
+theorem exists_shift_forall_of_eventually {P : ℕ → Prop} (h : ∀ᶠ n in atTop, P n) :
     ∃ N : ℕ, ∀ m : ℕ, P (m + N) := by
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 h
   exact ⟨N, fun m => hN (m + N) (Nat.le_add_left N m)⟩
 
-
-theorem strictMono_shiftSub_P6HQ {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
+theorem strictMono_shiftSub {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
     StrictMono (fun m => φ (m + N) - N) := by
   intro a b hab
   have h1 : a + N ≤ φ (a + N) := hφ.id_le (a + N)
@@ -33,7 +33,7 @@ theorem strictMono_shiftSub_P6HQ {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : �
   change φ (a + N) - N < φ (b + N) - N
   omega
 
-theorem map_eq_map_shift_P6HQ {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
+theorem map_eq_map_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
     map φ atTop = map (fun m => m + N) (map (fun m => φ (m + N) - N) atTop) := by
   rw [Filter.map_map]
   have hfun : ((fun m => m + N) ∘ fun m => φ (m + N) - N) = φ ∘ fun m => m + N := by
@@ -43,18 +43,18 @@ theorem map_eq_map_shift_P6HQ {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ)
     omega
   rw [hfun, ← Filter.map_map, Filter.map_add_atTop_eq_nat]
 
-theorem eventually_map_of_shift_P6HQ {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) {P Q : ℕ → Prop}
+theorem eventually_map_of_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) {P Q : ℕ → Prop}
     (h : (∀ᶠ m in map (fun m => φ (m + N) - N) atTop, P (m + N)) →
       ∀ᶠ m in map (fun m => φ (m + N) - N) atTop, Q (m + N))
     (hP : ∀ᶠ n in map φ atTop, P n) : ∀ᶠ n in map φ atTop, Q n := by
-  rw [map_eq_map_shift_P6HQ hφ N] at hP ⊢
+  rw [map_eq_map_shift hφ N] at hP ⊢
   exact Filter.eventually_map.2 (h (Filter.eventually_map.1 hP))
 
 end Reindex
 
 section Main
 
-theorem hdistQC_of_C11G3_eventually_P6HQ :
+theorem hdistQC_of_C11G3_eventually :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -114,16 +114,16 @@ theorem hdistQC_of_C11G3_eventually_P6HQ :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed_C11G3.{u}
+  obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ φ hφ D T Kc hD hT
     hKc htr
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (hjt.and (htj.and (hσt.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hjt.and (htj.and (hσt.and
     (hhalf.and (htime.and (hsmall.and (hclock.and (hpin.and (hcan.and (hacc.and
     (hord.and hrad)))))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
+  refine eventually_map_of_shift hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => j (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
     (fun n => (hN n).2.1) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
@@ -136,9 +136,9 @@ theorem hdistQC_of_C11G3_eventually_P6HQ :
     (fun n => (hN n).2.2.2.2.2.2.2.2.2.1) (fun n => (hN n).2.2.2.2.2.2.2.2.2.2.1)
     (fun n => (hN n).2.2.2.2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
-    (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+    (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-theorem eventually_modelAccuracy_le_P6HQ {p : ℕ → CutoffParameters}
+theorem eventually_modelAccuracy_le {p : ℕ → CutoffParameters}
     (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) {ε₀ : ℝ} (hε₀ : 0 < ε₀) :
     ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ε₀ := by
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε₀)
@@ -150,19 +150,11 @@ theorem eventually_modelAccuracy_le_P6HQ {p : ℕ → CutoffParameters}
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-theorem eventually_modelRadius_gt_P6HQ {p : ℕ → CutoffParameters}
-    (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) :
-    ∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (p n).modelRadius := by
-  obtain ⟨N, hN⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
-  filter_upwards [eventually_ge_atTop N] with n hn
-  have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-  linarith [hrad n]
-
-theorem eventually_two_le_modelOrder_P6HQ {p : ℕ → CutoffParameters}
+theorem eventually_two_le_modelOrder {p : ℕ → CutoffParameters}
     (hord : ∀ n : ℕ, n + 2 ≤ (p n).modelOrder) : ∀ᶠ n in atTop, 2 ≤ (p n).modelOrder :=
   Eventually.of_forall fun n => le_trans (Nat.le_add_left 2 n) (hord n)
 
-theorem sepWK_of_smallAtTn_eventually_P6HQ {K : ℕ → RetainedCoreHistory.{u}}
+theorem sepWK_of_smallAtTn_eventually {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -182,12 +174,12 @@ theorem sepWK_of_smallAtTn_eventually_P6HQ {K : ℕ → RetainedCoreHistory.{u}}
       ∀ (i : Fin (K n).eventCount) (_hij : i.val < (j n).val) (hi : T₀ n ≤ (K n).time i.succ) b,
         s n - T / R n < (K n).time i.succ →
         2 * max (3 / (r n / 100) ^ 2) (C * R n) < ((recordsK n i hi).static b).neck.scale := by
-  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually_P6HQ (hjt.and (htT.and (hhalf.and
+  obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hjt.and (htT.and (hhalf.and
     (htime.and (hRpos.and hsel4)))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   intro T hT C hC
   refine DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 N ?_
-  exact sepWK_of_smallAtTn_P6SN (K := fun n => K (n + N)) (j := fun n => j (n + N))
+  exact sepWK_of_smallAtTn (K := fun n => K (n + N)) (j := fun n => j (n + N))
     (T₀ := fun n => T₀ (n + N)) (p := fun n => p (n + N)) (fun n => recordsK (n + N))
     (s := fun n => s (n + N)) (t := fun n => t (n + N)) (Tn := fun n => Tn (n + N))
     (r := fun n => r (n + N)) (R := fun n => R (n + N)) (ρn := fun n => ρn (n + N))
@@ -195,7 +187,7 @@ theorem sepWK_of_smallAtTn_eventually_P6HQ {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => (hN n).2.2.2.2.1) (hRr.comp hsh) (fun n => (hN n).2.2.2.2.2)
     (hsh.eventually hδ) (fun ε hε => hsh.eventually (hsm ε hε)) T hT C hC
 
-theorem hdistQC_of_C11G3_sepTn_eventually_P6HQ :
+theorem hdistQC_of_C11G3_sepTn_eventually :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -259,13 +251,13 @@ theorem hdistQC_of_C11G3_sepTn_eventually_P6HQ :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hG⟩ := hdistQC_of_C11G3_eventually_P6HQ.{u}
+  obtain ⟨ε₀, hε₀, hG⟩ := hdistQC_of_C11G3_eventually.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad ρn htT hsel4 hδ hsm hT₀
   exact hG K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad
-    (sepWK_of_smallAtTn_eventually_P6HQ recordsK (s := fun n => (σ n : ℝ))
+    (sepWK_of_smallAtTn_eventually recordsK (s := fun n => (σ n : ℝ))
       (Tn := fun n => (Tn n : ℝ)) hjt htT hhalf htime hR hRr hsel4 hδ hsm) hT₀
 
 end Main

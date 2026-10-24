@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterGlue
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-def persistentExterior_CPE2 (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
+def persistentExterior (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
     PersistentCuspExterior L.cores where
   truncation i := L.truncation j i
   start := (slices j).time
@@ -25,29 +26,29 @@ def persistentExterior_CPE2 (L : LateCutFamily F K slices) (j : ℕ) (hj : L.fir
       L.cores.accuracy_pos t ((L.time_late j hj).trans ht)
     exact inv_anti₀ h0 (L.cores.accuracy_antitone (L.time_late j hj) ((L.time_late j hj).trans ht) ht)
 
-theorem region_start_CPE2 (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
-    (persistentExterior_CPE2 L j hj).region (persistentExterior_CPE2 L j hj).start =
-      exteriorRegion_CPE L j hj := by
+theorem region_start (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j) :
+    (persistentExterior L j hj).region (persistentExterior L j hj).start =
+      exteriorRegion L j hj := by
   unfold PersistentCuspExterior.region
   simp only [le_refl, dite_true]
   rfl
 
-def persistentPortMap_CPE2 (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
+def persistentPortMap (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) :
-    C(Torus, ↥((persistentExterior_CPE2 L j hj).region (persistentExterior_CPE2 L j hj).start)) :=
-  (ContinuousMap.mk (Homeomorph.setCongr (region_start_CPE2 L j hj).symm)
-    (Homeomorph.setCongr (region_start_CPE2 L j hj).symm).continuous).comp
-    (extPortMap_CPE L j hj i q)
+    C(Torus, ↥((persistentExterior L j hj).region (persistentExterior L j hj).start)) :=
+  (ContinuousMap.mk (Homeomorph.setCongr (region_start L j hj).symm)
+    (Homeomorph.setCongr (region_start L j hj).symm).continuous).comp
+    (extPortMap L j hj i q)
 
-theorem not_injective_persistentPortMap_CPE2 (L : LateCutFamily F K slices) (j : ℕ)
+theorem not_injective_persistentPortMap (L : LateCutFamily F K slices) (j : ℕ)
     (hj : L.first ≤ j) (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Torus)
-    (h : ¬ Function.Injective (FundamentalGroup.map (extPortMap_CPE L j hj i q) y)) :
-    ¬ Function.Injective (FundamentalGroup.map (persistentPortMap_CPE2 L j hj i q) y) := by
+    (h : ¬ Function.Injective (FundamentalGroup.map (extPortMap L j hj i q) y)) :
+    ¬ Function.Injective (FundamentalGroup.map (persistentPortMap L j hj i q) y) := by
   intro hinj
   apply h
-  exact DifferentialGeometry.Topology.injective_inner_of_composite (extPortMap_CPE L j hj i q) _ y hinj
+  exact DifferentialGeometry.Topology.injective_inner_of_composite (extPortMap L j hj i q) _ y hinj
 
-theorem exists_persistentCuspExterior_compressible_port_CPE2
+theorem exists_persistentCuspExterior_compressible_port
     (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
@@ -62,22 +63,22 @@ theorem exists_persistentCuspExterior_compressible_port_CPE2
     (hports_of :
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
-          (extPortMap_CPE L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
+          (extPortMap L j hj (L.port j hj ⟨C, s'⟩).1 (L.port j hj ⟨C, s'⟩).2) y)) →
       (∀ (s' : Fin (L.decomposition j C).boundary.count) (y : Torus),
         Function.Injective (FundamentalGroup.map
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
             (L.port j hj ⟨C, s'⟩).2) y)) →
       ∀ i, (G.pieceBoundaryTori i).incompressible) :
-    ∃ (E : PersistentCuspExterior L.cores) (hE : E = persistentExterior_CPE2 L j hj)
+    ∃ (E : PersistentCuspExterior L.cores) (hE : E = persistentExterior L j hj)
       (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (y : Torus),
       ∃ φ : C(Torus, ↥(E.region E.start)),
         (∀ z, (φ z : (postStage F.observation E.start).Carrier) =
           L.cores.map i E.start E.after_cores ((E.truncation i).cuspMap q (z, halfZero))) ∧
         ¬ Function.Injective (FundamentalGroup.map φ y) := by
-  obtain ⟨i, q, y, h⟩ := exists_compressible_exterior_port_index_CPE L j hj C s x hcomp hperi
-    (hglue_of_presentation_CPE2 L j hj C G hseam hports_of)
-  refine ⟨persistentExterior_CPE2 L j hj, rfl, i, q, y, persistentPortMap_CPE2 L j hj i q, ?_,
-    not_injective_persistentPortMap_CPE2 L j hj i q y h⟩
+  obtain ⟨i, q, y, h⟩ := exists_compressible_exterior_port_index L j hj C s x hcomp hperi
+    (hglue_of_presentation L j hj C G hseam hports_of)
+  refine ⟨persistentExterior L j hj, rfl, i, q, y, persistentPortMap L j hj i q, ?_,
+    not_injective_persistentPortMap L j hj i q y h⟩
   intro z
   rfl
 

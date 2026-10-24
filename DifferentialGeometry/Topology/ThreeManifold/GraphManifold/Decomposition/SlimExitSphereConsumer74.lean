@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereSlimArcExit74 : SphereArcExit74 sphereZeroDomains sphereCuspCores where
   F := slimMap
@@ -66,7 +66,7 @@ def sphereSlimArcExit74 : SphereArcExit74 sphereZeroDomains sphereCuspCores wher
 def sphereSlimExits74 : Fin 1 → SlimPieceExit74 sphereZeroDomains sphereCuspCores :=
   fun _ => .sphereArc sphereSlimArcExit74
 
-def sphereSlimPiecesOfExits74 : SlimPiecesV2 sphereW sphereZeroDomains sphereCuspCores :=
+def sphereSlimPiecesOfExits74 : SlimPieces sphereW sphereZeroDomains sphereCuspCores :=
   slimPiecesOfExits74 sphereSlimExits74 fun j j' h => absurd (Subsingleton.elim j j') h
 
 theorem sphereSlimPiecesOfExits74_count : sphereSlimPiecesOfExits74.count = 1 :=
@@ -87,4 +87,4 @@ theorem sphereSlimPiecesOfExits74_shared (e : sphereSlimPiecesOfExits74.End)
     sphereSlimPiecesOfExits74.endSet e = neighbourSet F :=
   slimPiecesOfExits74_shared_eq sphereSlimExits74 _ e F hk
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -71,7 +71,7 @@ theorem tendsto_radialDiskEnergyFirstVariation_of_eqOn_exhausting_closedBall
   let T := fun n => Metric.closedBall (0 : ℂ) (a n)
   have hrestrict (n : ℕ) : μ.restrict (T n) = volume.restrict (T n) := by
     rw [Measure.restrict_restrict measurableSet_closedBall,
-      inter_eq_left.mpr (Metric.closedBall_subset_closedBall (ha n))]
+      inter_eq_left.mpr (_root_.Metric.closedBall_subset_closedBall (ha n))]
   have hgerm (n : ℕ) : ∀ᵐ z ∂μ.restrict (T n),
       diskExtension (qn n) =ᶠ[𝓝 z] diskExtension q := by
     rw [hrestrict]

@@ -115,7 +115,7 @@ theorem mem_domTwoC_of_mem_triangle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ �
       rw [← hω, mul_assoc, hF1, mul_one]
     have hnorm : ‖σ.discTwo z‖ = |s| := by
       rw [hω2, norm_mul, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
-        Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
+        _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
     have hw2 := σ.wallSide_two_eq_zero_of_wallTwo hz.1 hw
     have hx : 0 < z.re := by
       rcases (show 0 ≤ z.re from hz.2 0).lt_or_eq with h | h

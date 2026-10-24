@@ -26,10 +26,10 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem gaf06_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {ℓ : ℝ} (hℓ : 1 ≤ ℓ)
+theorem gaf06 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {ℓ : ℝ} (hℓ : 1 ≤ ℓ)
     (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <
@@ -47,25 +47,25 @@ theorem gaf06_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) {ℓ : ℝ} (h�
           (cgpMarkerDomain P.toLocalChartFamily i * ρ (cgpMarkerCentre P.toLocalChartFamily i)) ∧
         ‖cgpCoord P.toLocalChartFamily P.zero (cgpMarkerTag P.toLocalChartFamily P.zero i) p‖ <
           401 / 100 * ℓ :=
-  C.toChain.gaf06_G47 C.c_two_lt hℓ i
+  C.toChain.coordinate_lt_of_ratio_on_segment C.c_two_lt hℓ i
 
-theorem gaf07_circle_interface_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_interface (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball i.1 (200 * ρ i.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2) →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈ W →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        W ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) ∧
+        W ∩ gaf07CircleRatio P.toLocalChartPackets) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        W ∩ gaf07CircleRatio_G47 P.toLocalChartPackets →
+        W ∩ gaf07CircleRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset, p ∈ ball i.1 (200 * ρ i.1) ∧
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 401 / 100 ∧
         P.circle.cutoff i.1 p = 1) ∧
-    IsProperMap ((W ∩ gaf07CircleRatio_G47 P.toLocalChartPackets).restrictPreimage
+    IsProperMap ((W ∩ gaf07CircleRatio P.toLocalChartPackets).restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p))) :=
-  C.toChain.gaf07_circle_interface_G47 C.c_two_lt W
+  C.toChain.circle_interface C.c_two_lt W
 
-theorem gaf07_slim_interface_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem slim_interface (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
@@ -73,24 +73,24 @@ theorem gaf07_slim_interface_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
           7 / 2 * (10 ^ 5 * Δ)) →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ W →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        W ∩ gaf07SlimRatio_G47 P.toLocalChartPackets) ∧
+        W ∩ gaf07SlimRatio P.toLocalChartPackets) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        W ∩ gaf07SlimRatio_G47 P.toLocalChartPackets →
+        W ∩ gaf07SlimRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| <
           401 / 100 * (10 ^ 5 * Δ) ∧
         P.slim.cutoff i.1 p = 1) ∧
-    IsProperMap ((W ∩ gaf07SlimRatio_G47 P.toLocalChartPackets).restrictPreimage
+    IsProperMap ((W ∩ gaf07SlimRatio P.toLocalChartPackets).restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p))) :=
-  C.toChain.gaf07_slim_interface_G47 C.c_two_lt W
+  C.toChain.slim_interface C.c_two_lt W
 
 end Gaf02ChainEJA
 
-theorem gaf06_final_family_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem family {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (p : X) :
     (∀ j : P.circle.finite_centres.toFinset,
       9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -118,17 +118,17 @@ theorem gaf06_final_family_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
       |P.edge.coord j.1 p| < 401 / 100 * Δ :=
   gaf06_final_family_G47 (P := P) C.toChain C.c_two_lt p
 
-theorem gaf07_final_family_interface_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem family_interface {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (W₁ W₃ : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        W₁ ∩ gaf07CircleRatio_G47 P.toLocalChartPackets →
+        W₁ ∩ gaf07CircleRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 5 ∧ P.circle.cutoff i.1 p = 1) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets →
+        W₃ ∩ gaf07SlimRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| < 5 * (10 ^ 5 * Δ) ∧
         P.slim.cutoff i.1 p = 1) ∧
@@ -136,13 +136,13 @@ theorem gaf07_final_family_interface_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ
       p ∈ ball i.1 (200 * ρ i.1) → ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2 →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈ W₁ →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-        W₁ ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) ∧
+        W₁ ∩ gaf07CircleRatio P.toLocalChartPackets) ∧
     ∀ (i : P.toLocalChartFamily.slim.finite_centres.toFinset) p,
       p ∈ ball i.1 (1000000 * Δ * ρ i.1) →
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 / 2 * (10 ^ 5 * Δ) →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ W₃ →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
-        W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets :=
+        W₃ ∩ gaf07SlimRatio P.toLocalChartPackets :=
   gaf07_final_family_interface_G47 (P := P) C.toChain C.c_two_lt W₁ W₃
 
 end DifferentialGeometry.Geometry.Collapse

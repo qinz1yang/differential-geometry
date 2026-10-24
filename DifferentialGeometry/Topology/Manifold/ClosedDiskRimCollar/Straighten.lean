@@ -13,11 +13,11 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 
-local instance closedCellChartsStr_D2S1RIM :
+local instance closedCellChartsStr :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 
-local instance closedCellSmoothStr_D2S1RIM : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
+local instance closedCellSmoothStr : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
 theorem exists_closedCell_isotopy_to_identity_near_boundary_of_fix_boundary

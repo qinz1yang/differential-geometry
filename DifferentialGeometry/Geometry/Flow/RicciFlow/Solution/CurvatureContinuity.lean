@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

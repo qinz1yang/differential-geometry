@@ -72,8 +72,6 @@ theorem continuousAt_det_fderiv {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ
   ContinuousLinearMap.continuous_det.continuousAt.comp
     (hf.fderiv_right (m := 0) (by simp)).continuousAt
 
-
-
 theorem ev_det_pos {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z)
     (h : 0 < (fderiv ℝ f z).det) : ∀ᶠ u in 𝓝 z, 0 < (fderiv ℝ f u).det :=
   _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.ev_lt (continuousAt_det_fderiv hf) h
@@ -221,7 +219,7 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
   have m1 := tauMin_le_one (σ := σ)
   have m2 := tauMin_le_two (σ := σ)
   have e1 : hd σ 0 z = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
-    have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+    have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
     have := mob_mul_mul hu (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
     rw [← mul_assoc, exp_mul_exp_neg, one_mul, mul_comm (exp _)] at this
     change ‖mob σ.vertexOne z‖ = _
@@ -448,7 +446,6 @@ theorem isOpen_validJunctionTwo : IsOpen (validJunctionTwo σ) := by
     _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.ev_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp3,
     ev_det_pos (contDiffAt_bridgeZero h h0) hd] with u a b c d
   exact ⟨a, b, c, d⟩
-
 
 theorem isOpen_pieceApexOne : IsOpen (pieceApexOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_

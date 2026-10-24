@@ -15,21 +15,21 @@ theorem exists_section34_vertex_embeddings
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
-    {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
-    (hframe : Section34CutFrame U 𝒦 𝒦' src srcBd)
-    (ends : Section34EdgeIndex 𝒦 𝒦' →
-      Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hne : ∀ e, (ends e).1 ≠ (ends e).2)
     (hD : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
-    (V K : Section34EdgeIndex 𝒦 𝒦' → Set M)
-    (φ₀ φ₁ : Section34EdgeIndex 𝒦 𝒦' → M ≃ M)
+    (V K : EdgeIndex 𝒦 𝒦' → Set M)
+    (φ₀ φ₁ : EdgeIndex 𝒦 𝒦' → M ≃ M)
     (hV : ∀ e, IsOpen (V e)) (hK : ∀ e, IsClosed (K e)) (hKV : ∀ e, K e ⊆ V e)
     (hdisj : Pairwise (Disjoint on V))
     (hφ₀ : ∀ e, IsPLHomeomorphInto 3 (φ₀ e) (src (.vertexBall (ends e).1)))
     (hφ₁ : ∀ e, IsPLHomeomorphInto 3 (φ₁ e) (src (.vertexBall (ends e).2)))
     (hfix₀ : ∀ e, EqOn (φ₀ e) id (K e)ᶜ) (hfix₁ : ∀ e, EqOn (φ₁ e) id (K e)ᶜ) :
-    ∃ Φ : Section34VertexIndex 𝒦 𝒦' → M ≃ M,
+    ∃ Φ : VertexIndex 𝒦 𝒦' → M ≃ M,
       (∀ w, IsPLHomeomorphInto 3 (Φ w) (src (.vertexBall w))) ∧
       (∀ e, EqOn (Φ (ends e).1) (φ₀ e) (V e) ∧
         EqOn (Φ (ends e).2) (φ₁ e) (V e)) ∧
@@ -40,7 +40,7 @@ theorem exists_section34_vertex_embeddings
       (∀ e w, w ≠ (ends e).1 → w ≠ (ends e).2 → EqOn (Φ w) id (V e)) ∧
       ∀ w, EqOn (Φ w) id (⋃ (e) (_ : w = (ends e).1 ∨ w = (ends e).2), K e)ᶜ := by
   classical
-  have hfin (w : Section34VertexIndex 𝒦 𝒦') :
+  have hfin (w : VertexIndex 𝒦 𝒦') :
       {e | w = (ends e).1 ∨ w = (ends e).2}.Finite := by
     have h₀ := finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).1)
       (fun e => (hD e).subset.trans inter_subset_left) w
@@ -50,9 +50,9 @@ theorem exists_section34_vertex_embeddings
     ext e
     simp only [mem_ofPred_eq, mem_union, eq_comm]
   let s := fun w => (hfin w).toFinset
-  have hs (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') :
+  have hs (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') :
       e ∈ s w ↔ w = (ends e).1 ∨ w = (ends e).2 := (hfin w).mem_toFinset
-  let ψ := fun (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦') =>
+  let ψ := fun (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') =>
     if w = (ends e).1 then φ₀ e else φ₁ e
   have hψ (w) (e) (he : e ∈ s w) : IsPLOn 3 3 (ψ w e) (src (.vertexBall w)) := by
     by_cases hw : w = (ends e).1
@@ -68,7 +68,7 @@ theorem exists_section34_vertex_embeddings
     split_ifs
     · exact hfix₀ e
     · exact hfix₁ e
-  have hconstruct (w : Section34VertexIndex 𝒦 𝒦') :
+  have hconstruct (w : VertexIndex 𝒦 𝒦') :
       ∃ Φ : M ≃ M, IsPLHomeomorphInto 3 Φ (src (.vertexBall w)) ∧
         (∀ e ∈ s w, EqOn Φ (ψ w e) (V e)) ∧
         (∀ e ∈ s w, Φ '' src (.vertexBall w) ∩ V e = ψ w e '' src (.vertexBall w) ∩ V e) ∧

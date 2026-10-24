@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateP6LT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -18,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem inv_two_mul_sq_lt_static_scale_record_P6LT {H : RetainedCoreHistory.{u}}
+theorem inv_two_mul_sq_lt_static_scale_record {H : RetainedCoreHistory.{u}}
     {p : CutoffParameters} {i : Fin H.eventCount} (R : GeometricCutoffRecord H.toHistory i p)
     {δ₀ ρ₀ : ℝ} (hΛδ : p.recenterConstant * δ₀ ≤ 1 / 2) (hδ : p.delta (H.time i.succ) ≤ δ₀)
     (hρ : p.neckRadius (H.time i.succ) ≤ ρ₀) (b : (H.toHistory.event i).RetainedBoundaryIndex) :
@@ -62,14 +63,14 @@ theorem inv_two_mul_sq_lt_static_scale_record_P6LT {H : RetainedCoreHistory.{u}}
   rw [h2]
   linarith
 
-theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
+theorem exists_lateCutoffRecords_of_vanishingRadius {K : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (Q : ℕ → ℝ)
     (hP5L : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
       p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b))
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρq : Tendsto q.neckRadius atTop (𝓝 0)) :
     ∃ (T₀ : ℕ → ℝ) (p : ℕ → CutoffParameters)
       (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -88,7 +89,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
       n + 2 ≤ p.modelOrder ∧
       ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b) := by
+      ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b) := by
     intro n
     have hζ : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
     obtain ⟨T, hT⟩ := hP5L ((n : ℝ) + 1) (1 / ((n : ℝ) + 1)) (n + 2) hζ
@@ -121,7 +122,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
     ((le_max_right _ _).trans (le_max_right _ _)).trans h
   refine ⟨fun n => max (T₁ n) (max (Tδ n) (Tρ n)), p,
     fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_⟩
   · intro n i hi b
     have hδs := hTδ n _ (hle2 n _ hi)
@@ -132,7 +133,7 @@ theorem exists_lateKdata_of_P5L_P6LT {K : ℕ → RetainedCoreHistory.{u}} {q : 
       nlinarith
     have hΛδ : (p n).recenterConstant * (1 / (2 * q.recenterConstant)) ≤ 1 / 2 :=
       le_of_eq (by rw [hprc n]; field_simp)
-    have hlt := inv_two_mul_sq_lt_static_scale_record_P6LT (records n i (hle1 n _ hi))
+    have hlt := inv_two_mul_sq_lt_static_scale_record (records n i (hle1 n _ hi))
       (ρ₀ := 1 / (2 * (((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n)))) hΛδ
       (by rw [hpδ n]; exact hδs.trans (min_le_right _ _)) (by rw [hpρ n]; exact hρs) b
     have heq : (2 * (1 / (2 * (((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n)))) ^ 2)⁻¹ =
@@ -150,7 +151,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_late_supplied_P6LT :
+theorem false_of_selection_eventSlab_late_supplied :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -165,7 +166,7 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
         p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
         m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
           GeometricCutoffRecord (K n).toHistory i p,
-        ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) →
+        ∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       (hδq : Tendsto q.delta atTop (𝓝 0)) → (hρq : Tendsto q.neckRadius atTop (𝓝 0)) →
       (hpinchK0 : ∀ n, (K n).EventSlabsPinched phi) →
       (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) →
@@ -191,7 +192,7 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -248,13 +249,13 @@ theorem false_of_selection_eventSlab_late_supplied_P6LT :
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late_P6LT.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_late.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
   intro Ctime phi hphi K Q q recordsF a₀ ha₀ hHI hP5L hδq hρq hpinchK0 hslabK
   obtain ⟨T₀, p, recordsK, hcanK, hacc, hrad, hord, hscaleK, hδF⟩ :=
-    RetainedCoreHistory.exists_lateKdata_of_P5L_P6LT Q hP5L hδq hρq
+    RetainedCoreHistory.exists_lateCutoffRecords_of_vanishingRadius Q hP5L hδq hρq
   refine ⟨T₀, p, recordsK, ?_⟩
   intro j t hjt htj yG hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT
     seedTrace L hL hgood hwin hdist hbcad hsel

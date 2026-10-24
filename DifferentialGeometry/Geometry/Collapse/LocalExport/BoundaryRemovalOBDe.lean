@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -24,10 +24,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem relInt_slimPiece_of_faces_OBDe {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem relInt_slimPiece_of_faces {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : Continuous f) {Xs A : Set X} (hXs : IsOpen Xs) {Bs K D : Set Y}
     (hmap : ∀ y ∈ Xs, f y ∈ Bs) (hD : Xs ∩ f ⁻¹' D = A ∩ Xs) {x : X} (hx : x ∈ Xs)
     (hxA : x ∈ A)
@@ -37,7 +37,7 @@ theorem relInt_slimPiece_of_faces_OBDe {X Y : Type*} [TopologicalSpace X] [Topol
   obtain ⟨t, hts, hto, hqt⟩ := mem_interior.1 hq
   obtain ⟨U, hU, hUt⟩ := isOpen_induced_iff.1 hto
   have hqU : q.val ∈ U := (congrArg (fun s : Set Bs => q ∈ s) hUt).mpr hqt
-  refine mem_relInt_iff_exists_open_JN74.2
+  refine mem_relInt_iff_exists_open.2
     ⟨hxA, Xs ∩ f ⁻¹' U, hXs.inter (hU.preimage hf),
       ⟨hx, (congrArg (fun z : Y => z ∈ U) hqx).mp hqU⟩, ?_⟩
   intro y hy
@@ -55,39 +55,39 @@ section Removal
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 include C in
-theorem frontier_slim_relInt_OBDe (zc : BoundaryZeroCuspExit74b C.toChain dec) {x : W.Carrier}
+theorem frontier_slim_relInt (zc : BoundaryZeroCuspExit74b C.toChain dec) {x : W.Carrier}
     (hxf : x ∈ frontier C.toChain.M₁_BIFc) (hxs : x ∈ dec.slim.piece) :
     x ∈ relInt C.toChain.M₁_BIFc dec.slim.piece := by
   have hM1c : IsClosed C.toChain.M₁_BIFc :=
-    (C.regionM1_eq_OBD zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isClosed_regionM1 zc.zero zc.cusp
+    (C.regionM1_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM1 zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
   have hfx := dec.slim.faces_subset ⟨x, ⟨hxf, hxX⟩, rfl⟩
-  exact relInt_slimPiece_of_faces_OBDe (f := C.toChain.stageMap 2)
-    (C.contMDiff_stageMap_OBD 2).continuous (dec.bases.isOpen_source 2 (by decide))
+  exact relInt_slimPiece_of_faces (f := C.toChain.stageMap 2)
+    (C.contMDiff_stageMap 2).continuous (dec.bases.isOpen_source 2 (by decide))
     (fun y hy => (dec.bases.image_eq 2) ▸ ⟨y, hy, rfl⟩)
-    (dec.zero.slimSource_inter_preimage_BIF) hxX (hM1c.frontier_subset hxf) hfx
+    (dec.zero.slimSource_inter_preimage) hxX (hM1c.frontier_subset hxf) hfx
 
 include C in
-theorem hKR_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem hKR (geom : BoundaryGeometricExports74b C.toChain dec)
     (P : BoundaryStageGeometry74b zc) :
     ∀ F : NeighbourFace P.stageGeometry.zero P.stageGeometry.cusp,
       neighbourSet F ∩ P.cut.slimSet ⊆
         relInt (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet := by
   intro F x ⟨hxF, hxs⟩
   have hM1 : regionM1 P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.M₁_BIFc :=
-    C.regionM1_eq_OBD zc
-  have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq_OBD P
+    C.regionM1_eq zc
+  have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq P
   refine (congrArg₂ relInt hM1 hS).symm ▸
-    C.frontier_slim_relInt_OBDe zc ?_ (hS ▸ hxs)
+    C.frontier_slim_relInt zc ?_ (hS ▸ hxs)
   rw [geom.frontierM₁]
   rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩
   · obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -102,11 +102,11 @@ theorem hKR_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
     rw [dec.zero.face_eq (σ i), mem_ofPred_eq, ← (hσ i).2]
     exact hb
   · refine Or.inr (mem_iUnion.2 ⟨b, ?_⟩)
-    have hfr : neighbourSet (cuspFrontFace_OBDe zc.zero zc.cusp b) = cuspFront_OBDe zc.cusp b :=
-      neighbourSet_cuspFrontFace_OBDe zc.zero zc.cusp b
+    have hfr : neighbourSet (cuspFrontFace zc.zero zc.cusp b) = cuspFront zc.cusp b :=
+      neighbourSet_cuspFrontFace zc.zero zc.cusp b
     obtain ⟨Fm, hFm⟩ := Fb
     subst hFm
-    have hx' : x ∈ neighbourSet (cuspFrontFace_OBDe zc.zero zc.cusp b) := hxF
+    have hx' : x ∈ neighbourSet (cuspFrontFace zc.zero zc.cusp b) := hxF
     rw [hfr] at hx'
     exact ((zc.cusp_link b).2.1) ▸ hx'
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -17,8 +18,6 @@ theorem contDiffAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
   have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 + conj a * w) z :=
     contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)
   exact (h1.div h2 h).restrict_scalars ℝ
-
-
 
 theorem one_add_real_mul_ne_sph {t : ℝ} {ζ : ℂ} (h : 0 < 1 + t * ζ.re) : (1 : ℂ) + t * ζ ≠ 0 := by
   intro h0
@@ -204,7 +203,7 @@ theorem sphDist_two_eq (z : ℂ) : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) *
 theorem exp_neg_mul_refl_one_sph (z : ℂ) :
     exp (-((σ.θ₃ : ℂ) * I)) * σ.refl 1 z = conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
   rw [refl_one_apply_sph, map_mul, conj_exp_neg_sph, exp_two_mul_eq_sph]
-  have := exp_mul_exp_neg_sph σ.θ₃
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (exp ((σ.θ₃ : ℂ) * I) * conj z) * this
 
 theorem sphCofZero_refl_zero (z : ℂ) : σ.sphCofZero (σ.refl 0 z) = σ.sphCofZero z := by

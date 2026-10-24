@@ -19,14 +19,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {H : Finset Ea → Set M₂}
-  {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
-  {tgtR tgtRBd : Section34SimplexIndex 𝒦 4 → Set M₂}
-  {tgtX tgtXBd : Section34PatchIndex 𝒦 𝒦' → Set M₂}
-  {tgtI tgtIBd : Section34EdgeArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
+  {tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂}
+  {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
+  {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
 theorem IsPLCellOn.interior_eq_empty_of_lt {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {d : ℕ} {S B : Set M} (h : IsPLCellOn d S B)
@@ -35,17 +35,17 @@ theorem IsPLCellOn.interior_eq_empty_of_lt {M : Type*} [TopologicalSpace M]
   rw [← hu.image_interior, IsPLBall.interior_eq_empty_of_lt_finrank ⟨r, hr⟩ (by simpa using hd),
     image_empty]
 
-theorem Section34CutStep.dim_lt {m l : Section34CutLabelOf 𝒦 𝒦'} (h : Section34CutStep m l) :
+theorem CutStep.dim_lt {m l : CutLabelOf 𝒦 𝒦'} (h : CutStep m l) :
     section34Dim m < section34Dim l := by
-  cases m <;> cases l <;> simp_all [Section34CutStep, section34Dim]
+  cases m <;> cases l <;> simp_all [CutStep, section34Dim]
 
-theorem Section34FaceDiskFamily.exists_faceArc_of_mem
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {s : Section34SimplexIndex 𝒦 3} {w : Section34VertexIndex 𝒦 𝒦'} {y : M₂}
+theorem FaceDiskFamily.exists_faceArc_of_mem
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {s : SimplexIndex 𝒦 3} {w : VertexIndex 𝒦 𝒦'} {y : M₂}
     (hys : y ∈ tgtD s) (hyw : y ∈ tgtV w) :
-    ∃ a : Section34ArcIndex 𝒦 𝒦', a.1.1 = s ∧ a.1.2 = w ∧ y ∈ tgtA a := by
+    ∃ a : ArcIndex 𝒦 𝒦', a.1.1 = s ∧ a.1.2 = w ∧ y ∈ tgtA a := by
   obtain ⟨-, -, hDU, -, -, -, hAeq, hDVout, -⟩ := hdisk
-  have hinc : Section34Incident w.1 s.1 := by
+  have hinc : Incident w.1 s.1 := by
     by_contra hn
     have h : y ∈ tgtD s ∩ tgtV w := ⟨hys, hyw⟩
     rw [hDVout s w hn] at h
@@ -57,27 +57,27 @@ theorem Section34FaceDiskFamily.exists_faceArc_of_mem
   rw [← hAeq]
   exact ⟨hyB, hyw⟩
 
-theorem Section34FaceDiskFamily.exists_markedPoint_of_mem
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hEends : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦',
+theorem FaceDiskFamily.exists_markedPoint_of_mem
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hEends : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧ tgtE e = tgtV w ∩ tgtV w')
-    (hEint : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
-    {s : Section34SimplexIndex 𝒦 3} {e : Section34EdgeIndex 𝒦 𝒦'} {y : M₂}
+    (hEint : ∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
+    {s : SimplexIndex 𝒦 3} {e : EdgeIndex 𝒦 𝒦'} {y : M₂}
     (hys : y ∈ tgtD s) (hye : y ∈ tgtE e) :
-    ∃ p : Section34MarkIndex 𝒦 𝒦', p.1.1 = s ∧ p.1.2 = e ∧ y ∈ tgtP p := by
+    ∃ p : MarkIndex 𝒦 𝒦', p.1.1 = s ∧ p.1.2 = e ∧ y ∈ tgtP p := by
   obtain ⟨-, -, hDU, hDBdF, -, -, -, hDVout, -, hPeq, -, -⟩ := hdisk
   obtain ⟨w, w', hew, hEeq⟩ := hEends e
   have hyVV : y ∈ tgtV w ∩ tgtV w' := by
     rw [← hEeq]
     exact hye
-  have hinc : ∀ v : Section34VertexIndex 𝒦 𝒦', y ∈ tgtV v → Section34Incident v.1 s.1 := by
+  have hinc : ∀ v : VertexIndex 𝒦 𝒦', y ∈ tgtV v → Incident v.1 s.1 := by
     intro v hyv
     by_contra hn
     have h : y ∈ tgtD s ∩ tgtV v := ⟨hys, hyv⟩
     rw [hDVout s v hn] at h
     exact h
-  have hes : Section34Incident e.1 s.1 := by
+  have hes : Incident e.1 s.1 := by
     change (e.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     rw [hew]
     exact union_subset (hinc w hyVV.1) (hinc w' hyVV.2)
@@ -92,14 +92,14 @@ theorem Section34FaceDiskFamily.exists_markedPoint_of_mem
   rw [← hPeq]
   exact ⟨hyDB, hyEB⟩
 
-theorem Section34ResidualPlus.exists_patch_of_mem
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.exists_patch_of_mem
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    {t : Section34SimplexIndex 𝒦 4} {w : Section34VertexIndex 𝒦 𝒦'} {y : M₂}
+    {t : SimplexIndex 𝒦 4} {w : VertexIndex 𝒦 𝒦'} {y : M₂}
     (hyt : y ∈ tgtR t) (hyw : y ∈ tgtV w) :
-    ∃ x : Section34PatchIndex 𝒦 𝒦', x.1.1 = t ∧ x.1.2 = w ∧ y ∈ tgtX x := by
+    ∃ x : PatchIndex 𝒦 𝒦', x.1.1 = t ∧ x.1.2 = w ∧ y ∈ tgtX x := by
   obtain ⟨-, -, -, hXeq, hRVout, -⟩ := hres
-  have hinc : Section34Incident w.1 t.1 := by
+  have hinc : Incident w.1 t.1 := by
     by_contra hn
     have h : y ∈ tgtR t ∩ tgtV w := ⟨hyt, hyw⟩
     rw [hRVout t w hn] at h
@@ -108,14 +108,14 @@ theorem Section34ResidualPlus.exists_patch_of_mem
   rw [← hXeq]
   exact ⟨hyt, hyw⟩
 
-theorem Section34ResidualPlus.exists_edgeArc_of_mem
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.exists_edgeArc_of_mem
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    {t : Section34SimplexIndex 𝒦 4} {e : Section34EdgeIndex 𝒦 𝒦'} {y : M₂}
+    {t : SimplexIndex 𝒦 4} {e : EdgeIndex 𝒦 𝒦'} {y : M₂}
     (hyt : y ∈ tgtR t) (hye : y ∈ tgtE e) :
-    ∃ i : Section34EdgeArcIndex 𝒦 𝒦', i.1.1 = t ∧ i.1.2 = e ∧ y ∈ tgtI i := by
+    ∃ i : EdgeArcIndex 𝒦 𝒦', i.1.1 = t ∧ i.1.2 = e ∧ y ∈ tgtI i := by
   obtain ⟨-, -, -, -, -, -, -, -, hIeq, hREout, -⟩ := hres
-  have hinc : Section34Incident e.1 t.1 := by
+  have hinc : Incident e.1 t.1 := by
     by_contra hn
     have h : y ∈ tgtR t ∩ tgtE e := ⟨hyt, hye⟩
     rw [hREout t e hn] at h
@@ -124,24 +124,24 @@ theorem Section34ResidualPlus.exists_edgeArc_of_mem
   rw [← hIeq]
   exact ⟨hyt, hye⟩
 
-theorem Section34ResidualPlus.incident_of_mem_tetraBall_faceDisk
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.incident_of_mem_tetraBall_faceDisk
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    {t : Section34SimplexIndex 𝒦 4} {s : Section34SimplexIndex 𝒦 3} {y : M₂}
-    (hyt : y ∈ tgtR t) (hys : y ∈ tgtD s) : Section34Incident s.1 t.1 := by
+    {t : SimplexIndex 𝒦 4} {s : SimplexIndex 𝒦 3} {y : M₂}
+    (hyt : y ∈ tgtR t) (hys : y ∈ tgtD s) : Incident s.1 t.1 := by
   obtain ⟨-, -, -, -, -, -, hRDout, -⟩ := hres
   by_contra hn
   have h : y ∈ tgtR t ∩ tgtD s := ⟨hyt, hys⟩
   rw [hRDout t s hn] at h
   exact h
 
-theorem Section34ResidualPlus.exists_patch_faceArc_subset
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.exists_patch_faceArc_subset
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hst : ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1)
-    (a : Section34ArcIndex 𝒦 𝒦') :
-    ∃ x : Section34PatchIndex 𝒦 𝒦', x.1.2 = a.1.2 ∧ tgtA a ⊆ tgtXBd x := by
+    (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1)
+    (a : ArcIndex 𝒦 𝒦') :
+    ∃ x : PatchIndex 𝒦 𝒦', x.1.2 = a.1.2 ∧ tgtA a ⊆ tgtXBd x := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, hXBd, -⟩ := hres
   obtain ⟨t, ht⟩ := hst a.1.1
   refine ⟨⟨(t, a.1.2), Subset.trans a.2 (convexHull_min ht (convex_convexHull ℝ _))⟩, rfl, ?_⟩
@@ -149,60 +149,60 @@ theorem Section34ResidualPlus.exists_patch_faceArc_subset
   rw [hXBd]
   exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨rfl, ht⟩, hy⟩)
 
-theorem Section34ResidualPlus.cell_step_subset_of_tiling
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.cell_step_subset_of_tiling
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
     (hVcell : ∀ w, IsPLCellOn 3 (tgtV w) (tgtVBd w))
-    (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e)) (m l : Section34CutLabelOf 𝒦 𝒦')
-    (h : Section34CutStep m l) :
+    (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e)) (m l : CutLabelOf 𝒦 𝒦')
+    (h : CutStep m l) :
     section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m ⊆
       section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l := by
   obtain ⟨-, -, -, -, -, -, hAeq, -, -, hPeq, -, hABd⟩ := hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hIsub, hRBd, hIBd, hXBd, -, -⟩ := hres
-  have hEVB : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦'),
+  have hEVB : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
       w.1 ⊆ e.1 → tgtE e ⊆ tgtVBd w := fun e w hwe y hy => by
     rw [hVtile w]
     exact Or.inl (mem_iUnion₂.mpr ⟨e, hwe, hy⟩)
-  have hXVB : ∀ (x : Section34PatchIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦'),
+  have hXVB : ∀ (x : PatchIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
       x.1.2 = w → tgtX x ⊆ tgtVBd w := fun x w hxw y hy => by
     rw [hVtile w]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, hxw, hy⟩)
-  have hDRB : ∀ (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4),
-      Section34Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t hst y hy => by
+  have hDRB : ∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
+      Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t hst y hy => by
     rw [hRBd t]
     exact Or.inl (mem_iUnion₂.mpr ⟨s, hst, hy⟩)
-  have hXRB : ∀ (x : Section34PatchIndex 𝒦 𝒦') (t : Section34SimplexIndex 𝒦 4),
+  have hXRB : ∀ (x : PatchIndex 𝒦 𝒦') (t : SimplexIndex 𝒦 4),
       x.1.1 = t → tgtX x ⊆ tgtRBd t := fun x t hxt y hy => by
     rw [hRBd t]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, hxt, hy⟩)
-  have hIEB : ∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hIEB : ∀ (i : EdgeArcIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       i.1.2 = e → tgtI i ⊆ tgtEBd e := fun i e hie => by
     rw [← hie]
     exact hIsub i
-  have hADB : ∀ (a : Section34ArcIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
+  have hADB : ∀ (a : ArcIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       a.1.1 = s → tgtA a ⊆ tgtDBd s := fun a s has => by
     rw [← has, ← hAeq a]
     exact inter_subset_left
-  have hAXB : ∀ (a : Section34ArcIndex 𝒦 𝒦') (x : Section34PatchIndex 𝒦 𝒦'),
-      a.1.2 = x.1.2 → Section34Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
+  have hAXB : ∀ (a : ArcIndex 𝒦 𝒦') (x : PatchIndex 𝒦 𝒦'),
+      a.1.2 = x.1.2 → Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
     fun a x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨h₁, h₂⟩, hy⟩)
-  have hIXB : ∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (x : Section34PatchIndex 𝒦 𝒦'),
+  have hIXB : ∀ (i : EdgeArcIndex 𝒦 𝒦') (x : PatchIndex 𝒦 𝒦'),
       i.1.1 = x.1.1 → x.1.2.1 ⊆ i.1.2.1 → tgtI i ⊆ tgtXBd x :=
     fun i x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨h₁, h₂⟩, hy⟩)
-  have hPIB : ∀ (p : Section34MarkIndex 𝒦 𝒦') (i : Section34EdgeArcIndex 𝒦 𝒦'),
-      p.1.2 = i.1.2 → Section34Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
+  have hPIB : ∀ (p : MarkIndex 𝒦 𝒦') (i : EdgeArcIndex 𝒦 𝒦'),
+      p.1.2 = i.1.2 → Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
     fun p i h₁ h₂ y hy => by
       rw [hIBd i]
       exact mem_iUnion₂.mpr ⟨p, ⟨h₁, h₂⟩, hy⟩
-  have hPAB : ∀ (p : Section34MarkIndex 𝒦 𝒦') (a : Section34ArcIndex 𝒦 𝒦'),
+  have hPAB : ∀ (p : MarkIndex 𝒦 𝒦') (a : ArcIndex 𝒦 𝒦'),
       p.1.1 = a.1.1 → a.1.2.1 ⊆ p.1.2.1 → tgtP p ⊆ tgtABd a := by
     intro p a h₁ h₂ y hy
     have hyP : y ∈ tgtDBd p.1.1 ∩ tgtEBd p.1.2 := by
@@ -224,23 +224,23 @@ theorem Section34ResidualPlus.cell_step_subset_of_tiling
   · exact hPAB _ _ h.1 h.2
   · exact hPIB _ _ h.1 h.2
 
-theorem Section34ResidualPlus.cell_boundary_subset_of_tiling
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.cell_boundary_subset_of_tiling
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
-    (hEtile : ∀ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e =
-      ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hEtile : ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e =
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
     (hEV : ∀ e w, ∀ y ∈ tgtE e, y ∈ tgtV w → w.1 ⊆ e.1)
-    (hEends : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦',
+    (hEends : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧ tgtE e = tgtV w ∩ tgtV w')
-    (hEint : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
-    (l : Section34CutLabelOf 𝒦 𝒦') :
+    (hEint : ∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
+    (l : CutLabelOf 𝒦 𝒦') :
     section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l ⊆
-      ⋃ m, ⋃ (_ : Section34CutStep m l),
+      ⋃ m, ⋃ (_ : CutStep m l),
         section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m := by
   obtain ⟨hDcell, -, hDU, -, -, -, hAeq, -, -, -, -, hABd⟩ := id hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hRBd, hIBd, hXBd, -, -⟩ := hres
@@ -305,38 +305,38 @@ theorem Section34ResidualPlus.cell_boundary_subset_of_tiling
     exact mem_iUnion₂.mpr ⟨.markedPoint p, hp, hyp⟩
   | markedPoint p => exact False.elim hy
 
-theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
     (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ tgtV w, y ∈ tgtV w' → ∃ e, y ∈ tgtE e)
     (hEV : ∀ e w, ∀ y ∈ tgtE e, y ∈ tgtV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (tgtE e) (tgtE e'))
-    (hEends : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦',
+    (hEends : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧ tgtE e = tgtV w ∩ tgtV w')
-    (hst : ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1) :
-    (∀ (w : Section34VertexIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+    (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1) :
+    (∀ (w : VertexIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .vertexBall w → tgtV w ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtVBd w ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
-    (∀ (t : Section34SimplexIndex 𝒦 4) (k : Section34CutLabelOf 𝒦 𝒦'),
+    (∀ (t : SimplexIndex 𝒦 4) (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .tetraBall t → tgtR t ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtRBd t ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
-    (∀ (s : Section34SimplexIndex 𝒦 3) (k : Section34CutLabelOf 𝒦 𝒦'),
+    (∀ (s : SimplexIndex 𝒦 3) (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .faceDisk s → tgtD s ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtDBd s ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
-    (∀ (e : Section34EdgeIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+    (∀ (e : EdgeIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .splitDisk e → tgtE e ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtEBd e ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
-    ∀ (x : Section34PatchIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+    ∀ (x : PatchIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .patch x → tgtX x ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtXBd x ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -345,104 +345,104 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
   have hEB : ∀ e, tgtEBd e ⊆ tgtE e := fun e => (hEcell e).boundary_subset
   have hDB : ∀ s, tgtDBd s ⊆ tgtD s := fun s => (hDcell s).boundary_subset
   have hXB : ∀ x, tgtXBd x ⊆ tgtX x := fun x => (hXcell x).boundary_subset
-  have hEU : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w, tgtE e ⊆ tgtV w := fun e => by
+  have hEU : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w, tgtE e ⊆ tgtV w := fun e => by
     obtain ⟨w, w', -, hEeq⟩ := hEends e
     refine ⟨w, ?_⟩
     rw [hEeq]
     exact inter_subset_left
-  have hEVB : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦'),
+  have hEVB : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
       w.1 ⊆ e.1 → tgtE e ⊆ tgtVBd w := fun e w hwe y hy => by
     rw [hVtile w]
     exact Or.inl (mem_iUnion₂.mpr ⟨e, hwe, hy⟩)
-  have hXVB : ∀ x : Section34PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtVBd x.1.2 := fun x y hy => by
+  have hXVB : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtVBd x.1.2 := fun x y hy => by
     rw [hVtile x.1.2]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, rfl, hy⟩)
-  have hXV : ∀ x : Section34PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtV x.1.2 := fun x => by
+  have hXV : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtV x.1.2 := fun x => by
     rw [← hXeq x]
     exact inter_subset_right
-  have hXR : ∀ x : Section34PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtR x.1.1 := fun x => by
+  have hXR : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtR x.1.1 := fun x => by
     rw [← hXeq x]
     exact inter_subset_left
-  have hAV : ∀ a : Section34ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtV a.1.2 := fun a => by
+  have hAV : ∀ a : ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtV a.1.2 := fun a => by
     rw [← hAeq a]
     exact inter_subset_right
-  have hAD : ∀ a : Section34ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtD a.1.1 := fun a => by
+  have hAD : ∀ a : ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtD a.1.1 := fun a => by
     refine Subset.trans ?_ (hDB a.1.1)
     rw [← hAeq a]
     exact inter_subset_left
-  have hIE : ∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtE i.1.2 := fun i => by
+  have hIE : ∀ i : EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtE i.1.2 := fun i => by
     rw [← hIeq i]
     exact inter_subset_right
-  have hPEB : ∀ p : Section34MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtEBd p.1.2 := fun p => by
+  have hPEB : ∀ p : MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtEBd p.1.2 := fun p => by
     rw [← hPeq p]
     exact inter_subset_right
-  have hPE : ∀ p : Section34MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtE p.1.2 :=
+  have hPE : ∀ p : MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtE p.1.2 :=
     fun p => (hPEB p).trans (hEB _)
-  have hAXB : ∀ (a : Section34ArcIndex 𝒦 𝒦') (x : Section34PatchIndex 𝒦 𝒦'),
-      a.1.2 = x.1.2 → Section34Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
+  have hAXB : ∀ (a : ArcIndex 𝒦 𝒦') (x : PatchIndex 𝒦 𝒦'),
+      a.1.2 = x.1.2 → Incident a.1.1.1 x.1.1.1 → tgtA a ⊆ tgtXBd x :=
     fun a x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inl (mem_iUnion₂.mpr ⟨a, ⟨h₁, h₂⟩, hy⟩)
-  have hIXB : ∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (x : Section34PatchIndex 𝒦 𝒦'),
+  have hIXB : ∀ (i : EdgeArcIndex 𝒦 𝒦') (x : PatchIndex 𝒦 𝒦'),
       i.1.1 = x.1.1 → x.1.2.1 ⊆ i.1.2.1 → tgtI i ⊆ tgtXBd x :=
     fun i x h₁ h₂ y hy => by
       rw [hXBd x]
       exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨h₁, h₂⟩, hy⟩)
-  have hDRB : ∀ (s : Section34SimplexIndex 𝒦 3) (t : Section34SimplexIndex 𝒦 4),
-      Section34Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t h y hy => by
+  have hDRB : ∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
+      Incident s.1 t.1 → tgtD s ⊆ tgtRBd t := fun s t h y hy => by
     rw [hRBd t]
     exact Or.inl (mem_iUnion₂.mpr ⟨s, h, hy⟩)
-  have hXRB : ∀ x : Section34PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtRBd x.1.1 := fun x y hy => by
+  have hXRB : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtRBd x.1.1 := fun x y hy => by
     rw [hRBd x.1.1]
     exact Or.inr (mem_iUnion₂.mpr ⟨x, rfl, hy⟩)
-  have hAVB : ∀ a : Section34ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtVBd a.1.2 := fun a => by
+  have hAVB : ∀ a : ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtVBd a.1.2 := fun a => by
     obtain ⟨x, hx₂, hax⟩ := hres.exists_patch_faceArc_subset hst a
     rw [← hx₂]
     exact (hax.trans (hXB x)).trans (hXVB x)
-  have hDVB : ∀ (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦'),
+  have hDVB : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
       ∀ y ∈ tgtD s, y ∈ tgtV w → y ∈ tgtDBd s := by
     intro s w y hys hyw
     rw [← hDU s]
     exact ⟨hys, mem_iUnion.mpr ⟨w, hyw⟩⟩
-  have hDEV : ∀ (s : Section34SimplexIndex 𝒦 3) (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hDEV : ∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtD s, y ∈ tgtE e → y ∈ tgtDBd s := by
     intro s e y hys hye
     obtain ⟨w, hw⟩ := hEU e
     exact hDVB s w y hys (hw hye)
-  have hRRD : ∀ t t' : Section34SimplexIndex 𝒦 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
+  have hRRD : ∀ t t' : SimplexIndex 𝒦 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
       ∃ s, y ∈ tgtD s := fun t t' htt y hy hy' => mem_iUnion.mp (hRR t t' htt ⟨hy, hy'⟩)
-  have hVVB : ∀ w w' : Section34VertexIndex 𝒦 𝒦', w ≠ w' → ∀ y ∈ tgtV w, y ∈ tgtV w' →
+  have hVVB : ∀ w w' : VertexIndex 𝒦 𝒦', w ≠ w' → ∀ y ∈ tgtV w, y ∈ tgtV w' →
       y ∈ tgtVBd w := by
     intro w w' hww y hy hy'
     obtain ⟨e, he⟩ := hVV w w' hww y hy hy'
     exact hEVB e w (hEV e w y he hy) he
-  have hVEB : ∀ (w : Section34VertexIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hVEB : ∀ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtV w, y ∈ tgtE e → y ∈ tgtVBd w :=
     fun w e y hy he => hEVB e w (hEV e w y he hy) he
-  have hRVB : ∀ (t : Section34SimplexIndex 𝒦 4) (w : Section34VertexIndex 𝒦 𝒦'),
+  have hRVB : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
       ∀ y ∈ tgtR t, y ∈ tgtV w → y ∈ tgtRBd t := by
     intro t w y hyt hyw
     obtain ⟨x, hx₁, -, hyx⟩ := hres.exists_patch_of_mem hyt hyw
     rw [← hx₁]
     exact hXRB x hyx
-  have hRDB : ∀ (t : Section34SimplexIndex 𝒦 4) (s : Section34SimplexIndex 𝒦 3),
+  have hRDB : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
       ∀ y ∈ tgtR t, y ∈ tgtD s → y ∈ tgtRBd t :=
     fun t s y hyt hys => hDRB s t (hres.incident_of_mem_tetraBall_faceDisk hyt hys) hys
-  have hREB : ∀ (t : Section34SimplexIndex 𝒦 4) (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hREB : ∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtR t, y ∈ tgtE e → y ∈ tgtRBd t := by
     intro t e y hyt hye
     obtain ⟨w, hw⟩ := hEU e
     exact hRVB t w y hyt (hw hye)
-  have hXD : ∀ (x : Section34PatchIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
+  have hXD : ∀ (x : PatchIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       ∀ y ∈ tgtX x, y ∈ tgtD s → y ∈ tgtXBd x := by
     intro x s y hyx hys
     have hsx := hres.incident_of_mem_tetraBall_faceDisk (hXR x hyx) hys
     obtain ⟨a, ha₁, ha₂, hya⟩ := hdisk.exists_faceArc_of_mem hys (hXV x hyx)
-    have hax : Section34Incident a.1.1.1 x.1.1.1 := by
+    have hax : Incident a.1.1.1 x.1.1.1 := by
       rw [ha₁]
       exact hsx
     exact hAXB a x ha₂ hax hya
-  have hXE : ∀ (x : Section34PatchIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hXE : ∀ (x : PatchIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtX x, y ∈ tgtE e → y ∈ tgtXBd x := by
     intro x e y hyx hye
     obtain ⟨i, hi₁, hi₂, hyi⟩ := hres.exists_edgeArc_of_mem (hXR x hyx) hye
@@ -450,12 +450,12 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
       rw [hi₂]
       exact hEV e x.1.2 y hye (hXV x hyx)
     exact hIXB i x hi₁ hxi hyi
-  have hAE : ∀ (a : Section34ArcIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hAE : ∀ (a : ArcIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtA a, y ∈ tgtE e → y ∈ tgtABd a := by
     intro a e y hya hye
     rw [hABd a]
     exact ⟨hya, mem_iUnion.mpr ⟨e, hye⟩⟩
-  have hEsame : ∀ (e e' : Section34EdgeIndex 𝒦 𝒦') (Z : Set M₂), Z ⊆ tgtEBd e' →
+  have hEsame : ∀ (e e' : EdgeIndex 𝒦 𝒦') (Z : Set M₂), Z ⊆ tgtEBd e' →
       ∀ y ∈ tgtE e, y ∈ Z → y ∈ tgtEBd e := by
     intro e e' Z hZ y hye hyZ
     by_cases hee : e = e'
@@ -464,7 +464,7 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     · exact absurd (hEB e' (hZ hyZ)) (Set.disjoint_left.mp (hEE e e' hee) hye)
   have hswap : ∀ {A B Ab Bb : Set M₂}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
-  have rowV : ∀ (w : Section34VertexIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowV : ∀ (w : VertexIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .vertexBall w → tgtV w ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtVBd w ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -494,7 +494,7 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
       · exact hVVB w a.1.2 (Ne.symm haw) y hyw (hAV a hyk)
     | edgeArc i => exact hVEB w i.1.2 y hyw (hIE i hyk)
     | markedPoint p => exact hVEB w p.1.2 y hyw (hPE p hyk)
-  have rowR : ∀ (t : Section34SimplexIndex 𝒦 4) (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowR : ∀ (t : SimplexIndex 𝒦 4) (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .tetraBall t → tgtR t ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtRBd t ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -512,7 +512,7 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | faceArc a => exact hRVB t a.1.2 y hyt (hAV a hyk)
     | edgeArc i => exact hREB t i.1.2 y hyt (hIE i hyk)
     | markedPoint p => exact hREB t p.1.2 y hyt (hPE p hyk)
-  have rowD : ∀ (s : Section34SimplexIndex 𝒦 3) (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowD : ∀ (s : SimplexIndex 𝒦 3) (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .faceDisk s → tgtD s ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtDBd s ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -528,7 +528,7 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | faceArc a => exact fun y hy => Or.inl (hDVB s a.1.2 y hy.1 (hAV a hy.2))
     | edgeArc i => exact fun y hy => Or.inl (hDEV s i.1.2 y hy.1 (hIE i hy.2))
     | markedPoint p => exact fun y hy => Or.inl (hDEV s p.1.2 y hy.1 (hPE p hy.2))
-  have rowE : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowE : ∀ (e : EdgeIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .splitDisk e → tgtE e ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtEBd e ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -549,7 +549,7 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | faceArc a => exact fun y hy => Or.inr (hAE a e y hy.2 hy.1)
     | edgeArc i => exact fun y hy => Or.inl (hEsame e i.1.2 _ (hIsub i) y hy.1 hy.2)
     | markedPoint p => exact fun y hy => Or.inl (hEsame e p.1.2 _ (hPEB p) y hy.1 hy.2)
-  have rowX : ∀ (x : Section34PatchIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowX : ∀ (x : PatchIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .patch x → tgtX x ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtXBd x ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -576,24 +576,24 @@ theorem Section34ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | markedPoint p => exact fun y hy => Or.inl (hXE x p.1.2 y hy.1 (hPE p hy.2))
   exact ⟨rowV, rowR, rowD, rowE, rowX⟩
 
-theorem Section34ResidualPlus.cell_inter_subset_of_tiling
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.cell_inter_subset_of_tiling
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
     (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ tgtV w, y ∈ tgtV w' → ∃ e, y ∈ tgtE e)
     (hEV : ∀ e w, ∀ y ∈ tgtE e, y ∈ tgtV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (tgtE e) (tgtE e'))
-    (hEends : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦',
+    (hEends : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧ tgtE e = tgtV w ∩ tgtV w')
-    (hEint : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
-    (hst : ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1)
-    (k k' : Section34CutLabelOf 𝒦 𝒦') (hkk : k ≠ k') :
+    (hEint : ∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
+    (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1)
+    (k k' : CutLabelOf 𝒦 𝒦') (hkk : k ≠ k') :
     section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ∩
         section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k' ⊆
       section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) k ∪
@@ -604,51 +604,51 @@ theorem Section34ResidualPlus.cell_inter_subset_of_tiling
   obtain ⟨-, -, -, -, -, -, -, hRR, hIeq, -, -, -, hIBd, -, -, -⟩ := id hres
   have hEB : ∀ e, tgtEBd e ⊆ tgtE e := fun e => (hEcell e).boundary_subset
   have hDB : ∀ s, tgtDBd s ⊆ tgtD s := fun s => (hDcell s).boundary_subset
-  have hAV : ∀ a : Section34ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtV a.1.2 := fun a => by
+  have hAV : ∀ a : ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtV a.1.2 := fun a => by
     rw [← hAeq a]
     exact inter_subset_right
-  have hAD : ∀ a : Section34ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtD a.1.1 := fun a => by
+  have hAD : ∀ a : ArcIndex 𝒦 𝒦', tgtA a ⊆ tgtD a.1.1 := fun a => by
     refine Subset.trans ?_ (hDB a.1.1)
     rw [← hAeq a]
     exact inter_subset_left
-  have hIE : ∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtE i.1.2 := fun i => by
+  have hIE : ∀ i : EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtE i.1.2 := fun i => by
     rw [← hIeq i]
     exact inter_subset_right
-  have hIR : ∀ i : Section34EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtR i.1.1 := fun i => by
+  have hIR : ∀ i : EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtR i.1.1 := fun i => by
     rw [← hIeq i]
     exact inter_subset_left
-  have hPE : ∀ p : Section34MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtE p.1.2 := fun p => by
+  have hPE : ∀ p : MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtE p.1.2 := fun p => by
     refine Subset.trans ?_ (hEB p.1.2)
     rw [← hPeq p]
     exact inter_subset_right
-  have hPD : ∀ p : Section34MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtD p.1.1 := fun p => by
+  have hPD : ∀ p : MarkIndex 𝒦 𝒦', tgtP p ⊆ tgtD p.1.1 := fun p => by
     refine Subset.trans ?_ (hDB p.1.1)
     rw [← hPeq p]
     exact inter_subset_left
-  have hPIB : ∀ (p : Section34MarkIndex 𝒦 𝒦') (i : Section34EdgeArcIndex 𝒦 𝒦'),
-      p.1.2 = i.1.2 → Section34Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
+  have hPIB : ∀ (p : MarkIndex 𝒦 𝒦') (i : EdgeArcIndex 𝒦 𝒦'),
+      p.1.2 = i.1.2 → Incident p.1.1.1 i.1.1.1 → tgtP p ⊆ tgtIBd i :=
     fun p i h₁ h₂ y hy => by
       rw [hIBd i]
       exact mem_iUnion₂.mpr ⟨p, ⟨h₁, h₂⟩, hy⟩
-  have hRRD : ∀ t t' : Section34SimplexIndex 𝒦 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
+  have hRRD : ∀ t t' : SimplexIndex 𝒦 4, t ≠ t' → ∀ y ∈ tgtR t, y ∈ tgtR t' →
       ∃ s, y ∈ tgtD s := fun t t' htt y hy hy' => mem_iUnion.mp (hRR t t' htt ⟨hy, hy'⟩)
-  have hAE : ∀ (a : Section34ArcIndex 𝒦 𝒦') (e : Section34EdgeIndex 𝒦 𝒦'),
+  have hAE : ∀ (a : ArcIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
       ∀ y ∈ tgtA a, y ∈ tgtE e → y ∈ tgtABd a := by
     intro a e y hya hye
     rw [hABd a]
     exact ⟨hya, mem_iUnion.mpr ⟨e, hye⟩⟩
-  have hID : ∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
+  have hID : ∀ (i : EdgeArcIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       ∀ y ∈ tgtI i, y ∈ tgtD s → y ∈ tgtIBd i := by
     intro i s y hyi hys
     have hsi := hres.incident_of_mem_tetraBall_faceDisk (hIR i hyi) hys
     obtain ⟨p, hp₁, hp₂, hyp⟩ := hdisk.exists_markedPoint_of_mem hEends hEint hys (hIE i hyi)
-    have hpi : Section34Incident p.1.1.1 i.1.1.1 := by
+    have hpi : Incident p.1.1.1 i.1.1.1 := by
       rw [hp₁]
       exact hsi
     exact hPIB p i hp₂ hpi hyp
   have hswap : ∀ {A B Ab Bb : Set M₂}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
-  have rowA : ∀ (a : Section34ArcIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowA : ∀ (a : ArcIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .faceArc a → tgtA a ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtABd a ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -672,7 +672,7 @@ theorem Section34ResidualPlus.cell_inter_subset_of_tiling
       · exact absurd (hAD a' hy.2) (Set.disjoint_left.mp (hDD a.1.1 a'.1.1 h₁) (hAD a hy.1))
     | edgeArc i => exact fun y hy => Or.inl (hAE a i.1.2 y hy.1 (hIE i hy.2))
     | markedPoint p => exact fun y hy => Or.inl (hAE a p.1.2 y hy.1 (hPE p hy.2))
-  have rowI : ∀ (i : Section34EdgeArcIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowI : ∀ (i : EdgeArcIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .edgeArc i → tgtI i ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         tgtIBd i ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -696,7 +696,7 @@ theorem Section34ResidualPlus.cell_inter_subset_of_tiling
         exact hID i s y hy.1 hys
       · exact absurd (hIE i' hy.2) (Set.disjoint_left.mp (hEE i.1.2 i'.1.2 h₂) (hIE i hy.1))
     | markedPoint p => exact fun y hy => Or.inl (hID i p.1.1 y hy.1 (hPD p hy.2))
-  have rowP : ∀ (p : Section34MarkIndex 𝒦 𝒦') (k : Section34CutLabelOf 𝒦 𝒦'),
+  have rowP : ∀ (p : MarkIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
       k ≠ .markedPoint p → tgtP p ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
         ∅ ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
@@ -728,35 +728,35 @@ theorem Section34ResidualPlus.cell_inter_subset_of_tiling
   | edgeArc i => exact rowI i k' (Ne.symm hkk)
   | markedPoint p => exact rowP p k' (Ne.symm hkk)
 
-theorem Section34ResidualPlus.cell_recognition_of_tiling
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+theorem ResidualPlus.cell_recognition_of_tiling
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
-    (hEtile : ∀ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e =
-      ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hEtile : ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e =
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
     (hVcell : ∀ w, IsPLCellOn 3 (tgtV w) (tgtVBd w))
     (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e))
     (hVV : ∀ w w', w ≠ w' → ∀ y ∈ tgtV w, y ∈ tgtV w' → ∃ e, y ∈ tgtE e)
     (hEV : ∀ e w, ∀ y ∈ tgtE e, y ∈ tgtV w → w.1 ⊆ e.1)
     (hEE : ∀ e e', e ≠ e' → Disjoint (tgtE e) (tgtE e'))
-    (hEends : ∀ e : Section34EdgeIndex 𝒦 𝒦', ∃ w w' : Section34VertexIndex 𝒦 𝒦',
+    (hEends : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧ tgtE e = tgtV w ∩ tgtV w')
-    (hEint : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3),
-      Section34Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
-    (hst : ∀ s : Section34SimplexIndex 𝒦 3, ∃ t : Section34SimplexIndex 𝒦 4,
-      Section34Incident s.1 t.1)
-    {F : Section34CutLabelOf 𝒦 𝒦' → Set (Section34CutLabelOf 𝒦 𝒦')}
-    (hF : ∀ l m, m ∈ F l ↔ Section34CutLe m l) :
+    (hEint : ∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
+    (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+      Incident s.1 t.1)
+    {F : CutLabelOf 𝒦 𝒦' → Set (CutLabelOf 𝒦 𝒦')}
+    (hF : ∀ l m, m ∈ F l ↔ CutLe m l) :
     (∀ l, section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l =
       ⋃ m ∈ F l \ {l}, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m) ∧
     ∀ l m, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP l ∩
         section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m =
       ⋃ k ∈ F l ∩ F m, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k := by
-  refine boundary_eq_and_inter_eq_of_step (step := Section34CutStep) hF
-    (fun m l h => Section34CutStep.dim_lt h)
+  refine boundary_eq_and_inter_eq_of_step (step := CutStep) hF
+    (fun m l h => CutStep.dim_lt h)
     (hres.cell_step_subset_of_tiling hdisk hVtile hVcell hEcell)
     (hres.cell_boundary_subset_of_tiling hdisk hVtile hEtile hEV hEends hEint) (fun l => ?_)
     (hres.cell_inter_subset_of_tiling hdisk hVtile hEcell hVV hEV hEE hEends hEint hst)
@@ -781,33 +781,33 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
   {H : Finset Ea → Set M₂}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {tgtV tgtVBd : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {tgtE tgtEBd : Section34EdgeIndex 𝒦 𝒦' → Set M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
-  {tgtR tgtRBd : Section34SimplexIndex 𝒦 4 → Set M₂}
-  {tgtX tgtXBd : Section34PatchIndex 𝒦 𝒦' → Set M₂}
-  {tgtI tgtIBd : Section34EdgeArcIndex 𝒦 𝒦' → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂}
+  {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
+  {tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂}
+  {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
+  {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem section34TargetRecognition_of_tiling
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd)
-    (hdisk : Section34FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
+    (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
       tgtP)
-    (hres : Section34ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
+    (hres : ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX
       tgtXBd tgtI tgtIBd)
-    (hVtile : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w ⊆
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
-    (hEtile : ∀ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e ⊆
-      ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
-    (hface : ∀ l m : Section34CutLabelOf 𝒦 𝒦', src m ⊆ src l ↔ Section34CutLe m l)
-    (tc tcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₂)
+    (hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w ⊆
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x)
+    (hEtile : ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e ⊆
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
+    (hface : ∀ l m : CutLabelOf 𝒦 𝒦', src m ⊆ src l ↔ CutLe m l)
+    (tc tcBd : CutLabelOf 𝒦 𝒦' → Set M₂)
     (htc : tc = section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP)
     (htcBd : tcBd = section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
       fun _ => ∅) :
@@ -830,7 +830,7 @@ theorem section34TargetRecognition_of_tiling
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, hst⟩ :=
     id hcut
   obtain ⟨hRcell, hXcell, -, hXeq, -, -, -, -, -, -, hIsub, -⟩ := id hres
-  have hEVB : ∀ (e : Section34EdgeIndex 𝒦 𝒦') (w : Section34VertexIndex 𝒦 𝒦'), w.1 ⊆ e.1 →
+  have hEVB : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'), w.1 ⊆ e.1 →
       section34SplitDiskImage src f₁ e ⊆ tgtVBd w := by
     intro e w hwe
     obtain ⟨a, b, -, hab, hsrc⟩ := hends e
@@ -839,7 +839,7 @@ theorem section34TargetRecognition_of_tiling
     rcases eq_or_eq_of_section34VertexIndex_subset e hab hwe with rfl | rfl
     · exact inter_subset_left
     · exact inter_subset_right
-  have hXVB : ∀ x : Section34PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtVBd x.1.2 := by
+  have hXVB : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtVBd x.1.2 := by
     intro x y hy
     have hy' : y ∈ tgtR x.1.1 ∩ section34VertexBallImage src f₁ x.1.2 := by
       rw [hXeq x]
@@ -856,15 +856,15 @@ theorem section34TargetRecognition_of_tiling
     have hz := hsub ⟨hzV, hzR⟩
     rw [(hXcell x).interior_eq_empty_of_lt (by norm_num)] at hz
     exact hz
-  have hVtile' : ∀ w : Section34VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : Section34EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), section34SplitDiskImage src f₁ e) ∪
-        ⋃ (x : Section34PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x := by
+  have hVtile' : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), section34SplitDiskImage src f₁ e) ∪
+        ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x := by
     refine fun w => Subset.antisymm (hVtile w) (union_subset
       (iUnion₂_subset fun e hwe => hEVB e w hwe) (iUnion₂_subset fun x hxw => ?_))
     rw [← hxw]
     exact hXVB x
-  have hEtile' : ∀ e : Section34EdgeIndex 𝒦 𝒦', tgtEBd e =
-      ⋃ (i : Section34EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i := by
+  have hEtile' : ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e =
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i := by
     refine fun e => Subset.antisymm (hEtile e) (iUnion₂_subset fun i hie => ?_)
     rw [← hie]
     exact hIsub i
@@ -877,10 +877,10 @@ theorem section34TargetRecognition_of_tiling
     exact ⟨w, w', hew, heq⟩
   · obtain ⟨t, hst'⟩ := hst s
     obtain ⟨c, hc, hHc⟩ := hchart t.1 t.2.1
-    have hVc : ∀ w : Section34VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
+    have hVc : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
         section34VertexBallImage src f₁ w ⊆ c.source := by
       intro w hwe x hx
-      have hwt : Section34Incident w.1 t.1 := Subset.trans (Finset.coe_subset.mpr hwe)
+      have hwt : Incident w.1 t.1 := Subset.trans (Finset.coe_subset.mpr hwe)
         (Subset.trans hes (convexHull_min hst' (convex_convexHull ℝ _)))
       exact hHc (interior_subset (hext1 t (Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hx⟩))))
     rw [hEBd e]

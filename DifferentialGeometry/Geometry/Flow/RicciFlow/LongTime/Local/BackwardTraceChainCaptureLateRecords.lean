@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceScalarControlTimeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -31,7 +33,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-theorem phiAlmostNonnegative_mono_P6N {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem phiAlmostNonnegative_mono {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D} {W W' : Set ℝ} {phi : ℝ → ℝ}
     (h : Perelman.PhiAlmostNonnegative S W phi) (hW : W' ⊆ W) :
     Perelman.PhiAlmostNonnegative S W' phi :=
@@ -51,7 +53,7 @@ private theorem lt_time_succ_of_activeStage_eq_late_P6N (t : Icc (0 : ℝ) H.toH
   rw [he] at h
   exact h
 
-theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N {phi : ℝ → ℝ} {a : ℝ}
+theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window {phi : ℝ → ℝ} {a : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
@@ -89,7 +91,7 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N {phi : ℝ → ℝ} {
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
-theorem exists_window_point_of_edist_le_record_P6N {p : CutoffParameters} {j : Fin H.eventCount}
+theorem exists_window_point_of_edist_le_record {p : CutoffParameters} {j : Fin H.eventCount}
     (R : GeometricCutoffRecord H.toHistory j p)
     (hcan : ∀ b, (R.static b).hasCanonicalWindow)
     (hacc : p.modelAccuracy ≤ 1 / 2)
@@ -241,9 +243,9 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_late_P6N
     have := hphi.pos 0
     have := hphi.pos 1
     positivity
-  have hscal := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N hut A
+  have hscal := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window hut A
     hslabs hcurrent hfinal (by linarith) hqcan hscalar htime v huv hvt
-  have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched_window_P6N hphi hpinch v huv
+  have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched_window hphi hpinch v huv
     (fun h => hlast (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)))
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
@@ -413,9 +415,9 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
               (H.toHistory.activeStage_mono hvt))) ≤
           (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := fun q hq Aq v huv hvt =>
     RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final_late_P6N H hphi
-      hu't (fun j => phiAlmostNonnegative_mono_P6N (hpinch j)
+      hu't (fun j => phiAlmostNonnegative_mono (hpinch j)
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr huu')))
-      (fun hl => (hlast hl).imp fun _ hp => phiAlmostNonnegative_mono_P6N hp
+      (fun hl => (hlast hl).imp fun _ hp => phiAlmostNonnegative_mono hp
         (inter_subset_inter_right _ (Ici_subset_Ici.mpr huu')))
       (Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't))
       (fun i hf hl w hw huw => hslabs i _ _ hf hl q (hSU q hq)
@@ -428,7 +430,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
   obtain ⟨-, -, -, -, -, -, -, hcap⟩ := hcan j hT b
   obtain ⟨xz, hxzn, hxz⟩ := hcap zc
   have hsM : ((records j hT).static b).neck.scale ≤ 4 * M := by
-    have hb := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window_P6N hu't
+    have hb := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window hu't
       (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't))
       (fun i hf hl w hw huw => hslabs i _ _ hf hl zs (hSU zs hzs)
         (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) w hw
@@ -557,7 +559,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
     rw [hxz, ← hzc, ← hΦz, riemannianEDistOf_comm]
     rw [hexp] at hz''
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     refine hz''.le.trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_left hmono (Real.exp_pos _).le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
@@ -570,13 +572,13 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hsum0
     exact mul_le_mul_of_nonneg_left (sub_le_sub_left huu' (t : ℝ))
       (mul_nonneg (by norm_num) hΛ0)
-  obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le_record_P6N H
+  obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le_record H
     (records j hT) (hcan j hT) hacc b hsM hDstar hDmodel xz hxzn _
     (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hT, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-theorem capWindowPoint_of_chain_point_without_trace_late_P6N {p : CutoffParameters}
+theorem capWindowPoint_of_chain_point_without_trace_late {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow)
@@ -653,7 +655,7 @@ theorem capWindowPoint_of_chain_point_without_trace_late_P6N {p : CutoffParamete
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j hT).static b).neck.scale_pos]
   linarith
 
-theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late_P6N
+theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late
     {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)

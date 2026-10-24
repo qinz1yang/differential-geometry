@@ -159,7 +159,7 @@ theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
         a hr (hball k)).inv ((c k).hom (Phi k z)), xi k (B z) i) ∈
         Metric.ball (0 : E × E) eps := by
   have hPhiV : MapsTo PhiInf K (Metric.ball 0 (rho / 2)) :=
-    hmap.mono_right (Metric.ball_subset_ball hs.le)
+    hmap.mono_right (_root_.Metric.ball_subset_ball hs.le)
   have hBc : ContinuousOn B K := (hJc.comp hPhiInf hPhiV).congr hB.symm
   have hX := (IntrinsicBallChart.tendstoUniformlyOn_recenter_inv_comp
     g hEnorm p q hrho hs c d hnear hJ hJc hPhi hK hKU hPhiInf hmap a hr hball).congr_right

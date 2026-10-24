@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Pinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
 
 set_option autoImplicit false
 
@@ -17,31 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slice_pinching_input_CX12
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
-      ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop_S8 s →
-        ∀ x, curvatureOperatorLowerBoundAt (s.history.stageMetric (s.history.activeStage v) v) x
-          (metricAlgebraicCurvatureTensorAt (s.history.stageMetric (s.history.activeStage v) v) x)
-          (Phi (metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x)) := by
-  obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
-      Hp.pinchingShift_pos
-  refine ⟨Phi, hPhi, fun s v _ x => ?_⟩
-  let gm := s.history.stageMetric (s.history.activeStage v) v
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
-  have hreg := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm
-    (Hp.pinchingShift + v) x).mp (DifferentialGeometry.RicciFlow.LongTime.slice_history_fixedHI_CX12 Hp s v x)
-  have hb := hbound (Hp.pinchingShift + v) (le_add_of_nonneg_right v.2.1) _ _ hreg
-  have hp := hPhi.pos (metricScalarAt gm x)
-  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin gm x basis horth] at hb
-  exact (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le gm basis horth).mpr (by linarith)
-
-theorem traced_family_mono_CX12 {H : ObservedHistory.{u}}
+theorem traced_family_mono {H : ObservedHistory.{u}}
     {a b top : Icc (0 : ℝ) H.horizon} {hat : a ≤ top}
     {x : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
@@ -59,7 +38,7 @@ theorem traced_family_mono_CX12 {H : ObservedHistory.{u}}
   intro v hbv hvt
   exact (hfamily v (hab.trans hbv) hvt).mono hρ' hρ hτ' hτ hK hKK'
 
-theorem traced_region_center_trace_CX12 {H : ObservedHistory.{u}}
+theorem traced_region_center_trace {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {ρ τ K : ℝ}
     (h : H.isTracedRegion t p ρ τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -67,7 +46,7 @@ theorem traced_region_center_trace_CX12 {H : ObservedHistory.{u}}
         (H.activeStage_mono hat) p),
       (a : ℝ) = t - τ ∧ X.isRmBoundedBy (hat := hat) K := by
   obtain ⟨hρ, _, a, hat, ha, htrace⟩ := h
-  obtain ⟨X, hX⟩ := htrace p (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ p hρ)
+  obtain ⟨X, hX⟩ := htrace p (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ p hρ)
   exact ⟨a, hat, X, ha, hX⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

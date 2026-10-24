@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
 import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 

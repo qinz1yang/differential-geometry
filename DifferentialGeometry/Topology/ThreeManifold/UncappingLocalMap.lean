@@ -55,7 +55,7 @@ theorem coreInclusion_mem_uncappingInterior (x : T.core) : C.coreInclusion x ∈
   intro h
   obtain ⟨b,y,hy,heq⟩ := mem_iUnion.mp h
   exact Set.disjoint_left.mp (C.disjoint_capBallChart_closedBall_core b)
-    ⟨y,closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hy,heq⟩ ⟨x,rfl⟩
+    ⟨y,_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hy,heq⟩ ⟨x,rfl⟩
 
 theorem uncappingInteriorMap_core (H : C.UncappingQuotient ≃ₜ M.Carrier)
     (hcore : ∀ x : T.core, H (Quot.mk C.innerCapRelation

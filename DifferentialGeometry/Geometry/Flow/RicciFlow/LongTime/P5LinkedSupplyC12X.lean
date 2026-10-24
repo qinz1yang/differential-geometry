@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -150,7 +150,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarrierFrontierWeb
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
@@ -158,6 +158,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -171,7 +173,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem lateLinkedRecordsSupply_of_astra_C12X {pBase : CutoffParameters}
+theorem lateLinkedRecordsSupply_of_astra {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
@@ -211,8 +213,8 @@ theorem lateLinkedRecordsSupply_of_astra_C12X {pBase : CutoffParameters}
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder)
     (hlink : ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b)) :
-    LateLinkedRecordsSupply_C11E F q := by
+      linkedCanonicalWindow (((W k).fineRecords i).static b)) :
+    LateLinkedRecordsSupply F q := by
   intro D ζ m hζ
   obtain ⟨k₁, hk₁⟩ := hlink
   have hD'pos : 0 < max D (StandardCap.transitionEnd + 1) :=
@@ -227,7 +229,7 @@ theorem lateLinkedRecordsSupply_of_astra_C12X {pBase : CutoffParameters}
       (3 : ℝ) ^ max k₀ k₁ ≤ (F.tower.history n).time j.succ →
       ∃ R' : GeometricCutoffRecord (F.tower.history n).toHistory j
           (q.withModelWindow (max D (StandardCap.transitionEnd + 1)) m ζ hD'pos hζ),
-        ∀ b, linkedCanonicalWindow_C11E (R'.static b) := by
+        ∀ b, linkedCanonicalWindow (R'.static b) := by
     intro j hj
     obtain ⟨mb, ib, hidx, htime, hle, hsame, hraw⟩ := hblock n j
     have hmb : max k₀ k₁ ≤ mb :=
@@ -239,7 +241,7 @@ theorem lateLinkedRecordsSupply_of_astra_C12X {pBase : CutoffParameters}
     obtain ⟨j', hj', hδ, ho, hN⟩ := hmi mb ib n hs
     obtain rfl : j' = j := Fin.ext (hj'.trans hidx.symm)
     obtain ⟨hR, hA, hO⟩ := hk₀ mb (le_of_max_le_left hmb)
-    exact exists_rewindowed_linked_record_C12X (records n j') ((W mb).fineRecords ib) hsame hδ ho
+    exact exists_rewindowed_linked_record (records n j') ((W mb).fineRecords ib) hsame hδ ho
       hN ((W mb).fine_fixed.trans hfixed.symm) ((W mb).fine_recenter.trans hrc.symm) hraw
       (hk₁ mb (le_of_max_le_right hmb) ib) hD'pos hcap hR hO hA
   choose R' hR' using hev
@@ -250,7 +252,7 @@ section Outer
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.Surgery
 open scoped _root_.Manifold ContDiff
 
-theorem lateLinkedRecordsSupply_of_outer_C12X {pBase : CutoffParameters}
+theorem lateLinkedRecordsSupply_of_outer {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
@@ -358,9 +360,9 @@ theorem lateLinkedRecordsSupply_of_outer_C12X {pBase : CutoffParameters}
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder)
     (hlink : ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
-      linkedCanonicalWindow_C11E (((W k).fineRecords i).static b)) :
-    LateLinkedRecordsSupply_C11E F q := by
-  refine lateLinkedRecordsSupply_of_astra_C12X S W F q records hfixed hrc ?_ ?_ hcof hlink
+      linkedCanonicalWindow (((W k).fineRecords i).static b)) :
+    LateLinkedRecordsSupply F q := by
+  refine lateLinkedRecordsSupply_of_astra S W F q records hfixed hrc ?_ ?_ hcof hlink
   · intro m i n hs
     obtain ⟨-, -, -, -, -, h⟩ := hmiOuter m i
     obtain ⟨j, hj, -, -, hδ, ho, hN, -⟩ := h n hs

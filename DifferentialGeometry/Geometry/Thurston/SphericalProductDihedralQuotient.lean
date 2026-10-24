@@ -167,13 +167,4 @@ theorem sphericalProductStandardConnectedSum_of_universalCover_of_projectiveSum
   sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU
     (dihedralCylinderQuotientIsProjectiveSum_of_standard hP)
 
-theorem geometrizes_of_sphericalProductStructure_of_universalCover_of_projectiveSum
-    (hU : SphericalProductUniversalCover.{u})
-    (hP : ProjectiveSumStandardDihedralPresentation.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
-    (sphericalProductStandardConnectedSum_of_universalCover_of_projectiveSum hU hP) P g hg
-
 end DifferentialGeometry.Geometry.SphericalProduct

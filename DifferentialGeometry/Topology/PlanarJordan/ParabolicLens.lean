@@ -1,107 +1,76 @@
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
+import DifferentialGeometry.Analysis.Convex.ParabolicLens
+import Mathlib.Analysis.SpecificLimits.Basic
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.PlanarJordan
 
+private theorem parabolic_lens_general {a A B : ℝ} (ha : a < A) (hB : 0 < B) :
+    let X : Set (ℝ × ℝ) := {z | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2}
+    IsCompact X ∧ Convex ℝ X ∧
+      interior X = {z | a < z.1 ∧ z.1 < A - B * z.2 ^ 2} ∧
+      frontier X = {z | z.1 = a ∧ a ≤ A - B * z.2 ^ 2} ∪
+        {z | z.1 = A - B * z.2 ^ 2 ∧ a ≤ z.1} := by
+  let f : ℝ → ℝ := fun y => A - B * y ^ 2
+  have hf : ConcaveOn ℝ Set.univ f := by
+    dsimp only [f]
+    exact (concaveOn_const A convex_univ).sub
+      (ConvexOn.smul hB.le
+        (Even.strictConvexOn_pow (n := 2) (by norm_num) (by norm_num)).convexOn)
+  have hcont : Continuous f := by
+    dsimp only [f]
+    exact continuous_const.sub (continuous_const.mul (continuous_id.pow 2))
+  have hsq_top : Tendsto (fun y : ℝ => y ^ 2) atTop atTop :=
+    tendsto_pow_atTop (n := 2) (by norm_num)
+  have hsq_bot : Tendsto (fun y : ℝ => y ^ 2) atBot atTop := by
+    have hneg : Tendsto (fun y : ℝ => -y) atBot atTop := tendsto_neg_atBot_atTop
+    simpa only [Function.comp_def, neg_sq] using hsq_top.comp hneg
+  have htoBot : ∀ {l : Filter ℝ}, Tendsto (fun y : ℝ => y ^ 2) l atTop →
+      Tendsto f l atBot := by
+    intro l hsq
+    rw [Filter.tendsto_atBot]
+    intro b
+    filter_upwards [(hsq.const_mul_atTop hB).eventually_gt_atTop (A - b)] with y hy
+    dsimp only [f]
+    linarith
+  have hcoer : Tendsto f atBot atBot ∧ Tendsto f atTop atBot :=
+    ⟨htoBot hsq_bot, htoBot hsq_top⟩
+  have hex : ∃ y, a < f y := by
+    refine ⟨0, ?_⟩
+    dsimp only [f]
+    simpa using ha
+  simpa only [f] using
+    DifferentialGeometry.Analysis.Convex.isCompact_convex_lens hf hcont hcoer hex
+
 private theorem parabolic_lens_geometry {a A B : ℝ} (ha : a < A) (hB : 0 < B) :
     let X : Set (ℝ × ℝ) := {z | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2}
     IsCompact X ∧ Convex ℝ X ∧ (interior X).Nonempty ∧
       frontier X = {z | (a ≤ z.1 ∧ z.1 = A - B * z.2 ^ 2) ∨
         (z.1 = a ∧ a ≤ A - B * z.2 ^ 2)} := by
-  let X : Set (ℝ × ℝ) := {z | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2}
-  have hX : IsClosed X := (isClosed_le continuous_const continuous_fst).inter
-    (isClosed_le continuous_fst (continuous_const.sub (continuous_const.mul (continuous_snd.pow 2))))
-  have hstrict : {z : ℝ × ℝ | a < z.1 ∧ z.1 < A - B * z.2 ^ 2} ⊆ interior X := by
-    apply interior_maximal
-    · exact fun z hz => ⟨hz.1.le, hz.2.le⟩
-    · exact (isOpen_lt continuous_const continuous_fst).inter
-        (isOpen_lt continuous_fst (continuous_const.sub (continuous_const.mul (continuous_snd.pow 2))))
-  have hne : (interior X).Nonempty := ⟨((a + A) / 2, 0), hstrict (by
-    change a < (a + A) / 2 ∧ (a + A) / 2 < A - B * 0 ^ 2
-    constructor <;> nlinarith)⟩
-  let r := Real.sqrt ((A - a) / B)
-  have hr : 0 < r := Real.sqrt_pos.mpr (div_pos (sub_pos.mpr ha) hB)
-  have hrsq : B * r ^ 2 = A - a := by
-    rw [Real.sq_sqrt (div_pos (sub_pos.mpr ha) hB).le, mul_div_cancel₀ _ hB.ne']
-  have hbound : X ⊆ Icc a A ×ˢ Icc (-r) r := by
-    intro z hz
-    have hzsq : z.2 ^ 2 ≤ r ^ 2 := by nlinarith [hz.1, hz.2]
-    exact ⟨⟨hz.1, by nlinarith [hz.2, mul_nonneg hB.le (sq_nonneg z.2)]⟩,
-      by nlinarith [sq_nonneg (z.2 + r)], by nlinarith [sq_nonneg (z.2 - r)]⟩
-  refine ⟨(isCompact_Icc.prod isCompact_Icc).of_isClosed_subset hX hbound, ?_, hne, ?_⟩
-  · intro x hx y hy s t hs ht hst
-    change a ≤ s * x.1 + t * y.1 ∧
-      s * x.1 + t * y.1 ≤ A - B * (s * x.2 + t * y.2) ^ 2
-    have hsq : (s * x.2 + t * y.2) ^ 2 ≤ s * x.2 ^ 2 + t * y.2 ^ 2 := by
-      have hvariance : s * x.2 ^ 2 + t * y.2 ^ 2 - (s * x.2 + t * y.2) ^ 2 =
-          s * t * (x.2 - y.2) ^ 2 := by
-        calc
-          _ = (s + t) * (s * x.2 ^ 2 + t * y.2 ^ 2) - (s * x.2 + t * y.2) ^ 2 := by rw [hst, one_mul]
-          _ = _ := by ring
-      nlinarith [mul_nonneg (mul_nonneg hs ht) (sq_nonneg (x.2 - y.2))]
+  obtain ⟨hcomp, hconv, hint, hfront⟩ := parabolic_lens_general ha hB
+  refine ⟨hcomp, hconv, ?_, ?_⟩
+  · rw [hint]
+    refine ⟨((a + A) / 2, 0), ?_⟩
+    constructor <;> nlinarith
+  · rw [hfront]
+    ext z
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     constructor
-    · have haeq : s * a + t * a = a := by rw [← add_mul, hst, one_mul]
-      nlinarith [mul_nonneg hs (sub_nonneg.mpr hx.1), mul_nonneg ht (sub_nonneg.mpr hy.1)]
-    · have hsx := mul_nonneg hs (sub_nonneg.mpr hx.2)
-      have hty := mul_nonneg ht (sub_nonneg.mpr hy.2)
-      have hAeq : s * A + t * A = A := by rw [← add_mul, hst, one_mul]
-      nlinarith [mul_nonneg hB.le (sub_nonneg.mpr hsq)]
-  · ext z
-    constructor
-    · intro hz
-      have hzX : z ∈ X := hX.closure_eq ▸ hz.1
-      by_cases ht : z.1 = A - B * z.2 ^ 2
-      · exact Or.inl ⟨hzX.1, ht⟩
-      · have haeq : z.1 = a := by
-          by_contra hn
-          exact hz.2 (hstrict ⟨lt_of_le_of_ne hzX.1 (Ne.symm hn), lt_of_le_of_ne hzX.2 ht⟩)
-        exact Or.inr ⟨haeq, haeq ▸ hzX.2⟩
-    · intro hz
-      rw [frontier_eq_closure_inter_closure]
-      constructor
-      · apply subset_closure
-        rcases hz with hz | hz
-        · exact ⟨hz.1, hz.2.le⟩
-        · exact ⟨hz.1.ge, hz.1.symm ▸ hz.2⟩
-      · rw [Metric.mem_closure_iff]
-        intro ε hε
-        rcases hz with hz | hz
-        · refine ⟨(z.1 + ε / 2, z.2), ?_, ?_⟩
-          · change ¬ (a ≤ z.1 + ε / 2 ∧ z.1 + ε / 2 ≤ A - B * z.2 ^ 2)
-            intro hh
-            linarith [hh.2]
-          · rw [Prod.dist_eq, dist_self, Real.dist_eq]
-            simp only [show z.1 - (z.1 + ε / 2) = -(ε / 2) by ring, abs_neg,
-              abs_of_pos (half_pos hε), max_eq_left (half_pos hε).le]
-            linarith
-        · refine ⟨(z.1 - ε / 2, z.2), ?_, ?_⟩
-          · change ¬ (a ≤ z.1 - ε / 2 ∧ z.1 - ε / 2 ≤ A - B * z.2 ^ 2)
-            intro hh
-            linarith [hh.1]
-          · rw [Prod.dist_eq, dist_self, Real.dist_eq]
-            simp only [show z.1 - (z.1 - ε / 2) = ε / 2 by ring,
-              abs_of_pos (half_pos hε), max_eq_left (half_pos hε).le]
-            linarith
+    · rintro (h | h)
+      · exact Or.inr h
+      · exact Or.inl ⟨h.2, h.1⟩
+    · rintro (h | h)
+      · exact Or.inr ⟨h.2, h.1⟩
+      · exact Or.inl h
 
 theorem interior_parabolic_lens {a A B : ℝ} (ha : a < A) (hB : 0 < B) :
     interior {z : ℝ × ℝ | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2} =
       {z | a < z.1 ∧ z.1 < A - B * z.2 ^ 2} := by
-  apply subset_antisymm
-  · intro p hp
-    have hpX := interior_subset hp
-    have hpn : p ∉ frontier {z : ℝ × ℝ | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2} :=
-      disjoint_left.mp disjoint_interior_frontier hp
-    rw [(parabolic_lens_geometry ha hB).2.2.2] at hpn
-    exact ⟨lt_of_le_of_ne hpX.1 (fun he => hpn (Or.inr ⟨he.symm, he ▸ hpX.2⟩)),
-      lt_of_le_of_ne hpX.2 (fun he => hpn (Or.inl ⟨hpX.1, he⟩))⟩
-  · apply interior_maximal
-    · exact fun p hp => ⟨hp.1.le, hp.2.le⟩
-    · exact (isOpen_lt continuous_const continuous_fst).inter
-        (isOpen_lt continuous_fst (continuous_const.sub (continuous_const.mul (continuous_snd.pow 2))))
+  simpa only using (parabolic_lens_general ha hB).2.2.1
 
 theorem frontier_parabolic_lens {a A B : ℝ} (ha : a < A) (hB : 0 < B) :
     frontier {z : ℝ × ℝ | a ≤ z.1 ∧ z.1 ≤ A - B * z.2 ^ 2} =

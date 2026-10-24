@@ -166,8 +166,7 @@ theorem exists_crossing (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     have hm := le_and_le_of_forall_mem_Icc hΦadd hκ hrate (fun v hv => hbandU (hband v hv)) hu
     rw [hΦ0] at hm
     exact ⟨hm.1, hm.2.trans_eq hts⟩
-  ·
-    have hΨ : Continuous (fun p : ℝ × X => Φ (-p.1) p.2) :=
+  · have hΨ : Continuous (fun p : ℝ × X => Φ (-p.1) p.2) :=
       hΦ.comp ((continuous_fst.neg).prodMk continuous_snd)
     have hΨ0 : ∀ y, Φ (-0) y = y := fun y => by rw [neg_zero, hΦ0]
     have hΨadd : ∀ s t y, Φ (-(s + t)) y = Φ (-s) (Φ (-t) y) := fun s t y => by

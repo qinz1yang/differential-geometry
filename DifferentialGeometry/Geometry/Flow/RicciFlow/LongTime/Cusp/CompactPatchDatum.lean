@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.StageTransportRaw
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ section Restrict
 
 variable (H : ObservedHistory.{u})
 
-def restrictDom_CPD6 {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L) (hFL' : F' ≤ L')
+def restrictDom {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L) (hFL' : F' ≤ L')
     (hF : F ≤ F') (hL : L' ≤ L) :
     C(H.backwardSurvivorDomain F L hFL, H.backwardSurvivorDomain F' L' hFL') :=
   ⟨fun w => ⟨H.backwardSurvivorMap F L hFL L' (hF.trans hFL') hL w,
@@ -23,10 +24,10 @@ def restrictDom_CPD6 {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L) (hFL' 
     Continuous.subtype_mk
       (survivorCM H F L hFL L' (hF.trans hFL') hL).continuous _⟩
 
-theorem survivorMap_restrictDom_CPD6 {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L)
+theorem survivorMap_restrictDom {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L)
     (hFL' : F' ≤ L') (hF : F ≤ F') (hL : L' ≤ L) (j : Fin (H.eventCount + 1)) (hj : F' ≤ j)
     (hl : j ≤ L') (w : H.backwardSurvivorDomain F L hFL) :
-    H.backwardSurvivorMap F' L' hFL' j hj hl (restrictDom_CPD6 H hFL hFL' hF hL w) =
+    H.backwardSurvivorMap F' L' hFL' j hj hl (restrictDom H hFL hFL' hF hL w) =
       H.backwardSurvivorMap F L hFL j (hF.trans hj) (hl.trans hL) w := by
   rw [H.backwardSurvivorMap_eq_point _ _ _ _ _ _ _
       (((Classical.choice w.property).restrictLast (hF.trans hFL') hL).restrictFirst hF hFL'),
@@ -41,7 +42,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
   {X : Type v} [TopologicalSpace X] (T₀ : ℝ)
   (m : ∀ t : ℝ, T₀ ≤ t → X → (postStage T t).Carrier)
 
-structure LocalDatum_CPD6 (N : ℕ) (J : Set ℝ) (U : Set X)
+structure LocalDatum (N : ℕ) (J : Set ℝ) (U : Set X)
     (F L : Fin ((T.history N).eventCount + 1)) (hFL : F ≤ L) where
   hJ : ∀ t ∈ J, T₀ ≤ t ∧ 0 ≤ t ∧ t ≤ (T.history N).horizon
   stages : ∀ t (ht : t ∈ J),
@@ -56,47 +57,47 @@ structure LocalDatum_CPD6 (N : ℕ) (J : Set ℝ) (U : Set X)
 
 variable {T T₀ m}
 
-def LocalDatum_CPD6.mono {N : ℕ} {J J' : Set ℝ} {U U' : Set X}
+def LocalDatum.mono {N : ℕ} {J J' : Set ℝ} {U U' : Set X}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : LocalDatum_CPD6 T T₀ m N J U F L hFL) (hJ : J' ⊆ J) (hU : U' ⊆ U) :
-    LocalDatum_CPD6 T T₀ m N J' U' F L hFL where
+    (D : LocalDatum T T₀ m N J U F L hFL) (hJ : J' ⊆ J) (hU : U' ⊆ U) :
+    LocalDatum T T₀ m N J' U' F L hFL where
   hJ t ht := D.hJ t (hJ ht)
   stages t ht := D.stages t (hJ ht)
   z := D.z
   cont := D.cont.mono (prod_mono hJ hU)
   agrees t ht y hy := D.agrees t (hJ ht) y (hU hy)
 
-def LocalDatum_CPD6.restrictRange {N : ℕ} {J : Set ℝ} {U : Set X}
+def LocalDatum.restrictRange {N : ℕ} {J : Set ℝ} {U : Set X}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : LocalDatum_CPD6 T T₀ m N J U F L hFL)
+    (D : LocalDatum T T₀ m N J U F L hFL)
     {F' L' : Fin ((T.history N).eventCount + 1)} (hFL' : F' ≤ L') (hF : F ≤ F') (hL : L' ≤ L)
     (hst : ∀ t (ht : t ∈ J),
       F' ≤ (T.history N).activeStage ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩ ∧
       (T.history N).activeStage ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩ ≤ L') :
-    LocalDatum_CPD6 T T₀ m N J U F' L' hFL' where
+    LocalDatum T T₀ m N J U F' L' hFL' where
   hJ := D.hJ
   stages := hst
-  z q := restrictDom_CPD6 (T.history N) hFL hFL' hF hL (D.z q)
-  cont := (restrictDom_CPD6 (T.history N) hFL hFL' hF hL).continuous.comp_continuousOn D.cont
+  z q := restrictDom (T.history N) hFL hFL' hF hL (D.z q)
+  cont := (restrictDom (T.history N) hFL hFL' hF hL).continuous.comp_continuousOn D.cont
   agrees t ht y hy := by
     have := D.agrees t ht y hy
     refine HEq.trans ?_ this
-    rw [survivorMap_restrictDom_CPD6]
+    rw [survivorMap_restrictDom]
 
-theorem LocalDatum_CPD6.unique {N : ℕ} {J : Set ℝ} {U U' : Set X}
+theorem LocalDatum.unique {N : ℕ} {J : Set ℝ} {U U' : Set X}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : LocalDatum_CPD6 T T₀ m N J U F L hFL) (D' : LocalDatum_CPD6 T T₀ m N J U' F L hFL)
+    (D : LocalDatum T T₀ m N J U F L hFL) (D' : LocalDatum T T₀ m N J U' F L hFL)
     {t : ℝ} (ht : t ∈ J) {y : X} (hy : y ∈ U) (hy' : y ∈ U') : D.z (t, y) = D'.z (t, y) := by
   apply (T.history N).backwardSurvivorMap_injective F L hFL
     ((T.history N).activeStage ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩) (D.stages t ht).1
     (D.stages t ht).2
   exact eq_of_heq ((D.agrees t ht y hy).trans (D'.agrees t ht y hy').symm)
 
-def LocalDatum_CPD6.glue {κ : Type*} [Nonempty κ] {N : ℕ} {J : Set ℝ} (U : κ → Set X)
+def LocalDatum.glue {κ : Type*} [Nonempty κ] {N : ℕ} {J : Set ℝ} (U : κ → Set X)
     (hU : ∀ k, IsOpen (U k)) (hcov : ∀ y : X, ∃ k, y ∈ U k)
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
-    (D : ∀ k, LocalDatum_CPD6 T T₀ m N J (U k) F L hFL) :
-    LocalDatum_CPD6 T T₀ m N J univ F L hFL where
+    (D : ∀ k, LocalDatum T T₀ m N J (U k) F L hFL) :
+    LocalDatum T T₀ m N J univ F L hFL where
   hJ := (D (Classical.arbitrary κ)).hJ
   stages := (D (Classical.arbitrary κ)).stages
   z q := (D (Classical.choose (hcov q.2))).z q

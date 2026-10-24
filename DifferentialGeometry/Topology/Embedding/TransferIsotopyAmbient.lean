@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem transfer_ambient_isotopy_S15
+theorem transfer_ambient_isotopy
     {F : ℝ × M → M} {J : Set ℝ} {U : Set M} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) {a b : ℝ} (hab : a ≤ b)
     (hJab : Icc a b ⊆ J) (h0 : 0 ∈ Icc a b)
@@ -28,12 +28,12 @@ theorem transfer_ambient_isotopy_S15
       (∀ s t y, y ∉ C → Ψ s t y = y) ∧
       (∀ t ∈ Icc a b, ∀ x ∈ K, Ψ 0 t x = F (t, x)) := by
   obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hF'⟩ :=
-    exists_ambient_isotopy_of_smooth_family_CPD5 (I := I) hJ hU hK hKU hab hJab hF himm hinj
+    exists_ambient_isotopy_of_smooth_family (I := I) hJ hU hK hKU hab hJab hF himm hinj
   refine ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, fun t ht x hx => ?_⟩
   have := hF' 0 h0 t ht x hx
   rwa [hstart x hx] at this
 
-def transferDiffeo_S15 (Ψ : ℝ → ℝ → M → M)
+def transferDiffeo (Ψ : ℝ → ℝ → M → M)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
       (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2))
     (hself : ∀ s y, Ψ s s y = y) (hcoc : ∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) (s t : ℝ) :

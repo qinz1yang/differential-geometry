@@ -12,7 +12,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-def modelInverseInterior_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F G : Type*}
+def modelInverseInterior {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace G]
     (J : ModelWithCorners 𝕜 F G) (n : ℕ∞ω) : PartialDiffeomorph 𝓘(𝕜, F) J F G n where
   toPartialEquiv :=
@@ -32,7 +32,7 @@ def modelInverseInterior_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F G 
   contMDiffOn_toFun := (J.contMDiffOn_symm (n := n)).mono interior_subset
   contMDiffOn_invFun := J.contMDiff.contMDiffOn
 
-def modelInverse_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*}
+def modelInverse {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) [I.Boundaryless] (n : ℕ∞ω) :
     PartialDiffeomorph 𝓘(𝕜, E) I E H n where
@@ -44,7 +44,7 @@ def modelInverse_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*}
     simpa only [I.range_eq_univ] using I.contMDiffOn_symm (n := n)
   contMDiffOn_invFun := I.contMDiff.contMDiffOn
 
-def affinePartialDiffeomorph_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F : Type*}
+def affinePartialDiffeomorph {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] (B : F ≃L[𝕜] F) (w : F) (n : ℕ∞ω) :
     PartialDiffeomorph 𝓘(𝕜, F) 𝓘(𝕜, F) F F n where
   toPartialEquiv :=
@@ -63,7 +63,7 @@ def affinePartialDiffeomorph_GSF {𝕜 : Type*} [NontriviallyNormedField 𝕜] {
   contMDiffOn_invFun :=
     (B.symm.contDiff.sub contDiff_const).contMDiff.contMDiffOn
 
-theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
+theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G]
@@ -141,10 +141,10 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
     · exact ⟨d (f x), hq, hq0⟩
   obtain ⟨B, hB⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAu₀ hp0
   set v : E := u₀ - h.domChart (c x) with hv
-  let T₁ := affinePartialDiffeomorph_GSF (ContinuousLinearEquiv.refl ℝ E) v n
-  let T₂ := affinePartialDiffeomorph_GSF B (h.equiv (v, 0)) n
-  let α₀ := (((c.trans hd).trans T₁).trans (modelInverse_GSF I n)).toOpenPartialHomeomorph
-  let β := ((d.trans hc).trans T₂).trans (modelInverseInterior_GSF J n)
+  let T₁ := affinePartialDiffeomorph (ContinuousLinearEquiv.refl ℝ E) v n
+  let T₂ := affinePartialDiffeomorph B (h.equiv (v, 0)) n
+  let α₀ := (((c.trans hd).trans T₁).trans (modelInverse I n)).toOpenPartialHomeomorph
+  let β := ((d.trans hc).trans T₂).trans (modelInverseInterior J n)
   have hgx : g (c x) = d (f x) := by
     change d (f (c.symm (c x))) = d (f x)
     rw [hcx]
@@ -164,8 +164,8 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
   let α := α₀.restr s
   have hα₀max : α₀ ∈ IsManifold.maximalAtlas I n M :=
     α₀.mem_maximalAtlas_of_contMDiffOn
-      (((c.trans hd).trans T₁).trans (modelInverse_GSF I n)).contMDiffOn_toFun
-      (((c.trans hd).trans T₁).trans (modelInverse_GSF I n)).contMDiffOn_invFun
+      (((c.trans hd).trans T₁).trans (modelInverse I n)).contMDiffOn_toFun
+      (((c.trans hd).trans T₁).trans (modelInverse I n)).contMDiffOn_invFun
   apply IsImmersionAtOfComplement.isImmersionAt (F := h.complement)
   apply IsImmersionAtOfComplement.mk_of_continuousAt hf.continuous.continuousAt
     (h.equiv.trans B) α β.toOpenPartialHomeomorph
@@ -192,7 +192,7 @@ theorem isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF
       B (h.equiv (z, 0))
     rw [hIz, hnf _ hzt, ← map_add, Prod.mk_add_mk, add_zero, sub_add_cancel]
 
-theorem isImmersion_of_injective_mfderiv_of_interior_GSF
+theorem isImmersion_of_injective_mfderiv_of_interior
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G]
@@ -203,9 +203,9 @@ theorem isImmersion_of_injective_mfderiv_of_interior_GSF
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) (hx : ∀ x, J.IsInteriorPoint (f x)) :
     IsImmersion I J n f :=
   isImmersion_of_isImmersionAt fun x =>
-    isImmersionAt_of_injective_mfderiv_of_isInteriorPoint_GSF hn hf x (hinj x) (hx x)
+    isImmersionAt_of_injective_mfderiv_of_isInteriorPoint hn hf x (hinj x) (hx x)
 
-theorem isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
+theorem isSmoothEmbedding_of_injective_mfderiv_of_interior
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G]
@@ -215,6 +215,6 @@ theorem isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
     {f : M → N} (hn : n ≠ 0) (hf : ContMDiff I J n f) (hemb : Topology.IsEmbedding f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) (hx : ∀ x, J.IsInteriorPoint (f x)) :
     IsSmoothEmbedding I J n f :=
-  ⟨isImmersion_of_injective_mfderiv_of_interior_GSF hn hf hinj hx, hemb⟩
+  ⟨isImmersion_of_injective_mfderiv_of_interior hn hf hinj hx, hemb⟩
 
 end DifferentialGeometry.Topology.Manifold

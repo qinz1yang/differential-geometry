@@ -1,4 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionTimeBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 

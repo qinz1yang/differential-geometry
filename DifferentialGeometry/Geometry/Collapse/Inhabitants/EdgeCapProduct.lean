@@ -44,7 +44,7 @@ theorem scaledCapComplete (ε : ℝ) (hε : 0 < ε) :
 
 theorem scaledCapRm (ε : ℝ) (hε : 0 < ε) (x : E2) (u v : TangentSpace (𝓡 2) x) :
     0 ≤ metricRm04StandardAt (scaledCapMetric ε hε) x u v v u := by
-  rw [scaledCapMetric, metricRmStandard_scale]
+  rw [scaledCapMetric, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   exact mul_nonneg (sq_nonneg ε) (surfaceRm_nonneg x u v)
 
 def capProductMetric (ε : ℝ) (hε : 0 < ε) :

@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Neck.Cutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformFineCutoffScaffoldPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 open private distanceScalar_toRetainedCoreEvent from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
@@ -97,9 +99,9 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
           q.recenterConstant = p₀.recenterConstant ∧
           (∃ Record : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q,
-            (∀ b, (Record.static b).hasLinkedCanonicalWindow_C12X) ∧
+            (∀ b, (Record.static b).hasLinkedCanonicalWindow) ∧
             (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
-            Record.DeepNecks_C12X (5 / 4) ∧
+            Record.DeepNecks (5 / 4) ∧
             q.delta s ≤ δbound ∧ q.neckRadius s ≤ ρbound) ∧
           (q.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ q.modelRadius →
             E.toMetricCutCapEvent.HasUniformDistanceScalar Cdist) ∧
@@ -422,9 +424,9 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
           q.recenterConstant = p₀.recenterConstant ∧
           (∃ Record : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
               (Fin.last H.eventCount) q,
-            (∀ b, (Record.static b).hasLinkedCanonicalWindow_C12X) ∧
+            (∀ b, (Record.static b).hasLinkedCanonicalWindow) ∧
             (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
-            Record.DeepNecks_C12X (5 / 4) ∧
+            Record.DeepNecks (5 / 4) ∧
             q.delta s ≤ δbound ∧ q.neckRadius s ≤ ρbound) ∧
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧

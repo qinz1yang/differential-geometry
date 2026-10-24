@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem exists_hgeom_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ),
@@ -128,22 +128,22 @@ theorem exists_hgeom_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ 
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius_C11G2.{u} ℓ₀ hℓ₀
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius.{u} ℓ₀ hℓ₀
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe hsmallK hclock
     hX hwin hlate a₀ ha₀ hpinK hscal q T₀ recordsK hcanK hacc0 hm hDm hsepWK
   exact hA Hs Te pe aSeed haT seedTrace s hst has y R r hR
-    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix_C11G2 (j n) (hjt n) (htj n) (Te n) (Tk n)
+    (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n) (Tk n)
       (hTe n) (pe n) (pk n) (hpe n) (hsmallK n))
     hclock hX hwin hlate ha₀
-    (fun n => (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm
     (fun C hC T hT => (hsepWK C hC T hT).mono fun n hn e he b hwe =>
       hn (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) e) e.isLt he b hwe)
 
-theorem hrate_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem hrate_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ),
@@ -232,18 +232,18 @@ theorem hrate_eventPrefix_C11G2 (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ 
               ((seedTrace n).point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
               (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
             ENNReal.ofReal (c * Real.sqrt (R n) * ((Hs n).time e.succ - τ))) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix_C11G2.{u} ℓ₀ hℓ₀
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_eventPrefix.{u} ℓ₀ hℓ₀
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe hsmallK hclock
     hX hwin hlate a₀ ha₀ hpinK hscal q T₀ recordsK hcanK hacc0 hm hDm hsepWK hT₀
   have hgeom := hA K j t hjt htj Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe
     hsmallK hclock hX hwin hlate ha₀ hpinK hscal q T₀ recordsK hcanK
     (fun n => (hacc0 n).trans (min_le_left _ _)) hm hDm hsepWK
-  exact hrate_of_endpoint_bounds_C11D Hs Te pe aSeed haT seedTrace s hst has y R hR q T₀
-    (fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n))
+  exact exists_distanceRate_of_endpointBounds Hs Te pe aSeed haT seedTrace s hst has y R hR q T₀
+    (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n e he =>
-      ((K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recordsK n) e he).old_eq_retained)
-    (fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
+      ((K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n) e he).old_eq_retained)
+    (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     (fun n => (hacc0 n).trans (min_le_right _ _)) hDm hT₀ hgeom
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

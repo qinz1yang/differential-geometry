@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -16,49 +18,11 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-abbrev I3 := ThreeModel
 abbrev I2 := 𝓡 2
-abbrev Cylinder := Sphere 2 × ℝ
 abbrev IC := I2.prod 𝓘(ℝ, ℝ)
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-def metricDistance (g : SmoothRiemannianMetric I3 M) (x y : M) : ℝ :=
-  (riemannianEDistOf (I := I3) g x y).toReal
-
-structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] where
-  carrier : Set M
-  compact : IsCompact carrier
-  connected : IsConnected carrier
-  regular_closed : closure (interior carrier) = carrier
-  boundary_chart : ∀ x ∈ frontier carrier,
-    ∃ F : PartialDiffeomorph I3 I3 M ThreeSpace ∞,
-      x ∈ F.source ∧ (F x) 0 = 0 ∧
-      ∀ y ∈ F.source, (y ∈ carrier ↔ (F y) 0 ≤ 0)
-
-structure MetricComparisonOn
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [FiniteDimensional ℝ E'] [CompleteSpace E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
-    (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric I3 M)
-    (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
-  pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
-  pullback_eq : ∀ s, ∀ y ∈ U, ∀ (v : Fin 2 → TangentSpace J y),
-    pullback s y v = (g s).inner (F y)
-      (mfderiv J I3 F y (v 0)) (mfderiv J I3 F y (v 1))
-  jet : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
-  jet_zero : ∀ s y v,
-    jet 0 s y v = pullback s y v - (h s).inner y (v 0) (v 1)
-  jet_succ : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v,
-    jet (b + 1) s y v = derivWithin (fun a => jet b a y v) times s
-  equivalence : ∀ s ∈ times, ∀ y ∈ U, ∀ v : TangentSpace J y,
-    (1 - eps) * (h s).inner y v v ≤ pullback s y (fun _ => v) ∧
-      pullback s y (fun _ => v) ≤ (1 + eps) * (h s).inner y v v
-  close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
-    tensor02CovDerivNormWith (I := J) a (jet b s) (h s) (h s) y ≤ eps
 
 structure WindowedModelWitness {D : RealTimeInterval}
     (eps kappa : ℝ) (S : SolutionOn (I := I3) (M := M) D) (x : M) (t : ℝ) where
@@ -138,28 +102,6 @@ structure LocalNeck {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
   region_eq : U = strong.map '' (Set.univ ×ˢ Set.Icc (-10) 10)
   boundary_eq : frontier U = strong.map '' (Set.univ ×ˢ ({-10, 10} : Set ℝ))
 
-structure ProjectivePresentation
-    (Z : Type*) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] where
-  quotient : Sphere 3 → Z
-  smooth : ContMDiff (𝓡 3) I3 ∞ quotient
-  onto : Function.Surjective quotient
-  fibers : ∀ a b : Sphere 3,
-    quotient a = quotient b ↔ a = b ∨ (a : EuclideanSpace ℝ (Fin 4)) = -(b : EuclideanSpace ℝ (Fin 4))
-  local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) I3 quotient a)
-
-inductive CapCore (X : Set M) : Type (u + 1)
-  | ball (F : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
-      (contains : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source)
-      (image_eq : F '' Metric.closedBall (0 : ThreeSpace) 1 = X) : CapCore X
-  | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
-      (presentation : ProjectivePresentation Z)
-      (ball : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-      (contains_ball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
-      (F : PartialDiffeomorph I3 I3 Z M ∞)
-      (contains : (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
-      (image_eq : F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ = X) : CapCore X
-
 structure OrderedNeckChain {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) (eps t : ℝ) (V : Set M) where
   count : ℕ
@@ -200,15 +142,6 @@ def SecLower (g : SmoothRiemannianMetric I3 M) (c : ℝ) (U : Set M) : Prop :=
   ∀ x ∈ U, ∀ v w : TangentSpace I3 x,
     c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
       metricRm04At g x (fun i : Fin 4 => ![v, w, w, v] i)
-
-inductive PositiveComponent (U : Set M) : Type (u + 1)
-  | sphere (F : PartialDiffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
-      (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
-  | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
-      (presentation : ProjectivePresentation Z)
-      (F : PartialDiffeomorph I3 I3 Z M ∞)
-      (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
 
 structure RoundComponent {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where

@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -35,7 +35,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem contMDiffAt_invFun_comp_OBD {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Type*}
+theorem contMDiffAt_invFun_comp {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Type*}
     [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
     [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ] {HM HY HZ : Type*} [TopologicalSpace HM]
     [TopologicalSpace HY] [TopologicalSpace HZ] {I : ModelWithCorners 𝕜 EM HM}
@@ -54,7 +54,7 @@ theorem contMDiffAt_invFun_comp_OBD {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Typ
   exact (ContMDiffAt.iff_comp_isImmersionAt (hσ.isImmersion.isImmersionAt _)).2
     ⟨hcont, hf.congr_of_eventuallyEq heq⟩
 
-theorem isSmoothEmbedding_of_fderiv_inj_OBD {E F : Type*} [NormedAddCommGroup E]
+theorem isSmoothEmbedding_of_fderiv_inj {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {σ : E → F} (hs : ContDiff ℝ ∞ σ) (he : IsEmbedding σ)
     (hi : ∀ x, Injective (fderiv ℝ σ x)) : IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ σ :=
@@ -72,17 +72,17 @@ section RimSmooth
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc)
 
 include C in
-theorem edge_parent_of_OBD {y : W.Carrier}
+theorem edge_parent {y : W.Carrier}
     (hy : C.toChain.stageMap 1 y ∈ P.ιedge '' ((P.cut.edgeBaseOpen : Set P.edge.Base)))
     (hT : C.toChain.heightRatio y ≤ 4 * Δ) : y ∈ P.edge.parent := by
   have hS : y ∈ dec.bases.source 1 := by
@@ -96,7 +96,7 @@ theorem edge_parent_of_OBD {y : W.Carrier}
   exact hS.1
 
 include C in
-theorem circle_parent_of_OBD {y : W.Carrier}
+theorem circle_parent {y : W.Carrier}
     (hy : C.toChain.stageMap 0 y ∈ range P.ιcircle) : y ∈ P.circle.parent := by
   obtain ⟨b, hb⟩ := hy
   have hS : y ∈ dec.bases.source 0 := by
@@ -106,7 +106,7 @@ theorem circle_parent_of_OBD {y : W.Carrier}
   exact hS
 
 include C in
-theorem base_zero_subset_range_OBD : dec.bases.base 0 ⊆ range P.ιcircle := by
+theorem base_zero_subset_range : dec.bases.base 0 ⊆ range P.ιcircle := by
   intro z hz
   rw [← dec.bases.image_eq 0] at hz
   obtain ⟨p, hp, rfl⟩ := hz
@@ -116,14 +116,14 @@ theorem base_zero_subset_range_OBD : dec.bases.base 0 ⊆ range P.ιcircle := by
   exact ⟨P.circle.proj ⟨p, hpar⟩, P.circle_ident.proj_eq ⟨p, hpar⟩⟩
 
 include C in
-theorem edgeRim_set_OBD (F : EdgeCutFacts74 P.stageGeometry P.cut) (c' : P.cut.edgeBaseOpen) :
+theorem edgeRim_set (F : EdgeCutFacts74 P.stageGeometry P.cut) (c' : P.cut.edgeBaseOpen) :
     (edgeBundle74 P.stageGeometry P.cut F).rim c' =
       {y | C.toChain.stageMap 1 y = P.ιedge c'.1 ∧
         C.toChain.heightRatio y = P.stageGeometry.edge.level} := by
-  have h := edgeBundle74_rim_eq_JN74 P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 1)
+  have h := edgeBundle74_rim_eq P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 1)
     P.ιedge C.toChain.heightRatio F (fun x => P.edge_ident.proj_eq x)
     P.edge_ident.emb.injective
-    (fun y hy hT => C.edge_parent_of_OBD P hy (by
+    (fun y hy hT => C.edge_parent P hy (by
       have : P.stageGeometry.edge.level = 4 * Δ := P.edge_level
       rw [← this]
       exact hT))
@@ -132,23 +132,23 @@ theorem edgeRim_set_OBD (F : EdgeCutFacts74 P.stageGeometry P.cut) (c' : P.cut.e
   simp
 
 include C in
-theorem circleFibre_set_OBD (G : CircleCutFacts74 P.stageGeometry P.cut)
+theorem circleFibre_set (G : CircleCutFacts74 P.stageGeometry P.cut)
     (b' : P.cut.circleBaseOpen) :
     (circleBundle74 P.stageGeometry P.cut G).fibre b' =
       {y | C.toChain.stageMap 0 y = P.ιcircle b'.1} := by
-  have h := circleBundle74_fibre_eq_JN74 P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 0)
+  have h := circleBundle74_fibre_eq P.cut (Equiv.refl W.Carrier) (C.toChain.stageMap 0)
     P.ιcircle G (fun x => P.circle_ident.proj_eq x) P.circle_ident.emb.injective
-    (fun y hy => C.circle_parent_of_OBD P hy) b'
+    (fun y hy => C.circle_parent P hy) b'
   rw [h]
   ext y
   simp
 
 include C in
-theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
+theorem rimBase_contMDiffOn (geom : BoundaryGeometricExports74b C.toChain dec)
     (F : EdgeCutFacts74 P.stageGeometry P.cut) (G : CircleCutFacts74 P.stageGeometry P.cut)
-    (hιe : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+    (hιe : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
       P.ιedge)
-    (hιc : IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+    (hιc : IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ P.ιcircle)
     (rimBase : (edgeBundle74 P.stageGeometry P.cut F).Base →
       (circleBundle74 P.stageGeometry P.cut G).Base)
@@ -164,8 +164,8 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
   have hy₀ : P.ιedge c₀.1 ∈ dec.bases.base 1 := P.edge_range ⟨c₀.1, rfl⟩
   obtain ⟨σ, φ, O, h0, hσs, hσe, hσi, hO, hrσ, hφ, hrange, hf, hT⟩ :=
     dec.fibres.edge_chart _ hy₀
-  have hσemb : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
-      (Fin S.packet.cusp.count)) ∞ σ := isSmoothEmbedding_of_fderiv_inj_OBD hσs hσe hσi
+  have hσemb : IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
+      (Fin S.packet.cusp.count)) ∞ σ := isSmoothEmbedding_of_fderiv_inj hσs hσe hσi
   have : Nonempty P.circle.Base := ⟨(rimBase c₀).1⟩
   let w₁ : ClosedCell 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hsecS : ∀ x, φ (x, w₁) ∈ dec.bases.source 1 := by
@@ -179,15 +179,15 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
       (hrσ.subset (mem_range_self x)).1
     exact (geom.diskRim _ hb (φ (x, w₁)) ⟨hsecS x, hf x w₁⟩ (hsecT x)).1
   let secMap : EuclideanSpace ℝ (Fin 1) →
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
+      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
     fun x => C.toChain.stageMap 0 (φ (x, w₁))
-  have hg : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hg : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ secMap :=
-    (C.contMDiff_stageMap_OBD 0).comp
+    (C.contMDiff_stageMap 0).comp
       (hφ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
-  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
+  let ιV : P.cut.edgeBaseOpen → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
     fun c' => P.ιedge c'.1
-  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hιV : ContMDiff (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞ ιV :=
     hιe.comp (contMDiff_subtype_val (I := 𝓡 1) (U := P.cut.edgeBaseOpen))
   have hN : ∀ᶠ c' in 𝓝 c₀, ιV c' ∈ range σ := by
@@ -197,20 +197,20 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
   let coord : P.cut.edgeBaseOpen → EuclideanSpace ℝ (Fin 1) :=
     fun c' => Function.invFun σ (ιV c')
   have hκ : ContMDiffAt (𝓡 1) (𝓡 1) ∞ coord c₀ :=
-    contMDiffAt_invFun_comp_OBD hσemb hιV.contMDiffAt hN
-  have hĜ : ContMDiffAt (𝓡 1) 𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA
+    contMDiffAt_invFun_comp hσemb hιV.contMDiffAt hN
+  have hĜ : ContMDiffAt (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)) ∞
       (fun c' => secMap (coord c')) c₀ :=
     hg.contMDiffAt.comp c₀ hκ
   have hev2 : ∀ᶠ c' in 𝓝 c₀, secMap (coord c') ∈
       range P.ιcircle := by
     filter_upwards with c'
-    apply C.base_zero_subset_range_OBD P
+    apply C.base_zero_subset_range P
     exact (dec.bases.image_eq 0).subset ⟨φ (coord c', w₁), hsec0 (coord c'), rfl⟩
   let liftMap : P.cut.edgeBaseOpen → P.circle.Base :=
     fun c' => Function.invFun P.ιcircle (secMap (coord c'))
   have hR : ContMDiffAt (𝓡 1) (𝓡 2) ∞ liftMap c₀ :=
-    contMDiffAt_invFun_comp_OBD hιc hĜ hev2
+    contMDiffAt_invFun_comp hιc hĜ hev2
   have hagree : ∀ᶠ c' in 𝓝[rimSet] c₀,
       liftMap c' = (rimBase c').1 := by
     filter_upwards [self_mem_nhdsWithin, hN.filter_mono nhdsWithin_le_nhds]
@@ -219,12 +219,12 @@ theorem rimBase_contMDiffOn_OBD (geom : BoundaryGeometricExports74b C.toChain de
       (hf (coord c') w₁).trans (Function.invFun_eq hr')
     have hsrim : φ (coord c', w₁) ∈
         (edgeBundle74 P.stageGeometry P.cut F).rim c' :=
-      (C.edgeRim_set_OBD P F c').symm.subset ⟨hs, (hsecT _).trans hlev.symm⟩
+      (C.edgeRim_set P F c').symm.subset ⟨hs, (hsecT _).trans hlev.symm⟩
     have hsfib : φ (coord c', w₁) ∈
         (circleBundle74 P.stageGeometry P.cut G).fibre (rimBase c') :=
       (hrim c' hc').subset hsrim
     have hf0 : C.toChain.stageMap 0 (φ (coord c', w₁)) =
-        P.ιcircle (rimBase c').1 := (C.circleFibre_set_OBD P G (rimBase c')).subset hsfib
+        P.ιcircle (rimBase c').1 := (C.circleFibre_set P G (rimBase c')).subset hsfib
     exact (congrArg (Function.invFun P.ιcircle) hf0).trans
       (Function.leftInverse_invFun hιc.isEmbedding.injective _)
   have hR' : ContMDiffWithinAt (𝓡 1) (𝓡 2) ∞ liftMap rimSet c₀ :=

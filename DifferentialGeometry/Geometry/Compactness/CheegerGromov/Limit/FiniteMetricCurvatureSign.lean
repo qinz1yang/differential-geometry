@@ -34,7 +34,7 @@ theorem coefficientRm04_nonneg_of_normal_chart_limit
   intro w hw v u
   have hsrc (i : ℕ) : ball (0 : E) a ⊆ (Φ i).source := by
     rw [hΦs i]
-    exact Metric.ball_subset_ball (by linarith)
+    exact _root_.Metric.ball_subset_ball (by linarith)
   have hB (i : ℕ) : ContDiffOn ℝ 2 (pullbackMetricCoefficients (g i) (Φ i)) (ball 0 a) :=
     ((DifferentialGeometry.Geometry.contDiffOn_pullback_metric_coefficients (g i)
       (Φ i).open_source (Φ i).contMDiffOn).mono (hsrc i)).of_le ENat.LEInfty.out
@@ -202,7 +202,7 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
           (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
         ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
           ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
+            (_root_.Metric.closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
       (∀ j : Option (ℕ × ℕ),
         ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a (j.elim 0 Prod.fst))) ∧
         (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
@@ -333,7 +333,7 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
       (fun i => Φ j (τ i)) (hC (j.elim 0 Prod.fst)).2
       (fun i => (hA.2.2.1 (τ i)).2)
       (fun i w hw => (hA.2.2.2.2.1 (τ i)).2.2.2.2.2.2.2.2.1 w
-        (Metric.ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hw))
+        (_root_.Metric.ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hw))
       (hL.comp hψ.tendsto_atTop)
     filter_upwards [hball] with i hi w hw
     exact hsec (φ (ν (τ i))) (Φ j (τ i) w) (hi w hw)

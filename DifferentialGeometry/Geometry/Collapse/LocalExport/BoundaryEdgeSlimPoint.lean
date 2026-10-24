@@ -25,8 +25,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Rank
 
@@ -35,7 +35,7 @@ variable {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
   [TopologicalSpace F] [ChartedSpace HF F] {k : ℕ}
 
-theorem mfderiv_ne_zero_of_comp_fst_BG4 {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
+theorem mfderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
     {h : EuclideanSpace ℝ (Fin k) → ℝ} {x₀ : EuclideanSpace ℝ (Fin k) × F}
     (hφ : MDifferentiableAt ((𝓡 k).prod IF) IM φ x₀)
     (hG : MDifferentiableAt IM 𝓘(ℝ, ℝ) G (φ x₀)) (hcomp : ∀ x, G (φ x) = h x.1)
@@ -78,15 +78,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_slim_good_nbhd_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} :
-    ∃ G : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)), IsOpen G ∧
+theorem exists_slim_good_nbhd {Bs : Bases C.toChain} :
+    ∃ G : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen G ∧
       Bs.base 2 ⊆ G ∧ ∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ G →
         C.toChain.stageMap 2 q ∈ Bs.base 2 := by
-  have hf : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
+  have hf : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   have hXc : IsCompact (Bs.source 2)ᶜ := (Bs.isOpen_source 2 (by decide)).isClosed_compl.isCompact
   have hK : IsClosed (C.toChain.stageMap 2 '' (Bs.source 2)ᶜ) :=
     (hXc.image hf).isClosed
@@ -103,25 +103,25 @@ theorem exists_slim_good_nbhd_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain} :
       exact hq ⟨q, hqn, rfl⟩
     exact Bs.image_eq 2 ▸ mem_image_of_mem _ hqX
 
-theorem slim_chart_regular_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
+theorem slim_chart_regular {EF HF F : Type*} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F]
     [ChartedSpace HF F]
-    {σ : EuclideanSpace ℝ (Fin 1) → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {σ : EuclideanSpace ℝ (Fin 1) → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hσdiff : Differentiable ℝ σ) (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1))
-    {w : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {w : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hsd : HasDerivAt (σ ∘ e) w 0)
-    (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ) (hℓw : ℓ w ≠ 0)
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ) (hℓw : ℓ w ≠ 0)
     {κ' : ℝ} (hκ' : κ' ≠ 0) {φ : EuclideanSpace ℝ (Fin 1) × F → W.Carrier}
     (hf : ∀ x z, C.toChain.stageMap 2 (φ (x, z)) = σ x)
     {x₀ : EuclideanSpace ℝ (Fin 1) × F}
     (hφd : MDifferentiableAt ((𝓡 1).prod IF) W.model φ x₀) (hx0 : x₀.1 = 0) :
     mfderiv W.model 𝓘(ℝ, ℝ) (fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (φ x₀) ≠ 0 := by
-  have hR : ContDiff ℝ ∞ fun r : BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hR : ContDiff ℝ ∞ fun r : BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count) => κ' * ℓ (r - σ 0) :=
     contDiff_const.mul (ℓ.contDiff.comp (contDiff_id.sub contDiff_const))
   have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
       (fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (φ x₀) :=
-    ((hR.comp_contMDiff (C.stageMap_contMDiff_BAUGD 2)) (φ x₀)).mdifferentiableAt (by simp)
+    ((hR.comp_contMDiff (C.stageMap_contMDiff 2)) (φ x₀)).mdifferentiableAt (by simp)
   have hhd : DifferentiableAt ℝ (fun x => κ' * ℓ (σ x - σ 0)) x₀.1 :=
     ((hR.differentiable (by simp)) (σ x₀.1)).comp x₀.1 (hσdiff x₀.1)
   have hh0 : fderiv ℝ (fun x => κ' * ℓ (σ x - σ 0)) x₀.1 ≠ 0 := by
@@ -139,7 +139,7 @@ theorem slim_chart_regular_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
     have h4 := h1.unique h2
     rw [hz] at h4
     exact (mul_ne_zero hκ' hℓw) (by simpa using h4.symm)
-  exact mfderiv_ne_zero_of_comp_fst_BG4 (IM := W.model) (IF := IF) (φ := φ)
+  exact mfderiv_ne_zero_of_comp_fst (IM := W.model) (IF := IF) (φ := φ)
     (G := fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (h := fun x => κ' * ℓ (σ x - σ 0))
     hφd hGd (fun x => by
       have h := hf x.1 x.2
@@ -147,15 +147,15 @@ theorem slim_chart_regular_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
       change κ' * ℓ (C.toChain.stageMap 2 (φ x) - σ 0) = κ' * ℓ (σ x.1 - σ 0)
       rw [h]) hhd hh0
 
-theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
+theorem slim_point_datum_of_chart {EF HF F : Type*} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F]
-    [ChartedSpace HF F] {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (Kc : BoundaryCompactSlimChoiceV2 Bs) (j : Fin Kc.arcCount) {t₀ : ℝ}
+    [ChartedSpace HF F] {Bs : Bases C.toChain}
+    (Kc : CompactSlimChoice Bs) (j : Fin Kc.arcCount) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
-    (hch : SmoothProductChartAt_BIFc W.model IF (F := F) 1 (C.toChain.stageMap 2) (Bs.source 2)
+    (hch : SmoothProductChartAt W.model IF (F := F) 1 (C.toChain.stageMap 2) (Bs.source 2)
       (Bs.base 2) (Kc.arc j t₀)) :
-    ∃ (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (V : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) (δ : ℝ),
+    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+      (V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) (δ : ℝ),
       IsOpen V ∧ Kc.arc j t₀ ∈ V ∧ 0 < δ ∧ δ ≤ δ₀ ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Kc.arc j t ∈ V → |t - t₀| < δ) ∧
       (∀ z ∈ Bs.base 2 ∩ V, z = Kc.arc j t₀ ∨
@@ -163,7 +163,7 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
           ((t < t₀ ∧ ℓ (z - Kc.arc j t₀) < 0) ∨ (t₀ < t ∧ 0 < ℓ (z - Kc.arc j t₀)))) ∨
         (z ∉ Kc.arc j '' Icc 0 1 ∧ ((t₀ = 0 ∧ ℓ (z - Kc.arc j t₀) < 0) ∨
           (t₀ = 1 ∧ 0 < ℓ (z - Kc.arc j t₀))))) ∧
-      ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+      ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
           ∃ z ∈ Bs.base 2 ∩ N, z ∉ Kc.arc j '' Icc 0 1) ∧
       (∀ p ∈ Bs.source 2, C.toChain.stageMap 2 p = Kc.arc j t₀ → ∀ κ' : ℝ, κ' ≠ 0 →
@@ -189,7 +189,7 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
     intro hz
     have : e 1 = 0 := hσd 0 (by rw [hz, map_zero])
     exact one_ne_zero (e.injective (by rw [this, map_zero]))
-  obtain ⟨ℓ, V, δ, hℓw, hV, hy, hδ, hδ₀', hiso, hcls, hend⟩ := arc_point_classification_BG4 hs hO
+  obtain ⟨ℓ, V, δ, hℓw, hV, hy, hδ, hδ₀', hiso, hcls, hend⟩ := arc_point_classification hs hO
     hsr (Kc.arc_injOn j) (Kc.arc_smooth j).continuousOn (Kc.arc_subset_base j) ht₀ hs0 hsd hw hδ₀
   refine ⟨ℓ, V, δ, hV, hy, hδ, hδ₀', hiso, hcls, hend, ?_⟩
   intro p hpX hpy κ' hκ'
@@ -202,16 +202,16 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
       ((congrArg (C.toChain.stageMap 2) hx₀).trans (hpy.trans h0.symm)))
   have hφd : MDifferentiableAt ((𝓡 1).prod IF) W.model φ x₀ :=
     hφ.contMDiff.mdifferentiableAt (by simp)
-  have := C.slim_chart_regular_BG4 (IF := IF) hσdiff (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) hsd ℓ
+  have := C.slim_chart_regular (IF := IF) hσdiff (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) hsd ℓ
     hℓw hκ' hf hφd hx0
   rw [show φ x₀ = p from hx₀, h0] at this
   exact this
 
-theorem slim_point_datum_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem slim_point_datum {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
-    ∃ (ℓ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (V : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) (δ : ℝ),
+    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+      (V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) (δ : ℝ),
       IsOpen V ∧ Kc.arc j t₀ ∈ V ∧ 0 < δ ∧ δ ≤ δ₀ ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Kc.arc j t ∈ V → |t - t₀| < δ) ∧
       (∀ z ∈ Bs.base 2 ∩ V, z = Kc.arc j t₀ ∨
@@ -219,7 +219,7 @@ theorem slim_point_datum_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
           ((t < t₀ ∧ ℓ (z - Kc.arc j t₀) < 0) ∨ (t₀ < t ∧ 0 < ℓ (z - Kc.arc j t₀)))) ∨
         (z ∉ Kc.arc j '' Icc 0 1 ∧ ((t₀ = 0 ∧ ℓ (z - Kc.arc j t₀) < 0) ∨
           (t₀ = 1 ∧ 0 < ℓ (z - Kc.arc j t₀))))) ∧
-      ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+      ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
           ∃ z ∈ Bs.base 2 ∩ N, z ∉ Kc.arc j '' Icc 0 1) ∧
       (∀ p ∈ Bs.source 2, C.toChain.stageMap 2 p = Kc.arc j t₀ → ∀ κ' : ℝ, κ' ≠ 0 →
@@ -227,8 +227,8 @@ theorem slim_point_datum_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
           (fun q => κ' * ℓ (C.toChain.stageMap 2 q - Kc.arc j t₀)) p ≠ 0) := by
   have hy₀ : Kc.arc j t₀ ∈ Bs.base 2 := Kc.arc_subset_base j ⟨t₀, ht₀, rfl⟩
   rcases WF.slim_chart _ hy₀ with hch | hch
-  · exact C.slim_point_datum_of_chart_BG4 Kc j ht₀ hδ₀ hch
-  · exact C.slim_point_datum_of_chart_BG4 Kc j ht₀ hδ₀ hch
+  · exact C.slim_point_datum_of_chart Kc j ht₀ hδ₀ hch
+  · exact C.slim_point_datum_of_chart Kc j ht₀ hδ₀ hch
 
 end BoundaryGaf02ChainE
 

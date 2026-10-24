@@ -331,7 +331,7 @@ theorem fiberLp_slotExtend
   rw [coe_nnnorm, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem fiberLp3_le_6
+theorem fiberNorm_eLpNorm_three_le_six
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
       lpNorm (fiberLpFun g r s S) 3

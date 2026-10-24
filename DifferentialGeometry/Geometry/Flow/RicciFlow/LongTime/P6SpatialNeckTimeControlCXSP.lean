@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Iterated
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 
@@ -144,7 +145,7 @@ private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
       (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
   ring
 
-theorem exists_spatial_neck_scalar_time_constant_CXSP :
+theorem exists_spatial_neck_scalar_time_constant :
     ∃ Cneck : ℝ, 0 < Cneck ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]

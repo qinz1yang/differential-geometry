@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Survival
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem surv_induction_S146 {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
+theorem surv_induction {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
     {q : (H.stage (Fin.last H.eventCount)).Carrier}
     (B : BackwardPointTrace H j0 (Fin.last H.eventCount) (Fin.le_last _) q)
     (Tgt : (H.stage (Fin.last H.eventCount)).Carrier → Prop) {Kb Abar T : ℝ} (hK : 0 ≤ Kb)
@@ -103,7 +105,7 @@ theorem surv_induction_S146 {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 
       rw [this]; exact hae
     have hprot := hbar i hm ih' (a * c₁) (mul_pos ha hc₁pos) hae'
     have hcross := B.crossing i hm (Fin.le_last _)
-    obtain ⟨y', hy'c, hy'd⟩ := event_survival_S146 (H.event i)
+    obtain ⟨y', hy'c, hy'd⟩ := event_survival (H.event i)
       (fun hK' hℓ' hroom' hRm' hw' => hslab (H.event i).incoming (H.event i).terminal hK' hℓ' hroom' hRm' hw')
       hcross hK hℓ0 (R := Abar) (A := a * c₁) hroom (htube i hm)
       (by simpa only [H.event_output i] using hprot)

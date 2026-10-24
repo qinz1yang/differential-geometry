@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem mvfderiv_coord_BCF (i : Fin 2) (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :
+theorem mvfderiv_coord (i : Fin 2) (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :
     mvfderiv ((𝓡 2).prod (𝓡 1)) (fun q : E2 × Circle => q.1 i) ((0 : E2), (1 : Circle)) v =
       v.1 i := by
   have hproj : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x : E2 => x i) (0 : E2)
@@ -30,10 +30,10 @@ theorem mvfderiv_coord_BCF (i : Fin 2) (v : EuclideanSpace ℝ (Fin 2) × Euclid
   rw [hc.mfderiv]
   rfl
 
-theorem exists_halfChart_circleInterior_example_BCF :
-    ∃ (B : Set E2) (d : HalfChart_BCF B {x : E2 | x 0 = 0}), (0 : E2) ∈ d.O ∧
+theorem exists_halfChart_circleInterior_example :
+    ∃ (B : Set E2) (d : HalfChart B {x : E2 | x 0 = 0}), (0 : E2) ∈ d.O ∧
       0 < d.L 0 + d.κ := by
-  refine exists_halfChart_of_circleInterior_BCF (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
+  refine exists_halfChart_of_circleInterior (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
     (f := Prod.fst) (B₀ := univ) (σ := id) (φ := id) (Oσ := univ) (O := univ) (ι := Unit)
     (ψ := fun _ x => x 0) rfl contDiff_id Topology.IsEmbedding.id
     (fun x => by simpa using Function.injective_id) isOpen_univ (by simp) IsSmoothEmbedding.id
@@ -43,12 +43,12 @@ theorem exists_halfChart_circleInterior_example_BCF :
   intro b
   refine ⟨((EuclideanSpace.single 0 (b ()) : E2), (0 : EuclideanSpace ℝ (Fin 1))), ?_⟩
   funext f
-  exact (mvfderiv_coord_BCF 0 _).trans (by simp)
+  exact (mvfderiv_coord 0 _).trans (by simp)
 
-theorem exists_halfChart_circleCorner_example_BCF :
-    ∃ (B : Set E2) (d : HalfChart_BCF B {x : E2 | x 0 = 0 ∧ x 1 ≤ 0}), (0 : E2) ∈ d.O ∧
+theorem exists_halfChart_circleCorner_example :
+    ∃ (B : Set E2) (d : HalfChart B {x : E2 | x 0 = 0 ∧ x 1 ≤ 0}), (0 : E2) ∈ d.O ∧
       d.L 0 + d.κ = 0 := by
-  refine exists_halfChart_of_circleCorner_BCF (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
+  refine exists_halfChart_of_circleCorner (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
     (f := Prod.fst) (B₀ := univ) (σ := id) (φ := id) (Oσ := univ) (O := univ) (ι := Fin 2)
     (ψ := fun i x => x i) rfl contDiff_id Topology.IsEmbedding.id
     (fun x => by simpa using Function.injective_id) isOpen_univ (by simp) IsSmoothEmbedding.id
@@ -58,6 +58,6 @@ theorem exists_halfChart_circleCorner_example_BCF :
   intro b
   refine ⟨((WithLp.toLp 2 b : E2), (0 : EuclideanSpace ℝ (Fin 1))), ?_⟩
   funext i
-  exact mvfderiv_coord_BCF i _
+  exact mvfderiv_coord i _
 
 end DifferentialGeometry.Topology

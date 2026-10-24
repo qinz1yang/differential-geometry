@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
 import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 

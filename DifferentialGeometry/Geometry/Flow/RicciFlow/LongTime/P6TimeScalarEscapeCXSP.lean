@@ -74,10 +74,12 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTimeWindow_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -128,17 +130,17 @@ private theorem escape_primary_traced_region_CXSP
   rw [ht, hk, ← hr]
   exact h
 
-theorem exists_prepared_time_scalar_escape_CXSP
+theorem exists_prepared_time_scalar_escape
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ Afac : ℝ, 1 < Afac →
       ∃ (Haux m0 Kb Tb : ℝ) (hHaux : 4 ≤ Haux),
         1 / 2 ≤ m0 ∧ 0 < Kb ∧ 0 < Tb ∧
@@ -210,7 +212,7 @@ theorem exists_prepared_time_scalar_escape_CXSP
                   (X.obj (f n)).basepoint (z (f n))).toReal) atTop (𝓝 rho) ∧
                 Tendsto (fun n => metricScalarAt (metric (ind (f n))) (z (f n)) /
                   Qbase (ind (f n))) atTop atTop := by
-  obtain ⟨ε₀, hε₀, hbounded⟩ := exists_prepared_time_bounded_ball_CXSP P g
+  obtain ⟨ε₀, hε₀, hbounded⟩ := exists_prepared_time_bounded_ball P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA
   obtain ⟨Kb, Tb, hKb, hTb, hcanonical⟩ := hb Afac (zero_lt_one.trans hA)
@@ -246,7 +248,7 @@ theorem exists_prepared_time_scalar_escape_CXSP
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
-    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP
+    obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base
       (hsmall i) (hanchorBall i) (hhigh i)
       (fun y hy hyR =>
         (hcanonical (idx i) (time i) (p i) (r i) hi (htime i) (hsmall i)
@@ -309,7 +311,7 @@ theorem exists_prepared_time_scalar_escape_CXSP
     have htheta : 0 < theta := mul_pos hchip (div_pos hβ0 hden)
     have hKprim : 0 < Kprim := div_pos hKm hchip
     obtain ⟨Tm, _hTm, hboundedN⟩ := hboundedM m hmm0
-    obtain ⟨J, hJ, hinnerJets⟩ := exists_inner_jets_of_traced_region_CXSP
+    obtain ⟨J, hJ, hinnerJets⟩ := exists_inner_jets_of_traced_region
       R Rwide theta Kprim hR.le hRRwide htheta hKprim
     refine ⟨J k, zero_le_one.trans (hJ k), ?_⟩
     filter_upwards [hB, htlim.eventually_ge_atTop Tm] with i hi hti
@@ -340,7 +342,7 @@ theorem exists_prepared_time_scalar_escape_CXSP
       escape_primary_traced_region_CXSP hchip hQaux htr
     intro w hw
     exact hinnerJets (H i) (time i) (anchor i) (Qbase i) (hQbase i) htrPrimary k w hw
-  have hconv := exists_stage_pointed_convergence_of_jets_CXSP
+  have hconv := exists_stage_pointed_convergence_of_jets
     (fun i => stage (ind i)) (fun i => metric (ind i)) (fun i => Qbase (ind i))
     (fun i => hQbase (ind i)) (fun i => anchor (ind i)) ε C1 C2 hrho
     (hind.tendsto_atTop.eventually hbase) (fun R hR hRrho k => by

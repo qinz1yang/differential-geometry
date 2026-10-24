@@ -3,11 +3,12 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.ForwardFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
 
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.ODE
@@ -85,7 +86,7 @@ private theorem exists_conjugatingDiffeomorphismFamily
     forward_flow_existence_smooth_neighborhood_of_jointsmooth_field
       (I := I) X_DT T hT hsmoothX
   obtain ⟨Φ_fam, hfam0, hfameq, hfamode⟩ :=
-    exists_diffeomorphism_family_of_integral_curves (I := I) X_DT T Φ
+    time_dependent_vf_manifold_integral_flow_family (I := I) X_DT T Φ
       (fun t ht htT => hdiffeo t ⟨ht, htT⟩)
       (fun t ht htT x => hflow t ⟨ht, htT⟩ x)
   have hfun_eqOn : ∀ s ∈ Set.Ico (0 : ℝ) T,

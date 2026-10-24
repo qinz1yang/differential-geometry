@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+theorem trace_start_R (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {C ρ R0 : ℝ} (hC : 0 < C) (hρ : 0 < ρ)
@@ -62,7 +62,7 @@ theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horiz
         16 * Real.sqrt (C / 3) * Real.sqrt ((t : ℝ) - a) :=
       mul_le_mul_of_nonneg_left hsq (by positivity)
     let Xe := X.restrictFirst (H.activeStage_mono hae) (H.activeStage_mono het)
-    have hb := dist_trace_boot_R_O78 H het Xe B (R0 := R0) hC hρ hq (by linarith) (by linarith)
+    have hb := dist_trace_boot_R H het Xe B (R0 := R0) hC hρ hq (by linarith) (by linarith)
       (fun i hai hit => hEvt i ((H.activeStage_mono hae).trans hai) hit)
       (fun v hev hvt hev' z hz w => by
         have hav : a ≤ v := hae.trans hev
@@ -95,7 +95,7 @@ theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horiz
       let e : Icc (0 : ℝ) H.horizon :=
         ⟨H.time i.succ, H.time_nonneg _, H.time_le_horizon_at _⟩
       have hae : a ≤ e :=
-        (time_lt_of_activeStage_lt_CX2 H a i.succ (haj.trans_lt i.castSucc_lt_succ)).le
+        (time_lt_of_activeStage_lt H a i.succ (haj.trans_lt i.castSucc_lt_succ)).le
       have het : e ≤ t := (H.time_strictMono.monotone hist).trans (H.activeStage_time_le t)
       have hej : H.activeStage e = i.succ := H.activeStage_at_time i.succ
       have hd := hsub e hae het i.succ hej hist A' (haj.trans i.castSucc_lt_succ.le)
@@ -106,7 +106,7 @@ theorem trace_start_R_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horiz
       exact ⟨A'.concat Z⟩
   exact key (H.activeStage a) le_rfl (H.activeStage_mono hat)
 
-theorem regEv_of_oldOutput_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
+theorem regEv_of_oldOutput (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ t) {p : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {ρ : ℝ}
@@ -126,7 +126,7 @@ theorem regEv_of_oldOutput_O78 (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.
     ⟨X.point i.castSucc hai (i.castSucc_lt_succ.le.trans hit),
       (X.crossing i hai hit).mem_terminalRegularRegion (H.event i)⟩
   obtain ⟨E, -, -, hcr, -⟩ :=
-    outgoing_survivor_chart_of_barrier_S88 (x := x) (hout i hai hit) (X.crossing i hai hit)
+    outgoing_survivor_chart_of_barrier (x := x) (hout i hai hit) (X.crossing i hai hit)
   exact ⟨BackwardPointTrace.prepend (BackwardPointTrace.singleton H i.succ z) (E.symm z).val
     (hcr z hz)⟩
 

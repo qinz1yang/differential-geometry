@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtens
 import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
 import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 import DifferentialGeometry.Topology.SphereSeparation.Transport
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section

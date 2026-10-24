@@ -1,5 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 
@@ -114,7 +121,7 @@ theorem extinctBy_extinctionThreshold_of_uniformRecordsAbove_of_nonempty
     habove (max 1 (extinctionThreshold c A + 1)) hb hlt
   have hstage0 : Nonempty (H.stage 0).Carrier :=
     (T.observeInitial (max 1 (extinctionThreshold c A + 1)) hb.le).initial_nonempty
-  have hn : 0 < H.eventCount := @ObservedHistory.eventCount_pos_of_final_empty H hstage0 hemptyH
+  have hn : 0 < H.eventCount := @ObservedHistory.eventCount_pos_of_empty H hstage0 hemptyH
   have hbnd : H.time (Fin.last H.eventCount) ≤ extinctionThreshold c A :=
     T.time_last_le_extinctionThreshold_of_uniformRecordsAbove hB0 hrec hb
   have hTb : H.time (Fin.last H.eventCount) ≤ max 1 (extinctionThreshold c A + 1) :=

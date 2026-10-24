@@ -3,41 +3,14 @@ import Mathlib.Algebra.Field.Periodic
 import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPerturbation
+import DifferentialGeometry.Analysis.Calculus.Taylor
+import DifferentialGeometry.Geometry.Connection.Hessian.Geodesic
 
 noncomputable section
 
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Hyperboloid
-
-private theorem abs_sub_le_third_of_deriv_zero_of_second_deriv_bound
-    {f : ℝ → ℝ} (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContDiffAt ℝ 2 f t)
-    (hzero : deriv f 0 = 0)
-    (hbound : ∀ t ∈ Set.Icc (0 : ℝ) 1, |deriv (deriv f) t| ≤ 2 / 3) :
-    |f 1 - f 0| ≤ 1 / 3 := by
-  have hon : ContDiffOn ℝ (1 + 1 : ℕ) f (Set.uIcc (0 : ℝ) 1) := by
-    rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)]
-    exact fun t ht => (hf t ht).contDiffWithinAt
-  obtain ⟨t, ht, heq⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 1)
-    (show (0 : ℝ) ≠ 1 by norm_num) hon
-  have hd0 := (hf 0 (by simp)).differentiableAt (by norm_num : (2 : ℕ∞ω) ≠ 0) |>.hasDerivAt
-  rw [hzero] at hd0
-  have hwithin : derivWithin f (Set.Icc (0 : ℝ) 1) 0 = 0 := by
-    apply hd0.hasDerivWithinAt.derivWithin
-    exact (uniqueDiffOn_Icc (by norm_num : (0 : ℝ) < 1)) 0 (by simp)
-  have hTaylor : taylorWithinEval f 1 (Set.uIcc (0 : ℝ) 1) 0 1 = f 0 := by
-    rw [show (1 : ℕ) = 0 + 1 from rfl, taylorWithinEval_succ]
-    simp [iteratedDerivWithin_one, hwithin]
-  rw [hTaylor] at heq
-  have ht' : t ∈ Set.Icc (0 : ℝ) 1 := by
-    have hto : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa only [Set.uIoo_of_lt (by norm_num : (0 : ℝ) < 1)] using ht
-    exact ⟨hto.1.le, hto.2.le⟩
-  have hb := hbound t ht'
-  norm_num only [Nat.factorial_succ, Nat.factorial_zero, Nat.cast_mul, Nat.cast_one,
-    Nat.cast_ofNat, one_mul, mul_one, sub_zero, one_pow] at heq
-  rw [iteratedDeriv_succ, iteratedDeriv_one] at heq
-  rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-  linarith only [hb]
 
 section CurveCalculus
 
@@ -58,24 +31,6 @@ private theorem deriv_comp_eq_mvfderiv_velocity
     exact (fderiv_apply_one_eq_deriv (f := f ∘ γ)).symm
   rw [hd]
   exact mvfderiv_comp_apply t hfm hγm _
-
-private theorem deriv_deriv_comp_eq_hessFun
-    (g : SmoothRiemannianMetric I M) {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {γ : ℝ → M} {t : ℝ}
-    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
-    (hgeo : Geometry.Riemannian.Geodesic.HasGeodesicEquationAt g γ t) :
-    deriv (deriv (f ∘ γ)) t = Geometry.Operator.hessFun g f (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) := by
-  rw [Geometry.Connection.hessFun_eq_abstract _ hf]
-  have h := Geometry.Connection.abstractHessian_apply_velocity_of_hasGeodesicEquationAt
-    g (hf.contMDiffAt.of_le (by simp : (2 : ℕ∞ω) ≤ ∞)) hγ
-    (BoundarylessManifold.isInteriorPoint (I := I)) hgeo
-  have h1 : (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm 1 =
-      (1 : TangentSpace 𝓘(ℝ, ℝ) t) := by
-    apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).injective
-    simp only [ContinuousLinearEquiv.apply_symm_apply]
-    rfl
-  simpa only [iteratedDeriv_succ, iteratedDeriv_zero, h1] using h.symm
 
 end CurveCalculus
 
@@ -110,9 +65,9 @@ theorem abs_two_mul_log_time_sub_inner_sub_le_of_isGeodesicOn
     rw [deriv_comp_eq_mvfderiv_velocity
       (hρ.contMDiffAt.of_le (by simp : (2 : ℕ∞ω) ≤ ∞)) (hγ 0 (by simp))]
     exact hzero
-  apply abs_sub_le_third_of_deriv_zero_of_second_deriv_bound hf hd0
+  apply DifferentialGeometry.abs_sub_le_third_of_deriv_eq_zero_of_second_deriv_bound hf hd0
   intro t ht
-  rw [deriv_deriv_comp_eq_hessFun h hρ (hγ t ht) (hgeo t ht)]
+  rw [DifferentialGeometry.Geometry.Connection.deriv_deriv_comp_eq_hessFun h hρ (hγ t ht) (hgeo t ht)]
   exact abs_hessFun_two_mul_log_time_sub_inner_le_of_metricCkENormOn
     U h ξ hp hsmall (hmem t ht) _ (hunit t ht)
 
@@ -153,9 +108,12 @@ theorem not_periodic_two_mul_log_time_sub_inner_of_isGeodesicOn
       (hρ.contMDiffAt.of_le (by simp : (2 : ℕ∞ω) ≤ ∞)) (hγ t ht)]
     exact hglobal.deriv_eq_zero
   have hnonpos := hglobal.deriv_deriv_nonpos (hf t ht).continuousAt
-  rw [deriv_deriv_comp_eq_hessFun h hρ (hγ t ht) (hgeo t ht)] at hnonpos
+  rw [DifferentialGeometry.Geometry.Connection.deriv_deriv_comp_eq_hessFun h hρ (hγ t ht) (hgeo t ht)] at hnonpos
   have hpos := hessFun_two_mul_log_time_sub_inner_lower_bound_of_metricCkENormOn
     U h ξ hp hsmall (hmem t ht) _ (hunit t ht) hzero
+  set v : TangentSpace 𝓘(ℝ, E) (γ t) := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1
+  change ((Geometry.Operator.hessFun h ρ (γ t)) v) v ≤ 0 at hnonpos
+  change 39 / 110 ≤ ((Geometry.Operator.hessFun h ρ (γ t)) v) v at hpos
   linarith only [hnonpos, hpos]
 
 end DifferentialGeometry.Hyperboloid

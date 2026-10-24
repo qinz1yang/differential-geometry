@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverGuarded
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,17 +21,17 @@ universe u
 
 namespace ObservedHistory
 
-theorem one_div_succ_anti_DW {n m : ℕ} (h : n ≤ m) :
+theorem one_div_succ_anti {n m : ℕ} (h : n ≤ m) :
     1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
   one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right h 1)
 
-theorem succ_mul_max_mono_DW {n m : ℕ} (h : n ≤ m) (Q : ℝ) :
+theorem succ_mul_max_mono {n m : ℕ} (h : n ≤ m) (Q : ℝ) :
     ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ ((m : ℝ) + 1) * max ((m : ℝ) + 1) Q := by
   have h1 : (n : ℝ) + 1 ≤ (m : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right h 1
   have h0 : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
   exact mul_le_mul h1 (max_le_max h1 le_rfl) (h0.trans (le_max_left _ _)) (h0.trans h1)
 
-theorem forall_subseq_depthExtendable_of_guarded2_DW
+theorem forall_subseq_depthExtendable_of_guarded2
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -37,7 +39,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
     (c : ℕ → ℝ)
     (hc : ∀ n, 0 < c n)
     (K : ℕ → RetainedCoreHistory.{u})
-    (hKF : K = fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n))
+    (hKF : K = fun n => (F.tower.history (ind n)).rescale (c n) (hc n))
     (Hs : ℕ → ObservedHistory.{u})
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -174,7 +176,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      (pF.rescale_P6N (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
+      (pF.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
     (hacc : ∀ n : ℕ, (q n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (q n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (q n).modelOrder)
@@ -264,7 +266,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
   subst hKh
   have hφn : ∀ n, n ≤ φ n := hφ.id_le
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  obtain ⟨ψ, hψ, hD⟩ := exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_P6HK
+  obtain ⟨ψ, hψ, hD⟩ := exists_subseq_forall_depthExtendable_of_guarded
     (Q := fun n => Q (φ n)) (G := fun n => G (φ n)) (a₀ := fun n => a₀ (φ n))
     F (fun n => ind (φ n)) (fun n => c (φ n)) (fun n => hc (φ n)) _ rfl _
     (fun n => ts (φ n)) (fun n => ys (φ n)) (fun n => R (φ n))
@@ -287,11 +289,11 @@ theorem forall_subseq_depthExtendable_of_guarded2_DW
     (fun n => recordsK (φ n)) (fun T hT C hC => hφt.eventually (hsep T hT C hC))
     (fun T hT => hφt.eventually (hT₀ T hT)) hεle hκU hphi (fun n => hfin (φ n))
     (fun n => hG (φ n)) (fun n => hHI (φ n)) (fun n => hcanK (φ n))
-    (fun n i hi => (hδF (φ n) i hi).trans (one_div_succ_anti_DW (hφn n)))
-    (fun n => (hacc (φ n)).trans (one_div_succ_anti_DW (hφn n)))
+    (fun n i hi => (hδF (φ n) i hi).trans (one_div_succ_anti (hφn n)))
+    (fun n => (hacc (φ n)).trans (one_div_succ_anti (hφn n)))
     (fun n => le_trans (by exact_mod_cast Nat.add_le_add_right (hφn n) 1) (hrad (φ n)))
     (fun n => le_trans (Nat.add_le_add_right (hφn n) 2) (hord (φ n)))
-    (fun n i hi b => (succ_mul_max_mono_DW (hφn n) _).trans (hscaleK (φ n) i hi b))
+    (fun n i hi b => (succ_mul_max_mono (hφn n) _).trans (hscaleK (φ n) i hi b))
     (hφt.eventually hbirthA) (fun n => hpinchK0 (φ n)) (fun n => hslabK (φ n))
     (fun n => hpinchF (φ n)) (fun n => hderF (φ n)) (fun n => ρV (φ n)) (hρV.comp hφt) hC2
     (fun n => hroom (φ n)) (hφt.eventually hdistσ) (hφt.eventually hκR)

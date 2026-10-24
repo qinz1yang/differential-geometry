@@ -217,7 +217,7 @@ theorem continuous_neckRadius (ε : ℝ) : Continuous (fun p : ℝ × ℝ => nec
 
 theorem HasDerivAt.neckRadius {a b : ℝ → ℝ} {a' b' t : ℝ} (ha : HasDerivAt a a' t)
     (hb : HasDerivAt b b' t) :
-    HasDerivAt (fun t => neckRadius ε (a t) (b t))
+    HasDerivAt (fun t => GraphManifold.neckRadius ε (a t) (b t))
       ((a' + b' - deriv (Real.smoothAbs (ε / 4)) (a t - (1 + b t)) * (a' - b')) / 2) t := by
   have habs : HasDerivAt (Real.smoothAbs (ε / 4)) (deriv (Real.smoothAbs (ε / 4))
       (a t - (1 + b t))) (a t - (1 + b t)) :=
@@ -284,8 +284,7 @@ theorem neckRatioSq_eq_one (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + τ)
 theorem contDiffAt_neckRatioSq (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + τ) :
     ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => neckRatioSq ε p.1 p.2) (σ, τ) := by
   by_cases hσ : σ < (1 + τ - ε / 4) ^ 2
-  ·
-    have hopen : IsOpen {p : ℝ × ℝ | ε / 4 < 1 + p.2 ∧ p.1 < (1 + p.2 - ε / 4) ^ 2} :=
+  · have hopen : IsOpen {p : ℝ × ℝ | ε / 4 < 1 + p.2 ∧ p.1 < (1 + p.2 - ε / 4) ^ 2} :=
       (isOpen_lt continuous_const (continuous_const.add continuous_snd)).inter
         (isOpen_lt continuous_fst
           (((continuous_const.add continuous_snd).sub continuous_const).pow 2))
@@ -694,8 +693,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     have hcpos : 0 ≤ c₁ * (1 + X) :=
       mul_nonneg hc₁0 (by linarith only [hXb.1])
     nlinarith only [hapos, hcpos]
-  ·
-    have hzone : ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h - (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1)) := by
+  · have hzone : ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h - (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1)) := by
       by_contra hlt
       have := deriv_smoothAbs_lt_one (show 0 < ε / 4 by positivity) (not_le.mp hlt)
       rw [← hX] at this

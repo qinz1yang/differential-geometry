@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.ODE.Riccati
 
 set_option autoImplicit false
 noncomputable section
@@ -36,27 +39,19 @@ theorem ancient_positive_quadratic_ode_profile {f : ℝ → ℝ}
   have hT : 0 < 3 / (2 * f 0) := by positivity
   refine ⟨hT, ?_⟩
   intro t ht
-  let q : ℝ → ℝ := fun s => (f s)⁻¹ + (2 / 3) * s
-  have hqcont : ContinuousOn q (Iic 0) :=
-    (hcont.inv₀ (fun s hs => (hpos s hs).ne')).add
-      (continuous_const.mul continuous_id).continuousOn
-  have hqderiv (s : ℝ) (hs : s < 0) : HasDerivAt q 0 s := by
-    have h := ((hderiv s hs).inv (hpos s hs.le).ne').add
-      ((hasDerivAt_id s).const_mul (2 / 3))
-    have hc : -((2 / 3) * f s ^ 2) / f s ^ 2 + (2 / 3) * 1 = 0 := by
-      field_simp [(hpos s hs.le).ne']
-      ring
-    exact h.congr_deriv hc
-  have hq := ancient_eq_terminal_of_deriv_zero hqcont hqderiv ht
-  have htpos := hpos t ht
-  have hden : 0 < 3 / (2 * f 0) - t := by linarith
-  dsimp only [q] at hq
-  simp only [mul_zero, add_zero, inv_eq_one_div] at hq
-  apply (eq_div_iff (mul_pos (by norm_num) hden).ne').mpr
-  have hinv : 1 / f t = 1 / f 0 - (2 / 3) * t := by linarith
-  have hm := congrArg (fun r : ℝ => r * f t) hinv
-  field_simp [htpos.ne', hf0.ne'] at hm ⊢
-  nlinarith
+  have hgen := DifferentialGeometry.Analysis.ODE.eq_div_one_sub_mul_of_hasDerivAt_mul_sq
+    hcont hpos hderiv t ht
+  have htden : 0 < 1 - (2 / 3) * f 0 * t := by
+    have : (2 / 3) * f 0 * t ≤ 0 := by
+      nlinarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 2 / 3) hf0.le, ht]
+    linarith
+  have hTden : 0 < 2 * (3 / (2 * f 0) - t) := by
+    have : 0 < 3 / (2 * f 0) - t := by
+      have hposT : 0 < 3 / (2 * f 0) := hT
+      linarith
+    nlinarith
+  rw [hgen]
+  field_simp [htden.ne', hTden.ne']
 
 private theorem ancient_continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
     {f : ℝ → P → ℝ}

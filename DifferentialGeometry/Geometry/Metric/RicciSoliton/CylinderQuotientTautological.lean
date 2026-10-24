@@ -1,5 +1,5 @@
 import Mathlib
-import DifferentialGeometry.Bundle.ProjectiveSpace.Tautological
+import DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 

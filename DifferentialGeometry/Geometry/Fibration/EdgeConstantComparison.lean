@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-theorem exists_scaled_minimizing_seg_KA4 (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧ ∀ t : ℝ, 0 ≤ t → t ≤ dist x y →
@@ -109,7 +109,7 @@ local instance instMetricC_TCP03E_KA4
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem circle_test_of_scaled_KA4
+theorem circle_test_of_scaled
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) {x z : X} (hx : x ∈ ball j (200 * ρ j))
     (hz : z ∈ ball j (201 * 10000 * ρ j)) (hd : 201 * ρ j < dist x z)
@@ -129,13 +129,13 @@ theorem circle_test_of_scaled_KA4
           isMetricNorm_of_riemannianBundle gR
         intrinsicGeodesic gR hnR x (R • w₀) (dist x z) = z) :
     ‖ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ -
-      (ρ j / dist x z) • (circleRaw_KA3 P j z - circleRaw_KA3 P j x)‖ < γ := by
+      (ρ j / dist x z) • (circleRaw P j z - circleRaw P j x)‖ < γ := by
   have hrj := hρ j
   have htest := (P.circleAdapted j hj).test
   have hgj := hgeo (ρ j) hrj
-  have hxR : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+  have hxR : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball hrj hx
   have hzR : (ρ j)⁻¹ * dist z j < 201 * 10000 := by
-    have := inv_mul_dist_lt_of_mem_ball_LC87 hrj hz
+    have := inv_mul_dist_lt_of_mem_ball hrj hz
     linarith
   have hdR : 201 < (ρ j)⁻¹ * dist x z := by
     rw [lt_inv_mul_iff₀ hrj]
@@ -155,7 +155,7 @@ theorem circle_test_of_scaled_KA4
   rw [hlin, hinv] at hT
   exact hT
 
-theorem edge_test_of_scaled_KA4
+theorem edge_test_of_scaled
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x x' : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hx' : x' ∈ ball j (1000 * Δ * ρ j)) (hd : 100 * Δ * ρ j < dist x x')
@@ -175,14 +175,14 @@ theorem edge_test_of_scaled_KA4
           isMetricNorm_of_riemannianBundle gR
         intrinsicGeodesic gR hnR x (R • w₀) (dist x x') = x') :
     |ρ j * mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x w₀ -
-      ρ j / dist x x' * (edgeRaw_KA3 L j x' - edgeRaw_KA3 L j x)| < σc := by
+      ρ j / dist x x' * (edgeRaw L j x' - edgeRaw L j x)| < σc := by
   have hrj := hρ j
   have hgj := hgeo (ρ j) hrj
   have hxR : (ρ j)⁻¹ * dist x j < 100 * Δ := by
-    have := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+    have := inv_mul_dist_lt_of_mem_ball hrj hx
     linarith
   have hx'R : (ρ j)⁻¹ * dist x' j < 1000 * Δ := by
-    have := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx'
+    have := inv_mul_dist_lt_of_mem_ball hrj hx'
     linarith
   have hdR : 100 * Δ < (ρ j)⁻¹ * dist x x' := by
     rw [lt_inv_mul_iff₀ hrj]
@@ -192,7 +192,7 @@ theorem edge_test_of_scaled_KA4
     rw [scaleMetric_inner, gInner_smul_self, hw₀]
     field_simp
   have hcen := L.edge.chart_center j hj
-  unfold EdgeFamily.coord edgeRaw_KA3
+  unfold EdgeFamily.coord edgeRaw
   rw [dite_eq_left hj, dite_eq_left hj]
   let C := L.edge.chart j hj
   let hMc : CompleteSpace X := complete_of_compact
@@ -232,13 +232,13 @@ theorem edge_test_of_scaled_KA4
 theorem edge_value_KA4
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
-    |L.edge.coord j x - edgeRaw_KA3 L j x| < μ * Δ := by
+    |L.edge.coord j x - edgeRaw L j x| < μ * Δ := by
   have hrj := hρ j
   have hxR : (ρ j)⁻¹ * dist x j < 100 * Δ := by
-    have := inv_mul_dist_lt_of_mem_ball_LC87 hrj hx
+    have := inv_mul_dist_lt_of_mem_ball hrj hx
     linarith
   have hcen := L.edge.chart_center j hj
-  unfold EdgeFamily.coord edgeRaw_KA3
+  unfold EdgeFamily.coord edgeRaw
   rw [dite_eq_left hj, dite_eq_left hj]
   let C := L.edge.chart j hj
   let hMc : CompleteSpace X := complete_of_compact
@@ -257,40 +257,40 @@ theorem edge_value_KA4
     exact hxR
   exact C.value x hxB
 
-theorem edge_lift_KA4 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem edge_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ L.edge.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
     ∃ y, |(ρ j)⁻¹ * dist x y - t| ≤ 3 * b ∧
-      |edgeRaw_KA3 L j y - edgeRaw_KA3 L j x - t| < 2 * b ∧
+      |edgeRaw L j y - edgeRaw L j x - t| < 2 * b ∧
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3 L hj
-  obtain ⟨f', hf'⟩ := exists_finOne_split_KA3 f
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split L hj
+  obtain ⟨f', hf'⟩ := exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift_KA4 X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
+  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
     f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
   rw [hf' y, hf' x, hf y, hf x] at h2
-  have he : EuclideanSpace.single (0 : Fin 1) (edgeRaw_KA3 L j y) -
-      EuclideanSpace.single 0 (edgeRaw_KA3 L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
-      EuclideanSpace.single 0 (edgeRaw_KA3 L j y - edgeRaw_KA3 L j x - t) := by
+  have he : EuclideanSpace.single (0 : Fin 1) (edgeRaw L j y) -
+      EuclideanSpace.single 0 (edgeRaw L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
+      EuclideanSpace.single 0 (edgeRaw L j y - edgeRaw L j x - t) := by
     ext k
     fin_cases k
     simp
   rw [he, PiLp.norm_single, Real.norm_eq_abs] at h2
   exact h2
 
-theorem edge_raw_coarse_KA4
+theorem edge_raw_coarse
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < b⁻¹)
     (hz : (ρ j)⁻¹ * dist z j < b⁻¹) :
-    |edgeRaw_KA3 L j y - edgeRaw_KA3 L j z| ≤ (ρ j)⁻¹ * dist y z + b := by
+    |edgeRaw L j y - edgeRaw L j z| ≤ (ρ j)⁻¹ * dist y z + b := by
   have hrj := hρ j
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3 L hj
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split L hj
   have hyB : y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace j b⁻¹ := by
     change @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist y j < b⁻¹
     rw [MetricSpace.rescale_dist]; exact hy
@@ -306,7 +306,7 @@ theorem edge_raw_coarse_KA4
   rw [hf y, hf z, Real.dist_eq] at hfst
   linarith [(abs_le.mp hd).2]
 
-theorem long_test_scalar_KA4 {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0 ≤ b) (hb : b ≤ 1 / 1000)
+theorem long_test_scalar {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0 ≤ b) (hb : b ≤ 1 / 1000)
     (hq : 1 / (ℓ + 3 * b) ≤ q) (hU : ℓ - 2 * b ≤ U) (hT : |T - q * U| < σ') :
     1 - (σ' + b) ≤ T := by
   have hden : 0 < ℓ + 3 * b := by linarith
@@ -323,7 +323,7 @@ theorem long_test_scalar_KA4 {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0
   have h2 : q * (ℓ - 2 * b) ≤ q * U := mul_le_mul_of_nonneg_left hU hq0
   linarith [(abs_lt.mp hT).1]
 
-theorem rank_one_reference_side_KA4 (A : ℝ² →L[ℝ] ℝ¹)
+theorem rank_one_reference_side (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     {v Wz Wx : ℝ²} {c : ℝ¹} {Uz Ux s E₀ γ G : ℝ}
     (hz : ‖s • EuclideanSpace.single 0 Uz - A Wz - c‖ < E₀)
@@ -331,7 +331,7 @@ theorem rank_one_reference_side_KA4 (A : ℝ² →L[ℝ] ℝ¹)
     (ht : ‖v - (1 / 400 : ℝ) • (Wz - Wx)‖ < γ) :
     (G - 2 * E₀) / 400 - γ ≤ A v 0 := by
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  have hd := norm_sub_sub_lt_of_affine_KA3 A hz hx
+  have hd := norm_sub_sub_lt_of_affine A hz hx
   have h0 := PiLp.norm_apply_le (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) -
     A (Wz - Wx) : ℝ¹) 0
   have hc0 : (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) - A (Wz - Wx) : ℝ¹) 0 =
@@ -352,12 +352,12 @@ theorem rank_one_reference_side_KA4 (A : ℝ² →L[ℝ] ℝ¹)
   have h1' := (abs_le.mp h1).1
   linarith
 
-theorem edge_own_side_KA4
+theorem edge_own_side
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x y : X} (hx100 : x ∈ ball j (100 * Δ * ρ j))
     (hy1000 : y ∈ ball j (1000 * Δ * ρ j)) (hΔ : 3 ≤ Δ) (hbpos : 0 < b) (hb1 : b ≤ 1 / 1000)
     (hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y) (hD2 : dist x y ≤ (200 * Δ + 3 * b) * ρ j)
-    (hlift : |edgeRaw_KA3 L j y - edgeRaw_KA3 L j x - 200 * Δ| < 2 * b)
+    (hlift : |edgeRaw L j y - edgeRaw L j x - 200 * Δ| < 2 * b)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
     (hgy : ∀ (R : ℝ) (hR : 0 < R),
         let hMc : CompleteSpace X := complete_of_compact
@@ -376,21 +376,21 @@ theorem edge_own_side_KA4
     1 - (σc + b) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x w₀ ∧ 0 ≤ σc := by
   have hrj := hρ j
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
-  have hT := edge_test_of_scaled_KA4 L hj hx100 hy1000 (by nlinarith) w₀ hw₀ hgy
+  have hT := edge_test_of_scaled L hj hx100 hy1000 (by nlinarith) w₀ hw₀ hgy
   have hq : 1 / (200 * Δ + 3 * b) ≤ ρ j / dist x y := by
     rw [div_le_div_iff₀ (by positivity) hDpos]
     linarith
-  exact ⟨long_test_scalar_KA4 (by linarith) hbpos.le hb1 hq
+  exact ⟨long_test_scalar (by linarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
 
-theorem edge_reference_side_KA4
+theorem edge_reference_side
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x y z : X} (hx : x ∈ ball i (10 * ρ i))
     (hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j) (hΔ : 3 ≤ Δ) (hbinv : 1000 * Δ ≤ b⁻¹)
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1 / 1000) (hdxy : |(ρ j)⁻¹ * dist x y - 200 * Δ| ≤ 3 * b)
     (hyj : (ρ j)⁻¹ * dist y j < 14 * Δ + 4 * 10 + 200 * Δ + 4 * b)
-    (hlift : |edgeRaw_KA3 P.toLocalChartFamily j y - edgeRaw_KA3 P.toLocalChartFamily j x -
+    (hlift : |edgeRaw P.toLocalChartFamily j y - edgeRaw P.toLocalChartFamily j x -
       200 * Δ| < 2 * b)
     (hxz : dist x z = 400 * ρ i) (hzy : dist z y = dist x y - 400 * ρ i)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
@@ -411,9 +411,9 @@ theorem edge_reference_side_KA4
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j z) -
-        A (circleRaw_KA3 P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j z) -
+        A (circleRaw P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ < E₀) :
     1 - (γ + E₀ + b) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
   have hri := hρ i
@@ -427,7 +427,7 @@ theorem edge_reference_side_KA4
     rw [dist_comm z x] at this
     linarith
   have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_of_scaled_KA4 P hi hxi2 hzi2 (by linarith) w₀ hw₀ hgz
+  have hT := circle_test_of_scaled P hi hxi2 hzi2 (by linarith) w₀ hw₀ hgz
   rw [hxz] at hT
   have hq4 : ρ i / (400 * ρ i) = 1 / 400 := by field_simp
   rw [hq4] at hT
@@ -438,23 +438,23 @@ theorem edge_reference_side_KA4
     have h2 : dist z j < ρ j * (500 + 14 * Δ) := by nlinarith
     have := (inv_mul_lt_iff₀ hrj).mpr h2
     linarith
-  have hco := edge_raw_coarse_KA4 P.toLocalChartFamily hj hyjb hzjb
+  have hco := edge_raw_coarse P.toLocalChartFamily hj hyjb hzjb
   rw [dist_comm y z, hzy] at hco
   have h4 : (ρ j)⁻¹ * (400 * ρ i) = 400 * (ρ i / ρ j) := by field_simp
   have hdd : (ρ j)⁻¹ * (dist x y - 400 * ρ i) ≤ 200 * Δ + 3 * b - 400 * (ρ i / ρ j) := by
     rw [mul_sub, h4]
     linarith [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * b ≤
-      edgeRaw_KA3 P.toLocalChartFamily j z - edgeRaw_KA3 P.toLocalChartFamily j x := by
+      edgeRaw P.toLocalChartFamily j z - edgeRaw P.toLocalChartFamily j x := by
     linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * b ≤ (ρ j / ρ i) *
-      (edgeRaw_KA3 P.toLocalChartFamily j z - edgeRaw_KA3 P.toLocalChartFamily j x) := by
+      (edgeRaw P.toLocalChartFamily j z - edgeRaw P.toLocalChartFamily j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
     linarith
-  have hR := rank_one_reference_side_KA4 A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
+  have hR := rank_one_reference_side A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
   have hsb : 6 * (ρ j / ρ i) * b ≤ 400 * b := by
     have : ρ j / ρ i ≤ 101 / 100 := hs2.le
     nlinarith
@@ -466,7 +466,7 @@ theorem edge_reference_side_KA4
     linarith
   linarith
 
-theorem edge_component_saturation_KA4
+theorem edge_component_saturation
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -474,9 +474,9 @@ theorem edge_component_saturation_KA4
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j z) -
-        A (circleRaw_KA3 P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j z) -
+        A (circleRaw P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ < E₀) :
     0 ≤ σc ∧ ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + σc + E₀ + b) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w₀ ∧
       1 - (γ + σc + E₀ + b) ≤
@@ -484,12 +484,12 @@ theorem edge_component_saturation_KA4
   have hri := hρ i
   have hrj := hρ j
   have hrj2 : 99 / 100 * ρ i < ρ j := by have := hs.1; rwa [lt_div_iff₀ hri] at this
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+  have hγ0 := circle_quality_nonneg P hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
-    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
+    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
   have hΔ0 : 0 < Δ := by linarith
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
@@ -498,7 +498,7 @@ theorem edge_component_saturation_KA4
   have hb1 : b ≤ 1 / 1000 := hb.trans (by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith)
   have hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j := mem_ball.mp hxj
-  obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift_KA4 P.toLocalChartFamily hj (t := 200 * Δ) hxjd
+  obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift P.toLocalChartFamily hj (t := 200 * Δ) hxjd
     (by positivity) (by linarith)
   have hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
     have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by linarith [(abs_le.mp hdxy).1]
@@ -511,7 +511,7 @@ theorem edge_component_saturation_KA4
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
   have h400 : 400 * ρ i ≤ dist x y := by nlinarith
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
@@ -522,21 +522,21 @@ theorem edge_component_saturation_KA4
     have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith
     have := (inv_mul_lt_iff₀ hrj).mp h'
     linarith
-  obtain ⟨hown, hσc⟩ := edge_own_side_KA4 P.toLocalChartFamily hj hx100 hy1000 hΔ hbpos hb1 hD1
+  obtain ⟨hown, hσc⟩ := edge_own_side P.toLocalChartFamily hj hx100 hy1000 hΔ hbpos hb1 hD1
     hD2 hlift w₀ hw₀ hgy
-  have href := edge_reference_side_KA4 P hi hj hs hx hxjd hΔ hbinv hbpos.le hb1 hdxy hyj hlift hxz
+  have href := edge_reference_side P hi hj hs hx hxjd hΔ hbinv hbpos.le hb1 hdxy hyj hlift hxz
     hzy
     w₀ hw₀ hgz A hA hTR
   exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
 
-theorem smulRight_single_apply_KA4 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem smulRight_single_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : V →L[ℝ] ℝ) (v : V) :
     L.smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) v = EuclideanSpace.single 0 (L v) := by
   ext k
   fin_cases k
   simp
 
-theorem edge_derivative_comparison_KA4
+theorem edge_derivative_comparison
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -544,9 +544,9 @@ theorem edge_derivative_comparison_KA4
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j z) -
-        A (circleRaw_KA3 P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ < E₀)
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j z) -
+        A (circleRaw P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ < E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w) -
         A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
@@ -556,16 +556,16 @@ theorem edge_derivative_comparison_KA4
   have hrj := hρ j
   let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
   have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E3) x, ‖v‖ = Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
-    norm_tangent_radialScaled_KA4 g hri x
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+    norm_tangent_radialScaled g hri x
+  have hγ0 := circle_quality_nonneg P hi
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
-    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
+    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
   obtain ⟨hσc, w₀, hw₀, h1, h2⟩ :=
-    edge_component_saturation_KA4 P hi hj hs hx hxj hΔ hb A hA hTR
+    edge_component_saturation P hi hj hs hx hxj hΔ hb A hA hTR
   set ε' := γ + σc + E₀ + b with hε'
   have hε0 : 0 ≤ ε' := add_nonneg (add_nonneg (add_nonneg hγ0 hσc) hE0) hbpos.le
   have hxi : x ∈ ball i (200 * ρ i) :=
@@ -584,14 +584,14 @@ theorem edge_derivative_comparison_KA4
     mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x
   have hfv : ∀ v, f v = (ρ j / ρ i) • EuclideanSpace.single 0
       (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply_KA4]
+    rw [hfdef, smul_apply, smulRight_single_apply]
   have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.edge.coord j) x :=
     ((EdgeFamily.contMDiffOn_coord P.edge hj).contMDiffAt (isOpen_ball.mem_nhds hx100)
       ).mdifferentiableAt (by simp)
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v| ≤
       (1 + σc) / ρ j * Real.sqrt (g.inner x v v) := fun v =>
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hdiff
-      (fun y _ z _ => EdgeFamily.coord_lipschitz_KA2 P.edge (by linarith only [hσc]) hj y z) v
+      (fun y _ z _ => EdgeFamily.coord_lipschitz P.edge (by linarith only [hσc]) hj y z) v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -623,7 +623,7 @@ theorem edge_derivative_comparison_KA4
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-    have h := circleAdapted_gram_upper_KA2 P hγ0 hi hxi v
+    have h := circleAdapted_gram_upper P hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
@@ -666,62 +666,62 @@ theorem edge_derivative_comparison_KA4
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-theorem edge_value_comparison_KA4
+theorem edge_value_comparison
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hx100 : x ∈ ball j (100 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j x) -
-        A (circleRaw_KA3 P i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+        A (circleRaw P i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ < E₀) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edge.coord j x) -
         A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ <
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
       ρ j / ρ i * (μ * Δ) + E₀ + γ := by
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hρ i]
   have hvj := edge_value_KA4 P.toLocalChartFamily hj hx100
-  have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x‖ < γ := by
-    have h := (circleAdapted_physical_KA2 P hγ hi).1 x hxi
+  have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x‖ < γ := by
+    have h := (circleAdapted_physical P hγ hi).1 x hxi
     rw [circleRaw_KA3_eq P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  set uj := edgeRaw_KA3 P.toLocalChartFamily j
+  set uj := edgeRaw P.toLocalChartFamily j
   set ηj := P.edge.coord j
   have hdec : (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x) -
       A (cgpCircleCoord P.toLocalChartFamily i hi x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (uj i) =
       (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x - uj x) +
-        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3 P i x) -
+        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)) -
-        A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x) := by
+        A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x) := by
     have hsub : (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) =
         EuclideanSpace.single 0 (ηj x) - EuclideanSpace.single 0 (uj x) :=
       PiLp.single_sub 2 (0 : Fin 1)
     rw [map_sub, hsub, smul_sub]
     abel
   rw [hdec]
-  have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x)‖ < γ := by
+  have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
     exact (A.le_opNorm _).trans (by
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hAn
-        (norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x)))
+        (norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)))
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * (μ * Δ) := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le
   calc _ ≤ ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) +
-        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3 P i x) -
+        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i))‖ +
-        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x)‖ := norm_sub_le _ _
+        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ := norm_sub_le _ _
     _ ≤ (‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ +
-        ‖(ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3 P i x) -
+        ‖(ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)‖) +
-        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P i x)‖ := by
+        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith only [h1, hTR, h3]
 
-theorem tcp03_edge_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -738,48 +738,48 @@ theorem tcp03_edge_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
         (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j x) -
-              A (circleRaw_KA3 P i x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ <
+            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+              A (circleRaw P i x) -
+              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edge.coord j x) -
                 A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ ≤
+                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ ≤
               θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w) -
                   A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
-  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_KA3 hE₀ hν hν1 (j := 1) le_rfl one_le_two
+  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := pair hE₀ hν hν1 (j := 1) le_rfl one_le_two
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 1000, by positivity, fun Δ hΔ => ?_⟩
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨η, hη, hk1⟩ := h1 (10 + 2 * (14 * Δ)) (by positivity)
   refine ⟨min η (min (θ ^ 2 / 2000) (1 / (1000 * Δ))), lt_min hη (lt_min hE₀ (by positivity)), ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hμ hτ
     hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσc hμΔ hσL i hi j hj hmeet
-  have hγ0 := circle_quality_nonneg_KA4 P hi
+  have hγ0 := circle_quality_nonneg P hi
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have hbη : b ≤ η := hb.trans (min_le_left _ _)
   have hbθ : b ≤ θ ^ 2 / 2000 := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbΔ : b ≤ 1 / (1000 * Δ) := hb.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hsec₁ := tcp02_sectional_KA3 P hσ₁ (by linarith only [hσ₁1]) hσL i
-  have hno := circle_no_three_KA3 P.circle hi hν3 hβ3
-  obtain ⟨-, -, -, hedge, -, -⟩ := fc07_input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
+  have hsec₁ := sectional P hσ₁ (by linarith only [hσ₁1]) hσL i
+  have hno := circle_no_three P.circle hi hν3 hβ3
+  obtain ⟨-, -, -, hedge, -, -⟩ := input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj hmeet
-  obtain ⟨-, -, -, hE1, -⟩ := tcp01_row P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨-, -, -, hE1, -⟩ := exists_comparison_list_of_circle_centre P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hE1 j hj hmeet
   let Ai := P.circleAdapted i hi
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
-  obtain ⟨f', hf'⟩ := exists_finOne_split_KA3 f
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split P.toLocalChartFamily hj
+  obtain ⟨f', hf'⟩ := exists_finOne_split f
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
     hratio.2 (by rw [dist_comm]; linarith only [hdist]) hsec₁ hno Y Ai.Y mY Ai.instY q Ai.a b (β 2) hbη hβ2σ f'
     Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j x) -
-        A (circleRaw_KA3 P i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3 P.toLocalChartFamily j i)‖ <
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+        A (circleRaw P i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
     rw [circleRaw_KA3_eq P hi, ← hf x, ← hf i]
@@ -790,7 +790,7 @@ theorem tcp03_edge_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
     have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
       rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hΔ, hρ j]
-    have hv := edge_value_comparison_KA4 P hγ0 hi hj hx hx100 A hA
+    have hv := edge_value_comparison P hγ0 hi hj hx hx100 A hA
       (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
@@ -802,10 +802,10 @@ theorem tcp03_edge_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
         (mul_le_mul_of_nonneg_left hμΔ (by norm_num))
     linarith only [hv, hvalue, hγ, hθ2, hθ]
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
-    have hd := edge_derivative_comparison_KA4 P hi hj hs hx hxj hΔ hbΔ A hA hTR w
+    have hd := edge_derivative_comparison P hi hj hs hx hxj hΔ hbΔ A hA hTR w
     have hbpos : 0 < b := by
       exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ f
-    obtain ⟨hσc0, -⟩ := edge_component_saturation_KA4 P hi hj hs hx hxj hΔ hbΔ A hA hTR
+    obtain ⟨hσc0, -⟩ := edge_component_saturation P hi hj hs hx hxj hΔ hbΔ A hA hTR
     set ε' := γ + σc + θ ^ 2 / 2000 + b with hε'
     have hε0 : 0 ≤ ε' := by positivity
     have hb := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by

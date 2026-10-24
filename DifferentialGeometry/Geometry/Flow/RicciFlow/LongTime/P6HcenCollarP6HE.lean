@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CapWindowWitnessP6CW
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ private local instance capCollarSigmaCompact_P6HE (D : ℝ) :
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Cs Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ Cs ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -111,7 +113,7 @@ theorem exists_collarWitness_of_standardClose_P6HE {ε : ℝ} (hε : 0 < ε) (h�
     have hR0 : 0 ≤ metricScalarAt E.outputMetric (S'.window z) :=
       le_trans (by positivity) hRout
     have hCgC2 : Cg ≤ C2 := (le_max_right _ _).trans hC2
-    refine (abs_mfderiv_metricScalarAt_le_of_scaled_jet_P6CW E.outputMetric hq hc₀ _ h1 hRout
+    refine (abs_mfderiv_metricScalarAt_le_of_scaled_jet E.outputMetric hq hc₀ _ h1 hRout
       w).trans ?_
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
@@ -175,41 +177,41 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-def capCollarCs_P6HE (η : ℝ) : ℝ :=
+def capCollarCs (η : ℝ) : ℝ :=
   if h : 0 < η ∧ η < 1 / 11 then
     Classical.choose
-      (MetricCutCapEvent.PresentedStaticCap.exists_collarWitness_of_standardClose_P6HE.{u}
+      (MetricCutCapEvent.PresentedStaticCap.exists_collarWitness_of_standardClose.{u}
         h.1 h.2)
   else 1
 
-theorem capCollarCs_spec_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs_P6HE.{u} ε ∧ 0 < εcap ∧
+theorem capCollarCs_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+    ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs.{u} ε ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
-      ∀ C1 C2 : ℝ, capCollarCs_P6HE.{u} ε ≤ C1 → capCollarCs_P6HE.{u} ε ≤ C2 →
+      ∀ C1 C2 : ℝ, capCollarCs.{u} ε ≤ C1 → capCollarCs.{u} ε ≤ C2 →
       ∀ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
       ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.window x),
         W.capTubeHasNeckChart ε := by
-  unfold capCollarCs_P6HE
+  unfold capCollarCs
   rw [dite_eq_left ⟨hε, hε'⟩]
   exact Classical.choose_spec
-    (MetricCutCapEvent.PresentedStaticCap.exists_collarWitness_of_standardClose_P6HE.{u} hε hε')
+    (MetricCutCapEvent.PresentedStaticCap.exists_collarWitness_of_standardClose.{u} hε hε')
 
-theorem capCollar_of_record_P6HE {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs_P6HE.{u} ε ∧ 0 < εcap ∧
+theorem capCollar_of_record {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+    ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ capCollarCs.{u} ε ∧ 0 < εcap ∧
     StandardCap.transitionEnd + 10 < Rcap ∧
     ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
       (R : GeometricCutoffRecord H i p), (∀ b, (R.static b).hasCanonicalWindow) →
       p.modelAccuracy ≤ εcap → Rcap ≤ p.modelRadius → mcap ≤ p.modelOrder →
-      ∀ C1 C2 : ℝ, capCollarCs_P6HE.{u} ε ≤ C1 → capCollarCs_P6HE.{u} ε ≤ C2 →
+      ∀ C1 C2 : ℝ, capCollarCs.{u} ε ≤ C1 → capCollarCs.{u} ε ≤ C2 →
       ∀ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
         ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 ((R.static b).window x),
           W.capTubeHasNeckChart ε := by
-  obtain ⟨Rcap, mcap, εcap, hCs, hεcap, hR, hev⟩ := capCollarCs_spec_P6HE.{u} hε hε'
+  obtain ⟨Rcap, mcap, εcap, hCs, hεcap, hR, hev⟩ := capCollarCs_spec.{u} hε hε'
   exact ⟨Rcap, mcap, εcap, hCs, hεcap, hR,
     fun R hcan hacc hrad hord C1 C2 h1 h2 b x hx =>
       hev (R.static b) (hcan b) hacc hrad hord C1 C2 h1 h2 x hx⟩

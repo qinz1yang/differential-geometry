@@ -126,8 +126,7 @@ theorem exists_isOpen_eventually_injOn_isLocalDiffeomorphAt {m : ℕ} (hm : 1 �
     refine hj.1 (ball_subset_closedBall hx.2.2) (ball_subset_closedBall hx'.2.2) ?_
     change ψ (hs j (φ.symm (φ x))) = ψ (hs j (φ.symm (φ x')))
     rw [φ.left_inv hx.1, φ.left_inv hx'.1, hxx']
-  ·
-    let c := interiorChart I ∞ a
+  · let c := interiorChart I ∞ a
     let d := interiorChart J ∞ (h a)
     have hxc : x ∈ c.source := by
       refine ⟨?_, hx.2.1⟩

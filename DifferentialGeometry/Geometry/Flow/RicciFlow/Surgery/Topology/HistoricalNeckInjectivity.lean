@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckLift
-import DifferentialGeometry.Geometry.Neck.InjectivityRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.InjectivityRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 
 noncomputable section
 open Set Bundle Manifold

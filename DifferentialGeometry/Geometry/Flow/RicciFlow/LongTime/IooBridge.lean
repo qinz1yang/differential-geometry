@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem defect_pt_eq_S132 {A : OrientedThreeStage.{u}} (g : A.Metric) {x y : A.Carrier} (h : x = y)
+theorem defect_pt_eq {A : OrientedThreeStage.{u}} (g : A.Metric) {x y : A.Carrier} (h : x = y)
     (c η : ℝ)
     (hx : ∀ V : TangentSpace ThreeModel x,
       |2 * c * ricciTensor g x V V + g.inner x V V| ≤ η * g.inner x V V) :
@@ -23,7 +24,7 @@ theorem defect_pt_eq_S132 {A : OrientedThreeStage.{u}} (g : A.Metric) {x y : A.C
   subst h
   exact hx
 
-theorem ioo_of_ico_S132 {X : Type*} [TopologicalSpace X]
+theorem ioo_of_ico {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (K : ObservedHistory.{u}) {pp : CutoffParameters}
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i pp) {t : ℝ}
     (hscale : ∀ i : Fin K.eventCount, K.time i.succ = t →
@@ -56,7 +57,7 @@ theorem ioo_of_ico_S132 {X : Type*} [TopologicalSpace X]
   have hmem : ∀ r : Icc (0 : ℝ) K.horizon, (r : ℝ) ∈ Icc t (2 * t) → (r : ℝ) ∈ Ico a b :=
     fun r hr => ⟨hat.trans hr.1, by linarith [hr.2]⟩
   obtain ⟨first', last', ordered', a', ha', -, -, stages', φ', hφ', hheq'⟩ :=
-    hlift_Ioo_core_S89 K records hscale hrc B hB (α := fun r => (K.stage (K.activeStage r)).Carrier)
+    hlift_Ioo_core K records hscale hrc B hB (α := fun r => (K.stage (K.activeStage r)).Carrier)
       (Icc t (2 * t))
       (fun r hrs q => K.backwardSurvivorMap first last ordered (K.activeStage r)
         (stages r (hmem r hrs)).1 (stages r (hmem r hrs)).2 (φ q))

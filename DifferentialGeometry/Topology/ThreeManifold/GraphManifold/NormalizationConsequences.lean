@@ -1,5 +1,19 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructure
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
+import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 
 set_option autoImplicit false
 
@@ -9,7 +23,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-theorem endpoint_prime_decomposition
+theorem exists_prime_decomposition_of_rawGraphPresentation_of_normalize
     (hM2 : MoveSplitTerminalRaw.{u}) (hE : ElementarizeOnSubCollar.{u})
     (hfin : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData),
       SeifertBlock (NoCuts.carrier Q) d → d.ports = 0 → d.cones.length = 3 → 0 < d.orbChi →
@@ -24,7 +38,7 @@ theorem endpoint_prime_decomposition
   exists_prime_decomposition_of_rawGraphPresentation_of_graphPrimeStructure
     (graphPrimeStructure_of_normalize hM2 hE hfin hnon) M G
 
-theorem endpoint_geometrizes
+theorem geometrizes_of_rawGraphPresentation_of_normalize
     (hM2 : MoveSplitTerminalRaw.{u}) (hE : ElementarizeOnSubCollar.{u})
     (hfin : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData),
       SeifertBlock (NoCuts.carrier Q) d → d.ports = 0 → d.cones.length = 3 → 0 < d.orbChi →

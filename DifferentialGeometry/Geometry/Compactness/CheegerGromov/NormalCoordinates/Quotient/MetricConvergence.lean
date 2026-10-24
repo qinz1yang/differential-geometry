@@ -127,7 +127,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     exact ⟨Φ, subset_closure.trans hUΦ, hΦF⟩
   obtain ⟨G, hG, hGconv⟩ := IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_convergence
     (fun _ : ULift.{uE} (Fin (N + 1)) => A)
-    (fun _ => Metric.ball_subset_ball (by linarith : ρ / 8 ≤ ρ))
+    (fun _ => _root_.Metric.ball_subset_ball (by linarith : ρ / 8 ≤ ρ))
     (fun i (z : A) => D.toGlueData.ι i z) hchart
     (fun i => (D.ι_isOpenEmbedding i).injective) U
     (fun x => D.ι_jointly_surjective (x : D.toGlueData.glued))

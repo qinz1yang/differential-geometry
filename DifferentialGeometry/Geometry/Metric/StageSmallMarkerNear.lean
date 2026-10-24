@@ -9,7 +9,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem marker_starProjection_cases_GAF4 (v : H →L[ℝ] ℝ) (Q : Submodule ℝ H)
+theorem marker_starProjection_cases (v : H →L[ℝ] ℝ) (Q : Submodule ℝ H)
     (hret : (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ ≤ Q ∨ (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ ≤ Qᗮ)
     (y : H) : v (Q.starProjection y) = v y ∨ v (Q.starProjection y) = 0 := by
   have hKK : (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮᗮ = LinearMap.ker (v : H →ₗ[ℝ] ℝ) :=
@@ -28,7 +28,7 @@ theorem marker_starProjection_cases_GAF4 (v : H →L[ℝ] ℝ) (Q : Submodule �
       exact (Submodule.le_orthogonal_orthogonal Q).trans (Submodule.orthogonal_le h)
     exact hQ (Q.starProjection_apply_mem y)
 
-theorem stage_small_marker_near_GAF4 {A X : Type*} (v : A → H →L[ℝ] ℝ) (R : A → ℝ)
+theorem stage_small_marker_near {A X : Type*} (v : A → H →L[ℝ] ℝ) (R : A → ℝ)
     (hR : ∀ a, 0 < R a) (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (ζ : A → X → ℝ)
     (hζ0 : ∀ a p, 0 ≤ ζ a p) (F : X → H) (hvF : ∀ a p, v a (F p) = R a * ζ a p)
     (Q : Submodule ℝ H)
@@ -59,7 +59,7 @@ theorem stage_small_marker_near_GAF4 {A X : Type*} (v : A → H →L[ℝ] ℝ) (
   have hselx := hpre x hx q hq
   have hnonneg : ∀ p, 0 ≤ v a (Q.starProjection (F p)) := by
     intro p
-    rcases marker_starProjection_cases_GAF4 (v a) Q (hretained a) (F p) with h | h
+    rcases marker_starProjection_cases (v a) Q (hretained a) (F p) with h | h
     · rw [h, hvF]
       exact mul_nonneg (hR a).le (hζ0 a p)
     · rw [h]
@@ -103,7 +103,7 @@ theorem stage_small_marker_near_GAF4 {A X : Type*} (v : A → H →L[ℝ] ℝ) (
   have hpz := hloc x hx z hz K 0 hcontrib
   rw [Submodule.starProjection_apply_eq_zero_iff, hKK] at hpz
   have hv0 : v a (pn z) = 0 := hpz
-  rcases marker_starProjection_cases_GAF4 (v a) Q (hretained a) (pn z) with h | h
+  rcases marker_starProjection_cases (v a) Q (hretained a) (pn z) with h | h
   · rw [h, hv0]
   · exact h
 

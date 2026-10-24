@@ -26,7 +26,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-theorem SlimCentre.abs_deriv_le_KC3 {β₁ : ℝ} {i j : X}
+theorem SlimCentre.abs_deriv_le {β₁ : ℝ} {i j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσ : 0 ≤ 1 + σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
     |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) c.coord x w| ≤
@@ -36,7 +36,7 @@ theorem SlimCentre.abs_deriv_le_KC3 {β₁ : ℝ} {i j : X}
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord x :=
     (c.contMDiffOn_coord.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-    (fun y _ z _ => slimCentre_coord_lipschitz_KA2 c hσ y z) w
+    (fun y _ z _ => slimCentre_coord_lipschitz c hσ y z) w
   rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
   calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) c.coord x w|
       ≤ ρ j / ρ i * ((1 + σs) / ρ j * Real.sqrt (g.inner x w w)) :=
@@ -44,7 +44,7 @@ theorem SlimCentre.abs_deriv_le_KC3 {β₁ : ℝ} {i j : X}
     _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         field_simp
 
-theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 0 < s)
+theorem slim_gains {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 0 < s)
     (hs2 : s < 101 / 100) (hb : 0 < β) (hyu : |uy - ux - 10 * Lw| < 2 * β)
     (hdj : dj < 10 * Lw + 3 * β) (hℓ : ℓ = s * dj) (hyz : uy - uz ≤ dyz + β)
     (hyzi : s * dyz = ℓ - 200 * Δ) (hx : |s * ux - a * vx - c| < E)
@@ -77,12 +77,12 @@ theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 
   have hc := ha
   exact ⟨by linarith only [hGj, hE0], by linarith only [hzx, (abs_lt.mp hinc).2]⟩
 
-theorem slim_eps_budget_KC3 {σc σs F θ : ℝ} (hθ : 0 < θ) (hσc : σc ≤ θ ^ 2 / 10 ^ 8)
+theorem slim_eps_budget {σc σs F θ : ℝ} (hθ : 0 < θ) (hσc : σc ≤ θ ^ 2 / 10 ^ 8)
     (hσs : σs ≤ θ ^ 2 / 10 ^ 8) (hF : F ≤ 9 * (θ ^ 2 / 10 ^ 8)) : σc + σs + F < θ ^ 2 / 10 ^ 6 := by
   have hθ2 : 0 < θ ^ 2 := pow_pos hθ 2
   linarith only [hθ2, hσc, hσs, hF]
 
-theorem slim_frac_budget_KC3 {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁ ≤ θ ^ 2 / 10 ^ 8)
+theorem slim_frac_budget {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁ ≤ θ ^ 2 / 10 ^ 8)
     (hE : E ≤ θ ^ 2 / 10 ^ 8) : (7 * β₁ + 2 * E) / (200 * Δ) ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
   have h200 : 0 < 200 * Δ := by linarith only [hΔ]
   rw [div_le_iff₀ h200]
@@ -91,7 +91,7 @@ theorem slim_frac_budget_KC3 {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁
       0 ≤ 9 * (θ ^ 2 / 10 ^ 8))
   linarith only [hβ, hE, h2]
 
-theorem egp04_slim_saturation_KC3
+theorem slim_saturation
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {E a : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hβL : β 1 ≤ 1 / (1000 * (1000000 * Δ))) (hσs0 : 0 < σs) (hσs12 : σs ≤ 1 / 12)
@@ -114,7 +114,7 @@ theorem egp04_slim_saturation_KC3
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨y₀, hy1, hy2⟩ := hj
-  have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hjc
+  have hsl := slim_row L.toLocalChartFamily hΔ0 hjc
   have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
     ⟨y₀, hsl.1 hy1, hy2⟩
   have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
@@ -129,11 +129,11 @@ theorem egp04_slim_saturation_KC3
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hΔρj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
   have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
-    (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball
+    (h4 (20 * Δ) (by positivity)).trans (_root_.Metric.ball_subset_ball
       (mul_le_mul_of_nonneg_right (by linarith only [hΔ0]) hrj.le))
   have hxj : dist x j < 92 / 100 * (1000000 * Δ) * ρ j := hsub hx
   have hxjR : (ρ j)⁻¹ * dist x j < 92 / 100 * (1000000 * Δ) :=
-    inv_mul_dist_lt_of_mem_ball_LC87 hrj (hsub hx)
+    inv_mul_dist_lt_of_mem_ball hrj (hsub hx)
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hx6 : x ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by linarith only [hxj, hΔρj])
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
@@ -160,7 +160,7 @@ theorem egp04_slim_saturation_KC3
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift_KC2 X Sj.Z
+  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]
@@ -185,7 +185,7 @@ theorem egp04_slim_saturation_KC3
     rw [h, dist_self] at hdxy
     have hpos : 0 < 9 * Lw * ρ j := by positivity
     linarith only [hdxy, hpos]
-  obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2 g hmetric hri hxy
+  obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction g hmetric hri hxy
   set ℓ := (ρ i)⁻¹ * dist x y with hℓ
   have hℓs : ℓ = ρ j / ρ i * ((ρ j)⁻¹ * dist x y) := by
     rw [hℓ]
@@ -205,7 +205,7 @@ theorem egp04_slim_saturation_KC3
       rw [hLw]
       linarith only [hΔρj]
     linarith only [this, hdxy]
-  have htS := SlimCentre.test_at_scale_KC2 Sj hri hx6 hyS hsepS v hv hgeo
+  have htS := SlimCentre.test_at_scale Sj hri hx6 hyS hsepS v hv hgeo
   have hℓ200 : 200 * Δ ≤ ℓ := by
     rw [hℓs]
     have h1 : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hdj1, hb1, hLw, hΔ0]
@@ -228,7 +228,7 @@ theorem egp04_slim_saturation_KC3
       intrinsicGeodesic gR hnR x v (200 * Δ)) := ⟨_, rfl⟩
   have hz : (ρ i)⁻¹ * dist x z = 200 * Δ ∧ (ρ i)⁻¹ * dist z y = ℓ - 200 * Δ := by
     rw [hzdef]
-    exact geodesic_point_dist_KC2 g hmetric hri v hv hgeo (by positivity) hℓ200
+    exact geodesic_point_dist g hmetric hri v hv hgeo (by positivity) hℓ200
   obtain ⟨hz1, hz2⟩ := hz
   have hgz : (let hMc : CompleteSpace X := complete_of_compact
       letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
@@ -270,7 +270,7 @@ theorem egp04_slim_saturation_KC3
     rw [dist_comm z x] at ht
     linarith only [ht, hdxz, hxi, hΔρi]
   have hsepz : 100 * Δ * ρ i < dist x z := by linarith only [hdxz, hΔρi]
-  have htE := L.edge.test_at_scale_KC2 hi hri hx100i hz1000 hsepz v hv hgz
+  have htE := L.edge.test_at_scale hi hri hx100i hz1000 hsepz v hv hgz
   rw [div_self hri.ne', one_mul, one_mul, hz1] at htE
   have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) htE
   have hzjR : (ρ j)⁻¹ * dist z j < (β 1)⁻¹ := by
@@ -300,7 +300,7 @@ theorem egp04_slim_saturation_KC3
     field_simp
   set Gj := ρ j / ρ i * (sgpRaw L.slim j y - sgpRaw L.slim j x) with hGj
   set Gi := a * (egpRaw L.edge i z - egpRaw L.edge i x) with hGi
-  obtain ⟨hGj2, hGi1⟩ := slim_gains_KC3 hsj hs2 hb0 hyu hdj2 hℓs hyz hyzi (hER x hx600)
+  obtain ⟨hGj2, hGi1⟩ := slim_gains hsj hs2 hb0 hyu hdj2 hℓs hyz hyzi (hER x hx600)
     (hER z hz600) ha
   have h200 : 0 < 200 * Δ := by positivity
   have he0 : 0 ≤ 7 * β 1 + 2 * E := by positivity
@@ -320,7 +320,7 @@ theorem egp04_slim_saturation_KC3
   have hsj' := ContinuousLinearMap.saturation_of_test_gain h200 hℓ200 he0 htestj hGj2
   exact ⟨hx6, hσc0, div_nonneg he0 h200.le, v, hv, hsj', hsi⟩
 
-theorem egp04_slim_derivative_pair_KC3
+theorem slim_derivative_pair
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hβθ : β 1 ≤ θ ^ 2 / 10 ^ 8)
@@ -340,7 +340,7 @@ theorem egp04_slim_derivative_pair_KC3
     have hθ2 : θ ^ 2 ≤ 1 := by nlinarith only [hθ, hθ1]
     linarith only [hθ2, hσs]
   obtain ⟨hx6, hσc0, hfrac0, v, hv, hsj', hsi⟩ :=
-    egp04_slim_saturation_KC3 L hΔ hΛ hLΛ hβL hσs0 hσs12 hi hjc hj ha hER x hx
+    slim_saturation L hΔ hΛ hLΛ hβL hσs0 hσs12 hi hjc hj ha hER x hx
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := by
     have hri := hρ i
     have hΔ0 : 0 < Δ := by linarith only [hΔ]
@@ -351,13 +351,13 @@ theorem egp04_slim_derivative_pair_KC3
   have hεs0 : 0 ≤ εs := by rw [hεs]; exact add_nonneg (add_nonneg hσc0.le hσs0.le) hfrac0
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
     rw [hεs]
-    exact slim_eps_budget_KC3 hθ hσc hσs (slim_frac_budget_KC3 hΔ hβθ hE)
+    exact slim_eps_budget hθ hσc hσs (slim_frac_budget hΔ hβθ hE)
   have hDj : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x) w| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
     intro w
     rw [smul_apply, smul_eq_mul]
-    refine ((L.slim.centre j hjc).abs_deriv_le_KC3 (by linarith only [hσs0]) hx6 w).trans ?_
+    refine ((L.slim.centre j hjc).abs_deriv_le (by linarith only [hσs0]) hx6 w).trans ?_
     gcongr
     linarith only [hεs, hσc0, hfrac0]
   have hDi : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
@@ -366,24 +366,24 @@ theorem egp04_slim_derivative_pair_KC3
     intro w
     have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
     rw [smul_apply, smul_eq_mul, abs_mul, habs, one_mul]
-    have h := L.edge.abs_deriv_le_KC2 (i := i) (by linarith only [hσc0]) hi hx100i w
+    have h := L.edge.abs_deriv_le (i := i) (by linarith only [hσc0]) hi hx100i w
     rw [div_self (hρ i).ne', one_mul] at h
     refine h.trans ?_
     gcongr
     linarith only [hεs, hσs0, hfrac0]
-  have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2)
+  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr (hρ i)) 2) ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x)
     (a • mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x) hεs0 hDj hDi v hv
     (by rw [smul_apply, smul_eq_mul]; linarith only [hsj', hεs, hσc0])
     (by rw [smul_apply, smul_eq_mul]; linarith only [hsi, hεs, hσs0]) w hw
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
-  exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
+  exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
 end Pair
 
 section Row
 
-theorem egp04_slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -401,7 +401,7 @@ theorem egp04_slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
               |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord x w -
                 a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := exists_sign_raw_alignment_of_edge_chart hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -410,7 +410,7 @@ theorem egp04_slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
   obtain ⟨-, hsl⟩ := h3 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ L
     (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _)) hLmax hΛ hLΛ hμ hτ i hi
   obtain ⟨a, ha, hER⟩ := hsl j ⟨hj, hmeet⟩
-  exact ⟨a, ha, egp04_slim_derivative_pair_KC3 L hΔ hθ hθ1 hΛ hLΛ
+  exact ⟨a, ha, slim_derivative_pair L hΔ hθ hθ1 hΛ hLΛ
     (hβ1.trans ((min_le_right _ _).trans (min_le_left _ _)))
     (hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hσs0 hσs hi hj hmeet ha
     hER⟩

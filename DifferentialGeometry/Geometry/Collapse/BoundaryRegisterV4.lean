@@ -10,18 +10,18 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def ClosedLaterV4.values {D : ClosedEarlyData} {T : ClosedThresholdsV4 D} {st : ClosedStage D}
-    (la : ClosedLaterV4 D T st) : ClosedLaterValuesV2 :=
+def ClosedStaticChoices.values {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
+    (la : ClosedStaticChoices D T st) : ClosedLaterValuesV2 :=
   ⟨la.circle, la.excl, la.err, la.scale, la.split, la.Lmax, la.tail⟩
 
-structure BoundaryThresholdsV4 (D : BoundaryEarlyData) where
+structure BoundaryStaticThresholds (D : BoundaryEarlyData) where
   ϑUp : ClosedStage D.toClosedEarlyData → ℝ
   ϑUp_pos : ∀ st, 0 < ϑUp st
   shortUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ
   shortUp_pos : ∀ st ϑ, 0 < shortUp st ϑ
   bcgUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ
   bcgUp_pos : ∀ st ϑ, 0 < bcgUp st ϑ
-  interior : (Fin 3 → ℝ) → ℝ → ℝ → ClosedThresholdsV4 D.toClosedEarlyData
+  interior : (Fin 3 → ℝ) → ℝ → ℝ → ClosedStaticThresholds D.toClosedEarlyData
   cuspUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ → ℝ → ClosedLaterValuesV2 → ℝ
   cuspUp_pos : ∀ st ϑ sh bc v, 0 < cuspUp st ϑ sh bc v
   cuspRadii : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ → ℝ → ClosedLaterValuesV2 →
@@ -33,8 +33,8 @@ structure BoundaryThresholdsV4 (D : BoundaryEarlyData) where
     ℝ → ℝ → ℝ → ℕ
   fixedConstants : Finset ℝ
 
-def BoundaryThresholdsV4.toClosed {D : BoundaryEarlyData} (T : BoundaryThresholdsV4 D)
-    (ϑ : Fin 3 → ℝ) (sh bc : ℝ) : ClosedThresholdsV4 D.toClosedEarlyData :=
+def BoundaryStaticThresholds.toClosed {D : BoundaryEarlyData} (T : BoundaryStaticThresholds D)
+    (ϑ : Fin 3 → ℝ) (sh bc : ℝ) : ClosedStaticThresholds D.toClosedEarlyData :=
   { T.interior ϑ sh bc with
     wUp := fun st ci ex er Λ => min ((T.interior ϑ sh bc).wUp st ci ex er Λ) boundaryVolumeCap
     wUp_pos := fun st ci ex er Λ =>
@@ -42,12 +42,12 @@ def BoundaryThresholdsV4.toClosed {D : BoundaryEarlyData} (T : BoundaryThreshold
     H := fun n => (n : ℝ) / 4
     H_tendsto := tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num) }
 
-structure BoundaryRegisterV4 (D : BoundaryEarlyData) (T : BoundaryThresholdsV4 D) where
+structure BoundaryStaticRegister (D : BoundaryEarlyData) (T : BoundaryStaticThresholds D) where
   stage : ClosedStage D.toClosedEarlyData
   ϑ : Fin 3 → ℝ
   shortErr : ℝ
   bcgErr : ℝ
-  later : ClosedLaterV4 D.toClosedEarlyData (T.toClosed ϑ shortErr bcgErr) stage
+  later : ClosedStaticChoices D.toClosedEarlyData (T.toClosed ϑ shortErr bcgErr) stage
   cuspQuality : ℝ
   cuspRadius : ℝ
   physicalScale : ℝ
@@ -84,8 +84,8 @@ private theorem natCast_gt_of_ceil_add_one_le_VAL6 {M : ℝ} {n : ℕ} (h : ⌈M
   push_cast at h2
   linarith
 
-theorem exists_boundaryRegisterV4 (D : BoundaryEarlyData) (T : BoundaryThresholdsV4 D) :
-    Nonempty (BoundaryRegisterV4 D T) := by
+theorem exists_boundary_static_register (D : BoundaryEarlyData) (T : BoundaryStaticThresholds D) :
+    Nonempty (BoundaryStaticRegister D T) := by
   obtain ⟨st⟩ := exists_closedStage D.toClosedEarlyData
   have hP : 0 < D.P := D.toClosedEarlyData.P_pos
   let ϑ : Fin 3 → ℝ := fun j => min (min (1 / 100) (T.ϑUp st)) (st.e j / (12 * D.P)) / 2
@@ -108,7 +108,7 @@ theorem exists_boundaryRegisterV4 (D : BoundaryEarlyData) (T : BoundaryThreshold
   set q := min (T.cuspUp st ϑ sh bc la.values) la.split.β₁ / 2 with hq
   set H := max 1 (T.cuspRadii st ϑ sh bc la.values q) with hH
   have hHpos : 0 < H := zero_lt_one.trans_le (le_max_left _ _)
-  have hLpos : 0 < closedLongLength la.excl := la.longLength_pos_VAL6
+  have hLpos : 0 < closedLongLength la.excl := la.longLength_pos
   have hrb : 0 < min (boundaryPhysicalBound (closedLongLength la.excl) (st.c 2) H ϑ)
       (T.productUp st ϑ sh bc la.values q H) :=
     lt_min (boundaryPhysicalBound_pos hLpos (st.c_pos 2) hHpos hϑ)
@@ -118,7 +118,7 @@ theorem exists_boundaryRegisterV4 (D : BoundaryEarlyData) (T : BoundaryThreshold
   obtain ⟨x, hx⟩ := Finset.exists_gt_bounds T.fixedConstants (fun C => 16 * C / 5)
   set M : ℝ := max ((closedWPrime la.scale)⁻¹) (max (1600 * la.split.V)
     (max x (max (16 * (100 * la.excl.Δ) / 5) (48 * la.excl.Δ)))) with hM
-  have hw' := la.wPrime_pos_VAL6
+  have hw' := la.wPrime_pos
   refine ⟨{
     stage := st, ϑ := ϑ, shortErr := sh, bcgErr := bc, later := la
     cuspQuality := q, cuspRadius := H, physicalScale := r
@@ -155,45 +155,45 @@ theorem exists_boundaryRegisterV4 (D : BoundaryEarlyData) (T : BoundaryThreshold
   · exact ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans
       (le_max_right _ _)))).trans_lt hMn
 
-namespace BoundaryRegisterV4
+namespace BoundaryStaticRegister
 
-variable {D : BoundaryEarlyData} {T : BoundaryThresholdsV4 D}
+variable {D : BoundaryEarlyData} {T : BoundaryStaticThresholds D}
 
-theorem w_lt_cap_VAL6 (R : BoundaryRegisterV4 D T) : R.later.scale.w < boundaryVolumeCap := by
+theorem w_lt_cap (R : BoundaryStaticRegister D T) : R.later.scale.w < boundaryVolumeCap := by
   have h := R.later.w_lt
-  simp only [BoundaryThresholdsV4.toClosed, lt_min_iff] at h
+  simp only [BoundaryStaticThresholds.toClosed, lt_min_iff] at h
   exact h.1.2
 
-theorem cuspQuality_lt_β₁_VAL6 (R : BoundaryRegisterV4 D T) :
+theorem cuspQuality_lt_β₁ (R : BoundaryStaticRegister D T) :
     R.cuspQuality < R.later.split.β₁ :=
   R.cuspQuality_lt.trans_le (min_le_right _ _)
 
-theorem one_le_cuspRadius_VAL6 (R : BoundaryRegisterV4 D T) : 1 ≤ R.cuspRadius :=
+theorem one_le_cuspRadius (R : BoundaryStaticRegister D T) : 1 ≤ R.cuspRadius :=
   (le_max_left _ _).trans R.cuspRadius_ge
 
-theorem physicalScale_lt_long_VAL6 (R : BoundaryRegisterV4 D T) :
+theorem physicalScale_lt_long (R : BoundaryStaticRegister D T) :
     R.physicalScale < 1 / (1000 * closedLongLength R.later.excl) :=
   R.physicalScale_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
 
-theorem physicalScale_lt_small_VAL6 (R : BoundaryRegisterV4 D T) :
+theorem physicalScale_lt_small (R : BoundaryStaticRegister D T) :
     R.physicalScale < 1 / 10 ^ 4 :=
   R.physicalScale_lt.trans_le ((min_le_left _ _).trans
     ((min_le_right _ _).trans (min_le_left _ _)))
 
-theorem edgeError_lt_obstruction_VAL6 (R : BoundaryRegisterV4 D T) :
+theorem edgeError_lt_obstruction (R : BoundaryStaticRegister D T) :
     5 * R.later.excl.β₂ + R.later.split.b + R.later.err.s < 1 / 1000 :=
-  R.later.edgeError_lt_obstruction_VAL6
+  R.later.edgeError_lt_obstruction
 
-theorem interior_H_VAL6 (R : BoundaryRegisterV4 D T) (n : ℕ) :
+theorem interior_H (R : BoundaryStaticRegister D T) (n : ℕ) :
     (T.toClosed R.ϑ R.shortErr R.bcgErr).H n = (n : ℝ) / 4 := rfl
 
-end BoundaryRegisterV4
+end BoundaryStaticRegister
 
 theorem exists_closed_and_boundary_registersV4 (D : BoundaryEarlyData)
-    (Tc : ClosedThresholdsV4 D.toClosedEarlyData) (Tb : BoundaryThresholdsV4 D) :
-    Nonempty (ClosedRegisterV4 D.toClosedEarlyData Tc × BoundaryRegisterV4 D Tb) := by
+    (Tc : ClosedStaticThresholds D.toClosedEarlyData) (Tb : BoundaryStaticThresholds D) :
+    Nonempty (ClosedStaticRegister D.toClosedEarlyData Tc × BoundaryStaticRegister D Tb) := by
   obtain ⟨Rc⟩ := exists_closedRegisterV4 D.toClosedEarlyData Tc
-  obtain ⟨Rb⟩ := exists_boundaryRegisterV4 D Tb
+  obtain ⟨Rb⟩ := exists_boundary_static_register D Tb
   exact ⟨(Rc, Rb)⟩
 
 end DifferentialGeometry.Geometry.Collapse

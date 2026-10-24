@@ -175,7 +175,7 @@ theorem ballEmbeddingAmbientIsotopic_of_ballMarkingIsotopic
       (fun i => OrientedBallEmbedding.ofOrientedBallChart (B'.ball i)) := by
   obtain ⟨H, hHc, hHi, hH0, hH1⟩ := h
   refine ⟨H, hH0, hHc, hHi, Set.univ, isCompact_univ, ?_, ?_, 1, by norm_num, le_rfl,
-    fun i x hx => hH1 i x (Metric.closedBall_subset_closedBall (by norm_num) hx)⟩
+    fun i x hx => hH1 i x (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)⟩
   · intro t x hx
     exact absurd (Set.mem_univ x) hx
   · intro t x hx

@@ -580,14 +580,14 @@ theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
       (rawTensorConnLapSmooth (I := I) g 0 2 T).toSection v.toSection).continuous
   have hcross_int : Integrable
       (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hcross_cont (HasCompactSupport.of_compactSpace _)
   have hsecond_int : Integrable
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g 0 2 (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hsecond_cont (HasCompactSupport.of_compactSpace _)
   rw [integral_add hcross_int hsecond_int] at hdiv_zero
   rw [tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner

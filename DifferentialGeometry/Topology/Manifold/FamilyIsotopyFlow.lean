@@ -8,21 +8,21 @@ open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def timeReparam_CPD5 (a b δ : ℝ) (t : ℝ) : ℝ := a + timeWindowBump a b δ t * (t - a)
+def timeReparam (a b δ : ℝ) (t : ℝ) : ℝ := a + timeWindowBump a b δ t * (t - a)
 
-theorem contDiff_timeReparam_CPD5 (a b δ : ℝ) : ContDiff ℝ ∞ (timeReparam_CPD5 a b δ) :=
+theorem contDiff_timeReparam (a b δ : ℝ) : ContDiff ℝ ∞ (timeReparam a b δ) :=
   contDiff_const.add ((timeWindowBump_contDiff a b δ).mul (contDiff_id.sub contDiff_const))
 
-theorem timeReparam_eq_self_CPD5 {a b δ : ℝ} (hδ : 0 < δ) {t : ℝ} (ht : t ∈ Icc a b) :
-    timeReparam_CPD5 a b δ t = t := by
+theorem timeReparam_eq_self {a b δ : ℝ} (hδ : 0 < δ) {t : ℝ} (ht : t ∈ Icc a b) :
+    timeReparam a b δ t = t := by
   have : timeWindowBump a b δ t = 1 :=
     timeWindowBump_eq_one a b δ t hδ ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  simp [timeReparam_CPD5, this]
+  simp [timeReparam, this]
 
-theorem timeReparam_mem_CPD5 {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (t : ℝ) :
-    timeReparam_CPD5 a b δ t ∈ Icc (a - 2 * δ) (b + 2 * δ) := by
+theorem timeReparam_mem {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (t : ℝ) :
+    timeReparam a b δ t ∈ Icc (a - 2 * δ) (b + 2 * δ) := by
   by_cases h0 : timeWindowBump a b δ t = 0
-  · simp only [timeReparam_CPD5, h0, zero_mul, add_zero]
+  · simp only [timeReparam, h0, zero_mul, add_zero]
     exact ⟨by linarith, by linarith⟩
   · have ht := timeWindowBump_mem_Icc_of_ne_zero a b δ t hδ h0
     have h1 : 0 ≤ timeWindowBump a b δ t := by
@@ -32,7 +32,7 @@ theorem timeReparam_mem_CPD5 {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (t : 
       unfold timeWindowBump
       exact (mul_le_of_le_one_left (Real.smoothTransition.nonneg _)
         (Real.smoothTransition.le_one _)).trans (Real.smoothTransition.le_one _)
-    simp only [timeReparam_CPD5]
+    simp only [timeReparam]
     constructor <;> nlinarith [ht.1, ht.2]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -41,7 +41,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-theorem contMDiff_reparamField_CPD5 (W : ℝ → ∀ y : M, TangentSpace I y)
+theorem contMDiff_reparamField (W : ℝ → ∀ y : M, TangentSpace I y)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, W q.1 q.2⟩ : TangentBundle I M)))
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ ∞ θ) :
@@ -56,12 +56,12 @@ theorem contMDiff_reparamField_CPD5 (W : ℝ → ∀ y : M, TangentSpace I y)
   have hρ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => deriv θ q.1) :=
     hθ'.contMDiff.comp contMDiff_fst
   intro q
-  have h := smul_section_contMDiffWithinAt_CPD5 (I := I) (fun t y => W (θ t) y)
+  have h := smul_section_contMDiffWithinAt (I := I) (fun t y => W (θ t) y)
     (fun q : ℝ × M => deriv θ q.1) (u := univ) (q₀ := q)
     (hρ q).contMDiffWithinAt (hcomp q).contMDiffWithinAt
   exact (contMDiffWithinAt_univ).mp h
 
-theorem exists_flow_of_reparamField_CPD5 [T2Space M]
+theorem exists_flow_of_reparamField [T2Space M]
     (W : ℝ → ∀ y : M, TangentSpace I y) {C : Set M} (hCc : IsCompact C)
     (hWsm : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, W q.1 q.2⟩ : TangentBundle I M)))
@@ -76,7 +76,7 @@ theorem exists_flow_of_reparamField_CPD5 [T2Space M]
   let V : ℝ → ∀ y : M, TangentSpace I y := fun t y => deriv θ t • W (θ t) y
   have hVsm : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)) :=
-    contMDiff_reparamField_CPD5 W hWsm hθ
+    contMDiff_reparamField W hWsm hθ
   have hVsupp : ∀ t y, y ∉ C → V t y = 0 := fun t y hy => by simp [V, hWsupp _ y hy]
   have hW1 := contMDiff_one_autonomizedFlowVF_section (n := ∞) (by simp) V hVsm
   refine ⟨finiteOrderFlow V, ?_, finiteOrderFlow_self V hW1 hCc hVsupp,
@@ -85,21 +85,21 @@ theorem exists_flow_of_reparamField_CPD5 [T2Space M]
   · exact contMDiff_finiteOrderFlow (n := ⊤) (by simp) V hVsm hCc hVsupp
   · exact finiteOrderFlow_eq_self_of_forall_eq_zero V hW1 (fun t => hVsupp t y hy) s t
 
-theorem hasMFDerivAt_reparamCurve_CPD5
+theorem hasMFDerivAt_reparamCurve
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (hJ2 : Icc (a - 2 * δ) (b + 2 * δ) ⊆ J)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U)) {x : N} (hxU : x ∈ U)
     (W : ℝ → ∀ y : M, TangentSpace I y)
     (hWF : ∀ s ∈ Icc (a - 2 * δ) (b + 2 * δ),
       W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E))) (τ : ℝ) :
-    HasMFDerivAt 𝓘(ℝ, ℝ) I (fun τ => F (timeReparam_CPD5 a b δ τ, x)) τ
+    HasMFDerivAt 𝓘(ℝ, ℝ) I (fun τ => F (timeReparam a b δ τ, x)) τ
       ((1 : ℝ →L[ℝ] ℝ).smulRight
-        (deriv (timeReparam_CPD5 a b δ) τ •
-          W (timeReparam_CPD5 a b δ τ) (F (timeReparam_CPD5 a b δ τ, x)))) := by
-  set θ := timeReparam_CPD5 a b δ with hθdef
-  have hθ : ContDiff ℝ ∞ θ := contDiff_timeReparam_CPD5 a b δ
+        (deriv (timeReparam a b δ) τ •
+          W (timeReparam a b δ τ) (F (timeReparam a b δ τ, x)))) := by
+  set θ := timeReparam a b δ with hθdef
+  have hθ : ContDiff ℝ ∞ θ := contDiff_timeReparam a b δ
   have hopen : IsOpen (J ×ˢ U) := hJ.prod hU
-  have hθmem : θ τ ∈ Icc (a - 2 * δ) (b + 2 * δ) := timeReparam_mem_CPD5 hδ hab τ
+  have hθmem : θ τ ∈ Icc (a - 2 * δ) (b + 2 * δ) := timeReparam_mem hδ hab τ
   have hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F (θ τ, x) :=
     (hF.contMDiffAt (hopen.mem_nhds ⟨hJ2 hθmem, hxU⟩)).mdifferentiableAt (by simp)
   have hθd : HasDerivAt θ (deriv θ τ) τ :=
@@ -121,7 +121,7 @@ theorem hasMFDerivAt_reparamCurve_CPD5
   simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, one_smul, h1]
   rfl
 
-theorem exists_ambient_isotopy_of_field_CPD5 [T2Space M]
+theorem exists_ambient_isotopy_of_field [T2Space M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hKU : K ⊆ U) {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b)
     (hJ2 : Icc (a - 2 * δ) (b + 2 * δ) ⊆ J)
@@ -138,12 +138,12 @@ theorem exists_ambient_isotopy_of_field_CPD5 [T2Space M]
       (∀ s y, Φ s s y = y) ∧ (∀ s t u y, Φ t u (Φ s t y) = Φ s u y) ∧
       (∀ s t y, y ∉ C → Φ s t y = y) ∧
       ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K, Φ s t (F (s, x)) = F (t, x) := by
-  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_flow_of_reparamField_CPD5 W hCc hWsm hWsupp
-    (contDiff_timeReparam_CPD5 a b δ)
+  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_flow_of_reparamField W hCc hWsm hWsupp
+    (contDiff_timeReparam a b δ)
   refine ⟨Φ, h1, h2, h3, h4, ?_⟩
   intro s hs t ht x hx
-  have := h5 (fun τ => F (timeReparam_CPD5 a b δ τ, x))
-    (fun τ => hasMFDerivAt_reparamCurve_CPD5 hJ hU hδ hab hJ2 hF (hKU hx) W (fun s hs => hWF s hs x hx) τ) s t
-  simpa [timeReparam_eq_self_CPD5 hδ hs, timeReparam_eq_self_CPD5 hδ ht] using this.symm
+  have := h5 (fun τ => F (timeReparam a b δ τ, x))
+    (fun τ => hasMFDerivAt_reparamCurve hJ hU hδ hab hJ2 hF (hKU hx) W (fun s hs => hWF s hs x hx) τ) s t
+  simpa [timeReparam_eq_self hδ hs, timeReparam_eq_self hδ ht] using this.symm
 
 end DifferentialGeometry.RicciFlow.LongTime

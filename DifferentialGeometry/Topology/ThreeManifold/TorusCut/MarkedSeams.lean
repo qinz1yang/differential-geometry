@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Quotient
 import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Finite.Sigma
+import Mathlib.Basic.Finite.Sigma
 import Mathlib.Data.Set.Image
 import Mathlib.Data.Finset.Card
 

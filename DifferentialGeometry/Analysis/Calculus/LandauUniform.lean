@@ -5,25 +5,25 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def landauD_S82 (C B : ℝ) : ℕ → ℝ
+def landauD (C B : ℝ) : ℕ → ℝ
   | 0 => 1
-  | j + 1 => C * (Real.sqrt (landauD_S82 C B j * B) + landauD_S82 C B j)
+  | j + 1 => C * (Real.sqrt (LongTime.landauD C B j * B) + LongTime.landauD C B j)
 
-theorem one_le_landauD_S82 {C B : ℝ} (hC : 1 ≤ C) : ∀ j, 1 ≤ landauD_S82 C B j := by
+theorem one_le_landauD {C B : ℝ} (hC : 1 ≤ C) : ∀ j, 1 ≤ landauD C B j := by
   intro j
   induction j with
-  | zero => simp [landauD_S82]
+  | zero => simp [landauD]
   | succ j ih =>
-    have h1 : 0 ≤ Real.sqrt (landauD_S82 C B j * B) := Real.sqrt_nonneg _
-    simp only [landauD_S82]
+    have h1 : 0 ≤ Real.sqrt (landauD C B j * B) := Real.sqrt_nonneg _
+    simp only [landauD]
     nlinarith
 
-def landauEta_S82 (C B η : ℝ) (N : ℕ) : ℝ :=
-  min 1 ((η / ∑ j ∈ Finset.range (N + 1), landauD_S82 C B j) ^ (2 ^ N))
+def landauEta (C B η : ℝ) (N : ℕ) : ℝ :=
+  min 1 ((η / ∑ j ∈ Finset.range (N + 1), landauD C B j) ^ (2 ^ N))
 
 variable {M : Type*}
 
-theorem landau_induction_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
+theorem landau_induction_uniform (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
       (∀ x ∈ K j, d j r x ≤ α) → (∀ x ∈ K j, d (j + 2) r x ≤ β) →
@@ -31,7 +31,7 @@ theorem landau_induction_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set �
     (hcrude : ∀ j ≤ N + 1, ∀ r ∈ R, ∀ x ∈ K 0, d j r x ≤ B * r) :
     ∀ j ≤ N, ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
       (∀ r ∈ R, ∀ x ∈ K 0, d 0 r x ≤ ε * r) →
-      ∀ r ∈ R, ∀ x ∈ K j, d j r x ≤ landauD_S82 C B j * ε ^ ((1 / 2 : ℝ) ^ j) * r := by
+      ∀ r ∈ R, ∀ x ∈ K j, d j r x ≤ landauD C B j * ε ^ ((1 / 2 : ℝ) ^ j) * r := by
   have hanti : ∀ j, K j ⊆ K 0 := by
     intro j
     induction j with
@@ -42,11 +42,11 @@ theorem landau_induction_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set �
   | zero =>
     intro _ ε hε hε1 h0 r hr x hx
     have := h0 r hr x hx
-    simpa [Real.rpow_one, landauD_S82] using this
+    simpa [Real.rpow_one, landauD] using this
   | succ j ih =>
     intro hj ε hε hε1 h0 r hr x hx
-    have hD1 := one_le_landauD_S82 (B := B) hC j
-    set D := landauD_S82 C B j with hDdef
+    have hD1 := one_le_landauD (B := B) hC j
+    set D := landauD C B j with hDdef
     have hD : ∀ r ∈ R, ∀ x ∈ K j, d j r x ≤ D * ε ^ ((1 / 2 : ℝ) ^ j) * r :=
       fun r hr x hx => ih (by omega) ε hε hε1 h0 r hr x hx
     have hr0 := hR r hr
@@ -79,34 +79,34 @@ theorem landau_induction_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set �
         linarith
       _ = C * (Real.sqrt (D * B) + D) * ε ^ (q / 2) * r := by ring
 
-theorem landauEta_pos_S82 {C B : ℝ} (hC : 1 ≤ C) {η : ℝ} (hη : 0 < η) (N : ℕ) :
-    0 < landauEta_S82 C B η N := by
-  have hs : 0 < ∑ j ∈ Finset.range (N + 1), landauD_S82 C B j :=
-    Finset.sum_pos (fun j _ => lt_of_lt_of_le one_pos (one_le_landauD_S82 (B := B) hC j))
+theorem landauEta_pos {C B : ℝ} (hC : 1 ≤ C) {η : ℝ} (hη : 0 < η) (N : ℕ) :
+    0 < landauEta C B η N := by
+  have hs : 0 < ∑ j ∈ Finset.range (N + 1), landauD C B j :=
+    Finset.sum_pos (fun j _ => lt_of_lt_of_le one_pos (one_le_landauD (B := B) hC j))
       ⟨0, by simp⟩
   exact lt_min one_pos (pow_pos (div_pos hη hs) _)
 
-theorem landau_small_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
+theorem landau_small_uniform (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (K : ℕ → Set M) (hKm : ∀ j, K (j + 1) ⊆ K j) (N : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 1 ≤ B)
     (hstep : ∀ j, j < N → ∀ r ∈ R, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β →
       (∀ x ∈ K j, d j r x ≤ α) → (∀ x ∈ K j, d (j + 2) r x ≤ β) →
       ∀ x ∈ K (j + 1), d (j + 1) r x ≤ C * (Real.sqrt (α * β) + α))
     (hcrude : ∀ j ≤ N + 1, ∀ r ∈ R, ∀ x ∈ K 0, d j r x ≤ B * r) {η : ℝ} (hη : 0 < η) :
-    (∀ r ∈ R, ∀ x ∈ K 0, d 0 r x ≤ landauEta_S82 C B η N * r) →
+    (∀ r ∈ R, ∀ x ∈ K 0, d 0 r x ≤ landauEta C B η N * r) →
       ∀ j ≤ N, ∀ x ∈ K N, ∀ r ∈ R, d j r x ≤ η * r := by
   intro h0 j hj x hx r hr
   have hanti : ∀ i j, i ≤ j → K j ⊆ K i := fun i j hij => antitone_nat_of_succ_le hKm hij
-  have hε := landauEta_pos_S82 (B := B) hC hη N
-  have hε1 : landauEta_S82 C B η N ≤ 1 := min_le_left _ _
-  have h1 := landau_induction_uniform_S82 d R hR K hKm N hC hB hstep hcrude j hj _ hε hε1 h0 r hr x
+  have hε := landauEta_pos (B := B) hC hη N
+  have hε1 : landauEta C B η N ≤ 1 := min_le_left _ _
+  have h1 := landau_induction_uniform d R hR K hKm N hC hB hstep hcrude j hj _ hε hε1 h0 r hr x
     (hanti j N hj hx)
-  set Dm := ∑ i ∈ Finset.range (N + 1), landauD_S82 C B i with hDm
-  have hD1 := one_le_landauD_S82 (B := B) hC
+  set Dm := ∑ i ∈ Finset.range (N + 1), landauD C B i with hDm
+  have hD1 := one_le_landauD (B := B) hC
   have hDmpos : 0 < Dm := Finset.sum_pos (fun i _ => lt_of_lt_of_le one_pos (hD1 i)) ⟨0, by simp⟩
-  have hDj : landauD_S82 C B j ≤ Dm :=
-    Finset.single_le_sum (f := fun i => landauD_S82 C B i) (fun i _ => by linarith [hD1 i])
+  have hDj : landauD C B j ≤ Dm :=
+    Finset.single_le_sum (f := fun i => landauD C B i) (fun i _ => by linarith [hD1 i])
       (Finset.mem_range.2 (by omega))
-  set ε := landauEta_S82 C B η N with hεdef
+  set ε := landauEta C B η N with hεdef
   have hexp : ε ^ ((1 / 2 : ℝ) ^ j) ≤ ε ^ ((1 / 2 : ℝ) ^ N) :=
     Real.rpow_le_rpow_of_exponent_ge hε hε1
       (pow_le_pow_of_le_one (by norm_num) (by norm_num) hj)
@@ -121,7 +121,7 @@ theorem landau_small_uniform_S82 (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (
             rw [← mul_pow]; norm_num
           rw [this, Real.rpow_one]
   have hr0 := hR r hr
-  calc d j r x ≤ landauD_S82 C B j * ε ^ ((1 / 2 : ℝ) ^ j) * r := h1
+  calc d j r x ≤ landauD C B j * ε ^ ((1 / 2 : ℝ) ^ j) * r := h1
     _ ≤ Dm * (η / Dm) * r := by
         apply mul_le_mul_of_nonneg_right _ hr0.le
         exact mul_le_mul hDj (hexp.trans hpow) (by positivity) hDmpos.le

@@ -23,10 +23,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-local instance ballChartsDisc_LFR54ROW : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsDisc : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothDisc_LFR54ROW : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothDisc : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 section Scale
@@ -59,7 +59,7 @@ theorem norm_discCore_eq_mul_unitDiscCore_symm {m : ℕ}
 
 end Scale
 
-theorem lfr51_discCore_types :
+theorem discCore_types :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
@@ -128,7 +128,7 @@ theorem lfr51_discCore_types :
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
           {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
         ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) := by
-  obtain ⟨hP, hC, hS⟩ := lfr51_oriented_finite_soul_bundle_types.{u, uEB, uHB, uB, uF, uV}
+  obtain ⟨hP, hC, hS⟩ := oriented_finite_soul_bundle_types.{u, uEB, uHB, uB, uF, uV}
   refine ⟨?_, ?_, ?_⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT
     let csNorm_LFR54ROW := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos

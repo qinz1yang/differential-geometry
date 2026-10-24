@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCloseness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFamilyCompactness
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -196,7 +197,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
   have hscalar := SolutionOn.tendsto_scalar_of_metricDerivNormSupOn
     (StandardCap.metric.restrictOpen (standardCapWindow D)) hconv htime hz
   have hL4 := ((W.toRestrictOpen hU).timeRestrict (RealTimeInterval.closed (-b) 0 hb0) htime
-    hwinR).eventually_strict_of_tendsto_flows_endpoint hS₀ hS' hlow (fun _ h => h)
+    hwinR).eventually_strict_of_tendsto_flows_on_slab hS₀ hS' hlow (fun _ h => h)
     (fun _ h => h) (W.toRestrictOpen_strict hU hstrict) _ hconv hz hscalar
   filter_upwards [hL4, hbev] with n hn hbn
   intro o

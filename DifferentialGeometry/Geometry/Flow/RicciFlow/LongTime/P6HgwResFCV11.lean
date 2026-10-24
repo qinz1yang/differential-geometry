@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,8 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6FineEta_pos_C11GT6
-  p6FineEta_le_C11GT6)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
 
@@ -31,13 +31,12 @@ private def hgwResFCV11_pre
     (region :
       (q : CutoffParameters) → (T₀ : ℕ → ℝ) → (a₀ : ℝ) →
       (Ho : ℕ → RetainedCoreHistory.{u}) → (c : ℕ → ℝ) → (hc : ∀ k, 0 < c k) →
-      (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale_P6N (c k) (hc k)).toHistory).horizon) →
-      (y : ∀ k, ((((Ho k).rescale_P6N (c k) (hc k)).toHistory).stageAt (σ k)).Carrier) →
+      (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon) →
+      (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier) →
       (R : ℕ → ℝ) → (hRpos : ∀ k, 0 < R k) → (Qs : ℕ → ℝ) →
       (p : ℕ → CutoffParameters) →
       (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
         GeometricCutoffRecord (Ho n).toHistory i (p n)) → Prop) : Prop :=
-
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -49,11 +48,11 @@ private def hgwResFCV11_pre
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -86,7 +85,7 @@ private def hgwResFCV11_pre
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf (M k)
             (pt k) ((A + 1) * 1)) →
@@ -112,8 +111,8 @@ private def hgwResFCV11_pre
 private def hgwResFCV11_regionSpatial
     (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
-    (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale_P6N (c k) (hc k)).toHistory).horizon)
-    (y : ∀ k, ((((Ho k).rescale_P6N (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
+    (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
+    (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (hRpos : ∀ k, 0 < R k) (Qs : ℕ → ℝ)
     (p : ℕ → CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
@@ -121,12 +120,12 @@ private def hgwResFCV11_regionSpatial
 ((∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Qs n) ≤
             ((recordsK n i hi).static b).neck.scale) →
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
-        let u := (Ho n).unscaleTime_P6X (hc n) (σ n);
+        let u := (Ho n).unscaleTime (hc n) (σ n);
         let au := (Ho n).toHistory.activeStage u;
         ∀ x ∈ riemannianBallOf ((Ho n).toHistory.stageMetric
             au
             u)
-            ((Ho n).uncastRescale_P6CK (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
+            ((Ho n).uncastRescale (hc n) (σ n) (y n)) (D / Real.sqrt (R n / c n)),
         ∀ (v : Icc (0 : ℝ) (Ho n).toHistory.horizon)
           (hvt : v ≤ u),
           let av := (Ho n).toHistory.activeStage v;
@@ -150,13 +149,13 @@ private def hgwResFCV11_regionSpatial
 private def hgwResFCV11_regionRecords
     (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
-    (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale_P6N (c k) (hc k)).toHistory).horizon)
-    (y : ∀ k, ((((Ho k).rescale_P6N (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
+    (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
+    (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (hRpos : ∀ k, 0 < R k) (Qs : ℕ → ℝ)
     (p : ℕ → CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
-  let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+  let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
   let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
 ((∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Qs n) ≤
             ((recordsK n i hi).static b).neck.scale) ∧
@@ -168,7 +167,7 @@ private def hgwResFCV11_regionRecords
         (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
         (x : standardCapWindow (p n).modelRadius),
-        let rr := ((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n) i hi);
+        let rr := ((Ho n).recordsKRescale (hc n) (recordsK n) i hi);
         A.point i.succ le_rfl hl =
           (rr.static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -178,17 +177,17 @@ private def hgwResFCV11_regionRecords
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-def HgwResJFC_V11
+def HgwResJFC
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ) hgwResFCV11_regionSpatial ∧
   hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ) hgwResFCV11_regionRecords
 
-def HgwResJF8C_V11
+def HgwRes
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
-  hgwResFCV11_pre F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)) ((p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionSpatial ∧
-  hgwResFCV11_pre F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)) ((p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionRecords
+  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionSpatial ∧
+  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionRecords
 
 end ObservedHistory
 

@@ -143,7 +143,7 @@ theorem isClosed_image_closedUnitDisc {N : Type*} [TopologicalSpace N] [ChartedS
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB] in
-theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
+theorem noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -192,7 +192,7 @@ theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     rw [image_comp, image_comp]
     exact himg
 
-theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
+theorem noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -241,7 +241,7 @@ theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
   let eM : E ≃L[ℝ] MorseModel (m + 1) :=
     ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm)
   obtain ⟨Hs, h0, hs1, hs2, hsupp, Ψ, hΨs, hΨ, hΨimg⟩ :=
-    lc38_noncompact_sublevel_disc_embedding g hEnorm hε1 he hclose hlip hW hCW hηW hgrad j eN
+    noncompact_sublevel_disc_embedding g hEnorm hε1 he hclose hlip hW hCW hηW hgrad j eN
       hdisc hDN hAD hDb hdef hρ
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr

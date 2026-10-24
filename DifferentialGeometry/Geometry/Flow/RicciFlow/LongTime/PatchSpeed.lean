@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem inner_mfderiv_transport_S145 {X : Type u} [TopologicalSpace X]
+theorem inner_mfderiv_transport {X : Type u} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
     {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric) (mB : B.Metric) (hm : HEq mA mB)
     (fA : X → A.Carrier) (fB : X → B.Carrier) (N : Set X) (hN : IsOpen N)
@@ -36,35 +37,35 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
   {t₀ : ℝ} {x₀ : Hold.Carrier}
 
-def trackS145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+def track (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b) :
     ℝ × Hold.Carrier → ((F.tower.history p.n).toHistory.stage
       ((F.tower.history p.n).toHistory.activeStage τ)).Carrier :=
   (F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last p.ordered
     ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2 ∘ p.map
 
-theorem trackS145_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem trackS145_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     {σ : ℝ} {x : Hold.Carrier} (hσ : σ ∈ Ioo p.a p.b) (hx : x ∈ p.neighborhood) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (trackS145 p τ hτ) (σ, x) :=
-  (backwardSurvivorMap_contMDiff_S110 (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
+    ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (track p τ hτ) (σ, x) :=
+  (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
     ).contMDiffAt.comp (σ, x)
     (p.smooth.contMDiffAt ((isOpen_Ioo.prod p.neighborhood.isOpen).mem_nhds ⟨hσ, hx⟩))
 
-theorem slice_inner_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem slice_inner_S145 (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     (hT : start ≤ (τ : ℝ)) {x : Hold.Carrier} (hx : x ∈ p.neighborhood) (u : TangentSpace (𝓡 3) x) :
     ((F.tower.history p.n).toHistory.stageMetric ((F.tower.history p.n).toHistory.activeStage τ) τ).inner
-      (trackS145 p τ hτ (τ, x))
-      (mfderiv (𝓡 3) (𝓡 3) (fun x' => trackS145 p τ hτ ((τ : ℝ), x')) x u)
-      (mfderiv (𝓡 3) (𝓡 3) (fun x' => trackS145 p τ hτ ((τ : ℝ), x')) x u) =
+      (track p τ hτ (τ, x))
+      (mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) x u)
+      (mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) x u) =
     (postMetric F.observation τ).inner (mold τ hT x)
       (mfderiv (𝓡 3) (𝓡 3) (mold τ hT) x u) (mfderiv (𝓡 3) (𝓡 3) (mold τ hT) x u) :=
-  inner_mfderiv_transport_S145 (postStage_eq_stage_active_CPD2 F.observation p.n τ).symm _ _
-    (postMetric_heq_stageMetric_S65 F.observation p.n τ).symm _ _ (p.neighborhood : Set Hold.Carrier)
+  inner_mfderiv_transport (postStage_eq_stage_active F.observation p.n τ).symm _ _
+    (postMetric_heq_stageMetric F.observation p.n τ).symm _ _ (p.neighborhood : Set Hold.Carrier)
     p.neighborhood.isOpen (fun x' hx' => p.agrees τ hτ hT x' hx') hx u
 
-theorem patch_inj_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem patch_inj (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     (hT : start ≤ (τ : ℝ)) {x : Hold.Carrier} (hx : x ∈ p.neighborhood) (hα : α τ < 1)
     (hlow : ∀ w : TangentSpace (𝓡 3) x, (1 - α τ) * Hold.metric.inner x w w ≤
@@ -82,10 +83,10 @@ theorem patch_inj_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX
   have hbs : MDifferentiableAt (𝓡 3) (𝓡 3) ((F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last
       p.ordered ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2)
       (p.map ((τ : ℝ), x)) :=
-    (backwardSurvivorMap_contMDiff_S110 (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
+    (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
       ).contMDiffAt.mdifferentiableAt (by simp)
   have hcomp := mfderiv_comp x hbs hD
-  have h0 : mfderiv (𝓡 3) (𝓡 3) (fun x' => trackS145 p τ hτ ((τ : ℝ), x')) x u = 0 := by
+  have h0 : mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) x u = 0 := by
     change mfderiv (𝓡 3) (𝓡 3) ((F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last
       p.ordered ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2 ∘
         fun x' => p.map ((τ : ℝ), x')) x u = 0
@@ -105,7 +106,7 @@ theorem patch_inj_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX
   simp at hl
   linarith
 
-theorem patch_speed_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_CX5 Ω) mold t₀ x₀)
+theorem patch_speed (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     (hT : start ≤ (τ : ℝ)) (c : ℝ → Hold.Carrier) (hcN : c τ ∈ p.neighborhood)
     (hc : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) c τ)
@@ -117,30 +118,30 @@ theorem patch_speed_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_
     (1 - α τ) * Hold.metric.inner (c τ) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c τ 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c τ 1) <
       α τ ^ 2 / (τ : ℝ) ^ 2 := by
   have hτ0 : 0 < (τ : ℝ) := lt_of_le_of_lt p.a_nonneg hτ.1
-  have hD : MDifferentiableAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (trackS145 p τ hτ) ((τ : ℝ), c τ) :=
+  have hD : MDifferentiableAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (track p τ hτ) ((τ : ℝ), c τ) :=
     (trackS145_contMDiffAt p τ hτ hτ hcN).mdifferentiableAt (by simp)
   have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (σ, c σ)) (τ : ℝ) :=
     mdifferentiableAt_id.prodMk hc
-  have hG : (fun σ : ℝ => trackS145 p τ hτ (σ, c σ)) =ᶠ[nhds (τ : ℝ)]
+  have hG : (fun σ : ℝ => track p τ hτ (σ, c σ)) =ᶠ[nhds (τ : ℝ)]
       fun _ => (F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last p.ordered
         ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2 y := by
     filter_upwards [hy] with σ hσ
-    simp only [trackS145, Function.comp, hσ]
-  have h0 : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => trackS145 p τ hτ (σ, c σ)) (τ : ℝ) = 0 := by
+    simp only [track, Function.comp, hσ]
+  have h0 : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => track p τ hτ (σ, c σ)) (τ : ℝ) = 0 := by
     rw [hG.mfderiv_eq, mfderiv_const]
     exact ContinuousLinearMap.comp_zero _
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => trackS145 p τ hτ (σ, c σ)) (τ : ℝ) =
-      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (trackS145 p τ hτ) ((τ : ℝ), c τ)).comp
+  have hcomp : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => track p τ hτ (σ, c σ)) (τ : ℝ) =
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (track p τ hτ) ((τ : ℝ), c τ)).comp
         (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (σ, c σ)) (τ : ℝ)) :=
     mfderiv_comp (τ : ℝ) hD hpair
   set e : EuclideanSpace ℝ (Fin 3) := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (τ : ℝ) 1 with he
-  set dT := mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (trackS145 p τ hτ) ((τ : ℝ), c τ) with hdT
+  set dT := mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (track p τ hτ) ((τ : ℝ), c τ) with hdT
   have hpd : mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (σ, c σ)) (τ : ℝ) 1 = ((1 : ℝ), e) := by
     change mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (id σ, c σ)) (τ : ℝ) 1 = _
     rw [mfderiv_prodMk mdifferentiableAt_id hc, mfderiv_id]
     rfl
   have hv0 : dT ((1 : ℝ), e) = 0 := by
-    have h1 : (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => trackS145 p τ hτ (σ, c σ)) (τ : ℝ)) 1 = 0 := by
+    have h1 : (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun σ : ℝ => track p τ hτ (σ, c σ)) (τ : ℝ)) 1 = 0 := by
       rw [h0]; rfl
     rw [hcomp] at h1
     change dT (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (σ, c σ)) (τ : ℝ) 1) = 0 at h1
@@ -153,24 +154,24 @@ theorem patch_speed_S145 (p : PersistentModelPatch F Hold start α (sourceSlice_
     ext w
     · rfl
     · rfl
-  have hsl : mfderiv (𝓡 3) (𝓡 3) (fun x' => trackS145 p τ hτ ((τ : ℝ), x')) (c τ) e =
+  have hsl : mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) (c τ) e =
       dT ((0 : ℝ), e) := by
     have hc2 := mfderiv_comp (I := 𝓡 3) (I' := 𝓘(ℝ, ℝ).prod (𝓡 3)) (I'' := 𝓡 3) (c τ) hD
       (f := fun x' : Hold.Carrier => ((τ : ℝ), x'))
       (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-    change mfderiv (𝓡 3) (𝓡 3) (trackS145 p τ hτ ∘ fun x' : Hold.Carrier => ((τ : ℝ), x')) (c τ) e = _
+    change mfderiv (𝓡 3) (𝓡 3) (track p τ hτ ∘ fun x' : Hold.Carrier => ((τ : ℝ), x')) (c τ) e = _
     rw [hc2, hι]
     rfl
   have hv : ((1 : ℝ), e) = (((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3))) + ((0 : ℝ), e) : ℝ × EuclideanSpace ℝ (Fin 3)) := by
     ext <;> simp
   have hsplit : dT ((1 : ℝ), e) = dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3))) + dT ((0 : ℝ), e) :=
     (congrArg (fun v => dT v) hv).trans (map_add _ _ _)
-  have hneg : mfderiv (𝓡 3) (𝓡 3) (fun x' => trackS145 p τ hτ ((τ : ℝ), x')) (c τ) e =
+  have hneg : mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) (c τ) e =
       - dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3))) := by
     rw [hsl]
     exact eq_neg_of_add_eq_zero_right (by rw [← hsplit]; exact hv0)
   have hsp : ((F.tower.history p.n).toHistory.stageMetric ((F.tower.history p.n).toHistory.activeStage τ) τ).inner
-      (trackS145 p τ hτ ((τ : ℝ), c τ))
+      (track p τ hτ ((τ : ℝ), c τ))
       (dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3))))
       (dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3)))) < α τ ^ 2 / (τ : ℝ) :=
     p.speed τ hτ hT (c τ) hcN

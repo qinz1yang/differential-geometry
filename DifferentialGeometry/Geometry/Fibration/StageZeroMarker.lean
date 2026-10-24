@@ -41,7 +41,7 @@ local instance instMetricC_GAF7z
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafMarker_data_GAF7
+theorem gafMarker_data
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) :
@@ -58,13 +58,13 @@ theorem gafMarker_data_GAF7
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith
-  refine ⟨fun a p => (cgpMarkerCutoff_mem_Icc_GAF2 P.toLocalChartFamilyQ hΔ0 a p).1,
-    fun a p => (cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero a p).2, ?_⟩
+  refine ⟨fun a p => (cgpMarkerCutoff_mem_Icc P.toLocalChartFamilyQ hΔ0 a p).1,
+    fun a p => (cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero a p).2, ?_⟩
   intro a p hp
-  have h := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall a p hp
+  have h := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall a p hp
   constructor <;> linarith [h.1, h.2]
 
-theorem gaf02_stageOne_zeroMarker_GAF7
+theorem stageOne_zeroMarker
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -101,10 +101,10 @@ theorem gaf02_stageOne_zeroMarker_GAF7
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have hdat := gafMarker_data_GAF7 P hΛ hΔ hLΛ hσs hσs1
-  have hin := gafStage_marker_inputs_GAF5 P hΔ hΛ hLΛ 0 sel hsel
-  have hloc0 := gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have key := stage_markers_one_GAF7
+  have hdat := gafMarker_data P hΛ hΔ hLΛ hσs hσs1
+  have hin := gafStage_marker_inputs P hΔ hΛ hLΛ 0 sel hsel
+  have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have key := stage_markers_one
     (fun a => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun _ => norm_blockMarkerCLM_le _) (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a))
@@ -120,7 +120,7 @@ theorem gaf02_stageOne_zeroMarker_GAF7
   · convert key.1 q a ha using 2
   · convert key.2 a p hp z hz using 2
 
-theorem gaf02_familyZM_GAF7
+theorem familyZM
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,

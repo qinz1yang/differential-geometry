@@ -8,7 +8,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
-theorem exists_images_with_sources_SMR {X : Type*} [MetricSpace X] {W Y : Type*} [MetricSpace W]
+theorem exists_images_with_sources {X : Type*} [MetricSpace X] {W Y : Type*} [MetricSpace W]
     [MetricSpace Y] {n : ℕ} {p : X} {q : Y} {β εm : ℝ} (hβ : β ≤ 3 / 20)
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β)
     (π : X → W)
@@ -27,7 +27,7 @@ theorem exists_images_with_sources_SMR {X : Type*} [MetricSpace X] {W Y : Type*}
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) = ‖v i‖ := by
     intro i
     exact ((WithLp.isometry_prodMk_right q).dist_eq (v i) 0).trans (dist_zero_right _)
-  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error_SMR
+  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error
     (fun i => (WithLp.toLp 2 (v i, q) : WithLp 2 (EuclideanSpace ℝ (Fin n) × Y))) (fun i => by
       rw [hzero]
       linarith [hv i])
@@ -49,7 +49,7 @@ theorem exists_images_with_sources_SMR {X : Type*} [MetricSpace X] {W Y : Type*}
     rw [abs_le] at h2
     linarith [h2.1, h2.2]
 
-theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [MetricSpace X]
+theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le {X : Type*} [MetricSpace X]
     {p : X} {β εm : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100)
     (π : X → EuclideanSpace ℝ (Fin 2))
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ εm)
@@ -57,7 +57,7 @@ theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [M
     {n : ℕ} (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y] (q : Y) :
     ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β) := by
   rintro ⟨f⟩
-  obtain ⟨w, hw0, hwd⟩ := exists_regular_triangle_SMR hn 5
+  obtain ⟨w, hw0, hwd⟩ := exists_regular_triangle hn 5
   have hnorm : ∀ i, ‖w i‖ ≤ 5 := fun i => by
     have := hw0 i
     nlinarith [norm_nonneg (w i)]
@@ -66,7 +66,7 @@ theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [M
     refine (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp ?_
     rw [hwd i j hij]
     nlinarith
-  obtain ⟨z, hsrc, hz, hzp⟩ := exists_images_with_sources_SMR hβ f π
+  obtain ⟨z, hsrc, hz, hzp⟩ := exists_images_with_sources hβ f π
     (fun x hx y hy => by rw [dist_eq_norm]; exact hπ x hx y hy) w hnorm
   refine not_three_in_halfplane_551_SMR z (fun i => ?_) (fun i => ?_) (fun i j hij => ?_)
   · obtain ⟨x, hx, hzx⟩ := hsrc i
@@ -82,19 +82,19 @@ theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR {X : Type*} [M
     rw [dist_eq_norm, hside i j hij, abs_lt] at h
     linarith [h.1, h.2]
 
-theorem not_splitting_ge_two_at_halfplane_boundary_SMR {X : Type*} [MetricSpace X] {p : X}
+theorem not_splitting_ge_two_at_halfplane_boundary {X : Type*} [MetricSpace X] {p : X}
     {β εm h : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100) (π : X → EuclideanSpace ℝ (Fin 2))
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ εm)
     (hH : ∀ x ∈ Metric.ball p 6, 0 ≤ π x 1) (hh0 : 0 ≤ h) (hh1 : h ≤ 1 / 20)
     (hp0 : π p 0 = 0) (hp1 : π p 1 = h)
     {n : ℕ} (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y] (q : Y) :
     ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), q)) β) := by
-  refine not_splitting_ge_two_at_halfplane_boundary_of_norm_le_SMR hβ hεm π hπ hH ?_ hn q
-  have hsq := norm_sq_fin_two_SMR (π p)
+  refine not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ hεm π hπ hH ?_ hn q
+  have hsq := norm_sq_fin_two (π p)
   rw [hp0, hp1] at hsq
   nlinarith [norm_nonneg (π p)]
 
-theorem not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR {X : Type u} [MetricSpace X]
+theorem not_hasEuclideanSplitting_ge_two_at_halfplane_boundary {X : Type u} [MetricSpace X]
     {p : X} {β εm h : ℝ} (hβ : β ≤ 3 / 20) (hεm : εm ≤ 1 / 100)
     (π : X → EuclideanSpace ℝ (Fin 2))
     (hπ : ∀ x ∈ Metric.ball p 6, ∀ y ∈ Metric.ball p 6, |(dist x y - ‖π x - π y‖)| ≤ εm)
@@ -102,23 +102,23 @@ theorem not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR {X : Type u} 
     (hp0 : π p 0 = 0) (hp1 : π p 1 = h) {n : ℕ} (hn : 2 ≤ n) :
     ¬ HasEuclideanSplitting.{u, v} p n β := by
   rintro ⟨Y, mY, q, hne⟩
-  exact not_splitting_ge_two_at_halfplane_boundary_SMR hβ hεm π hπ hH hh0 hh1 hp0 hp1 hn q hne
+  exact not_splitting_ge_two_at_halfplane_boundary hβ hεm π hπ hH hh0 hh1 hp0 hp1 hn q hne
 
-theorem halfplane_boundary_point_not_splitting_two_SMR :
+theorem halfplane_boundary_point_not_splitting_two :
     ¬ HasEuclideanSplitting.{0, 0}
       (⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ :
         {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}) 2 (3 / 20) := by
-  refine not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR (εm := 0) (h := 1 / 50)
+  refine not_hasEuclideanSplitting_ge_two_at_halfplane_boundary (εm := 0) (h := 1 / 50)
     le_rfl (by norm_num) (fun x => x.1) (fun x _ y _ => ?_) (fun x _ => x.2) (by norm_num)
     (by norm_num) (by simp) (by simp) le_rfl
   rw [Subtype.dist_eq, dist_eq_norm]
   simp
 
-theorem halfplane_boundary_point_not_splitting_three_SMR :
+theorem halfplane_boundary_point_not_splitting_three :
     ¬ HasEuclideanSplitting.{0, 0}
       (⟨EuclideanSpace.single (1 : Fin 2) (1 / 50 : ℝ), by simp⟩ :
         {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}) 3 (3 / 20) := by
-  refine not_hasEuclideanSplitting_ge_two_at_halfplane_boundary_SMR (εm := 0) (h := 1 / 50)
+  refine not_hasEuclideanSplitting_ge_two_at_halfplane_boundary (εm := 0) (h := 1 / 50)
     le_rfl (by norm_num) (fun x => x.1) (fun x _ y _ => ?_) (fun x _ => x.2) (by norm_num)
     (by norm_num) (by simp) (by simp) (by norm_num)
   rw [Subtype.dist_eq, dist_eq_norm]

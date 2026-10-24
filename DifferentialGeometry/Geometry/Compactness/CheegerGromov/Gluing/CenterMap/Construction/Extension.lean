@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -620,7 +620,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

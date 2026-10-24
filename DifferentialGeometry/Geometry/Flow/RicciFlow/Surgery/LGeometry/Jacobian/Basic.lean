@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -47,7 +49,7 @@ private theorem ricci_lower_of_localPull_O23 {M N : Type*} [TopologicalSpace M]
   rw [ricciTensor_localPullMetric, localPullMetric_inner, hw] at this
   exact this
 
-theorem ricci_lower_of_buffer_O23
+theorem ricci_lower_of_buffer
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -130,7 +132,7 @@ theorem ricci_lower_of_buffer_O23
   have hAQ : 1 ≤ A * Q n := (hQ n).trans (le_mul_of_one_le_left hQp.le hA)
   have hsqrtQ : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQp
   refine ⟨hn.1.of_isClosed_subset
-      (isClosed_riemannianClosedBallOf_O14 (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
+      (isClosed_riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
       (riemannianClosedBallOf_mono (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n)
         (hRR'.trans (le_add_of_nonneg_right hb.le))), ?_⟩
   intro z hz w
@@ -148,7 +150,7 @@ theorem ricci_lower_of_buffer_O23
     exact riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ hR'.le hb.le le_rfl hz'
   have hcompact : IsCompact (riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z
       (b / Real.sqrt (Q n))) :=
-    hn.1.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 _ z _) hsub
+    hn.1.of_isClosed_subset (isClosed_riemannianClosedBallOf _ z _) hsub
   have hstart' : (H n).time first ≤ s n - θ / (A * Q n) := by
     have hh : θ / (A * Q n) ≤ θ0 / Q n := by
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
@@ -174,7 +176,7 @@ theorem ricci_lower_of_buffer_O23
       hradius (s := s n) (r := b / Real.sqrt (Q n)) (q := q n) (Q := A * Q n) (C := C)
   have hrpos : 0 < α / Real.sqrt (A * Q n) :=
     div_pos hα (Real.sqrt_pos.mpr (mul_pos hAp hQp))
-  have hpB : p ∈ B.set := by rw [hBset]; exact DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ p hrpos
+  have hpB : p ∈ B.set := by rw [hBset]; exact DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ p hrpos
   have hctl := hB.2 (s n) ⟨sub_le_self _ (sq_nonneg _), le_rfl⟩ p hpB
   rw [hBr] at hctl
   have hnorm := (le_div_iff₀' (pow_pos hrpos 4)).2 hctl
@@ -203,7 +205,7 @@ theorem ricci_lower_of_buffer_O23
         rw [hq₀sq]; ring
     _ ≤ _ := hw
 
-theorem hvol_of_buffer_centre_O23
+theorem hvol_of_buffer_centre
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -258,9 +260,9 @@ theorem hvol_of_buffer_centre_O23
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a) :=
-  normalized_ball_volume_of_centre_O14 (I := ThreeModel) (M := fun n => (G n).terminalRegularOpen)
+  normalized_ball_volume_of_centre (I := ThreeModel) (M := fun n => (G n).terminalRegularOpen)
     (fun n => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) x hκ ha₀ hvx
-    (ricci_lower_of_buffer_O23 Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
+    (ricci_lower_of_buffer Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
       hpinchFinal hrho hbuffer)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -272,7 +274,7 @@ private local instance pointedLimitRegular_O23 (L : PointedRiemannianManifold.{u
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem exists_normalized_terminal_pointed_convergence_kcan_O23
+theorem exists_normalized_terminal_pointed_convergence_kcan
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
@@ -358,7 +360,7 @@ theorem exists_normalized_terminal_pointed_convergence_kcan_O23
           (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a) :=
-    hvol_of_buffer_centre_O23 Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
+    hvol_of_buffer_centre Phi hPhi H s G L hinit x q Q hq hqQ hQ hderiv hfinal hpinch
       hpinchFinal hrho hbuffer hκ ha₀ hvx
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
     ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces

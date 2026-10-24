@@ -39,7 +39,7 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-theorem survivor_blocks_scalar_le_at_distance_block_P6L2
+theorem survivor_blocks_scalar_le_at_distance_block
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
         ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 3 : ℕ) : ℝ))
@@ -123,12 +123,12 @@ theorem survivor_blocks_scalar_le_at_distance_block_P6L2
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos
       (fun x' u => by rw [localPullMetric_inner, one_mul]) z x
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at h2
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h2
     exact h2.trans_lt (h1.trans_le (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))))
-  obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr₁, htr₁⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z
-  obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr₂, htr₂⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt x
   have hzB : (z : ((Hs n).stageAt (ts n)).Carrier) ∈
       riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)

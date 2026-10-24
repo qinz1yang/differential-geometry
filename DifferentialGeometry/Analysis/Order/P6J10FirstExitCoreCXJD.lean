@@ -10,7 +10,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem firstExit_window_CXJD {f : ℝ → ℝ≥0∞} {a σ Λ : ℝ} {X : ℝ≥0∞} (haσ : a ≤ σ)
+theorem firstExit_window {f : ℝ → ℝ≥0∞} {a σ Λ : ℝ} {X : ℝ≥0∞} (haσ : a ≤ σ)
     (hΛ : 0 ≤ Λ) (hmargin : f σ + ENNReal.ofReal (Λ * (σ - a)) < X)
     (hchain : ∀ s ∈ Icc a σ, (∀ s' ∈ Ioc s σ, f s' < X) →
       f s ≤ f σ + ENNReal.ofReal (Λ * (σ - s)))

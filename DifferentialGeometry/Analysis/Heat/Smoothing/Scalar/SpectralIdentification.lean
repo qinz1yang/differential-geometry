@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
 import DifferentialGeometry.Geometry.Connection.Laplacian.RankZero
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Tensor.RSTensor.RankZero
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)

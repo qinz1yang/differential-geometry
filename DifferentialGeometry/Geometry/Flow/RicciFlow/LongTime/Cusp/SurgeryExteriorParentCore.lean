@@ -16,7 +16,7 @@ section Key
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-theorem boundary_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (a : T.Index)
+theorem boundary_not_mem {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (a : T.Index)
     (u : Sphere 2) (c : ℝ) (hc : c = 1 ∨ c = -1) (hc2 : c ∈ Icc (-2 : ℝ) 2) :
     T.tube a (u, ⟨c, hc2⟩) ∉ O := by
   intro hw
@@ -54,7 +54,7 @@ theorem boundary_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (
     ⟨g s, by show -1 < (g s).2.1 ∧ (g s).2.1 < 1; rw [hgs]; exact hs1, rfl⟩
   exact hOc hsO (mem_iUnion.mpr ⟨a, hband⟩)
 
-theorem coreFun_one_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) {y : M}
+theorem coreFun_one_not_mem {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) {y : M}
     (hy : y ∈ T.puncturedCore) (hyO : y ∉ O) : T.coreFun ((1 : I), y) ∉ O := by
   classical
   by_cases h : ∃ a, y ∈ T.removedBand a
@@ -75,7 +75,7 @@ theorem coreFun_one_not_mem_CPD8 {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core
         rw [TubeSystem.shrinkTime_of_pos hpos]
         rw [show (1 - (1 : ℝ)) * z.2.1 + 1 = 1 by ring]
         exact max_eq_right (by linarith [hz.2])
-    exact boundary_not_mem_CPD8 T hO hOc a z.1 _ hc _
+    exact boundary_not_mem T hO hOc a z.1 _ hc _
   · rw [T.coreFun_eq_self_of_not_mem (p := ((1 : I), y)) fun a ha => h ⟨a, ha⟩]
     exact hyO
 

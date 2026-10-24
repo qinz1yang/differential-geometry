@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanBackward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -104,7 +106,7 @@ private theorem punctured_cone_scaled_distance_bounds_kcan_O67 {c R A d B : ℝ}
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
 
-theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
+theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -238,13 +240,13 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     exact isCompact_closedBall_of_lt_dist_puncture_O67 hK hcover (xW' n) hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => scalarP (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, -, hφnear⟩ := exists_reindex_near_O3 F M hcanonical hradial hcompactP
+  obtain ⟨φ, -, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hrhoP : 0 ≤ rhoP :=
     (ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le (hradial Pl.basepoint))).le
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O67
+    exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
       H time A
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀
       hKv hvw hW (eps := eps) (C1 := C1) (C2 := C2) hf Pl F M hcanonical W xW' hR₀
@@ -348,7 +350,7 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     rw [hdistH, hdistP] at h
     exact h
 
-theorem exists_normalized_scalar_bound_of_chain_traces_kcan_O67
+theorem exists_normalized_scalar_bound_of_chain_traces_kcan
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -446,7 +448,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan_O67
             (A i).flow.scalar (time i) (x i).val ≤ B := by
   intro R hR
   by_contra hB
-  have hL1 := exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23
+  have hL1 := exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ
     (RetainedCoreHistory.traced_buffer_of_chain_traces H time A x hQ hθ D hD htime htrace)
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ a₀ hκ ha₀ hvx
@@ -534,7 +536,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan_O67
     (fun m => by
       rw [← hux (m + m₀)]
       exact (hm₀ (m + m₀) (Nat.le_add_left _ _)).2)
-  exact final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
+  exact slab_punctured_cone_end_exclusion_of_trace_chains_kcan
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)

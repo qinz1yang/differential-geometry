@@ -174,7 +174,7 @@ theorem norm_dirichletDriftSubPotential_le_of_bound
     (dirichletDriftSubPotentialForm q Y a)).trans
       (norm_dirichletDriftSubPotentialForm_le_of_bound q Y a hB hY hC hcoeff)
 
-theorem dirichletDriftSubPotentialForm_apply_H1ComplDirichlet
+theorem dirichletDriftSubPotentialForm_apply
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯)
@@ -225,7 +225,7 @@ theorem dirichletDriftSubPotentialForm_apply_smooth
         ∫ x, a x * u.toFun x * v.toFun x
           ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q) := by
   rw [← H1ComplDirichletToLp_smoothToH1ComplDirichlet q u,
-    dirichletDriftSubPotentialForm_apply_H1ComplDirichlet q Y a
+    dirichletDriftSubPotentialForm_apply q Y a
       (smoothToH1ComplDirichlet q u) (smoothToH1ComplDirichlet q v),
     dirichletDirectionalDerivativeCLM_smoothToH1ComplDirichlet q Y u,
     H1ComplDirichletToLp_smoothToH1ComplDirichlet,

@@ -89,14 +89,14 @@ import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
 import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholdsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModelApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSetApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleVerticalApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksMasterApplications
+import DifferentialGeometry.Geometry.Collapse.BindingThresholdsApplications
+import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
+import DifferentialGeometry.Geometry.Fibration.StageFirstTestPP
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CycleUnionSetApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVerticalApplications
+import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
 
 set_option autoImplicit false
 
@@ -108,7 +108,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -119,12 +119,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem memberRowReady_of_tailIndex_HB {Θ : BoundaryProducerThresholds_BSTD1}
-    (E : BoundaryEarlyOver_BSTD1 Θ) {n₀ m : ℕ} (hn₀ : 32 * (1000000 * E.Δ) ≤ (n₀ : ℝ))
-    (hm : n₀ ≤ m) : MemberRowReady_RNUM E m := by
+theorem memberRowReady_of_tailIndex {Θ : BoundaryProducerThresholds}
+    (E : BoundaryEarlyOver Θ) {n₀ m : ℕ} (hn₀ : 32 * (1000000 * E.Δ) ≤ (n₀ : ℝ))
+    (hm : n₀ ≤ m) : MemberRowReady E m := by
   refine ⟨hn₀.trans ?_⟩
   have h1 : (n₀ : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   have h2 : (m : ℝ) ≤ ((m + 1 : ℕ) : ℝ) := by
@@ -132,10 +132,10 @@ theorem memberRowReady_of_tailIndex_HB {Θ : BoundaryProducerThresholds_BSTD1}
     linarith
   exact h1.trans h2
 
-theorem exists_member_orientation_HB (W : CompactCarrier.{0}) :
+theorem exists_member_orientation (W : CompactCarrier.{0}) :
     Nonempty (ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :=
-  nonempty_interiorOrientation_BDRY5 W
+  nonempty_interiorOrientation W
 
-attribute [local instance] BoundaryStandingSequence_BSTD1.conn
+attribute [local instance] BoundaryStandingSequence.conn
 
 end DifferentialGeometry.Geometry.Collapse

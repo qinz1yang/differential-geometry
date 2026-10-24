@@ -5,6 +5,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.BlockMinimizer
+import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
+import DifferentialGeometry.Topology.Compactness.DiagonalSubsequence
+import DifferentialGeometry.Topology.Order.InfimumAddition
 
 noncomputable section
 open Set MeasureTheory
@@ -774,8 +781,27 @@ theorem mem_regularizedActionValues_split_at_event
         Anew ∈ H.regularizedActionValues i.succ last hl T B
           u (Real.sqrt (T - H.time i.succ)) p ((H.event i).oldOutput z) ∧
         Aold + Anew = A := by
-  exact ⟨split_action_values_forward H hle i hf hl hu huv hupper hlower p q,
-    split_action_values_backward H hle i hf hl hu huv hupper hlower p q⟩
+  let w := Real.sqrt (T - H.time i.succ)
+  have h :=
+    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.actionValues_eq_iUnion_image2_add
+      (H.regularizedActionValues first last hle T B u v p q)
+      (fun z : (H.event i).old =>
+        H.regularizedActionValues first i.castSucc hf T B w v z.val.val q)
+      (fun z : (H.event i).old =>
+        H.regularizedActionValues i.succ last hl T B u w p ((H.event i).oldOutput z))
+      (fun A hA => by
+        obtain ⟨z, Aold, Anew, h1, h2, rfl⟩ :=
+          split_action_values_forward H hle i hf hl hu huv hupper hlower p q hA
+        exact ⟨z, Aold, h1, Anew, h2, rfl⟩)
+      (fun z Aold h1 Anew h2 => split_action_values_backward H hle i hf hl hu huv hupper hlower p q
+        ⟨z, Aold, Anew, h1, h2, rfl⟩)
+  rw [h]
+  simp only [Set.mem_iUnion, Set.mem_image2]
+  constructor
+  · rintro ⟨z, Aold, h1, Anew, h2, rfl⟩
+    exact ⟨z, Aold, Anew, h1, h2, rfl⟩
+  · rintro ⟨z, Aold, Anew, h1, h2, rfl⟩
+    exact ⟨z, Aold, h1, Anew, h2, rfl⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -806,10 +832,8 @@ theorem regularizedCost_dynamic_programming_at_event
   let w := Real.sqrt (T - H.time i.succ)
   let A := H.regularizedActionValues first last hle T B u v p q
   let Ao (z : (H.event i).old) := H.regularizedActionValues first i.castSucc hf T B w v z.val.val q
-  let An (z : (H.event i).old) := H.regularizedActionValues i.succ last hl T B u w p ((H.event i).oldOutput z)
-  let F (z : (H.event i).old) : Set (WithTop ℝ) :=
-    Set.image2 (fun a b : WithTop ℝ => a + b) (Ao z) (An z)
-  let U : Set (WithTop ℝ) := ⋃ z, F z
+  let An (z : (H.event i).old) :=
+    H.regularizedActionValues i.succ last hl T B u w p ((H.event i).oldOutput z)
   have hsplit : A = ⋃ z, Set.image2 (fun a b : WithTop ℝ => a + b) (Ao z) (An z) := by
     ext r
     rw [H.mem_regularizedActionValues_split_at_event hle i hf hl hu huv hupper hlower p q]
@@ -819,35 +843,19 @@ theorem regularizedCost_dynamic_programming_at_event
       exact ⟨z, ao, ho, an, hn, heq⟩
     · rintro ⟨z, ao, ho, an, hn, heq⟩
       exact ⟨z, ao, an, ho, hn, heq⟩
-  have hUeq : U = A := hsplit.symm
-  have hUbdd : BddBelow U := by
-    rw [hUeq]
-    exact H.regularizedActionValues_bddBelow first last hle T B u v p q
-  have hFbdd (z : (H.event i).old) : BddBelow (F z) :=
-    hUbdd.mono (fun _ hx => Set.mem_iUnion_of_mem z hx)
-  have hFglb (z : (H.event i).old) : IsGLB (F z) (sInf (F z)) := WithTop.isGLB_sInf' (hFbdd z)
-  have hRangeBdd : BddBelow (Set.range fun z => sInf (F z)) := by
-    obtain ⟨c, hc⟩ := hUbdd
-    refine ⟨c, ?_⟩
-    rintro y ⟨z, rfl⟩
-    apply (hFglb z).2
-    intro y hy
-    exact hc (Set.mem_iUnion_of_mem z hy)
-  have hOuter : sInf U = sInf (Set.range fun z => sInf (F z)) :=
-    (WithTop.isGLB_sInf' hUbdd).unique
-      ((isGLB_iUnion_iff_of_isGLB hFglb _).mp (WithTop.isGLB_sInf' hRangeBdd))
   have hbo (z : (H.event i).old) : BddBelow (Ao z) :=
     H.regularizedActionValues_bddBelow first i.castSucc hf T B w v z.val.val q
   have hbn (z : (H.event i).old) : BddBelow (An z) :=
     H.regularizedActionValues_bddBelow i.succ last hl T B u w p ((H.event i).oldOutput z)
-  have hadd (z : (H.event i).old) :
-      H.regularizedCost first i.castSucc hf T B w v z.val.val q +
-        H.regularizedCost i.succ last hl T B u w p ((H.event i).oldOutput z) = sInf (F z) :=
-    WithTop.sInf_add (hbo z) (hbn z)
-  change sInf A = _
-  rw [← hUeq, hOuter]
-  exact congrArg (fun F : (H.event i).old → WithTop ℝ => sInf (Set.range F))
-    (funext (fun z => (hadd z).symm))
+  have hUbdd : BddBelow (⋃ z, Set.image2 (fun a b : WithTop ℝ => a + b) (Ao z) (An z)) := by
+    rw [← hsplit]
+    exact H.regularizedActionValues_bddBelow first last hle T B u v p q
+  change sInf A = sInf (Set.range fun z : (H.event i).old =>
+    H.regularizedCost first i.castSucc hf T B w v z.val.val q +
+      H.regularizedCost i.succ last hl T B u w p ((H.event i).oldOutput z))
+  rw [hsplit, WithTop.sInf_iUnion_image2_add hbo hbn hUbdd]
+  rfl
+
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -857,43 +865,6 @@ section
 
 open Set Filter
 open scoped Topology
-
-private theorem exists_finite_action_vector_limit
-    {ι : Type*} [Fintype ι] (f : ℕ → ι → ℝ) (lower upper : ι → ℝ) (ell : ℝ)
-    (hbound : ∀ n i, lower i ≤ f n i ∧ f n i ≤ upper i)
-    (hsum : Tendsto (fun n => ∑ i, f n i) atTop (𝓝 ell)) :
-    ∃ (phi : ℕ → ℕ) (values : ι → ℝ), StrictMono phi ∧
-      (∀ i, Tendsto (fun n => f (phi n) i) atTop (𝓝 (values i))) ∧
-      ∑ i, values i = ell := by
-  have hmem (n : ℕ) : f n ∈ Icc lower upper :=
-    ⟨fun i => (hbound n i).1, fun i => (hbound n i).2⟩
-  obtain ⟨values, _, phi, hphi, hconv⟩ := isCompact_Icc.tendsto_subseq hmem
-  have hpoint (i : ι) : Tendsto (fun n => f (phi n) i) atTop (𝓝 (values i)) :=
-    (continuous_apply i).continuousAt.tendsto.comp hconv
-  have htotal : Tendsto (fun n => ∑ i, f (phi n) i) atTop (𝓝 (∑ i, values i)) :=
-    tendsto_finsetSum _ (fun i _ => hpoint i)
-  exact ⟨phi, values, hphi, hpoint, tendsto_nhds_unique htotal (hsum.comp hphi.tendsto_atTop)⟩
-
-private theorem exists_finset_subsequence_limits
-    {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
-    (s : Finset ι) (f : (i : ι) → ℕ → X i) (R : (i : ι) → X i → Prop)
-    (h : ∀ i ∈ s, ∀ phi : ℕ → ℕ, StrictMono phi →
-      ∃ (psi : ℕ → ℕ) (x : X i), StrictMono psi ∧ R i x ∧
-        Tendsto (f i ∘ phi ∘ psi) atTop (𝓝 x)) :
-    ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∀ i ∈ s,
-      ∃ x : X i, R i x ∧ Tendsto (f i ∘ phi) atTop (𝓝 x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s _ ih =>
-    obtain ⟨phi, hphi, hlim⟩ := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-    obtain ⟨psi, x, hpsi, hx, hconv⟩ := h i (Finset.mem_insert_self _ _) phi hphi
-    refine ⟨phi ∘ psi, hphi.comp hpsi, ?_⟩
-    intro j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨x, hx, hconv⟩
-    · obtain ⟨y, hy, hconvj⟩ := hlim j hj
-      exact ⟨y, hy, hconvj.comp hpsi.tendsto_atTop⟩
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
@@ -1358,7 +1329,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_free_
       H.stageRegularizedAction_le_of_sum_le hu huv hupperIcc hpast
         (alpha n) (hint n) (hscalar n) (hact n) j⟩
   obtain ⟨psi, values, hpsi, hvalues, hvaluesSum⟩ :=
-    exists_finite_action_vector_limit action lower upper ell hbound haction
+    DifferentialGeometry.Topology.exists_finite_action_vector_limit action lower upper ell hbound haction
   let F (j : H.StageInterval first last) (n : ℕ) :
       C(Icc (a j) (b j), (H.stage j.val).Carrier) :=
     ⟨fun r => alpha (psi n) j r.val, (halpha (psi n) j).continuousOn.domRestrict⟩
@@ -1384,7 +1355,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_free_
     exact ⟨theta, ⟨fun r => gamma r.val, hgamma.comp continuous_subtype_val⟩,
       htheta, ⟨gamma, hgamma, rfl, hAC, hInt, hleAction⟩, hconv⟩
   obtain ⟨chi, hchi, hlimits⟩ :=
-    exists_finset_subsequence_limits Finset.univ F R hcoordinate
+    DifferentialGeometry.Topology.exists_finset_subsequence_limits Finset.univ F R hcoordinate
   choose maps hmapsR hmapsConv using fun j => hlimits j (Finset.mem_univ j)
   choose gamma hgamma hgammaEq hgammaAC hgammaInt hgammaAction using hmapsR
   let phi := psi ∘ chi
@@ -1546,6 +1517,45 @@ theorem stageRegularizedAction_le_of_regularizedExtendedAction_eq_regularizedCos
     H.stageRegularizedAction k.val T beta
       (H.regularizedStageStart T u k.val) (H.regularizedStageEnd T v k.val) := by
   classical
+  let s : Finset (H.StageInterval first last) := Finset.univ
+  let F (j : H.StageInterval first last) (eta : ℝ → (H.stage j.val).Carrier) : ℝ :=
+    H.stageRegularizedAction j.val T eta
+      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)
+  let Adm : Set ((j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :=
+    {alpha |
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (alpha j)
+        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (alpha j)) volume
+        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
+      alpha ⟨last, hle, le_rfl⟩ u = gamma ⟨last, hle, le_rfl⟩ u ∧
+      alpha ⟨first, le_rfl, hle⟩ v = gamma ⟨first, le_rfl, hle⟩ v ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
+        ∃ z : (H.event i).old,
+          z.val.val = alpha ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩
+            (Real.sqrt (T - H.time i.succ)) ∧
+          (H.event i).oldOutput z = alpha ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
+            (Real.sqrt (T - H.time i.succ)))}
+  have hminAdm : IsMinOn (fun alpha => ∑ j ∈ s, F j (alpha j)) Adm gamma := by
+    rw [isMinOn_iff]
+    intro alpha halpha
+    have hmem : H.regularizedExtendedAction first last T B u v alpha ∈
+        H.regularizedActionValues first last hle T B u v
+          (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) :=
+      ⟨hu, huv, hupper, hpast, alpha, halpha.1, halpha.2.2.1,
+        halpha.2.2.2.1, halpha.2.2.2.2, rfl⟩
+    have hcost := H.regularizedCost_le_of_competitor first last hle T B u v
+      (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) hmem
+    rw [← hmin] at hcost
+    have hα := H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast alpha
+      halpha.2.1 (fun j => by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+        exact hscalar j t ht (alpha j t))
+    have hγ := H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast gamma
+      hgammaInt (fun j => by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+        exact hscalar j t ht (gamma j t))
+    rw [hα, hγ] at hcost
+    simpa only [s, F] using (WithTop.coe_le_coe.mp hcost)
   let delta := Function.update gamma k beta
   have hdeltaAC (j : H.StageInterval first last) :
       Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
@@ -1575,14 +1585,22 @@ theorem stageRegularizedAction_le_of_regularizedExtendedAction_eq_regularizedCos
     · subst j
       simpa only [delta, Function.update_self] using hbetaEnd
     · simp only [delta, Function.update_of_ne h]
-  have hmember : H.regularizedExtendedAction first last T B u v delta ∈
-      H.regularizedActionValues first last hle T B u v
-        (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) := by
-    refine ⟨hu, huv, hupper, hpast, delta, hdeltaAC, ?_, ?_, ?_, rfl⟩
-    · simpa only [H.regularizedStageStart_eq_of_mem_Icc hu hupper] using
-        hdeltaStart ⟨last, hle, le_rfl⟩
-    · simpa only [H.regularizedStageEnd_eq_of_mem_stageDomain (hu.trans huv) hpast] using
-        hdeltaEnd ⟨first, le_rfl, hle⟩
+  have hdeltaAdm : delta ∈ Adm := by
+    refine ⟨hdeltaAC, hdeltaInt, ?_, ?_, ?_⟩
+    · by_cases hlast : k = (⟨last, hle, le_rfl⟩ : H.StageInterval first last)
+      · subst hlast
+        simpa only [delta, Function.update_self,
+          H.regularizedStageStart_eq_of_mem_Icc hu hupper] using hbetaStart
+      · have hlast' : (⟨last, hle, le_rfl⟩ : H.StageInterval first last) ≠ k :=
+          fun h => hlast h.symm
+        simp only [delta, Function.update_of_ne hlast']
+    · by_cases hfirst : k = (⟨first, le_rfl, hle⟩ : H.StageInterval first last)
+      · subst hfirst
+        simpa only [delta, Function.update_self,
+          H.regularizedStageEnd_eq_of_mem_stageDomain (hu.trans huv) hpast] using hbetaEnd
+      · have hfirst' : (⟨first, le_rfl, hle⟩ : H.StageInterval first last) ≠ k :=
+          fun h => hfirst h.symm
+        simp only [delta, Function.update_of_ne hfirst']
     · intro i hf hl
       obtain ⟨z, hzold, hznew⟩ := hgammaNodes i hf hl
       have ho := hdeltaStart ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩
@@ -1590,28 +1608,16 @@ theorem stageRegularizedAction_le_of_regularizedExtendedAction_eq_regularizedCos
       rw [H.regularizedStageStart_castSucc_eq_event_clock hupper i hl] at ho
       rw [H.regularizedStageEnd_succ_eq_event_clock hpast i hf] at hn
       exact ⟨z, hzold.trans ho.symm, hznew.trans hn.symm⟩
-  have hsum := H.regularizedCost_le_of_competitor first last hle T B u v
-    (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) hmember
-  rw [← hmin,
-    H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast gamma hgammaInt
-      (fun j => by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        exact hscalar j t ht (gamma j t)),
-    H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast delta hdeltaInt
-      (fun j => by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        exact hscalar j t ht (delta j t))] at hsum
-  have hsumReal := WithTop.coe_le_coe.mp hsum
-  by_contra hn
-  have hstrict := lt_of_not_ge hn
-  apply not_lt_of_ge hsumReal
-  apply Finset.sum_lt_sum
-  · intro j _
-    by_cases h : j = k
-    · subst j
-      simpa only [delta, Function.update_self] using hstrict.le
-    · simp only [delta, Function.update_of_ne h, le_refl]
-  · exact ⟨k, Finset.mem_univ k, by simpa only [delta, Function.update_self] using hstrict⟩
+  have hsupp : ∀ j ∈ s, j ∉ ({k} : Finset (H.StageInterval first last)) → delta j = gamma j := by
+    intro j _ hj
+    have hjk : j ≠ k := by simpa using hj
+    exact Function.update_of_ne hjk beta gamma
+  have hblock :=
+    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.isMinOn_finset_sum_forall_isMinOn
+      s F Adm gamma hminAdm ({k} : Finset (H.StageInterval first last)) (by simp [s])
+  have hle := (isMinOn_iff.mp hblock) delta ⟨hdeltaAdm, hsupp⟩
+  simpa only [s, F, Finset.sum_singleton, delta, Function.update_self] using hle
+
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -1792,6 +1798,45 @@ theorem stageRegularizedAction_add_le_of_regularizedExtendedAction_eq_regularize
       H.stageRegularizedAction i.succ T betaNew
         (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ) := by
   classical
+  let s : Finset (H.StageInterval first last) := Finset.univ
+  let F (j : H.StageInterval first last) (eta : ℝ → (H.stage j.val).Carrier) : ℝ :=
+    H.stageRegularizedAction j.val T eta
+      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)
+  let Adm : Set ((j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :=
+    {alpha |
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (alpha j)
+        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (alpha j)) volume
+        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
+      alpha ⟨last, hle, le_rfl⟩ u = gamma ⟨last, hle, le_rfl⟩ u ∧
+      alpha ⟨first, le_rfl, hle⟩ v = gamma ⟨first, le_rfl, hle⟩ v ∧
+      (∀ (k : Fin H.eventCount) (hf : first ≤ k.castSucc) (hl : k.succ ≤ last),
+        ∃ z : (H.event k).old,
+          z.val.val = alpha ⟨k.castSucc, hf, k.castSucc_lt_succ.le.trans hl⟩
+            (Real.sqrt (T - H.time k.succ)) ∧
+          (H.event k).oldOutput z = alpha ⟨k.succ, hf.trans k.castSucc_lt_succ.le, hl⟩
+            (Real.sqrt (T - H.time k.succ)))}
+  have hminAdm : IsMinOn (fun alpha => ∑ j ∈ s, F j (alpha j)) Adm gamma := by
+    rw [isMinOn_iff]
+    intro alpha halpha
+    have hmem : H.regularizedExtendedAction first last T B u v alpha ∈
+        H.regularizedActionValues first last hle T B u v
+          (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) :=
+      ⟨hu, huv, hupper, hpast, alpha, halpha.1, halpha.2.2.1,
+        halpha.2.2.2.1, halpha.2.2.2.2, rfl⟩
+    have hcost := H.regularizedCost_le_of_competitor first last hle T B u v
+      (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) hmem
+    rw [← hmin] at hcost
+    have hα := H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast alpha
+      halpha.2.1 (fun j => by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+        exact hscalar j t ht (alpha j t))
+    have hγ := H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast gamma
+      hgammaInt (fun j => by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+        exact hscalar j t ht (gamma j t))
+    rw [hα, hγ] at hcost
+    simpa only [s, F] using (WithTop.coe_le_coe.mp hcost)
   let jo : H.StageInterval first last := ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩
   let jn : H.StageInterval first last := ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
   have hne : jo ≠ jn := fun h => i.castSucc_lt_succ.ne (congrArg Subtype.val h)
@@ -1845,10 +1890,8 @@ theorem stageRegularizedAction_add_le_of_regularizedExtendedAction_eq_regularize
       rw [hdeltaOld]
       exact hbetaOldEnd
     · rw [hdeltaEq j hjo hjn]
-  have hmember : H.regularizedExtendedAction first last T B u v delta ∈
-      H.regularizedActionValues first last hle T B u v
-        (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) := by
-    refine ⟨hu, huv, hupper, hpast, delta, hdeltaAC, ?_, ?_, ?_, rfl⟩
+  have hdeltaAdm : delta ∈ Adm := by
+    refine ⟨hdeltaAC, hdeltaInt, ?_, ?_, ?_⟩
     · have hlast : (⟨last, hle, le_rfl⟩ : H.StageInterval first last) ≠ jo := by
         intro h
         exact (i.castSucc_lt_succ.trans_le hl).ne (congrArg Subtype.val h).symm
@@ -1882,34 +1925,17 @@ theorem stageRegularizedAction_add_le_of_regularizedExtendedAction_eq_regularize
         rw [H.regularizedStageStart_castSucc_eq_event_clock hupper k hkl] at ho
         rw [H.regularizedStageEnd_succ_eq_event_clock hpast k hkf] at hn
         exact ⟨z, hzo.trans ho.symm, hzn.trans hn.symm⟩
-  have hsum := H.regularizedCost_le_of_competitor first last hle T B u v
-    (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v) hmember
-  rw [← hmin,
-    H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast gamma hgammaInt
-      (fun j => by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        exact hscalar j t ht (gamma j t)),
-    H.regularizedExtendedAction_eq_sum_action first last hu huv hupper hpast delta hdeltaInt
-      (fun j => by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        exact hscalar j t ht (delta j t))] at hsum
-  have hsumReal := WithTop.coe_le_coe.mp hsum
-  let ag (j : H.StageInterval first last) := H.stageRegularizedAction j.val T (gamma j)
-    (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)
-  let ad (j : H.StageInterval first last) := H.stageRegularizedAction j.val T (delta j)
-    (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)
-  change (∑ j, ag j) ≤ ∑ j, ad j at hsumReal
-  have hcompl : ∑ j ∈ ({jo, jn} : Finset (H.StageInterval first last))ᶜ, ad j =
-      ∑ j ∈ ({jo, jn} : Finset (H.StageInterval first last))ᶜ, ag j := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    have hh : j ≠ jo ∧ j ≠ jn := by simpa only [Finset.mem_compl,
-      Finset.mem_insert, Finset.mem_singleton, not_or] using hj
-    simp only [ad, ag, hdeltaEq j hh.1 hh.2]
-  rw [← Finset.sum_add_sum_compl {jo, jn} ag,
-    ← Finset.sum_add_sum_compl {jo, jn} ad, Finset.sum_pair hne, Finset.sum_pair hne,
-    hcompl, add_le_add_iff_right] at hsumReal
-  simpa only [ag, ad, hdeltaOld, hdeltaNew, jo, jn] using hsumReal
+  have hsupp : ∀ j ∈ s, j ∉ ({jo, jn} : Finset (H.StageInterval first last)) → delta j = gamma j := by
+    intro j _ hj
+    have hh : j ≠ jo ∧ j ≠ jn := by
+      simpa only [Finset.mem_insert, Finset.mem_singleton, not_or] using hj
+    exact hdeltaEq j hh.1 hh.2
+  have hblock :=
+    DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.isMinOn_finset_sum_forall_isMinOn
+      s F Adm gamma hminAdm ({jo, jn} : Finset (H.StageInterval first last)) (by simp [s])
+  have hle := (isMinOn_iff.mp hblock) delta ⟨hdeltaAdm, hsupp⟩
+  simpa only [s, F, Finset.sum_pair hne, hdeltaOld, hdeltaNew, jo, jn] using hle
+
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -1983,7 +2009,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uFinalGeodesic
 
-theorem regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+theorem regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
     (H : ObservedHistory.{uFinalGeodesic}) (first : Fin (H.eventCount + 1))
     (hfinal : H.time (Fin.last H.eventCount) < H.horizon)
     {T B u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)

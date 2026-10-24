@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold Topology ContDiff
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

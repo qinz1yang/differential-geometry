@@ -14,76 +14,76 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section RightLift
 
-variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily_C2a M.Carrier)
+variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
   (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
 
 theorem tubeOpen_subset_slab_S34 (j : Fin F.count) :
-    tubeOpen_C2a F j ⊆ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8)) :=
+    tubeOpen F j ⊆ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8)) :=
   image_mono (prod_mono (subset_refl _) (fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩))
 
-theorem mem_cutSet_of_out_S34
+theorem mem_cutSet_of_out
     (hout : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 →
       ∀ j, φ p ∉ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8))) :
-    ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet_C2a F := by
+    ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet F := by
   intro p hp h1 hx
   obtain ⟨j, hj⟩ := mem_iUnion.mp hx
   exact hout p hp h1 j (tubeOpen_subset_slab_S34 F j hj)
 
-def liftPt_S34 (x : M.Carrier) (hx : x ∈ cutSet_C2a F) : (cutCarrier_C2a F).Carrier := ⟨x, hx⟩
+def liftPt (x : M.Carrier) (hx : x ∈ cutSet F) : (cutCarrier F).Carrier := ⟨x, hx⟩
 
-theorem liftPt_val_S34 (x : M.Carrier) (hx : x ∈ cutSet_C2a F) : (liftPt_S34 F x hx).1 = x := rfl
+theorem liftPt_val (x : M.Carrier) (hx : x ∈ cutSet F) : (liftPt F x hx).1 = x := rfl
 
-variable (hmem : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet_C2a F)
+variable (hmem : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet F)
 
-def rightLift_S34 : CuspHalfSpace → (cutCarrier_C2a F).Carrier := fun p =>
+def rightLift : CuspHalfSpace → (cutCarrier F).Carrier := fun p =>
   open Classical in
-  if h : 1 ≤ p.2.val 0 ∧ p ∈ cuspDomain then liftPt_S34 F (φ p) (hmem p h.2 h.1)
+  if h : 1 ≤ p.2.val 0 ∧ p ∈ cuspDomain then liftPt F (φ p) (hmem p h.2 h.1)
   else sideCollar_S12 F i hR_C2a p
 
 include hmem in
-theorem rightLift_of_lt_S34 {p : CuspHalfSpace} (h : p.2.val 0 < 1) :
-    rightLift_S34 F i φ hmem p = sideCollar_S12 F i hR_C2a p := by
-  unfold rightLift_S34
+theorem rightLift_of_lt {p : CuspHalfSpace} (h : p.2.val 0 < 1) :
+    rightLift F i φ hmem p = sideCollar_S12 F i hR_C2a p := by
+  unfold rightLift
   exact dite_eq_right (fun h' => absurd h'.1 (not_le.mpr h))
 
 include hmem in
-theorem rightLift_val_of_ge_S34 {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (h : 1 ≤ p.2.val 0) :
-    (rightLift_S34 F i φ hmem p).1 = φ p := by
-  have : rightLift_S34 F i φ hmem p = liftPt_S34 F (φ p) (hmem p hp h) := by
-    unfold rightLift_S34; exact dite_eq_left ⟨h, hp⟩
+theorem rightLift_val_of_ge {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (h : 1 ≤ p.2.val 0) :
+    (rightLift F i φ hmem p).1 = φ p := by
+  have : rightLift F i φ hmem p = liftPt F (φ p) (hmem p hp h) := by
+    unfold rightLift; exact dite_eq_left ⟨h, hp⟩
   rw [this]; rfl
 
 include hmem in
-theorem rightLift_val_S34
+theorem rightLift_val
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (h : 7/8 < p.2.val 0) :
-    (rightLift_S34 F i φ hmem p).1 = φ p := by
+    (rightLift F i φ hmem p).1 = φ p := by
   by_cases h1 : 1 ≤ p.2.val 0
-  · exact rightLift_val_of_ge_S34 F i φ hmem hp h1
+  · exact rightLift_val_of_ge F i φ hmem hp h1
   · push Not at h1
-    rw [rightLift_of_lt_S34 F i φ hmem h1, sideCollar_val_S12 F i hR_C2a h1, hcol p h1,
-      one_mul, psi_of_ge_S12 h.le]
+    rw [rightLift_of_lt F i φ hmem h1, sideCollar_val_S12 F i hR_C2a h1, hcol p h1,
+      one_mul, psi_of_ge h.le]
 
 include hmem in
-theorem rmapK_rightLift_S34
+theorem rmapK_rightLift
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     (hout : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 →
       ∀ j, φ p ∉ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8)))
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
-    rmapK_S12 F (rightLift_S34 F i φ hmem p) = φ p := by
+    rmapK F (rightLift F i φ hmem p) = φ p := by
   by_cases h1 : 1 ≤ p.2.val 0
-  · have hv := rightLift_val_of_ge_S34 F i φ hmem hp h1
-    change rmap_S12 (rightLift_S34 F i φ hmem p) = _
-    rw [rmap_eq_val_S12 (x := rightLift_S34 F i φ hmem p) (by rw [hv]; exact hout p hp h1), hv]
+  · have hv := rightLift_val_of_ge F i φ hmem hp h1
+    change rmap (rightLift F i φ hmem p) = _
+    rw [rmap_eq_val (x := rightLift F i φ hmem p) (by rw [hv]; exact hout p hp h1), hv]
   · push Not at h1
-    rw [rightLift_of_lt_S34 F i φ hmem h1, rmapK_rightCollar_S12 F i h1, hcol p h1]
+    rw [rightLift_of_lt F i φ hmem h1, rmapK_rightCollar F i h1, hcol p h1]
 
 include hmem in
-theorem contMDiffOn_rightLift_S34
+theorem contMDiffOn_rightLift
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     (hsm : ContMDiffOn halfCollarModel (𝓡 3) ∞ φ cuspDomain) :
-    ContMDiffOn halfCollarModel (cutCarrier_C2a F).model ∞
-      (rightLift_S34 F i φ hmem) cuspDomain := by
+    ContMDiffOn halfCollarModel (cutCarrier F).model ∞
+      (rightLift F i φ hmem) cuspDomain := by
   have hcoord : Continuous (fun p : CuspHalfSpace => p.2.val 0) :=
     (contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd :
       ContMDiff halfCollarModel 𝓘(ℝ, ℝ) ∞ (fun p : CuspHalfSpace => p.2.val 0)).continuous
@@ -92,42 +92,42 @@ theorem contMDiffOn_rightLift_S34
   · refine ⟨{p | p.2.val 0 < 1}, isOpen_lt hcoord continuous_const, h1, ?_⟩
     refine (((sideCollar_S12 F i hR_C2a).contMDiffOn).mono ?_).congr ?_
     · exact fun p hp => hp.2
-    · exact fun p hp => rightLift_of_lt_S34 F i φ hmem hp.2
+    · exact fun p hp => rightLift_of_lt F i φ hmem hp.2
   · push Not at h1
     refine ⟨{p | 7 / 8 < p.2.val 0}, isOpen_lt continuous_const hcoord, (show (7 : ℝ) / 8 < x.2.val 0 by linarith), ?_⟩
-    refine ((cutAtlas_C2a F).contMDiffOn_iff_subtype_val _ _).mpr ?_
+    refine ((cutAtlas F).contMDiffOn_iff_subtype_val _ _).mpr ?_
     refine (hsm.mono inter_subset_left).congr ?_
-    exact fun p hp => rightLift_val_S34 F i φ hmem hcol hp.1 hp.2
+    exact fun p hp => rightLift_val F i φ hmem hcol hp.1 hp.2
 
 include hmem in
-theorem rightLift_zero_S34 (t : Torus) :
-    rightLift_S34 F i φ hmem (t, halfZero) = sideTorus_C2a F i hR_C2a t := by
-  rw [rightLift_of_lt_S34 F i φ hmem (p := (t, halfZero)) (by change (0 : ℝ) < 1; norm_num)]
+theorem rightLift_zero (t : Torus) :
+    rightLift F i φ hmem (t, halfZero) = sideTorus F i hR_C2a t := by
+  rw [rightLift_of_lt F i φ hmem (p := (t, halfZero)) (by change (0 : ℝ) < 1; norm_num)]
   exact sideCollar_zero_S12 F i hR_C2a t
 
-theorem mem_boundary_of_val_S34 (x : (cutCarrier_C2a F).Carrier) (t : Torus)
+theorem mem_boundary_of_val (x : (cutCarrier F).Carrier) (t : Torus)
     (hx : x.1 = F.collar i (t, 1 / 2)) :
-    x ∈ (cutCarrier_C2a F).model.boundary (cutCarrier_C2a F).Carrier :=
+    x ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier :=
   (cutIncl_boundary_iff_C2a F x).mpr ⟨i, Or.inl ⟨t, hx⟩⟩
 
-theorem exists_rightLift_S34
+theorem exists_rightLift
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
     (hout : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 →
       ∀ j, φ p ∉ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8)))
     (hsm : ContMDiffOn halfCollarModel (𝓡 3) ∞ φ cuspDomain) :
-    ∃ L : CuspHalfSpace → (cutCarrier_C2a F).Carrier,
-      ContMDiffOn halfCollarModel (cutCarrier_C2a F).model ∞ L cuspDomain ∧
-      (∀ p ∈ cuspDomain, rmapK_S12 F (L p) = φ p) ∧
-      (∀ t, L (t, halfZero) = sideTorus_C2a F i hR_C2a t) ∧
-      (∀ t, L (t, halfZero) ∈ (cutCarrier_C2a F).model.boundary (cutCarrier_C2a F).Carrier) := by
-  have hmem := mem_cutSet_of_out_S34 F φ hout
-  refine ⟨rightLift_S34 F i φ hmem, contMDiffOn_rightLift_S34 F i φ hmem hcol hsm,
-    fun p hp => rmapK_rightLift_S34 F i φ hmem hcol hout hp, rightLift_zero_S34 F i φ hmem,
+    ∃ L : CuspHalfSpace → (cutCarrier F).Carrier,
+      ContMDiffOn halfCollarModel (cutCarrier F).model ∞ L cuspDomain ∧
+      (∀ p ∈ cuspDomain, rmapK F (L p) = φ p) ∧
+      (∀ t, L (t, halfZero) = sideTorus F i hR_C2a t) ∧
+      (∀ t, L (t, halfZero) ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier) := by
+  have hmem := mem_cutSet_of_out F φ hout
+  refine ⟨rightLift F i φ hmem, contMDiffOn_rightLift F i φ hmem hcol hsm,
+    fun p hp => rmapK_rightLift F i φ hmem hcol hout hp, rightLift_zero F i φ hmem,
     fun t => ?_⟩
-  refine mem_boundary_of_val_S34 F i _ t ?_
-  rw [rightLift_zero_S34 F i φ hmem t]
-  change F.collar i (t, sideParam_C2a 1 0) = _
-  simp [sideParam_C2a]
+  refine mem_boundary_of_val F i _ t ?_
+  rw [rightLift_zero F i φ hmem t]
+  change F.collar i (t, sideParam 1 0) = _
+  simp [sideParam]
 
 end RightLift
 

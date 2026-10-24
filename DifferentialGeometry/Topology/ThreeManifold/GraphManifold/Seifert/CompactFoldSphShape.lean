@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -557,15 +558,8 @@ theorem exp_neg_ofReal_mul_I_sph (θ : ℝ) : exp (-((θ : ℂ) * I)) = exp (((-
   push_cast
   ring_nf
 
-theorem exp_mul_exp_neg_sph (θ : ℝ) : exp ((θ : ℂ) * I) * exp (-((θ : ℂ) * I)) = 1 := by
-  rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
-
-theorem conj_exp_ofReal_mul_I_sph (θ : ℝ) : conj (exp ((θ : ℂ) * I)) = exp (-((θ : ℂ) * I)) := by
-  rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
-  ring_nf
-
 theorem conj_vertexOne_sph : conj σ.vertexOne = (σ.sphTOneThree : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) := by
-  rw [vertexOne_eq_sph, map_mul, Complex.conj_ofReal, conj_exp_ofReal_mul_I_sph]
+  rw [vertexOne_eq_sph, map_mul, Complex.conj_ofReal, EuclidShape.conj_exp_mul_I]
 
 theorem conj_vertexTwo_sph : conj σ.vertexTwo = σ.vertexTwo := by
   rw [vertexTwo_eq_sph, Complex.conj_ofReal]
@@ -797,7 +791,7 @@ theorem rotTwo_vertexTwo_sph : σ.rotTwo σ.vertexTwo = 0 := by
 theorem rotOne_zero_sph : σ.rotOne 0 = σ.sphTOneThree := by
   rw [rotOne_apply_sph hs, vertexOne_eq_sph]
   simp only [mul_zero, add_zero, div_one, zero_sub]
-  rw [mul_neg, neg_neg, mul_left_comm, mul_comm (exp _), exp_mul_exp_neg_sph, mul_one]
+  rw [mul_neg, neg_neg, mul_left_comm, mul_comm (exp _), EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
 
 theorem rotTwo_zero_sph : σ.rotTwo 0 = (σ.sphTTwoThree : ℂ) * exp ((σ.θ₂ : ℂ) * I) := by
   rw [rotTwo_apply_sph hs, vertexTwo_eq_sph]
@@ -828,7 +822,7 @@ theorem rotTwo_vertexOne_sph : σ.rotTwo σ.vertexOne = σ.sphTOneTwo := by
   have hne := one_add_vertexTwo_mul_vertexOne_ne_sph hs
   rw [rotTwo_apply_sph hs, vertexOne_sub_vertexTwo_sph hs]
   field_simp
-  have := exp_mul_exp_neg_sph σ.θ₂
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   linear_combination (σ.sphTOneTwo : ℂ) * this
 
 theorem rotOne_vertexTwo_sph : σ.rotOne σ.vertexTwo = σ.sphTOneTwo * exp ((σ.θ₁ : ℂ) * I) := by
@@ -838,12 +832,12 @@ theorem rotOne_vertexTwo_sph : σ.rotOne σ.vertexTwo = σ.sphTOneTwo * exp ((σ
     rw [← neg_sub, vertexOne_sub_vertexTwo_sph' hs, conj_vertexOne_sph, vertexTwo_eq_sph]
     push_cast
     rw [add_mul, Complex.exp_add]
-    have := exp_mul_exp_neg_sph σ.θ₃
+    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
     linear_combination (σ.sphTOneTwo : ℂ) * exp ((σ.θ₁ : ℂ) * I) * (σ.sphTTwoThree : ℂ) *
       (σ.sphTOneThree : ℂ) * this
   rw [rotOne_apply_sph hs, e]
   field_simp
-  have := exp_mul_exp_neg_sph σ.θ₃
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (σ.sphTOneTwo : ℂ) * this
 
 theorem excess_identity_sph : 1 + σ.vertexTwo * σ.vertexOne =
@@ -900,7 +894,7 @@ theorem rotOne_eq_rotTwo_sph {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
   have e2 : (1 + σ.vertexTwo * conj σ.vertexOne) / (1 + σ.vertexTwo * σ.vertexOne) =
       -exp (-(((σ.θ₁ + σ.θ₂ + σ.θ₃ : ℝ) : ℂ) * I)) := by
     rw [div_eq_iff hne, hex]
-    have := exp_mul_exp_neg_sph (σ.θ₁ + σ.θ₂ + σ.θ₃)
+    have := EuclidShape.exp_mul_I_mul_exp_neg (σ.θ₁ + σ.θ₂ + σ.θ₃)
     linear_combination (-(1 + σ.vertexTwo * conj σ.vertexOne)) * this
   rw [e2]
   have e3 : exp ((σ.θ₁ : ℂ) * I) * exp ((σ.θ₂ : ℂ) * I) *

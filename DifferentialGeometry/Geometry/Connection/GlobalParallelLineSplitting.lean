@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 import DifferentialGeometry.Geometry.Metric.ProductSlice
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Tensor.Exterior.GlobalPoincare
+import DifferentialGeometry.Geometry.DifferentialForm.GlobalPoincare
 import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 set_option autoImplicit false

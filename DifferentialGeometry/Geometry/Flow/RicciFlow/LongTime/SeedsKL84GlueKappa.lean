@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -88,7 +90,7 @@ private theorem sub_div_mul_square_eq_O22 (t v x : ℝ) (hx : x ≠ 0) :
   rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
   ring
 
-theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < K₀ ∧
@@ -122,34 +124,34 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4))
     (hpinchS : ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
-      ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop_S8 s →
+      ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop s →
         ∀ x, curvatureOperatorLowerBoundAt (s.history.stageMetric (s.history.activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt (s.history.stageMetric (s.history.activeStage v) v) x)
           (Phi (metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x)))
     (hG2c : ∃ ε C₁ K τ₁ τ₂ κ₀ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < κ₀ ∧
       0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
+      ∀ (x0 : (s.history.stageAt (sliceTop s)).Carrier) (r0 : ℝ), 0 < r0 →
         r0 ≤ b * Real.sqrt s.time →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, C₁ * (Hp.records n i).nominalRadius h ≤ r0) →
         (∀ q ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           SectionalBoundedBelowAt
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r0 ^ 2)⁻¹)) →
         (∀ z ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
-        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop_S8 s)
+        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
-            (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) x0),
+            (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) x0),
           (a : ℝ) = s.time - τ₁ * r0 ^ 2 ∧
-          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop_S8 s),
+          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop s),
             s.history.isTracedRegion u
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
@@ -157,17 +159,17 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ w : ℝ, 0 < w → ∃ a c c₁ Λ₀ b₀ T₀ : ℝ,
       0 < a ∧ 2 * a ^ 2 < c ∧ 0 < c₁ ∧ 1 ≤ Λ₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
       ∀ s : RegularSlice F.observation, T₀ ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r : ℝ), 0 < r →
+      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
         r ≤ b₀ * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
+          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
-          (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r →
+          (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, Λ₀ * (Hp.records n i).nominalRadius h ≤ r) →
-        ∃ y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r,
+        ∃ y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           ∀ v : Icc (0 : ℝ) s.history.horizon, s.time - c * r ^ 2 ≤ v.val →
           ∃ yv : (s.history.stageAt v).Carrier,
             (v.val = s.time → HEq yv y) ∧
@@ -175,10 +177,10 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
               ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
             ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
-                (s.history.activeStage (sliceTop_S8 s))
-                (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2)) y,
+                (s.history.activeStage (sliceTop s))
+                (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
               A.point (s.history.activeStage v) le_rfl
-                (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2)) = yv := by
+                (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) = yv := by
   intro w hw
   obtain ⟨ε, C₁, K, τ₁, τ₂, κ₀, b, T, hε, hC₁, hK, hτ₁, hτ₂, hκ₀, hb, hT, hc⟩ := hG2c
   have hω : 0 < euclideanUnitBallVolume 3 := euclideanUnitBallVolume_pos 3
@@ -190,14 +192,14 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hhalf : ϖ / 2 ≤ (1 - ε') * ϖ := by
     have h1 := mul_le_mul_of_nonneg_right (by linarith only [hε'half] : (1 / 2 : ℝ) ≤ 1 - ε') hω.le
     linarith only [h1]
-  obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball_CX7.{u} w hw ε' hε'pos
+  obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball.{u} w hw ε' hε'pos
   set θ : ℝ := min θ₀ 1 with hθdef
   have hθ : 0 < θ := lt_min hθ₀ one_pos
   have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
   have hθ1 : θ ≤ 1 := min_le_right _ _
   obtain ⟨τ₀, K₀, hτ₀, _, _, hkl⟩ := hKL82 (ϖ / 2) (by positivity)
   obtain ⟨Phi, hPhi, hpin⟩ := hpinchS
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
   set κ : ℝ := min κ₀ (min τ₂ (1 / (K + 1))) with hκdef
   have hκ : 0 < κ := lt_min hκ₀ (lt_min hτ₂ (by positivity))
   have hκκ₀ : κ ≤ κ₀ := min_le_left _ _
@@ -234,13 +236,13 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     linarith only [mul_le_mul_of_nonneg_right hσ2m hkt.le, mul_pos hm hkt]
   intro s hs p r hr hrb hsec hvol hrec
   obtain ⟨y, hysub, hyvol⟩ := hG1 _
-    (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r hr hsec hvol
+    (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r hr hsec hvol
   have hr0 : 0 < θ * r := mul_pos hθ hr
   have hθr : θ * r ≤ θ₀ * r := mul_le_mul_of_nonneg_right hθθ₀ hr.le
   have hr0r : θ * r ≤ r := (mul_le_mul_of_nonneg_right hθ1 hr.le).trans_eq (one_mul r)
   have hyB : y ∈ riemannianBallOf
-      (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) y (θ₀ * r) :=
-    DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ y (mul_pos hθ₀ hr)
+      (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) y (θ₀ * r) :=
+    DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ y (mul_pos hθ₀ hr)
   have hyp := hysub hyB
   obtain ⟨a, hat, X, haeq, hTF⟩ := hc s hs y (θ * r) hr0
     (by
@@ -262,7 +264,7 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h3 : 0 ≤ ϖ * ρ ^ 3 := by positivity
       linarith only [mul_le_mul_of_nonneg_right h1 h3])
   refine ⟨y, hyp, fun v hv => ?_⟩
-  have hvt : v ≤ sliceTop_S8 s := v.property.2
+  have hvt : v ≤ sliceTop s := v.property.2
   have hvR : (v : ℝ) ≤ s.time := v.property.2
   have hθr2 : 0 < (θ * r) ^ 2 := by positivity
   have ewin : (κ * θ) ^ 2 * m * r ^ 2 = (κ ^ 2 * m) * (θ * r) ^ 2 := by ring
@@ -276,16 +278,16 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (s.history.activeStage_mono hvt), ?_, ?_, ?_,
     X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt), rfl⟩
   · intro hvt'
-    have hveq : v = sliceTop_S8 s := Subtype.ext hvt'
+    have hveq : v = sliceTop s := Subtype.ext hvt'
     subst hveq
     exact heq_of_eq X.endpoint_eq
-  · refine hasSmall_of_traced_S23 hTFv (by positivity) ?_ ?_ hK0 ?_
+  · refine hasSmall_of_traced hTFv (by positivity) ?_ ?_ hK0 ?_
     · have hrad_bound := mul_le_mul_of_nonneg_right hσκ hr0.le
       have hrad_pos := mul_pos hκ₀ hr0
       linarith only [hrad_bound, hrad_pos]
     · calc (σ * κ * θ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * (θ * r) ^ 2 := by ring
         _ ≤ τ₂ * (θ * r) ^ 2 := mul_le_mul_of_nonneg_right hσκτ hθr2.le
-    · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
+    · refine le_inv_of_mul_le_one (by positivity) ?_
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         simpa only [mul_assoc] using
@@ -293,9 +295,9 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [e]
       exact h3σκK
   · by_cases hvt' : (v : ℝ) = s.time
-    · have hveq : v = sliceTop_S8 s := Subtype.ext hvt'
+    · have hveq : v = sliceTop s := Subtype.ext hvt'
       subst hveq
-      have he : X.point (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hav)
+      have he : X.point (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hav)
           (s.history.activeStage_mono hvt) = y := X.endpoint_eq
       rw [he]
       refine (ENNReal.ofReal_le_ofReal ?_).trans
@@ -313,25 +315,25 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
         have e : (κ * θ) ^ 2 * m * r ^ 2 = m * (κ * (θ * r)) ^ 2 := by ring
         linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one_O12 hr1sq ?_
+        refine le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
           scaled_inverse_square_mul_square_O22 K κ (θ * r) hr0.ne'
         rw [e]
         exact hκ2K
       have hr1ρ : κ * (θ * r) ≤ κ₀ * (θ * r) := mul_le_mul_of_nonneg_right hκκ₀ hr0.le
       have hr1le : κ * (θ * r) ≤ 1 * (θ * r) := mul_le_mul_of_nonneg_right hκ1 hr0.le
-      have hwin : ((sliceTop_S8 s : Icc (0 : ℝ) s.history.horizon) : ℝ) - τ₂ * (θ * r) ^ 2 ≤ v := by
+      have hwin : ((sliceTop s : Icc (0 : ℝ) s.history.horizon) : ℝ) - τ₂ * (θ * r) ^ 2 ≤ v := by
         change s.time - τ₂ * (θ * r) ^ 2 ≤ v
         linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hθr2.le]
-      have hinputs := kl82_inputs_of_traced_family_O12 (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
+      have hinputs := inputs_of_traced_family (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
       have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ ballVolume
-          (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) y
+          (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) y
           (κ * (θ * r)) := by
         refine (ENNReal.ofReal_le_ofReal ?_).trans
           (hyvol y hyB (κ * (θ * r)) hr1 (by linarith only [hr1le, hθr]))
         have h3 : 0 ≤ (κ * (θ * r)) ^ 3 := by positivity
         linarith only [mul_le_mul_of_nonneg_right hhalf h3]
-      obtain ⟨_, hvolv⟩ := hkl s.history (sliceTop_S8 s) y (κ * (θ * r))
+      obtain ⟨_, hvolv⟩ := hkl s.history (sliceTop s) y (κ * (θ * r))
         ((s.time - v) / (κ * (θ * r)) ^ 2) (K * ((θ * r) ^ 2)⁻¹) v hvt
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
         hPhi (hpin s) hr1 hτpos hτle (by
@@ -345,7 +347,7 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage v) v) q
             (-((κ * (θ * r) / 4) ^ 2)⁻¹) := by
         intro q hq
-        refine (sectional_of_traced_O12 hTFv hK0 q
+        refine (sectional_of_traced hTFv hK0 q
           (riemannianBallOf_mono _ _ (by linarith only [hr1ρ, hr1]) hq)).mono ?_
         have h1 : ((κ * (θ * r)) ^ 2)⁻¹ ≤ ((κ * (θ * r) / 4) ^ 2)⁻¹ :=
           inv_anti₀ (by positivity) (by rw [div_pow]; linarith only [sq_nonneg (κ * (θ * r))])
@@ -368,27 +370,27 @@ theorem hG2c_kappa_of_v2_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
+      ∀ (x0 : (s.history.stageAt (sliceTop s)).Carrier) (r0 : ℝ), 0 < r0 →
         r0 ≤ b * Real.sqrt s.time →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, C₁ * (Hp.records n i).nominalRadius h ≤ r0) →
         (∀ q ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           SectionalBoundedBelowAt
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r0 ^ 2)⁻¹)) →
         (∀ z ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
-        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop_S8 s)
+        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
-            (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) x0),
+            (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) x0),
           (a : ℝ) = s.time - τ₁ * r0 ^ 2 ∧
-          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop_S8 s),
+          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop s),
             s.history.isTracedRegion u
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
@@ -396,27 +398,27 @@ theorem hG2c_kappa_of_v2_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∃ ε C₁ K τ₁ τ₂ κ₀ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < κ₀ ∧
       0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (x0 : (s.history.stageAt (sliceTop_S8 s)).Carrier) (r0 : ℝ), 0 < r0 →
+      ∀ (x0 : (s.history.stageAt (sliceTop s)).Carrier) (r0 : ℝ), 0 < r0 →
         r0 ≤ b * Real.sqrt s.time →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
           ∀ h, C₁ * (Hp.records n i).nominalRadius h ≤ r0) →
         (∀ q ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           SectionalBoundedBelowAt
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r0 ^ 2)⁻¹)) →
         (∀ z ∈ riemannianBallOf
-            (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) x0 r0,
+            (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time)
+              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
-        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop_S8 s)
+        ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
-            (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) x0),
+            (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) x0),
           (a : ℝ) = s.time - τ₁ * r0 ^ 2 ∧
-          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop_S8 s),
+          ∀ (u : Icc (0 : ℝ) s.history.horizon) (hau : a ≤ u) (hut : u ≤ sliceTop s),
             s.history.isTracedRegion u
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))

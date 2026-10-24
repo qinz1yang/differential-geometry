@@ -32,7 +32,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafStageTags_two_subset_one_EFE :
+theorem gafStageTags_two_subset_one :
     gafStageTags L Z 2 ⊆ gafStageTags L Z 1 := by
   intro t ht
   have h3 : t ∈ cgpQ3Tags L Z := ht
@@ -41,14 +41,14 @@ theorem gafStageTags_two_subset_one_EFE :
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ t, ?_⟩
   rcases t with _ | _ | _ | _ | _ <;> simp_all [cgpInQ2, cgpInQ3]
 
-theorem gafStageQ_two_starProjection_one_EFE (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
+theorem gafStageQ_two_starProjection_one (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     (gafStageQ L Z 2).starProjection ((gafStageQ L Z 1).starProjection y) =
       (gafStageQ L Z 2).starProjection y := by
   classical
   rw [gafStageQ_starProjection, gafStageQ_starProjection]
   have h := blockRestrict_comp (V := fun _ : CGPTag L Z => ℝ²) (gafStageTags L Z 1)
     (gafStageTags L Z 2)
-  rw [Finset.inter_eq_right.mpr (gafStageTags_two_subset_one_EFE L Z)] at h
+  rw [Finset.inter_eq_right.mpr (gafStageTags_two_subset_one L Z)] at h
   exact congrArg (fun A => A y) h
 
 section Zero
@@ -56,7 +56,7 @@ section Zero
 namespace Gaf02ChainE
 
 variable {Lmax τ γ vs ζ Λz : ℝ} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+  {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
 private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
@@ -71,7 +71,7 @@ private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
     (hbase : ∀ y, b (f y) = r y) :
     ∃ N : Set B, IsOpen N ∧ f q ∈ N ∧
       ∀ y : Y, f y ∈ N → (y ∈ (interior (⋃ i, Zs i))ᶜ ↔ 0 ≤ b (f y)) := by
-  have hfrk := (frontier_disjoint_iUnion_ZSP35 Zs hcl hdisj).1
+  have hfrk := (frontier_disjoint_iUnion Zs hcl hdisj).1
   let Vn : Set Y := O ∩ ⋂ l ∈ ({k}ᶜ : Set ι), (Zs l)ᶜ
   have hVo : IsOpen Vn :=
     hO.inter ((toFinite _).isOpen_biInter fun l _ => (hcl l).isOpen_compl)
@@ -107,20 +107,20 @@ private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
     have hyZ : r y ≤ 0 := (hZ y hyV.1).mp (hlk ▸ hl)
     exact hfrk k (hF y hyV.1 (le_antisymm hyZ hry)) hyi
 
-theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem zero_face_pointwise_gen (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
     (k : P.zero.finite_centres.toFinset) {q : X}
-    (hfib : ∀ y, f y = f q → y ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))
-    (hbase : ∀ y, zspBaseFun_ZSP35 P k (f y) =
+    (hfib : ∀ y, f y = f q → y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
+    (hbase : ∀ y, zspBaseFun P k (f y) =
       ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) :
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       f q ∈ N ∧ ∀ y : X, f y ∈ N →
-        (y ∈ (interior Ĉ.zeroUnion_ZSP35)ᶜ ↔ 0 ≤ zspBaseFun_ZSP35 P k (f y)) := by
+        (y ∈ (interior Ĉ.zeroUnion)ᶜ ↔ 0 ≤ zspBaseFun P k (f y)) := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
-      IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
-    (Ĉ.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨-, -, hfr, -, -, -, O, hO, hFO, hOprop, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
+      IsClosed (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
+    (Ĉ.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  obtain ⟨-, -, hfr, -, -, -, O, hO, hFO, hOprop, -⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hrc : ContinuousOn (fun z => ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) O := fun z hz =>
@@ -128,87 +128,87 @@ theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
   have hF : ∀ y ∈ O,
       ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 →
-      y ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
+      y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := by
     intro y hy hr0
     have hv := (hOprop y hy).1
     have hv0 : 0 < (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd :=
       lt_trans (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR) hv
-    have hyF : y ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E := by
+    have hyF : y ∈ zspFace P.toLocalChartFamily P.zero k Ĉ.E := by
       refine ⟨(mul_le_mul_of_nonneg_right
         (by norm_num : (9 : ℝ) / 10 ≤ 99 / 100) hR.le).trans hv.le, ?_⟩
       exact (div_eq_iff hv0.ne').mp (sub_eq_zero.mp hr0)
     exact hfr.symm ▸ hyF
   exact zero_face_pointwise_local_EFE
-    (fun l : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero l Ĉ.E)
-    hclk (fun l l' hll => Ĉ.zsp02_disjoint_ZSP35 hεr hll) f hf k q O hO
+    (fun l : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero l Ĉ.E)
+    hclk (fun l l' hll => Ĉ.disjoint hεr hll) f hf k q O hO
     (fun y hy => hFO (hfr ▸ hy)) _ hrc (fun y hy => (hOprop y hy).2.2) hF
-    (zspBaseFun_ZSP35 P k) hfib hbase
+    (zspBaseFun P k) hfib hbase
 
-theorem zero_face_pointwise_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem zero_face_pointwise (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (st : Fin 3) (k : P.zero.finite_centres.toFinset) {q : X}
-    (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)) :
+    (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) :
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ∀ y : X, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.toChain.E y) ∈ N →
-        (y ∈ (interior Ĉ.zeroUnion_ZSP35)ᶜ ↔ 0 ≤ zspBaseFun_ZSP35 P k
+        (y ∈ (interior Ĉ.zeroUnion)ᶜ ↔ 0 ≤ zspBaseFun P k
           ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.toChain.E y))) :=
-  Ĉ.zero_face_pointwise_gen_EFE hεr
+  Ĉ.zero_face_pointwise_gen hεr
     ((gafStageQ P.toLocalChartFamily P.zero st).starProjection.continuous.comp
       Ĉ.toChain.stage_smooth.2.2.continuous) k
-    (fun _ hy => Ĉ.zsp03_whole_fibre_ZSP35 hεr st k hq hy)
-    (Ĉ.toChain.zero_base_function_ZSP35 st k).1
+    (fun _ hy => Ĉ.whole_fibre hεr st k hq hy)
+    (Ĉ.toChain.zero_base_function st k).1
 
-theorem frontier_zspDomain_subset_M1_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem frontier_zspDomain_subset (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
-    frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ⊆ Ĉ.cutM1_R74 := by
+    frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ⊆ Ĉ.cutM1 := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
-      IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
-    (Ĉ.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨hfrk, -⟩ := frontier_disjoint_iUnion_ZSP35
-    (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-    hclk (fun k k' hkk => Ĉ.zsp02_disjoint_ZSP35 hεr hkk)
+      IsClosed (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
+    (Ĉ.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  obtain ⟨hfrk, -⟩ := frontier_disjoint_iUnion
+    (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
+    hclk (fun k k' hkk => Ĉ.disjoint hεr hkk)
   exact hfrk k
 
-theorem edge_zero_fibre_subset_M2_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem edge_zero_fibre_subset (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
     (k : P.zero.finite_centres.toFinset) {q : X}
-    (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))
-    (hK : Ĉ.slimMap_ZSP35 q ∉ Kb) {y : X}
+    (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
+    (hK : Ĉ.slimMap q ∉ Kb) {y : X}
     (hy : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y) =
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q)) :
-    y ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) ∧ y ∈ Ĉ.cutM2_R74 Kb := by
-  have hyF : y ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) :=
-    Ĉ.zsp03_whole_fibre_ZSP35 hεr 1 k hq hy
-  refine ⟨hyF, Ĉ.frontier_zspDomain_subset_M1_EFE hεr k hyF, ?_⟩
+    y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧ y ∈ Ĉ.cutM2 Kb := by
+  have hyF : y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) :=
+    Ĉ.whole_fibre hεr 1 k hq hy
+  refine ⟨hyF, Ĉ.frontier_zspDomain_subset hεr k hyF, ?_⟩
   rintro ⟨z, hz, hzy⟩
-  have hzs' : z ∈ (Subtype.val ⁻¹' Ĉ.slimPiece_ZSP35 Kb : Set Ĉ.cutM1_R74) := interior_subset hz
-  have hzs : (z : X) ∈ Ĉ.slimPiece_ZSP35 Kb := hzs'
-  have h3 : Ĉ.slimMap_ZSP35 y ∈ Kb := by
+  have hzs' : z ∈ (Subtype.val ⁻¹' Ĉ.slimPiece Kb : Set Ĉ.cutM1) := interior_subset hz
+  have hzs : (z : X) ∈ Ĉ.slimPiece Kb := hzs'
+  have h3 : Ĉ.slimMap y ∈ Kb := by
     rw [← hzy]
     exact hzs.1
   apply hK
-  have : Ĉ.slimMap_ZSP35 y = Ĉ.slimMap_ZSP35 q := by
+  have : Ĉ.slimMap y = Ĉ.slimMap q := by
     change (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (Ĉ.toChain.E y) =
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (Ĉ.toChain.E q)
-    rw [← gafStageQ_two_starProjection_one_EFE, hy, gafStageQ_two_starProjection_one_EFE]
+    rw [← gafStageQ_two_starProjection_one, hy, gafStageQ_two_starProjection_one]
   rwa [this] at h3
 
-theorem edge_zero_face_M2_local_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem edge_zero_face_M2_local (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}
-    (hq : q ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E))
-    (hK : Ĉ.slimMap_ZSP35 q ∉ Kb) :
+    (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
+    (hK : Ĉ.slimMap q ∉ Kb) :
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ∀ y : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y) ∈ N →
-        (y ∈ Ĉ.cutM2_R74 Kb ↔ 0 ≤ zspBaseFun_ZSP35 P k
+        (y ∈ Ĉ.cutM2 Kb ↔ 0 ≤ zspBaseFun P k
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y))) := by
-  obtain ⟨N, hNo, hqN, hN⟩ := Ĉ.zero_face_pointwise_EFE hεr 1 k hq
+  obtain ⟨N, hNo, hqN, hN⟩ := Ĉ.zero_face_pointwise hεr 1 k hq
   have hQ3 : ∀ w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection w) =
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection w :=
-    gafStageQ_two_starProjection_one_EFE P.toLocalChartFamily P.zero
+    gafStageQ_two_starProjection_one P.toLocalChartFamily P.zero
   have hQc : Continuous (gafStageQ P.toLocalChartFamily P.zero 2).starProjection :=
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.continuous
   refine ⟨N ∩ (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ⁻¹' Kbᶜ,
@@ -228,9 +228,9 @@ theorem edge_zero_face_M2_local_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
     · intro hM1
       refine ⟨hM1, ?_⟩
       rintro ⟨z, hz, hzy⟩
-      have hzs' : z ∈ (Subtype.val ⁻¹' Ĉ.slimPiece_ZSP35 Kb : Set Ĉ.cutM1_R74) :=
+      have hzs' : z ∈ (Subtype.val ⁻¹' Ĉ.slimPiece Kb : Set Ĉ.cutM1) :=
         interior_subset hz
-      have hzs : (z : X) ∈ Ĉ.slimPiece_ZSP35 Kb := hzs'
+      have hzs : (z : X) ∈ Ĉ.slimPiece Kb := hzs'
       apply hyK
       rw [← hzy]
       exact hzs.1

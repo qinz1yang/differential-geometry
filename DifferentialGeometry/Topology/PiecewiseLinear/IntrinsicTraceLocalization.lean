@@ -38,20 +38,20 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
-theorem Section34CutFrame.exists_vertex_ball_of_connected_subset_faceTorus
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.exists_vertex_ball_of_connected_subset_faceTorus
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) {A : Set M₂} (hA : IsConnected A)
+    (s : SimplexIndex 𝒦 3) {A : Set M₂} (hA : IsConnected A)
     (hAT : A ⊆ section34FaceTorus (section34VertexBallImage src f₁) s)
-    (hAE : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+    (hAE : ∀ e : EdgeIndex 𝒦 𝒦',
       Disjoint A (section34SplitDiskImage src f₁ e)) :
-    ∃ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 ∧
+    ∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
       A ⊆ section34VertexBallImage src f₁ w := by
-  let I := {w : Section34VertexIndex 𝒦 𝒦' // Section34Incident w.1 s.1}
+  let I := {w : VertexIndex 𝒦 𝒦' // Incident w.1 s.1}
   let _ : Finite I := (finite_setOf_section34Incident_graphIndex hcut.2.1
     (graphSkeletonSpace 𝒦) 1 s.2.1).to_subtype
   have hV : ∀ w, IsClosed (section34VertexBallImage src f₁ w) :=
@@ -79,17 +79,17 @@ theorem Section34CutFrame.exists_vertex_ball_of_connected_subset_faceTorus
   · exact (notMem_empty p (hdis ▸ ⟨hp, hpw, ho hp⟩)).elim
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34CutFrame.exists_vertex_boundary_of_model_arc_avoiding_split_disks
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.exists_vertex_boundary_of_model_arc_avoiding_split_disks
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) {P B : Set E3} {u : E3 → M₂}
+    (s : SimplexIndex 𝒦 3) {P B : Set E3} {u : E3 → M₂}
     (hu : IsPLHomeomorphInto 3 u P)
     (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
     {η : ℝ → E3} (hη : IsPLHomeomorphOn η (Icc 0 1) B) (hBP : B ⊆ P)
     (hBN : B ⊆ u ⁻¹' frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hBE : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+    (hBE : ∀ e : EdgeIndex 𝒦 𝒦',
       Disjoint (B \ {η 0, η 1}) (u ⁻¹' section34SplitDiskImage src f₁ e)) :
-    ∃ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 ∧
+    ∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
       B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w := by
   have hA : IsConnected (u '' (B \ {η 0, η 1})) :=
     (hη.isConnected_sdiff_endpoints zero_lt_one).image u
@@ -98,7 +98,7 @@ theorem Section34CutFrame.exists_vertex_boundary_of_model_arc_avoiding_split_dis
       section34FaceTorus (section34VertexBallImage src f₁) s := by
     rw [← hUP]
     exact image_mono (sdiff_subset.trans hBP)
-  have hAE : ∀ e : Section34EdgeIndex 𝒦 𝒦',
+  have hAE : ∀ e : EdgeIndex 𝒦 𝒦',
       Disjoint (u '' (B \ {η 0, η 1})) (section34SplitDiskImage src f₁ e) := by
     intro e
     apply disjoint_left.mpr

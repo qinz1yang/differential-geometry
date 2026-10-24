@@ -1,5 +1,26 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -89,7 +110,7 @@ theorem exists_eventual_rank_exclusion (hdim : Module.finrank ℝ E = 3)
           @splittingRank.{u, v} (X i) ((mX i).rescale ρ⁻¹ (inv_pos.mpr hρ)) p β 3 ≤ 2 := by
   have hη := threeSplittingExclusionThreshold_pos.{u, v}
   have hηsmall := threeSplittingExclusionThreshold_lt.{u, v}
-  obtain ⟨w₀, hw₀, htail⟩ := exists_kl618_metric_model_tail (I := I) hdim
+  obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim
     (half_pos hη) (by linarith) hΛ
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww hwc X mX cX iX kX g hmetric α hα hstand

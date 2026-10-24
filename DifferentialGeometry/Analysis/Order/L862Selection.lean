@@ -9,7 +9,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem time_radius_slack_CX12 {t u r q ρ θ : ℝ}
+theorem time_radius_slack {t u r q ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hr : ρ ≤ r) (hq : 0 ≤ q) (ht : u ≤ t) (hqr : q ≤ θ * r) :
     u + q ^ 2 ≤ t + r ^ 2 - (1 - θ ^ 2) * ρ ^ 2 := by
@@ -21,7 +21,7 @@ theorem time_radius_slack_CX12 {t u r q ρ θ : ℝ}
   have hgap := mul_le_mul_of_nonneg_left hρ2 (by linarith : 0 ≤ 1 - θ ^ 2)
   nlinarith
 
-theorem exists_bad_without_smaller_predecessor_CX12
+theorem exists_bad_without_smaller_predecessor
     {ι : Type*} (time radius : ι → ℝ) (bad : Set ι)
     (hne : bad.Nonempty) {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (htime : ∀ i ∈ bad, 0 ≤ time i) (hfloor : ∀ i ∈ bad, ρ ≤ radius i) :
@@ -40,11 +40,11 @@ theorem exists_bad_without_smaller_predecessor_CX12
   obtain ⟨i, hi, rfl⟩ := hz
   refine ⟨i, hi, fun j hji hj0 hjr hj => ?_⟩
   have hjinf : sInf S ≤ f j := csInf_le hbelow ⟨j, hj, rfl⟩
-  have hstep := time_radius_slack_CX12 hρ hθ hθ1 (hfloor i hi) hj0 hji hjr
+  have hstep := time_radius_slack hρ hθ hθ1 (hfloor i hi) hj0 hji hjr
   change f j ≤ f i - d at hstep
   linarith
 
-theorem depth_sup_ge_of_extension_CX12 (S : Set ℝ) {τ c : ℝ}
+theorem depth_sup_ge_of_extension (S : Set ℝ) {τ c : ℝ}
     (hbounded : BddAbove S) (hc : 0 < c)
     (hτ : 0 ≤ sSup S)
     (hextend : ∀ v : ℝ, 0 ≤ v → v < sSup S → v < τ → v + c ∈ S)

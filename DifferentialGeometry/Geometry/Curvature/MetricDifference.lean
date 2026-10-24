@@ -281,7 +281,7 @@ theorem metricRm04_difference_le_metric_jets
       (h.inner x z Rg - g.inner x z Rg) + h.inner x z (Rh - Rg) := by
     rw [map_sub]
     ring
-  rw [rm04_eq_inner_riem, rm04_eq_inner_riem]
+  rw [eq_inner_riem, eq_inner_riem]
   change |h.inner x z Rh - g.inner x z Rg| ≤ _
   rw [heq]
   refine (abs_add_le _ _).trans (add_le_add (metric_inner_difference_le g h x z Rg) ?_)

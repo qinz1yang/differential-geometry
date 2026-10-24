@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 local instance carrierCharts_RegistryX135 :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -29,7 +29,7 @@ theorem radialBaseComponent_univ (C : radialEdgeBundle.EdgeBaseComponent) : C.va
     (PreconnectedSpace.connectedComponent_eq_univ (show Circle from x)))
 
 def radialBaseComponent : radialEdgeBundle.EdgeBaseComponent :=
-  ActualComponent.of (x := (1 : Circle)) (mem_univ _)
+  Component.of (x := (1 : Circle)) (mem_univ _)
 
 def radialComponentEquiv : (Fin 0 ⊕ Fin 1) ≃ radialEdgeBundle.EdgeBaseComponent where
   toFun := fun _ => radialBaseComponent
@@ -178,4 +178,4 @@ def radialEdgeComponentModels : EdgeComponentModels radialEdgeBundle where
   circleTriv_disk _ := radialCircleTriv_disk
   circleTriv_rim _ := radialCircleTriv_rim
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X135Radial
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

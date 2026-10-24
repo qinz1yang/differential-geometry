@@ -9,7 +9,7 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0 (slimModelEnd slimModelIsInterval slimModelEndShape FaceShape)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition (slimModelEnd slimModelIsInterval slimModelEndShape FaceShape)
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -21,7 +21,7 @@ section Sphere
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
 
-theorem sphereArc_bijective_mfderiv_R74 {m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X}
+theorem sphereArc_bijective_mfderiv {m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X}
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z))
     (z : ClosureSphere.{0} × Icc (0 : ℝ) 1) :
     Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z) :=
@@ -30,7 +30,7 @@ theorem sphereArc_bijective_mfderiv_R74 {m : ClosureSphere.{0} × Icc (0 : ℝ) 
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
     simp)).mp (hmi z)⟩
 
-theorem sphereArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+theorem sphereArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     {m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X}
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z))
@@ -40,14 +40,14 @@ theorem sphereArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrie
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (mfderiv_diffeo_bijective_R74 e (m z)).comp (sphereArc_bijective_mfderiv_R74 hmi z)
+  exact (mfderiv_diffeo_bijective e (m z)).comp (sphereArc_bijective_mfderiv hmi z)
 
 def sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
     PieceEmbedding W :=
-  sphereIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (sphereArc_bijective_comp_R74 e hm hmi)
+  sphereIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (sphereArc_bijective_comp e hm hmi)
     (e.injective.comp hinj)
 
 def sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
@@ -56,7 +56,7 @@ def sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
     SlimModel (sphereArcPiece74 e m hm hmi hinj) :=
   .sphereInterval (sphereIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
-    (sphereArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj))
+    (sphereArc_bijective_comp e hm hmi) (e.injective.comp hinj))
 
 theorem range_sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
@@ -74,7 +74,7 @@ theorem image_end_sphereArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
       e '' range fun x => m (x, iccEnd b) := by
   refine (range_comp (sphereArcPiece74 e m hm hmi hinj).map
     (fun z => sphereIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
-      (sphereArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj) (z, iccEnd b))).symm.trans ?_
+      (sphereArc_bijective_comp e hm hmi) (e.injective.comp hinj) (z, iccEnd b))).symm.trans ?_
   exact range_comp e fun x => m (x, iccEnd b)
 
 end Sphere
@@ -83,7 +83,7 @@ section Torus
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
 
-theorem torusArc_bijective_mfderiv_R74 {m : Torus × Icc (0 : ℝ) 1 → X}
+theorem torusArc_bijective_mfderiv {m : Torus × Icc (0 : ℝ) 1 → X}
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z))
     (z : Torus × Icc (0 : ℝ) 1) :
     Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z) :=
@@ -92,7 +92,7 @@ theorem torusArc_bijective_mfderiv_R74 {m : Torus × Icc (0 : ℝ) 1 → X}
       EuclideanSpace ℝ (Fin 1)) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
     simp)).mp (hmi z)⟩
 
-theorem torusArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+theorem torusArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     {m : Torus × Icc (0 : ℝ) 1 → X}
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z))
@@ -102,13 +102,13 @@ theorem torusArc_bijective_comp_R74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (mfderiv_diffeo_bijective_R74 e (m z)).comp (torusArc_bijective_mfderiv_R74 hmi z)
+  exact (mfderiv_diffeo_bijective e (m z)).comp (torusArc_bijective_mfderiv hmi z)
 
 def torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
     PieceEmbedding W :=
-  torusIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (torusArc_bijective_comp_R74 e hm hmi)
+  torusIntervalPiece (e ∘ m) (e.contMDiff.comp hm) (torusArc_bijective_comp e hm hmi)
     (e.injective.comp hinj)
 
 def torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
@@ -116,7 +116,7 @@ def torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × 
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
     SlimModel (torusArcPiece74 e m hm hmi hinj) :=
   .torusInterval (torusIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
-    (torusArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj))
+    (torusArc_bijective_comp e hm hmi) (e.injective.comp hinj))
 
 theorem range_torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -132,7 +132,7 @@ theorem image_end_torusArcModel74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
       e '' range fun x => m (x, iccEnd b) := by
   refine (range_comp (torusArcPiece74 e m hm hmi hinj).map
     (fun z => torusIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
-      (torusArc_bijective_comp_R74 e hm hmi) (e.injective.comp hinj) (z, iccEnd b))).symm.trans ?_
+      (torusArc_bijective_comp e hm hmi) (e.injective.comp hinj) (z, iccEnd b))).symm.trans ?_
   exact range_comp e fun x => m (x, iccEnd b)
 
 end Torus
@@ -149,12 +149,12 @@ section Product
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
   {ι : Type*} {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-  {Bs : Set H} {Pr : ProperSmoothSurfaceSubmersion_EFE (𝓡 3) X ι Bs}
-  {γ : SmoothEmbeddedBaseArc_EFE Bs}
+  {Bs : Set H} {Pr : ProperSmoothSurfaceSubmersion (𝓡 3) X ι Bs}
+  {γ : SmoothEmbeddedBaseArc Bs}
 
-theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_sphere74
-    {F₀ : StandardWholeSurfaceFibre_EFE Pr (𝓡 2) ClosureSphere.{0} (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
+theorem WholeSurfaceIntervalProduct.exists_slimPiece_sphere74
+    {F₀ : StandardWholeSurfaceFibre Pr (𝓡 2) ClosureSphere.{0} (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       slimModelEndShape mo = FaceShape.sphere ∧
       range Pc.map = e '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) ∧
@@ -170,9 +170,9 @@ theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_sphere74
       exact F₀.range_eq
     · exact Wp.end_range
 
-theorem WholeSurfaceIntervalProduct_EFE.exists_slimPiece_torus74
-    {F₀ : StandardWholeSurfaceFibre_EFE Pr torusModel Torus (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
+theorem WholeSurfaceIntervalProduct.exists_slimPiece_torus74
+    {F₀ : StandardWholeSurfaceFibre Pr torusModel Torus (γ.toFun 0)}
+    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       slimModelEndShape mo = FaceShape.torus ∧
       range Pc.map = e '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) ∧

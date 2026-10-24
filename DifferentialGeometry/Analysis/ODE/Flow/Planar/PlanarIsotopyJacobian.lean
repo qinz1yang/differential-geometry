@@ -1,7 +1,8 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
+import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
+import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 noncomputable section
 open Set
@@ -28,7 +29,7 @@ theorem det_fderiv_pos_of_planar_isotopy
         (fderiv ℝ h (t, z) (0, 1)).re * (fderiv ℝ h (t, z) (0, Complex.I)).im -
         (fderiv ℝ h (t, z) (0, Complex.I)).re * (fderiv ℝ h (t, z) (0, 1)).im := by
       dsimp only [d]
-      rw [det_complex_real_linearMap]
+      rw [Geometry.complex_linearMap_det]
       change (fderiv ℝ (D t) z 1).re * (fderiv ℝ (D t) z Complex.I).im -
         (fderiv ℝ (D t) z Complex.I).re * (fderiv ℝ (D t) z 1).im = _
       rw [hcol, hcol]

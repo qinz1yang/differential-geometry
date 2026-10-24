@@ -36,10 +36,10 @@ import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 set_option autoImplicit false
 

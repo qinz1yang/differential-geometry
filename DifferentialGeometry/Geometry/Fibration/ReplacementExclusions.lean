@@ -23,22 +23,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNPk_FDC1
+local instance instMetricNPk
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNPk_FDC1
+local instance instChartedNPk
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCPk_FDC1
+local instance instMetricCPk
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem SlimCentre.coord_self_FDC1 {β₁ : ℝ} {j : X}
+theorem SlimCentre.coord_self {β₁ : ℝ} {j : X}
     (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : S.coord j = 0 := by
   have hr := hρ j
   unfold SlimCentre.coord
@@ -54,7 +54,7 @@ theorem SlimCentre.coord_self_FDC1 {β₁ : ℝ} {j : X}
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
   exact P.coord_center
 
-theorem fdc01_zero_exclusion_FDC1
+theorem zero_exclusion
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T) {p q : X}
     (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0) (hqp : dist q p < 6 * Δ * ρ p) :
@@ -88,7 +88,7 @@ theorem fdc01_zero_exclusion_FDC1
   have h3 := dist_triangle q p z
   linarith
 
-theorem fdc01_slim_exclusion_FDC1
+theorem slim_exclusion
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {p q : X} (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
@@ -119,8 +119,8 @@ theorem fdc01_slim_exclusion_FDC1
     have := mul_pos hΔ hrk
     linarith
   refine ⟨hqk, ?_⟩
-  have hlip := (L.slim.centre k hk).abs_coord_sub_le_SGP2 hσs q k
-  rw [(L.slim.centre k hk).coord_self_FDC1, sub_zero] at hlip
+  have hlip := (L.slim.centre k hk).abs_coord_sub_le hσs q k
+  rw [(L.slim.centre k hk).coord_self, sub_zero] at hlip
   have h1 : (1 + σs) * (ρ k)⁻¹ * dist q k ≤ 101 / 100 * (ρ k)⁻¹ * dist q k := by
     have := inv_pos.mpr hrk
     gcongr

@@ -29,7 +29,7 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {IB : ModelWithCorners ℝ EB HB} [TopologicalSpace B] [ChartedSpace HB B]
 
 omit [ChartedSpace H Y] [TopologicalSpace B] [ChartedSpace HB B] in
-theorem edgePiece_saturated_EFC (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
+theorem edgePiece_saturated (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
     (M₂ : Set Y)
     (hconn : ∀ c, IsPreconnected (Subtype.val '' {x : O | proj x = c ∧ height x ≤ L}))
     (hface : ∀ c, (Subtype.val '' {x : O | proj x = c ∧ height x ≤ L} ∩ frontier M₂).Nonempty →
@@ -57,7 +57,7 @@ theorem edgePiece_saturated_EFC (O : Set Y) (proj : O → B) (height : O → ℝ
       · exact absurd (subset_closure hM') (h hx'D)
 
 omit [ChartedSpace H Y] [ChartedSpace HB B] in
-theorem isCompact_edgeBase_EFC (O : Set Y) {proj : O → B} (hproj : Continuous proj)
+theorem isCompact_edgeBase (O : Set Y) {proj : O → B} (hproj : Continuous proj)
     (height : O → ℝ) (L : ℝ) (M₂ : Set Y)
     (hcpt : IsCompact (M₂ ∩ Subtype.val '' {x : O | height x ≤ L})) :
     IsCompact (proj '' {x : O | (x : Y) ∈ M₂ ∧ height x ≤ L}) := by
@@ -77,7 +77,7 @@ theorem isCompact_edgeBase_EFC (O : Set Y) {proj : O → B} (hproj : Continuous 
   exact hpre.image hproj
 
 omit [TopologicalSpace Y] [ChartedSpace H Y] [TopologicalSpace B] [ChartedSpace HB B] in
-theorem edgeBase_inter_eq_of_descent_EFC (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
+theorem edgeBase_inter_eq_of_descent (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
     (M₂ : Set Y) (U : Set B) (b : B → ℝ)
     (hne : ∀ c ∈ U, 0 ≤ b c → (Subtype.val '' {x : O | proj x = c ∧ height x ≤ L}).Nonempty)
     (hdef : ∀ x : O, proj x ∈ U → height x ≤ L → ((x : Y) ∈ M₂ ↔ 0 ≤ b (proj x))) :
@@ -90,7 +90,7 @@ theorem edgeBase_inter_eq_of_descent_EFC (O : Set Y) (proj : O → B) (height : 
     refine ⟨⟨x, ⟨(hdef x (hxc ▸ hU) hx).mpr (hxc ▸ hb), hx⟩, hxc⟩, hU⟩
 
 omit [ChartedSpace H Y] in
-theorem descent_zero_of_mem_frontier_EFC {C₂ : Set B} {U : Set B} (hU : IsOpen U) {b : B → ℝ}
+theorem descent_zero_of_mem_frontier {C₂ : Set B} {U : Set B} (hU : IsOpen U) {b : B → ℝ}
     (hb : ContinuousOn b U) (heq : C₂ ∩ U = {c | c ∈ U ∧ 0 ≤ b c}) {c₀ : B} (hc₀U : c₀ ∈ U)
     (hc₀ : c₀ ∈ frontier C₂) : b c₀ = 0 := by
   have hcont : ContinuousAt b c₀ := hb.continuousAt (hU.mem_nhds hc₀U)
@@ -116,7 +116,7 @@ theorem descent_zero_of_mem_frontier_EFC {C₂ : Set B} {U : Set B} (hU : IsOpen
     rw [heq] at this
     exact absurd this.2 (not_le.mpr hc.2)
 
-theorem mfderiv_ne_zero_of_descent_EFC (O : TopologicalSpace.Opens Y)
+theorem mfderiv_ne_zero_of_descent (O : TopologicalSpace.Opens Y)
     {proj : O → B} (x : O) (hp : MDifferentiableAt I IB proj x) {b : B → ℝ}
     (hb : MDifferentiableAt IB 𝓘(ℝ) b (proj x)) {F : Y → ℝ}
     (hF : MDifferentiableAt I 𝓘(ℝ) F x) (hFne : mfderiv I 𝓘(ℝ) F x ≠ 0)
@@ -124,7 +124,7 @@ theorem mfderiv_ne_zero_of_descent_EFC (O : TopologicalSpace.Opens Y)
     mfderiv IB 𝓘(ℝ) b (proj x) ≠ 0 := by
   intro hzero
   apply hFne
-  rw [← DifferentialGeometry.Topology.Ehresmann.mfderiv_restrict_opens_EFC O F x hF,
+  rw [← DifferentialGeometry.Topology.Ehresmann.mfderiv_restrict_opens O F x hF,
     heq.mfderiv_eq, mfderiv_comp x hb hp, hzero, ContinuousLinearMap.zero_comp]
   ext v
   rfl
@@ -132,7 +132,7 @@ theorem mfderiv_ne_zero_of_descent_EFC (O : TopologicalSpace.Opens Y)
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc
 
-theorem edgeCompactDomain_of_actual_faces74 (O : TopologicalSpace.Opens Y)
+theorem edgeCompactDomain_of_faces74 (O : TopologicalSpace.Opens Y)
     (proj : O → B) (hproj : ContMDiff I IB ∞ proj) (height : O → ℝ) (L : ℝ) (M₂ : Set Y)
     (hdisk : ∀ c, ∃ φ : ClosedCell 2 → Y, Continuous φ ∧
       range φ = Subtype.val '' {x : O | proj x = c ∧ height x ≤ L})
@@ -166,19 +166,19 @@ theorem edgeCompactDomain_of_actual_faces74 (O : TopologicalSpace.Opens Y)
     obtain ⟨φ, -, hr⟩ := hdisk c
     rw [← hr]
     exact ⟨φ ⟨0, by simp⟩, mem_range_self _⟩
-  refine ⟨isCompact_edgeBase_EFC (O : Set Y) hproj.continuous height L M₂ hcpt,
-    edgePiece_saturated_EFC (O : Set Y) proj height L M₂ hconn hface, ?_⟩
+  refine ⟨isCompact_edgeBase (O : Set Y) hproj.continuous height L M₂ hcpt,
+    edgePiece_saturated (O : Set Y) proj height L M₂ hconn hface, ?_⟩
   intro c₀ hc₀
   obtain ⟨U, hc₀U, b, hb, hdef, x, hx, F, hF, hFne, heq⟩ := hdesc c₀ hc₀
-  have hinter := edgeBase_inter_eq_of_descent_EFC (O : Set Y) proj height L M₂ U b
+  have hinter := edgeBase_inter_eq_of_descent (O : Set Y) proj height L M₂ U b
     (fun c _ _ => hne c) hdef
   have hbd : MDifferentiableAt IB 𝓘(ℝ) b (proj x) := by
     rw [hx]
     exact ((hb c₀ hc₀U).contMDiffAt (U.isOpen.mem_nhds hc₀U)).mdifferentiableAt (by simp)
   have hpd : MDifferentiableAt I IB proj x := (hproj x).mdifferentiableAt (by simp)
-  have hdb := mfderiv_ne_zero_of_descent_EFC O x hpd hbd hF hFne heq
+  have hdb := mfderiv_ne_zero_of_descent O x hpd hbd hF hFne heq
   rw [hx] at hdb
   exact ⟨U, hc₀U, b, hb,
-    descent_zero_of_mem_frontier_EFC U.isOpen hb.continuousOn hinter hc₀U hc₀, hdb, hinter⟩
+    descent_zero_of_mem_frontier U.isOpen hb.continuousOn hinter hc₀U hc₀, hdb, hinter⟩
 
 end DifferentialGeometry.Geometry.Collapse.EdgeDisk

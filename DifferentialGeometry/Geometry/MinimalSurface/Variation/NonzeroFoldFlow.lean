@@ -529,7 +529,7 @@ private theorem fold_sheet_flux_of_mean_zero
         (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
     rw [← mfderivWithin_of_mem_nhds hS]
     exact hi z (mem_of_mem_nhds hS)
-  exact integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
+  exact integral_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hi hFinterior (hminimal hFinterior hiFinterior) Y hY havoid
 
 private theorem exists_flow_of_supported_fold_field

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -51,10 +53,10 @@ private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O2 {M : Type*} [To
   have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
   rwa [riemannianEDistOf_comm]
 
-theorem exists_scalar_bound_at_distance_explicit_O2
+theorem exists_scalar_bound_at_distance_explicit
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
-    ∀ ε : ℝ, ε ≤ εKL70_O2 → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
+    ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
@@ -210,7 +212,7 @@ theorem exists_scalar_bound_at_distance_explicit_O2
       mul_nonpos_of_nonpos_of_nonneg hB0.le (zero_le_one.trans (hQ n))
     nlinarith
 
-def W4Output_O2 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+def W4Output {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (κ : ℝ) (Ctime Cgrad : ℝ≥0)
     (phi : ℝ → ℝ) : Prop :=
   ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
@@ -237,12 +239,12 @@ def W4Output_O2 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeo
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y
 
-theorem W4_scalar_bound_O2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem W4_scalar_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hP4 : P4_O2 Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
+    (hP4 : hasExplicitConeToleranceBound Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
-    W4Output_O2 Hp κ Ctime Cgrad phi :=
-  exists_scalar_bound_at_distance_explicit_O2.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi
+    W4Output Hp κ Ctime Cgrad phi :=
+  exists_scalar_bound_at_distance_explicit.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi
     Hp.epsilon hP4
 
 end DifferentialGeometry.RicciFlow.LongTime

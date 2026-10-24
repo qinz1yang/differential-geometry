@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -31,16 +31,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
-    {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem remainder_inter_eq_corner_M₂ {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
+    {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
     (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ g q)
     (hcorner : ∀ p ∈ U, g p = 0 → p ∈ Bs.source 1 → p ∈ Kc.M₂ →
@@ -48,7 +48,7 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
         (mvfderiv W.model g p v, mvfderiv W.model C.toChain.heightRatio p v))
     {p : W.Carrier} (hpX : p ∈ Bs.source 0) (hpU : p ∈ U) :
     p ∈ Kc.remainder ↔ 0 ≤ g p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
-  have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff_BAUGD).continuous
+  have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff).continuous
   have hgc : Continuous g := hgs.continuous
   have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
     have hqX := hq.2
@@ -60,34 +60,32 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
     by_contra hge
     have hlt : C.toChain.heightRatio p < 4 * Δ := lt_of_not_ge hge
     apply hpR.2
-    refine mem_relInterior_iff_BCF.mpr ⟨hpR.1, U ∩ {q | C.toChain.heightRatio q < 4 * Δ},
+    refine mem_relInterior_iff.mpr ⟨hpR.1, U ∩ {q | C.toChain.heightRatio q < 4 * Δ},
       hU.inter (isOpen_lt hTc continuous_const), ⟨hpU, hlt⟩, fun q ⟨⟨hqU, hqT⟩, hqM⟩ => ⟨hqM, ?_⟩⟩
     rw [Bs.parent.edgeParent_cut]
     exact ⟨hUP hqU, show C.toChain.heightRatio q ≤ 4 * Δ from le_of_lt hqT⟩
   · rintro ⟨h0, hle⟩
     have hpM : p ∈ Kc.M₂ := (hM₂ p hpU).mpr h0
     refine ⟨hpM, fun hrel => ?_⟩
-    obtain ⟨-, N, hN, hpN, hNsub⟩ := mem_relInterior_iff_BCF.mp hrel
+    obtain ⟨-, N, hN, hpN, hNsub⟩ := mem_relInterior_iff.mp hrel
     have hTle : C.toChain.heightRatio p ≤ 4 * Δ := hPe p (hNsub ⟨hpN, hpM⟩)
     have hTeq : C.toChain.heightRatio p = 4 * Δ := le_antisymm hTle hle
     have hint : W.model.IsInteriorPoint p :=
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-        (not_isBoundaryPoint_of_mem_source_G6C WF hpX)
+        (not_isBoundaryPoint_of_mem_source WF hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
-    ·
-      have hpX₂ : p ∈ Bs.source 1 := by
+    · have hpX₂ : p ∈ Bs.source 1 := by
         rw [Bs.parent.edgeParent_cut]
         exact ⟨hUP hpU, hTle⟩
       have hsurj := hcorner p hpU hg0.symm hpX₂ hpM hTeq
-      obtain ⟨q, ⟨hqN, hqU⟩, hgq, hTq⟩ := exists_escape_of_surjective_G6C hint
+      obtain ⟨q, ⟨hqN, hqU⟩, hgq, hTq⟩ := exists_escape_of_surjective hint
         ((hgs p).mdifferentiableAt (by simp))
-        ((C.heightRatio_contMDiff_BAUGD p).mdifferentiableAt (by simp)) hsurj
+        ((C.heightRatio_contMDiff p).mdifferentiableAt (by simp)) hsurj
         (Filter.inter_mem (hN.mem_nhds hpN) (hU.mem_nhds hpU))
       have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
       have := hPe q (hNsub ⟨hqN, hqM⟩)
       linarith
-    ·
-      have hmax : IsLocalMax C.toChain.heightRatio p := by
+    · have hmax : IsLocalMax C.toChain.heightRatio p := by
         refine Filter.eventually_of_mem
           ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
           fun q hq => ?_
@@ -95,55 +93,55 @@ theorem remainder_inter_eq_corner_M₂_G6C {C : BoundaryGaf02ChainE DP Kj Ξ c c
         exact (hPe q (hNsub ⟨hq.1, hqM⟩)).trans_eq hTeq.symm
       have hreg : mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p ≠ 0 := by
         intro h0'
-        apply C.mvfderiv_heightRatio_ne_zero_G6C (hUP hpU) hTeq
+        apply C.mvfderiv_heightRatio_ne_zero (hUP hpU) hTeq
         ext v
         change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
         rw [h0']
         rfl
-      exact not_isBoundaryPoint_of_mem_source_G6C WF hpX
+      exact not_isBoundaryPoint_of_mem_source WF hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
-theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
+theorem slimCorner_localData {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : BoundaryCompactSlimChoiceV2 Bs)
-    (er : BoundaryRelativeEdgeRestrictionV2 Kc) (hrem : Kc.remainder ⊆ Bs.source 0)
+    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (er : RelativeEdgeRestriction Kc) (hrem : Kc.remainder ⊆ Bs.source 0)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) {j : Fin Kc.arcCount} {e : Bool}
-    (hje : Bs.fibre 0 y ⊆ Kc.edgeFaceSet_BIFc (Sum.inr (Sum.inr (j, e))))
+    (hje : Bs.fibre 0 y ⊆ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))))
     (hV : Bs.fibre 0 y ⊆ Kc.verticalFace) :
-    ∃ (U : Set W.Carrier) (O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
+    ∃ (U : Set W.Carrier) (O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
       (φ : CircleFaceLabel74 Kc →
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ),
+        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),
       IsOpen U ∧ Bs.fibre 0 y ⊆ U ∧ IsOpen O ∧ y ∈ O ∧
-      (∀ f ∈ circleLabelsAt_G6C Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
+      (∀ f ∈ circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
       (∀ p ∈ Bs.source 0 ∩ U, p ∈ Kc.remainder ↔
-        ∀ f ∈ circleLabelsAt_G6C Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
-      (∀ f ∈ circleLabelsAt_G6C Kc y, ∀ p ∈ Kc.remainder ∩ U,
+        ∀ f ∈ circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
+      (∀ f ∈ circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
         p ∈ circleFaceSet74 Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
       (∀ p ∈ Bs.fibre 0 y, Surjective fun v : TangentSpace W.model p =>
-        fun f : circleLabelsAt_G6C Kc y =>
+        fun f : circleLabelsAt Kc y =>
           mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p v) := by
-  have hfibM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂_G6C hsat hy
-  obtain ⟨p₀, hp₀⟩ := circleFibre_nonempty_G6C hrem hy
+  have hfibM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂ hsat hy
+  obtain ⟨p₀, hp₀⟩ := circleFibre_nonempty hrem hy
   have hp₀y : C.toChain.stageMap 0 p₀ = y := hp₀.2
-  set a := Kc.arc j (BoundaryCompactSlimChoiceV2.arcEnd_BIFc e) with hadef
-  have hL : ∀ f ∈ circleLabelsAt_G6C Kc y,
+  set a := Kc.arc j (CompactSlimChoice.arcEnd e) with hadef
+  have hL : ∀ f ∈ circleLabelsAt Kc y,
       f = Sum.inl (Sum.inr (Sum.inr (j, e))) ∨ f = Sum.inr () := by
     intro f hf
-    rw [mem_circleLabelsAt_G6C] at hf
+    rw [mem_circleLabelsAt] at hf
     rcases f with ℓ | u
-    · exact Or.inl (congrArg Sum.inl (C.horizontalLabel_unique_of_mem_image_G6C Z hrd hrd4 hrdc
+    · exact Or.inl (congrArg Sum.inl (C.horizontalLabel_unique_of_mem_image Z hrd hrd4 hrdc
         hprem hθ Kc hrem hsat hy (ℓ₁ := ℓ) (ℓ₂ := Sum.inr (Sum.inr (j, e))) hf hje))
     · exact Or.inr rfl
   have hjL : (Sum.inl (Sum.inr (Sum.inr (j, e))) : CircleFaceLabel74 Kc) ∈
-      circleLabelsAt_G6C Kc y := mem_circleLabelsAt_G6C.mpr hje
-  have hvL : (Sum.inr () : CircleFaceLabel74 Kc) ∈ circleLabelsAt_G6C Kc y :=
-    mem_circleLabelsAt_G6C.mpr hV
-  have hF4c := C.frontier_M₁_BGR Z hrd hrd4 hrdc hprem hθ
+      circleLabelsAt Kc y := mem_circleLabelsAt.mpr hje
+  have hvL : (Sum.inr () : CircleFaceLabel74 Kc) ∈ circleLabelsAt Kc y :=
+    mem_circleLabelsAt.mpr hV
+  have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hFX : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.source 2 := fun q hq => (hje hq).1
   have hFa : ∀ q ∈ Bs.fibre 0 y, C.toChain.stageMap 2 q = a := fun q hq => (hje hq).2
   have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior C.toChain.M₁_BIFc := by
@@ -153,21 +151,21 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hF4c] at hqf
     rcases hqf with hqf | hqf
     · obtain ⟨k, hk⟩ := mem_iUnion.mp hqf
-      have hsub := C.fibre_subset_circleFace_of_mem_G6C hfibM (Sum.inl (Sum.inl k)) hq hk
-      have := C.horizontalLabel_unique_of_mem_image_G6C Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy
+      have hsub := C.fibre_subset_circleFace_of_mem hfibM (Sum.inl (Sum.inl k)) hq hk
+      have := C.horizontalLabel_unique_of_mem_image Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy
         (ℓ₁ := Sum.inl k) (ℓ₂ := Sum.inr (Sum.inr (j, e))) hsub hje
       cases this
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hqf
-      have hsub := C.fibre_subset_circleFace_of_mem_G6C hfibM (Sum.inl (Sum.inr (Sum.inl i))) hq hi
-      have := C.horizontalLabel_unique_of_mem_image_G6C Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy
+      have hsub := C.fibre_subset_circleFace_of_mem hfibM (Sum.inl (Sum.inr (Sum.inl i))) hq hi
+      have := C.horizontalLabel_unique_of_mem_image Z hrd hrd4 hrdc hprem hθ Kc hrem hsat hy
         (ℓ₁ := Sum.inr (Sum.inl i)) (ℓ₂ := Sum.inr (Sum.inr (j, e))) hsub hje
       cases this
   have hFU₂ : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.edgeParent := fun q hq =>
-    Bs.source_one_subset_edgeParent_BIFc (hV hq).1.2
+    Bs.source_one_subset_edgeParent (hV hq).1.2
   have hFT : ∀ q ∈ Bs.fibre 0 y, C.toChain.heightRatio q = 4 * Δ := fun q hq => (hV hq).2
-  obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := C.exists_slimEnd_side_G6C WF Kc j e
+  obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := C.exists_slimEnd_side WF Kc j e
   have hχa' : χ a = 0 := hχa
-  have hf₃s := C.stageMap_contMDiff_BAUGD 2
+  have hf₃s := C.stageMap_contMDiff 2
   have hf₃ : Continuous (C.toChain.stageMap 2) := hf₃s.continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
     Bs.image_eq 2 ▸ mem_image_of_mem _ hq
@@ -204,7 +202,7 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   have hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g := ((hχs.contMDiff (n := ∞)).comp hf₃s).neg
   have hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ g q := by
     intro q hqU
-    rw [mem_M₂_iff_of_mem_interior_G6C (Kc := Kc) hqU.1.1.1, hintS q hqU]
+    rw [mem_M₂_iff_of_mem_interior (Kc := Kc) hqU.1.1.1, hintS q hqU]
     simp only [hgdef, not_lt, neg_nonneg]
   have hcorner : ∀ p ∈ U, g p = 0 → p ∈ Bs.source 1 → p ∈ Kc.M₂ →
       C.toChain.heightRatio p = 4 * Δ → Surjective fun v : TangentSpace W.model p =>
@@ -215,10 +213,10 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
       have : g p = 0 := hg0
       simp only [hgdef, neg_eq_zero] at this
       exact this)
-    have hpface : p ∈ Kc.edgeFaceSet_BIFc (Sum.inr (Sum.inr (j, e))) := ⟨hpX, hpa⟩
-    have hdisk := C.edgeDisk_subset_edgeFace_G6C Z hrd hrd4 hrdc hprem hθ Kc er hpX₁ hpM hpface
-    obtain ⟨P, hP, hfP, hGP⟩ := C.exists_edgeDiskPlane_G6C WF hpX₁
-    have hzero : ∀ q ∈ Kc.edgeFaceSet_BIFc (Sum.inr (Sum.inr (j, e))), g q = 0 := fun q hq => by
+    have hpface : p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))) := ⟨hpX, hpa⟩
+    have hdisk := C.edgeDisk_subset_edgeFace Z hrd hrd4 hrdc hprem hθ Kc er hpX₁ hpM hpface
+    obtain ⟨P, hP, hfP, hGP⟩ := C.exists_edgeDiskPlane WF hpX₁
+    have hzero : ∀ q ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))), g q = 0 := fun q hq => by
       have hqa : C.toChain.stageMap 2 q = a := hq.2
       simp only [hgdef, hqa, hχa', neg_zero]
     have hFP := hGP g ((hgs p).mdifferentiableAt (by simp)) fun q hq => by
@@ -231,51 +229,51 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
         exact congrArg (fun L => L v) h0
       rw [show g = -fun q => χ (C.toChain.stageMap 2 q) from rfl, mfderiv_neg] at h1
       exact neg_eq_zero.mp h1
-    exact C.surjective_faceFun_height_of_plane_G6C (Bs.source_one_subset_edgeParent_BIFc hpX₁) hT
+    exact C.surjective_faceFun_height_of_plane (Bs.source_one_subset_edgeParent hpX₁) hT
       g hFn P hP hFP hfP
   have hdesc : ∀ q ∈ Bs.source 0, q ∈ U →
       (q ∈ Kc.remainder ↔ 0 ≤ g q ∧ 4 * Δ ≤ C.toChain.heightRatio q) :=
-    fun q hqX hqU => remainder_inter_eq_corner_M₂_G6C WF Kc hgs hUo (fun x hx => hx.2) hM₂
+    fun q hqX hqU => remainder_inter_eq_corner_M₂ WF Kc hgs hUo (fun x hx => hx.2) hM₂
       hcorner hqX hqU
-  have hcompχ : ∀ z, χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 z)) =
+  have hcompχ : ∀ z, χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z)) =
       χ (C.toChain.stageMap 2 z) := fun z => by
-    rw [C.toChain.stageMap_zero_eq_E_OF1]
+    rw [C.toChain.stageMap_zero_eq_E]
     rfl
-  have hcompT : ∀ z, 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 z) =
-      4 * Δ - C.toChain.heightRatio z := fun z => by rw [C.circleHeight_comp_G6C]
-  let φ : CircleFaceLabel74 Kc → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ :=
-    fun f => Sum.elim (fun _ x => χ ((actualSlotsV2_BAUGD S).stageProj 2 x))
-      (fun _ x => 4 * Δ - circleHeight_G6C S x) f
-  refine ⟨U, {x | S.scaleMarker_BIF x ≠ 0}, φ, hUo,
+  have hcompT : ∀ z, 4 * Δ - circleHeight S (C.toChain.stageMap 0 z) =
+      4 * Δ - C.toChain.heightRatio z := fun z => by rw [C.circleHeight_comp]
+  let φ : CircleFaceLabel74 Kc → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ :=
+    fun f => Sum.elim (fun _ x => χ ((actualSlots S).stageProj 2 x))
+      (fun _ x => 4 * Δ - circleHeight S x) f
+  refine ⟨U, {x | S.scaleMarker x ≠ 0}, φ, hUo,
     fun q hq => ⟨⟨⟨hFint q hq, hFX q hq⟩, by rw [mem_preimage, hFa q hq]; exact haN⟩, hFU₂ q hq⟩,
-    isOpen_ne_fun S.scaleMarker_BIF.continuous continuous_const, ?_, ?_, ?_, ?_, ?_⟩
-  · change S.scaleMarker_BIF y ≠ 0
-    rw [← hp₀y, C.toChain.stageMap_zero_eq_E_OF1]
-    exact (C.scale_pos_BAUGD p₀).2.2.ne'
+    isOpen_ne_fun S.scaleMarker.continuous continuous_const, ?_, ?_, ?_, ?_, ?_⟩
+  · change S.scaleMarker y ≠ 0
+    rw [← hp₀y, C.toChain.stageMap_zero_eq_E]
+    exact (C.scale_pos p₀).2.2.ne'
   · intro f hf
     rcases hL f hf with rfl | rfl
-    · refine ⟨(hχs.comp ((actualSlotsV2_BAUGD S).stageProj 2).contDiff).contDiffOn, ?_⟩
-      change χ ((actualSlotsV2_BAUGD S).stageProj 2 y) = 0
+    · refine ⟨(hχs.comp ((actualSlots S).stageProj 2).contDiff).contDiffOn, ?_⟩
+      change χ ((actualSlots S).stageProj 2 y) = 0
       rw [← hp₀y, hcompχ, hFa p₀ hp₀, hχa]
-    · refine ⟨contDiffOn_const.sub contDiffOn_circleHeight_G6C, ?_⟩
-      change 4 * Δ - circleHeight_G6C S y = 0
+    · refine ⟨contDiffOn_const.sub contDiffOn_circleHeight, ?_⟩
+      change 4 * Δ - circleHeight S y = 0
       rw [← hp₀y, hcompT, hFT p₀ hp₀, sub_self]
   · rintro q ⟨hqX, hqU⟩
     rw [hdesc q hqX hqU]
     constructor
     · rintro ⟨h0, hT⟩ f hf
       rcases hL f hf with rfl | rfl
-      · change χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 q)) ≤ 0
+      · change χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 q)) ≤ 0
         rw [hcompχ]
         have : 0 ≤ g q := h0
         simp only [hgdef, neg_nonneg] at this
         exact this
-      · change 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 q) ≤ 0
+      · change 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) ≤ 0
         rw [hcompT]
         exact sub_nonpos.mpr hT
     · intro h
-      have h1 : χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 q)) ≤ 0 := h _ hjL
-      have h2 : 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
+      have h1 : χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 q)) ≤ 0 := h _ hjL
+      have h2 : 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
       rw [hcompχ] at h1
       rw [hcompT] at h2
       refine ⟨?_, sub_nonpos.mp h2⟩
@@ -284,7 +282,7 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   · rintro f hf q ⟨hqR, hqU⟩
     rcases hL f hf with rfl | rfl
     · change q ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {a} ↔
-        χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 q)) = 0
+        χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 q)) = 0
       rw [hcompχ]
       constructor
       · rintro ⟨-, hqa⟩
@@ -292,7 +290,7 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
         rw [hqa, hχa]
       · intro h0
         exact ⟨hqU.1.1.2, hz _ ⟨hBX q hqU.1.1.2, hqU.1.2⟩ h0⟩
-    · change q ∈ Kc.verticalFace ↔ 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 q) = 0
+    · change q ∈ Kc.verticalFace ↔ 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) = 0
       rw [hcompT, sub_eq_zero]
       constructor
       · intro hqV
@@ -307,12 +305,12 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hsurj := hcorner q hqU (by simp only [hgdef, hFa q hq, hχa', neg_zero]) (hV hq).1.2
       (hfibM hq) (hFT q hq)
     have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio q :=
-      (C.heightRatio_contMDiff_BAUGD q).mdifferentiableAt (by simp)
+      (C.heightRatio_contMDiff q).mdifferentiableAt (by simp)
     have hd1 : ∀ v, mvfderiv W.model
-        (fun z => χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 z))) q v =
+        (fun z => χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z))) q v =
         -mvfderiv W.model g q v := by
       intro v
-      rw [show (fun z => χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 z))) =
+      rw [show (fun z => χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z))) =
           -g from by
         funext z
         rw [hcompχ]
@@ -321,10 +319,10 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
       rw [mfderiv_neg]
       rfl
     have hd2 : ∀ v, mvfderiv W.model
-        (fun z => 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 z)) q v =
+        (fun z => 4 * Δ - circleHeight S (C.toChain.stageMap 0 z)) q v =
         -mvfderiv W.model C.toChain.heightRatio q v := by
       intro v
-      rw [show (fun z => 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 z)) =
+      rw [show (fun z => 4 * Δ - circleHeight S (C.toChain.stageMap 0 z)) =
           (fun _ => 4 * Δ) - C.toChain.heightRatio from funext hcompT,
         mvfderiv_sub mdifferentiableAt_const hTd, mvfderiv_const, zero_sub]
       rfl
@@ -336,10 +334,10 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
     obtain ⟨f, hf⟩ := f
     rcases hL f hf with rfl | rfl
     · change mvfderiv W.model
-        (fun z => χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 z))) q v = _
+        (fun z => χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z))) q v = _
       rw [hd1, hv1, neg_neg]
     · change mvfderiv W.model
-        (fun z => 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 z)) q v = _
+        (fun z => 4 * Δ - circleHeight S (C.toChain.stageMap 0 z)) q v = _
       rw [hd2, hv2, neg_neg]
 
 end BoundaryGaf02ChainE

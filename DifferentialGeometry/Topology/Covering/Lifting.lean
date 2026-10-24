@@ -95,11 +95,6 @@ theorem liftPath_concat {x y z : B} (e : E) (he : x = p e)
           hp.liftPath_zero .., rfl⟩ :=
   hp.liftPath_trans he γ δ
 
-theorem lifted_endpoint_eq_of_homotopicRel {γ δ : C(I, B)}
-    (h : γ.HomotopicRel δ {0, 1}) (e : E) (hγ : γ 0 = p e) (hδ : δ 0 = p e) :
-    hp.liftPath γ e hγ 1 = hp.liftPath δ e hδ 1 :=
-  hp.liftPath_apply_one_eq_of_homotopicRel h e hγ hδ
-
 theorem squareLift_comp (H : C(I × I, B)) (h₀ : C(I, E))
     (he : ∀ s, p (h₀ s) = H (s, 0)) (r : C(I × I, I × I)) :
     squareLift hp (H.comp r)

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalLapl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleLaplacianSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Differentiability
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

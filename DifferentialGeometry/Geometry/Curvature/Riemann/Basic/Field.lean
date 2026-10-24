@@ -4,8 +4,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 

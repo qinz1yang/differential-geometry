@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMax
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,23 +25,23 @@ private theorem s16b_coneAccuracy_lt : coneAccuracy < 1 / 100 := by
   rw [div_lt_iff₀ (by norm_num)]
   exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
 
-def εStrong_C12X : ℝ :=
-  min coneAccuracy (min ObservedHistory.crossingStrongEpsW_C12X.{u}
+def εStrong : ℝ :=
+  min coneAccuracy (min ObservedHistory.crossingStrongEpsW.{u}
     (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u}))
 
-theorem εStrong_C12X_pos : 0 < εStrong_C12X.{u} :=
+theorem εStrong_C12X_pos : 0 < εStrong.{u} :=
   lt_min coneAccuracy_pos (lt_min ObservedHistory.crossingStrongEpsW_C12X_pos
     (lt_min crossingNeckAccuracy_pos crossingWindowNeckAccuracy_pos))
 
-theorem εStrong_C12X_le_coneAccuracy : εStrong_C12X.{u} ≤ coneAccuracy :=
+theorem εStrong_C12X_le_coneAccuracy : εStrong.{u} ≤ coneAccuracy :=
   min_le_left _ _
 
-theorem εStrong_C12X_lt : εStrong_C12X.{u} < 1 / 100 :=
+theorem εStrong_C12X_lt : εStrong.{u} < 1 / 100 :=
   εStrong_C12X_le_coneAccuracy.trans_lt s16b_coneAccuracy_lt
 
-def StrongSpatialCrossingContinuationFull_C12X (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+def StrongSpatialCrossingContinuationFull (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=
-  ∀ ε : ℝ, 0 < ε → ε ≤ εStrong_C12X.{u} →
+  ∀ ε : ℝ, 0 < ε → ε ≤ εStrong.{u} →
   ∃ Cx : ℝ, 1 ≤ Cx ∧
   ∀ B : ℝ, 0 < B →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
@@ -81,7 +83,7 @@ def StrongSpatialCrossingContinuationFull_C12X (P₀ : OrientedThreeStage.{u}) (
                 ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = .neck n) →
-                  H.toHistory.HistoryStrongNeckFull_C12X j.castSucc
+                  H.toHistory.HistoryStrongNeckFull j.castSucc
                     (H.toHistory.event j).incoming ε y t)) ∧
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -108,11 +110,11 @@ def StrongSpatialCrossingContinuationFull_C12X (P₀ : OrientedThreeStage.{u}) (
             ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = .neck n) →
-                  H.toHistory.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t)
+                  H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
 
 namespace RetainedCoreHistory
 
-theorem strong_clause_full_of_extendAt_C12X (H : RetainedCoreHistory.{u})
+theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -133,12 +135,12 @@ theorem strong_clause_full_of_extendAt_C12X (H : RetainedCoreHistory.{u})
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C C ŷ)
     (hW : W.capTubeHasNeckChart ε)
     (hneck : (∃ n, W.alternative = .neck n) →
-      (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeckFull_C12X
+      (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeckFull
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε ŷ (H.extendAtTime hend G hG hat hts)) :
     ∃ W' : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
       W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = .neck n) →
-        H.toHistory.HistoryStrongNeckFull_C12X (Fin.last H.eventCount) G ε y t) := by
+        H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG

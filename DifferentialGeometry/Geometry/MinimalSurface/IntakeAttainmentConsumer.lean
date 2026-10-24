@@ -14,7 +14,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
   [T3Space M]
 
-theorem exists_attainer_data_of_morrey_exactTrace_IM
+theorem exists_attainer_data_of_morrey_exactTrace
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : TopologicalSpace.Opens M)
     (G : SmoothRiemannianMetric (𝓡 3) U) {W : Set M}
     (hWU : W ⊆ (U : Set M))

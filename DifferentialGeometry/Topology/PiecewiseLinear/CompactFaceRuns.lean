@@ -13,10 +13,10 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
-  {fblBd tgtD tgtDBd : Section34CompactSimplexIndex K 3 → Set E3}
-  {tgtA tgtABd : Section34CompactArcIndex K K' → Set E3}
-  {tgtP : Section34CompactMarkIndex K K' → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 → E3}
+  {fblBd tgtD tgtDBd : CompactSimplexIndex K 3 → Set E3}
+  {tgtA tgtABd : CompactArcIndex K K' → Set E3}
+  {tgtP : CompactMarkIndex K K' → Set E3}
 
 theorem mem_convexHull_inter_of_mem_segment {s : Finset E3} (hs : s ∈ K.faces) {u v x : E3}
     (huv : ({u, v} : Finset E3) ∈ K.faces) (hx : x ∈ segment ℝ u v)
@@ -27,14 +27,14 @@ theorem mem_convexHull_inter_of_mem_segment {s : Finset E3} (hs : s ∈ K.faces)
     ⟨by rw [Finset.coe_pair, convexHull_pair]; exact hx, hxs⟩
   rwa [← Finset.coe_inter] at h
 
-theorem Section34CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_subset
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_subset
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (s : Section34CompactSimplexIndex K 3) (e : Section34CompactEdgeIndex K K') :
+    (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K') :
     tgtD s ∩ section34CompactSplitDiskImage src f₁ e ⊆
       tgtDBd s ∩ section34CompactSplitDiskImage srcBd f₁ e := by
   obtain ⟨-, -, hD3, hD4, -⟩ := hdisk
@@ -50,14 +50,14 @@ theorem Section34CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_subset
   by_contra hzb
   exact (hD4 s hzDb).2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ e ⟨hzE, hzb⟩)
 
-theorem Section34CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (p : Section34CompactMarkIndex K K') :
+    (p : CompactMarkIndex K K') :
     tgtD p.1.1 ∩ section34CompactSplitDiskImage src f₁ p.1.2 = tgtP p := by
   have hsub := hdisk.faceDisk_inter_splitDiskImage_subset hcut hf₁ p.1.1 p.1.2
   obtain ⟨hD1, -, -, -, -, -, -, -, -, hP10, -⟩ := hdisk
@@ -68,25 +68,25 @@ theorem Section34CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq
     exact inter_subset_inter (hD1 p.1.1).boundary_subset
       (hcut.isPLCellOn_splitDiskImage hf₁ p.1.2).boundary_subset
 
-theorem Section34CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq_empty
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
+theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq_empty
+    (hcut : CompactCutFrame C K K' src srcBd)
     (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
       (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    {s : Section34CompactSimplexIndex K 3} {e : Section34CompactEdgeIndex K K'}
-    (hse : ¬ Section34Incident e.1 s.1) :
+    {s : CompactSimplexIndex K 3} {e : CompactEdgeIndex K K'}
+    (hse : ¬ Incident e.1 s.1) :
     tgtD s ∩ section34CompactSplitDiskImage src f₁ e = ∅ := by
   have hsub := hdisk.faceDisk_inter_splitDiskImage_subset hcut hf₁ s e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hP11, -⟩ := hdisk
   exact subset_eq_empty hsub (hP11 s e hse)
 
-theorem Section34CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+theorem CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (a : Section34CompactArcIndex K K') :
+    (a : CompactArcIndex K K') :
     tgtD a.1.1 ∩ section34CompactVertexBallImage src f₁ a.1.2 = tgtA a := by
   obtain ⟨hD1, -, hD3, -, -, -, hA7, -⟩ := hdisk
   rw [← hA7 a]
@@ -97,12 +97,12 @@ theorem Section34CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
     exact ⟨hzD, mem_iUnion.mpr ⟨a.1.2, hzV⟩⟩
   · exact inter_subset_inter_left _ (hD1 a.1.1).boundary_subset
 
-theorem Section34CompactFaceDiskFamily.exists_mem_faceArc_notMem_splitDiskImage
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+theorem CompactFaceDiskFamily.exists_mem_faceArc_notMem_splitDiskImage
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (a : Section34CompactArcIndex K K') :
-    ∃ z ∈ tgtA a, ∀ e : Section34CompactEdgeIndex K K',
+    (a : CompactArcIndex K K') :
+    ∃ z ∈ tgtA a, ∀ e : CompactEdgeIndex K K',
       z ∉ section34CompactSplitDiskImage src f₁ e := by
   obtain ⟨-, -, -, -, -, hA6, -, -, -, -, -, hA12⟩ := hdisk
   obtain ⟨γ, hγ, hγb⟩ := (hA6 a).exists_isPLHomeomorphOn_Icc
@@ -118,11 +118,11 @@ theorem Section34CompactFaceDiskFamily.exists_mem_faceArc_notMem_splitDiskImage
   · have := hγ.bijOn.injOn hhalf ⟨zero_le_one, le_rfl⟩ (mem_singleton_iff.mp h)
     norm_num at this
 
-theorem Section34CompactFaceDiskFamily.exists_arcs_of_inter_eq_pair
-    (hdisk : Section34CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
+theorem CompactFaceDiskFamily.exists_arcs_of_inter_eq_pair
+    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
       (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
-    (s : Section34CompactSimplexIndex K 3) {B₁ B₂ : Set E3} (hB₁ : IsClosed B₁)
+    (s : CompactSimplexIndex K 3) {B₁ B₂ : Set E3} (hB₁ : IsClosed B₁)
     (hB₂ : IsClosed B₂) (hcover : tgtDBd s ⊆ B₁ ∪ B₂)
     (hsub : B₁ ∪ B₂ ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w) {p q : E3} (hpq : p ≠ q)
     (hinter : tgtD s ∩ B₁ ∩ B₂ = {p, q}) (hne₁ : ((tgtD s ∩ B₁) \ {p, q}).Nonempty)

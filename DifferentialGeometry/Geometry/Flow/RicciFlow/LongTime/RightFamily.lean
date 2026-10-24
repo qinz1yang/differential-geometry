@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ universe u
 section Observe
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
 
-theorem observe_last_time_le_O75 {t ε0 b : ℝ} (ht : 0 < t)
+theorem observe_last_time_le {t ε0 b : ℝ} (ht : 0 < t)
     (hgap : ∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) (htb : t ≤ b) (hb : b ≤ t + ε0) :
     (O.observe b (ht.le.trans htb)).time
       (Fin.last (O.observe b (ht.le.trans htb)).eventCount) ≤ t := by
@@ -27,17 +28,17 @@ theorem observe_last_time_le_O75 {t ε0 b : ℝ} (ht : 0 < t)
     by_contra hcon
     exact hgap _ hmem.1 (not_le.mp hcon) (hmem.2.2.trans hb)
 
-theorem rightData_O75 (t : ℝ) (ht : 0 < t) :
+theorem rightData (t : ℝ) (ht : 0 < t) :
     ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       (∀ s ∈ O.eventTimes, t < s → s ≤ t + ε0 → False) ∧
       Q.MetricSmoothUpTo G (Icc t (t + ε0)) ∧
       ∀ s : ℝ, t ≤ s → s ≤ t + ε0 → ∃ _ : postStage O s = Q, HEq (postMetric O s) (G s) := by
-  obtain ⟨ε0, hε0, -, hgap⟩ := exists_eventFree_gap_S38 O (te := t)
+  obtain ⟨ε0, hε0, -, hgap⟩ := exists_eventFree_gap O (te := t)
   have htb : t ≤ t + ε0 := by linarith
   have hb : 0 ≤ t + ε0 := by linarith
   set HB := O.observe (t + ε0) hb with hHB
   have htl : HB.time (Fin.last HB.eventCount) ≤ t :=
-    observe_last_time_le_O75 O ht hgap htb le_rfl
+    observe_last_time_le O ht hgap htb le_rfl
   have hlt : HB.time (Fin.last HB.eventCount) < t + ε0 := by linarith
   have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
   have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ =
@@ -58,22 +59,22 @@ theorem rightData_O75 (t : ℝ) (ht : 0 < t) :
   refine ⟨HB.stage (Fin.last HB.eventCount), HB.stageMetric (Fin.last HB.eventCount), ε0, hε0,
     hgap, hsmooth, fun s hts hs2 => ?_⟩
   have hs0 : 0 ≤ s := ht.le.trans hts
-  obtain ⟨e, hm⟩ := observe_last_eq_S38 O s (t + ε0) hs0 hb hs2 (hk s hs0 hs2 hts) hlt
-  exact ⟨(postStage_eq_observe_S38 O s hs0).1.trans e,
-    (postStage_eq_observe_S38 O s hs0).2.trans (hm s (htl.trans hts) le_rfl)⟩
+  obtain ⟨e, hm⟩ := observe_last_eq O s (t + ε0) hs0 hb hs2 (hk s hs0 hs2 hts) hlt
+  exact ⟨(postStage_eq_observe O s hs0).1.trans e,
+    (postStage_eq_observe O s hs0).2.trans (hm s (htl.trans hts) le_rfl)⟩
 
-theorem exists_right_family_O75 (t : ℝ) (ht : 0 < t) :
+theorem exists_right_family (t : ℝ) (ht : 0 < t) :
     ∃ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (ε0 : ℝ), 0 < ε0 ∧
       Q.MetricSmoothUpTo G (Icc t (t + ε0)) ∧
       ∀ s : ℝ, t ≤ s → s ≤ t + ε0 → ∃ _ : postStage O s = Q, HEq (postMetric O s) (G s) := by
-  obtain ⟨Q, G, ε0, hε0, -, hG, hs⟩ := rightData_O75 O t ht
+  obtain ⟨Q, G, ε0, hε0, -, hG, hs⟩ := rightData O t ht
   exact ⟨Q, G, ε0, hε0, hG, hs⟩
 
-theorem hRegRight_O75 :
+theorem hRegRight :
     ∀ t : ℝ, 0 < t → ∀ δ : ℝ, 0 < δ → ∃ s : RegularSlice O,
       t ≤ s.time ∧ s.time < t + δ ∧ postStage O t = postStage O s.time := by
   intro t ht δ hδ
-  obtain ⟨Q, G, ε0, hε0, hgap, -, hs⟩ := rightData_O75 O t ht
+  obtain ⟨Q, G, ε0, hε0, hgap, -, hs⟩ := rightData O t ht
   set s : ℝ := t + min δ ε0 / 2 with hsdef
   have hm : 0 < min δ ε0 := lt_min hδ hε0
   have hts : t < s := by rw [hsdef]; linarith
@@ -82,7 +83,7 @@ theorem hRegRight_O75 :
   have hs0 : 0 < s := ht.trans hts
   have hreg : s ∉ O.eventTimes := fun he => hgap s he hts hsε
   have hpre : (O.observe s hs0.le).time (Fin.last (O.observe s hs0.le).eventCount) < s := by
-    apply DifferentialGeometry.RicciFlow.Surgery.final_time_lt_of_non_event (O.observe s hs0.le) hs0
+    apply DifferentialGeometry.RicciFlow.Surgery.time_lt_of_non_event (O.observe s hs0.le) hs0
     intro he
     rw [← O.eventTimes_inter s hs0.le] at he
     exact hreg he.1

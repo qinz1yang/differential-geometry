@@ -9,7 +9,7 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_compact_cover_of_isOpen_R3B {V : Set ℂ} (hV : IsOpen V) :
+theorem exists_compact_cover_of_isOpen {V : Set ℂ} (hV : IsOpen V) :
     ∃ K : ℕ × ℕ → Set ℂ, (∀ i, IsCompact (K i)) ∧ (∀ i, K i ⊆ V) ∧ ⋃ i, K i = V := by
   obtain ⟨F, hFc, hFV, hFU, -⟩ := hV.exists_iUnion_isClosed
   refine ⟨fun i => F i.1 ∩ Metric.closedBall (0 : ℂ) i.2, fun i => ?_, fun i => ?_, ?_⟩
@@ -24,7 +24,7 @@ theorem exists_compact_cover_of_isOpen_R3B {V : Set ℂ} (hV : IsOpen V) :
       refine mem_iUnion.mpr ⟨(m, n), hm, ?_⟩
       simpa only [Metric.mem_closedBall, dist_zero_right] using hn
 
-theorem exists_open_image_subset_compact_R3B
+theorem exists_open_image_subset_compact
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ : Set ℂ} (hV₁ : IsOpen V₁) (hne : V₁.Nonempty)
     {K : ℕ × ℕ → Set ℂ} (hK : ∀ i, IsCompact (K i)) (himg : f '' V₁ ⊆ ⋃ i, f '' K i) :
@@ -56,7 +56,7 @@ theorem exists_open_image_subset_compact_R3B
     rintro _ ⟨w, hw, rfl⟩
     exact interior_subset (s := C (some i)) hw.2
 
-theorem exists_sheet_transition_of_image_subset_R3B
+theorem exists_sheet_transition_of_image_subset
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ V₂ : Set ℂ} (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) (hne : V₁.Nonempty)
     (hinj₁ : InjOn f V₁) (hinj₂ : InjOn f V₂) (himg : f '' V₁ ⊆ f '' V₂) :
@@ -64,12 +64,12 @@ theorem exists_sheet_transition_of_image_subset_R3B
       ContinuousOn τ O ∧ InjOn τ O ∧ (∀ z ∈ O, f (τ z) = f z) ∧
       ∀ z ∈ O, Filter.map τ (𝓝 z) = 𝓝 (τ z) := by
   classical
-  obtain ⟨K, hKc, hKV, hKU⟩ := exists_compact_cover_of_isOpen_R3B hV₂
+  obtain ⟨K, hKc, hKV, hKU⟩ := exists_compact_cover_of_isOpen hV₂
   have himg' : f '' V₁ ⊆ ⋃ i, f '' K i := by
     rw [← image_iUnion, hKU]
     exact himg
   obtain ⟨i, O, hO, hOne, hOV, hOK⟩ :=
-    exists_open_image_subset_compact_R3B hf hV₁ hne hKc himg'
+    exists_open_image_subset_compact hf hV₁ hne hKc himg'
   let L : Set ℂ := K i
   let τ : ℂ → ℂ := fun z => Function.invFunOn f L (f z)
   have hτspec (z : ℂ) (hz : z ∈ O) : τ z ∈ L ∧ f (τ z) = f z := by
@@ -109,20 +109,20 @@ theorem exists_sheet_transition_of_image_subset_R3B
     rintro _ ⟨w, hw, rfl⟩
     exact hNS hw.1
 
-theorem exists_coincident_germ_of_image_subset_R3B
+theorem exists_coincident_germ_of_image_subset
     {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : ℂ → Y} (hf : Continuous f)
     {V₁ V₂ : Set ℂ} (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) (hne : V₁.Nonempty)
     (hinj₁ : InjOn f V₁) (hinj₂ : InjOn f V₂) (himg : f '' V₁ ⊆ f '' V₂) :
     ∃ a ∈ V₁, ∃ b ∈ V₂, f a = f b ∧ Filter.map f (𝓝 a) = Filter.map f (𝓝 b) := by
   obtain ⟨O, τ, hO, ⟨z, hz⟩, hOV, hτV, -, -, hfτ, hmap⟩ :=
-    exists_sheet_transition_of_image_subset_R3B hf hV₁ hV₂ hne hinj₁ hinj₂ himg
+    exists_sheet_transition_of_image_subset hf hV₁ hV₂ hne hinj₁ hinj₂ himg
   refine ⟨z, hOV hz, τ z, hτV hz, (hfτ z hz).symm, ?_⟩
   rw [← hmap z hz, Filter.map_map]
   apply Filter.map_congr
   filter_upwards [hO.mem_nhds hz] with w hw
   exact (hfτ w hw).symm
 
-theorem sheet_transition_extends_R3B
+theorem sheet_transition_extends
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)
@@ -149,20 +149,5 @@ theorem sheet_transition_extends_R3B
   rcases (Prod.fst '' coincidentGermPairs f).eq_empty_or_nonempty with h | h
   · exact Or.inl h
   · exact Or.inr (hS.eq_univ h)
-
-theorem coincidentGermPairs_eq_empty_of_singleton_R3B
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [T2Space X] [PreconnectedSpace X] [T2Space Y]
-    {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)
-    (hclosed : IsClosed {p : orderedCollisionPairs f |
-      Filter.map f (𝓝 p.1.1) = Filter.map f (𝓝 p.1.2)})
-    (hsingle : ∃ x₀ : X, ∀ x : X, f x = f x₀ → x = x₀) :
-    coincidentGermPairs f = ∅ := by
-  rcases sheet_transition_extends_R3B hf hloc hclosed with h | h
-  · exact image_eq_empty.mp h
-  · obtain ⟨x₀, hx₀⟩ := hsingle
-    have hx : x₀ ∈ Prod.fst '' coincidentGermPairs f := h ▸ mem_univ x₀
-    obtain ⟨⟨x, y⟩, hxy, rfl⟩ := hx
-    exact absurd (hx₀ y hxy.2.1.symm).symm hxy.1
 
 end DifferentialGeometry.Topology

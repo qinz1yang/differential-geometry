@@ -3,7 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDua
 import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NoncompactVanishingNucleus
+import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 
 noncomputable section
 

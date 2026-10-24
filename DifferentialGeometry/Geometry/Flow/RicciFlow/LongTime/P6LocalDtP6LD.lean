@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInput
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,10 +21,10 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
 
-theorem finrank_threeSpace_P6LD : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
+theorem finrank_threeSpace : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
   simp [ThreeSpace]
 
-theorem abs_derivWithin_scalar_le_jets_P6LD {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {t : ℝ} (ht : t ∈ D.regular) (x : P.Carrier) :
     |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤
@@ -35,7 +36,7 @@ theorem abs_derivWithin_scalar_le_jets_P6LD {P : OrientedThreeStage.{u}} {D : Re
   have hric := ricciSq_le_rm04 (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
   have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.family.metric t) x 2
     (S.ricci t x)
-  rw [finrank_threeSpace_P6LD] at hlap hric
+  rw [finrank_threeSpace] at hlap hric
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq] at hlap
   have h0 : nablaKRm04NormSqIntrinsic (I := ThreeModel) S 0 t x =
       curvDerivNormSq 0 (S.base.metric t) x :=
@@ -52,7 +53,7 @@ theorem abs_derivWithin_scalar_le_jets_P6LD {P : OrientedThreeStage.{u}} {D : Re
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
       linarith
 
-theorem localDt_of_curvature_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
+theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
       (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
       ∀ (K lo hi t : ℝ), 0 < K → lo < t - c / K → t < hi →
@@ -126,13 +127,13 @@ theorem localDt_of_curvature_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
   calc
     _ ≤ 3 ^ 6 * Real.sqrt (curvDerivNormSq 2 (S.base.metric t) x) +
         2 * 3 ^ 4 * curvDerivNormSq 0 (S.base.metric t) x :=
-      abs_derivWithin_scalar_le_jets_P6LD S hS htreg x
+      abs_derivWithin_scalar_le_jets S hS htreg x
     _ ≤ 3 ^ 6 * (U / c * K ^ 2) + 2 * 3 ^ 4 * K ^ 2 :=
       add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num))
         (mul_le_mul_of_nonneg_left h0 (by norm_num))
     _ = (3 ^ 6 * U / c + 2 * 3 ^ 4) * K ^ 2 := by ring
 
-theorem localDt_of_scalar_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
+theorem localDt_of_scalar_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
       (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
       ∀ (K lo hi t A : ℝ), 0 < K → lo < t - c / K → t < hi →
@@ -146,7 +147,7 @@ theorem localDt_of_scalar_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
             ENNReal.ofReal (r / (2 * Real.sqrt K)) →
         K ≤ A * S.scalar t x →
         |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ C * A ^ 2 * S.scalar t x ^ 2 := by
-  obtain ⟨C, hC, hb⟩ := localDt_of_curvature_window_P6LD.{u} c r hc hr
+  obtain ⟨C, hC, hb⟩ := localDt_of_curvature_window.{u} c r hc hr
   refine ⟨C, hC, ?_⟩
   intro P D S hS K lo hi t A hK hlo hhi hcar hreg p hu x hx hKR
   have hsq : K ^ 2 ≤ (A * S.scalar t x) ^ 2 := pow_le_pow_left₀ hK.le hKR 2
@@ -155,7 +156,7 @@ theorem localDt_of_scalar_window_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     _ ≤ C * (A * S.scalar t x) ^ 2 := mul_le_mul_of_nonneg_left hsq hC
     _ = C * A ^ 2 * S.scalar t x ^ 2 := by ring
 
-theorem IncomingSlab.localDt_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
+theorem IncomingSlab.localDt (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
       (K t : ℝ), 0 < K → a < t - c / K → t < s → ∀ p : P.Carrier,
       (∀ v ∈ Icc (t - c / K) t, ∀ y : P.Carrier,
@@ -166,7 +167,7 @@ theorem IncomingSlab.localDt_P6LD (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
         riemannianEDistOf (G.flow.base.metric (t - c / K)) p x ≤
             ENNReal.ofReal (r / (2 * Real.sqrt K)) →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * K ^ 2 := by
-  obtain ⟨C, hC, hb⟩ := localDt_of_curvature_window_P6LD.{u} c r hc hr
+  obtain ⟨C, hC, hb⟩ := localDt_of_curvature_window.{u} c r hc hr
   refine ⟨C, hC, ?_⟩
   intro P a s G K t hK hat hts p hu x hx
   exact hb G.flow G.equation K a s t hK hat hts (fun _ h => h) (fun _ h => h) p hu x hx

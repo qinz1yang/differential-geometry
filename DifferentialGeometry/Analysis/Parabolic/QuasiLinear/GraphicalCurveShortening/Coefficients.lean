@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
+import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
 
 open scoped ContDiff
 
@@ -13,26 +14,13 @@ theorem graphDiffusionCoefficient_lower_bound {p : E} {R : ℝ} (hp : ‖p‖ �
   have hR : 0 ≤ R := (norm_nonneg p).trans hp
   nlinarith only [hp, norm_nonneg p, hR]
 
-private theorem inv_one_add_sq_sub_bound {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    |(1 + a ^ 2)⁻¹ - (1 + b ^ 2)⁻¹| ≤ |a - b| := by
-  have hden : 0 < (1 + a ^ 2) * (1 + b ^ 2) := by positivity
-  have hsum : a + b ≤ (1 + a ^ 2) * (1 + b ^ 2) := by
-    nlinarith only [sq_nonneg (a - 1 / 2), sq_nonneg (b - 1 / 2),
-      mul_nonneg (sq_nonneg a) (sq_nonneg b)]
-  rw [inv_sub_inv (by positivity) (by positivity), abs_div, abs_of_pos hden]
-  have hnum : |1 + b ^ 2 - (1 + a ^ 2)| = (a + b) * |a - b| := by
-    rw [show 1 + b ^ 2 - (1 + a ^ 2) = (a + b) * (b - a) by ring,
-      abs_mul, abs_of_nonneg (add_nonneg ha hb), abs_sub_comm]
-  rw [hnum, div_le_iff₀ hden]
-  nlinarith only [mul_le_mul_of_nonneg_right hsum (abs_nonneg (a - b))]
-
 theorem graphDiffusionCoefficient_lipschitz :
     LipschitzWith 1 (graphDiffusionCoefficient (E := E)) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q
-  simpa only [NNReal.coe_one, one_mul, dist_eq_norm, Real.norm_eq_abs, graphDiffusionCoefficient] using
-    (inv_one_add_sq_sub_bound (norm_nonneg p) (norm_nonneg q)).trans
-      (abs_norm_sub_norm_le p q)
+  simpa only [NNReal.coe_one, one_mul, dist_eq_norm, Real.norm_eq_abs,
+    graphDiffusionCoefficient] using
+    DifferentialGeometry.Analysis.Calculus.norm_inv_one_add_norm_sq_sub_le p q
 
 theorem graphDiffusionCoefficient_smul_sub_bound {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (p q : E) (r s : F) :
@@ -86,7 +74,8 @@ theorem graphDiffusionCoefficient_remainder_sub_bound {F : Type*} [NormedAddComm
 
 theorem contDiff_graphDiffusionCoefficient [InnerProductSpace ℝ E] :
     ContDiff ℝ ∞ (graphDiffusionCoefficient (E := E)) := by
-  exact (contDiff_const.add (contDiff_id.norm_sq ℝ)).inv (fun p => by positivity)
+  change ContDiff ℝ ∞ (fun x : E => (1 + ‖x‖ ^ 2)⁻¹)
+  exact DifferentialGeometry.Analysis.Calculus.contDiff_inv_one_add_norm_sq (E := E)
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -94,22 +83,11 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-private theorem inv_one_add_sq_sub_local {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    |(1 + a ^ 2)⁻¹ - (1 + b ^ 2)⁻¹| ≤ (a + b) * |a - b| := by
-  have hden : 0 < (1 + a ^ 2) * (1 + b ^ 2) := by positivity
-  rw [inv_sub_inv (by positivity) (by positivity), abs_div, abs_of_pos hden]
-  have hnum : |1 + b ^ 2 - (1 + a ^ 2)| = (a + b) * |a - b| := by
-    rw [show 1 + b ^ 2 - (1 + a ^ 2) = (a + b) * (b - a) by ring,
-      abs_mul, abs_of_nonneg (add_nonneg ha hb), abs_sub_comm]
-  rw [hnum]
-  exact (div_le_self (mul_nonneg (add_nonneg ha hb) (abs_nonneg (a - b)))
-    (by nlinarith only [sq_nonneg a, sq_nonneg b,
-      mul_nonneg (sq_nonneg a) (sq_nonneg b)]))
-
 theorem graphDiffusionCoefficient_local_lipschitz {p q : E} :
     |graphDiffusionCoefficient p - graphDiffusionCoefficient q| ≤
       (‖p‖ + ‖q‖) * ‖p - q‖ := by
-  have h := inv_one_add_sq_sub_local (norm_nonneg p) (norm_nonneg q)
+  have h := DifferentialGeometry.Analysis.Calculus.abs_inv_one_add_sq_sub_le
+    (norm_nonneg p) (norm_nonneg q)
   rw [show graphDiffusionCoefficient p = (1 + ‖p‖ ^ 2)⁻¹ by rfl,
     show graphDiffusionCoefficient q = (1 + ‖q‖ ^ 2)⁻¹ by rfl]
   exact h.trans (mul_le_mul_of_nonneg_left (abs_norm_sub_norm_le p q)

@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -32,16 +32,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
-    δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-namespace BoundarySlimChartIntervals_BIFc
+namespace BoundarySlimChartIntervals
 
-variable {Bs : BoundaryGaf02BasesV2 C} {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
-  (Ki : BoundarySlimChartIntervals_BIFc Bs At)
+variable {Bs : Bases C} {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)}
+  (Ki : BoundarySlimChartIntervals Bs At)
 
-theorem endpoints_inline_BCF :
+theorem endpoints_inline :
     (∀ r, At.param (Ki.chart r) (Ki.lo r) ≠ At.param (Ki.chart r) (Ki.hi r)) ∧
       ∀ r s, r ≠ s → ∀ p ∈ ({At.param (Ki.chart r) (Ki.lo r), At.param (Ki.chart r) (Ki.hi r)} :
           Set _), p ∉ ({At.param (Ki.chart s) (Ki.lo s), At.param (Ki.chart s) (Ki.hi s)} :
@@ -63,33 +63,6 @@ theorem endpoints_inline_BCF :
     have := @hinj (r, x) (s, y) (hx.symm.trans hy)
     exact hrs (congrArg Prod.fst this)
 
-theorem exists_arcs_inline_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
-    ∃ Dm : SmoothCompactOneDomain_BCF (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
-      (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
-  obtain ⟨hdist, hdisj⟩ := Ki.endpoints_inline_BCF
-  have hch : ∀ y : Ki.K₃, ∃ d : HalfChart_BCF (Bs.base 2) Ki.K₃, y.1 ∈ d.O := fun y =>
-    At.exists_halfChart_of_cover_inline_SCL (fun r => ⟨Ki.lo_lt_hi r, Ki.Icc_subset r⟩) hdist hdisj
-      y.2
-  choose ch hch using hch
-  obtain ⟨Dm, hDm⟩ := exists_smoothCompactOneDomain_BCF ⟨ch, hch⟩ Ki.slimCut_BIFc.isCompact
-  clear ch hch hdist hdisj
-  have hl : Dm.l = 0 := by
-    by_contra hl
-    obtain ⟨j⟩ : Nonempty (Fin Dm.l) := ⟨⟨0, Nat.pos_of_ne_zero hl⟩⟩
-    have hsub : range (Dm.loop j) ⊆ Bs.base 2 := fun y hy =>
-      Dm.subset_base (Dm.carrier_eq ▸ Or.inr (mem_iUnion.mpr ⟨j, hy⟩))
-    exact Bs.no_closed_slimBase_component_BCF01 WF hsub (Dm.loop_range_isCompact_BCF j)
-      (Dm.loop_range_nonempty_BCF j) (Dm.loop_relOpen j)
-  refine ⟨Dm, hDm, hl, ?_⟩
-  have hloops : (⋃ j, range (Dm.loop j)) = ∅ := by
-    refine iUnion_eq_empty.mpr fun j => ?_
-    exact absurd j.2 (by omega)
-  have h1 : Dm.carrier = ⋃ k, Dm.arc k '' Icc 0 1 := by
-    rw [Dm.carrier_eq, hloops]
-    exact Set.union_empty _
-  exact h1.symm.trans hDm
-
-end BoundarySlimChartIntervals_BIFc
-
+end BoundarySlimChartIntervals
 
 end DifferentialGeometry.Geometry.Collapse

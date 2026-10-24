@@ -1,8 +1,8 @@
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Geometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
 import DifferentialGeometry.Geometry.Metric.BundleMusical
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 
 noncomputable section
 

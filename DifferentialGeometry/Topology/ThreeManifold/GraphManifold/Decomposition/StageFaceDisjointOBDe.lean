@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
@@ -20,14 +20,14 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothSt
 theorem shared_removed_OBDe (R : StageCutRows74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet) :
-    ∀ σ : ActualSharedFace R.slimPieces,
+    ∀ σ : SharedFace R.slimPieces,
       R.slimPieces.endSet σ.1 ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet := by
   intro σ x hx0
   obtain ⟨F', hF'⟩ := Option.isSome_iff_exists.1 σ.2
   have hset := R.slim.shared_eq σ.1 F' hF'
   have hsl : x ∈ D.slimSet := by
     rw [← R.slim.union_eq]
-    exact mem_iUnion.2 ⟨σ.1.1.1, R.slimPieces.endSet_subset_GSAFE σ.1 hx0⟩
+    exact mem_iUnion.2 ⟨σ.1.1.1, R.slimPieces.endSet_subset σ.1 hx0⟩
   rw [hset] at hx0
   exact hKR F' ⟨hx0, hsl⟩
 
@@ -44,7 +44,7 @@ theorem residualSet_disjoint_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts7
     refine disjoint_left.2 fun x hxz hxe => ?_
     have hsl : x ∈ D.slimSet := by
       rw [← R.slim.union_eq]
-      exact mem_iUnion.2 ⟨e.1.1.1, R.slimPieces.endSet_subset_GSAFE e.1 hxe⟩
+      exact mem_iUnion.2 ⟨e.1.1.1, R.slimPieces.endSet_subset e.1 hxe⟩
     have hrel := hKR F ⟨hxz, hsl⟩
     have hM : x ∈ D.M₂ := hNew e hxe
     exact (hM : x ∈ regionM1 A.zero A.cusp \
@@ -59,8 +59,7 @@ theorem residualSet_disjoint_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts7
     exact disjoint_left.1 (cov.zero_cusp_disjoint i b) ⟨p, rfl⟩ ⟨p', hpp⟩
   rcases Fl with ⟨F, hF⟩ | e <;> rcases Fl' with ⟨F', hF'⟩ | e'
   · rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩ <;> rcases F' with ⟨i', Fm'⟩ | ⟨b', Fb'⟩
-    ·
-      refine disjoint_left.2 fun x hx hx' => ?_
+    · refine disjoint_left.2 fun x hx hx' => ?_
       obtain ⟨p, hp, rfl⟩ := hx
       obtain ⟨p', hp', hpp⟩ := hx'
       by_cases hii : i = i'
@@ -68,16 +67,13 @@ theorem residualSet_disjoint_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts7
         have hpp' : p' = p := (A.zero.piece i).injective hpp
         subst hpp'
         apply hne
-        have hFm : Fm = Fm' := ActualComponent.eq_of_mem hp hp'
+        have hFm : Fm = Fm' := Component.eq_of_mem hp hp'
         subst hFm
         rfl
       · exact disjoint_left.1 (A.zero.disjoint hii) ⟨p, rfl⟩ ⟨p', hpp⟩
-    ·
-      exact hzc i b' Fm Fb'.1
-    ·
-      exact (hzc i' b Fm' Fb.1).symm
-    ·
-      by_cases hbb : b = b'
+    · exact hzc i b' Fm Fb'.1
+    · exact (hzc i' b Fm' Fb.1).symm
+    · by_cases hbb : b = b'
       · subst hbb
         exact absurd (by
           have hFb : Fb = Fb' := Subtype.ext (Fb.2.trans Fb'.2.symm)
@@ -90,7 +86,7 @@ theorem residualSet_disjoint_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts7
   · exact hzn F hF e'
   · exact (hzn F' hF' e).symm
   · exact disjoint_left.2 fun x hx hx' => disjoint_left.1
-      (R.slimPieces.endSet_disjoint_GSAFE (e := e.1) (e' := e'.1)
+      (R.slimPieces.endSet_disjoint (e := e.1) (e' := e'.1)
         (fun h => hne (congrArg Sum.inr (Subtype.ext h)))) hx hx'
 
 namespace StageCutRows74
@@ -127,4 +123,4 @@ theorem edge_faces_of_OBDe (horizontal : R.edge.EdgeEnd → R.slimPieces.Residua
 
 end StageCutRows74
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

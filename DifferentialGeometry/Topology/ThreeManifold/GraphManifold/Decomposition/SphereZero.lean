@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
+import DifferentialGeometry.Geometry.Coordinates.SphereHeight
+import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 set_option autoImplicit false
 
@@ -10,18 +12,18 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance sphereFourDim_FC39P0 :
+local instance sphereFourDim :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-local instance ballCharts_FC39P0 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_FC39P0 : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballConnected_FC39P0 : ConnectedSpace (ClosedCell 3) :=
+local instance ballConnected : ConnectedSpace (ClosedCell 3) :=
   closedCell_three_connectedSpace
 
 abbrev sphereW : CompactCarrier.{0} :=
@@ -47,21 +49,8 @@ def sphereHeight (x : sphereW.Carrier) : ℝ :=
 theorem inner_stereographic_symm (y : EuclideanSpace ℝ (Fin 3)) :
     ⟪((stereographic' 3 cycleBallPole).symm y : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ =
       (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
-  rw [stereographic'_symm_apply]
-  set U : (ℝ ∙ spherePole)ᗮ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) :=
-    (OrthonormalBasis.fromOrthogonalSpanSingleton 3
-      (ne_zero_of_mem_unit_sphere cycleBallPole)).repr
-  have hperp : ⟪((U.symm y : (ℝ ∙ spherePole)ᗮ) : EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ = 0 :=
-    Submodule.inner_left_of_mem_orthogonal (Submodule.mem_span_singleton_self _) (U.symm y).2
-  have hnorm : ‖((U.symm y : (ℝ ∙ spherePole)ᗮ) : EuclideanSpace ℝ (Fin 4))‖ = ‖y‖ := by
-    rw [Submodule.norm_coe, LinearIsometryEquiv.norm_map]
-  have hpp : ⟪spherePole, spherePole⟫_ℝ = 1 := by
-    rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere cycleBallPole]
-    norm_num
-  simp only [hnorm, inner_add_left, inner_smul_left, hperp, hpp, RCLike.conj_to_real]
-  have hpos : (0 : ℝ) < ‖y‖ ^ 2 + 4 := by positivity
-  field_simp
-  ring
+  simpa [spherePole] using
+    DifferentialGeometry.Geometry.Sphere.inner_stereographic_symm (n := 3) cycleBallPole y
 
 theorem sphereHeight_ambient_false (y : EuclideanSpace ℝ (Fin 3)) :
     sphereHeight (cycleBallAmbient false y) = (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
@@ -96,45 +85,21 @@ theorem exists_ambient_true {x : sphereW.Carrier} (hx : spherePoint x ≠ -cycle
   rw [(stereographic' 3 cycleBallPole).left_inv (by simpa using hx'), neg_neg]
 
 theorem sphereHeight_le_one (x : sphereW.Carrier) : |sphereHeight x| ≤ 1 := by
-  unfold sphereHeight
-  have h := abs_real_inner_le_norm (spherePoint x : EuclideanSpace ℝ (Fin 4)) spherePole
-  rwa [norm_eq_of_mem_sphere (spherePoint x), norm_eq_of_mem_sphere cycleBallPole, one_mul] at h
+  simpa [sphereHeight, spherePole] using
+    DifferentialGeometry.Geometry.Sphere.abs_height_le_one spherePole
+      (by simp [spherePole]) (spherePoint x)
 
 theorem sphereHeight_eq_one_iff {x : sphereW.Carrier} :
     sphereHeight x = 1 ↔ spherePoint x = cycleBallPole := by
-  constructor
-  · intro h
-    apply Subtype.ext
-    have h1 := inner_eq_norm_mul_iff_real.1 (show ⟪(spherePoint x : EuclideanSpace ℝ (Fin 4)),
-        spherePole⟫_ℝ = ‖(spherePoint x : EuclideanSpace ℝ (Fin 4))‖ * ‖spherePole‖ by
-      rw [norm_eq_of_mem_sphere (spherePoint x), norm_eq_of_mem_sphere cycleBallPole, one_mul]
-      exact h)
-    rw [norm_eq_of_mem_sphere (spherePoint x), norm_eq_of_mem_sphere cycleBallPole, one_smul,
-      one_smul] at h1
-    exact h1
-  · intro h
-    unfold sphereHeight
-    rw [h, real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere cycleBallPole]
-    norm_num
+  have h := DifferentialGeometry.Geometry.Sphere.height_eq_one_iff spherePole
+    (by simp [spherePole]) (spherePoint x)
+  simpa [sphereHeight, spherePole, Subtype.ext_iff] using h
 
 theorem sphereHeight_eq_neg_one_iff {x : sphereW.Carrier} :
     sphereHeight x = -1 ↔ spherePoint x = -cycleBallPole := by
-  constructor
-  · intro h
-    have hneg : sphereHeight (ULift.up (-spherePoint x)) = 1 := by
-      change ⟪((-spherePoint x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
-        EuclideanSpace ℝ (Fin 4)), spherePole⟫_ℝ = 1
-      rw [coe_neg_sphere, inner_neg_left]
-      unfold sphereHeight at h
-      linarith
-    have := (sphereHeight_eq_one_iff (x := ULift.up (-spherePoint x))).1 hneg
-    change -spherePoint x = cycleBallPole at this
-    rw [← this, neg_neg]
-  · intro h
-    unfold sphereHeight
-    rw [h, coe_neg_sphere, inner_neg_left, real_inner_self_eq_norm_sq,
-      norm_eq_of_mem_sphere cycleBallPole]
-    norm_num
+  have h := DifferentialGeometry.Geometry.Sphere.height_eq_neg_one_iff spherePole
+    (by simp [spherePole]) (spherePoint x)
+  simpa [sphereHeight, spherePole, Subtype.ext_iff] using h
 
 abbrev sphereLift : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereW.Carrier :=
   standardThreeSphereLiftDiffeomorph.{0}
@@ -156,57 +121,59 @@ theorem contMDiff_sphereHeight₀ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ sphere
 
 theorem contMDiff_sphereHeight : ContMDiff sphereW.model 𝓘(ℝ, ℝ) ∞ sphereHeight := by
   rw [sphereHeight_eq_comp]
-  exact contMDiff_sphereHeight₀.comp sphereLift.symm.contMDiff
+  exact (DifferentialGeometry.Geometry.Sphere.contMDiff_height (n := 3) spherePole).comp
+    sphereLift.symm.contMDiff
+
+private theorem mfderiv_ne_zero_iff_mvfderiv_ne_zero {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] {I : ModelWithCorners ℝ E H} {f : M → ℝ} {x : M} :
+    mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 ↔ mvfderiv I f x ≠ 0 := by
+  have hmvf : mvfderiv I f x =
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x)).toContinuousLinearMap.comp
+        (mfderiv I 𝓘(ℝ, ℝ) f x) := rfl
+  constructor
+  · intro hmf hmv
+    apply hmf
+    ext v
+    apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x)).injective
+    have h := congrArg (fun L => L v) hmv
+    rw [hmvf, ContinuousLinearMap.comp_apply, zero_apply] at h
+    exact h
+  · intro hmv hmf
+    apply hmv
+    rw [hmvf, hmf]
+    exact ContinuousLinearMap.comp_zero _
 
 theorem mfderiv_sphereHeight_ne_zero {x : sphereW.Carrier} (hx : |sphereHeight x| < 1) :
     mfderiv sphereW.model 𝓘(ℝ, ℝ) sphereHeight x ≠ 0 := by
   set q : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := sphereLift.symm x with hq
-  have hcomp : mfderiv sphereW.model 𝓘(ℝ, ℝ) sphereHeight x =
-      (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) sphereHeight₀ q).comp
+  have hxq : |sphereHeight₀ q| < 1 := by
+    have hx' : |(sphereHeight₀ ∘ sphereLift.symm) x| < 1 := by
+      simpa [sphereHeight_eq_comp] using hx
+    simpa [Function.comp_def, hq] using hx' 
+  have hd : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) sphereHeight₀ q ≠ 0 :=
+    (DifferentialGeometry.Geometry.Sphere.mfderiv_height_ne_zero (n := 3)
+      spherePole (by simp [spherePole]) q).2 hxq
+  have hcomp : mvfderiv sphereW.model sphereHeight x =
+      (mvfderiv (𝓡 3) sphereHeight₀ q).comp
         (mfderiv sphereW.model (𝓡 3) sphereLift.symm x) := by
     rw [sphereHeight_eq_comp]
-    exact mfderiv_comp x (contMDiff_sphereHeight₀.mdifferentiableAt (by simp))
+    exact mvfderiv_comp x (contMDiff_sphereHeight₀.mdifferentiableAt (by simp))
       (sphereLift.symm.contMDiff.mdifferentiableAt (by simp))
-  have hg : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) sphereHeight₀ q =
-      (innerSL ℝ spherePole).comp
-        (mfderiv (𝓡 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4))
-          ((↑) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → EuclideanSpace ℝ (Fin 4)) q) := by
-    have hcoe := (contMDiff_coe_sphere (n := 3) (m := ∞) q).mdifferentiableAt
-      (by simp) |>.hasMFDerivAt
-    have hlin : HasMFDerivAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) 𝓘(ℝ, ℝ) (innerSL ℝ spherePole)
-        (q : EuclideanSpace ℝ (Fin 4)) (innerSL ℝ spherePole) :=
-      (innerSL ℝ spherePole).hasFDerivAt.hasMFDerivAt
-    rw [sphereHeight₀_eq]
-    exact (hlin.comp q hcoe).mfderiv
-  have hsx : sphereHeight₀ q = sphereHeight x := rfl
-  set s := sphereHeight₀ q with hs
-  set u : EuclideanSpace ℝ (Fin 4) := spherePole - s • (q : EuclideanSpace ℝ (Fin 4)) with hu_def
-  have hu : u ∈ (ℝ ∙ (q : EuclideanSpace ℝ (Fin 4)))ᗮ := by
-    rw [Submodule.mem_orthogonal_singleton_iff_inner_right, hu_def, inner_sub_right,
-      inner_smul_right, real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere q, hs, sphereHeight₀]
-    ring
-  rw [← range_mvfderiv_subtypeVal (n := 3) q] at hu
-  obtain ⟨w, hw⟩ := LinearMap.mem_range.1 hu
-  rw [ContinuousLinearMap.coe_coe] at hw
-  change mfderiv (𝓡 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4))
-    ((↑) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → EuclideanSpace ℝ (Fin 4)) q w = u at hw
-  obtain ⟨v, hv⟩ := (sphereLift.symm.mfderivToContinuousLinearEquiv (by simp) x).surjective w
-  change mfderiv sphereW.model (𝓡 3) sphereLift.symm x v = w at hv
-  intro h0
-  have hval : mfderiv sphereW.model 𝓘(ℝ, ℝ) sphereHeight x v = 0 := by
-    rw [h0]
-    rfl
-  rw [hcomp, hg] at hval
-  change (innerSL ℝ spherePole) (mfderiv (𝓡 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4))
-    ((↑) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → EuclideanSpace ℝ (Fin 4)) q
-      (mfderiv sphereW.model (𝓡 3) sphereLift.symm x v)) = 0 at hval
-  rw [hv, hw, innerSL_apply_apply, hu_def, inner_sub_right, inner_smul_right,
-    real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere cycleBallPole, real_inner_comm] at hval
-  change 1 ^ 2 - s * s = 0 at hval
-  have : s ^ 2 < 1 := by
-    rw [hsx]
-    nlinarith [abs_lt.1 hx]
-  nlinarith
+  intro hzero
+  have hzero_mv : mvfderiv sphereW.model sphereHeight x = 0 := by
+    by_contra hne
+    exact ((mfderiv_ne_zero_iff_mvfderiv_ne_zero).2 hne) hzero
+  have hqmv : mvfderiv (𝓡 3) sphereHeight₀ q = 0 := by
+    ext v
+    obtain ⟨w, hw⟩ := (sphereLift.symm.mfderivToContinuousLinearEquiv (by simp) x).surjective v
+    change mfderiv sphereW.model (𝓡 3) sphereLift.symm x w = v at hw
+    have h := congrArg (fun L => L w) hzero_mv
+    rw [hcomp, ContinuousLinearMap.comp_apply, hw] at h
+    exact h
+  apply hd
+  by_contra hne
+  exact ((mfderiv_ne_zero_iff_mvfderiv_ne_zero).1 hne) hqmv
 
 theorem ambient_source_ball (r : ℝ) :
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) r ⊆ (cycleBallAmbient false).source := by
@@ -250,18 +217,12 @@ theorem closedCell_isBoundaryPoint_iff {x : ClosedCell 3} :
   rfl
 
 theorem stereoHeight_le_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    (t - 4) / (t + 4) ≤ c ↔ t ≤ 4 * (1 + c) / (1 - c) := by
-  have hpos : (0 : ℝ) < t + 4 := by linarith
-  have h1c : (0 : ℝ) < 1 - c := by linarith
-  rw [div_le_iff₀ hpos, le_div_iff₀ h1c]
-  constructor <;> intro h <;> nlinarith
+    (t - 4) / (t + 4) ≤ c ↔ t ≤ 4 * (1 + c) / (1 - c) :=
+  DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) ht hc
 
 theorem stereoHeight_eq_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    (t - 4) / (t + 4) = c ↔ t = 4 * (1 + c) / (1 - c) := by
-  have hpos : (0 : ℝ) < t + 4 := by linarith
-  have h1c : (0 : ℝ) < 1 - c := by linarith
-  rw [div_eq_iff hpos.ne', eq_div_iff h1c.ne']
-  constructor <;> intro h <;> nlinarith
+    (t - 4) / (t + 4) = c ↔ t = 4 * (1 + c) / (1 - c) :=
+  DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (by norm_num) ht hc
 
 theorem sphereHeight_pole : sphereHeight (ULift.up cycleBallPole) = 1 :=
   sphereHeight_eq_one_iff.2 rfl
@@ -512,4 +473,4 @@ def sphereCuspCores : CuspCores sphereW (BoundaryTori.empty sphereW) where
   externalModelFace_eq b := b.elim0
   modelFace_cases b := b.elim0
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -39,7 +39,7 @@ theorem exists_distance_chart_in_open_set
   have hβm : β ≤ 1 / (200 * ((m : ℝ) + 1)) := by
     simpa only [β, Nat.cast_succ] using
       pairedChartQuality_le_rank_bound n (Nat.succ_pos m) (Nat.succ_le_succ hmn)
-  have hp' : PairedComparisonPacket (δ / 2) {q} a b := by
+  have hp' : PairedAngleComparison (δ / 2) {q} a b := by
     simpa only [δ, mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℝ) ≠ 0)] using hp
   have hsmall : δ / 2 < Real.pi / 2 := by
     have hden : 0 < 200 * ((m : ℝ) + 1) := by positivity

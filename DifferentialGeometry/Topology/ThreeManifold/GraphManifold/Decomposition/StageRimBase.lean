@@ -11,14 +11,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-theorem edgeBundle74_rim_eq_JN74 (F : EdgeCutFacts74 A D)
+theorem edgeBundle74_rim_eq (F : EdgeCutFacts74 A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
@@ -48,7 +48,7 @@ theorem edgeBundle74_rim_eq_JN74 (F : EdgeCutFacts74 A D)
     rw [hH ⟨ψ y, hpy⟩, ψ.symm_apply_apply]
     exact h2
 
-theorem circleBundle74_fibre_eq_JN74 (G : CircleCutFacts74 A D)
+theorem circleBundle74_fibre_eq (G : CircleCutFacts74 A D)
     (hproj : ∀ x : A.circle.parent, ιc (A.circle.proj x) = q0 (ψ.symm x))
     (hinj : Function.Injective ιc)
     (hpar : ∀ y, q0 y ∈ range ιc → ψ y ∈ A.circle.parent) (b : D.circleBaseOpen) :
@@ -70,7 +70,7 @@ theorem circleBundle74_fibre_eq_JN74 (G : CircleCutFacts74 A D)
       A.circle.mem_restrictParent_of hpy (by rw [hproj']; exact b.2)
     exact ⟨⟨ψ y, hsrc⟩, Subtype.ext hproj', rfl⟩
 
-theorem exists_rimBase_JN74 (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
+theorem exists_rimBase (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     (hprojE : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinjE : Function.Injective ιe)
     (hparE : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
@@ -101,8 +101,8 @@ theorem exists_rimBase_JN74 (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     have hdef : (if h : c.1 ∈ D.C₂ then Classical.choose (hrim c h) else b₀) =
         Classical.choose (hrim c hc') := by
       simp only [hc', ↓reduceDIte]
-    have h1 := edgeBundle74_rim_eq_JN74 D ψ q1 ιe H F hprojE hinjE hparE hH c
-    have h2 := circleBundle74_fibre_eq_JN74 D ψ q0 ιc G hprojC hinjC hparC
+    have h1 := edgeBundle74_rim_eq D ψ q1 ιe H F hprojE hinjE hparE hH c
+    have h2 := circleBundle74_fibre_eq D ψ q0 ιc G hprojC hinjC hparC
       (Classical.choose (hrim c hc'))
     have h3 : {y | q1 y = ιe c.1 ∧ H y = A.edge.level} =
         q0 ⁻¹' {ιc (Classical.choose (hrim c hc')).1} := Classical.choose_spec (hrim c hc')
@@ -111,4 +111,4 @@ theorem exists_rimBase_JN74 (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     refine h2.symm.trans ?_
     exact congrArg (circleBundle74 A D G).fibre hdef.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -22,35 +22,35 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
-  {H : Finset Ea → Set M₂} {fbl fblBd : Section34SimplexIndex 𝒦 3 → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 open Classical in
 theorem exists_section34_vertex_disk_avoiding_all_split_disks
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34VertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hJE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e))
-    (hfill : ∀ t : Section34SimplexIndex 𝒦 3, Section34Incident w.1 t.1 →
+    (hJE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e))
+    (hfill : ∀ t : SimplexIndex 𝒦 3, Incident w.1 t.1 →
       Disjoint J (fblBd t) →
-      (∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+      (∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
         Disjoint J (section34SplitDiskImage srcBd f₁ e)) →
       ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
-        ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+        ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
           Disjoint D (section34SplitDiskImage src f₁ e)) :
     ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
-      ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint D (section34SplitDiskImage src f₁ e) := by
+      ∀ e : EdgeIndex 𝒦 𝒦', Disjoint D (section34SplitDiskImage src f₁ e) := by
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   have hJS : J ⊆ section34VertexBallImage srcBd f₁ w := by
     rw [hV.boundary_eq_frontier]
     exact fun x hx => ⟨subset_closure (hJV hx), fun hi =>
       (hJN hx).2 (interior_mono (subset_iUnion _ w) hi)⟩
-  have hws : Section34Incident w.1 s.1 := by
+  have hws : Incident w.1 s.1 := by
     by_contra hnot
     obtain ⟨x, hx⟩ := hJ.isConnected.nonempty
     exact notMem_empty x (hinv.2.2.1 s w hnot ▸
@@ -70,29 +70,29 @@ theorem exists_section34_vertex_disk_avoiding_all_split_disks
 
 open Classical in
 theorem exists_section34_compression_of_vertex_trace_circle
-    (hinv : Section34FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
       (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hfamily : ∀ t : Section34SimplexIndex 𝒦 3,
+    (hfamily : ∀ t : SimplexIndex 𝒦 3,
       ∃ (ι : Type) (_ : Finite ι) (F : ι → Set M₂),
         (∀ i, IsPolyhedralSphere (n := 3) 1 (F i)) ∧
         (Pairwise fun i j => Disjoint (F i) (F j)) ∧
         fblBd t ∩ frontier (⋃ v, section34VertexBallImage src f₁ v) = ⋃ i, F i)
-    (s : Section34SimplexIndex 𝒦 3) (w : Section34VertexIndex 𝒦 𝒦')
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J) (hJP : J ⊆ fblBd s)
     (hJV : J ⊆ section34VertexBallImage src f₁ w)
     (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hJE : ∀ e : Section34EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e))
-    (hfill : ∀ t : Section34SimplexIndex 𝒦 3, Section34Incident w.1 t.1 →
+    (hJE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint J (section34SplitDiskImage src f₁ e))
+    (hfill : ∀ t : SimplexIndex 𝒦 3, Incident w.1 t.1 →
       Disjoint J (fblBd t) →
-      (∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+      (∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
         Disjoint J (section34SplitDiskImage srcBd f₁ e)) →
       ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
-        ∀ e : Section34EdgeIndex 𝒦 𝒦', Section34Incident e.1 t.1 →
+        ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
           Disjoint D (section34SplitDiskImage src f₁ e)) :
-    ∃ t : Section34SimplexIndex 𝒦 3,
-      Section34Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
+    ∃ t : SimplexIndex 𝒦 3,
+      Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
         (section34SplitDiskImage src f₁) fbl fblBd t := by
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   let T := frontier (⋃ v, section34VertexBallImage src f₁ v)
@@ -104,12 +104,12 @@ theorem exists_section34_compression_of_vertex_trace_circle
     exact hcut.frontier_eventually_eq_vertexBallBoundary hf₁ w
       (hV.boundary_subset (hD₀S hx)) fun e hxe => disjoint_left.mp (hD₀E e) hx hxe
   have hD₀T : D₀ ⊆ T := fun x hx => (hlocal x hx).self_of_nhds.mpr (hD₀S hx)
-  have hws : Section34Incident w.1 s.1 := by
+  have hws : Incident w.1 s.1 := by
     by_contra hnot
     obtain ⟨x, hx⟩ := hJ.isConnected.nonempty
     exact notMem_empty x (hinv.2.2.1 s w hnot ▸
       ⟨(hinv.1 s).boundary_subset (hJP hx), hJV hx⟩)
-  let A := {t : Section34SimplexIndex 𝒦 3 // Section34Incident w.1 t.1}
+  let A := {t : SimplexIndex 𝒦 3 // Incident w.1 t.1}
   let _ : Finite A := (finite_setOf_section34Faces_incident_vertex hcut.2.1 w 3).to_subtype
   choose I hI F hF hdis htrace using fun t : A => hfamily t
   let _ : ∀ t : A, Finite (I t) := hI
@@ -157,9 +157,9 @@ theorem exists_section34_compression_of_vertex_trace_circle
       · exact hji ▸ hxj
       · exact (disjoint_left.mp (hclean ⟨i.1, j⟩ hji) hxD hxj).elim
     · exact fun x hx => ⟨hD.boundary_subset hx, hGP i hx⟩
-  have hball : ∀ t : Section34SimplexIndex 𝒦 3, t ≠ i.1.1 → Disjoint D (fbl t) := by
+  have hball : ∀ t : SimplexIndex 𝒦 3, t ≠ i.1.1 → Disjoint D (fbl t) := by
     intro t hti
-    by_cases hwt : Section34Incident w.1 t.1
+    by_cases hwt : Incident w.1 t.1
     · have hbd : Disjoint D (fblBd t) := by
         apply disjoint_left.mpr
         intro x hxD hxP

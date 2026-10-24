@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem morrey_disk_closed_extension_lipschitz_ADP
+theorem morrey_disk_closed_extension_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) :
     ∃ U : ℂ → M, SmoothDiskExtension (E := E) u U ∧ ∃ L : ℝ≥0, ∀ z w : closedDisk,
@@ -26,7 +26,7 @@ theorem morrey_disk_closed_extension_lipschitz_ADP
   exact ⟨U, hU, hU.lipschitz g⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem injective_mfderiv_of_conformal_coefficient_ne_zero_ADP
+theorem injective_mfderiv_of_conformal_coefficient_ne_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {U : ℂ → M} {z : ℂ}
     (hc : DiskMapConformalAt g U z) (hne : diskMapConformalCoefficient g U z ≠ 0) :
     Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) := by
@@ -43,7 +43,7 @@ theorem injective_mfderiv_of_conformal_coefficient_ne_zero_ADP
   exact sub_eq_zero.mp (inner_self_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left hne))
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderiv_ne_zero_of_boundary_phase_ADP {Γ : freeLoop M}
+theorem mfderiv_ne_zero_of_boundary_phase {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {U : ℂ → M} {φ : ℝ → ℝ} {θ : ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hUd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ))
     (hangle : U ∘ circleMap 0 1 = (fun t : ℝ => Γ (t : loopCircle)) ∘ φ)
@@ -75,7 +75,7 @@ theorem mfderiv_ne_zero_of_boundary_phase_ADP {Γ : freeLoop M}
   rw [hzp] at hfin
   exact smul_ne_zero hφ' (hΓ.immersed (φ θ)) hfin.symm
 
-theorem morrey_disk_regular_boundary_arc_ADP
+theorem morrey_disk_regular_boundary_arc
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U) :
@@ -122,7 +122,7 @@ theorem morrey_disk_regular_boundary_arc_ADP
   have hUd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (circleMap 0 1 θ) :=
     (hUs.contMDiffAt (hN.mem_nhds (hDN (sphere_subset_closedBall hz)))).mdifferentiableAt
       (by simp)
-  have hne := mfderiv_ne_zero_of_boundary_phase_ADP hΓ hφ hUd hangle hφ'
+  have hne := mfderiv_ne_zero_of_boundary_phase hΓ hφ hUd hangle hφ'
   have hconf := hu.conformal_of_extension_closedBall hU
   have hcoef : diskMapConformalCoefficient g U (circleMap 0 1 θ) ≠ 0 := fun h =>
     hne ((hconf _ (sphere_subset_closedBall hz)).coefficient_eq_zero_iff.mp h)
@@ -131,10 +131,10 @@ theorem morrey_disk_regular_boundary_arc_ADP
       (hN.mem_nhds (hDN (sphere_subset_closedBall hz)))
   obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp (hcont.eventually_ne hcoef)
   refine ⟨circleMap 0 1 θ, δ, mem_sphere_zero_iff_norm.mp hz, hδ, fun z hzz => ?_⟩
-  exact injective_mfderiv_of_conformal_coefficient_ne_zero_ADP (hconf z hzz.2)
+  exact injective_mfderiv_of_conformal_coefficient_ne_zero (hconf z hzz.2)
     (hball (mem_ball.mp hzz.1))
 
-theorem morrey_disk_closed_extension_regular_arc_ADP
+theorem morrey_disk_closed_extension_regular_arc
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) :
     ∃ U : ℂ → M, SmoothDiskExtension (E := E) u U ∧
@@ -143,7 +143,7 @@ theorem morrey_disk_closed_extension_regular_arc_ADP
       ∃ (z₀ : ℂ) (δ : ℝ), ‖z₀‖ = 1 ∧ 0 < δ ∧
         ∀ z ∈ Metric.ball z₀ δ ∩ Metric.closedBall 0 1,
           Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) := by
-  obtain ⟨U, hU, hL⟩ := morrey_disk_closed_extension_lipschitz_ADP g hΓ hu
-  exact ⟨U, hU, hL, morrey_disk_regular_boundary_arc_ADP hΓ hu hU⟩
+  obtain ⟨U, hU, hL⟩ := morrey_disk_closed_extension_lipschitz g hΓ hu
+  exact ⟨U, hU, hL, morrey_disk_regular_boundary_arc hΓ hu hU⟩
 
 end DifferentialGeometry.Geometry

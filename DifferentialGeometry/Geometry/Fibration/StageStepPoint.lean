@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
 omit [FiniteDimensional ℝ H] in
-theorem adjustmentMap_eventuallyEq_id_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_eventuallyEq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
     adjustmentMap Q P ψ =ᶠ[𝓝 y] id := by
   have h0 : ψ =ᶠ[𝓝 y] 0 := notMem_tsupport_iff_eventuallyEq.mp hy
@@ -22,7 +22,7 @@ theorem adjustmentMap_eventuallyEq_id_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogona
 
 variable {X : Type*}
 
-theorem stage_step_local_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+theorem stage_step_local (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) (plane : H → Submodule ℝ H)
     (Pst : H → H) (ψ : H → ℝ) {Ξ sg E : ℝ}
     (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10)
@@ -53,7 +53,7 @@ theorem stage_step_local_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] 
     have hsel0 : 0 < ρ (sel (Q.starProjection (F p))) := by linarith
     nlinarith
   refine ⟨hxS, hball, ?_⟩
-  have h := norm_sub_self_le_of_affine_GAF3 (plane (Q.starProjection (F p)))
+  have h := norm_sub_self_le_of_affine (plane (Q.starProjection (F p)))
     (hPst _ hxS _ hball)
   have h3 : Ξ * (sg * ρ (sel (Q.starProjection (F p)))) ≤ Ξ * (sg * (5 / 3 * ρ p)) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hr2 hsg.le) hΞ
@@ -63,7 +63,7 @@ theorem stage_step_local_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] 
     _ ≤ Ξ * (sg * (5 / 3 * ρ p)) + E * ρ p := add_le_add h3 hzx
     _ ≤ (5 / 3 * Ξ * sg + (1 + Ξ) * E) * ρ p := by nlinarith
 
-theorem stage_step_value_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+theorem stage_step_value_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) (plane : H → Submodule ℝ H) (Pst : H → H) (ψ : H → ℝ)
     (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) {Ξ sg E : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E)
     (hE : E ≤ 3 * sg / 10)
@@ -76,9 +76,9 @@ theorem stage_step_value_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
     (hprior : ‖f p - F p‖ ≤ E * ρ p) :
     ‖adjustmentMap Q Pst ψ (f p) - F p‖ ≤ (E + (5 / 3 * Ξ * sg + (1 + Ξ) * E)) * ρ p := by
   by_cases hp : f p ∈ tsupport ψ
-  · have hv := (stage_step_local_GAF5 Q S sel ρ plane Pst ψ hΞ hsg hE0 hE hPst F f hρp hloc
+  · have hv := (stage_step_local Q S sel ρ plane Pst ψ hΞ hsg hE0 hE hPst F f hρp hloc
       hratio hprior hp).2.2
-    exact adjustmentMap_step_value_GAF3 Q (P := Pst) (hψI _) hv hprior
+    exact adjustmentMap_step_value Q (P := Pst) (hψI _) hv hprior
   · have h0 : ψ (f p) = 0 := image_eq_zero_of_notMem_tsupport hp
     rw [adjustmentMap_apply, h0, zero_smul, add_zero]
     have ha : 0 ≤ (5 / 3 * Ξ * sg + (1 + Ξ) * E) * ρ p := by positivity
@@ -89,7 +89,7 @@ theorem stage_step_value_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-theorem stage_step_deriv_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+theorem stage_step_deriv_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → M) (ρ : M → ℝ) (plane : H → Submodule ℝ H) (Pst : H → H) (ψ : H → ℝ)
     (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) {Ξ sg E b L H₀ ν : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg)
     (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10) (hb : 0 ≤ b) (hL : 0 ≤ L) (hH₀ : 0 ≤ H₀) (hν : 0 ≤ ν)
@@ -113,25 +113,25 @@ theorem stage_step_deriv_point_GAF5 (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
       ∀ w, ‖mvfderiv I (adjustmentMap Q Pst ψ ∘ f) p w - mvfderiv I F p w‖ ≤
         ((5 / 3 * Ξ * sg + (1 + Ξ) * E) * b * (L + H₀) + Ξ * (L + H₀) + ν + 2 * H₀) * Nw w := by
   by_cases hp : f p ∈ tsupport ψ
-  · have hst := stage_step_local_GAF5 Q S sel ρ plane Pst ψ hΞ hsg hE0 hE hPst F f hρp hloc
+  · have hst := stage_step_local Q S sel ρ plane Pst ψ hΞ hsg hE0 hE hPst F f hρp hloc
       hratio hprior hp
     have hPdz := hPd _ hst.1 _ hst.2.1
     have hψdd := hψd hp
     have hΨ : DifferentiableAt ℝ (adjustmentMap Q Pst ψ) (f p) :=
-      (hasFDerivAt_adjustmentMap_GAF3 Q hPdz.1 hψdd.1).differentiableAt
+      (hasFDerivAt_adjustmentMap Q hPdz.1 hψdd.1).differentiableAt
     refine ⟨hΨ, fun w => ?_⟩
-    rw [mvfderiv_comp_apply_of_differentiableAt_GAF3 hf hΨ w]
-    exact adjustmentMap_step_deriv_GAF3 Q (T := E') hPdz.1 hψdd.1
+    rw [mvfderiv_comp_apply_of_differentiableAt hf hΨ w]
+    exact adjustmentMap_step_deriv Q (T := E') hPdz.1 hψdd.1
       (plane (Q.starProjection (F p))).starProjection (mvfderiv I f p) (mvfderiv I F p) w hb hΞ
       hL hH₀ hρp (hN w) (hψI _) (norm_id_sub_starProjection_le_GAF3 _) hst.2.2 hψdd.2 hPdz.2
       (hfirst w) (hnormal hst.1 w) (hpriorD w)
-  · have hev := adjustmentMap_eventuallyEq_id_GAF5 Q Pst hp
+  · have hev := adjustmentMap_eventuallyEq_id Q Pst hp
     have hΨ : DifferentiableAt ℝ (adjustmentMap Q Pst ψ) (f p) :=
       differentiableAt_id.congr_of_eventuallyEq hev
     have hD : fderiv ℝ (adjustmentMap Q Pst ψ) (f p) = ContinuousLinearMap.id ℝ H := by
       rw [hev.fderiv_eq, fderiv_id]
     refine ⟨hΨ, fun w => ?_⟩
-    rw [mvfderiv_comp_apply_of_differentiableAt_GAF3 hf hΨ w, hD, ContinuousLinearMap.id_apply]
+    rw [mvfderiv_comp_apply_of_differentiableAt hf hΨ w, hD, ContinuousLinearMap.id_apply]
     have h1 : 0 ≤ (5 / 3 * Ξ * sg + (1 + Ξ) * E) * b * (L + H₀) := by positivity
     have h2 : 0 ≤ Ξ * (L + H₀) := by positivity
     have h3 : H₀ ≤ (5 / 3 * Ξ * sg + (1 + Ξ) * E) * b * (L + H₀) + Ξ * (L + H₀) + ν + 2 * H₀ := by

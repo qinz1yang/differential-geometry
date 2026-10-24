@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ theorem trace_point_eq_of_endpoint_eq_S115 {H : ObservedHistory.{u}} {first last
   subst h
   exact BackwardPointTrace.point_unique A B j hf hl
 
-theorem backwardSurvivorMap_eq_range_S115 (K : ObservedHistory.{u})
+theorem backwardSurvivorMap_eq_range (K : ObservedHistory.{u})
     {f₁ l₁ f₂ l₂ : Fin (K.eventCount + 1)} (o₁ : f₁ ≤ l₁) (o₂ : f₂ ≤ l₂)
     (y₁ : K.backwardSurvivorDomain f₁ l₁ o₁) (y₂ : K.backwardSurvivorDomain f₂ l₂ o₂)
     (c : Fin (K.eventCount + 1)) (hc₁ : f₁ ≤ c) (hc₁' : c ≤ l₁) (hc₂ : f₂ ≤ c) (hc₂' : c ≤ l₂)
@@ -38,7 +39,7 @@ theorem backwardSurvivorMap_eq_range_S115 (K : ObservedHistory.{u})
     let T₂ := A₂.restrictFirst hc₂ hc₂'
     exact T₁.point_eq_of_point_first_eq T₂ hc j hcj hj₁' hj₂'
 
-theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem flowline_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (s : ℝ) (hs0 : 0 < s)
     (h₁ : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -91,7 +92,7 @@ theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (w r hrW) := by
     intro w hw
     obtain ⟨n, first, last, ordered, a, b, has, hsb, hb, stages, y, hy⟩ := hw
-    obtain ⟨a', b', ha', hb', n₀, hn₀, hN⟩ := lift_uniform_S55 F
+    obtain ⟨a', b', ha', hb', n₀, hn₀, hN⟩ := lift_uniform F
       ({0} : Set (EuclideanSpace ℝ (Fin 3))) W (fun r => (postStage F.observation r).Carrier)
       (fun r hrW _ => w r hrW) s
       ⟨n, first, last, ordered, a, b, has, hsb, hb, stages, fun _ => y,
@@ -128,7 +129,7 @@ theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (st₂ R₁ (hI2 r₁ ha1 hb1)).2 y₂ := by
     apply eq_of_heq
     refine e1.trans (HEq.trans (heq_of_eq hw) e2.symm)
-  have hj := backwardSurvivorMap_eq_range_S115 (F.tower.history (max n₁ n₂)).toHistory o₁ o₂ y₁ y₂
+  have hj := backwardSurvivorMap_eq_range (F.tower.history (max n₁ n₂)).toHistory o₁ o₂ y₁ y₂
     _ (st₁ R₁ (hI1 r₁ ha1 hb1)).1 (st₁ R₁ (hI1 r₁ ha1 hb1)).2 (st₂ R₁ (hI2 r₁ ha1 hb1)).1
     (st₂ R₁ (hI2 r₁ ha1 hb1)).2 hc
     ((F.tower.history (max n₁ n₂)).toHistory.activeStage R₂) (st₁ R₂ (hI1 r₂ ha2 hb2)).1
@@ -136,7 +137,7 @@ theorem flowline_window_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
   apply eq_of_heq
   exact (hy₁ R₂ (hI1 r₂ ha2 hb2) h2).symm.trans (HEq.trans (heq_of_eq hj) (hy₂ R₂ (hI2 r₂ ha2 hb2) h2))
 
-theorem flowline_unique_Icc_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem flowline_unique_Icc {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (r₀ t₀ : ℝ) (hr₀ : 0 < r₀)
     (hrt : r₀ ≤ t₀) (hW : Icc r₀ t₀ ⊆ W)
@@ -167,7 +168,7 @@ theorem flowline_unique_Icc_S115 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hwin : ∀ s : Icc r₀ t₀, ∃ (a b : ℝ) (_ : a < s.1) (_ : s.1 < b), ∀ (r₁ r₂ : ℝ) (h1 : r₁ ∈ W)
       (h2 : r₂ ∈ W), a < r₁ → r₁ < b → a < r₂ → r₂ < b → w₁ r₁ h1 = w₂ r₁ h1 →
       w₁ r₂ h2 = w₂ r₂ h2 := fun s =>
-    flowline_window_S115 F W w₁ w₂ s.1 (hr₀.trans_le s.2.1) (h₁ s.1 s.2) (h₂ s.1 s.2)
+    flowline_window F W w₁ w₂ s.1 (hr₀.trans_le s.2.1) (h₁ s.1 s.2) (h₂ s.1 s.2)
   choose a b ha hb hwin using hwin
   let A : Set (Icc r₀ t₀) := {s | w₁ s.1 (hW s.2) = w₂ s.1 (hW s.2)}
   have hnhds : ∀ s : Icc r₀ t₀, {s' : Icc r₀ t₀ | a s < s'.1 ∧ s'.1 < b s} ∈ nhds s := fun s => by

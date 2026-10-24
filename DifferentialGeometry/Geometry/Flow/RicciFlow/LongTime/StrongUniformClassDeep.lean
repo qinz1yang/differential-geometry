@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowAssemblyDeepC12X
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,11 +18,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem HwinYoungDeep_C12X.mono_C12X {Deep Deep' : RecordHyp_C12X.{u}}
+theorem HwinYoungDeep.mono {Deep Deep' : RecordHyp.{u}}
     (hD : ∀ (H : RetainedCoreHistory.{u}) (p : CutoffParameters)
       (records : ∀ i, GeometricCutoffRecord H.toHistory i p), Deep' H records → Deep H records)
-    {ε D₀ θ₀ Cu : ℝ} (h : HwinYoungDeep_C12X Deep ε D₀ θ₀ Cu) :
-    HwinYoungDeep_C12X Deep' ε D₀ θ₀ Cu := by
+    {ε D₀ θ₀ Cu : ℝ} (h : HwinYoungDeep Deep ε D₀ θ₀ Cu) :
+    HwinYoungDeep Deep' ε D₀ θ₀ Cu := by
   intro P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
   obtain ⟨Rw, mw, hRw, h⟩ := h P₀ g₀ Ctime Cgrad Dw θw τw hDw hθw
   refine ⟨Rw, mw, hRw, fun qcan hqcan => ?_⟩
@@ -30,21 +32,21 @@ theorem HwinYoungDeep_C12X.mono_C12X {Deep Deep' : RecordHyp_C12X.{u}}
   exact h p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec
     (hD H p records hdeep)
 
-theorem deepBackwardNecks_of_recordHypFar_C12X {θ : ℝ} (H : RetainedCoreHistory.{u})
+theorem deepBackwardNecks_of_recordHypFar {θ : ℝ} (H : RetainedCoreHistory.{u})
     (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
-    (h : RecordHypFar_C12X θ H records) : DeepBackwardNecks_C12X θ H records :=
+    (h : RecordHypFar θ H records) : DeepBackwardNecks θ H records :=
   h.1
 
-theorem HwinYoungDeep_C12X.toRecordHypFar_C12X {θ ε D₀ θ₀ Cu : ℝ}
-    (h : HwinYoungDeep_C12X (DeepBackwardNecks_C12X.{u} θ) ε D₀ θ₀ Cu) :
-    HwinYoungDeep_C12X (fun H _ records => RecordHypFar_C12X.{u} θ H records) ε D₀ θ₀ Cu :=
-  h.mono_C12X fun H p records hR => deepBackwardNecks_of_recordHypFar_C12X H p records hR
+theorem HwinYoungDeep.toRecordHypFar {θ ε D₀ θ₀ Cu : ℝ}
+    (h : HwinYoungDeep (DeepBackwardNecks.{u} θ) ε D₀ θ₀ Cu) :
+    HwinYoungDeep (fun H _ records => RecordHypFar.{u} θ H records) ε D₀ θ₀ Cu :=
+  h.mono fun H p records hR => deepBackwardNecks_of_recordHypFar H p records hR
 
-theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X.{u})
+theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
     (ε : ℝ) (hε : 0 < ε)
-    (hεS : ε ≤ εStrong_C12X.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
+    (hεS : ε ≤ εStrong.{u}) (D₀ θ₀ : ℝ) (hD₀ : 0 < D₀) (hθ₀ : θ₀ < 1) :
     ∃ Ccore : ℝ, 1 ≤ Ccore ∧ ∀ Cu : ℝ,
-    HwinYoungDeep_C12X Deep ε D₀ θ₀ Cu →
+    HwinYoungDeep Deep ε D₀ θ₀ Cu →
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
@@ -63,7 +65,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
       H.EventSlabsGradient Cgrad qcan (Fin.last H.eventCount) →
       H.EventSlabsSpatiallyCanonical ε C1s C2s qcan (Fin.last H.eventCount) →
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
-      H.EventSlabsStronglyCanonicalFull_C12X ε ε (max C1 (max Ccore Cu))
+      H.EventSlabsStronglyCanonicalFull ε ε (max C1 (max Ccore Cu))
         (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh (Fin.last H.eventCount) ∧
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -73,12 +75,12 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
         G.GradientBoundBefore Cgrad qcan s → G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀) →
-        H.StronglyCanonicalBeforeFull_C12X (Fin.last H.eventCount) G ε ε
+        H.StronglyCanonicalBeforeFull (Fin.last H.eventCount) G ε ε
           (max C1 (max Ccore Cu)) (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh s := by
   have hε' : ε < 1 / 11 := (hεS.trans_lt εStrong_C12X_lt).trans (by norm_num)
-  obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull_C12X.{u} ε hε hεS
+  obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull.{u} ε hε hεS
   obtain ⟨Cs₀, hCs₀, hcore⟩ :=
-    RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform_C12X.{u} hε hε'
+    RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'
       D₀ θ₀ hD₀ hθ₀
   refine ⟨max Cs₀ Cx, le_max_of_le_left hCs₀, fun Cu hwin => ?_⟩
   intro P₀ g₀ B hB C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
@@ -134,13 +136,13 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
       G.flow.base.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
-      H.StronglyCanonicalWhereFull_C12X k G ε ε Cx Cx qh
+      H.StronglyCanonicalWhereFull k G ε ε Cx Cx qh
         (fun y t => G.flow.scalar t y * (t - H.time k) < τmin ∧
           ¬ H.CapWindowPoint records k y t Dcap θcap) →
-      H.StronglyCanonicalBeforeFull_C12X k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
+      H.StronglyCanonicalBeforeFull k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
         (max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ))) qh s := by
     intro k s G hinit hcanG hderG hgradG hyoung
-    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore_C12X (H := H) k G
+    have h₁ := (RetainedCoreHistory.stronglyCanonicalWhereFull_of_canonicalBefore (H := H) k G
       le_rfl hε' hcanG).mono_constants (le_max_left C1 (max (max Cs₀ Cx) Cu))
       (le_max_left C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)))
     have h₂ := (h0H k s G hinit (fun j _ => hderq j) hderG hgradG ε).mono_constants
@@ -151,7 +153,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
       (max_le ((le_max_right (max Cs₀ Cx) Cu).trans hA2) hG2)
     have h₃ := hyoung.mono_constants ((le_max_right Cs₀ Cx).trans hA1)
       ((le_max_right Cs₀ Cx).trans ((le_max_left _ Cu).trans hA2))
-    have hwinW : H.StronglyCanonicalWhereFull_C12X k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
+    have hwinW : H.StronglyCanonicalWhereFull k G ε ε (max C1 (max (max Cs₀ Cx) Cu))
         (max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ))) qh
         (fun y t => G.flow.scalar t y * (t - H.time k) < τmin ∧
           H.CapWindowPoint records k y t Dcap θcap) := by
@@ -159,7 +161,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep_C12X (Deep : RecordHyp_C12X
       by_cases hc : H.CapWindowPoint records k y t D₀ θ₀
       · exact h₂ y t ht hR hc
       · exact h₂' y t ht hR ⟨hcw, hc, hyng⟩
-    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover_C12X h₁ hwinW h₃
+    refine RetainedCoreHistory.stronglyCanonicalBeforeFull_of_where_cover h₁ hwinW h₃
       fun y t => ?_
     rcases le_or_gt τmin (G.flow.scalar t y * (t - H.time k)) with hold | hyng
     · exact Or.inl hold

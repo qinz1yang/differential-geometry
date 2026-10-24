@@ -1276,7 +1276,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
       have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0) := by
         rw [← ModuleCat.mono_iff_injective]
         exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0).mono_g
-          ((isZero_singularHomology_EU integerCoefficients.{u} (0 + 1) (0 + 1) (by omega)).eq_of_src _ _)
+          ((isZero_singularHomology integerCoefficients.{u} (0 + 1) (0 + 1) (by omega)).eq_of_src _ _)
       apply hδinj
       have h1 : δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0
           (relativeHomologyMap integerCoefficients.{u} (euMap.{u} (Rf 0)) hr (0 + 1) y) =
@@ -1457,7 +1457,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
       have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1)) := by
         rw [← ModuleCat.mono_iff_injective]
         exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1)).mono_g
-          ((isZero_singularHomology_EU integerCoefficients.{u} (k + 1 + 1) (k + 1 + 1) (by omega)).eq_of_src _ _)
+          ((isZero_singularHomology integerCoefficients.{u} (k + 1 + 1) (k + 1 + 1) (by omega)).eq_of_src _ _)
       have hlst0 : lst ≠ 0 := by
         intro h
         have := congrArg Fin.val h

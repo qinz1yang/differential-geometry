@@ -145,23 +145,23 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η ψ : M₁ → ℝ} {H : Finset Ea → Set M₂}
-  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 theorem image_openStar_subset_section34CarrierSupport {a : Ea} {t : Finset Ea} (hat : a ∈ t) :
-    𝒦.map '' openStar 𝒦.complex a ⊆ Section34CarrierSupport 𝒦 t := by
+    𝒦.map '' openStar 𝒦.complex a ⊆ CarrierSupport 𝒦 t := by
   rintro _ ⟨z, ⟨hzK, hzA⟩, rfl⟩
   obtain ⟨τ, hτ, hzτ⟩ := exists_face_mem_openSimplex 𝒦.complex hzK
   have haτ : a ∈ τ := by
     by_contra haτ
     exact hzA (mem_iUnion₂.mpr ⟨τ, ⟨hτ, haτ⟩, openSimplex_subset_convexHull τ hzτ⟩)
-  simp only [Section34CarrierSupport, mem_iUnion₂]
+  simp only [CarrierSupport, mem_iUnion₂]
   exact ⟨a, hat, τ, ⟨hτ, haτ⟩, z, openSimplex_subset_convexHull τ hzτ, rfl⟩
 
 theorem image_vertexBall_subset_image_openStar (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (w : Section34VertexIndex 𝒦 𝒦')
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (w : VertexIndex 𝒦 𝒦')
     {a : Ea} (ha : ({a} : Finset Ea) ∈ 𝒦.complex.faces)
     (hwa : (w.1 : Set Ea) ⊆ openStar 𝒦.complex a) :
     f₁ '' src (.vertexBall w) ⊆ h '' (𝒦.map '' openStar 𝒦.complex a) := by
@@ -174,7 +174,7 @@ theorem image_vertexBall_subset_image_openStar (hh : IsEmbedding (U.domRestrict 
     exact Finset.mem_coe.mpr (Finset.mem_singleton_self p)
   have hpa : p ∈ openStar 𝒦.complex a := hwa hpw
   have hNV : src (.vertexBall w) ⊆ section34CutNeighborhood src :=
-    subset_iUnion (fun w => src (Section34Label.vertexBall w)) w
+    subset_iUnion (fun w => src (Label.vertexBall w)) w
   have hVc : IsConnected (f₁ '' src (.vertexBall w)) :=
     (hcell (.vertexBall w)).isConnected.image f₁ (hf₁.continuousOn.mono hNV)
   have hVU : f₁ '' src (.vertexBall w) ⊆ h '' U := fun y hy =>
@@ -216,9 +216,9 @@ theorem image_vertexBall_subset_image_openStar (hh : IsEmbedding (U.domRestrict 
   exact ⟨𝒦.map z, ⟨z, hstar ⟨z, hzS, rfl⟩, rfl⟩, hzy⟩
 
 theorem image_vertexBall_subset_interior_of_incident (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (w : Section34VertexIndex 𝒦 𝒦')
-    {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hwt : Section34Incident w.1 t) :
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (w : VertexIndex 𝒦 𝒦')
+    {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hwt : Incident w.1 t) :
     f₁ '' src (.vertexBall w) ⊆ interior (H t) := by
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w.2.2.1
   have hpw : p ∈ (w.1 : Set Ea) := by
@@ -241,14 +241,14 @@ theorem image_vertexBall_subset_interior_of_incident (hh : IsEmbedding (U.domRes
     (hcarrier t ht))
 
 theorem section34TetraObstacle_subset_interior (hh : IsEmbedding (U.domRestrict h))
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (hctrl : Section34CarrierControl U 𝒦 h η H)
-    (hgraph : Section34GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
-    {fbl : Section34SimplexIndex 𝒦 3 → Set M₂} (t : Section34SimplexIndex 𝒦 4)
-    (hfbl : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 →
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
+    (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
+    {fbl : SimplexIndex 𝒦 3 → Set M₂} (t : SimplexIndex 𝒦 4)
+    (hfbl : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       fbl s ⊆ interior (H t.1)) :
     section34TetraObstacle (section34VertexBallImage src f₁) fbl t ⊆ interior (H t.1) := by
   refine union_subset (iUnion₂_subset fun x hx => ?_) (iUnion₂_subset fun s hs => hfbl s hs)
-  have hinc : Section34Incident x.1.2.1 t.1 := by
+  have hinc : Incident x.1.2.1 t.1 := by
     rw [← hx]
     exact x.2
   exact image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph x.1.2 t.2.1 hinc

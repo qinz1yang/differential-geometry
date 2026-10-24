@@ -11,35 +11,35 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-theorem contMDiff_shift_CPA2 {b : ℝ} (hb : 0 ≤ b) :
-    ContMDiff halfCollarModel halfCollarModel ∞ (shift_CPA2 b) :=
-  contMDiff_fst.prodMk ((contMDiff_halfShift_CPA2 hb).comp contMDiff_snd)
+theorem contMDiff_shift {b : ℝ} (hb : 0 ≤ b) :
+    ContMDiff halfCollarModel halfCollarModel ∞ (shift b) :=
+  contMDiff_fst.prodMk ((contMDiff_halfShift hb).comp contMDiff_snd)
 
-theorem deepCuspIsometry_CPA2 {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : CuspHalfSpace)
+theorem deepCuspIsometry {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : CuspHalfSpace)
     (v w : TangentSpace halfCollarModel p) :
-    H.metric.inner (deepCuspMap_CPA2 T b i p)
-      (mfderiv halfCollarModel (𝓡 3) (deepCuspMap_CPA2 T b i) p v)
-      (mfderiv halfCollarModel (𝓡 3) (deepCuspMap_CPA2 T b i) p w) =
-      (deepCusp_CPA (T.cusp i) b).metric.inner p v w := by
-  have hde : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) (shift_CPA2 b p) :=
+    H.metric.inner (deepCuspMap T b i p)
+      (mfderiv halfCollarModel (𝓡 3) (deepCuspMap T b i) p v)
+      (mfderiv halfCollarModel (𝓡 3) (deepCuspMap T b i) p w) =
+      (deepCusp (T.cusp i) b).metric.inner p v w := by
+  have hde : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p) :=
     (T.cuspEmbedding i).contMDiff.mdifferentiableAt (by simp)
-  have hds : MDifferentiableAt halfCollarModel halfCollarModel (shift_CPA2 b) p :=
-    (contMDiff_shift_CPA2 hb).mdifferentiableAt (by simp)
-  have hcomp : mfderiv halfCollarModel (𝓡 3) (deepCuspMap_CPA2 T b i) p =
-      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift_CPA2 b p)).comp
-        (mfderiv halfCollarModel halfCollarModel (shift_CPA2 b) p) :=
+  have hds : MDifferentiableAt halfCollarModel halfCollarModel (shift b) p :=
+    (contMDiff_shift hb).mdifferentiableAt (by simp)
+  have hcomp : mfderiv halfCollarModel (𝓡 3) (deepCuspMap T b i) p =
+      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p)).comp
+        (mfderiv halfCollarModel halfCollarModel (shift b) p) :=
     mfderiv_comp p hde hds
-  rw [hcomp, mfderiv_shift_CPA2 hb]
-  have h1 := T.cuspIsometry i (shift_CPA2 b p) v w
-  have hf1 := (T.cusp i).metric_formula (shift_CPA2 b p) v w
-  have hf2 := (deepCusp_CPA (T.cusp i) b).metric_formula p v w
-  have h3 := deepCusp_torusMetric_inner_CPA (T.cusp i) b p.1 v.1 w.1
+  rw [hcomp, mfderiv_shift hb]
+  have h1 := T.cuspIsometry i (shift b p) v w
+  have hf1 := (T.cusp i).metric_formula (shift b p) v w
+  have hf2 := (deepCusp (T.cusp i) b).metric_formula p v w
+  have h3 := deepCusp_torusMetric_inner (T.cusp i) b p.1 v.1 w.1
   rw [h3] at hf2
-  change H.metric.inner (T.cuspMap i (shift_CPA2 b p))
-      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift_CPA2 b p) v)
-      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift_CPA2 b p) w) = _
-  rw [h1, hf1, hf2, shift_height_CPA2 hb, neg_add, Real.exp_add]
-  have : (shift_CPA2 b p).1 = p.1 := rfl
+  change H.metric.inner (T.cuspMap i (shift b p))
+      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p) v)
+      (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p) w) = _
+  rw [h1, hf1, hf2, shift_height hb, neg_add, Real.exp_add]
+  have : (shift b p).1 = p.1 := rfl
   rw [this]
   ring
 

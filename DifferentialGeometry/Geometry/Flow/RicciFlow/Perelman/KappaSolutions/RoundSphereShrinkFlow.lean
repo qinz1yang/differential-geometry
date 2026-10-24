@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -180,7 +182,7 @@ theorem roundSphereShrinkMetric_curvatureOperatorNonnegative (y : RoundSphereShr
       (Geometry.roundSphereShrinkerRadius 3 ^ 2)
       (sq_pos_of_pos (Geometry.roundSphereShrinkerRadius_pos (by decide : 2 ≤ 3)))
       roundSphereShrinkUnitMetric := rfl
-  simp_rw [hg, metricRmStandard_scale]
+  simp_rw [hg, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   rw [show (∑ i, ∑ j, c i * c j *
         (Geometry.roundSphereShrinkerRadius 3 ^ 2 *
           metricRm04StandardAt (I := 𝓡 3) roundSphereShrinkUnitMetric y

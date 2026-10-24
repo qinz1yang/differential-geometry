@@ -3,6 +3,7 @@ import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 noncomputable section
 
@@ -19,57 +20,9 @@ theorem lip_of_local_comp
     {f : E → ℝ} {B : ℝ≥0}
     (hf : LocallyLipschitz f) (hf_support : HasCompactSupport f)
     (hB : ∀ x, edist (f x) 0 ≤ B) :
-    ∃ C : ℝ≥0, LipschitzWith C f := by
-  let K : Set E := tsupport f
-  let U : Set E := Metric.cthickening 1 K
-  have hU_compact : IsCompact U := by
-    exact hf_support.cthickening
-  obtain ⟨C, hC⟩ :=
-    hf.locallyLipschitzOn.exists_lipschitzOnWith_of_compact hU_compact
-  refine ⟨max C B, ?_⟩
-  intro x y
-  have hK_sub : K ⊆ U := by
-    exact Metric.self_subset_cthickening K
-  have hzero {z : E} (hz : z ∉ K) : f z = 0 := by
-    by_contra hne
-    exact hz (subset_tsupport f hne)
-  by_cases hxU : x ∈ U
-  · by_cases hyU : y ∈ U
-    · refine (hC hxU hyU).trans ?_
-      gcongr
-      exact le_max_left C B
-    · by_cases hxK : x ∈ K
-      · have hyK : y ∉ K := fun hyK ↦ hyU (hK_sub hyK)
-        have hxy : (1 : ℝ≥0∞) ≤ edist x y := by
-          have hInf : (1 : ℝ≥0∞) < Metric.infEDist y K := by
-            simpa only [U, Metric.mem_cthickening_iff, ENNReal.ofReal_one,
-              not_le] using hyU
-          exact (le_of_lt hInf).trans
-            (by simpa only [edist_comm] using Metric.infEDist_le_edist_of_mem hxK)
-        rw [hzero hyK]
-        exact (hB x).trans <| by
-          simpa only [mul_one] using
-            mul_le_mul (show (B : ℝ≥0∞) ≤ max C B by exact_mod_cast le_max_right C B)
-              hxy (by positivity) (by positivity)
-      · rw [hzero hxK, hzero (fun hyK ↦ hyU (hK_sub hyK)), edist_self]
-        exact bot_le
-  · have hxK : x ∉ K := fun hxK ↦ hxU (hK_sub hxK)
-    by_cases hyU : y ∈ U
-    · by_cases hyK : y ∈ K
-      · have hyx : (1 : ℝ≥0∞) ≤ edist x y := by
-          have hInf : (1 : ℝ≥0∞) < Metric.infEDist x K := by
-            simpa only [U, Metric.mem_cthickening_iff, ENNReal.ofReal_one,
-              not_le] using hxU
-          exact (le_of_lt hInf).trans (Metric.infEDist_le_edist_of_mem hyK)
-        rw [hzero hxK, edist_comm]
-        exact (hB y).trans <| by
-          simpa only [mul_one] using
-            mul_le_mul (show (B : ℝ≥0∞) ≤ max C B by exact_mod_cast le_max_right C B)
-              hyx (by positivity) (by positivity)
-      · rw [hzero hxK, hzero hyK, edist_self]
-        exact bot_le
-    · rw [hzero hxK, hzero (fun hyK ↦ hyU (hK_sub hyK)), edist_self]
-      exact bot_le
+    ∃ C : ℝ≥0, LipschitzWith C f :=
+  (fun _ : ∀ x, edist (f x) 0 ≤ B =>
+    DifferentialGeometry.exists_lipschitzWith_of_locallyLipschitz_of_hasCompactSupport hf hf_support) hB
 
 theorem hasWeakPartialDeriv_of_locallyLipschitzOn
     {f : E → ℝ} {Ω : Set E} (hf : LocallyLipschitzOn Ω f) (i : Fin d) :

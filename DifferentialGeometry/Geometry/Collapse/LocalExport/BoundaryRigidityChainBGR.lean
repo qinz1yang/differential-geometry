@@ -22,17 +22,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-namespace BoundaryStageSlot_BIF
+namespace BoundaryStageSlot
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Γc Γe Γs ec ee es : ℝ} {Sg : Fin 3 → ℝ} {Kj : ℕ}
 
 section StageStepAux
@@ -60,7 +60,7 @@ private theorem stage_step_value_aux_BGR
     have hw : Q.starProjection z ∈ ball (Q.starProjection u) (r (Q.starProjection u)) := by
       rw [mem_ball, hrx]
       exact lt_of_le_of_lt hdist hz
-    have hvalue := O.adjust_value_le_BGR Q ψ hψ hx hw
+    have hvalue := O.adjust_value_le Q ψ hψ hx hw
     rw [hrx] at hvalue
     exact le_of_le_of_eq (hvalue.trans (add_le_add le_rfl hdist)) (add_comm _ _)
   · have h0 : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
@@ -95,7 +95,7 @@ private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F'
     have hw : Q.starProjection z ∈ ball (Q.starProjection u) (r (Q.starProjection u)) := by
       rw [mem_ball, hrx]
       exact lt_of_le_of_lt hdist hz
-    refine O.adjustment_level_BLOC Q J hQJ ψ (x := Q.starProjection u) hJ fun _ => ⟨hx, hw, ?_⟩
+    refine O.adjustment_level Q J hQJ ψ (x := Q.starProjection u) hJ fun _ => ⟨hx, hw, ?_⟩
     intro y hyI hwin
     have hy : y ∈ S := O.I_subset hyI
     obtain ⟨v, hv1, hv2⟩ := hwin
@@ -112,7 +112,7 @@ private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F'
     have hσ : 0 < σ := lt_of_not_ge fun h =>
       (not_le_of_gt hσl) (mul_nonpos_of_nonpos_of_nonneg h hl0)
     have hscale : 99 / 100 * l ≤ ℓ y :=
-      window_scale_ge_BGR hε hσ hσε hl0 (hℓS y hy) hdyx hlip
+      window_scale_ge hε hσ hσε hl0 (hℓS y hy) hdyx hlip
     have hthreshold : 3 * rd ≤ 99 / 100 * l := by
       linarith only [hρ, hl0]
     exact hcontrib y hy (hthreshold.trans hscale)
@@ -124,97 +124,97 @@ private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F'
 
 end StageStepAux
 
-theorem stage_step_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
+theorem stage_step (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es)
-    {st : Fin 3} {Ξs cws : ℝ} (sl : BoundaryStageSlot_BIF D st Kj Ξs (Sg st) cws)
+    {st : Fin 3} {Ξs cws : ℝ} (sl : BoundaryStageSlot D st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hSgΞ : Sg st ≤ Ξs / 10000) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count)
-    (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) →
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < Sg st * S.rho p) :
     ‖Φ.adjust st sl.map z - z‖ ≤ ‖z - S.boundaryOriginalMap p‖ + Ξs * (Sg st * S.rho p) ∧
-      (20 * rd < S.rho p → S.boundaryBlockCLM_BAUGC i z = 0 →
-        S.boundaryBlockCLM_BAUGC i (Φ.adjust st sl.map z) = 0) := by
+      (20 * rd < S.rho p → S.boundaryBlockCLM i z = 0 →
+        S.boundaryBlockCLM i (Φ.adjust st sl.map z) = 0) := by
   cases sl with
   | inactive hcore henl =>
-    have hid : Φ.adjust st (BoundaryStageSlot_BIF.map (.inactive hcore henl :
-        BoundaryStageSlot_BIF D st Kj Ξs (Sg st) cws)) = id := Φ.adjust_id st
+    have hid : Φ.adjust st (BoundaryStageSlot.map (.inactive hcore henl :
+        BoundaryStageSlot D st Kj Ξs (Sg st) cws)) = id := Φ.adjust_id st
     rw [hid]
     refine ⟨?_, fun _ hz0 => hz0⟩
     simp only [id, sub_self, norm_zero]
     have hσl : 0 < Sg st * S.rho p := lt_of_le_of_lt (norm_nonneg _) hz
     positivity
   | active O =>
-    have hπ := Φ.starProjection_stageQ_BGR st
+    have hπ := Φ.starProjection_stageQ st
     have hπ' : ∀ v, (Φ.stageQ st).starProjection v = Φ.stageProj st v :=
       fun v => DFunLike.congr_fun hπ v
-    have hℓx : S.scaleMarker_BIF (Φ.stageProj st (S.boundaryOriginalMap p)) = S.rho p := by
-      rw [Φ.scaleMarker_stageProj_BGR (D.scale_kept_BGR hc he hs st)]
-      exact S.scaleMarker_boundaryOriginalMap_BIF p
-    have hℓS : ∀ y ∈ Φ.stageCloud st, 0 ≤ S.scaleMarker_BIF y := fun y hy => by
-      have h1 := D.stageRadius_eq_BGR hc he hs st 1 hy
+    have hℓx : S.scaleMarker (Φ.stageProj st (S.boundaryOriginalMap p)) = S.rho p := by
+      rw [Φ.scaleMarker_stageProj (D.scale_kept hc he hs st)]
+      exact S.scaleMarker_boundaryOriginalMap p
+    have hℓS : ∀ y ∈ Φ.stageCloud st, 0 ≤ S.scaleMarker y := fun y hy => by
+      have h1 := D.stageRadius_eq hc he hs st 1 hy
       unfold BoundaryAugmentedData.stageRadius at h1
       rw [one_mul, one_mul] at h1
       rw [← h1]
       exact (S.rho_pos _).le
     have hr : ∀ y ∈ Φ.stageCloud st,
-        D.stageRadius st (Sg st) y = Sg st * S.scaleMarker_BIF y :=
-      fun y hy => D.stageRadius_eq_BGR hc he hs st (Sg st) hy
-    have hcontrib : ∀ y ∈ Φ.stageCloud st, 3 * rd ≤ S.scaleMarker_BIF y →
-        S.boundaryBlockCLM_BAUGC i y = 0 ∧
-          D.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
-            BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ]
-              WithLp 2 (ℝ² × ℝ)) : BoundaryAmbient_BIF S.IntTag_BAUGA
+        D.stageRadius st (Sg st) y = Sg st * S.scaleMarker y :=
+      fun y hy => D.stageRadius_eq hc he hs st (Sg st) hy
+    have hcontrib : ∀ y ∈ Φ.stageCloud st, 3 * rd ≤ S.scaleMarker y →
+        S.boundaryBlockCLM i y = 0 ∧
+          D.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM i :
+            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ]
+              WithLp 2 (ℝ² × ℝ)) : BoundaryAmbient S.IntTag
                 (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) :=
-      fun y hy hρ => D.contributor_boundary_zero_BGR hc he hs hrd hprem hΛ hΔ hΛΔ st hy hρ i
+      fun y hy hρ => D.contributor_boundary_zero hc he hs hrd hprem hΛ hΔ hΛΔ st hy hρ i
     have hloc' : z ∈ tsupport (Φ.cutoff st) →
         (Φ.stageQ st).starProjection (S.boundaryOriginalMap p) ∈ Φ.stageCloud st :=
       fun h => (hπ' (S.boundaryOriginalMap p)).symm ▸ hloc h
-    have hℓx' : S.scaleMarker_BIF ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p)) =
+    have hℓx' : S.scaleMarker ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p)) =
         S.rho p := (hπ' (S.boundaryOriginalMap p)).symm ▸ hℓx
     have hv := stage_step_value_aux_BGR O (Φ.stageQ st) (Φ.cutoff st) hψ
-      S.scaleMarker_BIF hr (S.boundaryOriginalMap p) z hℓx' hloc' hz
-      (Φ.adjust st (BoundaryStageSlot_BIF.map (.active O))) rfl
-    have hi := stage_step_isolation_aux_BGR O (Φ.stageQ st) (S.boundaryBlockCLM_BAUGC i)
-      (Φ.orthogonal_stageQ_le_ker_BGR st i) (Φ.cutoff st) S.scaleMarker_BIF
+      S.scaleMarker hr (S.boundaryOriginalMap p) z hℓx' hloc' hz
+      (Φ.adjust st (BoundaryStageSlot.map (.active O))) rfl
+    have hi := stage_step_isolation_aux_BGR O (Φ.stageQ st) (S.boundaryBlockCLM i)
+      (Φ.orthogonal_stageQ_le_ker st i) (Φ.cutoff st) S.scaleMarker
       (norm_blockMarkerCLM_le _) hSgΞ hr hℓS hcontrib
       (S.boundaryOriginalMap p) z hℓx' hloc' hz
-      (Φ.adjust st (BoundaryStageSlot_BIF.map (.active O))) rfl
+      (Φ.adjust st (BoundaryStageSlot.map (.active O))) rfl
     exact ⟨hv, hi⟩
-end BoundaryStageSlot_BIF
+end BoundaryStageSlot
 
 namespace BoundarySupply
 
-theorem boundaryBlock_original_eq_zero_BGR (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b'
+theorem boundaryBlock_original_eq_zero (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (i : Fin S.packet.cusp.count) {p : W.Carrier} (hp : rd ≤ S.rho p) :
-    S.boundaryBlockCLM_BAUGC i (S.boundaryOriginalMap p) = 0 := by
+    S.boundaryBlockCLM i (S.boundaryOriginalMap p) = 0 := by
   change S.boundaryOriginalMap p (Sum.inr i) = 0
   rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block,
-    S.toBoundarySupplyCore.block_eq_zero_of_le_rho_BGR hrd hprem i hp, map_zero]
+    S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i hp, map_zero]
 
 end BoundarySupply
 
 namespace BoundaryGaf02Chain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) {Γc Γe Γs ec ee es : ℝ}
 
-theorem markerPair_eq_chainBoundary_BGR (i : Fin S.packet.cusp.count) (x : W.Carrier) :
-    C.markerPair i x = (chainBoundaryU_BCG6K C.E i x, chainBoundaryV_BCG6K C.E i x) :=
+theorem markerPair_eq_chainBoundary (i : Fin S.packet.cusp.count) (x : W.Carrier) :
+    C.markerPair i x = (chainBoundaryU C.E i x, chainBoundaryV C.E i x) :=
   rfl
 
 include C in
-theorem stageCloud_zero_of_tsupport_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem stageCloud_zero_of_tsupport
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (p : W.Carrier) (h : S.boundaryOriginalMap p ∈ tsupport (Φ.cutoff 0)) :
     Φ.stageProj 0 (S.boundaryOriginalMap p) ∈ Φ.stageCloud 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -222,13 +222,13 @@ theorem stageCloud_zero_of_tsupport_BGR
   obtain ⟨q, hq, j, hj, hd, hη⟩ := C.cutoff_bindings.1.2.2.2.1 p h
   have hj' : j ∈ S.family.circle.finite_centres.toFinset :=
     S.family.circle.finite_centres.mem_toFinset.mpr hj
-  have hmem : q ∈ S.markerCore7_BAUGC (Sum.inl ⟨j, hj'⟩) := ⟨hd, by linarith⟩
+  have hmem : q ∈ S.markerCore7 (Sum.inl ⟨j, hj'⟩) := ⟨hd, by linarith⟩
   exact ⟨q, hcore 0 (Set.mem_iUnion₂.mpr ⟨Sum.inl ⟨j, hj'⟩, rfl, hmem⟩),
     congrArg (fun y => Φ.stageProj 0 (S.boundaryOriginalMap y)) hq⟩
 
-theorem stageCloud_one_of_tsupport_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem stageCloud_one_of_tsupport
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (p : W.Carrier) (h : C.g₁ p ∈ tsupport (Φ.cutoff 1)) :
     Φ.stageProj 1 (S.boundaryOriginalMap p) ∈ Φ.stageCloud 1 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -236,13 +236,13 @@ theorem stageCloud_one_of_tsupport_BGR
   obtain ⟨q, hq, j, hj, hd, hη, ht⟩ := C.cutoff_bindings.2.1.2.2.2.1 p h
   have hj' : j ∈ S.family.edgeB.finite_centres.toFinset :=
     S.family.edgeB.finite_centres.mem_toFinset.mpr hj
-  have hmem : q ∈ S.markerCore7_BAUGC (Sum.inr (Sum.inr ⟨j, hj'⟩)) := ⟨hd, hη.le, ht.le⟩
+  have hmem : q ∈ S.markerCore7 (Sum.inr (Sum.inr ⟨j, hj'⟩)) := ⟨hd, hη.le, ht.le⟩
   exact ⟨q, hcore 1 (Set.mem_iUnion₂.mpr ⟨Sum.inr (Sum.inr ⟨j, hj'⟩), rfl, hmem⟩),
     congrArg (fun y => Φ.stageProj 1 (S.boundaryOriginalMap y)) hq⟩
 
-theorem stageCloud_two_of_tsupport_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem stageCloud_two_of_tsupport
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (p : W.Carrier) (h : C.g₂ p ∈ tsupport (Φ.cutoff 2)) :
     Φ.stageProj 2 (S.boundaryOriginalMap p) ∈ Φ.stageCloud 2 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -251,19 +251,19 @@ theorem stageCloud_two_of_tsupport_BGR
   simp only [BoundaryGaf02Chain.g₂, BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.Ψ,
     Function.comp_apply] at h
   obtain ⟨q, hq, j, hj, hd, hη⟩ := hB.2.2.2.2.2.1 p h
-  have hη' : |S.slimEta_BIF j q| ≤ 7 * (100000 * Δ) := by
+  have hη' : |S.slimEta j q| ≤ 7 * (100000 * Δ) := by
     rw [show (100000 : ℝ) = 10 ^ 5 by norm_num]
     exact hη.le
-  have hq_core : q ∈ ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = 2},
-      S.markerCore7_BAUGC m :=
+  have hq_core : q ∈ ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = 2},
+      S.markerCore7 m :=
     mem_actualSlots_stageCore_slim_BAUGD S hj hd hη'
   exact ⟨q, hcore 2 hq_core,
     congrArg (fun y => Φ.stageProj 2 (S.boundaryOriginalMap y)) hq⟩
 
 include C in
-theorem chain_steps_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem chain_steps
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es) {rd : ℝ} (hrd : 0 < rd)
@@ -273,8 +273,8 @@ theorem chain_steps_BGR
     ‖C.g₁ p - S.boundaryOriginalMap p‖ < c 0 * S.rho p ∧
       ‖C.g₂ p - S.boundaryOriginalMap p‖ < c 1 * S.rho p ∧
       ‖C.E p - S.boundaryOriginalMap p‖ < c 2 * S.rho p ∧
-      (20 * rd < S.rho p → S.boundaryBlockCLM_BAUGC i (C.g₁ p) = 0 ∧
-        S.boundaryBlockCLM_BAUGC i (C.g₂ p) = 0 ∧ S.boundaryBlockCLM_BAUGC i (C.E p) = 0) := by
+      (20 * rd < S.rho p → S.boundaryBlockCLM i (C.g₁ p) = 0 ∧
+        S.boundaryBlockCLM i (C.g₂ p) = 0 ∧ S.boundaryBlockCLM i (C.E p) = 0) := by
   obtain ⟨hj, h0, -, -, -, hc01, h1, -, -, -, hc12, h2, -, -⟩ := C.numbers
   obtain ⟨hΞ0, hS0, -, -, hSΞ0, -⟩ := hj 0
   obtain ⟨hΞ1, hS1, -, -, hSΞ1, -⟩ := hj 1
@@ -285,8 +285,8 @@ theorem chain_steps_BGR
   have hρ := S.rho_pos p
   have hz0 : ‖S.boundaryOriginalMap p - S.boundaryOriginalMap p‖ < Sg 0 * S.rho p := by
     rw [sub_self, norm_zero]; positivity
-  have st0 := (C.slot 0).stage_step_BGR hc he hs hΞ0 hSΞ0 hψ0 hrd hprem hΛ hΔ hΛΔ i p
-    (S.boundaryOriginalMap p) (C.stageCloud_zero_of_tsupport_BGR hcore p) hz0
+  have st0 := (C.slot 0).stage_step hc he hs hΞ0 hSΞ0 hψ0 hrd hprem hΛ hΔ hΛΔ i p
+    (S.boundaryOriginalMap p) (C.stageCloud_zero_of_tsupport hcore p) hz0
   have hg1 : Φ.adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) = C.g₁ p := rfl
   rw [hg1, sub_self, norm_zero, zero_add] at st0
   have hx0 : 0 < Ξ 0 * Sg 0 := mul_pos hΞ0 hS0
@@ -300,8 +300,8 @@ theorem chain_steps_BGR
     have h3 : c 0 * S.rho p < Sg 1 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc01, hS1]) hρ
     linarith only [h3, he0]
-  have st1 := (C.slot 1).stage_step_BGR hc he hs hΞ1 hSΞ1 hψ1 hrd hprem hΛ hΔ hΛΔ i p
-    (C.g₁ p) (C.stageCloud_one_of_tsupport_BGR hcore p) hz1
+  have st1 := (C.slot 1).stage_step hc he hs hΞ1 hSΞ1 hψ1 hrd hprem hΛ hΔ hΛΔ i p
+    (C.g₁ p) (C.stageCloud_one_of_tsupport hcore p) hz1
   have hg2 : Φ.adjust 1 (C.slot 1).map (C.g₁ p) = C.g₂ p := rfl
   rw [hg2] at st1
   have hΞc0 : 0 ≤ Ξ 1 * c 0 := mul_nonneg hΞ1.le hc0.le
@@ -317,8 +317,8 @@ theorem chain_steps_BGR
     have h3 : c 1 * S.rho p < Sg 2 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc12, hS2]) hρ
     linarith only [h3, he1]
-  have st2 := (C.slot 2).stage_step_BGR hc he hs hΞ2 hSΞ2 hψ2 hrd hprem hΛ hΔ hΛΔ i p
-    (C.g₂ p) (C.stageCloud_two_of_tsupport_BGR hcore p) hz2
+  have st2 := (C.slot 2).stage_step hc he hs hΞ2 hSΞ2 hψ2 hrd hprem hΛ hΔ hΛΔ i p
+    (C.g₂ p) (C.stageCloud_two_of_tsupport hcore p) hz2
   have hg3 : Φ.adjust 2 (C.slot 2).map (C.g₂ p) = C.E p := rfl
   rw [hg3] at st2
   have hc1p : 0 < c 1 := lt_trans hc0 hc1
@@ -331,34 +331,34 @@ theorem chain_steps_BGR
     have st21 := st2.1
     linarith only [htri, st21, he1, hb]
   refine ⟨he0, he1, he2, fun hρ20 => ?_⟩
-  have hJ0 := S.boundaryBlock_original_eq_zero_BGR hrd hprem i (p := p)
+  have hJ0 := S.boundaryBlock_original_eq_zero hrd hprem i (p := p)
     (by linarith only [hρ20, hrd])
   have hJ1 := st0.2 hρ20 hJ0
   have hJ2 := st1.2 hρ20 hJ1
   exact ⟨hJ1, hJ2, st2.2 hρ20 hJ2⟩
 
 include C in
-theorem bcg04_kernel_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem boundary_block_isolation_and_error
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
-      augmentedBoundaryCoord_BC7C i (C.stage k p) = (0, 0) ∧
+      augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
         S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      |(augmentedBoundaryCoord_BC7C i (C.stage k p)).1 -
+      |(augmentedBoundaryCoord i (C.stage k p)).1 -
           (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord_BC7C i (C.stage k p)).2 -
+      |(augmentedBoundaryCoord i (C.stage k p)).2 -
           (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd) ∧
     ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.E p),
-      |(augmentedBoundaryCoord_BC7C i z).1 - (S.packet.toBoundaryCollarPacket.block i p).1| <
+      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollarPacket.block i p).1| <
           20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord_BC7C i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
+      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
           20 * c 2 * rd := by
   obtain ⟨hj, h0, -, -, -, -, h1, -, -, -, -, h2, -, -⟩ := C.numbers
   obtain ⟨hΞ0, hS0, -⟩ := hj 0
@@ -376,26 +376,26 @@ theorem bcg04_kernel_BGR
     have := (mul_pos hΞ2 hS2).le
     linarith only [h2, this, hc0, hc01, ‹0 ≤ Ξ 2 * c 1›]
   have hc2 : 0 < c 2 := by linarith only [hc0, hc01, hc12]
-  have hsteps := fun i p => C.chain_steps_BGR hcore hc he hs hrd hprem hΛ hΔ hΛΔ i p
+  have hsteps := fun i p => C.chain_steps hcore hc he hs hrd hprem hΛ hΔ hΛΔ i p
   have hblock : ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
       S.packet.toBoundaryCollarPacket.block i p =
-        augmentedBoundaryCoord_BC7C i (S.boundaryOriginalMap p) := fun i p =>
-    (S.augmentedBoundaryCoord_boundaryOriginalMap_BIF p i).symm
+        augmentedBoundaryCoord i (S.boundaryOriginalMap p) := fun i p =>
+    (S.augmentedBoundaryCoord_boundaryOriginalMap p i).symm
   have cl1 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
-      augmentedBoundaryCoord_BC7C i (C.stage k p) = (0, 0) ∧
+      augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
         S.packet.toBoundaryCollarPacket.block i p = (0, 0) := by
     intro k i p hρ
     have hρ' : rd ≤ S.rho p := by linarith only [hρ, hrd]
-    have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho_BGR hrd hprem i hρ'
-    have hJ0 := S.boundaryBlock_original_eq_zero_BGR hrd hprem i hρ'
+    have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i hρ'
+    have hJ0 := S.boundaryBlock_original_eq_zero hrd hprem i hρ'
     obtain ⟨hJ1, hJ2, hJ3⟩ := (hsteps i p).2.2.2 hρ
     refine ⟨?_, hb⟩
     refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => Fin.cases ?_
       (fun k => Fin.cases ?_ (fun k => Fin.elim0 k) k) k) k) k
-    · exact augmentedBoundaryCoord_eq_zero_BGR hJ0
-    · exact augmentedBoundaryCoord_eq_zero_BGR hJ1
-    · exact augmentedBoundaryCoord_eq_zero_BGR hJ2
-    · exact augmentedBoundaryCoord_eq_zero_BGR hJ3
+    · exact augmentedBoundaryCoord_eq_zero hJ0
+    · exact augmentedBoundaryCoord_eq_zero hJ1
+    · exact augmentedBoundaryCoord_eq_zero hJ2
+    · exact augmentedBoundaryCoord_eq_zero hJ3
   have hdist : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), S.rho p ≤ 20 * rd →
       ‖C.stage k p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd := by
     intro k i p hρ
@@ -418,9 +418,9 @@ theorem bcg04_kernel_BGR
     · change ‖C.E p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
       linarith only [he2, hm]
   have cl2 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      |(augmentedBoundaryCoord_BC7C i (C.stage k p)).1 -
+      |(augmentedBoundaryCoord i (C.stage k p)).1 -
           (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord_BC7C i (C.stage k p)).2 -
+      |(augmentedBoundaryCoord i (C.stage k p)).2 -
           (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd := by
     intro k i p
     have hpos : 0 < 20 * c 2 * rd := by positivity
@@ -431,74 +431,74 @@ theorem bcg04_kernel_BGR
       exact ⟨hpos, hpos⟩
     · have hd := hdist k i p (not_lt.mp hρ)
       rw [hblock]
-      exact ⟨(abs_augmentedBoundaryCoord_fst_sub_le_BGR _ _ i).trans_lt hd,
-        (abs_augmentedBoundaryCoord_snd_sub_le_BGR _ _ i).trans_lt hd⟩
+      exact ⟨(abs_augmentedBoundaryCoord_fst_sub_le _ _ i).trans_lt hd,
+        (abs_augmentedBoundaryCoord_snd_sub_le _ _ i).trans_lt hd⟩
   refine ⟨cl1, cl2, fun i p z hz => ?_⟩
   obtain ⟨a, bb, ha, hbb, hab, rfl⟩ := hz
   have h3 := cl2 3 i p
-  change |(augmentedBoundaryCoord_BC7C i (C.E p)).1 -
+  change |(augmentedBoundaryCoord i (C.E p)).1 -
       (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
-    |(augmentedBoundaryCoord_BC7C i (C.E p)).2 -
+    |(augmentedBoundaryCoord i (C.E p)).2 -
       (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd at h3
   rw [hblock] at h3 ⊢
-  have key : ∀ L : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ,
+  have key : ∀ L : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
       L (a • S.boundaryOriginalMap p + bb • C.E p) - L (S.boundaryOriginalMap p) =
         bb * (L (C.E p) - L (S.boundaryOriginalMap p)) := by
     intro L
     rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
       show a = 1 - bb by linarith only [hab]]
     ring
-  have hU := key (chainBoundaryUCLM_BCG6K i)
-  have hV := key (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+  have hU := key (chainBoundaryUCLM i)
+  have hV := key (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
     (Sum.inr i))
   have hb1 : bb ≤ 1 := by linarith only [ha, hab]
   refine ⟨?_, ?_⟩
-  · change |chainBoundaryUCLM_BCG6K i (a • S.boundaryOriginalMap p + bb • C.E p) -
-      chainBoundaryUCLM_BCG6K i (S.boundaryOriginalMap p)| < 20 * c 2 * rd
+  · change |chainBoundaryUCLM i (a • S.boundaryOriginalMap p + bb • C.E p) -
+      chainBoundaryUCLM i (S.boundaryOriginalMap p)| < 20 * c 2 * rd
     rw [hU, abs_mul, abs_of_nonneg hbb]
-    have h31 : |chainBoundaryUCLM_BCG6K i (C.E p) -
-        chainBoundaryUCLM_BCG6K i (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.1
-    calc bb * |chainBoundaryUCLM_BCG6K i (C.E p) -
-          chainBoundaryUCLM_BCG6K i (S.boundaryOriginalMap p)| ≤
-          1 * |chainBoundaryUCLM_BCG6K i (C.E p) -
-            chainBoundaryUCLM_BCG6K i (S.boundaryOriginalMap p)| :=
+    have h31 : |chainBoundaryUCLM i (C.E p) -
+        chainBoundaryUCLM i (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.1
+    calc bb * |chainBoundaryUCLM i (C.E p) -
+          chainBoundaryUCLM i (S.boundaryOriginalMap p)| ≤
+          1 * |chainBoundaryUCLM i (C.E p) -
+            chainBoundaryUCLM i (S.boundaryOriginalMap p)| :=
           mul_le_mul_of_nonneg_right hb1 (abs_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h31
-  · change |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+  · change |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
         (Sum.inr i) (a • S.boundaryOriginalMap p + bb • C.E p) -
-      blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+      blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
         (Sum.inr i) (S.boundaryOriginalMap p)| < 20 * c 2 * rd
     rw [hV, abs_mul, abs_of_nonneg hbb]
-    have h32 : |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+    have h32 : |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
         (Sum.inr i) (C.E p) - blockMarkerCLM
-          (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+          (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
           (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.2
-    calc bb * |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+    calc bb * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
           (Sum.inr i) (C.E p) - blockMarkerCLM
-            (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+            (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
             (S.boundaryOriginalMap p)| ≤
-          1 * |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+          1 * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
             (Sum.inr i) (C.E p) - blockMarkerCLM
-              (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+              (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
               (S.boundaryOriginalMap p)| :=
           mul_le_mul_of_nonneg_right hb1 (abs_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h32
 
 include C in
-theorem bcg04_BI_BGR
-    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = st},
-      S.markerCore7_BAUGC m ⊆ Φ.stageCore st)
+theorem boundary_block_error_lt
+    (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
+      S.markerCore7 m ⊆ Φ.stageCore st)
     (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (he : BoundaryEnhancedPlaneSpec D.edge Γe (Sg 1) ee)
     (hs : BoundaryEnhancedPlaneSpec D.slim Γs (Sg 2) es) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (i : Fin S.packet.cusp.count) (p : W.Carrier) :
-    |(augmentedBoundaryCoord_BC7C i (C.E p)).1 -
+    |(augmentedBoundaryCoord i (C.E p)).1 -
         (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord_BC7C i (C.E p)).2 -
+      |(augmentedBoundaryCoord i (C.E p)).2 -
         (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd :=
-  (C.bcg04_kernel_BGR hcore hc he hs hrd hprem hΛ hΔ hΛΔ).2.1 3 i p
+  (C.boundary_block_isolation_and_error hcore hc he hs hrd hprem hΛ hΔ hΛΔ).2.1 3 i p
 
 end BoundaryGaf02Chain
 

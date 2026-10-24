@@ -11,9 +11,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsLayers_FC39P0 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsLayers : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 structure VertexLayer (W : CompactCarrier.{u}) where
@@ -349,4 +349,4 @@ theorem ofLayers_rimProduct_iff {W : CompactCarrier.{u}} {n : ℕ} {E : Boundary
       ∀ h b, RimProductAt (K.rimChart h b) (H.handle h) b :=
   Iff.rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

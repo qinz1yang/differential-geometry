@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
@@ -27,16 +27,16 @@ theorem EdgeBundle.isClosed_edgePiece (P : EdgeBundle W) : IsClosed P.edgePiece 
 theorem EdgeBundle.wholeComponent_subset_edgePiece (P : EdgeBundle W) (C : P.EdgeBaseComponent) :
     P.wholeComponent C ⊆ P.edgePiece := by
   rintro _ ⟨x, ⟨hx, hx'⟩, rfl⟩
-  exact ⟨x, ⟨ActualComponent.subset _ hx, hx'⟩, rfl⟩
+  exact ⟨x, ⟨Component.subset _ hx, hx'⟩, rfl⟩
 
-theorem SlimPiecesV2.isClosed_rowSet {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPiecesV2 W Z C) (a : S.RowIndex) : IsClosed (S.rowSet a) := by
+theorem SlimPieces.isClosed_rowSet {Z : ZeroDomains W} {C : CuspCores W E}
+    (S : SlimPieces W Z C) (a : S.RowIndex) : IsClosed (S.rowSet a) := by
   rcases a with i | b | j
   · exact (Z.piece i).isClosed_range
   · exact (C.piece b).isClosed_range
   · exact (S.piece j).isClosed_range
 
-theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : FC39Prepared W E} {H : EdgeLayer W}
+theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : Prepared W E} {H : EdgeLayer W}
     {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) {V : VertexLayer W}
     (vlink : VertexModelLink Pr.rows V) {circ' : CircleRegion W} {S : SeamLayer W V circ'}
@@ -82,7 +82,7 @@ theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : FC39Prepared W E} {
           ((T.edge_side (e := e) (x := x) hxB).2 ⟨(not_le.1 hY).le, hX⟩)))
       · exact Or.inr ((T.region_side (e := e) (x := x) hxB).2
           ⟨(not_le.1 hX).le, (not_le.1 hY).le⟩)
-  have hU := eq_empty_of_subset_union_three_FIX2 (hTopen.inter isOpen_interior)
+  have hU := eq_empty_of_subset_union_three (hTopen.inter isOpen_interior)
     (Pr.rows.slim.isClosed_rowSet _) Pr.rows.edge.isClosed_edgePiece hcover
     ((Pr.rows.junctions.interiors_disjoint hne').mono_left inter_subset_right)
     ((Pr.rows.junctions.interiors_disjoint
@@ -96,7 +96,7 @@ theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : FC39Prepared W E} {
   rw [hU] at hmem
   exact hmem
 
-theorem AdaptedEdgeRimData.handleEnd_index_eq {Pr : FC39Prepared W E}
+theorem AdaptedEdgeRimData.handleEnd_index_eq {Pr : Prepared W E}
     {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} (vlink : VertexModelLink Pr.rows V) {circ' : CircleRegion W}
     {S : SeamLayer W V circ'} {O : PortLayer W E V} {F : FaceLayer W E V S O}
@@ -104,7 +104,7 @@ theorem AdaptedEdgeRimData.handleEnd_index_eq {Pr : FC39Prepared W E}
     vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b :=
   A.labelled.handleEnd_index_eq vlink HE h b
 
-theorem LabelledCornerCompatibility.handleEnd_eq_of_handleEndLayers {Pr : FC39Prepared W E}
+theorem LabelledCornerCompatibility.handleEnd_eq_of_handleEndLayers {Pr : Prepared W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
     (L : LabelledCornerCompatibility Pr H circ K) {V : VertexLayer W}
     (vlink : VertexModelLink Pr.rows V) {circ₁ circ₂ : CircleRegion W} {S₁ : SeamLayer W V circ₁}
@@ -114,4 +114,4 @@ theorem LabelledCornerCompatibility.handleEnd_eq_of_handleEndLayers {Pr : FC39Pr
   vlink.index.injective
     ((L.handleEnd_index_eq vlink HE₁ h b).trans (L.handleEnd_index_eq vlink HE₂ h b).symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

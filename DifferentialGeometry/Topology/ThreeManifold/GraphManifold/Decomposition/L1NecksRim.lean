@@ -204,12 +204,10 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
   have hfid' : ∀ x ∈ Icc (0 : ℝ) (3 / 4), f x = x := fun x hx =>
     hfid x ⟨by linarith [hx.1], hx.2⟩
   refine ⟨9 / 64, by norm_num, N, hsrc, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro q hq
+  · intro q hq
     rw [hN, hball _ (hmem hq)]
     exact hgle _ |>.trans (by constructor <;> intro h <;> linarith)
-  ·
-    intro q hq
+  · intro q hq
     rw [hN, hhandle _ (hmem hq)]
     change (0 ≤ g (8 * q.2) ∧ ‖q.1‖ ≤ 1) ↔ (0 ≤ q.2 ∧ ‖q.1‖ ≤ 1)
     constructor
@@ -225,20 +223,16 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       linarith
     · rintro ⟨h1, h2⟩
       exact ⟨hgnn _ (by linarith), h2⟩
-  ·
-    intro q hq h0
+  · intro q hq h0
     rw [hN]
     exact hOm _ (hmem hq) ((hgle _).mpr (by linarith))
-  ·
-    intro q hq h0
+  · intro q hq h0
     rw [hN]
     exact hnotball _ (hmem hq) ((hglt _).mpr (by linarith))
-  ·
-    intro q hq h0 h1
+  · intro q hq h0 h1
     rw [hN]
     exact hquad _ (hmem hq) ((hglt _).mpr (by linarith)) h1
-  ·
-    intro q hq h0 h1
+  · intro q hq h0 h1
     have hs := hgIco (8 * q.2) (by linarith)
     have hσs : σ (g (8 * q.2)) ∈ Icc (0 : ℝ) 1 :=
       ⟨hσnn _ (by linarith), (hσ1 _ hs).le⟩
@@ -248,8 +242,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
     rw [hN]
     exact hprodM _ (hmem hq) (hgnn _ (by linarith)) h1 _ _
       (diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1)) rfl
-  ·
-    intro q hq
+  · intro q hq
     have hq' : q ∈ N.source := by
       rw [hsrc]
       exact ⟨by have := hq.1; linarith, by have := hq.2; linarith⟩
@@ -290,8 +283,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
           constructor <;> linarith [(hglt (8 * q.2)).mpr (by linarith), (hgb (8 * q.2)).2]
       rw [hN, hMχ, C.union_rim k b hsrcχ]
       exact neckRounding_compress_nonpos_iff hfmono hgmono hfid' hgid
-  ·
-    rintro z ⟨p, ⟨hx, hy, -, hψ⟩, rfl⟩
+  · rintro z ⟨p, ⟨hx, hy, -, hψ⟩, rfl⟩
     have hband := band_of_standardRimRounding_nonpos p.2 hx hy hψ
     have hnorm : ‖(1 + p.2.1 / 8) • planeOfCircle p.1‖ = 1 + p.2.1 / 8 := by
       rw [norm_smul, norm_planeOfCircle_eq_one, mul_one, Real.norm_of_nonneg (by linarith)]
@@ -325,8 +317,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       rw [hgy, hMeq]
       rw [hnorm, planeUnit_smul_planeOfCircle (by linarith),
         show 8 * (1 + p.2.1 / 8 - 1) = p.2.1 by ring, hfid' _ ⟨hx.le, by linarith⟩]
-  ·
-    have hT : ContDiff ℝ ∞ (fun τ : ℝ => σ (g (8 * τ))) :=
+  · have hT : ContDiff ℝ ∞ (fun τ : ℝ => σ (g (8 * τ))) :=
       hσ.comp (hg.comp (contDiff_const.mul contDiff_id))
     refine ⟨P, fun τ => σ (g (8 * τ)), hP, hT, hP1, hPpos, hPmono, ?_, ?_,
       ⟨g (8 * (2 * (1 / 8))), hgIco _ (by norm_num), rfl⟩, ?_⟩

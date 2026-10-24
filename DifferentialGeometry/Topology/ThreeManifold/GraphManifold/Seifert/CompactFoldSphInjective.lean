@@ -2,6 +2,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
 
 set_option autoImplicit false
 
@@ -14,17 +16,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem sphCanonF_lt_sphInj {τ x y : ℝ} (hτ : 0 ≤ τ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x < y) :
     sphCanonF τ x < sphCanonF τ y := by
-  have hx' : 0 < 1 + x * τ := by positivity
-  have hy' : 0 < 1 + y * τ := by positivity
-  unfold sphCanonF
-  rw [div_lt_div_iff₀ hx' hy']
-  nlinarith [mul_pos (sub_pos.2 hxy) (by positivity : (0 : ℝ) < 1 + τ ^ 2)]
+  have h := (Real.tan_arctan_sub_strictMono hτ).1 hx hy hxy
+  simpa only [sphCanonF, mul_comm τ x, mul_comm τ y] using h
 
 theorem sphCanonF_le_sphInj {τ x y : ℝ} (hτ : 0 ≤ τ) (hx : 0 ≤ x) (hxy : x ≤ y) :
     sphCanonF τ x ≤ sphCanonF τ y := by
-  rcases hxy.eq_or_lt with h | h
-  · rw [h]
-  · exact (sphCanonF_lt_sphInj hτ hx (hx.trans h.le) h).le
+  have h := (Real.tan_arctan_sub_strictMono hτ).1.monotoneOn hx (hx.trans hxy) hxy
+  simpa only [sphCanonF, mul_comm τ x, mul_comm τ y] using h
 
 theorem sphCanonF_inj_sphInj {τ x y : ℝ} (hτ : 0 ≤ τ) (hx : 0 ≤ x) (hy : 0 ≤ y)
     (h : sphCanonF τ x = sphCanonF τ y) : x = y := by
@@ -341,13 +339,13 @@ theorem sphInjArcTwo_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) 
 theorem rotOne_sphInjArcOne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
     σ.rotOne (σ.sphInjArcOne ρ φ) = (ρ : ℂ) * exp ((φ : ℂ) * I) := by
   rw [rotOne_eq_mul_sph hs, sphInjArcOne, sphMoeb_sphInjArc (sphInjArcOne_ne hs hρ0 hρ1 φ)]
-  have := exp_mul_exp_neg_sph σ.θ₃
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination ((ρ : ℂ) * exp ((φ : ℂ) * I)) * this
 
 theorem rotTwo_sphInjArcTwo {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
     σ.rotTwo (σ.sphInjArcTwo ρ φ) = (ρ : ℂ) * exp ((φ : ℂ) * I) := by
   rw [rotTwo_eq_mul_sph hs, sphInjArcTwo, sphMoeb_sphInjArc (sphInjArcTwo_ne hs hρ0 hρ1 φ)]
-  have := exp_mul_exp_neg_sph σ.θ₂
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   linear_combination ((ρ : ℂ) * exp ((φ : ℂ) * I)) * this
 
 theorem one_add_sphInjArcOne_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
@@ -373,7 +371,7 @@ theorem eq_sphInjArcTwo {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0)
   have hv2' : 1 + conj σ.vertexTwo * z ≠ 0 := by rwa [conj_vertexTwo_sph]
   have e : -exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z = sphMoeb σ.vertexTwo z := by
     rw [rotTwo_eq_mul_sph hs]
-    have := exp_mul_exp_neg_sph σ.θ₂
+    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (sphMoeb σ.vertexTwo z) * this
   rw [sphInjArcTwo, sphInjArc, sphPsiTwo, ← hp, e, sphMoebInv_sphMoeb hv2']
 
@@ -1042,7 +1040,7 @@ theorem rotTwo_inj_sphInj {z w : ℂ} (hz : 1 + σ.vertexTwo * z ≠ 0) (hw : 1 
   have hw' : 1 + conj σ.vertexTwo * w ≠ 0 := by rwa [conj_vertexTwo_sph]
   have e : ∀ u, sphMoeb σ.vertexTwo u = -exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo u := fun u => by
     rw [rotTwo_eq_mul_sph hs]
-    have := exp_mul_exp_neg_sph σ.θ₂
+    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (-(sphMoeb σ.vertexTwo u)) * this
   calc z = sphMoebInv σ.vertexTwo (sphMoeb σ.vertexTwo z) := (sphMoebInv_sphMoeb hz').symm
     _ = sphMoebInv σ.vertexTwo (sphMoeb σ.vertexTwo w) := by rw [e z, e w, h]
@@ -1216,7 +1214,7 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
   have hX1 : 0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
     have := re_nonneg_of_sector_sph hθ0 hθ1 (w := conj (exp (-((σ.θ₃ : ℂ) * I)) * z))
       (by rw [conj_im]; linarith) (by
-        rw [Complex.conj_conj, ← mul_assoc, exp_mul_exp_neg_sph, one_mul]
+        rw [Complex.conj_conj, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
         exact hY.le)
     rwa [conj_re] at this
   have d0 : z ∈ σ.sphDomZero :=

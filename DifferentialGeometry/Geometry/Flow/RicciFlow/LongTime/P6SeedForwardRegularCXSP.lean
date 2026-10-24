@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedRestrictionCX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HK03Bridge_S132
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -134,7 +135,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
     cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hstage)) z
   have hzt : HEq zt z := cast_heq _ _
   have hzτ : zt ∈ riemannianBallOf (H.stageMetric (H.activeStage t) τ) p (r / 2) :=
-    (LongTime.metricBall_heq_CX2 (congrArg H.stage hstage)
+    (LongTime.metricBall_heq (congrArg H.stage hstage)
       (stage_metric_heq_forward_CXSP H hstage τ) hp hzt.symm (r / 2)).mp hz
   have hztBall := ball_half_subset_of_quad_four_forward_CXSP _ _ p hr hquad hzτ
   obtain ⟨B, hB⟩ := htraces zt hztBall
@@ -144,12 +145,12 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   let B0 := B.restrictFirst (H.activeStage_mono hab) (H.activeStage_mono hbt)
   let B1 : BackwardPointTrace H (H.activeStage b) (H.activeStage τ)
       (H.activeStage_mono hbτ) z :=
-    LongTime.traceReindex_CX2 H rfl hstage.symm hzt B0
+    LongTime.traceReindex H rfl hstage.symm hzt B0
   have hpoint (j : Fin (H.eventCount + 1)) (hf : H.activeStage b ≤ j)
       (hl : j ≤ H.activeStage τ) :
       B1.point j hf hl =
         B.point j ((H.activeStage_mono hab).trans hf) (hl.trans hstage.le) := by
-    exact LongTime.traceReindex_point_CX2 H rfl hstage.symm hzt B0 j hf
+    exact LongTime.traceReindex_point H rfl hstage.symm hzt B0 j hf
       (hl.trans hstage.le) hf hl
   refine ⟨B1, (B1.isRmControlled_iff_isRmBoundedBy (by positivity)).mpr ?_⟩
   rw [hscale']
@@ -164,7 +165,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
           (H.activeStage_mono htv)
       have hpv := trace_endpoint_heq_forward_CXSP B hvstage
         (H.activeStage_mono (hat.trans htv)) ((H.activeStage_mono hvτ).trans hstage.le)
-      rw [LongTime.rmNormSq_heq_CX2 (congrArg H.stage hvstage)
+      rw [LongTime.rmNormSq_heq (congrArg H.stage hvstage)
         (stage_metric_heq_forward_CXSP H hvstage v) hpv]
       have hnorm := hfuture v ⟨htv, hvτ⟩ zt hztBall
       have hsqrt := Real.sq_sqrt (normSq0S_nonneg
@@ -178,7 +179,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   · intro i hf hl
     have hf' := (H.activeStage_mono hab).trans hf
     have hl' := hl.trans hstage.le
-    have he := LongTime.terminalRmNormSq_congr_CX2 H i
+    have he := LongTime.terminalRmNormSq_congr H i
       ((B1.crossing i hf hl).mem_terminalRegularRegion (H.event i))
       ((B.crossing i hf' hl').mem_terminalRegularRegion (H.event i))
       (hpoint i.castSucc hf (i.castSucc_lt_succ.le.trans hl))
@@ -201,7 +202,7 @@ private theorem forward_half_ball_volume_CXSP {H : ObservedHistory.{u}}
     change riemannianEDistOf _ p p < ENNReal.ofReal (r / 4)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
-  have hv := volume_lower_of_nearby_center_P6B hseed hvol hp
+  have hv := volume_lower_of_nearby_center hseed hvol hp
     (by positivity : 0 < r / 4) (by linarith only [hr] : r / 4 ≤ r / 2)
   have hcmp := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
     (H.stageMetric (H.activeStage t) t) g1 (by norm_num : (0 : ℝ) < 4)
@@ -224,7 +225,7 @@ private theorem forward_half_ball_volume_CXSP {H : ObservedHistory.{u}}
   rw [heq] at h
   exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by norm_num)).mp h
 
-theorem exists_forward_regular_seed_in_history_CXSP
+theorem exists_forward_regular_seed_in_history
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p x : (H.stageAt t).Carrier) {r A η : ℝ}
     (hA : 0 < A) (ht : 0 < (t : ℝ)) (htime : 2 * r ^ 2 < (t : ℝ))
@@ -331,7 +332,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
   have hv := forward_half_ball_volume_CXSP hA hseed hvol (H.stageMetric k τ)
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩)
-  have hvolτ := hv.trans_eq (LongTime.ballVolume_heq_CX2 (congrArg H.stage hτk)
+  have hvolτ := hv.trans_eq (LongTime.ballVolume_heq (congrArg H.stage hτk)
     (stage_metric_heq_forward_CXSP H hτk τ) hp (r / 2)).symm
   have hdist := edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
     (by norm_num : (0 : ℝ) < 4)
@@ -356,7 +357,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
     nlinarith only [hm, hAr0]
   have hxτ : xτ ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ) pτ
       ((32768 * Real.exp 3 * A) * (r / 2)) := by
-    apply (LongTime.metricBall_heq_CX2 (congrArg H.stage hτk)
+    apply (LongTime.metricBall_heq (congrArg H.stage hτk)
       (stage_metric_heq_forward_CXSP H hτk τ) hp hxx _).mpr
     exact hxτ0.trans_le (ENNReal.ofReal_le_ofReal hAr)
   have hscalar := (hclose τ (hin τ ⟨htt, le_rfl⟩) t htin x).1
@@ -367,7 +368,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
     have hs' := (abs_sub_le_iff.mp hscalar).2
     change R - _ ≤ ζ at hs'
     linarith only [hs', hζR]
-  have heScalar := metricScalarAt_heq_C11S15 (congrArg H.stage hτk)
+  have heScalar := metricScalarAt_heq (congrArg H.stage hτk)
     (stage_metric_heq_forward_CXSP H hτk τ) hxx
   refine ⟨τ, by change (t : ℝ) < (t : ℝ) + d; exact lt_add_of_pos_right _ hd, ?_, ?_, ?_, hτk,
     pτ, xτ, hp, hxx, ?_, hseedτ, hvolτ, hxτ, ?_⟩
@@ -381,7 +382,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
     nlinarith only [htime, hd, sq_nonneg r]
   · exact hscalar'.trans_eq heScalar.symm
 
-theorem exists_forward_regular_seed_same_flow_CXSP
+theorem exists_forward_regular_seed_same_flow
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
     (t : Icc (0 : ℝ) (F.tower.history n).horizon)
@@ -439,17 +440,17 @@ theorem exists_forward_regular_seed_same_flow_CXSP
   have hpK : HEq pK p := cast_heq _ _
   have hxK : HEq xK x := cast_heq _ _
   have hseedL : hasSmallParabolicCurvature L tL pL r :=
-    smallParabolicCurvature_of_samePresentation_CXSP R tL pL p hpL.symm r hseed
-  have hseedK := smallParabolicCurvature_restrict_iff_CXSP.mp hseedL
-  have hpLift : LongTime.restrictPoint_CX2 K cut tL pL = pK :=
-    eq_of_heq ((LongTime.restrictPoint_heq_CX2 K cut tL pL).trans (hpL.trans hpK.symm))
+    smallParabolicCurvature_of_samePresentation R tL pL p hpL.symm r hseed
+  have hseedK := small_parabolic_curvature_restrict_iff.mp hseedL
+  have hpLift : LongTime.restrictPoint K cut tL pL = pK :=
+    eq_of_heq ((LongTime.restrictPoint_heq K cut tL pL).trans (hpL.trans hpK.symm))
   rw [hpLift] at hseedK
   have hvolK : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (K.stageMetric (K.activeStage tK) tK) pK r :=
-    hvol.trans_eq (LongTime.ballVolume_heq_CX2 e hm hpK.symm r)
+    hvol.trans_eq (LongTime.ballVolume_heq e hm hpK.symm r)
   have hxBallK : xK ∈ riemannianBallOf (K.stageMetric (K.activeStage tK) tK) pK (A * r) :=
-    (LongTime.metricBall_heq_CX2 e hm hpK.symm hxK.symm (A * r)).mp hx
-  have hRsame := metricScalarAt_heq_C11S15 e hm hxK.symm
+    (LongTime.metricBall_heq e hm hpK.symm hxK.symm (A * r)).mp hx
+  have hRsame := metricScalarAt_heq e hm hxK.symm
   have hRxK : 0 < metricScalarAt (K.stageMetric (K.activeStage tK) tK) xK :=
     hRx.trans_eq hRsame
   have htKh : (tK : ℝ) < K.horizon :=
@@ -464,17 +465,17 @@ theorem exists_forward_regular_seed_same_flow_CXSP
       simpa only [ObservedHistory.stageEndTime_castSucc] using hmem.2
   obtain ⟨τ, htτ, hshort, htwo, hage, hstage, pτ, xτ, hpτ, hxτ,
     htimeτ, hseedτ, hvolτ, hxBallτ, hRτ⟩ :=
-    exists_forward_regular_seed_in_history_CXSP K tK pK xK hA ht htime
+    exists_forward_regular_seed_in_history K tK pK xK hA ht htime
       hseedK hvolK hxBallK hRxK hη hend
   have hτpos : 0 < (τ : ℝ) := ht.trans htτ
   have hτN : (τ : ℝ) ≤ ((n + 1 : ℕ) : ℝ) :=
     τ.2.2.trans_eq (F.tower.horizon_eq (n + 1))
   have hnotK : (τ : ℝ) ∉ K.eventTimes :=
-    (LongTime.regular_iff_not_mem_eventTimes_S74 hτpos).mp hage
+    (LongTime.regular_iff_not_mem_eventTimes hτpos).mp hage
   have hnot : (τ : ℝ) ∉ F.observation.eventTimes := fun he =>
-    hnotK ((LongTime.mem_eventTimes_history_iff_S132
+    hnotK ((LongTime.mem_event_times_history_iff
       (T := F.observation) (n + 1) hτpos hτN).mp he)
-  obtain ⟨s, hs⟩ := LongTime.regularSlice_exists_of_not_eventTime_S37
+  obtain ⟨s, hs⟩ := LongTime.regularSlice_exists_of_not_eventTime
     F.observation τ hτpos hnot
   refine ⟨n + 1, Nat.lt_succ_self n, τ, htτ, hshort, htwo, s, hs,
     e.trans (congrArg K.stage hstage.symm), pτ, xτ,

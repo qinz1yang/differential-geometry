@@ -11,13 +11,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem transContinuousLinearEquiv_restrictOpen
-    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F)
-    (U : TopologicalSpace.Opens M) :
-    (g.transContinuousLinearEquiv e).restrictOpen U =
-      (g.restrictOpen U).transContinuousLinearEquiv e := by
-  exact g.restrictOpen_transContinuousLinearEquiv e U
-
 theorem transContinuousLinearEquiv_pullbackMetric
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric I N) (e : E ≃L[ℝ] F)

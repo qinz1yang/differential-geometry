@@ -14,13 +14,13 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 open Classical in
 noncomputable def compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E3)
-    (w : Section34CompactVertexIndex K K) : Set E3 :=
+    (w : CompactVertexIndex K K) : Set E3 :=
   (graphDualCell M (restrict K (section34CompactGraphSkeleton K))
     (w.1.centroid ℝ id)).space
 
 open Classical in
 noncomputable def compactDualSplitDisk (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (e : Section34CompactEdgeIndex K K) : Set E3 :=
+    (hKM : K.faces ⊆ M.faces) (e : CompactEdgeIndex K K) : Set E3 :=
   (splittingDisk M e.1 (hKM e.2.1)).space
 
 open Classical in
@@ -33,7 +33,7 @@ noncomputable def compactDualResidualCell (M K : Geometry.SimplicialComplex ℝ 
 
 open Classical in
 noncomputable def compactDualCutCell (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) : Section34CompactLabelOf K K → Set E3
+    (hKM : K.faces ⊆ M.faces) : CompactLabelOf K K → Set E3
   | .vertexBall w => compactDualVertexBall M K w
   | .tetraBall t => compactDualResidualCell M K t.1
   | .splitDisk e => compactDualSplitDisk M K hKM e
@@ -44,32 +44,32 @@ noncomputable def compactDualCutCell (M K : Geometry.SimplicialComplex ℝ E3)
   | .markedPoint p => compactDualSplitDisk M K hKM p.1.2 ∩
       compactDualResidualCell M K p.1.1.1
   | .outerFace o => closure (frontier (compactDualVertexBall M K o.1) \
-      (K.space ∪ ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e))
+      (K.space ∪ ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e))
   | .outerArc q => closure
       ((boundaryComplex 2 (splittingDisk M q.1.1 (hKM q.1.2.1))).space \ K.space)
 
 open Classical in
 noncomputable def compactDualCutBoundary (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (l : Section34CompactLabelOf K K) : Set E3 :=
+    (hKM : K.faces ⊆ M.faces) (l : CompactLabelOf K K) : Set E3 :=
   (boundaryComplex (section34BoundedDim l)
     (restrict (secondDerived M) (compactDualCutCell M K hKM l))).space
 
 theorem singleton_centroid_eq_compactVertexIndex
-    {K : Geometry.SimplicialComplex ℝ E3} (w : Section34CompactVertexIndex K K) :
+    {K : Geometry.SimplicialComplex ℝ E3} (w : CompactVertexIndex K K) :
     {w.1.centroid ℝ id} = w.1 := by
   classical
   obtain ⟨v, hv⟩ := Finset.card_eq_one.mp w.2.2.1
   simp only [hv, Finset.centroid_singleton, id_eq]
 
 theorem centroid_mem_vertices_compactVertexIndex
-    {K : Geometry.SimplicialComplex ℝ E3} (w : Section34CompactVertexIndex K K) :
+    {K : Geometry.SimplicialComplex ℝ E3} (w : CompactVertexIndex K K) :
     w.1.centroid ℝ id ∈ K.vertices := by
   change {w.1.centroid ℝ id} ∈ K.faces
   rw [singleton_centroid_eq_compactVertexIndex w]
   exact w.2.1
 
 theorem iUnion_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E3) :
-    (⋃ w : Section34CompactVertexIndex K K, compactDualVertexBall M K w) =
+    (⋃ w : CompactVertexIndex K K, compactDualVertexBall M K w) =
       compactDualNeighborhood M K := by
   classical
   apply Subset.antisymm
@@ -78,7 +78,7 @@ theorem iUnion_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E3) :
       (centroid_mem_vertices_compactVertexIndex w) subset_rfl
   · intro x hx
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx
-    let w : Section34CompactVertexIndex K K := ⟨{v}, hv, Finset.card_singleton v,
+    let w : CompactVertexIndex K K := ⟨{v}, hv, Finset.card_singleton v,
       convexHull_subset_section34CompactGraphSkeleton hv (by simp)⟩
     refine mem_iUnion.mpr ⟨w, ?_⟩
     simpa only [compactDualVertexBall, w, Finset.centroid_singleton, id_eq] using hxv
@@ -90,13 +90,13 @@ theorem compactDualNeighborhood_eq_cutNeighborhood
   (iUnion_compactDualVertexBall M K).symm
 
 theorem compactDualVertexBall_subset_neighborhood (M K : Geometry.SimplicialComplex ℝ E3)
-    (w : Section34CompactVertexIndex K K) :
+    (w : CompactVertexIndex K K) :
     compactDualVertexBall M K w ⊆ compactDualNeighborhood M K := by
   rw [← iUnion_compactDualVertexBall M K]
   exact subset_iUnion (fun w => compactDualVertexBall M K w) w
 
 theorem compactDualSplitDisk_subset_neighborhood (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (e : Section34CompactEdgeIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (e : CompactEdgeIndex K K) :
     compactDualSplitDisk M K hKM e ⊆ compactDualNeighborhood M K := by
   classical
   let L := restrict K (section34CompactGraphSkeleton K)
@@ -120,21 +120,21 @@ theorem compactDualResidualCell_subset_space (M K : Geometry.SimplicialComplex �
     (K.convexHull_subset_space hs)
 
 theorem isClosed_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E3)
-    [Finite M.faces] (w : Section34CompactVertexIndex K K) :
+    [Finite M.faces] (w : CompactVertexIndex K K) :
     IsClosed (compactDualVertexBall M K w) := by
   let _ : Finite (graphDualCell M (restrict K (section34CompactGraphSkeleton K))
       (w.1.centroid ℝ id)).faces := (graphDualCell_faces_finite M _ _).to_subtype
   exact (SimplicialComplex.isCompact_geometricSpace _).isClosed
 
 theorem isClosed_compactDualSplitDisk (M K : Geometry.SimplicialComplex ℝ E3)
-    [Finite M.faces] (hKM : K.faces ⊆ M.faces) (e : Section34CompactEdgeIndex K K) :
+    [Finite M.faces] (hKM : K.faces ⊆ M.faces) (e : CompactEdgeIndex K K) :
     IsClosed (compactDualSplitDisk M K hKM e) := by
   let _ : Finite (splittingDisk M e.1 (hKM e.2.1)).faces :=
     (splittingDisk_faces_finite M (hKM e.2.1)).to_subtype
   exact (SimplicialComplex.isCompact_geometricSpace _).isClosed
 
 theorem compactDualCutCell_subset_space_union (M K : Geometry.SimplicialComplex ℝ E3)
-    [Finite M.faces] (hKM : K.faces ⊆ M.faces) (l : Section34CompactLabelOf K K) :
+    [Finite M.faces] (hKM : K.faces ⊆ M.faces) (l : CompactLabelOf K K) :
     compactDualCutCell M K hKM l ⊆ K.space ∪ compactDualNeighborhood M K := by
   cases l with
   | vertexBall w =>
@@ -172,7 +172,7 @@ theorem compactDualCutCell_subset_space_union (M K : Geometry.SimplicialComplex 
 theorem iUnion_compactDualCutCell (M K : Geometry.SimplicialComplex ℝ E3)
     [Finite M.faces] (hKM : K.faces ⊆ M.faces)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) :
-    (⋃ l : Section34CompactLabelOf K K, compactDualCutCell M K hKM l) =
+    (⋃ l : CompactLabelOf K K, compactDualCutCell M K hKM l) =
       K.space ∪ compactDualNeighborhood M K := by
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   apply Subset.antisymm
@@ -185,38 +185,38 @@ theorem iUnion_compactDualCutCell (M K : Geometry.SimplicialComplex ℝ E3)
     · exact subset_iUnion_of_subset (.tetraBall t) subset_rfl
 
 theorem compactDualCutCell_faceArc (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (a : Section34CompactArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (a : CompactArcIndex K K) :
     compactDualCutCell M K hKM (.faceArc a) =
       compactDualCutCell M K hKM (.vertexBall a.1.2) ∩
         compactDualCutCell M K hKM (.faceDisk a.1.1) := rfl
 
 theorem compactDualCutCell_markedPoint (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (p : Section34CompactMarkIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (p : CompactMarkIndex K K) :
     compactDualCutCell M K hKM (.markedPoint p) =
       compactDualCutCell M K hKM (.splitDisk p.1.2) ∩
         compactDualCutCell M K hKM (.faceDisk p.1.1) := rfl
 
 theorem compactDualCutCell_patch (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (x : Section34CompactPatchIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     compactDualCutCell M K hKM (.patch x) =
       compactDualCutCell M K hKM (.tetraBall x.1.1) ∩
         compactDualCutCell M K hKM (.vertexBall x.1.2) := rfl
 
 theorem compactDualCutCell_edgeArc (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (i : Section34CompactEdgeArcIndex K K) :
+    (hKM : K.faces ⊆ M.faces) (i : CompactEdgeArcIndex K K) :
     compactDualCutCell M K hKM (.edgeArc i) =
       compactDualCutCell M K hKM (.tetraBall i.1.1) ∩
         compactDualCutCell M K hKM (.splitDisk i.1.2) := rfl
 
 theorem compactDualCutCell_faceDisk (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     compactDualCutCell M K hKM (.faceDisk s) = closure (convexHull ℝ (s.1 : Set E3) \
       section34CompactCutNeighborhood (compactDualCutCell M K hKM)) := by
   rw [← compactDualNeighborhood_eq_cutNeighborhood M K hKM]
   rfl
 
 theorem compactDualCutCell_tetraBall (M K : Geometry.SimplicialComplex ℝ E3)
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4) :
     compactDualCutCell M K hKM (.tetraBall t) = closure (convexHull ℝ (t.1 : Set E3) \
       section34CompactCutNeighborhood (compactDualCutCell M K hKM)) := by
   rw [← compactDualNeighborhood_eq_cutNeighborhood M K hKM]

@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.Restriction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Endpoint
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -11,117 +13,40 @@ open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable (P : OrientedThreeStage.{u})
 
-private theorem metricCovDeriv_frame_eq (g gRef : P.Metric) (a : ℕ)
-    (frame : Fin 3 → (x : P.Carrier) → TangentSpace ThreeModel x)
-    {U : Set P.Carrier} (hframe : IsLocalFrameOn ThreeModel ThreeSpace 1 frame U)
-    (hU : IsOpen U) {x : P.Carrier} (hx : x ∈ U) (n : Fin (a + 2) → Fin 3) :
-    metricCovDeriv g gRef a x (fun k => frame (n k) x) =
-      iterCovComp (I := ThreeModel) frame
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef) frame hframe y)
-        (frameComp0S (metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
-  rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
-    Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  exact (iterCovComp_eq_iterCov gRef (metricTensorField g) frame hframe hU a hx _).symm
-
-private theorem metricDerivNorm_continuousOn_of_frame_components
-    {g : ℝ → P.Metric} (gInf gRef : P.Metric) (a : ℕ) (x₀ : P.Carrier)
-    {T : Set ℝ} {U : Set P.Carrier}
-    (hUb : U ⊆ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet)
-    (hComp : ∀ n : Fin (a + 2) → Fin 3,
-      ContinuousOn (fun z : ℝ × P.Carrier =>
-        metricDiffCovDerivAt a (g z.1) gInf gRef z.2
-          (fun k => (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).localFrame
-            (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis (n k) z.2)) (T ×ˢ U)) :
-    ContinuousOn (fun z : ℝ × P.Carrier => metricDerivNorm a (g z.1) gInf gRef z.2)
-      (T ×ˢ U) := by
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀
-  let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  have hRef : tensor0SFamilyContinuousOnSet 2 T
-      (fun _ x => metricTensorField gRef x) :=
-    (metricTensorField gRef).contMDiff.continuous.comp continuous_snd
-  have hc : Continuous (fun z : ↥(T ×ˢ U) =>
-      normSq0S gRef z.1.2 (a + 2) (metricDiffCovDerivAt a (g z.1.1) gInf gRef z.1.2)) := by
-    refine P.normSq_continuous_in_frame (Q := ↥(T ×ˢ U)) x₀ b
-      (fun z => z.1.2) (fun _ => gRef) (fun z => metricDiffCovDerivAt a (g z.1.1) gInf gRef z.1.2)
-      (fun z => hUb z.2.2) ?_ ?_
-    · intro i j
-      have h := continuousOn_iff_continuous_domRestrict.mp
-        ((P.tensorFamily_frame_continuousOn hRef x₀ b ![i, j]).mono
-          (show T ×ˢ U ⊆ T ×ˢ e.baseSet from fun _ hz => ⟨hz.1, hUb hz.2⟩))
-      simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h
-      exact h
-    · intro n
-      exact continuousOn_iff_continuous_domRestrict.mp (hComp n)
-  exact continuousOn_iff_continuous_domRestrict.mpr hc.sqrt
-
 theorem MetricSmoothUpTo.metricDerivNorm_continuousOn
     {g : ℝ → P.Metric} {J : Set ℝ} (hg : P.MetricSmoothUpTo g J)
     (gInf gRef : P.Metric) (a : ℕ) :
     ContinuousOn (fun q : ℝ × P.Carrier => metricDerivNorm a (g q.1) gInf gRef q.2)
       (J ×ˢ univ) := by
-  intro q hq
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) q.2
-  let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  let frame := e.localFrame b
-  obtain ⟨U, hU, hqU, hUb, V, hV, hqV, A, hA, hEq⟩ :=
-    hg.exists_covariantComponent_extension P gRef q.2 hq.1 a
-  have hInf : tensor0SFamilyContinuousOnSet (a + 2) (V ∩ J)
-      (fun _ x => metricCovDeriv gInf gRef a x) :=
-    (metricCovDeriv gInf gRef a).contMDiff.continuous.comp continuous_snd
-  have hlocal : ContinuousOn
-      (fun z : ℝ × P.Carrier => metricDerivNorm a (g z.1) gInf gRef z.2)
-      ((V ∩ J) ×ˢ U) := by
-    refine metricDerivNorm_continuousOn_of_frame_components P gInf gRef a q.2 hUb ?_
-    intro n
-    have hFirst := (hA (fun k => n (acEquiv a k))).continuousOn.mono
-      (show (V ∩ J) ×ˢ U ⊆ V ×ˢ U from fun _ hz => ⟨hz.1.1, hz.2⟩)
-    have hSecond := (P.tensorFamily_frame_continuousOn hInf q.2 b n).mono
-      (show (V ∩ J) ×ˢ U ⊆ (V ∩ J) ×ˢ e.baseSet from fun _ hz => ⟨hz.1, hUb hz.2⟩)
-    apply (hFirst.sub hSecond).congr
-    intro z hz
-    change metricCovDeriv (g z.1) gRef a z.2 (fun k => frame (n k) z.2) -
-      metricCovDeriv gInf gRef a z.2 (fun k => frame (n k) z.2) = _
-    rw [metricCovDeriv_frame_eq P (g z.1) gRef a frame
-      (e.isLocalFrameOn_localFrame_baseSet ThreeModel 1 b) e.open_baseSet (hUb hz.2)]
-    exact congrArg (fun c => c - metricCovDeriv gInf gRef a z.2
-      (fun k => frame (n k) z.2)) (hEq z.1 hz.1 z.2 hz.2 _).symm
-  have hn : (V ∩ J) ×ˢ U ∈ 𝓝[J ×ˢ (univ : Set P.Carrier)] q := by
-    rw [mem_nhdsWithin]
-    refine ⟨V ×ˢ U, hV.prod hU, ⟨hqV, hqU⟩, ?_⟩
-    intro z hz
-    exact ⟨⟨hz.1.1, hz.2.1⟩, hz.1.2⟩
-  exact (hlocal q ⟨⟨hqV, hq.1⟩, hqU⟩).mono_of_mem_nhdsWithin hn
+  exact continuousOn_metricDerivNorm_of_smoothMetricFamily (I := ThreeModel)
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis (hg.toSmoothMetricFamilyUpTo P) gInf gRef a
 
 theorem MetricSmoothUpTo.terminal_convergence {g : ℝ → P.Metric} {u v : ℝ}
     (hg : P.MetricSmoothUpTo g (Icc u v)) (huv : u < v)
     {K : Set P.Carrier} (hK : IsCompact K) (a : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico u v, ∀ t ∈ Ioo d v, ∀ x ∈ K,
       metricDerivNorm a (g t) (g v) (g v) x < ε := by
-  have he (x : P.Carrier) :
-      {q : ℝ × P.Carrier | metricDerivNorm a (g q.1) (g v) (g v) q.2 < ε} ∈
-        𝓝[Icc u v] v ×ˢ 𝓝 x := by
-    have h := (hg.metricDerivNorm_continuousOn P (g v) (g v) a
-      (v, x) ⟨⟨huv.le, le_rfl⟩, mem_univ x⟩).eventually_lt_const
-        (by simpa only [metricDerivNorm_self] using hε)
-    simp only [nhdsWithin_prod_eq, nhdsWithin_univ] at h
-    exact h
-  have hprod : ∀ᶠ q in 𝓝[Icc u v] v ×ˢ 𝓝ˢ K,
-      metricDerivNorm a (g q.1) (g v) (g v) q.2 < ε :=
-    hK.mem_prod_nhdsSet_of_forall (fun x _ => he x)
-  have htime : ∀ᶠ t in 𝓝[Icc u v] v, ∀ x ∈ K,
-      metricDerivNorm a (g t) (g v) (g v) x < ε :=
-    hprod.curry.mono (fun _ ht => ht.self_of_nhdsSet)
-  have hleft : ∀ᶠ t in 𝓝[<] v, ∀ x ∈ K,
+  have h := tendstoUniformlyOn_metricDerivNorm_of_smoothMetricFamily (I := ThreeModel)
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis (hg.toSmoothMetricFamilyUpTo P) a huv
+    (subset_rfl : Icc u v ⊆ Icc u v) hK
+  rw [Metric.tendstoUniformlyOn_iff] at h
+  have h' : ∀ᶠ t in 𝓝[<] v, ∀ x ∈ K,
       metricDerivNorm a (g t) (g v) (g v) x < ε := by
-    have h := htime.filter_mono (nhdsWithin_mono v Ico_subset_Icc_self)
-    simpa only [nhdsWithin_Ico_eq_nhdsLT huv] using h
-  exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset huv).mp hleft
+    filter_upwards [h ε hε] with t ht x hx
+    have hnn : 0 ≤ metricDerivNorm a (g t) (g v) (g v) x := by
+      rw [metricDerivNorm]
+      positivity
+    have hxx := ht x hx
+    rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hnn] at hxx
+    exact hxx
+  exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset huv).mp h'
 
 theorem ClosedSlab.terminalRegularRegion_eq_univ {u v : ℝ} (G : P.ClosedSlab u v) :
     (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularRegion = univ := by

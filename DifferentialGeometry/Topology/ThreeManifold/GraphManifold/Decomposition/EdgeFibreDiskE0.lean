@@ -16,7 +16,7 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 universe u
 
-theorem fibreDisk_of_wholeDisk_trace_EFC (W : CompactCarrier.{u}) [W.model.Boundaryless]
+theorem fibreDisk_of_wholeDisk_trace (W : CompactCarrier.{u}) [W.model.Boundaryless]
     {B : Type*} (source : TopologicalSpace.Opens W.Carrier) (proj : source → B)
     (height : source → ℝ) (level : ℝ) (c : B) (O : TopologicalSpace.Opens W.Carrier)
     (h T : W.Carrier × ℝ → ℝ)
@@ -40,7 +40,7 @@ theorem fibreDisk_of_wholeDisk_trace_EFC (W : CompactCarrier.{u}) [W.model.Bound
       range φ = Subtype.val '' {x : source | proj x = c ∧ height x ≤ level} ∧
       range (φ ∘ cellBoundaryInclusion 2) =
         Subtype.val '' {x : source | proj x = c ∧ height x = level} := by
-  obtain ⟨φ, hφ, hr, hb, -⟩ := wholeDisk_of_compact_transverse_trace_opens_EFC O h T hh hT a level
+  obtain ⟨φ, hφ, hr, hb, -⟩ := wholeDisk_of_compact_transverse_trace_opens O h T hh hT a level
     hreg hface hQ hQO hloc hφ₀ hφ₀r hφ₀b
   exact ⟨φ, hφ, hr.trans hfin, hb.trans hrim⟩
 

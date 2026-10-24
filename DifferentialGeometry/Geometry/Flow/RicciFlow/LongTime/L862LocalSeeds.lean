@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -48,7 +49,7 @@ variable (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ�
 
 include hKL82
 
-theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
+theorem seeds_of_traced_family {w K τ₁ τ₂ : ℝ}
     (hw : 0 < w) (hK : 0 < K) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ α c c₁ : ℝ, 0 < α ∧ 2 * α ^ 2 < c ∧ 0 < c₁ ∧ c ≤ τ₁ ∧
       ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
@@ -75,7 +76,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
             ballVolume (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (α * r) := by
   obtain ⟨τ₀, K₀, hτ₀, _, _, hkl⟩ := hKL82 w hw
-  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
+  obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
   set κ : ℝ := min (1 / 8) (min τ₂ (1 / (K + 1))) with hκdef
   have hκ : 0 < κ := lt_min (by norm_num) (lt_min hτ₂ (by positivity))
   have hκ8 : κ ≤ 1 / 8 := min_le_left _ _
@@ -144,12 +145,12 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
   have hTFv := hTF v hav hvt
   have hr2 : 0 < r ^ 2 := by positivity
   constructor
-  · refine hasSmall_of_traced_S23 hTFv (by positivity) ?_ ?_ hK0 ?_
+  · refine hasSmall_of_traced hTFv (by positivity) ?_ ?_ hK0 ?_
     · have := mul_le_mul_of_nonneg_right hσκ hr.le
       linarith only [this, hr.le]
     · calc (σ * κ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * r ^ 2 := by ring
         _ ≤ τ₂ * r ^ 2 := mul_le_mul_of_nonneg_right hσκτ hr2.le
-    · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
+    · refine le_inv_of_mul_le_one (by positivity) ?_
       have he : K * (r ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         rw [show (Real.sqrt 3 * (σ * κ * r)) ^ 2 = 3 * (σ * κ * r) ^ 2 by
@@ -173,7 +174,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
         rw [he] at hv
         linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hkr2.le]
       have hKr : K * (r ^ 2)⁻¹ ≤ ((κ * r) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one_O12 hkr2 ?_
+        refine le_inv_of_mul_le_one hkr2 ?_
         have he : K * (r ^ 2)⁻¹ * (κ * r) ^ 2 = κ ^ 2 * K := by field_simp
         rwa [he]
       have hkr_le : κ * r ≤ r / 8 := by
@@ -181,7 +182,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
           _ = r / 8 := by ring
       have hwin : (top : ℝ) - τ₂ * r ^ 2 ≤ v := by
         linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hr2.le]
-      have hinputs := kl82_inputs_of_traced_family_O12 (hat := hat) X hK0 hkr_le hKr
+      have hinputs := inputs_of_traced_family (hat := hat) X hK0 hkr_le hKr
         hTF v hav hvt hwin
       obtain ⟨_, hvolv⟩ := hkl H top x (κ * r) (((top : ℝ) - v) / (κ * r) ^ 2)
         (K * (r ^ 2)⁻¹) v hvt
@@ -195,7 +196,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (κ * r / 4),
           SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-((κ * r / 4) ^ 2)⁻¹) := by
         intro q hq
-        refine (sectional_of_traced_O12 hTFv hK0 q
+        refine (sectional_of_traced hTFv hK0 q
           (riemannianBallOf_mono _ _ (by linarith only [hkr_le, hkr.le]) hq)).mono ?_
         have hsmall : ((κ * r) ^ 2)⁻¹ ≤ ((κ * r / 4) ^ 2)⁻¹ :=
           inv_anti₀ (by positivity) (by rw [div_pow]; linarith only [hkr2.le])

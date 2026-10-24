@@ -447,56 +447,6 @@ theorem finrank_real_prod_euclideanTwo :
     Module.finrank ℝ (ℝ × E2) = 1 + 1 + Module.finrank ℝ ℝ := by
   simp
 
-variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) ∞ Z]
-  [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) Z]
-  [CompleteSpace Z] [ConnectedSpace Z]
-
-theorem finiteSurface_edge_model_fibre_closedCell (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
-    (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
-    (hr : 3 ≤ r)
-    (hnorm : ∀ (x : Z) (w : TangentSpace (𝓡 2) x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x w w)))
-    (hK : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ k.sectionalCurvature x v w)
-    {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 100) :
-    ∃ δ₀ > 0, ∀ (z₀ : Z) (q : Z → ℝ) (δ : ℝ), 0 < δ → δ ≤ δ₀ → q z₀ = 0 →
-      (∀ y ∈ closedBall z₀ 10, 0 ≤ q y) →
-      (∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10, |dist (q y) (q y') - dist y y'| ≤ δ) →
-      (∀ t ∈ Icc (0 : ℝ) 10, ∃ y ∈ closedBall z₀ 10, |q y - t| ≤ δ) →
-      ∀ μ : ℝ, 0 < μ → μ < 1 / 100 →
-      ∃ (h : Z → ℝ) (W : Set Z) (hW : IsOpen W) (hW9 : closedBall z₀ 9 ⊆ W)
-        (hh : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ h W)
-        (h4 : ∀ x, dist x z₀ < 9 → h x = 4 → mvfderiv (𝓡 2) h x ≠ 0),
-        (∀ x, 21 / 10 ≤ dist x z₀ → dist x z₀ ≤ 9 → |h x - dist x z₀| < μ ∧
-          ∀ v ∈ k.finiteMinimizingDirectionsTo ({z₀} : Set Z) x, ∀ w : TangentSpace (𝓡 2) x,
-            |mvfderiv (𝓡 2) h x w + k.inner x v w| ≤ ε / 25 * Real.sqrt (k.inner x w w)) ∧
-        ∀ (Δ : ℝ) (hΔ : 0 < Δ),
-          letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
-            (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
-            (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
-            (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
-            (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-          Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯ {x : edgeModelCylinder z₀ Δ //
-              (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
-              0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2}) ∧
-          CompactSpace {x : edgeModelCylinder z₀ Δ //
-              (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
-              0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2} ∧
-          ConnectedSpace {x : edgeModelCylinder z₀ Δ //
-              (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
-              0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2} ∧
-          ∀ y : {x : edgeModelCylinder z₀ Δ //
-              (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
-              0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * h (x : ℝ × Z).2) : ℝ × ℝ).2},
-            (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔
-              h ((y : edgeModelCylinder z₀ Δ) : ℝ × Z).2 = 4 := by
-  obtain ⟨δ₀, hδ₀, hrow⟩ := finiteSurface_edge_model_core o k hr hnorm hK hε hε1
-  refine ⟨δ₀, hδ₀, fun z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
-  obtain ⟨h, ⟨W, hW, hW9, hh⟩, -, -, hcollar, hdisks, -, h4, -⟩ :=
-    hrow z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1
-  obtain ⟨-, -, -, b, hb, hrange, -⟩ := hdisks 4 ⟨by norm_num, by norm_num⟩
-  exact ⟨h, W, hW, hW9, hh, h4, hcollar, fun Δ hΔ =>
-    edgeModelCylinder_fibre_closedCell finrank_real_prod_euclideanTwo hW hW9 hh h4 hb hrange hΔ⟩
-
 end LFR24
 
 end DifferentialGeometry.Geometry.Collapse

@@ -63,9 +63,10 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongUniformClassYoungC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -116,7 +117,7 @@ private theorem stage_segment_of_finite_edist_CXSP
           (ENNReal.ofReal_lt_ofReal_iff (by dsimp only [ell]; positivity)).mpr
             (lt_add_one _)
     obtain ⟨len, γ, hlen, _hshort, hzero, hend, hsmooth, _hcomponent, hmin⟩ :=
-      exists_seed_segment_of_compact_CXSP g x y hball hxy
+      exists_seed_segment_of_compact g x y hball hxy
     have hd := hmin 0 ⟨le_rfl, hlen⟩ len ⟨hlen, le_rfl⟩
     rw [hzero, hend, zero_sub, abs_neg, abs_of_nonneg hlen] at hd
     have hlenEq : len = ell := by
@@ -124,10 +125,10 @@ private theorem stage_segment_of_finite_edist_CXSP
     subst len
     exact ⟨γ, hzero, hend, hsmooth, hmin⟩
 
-theorem exists_stage_escape_scalar_ray_CXSP
+theorem exists_stage_escape_scalar_ray
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcore : CanonicalLateTimeCore_P6X F ε C1 C2 Ctime)
+    (hcore : CanonicalLateTimeCore F ε C1 C2 Ctime)
     (Awork : ℝ) (hA : 0 < Awork) (idx : ℕ → ℕ)
     (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).horizon)
     (p anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
@@ -230,12 +231,12 @@ theorem exists_stage_escape_scalar_ray_CXSP
     change γ n v ∈ riemannianClosedBallOf
       (scaleMetric (Q (σ n)) (hQ (σ n)) (metric (σ n)))
       (anchor (σ n)) (rho + 1) at hphysical
-    rw [scaled_seed_closedBall_eq_CXSP] at hphysical
+    rw [scaled_seed_closedBall_eq] at hphysical
     have hQeq : Q (σ n) = Hbase * (r (σ n) ^ 2)⁻¹ := by
       rw [← div_eq_mul_inv, eq_div_iff (pow_ne_zero 2 (hsmall (σ n)).1.ne')]
       exact hscale (σ n)
     rw [hQeq] at hphysical
-    have hb := seed_closedBall_distance_CXSP (metric (σ n)) hHbase (hsmall (σ n)).1
+    have hb := seed_closedBall_distance (metric (σ n)) hHbase (hsmall (σ n)).1
       (by linarith : 0 ≤ rho + 1) hdAnchor le_rfl (hanchor (σ n)) _ hphysical
     exact hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
       (mul_pos hA (hsmall (σ n)).1)).mpr (mul_lt_mul_of_pos_right hfit (hsmall (σ n)).1))
@@ -303,7 +304,7 @@ theorem exists_stage_escape_scalar_ray_CXSP
     convert hhigh using 1
     funext n
     rw [hend n]
-  exact scalar_limit_tendsto_atTop_of_timeCore_segments_CXSP hcore Awork hA
+  exact scalar_limit_tendsto_atTop_of_timeCore_segments hcore Awork hA
     (fun n => idx (σ (φ n))) (fun n => t (σ (φ n))) (fun n => p (σ (φ n)))
     (fun n => r (σ (φ n))) (fun n => htime (σ (φ n)))
     (fun n => hsmall (σ (φ n))) (fun n => hvol (σ (φ n)))

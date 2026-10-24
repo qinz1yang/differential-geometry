@@ -14,7 +14,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hscal_sameSlab_of_isTracedRegion_P6M2 {Hs : ℕ → ObservedHistory.{u}}
+theorem hscal_sameSlab_of_isTracedRegion {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier} {R : ℕ → ℝ}
     {l : Filter ℕ} (hR : ∀ᶠ n in l, 0 < R n) {D T K ℓ₀ : ℝ} (hK : 0 ≤ K) (hℓ₀ : 0 < ℓ₀)
     (hℓD : ℓ₀ * Real.exp (9 * K * T) ≤ D)
@@ -40,11 +40,11 @@ theorem hscal_sameSlab_of_isTracedRegion_P6M2 {Hs : ℕ → ObservedHistory.{u}}
     rw [hexp, show Real.exp (9 * K * T) * (ℓ₀ / Real.sqrt (R n)) =
       ℓ₀ * Real.exp (9 * K * T) / Real.sqrt (R n) by ring, ← add_div]
     exact div_le_div_of_nonneg_right (by linarith) hsq.le
-  have h := scalar_le_on_ball_of_isTracedRegion_sameSlab_P6L2 (Hs n) (s n) (y n) hn
+  have h := scalar_le_on_ball_of_isTracedRegion_sameSlab (Hs n) (s n) (y n) hn
     (mul_nonneg hK hRn.le) (div_pos hℓ₀ hsq) hrad x hx τ h1 h2 h3 z hz
   linarith
 
-theorem exists_hscal_of_isTracedRegion_of_crossEvent_P6M2 {Hs : ℕ → ObservedHistory.{u}}
+theorem exists_hscal_of_isTracedRegion_of_crossEvent {Hs : ℕ → ObservedHistory.{u}}
     {s : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {y : ∀ n, ((Hs n).stageAt (s n)).Carrier}
     {aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} (hR : ∀ᶠ n in atTop, 0 < R n)
     {D T K ℓ₀ C₂ : ℝ} (hK : 0 ≤ K) (hℓ₀ : 0 < ℓ₀) (hℓD : ℓ₀ * Real.exp (9 * K * T) ≤ D)
@@ -89,7 +89,7 @@ theorem exists_hscal_of_isTracedRegion_of_crossEvent_P6M2 {Hs : ℕ → Observed
             ENNReal.ofReal (ℓ₀ / Real.sqrt (R n)) →
           metricScalarAt ((Hs n).stageMetric e.castSucc t') z ≤ C * R n)) := by
   refine ⟨max (9 * K) C₂, (by positivity : (0 : ℝ) ≤ 9 * K).trans (le_max_left _ _), ?_⟩
-  filter_upwards [hscal_sameSlab_of_isTracedRegion_P6M2 hR hK hℓ₀ hℓD htr, hcross, hR]
+  filter_upwards [hscal_sameSlab_of_isTracedRegion hR hK hℓ₀ hℓD htr, hcross, hR]
     with n h1 h2 hRn
   refine ⟨fun x hx τ a1 a2 a3 z hz => (h1 x hx τ a1 a2 a3 z hz).trans ?_,
     fun x hx v hav hvs hvT tr e h3 h4 t' b1 b2 b3 z hz =>

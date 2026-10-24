@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -20,17 +22,6 @@ variable (σ : CompactShape)
 theorem p_pos_aux {p : ℕ} (hp : 2 ≤ p) : (0 : ℝ) < p := by
   have : (2 : ℝ) ≤ p := by exact_mod_cast hp
   linarith
-
-
-
-
-
-
-
-
-
-
-
 
 theorem exp_mul_exp_neg (x : ℝ) : exp ((x : ℂ) * I) * exp (-((x : ℂ) * I)) = 1 := by
   rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
@@ -147,7 +138,7 @@ theorem conj_vertexTwo : conj σ.vertexTwo = σ.vertexTwo := by
   rw [vertexTwo_eq, Complex.conj_ofReal]
 
 theorem norm_vertexOne : ‖σ.vertexOne‖ = sideOneThree σ := by
-  rw [vertexOne_eq, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [vertexOne_eq, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (sideOneThree_pos h)]
 
 theorem norm_vertexTwo : ‖σ.vertexTwo‖ = sideTwoThree σ := by
@@ -272,12 +263,12 @@ theorem rotOne_eq_mul_mob (z : ℂ) :
 
 omit h in
 theorem norm_neg_exp (x : ℝ) : ‖-exp ((x : ℂ) * I)‖ = 1 := by
-  rw [norm_neg, Complex.norm_exp_ofReal_mul_I]
+  rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I]
 
 omit h in
 theorem norm_neg_exp_neg (x : ℝ) : ‖-exp (-((x : ℂ) * I))‖ = 1 := by
   rw [norm_neg, show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I]
+    _root_.Complex.norm_exp_ofReal_mul_I]
 
 theorem normSq_vertexTwo_ne_one : normSq σ.vertexTwo ≠ 1 := by
   have h1 := normSq_lt_one_of_norm_lt (norm_vertexTwo_lt_one h)
@@ -330,17 +321,9 @@ omit h in
 theorem wallSide_one_eq_neg_im (z : ℂ) :
     σ.wallSide 1 z = -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
   change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
-  rw [exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I_eq]
+  rw [exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I]
   simp only [mul_im, add_re, add_im, sub_re, sub_im, ofReal_re, ofReal_im, mul_re, I_re, I_im,
     conj_re, conj_im]
-  ring
-
-omit h in
-theorem wallSide_one_apply (z : ℂ) :
-    σ.wallSide 1 z = Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im := by
-  change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
-  rw [exp_ofReal_mul_I_eq]
-  simp only [mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re, I_re, I_im, conj_re, conj_im]
   ring
 
 theorem wallSide_two_apply (z : ℂ) : σ.wallSide 2 z =
@@ -349,7 +332,7 @@ theorem wallSide_two_apply (z : ℂ) : σ.wallSide 2 z =
       (1 - sideTwoThree σ ^ 2) * Real.cos σ.θ₂ * z.im := by
   change (-(exp ((σ.θ₂ : ℂ) * I) * ((z - σ.vertexTwo) *
     conj (1 - σ.eps * conj σ.vertexTwo * z)))).im = _
-  rw [CompactShape.eps_hyp h, exp_ofReal_mul_I_eq, vertexTwo_eq]
+  rw [CompactShape.eps_hyp h, exp_ofReal_mul_I, vertexTwo_eq]
   simp only [neg_im, mul_im, mul_re, add_re, add_im, sub_re, sub_im, ofReal_re, ofReal_im,
     I_re, I_im, conj_re, conj_im, one_re, one_im, map_sub, map_one, map_mul,
     Complex.conj_ofReal, normSq_apply]
@@ -365,7 +348,7 @@ theorem rotOne_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
     ring
   have him := congrArg Complex.im e
   rw [Complex.mul_im, ofReal_re, ofReal_im, mul_zero, zero_add] at him
-  rw [him, wallSide_one_apply, vertexOne_eq, exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I_eq]
+  rw [him, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_apply_sph, vertexOne_eq, exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I]
   simp only [neg_im, mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im, add_re,
     add_im, conj_re, conj_im, map_sub, map_one, map_mul, Complex.conj_ofReal, one_re, one_im,
     map_add, Complex.conj_I, neg_re, neg_im]

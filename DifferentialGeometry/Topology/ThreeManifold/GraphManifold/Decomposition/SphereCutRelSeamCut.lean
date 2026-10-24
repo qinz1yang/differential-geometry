@@ -170,8 +170,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       overlap := ?_
       external_exhausted := by rw [BoundaryTori.shrink_image]; exact hE
       external_seam_disjoint := ?_ } ?_
-  ·
-    refine eq_univ_of_forall fun y => ?_
+  · refine eq_univ_of_forall fun y => ?_
     by_cases hyZ : y ∈ Z
     · have hy : y ∈ range Pc.map := by rw [hPr]; exact Or.inr hyZ
       exact mem_iUnion.mpr ⟨0, hy⟩
@@ -195,13 +194,11 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       change (A j).map (eA j w) = y
       rw [hAm, hw', Ψ.symm_apply_apply]
       exact hFx
-  ·
-    intro c b
+  · intro c b
     cases b
     · exact drillSeamLift_source hκ (hΓs c) (eA (o c)) hκ2
     · exact shrinkHalfCollar_source _ ((div_le_one hν).mpr hκν) (hls c)
-  ·
-    intro c b τ s hs hs1
+  · intro c b τ s hs hs1
     cases b
     · change (A (o c)).map (drillSeamLift hκ (Γ c) (eA (o c)) (τ, halfSpacePoint s hs)) =
         (σ c).collar (τ, s)
@@ -211,8 +208,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         (τ, halfSpacePoint s hs)) = (σ c).collar (τ, -s)
       rw [hσ c]
       exact tubeSeam_inner_lift F Ψ (φ c) hκ Pc.map (lift c) hν hκν (hl c) τ hs hs1
-  ·
-    intro j
+  · intro j
     refine Fin.cases ?_ (fun j' => ?_) j
     · change (𝓡∂ 3).boundary Pc.Piece = _
       ext q
@@ -272,8 +268,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         · have hij : own i = j' := Fin.succ_injective _ h
           subst hij
           exact isBoundaryPoint_halfCollarZero _ (hℓs i) τ
-  ·
-    intro j j'
+  · intro j j'
     refine Fin.cases ?_ (fun j₁ => ?_) j <;> refine Fin.cases ?_ (fun j₂ => ?_) j' <;>
       intro q q' h
     · have hqq : q = q' := hPi h
@@ -305,8 +300,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         rw [← (eA j₁).apply_symm_apply q, ← (eA j₁).apply_symm_apply q', hηinj _ hz]
       subst hqq
       rfl
-  ·
-    intro i c
+  · intro i c
     refine disjoint_left.mpr fun y hy hyc => ?_
     have hp := ((E.shrink hδ hδ1).collar i).map_target hy
     have hy' := ((E.shrink hδ hδ1).collar i).right_inv hy
@@ -314,8 +308,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
     obtain ⟨hΨ, -, h2, hF, hFx, -⟩ := hport i _ hp
     rw [hσ c, ← hy', ← hFx] at hyc
     exact not_mem_tubeSeamCollar_target F Ψ φ hκ hκ1 c hF hΨ (h2 c) hyc
-  ·
-    intro j
+  · intro j
     refine Fin.cases ?_ (fun j' => ?_) j
     · exact ⟨P, hPR, ⟨e⟩⟩
     · exact ⟨L j', hLR j', ⟨eA j'⟩⟩

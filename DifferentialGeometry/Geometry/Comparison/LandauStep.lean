@@ -15,7 +15,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-theorem linearIndependent_of_orthonormal_S75 (g : SmoothRiemannianMetric I M) (y : M)
+theorem linearIndependent_of_orthonormal (g : SmoothRiemannianMetric I M) (y : M)
     (P : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (hP : ∀ i j, g.inner y (P i) (P j) = if i = j then 1 else 0) : LinearIndependent ℝ P := by
   classical
@@ -26,14 +26,14 @@ theorem linearIndependent_of_orthonormal_S75 (g : SmoothRiemannianMetric I M) (y
   simpa using h
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem abs_eval_orthonormal_le_S75 (g : SmoothRiemannianMetric I M) (y : M) {s : ℕ}
+theorem abs_eval_orthonormal_le (g : SmoothRiemannianMetric I M) (y : M) {s : ℕ}
     (P : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (hP : ∀ i j, g.inner y (P i) (P j) = if i = j then 1 else 0)
     (A : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s y)
     (slots : Fin s → Fin (Module.finrank ℝ E)) :
     |A (fun k => P (slots k))| ≤ Real.sqrt (normSq0S (I := I) g y s A) := by
   classical
-  have hli := linearIndependent_of_orthonormal_S75 g y P hP
+  have hli := linearIndependent_of_orthonormal g y P hP
   let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I y) :=
     basisOfLinearIndependentOfCardEqFinrank hli (by rw [Fintype.card_fin]; rfl)
   have hb : ∀ i, b i = P i := fun i => by simp [b]
@@ -44,7 +44,7 @@ theorem abs_eval_orthonormal_le_S75 (g : SmoothRiemannianMetric I M) (y : M) {s 
   simpa [component0S, hb] using this
 
 omit [SigmaCompactSpace M] in
-theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
+theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
     (C : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 2))
@@ -97,11 +97,11 @@ theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
         · simp only [Fin.cons_succ, V]
           rw [hP0 (slots j.succ)]
       rw [hcomp]
-      refine landau_geodesic_S75 g A B hB γ hℓ (fun t ht => (hPd t ht).2.1)
+      refine landau_geodesic g A B hB γ hℓ (fun t ht => (hPd t ht).2.1)
         (fun t ht => (hPd t ht).2.2.1) V (fun i t ht => (hPd t ht).2.2.2.1 _)
         (fun i t ht => (hPd t ht).2.2.2.2.1 _) ?_ ?_
       · intro t ht
-        exact (abs_eval_orthonormal_le_S75 g (γ t) (fun i => P i t) (hPd t ht).2.2.2.2.2.1
+        exact (abs_eval_orthonormal_le g (γ t) (fun i => P i t) (hPd t ht).2.2.2.2.2.1
           (A (γ t)) (fun k => slots k.succ)).trans (hα (γ t) (hPd t ht).1)
       · intro t ht
         have hslots : (Fin.cons (P a t) (Fin.cons (P a t) (fun k => V k t)) :
@@ -111,7 +111,7 @@ theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
           funext k
           refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun l => ?_) j) k <;> simp [V]
         rw [hW t ht, ← hC, hslots]
-        exact (abs_eval_orthonormal_le_S75 g (γ t) (fun i => P i t) (hPd t ht).2.2.2.2.2.1
+        exact (abs_eval_orthonormal_le g (γ t) (fun i => P i t) (hPd t ht).2.2.2.2.2.1
           (C (γ t)) _).trans (hβ (γ t) (hPd t ht).1)
     calc _ = |component0S (I := I) b (B x) slots| ^ 2 := (sq_abs _).symm
       _ ≤ _ := pow_le_pow_left₀ (abs_nonneg _) hM 2
@@ -119,7 +119,7 @@ theorem landau_step_S75 {s : ℕ} (g : SmoothRiemannianMetric I M)
         (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2 := Finset.sum_le_sum (fun slots _ => hentry slots)
     _ = _ := by simp
 
-theorem sqrt_step_bound_S75 {X N α β ℓ : ℝ} (hα : 0 ≤ α) (hℓ : 0 < ℓ) (hN : 1 ≤ N)
+theorem sqrt_step_bound {X N α β ℓ : ℝ} (hα : 0 ≤ α) (hℓ : 0 < ℓ) (hN : 1 ≤ N)
     (hX : X ≤ N * (4 * (Real.sqrt (α * β) + α / ℓ)) ^ 2) :
     Real.sqrt X ≤ (4 * N * (1 + 1 / ℓ)) * (Real.sqrt (α * β) + α) := by
   have hN0 : 0 ≤ N := by linarith

@@ -1,5 +1,11 @@
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Splitting
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
 
 set_option autoImplicit false
 noncomputable section

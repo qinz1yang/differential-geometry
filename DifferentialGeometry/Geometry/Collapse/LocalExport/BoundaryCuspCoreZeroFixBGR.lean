@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 universe u
 
@@ -30,7 +30,7 @@ namespace BoundaryCollarPacket
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε) {b : Fin P.cusp.count}
 
-theorem mem_collar_lt_ninetyTwo_of_band_BGR {x : W.Carrier} (hx : x ∈ P.collarBand_BAUGA b)
+theorem mem_collar_lt_ninetyTwo_of_band {x : W.Carrier} (hx : x ∈ P.collarBand b)
     (hη : P.height b x < 42) :
     x ∈ (P.cusp.collar b).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92} := by
   obtain ⟨q, ⟨h2, h98⟩, rfl⟩ := hx
@@ -41,12 +41,12 @@ theorem mem_collar_lt_ninetyTwo_of_band_BGR {x : W.Carrier} (hx : x ∈ P.collar
   change q.2.val 0 < 92
   linarith [(abs_lt.mp hq).1]
 
-theorem fixes_of_disjoint_collar_BGR {K' Z : Set W.Carrier} {Φ : ℝ → W.Carrier → W.Carrier}
-    (hK : ∀ x ∈ K', x ∈ P.collarBand_BAUGA b ∧ 38 < P.height b x ∧ P.height b x < 42)
+theorem fixes_of_disjoint_collar {K' Z : Set W.Carrier} {Φ : ℝ → W.Carrier → W.Carrier}
+    (hK : ∀ x ∈ K', x ∈ P.collarBand b ∧ 38 < P.height b x ∧ P.height b x < 42)
     (hfix : ∀ t x, x ∉ K' → Φ t x = x)
     (hZ : Disjoint Z ((P.cusp.collar b).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) :
     ∀ t, ∀ x ∈ Z, Φ t x = x := fun t x hx => hfix t x fun hxK =>
-  Set.disjoint_left.mp hZ hx (P.mem_collar_lt_ninetyTwo_of_band_BGR (hK x hxK).1 (hK x hxK).2.2)
+  Set.disjoint_left.mp hZ hx (P.mem_collar_lt_ninetyTwo_of_band (hK x hxK).1 (hK x hxK).2.2)
 
 end BoundaryCollarPacket
 
@@ -61,33 +61,33 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem flow_fixes_zeroBalls_BGR (hsep : S.SeparatedCollarZero_BIF)
+theorem flow_fixes_zeroBalls (hsep : S.SeparatedCollarZero)
     {u v : Fin S.packet.toBoundaryCollarPacket.cusp.count → W.Carrier → ℝ}
     {i : Fin S.packet.toBoundaryCollarPacket.cusp.count}
-    (hC : S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent_BCG6K u v i) :
+    (hC : S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent u v i) :
     ∃ (K' : Set W.Carrier) (Φ : ℝ → Diffeomorph W.model W.model W.Carrier W.Carrier ∞),
       IsCompact K' ∧
-      (∀ x ∈ K', x ∈ S.packet.toBoundaryCollarPacket.collarBand_BAUGA i ∧
+      (∀ x ∈ K', x ∈ S.packet.toBoundaryCollarPacket.collarBand i ∧
         38 < S.packet.toBoundaryCollarPacket.height i x ∧
         S.packet.toBoundaryCollarPacket.height i x < 42) ∧
       ContMDiff (𝓘(ℝ, ℝ).prod W.model) W.model ∞ (fun q : ℝ × W.Carrier => Φ q.1 q.2) ∧
       (∀ x, Φ 0 x = x) ∧ (∀ t x, x ∉ K' → Φ t x = x) ∧
       (∀ y, ¬ W.model.IsInteriorPoint y → ∀ᶠ z in 𝓝 y, ∀ t, Φ t z = z) ∧
-      (∀ t x, S.packet.toBoundaryCollarPacket.coreLevelT_BCG6K i (u i) (Real.smoothTransition t)
+      (∀ t x, S.packet.toBoundaryCollarPacket.coreLevelT i (u i) (Real.smoothTransition t)
         (Φ t x) = S.packet.toBoundaryCollarPacket.level i x) ∧
       (∀ τ ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1, ∀ x,
-        S.packet.toBoundaryCollarPacket.coreLevelT_BCG6K i (u i) τ (Φ t x) =
+        S.packet.toBoundaryCollarPacket.coreLevelT i (u i) τ (Φ t x) =
           S.packet.toBoundaryCollarPacket.level i x) ∧
       (∀ c : ℝ, Φ 1 '' {x | S.packet.toBoundaryCollarPacket.level i x ≤ c} =
-        {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i (u i) x ≤ c}) ∧
+        {x | S.packet.toBoundaryCollarPacket.coreLevel i (u i) x ≤ c}) ∧
       Φ 1 '' {x | S.packet.toBoundaryCollarPacket.level i x ≤ 40} =
-        S.packet.toBoundaryCollarPacket.cuspCore_BCG6K i u v ∧
+        S.packet.toBoundaryCollarPacket.cuspCore i u v ∧
       Φ 1 '' {x | S.packet.toBoundaryCollarPacket.level i x = 40} =
-        S.packet.toBoundaryCollarPacket.cuspFront_BCG6K i u v ∧
-      ∀ (z : S.zeroIndex_BCG6K) (t : ℝ), ∀ x ∈ S.zeroBall_BCG6K z, Φ t x = x := by
+        S.packet.toBoundaryCollarPacket.cuspFront i u v ∧
+      ∀ (z : S.zeroIndex) (t : ℝ), ∀ x ∈ S.zeroBall z, Φ t x = x := by
   obtain ⟨K', Φ, h1, hK, h3, h4, hfix, h6, h7, h8, h9, h10, h11⟩ := hC.whole_inner_collar
   refine ⟨K', Φ, h1, hK, h3, h4, hfix, h6, h7, h8, h9, h10, h11, fun z t x hx => ?_⟩
-  exact S.packet.toBoundaryCollarPacket.fixes_of_disjoint_collar_BGR (Φ := fun t y => Φ t y) hK
+  exact S.packet.toBoundaryCollarPacket.fixes_of_disjoint_collar (Φ := fun t y => Φ t y) hK
     hfix (hsep.2.1 z.1 z.2 i) t x hx
 
 end BoundarySupplyCore

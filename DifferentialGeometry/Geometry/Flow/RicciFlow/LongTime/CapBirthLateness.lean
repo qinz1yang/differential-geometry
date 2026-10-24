@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateSupplyP6LT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -36,7 +38,7 @@ private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases hk
   rfl
 
-theorem exists_static_scale_volume_lower_P6EV (q : CutoffParameters)
+theorem exists_static_scale_volume_lower (q : CutoffParameters)
     (heps : q.modelAccuracy ≤ 1 / 2) :
     ∃ κ r : ℝ, 0 < κ ∧ 0 < r ∧
       ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
@@ -104,7 +106,7 @@ private theorem finite_stage_volumes_P6EV (T : ℕ → ObservedHistory.{u}) (N :
   change v k j ≤ 1 + ∑ n, w n
   linarith only [hj, hk]
 
-theorem exists_early_output_volume_bound_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (B : ℝ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ≤ B →
@@ -180,8 +182,8 @@ private theorem scale_lower_of_volume_P6EV {κ r V S : ℝ}
   have hstrict := (mul_lt_mul_of_pos_left hza hV).trans_le haV
   linarith only [hmul, hcubeV, hstrict]
 
-theorem exists_uniform_static_scale_lower_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+theorem exists_uniform_static_scale_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) :
@@ -190,8 +192,8 @@ theorem exists_uniform_static_scale_lower_P6EV {P : OrientedThreeStage.{u}} {g :
     lt_of_lt_of_le (by norm_num) q.recenterConstant_ge_four
   have hε : 0 < (1 / 2 : ℝ) / q.recenterConstant := div_pos (by norm_num) hΛ
   obtain ⟨B, hB⟩ := eventually_atTop.mp (hlim.eventually (gt_mem_nhds hε))
-  obtain ⟨V, hV, hvol⟩ := exists_early_output_volume_bound_P6EV F B
-  obtain ⟨κ, r, hκ, hr, hwindow⟩ := exists_static_scale_volume_lower_P6EV q heps
+  obtain ⟨V, hV, hvol⟩ := exists_early_output_volume_bound F B
+  obtain ⟨κ, r, hκ, hr, hwindow⟩ := exists_static_scale_volume_lower q heps
   let sE : ℝ := (min 1 (κ * r ^ 3 / V)) ^ 2
   let sL : ℝ := (2 * q.neckRadius 0 ^ 2)⁻¹
   have hsE : 0 < sE :=
@@ -211,12 +213,12 @@ theorem exists_uniform_static_scale_lower_P6EV {P : OrientedThreeStage.{u}} {g :
     have hΛδ : q.recenterConstant * q.delta ((F.tower.history n).time i.succ) ≤ 1 / 2 := by
       have hh := (le_div_iff₀ hΛ).mp hd
       simpa only [mul_comm] using hh
-    have hscale := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_P6LT
+    have hscale := RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record
       (records n i) hΛδ le_rfl (hanti (by simp) ht0 ht0) b
     exact (min_le_right sE sL).trans hscale.le
 
-theorem young_cap_birth_late_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords_C11S F q)
+theorem young_cap_birth_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (heps : q.modelAccuracy ≤ 1 / 2) (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hlim : Tendsto q.delta atTop (𝓝 0)) :
@@ -225,7 +227,7 @@ theorem young_cap_birth_late_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
       t - (F.tower.history n).time i.succ ≤ θ * ((records n i).static b).neck.scale⁻¹ →
       B ≤ (F.tower.history n).time i.succ ∧ t ≤ 2 * (F.tower.history n).time i.succ := by
   obtain ⟨s₀, hs₀, hscale⟩ :=
-    exists_uniform_static_scale_lower_P6EV F q records hcan heps hanti hlim
+    exists_uniform_static_scale_lower F q records hcan heps hanti hlim
   intro θ hθ B
   let D : ℝ := θ * s₀⁻¹
   refine ⟨max 1 (max (2 * D) (B + D)),
@@ -237,16 +239,16 @@ theorem young_cap_birth_late_P6EV {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hT2 := (le_max_right (2 * D) (B + D)).trans ((le_max_right _ _).trans ht)
   constructor <;> linarith only [hage', hT1, hT2]
 
-theorem young_cap_birth_late_of_scrsPlus_P6EV {pB : CutoffParameters}
+theorem young_cap_birth_late_of_scrsPlus {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
-    (h : SameConstructionRetentionSupplyPlus_C11GT6 T) (heps : pB.modelAccuracy ≤ 1 / 2) :
+    {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
+    (h : SameConstructionRetentionSupplyPlus T) (heps : pB.modelAccuracy ≤ 1 / 2) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-      (records : CutoffRecords_C11S F q),
+      (records : CutoffRecords F q),
       F.tower = T.toChain.tower ∧
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t ∧
-        q.neckRadius t = (chainDiagonal_C11A T.toChain).neckRadius t) ∧
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
+        q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
       q.recenterConstant = pB.recenterConstant ∧
       ∀ θ : ℝ, 0 ≤ θ → ∀ B : ℝ, ∃ Tq : ℝ, 0 < Tq ∧
         ∀ n (i : Fin (F.tower.history n).eventCount) (b) (t : ℝ), Tq ≤ t →
@@ -257,6 +259,6 @@ theorem young_cap_birth_late_of_scrsPlus_P6EV {pB : CutoffParameters}
     rw [hsame.2.2.2.2.2.1]
     exact heps
   exact ⟨F, q, records, hsame.1, hsame.2.1, hsame.2.2.2.2.2.2,
-    young_cap_birth_late_P6EV F q records hcaps.1 hqeps hprof.2.1 hprof.2.2⟩
+    young_cap_birth_late F q records hcaps.1 hqeps hprof.2.1 hprof.2.2⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 

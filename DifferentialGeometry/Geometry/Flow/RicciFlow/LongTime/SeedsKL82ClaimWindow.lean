@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_late_bad_start_O30 (good : ℝ → Prop) {a top η : ℝ} (hη : 0 < η)
+theorem exists_late_bad_start (good : ℝ → Prop) {a top η : ℝ} (hη : 0 < η)
     (hat : a ≤ top) (hmono : ∀ s s', s ≤ s' → good s → good s') (htop : good top)
     (ha : ¬ good a) :
     ∃ a', a ≤ a' ∧ a' < top ∧ ¬ good a' ∧ ∀ s, a' + η ≤ s → good s := by
@@ -42,7 +42,7 @@ theorem exists_late_bad_start_O30 (good : ℝ → Prop) {a top η : ℝ} (hη : 
   · intro s hs
     exact hgood_above s (by have := le_max_right a (st - η / 2); linarith)
 
-def traceRestrict_O30 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+def traceRestrict {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {e : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle e)
     {first' : Fin (H.eventCount + 1)} (h : first ≤ first') (hle' : first' ≤ last) :
     BackwardPointTrace H first' last hle' e where
@@ -50,16 +50,16 @@ def traceRestrict_O30 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount 
   endpoint_eq := A.endpoint_eq
   crossing i hf hl := A.crossing i (h.trans hf) hl
 
-theorem isRmBoundedBy_restrict_O30 {H : ObservedHistory.{u}} {a s t : Icc (0 : ℝ) H.horizon}
+theorem isRmBoundedBy_restrict {H : ObservedHistory.{u}} {a s t : Icc (0 : ℝ) H.horizon}
     {hat : a ≤ t} (has : a ≤ s) (hst : s ≤ t) {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {K : ℝ} (hA : A.isRmBoundedBy (hat := hat) K) :
-    (traceRestrict_O30 A (H.activeStage_mono has) (H.activeStage_mono hst)).isRmBoundedBy
+    (traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hst)).isRmBoundedBy
       (hat := hst) K :=
   ⟨fun u hsu hut => hA.1 u (has.trans hsu) hut,
     fun i hf hl => hA.2 i ((H.activeStage_mono has).trans hf) hl⟩
 
-theorem kl82_window_volume_O30
+theorem window_volume
     (hboot : ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
       {p q : (H.stageAt t).Carrier}
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -85,7 +85,7 @@ theorem kl82_window_volume_O30
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-        traceEDist_CX11 H (hat := hat) X A v hav hvt ≤
+        traceEDist H (hat := hat) X A v hav hvt ≤
           ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
             16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
     (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
@@ -116,7 +116,7 @@ theorem kl82_window_volume_O30
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) := by
   set C' : ℝ := C₀ / 2 + B₀ / 2 + 1 with hC'
   have hC'pos : 0 < C' := by positivity
-  obtain ⟨τ₁, hτ₁, -, hVT⟩ := volume_transfer_of_distance_CX11.{u} C'
+  obtain ⟨τ₁, hτ₁, -, hVT⟩ := volume_transfer_of_distance.{u} C'
   set τ₂ : ℝ := min (C' / 768) (3 / (65536 * C')) with hτ₂
   have hτ₂pos : 0 < τ₂ := lt_min (by positivity) (by positivity)
   refine ⟨min (min τ₁ 1) τ₂, lt_min (lt_min hτ₁ one_pos) hτ₂pos,
@@ -187,7 +187,7 @@ theorem kl82_window_volume_O30
     have hzr0 : z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
       lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith))
-    exact ricci_le_inv_time_of_claim_O25 _ z hs hsr hC₀ (hsec v hav hvt z hzr0)
+    exact ricci_le_inv_time_of_claim _ z hs hsr hC₀ (hsec v hav hvt z hzr0)
       (hclv v hav hvt hav' z hz) w'
   refine hVT H a top hat x0 X w r0 τ K hw hr0 hτ hτ₁' ha ?_ hsec ?_ hvol
   · intro q hq
@@ -207,7 +207,7 @@ theorem kl82_window_volume_O30
         ENNReal.ofReal r0 := lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal (by linarith))
     have hb := hboot H hat X A (C := C') (ρ := r0) (R0 := 3 * r0 / 8) hC'pos hr0 hdr0
       (by linarith) (by linarith) hSF' hRic v hav hvt
-    rw [traceEDist_at_stage_CX11 H X A v hav hvt (H.activeStage v) rfl
+    rw [traceEDist_at_stage H X A v hav hvt (H.activeStage v) rfl
       (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
     have hδv : 16 * Real.sqrt (C' / 3) * (Real.sqrt ((top : ℝ) - a) -
         Real.sqrt ((v : ℝ) - a)) ≤ 16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0 := by

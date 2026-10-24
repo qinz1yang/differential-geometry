@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
 import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -122,26 +123,6 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology
 
 section Carrier
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
-  {HX : Type*} [TopologicalSpace HX] {IX : ModelWithCorners ℝ E HX} [IX.Boundaryless]
-  {X : Type*} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold IX ∞ X]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-  [T2Space N] [CompactSpace N] [ConnectedSpace N]
-
-theorem TransportedCarrier.exists_smooth_sectional_nonneg (hdim : Module.finrank ℝ E = 3)
-    {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N) (hr : 3 ≤ r) {n : WithTop ℕ∞} (hn : 2 ≤ n)
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
-    (hsec : ∀ (x : N) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
-    ∃ h : SmoothRiemannianMetric IX (TransportedCarrier F.toHomeomorph),
-      Riemannian.SectionalBoundedBelow h 0 := by
-  have hmr : (2 : WithTop ℕ∞) + 1 ≤ (r : WithTop ℕ∞) :=
-    WithTop.coe_le_coe.mpr hr
-  exact MetricSmoothing.exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
-    hdim le_rfl (TransportedCarrier.metric F g hn hmr)
-    (TransportedCarrier.metric_sectionalCurvature_nonneg F g hn hmr hr le_rfl hn hsec)
 
 end Carrier
 

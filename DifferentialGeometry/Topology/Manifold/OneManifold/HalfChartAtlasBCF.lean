@@ -17,7 +17,7 @@ open DifferentialGeometry.Topology.Manifold.OneManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-structure HalfChart_BCF (Bs T : Set H) where
+structure HalfChart (Bs T : Set H) where
   L : H →L[ℝ] ℝ
   κ : ℝ
   π : ℝ → H
@@ -34,28 +34,28 @@ structure HalfChart_BCF (Bs T : Set H) where
   isOpen_O : IsOpen O
   inter_eq : T ∩ O = π '' (V ∩ Ici 0)
 
-namespace HalfChart_BCF
+namespace HalfChart
 
-variable {Bs T : Set H} (d : HalfChart_BCF Bs T)
+variable {Bs T : Set H} (d : Topology.HalfChart Bs T)
 
-theorem exists_param_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
+theorem exists_param {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) :
     d.L z + d.κ ∈ d.V ∩ Ici 0 ∧ d.π (d.L z + d.κ) = z := by
   have hz : z ∈ d.π '' (d.V ∩ Ici 0) := d.inter_eq ▸ ⟨hzT, hzO⟩
   obtain ⟨t, ht, rfl⟩ := hz
   rw [d.coord t (d.V_subset ht.1)]
   exact ⟨ht, rfl⟩
 
-theorem coord_nonneg_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : 0 ≤ d.L z + d.κ :=
-  (d.exists_param_BCF hzT hzO).1.2
+theorem coord_nonneg {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : 0 ≤ d.L z + d.κ :=
+  (d.exists_param hzT hzO).1.2
 
-theorem mem_base_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : z ∈ Bs := by
-  obtain ⟨ht, hz⟩ := d.exists_param_BCF hzT hzO
+theorem mem_base {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O) : z ∈ Bs := by
+  obtain ⟨ht, hz⟩ := d.exists_param hzT hzO
   rw [← hz]
   exact d.mem _ (d.V_subset ht.1)
 
-theorem continuousOn_π_BCF : ContinuousOn d.π d.W := d.smooth.continuousOn
+theorem continuousOn_π : ContinuousOn d.π d.W := d.smooth.continuousOn
 
-theorem injOn_π_BCF : InjOn d.π d.W := fun s hs t ht hst => by
+theorem injOn_π : InjOn d.π d.W := fun s hs t ht hst => by
   rw [← d.coord s hs, ← d.coord t ht, hst]
 
 open scoped Classical in
@@ -67,7 +67,7 @@ theorem invF_val (y₀ : T) {x : EuclideanHalfSpace 1} (h : d.π (x.val 0) ∈ T
   unfold invF
   rw [dite_eq_left h]
 
-theorem π_mem_of_target_BCF {x : EuclideanHalfSpace 1} (hx : x.val 0 ∈ d.V) :
+theorem π_mem_of_target {x : EuclideanHalfSpace 1} (hx : x.val 0 ∈ d.V) :
     d.π (x.val 0) ∈ T ∩ d.O :=
   d.inter_eq ▸ ⟨x.val 0, ⟨hx, x.2⟩, rfl⟩
 
@@ -78,25 +78,25 @@ def toChart (y₀ : T) : OpenPartialHomeomorph T (EuclideanHalfSpace 1) where
   target := {x | x.val 0 ∈ d.V}
   map_source' := by
     intro z hz
-    have h := d.exists_param_BCF z.2 hz
+    have h := d.exists_param z.2 hz
     change (halfPt (d.L z + d.κ)).val 0 ∈ d.V
     rw [halfPt_val_zero_of_nonneg h.1.2]
     exact h.1.1
   map_target' := by
     intro x hx
-    have hmem := d.π_mem_of_target_BCF hx
+    have hmem := d.π_mem_of_target hx
     change ((d.invF y₀ x : T) : H) ∈ d.O
     rw [d.invF_val y₀ hmem.1]
     exact hmem.2
   left_inv' := by
     intro z hz
-    have h := d.exists_param_BCF z.2 hz
+    have h := d.exists_param z.2 hz
     have hv : (halfPt (d.L z + d.κ)).val 0 = d.L z + d.κ := halfPt_val_zero_of_nonneg h.1.2
     apply Subtype.ext
     rw [d.invF_val y₀ (by rw [hv, h.2]; exact z.2), hv, h.2]
   right_inv' := by
     intro x hx
-    have hmem := d.π_mem_of_target_BCF hx
+    have hmem := d.π_mem_of_target hx
     change halfPt (d.L ((d.invF y₀ x : T) : H) + d.κ) = x
     rw [d.invF_val y₀ hmem.1, d.coord _ (d.V_subset hx)]
     exact halfPt_coord x
@@ -108,9 +108,9 @@ def toChart (y₀ : T) : OpenPartialHomeomorph T (EuclideanHalfSpace 1) where
   continuousOn_invFun := by
     refine Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr ?_
     have hc : ContinuousOn (fun x : EuclideanHalfSpace 1 => d.π (x.val 0)) {x | x.val 0 ∈ d.V} :=
-      d.continuousOn_π_BCF.comp continuous_coord.continuousOn fun x hx => d.V_subset hx
+      d.continuousOn_π.comp continuous_coord.continuousOn fun x hx => d.V_subset hx
     refine hc.congr fun x hx => ?_
-    exact d.invF_val y₀ (d.π_mem_of_target_BCF hx).1
+    exact d.invF_val y₀ (d.π_mem_of_target hx).1
 
 @[simp] theorem toChart_apply (y₀ : T) (z : T) :
     d.toChart y₀ z = halfPt (d.L z + d.κ) := rfl
@@ -123,15 +123,15 @@ theorem toChart_target (y₀ : T) :
 
 theorem toChart_symm_apply_val (y₀ : T) {x : EuclideanHalfSpace 1}
     (hx : x ∈ (d.toChart y₀).target) : (((d.toChart y₀).symm x : T) : H) = d.π (x.val 0) :=
-  d.invF_val y₀ (d.π_mem_of_target_BCF hx).1
+  d.invF_val y₀ (d.π_mem_of_target hx).1
 
-theorem mem_relInterior_of_pos_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
+theorem mem_relInterior_of_pos {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     (hpos : 0 < d.L z + d.κ) :
     z ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
-  obtain ⟨ht, hz⟩ := d.exists_param_BCF hzT hzO
+  obtain ⟨ht, hz⟩ := d.exists_param hzT hzO
   obtain ⟨G, hG, hGB⟩ := d.relOpen
   set J : Set ℝ := d.V ∩ Ioi 0 with hJ
-  refine mem_image_interior_preimage_val_iff.mpr ⟨d.mem_base_BCF hzT hzO,
+  refine mem_image_interior_preimage_val_iff.mpr ⟨d.mem_base hzT hzO,
     G ∩ (fun w => d.L w + d.κ) ⁻¹' J,
     hG.inter ((d.isOpen_V.inter isOpen_Ioi).preimage (d.L.continuous.add continuous_const)),
     ⟨?_, ht.1, hpos⟩, ?_⟩
@@ -144,15 +144,15 @@ theorem mem_relInterior_of_pos_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     have : d.π s ∈ T ∩ d.O := d.inter_eq ▸ ⟨s, ⟨hsJ.1, mem_Ici.mpr (le_of_lt hsJ.2)⟩, rfl⟩
     exact this.1
 
-theorem not_mem_relInterior_of_eq_zero_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
+theorem not_mem_relInterior_of_eq_zero {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     (hzero : d.L z + d.κ = 0) :
     z ∉ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
   intro hz
   obtain ⟨-, G, hG, hzG, hGT⟩ := mem_image_interior_preimage_val_iff.mp hz
-  obtain ⟨ht, hπ⟩ := d.exists_param_BCF hzT hzO
+  obtain ⟨ht, hπ⟩ := d.exists_param hzT hzO
   rw [hzero] at ht hπ
   have hW : d.W ∈ 𝓝 (0 : ℝ) := d.isOpen_W.mem_nhds (d.V_subset ht.1)
-  have hcont : ContinuousAt d.π 0 := d.continuousOn_π_BCF.continuousAt hW
+  have hcont : ContinuousAt d.π 0 := d.continuousOn_π.continuousAt hW
   have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), d.π s ∈ G ∩ d.O :=
     hcont.preimage_mem_nhds ((hG.inter d.isOpen_O).mem_nhds (hπ ▸ ⟨hzG, hzO⟩))
   have h2 : ∀ᶠ s in 𝓝 (0 : ℝ), s ∈ d.W := hW
@@ -161,21 +161,21 @@ theorem not_mem_relInterior_of_eq_zero_BCF {z : H} (hzT : z ∈ T) (hzO : z ∈ 
   obtain ⟨s, ⟨hsGO, hsW⟩, hs0⟩ := hev.exists
   have hsT : d.π s ∈ T := hGT ⟨hsGO.1, d.mem s hsW⟩
   obtain ⟨r, hr, hrs⟩ : d.π s ∈ d.π '' (d.V ∩ Ici 0) := d.inter_eq ▸ ⟨hsT, hsGO.2⟩
-  have : r = s := d.injOn_π_BCF (d.V_subset hr.1) hsW hrs
+  have : r = s := d.injOn_π (d.V_subset hr.1) hsW hrs
   exact absurd (this ▸ hr.2 : (0 : ℝ) ≤ s) (not_le.mpr hs0)
 
-theorem val_symm_of_mem_range_BCF {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
+theorem val_symm_of_mem_range {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
     ((𝓡∂ 1).symm x).val = x := by
   obtain ⟨p, rfl⟩ := hx
   rw [ModelWithCorners.left_inv]
   rfl
 
-theorem contDiffOn_π_comp_BCF :
+theorem contDiffOn_π_comp :
     ContDiffOn ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => d.π (x 0)) {x | x 0 ∈ d.W} :=
   d.smooth.comp (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff.contDiffOn
     fun _ hx => hx
 
-theorem contDiffOn_transition_BCF (d' : HalfChart_BCF Bs T) (y₀ y₀' : T) :
+theorem contDiffOn_transition (d' : HalfChart Bs T) (y₀ y₀' : T) :
     ContDiffOn ℝ ∞ ((𝓡∂ 1) ∘ ((d.toChart y₀).symm ≫ₕ d'.toChart y₀') ∘ (𝓡∂ 1).symm)
       ((𝓡∂ 1).symm ⁻¹' ((d.toChart y₀).symm ≫ₕ d'.toChart y₀').source ∩ range (𝓡∂ 1)) := by
   have hsingle : ContDiff ℝ ∞ (fun r : ℝ => EuclideanSpace.single (0 : Fin 1) r) := by
@@ -190,83 +190,83 @@ theorem contDiffOn_transition_BCF (d' : HalfChart_BCF Bs T) (y₀ y₀' : T) :
   have hg : ContDiffOn ℝ ∞
       (fun x : EuclideanSpace ℝ (Fin 1) => EuclideanSpace.single (0 : Fin 1) (d'.L (d.π (x 0)) + d'.κ))
       {x | x 0 ∈ d.W} :=
-    hsingle.comp_contDiffOn ((d'.L.contDiff.comp_contDiffOn d.contDiffOn_π_comp_BCF).add
+    hsingle.comp_contDiffOn ((d'.L.contDiff.comp_contDiffOn d.contDiffOn_π_comp).add
       contDiffOn_const)
   refine (hg.mono ?_).congr ?_
   · rintro x ⟨hx, hxr⟩
     have h1 : ((𝓡∂ 1).symm x).val 0 ∈ d.V := hx.1
-    rw [val_symm_of_mem_range_BCF hxr] at h1
+    rw [val_symm_of_mem_range hxr] at h1
     exact d.V_subset h1
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range_BCF hxr
+    have hval := val_symm_of_mem_range hxr
     have htgt : (𝓡∂ 1).symm x ∈ (d.toChart y₀).target := hx.1
     have hz := d.toChart_symm_apply_val y₀ htgt
     rw [hval] at hz
     have hzO : (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) ∈ d'.O := hx.2
-    have hnn := d'.coord_nonneg_BCF ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
+    have hnn := d'.coord_nonneg ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
     rw [hz] at hnn
     change (𝓡∂ 1) (halfPt (d'.L (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) + d'.κ)) = _
     rw [hz, model_halfPt hnn]
 
-theorem toChart_val_zero_BCF (y₀ : T) {z : T} (hz : (z : H) ∈ d.O) :
+theorem toChart_val_zero (y₀ : T) {z : T} (hz : (z : H) ∈ d.O) :
     (d.toChart y₀ z).val 0 = d.L z + d.κ :=
-  halfPt_val_zero_of_nonneg (d.coord_nonneg_BCF z.2 hz)
+  halfPt_val_zero_of_nonneg (d.coord_nonneg z.2 hz)
 
-end HalfChart_BCF
+end HalfChart
 
-structure HalfChartCover_BCF (Bs T : Set H) where
-  chart : T → HalfChart_BCF Bs T
+structure HalfChartCover (Bs T : Set H) where
+  chart : T → HalfChart Bs T
   mem : ∀ y : T, (y : H) ∈ (chart y).O
 
-namespace HalfChartCover_BCF
+namespace HalfChartCover
 
-variable {Bs T : Set H} (A : HalfChartCover_BCF Bs T)
+variable {Bs T : Set H} (A : Topology.HalfChartCover Bs T)
 
-theorem subset_base_BCF (A : HalfChartCover_BCF Bs T) : T ⊆ Bs := fun y hy =>
-  (A.chart ⟨y, hy⟩).mem_base_BCF hy (A.mem ⟨y, hy⟩)
+theorem subset_base (A : HalfChartCover Bs T) : T ⊆ Bs := fun y hy =>
+  (A.chart ⟨y, hy⟩).mem_base hy (A.mem ⟨y, hy⟩)
 
-abbrev chartedSpace_BCF : ChartedSpace (EuclideanHalfSpace 1) T where
+abbrev chartedSpace : ChartedSpace (EuclideanHalfSpace 1) T where
   atlas := range fun y : T => (A.chart y).toChart y
   chartAt y := (A.chart y).toChart y
   mem_chart_source y := A.mem y
   chart_mem_atlas y := ⟨y, rfl⟩
 
-theorem mem_atlas_BCF :
-    letI := A.chartedSpace_BCF
-    ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T), e = d.toChart y₀ := by
+theorem mem_atlas :
+    letI := A.chartedSpace
+    ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T), e = d.toChart y₀ := by
   rintro e ⟨y, rfl⟩
   exact ⟨A.chart y, y, rfl⟩
 
-end HalfChartCover_BCF
+end HalfChartCover
 
 section Atlas
 
 variable {Bs T : Set H} [ChartedSpace (EuclideanHalfSpace 1) T]
 
-theorem isManifold_of_halfCharts_BCF
-    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
+theorem isManifold_of_halfCharts
+    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T),
       e = d.toChart y₀) :
     IsManifold (𝓡∂ 1) ∞ T := by
   apply isManifold_of_contDiffOn
   intro e e' he he'
   obtain ⟨d, y₀, rfl⟩ := hA e he
   obtain ⟨d', y₀', rfl⟩ := hA e' he'
-  exact d.contDiffOn_transition_BCF d' y₀ y₀'
+  exact d.contDiffOn_transition d' y₀ y₀'
 
-theorem val_comp_extChartAt_symm_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
+theorem val_comp_extChartAt_symm {d : HalfChart Bs T} {y₀ y : T}
     (he : chartAt (EuclideanHalfSpace 1) y = d.toChart y₀) :
     (fun x => (((extChartAt (𝓡∂ 1) y).symm x : T) : H)) =ᶠ[𝓝[range (𝓡∂ 1)] (extChartAt (𝓡∂ 1) y y)]
       fun x => d.π (x 0) := by
   filter_upwards [extChartAt_target_mem_nhdsWithin (I := 𝓡∂ 1) y] with x hx
   rw [extChartAt_target] at hx
-  have hval := HalfChart_BCF.val_symm_of_mem_range_BCF hx.2
+  have hval := HalfChart.val_symm_of_mem_range hx.2
   have htgt : (𝓡∂ 1).symm x ∈ (d.toChart y₀).target := by
     have h := hx.1
     rw [he] at h
     exact h
   rw [extChartAt_coe_symm, Function.comp_apply, he, d.toChart_symm_apply_val y₀ htgt, hval]
 
-theorem extChartAt_self_mem_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
+theorem extChartAt_self_mem {d : HalfChart Bs T} {y₀ y : T}
     (he : chartAt (EuclideanHalfSpace 1) y = d.toChart y₀) :
     (extChartAt (𝓡∂ 1) y y) 0 ∈ d.V ∧ d.π ((extChartAt (𝓡∂ 1) y y) 0) = y := by
   have hyO : (y : H) ∈ d.O := by
@@ -275,14 +275,14 @@ theorem extChartAt_self_mem_BCF {d : HalfChart_BCF Bs T} {y₀ y : T}
     exact h
   have h0 : (extChartAt (𝓡∂ 1) y y) 0 = d.L y + d.κ := by
     rw [extChartAt_coe, Function.comp_apply, he]
-    exact d.toChart_val_zero_BCF y₀ hyO
+    exact d.toChart_val_zero y₀ hyO
   rw [h0]
-  exact ⟨(d.exists_param_BCF y.2 hyO).1.1, (d.exists_param_BCF y.2 hyO).2⟩
+  exact ⟨(d.exists_param y.2 hyO).1.1, (d.exists_param y.2 hyO).2⟩
 
 variable [IsManifold (𝓡∂ 1) ∞ T]
 
-theorem isInteriorPoint_iff_BCF
-    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
+theorem isInteriorPoint_iff
+    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T),
       e = d.toChart y₀) {y : T} :
     (𝓡∂ 1).IsInteriorPoint y ↔ (y : H) ∈ Subtype.val '' interior (Subtype.val ⁻¹' T : Set Bs) := by
   obtain ⟨d, y₀, he⟩ := hA _ (chart_mem_atlas (EuclideanHalfSpace 1) y)
@@ -291,17 +291,17 @@ theorem isInteriorPoint_iff_BCF
     rw [he] at h
     exact h
   rw [isInteriorPoint_iff_coord_pos (chart_mem_atlas (EuclideanHalfSpace 1) y)
-    (mem_chart_source (EuclideanHalfSpace 1) y), he, d.toChart_val_zero_BCF y₀ hyO]
+    (mem_chart_source (EuclideanHalfSpace 1) y), he, d.toChart_val_zero y₀ hyO]
   constructor
-  · exact d.mem_relInterior_of_pos_BCF y.2 hyO
+  · exact d.mem_relInterior_of_pos y.2 hyO
   · intro hy
     by_contra hle
-    exact d.not_mem_relInterior_of_eq_zero_BCF y.2 hyO
-      (le_antisymm (not_lt.mp hle) (d.coord_nonneg_BCF y.2 hyO)) hy
+    exact d.not_mem_relInterior_of_eq_zero y.2 hyO
+      (le_antisymm (not_lt.mp hle) (d.coord_nonneg y.2 hyO)) hy
 
 omit [IsManifold (𝓡∂ 1) ∞ T] in
-theorem contMDiff_val_BCF
-    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
+theorem contMDiff_val
+    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T),
       e = d.toChart y₀) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (Subtype.val : T → H) := by
   intro y
@@ -309,22 +309,22 @@ theorem contMDiff_val_BCF
   rw [contMDiffAt_iff]
   refine ⟨continuous_subtype_val.continuousAt, ?_⟩
   rw [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp]
-  have hmem := (extChartAt_self_mem_BCF he).1
+  have hmem := (extChartAt_self_mem he).1
   have hg : ContDiffAt ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 1) => d.π (x 0)) (extChartAt (𝓡∂ 1) y y) :=
-    d.contDiffOn_π_comp_BCF.contDiffAt
+    d.contDiffOn_π_comp.contDiffAt
       ((d.isOpen_W.preimage (EuclideanSpace.proj (0 : Fin 1)).continuous).mem_nhds
         (d.V_subset hmem))
-  exact hg.contDiffWithinAt.congr_of_eventuallyEq (val_comp_extChartAt_symm_BCF he)
-    ((val_comp_extChartAt_symm_BCF he).self_of_nhdsWithin
+  exact hg.contDiffWithinAt.congr_of_eventuallyEq (val_comp_extChartAt_symm he)
+    ((val_comp_extChartAt_symm he).self_of_nhdsWithin
       (extChartAt_target_subset_range y (mem_extChartAt_target y)))
 
 omit [IsManifold (𝓡∂ 1) ∞ T] in
-theorem mfderiv_val_injective_BCF
-    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart_BCF Bs T) (y₀ : T),
+theorem mfderiv_val_injective
+    (hA : ∀ e ∈ atlas (EuclideanHalfSpace 1) T, ∃ (d : HalfChart Bs T) (y₀ : T),
       e = d.toChart y₀) (y : T) :
     Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (Subtype.val : T → H) y) := by
   obtain ⟨d, y₀, he⟩ := hA _ (chart_mem_atlas (EuclideanHalfSpace 1) y)
-  have hmem := (extChartAt_self_mem_BCF he).1
+  have hmem := (extChartAt_self_mem he).1
   set p₀ := extChartAt (𝓡∂ 1) y y with hp₀
   set c := p₀ 0 with hc
   have hW : d.W ∈ 𝓝 c := d.isOpen_W.mem_nhds (d.V_subset hmem)
@@ -342,12 +342,12 @@ theorem mfderiv_val_injective_BCF
     hπd.hasFDerivAt.comp p₀
       ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).hasFDerivAt (x := p₀))
   have hmd : MDifferentiableAt (𝓡∂ 1) 𝓘(ℝ, H) (Subtype.val : T → H) y :=
-    ((contMDiff_val_BCF hA) y).mdifferentiableAt (by simp)
+    ((contMDiff_val hA) y).mdifferentiableAt (by simp)
   have hw : writtenInExtChartAt (𝓡∂ 1) 𝓘(ℝ, H) y (Subtype.val : T → H) =ᶠ[𝓝[range (𝓡∂ 1)] p₀]
       fun x => d.π (x 0) := by
     unfold writtenInExtChartAt
     rw [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp]
-    exact val_comp_extChartAt_symm_BCF he
+    exact val_comp_extChartAt_symm he
   have hp₀r : p₀ ∈ range (𝓡∂ 1) := extChartAt_target_subset_range y (mem_extChartAt_target y)
   have hfd : mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (Subtype.val : T → H) y =
       (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (deriv d.π c)).comp

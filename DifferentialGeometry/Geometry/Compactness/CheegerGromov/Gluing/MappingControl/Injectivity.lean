@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -12,8 +13,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Set Filter _root_.Topology Bundle Manifold
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -117,7 +118,7 @@ theorem HasStageJetConvergence.inj_tail
   have hxy : dist y x < rho0 :=
     hxyHalf.trans_le (by linarith [hrho, hrho_le])
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le hx
+    Metric.closedBall_subset_closedBall hR0s.le hx
   obtain ⟨alpha, z, hzx, hball, hcoord⟩ := hbuffer k x hxLarge
   let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
   let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)

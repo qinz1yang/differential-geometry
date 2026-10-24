@@ -8,7 +8,7 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -30,18 +30,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_zero_end_fibre74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hy : y ∈ C.slimFacePoints_ZSP35) :
-    ∃ k : P.zero.finite_centres.toFinset, C.slimMap_ZSP35 ⁻¹' {y} =
-      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
+    (hy : y ∈ C.slimFacePoints) :
+    ∃ k : P.zero.finite_centres.toFinset, C.slimMap ⁻¹' {y} =
+      frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
   obtain ⟨k, hk⟩ := mem_iUnion.mp hy
   obtain ⟨p, ⟨hpF, hpU⟩, rfl⟩ := hk
-  exact ⟨k, C.zsp03_slim_face_fibre_ZSP35 hεr k hpF hpU⟩
+  exact ⟨k, C.slim_face_fibre hεr k hpF hpU⟩
 
 end Gaf02ChainEJA
 
@@ -62,26 +62,26 @@ theorem exists_zeroFace_of_preconnected74 (i : Fin Zr.count) {s : Set W.Carrier}
     rw [h] at hz
     obtain ⟨x, hx, -⟩ := hz
     exact ⟨x, hx⟩
-  refine ⟨Sum.inl ⟨i, ActualComponent.of hx⟩, ?_⟩
+  refine ⟨Sum.inl ⟨i, Component.of hx⟩, ?_⟩
   change s = (Zr.piece i).map '' connectedComponentIn _ x
   rw [hB.connectedComponentIn hx, h]
   rfl
 
 end Kernel
 
-namespace ClosedChainEZRowsSource_RGC
+namespace ClosedChainEZRowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem zero_end_face74 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
+theorem zero_end_face74 (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (zero : ZSP02SmoothExit74 S) {n : ℕ} {E : BoundaryTori W n} {Cu : CuspCores W E}
-    (hεr : εr < 1 / 2) {y : ClosedBlock74 S} (hy : y ∈ S.chain.slimFacePoints_ZSP35)
-    (hs : IsPreconnected (M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹' {y})))
-    (hne : (M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹' {y})).Nonempty) :
+    (hεr : εr < 1 / 2) {y : ClosedBlock74 S} (hy : y ∈ S.chain.slimFacePoints)
+    (hs : IsPreconnected (M.ψ '' (S.chain.slimMap ⁻¹' {y})))
+    (hne : (M.ψ '' (S.chain.slimMap ⁻¹' {y})).Nonempty) :
     ∃ F : NeighbourFace zero.rows Cu,
-      M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹' {y}) = neighbourSet F := by
+      M.ψ '' (S.chain.slimMap ⁻¹' {y}) = neighbourSet F := by
   obtain ⟨k, hk⟩ := S.chain.slim_zero_end_fibre74 hεr hy
   obtain ⟨σ, hσ⟩ := zero.link
   obtain ⟨-, hbd, -⟩ := hσ (σ.symm k)
@@ -90,6 +90,6 @@ theorem zero_end_face74 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
   rw [hbd, hk]
   rfl
 
-end ClosedChainEZRowsSource_RGC
+end ClosedChainEZRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

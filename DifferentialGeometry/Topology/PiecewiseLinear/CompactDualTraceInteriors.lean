@@ -16,7 +16,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem compact_vertex_subset_edge_of_mem
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (w : Section34CompactVertexIndex K K) (e : Section34CompactEdgeIndex K K) {x : E3}
+    (w : CompactVertexIndex K K) (e : CompactEdgeIndex K K) {x : E3}
     (hxV : x ∈ compactDualVertexBall M K w) (hxD : x ∈ compactDualSplitDisk M K hKM e) :
     w.1 ⊆ e.1 :=
   compact_vertex_split_incidence hKM w e (singleton_centroid_eq_compactVertexIndex w).symm
@@ -24,7 +24,7 @@ private theorem compact_vertex_subset_edge_of_mem
 
 private theorem compact_face_eq_of_mem
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces] (hKM : K.faces ⊆ M.faces)
-    (s t : Section34CompactSimplexIndex K 3) {x : E3}
+    (s t : CompactSimplexIndex K 3) {x : E3}
     (hxs : x ∈ compactDualResidualCell M K s.1) (hxt : x ∈ compactDualResidualCell M K t.1) :
     s = t := by
   by_contra hne
@@ -32,7 +32,7 @@ private theorem compact_face_eq_of_mem
 
 private theorem compact_edge_eq_of_mem
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
-    (e f : Section34CompactEdgeIndex K K) {x : E3}
+    (e f : CompactEdgeIndex K K) {x : E3}
     (hxe : x ∈ compactDualSplitDisk M K hKM e) (hxf : x ∈ compactDualSplitDisk M K hKM f) :
     e = f := by
   by_contra hne
@@ -42,9 +42,9 @@ open Classical in
 theorem compactDualPatch_inter_patch_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (p q : Section34CompactPatchIndex K K) (hpq : p ≠ q) :
+    (p q : CompactPatchIndex K K) (hpq : p ≠ q) :
     compactDualCutCell M K hKM (.patch p) ∩ compactDualCutCell M K hKM (.patch q) ⊆
       compactDualCutBoundary M K hKM (.patch p) ∪
         compactDualCutBoundary M K hKM (.patch q) := by
@@ -56,23 +56,23 @@ theorem compactDualPatch_inter_patch_subset_boundary
         ⟨hx.1.2, hx.2.2⟩)
     have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM e p.1.1.2.1 ⟨x, hxE, hx.1.1⟩
-    let i : Section34CompactEdgeArcIndex K K := ⟨(p.1.1, e), hinc⟩
+    let i : CompactEdgeArcIndex K K := ⟨(p.1.1, e), hinc⟩
     have hwe := compact_vertex_subset_edge_of_mem M K hKM p.1.2 e hx.1.2 hxE
     exact Or.inl (hstep (.edgeArc i) (.patch p) ⟨rfl, hwe⟩ ⟨hx.1.1, hxE⟩)
   · obtain ⟨s, hs, -, hxS⟩ := exists_compact_faceDisk_of_tetra_inter M K hKM
       p.1.1 q.1.1 ht ⟨hx.1.1, hx.2.1⟩
     have hinc := section34Incident_of_nonempty_compactDualVertexBall_inter_faceDisk
       M K hKM p.1.2 s ⟨x, hx.1.2, hxS⟩
-    let a : Section34CompactArcIndex K K := ⟨(s, p.1.2), hinc⟩
+    let a : CompactArcIndex K K := ⟨(s, p.1.2), hinc⟩
     exact Or.inl (hstep (.faceArc a) (.patch p) ⟨rfl, hs⟩ ⟨hx.1.2, hxS⟩)
 
 open Classical in
 theorem compactDualPatch_inter_faceArc_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (p : Section34CompactPatchIndex K K) (a : Section34CompactArcIndex K K) :
+    (p : CompactPatchIndex K K) (a : CompactArcIndex K K) :
     compactDualCutCell M K hKM (.patch p) ∩ compactDualCutCell M K hKM (.faceArc a) ⊆
       compactDualCutBoundary M K hKM (.patch p) ∪
         compactDualCutBoundary M K hKM (.faceArc a) := by
@@ -86,7 +86,7 @@ theorem compactDualPatch_inter_faceArc_subset_boundary
         ⟨hx.1.2, hx.2.1⟩)
     have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM e a.1.1.2.1 ⟨x, hxE, hx.2.2⟩
-    let q : Section34CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
+    let q : CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
     have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 e hx.2.1 hxE
     exact Or.inr (hstep (.markedPoint q) (.faceArc a) ⟨rfl, hwe⟩ ⟨hxE, hx.2.2⟩)
 
@@ -94,9 +94,9 @@ open Classical in
 theorem compactDualPatch_inter_edgeArc_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (p : Section34CompactPatchIndex K K) (i : Section34CompactEdgeArcIndex K K) :
+    (p : CompactPatchIndex K K) (i : CompactEdgeArcIndex K K) :
     compactDualCutCell M K hKM (.patch p) ∩ compactDualCutCell M K hKM (.edgeArc i) ⊆
       compactDualCutBoundary M K hKM (.patch p) ∪
         compactDualCutBoundary M K hKM (.edgeArc i) := by
@@ -108,23 +108,23 @@ theorem compactDualPatch_inter_edgeArc_subset_boundary
       p.1.1 i.1.1 ht ⟨hx.1.1, hx.2.1⟩
     have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM i.1.2 s.2.1 ⟨x, hx.2.2, hxS⟩
-    let q : Section34CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
+    let q : CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
     exact Or.inr (hstep (.markedPoint q) (.edgeArc i) ⟨rfl, hs⟩ ⟨hx.2.2, hxS⟩)
 
 open Classical in
 theorem compactDualPatch_inter_markedPoint_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3)
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (p : Section34CompactPatchIndex K K) (q : Section34CompactMarkIndex K K) :
+    (p : CompactPatchIndex K K) (q : CompactMarkIndex K K) :
     compactDualCutCell M K hKM (.patch p) ∩ compactDualCutCell M K hKM (.markedPoint q) ⊆
       compactDualCutBoundary M K hKM (.patch p) ∪
         compactDualCutBoundary M K hKM (.markedPoint q) := by
   intro x hx
   have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM q.1.2 p.1.1.2.1 ⟨x, hx.2.1, hx.1.1⟩
-  let i : Section34CompactEdgeArcIndex K K := ⟨(p.1.1, q.1.2), hinc⟩
+  let i : CompactEdgeArcIndex K K := ⟨(p.1.1, q.1.2), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM p.1.2 q.1.2 hx.1.2 hx.2.1
   exact Or.inl (hstep (.edgeArc i) (.patch p) ⟨rfl, hwe⟩ ⟨hx.1.1, hx.2.1⟩)
 
@@ -132,9 +132,9 @@ open Classical in
 theorem compactDualFaceArc_inter_faceArc_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (a b : Section34CompactArcIndex K K) (hab : a ≠ b) :
+    (a b : CompactArcIndex K K) (hab : a ≠ b) :
     compactDualCutCell M K hKM (.faceArc a) ∩ compactDualCutCell M K hKM (.faceArc b) ⊆
       compactDualCutBoundary M K hKM (.faceArc a) ∪
         compactDualCutBoundary M K hKM (.faceArc b) := by
@@ -146,7 +146,7 @@ theorem compactDualFaceArc_inter_faceArc_subset_boundary
       ⟨hx.1.1, hx.2.1⟩)
   have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM e a.1.1.2.1 ⟨x, hxE, hx.1.2⟩
-  let p : Section34CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
+  let p : CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 e hx.1.1 hxE
   exact Or.inl (hstep (.markedPoint p) (.faceArc a) ⟨rfl, hwe⟩ ⟨hxE, hx.1.2⟩)
 
@@ -154,16 +154,16 @@ open Classical in
 theorem compactDualFaceArc_inter_edgeArc_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3)
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (a : Section34CompactArcIndex K K) (i : Section34CompactEdgeArcIndex K K) :
+    (a : CompactArcIndex K K) (i : CompactEdgeArcIndex K K) :
     compactDualCutCell M K hKM (.faceArc a) ∩ compactDualCutCell M K hKM (.edgeArc i) ⊆
       compactDualCutBoundary M K hKM (.faceArc a) ∪
         compactDualCutBoundary M K hKM (.edgeArc i) := by
   intro x hx
   have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM i.1.2 a.1.1.2.1 ⟨x, hx.2.2, hx.1.2⟩
-  let p : Section34CompactMarkIndex K K := ⟨(a.1.1, i.1.2), hinc⟩
+  let p : CompactMarkIndex K K := ⟨(a.1.1, i.1.2), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 i.1.2 hx.1.1 hx.2.2
   exact Or.inl (hstep (.markedPoint p) (.faceArc a) ⟨rfl, hwe⟩ ⟨hx.2.2, hx.1.2⟩)
 
@@ -171,9 +171,9 @@ open Classical in
 theorem compactDualFaceArc_inter_markedPoint_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (a : Section34CompactArcIndex K K) (p : Section34CompactMarkIndex K K) :
+    (a : CompactArcIndex K K) (p : CompactMarkIndex K K) :
     compactDualCutCell M K hKM (.faceArc a) ∩ compactDualCutCell M K hKM (.markedPoint p) ⊆
       compactDualCutBoundary M K hKM (.faceArc a) ∪
         compactDualCutBoundary M K hKM (.markedPoint p) := by
@@ -186,9 +186,9 @@ open Classical in
 theorem compactDualEdgeArc_inter_edgeArc_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (i j : Section34CompactEdgeArcIndex K K) (hij : i ≠ j) :
+    (i j : CompactEdgeArcIndex K K) (hij : i ≠ j) :
     compactDualCutCell M K hKM (.edgeArc i) ∩ compactDualCutCell M K hKM (.edgeArc j) ⊆
       compactDualCutBoundary M K hKM (.edgeArc i) ∪
         compactDualCutBoundary M K hKM (.edgeArc j) := by
@@ -199,16 +199,16 @@ theorem compactDualEdgeArc_inter_edgeArc_subset_boundary
     i.1.1 j.1.1 ht ⟨hx.1.1, hx.2.1⟩
   have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM i.1.2 s.2.1 ⟨x, hx.1.2, hxS⟩
-  let p : Section34CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
+  let p : CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
   exact Or.inl (hstep (.markedPoint p) (.edgeArc i) ⟨rfl, hs⟩ ⟨hx.1.2, hxS⟩)
 
 open Classical in
 theorem compactDualEdgeArc_inter_markedPoint_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces)
-    (hstep : ∀ l m, Section34CompactCutStep l m →
+    (hstep : ∀ l m, CompactCutStep l m →
       compactDualCutCell M K hKM l ⊆ compactDualCutBoundary M K hKM m)
-    (i : Section34CompactEdgeArcIndex K K) (p : Section34CompactMarkIndex K K) :
+    (i : CompactEdgeArcIndex K K) (p : CompactMarkIndex K K) :
     compactDualCutCell M K hKM (.edgeArc i) ∩ compactDualCutCell M K hKM (.markedPoint p) ⊆
       compactDualCutBoundary M K hKM (.edgeArc i) ∪
         compactDualCutBoundary M K hKM (.markedPoint p) := by
@@ -221,7 +221,7 @@ theorem compactDualEdgeArc_inter_markedPoint_subset_boundary
 open Classical in
 theorem compactDualMarkedPoint_inter_markedPoint_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces] (hKM : K.faces ⊆ M.faces)
-    (p q : Section34CompactMarkIndex K K) (hpq : p ≠ q) :
+    (p q : CompactMarkIndex K K) (hpq : p ≠ q) :
     compactDualCutCell M K hKM (.markedPoint p) ∩ compactDualCutCell M K hKM (.markedPoint q) ⊆
       compactDualCutBoundary M K hKM (.markedPoint p) ∪
         compactDualCutBoundary M K hKM (.markedPoint q) := by

@@ -67,7 +67,7 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
     _ = _ := by
       apply Finset.sum_congr rfl
       intro i _
-      rw [rm04_eq_inner_riem, g.symm]
+      rw [eq_inner_riem, g.symm]
 
 theorem HasPositiveSectionalCurvature.exists_positive_ricci_bound [CompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : HasPositiveSectionalCurvature g)

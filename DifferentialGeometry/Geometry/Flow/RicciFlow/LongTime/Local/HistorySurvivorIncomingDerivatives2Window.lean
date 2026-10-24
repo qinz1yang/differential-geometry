@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalPullTerminalBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvatureWindow
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -33,7 +34,7 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
-theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P6WA
+theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
@@ -101,7 +102,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_P
     have heq : 6 * C * (s - (s - θ / Q)) * (A * Q) = 6 * C * θ * A := by field_simp; ring
     rwa [heq]
   obtain ⟨hrange, gBound, hBoundSlabs, hBoundLast, hterminal, hsol, hRm⟩ :=
-    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window_P6WA first last hle G L
+    H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window first last hle G L
       hinit K U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs' htime'
   let T : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K)

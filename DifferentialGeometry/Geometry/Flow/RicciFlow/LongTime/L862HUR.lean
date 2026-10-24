@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862StripR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -20,14 +21,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hUR {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose ∧
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
     ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
       ∃ B c C₀ b₀ T₀ : ℝ, 0 < B ∧ 0 < c ∧ c ≤ ℓ ∧ 1 ≤ C₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
-      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory_CX2 s;
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
       ∀ (u : Icc (0 : ℝ) N.horizon), T₀ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
       ∀ (x : (N.stageAt u).Carrier) (r : ℝ), 0 < r → r ≤ b₀ * Real.sqrt u →
       ∀ (a : Icc (0 : ℝ) N.horizon) (hau : a ≤ u)
@@ -36,7 +37,7 @@ theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ m (i : Fin (F.tower.history m).eventCount),
           (F.tower.history m).time i.succ ∈ Icc ((a : ℝ) - c * r ^ 2) a →
           ∀ h, C₀ * (Hp.records m i).nominalRadius h ≤ r) →
-        Reg_O77 N hau X r →
+        Reg N hau X r →
         ∀ y : (N.stageAt a).Carrier,
         y ∈ riemannianBallOf (N.stageMetric (N.activeStage a) a)
             (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau)) (r / 2) →
@@ -55,7 +56,7 @@ theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Z : BackwardPointTrace N (N.activeStage ae) (N.activeStage a) (N.activeStage_mono haa)
             (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau))),
           (ae : ℝ) = a - c * r ^ 2 ∧
-          Reg_O77 N (haa.trans hau) (X.concat Z) r ∧
+          Reg N (haa.trans hau) (X.concat Z) r ∧
           ∀ (v : Icc (0 : ℝ) N.horizon) (hav : ae ≤ v) (hva : v ≤ a),
             ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v)
                 ((X.concat Z).point (N.activeStage v) (N.activeStage_mono hav)
@@ -63,8 +64,8 @@ theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
               metricScalarAt (N.stageMetric (N.activeStage v) v) q ≤ B / r ^ 2 := by
   intro σ ℓ wst hσ hσ1 hℓ hwst
   obtain ⟨B, c, C₀, b₀, T₀, hB, hc, hcℓ, hC₀, hb₀, hT₀, hS⟩ :=
-    strip_R_O79 Hp (seedStrip_big_O69 Hp) ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof_C11E.{u}).choose_spec.2 Hp hprof)
-      (DifferentialGeometry.RicciFlow.LongTime.hrc_of_decay_C11S Hp hdec) σ ℓ wst hσ hσ1 hℓ hwst
+    strip_R Hp (seedStrip_big Hp) ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof)
+      (DifferentialGeometry.RicciFlow.LongTime.hrc_of_decay Hp hdec) σ ℓ wst hσ hσ1 hℓ hwst
   refine ⟨B, c, C₀, b₀, T₀, hB, hc, hcℓ, hC₀, hb₀, hT₀, ?_⟩
   intro s N u hTu hus x r hr hrb a hau X hua hbud hReg y hy hseed
   obtain ⟨ae, haa, Z, hae, hZ, hZout⟩ := hS s u hTu hus r hr hrb a hau hua
@@ -79,7 +80,7 @@ theorem hUR_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
           metricScalarAt (N.stageMetric (N.activeStage v) v) q ≤ B / r ^ 2 ∧
           SectionalBoundedBelowAt (N.stageMetric (N.activeStage v) v) q (-(r ^ 2)⁻¹) :=
     fun v hav hva q hq => hZ v hav hva q (riemannianBallOf_mono _ _ hr20 hq)
-  refine ⟨ae, haa, Z, hae, reg_of_outgoing_O77 N (haa.trans hau) (X.concat Z) ?_ ?_ ?_, ?_⟩
+  refine ⟨ae, haa, Z, hae, reg_of_outgoing N (haa.trans hau) (X.concat Z) ?_ ?_ ?_, ?_⟩
   · intro v hav hvu q hq
     rcases le_total v a with hva | hav'
     · rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq

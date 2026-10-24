@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
+import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -56,7 +57,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomo
         (riemann_pullback_isAlgCurvForm S t x (ι t x))) (J ×ˢ (Set.univ : Set M)) := by
   apply Bundle.ExteriorPower.contMDiffOnSpacetimeEndomorphism_traceNormalizedCurvatureEndomorphism F V _
     (fun t x => riemann_pullback_isAlgCurvForm S t x (ι t x))
-  exact ((rm04_contMDiffOn_regular_of_solution S hS).mono
+  exact ((contMDiffOn_regular_of_solution S hS).mono
     (Set.prod_mono hJD Set.Subset.rfl)).multilinear_bundle_comp (fun _ => hι)
 
 omit [I.Boundaryless] in
@@ -86,7 +87,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
         TotalSpace (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)
           (Bundle.continuousMultilinearMap ℝ 4 E (TangentSpace I : M → Type _))))
       (J ×ˢ (Set.univ : Set M)) :=
-    contMDiffOn_zero_iff.mpr ((rm04_continuousOn_carrier_of_solution S hS).mono
+    contMDiffOn_zero_iff.mpr ((continuousOn_carrier_of_solution S hS).mono
       (Set.prod_mono hJD Set.Subset.rfl))
   have hιzero : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] E)) 0
       (fun p : ℝ × M => TotalSpace.mk' (F →L[ℝ] E) p.2

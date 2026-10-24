@@ -20,17 +20,17 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [MetricSpace M₂] [ChartedSpace E3 M₂]
   {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {H : Finset Ea → Set M₂} {cr : Section34VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
-  {fbl fblBd tgtD tgtDBd : Section34SimplexIndex 𝒦 3 → Set M₂}
-  {tgtA tgtABd : Section34ArcIndex 𝒦 𝒦' → Set M₂}
-  {tgtP : Section34MarkIndex 𝒦 𝒦' → Set M₂}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace E3 M₂] in
-theorem Section34CutFrame.vertexBallImage_inter_inter_eq_empty
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd)
+theorem CutFrame.vertexBallImage_inter_inter_eq_empty
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : InjOn f₁ (section34CutNeighborhood src))
-    {w₁ w₂ w₃ : Section34VertexIndex 𝒦 𝒦'} (h₁₂ : w₁ ≠ w₂) (h₁₃ : w₁ ≠ w₃)
+    {w₁ w₂ w₃ : VertexIndex 𝒦 𝒦'} (h₁₂ : w₁ ≠ w₂) (h₁₃ : w₁ ≠ w₃)
     (h₂₃ : w₂ ≠ w₃) :
     section34VertexBallImage src f₁ w₁ ∩ section34VertexBallImage src f₁ w₂ ∩
       section34VertexBallImage src f₁ w₃ = ∅ := by
@@ -38,7 +38,7 @@ theorem Section34CutFrame.vertexBallImage_inter_inter_eq_empty
   obtain ⟨⟨hx₁, hx₂⟩, hx₃⟩ := hx
   obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ h₁₂ hx₁ hx₂
   obtain ⟨a, b, -, habe, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-  have hw : ∀ w : Section34VertexIndex 𝒦 𝒦',
+  have hw : ∀ w : VertexIndex 𝒦 𝒦',
       x ∈ section34VertexBallImage src f₁ w → w = a ∨ w = b := fun w hxw =>
     eq_or_eq_of_section34VertexIndex_subset e habe
       (hcut.subset_of_mem_splitDiskImage hf₁ hxe hxw)
@@ -50,23 +50,23 @@ theorem Section34CutFrame.vertexBallImage_inter_inter_eq_empty
     | exact h₂₃ (h2.trans h3.symm)
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Section34NormalPlus.exists_mem_nhds_frontier_subset_residual
-    (hdata : Section34NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+theorem NormalPlus.exists_mem_nhds_frontier_subset_residual
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
       (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
       (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    {t : Section34SimplexIndex 𝒦 4} {R W : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
-    (hfr : frontier R ⊆ (⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+    {t : SimplexIndex 𝒦 4} {R W : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
         section34VertexBallImage src f₁ w) ∪
-      ⋃ (s : Section34SimplexIndex 𝒦 3) (_ : Section34Incident s.1 t.1), tgtD s)
-    (hint : Disjoint (interior R) (⋃ (w : Section34VertexIndex 𝒦 𝒦')
-      (_ : Section34Incident w.1 t.1), section34VertexBallImage src f₁ w))
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
     (hDc : ∀ s, IsClosed (tgtD s)) (hW : IsPLCellOn 3 W (frontier W))
-    (hWt : W ⊆ ⋃ (w : Section34VertexIndex 𝒦 𝒦') (_ : Section34Incident w.1 t.1),
+    (hWt : W ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
       section34VertexBallImage src f₁ w)
     {y : M₂} (hyR : y ∈ R) (hyW : y ∈ frontier W)
-    (hyV : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 t.1 →
+    (hyV : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t.1 →
       y ∈ section34VertexBallImage src f₁ w → section34VertexBallImage src f₁ w ⊆ W)
-    (hyD : ∀ s : Section34SimplexIndex 𝒦 3, Section34Incident s.1 t.1 → y ∉ tgtD s) :
+    (hyD : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → y ∉ tgtD s) :
     ∃ U ∈ 𝓝 y, U ∩ frontier W ⊆ R ∧ U \ W ⊆ interior R := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
@@ -74,13 +74,13 @@ theorem Section34NormalPlus.exists_mem_nhds_frontier_subset_residual
     1 t.2.1
   have hVc : ∀ u, IsClosed (section34VertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isCompact.isClosed
-  have hfin : {u : Section34VertexIndex 𝒦 𝒦' |
-      Section34Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u}.Finite :=
+  have hfin : {u : VertexIndex 𝒦 𝒦' |
+      Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u}.Finite :=
     hVfin.subset fun u hu => hu.1
-  let F := (⋃ u ∈ {u : Section34VertexIndex 𝒦 𝒦' |
-      Section34Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u},
+  let F := (⋃ u ∈ {u : VertexIndex 𝒦 𝒦' |
+      Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u},
         section34VertexBallImage src f₁ u) ∪
-      ⋃ s ∈ {s : Section34SimplexIndex 𝒦 3 | Section34Incident s.1 t.1}, tgtD s
+      ⋃ s ∈ {s : SimplexIndex 𝒦 3 | Incident s.1 t.1}, tgtD s
   have hFc : IsClosed F :=
     (hfin.isClosed_biUnion fun u _ => hVc u).union
       ((finite_setOf_section34Incident t).isClosed_biUnion fun s _ => hDc s)

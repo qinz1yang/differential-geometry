@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HtransESmallDeltaCXHB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,11 +20,11 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem smallDeltaLateRecords_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smallDeltaLateRecords_of_late_linked_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F q)
+    (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) {eps : ℝ} (heps : 0 < eps) :
-    SmallDeltaLateRecords_CXHB2 F eps := by
+    SmallDeltaLateRecords F eps := by
   intro ind c hc Kh i hlate
   obtain ⟨T, hT⟩ := hP5L 0 1 0 one_pos
   have hδev : ∀ᶠ t in atTop, q.delta t < eps := hδq.eventually (eventually_lt_nhds heps)
@@ -34,30 +36,30 @@ theorem smallDeltaLateRecords_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Me
     exact e ▸ hk
   filter_upwards [hev] with k hk
   obtain ⟨p, hpδ, -, -, -, -, -, -, records, -⟩ := hT (ind k)
-  refine ⟨p.rescale_P6N (c k) (hc k),
-    (records (i k) ((le_max_left _ _).trans hk)).rescale_P6M (c k) (hc k), ?_⟩
+  refine ⟨p.rescale (c k) (hc k),
+    (records (i k) ((le_max_left _ _).trans hk)).rescale (c k) (hc k), ?_⟩
   change p.delta (c k * (Kh k).time (i k).succ) ≤ eps
   have e : c k * (Kh k).time (i k).succ = (F.tower.history (ind k)).time (i k).succ :=
     mul_div_cancel₀ _ (hc k).ne'
   rw [e, hpδ]
   exact (hT' _ ((le_max_right _ _).trans hk)).le
 
-theorem smallDeltaLateRecords_congr_tower_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smallDeltaLateRecords_congr_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F F' : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (h : F.tower = F'.tower) {eps : ℝ}
-    (hF : SmallDeltaLateRecords_CXHB2 F eps) : SmallDeltaLateRecords_CXHB2 F' eps := by
+    (hF : SmallDeltaLateRecords F eps) : SmallDeltaLateRecords F' eps := by
   obtain ⟨tw, ec⟩ := F
   obtain ⟨tw', ec'⟩ := F'
   change tw = tw' at h
   subst h
   exact hF
 
-def smallDeltaEps_P6HD (C1₁ C2₁ : ℝ) : ℝ :=
+def smallDeltaEps (C1₁ C2₁ : ℝ) : ℝ :=
   min (1 / 12) (1 / (10 * C1₁ * Real.sqrt C2₁))
 
-theorem smallDeltaEps_spec_P6HD {C1₁ C2₁ : ℝ} (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁) :
-    0 < smallDeltaEps_P6HD C1₁ C2₁ ∧ smallDeltaEps_P6HD C1₁ C2₁ < 1 / 11 ∧
-      smallDeltaEps_P6HD C1₁ C2₁ * (10 * C1₁ * Real.sqrt C2₁) ≤ 1 := by
-  unfold smallDeltaEps_P6HD
+theorem smallDeltaEps_spec {C1₁ C2₁ : ℝ} (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁) :
+    0 < smallDeltaEps C1₁ C2₁ ∧ smallDeltaEps C1₁ C2₁ < 1 / 11 ∧
+      smallDeltaEps C1₁ C2₁ * (10 * C1₁ * Real.sqrt C2₁) ≤ 1 := by
+  unfold smallDeltaEps
   have hs : 0 < Real.sqrt C2₁ := Real.sqrt_pos.mpr (by linarith)
   have hX : 0 < 10 * C1₁ * Real.sqrt C2₁ := mul_pos (mul_pos (by norm_num) (by linarith)) hs
   refine ⟨lt_min (by norm_num) (one_div_pos.mpr hX), (min_le_left _ _).trans_lt (by norm_num), ?_⟩
@@ -65,10 +67,10 @@ theorem smallDeltaEps_spec_P6HD {C1₁ C2₁ : ℝ} (hC1₁ : 1 ≤ C1₁) (hC2�
 
 namespace ObservedHistory
 
-theorem htransE_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem transverse_estimate_of_late_linked_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
-    {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F qc)
+    {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F qc)
     (hδq : Tendsto qc.delta atTop (𝓝 0)) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -76,7 +78,7 @@ theorem htransE_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -111,22 +113,22 @@ theorem htransE_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
-  have h := smallDeltaEps_spec_P6HD hC1₁ hC2₁
-  exact htransE_of_smallDelta_CXHB2 (smallDeltaLateRecords_of_P5L_P6HD hP5L hδq h.1) h.2.1 h.2.2
+  have h := smallDeltaEps_spec hC1₁ hC2₁
+  exact htransE_of_smallDelta (smallDeltaLateRecords_of_late_linked_records hP5L hδq h.1) h.2.1 h.2.2
     hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2
 
-theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem stage_late_bound_of_late_linked_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
-        ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
@@ -136,7 +138,7 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -171,7 +173,7 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          ∀ D : ((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk,
+          ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
           ∀ᶠ n in atTop, ∀ (t : Icc (0 : ℝ) (Kh k).horizon) (z : ((Kh k).stageAt t).Carrier),
             (t : ℝ) = D.v n → HEq z p' → ∀ (hav : aSeed k ≤ t) (hvt : t ≤ Tn k),
             riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -184,7 +186,7 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hfootE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -219,8 +221,8 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk))
-    {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply_C11E F qc)
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk))
+    {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F qc)
     (hδq : Tendsto qc.delta atTop (𝓝 0)) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
@@ -229,7 +231,7 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -264,7 +266,7 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) < (Kh k).time j.succ) → (∀ k : ℕ, (k : ℝ) + 1 < R k) → False) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
-          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+          ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
@@ -296,9 +298,9 @@ theorem hbd_stage_late_of_P5L_P6HD {P : OrientedThreeStage.{u}} {g : P.Metric}
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         (∀ k, ∃ i : Fin (Kh k).eventCount, (σ k : ℝ) = (Kh k).time i.succ) → False := by
-  have h := smallDeltaEps_spec_P6HD hC1₁ hC2₁
-  exact hbd_stage_late_smallDelta_CXHB2 hcapWL hcenE hfootE
-    (smallDeltaLateRecords_of_P5L_P6HD hP5L hδq h.1) h.2.1 h.2.2 hε hη₁ hη hsmall hC1₁ hC2₁ hC1f
+  have h := smallDeltaEps_spec hC1₁ hC2₁
+  exact hbd_stage_late_smallDelta hcapWL hcenE hfootE
+    (smallDeltaLateRecords_of_late_linked_records hP5L hδq h.1) h.2.1 h.2.2 hε hη₁ hη hsmall hC1₁ hC2₁ hC1f
     hC2f hm hm' h1 h2 hrerunE8
 
 end ObservedHistory
@@ -313,30 +315,30 @@ open DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem smallDeltaLateRecords_of_SCRS_P6HD {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem smallDeltaLateRecords_of_same_construction_retention {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
-    {T : BlockTower_C11W pB Γ P g Cdist cMax Dstar εReserve}
-    (hSCRS : SameConstructionRetentionSupply_C11GT6 T) {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {T : BlockTower pB Γ P g Cdist cMax Dstar εReserve}
+    (hSCRS : SameConstructionRetentionSupply T) {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hF : F.tower = T.toChain.tower) {eps : ℝ} (heps : 0 < eps) :
-    SmallDeltaLateRecords_CXHB2 F eps := by
+    SmallDeltaLateRecords F eps := by
   obtain ⟨F₀, q₀, _, _, ⟨hTw, -, -⟩, -, -, ⟨-, -, hδlim⟩, ⟨-, -, -, hlate⟩, -, -⟩ := hSCRS
-  exact smallDeltaLateRecords_congr_tower_P6HD (hTw.trans hF.symm)
-    (smallDeltaLateRecords_of_P5L_P6HD hlate hδlim heps)
+  exact smallDeltaLateRecords_congr_tower (hTw.trans hF.symm)
+    (smallDeltaLateRecords_of_late_linked_records hlate hδlim heps)
 
-def epsDeltaBad_P6HD (Γ : ClosedBirthConstants) : ℝ :=
-  smallDeltaEps_P6HD (p6BadC_C11G2.{u} Γ) (p6BadC_C11G2.{u} Γ)
+def epsDeltaBad (Γ : ClosedBirthConstants) : ℝ :=
+  smallDeltaEps (p6BadC.{u} Γ) (p6BadC.{u} Γ)
 
-theorem epsDeltaBad_eq_P6HD (Γ : ClosedBirthConstants) :
-    epsDeltaBad_P6HD.{u} Γ =
-      min (1 / 12) (1 / (10 * p6BadC_C11G2.{u} Γ * Real.sqrt (p6BadC_C11G2.{u} Γ))) :=
+theorem epsDeltaBad_eq (Γ : ClosedBirthConstants) :
+    epsDeltaBad.{u} Γ =
+      min (1 / 12) (1 / (10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ))) :=
   rfl
 
-theorem smallDeltaLateRecords_bad_P6HD (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
+theorem smallDeltaLateRecords_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    (hP5L : LateLinkedRecordsSupply_C11E F q) (hδq : Tendsto q.delta atTop (𝓝 0)) :
-    SmallDeltaLateRecords_CXHB2 F (epsDeltaBad_P6HD.{u} Γ) ∧ epsDeltaBad_P6HD.{u} Γ < 1 / 11 ∧
-      epsDeltaBad_P6HD.{u} Γ * (10 * p6BadC_C11G2.{u} Γ * Real.sqrt (p6BadC_C11G2.{u} Γ)) ≤ 1 := by
-  have h := smallDeltaEps_spec_P6HD (one_le_p6BadC_C11G7B.{u} Γ) (one_le_p6BadC_C11G7B.{u} Γ)
-  exact ⟨smallDeltaLateRecords_of_P5L_P6HD hP5L hδq h.1, h.2.1, h.2.2⟩
+    (hP5L : LateLinkedRecordsSupply F q) (hδq : Tendsto q.delta atTop (𝓝 0)) :
+    SmallDeltaLateRecords F (epsDeltaBad.{u} Γ) ∧ epsDeltaBad.{u} Γ < 1 / 11 ∧
+      epsDeltaBad.{u} Γ * (10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ)) ≤ 1 := by
+  have h := smallDeltaEps_spec (one_le_p6BadC.{u} Γ) (one_le_p6BadC.{u} Γ)
+  exact ⟨smallDeltaLateRecords_of_late_linked_records hP5L hδq h.1, h.2.1, h.2.2⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

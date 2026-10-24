@@ -205,7 +205,7 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
       z := continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp h1)
   have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)‖ < 1 := by
     rw [norm_mul, Complex.norm_conj, show -(2 * (σ.θ₂ : ℂ) * I) = ((-(2 * σ.θ₂) : ℝ) : ℂ) * I by
-      push_cast; ring, Complex.norm_exp_ofReal_mul_I, one_mul]
+      push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
     exact HypFold.norm_mob_lt_one hξ hz
   have h3 : ContinuousAt (HypFold.mob (-σ.vertexTwo))
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) :=

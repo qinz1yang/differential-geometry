@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.DiniComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (normSq0S)
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -104,7 +105,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open scoped ENNReal Manifold ContDiff Topology Bundle
+open scoped ENNReal Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -189,7 +190,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)
     (hLm : 0 ≤ Lm) :

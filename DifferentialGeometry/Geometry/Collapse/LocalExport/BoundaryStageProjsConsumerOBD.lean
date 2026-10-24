@@ -10,7 +10,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -21,10 +21,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem chartPiece_univ_OBD :
+theorem chartPiece_univ :
     ∃ (κ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
       (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
       (O' : Set (EuclideanSpace ℝ (Fin 2))), ContDiff ℝ ∞ κ ∧ IsOpen O' ∧
@@ -33,18 +33,18 @@ theorem chartPiece_univ_OBD :
       ∀ y ∈ (univ : Set (EuclideanSpace ℝ (Fin 2))) ∩ O', κ y ∈ ball (0 : EuclideanSpace ℝ
           (Fin 2)) 1 ∧
         φ (κ y) = y :=
-  DifferentialGeometry.Topology.Manifold.exists_chartPiece_of_embedding_OBD (B := univ) (O := univ)
+  DifferentialGeometry.Topology.Manifold.exists_chartPiece_of_embedding (B := univ) (O := univ)
     (σ := id) contDiff_id IsEmbedding.id
     (by rw [fderiv_id]; exact fun _ _ h => h) isOpen_univ (by simp)
 
-theorem chartedBase_univ_OBD :
+theorem chartedBase_univ :
     ∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ↥(univ : Set (EuclideanSpace ℝ (Fin 2))),
       IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ ↥(univ : Set (EuclideanSpace ℝ (Fin 2))) ∧
       ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
         (Subtype.val : ↥(univ : Set (EuclideanSpace ℝ (Fin 2))) → EuclideanSpace ℝ (Fin 2)) :=
   by
   obtain ⟨cs, hM, hv, -, -⟩ :=
-      DifferentialGeometry.Topology.Manifold.exists_smoothChartedBase_OBD.{0, 0, 0, 0, 0}
+      DifferentialGeometry.Topology.Manifold.exists_smoothChartedBase.{0, 0, 0, 0, 0}
     (E := EuclideanSpace ℝ (Fin 2)) (univ : Set (EuclideanSpace ℝ (Fin 2)))
     (fun y _ => ⟨fun x => x + y, univ, by simp, contDiff_id.add contDiff_const,
       (Homeomorph.addRight y).isEmbedding, fun x => by rw [fderiv_add_const, fderiv_fun_id]; exact
@@ -62,7 +62,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
@@ -70,22 +70,22 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_boundaryStageProjs_OBD (dec : BoundaryActualDecompositionV2b C.toChain)
+theorem exists_boundaryStageProjs (dec : BoundaryDecompositionV2b C.toChain)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier)) :
     (∃ (Q : StageProj74 W 2)
-      (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
-      StageIdentSrc_LND74 Q (C.toChain.stageMap 0) ι (dec.bases.source 0) ∧
+      (ι : Q.Base → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+      StageIdentSrc Q (C.toChain.stageMap 0) ι (dec.bases.source 0) ∧
         range ι = dec.bases.base 0) ∧
     (∃ (Q : StageProj74 W 1)
-      (ι : Q.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
-      StageIdentSrc_LND74 Q (C.toChain.stageMap 2) ι (dec.bases.source 2) ∧
+      (ι : Q.Base → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+      StageIdentSrc Q (C.toChain.stageMap 2) ι (dec.bases.source 2) ∧
         range ι = dec.bases.base 2) ∧
     ∃ (E : EdgeStage74 W)
-      (ι : E.Base → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
-      StageIdentSrc_LND74 E.toStageProj74 (C.toChain.stageMap 1) ι dec.bases.edgeParent ∧
+      (ι : E.Base → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+      StageIdentSrc E.toStageProj74 (C.toChain.stageMap 1) ι dec.bases.edgeParent ∧
         range ι = dec.bases.base 1 ∧ (∀ x : E.parent, E.height x = C.toChain.heightRatio x) ∧
         E.level = 4 * Δ :=
-  ⟨C.exists_circleStage_OBD dec, C.exists_slimStage_OBD dec, C.exists_edgeStage_OBD dec hint⟩
+  ⟨C.exists_circleStage dec, C.exists_slimStage dec, C.exists_edgeStage dec hint⟩
 
 end BoundaryGaf02ChainE
 

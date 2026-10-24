@@ -8,22 +8,22 @@ noncomputable section
 open Set Function Metric Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance sphereFourDim_FXR : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
+local instance sphereFourDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
-def rp3Cover_FXR (x : sphereW.Carrier) : projectiveThreeSpaceLift.{0}.Carrier :=
+def rp3Cover (x : sphereW.Carrier) : projectiveThreeSpaceLift.{0}.Carrier :=
   ULift.up (SphericalSpaceFormGroup.antipodal.projection x.down)
 
-theorem rp3Cover_surjective_FXR : Surjective rp3Cover_FXR := by
+theorem rp3Cover_surjective : Surjective rp3Cover := by
   intro y
   obtain ⟨x, hx⟩ := SphericalSpaceFormGroup.antipodal.projection_surjective y.down
   exact ⟨ULift.up x, by cases y; exact congrArg ULift.up hx⟩
 
-theorem isLocalDiffeomorph_rp3Cover_FXR : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ rp3Cover_FXR := by
+theorem isLocalDiffeomorph_rp3Cover : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ rp3Cover := by
   have h1 := standardThreeSphereLiftDiffeomorph.{0}.symm.isLocalDiffeomorph
   have h2 := SphericalSpaceFormGroup.antipodal.projection_isLocalDiffeomorph
   have h3 := (ClosedOrientedManifold.uliftDiffeomorph.{0, 0}
@@ -34,7 +34,7 @@ theorem isLocalDiffeomorph_rp3Cover_FXR : IsLocalDiffeomorph (𝓡 3) (𝓡 3) �
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-theorem antipodal_orbit_cases_FXR (x y : sphere (0 : E4) 1)
+theorem antipodal_orbit_cases (x y : sphere (0 : E4) 1)
     (h : SphericalSpaceFormGroup.antipodal.projection x =
       SphericalSpaceFormGroup.antipodal.projection y) :
     (y : E4) = x ∨ (y : E4) = -x := by
@@ -51,36 +51,36 @@ theorem antipodal_orbit_cases_FXR (x y : sphere (0 : E4) 1)
     rw [h2]
     rfl
 
-def rp3Height2Orbit_FXR : SphericalSpaceFormGroup.antipodal.Orbit → ℝ :=
+def rp3Height2Orbit : SphericalSpaceFormGroup.antipodal.Orbit → ℝ :=
   Quotient.lift (fun p : sphere (0 : E4) 1 => sphereHeight₀ p ^ 2) (fun a b hab => by
-    rcases antipodal_orbit_cases_FXR a b (Quotient.sound hab) with h | h
+    rcases antipodal_orbit_cases a b (Quotient.sound hab) with h | h
     · simp only [sphereHeight₀, h]
     · simp only [sphereHeight₀, h, inner_neg_left, neg_sq])
 
-def rp3Height2_FXR (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
-  rp3Height2Orbit_FXR y.down
+def rp3Height2 (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
+  rp3Height2Orbit y.down
 
-theorem rp3Height2_cover_FXR (x : sphereW.Carrier) :
-    rp3Height2_FXR (rp3Cover_FXR x) = sphereHeight x ^ 2 :=
+theorem rp3Height2_cover (x : sphereW.Carrier) :
+    rp3Height2 (rp3Cover x) = sphereHeight x ^ 2 :=
   rfl
 
-theorem contMDiff_rp3Height2_FXR : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ rp3Height2_FXR :=
-  isLocalDiffeomorph_rp3Cover_FXR.contMDiff_of_comp_of_surjective rp3Cover_surjective_FXR
+theorem contMDiff_rp3Height2 : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ rp3Height2 :=
+  isLocalDiffeomorph_rp3Cover.contMDiff_of_comp_of_surjective rp3Cover_surjective
     (by
-      have h : rp3Height2_FXR ∘ rp3Cover_FXR = fun x => sphereHeight x ^ 2 :=
-        funext rp3Height2_cover_FXR
+      have h : rp3Height2 ∘ rp3Cover = fun x => sphereHeight x ^ 2 :=
+        funext rp3Height2_cover
       rw [h]
       exact contMDiff_sphereHeight.pow 2)
 
-def rp3Defining_FXR (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
-  rp3Height2_FXR y - 16 / 25
+def rp3Defining (y : projectiveThreeSpaceLift.{0}.Carrier) : ℝ :=
+  rp3Height2 y - 16 / 25
 
-theorem contMDiff_rp3Defining_FXR : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ rp3Defining_FXR :=
-  contMDiff_rp3Height2_FXR.sub contMDiff_const
+theorem contMDiff_rp3Defining : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ rp3Defining :=
+  contMDiff_rp3Height2.sub contMDiff_const
 
-theorem mfderiv_rp3Defining_cover_FXR (x : sphereW.Carrier) (hx : |sphereHeight x| < 1)
+theorem mfderiv_rp3Defining_cover (x : sphereW.Carrier) (hx : |sphereHeight x| < 1)
     (h0 : sphereHeight x ≠ 0) :
-    mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (rp3Defining_FXR ∘ rp3Cover_FXR) x ≠ 0 := by
+    mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (rp3Defining ∘ rp3Cover) x ≠ 0 := by
   have hS := (contMDiff_sphereHeight x).mdifferentiableAt (by simp) |>.hasMFDerivAt
   have hne := mfderiv_sphereHeight_ne_zero hx
   have hg : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => t ^ 2 - 16 / 25) (sphereHeight x)
@@ -88,7 +88,7 @@ theorem mfderiv_rp3Defining_cover_FXR (x : sphereW.Carrier) (hx : |sphereHeight 
     have h := ((hasDerivAt_pow 2 (sphereHeight x)).sub_const (16 / 25 : ℝ)).hasFDerivAt
     exact (h.congr_fderiv (by ext; simp)).hasMFDerivAt
   have hd := (hg.comp x hS).mfderiv
-  have hfun : rp3Defining_FXR ∘ rp3Cover_FXR = (fun t : ℝ => t ^ 2 - 16 / 25) ∘ sphereHeight :=
+  have hfun : rp3Defining ∘ rp3Cover = (fun t : ℝ => t ^ 2 - 16 / 25) ∘ sphereHeight :=
     rfl
   rw [hfun, hd]
   intro h
@@ -100,9 +100,9 @@ theorem mfderiv_rp3Defining_cover_FXR (x : sphereW.Carrier) (hx : |sphereHeight 
   · exact absurd h3 (mul_ne_zero two_ne_zero h0)
   · exact h3
 
-theorem rp3Defining_regular_FXR (y : projectiveThreeSpaceLift.{0}.Carrier)
-    (hy : rp3Defining_FXR y = 0) : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) rp3Defining_FXR y ≠ 0 := by
-  obtain ⟨x, rfl⟩ := rp3Cover_surjective_FXR y
+theorem rp3Defining_regular (y : projectiveThreeSpaceLift.{0}.Carrier)
+    (hy : rp3Defining y = 0) : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) rp3Defining y ≠ 0 := by
+  obtain ⟨x, rfl⟩ := rp3Cover_surjective y
   have hsq : sphereHeight x ^ 2 = 16 / 25 := by
     have h : sphereHeight x ^ 2 - 16 / 25 = 0 := hy
     linarith
@@ -113,45 +113,45 @@ theorem rp3Defining_regular_FXR (y : projectiveThreeSpaceLift.{0}.Carrier)
     intro h
     rw [h] at habs
     norm_num at habs
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover_FXR) (y := x)
-    (contMDiff_rp3Defining_FXR.mdifferentiableAt (by simp))
-    (isLocalDiffeomorph_rp3Cover_FXR.contMDiff.mdifferentiableAt (by simp))
-    (mfderiv_rp3Defining_cover_FXR x (by rw [habs]; norm_num) h0)
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover) (y := x)
+    (contMDiff_rp3Defining.mdifferentiableAt (by simp))
+    (isLocalDiffeomorph_rp3Cover.contMDiff.mdifferentiableAt (by simp))
+    (mfderiv_rp3Defining_cover x (by rw [habs]; norm_num) h0)
 
-def rp3Set_FXR : Set projectiveThreeSpaceLift.{0}.Carrier := {y | rp3Defining_FXR y ≤ 0}
+def rp3Set : Set projectiveThreeSpaceLift.{0}.Carrier := {y | rp3Defining y ≤ 0}
 
-def rp3Atlas_FXR : SmoothBoundaryAtlas (𝓡 3) 3 rp3Set_FXR :=
-  SmoothBoundaryAtlas.regularSublevel (𝓡 3) (n := 2) (by simp) contMDiff_rp3Defining_FXR 0
-    rp3Defining_regular_FXR
+def rp3Atlas : SmoothBoundaryAtlas (𝓡 3) 3 rp3Set :=
+  SmoothBoundaryAtlas.regularSublevel (𝓡 3) (n := 2) (by simp) contMDiff_rp3Defining 0
+    rp3Defining_regular
 
-instance rp3Set_charted_FXR : ChartedSpace (EuclideanHalfSpace 3) rp3Set_FXR :=
-  rp3Atlas_FXR.toChartedSpace
+instance rp3Set_charted : ChartedSpace (EuclideanHalfSpace 3) rp3Set :=
+  rp3Atlas.toChartedSpace
 
-instance rp3Set_manifold_FXR : IsManifold (𝓡∂ 3) ∞ rp3Set_FXR := rp3Atlas_FXR.isManifold
+instance rp3Set_manifold : IsManifold (𝓡∂ 3) ∞ rp3Set := rp3Atlas.isManifold
 
-theorem rp3Set_isBoundaryPoint_iff_FXR {x : rp3Set_FXR} :
-    (𝓡∂ 3).IsBoundaryPoint x ↔ rp3Defining_FXR x.val = 0 :=
+theorem rp3Set_isBoundaryPoint_iff_FXR {x : rp3Set} :
+    (𝓡∂ 3).IsBoundaryPoint x ↔ rp3Defining x.val = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2) (by simp)
-    contMDiff_rp3Defining_FXR 0 rp3Defining_regular_FXR x
+    contMDiff_rp3Defining 0 rp3Defining_regular x
 
-theorem isClosed_rp3Set_FXR : IsClosed rp3Set_FXR :=
-  isClosed_le contMDiff_rp3Defining_FXR.continuous continuous_const
+theorem isClosed_rp3Set : IsClosed rp3Set :=
+  isClosed_le contMDiff_rp3Defining.continuous continuous_const
 
-instance rp3Set_compact_FXR : CompactSpace rp3Set_FXR :=
-  isCompact_iff_compactSpace.mp isClosed_rp3Set_FXR.isCompact
+instance rp3Set_compact : CompactSpace rp3Set :=
+  isCompact_iff_compactSpace.mp isClosed_rp3Set.isCompact
 
-instance rp3Y_secondCountable_FXR :
+instance rp3Y_secondCountable :
     SecondCountableTopology projectiveThreeSpaceLift.{0}.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
     projectiveThreeSpaceLift.{0}.Carrier
 
-def rp3Band_FXR : Set sphereW.Carrier := {x | |sphereHeight x| ≤ 4 / 5}
+def rp3Band : Set sphereW.Carrier := {x | |sphereHeight x| ≤ 4 / 5}
 
-theorem rp3Set_eq_image_FXR : rp3Set_FXR = rp3Cover_FXR '' rp3Band_FXR := by
+theorem rp3Set_eq_image : rp3Set = rp3Cover '' rp3Band := by
   ext y
   constructor
   · intro hy
-    obtain ⟨x, rfl⟩ := rp3Cover_surjective_FXR y
+    obtain ⟨x, rfl⟩ := rp3Cover_surjective y
     refine ⟨x, ?_, rfl⟩
     have h : sphereHeight x ^ 2 - 16 / 25 ≤ 0 := hy
     change |sphereHeight x| ≤ 4 / 5
@@ -166,13 +166,13 @@ theorem rp3Set_eq_image_FXR : rp3Set_FXR = rp3Cover_FXR '' rp3Band_FXR := by
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-def rp3Annulus_FXR : Set E3 := {y | 2 / 3 ≤ ‖y‖ ∧ ‖y‖ ≤ 6}
+def rp3Annulus : Set E3 := {y | 2 / 3 ≤ ‖y‖ ∧ ‖y‖ ≤ 6}
 
-theorem isConnected_rp3Annulus_FXR : IsConnected rp3Annulus_FXR := by
+theorem isConnected_rp3Annulus : IsConnected rp3Annulus := by
   have hS : IsConnected (sphere (0 : E3) 1) :=
     isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one
   have hI : IsConnected (Icc (2 / 3 : ℝ) 6) := isConnected_Icc (by norm_num)
-  have himg : rp3Annulus_FXR =
+  have himg : rp3Annulus =
       (fun p : E3 × ℝ => p.2 • p.1) '' (sphere (0 : E3) 1 ×ˢ Icc (2 / 3 : ℝ) 6) := by
     ext y
     constructor
@@ -212,7 +212,7 @@ theorem abs_stereo_le_iff_FXR {r : ℝ} (hr : 0 ≤ r) :
     · linarith only [hl]
     · linarith only [hu]
 
-theorem rp3Band_eq_image_FXR : rp3Band_FXR = cycleBallAmbient false '' rp3Annulus_FXR := by
+theorem rp3Band_eq_image : rp3Band = cycleBallAmbient false '' rp3Annulus := by
   ext x
   constructor
   · intro hx
@@ -230,27 +230,27 @@ theorem rp3Band_eq_image_FXR : rp3Band_FXR = cycleBallAmbient false '' rp3Annulu
     rw [sphereHeight_ambient_false]
     exact (abs_stereo_le_iff_FXR (norm_nonneg y)).2 hy
 
-theorem isConnected_rp3Set_FXR : IsConnected rp3Set_FXR := by
+theorem isConnected_rp3Set : IsConnected rp3Set := by
   have hc : Continuous (cycleBallAmbient false) := by
     have h := (cycleBallAmbient false).contMDiffOn_toFun.continuousOn
     rwa [cycleBallAmbient_source, continuousOn_univ] at h
-  rw [rp3Set_eq_image_FXR, rp3Band_eq_image_FXR]
-  exact (isConnected_rp3Annulus_FXR.image _ hc.continuousOn).image _
-    isLocalDiffeomorph_rp3Cover_FXR.contMDiff.continuous.continuousOn
+  rw [rp3Set_eq_image, rp3Band_eq_image]
+  exact (isConnected_rp3Annulus.image _ hc.continuousOn).image _
+    isLocalDiffeomorph_rp3Cover.contMDiff.continuous.continuousOn
 
-instance rp3Set_connected_FXR : ConnectedSpace rp3Set_FXR :=
-  isConnected_iff_connectedSpace.mp isConnected_rp3Set_FXR
+instance rp3Set_connected : ConnectedSpace rp3Set :=
+  isConnected_iff_connectedSpace.mp isConnected_rp3Set
 
-def rp3Solid_FXR : SolidParam74.{0, 0} rp3Set_FXR where
-  Piece := rp3Set_FXR
+def rp3Solid : SolidParam74.{0, 0} rp3Set where
+  Piece := rp3Set
   param := Subtype.val
-  embedding := rp3Atlas_FXR.isSmoothEmbedding_subtype_val
+  embedding := rp3Atlas.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe
 
-theorem rp3_frontier_FXR :
-    {x : projectiveThreeSpaceLift.{0}.Carrier | rp3Defining_FXR x = 0} =
-      frontier rp3Set_FXR := by
-  rw [← rp3Solid_FXR.boundary_eq]
+theorem rp3_frontier :
+    {x : projectiveThreeSpaceLift.{0}.Carrier | rp3Defining x = 0} =
+      frontier rp3Set := by
+  rw [← rp3Solid.boundary_eq]
   ext x
   constructor
   · intro hx

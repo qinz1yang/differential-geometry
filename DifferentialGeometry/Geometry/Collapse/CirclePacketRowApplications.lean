@@ -1,4 +1,23 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketRow
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -37,7 +56,7 @@ theorem lfr07_enclosures_and_cutoff_of_residual :
         ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
           (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧ ∀ x, ζ x ≠ 0 → x ∈ ball q 200 := by
   obtain ⟨β₀, hβ₀, -, hrow⟩ :=
-    lfr07_exists_circle_packet_of_residual.{uE, uH, u, w} (γ := 1 / 20) (by norm_num)
+    exists_circle_packet_of_residual.{uE, uH, u, w} (γ := 1 / 20) (by norm_num)
       (by norm_num)
   refine ⟨β₀, hβ₀, ?_⟩
   intro E instNorm instSpace instFinite instNe H instTop I instBoundary

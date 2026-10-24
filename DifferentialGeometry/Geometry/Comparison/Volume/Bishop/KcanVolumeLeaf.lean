@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem normalized_ball_volume_of_centre_O14
+theorem normalized_ball_volume_of_centre
     {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace H (M n)]
     [∀ n, IsManifold I ∞ (M n)] [∀ n, T2Space (M n)] [∀ n, T2Space (TangentBundle I (M n))]
     [∀ n, SigmaCompactSpace (M n)]
@@ -67,14 +67,14 @@ theorem normalized_ball_volume_of_centre_O14
     rwa [add_mul, div_mul_cancel₀ _ hh.ne', one_mul] at this
   have hNR : ((N : ℝ) + 4) * h ≤ R := by nlinarith
   obtain ⟨q, hq, hgeoR⟩ := hgeo R hRrho
-  set c : ℝ := chainConst_O14 (Module.finrank ℝ E) q h with hcdef
-  have hc : 0 < c := chainConst_pos_O14 _ _ _
+  set c : ℝ := chainConst (Module.finrank ℝ E) q h with hcdef
+  have hc : 0 < c := chainConst_pos _ _ _
   refine ⟨a, c ^ (N + 1) * κ * (h / a) ^ 3, ha, by positivity, by linarith, ha4, ?_⟩
   filter_upwards [hvx, hgeoR] with n hvxn hgeon
   obtain ⟨hcpt, hRic⟩ := hgeon
   intro y hy
   have hcpt' : IsCompact (riemannianClosedBallOf (G n) (x n) ((N + 4) * h)) :=
-    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 (G n) (x n) _)
+    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf (G n) (x n) _)
       (riemannianClosedBallOf_mono (G n) (x n) hNR)
   have hRic' : ∀ z ∈ riemannianBallOf (G n) (x n) ((N + 4) * h), ∀ v : TangentSpace I z,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * (G n).inner z v v ≤
@@ -82,7 +82,7 @@ theorem normalized_ball_volume_of_centre_O14
     fun z hz v => hRic z (riemannianBallOf_mono (G n) (x n) hNR hz) v
   have hyN : riemannianEDistOf (G n) (x n) y < ENNReal.ofReal ((N + 1) * h) :=
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
-  have hch := ballVolume_chain_O14 (G n) (x n) hq hh N hcpt' hRic' N le_rfl y hyN
+  have hch := ballVolume_chain (G n) (x n) hq hh N hcpt' hRic' N le_rfl y hyN
   have hxv := hvxn h hh hha₀
   calc ENNReal.ofReal (c ^ (N + 1) * κ * (h / a) ^ 3 * a ^ 3)
       = ENNReal.ofReal (c ^ (N + 1)) * ENNReal.ofReal (κ * h ^ 3) := by

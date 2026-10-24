@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem smallParabolicCurvature_of_samePresentation_CXSP
+theorem smallParabolicCurvature_of_samePresentation
     {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)

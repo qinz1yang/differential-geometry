@@ -24,7 +24,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
 
-theorem EdgeFamily.collar_conorm_EDP6
+theorem EdgeFamily.collar_conorm
     (Fe : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) {j : X} (hj : j ∈ Fe.centres) :
     let c := Fe.chart j hj
@@ -62,13 +62,13 @@ theorem EdgeFamily.collar_conorm_EDP6
   have hx' : x ∈ ball c.center (100 * Δ) := by
     rw [hcc]
     exact hx
-  refine ⟨c.collar_ratio_EDP6 hx' hη hF1 hF2, fun y hy ξ hξ => ?_⟩
-  exact c.collar_conorm_anchor_EDP6 hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
+  refine ⟨c.collar_ratio hx' hη hF1 hF2, fun y hy ξ hξ => ?_⟩
+  exact c.collar_conorm_anchor hγc hγc1 hβc1 hx' hη hF1 hF2 hy ξ hξ
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem edp03_collar_conorm_C14
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem collar_conorm
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) (hΔ : 0 < Δ)
     {j : X} (hj : j ∈ L.edge.centres) :
     let c := L.edge.chart j hj
@@ -93,8 +93,8 @@ theorem edp03_collar_conorm_C14
           9 / 10 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
             (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ := by
   intro c Fs hMc gR x hx hη ht1 ht2
-  obtain ⟨hη', hF1, hF2⟩ := edp03_collar_mem_band_EDP6 hΔ hη ht1 ht2
-  obtain ⟨-, h⟩ := L.edge.collar_conorm_EDP6 hγc hγc1 hβc1 hj x hx hη' hF1 hF2
+  obtain ⟨hη', hF1, hF2⟩ := collar_mem_band hΔ hη ht1 ht2
+  obtain ⟨-, h⟩ := L.edge.collar_conorm hγc hγc1 hβc1 hj x hx hη' hF1 hF2
   let _ := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let _ : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
@@ -112,7 +112,7 @@ theorem edp03_collar_conorm_C14
       obtain ⟨W, hW, -, h9⟩ := h x hxx ξ hξ
       exact ⟨W, hW, h9⟩
   refine ⟨?_, hco⟩
-  refine surjective_of_conorm_pos_EDP6 (mvfderiv (I := 𝓘(ℝ, E3))
+  refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3))
     (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x).toLinearMap
     (fun ξ hξ => ?_)
   obtain ⟨W, -, h9⟩ := hco ξ hξ

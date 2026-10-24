@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem edist_restrict_eq_center_CX11
+theorem edist_restrict_eq_center
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M)
@@ -42,7 +42,7 @@ theorem edist_restrict_eq_center_CX11
     exact (not_lt_of_ge (hcu.trans_le (min_le_left _ _)).le) hh
   · exact riemannianEDistOf_le_restrictOpen g U x y
 
-theorem terminal_edist_le_output_of_survivor_ball_CX11
+theorem terminal_edist_le_output_of_survivor_ball
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}
     (x y : H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le)
     (hball : riemannianBallOf (H.initialMetric i.succ) x.val ρ ⊆
@@ -73,7 +73,7 @@ theorem terminal_edist_le_output_of_survivor_ball_CX11
   have hh := edistOf_le_of_quad_of_localDiffeomorph
     ((H.initialMetric i.succ).restrictOpen U) (H.event i).terminal.metric f hf
     (c := 1) one_pos (fun z v => by rw [hinner, one_mul]) x y
-  simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hh
-  exact hh.trans_eq (edist_restrict_eq_center_CX11 _ U x y hball hy)
+  simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hh
+  exact hh.trans_eq (edist_restrict_eq_center _ U x y hball hy)
 
 end DifferentialGeometry.RicciFlow.LongTime

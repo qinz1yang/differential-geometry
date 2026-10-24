@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 section
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem subset_or_disjoint_LTP3 {K L R S : Set E} (hRc : IsClosed R)
+theorem subset_or_disjoint {K L R S : Set E} (hRc : IsClosed R)
     (hopen : ∀ x ∈ R \ L, R ∈ 𝓝[K] x)
     (hS : IsPreconnected S) (hSK : S ⊆ K) (hSL : Disjoint S L) :
     S ⊆ R ∨ Disjoint S R := by
@@ -48,7 +48,7 @@ theorem subset_or_disjoint_LTP3 {K L R S : Set E} (hRc : IsClosed R)
 end
 
 open Classical in
-theorem exists_side_ball_pair_LTP3
+theorem exists_side_ball_pair
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
     (hLK : L.space ⊆ K.space) (hB : Disjoint L.space (boundaryComplex 3 K).space)
@@ -73,8 +73,8 @@ theorem exists_side_ball_pair_LTP3
   have hYdis : Disjoint Y L.space := disjoint_left.mpr fun z hz hzL => (hYs hz).2 hzL
   have hXc : IsPreconnected X := isPreconnected_connectedComponentIn
   have hYc : IsPreconnected Y := isPreconnected_connectedComponentIn
-  have hX2 := subset_or_disjoint_LTP3 hRc hopen hXc ((hXs.trans sdiff_subset).trans hWK) hXdis
-  have hY2 := subset_or_disjoint_LTP3 hRc hopen hYc ((hYs.trans sdiff_subset).trans hWK) hYdis
+  have hX2 := subset_or_disjoint hRc hopen hXc ((hXs.trans sdiff_subset).trans hWK) hXdis
+  have hY2 := subset_or_disjoint hRc hopen hYc ((hYs.trans sdiff_subset).trans hWK) hYdis
   have hpL := hp.1
   have hpR := hp.2
   have hpX := hclmeet.symm.subset ⟨mem_of_mem_nhdsWithin (hLK hpL) hWnhds, hpL⟩
@@ -133,7 +133,7 @@ theorem exists_side_ball_pair_LTP3
       hXK hYR hXd hY hX
 
 open Classical in
-theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
+theorem isCombinatorialManifoldWithBoundary_of_oneSided
     {K L R : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
     (hLK : L.space ⊆ K.space) (hB : Disjoint L.space (boundaryComplex 3 K).space)
@@ -148,7 +148,7 @@ theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
     intro p hp
     by_cases hpL : p ∈ L.space
     · obtain ⟨C, D, hC, -, hsub, hnhds, -, -, -, -⟩ :=
-        exists_side_ball_pair_LTP3 hK hL hLK hB hRK hopen hdense hone ⟨hpL, hp⟩
+        exists_side_ball_pair hK hL hLK hB hRK hopen hdense hone ⟨hpL, hp⟩
       exact ⟨C, hC, hsub, hnhds⟩
     · obtain ⟨C, hC, hsub, hnhds⟩ :=
         hK.exists_isPLBall_subset_of_mem_nhdsWithin (hRK hp) (hopen p ⟨hp, hpL⟩)
@@ -163,7 +163,7 @@ theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
         K R hK hman hRK hpR (hopen p ⟨hpR, hpL⟩)).mp hp⟩
   · rintro p (⟨hpL, hpR⟩ | ⟨hpR, hpB⟩)
     · obtain ⟨C, D, hC, hD, hsub, hnhds, hDK, hpI, hI, -⟩ :=
-        exists_side_ball_pair_LTP3 hK hL hLK hB hRK hopen hdense hone ⟨hpL, hpR⟩
+        exists_side_ball_pair hK hL hLK hB hRK hopen hdense hone ⟨hpL, hpR⟩
       obtain ⟨Q, hQfin, hQC⟩ := hC.isPolyhedron.exists_simplicialComplex
       let _ : Finite Q.faces := hQfin.to_subtype
       have hQ : IsPLBall 3 Q.space := hQC.symm ▸ hC
@@ -178,7 +178,7 @@ theorem isCombinatorialManifoldWithBoundary_of_oneSided_LTP3
     · exact inter_boundaryComplex_space_subset_of_subset K R hK hman hRK ⟨hpR, hpB⟩
 
 open Classical in
-theorem isPolyhedron_of_clopen_sdiff_LTP3
+theorem isPolyhedron_of_clopen_sdiff
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (hLK : L.space ⊆ K.space) {W : Set E} (hWK : W ⊆ K.space) (hWc : IsClosed W)
     (hopen : ∀ x ∈ W \ L.space, W ∈ 𝓝[K.space] x)
@@ -202,7 +202,7 @@ theorem isPolyhedron_of_clopen_sdiff_LTP3
       ⟨hTK ▸ T.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
         hA ▸ notMem_space_of_notMem_faces hAT hs hsA hy⟩
     have hSW : openSimplex s ⊆ W := by
-      rcases subset_or_disjoint_LTP3 hWc hopen (convex_openSimplex s).isPreconnected
+      rcases subset_or_disjoint hWc hopen (convex_openSimplex s).isPreconnected
         (hopenS.trans sdiff_subset) (disjoint_left.mpr fun y hy hyL => (hopenS hy).2 hyL) with h | h
       · exact h
       · exact (disjoint_left.mp h hxs hx.1).elim
@@ -218,7 +218,7 @@ theorem isPolyhedron_of_clopen_sdiff_LTP3
   exact this ▸ isPolyhedron_space Z
 
 open Classical in
-theorem exists_manifold_of_oneSided_LTP3
+theorem exists_manifold_of_oneSided
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
     (hLK : L.space ⊆ K.space) (hB : Disjoint L.space (boundaryComplex 3 K).space)
@@ -231,10 +231,10 @@ theorem exists_manifold_of_oneSided_LTP3
       R.space = W ∧ IsCombinatorialManifoldWithBoundary 3 R ∧
       (boundaryComplex 3 R).space = (L.space ∩ W) ∪ (W ∩ (boundaryComplex 3 K).space) ∧
       (IsOrientable 3 K → IsOrientable 3 R) := by
-  obtain ⟨R, hRfin, hR⟩ := (isPolyhedron_of_clopen_sdiff_LTP3 hLK hWK hWc hopen hdense).exists_simplicialComplex
+  obtain ⟨R, hRfin, hR⟩ := (isPolyhedron_of_clopen_sdiff hLK hWK hWc hopen hdense).exists_simplicialComplex
   let _ : Finite R.faces := hRfin.to_subtype
   subst hR
-  obtain ⟨hman, hbd⟩ := isCombinatorialManifoldWithBoundary_of_oneSided_LTP3 hK hL hLK hB hWK
+  obtain ⟨hman, hbd⟩ := isCombinatorialManifoldWithBoundary_of_oneSided hK hL hLK hB hWK
     hopen hdense hone
   exact ⟨R, hRfin, rfl, hman, hbd, fun h => IsOrientable.of_space_subset K R hWK hK hman h⟩
 

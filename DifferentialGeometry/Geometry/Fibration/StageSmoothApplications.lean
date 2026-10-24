@@ -39,7 +39,7 @@ local instance instMetricC_GAF6m
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageOne_smooth_GAF6
+theorem stageOne_smooth
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -61,20 +61,20 @@ theorem gaf02_stageOne_smooth_GAF6
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith
-  have hcut := gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
+  have hcut := stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
     hεr
-  have hratio := gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel
+  have hratio := gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel
     hsel
   have hE : (0 : ℝ) ≤ 3 * sg / 10 := by positivity
-  refine contMDiff_comp_of_contDiffAt_GAF6 hder.1 fun p => ?_
-  exact stage_step_contDiffAt_point_GAF6 (gafStageQ P.toLocalChartFamily P.zero 0)
+  refine contMDiff_comp_of_contDiffAt hder.1 fun p => ?_
+  exact stage_step_contDiffAt_point (gafStageQ P.toLocalChartFamily P.zero 0)
     (gafCloud P.toLocalChartFamily P.zero 0) sel ρ Pst _ hsg hE hPsm
     (cgpGlobalMap P.toLocalChartFamily P.zero) (cgpGlobalMap P.toLocalChartFamily P.zero) (hρ p)
-    (gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p) hratio (by simp)
+    (stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p) hratio (by simp)
     (fun _ => hcut.1.contDiffAt)
 
-theorem gaf02_stageTwo_smooth_GAF6
+theorem stageTwo_smooth
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -103,23 +103,23 @@ theorem gaf02_stageTwo_smooth_GAF6
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
-  have hcut := gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
-  have hratio := gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel
+  have hcut := stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hratio := gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel
     hsel
   have hopen : IsOpen {z | 0 < gafScaleMarker P.toLocalChartFamily P.zero z} :=
     isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous
-  refine contMDiff_comp_of_contDiffAt_GAF6 hf fun p => ?_
+  refine contMDiff_comp_of_contDiffAt hf fun p => ?_
   have hseg := hcut.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • f p = f p := by
     simp
   rw [h1] at hseg
-  exact stage_step_contDiffAt_point_GAF6 (gafStageQ P.toLocalChartFamily P.zero 1)
+  exact stage_step_contDiffAt_point (gafStageQ P.toLocalChartFamily P.zero 1)
     (gafCloud P.toLocalChartFamily P.zero 1) sel ρ Pst _ hsg hE hPsm
     (cgpGlobalMap P.toLocalChartFamily P.zero) f (hρ p)
-    (gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM p).1
+    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM p).1
     hratio (hprior p) (fun _ => hcut.1.contDiffAt (hopen.mem_nhds hseg.1))
 
-theorem gaf02_stageThree_smooth_GAF6
+theorem stageThree_smooth
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -148,14 +148,14 @@ theorem gaf02_stageThree_smooth_GAF6
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
-  have hcut := gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
-  have hratio := gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel
+  have hcut := stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hratio := gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 sel
     hsel
-  refine contMDiff_comp_of_contDiffAt_GAF6 hf fun p => ?_
-  exact stage_step_contDiffAt_point_GAF6 (gafStageQ P.toLocalChartFamily P.zero 2)
+  refine contMDiff_comp_of_contDiffAt hf fun p => ?_
+  exact stage_step_contDiffAt_point (gafStageQ P.toLocalChartFamily P.zero 2)
     (gafCloud P.toLocalChartFamily P.zero 2) sel ρ Pst _ hsg hE hPsm
     (cgpGlobalMap P.toLocalChartFamily P.zero) f (hρ p)
-    (gaf02_stageThree_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM p).1
+    (stageThree_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM p).1
     hratio (hprior p) (fun _ => hcut.1.contDiffAt)
 
 end DifferentialGeometry.Geometry.Collapse

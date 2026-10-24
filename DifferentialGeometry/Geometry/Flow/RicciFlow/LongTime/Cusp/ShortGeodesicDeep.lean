@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.ShortGeodesicDeepCusp
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,26 +11,26 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow.LongTime in
-theorem exists_short_meridian_deepExterior_CPA2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_short_meridian_deepExterior {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (E : PersistentCuspExterior cores)
     (hclosed : ∀ i (q : Fin (E.truncation i).count), IsClosed (range ((E.truncation i).cuspMap q)))
     (i : Fin cores.count) (q : Fin (E.truncation i).count) :
     ∃ (b : ℝ) (hb : 2 ≤ b) (loop : freeLoop Torus),
-      E.start ≤ (deepExterior_CPA2 E hclosed hb).start ∧
+      E.start ≤ (deepExterior E hclosed hb).start ∧
       _root_.Topology.IsEmbedding loop ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
       DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
-        (((deepExterior_CPA2 E hclosed hb).truncation i).cusp q).torusMetric (loopLift loop) ∧
+        (((deepExterior E hclosed hb).truncation i).cusp q).torusMetric (loopLift loop) ∧
       (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
       ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
         let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1;
-        (((deepExterior_CPA2 E hclosed hb).truncation i).cusp q).torusMetric.inner
+        (((deepExterior E hclosed hb).truncation i).cusp q).torusMetric.inner
           (loopLift loop s) v v ≤ L ^ 2 := by
-  obtain ⟨loop, hemb, hsm, hprim, b₀, hb₀⟩ := exists_meridian_deepCusp_CPA2 ((E.truncation i).cusp q)
+  obtain ⟨loop, hemb, hsm, hprim, b₀, hb₀⟩ := exists_meridian_deepCusp ((E.truncation i).cusp q)
   have hb : 2 ≤ max 2 b₀ := le_max_left _ _
   obtain ⟨hgeo, hshort⟩ := hb₀ (max 2 b₀) (le_max_right _ _)
-  exact ⟨max 2 b₀, hb, loop, deepExterior_start_CPA2 E hclosed hb, hemb, hsm, hgeo, hprim, hshort⟩
+  exact ⟨max 2 b₀, hb, loop, deepExterior_start E hclosed hb, hemb, hsm, hgeo, hprim, hshort⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

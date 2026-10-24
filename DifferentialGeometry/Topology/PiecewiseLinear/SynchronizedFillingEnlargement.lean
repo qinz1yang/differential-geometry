@@ -11,10 +11,10 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
+theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁)
     {Z : Set M} (hZ : IsClosed Z) (hZsheet : Z ⊆ As ∪ Bs)
     (hZfaces : Disjoint Z (D ∪ F)) :
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
@@ -287,10 +287,10 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
     hfeet, hshellread, htraceA, htraceB⟩, havoid⟩
 
 open Classical in
-theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement
+theorem SeamMarkedBandFilling.exists_synchronized_enlargement
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {Cc Cp Cq As Bs S T D F J₀ J₁ : Set M}
-    (h : Section34SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
+    (h : SeamMarkedBandFilling Cc Cp Cq As Bs S T D F J₀ J₁) :
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M)
       (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (g H : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3))

@@ -202,6 +202,31 @@ lemma metricSharp_eq_chartBasis_sum
   have h := metricSharpChartLocal_eq_metricSharp (I := I) g α cv hx
   simpa [metricSharpChartLocal, metricSharpChartCoeff, cv] using h.symm
 
+theorem metricSharpChartNormSq_eq_inner
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)
+    {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+      cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) *
+        cv x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) *
+        chartInvGramMatrix (I := I) g α x i j) =
+      g.inner x (metricSharp (I := I) g x (cv x))
+        (metricSharp (I := I) g x (cv x)) := by
+  classical
+  rw [show g.inner x (metricSharp (I := I) g x (cv x))
+        (metricSharp (I := I) g x (cv x)) =
+      (cv x) (metricSharp (I := I) g x (cv x)) from
+    inner_metricSharp (I := I) g x (cv x)
+      (metricSharp (I := I) g x (cv x))]
+  rw [metricSharp_eq_chartBasis_sum (I := I) g α (cv x) hx]
+  rw [map_sum]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  rw [map_smul, smul_eq_mul, Finset.sum_mul]
+  refine Finset.sum_congr rfl ?_
+  intro j _
+  ring
+
 lemma trivToE_metricSharp
     (g : SmoothRiemannianMetric I M) (α : M)
     (cv : Π b : M, TangentSpace I b →ₗ[ℝ] ℝ)

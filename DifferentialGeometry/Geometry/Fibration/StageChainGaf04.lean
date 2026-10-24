@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem marker_starProjection_orth_ker_G47 {H : Type*} [NormedAddCommGroup H]
+theorem marker_starProjection_orth_ker {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] (v : H →L[ℝ] ℝ) (w : H) :
     v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = v w := by
   have h : w - (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w ∈
@@ -42,7 +42,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 namespace Gaf02Chain
 
-theorem eg_bounds_G47 {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+theorem eg_bounds {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : ∀ j, 0 ≤ eg j ∧ eg j < 1 / 100 := by
   obtain ⟨hnum, h0, hc0, hd0, -, -, a1, hc1, hd1, -, -, -, hc2, hd2⟩ := C.numbers
@@ -84,11 +84,11 @@ theorem eg_bounds_G47 {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K �
     simp only [Fin.reduceFinMk, Fin.isValue]
     linarith
 
-theorem gaf04_first_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem marker_eq_on_tube_circle {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0)) (x₀ : X) (hsel : C.sel 0 = A.rsel x₀)
+    (A : FirstStagePlanes P (Γ 0) (S 0) (eg 0)) (x₀ : X) (hsel : C.sel 0 = A.rsel x₀)
     (hplane : C.plane 0 = A.plane) (hSΞ : S 0 ≤ Ξ 0 / 10000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
@@ -112,7 +112,7 @@ theorem gaf04_first_G47 {vs ζ Λz : ℝ}
       blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) ((C.slot 0).map z) = ρ i.1 := by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  obtain ⟨heg0, heg⟩ := C.eg_bounds_G47 0
+  obtain ⟨heg0, heg⟩ := C.eg_bounds 0
   obtain ⟨hnum, -⟩ := C.numbers
   have hε : 0 < Ξ 0 := (hnum 0).1
   have hS : 0 < S 0 := (hnum 0).2.1
@@ -150,21 +150,21 @@ theorem gaf04_first_G47 {vs ζ Λz : ℝ}
     (fun y hy hmeet => by
       rw [hsel] at hmeet
       rw [hplane]
-      exact A.gaf03_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
+      exact A.marker_contributor_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
   have hr : 0 < ρ (C.sel 0 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 0) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
   let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i))
-  exact (marker_starProjection_orth_ker_G47 v ((C.slot 0).map z)).symm.trans
-    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
+  exact (DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v ((C.slot 0).map z)).symm.trans
+    ((congrArg v hloc).trans ((DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v _).trans hself.1))
 
-theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem edge {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1)) (x₀ : X) (hsel : C.sel 1 = A.rsel x₀)
+    (A : EdgeStagePlanes P (Γ 1) (S 1) (eg 1)) (x₀ : X) (hsel : C.sel 1 = A.rsel x₀)
     (hplane : C.plane 1 = A.plane) (hSΞ : S 1 ≤ Ξ 1 / 10000)
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hηp : |P.edge.coord i.1 p| ≤ 7 * Δ)
@@ -189,7 +189,7 @@ theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
           (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) ((C.slot 1).map z) = ρ i.1 :=
               by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  obtain ⟨heg0, heg⟩ := C.eg_bounds_G47 1
+  obtain ⟨heg0, heg⟩ := C.eg_bounds 1
   obtain ⟨hnum, -⟩ := C.numbers
   have hε : 0 < Ξ 1 := (hnum 1).1
   have hS : 0 < S 1 := (hnum 1).2.1
@@ -223,11 +223,11 @@ theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
         rw [show v y = ρ i.1 from (hFM y hy hmeet).1, sub_self, abs_zero])).1
   exact sub_eq_zero.mp (abs_nonpos_iff.mp hvalue)
 
-theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
-    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+theorem slim {vs ζ Λz : ℝ}
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (A : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2)) (x₀ : X) (hsel : C.sel 2 = A.rsel x₀)
+    (A : SlimStagePlanes P (Γ 2) (S 2) (eg 2)) (x₀ : X) (hsel : C.sel 2 = A.rsel x₀)
     (hplane : C.plane 2 = A.plane) (hSΞ : S 2 ≤ Ξ 2 / 10000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
@@ -252,7 +252,7 @@ theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
           (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) ((C.slot 2).map z) = ρ i.1 :=
               by
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  obtain ⟨heg0, heg⟩ := C.eg_bounds_G47 2
+  obtain ⟨heg0, heg⟩ := C.eg_bounds 2
   obtain ⟨hnum, -⟩ := C.numbers
   have hε : 0 < Ξ 2 := (hnum 2).1
   have hS : 0 < S 2 := (hnum 2).2.1
@@ -290,24 +290,24 @@ theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
     (fun y hy hmeet => by
       rw [hsel] at hmeet
       rw [hplane]
-      exact A.gaf03_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
+      exact A.marker_contributor_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
   have hr : 0 < ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 2) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
   let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i)))
-  exact (marker_starProjection_orth_ker_G47 v ((C.slot 2).map z)).symm.trans
-    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
+  exact (DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v ((C.slot 2).map z)).symm.trans
+    ((congrArg v hloc).trans ((DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v _).trans hself.1))
 
 end Gaf02Chain
 
-theorem gaf04_final_family_slot_marker_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem family_slot_marker {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (x₀ : X)
-    (A₁ : EdgeStagePlanes_PLN P.toLocalChartPacketsC14 (Γ 1) (S 1) (eg 1))
-    (A₂ : SlimStagePlanes_PLN P.toLocalChartPacketsC14 (Γ 2) (S 2) (eg 2))
+    (A₁ : EdgeStagePlanes P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections (Γ 2) (S 2) (eg 2))
     (hsel₁ : C.sel 1 = A₁.rsel x₀) (hplane₁ : C.plane 1 = A₁.plane)
     (hsel₂ : C.sel 2 = A₂.rsel x₀) (hplane₂ : C.plane 2 = A₂.plane)
     (hSΞ₁ : S 1 ≤ Ξ 1 / 10000) (hSΞ₂ : S 2 ≤ Ξ 2 / 10000) {p : X} :
@@ -327,9 +327,9 @@ theorem gaf04_final_family_slot_marker_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrien
               P.toLocalChartFamily P.zero 2) p))),
         blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
             ((C.slot 2).map z) = ρ i.1 :=
-  ⟨fun i hpi hηp htp => (Gaf02Chain.gaf04_edge_G47 (P := P.toLocalChartPacketsC14) C A₁ x₀ hsel₁
+  ⟨fun i hpi hηp htp => (Gaf02Chain.edge (P := P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C A₁ x₀ hsel₁
       hplane₁ hSΞ₁ i hpi hηp htp).2,
-    fun i hpi hηp => (Gaf02Chain.gaf04_slim_G47 (P := P.toLocalChartPacketsC14) C A₂ x₀ hsel₂
+    fun i hpi hηp => (Gaf02Chain.slim (P := P.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C A₂ x₀ hsel₂
       hplane₂ hSΞ₂ i hpi hηp).2⟩
 
 end DifferentialGeometry.Geometry.Collapse

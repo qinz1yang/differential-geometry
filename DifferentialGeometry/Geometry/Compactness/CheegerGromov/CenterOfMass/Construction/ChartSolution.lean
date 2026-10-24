@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal Topology
+open scoped ContDiff Manifold NNReal _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -289,7 +289,7 @@ theorem has_live_chart_center_solution_of_cage
     nlinarith [(d.chart (L.φ k) x0).radius_pos]
   have hsub4 : Metric.ball (0 : E) ((d.chart (L.φ k) x0).radius / 4) ⊆
       Metric.ball (0 : E) (d.chart (L.φ k) x0).radius :=
-    Metric.ball_subset_ball hc4
+    _root_.Metric.ball_subset_ball hc4
   let mb : (d.chart (L.φ k) x0).MetricBounds (X.obj (L.φ k)).metric :=
     { C := d.metricC
       C_nonneg := d.metricC_nonneg

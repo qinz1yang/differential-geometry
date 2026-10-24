@@ -9,7 +9,7 @@ open scoped Real
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_open_nbhd_arc_subset_G6C {H : Type*} [TopologicalSpace H] {B O : Set H}
+theorem exists_open_nbhd_arc_subset {H : Type*} [TopologicalSpace H] {B O : Set H}
     {s : ℝ → H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hγi : InjOn γ (Icc 0 1)) (hγB : γ '' Icc 0 1 ⊆ B)
     {t : ℝ} (ht : t ∈ Ioo 0 1) (htO : γ t ∈ O) :

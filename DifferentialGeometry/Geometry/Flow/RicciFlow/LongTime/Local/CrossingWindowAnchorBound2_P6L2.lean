@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBoundBlock
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -199,7 +200,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_P6L2
     (hcex (-s) (by linarith [hs.1])).imp fun _ hk => by linarith
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, hncW, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hGsol, hGcompat, ψ₁, hψ₁, hconv⟩ :=
-    exists_local_pointed_flow_limits_of_depth_schedule_P6L
+    exists_local_pointed_flow_limits_of_depth_schedule
       (fun m => Hs (σ m)) (fun m => ts (σ m)) (fun m => ys (σ m)) (fun m => R (σ m)) hRpos hRσ
       (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) hτs0
       (fun k => hext _ (hτs0 k) (hτsT k) _ (by positivity))

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_late_seed_record_scale_CXSP
+theorem exists_late_seed_record_scale
     (histories : ℕ → ObservedHistory.{u}) (params : CutoffParameters)
     (records : ∀ n, ∀ e : Fin (histories n).eventCount,
       GeometricCutoffRecord (histories n) e params)
@@ -49,7 +49,7 @@ theorem exists_late_seed_record_scale_CXSP
   have hCQ : 0 < C * (r ^ 2)⁻¹ := mul_pos (zero_lt_one.trans_le hC) hQ
   nlinarith
 
-theorem crossed_event_mem_half_window_CXSP
+theorem crossed_event_mem_half_window
     (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hhalf : (t : ℝ) / 2 ≤ a) (e : Fin H.eventCount)
     (hf : H.activeStage a ≤ e.castSucc) (hl : e.succ ≤ H.activeStage t) :

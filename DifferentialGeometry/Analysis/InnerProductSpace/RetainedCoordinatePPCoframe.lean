@@ -11,7 +11,7 @@ open Function
 
 namespace DifferentialGeometry.Analysis
 
-theorem exists_bounded_preimage_BAS {V F : Type*} [AddCommGroup V] [Module ℝ V]
+theorem exists_bounded_preimage {V F : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v) (P : V →ₗ[ℝ] F)
     (hP : Surjective P) (N : V → ℝ) (hlow : ∀ v, (∀ k, P k = 0 → B v k = 0) → N v ≤ 2 * ‖P v‖) :
@@ -53,7 +53,7 @@ theorem exists_bounded_preimage_BAS {V F : Type*} [AddCommGroup V] [Module ℝ V
   have h := hlow w (hWmem w w.2)
   rwa [show P w = y from hw] at h
 
-theorem retained_coordinate_lower_bound_of_pp_BAS {V H E : Type*} [AddCommGroup V] [Module ℝ V]
+theorem retained_coordinate_lower_bound_of_pp {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (N : V → ℝ) (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1) (T : E →L[ℝ] H) (hπT : ∀ y, π (T y) = y)
     {Ω e : ℝ} (hT : ∀ y, ‖T y‖ ≤ Ω * ‖y‖) (D : V →ₗ[ℝ] H) (Dη : V →ₗ[ℝ] E)

@@ -24,16 +24,16 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainE
 
-theorem edgeBase_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (PZ : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem edgeBase {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    (PZ : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : Gaf02ChainE PZ.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw)
+    (C : Gaf02ChainE PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) :
-    let A : SmoothStageBasesOn74 C.toChain := C.bases_BAS.toSmoothStageBases74
-    type_of% (C.edgeProj_contMDiff_EFE A) ∧ type_of% (C.frontier_cutM1_subset_faces_EFE hεr) ∧
-      type_of% (C.edgeProj_disk_EFE) := by
+    let A : SmoothStageBasesOn74 C.toChain := C.bases.toSmoothStageBases74
+    type_of% (C.edgeProj_contMDiff A) ∧ type_of% (C.frontier_cutM1_subset_faces hεr) ∧
+      type_of% (C.edgeProj_disk) := by
   intro A
-  exact ⟨C.edgeProj_contMDiff_EFE A, C.frontier_cutM1_subset_faces_EFE hεr, C.edgeProj_disk_EFE⟩
+  exact ⟨C.edgeProj_contMDiff A, C.frontier_cutM1_subset_faces hεr, C.edgeProj_disk⟩
 
 end Gaf02ChainE
 

@@ -1,5 +1,6 @@
 import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Analysis.Calculus.BlowupTime
 
 set_option autoImplicit false
 noncomputable section
@@ -23,15 +24,11 @@ theorem IsSolutionOn.eventually_lt_time_of_scalar_tendsto_atTop
     (htmem : ∀ᶠ i in l, t i ∈ Ico a T)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) l atTop)
     {b : ℝ} (hb : b < T) : ∀ᶠ i in l, b < t i := by
-  have hK : IsCompact (Icc a b ×ˢ (univ : Set M)) := isCompact_Icc.prod isCompact_univ
-  have hsub : Icc a b ×ˢ (univ : Set M) ⊆
-      (RealTimeInterval.closedOpen a T haT).carrier ×ˢ univ :=
-    prod_mono (fun _ hz => ⟨hz.1, hz.2.trans_lt hb⟩) subset_rfl
-  obtain ⟨B, hB⟩ := hK.bddAbove_image (hS.scalarCont.mono hsub)
-  filter_upwards [htmem, hscalar.eventually_gt_atTop B] with i hi hBi
-  by_contra hnot
-  have hbound := hB ⟨(t i, x i), ⟨⟨hi.1, le_of_not_gt hnot⟩, mem_univ _⟩, rfl⟩
-  exact (not_lt_of_ge hbound) hBi
+  have htend : Tendsto t l (𝓝 T) :=
+    DifferentialGeometry.Analysis.tendsto_time_of_tendsto_atTop_of_compact
+      (M := M) (f := fun q : ℝ × M => S.scalar q.1 q.2)
+      (a := a) (T := T) (l := l) (x := x) (t := t) hS.scalarCont htmem hscalar
+  exact (tendsto_order.mp htend).1 b hb
 
 theorem IsSolutionOn.tendsto_time_of_scalar_tendsto_atTop
     {a T : ℝ} {haT : a < T}
@@ -40,11 +37,8 @@ theorem IsSolutionOn.tendsto_time_of_scalar_tendsto_atTop
     (htmem : ∀ᶠ i in l, t i ∈ Ico a T)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) l atTop) :
     Tendsto t l (𝓝 T) := by
-  apply tendsto_order.mpr
-  constructor
-  · intro b hb
-    exact hS.eventually_lt_time_of_scalar_tendsto_atTop htmem hscalar hb
-  · intro b hb
-    exact htmem.mono fun _ hi => hi.2.trans hb
+  exact DifferentialGeometry.Analysis.tendsto_time_of_tendsto_atTop_of_compact
+    (M := M) (f := fun q : ℝ × M => S.scalar q.1 q.2)
+    (a := a) (T := T) (l := l) (x := x) (t := t) hS.scalarCont htmem hscalar
 
 end DifferentialGeometry.RicciFlow

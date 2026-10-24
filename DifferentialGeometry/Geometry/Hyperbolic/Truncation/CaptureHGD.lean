@@ -12,10 +12,10 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
-theorem exists_truncation_core_superset_HGD (H : FiniteVolumeHyperbolicModel.{u})
+theorem exists_truncation_core_superset (H : FiniteVolumeHyperbolicModel.{u})
     {K : Set H.Carrier} (hK : IsCompact K) :
     ∃ Tr : HyperbolicTruncation H, K ⊆ range Tr.inclusion := by
-  obtain ⟨Tr₀, hT⟩ := exists_depth_tower_HGD H
+  obtain ⟨Tr₀, hT⟩ := exists_depth_tower H
   have hdepth : ∀ i : Fin Tr₀.count, ∃ b : ℝ,
       ∀ p ∈ Tr₀.cuspMap i ⁻¹' K, p.2.val 0 ≤ b := by
     intro i
@@ -44,11 +44,11 @@ theorem exists_truncation_core_superset_HGD (H : FiniteVolumeHyperbolicModel.{u}
   have hp' : S < p.2.val 0 := hp
   linarith [hbS i]
 
-theorem exists_truncation_dist_HGD (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
+theorem exists_truncation_dist (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
     (R : ℝ) :
     ∃ Tr : HyperbolicTruncation H, ∀ x, x ∉ range Tr.inclusion →
       ENNReal.ofReal R < riemannianEDistOf H.metric o x := by
-  obtain ⟨Tr, hTr⟩ := exists_truncation_core_superset_HGD H
+  obtain ⟨Tr, hTr⟩ := exists_truncation_core_superset H
     (H.complete.closedEBall_isCompact o R)
   exact ⟨Tr, fun x hx => lt_of_not_ge fun hle => hx (hTr hle)⟩
 

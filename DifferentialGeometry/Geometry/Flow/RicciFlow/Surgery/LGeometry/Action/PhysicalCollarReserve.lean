@@ -3,6 +3,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Combinatorics.FinInterval
+import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
+import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
 
 set_option autoImplicit false
 
@@ -37,27 +41,57 @@ private theorem exists_positive_regularized_stage_interval
         (0 < Real.sqrt (T - H.time i.succ) ↔ i.succ ≤ lastPos)) := by
   have hfirstT : H.time first < T :=
     hpast.1.trans_le (sub_le_self _ (sq_nonneg v))
-  obtain ⟨lastPos, hfirstPos, hposLast, hcharacter, hcases⟩ :
-      ∃ lastPos : Fin (H.eventCount + 1), first ≤ lastPos ∧ lastPos ≤ last ∧
-        (∀ j : Fin (H.eventCount + 1), j ≤ last →
-          (j ≤ lastPos ↔ H.time j < T)) ∧
-        (lastPos = last ∨ ∃ i : Fin H.eventCount,
-          last = i.succ ∧ lastPos = i.castSucc ∧ T = H.time last) := by
+  let t' : Fin (last.val + 1) → ℝ :=
+    fun i => H.time ⟨i.val, by omega⟩
+  have ht' : StrictMono t' := by
+    intro i j hij
+    exact H.time_strictMono (by change i.val < j.val; exact hij)
+  have h0T : t' 0 < T :=
+    (H.time_strictMono.monotone (Fin.zero_le first)).trans_lt hfirstT
+  obtain ⟨k, hk⟩ := DifferentialGeometry.FinInterval.exists_prefix_lt (m := last.val) ht' h0T
+  let lastPos : Fin (H.eventCount + 1) :=
+    ⟨k.val, by have hklt := k.isLt; have hl := last.isLt; omega⟩
+  have hposLast : lastPos ≤ last := by
+    change lastPos.val ≤ last.val
+    have hklt := k.isLt
+    dsimp only [lastPos]
+    omega
+  let first' : Fin (last.val + 1) := ⟨first.val, by omega⟩
+  have hfirst' : t' first' < T := by
+    simpa [t', first'] using hfirstT
+  have hfirstPos : first ≤ lastPos := by
+    change first.val ≤ lastPos.val
+    exact (hk first').mpr hfirst'
+  have hcharacter : ∀ j : Fin (H.eventCount + 1), j ≤ last →
+      (j ≤ lastPos ↔ H.time j < T) := by
+    intro j hj
+    let j' : Fin (last.val + 1) := ⟨j.val, by have hjv : j.val ≤ last.val := hj; omega⟩
+    have h := hk j'
+    change j.val ≤ lastPos.val ↔ H.time j < T
+    have htime : t' j' = H.time j := rfl
+    rw [← htime]
+    exact h
+  have hcases : lastPos = last ∨ ∃ i : Fin H.eventCount,
+      last = i.succ ∧ lastPos = i.castSucc ∧ T = H.time last := by
     by_cases hpole : T = H.time last
     · have hfirstLast : first < last :=
         H.time_strictMono.lt_iff_lt.mp (hfirstT.trans_eq hpole)
       cases last using Fin.cases with
       | zero => exact False.elim ((not_lt_of_ge (Fin.zero_le first)) hfirstLast)
       | succ i =>
-        refine ⟨i.castSucc, Fin.le_castSucc_iff.mpr hfirstLast, i.castSucc_le_succ, ?_,
-          Or.inr ⟨i, rfl, rfl, hpole⟩⟩
-        intro j _
-        rw [hpole, H.time_strictMono.lt_iff_lt]
-        exact Fin.le_castSucc_iff
+        have hnot : ¬H.time i.succ < T := by
+          rw [← hpole]
+          exact lt_irrefl _
+        have hne : lastPos ≠ i.succ := by
+          intro heq
+          exact hnot ((hcharacter i.succ le_rfl).mp (by rw [heq]))
+        have hlt : lastPos < i.succ := lt_of_le_of_ne hposLast hne
+        have hleCast : lastPos ≤ i.castSucc := Fin.le_castSucc_iff.mpr hlt
+        refine Or.inr ⟨i, rfl, le_antisymm hleCast ?_, hpole⟩
+        exact (hcharacter i.castSucc i.castSucc_le_succ).mpr
+          (by simpa only [hpole] using H.time_strictMono i.castSucc_lt_succ)
     · have hlastT : H.time last < T := lt_of_le_of_ne hupper.1 (Ne.symm hpole)
-      refine ⟨last, hle, le_rfl, ?_, Or.inl rfl⟩
-      intro j hj
-      exact iff_of_true hj ((H.time_strictMono.monotone hj).trans_lt hlastT)
+      exact Or.inl (le_antisymm hposLast ((hcharacter last le_rfl).mpr hlastT))
   have hposT : H.time lastPos < T := (hcharacter lastPos hposLast).mp le_rfl
   have hlastStart : H.regularizedStageStart T 0 last = 0 :=
     H.regularizedStageStart_eq_of_mem_Icc (show (0 : ℝ) ≤ 0 from le_rfl)
@@ -196,7 +230,7 @@ private theorem exists_smooth_terminal_stage_piece
         simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfinal]
       · simpa only [RealTimeInterval.closed, RealTimeInterval.regular,
           H.stageEndTime_last] using hpast
-      · exact H.regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+      · exact H.regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
           (Fin.last H.eventCount) hfinal le_rfl hv.le
           (by simpa only [H.stageEndTime_last] using hupper0) hpastD hscalar gamma
           hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
@@ -579,79 +613,7 @@ private theorem exists_reverse_stage_event_equivs
       (∀ F : H.StageInterval first last → ℝ, (∑ x, F x) = ∑ k, F (j k)) ∧
       (∀ F : E → ℝ, (∑ x, F x) = ∑ k, F (e k)) := by
   intro N E
-  have hfl : first.val ≤ last.val := hle
-  let j : Fin (N + 1) ≃ H.StageInterval first last :=
-    { toFun := fun k => ⟨⟨last.val - k.val, by omega⟩, by
-        have hk := k.isLt
-        change first.val ≤ last.val - k.val ∧ last.val - k.val ≤ last.val
-        dsimp only [N] at hk
-        omega⟩
-      invFun := fun x => ⟨last.val - x.val.val, by
-        have hl := x.property.1
-        have hr := x.property.2
-        dsimp only [N]
-        omega⟩
-      left_inv := fun k => by
-        apply Fin.ext
-        change last.val - (last.val - k.val) = k.val
-        have hk := k.isLt
-        dsimp only [N] at hk
-        omega
-      right_inv := fun x => by
-        apply Subtype.ext
-        apply Fin.ext
-        change last.val - (last.val - x.val.val) = x.val.val
-        have hx := x.property.2
-        omega }
-  let e : Fin N ≃ E :=
-    { toFun := fun k => ⟨⟨last.val - (k.val + 1), by
-        have hk := k.isLt
-        have hl := last.isLt
-        dsimp only [N] at hk
-        omega⟩, by
-        have hk := k.isLt
-        change first.val ≤ last.val - (k.val + 1) ∧ last.val - (k.val + 1) + 1 ≤ last.val
-        dsimp only [N] at hk
-        omega⟩
-      invFun := fun i => ⟨last.val - (i.val.val + 1), by
-        have hf := i.property.1
-        have hl := i.property.2
-        change first.val ≤ i.val.val at hf
-        change i.val.val + 1 ≤ last.val at hl
-        dsimp only [N]
-        omega⟩
-      left_inv := fun k => by
-        apply Fin.ext
-        change last.val - (last.val - (k.val + 1) + 1) = k.val
-        have hk := k.isLt
-        dsimp only [N] at hk
-        omega
-      right_inv := fun i => by
-        apply Subtype.ext
-        apply Fin.ext
-        change last.val - (last.val - (i.val.val + 1) + 1) = i.val.val
-        have hl := i.property.2
-        change i.val.val + 1 ≤ last.val at hl
-        omega }
-  refine ⟨j, e, fun _ => rfl, fun _ => rfl, ?_, ?_, ?_, ?_, ?_⟩
-  · apply Fin.ext
-    change last.val - 0 = last.val
-    omega
-  · apply Fin.ext
-    change last.val - N = first.val
-    dsimp only [N]
-    omega
-  · intro k
-    have hk := k.isLt
-    dsimp only [N] at hk
-    constructor <;> apply Fin.ext
-    · change last.val - (k.val + 1) + 1 = last.val - k.val
-      omega
-    · rfl
-  · intro F
-    exact (j.sum_comp F).symm
-  · intro F
-    exact (e.sum_comp F).symm
+  exact DifferentialGeometry.exists_reverse_fin_interval_equivs first last hle
 
 private theorem exists_strict_collar_endpoint_list
     {N : ℕ} (a b v : ℝ) (c d : Fin N → ℝ)
@@ -664,75 +626,7 @@ private theorem exists_strict_collar_endpoint_list
       (∀ k : Fin N,
         s ⟨2 * k.val + 1, by omega⟩ = c k ∧
         s ⟨2 * k.val + 2, by omega⟩ = d k) := by
-  let s (i : Fin (2 * N + 3)) : ℝ :=
-    if hzero : i.val = 0 then a else
-    if hmid : i.val < 2 * N + 1 then
-      if hodd : i.val % 2 = 1 then c ⟨i.val / 2, by omega⟩
-      else d ⟨i.val / 2 - 1, by omega⟩
-    else if i.val = 2 * N + 1 then b else v
-  have hs0 : s 0 = a := by simp [s]
-  have hsv : s (Fin.last (2 * N + 2)) = v := by
-    simp only [s, Fin.val_last, dite_eq_right (by omega : 2 * N + 2 ≠ 0),
-      dite_eq_right (by omega : ¬2 * N + 2 < 2 * N + 1),
-      ite_eq_right (by omega : 2 * N + 2 ≠ 2 * N + 1)]
-  have hsb : s ⟨2 * N + 1, by omega⟩ = b := by
-    simp [s]
-  have hsc (k : Fin N) : s ⟨2 * k.val + 1, by omega⟩ = c k := by
-    have hk := k.isLt
-    simp only [s, dite_eq_right (by omega : 2 * k.val + 1 ≠ 0),
-      dite_eq_left (by omega : 2 * k.val + 1 < 2 * N + 1),
-      dite_eq_left (by omega : (2 * k.val + 1) % 2 = 1)]
-    congr 1
-    apply Fin.ext
-    dsimp only
-    omega
-  have hsd (k : Fin N) : s ⟨2 * k.val + 2, by omega⟩ = d k := by
-    have hk := k.isLt
-    simp only [s, dite_eq_right (by omega : 2 * k.val + 2 ≠ 0),
-      dite_eq_left (by omega : 2 * k.val + 2 < 2 * N + 1),
-      dite_eq_right (by omega : ¬(2 * k.val + 2) % 2 = 1)]
-    congr 1
-    apply Fin.ext
-    dsimp only
-    omega
-  refine ⟨s, ?_, hs0, hsv, hsb, fun k => ⟨hsc k, hsd k⟩⟩
-  apply Fin.strictMono_iff_lt_succ.mpr
-  intro i
-  have hi := i.isLt
-  by_cases hi0 : i.val = 0
-  · have hzero : i.castSucc = 0 := Fin.ext hi0
-    rw [hzero, hs0]
-    by_cases hN : N = 0
-    · have his : i.succ = ⟨2 * N + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; omega)
-      rw [his, hsb]
-      exact hab
-    · let k : Fin N := ⟨0, by omega⟩
-      have his : i.succ = ⟨2 * k.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k]; omega)
-      rw [his, hsc]
-      exact hac k
-  · by_cases hilast : i.val = 2 * N + 1
-    · have hic : i.castSucc = ⟨2 * N + 1, by omega⟩ := Fin.ext hilast
-      have his : i.succ = Fin.last (2 * N + 2) := Fin.ext (by simpa only [Fin.val_succ, Fin.val_last] using congrArg (fun n => n + 1) hilast)
-      rw [hic, his, hsb, hsv]
-      exact hbv
-    · have himid : i.val < 2 * N + 1 := by omega
-      by_cases hodd : i.val % 2 = 1
-      · let k : Fin N := ⟨i.val / 2, by omega⟩
-        have hic : i.castSucc = ⟨2 * k.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_castSucc]; dsimp only [k]; omega)
-        have his : i.succ = ⟨2 * k.val + 2, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k]; omega)
-        rw [hic, his, hsc, hsd]
-        exact hcd k
-      · let k : Fin N := ⟨i.val / 2 - 1, by omega⟩
-        have hic : i.castSucc = ⟨2 * k.val + 2, by omega⟩ := Fin.ext (by simp only [Fin.val_castSucc]; dsimp only [k]; omega)
-        rw [hic, hsd]
-        by_cases hk : k.val + 1 < N
-        · let l : Fin N := ⟨k.val + 1, hk⟩
-          have his : i.succ = ⟨2 * l.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k, l]; omega)
-          rw [his, hsc]
-          exact hsep k l (by change k.val < k.val + 1; omega)
-        · have his : i.succ = ⟨2 * N + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k] at hk; omega)
-          rw [his, hsb]
-          exact hdb k
+  exact DifferentialGeometry.exists_strictMono_fin_interleaving hab hbv hac hcd hsep hdb
 
 private theorem exists_ordered_positive_stage_pieces
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

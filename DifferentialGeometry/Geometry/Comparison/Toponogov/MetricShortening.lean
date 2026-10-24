@@ -5,6 +5,7 @@ Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 
@@ -86,10 +87,10 @@ theorem metricComparisonAngle_antitone_fst_of_convex_defect
     exact hscaled
   have hθ1 : metricComparisonAngle (α s₁) o (β t) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   have hθ2 : metricComparisonAngle (α s₂) o (β t) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   rw [← Real.arccos_cos hθ2.1 hθ2.2,
     ← Real.arccos_cos hθ1.1 hθ1.2]
   exact Real.arccos_le_arccos hcos
@@ -152,10 +153,10 @@ theorem metricComparisonAngle_antitone_snd_of_convex_defect
     exact hscaled
   have hθ1 : metricComparisonAngle (α s) o (β t₁) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   have hθ2 : metricComparisonAngle (α s) o (β t₂) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   rw [← Real.arccos_cos hθ2.1 hθ2.2,
     ← Real.arccos_cos hθ1.1 hθ1.2]
   exact Real.arccos_le_arccos hcos

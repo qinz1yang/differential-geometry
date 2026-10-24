@@ -27,6 +27,6 @@ theorem moveTerminal' : MoveTerminal.{u} := by
     · exact seifertFactor_of_isMoveFree_of_normal _ hE' hR hS
     · simp only [not_forall, not_not] at hS
       obtain ⟨c, hc, k, hl, hr⟩ := hS
-      exact (E.flip E.solidFlip).seifertFactor_of_centre_selfSeam_proved hE' hR hc hl hr
+      exact (E.flip E.solidFlip).seifertFactor_of_centre_selfSeam hE' hR hc hl hr
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

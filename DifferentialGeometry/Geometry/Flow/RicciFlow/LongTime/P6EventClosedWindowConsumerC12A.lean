@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -104,7 +104,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNe
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeResetTracedC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeResetTracedC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
@@ -127,7 +127,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-theorem survivorSlab_closedWindowGram_C12A (H : ObservedHistory.{u})
+theorem survivorSlab_closedWindowGram (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) {c : ℝ} (hc : H.time i.castSucc ≤ c)
     (hcs : c < H.time i.succ)
@@ -138,7 +138,7 @@ theorem survivorSlab_closedWindowGram_C12A (H : ObservedHistory.{u})
           (H.backwardSurvivorSlabMetric first last hle i hf hl q.1) x₀ q.2 j k)
       (Icc c (H.time i.succ) ×ˢ
         (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) :=
-  chartGramMatrix_closedWindow_extended_C12A (H.event i).terminal
+  chartGramMatrix_closedWindow_extended (H.event i).terminal
     (H.backwardSurvivorTerminalMap first last hle i hf hl)
     (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)
     (H.backwardSurvivorSlabMetric first last hle i hf hl) hc hcs

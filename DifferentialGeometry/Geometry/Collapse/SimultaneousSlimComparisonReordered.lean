@@ -41,7 +41,7 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-local instance nezero_finrank_euclideanThree_CH13CLOSE2 : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclideanThree : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
@@ -194,7 +194,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
     have hq : β₁⁻¹ ≤ a / 4 := by linarith
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4) := by
       rw [hmeq, hball]
-      exact ball_subset_ball hq hy
+      exact _root_.Metric.ball_subset_ball hq hy
     have hs := hsec0 y hy'
     rw [hmeq] at hs
     refine hs.mono ?_

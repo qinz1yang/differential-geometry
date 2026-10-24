@@ -15,16 +15,16 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.activeStage_eq_of_regular_stage_CXSP
+theorem ObservedHistory.activeStage_eq_of_regular_stage
     (H : ObservedHistory.{u}) (w : Icc (0 : ℝ) H.horizon)
     (j : Fin (H.eventCount + 1)) (hleft : H.time j ≤ w)
     (hright : ∀ e : Fin H.eventCount, j = e.castSucc → (w : ℝ) < H.time e.succ) :
     H.activeStage w = j := by
   cases j using Fin.lastCases with
   | last => exact H.activeStage_eq_of_maximal w _ hleft (fun k _ => Fin.le_last k)
-  | cast e => exact H.activeStage_eq_castSucc_C11G e w hleft (hright e rfl)
+  | cast e => exact H.activeStage_eq_castSucc e w hleft (hright e rfl)
 
-theorem ObservedHistory.scalar_ball_le_eight_mul_CXSP
+theorem ObservedHistory.scalar_ball_le_eight_mul
     (H : ObservedHistory.{u}) (w : Icc (0 : ℝ) H.horizon)
     (hage : H.time (H.activeStage w) < (w : ℝ)) (x : (H.stageAt w).Carrier)
     {M q ℓ : ℝ} {Cgrad : ℝ≥0} (hM : 0 < M) (hqM : q ≤ M)
@@ -49,7 +49,7 @@ theorem ObservedHistory.scalar_ball_le_eight_mul_CXSP
     apply max_eq_right
     change metricScalarAt (G.flow.base.metric w) x ≤ 2 * M
     rwa [hg]
-  have hbound := scalar_le_four_mul_max_of_ball_gradient_CXSP G.flow
+  have hbound := scalar_le_four_mul_max_of_ball_gradient G.flow
     (qcan := 2 * M) (t := w) (x := x) (y := z)
     (Cgrad := Cgrad) (r := ℓ) (fun y hy hR ξ => by
       change y ∈ riemannianBallOf (G.flow.base.metric w) x (2 * ℓ) at hy
@@ -70,7 +70,7 @@ theorem ObservedHistory.scalar_ball_le_eight_mul_CXSP
 
 namespace BackwardPointTrace
 
-theorem ricci_on_ball_of_good_suffix_CXSP
+theorem ricci_on_ball_of_good_suffix
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -106,20 +106,20 @@ theorem ricci_on_ball_of_good_suffix_CXSP
         ENNReal.ofReal ℓ) (ξ : TangentSpace ThreeModel z) :
     ricciTensor (H.stageMetric (H.activeStage w) w) z ξ ξ ≤
       (3 / ℓ ^ 2) * (H.stageMetric (H.activeStage w) w).inner z ξ ξ := by
-  have hcenter := A.scalar_le_two_mul_of_good_suffix_CXSP hat hM hqM hgood hscalar htime
+  have hcenter := A.scalar_le_two_mul_of_good_suffix hat hM hqM hgood hscalar htime
     w haw hsw hwt
-  have hball := H.scalar_ball_le_eight_mul_CXSP w hage _ hM hqM hcenter hℓ hspace
+  have hball := H.scalar_ball_le_eight_mul w hage _ hM hqM hcenter hℓ hspace
     hgrad z hz.le
   have hwpos : 0 < (w : ℝ) := (H.time_nonneg _).trans_lt hage
   have hC : (0 : ℝ) ≤ 8 * M / Q := by positivity
   have hscal : metricScalarAt (H.stageMetric (H.activeStage w) w) z ≤ (8 * M / Q) * Q := by
     simpa only [div_mul_cancel₀ _ hQ.ne'] using hball
-  have hRm := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar_C11G
+  have hRm := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar
     (H.stageMetric (H.activeStage w) w) z ha₀ hwpos hQ hlate hC hpin hscal
   have hRmK : Real.sqrt (normSq0S (H.stageMetric (H.activeStage w) w) z 4
       (metricRm04At (H.stageMetric (H.activeStage w) w) z)) ≤ K := by
     exact hRm.trans (by simpa only [show 8 * M / Q / 2 = 4 * M / Q by ring] using hK)
-  have hRic := ObservedHistory.ricciTensor_le_of_sqrt_rmNormSq_le_C11D _ z hRmK ξ
+  have hRic := ObservedHistory.ricciTensor_le_of_sqrt_rmNormSq_le _ z hRmK ξ
   have hKdiv : K ≤ 1 / ℓ ^ 2 := (le_div_iff₀ (sq_pos_of_pos hℓ)).mpr hKℓ
   have hinner := metric_inner_self_nonneg (H.stageMetric (H.activeStage w) w) z ξ
   refine hRic.trans ?_

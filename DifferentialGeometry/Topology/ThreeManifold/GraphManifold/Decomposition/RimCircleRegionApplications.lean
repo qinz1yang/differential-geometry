@@ -11,11 +11,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem CircleRestrictionLink.proj_eq_of_rowProj_GRND {R : CircleBundle W} {circ : CircleRegion W}
+theorem CircleRestrictionLink.proj_eq_of_rowProj {R : CircleBundle W} {circ : CircleRegion W}
     (L : CircleRestrictionLink R circ) {x : W.Carrier} (hx : x ∈ R.domain) {c : circ.Base}
     (h : R.proj ⟨x, hx⟩ = L.ι c) : ∃ hx' : x ∈ circ.domain, circ.proj ⟨x, hx'⟩ = c := by
   have hx' : x ∈ (circ.domain : Set W.Carrier) := by
@@ -25,7 +25,7 @@ theorem CircleRestrictionLink.proj_eq_of_rowProj_GRND {R : CircleBundle W} {circ
   obtain ⟨hx'', h''⟩ := L.proj_eq ⟨x, hx'⟩
   rw [← h'', ← h]
 
-theorem CircleRestrictionLink.rim_proj_of_rowProj_GRND {R : CircleBundle W}
+theorem CircleRestrictionLink.rim_proj_of_rowProj {R : CircleBundle W}
     {circ : CircleRegion W} (L : CircleRestrictionLink R circ) {k : Fin circ.cornerCount}
     {κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) R.Base ∞}
     (hκ : ∀ v, v ∈ rimBox 2 → L.ι (circ.cornerChart k v) = κ v)
@@ -35,9 +35,9 @@ theorem CircleRestrictionLink.rim_proj_of_rowProj_GRND {R : CircleBundle W}
     ∀ p, p ∈ χ.source → ∃ hx : χ p ∈ circ.domain, circ.proj ⟨χ p, hx⟩ = circ.cornerChart k p.2 := by
   intro p hp
   obtain ⟨hx, hpr⟩ := hproj p hp
-  exact L.proj_eq_of_rowProj_GRND hx (hpr.trans (hκ p.2 ((hsrc p).1 hp)).symm)
+  exact L.proj_eq_of_rowProj hx (hpr.trans (hκ p.2 ((hsrc p).1 hp)).symm)
 
-theorem CircleRestrictionLink.target_full_of_tube_GRND {R : CircleBundle W}
+theorem CircleRestrictionLink.target_full_of_tube {R : CircleBundle W}
     {circ : CircleRegion W} (L : CircleRestrictionLink R circ) {k : Fin circ.cornerCount}
     {κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) R.Base ∞}
     (hκ : ∀ v, v ∈ rimBox 2 → L.ι (circ.cornerChart k v) = κ v)
@@ -48,7 +48,7 @@ theorem CircleRestrictionLink.target_full_of_tube_GRND {R : CircleBundle W}
   ext x
   constructor
   · rintro ⟨y, ⟨v, hv, hyv⟩, rfl⟩
-    obtain ⟨hx', hpr⟩ := L.proj_eq_of_rowProj_GRND y.2 (hyv.symm.trans (hκ v hv).symm)
+    obtain ⟨hx', hpr⟩ := L.proj_eq_of_rowProj y.2 (hyv.symm.trans (hκ v hv).symm)
     refine ⟨⟨y, hx'⟩, ?_, rfl⟩
     change circ.proj ⟨y, hx'⟩ ∈ (circ.cornerChart k).target
     rw [hpr, htarget, hκ v hv]
@@ -60,7 +60,7 @@ theorem CircleRestrictionLink.target_full_of_tube_GRND {R : CircleBundle W}
     rw [hpr]
     exact (htarget _).1 hz
 
-theorem FC39PreparedV2.exists_circleRegion_safe_GRND (Pr : FC39PreparedV2 W E)
+theorem PreparedGraphManifoldRows.exists_circleRegion_safe (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
     (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
     (hlam : ∀ e, 0 < lam e) (hsrc : ∀ e, (κ e).source = rimBox 3)
@@ -83,9 +83,9 @@ theorem FC39PreparedV2.exists_circleRegion_safe_GRND (Pr : FC39PreparedV2 W E)
         ⋃ k, circ.cornerChart k '' rimBox 1 ∧
       ∀ k, L.ι '' (circ.cornerChart k).target ⊆ safe.cornerBase (endOfCorner k) := by
   obtain ⟨circ, L, -, eoc, -, -, htarget, -, -, -⟩ :=
-    Pr.exists_circleRegion_of_cornerCharts_GRND safe lam κ hlam hsrc hcenter htgt hfirst hsecond
+    Pr.exists_circleRegion_of_cornerCharts safe lam κ hlam hsrc hcenter htgt hfirst hsecond
       hother
-  refine ⟨circ, L, eoc, L.region_eq, circ.symmDiff_rounded_subset_GRND, fun k => ?_⟩
+  refine ⟨circ, L, eoc, L.region_eq, circ.symmDiff_rounded_subset, fun k => ?_⟩
   rintro _ ⟨c, hc, rfl⟩
   obtain ⟨v, hv, hvc⟩ := (htarget k c).1 hc
   rw [← hvc]
@@ -93,4 +93,4 @@ theorem FC39PreparedV2.exists_circleRegion_safe_GRND (Pr : FC39PreparedV2 W E)
   rw [hsrc]
   exact rimBox_mono (by norm_num) hv
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

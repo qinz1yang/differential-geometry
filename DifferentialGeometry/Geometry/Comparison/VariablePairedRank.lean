@@ -24,12 +24,12 @@ theorem exists_maximal_paired_rank_of_quality
     (hσpos : ∀ k : ℕ, 1 ≤ k → k ≤ n + 1 → 0 < σ k)
     (hσbound : ∀ k : ℕ, 1 ≤ k → k ≤ n + 1 → σ k ≤ 1 / (200 * (k : ℝ))) :
     ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ ∃ q ∈ O, ∃ a b : Fin m → X,
-      PairedComparisonPacket (σ m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
+      PairedAngleComparison (σ m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
       ∀ z ∈ O, ∀ c d : Option (Fin m) → X, range c ∪ range d ⊆ Ω →
-        ¬ PairedComparisonPacket (σ (m + 1)) {z} c d := by
+        ¬ PairedAngleComparison (σ (m + 1)) {z} c d := by
   classical
   let P : ℕ → Prop := fun k => 1 ≤ k ∧ ∃ q ∈ O, ∃ a b : Fin k → X,
-    PairedComparisonPacket (σ k) {q} a b ∧ range a ∪ range b ⊆ Ω
+    PairedAngleComparison (σ k) {q} a b ∧ range a ∪ range b ⊆ Ω
   have h1top : 1 ≤ n + 1 := Nat.le_succ_of_le hn
   have hquality1 : σ 1 ≤ 1 := by
     have h := hσbound 1 le_rfl h1top

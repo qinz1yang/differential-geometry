@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)]
 
-theorem geodesic_const_of_zero_velocity_P2A (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
+theorem geodesic_const_of_zero_velocity (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
     (hγ : IsGeodesic (I := I) g γ) (hc : Continuous γ) {t₀ : ℝ}
     (h0 : mfderiv 𝓘(ℝ, ℝ) I γ t₀ (1 : ℝ) = 0) (t : ℝ) : γ t = γ t₀ := by
   have h1 : IsMIntegralCurveOn (velocityLift (I := I) γ) (geodesicVectorField (I := I) g) univ :=
@@ -32,13 +32,13 @@ theorem geodesic_const_of_zero_velocity_P2A (g : SmoothRiemannianMetric I M) {γ
 
 end
 
-theorem loop_velocity_ne_zero_P2A
+theorem loopLift_velocity_ne_zero_of_isEmbedding
     (g : SmoothRiemannianMetric torusModel Torus) (loop : freeLoop Torus)
     (hemb : Topology.IsEmbedding loop)
     (hgeo : IsGeodesic (I := torusModel) g (loopLift loop)) (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) t (1 : ℝ) ≠ 0 := by
   intro h0
-  have hconst := geodesic_const_of_zero_velocity_P2A (I := torusModel) g hgeo
+  have hconst := geodesic_const_of_zero_velocity (I := torusModel) g hgeo
     (loopLift loop).continuous h0
   have hc : ∀ θ : loopCircle, loop θ = loop (t : loopCircle) := by
     intro θ

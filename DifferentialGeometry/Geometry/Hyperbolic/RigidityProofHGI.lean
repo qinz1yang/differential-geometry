@@ -40,7 +40,7 @@ private theorem curvature_identity_of_constant_sectional_curvature_HGI
     rw [Riemannian.sectionalCurvatureDenominator_def, pow_two] at hd
     rw [hd, mul_zero]
 
-theorem mostow_prasad_HGI
+theorem mostow_prasad
     (g : SmoothRiemannianMetric (𝓡 3) M)
     (h : SmoothRiemannianMetric (𝓡 3) N)
     (K : ℝ) (hK : K < 0)

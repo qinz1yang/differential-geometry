@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem ratio_lt_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem ratio_lt_of_full_block {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (v : H →L[ℝ] ℝ) (hu : ‖u‖ ≤ 1)
     (hv : ‖v‖ ≤ 1) {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
     (hc₃ : c₃ < 1 / 1000) (huF : u F = R • η) (hvF : v F = R) (hη : ‖η‖ ≤ 7 / 2 * ℓ)
@@ -61,7 +61,7 @@ theorem ratio_lt_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H] [NormedS
     mul_le_mul_of_nonneg_left hv1 (by linarith)
   nlinarith
 
-theorem coordinate_close_of_full_block_G47 {H W : Type*} [NormedAddCommGroup H]
+theorem coordinate_close_of_full_block {H W : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (hu : ‖u‖ ≤ 1)
     {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hc₃ : c₃ < 1 / 1000)
     (huF : u F = R • η) (hE : ‖E - F‖ < c₃ * ρ) (hρ0 : 0 < ρ) (hρ : ρ ≤ 5 * R / 4) :
@@ -108,7 +108,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 open Classical in
-theorem vector_stageQ_G47 {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+theorem vector_stageQ {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {st : Fin 3} {t : CGPTag L Z}
@@ -118,7 +118,7 @@ theorem vector_stageQ_G47 {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, 
   simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, blockRestrict_apply,
     if_pos ht]
 
-def gaf07CircleRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def gaf07CircleRatio (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
     {w | 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -126,7 +126,7 @@ def gaf07CircleRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs 
       ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w‖ <
         4 * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w}
 
-def gaf07SlimRatio_G47 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def gaf07SlimRatio (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
     {w | 9 / 10 * ρ i.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -141,7 +141,7 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem gaf07_marker_bounds_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ}
+theorem marker_bounds (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (i : CGPMarkerIndex P.toLocalChartFamily) :
     ∀ p, 9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <
         blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -157,10 +157,10 @@ theorem gaf07_marker_bounds_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 
           (cgpMarkerTag P.toLocalChartFamily P.zero i) (C.E p)‖ <
           11 / 2 * ℓ * ρ (cgpMarkerCentre P.toLocalChartFamily i)) := by
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
-  exact gaf07_marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small_range_G47 C.E hc
+  exact Collapse.marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small_scale_bound C.E hc
     hℓ i (C.prefix_am0.2.2 i) C.stage_error_lt.2.2
 
-theorem gaf07_proper_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem proper (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (B : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     IsProperMap (B.restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))) ∧
@@ -174,7 +174,7 @@ theorem gaf07_proper_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
   have hp := hcont.isProperMap
   exact ⟨hp.restrictPreimage B, fun Kc hK => hp.isCompact_preimage hK⟩
 
-theorem circle_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem circle_full_block (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 8)
         :
@@ -187,15 +187,15 @@ theorem circle_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       ρ p ≤ 5 * ρ i.1 / 4 := by
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
   have hcut : P.circle.cutoff i.1 p = 1 :=
-    circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyQ P.zero i hpi hη
+    circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyQ P.zero i hpi hη
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inl i) p = 1 := hcut
-  obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero (.inl i) p
+  obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero (.inl i) p
   rw [hcut', mul_one] at hu hv
-  have hsc := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
-    C.small_range_G47 (.inl i) p (by rw [hcut']; exact one_pos)
+  have hsc := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+    C.small_scale_bound (.inl i) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
-theorem slim_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem slim_full_block (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 8 * (10 ^ 5 * Δ)) :
@@ -209,90 +209,90 @@ theorem slim_full_block_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hcut : P.slim.cutoff i.1 p = 1 := by
-    rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
+    rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
     refine (P.slim.centre i.1 hj).cutoff_eq_one_of_abs_coord_le ?_ ?_
     · convert hpi using 2
       norm_num
     · linarith
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inl i)) p = 1 := hcut
-  obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero (.inr (.inl i)) p
+  obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero (.inr (.inl i)) p
   rw [hcut', mul_one] at hu hv
-  have hsc := cgpMarkerCutoff_scale_GAF2 P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
-    C.small_range_G47 (.inr (.inl i)) p (by rw [hcut']; exact one_pos)
+  have hsc := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
+    C.small_scale_bound (.inr (.inl i)) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
-theorem gaf07_circle_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_first_inclusion (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2) :
-    (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ gaf07CircleRatio_G47 P := by
-  obtain ⟨-, hu, hv, hsc⟩ := C.circle_full_block_G47 i hpi (by linarith)
-  have key := ratio_lt_of_full_block_G47
+    (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ gaf07CircleRatio P := by
+  obtain ⟨-, hu, hv, hsc⟩ := C.circle_full_block i hpi (by linarith)
+  have key := ratio_lt_of_full_block
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i))
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i))
     (norm_blockVectorCLM_le _) (norm_blockMarkerCLM_le _) (hρ i.1) le_rfl hc hu hv
     (by rw [mul_one]; exact hη) (C.stage_error_lt.2.2 p) (hρ p) hsc
   refine mem_iUnion.mpr ⟨i, ?_⟩
-  have hm := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
+  have hm := marker_stageQ P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
     (Finset.mem_univ _) (C.E p)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
     (Finset.mem_univ _) (C.E p)
   rw [mem_ofPred_eq, hm, hw]
   rw [mul_one] at key
   exact key
 
-theorem gaf07_slim_first_inclusion_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_first_inclusion (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       7 / 2 * (10 ^ 5 * Δ)) :
-    (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio_G47 P := by
+    (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio P := by
   obtain ⟨-, hΔ, -⟩ := C.std
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block_G47 i hpi (by nlinarith)
-  have key := ratio_lt_of_full_block_G47
+  obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block i hpi (by nlinarith)
+  have key := ratio_lt_of_full_block
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (norm_blockVectorCLM_le _) (norm_blockMarkerCLM_le _) (hρ i.1) hℓ hc hu hv
     (by rw [norm_planeAxis]; exact hη) (C.stage_error_lt.2.2 p) (hρ p) hsc
   refine mem_iUnion.mpr ⟨i, ?_⟩
-  have hm := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hm := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
   rw [mem_ofPred_eq, hm, hw]
   exact key
 
-theorem gaf07_circle_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_total_subset (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (p : X)
-    (hp : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ gaf07CircleRatio_G47
+    (hp : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ gaf07CircleRatio
         P) :
     ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset, p ∈ ball i.1 (200 * ρ i.1) ∧
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 401 / 100 ∧
       P.circle.cutoff i.1 p = 1 := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-  have hm := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
+  have hm := marker_stageQ P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
     (Finset.mem_univ _) (C.E p)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
     (Finset.mem_univ _) (C.E p)
   rw [mem_ofPred_eq, hm, hw] at hi
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.E p =
       C.E p := by
     rw [sub_self, zero_smul, zero_add, one_smul]
-  exact ⟨i, C.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
+  exact ⟨i, C.circle hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
     (by rw [h1]; exact hi.2.le)⟩
 
-theorem gaf07_slim_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_total_subset (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (p : X)
-    (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio_G47 P) :
+    (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ gaf07SlimRatio P) :
     ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset, p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| <
         401 / 100 * (10 ^ 5 * Δ) ∧
       P.slim.cutoff i.1 p = 1 := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-  have hm := marker_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hm := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
   rw [mem_ofPred_eq, hm, hw] at hi
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.E p =
@@ -301,7 +301,7 @@ theorem gaf07_slim_total_subset_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
   exact ⟨i, C.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
     (by rw [h1]; exact hi.2.le)⟩
 
-theorem gaf07_circle_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_coordinate (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 5)
         :
@@ -313,18 +313,18 @@ theorem gaf07_circle_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
         blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i)
           ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))) = a →
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 401 / 100 := by
-  obtain ⟨-, hu, -, hsc⟩ := C.circle_full_block_G47 i hpi (by linarith)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
+  obtain ⟨-, hu, -, hsc⟩ := C.circle_full_block i hpi (by linarith)
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 0) (t := .inl i)
     (Finset.mem_univ _) (C.E p)
   rw [hw]
-  obtain ⟨k1, k2⟩ := coordinate_close_of_full_block_G47
+  obtain ⟨k1, k2⟩ := coordinate_close_of_full_block
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i))
     (norm_blockVectorCLM_le _) (hρ i.1) le_rfl hc hu (C.stage_error_lt.2.2 p) (hρ p) hsc
   refine ⟨k1, fun t ht a ha hlev => ?_⟩
   have h := k2 t ht a (by linarith) hlev
   linarith
 
-theorem gaf07_slim_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_coordinate (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (1000000 * Δ * ρ i.1))
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| < 5 * (10 ^ 5 * Δ)) :
@@ -340,37 +340,37 @@ theorem gaf07_slim_coordinate_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 
         401 / 100 * (10 ^ 5 * Δ) := by
   obtain ⟨-, hΔ, -⟩ := C.std
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  obtain ⟨-, hu, -, hsc⟩ := C.slim_full_block_G47 i hpi (by nlinarith)
-  have hw := vector_stageQ_G47 P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
+  obtain ⟨-, hu, -, hsc⟩ := C.slim_full_block i hpi (by nlinarith)
+  have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))
     (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i) (C.E p)
   rw [hw]
-  obtain ⟨k1, k2⟩ := coordinate_close_of_full_block_G47
+  obtain ⟨k1, k2⟩ := coordinate_close_of_full_block
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (norm_blockVectorCLM_le _) (hρ i.1) hℓ hc hu (C.stage_error_lt.2.2 p) (hρ p) hsc
   refine ⟨k1, fun t ht a ha hlev => ?_⟩
   have h := k2 t ht a ha hlev
   rwa [norm_planeAxis] at h
 
-theorem gaf07_circle_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem circle_interface (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball i.1 (200 * ρ i.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2) →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ W →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        W ∩ gaf07CircleRatio_G47 P) ∧
+        W ∩ gaf07CircleRatio P) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        W ∩ gaf07CircleRatio_G47 P →
+        W ∩ gaf07CircleRatio P →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset, p ∈ ball i.1 (200 * ρ i.1) ∧
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 401 / 100 ∧
         P.circle.cutoff i.1 p = 1) ∧
-    IsProperMap ((W ∩ gaf07CircleRatio_G47 P).restrictPreimage
+    IsProperMap ((W ∩ gaf07CircleRatio P).restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))) :=
   ⟨fun p hp hW => by
       obtain ⟨i, hpi, hη⟩ := hp
-      exact ⟨hW, C.gaf07_circle_first_inclusion_G47 (p := p) hc i hpi hη⟩,
-    fun p hp => C.gaf07_circle_total_subset_G47 hc p hp.2, (C.gaf07_proper_G47 0 _).1⟩
+      exact ⟨hW, C.circle_first_inclusion (p := p) hc i hpi hη⟩,
+    fun p hp => C.circle_total_subset hc p hp.2, (C.proper 0 _).1⟩
 
-theorem gaf07_slim_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_interface (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
@@ -378,34 +378,34 @@ theorem gaf07_slim_interface_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2
           7 / 2 * (10 ^ 5 * Δ)) →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ W →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
-        W ∩ gaf07SlimRatio_G47 P) ∧
+        W ∩ gaf07SlimRatio P) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
-        W ∩ gaf07SlimRatio_G47 P →
+        W ∩ gaf07SlimRatio P →
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         p ∈ ball i.1 (1000000 * Δ * ρ i.1) ∧
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| <
           401 / 100 * (10 ^ 5 * Δ) ∧
         P.slim.cutoff i.1 p = 1) ∧
-    IsProperMap ((W ∩ gaf07SlimRatio_G47 P).restrictPreimage
+    IsProperMap ((W ∩ gaf07SlimRatio P).restrictPreimage
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p))) :=
   ⟨fun p hp hW => by
       obtain ⟨i, hpi, hη⟩ := hp
-      exact ⟨hW, C.gaf07_slim_first_inclusion_G47 (p := p) hc i hpi hη⟩,
-    fun p hp => C.gaf07_slim_total_subset_G47 hc p hp.2, (C.gaf07_proper_G47 2 _).1⟩
+      exact ⟨hW, C.slim_first_inclusion (p := p) hc i hpi hη⟩,
+    fun p hp => C.slim_total_subset hc p hp.2, (C.proper 2 _).1⟩
 
 end Gaf02Chain
 
 theorem gaf07_final_family_interface_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (W₁ W₃ : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        W₁ ∩ gaf07CircleRatio_G47 P.toLocalChartPackets →
+        W₁ ∩ gaf07CircleRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
         ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 5 ∧ P.circle.cutoff i.1 p = 1) ∧
     (∀ p, (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
-        W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets →
+        W₃ ∩ gaf07SlimRatio P.toLocalChartPackets →
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| < 5 * (10 ^ 5 * Δ) ∧
         P.slim.cutoff i.1 p = 1) ∧
@@ -413,26 +413,26 @@ theorem gaf07_final_family_interface_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrienta
       p ∈ ball i.1 (200 * ρ i.1) → ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 / 2 →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈ W₁ →
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        W₁ ∩ gaf07CircleRatio_G47 P.toLocalChartPackets) ∧
+        W₁ ∩ gaf07CircleRatio P.toLocalChartPackets) ∧
     ∀ (i : P.toLocalChartFamily.slim.finite_centres.toFinset) p,
       p ∈ ball i.1 (1000000 * Δ * ρ i.1) →
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 / 2 * (10 ^ 5 * Δ) →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ W₃ →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
-        W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets := by
+        W₃ ∩ gaf07SlimRatio P.toLocalChartPackets := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro p hp
-    obtain ⟨i, -, hη, hcut⟩ := C.gaf07_circle_total_subset_G47 hc p hp.2
+    obtain ⟨i, -, hη, hcut⟩ := C.circle_total_subset hc p hp.2
     exact ⟨i, hη.trans (by norm_num), hcut⟩
   · intro p hp
-    obtain ⟨i, -, hη, hcut⟩ := C.gaf07_slim_total_subset_G47 hc p hp.2
+    obtain ⟨i, -, hη, hcut⟩ := C.slim_total_subset hc p hp.2
     have h0 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by
       nlinarith only [abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p),
         hη]
     exact ⟨i, hη.trans_le (mul_le_mul_of_nonneg_right (by norm_num) h0), hcut⟩
   · intro i p hpi hη hW
-    exact ⟨hW, C.gaf07_circle_first_inclusion_G47 hc i hpi hη⟩
+    exact ⟨hW, C.circle_first_inclusion hc i hpi hη⟩
   · intro i p hpi hη hW
-    exact ⟨hW, C.gaf07_slim_first_inclusion_G47 hc i hpi hη⟩
+    exact ⟨hW, C.slim_first_inclusion hc i hpi hη⟩
 
 end DifferentialGeometry.Geometry.Collapse

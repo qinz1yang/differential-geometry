@@ -24,8 +24,8 @@ theorem TendstoUniformlyOn.intervalIntegral
   have hden : 0 < 2 * (|b - a| + 1) := by positivity
   have hδ : 0 < ε / (2 * (|b - a| + 1)) := div_pos hε hden
   filter_upwards [hf, hfg (ε / (2 * (|b - a| + 1))) hδ] with i hi hclose t ht
-  rw [dist_eq_norm, norm_sub_rev, ← intervalIntegral.integral_sub (hi t ht) (hg t ht)]
-  refine (intervalIntegral.norm_integral_le_of_norm_le_const
+  rw [dist_eq_norm, norm_sub_rev, ← _root_.intervalIntegral.integral_sub (hi t ht) (hg t ht)]
+  refine (_root_.intervalIntegral.norm_integral_le_of_norm_le_const
     (C := ε / (2 * (|b - a| + 1))) (fun x hx => ?_)).trans_lt ?_
   · exact (by simpa only [dist_eq_norm, norm_sub_rev] using
       (hclose (x, t) ⟨uIoc_subset_uIcc hx, ht⟩).le)

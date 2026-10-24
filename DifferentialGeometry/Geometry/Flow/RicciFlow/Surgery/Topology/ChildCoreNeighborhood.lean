@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrie
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
 import DifferentialGeometry.Topology.ClosedBall.RadialShell
 import DifferentialGeometry.Topology.ClosedCover
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 

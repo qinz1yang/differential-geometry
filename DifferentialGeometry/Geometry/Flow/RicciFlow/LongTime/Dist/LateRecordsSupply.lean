@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,9 +16,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_lateRecords_of_P5Linked_C11G {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cutoff_records_of_linked_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
-    (hP5 : LateLinkedRecordsSupply_C11E F q₀) {ε₀ : ℝ} (hε₀ : 0 < ε₀) :
+    (hP5 : LateLinkedRecordsSupply F q₀) {ε₀ : ℝ} (hε₀ : 0 < ε₀) :
     ∃ (T₀ : ℝ) (q : ℕ → CutoffParameters)
       (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         T₀ ≤ (F.tower.history n).time e.succ →
@@ -33,14 +34,14 @@ theorem exists_lateRecords_of_P5Linked_C11G {P : OrientedThreeStage.{u}} {g : P.
     (lt_min (by norm_num) hε₀)
   choose q hq using hT
   choose records hrec using fun n => (hq n).2.2.2.2.2.2.2
-  refine ⟨T, q, records, fun n e he b => linkedCanonicalWindow_hasCanonicalWindow_C11E _
+  refine ⟨T, q, records, fun n e he b => linkedCanonicalWindow_hasCanonicalWindow _
     (hrec n e he b), fun n => (hq n).2.2.2.2.2.1.trans (min_le_left _ _),
     fun n => (hq n).2.2.2.2.2.1.trans (min_le_right _ _), fun n => (hq n).2.2.2.2.2.2.1,
     fun n => ?_, fun n => ⟨(hq n).1, (hq n).2.1, (hq n).2.2.2.1⟩⟩
   linarith [(hq n).2.2.2.2.1]
 
-theorem lateRecords_of_pre841_C11G {Hs : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData_C11K Hs) (T₀ : ℕ → ℝ) :
+theorem lateRecords_of_pre841 {Hs : ℕ → ObservedHistory.{u}}
+    (N : Pre841NativeData Hs) (T₀ : ℕ → ℝ) :
     ∃ records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
         GeometricCutoffRecord (Hs n) e N.params,
       (∀ n e (he : T₀ n ≤ (Hs n).time e.succ) b,
@@ -50,7 +51,7 @@ theorem lateRecords_of_pre841_C11G {Hs : ℕ → ObservedHistory.{u}}
   ⟨fun n e _ => N.records n e, fun n e _ b => N.canonical_windows n e b,
     fun n e _ => (N.records n e).old_eq_retained⟩
 
-theorem hT₀_of_late_C11G {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hT₀_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (R : ℕ → ℝ) (T₀ : ℝ) (hs : Tendsto (fun n => (s n : ℝ)) atTop atTop)
     (hR1 : ∀ᶠ n in atTop, 1 ≤ R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀ ≤ (s n : ℝ) - T / R n := by
@@ -59,7 +60,7 @@ theorem hT₀_of_late_C11G {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0
   have h3 : T / R n ≤ T := div_le_self hT.le h2
   linarith
 
-theorem hlate_of_late_C11G {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hlate_of_late {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (R : ℕ → ℝ) (hs : Tendsto (fun n => (s n : ℝ)) atTop atTop)
     (hR1 : ∀ᶠ n in atTop, 1 ≤ R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((s n : ℝ) - T / R n) := by
@@ -70,7 +71,7 @@ theorem hlate_of_late_C11G {Hs : ℕ → ObservedHistory.{u}} (s : ∀ n, Icc (0
   rw [mul_sub, h3]
   nlinarith
 
-theorem tendsto_s_of_seed_C11G {Hs : ℕ → ObservedHistory.{u}}
+theorem tendsto_s_of_seed {Hs : ℕ → ObservedHistory.{u}}
     (t s aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (r : ℕ → ℝ)
     (hlate : Tendsto (fun n => (t n : ℝ)) atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < (t n : ℝ))
     (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) (has : ∀ n, aSeed n ≤ s n) :
@@ -81,7 +82,7 @@ theorem tendsto_s_of_seed_C11G {Hs : ℕ → ObservedHistory.{u}}
   have h3 := hclock n
   linarith
 
-theorem hscale_of_neckRadius_C11G {H : ObservedHistory.{u}} {q : CutoffParameters} {T₀ M : ℝ}
+theorem hscale_of_neckRadius {H : ObservedHistory.{u}} {q : CutoffParameters} {T₀ M : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
     (hΛδ : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       q.recenterConstant * q.delta (H.time e.succ) ≤ 1 / 2)
@@ -90,7 +91,7 @@ theorem hscale_of_neckRadius_C11G {H : ObservedHistory.{u}} {q : CutoffParameter
     ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       2 * M < ((records e he).static b).neck.scale := by
   intro e he b
-  have h := (records e he).inv_two_mul_sq_lt_static_scale_C11G (hΛδ e he) b
+  have h := (records e he).inv_two_mul_sq_lt_static_scale (hΛδ e he) b
   have hρpos := q.neckRadius_pos _ (H.time_nonneg e.succ)
   have h2 : 2 * M ≤ (2 * q.neckRadius (H.time e.succ) ^ 2)⁻¹ := by
     rw [← one_div, le_div_iff₀ (by positivity)]

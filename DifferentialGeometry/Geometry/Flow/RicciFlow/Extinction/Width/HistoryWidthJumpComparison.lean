@@ -1,4 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HistoryWidthJump
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+import DifferentialGeometry.Topology.ThreeManifold.Homology
 
 noncomputable section
 
@@ -61,7 +66,7 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
   rw [hleft]
   have h₁ : ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
       (SC i.succ c)) ≤ liminf w (𝓝[<] (H.time i.succ)) :=
-    rfs_actual_width_jump_of_child_comparison G (SC i.castSucc) c hchild
+    rfs_width_jump_of_child_comparison G (SC i.castSucc) c hchild
   have hcoe : Tendsto (fun t : Icc (0 : ℝ) H.horizon => t.1)
       (𝓝[<] (historyStageTime H i.succ)) (𝓝[<] (H.time i.succ)) := by
     apply tendsto_nhdsWithin_iff.mpr

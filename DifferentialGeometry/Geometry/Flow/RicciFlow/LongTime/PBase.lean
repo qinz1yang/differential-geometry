@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -14,37 +17,37 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem modelConstraints_capRadius_of_reserve_C12X {pBase : CutoffParameters}
+theorem modelConstraints_capRadius_of_reserve {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {B : ℝ}
     (prepared : ClosedBirthPreparedClass pBase C P g B) (hpar : prepared.parameters = pBase)
-    (hres : prepared.HasReserveQuality (capWindowRadius_C11E + 1) εProf_C11E.{u}) :
-    ModelConstraintsSupply_C11E pBase εProf_C11E.{u} ∧
-      capWindowRadius_C11E + 1 ≤ pBase.modelRadius := by
+    (hres : prepared.HasReserveQuality (capWindowRadius + 1) εProf.{u}) :
+    ModelConstraintsSupply pBase εProf.{u} ∧
+      capWindowRadius + 1 ≤ pBase.modelRadius := by
   obtain ⟨hD, hacc, hord, -⟩ := hres
   rw [hpar] at hD hacc hord
   refine ⟨⟨hacc, hord, ?_⟩, hD⟩
   have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
-  unfold capWindowRadius_C11E at hD
+  unfold capWindowRadius at hD
   linarith
 
-theorem collarWindowSupply_of_provider_fixed_C12X {pBase : CutoffParameters}
+theorem collarWindowSupply_of_provider_fixed {pBase : CutoffParameters}
     {fixed : StaticCapScaffold} (hfixed : pBase.fixed = fixed)
-    (hcollar : collarAdmitsAllOrders_C11E.{u} fixed.collarLength fixed.collar_pos)
-    (hrad : capWindowRadius_C11E + 1 ≤ pBase.modelRadius) :
-    CollarWindowSupply_C11E.{u} pBase := by
+    (hcollar : collarAdmitsAllOrders.{u} fixed.collarLength fixed.collar_pos)
+    (hrad : capWindowRadius + 1 ≤ pBase.modelRadius) :
+    CollarWindowSupply.{u} pBase := by
   have key : ∀ (A A' : ℝ) (hA : 0 < A) (hA' : 0 < A'), A = A' →
-      collarAdmitsAllOrders_C11E.{u} A hA → collarAdmitsAllOrders_C11E.{u} A' hA' := by
+      collarAdmitsAllOrders.{u} A hA → collarAdmitsAllOrders.{u} A' hA' := by
     intro A A' _ _ e h
     subst e
     exact h
   exact ⟨key _ _ _ _ (congrArg StaticCapScaffold.collarLength hfixed.symm) hcollar, hrad⟩
 
-theorem exists_prepared_spatial_chains_from_initial_pBase_C12X :
+theorem exists_prepared_spatial_chains_from_initial_pBase :
     ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (base : PreparedSpatialState pBase C P g 0 1),
-      pBase.fixed = fixed ∧ ModelConstraintsSupply_C11E pBase εProf_C11E.{u} ∧
-      capWindowRadius_C11E + 1 ≤ pBase.modelRadius ∧
+      pBase.fixed = fixed ∧ ModelConstraintsSupply pBase εProf.{u} ∧
+      capWindowRadius + 1 ≤ pBase.modelRadius ∧
       base.history = RetainedCoreHistory.atZero P g ∧ base.radius ≤ 1 ∧
       ∀ (budget : ∀ (n : ℕ)
       (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
@@ -62,19 +65,19 @@ theorem exists_prepared_spatial_chains_from_initial_pBase_C12X :
             (S.state n).history.time (Fin.last (S.state n).history.eventCount))) (r : ℝ),
         0 < r ∧ (S.state (n + 1)).radius = r ∧
         HEq (S.state (n + 1)).prepared future ∧ S.accuracy n ≤ budget n (S.state n) future r := by
-  have hD : 0 < capWindowRadius_C11E + 1 := by
+  have hD : 0 < capWindowRadius + 1 := by
     have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
-    unfold capWindowRadius_C11E
+    unfold capWindowRadius
     positivity
   obtain ⟨Cdist, hCdist, fixed, recenter, C, -, _, prepareClass, analytic, makeBase⟩ :=
-    exists_closedBirthConstants_strong_C12X.{u}
-      (capWindowRadius_C11E + 1) εProf_C11E.{u} hD εProf_pos_C11E.{u}
+    exists_closedBirthConstants_strong.{u}
+      (capWindowRadius + 1) εProf.{u} hD εProf_pos.{u}
   refine ⟨fixed, C, ?_⟩
   intro P g
   obtain ⟨pBase, prepared, base, hquality, _, hfixed, hrc, hpar, hprepared, hDistance, hS⟩ :=
     makeBase P g
   rcases hS with ⟨hbase, _, _, _, _, _, _, _, _, _, hrbase, _, _⟩
-  obtain ⟨hprof, hrad⟩ := modelConstraints_capRadius_of_reserve_C12X prepared hpar hquality
+  obtain ⟨hprof, hrad⟩ := modelConstraints_capRadius_of_reserve prepared hpar hquality
   refine ⟨pBase, base, hfixed, hprof, hrad, hbase, hrbase, ?_⟩
   intro budget hbudget
   obtain ⟨S, hS0, -, hfut⟩ := exists_prepared_spatial_chain_with_distance_scalars Cdist pBase C

@@ -388,7 +388,7 @@ theorem normal_end_eq_intr
     apply hExp.comp hZcont.fst
     intro t ht
     have hquarter := hrQuarter (hZmem t ht).1
-    exact (Metric.ball_subset_ball (by
+    exact (_root_.Metric.ball_subset_ball (by
       nlinarith [expMapC2Radius_pos (I := I) Y.metric x])) hquarter
   simpa only [Gamma, gamma] using
     (geo_end_eq_intr (I := I) Y.metric (normal_enorm (I := I) Y)
@@ -462,7 +462,7 @@ theorem normal_end_eq_diag
   have hpos : (Z 0).1 ∈ Metric.ball (0 : E)
       (expMapC2Radius (I := I) Y.metric x) := by
     have hquarter := hrQuarter (hZmem 0 h0).1
-    exact (Metric.ball_subset_ball (by
+    exact (_root_.Metric.ball_subset_ball (by
       nlinarith [expMapC2Radius_pos (I := I) Y.metric x])) hquarter
   have hlaunch := normal_launch_mfd (I := I) Y x hZat hpos
   have hend := normal_end_eq_intr (I := I) Y hcomplete hconn x
@@ -765,7 +765,7 @@ theorem exists_flow_at
       have hvQuarter := hrQuarter hv
       change v ∈ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj k).metric x)
-      exact Metric.ball_subset_ball (div_le_self hExpPos.le (by norm_num)) hvQuarter
+      exact _root_.Metric.ball_subset_ball (div_le_self hExpPos.le (by norm_num)) hvQuarter
     have hzFirst' := hrNormal hzFirst
     have hzEnd' := hrNormal hzEnd
     rw [hcoe]
@@ -1471,7 +1471,7 @@ theorem exists_chart_diag_of
     exact ⟨hsource, heZero, heSmooth, htarget', hinvSmooth, hdiag⟩
   have hrChart : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) c.radius := by
     intro z hz
-    exact Metric.ball_subset_ball (by nlinarith [c.radius_pos]) (hrQuarter hz)
+    exact _root_.Metric.ball_subset_ball (by nlinarith [c.radius_pos]) (hrQuarter hz)
   have hfence : NormalDiagFence (I := I) Y x q e (c := c) := by
     intro z hz
     have hzNorm : ‖z‖ ≤ (q : Real) := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSurvivalClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem edist_stage_heq_J16 (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount + 1)} (h : k = k')
+theorem edist_stage_heq (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount + 1)} (h : k = k')
     (t : ℝ) (a b : (H.stage k).Carrier) (a' b' : (H.stage k').Carrier) (ha : HEq a a')
     (hb : HEq b b') :
     riemannianEDistOf (H.stageMetric k t) a b = riemannianEDistOf (H.stageMetric k' t) a' b' := by
@@ -23,7 +24,7 @@ theorem edist_stage_heq_J16 (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount 
   cases hb
   rfl
 
-theorem seed_closure_final_of_survival_HI_J16 (H : ObservedHistory.{u})
+theorem seed_closure_of_survival (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -69,7 +70,7 @@ theorem seed_closure_final_of_survival_HI_J16 (H : ObservedHistory.{u})
   have hdom : v ∈ H.stageDomain (Fin.last H.eventCount) := by
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨hv1, hvσ.trans σ.2.2⟩
-  obtain ⟨x', hx', -, A, hA, -⟩ := H.survives_of_traced_ball_HI_J16 σ y hPhi hbound hpinJ haP htr
+  obtain ⟨x', hx', -, A, hA, -⟩ := H.survives_of_traced_ball σ y hPhi hbound hpinJ haP htr
     hK hℓ hrad x₁ hx₁ (Fin.last H.eventCount) hjσ tr v hvθ hvσ hdom x hx
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
@@ -79,16 +80,16 @@ theorem seed_closure_final_of_survival_HI_J16 (H : ObservedHistory.{u})
       exact ⟨hτ1.le, τI.2.2⟩)
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
-  obtain ⟨A', hA'⟩ := exists_trace_of_eq_first_P6L3 H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
+  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)
   have h := hdist x' hx' τI hav hvs hτθ A'
-  rw [edist_stage_heq_J16 H hact τ _ _ _ x hs hpt] at h
+  rw [edist_stage_heq H hact τ _ _ _ x hs hpt] at h
   exact h
 
-theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.hclosGF_of_depthExt (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -161,7 +162,7 @@ theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory
   set θb : ℝ := max B 0 - σ₁ + 1 with hθbdef
   set D : ℝ := Dw + 2 * (Dd + max Rad 0) + 1 with hDdef
   have hD : 0 < D := by rw [hDdef]; linarith
-  obtain ⟨C₀, -, hfin⟩ := exists_const_eventually_of_subseq_P6AN (P := fun n (_ : ℝ) =>
+  obtain ⟨C₀, -, hfin⟩ := exists_const_eventually_of_subseq (P := fun n (_ : ℝ) =>
         ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
         v < (Kh n).horizon → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
@@ -201,7 +202,7 @@ theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory
     have htr' : ∀ᶠ n in map (φ ∘ ψ) atTop, (Kh n).isTracedRegion (σ n) (y n)
         (2 * D / Real.sqrt (R n)) (θb / R n) (K * R n) := Filter.eventually_map.mpr htr
     have hfoot := (hdistQ D θb hD hθ).filter_mono hφψ
-    have hE := (ObservedHistory.eventually_exp_le_two_J16 hPhi R hRr hK hθ).filter_mono hφψ
+    have hE := (Topology.ObservedHistory.eventually_exp_le_two hPhi R hRr hK hθ).filter_mono hφψ
     have hW := (hwin θb hθ).filter_mono hφψ
     have hL0 := (hL.eventually_ge_atTop 0).filter_mono hφψ
     refine ⟨ψ, hψ, 1, ?_⟩
@@ -297,7 +298,7 @@ theorem ObservedHistory.hclosGF_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory
       linarith
     have htrD : (Kh n).isTracedRegion (σ n) (y n) (D / Real.sqrt (R n)) (θb / R n) (K * R n) :=
       htri.mono_radius (div_pos hD hsR) (div_le_div_of_nonneg_right (by linarith) hsR.le)
-    have hcl := seed_closure_final_of_survival_HI_J16 (Kh n) (haT n) (hsT n) (has n)
+    have hcl := seed_closure_of_survival (Kh n) (haT n) (hsT n) (has n)
       (seedTrace n) (y n) hPhi hbound hpinJ haP' htrD (mul_nonneg hK hRn.le) hℓ hrad hfi x₁ hx₁
       hjσ tr v hvθ hvσ hv1.le x hzx τ hτθ (hτv.trans hvσ) hτ1 (hWi.trans hτθ) h1 h2
     refine hcl.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResJ10CgDJ3JT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotPrefixProdHNF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -62,7 +64,7 @@ private theorem j10ResE3_transport_JT {ι : Sort _} {X : ι → Sort _}
   cases hxy
   exact hx
 
-theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
+theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
     {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
@@ -82,12 +84,12 @@ theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
           (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
           (x : standardCapWindow (qK n).modelRadius),
           A.point i.succ le_rfl hl =
-              (((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).window x ∧
+              (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             (σ n : ℝ) - ((K n).prefixAt (j n).castSucc).time i.succ ≤
-              (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i
+              (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i
                 hi).static b).neck.scale)⁻¹) :
-    J10ResE3_JT K σ yK qK T₀K recordsK := by
+    J10ResE3 K σ yK qK T₀K recordsK := by
   classical
   intro n jn hjt htj yG hyG
   choose jc hjtc htjc using hev
@@ -121,7 +123,7 @@ theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
   exact hnot
 
 def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (ε C1 C2 : ℝ)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
     (∀ n : ℕ, ζ n ≤ 1 / ((n : ℝ) + 1)) → (∀ n : ℕ, δ₀ n ≤ 1 / ((n : ℝ) + 1)) →
@@ -137,11 +139,11 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differen
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -171,7 +173,7 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differen
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -223,7 +225,7 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differen
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            (q.rescale_P6N (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
+            (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
           (∀ (n : ℕ) i hi b, max ((n : ℝ) + 1) (Nf n) * max ((n : ℝ) + 1) (Q n) ≤
             ((recordsK n i hi).static b).neck.scale) ∧
           (∀ n i hi b,
@@ -298,15 +300,15 @@ def DrvResE_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differen
                 (_hi : (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (K n).time i.succ)
                 (b : ((K n).toHistory.event i).RetainedBoundaryIndex), i.succ ≤ (j n).castSucc →
                 ((σ n : ℝ) - B / R n ≤ (K n).time i.succ ∨
-                  (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale_P6M (c n)
+                  (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale (c n)
                     (hc n)).static b).neck.scale)⁻¹) →
                 ((n : ℝ) + 1) * max ((n : ℝ) + 1)
-                    ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
-                  (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
+                    ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
+                  (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
 def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q) (Cg ε C1 C2 : ℝ)
+    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ)
     (a₀ : ℝ) : Prop :=
   ∀ (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ), (∀ n, 0 < ζ n) → (∀ n, 0 < δ₀ n) →
@@ -323,11 +325,11 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -357,7 +359,7 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -409,7 +411,7 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            (q.rescale_P6N (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
+            (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ δ₀ n) ∧
           (∀ (n : ℕ) i hi b, max ((n : ℝ) + 1) (Nf n) * max ((n : ℝ) + 1) (Q n) ≤
             ((recordsK n i hi).static b).neck.scale) ∧
           (∀ n i hi b,
@@ -484,25 +486,25 @@ def DrvResE_Cg_DJ3_HNR_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
                 (_hi : (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (K n).time i.succ)
                 (b : ((K n).toHistory.event i).RetainedBoundaryIndex), i.succ ≤ (j n).castSucc →
                 ((σ n : ℝ) - B / R n ≤ (K n).time i.succ ∨
-                  (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale_P6M (c n)
+                  (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale (c n)
                     (hc n)).static b).neck.scale)⁻¹) →
                 ((n : ℝ) + 1) * max ((n : ℝ) + 1)
-                    ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
-                  (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
+                    ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
+                  (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
 theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DrvResE_DJ3_HNR_JT F q records ε C1 C2 Ctime T₀ Qt a₀ →
       DrvResE_DJ3_JT F q records ε C1 C2 Ctime T₀ Qt a₀ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records C1 C2 Ctime T₀ Qt a₀ hC1 hC2 hCt h
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
+    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -520,7 +522,7 @@ theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     lt_of_lt_of_le (by positivity) (le_max_left _ _)
   have hslab' : ∀ n : ℕ, (K n).EventSlabsDerivative Ctime (max ((n : ℝ) + 1) (Q n))
       (Fin.last (K n).eventCount) := fun n =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono_P6FF (hslab n) (le_max_right _ _)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono (hslab n) (le_max_right _ _)
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, fun n => (hacc n).trans (min_le_right _ _),
     fun n => (le_max_right _ _).trans (hrad n), fun n => (le_max_right _ _).trans (hord n), r₀,
     w, hr0, hw, hvol, Phi, hPhi, hcurv, κU, phi, hκ, hphi, Q, a₀K, ha₀K, hHI,
@@ -528,18 +530,18 @@ theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     fun n i hi b => ((mul_le_mul_of_nonneg_right (le_max_left _ _)
       (le_of_lt (hQp n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, ?_, hT₀X, hslab, hrest2⟩
-  refine j10ResE3_of_seq_JT hev fun j hjt htj yG hyG => ?_
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK_HNF (t := fun n => (σ n : ℝ))
+  refine j10ResE3_of_seq hev fun j hjt htj yG hyG => ?_
+  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
-    (p := qK) (pF := fun n => q.rescale_P6N (c n) (hc n)) (recordsK := recK)
-    (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (a₀ := a₀K) hHI hcanK
+    (p := qK) (pF := fun n => q.rescale (c n) (hc n)) (recordsK := recK)
+    (fun n i => (records (ind n) i).rescale (c n) (hc n)) (a₀ := a₀K) hHI hcanK
     (fun n i hi => (hδ n i hi).trans (min_le_left _ _))
     (fun n => (hacc n).trans (min_le_left _ _)) (fun n => (le_max_left _ _).trans (hrad n))
     (fun n => (le_max_left _ _).trans (hord n)) hQp
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) le_rfl).1)
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) (htj n).le).2)
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab' n) le_rfl).1)
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab' n) (htj n).le).2)
     (fun n i hi b _ _ => by
       have h1 := hb n i hi b
       have h2 : (Cb n)⁻¹ * max ((n : ℝ) + 1) (Q n) ≤ ((recK n i hi).static b).neck.scale :=
@@ -550,17 +552,17 @@ theorem drvDJ3_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
 theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ},
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
       DrvResE_Cg_DJ3_HNR_JT F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ →
-      DrvResE_Cg_DJ3_JT F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
+      TailShiftDriverResidual F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records Cg ε C1 C2 Ctime C1b C2b Ctimeb T₀ Qt a₀ hC1 hC2 hCt h
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
+    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -578,7 +580,7 @@ theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     lt_of_lt_of_le (by positivity) (le_max_left _ _)
   have hslab' : ∀ n : ℕ, (K n).EventSlabsDerivative Ctime (max ((n : ℝ) + 1) (Q n))
       (Fin.last (K n).eventCount) := fun n =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono_P6FF (hslab n) (le_max_right _ _)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono (hslab n) (le_max_right _ _)
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, fun n => (hacc n).trans (min_le_right _ _),
     fun n => (le_max_right _ _).trans (hrad n), fun n => (le_max_right _ _).trans (hord n), r₀,
     w, hr0, hw, hvol, Phi, hPhi, hcurv, κU, phi, hκ, hphi, Q, a₀K, ha₀K, hHI,
@@ -586,18 +588,18 @@ theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     fun n i hi b => ((mul_le_mul_of_nonneg_right (le_max_left _ _)
       (le_of_lt (hQp n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, ?_, hT₀X, hslab, hrest2⟩
-  refine j10ResE3_of_seq_JT hev fun j hjt htj yG hyG => ?_
-  refine RetainedCoreHistory.hnot_prefix_of_hnotK_HNF (t := fun n => (σ n : ℝ))
+  refine j10ResE3_of_seq hev fun j hjt htj yG hyG => ?_
+  refine RetainedCoreHistory.hnot_prefix_of_hnotK (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
   exact hprod hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
-    (p := qK) (pF := fun n => q.rescale_P6N (c n) (hc n)) (recordsK := recK)
-    (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (a₀ := a₀K) hHI hcanK
+    (p := qK) (pF := fun n => q.rescale (c n) (hc n)) (recordsK := recK)
+    (fun n i => (records (ind n) i).rescale (c n) (hc n)) (a₀ := a₀K) hHI hcanK
     (fun n i hi => (hδ n i hi).trans (min_le_left _ _))
     (fun n => (hacc n).trans (min_le_left _ _)) (fun n => (le_max_left _ _).trans (hrad n))
     (fun n => (le_max_left _ _).trans (hord n)) hQp
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) le_rfl).1)
-    (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) (htj n).le).2)
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab' n) le_rfl).1)
+    (fun n => ((K n).prefixDt_of_lastDt (j n) (hslab' n) (htj n).le).2)
     (fun n i hi b _ _ => by
       have h1 := hb n i hi b
       have h2 : (Cb n)⁻¹ * max ((n : ℝ) + 1) (Q n) ≤ ((recK n i hi).static b).neck.scale :=
@@ -608,26 +610,26 @@ theorem drvCgDJ3_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
 theorem drvDW_of_HNR_JT {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DrvResE_DJ3_HNR_JT F q records ε C1 C2 Ctime T₀ Qt a₀ →
       DrvResE_DW F q records ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := drvDJ3_of_HNR_JT.{u} hε hε'
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
-    drvResE_DW_of_DJ3_JT ha₀ hC2 (hall h1 h2 h3 h)⟩
+    residual_of_tail_reduced_residual ha₀ hC2 (hall h1 h2 h3 h)⟩
 
 theorem drvCgDC_of_HNR_JT {εb : ℝ} (hε : 0 < εb) (hε' : εb < 1 / 11) :
     ∃ (Ctime₀ : ℝ≥0) (Cs : ℝ), 0 < Ctime₀ ∧ 1 ≤ Cs ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+      {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
       {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1b C2b : ℝ} {Ctimeb : ℝ≥0}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
       DrvResE_Cg_DJ3_HNR_JT F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ →
-      DrvResE_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+      DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := drvCgDJ3_of_HNR_JT.{u} hε hε'
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
-    drvResE_Cg_DC_of_DJ3_JT ha₀ hC2 (hall h1 h2 h3 h)⟩
+    driver_residual_of_tail_shift ha₀ hC2 (hall h1 h2 h3 h)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

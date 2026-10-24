@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeStrongTracedCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem minimizer_mem_boundary_neck_band_C11SP
+theorem minimizer_mem_boundary_neck_band
     (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
     {K : Set M}
     (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 0)))
@@ -76,7 +80,7 @@ theorem minimizer_mem_boundary_neck_band_C11SP
     (fun x hx y hy => EMetric.edist_lt_edist_add_edist_of_close_to_center (by positivity)
       (hboundary x hx) (hboundary y hy) hgap)) ht
 
-theorem coneAccuracy_lt_twenty_thousandth_C11SP :
+theorem coneAccuracy_lt_twenty_thousandth :
     coneAccuracy < 1 / 20000 := by
   have hu : coneAccuracy ≤
       (1 / 4000000 / 26000 / 64) / (13000 * 13000) := by
@@ -87,7 +91,7 @@ theorem coneAccuracy_lt_twenty_thousandth_C11SP :
 variable [SigmaCompactSpace M] {C1 C2 : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SpatialLocalCap.ball_subset_interior_core_C11SP {U : Set M}
+theorem SpatialLocalCap.ball_subset_interior_core {U : Set M}
     (data : SpatialLocalCap g eps x U)
     (deep : ∀ y ∈ data.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y)
     (hQ : 0 < metricScalarAt g x) :
@@ -121,7 +125,7 @@ theorem SpatialLocalCap.ball_subset_interior_core_C11SP {U : Set M}
   exact hconn.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl
     (disjoint_compl_right.mono_left interior_subset_closure) hsub ⟨x, hxB, data.center_inside⟩
 
-theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
+theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hW : W.capTubeHasNeckChart eps) (heps : eps ≤ coneAccuracy)
     {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
@@ -135,7 +139,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
     ∃ neck : SpatialLocalNeck g eps x W.domain.carrier,
       W.alternative = SpatialCanonicalAlternative.neck neck := by
   have hepssmall : eps < 1 / 20000 :=
-    heps.trans_lt coneAccuracy_lt_twenty_thousandth_C11SP
+    heps.trans_lt coneAccuracy_lt_twenty_thousandth
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hnotA : gamma a ∉ W.domain.carrier := by
     intro h
@@ -184,10 +188,10 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing_C11SP
       rw [data.union_eq]
       exact Or.inl hy
     have hxt : gamma t ∈ interior data.core.carrier := by
-      apply data.ball_subset_interior_core_C11SP deep W.Q_pos
+      apply data.ball_subset_interior_core deep W.Q_pos
       exact hnear
     have hband : gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) :=
-      minimizer_mem_boundary_neck_band_C11SP nk hepssmall hfront
+      minimizer_mem_boundary_neck_band nk hepssmall hfront
         hat htb hmin (fun h => hnotA (hcoreU (interior_subset h)))
         (fun h => hnotB (hcoreU (interior_subset h))) hxt
     have hlen : (50 : ℝ) < eps⁻¹ := by
@@ -262,7 +266,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem edist_reparam_of_scaled_C11SP {Z : OrientedThreeStage.{u}} (h : Z.Metric)
+theorem edist_reparam_of_scaled {Z : OrientedThreeStage.{u}} (h : Z.Metric)
     {c : ℝ} (hc : 0 < c) (gamma : ℝ → Z.Carrier) {L : ℝ}
     (hmin : ∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
       riemannianEDistOf (scaleMetric c hc h) (gamma a) (gamma b) = ENNReal.ofReal |a - b|) :
@@ -280,13 +284,13 @@ theorem edist_reparam_of_scaled_C11SP {Z : OrientedThreeStage.{u}} (h : Z.Metric
   rw [edistOf_scale, ← mul_sub, abs_mul, abs_of_pos hsc, ENNReal.ofReal_mul hsc.le] at h1
   exact (ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr hsc).ne' ENNReal.ofReal_ne_top).mp h1
 
-theorem slice_traced_of_near_segment_C11SP
+theorem slice_traced_of_near_segment
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
-    (hC1 : C1ceil_C11SC.{u} Γf ≤ C1) (hC2 : C2ceil_C11SC.{u} Γf ≤ C2) :
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
+    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (Z : OrientedThreeStage.{u}), s.stage = Z → ∀ h : Z.Metric, HEq s.metric h →
       ∀ (c : ℝ) (hc : 0 < c) (y : Z.Carrier) (gamma : ℝ → Z.Carrier) (L v : ℝ),
@@ -304,7 +308,7 @@ theorem slice_traced_of_near_segment_C11SP
           s.history.isTracedRegion ⟨s.time, s.positive.le, le_rfl⟩ yt
             (1 / (2 * Real.sqrt (metricScalarAt h y))) (metricScalarAt h y)⁻¹
             (1200 * metricScalarAt h y) := by
-  obtain ⟨T, hT⟩ := native_chosen_neck_traced_of_chain_CXSP S F hTower q hdiag hC1 hC2
+  obtain ⟨T, hT⟩ := native_chosen_neck_traced_of_chain S F hTower q hdiag hC1 hC2
   refine ⟨T, ?_⟩
   intro s hs Z hZ h hh c hc y gamma L v hv hvL hR hmin hnear hratio hleft hright yt hyt
   subst hZ
@@ -318,7 +322,7 @@ theorem slice_traced_of_near_segment_C11SP
     rw [mul_div_cancel₀ _ hsc.ne']
   have hgL : gamma (Real.sqrt c * (L / Real.sqrt c)) = gamma L := by
     rw [mul_div_cancel₀ _ hsc.ne']
-  have hmin' := edist_reparam_of_scaled_C11SP s.metric hc gamma hmin
+  have hmin' := edist_reparam_of_scaled s.metric hc gamma hmin
   have hnear' : riemannianEDistOf s.metric y (gamma (Real.sqrt c * (v / Real.sqrt c))) <
       ENNReal.ofReal (1 / Real.sqrt (metricScalarAt s.metric y)) := by
     rw [hgv]
@@ -332,7 +336,7 @@ theorem slice_traced_of_near_segment_C11SP
     exact (not_lt.mpr (mul_le_mul' le_rfl hge)) hnear
   have hv0 : (0 : ℝ) < v / Real.sqrt c := div_pos hv hsc
   have hvL' : v / Real.sqrt c < L / Real.sqrt c := div_lt_div_of_pos_right hvL hsc
-  obtain ⟨nk, hnk⟩ := W.alternative_eq_neck_of_near_minimizing_C11SP
+  obtain ⟨nk, hnk⟩ := W.alternative_eq_neck_of_near_minimizing
     (gamma := fun σ => gamma (Real.sqrt c * σ)) hW Γf.epsilon_cone
     hv0 hvL' hmin' hnear' (by rw [hgv]; exact hratio) (by rw [hg0]; exact hleft)
     (by rw [hgL]; exact hright)
@@ -344,7 +348,7 @@ variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
   {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
   {Φ : PointedRiemannianConvergenceMaps X L σ}
 
-theorem metric_upper_of_canonical_C11SP (M : MetricConvergenceData Φ)
+theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
     ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
       ∀ y ∈ K, ∀ w : TangentSpace ThreeModel y,
@@ -367,13 +371,13 @@ theorem metric_upper_of_canonical_C11SP (M : MetricConvergenceData Φ)
     (D ^ 2 - 1) * L.metric.inner y w w at hh
   nlinarith
 
-theorem tendsto_edist_map_of_inverse_C11SP (M : MetricConvergenceData Φ)
+theorem tendsto_edist_map_of_inverse (M : MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     {x : L.M} (y : ∀ n, (X.obj (σ n)).M) (hy : ∀ᶠ n in atTop, y n ∈ Φ.target n)
     (hz : Tendsto (fun n => (Φ.partialDiffeomorph n).symm (y n)) atTop (𝓝 x)) :
     Tendsto (fun n => riemannianEDistOf (X.obj (σ n)).metric (Φ.map n x) (y n))
       atTop (𝓝 0) := by
-  have hdist := Φ.tendsto_edist_map_zero (metric_upper_of_canonical_C11SP M hcanonical) hz
+  have hdist := Φ.tendsto_edist_map_zero (metric_upper_of_canonical M hcanonical) hz
   apply hdist.congr'
   filter_upwards [hy] with n hn
   have hinv : Φ.partialDiffeomorph n ((Φ.partialDiffeomorph n).symm (y n)) = y n :=
@@ -385,7 +389,7 @@ theorem tendsto_edist_map_of_inverse_C11SP (M : MetricConvergenceData Φ)
 
 end Convergence
 
-theorem near_conditions_of_scaled_C11SP {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0 < Q)
+theorem near_conditions_of_scaled {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0 < Q)
     (hL : max 2 (|C2| * (|c0| + 1) + 1) < Lv)
     (hx : Rx / Q ∈ Ioo (Lv - 1 / 2) (Lv + 1 / 2)) (hg : Rg / Q ∈ Ioo (Lv - 1 / 2) (Lv + 1 / 2))
     (hg0 : Rg0 / Q ∈ Ioo (c0 - 1 / 2) (c0 + 1 / 2)) (hgl : |C2| * (Lv + 1) < Rgl / Q) :
@@ -424,19 +428,19 @@ theorem near_conditions_of_scaled_C11SP {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0
   · rw [hRx, hRgl]
     nlinarith
 
-theorem rayNeck_of_segment_C11SP
+theorem rayNeck_of_segment
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
-    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal_C11A S).neckRadius t)
-    (hC1 : C1ceil_C11SC.{u} Γf ≤ C1) (hC2 : C2ceil_C11SC.{u} Γf ≤ C2)
+    (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
+    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2)
     (idx : ℕ → ℕ) (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
     (anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i) (hQnr : ∀ i, (q.neckRadius (t i) ^ 2)⁻¹ ≤ Q i)
     (sl : ℕ → RegularSlice F.observation) (hsl : ∀ i, (sl i).time = (t i : ℝ))
-    (hbr : ∀ i, SliceTowerTraceAt_C11SP F (sl i) (idx i) (t i))
+    (hbr : ∀ i, SliceTowerTraceAt F (sl i) (idx i) (t i))
     (f : ℕ → ℕ) (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (Phi : PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
@@ -480,7 +484,7 @@ theorem rayNeck_of_segment_C11SP
           (1200 * metricScalarAt ((F.tower.history (idx (f i))).toHistory.stageMetric
               ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
             (Phi.map i (ray (times m)))) := by
-  obtain ⟨T, hT⟩ := slice_traced_of_near_segment_C11SP S F hTower q hdiag hC1 hC2
+  obtain ⟨T, hT⟩ := slice_traced_of_near_segment S F hTower q hdiag hC1 hC2
   intro times htimes
   have htimes' : Tendsto times atTop (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) :=
     tendsto_comap_iff.mpr htimes
@@ -503,7 +507,7 @@ theorem rayNeck_of_segment_C11SP
     exact h.congr fun n => hnorm n _
   have hdist (v : Ico (0 : ℝ) rho) : Tendsto (fun n => riemannianEDistOf
       (scaleMetric (Q (f n)) (hQ (f n)) (G n)) (Phi.map n (ray v)) (γ n v)) atTop (𝓝 0) :=
-    tendsto_edist_map_of_inverse_C11SP M hcanonical (fun n => γ n v) (hstay v) (hconv v)
+    tendsto_edist_map_of_inverse M hcanonical (fun n => γ n v) (hstay v) (hconv v)
   let v0 : Ico (0 : ℝ) rho := ⟨0, le_rfl, hrho⟩
   let c0 : ℝ := metricScalarAt Pl.metric (ray v0)
   have hvpos : ∀ᶠ v : Ico (0 : ℝ) rho in comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
@@ -533,7 +537,7 @@ theorem rayNeck_of_segment_C11SP
       hell.eventually_const_lt v.property.2,
       ((htlim.comp hf.tendsto_atTop).eventually_ge_atTop T : ∀ᶠ n in atTop, T ≤ (t (f n) : ℝ))]
       with n hx hg hg0 hgl hd hvell hTn
-    obtain ⟨h1, h2, h3, h4, h5⟩ := near_conditions_of_scaled_C11SP (Q := Q (f n)) (hQ (f n))
+    obtain ⟨h1, h2, h3, h4, h5⟩ := near_conditions_of_scaled (Q := Q (f n)) (hQ (f n))
       hv hx hg hg0 hgl
     have hQx : Q (f n) < metricScalarAt (G n) (Phi.map n (ray v)) :=
       (one_lt_div (hQ (f n))).mp h4
@@ -559,7 +563,7 @@ theorem rayNeck_of_segment_C11SP
       (Phi.map n (ray v)) (cast_heq _ _) _ _ _ (fun xt hxt => key xt (hxt.trans (cast_heq _ _)))
   exact htimes'.eventually hev
 
-theorem hPlN'_of_PlSeg_C11SP
+theorem hPlN'_of_PlSeg
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -567,12 +571,12 @@ theorem hPlN'_of_PlSeg_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -639,7 +643,7 @@ theorem hPlN'_of_PlSeg_C11SP
               (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) ∧
               (∀ i, r' i < q.neckRadius (t' i)) ∧
               (∃ sl : ℕ → RegularSlice F.observation, (∀ i, (sl i).time = (t' i : ℝ)) ∧
-                ∀ i, SliceTowerTraceAt_C11SP F (sl i) (idx' i) (t' i)) ∧
+                ∀ i, SliceTowerTraceAt F (sl i) (idx' i) (t' i)) ∧
               ∃ (ell : ℕ → ℝ) (γ : ∀ n, ℝ →
                   ((F.tower.history (idx' (f n))).toHistory.stageAt (t' (f n))).Carrier),
                 Tendsto ell atTop (𝓝 rho) ∧
@@ -660,12 +664,12 @@ theorem hPlN'_of_PlSeg_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -768,11 +772,11 @@ theorem hPlN'_of_PlSeg_C11SP
     exact h1.trans h2
   refine ⟨rho, hrho, Pl, ray, hten, A', hA', Hbase, hHbase, hfit, idx', t', p', anchor, r', hr',
     ht', htime', hsmall', hvol', hanchor', Q, hQ, hQdef, f, hf, Phi, M, hcan, ?_⟩
-  exact rayNeck_of_segment_C11SP S F hTower q (fun t ht => (hdiag t ht).2) hC1 hC2 idx' t' anchor
+  exact rayNeck_of_segment S F hTower q (fun t ht => (hdiag t ht).2) hC1 hC2 idx' t' anchor
     ht' Q hQ hQnr sl hsl hbr f hf Pl Phi M hcan hrho ray hten.2.2.2.2.2.2.2.2.1 ell γ hell hmin
     hstay hconv hhigh
 
-theorem native_hnzero_of_PlSeg_C11SP
+theorem native_hnzero_of_PlSeg
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hPlSeg :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -780,12 +784,12 @@ theorem native_hnzero_of_PlSeg_C11SP
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
           (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
-          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-            q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-          pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-          2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+          (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+            q.neckRadius t = (chainDiagonal S).neckRadius t) →
+          pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+          2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -852,7 +856,7 @@ theorem native_hnzero_of_PlSeg_C11SP
               (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Phi n) ∧
               (∀ i, r' i < q.neckRadius (t' i)) ∧
               (∃ sl : ℕ → RegularSlice F.observation, (∀ i, (sl i).time = (t' i : ℝ)) ∧
-                ∀ i, SliceTowerTraceAt_C11SP F (sl i) (idx' i) (t' i)) ∧
+                ∀ i, SliceTowerTraceAt F (sl i) (idx' i) (t' i)) ∧
               ∃ (ell : ℕ → ℝ) (γ : ∀ n, ℝ →
                   ((F.tower.history (idx' (f n))).toHistory.stageAt (t' (f n))).Carrier),
                 Tendsto ell atTop (𝓝 rho) ∧
@@ -873,12 +877,12 @@ theorem native_hnzero_of_PlSeg_C11SP
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
-        2 ≤ pBase.modelOrder → CanonicalLateTimeCore_P6X F ε C1 C2 Ctime →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil_C11SC.{u} Γf ≤ C1 → C2ceil_C11SC.{u} Γf ≤ C2 →
+        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -898,7 +902,7 @@ theorem native_hnzero_of_PlSeg_C11SP
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
-  native_hnzero_of_PlData_C11SP P g (hPlN'_of_PlSeg_C11SP P g hPlSeg)
+  native_hnzero_of_PlData P g (hPlN'_of_PlSeg P g hPlSeg)
 
 end DifferentialGeometry.RicciFlow.LongTime
 

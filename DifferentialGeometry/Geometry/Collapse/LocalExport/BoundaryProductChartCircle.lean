@@ -19,7 +19,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [LocallyCompactSpace N] [SecondCountableTopology N]
 
 omit [SecondCountableTopology N] in
-theorem exists_circle_embedding_of_connected_fibre_BAUGD {k : ℕ}
+theorem exists_circle_embedding_of_connected_fibre {k : ℕ}
     (hdimE : Module.finrank ℝ E = k + 1)
     (g : N → EuclideanSpace ℝ (Fin k)) (hg : ContMDiff I (𝓡 k) ∞ g)
     (R : Set N) (hR : IsOpen R) (b₀ : EuclideanSpace ℝ (Fin k))
@@ -68,7 +68,7 @@ theorem exists_circle_embedding_of_connected_fibre_BAUGD {k : ℕ}
     have h1 : IsSmoothEmbedding
         𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) I ∞
         (Subtype.val : {x : V // gV x = b₀} → V) :=
-      isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp)
+      isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp)
         (contMDiff_regularFiberInclusion gV b₀ hgV hregV) IsEmbedding.subtypeVal
         (mfderiv_regularFiberInclusion_injective gV b₀ hgV hregV)
         (fun _ => BoundarylessManifold.isInteriorPoint)
@@ -99,7 +99,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-theorem smoothProductChartAt_circle_of_record_BAUGD {k : ℕ} (hk : 0 < k)
+theorem smoothProductChartAt_circle_of_record {k : ℕ} (hk : 0 < k)
     (hdimE : Module.finrank ℝ E = k + 1)
     (ι : N → M) (hι : IsSmoothEmbedding I IM ∞ ι) (hιint : ∀ x, IM.IsInteriorPoint (ι x))
     (f : M → H) (X : Set M) (B : Set H)
@@ -117,7 +117,7 @@ theorem smoothProductChartAt_circle_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     (hprop : ∀ Kc ⊆ B, IsCompact Kc → IsCompact (X ∩ f ⁻¹' Kc))
     {y : H} (hy : y ∈ B) (hyM : y ∈ Mk) (hyP : y ∈ Pi)
     (hconn : IsConnected {x | ι x ∈ X ∧ f (ι x) = y}) :
-    SmoothProductChartAt_BIFc IM (𝓡 1) (F := Circle) k f X B y := by
+    SmoothProductChartAt IM (𝓡 1) (F := Circle) k f X B y := by
   classical
   have hyWO : y ∈ Wb ∩ O' := hB ▸ hy
   obtain ⟨hκy, hσy⟩ := hc y ⟨hyWO.1, hyM⟩
@@ -145,9 +145,9 @@ theorem smoothProductChartAt_circle_of_record_BAUGD {k : ℕ} (hk : 0 < k)
     · rintro ⟨hpX, hpy⟩
       obtain ⟨x, rfl⟩ := hXι hpX
       exact ⟨x, ⟨hpX, hpy⟩, rfl⟩
-  obtain ⟨ψ, hψ, hψr⟩ := exists_circle_embedding_of_connected_fibre_BAUGD hdimE g hg R₀ hR₀
+  obtain ⟨ψ, hψ, hψr⟩ := exists_circle_embedding_of_connected_fibre hdimE g hg R₀ hR₀
     (κ y) (fun x hx hxg => hreg x hx.1 hx.2.1 hx.2.2) (hS ▸ hcpt) (hS ▸ hconn)
-  exact smoothProductChartAt_of_record_BAUGD hk (by omega) (𝓡 1) ι hι hιint f X B κ σ₀ Wb Mk O' Pi
+  exact smoothProductChartAt_of_record hk (by omega) (𝓡 1) ι hι hιint f X B κ σ₀ Wb Mk O' Pi
     hB hO' hMk hPi ha hb hc hXι himg hXopen hfι hg hreg hprop hy hyM hyP ψ hψ (hψr.trans hS)
 
 end CircleChart

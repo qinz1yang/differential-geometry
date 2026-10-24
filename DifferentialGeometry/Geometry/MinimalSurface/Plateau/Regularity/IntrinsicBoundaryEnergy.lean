@@ -82,7 +82,7 @@ theorem exists_uniform_boundary_cap_radius_of_intrinsic_energy_bound
     (hρE.trans (hratio.le.trans (min_le_left _ _)))
   have hsub : boundaryLens a ⊆ boundaryLens ρ := by
     intro z hz
-    exact ⟨(closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
+    exact ⟨(_root_.Metric.closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
   have hmono : (∫ z in boundaryLens a, diskMapEnergyDensity g (diskExtension u) z) ≤
       ∫ z in boundaryLens ρ, diskMapEnergyDensity g (diskExtension u) z :=
     setIntegral_mono_set (hI.mono_set inter_subset_right) (Eventually.of_forall hnonneg)
@@ -194,7 +194,7 @@ theorem exists_uniform_intrinsic_boundary_energy_contraction
   have hlocal := hcap u L hu ψ hψ htrace ρ (hs.trans hρ.1)
     (by linarith [hρ.2] : ρ < 1) (hshort ρ hρ) hαI hEasmall
   have hsmallρ : boundaryLens s ⊆ boundaryLens ρ := fun z hz =>
-    ⟨closedBall_subset_closedBall hρ.1.le hz.1, hz.2⟩
+    ⟨_root_.Metric.closedBall_subset_closedBall hρ.1.le hz.1, hz.2⟩
   have hmono : (∫ z in boundaryLens s, d z) ≤ ∫ z in boundaryLens ρ, d z :=
     setIntegral_mono_set (hdi.mono_set inter_subset_right) (Eventually.of_forall hd0)
       (Eventually.of_forall hsmallρ)
@@ -209,7 +209,7 @@ theorem exists_uniform_intrinsic_boundary_energy_contraction
     rw [hcoeff] at hb
     exact hmono.trans (hlocal.trans (add_le_add hb le_rfl))
   have hsub : boundaryLens s ⊆ boundaryLens (2 * s) := fun z hz =>
-    ⟨closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
+    ⟨_root_.Metric.closedBall_subset_closedBall (by linarith : s ≤ 2 * s) hz.1, hz.2⟩
   have hAnn : B = (∫ z in boundaryLens (2 * s), d z) - ∫ z in boundaryLens s, d z := by
     rw [show B = ∫ z in {z : ℂ | dist z (-1) ∈ Icc s (2 * s)} ∩
       closedBall (0 : ℂ) 1, d z from rfl,

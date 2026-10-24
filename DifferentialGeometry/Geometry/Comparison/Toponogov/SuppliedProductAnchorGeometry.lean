@@ -233,7 +233,7 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
   · refine ⟨2 * Real.sqrt (2 * e),
       mul_nonneg (by norm_num) (Real.sqrt_nonneg _), hediam, ?_⟩
     intro x hx U U' hU hU' hUA hUA'
-    have hxR := Metric.ball_subset_ball hρR.le hx
+    have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
       rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
@@ -252,7 +252,7 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     simpa only [← hEnorm.inner_eq, real_inner_self_eq_norm_sq,
       Real.sqrt_sq (norm_nonneg (U - U'))] using hnorm
   · intro x hx z hz hxz U W hU hW hUA hWz
-    have hxR := Metric.ball_subset_ball hρR.le hx
+    have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     obtain ⟨hp, hm⟩ := htested x hxR z hz hxz.le
     rw [dist_comm z A] at hp
     rw [dist_comm z B] at hm

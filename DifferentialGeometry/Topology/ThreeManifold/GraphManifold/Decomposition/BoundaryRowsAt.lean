@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 structure BoundaryRowsAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) (m : ℕ) (W : CompactCarrier.{u})
@@ -36,7 +36,7 @@ structure BoundaryRowsAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T 
       R.toClosedRegister.famε R.toClosedRegister.famγc R.toClosedRegister.famβc
       R.toClosedRegister.famLmax R.later.err.τ R.later.circle.γ δ εr R.later.err.e₀
       R.later.split.T₀ R.later.split.V
-  rows : FC39RowsV2 W E
+  rows : Rows W E
   ports : ∀ i, range (E.torusMap i) = B.component i
   cusp_piece : ∀ b : Fin B.count, range (rows.cusp.piece b).map =
     model.ψ '' {y | packet.level (Fin.cast (by rw [packet_cusp]; exact model.count_eq.symm) b) y ≤
@@ -53,10 +53,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresh
   {B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar m)}
   {E : BoundaryTori W B.count}
 
-def toRows (P : BoundaryRowsAt K A R m W g B E) : FC39RowsV2 W E :=
+def toRows (P : BoundaryRowsAt K A R m W g B E) : Rows W E :=
   P.rows
 
-theorem internal_eq_level_VAL (P : BoundaryRowsAt K A R m W g B E) (b : Fin B.count) :
+theorem internal_eq_level (P : BoundaryRowsAt K A R m W g B E) (b : Fin B.count) :
     (range fun t => (P.rows.cusp.piece b).map (P.rows.cusp.product b (t, iccEnd true))) =
       {x | x ∈ P.rows.cusp.near b ∧
         P.packet.level (Fin.cast (by rw [P.packet_cusp]; exact P.model.count_eq.symm) b)
@@ -72,4 +72,4 @@ theorem internal_eq_level_VAL (P : BoundaryRowsAt K A R m W g B E) (b : Fin B.co
 
 end BoundaryRowsAt
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

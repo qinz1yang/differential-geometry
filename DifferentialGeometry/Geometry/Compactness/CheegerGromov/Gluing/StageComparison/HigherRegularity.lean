@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -137,7 +137,7 @@ theorem stage_root_tail
       Nroot, hrootTail⟩
   have heps : 0 < rootRho / 4 := by positivity
   obtain ⟨rad, hrad, hradSmall, Ncm, hcmTail⟩ :=
-    d.actual_cm_tail inp aMin haMin hphys P L hr phi hphi
+    d.cm_tail inp aMin haMin hphys P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf hdata hcomplete hconn q δ
       hqdata hbranch alpha (rootRho / 4) heps
   obtain ⟨Ntgt, htgtTail⟩ :=
@@ -908,7 +908,7 @@ theorem exists_support_metric
       nlinarith [height, hfour]
     have hC1V : C1 alpha ⊆ V alpha :=
       hC1U.trans <| (hU8 alpha).trans <|
-        Metric.ball_subset_ball hsmall.le
+        _root_.Metric.ball_subset_ball hsmall.le
     refine ⟨hC1V, ?_, ?_, ?_⟩
     · with_unfolding_all
         exact hgInf
@@ -1162,7 +1162,7 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
         8 * L.lamInf (alpha.1 : Nat) < (q alpha : Real) / 2 := by
       nlinarith
     exact hC1U.trans <| (hU8 alpha).trans <|
-      Metric.ball_subset_ball hsmall.le
+      _root_.Metric.ball_subset_ball hsmall.le
   have hcube : ∀ alpha : LiveSlot L inp.pack r,
       ∃ (W : Set E) (PhiInf : E → E) (rootRho : Real)
           (Phi3 : Nat → Nat → Nat → E → E),

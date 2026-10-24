@@ -13,7 +13,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem contact_order_of_analytic_graphs_F4A {h₁ h₂ : ℝ → ℝ} {x₀ : ℝ}
+theorem contact_order_of_analytic_graphs {h₁ h₂ : ℝ → ℝ} {x₀ : ℝ}
     (h1 : AnalyticAt ℝ h₁ x₀) (h2 : AnalyticAt ℝ h₂ x₀)
     (hne : ¬ ∀ᶠ x in 𝓝 x₀, h₁ x = h₂ x) :
     ∃ (m : ℕ) (a : ℝ → ℝ), AnalyticAt ℝ a x₀ ∧ a x₀ ≠ 0 ∧
@@ -38,7 +38,7 @@ theorem contact_order_of_analytic_graphs_F4A {h₁ h₂ : ℝ → ℝ} {x₀ : �
   · exact pow_ne_zero m hxne' h'
   · exact hx.2 h'
 
-theorem analytic_arc_graph_F4A {γ : ℝ → ℂ} (hγ : AnalyticAt ℝ γ 0) {ê : ℂ} (hê : ‖ê‖ = 1)
+theorem analytic_arc_graph {γ : ℝ → ℂ} (hγ : AnalyticAt ℝ γ 0) {ê : ℂ} (hê : ‖ê‖ = 1)
     (hdir : (deriv γ 0 * (starRingEnd ℂ) ê).re ≠ 0) :
     ∃ σ h : ℝ → ℝ, AnalyticAt ℝ σ 0 ∧ AnalyticAt ℝ h 0 ∧ σ 0 = 0 ∧
       (∀ᶠ x in 𝓝 (0 : ℝ), γ (σ x) = γ 0 + ((x : ℂ) + (h x : ℂ) * Complex.I) * ê) ∧
@@ -85,14 +85,14 @@ theorem analytic_arc_graph_F4A {γ : ℝ → ℂ} (hγ : AnalyticAt ℝ γ 0) {�
   rw [← hdecomp]
   ring
 
-theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : AnalyticAt ℝ γ₁ 0)
+theorem analytic_arcs_contact_dichotomy {γ₁ γ₂ : ℝ → ℂ} (h₁ : AnalyticAt ℝ γ₁ 0)
     (h₂ : AnalyticAt ℝ γ₂ 0) (h0 : γ₁ 0 = γ₂ 0) {ê : ℂ} (hê : ‖ê‖ = 1)
     (hd₁ : (deriv γ₁ 0 * (starRingEnd ℂ) ê).re ≠ 0)
     (hd₂ : (deriv γ₂ 0 * (starRingEnd ℂ) ê).re ≠ 0) :
     ∃ ε > 0, (∀ s ∈ ball (0 : ℝ) ε, ∃ s', γ₁ s = γ₂ s') ∨
       (∀ s ∈ ball (0 : ℝ) ε, ∀ s' ∈ ball (0 : ℝ) ε, γ₁ s = γ₂ s' → s = 0 ∧ s' = 0) := by
-  obtain ⟨σ₁, g₁, hσ₁, hg₁, hσ₁0, hγ₁, hl₁⟩ := analytic_arc_graph_F4A h₁ hê hd₁
-  obtain ⟨σ₂, g₂, hσ₂, hg₂, hσ₂0, hγ₂, hl₂⟩ := analytic_arc_graph_F4A h₂ hê hd₂
+  obtain ⟨σ₁, g₁, hσ₁, hg₁, hσ₁0, hγ₁, hl₁⟩ := analytic_arc_graph h₁ hê hd₁
+  obtain ⟨σ₂, g₂, hσ₂, hg₂, hσ₂0, hγ₂, hl₂⟩ := analytic_arc_graph h₂ hê hd₂
   rw [← h0] at hγ₂ hl₂
   let ξ₁ : ℝ → ℝ := fun s => ((γ₁ s - γ₁ 0) * (starRingEnd ℂ) ê).re
   let ξ₂ : ℝ → ℝ := fun s => ((γ₂ s - γ₁ 0) * (starRingEnd ℂ) ê).re
@@ -107,8 +107,7 @@ theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : 
   have hξ₁0 : ξ₁ 0 = 0 := by simp [ξ₁]
   have hξ₂0 : ξ₂ 0 = 0 := by simp [ξ₂, h0]
   by_cases hEq : ∀ᶠ x in 𝓝 (0 : ℝ), g₁ x = g₂ x
-  ·
-    have e1 : ∀ᶠ s in 𝓝 (0 : ℝ), g₁ (ξ₁ s) = g₂ (ξ₁ s) :=
+  · have e1 : ∀ᶠ s in 𝓝 (0 : ℝ), g₁ (ξ₁ s) = g₂ (ξ₁ s) :=
       hξ₁c.tendsto.eventually (by rw [hξ₁0]; exact hEq)
     have e2 : ∀ᶠ s in 𝓝 (0 : ℝ), γ₂ (σ₂ (ξ₁ s)) = γ₁ 0 + ((ξ₁ s : ℂ) + (g₂ (ξ₁ s) : ℂ) *
         Complex.I) * ê :=
@@ -124,8 +123,7 @@ theorem analytic_arcs_contact_dichotomy_F4A {γ₁ γ₂ : ℝ → ℂ} (h₁ : 
     calc γ₁ s = γ₁ (σ₁ (ξ₁ s)) := by rw [hs1']
       _ = γ₁ 0 + ((ξ₁ s : ℂ) + (g₁ (ξ₁ s) : ℂ) * Complex.I) * ê := hs4
       _ = γ₂ (σ₂ (ξ₁ s)) := by rw [hs3, hs2]
-  ·
-    obtain ⟨m, a, -, -, -, hiso⟩ := contact_order_of_analytic_graphs_F4A hg₁ hg₂ hEq
+  · obtain ⟨m, a, -, -, -, hiso⟩ := contact_order_of_analytic_graphs hg₁ hg₂ hEq
     have hiso' : ∀ᶠ x in 𝓝 (0 : ℝ), x ≠ 0 → g₁ x ≠ g₂ x := eventually_nhdsWithin_iff.mp hiso
     have e1 : ∀ᶠ s in 𝓝 (0 : ℝ), ξ₁ s ≠ 0 → g₁ (ξ₁ s) ≠ g₂ (ξ₁ s) :=
       hξ₁c.tendsto.eventually (by rw [hξ₁0]; exact hiso')

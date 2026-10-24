@@ -11,7 +11,7 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_smooth_localInverse_OWF {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem exists_smooth_localInverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {Φ : E → F} {U : Set E} (hU : IsOpen U) (hΦ : ContDiffOn ℝ ∞ Φ U) {t₀ : E} (ht₀ : t₀ ∈ U)
     (hbij : Bijective (fderiv ℝ Φ t₀)) :
@@ -61,7 +61,7 @@ variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn_OWF
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn
     (O : Cfs15StageOutput k K ε cw Sc T r P)
     (x : Sc) :
     ContDiffOn ℝ ∞ (fun s : P x => (x : H) + orthogonalCoordinateSum (P x) (s, O.g x s))
@@ -69,7 +69,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.graphMap_con
   contDiffOn_const.add ((orthogonalCoordinateSum (P x)).contDiff.comp_contDiffOn
     (contDiffOn_id.prodMk (O.graph_smooth x)))
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_localInverse_OWF
+theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_localInverse
     (O : Cfs15StageOutput k K ε cw Sc T r P)
     (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x)) (κ : H →L[ℝ] F)
     (hdim : Module.finrank ℝ F = Module.finrank ℝ (P x))
@@ -99,11 +99,11 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     have hτ : τ w = t := by
       change L.orthogonalProjectionOnto (w - x) = t
       rw [hwt]
-      exact orthogonalProjectionOnto_graph_BASP L x t (O.g x t)
+      exact orthogonalProjectionOnto_graph L x t (O.g x t)
     rw [hτ]
     exact ⟨hwt, ht⟩
-  have hτG : ∀ t : L, τ (G t) = t := fun t => orthogonalProjectionOnto_graph_BASP L x t (O.g x t)
-  have hzΩ := mem_cfs15Omega_of_mem_C15 x.2 hz
+  have hτG : ∀ t : L, τ (G t) = t := fun t => orthogonalProjectionOnto_graph L x t (O.g x t)
+  have hzΩ := mem_cfs15Omega_of_mem x.2 hz
   have haz : ‖O.ambient z - x‖ ≤ 2 * r x := by
     have h1 : ‖(P x).starProjection (z - x)‖ ≤ ‖z - x‖ :=
       Submodule.norm_starProjection_apply_le _ _
@@ -128,7 +128,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     have h2 : ∀ᶠ y in 𝓝 z, O.ambient y ∈ ball (x : H) (3 * ε⁻¹ * r x) :=
       hcont.eventually (isOpen_ball.mem_nhds hball)
     filter_upwards [h1, h2] with y hy1 hy2
-    exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem_C15 x.2 hy1), hy2⟩).1
+    exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem x.2 hy1), hy2⟩).1
   have hgz := hgraph _ ⟨O.ambient_mem hzΩ, hball⟩
   set t₀ : L := τ (O.ambient z) with ht₀
   have ht₀U : t₀ ∈ ball (0 : L) (2 * ε⁻¹ * r x) := by
@@ -139,11 +139,11 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     have h2 : 2 * r x < 2 * ε⁻¹ * r x := by nlinarith
     linarith
   have hsub : ball (0 : L) (2 * ε⁻¹ * r x) ⊆ ball (0 : L) (4 * ε⁻¹ * r x) :=
-    ball_subset_ball (by nlinarith)
-  have hGs := O.graphMap_contDiffOn_OWF x
+    _root_.Metric.ball_subset_ball (by nlinarith)
+  have hGs := O.graphMap_contDiffOn x
   have hgd : DifferentiableAt ℝ (O.g x) t₀ :=
     ((O.graph_smooth x).contDiffAt (isOpen_ball.mem_nhds hgz.2)).differentiableAt (by simp)
-  have hG := hasFDerivAt_orthogonalGraph_BPRE L (O.g x) (x : H) hgd
+  have hG := hasFDerivAt_orthogonalGraph L (O.g x) (x : H) hgd
   have hτd : HasFDerivAt τ (L.orthogonalProjectionOnto : H →L[ℝ] L) (O.ambient z) := by
     have h := (L.orthogonalProjectionOnto : H →L[ℝ] L).hasFDerivAt (x := O.ambient z - x)
     exact h.comp (O.ambient z) ((hasFDerivAt_id _).sub_const (x : H))
@@ -171,7 +171,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
       (f := (fderiv ℝ Φ t₀ : L →ₗ[ℝ] F))).mpr hΦsurj
   obtain ⟨VL, δ, ψ, hVL, ht₀V, hVLU, hδ, hψs, hψb, hψl⟩ :=
-    exists_smooth_localInverse_OWF isOpen_ball hΦs ht₀U hΦbij
+    exists_smooth_localInverse isOpen_ball hΦs ht₀U hΦbij
   have hκaz : κ (O.ambient z) = Φ t₀ := by
     change κ (O.ambient z) = κ (G (τ (O.ambient z)))
     rw [← hgz.1]

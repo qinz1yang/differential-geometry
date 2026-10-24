@@ -11,7 +11,7 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-theorem image_mem_nhds_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
+theorem image_mem_nhds_of_contDiffAt {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
     (hinj : Injective (fderiv ℝ Φ z)) {N : Set ℂ} (hN : N ∈ 𝓝 z) : Φ '' N ∈ 𝓝 (Φ z) := by
   have hbij : Bijective (fderiv ℝ Φ z) :=
     ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
@@ -24,7 +24,7 @@ theorem image_mem_nhds_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : Cont
   rw [← hstrict.map_nhds_eq_of_equiv]
   exact image_mem_map hN
 
-theorem exists_differentiableOn_extension_R5 {f : ℂ → ℂ} {R : Set ℂ} (hRo : IsOpen R)
+theorem exists_differentiableOn_extension {f : ℂ → ℂ} {R : Set ℂ} (hRo : IsOpen R)
     (hdisc : ∀ b ∈ ball (0 : ℂ) 1, ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧
       ∀ z ∈ ball b ε, z ≠ b → z ∈ R)
     (hd : DifferentiableOn ℂ f R) {C : ℝ} (hb : ∀ z ∈ R, ‖f z‖ ≤ C) :
@@ -60,7 +60,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem punctured_subset_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem punctured_subset_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {b : ℂ} (hb : b ∈ ball (0 : ℂ) 1) :
     ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧ ∀ z ∈ ball b ε, z ≠ b →
@@ -79,13 +79,13 @@ theorem punctured_subset_morrey_regular_R5 [T2Space M] {g : SmoothRiemannianMetr
   have h1 : Fᶜ ∈ 𝓝 b := hFcl.isOpen_compl.mem_nhds hbF
   have h2 : ball (0 : ℂ) ρ ∈ 𝓝 b := isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hbρ)
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem h1 h2)
-  refine ⟨ε, hε, fun z hz => ball_subset_ball hρ1.le (hεsub hz).2, fun z hz hzb => ?_⟩
+  refine ⟨ε, hε, fun z hz => _root_.Metric.ball_subset_ball hρ1.le (hεsub hz).2, fun z hz hzb => ?_⟩
   have hzρ := (hεsub hz).2
-  refine ⟨ball_subset_ball hρ1.le hzρ, ?_⟩
+  refine ⟨_root_.Metric.ball_subset_ball hρ1.le hzρ, ?_⟩
   by_contra hni
   exact (hεsub hz).1 ⟨⟨ball_subset_closedBall hzρ, hni⟩, hzb⟩
 
-theorem partner_of_tendsto_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem partner_of_tendsto [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -105,10 +105,10 @@ theorem partner_of_tendsto_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, 
   exact ⟨hv, IsMorreyDisk.image_germs_eq_of_regular_interior_limit hu hq hd3 hzB hwB hv hzi
     (hVrank w hwB) hx hW (Filter.Eventually.of_forall hgerm)⟩
 
-theorem diskExtension_mem_range_of_norm_eq_one_R5 {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem diskExtension_mem_range_of_norm_eq_one {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {z : ℂ} (hz : ‖z‖ = 1) :
     diskExtension u z ∈ range Γ := by
-  obtain ⟨θ, hθ⟩ := exists_diskBoundary_coe_eq_R5 hz
+  obtain ⟨θ, hθ⟩ := exists_diskBoundary_coe_eq hz
   obtain ⟨σ, -, htr⟩ := hu.trace
   have hmem : z ∈ closedDisk := by simpa [Metric.mem_closedBall, dist_zero_right] using hz.le
   have hpt : (⟨z, hmem⟩ : closedDisk) = diskBoundary θ := Subtype.ext hθ.symm
@@ -120,7 +120,7 @@ theorem diskExtension_mem_range_of_norm_eq_one_R5 {g : SmoothRiemannianMetric �
   rw [h1]
   exact h2.symm
 
-theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
+theorem sheetPartner_image_cover [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hq : IsMorreyDisk g γ q) (hd3 : Module.finrank ℝ E = 3)
     (hVrank : ∀ W ∈ ball (0 : ℂ) 1,
@@ -139,7 +139,7 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
     ball (0 : ℂ) r \ (closedBall (0 : ℂ) 1 ∩ diskExtension q ⁻¹' (diskExtension u ''
       (ball (0 : ℂ) 1 \ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
         Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)}))) ⊆
-      sheetPartner_R5 u q '' {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
+      sheetPartner u q '' {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
         Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z) ∧
         ∃ W : ℂ, ‖W‖ < r ∧ diskExtension u z = diskExtension q W ∧
           Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W)} := by
@@ -151,23 +151,23 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
         Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 W)} with hΩ
   set C : Set ℂ := closedBall (0 : ℂ) 1 ∩ diskExtension q ⁻¹' (diskExtension u ''
       (ball (0 : ℂ) 1 \ R)) with hC
-  set φ := sheetPartner_R5 u q with hφ
+  set φ := sheetPartner u q with hφ
   have hr1' : r ≤ 1 := hr1.le
   have hprops := fun z (hz : z ∈ Ω) =>
-    sheetInside_props_R5 hu hq hVrank hcoin hr1' hRo hz
+    sheetInside_props hu hq hVrank hcoin hr1' hRo hz
   have hφΩ : ∀ z ∈ Ω, ‖φ z‖ < r ∧ diskExtension u z = diskExtension q (φ z) ∧
       Filter.map (diskExtension u) (𝓝 z) = Filter.map (diskExtension q) (𝓝 (φ z)) := by
     intro z hz
     obtain ⟨hzB, hzi, W, hWr, hval, hgerm⟩ := hz
     have hWB : W ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr (lt_of_lt_of_le hWr hr1')
-    have hpW : φ z = W := sheetPartner_eq_R5 hcoin hWB hval hgerm
+    have hpW : φ z = W := sheetPartner_eq hcoin hWB hval hgerm
     rw [hpW]
     exact ⟨hWr, hval, hgerm⟩
   have hSo : IsOpen (φ '' Ω) := by
     rw [isOpen_iff_mem_nhds]
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨N, hN, hNΩ, Φ, hΦ, -, hΦi, hφΦ, -, -⟩ := hprops z hz
-    have him := image_mem_nhds_of_contDiffAt_R5 hΦ hΦi hN
+    have him := image_mem_nhds_of_contDiffAt hΦ hΦi hN
     have heqim : Φ '' N = φ '' N := by
       apply image_congr
       intro z' hz'
@@ -180,7 +180,7 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
   have hSr : φ '' Ω ⊆ ball (0 : ℂ) r := by
     rintro _ ⟨z, hz, rfl⟩
     exact mem_ball_zero_iff.mpr (hφΩ z hz).1
-  have hYc : IsPreconnected (ball (0 : ℂ) r \ C) := isPreconnected_ball_diff_countable_R5 hCc
+  have hYc : IsPreconnected (ball (0 : ℂ) r \ C) := isPreconnected_ball_diff_countable hCc
   have hYS : ((ball (0 : ℂ) r \ C) ∩ φ '' Ω).Nonempty := by
     obtain ⟨z, hz⟩ := hne
     have hSne : (φ '' Ω).Nonempty := ⟨φ z, z, hz, rfl⟩
@@ -206,18 +206,17 @@ theorem sheetPartner_image_cover_R5 [T2Space M] {g : SmoothRiemannianMetric 𝓘
       ((hVc.tendsto w).comp hylim')
   have hwK : w ∈ closedBall (0 : ℂ) 1 := ball_subset_closedBall hwB
   rcases eq_or_lt_of_le (mem_closedBall_zero_iff.mp hzK) with hz1 | hz1
-  ·
-    exfalso
-    have hmem := diskExtension_mem_range_of_norm_eq_one_R5 hu hz1
+  · exfalso
+    have hmem := diskExtension_mem_range_of_norm_eq_one hu hz1
     rw [hval] at hmem
     have := hfiber w hwK hmem
     exact (ne_of_lt (mem_ball_zero_iff.mp hwr)) this
   · have hzB : z ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr hz1
     by_cases hzR : z ∈ R
-    · obtain ⟨hv, hg⟩ := partner_of_tendsto_R5 hu hq hd3 hVrank hzB hwB hzR.2 hxlim hylim'
+    · obtain ⟨hv, hg⟩ := partner_of_tendsto hu hq hd3 hVrank hzB hwB hzR.2 hxlim hylim'
         (fun n => (hφΩ _ (hxΩ (k n))).2.1) (fun n => (hφΩ _ (hxΩ (k n))).2.2)
       have hzΩ : z ∈ Ω := ⟨hzB, hzR.2, w, mem_ball_zero_iff.mp hwr, hv, hg⟩
-      exact ⟨z, hzΩ, sheetPartner_eq_R5 hcoin hwB hv hg⟩
+      exact ⟨z, hzΩ, sheetPartner_eq hcoin hwB hv hg⟩
     · exfalso
       exact hwC ⟨hwK, z, ⟨hzB, hzR⟩, hval⟩
 

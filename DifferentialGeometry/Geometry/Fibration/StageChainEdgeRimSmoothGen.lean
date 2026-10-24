@@ -38,11 +38,11 @@ namespace Gaf02ChainEJA
 section RimChartGen
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem rimBase_contMDiffOn_gen_JN74
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem rimBase_contMDiffOn_gen
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -51,38 +51,38 @@ theorem rimBase_contMDiffOn_gen_JN74
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y]
-    (j : Y → C.edgeBaseOpens_EFE)
+    (j : Y → C.edgeBaseOpens)
     (hj : let _ := A.edgeChartedSpace1
       ContMDiff (𝓡 1) (𝓡 1) ∞ j)
-    (S₂ : Set Y) (rb : Y → C.circleBaseOpens_EFE)
-    (hrb : ∀ cc ∈ S₂, ∀ y : C.edgeSource_EFE, C.edgeProj_EFE y = j cc →
-      C.edgeHeight_EFE y = 4 * Δ → ∀ hy : (y : X) ∈ C.circleDomain_EFE,
-        C.circleProj_EFE ⟨y.1, hy⟩ = rb cc)
-    (hX₁ : ∀ cc ∈ S₂, ∃ y : C.edgeSource_EFE, C.edgeProj_EFE y = j cc ∧
-      C.edgeHeight_EFE y = 4 * Δ ∧ (y : X) ∈ C.circleDomain_EFE) :
+    (S₂ : Set Y) (rb : Y → C.circleBaseOpens)
+    (hrb : ∀ cc ∈ S₂, ∀ y : C.edgeSource, C.edgeProj y = j cc →
+      C.edgeHeight y = 4 * Δ → ∀ hy : (y : X) ∈ C.circleDomain,
+        C.circleProj ⟨y.1, hy⟩ = rb cc)
+    (hX₁ : ∀ cc ∈ S₂, ∃ y : C.edgeSource, C.edgeProj y = j cc ∧
+      C.edgeHeight y = 4 * Δ ∧ (y : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
     ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ²) ∞ rb S₂ := by
   intro _ _
   refine contMDiffOn_of_locally_contMDiffOn fun cc hcc => ?_
   obtain ⟨x₀, hx₀c, hx₀T, hx₀X⟩ := hX₁ cc hcc
-  obtain ⟨ℓ, Φ, U₀, hU₀, hx₀U, hΦx, hlocal⟩ := C.rim_local_chart_JN74 A hβ hd hΔ2 hc hϑ hε0 hε hμ
+  obtain ⟨ℓ, Φ, U₀, hU₀, hx₀U, hΦx, hlocal⟩ := C.rim_local_chart A hβ hd hΔ2 hc hϑ hε0 hε hμ
     hτ hσc hb hγc hγc1 hβc1 x₀ hx₀T hx₀X
   refine ⟨j ⁻¹' U₀, hU₀.preimage hj.continuous, ?_, ?_⟩
   · change j cc ∈ U₀
     rw [← hx₀c]
     exact hx₀U
-  have hval := C.contMDiff_edgeValB_EFE A
+  have hval := C.contMDiff_edgeValB A
   have hg : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ × ℝ) ∞
-      (fun c' : Y => ((0 : ℝ), ℓ (C.edgeValB_EFE (j c')))) :=
+      (fun c' : Y => ((0 : ℝ), ℓ (C.edgeValB (j c')))) :=
     contMDiff_const.prodMk_space (ℓ.contDiff.contMDiff.comp (hval.comp hj))
-  have hrbeq : ∀ c' ∈ S₂ ∩ j ⁻¹' U₀, rb c' = Φ.symm (0, ℓ (C.edgeValB_EFE (j c'))) ∧
-      (0, ℓ (C.edgeValB_EFE (j c'))) ∈ Φ.target := by
+  have hrbeq : ∀ c' ∈ S₂ ∩ j ⁻¹' U₀, rb c' = Φ.symm (0, ℓ (C.edgeValB (j c'))) ∧
+      (0, ℓ (C.edgeValB (j c'))) ∈ Φ.target := by
     intro c' hc'
     obtain ⟨y, hyc, hyT, hyX⟩ := hX₁ c' hc'.1
     obtain ⟨hy, hys, hyΦ⟩ := hlocal y (hyc ▸ hc'.2) hyT
-    have hrbc : rb c' = C.circleProj_EFE ⟨y.1, hy⟩ := (hrb c' hc'.1 y hyc hyT hy).symm
-    have hΦy : Φ (C.circleProj_EFE ⟨y.1, hy⟩) = (0, ℓ (C.edgeValB_EFE (j c'))) := by
+    have hrbc : rb c' = C.circleProj ⟨y.1, hy⟩ := (hrb c' hc'.1 y hyc hyT hy).symm
+    have hΦy : Φ (C.circleProj ⟨y.1, hy⟩) = (0, ℓ (C.edgeValB (j c'))) := by
       rw [hyΦ, hyc]
     rw [hrbc]
     refine ⟨?_, ?_⟩
@@ -92,7 +92,7 @@ theorem rimBase_contMDiffOn_gen_JN74
       exact Φ.map_source hys
   have hsymm : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ²) ∞ Φ.symm Φ.target := Φ.symm.contMDiffOn
   have hcomp : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ²) ∞
-      (fun c' => Φ.symm (0, ℓ (C.edgeValB_EFE (j c')))) (S₂ ∩ j ⁻¹' U₀) :=
+      (fun c' => Φ.symm (0, ℓ (C.edgeValB (j c')))) (S₂ ∩ j ⁻¹' U₀) :=
     hsymm.comp hg.contMDiffOn (fun c' hc' => (hrbeq c' hc').2)
   exact hcomp.congr fun c' hc' => (hrbeq c' hc').1
 

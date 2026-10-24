@@ -89,7 +89,7 @@ private theorem slimOrientation_normalized_bounds
   · intro y hy
     have hba : β⁻¹ ≤ a / 4 := by linarith
     have hyR : y ∈ riemannianBallOf gR p (a / 4) :=
-      (hb (a / 4)).symm ▸ ball_subset_ball hba hy
+      (hb (a / 4)).symm ▸ _root_.Metric.ball_subset_ball hba hy
     apply (hsec y hyR).mono
     rw [neg_le_neg_iff, ← inv_pow]
     have ha0 : 0 < a / 4 := (inv_pos.mpr hβ).trans_le hba

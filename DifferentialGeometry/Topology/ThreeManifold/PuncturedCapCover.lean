@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingBridge
 import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapIncidence
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.Components
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 noncomputable section
 open Set Metric

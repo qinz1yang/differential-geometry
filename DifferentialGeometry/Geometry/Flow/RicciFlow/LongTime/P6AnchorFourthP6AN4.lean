@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorThirdKappaP6AN3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedC11PB
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section GradLocal
 
-theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
+theorem pickedBallWindowSeed_top_of_window {Cg β Rad : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -53,7 +54,7 @@ theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
                   ((K n).toHistory.activeStage_mono (has n))
                   ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) :
-    PickedBallWindowSeed_C11PB β Rad (Cg * R n) (K n) (j n) (t n) (yG n)
+    PickedBallWindowSeed β Rad (Cg * R n) (K n) (j n) (t n) (yG n)
       ((seedTrace n).point (j n).castSucc h1 h2)
       (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -66,7 +67,7 @@ theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
   have hv2 : ((σ n : ℝ)) < (K n).time (j n).succ := by
     rw [hσ n]
     exact htj n
-  have hact := (K n).activeStage_eq_castSucc_C11PB (j n) (σ n) hv1 hv2
+  have hact := (K n).activeStage_eq_castSucc (j n) (σ n) hv1 hv2
   have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
       (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x' yk : ((K n).toHistory.stage k).Carrier),
@@ -103,7 +104,7 @@ theorem pickedBallWindowSeed_top_of_window_P6AN4 {Cg β Rad : ℝ}
   rw [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
+theorem hgradL_of_hgood_witness {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -112,7 +113,7 @@ theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ))
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -140,19 +141,19 @@ theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
                   ((K n).toHistory.activeStage_mono (has n))
                   ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) :
-    PickedBallGrad_C11PB β Rad (Cg * R n) Cgrad (K n) (j n) (t n) (yG n) := by
+    PickedBallGrad β Rad (Cg * R n) Cgrad (K n) (j n) (t n) (yG n) := by
   have hv1 : (K n).time (j n).castSucc < σ n := by
     rw [hσ n]
     exact hjt n
   have hv2 : ((σ n : ℝ)) < (K n).time (j n).succ := by
     rw [hσ n]
     exact htj n
-  have hact := (K n).activeStage_eq_castSucc_C11PB (j n) (σ n) hv1 hv2
+  have hact := (K n).activeStage_eq_castSucc (j n) (σ n) hv1 hv2
   have h1 : (K n).toHistory.activeStage (aSeed n) ≤ (j n).castSucc :=
     hact ▸ (K n).toHistory.activeStage_mono (has n)
   have h2 : (j n).castSucc ≤ (K n).toHistory.activeStage (Tn n) :=
     hact ▸ (K n).toHistory.activeStage_mono (hsT n)
-  have hseed := pickedBallWindowSeed_top_of_window_P6AN4 K (haT := haT) (hsT := hsT) (has := has)
+  have hseed := pickedBallWindowSeed_top_of_window K (haT := haT) (hsT := hsT) (has := has)
     hjt htj hσ hyG hRn n h1 h2 hW
   have hav' : (aSeed n : ℝ) ≤ t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n)
       (yG n) := by
@@ -162,10 +163,10 @@ theorem hgradL_of_hgood_witness_P6AN4 {Cg β Rad : ℝ} {Cgrad : ℝ≥0}
       t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
     rw [← hRn n, ← hσ n]
     exact hvL
-  exact pickedBallGrad_of_hgood_C11PB K hgood hC2 n (j n) (t n) (htj n) h1 h2 (yG n) hav'
+  exact pickedBallGrad_of_hgood K hgood hC2 n (j n) (t n) (htj n) h1 h2 (yG n) hav'
     (hσ n).ge hvL' hseed
 
-theorem hgradL_seq_of_hgood_witness_P6AN4 {Cg β : ℝ} {Cgrad : ℝ≥0}
+theorem hgradL_seq_of_hgood_witness {Cg β : ℝ} {Cgrad : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -174,7 +175,7 @@ theorem hgradL_seq_of_hgood_witness_P6AN4 {Cg β : ℝ} {Cgrad : ℝ≥0}
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctg)
     (hC2 : C2 ≤ (Cgrad : ℝ))
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -204,19 +205,19 @@ theorem hgradL_seq_of_hgood_witness_P6AN4 {Cg β : ℝ} {Cgrad : ℝ≥0}
                   ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      PickedBallGrad_C11PB β Rad (Cg * R n) Cgrad (K n) (j n) (t n) (yG n) := by
+      PickedBallGrad β Rad (Cg * R n) Cgrad (K n) (j n) (t n) (yG n) := by
   intro Rad
   filter_upwards [hseedTop Rad, hwin β hβ, hL.eventually_ge_atTop (max β 1)] with n hW ha hLn
   have hL1 : 1 ≤ L n := (le_max_right β 1).trans hLn
   have hβL : β ≤ L n ^ 2 := by nlinarith [le_max_left β 1]
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
-  exact hgradL_of_hgood_witness_P6AN4 K hgood hC2 hjt htj hσ hyG hRn n ha (by linarith) hW
+  exact hgradL_of_hgood_witness K hgood hC2 hjt htj hσ hyG hRn n ha (by linarith) hW
 
 end GradLocal
 
 section LocalChain
 
-theorem topAnchorInputs_of_hgood_local_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
+theorem topAnchorInputs_of_hgood_local {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -262,7 +263,7 @@ theorem topAnchorInputs_of_hgood_local_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : �
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {ε C1 C2 : ℝ}
     {Ctg : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg_C11SH Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L ε C1 C2 Ctg)
     (hσ : ∀ n, (σ n : ℝ) = t n) (hyG : ∀ n, HEq (y n) (yG n))
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
@@ -304,19 +305,19 @@ theorem topAnchorInputs_of_hgood_local_P6AN4 {β : ℝ} (hβ0 : 0 < β) (hβ : �
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
-    TopAnchorInputs_P6AN2 β (fun n => (K n).prefixAt (j n).castSucc)
+    TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
       (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
       yG := by
   have hRpos : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  exact topAnchorInputs_of_hgood_P6AN3 hβ hjt htj hcan hqcan hpar hscale hθcap hphi hpinch hslab
+  exact topAnchorInputs_of_pickedBallData hβ hjt htj hcan hqcan hpar hscale hθcap hphi hpinch hslab
     hderG hqR hnot hT₀ hRt hCg hgood hσ hyG hRn hL hε hκ hradii
-    (hgradL_seq_of_hgood_witness_P6AN4 K hgood hC2 hjt htj hσ hyG hRn hRpos hβ0 hwin hL hseedTop)
-    (pickedBallKappa_top_seq_of_hkappa_P6AN3 hjt htj hσ hyG hRn hRpos hκ.le hkappa)
+    (hgradL_seq_of_hgood_witness K hgood hC2 hjt htj hσ hyG hRn hRpos hβ0 hwin hL hseedTop)
+    (pickedBallKappa_top_seq_of_hkappa hjt htj hσ hyG hRn hRpos hκ.le hkappa)
 
-theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
+theorem hdistW_eventSlab_of_hgood_local :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -436,7 +437,7 @@ theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
           ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
       (L : ℕ → ℝ) (r : ℕ → ℝ),
       ∀ {Cg εg C1g C2g : ℝ} {Ctg : ℝ≥0}, 0 < Cg → εg ≤ coneAccuracy →
-      ObservedHistory.HgoodCg_C11SH Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
+      ObservedHistory.HgoodCg Cg Kh Tn aSeed σ haT hsT has pT seedTrace y R L εg C1g C2g
         Ctg →
       ∀ {Cgrad : ℝ≥0}, C2g ≤ (Cgrad : ℝ) →
       (∀ Rad : ℝ, ∀ᶠ n in atTop,
@@ -487,10 +488,10 @@ theorem hdistW_eventSlab_of_hgood_local_P6AN4 :
     hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood Cgrad hC2 hseedTop hL hsmall hclock
     hRr hwin a₁ ha₁ hpin
   subst hKh
-  have hin := topAnchorInputs_of_hgood_local_P6AN4 hβ hβ2 hjt htj hcan hqcan hpar hscale hθcap hphi
+  have hin := topAnchorInputs_of_hgood_local hβ hβ2 hjt htj hcan hqcan hpar hscale hθcap hphi
     hpinch hslab hderG hqR hnot hT₀ hRt hCg hgood hσ hyG hRn hL hεg hκ hradii hC2 hwin hseedTop
     hkappa
-  exact hscalW_eventSlab_to_hdistW_P6AN3 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
+  exact hscalW_eventSlab_to_hdistW hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin (fun n => (K n).toHistory) rfl σ y
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
     seedTrace L r hL hsmall hclock hRr hwin ha₁ hpin

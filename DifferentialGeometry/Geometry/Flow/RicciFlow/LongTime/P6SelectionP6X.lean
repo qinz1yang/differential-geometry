@@ -19,24 +19,24 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem selection_htime_P6X {R0 r : ℝ} (hR0 : 0 < R0) :
+theorem selection_htime {R0 r : ℝ} (hR0 : 0 < R0) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) ^ 2 / R0 ≤ r ^ 2 / 2 := by
   rw [div_pow, Real.sq_sqrt (by positivity)]
   rw [div_le_div_iff₀ hR0 (by norm_num)]
   nlinarith [sq_nonneg r]
 
-theorem sqrt_mul_sq_P6X {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
+theorem sqrt_mul_sq {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
     Real.sqrt (R0 * r ^ 2) = Real.sqrt R0 * r := by
   rw [Real.sqrt_mul hR0, Real.sqrt_sq hr.le]
 
-theorem selection_hspace_P6X {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
+theorem selection_hspace {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) / Real.sqrt R0 ≤ r / 2 := by
-  rw [sqrt_mul_sq_P6X hR0.le hr]
+  rw [sqrt_mul_sq hR0.le hr]
   have hs : 0 < Real.sqrt R0 := Real.sqrt_pos.mpr hR0
   rw [div_le_div_iff₀ hs (by norm_num)]
   nlinarith
 
-theorem selection_step_P6X (H : ObservedHistory.{u}) (q : CutoffParameters)
+theorem selection_step (H : ObservedHistory.{u}) (q : CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -90,15 +90,15 @@ theorem selection_step_P6X (H : ObservedHistory.{u}) (q : CutoffParameters)
     div_pos (Real.sqrt_pos.mpr (by positivity)) (by norm_num)
   have hsel := H.exists_localized_canonical_time_control_point_selection q hC1 hC2 hCtime hanti
     hcanonical hderivative T p r A _ hr hA hL aSeed haT haSeed seedTrace x hx hR hbad
-    (selection_htime_P6X hR) (selection_hspace_P6X hR hr)
+    (selection_htime hR) (selection_hspace hR hr)
   obtain ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, -, hwin, -, -, hgood⟩ := hsel
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hgood⟩
 
-theorem tendsto_sqrt_div_P6X {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} (hc : 0 < c) :
+theorem tendsto_sqrt_div {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n => Real.sqrt (f n) / c) atTop atTop :=
   (Real.tendsto_sqrt_atTop.comp hf).atTop_div_const hc
 
-theorem window_of_large_L_P6X {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
+theorem window_of_large_L {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
     (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) (hL : max 1 T' ≤ L) :
     Tn - r ^ 2 / 2 ≤ s - T' / Q := by
   have h1 : 1 ≤ L := (le_max_left _ _).trans hL
@@ -107,13 +107,13 @@ theorem window_of_large_L_P6X {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
   have : T' / Q ≤ L ^ 2 / Q := div_le_div_of_nonneg_right hL2 hQ.le
   linarith
 
-theorem window_room_P6X {Tn s L Q r : ℝ} (hQ : 0 < Q) (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) :
+theorem window_room {Tn s L Q r : ℝ} (hQ : 0 < Q) (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) :
     L * L ≤ Q * (s - (Tn - r ^ 2 / 2)) := by
   have h : L ^ 2 / Q ≤ s - (Tn - r ^ 2 / 2) := by linarith
   rw [div_le_iff₀ hQ] at h
   nlinarith
 
-theorem selection_of_bad_sequence_P6X {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
+theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : ∀ n, AntitoneOn (q n).neckRadius (Ici 0))
@@ -165,19 +165,19 @@ theorem selection_of_bad_sequence_P6X {Kh : ℕ → ObservedHistory.{u}} (q : �
       (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T / R n) ∧
       Tendsto (fun n => R n * ((σ n : ℝ) - ((Tn n : ℝ) - r n ^ 2 / 2))) atTop atTop ∧
       Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop := by
-  have key := fun n => selection_step_P6X (Kh n) (q n) hC1 hC2 hCtime (hanti n) (hcanonical n)
+  have key := fun n => selection_step (Kh n) (q n) hC1 hC2 hCtime (hanti n) (hcanonical n)
     (hderivative n) (Tn n) (pT n) (r n) A (hr n) hA (aSeed n) (haT n) (haSeed n) (seedTrace n)
     (x n) (hx n) (hR n) (hbad n)
   choose σ has hsT y hsel hQ hRQ hQρ hwin hgood using key
   set R0 : ℕ → ℝ := fun n =>
     metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (x n) with hR0def
   have hL : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 4) atTop atTop :=
-    tendsto_sqrt_div_P6X hdiv (by norm_num)
+    tendsto_sqrt_div hdiv (by norm_num)
   have hwin' : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T /
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n) := by
     intro T hT
     filter_upwards [hL.eventually_ge_atTop (max 1 T)] with n hn
-    exact window_of_large_L_P6X (hQ n) (hwin n) hn
+    exact window_of_large_L (hQ n) (hwin n) hn
   refine ⟨σ, y, fun n => metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
     (y n), hsT, has, fun n => Real.sqrt (R0 n * r n ^ 2) / 4, fun _ => rfl, hQ, hRQ, hQρ, hL,
     hsel, hgood, ?_, hwin', ?_, ?_⟩
@@ -187,18 +187,18 @@ theorem selection_of_bad_sequence_P6X {Kh : ℕ → ObservedHistory.{u}} (q : �
     rw [haSeed n]
     linarith
   · refine tendsto_atTop_mono (fun n => ?_) (hL.atTop_mul_atTop₀ hL)
-    exact window_room_P6X (hQ n) (hwin n)
+    exact window_room (hQ n) (hwin n)
   · have h200 : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 200) atTop atTop :=
-      tendsto_sqrt_div_P6X hdiv (by norm_num)
+      tendsto_sqrt_div hdiv (by norm_num)
     refine tendsto_atTop_mono (fun n => ?_) h200
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=
       Real.sqrt_le_sqrt (hRQ n)
-    rw [sqrt_mul_sq_P6X (hR n).le (hr n)]
+    rw [sqrt_mul_sq (hR n).le (hr n)]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 
-theorem exists_strictMono_succ_lt_or_bdd_P6X (R : ℕ → ℝ) :
+theorem exists_strictMono_succ_lt_or_bdd (R : ℕ → ℝ) :
     (∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n : ℕ, (n : ℝ) + 1 < R (ψ n)) ∨
       ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M := by
   by_cases h : ∀ M : ℝ, ∃ᶠ k in atTop, M < R k
@@ -228,7 +228,7 @@ theorem scalar_of_incoming_P6X (K : RetainedCoreHistory.{u}) (j : Fin K.eventCou
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-theorem eventInterior_data_P6X {K : ℕ → RetainedCoreHistory.{u}}
+theorem eventInterior_data {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
     (hpos : ∀ n, ∃ j : Fin (K n).toHistory.eventCount,

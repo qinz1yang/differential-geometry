@@ -35,7 +35,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-theorem lc38_noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M)
+theorem noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε : (ε : ℝ) < 1 / 2) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -66,7 +66,7 @@ theorem lc38_noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M
       ∀ z, ((h z : M) ∈ Metric.sphere p ρ ↔ ‖z.1.2‖ = 1) ∧
         ((h z : M) ∈ Metric.ball p ρ ↔ ‖z.1.2‖ < 1) := by
   obtain ⟨f, hf, hr, hle, heq, -, Hs, -, -, -, -, hΦ⟩ :=
-    lc38_noncompact_sublevel_diffeomorph g hEnorm (lt_trans hε (by norm_num)) he hclose hlip hW
+    noncompact_sublevel_diffeomorph g hEnorm (lt_trans hε (by norm_num)) he hclose hlip hW
       hCW hηW hgrad j eN hdisc hDN hAD hDb hdef hd hE hρ
   let I' := I.transContinuousLinearEquiv
     (ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm) :

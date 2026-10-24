@@ -8,9 +8,9 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def coordCLE_EIM : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
+def coordCLE : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   (LinearEquiv.mk
     { toFun := fun x => x 0
       map_add' := fun _ _ => rfl
@@ -22,12 +22,12 @@ def coordCLE_EIM : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
       simp)
     (fun r => by simp)).toContinuousLinearEquiv
 
-@[simp] theorem coordCLE_EIM_apply (x : EuclideanSpace ℝ (Fin 1)) : coordCLE_EIM x = x 0 := rfl
+@[simp] theorem coordCLE_EIM_apply (x : EuclideanSpace ℝ (Fin 1)) : coordCLE x = x 0 := rfl
 
 @[simp] theorem coordCLE_EIM_symm_apply (r : ℝ) :
-    coordCLE_EIM.symm r = EuclideanSpace.single 0 r := rfl
+    coordCLE.symm r = EuclideanSpace.single 0 r := rfl
 
-theorem isInvertible_of_ne_zero_EIM {D : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ} (hD : D ≠ 0) :
+theorem isInvertible_of_ne_zero {D : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ} (hD : D ≠ 0) :
     D.IsInvertible := by
   obtain ⟨v, hv⟩ : ∃ v, D v ≠ 0 := by
     by_contra h
@@ -64,20 +64,20 @@ theorem isInvertible_of_ne_zero_EIM {D : EuclideanSpace ℝ (Fin 1) →L[ℝ] �
 variable {Base : Type*} [TopologicalSpace Base]
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base]
 
-theorem exists_chart_of_regular_EIM {U : Set Base} (hU : IsOpen U) {φ : Base → ℝ}
+theorem exists_chart_of_regular {U : Set Base} (hU : IsOpen U) {φ : Base → ℝ}
     (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U) {c : Base} (hc : c ∈ U)
     (hd : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0) :
     ∃ ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)),
       ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ c ∈ ψ.source ∧ ψ.source ⊆ U ∧
         ∀ y ∈ ψ.source, ψ y 0 = φ y := by
   have hinv : (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c).IsInvertible :=
-    isInvertible_of_ne_zero_EIM (D := mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c) hd
+    isInvertible_of_ne_zero (D := mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c) hd
   obtain ⟨Φ, hcΦ, heq⟩ :=
     DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
       hU hc hφ hinv
   let Φ' : OpenPartialHomeomorph Base ℝ := Φ.toOpenPartialHomeomorph.restrOpen U hU
   let ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)) :=
-    Φ'.trans coordCLE_EIM.symm.toHomeomorph.toOpenPartialHomeomorph
+    Φ'.trans coordCLE.symm.toHomeomorph.toOpenPartialHomeomorph
   have hψs : ψ.source = Φ.source ∩ U := by
     simp [ψ, Φ']
   have hΦs : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ Φ Φ.source := Φ.contMDiffOn_toFun
@@ -86,28 +86,28 @@ theorem exists_chart_of_regular_EIM {U : Set Base} (hU : IsOpen U) {φ : Base �
   · apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · have h1 : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ Φ ψ.source :=
         hΦs.mono (by rw [hψs]; exact inter_subset_left)
-      exact ((coordCLE_EIM.symm.contDiff.contMDiff).comp_contMDiffOn h1).congr fun y hy => rfl
-    · have hmaps : MapsTo (fun z : EuclideanSpace ℝ (Fin 1) => coordCLE_EIM z) ψ.target
+      exact ((coordCLE.symm.contDiff.contMDiff).comp_contMDiffOn h1).congr fun y hy => rfl
+    · have hmaps : MapsTo (fun z : EuclideanSpace ℝ (Fin 1) => coordCLE z) ψ.target
           Φ.target := by
         intro z hz
-        have hz' : coordCLE_EIM.symm.toHomeomorph.toOpenPartialHomeomorph.symm z ∈ Φ'.target :=
+        have hz' : coordCLE.symm.toHomeomorph.toOpenPartialHomeomorph.symm z ∈ Φ'.target :=
           hz.2
-        have : coordCLE_EIM z ∈ Φ'.target := hz'
+        have : coordCLE z ∈ Φ'.target := hz'
         exact this.1
       have h2 : ContMDiffOn (𝓡 1) (𝓡 1) ∞
-          (fun z : EuclideanSpace ℝ (Fin 1) => Φ.symm (coordCLE_EIM z)) ψ.target :=
-        hΦi.comp (coordCLE_EIM.contDiff.contMDiff).contMDiffOn hmaps
+          (fun z : EuclideanSpace ℝ (Fin 1) => Φ.symm (coordCLE z)) ψ.target :=
+        hΦi.comp (coordCLE.contDiff.contMDiff).contMDiffOn hmaps
       exact h2.congr fun z hz => rfl
   · intro y hy
     rw [hψs] at hy
     exact hy.2
   · intro y hy
     rw [hψs] at hy
-    change (coordCLE_EIM.symm (Φ y)) 0 = φ y
+    change (coordCLE.symm (Φ y)) 0 = φ y
     rw [coordCLE_EIM_symm_apply]
     simp [heq hy.1]
 
-theorem exists_chart_pos_EIM {W : Set Base} (hW : IsOpen W) {x : Base} (hx : x ∈ W) :
+theorem exists_chart_pos {W : Set Base} (hW : IsOpen W) {x : Base} (hx : x ∈ W) :
     ∃ ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)),
       ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ x ∈ ψ.source ∧ ψ.source ⊆ W ∧
         ∀ y ∈ ψ.source, 0 < ψ y 0 := by
@@ -156,7 +156,7 @@ theorem exists_chart_pos_EIM {W : Set Base} (hW : IsOpen W) {x : Base} (hx : x �
     rw [h2]
     linarith [(abs_lt.mp h1).1]
 
-theorem exists_adaptedChart_EIM {C : Set Base}
+theorem exists_adaptedChart {C : Set Base}
     (hdom : ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens Base, c ∈ U ∧ ∃ φ : Base → ℝ,
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
         C ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'})
@@ -165,11 +165,11 @@ theorem exists_adaptedChart_EIM {C : Set Base}
       ψ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base ∧ x ∈ ψ.source ∧
         ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0) := by
   by_cases hint : x ∈ interior C
-  · obtain ⟨ψ, hψ, hxψ, hsub, hpos⟩ := exists_chart_pos_EIM (isOpen_interior (s := C)) hint
+  · obtain ⟨ψ, hψ, hxψ, hsub, hpos⟩ := exists_chart_pos (isOpen_interior (s := C)) hint
     exact ⟨ψ, hψ, hxψ, fun y hy => ⟨fun _ => (hpos y hy).le, fun _ => interior_subset (hsub hy)⟩⟩
   · have hfr : x ∈ frontier C := ⟨subset_closure hx, hint⟩
     obtain ⟨U, hxU, φ, hφ, -, hd, heq⟩ := hdom x hfr
-    obtain ⟨ψ, hψ, hxψ, hsub, hcoord⟩ := exists_chart_of_regular_EIM U.isOpen hφ hxU hd
+    obtain ⟨ψ, hψ, hxψ, hsub, hcoord⟩ := exists_chart_of_regular U.isOpen hφ hxU hd
     refine ⟨ψ, hψ, hxψ, fun y hy => ?_⟩
     rw [hcoord y hy]
     constructor
@@ -182,4 +182,4 @@ theorem exists_adaptedChart_EIM {C : Set Base}
       rw [← heq] at this
       exact this.1
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

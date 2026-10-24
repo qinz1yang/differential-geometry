@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry.X81Sol
+namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
@@ -28,7 +28,7 @@ theorem exists_universal_weak_edge_height_constant :
   exact padded_strip_height_lt_of_half_plane_model hΔ hδ (by linarith) hC
     Q W hQp hWz hQdist hcover hWh hWd hzD
 
-theorem slim_actual_cutoff_original_domain_buffer {Z : Type*} [MetricSpace Z]
+theorem slim_cutoff_original_domain_buffer {Z : Type*} [MetricSpace Z]
     {p q : X} {Δ L : ℝ} (hΔ : 0 < Δ) (hL : 0 < L)
     (hgap : 4 * L < (1000000 - 901002) * Δ) (z₀ : Z)
     (φ : ball q (1000000 * Δ) → WithLp 2 (ℝ × Z))
@@ -51,4 +51,4 @@ theorem slim_actual_cutoff_original_domain_buffer {Z : Type*} [MetricSpace Z]
     (by simpa using hmeet)
   simpa using hb.1.trans hb.2.1
 
-end DifferentialGeometry.MetricGeometry.X81Sol
+end DifferentialGeometry.MetricGeometry

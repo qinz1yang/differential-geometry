@@ -16,7 +16,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreHistory.{u}}
+theorem exists_lateCutoffRecords_of_nominalSupply {K : ℕ → RetainedCoreHistory.{u}}
     {q : CutoffParameters}
     (Q : ℕ → ℝ)
     (recs : ∀ n (i : Fin (K n).eventCount), GeometricCutoffRecord (K n).toHistory i q)
@@ -25,7 +25,7 @@ theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreH
       p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧
       m ≤ p.modelOrder ∧ ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius =
           (recs n i).nominalRadius ∧
         (records i hi).delta =
@@ -75,7 +75,7 @@ theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreH
       n + 2 ≤ p.modelOrder ∧
       ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius =
           (recs n i).nominalRadius ∧
         (records i hi).delta =
@@ -123,7 +123,7 @@ theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreH
     ((le_max_right _ _).trans (le_max_right _ _)).trans h
   refine ⟨fun n => max (T₁ n) (max (Tδ n) (Tρ n)), p,
     fun n i hi => records n i (hle1 n _ hi),
-    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow_C11E _
+    fun n i hi b => DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _
       (hlink n i (hle1 n _ hi) b), hpacc, hprad, hpord, ?_, ?_, hpδ, hprc,
     fun n i hi => hrp n i (hle1 n _ hi)⟩
   · intro n i hi b
@@ -159,7 +159,7 @@ theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreH
         hδs.trans (min_le_right _ _)
       rw [le_div_iff₀ (by positivity)] at h1
       nlinarith
-    have hlt := inv_two_mul_sq_lt_static_scale_record_delta_P6M3 (records n i (hle1 n _ hi))
+    have hlt := inv_two_mul_sq_lt_static_scale_record_delta (records n i (hle1 n _ hi))
       (δ₀ := q.delta ((K n).time i.succ)) (ρ₁ := q.neckRadius 0)
       (ρ₀ := 1 / (2 * (((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n)))) hΛδ'
       (by rw [hpδ n]) (by rw [hpρ n]; exact hρle) hδρ b
@@ -176,7 +176,7 @@ theorem exists_lateKdata_of_P5L_antitone_nominal_P6NI {K : ℕ → RetainedCoreH
 
 end RetainedCoreHistory
 
-theorem reparam_refl_P6NI {H : ObservedHistory.{u}} {i : Fin H.eventCount} {q : CutoffParameters}
+theorem reparam_refl {H : ObservedHistory.{u}} {i : Fin H.eventCount} {q : CutoffParameters}
     (R : GeometricCutoffRecord H i q) :
     R.nominalRadius =
       R.nominalRadius ∧
@@ -194,7 +194,7 @@ theorem reparam_refl_P6NI {H : ObservedHistory.{u}} {i : Fin H.eventCount} {q : 
           ((R.static b).witness.cap z) :=
   ⟨rfl, rfl, rfl, fun _ => HEq.rfl, fun _ => rfl, fun _ _ => rfl⟩
 
-theorem hnomId_of_ref_P6NI {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+theorem hnomId_of_ref {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters} {q q' : CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -208,13 +208,13 @@ theorem hnomId_of_ref_P6NI {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ →
       (recordsK n i hi).nominalRadius h = (recsN n i).nominalRadius h :=
   fun n i hi h => (hnom n i hi h).trans (hrecs n i h).symm
 
-theorem hdistC_of_P5L_nominal_P6NI {K : ℕ → RetainedCoreHistory.{u}}
+theorem distortionControl_of_nominalSupply {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data_C11K (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -236,7 +236,7 @@ theorem hdistC_of_P5L_nominal_P6NI {K : ℕ → RetainedCoreHistory.{u}}
       p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
       ∃ records : ∀ i : Fin (K n).eventCount, T ≤ (K n).time i.succ →
         GeometricCutoffRecord (K n).toHistory i p,
-      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_C11E ((records i hi).static b)) ∧
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((records i hi).static b)) ∧
       ∀ i hi, (records i hi).nominalRadius =
           (d.native.records n i).nominalRadius ∧
         (records i hi).delta =
@@ -281,12 +281,12 @@ theorem hdistC_of_P5L_nominal_P6NI {K : ℕ → RetainedCoreHistory.{u}}
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n))) := by
   obtain ⟨T₀, p, recordsK, hcanK, hacc, hrad, hord, -, -, hpδ, hprc, hrp⟩ :=
-    RetainedCoreHistory.exists_lateKdata_of_P5L_antitone_nominal_P6NI (fun _ => (0 : ℝ))
+    RetainedCoreHistory.exists_lateCutoffRecords_of_nominalSupply (fun _ => (0 : ℝ))
       d.native.records hP5L d.native.delta_tendsto d.native.radius_antitone
   refine ⟨T₀, p, recordsK, hcanK, hacc, hrad, hord, fun hT₀ => ?_⟩
-  exact hdistC_of_native_P6CD hjt htj σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
+  exact hdistC_of_native hjt htj σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
     hroom htime hsmall hclock hRr recordsK hcanK hacc hrad hord hT₀ hTn hsel4
-    (recenter_delta_tail_of_common_P6CD hpδ hprc d.native.delta_tendsto)
-    (hnomId_of_ref_P6NI (fun n i hi h => congrFun (hrp n i hi).1 h) (fun _ _ _ => rfl))
+    (recenter_delta_tail_of_common hpδ hprc d.native.delta_tendsto)
+    (hnomId_of_ref (fun n i hi h => congrFun (hrp n i hi).1 h) (fun _ _ _ => rfl))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

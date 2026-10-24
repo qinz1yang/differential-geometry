@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_seed_scalar_anchor_CXSP
+theorem exists_seed_scalar_anchor
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p x : (H.stageAt t).Carrier} {A r Hbase : ℝ}
     (hA : 0 < A) (hHbase : 4 ≤ Hbase)
@@ -53,7 +53,7 @@ theorem exists_seed_scalar_anchor_CXSP
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hpR : metricScalarAt g p ≤ 3 * (r ^ 2)⁻¹ :=
-    (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le_C11S hsmall hpball)
+    (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le hsmall hpball)
   have hseed : metricScalarAt g p < Q := hpR.trans_lt
     (mul_lt_mul_of_pos_right (by linarith only [hHbase]) hi)
   have hpx : p ≠ x := by
@@ -61,9 +61,9 @@ theorem exists_seed_scalar_anchor_CXSP
     rw [heq] at hseed
     exact (hseed.trans hhigh).false
   obtain ⟨L, γ, hL, hlen, hstart, hend, hsmooth, hcomp, hdist⟩ :=
-    exists_seed_segment_of_compact_CXSP g p x hx hpx
+    exists_seed_segment_of_compact g p x hx hpx
   obtain ⟨s, hs, hanchor, hlast, hclosed, hopen, hdistend, hshort, _htaildist⟩ :=
-    exists_scalar_high_tail_on_segment_CXSP g hsmooth.continuous.continuousOn
+    exists_scalar_high_tail_on_segment g hsmooth.continuous.continuousOn
       hL hlen hdist (by simpa only [hstart] using hseed)
       (by simpa only [hend] using hhigh)
   have hfoot (v : ℝ) (hv : v ∈ Icc (0 : ℝ) (L - s)) :
@@ -83,12 +83,12 @@ theorem exists_seed_scalar_anchor_CXSP
         mul_lt_mul_of_pos_left hshort (Real.sqrt_pos.mpr hQ)
       _ = A * Real.sqrt Hbase := by
         dsimp only [Q]
-        rw [sqrt_seed_scale_CXSP hH hr]
+        rw [sqrt_seed_scale hH hr]
         field_simp [hr.ne']
   · dsimp only [Q]
     field_simp [hH.ne', hr.ne']
 
-theorem exists_scalar_anchor_sequence_CXSP
+theorem exists_scalar_anchor_sequence
     (H : ℕ → ObservedHistory.{u})
     (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
     (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ)
@@ -141,7 +141,7 @@ theorem exists_scalar_anchor_sequence_CXSP
     rw [← div_eq_mul_inv]
     exact (div_lt_iff₀ (sq_pos_of_pos (hsmall (φ i)).1)).mpr
       (hN (φ i) (Nat.le_add_left N i))
-  have hgeom := fun i => exists_seed_scalar_anchor_CXSP hA hHbase
+  have hgeom := fun i => exists_seed_scalar_anchor hA hHbase
     (hsmall (φ i)) (hx (φ i)) (hhigh i)
   choose L γ s hL hlen hstart hend hsmooth hcomp hdist hs hanchor hanchorBall hlast
     hclosed hopen hdistend hshort hnorm hratio using hgeom
@@ -164,7 +164,7 @@ theorem exists_scalar_anchor_sequence_CXSP
       (hnorm i).trans_le (ENNReal.ofReal_le_ofReal (by linarith))
     exact (hi (x (φ i)) hxR).not_gt hRi
 
-theorem seed_volume_of_parameter_le_CXSP
+theorem seed_volume_of_parameter_le
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r A Awork : ℝ}
     (hsmall : hasSmallParabolicCurvature H t p r) (hA : 0 < A) (hAA : A ≤ Awork)

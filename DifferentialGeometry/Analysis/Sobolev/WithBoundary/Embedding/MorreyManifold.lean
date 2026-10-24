@@ -13,7 +13,7 @@ import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenReflecti
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.IteratedTower
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
-import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
@@ -22,9 +22,9 @@ import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
 
 noncomputable section
 

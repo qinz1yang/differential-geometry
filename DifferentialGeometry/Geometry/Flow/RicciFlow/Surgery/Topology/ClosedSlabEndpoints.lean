@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.EndpointDerivative
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -9,31 +11,6 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-private theorem endpoint_derivatives_of_continuous
-    {a b : ℝ} (hab : a < b) {f F : ℝ → ℝ}
-    (hf : ContinuousOn f (Icc a b)) (hF : ContinuousOn F (Icc a b))
-    (hderiv : ∀ t ∈ Ioo a b, HasDerivWithinAt f (F t) (Icc a b) t) :
-    HasDerivWithinAt f (F a) (Ici a) a ∧ HasDerivWithinAt f (F b) (Iic b) b := by
-  have hd (t : ℝ) (ht : t ∈ Ioo a b) : HasDerivAt f (F t) t :=
-    (hderiv t ht).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
-  have hdiff : DifferentiableOn ℝ f (Ioo a b) :=
-    fun t ht => (hd t ht).differentiableAt.differentiableWithinAt
-  constructor
-  · apply hasDerivWithinAt_Ici_of_tendsto_deriv hdiff
-      ((hf a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsGT hab)
-    have hlim : ContinuousWithinAt F (Ici a) a :=
-      (continuousWithinAt_Icc_iff_Ici hab).mp (hF a ⟨le_rfl, hab.le⟩)
-    apply (hlim.mono Ioi_subset_Ici_self).congr'
-    filter_upwards [Ioo_mem_nhdsGT hab] with t ht
-    exact (hd t ht).deriv.symm
-  · apply hasDerivWithinAt_Iic_of_tendsto_deriv hdiff
-      ((hf b ⟨hab.le, le_rfl⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsLT hab)
-    have hlim : ContinuousWithinAt F (Iic b) b :=
-      (continuousWithinAt_Icc_iff_Iic hab).mp (hF b ⟨hab.le, le_rfl⟩)
-    apply (hlim.mono Iio_subset_Iic_self).congr'
-    filter_upwards [Ioo_mem_nhdsLT hab] with t ht
-    exact (hd t ht).deriv.symm
 
 namespace OrientedThreeStage.ClosedSlab
 
@@ -54,11 +31,10 @@ theorem endpoint_derivatives (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
       (-2 * G.flow.ricciAt u x (vec2 X Y)) (Ici u) u ∧
     HasDerivWithinAt (fun t => (G.flow.base.metric t).inner x X Y)
       (-2 * G.flow.ricciAt v x (vec2 X Y)) (Iic v) v := by
-  apply endpoint_derivatives_of_continuous G.lt
-    (G.equation.smoothMetric.coeff_cont x X Y)
+  exact DifferentialGeometry.Analysis.hasDerivWithinAt_endpoints_of_hasDerivWithinAt_Ioo
+    G.lt (G.equation.smoothMetric.coeff_cont x X Y)
     (continuousOn_const.mul (G.ricciAt_continuousOn x X Y))
-  intro t ht
-  exact G.equation.equation ⟨t, ht⟩ x X Y
+    (fun t ht => G.equation.equation ⟨t, ht⟩ x X Y)
 
 def restrictClosed {a b : ℝ} (hua : u ≤ a) (hab : a < b) (hbv : b ≤ v) :
     P.ClosedSlab a b where

@@ -117,4 +117,62 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
       linarith
     simp only [heq, dist_self, mul_zero, le_refl]
 
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry
+
+theorem lt_of_two_mul_lt_of_abs_inv_max_sub_le
+    {M R Rt Δ : ℝ} {C : ℝ≥0}
+    (hM : 0 < M) (hRt : 2 * M < Rt)
+    (hrec : |(max M R)⁻¹ - Rt⁻¹| ≤ C * Δ) (htime : C * Rt * Δ ≤ 1 / 2) :
+    M < R := by
+  by_contra hle
+  push Not at hle
+  have hRt0 : 0 < Rt := by linarith
+  have hmax : max M R = M := max_eq_left hle
+  rw [hmax] at hrec
+  have h1 : M⁻¹ - Rt⁻¹ ≤ C * Δ := (abs_le.mp hrec).2
+  have hpos : 0 < M⁻¹ - Rt⁻¹ := by
+    have hMR : M < Rt := by linarith
+    have hsplit : M⁻¹ - Rt⁻¹ = (Rt - M) / (M * Rt) := by
+      field_simp
+    rw [hsplit]
+    exact div_pos (by linarith) (mul_pos hM hRt0)
+  have hCΔ : 0 < C * Δ := lt_of_lt_of_le hpos h1
+  have hΔ : 0 < Δ := pos_of_mul_pos_right hCΔ C.coe_nonneg
+  have hkey : 1 < C * Rt * Δ := by
+    have h2 : Rt * (M⁻¹ - Rt⁻¹) = Rt / M - 1 := by
+      field_simp
+    have h3 : (1 : ℝ) < Rt / M - 1 := by
+      have h4 : (2 : ℝ) < Rt / M := (lt_div_iff₀ hM).mpr (by linarith)
+      linarith
+    have h5 : Rt * (M⁻¹ - Rt⁻¹) ≤ Rt * (C * Δ) :=
+      mul_le_mul_of_nonneg_left h1 hRt0.le
+    nlinarith
+  nlinarith
+
+end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis
+
+theorem sublevel_avoidance_of_quadratic_deriv_bound
+    {f f' : ℝ → ℝ} {a t q : ℝ} {C : ℝ≥0}
+    (hq : 0 < q) (hat : a ≤ t) (hc : ContinuousOn f (Icc a t))
+    (hd : ∀ v ∈ Ioo a t, q < f v → HasDerivAt f (f' v) v)
+    (hb : ∀ v ∈ Ioo a t, q < f v → |f' v| ≤ C * f v ^ 2)
+    (hend : 2 * q < f t) (htime : C * f t * (t - a) ≤ 1 / 2) :
+    ∀ v ∈ Icc a t, q < f v := by
+  intro v hv
+  have hlip := lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc hq hc hd hb
+  have hrec := hlip.dist_le_mul v hv t ⟨hat, le_rfl⟩
+  rw [Real.dist_eq, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hv.2),
+    max_eq_right (by linarith : q ≤ f t)] at hrec
+  have hCt : 0 ≤ (C : ℝ) * f t := mul_nonneg C.coe_nonneg (by linarith)
+  have hle : (C : ℝ) * f t * (t - v) ≤ (C : ℝ) * f t * (t - a) := by
+    apply mul_le_mul_of_nonneg_left _ hCt
+    linarith [hv.1]
+  exact lt_of_two_mul_lt_of_abs_inv_max_sub_le hq hend hrec (by linarith [hle, htime])
+
+
 end DifferentialGeometry.Analysis

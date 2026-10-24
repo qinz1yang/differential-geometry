@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 set_option autoImplicit false
 
@@ -13,20 +16,9 @@ private theorem scalar_le_four_mul_of_reciprocal_bound_P6L
     {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hscalar : Rlast ≤ 2 * Q)
     (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * Δ)
-    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q := by
-  have hQ : 0 < Q := hq.trans_le hqQ
-  have hinv : (2 * Q)⁻¹ ≤ (max q Rlast)⁻¹ :=
-    inv_anti₀ (hq.trans_le (le_max_left _ _)) (max_le (by linarith) hscalar)
-  have hhalf : C * Δ ≤ (4 * Q)⁻¹ := by
-    rw [inv_eq_one_div]
-    apply (le_div_iff₀ (by positivity : 0 < 4 * Q)).mpr
-    nlinarith
-  have htwo : (2 * Q)⁻¹ = 2 * (4 * Q)⁻¹ := by field_simp; ring
-  have hlower : (4 * Q)⁻¹ ≤ (max q R)⁻¹ := by
-    rw [htwo] at hinv
-    linarith [(abs_le.mp hrec).1]
-  exact (le_max_right _ _).trans
-    ((inv_le_inv₀ (by positivity : 0 < 4 * Q) (hq.trans_le (le_max_left q R))).mp hlower)
+    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q :=
+  DifferentialGeometry.Analysis.Calculus.le_four_mul_of_inv_max_sub_le
+    hq hqQ hscalar hrec htime
 
 private theorem incoming_riemannNorm_le_of_scalar_le_P6L
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -111,7 +103,7 @@ private theorem exists_old_stage_at_time_P6L
   change k.val + 1 ≤ last.val
   exact hk
 
-theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_P6L
+theorem exists_survivor_footprint_flow_curvature_bound
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)

@@ -98,7 +98,7 @@ theorem exists_rankTwo_anchor_parameters {ρ R τ : ℝ}
   · intro x hx U₀ U₁ hU₀ hU₁ hUA₀ hUA₁
     let z := intrinsicGeodesic g hEnorm x U₁ 2
     have hxouter : x ∈ Metric.ball q (R + 3) :=
-      Metric.ball_subset_ball (by linarith) hx
+      _root_.Metric.ball_subset_ball (by linarith) hx
     have hRnu : R + 3 < ν⁻¹ := by linarith
     have hrad := (F.coordinateSplitting 1).supplied_anchor_radius_error
       (A 1) (hA 1) (by
@@ -126,7 +126,7 @@ theorem exists_rankTwo_anchor_parameters {ρ R τ : ℝ}
     have hsat' : |((F.toFun z).fst 1 - (F.toFun x).fst 1) / 2 - 1| ≤ e := by
       simpa only [KleinerLottApprox.coordinateSplitting_fst, hU₁, hxz, abs_sub_comm] using hsat.le
     have htrans := F.rankTwo_transverse_coordinate_bound he.le he1 hνe
-      (Metric.ball_subset_ball hRnu.le hxouter) (Metric.ball_subset_ball hRnu.le hz) hxz hsat'
+      (_root_.Metric.ball_subset_ball hRnu.le hxouter) (_root_.Metric.ball_subset_ball hRnu.le hz) hxz hsat'
     have htest := (hper 0).2.2.2.2 x hx z hz (by rw [hxz]; norm_num)
       U₀ U₁ hU₀ hU₁ hUA₀ hprefix
     have htest' : |g.inner x U₀ U₁ -

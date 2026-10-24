@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalizedTransferP6ST2
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +19,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
 
-theorem exists_hasMargins_of_neck_P6ST4 {eps C1 C2 alpha : ℝ}
+theorem exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
     ∃ W' : SpatialCanonicalWitness g eps (max C1 9) C2 x,
       W'.capTubeHasNeckChart alpha ∧ W'.HasMargins (1 / 20) ∧ W'.domain = W.domain := by
@@ -88,17 +90,17 @@ theorem exists_hasMargins_of_neck_P6ST4 {eps C1 C2 alpha : ℝ}
     rw [halt] at heq
     cases heq
 
-theorem fineMarginGood_of_neck_P6ST4 {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (W : SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
     ∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
-  obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_neck_P6ST4 (alpha := η) W hneck
-  have hM₃ := (hasMargins_mono_P6ST2 (hasMargins_monoEps_P6ST2 hM₁ hη hη') hm).enlarge_constants
+  obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_neck (alpha := η) W hneck
+  have hM₃ := (hasMargins_mono (hasMargins_monoEps hM₁ hη hη') hm).enlarge_constants
     hC1 hC2
   exact ⟨(W₁.monoEps hη hη').enlargeConstants hC1 hC2,
     (hW₁.mono_eps hη hη' hη hη').enlarge_constants hC1 hC2, hM₃⟩
 
-theorem fineGood_implies_fineMarginGood_P6ST4 {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (hgood : ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η) :
     (∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m) ∨
@@ -106,19 +108,19 @@ theorem fineGood_implies_fineMarginGood_P6ST4 {η η' C1 C2 C1' C2' m : ℝ} (h�
         ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   obtain ⟨W, hW⟩ := hgood
   cases hA : W.alternative with
-  | neck data => exact Or.inl (fineMarginGood_of_neck_P6ST4 hη hη' hC1 hC2 hm W ⟨data, hA⟩)
+  | neck data => exact Or.inl (fineMarginGood_of_neck hη hη' hC1 hC2 hm W ⟨data, hA⟩)
   | cap data deep => exact Or.inr ⟨W, hW, Or.inl ⟨data, deep, hA⟩⟩
   | positive whole data sec => exact Or.inr ⟨W, hW, Or.inr whole⟩
   | round whole data => exact Or.inr ⟨W, hW, Or.inr whole⟩
 
-theorem neck_free_of_not_fineMarginGood_P6ST4 {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem neck_free_of_not_fineMarginGood {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (hbad : ¬ ∃ W' : SpatialCanonicalWitness g η' C1' C2' x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m)
     (W : SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = .neck n :=
-  fun hneck => hbad (fineMarginGood_of_neck_P6ST4 hη hη' hC1 hC2 hm W hneck)
+  fun hneck => hbad (fineMarginGood_of_neck hη hη' hC1 hC2 hm W hneck)
 
-theorem cap_or_whole_of_not_neck_P6ST4 {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
+theorem cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
     (h : ¬ ∃ n, W.alternative = .neck n) :
     (∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x := by
   cases hA : W.alternative with
@@ -141,7 +143,7 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1' C2 m : ℝ} {k : ℕ}
 
-theorem frequently_neck_free_P6ST4 (D : E.BufferedFootprintData_P6ST2 p q ηout C1' C2 m k)
+theorem frequently_neck_free (D : E.BufferedFootprintData p q ηout C1' C2 m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2)) {η C1 : ℝ} (hη : η ≤ ηfine)
     (hC1 : max C1 9 ≤ C1') (hm : m ≤ 1 / 20) {C1out C2out : ℝ} (h1 : 2 * C1' ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
@@ -152,8 +154,8 @@ theorem frequently_neck_free_P6ST4 (D : E.BufferedFootprintData_P6ST2 p q ηout 
   have hfine : ηfine < 1 / 11 := by
     have := (hle.trans (neckModelTolerance_le _))
     linarith [D.ηout_lt]
-  exact (frequently_not_fineMargin_P6ST2 D hle h1 h2 hnot).mono fun n hn W =>
-    neck_free_of_not_fineMarginGood_P6ST4 hη hfine hC1 le_rfl hm hn W
+  exact (frequently_not_fineMargin D hle h1 h2 hnot).mono fun n hn W =>
+    neck_free_of_not_fineMarginGood hη hfine hC1 le_rfl hm hn W
 
 end MetricCutCapEvent
 

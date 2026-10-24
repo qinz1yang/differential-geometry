@@ -19,7 +19,7 @@ import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 
 set_option autoImplicit false
@@ -375,7 +375,6 @@ theorem hamiltonShiftedBlockPSD_of_origin
   exact hamiltonShiftedBlockQuadratic_nonneg_of_origin clock K P M Ric U W
     (hPSD U W) (hRic W)
 
-
 theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
     (t : Real)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -462,7 +461,7 @@ theorem hamilton_trace_from_shifted_quadratic_nonneg
   · exact hRLast
   · exact hRPair
 
-theorem hamilton_trace_from_shifted_PSD
+theorem hamilton_trace_from_shifted
     {ι : Type*} [Fintype ι]
     (t : Real)
     (R : ι -> ι -> ι -> ι -> Real)

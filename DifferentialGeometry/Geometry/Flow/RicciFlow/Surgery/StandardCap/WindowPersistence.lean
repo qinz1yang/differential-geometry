@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSurvivalStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 noncomputable section
@@ -458,7 +459,7 @@ private theorem incoming_raw_control_of_same_final_prefix
     exact hlo
   obtain ⟨Ξ,hΞ,hΞs,hmark,hprojection,hbirth,gflow,hslabs,hlast,S,hS,hSzero,
     hmetric,hgram,hoverlap,hRm⟩ :=
-    exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_of_final_scalar_bound_at_time
+    exists_normalized_backwardSurvivorIncoming_embedding_solution_curvature_bound_of_scalar_bound_at_time
       G L hinit Υ hΥs hA hq hrA haq hτ (fun y => hfinal (Υ y).val) hscalar htime
       J hbirth₀ g₀ hzero records hfixed hlower G₀ L₀ hsource₀ hterminal₀ Ξ₀ hΞ₀ (fun _ => rfl)
       gflow₀ hslabs₀ hlast₀ S₀ (fun t _ => hmetric₀ t) (fun t ht y => (hcurv₀ t ht y).1)

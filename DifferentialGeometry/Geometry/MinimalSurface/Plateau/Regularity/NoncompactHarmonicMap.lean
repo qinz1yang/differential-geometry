@@ -103,9 +103,9 @@ theorem exists_smooth_canonical_chart_of_continuous_component_limit
   let R₁ := min r₀ (R / 2)
   have hR₁ : 0 < R₁ := lt_min hr₀ (half_pos hR)
   have hR₁R : R₁ < R := (min_le_right _ _).trans_lt (half_lt_self hR)
-  have hsub : ball (0 : D) R₁ ⊆ ball 0 R := ball_subset_ball hR₁R.le
+  have hsub : ball (0 : D) R₁ ⊆ ball 0 R := _root_.Metric.ball_subset_ball hR₁R.le
   have hsource (x) (hx : x ∈ ball (0 : D) R₁) : (V (e (b + x)) : M) ∈ c.source :=
-    hr₀map (closedBall_subset_closedBall (min_le_left _ _) (ball_subset_closedBall hx))
+    hr₀map (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) (ball_subset_closedBall hx))
   have htarget (x) (hx : x ∈ ball (0 : D) R₁) : (V (e (b + x)) : M) ∈ Φ.target := by
     change (V (e (b + x)) : M) ∈
       c.symm.toOpenPartialHomeomorph.symm.symm.target ∩
@@ -121,7 +121,7 @@ theorem exists_smooth_canonical_chart_of_continuous_component_limit
   obtain ⟨r, hr, hrR₁, hzsm, hdiv⟩ := exists_smooth_centered_chart_of_local_minimality g p y₀ Φ hΦeq
     hR₁ ha hKsource hz₁ hzc hz0 (hzrange.mono_left hsub) hwmap
     (fun s hs hsR q hq hqz hqK => hminz s hs (hsR.trans hR₁R) q hq hqz hqK)
-  have hrr : ball (0 : D) r ⊆ ball 0 R₁ := ball_subset_ball hrR₁.le
+  have hrr : ball (0 : D) r ⊆ ball 0 R₁ := _root_.Metric.ball_subset_ball hrR₁.le
   let hzr (i : Fin (Module.finrank ℝ E)) := (hz₁ i).restrict isOpen_ball hrr
   let : IsFiniteMeasure (volume.restrict (ball (0 : D) r)) :=
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne

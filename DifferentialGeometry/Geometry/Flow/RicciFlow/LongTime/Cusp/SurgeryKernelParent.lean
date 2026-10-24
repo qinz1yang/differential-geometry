@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.VanKampen.SurgeryKernelCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem injective_comp_CPD2 {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem injective_comp {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X)
     (hf : Function.Injective (FundamentalGroup.map f x))
     (hg : Function.Injective (FundamentalGroup.map g (f x))) :
@@ -27,13 +28,13 @@ section Parent
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-def coreComponentToParent_CPD2 (c : ConnectedComponents E.trace.tubes.core) :
+def coreComponentToParent (c : ConnectedComponents E.trace.tubes.core) :
     C(ComponentCarrier c, P.Carrier) :=
   ⟨fun y => (y.1 : P.Carrier), continuous_subtype_val.comp continuous_subtype_val⟩
 
-theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
+theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
     Function.Injective (FundamentalGroup.map
-      (coreComponentToParent_CPD2 E (ConnectedComponents.mk z))
+      (coreComponentToParent E (ConnectedComponents.mk z))
       (⟨z, rfl⟩ : ComponentCarrier (ConnectedComponents.mk z))) := by
   classical
   let T := E.trace.tubes
@@ -54,7 +55,7 @@ theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
   have hzA : z.1 ∈ (⋃ a, Set.range (fun y : Sphere 2 =>
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ := by
     rw [he]; exact T.core_subset_puncturedCore z.2
-  have hK := injective_component_compl_collars_CPD2 cc hdisj z.1 hzA
+  have hK := injective_component_compl_collars cc hdisj z.1 hzA
   set A : Set P.Carrier := (⋃ a, Set.range (fun y : Sphere 2 =>
       T.tube a (y, (⟨0, by norm_num⟩ : Icc (-2 : ℝ) 2))))ᶜ with hAdef
   set K : Set P.Carrier := connectedComponentIn A z.1 with hKdef
@@ -103,14 +104,14 @@ theorem injective_coreComponent_parent_CPD2 (z : E.trace.tubes.core) :
   have h1 : Function.Injective (FundamentalGroup.map ι ⟨z, rfl⟩) :=
     injective_fundamentalGroup_map_of_leftInverse ι r hri _
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, rfl⟩)) := hK
-  exact injective_comp_CPD2 ι (subsetToAmbient K) _ h1 h2
+  exact injective_comp ι (subsetToAmbient K) _ h1 h2
 
-theorem injective_coreComponentToParent_CPD2 (c : ConnectedComponents E.trace.tubes.core)
+theorem injective_coreComponentToParent (c : ConnectedComponents E.trace.tubes.core)
     (y : ComponentCarrier c) :
-    Function.Injective (FundamentalGroup.map (coreComponentToParent_CPD2 E c) y) := by
+    Function.Injective (FundamentalGroup.map (coreComponentToParent E c) y) := by
   obtain ⟨z, hz⟩ := y
   subst hz
-  exact injective_coreComponent_parent_CPD2 E z
+  exact injective_coreComponent_parent E z
 
 end Parent
 

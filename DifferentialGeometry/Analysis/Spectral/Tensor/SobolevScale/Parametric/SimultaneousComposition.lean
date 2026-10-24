@@ -44,9 +44,9 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
   have hR : 0 < R := lt_min hr hs
   let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
   let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
   let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) s :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
   · apply LipschitzWith.of_dist_le_mul
     intro p q
@@ -56,7 +56,7 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
     exact hB.dist_le_mul (p.1, inclB p.2) (q.1, inclB q.2)
   · intro t ht u hu
     exact hRange t ⟨(neg_le_neg (min_le_left r s)).trans ht.1, ht.2.trans (min_le_left r s)⟩ u
-      ((Metric.closedBall_subset_closedBall (min_le_left r s)) hu)
+      ((_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) hu)
   · intro t ht u x
     exact hαeval t
       ⟨(neg_le_neg (min_le_left r s)).trans ht.1, ht.2.trans (min_le_left r s)⟩
@@ -99,9 +99,9 @@ theorem exists_scalar_vectorH1_time_composition_on_closedBall
   have hR : 0 < R := lt_min hr hs
   let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
   let inclα : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) u.2⟩
   let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) s :=
-    fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
+    fun u => ⟨u.1, (_root_.Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
   · apply LipschitzWith.of_dist_le_mul
     intro p q
@@ -111,7 +111,7 @@ theorem exists_scalar_vectorH1_time_composition_on_closedBall
     exact hB.dist_le_mul (p.1, inclB p.2) (q.1, inclB q.2)
   · intro t ht u hu
     exact hRange t ⟨ht.1, ht.2.trans (min_le_left r s)⟩ u
-      ((Metric.closedBall_subset_closedBall (min_le_left r s)) hu)
+      ((_root_.Metric.closedBall_subset_closedBall (min_le_left r s)) hu)
   · intro t ht u x
     exact hαeval t ⟨ht.1, ht.2.trans (min_le_left r s)⟩ (inclα u) x
   · intro t ht u x j

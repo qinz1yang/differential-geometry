@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-theorem SmoothDiskExtension.hasDerivAt_area_two_parameter_DV
+theorem SmoothDiskExtension.hasDerivAt_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -51,7 +51,7 @@ theorem SmoothDiskExtension.hasDerivAt_area_two_parameter_DV
   rw [hzero, zero_sub] at h2
   exact ⟨h1, h2, h3⟩
 
-theorem eventually_right_lt_of_hasDerivAt_lt_DV {f : ℝ → ℝ} {d b t₀ : ℝ}
+theorem eventually_right_lt_of_hasDerivAt_lt {f : ℝ → ℝ} {d b t₀ : ℝ}
     (hf : HasDerivAt f d t₀) (hdb : d < b) :
     ∀ᶠ s in 𝓝[>] t₀, f s < f t₀ + b * (s - t₀) := by
   have hlo := (hasDerivAt_iff_isLittleO.mp hf).def (show 0 < (b - d) / 2 by linarith)
@@ -61,7 +61,7 @@ theorem eventually_right_lt_of_hasDerivAt_lt_DV {f : ℝ → ℝ} {d b t₀ : �
   have := (abs_le.mp hs).2
   nlinarith [sub_pos.mpr hts']
 
-theorem SmoothDiskExtension.area_two_parameter_right_upper_DV
+theorem SmoothDiskExtension.area_two_parameter_right_upper
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
     {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
@@ -82,7 +82,7 @@ theorem SmoothDiskExtension.area_two_parameter_right_upper_DV
         ((⟨Φ s, (Φ s).contMDiff.continuous⟩ : C(M, M)).comp u) <
       riemannianDiskArea (G t₀) ((⟨Φ t₀, (Φ t₀).contMDiff.continuous⟩ : C(M, M)).comp u) +
         b * (s - t₀) :=
-  eventually_right_lt_of_hasDerivAt_lt_DV
-    (hu.hasDerivAt_area_two_parameter_DV hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2 hb
+  eventually_right_lt_of_hasDerivAt_lt
+    (hu.hasDerivAt_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2 hb
 
 end DifferentialGeometry.Geometry

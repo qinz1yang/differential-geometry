@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 0 < a) (hab : a ≤ b)
+theorem gronwall_variation_open {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hc : ContinuousOn gv (Icc a b))
     (hflow : ∀ ρ ∈ Ioo a b, HasDerivAt gv (-2 * rv ρ) ρ)
     (hdef : ∀ ρ ∈ Ioo a b, |2 * ρ * rv ρ + gv ρ| ≤ η * gv ρ) :
@@ -51,8 +51,7 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
   have hrc : ∀ e : ℝ, ContinuousOn (fun x : ℝ => x ^ e) (Icc a b) := fun e x hx =>
     (Real.continuousAt_rpow_const x e (Or.inl (hpos x hx).ne')).continuousWithinAt
   constructor
-  ·
-    have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ η)
+  · have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ η)
         ((-2 * rv s * s - gv s) / s ^ 2 * s ^ η + φ s * (η * s ^ (η - 1))) s := fun s hs =>
       (hφ s hs).mul (Real.hasDerivAt_rpow_const (Or.inl (hpos s ⟨hs.1.le, hs.2.le⟩).ne'))
     have hmono : MonotoneOn (fun x => φ x * x ^ η) (Icc a b) := by
@@ -77,8 +76,7 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
     simp only [hφdef] at key
     rw [Real.div_rpow hbpos.le ha.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
     linarith [key]
-  ·
-    have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ (-η))
+  · have hψ : ∀ s ∈ Ioo a b, HasDerivAt (fun x => φ x * x ^ (-η))
         ((-2 * rv s * s - gv s) / s ^ 2 * s ^ (-η) + φ s * (-η * s ^ (-η - 1))) s := fun s hs =>
       (hφ s hs).mul (Real.hasDerivAt_rpow_const (Or.inl (hpos s ⟨hs.1.le, hs.2.le⟩).ne'))
     have hanti : AntitoneOn (fun x => φ x * x ^ (-η)) (Icc a b) := by
@@ -105,7 +103,7 @@ theorem gronwall_variation_open_S104 {gv rv : ℝ → ℝ} {a b η : ℝ} (ha : 
     rw [Real.div_rpow hbpos.le ha.le, div_mul_eq_mul_div, le_div_iff₀ hp2]
     linarith [key]
 
-theorem stage_inner_hasDerivAt_S104 (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+theorem stage_inner_hasDerivAt (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) {ρ : ℝ}
     (hρ : ρ ∈ interior (K.stageDomain j)) :
     HasDerivAt (fun r => (K.stageMetric j r).inner z V V)

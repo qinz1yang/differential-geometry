@@ -16,13 +16,13 @@ section Sets
 
 variable {M : Type u}
 
-def collisionSet_F4D (F : ℂ → M) : Set ℂ :=
+def collisionSet (F : ℂ → M) : Set ℂ :=
   {z | z ∈ Metric.closedBall (0 : ℂ) 1 ∧
     ∃ w ∈ Metric.closedBall (0 : ℂ) 1, w ≠ z ∧ F w = F z}
 
 theorem mem_collisionSet_F4D_symm {F : ℂ → M} {z w : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 1)
     (hw : w ∈ Metric.closedBall (0 : ℂ) 1) (hwz : w ≠ z) (hF : F w = F z) :
-    w ∈ collisionSet_F4D F :=
+    w ∈ collisionSet F :=
   ⟨hw, z, hz, hwz.symm, hF.symm⟩
 
 end Sets
@@ -32,13 +32,13 @@ section Tangency
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-def tangencySet_F4D (F : ℂ → M) : Set ℂ :=
+def tangencySet (F : ℂ → M) : Set ℂ :=
   {z | z ∈ Metric.ball (0 : ℂ) 1 ∧ ∃ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w ∧ F z = F w ∧
     ¬ Function.Surjective
       ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z).coprod
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w)))}
 
-def IsCollisionNodalAt_F4D (F : ℂ → M) (z w : ℂ) (ρ : ℝ) : Prop :=
+def IsCollisionNodalAt (F : ℂ → M) (z w : ℂ) (ρ : ℝ) : Prop :=
   ∃ (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
     Metric.ball z ρ ⊆ Metric.ball 0 1 ∧ Metric.ball w ρ ⊆ Metric.ball 0 1 ∧
@@ -54,37 +54,37 @@ def IsCollisionNodalAt_F4D (F : ℂ → M) (z w : ℂ) (ρ : ℝ) : Prop :=
         ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (Γ m r)).coprod
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w')))
 
-theorem isCollisionNodal_FIX2_iff_F4D {F : ℂ → M} {z w : ℂ} :
-    IsCollisionNodal_FIX2 (E := E) F z w ↔ ∃ ρ, IsCollisionNodalAt_F4D (E := E) F z w ρ :=
+theorem isCollisionNodal_iff_exists_radius {F : ℂ → M} {z w : ℂ} :
+    IsCollisionNodal_FIX2 (E := E) F z w ↔ ∃ ρ, IsCollisionNodalAt (E := E) F z w ρ :=
   Iff.rfl
 
 variable {F : ℂ → M} {z w : ℂ} {ρ : ℝ}
 
-theorem IsCollisionNodalAt_F4D.pos (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) : 0 < ρ := by
+theorem IsCollisionNodalAt.pos (h : IsCollisionNodalAt (E := E) F z w ρ) : 0 < ρ := by
   obtain ⟨_, _, _, hρ, _⟩ := h
   exact hρ
 
-theorem IsCollisionNodalAt_F4D.ball_left_subset (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) :
+theorem IsCollisionNodalAt.ball_left_subset (h : IsCollisionNodalAt (E := E) F z w ρ) :
     Metric.ball z ρ ⊆ Metric.ball 0 1 := by
   obtain ⟨_, _, _, _, _, _, hz, _⟩ := h
   exact hz
 
-theorem IsCollisionNodalAt_F4D.ball_right_subset (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) :
+theorem IsCollisionNodalAt.ball_right_subset (h : IsCollisionNodalAt (E := E) F z w ρ) :
     Metric.ball w ρ ⊆ Metric.ball 0 1 := by
   obtain ⟨_, _, _, _, _, _, _, hw, _⟩ := h
   exact hw
 
-theorem IsCollisionNodalAt_F4D.disjoint (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) :
+theorem IsCollisionNodalAt.disjoint (h : IsCollisionNodalAt (E := E) F z w ρ) :
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) := by
   obtain ⟨_, _, _, _, _, hd, _⟩ := h
   exact hd
 
-theorem IsCollisionNodalAt_F4D.injOn_left (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) :
+theorem IsCollisionNodalAt.injOn_left (h : IsCollisionNodalAt (E := E) F z w ρ) :
     InjOn F (Metric.ball z ρ) := by
   obtain ⟨_, _, _, _, _, _, _, _, hinj, _⟩ := h
   exact hinj
 
-theorem IsCollisionNodalAt_F4D.injOn_right (h : IsCollisionNodalAt_F4D (E := E) F z w ρ) :
+theorem IsCollisionNodalAt.injOn_right (h : IsCollisionNodalAt (E := E) F z w ρ) :
     InjOn F (Metric.ball w ρ) := by
   obtain ⟨_, _, _, _, _, _, _, _, _, hinj, _⟩ := h
   exact hinj
@@ -93,7 +93,7 @@ end Tangency
 
 section ArcGraph
 
-structure IsAnalyticArcGraph_F4D (K V : Set ℂ) {ι : Type*} (γ : ι → ℝ → ℂ) : Prop where
+structure IsAnalyticArcGraph (K V : Set ℂ) {ι : Type*} (γ : ι → ℝ → ℂ) : Prop where
   V_finite : V.Finite
   edges_finite : Finite ι
   eq_union : K = V ∪ ⋃ e, γ e '' Icc 0 1
@@ -105,15 +105,15 @@ structure IsAnalyticArcGraph_F4D (K V : Set ℂ) {ι : Type*} (γ : ι → ℝ �
   interior_disjoint : ∀ e e', e ≠ e' → Disjoint (γ e '' Ioo 0 1) (γ e' '' Icc 0 1)
   interior_avoid : ∀ e, Disjoint (γ e '' Ioo 0 1) V
 
-theorem IsAnalyticArcGraph_F4D.isCompact {K V : Set ℂ} {ι : Type*} {γ : ι → ℝ → ℂ}
-    (hG : IsAnalyticArcGraph_F4D K V γ) : IsCompact K := by
+theorem IsAnalyticArcGraph.isCompact {K V : Set ℂ} {ι : Type*} {γ : ι → ℝ → ℂ}
+    (hG : IsAnalyticArcGraph K V γ) : IsCompact K := by
   have := hG.edges_finite
   rw [hG.eq_union]
   exact hG.V_finite.isCompact.union
     (isCompact_iUnion fun e => isCompact_Icc.image_of_continuousOn (hG.smooth e).continuousOn)
 
-theorem segment_isAnalyticArcGraph_F4D :
-    IsAnalyticArcGraph_F4D ({0, 1} ∪ ⋃ _e : Unit, (fun t : ℝ => (t : ℂ)) '' Icc 0 1) {0, 1}
+theorem segment_isAnalyticArcGraph :
+    IsAnalyticArcGraph ({0, 1} ∪ ⋃ _e : Unit, (fun t : ℝ => (t : ℂ)) '' Icc 0 1) {0, 1}
       (fun (_ : Unit) (t : ℝ) => (t : ℂ)) where
   V_finite := (Set.finite_singleton 1).insert 0
   edges_finite := inferInstance
@@ -139,7 +139,7 @@ end ArcGraph
 
 section Triangulation
 
-structure IsAdaptedTriangulation_F4D (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ)
+structure IsAdaptedTriangulation (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ)
     (K V : Set ℂ) : Prop where
   faces_finite : T.faces.Finite
   dim_le : ∀ s ∈ T.faces, s.card ≤ 3
@@ -154,9 +154,9 @@ structure IsAdaptedTriangulation_F4D (T : _root_.Geometry.SimplicialComplex ℝ 
   subcomplex : ∃ S ⊆ T.faces, α '' (⋃ s ∈ S, convexHull ℝ (s : Set ℂ)) = K
   vertices : V ⊆ α '' T.vertices
 
-theorem IsAdaptedTriangulation_F4D.mono {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
-    {α : ℂ → ℂ} {K V V' : Set ℂ} (hT : IsAdaptedTriangulation_F4D T α K V) (hV : V' ⊆ V) :
-    IsAdaptedTriangulation_F4D T α K V' :=
+theorem IsAdaptedTriangulation.mono {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
+    {α : ℂ → ℂ} {K V V' : Set ℂ} (hT : IsAdaptedTriangulation T α K V) (hV : V' ⊆ V) :
+    IsAdaptedTriangulation T α K V' :=
   { hT with vertices := hV.trans hT.vertices }
 
 end Triangulation
@@ -166,7 +166,7 @@ section Output
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-structure IsThickeningOutput_F4D (f : C(closedDisk, M)) (F : ℂ → M)
+structure IsThickeningOutput (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) (N : ℕ)
     (A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
     (φ : ℂ → EuclideanSpace ℝ (Fin N)) (h : EuclideanSpace ℝ (Fin N) → M) : Prop where
@@ -178,10 +178,10 @@ structure IsThickeningOutput_F4D (f : C(closedDisk, M)) (F : ℂ → M)
   factor : ∀ z ∈ T.space, h (simplicialMap T φ z) = diskExtension f (α z)
   bdry_frontier : ∀ θ, f (diskBoundary θ) ∈ frontier (h '' A.space)
   int_interior : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → f z ∈ interior (h '' A.space)
-  local_product : HasLocalProductCollapse_R10 (E := E) f F T α (h '' A.space)
-  ambient_collar : HasAmbientCollar_R10 (h '' A.space)
+  local_product : HasLocalProductCollapse (E := E) f F T α (h '' A.space)
+  ambient_collar : HasAmbientCollar (h '' A.space)
 
-structure F4Output_F4D (f : C(closedDisk, M)) (F : ℂ → M)
+structure F4Output (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) (N : ℕ)
     (A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
     (φ : ℂ → EuclideanSpace ℝ (Fin N)) (h : EuclideanSpace ℝ (Fin N) → M) : Prop where
@@ -190,14 +190,14 @@ structure F4Output_F4D (f : C(closedDisk, M)) (F : ℂ → M)
   collar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
     IsCollisionNodal_FIX2 (E := E) F z w
-  tri : IsAdaptedTriangulation_F4D T α (collisionSet_F4D F) (tangencySet_F4D (E := E) F)
-  thick : IsThickeningOutput_F4D (E := E) f F T α N A φ h
+  tri : IsAdaptedTriangulation T α (collisionSet F) (tangencySet (E := E) F)
+  thick : IsThickeningOutput (E := E) f F T α N A φ h
 
 variable {f : C(closedDisk, M)} {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
   {α : ℂ → ℂ} {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
   {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
 
-theorem F4Output_F4D.prepared (hout : F4Output_F4D (E := E) f F T α N A φ h) :
+theorem F4Output.prepared (hout : F4Output (E := E) f F T α N A φ h) :
     IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h where
   faces_finite := hout.tri.faces_finite
   dim_le := hout.tri.dim_le
@@ -226,9 +226,9 @@ theorem F4Output_F4D.prepared (hout : F4Output_F4D (E := E) f F T α N A φ h) :
   local_product := hout.thick.local_product
   ambient_collar := hout.thick.ambient_collar
 
-theorem IsPreparedSheetComplex_FIX2.f4Output_F4D
+theorem IsPreparedSheetComplex_FIX2.f4Output
     (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
-    F4Output_F4D (E := E) f F T α N A φ h where
+    F4Output (E := E) f F T α N A φ h where
   ext := hprep.ext
   rank := hprep.rank
   collar := hprep.collar
@@ -259,36 +259,36 @@ theorem IsPreparedSheetComplex_FIX2.f4Output_F4D
       local_product := hprep.local_product
       ambient_collar := hprep.ambient_collar }
 
-theorem f4Output_iff_prepared_F4D :
-    F4Output_F4D (E := E) f F T α N A φ h ↔
+theorem f4Output_iff_prepared :
+    F4Output (E := E) f F T α N A φ h ↔
       IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h :=
-  ⟨F4Output_F4D.prepared, IsPreparedSheetComplex_FIX2.f4Output_F4D⟩
+  ⟨F4Output.prepared, IsPreparedSheetComplex_FIX2.f4Output⟩
 
-theorem prepared_of_lane_outputs_F4D (hext : SmoothDiskExtension (E := E) f F)
+theorem prepared_of_lane_outputs (hext : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z))
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w)
     (hnodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
       IsCollisionNodal_FIX2 (E := E) F z w)
-    (htri : IsAdaptedTriangulation_F4D T α (collisionSet_F4D F) (tangencySet_F4D (E := E) F))
-    (hthick : IsThickeningOutput_F4D (E := E) f F T α N A φ h) :
+    (htri : IsAdaptedTriangulation T α (collisionSet F) (tangencySet (E := E) F))
+    (hthick : IsThickeningOutput (E := E) f F T α N A φ h) :
     IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h :=
-  F4Output_F4D.prepared ⟨hext, hrank, hcollar, hnodal, htri, hthick⟩
+  F4Output.prepared ⟨hext, hrank, hcollar, hnodal, htri, hthick⟩
 
 end Output
 
-theorem flatDisk_f4Output_F4D :
-    F4Output_F4D (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX radialGrid_FIX 3
-      bipyramid_FIX (⇑flatAffine_FIX) bipyramidRealization_FIX :=
-  flatDisk_prepared_FIX2.f4Output_F4D
+theorem flatDisk_f4Output :
+    F4Output (E := Euclidean3) flatDisk (⇑flatCLM) triComplex radialGrid 3
+      bipyramid (⇑flatAffine) bipyramidRealization :=
+  flatDisk_prepared_FIX2.f4Output
 
-theorem flatDisk_adaptedTriangulation_F4D :
-    IsAdaptedTriangulation_F4D triComplex_FIX radialGrid_FIX
-      (collisionSet_F4D (⇑flatCLM_FIX)) (tangencySet_F4D (E := E3_FIX) (⇑flatCLM_FIX)) :=
-  flatDisk_f4Output_F4D.tri
+theorem flatDisk_adaptedTriangulation :
+    IsAdaptedTriangulation triComplex radialGrid
+      (collisionSet (⇑flatCLM)) (tangencySet (E := Euclidean3) (⇑flatCLM)) :=
+  flatDisk_f4Output.tri
 
-theorem flatDisk_thickeningOutput_F4D :
-    IsThickeningOutput_F4D (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX
-      radialGrid_FIX 3 bipyramid_FIX (⇑flatAffine_FIX) bipyramidRealization_FIX :=
-  flatDisk_f4Output_F4D.thick
+theorem flatDisk_thickeningOutput :
+    IsThickeningOutput (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
+      radialGrid 3 bipyramid (⇑flatAffine) bipyramidRealization :=
+  flatDisk_f4Output.thick
 
 end DifferentialGeometry.Geometry

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CapWindowDtP6HN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.DerivativeThreshold
+import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
 
 set_option autoImplicit false
 
@@ -19,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem stageDerivative_at_of_incoming_P6HN (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem stageDerivative_at_of_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG) {Ct : ℝ}
     (h : |derivWithin (fun s => (K.toHistory.event j).incoming.flow.scalar s zG) (Iic v) v| ≤
@@ -35,7 +38,7 @@ theorem stageDerivative_at_of_incoming_P6HN (K : RetainedCoreHistory.{u}) (j : F
   simp only [hfun]
   exact h
 
-theorem hnotK_of_capWindowWitness_theta_P6HN :
+theorem hnotK_of_capWindowWitness_theta :
     ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ (C : ℝ≥0) {θ : ℕ → ℝ}, (∀ n, θ n < 1) →
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n) ∧ (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧
@@ -85,7 +88,7 @@ theorem hnotK_of_capWindowWitness_theta_P6HN :
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ctime₀, hC₀, hall⟩ := capWindow_trace_localDt_P6HN.{u}
+  obtain ⟨Ctime₀, hC₀, hall⟩ := capWindow_trace_localDt.{u}
   refine ⟨Ctime₀, hC₀, fun C θ hθ => ?_⟩
   choose Cb hCb hD using fun n : ℕ => hall C (θ n) (hθ n)
   choose Rn m₀ hRn ζ δ₀ hζ hδ h4 using fun n : ℕ => hD n ((n : ℝ) + 1) (by positivity)
@@ -115,20 +118,19 @@ theorem hnotK_of_capWindowWitness_theta_P6HN :
         ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n : ℝ) (yG n) ^ 2 := by
     rw [hσ n]
     exact hDt.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _))
-  exact (K n).stageDerivative_at_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hDt'
+  exact (K n).stageDerivative_at_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n) hDt'
 
 end RetainedCoreHistory
 
-theorem inv_sq_neckRadius_le_P6HN {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
+theorem inv_sq_neckRadius_le {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     {v t : ℝ} (hv : 0 ≤ v) (hvt : v ≤ t) :
     (q.neckRadius v ^ 2)⁻¹ ≤ (q.neckRadius t ^ 2)⁻¹ := by
-  have ht : 0 < q.neckRadius t := q.neckRadius_pos t (hv.trans hvt)
-  have h := hanti (mem_Ici.mpr hv) (mem_Ici.mpr (hv.trans hvt)) hvt
-  exact inv_anti₀ (pow_pos ht 2) (pow_le_pow_left₀ ht.le h 2)
+  exact DifferentialGeometry.Analysis.Calculus.antitoneOn_inv_sq hanti
+    (fun x hx => q.neckRadius_pos x hx) (mem_Ici.mpr hv) (mem_Ici.mpr (hv.trans hvt)) hvt
 
-theorem prefixDt_of_timeDerivativeSupply_P6HN {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem prefixDt_of_timeDerivativeSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
-    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius C)
+    (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     {t : ℝ} (hjt : (F.tower.history n).time j.castSucc < t)
     (htj : t ≤ (F.tower.history n).time j.succ) :
@@ -142,21 +144,24 @@ theorem prefixDt_of_timeDerivativeSupply_P6HN {P : OrientedThreeStage.{u}} {g : 
       ((F.tower.history n).toHistory.time_nonneg j'.castSucc).trans hv.1.le
     have hvt : v ≤ t :=
       (hv.2.le.trans ((F.tower.history n).time_strictMono.monotone hle)).trans hjt.le
-    exact hTD.1 n j' y v hv ((inv_sq_neckRadius_le_P6HN hanti hv0 hvt).trans_lt hR)
+    exact DifferentialGeometry.Analysis.derivative_bound_of_antitone_threshold hanti
+      (q.neckRadius_pos t (hv0.trans hvt)) (fun h => hTD.1 n j' y v hv h) hv0 hvt hR
   · intro y v hv hR
     have hv0 : 0 ≤ v :=
       ((F.tower.history n).toHistory.time_nonneg j.castSucc).trans hv.1.le
-    exact hTD.1 n j y v ⟨hv.1, hv.2.trans_le htj⟩
-      ((inv_sq_neckRadius_le_P6HN hanti hv0 hv.2.le).trans_lt hR)
+    have hvt : v ≤ t := hv.2.le
+    exact DifferentialGeometry.Analysis.derivative_bound_of_antitone_threshold hanti
+      (q.neckRadius_pos t (hv0.trans hvt))
+      (fun h => hTD.1 n j y v ⟨hv.1, hv.2.trans_le htj⟩ h) hv0 hvt hR
 
-theorem hnotK_of_ceilcap_P6HN :
+theorem hnotK_of_ceilcap :
     ∃ Ctime₀ : ℝ≥0, 0 < Ctime₀ ∧ ∀ (C : ℝ≥0) {θ₀ : ℝ}, θ₀ < 1 →
     ∃ (Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n : ℕ, ((n : ℝ) + 1) + 1 < Rn n) ∧ (∀ n, 0 < ζ n) ∧ (∀ n, 0 < δ₀ n) ∧
     ∀ {ε C1' C2' : ℝ} {Ctime' : ℝ≥0}, Ctime₀ ≤ Ctime' →
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {q : CutoffParameters},
-      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply_C11E F q.neckRadius C →
+      DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius C →
       AntitoneOn q.neckRadius (Ici 0) →
     ∀ {j : ∀ n, Fin (F.tower.history n).eventCount} {t : ℕ → ℝ},
       (∀ n, (F.tower.history n).time (j n).castSucc < t n) →
@@ -207,7 +212,7 @@ theorem hnotK_of_ceilcap_P6HN :
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (F.tower.history n).time i.succ ≤
             θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨Ctime₀, hC₀, hall⟩ := RetainedCoreHistory.capWindow_trace_localDt_P6HN.{u}
+  obtain ⟨Ctime₀, hC₀, hall⟩ := RetainedCoreHistory.capWindow_trace_localDt.{u}
   refine ⟨Ctime₀, hC₀, fun C θ₀ hθ₀ => ?_⟩
   obtain ⟨Cb, hCb, hD⟩ := hall C θ₀ hθ₀
   choose Rn m₀ hRn ζ δ₀ hζ hδ h4 using fun n : ℕ => hD ((n : ℝ) + 1) (by positivity)
@@ -239,7 +244,7 @@ theorem hnotK_of_ceilcap_P6HN :
   have hbA : 1 ≤ a₀ * S := by
     have hρ00 : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
     have hinv : (q.neckRadius 0 ^ 2)⁻¹ ≤ (q.neckRadius (t n) ^ 2)⁻¹ :=
-      inv_sq_neckRadius_le_P6HN hanti le_rfl ht0
+      inv_sq_neckRadius_le hanti le_rfl ht0
     have h2 : q.neckRadius 0 ^ 2 / a₀ * (q.neckRadius 0 ^ 2)⁻¹ ≤
         ((n : ℝ) + 1) * (q.neckRadius (t n) ^ 2)⁻¹ :=
       mul_le_mul ((le_max_right _ _).trans hn1) hinv (inv_nonneg.mpr (sq_nonneg _))
@@ -249,7 +254,7 @@ theorem hnotK_of_ceilcap_P6HN :
     have h4' : a₀⁻¹ ≤ S := by linarith
     have h5 := mul_le_mul_of_nonneg_left h4' ha₀.le
     rwa [mul_inv_cancel₀ ha₀.ne'] at h5
-  have hpre := prefixDt_of_timeDerivativeSupply_P6HN hTD hanti n (j n) (hjt n) (htj n).le
+  have hpre := prefixDt_of_timeDerivativeSupply hTD hanti n (j n) (hjt n) (htj n).le
   have hjt' : (F.tower.history n).time (j n).castSucc < (σ n : ℝ) := by
     rw [hσ n]
     exact hjt n
@@ -270,10 +275,10 @@ theorem hnotK_of_ceilcap_P6HN :
         ((F.tower.history n).toHistory.event (j n)).incoming.flow.scalar (σ n : ℝ) (yG n) ^ 2 := by
     rw [hσ n]
     exact hDt.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr hCt) (sq_nonneg _))
-  exact (F.tower.history n).stageDerivative_at_of_incoming_P6HN (j n) hact.symm (σ n) (y n) (yG n)
+  exact (F.tower.history n).stageDerivative_at_of_incoming (j n) hact.symm (σ n) (y n) (yG n)
     (hyG n) hDt'
 
-theorem static_scale_gt_birth_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem static_scale_gt_birth {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2) :
@@ -311,7 +316,7 @@ theorem static_scale_gt_birth_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCou
   rw [h2]
   linarith
 
-theorem ceilcap_of_ratio_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem ceilcap_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -319,7 +324,7 @@ theorem ceilcap_of_ratio_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     (hratio : p.neckRadius (H.time i.succ) ≤ Λ * ρt)
     (hδ : p.delta (H.time i.succ) ^ 4 ≤ Cb / (2 * Λ ^ 2)) :
     (ρt ^ 2)⁻¹ ≤ Cb * (R.static b).neck.scale := by
-  have hS := static_scale_gt_birth_P6HN R b hΛδ
+  have hS := static_scale_gt_birth R b hΛδ
   have ht : 0 ≤ H.time i.succ := H.time_nonneg i.succ
   have hρi := p.neckRadius_pos _ ht
   have hδpos := p.delta_pos _ ht
@@ -344,7 +349,7 @@ theorem ceilcap_of_ratio_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     _ ≤ Cb * X⁻¹ := mul_le_mul_of_nonneg_left hinv hCb.le
     _ ≤ Cb * (R.static b).neck.scale := mul_le_mul_of_nonneg_left hS.le hCb.le
 
-theorem sepRho_of_ratio_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem sepRho_of_ratio {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
@@ -356,7 +361,7 @@ theorem sepRho_of_ratio_P6HN {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   have hδ' : p.delta (H.time i.succ) ^ 4 ≤ ((n : ℝ) + 1)⁻¹ / (2 * Λ ^ 2) := by
     rw [le_div_iff₀ (by positivity), ← one_div, le_div_iff₀ hn]
     linarith
-  have h := ceilcap_of_ratio_P6HN R b hΛδ hΛ (inv_pos.mpr hn) hρt hratio hδ'
+  have h := ceilcap_of_ratio R b hΛδ hΛ (inv_pos.mpr hn) hρt hratio hδ'
   have h2 := mul_le_mul_of_nonneg_left h hn.le
   rwa [← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul] at h2
 

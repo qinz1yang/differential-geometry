@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-local instance instMetricNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricNRVZA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -27,7 +27,7 @@ local instance instMetricNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedNRVZA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -36,7 +36,7 @@ local instance instChartedNRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricCRVZA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -45,7 +45,7 @@ local instance instMetricCRVZA_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgp03_zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -67,7 +67,7 @@ theorem sgp03_zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
             |(P.zero.zero k hk).radius / ρ i *
                 mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w| ≤
               (1 + σs + θ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := sgp03_zero_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := zero_derivative_value_comparison_row hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i hi k hk hmeet x hx w
@@ -75,11 +75,11 @@ theorem sgp03_zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i hi k hk hmeet
   have hri := hρ i
   have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
-    refine ball_subset_ball ?_ hx
+    refine _root_.Metric.ball_subset_ball ?_ hx
     have hL : 95 / 100 * (1000000 * Δ) ≤ 10 ^ 6 * Δ := by nlinarith only [hΔ]
     exact mul_le_mul_of_nonneg_right hL hri.le
   have h1 := hD x hx w
-  have h2 := (P.slim.centre i hi).abs_mvfderiv_le_SGP2 hσs.le hxL w
+  have h2 := (P.slim.centre i hi).abs_mvfderiv_le hσs.le hxL w
   have haabs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> norm_num
   have h3 : |a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| =
       |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| := by

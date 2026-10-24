@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowCapWitness
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -18,75 +19,75 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-def StronglyCanonicalAtFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
+def StronglyCanonicalAtFull (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
     (t : ℝ) : Prop :=
   ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
-    ((∃ n, W.alternative = .neck n) → H.toHistory.HistoryStrongNeckFull_C12X k G ε₁ y t)
+    ((∃ n, W.alternative = .neck n) → H.toHistory.HistoryStrongNeckFull k G ε₁ y t)
 
-def StronglyCanonicalBeforeFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
+def StronglyCanonicalBeforeFull (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=
   ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) t₀ → qcan < G.flow.scalar t y →
-    H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t
+    H.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t
 
-def StronglyCanonicalWhereFull_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
+def StronglyCanonicalWhereFull (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan : ℝ)
     (S : (H.stage k).Carrier → ℝ → Prop) : Prop :=
   ∀ y t, t ∈ Ioo (H.time k) s → qcan < G.flow.scalar t y → S y t →
-    H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t
+    H.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t
 
-def EventSlabsStronglyCanonicalFull_C12X (ε ε₁ C1 C2 qcan : ℝ) (k : Fin (H.eventCount + 1)) :
+def EventSlabsStronglyCanonicalFull (ε ε₁ C1 C2 qcan : ℝ) (k : Fin (H.eventCount + 1)) :
     Prop :=
   ∀ j : Fin H.eventCount, j.castSucc < k →
-    H.StronglyCanonicalBeforeFull_C12X j.castSucc (H.toHistory.event j).incoming ε ε₁ C1 C2 qcan
+    H.StronglyCanonicalBeforeFull j.castSucc (H.toHistory.event j).incoming ε ε₁ C1 C2 qcan
       (H.time j.succ)
 
 variable {H} {k : Fin (H.eventCount + 1)} {s : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
   {ε ε₁ C1 C2 qcan t₀ : ℝ}
 
-theorem StronglyCanonicalAtFull_C12X.toStronglyCanonicalAt {y : (H.stage k).Carrier} {t : ℝ}
-    (h : H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t) :
+theorem StronglyCanonicalAtFull.toStronglyCanonicalAt {y : (H.stage k).Carrier} {t : ℝ}
+    (h : H.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t) :
     H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t :=
-  h.imp fun _ hW => ⟨hW.1, fun hn => (hW.2 hn).toHistoryStrongNeck_C12X⟩
+  h.imp fun _ hW => ⟨hW.1, fun hn => (hW.2 hn).toHistoryStrongNeck⟩
 
-theorem StronglyCanonicalAtFull_C12X.mono_eps {y : (H.stage k).Carrier} {t : ℝ} {ε₂ : ℝ}
-    (h : H.StronglyCanonicalAtFull_C12X k G ε ε₁ C1 C2 y t) (h₁₂ : ε₁ ≤ ε₂) (h₂ : ε₂ < 1 / 11) :
-    H.StronglyCanonicalAtFull_C12X k G ε ε₂ C1 C2 y t :=
+theorem StronglyCanonicalAtFull.mono_eps {y : (H.stage k).Carrier} {t : ℝ} {ε₂ : ℝ}
+    (h : H.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t) (h₁₂ : ε₁ ≤ ε₂) (h₂ : ε₂ < 1 / 11) :
+    H.StronglyCanonicalAtFull k G ε ε₂ C1 C2 y t :=
   h.imp fun _ hW => ⟨hW.1, fun hn => (hW.2 hn).mono_eps h₁₂ h₂⟩
 
-theorem StronglyCanonicalBeforeFull_C12X.toStronglyCanonicalBefore
-    (h : H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 qcan t₀) :
+theorem StronglyCanonicalBeforeFull.toStronglyCanonicalBefore
+    (h : H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 qcan t₀) :
     H.StronglyCanonicalBefore k G ε ε₁ C1 C2 qcan t₀ :=
   fun y t ht hR => (h y t ht hR).toStronglyCanonicalAt
 
-theorem StronglyCanonicalBeforeFull_C12X.mono_eps {ε₂ : ℝ}
-    (h : H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 qcan t₀) (h₁₂ : ε₁ ≤ ε₂)
-    (h₂ : ε₂ < 1 / 11) : H.StronglyCanonicalBeforeFull_C12X k G ε ε₂ C1 C2 qcan t₀ :=
+theorem StronglyCanonicalBeforeFull.mono_eps {ε₂ : ℝ}
+    (h : H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 qcan t₀) (h₁₂ : ε₁ ≤ ε₂)
+    (h₂ : ε₂ < 1 / 11) : H.StronglyCanonicalBeforeFull k G ε ε₂ C1 C2 qcan t₀ :=
   fun y t ht hR => (h y t ht hR).mono_eps h₁₂ h₂
 
-theorem EventSlabsStronglyCanonicalFull_C12X.toEventSlabsStronglyCanonical
-    (h : H.EventSlabsStronglyCanonicalFull_C12X ε ε₁ C1 C2 qcan k) :
+theorem EventSlabsStronglyCanonicalFull.toEventSlabsStronglyCanonical
+    (h : H.EventSlabsStronglyCanonicalFull ε ε₁ C1 C2 qcan k) :
     H.EventSlabsStronglyCanonical ε ε₁ C1 C2 qcan k :=
   fun j hj => (h j hj).toStronglyCanonicalBefore
 
-theorem EventSlabsStronglyCanonicalFull_C12X.mono_eps {ε₂ : ℝ}
-    (h : H.EventSlabsStronglyCanonicalFull_C12X ε ε₁ C1 C2 qcan k) (h₁₂ : ε₁ ≤ ε₂)
-    (h₂ : ε₂ < 1 / 11) : H.EventSlabsStronglyCanonicalFull_C12X ε ε₂ C1 C2 qcan k :=
+theorem EventSlabsStronglyCanonicalFull.mono_eps {ε₂ : ℝ}
+    (h : H.EventSlabsStronglyCanonicalFull ε ε₁ C1 C2 qcan k) (h₁₂ : ε₁ ≤ ε₂)
+    (h₂ : ε₂ < 1 / 11) : H.EventSlabsStronglyCanonicalFull ε ε₂ C1 C2 qcan k :=
   fun j hj => (h j hj).mono_eps h₁₂ h₂
 
-theorem stronglyCanonicalBeforeFull_of_where_cover_C12X
+theorem stronglyCanonicalBeforeFull_of_where_cover
     {S₁ S₂ S₃ : (H.stage k).Carrier → ℝ → Prop}
-    (h₁ : H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1 C2 qcan S₁)
-    (h₂ : H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1 C2 qcan S₂)
-    (h₃ : H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1 C2 qcan S₃)
+    (h₁ : H.StronglyCanonicalWhereFull k G ε ε₁ C1 C2 qcan S₁)
+    (h₂ : H.StronglyCanonicalWhereFull k G ε ε₁ C1 C2 qcan S₂)
+    (h₃ : H.StronglyCanonicalWhereFull k G ε ε₁ C1 C2 qcan S₃)
     (hcover : ∀ y t, S₁ y t ∨ S₂ y t ∨ S₃ y t) :
-    H.StronglyCanonicalBeforeFull_C12X k G ε ε₁ C1 C2 qcan s :=
+    H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 qcan s :=
   fun y t ht hR => (hcover y t).elim (h₁ y t ht hR) fun h => h.elim (h₂ y t ht hR) (h₃ y t ht hR)
 
-theorem stronglyCanonicalWhereFull_of_canonicalBefore_C12X (k : Fin (H.eventCount + 1)) {s : ℝ}
+theorem stronglyCanonicalWhereFull_of_canonicalBefore (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) {τmin : ℝ} (hε : ε ≤ ε₁) (hε₁ : ε₁ < 1 / 11)
     (hG : G.CanonicalBefore ε C1 C2 qcan τmin s) :
-    H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1 C2 qcan
+    H.StronglyCanonicalWhereFull k G ε ε₁ C1 C2 qcan
       fun y t => τmin ≤ G.flow.scalar t y * (t - H.time k) := by
   intro y t ht hR hτ
   obtain ⟨W, hW⟩ := hG y t ht hR hτ
@@ -94,7 +95,7 @@ theorem stronglyCanonicalWhereFull_of_canonicalBefore_C12X (k : Fin (H.eventCoun
   change W.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
   cases halt : W.alternative with
   | neck data =>
-    exact H.toHistory.historyStrongNeckFull_of_strongNeck_C12X k G (data.strong.mono hε hε₁)
+    exact H.toHistory.historyStrongNeckFull_of_strongNeck k G (data.strong.mono hε hε₁)
   | cap data deep =>
     rw [halt] at hn
     cases hn
@@ -105,10 +106,10 @@ theorem stronglyCanonicalWhereFull_of_canonicalBefore_C12X (k : Fin (H.eventCoun
     rw [halt] at hn
     cases hn
 
-theorem StronglyCanonicalWhereFull_C12X.mono_constants {S : (H.stage k).Carrier → ℝ → Prop}
+theorem StronglyCanonicalWhereFull.mono_constants {S : (H.stage k).Carrier → ℝ → Prop}
     {C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
-    (h : H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1 C2 qcan S) :
-    H.StronglyCanonicalWhereFull_C12X k G ε ε₁ C1' C2' qcan S := by
+    (h : H.StronglyCanonicalWhereFull k G ε ε₁ C1 C2 qcan S) :
+    H.StronglyCanonicalWhereFull k G ε ε₁ C1' C2' qcan S := by
   intro y t ht hR hS
   obtain ⟨W, hW, hn⟩ := h y t ht hR hS
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
@@ -126,7 +127,7 @@ theorem StronglyCanonicalWhereFull_C12X.mono_constants {S : (H.stage k).Carrier 
     rw [halt] at hn'
     cases hn'
 
-theorem exists_capWindow_stronglyCanonicalWhereFull_C12X (P₀ : OrientedThreeStage.{u})
+theorem exists_capWindow_stronglyCanonicalWhereFull (P₀ : OrientedThreeStage.{u})
     (g₀ : P₀.Metric) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∀ (Ctime Cgrad : ℝ≥0) (Dw θcap : ℝ), 0 < Dw → θcap < 1 →
     ∃ (Cs Rcap : ℝ) (mcap : ℕ), 1 ≤ Cs ∧ Dw + 1 < Rcap ∧
@@ -143,7 +144,7 @@ theorem exists_capWindow_stronglyCanonicalWhereFull_C12X (P₀ : OrientedThreeSt
       Gk.flow.base.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
-    ∀ ε₁ : ℝ, H.StronglyCanonicalWhereFull_C12X k Gk ε ε₁ Cs (max Cs (Cgrad : ℝ)) qcan
+    ∀ ε₁ : ℝ, H.StronglyCanonicalWhereFull k Gk ε ε₁ Cs (max Cs (Cgrad : ℝ)) qcan
       fun y t => H.CapWindowPoint records k y t Dw θcap := by
   intro Ctime Cgrad Dw θcap hDw hθcap
   obtain ⟨Cs, Rcap, mcap, hCs, hRcap, hq⟩ :=

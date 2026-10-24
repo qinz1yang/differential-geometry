@@ -1,5 +1,14 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
+import DifferentialGeometry.Analysis.ODE.ScalarComparison
+import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 
@@ -38,7 +47,7 @@ theorem towerExtinct_of_uniformRecordsAbove {P : OrientedThreeStage.{u}} {g : P.
     towerExtinct T :=
   towerExtinct_of_records_above_threshold T fun b hb hlt => h b hb hlt
 
-theorem towerExtinct_of_final_stage_isEmpty_below {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem towerExtinct_of_stage_isEmpty_below {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) {c A : ℝ}
     (h : IsEmpty ((T.observe (max 1 (extinctionThreshold c A + 1)) (le_trans zero_le_one
       (le_max_left 1 (extinctionThreshold c A + 1)))).stage

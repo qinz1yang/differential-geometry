@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitNoncollapseP6B
+import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
 
 set_option autoImplicit false
 
@@ -25,19 +28,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem exists_diagonal_nat_P6D2 (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n in atTop, p k n) :
-    ∃ L : ℕ → ℕ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop, p (L n) n := by
-  choose N hN using fun k => eventually_atTop.1 (h k)
-  refine ⟨fun n => Nat.findGreatest (fun k => N k ≤ n) n, ?_, ?_⟩
-  · refine tendsto_atTop.2 fun K => eventually_atTop.2 ⟨max K (N K), fun n hn => ?_⟩
-    exact Nat.le_findGreatest (le_of_max_le_left hn) (le_of_max_le_right hn)
-  · refine eventually_atTop.2 ⟨N 0, fun n hn => ?_⟩
-    exact hN _ n (Nat.findGreatest_spec (P := fun k => N k ≤ n) (m := 0) (Nat.zero_le n) hn)
-
 variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {κ : ℝ}
 
-theorem exists_slow_level_P6D2
+theorem exists_slow_level
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -68,7 +62,7 @@ theorem exists_slow_level_P6D2
           (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ := by
   have hk1 : ∀ k : ℕ, (0 : ℝ) < (k : ℝ) + 1 := fun k => by positivity
-  obtain ⟨Ls, hLs, hev⟩ := exists_diagonal_nat_P6D2 _
+  obtain ⟨Ls, hLs, hev⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diagonal_nat _
     (fun k : ℕ => hK ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1) (hk1 k) (hk1 k) (hk1 k))
   have hL1 : Tendsto (fun n => (Ls n : ℝ) + 1) atTop atTop :=
     (tendsto_natCast_atTop_atTop.comp hLs).atTop_add tendsto_const_nhds
@@ -84,7 +78,7 @@ theorem exists_slow_level_P6D2
       linarith [div_le_div_of_nonneg_right hmL (hR n).le]
     exact hn x hx' v hvt hv' tr ϱ hϱ0 (hϱ.trans hmL) hball
 
-theorem exists_tracedKappa_le_P6D2
+theorem exists_tracedKappa_le
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -114,7 +108,7 @@ theorem exists_tracedKappa_le_P6D2
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
-  obtain ⟨m, hm, hmM, hev⟩ := exists_slow_level_P6D2 hK _ hσ
+  obtain ⟨m, hm, hmM, hev⟩ := exists_slow_level hK _ hσ
   have hsR : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
   refine ⟨fun n => m n / Real.sqrt (R n), fun n => ?_, ?_, ?_⟩
   · rw [div_le_iff₀ (hsR n)]
@@ -143,7 +137,7 @@ theorem exists_tracedKappa_le_P6D2
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
     exact (Geometry.Collapse.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
-theorem exists_tracedKappa_of_kseq_P6D2
+theorem exists_tracedKappa_of_kseq
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -178,10 +172,10 @@ theorem exists_tracedKappa_of_kseq_P6D2
         fun n : ℕ => (n : ℝ) + 1 := funext fun n => div_mul_cancel₀ _ (hsR n).ne'
     rw [hfun]
     exact tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
-  obtain ⟨ρnc, -, hradii, hkappa⟩ := exists_tracedKappa_le_P6D2 hK _ hσ
+  obtain ⟨ρnc, -, hradii, hkappa⟩ := exists_tracedKappa_le hK _ hσ
   exact ⟨ρnc, hradii, hkappa⟩
 
-theorem exists_local_ancient_limit_kappa_noncollapsed_of_kseq_P6D2
+theorem exists_local_ancient_limit_kappa_noncollapsed_of_kseq
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop)
@@ -239,11 +233,11 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_of_kseq_P6D2
           ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
             ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
               ancientTimeInterval) (κ / 250) ρ := by
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hK
-  exact exists_local_ancient_limit_kappa_noncollapsed_P6B H t y R hR hRlim htraced hr₀ hw hseed
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hK
+  exact exists_local_ancient_limit_kappa_noncollapsed H t y R hR hRlim htraced hr₀ hw hseed
     hκ ρnc hradii hkappa hPhi hpinch
 
-theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq_P6D2 :
+theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -332,13 +326,13 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq_P6D2 :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i)) := by
   obtain ⟨epsW, hepsW, hB⟩ :=
-    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D.{u}
+    exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW
   refine ⟨C, hC, ?_⟩
   intro H t y R hR hscal hRlim htraced r₀ w hr₀ hw hseed κ hκ hK Phi hPhi hpinch
     C1s C2s Cs Cq Ctime qs qcan hqs hqcan hwit hderiv
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hK
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hK
   exact hB' H t y R hR hscal hRlim htraced hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch
     hqs hqcan hwit hderiv
 

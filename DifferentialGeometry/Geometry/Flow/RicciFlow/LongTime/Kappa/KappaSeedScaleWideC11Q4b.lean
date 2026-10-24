@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedScaleC11Q4b
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def LocalKappaWideScaledAt_C11Q4b {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideScaledAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (A L κ : ℝ) : Prop :=
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -29,18 +30,18 @@ def LocalKappaWideScaledAt_C11Q4b {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ L * r → H.isParabolicallyRmControlledBall t x ρ' →
       ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-def LocalKappaWideScaledSupply_C11Q4b {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideScaledSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
-  ∀ A L, 0 < A → 0 < L → ∃ κ, 0 < κ ∧ LocalKappaWideScaledAt_C11Q4b F δ α nr A L κ
+  ∀ A L, 0 < A → 0 < L → ∃ κ, 0 < κ ∧ LocalKappaWideScaledAt F δ α nr A L κ
 
-theorem localKappaWideScaled_of_reducedVolumeScaled_C11Q4b {P : OrientedThreeStage.{u}}
+theorem localKappaWideScaled_of_reducedVolumeScaled {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeScaled_C11Q4 F δ α nr v) :
-    LocalKappaWideScaledSupply_C11Q4b F δ α nr := by
+    (hK5 : SeedReducedVolumeScaled F δ α nr v) :
+    LocalKappaWideScaledSupply F δ α nr := by
   intro A L hA hL
   obtain ⟨hvA, h5⟩ := hK5 A hA
-  obtain ⟨σ, C, hσ, hC, h6⟩ := controlledBallVolumeFromReducedVolume_holds_C11Q.{u}
+  obtain ⟨σ, C, hσ, hC, h6⟩ := controlledBallVolumeFromReducedVolume_holds.{u}
     (3 / (4 * L ^ 2)) (by positivity) (v A / 2) (half_pos hvA)
   refine ⟨v A / 2 / C, div_pos (half_pos hvA) hC, ?_⟩
   intro n H t p r hr hacc hsmall hvol hscale x hx ρ' hlow hup hball
@@ -52,9 +53,9 @@ theorem localKappaWideScaled_of_reducedVolumeScaled_C11Q4b {P : OrientedThreeSta
   rw [hθ] at hdepth
   have hlowV := h5 n t p r hr hacc hsmall hvol hscale x hx ρ' hlow hball
   have hτ : 0 < σ * ρ' ^ 2 := by positivity
-  have hmono : redVolTau_C11Q (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
-      redVolTau_C11Q (F.tower.history n) t x (σ * ρ' ^ 2) := by
-    unfold redVolTau_C11Q
+  have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
+      redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
+    unfold redVolTau
     refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
       ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
       (Real.sqrt_le_sqrt hdepth) ?_
@@ -83,9 +84,9 @@ theorem localKappaWideScaled_of_reducedVolumeScaled_C11Q4b {P : OrientedThreeSta
       mul_le_mul_left hhalf _
     _ = V := by
       rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
-        ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, ENNReal.ofReal_one, mul_one]
+        ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
 
-theorem ratio_of_selection_C11Q4b {nr : ℝ → ℝ} {Tn r R : ℕ → ℝ} (hnr : ∀ n, 0 < nr (Tn n))
+theorem ratio_of_selection {nr : ℝ → ℝ} {Tn r R : ℕ → ℝ} (hnr : ∀ n, 0 < nr (Tn n))
     (hr : ∀ n, 0 < r n) (hRle : ∀ n, R n ≤ (nr (Tn n) ^ 2)⁻¹)
     (hdiv : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop) :
     Tendsto (fun n => r n / nr (Tn n)) atTop atTop := by
@@ -99,7 +100,7 @@ theorem ratio_of_selection_C11Q4b {nr : ℝ → ℝ} {Tn r R : ℕ → ℝ} (hnr
     _ ≤ r n * (nr (Tn n))⁻¹ := mul_le_mul_of_nonneg_left hs hrn.le
     _ = r n / nr (Tn n) := (div_eq_mul_inv _ _).symm
 
-theorem seedScale_of_doubling_C11Q4b {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
+theorem seedScale_of_doubling {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < nr t)
     (hnrDoubling : ∃ C T₀ : ℝ, ∀ t, T₀ ≤ t → nr (3 * t / 4) ≤ C * nr t)
     {Tn r : ℕ → ℝ} (hT : ∀ n, 2 * r n ^ 2 < Tn n) (hlate : Tendsto Tn atTop atTop)
@@ -121,9 +122,9 @@ theorem seedScale_of_doubling_C11Q4b {nr : ℝ → ℝ} (hanti : AntitoneOn nr (
     mul_le_mul_of_nonneg_right (le_max_left _ _) hnrpos.le
   linarith
 
-theorem wideWindowScaled_of_wideScaled_C11Q4b {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem wideWindowScaled_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
-    (hacc : LargerBallAccuracySupply_C11S δ α) (h : LocalKappaWideScaledSupply_C11Q4b F δ α nr)
+    (hacc : LargerBallAccuracySupply δ α) (h : LocalKappaWideScaledSupply F δ α nr)
     {A : ℝ} (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -172,7 +173,7 @@ theorem wideWindowScaled_of_wideScaled_C11Q4b {P : OrientedThreeStage.{u}} {g : 
     rw [he]
     exact hup
   have hscale' : nr v / 100 ≤ r / 100 := by linarith
-  exact hK n v _ (r / 100) htimeV (accuracy_on_late_half_P6A hacc hA' hTv) hseedV hvolA' hscale'
+  exact hK n v _ (r / 100) htimeV (accuracy_on_late_half hacc hA' hTv) hseedV hvolA' hscale'
     x hx' ρ' hlow hup' hball
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -31,7 +31,7 @@ theorem psiS_refl_one {v z : ℂ} {r θ : ℝ} (hv : v = r * exp (θ * I))
   unfold psiS
   set E := exp ((θ : ℂ) * I) with hEdef
   have hE : conj E * E = 1 := by
-    rw [mul_comm, mul_conj, normSq_eq_norm_sq, hEdef, norm_exp_ofReal_mul_I]
+    rw [mul_comm, mul_conj, normSq_eq_norm_sq, hEdef, _root_.Complex.norm_exp_ofReal_mul_I]
     norm_num
   have h2 : exp (2 * (θ : ℂ) * I) = E * E := by
     rw [hEdef, ← exp_add]

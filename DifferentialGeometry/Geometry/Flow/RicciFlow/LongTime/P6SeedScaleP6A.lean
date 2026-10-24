@@ -42,7 +42,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -253,7 +253,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem scalar_le_of_threshold_points_P6A {M : Type*} [TopologicalSpace M]
+theorem scalar_le_of_threshold_points {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ q K : ℝ} (hρ : 0 < ρ)
     (hp : metricScalarAt g p ≤ q)
@@ -282,7 +282,7 @@ theorem scalar_le_of_threshold_points_P6A {M : Type*} [TopologicalSpace M]
       _ = ENNReal.ofReal (2 * ρ) := by rw [two_mul, ENNReal.ofReal_add hρ.le hρ.le]
   exact (hE y hy hyq z hzy).trans (le_max_right _ _)
 
-theorem canonicalScale_of_small_radius_P6A {ρ : ℝ → ℝ} (hanti : AntitoneOn ρ (Ici 0))
+theorem canonicalScale_of_small_radius {ρ : ℝ → ℝ} (hanti : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {K₁ T t r : ℝ} (hK₁ : 0 < K₁) (hT : 0 < T)
     (ht0 : 0 ≤ t) (htT : t ≤ T) (hr : 0 < r)
     (hrt : r ≤ (Real.sqrt (K₁ / T) * ρ T) * Real.sqrt t) :

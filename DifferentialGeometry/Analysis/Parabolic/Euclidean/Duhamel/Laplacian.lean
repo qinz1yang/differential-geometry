@@ -3,6 +3,7 @@ import Mathlib.Topology.ContinuousMap.CompactlySupported
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
 import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 noncomputable section
 open MeasureTheory Set
@@ -23,10 +24,35 @@ theorem coreLap_eq_laplacian
     (hu : ∀ x : V, HasFDerivAt (u : V → F) (du x) x)
     (hdu : ∀ x : V, HasFDerivAt (du : V → V →L[ℝ] F) (d2u x) x)
     (x : V) : coreLap d2u x = Laplacian.laplacian (u : V → F) x := by
+  have hdu' : ContDiffAt ℝ 1 (du : V → V →L[ℝ] F) x := by
+    rw [contDiffAt_one_iff]
+    exact ⟨d2u, Set.univ, Filter.univ_mem, d2u.continuous.continuousOn,
+      fun y _ => hdu y⟩
+  have hu' : ContDiffAt ℝ 2 (u : V → F) x :=
+    (contDiffAt_succ_iff_hasFDerivAt (n := 1) (𝕜 := ℝ) (f := (u : V → F))
+      (x := x)).2 ⟨du, ⟨Set.univ, Filter.univ_mem, fun y _ => hu y⟩, hdu'⟩
+  have hid : ContDiffAt ℝ 2 (id : V → V) x := contDiffAt_id
+  have h := ContDiffAt.laplacian_comp (f := id) (g := (u : V → F)) (x := x) hid hu'
+  have hfid : fderiv ℝ (id : V → V) x = ContinuousLinearMap.id ℝ V := fderiv_id
+  have hlapid : Laplacian.laplacian (id : V → V) x = 0 := by
+    have he : fderiv ℝ (id : V → V) = fun _ => ContinuousLinearMap.id ℝ V := by
+      funext z
+      exact fderiv_id
+    simp only [InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,
+      iteratedFDeriv_two_apply, he, fderiv_fun_const, Pi.zero_apply,
+      _root_.zero_apply, Finset.sum_const_zero]
+  rw [show (u : V → F) ∘ id = (u : V → F) from rfl, hfid, hlapid, map_zero,
+    zero_add] at h
+  simp only [ContinuousLinearMap.id_apply, id_eq] at h
   have he : fderiv ℝ (u : V → F) = (du : V → V →L[ℝ] F) :=
     funext fun y => (hu y).fderiv
-  simp only [coreLap_apply, InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,
-    iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one, he, (hdu x).fderiv]
+  have hd2 : fderiv ℝ (fderiv ℝ (u : V → F)) x =
+      (d2u x : V →L[ℝ] V →L[ℝ] F) := by
+    rw [he]
+    exact (hdu x).fderiv
+  rw [hd2] at h
+  rw [coreLap_apply]
+  exact h.symm
 
 theorem eq_heatSup_sub_heatDuhamel [Nontrivial V]
     {t : ℝ} (ht : 0 < t)

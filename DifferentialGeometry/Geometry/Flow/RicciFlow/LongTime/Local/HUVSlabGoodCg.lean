@@ -17,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem witness_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem witness_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -50,13 +50,13 @@ theorem witness_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
       W.capTubeHasNeckChart eps := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab_P6L3 j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   let xm : (H.stage (H.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := point_heq_of_eq_P6M2 seedTrace hact (H.activeStage_mono hav)
+  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (H.stageMetric (H.activeStage τI) τI)
       (seedTrace.point (H.activeStage τI) (H.activeStage_mono hav)
@@ -65,12 +65,12 @@ theorem witness_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq_P6L2 j hact τ _ xm _ x hs hxm).trans_le hd
+    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq_P6L2 j hact τ xm x hxm).symm
-  exact H.witness_of_stage_P6L3 j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
+    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
+  exact H.witness_of_stage j hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
-theorem gradient_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
+theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -103,7 +103,7 @@ theorem gradient_of_hgood_slab_Cg_P6LS3 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
       (C2'.toNNReal : ℝ) * (H.event j).incoming.flow.scalar τ x *
         Real.sqrt ((H.event j).incoming.flow.scalar τ x) *
         Real.sqrt (((H.event j).incoming.flow.base.metric τ).inner x ξ ξ) := by
-  obtain ⟨W, -⟩ := H.witness_of_hgood_slab_Cg_P6LS3 (Ctime' := Ctime') haT hsT has seedTrace y R L
+  obtain ⟨W, -⟩ := H.witness_of_hgood_slab_Cg (Ctime' := Ctime') haT hsT has seedTrace y R L
     hgood j τ hτ1 hτ2 haτ hτσ hLτ h1 h2 x hd hR
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient ξ

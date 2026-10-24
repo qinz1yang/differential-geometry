@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 namespace DifferentialGeometry.Topology
 
 open Set _root_.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}

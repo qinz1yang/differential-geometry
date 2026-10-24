@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreInclusionRestriction
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section

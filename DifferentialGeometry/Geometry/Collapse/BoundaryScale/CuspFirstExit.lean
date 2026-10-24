@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -54,8 +55,7 @@ theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
       rw [hq']
       exact hh
     refine ⟨?_, ?_⟩
-    ·
-      let c : ℝ → CuspHalfSpace := fun s => (q.1, halfSpaceOneLift s)
+    · let c : ℝ → CuspHalfSpace := fun s => (q.1, halfSpaceOneLift s)
       have hc : Continuous c := by
         refine continuous_const.prodMk ?_
         unfold halfSpaceOneLift

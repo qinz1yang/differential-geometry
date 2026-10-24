@@ -139,11 +139,11 @@ theorem cfs13_row_CFSA
     hint hscale hcloud
   simpa only [one_mul] using h
 
-theorem Cfs15StageOutput.cfs13_clauses_CFSA {H : Type*} [NormedAddCommGroup H]
+theorem Cfs15StageOutput.clauses {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) :
-    O.Z ⊆ cfs15Tube_C15 ε r O.I ∧
-      IsProperMap (fun z : O.Z => (⟨z.1, z.2.1⟩ : cfs15Tube_C15 ε r O.I)) ∧
+    O.Z ⊆ cfs15Tube ε r O.I ∧
+      IsProperMap (fun z : O.Z => (⟨z.1, z.2.1⟩ : cfs15Tube ε r O.I)) ∧
       (let _ := O.cs
        IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ O.Z ∧
         _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : O.Z → H)) ∧
@@ -152,7 +152,7 @@ theorem Cfs15StageOutput.cfs13_clauses_CFSA {H : Type*} [NormedAddCommGroup H]
         (∀ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x), ‖O.g x t‖ ≤ r x / 4 ∧
           (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t) ∈ O.Z) ∧
         (∀ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x), ∀ n ∈ closedBall (0 : (P x)ᗮ) (r x),
-          cfs15Section_C15 ε r P O.hI ((x : H) + orthogonalCoordinateSum (P x) (t, n)) = 0 ↔
+          cfs15Section ε r P O.hI ((x : H) + orthogonalCoordinateSum (P x) (t, n)) = 0 ↔
             n = O.g x t) ∧
         O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) =
           {z : H | ∃ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x),

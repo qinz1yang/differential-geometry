@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingEventWeightedMinimumPort
+import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.Monotone
+import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
 
 set_option autoImplicit false
 noncomputable section
@@ -13,37 +16,6 @@ universe u
 
 open private weighted_infimum_antitone_on_fixed_regular_stage from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
-
-private theorem antitoneOn_Icc_of_right_usc_and_guarded_entry_strips
-    (f : ℝ → ℝ) (k b d guard : ℝ)
-    (hkb : k < b) (hkd : k < d) (hdb : d ≤ b)
-    (husc : UpperSemicontinuousWithinAt f (Ici k) k)
-    (hgap : f k < guard)
-    (hstrips : ∀ a ∈ Ioo k d, f a < guard → AntitoneOn f (Icc a b)) :
-    AntitoneOn f (Icc k b) := by
-  have : NeBot (𝓝[>] k) := nhdsGT_neBot_of_exists_gt ⟨b, hkb⟩
-  have huscRight : UpperSemicontinuousWithinAt f (Ioi k) k :=
-    husc.mono Ioi_subset_Ici_self
-  have hsmall : ∀ᶠ a in 𝓝[>] k, f a < guard := huscRight guard hgap
-  have hbound (w : ℝ) (hw : w ∈ Ioc k b) : f w ≤ f k := by
-    have hcomp : ∀ᶠ a in 𝓝[>] k, f w ≤ f a := by
-      filter_upwards [hsmall, Ioo_mem_nhdsGT hkd, Ioo_mem_nhdsGT hw.1]
-        with a haSmall had haw
-      exact hstrips a had haSmall
-        ⟨le_rfl, had.2.le.trans hdb⟩ ⟨haw.2.le, hw.2⟩ haw.2.le
-    exact huscRight.frequently (f w) hcomp.frequently
-  intro x hx y hy hxy
-  rcases eq_or_lt_of_le hx.1 with hxk | hkx
-  · subst x
-    rcases eq_or_lt_of_le hy.1 with hyk | hky
-    · subst y
-      exact le_rfl
-    · exact hbound y ⟨hky, hy.2⟩
-  · have hd1 : ∀ᶠ a in 𝓝[>] k, a ∈ Ioo k d := Ioo_mem_nhdsGT hkd
-    have hd2 : ∀ᶠ a in 𝓝[>] k, a ∈ Ioo k x := Ioo_mem_nhdsGT hkx
-    obtain ⟨a, haSmall, had, hax⟩ := (hsmall.and (hd1.and hd2)).exists
-    exact hstrips a had haSmall
-      ⟨hax.2.le, hx.2⟩ ⟨hax.2.le.trans hxy, hy.2⟩ hxy
 
 private theorem weighted_restart_sq_lt_sq (k w : ℝ) (hk : 0 < k) (hkw : k < w) :
     k ^ 2 < w ^ 2 := by
@@ -76,54 +48,6 @@ private theorem weighted_restart_guard_lt (C r : ℝ) (hr : 0 < r) :
     rw [hformula]
     exact lt_add_of_pos_right _ (mul_pos (mul_pos (by norm_num) hr) (Real.exp_pos _))
   exact hguard
-
-private theorem weighted_restart_growth_bounds_of_antitone
-    (C r k b : ℝ) (m : ℝ → ℝ) (hk : 0 < k) (hkb : k < b)
-    (hfanti : AntitoneOn
-      (fun w : ℝ => Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w) (Icc k b))
-    (hclosed : Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k ≤ 2 * r) :
-    ∀ w ∈ Icc k b,
-      m w ≤ Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
-        (w / k) * m k ∧
-      m w ≤ 2 * r * w * Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) := by
-  classical
-  let f : ℝ → ℝ := fun w =>
-    Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w
-  intro w hw
-  have hw0 : 0 < w := hk.trans_le hw.1
-  have hh := hfanti ⟨le_rfl, hkb.le⟩ hw hw.1
-  constructor
-  · change Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w ≤
-      Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k at hh
-    have hmul := (div_le_div_iff₀ hw0 hk).mp hh
-    have hexp : Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
-        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) =
-        Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) := by
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    apply le_of_mul_le_mul_right ?_
-      (mul_pos (Real.exp_pos (-C * w ^ 2 / r ^ 2 - 32 * w / r)) hk)
-    calc
-      m w * (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) =
-          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w) * k := by ring
-      _ ≤ (Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k) * w := hmul
-      _ = (Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) * (w / k) * m k) *
-          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) := by
-        rw [← hexp]
-        field_simp [hk.ne']
-  · have hbound : f w ≤ 2 * r := hh.trans hclosed
-    have hscaled : Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w ≤ 2 * r * w :=
-      (div_le_iff₀ hw0).mp hbound
-    have hcancel : Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) *
-        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 1 := by
-      rw [← Real.exp_add, show (C * w ^ 2 / r ^ 2 + 32 * w / r) +
-        (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 0 by ring, Real.exp_zero]
-    have hmul := mul_le_mul_of_nonneg_left hscaled
-      (Real.exp_pos (C * w ^ 2 / r ^ 2 + 32 * w / r)).le
-    have hm : m w ≤ Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) * (2 * r * w) := by
-      simpa only [← mul_assoc, hcancel, one_mul] using hmul
-    simpa only [mul_comm] using hm
 
 private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
     (a₀ : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
@@ -363,8 +287,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       a b ha0 hab hbhalf hclock nodeA nodeE nodeR nodeQ nodeRho hnode hfit hentry
     exact ⟨hs.1, hs.2.2.1⟩
   have hfanti : AntitoneOn f (Icc k b) :=
-    antitoneOn_Icc_of_right_usc_and_guarded_entry_strips f k b d guard hkb hkd hdb
-      huscF hgap (fun a ha hsmall => (hstrip a ha hsmall).2)
+    DifferentialGeometry.Analysis.antitoneOn_Icc_of_right_upperSemicontinuousWithinAt
+      hkb hkd hdb huscF hgap (fun a ha hsmall => (hstrip a ha hsmall).2)
   have hsmallNear : ∀ᶠ a in 𝓝[>] k, f a < guard :=
     (huscF.mono Ioi_subset_Ici_self) guard hgap
   have hall (w : ℝ) (hw : w ∈ Icc k b) : M w ≠ ⊤ ∧ 0 ≤ m w := by
@@ -378,7 +302,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       have hs := (hstrip a had hsmall).1 w ⟨haw, hw.2⟩
       exact ⟨hs.1, hs.2.1⟩
   exact ⟨hall, hfanti,
-    weighted_restart_growth_bounds_of_antitone C r k b m hk hkb hfanti hclosed⟩
+    DifferentialGeometry.Analysis.le_exp_mul_of_antitoneOn_exp_mul_div
+      hk hkb hfanti hclosed⟩
 
 theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)

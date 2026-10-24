@@ -89,6 +89,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckWire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarAnchorCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckChainV3C11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -111,14 +113,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem hspineTwoLevelTime_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem twoLevelTime_of_coreCount_and_coreExclusion (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
-        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A S).delta t ∧
-          q.neckRadius t = (chainDiagonal_C11A S).neckRadius t) →
-        pBase.modelAccuracy ≤ ε₀ → capWindowRadius_C11E + 1 ≤ pBase.modelRadius →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
       ∀ (params : CutoffParameters)
         (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -172,7 +174,7 @@ theorem hspineTwoLevelTime_of_CC_CE_C11SP (P : OrientedThreeStage.{u}) (g : P.Me
           ∀ (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex)
             (z : standardCapWindow params.modelRadius),
             ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp) :
-    HSpineTwoLevelTime_C11G7B.{u} P g :=
-  hspineTwoLevelTime_of_SL1seg_v3_C11SP P g (native_trace_window_of_CC_CE_C11SP P g hCC hCE)
+    HSpineTwoLevelTime.{u} P g :=
+  hspineTwoLevelTime_of_SL1seg_v3_C11SP P g (trace_window_of_crossing_control P g hCC hCE)
 
 end DifferentialGeometry.RicciFlow.LongTime

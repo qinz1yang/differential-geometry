@@ -107,8 +107,7 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
   have hfin : ∀ x : M, (support fun i => ρ i x).Finite := fun x =>
     (ρ.locallyFinite.point_finite x).subset fun i hi => hi
   refine ⟨gSeq, ?_, ?_⟩
-  ·
-    intro k x w
+  · intro k x w
     set η : ℝ := 1 / ((k : ℝ) + 2) with hη
     have hη0 : 0 < η := by positivity
     have hη1 : η ≤ 1 := by
@@ -189,8 +188,7 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
       nlinarith only [mul_nonneg hη0.le (sub_nonneg.mpr hη1)]
     · refine hup.trans (mul_le_mul_of_nonneg_right ?_ hgnn)
       nlinarith only [hη0, sq_nonneg η]
-  ·
-    intro q L hL hLt
+  · intro q L hL hLt
     obtain ⟨L', hL'c, hLL', hL't⟩ := exists_compact_between hL (isOpen_extChartAt_target q) hLt
     have hS : IsCompact ((extChartAt I q).symm '' L') :=
       hL'c.image_of_continuousOn ((continuousOn_extChartAt_symm q).mono hL't)

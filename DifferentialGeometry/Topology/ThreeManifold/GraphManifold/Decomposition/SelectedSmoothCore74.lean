@@ -14,7 +14,7 @@ universe u v
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] ballCharts_ASMCERT ballSmooth_ASMCERT
+attribute [local instance] ballCharts ballSmooth
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -100,7 +100,7 @@ theorem boundary_eq (S : SolidParam74.{u, v} A) :
 
 theorem pieceBoundary_toPiece {W : CompactCarrier.{u}} (S : SolidParam74.{u, v} A)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
-    FC39P0.pieceBoundary (S.toPiece Ψ e) = e '' (Ψ '' frontier A) := by
+    Decomposition.pieceBoundary (S.toPiece Ψ e) = e '' (Ψ '' frontier A) := by
   refine (PieceEmbedding.ofComp74_range S.Piece S.param S.embedding.contMDiff
     S.mfderiv_bijective S.embedding.isEmbedding.injective (Ψ.trans e)).2.trans ?_
   rw [S.boundary_eq, Set.image_image]
@@ -108,8 +108,8 @@ theorem pieceBoundary_toPiece {W : CompactCarrier.{u}} (S : SolidParam74.{u, v} 
 
 theorem pieceBoundary_toPiece_frontier {W : CompactCarrier.{u}} (S : SolidParam74.{u, v} A)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
-    FC39P0.pieceBoundary (S.toPiece Ψ e) = e '' frontier (Ψ '' A) := by
-  rw [S.pieceBoundary_toPiece, image_frontier_R74 Ψ A]
+    Decomposition.pieceBoundary (S.toPiece Ψ e) = e '' frontier (Ψ '' A) := by
+  rw [S.pieceBoundary_toPiece, image_frontier Ψ A]
 
 end SolidParam74
 
@@ -171,7 +171,7 @@ variable [T2Space X]
 theorem piece_of_selected_core_isotopy74 {W : CompactCarrier.{u}}
     (Q : SelectedSmoothCore74.{u, v} A) (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X)
     (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) {Z : Set X} (hZ : Ψ '' A = Z) :
-    ∃ P : PieceEmbedding W, range P.map = e '' Z ∧ FC39P0.pieceBoundary P = e '' frontier Z ∧
+    ∃ P : PieceEmbedding W, range P.map = e '' Z ∧ Decomposition.pieceBoundary P = e '' frontier Z ∧
       ∃ iso : Q.solid.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ P.Piece,
         (∀ q, P.map (iso q) = e (Ψ (Q.solid.param q))) ∧
         ∃ m : ZeroModel P ⊕ {C : ClosedZeroPiece W // C.piece = P},

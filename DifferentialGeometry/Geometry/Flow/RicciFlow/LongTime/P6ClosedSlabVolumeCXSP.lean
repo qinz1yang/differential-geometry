@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6InnerBallVolumeCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -56,7 +57,7 @@ theorem scaled_endpoint_ball_volume_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ
   rw [A.terminalRegularRegion_eq_univ P]
   exact isClosed_univ
 
-theorem exists_closed_slab_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
+theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
     (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s)
@@ -79,7 +80,7 @@ theorem exists_closed_slab_inner_volume_CXSP (ε C1 C2 : ℝ) {S R J C : ℝ}
             (riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
               x a) := by
   obtain ⟨a, κ, ha, hκ, haR, haC, hvol⟩ :=
-    exists_inner_ball_volume_of_canonical_curvature_CXSP.{u} ε C1 C2 hS hSR hJ hC
+    exists_inner_ball_volume_of_canonical_curvature.{u} ε C1 C2 hS hSR hJ hC
   refine ⟨a, κ, ha, hκ, haR, haC, ?_⟩
   intro P b s A Q hQ p W hchart y hy hgap hRm x hx
   rw [scaled_endpoint_ball_volume_CXSP]

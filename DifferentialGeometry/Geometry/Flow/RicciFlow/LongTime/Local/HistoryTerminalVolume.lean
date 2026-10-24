@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -142,7 +143,7 @@ private theorem volume_ball_eq_of_activeStage_eq_P6L
   subst q
   rfl
 
-theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_P6L
+theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
@@ -221,7 +222,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_
       (riemannianBallOf (A.toHistory.stageMetric (Fin.last H.eventCount) t) p.val ρ) at hvol
   rwa [hmetric] at hvol
 
-theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L
+theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint_flow_ball
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
@@ -271,14 +272,14 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incomingFootprint_
         (riemannianBallOf L.metric p B.radius) := by
   have hstart : c ≤ s - B.radius ^ 2 :=
     (hB.1 ⟨le_rfl, sub_le_self s (sq_nonneg B.radius)⟩).1
-  apply H.terminal_volume_ball_ge_of_tested_incomingFootprint_P6L G L hinit hs first K
+  apply H.terminal_volume_ball_ge_of_tested_incoming_footprint G L hinit hs first K
     S.base.metric hslabs hlast U p hpU B.radius_pos hrσ (s - B.radius ^ 2) hcompact
     (hfirst.trans hstart) le_rfl B.set himage.ge
   · intro v hv z hz
     exact hB.2 v ⟨hv.1, hv.2.le⟩ z hz
   · exact htested
 
-theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L
+theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incoming_footprint_flow_ball
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
@@ -344,7 +345,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
   have hphysical : IsCompact (riemannianClosedBallOf L.metric p B.radius) := by
     rw [← riemannianClosedBallOf_scaleMetric Q hQ, hscale]
     exact hsmall
-  have hv := H.terminal_volume_ball_ge_of_tested_incomingFootprint_flow_ball_P6L G L hinit hs
+  have hv := H.terminal_volume_ball_ge_of_tested_incoming_footprint_flow_ball G L hinit hs
     first K hfirst hcs S hslabs hlast U p hpU B hB hphysical himage hrσ htested
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscaled :=

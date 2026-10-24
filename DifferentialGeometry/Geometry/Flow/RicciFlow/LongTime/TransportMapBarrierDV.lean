@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
 omit [FiniteDimensional ℝ E] [T2Space A] in
-theorem SmoothDiskExtension.area_comp_of_pairing_DV
+theorem SmoothDiskExtension.area_comp_of_pairing
     (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (hGι : ∀ (p : A) (v w : TangentSpace 𝓘(ℝ, E) p), G.inner p v w =
@@ -43,7 +44,7 @@ theorem SmoothDiskExtension.area_comp_of_pairing_DV
   rfl
 
 omit [FiniteDimensional ℝ E] [T2Space A] in
-theorem SmoothDiskExtension.area_transport_map_DV
+theorem SmoothDiskExtension.area_transport_map
     (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (hGι : ∀ (p : A) (v w : TangentSpace 𝓘(ℝ, E) p), G.inner p v w =
@@ -60,7 +61,7 @@ theorem SmoothDiskExtension.area_transport_map_DV
     ext z
     exact hv z
   rw [hveq]
-  exact SmoothDiskExtension.area_comp_of_pairing_DV ι hι G g hGι hw
+  exact Geometry.SmoothDiskExtension.area_comp_of_pairing ι hι G g hGι hw
 
 end Pairing
 
@@ -72,7 +73,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem exists_C1_barrier_of_transport_map_DV
+theorem exists_C1_barrier_of_transport_map
     (O : ObservationTower P g) {A : ℝ → ℝ} {S : Set ℝ}
     {Cls : (s : ℝ) → C(closedDisk, (postStage O s).Carrier) → Prop}
     (hle : ∀ s ∈ S, ∀ v : C(closedDisk, (postStage O s).Carrier), Cls s v →
@@ -105,19 +106,19 @@ theorem exists_C1_barrier_of_transport_map_DV
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter_DV hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
+  refine hu.exists_C1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
     (A := A) (S := S) ?_ hmin hb
   filter_upwards [hspan, hI] with s hs hsI hsS
   have hcont : Continuous fun z => ι s (Φ s (u z)) :=
     (hιsm s hsI).continuous.comp ((Φ s).continuous.comp u.continuous)
   let v : C(closedDisk, (postStage O s).Carrier) := ⟨fun z => ι s (Φ s (u z)), hcont⟩
   have h1 := hle s hsS v (hs hsS v fun z => rfl)
-  have h2 := SmoothDiskExtension.area_transport_map_DV (ι s) (hιsm s hsI) (G s)
+  have h2 := SmoothDiskExtension.area_transport_map (ι s) (hιsm s hsI) (G s)
     (postMetric O s) (hGι s hsI) (Φ s) hu v fun z => rfl
   rw [h2] at h1
   exact h1
 
-theorem exists_C1_barrier_exteriorDiskArea_of_transport_map_DV
+theorem exists_C1_barrier_exteriorDiskArea_of_transport_map
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {t₀ : ℝ}
     {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -149,9 +150,9 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport_map_DV
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = exteriorDiskArea O W T γ t₀ ∧
       (∀ s ∈ V ∩ Set.Ici T, exteriorDiskArea O W T γ s ≤ F s) ∧ d < b := by
-  exact exists_C1_barrier_of_transport_map_DV O (A := exteriorDiskArea O W T γ)
+  exact exists_C1_barrier_of_transport_map O (A := exteriorDiskArea O W T γ)
     (S := Set.Ici T) (Cls := fun s v => ∃ hs : T ≤ s, isExteriorSpanningDisk (W s) (γ s hs) v)
-    (fun s _ v ⟨hs, hv⟩ => exteriorDiskArea_le_of_isExteriorSpanningDisk_DV O W T γ hs hv)
+    (fun s _ v ⟨hs, hv⟩ => exteriorDiskArea_le_of_isExteriorSpanningDisk O W T γ hs hv)
     ι hI hιsm hGι hG ht₀ hTn hTn₀ hΦ hΦ₀ hu hconf hharm
     (hspan.mono fun s hs hsS v hv => ⟨hsS, hs hsS v hv⟩) hmin hb
 

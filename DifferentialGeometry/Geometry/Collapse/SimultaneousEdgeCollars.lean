@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 
@@ -452,7 +453,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
     have hL : 0 < 10000 * Δ + κ₀⁻¹ :=
       add_pos (mul_pos (by norm_num) hΔpos) (inv_pos.mpr hκ₀)
     have hz' : z ∈ ball p ((10000 * Δ + κ₀⁻¹) * ρ p) := by
-      refine ball_subset_ball ?_ hz
+      refine _root_.Metric.ball_subset_ball ?_ hz
       rw [add_mul, mul_assoc]
       exact le_add_of_nonneg_right (mul_nonneg (inv_nonneg.mpr hκ₀.le) hρp.le)
     refine (hsecL _ hL hακ p z hz').mono ?_

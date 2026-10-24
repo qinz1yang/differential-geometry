@@ -15,11 +15,11 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 
-local instance cellCharts_LFR54ROW (m : ℕ) :
+local instance cellCharts (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc m
 
-local instance cellSmooth_LFR54ROW (m : ℕ) : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
+local instance cellSmooth (m : ℕ) : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold m
 
 section Trivial

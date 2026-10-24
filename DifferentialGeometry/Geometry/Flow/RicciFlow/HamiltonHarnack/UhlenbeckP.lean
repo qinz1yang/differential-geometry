@@ -14,10 +14,10 @@ import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Curvature.RicciPullbackDerivative
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
-import DifferentialGeometry.Tensor.Alternating.Defs
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 import DifferentialGeometry.Geometry.Curvature.PIdentities
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 set_option autoImplicit false
 

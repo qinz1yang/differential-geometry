@@ -17,20 +17,20 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] dihedralTinyMetricSpace_CHI
+attribute [local instance] dihedralTinyMetricSpace
 
 theorem exists_fc33_row_dihedralTiny_BAS (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
-        (dihedralRowZ5_GAFD β₂ γc Lmax σs ζ h).toLocalChartPacketsC14D.toLocalChartPacketsC14
+        (dihedralRowZ5 β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
-      (dihedralRowZ5_GAFD β₂ γc Lmax σs ζ h).circle.centres = ∅ ∧
-        (dihedralRowZ5_GAFD β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧
-        (dihedralRowZ5_GAFD β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
-        type_of% (C.toChain.fc33_row_BAS C.rough C.c_lt_adj) := by
-  exact (exists_gaf02ChainEJA_rowsZ5_dihedralTiny_GAFD Kj).imp fun _ h => h.imp fun _ h =>
+      (dihedralRowZ5 β₂ γc Lmax σs ζ h).circle.centres = ∅ ∧
+        (dihedralRowZ5 β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧
+        (dihedralRowZ5 β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
+        type_of% (C.toChain.row C.rough C.c_lt_adj) := by
+  exact (exists_gaf02ChainEJA_rowsZ5_dihedralTiny Kj).imp fun _ h => h.imp fun _ h =>
     h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
     h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ => ⟨rfl, rfl, rfl, C.toChain.fc33_row_BAS C.rough C.c_lt_adj⟩
+    h.imp fun C _ => ⟨rfl, rfl, rfl, C.toChain.row C.rough C.c_lt_adj⟩
 
 end DifferentialGeometry.Geometry.Collapse

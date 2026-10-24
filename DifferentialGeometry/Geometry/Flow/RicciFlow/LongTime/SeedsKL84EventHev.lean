@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84EventSeed
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hev_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hev {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     ∀ n, ∀ {a t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon} {τ r K Λ : ℝ},
       0 < τ → 0 < r → 0 < K → 1 ≤ Λ → 2 * (9 * K) < Λ ^ 2 → Real.exp (9 * K * τ) < 2 →
@@ -33,6 +34,6 @@ theorem hev_S94 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ (i : Fin (F.tower.history n).toHistory.eventCount), (F.tower.history n).toHistory.activeStage a ≤ i.castSucc → i.succ ≤ (F.tower.history n).toHistory.activeStage t →
         ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
       (F.tower.history n).toHistory.isTracedRegion t p (2 * r) (τ * r ^ 2) (K / r ^ 2) :=
-  fun n => record_seed_tracedRegion_event_S94 (F.tower.history n).toHistory Hp.parameters (Hp.records n)
+  fun n => record_seed_tracedRegion_event (F.tower.history n).toHistory Hp.parameters (Hp.records n)
 
 end DifferentialGeometry.RicciFlow.LongTime

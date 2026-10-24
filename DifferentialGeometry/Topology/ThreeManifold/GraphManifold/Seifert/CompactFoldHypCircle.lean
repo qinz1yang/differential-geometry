@@ -17,7 +17,7 @@ def hcirc (v z : ℂ) (t : ℝ) : ℂ := mobInv v (mob v z * exp ((t : ℂ) * I)
 def hrad (v z : ℂ) : ℂ := mob v z * (1 - conj v * z) ^ 2 / (1 - (normSq v : ℂ))
 
 theorem norm_mul_exp (m : ℂ) (t : ℝ) : ‖m * exp ((t : ℂ) * I)‖ = ‖m‖ := by
-  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 section Disc
 

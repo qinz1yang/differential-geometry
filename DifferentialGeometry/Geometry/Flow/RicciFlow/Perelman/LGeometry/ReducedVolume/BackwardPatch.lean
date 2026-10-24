@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PatchVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Connector
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Set Bundle Manifold MeasureTheory DifferentialGeometry

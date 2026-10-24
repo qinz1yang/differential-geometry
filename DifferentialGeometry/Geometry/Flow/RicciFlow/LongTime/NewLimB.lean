@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HComp
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLim
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,14 +18,14 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem newLimCoreB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
-    (hcpt : 0 < wstar → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S wstar →
+    (hcpt : 0 < wstar → ∀ S : LatePointSequence F, IsWThickSequence S wstar →
       ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
-        PointedSmoothConverges_S13 (S.subsequence σ hσ) M)
+        PointedSmoothConverges (S.subsequence σ hσ) M)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -32,7 +33,7 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -46,14 +47,14 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
+          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
           (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -63,7 +64,7 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
+                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
   obtain ⟨εT, RT, TT, kT, hεT, hTT, hthick⟩ := hthickW
   refine ⟨εT, max RT 1, kT, hεT, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
   intro t ht hreg
@@ -71,11 +72,11 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain rfl : t = fun m => (s m).time := funext fun m => (hs m).symm
   intro q hgood hesc
   obtain ⟨M₀, hM₀⟩ := Filter.eventually_atTop.1 (ht.eventually_ge_atTop TT)
-  let S : LatePointSequence_S13 F :=
+  let S : LatePointSequence F :=
     { slices := fun j => s (j + M₀)
       times_tendsto := ht.comp (Filter.tendsto_add_atTop_nat M₀)
-      point := fun j => sliceCast_CX4 (s (j + M₀)) (q (j + M₀) H.basepoint) }
-  have hthickS : IsWThickSequence_S13 S wstar := by
+      point := fun j => sliceCast (s (j + M₀)) (q (j + M₀) H.basepoint) }
+  have hthickS : IsWThickSequence S wstar := by
     intro j
     obtain ⟨R'', hR'', hsm, hinj, hck⟩ := hgood (j + M₀)
     have hbp : H.basepoint ∈ riemannianBallOf H.metric H.basepoint (1 + 1) := by
@@ -84,7 +85,7 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact ENNReal.ofReal_pos.mpr (by norm_num)
     obtain ⟨r, hr, hcr, hv⟩ := hthick _ (hM₀ (j + M₀) (Nat.le_add_left M₀ j)) (q (j + M₀)) R''
       (le_trans (le_max_left _ _) hR'') hsm hinj (fun k'' hk p hp => hck k'' hk p hp) H.basepoint hbp
-    have T := thickTransport_O68 (postStage_eq_sliceStage_CX4 (s (j + M₀)))
+    have T := thickTransport (postStage_eq_sliceStage (s (j + M₀)))
       (postMetric F.observation (s (j + M₀)).time) (s (j + M₀)).metric
       (postMetric_regularSlice F.observation (s (j + M₀))) (s (j + M₀)).time⁻¹
       (inv_pos.mpr (s (j + M₀)).positive)
@@ -97,8 +98,8 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨Φ, C, hcan⟩ := hconv
   refine ⟨fun m => σ' m + M₀, fun a b hab => Nat.add_lt_add_right (hσ' hab) M₀, H',
     S.subsequence σ' hσ', fun j => hthickS (σ' j), ⟨Φ, C, hcan⟩, ?_,
-    fun m => sliceApprox_O32 (S.subsequence σ' hσ') H' Φ m, ?_,
-    hconvS_O32 F H' (S.subsequence σ' hσ') Φ C hcan⟩
+    fun m => sliceApprox (S.subsequence σ' hσ') H' Φ m, ?_,
+    hconvS F H' (S.subsequence σ' hσ') Φ C hcan⟩
   · intro i R
     obtain ⟨M, hM⟩ := hesc i R
     refine ⟨M, fun j hj hij => ?_⟩
@@ -109,14 +110,14 @@ theorem newLimCoreB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro m
     exact eq_of_heq ((cast_heq _ _).trans ((heq_of_eq (Φ.basepoint_map m)).trans (cast_heq _ _)))
 
-theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem newLimRegB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
-    (hcpt : 0 < wstar → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S wstar →
+    (hcpt : 0 < wstar → ∀ S : LatePointSequence F, IsWThickSequence S wstar →
       ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
-        PointedSmoothConverges_S13 (S.subsequence σ hσ) M)
+        PointedSmoothConverges (S.subsequence σ hσ) M)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -124,7 +125,7 @@ theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -138,14 +139,14 @@ theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
           (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -155,17 +156,17 @@ theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
           ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
             riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr_O19 H H'.metric 1 f k p < ξ / 3 := by
+              ckErr H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   obtain ⟨ε₀, R₀, k₀, hε₀, hR₀, hcore⟩ :=
-    newLimCoreB_O75 F H wstar old Hold sold mold hw hcpt hthickW
-  obtain ⟨εc, Rc, kc, hεc, _hRc, δ, r, m', hδ, hr, hcomp⟩ := hComp_O73 F H ξ n' hξ
+    newLimCoreB F H wstar old Hold sold mold hw hcpt hthickW
+  obtain ⟨εc, Rc, kc, hεc, _hRc, δ, r, m', hδ, hr, hcomp⟩ := hComp F H ξ n' hξ
   refine ⟨min ε₀ εc, max R₀ Rc, max k₀ kc, lt_min hε₀ hεc,
     lt_of_lt_of_le hR₀ (le_max_left _ _), ?_⟩
   intro t ht hreg q hgood hesc
@@ -182,14 +183,14 @@ theorem newLimRegB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (min_le_right _ _)) hU' hψs hψe hψck (hψbp I)
   exact ⟨σ, hσ, H', S', hthS, hconvS, hescS, ψ, hψbp, hψ, U, f, hU, hfs, hfe, hfck⟩
 
-theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hNewLim_of_partsB {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (hw : 0 < wstar)
-    (hcpt : 0 < wstar → ∀ S : LatePointSequence_S13 F, IsWThickSequence_S13 S wstar →
+    (hcpt : 0 < wstar → ∀ S : LatePointSequence F, IsWThickSequence S wstar →
       ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ M : FiniteVolumeHyperbolicModel.{u},
-        PointedSmoothConverges_S13 (S.subsequence σ hσ) M)
+        PointedSmoothConverges (S.subsequence σ hσ) M)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,
         ∀ (s : ℝ) (hs : T₀ ≤ s) (q : H.Carrier → (postStage F.observation s).Carrier) (R'' : ℝ),
@@ -197,7 +198,7 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -211,14 +212,14 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-          IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+        ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+          IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
           (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-            S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+            S'.point j ∉ sliceCast (S'.slices j) ''
               (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
           ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
             (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -228,13 +229,13 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr_O19 H H'.metric 1 f k p < ξ / 3) →
+                ckErr H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -242,14 +243,14 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-          IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+        ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+          IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
           (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-            S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+            S'.point j ∉ sliceCast (S'.slices j) ''
               (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
           ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
             (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -259,13 +260,13 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr_O19 H H'.metric 1 f k p < ξ / 3) :
+                ckErr H H'.metric 1 f k p < ξ / 3) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -273,14 +274,14 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          ckErr_S45 H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence_S13 F),
-        IsWThickSequence_S13 S' wstar ∧ PointedSmoothConverges_S13 S' H' ∧
+      ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
+        IsWThickSequence S' wstar ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S'.slices j).time,
-          S'.point j ∉ sliceCast_CX4 (S'.slices j) ''
+          S'.point j ∉ sliceCast (S'.slices j) ''
             (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) ∧
         ∃ ψ : (m : ℕ) → H'.Carrier → (postStage F.observation (t (σ m))).Carrier,
           (∀ m, ψ m H'.basepoint = q (σ m) H.basepoint) ∧
@@ -290,14 +291,14 @@ theorem hNewLim_of_partsB_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                ckErr_S45 H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
           ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
             riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr_O19 H H'.metric 1 f k p < ξ / 3 :=
-  hNewLim_O68 F H wstar old Hold sold mold hEvt
-    (newLimRegB_O75 F H wstar old Hold sold mold hw hcpt hthickW)
+              ckErr H H'.metric 1 f k p < ξ / 3 :=
+  hNewLim F H wstar old Hold sold mold hEvt
+    (newLimRegB F H wstar old Hold sold mold hw hcpt hthickW)
 
 end DifferentialGeometry.RicciFlow.LongTime

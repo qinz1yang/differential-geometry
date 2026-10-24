@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local instance diskCharts_ASML1F : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance fact_finrank_three_ASML1F :
+local instance fact_finrank_three :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem northPole_val : ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -136,7 +136,7 @@ theorem exists_capRegion_capMap_eq {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 
   have hyinner : 0 < ⟪y, ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3))⟫_ℝ := by
     rw [hy, inner_smul_left]
-    simp only [RCLike.conj_to_real]
+    simp only [_root_.RCLike.conj_to_real]
     exact mul_pos hr hinner
   have hyr : 1 - 2 * ε < ‖y‖ := by rw [hyn]; simp only [r]; linarith
   cases b
@@ -176,7 +176,7 @@ theorem southCapMap_injOn {ε : ℝ} {x x' : EuclideanSpace ℝ (Fin 3)} (hx : S
         EuclideanSpace ℝ (Fin 3))⟫_ℝ) hN
     rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection _ hz0, inner_smul_left,
       inner_north_south] at hd
-    simp only [RCLike.conj_to_real] at hd
+    simp only [_root_.RCLike.conj_to_real] at hd
     have hpos : 0 < ‖z‖⁻¹ := inv_pos.mpr (norm_pos_iff.mpr hz0)
     nlinarith [mul_pos hpos hin]
   have hx0 : x ≠ 0 := fun h0 => by

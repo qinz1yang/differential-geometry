@@ -44,7 +44,7 @@ theorem compactDualCutBoundary_outerArc_eq_splitBoundary_inter_frontier
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.outerArc q) =
       compactDualCutBoundary M K hKM (.splitDisk q.1) ∩ frontier K.space := by
   let dNative : DecidableEq E3 := inferInstance
@@ -118,7 +118,7 @@ theorem compactDualOuterArc_eq_splitBoundary_inter_complement
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (q : Section34CompactOuterEdgeIndex K K) :
+    (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K) :
     compactDualCutCell M K hKM (.outerArc q) =
       compactDualCutBoundary M K hKM (.splitDisk q.1) ∩ closure (M.space \ K.space) := by
   let dNative : DecidableEq E3 := inferInstance
@@ -165,7 +165,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
-    (hint : K.space ⊆ interior M.space) (o : Section34CompactOuterVertexIndex K K) :
+    (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K) :
     compactDualCutCell M K hKM (.outerFace o) =
       (compactDualVertexBall M K o.1 ∩ frontier (compactDualNeighborhood M K)) ∩
         closure (M.space \ K.space) := by
@@ -215,7 +215,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
     hint hvL hvBNative
   have hU : (⋃ e : {e : Finset E3 // e ∈ L.faces ∧ e.card = 2},
       (splittingDisk M e.1 (hKM ((restrict_faces_subset K _) e.2.1))).space) =
-        ⋃ e : Section34CompactEdgeIndex K K, compactDualSplitDisk M K hKM e := by
+        ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e := by
     ext x
     constructor
     · intro hx

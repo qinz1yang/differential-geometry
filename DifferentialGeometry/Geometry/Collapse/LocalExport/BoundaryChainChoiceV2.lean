@@ -14,56 +14,56 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def boundaryChainCutoffConst_BAUGD : ℝ :=
-  max cutoffZeroConst_BAUGD (max cutoffOneConst_BAUGP2 cutoffTwoConst_BAUGP2)
+def boundaryChainCutoffConst : ℝ :=
+  max cutoffZeroConst (max cutoffOneConst cutoffTwoConst)
 
-theorem boundaryChainCutoffConst_nonneg_BAUGD : 0 ≤ boundaryChainCutoffConst_BAUGD :=
-  le_max_of_le_left cutoffZeroConst_nonneg_BAUGD
+theorem boundaryChainCutoffConst_nonneg : 0 ≤ boundaryChainCutoffConst :=
+  le_max_of_le_left cutoffZeroConst_nonneg
 
-structure BoundaryChainChoiceValidity_BAUGD (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Prop where
+structure BoundaryChainChoiceValidity (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Prop where
   quality : ∀ j, 0 < Γ j ∧ Γ j < 1 ∧ Sg j < Γ j / 250 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
     eg j < Γ j * Sg j / 100
-  graph : Sg 0 < Γ 0 ^ 3 / (125 * (tcpGraphConst + 2 * bmConst_BAUGC)) ∧
-    Sg 1 < Γ 1 ^ 3 / (125 * (egpGraphConst + 2 * bmConst_BAUGC)) ∧
-    Sg 2 < Γ 2 ^ 3 / (125 * (sgpGraphBound + 2 * bmConst_BAUGC))
-  os : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega_BAS + 1)) ∧ eg j < Sg j / 1000 ∧
-    2 * eg j < 1 / (48 * gafGraphOmega_BAS)
+  graph : Sg 0 < Γ 0 ^ 3 / (125 * (tcpGraphConst + 2 * bmConst)) ∧
+    Sg 1 < Γ 1 ^ 3 / (125 * (egpGraphConst + 2 * bmConst)) ∧
+    Sg 2 < Γ 2 ^ 3 / (125 * (sgpGraphBound + 2 * bmConst))
+  os : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega + 1)) ∧ eg j < Sg j / 1000 ∧
+    2 * eg j < 1 / (48 * gafGraphOmega)
   one_sheet : ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * Sg j * Rr ≤ rx →
-    (2 * eg j + 25 / 12 * (1 + gafGraphOmega_BAS) * Ξ j * Sg j) * Rr < Sg j * Rr / 100 ∧
-      Sg j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega_BAS)
-  rank_margin : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega_BAS)
+    (2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξ j * Sg j) * Rr < Sg j * Rr / 100 ∧
+      Sg j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega)
+  rank_margin : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega)
   sigma_le : ∀ j, Sg j < Ξ j / 10000
   cw_nonneg : ∀ j, 0 ≤ cw j
   c_lt_adj : c 2 < cadj
   c_two_lt : c 2 < 1 / 1000
   c_two_lt_E4 : c 2 < 1 / 100000
 
-def boundaryChoiceGraphConst_BAUGD : Fin 3 → ℝ :=
-  ![2 * (tcpGraphConst + 2 * bmConst_BAUGC) + 3, 2 * (egpGraphConst + 2 * bmConst_BAUGC) + 3,
-    2 * (sgpGraphBound + 2 * bmConst_BAUGC) + 3]
+def boundaryChoiceGraphConst : Fin 3 → ℝ :=
+  ![2 * (tcpGraphConst + 2 * bmConst) + 3, 2 * (egpGraphConst + 2 * bmConst) + 3,
+    2 * (sgpGraphBound + 2 * bmConst) + 3]
 
-def boundaryPlaneGraphConst_BAUGD : Fin 3 → ℝ :=
-  ![tcpGraphConst + 2 * bmConst_BAUGC, egpGraphConst + 2 * bmConst_BAUGC,
-    sgpGraphBound + 2 * bmConst_BAUGC]
+def boundaryPlaneGraphConst : Fin 3 → ℝ :=
+  ![tcpGraphConst + 2 * bmConst, egpGraphConst + 2 * bmConst,
+    sgpGraphBound + 2 * bmConst]
 
-theorem boundaryPlaneGraphConst_pos_BAUGD (j : Fin 3) : 0 < boundaryPlaneGraphConst_BAUGD j := by
-  have hP := one_le_bmConst_BAUGC
+theorem boundaryPlaneGraphConst_pos (j : Fin 3) : 0 < boundaryPlaneGraphConst j := by
+  have hP := one_le_bmConst
   fin_cases j
   · have := one_le_tcpGraphConst
-    change 0 < tcpGraphConst + 2 * bmConst_BAUGC
+    change 0 < tcpGraphConst + 2 * bmConst
     linarith
-  · have := egpGraphConst_pos_KC4
-    change 0 < egpGraphConst + 2 * bmConst_BAUGC
+  · have := edgeGraphBound_pos
+    change 0 < egpGraphConst + 2 * bmConst
     linarith
-  · have := sgpGraphBound_pos_GAF8
-    change 0 < sgpGraphBound + 2 * bmConst_BAUGC
+  · have := slim_graph_bound_pos
+    change 0 < sgpGraphBound + 2 * bmConst
     linarith
 
-theorem boundaryChoiceGraphConst_eq_BAUGD (j : Fin 3) :
-    boundaryChoiceGraphConst_BAUGD j = 2 * boundaryPlaneGraphConst_BAUGD j + 3 := by
+theorem boundaryChoiceGraphConst_eq (j : Fin 3) :
+    boundaryChoiceGraphConst j = 2 * boundaryPlaneGraphConst j + 3 := by
   fin_cases j <;> rfl
 
-theorem sigma_lt_of_graph_BAUGD {Sg Γ C : ℝ} (hC : 0 < C) (hΓ : 0 < Γ) (hΓ1 : Γ ≤ 1)
+theorem sigma_lt_of_graph {Sg Γ C : ℝ} (hC : 0 < C) (hΓ : 0 < Γ) (hΓ1 : Γ ≤ 1)
     (h : Sg < Γ ^ 3 / (100 * (2 * C + 3))) : Sg < Γ / 250 ∧ Sg < Γ ^ 3 / (125 * C) := by
   have hΓ3 : 0 < Γ ^ 3 := by positivity
   have hΓ3le : Γ ^ 3 ≤ Γ := by
@@ -80,16 +80,16 @@ theorem sigma_lt_of_graph_BAUGD {Sg Γ C : ℝ} (hC : 0 < C) (hΓ : 0 < Γ) (hΓ
         apply div_le_div_of_nonneg_left hΓ3.le (by positivity)
         nlinarith
 
-theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
+theorem boundary_chain_choice (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < cadj)
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ Γ Sg eg c : Fin 3 → ℝ),
       (∀ j, Ξ j = Ξf j (Γ j) ∧ 0 < Ξ j ∧ Ξ j < 1 / 10 ∧
-        Cfs15ModulusAtV2 (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
+        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξf j (Γ j))⁻¹ + 2) < 1 ∧ 0 < Sg j ∧
         128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 < c j ∧ c j ≤ 1 / 512) ∧
       c 0 ≤ c 1 ∧ c 1 ≤ c 2 ∧
       ∀ cw : Fin 3 → ℝ, (∀ j, 0 ≤ cw j) →
-        BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj ∧
+        BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧
         ((∀ j, 0 < Ξ j ∧ 0 < Sg j ∧ 128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 ≤ eg j ∧
             Sg j ≤ Ξ j / 10000 ∧ 0 ≤ cw j) ∧
           5 / 3 * Ξ 0 * Sg 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
@@ -102,16 +102,16 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
           (c 1 + (5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
           ((5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1) * bcut * (L₀ + c 1) +
               Ξ 2 * (L₀ + c 1) + eg 2 + 2 * c 1) < c 2) := by
-  choose θ hθ Ξf hΞf using fun st : Fin 3 => cfs15_shared_modulus_GAFS4 (gafStageDim st) Kj
+  choose θ hθ Ξf hΞf using fun st : Fin 3 => shared_modulus (gafStageDim st) Kj
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξf st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞf st).2 Γ hΓ hθΓ).1
     rw [hm]
     positivity
-  have hCg : ∀ j, 0 < boundaryChoiceGraphConst_BAUGD j := fun j => by
-    rw [boundaryChoiceGraphConst_eq_BAUGD]
-    have := boundaryPlaneGraphConst_pos_BAUGD j
+  have hCg : ∀ j, 0 < boundaryChoiceGraphConst j := fun j => by
+    rw [boundaryChoiceGraphConst_eq]
+    have := boundaryPlaneGraphConst_pos j
     linarith only [this]
-  have hΩ := one_le_gafGraphOmega_BAS
+  have hΩ := one_le_gafGraphOmega
   have hcadj' : 0 < min cadj (1 / 100000) := lt_min hcadj (by norm_num)
   obtain ⟨c, Γ, S, eg, h⟩ := exists_three_stage_adjustment_choice_below Ξf θ hθ hpos
     (fun st => (hΞf st).1) _ hcadj' hb hκ hL hΩ hCg
@@ -158,11 +158,11 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
   · have hΓ1 : ∀ j, Γ j ≤ 1 := fun j => by
       obtain ⟨-, -, -, -, hΓc, -⟩ := (hj j).1
       linarith only [hΓc, hc512 j]
-    have hsz : ∀ j, S j < Γ j / 250 ∧ S j < Γ j ^ 3 / (125 * boundaryPlaneGraphConst_BAUGD j) :=
+    have hsz : ∀ j, S j < Γ j / 250 ∧ S j < Γ j ^ 3 / (125 * boundaryPlaneGraphConst j) :=
       fun j => by
         obtain ⟨-, -, -, hΓ, -, -, -, -, -, -, -, -, hSC, -⟩ := (hj j).1
-        rw [boundaryChoiceGraphConst_eq_BAUGD] at hSC
-        exact sigma_lt_of_graph_BAUGD (boundaryPlaneGraphConst_pos_BAUGD j) hΓ (hΓ1 j) hSC
+        rw [boundaryChoiceGraphConst_eq] at hSC
+        exact sigma_lt_of_graph (boundaryPlaneGraphConst_pos j) hΓ (hΓ1 j) hSC
     refine ⟨fun j => ?_, ⟨(hsz 0).2, (hsz 1).2, (hsz 2).2⟩, fun j => ?_, fun j Rr rx hRr hrx => ?_,
       fun j ν hνe => ?_, fun j => (hj j).1.2.2.2.2.2.2.2.2.2.2.1, hcw,
       hA.1.trans_le (min_le_left _ _), hA.2.1, hA.1.trans_le (min_le_right _ _)⟩
@@ -172,23 +172,23 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
       exact ⟨hΞΩ, heS, he48⟩
     · obtain ⟨-, -, -, -, -, -, -, hΞΩ, hS, -, -, -, -, he, -, -, heS, -⟩ := (hj j).1
       have hΞj := hΞpos j
-      have hΩ1 : 0 < gafGraphOmega_BAS + 1 := by linarith only [hΩ]
-      have hΞ' : (1 + gafGraphOmega_BAS) * Ξf j (Γ j) < 1 / 1000 := by
-        rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega_BAS + 1))] at hΞΩ
+      have hΩ1 : 0 < gafGraphOmega + 1 := by linarith only [hΩ]
+      have hΞ' : (1 + gafGraphOmega) * Ξf j (Γ j) < 1 / 1000 := by
+        rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega + 1))] at hΞΩ
         nlinarith only [hΞΩ]
       have hSR : 0 < S j * Rr := mul_pos hS hRr
       refine ⟨?_, ?_, ?_⟩
-      · have h1 : 25 / 12 * (1 + gafGraphOmega_BAS) * Ξf j (Γ j) * S j ≤
+      · have h1 : 25 / 12 * (1 + gafGraphOmega) * Ξf j (Γ j) * S j ≤
             25 / 12 * (1 / 1000) * S j := by
           have := mul_le_mul_of_nonneg_right hΞ'.le hS.le
           nlinarith only [this]
-        have h2 : 2 * eg j + 25 / 12 * (1 + gafGraphOmega_BAS) * Ξf j (Γ j) * S j < S j / 100 := by
+        have h2 : 2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξf j (Γ j) * S j < S j / 100 := by
           nlinarith only [heS, h1, hS]
         have := mul_lt_mul_of_pos_right h2 hRr
         nlinarith only [this]
       · nlinarith only [hrx, hSR]
-      · rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega_BAS + 1))] at hΞΩ
-        rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 2 * gafGraphOmega_BAS)]
+      · rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega + 1))] at hΞΩ
+        rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 2 * gafGraphOmega)]
         nlinarith only [hΞΩ, hΞj, hΩ]
     · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, he48⟩ := (hj j).1
       linarith only [he48, hνe]
@@ -199,15 +199,15 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
 
 theorem boundaryChain_choice_V2_actual_BAUGD (Kj : ℕ) {cadj L₀ : ℝ} (hcadj : 0 < cadj)
     (hL : 0 ≤ L₀) :
-    cutoffZeroConst_BAUGD ≤ boundaryChainCutoffConst_BAUGD ∧
-    cutoffOneConst_BAUGP2 ≤ boundaryChainCutoffConst_BAUGD ∧
-    cutoffTwoConst_BAUGP2 ≤ boundaryChainCutoffConst_BAUGD ∧
+    cutoffZeroConst ≤ boundaryChainCutoffConst ∧
+    cutoffOneConst ≤ boundaryChainCutoffConst ∧
+    cutoffTwoConst ≤ boundaryChainCutoffConst ∧
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ Γ Sg eg c : Fin 3 → ℝ), (∀ j, Ξ j = Ξf j (Γ j)) ∧
-      ∀ cw : Fin 3 → ℝ, (∀ j, 0 ≤ cw j) → BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj := by
+      ∀ cw : Fin 3 → ℝ, (∀ j, 0 ≤ cw j) → BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj := by
   refine ⟨le_max_left _ _, (le_max_left _ _).trans (le_max_right _ _),
     (le_max_right _ _).trans (le_max_right _ _), ?_⟩
-  obtain ⟨Ξf, Ξ, Γ, Sg, eg, c, h1, -, -, h⟩ := boundaryChain_choice_V2_BAUGD Kj (L₀ := L₀) hcadj
-    boundaryChainCutoffConst_nonneg_BAUGD cutoffKappa_pos_BAUGP2 hL
+  obtain ⟨Ξf, Ξ, Γ, Sg, eg, c, h1, -, -, h⟩ := boundary_chain_choice Kj (L₀ := L₀) hcadj
+    boundaryChainCutoffConst_nonneg cutoffKappa_pos hL
   exact ⟨Ξf, Ξ, Γ, Sg, eg, c, fun j => (h1 j).1, fun cw hcw => (h cw hcw).1⟩
 
 end DifferentialGeometry.Geometry.Collapse

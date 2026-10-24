@@ -18,70 +18,70 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedRegisterV4
+namespace ClosedStaticRegister
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
-theorem collar_le_RGC
-    (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
-    (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
+theorem collar_le
+    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+    (R : ClosedStaticRegister (earlyDataShared K) T) :
     0 < R.later.circle.γc ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 := by
-  have hg := hT.complete_caps_V4C.2.2.1
+  have hg := hT.complete_caps.2.2.1
   have hγc : R.later.circle.γc < 1 / 100 := by
     have h1 := R.later.γc_lt.trans_le (hg.circleUp_le _ _ _ _ _)
     exact h1.trans_le (min_le_right _ _)
-  have h3 := R.later.three_mul_βc_lt_β₂_VAL6
-  have h6 := R.later.β₂_lt_audit_VAL6
+  have h3 := R.later.three_mul_βc_lt_β₂
+  have h6 := R.later.β₂_lt_audit
   refine ⟨R.later.γc_pos, hγc, ?_⟩
   norm_num at h6 ⊢
   linarith only [h3, h6]
 
-theorem eps_lt_RGC
-    (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
-    (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
+theorem eps_lt
+    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+    (R : ClosedStaticRegister (earlyDataShared K) T) :
     R.later.err.co.ε < R.later.circle.γc / 2000 ∧ R.later.err.co.ε < 1 := by
-  have hrows := hT.complete_caps_V4C.2.2.2
-  have hsc : ClosedStrategyBelowV4 T (scaleStrategyV4 (earlyDataSharedV4 K)) :=
-    hrows.trans_VAL6 ((ClosedThresholdsV4.inf_below_left_VAL6 _ _).trans_VAL6
-      (ClosedThresholdsV4.inf_below_left_VAL6 _ _))
-  have hb := (closedScaleBudgetV4_of_below_VAL6 hsc R).2.2.2.1
+  have hrows := hT.complete_caps.2.2.2
+  have hsc : ClosedStrategyBelow T (scaleStrategy (earlyDataShared K)) :=
+    hrows.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
+      (ClosedStaticThresholds.inf_below_left _ _))
+  have hb := (closedScaleBudget_of_below hsc R).2.2.2.1
   have hΔΛ : 0 ≤ 300 * R.later.excl.Δ * R.later.scale.Λ :=
-    mul_nonneg (mul_nonneg (by norm_num) R.later.Δ_pos_VAL6.le) R.later.Λ_pos.le
+    mul_nonneg (mul_nonneg (by norm_num) R.later.Δ_pos.le) R.later.Λ_pos.le
   have hsq := Real.sqrt_nonneg (504000 / R.later.excl.Δ + 3780 * R.later.err.bd.τ)
   have hε := R.later.ε_pos
-  have hγc := (collar_le_RGC (K := K) (T := T) hT R).2.1
+  have hγc := (collar_le (K := K) (T := T) hT R).2.1
   constructor <;> linarith only [hb, hΔΛ, hsq, hε, hγc]
 
-theorem edpE_numerics_RGC
-    (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
-    (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
-    0 ≤ stageCwAt_V4C R.stage 0 ∧
-      R.stage.Sig 0 ≤ (earlyDataSharedV4 K).Ξ 0 (R.stage.Γ 0) / 10000 ∧
+theorem edpE_numerics
+    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (R : ClosedStaticRegister (earlyDataShared K) T) :
+    0 ≤ stageCwAt R.stage 0 ∧
+      R.stage.Sig 0 ≤ (earlyDataShared K).Ξ 0 (R.stage.Γ 0) / 10000 ∧
       R.stage.c 2 < 1 / 100000 ∧
       100 * (gafDerivativeBound + 1) *
-          (1 + gafCutoffConstant + 1 * stageCwAt_V4C R.stage 0 / R.stage.Sig 0) *
+          (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) *
           R.later.scale.Λ * R.later.excl.Δ < 1 / 1000000 ∧
       0 ≤ R.later.err.co.ε ∧ R.later.err.co.ε < 1 ∧ 0 < R.later.circle.γc ∧
       R.later.circle.γc ≤ 1 / 100 ∧ R.later.circle.βc ≤ 1 / 100000 := by
-  have hcollar := collar_le_RGC (K := K) (T := T) hT R
-  exact ⟨stageCwAt_nonneg_V4C R.stage 0, R.stage.sig_zero_le_RGC,
-    R.stage.c_two_bounds_RGC.2.2.1,
-    chain_scale_small_RGC (K := K) (T := T) hNb hcw R, R.later.ε_pos.le,
-    (eps_lt_RGC (K := K) (T := T) hT R).2, hcollar.1, hcollar.2.1.le, hcollar.2.2.le⟩
+  have hcollar := collar_le (K := K) (T := T) hT R
+  exact ⟨stageCwAt_nonneg R.stage 0, R.stage.sig_zero_le,
+    R.stage.c_two_bounds.2.2.1,
+    chain_scale_small (K := K) (T := T) hNb hcw R, R.later.ε_pos.le,
+    (eps_lt (K := K) (T := T) hT R).2, hcollar.1, hcollar.2.1.le, hcollar.2.2.le⟩
 
-end ClosedRegisterV4
+end ClosedStaticRegister
 
-namespace ClosedChainERowsSource_RGC
+namespace ClosedChainERowsSource
 
-variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
-  {R : ClosedRegisterV4 (earlyDataSharedV4 K) T} {W : CompactCarrier.{u}}
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem rim_rank_RGC
-    (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
-    (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (S : ClosedChainERowsSource_RGC K R M δ εr Λz) {j : M.X}
+theorem rim_rank
+    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (S : ClosedChainERowsSource K R M δ εr Λz) {j : M.X}
     (hj : j ∈ S.F.family.edge.centres) (p : M.X)
     (hp : p ∈ ball j (100 * R.later.excl.Δ * S.F.ρ j))
     (hη : |S.F.family.edge.coord j p| < 5 * R.later.excl.Δ)
@@ -89,17 +89,17 @@ theorem rim_rank_RGC
     (hg : |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector S.F.family.toLocalChartFamily
       S.F.family.zero ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (S.chain.toChain.E p)) /
         S.F.ρ j| < 4 * R.later.excl.Δ)
-    (hT4 : S.toRowsSource_RGC.height p = 4 * R.later.excl.Δ) :
+    (hT4 : S.toRowsSource.height p = 4 * R.later.excl.Δ) :
     Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
       ![fun z => EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector S.F.family.toLocalChartFamily
           S.F.family.zero ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (S.chain.toChain.E z)) /
-            S.F.ρ j, S.toRowsSource_RGC.height]) p) := by
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := R.edpE_numerics_RGC hT hNb hcw
-  have hrank := S.chain.toChain.edge_vertical_rank_EDPE (L := S.F.family.toLocalChartPacketsC14)
+            S.F.ρ j, S.toRowsSource.height]) p) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := R.edpE_numerics hT hNb hcw
+  have hrank := S.chain.toChain.edge_vertical_rank (L := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
     h1 h2 h3 h4 h5 h6 h7 h8 h9 hj
-  rw [S.height_fun_RGC] at hT4 ⊢
+  rw [S.height_fun] at hT4 ⊢
   exact (hrank p hp hη ht hg hT4).2.2.2.1
 
-end ClosedChainERowsSource_RGC
+end ClosedChainERowsSource
 
 end DifferentialGeometry.Geometry.Collapse

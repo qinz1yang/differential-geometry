@@ -7,7 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongSpectral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.CenteredJetBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
@@ -120,7 +120,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stageMetric_smoothUpTo_C11SP (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem stageMetric_smoothUpTo (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (hj : j = Fin.last H.eventCount → H.time j < H.horizon) :
     (H.stage j).MetricSmoothUpTo (H.stageMetric j) (H.stageDomain j) := by
   cases j using Fin.lastCases with
@@ -141,7 +141,7 @@ theorem stageMetric_smoothUpTo_C11SP (H : ObservedHistory.{u}) (j : Fin (H.event
     rw [hm, hd]
     exact (H.event i).incoming.smoothUpTo
 
-theorem exists_open_right_stageDomain_C11SP (H : ObservedHistory.{u})
+theorem exists_open_right_stageDomain (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {v : ℝ} (hv : v ∈ H.stageDomain j) :
     ∃ O : Set ℝ, IsOpen O ∧ v ∈ O ∧
       ∀ w, v ≤ w → w ≤ H.horizon → w ∈ O → w ∈ H.stageDomain j := by
@@ -158,7 +158,7 @@ theorem exists_open_right_stageDomain_C11SP (H : ObservedHistory.{u})
     rw [hd] at hv ⊢
     exact ⟨Iio (H.time i.succ), isOpen_Iio, hv.2, fun w hvw _ hwO => ⟨hv.1.trans hvw, hwO⟩⟩
 
-theorem stageDomain_ordConnected_C11SP (H : ObservedHistory.{u})
+theorem stageDomain_ordConnected (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : (H.stageDomain j).OrdConnected := by
   cases j using Fin.lastCases with
   | last =>
@@ -168,7 +168,7 @@ theorem stageDomain_ordConnected_C11SP (H : ObservedHistory.{u})
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
     exact ordConnected_Ico
 
-theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
+theorem commonFlow_closedGram (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (hpos : H.time (H.activeStage t) < t)
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -194,7 +194,7 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
     intro jj hjj
     let S' : SolutionOn (I := ThreeModel) (M := (H.stage jj.val).Carrier)
         (RealTimeInterval.closed a.val t.val hat) := { base := { metric := H.stageMetric jj.val } }
-    have hsm := stageMetric_smoothUpTo_C11SP H jj.val hjj
+    have hsm := stageMetric_smoothUpTo H jj.val hjj
     have hpb := SolutionOn.localPullback_chartGramMatrix_joint_contMDiffOn S' (f jj) (hf jj)
       (H.stageDomain jj.val)
       (fun y₀ i' k' => chartGramMatrix_joint_contMDiffOn (H.stageMetric jj.val)
@@ -219,8 +219,7 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
     hpos.trans_le t.2.2
   intro q hq
   rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
-  ·
-    obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain_C11SP H (H.activeStage a)
+  · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
     refine ((piece ja hja) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
     · rw [← hqa]; exact H.activeStage_mem a
@@ -228,8 +227,7 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
       rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
       exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
   · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    ·
-      refine ((piece jt hjt) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+    · refine ((piece jt hjt) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       · rw [hqt]; exact H.activeStage_mem t
       · refine mem_nhdsWithin.2 ⟨Ioi (H.time (H.activeStage t)) ×ˢ univ,
           isOpen_Ioi.prod isOpen_univ, ⟨hqt ▸ hpos, mem_univ _⟩, ?_⟩
@@ -239,10 +237,9 @@ theorem commonFlow_closedGram_C11SP (H : ObservedHistory.{u})
           have h := H.activeStage_mem (H.stageTime (H.activeStage t))
           rw [H.activeStage_stageTime] at h
           exact h
-        exact (stageDomain_ordConnected_C11SP H (H.activeStage t)).out hstart
+        exact (stageDomain_ordConnected H (H.activeStage t)).out hstart
           (H.activeStage_mem t) ⟨le_of_lt hrO, hrI.2⟩
-    ·
-      refine (hint q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+    · refine (hint q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
       refine mem_nhdsWithin.2 ⟨Ioo a.val t.val ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
         ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
       rintro r ⟨⟨hrO, -⟩, -, hrB⟩

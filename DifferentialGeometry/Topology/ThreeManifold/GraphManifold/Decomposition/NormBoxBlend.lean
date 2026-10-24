@@ -317,7 +317,6 @@ theorem fderiv_boxBlend_ne_zero {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) 
   rw [h] at this
   simp at this
 
-
 theorem smul_mem_rimBox_iff {ε r : ℝ} (hε : 0 < ε) {v : ℝ × ℝ} :
     ε • v ∈ rimBox (r * ε) ↔ v ∈ rimBox r := by
   simp only [rimBox, mem_ofPred_eq, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, abs_mul,
@@ -347,8 +346,8 @@ def boxScaling (ε : ℝ) (hε : 0 < ε) :
     exact hw
   left_inv' v _ := inv_smul_smul₀ hε.ne' v
   right_inv' w _ := smul_inv_smul₀ hε.ne' w
-  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM 2
-  open_target := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM (2 * ε)
+  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox 2
+  open_target := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox (2 * ε)
   contMDiffOn_toFun := (contDiff_const_smul ε).contMDiff.contMDiffOn
   contMDiffOn_invFun := (contDiff_const_smul ε⁻¹).contMDiff.contMDiffOn
 
@@ -390,8 +389,8 @@ def rimScaling (ε : ℝ) (hε : 0 < ε) :
   right_inv' p _ := by
     change (p.1, ε • ε⁻¹ • p.2) = p
     rw [smul_inv_smul₀ hε.ne']
-  open_source := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM 2).preimage continuous_snd
-  open_target := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM (2 * ε)).preimage continuous_snd
+  open_source := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox 2).preimage continuous_snd
+  open_target := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox (2 * ε)).preimage continuous_snd
   contMDiffOn_toFun := (contMDiff_rimScaleMap ε).contMDiffOn
   contMDiffOn_invFun := (contMDiff_rimScaleMap ε⁻¹).contMDiffOn
 

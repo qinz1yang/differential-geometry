@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FamilyIsotopyCores
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +15,11 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
+theorem exists_regionHomeo_of_window {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (N : ℕ)
     (Fs Ls : Fin ((F.observation.history N).eventCount + 1)) (hFL : Fs ≤ Ls) (J : Set ℝ)
     (U : ∀ i, Set (L.cores.model i).Carrier)
-    (D : ∀ i, SmoothDatum_CPD7 F.observation L.cores.start (L.cores.map i) N J (U i) Fs Ls hFL)
+    (D : ∀ i, SmoothDatum F.observation L.cores.start (L.cores.map i) N J (U i) Fs Ls hFL)
     (hJo : IsOpen J) (hJstart : J ⊆ Ioi L.cores.start) (hJord : J.OrdConnected)
     (hUo : ∀ i, IsOpen (U i)) (hSU : ∀ i, range (E.truncation i).inclusion ⊆ U i)
     (hUd : ∀ i, ∀ t ∈ J, ∀ (_ : L.cores.start ≤ t), U i ⊆ L.cores.domain i t)
@@ -30,7 +31,7 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     (hseq : (F.observation.history N).activeStage ⟨s, (hJh s hsJ).1, (hJh s hsJ).2⟩ =
       (F.observation.history N).activeStage ⟨t, (hJh t htJ).1, (hJh t htJ).2⟩) :
     ∃ e : E.region s ≃ₜ E.region t, ∀ (i : Fin L.cores.count) (q : Fin (E.truncation i).count)
-      (z : Torus), e (portLoopRegionMap_CPD3 E i q s hs z) = portLoopRegionMap_CPD3 E i q t ht z := by
+      (z : Torus), e (portLoopRegionMap E i q s hs z) = portLoopRegionMap E i q t ht z := by
   classical
   let cores := L.cores
   let T := F.observation
@@ -42,24 +43,24 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
   let Φ : ∀ u (hu : u ∈ J), Pd → ((T.history N).stage (jj u hu)).Carrier := fun u hu =>
     (T.history N).backwardSurvivorMap Fs Ls hFL (jj u hu) (hjj u hu).1 (hjj u hu).2
   have hΦo : ∀ u (hu : u ∈ J), Topology.IsOpenEmbedding (Φ u hu) := fun u hu =>
-    isOpenEmbedding_survivorMap_CPD7 _ _ _ _ _ _ _
+    isOpenEmbedding_survivorMap _ _ _ _ _ _ _
   have hueq : ∀ u (hu : u ∈ J), postStage T u = (T.history N).stage (jj u hu) := fun u hu =>
-    postStage_eq_stage_active_CPD2 T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
+    postStage_eq_stage_active T N ⟨u, (hJh u hu).1, (hJh u hu).2⟩
   have hcast : ∀ i u (hu : u ∈ J) (hu' : cores.start ≤ u) (y : (cores.model i).Carrier),
-      y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo_CPD2 (hueq u hu) (cores.map i u hu' y) := by
+      y ∈ U i → Φ u hu ((D i).z (u, y)) = carrierHomeo (hueq u hu) (cores.map i u hu' y) := by
     intro i u hu hu' y hy
-    exact (carrierHomeo_eq_of_heq_CPD2 (hueq u hu) _ _ ((D i).agrees u hu y hy).symm).symm
+    exact (carrierHomeo_eq_of_heq (hueq u hu) _ _ ((D i).agrees u hu y hy).symm).symm
   have hcast' : ∀ i u (hu : u ∈ J) (hu' : cores.start ≤ u) (y : (cores.model i).Carrier),
       y ∈ U i → ∀ (j : Fin ((T.history N).eventCount + 1)) (hj : jj u hu = j) (h1 : Fs ≤ j)
         (h2 : j ≤ Ls), (T.history N).backwardSurvivorMap Fs Ls hFL j h1 h2 ((D i).z (u, y)) =
-          carrierHomeo_CPD2 ((hueq u hu).trans (congrArg (T.history N).stage hj))
+          carrierHomeo ((hueq u hu).trans (congrArg (T.history N).stage hj))
             (cores.map i u hu' y) := by
     intro i u hu hu' y hy j hj
     subst hj
     intro h1 h2
     exact hcast i u hu hu' y hy
   have hΦsm : ∀ u (hu : u ∈ J), ContMDiff (𝓡 3) (𝓡 3) ∞ (Φ u hu) := fun u hu =>
-    contMDiff_survivorMap_CPD7 _ _ _ _ _ _ _
+    contMDiff_survivorMap _ _ _ _ _ _ _
   have himm : ∀ i, ∀ τ ∈ J, ∀ x ∈ U i,
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun y => (D i).z (τ, y)) x) := by
     intro i τ hτ x hx
@@ -72,12 +73,12 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     have hmap : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (cores.map i τ hτ') x :=
       (cores.smooth i τ hτ').contMDiffAt ((cores.domain i τ).isOpen.mem_nhds hdx)
     have hinjmap : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (cores.map i τ hτ') x) :=
-      mfderiv_injective_of_subtype_CPD7 (cores.domain i τ) _ ⟨x, hdx⟩
+      mfderiv_injective_of_subtype (cores.domain i τ) _ ⟨x, hdx⟩
         (hmap.mdifferentiableAt (by simp))
         ((cores.embedding i τ hτ').isImmersion.mfderiv_injective (by decide) ⟨x, hdx⟩)
-    have h2 := (mfderiv_injective_carrierHomeo_CPD7 (hueq τ hτ) (cores.map i τ hτ') x).mpr hinjmap
+    have h2 := (mfderiv_injective_carrierHomeo (hueq τ hτ) (cores.map i τ hτ') x).mpr hinjmap
     have hev : (fun y => Φ τ hτ ((D i).z (τ, y))) =ᶠ[𝓝 x]
-        fun y => carrierHomeo_CPD2 (hueq τ hτ) (cores.map i τ hτ' y) := by
+        fun y => carrierHomeo (hueq τ hτ) (cores.map i τ hτ' y) := by
       filter_upwards [(hUo i).mem_nhds hx] with y hy
       exact hcast i τ hτ hτ' y hy
     have h3 : mfderiv (𝓡 3) (𝓡 3) (fun y => Φ τ hτ ((D i).z (τ, y))) x =
@@ -97,7 +98,7 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     have h1 := hcast i τ hτ hτ' x (hSU i hx)
     have h2 := hcast i τ hτ hτ' x' (hSU i hx')
     have h12 : cores.map i τ hτ' x = cores.map i τ hτ' x' := by
-      apply (carrierHomeo_CPD2 (hueq τ hτ)).injective
+      apply (carrierHomeo (hueq τ hτ)).injective
       rw [← h1, ← h2]
       exact congrArg (Φ τ hτ) h
     have hdx : x ∈ cores.domain i τ := hUd i τ hτ hτ' (hSU i hx)
@@ -111,7 +112,7 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     have h1 := hcast i τ hτ hτ' x (hSU i hx)
     have h2 := hcast j τ hτ hτ' x' (hSU j hx')
     have h12 : cores.map i τ hτ' x = cores.map j τ hτ' x' := by
-      apply (carrierHomeo_CPD2 (hueq τ hτ)).injective
+      apply (carrierHomeo (hueq τ hτ)).injective
       rw [← h1, ← h2]
       exact congrArg (Φ τ hτ) h
     exact Set.disjoint_left.mp (cores.disjoint τ hτ' hij) ⟨x, hUd i τ hτ hτ' (hSU i hx), rfl⟩
@@ -123,12 +124,12 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
   let hj0 := hjj s hsJ
   let ht_eq : postStage T t = (T.history N).stage (jj s hsJ) :=
     (hueq t htJ).trans (congrArg (T.history N).stage hseq.symm)
-  let ιs : Pd → (postStage T s).Carrier := fun p => (carrierHomeo_CPD2 (hueq s hsJ)).symm (Φ s hsJ p)
-  let ιt : Pd → (postStage T t).Carrier := fun p => (carrierHomeo_CPD2 ht_eq).symm (Φ s hsJ p)
+  let ιs : Pd → (postStage T s).Carrier := fun p => (carrierHomeo (hueq s hsJ)).symm (Φ s hsJ p)
+  let ιt : Pd → (postStage T t).Carrier := fun p => (carrierHomeo ht_eq).symm (Φ s hsJ p)
   have hιs : Topology.IsOpenEmbedding ιs :=
-    (carrierHomeo_CPD2 (hueq s hsJ)).symm.isOpenEmbedding.comp (hΦo s hsJ)
+    (carrierHomeo (hueq s hsJ)).symm.isOpenEmbedding.comp (hΦo s hsJ)
   let e : (postStage T s).Carrier ≃ₜ (postStage T t).Carrier :=
-    (carrierHomeo_CPD2 (hueq s hsJ)).trans (carrierHomeo_CPD2 ht_eq).symm
+    (carrierHomeo (hueq s hsJ)).trans (carrierHomeo ht_eq).symm
   have he : ∀ p, e (ιs p) = ιt p := by
     intro p
     simp [e, ιs, ιt]
@@ -146,29 +147,29 @@ theorem exists_regionHomeo_of_window_CPD7 {L : LateCutFamily F K slices}
     simp only [ιt]
     have := hcast' i t htJ (E.after_cores.trans ht) _ (hSU i ⟨c, rfl⟩) (jj s hsJ) hseq.symm hj0.1 hj0.2
     change (T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ) hj0.1 hj0.2 _ = _ at this
-    show _ = (carrierHomeo_CPD2 ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ)
+    show _ = (carrierHomeo ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ)
       hj0.1 hj0.2 _)
     rw [this]
     simp
-  exact exists_regionHomeo_of_smooth_cores_CPD5 E s t hs ht (fun i => (D i).z) hJo hUo hSU
+  exact exists_regionHomeo_of_smooth_cores E s t hs ht (fun i => (D i).z) hJo hUo hSU
     (min_le_max) hJab (fun i => (D i).smooth) himm hinj hdisj ιs hιs ιt e he
     ⟨min_le_left _ _, le_max_left _ _⟩ ⟨min_le_right _ _, le_max_right _ _⟩ hfs hft
 
-theorem hlocal_nonSurgery_CPD7 {L : LateCutFamily F K slices}
+theorem hlocal_nonSurgery {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start)
-    (hτ : L.cores.start < τ.1) (hne : NonSurgeryTime_CPD7 F.observation τ.1) :
+    (hτ : L.cores.start < τ.1) (hne : NonSurgeryTime F.observation τ.1) :
     ∀ᶠ s : Ici E.start in 𝓝 τ,
-      (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker := by
+      (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+        (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker := by
   classical
   have hcomp : ∀ j, IsCompact (range (E.truncation j).inclusion) := fun j =>
     isCompact_range (E.truncation j).inclusion.continuous
   have hdom : ∀ j, range (E.truncation j).inclusion ⊆ L.cores.domain j τ.1 := fun j y hy =>
     L.cores.advertised_ball j τ.1 (E.after_cores.trans τ.2) (E.in_ball j τ.1 τ.2 hy)
   obtain ⟨N, Fs, Ls, hFL, J, U, D, hτJ, hJo, hJstart, hJord, hUo, hSU, hUd, hJh, hst⟩ :=
-    exists_smoothWindow_CPD7 L.cores hτ (fun j => range (E.truncation j).inclusion) hcomp hdom
-  obtain ⟨δ, hδ, hconst⟩ := exists_const_activeStage_CPD7 (F.observation.history N)
+    exists_smoothWindow L.cores hτ (fun j => range (E.truncation j).inclusion) hcomp hdom
+  obtain ⟨δ, hδ, hconst⟩ := exists_const_activeStage (F.observation.history N)
     (hJh τ.1 hτJ).1 (hJh τ.1 hτJ).2 (hne N)
   set J' : Set ℝ := J ∩ Ioo (τ.1 - δ) (τ.1 + δ) with hJ'
   have hJ'o : IsOpen J' := hJo.inter isOpen_Ioo
@@ -185,32 +186,32 @@ theorem hlocal_nonSurgery_CPD7 {L : LateCutFamily F K slices}
   have hev : ∀ᶠ s : Ici E.start in 𝓝 τ, s.1 ∈ J' :=
     continuous_subtype_val.continuousAt.preimage_mem_nhds (hJ'o.mem_nhds hτJ')
   filter_upwards [hev] with s hs
-  obtain ⟨e, he⟩ := exists_regionHomeo_of_window_CPD7 E N Fs Ls hFL J' U
+  obtain ⟨e, he⟩ := exists_regionHomeo_of_window E N Fs Ls hFL J' U
     (fun j => (D j).mono hsub hJ'o subset_rfl) hJ'o (fun t ht => hJstart (hsub ht)) hJ'ord hUo hSU
     (fun j t ht => hUd j t (hsub ht)) (fun t ht => hJh t (hsub ht))
     (fun t h0 h1 ht => hst t h0 h1 (hsub ht))
     s.1 τ.1 s.2 τ.2 hs hτJ' ((hact s.1 (hJh s.1 (hsub hs)).1 (hJh s.1 (hsub hs)).2 hs).trans
       (hact τ.1 (hJh τ.1 hτJ).1 (hJh τ.1 hτJ).2 hτJ').symm)
-  have : portLoopRegionMap_CPD3 E i q τ.1 τ.2 =
-      (e : C(E.region s.1, E.region τ.1)).comp (portLoopRegionMap_CPD3 E i q s.1 s.2) :=
+  have : portLoopRegionMap E i q τ.1 τ.2 =
+      (e : C(E.region s.1, E.region τ.1)).comp (portLoopRegionMap E i q s.1 s.2) :=
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-theorem hlocal_right_CPD7 {L : LateCutFamily F K slices}
+theorem hlocal_right {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start)
     (hτ : L.cores.start < τ.1) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, τ.1 ≤ s.1 → s.1 < τ.1 + ε →
-      (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker := by
+      (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+        (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker := by
   classical
   have hcomp : ∀ j, IsCompact (range (E.truncation j).inclusion) := fun j =>
     isCompact_range (E.truncation j).inclusion.continuous
   have hdom : ∀ j, range (E.truncation j).inclusion ⊆ L.cores.domain j τ.1 := fun j y hy =>
     L.cores.advertised_ball j τ.1 (E.after_cores.trans τ.2) (E.in_ball j τ.1 τ.2 hy)
   obtain ⟨N, Fs, Ls, hFL, J, U, D, hτJ, hJo, hJstart, hJord, hUo, hSU, hUd, hJh, hst⟩ :=
-    exists_smoothWindow_CPD7 L.cores hτ (fun j => range (E.truncation j).inclusion) hcomp hdom
-  obtain ⟨δ, hδ, hconst⟩ := exists_right_const_activeStage_CPD7 (F.observation.history N)
+    exists_smoothWindow L.cores hτ (fun j => range (E.truncation j).inclusion) hcomp hdom
+  obtain ⟨δ, hδ, hconst⟩ := exists_right_const_activeStage (F.observation.history N)
     (hJh τ.1 hτJ).1 (hJh τ.1 hτJ).2
   set J' : Set ℝ := J ∩ Iio (τ.1 + δ) with hJ'
   have hJ'o : IsOpen J' := hJo.inter isOpen_Iio
@@ -222,7 +223,7 @@ theorem hlocal_right_CPD7 {L : LateCutFamily F K slices}
   have hsJ' : s.1 ∈ J' := hball (by
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     constructor <;> linarith)
-  obtain ⟨e, he⟩ := exists_regionHomeo_of_window_CPD7 E N Fs Ls hFL J' U
+  obtain ⟨e, he⟩ := exists_regionHomeo_of_window E N Fs Ls hFL J' U
     (fun j => (D j).mono hsub hJ'o subset_rfl) hJ'o (fun t ht => hJstart (hsub ht)) hJ'ord hUo hSU
     (fun j t ht => hUd j t (hsub ht)) (fun t ht => hJh t (hsub ht))
     (fun t h0 h1 ht => hst t h0 h1 (hsub ht))
@@ -230,28 +231,28 @@ theorem hlocal_right_CPD7 {L : LateCutFamily F K slices}
     (hconst s.1 (hJh s.1 (hsub hsJ')).1 (hJh s.1 (hsub hsJ')).2 hs1 hsJ'.2 |>.trans
       (rfl : (F.observation.history N).activeStage
           ⟨τ.1, (hJh τ.1 hτJ).1, (hJh τ.1 hτJ).2⟩ = _))
-  have : portLoopRegionMap_CPD3 E i q τ.1 τ.2 =
-      (e : C(E.region s.1, E.region τ.1)).comp (portLoopRegionMap_CPD3 E i q s.1 s.2) :=
+  have : portLoopRegionMap E i q τ.1 τ.2 =
+      (e : C(E.region s.1, E.region τ.1)).comp (portLoopRegionMap E i q s.1 s.2) :=
     ContinuousMap.ext fun z => (he i q z).symm
   rw [this, kernel_comp_homeomorph]
 
-theorem hlocal_of_residual_CPD7 {L : LateCutFamily F K slices}
+theorem hlocal_of_residual {L : LateCutFamily F K slices}
     (hresLeft : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start),
-      L.cores.start < τ.1 → ¬ NonSurgeryTime_CPD7 F.observation τ.1 →
+      L.cores.start < τ.1 → ¬ NonSurgeryTime F.observation τ.1 →
       ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, τ.1 - ε < s.1 → s.1 < τ.1 →
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-          (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker)
+        (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+          (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker)
     (hresBoundary : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus) (τ : Ici E.start),
       ¬ L.cores.start < τ.1 →
       ∃ ε : ℝ, 0 < ε ∧ ∀ s : Ici E.start, |s.1 - τ.1| < ε →
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q s.1 s.2) x).ker =
-          (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker) :
+        (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker =
+          (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker) :
     ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
       (q : Fin (E.truncation i).count) (x : Torus),
       IsLocallyConstant (fun τ : Ici E.start =>
-        (FundamentalGroup.map (portLoopRegionMap_CPD3 E i q τ.1 τ.2) x).ker) := by
+        (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker) := by
   intro E i q x
   rw [IsLocallyConstant.iff_eventually_eq]
   intro τ
@@ -262,9 +263,9 @@ theorem hlocal_of_residual_CPD7 {L : LateCutFamily F K slices}
     have h2 := Metric.mem_ball.mp (show s.1 ∈ Metric.ball τ.1 ε from hs)
     rwa [Real.dist_eq] at h2
   by_cases hst : L.cores.start < τ.1
-  · by_cases hne : NonSurgeryTime_CPD7 F.observation τ.1
-    · exact hlocal_nonSurgery_CPD7 E i q x τ hst hne
-    · obtain ⟨ε₁, hε₁, h₁⟩ := hlocal_right_CPD7 E i q x τ hst
+  · by_cases hne : NonSurgeryTime F.observation τ.1
+    · exact hlocal_nonSurgery E i q x τ hst hne
+    · obtain ⟨ε₁, hε₁, h₁⟩ := hlocal_right E i q x τ hst
       obtain ⟨ε₂, hε₂, h₂⟩ := hresLeft E i q x τ hst hne
       filter_upwards [hball (min ε₁ ε₂) (lt_min hε₁ hε₂)] with s hs
       rw [abs_lt] at hs

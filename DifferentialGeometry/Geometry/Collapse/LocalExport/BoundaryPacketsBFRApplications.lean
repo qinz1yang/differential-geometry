@@ -15,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem not_hasEuclideanSplitting_three_of_rank_le_two_BCG5 {X : Type} [mX : MetricSpace X]
+theorem not_hasEuclideanSplitting_three_of_rank_le_two {X : Type} [mX : MetricSpace X]
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {x : X}
     (h : scaledSplittingRank.{0, 0} ρ hρ β x ≤ 2) :
     ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
@@ -33,23 +33,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnBFR.edgeB_domain_no_three_BCG5
+theorem LocalPacketsOnBFR.edgeB_domain_no_three
     (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) :
     ∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 1000 * Δ * ρ j → x ∈ U₁ ∧
       ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
   fun j hj x hx =>
     ⟨F.edgeB_domain j hj (mem_ball.mpr hx),
-      not_hasEuclideanSplitting_three_of_rank_le_two_BCG5
+      not_hasEuclideanSplitting_three_of_rank_le_two
         (F.rank_le_two x (F.edgeB_domain j hj (mem_ball.mpr hx)))⟩
 
-theorem LocalPacketsOnBFR.edgeB_collar_no_three_BCG5
+theorem LocalPacketsOnBFR.edgeB_collar_no_three
     (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
     (hx : dist x j < 100 * Δ * ρ j) :
     ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
   have hd := dist_nonneg (x := x) (y := j)
-  exact (F.edgeB_domain_no_three_BCG5 j hj x (by linarith)).2
+  exact (F.edgeB_domain_no_three j hj x (by linarith)).2
 
 end Final
 

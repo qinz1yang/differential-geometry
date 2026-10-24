@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.FiniteGeometricHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalFromSmallScale
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ theorem finite_geometric_horizon_of_small_scale
       (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
       (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
       ∀ i : Fin K.eventCount,
-        DifferentialGeometry.RicciFlow.Surgery.ActualMetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+        DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon P g (general_strong_canonical_of_small_scale P g hsmall) B hB
 
 end DifferentialGeometry.RicciFlow.Surgery

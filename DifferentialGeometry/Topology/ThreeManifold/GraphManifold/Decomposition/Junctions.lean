@@ -11,13 +11,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-namespace SlimPiecesV2
+namespace SlimPieces
 
-variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
 
 abbrev RowIndex : Type :=
   Fin Z.count ⊕ Fin n ⊕ Fin S.count
@@ -52,18 +52,18 @@ def residualOwner : S.ResidualFace → S.RowIndex
 def boundaryM2 : Set W.Carrier :=
   ⋃ F, S.residualSet F
 
-end SlimPiecesV2
+end SlimPieces
 
 inductive CircleFaceLabel (Hor Ver : Type*)
   | horizontal (F : Hor)
   | vertical (c : Ver)
 
-def circleFaceSet {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+def circleFaceSet {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
     (P : EdgeBundle W) : CircleFaceLabel S.ResidualFace P.EdgeBaseComponent → Set W.Carrier
   | .horizontal F => S.residualSet F
   | .vertical c => P.wholeVertical c
 
-def allPieces {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+def allPieces {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
     (P : EdgeBundle W) (R : CircleBundle W) : S.RowIndex ⊕ Bool → Set W.Carrier
   | .inl i => S.rowSet i
   | .inr true => P.edgePiece
@@ -72,18 +72,18 @@ def allPieces {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
 def regionM1 (Z : ZeroDomains W) (C : CuspCores W E) : Set W.Carrier :=
   (interior ((⋃ i, range (Z.piece i).map) ∪ ⋃ b, range (C.piece b).map))ᶜ
 
-def regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C) : Set W.Carrier :=
+def regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) : Set W.Carrier :=
   regionM1 Z C \ relInt (regionM1 Z C) S.union
 
-def regionM3 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPiecesV2 W Z C)
+def regionM3 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
     (P : EdgeBundle W) : Set W.Carrier :=
   regionM2 S \ relInt (regionM2 S) P.edgePiece
 
 def EdgeBundle.horizontalDisks (P : EdgeBundle W) : Set W.Carrier :=
   ⋃ e : P.EdgeEnd, P.disk e.1
 
-structure JunctionsV2 (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (Z : ZeroDomains W)
-    (C : CuspCores W E) (S : SlimPiecesV2 W Z C) (P : EdgeBundle W) (R : CircleBundle W) where
+structure Junctions (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (Z : ZeroDomains W)
+    (C : CuspCores W E) (S : SlimPieces W Z C) (P : EdgeBundle W) (R : CircleBundle W) where
   cover : (⋃ a, allPieces S P R a) = univ
   interiors_disjoint : Pairwise fun a a' =>
     Disjoint (interior (allPieces S P R a)) (interior (allPieces S P R a'))
@@ -111,10 +111,10 @@ structure JunctionsV2 (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) 
   region_boundary : R.region ∩ S.boundaryM2 =
     S.boundaryM2 \ relInt S.boundaryM2 P.horizontalDisks
   slim_M2 : S.union ∩ regionM2 S = ⋃ e : S.NewEnd, S.endSet e.1
-  shared_removed : ∀ σ : ActualSharedFace S, S.endSet σ.1 ⊆ relInt (regionM1 Z C) S.union
+  shared_removed : ∀ σ : SharedFace S, S.endSet σ.1 ⊆ relInt (regionM1 Z C) S.union
 
-structure LabelledCornerTubes {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPiecesV2 W Z C}
-    {P : EdgeBundle W} {R : CircleBundle W} (J : JunctionsV2 W E Z C S P R) where
+structure LabelledCornerTubes {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPieces W Z C}
+    {P : EdgeBundle W} {R : CircleBundle W} (J : Junctions W E Z C S P R) where
   base : P.EdgeEnd → TopologicalSpace.Opens R.Base
   rimBase_mem : ∀ e, J.rimBase e.1 ∈ base e
   chart : P.EdgeEnd → PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) R.Base (ℝ × ℝ) ∞
@@ -142,19 +142,19 @@ structure LabelledCornerTubes {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimP
   region_side : ∀ {e} {x : R.domain}, R.proj x ∈ base e →
     ((x : W.Carrier) ∈ R.region ↔ 0 ≤ (chart e (R.proj x)).1 ∧ 0 ≤ (chart e (R.proj x)).2)
 
-def LabelledCornerTubes.tube {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPiecesV2 W Z C}
-    {P : EdgeBundle W} {R : CircleBundle W} {J : JunctionsV2 W E Z C S P R}
+def LabelledCornerTubes.tube {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPieces W Z C}
+    {P : EdgeBundle W} {R : CircleBundle W} {J : Junctions W E Z C S P R}
     (T : LabelledCornerTubes J) (e : P.EdgeEnd) : Set W.Carrier :=
   R.tube (T.base e)
 
-structure FC39RowsV2 (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure Rows (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
   zero : ZeroDomains W
   cusp : CuspCores W E
-  slim : SlimPiecesV2 W zero cusp
+  slim : SlimPieces W zero cusp
   edge : EdgeBundle W
   edgeModels : EdgeComponentModels edge
   circle : CircleBundle W
-  junctions : JunctionsV2 W E zero cusp slim edge circle
+  junctions : Junctions W E zero cusp slim edge circle
   labelledTubes : LabelledCornerTubes junctions
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

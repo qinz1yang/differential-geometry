@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 noncomputable section
 

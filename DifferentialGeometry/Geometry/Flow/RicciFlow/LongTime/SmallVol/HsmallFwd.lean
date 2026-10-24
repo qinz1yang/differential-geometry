@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdWide
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.S8Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
+theorem hsmallFwd_of_wide_window_late (D : ℝ)
     (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -74,7 +75,7 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
-  obtain ⟨ε₀, κU, hε₀, hκU, hU⟩ := contact_volume_trichotomy_C11V2.{u} D hD ε C1 C2 N hN
+  obtain ⟨ε₀, κU, hε₀, hκU, hU⟩ := contact_volume_trichotomy.{u} D hD ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F nr A κ M hA hκ hnrM hW hcapS hcan hdeg
   obtain ⟨T, hT, hK⟩ := hW
@@ -99,7 +100,7 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
     have hTM : 2 * (M / 50) ^ 2 ≤ (t : ℝ) :=
       ((le_max_right _ _).trans (le_max_left _ _)).trans hTt
     nlinarith
-  have hθ := seedRatio_lt_one_C11V2 hA
+  have hθ := seedRatio_lt_one hA
   have hseed : ∀ q : ℝ, max (1 / 2) ((A + 1 / 100) / (A + 1)) * R ≤ q → q < R →
       H.isParabolicallyRmControlledBall v x q →
       ENNReal.ofReal κR * ENNReal.ofReal q ^ 3 ≤
@@ -108,7 +109,7 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) x q) := by
     intro q hθq hqR hc
     have hq0 : 0 < q := hc.1
-    rw [ofReal_mul_ofReal_cube_C11V2 κR hq0.le]
+    rw [ofReal_mul_ofReal_cube κR hq0.le]
     have hR0 : 0 ≤ R := hρ'.le.trans hρR.le
     by_cases hcase : nr v / 50 ≤ (A + 1) * r
     · have hRe : R = nr v / 50 := min_eq_left hcase
@@ -134,7 +135,7 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
       have hup : q ≤ (A + 1) * r := hRe ▸ hqR.le
       have hshift := earlier_seed_on_half_depth_P6B haT p r A hr hclock hsm hvol seedTrace v hav
         hvt hv
-      have h := seed_volume_of_containment_C11V2 hA hr0 hx hlow hup hshift.2.1
+      have h := seed_volume_of_containment hA hr0 hx hlow hup hshift.2.1
       exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (min_le_right _ _)
         (pow_nonneg hq0.le 3))).trans h
   have hmain := hU H v x hball hρR hRv (fun i _ _ => rfl)
@@ -148,13 +149,13 @@ theorem hsmallFwd_of_wide_window_late_C11FR (D : ℝ)
       have hT0 : T₀ ≤ (v' : ℝ) := by nlinarith [sq_nonneg r]
       exact hcan n v v' hT0 hv'v w s hs (hsR.trans_le hRnr) hvs hcont)
     (hdeg n) hθ hκRpos.le hseed
-  rw [ofReal_mul_ofReal_cube_C11V2 _ hρ'.le] at hmain
+  rw [ofReal_mul_ofReal_cube _ hρ'.le] at hmain
   exact hmain
 
-theorem localKappaWideFwdSupply_clamp_C11FR {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWideFwdSupply_clamp {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
-    (h : LocalKappaWideFwdSupply_C11FR F δ α nr) :
-    LocalKappaWideFwdSupply_C11FR F δ α (fun s => nr (max s 0)) := by
+    (h : LocalKappaWideFwdSupply F δ α nr) :
+    LocalKappaWideFwdSupply F δ α (fun s => nr (max s 0)) := by
   intro A L hA hL
   obtain ⟨κ, hκ, hK⟩ := h A L hA hL
   refine ⟨κ, hκ, ?_⟩
@@ -165,15 +166,15 @@ theorem localKappaWideFwdSupply_clamp_C11FR {P : OrientedThreeStage.{u}} {g : P.
   exact hK n t p r hr hacc hsmall hvol ⟨T, hT1, hT2, by simpa only [hmaxT] using hT3⟩ x hx ρ'
     (by simpa only [hmax] using hlow) hup hball
 
-theorem hsmallSeedFwd_of_wideFwdSupply_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {A : ℝ}, 0 < A →
-      CollarWindowSupply_C11E.{u} q → ModelConstraintsSupply_C11E q εProf_C11E.{u} →
+      CollarWindowSupply.{u} q → ModelConstraintsSupply q εProf.{u} →
       q.modelAccuracy ≤ ε₀ →
-      ∀ records : CutoffRecords_C11S F q, CanonicalWindowsSupply_C11S records →
+      ∀ records : CutoffRecords F q, CanonicalWindowsSupply records →
       AntitoneOn q.delta (Ici 0) → AntitoneOn q.neckRadius (Ici 0) →
-      HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 →
-      LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta) q.neckRadius →
+      HistoryCanonicalSupply F q.neckRadius ε C1 C2 →
+      LocalKappaWideFwdSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
       ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -195,23 +196,23 @@ theorem hsmallSeedFwd_of_wideFwdSupply_C11FR (ε C1 C2 : ℝ) (P : OrientedThree
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
-  obtain ⟨N, hN, hdeg⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_uniform_stageDegreeBound_C11W7.{u} P
-  obtain ⟨ε₀, hε₀, hE⟩ := hsmallFwd_of_wide_window_late_C11FR.{u}
+  obtain ⟨N, hN, hdeg⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_uniform_stageDegreeBound.{u} P
+  obtain ⟨ε₀, hε₀, hE⟩ := hsmallFwd_of_wide_window_late.{u}
     (4 * StandardCap.transitionEnd + 6) le_rfl ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro g F q A hA hP3 hprof hq records hwin hδanti hρanti hcanon hwide
   have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius :=
-    four_transitionEnd_le_modelRadius_C11V3 hP3
-  have hS7 := largerBallAccuracySupply_diagonal_C11S q hδanti
-  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_HI_and_lower_of_records_C11V3 records
-  have hcomp := hcomp_late_of_HI_C11V3 (nr := q.neckRadius) (M := q.neckRadius 0)
+    four_transitionEnd_le_modelRadius hP3
+  have hS7 := largerBallAccuracySupply_diagonal q hδanti
+  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_HI_and_lower_of_records records
+  have hcomp := invSq_le_scalar_of_hamiltonIvey (nr := q.neckRadius) (M := q.neckRadius 0)
     (q.neckRadius_pos 0 le_rfl) (fun s hs => hρanti (Set.mem_Ici.mpr le_rfl) hs hs) hc hc' hHI hlow
-  obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply_C11V3 hρanti hcanon hcomp
-  obtain ⟨κ, hκ, hW⟩ := wideWindowFwd_of_wideFwd_C11FR hS7
-    (localKappaWideFwdSupply_clamp_C11FR hwide) hA
+  obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply hρanti hcanon hcomp
+  obtain ⟨κ, hκ, hW⟩ := wideWindowFwd_of_wideFwd hS7
+    (localKappaWideFwdSupply_clamp hwide) hA
   obtain ⟨κ', hκ', T, hT, hK⟩ := hE (nr := fun s => q.neckRadius (max s 0))
-    (M := q.neckRadius 0) hA hκ (nr_clamp_le_C11V3 hρanti) hW
-    (hcapS_restrict_of_records_C11V4 records hwin hq hprof.2.1 hD)
+    (M := q.neckRadius 0) hA hκ (nr_clamp_le hρanti) hW
+    (hcapS_restrict_of_records records hwin hq hprof.2.1 hD)
     ⟨T₀, by
       intro n H v v' hT0 hv'v w s hs hsnr hvs hcont
       have hmax : max (v : ℝ) 0 = v := max_eq_left v.2.1
@@ -226,16 +227,16 @@ theorem hsmallSeedFwd_of_wideFwdSupply_C11FR (ε C1 C2 : ℝ) (P : OrientedThree
   exact hK n t p r hTt hr hsm hvol aSeed haT hclock seedTrace v hav hvt hv
     (by simpa only [hmaxT] using hnrv) x hx ρ' hρ' (by simpa only [hmax] using hρnr) hρr hball
 
-def epsilon0_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
-  (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose
+def epsilon0 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
+  (hsmallSeedFwd_of_wideFwdSupply.{u} ε C1 C2 P).choose
 
-theorem epsilon0_pos_C11FR (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
-    0 < epsilon0_C11FR ε C1 C2 P :=
-  (hsmallSeedFwd_of_wideFwdSupply_C11FR.{u} ε C1 C2 P).choose_spec.1
+theorem epsilon0_pos (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+    0 < epsilon0 ε C1 C2 P :=
+  (hsmallSeedFwd_of_wideFwdSupply.{u} ε C1 C2 P).choose_spec.1
 
-theorem localKappaWindow_zero_of_window_and_smallFwd_C11FR {P : OrientedThreeStage.{u}}
+theorem localKappaWindow_zero_of_window_and_smallFwd {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ κ' : ℝ}
-    (hW : LocalKappaWindowAt_P6B F nr A κ)
+    (hW : LocalKappaWindowAt F nr A κ)
     (hsmall : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),

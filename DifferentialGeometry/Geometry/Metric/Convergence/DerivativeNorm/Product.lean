@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

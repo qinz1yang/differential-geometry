@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
 import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 section
 set_option autoImplicit false

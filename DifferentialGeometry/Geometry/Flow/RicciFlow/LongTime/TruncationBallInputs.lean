@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +11,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateCutBallInputs {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation) :
@@ -21,27 +22,27 @@ theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (base i).cuspMap q p ∈ riemannianBallOf (B.model i).metric (B.model i).basepoint
             (2 * (B.accuracy (slices j).time)⁻¹)) ∧
       (∀ j, ⌈B.start⌉₊ ≤ j → ∀ i : Fin B.count,
-        Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
+        Set.range (trunc B base level two_le j i).inclusion ⊆
           riemannianBallOf (B.model i).metric (B.model i).basepoint
             (B.accuracy (slices j).time)⁻¹) ∧
       (∀ j, ⌈B.start⌉₊ ≤ j → ∀ i : Fin B.count,
         riemannianClosedBallOf (B.model i).metric (B.model i).basepoint
             ((B.accuracy (slices j).time)⁻¹ / 2) ⊆
-          interior (Set.range (trunc_S24 B base level two_le j i).inclusion)) := by
+          interior (Set.range (trunc B base level two_le j i).inclusion)) := by
   choose A hA0 hxA hcore hcusp using fun i : Fin B.count =>
-    exists_distance_constant_S29 (base i) (B.model i).basepoint
+    exists_distance_constant (base i) (B.model i).basepoint
   set As : ℝ := ∑ i, A i with hAs
   have hAs0 : 0 ≤ As := Finset.sum_nonneg fun i _ => hA0 i
   have hle : ∀ i, A i ≤ As := fun i =>
     Finset.single_le_sum (fun j _ => hA0 j) (Finset.mem_univ i)
-  let level : ℕ → ℝ := fun j => max 2 (levelOf_S29 As (B.accuracy (slices j).time)⁻¹)
+  let level : ℕ → ℝ := fun j => max 2 (levelOf As (B.accuracy (slices j).time)⁻¹)
   have two_le : ∀ j, 2 ≤ level j := fun j => le_max_left _ _
   refine ⟨4 * As + 404, level, two_le, fun hlarge => ?_⟩
   have key : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ i : Fin B.count,
       (riemannianClosedBallOf (B.model i).metric (B.model i).basepoint
           ((B.accuracy (slices j).time)⁻¹ / 2) ⊆
-        interior (Set.range (trunc_S24 B base level two_le j i).inclusion)) ∧
-      (Set.range (trunc_S24 B base level two_le j i).inclusion ⊆
+        interior (Set.range (trunc B base level two_le j i).inclusion)) ∧
+      (Set.range (trunc B base level two_le j i).inclusion ⊆
         riemannianClosedBallOf (B.model i).metric (B.model i).basepoint
           ((B.accuracy (slices j).time)⁻¹ - 1)) ∧
       (∀ (q : Fin (base i).count) (p : CuspHalfSpace), p.2.val 0 ≤ level j + 200 →
@@ -50,14 +51,14 @@ theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro j hj i
     have hn := hlarge j hj
     set n := (B.accuracy (slices j).time)⁻¹ with hnd
-    have hlev : level j = levelOf_S29 As n := by
+    have hlev : level j = levelOf As n := by
       refine max_eq_right ?_
-      unfold levelOf_S29; linarith
-    obtain ⟨h1, h2, h3⟩ := distance_constant_mono_S29 (base i) (B.model i).basepoint (hle i)
+      unfold levelOf; linarith
+    obtain ⟨h1, h2, h3⟩ := distance_constant_mono (base i) (B.model i).basepoint (hle i)
       (hxA i) (hcore i) (hcusp i)
-    have := truncation_ball_sandwich_level_S29 (base i) (B.model i).basepoint hAs0 h1 h2 h3
-      (n := n) (S := level j) (two_le j) (by rw [hlev]; unfold levelOf_S29; linarith)
-      (by rw [hlev]; unfold levelOf_S29; linarith)
+    have := truncation_ball_sandwich_level (base i) (B.model i).basepoint hAs0 h1 h2 h3
+      (n := n) (S := level j) (two_le j) (by rw [hlev]; unfold levelOf; linarith)
+      (by rw [hlev]; unfold levelOf; linarith)
     exact ⟨this.1, this.2.1, fun q p hp => this.2.2 q p (by linarith [hp])⟩
   refine ⟨fun j hj i q p hp => ?_, fun j hj i => ?_, fun j hj i => (key j hj i).1⟩
   · have hn := hlarge j hj
@@ -74,7 +75,7 @@ theorem lateCutBallInputs_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-theorem accuracy_inv_large_S29 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_accuracy_inv_large {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) (N : ℝ) :
     ∃ T₀ : ℝ, B.start ≤ T₀ ∧ ∀ t, T₀ ≤ t → N ≤ (B.accuracy t)⁻¹ := by
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / (max N 1)) (by positivity)

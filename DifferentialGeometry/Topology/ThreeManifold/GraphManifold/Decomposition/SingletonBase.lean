@@ -9,7 +9,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def wholeFunction (Q : ConnectedClosedOrientedManifold.{0} 3) : Q.Carrier → ℝ :=
   Function.const Q.Carrier (-1)
@@ -98,4 +98,4 @@ def wholeDiffeomorph (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (wholePiece Q).Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Q.Carrier :=
   (wholePiece Q).diffeomorphOfRangeEqUniv (wholePiece_range Q)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.X136
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

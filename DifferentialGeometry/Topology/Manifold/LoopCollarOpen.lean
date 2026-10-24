@@ -46,7 +46,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.Linea
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
@@ -76,10 +76,10 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerPro
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
@@ -95,13 +95,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
 
-abbrev TorusLineModel_LTP1 := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ
+abbrev TorusLineModel := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ
 
-instance instChartedTorusLine_LTP1 : ChartedSpace TorusLineModel_LTP1 (Torus × ℝ) :=
+instance instChartedTorusLine : ChartedSpace TorusLineModel (Torus × ℝ) :=
   inferInstanceAs (ChartedSpace (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1))
     (EuclideanSpace ℝ (Fin 1))) ℝ) (Torus × ℝ))
 
-theorem isOpen_image_of_injOn_LTP1 {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+theorem isOpen_image_of_injOn {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
     [FiniteDimensional ℝ E₁] (hdim : Module.finrank ℝ E₁ = 3)
     {X M : Type*} [TopologicalSpace X] [ChartedSpace E₁ X]
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -145,7 +145,7 @@ theorem isOpen_image_of_injOn_LTP1 {E₁ : Type*} [NormedAddCommGroup E₁] [Nor
   refine ⟨c.symm z, hz.2.1, ?_⟩
   exact (d.left_inv hz.2.2).symm ▸ rfl
 
-def ofInjOn_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonempty X]
+def ofInjOn {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonempty X]
     (f : X → M) (U : Set X) (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : InjOn f U)
     (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) : OpenPartialHomeomorph X M :=
   OpenPartialHomeomorph.ofContinuousOpenRestrict (hinj.toPartialEquiv f U) hf
@@ -159,31 +159,31 @@ def ofInjOn_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonemp
       rwa [this])
     hU
 
-@[simp] theorem ofInjOn_apply_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
+@[simp] theorem ofInjOn_apply {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
     [Nonempty X] (f : X → M) (U : Set X) (hU : IsOpen U) (hf : ContinuousOn f U)
     (hinj : InjOn f U) (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) :
-    ⇑(ofInjOn_LTP1 f U hU hf hinj hopen) = f := rfl
+    ⇑(ofInjOn f U hU hf hinj hopen) = f := rfl
 
-@[simp] theorem ofInjOn_source_LTP1 {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
+@[simp] theorem ofInjOn_source {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
     [Nonempty X] (f : X → M) (U : Set X) (hU : IsOpen U) (hf : ContinuousOn f U)
     (hinj : InjOn f U) (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) :
-    (ofInjOn_LTP1 f U hU hf hinj hopen).source = U := rfl
+    (ofInjOn f U hU hf hinj hopen).source = U := rfl
 
-def ofInjOnTorusLine_LTP1 {M : Type*} [TopologicalSpace M]
+def ofInjOnTorusLine {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (f : Torus × ℝ → M) (U : Set (Torus × ℝ)) (hU : IsOpen U) (hf : ContinuousOn f U)
     (hinj : InjOn f U) : OpenPartialHomeomorph (Torus × ℝ) M :=
   haveI : Nonempty (Torus × ℝ) := ⟨((1, 1), 0)⟩
-  ofInjOn_LTP1 f U hU hf hinj (fun V hVU hV =>
-    isOpen_image_of_injOn_LTP1 (E₁ := TorusLineModel_LTP1) (by simp) hV
+  ofInjOn f U hU hf hinj (fun V hVU hV =>
+    isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp) hV
       (hf.mono hVU) (hinj.mono hVU))
 
-def ofInjOnSigma_LTP1 {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpace M]
+def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [Nonempty ι]
     (f : (ι × Torus) × ℝ → M) (U : Set ((ι × Torus) × ℝ)) (hU : IsOpen U)
     (hf : ContinuousOn f U) (hinj : InjOn f U) : OpenPartialHomeomorph ((ι × Torus) × ℝ) M :=
   haveI : Nonempty ((ι × Torus) × ℝ) := ⟨((Classical.arbitrary ι, (1, 1)), 0)⟩
-  ofInjOn_LTP1 f U hU hf hinj (fun V hVU hV => by
+  ofInjOn f U hU hf hinj (fun V hVU hV => by
     have : f '' V = ⋃ j : ι, (fun p : Torus × ℝ => f ((j, p.1), p.2)) ''
         ((fun p : Torus × ℝ => ((j, p.1), p.2)) ⁻¹' V) := by
       ext y
@@ -197,7 +197,7 @@ def ofInjOnSigma_LTP1 {ι : Type*} [TopologicalSpace ι] {M : Type*} [Topologica
     refine isOpen_iUnion fun j => ?_
     let emb : Torus × ℝ → (ι × Torus) × ℝ := fun p => ((j, p.1), p.2)
     have hemb : Continuous emb := by fun_prop
-    refine isOpen_image_of_injOn_LTP1 (E₁ := TorusLineModel_LTP1) (by simp)
+    refine isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp)
       (hV.preimage hemb) (f := fun p => f (emb p)) ?_ ?_
     · exact (hf.mono hVU).comp hemb.continuousOn (fun p hp => hp)
     · intro p hp p' hp' h

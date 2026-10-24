@@ -10,7 +10,7 @@ universe u
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-def RawGraphPresentation.liftAlong_UL {W₀ : CompactCarrier.{0}} {W : CompactCarrier.{u}}
+def RawGraphPresentation.liftAlong {W₀ : CompactCarrier.{0}} {W : CompactCarrier.{u}}
     (G : RawGraphPresentation.{0} W₀) (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation) :
     RawGraphPresentation.{u} W :=
@@ -27,13 +27,13 @@ theorem RawGraphPresentation.liftAlong_UL_externalCount {W₀ : CompactCarrier.{
     {W : CompactCarrier.{u}} (G : RawGraphPresentation.{0} W₀)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation) :
-    (G.liftAlong_UL ψ hψ).externalCount = G.externalCount := rfl
+    (G.liftAlong ψ hψ).externalCount = G.externalCount := rfl
 
 theorem RawGraphPresentation.liftAlong_UL_range {W₀ : CompactCarrier.{0}}
     {W : CompactCarrier.{u}} (G : RawGraphPresentation.{0} W₀)
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation) (i : Fin G.externalCount) :
-    Set.range ((G.liftAlong_UL ψ hψ).external.torusMap i) =
+    Set.range ((G.liftAlong ψ hψ).external.torusMap i) =
       ψ '' Set.range (G.external.torusMap i) := by
   ext x
   constructor
@@ -46,6 +46,6 @@ theorem nonempty_rawGraphPresentation_transport_universe {W₀ : CompactCarrier.
     {W : CompactCarrier.{u}} (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation)
     (h : Nonempty (RawGraphPresentation.{0} W₀)) : Nonempty (RawGraphPresentation.{u} W) :=
-  h.elim fun G => ⟨G.liftAlong_UL ψ hψ⟩
+  h.elim fun G => ⟨G.liftAlong ψ hψ⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

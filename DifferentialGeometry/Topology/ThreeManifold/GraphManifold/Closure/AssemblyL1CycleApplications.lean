@@ -38,7 +38,7 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carri
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl))
     (hprodD : D.RimProduct) :
     Nonempty (RawGraphPresentation W) :=
-  D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 hμ hnz hslim hprodD
+  D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycle hμ hnz hslim hprodD
     exists_solidTorus_of_ballHandleCycle_of_rimProduct
 
 end DecompositionCertificate

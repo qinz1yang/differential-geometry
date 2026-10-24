@@ -22,9 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
-
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 section Centre
 
@@ -33,13 +32,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
-theorem SlimCentreOn.isCompact_closedSlab_BCF (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
+theorem SlimCentreOn.isCompact_closedSlab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {a : ℝ} (ha : a < 905 * 10 ^ 3 * Δ) :
-    IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord_BCG2 x| ≤ a} := by
+    IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} := by
   have hr := hρ j
-  have hS : {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord_BCG2 x| ≤ a} =
+  have hS : {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} =
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
-        |c.coord_BCG2 x| ≤ a} := by
+        |c.coord x| ≤ a} := by
     ext x
     exact and_congr_left' (DifferentialGeometry.Geometry.Collapse.mem_ball_rescale_iff_FPRE (m := mX) hr (k := (10 ^ 6 * Δ))).symm
   rw [hS]
@@ -53,7 +52,7 @@ theorem SlimCentreOn.isCompact_closedSlab_BCF (c : SlimCentreOn X g hmetric ρ h
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  exact Pk.isCompact_closedSlab_FPRE ha
+  exact Pk.isCompact_closedSlab ha
 
 end Centre
 
@@ -63,14 +62,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem BoundarySupplyCore.isCompact_slimSlabs_BCF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
+theorem BoundarySupplyCore.isCompact_slimSlabs (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :
-    IsCompact S.slimSlabs_BIF := by
+    IsCompact S.slimSlabs := by
   let _m := inducedMetricSpace S.completion.metric
   let _c := S.completion.complete
   have hfin := S.family.slim.finite_centres
-  have heq : S.slimSlabs_BIF = ⋃ j ∈ S.family.slim.centres,
-      {x | x ∈ ball j (1000000 * Δ * S.rho j) ∧ |S.slimEta_BIF j x| ≤ 350000 * Δ} := by
+  have heq : S.slimSlabs = ⋃ j ∈ S.family.slim.centres,
+      {x | x ∈ ball j (1000000 * Δ * S.rho j) ∧ |S.slimEta j x| ≤ 350000 * Δ} := by
     ext q
     constructor
     · rintro ⟨j, hj, h1, h2⟩
@@ -80,24 +79,24 @@ theorem BoundarySupplyCore.isCompact_slimSlabs_BCF (S : BoundarySupplyCore K A �
       exact ⟨j, hj, mem_ball.mp h1, h2⟩
   rw [heq]
   refine hfin.isCompact_biUnion fun j hj => ?_
-  have hη : (fun x => |S.slimEta_BIF j x|) =
-      fun x => |(S.family.slim.centre j hj).coord_BCG2 x| := by
+  have hη : (fun x => |S.slimEta j x|) =
+      fun x => |(S.family.slim.centre j hj).coord x| := by
     funext x
-    unfold BoundarySupplyCore.slimEta_BIF
+    unfold Collapse.BoundarySupplyCore.slimEta
     rw [dite_eq_left hj]
-  have hset : {x | x ∈ ball j (1000000 * Δ * S.rho j) ∧ |S.slimEta_BIF j x| ≤ 350000 * Δ} =
-      {x | x ∈ ball j (10 ^ 6 * Δ * S.rho j) ∧ |(S.family.slim.centre j hj).coord_BCG2 x| ≤
+  have hset : {x | x ∈ ball j (1000000 * Δ * S.rho j) ∧ |S.slimEta j x| ≤ 350000 * Δ} =
+      {x | x ∈ ball j (10 ^ 6 * Δ * S.rho j) ∧ |(S.family.slim.centre j hj).coord x| ≤
         350000 * Δ} := by
     ext x
     simp only [mem_ofPred_eq]
     have h1 : (1000000 : ℝ) = 10 ^ 6 := by norm_num
     rw [h1, congrFun hη x]
   rw [hset]
-  exact (S.family.slim.centre j hj).isCompact_closedSlab_BCF (by nlinarith)
+  exact (S.family.slim.centre j hj).isCompact_closedSlab (by nlinarith)
 
-theorem BoundarySupplyCore.isCompact_val_slimSlabs_BCF (S : BoundarySupplyCore K A β βd εN Λ w Δ
+theorem BoundarySupplyCore.isCompact_val_slimSlabs (S : BoundarySupplyCore K A β βd εN Λ w Δ
     σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :
-    IsCompact (Subtype.val '' S.slimSlabs_BIF) :=
-  (S.isCompact_slimSlabs_BCF hΔ).image continuous_subtype_val
+    IsCompact (Subtype.val '' S.slimSlabs) :=
+  (S.isCompact_slimSlabs hΔ).image continuous_subtype_val
 
 end DifferentialGeometry.Geometry.Collapse

@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.N
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNonsepApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSepApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem fc41_row_SFR :
+theorem row :
     (∀ {W : CompactCarrier.{u}} (T : TorusPresentation W),
       (∀ i, Nonempty (RawGraphPresentation (T.Component i))) →
         Nonempty (RawGraphPresentation W)) ∧

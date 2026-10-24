@@ -1,7 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
-import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialMinimizer
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
 
 set_option autoImplicit false
 
@@ -173,39 +177,8 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
     ∃ B : ℝ, ∀ᶠ n in atTop, ∀ y : (X.obj (f n)).M,
       riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint y < ENNReal.ofReal R →
         metricScalarAt (X.obj (f n)).metric y ≤ B := by
-  let R' := (R + rho) / 2
-  let factor := (R + R') / (2 * R)
-  have hRR' : R < R' := by dsimp only [R']; linarith
-  have hfactor : 1 < factor := by
-    dsimp only [factor]
-    rw [lt_div_iff₀ (by positivity)]
-    linarith
-  have hbuffer : factor * R < R' := by
-    have heq : factor * R = (R + R') / 2 := by dsimp only [factor]; field_simp
-    rw [heq]
-    linarith
-  have hK := hcompact R' (by dsimp only [R']; linarith) (by dsimp only [R']; linarith)
-  have hconv : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
-      (riemannianClosedBallOf L.metric L.basepoint R') 0 := by
-    have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-    rw [← heq]
-    exact M.converges _ hK 0
-  obtain ⟨B, _, hB⟩ := Perelman.KappaSolutions.exists_pointed_scalar_bound_on_compact M
-    hcanonical _ hK
-  refine ⟨B, ?_⟩
-  filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hR.le hfactor
-    hbuffer hK hconv, hB] with n hn hb
-  intro y hy
-  have hy' : y ∈ riemannianClosedBallOf (X.obj (f n)).metric (F.map n L.basepoint) R := by
-    change y ∈ riemannianClosedBallOf (X.obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint) R
-    rw [F.basepoint_map]
-    exact hy.le
-  obtain ⟨_, _, hin, heq⟩ := hn.2 y hy'
-  have hmem : (F.partialDiffeomorph n).symm y ∈ riemannianClosedBallOf L.metric L.basepoint R' :=
-    riemannianClosedBallOf_mono _ _ hbuffer.le hin
-  have h := hb.2 _ hmem
-  rw [heq] at h
-  exact (le_abs_self _).trans h
+  exact DifferentialGeometry.CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence
+    F M hcanonical hR hRrho hcompact
 
 private theorem scalar_comparisons_of_normalized_escape_bounds
     {C q Q R E B : ℝ} (hQ : 0 < Q)

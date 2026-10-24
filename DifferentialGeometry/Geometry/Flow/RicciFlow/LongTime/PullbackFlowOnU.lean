@@ -26,15 +26,15 @@ variable (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
 
 omit [IsManifold (𝓡 3) ∞ N] in
-theorem isOpen_range_restrict_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
+theorem isOpen_range_restrict (f : H.Carrier → N) (U : Opens H.Carrier)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     IsOpen (Set.range (fun x : U => f x)) :=
   Manifold.isOpen_range_of_isSmoothEmbedding (I := 𝓡 3) (J := 𝓡 3) rfl hemb
 
-theorem exists_diffeo_onto_open_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
+theorem exists_diffeo_onto_open (f : H.Carrier → N) (U : Opens H.Carrier)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∃ (V : Opens N) (Φ : Diffeomorph (𝓡 3) (𝓡 3) U V ∞), ∀ x : U, ((Φ x : V) : N) = f x := by
-  let V : Opens N := ⟨Set.range (fun x : U => f x), isOpen_range_restrict_S67 H f U hemb⟩
+  let V : Opens N := ⟨Set.range (fun x : U => f x), isOpen_range_restrict H f U hemb⟩
   let f' : U → V := fun x => ⟨f x, x, rfl⟩
   have hf' : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ f' :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen (𝓡 3) (𝓡 3) V f' hemb
@@ -43,28 +43,28 @@ theorem exists_diffeo_onto_open_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
     exact ⟨x, rfl⟩
   exact ⟨V, hf'.diffeomorphOfSurjective hsurj, fun x => rfl⟩
 
-theorem injective_mfderiv_of_embedding_S67 (f : H.Carrier → N) (U : Opens H.Carrier)
+theorem injective_mfderiv_of_embedding (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := by
   intro y hy v w hvw
   have h0 := hemb.isImmersion.mfderiv_injective (by simp) (⟨y, hy⟩ : U)
   apply h0
-  exact (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ v).trans
-    (hvw.trans (mfderiv_comp_val_C4 f U hF ⟨y, hy⟩ w).symm)
+  exact (mfderiv_comp_val f U hF ⟨y, hy⟩ v).trans
+    (hvw.trans (mfderiv_comp_val f U hF ⟨y, hy⟩ w).symm)
 
 section Main
 
 variable [T2Space N] [SigmaCompactSpace N]
 
-theorem exists_solutionOn_pullbackRestrict_S67 {D : RealTimeInterval}
+theorem exists_solutionOn_pullbackRestrict {D : RealTimeInterval}
     (S : SolutionOn (I := 𝓡 3) (M := N) D) (hS : IsSolutionOn (I := 𝓡 3) S)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∃ S' : SolutionOn (I := 𝓡 3) (M := U) D, IsSolutionOn (I := 𝓡 3) S' ∧
-      ∀ r : ℝ, S'.base.metric r = pullbackRestrict_S57 H (S.base.metric r) f U hF
-        (injective_mfderiv_of_embedding_S67 H f U hF hemb) := by
-  obtain ⟨V, Φ, hΦ⟩ := exists_diffeo_onto_open_S67 H f U hemb
+      ∀ r : ℝ, S'.base.metric r = pullbackRestrict H (S.base.metric r) f U hF
+        (injective_mfderiv_of_embedding H f U hF hemb) := by
+  obtain ⟨V, Φ, hΦ⟩ := exists_diffeo_onto_open H f U hemb
   have : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
   have : SigmaCompactSpace U := Φ.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
@@ -86,7 +86,7 @@ theorem exists_solutionOn_pullbackRestrict_S67 {D : RealTimeInterval}
       (Φ.contMDiff.mdifferentiableAt hinf) (v := u)
   change (Diffeomorph.pullbackMetric (I := 𝓡 3) ((S.base.metric r).restrictOpen V) Φ).inner x v w = _
   rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-    pullbackRestrict_S57, SmoothRiemannianMetric.pullbackOfImmersion_inner, hd v, hd w]
+    pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner, hd v, hd w]
   have hx : ((Φ x : V) : N) = f x := hΦ x
   have key : ∀ y y' : N, y = y' → ∀ a b : EuclideanSpace ℝ (Fin 3),
       (S.base.metric r).inner y a b = (S.base.metric r).inner y' a b := by

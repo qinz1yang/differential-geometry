@@ -151,7 +151,6 @@ theorem modThree_mem {z : ℂ} (hz : ‖z‖ < 1) :
 omit h in
 theorem norm_lt_one_of_domZeroThree {z : ℂ} (hz : z ∈ domZeroThree σ) : ‖z‖ < 1 := hz.1
 
-
 omit h in
 theorem norm_lt_one_of_domOneThree {z : ℂ} (hz : z ∈ domOneThree σ) : ‖z‖ < 1 := by
   have := hz.1
@@ -347,7 +346,6 @@ theorem norm_bridgeZero_gt {z : ℂ} (hz : z ∈ domZeroThree σ) : 13 / 5 < ‖
   rw [(norm_bridgeZero h hz).1]
   exact (modThree_mem h (norm_lt_one_of_domZeroThree hz)).1
 
-
 theorem norm_bridgeTwo_lt {z : ℂ} (hz : z ∈ domOneTwo σ) : ‖bridgeTwo σ z‖ < 3 / 2 := by
   obtain ⟨e1, e2⟩ := norm_bridgeTwo h hz
   have hA := modOne_mem h (norm_lt_one_of_domOneTwo hz)
@@ -393,7 +391,6 @@ theorem canon_eq_of_hd {j : Fin 3} {z w : ℂ} (e : hd σ j w = hd σ j z) :
     canon σ j w = canon σ j z := by
   rw [canon, canon, e]
 
-
 theorem bridgeOne_refl_one (z : ℂ) : bridgeOne σ (σ.refl 1 z) = conj (bridgeOne σ z) := by
   have h0 := canon_eq_of_hd (hd_refl_one_zero h z)
   have h2 := canon_eq_of_hd (hd_refl_one_two h z)
@@ -401,7 +398,7 @@ theorem bridgeOne_refl_one (z : ℂ) : bridgeOne σ (σ.refl 1 z) = conj (bridge
     rw [cofOneThree, cofOneThree, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.exp_neg_mul_refl_one_sph, pairCof_conj]
   have hb : cofBridgeOne σ (σ.refl 1 z) = cofBridgeOne σ z := by
     rw [cofBridgeOne, cofBridgeOne, modThree, modThree, modOne, modOne, h0, h2, hc]
-  rw [bridgeOne, bridgeOne, modThree, modThree, modOne, modOne, h0, h2, hb, wallSide_refl_one,
+  rw [bridgeOne, bridgeOne, modThree, modThree, modOne, modOne, h0, h2, hb, CompactShape.wallSide_refl_one_sph,
     twoCircle_neg]
 
 theorem bridgeZero_refl_zero (z : ℂ) : bridgeZero σ (σ.refl 0 z) = conj (bridgeZero σ z) := by
@@ -460,7 +457,7 @@ theorem contDiff_wallSide_zero : ContDiff ℝ ∞ (σ.wallSide 0) := imCLM.contD
 omit h in
 theorem contDiff_wallSide_one : ContDiff ℝ ∞ (σ.wallSide 1) := by
   have e : σ.wallSide 1 = fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
-    funext wallSide_one_apply
+    funext CompactShape.wallSide_one_apply_sph
   rw [e]
   exact (contDiff_const.mul reCLM.contDiff).sub (contDiff_const.mul imCLM.contDiff)
 

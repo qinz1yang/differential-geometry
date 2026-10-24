@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ theorem metricScalarAt_heq_S89 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : 
   subst h
   rw [eq_of_heq hg, eq_of_heq hxy]
 
-theorem hlift_Ioo_of_Ico_S89 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hlift_Ioo_of_Ico {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (S : Set X)
     (hSne : S.Nonempty) (W : Set ℝ) (w : ∀ r : ℝ, r ∈ W → X → (postStage F.observation r).Carrier)
@@ -79,10 +80,10 @@ theorem hlift_Ioo_of_Ico_S89 {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h2 := (F.tower.history n).toHistory.activeStage_time_le T0
       rw [htime] at h1
       exact absurd h2 (not_le.mpr h1)
-    have hsc := metricScalarAt_heq_S89 (postStage_eq_stage_active_CPD2 F.observation n T0)
+    have hsc := metricScalarAt_heq_S89 (postStage_eq_stage_active F.observation n T0)
       (postMetric F.observation s)
       ((F.tower.history n).toHistory.stageMetric ((F.tower.history n).toHistory.activeStage T0) s)
-      (postMetric_heq_stageMetric_S65 F.observation n T0) _ _
+      (postMetric_heq_stageMetric F.observation n T0) _ _
       (hheq T0 ⟨hat, htb⟩ hs p hp).symm
     have hini := (F.tower.history n).toHistory.stageMetric_initial
       ((F.tower.history n).toHistory.activeStage T0)
@@ -93,7 +94,7 @@ theorem hlift_Ioo_of_Ico_S89 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [← hini]
     exact this
   obtain ⟨first', last', ordered', a', ha', htb', hb', stages', φ', hφ', hheq'⟩ :=
-    hlift_Ioo_core_S89 (F.tower.history n).toHistory (Hp.records n) (hscale n) (hrc n) S hSne
+    hlift_Ioo_core (F.tower.history n).toHistory (Hp.records n) (hscale n) (hrc n) S hSne
     (α := fun r => (postStage F.observation (r : ℝ)).Carrier) W
     (fun r hrW q => w r hrW q) hs0
     hat (fun r hr => if h : r ≤ s then hcov r hr h else hat.trans (not_le.mp h).le) htb hb stages φ hφ hheq hnegC

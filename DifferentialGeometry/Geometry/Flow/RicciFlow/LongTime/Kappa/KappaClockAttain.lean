@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem lowerSemicontinuous_positive_affine_map_C11Q2
+theorem lowerSemicontinuous_positive_affine_map
     {X : Type*} [TopologicalSpace X]
     (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
     (c d : X → ℝ) (hc : Continuous c) (hd : Continuous d) (hcpos : ∀ x, 0 < c x) :
@@ -38,7 +38,7 @@ theorem lowerSemicontinuous_positive_affine_map_C11Q2
       rw [le_div_iff₀ (hcpos x)]
       constructor <;> intro h <;> nlinarith only [h]
 
-theorem physicalWeightedCost_exists_min_at_clock_C11Q2
+theorem physicalWeightedCost_exists_min_at_clock
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B Bsharp r A v : ℝ) (hr : 0 < r) (hv : 0 < v)
     (hroom : (2 * Bsharp / 3) * v ^ 3 < r)
@@ -67,7 +67,7 @@ theorem physicalWeightedCost_exists_min_at_clock_C11Q2
   have hκ : 0 < κ := sub_pos.mpr hroom
   have hρ : 0 < 2 * v * κ := by positivity
   have hdist : Continuous dist :=
-    DifferentialGeometry.Geometry.continuous_riemannianEDistOf_GM _ O
+    DifferentialGeometry.Geometry.continuous_riemannianEDistOf _ O
   have hupper' : T - (0 : ℝ) ^ 2 ∈ H.stageDomain last := by
     simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using hupper
   have hcost : LowerSemicontinuous cost :=
@@ -176,7 +176,7 @@ theorem physicalWeightedCost_exists_min_at_clock_C11Q2
         ((hKdist.div_const r).sub continuous_const)
         (fun z => (hKarg z).trans_lt hθ)
     have hKlsc : LowerSemicontinuous (fun z : K => W z.val) := by
-      have hh := lowerSemicontinuous_positive_affine_map_C11Q2
+      have hh := lowerSemicontinuous_positive_affine_map
         (fun z : K => cost z.val) (hcost.comp continuous_subtype_val)
         (fun z : K => phi (arg z.val) * (2 * v))
         (fun z : K => phi (arg z.val) * (2 * r * v))

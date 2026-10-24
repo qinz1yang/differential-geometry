@@ -10,10 +10,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 
 def circPlaneMap (σ σ' : Bool) (v : ℝ × ℝ) : ℝ × ℝ :=
   (circCornerInv false σ v.1, circCornerInv true σ' v.2)
@@ -72,7 +71,7 @@ def circPlaneChart (σ σ' : Bool) :
     change (circCornerInv false σ (16 * circSlack false σ u.1),
       circCornerInv true σ' (16 * circSlack true σ' u.2)) = u
     rw [circCornerInv_circSlack false σ hu.1, circCornerInv_circSlack true σ' hu.2.1]
-  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.isOpen_rimBox_GRIM 2
+  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isOpen_rimBox 2
   open_target := isOpen_circPlaneTarget σ σ'
   contMDiffOn_toFun := contMDiffOn_iff_contDiffOn.2 (contDiffOn_circPlaneMap σ σ')
   contMDiffOn_invFun := contMDiffOn_iff_contDiffOn.2
@@ -271,4 +270,4 @@ theorem circCorner_center (c : sphereCircleBaseOpens) (l l' : Fin 4) (hne : l �
   rw [hx, circCornerInv_zero, circCornerInv_zero, ← hσ, ← hτ]
   exact (sphereCircleEquiv.symm_apply_apply c.val).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphereLabelFace_face_eq_residualSet (h : Fin 2) (b : Bool) :
     sphereFaceLayer.face (sphereLabelFace (edgeEndLabel (h, b))) =
@@ -40,4 +40,4 @@ theorem eq_sphereLabelFace_of_meet (h : Fin 2) (b : Bool) {f : Fin sphereFaceLay
   sphereJointAdaptedEdgeRimData.eq_handleFace_of_meet sphereVertexModelLinkW sphereSeamFacesLinkW
     sphereHandleEndLayer h b hown hmeet
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

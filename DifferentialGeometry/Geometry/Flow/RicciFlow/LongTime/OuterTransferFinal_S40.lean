@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureLow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +12,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hTrans_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hTrans {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t →
       ∀ i : Fin B.count,
@@ -26,7 +27,7 @@ theorem hTrans_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
             (postMetric F.observation t)) (B.map i t ht y) r ≤
           ENNReal.ofReal 2 * ballVolume (B.model i).metric y 4 :=
-  hTrans_of_curv_S40 B (hUp_S41 B) (hLow_S41 B (hC0_S40 B))
+  exists_transfer_of_curvatureBounds B (not_sectionalBoundedBelow_neg_one_eighth B) (sectionalBoundedBelow_of_metricComparison B (exists_metricComparison_on_closedBall B))
 
 theorem outerThin_ambient_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
@@ -40,6 +41,6 @@ theorem outerThin_ambient_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
           volumeCollapsedAtCurvatureScale
             (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
               (postMetric F.observation t)) w x :=
-  outerThin_ambient_v2_S35 B base (hTrans_S40 B)
+  volumeCollapsedAtCurvatureScale_of_not_mem_truncationImages B base (hTrans B)
 
 end DifferentialGeometry.RicciFlow.LongTime

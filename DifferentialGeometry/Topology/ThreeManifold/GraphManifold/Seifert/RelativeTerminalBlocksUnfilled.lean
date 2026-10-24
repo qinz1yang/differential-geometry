@@ -62,12 +62,4 @@ theorem without_solid_indecomposableNoncyclic
   · exact σ.frozen_indecomposableNoncyclic hInc hn i hi x
   · exact σ.unfilled_indecomposableNoncyclic i hi (hns i hi) x
 
-theorem without_solid_isPrime
-    (hInc : ∀ k : σ.ProtSeam, ∀ t₀,
-      Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t₀))
-    (hn : 0 < σ.toTorus.pairing.count) (hns : ∀ i, i ∉ σ.frozen → σ.kind i ≠ 1) :
-    IsPrime Q :=
-  isPrime_of_torusPresentation σ.toTorus (σ.without_solid_ports_incompressible hInc hns)
-    (σ.without_solid_indecomposableNoncyclic hInc hn hns)
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterDeficit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +17,12 @@ section Abstract
 variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
-abbrev flowOn_O7 (L : ℝ → SmoothRiemannianMetric ThreeModel V) (θ' : ℝ) (hθ' : 0 ≤ θ') :
+abbrev flowOn (L : ℝ → SmoothRiemannianMetric ThreeModel V) (θ' : ℝ) (hθ' : 0 ≤ θ') :
     SolutionOn (I := ThreeModel) (M := V) (RealTimeInterval.closed (-θ') 0 (by linarith)) :=
   { base.metric := L }
 
 omit [SigmaCompactSpace V] in
-theorem exists_uniform_metric_lower_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V)
+theorem exists_uniform_metric_lower (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
@@ -65,7 +66,7 @@ theorem exists_uniform_metric_lower_O7 (g : ℝ → SmoothRiemannianMetric Three
     nlinarith
 
 omit [SigmaCompactSpace V] in
-theorem metricCovDerivNorm_le_add_O7 (a : ℕ) (u u' R : SmoothRiemannianMetric ThreeModel V)
+theorem metricCovDerivNorm_le_add (a : ℕ) (u u' R : SmoothRiemannianMetric ThreeModel V)
     (y : V) :
     metricCovDerivNorm a u R y ≤ metricCovDerivNorm a u' R y + metricDerivNorm a u u' R y := by
   unfold metricCovDerivNorm metricDerivNorm metricDiffCovDerivAt
@@ -74,9 +75,9 @@ theorem metricCovDerivNorm_le_add_O7 (a : ℕ) (u u' R : SmoothRiemannianMetric 
   rw [add_sub_cancel] at h
   exact h
 
-theorem uniform_scalar_close_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V)
+theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn_O7 g θ hθ))
+    (hS : IsSolutionOn (flowOn g θ hθ))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     {K : Set V} (hK : IsCompact K)
@@ -86,7 +87,7 @@ theorem uniform_scalar_close_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V
     ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc s₁ s₂, ∀ y ∈ K,
       |metricScalarAt (L n s) y - metricScalarAt (g s) y| < η := by
   intro η hη
-  obtain ⟨lam, hlam, N₁, hN₁⟩ := exists_uniform_metric_lower_O7 g L hθ hEx hLeq (K := K)
+  obtain ⟨lam, hlam, N₁, hN₁⟩ := exists_uniform_metric_lower g L hθ hEx hLeq (K := K)
     (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)
@@ -105,7 +106,7 @@ theorem uniform_scalar_close_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V
       min 1 (η / (4 * C)) := fun z hz a ha => hN₂ n hn₂ s hsθ z hz a ha
   have h := hdiff (L n s) (g s) (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).1)
     (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).2)
-    (fun z hz a ha => (metricCovDerivNorm_le_add_O7 a (L n s) (g s) (g 0) z).trans
+    (fun z hz a ha => (metricCovDerivNorm_le_add a (L n s) (g s) (g 0) z).trans
       (add_le_add (hB a ha s hs z hz) ((hsmall z hz a ha).le.trans (min_le_left _ _))))
     (fun z hz a ha => (hB a ha s hs z hz).trans (by linarith)) y hy
   have hsum : ∑ q ∈ Finset.range 3, metricDerivNorm q (L n s) (g s) (g 0) y ≤
@@ -126,7 +127,7 @@ end Abstract
 
 section Real
 
-theorem shifted_scalar_bound_O7 {t s c : ℝ} (ht : 0 < t) (hs : 0 < 1 + s) (hc : 0 ≤ c) :
+theorem shifted_scalar_bound {t s c : ℝ} (ht : 0 < t) (hs : 0 < 1 + s) (hc : 0 ≤ c) :
     3 / (2 * (1 + s)) - 3 * c / (2 * (1 + s) ^ 2 * t) ≤ 3 * t / (2 * (t * (1 + s) + c)) := by
   have h1 : 0 < t * (1 + s) + c := by positivity
   rw [sub_le_iff_le_add, div_add_div _ _ (by positivity) (by positivity),
@@ -134,13 +135,13 @@ theorem shifted_scalar_bound_O7 {t s c : ℝ} (ht : 0 < t) (hs : 0 < 1 + s) (hc 
   nlinarith [mul_nonneg (mul_nonneg hc hc) (mul_nonneg ht.le hs.le),
     mul_nonneg (mul_nonneg hc ht.le) (mul_nonneg hs.le hs.le), sq_nonneg (1 + s)]
 
-theorem shifted_scalar_lower_O7 {t s c : ℝ} (ht : 0 < t) (hs : 0 < 1 + s) (hc : 0 ≤ c) :
+theorem shifted_scalar_lower {t s c : ℝ} (ht : 0 < t) (hs : 0 < 1 + s) (hc : 0 ≤ c) :
     -3 / (2 * (1 + s)) ≤ -3 * t / (2 * (t * (1 + s) + c)) := by
   have h1 : 0 < t * (1 + s) + c := by positivity
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [mul_nonneg hc ht.le]
 
-theorem window_weight_O7 {t c e s₀ s₁' s₂' a b : ℝ} (ht : 0 < t) (hc : 0 ≤ c) (he : 0 ≤ e)
+theorem window_weight {t c e s₀ s₁' s₂' a b : ℝ} (ht : 0 < t) (hc : 0 ≤ c) (he : 0 ≤ e)
     (hs₁' : 0 < 1 + s₁') (hs₁₂ : s₁' < s₂') (hs₀ : 1 + s₁' + c / t ≤ 1 + s₀)
     (ha0 : 0 < a) (ha : a < t * (1 + s₁')) (hb : t * (1 + s₂') < b) :
     2 * e * (1 / Real.sqrt (1 + s₀) - 1 / Real.sqrt (1 + s₂')) ≤
@@ -182,7 +183,7 @@ private theorem scalar_gap_transfer_O7 {t s s₁ c η a b : ℝ}
     (hab : |a - b| < η) (hgap : 4 * η < b + 3 / (2 * (1 + s))) :
     η ≤ a + 3 * t / (2 * (t * (1 + s) + c)) := by
   have hs : 0 < 1 + s := lt_of_lt_of_le hs₁ (add_le_add (le_refl (1 : ℝ)) hss)
-  have hshift := shifted_scalar_bound_O7 ht hs hc
+  have hshift := shifted_scalar_bound ht hs hc
   have herr : 3 * c / (2 * (1 + s) ^ 2 * t) ≤ η := by
     apply (div_le_iff₀ (mul_pos (mul_pos (by norm_num) (pow_pos hs 2)) ht)).mpr
     have hnum : 3 * c ≤ t * (2 * (1 + s₁) ^ 2 * η) :=
@@ -205,13 +206,13 @@ section Slices
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem exists_regularSlice_mem_Ioo_O7 (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
+theorem exists_regularSlice_mem_Ioo (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hab : a < b) : ∃ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice O, s.time ∈ Ioo a b := by
   obtain ⟨t, ht, hn⟩ := (Ioo_infinite hab).exists_notMem_finite (O.eventTimes_finite_Icc a b)
   have htpos : 0 < t := lt_of_le_of_lt ha ht.1
   have hne : t ∉ O.eventTimes := fun he => hn ⟨he, ht.1.le, ht.2.le⟩
   refine ⟨⟨t, htpos, hne, ?_⟩, ht⟩
-  apply DifferentialGeometry.RicciFlow.Surgery.final_time_lt_of_non_event (O.observe t htpos.le) htpos
+  apply DifferentialGeometry.RicciFlow.Surgery.time_lt_of_non_event (O.observe t htpos.le) htpos
   intro he
   rw [← O.eventTimes_inter t htpos.le] at he
   exact hne he.1
@@ -227,10 +228,10 @@ variable {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
 private local instance measV_O7 : MeasurableSpace V := borel V
 private local instance borelV_O7 : BorelSpace V := ⟨rfl⟩
 
-theorem scalar_lower_limit_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V)
+theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex c : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex) (hc : 0 ≤ c)
-    (hS : IsSolutionOn (flowOn_O7 g θ hθ))
+    (hS : IsSolutionOn (flowOn g θ hθ))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -243,20 +244,20 @@ theorem scalar_lower_limit_O7 (g : ℝ → SmoothRiemannianMetric ThreeModel V)
   have hs1 : 0 < 1 + s := by linarith [hs.1]
   apply le_of_forall_pos_lt_add
   intro η hη
-  obtain ⟨N, hN⟩ := uniform_scalar_close_O7 g L hθ hEx hS hLeq isCompact_singleton
+  obtain ⟨N, hN⟩ := uniform_scalar_close g L hθ hEx hS hLeq isCompact_singleton
     (hconv {y} isCompact_singleton) hs.1 hs.2 η hη
   have h1 := hN N le_rfl s ⟨le_rfl, le_rfl⟩ y rfl
   have h2 := hlow N s ⟨hs.1.le, hs.2.le⟩ y
-  have h3 := shifted_scalar_lower_O7 (htpos N) hs1 hc (s := s)
+  have h3 := shifted_scalar_lower (htpos N) hs1 hc (s := s)
   have := (abs_lt.mp h1).2
   linarith
 
-theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
+theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn_O7 g θ hθ))
+    (hS : IsSolutionOn (flowOn g θ hθ))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -267,7 +268,7 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
       Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal ≤
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
           (t n * (1 + s))) :
     ∀ s ∈ Ioo (-θ) 0, ∀ y, metricScalarAt (g s) y ≤ -3 / (2 * (1 + s)) := by
   obtain ⟨c, hcdef⟩ : ∃ x : ℝ, x = Hp.scalarShift := ⟨_, rfl⟩
@@ -337,9 +338,9 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     apply ENNReal.toReal_pos
     · exact (hBopen.measure_pos _ ⟨y₀, hy₀B⟩).ne'
     · exact ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
-  obtain ⟨N₁, hN₁⟩ := uniform_scalar_close_O7 g L hθ hEx hS hLeq hK (hconv K hK)
+  obtain ⟨N₁, hN₁⟩ := uniform_scalar_close g L hθ hEx hS hLeq hK (hconv K hK)
     hs₁θ hs₂0 η hη
-  obtain ⟨lam, hlam, N₀, hN₀⟩ := exists_uniform_metric_lower_O7 g L hθ hEx hLeq
+  obtain ⟨lam, hlam, N₀, hN₀⟩ := exists_uniform_metric_lower g L hθ hEx hLeq
     (K := K) (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv K hK ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)
@@ -374,7 +375,7 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
   have hdefwin : ∀ n, max N₀ N₁ ≤ n → T₁ ≤ t n → ∀ T ∈ Ioo (t n * (1 + s₁)) (t n * (1 + s₂)),
       T ∉ F.observation.eventTimes →
       Real.sqrt (t n) * η * v₀ ≤
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation T) c T := by
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation T) c T := by
     intro n hn hTn T hT hne
     have htn := htpos n
     obtain ⟨s, hsdef⟩ : ∃ s : ℝ, s = T / t n - 1 := ⟨_, rfl⟩
@@ -401,11 +402,11 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
         sb.time ∈ Ioo (t n * (1 + s₂')) (t n * (1 + s₂)) := by
     intro n
     have htn := htpos n
-    obtain ⟨sa, hsa⟩ := exists_regularSlice_mem_Ioo_O7 F.observation
+    obtain ⟨sa, hsa⟩ := exists_regularSlice_mem_Ioo F.observation
       (a := t n * (1 + s₁)) (b := t n * (1 + s₁')) (mul_nonneg htn.le hs₁1.le)
       (mul_lt_mul_of_pos_left (by linarith only [hr, hs₁def, hs₁'def]) htn)
     have hs₂'1 : 0 < 1 + s₂' := by linarith only [hs₀1, hr, hs₂'def]
-    obtain ⟨sb, hsb⟩ := exists_regularSlice_mem_Ioo_O7 F.observation
+    obtain ⟨sb, hsb⟩ := exists_regularSlice_mem_Ioo F.observation
       (a := t n * (1 + s₂')) (b := t n * (1 + s₂)) (mul_nonneg htn.le hs₂'1.le)
       (mul_lt_mul_of_pos_left (by linarith only [hr, hs₂def, hs₂'def]) htn)
     exact ⟨sa, sb, hsa, hsb⟩
@@ -444,7 +445,7 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     apply one_div_lt_one_div_of_lt (Real.sqrt_pos.mpr hs₀1)
     apply Real.sqrt_lt_sqrt hs₀1.le
     linarith only [hr, hs₂'def]
-  apply deficit_windows_impossible_O7 Hp hδ₀pos (fun k => sa (ν k)) (fun k => sb (ν k))
+  apply deficit_windows_impossible Hp hδ₀pos (fun k => sa (ν k)) (fun k => sb (ν k))
     (fun k => Real.sqrt (t (ν k)) * η * v₀)
   · intro k
     have h1 := (hsa (ν k)).2
@@ -476,7 +477,7 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     have hct : c / t (ν k) ≤ r / 2 := by
       rw [div_le_iff₀ htn]
       linarith only [hT₂le]
-    have hw := window_weight_O7 (t := t (ν k)) (c := c) (e := η * v₀) (s₀ := s₀) (s₁' := s₁')
+    have hw := window_weight (t := t (ν k)) (c := c) (e := η * v₀) (s₀ := s₀) (s₁' := s₁')
       (s₂' := s₂') htn hc.le (mul_nonneg hη.le hv₀pos.le) (by linarith only [hs₁1, hr, hs₁def, hs₁'def])
       (by linarith only [hr, hs₁'def, hs₂'def]) (by linarith only [hct, hs₁'def])
       ((sa (ν k)).positive) (hsa (ν k)).2 (hsb (ν k)).1
@@ -486,12 +487,12 @@ theorem scalar_upper_limit_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     rw [e1]
     exact hw
 
-theorem ricci_limit_of_realizations_O7 {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
+theorem ricci_limit_of_realizations {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn_O7 g θ hθ.le))
+    (hS : IsSolutionOn (flowOn g θ hθ.le))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -504,19 +505,19 @@ theorem ricci_limit_of_realizations_O7 {F : DifferentialGeometry.RicciFlow.Surge
       (∀ y ∈ B, κ ≤ metricScalarAt (L n s) y +
         3 * t n / (2 * (t n * (1 + s) + Hp.scalarShift))) →
       Real.sqrt (t n) * κ * (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal ≤
-        metricDeficit_O7 (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
+        metricDeficit (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation (t n * (1 + s))) Hp.scalarShift
           (t n * (1 + s))) :
-    ∀ s ∈ Icc (-θ) 0, RicciEqualsMetricMultiple_S13 (g s) (-(2 * (1 + s))⁻¹) := by
-  have hlo := scalar_lower_limit_O7 g L hθ.le hθ1 hEx Hp.scalarShift_pos.le hS hLeq hconv
+    ∀ s ∈ Icc (-θ) 0, RicciEqualsMetricMultiple (g s) (-(2 * (1 + s))⁻¹) := by
+  have hlo := scalar_lower_limit g L hθ.le hθ1 hEx Hp.scalarShift_pos.le hS hLeq hconv
     t htpos hlow
-  have hup := scalar_upper_limit_O7 Hp g L hθ.le hθ1 hEx hS hLeq hconv t htpos httend
+  have hup := scalar_upper_limit Hp g L hθ.le hθ1 hEx hS hLeq hconv t htpos httend
     hreal
   have hint : ∀ s ∈ Ioo (-θ) 0, ∀ y, metricScalarAt (g s) y = -3 / (2 * (1 + s)) :=
     fun s hs y => le_antisymm (hup s hs y) (hlo s hs y)
   have hR : ∀ s ∈ Icc (-θ) 0, ∀ y, metricScalarAt (g s) y = -3 / (2 * (1 + s)) := by
     intro s hs y
     have h1 : ContinuousOn (fun r : ℝ => metricScalarAt (g r) y) (Icc (-θ) 0) :=
-      continuousOn_scalar_time_O7 g (by linarith only [hθ]) hS y
+      continuousOn_scalar_time g (by linarith only [hθ]) hS y
     have h2 : ContinuousOn (fun r : ℝ => -3 / (2 * (1 + r))) (Icc (-θ) 0) := by
       apply ContinuousOn.div continuousOn_const (by fun_prop)
       intro r hr
@@ -535,7 +536,7 @@ theorem ricci_limit_of_realizations_O7 {F : DifferentialGeometry.RicciFlow.Surge
     simp only [closure_singleton, mem_singleton_iff, sub_eq_zero] at this
     exact this
   intro s hs
-  exact ricci_of_scalar_eq_flow_O7 g (a := -θ) (b := 0) (σ₀ := 1) (by linarith only [hθ]) (by linarith only [hθ1])
+  exact ricci_of_scalar_eq_flow g (a := -θ) (b := 0) (σ₀ := 1) (by linarith only [hθ]) (by linarith only [hθ1])
     hS hR s hs
 
 end Gap

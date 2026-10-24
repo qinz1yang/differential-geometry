@@ -18,25 +18,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-  {src : Section34CutLabelOf 𝒦 𝒦' → Set M₁}
-  {Q : Section34VertexIndex 𝒦 𝒦' → Set M₂}
-  {Cp CpBd Cc CcBd Kcore : Section34VertexIndex 𝒦 𝒦' → Set M₁}
-  {ε : Section34VertexIndex 𝒦 𝒦' → ℝ}
-  {ends : Section34EdgeIndex 𝒦 𝒦' →
-    Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦'}
-  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : Section34EdgeIndex 𝒦 𝒦' → Set M₁}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
 theorem exists_auxiliary_scales_preserving_piercing_sides_of_connected_buffers
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hbuffers : ∀ e, ∃ K₀ K₁ R : Set M₁,
       (IsCompact K₀ ∧ IsConnected K₀) ∧ (IsCompact K₁ ∧ IsConnected K₁) ∧ IsCompact R ∧
       K₀ ⊆ Bb e ∧ K₁ ⊆ Bb e ∧ R ⊆ Cc (ends e).2 ∧ Bb e ⊆ K₀ ∪ K₁ ∪ R ∧
       K₀ ⊆ interior (Cp (ends e).1) ∧ Disjoint K₁ (Cp (ends e).1) ∧ R ⊆ interior (Tn e)) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         (∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆
@@ -78,11 +78,11 @@ theorem exists_auxiliary_scales_preserving_piercing_sides_of_connected_buffers
 
 theorem exists_auxiliary_scales_preserving_piercing_sides
     (hh : Topology.IsEmbedding (U.domRestrict h))
-    (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
-    ∃ δ : Section34VertexIndex 𝒦 𝒦' → ℝ,
+    ∃ δ : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
-      ∀ G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂,
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
         (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) →
         (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
         (∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆

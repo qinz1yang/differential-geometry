@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDShiftGG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
+theorem sliceBCBD_kernel_body_sep_alignedG_ev
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -115,7 +116,7 @@ theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hKh
-  have hsepEv := hsepT_hsep4_ev_of_sepRho_A2B (Ctime' := Ctime') (Cg := Cg) (θ₀ := θ₀)
+  have hsepEv := hsepT_hsep4_ev_of_sepRho (Ctime' := Ctime') (Cg := Cg) (θ₀ := θ₀)
     (recordsK := recordsK) R hRpos ρs hceil hsepρ
   obtain ⟨N0, hN⟩ := Filter.eventually_atTop.1
     (hsepEv.and (hacc.and (hrad.and (hord.and hdσ))))
@@ -147,7 +148,7 @@ theorem sliceBCBD_kernel_body_sep_alignedG_ev_A6K
     rw [hρinv]
     exact max_eq_right ((hcast0 m).trans (le_max_left _ _))
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_body_sep_alignedG_A6K
+  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_body_sep_alignedG
     (K := fun m => K (m + N)) (j := fun m => j (m + N)) (t := fun m => t (m + N))
     (T₀ := fun m => T₀ (m + N)) (p := fun m => p (m + N))
     (recordsK := fun m => recordsK (m + N)) (yG := fun m => yG (m + N))

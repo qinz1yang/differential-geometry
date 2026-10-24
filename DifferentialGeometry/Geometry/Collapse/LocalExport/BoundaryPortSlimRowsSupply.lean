@@ -21,10 +21,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
-theorem BoundarySupplyCore.slimEta_BIF_of_mem_BPS {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+theorem BoundarySupplyCore.slimEta_BIF_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
     {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
@@ -34,12 +34,12 @@ theorem BoundarySupplyCore.slimEta_BIF_of_mem_BPS {K : ℕ} {A : ℝ → ℝ} {�
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     ∀ {i : W.pieceInterior ⊤} (hi : i ∈ S.family.slim.centres),
-      S.slimEta_BIF i = (S.family.slim.centre i hi).coord_BCG2 := by
+      S.slimEta i = (S.family.slim.centre i hi).coord := by
   intro i hi
-  unfold BoundarySupplyCore.slimEta_BIF
+  unfold Collapse.BoundarySupplyCore.slimEta
   rw [dite_eq_left hi]
 
-theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem slim_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -53,12 +53,12 @@ theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         letI := inducedMetricSpace S.completion.metric
         letI := S.completion.complete
-        ∀ i ∈ S.family.slim.centres, ∀ j ∈ sgpSlimList_BAUGP S.family.slim i,
+        ∀ i ∈ S.family.slim.centres, ∀ j ∈ slimList S.family.slim i,
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * S.rho i), x ∈ ball j (1000000 * Δ * S.rho j) →
-              |S.rho j / S.rho i * S.slimEta_BIF j x -
-                (a * S.slimEta_BIF i x + S.rho j / S.rho i * sgpRaw_BAUGP S.family.slim j i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := sgp03_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+              |S.rho j / S.rho i * S.slimEta j x -
+                (a * S.slimEta i x + S.rho j / S.rho i * slimRaw S.family.slim j i)| < θ := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_slim_chart_derivative_comparison hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S
     hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ
@@ -72,11 +72,11 @@ theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
   refine h.elim fun a ha => ⟨a, ha.1, fun x hx hxj => ?_⟩
   exact (congrArg₂ (fun u v : ℝ =>
     |S.rho j / S.rho i * v -
-      (a * u + S.rho j / S.rho i * sgpRaw_BAUGP S.family.slim j i)| < θ)
-    (congrFun (S.slimEta_BIF_of_mem_BPS hi) x)
-    (congrFun (S.slimEta_BIF_of_mem_BPS hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
+      (a * u + S.rho j / S.rho i * slimRaw S.family.slim j i)| < θ)
+    (congrFun (S.slimEta_BIF_of_mem hi) x)
+    (congrFun (S.slimEta_BIF_of_mem hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
 
-theorem sgp03_zero_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem zero_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -102,9 +102,9 @@ theorem sgp03_zero_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
               ball i (95 / 100 * (1000000 * Δ) * S.rho i)).Nonempty →
           ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * S.rho i),
             |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
-              (a₀ * S.slimEta_BIF i x + (S.family.zero.zero k hk).radius / S.rho i *
+              (a₀ * S.slimEta i x + (S.family.zero.zero k hk).radius / S.rho i *
                 (S.family.zero.zero k hk).radial i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := sgp03_zero_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_zero_coordinate_comparison hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
@@ -124,6 +124,6 @@ theorem sgp03_zero_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
       (a₀ * u + (S.family.zero.zero k hk).radius / S.rho i *
         (S.family.zero.zero k hk).radial i)| < θ)
-    (congrFun (S.slimEta_BIF_of_mem_BPS hi) x)).mpr (ha.2.2.2 x hx)
+    (congrFun (S.slimEta_BIF_of_mem hi) x)).mpr (ha.2.2.2 x hx)
 
 end DifferentialGeometry.Geometry.Collapse

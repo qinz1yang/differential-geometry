@@ -149,7 +149,7 @@ theorem actualCloud_cutoff_sequence
     (fun k hk => by obtain rfl : k = 0 := (by omega); exact hloc0)
     (fun k hk q _ => by obtain rfl : k = 0 := (by omega); exact herr0 q)
     (fun k hk => hnear k (by omega)) hc₁0 hc₁ hcum₁
-  have row₂ := cfs23_row (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
+  have row₂ := bufferedEdgeCutoff_row (fun i => R (ι₂ i)) u₂ (fun i => v (ι₂ i)) xρ x1 x2 hχ hχ0 hχ1 hχI hχmono
     hP1 hP N hu₂ (fun i => hv _) hxρ hx1 hx2 hΔ (fun i => hR _) ρ hρ U₂ η₂ (fun i => ζ (ι₂ i))
     (fun i p => hζI _ p) F (g 1) hζU₂ (fun i p => ⟨hu₂F i p, hvF _ p⟩) hcount₂
     (fun i p hpos => ⟨(hcompA _ p hpos).1, (hcompA _ p hpos).2, hη₂ i p hpos⟩) hpert₁
@@ -176,7 +176,7 @@ theorem actualCloud_cutoff_sequence
     (fun k hk => hselect k (by omega)) (fun k hk => hσ k (by omega))
     (fun k hk => he012 k (by omega)) hloc01 herr01
     (fun k hk => hnear k (by omega)) hc₂0 hc₂ hcum₂
-  have row₃ := cfs22_row hχ hχ0 hχ1 hχI hP1 hP N u₃ (fun i => v (ι₃ i)) hu₃ (fun i => hv _) hℓ
+  have row₃ := uniformAxisCutoff_plateau_support_derivative_bound hχ hχ0 hχ1 hχI hP1 hP N u₃ (fun i => v (ι₃ i)) hu₃ (fun i => hv _) hℓ
     (fun i => R (ι₃ i)) (fun i => hR _) ρ hρ U₃ η₃ (fun i => ζ (ι₃ i)) (fun i p => hζI _ p) F
     (g 2) hζU₃ (fun i p => ⟨hu₃F i p, hvF _ p⟩) hcount₃
     (fun i p hpos => ⟨(hcompA _ p hpos).1, (hcompA _ p hpos).2, hη₃ i p hpos⟩) hplateau₃ hpert₂

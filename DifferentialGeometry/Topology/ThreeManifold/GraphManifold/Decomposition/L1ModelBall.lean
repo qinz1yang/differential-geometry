@@ -48,7 +48,7 @@ theorem norm_sq_ballCoord (x : EuclideanSpace ℝ (Fin 3)) :
     rw [real_inner_self_eq_norm_sq, norm_northVec]
     norm_num
   simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hNN,
-    RCLike.conj_to_real, real_inner_comm x northVec]
+    _root_.RCLike.conj_to_real, real_inner_comm x northVec]
   ring
 
 theorem ballCoord_injective : Injective ballCoord := by

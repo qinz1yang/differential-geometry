@@ -1,4 +1,17 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +33,7 @@ structure PreparedSpatialStepRetention
   fineRecords : ∀ i : Fin R.native.eventCount,
     GeometricCutoffRecord R.native.toHistory i fineParameters
   fineWindows : ∀ i b, ((fineRecords i).static b).hasCanonicalWindow
-  fineLinked : ∀ i b, ((fineRecords i).static b).hasLinkedCanonicalWindow_C12X
+  fineLinked : ∀ i b, ((fineRecords i).static b).hasLinkedCanonicalWindow
   fine_fixed : fineParameters.fixed = pBase.fixed
   fine_recenter : fineParameters.recenterConstant = pBase.recenterConstant
   fine_accuracy : fineParameters.modelAccuracy ≤ εcut

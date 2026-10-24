@@ -7,7 +7,7 @@ noncomputable section
 open Set Function Bundle Manifold Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -63,15 +63,15 @@ def sphereOuterBridgeCore_FXR : SelectedSmoothCore74.{0, 0} (range (cycleBallPie
   Classical.choice nonempty_selectedCore74_sphereOuter_FXR
 
 theorem sphereOuter_zeroLink_bridge_FXR :
-    ZeroLink_LND74 sphereId74.toEquiv
-      (oneCoreZero_FXR (W := sphereW) sphereOuterBridgeCore_FXR sphereId74
+    ZeroLink sphereId74.toEquiv
+      (oneCoreZero (W := sphereW) sphereOuterBridgeCore_FXR sphereId74
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
         (sphereZeroPiece_range 1).symm sphereOuter_frontier74)
       (fun _ : Unit => range (cycleBallPiece true).map)
       (fun _ => interior (range (cycleBallPiece true).map))
       (fun _ => range (cycleBallPiece true).map) (fun _ => sphereZeroRatio 1) :=
-  zeroLink_oneCore_FXR (W := sphereW) sphereOuterBridgeCore_FXR sphereId74
+  zeroLink_oneCore (W := sphereW) sphereOuterBridgeCore_FXR sphereId74
     (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
     (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
     (sphereZeroPiece_range 1).symm sphereOuter_frontier74

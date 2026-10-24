@@ -47,7 +47,7 @@ theorem ricci_nonneg_of_sec
     0 ≤ metricRm04StandardAt (I := I) (M := M) g x (e i) v v (e i) := hcurv
     _ = g.inner x (e i)
         (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
-      rm04_eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
+      eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
     _ = g.inner x
         (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
       g.symm x (e i) _
@@ -77,7 +77,7 @@ theorem ricci_pos_of_sec
           hsec (e i) v hei hv (hperp i)
         _ = g.inner x (e i)
             (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
-          rm04_eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
+          eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
         _ = g.inner x
             (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
           g.symm x (e i) _

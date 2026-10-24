@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Homology.HurewiczFrontier
 import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
 import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
+import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
 noncomputable section
 
@@ -63,7 +64,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
           (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
       simp only [ModuleCat.hom_comp] at hli
       have hli2 := LinearMap.congr_fun hli (ULift.up 1)
-      rw [integralChainHom_apply_one] at hli2
+      rw [SimplexDegree.integralChainHom_apply_one] at hli2
       exact hli2
     rw [hy]
     rfl

@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BufferedTransferP6ST2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false
 
@@ -24,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
   {eps C1 C2 m alpha : ℝ}
 
-theorem exists_hasMargins_cast_metric_P6ST4 {g g' : SmoothRiemannianMetric I3 M} (hg : g = g')
+theorem exists_hasMargins_cast_metric {g g' : SmoothRiemannianMetric I3 M} (hg : g = g')
     {x : M} (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
     ∃ W' : SpatialCanonicalWitness g' eps C1 C2 x, W'.capTubeHasNeckChart alpha ∧
@@ -32,7 +35,7 @@ theorem exists_hasMargins_cast_metric_P6ST4 {g g' : SmoothRiemannianMetric I3 M}
   subst hg
   exact ⟨W, hW, hM, rfl⟩
 
-theorem exists_hasMargins_cast_point_P6ST4 {g : SmoothRiemannianMetric I3 M} {p q : M}
+theorem exists_hasMargins_cast_point {g : SmoothRiemannianMetric I3 M} {p q : M}
     (hpq : p = q) (W : SpatialCanonicalWitness g eps C1 C2 p) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
     ∃ W' : SpatialCanonicalWitness g eps C1 C2 q, W'.capTubeHasNeckChart alpha ∧
@@ -40,7 +43,7 @@ theorem exists_hasMargins_cast_point_P6ST4 {g : SmoothRiemannianMetric I3 M} {p 
   subst hpq
   exact ⟨W, hW, hM⟩
 
-theorem hasMargins_scaleMetric_P6ST4 {g : SmoothRiemannianMetric I3 M} {x : M}
+theorem hasMargins_scaleMetric {g : SmoothRiemannianMetric I3 M} {x : M}
     (c : ℝ) (hc : 0 < c) {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m) :
     (W.scaleMetric c hc).HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
@@ -101,7 +104,7 @@ theorem hasMargins_scaleMetric_P6ST4 {g : SmoothRiemannianMetric I3 M} {x : M}
       cases heq
 
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem domain_subset_of_ball_subset_P6ST4 {h : SmoothRiemannianMetric I3 N} {x : N}
+theorem domain_subset_of_ball_subset {h : SmoothRiemannianMetric I3 N} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
   have hr : 0 < W.radius :=
@@ -110,7 +113,7 @@ theorem domain_subset_of_ball_subset_P6ST4 {h : SmoothRiemannianMetric I3 N} {x 
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-theorem metricDistance_le_image_P6ST4 {g : SmoothRiemannianMetric I3 M}
+theorem metricDistance_le_image {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
     (e : PartialDiffeomorph I3 I3 N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
@@ -120,7 +123,7 @@ theorem metricDistance_le_image_P6ST4 {g : SmoothRiemannianMetric I3 M}
     ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom := domain_subset_of_ball_subset_P6ST4 W hR hsrc
+  have hdom := domain_subset_of_ball_subset W hR hsrc
   have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball h g e x
     (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
   intro y hy
@@ -131,7 +134,7 @@ theorem metricDistance_le_image_P6ST4 {g : SmoothRiemannianMetric I3 M}
   exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem pushforward_shape_P6ST4 {g : SmoothRiemannianMetric I3 M}
+theorem pushforward_shape {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {C : ℝ} {x : N} {V : Set N}
     (A : SpatialCanonicalAlternative h eps C x V) (e : PartialDiffeomorph I3 I3 N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
@@ -152,7 +155,7 @@ theorem pushforward_shape_P6ST4 {g : SmoothRiemannianMetric I3 M}
   | round whole data =>
     rcases hshape with ⟨_, hn⟩ | ⟨_, _, hn⟩ <;> cases hn
 
-theorem hasMargins_pushforward_P6ST4 {g : SmoothRiemannianMetric I3 M}
+theorem hasMargins_pushforward {g : SmoothRiemannianMetric I3 M}
     {h : SmoothRiemannianMetric I3 N} {x : N} {W : SpatialCanonicalWitness h eps C1 C2 x}
     (hM : W.HasMargins m) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (e : PartialDiffeomorph I3 I3 N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
@@ -167,8 +170,8 @@ theorem hasMargins_pushforward_P6ST4 {g : SmoothRiemannianMetric I3 M}
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := hM
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom : W.domain.carrier ⊆ e.source := domain_subset_of_ball_subset_P6ST4 W hR hsrc
-  have hdist := metricDistance_le_image_P6ST4 W e hiso hR hcpt hsrc
+  have hdom : W.domain.carrier ⊆ e.source := domain_subset_of_ball_subset W hR hsrc
+  have hdist := metricDistance_le_image W e hiso hR hcpt hsrc
   have hx : x ∈ e.source := hdom (interior_subset W.center_inside)
   have hRx := metricScalarAt_eq_of_isometryOn e hiso hx
   have halt : (W.pushforward e hiso hR hcpt hsrc hneck hcap).alternative =
@@ -182,7 +185,7 @@ theorem hasMargins_pushforward_P6ST4 {g : SmoothRiemannianMetric I3 M}
       h g e x hρ hρR hcpt hsrc hquad
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [halt]
-    exact pushforward_shape_P6ST4 _ e hiso hdom W.domain.compact hdist hneck hcap hshape
+    exact pushforward_shape _ e hiso hdom W.domain.compact hdist hneck hcap hshape
   · change (1 + m) / Real.sqrt (metricScalarAt g (e x)) ≤ W.radius
     rw [hRx]
     exact hrad
@@ -217,14 +220,14 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
 
 omit [SigmaCompactSpace M] in
-theorem scaleMetric_restrictOpen_eq_P6ST4 (g : SmoothRiemannianMetric I3 M) (W : Opens M) {c : ℝ}
+theorem scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric I3 M) (W : Opens M) {c : ℝ}
     (hc : 0 < c) :
     scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rfl
 
-theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_P6ST4
+theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins
     [CompactSpace M] (g : SmoothRiemannianMetric I3 M) {R : ℝ} (hR : 0 < R) (U : Opens M)
     (x : U) (hQ : metricScalarAt g x.val = R) {L : ℝ} (hL : -L ≤ 0)
     (h : ℝ → SmoothRiemannianMetric I3 U) (hh0 : h 0 = scaleMetric R hR (g.restrictOpen U))
@@ -236,7 +239,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_
     ∃ W : SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧ W.HasMargins m := by
   set g' : SmoothRiemannianMetric I3 M := scaleMetric R hR g with hg'
   have hpull : h 0 = localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U) := by
-    rw [hh0, scaleMetric_restrictOpen_eq_P6ST4, localPullMetric_subtype_val]
+    rw [hh0, scaleMetric_restrictOpen_eq, localPullMetric_subtype_val]
   have hscal : metricScalarAt (h 0) x = 1 := by
     rw [hh0, Geometry.Curvature.metricScalarAt_scaleMetric, metricScalarAt_restrictOpen, hQ,
       inv_mul_cancel₀ hR.ne']
@@ -245,7 +248,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_
     change K.radius ≤ C / Real.sqrt (metricScalarAt (h 0) x) at h1
     rw [hscal, Real.sqrt_one, div_one] at h1
     exact h1
-  obtain ⟨W₀, hW₀, hM₀, hr₀⟩ := exists_hasMargins_cast_metric_P6ST4 hpull K.toSpatial
+  obtain ⟨W₀, hW₀, hM₀, hr₀⟩ := exists_hasMargins_cast_metric hpull K.toSpatial
     (K.capTubeHasNeckChart_toSpatial hK) hKm
   have hrad : W₀.radius ≤ C := hr₀ ▸ hrad0
   have hR' : 2 * W₀.radius < 2 * C + 1 := by linarith
@@ -276,16 +279,16 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_
   have hW₁ : W₁.capTubeHasNeckChart ε :=
     hW₀.pushforward e hiso hR' hcpt (fun y _ => hmem y) _ _ fun _ _ _ _ _ _ z _ => hmem _
   have hM₁ : W₁.HasMargins m :=
-    hasMargins_pushforward_P6ST4 hM₀ hm0 hm1 e hiso hR' hcpt (fun y _ => hmem y) _ _
+    hasMargins_pushforward hM₀ hm0 hm1 e hiso hR' hcpt (fun y _ => hmem y) _ _
   have heq : scaleMetric R⁻¹ (inv_pos.mpr hR) g' = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     rw [hg', scaleMetric_inner, scaleMetric_inner, inv_mul_cancel_left₀ hR.ne']
-  obtain ⟨W₂, hW₂, hM₂, -⟩ := exists_hasMargins_cast_metric_P6ST4 heq
+  obtain ⟨W₂, hW₂, hM₂, -⟩ := exists_hasMargins_cast_metric heq
     (W₁.scaleMetric R⁻¹ (inv_pos.mpr hR)) (hW₁.scaleMetric R⁻¹ (inv_pos.mpr hR))
-    (hasMargins_scaleMetric_P6ST4 R⁻¹ (inv_pos.mpr hR) hM₁)
+    (hasMargins_scaleMetric R⁻¹ (inv_pos.mpr hR) hM₁)
   have hex : e x = x.val := by rw [hef]
-  exact exists_hasMargins_cast_point_P6ST4 hex W₂ hW₂ hM₂
+  exact exists_hasMargins_cast_point hex W₂ hW₂ hM₂
 
 end RestrictOpen
 
@@ -308,8 +311,8 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C m : ℝ} {k : ℕ}
 
-def BufferedTransferData_P6ST2.ofRestrictOpenMargins_P6ST4
-    (D : E.BufferedFootprintData_P6ST2 p q ηout C C m k)
+def BufferedTransferData.ofRestrictOpenMargins
+    (D : E.BufferedFootprintData p q ηout C C m k)
     (hle : ηfine ≤ neckModelTolerance (ηout / 2))
     (hrec : ∀ᶠ n in atTop, ∃ (U : Opens P.Carrier) (hp : p ∈ U)
       (hR : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) (L : ℝ) (hL : -L ≤ 0)
@@ -320,10 +323,10 @@ def BufferedTransferData_P6ST2.ofRestrictOpenMargins_P6ST4
       K.capTubeHasNeckChart ηfine ∧ K.toSpatial.HasMargins m ∧
         riemannianClosedBallOf (scaleMetric _ hR (E.incoming.flow.base.metric (D.v n))) p
           (2 * C + 1) ⊆ U) :
-    E.BufferedTransferData_P6ST2 p q ηfine ηout C C m k :=
-  BufferedTransferData_P6ST2.ofFootprint_P6ST2 D hle (hrec.mono fun _ ⟨U, hp, hR, _, hL, h, hh0,
+    E.BufferedTransferData p q ηfine ηout C C m k :=
+  BufferedTransferData.ofFootprint D hle (hrec.mono fun _ ⟨U, hp, hR, _, hL, h, hh0,
     K, hK, hKm, hball⟩ =>
-      exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins_P6ST4 _ hR U
+      exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins _ hR U
         ⟨p, hp⟩ rfl hL h hh0 D.m_pos D.m_le K hK hKm hball)
 
 end MetricCutCapEvent

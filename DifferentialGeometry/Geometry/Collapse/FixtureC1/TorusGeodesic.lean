@@ -1,6 +1,27 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 
 set_option autoImplicit false
 
@@ -17,7 +38,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_E3_FXC1 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-theorem isGeodesic_euclidean_line_FXC1 (x v : E3) :
+theorem isGeodesic_euclidean_line (x v : E3) :
     IsGeodesic (I := 𝓘(ℝ, E3)) (euclideanMetric (E := E3)) (fun t : ℝ => x + t • v) := by
   intro t
   have hcl : chartLocalCurve (I := 𝓘(ℝ, E3)) (fun t : ℝ => x + t • v) t =
@@ -36,28 +57,28 @@ theorem isGeodesic_euclidean_line_FXC1 (x v : E3) :
   · rw [DifferentialGeometry.Geometry.Connection.chartChristoffelContraction_euclideanMetric]
     simp
 
-theorem isGeodesic_torPi_line_FXC1 (Λ : TorusPeriods_FXC1) {c : ℝ} (hc : 0 < c) (x v : E3) :
-    IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (torMetric_FXC1 Λ))
-      (fun t : ℝ => torPi_FXC1 Λ (x + t • v)) := by
+theorem isGeodesic_torPi_line (Λ : TorusPeriods) {c : ℝ} (hc : 0 < c) (x v : E3) :
+    IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (torMetric Λ))
+      (fun t : ℝ => torPi Λ (x + t • v)) := by
   have hE : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (euclideanMetric (E := E3)))
       (fun t : ℝ => x + t • v) :=
-    (isGeodesic_scaleMetric_iff c hc).mpr (isGeodesic_euclidean_line_FXC1 x v)
+    (isGeodesic_scaleMetric_iff c hc).mpr (isGeodesic_euclidean_line x v)
   have hpres : ∀ (y : E3) (a b : TangentSpace 𝓘(ℝ, E3) y),
       (scaleMetric c hc (euclideanMetric (E := E3))).inner y a b =
-        (scaleMetric c hc (torMetric_FXC1 Λ)).inner (torPi_FXC1 Λ y)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y a)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y b) := by
+        (scaleMetric c hc (torMetric Λ)).inner (torPi Λ y)
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y a)
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y b) := by
     intro y a b
     change c * (euclideanMetric (E := E3)).inner y a b =
-      c * (torMetric_FXC1 Λ).inner (torPi_FXC1 Λ y)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y a)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y b)
+      c * (torMetric Λ).inner (torPi Λ y)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y a)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y b)
     apply congrArg (fun r : ℝ => c * r)
-    rw [← localPullMetric_inner (torMetric_FXC1 Λ) (torPi_FXC1 Λ)
-      (torPi_isLocalDiffeomorph_FXC1 Λ), torMetric_localPull_FXC1]
+    rw [← localPullMetric_inner (torMetric Λ) (torPi Λ)
+      (torPi_isLocalDiffeomorph Λ), torMetric_localPull]
   have h := geoOn_map_localIso (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
-    (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (torMetric_FXC1 Λ))
-    (torPi_isLocalDiffeomorph_FXC1 Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
+    (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (torMetric Λ))
+    (torPi_isLocalDiffeomorph Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
     isOpen_univ
     (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
     (hE.isGeodesicOn univ)

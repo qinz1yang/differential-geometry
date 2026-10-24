@@ -24,8 +24,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 namespace BoundaryGaf02ChainE
 
@@ -181,20 +181,20 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem isOpen_slimArc_preimage_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem isOpen_slimArc_preimage {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (htb : tb ≤ 1) :
     IsOpen {q : W.Carrier | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb} := by
   classical
-  have hdat : ∀ t : ↥(Ioo ta tb), ∃ V : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hdat : ∀ t : ↥(Ioo ta tb), ∃ V : Set (BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)), IsOpen V ∧ Kc.arc j t ∈ V ∧
       ∀ z ∈ Bs.base 2 ∩ V, z ∈ Kc.arc j '' Ioo ta tb := by
     rintro ⟨t, ht⟩
-    obtain ⟨ℓ, V, δ, hV, hy, hδ, hδ₀, hiso, hcls, hend, -⟩ := C.slim_point_datum_BG4 WF Kc j
+    obtain ⟨ℓ, V, δ, hV, hy, hδ, hδ₀, hiso, hcls, hend, -⟩ := C.slim_point_datum WF Kc j
       (t₀ := t) ⟨by linarith [ht.1], by linarith [ht.2]⟩
       (δ₀ := min (t - ta) (tb - t)) (lt_min (by linarith [ht.1]) (by linarith [ht.2]))
     refine ⟨V, hV, hy, fun z hz => ?_⟩
@@ -211,7 +211,7 @@ theorem isOpen_slimArc_preimage_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       linarith [ht.2]
   choose V hVo hyV hVsub using hdat
   have hN : IsOpen (⋃ t, V t) := isOpen_iUnion hVo
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   have hset : {q : W.Carrier | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb} =
       C.toChain.stageMap 2 ⁻¹' (⋃ t, V t) ∩ Bs.source 2 := by
     ext q
@@ -231,11 +231,11 @@ theorem isOpen_slimArc_preimage_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   rw [hset]
   exact (hN.preimage hf₃).inter (Bs.isOpen_source 2 (by decide))
 
-theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem slim_interval_data {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
-    ∃ (a₀ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ)
-      (Ω₀ : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))),
+    ∃ (a₀ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
+      (Ω₀ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))),
       IsOpen Ω₀ ∧ Kc.arc j ta ∈ Ω₀ ∧ Kc.arc j tb ∈ Ω₀ ∧
       (∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ Ω₀ → C.toChain.stageMap 2 q ∈ Bs.base 2) ∧
       ContDiffOn ℝ ∞ a₀ Ω₀ ∧
@@ -246,13 +246,13 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => a₀ (C.toChain.stageMap 2 q)) p ∧
         mfderiv W.model 𝓘(ℝ, ℝ) (fun q => a₀ (C.toChain.stageMap 2 q)) p ≠ 0) := by
   classical
-  obtain ⟨G, hG, hBG, hGgood⟩ := C.exists_slim_good_nbhd_BG4 (Bs := Bs)
+  obtain ⟨G, hG, hBG, hGgood⟩ := C.exists_slim_good_nbhd (Bs := Bs)
   have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, hab.le.trans htb⟩
   have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨hta.trans hab.le, htb⟩
   obtain ⟨ℓa, Va, δa, hVa, hya, hδa, hδa₀, hisoa, hclsa, -, hrega⟩ :=
-    C.slim_point_datum_BG4 WF Kc j hta1 (δ₀ := tb - ta) (sub_pos.mpr hab)
+    C.slim_point_datum WF Kc j hta1 (δ₀ := tb - ta) (sub_pos.mpr hab)
   obtain ⟨ℓb, Vb, δb, hVb, hyb, hδb, hδb₀, hisob, hclsb, -, hregb⟩ :=
-    C.slim_point_datum_BG4 WF Kc j htb1 (δ₀ := tb - ta) (sub_pos.mpr hab)
+    C.slim_point_datum WF Kc j htb1 (δ₀ := tb - ta) (sub_pos.mpr hab)
   have hne : Kc.arc j ta ≠ Kc.arc j tb := fun h =>
     hab.ne (Kc.arc_injOn j hta1 htb1 h)
   have hr : 0 < dist (Kc.arc j ta) (Kc.arc j tb) / 2 := half_pos (dist_pos.mpr hne)
@@ -275,7 +275,7 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hlt : dist (Kc.arc j ta) (Kc.arc j tb) < r + r :=
       lt_of_le_of_lt (dist_triangle_left (Kc.arc j ta) (Kc.arc j tb) z) (add_lt_add h1 h2)
     exact (lt_irrefl _) (by simpa only [hrdef, add_halves] using hlt)
-  let a₀ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ := fun z =>
+  let a₀ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ := fun z =>
     if z ∈ Va' then -(ℓa (z - Kc.arc j ta)) else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0
   have ha₀a : ∀ z ∈ Va', a₀ z = -(ℓa (z - Kc.arc j ta)) := fun z hz => by
     exact if_pos hz
@@ -289,12 +289,11 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   have hcd : ContDiffOn ℝ ∞ a₀ (Va' ∪ Vb') := hcda.union_of_isOpen hcdb hVa'o hVb'o
   have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     ⟨hta.trans ht.1.le, ht.2.le.trans htb⟩
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   refine ⟨a₀, Va' ∪ Vb', hVa'o.union hVb'o, Or.inl hya', Or.inr hyb', ?_, hcd, ?_, ?_⟩
   · intro q hq
     exact hGgood q (by rcases hq with h | h <;> exact h.1.2)
-  ·
-    rintro z ⟨hzB, hzΩ⟩
+  · rintro z ⟨hzB, hzΩ⟩
     rcases hzΩ with hza | hzb
     · rw [ha₀a z hza]
       exact interval_left_sign_BG4 (Kc.arc j) hta hab htb (Kc.arc_injOn j) hδa₀
@@ -314,7 +313,7 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (-1 : ℝ) * ℓa (C.toChain.stageMap 2 q - Kc.arc j ta) :=
         (contDiff_const.mul (contDiff_linear_sub_BG4 ℓa (Kc.arc j ta))).comp_contMDiff
-          (C.stageMap_contMDiff_BAUGD 2)
+          (C.stageMap_contMDiff 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]
       exact hrega p hpX hpa (-1) (neg_ne_zero.mpr one_ne_zero)
@@ -328,22 +327,22 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (1 : ℝ) * ℓb (C.toChain.stageMap 2 q - Kc.arc j tb) :=
         (contDiff_const.mul (contDiff_linear_sub_BG4 ℓb (Kc.arc j tb))).comp_contMDiff
-          (C.stageMap_contMDiff_BAUGD 2)
+          (C.stageMap_contMDiff 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]
       exact hregb p hpX hpb 1 one_ne_zero
 
-theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : BoundaryCompactSlimChoiceV2 Bs)
+theorem exists_slimIntervalFun {Bs : Bases C.toChain}
+    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
-    ∃ h : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ,
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ y ∈ Bs.base 1,
-        (h y < 0 ↔ (actualSlotsV2_BAUGD S).stageProj 2 y ∈ Kc.arc j '' Ioo ta tb) ∧
-        (h y = 0 ↔ (actualSlotsV2_BAUGD S).stageProj 2 y = Kc.arc j ta ∨
-          (actualSlotsV2_BAUGD S).stageProj 2 y = Kc.arc j tb) ∧
-        (0 < h y ↔ (actualSlotsV2_BAUGD S).stageProj 2 y ∉ Kc.arc j '' Icc ta tb)) ∧
-      (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+        (h y < 0 ↔ (actualSlots S).stageProj 2 y ∈ Kc.arc j '' Ioo ta tb) ∧
+        (h y = 0 ↔ (actualSlots S).stageProj 2 y = Kc.arc j ta ∨
+          (actualSlots S).stageProj 2 y = Kc.arc j tb) ∧
+        (0 < h y ↔ (actualSlots S).stageProj 2 y ∉ Kc.arc j '' Icc ta tb)) ∧
+      (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
@@ -354,20 +353,20 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
               mvfderiv W.model C.toChain.heightRatio p v))) := by
   classical
   obtain ⟨a₀, Ω₀, hΩo, hya, hyb, hgood, hcd, hsign, hreg⟩ :=
-    C.slim_interval_data_BG4 WF Kc j hta hab htb
+    C.slim_interval_data WF Kc j hta hab htb
   have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, by linarith⟩
   have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨by linarith, htb⟩
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff_BAUGD 1).continuous
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   have hπ : ∀ p, C.toChain.stageMap 2 p =
-      (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 p) := fun p =>
-    ((stageProj_one_two_V2_BAUGD S (C.toChain.E p)).1).symm
+      (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) := fun p =>
+    ((stageProj_one_two S (C.toChain.E p)).1).symm
   have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
   let R : Set W.Carrier := {q | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb}
   let P : Set W.Carrier := {q | C.toChain.stageMap 2 q = Kc.arc j ta ∨
     C.toChain.stageMap 2 q = Kc.arc j tb}
-  have hR : IsOpen R := C.isOpen_slimArc_preimage_BG4 WF Kc j hta htb
+  have hR : IsOpen R := C.isOpen_slimArc_preimage WF Kc j hta htb
   have hRPeq : R ∪ P = C.toChain.stageMap 2 ⁻¹' (Kc.arc j '' Icc ta tb) := by
     ext q
     constructor
@@ -396,7 +395,7 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     · have : t = tb := Kc.arc_injOn j (hIcc t ht) htb1 (hqt.trans h)
       linarith [ht.2]
   have hfib : ∀ y ∈ Bs.base 1, ∀ q ∈ Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y},
-      C.toChain.stageMap 2 q = (actualSlotsV2_BAUGD S).stageProj 2 y := by
+      C.toChain.stageMap 2 q = (actualSlots S).stageProj 2 y := by
     intro y hy q hq
     rw [hπ q, show C.toChain.stageMap 1 q = y from hq.2]
   have hne : ∀ y ∈ Bs.base 1, (Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y}).Nonempty := by
@@ -404,9 +403,9 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [← Bs.image_eq 1] at hy
     obtain ⟨p, hp, rfl⟩ := hy
     exact ⟨p, hp, rfl⟩
-  have hFT : ∀ y ∈ Bs.base 1, ∀ T : Set (BoundaryAmbient_BIF S.IntTag_BAUGA
+  have hFT : ∀ y ∈ Bs.base 1, ∀ T : Set (BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)), Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
-        C.toChain.stageMap 2 ⁻¹' T ↔ (actualSlotsV2_BAUGD S).stageProj 2 y ∈ T := by
+        C.toChain.stageMap 2 ⁻¹' T ↔ (actualSlots S).stageProj 2 y ∈ T := by
     intro y hy T
     constructor
     · intro h
@@ -421,17 +420,17 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ P ∨
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ (R ∪ P)ᶜ := by
     intro y hy
-    by_cases h1 : (actualSlotsV2_BAUGD S).stageProj 2 y ∈ Kc.arc j '' Ioo ta tb
+    by_cases h1 : (actualSlots S).stageProj 2 y ∈ Kc.arc j '' Ioo ta tb
     · exact Or.inl ((hFT y hy (Kc.arc j '' Ioo ta tb)).mpr h1)
-    · by_cases h2 : (actualSlotsV2_BAUGD S).stageProj 2 y = Kc.arc j ta ∨
-          (actualSlotsV2_BAUGD S).stageProj 2 y = Kc.arc j tb
+    · by_cases h2 : (actualSlots S).stageProj 2 y = Kc.arc j ta ∨
+          (actualSlots S).stageProj 2 y = Kc.arc j tb
       · exact Or.inr (Or.inl ((hFT y hy {z | z = Kc.arc j ta ∨ z = Kc.arc j tb}).mpr h2))
       · refine Or.inr (Or.inr fun q hq hq' => ?_)
         have hq3 := hfib y hy q hq
         rcases hq' with hqR | hqP
         · exact h1 (hq3 ▸ hqR)
         · exact h2 (hq3 ▸ hqP)
-  obtain ⟨h, hcont, hsgn, hsm⟩ := exists_signed_function_BG4 (X := Bs.source 1)
+  obtain ⟨h, hcont, hsgn, hsm⟩ := exists_signed_function (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
     (R := R) (P := P) hR hRP hdisj hdich (O := C.toChain.stageMap 2 ⁻¹' Ω₀)
     (hΩo.preimage hf₃)
@@ -439,13 +438,13 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       rcases hp.1 with h | h
       · exact show C.toChain.stageMap 2 p ∈ Ω₀ by rw [h]; exact hya
       · exact show C.toChain.stageMap 2 p ∈ Ω₀ by rw [h]; exact hyb)
-    (a := fun z => a₀ ((actualSlotsV2_BAUGD S).stageProj 2 z))
+    (a := fun z => a₀ ((actualSlots S).stageProj 2 z))
     (d := fun q => a₀ (C.toChain.stageMap 2 q))
-    (Ω := (actualSlotsV2_BAUGD S).stageProj 2 ⁻¹' Ω₀)
-    (hΩo.preimage ((actualSlotsV2_BAUGD S).stageProj 2).continuous)
-    (hcd.continuousOn.comp ((actualSlotsV2_BAUGD S).stageProj 2).continuous.continuousOn
+    (Ω := (actualSlots S).stageProj 2 ⁻¹' Ω₀)
+    (hΩo.preimage ((actualSlots S).stageProj 2).continuous)
+    (hcd.continuousOn.comp ((actualSlots S).stageProj 2).continuous.continuousOn
       (fun z hz => hz))
-    (fun p hp => show (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 p) ∈ Ω₀ by
+    (fun p hp => show (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) ∈ Ω₀ by
       rw [← hπ p]; exact hp.1)
     (fun p _ => by rw [← hπ p])
     (fun p hp => (hsign _ ⟨hgood p hp.1, hp.1⟩).1.symm)
@@ -454,7 +453,7 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [hRPeq]
     rfl
   have hpt : ∀ y ∈ Bs.base 1, Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ P →
-      (actualSlotsV2_BAUGD S).stageProj 2 y ∈ Ω₀ := by
+      (actualSlots S).stageProj 2 y ∈ Ω₀ := by
     intro y hy hP
     rcases (hFT y hy {z | z = Kc.arc j ta ∨ z = Kc.arc j tb}).mp hP with h | h
     · rw [h]
@@ -470,10 +469,10 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
   · intro y hy h0
     have hP := (hsgn y hy).2.1.mp h0
     obtain ⟨V, hVo, hyV, hVeq⟩ := hsm y hy hP
-    refine ⟨V ∩ (actualSlotsV2_BAUGD S).stageProj 2 ⁻¹' Ω₀,
-      hVo.inter (hΩo.preimage ((actualSlotsV2_BAUGD S).stageProj 2).continuous),
+    refine ⟨V ∩ (actualSlots S).stageProj 2 ⁻¹' Ω₀,
+      hVo.inter (hΩo.preimage ((actualSlots S).stageProj 2).continuous),
       ⟨hyV, hpt y hy hP⟩, ?_⟩
-    exact ((hcd.comp ((actualSlotsV2_BAUGD S).stageProj 2).contDiff.contDiffOn
+    exact ((hcd.comp ((actualSlots S).stageProj 2).contDiff.contDiffOn
       (fun z hz => hz)).mono inter_subset_right).congr fun z hz => hVeq z hz.1
   · intro p hp h0
     have hy : C.toChain.stageMap 1 p ∈ Bs.base 1 := Bs.image_eq 1 ▸ mem_image_of_mem _ hp
@@ -495,19 +494,19 @@ theorem exists_slimIntervalFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       rw [hVeq _ hq, hπ q]
     obtain ⟨hsm2, hreg2⟩ := hreg p hpX3 hpP
     have hreg3 : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 := by
-      rw [mvfderiv_congr_nhds_BG4 hheq]
-      exact mvfderiv_ne_zero_iff_BCG6K.mpr hreg2
+      rw [mvfderiv_congr_nhds hheq]
+      exact mvfderiv_ne_zero_iff.mpr hreg2
     refine ⟨hsm2.congr_of_eventuallyEq hheq, hreg3, fun hT => ?_⟩
-    have hΩy : (actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 1 p) ∈ Ω₀ :=
+    have hΩy : (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) ∈ Ω₀ :=
       hpt _ hy hP
-    have hca : ContDiffAt ℝ ∞ (fun z => a₀ ((actualSlotsV2_BAUGD S).stageProj 2 z))
+    have hca : ContDiffAt ℝ ∞ (fun z => a₀ ((actualSlots S).stageProj 2 z))
         (C.toChain.stageMap 1 p) :=
       (hcd.contDiffAt (hΩo.mem_nhds hΩy)).comp (C.toChain.stageMap 1 p)
-        ((actualSlotsV2_BAUGD S).stageProj 2).contDiff.contDiffAt
+        ((actualSlots S).stageProj 2).contDiff.contDiffAt
     have hhd : DifferentiableAt ℝ h (C.toChain.stageMap 1 p) :=
       (hca.differentiableAt (by simp)).congr_of_eventuallyEq
         (Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVeq z hz)
-    exact C.surjective_comp_height_BG4 (Bs.source_one_subset_edgeParent_BIFc hp) hT hhd hreg3
+    exact C.surjective_comp_height (Bs.source_one_subset_edgeParent hp) hT hhd hreg3
 
 end BoundaryGaf02ChainE
 

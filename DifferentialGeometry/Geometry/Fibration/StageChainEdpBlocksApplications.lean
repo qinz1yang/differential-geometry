@@ -42,7 +42,7 @@ local instance instMetricC_EDPEa
   P.instMetricC a
 
 theorem edp03_final_clauses_C14_EDPE
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres) :
     let jF : L.edge.finite_centres.toFinset := ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
@@ -69,20 +69,20 @@ theorem edp03_final_clauses_C14_EDPE
   obtain ⟨-, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hA, -, hs, hT, hg⟩ := C.final_smooth_EDPE
-  obtain ⟨Hd, hHd, -, -, hband, hedge⟩ := C.final_derivative_EDPE
+  obtain ⟨Hd, hHd, -, -, hband, hedge⟩ := C.derivative
   refine ⟨hA.contMDiffOn, hT.contMDiffOn, (hg jF).contMDiffOn, hs, fun p hp => ?_,
     fun p hp ht => ?_, Hd, hHd, fun p hp W => ?_, fun p hp ht W => ?_⟩
-  · exact ((C.edgeAxis_value_EDPE jF p).2 hp.1 (by linarith [hp.2.1]) (by linarith [hp.2.2])).2
-  · have hz := edgeMarker_eq_one_EDPE L.toLocalChartPackets hΔ0 hj hp.1 (by linarith [hp.2.1])
+  · exact ((C.edgeAxis_value jF p).2 hp.1 (by linarith [hp.2.1]) (by linarith [hp.2.2])).2
+  · have hz := edgeMarker_eq_one L.toLocalChartPackets hΔ0 hj hp.1 (by linarith [hp.2.1])
       ht (by linarith [hp.2.2])
-    have h := (C.heightAxis_value_EDPE p).1
+    have h := (C.heightAxis_value p).1
     rw [hz, one_mul] at h
     exact h
   · exact hedge jF p hp.1 (by linarith [hp.2.1]) (by linarith [hp.2.2]) W
   · exact hband jF p hp.1 (by linarith [hp.2.1]) ht (by linarith [hp.2.2]) W
 
-theorem edp02_final_clauses_C14_EDPE
-    (L : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem clauses
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) {j : X}
     (hj : j ∈ L.edge.centres) :
@@ -100,9 +100,9 @@ theorem edp02_final_clauses_C14_EDPE
     {p | t p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧ Tq p ≤ 4 * Δ} = {p | Tq p ≤ 4 * Δ} := by
   intro jF η t A Tq gq
   obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨h35, h03, hV⟩ := C.low_branch_EDPE hc
+  obtain ⟨h35, h03, hV⟩ := C.low_branch hc
   refine ⟨fun p hp hη ht => ⟨?_, h35 p ht⟩, h03, hV⟩
-  have h := ((C.edgeAxis_value_EDPE jF p).2 hp (by linarith) (by linarith)).2
+  have h := ((C.edgeAxis_value jF p).2 hp (by linarith) (by linarith)).2
   have h1 := abs_sub_abs_le_abs_sub (gq p) (η p)
   have h2 : |gq p| - |η p| ≤ |gq p - η p| := h1
   have h3 : 5 / 4 * c 2 < 1 / 2 * Δ := by linarith
@@ -110,7 +110,7 @@ theorem edp02_final_clauses_C14_EDPE
   linarith
 
 theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (L : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres)
     {p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edge.coord j p| < 5 * Δ)
@@ -118,10 +118,10 @@ theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
         ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E p)) / ρ j - L.edge.coord j p| <
       5 / 4 * c 2 := by
-  have h := edp03_final_clauses_C14_EDPE L.toLocalChartPacketsC14D.toLocalChartPacketsC14 C hj
+  have h := edp03_final_clauses_C14_EDPE L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections C hj
   exact h.2.2.2.2.1 p ⟨hp, hη, ht⟩
 
-theorem Gaf02Chain.final_eq_original_of_empty_EDPE
+theorem Gaf02Chain.eq_original_of_empty
     {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
     (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅)
     (h2 : P.slim.centres = ∅) :
@@ -138,12 +138,12 @@ theorem Gaf02Chain.final_eq_original_of_empty_EDPE
   have hs : C.scale = ρ := by
     funext p
     simp only [Gaf02Chain.scale, hE]
-    exact gafScaleMarker_globalMap_GAF2 P.toLocalChartFamily P.zero p
+    exact gafScaleMarker_globalMap P.toLocalChartFamily P.zero p
   have hA : ∀ p, EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) =
       cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p := fun p => by
     rw [hE]
-    exact globalMap_heightAxis_EDPE P p
+    exact globalMap_heightAxis P p
   refine ⟨hE, hs, hA, fun p => ?_⟩
   rw [hA p, hs, mul_div_assoc]
 

@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4B
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.CompactDiskMetricIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitor
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_better_competitor_of_fold_HC2_R4B
+theorem exists_better_competitor_of_fold
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -33,10 +35,10 @@ theorem exists_better_competitor_of_fold_HC2_R4B
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0},
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
       ∀ {p R : ℝ}, 0 < R → ‖(p : ℂ)‖ + R < 1 →
@@ -66,12 +68,12 @@ theorem exists_better_competitor_of_fold_HC2_R4B
   intro U δ hδ hU G f L hfLip p R hR hpR hsh hshr hi hir hshi hshri hconf hconfr htension
     htensionr hfold
   obtain ⟨v, K, S, hS, hSD, hSr, hout, hbd, hvLip, hvtrace, -, hvarea⟩ :=
-    exists_better_competitor_of_fold_R4B G f hfLip (W := Set.univ) (Set.subset_univ _) hR hpR
+    Geometry.exists_better_competitor_of_fold G f hfLip (W := Set.univ) (Set.subset_univ _) hR hpR
       hsh hshr hi hir hshi hshri hconf hconfr htension htensionr
       (by rw [interior_univ]; exact Set.mem_univ _) hfold
   exact ⟨v, K, S, hS, hSD, hSr, hout, hbd, hvLip, hvtrace, hvarea⟩
 
-theorem fold_conormal_sum_eq_zero_of_minimal_HC2_R4B
+theorem fold_conormal_sum_eq_zero_of_minimal
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -79,10 +81,10 @@ theorem fold_conormal_sum_eq_zero_of_minimal_HC2_R4B
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0},
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
       (∀ v : C(closedDisk, U), diskTrace v = diskTrace f →
@@ -106,13 +108,10 @@ theorem fold_conormal_sum_eq_zero_of_minimal_HC2_R4B
         (inwardConormalWithin G (diskExtension f ∘ conj) (closedHalfDisk p R) (p : ℂ)) = 0 := by
   intro U δ hδ hU G f L hfLip hmin p R hR hpR hsh hshr hi hir hshi hshri hconf hconfr htension
     htensionr
-  by_contra hfold
-  obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvarea⟩ :=
-    exists_better_competitor_of_fold_HC2_R4B t a ha ρ hρ f hfLip hR hpR hsh hshr hi hir hshi
-      hshri hconf hconfr htension htensionr hfold
-  exact absurd (hmin v hvtrace ⟨K, hvLip⟩) (not_le.mpr hvarea)
+  exact _root_.DifferentialGeometry.Geometry.fold_conormal_sum_eq_zero_of_minimal G f hfLip hmin hR hpR hsh hshr hi hir hshi hshri
+    hconf hconfr htension htensionr
 
-theorem fold_area_gt_morrey_HC2_R4B
+theorem fold_area_gt_morrey
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -120,10 +119,10 @@ theorem fold_area_gt_morrey_HC2_R4B
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)), IsMorreyDisk G γU q →
     ∀ (f : C(closedDisk, U)) {L : ℝ≥0}, DiskWeakJordanTrace γU f →
       (∀ z w, riemannianEDistOf G (f z) (f w) ≤ (L : ℝ≥0∞) * edist z w) →
@@ -147,12 +146,12 @@ theorem fold_area_gt_morrey_HC2_R4B
   intro U δ hδ hU G γU q hq f L hftr hfLip p R hR hpR hsh hshr hi hir hshi hshri hconf hconfr
     htension htensionr hfold
   obtain ⟨v, K, -, -, -, -, -, -, hvLip, hvtrace, hvarea⟩ :=
-    exists_better_competitor_of_fold_HC2_R4B t a ha ρ hρ f hfLip hR hpR hsh hshr hi hir hshi
+    exists_better_competitor_of_fold t a ha ρ hρ f hfLip hR hpR hsh hshr hi hir hshi
       hshri hconf hconfr htension htensionr hfold
   obtain ⟨σ, hσ, hσf⟩ := hftr
   exact (hq.minimizesLipschitz v ⟨σ, hσ, hvtrace.trans hσf⟩ ⟨K, hvLip⟩).trans_lt hvarea
 
-theorem cap_conormal_sum_eq_zero_of_area_sum_le_HC2_R4B
+theorem cap_conormal_sum_eq_zero_of_area_sum_le
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
@@ -160,10 +159,10 @@ theorem cap_conormal_sum_eq_zero_of_area_sum_le_HC2_R4B
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth_P2A a).contMDiff.comp hρ
+      (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    let G := canonicalPositiveDomainMetric_P2A (postMetric F.observation t) hδ U hU
+    let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)), IsMorreyDisk G γU q →
     ∀ (f f' : C(closedDisk, U)) {L L' : ℝ≥0}, DiskWeakJordanTrace γU f →
       DiskWeakJordanTrace γU f' →
@@ -189,7 +188,7 @@ theorem cap_conormal_sum_eq_zero_of_area_sum_le_HC2_R4B
   intro U δ hδ hU G γU q hq f f' L L' hftr hftr' hfLip hfLip' hsum p R hR hpR hsh hshr hi hir
     hshi hshri hconf hconfr htension htensionr
   by_contra hfold
-  have hgt := fold_area_gt_morrey_HC2_R4B t a ha ρ hρ γU q hq f hftr hfLip hR hpR hsh hshr hi hir
+  have hgt := fold_area_gt_morrey t a ha ρ hρ γU q hq f hftr hfLip hR hpR hsh hshr hi hir
     hshi hshri hconf hconfr htension htensionr hfold
   have hle := hq.minimizesLipschitz f' hftr' ⟨L', hfLip'⟩
   linarith

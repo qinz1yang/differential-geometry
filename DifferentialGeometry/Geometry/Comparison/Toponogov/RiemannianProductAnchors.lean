@@ -112,12 +112,12 @@ theorem exists_product_anchor_direction_parameters {R τ : ℝ} (hR : 2 < R) (h�
   refine ⟨hradPlus, hradMinus, (fun x hx => (hvalue x hx).trans hετ), ?_, ?_⟩
   · refine ⟨Real.pi * Real.sqrt (2 * ε), by positivity, hangle, ?_⟩
     intro x hx U U' hU hU' hUA hUA'
-    have hxR : x ∈ Metric.ball q R := Metric.ball_subset_ball hR.le hx
+    have hxR : x ∈ Metric.ball q R := _root_.Metric.ball_subset_ball hR.le hx
     exact arccos_inner_le_of_minimizing_opposite_comparison_cosine
       g hEnorm q x aPlus aMinus hν (hxS x hxR) hAS hBS (hne x hxR).1 (hne x hxR).2
       hsecS (hopposite x hxR).le U U' hU hU' hUA hUA'
   · intro x hx z hz hxz U W hU hW hUA hWz
-    have hxR : x ∈ Metric.ball q R := Metric.ball_subset_ball hR.le hx
+    have hxR : x ∈ Metric.ball q R := _root_.Metric.ball_subset_ball hR.le hx
     have hzx : z ≠ x := (dist_pos.mp (by linarith : 0 < dist x z)).symm
     obtain ⟨hp, hm⟩ := htested x hxR z hz hxz.le
     rw [dist_comm z aPlus] at hp

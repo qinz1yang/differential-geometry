@@ -90,7 +90,7 @@ theorem IntrinsicBallChart.eventually_injOn_of_chart_convergence [Finite ι] :
     have hsource : ∀ i n, (U : Set E) ⊆ (c i n).hom.source := by
       intro i n z hz
       rw [(c i n).source_eq]
-      exact Metric.ball_subset_ball (by linarith) hz
+      exact _root_.Metric.ball_subset_ball (by linarith) hz
     have hfar : ∀ i j, near i j = false →
         ∀ᶠ n in atTop, Disjoint ((c i n).hom '' (U : Set E)) ((c j n).hom '' (U : Set E)) := by
       intro i j hij
@@ -101,7 +101,7 @@ theorem IntrinsicBallChart.eventually_injOn_of_chart_convergence [Finite ι] :
       rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
       exact ENNReal.ofReal_le_ofReal (by linarith)
     have hcontU : ∀ a, ContinuousOn (J a) U :=
-      fun a => (hcont a).mono (Metric.ball_subset_ball (by linarith))
+      fun a => (hcont a).mono (_root_.Metric.ball_subset_ball (by linarith))
     have htransconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts
         (Metric.ball (0 : E) (ρ / 2))
         (fun n z => (c a.1.2 n).hom.symm ((c a.1.1 n).hom z)) (J a) := hconv
@@ -109,7 +109,7 @@ theorem IntrinsicBallChart.eventually_injOn_of_chart_convergence [Finite ι] :
     exact TopCat.GlueData.ofTransitionMaps_collision_limits_of_chart_convergence
       U near J hcontU _ _ _ _ _
       (fun i n => (c i n).hom.toOpenPartialHomeomorph) hsource hfar
-      Metric.isOpen_ball (Metric.ball_subset_ball (by linarith)) htransconv hcont
+      Metric.isOpen_ball (_root_.Metric.ball_subset_ball (by linarith)) htransconv hcont
       V F (fun i n => coords F i n) hFconv
       (fun i n z => by dsimp only [coords]; rw [dite_eq_left z.property]; rfl)
       (fun i L hL hLdom => (hFimage i L hL hLdom).mono fun n hn z hz => hn z z.property hz)

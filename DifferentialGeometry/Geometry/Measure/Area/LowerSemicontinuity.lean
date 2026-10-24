@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Topology.Order.LiminfLimsup
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinuity
 
 noncomputable section
 
@@ -32,18 +33,11 @@ theorem lintegral_euclideanAreaDensity_le_liminf {u : ℂ → E} {v : ℕ → �
       Tendsto (fun j => euclideanAreaDensity (v j) z) atTop (𝓝 (euclideanAreaDensity u z))) :
     ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity u z) ≤
       liminf (fun j => ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop := by
-  have hlim : ∀ᵐ z ∂(volume.restrict s),
-      liminf (fun j => ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop =
-        ENNReal.ofReal (euclideanAreaDensity u z) :=
-    h.mono fun _ hz => ((ENNReal.continuous_ofReal.tendsto _).comp hz).liminf_eq
-  calc
-    ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity u z)
-        = ∫⁻ z in s,
-            liminf (fun j => ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop :=
-          (lintegral_congr_ae hlim).symm
-    _ ≤ liminf (fun j => ∫⁻ z in s,
-            ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop :=
-          lintegral_liminf_le fun j => (measurable_euclideanAreaDensity (v j)).ennreal_ofReal
+  exact DifferentialGeometry.Analysis.lintegral_le_liminf_of_tendsto_ae
+    (f := fun z => ENNReal.ofReal (euclideanAreaDensity u z))
+    (g := fun j z => ENNReal.ofReal (euclideanAreaDensity (v j) z))
+    (fun j => (measurable_euclideanAreaDensity (v j)).ennreal_ofReal.aemeasurable)
+    (h.mono fun z hz => (ENNReal.continuous_ofReal.tendsto _).comp hz)
 
 theorem euclideanArea_le_of_tendsto {u : ℂ → E} {v : ℕ → ℂ → E} {s : Set ℂ} {a : ℝ}
     (hint : ∀ j, IntegrableOn (euclideanAreaDensity (v j)) s)
@@ -51,27 +45,19 @@ theorem euclideanArea_le_of_tendsto {u : ℂ → E} {v : ℕ → ℂ → E} {s :
       Tendsto (fun j => euclideanAreaDensity (v j) z) atTop (𝓝 (euclideanAreaDensity u z)))
     (ha : Tendsto (fun j => euclideanArea (v j) s) atTop (𝓝 a)) :
     euclideanArea u s ≤ a := by
-  have hle := lintegral_euclideanAreaDensity_le_liminf (u := u) (v := v) (s := s) h
-  have hfin : ∀ j, ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity (v j) z) =
-      ENNReal.ofReal (euclideanArea (v j) s) := fun j => by
-    rw [euclideanArea]
-    exact (ofReal_integral_eq_lintegral_ofReal (hint j)
-      (ae_of_all _ fun z => euclideanAreaDensity_nonneg (v j) z)).symm
-  have hlim : liminf (fun j => ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity (v j) z))
-      atTop = ENNReal.ofReal a := by
-    simp only [hfin]
-    exact ((ENNReal.continuous_ofReal.tendsto a).comp ha).liminf_eq
-  have ha0 : 0 ≤ a :=
-    le_of_tendsto_of_tendsto tendsto_const_nhds ha
-      (Eventually.of_forall fun j => euclideanArea_nonneg (v j) s)
-  calc
-    euclideanArea u s
-        = (∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity u z)).toReal :=
-          integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun z => euclideanAreaDensity_nonneg u z)
-            (measurable_euclideanAreaDensity u).aestronglyMeasurable
-    _ ≤ (ENNReal.ofReal a).toReal :=
-          ENNReal.toReal_mono ENNReal.ofReal_ne_top (hle.trans_eq hlim)
-    _ = a := ENNReal.toReal_ofReal ha0
+  obtain ⟨B, hB⟩ := ha.isBoundedUnder_le
+  have hbdd : ∃ B : ℝ, ∀ᶠ n in atTop,
+      ∫ z in s, euclideanAreaDensity (v n) z ∂volume ≤ B :=
+    ⟨B, by simpa only [Filter.eventually_map, Function.comp_apply, euclideanArea] using hB⟩
+  have hmain := DifferentialGeometry.Analysis.integral_le_liminf_of_tendsto_ae_of_nonneg
+    (f := euclideanAreaDensity u) (g := fun j => euclideanAreaDensity (v j))
+    (measurable_euclideanAreaDensity u).aestronglyMeasurable hint
+    (ae_of_all _ fun z => euclideanAreaDensity_nonneg u z)
+    (fun j => ae_of_all _ fun z => euclideanAreaDensity_nonneg (v j) z)
+    h hbdd
+  have hlim : liminf (fun j => ∫ z in s, euclideanAreaDensity (v j) z ∂volume) atTop = a := by
+    simpa only [euclideanArea] using ha.liminf_eq
+  simpa only [euclideanArea, hlim] using hmain
 
 theorem euclideanArea_le_of_tendsto_fderiv {u : ℂ → E} {v : ℕ → ℂ → E} {s : Set ℂ} {a : ℝ}
     (hint : ∀ j, IntegrableOn (euclideanAreaDensity (v j)) s)
@@ -97,15 +83,13 @@ theorem euclideanArea_le_liminf {u : ℂ → E} {v : ℕ → ℂ → E} {s : Set
       Tendsto (fun j => euclideanAreaDensity (v j) z) atTop (𝓝 (euclideanAreaDensity u z))) :
     euclideanArea u s ≤ liminf (fun j => euclideanArea (v j) s) atTop := by
   obtain ⟨B, hB⟩ := hbdd
-  have hcob : IsCoboundedUnder (· ≥ ·) (atTop : Filter ℕ)
-      fun j => euclideanArea (v j) s :=
-    isCoboundedUnder_ge_of_le (atTop : Filter ℕ) hB
-  have hlow : IsBoundedUnder (· ≥ ·) (atTop : Filter ℕ)
-      fun j => euclideanArea (v j) s :=
-    isBoundedUnder_of ⟨0, fun j => euclideanArea_nonneg (v j) s⟩
-  obtain ⟨φ, hφ, hφ'⟩ := exists_seq_tendsto_liminf hcob hlow
-  exact euclideanArea_le_of_tendsto (fun j => hint (φ j))
-    (h.mono fun _ hz => hz.comp hφ') hφ
+  have hmain := DifferentialGeometry.Analysis.integral_le_liminf_of_tendsto_ae_of_nonneg
+    (f := euclideanAreaDensity u) (g := fun j => euclideanAreaDensity (v j))
+    (measurable_euclideanAreaDensity u).aestronglyMeasurable hint
+    (ae_of_all _ fun z => euclideanAreaDensity_nonneg u z)
+    (fun j => ae_of_all _ fun z => euclideanAreaDensity_nonneg (v j) z)
+    h ⟨B, Eventually.of_forall (by simpa only [euclideanArea] using hB)⟩
+  simpa only [euclideanArea] using hmain
 
 section Disk
 

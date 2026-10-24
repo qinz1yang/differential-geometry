@@ -38,7 +38,7 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-theorem EdgeDiskPacket.exists_slice_embedding_EFE
+theorem EdgeDiskPacket.exists_slice_embedding
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
     letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
@@ -71,7 +71,7 @@ theorem EdgeDiskPacket.exists_slice_embedding_EFE
   refine ⟨fun z => j (z : E2), ⟨himm, ?_⟩, fun z => hjD z⟩
   exact (hcont.isClosedEmbedding hinj).isEmbedding
 
-theorem EdgeDiskPacket.isSmoothEmbedding_sliceVal_EFE
+theorem EdgeDiskPacket.isSmoothEmbedding_sliceVal
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) :
     letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
     letI := P.sliceChartedSpace
@@ -100,7 +100,7 @@ theorem EdgeDiskPacket.isSmoothEmbedding_sliceVal_EFE
       (IsSmoothEmbedding.of_opens P.slabOpen)
   exact IsSmoothEmbedding.comp h2 h1 (by simp)
 
-theorem EdgeDiskPacket.exists_smoothDisk_EFE
+theorem EdgeDiskPacket.exists_smoothDisk
     (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) (hΔ : 0 < Δ) :
     ∃ φ : ClosedCell 2 → M, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {y | y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
@@ -113,11 +113,11 @@ theorem EdgeDiskPacket.exists_smoothDisk_EFE
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let _ := P.sliceChartedSpace
   have _ : IsManifold (𝓡 2) ∞ P.Slice := P.slice_isManifold
-  obtain ⟨φs, hφs, hval⟩ := P.exists_slice_embedding_EFE
-  have hemb := P.isSmoothEmbedding_sliceVal_EFE
+  obtain ⟨φs, hφs, hval⟩ := P.exists_slice_embedding
+  have hemb := P.isSmoothEmbedding_sliceVal
   have hcomp := Manifold.IsSmoothEmbedding.comp_of_smoothBoundary hemb hφs
   have hslab : ∀ w : P.slabOpen, ((w : P.slabOpen) : M) ∈ ball P.center (100 * Δ) := fun w =>
-    ball_subset_ball (by linarith) (P.slabOpen_subset w.2)
+    _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset w.2)
   have hmemO : ∀ y : M, y ∈ ball P.center (100 * Δ) → P.coord y = 0 →
       edgeRowHeight Δ F ρ y ≤ 4 * Δ → y ∈ P.slabOpen := fun y hy hc hH =>
     P.slab_subset y hy (by rw [hc, abs_zero]; positivity) hH

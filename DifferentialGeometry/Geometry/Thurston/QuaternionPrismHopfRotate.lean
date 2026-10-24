@@ -7,38 +7,38 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.QuaternionPrismX127R3
-open DifferentialGeometry.Geometry.QuaternionPrismAxisSignX127
-open DifferentialGeometry.Geometry.QuaternionProjectiveX127
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismAxisSign
+open DifferentialGeometry.Geometry.QuaternionProjective
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
+namespace DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
 
 local notation "QH" => Quaternion ℝ
 local notation "UQ" => unitary (Quaternion ℝ)
 
-def halfRoot_X127 : ℝ := Real.sqrt (1 / 2)
+def halfRoot : ℝ := Real.sqrt (1 / 2)
 
-theorem halfRoot_sq_X127 : halfRoot_X127 ^ 2 = 1 / 2 := by
-  rw [halfRoot_X127, Real.sq_sqrt (by norm_num)]
+theorem halfRoot_sq : halfRoot ^ 2 = 1 / 2 := by
+  rw [halfRoot, Real.sq_sqrt (by norm_num)]
 
-def rotateValue_X127 : QH := ⟨halfRoot_X127, 0, -halfRoot_X127, 0⟩
+def rotateValue : QH := ⟨halfRoot, 0, -halfRoot, 0⟩
 
-def rotateUnit_X127 : UQ :=
-  ⟨rotateValue_X127, by
+def rotateUnit : UQ :=
+  ⟨rotateValue, by
     rw [Unitary.mem_iff]
-    have hnormSq : Quaternion.normSq rotateValue_X127 = 1 := by
+    have hnormSq : Quaternion.normSq rotateValue = 1 := by
       rw [Quaternion.normSq_def']
-      simp [rotateValue_X127, halfRoot_sq_X127]
+      simp [rotateValue, halfRoot_sq]
       norm_num
     exact ⟨by rw [Quaternion.star_mul_self, hnormSq]; rfl,
       by rw [Quaternion.self_mul_star, hnormSq]; rfl⟩⟩
 
-theorem rotate_axis_X127 :
-    star (rotateUnit_X127 : QH) * quaternionEightHopfAxis_X127 *
-      (rotateUnit_X127 : QH) = axisI_X127 := by
+theorem rotate_axis :
+    star (rotateUnit : QH) * quaternionEightHopfAxis *
+      (rotateUnit : QH) = axisI := by
   apply Quaternion.ext <;>
-    simp [rotateUnit_X127, rotateValue_X127, quaternionEightHopfAxis_X127,
-      axisI_X127]
-  nlinarith [halfRoot_sq_X127]
+    simp [rotateUnit, rotateValue, quaternionEightHopfAxis,
+      axisI]
+  nlinarith [halfRoot_sq]
 
-end DifferentialGeometry.Geometry.QuaternionPrismHopfRotateX127
+end DifferentialGeometry.Geometry.QuaternionPrismHopfRotate

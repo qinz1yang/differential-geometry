@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAngle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.DiagonalCylinderDistance
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 open Set Filter

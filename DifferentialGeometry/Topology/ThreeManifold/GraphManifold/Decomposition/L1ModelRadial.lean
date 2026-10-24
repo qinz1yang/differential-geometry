@@ -117,7 +117,7 @@ theorem injective_fderiv_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpac
     have hz2 : ‖p.1‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
     have hηorth : ⟪η, p.1⟫_ℝ = 0 := by
       rw [hη, inner_sub_left, inner_smul_left, real_inner_self_eq_norm_sq, hμ]
-      simp only [RCLike.conj_to_real]
+      simp only [_root_.RCLike.conj_to_real]
       field_simp
       ring
     have hm'η := fderiv_radial_orth hm hrad hηorth
@@ -133,7 +133,7 @@ theorem injective_fderiv_modelRadialMap {m : ModelSpace → ℝ} {m' : ModelSpac
       simp only
       module
     have hinη := congrArg (fun x => ⟪x, η⟫_ℝ) h1'
-    simp only [inner_add_left, inner_smul_left, inner_zero_left, RCLike.conj_to_real,
+    simp only [inner_add_left, inner_smul_left, inner_zero_left, _root_.RCLike.conj_to_real,
       real_inner_comm η p.1, hηorth, mul_zero, zero_add, real_inner_self_eq_norm_sq] at hinη
     have hηzero : η = 0 := by
       rcases mul_eq_zero.mp hinη with h | h

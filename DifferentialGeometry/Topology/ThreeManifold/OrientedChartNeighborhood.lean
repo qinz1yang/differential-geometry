@@ -1,5 +1,8 @@
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
 
 noncomputable section
 

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 
@@ -106,7 +107,6 @@ structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
         (neckBuffer δ)
       Real.sqrt (normSq0S g x (a + 2)
         (cylinderTensorCovDeriv g (timeDifferenceJet b v) a x)) ≤ η
-
   metric_smooth : ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
     ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
       U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)

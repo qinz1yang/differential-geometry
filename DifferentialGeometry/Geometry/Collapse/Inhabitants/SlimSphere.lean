@@ -4,6 +4,23 @@ import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
 import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 noncomputable section
@@ -62,9 +79,9 @@ theorem slimSphereMetric_sectional_nonneg (x : M) :
   let g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
   have hnum : Curvature.metricRm04StandardAt slimSphereMetric x v w w v =
       Curvature.metricRm04StandardAt g x.1 v.1 w.1 w.1 v.1 :=
-    (rm04_eq_inner_riem slimSphereMetric x v w w v).trans
+    (eq_inner_riem slimSphereMetric x v w w v).trans
       ((Curvature.inner_riemannOp_cylinderMetric g x v v w w).trans
-        (rm04_eq_inner_riem g x.1 v.1 w.1 w.1 v.1).symm)
+        (eq_inner_riem g x.1 v.1 w.1 w.1 v.1).symm)
   have hval := roundMetric_sec_value x.1 v.1 w.1
   have hden := sectionalCurvatureDenominator_nonneg g x.1 v.1 w.1
   change 0 ≤ g.inner x.1 v.1 v.1 * g.inner x.1 w.1 w.1 - (g.inner x.1 v.1 w.1) ^ 2 at hden
@@ -138,7 +155,7 @@ theorem exists_slimSphereChart :
       ∃ (y : Y) (p : M) (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y)) β),
         (∀ a b : Y, dist a b ≤ 10 ^ 3 * Δ) ∧
         Nonempty (SlimChart slimSphereMetric slimSphereMetricNorm Δ (1 / 100) α) := by
-  obtain ⟨hproper, hcomp, hsegments⟩ := model_lcp04_clauses_of_sectional_nonneg
+  obtain ⟨hproper, hcomp, hsegments⟩ := model_clauses_of_sectional_nonneg
     slimSphereMetric slimSphereMetricNorm slimSphereMetric_sectional_nonneg
   let cylinderProper : ProperSpace M := hproper
   obtain ⟨D, hD, hb⟩ := slimSphere_factor_bound

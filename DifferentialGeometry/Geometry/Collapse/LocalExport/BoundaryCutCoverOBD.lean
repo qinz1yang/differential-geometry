@@ -12,7 +12,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -34,35 +34,35 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-  {dec : BoundaryActualDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
+  {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
-theorem regionM1_eq_OBD (zc : BoundaryZeroCuspExit74b C.toChain dec) :
+theorem regionM1_eq (zc : BoundaryZeroCuspExit74b C.toChain dec) :
     regionM1 zc.zero zc.cusp = C.toChain.M₁_BIFc := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
-  have h1 : (⋃ i, range (zc.zero.piece i).map) = ⋃ k, C.toChain.actualZeroDomain_BIFc k := by
-    rw [← σ.surjective.iUnion_comp (fun k => C.toChain.actualZeroDomain_BIFc k)]
+  have h1 : (⋃ i, range (zc.zero.piece i).map) = ⋃ k, C.toChain.actualZeroDomain k := by
+    rw [← σ.surjective.iUnion_comp (fun k => C.toChain.actualZeroDomain k)]
     exact iUnion_congr fun i => (hσ i).1
-  have h2 : (⋃ b, range (zc.cusp.piece b).map) = C.toChain.cuspCores_BIF :=
+  have h2 : (⋃ b, range (zc.cusp.piece b).map) = C.toChain.cuspCores :=
     iUnion_congr fun b => (zc.cusp_link b).1
   unfold regionM1 BoundaryGaf02Chain.M₁_BIFc
   rw [h1, h2]
 
 include C in
-theorem cutCover_OBD (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
+theorem cutCover (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) : CutCoverFacts74 P.stageGeometry P.cut := by
-  have hM1 := C.regionM1_eq_OBD zc
+  have hM1 := C.regionM1_eq zc
   have hS : P.cut.slimSet = dec.slim.piece :=
-    (stageSetSrc_LND74 P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
+    (stageSetSrc P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
   have hE : P.cut.edgeSet = dec.slim.edgePiece :=
-    (edgeSetSrc_of_stage_LND74 P.edge_ident P.edge_height P.edge_level).trans
+    (edgeSetSrc_of_stage P.edge_ident P.edge_height P.edge_level).trans
       P.edgePiece_eq.symm
   have hM2 : P.cut.M₂ = dec.slim.M₂ := by
     unfold StageCutChoice74.M₂
@@ -80,9 +80,9 @@ theorem cutCover_OBD (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
       · exact Or.inr ⟨hp1, fun hr => h2 (relInt_subset_JN74 hr)⟩
   · rw [hS, hM1]
     rintro x ⟨hxX, -, hxD⟩
-    have hq : x ∈ dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.bases.slimBaseDomain_BIFc :=
+    have hq : x ∈ dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.bases.slimBaseDomain :=
       ⟨hxX, hxD⟩
-    rw [dec.zero.slimSource_inter_preimage_BIF] at hq
+    rw [dec.zero.slimSource_inter_preimage] at hq
     exact hq.1
   · rw [hE, hM2]
     exact inter_subset_left
@@ -92,41 +92,41 @@ theorem cutCover_OBD (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
     have h2 := (zc.cusp_link b).1
     change Disjoint (range (zc.zero.piece i).map) (range (zc.cusp.piece b).map)
     rw [h1, h2]
-    exact (C.cuspCore_disjoint_actualZeroDomain_BGR hrd hrd4 hrdc hprem hθ b (σ i)).symm
+    exact (C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ b (σ i)).symm
 
 include C in
-theorem cut_slimSet_eq_OBD (P : BoundaryStageGeometry74b zc) :
+theorem cut_slimSet_eq (P : BoundaryStageGeometry74b zc) :
     P.cut.slimSet = dec.slim.piece :=
-  (stageSetSrc_LND74 P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
+  (stageSetSrc P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
 
 include C in
-theorem cut_edgeSet_eq_OBD (P : BoundaryStageGeometry74b zc) :
+theorem cut_edgeSet_eq (P : BoundaryStageGeometry74b zc) :
     P.cut.edgeSet = dec.slim.edgePiece :=
-  (edgeSetSrc_of_stage_LND74 P.edge_ident P.edge_height P.edge_level).trans
+  (edgeSetSrc_of_stage P.edge_ident P.edge_height P.edge_level).trans
     P.edgePiece_eq.symm
 
 include C in
-theorem cut_M₂_M₃_eq_OBD (P : BoundaryStageGeometry74b zc) :
+theorem cut_M₂_M₃_eq (P : BoundaryStageGeometry74b zc) :
     P.cut.M₂ = dec.slim.M₂ ∧ P.cut.M₃ = dec.slim.remainder := by
   have hM2 : P.cut.M₂ = dec.slim.M₂ := by
     unfold StageCutChoice74.M₂
-    rw [C.regionM1_eq_OBD zc, C.cut_slimSet_eq_OBD P]
+    rw [C.regionM1_eq zc, C.cut_slimSet_eq P]
     rfl
   refine ⟨hM2, ?_⟩
   unfold StageCutChoice74.M₃
-  rw [hM2, C.cut_edgeSet_eq_OBD P]
+  rw [hM2, C.cut_edgeSet_eq P]
   rfl
 
 include C in
-theorem cut_saturation_OBD (P : BoundaryStageGeometry74b zc)
+theorem cut_saturation (P : BoundaryStageGeometry74b zc)
     (geom : BoundaryGeometricExports74b C.toChain dec) : P.cut.M₃ = P.cut.circleRegion := by
-  rw [(C.cut_M₂_M₃_eq_OBD P).2]
+  rw [(C.cut_M₂_M₃_eq P).2]
   have hsat : dec.slim.remainder = dec.bases.source 0 ∩
       C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' dec.slim.remainder) :=
     geom.pieces.2.2.2.2.2.2.1
   have h1 : P.cut.circleRegion = dec.bases.source 0 ∩
       C.toChain.stageMap 0 ⁻¹' (P.ιcircle '' P.cut.C₁) :=
-    stageSetSrc_LND74 P.circle_ident P.cut.C₁
+    stageSetSrc P.circle_ident P.cut.C₁
   rw [h1, P.cut_C₁]
   exact hsat
 

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
+attribute [local instance] interiorCharted interiorManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -33,9 +33,9 @@ theorem isSmoothEmbedding_toInterior_aux (W : CompactCarrier.{0}) {E H : Type*}
   | mk k C o =>
     cases k
     · exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp I _ _ hopen D
-    · exact hopen.diffeomorph_comp_fromHalfSpace_OCX D
+    · exact hopen.diffeomorph_comp_fromHalfSpace D
 
-theorem isSmoothEmbedding_toInterior_OBDd (W : CompactCarrier.{0}) {E H : Type*}
+theorem isSmoothEmbedding_toInterior (W : CompactCarrier.{0}) {E H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     (φ : M → W.Carrier) (hφ : IsSmoothEmbedding I W.model ∞ φ)

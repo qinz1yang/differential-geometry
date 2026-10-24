@@ -20,20 +20,9 @@ theorem isPLBall_one_image_chart_of_isPLOn
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (hec : ec ∈ (plGroupoid 3).maximalAtlas M) (hmap : MapsTo q J ec.source) :
     IsPLBall 1 ((ec ∘ q) '' J) := by
-  obtain ⟨θ, hθ⟩ := exists_isPLHomeomorphOn_Icc_of_isPLBall_one hJ
-  have hpa : IsPiecewiseAffineOn (ec ∘ q) J :=
-    (isPLOn_iff_isPiecewiseAffineOn_comp_chart ec hec hmap).mp hq
-  have hmapθ : MapsTo θ (Icc (0 : ℝ) 1) J := hθ.bijOn.mapsTo
-  have hcomp : IsPiecewiseAffineOn ((ec ∘ q) ∘ θ) (Icc (0 : ℝ) 1) := by
-    have h := hpa.comp hθ.isPiecewiseAffineOn
-    have hset : Icc (0 : ℝ) 1 ∩ θ ⁻¹' J = Icc (0 : ℝ) 1 := inter_eq_left.mpr hmapθ
-    rwa [hset] at h
-  have hinjc : InjOn ((ec ∘ q) ∘ θ) (Icc (0 : ℝ) 1) :=
-    (ec.injOn.comp hinj hmap).comp hθ.bijOn.injOn hmapθ
-  have himg : ((ec ∘ q) ∘ θ) '' Icc (0 : ℝ) 1 = (ec ∘ q) '' J := by
-    rw [image_comp, hθ.image_eq]
-  have h := isPLBall_image_Icc_of_isPiecewiseAffineOn (by norm_num : (0 : ℝ) < 1) hcomp hinjc
-  rwa [himg] at h
+  exact isPLBall_image_of_isPiecewiseAffineOn_injOn hJ
+    ((isPLOn_iff_isPiecewiseAffineOn_comp_chart ec hec hmap).mp hq)
+    (ec.injOn.comp hinj hmap)
 
 theorem exists_isPLHomeomorphOn_Icc_image_chart_of_isPLOn
     {q : EuclideanSpace ℝ (Fin 2) → M} {J : Set (EuclideanSpace ℝ (Fin 2))}

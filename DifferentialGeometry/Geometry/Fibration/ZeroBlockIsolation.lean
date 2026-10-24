@@ -25,22 +25,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNZ_GAF
+local instance instMetricNZ
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNZ_GAF
+local instance instChartedNZ
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCZ_GAF
+local instance instMetricCZ
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_cutoff_ratio_GAF
+theorem zero_cutoff_scale_bound
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {c : X} (hc : c ∈ P.zero.centres) {p : X}
     (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -58,7 +58,7 @@ theorem zero_cutoff_ratio_GAF
   rw [le_div_iff₀ hT]
   linarith
 
-theorem zsp01_original_zero_block
+theorem original_zero_block
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
@@ -69,7 +69,7 @@ theorem zsp01_original_zero_block
     by_contra h
     have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
-    have := zero_cutoff_ratio_GAF P hT he hεr hi hmem
+    have := zero_cutoff_scale_bound P hT he hεr hi hmem
     linarith
   change WithLp.toLp 2 ((cgpRadius P.toLocalChartFamily P.zero (.inr (.inr (.inr (.inl i)))) p *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •

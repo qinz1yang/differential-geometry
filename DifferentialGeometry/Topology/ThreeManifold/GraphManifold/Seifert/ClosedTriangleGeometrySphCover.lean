@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -153,7 +154,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
 
 theorem discA_eq (w : ℂ) : discA K.σ.sphTTwoThree w = discV K.σ.vertexTwo w := by
   unfold discA discV
-  rw [conj_vertexTwo_sph K.σ]
+  rw [CompactShape.conj_vertexTwo_sph K.σ]
   rfl
 
 theorem conj_discA_mul {z : ℂ} :
@@ -185,10 +186,10 @@ theorem psiS_sub_of_wallTwo {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wall
     psiS K.σ.vertexOne z - psiS K.σ.vertexTwo z = arg (1 + K.σ.vertexTwo * K.σ.vertexOne) := by
   have hz' : 0 < (1 + (K.σ.sphTTwoThree : ℂ) * z).re := by
     have := (re_pos_of_triangle K hz).2
-    rwa [conj_vertexTwo_sph K.σ] at this
+    rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hB : 0 < (1 + (K.σ.sphTTwoThree : ℂ) * K.σ.vertexOne).re := by
     have := (re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).2
-    rwa [conj_vertexTwo_sph K.σ] at this
+    rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hY : 0 < (1 + conj (discA K.σ.sphTTwoThree K.σ.vertexOne) *
       discA K.σ.sphTTwoThree z).re := by
     rw [conj_discA_mul]
@@ -216,7 +217,7 @@ theorem mem_patchTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wal
   have hg := goodTwo_of_wall K hz hw h0 h1 h2
   have hd : 1 + K.σ.vertexTwo * z ≠ 0 := by
     have := Complex.ne_zero_of_re_pos (re_pos_of_triangle K hz).2
-    rwa [conj_vertexTwo_sph K.σ] at this
+    rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
   have hr : K.σ.refl 2 z = z := CompactShape.refl_two_eq_self_sph K.hσ hw hd
   refine ⟨K.D.foldWall_diff_subset_V 2 ⟨⟨hz, hw⟩, h0⟩, hg, by rw [hr]; exact hg, ?_⟩
   have key := psiS_sub_of_wallTwo K hz hw

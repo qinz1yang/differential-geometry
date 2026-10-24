@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Curvature.OperatorScaling
@@ -18,13 +18,15 @@ import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
+import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +42,7 @@ variable {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
 
 namespace TerminalLimitMetric
 
-theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
+theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
     (x : G.terminalRegularOpen) :
@@ -66,7 +68,7 @@ theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
       Phi (metricScalarAt (G.flow.base.metric t) x.val)
   linarith
 
-theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
+theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi) (hcs : c < s)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (hct : c ≤ t) (x : G.terminalRegularOpen) :
@@ -78,7 +80,7 @@ theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_win
       metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
     exact hpinch t ⟨⟨ht.1, hts⟩, hct⟩ x.val
   · rw [L.extendedMetric_terminal]
-    exact L.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA hPhi hcs hpinch x
+    exact L.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window hPhi hcs hpinch x
 
 end TerminalLimitMetric
 
@@ -137,7 +139,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   (hpinchFinal : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s ∩ Ici c) Phi)
 
 include hslabs hlast hPhi hc hcs hpinch hpinchFinal in
-theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P6WA
+theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
     {t : ℝ} (ht : t ∈ Icc c s) :
     ∀ x : H.backwardSurvivorIncomingFootprint first last hle G K,
       curvatureOperatorLowerBoundAt (gflow t) x (metricAlgebraicCurvatureTensorAt (gflow t) x)
@@ -147,7 +149,7 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P
     apply pinching_restrictOpen_window_P6WA
     unfold backwardSurvivorIncomingMetric
     apply pinching_localPullMetric_window_P6WA
-    exact L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
+    exact L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi hcs hpinchFinal ⟨hlasttime, ht.2⟩ ht.1
   · have hti : t < H.time last := lt_of_not_ge hlasttime
     let tH : Icc (0 : ℝ) H.horizon :=
@@ -169,7 +171,7 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P
     unfold backwardSurvivorSlabMetric
     apply pinching_localPullMetric_window_P6WA
     let Lj := (H.event j).terminal
-    exact Lj.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window_P6WA
+    exact Lj.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi (ht.1.trans_lt htj.2) (hpinch j hf hl) (Ico_subset_Icc_self htj) ht.1
 
 private local instance :
@@ -187,7 +189,7 @@ private local instance :
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
 include hslabs hlast hPhi hc hcs hpinch hpinchFinal in
-theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window_P6WA
+theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace J] {I : ModelWithCorners ℝ E J} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace J M] [IsManifold I ∞ M] [T2Space M]
@@ -208,7 +210,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
       simpa only [neg_div] using div_le_div_of_nonneg_right hv.1 hQ.le
     have hhi : v / Q ≤ 0 := div_nonpos_of_nonpos_of_nonneg hv.2 hQ.le
     have ht : s + v / Q ∈ Icc c s := by constructor <;> linarith
-    have hp := H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window_P6WA
+    have hp := H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
       first last hle G L K gflow hslabs hlast hPhi hc hcs hpinch hpinchFinal ht x
     change curvatureOperatorLowerBoundAt (scaleMetric Q hQ (gflow (s + v / Q))) x
       (metricAlgebraicCurvatureTensorAt (scaleMetric Q hQ (gflow (s + v / Q))) x)

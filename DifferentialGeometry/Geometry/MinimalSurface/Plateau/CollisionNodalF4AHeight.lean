@@ -14,7 +14,7 @@ open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem analyticAt_symm_of_analytic_F4A {e : OpenPartialHomeomorph ℂ ℂ}
+theorem analyticAt_symm_of_analytic {e : OpenPartialHomeomorph ℂ ℂ}
     (hei : ContDiffOn ℝ ∞ e.symm e.target) (hana : ∀ z ∈ e.source, AnalyticAt ℝ e z) {y : ℂ}
     (hy : y ∈ e.target) : AnalyticAt ℝ e.symm y := by
   have hz : e.symm y ∈ e.source := e.map_target hy
@@ -51,7 +51,7 @@ theorem analyticAt_symm_of_analytic_F4A {e : OpenPartialHomeomorph ℂ ℂ}
     (fderiv ℝ e.symm y) hL hR
   exact e.analyticAt_symm (i := i) hy (hana _ hz) rfl
 
-theorem height_difference_model_F4A (hd3 : Module.finrank ℝ E = 3)
+theorem height_difference_model (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s)
     (hXs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ X s) (hXa : AnalyticOnNhd ℝ X s)
@@ -141,7 +141,7 @@ theorem height_difference_model_F4A (hd3 : Module.finrank ℝ E = 3)
         intro z hz
         rw [he']
         exact (proj.analyticAt (X z)).comp (hXa z (hsub hz))
-      have hsy := analyticAt_symm_of_analytic_F4A hei hana hy
+      have hsy := analyticAt_symm_of_analytic hei hana hy
       exact (hXa _ (hsub (e'.map_target hy))).comp hsy
     intro y hy
     have h1 := hXe e₁ he₁' hei₁ he₁s y (hO₁ hy)

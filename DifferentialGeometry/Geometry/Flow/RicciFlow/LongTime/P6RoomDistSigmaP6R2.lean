@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionRetainedP6R2
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hdistσ_of_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ} (hA : 0 < A)
+theorem hdistσ_of_retained {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ} (hA : 0 < A)
     (hAκ : A + 3 ≤ Aκ)
     {σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {y : ∀ n, ((Kh n).stageAt (σ n)).Carrier}
     {Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {haT : ∀ n, aSeed n ≤ Tn n}
@@ -42,9 +43,9 @@ theorem hdistσ_of_retained_P6R2 {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ
   have hss : Real.sqrt (R0 n) ≤ Real.sqrt (R n) := Real.sqrt_le_sqrt (hR0R n)
   have hs : 0 < Real.sqrt (R n) := hs0.trans_le hss
   have hLn : L n = Real.sqrt (R0 n) * r n / 4 := by
-    rw [hLdef n, sqrt_mul_sq_P6X (hR0 n).le hrn]
+    rw [hLdef n, sqrt_mul_sq (hR0 n).le hrn]
   have h1 : 1 ≤ Real.sqrt (R0 n) * r n := by
-    rw [← sqrt_mul_sq_P6X (hR0 n).le hrn]
+    rw [← sqrt_mul_sq (hR0 n).le hrn]
     have := Real.sqrt_le_sqrt hn'
     rwa [Real.sqrt_one] at this
   have hbound : (L n + 1) / Real.sqrt (R n) ≤ 5 / 4 * r n := by
@@ -76,11 +77,11 @@ open scoped ENNReal
 
 universe u
 
-theorem lateCoreAt_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateCoreAt_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     {A : ℝ} (hA : 1 < A)
     (hP6R : ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
@@ -192,11 +193,11 @@ theorem lateCoreAt_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P
     tendsto_atTop_mono (fun k : ℕ => (by linarith [hRx k] : (k : ℝ) ≤ _))
       tendsto_natCast_atTop_atTop
   have hA0 : 0 < A := zero_lt_one.trans hA
-  have hsel := ObservedHistory.selection_of_bad_sequence_retained_P6R2
+  have hsel := ObservedHistory.selection_of_bad_sequence_retained
     (Kh := fun k => (F.tower.history (ind k)).toHistory) (fun _ => q) le_rfl le_rfl le_rfl
     (fun _ => hanti) (fun k => hcan (ind k))
     (fun k v z hlo hhi hR =>
-      stageDerivative_of_timeDerivativeSupply_P6X hder (ind k) v z hlo hhi hR)
+      stageDerivative_of_timeDerivativeSupply hder (ind k) v z hlo hhi hR)
     Tn pT r A hr hA0 aSeed haT hclock (fun k => (hst k).some) x hx hRpos0
     (fun k hG => hW k hG.1) hdiv
   obtain ⟨σ, y, R, hsT, has, L, ⟨hRdef, hRpos, hRle, hQρ, hL, hbad, hgood, hwin, hwin', hroomT,
@@ -205,16 +206,16 @@ theorem lateCoreAt_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P
     have h2 : 0 ≤ r k ^ 2 := sq_nonneg _
     have := mul_le_mul_of_nonneg_right (hRle k) h2
     linarith [hRx k]
-  have hdistσ := ObservedHistory.hdistσ_of_retained_P6R2 (Aκ := A + 3) (haT := haT) (hsT := hsT)
+  have hdistσ := ObservedHistory.hdistσ_of_retained (Aκ := A + 3) (haT := haT) (hsT := hsT)
     (has := has) hA0 le_rfl hr hRpos0 hRle hLdef hdiv hball
   exact hP6R ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock (fun k => (hst k).some) σ y R
     hsT has L hRdef hRpos hRr hL hbad hgood hwin hwin' hroomT hradii hQρ hroom hball hdistσ
 
-theorem canonicalLateCore_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
-    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
-    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime)
+    (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply F q.neckRadius Ctime)
     (hP6R : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
       let Kh : ℕ → ObservedHistory.{u} := fun k => (F.tower.history (ind k)).toHistory
       ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier)
@@ -260,10 +261,10 @@ theorem canonicalLateCore_of_selected_retained_P6R2 {P : OrientedThreeStage.{u}}
                 ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3) * r k)) →
         False) :
-    CanonicalLateCore_P6X F ε C1 C2 := by
+    CanonicalLateCore F ε C1 C2 := by
   intro A hA
   have hA2 : 1 < max A 2 := lt_of_lt_of_le one_lt_two (le_max_right _ _)
-  exact lateCoreAt_mono_P6X (lateCoreAt_of_selected_retained_P6R2 hanti hcan hder hA2 (hP6R _ hA2))
+  exact lateCoreAt_mono (lateCoreAt_of_selected_retained hanti hcan hder hA2 (hP6R _ hA2))
     hA (le_max_left _ _)
 
 end DifferentialGeometry.RicciFlow.LongTime

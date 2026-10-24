@@ -2,6 +2,9 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.PiLp
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TranslatedComposition
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleParameterNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Immersion
+import DifferentialGeometry.Analysis.Integration.Lp.ContinuousLinearMap
 
 open private ScalarVectorTimeCoefficients.diffusion ScalarVectorTimeCoefficients.diffusion_eval ScalarVectorTimeCoefficients.radius ScalarVectorTimeCoefficients.radius_pos ScalarVectorTimeCoefficients.reaction ScalarVectorTimeCoefficients.reaction_eval from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
@@ -46,37 +49,35 @@ private theorem precomposed_reference_coefficient_bounds
       (∀ p, Continuous (fun z : Set.Icc (0 : ℝ) ρ × Metric.closedBall (0 : X) ρ =>
         alpha p z.1 z.2)) ∧
       (∀ p t (z : Metric.closedBall (0 : X) ρ), alpha p t z = a p t (J.closedBallMap hJρ z)) := by
-  let ρ := R / (1 + ‖J‖)
-  have hden : 0 < 1 + ‖J‖ := by positivity
-  have hρ : 0 < ρ := div_pos hR hden
-  have hρeq : (1 + ‖J‖) * ρ = R := by
-    dsimp only [ρ]
-    field_simp
-  have hρR : ρ ≤ R := by nlinarith [norm_nonneg J]
-  have hJρ : ‖J‖ * ρ ≤ R := by nlinarith
-  refine ⟨ρ, hρ, hJρ, rfl, hρR, ?_, ?_, ?_, ?_⟩
-  · intro p t _ z hz w hw
+  obtain ⟨ρ, hρ, hJρ, hρeq, hρR, hlip, hclose', hcont⟩ :=
+    DifferentialGeometry.Analysis.exists_lipschitzWith_comp_closedBallMap
+      (P := P) (X := X) (V := V) (A := A) J hR a q Ca
+      (Set.Icc (0 : ℝ) R) ha hclose
+  refine ⟨ρ, hρ, hJρ, hρeq, hρR, ?_, ?_, ?_, ?_⟩
+  · intro p t ht z hz w hw
     dsimp only
     have hz' : z ∈ Metric.closedBall (0 : X) ρ := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     have hw' : w ∈ Metric.closedBall (0 : X) ρ := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hw
     rw [extendClosedBall_apply hρ.le _ t z hz', extendClosedBall_apply hρ.le _ t w hw']
-    exact ((ha p).norm_sub_time_precomp_closedBall J hJρ t ⟨z, hz'⟩ ⟨w, hw'⟩).trans
-      (by simpa only [mul_assoc] using
-        mul_le_mul_of_nonneg_left (J.le_opNorm (z - w)) Ca.coe_nonneg)
-  · intro p t htt z hz
+    exact hlip p t ⟨ht.1, ht.2.trans hρR⟩ ⟨z, hz'⟩ ⟨w, hw'⟩
+  · intro p t ht z hz
     dsimp only
     have hz' : z ∈ Metric.closedBall (0 : X) ρ := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     rw [extendClosedBall_apply hρ.le _ t z hz']
-    calc
-      _ ≤ (Ca : ℝ) * (2 * R) := hclose p t ⟨htt.1, htt.2.trans hρR⟩ _
-      _ = (2 * (Ca : ℝ) * (1 + ‖J‖)) * ρ := by rw [← hρeq]; ring
+    exact hclose' p t ⟨ht.1, ht.2.trans hρR⟩ ⟨z, hz'⟩
   · intro p
-    exact (extendClosedBall_bounds hρ.le hρ.le le_rfl
-      (fun t z => a p t (J.closedBallMap hJρ z)) (Ca * (1 + ‖J‖₊))
-      ((ha p).prod_precomp_closedBall J hJρ)).2.2.2
+    have hc : Continuous (fun z : Set.Icc (0 : ℝ) ρ × Metric.closedBall (0 : X) ρ =>
+        a p z.1 (J.closedBallMap hJρ z.2)) :=
+      (hcont p).comp_continuous
+        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+        (fun z => ⟨⟨z.1.property.1, z.1.property.2.trans hρR⟩, trivial⟩)
+    apply hc.congr
+    intro z
+    exact (extendClosedBall_apply hρ.le
+      (fun t v => a p t (J.closedBallMap hJρ v)) z.1 z.2.val z.2.property).symm
   · intro p t z
     exact extendClosedBall_apply hρ.le _ t z.val z.property
 
@@ -1680,72 +1681,6 @@ end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
 noncomputable section
-
-open Set Filter
-open scoped Manifold Topology
-
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-private theorem eventually_ambient_derivative_sub_lt {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (c : SmoothImmersion (I := I) (M := M)) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    let := smoothImmersionTopology e
-    ∀ᶠ d in 𝓝 c, ∀ x ∈ Icc (0 : ℝ) 1,
-      ‖iteratedDeriv m (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x -
-        iteratedDeriv m (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) x‖ < ε := by
-  let := smoothImmersionTopology e
-  have hopen : IsOpen {d : SmoothImmersion (I := I) (M := M) |
-      ∀ x ∈ Icc (0 : ℝ) 1,
-        ‖iteratedDeriv m (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x -
-          iteratedDeriv m (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) x‖ < ε} :=
-    TopologicalSpace.isOpen_generateFrom_of_mem ⟨c, m, ε, hε, rfl⟩
-  exact hopen.mem_nhds (by intro x hx; simpa only [sub_self, norm_zero] using hε)
-
-private theorem continuous_of_ambient_derivative_bound {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    {F : Type*} [NormedAddCommGroup F]
-    (f : SmoothImmersion (I := I) (M := M) → F) (m : ℕ)
-    (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ c d ε, 0 < ε →
-      (∀ j ≤ m, ∀ x ∈ Icc (0 : ℝ) 1,
-        ‖iteratedDeriv j (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x -
-          iteratedDeriv j (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) x‖ ≤ ε) →
-      ‖f d - f c‖ ≤ C * ε) :
-    @Continuous _ _ (smoothImmersionTopology e) inferInstance f := by
-  let := smoothImmersionTopology e
-  apply continuous_iff_continuousAt.mpr
-  intro c
-  apply Metric.continuousAt_iff'.mpr
-  intro ε hε
-  have hpos : 0 < C + 1 := by positivity
-  have hδ : 0 < ε / (C + 1) := div_pos hε hpos
-  have hevent : ∀ᶠ d in 𝓝 c, ∀ j ∈ Finset.range (m + 1),
-      ∀ x ∈ Icc (0 : ℝ) 1,
-        ‖iteratedDeriv j (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) x -
-          iteratedDeriv j (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) x‖ <
-            ε / (C + 1) := by
-    apply (Finset.eventually_all _).mpr
-    intro j _
-    exact eventually_ambient_derivative_sub_lt e c j hδ
-  filter_upwards [hevent] with d hd
-  rw [dist_eq_norm]
-  refine (hbound c d _ hδ ?_).trans_lt ?_
-  · intro j hj x hx
-    exact (hd j (Finset.mem_range.mpr (Nat.lt_succ_iff.mpr hj)) x hx).le
-  · calc
-      C * (ε / (C + 1)) < (C + 1) * (ε / (C + 1)) :=
-        mul_lt_mul_of_pos_right (by linarith) hδ
-      _ = ε := mul_div_cancel₀ _ (ne_of_gt hpos)
-
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-
-end
-
-noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -1761,27 +1696,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem continuous_ccTensorToHs_ambientCoordinate {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (i : Fin N) :
-    @Continuous _ _ (smoothImmersionTopology e) inferInstance
-      (fun d : SmoothImmersion (I := I) (M := M) =>
-        ccTensorToHs g 0 3 (scalarCc g (ambientCoordinate d e.map e.smooth i))) := by
-  obtain ⟨C, hC, hbound⟩ := AddCircle.exists_norm_sub_ccTensorToHs_three_le_iteratedDeriv g
-  apply CurveShortening.continuous_of_ambient_derivative_bound e _ 4 C hC
-  intro c d ε hε hcd
-  apply hbound _ _ ε hε.le
-  intro j hj x hx
-  simp only [scalar0_scalarCc]
-  change |iteratedDeriv j (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ))) i) x -
-    iteratedDeriv j (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ))) i) x| ≤ ε
-  have hd : ContDiff ℝ ∞ (fun y : ℝ => e.map (d.map (y : AddCircle (1 : ℝ)))) :=
-    contMDiff_iff_contDiff.mp (e.smooth.comp d.smooth)
-  have hc : ContDiff ℝ ∞ (fun y : ℝ => e.map (c.map (y : AddCircle (1 : ℝ)))) :=
-    contMDiff_iff_contDiff.mp (e.smooth.comp c.smooth)
-  exact (PiLp.norm_iteratedDeriv_apply_sub_le
-    (hd.of_le (by exact_mod_cast le_top)).contDiffAt (hc.of_le (by exact_mod_cast le_top)).contDiffAt i).trans (hcd j hj x hx)
-
 private theorem continuous_toLp_ccTensorToHs_ambientCoordinate {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -1789,9 +1703,14 @@ private theorem continuous_toLp_ccTensorToHs_ambientCoordinate {N : ℕ}
       (fun d : SmoothImmersion (I := I) (M := M) =>
         WithLp.toLp 2 (fun i =>
           ccTensorToHs g 0 3 (scalarCc g (ambientCoordinate d e.map e.smooth i)))) := by
-  let := smoothImmersionTopology e
-  exact (PiLp.continuous_toLp 2 (fun _ : Fin N => TensorHs g 0 0 3)).comp
-    (continuous_pi fun i => continuous_ccTensorToHs_ambientCoordinate e g i)
+  change @Continuous _ _ (ambientJetTopology (N := N)
+    (SmoothImmersion (I := I) (M := M)) (fun d y => e.map (d.map y))) inferInstance
+      (fun d => WithLp.toLp 2
+        (fun i => ccTensorToHs g 0 3 (scalarCc g (ambientCoordinate d e.map e.smooth i))))
+  exact DifferentialGeometry.Analysis.Sobolev.continuous_ambientSobolev
+    (D := SmoothImmersion (I := I) (M := M)) e g 3 (fun d => d.map)
+    (fun i d => ambientCoordinate d e.map e.smooth i)
+    (fun d => d.smooth) (fun i d y => rfl)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -2060,24 +1979,6 @@ end
 
 noncomputable section
 open MeasureTheory
-open scoped ENNReal
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
-private theorem lp_eq_of_continuousLinearMap_ae_eq
-    {X Y Ω : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [MeasurableSpace Ω]
-    {p : ℝ≥0∞} {μ : Measure Ω}
-    (D : X →L[ℝ] Y) (hD : Function.Injective D)
-    (u v : Lp X p μ) (h : ∀ᵐ t ∂μ, D (u t) = D (v t)) : u = v := by
-  apply Lp.ext
-  filter_upwards [h] with t ht
-  exact hD ht
-
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-end
-
-noncomputable section
-open MeasureTheory
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry
@@ -2094,7 +1995,7 @@ private theorem timeL2_tensorHs_eq_of_inclusion_ae_eq
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a' t)) :
     a = a' := by
-  apply TimeSobolev.lp_eq_of_continuousLinearMap_ae_eq
+  apply MeasureTheory.Lp.eq_of_injective_apply_ae_eq
     (tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1))
     (tensorHsInclusion_injective (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1))
@@ -2111,7 +2012,7 @@ private theorem timeL2_piLp_eq_of_inclusion_ae_eq
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g)
         (r := 0) (s := 0) (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1))) (b' t)) :
     b = b' := by
-  apply TimeSobolev.lp_eq_of_continuousLinearMap_ae_eq
+  apply MeasureTheory.Lp.eq_of_injective_apply_ae_eq
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g)
       (r := 0) (s := 0) (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1))) ?_ b b' h
   intro x y hxy

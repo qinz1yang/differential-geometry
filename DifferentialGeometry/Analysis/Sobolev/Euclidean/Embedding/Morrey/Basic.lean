@@ -792,7 +792,7 @@ private lemma cutoffWitness_weakGrad_eq_on_open
         (fderiv ℝ η x) (EuclideanSpace.single j 1) * u x : E)) i = hu.weakGrad x i
   simp [h_eta_x, h_fderiv_zero]
 
-theorem mean_value_inequality_W1p
+theorem abs_setAverage_sub_setAverage_le_of_memW1p
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}

@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DextDriverDrvHIDH
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DextDriverDrvW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DextDriverQUniCgDC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DextDriverQUniDT
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,7 +28,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-def DrvHfinE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def DrvHfinE {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (Cg ε C1 C2 : ℝ) (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -41,11 +42,11 @@ def DrvHfinE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGe
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -75,7 +76,7 @@ def DrvHfinE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGe
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -90,7 +91,7 @@ def DrvHfinE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGe
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon
 
-def DrvQSlabE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def DrvQSlabE {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (Cg ε C1 C2 : ℝ) (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -104,11 +105,11 @@ def DrvQSlabE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+          (Ho k).castRescale (hc k) (Tno k) (pTo k)
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
@@ -138,7 +139,7 @@ def DrvQSlabE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
           (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, R k ≤ ((q.rescale (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
           (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
           (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -163,10 +164,10 @@ def DrvQSlabE_V2D {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
 theorem hfinTel_of_E_DW_V2D
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h : DrvResE_DW F q records ε C1 C2 Ctime T₀ Qt) :
-    DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -181,22 +182,22 @@ theorem hfinTel_of_E_DW_V2D
   obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DW_of_hfinFail_V2D
+theorem not_E_DW_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    (hbad : ¬ DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
     ¬ DrvResE_DW F q records ε C1 C2 Ctime T₀ Qt :=
   fun h => hbad (hfinTel_of_E_DW_V2D h)
 
-theorem qslabTel_of_E_DW_V2D
+theorem qslabTel_of_E
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h : DrvResE_DW F q records ε C1 C2 Ctime T₀ Qt) :
-    DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    DrvQSlabE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -210,22 +211,22 @@ theorem qslabTel_of_E_DW_V2D
   obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
-theorem not_E_DW_of_qslabFail_V2D
+theorem not_E_DW_of_qslabFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    (hbad : ¬ DrvQSlabE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
     ¬ DrvResE_DW F q records ε C1 C2 Ctime T₀ Qt :=
-  fun h => hbad (qslabTel_of_E_DW_V2D h)
+  fun h => hbad (qslabTel_of_E h)
 
-theorem hfinTel_of_E_DT_V2D
+theorem hfinTel_of_E
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h : DrvResE_DT F q records ε C1 C2 Ctime T₀ Qt) :
-    DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -240,22 +241,22 @@ theorem hfinTel_of_E_DT_V2D
   obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DT_of_hfinFail_V2D
+theorem not_E_DT_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    (hbad : ¬ DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
     ¬ DrvResE_DT F q records ε C1 C2 Ctime T₀ Qt :=
-  fun h => hbad (hfinTel_of_E_DT_V2D h)
+  fun h => hbad (hfinTel_of_E h)
 
 theorem hfinTel_of_E2_DW_V2D
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_DW F q records ε C1 C2 Ctime T₀ Qt a₀) :
-    DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    (h : subsequentialDepthExtensionResidual F q records ε C1 C2 Ctime T₀ Qt a₀) :
+    DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -267,22 +268,22 @@ theorem hfinTel_of_E2_DW_V2D
   obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
-theorem not_E2_DW_of_hfinFail_V2D
+theorem not_E2_DW_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
-    ¬ DrvResE2_DW F q records ε C1 C2 Ctime T₀ Qt a₀ :=
+    (hbad : ¬ DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    ¬ subsequentialDepthExtensionResidual F q records ε C1 C2 Ctime T₀ Qt a₀ :=
   fun h => hbad (hfinTel_of_E2_DW_V2D h)
 
 theorem qslabTel_of_E2_DW_V2D
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_DW F q records ε C1 C2 Ctime T₀ Qt a₀) :
-    DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    (h : subsequentialDepthExtensionResidual F q records ε C1 C2 Ctime T₀ Qt a₀) :
+    DrvQSlabE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -293,22 +294,22 @@ theorem qslabTel_of_E2_DW_V2D
   obtain ⟨Q, hQ⟩ := hCst.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
-theorem not_E2_DW_of_qslabFail_V2D
+theorem not_E2_DW_of_qslabFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
-    ¬ DrvResE2_DW F q records ε C1 C2 Ctime T₀ Qt a₀ :=
+    (hbad : ¬ DrvQSlabE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    ¬ subsequentialDepthExtensionResidual F q records ε C1 C2 Ctime T₀ Qt a₀ :=
   fun h => hbad (qslabTel_of_E2_DW_V2D h)
 
 theorem hfinTel_of_E2_DT_V2D
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_DT F q records ε C1 C2 Ctime T₀ Qt a₀) :
-    DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
+    (h : DrvResE2 F q records ε C1 C2 Ctime T₀ Qt a₀) :
+    DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -319,22 +320,22 @@ theorem hfinTel_of_E2_DT_V2D
   obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
-theorem not_E2_DT_of_hfinFail_V2D
+theorem not_E2_DT_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
-    ¬ DrvResE2_DT F q records ε C1 C2 Ctime T₀ Qt a₀ :=
+    (hbad : ¬ DrvHfinE F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt) :
+    ¬ DrvResE2 F q records ε C1 C2 Ctime T₀ Qt a₀ :=
   fun h => hbad (hfinTel_of_E2_DT_V2D h)
 
-theorem hfinTel_of_E_Cg_DC_V2D
+theorem hfinTel_of_E_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h : DrvResE_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -349,22 +350,22 @@ theorem hfinTel_of_E_Cg_DC_V2D
   obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_Cg_DC_of_hfinFail_V2D
+theorem not_E_Cg_DC_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
-  fun h => hbad (hfinTel_of_E_Cg_DC_V2D h)
+    (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+  fun h => hbad (hfinTel_of_E_Cg h)
 
-theorem qslabTel_of_E_Cg_DC_V2D
+theorem qslabTel_of_E_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h : DrvResE_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -378,22 +379,22 @@ theorem qslabTel_of_E_Cg_DC_V2D
   obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
-theorem not_E_Cg_DC_of_qslabFail_V2D
+theorem not_E_Cg_DC_of_qslabFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
-  fun h => hbad (qslabTel_of_E_Cg_DC_V2D h)
+    (hbad : ¬ DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+  fun h => hbad (qslabTel_of_E_Cg h)
 
-theorem hfinTel_of_E_DT_Cg_DC_V2D
+theorem hfinTel_of_E_DT_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h : DrvResE_DT_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -408,22 +409,22 @@ theorem hfinTel_of_E_DT_Cg_DC_V2D
   obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DT_Cg_DC_of_hfinFail_V2D
+theorem not_E_DT_Cg_DC_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE_DT_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
-  fun h => hbad (hfinTel_of_E_DT_Cg_DC_V2D h)
+    (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+  fun h => hbad (hfinTel_of_E_DT_Cg h)
 
-theorem hfinTel_of_E2_Cg_DC_V2D
+theorem hfinTel_of_E2_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -435,22 +436,22 @@ theorem hfinTel_of_E2_Cg_DC_V2D
   obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
-theorem not_E2_Cg_DC_of_hfinFail_V2D
+theorem not_E2_Cg_DC_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
-  fun h => hbad (hfinTel_of_E2_Cg_DC_V2D h)
+    (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+  fun h => hbad (hfinTel_of_E2_Cg h)
 
-theorem qslabTel_of_E2_Cg_DC_V2D
+theorem qslabTel_of_E2_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -461,22 +462,22 @@ theorem qslabTel_of_E2_Cg_DC_V2D
   obtain ⟨Q, hQ⟩ := hCst.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
-theorem not_E2_Cg_DC_of_qslabFail_V2D
+theorem not_E2_Cg_DC_of_qslabFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
-  fun h => hbad (qslabTel_of_E2_Cg_DC_V2D h)
+    (hbad : ¬ DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+  fun h => hbad (qslabTel_of_E2_Cg h)
 
-theorem hfinTel_of_E2_DT_Cg_DC_V2D
+theorem hfinTel_of_E2_DT_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_DT_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (h : DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
   obtain ⟨qK, T₀K, recK, hbase⟩ :=
@@ -487,22 +488,22 @@ theorem hfinTel_of_E2_DT_Cg_DC_V2D
   obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
-theorem not_E2_DT_Cg_DC_of_hfinFail_V2D
+theorem not_E2_DT_Cg_DC_of_hfinFail
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords_C11S F q}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hbad : ¬ DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_DT_Cg_DC F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
-  fun h => hbad (hfinTel_of_E2_DT_Cg_DC_V2D h)
+    (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    ¬ DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+  fun h => hbad (hfinTel_of_E2_DT_Cg h)
 
-theorem eventSlabsDerivative_mono_V2D {H : RetainedCoreHistory.{u}} {Ctime : ℝ≥0} {Q Q' : ℝ}
+theorem eventSlabsDerivative_mono {H : RetainedCoreHistory.{u}} {Ctime : ℝ≥0} {Q Q' : ℝ}
     {k : Fin (H.eventCount + 1)} (h : H.EventSlabsDerivative Ctime Q k) (hQ : Q ≤ Q') :
     H.EventSlabsDerivative Ctime Q' k := by
   intro j hj y t ht hR
   exact h j hj y t ht (lt_of_le_of_lt hQ hR)
 
-theorem qslab_refuted_V2D (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0) (s R : ℕ → ℝ)
+theorem qslab_refuted (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0) (s R : ℕ → ℝ)
     (hR : ∀ n, 0 < R n) (j : ∀ n, Fin (K n).eventCount)
     (hj : ∀ n, s n < (K n).time (j n).succ) (S : ℕ → ℝ)
     (hS : ∀ n (p : CutoffParameters) (rec : GeometricCutoffRecord (K n).toHistory (j n) p),
@@ -530,15 +531,15 @@ theorem qslab_refuted_V2D (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0
   have hQ : Q n ≤ S n / ((n : ℝ) + 1) := by
     rw [le_div_iff₀ hn0]
     simpa only [mul_comm] using hmx.trans (h1.trans hb)
-  exact hn2 (eventSlabsDerivative_mono_V2D (hsl n) hQ)
+  exact hn2 (eventSlabsDerivative_mono (hsl n) hQ)
 
-theorem hfin_of_hevF_V2D (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon)
+theorem hfin_of_hevF (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon)
     (hevF : ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
       (σ k : ℝ) < (Kh k).horizon) :
     ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon :=
   fun k => (hevF k).1.trans (hevF k).2
 
-theorem T₀K_eventually_V2D (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c k)
+theorem T₀K_eventually (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (h8 : ∀ k, T₀ k ≤ c k * aSeed k)
     (h16 : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, aSeed k ≤ s k - T / R k) :
     ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, T₀ k / c k ≤ s k - T / R k := fun T hT =>
@@ -546,7 +547,7 @@ theorem T₀K_eventually_V2D (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c
     (h8 k).trans (by
       simpa only [mul_comm] using mul_le_mul_of_nonneg_left hk (hc k).le)
 
-theorem guard_excludes_center_V2D {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
+theorem guard_excludes_center {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
   exact not_le.mpr (by simpa only [one_mul] using mul_lt_mul_of_pos_right hCg hR)
 
 theorem small_div_V2D (T : ℝ) (hT : 0 < T) :
@@ -558,7 +559,7 @@ theorem small_div_V2D (T : ℝ) (hT : 0 < T) :
   have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   nlinarith [sq_nonneg ((k : ℝ))]
 
-theorem scalarPremises_V2D :
+theorem scalarPremises :
     ∃ (Tn aSeed s R L : ℕ → ℝ),
       (∀ k, aSeed k = Tn k - 1 ^ 2) ∧ (∀ k, 1 ≤ aSeed k) ∧ (∀ k, aSeed k ≤ s k) ∧
       (∀ k, s k ≤ Tn k) ∧ (∀ k : ℕ, (k : ℝ) + 1 ≤ Tn k) ∧ (∀ k, 2 * (1 : ℝ) ^ 2 < Tn k) ∧
@@ -597,7 +598,7 @@ theorem scalarPremises_V2D :
       nlinarith
     linarith
 
-theorem conj1_concl_fail_V2D (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
+theorem conj1_concl_fail (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
     (hfreq : ∃ᶠ k in atTop, S k ≤ M * R k) :
     ¬ ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by
   intro h
@@ -607,7 +608,7 @@ theorem conj1_concl_fail_V2D (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
   have hm2 := le_max_right (3 / ((1 : ℝ) / 100) ^ 2) (M * R k)
   linarith
 
-theorem recent_no_ceiling_gap_V2D :
+theorem recent_no_ceiling_gap :
     ∃ (R S ρ2 : ℕ → ℝ), (∀ k, 0 < ρ2 k) ∧
       (∀ N : ℝ, ∀ᶠ k in atTop, N * ρ2 k ≤ S k) ∧ (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) ∧
       ¬ ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by
@@ -616,10 +617,10 @@ theorem recent_no_ceiling_gap_V2D :
   · refine Filter.eventually_atTop.2 ⟨⌈N⌉₊, fun k hk => ?_⟩
     have := (Nat.ceil_le).1 hk
     linarith
-  · exact conj1_concl_fail_V2D _ _ 1 zero_le_one
+  · exact conj1_concl_fail _ _ 1 zero_le_one
       (Filter.Eventually.frequently (Filter.Eventually.of_forall fun k => by simp))
 
-theorem conj1_of_recent_ceiling_V2D (R S ρ2 : ℕ → ℝ) (K₀ : ℝ) (hK₀ : 0 ≤ K₀)
+theorem conj1_of_recent_ceiling (R S ρ2 : ℕ → ℝ) (K₀ : ℝ) (hK₀ : 0 ≤ K₀)
     (hρ1 : ∀ k, 1 ≤ ρ2 k) (hceil : ∀ k, R k ≤ K₀ * ρ2 k)
     (hrec : ∀ N : ℝ, ∀ᶠ k in atTop, N * ρ2 k ≤ S k) :
     ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by

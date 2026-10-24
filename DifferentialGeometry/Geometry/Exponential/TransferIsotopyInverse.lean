@@ -17,11 +17,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def tanLen_S15 (g : SmoothRiemannianMetric I M) (u : TangentBundle I M) : ℝ :=
+def tanLen (g : SmoothRiemannianMetric I M) (u : TangentBundle I M) : ℝ :=
   Real.sqrt (g.inner u.proj u.snd u.snd)
 
-theorem continuous_tanLen_S15 (g : SmoothRiemannianMetric I M) :
-    Continuous (tanLen_S15 g) := by
+theorem continuous_tanLen (g : SmoothRiemannianMetric I M) :
+    Continuous (tanLen g) := by
   have h := Continuous.clm_bundle_apply₂ (𝕜 := ℝ) (E₃ := fun _ : M => ℝ) (F₁ := E) (F₂ := E)
     (F₃ := ℝ) (g.contMDiff.continuous.comp (FiberBundle.continuous_proj E (TangentSpace I)))
     (continuous_id : Continuous (fun u : TangentBundle I M => u))
@@ -29,21 +29,21 @@ theorem continuous_tanLen_S15 (g : SmoothRiemannianMetric I M) :
   have h2 := (continuous_snd.comp (Bundle.Trivial.homeomorphProd M ℝ).continuous).comp h
   exact Real.continuous_sqrt.comp h2
 
-theorem tanLen_smul_S15 (g : SmoothRiemannianMetric I M) (y : M) (c : ℝ) (v : TangentSpace I y) :
-    tanLen_S15 g (⟨y, c • v⟩ : TangentBundle I M) = |c| * tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) := by
-  unfold tanLen_S15
+theorem tanLen_smul (g : SmoothRiemannianMetric I M) (y : M) (c : ℝ) (v : TangentSpace I y) :
+    tanLen g (⟨y, c • v⟩ : TangentBundle I M) = |c| * tanLen g (⟨y, v⟩ : TangentBundle I M) := by
+  unfold tanLen
   simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
   rw [show c * (c * g.inner y v v) = c ^ 2 * g.inner y v v by ring, Real.sqrt_mul (sq_nonneg c),
     Real.sqrt_sq_eq_abs]
 
-theorem tanLen_pos_S15 (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpace I y)
-    (hv : v ≠ 0) : 0 < tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) :=
+theorem tanLen_pos (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpace I y)
+    (hv : v ≠ 0) : 0 < tanLen g (⟨y, v⟩ : TangentBundle I M) :=
   Real.sqrt_pos.mpr (g.pos y v hv)
 
-theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiemannianMetric I M)
+theorem exists_short_vectors_subset [LocallyCompactSpace M] (g : SmoothRiemannianMetric I M)
     {S : Set (TangentBundle I M)} (hS : IsOpen S) {p₀ : M}
     (h0 : (⟨p₀, (0 : TangentSpace I p₀)⟩ : TangentBundle I M) ∈ S) :
-    ∃ W ∈ 𝓝 p₀, ∃ r : ℝ, 0 < r ∧ ∀ u : TangentBundle I M, u.proj ∈ W → tanLen_S15 g u < r → u ∈ S := by
+    ∃ W ∈ 𝓝 p₀, ∃ r : ℝ, 0 < r ∧ ∀ u : TangentBundle I M, u.proj ∈ W → tanLen g u < r → u ∈ S := by
   set e := trivializationAt E (TangentSpace I) p₀ with he
   have hb0 : p₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' p₀
   set f : M × E → TangentBundle I M := fun z => ⟨z.1, e.symm z.1 z.2⟩ with hf
@@ -64,23 +64,23 @@ theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiema
     (hsub (show (y, (0 : E)) ∈ W1 ×ˢ V1 from ⟨hKW hy, hball (Metric.mem_ball_self hs)⟩)).1.1
   have hcomp : IsCompact (K ×ˢ Metric.sphere (0 : E) (s / 2)) :=
     hKc.prod (isCompact_sphere _ _)
-  have hcont : ContinuousOn (fun z : M × E => tanLen_S15 g (f z)) (K ×ˢ Metric.sphere (0 : E) (s / 2)) :=
-    (continuous_tanLen_S15 g).comp_continuousOn
+  have hcont : ContinuousOn (fun z : M × E => tanLen g (f z)) (K ×ˢ Metric.sphere (0 : E) (s / 2)) :=
+    (continuous_tanLen g).comp_continuousOn
       (hfc.mono (fun z hz => ⟨hKb _ hz.1, trivial⟩))
-  have hpos : ∀ z ∈ K ×ˢ Metric.sphere (0 : E) (s / 2), 0 < tanLen_S15 g (f z) := by
+  have hpos : ∀ z ∈ K ×ˢ Metric.sphere (0 : E) (s / 2), 0 < tanLen g (f z) := by
     rintro ⟨y, w⟩ ⟨hy, hw⟩
     have hw0 : w ≠ 0 := by
       rintro rfl
       simp at hw
       linarith
     rw [hfy y (hKb y hy)]
-    apply tanLen_pos_S15
+    apply tanLen_pos
     intro h0'
     apply hw0
     have := congrArg (e.continuousLinearMapAt ℝ y) h0'
     rwa [Bundle.Trivialization.continuousLinearMapAt_symmL e (hKb y hy), map_zero] at this
   obtain ⟨m, hm, hmle⟩ : ∃ m : ℝ, 0 < m ∧
-      ∀ z ∈ K ×ˢ Metric.sphere (0 : E) (s / 2), m ≤ tanLen_S15 g (f z) := by
+      ∀ z ∈ K ×ˢ Metric.sphere (0 : E) (s / 2), m ≤ tanLen g (f z) := by
     by_cases hne : (K ×ˢ Metric.sphere (0 : E) (s / 2)).Nonempty
     · obtain ⟨z0, hz0, hmin⟩ := hcomp.exists_isMinOn hne hcont
       exact ⟨_, hpos z0 hz0, fun z hz => hmin hz⟩
@@ -103,12 +103,12 @@ theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiema
     rw [hfy y hy, map_smul] at h1
     have h2 : (e.symmL ℝ y) w = v := hv
     rw [h2] at h1
-    have h3 := tanLen_smul_S15 g y c v
+    have h3 := tanLen_smul g y c v
     rw [abs_of_pos hcpos] at h3
-    have h4 : tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) ≥ 0 := Real.sqrt_nonneg _
-    have : tanLen_S15 g (⟨y, c • v⟩ : TangentBundle I M) ≤ tanLen_S15 g ⟨y, v⟩ := by
+    have h4 : tanLen g (⟨y, v⟩ : TangentBundle I M) ≥ 0 := Real.sqrt_nonneg _
+    have : tanLen g (⟨y, c • v⟩ : TangentBundle I M) ≤ tanLen g ⟨y, v⟩ := by
       rw [h3]; nlinarith
-    have hlen' : tanLen_S15 g (⟨y, v⟩ : TangentBundle I M) < m := hlen
+    have hlen' : tanLen g (⟨y, v⟩ : TangentBundle I M) < m := hlen
     linarith
   · push_neg at hbig
     apply hnot
@@ -117,7 +117,7 @@ theorem exists_short_vectors_subset_S15 [LocallyCompactSpace M] (g : SmoothRiema
     rw [mem_preimage, hfy y hy, hv] at this
     exact this
 
-theorem exists_pos_le_finset_S15 {α : Type*} (t : Finset α) (r : α → ℝ) (hr : ∀ x, 0 < r x) :
+theorem exists_pos_le_finset {α : Type*} (t : Finset α) (r : α → ℝ) (hr : ∀ x, 0 < r x) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ x ∈ t, ρ ≤ r x := by
   classical
   induction t using Finset.induction_on with
@@ -136,23 +136,23 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 
-theorem exists_transfer_section_S15 (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+theorem exists_transfer_section (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {K : Set M} (hK : IsCompact K) :
     ∃ O : Set M, IsOpen O ∧ K ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧
       ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
         (∀ p ∈ O, Manifold.riemannianEDist I p (Φ p) < ENNReal.ofReal ρ) →
         ∃ v : M → TangentBundle I M, ContMDiffOn I I.tangent ∞ v O ∧
           ∀ p ∈ O, (v p).proj = p ∧ expMapIntrinsic g hEnorm p (v p).snd = Φ p ∧
-            tanLen_S15 g (v p) = (Manifold.riemannianEDist I p (Φ p)).toReal := by
+            tanLen g (v p) = (Manifold.riemannianEDist I p (Φ p)).toReal := by
   classical
   let B : ∀ p : M, DiagonalInverseBranch g hEnorm p := fun p => standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
-      ∀ u : TangentBundle I M, u.proj ∈ W → tanLen_S15 g u < r → u ∈ (B p).hom.source :=
-    fun p => exists_short_vectors_subset_S15 g (B p).hom.open_source (B p).zero_mem
+      ∀ u : TangentBundle I M, u.proj ∈ W → tanLen g u < r → u ∈ (B p).hom.source :=
+    fun p => exists_short_vectors_subset g (B p).hom.open_source (B p).zero_mem
   choose W hW r hr hrW using htube
   obtain ⟨t, -, hcov⟩ := hK.elim_nhds_subcover (fun p => interior (W p))
     (fun p _ => interior_mem_nhds.mpr (hW p))
-  obtain ⟨ρ, hρ, hρle⟩ := exists_pos_le_finset_S15 t r hr
+  obtain ⟨ρ, hρ, hρle⟩ := exists_pos_le_finset t r hr
   refine ⟨⋃ x ∈ t, interior (W x), ?_, hcov, ρ, hρ, ?_⟩
   · exact isOpen_biUnion fun x _ => isOpen_interior
   intro Φ hΦ hd

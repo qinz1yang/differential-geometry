@@ -8,16 +8,16 @@ noncomputable section
 open Set Function Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem iccEnd_true_val_BGR : ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) = 1 := by simp [iccEnd]
+theorem iccEnd_true_val : ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) = 1 := by simp [iccEnd]
 
-theorem iccEnd_false_val_BGR : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := by simp [iccEnd]
+theorem iccEnd_false_val : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := by simp [iccEnd]
 
 section Generic
 
@@ -25,7 +25,7 @@ variable {W : CompactCarrier.{0}} {X : Set W.Carrier} [ChartedSpace (EuclideanHa
   [IsManifold (𝓡∂ 3) ∞ X]
 
 omit [IsManifold (𝓡∂ 3) ∞ X] in
-theorem mfderiv_val_bijective_of_product_BGR
+theorem mfderiv_val_bijective_of_product
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hemb : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞
       (fun p => (D p : W.Carrier))) (q : X) :
@@ -40,9 +40,9 @@ theorem mfderiv_val_bijective_of_product_BGR
         (fun p => (D p : W.Carrier)) ∘ D.symm := by
       funext y
       simp
-    have h2 := mfderiv_comp_injective_ZSP35 (f := D.symm)
+    have h2 := mfderiv_comp_injective (f := D.symm)
       (g := fun p => (D p : W.Carrier)) hDs
-      (by simpa using hE) (diffeomorph_mfderiv_injective_ZSP35 D.symm q)
+      (by simpa using hE) (diffeomorph_mfderiv_injective D.symm q)
       (by simpa using hemb.isImmersion.mfderiv_injective (by simp) (D.symm q))
     rw [← hfun] at h2
     exact h2
@@ -51,7 +51,7 @@ theorem mfderiv_val_bijective_of_product_BGR
     (f := (mfderiv (𝓡∂ 3) W.model (fun y : X => (y : W.Carrier)) q).toLinearMap)).mp hinj
   exact this
 
-def pieceOfProduct_BGR (hX : IsCompact X)
+def pieceOfProduct (hX : IsCompact X)
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hval : ContMDiff (𝓡∂ 3) W.model ∞ (fun y : X => (y : W.Carrier)))
     (hemb : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞
@@ -61,11 +61,11 @@ def pieceOfProduct_BGR (hX : IsCompact X)
   { Piece := X
     map := Subtype.val
     smooth := hval
-    mfderiv_bijective := mfderiv_val_bijective_of_product_BGR D hemb
+    mfderiv_bijective := mfderiv_val_bijective_of_product D hemb
     injective := Subtype.val_injective }
 
 omit [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] in
-theorem connectedComponentIn_eq_of_closed_pair_BGR {Y : Type*} [TopologicalSpace Y]
+theorem connectedComponentIn_eq_of_closed_pair {Y : Type*} [TopologicalSpace Y]
     {A U V : Set Y} (hA : A = U ∪ V) (hUc : IsClosed U) (hVc : IsClosed V) (hd : Disjoint U V)
     (hU : IsConnected U) {x : Y} (hx : x ∈ U) : connectedComponentIn A x = U := by
   refine Subset.antisymm ?_
@@ -81,7 +81,7 @@ theorem connectedComponentIn_eq_of_closed_pair_BGR {Y : Type*} [TopologicalSpace
   · exact absurd (h (mem_connectedComponentIn hxA)) (Set.disjoint_left.mp hd hx)
 
 omit [IsManifold (𝓡∂ 3) ∞ X] in
-theorem range_end_of_product_BGR
+theorem range_end_of_product
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     {E : Set W.Carrier} (e : Icc (0 : ℝ) 1) (hEX : E ⊆ X)
     (hDE : ∀ p, (D p : W.Carrier) ∈ E ↔ (p.2 : ℝ) = (e : ℝ)) :
@@ -99,7 +99,7 @@ theorem range_end_of_product_BGR
     have hpe : p = (p.1, e) := Prod.ext rfl hp2
     rw [← hpx, hpe]
 
-theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
+theorem exists_modelFaces_of_product (hX : IsCompact X)
     (D : Diffeomorph (torusModel.prod (𝓡∂ 1)) (𝓡∂ 3) (Torus × Icc (0 : ℝ) 1) X ∞)
     (hval : ContMDiff (𝓡∂ 3) W.model ∞ (fun y : X => (y : W.Carrier)))
     (hemb : IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)))
@@ -108,11 +108,11 @@ theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
       ((y : W.Carrier) ∈ Comp ∨ (y : W.Carrier) ∈ Front))
     (h0 : ∀ p, (D p : W.Carrier) ∈ Comp ↔ (p.2 : ℝ) = 0)
     (h1 : ∀ p, (D p : W.Carrier) ∈ Front ↔ (p.2 : ℝ) = 1) :
-    ∃ F0 F1 : ModelBoundaryFace (pieceOfProduct_BGR hX D hval hemb),
+    ∃ F0 F1 : ModelBoundaryFace (pieceOfProduct hX D hval hemb),
       F1.1 = range (fun t : Torus => D (t, iccEnd true)) ∧
       F0.1 = range (fun t : Torus => D (t, iccEnd false)) ∧
-      ∀ F : ModelBoundaryFace (pieceOfProduct_BGR hX D hval hemb), F = F1 ∨ F = F0 := by
-  change ∃ F0 F1 : ActualComponent ((𝓡∂ 3).boundary X), F1.1 = _ ∧ F0.1 = _ ∧ ∀ F, F = F1 ∨ F = F0
+      ∀ F : ModelBoundaryFace (pieceOfProduct hX D hval hemb), F = F1 ∨ F = F0 := by
+  change ∃ F0 F1 : Component ((𝓡∂ 3).boundary X), F1.1 = _ ∧ F0.1 = _ ∧ ∀ F, F = F1 ∨ F = F0
   let B0 : Set X := range (fun t : Torus => D (t, iccEnd false))
   let B1 : Set X := range (fun t : Torus => D (t, iccEnd true))
   have hc0 : Continuous (fun t : Torus => D (t, iccEnd false)) :=
@@ -127,7 +127,7 @@ theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
     rw [Set.disjoint_left]
     rintro _ ⟨t, rfl⟩ ⟨t', ht'⟩
     have h2 := congrArg (fun p : Torus × Icc (0 : ℝ) 1 => (p.2 : ℝ)) (D.injective ht')
-    simp only [iccEnd_true_val_BGR, iccEnd_false_val_BGR] at h2
+    simp only [iccEnd_true_val, iccEnd_false_val] at h2
     norm_num at h2
   have hbound : (𝓡∂ 3).boundary X = B1 ∪ B0 := by
     ext y
@@ -138,15 +138,15 @@ theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
     · rintro (h | h)
       · refine Or.inr ⟨p.1, ?_⟩
         have hp : p = (p.1, iccEnd false) :=
-          Prod.ext rfl (Subtype.ext (by rw [h, iccEnd_false_val_BGR]))
+          Prod.ext rfl (Subtype.ext (by rw [h, iccEnd_false_val]))
         exact congrArg D hp.symm
       · refine Or.inl ⟨p.1, ?_⟩
         have hp : p = (p.1, iccEnd true) :=
-          Prod.ext rfl (Subtype.ext (by rw [h, iccEnd_true_val_BGR]))
+          Prod.ext rfl (Subtype.ext (by rw [h, iccEnd_true_val]))
         exact congrArg D hp.symm
     · rintro (⟨t, ht⟩ | ⟨t, ht⟩)
-      · exact Or.inr (by rw [← D.injective ht]; exact iccEnd_true_val_BGR)
-      · exact Or.inl (by rw [← D.injective ht]; exact iccEnd_false_val_BGR)
+      · exact Or.inr (by rw [← D.injective ht]; exact iccEnd_true_val)
+      · exact Or.inl (by rw [← D.injective ht]; exact iccEnd_false_val)
   obtain ⟨t₀⟩ := (inferInstance : Nonempty Torus)
   have hx0 : D (t₀, iccEnd false) ∈ (𝓡∂ 3).boundary X := by
     rw [hbound]
@@ -155,11 +155,11 @@ theorem exists_modelFaces_of_product_BGR (hX : IsCompact X)
     rw [hbound]
     exact Or.inl ⟨t₀, rfl⟩
   have hcomp1 : ∀ x ∈ B1, connectedComponentIn ((𝓡∂ 3).boundary X) x = B1 := fun x hx =>
-    connectedComponentIn_eq_of_closed_pair_BGR hbound hB1c hB0c hdisj hB1 hx
+    connectedComponentIn_eq_of_closed_pair hbound hB1c hB0c hdisj hB1 hx
   have hcomp0 : ∀ x ∈ B0, connectedComponentIn ((𝓡∂ 3).boundary X) x = B0 := fun x hx =>
-    connectedComponentIn_eq_of_closed_pair_BGR (hbound.trans (Set.union_comm _ _)) hB0c hB1c
+    connectedComponentIn_eq_of_closed_pair (hbound.trans (Set.union_comm _ _)) hB0c hB1c
       hdisj.symm hB0 hx
-  refine ⟨ActualComponent.of hx0, ActualComponent.of hx1, hcomp1 _ ⟨t₀, rfl⟩,
+  refine ⟨Component.of hx0, Component.of hx1, hcomp1 _ ⟨t₀, rfl⟩,
     hcomp0 _ ⟨t₀, rfl⟩, ?_⟩
   intro F
   obtain ⟨C, x, hx, rfl⟩ := F

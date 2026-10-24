@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceContra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem terminal_edist_approx_C11D {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_edist_approx {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric) (x y : G.terminalRegularOpen)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (G.flow.base.metric t) (x : P.Carrier) (y : P.Carrier) ≤
@@ -36,7 +37,7 @@ theorem terminal_edist_approx_C11D {P : OrientedThreeStage.{u}} {a s : ℝ}
     rw [heq] at ht
     exact ht.le
 
-theorem surgery_no_shortcut_C11D (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem surgery_no_shortcut (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
@@ -61,13 +62,13 @@ theorem surgery_no_shortcut_C11D (H : ObservedHistory.{u}) (e : Fin H.eventCount
   have hout : H.stageMetric e.succ (H.time e.succ) = (H.event e).outputMetric := by
     rw [H.stageMetric_initial, H.event_output]
   rw [hout]
-  filter_upwards [terminal_edist_approx_C11D (H.event e).terminal ((H.event e).oldTerminal u)
+  filter_upwards [terminal_edist_approx (H.event e).terminal ((H.event e).oldTerminal u)
     ((H.event e).oldTerminal w) hδ] with t ht
   rw [stageMetric_castSucc_apply]
   rw [(H.event e).oldTerminal_eq u, (H.event e).oldTerminal_eq w] at ht
   exact ht.trans (add_le_add hD4 le_rfl)
 
-theorem event_crossing_bound_C11D (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+theorem event_crossing_bound (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
@@ -90,22 +91,22 @@ theorem event_crossing_bound_C11D (H : ObservedHistory.{u}) (e : Fin H.eventCoun
     riemannianEDistOf (H.stageMetric e.castSucc t) pm qm ≤
       riemannianEDistOf (H.stageMetric e.succ (H.time e.succ)) pp qp +
         ENNReal.ofReal ((8 / ℓ) * (H.time e.succ - t)) := by
-  refine le_add_of_smooth_of_terminal_approx_C11D
+  refine le_add_of_smooth_of_terminal_approx
     (f := fun t' => riemannianEDistOf (H.stageMetric e.castSucc t') pm qm)
     (div_nonneg (by norm_num) hℓ.le) ?_ ?_
   · intro t' ht'
-    refine H.smooth_distance_distortion_C11D e.castSucc hℓ ht'.1 ht1 ?_
+    refine H.smooth_distance_distortion e.castSucc hℓ ht'.1 ht1 ?_
       (ht'.2.le.trans (H.time_le_horizon_at e.succ)) pm qm
       (fun τ hτ => hRic τ ⟨hτ.1, hτ.2.trans ht'.2⟩)
     intro e' he'
     obtain rfl : e = e' := Fin.castSucc_injective _ he'
     exact ht'.2
   · intro δ hδ
-    obtain ⟨t', hf, ht'⟩ := ((H.surgery_no_shortcut_C11D e S hOld hcanonical hε hD hp hq
+    obtain ⟨t', hf, ht'⟩ := ((H.surgery_no_shortcut e S hOld hcanonical hε hD hp hq
       hpprot hqprot hδ).and (Ioo_mem_nhdsLT ht2)).exists
     exact ⟨t', ⟨ht'.1.le, ht'.2⟩, hf⟩
 
-theorem hevent_of_records_C11D (H : ObservedHistory.{u})
+theorem hevent_of_records (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -164,13 +165,13 @@ theorem hevent_of_records_C11D (H : ObservedHistory.{u})
   have hvτ : (v : ℝ) < H.time e.succ := lt_of_le_of_lt hvt ht2
   have he : T₀ ≤ H.time e.succ := hT₀.trans (hθv.trans hvτ.le)
   have hpr := hprot x hx v hav hvs hθv tr e h1 h2 h3 h4 hvτ he
-  exact H.event_crossing_bound_C11D e (records e he).static (hOld e he) (hcan e he) hacc hDm
+  exact H.event_crossing_bound e (records e he).static (hOld e he) (hcan e he) hacc hDm
     (seedTrace.crossing e _ _) (tr.crossing e h3 h4) (fun b => (hpr b).1) (fun b => (hpr b).2)
     hℓ ht1 ht2 (fun t' ht' z ξ hz =>
       hRic x hx v hav hvs hθv tr e h1 h2 h3 h4 t' (lt_of_le_of_lt hvt ht'.1)
         (lt_of_le_of_lt ht1 ht'.1) ht'.2 z ξ hz)
 
-theorem terminal_edist_le_mul_of_hasUniformDistanceScalar_C11D {P Q : OrientedThreeStage.{u}}
+theorem terminal_edist_le_mul_of_hasUniformDistanceScalar {P Q : OrientedThreeStage.{u}}
     {a s : ℝ} (E : MetricCutCapEvent P Q a s) {C : ℝ≥0} (hE : E.HasUniformDistanceScalar C)
     (z w : E.old) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal z) (E.oldTerminal w) ≤

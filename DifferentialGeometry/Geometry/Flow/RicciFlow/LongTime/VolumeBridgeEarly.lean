@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +9,7 @@ open scoped ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem vol_le_of_normalized_S10 {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hat : a ≤ t)
+theorem vol_le_of_normalized {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hat : a ≤ t)
     (htT : t ≤ T) (hV₀ : 0 ≤ V₀) (hV₁ : 0 ≤ V₁)
     (h : V₁ / (t + c) ^ (3 / 2 : ℝ) ≤ V₀ / (a + c) ^ (3 / 2 : ℝ)) :
     V₁ ≤ V₀ * ((T + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)) := by
@@ -26,21 +27,21 @@ theorem vol_le_of_normalized_S10 {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 
   have hV2 : V₀ * (t + c) ^ (3 / 2 : ℝ) ≤ V₀ * (T + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h2 hV₀
   linarith
 
-theorem flowVolume_le_of_anti_S10 {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+theorem flowVolume_le_of_anti {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) {c a t T : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (hat : a ≤ t) (htT : t ≤ T)
-    (hanti : AntitoneOn (fun t => flowVolume_S10 S t * (t + c) ^ (-(3 / 2 : ℝ))) D.carrier)
+    (hanti : AntitoneOn (fun t => flowVolume S t * (t + c) ^ (-(3 / 2 : ℝ))) D.carrier)
     (haD : a ∈ D.carrier) (htD : t ∈ D.carrier) :
-    flowVolume_S10 S t ≤ flowVolume_S10 S a * ((T + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)) := by
+    flowVolume S t ≤ flowVolume S a * ((T + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)) := by
   have h := hanti haD htD hat
   have hp1 : 0 < t + c := by linarith
   have hp2 : 0 < a + c := by linarith
   simp only [Real.rpow_neg hp1.le, Real.rpow_neg hp2.le] at h
-  have hd : flowVolume_S10 S t / (t + c) ^ (3 / 2 : ℝ) ≤ flowVolume_S10 S a / (a + c) ^ (3 / 2 : ℝ) := by
+  have hd : flowVolume S t / (t + c) ^ (3 / 2 : ℝ) ≤ flowVolume S a / (a + c) ^ (3 / 2 : ℝ) := by
     simpa [div_eq_mul_inv] using h
-  exact vol_le_of_normalized_S10 hc ha hat htT ENNReal.toReal_nonneg ENNReal.toReal_nonneg hd
+  exact vol_le_of_normalized hc ha hat htT ENNReal.toReal_nonneg ENNReal.toReal_nonneg hd
 
-theorem history_slice_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
+theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
       -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
@@ -70,13 +71,13 @@ theorem history_slice_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
   · intro hj hnext
     rw [ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) t]
     have ha := H.time_nonneg (Fin.last H.eventCount)
-    have hanti := flowVolume_normalized_antitone_S10 (H.finalSlab hlt).flow (H.finalSlab hlt).equation
+    have hanti := flowVolume_normalized_antitone (H.finalSlab hlt).flow (H.finalSlab hlt).equation
       (c := c) (convex_Icc _ _) (by
         change interior (Icc _ _) ⊆ Ioo _ _
         rw [interior_Icc])
       (fun s hs => by have := hs.1; linarith)
-      (fun s hs x => by rw [solution_scalar_eq_S10]; exact hRfin s hs x)
-    have h := flowVolume_le_of_anti_S10 (H.finalSlab hlt).flow hc ha hj hth hanti
+      (fun s hs x => by rw [solution_scalar_eq]; exact hRfin s hs x)
+    have h := flowVolume_le_of_anti (H.finalSlab hlt).flow hc ha hj hth hanti
       (show H.time (Fin.last H.eventCount) ∈ Icc _ _ from ⟨le_rfl, hlt.le⟩)
       (show t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon from ⟨hj, hth⟩)
     have hi := H.final_initial hlt
@@ -86,15 +87,15 @@ theorem history_slice_bound_S10 (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     exact h.trans (mul_le_mul_of_nonneg_right (hsum _) hK)
   · intro i hj hnext
     have hti := hnext i rfl
-    rw [stageMetric_castSucc_S10]
+    rw [stageMetric_castSucc]
     have ha := H.time_nonneg i.castSucc
-    have hanti := flowVolume_normalized_antitone_S10 (H.event i).incoming.flow (H.event i).incoming.equation
+    have hanti := flowVolume_normalized_antitone (H.event i).incoming.flow (H.event i).incoming.equation
       (c := c) (convex_Ico _ _) (by
         change interior (Ico _ _) ⊆ Ioo _ _
         rw [interior_Ico])
       (fun s hs => by have := hs.1; linarith)
-      (fun s hs x => by rw [solution_scalar_eq_S10]; exact hRev i s hs x)
-    have h := flowVolume_le_of_anti_S10 (H.event i).incoming.flow hc ha hj hth hanti
+      (fun s hs x => by rw [solution_scalar_eq]; exact hRev i s hs x)
+    have h := flowVolume_le_of_anti (H.event i).incoming.flow hc ha hj hth hanti
       (show H.time i.castSucc ∈ Ico _ _ from ⟨le_rfl, (H.event i).incoming.lt⟩)
       (show t ∈ Ico (H.time i.castSucc) (H.time i.succ) from ⟨hj, hti⟩)
     have hi := H.event_initial i

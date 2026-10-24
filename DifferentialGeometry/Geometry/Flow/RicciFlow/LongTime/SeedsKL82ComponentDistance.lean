@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem dist_le_of_ricci_inv_time_component_CX11
+theorem dist_le_of_ricci_inv_time_component
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
@@ -74,7 +74,7 @@ theorem dist_le_of_ricci_inv_time_component_CX11
     convert hh using 1
     rw [mfderiv_subtype_val_apply]
     rfl
-  have hh := dist_le_of_ricci_inv_time_O11 S' hS' (by simp [ThreeSpace]) hC hav0 hv01 hreg
+  have hh := dist_le_of_ricci_inv_time S' hS' (by simp [ThreeSpace]) hC hav0 hv01 hreg
     (fun v hv => hcomp v ⟨hv.1.le, hv.2⟩) xU yU hcR hRic'
   simpa only [hd] using hh
 

@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
+import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 import DifferentialGeometry.Topology.LoopSpace.RadialExtension
 
 noncomputable section

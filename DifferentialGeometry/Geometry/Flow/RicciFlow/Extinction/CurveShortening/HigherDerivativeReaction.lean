@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Estimates.ProductBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosure
 
 set_option autoImplicit false
 noncomputable section
@@ -32,16 +34,7 @@ theorem abs_derivWithin_scalar_le_of_forall_Ioo {C q t₀ : ℝ} (ht₀ : t₀ �
     ContinuousAt.comp (f := fun t : ℝ => (t, y))
       ((G.flow.scalar_time_derivWithin_Iic_continuousOn G.equation).continuousAt hnhds)
       (by fun_prop)
-  have hf : ContinuousAt (fun t => |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| -
-      C * G.flow.scalar t y ^ 2) t₀ :=
-    hD.abs.sub (continuousAt_const.mul (hR.pow 2))
-  have hev : ∀ᶠ t in 𝓝[<] t₀, |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| -
-      C * G.flow.scalar t y ^ 2 ≤ 0 := by
-    filter_upwards [Ioo_mem_nhdsLT ht₀.1,
-      nhdsWithin_le_nhds (hR.eventually (lt_mem_nhds hy))] with t ht hq
-    linarith [h t ht hq]
-  have hle := le_of_tendsto (hf.tendsto.mono_left nhdsWithin_le_nhds) hev
-  linarith
+  exact DifferentialGeometry.Analysis.abs_derivWithin_le_of_forall_Ioo ht₀.1 hR hD hy h
 
 end OrientedThreeStage.ClosedSlab
 

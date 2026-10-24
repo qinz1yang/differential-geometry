@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_smoothingTheta_CX5 :
+theorem exists_smoothingTheta :
     ∃ (θ : ℝ → ℝ) (B : ℝ), 0 < B ∧ ContDiff ℝ ∞ θ ∧ Monotone θ ∧
       (∀ s, θ s ∈ Icc (0 : ℝ) 1) ∧
       (∀ s, s ≤ 7 / 4 → θ s = 0) ∧
@@ -22,93 +22,93 @@ theorem exists_smoothingTheta_CX5 :
   convert hd s using 1
   ring
 
-def dyadicTime_CX5 (T : ℝ) (j : ℕ) : ℝ := 2 ^ j * T
+def dyadicTime (T : ℝ) (j : ℕ) : ℝ := 2 ^ j * T
 
-@[simp] theorem dyadicTime_zero_CX5 (T : ℝ) : dyadicTime_CX5 T 0 = T := by
-  simp [dyadicTime_CX5]
+@[simp] theorem dyadicTime_zero (T : ℝ) : dyadicTime T 0 = T := by
+  simp [dyadicTime]
 
-theorem dyadicTime_succ_CX5 (T : ℝ) (j : ℕ) :
-    dyadicTime_CX5 T (j + 1) = 2 * dyadicTime_CX5 T j := by
-  simp only [dyadicTime_CX5, pow_succ]
+theorem dyadicTime_succ (T : ℝ) (j : ℕ) :
+    dyadicTime T (j + 1) = 2 * dyadicTime T j := by
+  simp only [dyadicTime, pow_succ]
   ring
 
-theorem dyadicTime_pos_CX5 {T : ℝ} (hT : 0 < T) (j : ℕ) :
-    0 < dyadicTime_CX5 T j := by
-  unfold dyadicTime_CX5
+theorem dyadicTime_pos {T : ℝ} (hT : 0 < T) (j : ℕ) :
+    0 < dyadicTime T j := by
+  unfold dyadicTime
   positivity
 
-theorem dyadicTime_strictMono_CX5 {T : ℝ} (hT : 0 < T) :
-    StrictMono (dyadicTime_CX5 T) := by
+theorem dyadicTime_strictMono {T : ℝ} (hT : 0 < T) :
+    StrictMono (dyadicTime T) := by
   apply strictMono_nat_of_lt_succ
   intro j
-  rw [dyadicTime_succ_CX5]
-  linarith [dyadicTime_pos_CX5 hT j]
+  rw [dyadicTime_succ]
+  linarith [dyadicTime_pos hT j]
 
-theorem dyadicTime_tendsto_CX5 {T : ℝ} (hT : 0 < T) :
-    Tendsto (dyadicTime_CX5 T) atTop atTop :=
+theorem dyadicTime_tendsto {T : ℝ} (hT : 0 < T) :
+    Tendsto (dyadicTime T) atTop atTop :=
   (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).atTop_mul_const hT
 
-def dyadicIndex_CX5 (T t : ℝ) : ℕ := by
+def dyadicIndex (T t : ℝ) : ℕ := by
   classical
-  exact if h : ∃ j, t ∈ Ico (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))
+  exact if h : ∃ j, t ∈ Ico (dyadicTime T j) (dyadicTime T (j + 1))
     then h.choose else 0
 
-theorem dyadicIndex_mem_CX5 {T t : ℝ} (hT : 0 < T) (ht : T ≤ t) :
-    t ∈ Ico (dyadicTime_CX5 T (dyadicIndex_CX5 T t))
-      (dyadicTime_CX5 T (dyadicIndex_CX5 T t + 1)) := by
-  have hex : ∃ j, t ∈ Ico (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1)) := by
+theorem dyadicIndex_mem {T t : ℝ} (hT : 0 < T) (ht : T ≤ t) :
+    t ∈ Ico (dyadicTime T (dyadicIndex T t))
+      (dyadicTime T (dyadicIndex T t + 1)) := by
+  have hex : ∃ j, t ∈ Ico (dyadicTime T j) (dyadicTime T (j + 1)) := by
     obtain ⟨j, _, hj⟩ := DifferentialGeometry.Analysis.exists_mem_Ico_of_tendsto_atTop
-      (dyadicTime_strictMono_CX5 hT).monotone (dyadicTime_tendsto_CX5 hT) 0
+      (dyadicTime_strictMono hT).monotone (dyadicTime_tendsto hT) 0
       (by simpa using ht)
     exact ⟨j, hj⟩
-  simpa only [dyadicIndex_CX5, dite_eq_left hex] using hex.choose_spec
+  simpa only [dyadicIndex, dite_eq_left hex] using hex.choose_spec
 
-theorem dyadicIndex_eq_CX5 {T t : ℝ} (hT : 0 < T) {j : ℕ}
-    (ht : t ∈ Ico (dyadicTime_CX5 T j) (dyadicTime_CX5 T (j + 1))) :
-    dyadicIndex_CX5 T t = j := by
-  have hm := dyadicTime_strictMono_CX5 hT
+theorem dyadicIndex_eq {T t : ℝ} (hT : 0 < T) {j : ℕ}
+    (ht : t ∈ Ico (dyadicTime T j) (dyadicTime T (j + 1))) :
+    dyadicIndex T t = j := by
+  have hm := dyadicTime_strictMono hT
   have hstart : T ≤ t := calc
-    T = dyadicTime_CX5 T 0 := by simp
-    _ ≤ dyadicTime_CX5 T j := hm.monotone (Nat.zero_le j)
+    T = dyadicTime T 0 := by simp
+    _ ≤ dyadicTime T j := hm.monotone (Nat.zero_le j)
     _ ≤ t := ht.1
-  have hs := dyadicIndex_mem_CX5 hT hstart
+  have hs := dyadicIndex_mem hT hstart
   apply le_antisymm
   · by_contra h
-    have hj : j + 1 ≤ dyadicIndex_CX5 T t := by omega
+    have hj : j + 1 ≤ dyadicIndex T t := by omega
     exact (not_lt_of_ge ((hm.monotone hj).trans hs.1)) ht.2
   · by_contra h
-    have hj : dyadicIndex_CX5 T t + 1 ≤ j := by omega
+    have hj : dyadicIndex T t + 1 ≤ j := by omega
     exact (not_lt_of_ge ((hm.monotone hj).trans ht.1)) hs.2
 
-theorem dyadicTime_add_CX5 (T : ℝ) (N j : ℕ) :
-    dyadicTime_CX5 (dyadicTime_CX5 T N) j = dyadicTime_CX5 T (N + j) := by
-  simp only [dyadicTime_CX5, pow_add]
+theorem dyadicTime_add (T : ℝ) (N j : ℕ) :
+    dyadicTime (dyadicTime T N) j = dyadicTime T (N + j) := by
+  simp only [dyadicTime, pow_add]
   ring
 
-theorem le_dyadicIndex_CX5 {T t : ℝ} (hT : 0 < T) (N : ℕ)
-    (ht : dyadicTime_CX5 T N ≤ t) : N ≤ dyadicIndex_CX5 T t := by
-  have hm := (dyadicTime_strictMono_CX5 hT).monotone
+theorem le_dyadicIndex {T t : ℝ} (hT : 0 < T) (N : ℕ)
+    (ht : dyadicTime T N ≤ t) : N ≤ dyadicIndex T t := by
+  have hm := (dyadicTime_strictMono hT).monotone
   have hs : T ≤ t := calc
-    T = dyadicTime_CX5 T 0 := by simp
-    _ ≤ dyadicTime_CX5 T N := hm (Nat.zero_le N)
+    T = dyadicTime T 0 := by simp
+    _ ≤ dyadicTime T N := hm (Nat.zero_le N)
     _ ≤ t := ht
-  have hj := dyadicIndex_mem_CX5 hT hs
+  have hj := dyadicIndex_mem hT hs
   by_contra h
-  have hn : dyadicIndex_CX5 T t + 1 ≤ N := by omega
+  have hn : dyadicIndex T t + 1 ≤ N := by omega
   exact (not_lt_of_ge ((hm hn).trans ht)) hj.2
 
-theorem dyadicIndex_tendsto_CX5 {T : ℝ} (hT : 0 < T) :
-    Tendsto (dyadicIndex_CX5 T) atTop atTop := by
+theorem dyadicIndex_tendsto {T : ℝ} (hT : 0 < T) :
+    Tendsto (dyadicIndex T) atTop atTop := by
   apply tendsto_atTop.mpr
   intro N
-  filter_upwards [eventually_ge_atTop (dyadicTime_CX5 T N)] with t ht
-  exact le_dyadicIndex_CX5 hT N ht
+  filter_upwards [eventually_ge_atTop (dyadicTime T N)] with t ht
+  exact le_dyadicIndex hT N ht
 
-theorem eventually_dyadic_speed_margin_CX5 {T : ℝ} (hT : 0 < T) (B : ℝ)
+theorem eventually_dyadic_speed_margin {T : ℝ} (hT : 0 < T) (B : ℝ)
     (η : ℕ → ℝ) (hη : Tendsto η atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ S : ℝ, T < S ∧ ∀ t : ℝ, S ≤ t → 4 * B * η (dyadicIndex_CX5 T t) < ε := by
-  have hlim : Tendsto (fun t => 4 * B * η (dyadicIndex_CX5 T t)) atTop (𝓝 0) := by
-    simpa only [mul_zero, Function.comp_def] using tendsto_const_nhds.mul (hη.comp (dyadicIndex_tendsto_CX5 hT))
+    ∃ S : ℝ, T < S ∧ ∀ t : ℝ, S ≤ t → 4 * B * η (dyadicIndex T t) < ε := by
+  have hlim : Tendsto (fun t => 4 * B * η (dyadicIndex T t)) atTop (𝓝 0) := by
+    simpa only [mul_zero, Function.comp_def] using tendsto_const_nhds.mul (hη.comp (dyadicIndex_tendsto hT))
   obtain ⟨S, hS⟩ := eventually_atTop.mp (hlim.eventually (Iio_mem_nhds hε))
   refine ⟨max S (T + 1), ?_, fun t ht => hS t ((le_max_left _ _).trans ht)⟩
   linarith [le_max_right S (T + 1)]

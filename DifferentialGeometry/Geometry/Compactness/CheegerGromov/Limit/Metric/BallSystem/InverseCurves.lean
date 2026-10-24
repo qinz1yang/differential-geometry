@@ -304,12 +304,12 @@ theorem exists_compact_eventually_inverse_curve_bound_of_eventual_metric_approxi
       (Metric.closedBall (base n) R) ε 0 (chainComp Ψ n k) (g n) (g (n + k))) := by
     intro k
     obtain ⟨D⟩ := hJ n hnJ k
-    exact ⟨D.mono (Metric.closedBall_subset_closedBall hRr.le) le_rfl hε1⟩
+    exact ⟨D.mono (_root_.Metric.closedBall_subset_closedBall hRr.le) le_rfl hε1⟩
   obtain ⟨K, hK, L, hL⟩ :=
     exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
       U Ψ hU hmap base hbase g hnorm n
       (hncompact.of_isClosed_subset Metric.isClosed_closedBall
-        (Metric.closedBall_subset_closedBall hRr.le))
+        (_root_.Metric.closedBall_subset_closedBall hRr.le))
       ((Metric.closedBall_subset_ball hRr).trans hnball)
       (hsqrtA.trans hTR) D (fun k => gamma (n + k))
       (fun k => (hN (n + k) (by omega)).1)

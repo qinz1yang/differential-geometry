@@ -407,7 +407,7 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     intro i hi t ht
     obtain ⟨hxi, -, hsi, hdi, hci⟩ := hi₀ i hi
     have hqb : q ∈ ball q bR := mem_ball_self hbRpos
-    have hxb : x i ∈ ball q bR := ball_subset_ball hR₀bR hxi
+    have hxb : x i ∈ ball q bR := _root_.Metric.ball_subset_ball hR₀bR hxi
     have h1 : dist (j i q) (j i (x i)) < R₀ + 1 := by
       have h := hdi q hqb (x i) hxb
       have hqx : dist q (x i) < R₀ := by rw [dist_comm]; exact hxi
@@ -473,7 +473,7 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       (g (i + i₀)).geodesicFlow_zero (r := ⊤) le_top _
     have hxs : x (i + i₀) ∈ (j (i + i₀)).source :=
       (hi₀ (i + i₀) (hshift_le i)).2.2.1 (ball_subset_closedBall
-        (ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).1))
+        (_root_.Metric.ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).1))
     change (⟨x (i + i₀), _⟩ : TangentBundle I N) =
       ⟨(j (i + i₀)).symm (V (i + i₀) 0).proj, _⟩
     rw [h0]
@@ -508,7 +508,7 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       filter_upwards [hshift.eventually (hdist bR ε hε)] with i hi
       rw [Real.dist_eq, sub_zero, abs_abs]
       have hyb : y (i + i₀) ∈ ball q bR :=
-        ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).2.1
+        _root_.Metric.ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).2.1
       exact hi _ (hin (i + i₀) (hshift_le i) ℓ hℓT).2 _ hyb
     have hℓerr : Tendsto (fun i => |ℓs (i + i₀) - ℓ|) atTop (𝓝 0) := by
       have h := ((hℓlim.comp hshift).sub_const ℓ).abs

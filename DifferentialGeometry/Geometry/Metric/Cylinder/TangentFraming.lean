@@ -1,8 +1,8 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
-import DifferentialGeometry.Tensor.Alternating.BundleCompSmooth
-import DifferentialGeometry.Tensor.Exterior.Defs
+import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
+import DifferentialGeometry.Geometry.DifferentialForm.Defs
 
 set_option autoImplicit false
 noncomputable section

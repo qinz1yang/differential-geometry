@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry
 
 section Aux
 
-theorem exists_pos_gap_R7A {θ : Fin 3 → loopCircle} (hθ : Function.Injective θ) :
+theorem exists_pos_gap {θ : Fin 3 → loopCircle} (hθ : Function.Injective θ) :
     ∃ g₁ : ℝ, 0 < g₁ ∧ ∀ i j, i ≠ j → g₁ ≤ ‖θ i - θ j‖ := by
   obtain ⟨p, hp, hmin⟩ := Finset.exists_min_image
     (Finset.univ.filter (fun p : Fin 3 × Fin 3 => p.1 ≠ p.2)) (fun p => ‖θ p.1 - θ p.2‖)
@@ -30,7 +30,7 @@ section Main
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
+theorem exists_pos_edist_of_dist_ge (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     (hΓ : Topology.IsEmbedding Γ) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : ℝ, 0 < r ∧ ∀ a b : loopCircle, ε ≤ dist a b →
       ENNReal.ofReal r ≤ riemannianEDistOf g (Γ a) (Γ b) := by
@@ -39,7 +39,7 @@ theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (continuous_fst.dist continuous_snd)).isCompact
   have hcont : Continuous (fun p : loopCircle × loopCircle =>
       riemannianEDistOf g (Γ p.1) (Γ p.2)) :=
-    (continuous_riemannianEDistOf_prod_R8 g).comp
+    (continuous_riemannianEDistOf_prod g).comp
       ((Γ.continuous.comp continuous_fst).prodMk (Γ.continuous.comp continuous_snd))
   have hη : ∃ η : ℝ≥0∞, 0 < η ∧ ∀ p ∈ K, η ≤ riemannianEDistOf g (Γ p.1) (Γ p.2) := by
     rcases K.eq_empty_or_nonempty with hKe | hKne
@@ -48,7 +48,7 @@ theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       refine ⟨_, ?_, fun p hp => isMinOn_iff.mp hmin p hp⟩
       rw [pos_iff_ne_zero]
       intro h0
-      have heq : p₀.1 = p₀.2 := hΓ.injective (eq_of_riemannianEDistOf_eq_zero_R8 g h0)
+      have heq : p₀.1 = p₀.2 := hΓ.injective (eq_of_riemannianEDistOf_eq_zero g h0)
       have : ε ≤ dist p₀.1 p₀.2 := hp₀
       rw [heq, dist_self] at this
       linarith
@@ -58,7 +58,7 @@ theorem exists_pos_edist_of_dist_ge_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   rw [ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _))]
   exact (min_le_left _ _).trans (hηK (a, b) hab)
 
-theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem courant_lebesgue_equicontinuity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Γ : freeLoop M} (hΓ : Topology.IsEmbedding Γ) (θ : Fin 3 → loopCircle)
     (hθ : Function.Injective θ) {Λ : ℝ} (hΛ0 : 0 ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (u : C(closedDisk, M)) (Q : ℂ → M), SmoothDiskExtension (E := E) u Q →
@@ -67,7 +67,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
       ∀ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ → diskTrace u = Γ.comp σ →
       ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε := by
   have hpi := Real.pi_pos
-  obtain ⟨g₁, hg₁, hgap⟩ := exists_pos_gap_R7A hθ
+  obtain ⟨g₁, hg₁, hgap⟩ := exists_pos_gap hθ
   set g₀ : ℝ := min g₁ (1 / 4) with hg₀def
   have hg₀pos : 0 < g₀ := lt_min hg₁ (by norm_num)
   have hg₀4 : g₀ ≤ 1 / 4 := min_le_right _ _
@@ -77,7 +77,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   have hε'ε : 2 * ε' < ε := by
     have := min_le_left (ε / 3) (g₀ / 2)
     linarith
-  obtain ⟨r₀, hr₀, hΓinv⟩ := exists_pos_edist_of_dist_ge_R7A g hΓ hε'pos
+  obtain ⟨r₀, hr₀, hΓinv⟩ := exists_pos_edist_of_dist_ge g hΓ hε'pos
   set N : ℝ := 4 * Real.pi * (Λ + 1) / r₀ ^ 2 + 1 with hN
   have hNpos : 0 < N := by
     have : 0 ≤ 4 * Real.pi * (Λ + 1) / r₀ ^ 2 := by positivity
@@ -119,7 +119,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
     have h1 : ((x i : ℝ) : loopCircle) = θ i := hx i
     have h2 : ((x j : ℝ) : loopCircle) = θ j := hx j
     rw [← h1, ← h2, ← AddCircle.coe_sub]
-    exact norm_coe_le_abs_sub_int_R7A _ m
+    exact norm_coe_le_abs_sub_int _ m
   have hfix : ∀ j, σ ((x j : ℝ) : loopCircle) = ((x j : ℝ) : loopCircle) := fun j => by
     have h2 : ((x j : ℝ) : loopCircle) = θ j := hx j
     rw [h2]
@@ -132,7 +132,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   have hhlt : |h| < δ / (2 * Real.pi) := by
     rw [hhn, ← norm_sub_rev, ← dist_eq_norm]
     exact hst
-  obtain ⟨κ, hκlo, hκhi, hed⟩ := courant_lebesgue_crosscut_R7A g hQ hΛ0 hE s' hδpos hδ1
+  obtain ⟨κ, hκlo, hκhi, hed⟩ := courant_lebesgue_crosscut g hQ hΛ0 hE s' hδpos hδ1
   have hκ0 : 0 < κ := lt_of_lt_of_le (by positivity) hκlo
   rw [hu, hu] at hed
   have hlt : ENNReal.ofReal (Real.sqrt (4 * Real.pi * (Λ + 1) / Real.log (1 / δ))) <
@@ -144,7 +144,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   have hba : (s' + κ) - (s' - κ) < g₀ := by
     have : κ ≤ Real.sqrt δ / 4 := hκhi
     linarith
-  have hosc := wmo_oscillation_R7A hσ hg₀4 hxsep hfix (by linarith) hba hε'g hclose
+  have hosc := wmo_oscillation hσ hg₀4 hxsep hfix (by linarith) hba hε'g hclose
   have hhκ : |h| ≤ κ := by
     refine hhlt.le.trans hκlo
   have hmem1 : s' ∈ Icc (s' - κ) (s' + κ) := ⟨by linarith, by linarith⟩
@@ -153,7 +153,7 @@ theorem courant_lebesgue_equicontinuity_R7A (g : SmoothRiemannianMetric 𝓘(ℝ
   rw [ht]
   exact lt_of_le_of_lt (hosc s' hmem1 (s' + h) hmem2) hε'ε
 
-theorem courant_lebesgue_equicontinuity_varying_R7A
+theorem courant_lebesgue_equicontinuity_varying
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -166,11 +166,11 @@ theorem courant_lebesgue_equicontinuity_varying_R7A
     ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop, ∀ σ : C(loopCircle, loopCircle),
       IsWeaklyMonotoneOnce σ → diskTrace (u n) = Γ.comp σ →
       ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε := by
-  obtain ⟨η, hη, hmain⟩ := courant_lebesgue_equicontinuity_R7A G hΓ.embedding θ hθ
+  obtain ⟨η, hη, hmain⟩ := courant_lebesgue_equicontinuity G hΓ.embedding θ hθ
     (Λ := 2 * Λ) (by linarith) hε
   refine ⟨η, hη, ?_⟩
   filter_upwards [hrel (1 / 2) (by norm_num)] with n hn
-  obtain ⟨Q, hQ, -⟩ := morrey_disk_closed_extension_lipschitz_ADP (Gn n) hΓ (hu n)
+  obtain ⟨Q, hQ, -⟩ := morrey_disk_closed_extension_lipschitz (Gn n) hΓ (hu n)
   have hpt : ∀ z, diskMapEnergyDensity G (diskExtension (u n)) z ≤
       2 * diskMapEnergyDensity (Gn n) (diskExtension (u n)) z := by
     intro z
@@ -196,7 +196,7 @@ theorem courant_lebesgue_equicontinuity_varying_R7A
     unfold riemannianDiskArea riemannianArea
     apply integral_congr_ae
     filter_upwards [ae_disk_interior] with z hz
-    exact diskMapEnergyDensity_eq_areaDensity_of_conformal_R7A (Gn n) ((hu n).conformal z hz)
+    exact diskMapEnergyDensity_eq_areaDensity_of_conformal (Gn n) ((hu n).conformal z hz)
   have hE : (∫ z in Metric.closedBall (0 : ℂ) 1,
       diskMapEnergyDensity G (diskExtension (u n)) z) ≤ 2 * Λ := by
     calc (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity G (diskExtension (u n)) z)
@@ -209,7 +209,7 @@ theorem courant_lebesgue_equicontinuity_varying_R7A
   intro σ hσ htr
   exact hmain (u n) Q hQ hE (huθ n) σ hσ htr
 
-theorem exists_dist_lt_edist_lt_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
+theorem exists_dist_lt_edist_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a b : loopCircle, dist a b < δ →
       riemannianEDistOf g (Γ a) (Γ b) < ENNReal.ofReal ε := by
@@ -217,7 +217,7 @@ theorem exists_dist_lt_edist_lt_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
     {p | ENNReal.ofReal ε ≤ riemannianEDistOf g (Γ p.1) (Γ p.2)} with hK
   have hcont : Continuous (fun p : loopCircle × loopCircle =>
       riemannianEDistOf g (Γ p.1) (Γ p.2)) :=
-    (continuous_riemannianEDistOf_prod_R8 g).comp
+    (continuous_riemannianEDistOf_prod g).comp
       ((Γ.continuous.comp continuous_fst).prodMk (Γ.continuous.comp continuous_snd))
   have hKc : IsCompact K := (isClosed_le continuous_const hcont).isCompact
   rcases K.eq_empty_or_nonempty with hKe | hKne
@@ -241,7 +241,7 @@ theorem exists_dist_lt_edist_lt_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
       have := isMinOn_iff.mp hmin (a, b) this
       linarith
 
-theorem exists_boundary_params_R7A {z w : closedDisk} (hz : ‖(z : ℂ)‖ = 1) (hw : ‖(w : ℂ)‖ = 1) :
+theorem exists_boundary_params {z w : closedDisk} (hz : ‖(z : ℂ)‖ = 1) (hw : ‖(w : ℂ)‖ = 1) :
     ∃ a b : loopCircle, diskBoundary a = z ∧ diskBoundary b = w ∧ dist a b ≤ dist z w := by
   let h := AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero
   let cz : Circle := ⟨(z : ℂ), mem_sphere_zero_iff_norm.mpr hz⟩
@@ -268,7 +268,7 @@ theorem exists_boundary_params_R7A {z w : closedDisk} (hz : ‖(z : ℂ)‖ = 1)
     rw [← hd]
     simpa using hl
 
-theorem courant_lebesgue_boundary_modulus_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem courant_lebesgue_boundary_modulus (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Γ : freeLoop M} (hΓ : Topology.IsEmbedding Γ) (θ : Fin 3 → loopCircle)
     (hθ : Function.Injective θ) {Λ : ℝ} (hΛ0 : 0 ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (u : C(closedDisk, M)) (Q : ℂ → M), SmoothDiskExtension (E := E) u Q →
@@ -276,17 +276,17 @@ theorem courant_lebesgue_boundary_modulus_R7A (g : SmoothRiemannianMetric 𝓘(�
       (∀ j, diskTrace u (θ j) = Γ (θ j)) → DiskWeakJordanTrace Γ u →
       ∀ z w : closedDisk, ‖(z : ℂ)‖ = 1 → ‖(w : ℂ)‖ = 1 → dist z w < η →
         riemannianEDistOf g (u z) (u w) < ENNReal.ofReal ε := by
-  obtain ⟨δ₂, hδ₂, hΓc⟩ := exists_dist_lt_edist_lt_R7A g (Γ := Γ) hε
-  obtain ⟨η, hη, hmain⟩ := courant_lebesgue_equicontinuity_R7A g hΓ θ hθ hΛ0 hδ₂
+  obtain ⟨δ₂, hδ₂, hΓc⟩ := exists_dist_lt_edist_lt g (Γ := Γ) hε
+  obtain ⟨η, hη, hmain⟩ := courant_lebesgue_equicontinuity g hΓ θ hθ hΛ0 hδ₂
   refine ⟨η, hη, ?_⟩
   intro u Q hQ hE hmark ⟨σ, hσ, htr⟩ z w hz hw hzw
-  obtain ⟨a, b, rfl, rfl, hab⟩ := exists_boundary_params_R7A hz hw
+  obtain ⟨a, b, rfl, rfl, hab⟩ := exists_boundary_params hz hw
   have hu : ∀ y : loopCircle, u (diskBoundary y) = Γ (σ y) := fun y =>
     congrArg (fun f : freeLoop M => f y) htr
   rw [hu, hu]
   exact hΓc _ _ (hmain u Q hQ hE hmark σ hσ htr a b (lt_of_le_of_lt hab hzw))
 
-theorem courant_lebesgue_boundary_modulus_varying_R7A
+theorem courant_lebesgue_boundary_modulus_varying
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {B : Set M}
     (hrel : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -298,12 +298,12 @@ theorem courant_lebesgue_boundary_modulus_varying_R7A
     {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (hΛ : ∀ n, riemannianDiskArea (Gn n) (u n) ≤ Λ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop, ∀ z w : closedDisk, ‖(z : ℂ)‖ = 1 → ‖(w : ℂ)‖ = 1 →
       dist z w < η → riemannianEDistOf G (u n z) (u n w) < ENNReal.ofReal ε := by
-  obtain ⟨δ₂, hδ₂, hΓc⟩ := exists_dist_lt_edist_lt_R7A G (Γ := Γ) hε
-  obtain ⟨η, hη, hev⟩ := courant_lebesgue_equicontinuity_varying_R7A hrel hΓ θ hθ hu huB huθ hΛ0
+  obtain ⟨δ₂, hδ₂, hΓc⟩ := exists_dist_lt_edist_lt G (Γ := Γ) hε
+  obtain ⟨η, hη, hev⟩ := courant_lebesgue_equicontinuity_varying hrel hΓ θ hθ hu huB huθ hΛ0
     hΛ hδ₂
   refine ⟨η, hη, hev.mono fun n hn z w hz hw hzw => ?_⟩
   obtain ⟨σ, hσ, htr⟩ := (hu n).trace
-  obtain ⟨a, b, rfl, rfl, hab⟩ := exists_boundary_params_R7A hz hw
+  obtain ⟨a, b, rfl, rfl, hab⟩ := exists_boundary_params hz hw
   have hu' : ∀ y : loopCircle, u n (diskBoundary y) = Γ (σ y) := fun y =>
     congrArg (fun f : freeLoop M => f y) htr
   rw [hu', hu']

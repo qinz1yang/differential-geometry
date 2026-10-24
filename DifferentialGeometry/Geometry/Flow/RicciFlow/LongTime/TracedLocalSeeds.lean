@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRestrictionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,40 +18,40 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem slice_seed_tracedRegion_barrier_S88
+theorem slice_seed_tracedRegion_barrier
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hexp : Real.exp (9 * K * τ) < 2)
-    (ha : a.val = s.time - τ * r ^ 2) (hat : a ≤ sliceTop_S8 s)
-    {p y : (s.history.stageAt (sliceTop_S8 s)).Carrier}
-    (hy : y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r)
+    (ha : a.val = s.time - τ * r ^ 2) (hat : a ≤ sliceTop s)
+    {p y : (s.history.stageAt (sliceTop s)).Carrier}
+    (hy : y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r)
     (Y : BackwardPointTrace s.history (s.history.activeStage a)
-      (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono hat) y)
-    (hbound : ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a ≤ v) (hvt : v ≤ sliceTop_S8 s),
+      (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono hat) y)
+    (hbound : ∀ (v : Icc (0 : ℝ) s.history.horizon) (hav : a ≤ v) (hvt : v ≤ sliceTop s),
       ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
         (Y.point (s.history.activeStage v) (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt)) (20 * r),
       Real.sqrt (normSq0S (s.history.stageMetric (s.history.activeStage v) v) q 4
         (metricRm04At (s.history.stageMetric (s.history.activeStage v) v) q)) ≤ K / r ^ 2)
-    (hbar : ∀ i : Fin (sliceTowerHistory_CX2 s).eventCount,
-      (sliceTowerHistory_CX2 s).time i.succ ∈ Ioc (s.time - τ * r ^ 2) s.time →
-      ∀ U : Set ((sliceTowerHistory_CX2 s).stage i.succ).Carrier, IsPreconnected U →
-      (∀ y ∈ U, metricScalarAt ((sliceTowerHistory_CX2 s).event i).outputMetric y ≤ (9 * K) / r ^ 2) →
-      ∀ (x : ((sliceTowerHistory_CX2 s).event i).incoming.terminalRegularOpen)
-        (y : ((sliceTowerHistory_CX2 s).stage i.succ).Carrier),
-        y ∈ U → ((sliceTowerHistory_CX2 s).event i).RegularCrossing x.val y →
-        U ⊆ interior (range ((sliceTowerHistory_CX2 s).event i).oldOutput)) :
-    s.history.isTracedRegion (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2) := by
-  let H := sliceTowerHistory_CX2 s
-  let cut := sliceTowerTime_CX2 s
-  let a' := restrictTime_CX2 H cut a
-  let t' := restrictTime_CX2 H cut (sliceTop_S8 s)
-  let Y' := traceAtOfRestriction_CX2 H cut (hat := hat) Y
-  have hbound' := seed_trace_ball_bound_of_restriction_CX2 H cut (hat := hat) Y hbound
-  have hy' := (metricBall_heq_CX2 (H.restrict_stageAt cut (sliceTop_S8 s))
-    (H.restrict_sliceMetric cut (sliceTop_S8 s))
-    (restrictPoint_heq_CX2 H cut (sliceTop_S8 s) p).symm
-    (restrictPoint_heq_CX2 H cut (sliceTop_S8 s) y).symm r).mp hy
+    (hbar : ∀ i : Fin (sliceTowerHistory s).eventCount,
+      (sliceTowerHistory s).time i.succ ∈ Ioc (s.time - τ * r ^ 2) s.time →
+      ∀ U : Set ((sliceTowerHistory s).stage i.succ).Carrier, IsPreconnected U →
+      (∀ y ∈ U, metricScalarAt ((sliceTowerHistory s).event i).outputMetric y ≤ (9 * K) / r ^ 2) →
+      ∀ (x : ((sliceTowerHistory s).event i).incoming.terminalRegularOpen)
+        (y : ((sliceTowerHistory s).stage i.succ).Carrier),
+        y ∈ U → ((sliceTowerHistory s).event i).RegularCrossing x.val y →
+        U ⊆ interior (range ((sliceTowerHistory s).event i).oldOutput)) :
+    s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (K / r ^ 2) := by
+  let H := sliceTowerHistory s
+  let cut := sliceTowerTime s
+  let a' := restrictTime H cut a
+  let t' := restrictTime H cut (sliceTop s)
+  let Y' := traceAtOfRestriction H cut (hat := hat) Y
+  have hbound' := seed_trace_ball_bound_of_restriction H cut (hat := hat) Y hbound
+  have hy' := (metricBall_heq (H.restrict_stageAt cut (sliceTop s))
+    (H.restrict_sliceMetric cut (sliceTop s))
+    (restrictPoint_heq H cut (sliceTop s) p).symm
+    (restrictPoint_heq H cut (sliceTop s) y).symm r).mp hy
   have hregular : H.time (H.activeStage t') < t'.val := s.preceding
   have hevent (i : Fin H.eventCount) (hf : H.activeStage a' ≤ i.castSucc)
       (hl : i.succ ≤ H.activeStage t') :
@@ -61,16 +62,16 @@ theorem slice_seed_tracedRegion_barrier_S88
     change a.val < _ at h1
     rw [ha] at h1
     exact h1
-  have htr := record_seed_tracedRegion_barrier_S88 H hτ hr hK hexp (a := a') (t := t') ha hat
+  have htr := record_seed_tracedRegion_barrier H hτ hr hK hexp (a := a') (t := t') ha hat
     hregular hy' Y' hbound' (fun i hf hl => hbar i (hevent i hf hl))
-  exact (slice_isTracedRegion_iff_CX2 s (sliceTop_S8 s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
+  exact (isTracedRegion_restrict_iff s (sliceTop s) p (2 * r) (τ * r ^ 2) (K / r ^ 2)).mpr htr
 
-theorem traced_of_seeds_barrier_S88 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem traced_of_seeds_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :
     ∃ T₀ ρ₀ K₀ : ℝ, 0 < T₀ ∧ 0 < ρ₀ ∧ 0 < K₀ ∧
       ∀ (s : RegularSlice F.observation) (l : Icc (0 : ℝ) s.history.horizon)
-        (_ : l ≤ sliceTop_S8 s) (y : (s.history.stageAt (sliceTop_S8 s)).Carrier)
+        (_ : l ≤ sliceTop s) (y : (s.history.stageAt (sliceTop s)).Carrier)
         (r τ : ℝ), 0 < r → 0 < τ →
         Real.exp (9 * K₀ * τ) < 2 → l.val = s.time - τ * r ^ 2 →
       (∀ v : Icc (0 : ℝ) s.history.horizon, l ≤ v →
@@ -81,25 +82,25 @@ theorem traced_of_seeds_barrier_S88 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
             ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
-              (s.history.activeStage (sliceTop_S8 s)) (s.history.activeStage_mono
-                (show v ≤ sliceTop_S8 s from v.property.2)) y,
+              (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
+                (show v ≤ sliceTop s from v.property.2)) y,
             A.point (s.history.activeStage v) le_rfl
-              (s.history.activeStage_mono (show v ≤ sliceTop_S8 s from v.property.2)) = yv) →
-      (∀ i : Fin (sliceTowerHistory_CX2 s).eventCount,
-        (sliceTowerHistory_CX2 s).time i.succ ∈ Ioc (s.time - τ * r ^ 2) s.time →
-        ∀ U : Set ((sliceTowerHistory_CX2 s).stage i.succ).Carrier, IsPreconnected U →
-        (∀ y ∈ U, metricScalarAt ((sliceTowerHistory_CX2 s).event i).outputMetric y ≤
+              (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) = yv) →
+      (∀ i : Fin (sliceTowerHistory s).eventCount,
+        (sliceTowerHistory s).time i.succ ∈ Ioc (s.time - τ * r ^ 2) s.time →
+        ∀ U : Set ((sliceTowerHistory s).stage i.succ).Carrier, IsPreconnected U →
+        (∀ y ∈ U, metricScalarAt ((sliceTowerHistory s).event i).outputMetric y ≤
           (9 * K₀) / r ^ 2) →
-        ∀ (x : ((sliceTowerHistory_CX2 s).event i).incoming.terminalRegularOpen)
-          (y : ((sliceTowerHistory_CX2 s).stage i.succ).Carrier),
-          y ∈ U → ((sliceTowerHistory_CX2 s).event i).RegularCrossing x.val y →
-          U ⊆ interior (range ((sliceTowerHistory_CX2 s).event i).oldOutput)) →
-      s.history.isTracedRegion (sliceTop_S8 s) y (2 * r) (τ * r ^ 2) (K₀ / r ^ 2) := by
-  obtain ⟨T₀, ρ₀, K₀, hT, hρ, hK, henl⟩ := enlarged_rm_bound_along_seed_trace_CX2 Hp ha hc₁
+        ∀ (x : ((sliceTowerHistory s).event i).incoming.terminalRegularOpen)
+          (y : ((sliceTowerHistory s).stage i.succ).Carrier),
+          y ∈ U → ((sliceTowerHistory s).event i).RegularCrossing x.val y →
+          U ⊆ interior (range ((sliceTowerHistory s).event i).oldOutput)) →
+      s.history.isTracedRegion (sliceTop s) y (2 * r) (τ * r ^ 2) (K₀ / r ^ 2) := by
+  obtain ⟨T₀, ρ₀, K₀, hT, hρ, hK, henl⟩ := enlarged_rm_bound_along_seed_trace Hp ha hc₁
   refine ⟨T₀, ρ₀, K₀, hT, hρ, hK, ?_⟩
   intro s l hlt y r τ hr hτ hexp hl hsize hseed hbar
   obtain ⟨A, hA⟩ := henl s l hlt y r hr hsize hseed
-  exact slice_seed_tracedRegion_barrier_S88 s hτ hr hK hexp hl hlt
-    (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self_S33 _ y hr) A (fun v hav _ q hq => hA v hav q hq) hbar
+  exact slice_seed_tracedRegion_barrier s hτ hr hK hexp hl hlt
+    (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ y hr) A (fun v hav _ q hq => hA v hav q hq) hbar
 
 end DifferentialGeometry.RicciFlow.LongTime

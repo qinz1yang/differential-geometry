@@ -145,7 +145,7 @@ private def GalerkinCoreCompatibility
       tensorHsZeroEquivL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) q 0 0)
-          (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+          (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
         lapDiffCore (I := I) (M := M) q
           (S.family.metric ((T : Real) - s)) v
 
@@ -289,7 +289,7 @@ theorem galerkin_bound_on
           tensorHsZeroEquivL2 (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) q 0 0)
-              (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
+              (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
             lapDiffCore (I := I) (M := M) q
               (S.family.metric ((T : Real) - s)) v) →
       ∀ (u0 : SmoothCcTensor q 0 0)

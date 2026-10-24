@@ -29,7 +29,7 @@ local instance instMetricNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -38,7 +38,7 @@ local instance instChartedNC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -47,12 +47,12 @@ local instance instMetricCC14_KC5c {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
-theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem edge_cloud_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -62,7 +62,7 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -148,7 +148,7 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
                 ENNReal.ofReal (Γ * (Sg * ρ p')) := by
   have hΓ0 := hΓ.1
   have hSΓ : Sg < Γ / 200 := (lt_min_iff.mp hSmin).1
-  have hC := egpGraphConst_pos_KC4
+  have hC := edgeGraphBound_pos
   have hSC : egpGraphConst * Sg < Γ ^ 3 / 100 := by
     have h := (lt_min_iff.mp hSmin).2
     rw [lt_div_iff₀ (by positivity)] at h
@@ -158,7 +158,7 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   have hegΓ : eg < Γ * Sg / 100 := (lt_min_iff.mp (lt_min_iff.mp hemin).2).1
   have hsm : ∀ Λ : ℝ, 1000000 * Δ * Λ < 1 / 100000 → Λ * (1000000 * Δ) ≤ 1 / 4 :=
     fun Λ h => by linarith only [h]
-  obtain ⟨Lc, η₀, hLc, hη₀, hrk⟩ := egp07_rank hΔ hβ₂ hβ₂1 heg heg1
+  obtain ⟨Lc, η₀, hLc, hη₀, hrk⟩ := edge_cloud_rank hΔ hβ₂ hβ₂1 heg heg1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi
@@ -168,13 +168,13 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   obtain ⟨sgn, c, hsgn, hcd, hbd, hlow, hQ, hEG, hrank⟩ := hrki
   refine ⟨sgn, c, hsgn, hcd, hbd, hlow, hQ, hEG, hrank, ?_⟩
   intro p hp hηp htp p' hp'
-  have hsec := P.edge_section_FAM hi
+  have hsec := P.exists_edge_section hi
   obtain ⟨sec, -, hsec'⟩ := hsec
   let j : P.edge.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
-  exact egp07_coverage_point_KC5 P.toLocalChartFamily P.zero hΔ hΛ (hsm Λ hLΛ) hΓ0 hS hSΓ hC hSC
+  exact coverage_point P.toLocalChartFamily P.zero hΔ hΛ (hsm Λ hLΛ) hΓ0 hS hSΓ hC hSC
     heg.le hegΓ j _ (hcd.of_le (by simp))
     (fun a => egpModelGraph_own P.toLocalChartFamily P.zero i sgn c j rfl a)
-    (fun a => (norm_iteratedFDeriv_two_eq_SGP3 _ a).trans_le (hbd a).2)
+    (fun a => (norm_iteratedFDeriv_two_eq _ a).trans_le (hbd a).2)
     (fun x hx hη ht => (hEG x hx hη ht).1)
     (fun u hu => by
       obtain ⟨h1, -, h3, h4⟩ := hsec' ⟨u, abs_lt.mp hu⟩
@@ -192,7 +192,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -255,7 +255,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
   have h78 : (7 : ℝ) * Δ ≤ 8 * Δ :=
     mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8)
       ((by norm_num : (0 : ℝ) ≤ 1).trans hΔ)
-  obtain ⟨Lc, η₀, hLc, hη₀, hcov⟩ := egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+  obtain ⟨Lc, η₀, hLc, hη₀, hcov⟩ := edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
@@ -303,7 +303,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
   · intro x hx
     rw [hplane x hx, ← hTx x hx]
     have hlow := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.1
-    refine finrank_range_KC5 _ fun z => ?_
+    refine finrank_range _ fun z => ?_
     have h := hlow (P.edge.coord (jx x hx).1 (qx x hx)) z
     rwa [Real.norm_eq_abs] at h
   · intro select hselect x hx
@@ -346,7 +346,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -407,7 +407,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k := egp07_row_C14_aux (Δ := Δ) (β₂ := β₂) (Γ := Γ) (Sg := Sg) (eg := eg) (hΔ := hΔ) (hβ₂ := hβ₂) (hβ₂1 := hβ₂1) (hΓ := hΓ) (hS := hS) (hSmin := hSmin) (heg := heg) (hemin := hemin)
 
-theorem egp07_edge_coherence_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem edge_coherence {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
@@ -418,7 +418,7 @@ theorem egp07_edge_coherence_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -456,7 +456,7 @@ theorem egp07_edge_coherence_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
     hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
   obtain ⟨plane, hdim, hcloud, -⟩ := hP
   refine ⟨plane, fun select hselect L' hL' hLsg hδsmall => ?_⟩
-  exact cfs08_edge_cloud P.toLocalChartFamily P.zero hΔ hΛ (hsm Λ hLΛ) select hselect hL' hS hLsg
+  exact edge_cloud P.toLocalChartFamily P.zero hΔ hΛ (hsm Λ hLΛ) select hselect hL' hS hLsg
     plane hdim hΓ.1 hδsmall (hcloud select hselect)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -34,7 +34,7 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
         riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
-    exact H.edist_le_add_of_final_ricci_P6M6 hℓ hst (ha.trans has) ht.le p q
+    exact H.edist_le_add_of_ricci hℓ hst (ha.trans has) ht.le p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
     ∀ s' ∈ Icc s t, riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) s') p q < X}
@@ -71,7 +71,7 @@ theorem ObservedHistory.firstExit_distance_closed_final_P6DW2 (H : ObservedHisto
     have hstar_lt' : riemannianEDistOf ((H.finalSlab hlt).flow.base.metric (sInf S)) p q < X := by
       rw [← ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt)]
       exact hstar_lt
-    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.finalSlab hlt).flow
+    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.finalSlab hlt).flow
       (H.finalSlab hlt).equation hmid
       (fun r hr => ⟨(ha.trans_lt hmid').trans_le hr.1, lt_of_le_of_lt (hr.2.trans hstart) ht⟩)
       p q hstar_lt'
@@ -132,7 +132,7 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
     have hm : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
     nlinarith
   have hr : 0 < r := hsmall.1
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds_C11G hK1 hR hr hRr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hR hr hRr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hℓ : 0 < 1 / Real.sqrt K / Real.sqrt R := by positivity
@@ -149,7 +149,7 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 8 * Real.sqrt K * max T 0 := by positivity
     linarith
-  have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR le_rfl hτT
+  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR le_rfl hτT
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hyx : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) σ) y x <
@@ -199,7 +199,7 @@ theorem ObservedHistory.seed_window_firstExit_final_P6DW2 (H : ObservedHistory.{
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCR)))) τ ⟨le_rfl, hτσ⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-theorem ObservedHistory.distW_transport_final_P6DW2 (H : ObservedHistory.{u})
+theorem ObservedHistory.edist_le_add_of_scalar_bound_on_stage (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
@@ -256,7 +256,7 @@ theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHi
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (a₀ + τ') x)
     (hσfin : ∀ n, (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount)
     (hσlt : ∀ n, (σ n : ℝ) < (Kh n).horizon)
-    (hscalW : ObservedHistory.hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT seedTrace y R L) :
+    (hscalW : Topology.ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L) :
     ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (D / Real.sqrt (R n)),
@@ -274,7 +274,7 @@ theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHi
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro D T hD hT
-  obtain ⟨C, hC, hev⟩ := ObservedHistory.hscalW_of_hscalW_final_P6M6 Kh Tn aSeed σ haT hsT has pT
+  obtain ⟨C, hC, hev⟩ := Topology.ObservedHistory.anchor_scalar_bound_of_last_slab Kh Tn aSeed σ haT hsT has pT
     seedTrace y R L hσfin hscalW D T hD hT
   filter_upwards [hev, hwin (T + 1) (by linarith),
     hL.eventually_ge_atTop (max D 0 +
@@ -307,13 +307,13 @@ theorem ObservedHistory.hdistW_of_firstExit_final_P6DW2 (Kh : ℕ → ObservedHi
     rw [e1] at h3
     rw [e2] at h4
     linarith
-  exact (Kh n).distW_transport_final_P6DW2 (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀ (hpin n)
+  exact (Kh n).edist_le_add_of_scalar_bound_on_stage (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀ (hpin n)
     hvσ (hσfin n) ((Kh n).activeStage_mono hav) ((Kh n).activeStage_mono (hvs.trans (hsT n)))
     ((Kh n).activeStage_mono (has n)) ((Kh n).activeStage_mono (hsT n))
     ((Kh n).activeStage_mono hvs) (y n) x tr (ENNReal.ofReal_toReal htop).symm
     ENNReal.toReal_nonneg hRn hC hrn hLn hx hvT hvσ' hv1 (hσlt n) hav' (hsT n) hRv (hn x hx)
 
-theorem hfinalBranch_slab_P6DW2 {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
+theorem hfinalBranch_slab {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     (Kh : ℕ → ObservedHistory.{u}) (hKh : Kh = fun n => (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (hσ : ∀ n, (σ n : ℝ) = t n) :

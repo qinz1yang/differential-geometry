@@ -123,7 +123,7 @@ theorem isLocalDiffeomorphAt_chart_rad (hc : OrientedBallChart M.toClosedOriente
   have hseam : ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph ∈
       atlas (EuclideanSpace ℝ (Fin 3))
         (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph) :=
-    OrientationAssembly.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
+    ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
   let φ : PartialDiffeomorph (𝓡 3) (𝓡 3)
       (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph)
       (EuclideanSpace ℝ (Fin 3)) ∞ :=

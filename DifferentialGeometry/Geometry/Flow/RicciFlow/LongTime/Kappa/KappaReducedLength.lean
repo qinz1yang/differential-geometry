@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -44,21 +45,21 @@ private theorem exp_density_mul_clock_volume_eq_C11Q {v C κ₀ : ℝ} (hv : 0 <
   have he2 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (4 * Real.pi))).ne'
   field_simp
 
-theorem redVolume_ge_of_lowActionPatch_C11Q (R : RetainedCoreHistory.{u}) {Bf : ℝ}
-    (hBf : ScalarFloor_C11Q R Bf) (t : Icc (0 : ℝ) R.toHistory.horizon)
+theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
+    (hBf : ScalarFloor R Bf) (t : Icc (0 : ℝ) R.toHistory.horizon)
     (x : (R.toHistory.stageAt t).Carrier) {w κ₀ C : ℝ} (hw : 0 < w)
-    (hle : R.toHistory.activeStage (clockSlice_C11Q R t w) ≤ R.toHistory.activeStage t)
-    (U : Set (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t w))).Carrier)
+    (hle : R.toHistory.activeStage (clockSlice R t w) ≤ R.toHistory.activeStage t)
+    (U : Set (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier)
     (hU : IsOpen U)
     (hvol : ENNReal.ofReal (κ₀ * w ^ 3) ≤
       riemannianVolumeMeasure ThreeModel
-        (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t w))).Carrier
-        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice_C11Q R t w))
+        (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
+        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) U)
     (hblock : ∀ q ∈ U,
-      q ∈ R.toHistory.regularMinimizerEndpoints (R.toHistory.activeStage (clockSlice_C11Q R t w))
+      q ∈ R.toHistory.regularMinimizerEndpoints (R.toHistory.activeStage (clockSlice R t w))
         (R.toHistory.activeStage t) hle t Bf w x ∧
-      R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice_C11Q R t w))
+      R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice R t w))
         (R.toHistory.activeStage t) hle t Bf 0 w x q ≤ ((2 * C * w : ℝ) : WithTop ℝ)) :
     ENNReal.ofReal (κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))) ≤
       R.reducedVolume (R.toHistory.activeStage t) x t w := by
@@ -95,35 +96,35 @@ theorem redVolume_ge_of_lowActionPatch_C11Q (R : RetainedCoreHistory.{u}) {Bf : 
       rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
         exp_density_mul_clock_volume_eq_C11Q hw]
     _ ≤ densityLower * riemannianVolumeMeasure ThreeModel
-        (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t w))).Carrier
-        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice_C11Q R t w))
+        (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
+        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) U := mul_le_mul' le_rfl hvol
     _ = ∫⁻ _ in U, densityLower ∂riemannianVolumeMeasure ThreeModel
-        (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t w))).Carrier
-        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice_C11Q R t w))
+        (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
+        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) := (setLIntegral_const U densityLower).symm
     _ ≤ ∫⁻ q in U, R.toHistory.regularizedDensity _ (R.toHistory.activeStage t) hle t Bf w x q
         ∂riemannianVolumeMeasure ThreeModel
-        (R.stage (R.toHistory.activeStage (clockSlice_C11Q R t w))).Carrier
-        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice_C11Q R t w))
+        (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
+        (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) :=
       lintegral_mono_ae ((ae_restrict_mem hU.measurableSet).mono fun q hq => hdens q hq)
     _ ≤ _ := lintegral_mono_set hsub
 
-def seedPatchKappa₀_C11Q (A : ℝ) : ℝ :=
+def seedPatchKappa₀ (A : ℝ) : ℝ :=
   A⁻¹ * Real.exp (-57) / 512 * (1 / 20) ^ 3 / Real.sqrt (3 / 4) ^ 3
 
-def seedVolumeLowerConst_C11Q (C₅ : ℝ → ℝ) (A : ℝ) : ℝ :=
-  seedPatchKappa₀_C11Q A * Real.exp (-C₅ A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
+def seedVolumeLowerConst (C₅ : ℝ → ℝ) (A : ℝ) : ℝ :=
+  seedPatchKappa₀ A * Real.exp (-C₅ A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
 
-theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeLower_of_patch {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ C₅ : ℝ → ℝ}
-    (hK0 : SeedPatchTransport_C11Q.{u})
-    (hK4 : BoundedReducedLengthNearSeed_C11Q F δ α nr C₄)
-    (hK5a : SeedPatchLowAction_C11Q F δ α nr C₄ C₅) :
-    SeedReducedVolumeLower_C11Q F δ α nr (seedVolumeLowerConst_C11Q C₅) := by
+    (hK0 : SeedPatchTransport.{u})
+    (hK4 : BoundedReducedLengthNearSeed F δ α nr C₄)
+    (hK5a : SeedPatchLowAction F δ α nr C₄ C₅) :
+    SeedReducedVolumeLower F δ α nr (seedVolumeLowerConst C₅) := by
   intro A hA
-  refine ⟨by unfold seedVolumeLowerConst_C11Q seedPatchKappa₀_C11Q; positivity, ?_⟩
+  refine ⟨by unfold seedVolumeLowerConst seedPatchKappa₀; positivity, ?_⟩
   intro n H t p r hr hacc hsmall hvol x hx ϱ₀ hϱ₀ hball₀
   have hr0 : 0 < r := hsmall.1
   obtain ⟨b, hbt, hb, htraces⟩ := hsmall.2
@@ -133,7 +134,7 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
     exact ENNReal.ofReal_pos.mpr hr0
   obtain ⟨seedTrace, -⟩ := htraces p hp
   obtain ⟨Bf, -, hfl⟩ := (F.tower.history n).exists_stageMetric_scalar_lower_bound
-  have hBf : ScalarFloor_C11Q (F.tower.history n) Bf := hfl
+  have hBf : ScalarFloor (F.tower.history n) Bf := hfl
   set w : ℝ := Real.sqrt (3 / 4) * r with hwdef
   have hs34 : 0 < Real.sqrt (3 / 4) := Real.sqrt_pos.2 (by norm_num)
   have hw : 0 < w := mul_pos hs34 hr0
@@ -145,9 +146,9 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
   have htH : (t : ℝ) - w ^ 2 ≤ H.horizon := by
     have := t.2.2
     nlinarith only [this, sq_nonneg w]
-  set s := clockSlice_C11Q (F.tower.history n) t w with hsdef
+  set s := clockSlice (F.tower.history n) t w with hsdef
   have hsval : (s : ℝ) = (t : ℝ) - w ^ 2 := by
-    rw [hsdef, clockSlice_C11Q, Set.projIcc_of_mem _ ⟨ht0, htH⟩]
+    rw [hsdef, clockSlice, Set.projIcc_of_mem _ ⟨ht0, htH⟩]
   have hbs : b ≤ s := by
     change (b : ℝ) ≤ (s : ℝ)
     rw [hsval, hb, hw2]
@@ -184,11 +185,11 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ O) continuous_const
   have hpv := hpatch.2.1 (r / 20) (by positivity) (by linarith only [hr0])
   rw [hmet] at hpv
-  have hκ : seedPatchKappa₀_C11Q A * w ^ 3 = A⁻¹ * Real.exp (-57) / 512 * (r / 20) ^ 3 := by
-    unfold seedPatchKappa₀_C11Q
+  have hκ : seedPatchKappa₀ A * w ^ 3 = A⁻¹ * Real.exp (-57) / 512 * (r / 20) ^ 3 := by
+    unfold seedPatchKappa₀
     rw [hwdef]
     field_simp
-  have hvolU : ENNReal.ofReal (seedPatchKappa₀_C11Q A * w ^ 3) ≤
+  have hvolU : ENNReal.ofReal (seedPatchKappa₀ A * w ^ 3) ≤
       riemannianVolumeMeasure ThreeModel (H.stage (H.activeStage s)).Carrier
         (H.stageMetric (H.activeStage s) ((t : ℝ) - w ^ 2)) U := by
     rw [hκ]
@@ -203,17 +204,17 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
       rw [hmet]
       exact hq
     obtain ⟨⟨hle', hmem⟩, hcost⟩ := hlow q hq'
-    unfold sliceCost_C11Q at hcost
+    unfold sliceCost at hcost
     rw [dite_eq_left (H.activeStage_mono hst)] at hcost
     rw [hsq] at hmem hcost
     exact ⟨hmem, hcost⟩
-  have hfinal := redVolume_ge_of_lowActionPatch_C11Q (F.tower.history n) hBf t x hw
+  have hfinal := redVolume_ge_of_lowActionPatch (F.tower.history n) hBf t x hw
     (H.activeStage_mono hst) U hU hvolU hblock
-  unfold redVolTau_C11Q
+  unfold redVolTau
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
+theorem le_of_upper_support_band {f : ℝ → ℝ} {a b c : ℝ}
     (hf : ContinuousOn f (Icc a b)) (ha : f a ≤ c)
     (hsupport : ∀ t ∈ Ico a b, c < f t → f t < c + 1 →
       ∃ φ : ℝ → ℝ, ∃ d : ℝ, φ t = f t ∧ f ≤ᶠ[𝓝[>] t] φ ∧
@@ -266,37 +267,37 @@ theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
       exact ⟨z, ⟨show z ∈ S from hz_lt.le, hz_mem⟩⟩
   exact hs_all ht
 
-theorem clockSlice_val_C11Q (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.toHistory.horizon)
-    {v : ℝ} (h : 0 ≤ (t : ℝ) - v ^ 2) : (clockSlice_C11Q R t v : ℝ) = (t : ℝ) - v ^ 2 := by
+theorem clockSlice_val (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.toHistory.horizon)
+    {v : ℝ} (h : 0 ≤ (t : ℝ) - v ^ 2) : (clockSlice R t v : ℝ) = (t : ℝ) - v ^ 2 := by
   have htH : (t : ℝ) - v ^ 2 ≤ R.horizon := by
     have := t.2.2
     change (t : ℝ) ≤ R.horizon at this
     nlinarith only [this, sq_nonneg v]
-  rw [clockSlice_C11Q, Set.projIcc_of_mem _ ⟨h, htH⟩]
+  rw [clockSlice, Set.projIcc_of_mem _ ⟨h, htH⟩]
 
-theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
+theorem cutoffValue_spec (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
     {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
       (R.toHistory.activeStage t) (R.toHistory.activeStage_mono hbt) p)
     (x : (R.toHistory.stageAt t).Carrier) {v m : ℝ} (hr : 0 < r)
-    (h : b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t)
-    (q : (R.toHistory.stageAt (clockSlice_C11Q R t v)).Carrier)
-    (hq : cutoffValue_C11Q R Bf r A hbt seedTrace x v q = (m : WithTop ℝ)) :
-    riemannianEDistOf (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice_C11Q R t v))
+    (h : b ≤ clockSlice R t v ∧ clockSlice R t v ≤ t)
+    (q : (R.toHistory.stageAt (clockSlice R t v)).Carrier)
+    (hq : cutoffValue R Bf r A hbt seedTrace x v q = (m : WithTop ℝ)) :
+    riemannianEDistOf (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t v))
         ((t : ℝ) - v ^ 2))
-      (seedTrace.point (R.toHistory.activeStage (clockSlice_C11Q R t v))
+      (seedTrace.point (R.toHistory.activeStage (clockSlice R t v))
         (R.toHistory.activeStage_mono h.1) (R.toHistory.activeStage_mono h.2)) q <
       ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
-    ∃ L : ℝ, R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice_C11Q R t v))
+    ∃ L : ℝ, R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice R t v))
         (R.toHistory.activeStage t) (R.toHistory.activeStage_mono h.2) t Bf 0 v x q = L ∧
       2 * v * L + 2 * r * v ≤ max m 0 := by
-  unfold cutoffValue_C11Q at hq
+  unfold cutoffValue at hq
   rw [dite_eq_left h] at hq
   unfold ObservedHistory.physicalWeightedCost at hq
   dsimp only at hq
   split_ifs at hq with hreg
   · refine ⟨hreg, ?_⟩
-    by_cases hne : R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice_C11Q R t v))
+    by_cases hne : R.toHistory.regularizedCost (R.toHistory.activeStage (clockSlice R t v))
         (R.toHistory.activeStage t) (R.toHistory.activeStage_mono h.2) t Bf 0 v x q = ⊤
     · rw [hne, WithTop.map_top] at hq
       exact absurd hq WithTop.top_ne_coe
@@ -304,8 +305,8 @@ theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
       refine ⟨L, hL.symm, ?_⟩
       rw [← hL, WithTop.map_coe, WithTop.coe_inj] at hq
       set arg := (riemannianEDistOf (R.toHistory.stageMetric
-          (R.toHistory.activeStage (clockSlice_C11Q R t v)) ((t : ℝ) - v ^ 2))
-          (seedTrace.point (R.toHistory.activeStage (clockSlice_C11Q R t v))
+          (R.toHistory.activeStage (clockSlice R t v)) ((t : ℝ) - v ^ 2))
+          (seedTrace.point (R.toHistory.activeStage (clockSlice R t v))
             (R.toHistory.activeStage_mono h.1) (R.toHistory.activeStage_mono h.2)) q).toReal / r -
           A * (1 - 2 * v ^ 2 / r ^ 2) with harg
       have harg_lt : arg < 1 / 10 := by
@@ -322,21 +323,21 @@ theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
       · exact hX.le.trans (le_max_right _ _)
   · exact absurd hq WithTop.top_ne_coe
 
-theorem cutoffMin_eq_normalized_C11Q (R : RetainedCoreHistory.{u}) {Bf r A C : ℝ}
+theorem cutoffMin_eq_normalized (R : RetainedCoreHistory.{u}) {Bf r A C : ℝ}
     {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t) {p : (R.toHistory.stageAt t).Carrier}
     (seedTrace : BackwardPointTrace R.toHistory (R.toHistory.activeStage b)
       (R.toHistory.activeStage t) (R.toHistory.activeStage_mono hbt) p)
     (x : (R.toHistory.stageAt t).Carrier) {v m : ℝ} (hr : 0 < r) (hv : 0 < v)
-    (hM : cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ)) :
-    m = cutoffMinNormalized_C11Q R Bf r A C hbt seedTrace x v * (2 * r * v) *
+    (hM : cutoffMin R Bf r A hbt seedTrace x v = (m : WithTop ℝ)) :
+    m = cutoffMinNormalized R Bf r A C hbt seedTrace x v * (2 * r * v) *
       Real.exp (C * v ^ 2 / r ^ 2 + 32 * v / r) := by
-  unfold cutoffMinNormalized_C11Q
+  unfold cutoffMinNormalized
   rw [hM, WithTop.untopD_coe]
   have h2 : 0 < 2 * r * v := by positivity
   rw [Real.exp_neg]
   field_simp
 
-def boundedLengthConst_C11Q (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
+def boundedLengthConst (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   (4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
 private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ v₁ : ℝ}
@@ -351,7 +352,7 @@ private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ 
   have hηpos : 0 < η := by positivity
   have hηv : η * v₁ = 1 / 2 := by rw [hη]; field_simp
   have hband : ∀ v ∈ Icc v₀ v₁, N v - η * (v - v₀) ≤ N v₀ :=
-    le_of_upper_support_band_C11Q (f := fun v => N v - η * (v - v₀))
+    le_of_upper_support_band (f := fun v => N v - η * (v - v₀))
       (a := v₀) (b := v₁) (c := N v₀)
       ((hcont.mono fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
         (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)))
@@ -380,13 +381,13 @@ private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ 
     exact mul_le_mul_of_nonneg_left (sub_le_self _ hv₀pos.le) hηpos.le
   linarith only [h, h1, hNv₀]
 
-theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ : ℝ → ℝ}
     (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
     (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
-    (hK2 : LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ) :
-    BoundedReducedLengthNearSeed_C11Q F δ α nr (boundedLengthConst_C11Q C₂) := by
+    (hK2 : LocalizedLCutoffInequality F nr C₂)
+    (hK3 : SurgeryActionBarrier F δ α nr Λ) :
+    BoundedReducedLengthNearSeed F δ α nr (boundedLengthConst C₂) := by
   intro A hA n R H t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball₀ Bf hBf s₁ hbs₁
     hs₁t hs₁
   have hr0 : 0 < r := hsmall.1
@@ -402,24 +403,24 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
   set E₁ : ℝ := C₂ A / 2 + 32 / Real.sqrt 2 with hE₁
   have hΛA := hΛ A hA
   have hΛpos : 0 < Λ A := lt_of_lt_of_le (by positivity) hΛA
-  set N := cutoffMinNormalized_C11Q R Bf r A (C₂ A) hbt seedTrace x with hN
+  set N := cutoffMinNormalized R Bf r A (C₂ A) hbt seedTrace x with hN
   have hclock : ∀ v, 0 < v → v ≤ v₁ →
-      (clockSlice_C11Q R t v : ℝ) = (t : ℝ) - v ^ 2 ∧
-      b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t := by
+      (clockSlice R t v : ℝ) = (t : ℝ) - v ^ 2 ∧
+      b ≤ clockSlice R t v ∧ clockSlice R t v ≤ t := by
     intro v hv hvle
     have hv2 : v ^ 2 ≤ r ^ 2 / 2 := by
       rw [← hv₁sq]
       exact pow_le_pow_left₀ hv.le hvle 2
-    have hval := clockSlice_val_C11Q R t (v := v) (by nlinarith only [hr, hv2, sq_nonneg r])
+    have hval := clockSlice_val R t (v := v) (by nlinarith only [hr, hv2, sq_nonneg r])
     refine ⟨hval, ?_, ?_⟩
-    · change (b : ℝ) ≤ (clockSlice_C11Q R t v : ℝ)
+    · change (b : ℝ) ≤ (clockSlice R t v : ℝ)
       rw [hval, hb]
       nlinarith only [hv2, sq_nonneg r]
-    · change (clockSlice_C11Q R t v : ℝ) ≤ (t : ℝ)
+    · change (clockSlice R t v : ℝ) ≤ (t : ℝ)
       rw [hval]
       nlinarith only [sq_nonneg v]
   have hsqrt : ∀ v, 0 < v → v ≤ v₁ →
-      Real.sqrt ((t : ℝ) - (clockSlice_C11Q R t v : ℝ)) = v := by
+      Real.sqrt ((t : ℝ) - (clockSlice R t v : ℝ)) = v := by
     intro v hv hvle
     rw [(hclock v hv hvle).1, show (t : ℝ) - ((t : ℝ) - v ^ 2) = v ^ 2 by ring,
       Real.sqrt_sq hv.le]
@@ -443,13 +444,13 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     rw [hE₁]
     linarith only [h1, h2]
   have hbelow : ∀ v, 0 < v → v ≤ v₁ → ∀ K : ℝ, 0 < K → N v < K →
-      ∃ m : ℝ, cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ) ∧
+      ∃ m : ℝ, cutoffMin R Bf r A hbt seedTrace x v = (m : WithTop ℝ) ∧
         m < K * Real.exp E₁ * (2 * r * v) := by
     intro v hv hvle K hK hNv
     have hfin' := hfin v ⟨hv, hvle⟩
     obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp hfin'.ne
     refine ⟨m, hm.symm, ?_⟩
-    have heq := cutoffMin_eq_normalized_C11Q R (C := C₂ A) hbt seedTrace x hr0 hv hm.symm
+    have heq := cutoffMin_eq_normalized R (C := C₂ A) hbt seedTrace x hr0 hv hm.symm
     rw [heq]
     have hpos : 0 < 2 * r * v * Real.exp (C₂ A * v ^ 2 / r ^ 2 + 32 * v / r) := by positivity
     have hexp : Real.exp (C₂ A * v ^ 2 / r ^ 2 + 32 * v / r) ≤ Real.exp E₁ :=
@@ -461,34 +462,34 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
       _ ≤ K * (2 * r * v * Real.exp E₁) := by gcongr
       _ = K * Real.exp E₁ * (2 * r * v) := by ring
   have hattain : ∀ v, 0 < v → v ≤ v₁ → ∀ m : ℝ,
-      cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ) →
+      cutoffMin R Bf r A hbt seedTrace x v = (m : WithTop ℝ) →
       m < Λ A * (2 * r * v) →
-      ∃ (h : b ≤ clockSlice_C11Q R t v ∧ clockSlice_C11Q R t v ≤ t)
-        (q : (H.stageAt (clockSlice_C11Q R t v)).Carrier),
-        cutoffValue_C11Q R Bf r A hbt seedTrace x v q =
-          cutoffMin_C11Q R Bf r A hbt seedTrace x v ∧
-        IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v) x q ∧
-        riemannianEDistOf (H.stageMetric (H.activeStage (clockSlice_C11Q R t v))
+      ∃ (h : b ≤ clockSlice R t v ∧ clockSlice R t v ≤ t)
+        (q : (H.stageAt (clockSlice R t v)).Carrier),
+        cutoffValue R Bf r A hbt seedTrace x v q =
+          cutoffMin R Bf r A hbt seedTrace x v ∧
+        IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q ∧
+        riemannianEDistOf (H.stageMetric (H.activeStage (clockSlice R t v))
             ((t : ℝ) - v ^ 2))
-          (seedTrace.point (H.activeStage (clockSlice_C11Q R t v))
+          (seedTrace.point (H.activeStage (clockSlice R t v))
             (H.activeStage_mono h.1) (H.activeStage_mono h.2)) q <
           ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) ∧
-        ∃ L : ℝ, sliceCost_C11Q R Bf t (clockSlice_C11Q R t v) x q = L ∧
+        ∃ L : ℝ, sliceCost R Bf t (clockSlice R t v) x q = L ∧
           2 * v * L + 2 * r * v ≤ max m 0 := by
     intro v hv hvle m hM hm
     obtain ⟨-, hmem1, hmem2⟩ := hclock v hv hvle
     obtain ⟨q, hq⟩ := (hK3' v ⟨hv, hvle⟩).2 (by rw [hM]; exact WithTop.coe_lt_coe.mpr hm)
     obtain ⟨hreg, L, hL, hX⟩ :=
-      cutoffValue_spec_C11Q R hbt seedTrace x hr0 ⟨hmem1, hmem2⟩ q (hq.trans hM)
-    have hcostL : sliceCost_C11Q R Bf t (clockSlice_C11Q R t v) x q = L := by
-      unfold sliceCost_C11Q
+      cutoffValue_spec R hbt seedTrace x hr0 ⟨hmem1, hmem2⟩ q (hq.trans hM)
+    have hcostL : sliceCost R Bf t (clockSlice R t v) x q = L := by
+      unfold sliceCost
       rw [dite_eq_left (H.activeStage_mono hmem2), hsqrt v hv hvle]
       exact hL
     have hLbound : L ≤ (Λ A - 1) * r := by
       have hmax : max m 0 < Λ A * (2 * r * v) := max_lt hm (by positivity)
       have h2v : 0 < 2 * v := by positivity
       nlinarith only [hX, hmax, h2v]
-    have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v) x q :=
+    have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q :=
       (hK3' v ⟨hv, hvle⟩).1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr hLbound)
     exact ⟨⟨hmem1, hmem2⟩, q, hq, hregq, hreg, L, hcostL, hX⟩
   obtain ⟨v₀, ⟨hv₀pos, hv₀lt⟩, hNv₀⟩ := hinit 1 one_pos
@@ -513,7 +514,7 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     linarith only [this, hΛA]
   obtain ⟨hmem, q, -, hqreg, hreg, L, hL, hX⟩ := hattain v₁ hv₁pos le_rfl m₁ hM₁ hm₁Λ
   have hval₁ := (hclock v₁ hv₁pos le_rfl).1
-  have hs₁eq : clockSlice_C11Q R t v₁ = s₁ := Subtype.ext (by rw [hval₁, hs₁, hv₁sq])
+  have hs₁eq : clockSlice R t v₁ = s₁ := Subtype.ext (by rw [hval₁, hs₁, hv₁sq])
   subst hs₁eq
   refine ⟨q, ?_, hqreg, ?_⟩
   · change riemannianEDistOf _ _ q < ENNReal.ofReal (r / 10)
@@ -533,27 +534,27 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
       have h1 : 2 * v₁ * L ≤ 2 * v₁ * ((7 / 2 * Real.exp E₁ - 1) * r) := by linarith only [hX, hmax]
       have h2 := le_of_mul_le_mul_left h1 h2v
       linarith only [h2, her]
-    have hconst : 2 * boundedLengthConst_C11Q C₂ A * v₁ = (4 * Real.exp E₁ - 1) * r := by
-      rw [boundedLengthConst_C11Q, hv₁, ← hE₁]
+    have hconst : 2 * boundedLengthConst C₂ A * v₁ = (4 * Real.exp E₁ - 1) * r := by
+      rw [boundedLengthConst, hv₁, ← hE₁]
       field_simp
       rw [Real.sq_sqrt (by norm_num)]
       ring
     rw [hconst]
     exact hL'
 
-theorem localKappa_of_K1_K2_K3_K5a_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_cutoffInequality_barrier_lowAction {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
-    (hK1 : ∀ n, AdmissibleLCalculus_C11Q (F.tower.history n))
-    (hK2 : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      LocalizedLCutoffInequality_C11Q F nr C₂)
-    (hK3 : SurgeryActionBarrier_C11Q F δ α nr Λ)
+    (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))
+    (hK2 : (∀ n, AdmissibleLCalculus (F.tower.history n)) →
+      LocalizedLCutoffInequality F nr C₂)
+    (hK3 : SurgeryActionBarrier F δ α nr Λ)
     (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
     (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
-    (hK5a : (∀ n, AdmissibleLCalculus_C11Q (F.tower.history n)) →
-      SeedPatchLowAction_C11Q F δ α nr (boundedLengthConst_C11Q C₂) C₅) :
-    LocalKappaWideSupply_C11Q F δ α nr :=
-  localKappaWide_of_seedReducedVolume_C11Q
-    (seedReducedVolumeLower_of_patch_C11Q seedPatchTransport_C11Q
-      (boundedReducedLength_of_maxPrinciple_C11Q hC₂ hΛ (hK2 hK1) hK3) (hK5a hK1))
+    (hK5a : (∀ n, AdmissibleLCalculus (F.tower.history n)) →
+      SeedPatchLowAction F δ α nr (boundedLengthConst C₂) C₅) :
+    LocalKappaWideSupply F δ α nr :=
+  localKappaWide_of_seedReducedVolume
+    (seedReducedVolumeLower_of_patch seedPatchTransport
+      (boundedReducedLength_of_maxPrinciple hC₂ hΛ (hK2 hK1) hK3) (hK5a hK1))
 
 end DifferentialGeometry.RicciFlow.LongTime

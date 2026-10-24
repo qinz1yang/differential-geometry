@@ -210,7 +210,7 @@ theorem exists_interiorRight_eq_seamMap (aD : csSphere ≃ₘ⟮𝓡 2, 𝓡 2�
 
 end ConnectedSumQuotient
 
-namespace OrientationAssembly
+namespace SeamOrientation
 
 open ConnectedSumQuotient
 
@@ -232,5 +232,5 @@ theorem orientation_map_chartTangentEquiv_symm (c : OrientedBallChart M) {x : cs
   rw [← c.preserves_orientation x hx]
   exact orientation_map_symm_map _ _
 
-end OrientationAssembly
+end SeamOrientation
 end DifferentialGeometry.Topology

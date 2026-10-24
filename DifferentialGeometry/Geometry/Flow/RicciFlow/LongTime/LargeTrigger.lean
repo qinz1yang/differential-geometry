@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerMain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -24,9 +25,9 @@ theorem late_derivative_tests_of_flow_S21 {P : OrientedThreeStage.{u}} {g : P.Me
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
     (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
-    (hneg : EventuallyNegativeScalar_S13 F)
-    (hLTF03 : ∀ H : AnalyticSurgeryProfile F δ, ∀ (S : LatePointSequence_S13 F) (a v Lr : ℝ),
-      SeedHyperbolicOnFixedBallsSeq_S13 H hdec hneg S a v Lr)
+    (hneg : EventuallyNegativeScalar F)
+    (hLTF03 : ∀ H : AnalyticSurgeryProfile F δ, ∀ (S : LatePointSequence F) (a v Lr : ℝ),
+      SeedHyperbolicOnFixedBallsSeq H hdec hneg S a v Lr)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
@@ -39,7 +40,7 @@ theorem late_derivative_tests_of_flow_S21 {P : OrientedThreeStage.{u}} {g : P.Me
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds := by
   obtain ⟨H⟩ := hadm
-  exact late_derivative_tests_of_flow_S16 F K hK δ ⟨H⟩ hdec slices htimes hnonempty L
-    (LateCutFamily.hT3_of_LTF03_S21 F K δ hdec H hneg slices htimes L (hLTF03 H)) hW1
+  exact late_derivative_tests_of_flow F K hK δ ⟨H⟩ hdec slices htimes hnonempty L
+    (LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic F K δ hdec H hneg slices htimes L (hLTF03 H)) hW1
 
 end DifferentialGeometry.RicciFlow.LongTime

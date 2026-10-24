@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryNeckSG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -131,9 +132,9 @@ end PullCongr
 
 namespace RetainedCoreHistory
 
-theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem splicePost_band_points {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {records : ∀ i, GeometricCutoffRecord H.toHistory i p} {k : Fin (H.eventCount + 1)}
-    {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum_C12X records k y t Dw θw)
+    {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum records k y t Dw θw)
     {L Dc s : ℝ} (hL : 0 ≤ L) (hcan : ((records d.j).static d.b).hasCanonicalWindow)
     (hcoord : ((records d.j).static d.b).witness.HasRadialCoordinates)
     (hxbig : standardCapL + L + 2 + 1 ≤ ‖d.x.val‖) (hfit : ‖d.x.val‖ + L + 1 ≤ Dc + 1)
@@ -143,9 +144,9 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
     (hle : standardCapWindow Dc ≤ standardCapWindow p.modelRadius)
     (hΞwin : ∀ v, H.toHistory.backwardSurvivorMap d.j.succ k d.hl d.j.succ le_rfl d.hl (Ξ v).val =
       ((records d.j).static d.b).window (Opens.inclusion hle v))
-    {θ : ℝ} {D : IncomingBackwardNeckDeep_C12X H.toHistory d.j ((records d.j).neck d.b.1.1)
+    {θ : ℝ} {D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
       ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ}
-    (Sv : H.toHistory.SpliceSurvivor_C12X D k d.hl) (u : Sv.U)
+    (Sv : H.toHistory.SpliceSurvivor D k d.hl) (u : Sv.U)
     (ys : neckBuffer ((records d.j).static d.b).delta)
     (hys : 0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹)
     (hwin : ((records d.j).static d.b).witness.window d.x =
@@ -215,7 +216,7 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
     congr 1
     apply Subtype.ext
     exact Prod.ext hdir.symm hz2.symm
-  have hcross0 := collar_regularCrossing_SG (records d.j) d.b ysb hcv'
+  have hcross0 := collar_regularCrossing (records d.j) d.b ysb hcv'
   have hrc := (records d.j).recenter_chart d.b ysb ((records d.j).recenter_in_buffer d.b ysb)
   have hweq : (⟨(ysb.1.1, (if d.b.1.2 then 1 else -1) * (1 + ysb.1.2)),
       (records d.j).recenter_in_buffer d.b ysb⟩ : neckBuffer ((records d.j).delta d.b.1.1)) =
@@ -234,7 +235,7 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
   obtain ⟨hw'U, hΨ⟩ := Sv.maximal w' (Ξ ⟨_, hv⟩).val hcross
   exact ⟨hv, hw'U, hΨ⟩
 
-theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ) (hq : 0 < q) (hτ1 : τ < 1)
+theorem splicePost_band_transfer {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ) (hq : 0 < q) (hτ1 : τ < 1)
     (hσ2 : σ ^ 2 = 1) (hσabs : |σ| = 1) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     {U : Opens (neckBuffer δ)} {Nf N : Type*} [TopologicalSpace Nf] [ChartedSpace ThreeSpace Nf]
     [IsManifold ThreeModel ∞ Nf] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -244,26 +245,26 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
     (Ξ : standardCapWindow Dc → N) (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
     (gP : SmoothRiemannianMetric ThreeModel Nf) (gP' : SmoothRiemannianMetric ThreeModel N)
     (hpost : localPullMetric gP Ψ hΨ = localPullMetric gP' (ι ∘ Ψ) (isLocalDiffeomorph_comp hι hΨ))
-    (f : cylBand_C12X L → standardCapWindow Dc)
+    (f : cylBand L → standardCapWindow Dc)
     (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f)
     (hform : ∀ z, (f z).val = (a + z.val.2) • e z.val.1.val)
     (hcl : ∀ q' ≤ r, ∀ z, metricDerivNorm q'
       (localPullMetric (localPullMetric (scaleMetric q hq gP') Ξ hΞ) f hf)
-      ((cylFam_C12X τ).restrictOpen (cylBand_C12X L))
-      ((cylFam_C12X τ).restrictOpen (cylBand_C12X L)) z ≤ ε)
+      ((cylFam τ).restrictOpen (cylBand L))
+      ((cylFam τ).restrictOpen (cylBand L)) z ≤ ε)
     (hpt : ∀ w : U, |w.1.1.2 - u₂| < L + 1 →
       ∃ hv : (a + σ * (w.1.1.2 - u₂)) • (w.1.1.1 : ThreeSpace) ∈ standardCapWindow Dc,
         ι (Ψ w) = Ξ ⟨_, hv⟩)
     (w : U) (hw : |w.1.1.2 - u₂| < L + 1) (q' : ℕ) (hq' : q' ≤ r) :
     metricDerivNorm q' (localPullMetric (scaleMetric q hq gP) Ψ hΨ)
-      (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U)
-      (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U) w ≤ ε := by
+      (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U)
+      (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U) w ≤ ε := by
   haveI : IsManifold SpatialNeckCylinderModel ∞ SpatialNeckCylinder := inferInstance
   haveI : T2Space SpatialNeckCylinder := inferInstance
   haveI : IsManifold SpatialNeckCylinderModel ∞ (neckBuffer δ) := inferInstance
   haveI : T2Space (neckBuffer δ) := inferInstance
-  haveI : IsManifold SpatialNeckCylinderModel ∞ (cylBand_C12X L) := inferInstance
-  haveI : T2Space (cylBand_C12X L) := inferInstance
+  haveI : IsManifold SpatialNeckCylinderModel ∞ (cylBand L) := inferInstance
+  haveI : T2Space (cylBand L) := inferInstance
   haveI : IsManifold SpatialNeckCylinderModel ∞ U := inferInstance
   haveI : T2Space U := inferInstance
   let W : Opens U := ⟨{w' | |w'.1.1.2 - u₂| < L + 1}, isOpen_lt (continuous_abs.comp
@@ -273,17 +274,17 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
   haveI : T2Space W := inferInstance
   have hwW : w ∈ W := hw
   let J : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
-      SpatialNeckCylinder := cylIso_C12X e.symm (-(σ * u₂)) σ hσ2
+      SpatialNeckCylinder := cylIso e.symm (-(σ * u₂)) σ hσ2
   have hJapp : ∀ y, J y = (sphereDiffeo (n := 2) e.symm y.1, -(σ * u₂) + σ * y.2) := fun y => by
-    exact cylIso_apply_C12X e.symm (-(σ * u₂)) σ hσ2 y
-  have hJiso : localPullMetric (cylFam_C12X τ) J J.isLocalDiffeomorph = cylFam_C12X τ :=
-    localPullMetric_cylFam_cylIso_C12X hτ1 e.symm (-(σ * u₂)) σ hσ2
+    exact cylIso_apply e.symm (-(σ * u₂)) σ hσ2 y
+  have hJiso : localPullMetric (cylFam τ) J J.isLocalDiffeomorph = cylFam τ :=
+    localPullMetric_cylFam_cylIso hτ1 e.symm (-(σ * u₂)) σ hσ2
   let ι3 : W → SpatialNeckCylinder := fun w' => w'.1.1.1
   have hι3 : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞ ι3 :=
     isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
       (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val U)
         (isLocalDiffeomorph_subtype_val W))
-  have hJb : ∀ w' : W, J (ι3 w') ∈ cylBand_C12X L := by
+  have hJb : ∀ w' : W, J (ι3 w') ∈ cylBand L := by
     intro w'
     refine ⟨mem_univ _, ?_⟩
     have h : |-(σ * u₂) + σ * (ι3 w').2| < L + 1 := by
@@ -293,9 +294,9 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
     exact abs_lt.mp h
   have hJι3 : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞ (J ∘ ι3) :=
     isLocalDiffeomorph_comp J.isLocalDiffeomorph hι3
-  let jW : W → cylBand_C12X L := fun w' => ⟨J (ι3 w'), hJb w'⟩
+  let jW : W → cylBand L := fun w' => ⟨J (ι3 w'), hJb w'⟩
   have hjW : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞ jW :=
-    isLocalDiffeomorph_codRestrict_C12X (cylBand_C12X L) hJι3 hJb
+    isLocalDiffeomorph_codRestrict (cylBand L) hJι3 hJb
   have hfun : (ι ∘ Ψ) ∘ (Subtype.val : W → U) = (Ξ ∘ f) ∘ jW := by
     funext w'
     have hmx := hpt w'.1 w'.2
@@ -326,45 +327,45 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
         (localPullMetric_comp _ _ _ (isLocalDiffeomorph_comp hΞ hf) hjW hright).symm.trans
           (congrArg (fun g => localPullMetric g jW hjW)
             (localPullMetric_comp _ _ _ hΞ hf (isLocalDiffeomorph_comp hΞ hf)).symm)
-  have hC : (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
-      localPullMetric ((cylFam_C12X τ).restrictOpen (cylBand_C12X L)) jW hjW := by
-    have r1 : localPullMetric ((cylFam_C12X τ).restrictOpen (cylBand_C12X L)) jW hjW =
-        localPullMetric (cylFam_C12X τ) (J ∘ ι3) hJι3 := by
+  have hC : (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
+      localPullMetric ((cylFam τ).restrictOpen (cylBand L)) jW hjW := by
+    have r1 : localPullMetric ((cylFam τ).restrictOpen (cylBand L)) jW hjW =
+        localPullMetric (cylFam τ) (J ∘ ι3) hJι3 := by
       exact (congrArg (fun g => localPullMetric g jW hjW)
-        (localPullMetric_subtype_val (cylFam_C12X τ) (cylBand_C12X L)).symm).trans
-          (localPullMetric_comp (cylFam_C12X τ) Subtype.val jW
-            (isLocalDiffeomorph_subtype_val (cylBand_C12X L)) hjW hJι3)
-    have r2 : localPullMetric (cylFam_C12X τ) (J ∘ ι3) hJι3 =
-        localPullMetric (cylFam_C12X τ) ι3 hι3 := by
-      exact (localPullMetric_comp (cylFam_C12X τ) J ι3 J.isLocalDiffeomorph hι3 hJι3).symm.trans
+        (localPullMetric_subtype_val (cylFam τ) (cylBand L)).symm).trans
+          (localPullMetric_comp (cylFam τ) Subtype.val jW
+            (isLocalDiffeomorph_subtype_val (cylBand L)) hjW hJι3)
+    have r2 : localPullMetric (cylFam τ) (J ∘ ι3) hJι3 =
+        localPullMetric (cylFam τ) ι3 hι3 := by
+      exact (localPullMetric_comp (cylFam τ) J ι3 J.isLocalDiffeomorph hι3 hJι3).symm.trans
         (congrArg (fun g => localPullMetric g ι3 hι3) hJiso)
-    have r3 : (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
-        localPullMetric (cylFam_C12X τ) ι3 hι3 := by
+    have r3 : (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
+        localPullMetric (cylFam τ) ι3 hι3 := by
       have hU : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞
           ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘
             (Subtype.val : U → neckBuffer δ)) :=
         isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (neckBuffer δ))
           (isLocalDiffeomorph_subtype_val U)
-      have hbase : ((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U =
-          localPullMetric (cylFam_C12X τ)
+      have hbase : ((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U =
+          localPullMetric (cylFam τ)
             ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘
               (Subtype.val : U → neckBuffer δ)) hU :=
-        (localPullMetric_subtype_val ((cylFam_C12X τ).restrictOpen (neckBuffer δ)) U).symm.trans
+        (localPullMetric_subtype_val ((cylFam τ).restrictOpen (neckBuffer δ)) U).symm.trans
           ((congrArg (fun g => localPullMetric g (Subtype.val : U → neckBuffer δ)
               (isLocalDiffeomorph_subtype_val U))
-            (localPullMetric_subtype_val (cylFam_C12X τ) (neckBuffer δ)).symm).trans
+            (localPullMetric_subtype_val (cylFam τ) (neckBuffer δ)).symm).trans
               (localPullMetric_comp _ _ _ (isLocalDiffeomorph_subtype_val (neckBuffer δ))
                 (isLocalDiffeomorph_subtype_val U) hU))
       exact (congrArg (fun g : SmoothRiemannianMetric SpatialNeckCylinderModel U =>
         g.restrictOpen W) hbase).trans
         ((localPullMetric_subtype_val _ W).symm.trans
-          (localPullMetric_comp (cylFam_C12X τ)
+          (localPullMetric_comp (cylFam τ)
             ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘ (Subtype.val : U → neckBuffer δ))
             (Subtype.val : W → U) hU (isLocalDiffeomorph_subtype_val W) hι3))
     exact r3.trans (r2.symm.trans r1.symm)
   have h := metricDerivNorm_restrictOpen (localPullMetric (scaleMetric q hq gP) Ψ hΨ)
-    (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U)
-    (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U) W q' ⟨w, hwW⟩
+    (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U)
+    (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen U) W q' ⟨w, hwW⟩
   rw [hA, hC, metricDerivNorm_localPullMetric] at h
   have h2 := hcl q' hq' (jW ⟨w, hwW⟩)
   rw [h] at h2

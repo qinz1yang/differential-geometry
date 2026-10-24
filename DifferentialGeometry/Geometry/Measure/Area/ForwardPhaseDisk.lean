@@ -302,9 +302,9 @@ theorem exists_forwardPhase_pastedDisk
   have hqInt := integrable_riemannianDiskAreaDensity G hqLip
   have hFInt := integrable_riemannianDiskAreaDensity G hFLip
   have hbsub : Metric.closedBall (0 : ℂ) b ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    Metric.closedBall_subset_closedBall hb.le
+    _root_.Metric.closedBall_subset_closedBall hb.le
   have hrsub : Metric.closedBall (0 : ℂ) r ⊆ Metric.closedBall (0 : ℂ) b :=
-    Metric.closedBall_subset_closedBall hrb.le
+    _root_.Metric.closedBall_subset_closedBall hrb.le
   have houterArea :
       riemannianArea G (diskExtension F)
         (Metric.closedBall (0 : ℂ) 1 \ Metric.closedBall (0 : ℂ) b) =

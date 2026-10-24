@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem ricci_inner_close_of_jet_S85 (G : SmoothRiemannianMetric I M) (q : M)
+theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
     (v : TangentSpace I q) {ε' : ℝ} (hε' : 0 < ε') :
     ∃ δ : ℝ, 0 < δ ∧ ∀ u : SmoothRiemannianMetric I M,
       (∀ a : ℕ, a ≤ 2 → metricDerivNorm a u G G q < δ) →

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ModelChange
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
+import DifferentialGeometry.Geometry.Metric.ModelChange
 
 noncomputable section
 
@@ -74,9 +75,9 @@ theorem canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
     metricDerivNormSupOn (I := I) (Subtype.val ⁻¹' K : Set U) p
       (Diffeomorph.pullbackMetric old d)
       (P.metric.restrictOpen U) (P.metric.restrictOpen U)
-  rw [SmoothRiemannianMetric.transContinuousLinearEquiv_restrictOpen
+  rw [SmoothRiemannianMetric.restrictOpen_transContinuousLinearEquiv
       (X.obj (phi k)).metric e V,
-    SmoothRiemannianMetric.transContinuousLinearEquiv_restrictOpen P.metric e U,
+    SmoothRiemannianMetric.restrictOpen_transContinuousLinearEquiv P.metric e U,
     ← SmoothRiemannianMetric.transContinuousLinearEquiv_pullbackMetric old e d d' hd]
   exact metricDerivNormSupOn_model_change e (Subtype.val ⁻¹' K : Set U) p _ _ _
 

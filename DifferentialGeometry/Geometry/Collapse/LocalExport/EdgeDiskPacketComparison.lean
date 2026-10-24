@@ -30,7 +30,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_cmp_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclidean_three_cmp : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instChartedN
@@ -257,7 +257,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
         · rw [← ψ.dist_eq, IsometryEquiv.apply_symm_apply]
           exact hs
         · rw [Θ.apply_symm_apply]
-          exact hsrc7 (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith only [hΔ]))
+          exact hsrc7 (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by linarith only [hΔ]))
             hxq)
         · rw [Θ.apply_symm_apply]
           exact hjx }

@@ -17,13 +17,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem exists_section34Face_vertex_cycle
     (hsubdiv : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (ends : Section34EdgeIndex 𝒦 𝒦' → Section34VertexIndex 𝒦 𝒦' × Section34VertexIndex 𝒦 𝒦')
+    (ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
-    (s : Section34SimplexIndex 𝒦 3) :
-    ∃ (n : ℕ) (v : Fin (n + 3) → Section34VertexIndex 𝒦 𝒦'),
-      Function.Injective v ∧ (∀ w, Section34Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
+    (s : SimplexIndex 𝒦 3) :
+    ∃ (n : ℕ) (v : Fin (n + 3) → VertexIndex 𝒦 𝒦'),
+      Function.Injective v ∧ (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
       ∀ i j, i ≠ j → ((SimpleGraph.cycleGraph (n + 3)).Adj i j ↔
-        ∃ e : Section34EdgeIndex 𝒦 𝒦',
+        ∃ e : EdgeIndex 𝒦 𝒦',
           (v i = (ends e).1 ∧ v j = (ends e).2) ∨
             (v i = (ends e).2 ∧ v j = (ends e).1)) := by
   classical
@@ -77,7 +77,7 @@ theorem exists_section34Face_vertex_cycle
     exact mem_biUnion_convexHull_erase_of_map_mem_graphSkeletonSpace s hy𝒦 hys hyg
   have hvR : ∀ v : L.vertices, (v : Ea) ∈ R := fun v =>
     v.2.2 (subset_convexHull ℝ _ (by simp))
-  let wv : L.vertices → Section34VertexIndex 𝒦 𝒦' := fun v =>
+  let wv : L.vertices → VertexIndex 𝒦 𝒦' := fun v =>
     ⟨{(v : Ea)}, v.2.1, Finset.card_singleton _, by
       rintro _ ⟨y, hy, rfl⟩
       exact hgraphR y (v.2.2 hy)⟩
@@ -87,12 +87,12 @@ theorem exists_section34Face_vertex_cycle
     have h1 := congrArg Subtype.val hvv
     rw [hwv, hwv, Finset.singleton_inj] at h1
     exact Subtype.ext h1
-  have hwvinc : ∀ v : L.vertices, Section34Incident (wv v).1 s.1 := by
+  have hwvinc : ∀ v : L.vertices, Incident (wv v).1 s.1 := by
     intro v
     change ((({(v : Ea)} : Finset Ea)) : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     rw [Finset.coe_singleton, singleton_subset_iff]
     exact hRs (hvR v)
-  have hwvsurj : ∀ w : Section34VertexIndex 𝒦 𝒦', Section34Incident w.1 s.1 →
+  have hwvsurj : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       ∃ v : L.vertices, wv v = w := by
     intro w hw
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp w.2.2.1
@@ -103,7 +103,7 @@ theorem exists_section34Face_vertex_cycle
     exact ⟨⟨a, haL⟩, Subtype.ext ha.symm⟩
   have hadj : ∀ v v' : L.vertices, v ≠ v' →
       ((SimplicialComplex.edgeGraph L).Adj v v' ↔
-        ∃ e : Section34EdgeIndex 𝒦 𝒦',
+        ∃ e : EdgeIndex 𝒦 𝒦',
           (wv v = (ends e).1 ∧ wv v' = (ends e).2) ∨
             (wv v = (ends e).2 ∧ wv v' = (ends e).1)) := by
     intro v v' hvv
@@ -112,7 +112,7 @@ theorem exists_section34Face_vertex_cycle
     · rintro ⟨-, hvL⟩
       have hcard : ({(v : Ea), (v' : Ea)} : Finset Ea).card = 2 :=
         Finset.card_pair fun he => hvv (Subtype.ext he)
-      let e : Section34EdgeIndex 𝒦 𝒦' :=
+      let e : EdgeIndex 𝒦 𝒦' :=
         ⟨{(v : Ea), (v' : Ea)}, hvL.1, hcard, by
           rintro _ ⟨y, hy, rfl⟩
           exact hgraphR y (hvL.2 hy)⟩

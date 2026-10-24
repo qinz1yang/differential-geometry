@@ -10,12 +10,12 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance sphereCircleDim_CIRCA : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance sphereCircleDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 section Helpers
 
@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-def opensDiffeoOfForall_CIRCA (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U) :
+def opensDiffeoOfForall (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U) :
     U ≃ₘ⟮I, I⟯ M where
   toFun := Subtype.val
   invFun x := ⟨x, hU x⟩
@@ -36,10 +36,10 @@ def opensDiffeoOfForall_CIRCA (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ 
   contMDiff_invFun x := codRestr_contMDiffAt (V := U) (f := id) hU (contMDiffAt_id (x := x))
 
 theorem opensDiffeoOfForall_CIRCA_apply (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U)
-    (x : U) : opensDiffeoOfForall_CIRCA (I := I) U hU x = x.val :=
+    (x : U) : opensDiffeoOfForall (I := I) U hU x = x.val :=
   rfl
 
-def opensProdDiffeo_CIRCA (U : TopologicalSpace.Opens M) (V : TopologicalSpace.Opens (M × N))
+def opensProdDiffeo (U : TopologicalSpace.Opens M) (V : TopologicalSpace.Opens (M × N))
     (hV : ∀ p, p ∈ V ↔ p.1 ∈ U) : V ≃ₘ⟮I.prod J, I.prod J⟯ (U × N) where
   toFun p := (⟨p.1.1, (hV p.1).1 p.2⟩, p.1.2)
   invFun q := ⟨(q.1.1, q.2), (hV _).2 q.1.2⟩
@@ -55,7 +55,7 @@ def opensProdDiffeo_CIRCA (U : TopologicalSpace.Opens M) (V : TopologicalSpace.O
 
 theorem opensProdDiffeo_CIRCA_apply (U : TopologicalSpace.Opens M)
     (V : TopologicalSpace.Opens (M × N)) (hV : ∀ p, p ∈ V ↔ p.1 ∈ U) (p : V) :
-    opensProdDiffeo_CIRCA (I := I) (J := J) U V hV p = (⟨p.1.1, (hV p.1).1 p.2⟩, p.1.2) :=
+    opensProdDiffeo (I := I) (J := J) U V hV p = (⟨p.1.1, (hV p.1).1 p.2⟩, p.1.2) :=
   rfl
 
 end Helpers
@@ -83,12 +83,12 @@ theorem sphereCircleEquiv_symm_mem {a b : ℝ} (ha : a ∈ sphereCircleWide)
   rw [ContinuousLinearEquiv.apply_symm_apply]
   exact ⟨ha, hb⟩
 
-theorem planeOfCircle_norm_CIRCA (t : Circle) : ‖planeOfCircle t‖ = 1 := by
+theorem planeOfCircle_norm (t : Circle) : ‖planeOfCircle t‖ = 1 := by
   rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
 
-theorem norm_smul_planeOfCircle_CIRCA {a : ℝ} (ha : 0 < a) (t : Circle) :
+theorem norm_smul_planeOfCircle {a : ℝ} (ha : 0 < a) (t : Circle) :
     ‖a • planeOfCircle t‖ = a := by
-  rw [norm_smul, Real.norm_of_nonneg ha.le, planeOfCircle_norm_CIRCA, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg ha.le, planeOfCircle_norm, mul_one]
 
 theorem sphereCircleWide_pos {a : ℝ} (ha : a ∈ sphereCircleWide) : 0 < a := by
   have h := ha.1
@@ -127,7 +127,7 @@ def sphereCirclePolar : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) ((𝓡 2).pr
     intro p hp
     refine ⟨?_, hp.1.2⟩
     change ‖(sphereCircleEquiv p.1).1 • planeOfCircle p.2‖ ∈ sphereCircleWide
-    rw [norm_smul_planeOfCircle_CIRCA (sphereCircleWide_pos hp.1.1)]
+    rw [norm_smul_planeOfCircle (sphereCircleWide_pos hp.1.1)]
     exact hp.1.1
   map_target' := by
     intro q hq
@@ -137,7 +137,7 @@ def sphereCirclePolar : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) ((𝓡 2).pr
     apply Prod.ext
     · change sphereCircleEquiv.symm
         (‖(sphereCircleEquiv p.1).1 • planeOfCircle p.2‖, (sphereCircleEquiv p.1).2) = p.1
-      rw [norm_smul_planeOfCircle_CIRCA (sphereCircleWide_pos hp.1.1)]
+      rw [norm_smul_planeOfCircle (sphereCircleWide_pos hp.1.1)]
       exact sphereCircleEquiv.symm_apply_apply p.1
     · change unitOf (Complex.orthonormalBasisOneI.repr.symm
         ((sphereCircleEquiv p.1).1 • planeOfCircle p.2)) = p.2
@@ -261,4 +261,4 @@ theorem sphereCircleChart_equiv_symm (ψ r : ℝ) (c : Circle) :
       (r • ((Handle.stereoChart northPole).symm (ψ • planeOfCircle c) : E3)) := by
   rw [sphereCircleChart_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

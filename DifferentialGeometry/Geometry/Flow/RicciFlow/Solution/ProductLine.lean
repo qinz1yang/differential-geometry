@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+import DifferentialGeometry.Geometry.Metric.ProductLine
 
 noncomputable section
 
@@ -77,18 +78,6 @@ theorem isSolutionOn_prod_scaleMetric_euclideanMetric [I.Boundaryless]
     IsSolutionOn (S.prod (SolutionOn.const (DifferentialGeometry.scaleMetric
       (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))) D)) :=
   isSolutionOn_prod S hS _ (isSolutionOn_const_scaleMetric_euclideanMetric c hc D)
-
-theorem normSq0S_iterCov_rm04_prod_of_flat [I.Boundaryless] [BoundarylessManifold I M]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K} {N : Type*} [TopologicalSpace N]
-    [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N] [J.Boundaryless] [BoundarylessManifold J N]
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (hflat : ∀ (y : N) (w : Fin 4 → TangentSpace J y), metricRm04At h y w = 0)
-    (m : ℕ) (p : M × N) :
-    normSq0S (g.prod h) p (4 + m) (iterCov (g.prod h) 4 (metricRm04 (g.prod h)) m p) =
-      normSq0S g p.1 (4 + m) (iterCov g 4 (metricRm04 g) m p.1) :=
-  normSq0S_prod_of_forall_fst (I := I) (J := J) g h p (4 + m) _ _
-    (fun slots => iterCov_prod_flat_apply (I := I) (J := J) g h hflat m p slots)
 
 theorem normSq0S_iterCov_ricci_prod_of_ricciFlat [BoundarylessManifold I M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

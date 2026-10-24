@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

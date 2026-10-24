@@ -1,5 +1,5 @@
 import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic

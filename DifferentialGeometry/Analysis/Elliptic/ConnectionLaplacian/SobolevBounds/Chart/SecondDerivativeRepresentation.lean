@@ -2261,7 +2261,7 @@ private lemma per_alpha_V_int_le_wtwokTwoNorm_sq
             (wtwokTwoNorm (I := I) (M := M) g 1 T) ^ 2 := by
   classical
   obtain ⟨K_a, hK_a_nn, hK_a_bound⟩ :=
-    chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
+    chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
       (I := I) (M := M) g r s α
   set cIcJ : ℝ :=
     ((Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))).card : ℝ) *

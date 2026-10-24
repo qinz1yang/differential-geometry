@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Guard
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem radius_le_neck_on_bounded_time_CX12
+theorem radius_le_neck_on_bounded_time
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {b r t U : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t) (htU : t ≤ U)
@@ -23,8 +24,7 @@ theorem radius_le_neck_on_bounded_time_CX12
     _ ≤ Hp.parameters.neckRadius U := hcap
     _ ≤ Hp.parameters.neckRadius t := Hp.radius_antitone ht (ht.trans htU) htU
 
-
-theorem earlier_smaller_normalized_radius_CX12 {b r q t v : ℝ}
+theorem earlier_smaller_normalized_radius {b r q t v : ℝ}
     (hb : 0 ≤ b) (hq : 0 ≤ q) (ht : 0 ≤ t) (hv : 0 ≤ v) (htv : t / 2 ≤ v)
     (hr : r ≤ b * Real.sqrt t) (hqr : q ≤ r / 2) :
     q ≤ b * Real.sqrt v := by

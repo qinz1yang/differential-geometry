@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -118,13 +119,9 @@ theorem sqrt_sideCos_eq (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β
     rw [e1, e2, div_div_div_cancel_right₀ hsab]
   rw [e, Real.sqrt_sq (hTan_pos hα hα' hβ hβ' hγ hγ' hs).le]
 
-theorem exp_ofReal_mul_I_eq (x : ℝ) :
-    exp ((x : ℂ) * I) = (Real.cos x : ℂ) + (Real.sin x : ℂ) * I := by
-  rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-
 theorem exp_neg_ofReal_mul_I_eq (x : ℝ) :
     exp (-((x : ℂ) * I)) = (Real.cos x : ℂ) - (Real.sin x : ℂ) * I := by
-  rw [show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I_eq,
+  rw [show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I,
     Real.cos_neg, Real.sin_neg]
   push_cast
   ring
@@ -194,7 +191,7 @@ theorem hTan_placement (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β)
   have hre := placement_re α β γ
   have him := placement_im α β γ
   rw [← hss] at hre him
-  rw [hA, hB, hTan, exp_ofReal_mul_I_eq, exp_neg_ofReal_mul_I_eq]
+  rw [hA, hB, hTan, exp_ofReal_mul_I, exp_neg_ofReal_mul_I_eq]
   exact placement_alg hDa.ne' hDb.ne' hDc.ne' hre him
 
 theorem key_of_placement {a b c α γ : ℝ}
@@ -203,7 +200,7 @@ theorem key_of_placement {a b c α γ : ℝ}
     c ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * Real.cos γ) =
       a ^ 2 + b ^ 2 - 2 * a * b * Real.cos γ := by
   have hn := congrArg normSq h
-  rw [neg_mul, normSq_neg, map_mul, map_mul, normSq_ofReal, exp_ofReal_mul_I_eq,
+  rw [neg_mul, normSq_neg, map_mul, map_mul, normSq_ofReal, exp_ofReal_mul_I,
     exp_neg_ofReal_mul_I_eq] at hn
   simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, add_re, add_im, ofReal_re,
     ofReal_im, I_re, I_im, one_re, one_im, mul_zero, zero_mul, sub_zero, add_zero, zero_add,

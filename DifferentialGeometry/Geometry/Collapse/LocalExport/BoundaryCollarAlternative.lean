@@ -48,7 +48,7 @@ theorem product_or_retained_disjoint [ConnectedSpace W.Carrier]
       ∀ x y, P.level i x ≤ 90 → P.level j y ≤ 90 →
         ENNReal.ofReal 1 ≤ riemannianEDistOf g x y := by
   have hw₀ : 0 ≤ w₀ := (P.cusp.collar ⟨0, P.cusp.count_pos⟩).delta_nonneg
-  rcases P.cusp.bcp03_unit hK hw₀ (by linarith [P.threshold]) with hprod | hdisj
+  rcases P.cusp.product_unit_or_separated_collars hK hw₀ (by linarith [P.threshold]) with hprod | hdisj
   · exact Or.inl hprod
   · refine Or.inr fun i j hij => ⟨(hdisj i j hij).1, ?_⟩
     have hsub : ∀ k : Fin P.cusp.count, ∀ y, P.level k y ≤ 90 →
@@ -107,7 +107,7 @@ theorem adapted_coordinate [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket 
             |(P.height i xm - P.height i ((P.cusp.collar i).toFun q₀)) / r + 1| < γ) ∧
       ∀ x : W.Carrier, r⁻¹ * (riemannianEDistOf g x ((P.cusp.collar i).toFun q₀)).toReal < 1 →
         |(P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) / r| < 1 + γ :=
-  (P.cusp.collar i).bcp02_of_contract hK (P.cusp.collar i).delta_nonneg
+  (P.cusp.collar i).of_contract hK (P.cusp.collar i).delta_nonneg
     (by linarith [P.threshold]) P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i)
 
 end BoundaryCollarPacket

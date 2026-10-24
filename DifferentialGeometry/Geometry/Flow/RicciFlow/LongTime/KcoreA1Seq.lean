@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreBufferRCW
 import DifferentialGeometry.Geometry.Comparison.Volume.KcoreUnscaledVolume
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeSmall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem ricci_lower_of_curvatureOperatorLowerBound_O45 (g : SmoothRiemannianMetric I M) (q : M)
+theorem ricci_lower_of_curvatureOperatorLowerBound (g : SmoothRiemannianMetric I M) (q : M)
     {K : ℝ} (hK : 0 ≤ K)
     (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K)
     (v : TangentSpace I q) :
@@ -64,7 +66,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeModel M)]
   [SigmaCompactSpace M]
 
-theorem A1_slice_O45 (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
+theorem A1_slice (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
     {Q0 h0 lam κ : ℝ} (hQ0 : 0 ≤ Q0) (hh0 : 0 < h0) (hh01 : h0 ≤ 1) (hlam : 0 < lam)
     (hκ : 0 ≤ κ) (N : ℕ)
     (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * (h0 / lam))))
@@ -75,15 +77,15 @@ theorem A1_slice_O45 (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
     (hκ₀ : ENNReal.ofReal (κ * (h0 / lam) ^ 3) ≤
       riemannianVolumeMeasure ThreeModel M g (riemannianBallOf g w (h0 / lam)))
     {ℓ : ℝ} (hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1) :
-    ENNReal.ofReal (Real.exp (-(Q0 * 2 * h0)) * chainConst_O14 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 *
+    ENNReal.ofReal (Real.exp (-(Q0 * 2 * h0)) * chainConst 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 *
         h0 ^ 3 * (ℓ / lam) ^ 3) ≤
       riemannianVolumeMeasure ThreeModel M g (riemannianBallOf g p (ℓ / lam)) := by
   have h3 : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
   have hhl : 0 < h0 / lam := div_pos hh0 hlam
-  set c1 : ℝ := Real.exp (-(Q0 * 2 * h0)) * chainConst_O14 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8
+  set c1 : ℝ := Real.exp (-(Q0 * 2 * h0)) * chainConst 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8
     with hc1
   have hc1n : 0 ≤ c1 := by
-    have := chainConst_pos_O14 3 Q0 h0
+    have := chainConst_pos 3 Q0 h0
     positivity
   have hRic' : ∀ z ∈ riemannianBallOf g x ((N + 4) * (h0 / lam)), ∀ v : TangentSpace ThreeModel z,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * (Q0 * lam) ^ 2) * g.inner z v v ≤
@@ -97,15 +99,15 @@ theorem A1_slice_O45 (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
       ENNReal.ofReal (c1 * (ℓ' / lam) ^ 3) ≤
         riemannianVolumeMeasure ThreeModel M g (riemannianBallOf g p (ℓ' / lam)) := by
     intro ℓ' hℓ' hℓ'h
-    have hs := ballVolume_small_of_centre_O38 g x (mul_nonneg hQ0 hlam.le) hhl N hcpt hRic' hw hp
+    have hs := ballVolume_small_of_centre g x (mul_nonneg hQ0 hlam.le) hhl N hcpt hRic' hw hp
       hκ₀ (div_pos hℓ' hlam) (div_le_div_of_nonneg_right hℓ'h hlam.le)
     refine le_trans (le_of_eq ?_) hs
     congr 1
     rw [h3]
     have hexp : Q0 * lam * (((3 - 1 : ℕ) : ℝ)) * (h0 / lam) = Q0 * 2 * h0 := by
       norm_num; field_simp
-    have hcc : chainConst_O14 3 (Q0 * lam) (h0 / lam) = chainConst_O14 3 Q0 h0 := by
-      unfold chainConst_O14
+    have hcc : chainConst 3 (Q0 * lam) (h0 / lam) = chainConst 3 Q0 h0 := by
+      unfold chainConst
       congr 2
       field_simp
     rw [hexp, hcc, hc1]
@@ -133,24 +135,24 @@ section Slice
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem slice_pinch_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+theorem slice_pinch (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
         curvatureOperatorLowerBoundAt s.metric x (metricAlgebraicCurvatureTensorAt s.metric x)
           (Phi (metricScalarAt s.metric x)) := by
-  obtain ⟨Phi, hPhi, hpin⟩ := hpinchS_O16 Hp
+  obtain ⟨Phi, hPhi, hpin⟩ := hpinchS Hp
   refine ⟨Phi, hPhi, fun s => ?_⟩
   have key : ∀ (j : Fin (s.history.eventCount + 1)),
-      s.history.activeStage (sliceTop_S8 s) = j → ∀ x : (s.history.stage j).Carrier,
+      s.history.activeStage (sliceTop s) = j → ∀ x : (s.history.stage j).Carrier,
       curvatureOperatorLowerBoundAt (s.history.stageMetric j s.time) x
         (metricAlgebraicCurvatureTensorAt (s.history.stageMetric j s.time) x)
         (Phi (metricScalarAt (s.history.stageMetric j s.time) x)) := by
     intro j hj
     subst hj
-    exact hpin s (sliceTop_S8 s) le_rfl
+    exact hpin s (sliceTop s) le_rfl
   exact key (Fin.last _) s.history.activeStage_at_horizon
 
-theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hA1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
@@ -181,8 +183,8 @@ theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
             ENNReal.ofReal (v * (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 3) ≤
               riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
                 (riemannianBallOf (s n).metric p (ℓ / Real.sqrt (metricScalarAt (s n).metric (y n))))) := by
-  obtain ⟨κ, hκ, hbuf⟩ := exists_buffered_rcw_O31 Hp NK hStrong
-  obtain ⟨Phi, hPhi, hpin⟩ := slice_pinch_O45 Hp
+  obtain ⟨κ, hκ, hbuf⟩ := exists_buffered_rcw Hp NK hStrong
+  obtain ⟨Phi, hPhi, hpin⟩ := slice_pinch Hp
   intro A _ s y z ρ htime hneck hRy _ _ hratio hbdd hesc hρ r hr hrs
   have hsq2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have hs2n := Real.sqrt_nonneg 2
@@ -226,8 +228,8 @@ theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
   have hQ0n : 0 ≤ Q0 := hQ0 ▸ Real.sqrt_nonneg _
   have hQ0sq : 2 * Q0 ^ 2 = 3 * C' * Phi 1 := by
     rw [hQ0, Real.sq_sqrt (by positivity)]; ring
-  refine ⟨Real.exp (-(Q0 * 2 * h0)) * chainConst_O14 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 * h0 ^ 3,
-    by have := chainConst_pos_O14 3 Q0 h0; positivity, fun ℓ hℓ hℓle => ?_⟩
+  refine ⟨Real.exp (-(Q0 * 2 * h0)) * chainConst 3 Q0 h0 ^ (2 * (N + 1)) * κ / 8 * h0 ^ 3,
+    by have := chainConst_pos 3 Q0 h0; positivity, fun ℓ hℓ hℓle => ?_⟩
   have hℓ1 : ℓ ≤ 1 := hℓle.trans (min_le_left _ _)
   filter_upwards [hbuf s y z ρ htime hneck hRy hratio hesc, hC,
     hRy.eventually (eventually_ge_atTop 1)] with n hn hCn hRy1
@@ -235,16 +237,16 @@ theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
   intro p hp
   have hRypos : 0 < metricScalarAt (s n).metric (y n) := lt_of_lt_of_le one_pos hRy1
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hRypos
-  refine A1_slice_O45 (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
+  refine A1_slice (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
     (lam := Real.sqrt (metricScalarAt (s n).metric (y n))) (κ := κ) hQ0n hh0pos hh01 hlam
-    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 _ _ _)
+    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf _ _ _)
       (subset_univ _)) ?_ ?_ ?_ ?_ hℓ hℓ1
   · intro x hx v
     have hx' : x ∈ riemannianBallOf (s n).metric (y n)
         (((N : ℝ) + 4) * h0 / Real.sqrt (metricScalarAt (s n).metric (y n))) := by
       rw [mul_div_assoc]; exact hx
     have hRx := hCn x hx'
-    have hric := ricci_lower_of_curvatureOperatorLowerBound_O45 (s n).metric x
+    have hric := ricci_lower_of_curvatureOperatorLowerBound (s n).metric x
       (hPhi.pos _).le (hpin (s n) x) v
     rw [finrank_euclideanSpace_fin] at hric
     have hinner : 0 ≤ (s n).metric.inner x v v := by
@@ -281,7 +283,7 @@ theorem hA1_O45 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
     refine lt_of_lt_of_le hp' (ENNReal.ofReal_le_ofReal ?_)
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (by linarith only [hmr, hN1, hh0pos]) hlam.le
-  · refine unscaled_centre_volume_O31 (s n).metric w W.Q_pos hvolW
+  · refine unscaled_centre_volume (s n).metric w W.Q_pos hvolW
       (h0 / Real.sqrt (metricScalarAt (s n).metric (y n))) (div_pos hh0pos hlam) ?_
     rw [hRw, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
     have e : h0 / Real.sqrt (metricScalarAt (s n).metric (y n)) *

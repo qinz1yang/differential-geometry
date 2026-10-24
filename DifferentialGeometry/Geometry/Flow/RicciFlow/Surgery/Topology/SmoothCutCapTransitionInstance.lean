@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 noncomputable section
 open Set Bundle Manifold

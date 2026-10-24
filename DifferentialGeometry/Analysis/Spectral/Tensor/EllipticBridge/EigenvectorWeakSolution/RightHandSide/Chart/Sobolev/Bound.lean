@@ -73,7 +73,7 @@ private lemma eigenvectorChartComponentFun_wkpNorm_le :
         ≤ ENNReal.ofReal C *
           eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
   refine ⟨1, by norm_num, ?_⟩
-  rw [ENNReal.ofReal_one, one_mul]
+  rw [_root_.ENNReal.ofReal_one, one_mul]
   exact le_trans (le_of_eq rfl)
     (eigenvectorChartComponentWkpNorm_le_rhsWkpControl (I := I) (M := M) g r s i α P₀ K)
 

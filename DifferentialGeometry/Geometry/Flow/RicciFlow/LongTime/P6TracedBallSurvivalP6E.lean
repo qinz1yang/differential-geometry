@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem activeStage_le_of_mem_stageDomain_P6E (H : ObservedHistory.{u})
+theorem activeStage_le_of_mem_stageDomain (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) {j : Fin (H.eventCount + 1)} {t' : ℝ}
     (hdom : t' ∈ H.stageDomain j) (hat : (a : ℝ) ≤ t') : H.activeStage a ≤ j := by
   by_contra hlt
@@ -53,7 +54,7 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
     H.exists_common_flow_of_isTracedRegion s y htr
   have hat' : (a : ℝ) ≤ t' := by rw [ha]; exact ht'a
-  have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain_P6E a hdom hat'
+  have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain a hdom hat'
   set L : ℝ := Real.exp (9 * K * θ) with hLdef
   have hL : 0 < L := Real.exp_pos _
   have hLℓ : 0 < L * ℓ := mul_pos hL hℓ
@@ -141,7 +142,7 @@ theorem survives_of_traced_ball_P6E (H : ObservedHistory.{u})
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 
-theorem survives_backwardSurvivorDomain_of_traced_ball_P6E (H : ObservedHistory.{u})
+theorem survives_backwardSurvivorDomain_of_traced_ball (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ : ℝ}
     (htr : H.isTracedRegion s y ρ θ K) (hK : 0 ≤ K) (hℓ : 0 < ℓ)
     (hrad : r + Real.exp (9 * K * θ) * ℓ ≤ ρ)

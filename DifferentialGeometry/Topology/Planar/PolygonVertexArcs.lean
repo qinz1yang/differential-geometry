@@ -102,21 +102,10 @@ theorem exists_disjoint_open_vertexArc_neighborhoods (P : PrePolygon m)
       (∀ i, IsOpen (U i) ∧ P.vertex i ∈ U i ∧ U i ⊆ O i) ∧
       (Pairwise fun i j => Disjoint (U i) (U j)) ∧
       ∀ i j, i ≠ j → Disjoint (U i) (P.vertexArc j) := by
-  let C := fun i : ZMod (m + 3) => ⋃ j : {j : ZMod (m + 3) // j ≠ i}, P.vertexArc j
-  have hC (i) : IsClosed (C i) := (isCompact_iUnion fun j : {j : ZMod (m + 3) // j ≠ i} =>
-    P.isCompact_vertexArc j).isClosed
-  have hiC (i) : P.vertex i ∉ C i := by
-    intro hi
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hi
-    exact j.property ((P.vertex_mem_vertexArc_iff j i).mp hj).symm
-  obtain ⟨U, hU, hdisj⟩ := Set.exists_pairwise_disjoint_open_neighborhoods
-    P.vertex P.vertex_inj (fun i => O i \ C i)
-    (fun i => (hO i).sdiff (hC i)) (fun i => ⟨hiO i, hiC i⟩)
-  refine ⟨U, fun i => ⟨(hU i).1, (hU i).2.1,
-    fun p hp => ((hU i).2.2 hp).1⟩, hdisj, ?_⟩
-  intro i j hij
-  apply disjoint_left.mpr
-  intro p hp hpj
-  exact ((hU i).2.2 hp).2 (mem_iUnion.mpr ⟨⟨j, hij.symm⟩, hpj⟩)
+  obtain ⟨U, hU, hdisj, hUK⟩ :=
+    Set.exists_pairwise_disjoint_open_neighborhoods_avoiding_compacts
+      P.vertex P.vertex_inj P.vertexArc O (fun i => P.isCompact_vertexArc i)
+      (fun i j hij h => hij ((P.vertex_mem_vertexArc_iff j i).mp h)) hO hiO
+  exact ⟨U, fun i => ⟨(hU i).1, (hU i).2.1, (hU i).2.2⟩, hdisj, hUK⟩
 
 end Schoenflies.PrePolygon

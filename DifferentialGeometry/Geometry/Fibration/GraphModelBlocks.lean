@@ -61,11 +61,11 @@ end Pointwise
 section Slim
 
 theorem exists_sgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
-    (∀ t, ‖fderiv ℝ slimCutoffProfile_LC87 t‖ ≤ P) ∧
-      ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile_LC87) t‖ ≤ P :=
+    (∀ t, ‖fderiv ℝ slimCutoffProfile t‖ ≤ P) ∧
+      ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile) t‖ ≤ P :=
   exists_derivative_bounds_of_constant_tails
     ((contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).of_le (by simp) :
-      ContDiff ℝ 2 slimCutoffProfile_LC87)
+      ContDiff ℝ 2 slimCutoffProfile)
     (fun x hx => intervalPlateauProfile_zero_left (a := (-89 / 10 : ℝ)) (b := -8) (c := 8)
       (d := 89 / 10) (by norm_num) hx)
     (fun x hx => intervalPlateauProfile_zero_right (a := (-89 / 10 : ℝ)) (b := -8) (c := 8)
@@ -74,14 +74,14 @@ theorem exists_sgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
 def sgpProfileBound : ℝ := Classical.choose exists_sgpProfileBound
 
 theorem sgpProfileBound_spec : 1 ≤ sgpProfileBound ∧
-    (∀ t, ‖fderiv ℝ slimCutoffProfile_LC87 t‖ ≤ sgpProfileBound) ∧
-      ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile_LC87) t‖ ≤ sgpProfileBound :=
+    (∀ t, ‖fderiv ℝ slimCutoffProfile t‖ ≤ sgpProfileBound) ∧
+      ∀ t, ‖fderiv ℝ (fderiv ℝ slimCutoffProfile) t‖ ≤ sgpProfileBound :=
   Classical.choose_spec exists_sgpProfileBound
 
-def sgpProfile (ℓ z : ℝ) : ℝ := slimCutoffProfile_LC87 (z / ℓ)
+def sgpProfile (ℓ z : ℝ) : ℝ := slimCutoffProfile (z / ℓ)
 
 theorem sgpProfile_eq_comp (ℓ : ℝ) :
-    sgpProfile ℓ = slimCutoffProfile_LC87 ∘ (ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ) := by
+    sgpProfile ℓ = slimCutoffProfile ∘ (ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ) := by
   funext z
   simp [sgpProfile, div_eq_inv_mul]
 
@@ -109,7 +109,7 @@ theorem sgpProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
       (inv_nonneg.mpr hℓ.le)).trans_eq (mul_one _)
   have hd (x : ℝ) := linear_precomp_derivative_bounds (ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ)
     ((contDiff_intervalPlateauProfile (-89 / 10 : ℝ) (-8) 8 (89 / 10)).of_le (by simp) :
-      ContDiff ℝ 2 slimCutoffProfile_LC87) (inv_nonneg.mpr hℓ.le) (by linarith)
+      ContDiff ℝ 2 slimCutoffProfile) (inv_nonneg.mpr hℓ.le) (by linarith)
     (by linarith) hL hf1 hf2 x
   refine ⟨fun x => intervalPlateauProfile_mem_Icc _ _ _ _ _, ?_, ?_, ?_⟩
   · apply closure_minimal _ Metric.isClosed_closedBall
@@ -135,8 +135,8 @@ def sgpModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
 
 theorem sgpModelBlock_apply (ℓ s x : ℝ) :
     sgpModelBlock ℓ s x =
-      WithLp.toLp 2 (slimCutoffProfile_LC87 (x / (s * ℓ)) * x,
-        s * slimCutoffProfile_LC87 (x / (s * ℓ))) := by
+      WithLp.toLp 2 (slimCutoffProfile (x / (s * ℓ)) * x,
+        s * slimCutoffProfile (x / (s * ℓ))) := by
   have h : x / (s * ℓ) = s⁻¹ * x / ℓ := by ring
   rw [h]
   rfl

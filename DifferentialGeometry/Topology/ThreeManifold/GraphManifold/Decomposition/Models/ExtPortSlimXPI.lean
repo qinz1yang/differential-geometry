@@ -10,14 +10,14 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
 local instance carrierCharts_XPI'' :
-    ChartedSpace (EuclideanHalfSpace 3) carrierW_XPI.Carrier := by
+    ChartedSpace (EuclideanHalfSpace 3) carrierW.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) (productSet.{0} 2)
   exact inferInstance
 
-def extportZeroDomains_XPI : ZeroDomains carrierW_XPI where
+def extportZeroDomains : ZeroDomains carrierW where
   count := 0
   piece i := i.elim0
   disjoint i := i.elim0
@@ -31,7 +31,7 @@ def extportZeroDomains_XPI : ZeroDomains carrierW_XPI where
   range_eq i := i.elim0
   model i := i.elim0
 
-def slimRadii_XPI : BandRadii_XPI where
+def slimRadii : BandRadii where
   r0 := 1
   r1 := 3 / 2
   twist := 0
@@ -41,144 +41,144 @@ def slimRadii_XPI : BandRadii_XPI where
   r1_le := by norm_num
   ne := by norm_num
 
-def slimPiece_XPI : PieceEmbedding carrierW_XPI := bandPiece_XPI slimRadii_XPI
+def slimPiece : PieceEmbedding carrierW := bandPiece slimRadii
 
-def slimModel_XPI : SlimModel slimPiece_XPI := .torusInterval (bandProduct_XPI slimRadii_XPI)
+def slimModel : SlimModel slimPiece := .torusInterval (bandProduct slimRadii)
 
-theorem range_slimPiece_XPI :
-    range slimPiece_XPI.map = {x | 1 ≤ rad_XPI x ∧ rad_XPI x ≤ 3 / 2} := by
-  rw [slimPiece_XPI, range_bandPiece_XPI]
+theorem range_slimPiece :
+    range slimPiece.map = {x | 1 ≤ rad x ∧ rad x ≤ 3 / 2} := by
+  rw [slimPiece, range_bandPiece]
   ext x
-  change (rad_XPI x - 1) * (rad_XPI x - 3 / 2) ≤ 0 ↔ _
+  change (rad x - 1) * (rad x - 3 / 2) ≤ 0 ↔ _
   constructor
   · intro h
     constructor
     · by_contra hlt
       rw [not_le] at hlt
-      have : 0 < (rad_XPI x - 1) * (rad_XPI x - 3 / 2) :=
+      have : 0 < (rad x - 1) * (rad x - 3 / 2) :=
         mul_pos_of_neg_of_neg (by linarith) (by linarith)
       linarith
     · by_contra hlt
       rw [not_le] at hlt
-      have : 0 < (rad_XPI x - 1) * (rad_XPI x - 3 / 2) := mul_pos (by linarith) (by linarith)
+      have : 0 < (rad x - 1) * (rad x - 3 / 2) := mul_pos (by linarith) (by linarith)
       linarith
   · rintro ⟨h1, h2⟩
     exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
 
-theorem slimEnd_image_XPI (b : Bool) :
-    slimPiece_XPI.map '' slimModelEnd slimModel_XPI b =
-      {x | rad_XPI x = bandEndRadius_XPI slimRadii_XPI b} := by
+theorem slimEnd_image (b : Bool) :
+    slimPiece.map '' slimModelEnd slimModel b =
+      {x | rad x = bandEndRadius slimRadii b} := by
   refine ((range_comp _ _).symm).trans ?_
-  exact range_bandEnd_map_XPI slimRadii_XPI b
+  exact range_bandEnd_map slimRadii b
 
-def slimSharedFace_XPI : NeighbourFace extportZeroDomains_XPI extportCuspCores_XPI :=
-  .inr ⟨1, ⟨extportCuspCores_XPI.internalModelFace 1, rfl⟩⟩
+def slimSharedFace : NeighbourFace extportZeroDomains extportCuspCores :=
+  .inr ⟨1, ⟨extportCuspCores.internalModelFace 1, rfl⟩⟩
 
-def slimEndKind_XPI (e : SlimEnd fun _ : Fin 1 => slimModel_XPI) :
-    Option (NeighbourFace extportZeroDomains_XPI extportCuspCores_XPI) :=
-  cond e.1.2 none (some slimSharedFace_XPI)
+def slimEndKind (e : SlimEnd fun _ : Fin 1 => slimModel) :
+    Option (NeighbourFace extportZeroDomains extportCuspCores) :=
+  cond e.1.2 none (some slimSharedFace)
 
-theorem slimEndKind_eq_none_iff_XPI {e : SlimEnd fun _ : Fin 1 => slimModel_XPI} :
-    slimEndKind_XPI e = none ↔ e.1.2 = true := by
-  unfold slimEndKind_XPI
+theorem slimEndKind_eq_none_iff_XPI {e : SlimEnd fun _ : Fin 1 => slimModel} :
+    slimEndKind e = none ↔ e.1.2 = true := by
+  unfold slimEndKind
   cases e.1.2 <;> simp
 
-def slimEndFn_XPI : carrierW_XPI.Carrier → ℝ := carrierRadialFn_XPI (-(9 / 4)) 1
+def slimEndFn : carrierW.Carrier → ℝ := carrierRadialFn (-(9 / 4)) 1
 
-def slimEndNear_XPI : TopologicalSpace.Opens carrierW_XPI.Carrier :=
-  ⟨{x | |rad_XPI x - 3 / 2| < 1 / 4},
-    isOpen_lt (continuous_abs.comp (continuous_rad_XPI.sub continuous_const)) continuous_const⟩
+def slimEndNear : TopologicalSpace.Opens carrierW.Carrier :=
+  ⟨{x | |rad x - 3 / 2| < 1 / 4},
+    isOpen_lt (continuous_abs.comp (continuous_rad.sub continuous_const)) continuous_const⟩
 
-theorem slimEndNear_interior_XPI :
-    (slimEndNear_XPI : Set carrierW_XPI.Carrier) ⊆ carrierW_XPI.interior := by
+theorem slimEndNear_interior :
+    (slimEndNear : Set carrierW.Carrier) ⊆ carrierW.interior := by
   intro x hx
-  have hx' := abs_lt.mp (show |rad_XPI x - 3 / 2| < 1 / 4 from hx)
-  exact mem_carrier_interior_XPI (by linarith [hx'.1]) (by linarith [hx'.2])
+  have hx' := abs_lt.mp (show |rad x - 3 / 2| < 1 / 4 from hx)
+  exact mem_carrier_interior (by linarith [hx'.1]) (by linarith [hx'.2])
 
-theorem slimEndFn_eq_XPI (x : carrierW_XPI.Carrier) :
-    slimEndFn_XPI x = rad_XPI x ^ 2 - 9 / 4 := by
-  rw [slimEndFn_XPI, carrierRadialFn_XPI]
+theorem slimEndFn_eq (x : carrierW.Carrier) :
+    slimEndFn x = rad x ^ 2 - 9 / 4 := by
+  rw [slimEndFn, carrierRadialFn]
   ring
 
-theorem slimEnd_level_XPI :
-    {x : carrierW_XPI.Carrier | rad_XPI x = 3 / 2} =
-      {x | x ∈ slimEndNear_XPI ∧ slimEndFn_XPI x = 0} := by
+theorem slimEnd_level :
+    {x : carrierW.Carrier | rad x = 3 / 2} =
+      {x | x ∈ slimEndNear ∧ slimEndFn x = 0} := by
   ext x
-  have hx := rad_pos_XPI x
+  have hx := rad_pos x
   constructor
   · intro h
-    have h' : rad_XPI x = 3 / 2 := h
+    have h' : rad x = 3 / 2 := h
     refine ⟨?_, ?_⟩
-    · change |rad_XPI x - 3 / 2| < 1 / 4
+    · change |rad x - 3 / 2| < 1 / 4
       rw [h', sub_self, abs_zero]
       norm_num
-    · rw [slimEndFn_eq_XPI, h']
+    · rw [slimEndFn_eq, h']
       norm_num
   · rintro ⟨-, h⟩
-    rw [slimEndFn_eq_XPI] at h
-    have h3 : (rad_XPI x - 3 / 2) * (rad_XPI x + 3 / 2) = 0 := by
-      rw [← sub_eq_zero.mpr (show rad_XPI x ^ 2 = 9 / 4 by linarith)]
+    rw [slimEndFn_eq] at h
+    have h3 : (rad x - 3 / 2) * (rad x + 3 / 2) = 0 := by
+      rw [← sub_eq_zero.mpr (show rad x ^ 2 = 9 / 4 by linarith)]
       ring
     exact sub_eq_zero.mp ((mul_eq_zero.mp h3).resolve_right (by linarith))
 
-theorem slimEnd_sublevel_XPI :
-    range slimPiece_XPI.map ∩ slimEndNear_XPI =
-      {x | x ∈ slimEndNear_XPI ∧ slimEndFn_XPI x ≤ 0} := by
-  rw [range_slimPiece_XPI]
+theorem slimEnd_sublevel :
+    range slimPiece.map ∩ slimEndNear =
+      {x | x ∈ slimEndNear ∧ slimEndFn x ≤ 0} := by
+  rw [range_slimPiece]
   ext x
-  have hx := rad_pos_XPI x
+  have hx := rad_pos x
   constructor
   · rintro ⟨⟨-, h2⟩, h3⟩
     refine ⟨h3, ?_⟩
-    rw [slimEndFn_eq_XPI]
+    rw [slimEndFn_eq]
     nlinarith
   · rintro ⟨h3, h4⟩
-    have h3' := abs_lt.mp (show |rad_XPI x - 3 / 2| < 1 / 4 from h3)
-    rw [slimEndFn_eq_XPI] at h4
+    have h3' := abs_lt.mp (show |rad x - 3 / 2| < 1 / 4 from h3)
+    rw [slimEndFn_eq] at h4
     refine ⟨⟨by linarith [h3'.1], ?_⟩, h3⟩
     nlinarith
 
-def extportSlim_XPI : SlimPiecesV2 carrierW_XPI extportZeroDomains_XPI extportCuspCores_XPI where
+def extportSlim : SlimPieces carrierW extportZeroDomains extportCuspCores where
   count := 1
-  piece _ := slimPiece_XPI
-  model _ := slimModel_XPI
+  piece _ := slimPiece
+  model _ := slimModel
   disjoint j j' h := (h (Subsingleton.elim j j')).elim
-  endFace e := bandModelFace_XPI slimRadii_XPI e.1.2
+  endFace e := bandModelFace slimRadii e.1.2
   endFace_eq _ := rfl
   endFace_exhausted j F := by
-    rcases bandModelFace_cases_XPI slimRadii_XPI F with h | h
+    rcases bandModelFace_cases slimRadii F with h | h
     · exact ⟨false, trivial, h.symm⟩
     · exact ⟨true, trivial, h.symm⟩
-  endKind := slimEndKind_XPI
-  endFn _ := slimEndFn_XPI
-  endNear _ := slimEndNear_XPI
-  endNear_interior _ := slimEndNear_interior_XPI
-  endFn_smooth _ := (contMDiff_carrierRadialFn_XPI _ _).contMDiffOn
-  endFn_regular _ x _ _ := carrierRadialFn_regular_XPI one_ne_zero x
+  endKind := slimEndKind
+  endFn _ := slimEndFn
+  endNear _ := slimEndNear
+  endNear_interior _ := slimEndNear_interior
+  endFn_smooth _ := (contMDiff_carrierRadialFn _ _).contMDiffOn
+  endFn_regular _ x _ _ := carrierRadialFn_regular one_ne_zero x
   endFn_level e := by
     have he : e.1.1.2 = true := (slimEndKind_eq_none_iff_XPI (e := e.1)).mp e.2
-    change slimPiece_XPI.map '' slimModelEnd slimModel_XPI e.1.1.2 = _
-    rw [he, slimEnd_image_XPI]
-    exact slimEnd_level_XPI
-  endFn_eq _ := slimEnd_sublevel_XPI
+    change slimPiece.map '' slimModelEnd slimModel e.1.1.2 = _
+    rw [he, slimEnd_image]
+    exact slimEnd_level
+  endFn_eq _ := slimEnd_sublevel
 
-theorem extportSlim_piece_XPI (j : Fin 1) : extportSlim_XPI.piece j = slimPiece_XPI :=
+theorem extportSlim_piece (j : Fin 1) : extportSlim.piece j = slimPiece :=
   rfl
 
-theorem not_mem_bot_XPI {X : Type*} [TopologicalSpace X] (x : X) :
+theorem not_mem_bot {X : Type*} [TopologicalSpace X] (x : X) :
     x ∉ (⊥ : TopologicalSpace.Opens X) := by
   simp
 
-instance isEmpty_bot_XPI {X : Type*} [TopologicalSpace X] :
+instance isEmpty_bot {X : Type*} [TopologicalSpace X] :
     IsEmpty (⊥ : TopologicalSpace.Opens X) :=
-  ⟨fun x => not_mem_bot_XPI x.1 x.2⟩
+  ⟨fun x => not_mem_bot x.1 x.2⟩
 
-abbrev emptyEdgeBase_XPI : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)) := ⊥
+abbrev emptyEdgeBase : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)) := ⊥
 
-def extportEdgeBundle_XPI : EdgeBundle carrierW_XPI where
-  Base := emptyEdgeBase_XPI
+def extportEdgeBundle : EdgeBundle carrierW where
+  Base := emptyEdgeBase
   source := ⊥
-  source_interior x hx := (not_mem_bot_XPI x hx).elim
+  source_interior x hx := (not_mem_bot x hx).elim
   proj := ⟨isEmptyElim, continuous_of_discreteTopology⟩
   proj_smooth x := isEmptyElim x
   proj_submersion x := isEmptyElim x
@@ -187,7 +187,7 @@ def extportEdgeBundle_XPI : EdgeBundle carrierW_XPI where
   level := 0
   rank_two x := isEmptyElim x
   proper _ _ := by
-    rw [Set.eq_empty_of_isEmpty {x : (⊥ : TopologicalSpace.Opens carrierW_XPI.Carrier) | _},
+    rw [Set.eq_empty_of_isEmpty {x : (⊥ : TopologicalSpace.Opens carrierW.Carrier) | _},
       image_empty]
     exact isCompact_empty
   fibre_disk c := isEmptyElim c
@@ -197,23 +197,23 @@ def extportEdgeBundle_XPI : EdgeBundle carrierW_XPI where
     rw [frontier_empty] at hc
     exact hc.elim
 
-instance isEmpty_edgeBase_XPI : IsEmpty extportEdgeBundle_XPI.Base :=
-  inferInstanceAs (IsEmpty emptyEdgeBase_XPI)
+instance isEmpty_edgeBase : IsEmpty extportEdgeBundle.Base :=
+  inferInstanceAs (IsEmpty emptyEdgeBase)
 
-instance isEmpty_edgeEnd_XPI : IsEmpty extportEdgeBundle_XPI.EdgeEnd :=
+instance isEmpty_edgeEnd : IsEmpty extportEdgeBundle.EdgeEnd :=
   ⟨fun e => isEmptyElim e.1⟩
 
-instance isEmpty_edgeBaseComponent_XPI : IsEmpty extportEdgeBundle_XPI.EdgeBaseComponent :=
+instance isEmpty_edgeBaseComponent : IsEmpty extportEdgeBundle.EdgeBaseComponent :=
   ⟨fun C => by
     obtain ⟨x, -, -⟩ := C.2
     exact isEmptyElim x⟩
 
-theorem extportEdge_edgePiece_XPI : extportEdgeBundle_XPI.edgePiece = ∅ := by
+theorem extportEdge_edgePiece : extportEdgeBundle.edgePiece = ∅ := by
   refine Set.eq_empty_of_forall_notMem ?_
   rintro x ⟨y, -, -⟩
-  exact not_mem_bot_XPI _ y.2
+  exact not_mem_bot _ y.2
 
-def extportEdgeModels_XPI : EdgeComponentModels extportEdgeBundle_XPI where
+def extportEdgeModels : EdgeComponentModels extportEdgeBundle where
   intervalCount := 0
   circleCount := 0
   componentEquiv := Equiv.equivOfIsEmpty _ _
@@ -239,4 +239,4 @@ def extportEdgeModels_XPI : EdgeComponentModels extportEdgeBundle_XPI where
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

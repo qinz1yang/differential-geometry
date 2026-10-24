@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CoreSurviveP6JC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthHIP6LT
+import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem sideCond_noJ10_P6JG {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q) (hT : 0 < T)
+theorem sideCond_no {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q) (hT : 0 < T)
     (h : 4 * ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) * Q * T ≤ 1) :
     2 * (Ctime' : ℝ) * max (max Q Cg) 1 * T ≤ 1 := by
   have hm1 : (1 : ℝ) ≤ max Cg 1 := le_max_right _ _
@@ -47,7 +48,7 @@ theorem sideCond_noJ10_P6JG {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q
       4 * ((Cext : ℝ) * Q * T) + 2 * ((Ctime' : ℝ) * max Cg 1 * Q * T) := by ring
   linarith
 
-theorem depthStep_mono_P6JG {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
+theorem depthStep_mono {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
     1 / (32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1)) ≤
       1 / (32 * ((Cext : ℝ) + 1) * (M + 1)) := by
   have hle : (Cext : ℝ) ≤ ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) :=
@@ -56,7 +57,7 @@ theorem depthStep_mono_P6JG {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) 
   apply one_div_le_one_div_of_le (mul_pos (by positivity) hM1)
   exact mul_le_mul_of_nonneg_right (by linarith) hM1.le
 
-theorem hextend_lower_P6JG (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+theorem hextend_lower (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {Cext Ctime' : ℝ≥0} {Cg : ℝ}
     (hextend : ∀ σ : ℕ → ℕ, StrictMono σ → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
@@ -98,9 +99,9 @@ theorem hextend_lower_P6JG (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (
   have hpos : 0 < 32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1) :=
     mul_pos (by positivity) (by linarith)
   exact (hextend σ hσ Tstar M hT hM hext hanc).mono_depth hR
-    (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (depthStep_mono_P6JG hM))
+    (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (depthStep_mono hM))
 
-theorem kRouteHICond_noJ10_P6JG
+theorem kRouteHICond_no
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -283,18 +284,18 @@ theorem kRouteHICond_noJ10_P6JG
           M * R (σ i)) →
       DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Cext : ℝ) + 1) * (M + 1)))) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
-  refine exists_subseq_forall_depthExtendable_bcadC_P6L2 Hs ts ys R hR hRlim
+  refine exists_subseq_forall_depthExtendable_bcadC Hs ts ys R hR hRlim
     (Cst := Cext + Ctime' * Real.toNNReal (max Cg 1)) (fun A T Q hA hT hQ hstep => ?_)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_lower_P6JG Hs ts ys R hR hextend)
+    (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
+    (hextend_lower Hs ts ys R hR hextend)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
-    (hpinch_of_extendAt_win_P6LT hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
+    (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
     hε hεX hεN hqs hwitC (Ctime := Ctime') (Cq := Cg) (qcan := fun n => Cg * R n) (fun _ => le_rfl)
     (hwitC_hderivC_of_hdistC_Cg_P6CD Hs Tn aSeed ts haT hsT has pT seedTrace ys R L hR hL hgood
       hwin hdistC).2 hbcadC
-  exact RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
+  exact RetainedCoreHistory.hsurvive_no (Cball := Q) hphi recordsF hHI hend hGi hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys
-    hRn hRlim (le_max_right _ _) (hceilQ Q hQ) A T hA hT (sideCond_noJ10_P6JG hQ hT hstep)
+    hRn hRlim (le_max_right _ _) (hceilQ Q hQ) A T hA hT (sideCond_no hQ hT hstep)
 
 end ObservedHistory
 

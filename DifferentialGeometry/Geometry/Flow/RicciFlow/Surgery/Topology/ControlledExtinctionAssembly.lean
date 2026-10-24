@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.Manifold.Reconstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 import DifferentialGeometry.Topology.Manifold.CollarFamily
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -104,7 +105,7 @@ theorem exists_poincare_controlled_extinction_of_observedHistory
     (hempty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
   have hn : 0 < H.eventCount :=
-    @ObservedHistory.eventCount_pos_of_final_empty H A.initial_nonempty hempty
+    @ObservedHistory.eventCount_pos_of_empty H A.initial_nonempty hempty
   refine ⟨{ history := H.toSurgeryFiniteSurgeryHistoryOfCutCapCompletion hn hc hout
             time := H.time (Fin.last H.eventCount)
             time_pos := H.last_time_pos hn

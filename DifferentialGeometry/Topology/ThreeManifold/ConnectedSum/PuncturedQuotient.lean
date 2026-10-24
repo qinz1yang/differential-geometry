@@ -110,7 +110,7 @@ private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι
   obtain ⟨b, hbL, hbR, hbdisj, hL, hR⟩ :=
     exists_orientedBallChart_sum_family_preimage c d a e f hec hfd he hf
   have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   obtain ⟨F, hFL, hFR, hquot⟩ := exists_restricted_sum_quotientMap c d a
     (⋃ i, (e i).chart '' ball (0 : E3) 1) (⋃ i, (f i).chart '' ball (0 : E3) 1)
     (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball)
@@ -193,7 +193,7 @@ theorem exists_orientedBallChart_sum_family_complement_homeomorph {ι κ : Type*
   let L := {x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : E3) 1}
   let R := {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : E3) 1}
   have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
-    ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num))
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hl (z : sphere (0 : E3) 1) : c.boundaryMap z ∈ L := by
     intro hz
     obtain ⟨i, x, hx, hxeq⟩ := mem_iUnion.mp hz

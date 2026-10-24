@@ -30,7 +30,7 @@ private theorem metricRm04StandardAt_smul_four
     ContinuousLinearMap.toNormedAddCommGroup
   let : NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
     ContinuousLinearMap.toNormedSpace
-  rw [rm04_eq_inner_riem, rm04_eq_inner_riem]
+  rw [eq_inner_riem, eq_inner_riem]
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
 

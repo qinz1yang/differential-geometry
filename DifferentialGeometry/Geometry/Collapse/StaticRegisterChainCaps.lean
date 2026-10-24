@@ -9,44 +9,44 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def chainErrCap_RGC (θ θs eg Δ : ℝ) : ℝ :=
+def chainErrCap (θ θs eg Δ : ℝ) : ℝ :=
   min (min 1 (min (θ ^ 2 / 1000) (θ / 100)))
     (min (min ((eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (min (eg / (20 * egpGraphConst) / 100)
       (min (1 / (1000 * (1000000 * Δ))) (eg / (20 * egpGraphConst) / (100 * (1000000 * Δ))))))
       (min (θs ^ 2 / 10 ^ 6) (min (θs / 100)
         (min (1 / (100 * (1000000 * Δ))) (θs / (100 * (1000000 * Δ)))))))
 
-theorem chainErrCap_pos_RGC {θ θs eg Δ : ℝ} (hθ : 0 < θ) (hθs : 0 < θs) (heg : 0 < eg)
-    (hΔ : 0 < Δ) : 0 < chainErrCap_RGC θ θs eg Δ := by
-  have hC := egpGraphConst_pos_KC4
-  unfold chainErrCap_RGC
+theorem chainErrCap_pos {θ θs eg Δ : ℝ} (hθ : 0 < θ) (hθs : 0 < θs) (heg : 0 < eg)
+    (hΔ : 0 < Δ) : 0 < chainErrCap θ θs eg Δ := by
+  have hC := edgeGraphBound_pos
+  unfold chainErrCap
   simp only [lt_min_iff]
   refine ⟨⟨one_pos, by positivity, by positivity⟩, ⟨by positivity, by positivity, by positivity,
     by positivity⟩, by positivity, by positivity, by positivity, by positivity⟩
 
-theorem lt_of_lt_chainErrCap_RGC {x θ θs eg Δ : ℝ} (h : x < chainErrCap_RGC θ θs eg Δ) :
+theorem lt_of_lt_chainErrCap {x θ θs eg Δ : ℝ} (h : x < chainErrCap θ θs eg Δ) :
     x < 1 ∧ x < θ ^ 2 / 1000 ∧ x < θ / 100 ∧ x < (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 ∧
       x < eg / (20 * egpGraphConst) / 100 ∧ x < 1 / (1000 * (1000000 * Δ)) ∧
       x < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) ∧ x < θs ^ 2 / 10 ^ 6 ∧
       x < θs / 100 ∧ x < 1 / (100 * (1000000 * Δ)) ∧ x < θs / (100 * (1000000 * Δ)) := by
-  unfold chainErrCap_RGC at h
+  unfold chainErrCap at h
   simp only [lt_min_iff] at h
   obtain ⟨⟨h1, h2, h3⟩, ⟨h4, h5, h6, h7⟩, h8, h9, h10, h11⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
 
-def chainSectionCap_RGC (θ eg Δ : ℝ) : ℝ :=
+def chainSectionCap (θ eg Δ : ℝ) : ℝ :=
   min (θ / (100 * Δ)) (eg / (20 * egpGraphConst) / (100 * Δ))
 
-theorem chainSectionCap_pos_RGC {θ eg Δ : ℝ} (hθ : 0 < θ) (heg : 0 < eg) (hΔ : 0 < Δ) :
-    0 < chainSectionCap_RGC θ eg Δ := by
-  have hC := egpGraphConst_pos_KC4
-  unfold chainSectionCap_RGC
+theorem chainSectionCap_pos {θ eg Δ : ℝ} (hθ : 0 < θ) (heg : 0 < eg) (hΔ : 0 < Δ) :
+    0 < chainSectionCap θ eg Δ := by
+  have hC := edgeGraphBound_pos
+  unfold chainSectionCap
   exact lt_min (by positivity) (by positivity)
 
-theorem mul_lt_of_lt_chainSectionCap_RGC {μ θ eg Δ : ℝ} (hΔ : 0 < Δ)
-    (h : μ < chainSectionCap_RGC θ eg Δ) :
+theorem mul_lt_of_lt_chainSectionCap {μ θ eg Δ : ℝ} (hΔ : 0 < Δ)
+    (h : μ < chainSectionCap θ eg Δ) :
     μ * Δ < θ / 100 ∧ μ * Δ < eg / (20 * egpGraphConst) / 100 := by
-  unfold chainSectionCap_RGC at h
+  unfold chainSectionCap at h
   simp only [lt_min_iff] at h
   obtain ⟨h1, h2⟩ := h
   have e1 : θ / (100 * Δ) * Δ = θ / 100 := by field_simp
@@ -58,39 +58,39 @@ theorem mul_lt_of_lt_chainSectionCap_RGC {μ θ eg Δ : ℝ} (hΔ : 0 < Δ)
   · rw [← e2]
     exact mul_lt_mul_of_pos_right h2 hΔ
 
-def ClosedThresholdsV4.withChainCaps_RGC {D : ClosedEarlyData} (U : ClosedThresholdsV4 D)
+def ClosedStaticThresholds.withChainCaps {D : ClosedEarlyData} (U : ClosedStaticThresholds D)
     (σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ)
-    (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) : ClosedThresholdsV4 D :=
+    (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) : ClosedStaticThresholds D :=
   { U with
     lc18 := min U.lc18 1
     lc18_pos := lt_min U.lc18_pos one_pos
     circleUp := fun st β₃ θs θe θ₂ => min (U.circleUp st β₃ θs θe θ₂)
-      (min (posOr_VAL3 (γ₀f st (β₃ / 3))) (min (posOr_VAL3 (ηcf st (β₃ / 3))) 1))
+      (min (posOr (γ₀f st (β₃ / 3))) (min (posOr (ηcf st (β₃ / 3))) 1))
     circleUp_pos := fun st β₃ θs θe θ₂ => lt_min (U.circleUp_pos st β₃ θs θe θ₂)
-      (lt_min (posOr_pos_VAL3 _) (lt_min (posOr_pos_VAL3 _) one_pos))
+      (lt_min (posOr_pos _) (lt_min (posOr_pos _) one_pos))
     β₂Up := fun st ci β₃ => min (U.β₂Up st ci β₃)
-      (min (posOr_VAL3 (σf st (β₃ / 3) / 3)) (posOr_VAL3 (η₂f st (β₃ / 3))))
+      (min (posOr (σf st (β₃ / 3) / 3)) (posOr (η₂f st (β₃ / 3))))
     β₂Up_pos := fun st ci β₃ => lt_min (U.β₂Up_pos st ci β₃)
-      (lt_min (posOr_pos_VAL3 _) (posOr_pos_VAL3 _))
+      (lt_min (posOr_pos _) (posOr_pos _))
     errorsUp := fun st ci ex => min (U.errorsUp st ci ex)
-      (posOr_VAL3 (chainErrCap_RGC (θf st (ex.β₃ / 3)) (θsf st ex.Δ ex.β₂) (st.e 1) ex.Δ))
-    errorsUp_pos := fun st ci ex => lt_min (U.errorsUp_pos st ci ex) (posOr_pos_VAL3 _)
+      (posOr (chainErrCap (θf st (ex.β₃ / 3)) (θsf st ex.Δ ex.β₂) (st.e 1) ex.Δ))
+    errorsUp_pos := fun st ci ex => lt_min (U.errorsUp_pos st ci ex) (posOr_pos _)
     sectionUp := fun st ci ex co => min (U.sectionUp st ci ex co)
-      (posOr_VAL3 (chainSectionCap_RGC (θf st (ex.β₃ / 3)) (st.e 1) ex.Δ))
-    sectionUp_pos := fun st ci ex co => lt_min (U.sectionUp_pos st ci ex co) (posOr_pos_VAL3 _)
+      (posOr (chainSectionCap (θf st (ex.β₃ / 3)) (st.e 1) ex.Δ))
+    sectionUp_pos := fun st ci ex co => lt_min (U.sectionUp_pos st ci ex co) (posOr_pos _)
     splitUp := fun st ci ex er sc => min (U.splitUp st ci ex er sc)
-      (posOr_VAL3 (min (η₁f st (ex.β₃ / 3) ex.Δ) (η₀₁f st ex.Δ ex.β₂)))
-    splitUp_pos := fun st ci ex er sc => lt_min (U.splitUp_pos st ci ex er sc) (posOr_pos_VAL3 _)
+      (posOr (min (η₁f st (ex.β₃ / 3) ex.Δ) (η₀₁f st ex.Δ ex.β₂)))
+    splitUp_pos := fun st ci ex er sc => lt_min (U.splitUp_pos st ci ex er sc) (posOr_pos _)
     β₁Up := fun st ci ex er sc b => min (U.β₁Up st ci ex er sc b)
-      (posOr_VAL3 (min (η₁f st (ex.β₃ / 3) ex.Δ) (min (η₀₁f st ex.Δ ex.β₂) (η₀₂f st ex.Δ ex.β₂))))
-    β₁Up_pos := fun st ci ex er sc b => lt_min (U.β₁Up_pos st ci ex er sc b) (posOr_pos_VAL3 _)
+      (posOr (min (η₁f st (ex.β₃ / 3) ex.Δ) (min (η₀₁f st ex.Δ ex.β₂) (η₀₂f st ex.Δ ex.β₂))))
+    β₁Up_pos := fun st ci ex er sc b => lt_min (U.β₁Up_pos st ci ex er sc b) (posOr_pos _)
     T₀Low := fun st ci ex er sc b β₁ => max (U.T₀Low st ci ex er sc b β₁)
       (max (σf st (ex.β₃ / 3))⁻¹ (max (Lc₁f st ex.Δ ex.β₂) (Lc₂f st ex.Δ ex.β₂))) }
 
-theorem ClosedThresholdsV4.withChainCaps_refines_RGC {D : ClosedEarlyData}
-    (U : ClosedThresholdsV4 D) (σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ)
+theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
+    (U : ClosedStaticThresholds D) (σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ)
     (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) :
-    ClosedStrategyRefinesV4 (U.withChainCaps_RGC σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f)
+    ClosedStrategyRefinesV4 (U.withChainCaps σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f)
       U where
   Nb_eq := rfl
   cw_eq := rfl
@@ -112,7 +112,7 @@ theorem ClosedThresholdsV4.withChainCaps_refines_RGC {D : ClosedEarlyData}
   T₀Low_ge := fun _ _ _ _ _ _ _ => le_max_left _ _
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedStrategyRefinesV4.trans_RGC {D : ClosedEarlyData} {T U W : ClosedThresholdsV4 D}
+theorem ClosedStrategyRefinesV4.trans_RGC {D : ClosedEarlyData} {T U W : ClosedStaticThresholds D}
     (h₁ : ClosedStrategyRefinesV4 T U) (h₂ : ClosedStrategyRefinesV4 U W) :
     ClosedStrategyRefinesV4 T W where
   Nb_eq := h₁.Nb_eq.trans h₂.Nb_eq
@@ -137,12 +137,12 @@ theorem ClosedStrategyRefinesV4.trans_RGC {D : ClosedEarlyData} {T U W : ClosedT
   tailLow_ge := fun _ _ _ _ _ _ _ =>
     (h₂.tailLow_ge _ _ _ _ _ _ _).trans (h₁.tailLow_ge _ _ _ _ _ _ _)
 
-theorem ClosedRegisterV4.chainCaps_RGC {D : ClosedEarlyData} {U T : ClosedThresholdsV4 D}
+theorem ClosedStaticRegister.chainCaps {D : ClosedEarlyData} {U T : ClosedStaticThresholds D}
     {σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ}
     {η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ}
-    (h : ClosedStrategyBelowV4 T (U.withChainCaps_RGC σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f
+    (h : ClosedStrategyBelow T (U.withChainCaps σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f
       η₀₂f))
-    (R : ClosedRegisterV4 D T)
+    (R : ClosedStaticRegister D T)
     (hσ : 0 < σf R.stage (R.later.excl.β₃ / 3)) (hη₂ : 0 < η₂f R.stage (R.later.excl.β₃ / 3))
     (hγ₀ : 0 < γ₀f R.stage (R.later.excl.β₃ / 3)) (hηc : 0 < ηcf R.stage (R.later.excl.β₃ / 3))
     (hθ : 0 < θf R.stage (R.later.excl.β₃ / 3))
@@ -157,9 +157,9 @@ theorem ClosedRegisterV4.chainCaps_RGC {D : ClosedEarlyData} {U T : ClosedThresh
       R.later.circle.βc ≤ ηcf R.stage (R.later.excl.β₃ / 3) ∧
       (∀ x ∈ ({R.later.err.co.qe, R.later.err.co.qs, R.later.err.co.ve, R.later.err.co.ε,
           R.later.err.co.ζ, R.later.err.co.ε₀} : Set ℝ),
-        x < chainErrCap_RGC (θf R.stage (R.later.excl.β₃ / 3))
+        x < chainErrCap (θf R.stage (R.later.excl.β₃ / 3))
           (θsf R.stage R.later.excl.Δ R.later.excl.β₂) (R.stage.e 1) R.later.excl.Δ) ∧
-      R.later.err.bd.μ < chainSectionCap_RGC (θf R.stage (R.later.excl.β₃ / 3)) (R.stage.e 1)
+      R.later.err.bd.μ < chainSectionCap (θf R.stage (R.later.excl.β₃ / 3)) (R.stage.e 1)
         R.later.excl.Δ ∧
       R.later.split.b < min (η₁f R.stage (R.later.excl.β₃ / 3) R.later.excl.Δ)
         (η₀₁f R.stage R.later.excl.Δ R.later.excl.β₂) ∧
@@ -169,40 +169,40 @@ theorem ClosedRegisterV4.chainCaps_RGC {D : ClosedEarlyData} {U T : ClosedThresh
       (σf R.stage (R.later.excl.β₃ / 3))⁻¹ ≤ R.later.split.T₀ ∧
       Lc₁f R.stage R.later.excl.Δ R.later.excl.β₂ ≤ R.later.split.T₀ ∧
       Lc₂f R.stage R.later.excl.Δ R.later.excl.β₂ ≤ R.later.split.T₀ := by
-  have hΔ := R.later.Δ_pos_VAL6
+  have hΔ := R.later.Δ_pos
   have he := R.stage.e_pos 1
   have hcu := h.circleUp_le R.stage R.later.excl.β₃ R.later.circle.θs R.later.circle.θe
     R.later.circle.θ₂
-  change _ ≤ min _ (min (posOr_VAL3 _) (min (posOr_VAL3 _) 1)) at hcu
-  rw [posOr_eq_VAL3 hγ₀, posOr_eq_VAL3 hηc] at hcu
+  change _ ≤ min _ (min (posOr _) (min (posOr _) 1)) at hcu
+  rw [posOr_eq hγ₀, posOr_eq hηc] at hcu
   simp only [le_min_iff] at hcu
   obtain ⟨-, hcuγ, hcuη, hcu1⟩ := hcu
   have hγ : R.later.circle.γ < T.circleUp R.stage R.later.excl.β₃ R.later.circle.θs
       R.later.circle.θe R.later.circle.θ₂ := R.later.γ_lt.trans_le (min_le_right _ _)
   have hγc := R.later.γc_lt
-  have hβc := R.later.βc_lt_circleUp_VAL6
-  have hbu := h.β₂Up_le R.stage R.later.circle.toPrefixV4 R.later.excl.β₃
-  change _ ≤ min _ (min (posOr_VAL3 _) (posOr_VAL3 _)) at hbu
-  rw [posOr_eq_VAL3 (by positivity : 0 < σf R.stage (R.later.excl.β₃ / 3) / 3),
-    posOr_eq_VAL3 hη₂] at hbu
+  have hβc := R.later.βc_lt_circleUp
+  have hbu := h.β₂Up_le R.stage R.later.circle.toPrefix R.later.excl.β₃
+  change _ ≤ min _ (min (posOr _) (posOr _)) at hbu
+  rw [posOr_eq (by positivity : 0 < σf R.stage (R.later.excl.β₃ / 3) / 3),
+    posOr_eq hη₂] at hbu
   simp only [le_min_iff] at hbu
   obtain ⟨-, hbuσ, hbuη⟩ := hbu
-  have hβ₂ : R.later.excl.β₂ < T.β₂Up R.stage R.later.circle.toPrefixV4 R.later.excl.β₃ :=
+  have hβ₂ : R.later.excl.β₂ < T.β₂Up R.stage R.later.circle.toPrefix R.later.excl.β₃ :=
     R.later.β₂_lt.trans_le (min_le_left _ _)
   have heu := h.errorsUp_le R.stage R.later.circle R.later.excl
-  change _ ≤ min _ (posOr_VAL3 _) at heu
-  rw [posOr_eq_VAL3 (chainErrCap_pos_RGC hθ hθs he hΔ)] at heu
+  change _ ≤ min _ (posOr _) at heu
+  rw [posOr_eq (chainErrCap_pos hθ hθs he hΔ)] at heu
   have heu' := heu.trans (min_le_right _ _)
   have hsu := h.sectionUp_le R.stage R.later.circle R.later.excl R.later.err.co
-  change _ ≤ min _ (posOr_VAL3 _) at hsu
-  rw [posOr_eq_VAL3 (chainSectionCap_pos_RGC hθ he hΔ)] at hsu
+  change _ ≤ min _ (posOr _) at hsu
+  rw [posOr_eq (chainSectionCap_pos hθ he hΔ)] at hsu
   have hpu := h.splitUp_le R.stage R.later.circle R.later.excl R.later.err R.later.scale
-  change _ ≤ min _ (posOr_VAL3 _) at hpu
-  rw [posOr_eq_VAL3 (lt_min hη₁ hη₀₁)] at hpu
+  change _ ≤ min _ (posOr _) at hpu
+  rw [posOr_eq (lt_min hη₁ hη₀₁)] at hpu
   have hqu := h.β₁Up_le R.stage R.later.circle R.later.excl R.later.err R.later.scale
     R.later.split.b
-  change _ ≤ min _ (posOr_VAL3 _) at hqu
-  rw [posOr_eq_VAL3 (lt_min hη₁ (lt_min hη₀₁ hη₀₂))] at hqu
+  change _ ≤ min _ (posOr _) at hqu
+  rw [posOr_eq (lt_min hη₁ (lt_min hη₀₁ hη₀₂))] at hqu
   have htu := h.T₀Low_ge R.stage R.later.circle R.later.excl R.later.err R.later.scale
     R.later.split.b R.later.split.β₁
   change max _ (max _ (max _ _)) ≤ _ at htu

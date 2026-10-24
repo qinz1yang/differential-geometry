@@ -6,18 +6,18 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis
 
-def euclidBilin_BAS : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ :=
+def euclidBilin : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun v w => v.1 * w.1 + v.2 * w.2)
     (fun v v' w => by simp only [Prod.fst_add, Prod.snd_add]; ring)
     (fun c v w => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
     (fun v w w' => by simp only [Prod.fst_add, Prod.snd_add]; ring)
     (fun c v w => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
 
-theorem exists_bounded_preimage_fst_BAS (y : ℝ) :
+theorem exists_bounded_preimage_fst (y : ℝ) :
     ∃ w : ℝ × ℝ, w.1 = y ∧ |w.1| + |w.2| ≤ 2 * ‖y‖ := by
-  have hpos : ∀ v : ℝ × ℝ, v ≠ 0 → 0 < euclidBilin_BAS v v := by
+  have hpos : ∀ v : ℝ × ℝ, v ≠ 0 → 0 < euclidBilin v v := by
     intro v hv
-    simp only [euclidBilin_BAS, LinearMap.mk₂_apply]
+    simp only [euclidBilin, LinearMap.mk₂_apply]
     rcases v with ⟨a, b⟩
     have hab : a ≠ 0 ∨ b ≠ 0 := by
       by_contra h
@@ -29,18 +29,18 @@ theorem exists_bounded_preimage_fst_BAS (y : ℝ) :
     · have := mul_self_pos.mpr hb
       nlinarith [mul_self_nonneg a]
   have hsurj : Function.Surjective (LinearMap.fst ℝ ℝ ℝ) := fun y => ⟨(y, 0), rfl⟩
-  have hlow : ∀ v : ℝ × ℝ, (∀ k, LinearMap.fst ℝ ℝ ℝ k = 0 → euclidBilin_BAS v k = 0) →
+  have hlow : ∀ v : ℝ × ℝ, (∀ k, LinearMap.fst ℝ ℝ ℝ k = 0 → euclidBilin v k = 0) →
       |v.1| + |v.2| ≤ 2 * ‖LinearMap.fst ℝ ℝ ℝ v‖ := by
     intro v hv
     have h := hv (0, 1) rfl
-    simp only [euclidBilin_BAS, LinearMap.mk₂_apply, mul_zero, mul_one, zero_add] at h
+    simp only [euclidBilin, LinearMap.mk₂_apply, mul_zero, mul_one, zero_add] at h
     simp only [LinearMap.fst_apply, h, abs_zero, add_zero, Real.norm_eq_abs]
     linarith [abs_nonneg v.1]
-  obtain ⟨w, hw, hN⟩ := exists_bounded_preimage_BAS euclidBilin_BAS hpos (LinearMap.fst ℝ ℝ ℝ)
+  obtain ⟨w, hw, hN⟩ := exists_bounded_preimage euclidBilin hpos (LinearMap.fst ℝ ℝ ℝ)
     hsurj (fun v => |v.1| + |v.2|) hlow y
   exact ⟨w, hw, hN⟩
 
-theorem retained_coordinate_tilted_line_BAS :
+theorem retained_coordinate_tilted_line :
     ∀ v ∈ Set.range (fun t : ℝ => ((t, t / 16) : ℝ × ℝ)),
       ‖v‖ ≤ 2 * 1 * ‖ContinuousLinearMap.fst ℝ ℝ ℝ v‖ := by
   let D : ℝ →ₗ[ℝ] ℝ × ℝ :=
@@ -78,7 +78,7 @@ theorem retained_coordinate_tilted_line_BAS :
         rw [Prod.norm_def, ← Real.norm_eq_abs]
         exact le_max_left _ _
       linarith [abs_nonneg t]
-  exact retained_coordinate_lower_bound_of_pp_BAS (fun w : ℝ => |w|)
+  exact retained_coordinate_lower_bound_of_pp (fun w : ℝ => |w|)
     (ContinuousLinearMap.fst ℝ ℝ ℝ) hfst
     (ContinuousLinearMap.inl ℝ ℝ ℝ) hπT hT D LinearMap.id hrough _ hpre le_rfl (by norm_num)
     (by norm_num)

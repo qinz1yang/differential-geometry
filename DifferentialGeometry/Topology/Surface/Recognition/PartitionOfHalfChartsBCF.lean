@@ -17,7 +17,7 @@ variable {Wt H : Type*} [TopologicalSpace Wt] [T2Space Wt] [NormedAddCommGroup H
   [NormedSpace ℝ H] {fib₀ fib₁ : H → Set Wt} {f₁ f₂ : Wt → H} {T : Wt → ℝ} {c : ℝ}
   {X₁ X₂ Bd Rc : Set Wt} {B₀ : Set H}
 
-theorem exists_partition_of_halfCharts_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
+theorem exists_partition_of_halfCharts (hfib₀ : ∀ y, fib₀ y = X₁ ∩ f₁ ⁻¹' {y})
     (hfib₁ : ∀ y, fib₁ y = X₂ ∩ f₂ ⁻¹' {y}) (hBd : IsClosed Bd) (hRc : IsCompact Rc)
     (hRcX : Rc ⊆ X₁) (hf₁ : ContinuousOn f₁ X₁)
     (hsat : ∀ p ∈ Bd ∩ Rc, ∀ q ∈ X₁, f₁ q = f₁ p → q ∈ Bd ∩ Rc) (hB : f₁ '' (Bd ∩ Rc) ⊆ B₀)
@@ -26,14 +26,14 @@ theorem exists_partition_of_halfCharts_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
       range φ = X₁ ∩ f₁ ⁻¹' range σ ∧ ∀ x z, f₁ (φ (x, z)) = σ x)
     (hHe : ∀ p ∈ Bd ∩ X₂, ∀ q ∈ X₂, f₂ q = f₂ p → q ∈ Bd ∩ X₂)
     (hdisk : ∀ p ∈ Bd ∩ X₂, ∃ ed : fib₁ (f₂ p) ≃ₜ ClosedCell 2,
-      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim_BCF fib₁ T c (f₂ p))
-    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim_BCF fib₁ T c (f₂ p) = fib₀ (f₁ p))
+      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = rim fib₁ T c (f₂ p))
+    (hF1 : ∀ p ∈ Bd ∩ X₂, T p = c → rim fib₁ T c (f₂ p) = fib₀ (f₁ p))
     (hcover : Bd ⊆ (Bd ∩ X₂) ∪ (Bd ∩ Rc)) (hrim : ∀ p ∈ Bd ∩ X₂, p ∈ Rc ↔ T p = c)
-    (Bs : ↥(f₁ '' (Bd ∩ Rc)) → Set H) (d : ∀ y, HalfChart_BCF (Bs y) (f₁ '' (Bd ∩ Rc)))
+    (Bs : ↥(f₁ '' (Bd ∩ Rc)) → Set H) (d : ∀ y, HalfChart (Bs y) (f₁ '' (Bd ∩ Rc)))
     (hdO : ∀ y, (y : H) ∈ (d y).O)
     (hE : ∀ y : ↥(f₁ '' (Bd ∩ Rc)), (d y).L y + (d y).κ = 0 ↔
       ∃ p ∈ Bd ∩ X₂, T p = c ∧ f₁ p = y) :
-    ∀ x ∈ Bd, ∃ Pt : EmbeddedFacePartition_BCF ↥(connectedComponentIn Bd x),
+    ∀ x ∈ Bd, ∃ Pt : EmbeddedFacePartition ↥(connectedComponentIn Bd x),
       (∀ i, ∃ y ∈ f₂ '' (Bd ∩ X₂),
         Subtype.val '' Pt.disk i = connectedComponentIn Bd x ∩ fib₁ y) ∧
       Subtype.val '' (⋃ j, Pt.piece j) = connectedComponentIn Bd x ∩ Rc := by
@@ -43,14 +43,14 @@ theorem exists_partition_of_halfCharts_BCF (hfib₀ : ∀ y, fib₀ y = X₁ ∩
   have hΓ : IsCompact (f₁ '' (Bd ∩ Rc)) :=
     (hRc.inter_left hBd).image_of_continuousOn (hf₁.mono hSX)
   obtain ⟨n, m, a, l, ha, hl, haa, hll, hal, hcov', -, -, hZa, hZl⟩ :=
-    exists_components_of_halfCharts_BCF hΓ Bs d hdO
-  have hcov : f₁ '' (Bd ∩ Rc) = ⋃ k, compSet_BCF a l k := by
+    exists_components_of_halfCharts hΓ Bs d hdO
+  have hcov : f₁ '' (Bd ∩ Rc) = ⋃ k, compSet a l k := by
     rw [hcov', Set.iUnion_sum]
     rfl
-  have hmemΓ : ∀ k, ∀ y ∈ compSet_BCF a l k, y ∈ f₁ '' (Bd ∩ Rc) := fun k y hy =>
+  have hmemΓ : ∀ k, ∀ y ∈ compSet a l k, y ∈ f₁ '' (Bd ∩ Rc) := fun k y hy =>
     hcov ▸ mem_iUnion.mpr ⟨k, hy⟩
-  refine exists_partition_of_components_BCF hfib₀ hfib₁ hS hRcX hf₁ hsat hB hch hHe hdisk hF1
-    hcover hrim ha hl (compSet_disjoint_BCF haa hll hal) hcov
+  refine exists_partition_of_components hfib₀ hfib₁ hS hRcX hf₁ hsat hB hch hHe hdisk hF1
+    hcover hrim ha hl (compSet_disjoint haa hll hal) hcov
     (Z0 := fun y => ∃ hy : y ∈ f₁ '' (Bd ∩ Rc), (d ⟨y, hy⟩).L y + (d ⟨y, hy⟩).κ = 0) ?_ ?_ ?_
   · intro k y hy
     have hyΓ : y ∈ f₁ '' (Bd ∩ Rc) := hmemΓ (.inl k) y hy

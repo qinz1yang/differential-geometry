@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.firstExit_distance_closed_P6DW (H : ObservedHistory.{u})
+theorem ObservedHistory.firstExit_distance_closed (H : ObservedHistory.{u})
     (e : Fin H.eventCount) {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time e.castSucc ≤ a)
     (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier) {X : ℝ≥0∞}
     (hmargin : riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
@@ -70,7 +70,7 @@ theorem ObservedHistory.firstExit_distance_closed_P6DW (H : ObservedHistory.{u})
     have hlt : a < sInf S := lt_of_le_of_ne hastar (Ne.symm hne')
     have hmid : (a + sInf S) / 2 < sInf S := by linarith
     have hmid' : a < (a + sInf S) / 2 := by linarith
-    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left_P6L4 (H.event e).incoming.flow
+    obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
       (H.event e).incoming.equation hmid
       (fun r hr => ⟨(ha.trans_lt hmid').trans_le hr.1, lt_of_le_of_lt (hr.2.trans hstart) ht⟩)
       p q hstar_lt
@@ -86,7 +86,7 @@ theorem ObservedHistory.firstExit_distance_closed_P6DW (H : ObservedHistory.{u})
   rw [hstar_eq]
   exact hs.1.trans hs'.1.le
 
-theorem ObservedHistory.seed_window_firstExit_P6DW (H : ObservedHistory.{u})
+theorem ObservedHistory.seed_window_firstExit (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
@@ -127,7 +127,7 @@ theorem ObservedHistory.seed_window_firstExit_P6DW (H : ObservedHistory.{u})
     have hm : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
     nlinarith
   have hr : 0 < r := hsmall.1
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds_C11G hK1 hR hr hRr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hR hr hRr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hℓ : 0 < 1 / Real.sqrt K / Real.sqrt R := by positivity
@@ -144,7 +144,7 @@ theorem ObservedHistory.seed_window_firstExit_P6DW (H : ObservedHistory.{u})
   have hL0 : 0 ≤ L := by
     have : 0 ≤ 8 * Real.sqrt K * max T 0 := by positivity
     linarith
-  have hdrift := drift_le_P6L4 (by linarith : (0 : ℝ) < K) hR le_rfl hτT
+  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR le_rfl hτT
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hyx : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ) y x <
@@ -185,16 +185,16 @@ theorem ObservedHistory.seed_window_firstExit_P6DW (H : ObservedHistory.{u})
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ)) :=
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hd2
       _ ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := hd3
-  have hfe := H.firstExit_distance_closed_P6DW e hℓ hτσ hτ1 hσ2
+  have hfe := H.firstExit_distance_closed e hℓ hτσ hτ1 hσ2
     (seedTrace.point e.castSucc h1 h2) x hmargin
-    (fun s hs hgood => H.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin e h1 h2 x
+    (fun s hs hgood => H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin e h1 h2 x
       hR hℓ hKℓ hℓr hKr hC hKC (hτ1.trans_lt hs.1) (hs.2.trans hσ2) (haτ.trans hs.1.le)
       (hs.2.le.trans hσT) (hRτ.trans (mul_le_mul_of_nonneg_left hs.1.le hR.le))
       (fun z hz => hscal s (lt_of_le_of_lt hτT hs.1) hs.2 (hτ1.trans_lt hs.1) hgood.le z
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCR)))) τ ⟨le_rfl, hτσ⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-theorem ObservedHistory.distW_transport_P6DW (H : ObservedHistory.{u})
+theorem ObservedHistory.distW_transport (H : ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
@@ -231,7 +231,7 @@ theorem ObservedHistory.distW_transport_P6DW (H : ObservedHistory.{u})
   have hpt : tr.point e.castSucc le_rfl hle = x := tr.endpoint_eq
   rw [hpt]
   simp only [ObservedHistory.stageMetric_castSucc_apply] at hdσ hxy hscal ⊢
-  exact H.seed_window_firstExit_P6DW haT hsmall hclock seedTrace ha₀ hpin e h1σ h2σ y x hdσ hA
+  exact H.seed_window_firstExit haT hsmall hclock seedTrace ha₀ hpin e h1σ h2σ y x hdσ hA
     hR hC1 hRr hL le_rfl hxy hvT hvσ hv1 hσ2 hav hσT hRv
     (fun s hs1 hs2 hs3 hs4 z hz => hscal s hs1 hs2 hs3 hs4 z hz)
 

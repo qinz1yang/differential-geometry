@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+import Mathlib.Analysis.Complex.Trigonometric
 
 set_option autoImplicit false
 
@@ -435,7 +436,7 @@ theorem mob_ofReal_ofReal (t x : ℝ) :
 omit h in
 theorem norm_mob_vertexOne_eq (z : ℂ) :
     ‖mob σ.vertexOne z‖ = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
-  have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+  have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
     rw [← mul_assoc, exp_mul_exp_neg, one_mul]
   conv_lhs => rw [vertexOne_eq, mul_comm, ez, mob_mul_mul hu, norm_mul, hu, one_mul]
@@ -455,7 +456,7 @@ theorem canon_add_canon_one_three {z : ℂ} (hz : z ∈ domOneThree σ) :
     (by rw [oplus_comm]; exact oplus_tauOne_tauThree h) hz
   have hn : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-      Complex.norm_exp_ofReal_mul_I, one_mul]
+      _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   rw [hn, ← norm_mob_vertexOne_eq] at e
   rw [add_comm, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_sq]
   exact e
@@ -533,7 +534,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
   set W := exp (-((σ.θ₃ : ℂ) * I)) * z with hW
   have hn : ‖W‖ = ‖z‖ := by
     rw [hW, norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-      Complex.norm_exp_ofReal_mul_I, one_mul]
+      _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * W := by
     rw [hW, ← mul_assoc, exp_mul_exp_neg, one_mul]
   have hWi : W.im = -σ.wallSide 1 z := by
@@ -617,7 +618,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
       · have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
         have hone := (sector_one h hz).1
         rw [rotOne_eq_mob_rotTwo h hz1, ← hW, hx, mob_ofReal_ofReal,
-          exp_ofReal_mul_I_eq] at hone
+          exp_ofReal_mul_I] at hone
         simp only [neg_mul, neg_im, mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re,
           I_re, I_im, mul_zero, sub_zero, add_zero, mul_one, zero_add] at hone
         have a1 : 0 < 1 - sideOneTwo σ * W.re := by nlinarith

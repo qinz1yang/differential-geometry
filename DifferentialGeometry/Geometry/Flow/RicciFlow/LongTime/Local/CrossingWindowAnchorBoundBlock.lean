@@ -145,7 +145,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 
               (Hs n).activeStage_mono hvt⟩ z'),
           Wt.capTubeHasNeckChart eps := by
     intro v hvlt hreg hav hvt z' hq'
-    obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+    obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
       hcross hlast v hav hvt z'
     have hz'B : (z' : ((Hs n).stageAt (ts n)).Carrier) ∈
         riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
@@ -233,7 +233,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz
   intro v hvlt hreg hav hvt z' hq'
-  obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps_P6L (Hs n) (ts n) a hat fs
+  obtain ⟨tr, htr⟩ := exists_backwardPointTrace_of_survivor_maps (Hs n) (ts n) a hat fs
     hcross hlast v hav hvt z'
   have hz'B : (z' : ((Hs n).stageAt (ts n)).Carrier) ∈
       riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)

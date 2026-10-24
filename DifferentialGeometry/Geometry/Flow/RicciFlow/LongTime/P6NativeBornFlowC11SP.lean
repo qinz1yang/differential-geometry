@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_max_bornTime_C11SP (H : ObservedHistory.{u}) {α : Type*} (X : Set α)
+theorem exists_max_bornTime (H : ObservedHistory.{u}) {α : Type*} (X : Set α)
     (Ev : α → Fin H.eventCount → Prop) (hne : ∃ x ∈ X, ∃ e, Ev x e) :
     ∃ x ∈ X, ∃ e, Ev x e ∧ ∀ x' ∈ X, ∀ e', Ev x' e' → H.time e'.succ ≤ H.time e.succ := by
   classical
@@ -27,7 +28,7 @@ theorem exists_max_bornTime_C11SP (H : ObservedHistory.{u}) {α : Type*} (X : Se
   refine ⟨x, hx, e, hex, fun x' hx' e' he' => hmax e' ?_⟩
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x', hx', he'⟩
 
-theorem bornPatch_isTracedRegion_C11SP (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ K : ℝ} (hρ : 0 < ρ)
     (a ustar : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (hau : a ≤ ustar) (hut : ustar ≤ t)
     (hlt : (ustar : ℝ) < t)
@@ -45,7 +46,7 @@ theorem bornPatch_isTracedRegion_C11SP (H : ObservedHistory.{u}) (t : Icc (0 : �
   · exact ⟨B.restrictFirst (H.activeStage_mono hvu) (H.activeStage_mono hut),
       BackwardPointTrace.isRmBoundedBy.restrictFirst B hB hvu hut⟩
 
-theorem bornPatch_commonFlow_C11SP (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem bornPatch_commonFlow (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ K : ℝ} (hρ : 0 < ρ)
     (a ustar : Icc (0 : ℝ) H.horizon) (hat : a ≤ t) (hau : a ≤ ustar) (hut : ustar ≤ t)
     (hlt : (ustar : ℝ) < t)
@@ -73,7 +74,7 @@ theorem bornPatch_commonFlow_C11SP (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) 
             (∀ v ∈ Icc ustar.val t.val, ∀ x : U,
               normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
             S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
-  have htr := bornPatch_isTracedRegion_C11SP H t w hρ a ustar hat hau hut hlt hall
+  have htr := bornPatch_isTracedRegion H t w hρ a ustar hat hau hut hlt hall
   obtain ⟨a', hat', ha', U, hU, f, hf, -, hcross, hlast, S, hS, hmetric, hRm, hcurrent, -⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t w htr
   have hEq : a' = ustar := Subtype.ext (by rw [ha']; ring)

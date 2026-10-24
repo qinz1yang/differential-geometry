@@ -48,8 +48,7 @@ theorem exists_modulus_of_thresholds {P : ℝ → ℝ → Prop}
   have hge : ∀ Γ M, 0 < Γ → Γ < θ M → M ≤ mΓ Γ := fun Γ M hΓ hM =>
     Nat.le_findGreatest (hbelow Γ M hΓ hM) hM
   refine ⟨θ 0, hθpos 0, Ξ, ?_, fun Γ hΓ hΓθ => ⟨⟨mΓ Γ, rfl⟩, ?_⟩⟩
-  ·
-    rw [Metric.tendsto_nhdsWithin_nhds]
+  · rw [Metric.tendsto_nhdsWithin_nhds]
     intro η hη
     obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hη (by norm_num : (1 / 2 : ℝ) < 1)
     refine ⟨θ M, hθpos M, fun Γ hΓ hdist => ?_⟩

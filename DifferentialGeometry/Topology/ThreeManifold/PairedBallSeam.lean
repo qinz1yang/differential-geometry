@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 import DifferentialGeometry.Topology.Collar.Attachment
 import DifferentialGeometry.Topology.Covering.SmoothLift
@@ -70,7 +70,7 @@ private theorem radial_not_mem_holes (e : E) (b : Bool)
     rw [he, mem_ball, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])] at hv
     exact (not_lt_of_ge hr.1) hv
   · exact disjoint_left.mp (hdisj hp)
-      ⟨v, ball_subset_closedBall.trans (closedBall_subset_closedBall (by norm_num)) hv, heq⟩
+      ⟨v, ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hv, heq⟩
       ⟨r • z.val, hrad, rfl⟩
 
 def radialPoint (e : E) (b : Bool) (z : sphere (0 : E3) 1)

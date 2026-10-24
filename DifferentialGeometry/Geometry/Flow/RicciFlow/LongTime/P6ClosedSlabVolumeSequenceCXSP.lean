@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedSlabVolumeCXSP
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem closed_slab_volume_window_of_jets_CXSP
+theorem closed_slab_volume_window_of_jets
     (P : ℕ → OrientedThreeStage.{u}) (b s : ℕ → ℝ)
     (A : ∀ n, (P n).ClosedSlab (b n) (s n)) (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
     (x : ∀ n, ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen)
@@ -54,7 +55,7 @@ theorem closed_slab_volume_window_of_jets_CXSP
   intro hjets r R hr hrR hRrho C hC
   obtain ⟨J, hJ, hbound⟩ := hjets R (hr.trans hrR) hRrho 0
   obtain ⟨a, κ, ha, hκ, haR, haC, hvol⟩ :=
-    exists_closed_slab_inner_volume_CXSP.{u} ε C1 C2 hr.le hrR hJ hC
+    exists_closed_slab_inner_volume.{u} ε C1 C2 hr.le hrR hJ hC
   refine ⟨a, κ, ha, hκ, haR, haC, ?_⟩
   filter_upwards [hcan, hbound] with n hn hJn
   obtain ⟨W, hchart, y, hy, hgap⟩ := hn

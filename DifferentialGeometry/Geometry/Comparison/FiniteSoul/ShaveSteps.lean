@@ -1,5 +1,22 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 
@@ -74,8 +91,7 @@ theorem infDist_frontier_step_of_inner_nonpos
   have hnsq : n ^ 2 = 1 - c ^ 2 := Real.sq_sqrt hnn
   have hn1 : n ≤ 1 := by nlinarith [sq_nonneg c]
   rcases eq_or_lt_of_le hn0 with hnzero | hnpos
-  ·
-    have hc1 : c = -1 := by
+  · have hc1 : c = -1 := by
       have h := hnsq
       rw [← hnzero] at h
       nlinarith
@@ -229,8 +245,7 @@ theorem infDist_frontier_step_of_inner_pos
     have ht₀h : t₀ = h := by rw [← hxt₀, ← hzeq]; exact hxz
     rw [hzeq, hψt₀, ht₀h]
     nlinarith
-  ·
-    have hPproj : (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).proj = τ₀ :=
+  · have hPproj : (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).proj = τ₀ :=
       (g.expMap_smul_eq_proj_geodesicFlow hr1 x u t₀ (by rw [hD]; exact mem_univ _)).symm
     obtain ⟨V, hVdef⟩ : ∃ V : E, V = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) t₀).snd :=
       ⟨_, rfl⟩

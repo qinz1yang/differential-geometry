@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem DerivativeBoundBefore.mono_JP {C C' : ℝ≥0} {q q' t t' : ℝ}
+theorem DerivativeBoundBefore.mono {C C' : ℝ≥0} {q q' t t' : ℝ}
     (h : G.DerivativeBoundBefore C q t) (hC : C ≤ C') (hq : q ≤ q') (ht : t' ≤ t) :
     G.DerivativeBoundBefore C' q' t' := by
   intro y τ hτ hqs
@@ -33,27 +34,27 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-theorem prefix_eventSlabsDerivative_JP (k : Fin (K.eventCount + 1)) {Ctime : ℝ≥0} {Q q Tmax : ℝ}
+theorem prefix_eventSlabsDerivative (k : Fin (K.eventCount + 1)) {Ctime : ℝ≥0} {Q q Tmax : ℝ}
     (hq : Q ≤ q) (hT : ∀ i : Fin (K.prefixAt k).eventCount, (K.prefixAt k).time i.succ ≤ Tmax)
     (h : ∀ i : Fin K.eventCount,
       (K.toHistory.event i).incoming.DerivativeBoundBefore Ctime Q (min (K.time i.succ) Tmax)) :
     (K.prefixAt k).EventSlabsDerivative Ctime q (Fin.last (K.prefixAt k).eventCount) := by
   intro i _
-  refine OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono_JP _
+  refine OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _
     (h (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)) le_rfl hq ?_
   exact le_min le_rfl (hT i)
 
-theorem slabJ_derivativeBound_JP (j : Fin K.eventCount) {Ctime : ℝ≥0} {Q q T Tmax : ℝ}
+theorem slabJ_derivativeBound (j : Fin K.eventCount) {Ctime : ℝ≥0} {Q q T Tmax : ℝ}
     (hq : Q ≤ q) (hq0 : 0 ≤ q) (hT : T ≤ K.time j.succ) (hTm : T ≤ Tmax)
     (h : ∀ i : Fin K.eventCount,
       (K.toHistory.event i).incoming.DerivativeBoundBefore Ctime Q (min (K.time i.succ) Tmax)) :
     (K.toHistory.event j).incoming.DerivativeBoundBefore (2 * Ctime) (2 * q) T :=
-  OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono_JP _ (h j) (by
+  OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _ (h j) (by
       have : Ctime ≤ 2 * Ctime := by
         rw [two_mul]; exact le_self_add
       exact this) (by linarith) (le_min hT hTm)
 
-theorem hfinX_of_eventPrefix_JP (j : Fin K.eventCount) {T : ℝ}
+theorem hfinX_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
@@ -86,7 +87,7 @@ theorem hfinX_of_eventPrefix_JP (j : Fin K.eventCount) {T : ℝ}
   have hmetτ := K.eventPrefix_stageMetric j hjT hTj
     ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
   rw [hττ] at hmetτ
-  have e2 := edist_congr_P6JA K.toHistory hidxτ τ' _ hmetτ
+  have e2 := riemannianEDistOf_congr K.toHistory hidxτ τ' _ hmetτ
     (seedE.point ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ)
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hasE)
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hsTE)) yE _ yK

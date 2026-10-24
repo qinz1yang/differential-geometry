@@ -293,43 +293,4 @@ theorem indecomposableNoncyclic_of_hyperbolic_component
   exact P.presentation.indecomposableNoncyclic_of_hyperbolic i
     (P.pieceBoundaryTori_incompressible hinj i) (P.presentation.card_ownedSide_pos hpos i) g hg x
 
-theorem isPrime_of_forall_hyperbolic (M : ConnectedClosedOrientedManifold.{u} 3)
-    (D : TorusDecomposition M)
-    (hinj : D.reconstructionAtlas.Incompressible D.reconstruction)
-    (hyperbolic : ∀ i : Fin D.components.count,
-      ∃ g : D.carrier.InteriorGeometry (D.components.piece i),
-        letI := Manifold.interiorChartedSpace D.carrier.model ∞
-          (M := D.carrier.pieceInterior (D.components.piece i))
-        letI := Manifold.interiorIsManifold D.carrier.model ∞
-          (M := D.carrier.pieceInterior (D.components.piece i))
-        g.model = .hyperbolic) : IsPrime M := by
-  by_cases h : D.boundary.count = 0
-  · obtain ⟨g, hg⟩ := hyperbolic ⟨0, D.components.count_pos⟩
-    exact isPrime_of_zeroCut_hyperbolic M D h _ g hg
-  · obtain ⟨δ, hδ, hδ1, hdisj⟩ := D.exists_width
-    let P := D.decompositionPresentationOfWidth hδ hδ1 hdisj
-    have hvert : ∀ i (x : P.presentation.components.piece i),
-        DifferentialGeometry.Topology.ThreeManifold.Seifert.IndecomposableNoncyclic
-          (FundamentalGroup (P.presentation.components.piece i) x) := fun i x =>
-      indecomposableNoncyclic_of_hyperbolic_component M D hinj (Nat.pos_of_ne_zero h) i
-        (hyperbolic i).choose (hyperbolic i).choose_spec x
-    exact isPrime_of_freelyIndecomposable M (chosenPoint M)
-      (P.presentation.indecomposableNoncyclic_of_vertex P.presentation.externalCount_eq_zero
-        (P.pieceBoundaryTori_incompressible hinj) hvert (chosenPoint M)).1
-
-theorem exists_prime_geometric_decomposition_of_forall_hyperbolic_incompressible
-    (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
-    (hinj : D.reconstructionAtlas.Incompressible D.reconstruction)
-    (hyperbolic : ∀ i : Fin D.components.count,
-      ∃ g : D.carrier.InteriorGeometry (D.components.piece i),
-        letI := Manifold.interiorChartedSpace D.carrier.model ∞
-          (M := D.carrier.pieceInterior (D.components.piece i))
-        letI := Manifold.interiorIsManifold D.carrier.model ∞
-          (M := D.carrier.pieceInterior (D.components.piece i))
-        g.model = .hyperbolic) :
-    ∃ P : PrimeDecomposition M,
-      ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) :=
-  exists_prime_geometric_decomposition_of_forall_hyperbolic M D hinj hyperbolic fun _ =>
-    isPrime_of_forall_hyperbolic M D hinj hyperbolic
-
 end DifferentialGeometry.Topology.ThreeManifold

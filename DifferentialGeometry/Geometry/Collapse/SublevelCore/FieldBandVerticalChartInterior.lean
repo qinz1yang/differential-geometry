@@ -33,8 +33,7 @@ theorem exists_contMDiff_field_mvfderiv_pos [T2Space M] [SigmaCompactSpace M] {f
       ∀ y ∈ U, sl y ∈ {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w} := by
     intro x₀
     by_cases hx₀ : x₀ ∈ K
-    ·
-      obtain ⟨w₀, hw₀⟩ : ∃ w₀ : TangentSpace I x₀, 0 < mvfderiv I f x₀ w₀ := by
+    · obtain ⟨w₀, hw₀⟩ : ∃ w₀ : TangentSpace I x₀, 0 < mvfderiv I f x₀ w₀ := by
         by_contra hneg
         push Not at hneg
         apply hreg x₀ hx₀

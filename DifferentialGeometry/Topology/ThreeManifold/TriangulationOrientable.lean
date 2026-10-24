@@ -2,6 +2,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrien
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
 import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
 set_option autoImplicit false
 
@@ -260,7 +269,7 @@ theorem isTriangulationOrientable_carrier (P : ConnectedClosedOrientedManifold.{
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
-namespace SmoothAssembly
+namespace Smooth
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
 
@@ -268,10 +277,10 @@ universe u
 
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-theorem incompressible_iff_isCompressingDisk (A : SmoothAssembly G)
+theorem incompressible_iff_isCompressingDisk (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) :
     A.Incompressible r ↔ ∀ i d, ¬ IsCompressingDisk (A.torusInPrime r i) d :=
   A.incompressible_iff_of_isTriangulationOrientable r (isTriangulationOrientable_carrier P)
 
-end SmoothAssembly
+end Smooth
 end DifferentialGeometry.Topology.ThreeManifold

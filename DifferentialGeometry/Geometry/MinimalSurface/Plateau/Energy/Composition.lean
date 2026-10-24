@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
 
 section
 
@@ -46,29 +47,7 @@ private theorem norm_fderiv_comp_sq_le_diskMapEnergyDensity
       ‖(mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ p v : F)‖ ≤ C * Real.sqrt (g.inner p v v))
     {u : ℂ → M} {z : ℂ} (hu : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z) :
     ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * diskMapEnergyDensity g u z := by
-  have hchain : fderiv ℝ (Φ ∘ u) z =
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ (u z)).comp
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z) := by
-    have h := mfderiv_comp z (hΦ.mdifferentiableAt one_ne_zero) hu
-    rw [mfderiv_eq_fderiv] at h
-    apply ContinuousLinearMap.ext
-    intro v
-    have hv := congrArg (fun D => NormedSpace.fromTangentSpace (𝕜 := ℝ) (Φ (u z))
-      (D ((NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm v))) h
-    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.apply_symm_apply] using! hv
-  have hdir (v : ℂ) : ‖fderiv ℝ (Φ ∘ u) z v‖ ^ 2 ≤
-      (C : ℝ) ^ 2 * g.inner (u z) (diskMapPartial u z v) (diskMapPartial u z v) := by
-    rw [hchain]
-    change ‖(mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ (u z)) (diskMapPartial u z v)‖ ^ 2 ≤ _
-    have h := hC (u z) (diskMapPartial u z v)
-    have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.coe_nonneg (Real.sqrt_nonneg _))).mpr h
-    simpa only [mul_pow, Real.sq_sqrt (metric_inner_self_nonneg g (u z) _)] using hs
-  have hnorm := norm_sq_le_two_mul_norm_one_sq_add_norm_I_sq (fderiv ℝ (Φ ∘ u) z)
-  have h₁ := hdir 1
-  have hI := hdir Complex.I
-  unfold diskMapEnergyDensity
-  nlinarith
+  exact DifferentialGeometry.Geometry.norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound g hΦ hC hu
 
 variable [T2Space M] [CompactSpace M]
 

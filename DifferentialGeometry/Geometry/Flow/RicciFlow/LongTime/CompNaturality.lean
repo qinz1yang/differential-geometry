@@ -42,7 +42,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
-import DifferentialGeometry.Bundle.LocalFramePullback
+import DifferentialGeometry.Geometry.Bundle.LocalFramePullback
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
@@ -297,23 +297,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-abbrev partialImage_S71 (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+abbrev partialImage (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) : Opens N :=
   ⟨(Φ : M → N) '' (U : Set M), DifferentialGeometry.image_opens_isOpen Φ hU⟩
 
-def localPullbackMetric_S71 (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+def localPullbackMetric (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
     (g : SmoothRiemannianMetric J W) : SmoothRiemannianMetric I U :=
   Diffeomorph.pullbackMetricCross
-    (g.restrictOpenOfSubset (I := J) (V := partialImage_S71 Φ U hU) hW)
+    (g.restrictOpenOfSubset (I := J) (V := partialImage Φ U hU) hW)
     (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace F] [SigmaCompactSpace N] in
-theorem localPullbackMetric_inner_S71
+theorem localPullbackMetric_inner
     (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
     (g : SmoothRiemannianMetric J W) (x : U) (v w : TangentSpace I x) :
-    (localPullbackMetric_S71 Φ U hU W hW g).inner x v w =
+    (localPullbackMetric Φ U hU W hW g).inner x v w =
       g.inner ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩
         (mfderiv I J (Φ : M → N) (x : M) v) (mfderiv I J (Φ : M → N) (x : M) w) := by
   have hd (a : TangentSpace I x) :
@@ -321,7 +321,7 @@ theorem localPullbackMetric_inner_S71
         mfderiv I J (Φ : M → N) (x : M) a :=
     DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x a
   have hpull := Diffeomorph.pullbackMetricCross_inner
-    (g.restrictOpenOfSubset (I := J) (V := partialImage_S71 Φ U hU) hW)
+    (g.restrictOpenOfSubset (I := J) (V := partialImage Φ U hU) hW)
     (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU) x v w
   have hrestrict := SmoothRiemannianMetric.restrictSubset_inner g hW
     (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU x)
@@ -330,15 +330,15 @@ theorem localPullbackMetric_inner_S71
   exact (hpull.trans hrestrict).trans (congrArg₂
     (fun V Z : F => g.inner ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩ V Z) (hd v) (hd w))
 
-theorem metricDerivNorm_localPullback_S71
+theorem metricDerivNorm_localPullback
     (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
     (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
     (gk gInf gRef : SmoothRiemannianMetric J W) (a : ℕ) (x : U) :
-    metricDerivNorm (I := I) a (localPullbackMetric_S71 Φ U hU W hW gk)
-        (localPullbackMetric_S71 Φ U hU W hW gInf)
-        (localPullbackMetric_S71 Φ U hU W hW gRef) x =
+    metricDerivNorm (I := I) a (localPullbackMetric Φ U hU W hW gk)
+        (localPullbackMetric Φ U hU W hW gInf)
+        (localPullbackMetric Φ U hU W hW gRef) x =
       metricDerivNorm (I := J) a gk gInf gRef ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩ := by
-  let V := partialImage_S71 Φ U hU
+  let V := partialImage Φ U hU
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp

@@ -44,11 +44,11 @@ theorem isPLCellOn_of_isPLBall_restrict_space
 
 theorem compactDualResidualCell_eq_derived_triangle
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     compactDualResidualCell M K s.1 =
       (derivedNeighborhoodCell (restrict M (convexHull ℝ (s.1 : Set E3))) s.1).space := by
   have hMK := restrict_subcomplex_eq_self hKM
-  let s' : Section34CompactSimplexIndex (restrict M K.space) 3 :=
+  let s' : CompactSimplexIndex (restrict M K.space) 3 :=
     ⟨s.1, by simpa only [hMK] using s.2⟩
   have h := closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_three (M := M)
     (C := K.space) s'
@@ -56,13 +56,13 @@ theorem compactDualResidualCell_eq_derived_triangle
 
 theorem compactDualResidualCell_eq_derived_tetrahedron
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4) :
     compactDualResidualCell M K t.1 =
       (derivedNeighborhoodCell (restrict M (convexHull ℝ (t.1 : Set E3))) t.1).space ∪
         ⋃ s ∈ t.1.powersetCard 3,
           (derivedNeighborhoodCell (restrict M (convexHull ℝ (t.1 : Set E3))) s).space := by
   have hMK := restrict_subcomplex_eq_self hKM
-  let t' : Section34CompactSimplexIndex (restrict M K.space) 4 :=
+  let t' : CompactSimplexIndex (restrict M K.space) 4 :=
     ⟨t.1, by simpa only [hMK] using t.2⟩
   have h := closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_four (M := M)
     (C := K.space) t'
@@ -70,14 +70,14 @@ theorem compactDualResidualCell_eq_derived_tetrahedron
 
 theorem isPLBall_compactDualResidualCell_triangle
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     IsPLBall 2 (compactDualResidualCell M K s.1) := by
   rw [compactDualResidualCell_eq_derived_triangle M K hKM s]
   exact isPLBall_derivedNeighborhoodCell_restrict_of_card_eq_three (hKM s.2.1) s.2.2
 
 theorem isPLBall_compactDualResidualCell_tetrahedron
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4) :
     IsPLBall 3 (compactDualResidualCell M K t.1) := by
   rw [compactDualResidualCell_eq_derived_tetrahedron M K hKM t]
   exact isPLBall_residualCell_of_card_eq_four (hKM t.2.1) t.2.2
@@ -117,7 +117,7 @@ theorem restrict_compactDualResidualCell_space
 
 theorem isPLCellOn_compactDualFaceDisk
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (s : Section34CompactSimplexIndex K 3) :
+    (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
     IsPLCellOn 2 (compactDualCutCell M K hKM (.faceDisk s))
       (compactDualCutBoundary M K hKM (.faceDisk s)) := by
   exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M)
@@ -126,7 +126,7 @@ theorem isPLCellOn_compactDualFaceDisk
 
 theorem isPLCellOn_compactDualTetraBall
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (t : Section34CompactSimplexIndex K 4) :
+    (hKM : K.faces ⊆ M.faces) (t : CompactSimplexIndex K 4) :
     IsPLCellOn 3 (compactDualCutCell M K hKM (.tetraBall t))
       (compactDualCutBoundary M K hKM (.tetraBall t)) := by
   exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M)

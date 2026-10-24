@@ -698,8 +698,8 @@ theorem MapCInfConvergenceOnCompacts.pullbackForm
     (hDc : ∀ k, ContDiffOn ℝ (∞ : WithTop ℕ∞) (D k) U)
     (hDinfC : ContDiffOn ℝ (∞ : WithTop ℕ∞) Dinf U) :
     MapCInfConvergenceOnCompacts U
-      (fun k z => pullbackForm (B k z, D k z))
-      (fun z => pullbackForm (Binf z, Dinf z)) := by
+      (fun k z => CheegerGromovCompactness.pullbackForm (B k z, D k z))
+      (fun z => CheegerGromovCompactness.pullbackForm (Binf z, Dinf z)) := by
   have hpair : MapCInfConvergenceOnCompacts U
       (fun k z => (B k z, D k z)) (fun z => (Binf z, Dinf z)) :=
     mapCInfConvergence_prodMk hU hB hD hBc hBinfC hDc hDinfC

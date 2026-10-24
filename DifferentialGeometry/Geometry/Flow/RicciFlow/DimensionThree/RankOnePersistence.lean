@@ -14,6 +14,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 noncomputable section
 

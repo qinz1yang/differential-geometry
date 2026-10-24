@@ -35,18 +35,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace Gaf02ChainEJA
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem fc38_row_FCW
-    (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+theorem circle_remainder_partial_row
+    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    type_of% (C.gaf07_circle_row_GAFD hβ hd) ∧
-    type_of% (fdc03_remainder_subset_X₁_C14Z_EFC C hεr hσc hγ hγ1) ∧
-    type_of% (fdc03_remainder_C14Z_FDC C.toGaf02ChainE hσc) :=
-  ⟨C.gaf07_circle_row_GAFD hβ hd, fdc03_remainder_subset_X₁_C14Z_EFC C hεr hσc hγ hγ1,
-    fdc03_remainder_C14Z_FDC C.toGaf02ChainE hσc⟩
+    type_of% (C.circle_row hβ hd) ∧
+    type_of% (Collapse.remainder_subset_X₁ C hεr hσc hγ hγ1) ∧
+    type_of% (edge_candidate_open_coverage_fibre_constancy C.toGaf02ChainE hσc) :=
+  ⟨C.circle_row hβ hd, Collapse.remainder_subset_X₁ C hεr hσc hγ hγ1,
+    edge_candidate_open_coverage_fibre_constancy C.toGaf02ChainE hσc⟩
 
 end Gaf02ChainEJA
 

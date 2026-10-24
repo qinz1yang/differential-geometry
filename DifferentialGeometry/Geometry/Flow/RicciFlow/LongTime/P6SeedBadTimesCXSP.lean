@@ -1,5 +1,7 @@
 import Mathlib.Order.Filter.AtTopBot.Field
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarlyScalarBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seed_bad_times_tendsto_atTop_CXSP
+theorem seed_bad_times_tendsto_atTop
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -42,7 +44,7 @@ theorem seed_bad_times_tendsto_atTop_CXSP
   have hN : 1 ≤ N := le_max_left _ _
   have hBN : B ≤ (N : ℝ) := (Nat.le_ceil B).trans (by
     exact_mod_cast (le_max_right (1 : ℕ) ⌈B⌉₊))
-  obtain ⟨rbar, K, hrbar, _hK, hearly⟩ := exists_prepared_early_scalar_bound_CXSP
+  obtain ⟨rbar, K, hrbar, _hK, hearly⟩ := exists_prepared_early_scalar_bound
     S F hTower N hN A hA
   have hfrac : ∀ᶠ i : ℕ in atTop, 1 / ((i : ℝ) + 1) < rbar :=
     hinv.eventually (Iio_mem_nhds hrbar)

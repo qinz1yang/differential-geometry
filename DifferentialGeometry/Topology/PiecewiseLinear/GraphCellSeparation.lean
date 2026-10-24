@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 theorem section34GraphVertexCell_subset_iff
-    (w z : Section34VertexIndex 𝒦 𝒦') :
+    (w z : VertexIndex 𝒦 𝒦') :
     section34GraphVertexCell 𝒦 𝒦' w ⊆ section34GraphVertexCell 𝒦 𝒦' z ↔ w = z := by
   classical
   constructor
@@ -57,7 +57,7 @@ theorem section34GraphVertexCell_subset_iff
   · rintro rfl
     exact subset_rfl
 
-theorem section34GraphSplitCell_subset_iff (e d : Section34EdgeIndex 𝒦 𝒦') :
+theorem section34GraphSplitCell_subset_iff (e d : EdgeIndex 𝒦 𝒦') :
     section34GraphSplitCell 𝒦 𝒦' e ⊆ section34GraphSplitCell 𝒦 𝒦' d ↔ e = d := by
   classical
   constructor
@@ -73,7 +73,7 @@ theorem disjoint_section34GraphResidualCell_graphSkeletonSpace
     (hU : IsOpen U) (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (t : Finset Ea) :
     Disjoint (section34GraphResidualCell 𝒦 𝒦' t) (graphSkeletonSpace 𝒦) := by
-  let N := ⋃ w : Section34VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w
+  let N := ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w
   have hres : section34GraphResidualCell 𝒦 𝒦' t ⊆ (interior N)ᶜ :=
     closure_minimal (fun x hx hxi => hx.2 (interior_subset hxi)) isOpen_interior.isClosed_compl
   have hΓ : graphSkeletonSpace 𝒦 ⊆ interior N := subset_interior_iff_mem_nhdsSet.mpr
@@ -84,7 +84,7 @@ variable [T2Space M]
 
 theorem section34GraphResidualTriangle_subset_iff [FiniteDimensional ℝ Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (s t : Section34SimplexIndex 𝒦 3) :
+    (s t : SimplexIndex 𝒦 3) :
     section34GraphResidualCell 𝒦 𝒦' s.1 ⊆ section34GraphResidualCell 𝒦 𝒦' t.1 ↔ s = t := by
   constructor
   · intro hst
@@ -98,7 +98,7 @@ theorem section34GraphResidualTriangle_subset_iff [FiniteDimensional ℝ Ea]
 
 theorem pairwise_disjoint_section34GraphMarkedPoint
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map) :
-    Pairwise (Disjoint on fun p : Section34MarkIndex 𝒦 𝒦' =>
+    Pairwise (Disjoint on fun p : MarkIndex 𝒦 𝒦' =>
       section34GraphCutFamily 𝒦 𝒦' (.markedPoint p)) := by
   intro p q hpq
   apply disjoint_left.mpr
@@ -114,7 +114,7 @@ theorem pairwise_disjoint_section34GraphMarkedPoint
 
 theorem section34GraphMarkedPoint_subset_iff [FiniteDimensional ℝ Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
-    (p q : Section34MarkIndex 𝒦 𝒦') :
+    (p q : MarkIndex 𝒦 𝒦') :
     section34GraphCutFamily 𝒦 𝒦' (.markedPoint p) ⊆
       section34GraphCutFamily 𝒦 𝒦' (.markedPoint q) ↔ p = q := by
   constructor
@@ -135,13 +135,13 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
     (hK : IsCombinatorialManifold 3 𝒦'.complex) :
     let src := section34GraphCutFamily 𝒦 𝒦'
     (∀ w l, src (.vertexBall w) ⊆ src l →
-      (.vertexBall w : Section34CutLabelOf 𝒦 𝒦') = l ∨ 3 < section34Dim l) ∧
+      (.vertexBall w : CutLabelOf 𝒦 𝒦') = l ∨ 3 < section34Dim l) ∧
     (∀ e l, src (.splitDisk e) ⊆ src l →
-      (.splitDisk e : Section34CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l) ∧
+      (.splitDisk e : CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l) ∧
     (∀ s l, src (.faceDisk s) ⊆ src l →
-      (.faceDisk s : Section34CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l) ∧
+      (.faceDisk s : CutLabelOf 𝒦 𝒦') = l ∨ 2 < section34Dim l) ∧
     ∀ p l, src (.markedPoint p) ⊆ src l →
-      (.markedPoint p : Section34CutLabelOf 𝒦 𝒦') = l ∨ 0 < section34Dim l := by
+      (.markedPoint p : CutLabelOf 𝒦 𝒦') = l ∨ 0 < section34Dim l := by
   classical
   let C := section34GraphVertexCell 𝒦 𝒦'
   let E := section34GraphSplitCell 𝒦 𝒦'
@@ -169,7 +169,7 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
     obtain ⟨x, hxE, hxΓ⟩ := hEΓ e
     exact disjoint_left.mp (disjoint_section34GraphResidualCell_graphSkeletonSpace hU hsub hmap t)
       (h hxE) hxΓ
-  have hRN : ∀ s : Section34SimplexIndex 𝒦 3, ¬ R s.1 ⊆ N := by
+  have hRN : ∀ s : SimplexIndex 𝒦 3, ¬ R s.1 ⊆ N := by
     intro s h
     obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap s
     obtain ⟨x, hx⟩ := closure_nonempty_iff.mp hB.nonempty
@@ -183,7 +183,7 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro w l h
     cases l with
-    | vertexBall z => exact Or.inl (congrArg Section34Label.vertexBall
+    | vertexBall z => exact Or.inl (congrArg Label.vertexBall
         ((section34GraphVertexCell_subset_iff w z).mp h))
     | tetraBall t => exact (hVR w t.1 h).elim
     | splitDisk e => exact ((hCV w).not_subset_of_lower_dimension
@@ -197,7 +197,7 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
     cases l with
     | vertexBall w => exact Or.inr (by simp only [section34Dim]; omega)
     | tetraBall t => exact Or.inr (by simp only [section34Dim]; omega)
-    | splitDisk d => exact Or.inl (congrArg Section34Label.splitDisk
+    | splitDisk d => exact Or.inl (congrArg Label.splitDisk
         ((section34GraphSplitCell_subset_iff e d).mp h))
     | faceDisk s => exact (hER e s.1 h).elim
     | patch x => exact (hER e x.1.1.1 (h.trans inter_subset_left)).elim
@@ -209,7 +209,7 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
     | vertexBall w => exact Or.inr (by simp only [section34Dim]; omega)
     | tetraBall t => exact Or.inr (by simp only [section34Dim]; omega)
     | splitDisk e => exact (hRN s (h.trans (hEN e))).elim
-    | faceDisk t => exact Or.inl (congrArg Section34Label.faceDisk
+    | faceDisk t => exact Or.inl (congrArg Label.faceDisk
         ((section34GraphResidualTriangle_subset_iff hsub hmap s t).mp h))
     | patch x => exact (hRN s ((h.trans inter_subset_right).trans
         (subset_iUnion C x.1.2))).elim
@@ -219,7 +219,7 @@ theorem section34GraphCutFamily_subset_strict_on_recognized_sources [FiniteDimen
     | markedPoint p => exact (hRN s ((h.trans inter_subset_left).trans (hEN p.1.2))).elim
   · intro p l h
     cases l with
-    | markedPoint q => exact Or.inl (congrArg Section34Label.markedPoint
+    | markedPoint q => exact Or.inl (congrArg Label.markedPoint
         ((section34GraphMarkedPoint_subset_iff hsub hmap p q).mp h))
     | _ => exact Or.inr (by simp only [section34Dim]; omega)
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
+import DifferentialGeometry.Geometry.Metric.Defs
 
 set_option autoImplicit false
 
@@ -92,9 +93,9 @@ private theorem IsAdaptedFrame.inner_eq
       hs.2 (fun r hr => hreg r ⟨ha.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb⟩)
       (fun r _ => (ch.contMDiff k).mdifferentiableAt (by simp))
       (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) r)
+        ((hPs l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) r)
       (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l' k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) r)
+        ((hPs l' k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) r)
       (fun r hr => had₁ r ⟨ha₁.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₁⟩)
       (fun r hr => had₂ r ⟨ha₂.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₂⟩)
   have key : ∀ d, d < ch.n → ∀ l l', ((ch.W (ch.n - 1 - d)).S.base.metric
@@ -182,7 +183,7 @@ private theorem sum_integrand_eq (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k :
     rw [lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt (ch.W k).S T (ch.γ k)
       (P l k) (fun r => r / b) s (hf s).differentiableAt
       (differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hP.1 l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) s) (hP.isLAdaptedAt l hk hs),
+        ((hP.1 l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) s) (hP.isLAdaptedAt l hk hs),
       (hf s).deriv, hON l l, ite_eq_left rfl]
     field_simp
   rw [Finset.sum_congr rfl fun l _ => hterm l, Finset.sum_sub_distrib, Finset.sum_add_distrib,
@@ -255,7 +256,7 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
   have hInt : ∀ l, IntervalIntegrable (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
       (fun r => (r / b) • P l k r) (fun r => (r / b) • P l k r)) MeasureTheory.volume
       (ch.c k) (ch.c (k + 1)) := fun l => by
-    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)
+    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)
     exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
       (ch.W k).S (ch.W k).solution T _ _ (ch.γ k) _ _ hscaled hscaled hreg'
   have hLag := ch.intervalIntegrable_lagrangian hk

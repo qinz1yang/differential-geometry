@@ -13,29 +13,29 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
-  {src srcBd : Section34CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
-  {H : Finset E3 → Set E3} {fbl fblBd : Section34CompactSimplexIndex K 3 → Set E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-namespace Section34CompactFaceBallInvariants
+namespace CompactFaceBallInvariants
 
 theorem exists_primitive_marked_meridian_coordinates_of_no_operation
-    (hinv : Section34CompactFaceBallInvariants K K' h H
+    (hinv : CompactFaceBallInvariants K K' h H
       (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hcut : Section34CompactCutFrame C K K' src srcBd)
-    (hgraph : Section34CompactGraphFrame V h ε K K' src H f₁)
-    (hnc : ∀ t, ¬ Section34CompactCompression K K'
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
       (section34CompactVertexBallImage srcBd f₁)
       (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ Section34CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
       (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
       (section34CompactSplitDiskImage srcBd f₁) fblBd t)
-    (s : Section34CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
     (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
     ∃ (M Q : Set E3) (f : E3 × E3 → E3)
       (hf : IsPLHomeomorphOn f (M ×ˢ Q)
         (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)))
-      (p : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1} → Q)
+      (p : {e : CompactEdgeIndex K K' // Incident e.1 s.1} → Q)
       (hJΘ : J ⊆ frontier
         (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
       (eJ : integralSingularHomology 1 J ≃ₗ[ℤ] ℤ)
@@ -57,7 +57,7 @@ theorem exists_primitive_marked_meridian_coordinates_of_no_operation
     exact ((hinv.inter_frontier_faceTorus_eq hcut hgraph.2.1 s).symm.subset (hJT hx)).2
   let φ : (M × Q) ≃ₜ frontier T :=
     (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
-  let p' : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1} → Q :=
+  let p' : {e : CompactEdgeIndex K K' // Incident e.1 s.1} → Q :=
     fun e => ⟨p e, hp e⟩
   have hp'inj : Function.Injective p' := by
     intro a b hab
@@ -66,7 +66,7 @@ theorem exists_primitive_marked_meridian_coordinates_of_no_operation
   have hv0 := (hv (v 0)).mpr ⟨0, rfl⟩
   obtain ⟨e, _, _, he, _, _⟩ :=
     exists_section34CompactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s (v 0) hv0
-  let i : {e : Section34CompactEdgeIndex K K' // Section34Incident e.1 s.1} := ⟨e, he⟩
+  let i : {e : CompactEdgeIndex K K' // Incident e.1 s.1} := ⟨e, he⟩
   let D := section34CompactSplitDiskImage src f₁ e
   have hcell := hcut.isPLCellOn_splitDiskImage hgraph.2.1 e
   obtain ⟨r, hr, -⟩ := hcell.exists_isPLHomeomorphOn_stdSimplex
@@ -87,6 +87,6 @@ theorem exists_primitive_marked_meridian_coordinates_of_no_operation
   exact ⟨fun x => surjective_longitude_fundamentalGroup_of_meridian_disk
     hT.1 hJ hQ φ hJΘ hcarry hD hDT (p' i) hfiber x, hdegree⟩
 
-end Section34CompactFaceBallInvariants
+end CompactFaceBallInvariants
 
 end DifferentialGeometry.Topology.PiecewiseLinear

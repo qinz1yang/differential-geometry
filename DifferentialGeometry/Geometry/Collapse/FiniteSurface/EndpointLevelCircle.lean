@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevels
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
 

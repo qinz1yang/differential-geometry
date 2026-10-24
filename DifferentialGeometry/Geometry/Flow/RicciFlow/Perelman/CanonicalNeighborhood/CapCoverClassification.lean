@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapCylinder
 import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 noncomputable section
 
@@ -64,7 +66,7 @@ theorem nonempty_positiveComponent_of_ball_cap_cover
     exact ⟨positiveComponentOfDiffeomorphSphereThree e.symm⟩
   | projective Z pr b hb F hF hK =>
     have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
-      (Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
     rcases DifferentialGeometry.Topology.ThreeManifold.exists_sphere_or_projective_diffeomorph_of_cap_cover
       pr.quotient pr.isLocalDiffeomorph pr.onto pr.fibers b F B hb1 hF hB
       (hK.symm ▸ hcover) with ⟨e, _⟩ | ⟨e, _⟩
